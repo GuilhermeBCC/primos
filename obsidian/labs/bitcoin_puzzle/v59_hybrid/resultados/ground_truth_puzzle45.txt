@@ -1,0 +1,10 @@
+[VALIDACAO]
+hipotese: o kernel V59 K=16 preserva a corretude da caminhada e da reconstrução
+arquivo_teorico: HIPOTESE_V59_BETA.md
+arquivo_teste: codigo/v59_kangaroo_hybrid_beta.cu --test45
+entrada: seed=101, Puzzle 45, chave esperada=0x1390A3B1799D
+resultado_esperado: recuperar a chave e verificar k*G == Q
+resultado_obtido: chave=0x1390A3B1799D, colisão no epoch 34, tempo=2s, k*G == Q VERIFIED
+status: PASSOU
+nivel_rigor: R2
+observacoes: execução real do kernel K=16 com GLV ligado; não é apenas self-test host-side

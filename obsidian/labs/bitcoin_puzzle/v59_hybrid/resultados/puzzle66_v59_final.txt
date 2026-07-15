@@ -1,0 +1,10 @@
+[VALIDACAO]
+hipotese: V59 K=16+GLV recupera corretamente a chave do Bitcoin Puzzle 66
+arquivo_teorico: HIPOTESE_V59_BETA.md
+arquivo_teste: codigo/v59_kangaroo_hybrid_beta.cu --puzzle66
+entrada: instance=1, RTX 3050 6GB, NK=524288, BATCH_K=16, GLV=ON, DP_BITS=16
+resultado_esperado: chave=0x2832ED74F2B5E35EE e k*G==Q
+resultado_obtido: epoch=39051, tempo=3120s, saltos=409.48B, throughput=131.2 Mj/s, chave=0x2832ED74F2B5E35EE, k*G==Q VERIFIED
+status: PASSOU
+nivel_rigor: R2
+observacoes: execução completa; seed 1; aproximadamente 28.6x os 14.3B saltos da heurística simples

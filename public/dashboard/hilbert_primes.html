@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Curva de Hilbert × Primos — Projeção Dimensional de ζ</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=JetBrains+Mono:wght@400;700&display=swap');
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: #0a0a12;
+    color: #e0e0f0;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  .header {
+    text-align: center;
+    padding: 24px 20px 12px;
+    background: linear-gradient(180deg, #12121f 0%, #0a0a12 100%);
+    border-bottom: 1px solid #1a1a2e;
+  }
+
+  .header h1 {
+    font-size: 1.6rem;
+    font-weight: 700;
+    background: linear-gradient(135deg, #60a5fa, #a78bfa, #f472b6);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 4px;
+  }
+
+  .header p {
+    font-size: 0.85rem;
+    color: #888;
+    font-style: italic;
+  }
+
+  .controls {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+    padding: 16px 20px;
+    background: #0e0e1a;
+    border-bottom: 1px solid #1a1a2e;
+  }
+
+  .control-group {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background: #14142a;
+    padding: 6px 12px;
+    border-radius: 8px;
+    border: 1px solid #222244;
+  }
+
+  .control-group label {
+    font-size: 0.78rem;
+    color: #aaa;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  select, input[type="range"] {
+    background: #1a1a3a;
+    color: #e0e0f0;
+    border: 1px solid #333366;
+    border-radius: 4px;
+    padding: 4px 8px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.8rem;
+  }
+
+  select { cursor: pointer; }
+  input[type="range"] { width: 100px; cursor: pointer; }
+
+  .main-layout {
+    display: flex;
+    gap: 16px;
+    padding: 16px;
+    max-width: 1400px;
+    margin: 0 auto;
+  }
+
+  .canvas-wrap {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+  }
+
+  canvas {
+    border: 1px solid #222244;
+    border-radius: 8px;
+    background: #050510;
+    cursor: crosshair;
+    image-rendering: pixelated;
+  }
+
+  .info-panel {
+    width: 320px;
+    min-width: 280px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .card {
+    background: linear-gradient(135deg, #12122a, #16163a);
+    border: 1px solid #222255;
+    border-radius: 10px;
+    padding: 14px;
+  }
+
+  .card h3 {
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: #a78bfa;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 8px;
+    border-bottom: 1px solid #222255;
+    padding-bottom: 6px;
+  }
+
+  .stat-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 3px 0;
+    font-size: 0.8rem;
+  }
+
+  .stat-label { color: #888; }
+
+  .stat-value {
+    font-family: 'JetBrains Mono', monospace;
+    font-weight: 700;
+    color: #60a5fa;
+  }
+
+  .legend-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 3px 0;
+    font-size: 0.78rem;
+  }
+
+  .legend-dot {
+    width: 14px;
+    height: 14px;
+    border-radius: 3px;
+    flex-shrink: 0;
+  }
+
+  .hover-info {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.78rem;
+    min-height: 80px;
+    color: #ccc;
+    line-height: 1.6;
+  }
+
+  .hover-info .prime { color: #facc15; font-weight: 700; }
+  .hover-info .semi { color: #f472b6; font-weight: 700; }
+  .hover-info .comp { color: #555; }
+
+  .insight {
+    background: #1a1a10;
+    border: 1px solid #444422;
+    border-radius: 8px;
+    padding: 10px 12px;
+    font-size: 0.75rem;
+    color: #cccc88;
+    line-height: 1.5;
+  }
+
+  .insight strong { color: #facc15; }
+
+  @media (max-width: 900px) {
+    .main-layout { flex-direction: column; align-items: center; }
+    .info-panel { width: 100%; max-width: 600px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <h1>Curva de Hilbert × Primos</h1>
+  <p>Projeção dimensional de ζ(s) — primos como átomos no espaço 2D</p>
+</div>
+
+<div class="controls">
+  <div class="control-group">
+    <label>Ordem:</label>
+    <select id="orderSelect">
+      <option value="4">4 (256)</option>
+      <option value="5" selected>5 (1024)</option>
+      <option value="6">6 (4096)</option>
+      <option value="7">7 (16384)</option>
+      <option value="8">8 (65536)</option>
+    </select>
+  </div>
+  <div class="control-group">
+    <label>Colorir:</label>
+    <select id="colorMode">
+      <option value="type">Tipo (primo/semi/composto)</option>
+      <option value="omega">Ω(n) — nº fatores</option>
+      <option value="mod6">Resíduo mod 6</option>
+      <option value="mod30">Resíduo mod 30</option>
+      <option value="gap">Gap ao próximo primo</option>
+      <option value="mobius">Möbius μ(n)</option>
+    </select>
+  </div>
+  <div class="control-group">
+    <label>Hilbert curve:</label>
+    <input type="checkbox" id="showCurve">
+  </div>
+  <div class="control-group">
+    <label>Offset:</label>
+    <input type="range" id="offsetRange" min="0" max="1000" value="0">
+    <span id="offsetVal" style="font-family: monospace; font-size: 0.75rem; min-width: 30px;">0</span>
+  </div>
+</div>
+
+<div class="main-layout">
+  <div class="canvas-wrap">
+    <canvas id="canvas" width="640" height="640"></canvas>
+  </div>
+  <div class="info-panel">
+    <div class="card">
+      <h3>🔍 Hover Info</h3>
+      <div class="hover-info" id="hoverInfo">Passe o mouse sobre o canvas para inspecionar números.</div>
+    </div>
+    <div class="card">
+      <h3>📊 Estatísticas</h3>
+      <div id="statsContent"></div>
+    </div>
+    <div class="card">
+      <h3>🎨 Legenda</h3>
+      <div id="legendContent"></div>
+    </div>
+    <div class="card">
+      <h3>💡 Observações</h3>
+      <div class="insight" id="insightContent">Selecione um modo de coloração para ver as observações.</div>
+    </div>
+  </div>
+</div>
+
+<script>
+// === MATH CORE ===
+function sieve(limit) {
+  const s = new Uint8Array(limit + 1);
+  for (let i = 2; i * i <= limit; i++) {
+    if (!s[i]) for (let j = i * i; j <= limit; j += i) s[j] = 1;
+  }
+  return s;
+}
+
+function factorize(n) {
+  const factors = [];
+  for (let p = 2; p * p <= n; p++) {
+    while (n % p === 0) { factors.push(p); n /= p; }
+  }
+  if (n > 1) factors.push(n);
+  return factors;
+}
+
+function bigOmega(n) { return factorize(n).length; }
+
+function mobius(n) {
+  const f = factorize(n);
+  const s = new Set(f);
+  if (s.size !== f.length) return 0; // has square factor
+  return f.length % 2 === 0 ? 1 : -1;
+}
+
+// === HILBERT CURVE ===
+function d2xy(order, d) {
+  const n = 1 << order;
+  let x = 0, y = 0, rx, ry, s, t = d;
+  for (s = 1; s < n; s *= 2) {
+    rx = 1 & (t / 2);
+    ry = 1 & (t ^ rx);
+    if (ry === 0) {
+      if (rx === 1) { x = s - 1 - x; y = s - 1 - y; }
+      [x, y] = [y, x];
+    }
+    x += s * rx;
+    y += s * ry;
+    t = Math.floor(t / 4);
+  }
+  return [x, y];
+}
+
+function xy2d(order, x, y) {
+  const n = 1 << order;
+  let d = 0, rx, ry, s;
+  for (s = n / 2; s > 0; s = Math.floor(s / 2)) {
+    rx = (x & s) > 0 ? 1 : 0;
+    ry = (y & s) > 0 ? 1 : 0;
+    d += s * s * ((3 * rx) ^ ry);
+    if (ry === 0) {
+      if (rx === 1) { x = s - 1 - x; y = s - 1 - y; }
+      [x, y] = [y, x];
+    }
+  }
+  return d;
+}
+
+// === COLOR SCHEMES ===
+const COLORS = {
+  prime:     '#facc15',
+  twin:      '#ff6b35',
+  semiprime: '#f472b6',
+  composite: '#111122',
+  three_ap:  '#8b5cf6',
+  bg:        '#050510',
+};
+
+function hslToRgb(h, s, l) {
+  s /= 100; l /= 100;
+  const k = n => (n + h / 30) % 12;
+  const a = s * Math.min(l, 1 - l);
+  const f = n => l - a * Math.max(-1, Math.min(k(n) - 3, 9 - k(n), 1));
+  return [Math.round(f(0) * 255), Math.round(f(8) * 255), Math.round(f(4) * 255)];
+}
+
+function getColorType(n, isP, sieveArr) {
+  if (n < 2) return [10, 10, 18];
+  if (isP) return [250, 204, 21]; // yellow
+  const om = bigOmega(n);
+  if (om === 2) return [244, 114, 182]; // pink
+  if (om === 3) return [139, 92, 246]; // purple
+  return [20, 20, 40]; // dark
+}
+
+function getColorOmega(n) {
+  if (n < 2) return [10, 10, 18];
+  const om = bigOmega(n);
+  const colors = [
+    [10, 10, 18],   // 0
+    [250, 204, 21], // Ω=1 prime (yellow)
+    [244, 114, 182],// Ω=2 (pink)
+    [139, 92, 246], // Ω=3 (purple)
+    [96, 165, 250], // Ω=4 (blue)
+    [52, 211, 153], // Ω=5 (teal)
+    [251, 146, 60], // Ω=6 (orange)
+  ];
+  return colors[Math.min(om, 6)];
+}
+
+function getColorMod6(n) {
+  const r = n % 6;
+  const map = {
+    0: [30, 10, 10],
+    1: [250, 204, 21],  // spoke
+    2: [30, 30, 50],
+    3: [30, 30, 50],
+    4: [30, 30, 50],
+    5: [96, 165, 250],  // spoke
+  };
+  return map[r];
+}
+
+function getColorMod30(n) {
+  const r = n % 30;
+  const spokes30 = [1, 7, 11, 13, 17, 19, 23, 29];
+  if (spokes30.includes(r)) {
+    const idx = spokes30.indexOf(r);
+    return hslToRgb((idx / 8) * 360, 80, 55);
+  }
+  return [15, 15, 25];
+}
+
+function getColorMobius(n) {
+  if (n < 2) return [10, 10, 18];
+  const m = mobius(n);
+  if (m === 1) return [96, 165, 250];   // blue (even # prime factors, sq-free)
+  if (m === -1) return [250, 204, 21];  // yellow (odd # prime factors, sq-free)
+  return [30, 10, 10];                  // dark red (has square factor)
+}
+
+// === MAIN RENDER ===
+const canvas = document.getElementById('canvas');
+const ctx = canvas.getContext('2d');
+
+let currentOrder = 5;
+let currentMode = 'type';
+let currentOffset = 0;
+let primeGaps = [];
+
+function render() {
+  const order = currentOrder;
+  const n = 1 << order;
+  const total = n * n;
+  const offset = currentOffset;
+  const limit = offset + total + 100;
+
+  const sieveArr = sieve(limit);
+  const cellSize = canvas.width / n;
+
+  // Precompute prime list for gaps
+  const primeList = [];
+  for (let i = 2; i <= limit; i++) if (!sieveArr[i]) primeList.push(i);
+
+  // Gap lookup
+  const gapMap = new Map();
+  for (let i = 0; i < primeList.length - 1; i++) {
+    gapMap.set(primeList[i], primeList[i + 1] - primeList[i]);
+  }
+
+  const imageData = ctx.createImageData(canvas.width, canvas.height);
+  const data = imageData.data;
+
+  let primeCount = 0, semiCount = 0, twinCount = 0;
+
+  for (let d = 0; d < total; d++) {
+    const num = d + offset + 1; // start from 1
+    const [hx, hy] = d2xy(order, d);
+    const isP = num >= 2 && !sieveArr[num];
+
+    if (isP) primeCount++;
+    if (num >= 2 && bigOmega(num) === 2) semiCount++;
+    if (isP && gapMap.get(num) === 2) twinCount++;
+
+    let color;
+    switch (currentMode) {
+      case 'type': color = getColorType(num, isP, sieveArr); break;
+      case 'omega': color = getColorOmega(num); break;
+      case 'mod6': color = getColorMod6(num); break;
+      case 'mod30': color = getColorMod30(num); break;
+      case 'mobius': color = getColorMobius(num); break;
+      case 'gap':
+        if (isP) {
+          const g = gapMap.get(num) || 0;
+          color = g <= 2 ? [255, 100, 50] : g <= 6 ? [250, 204, 21] : hslToRgb(200 + Math.min(g, 40) * 3, 70, 40);
+        } else {
+          color = [12, 12, 20];
+        }
+        break;
+      default: color = [10, 10, 18];
+    }
+
+    // Fill pixel block
+    const px = Math.floor(hx * cellSize);
+    const py = Math.floor(hy * cellSize);
+    const pw = Math.ceil(cellSize);
+    const ph = Math.ceil(cellSize);
+    for (let dy = 0; dy < ph && (py + dy) < canvas.height; dy++) {
+      for (let dx = 0; dx < pw && (px + dx) < canvas.width; dx++) {
+        const idx = ((py + dy) * canvas.width + (px + dx)) * 4;
+        data[idx] = color[0];
+        data[idx + 1] = color[1];
+        data[idx + 2] = color[2];
+        data[idx + 3] = 255;
+      }
+    }
+  }
+
+  ctx.putImageData(imageData, 0, 0);
+
+  // Draw curve overlay
+  if (document.getElementById('showCurve').checked && order <= 6) {
+    ctx.strokeStyle = 'rgba(255,255,255,0.15)';
+    ctx.lineWidth = 0.5;
+    ctx.beginPath();
+    for (let d = 0; d < total; d++) {
+      const [hx, hy] = d2xy(order, d);
+      const x = (hx + 0.5) * cellSize;
+      const y = (hy + 0.5) * cellSize;
+      if (d === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+    }
+    ctx.stroke();
+  }
+
+  // Stats
+  const density = (primeCount / total * 100).toFixed(2);
+  const semiDensity = (semiCount / total * 100).toFixed(2);
+  const pnt = (100 / Math.log(offset + total / 2 + 1)).toFixed(2);
+  document.getElementById('statsContent').innerHTML = `
+    <div class="stat-row"><span class="stat-label">Intervalo</span><span class="stat-value">[${offset + 1}, ${offset + total}]</span></div>
+    <div class="stat-row"><span class="stat-label">Primos</span><span class="stat-value">${primeCount} (${density}%)</span></div>
+    <div class="stat-row"><span class="stat-label">Semi-primos</span><span class="stat-value">${semiCount} (${semiDensity}%)</span></div>
+    <div class="stat-row"><span class="stat-label">Twin primes</span><span class="stat-value">${twinCount}</span></div>
+    <div class="stat-row"><span class="stat-label">PNT predição</span><span class="stat-value">~${pnt}%</span></div>
+    <div class="stat-row"><span class="stat-label">6/π² (ζ(2))</span><span class="stat-value">${(6 / Math.PI / Math.PI * 100).toFixed(2)}%</span></div>
+  `;
+
+  // Legend
+  const legends = {
+    type: [
+      ['#facc15', 'Primo (ζ(2) fundo)'],
+      ['#f472b6', 'Semi-primo (ζ(3) fundo)'],
+      ['#8b5cf6', '3-almost prime (ζ(4))'],
+      ['#111122', 'Composto (4+ fatores)'],
+    ],
+    omega: [
+      ['#facc15', 'Ω=1 (primo)'], ['#f472b6', 'Ω=2'], ['#8b5cf6', 'Ω=3'],
+      ['#60a5fa', 'Ω=4'], ['#34d399', 'Ω=5'], ['#fb923c', 'Ω=6+'],
+    ],
+    mod6: [['#facc15', 'n ≡ 1 (mod 6) — spoke'], ['#60a5fa', 'n ≡ 5 (mod 6) — spoke'], ['#1e1e32', 'Outros (eliminados)']],
+    mod30: [['', '8 spokes de P₃# = 30'], ['', 'Cada spoke com cor única'], ['#0f0f19', 'Não-spokes (eliminados)']],
+    gap: [['#ff6432', 'Gap ≤ 2 (twin)'], ['#facc15', 'Gap 3-6'], ['#3366aa', 'Gap > 6']],
+    mobius: [['#60a5fa', 'μ(n) = +1 (topo)'], ['#facc15', 'μ(n) = −1 (fundo)'], ['#1e0a0a', 'μ(n) = 0 (quadrado)']],
+  };
+
+  const leg = legends[currentMode] || [];
+  document.getElementById('legendContent').innerHTML = leg.map(([c, t]) =>
+    `<div class="legend-item"><div class="legend-dot" style="background:${c || '#555'}"></div>${t}</div>`
+  ).join('');
+
+  // Insights
+  const insights = {
+    type: `<strong>Hierarquia ζ(k):</strong> Amarelo = átomos (primos, ζ(2)). Rosa = moléculas binárias (semi-primos, ζ(3)). Roxo = trimoléculas (ζ(4)). A curva de Hilbert preserva localidade: primos próximos na reta ficam próximos no 2D.`,
+    omega: `<strong>Camadas de excitação:</strong> Cada cor = um nível de Ω(n). Note como Ω=1 (primos) se rarefaz e Ω=2 (semi-primos) se adensa — a transição ζ(2)→ζ(3) visível.`,
+    mod6: `<strong>Roda P₂# = 6:</strong> Apenas 2 spokes (1 e 5) podem conter primos > 3. A curva de Hilbert revela a estrutura modular: os spokes formam <strong>canais</strong> visíveis.`,
+    mod30: `<strong>Roda P₃# = 30:</strong> 8 spokes com cores distintas. Observe os padrões de entrelaçamento — a topologia toroidal T² do CRT torna-se visível como uma malha 2D.`,
+    gap: `<strong>Gaps:</strong> Laranja = twins (gap=2, "fundo dos fundos"). Amarelo = gaps pequenos. Azul = gaps grandes. A distribuição espacial dos twins na curva de Hilbert revela clustering.`,
+    mobius: `<strong>Topos vs Fundos:</strong> Azul = μ=+1 (topos, square-free par). Amarelo = μ=−1 (fundos, square-free ímpar). Vermelho escuro = μ=0 (tem fator quadrado, ~39.2% = 1−6/π²).`,
+  };
+  document.getElementById('insightContent').innerHTML = insights[currentMode] || '';
+}
+
+// === HOVER ===
+canvas.addEventListener('mousemove', (e) => {
+  const rect = canvas.getBoundingClientRect();
+  const mx = e.clientX - rect.left;
+  const my = e.clientY - rect.top;
+  const order = currentOrder;
+  const n = 1 << order;
+  const cellSize = canvas.width / n;
+
+  const hx = Math.floor(mx / cellSize);
+  const hy = Math.floor(my / cellSize);
+
+  if (hx < 0 || hx >= n || hy < 0 || hy >= n) return;
+
+  const d = xy2d(order, hx, hy);
+  const num = d + currentOffset + 1;
+  const limit = currentOffset + n * n + 100;
+  const sieveArr = sieve(Math.min(limit, 100000));
+  const isP = num >= 2 && num < sieveArr.length && !sieveArr[num];
+  const factors = factorize(num);
+  const om = factors.length;
+  const mu = mobius(num);
+
+  const cls = isP ? 'prime' : om === 2 ? 'semi' : 'comp';
+  const typeName = isP ? 'PRIMO' : om === 2 ? 'SEMI-PRIMO' : `${om}-almost prime`;
+
+  document.getElementById('hoverInfo').innerHTML = `
+    <span class="${cls}">n = ${num.toLocaleString()}</span>
+    <br>Tipo: <span class="${cls}">${typeName}</span>
+    <br>Ω(n) = ${om} | μ(n) = ${mu > 0 ? '+' : ''}${mu}
+    <br>Fatores: ${factors.join(' × ')}
+    <br>mod 6 = ${num % 6} | mod 30 = ${num % 30}
+    <br>Hilbert: d=${d} → (${hx}, ${hy})
+  `;
+});
+
+// === EVENT HANDLERS ===
+document.getElementById('orderSelect').addEventListener('change', (e) => {
+  currentOrder = parseInt(e.target.value);
+  render();
+});
+
+document.getElementById('colorMode').addEventListener('change', (e) => {
+  currentMode = e.target.value;
+  render();
+});
+
+document.getElementById('showCurve').addEventListener('change', render);
+
+document.getElementById('offsetRange').addEventListener('input', (e) => {
+  currentOffset = parseInt(e.target.value) * 100;
+  document.getElementById('offsetVal').textContent = currentOffset;
+  render();
+});
+
+// Initial render
+render();
+</script>
+</body>
+</html>

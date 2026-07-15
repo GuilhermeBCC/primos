@@ -1,0 +1,60 @@
+╔═══════════════════════════════════════════════════════════════╗
+║  M2 EC via Schoof C++                                      ║
+╚═══════════════════════════════════════════════════════════════╝
+
+  Profile: lmfdb_12528a1
+  Curve:   y^2=x^3-387x+2930
+  Role:    zeros/L-function ground-truth baseline
+  Mode:    smoke
+  N:       12528
+  MAX_P:   100000
+
+[GROUND_TRUTH] LMFDB 12528.a1 Frobenius traces
+  p=5   expected=-4   got=-4   PASS
+  p=7   expected=-2   got=-2   PASS
+  p=11  expected=-6   got=-6   PASS
+  p=13  expected=5    got=5    PASS
+  p=17  expected=3    got=3    PASS
+  p=19  expected=-3   got=-3   PASS
+  p=23  expected=-5   got=-5   PASS
+  p=31  expected=-3   got=-3   PASS
+  p=37  expected=4    got=4    PASS
+  p=41  expected=3    got=3    PASS
+  p=43  expected=5    got=5    PASS
+  p=47  expected=12   got=12   PASS
+  p=53  expected=-14  got=-14  PASS
+  p=59  expected=-11  got=-11  PASS
+  p=61  expected=0    got=0    PASS
+  p=67  expected=-6   got=-6   PASS
+  p=71  expected=9    got=9    PASS
+  p=73  expected=14   got=14   PASS
+  p=79  expected=8    got=8    PASS
+  p=83  expected=15   got=15   PASS
+  p=89  expected=-6   got=-6   PASS
+  p=97  expected=14   got=14   PASS
+[GROUND_TRUTH] 22/22 PASS
+
+  Small primes: 66 (up to 318)
+  Small primes done: 66 primes, S2=-1.37 (0.0s)
+  100.0% (9592 primes, 70.6s)
+
+  Total: 9592 primes, S2=-21.66
+  Tempo a_p: 70.6s
+  Drift μ = -0.00225860 per primo
+
+── M₂ DETRENDED ──
+  Janela       α=-0.10 α=+0.00 α=+0.10 α=+0.20 α=+0.30 α=+0.40 α=+0.50  n
+  [500,1443]     140.1    37.1     9.9     2.6     0.7     0.2     0.1 117
+  [1443,4163]   1551.5   315.4    64.3    13.1     2.7     0.6     0.1 182
+  [4163,12011] 14186.4  2350.1   390.5    65.1    10.9     1.8     0.3 200
+  [12011,34657]  9050.6  1234.9   169.2    23.3     3.2     0.4     0.1 200
+  [34657,100000]  9073.8  1042.8   120.1    13.9     1.6     0.2     0.0 199
+
+── θ_eff GLOBAL (Detrended) ──
+  α=-0.1725 → θ_EC=0.3275 (CV=0.7577)
+
+╔═══════════════════════════════════════════════════════════════╗
+║  M2 EC profile: lmfdb_12528a1                                ║
+║  θ_Riemann  (ψ-x, ζ(s)):       0.503 ± 0.019               ║
+║  θ_EC      (Σ a_p/√p):          0.327 ± 0.758               ║
+╚═══════════════════════════════════════════════════════════════╝

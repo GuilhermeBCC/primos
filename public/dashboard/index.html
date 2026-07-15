@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Primorial Dilation Framework | Live Telemetry</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="app">
+        <header class="glass-panel">
+            <div class="logo">
+                <span class="glow-text">PRIMORIAL DILATION</span>
+                <span class="sub-logo">TELEMETRY DASHBOARD</span>
+            </div>
+            <div class="header-stats">
+                <div class="stat-badge">
+                    <span class="label">STATUS</span>
+                    <span class="value success">ONLINE</span>
+                </div>
+                <div class="stat-badge">
+                    <span class="label">FRAMEWORK</span>
+                    <span class="value">ζ(2) CORE</span>
+                </div>
+            </div>
+        </header>
+
+        <main class="dashboard-grid">
+            <!-- Central Visualization: Elevação Quadrática -->
+            <section class="panel glass-panel hero-panel">
+                <div class="panel-header">
+                    <h2>Elevação Quadrática <span class="math">X → X²</span></h2>
+                    <div class="live-indicator"></div>
+                </div>
+                <div class="canvas-container">
+                    <canvas id="elevationCanvas"></canvas>
+                    <div class="overlay-stats">
+                        <div class="overlay-stat">
+                            <span class="label">Horizonte X</span>
+                            <span class="value font-mono" id="val-x">0</span>
+                        </div>
+                        <div class="overlay-stat highlight">
+                            <span class="label">Projeção X²</span>
+                            <span class="value font-mono" id="val-x2">0</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Metrics: Thermodynamics -->
+            <section class="panel glass-panel metrics-panel">
+                <div class="panel-header">
+                    <h2>Termodinâmica dos Primos</h2>
+                </div>
+                <div class="metrics-grid">
+                    <div class="metric-card">
+                        <span class="label">Entropia (H)</span>
+                        <div class="value-container">
+                            <span class="value font-mono" id="val-entropy">0.000</span>
+                            <span class="unit">bits</span>
+                        </div>
+                        <div class="trend down">↓ Arrefecimento</div>
+                    </div>
+                    <div class="metric-card">
+                        <span class="label">Temperatura (T)</span>
+                        <div class="value-container">
+                            <span class="value font-mono" id="val-temp">0.00</span>
+                            <span class="unit">K</span>
+                        </div>
+                        <div class="trend up">↑ Aquecimento</div>
+                    </div>
+                    <div class="metric-card">
+                        <span class="label">Coeficiente Variação (CV)</span>
+                        <div class="value-container">
+                            <span class="value font-mono" id="val-cv">0.00</span>
+                        </div>
+                        <div class="progress-bar"><div class="fill" id="bar-cv"></div></div>
+                    </div>
+                    <div class="metric-card">
+                        <span class="label">SNR Cascata</span>
+                        <div class="value-container">
+                            <span class="value font-mono" id="val-snr">0.00</span>
+                            <span class="unit">dB</span>
+                        </div>
+                        <div class="progress-bar"><div class="fill" id="bar-snr"></div></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Zeta Zeros vs Geometric Constraint -->
+            <section class="panel glass-panel zeta-panel">
+                <div class="panel-header">
+                    <h2>Restrição Geométrica ζ(s)</h2>
+                </div>
+                <div class="canvas-container">
+                    <canvas id="zetaCanvas"></canvas>
+                </div>
+                <div class="panel-footer">
+                    <span>Transição Crítica: <strong class="glow-text">s = 2</strong> vs <strong class="glow-text-secondary">s = 1/2</strong></span>
+                </div>
+            </section>
+
+            <!-- GUE Spectrum -->
+            <section class="panel glass-panel gue-panel">
+                <div class="panel-header">
+                    <h2>Espectro GUE (Gallagher)</h2>
+                </div>
+                <div class="canvas-container">
+                    <canvas id="gueCanvas"></canvas>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

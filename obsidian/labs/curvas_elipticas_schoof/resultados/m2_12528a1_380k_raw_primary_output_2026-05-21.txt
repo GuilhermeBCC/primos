@@ -1,0 +1,41 @@
+╔═══════════════════════════════════════════════════════════════╗
+║  M2 EC via Schoof C++                                      ║
+╚═══════════════════════════════════════════════════════════════╝
+
+  Profile: lmfdb_12528a1
+  Curve:   y^2=x^3-387x+2930
+  Role:    zeros/L-function ground-truth baseline
+  Mode:    custom
+  Windows: 10 adaptive
+  N:       12528
+  MAX_P:   380000
+
+[GROUND_TRUTH] LMFDB 12528.a1 Frobenius traces
+  p=5   expected=-4   got=-4   PASS
+  p=7   expected=-2   got=-2   PASS
+  p=11  expected=-6   got=-6   PASS
+  p=13  expected=5    got=5    PASS
+  p=17  expected=3    got=3    PASS
+  p=19  expected=-3   got=-3   PASS
+  p=23  expected=-5   got=-5   PASS
+  p=31  expected=-3   got=-3   PASS
+  p=37  expected=4    got=4    PASS
+  p=41  expected=3    got=3    PASS
+  p=43  expected=5    got=5    PASS
+  p=47  expected=12   got=12   PASS
+  p=53  expected=-14  got=-14  PASS
+  p=59  expected=-11  got=-11  PASS
+  p=61  expected=0    got=0    PASS
+  p=67  expected=-6   got=-6   PASS
+  p=71  expected=9    got=9    PASS
+  p=73  expected=14   got=14   PASS
+  p=79  expected=8    got=8    PASS
+  p=83  expected=15   got=15   PASS
+  p=89  expected=-6   got=-6   PASS
+  p=97  expected=14   got=14   PASS
+[GROUND_TRUTH] 22/22 PASS
+
+  Small primes: 113 (up to 618)
+  Small primes done: 113 primes, S2=-7.37 (0.2s)
+  34.7% (12299 primes, 251.1s)
+  69.1% (23052 primes, 502.6s)

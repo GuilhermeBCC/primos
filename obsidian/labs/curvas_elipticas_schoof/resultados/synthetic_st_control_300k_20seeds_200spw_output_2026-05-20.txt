@@ -1,0 +1,17 @@
+[SYNTHETIC_ST_CONTROL]
+MAX_P=300000 windows=10 seeds=20 samples_per_window_target=200 primes=25997 events=26123 samples=1692
+window_sample_counts: 66 105 143 181 197 200 200 200 200 200
+criterion: mean_cv + sd_cv < 0.35 or pass_count>=16/20 for CV<0.35
+sigma=0.12 mean_cv=0.7378 sd=0.1961 range=[0.5271,1.2772] pass=0/20 FAIL
+sigma=0.16 mean_cv=0.8068 sd=0.2875 range=[0.5014,1.5769] pass=0/20 FAIL
+sigma=0.20 mean_cv=0.8577 sd=0.3382 range=[0.4857,1.7424] pass=0/20 FAIL
+sigma=0.24 mean_cv=0.8979 sd=0.3559 range=[0.4835,1.7962] pass=0/20 FAIL
+sigma=0.28 mean_cv=0.9297 sd=0.3588 range=[0.4838,1.8027] pass=0/20 FAIL
+[EMPIRICAL_WINDOW_CALIBRATION]
+method: leave-one-seed-out window z-score and q10-q90 empirical coverage
+criterion: mean_rms_z in [0.70,1.30] and mean_q10_q90_coverage>=0.70
+sigma=0.12 rms_z=1.0740 sd=0.3159 range=[0.5826,1.9597] qcov=0.8000 sd=0.1225 range=[0.5000,1.0000] PASS
+sigma=0.16 rms_z=1.0747 sd=0.3359 range=[0.5541,1.9376] qcov=0.8000 sd=0.1265 range=[0.5000,1.0000] PASS
+sigma=0.20 rms_z=1.0738 sd=0.3403 range=[0.5192,1.8009] qcov=0.8000 sd=0.1378 range=[0.4000,1.0000] PASS
+sigma=0.24 rms_z=1.0707 sd=0.3450 range=[0.4786,1.7410] qcov=0.8000 sd=0.1414 range=[0.5000,1.0000] PASS
+sigma=0.28 rms_z=1.0695 sd=0.3624 range=[0.4524,1.8254] qcov=0.8000 sd=0.1517 range=[0.4000,1.0000] PASS

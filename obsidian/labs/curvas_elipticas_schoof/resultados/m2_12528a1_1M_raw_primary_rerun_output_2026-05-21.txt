@@ -1,0 +1,81 @@
+╔═══════════════════════════════════════════════════════════════╗
+║  M2 EC via Schoof C++                                      ║
+╚═══════════════════════════════════════════════════════════════╝
+
+  Profile: lmfdb_12528a1
+  Curve:   y^2=x^3-387x+2930
+  Role:    zeros/L-function ground-truth baseline
+  Mode:    custom
+  Windows: 10 adaptive
+  N:       12528
+  MAX_P:   1000000
+
+[GROUND_TRUTH] LMFDB 12528.a1 Frobenius traces
+  p=5   expected=-4   got=-4   PASS
+  p=7   expected=-2   got=-2   PASS
+  p=11  expected=-6   got=-6   PASS
+  p=13  expected=5    got=5    PASS
+  p=17  expected=3    got=3    PASS
+  p=19  expected=-3   got=-3   PASS
+  p=23  expected=-5   got=-5   PASS
+  p=31  expected=-3   got=-3   PASS
+  p=37  expected=4    got=4    PASS
+  p=41  expected=3    got=3    PASS
+  p=43  expected=5    got=5    PASS
+  p=47  expected=12   got=12   PASS
+  p=53  expected=-14  got=-14  PASS
+  p=59  expected=-11  got=-11  PASS
+  p=61  expected=0    got=0    PASS
+  p=67  expected=-6   got=-6   PASS
+  p=71  expected=9    got=9    PASS
+  p=73  expected=14   got=14   PASS
+  p=79  expected=8    got=8    PASS
+  p=83  expected=15   got=15   PASS
+  p=89  expected=-6   got=-6   PASS
+  p=97  expected=14   got=14   PASS
+[GROUND_TRUTH] 22/22 PASS
+
+  a_p cache: obsidian/labs/curvas_elipticas_schoof/dados/ap_cache_lmfdb_12528a1.tsv loaded=78498 append=yes
+  Small primes: 168 (up to 1002)
+  Small primes done: 168 primes, S2=2.36 (0.1s)
+  13.2% (12333 primes, seg=0.0s hits=12165 misses=0 total=0.1s)
+  26.3% (23078 primes, seg=0.0s hits=10745 misses=0 total=0.1s)
+  39.4% (33415 primes, seg=0.0s hits=10337 misses=0 total=0.1s)
+  52.5% (43463 primes, seg=0.0s hits=10048 misses=0 total=0.1s)
+  65.6% (53296 primes, seg=0.0s hits=9833 misses=0 total=0.1s)
+  78.7% (63014 primes, seg=0.0s hits=9718 misses=0 total=0.1s)
+  91.9% (72628 primes, seg=0.0s hits=9614 misses=0 total=0.1s)
+  100.0% (78498 primes, seg=0.0s hits=5870 misses=0 total=0.1s)
+
+  Total: 78498 primes, S2=-7.83, LD_norm=-1018.71, power_events=204, smooth_events=78699
+  Tempo a_p: 0.1s
+  a_p cache stats: hits=78663 misses=0 stored=78498
+  Drift μ = -0.00009978 per primo
+  Log-derivative normalized drift μ_LD = -0.01297756 per primo
+
+── OBSERVABLE AUDIT: BAD LOCAL FACTORS ──
+  p=2 local_ap=+0 events=0 BAD
+  p=3 local_ap=+0 events=0 BAD
+  p=29 local_ap=+1 events=4 BAD
+  bad_local_primes=3 bad_local_events=4 base_events=78699 with_bad_events=78703
+  bad-local delta by sigma: 0.12(mean_abs=0.004351 max_abs=0.116091) 0.16(mean_abs=0.005881 max_abs=0.116101) 0.20(mean_abs=0.007392 max_abs=0.116105) 0.24(mean_abs=0.008849 max_abs=0.116108) 0.28(mean_abs=0.010240 max_abs=0.116109)
+  Smooth explicit log-window sigmas: 0.12(mean=-22.381459) 0.16(mean=-22.292568) 0.20(mean=-20.256409) 0.24(mean=-17.468553) 0.28(mean=-14.764129) events=78699 default_sigma=0.20
+  Synthetic Sato-Tate centered events=78699 (deterministic hash seed=0x12528a1)
+  Log drift fit: S2 ≈ a*pi(x) + b*pi(x)/log(x), a=+0.0264738475 b=-0.3300756220
+
+── CALIBRATED 12528.a1 VS SYNTHETIC NULL ──
+  real statistic: PRE-REGISTERED raw_logderivative EC prime powers / theoretical ST variance envelope
+  null: 20 deterministic Sato-Tate controls, paired by window and sigma
+  arch additive: none (pre-registered raw primary run)
+  criterion: rms_z in [0.70,1.30] and q10-q90 coverage>=0.70 in >=3 consecutive sigmas
+  observable_model=raw_logderivative
+  arch_variant=none
+  sigma  rms_z max_abs_z qcov  low_z high_z pass
+  0.12   0.7474 1.0936    0.8000  -0.347  -0.864 PASS
+  0.16   0.7328 1.0573    0.9000  -0.356  -0.845 PASS
+  0.20   0.7365 1.0949    0.8000  -0.370  -0.844 PASS
+  0.24   0.7594 1.1584    0.7000  -0.400  -0.847 PASS
+  0.28   0.7906 1.2143    0.7000  -0.435  -0.851 PASS
+  calibrated 12528 criterion (raw/none) >=3 consecutive => PASS (run=5)
+
+[RAW_PRIMARY] stopping after paired calibrated metric.

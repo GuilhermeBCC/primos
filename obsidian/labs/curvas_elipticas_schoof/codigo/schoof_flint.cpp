@@ -1,0 +1,608 @@
+/* ================================================================
+ * SCHOOF — FLINT-accelerated (FFT polynomial arithmetic)
+ * 
+ * Uses FLINT's fmpz_mod_poly for O(n log n) polynomial operations
+ * instead of naive O(n²). Expected speedup: ~200x for 256-bit primes.
+ * 
+ * Compile:
+ *   C:\msys64\mingw64\bin\g++ -O2 -o schoof_flint.exe schoof_flint.cpp \
+ *     -lflint -lgmp -lgmpxx -lpthread
+ * ================================================================ */
+
+#include <iostream>
+#include <vector>
+#include <chrono>
+#include <cstdlib>
+#include <gmpxx.h>
+
+extern "C" {
+#include <flint/flint.h>
+#include <flint/fmpz.h>
+#include <flint/fmpz_mod.h>
+#include <flint/fmpz_mod_poly.h>
+}
+
+using namespace std;
+using ZZ = mpz_class;
+
+/* ================================================================
+ * HELPER: Convert between GMP mpz and FLINT fmpz
+ * ================================================================ */
+static void mpz_to_fmpz(fmpz_t out, const ZZ& in) {
+    fmpz_set_mpz(out, in.get_mpz_t());
+}
+
+static ZZ fmpz_to_mpz(const fmpz_t in) {
+    ZZ result;
+    fmpz_get_mpz(result.get_mpz_t(), in);
+    return result;
+}
+
+/* ================================================================
+ * Poly wrapper around FLINT fmpz_mod_poly
+ * ================================================================ */
+struct FPoly {
+    fmpz_mod_poly_t poly;
+    const fmpz_mod_ctx_t* ctx;
+    bool owned;
+
+    FPoly(const fmpz_mod_ctx_t* c) : ctx(c), owned(true) {
+        fmpz_mod_poly_init(poly, *ctx);
+    }
+
+    FPoly(const FPoly& other) : ctx(other.ctx), owned(true) {
+        fmpz_mod_poly_init(poly, *ctx);
+        fmpz_mod_poly_set(poly, other.poly, *ctx);
+    }
+
+    FPoly& operator=(const FPoly& other) {
+        if (this != &other) {
+            ctx = other.ctx;
+            fmpz_mod_poly_set(poly, other.poly, *ctx);
+        }
+        return *this;
+    }
+
+    ~FPoly() { if (owned) fmpz_mod_poly_clear(poly, *ctx); }
+
+    slong deg() const { return fmpz_mod_poly_degree(poly, *ctx); }
+    bool is_zero() const { return fmpz_mod_poly_is_zero(poly, *ctx); }
+
+    void set_coeff(slong i, const ZZ& c) {
+        fmpz_t fc; fmpz_init(fc);
+        mpz_to_fmpz(fc, c);
+        fmpz_mod_poly_set_coeff_fmpz(poly, i, fc, *ctx);
+        fmpz_clear(fc);
+    }
+
+    ZZ get_coeff(slong i) const {
+        fmpz_t fc; fmpz_init(fc);
+        fmpz_mod_poly_get_coeff_fmpz(fc, poly, i, *ctx);
+        ZZ result = fmpz_to_mpz(fc);
+        fmpz_clear(fc);
+        return result;
+    }
+    
+    void set_x() {
+        fmpz_mod_poly_zero(poly, *ctx);
+        fmpz_t one; fmpz_init(one); fmpz_one(one);
+        fmpz_mod_poly_set_coeff_fmpz(poly, 1, one, *ctx);
+        fmpz_clear(one);
+    }
+};
+
+/* ================================================================
+ * DIVISION POLYNOMIALS
+ * ================================================================ */
+static vector<FPoly*> build_div_polys(const ZZ& a, const ZZ& b, const ZZ& p,
+                                       int max_l, const fmpz_mod_ctx_t& ctx) {
+    int n = max_l + 2;
+    vector<FPoly*> psi(n + 1, nullptr);
+    for (int i = 0; i <= n; i++) psi[i] = new FPoly(&ctx);
+
+    // psi[0] = 0
+    // psi[1] = 1
+    fmpz_t one_f; fmpz_init(one_f); fmpz_one(one_f);
+    fmpz_mod_poly_set_coeff_fmpz(psi[1]->poly, 0, one_f, ctx);
+    fmpz_clear(one_f);
+
+    // psi[2] = 2  (we omit 'y' factor, working with ψ²/y² when needed)
+    psi[2]->set_coeff(0, ZZ(2));
+
+    // psi[3] = 3x^4 + 6ax^2 + 12bx - a^2
+    psi[3]->set_coeff(4, ZZ(3) % p);
+    psi[3]->set_coeff(2, (6 * a) % p);
+    psi[3]->set_coeff(1, (12 * b) % p);
+    psi[3]->set_coeff(0, (-(a * a) % p + p) % p);
+
+    // psi[4] = 4(x^6 + 5ax^4 + 20bx^3 - 5a^2x^2 - 4abx - 8b^2 + a^3)
+    ZZ c4_6 = ZZ(4) % p;
+    ZZ c4_4 = (20 * a) % p;
+    ZZ c4_3 = (80 * b) % p;
+    ZZ c4_2 = ((-20 * a * a) % p + p) % p;
+    ZZ c4_1 = ((-16 * a * b) % p + p) % p;
+    ZZ c4_0 = ((-4 * a * a * a - 32 * b * b) % p + p) % p;
+    psi[4]->set_coeff(6, c4_6);
+    psi[4]->set_coeff(4, c4_4);
+    psi[4]->set_coeff(3, c4_3);
+    psi[4]->set_coeff(2, c4_2);
+    psi[4]->set_coeff(1, c4_1);
+    psi[4]->set_coeff(0, c4_0);
+
+    // f(x) = x^3 + ax + b
+    FPoly f(&ctx);
+    f.set_coeff(3, ZZ(1));
+    f.set_coeff(1, a % p);
+    f.set_coeff(0, b % p);
+
+    // f^2
+    FPoly f2(&ctx);
+    fmpz_mod_poly_mul(f2.poly, f.poly, f.poly, ctx);
+
+    // Recurrence: for m >= 3
+    // If m odd:  ψ_m = ψ_{k+2} · ψ_k³ - ψ_{k-1} · ψ_{k+1}³  where k=(m-1)/2
+    //   (multiplied by appropriate f powers based on parity of k)
+    // If m even: ψ_m = ψ_{m/2} · (ψ_{m/2+2}·ψ_{m/2-1}² - ψ_{m/2-2}·ψ_{m/2+1}²) / 2
+    
+    for (int m = 5; m <= n; m++) {
+        FPoly tmp1(&ctx), tmp2(&ctx), tmp3(&ctx), tmp4(&ctx);
+        
+        if (m % 2 == 1) {
+            int k = (m - 1) / 2;
+            // ψ_{k+2} · ψ_k³
+            fmpz_mod_poly_pow(tmp1.poly, psi[k]->poly, 3, ctx);
+            fmpz_mod_poly_mul(tmp2.poly, psi[k + 2]->poly, tmp1.poly, ctx);
+            // ψ_{k-1} · ψ_{k+1}³
+            fmpz_mod_poly_pow(tmp3.poly, psi[k + 1]->poly, 3, ctx);
+            fmpz_mod_poly_mul(tmp4.poly, psi[k - 1]->poly, tmp3.poly, ctx);
+            
+            if (k % 2 == 0) {
+                // k even: tmp2 * f^2 - tmp4
+                fmpz_mod_poly_mul(tmp1.poly, tmp2.poly, f2.poly, ctx);
+                fmpz_mod_poly_sub(psi[m]->poly, tmp1.poly, tmp4.poly, ctx);
+            } else {
+                // k odd: tmp2 - tmp4 * f^2
+                fmpz_mod_poly_mul(tmp1.poly, tmp4.poly, f2.poly, ctx);
+                fmpz_mod_poly_sub(psi[m]->poly, tmp2.poly, tmp1.poly, ctx);
+            }
+        } else {
+            int k = m / 2;
+            // ψ_{k+2}·ψ_{k-1}² - ψ_{k-2}·ψ_{k+1}²
+            fmpz_mod_poly_pow(tmp1.poly, psi[k - 1]->poly, 2, ctx);
+            fmpz_mod_poly_mul(tmp2.poly, psi[k + 2]->poly, tmp1.poly, ctx);
+            fmpz_mod_poly_pow(tmp3.poly, psi[k + 1]->poly, 2, ctx);
+            fmpz_mod_poly_mul(tmp4.poly, psi[k - 2]->poly, tmp3.poly, ctx);
+            fmpz_mod_poly_sub(tmp1.poly, tmp2.poly, tmp4.poly, ctx);
+            // * ψ_k / 2
+            fmpz_mod_poly_mul(tmp2.poly, tmp1.poly, psi[k]->poly, ctx);
+            // divide by 2
+            fmpz_t inv2; fmpz_init(inv2);
+            fmpz_t two_f; fmpz_init(two_f); fmpz_set_ui(two_f, 2);
+            fmpz_t p_f; fmpz_init(p_f); mpz_to_fmpz(p_f, p);
+            fmpz_invmod(inv2, two_f, p_f);
+            fmpz_mod_poly_scalar_mul_fmpz(psi[m]->poly, tmp2.poly, inv2, ctx);
+            fmpz_clear(inv2); fmpz_clear(two_f); fmpz_clear(p_f);
+        }
+    }
+    return psi;
+}
+
+/* ================================================================
+ * ELLIPTIC POINT in F_p[x]/(mod)
+ * ================================================================ */
+struct EcPt {
+    FPoly x, y;
+    bool inf, fail;
+    FPoly factor;
+    
+    EcPt(const fmpz_mod_ctx_t* ctx) : x(ctx), y(ctx), inf(false), fail(false), factor(ctx) {}
+    
+    static EcPt INF(const fmpz_mod_ctx_t* ctx) {
+        EcPt p(ctx);
+        p.inf = true;
+        return p;
+    }
+};
+
+/* Point addition in F_p[x]/(mod) */
+static EcPt pt_add(const EcPt& P, const EcPt& Q, 
+                    const FPoly& mod, const FPoly& f, const fmpz_mod_ctx_t& ctx) {
+    if (P.inf) return Q;
+    if (Q.inf) return P;
+    
+    EcPt result(&ctx);
+    FPoly dx(&ctx), dy(&ctx);
+    fmpz_mod_poly_sub(dx.poly, Q.x.poly, P.x.poly, ctx);
+    fmpz_mod_poly_rem(dx.poly, dx.poly, mod.poly, ctx);
+    
+    if (fmpz_mod_poly_is_zero(dx.poly, ctx)) {
+        // Same x: check if same point (double) or inverse
+        fmpz_mod_poly_add(dy.poly, P.y.poly, Q.y.poly, ctx);
+        fmpz_mod_poly_rem(dy.poly, dy.poly, mod.poly, ctx);
+        if (fmpz_mod_poly_is_zero(dy.poly, ctx)) {
+            return EcPt::INF(&ctx);
+        }
+        // Double: λ = (3x² + a) / (2y·f)
+        FPoly num(&ctx), den(&ctx);
+        fmpz_mod_poly_mul(num.poly, P.x.poly, P.x.poly, ctx);
+        fmpz_mod_poly_rem(num.poly, num.poly, mod.poly, ctx);
+        fmpz_t three_f; fmpz_init(three_f); fmpz_set_ui(three_f, 3);
+        fmpz_mod_poly_scalar_mul_fmpz(num.poly, num.poly, three_f, ctx);
+        fmpz_clear(three_f);
+        // + a
+        FPoly a_poly(&ctx);
+        // Get a from curve: coefficient 1 of f
+        ZZ a_val = f.get_coeff(1);
+        a_poly.set_coeff(0, a_val);
+        fmpz_mod_poly_add(num.poly, num.poly, a_poly.poly, ctx);
+        fmpz_mod_poly_rem(num.poly, num.poly, mod.poly, ctx);
+        // den = 2y·f
+        fmpz_t two_f; fmpz_init(two_f); fmpz_set_ui(two_f, 2);
+        fmpz_mod_poly_scalar_mul_fmpz(den.poly, P.y.poly, two_f, ctx);
+        fmpz_clear(two_f);
+        fmpz_mod_poly_mul(den.poly, den.poly, f.poly, ctx);
+        fmpz_mod_poly_rem(den.poly, den.poly, mod.poly, ctx);
+        
+        // Invert den mod mod
+        FPoly inv_den(&ctx), g(&ctx);
+        fmpz_mod_poly_gcd(g.poly, den.poly, mod.poly, ctx);
+        if (fmpz_mod_poly_degree(g.poly, ctx) > 0) {
+            result.fail = true;
+            fmpz_mod_poly_set(result.factor.poly, g.poly, ctx);
+            return result;
+        }
+        fmpz_mod_poly_invmod(inv_den.poly, den.poly, mod.poly, ctx);
+        
+        FPoly lam(&ctx);
+        fmpz_mod_poly_mul(lam.poly, num.poly, inv_den.poly, ctx);
+        fmpz_mod_poly_rem(lam.poly, lam.poly, mod.poly, ctx);
+        
+        // x3 = λ²·f - 2·Px
+        fmpz_mod_poly_mul(result.x.poly, lam.poly, lam.poly, ctx);
+        fmpz_mod_poly_mul(result.x.poly, result.x.poly, f.poly, ctx);
+        FPoly twoPx(&ctx);
+        fmpz_t two_f2; fmpz_init(two_f2); fmpz_set_ui(two_f2, 2);
+        fmpz_mod_poly_scalar_mul_fmpz(twoPx.poly, P.x.poly, two_f2, ctx);
+        fmpz_clear(two_f2);
+        fmpz_mod_poly_sub(result.x.poly, result.x.poly, twoPx.poly, ctx);
+        fmpz_mod_poly_rem(result.x.poly, result.x.poly, mod.poly, ctx);
+        
+        // y3 = λ·(Px - x3) - Py
+        FPoly diff(&ctx);
+        fmpz_mod_poly_sub(diff.poly, P.x.poly, result.x.poly, ctx);
+        fmpz_mod_poly_mul(result.y.poly, lam.poly, diff.poly, ctx);
+        fmpz_mod_poly_sub(result.y.poly, result.y.poly, P.y.poly, ctx);
+        fmpz_mod_poly_rem(result.y.poly, result.y.poly, mod.poly, ctx);
+        return result;
+    }
+    
+    // Different x: λ = (Qy - Py) / ((Qx - Px) · f)  ... wait
+    // Actually in our representation: points are (X, Y) where Y represents y/y_generic
+    // λ = dy / (dx · f) for the projective representation
+    // Simpler: λ = (Qy·Py_denom - Py·Qy_denom) / (dx)
+    // In our affine-in-x representation: λ = (Qy - Py) / (Qx - Px)
+    
+    // Invert dx
+    FPoly inv_dx(&ctx), g(&ctx);
+    fmpz_mod_poly_gcd(g.poly, dx.poly, mod.poly, ctx);
+    if (fmpz_mod_poly_degree(g.poly, ctx) > 0) {
+        result.fail = true;
+        fmpz_mod_poly_set(result.factor.poly, g.poly, ctx);
+        return result;
+    }
+    fmpz_mod_poly_invmod(inv_dx.poly, dx.poly, mod.poly, ctx);
+    
+    fmpz_mod_poly_sub(dy.poly, Q.y.poly, P.y.poly, ctx);
+    fmpz_mod_poly_rem(dy.poly, dy.poly, mod.poly, ctx);
+    
+    FPoly lam(&ctx);
+    fmpz_mod_poly_mul(lam.poly, dy.poly, inv_dx.poly, ctx);
+    fmpz_mod_poly_rem(lam.poly, lam.poly, mod.poly, ctx);
+    
+    // x3 = λ²·f - Px - Qx
+    fmpz_mod_poly_mul(result.x.poly, lam.poly, lam.poly, ctx);
+    fmpz_mod_poly_mul(result.x.poly, result.x.poly, f.poly, ctx);
+    fmpz_mod_poly_sub(result.x.poly, result.x.poly, P.x.poly, ctx);
+    fmpz_mod_poly_sub(result.x.poly, result.x.poly, Q.x.poly, ctx);
+    fmpz_mod_poly_rem(result.x.poly, result.x.poly, mod.poly, ctx);
+    
+    // y3 = λ·(Px - x3) - Py
+    FPoly diff(&ctx);
+    fmpz_mod_poly_sub(diff.poly, P.x.poly, result.x.poly, ctx);
+    fmpz_mod_poly_mul(result.y.poly, lam.poly, diff.poly, ctx);
+    fmpz_mod_poly_sub(result.y.poly, result.y.poly, P.y.poly, ctx);
+    fmpz_mod_poly_rem(result.y.poly, result.y.poly, mod.poly, ctx);
+    return result;
+}
+
+/* Scalar multiplication */
+static EcPt pt_mul(int k, const EcPt& P, const FPoly& mod, const FPoly& f,
+                   const fmpz_mod_ctx_t& ctx) {
+    if (k == 0 || P.inf) return EcPt::INF(&ctx);
+    EcPt R = EcPt::INF(&ctx);
+    EcPt Q = P;
+    int n = abs(k);
+    while (n > 0) {
+        if (n & 1) {
+            R = pt_add(R, Q, mod, f, ctx);
+            if (R.fail) return R;
+        }
+        n >>= 1;
+        if (n > 0) {
+            Q = pt_add(Q, Q, mod, f, ctx);
+            if (Q.fail) return Q;
+        }
+    }
+    return R;
+}
+
+/* ================================================================
+ * SCHOOF ALGORITHM (FLINT-accelerated)
+ * ================================================================ */
+ZZ schoof(const ZZ& a, const ZZ& b, const ZZ& p) {
+    // Initialize FLINT modular context
+    fmpz_mod_ctx_t ctx;
+    fmpz_t p_f; fmpz_init(p_f);
+    mpz_to_fmpz(p_f, p);
+    fmpz_mod_ctx_init(ctx, p_f);
+
+    // f(x) = x³ + ax + b
+    FPoly f(&ctx);
+    f.set_coeff(3, ZZ(1));
+    f.set_coeff(1, ((a % p) + p) % p);
+    f.set_coeff(0, ((b % p) + p) % p);
+
+    // ℓ=2: t ≡ 0 or 1 mod 2
+    // gcd(x^p - x, x^3 + ax + b) == 1 => t ≡ 1 mod 2, else t ≡ 0
+    auto t0_l2 = chrono::steady_clock::now();
+    FPoly xpoly(&ctx);
+    xpoly.set_x();
+    
+    // Compute x^p mod f using FLINT's optimized powmod
+    FPoly xp(&ctx);
+    fmpz_t p_exp; fmpz_init(p_exp);
+    mpz_to_fmpz(p_exp, p);
+    fmpz_mod_poly_powmod_fmpz_binexp(xp.poly, xpoly.poly, p_exp, f.poly, ctx);
+    
+    FPoly xp_minus_x(&ctx);
+    fmpz_mod_poly_sub(xp_minus_x.poly, xp.poly, xpoly.poly, ctx);
+    
+    FPoly g_l2(&ctx);
+    fmpz_mod_poly_gcd(g_l2.poly, xp_minus_x.poly, f.poly, ctx);
+    
+    int t_2 = (fmpz_mod_poly_degree(g_l2.poly, ctx) > 0) ? 0 : 1;
+    double el_l2 = chrono::duration<double>(chrono::steady_clock::now() - t0_l2).count();
+    cout << "  l=2: t=" << t_2 << " [" << el_l2 << "s]" << endl;
+    
+    vector<pair<ZZ, ZZ>> t_mods;
+    t_mods.push_back({ZZ(t_2), ZZ(2)});
+
+    // Determine primes needed
+    vector<int> primes;
+    ZZ prod(2);
+    ZZ bound = 4 * sqrt(p);  // Hasse bound
+    for (int n = 3; ; n++) {
+        bool is_p = true;
+        for (int d = 2; d * d <= n; d++) if (n % d == 0) { is_p = false; break; }
+        if (!is_p) continue;
+        primes.push_back(n);
+        prod *= n;
+        if (prod > bound) break;
+    }
+    int max_l = primes.back();
+    cout << "  Primes needed: " << primes.size() + 1 << " (max l=" << max_l << ")" << endl;
+
+    // Build division polynomials
+    auto t0_div = chrono::steady_clock::now();
+    auto psi = build_div_polys(a, b, p, max_l, ctx);
+    double el_div = chrono::duration<double>(chrono::steady_clock::now() - t0_div).count();
+    cout << "  Building div polys up to psi_" << max_l + 2 << "... [" << el_div << "s]" << endl;
+
+    // Precompute inverse of f for powmod_preinv
+    FPoly finv(&ctx);
+
+    // For each prime ℓ
+    for (int l : primes) {
+        auto t0_l = chrono::steady_clock::now();
+        FPoly& psi_l = *psi[l];
+        int q_l = mpz_fdiv_ui(p.get_mpz_t(), l);
+        bool found = false;
+        FPoly mod(&ctx);
+        fmpz_mod_poly_set(mod.poly, psi_l.poly, ctx);
+
+        for (int attempt = 0; attempt < 10; attempt++) {
+            if (fmpz_mod_poly_degree(mod.poly, ctx) < 1) break;
+
+            cerr << "  l=" << l << " att" << attempt 
+                 << ": computing Frobenius (mod.deg=" << fmpz_mod_poly_degree(mod.poly, ctx)
+                 << ")..." << flush;
+
+            // Precompute inverse of mod for faster powmod
+            FPoly mod_inv(&ctx);
+            fmpz_mod_poly_reverse(mod_inv.poly, mod.poly, 
+                                   fmpz_mod_poly_degree(mod.poly, ctx) + 1, ctx);
+            fmpz_mod_poly_inv_series(mod_inv.poly, mod_inv.poly,
+                                      fmpz_mod_poly_degree(mod.poly, ctx) + 1, ctx);
+
+            // x^p mod ψ_ℓ — THE KEY OPERATION, now FFT-accelerated!
+            FPoly Xphi(&ctx);
+            fmpz_mod_poly_powmod_x_fmpz_preinv(Xphi.poly, p_exp, mod.poly, mod_inv.poly, ctx);
+            
+            // y^p = f^{(p-1)/2} mod ψ_ℓ
+            FPoly Yphi(&ctx);
+            fmpz_t p_half; fmpz_init(p_half);
+            ZZ ph = (p - 1) / 2;
+            mpz_to_fmpz(p_half, ph);
+            fmpz_mod_poly_powmod_fmpz_binexp_preinv(Yphi.poly, f.poly, p_half, 
+                                                      mod.poly, mod_inv.poly, ctx);
+            
+            // x^{p²} mod ψ_ℓ
+            FPoly Xphi2(&ctx);
+            fmpz_t pp; fmpz_init(pp);
+            ZZ p_sq = p * p;
+            mpz_to_fmpz(pp, p_sq);
+            fmpz_mod_poly_powmod_x_fmpz_preinv(Xphi2.poly, pp, mod.poly, mod_inv.poly, ctx);
+            
+            // y^{p²}/y = f^{(p²-1)/2}
+            FPoly Yphi2(&ctx);
+            fmpz_t pp_half; fmpz_init(pp_half);
+            ZZ pph = (p_sq - 1) / 2;
+            mpz_to_fmpz(pp_half, pph);
+            fmpz_mod_poly_powmod_fmpz_binexp_preinv(Yphi2.poly, f.poly, pp_half,
+                                                      mod.poly, mod_inv.poly, ctx);
+            
+            fmpz_clear(p_half); fmpz_clear(pp); fmpz_clear(pp_half);
+            cerr << " done" << endl;
+
+            EcPt Pphi(&ctx), Pphi2(&ctx), Pgen(&ctx);
+            fmpz_mod_poly_set(Pphi.x.poly, Xphi.poly, ctx);
+            fmpz_mod_poly_set(Pphi.y.poly, Yphi.poly, ctx);
+            fmpz_mod_poly_set(Pphi2.x.poly, Xphi2.poly, ctx);
+            fmpz_mod_poly_set(Pphi2.y.poly, Yphi2.poly, ctx);
+            Pgen.x.set_x();
+            fmpz_t one_c; fmpz_init(one_c); fmpz_one(one_c);
+            fmpz_mod_poly_set_coeff_fmpz(Pgen.y.poly, 0, one_c, ctx);
+            fmpz_clear(one_c);
+
+            // [q mod ℓ]P
+            EcPt qP = (q_l == 0) ? EcPt::INF(&ctx) : pt_mul(q_l, Pgen, mod, f, ctx);
+            if (qP.fail) {
+                FPoly g(&ctx);
+                fmpz_mod_poly_gcd(g.poly, qP.factor.poly, mod.poly, ctx);
+                if (fmpz_mod_poly_degree(g.poly, ctx) > 0 && 
+                    fmpz_mod_poly_degree(g.poly, ctx) < fmpz_mod_poly_degree(mod.poly, ctx)) {
+                    FPoly rem(&ctx);
+                    fmpz_mod_poly_divrem(mod.poly, rem.poly, mod.poly, g.poly, ctx);
+                } else break;
+                continue;
+            }
+
+            // LHS = φ²(P) + [q mod ℓ]P
+            EcPt LHS = pt_add(Pphi2, qP, mod, f, ctx);
+            if (LHS.fail) {
+                FPoly g(&ctx);
+                fmpz_mod_poly_gcd(g.poly, LHS.factor.poly, mod.poly, ctx);
+                if (fmpz_mod_poly_degree(g.poly, ctx) > 0 && 
+                    fmpz_mod_poly_degree(g.poly, ctx) < fmpz_mod_poly_degree(mod.poly, ctx)) {
+                    FPoly rem(&ctx);
+                    fmpz_mod_poly_divrem(mod.poly, rem.poly, mod.poly, g.poly, ctx);
+                } else break;
+                continue;
+            }
+
+            double el = chrono::duration<double>(chrono::steady_clock::now() - t0_l).count();
+
+            if (LHS.inf) {
+                t_mods.push_back({ZZ(0), ZZ(l)});
+                found = true;
+                cout << "  l=" << l << ": t=0 (mod " << l << ")  [deg=" << psi_l.deg()
+                     << ", " << el << "s]" << endl;
+                break;
+            }
+
+            // Check t = 1, ..., (ℓ-1)/2
+            cerr << "  l=" << l << " att" << attempt << ": checking t=1.." << (l-1)/2 << endl;
+            bool t_failed = false;
+            for (int t = 1; t <= (l - 1) / 2; t++) {
+                EcPt tPhi = pt_mul(t, Pphi, mod, f, ctx);
+                if (tPhi.fail) {
+                    FPoly g(&ctx);
+                    fmpz_mod_poly_gcd(g.poly, tPhi.factor.poly, mod.poly, ctx);
+                    if (fmpz_mod_poly_degree(g.poly, ctx) > 0 && 
+                        fmpz_mod_poly_degree(g.poly, ctx) < fmpz_mod_poly_degree(mod.poly, ctx)) {
+                        FPoly rem(&ctx);
+                        fmpz_mod_poly_divrem(mod.poly, rem.poly, mod.poly, g.poly, ctx);
+                    }
+                    t_failed = true;
+                    break;
+                }
+                if (tPhi.inf) continue;
+
+                // Compare x-coordinates
+                FPoly diff_x(&ctx);
+                fmpz_mod_poly_sub(diff_x.poly, LHS.x.poly, tPhi.x.poly, ctx);
+                fmpz_mod_poly_rem(diff_x.poly, diff_x.poly, mod.poly, ctx);
+                
+                if (fmpz_mod_poly_is_zero(diff_x.poly, ctx)) {
+                    FPoly diff_y(&ctx);
+                    fmpz_mod_poly_sub(diff_y.poly, LHS.y.poly, tPhi.y.poly, ctx);
+                    fmpz_mod_poly_rem(diff_y.poly, diff_y.poly, mod.poly, ctx);
+                    
+                    int t_val = fmpz_mod_poly_is_zero(diff_y.poly, ctx) ? t : l - t;
+                    t_mods.push_back({ZZ(t_val), ZZ(l)});
+                    found = true;
+                    double el2 = chrono::duration<double>(chrono::steady_clock::now() - t0_l).count();
+                    cout << "  l=" << l << ": t=" << t_val << " (mod " << l
+                         << ")  [deg=" << psi_l.deg() << ", " << el2 << "s]" << endl;
+                    break;
+                }
+            }
+            if (t_failed) continue;
+            if (found) break;
+        }
+        
+        if (!found) {
+            cerr << "FAILED for l=" << l << endl;
+            fmpz_clear(p_f); fmpz_clear(p_exp);
+            fmpz_mod_ctx_clear(ctx);
+            return ZZ(-1);
+        }
+    }
+
+    // CRT
+    ZZ result = t_mods[0].first, M = t_mods[0].second;
+    for (size_t i = 1; i < t_mods.size(); i++) {
+        ZZ ai = t_mods[i].first, mi = t_mods[i].second;
+        ZZ inv_M;
+        ZZ M_mod_mi = M % mi;
+        mpz_invert(inv_M.get_mpz_t(), M_mod_mi.get_mpz_t(), mi.get_mpz_t());
+        ZZ diff = ((ai - result % mi) % mi + mi) % mi;
+        result = result + M * ((diff * inv_M) % mi);
+        M *= mi;
+        result = ((result % M) + M) % M;
+    }
+    if (result > M / 2) result -= M;
+
+    fmpz_clear(p_f); fmpz_clear(p_exp);
+    fmpz_mod_ctx_clear(ctx);
+    
+    // Clean up division polys
+    for (auto* p : psi) delete p;
+
+    return result;
+}
+
+int main(int argc, char* argv[]) {
+    cout << "=== SCHOOF FLINT — FFT-accelerated ===" << endl << endl;
+
+    if (argc >= 4) {
+        ZZ a(argv[1]), b(argv[2]), p(argv[3]);
+        cout << "Curve: y^2 = x^3 + " << a << "x + " << b << endl;
+        cout << "Prime p: " << p << " (" << mpz_sizeinbase(p.get_mpz_t(), 10)
+             << " digits, " << mpz_sizeinbase(p.get_mpz_t(), 2) << " bits)" << endl;
+        auto t0 = chrono::steady_clock::now();
+        ZZ ap = schoof(a, b, p);
+        auto t1 = chrono::steady_clock::now();
+        double el = chrono::duration<double>(t1 - t0).count();
+        cout << endl << "RESULT: a_p = " << ap << "  [" << el << "s]" << endl;
+        cout << "#E(Fp) = p + 1 - a_p = " << (p + 1 - ap) << endl;
+        return 0;
+    }
+
+    // Quick validation
+    cout << "Validating on small primes..." << endl;
+    struct { ZZ a, b, p; int expected; } tests[] = {
+        {ZZ(0), ZZ(7), ZZ(1009), -19},
+        {ZZ(0), ZZ(7), ZZ(10009), -182},
+        {ZZ(0), ZZ(7), ZZ(100003), 337},
+        {ZZ(3), ZZ(5), ZZ(1009), -13},
+    };
+    for (auto& t : tests) {
+        ZZ ap = schoof(t.a, t.b, t.p);
+        bool ok = (ap == t.expected);
+        cout << "  p=" << t.p << ": ap=" << ap << " (expected " << t.expected << ") "
+             << (ok ? "OK" : "FAIL") << endl;
+    }
+
+    return 0;
+}

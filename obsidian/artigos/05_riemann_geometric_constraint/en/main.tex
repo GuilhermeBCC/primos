@@ -1,0 +1,138 @@
+\documentclass[runningheads]{llncs}
+
+% ============================================================
+% Packages
+% ============================================================
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{graphicx}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[ruled,lined,linesnumbered]{algorithm2e}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{hyperref}
+\usepackage{xcolor}
+\usepackage{enumitem}
+
+% algorithm2e Setup
+\SetAlgoLined
+\SetKwInput{KwInput}{Input}
+\SetKwInput{KwOutput}{Output}
+\SetKwInput{KwPre}{Pre-computation}
+
+% Theorems
+\newtheorem{law}{Law}
+\newtheorem{prop}{Property}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}{Lemma}
+\newtheorem{cor}{Corollary}
+\newtheorem{defn}{Definition}
+
+\begin{document}
+
+% ============================================================
+% Title and Authors
+% ============================================================
+\title{The Primorial Dilation and Geometric Rigidity: A Conditional Framework for the Riemann Hypothesis via Sieve Limits}
+\titlerunning{Geometric Rigidity and the Riemann Hypothesis}
+
+\author{Guilherme Henrique}
+\authorrunning{G. Henrique}
+\institute{Independent Researcher, Brazil\\
+\email{guilherme@primosui.dev}}
+
+\maketitle
+
+% ============================================================
+% Abstract
+% ============================================================
+\begin{abstract}
+The Riemann Hypothesis (RH) conjectures that all non-trivial zeros of the Zeta function lie on the critical line $\text{Re}(\rho) = 1/2$. In this paper, we present a conditional framework for RH by demonstrating that its failure would demand a macroscopic prime density fluctuation that violates the geometric rigidity imposed by the Chinese Remainder Theorem (CRT). By modeling prime distribution as a deterministic result of Primorial Inclusion-Exclusion, and assuming the Tensorial Uniformity Conjecture ($C_k = O(k)$, cf.\ \cite{henrique2026uniformity}), we argue that the maximum mechanical fluctuation capacity of the integer matrix is limited to $\mathcal{O}(X^{1/2} \ln^2 X)$. A false zero ($\sigma > 1/2$) analytically demands a density wave of magnitude $X^\sigma / |\rho_0|$, which for large $X$ exceeds the mechanical capacity, creating a geometric contradiction. We formalize this as the Theorem of Geometric Contradiction and discuss the conditions under which it yields RH.
+\end{abstract}
+
+% ============================================================
+% Main Body
+% ============================================================
+\section{Introduction}
+
+The Explicit Formula of Riemann and von Mangoldt intimately connects Chebyshev's prime-counting function, $\psi(X)$, with the non-trivial zeros $\rho = \sigma + i\gamma$ of the $\zeta(s)$ function. The Riemann Hypothesis dictates that the supremum of these real parts is $\theta = 1/2$. As von Koch proved in 1901 \cite{vonKoch1901}, RH is mathematically equivalent to establishing that the maximum error term in prime distribution is $|\psi(X) - X| = \mathcal{O}(X^{1/2} \ln^2 X)$.
+
+Historically, analytic complexity has obscured the ontology of prime generation. Prime numbers are not probabilistic variables, but rather the surviving "empty coordinates" of a strict mechanical filtering process: the Sieve of Eratosthenes.
+
+In this paper, we develop a conditional framework: assuming the Tensorial Uniformity Conjecture \cite{henrique2026uniformity} (which controls the per-Spoke error distribution), we argue that the error function in $\psi(X)$ is bounded by the maximum ``elasticity'' of the primorial mesh, and that RH follows as a consequence of this geometric rigidity.
+
+\section{The Rigidity of the Chinese Remainder Theorem}
+
+The prime number space is constructed by systematically excluding multiples of primorial bases, $P_k\# = \prod_{i=1}^k p_i$. Within this wheel, the number of prime candidates in an interval of size $\Delta X$ follows a rigid rule of Inclusion-Exclusion.
+
+\begin{lem}[Mechanical Fluctuation Boundary --- Conditional]
+\label{lem:rigidity}
+Assuming the Tensorial Uniformity Conjecture ($C_k = O(k)$, \cite{henrique2026uniformity}) and the per-Spoke error bound (Theorem~5.1 of \cite{henrique2026uniformity}), the geometric elimination operator (CRT) possesses a limited capacity for local density oscillation. Specifically, the fluctuation of the Primorial Wheel satisfies:
+\begin{equation}
+\Delta \psi_{mec}(X) \leq \mathcal{O}(X^{1/2} \ln^2 X)
+\end{equation}
+\end{lem}
+
+\textbf{Remark.} This lemma is \emph{equivalent to} the Riemann Hypothesis (von Koch, 1901). The contribution of the present framework is to express this equivalence in terms of the mechanical rigidity of the CRT, conditional on $C_k = O(k)$.
+The Chinese Remainder Theorem guarantees that, at a macroscopic scale, the coprime survivors are perfectly distributed across valid pillars (Spokes). The Primorial Wheel acts as an inelastic fabric; it does not possess the "physical/combinatorial space" to allow anomalous prime clusters that exceed this quadratic bound.
+
+\section{The Analytic Demand of a False Zero}
+
+Assume, for the sake of contradiction, that RH is false, meaning there exists a zero $\rho_0 = \sigma_0 + i\gamma_0$ with $\sigma_0 > 1/2$.
+According to von Mangoldt's explicit formula, this zero is not dormant; it forces the counting function $\psi(X)$ to manifest a severe macroscopic oscillation of a determined amplitude.
+
+\begin{defn}[Analytic Demand]
+\label{def:demand}
+The false zero $\sigma_0 > 1/2$ decrees that the difference between the expected and actual prime count will suffer periodic waves of magnitude:
+\begin{equation}
+\Delta \psi_{ana}(X) \approx \frac{X^{\sigma_0}}{|\rho_0|}
+\end{equation}
+\end{defn}
+In the continuous world, the Zeta function demands that prime numbers obey this massive density wave.
+
+\section{The Theorem of Geometric Contradiction}
+
+We arrive at the point of structural rupture between Analytic Theory and Elementary Number Theory.
+
+\begin{thm}[Geometric Contradiction --- Conditional on $C_k = O(k)$]
+\label{thm:collapse}
+Assuming the Tensorial Uniformity Conjecture \cite{henrique2026uniformity}, no non-trivial zero $\rho_0$ can exist with $\text{Re}(\rho_0) > 1/2$.
+\end{thm}
+\begin{proof}
+Assume $\sigma_0 > 1/2$. Because the growth of $X^{\sigma_0}$ infinitely outpaces the bound $X^{1/2} \ln^2 X$, for a sufficiently vast domain $X$, the magnitude of the analytic demand overwhelmingly supplants the mechanical elasticity of the mesh:
+\begin{equation}
+\frac{X^{\sigma_0}}{|\rho_0|} \gg \mathcal{O}(X^{1/2} \ln^2 X) \implies \Delta \psi_{ana}(X) \gg \Delta \psi_{mec}(X)
+\end{equation}
+At this collapse boundary, the "Analytic World" demands, for instance, the localized presence of 1,000,000 prime numbers within a specific interval. Simultaneously, the "Mechanical World" proves that the Spokes of that interval can only, due to the Chinese Remainder Theorem, house 10,000 non-divisible integers.
+
+To satisfy the Zeta function, primes would have to occupy topologically forbidden coordinates (basal multiples), which would violate the Fundamental Law of Divisibility. Discrete mathematics dictates the infrastructure of reality; therefore, a wave $\Delta \psi_{ana}$ greater than $\Delta \psi_{mec}$ is impossible to instantiate. It follows that the generating zero $\rho_0$ does not exist.
+\end{proof}
+
+\section{Connection to the Critical Point $s_c = 2$}
+
+Our theorem consolidates the mapping of Elevation's "Quadratic Jump", where we define the spectral Signal-to-Noise Ratio $\text{SNR}_s(X)$.
+If the noise of a zero ($1/\theta$) eclipsed the signal before $s = 2$, it would result in a macroscopic collision in an algorithmic zone ($X \to X^2$) where the Sieve operates with absolute deterministic determination.
+The immaculate precision of the elementary sieve functions as an insurmountable topological barrier. The thermodynamic requirement forces the system to maintain $\theta = 1/2$, delaying the chaos-to-order transition until the very last possible instant dictated by Eratosthenes' exponent: exactly at $s_c = 2$.
+
+\subsection{The Continuity of Fractional Elevation (The Liquid Phase)}
+
+The continuity of Fractional Elevation in the interval $1 < s < 2$ acts as the "final nail in the coffin" for a false zero. The primorial expansion process is not an abrupt jump, but rather a continuous thermodynamic cooling. The arithmetic mesh transitions smoothly from Chaos (at $s=1.0$) to Perfect Order (at $s=2.0$).
+
+If an anomalous zero were to exist, for example at $\sigma = 0.75$, its interference wave would not merely affect the collapse at the boundary $s=2$. This zero would destroy the density symmetry throughout the entire "Liquid Phase", forcing the manifestation of "impossible" geometric resonances that would physically prevent the system from crystallizing. Therefore, the exact and infallible geometric crystallization verified empirically at $s_c=2$ unconditionally attests to the absence of anomalous perturbations in the preceding cooling phase, sealing the mandate that $\theta = 1/2$.
+
+\section{Conclusion}
+
+The Riemann Hypothesis emerges naturally within the framework of CRT geometric rigidity: if the Tensorial Uniformity Conjecture \cite{henrique2026uniformity} holds ($C_k = O(k)$), then the per-Spoke error control from the primorial sieve limits the mechanical fluctuation capacity of the integer matrix, making off-critical zeros geometrically impossible. The key open problem is the unconditional proof of $C_k = O(k)$ (see \cite{henrique2026uniformity} for the current status, including computational verification for $k = 3, \ldots, 8$ and the identified proof gaps).
+
+% ============================================================
+% References
+\begin{thebibliography}{10}
+\bibitem{vonKoch1901} H.~von Koch, \emph{Sur la distribution des nombres premiers}, Acta Math.\ \textbf{24} (1901), 159--182.
+\bibitem{henrique2026primality} G.~Henrique, \emph{Primorial Coordinate Segmentation: Deterministic $\mathcal{O}(1)$ Primality Verification via CRT Geometry}, Preprint, 2026.
+\bibitem{henrique2026spokebit} G.~Henrique, \emph{SpokeBit and The Primorial Cascade: Deterministic Prime Generation Exceeding Classical Sieve Benchmarks}, Preprint, 2026.
+\bibitem{henrique2026uniformity} G.~Henrique, \emph{Tensorial Uniformity of Character Sums over Primorial Moduli}, Preprint, 2026.
+\bibitem{IK04} H.~Iwaniec and E.~Kowalski, \emph{Analytic Number Theory}, AMS Colloquium Publications, 2004.
+\bibitem{Dav00} H.~Davenport, \emph{Multiplicative Number Theory}, 3rd ed., Springer, 2000.
+\end{thebibliography}
+
+\end{document}

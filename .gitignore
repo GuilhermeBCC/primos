@@ -1,0 +1,41 @@
+# === Dependencies ===
+node_modules/
+
+# === Compiled binaries / objects ===
+*.exe
+*.o
+*.obj
+*.dll
+*.so
+*.pyc
+__pycache__/
+
+# === CUDA build ===
+*.cubin
+*.ptx
+*.fatbin
+
+# === LaTeX build artifacts ===
+*.aux
+*.log
+*.out
+*.toc
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+*.bbl
+*.blg
+*.nav
+*.snm
+*.vrb
+
+# === Large runtime / generated data (regenerável, não é conhecimento) ===
+*.bin
+*.cnf
+dp_pool/
+
+# === OS / editor ===
+.DS_Store
+Thumbs.db
+*.swp
+*~

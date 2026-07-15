@@ -1,0 +1,44 @@
+╔═══════════════════════════════════════════════════════════════╗
+║  M2 EC via Schoof C++                                      ║
+╚═══════════════════════════════════════════════════════════════╝
+
+  Profile: cm_j0_b1
+  Curve:   y^2=x^3+1
+  Role:    CM j=0 cubic-family baseline
+  Mode:    custom
+  Windows: 10 adaptive
+  MAX_P:   300000
+
+  a_p cache: obsidian/labs/curvas_elipticas_schoof/dados/ap_cache_cm_j0_b1.tsv loaded=0 append=yes
+  Small primes: 101 (up to 549)
+  Small primes done: 101 primes, S2=0.78 (0.0s)
+
+  Total: 25997 primes, S2=63.10, LD_norm=166.99, power_events=128, smooth_events=26123
+  Tempo a_p: 50.7s
+  a_p cache stats: hits=99 misses=25997 stored=25997
+  Drift μ = 0.00242734 per primo
+  Log-derivative normalized drift μ_LD = 0.00642328 per primo
+
+── OBSERVABLE AUDIT: BAD LOCAL FACTORS ──
+  bad_local_primes=0 bad_local_events=0 base_events=26123 with_bad_events=26123
+  bad-local delta by sigma: 0.12(mean_abs=0.000000 max_abs=0.000000) 0.16(mean_abs=0.000000 max_abs=0.000000) 0.20(mean_abs=0.000000 max_abs=0.000000) 0.24(mean_abs=0.000000 max_abs=0.000000) 0.28(mean_abs=0.000000 max_abs=0.000000)
+  Smooth explicit log-window sigmas: 0.12(mean=+5.680302) 0.16(mean=+7.805609) 0.20(mean=+10.221766) 0.24(mean=+12.678592) 0.28(mean=+15.096303) events=26123 default_sigma=0.20
+  Synthetic Sato-Tate centered events=26123 (deterministic hash seed=0x12528a1)
+  Log drift fit: S2 ≈ a*pi(x) + b*pi(x)/log(x), a=-0.0112601398 b=+0.1694478653
+
+── CALIBRATED cm_j0_b1 VS SYNTHETIC NULL ──
+  real statistic: PRE-REGISTERED raw_logderivative EC prime powers / theoretical ST variance envelope
+  null: 20 deterministic Sato-Tate controls, paired by window and sigma
+  arch additive: none (pre-registered raw primary run)
+  criterion: rms_z in [0.70,1.30] and q10-q90 coverage>=0.70 in >=3 consecutive sigmas
+  observable_model=raw_logderivative
+  arch_variant=none
+  sigma  rms_z max_abs_z qcov  low_z high_z pass
+  0.12   1.0215 1.4049    0.5000  -0.939  -1.075 FAIL
+  0.16   1.0163 1.2464    0.4000  -0.942  -1.069 FAIL
+  0.20   1.0170 1.2451    0.5000  -0.919  -1.090 FAIL
+  0.24   1.0177 1.3221    0.4000  -0.890  -1.113 FAIL
+  0.28   1.0149 1.3689    0.6000  -0.861  -1.127 FAIL
+  calibrated cm_j0_b1 criterion (raw/none) >=3 consecutive => FAIL (run=0)
+
+[RAW_PRIMARY] stopping after paired calibrated metric.

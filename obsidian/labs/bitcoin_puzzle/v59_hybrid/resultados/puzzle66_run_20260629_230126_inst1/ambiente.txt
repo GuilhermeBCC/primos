@@ -1,0 +1,7 @@
+﻿[EXECUCAO_PUZZLE66]
+data=2026-06-29T23:01:26.2651354-03:00
+gpu=NVIDIA GeForce RTX 3050 6GB Laptop GPU, 8.6, 6144 MiB, 596.21
+instance=1
+algoritmo=V59 beta Kangaroo+GLV+BatchInv K=16
+dp_dir=C:\Users\guilh\projects\javascript\primos\obsidian\labs\bitcoin_puzzle\v59_hybrid\resultados\puzzle66_run_20260629_230126_inst1\dp_pool
+max_epochs=0

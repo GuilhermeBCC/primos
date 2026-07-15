@@ -1,0 +1,31 @@
+[VALIDACAO]
+hipotese: o ganho de K=16+GLV persiste em duração cinco vezes maior
+arquivo_teorico: HIPOTESE_V59_BETA.md
+arquivo_teste: codigo/v59_kangaroo_hybrid_beta.cu --benchmark --puzzle66 --bench-epochs 500
+entrada: RTX 3050 6GB, seeds=21..25, 655.360.000 saltos por seed e configuração
+resultado_esperado: ganho >=25% sobre K=8+GLV e estabilidade temporal
+
+V58-equivalente K=8+GLV:
+seed21=70.462831 Mj/s
+seed22=70.244332 Mj/s
+seed23=70.203894 Mj/s
+seed24=70.313788 Mj/s
+seed25=70.275035 Mj/s
+media=70.299976 Mj/s
+desvio_padrao=0.089065 Mj/s
+range=[70.203894,70.462831] Mj/s
+
+V59 K=16+GLV:
+seed21=109.676332 Mj/s
+seed22=109.501811 Mj/s
+seed23=109.429880 Mj/s
+seed24=109.270533 Mj/s
+seed25=109.366526 Mj/s
+media=109.449016 Mj/s
+desvio_padrao=0.136738 Mj/s
+range=[109.270533,109.676332] Mj/s
+
+resultado_obtido: speedup=1.556886x, ganho=55.6886%
+status: PASSOU
+nivel_rigor: R2
+observacoes: confirmação longa usa 5 seeds; o controle principal usa 20 seeds e quatro configurações

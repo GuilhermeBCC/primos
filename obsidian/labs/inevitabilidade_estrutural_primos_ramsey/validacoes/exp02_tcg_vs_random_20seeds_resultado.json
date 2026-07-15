@@ -1,0 +1,2232 @@
+{
+  "validation": "exp02_tcg_vs_random_20seeds",
+  "hypothesis": "TCG_n tem mais cliques e perfil d_k mais rico que G(n,p_edge) com mesma densidade de arestas.",
+  "theoreticalFile": "hipoteses/H5_indexacao_combinadic_cliques.md",
+  "testFile": "codigo/exp02_tcg_vs_random_20seeds.js",
+  "started": "2026-06-17T20:40:47.763Z",
+  "finished": "2026-06-17T20:40:49.856Z",
+  "runtimeSeconds": 2.0914659,
+  "node": "v25.2.0",
+  "input": {
+    "nValues": [
+      10,
+      15,
+      20,
+      25,
+      30,
+      35,
+      40
+    ],
+    "randomSeeds": 20,
+    "seeds": [
+      1009,
+      8928,
+      16847,
+      24766,
+      32685,
+      40604,
+      48523,
+      56442,
+      64361,
+      72280,
+      80199,
+      88118,
+      96037,
+      103956,
+      111875,
+      119794,
+      127713,
+      135632,
+      143551,
+      151470
+    ]
+  },
+  "expected": "zTotal > 2 na maioria das escalas e omega(TCG_n)=pi(n)+1 nos checks.",
+  "obtained": "5/7 escalas com zTotal > 2.",
+  "status": "PASSOU",
+  "rigor": "R2",
+  "groundTruth": {
+    "status": "PASSOU",
+    "failures": []
+  },
+  "cases": [
+    {
+      "n": 10,
+      "edgeCount": 31,
+      "edgeDensity": 0.6888888888888889,
+      "pi": 4,
+      "coprime": {
+        "counts": [
+          1,
+          10,
+          31,
+          42,
+          26,
+          6,
+          0
+        ],
+        "densities": [
+          1,
+          1,
+          0.6888888888888889,
+          0.35,
+          0.12380952380952381,
+          0.023809523809523808,
+          0
+        ],
+        "omega": 5,
+        "total": 116
+      },
+      "random": {
+        "seeds": [
+          1009,
+          8928,
+          16847,
+          24766,
+          32685,
+          40604,
+          48523,
+          56442,
+          64361,
+          72280,
+          80199,
+          88118,
+          96037,
+          103956,
+          111875,
+          119794,
+          127713,
+          135632,
+          143551,
+          151470
+        ],
+        "total": {
+          "mean": 116.85,
+          "std": 46.53156823174203,
+          "min": 59,
+          "max": 216
+        },
+        "omega": {
+          "mean": 4.95,
+          "std": 0.7591546545162482,
+          "min": 4,
+          "max": 6
+        }
+      },
+      "totalRatio": 0.9927257167308515,
+      "zTotal": -0.01826716855461917,
+      "omegaDelta": 0.04999999999999982,
+      "perK": [
+        {
+          "k": 1,
+          "coprimeCount": 10,
+          "coprimeDensity": 1,
+          "randomCount": {
+            "mean": 10,
+            "std": 0,
+            "min": 10,
+            "max": 10
+          },
+          "randomDensity": {
+            "mean": 1,
+            "std": 0,
+            "min": 1,
+            "max": 1
+          },
+          "zCount": 0,
+          "densityRatio": 1
+        },
+        {
+          "k": 2,
+          "coprimeCount": 31,
+          "coprimeDensity": 0.6888888888888889,
+          "randomCount": {
+            "mean": 31.85,
+            "std": 3.7314453246063137,
+            "min": 25,
+            "max": 38
+          },
+          "randomDensity": {
+            "mean": 0.7077777777777776,
+            "std": 0.08292100721347365,
+            "min": 0.5555555555555556,
+            "max": 0.8444444444444444
+          },
+          "zCount": -0.2277937705250125,
+          "densityRatio": 0.9733124018838307
+        },
+        {
+          "k": 3,
+          "coprimeCount": 42,
+          "coprimeDensity": 0.35,
+          "randomCount": {
+            "mean": 41.6,
+            "std": 15.153252213026052,
+            "min": 18,
+            "max": 70
+          },
+          "randomDensity": {
+            "mean": 0.3466666666666667,
+            "std": 0.1262771017752171,
+            "min": 0.15,
+            "max": 0.5833333333333334
+          },
+          "zCount": 0.026396973690977717,
+          "densityRatio": 1.0096153846153846
+        },
+        {
+          "k": 4,
+          "coprimeCount": 26,
+          "coprimeDensity": 0.12380952380952381,
+          "randomCount": {
+            "mean": 24.85,
+            "std": 18.511091980642025,
+            "min": 4,
+            "max": 65
+          },
+          "randomDensity": {
+            "mean": 0.11833333333333332,
+            "std": 0.0881480570506763,
+            "min": 0.01904761904761905,
+            "max": 0.30952380952380953
+          },
+          "zCount": 0.0621249141435098,
+          "densityRatio": 1.046277665995976
+        },
+        {
+          "k": 5,
+          "coprimeCount": 6,
+          "coprimeDensity": 0.023809523809523808,
+          "randomCount": {
+            "mean": 6.85,
+            "std": 8.7616088404861,
+            "min": 0,
+            "max": 28
+          },
+          "randomDensity": {
+            "mean": 0.02718253968253968,
+            "std": 0.03476828904954802,
+            "min": 0,
+            "max": 0.1111111111111111
+          },
+          "zCount": -0.097014146086079,
+          "densityRatio": 0.8759124087591241
+        },
+        {
+          "k": 6,
+          "coprimeCount": 0,
+          "coprimeDensity": 0,
+          "randomCount": {
+            "mean": 0.7,
+            "std": 1.4545753585442769,
+            "min": 0,
+            "max": 4
+          },
+          "randomDensity": {
+            "mean": 0.003333333333333333,
+            "std": 0.006926549326401318,
+            "min": 0,
+            "max": 0.01904761904761905
+          },
+          "zCount": -0.48124010618504653,
+          "densityRatio": 0
+        },
+        {
+          "k": 7,
+          "coprimeCount": 0,
+          "coprimeDensity": 0,
+          "randomCount": {
+            "mean": 0,
+            "std": 0,
+            "min": 0,
+            "max": 0
+          },
+          "randomDensity": {
+            "mean": 0,
+            "std": 0,
+            "min": 0,
+            "max": 0
+          },
+          "zCount": 0,
+          "densityRatio": null
+        }
+      ],
+      "gapEntropy": {
+        "k2": {
+          "k": 2,
+          "cliqueCount": 31,
+          "gapCount": 30,
+          "meanGap": 1.4666666666666666,
+          "minGap": 1,
+          "maxGap": 4,
+          "entropy": 1.136477334576122,
+          "maxEntropy": 4.906890595608519,
+          "entropyRatio": 0.23160845191723375,
+          "uniqueGaps": 3
+        },
+        "k3": {
+          "k": 3,
+          "cliqueCount": 42,
+          "gapCount": 41,
+          "meanGap": 2.8780487804878048,
+          "minGap": 1,
+          "maxGap": 11,
+          "entropy": 2.100984734798526,
+          "maxEntropy": 5.357552004618084,
+          "entropyRatio": 0.3921538667263568,
+          "uniqueGaps": 7
+        }
+      }
+    },
+    {
+      "n": 15,
+      "edgeCount": 71,
+      "edgeDensity": 0.6761904761904762,
+      "pi": 6,
+      "coprime": {
+        "counts": [
+          1,
+          15,
+          71,
+          159,
+          192,
+          128,
+          44,
+          6,
+          0
+        ],
+        "densities": [
+          1,
+          1,
+          0.6761904761904762,
+          0.34945054945054943,
+          0.14065934065934066,
+          0.042624042624042624,
+          0.008791208791208791,
+          0.0009324009324009324,
+          0
+        ],
+        "omega": 7,
+        "total": 616
+      },
+      "random": {
+        "seeds": [
+          1009,
+          8928,
+          16847,
+          24766,
+          32685,
+          40604,
+          48523,
+          56442,
+          64361,
+          72280,
+          80199,
+          88118,
+          96037,
+          103956,
+          111875,
+          119794,
+          127713,
+          135632,
+          143551,
+          151470
+        ],
+        "total": {
+          "mean": 425.3,
+          "std": 129.49826253660703,
+          "min": 260,
+          "max": 830
+        },
+        "omega": {
+          "mean": 6.3,
+          "std": 0.7326950970650465,
+          "min": 5,
+          "max": 8
+        }
+      },
+      "totalRatio": 1.4483893722078531,
+      "zTotal": 1.4726066301166956,
+      "omegaDelta": 0.7000000000000002,
+      "perK": [
+        {
+          "k": 1,
+          "coprimeCount": 15,
+          "coprimeDensity": 1,
+          "randomCount": {
+            "mean": 15,
+            "std": 0,
+            "min": 15,
+            "max": 15
+          },
+          "randomDensity": {
+            "mean": 1,
+            "std": 0,
+            "min": 1,
+            "max": 1
+          },
+          "zCount": 0,
+          "densityRatio": 1
+        },
+        {
+          "k": 2,
+          "coprimeCount": 71,
+          "coprimeDensity": 0.6761904761904762,
+          "randomCount": {
+            "mean": 70.8,
+            "std": 4.618042419626923,
+            "min": 61,
+            "max": 81
+          },
+          "randomDensity": {
+            "mean": 0.6742857142857142,
+            "std": 0.043981356377399264,
+            "min": 0.580952380952381,
+            "max": 0.7714285714285715
+          },
+          "zCount": 0.04330839386619584,
+          "densityRatio": 1.0028248587570625
+        },
+        {
+          "k": 3,
+          "coprimeCount": 159,
+          "coprimeDensity": 0.34945054945054943,
+          "randomCount": {
+            "mean": 139.85,
+            "std": 25.32374587740048,
+            "min": 96,
+            "max": 205
+          },
+          "randomDensity": {
+            "mean": 0.30736263736263736,
+            "std": 0.05565658434593512,
+            "min": 0.210989010989011,
+            "max": 0.45054945054945056
+          },
+          "zCount": 0.7562072409315214,
+          "densityRatio": 1.136932427601001
+        },
+        {
+          "k": 4,
+          "coprimeCount": 192,
+          "coprimeDensity": 0.14065934065934066,
+          "randomCount": {
+            "mean": 128.45,
+            "std": 47.17434070607274,
+            "min": 67,
+            "max": 267
+          },
+          "randomDensity": {
+            "mean": 0.09410256410256411,
+            "std": 0.03455995656122545,
+            "min": 0.04908424908424908,
+            "max": 0.1956043956043956
+          },
+          "zCount": 1.3471306445162303,
+          "densityRatio": 1.4947450369793693
+        },
+        {
+          "k": 5,
+          "coprimeCount": 128,
+          "coprimeDensity": 0.042624042624042624,
+          "randomCount": {
+            "mean": 56.65,
+            "std": 38.746510878570184,
+            "min": 17,
+            "max": 183
+          },
+          "randomDensity": {
+            "mean": 0.018864468864468863,
+            "std": 0.012902601025164898,
+            "min": 0.005661005661005661,
+            "max": 0.060939060939060936
+          },
+          "zCount": 1.8414561306851003,
+          "densityRatio": 2.2594880847308034
+        },
+        {
+          "k": 6,
+          "coprimeCount": 44,
+          "coprimeDensity": 0.008791208791208791,
+          "randomCount": {
+            "mean": 12.1,
+            "std": 15.539084847401305,
+            "min": 0,
+            "max": 65
+          },
+          "randomDensity": {
+            "mean": 0.002417582417582417,
+            "std": 0.003104712257223038,
+            "min": 0,
+            "max": 0.012987012987012988
+          },
+          "zCount": 2.0528879476023216,
+          "densityRatio": 3.636363636363637
+        },
+        {
+          "k": 7,
+          "coprimeCount": 6,
+          "coprimeDensity": 0.0009324009324009324,
+          "randomCount": {
+            "mean": 1.35,
+            "std": 3.2650461429801383,
+            "min": 0,
+            "max": 12
+          },
+          "randomDensity": {
+            "mean": 0.0002097902097902098,
+            "std": 0.0005073886780077914,
+            "min": 0,
+            "max": 0.0018648018648018648
+          },
+          "zCount": 1.4241758910505808,
+          "densityRatio": 4.444444444444445
+        },
+        {
+          "k": 8,
+          "coprimeCount": 0,
+          "coprimeDensity": 0,
+          "randomCount": {
+            "mean": 0.1,
+            "std": 0.30779350562554625,
+            "min": 0,
+            "max": 1
+          },
+          "randomDensity": {
+            "mean": 0.00001554001554001554,
+            "std": 0.000047831158605368486,
+            "min": 0,
+            "max": 0.0001554001554001554
+          },
+          "zCount": -0.32489314482696546,
+          "densityRatio": 0
+        },
+        {
+          "k": 9,
+          "coprimeCount": 0,
+          "coprimeDensity": 0,
+          "randomCount": {
+            "mean": 0,
+            "std": 0,
+            "min": 0,
+            "max": 0
+          },
+          "randomDensity": {
+            "mean": 0,
+            "std": 0,
+            "min": 0,
+            "max": 0
+          },
+          "zCount": 0,
+          "densityRatio": null
+        }
+      ],
+      "gapEntropy": {
+        "k2": {
+          "k": 2,
+          "cliqueCount": 71,
+          "gapCount": 70,
+          "meanGap": 1.4857142857142858,
+          "minGap": 1,
+          "maxGap": 4,
+          "entropy": 1.2648412392896375,
+          "maxEntropy": 6.129283016944966,
+          "entropyRatio": 0.2063603908961077,
+          "uniqueGaps": 4
+        },
+        "k3": {
+          "k": 3,
+          "cliqueCount": 159,
+          "gapCount": 158,
+          "meanGap": 2.8734177215189876,
+          "minGap": 1,
+          "maxGap": 22,
+          "entropy": 2.292085335365839,
+          "maxEntropy": 7.303780748177103,
+          "entropyRatio": 0.31382176086513874,
+          "uniqueGaps": 12
+        }
+      }
+    },
+    {
+      "n": 20,
+      "edgeCount": 127,
+      "edgeDensity": 0.6684210526315789,
+      "pi": 8,
+      "coprime": {
+        "counts": [
+          1,
+          20,
+          127,
+          405,
+          758,
+          886,
+          655,
+          297,
+          75,
+          8,
+          0
+        ],
+        "densities": [
+          1,
+          1,
+          0.6684210526315789,
+          0.35526315789473684,
+          0.1564499484004128,
+          0.05714654282765738,
+          0.016898864809081527,
+          0.0038312693498452014,
+          0.0005953798523457966,
+          0.00004763038818766373,
+          0
+        ],
+        "omega": 9,
+        "total": 3232
+      },
+      "random": {
+        "seeds": [
+          1009,
+          8928,
+          16847,
+          24766,
+          32685,
+          40604,
+          48523,
+          56442,
+          64361,
+          72280,
+          80199,
+          88118,
+          96037,
+          103956,
+          111875,
+          119794,
+          127713,
+          135632,
+          143551,
+          151470
+        ],
+        "total": {
+          "mean": 1130.9,
+          "std": 259.64609516964066,
+          "min": 769,
+          "max": 1626
+        },
+        "omega": {
+          "mean": 7.05,
+          "std": 0.6048053188292997,
+          "min": 6,
+          "max": 9
+        }
+      },
+      "totalRatio": 2.857900786983818,
+      "zTotal": 8.092168683019242,
+      "omegaDelta": 1.9500000000000002,
+      "perK": [
+        {
+          "k": 1,
+          "coprimeCount": 20,
+          "coprimeDensity": 1,
+          "randomCount": {
+            "mean": 20,
+            "std": 0,
+            "min": 20,
+            "max": 20
+          },
+          "randomDensity": {
+            "mean": 1,
+            "std": 0,
+            "min": 1,
+            "max": 1
+          },
+          "zCount": 0,
+          "densityRatio": 1
+        },
+        {
+          "k": 2,
+          "coprimeCount": 127,
+          "coprimeDensity": 0.6684210526315789,
+          "randomCount": {
+            "mean": 125.2,
+            "std": 4.8839155990810665,
+            "min": 116,
+            "max": 132
+          },
+          "randomDensity": {
+            "mean": 0.6589473684210526,
+            "std": 0.025704818942531932,
+            "min": 0.6105263157894737,
+            "max": 0.6947368421052632
+          },
+          "zCount": 0.3685567376182087,
+          "densityRatio": 1.0143769968051117
+        },
+        {
+          "k": 3,
+          "coprimeCount": 405,
+          "coprimeDensity": 0.35526315789473684,
+          "randomCount": {
+            "mean": 323.4,
+            "std": 37.79640751516778,
+            "min": 256,
+            "max": 384
+          },
+          "randomDensity": {
+            "mean": 0.2836842105263158,
+            "std": 0.03315474343435771,
+            "min": 0.22456140350877193,
+            "max": 0.3368421052631579
+          },
+          "zCount": 2.158935342393421,
+          "densityRatio": 1.2523191094619666
+        },
+        {
+          "k": 4,
+          "coprimeCount": 758,
+          "coprimeDensity": 0.1564499484004128,
+          "randomCount": {
+            "mean": 383.05,
+            "std": 91.13291334494274,
+            "min": 242,
+            "max": 558
+          },
+          "randomDensity": {
+            "mean": 0.0790608875128999,
+            "std": 0.01880968283693349,
+            "min": 0.0499484004127967,
+            "max": 0.11517027863777089
+          },
+          "zCount": 4.114320350769376,
+          "densityRatio": 1.9788539355175563
+        },
+        {
+          "k": 5,
+          "coprimeCount": 886,
+          "coprimeDensity": 0.05714654282765738,
+          "randomCount": {
+            "mean": 215.1,
+            "std": 88.60670047135855,
+            "min": 109,
+            "max": 400
+          },
+          "randomDensity": {
+            "mean": 0.013873839009287927,
+            "std": 0.005715086459710948,
+            "min": 0.007030443756449949,
+            "max": 0.025799793601651185
+          },
+          "zCount": 7.571662147795057,
+          "densityRatio": 4.119014411901441
+        },
+        {
+          "k": 6,
+          "coprimeCount": 655,
+          "coprimeDensity": 0.016898864809081527,
+          "randomCount": {
+            "mean": 55.85,
+            "std": 40.18021901383813,
+            "min": 13,
+            "max": 161
+          },
+          "randomDensity": {
+            "mean": 0.0014409184726522192,
+            "std": 0.0010366413574261644,
+            "min": 0.0003353973168214654,
+            "max": 0.004153766769865841
+          },
+          "zCount": 14.911566305640388,
+          "densityRatio": 11.727842435093997
+        },
+        {
+          "k": 7,
+          "coprimeCount": 297,
+          "coprimeDensity": 0.0038312693498452014,
+          "randomCount": {
+            "mean": 6.65,
+            "std": 11.846718399713286,
+            "min": 0,
+            "max": 54
+          },
+          "randomDensity": {
+            "mean": 0.0000857843137254902,
+            "std": 0.00015282144478474311,
+            "min": 0,
+            "max": 0.0006965944272445821
+          },
+          "zCount": 24.50889691165674,
+          "densityRatio": 44.661654135338345
+        },
+        {
+          "k": 8,
+          "coprimeCount": 75,
+          "coprimeDensity": 0.0005953798523457966,
+          "randomCount": {
+            "mean": 0.6,
+            "std": 2.458069417888334,
+            "min": 0,
+            "max": 11
+          },
+          "randomDensity": {
+            "mean": 0.0000047630388187663725,
+            "std": 0.000019513133427707662,
+            "min": 0,
+            "max": 0.00008732237834405017
+          },
+          "zCount": 30.267656177064023,
+          "densityRatio": 125.00000000000001
+        },
+        {
+          "k": 9,
+          "coprimeCount": 8,
+          "coprimeDensity": 0.00004763038818766373,
+          "randomCount": {
+            "mean": 0.05,
+            "std": 0.22360679774997888,
+            "min": 0,
+            "max": 1
+          },
+          "randomDensity": {
+            "mean": 2.9768992617289833e-7,
+            "std": 0.0000013313098222789888,
+            "min": 0,
+            "max": 0.0000059537985234579665
+          },
+          "zCount": 35.55348084224667,
+          "densityRatio": 160
+        },
+        {
+          "k": 10,
+          "coprimeCount": 0,
+          "coprimeDensity": 0,
+          "randomCount": {
+            "mean": 0,
+            "std": 0,
+            "min": 0,
+            "max": 0
+          },
+          "randomDensity": {
+            "mean": 0,
+            "std": 0,
+            "min": 0,
+            "max": 0
+          },
+          "zCount": 0,
+          "densityRatio": null
+        }
+      ],
+      "gapEntropy": {
+        "k2": {
+          "k": 2,
+          "cliqueCount": 127,
+          "gapCount": 126,
+          "meanGap": 1.5,
+          "minGap": 1,
+          "maxGap": 4,
+          "entropy": 1.1524724796477046,
+          "maxEntropy": 6.977279923499917,
+          "entropyRatio": 0.16517503845103088,
+          "uniqueGaps": 3
+        },
+        "k3": {
+          "k": 3,
+          "cliqueCount": 405,
+          "gapCount": 404,
+          "meanGap": 2.8168316831683167,
+          "minGap": 1,
+          "maxGap": 36,
+          "entropy": 2.186293059066314,
+          "maxEntropy": 8.658211482751796,
+          "entropyRatio": 0.25251093293593885,
+          "uniqueGaps": 17
+        }
+      }
+    },
+    {
+      "n": 25,
+      "edgeCount": 199,
+      "edgeDensity": 0.6633333333333333,
+      "pi": 9,
+      "coprime": {
+        "counts": [
+          1,
+          25,
+          199,
+          794,
+          1874,
+          2817,
+          2775,
+          1784,
+          719,
+          164,
+          16,
+          0
+        ],
+        "densities": [
+          1,
+          1,
+          0.6633333333333333,
+          0.3452173913043478,
+          0.14814229249011857,
+          0.05302089215132694,
+          0.015669113495200452,
+          0.003711254420636572,
+          0.0006647712826202529,
+          0.00008027508902458424,
+          0.000004894822501499039,
+          0
+        ],
+        "omega": 10,
+        "total": 11168
+      },
+      "random": {
+        "seeds": [
+          1009,
+          8928,
+          16847,
+          24766,
+          32685,
+          40604,
+          48523,
+          56442,
+          64361,
+          72280,
+          80199,
+          88118,
+          96037,
+          103956,
+          111875,
+          119794,
+          127713,
+          135632,
+          143551,
+          151470
+        ],
+        "total": {
+          "mean": 3133.75,
+          "std": 843.2425433065538,
+          "min": 1969,
+          "max": 4753
+        },
+        "omega": {
+          "mean": 7.8,
+          "std": 0.7677718959499146,
+          "min": 7,
+          "max": 9
+        }
+      },
+      "totalRatio": 3.5637814120462705,
+      "zTotal": 9.52780438294278,
+      "omegaDelta": 2.2,
+      "perK": [
+        {
+          "k": 1,
+          "coprimeCount": 25,
+          "coprimeDensity": 1,
+          "randomCount": {
+            "mean": 25,
+            "std": 0,
+            "min": 25,
+            "max": 25
+          },
+          "randomDensity": {
+            "mean": 1,
+            "std": 0,
+            "min": 1,
+            "max": 1
+          },
+          "zCount": 0,
+          "densityRatio": 1
+        },
+        {
+          "k": 2,
+          "coprimeCount": 199,
+          "coprimeDensity": 0.6633333333333333,
+          "randomCount": {
+            "mean": 198.45,
+            "std": 5.443247869463694,
+            "min": 189,
+            "max": 210
+          },
+          "randomDensity": {
+            "mean": 0.6615000000000001,
+            "std": 0.018144159564878977,
+            "min": 0.63,
+            "max": 0.7
+          },
+          "zCount": 0.1010426152160881,
+          "densityRatio": 1.002771478961955
+        },
+        {
+          "k": 3,
+          "coprimeCount": 794,
+          "coprimeDensity": 0.3452173913043478,
+          "randomCount": {
+            "mean": 662.5,
+            "std": 57.3754944939131,
+            "min": 581,
+            "max": 768
+          },
+          "randomDensity": {
+            "mean": 0.2880434782608695,
+            "std": 0.02494586717126656,
+            "min": 0.2526086956521739,
+            "max": 0.3339130434782609
+          },
+          "zCount": 2.2919192446167185,
+          "densityRatio": 1.198490566037736
+        },
+        {
+          "k": 4,
+          "coprimeCount": 1874,
+          "coprimeDensity": 0.14814229249011857,
+          "randomCount": {
+            "mean": 1036.15,
+            "std": 199.55774128122206,
+            "min": 733,
+            "max": 1337
+          },
+          "randomDensity": {
+            "mean": 0.08190909090909092,
+            "std": 0.015775315516302138,
+            "min": 0.05794466403162055,
+            "max": 0.10569169960474309
+          },
+          "zCount": 4.198534191761969,
+          "densityRatio": 1.8086184432755872
+        },
+        {
+          "k": 5,
+          "coprimeCount": 2817,
+          "coprimeDensity": 0.05302089215132694,
+          "randomCount": {
+            "mean": 803.35,
+            "std": 296.1936199959678,
+            "min": 370,
+            "max": 1344
+          },
+          "randomDensity": {
+            "mean": 0.01512045925089403,
+            "std": 0.00557488462254786,
+            "min": 0.006964050442311312,
+            "max": 0.025296442687747035
+          },
+          "zCount": 6.798424625173941,
+          "densityRatio": 3.5065662538121627
+        },
+        {
+          "k": 6,
+          "coprimeCount": 2775,
+          "coprimeDensity": 0.015669113495200452,
+          "randomCount": {
+            "mean": 325.2,
+            "std": 213.9317648223377,
+            "min": 64,
+            "max": 784
+          },
+          "randomDensity": {
+            "mean": 0.0018362507058159235,
+            "std": 0.0012079715687314382,
+            "min": 0.00036137775268210053,
+            "max": 0.004426877470355731
+          },
+          "zCount": 11.451314871517408,
+          "densityRatio": 8.53321033210332
+        },
+        {
+          "k": 7,
+          "coprimeCount": 1784,
+          "coprimeDensity": 0.003711254420636572,
+          "randomCount": {
+            "mean": 72.45,
+            "std": 82.13434117347019,
+            "min": 2,
+            "max": 273
+          },
+          "randomDensity": {
+            "mean": 0.0001507177033492823,
+            "std": 0.00017086403406172285,
+            "min": 0.000004160599126274184,
+            "max": 0.000567921780736426
+          },
+          "zCount": 20.838421244350826,
+          "densityRatio": 24.623878536922014
+        },
+        {
+          "k": 8,
+          "coprimeCount": 719,
+          "coprimeDensity": 0.0006647712826202529,
+          "randomCount": {
+            "mean": 9.1,
+            "std": 16.26394138804257,
+            "min": 0,
+            "max": 52
+          },
+          "randomDensity": {
+            "mean": 0.000008413656010910015,
+            "std": 0.000015037275628636548,
+            "min": 0,
+            "max": 0.00004807803434805723
+          },
+          "zCount": 43.64870624299755,
+          "densityRatio": 79.01098901098902
+        },
+        {
+          "k": 9,
+          "coprimeCount": 164,
+          "coprimeDensity": 0.00008027508902458424,
+          "randomCount": {
+            "mean": 0.55,
+            "std": 1.234376040972246,
+            "min": 0,
+            "max": 4
+          },
+          "randomDensity": {
+            "mean": 2.692152375824471e-7,
+            "std": 6.042051620662249e-7,
+            "min": 0,
+            "max": 0.0000019579290005996156
+          },
+          "zCount": 132.41507820522827,
+          "densityRatio": 298.1818181818182
+        },
+        {
+          "k": 10,
+          "coprimeCount": 16,
+          "coprimeDensity": 0.000004894822501499039,
+          "randomCount": {
+            "mean": 0,
+            "std": 0,
+            "min": 0,
+            "max": 0
+          },
+          "randomDensity": {
+            "mean": 0,
+            "std": 0,
+            "min": 0,
+            "max": 0
+          },
+          "zCount": null,
+          "densityRatio": null
+        },
+        {
+          "k": 11,
+          "coprimeCount": 0,
+          "coprimeDensity": 0,
+          "randomCount": {
+            "mean": 0,
+            "std": 0,
+            "min": 0,
+            "max": 0
+          },
+          "randomDensity": {
+            "mean": 0,
+            "std": 0,
+            "min": 0,
+            "max": 0
+          },
+          "zCount": 0,
+          "densityRatio": null
+        }
+      ],
+      "gapEntropy": {
+        "k2": {
+          "k": 2,
+          "cliqueCount": 199,
+          "gapCount": 198,
+          "meanGap": 1.5101010101010102,
+          "minGap": 1,
+          "maxGap": 4,
+          "entropy": 1.2792512680141956,
+          "maxEntropy": 7.6293566200796095,
+          "entropyRatio": 0.16767485539309435,
+          "uniqueGaps": 4
+        },
+        "k3": {
+          "k": 3,
+          "cliqueCount": 794,
+          "gapCount": 793,
+          "meanGap": 2.8991172761664563,
+          "minGap": 1,
+          "maxGap": 50,
+          "entropy": 2.2149503937684885,
+          "maxEntropy": 9.63117705570398,
+          "entropyRatio": 0.22997712335240517,
+          "uniqueGaps": 22
+        }
+      }
+    },
+    {
+      "n": 30,
+      "edgeCount": 277,
+      "edgeDensity": 0.6367816091954023,
+      "pi": 10,
+      "coprime": {
+        "counts": [
+          1,
+          30,
+          277,
+          1285,
+          3571,
+          6449,
+          7859,
+          6527,
+          3640,
+          1301,
+          268,
+          24,
+          0
+        ],
+        "densities": [
+          1,
+          1,
+          0.6367816091954023,
+          0.31650246305418717,
+          0.13030468892537858,
+          0.045254234909407325,
+          0.013235653235653237,
+          0.0032061106199037233,
+          0.0006219112665889277,
+          0.00009093355420192002,
+          0.000008919948949933958,
+          4.393407691758516e-7,
+          0
+        ],
+        "omega": 11,
+        "total": 31232
+      },
+      "random": {
+        "seeds": [
+          1009,
+          8928,
+          16847,
+          24766,
+          32685,
+          40604,
+          48523,
+          56442,
+          64361,
+          72280,
+          80199,
+          88118,
+          96037,
+          103956,
+          111875,
+          119794,
+          127713,
+          135632,
+          143551,
+          151470
+        ],
+        "total": {
+          "mean": 5219.35,
+          "std": 1304.020595373361,
+          "min": 3500,
+          "max": 8414
+        },
+        "omega": {
+          "mean": 8.05,
+          "std": 0.6863327411532598,
+          "min": 7,
+          "max": 9
+        }
+      },
+      "totalRatio": 5.983886882466207,
+      "zTotal": 19.948036167751003,
+      "omegaDelta": 2.9499999999999993,
+      "perK": [
+        {
+          "k": 1,
+          "coprimeCount": 30,
+          "coprimeDensity": 1,
+          "randomCount": {
+            "mean": 30,
+            "std": 0,
+            "min": 30,
+            "max": 30
+          },
+          "randomDensity": {
+            "mean": 1,
+            "std": 0,
+            "min": 1,
+            "max": 1
+          },
+          "zCount": 0,
+          "densityRatio": 1
+        },
+        {
+          "k": 2,
+          "coprimeCount": 277,
+          "coprimeDensity": 0.6367816091954023,
+          "randomCount": {
+            "mean": 275.3,
+            "std": 8.712362662211367,
+            "min": 262,
+            "max": 291
+          },
+          "randomDensity": {
+            "mean": 0.6328735632183908,
+            "std": 0.020028419913129578,
+            "min": 0.6022988505747127,
+            "max": 0.6689655172413793
+          },
+          "zCount": 0.19512502703468676,
+          "densityRatio": 1.0061750817290227
+        },
+        {
+          "k": 3,
+          "coprimeCount": 1285,
+          "coprimeDensity": 0.31650246305418717,
+          "randomCount": {
+            "mean": 1025.25,
+            "std": 98.09279977868434,
+            "min": 872,
+            "max": 1197
+          },
+          "randomDensity": {
+            "mean": 0.2525246305418719,
+            "std": 0.024160788122828653,
+            "min": 0.2147783251231527,
+            "max": 0.29482758620689653
+          },
+          "zCount": 2.6480027136145003,
+          "densityRatio": 1.2533528407705437
+        },
+        {
+          "k": 4,
+          "coprimeCount": 3571,
+          "coprimeDensity": 0.13030468892537858,
+          "randomCount": {
+            "mean": 1739.5,
+            "std": 337.4775626069945,
+            "min": 1237,
+            "max": 2435
+          },
+          "randomDensity": {
+            "mean": 0.06347381864623243,
+            "std": 0.012314452202408122,
+            "min": 0.04513774858602445,
+            "max": 0.08885239919722679
+          },
+          "zCount": 5.427027461771885,
+          "densityRatio": 2.0528887611382585
+        },
+        {
+          "k": 5,
+          "coprimeCount": 6449,
+          "coprimeDensity": 0.045254234909407325,
+          "randomCount": {
+            "mean": 1430.1,
+            "std": 469.8743281032985,
+            "min": 809,
+            "max": 2562
+          },
+          "randomDensity": {
+            "mean": 0.010035366931918657,
+            "std": 0.003297224875466988,
+            "min": 0.005676953952816022,
+            "max": 0.017978190391983496
+          },
+          "zCount": 10.681366697047194,
+          "densityRatio": 4.509474861897769
+        },
+        {
+          "k": 6,
+          "coprimeCount": 7859,
+          "coprimeDensity": 0.013235653235653237,
+          "randomCount": {
+            "mean": 585.45,
+            "std": 303.1845842144075,
+            "min": 223,
+            "max": 1421
+          },
+          "randomDensity": {
+            "mean": 0.0009859795377036755,
+            "std": 0.0005106051689855712,
+            "min": 0.00037556313418382386,
+            "max": 0.002393162393162393
+          },
+          "zCount": 23.99050076654378,
+          "densityRatio": 13.42386198650611
+        },
+        {
+          "k": 7,
+          "coprimeCount": 6527,
+          "coprimeDensity": 0.0032061106199037233,
+          "randomCount": {
+            "mean": 120.05,
+            "std": 97.29795529847047,
+            "min": 15,
+            "max": 414
+          },
+          "randomDensity": {
+            "mean": 0.00005896944690048137,
+            "std": 0.00004779347445646452,
+            "min": 0.000007368110816386678,
+            "max": 0.00020335985853227234
+          },
+          "zCount": 65.84876301198815,
+          "densityRatio": 54.36901291128698
+        },
+        {
+          "k": 8,
+          "coprimeCount": 3640,
+          "coprimeDensity": 0.0006219112665889277,
+          "randomCount": {
+            "mean": 12.15,
+            "std": 15.795652299887694,
+            "min": 0,
+            "max": 62
+          },
+          "randomDensity": {
+            "mean": 0.0000020758851343558986,
+            "std": 0.0000026987621231927104,
+            "min": 0,
+            "max": 0.000010592994101239979
+          },
+          "zCount": 229.6739590821326,
+          "densityRatio": 299.5884773662552
+        },
+        {
+          "k": 9,
+          "coprimeCount": 1301,
+          "coprimeDensity": 0.00009093355420192002,
+          "randomCount": {
+            "mean": 0.55,
+            "std": 1.0990426455975695,
+            "min": 0,
+            "max": 4
+          },
+          "randomDensity": {
+            "mean": 3.8442317302887024e-8,
+            "std": 7.681772020266577e-8,
+            "min": 0,
+            "max": 2.7958048947554197e-7
+          },
+          "zCount": 1183.2570876200366,
+          "densityRatio": 2365.454545454545
+        },
+        {
+          "k": 10,
+          "coprimeCount": 268,
+          "coprimeDensity": 0.000008919948949933958,
+          "randomCount": {
+            "mean": 0,
+            "std": 0,
+            "min": 0,
+            "max": 0
+          },
+          "randomDensity": {
+            "mean": 0,
+            "std": 0,
+            "min": 0,
+            "max": 0
+          },
+          "zCount": null,
+          "densityRatio": null
+        },
+        {
+          "k": 11,
+          "coprimeCount": 24,
+          "coprimeDensity": 4.393407691758516e-7,
+          "randomCount": {
+            "mean": 0,
+            "std": 0,
+            "min": 0,
+            "max": 0
+          },
+          "randomDensity": {
+            "mean": 0,
+            "std": 0,
+            "min": 0,
+            "max": 0
+          },
+          "zCount": null,
+          "densityRatio": null
+        },
+        {
+          "k": 12,
+          "coprimeCount": 0,
+          "coprimeDensity": 0,
+          "randomCount": {
+            "mean": 0,
+            "std": 0,
+            "min": 0,
+            "max": 0
+          },
+          "randomDensity": {
+            "mean": 0,
+            "std": 0,
+            "min": 0,
+            "max": 0
+          },
+          "zCount": 0,
+          "densityRatio": null
+        }
+      ],
+      "gapEntropy": {
+        "k2": {
+          "k": 2,
+          "cliqueCount": 277,
+          "gapCount": 276,
+          "meanGap": 1.5724637681159421,
+          "minGap": 1,
+          "maxGap": 4,
+          "entropy": 1.2981493319682251,
+          "maxEntropy": 8.108524456778168,
+          "entropyRatio": 0.16009686335509066,
+          "uniqueGaps": 4
+        },
+        "k3": {
+          "k": 3,
+          "cliqueCount": 1285,
+          "gapCount": 1284,
+          "meanGap": 3.1588785046728973,
+          "minGap": 1,
+          "maxGap": 66,
+          "entropy": 2.323051182743709,
+          "maxEntropy": 10.326429487122303,
+          "entropyRatio": 0.22496170487976486,
+          "uniqueGaps": 30
+        }
+      }
+    },
+    {
+      "n": 35,
+      "edgeCount": 383,
+      "edgeDensity": 0.6436974789915967,
+      "pi": 11,
+      "coprime": {
+        "counts": [
+          1,
+          35,
+          383,
+          2088,
+          6795,
+          14417,
+          20865,
+          21003,
+          14698,
+          7000,
+          2156,
+          385,
+          30,
+          0
+        ],
+        "densities": [
+          1,
+          1,
+          0.6436974789915967,
+          0.31902215431627196,
+          0.1297746371275783,
+          0.04441028610857833,
+          0.012854555311860815,
+          0.0031233456068239813,
+          0.0006244949188088624,
+          0.00009913966597863739,
+          0.000011744237354392429,
+          9.227615064165479e-7,
+          3.595174700324213e-8,
+          0
+        ],
+        "omega": 12,
+        "total": 89856
+      },
+      "random": {
+        "seeds": [
+          1009,
+          8928,
+          16847,
+          24766,
+          32685,
+          40604,
+          48523,
+          56442,
+          64361,
+          72280,
+          80199,
+          88118,
+          96037,
+          103956,
+          111875,
+          119794,
+          127713,
+          135632,
+          143551,
+          151470
+        ],
+        "total": {
+          "mean": 13537.4,
+          "std": 3536.4698336350225,
+          "min": 8641,
+          "max": 22664
+        },
+        "omega": {
+          "mean": 8.75,
+          "std": 0.5501196042201808,
+          "min": 8,
+          "max": 10
+        }
+      },
+      "totalRatio": 6.63761135816331,
+      "zTotal": 21.58044705320011,
+      "omegaDelta": 3.25,
+      "perK": [
+        {
+          "k": 1,
+          "coprimeCount": 35,
+          "coprimeDensity": 1,
+          "randomCount": {
+            "mean": 35,
+            "std": 0,
+            "min": 35,
+            "max": 35
+          },
+          "randomDensity": {
+            "mean": 1,
+            "std": 0,
+            "min": 1,
+            "max": 1
+          },
+          "zCount": 0,
+          "densityRatio": 1
+        },
+        {
+          "k": 2,
+          "coprimeCount": 383,
+          "coprimeDensity": 0.6436974789915967,
+          "randomCount": {
+            "mean": 386.05,
+            "std": 7.479621437085253,
+            "min": 373,
+            "max": 402
+          },
+          "randomDensity": {
+            "mean": 0.6488235294117646,
+            "std": 0.012570792331235724,
+            "min": 0.626890756302521,
+            "max": 0.6756302521008404
+          },
+          "zCount": -0.40777464817638837,
+          "densityRatio": 0.9920994689807022
+        },
+        {
+          "k": 3,
+          "coprimeCount": 2088,
+          "coprimeDensity": 0.31902215431627196,
+          "randomCount": {
+            "mean": 1787.15,
+            "std": 115.46030304371874,
+            "min": 1608,
+            "max": 2052
+          },
+          "randomDensity": {
+            "mean": 0.2730557677616501,
+            "std": 0.017640993589567416,
+            "min": 0.2456837280366692,
+            "max": 0.31352177234530176
+          },
+          "zCount": 2.605657460348808,
+          "densityRatio": 1.1683406541140924
+        },
+        {
+          "k": 4,
+          "coprimeCount": 6795,
+          "coprimeDensity": 0.1297746371275783,
+          "randomCount": {
+            "mean": 3897.95,
+            "std": 571.289075595479,
+            "min": 3015,
+            "max": 5273
+          },
+          "randomDensity": {
+            "mean": 0.0744451871657754,
+            "std": 0.01091079212367225,
+            "min": 0.057582123758594346,
+            "max": 0.10070664629488159
+          },
+          "zCount": 5.071075439312893,
+          "densityRatio": 1.743224002360215
+        },
+        {
+          "k": 5,
+          "coprimeCount": 14417,
+          "coprimeDensity": 0.04441028610857833,
+          "randomCount": {
+            "mean": 4244.8,
+            "std": 1175.1394810829904,
+            "min": 2518,
+            "max": 7180
+          },
+          "randomDensity": {
+            "mean": 0.01307572882525444,
+            "std": 0.0036199126428786764,
+            "min": 0.007756475024027206,
+            "max": 0.022117351339362726
+          },
+          "zCount": 8.656163939471643,
+          "densityRatio": 3.396390878251037
+        },
+        {
+          "k": 6,
+          "coprimeCount": 20865,
+          "coprimeDensity": 0.012854555311860815,
+          "randomCount": {
+            "mean": 2380.55,
+            "std": 1100.935271054857,
+            "min": 929,
+            "max": 5228
+          },
+          "randomDensity": {
+            "mean": 0.0014666145050395525,
+            "std": 0.000678266634869549,
+            "min": 0.0005723403730993864,
+            "max": 0.0032208777939328223
+          },
+          "zCount": 16.789770012808468,
+          "densityRatio": 8.764781248030918
+        },
+        {
+          "k": 7,
+          "coprimeCount": 21003,
+          "coprimeDensity": 0.0031233456068239813,
+          "randomCount": {
+            "mean": 696.25,
+            "std": 490.695840510939,
+            "min": 150,
+            "max": 2035
+          },
+          "randomDensity": {
+            "mean": 0.0001035389886564394,
+            "std": 0.00007297113258804183,
+            "min": 0.00002230642484519341,
+            "max": 0.0003026238303997906
+          },
+          "zCount": 41.383578835425865,
+          "densityRatio": 30.165888689407545
+        },
+        {
+          "k": 8,
+          "coprimeCount": 14698,
+          "coprimeDensity": 0.0006244949188088624,
+          "randomCount": {
+            "mean": 102.85,
+            "std": 103.38699653550042,
+            "min": 6,
+            "max": 419
+          },
+          "randomDensity": {
+            "mean": 0.000004369934848244081,
+            "std": 0.000004392750987027451,
+            "min": 2.549305696593533e-7,
+            "max": 0.000017802651447878172
+          },
+          "zCount": 141.17007446858565,
+          "densityRatio": 142.90714632960623
+        },
+        {
+          "k": 9,
+          "coprimeCount": 7000,
+          "coprimeDensity": 0.00009913966597863739,
+          "randomCount": {
+            "mean": 5.75,
+            "std": 8.825054047844038,
+            "min": 0,
+            "max": 38
+          },
+          "randomDensity": {
+            "mean": 8.143615419673786e-8,
+            "std": 1.2498755864952563e-7,
+            "min": 0,
+            "max": 5.381867581697458e-7
+          },
+          "zCount": 792.5447212086702,
+          "densityRatio": 1217.391304347826
+        },
+        {
+          "k": 10,
+          "coprimeCount": 2156,
+          "coprimeDensity": 0.000011744237354392429,
+          "randomCount": {
+            "mean": 0.05,
+            "std": 0.2236067977499789,
+            "min": 0,
+            "max": 1
+          },
+          "randomDensity": {
+            "mean": 2.723617197215313e-10,
+            "std": 1.2180386395321779e-9,
+            "min": 0,
+            "max": 5.447234394430625e-9
+          },
+          "zCount": 9641.701512181346,
+          "densityRatio": 43120
+        },
+        {
+          "k": 11,
+          "coprimeCount": 385,
+          "coprimeDensity": 9.227615064165479e-7,
+          "randomCount": {
+            "mean": 0,
+            "std": 0,
+            "min": 0,
+            "max": 0
+          },
+          "randomDensity": {
+            "mean": 0,
+            "std": 0,
+            "min": 0,
+            "max": 0
+          },
+          "zCount": null,
+          "densityRatio": null
+        },
+        {
+          "k": 12,
+          "coprimeCount": 30,
+          "coprimeDensity": 3.595174700324213e-8,
+          "randomCount": {
+            "mean": 0,
+            "std": 0,
+            "min": 0,
+            "max": 0
+          },
+          "randomDensity": {
+            "mean": 0,
+            "std": 0,
+            "min": 0,
+            "max": 0
+          },
+          "zCount": null,
+          "densityRatio": null
+        },
+        {
+          "k": 13,
+          "coprimeCount": 0,
+          "coprimeDensity": 0,
+          "randomCount": {
+            "mean": 0,
+            "std": 0,
+            "min": 0,
+            "max": 0
+          },
+          "randomDensity": {
+            "mean": 0,
+            "std": 0,
+            "min": 0,
+            "max": 0
+          },
+          "zCount": 0,
+          "densityRatio": null
+        }
+      ],
+      "gapEntropy": {
+        "k2": {
+          "k": 2,
+          "cliqueCount": 383,
+          "gapCount": 382,
+          "meanGap": 1.5549738219895288,
+          "minGap": 1,
+          "maxGap": 5,
+          "entropy": 1.33591918045252,
+          "maxEntropy": 8.57742882803575,
+          "entropyRatio": 0.15574820931023084,
+          "uniqueGaps": 5
+        },
+        "k3": {
+          "k": 3,
+          "cliqueCount": 2088,
+          "gapCount": 2087,
+          "meanGap": 3.135601341638716,
+          "minGap": 1,
+          "maxGap": 84,
+          "entropy": 2.23495931478046,
+          "maxEntropy": 11.027214885159834,
+          "entropyRatio": 0.20267668110723183,
+          "uniqueGaps": 29
+        }
+      }
+    },
+    {
+      "n": 40,
+      "edgeCount": 489,
+      "edgeDensity": 0.6269230769230769,
+      "pi": 12,
+      "coprime": {
+        "counts": [
+          1,
+          40,
+          489,
+          2968,
+          10800,
+          25860,
+          42828,
+          50310,
+          42243,
+          25150,
+          10339,
+          2778,
+          436,
+          30,
+          0
+        ],
+        "densities": [
+          1,
+          1,
+          0.6269230769230769,
+          0.3004048582995951,
+          0.11817485501696028,
+          0.03930043403727614,
+          0.01115783221046379,
+          0.0026985189523889216,
+          0.0005492903325720664,
+          0.00009197667866398516,
+          0.00001219709973330267,
+          0.0000012016602948391624,
+          7.804034982496087e-8,
+          2.493097676256122e-9,
+          0
+        ],
+        "omega": 13,
+        "total": 214272
+      },
+      "random": {
+        "seeds": [
+          1009,
+          8928,
+          16847,
+          24766,
+          32685,
+          40604,
+          48523,
+          56442,
+          64361,
+          72280,
+          80199,
+          88118,
+          96037,
+          103956,
+          111875,
+          119794,
+          127713,
+          135632,
+          143551,
+          151470
+        ],
+        "total": {
+          "mean": 19521.95,
+          "std": 5853.579413037533,
+          "min": 11636,
+          "max": 31730
+        },
+        "omega": {
+          "mean": 8.75,
+          "std": 0.5501196042201808,
+          "min": 8,
+          "max": 10
+        }
+      },
+      "totalRatio": 10.975952709642224,
+      "zTotal": 33.27024992028604,
+      "omegaDelta": 4.25,
+      "perK": [
+        {
+          "k": 1,
+          "coprimeCount": 40,
+          "coprimeDensity": 1,
+          "randomCount": {
+            "mean": 40,
+            "std": 0,
+            "min": 40,
+            "max": 40
+          },
+          "randomDensity": {
+            "mean": 1,
+            "std": 0,
+            "min": 1,
+            "max": 1
+          },
+          "zCount": 0,
+          "densityRatio": 1
+        },
+        {
+          "k": 2,
+          "coprimeCount": 489,
+          "coprimeDensity": 0.6269230769230769,
+          "randomCount": {
+            "mean": 491.7,
+            "std": 13.006476119711733,
+            "min": 471,
+            "max": 516
+          },
+          "randomDensity": {
+            "mean": 0.6303846153846153,
+            "std": 0.01667496938424581,
+            "min": 0.6038461538461538,
+            "max": 0.6615384615384615
+          },
+          "zCount": -0.2075888945744537,
+          "densityRatio": 0.9945088468578402
+        },
+        {
+          "k": 3,
+          "coprimeCount": 2968,
+          "coprimeDensity": 0.3004048582995951,
+          "randomCount": {
+            "mean": 2464.7,
+            "std": 199.07419933809922,
+            "min": 2145,
+            "max": 2837
+          },
+          "randomDensity": {
+            "mean": 0.24946356275303647,
+            "std": 0.020149210459321786,
+            "min": 0.21710526315789475,
+            "max": 0.2871457489878543
+          },
+          "zCount": 2.528203060333382,
+          "densityRatio": 1.2042033513206474
+        },
+        {
+          "k": 4,
+          "coprimeCount": 10800,
+          "coprimeDensity": 0.11817485501696028,
+          "randomCount": {
+            "mean": 5638.95,
+            "std": 972.3552780964916,
+            "min": 4111,
+            "max": 7479
+          },
+          "randomDensity": {
+            "mean": 0.061702046175730385,
+            "std": 0.01063962444574342,
+            "min": 0.04498303971988182,
+            "max": 0.08183608709924499
+          },
+          "zCount": 5.307782161787005,
+          "densityRatio": 1.9152501795547043
+        },
+        {
+          "k": 5,
+          "coprimeCount": 25860,
+          "coprimeDensity": 0.03930043403727614,
+          "randomCount": {
+            "mean": 6260.3,
+            "std": 1979.1316836058763,
+            "min": 3405,
+            "max": 10188
+          },
+          "randomDensity": {
+            "mean": 0.009514018066649645,
+            "std": 0.0030077623427160103,
+            "min": 0.005174709122077543,
+            "max": 0.015483094430462852
+          },
+          "zCount": 9.903181360974603,
+          "densityRatio": 4.130792454035749
+        },
+        {
+          "k": 6,
+          "coprimeCount": 42828,
+          "coprimeDensity": 0.01115783221046379,
+          "randomCount": {
+            "mean": 3492.45,
+            "std": 1828.7445931135671,
+            "min": 1228,
+            "max": 7343
+          },
+          "randomDensity": {
+            "mean": 0.0009098760414549889,
+            "std": 0.00047643656780036543,
+            "min": 0.0003199266357161094,
+            "max": 0.001913046649888755
+          },
+          "zCount": 21.509591961679266,
+          "densityRatio": 12.263024524331056
+        },
+        {
+          "k": 7,
+          "coprimeCount": 50310,
+          "coprimeDensity": 0.0026985189523889216,
+          "randomCount": {
+            "mean": 987.35,
+            "std": 788.5425112860202,
+            "min": 210,
+            "max": 2786
+          },
+          "randomDensity": {
+            "mean": 0.00005295930605528128,
+            "std": 0.000042295704859266156,
+            "min": 0.000011263943152488045,
+            "max": 0.0001494349791563414
+          },
+          "zCount": 62.54913247424106,
+          "densityRatio": 50.95457537853852
+        },
+        {
+          "k": 8,
+          "coprimeCount": 42243,
+          "coprimeDensity": 0.0005492903325720664,
+          "randomCount": {
+            "mean": 137.15,
+            "std": 157.64292596010506,
+            "min": 3,
+            "max": 522
+          },
+          "randomDensity": {
+            "mean": 0.0000017833763963794924,
+            "std": 0.000002049848145923815,
+            "min": 3.900932693502353e-8,
+            "max": 0.000006787622886694094
+          },
+          "zCount": 267.09634919270525,
+          "densityRatio": 308.00583302952975
+        },
+        {
+          "k": 9,
+          "coprimeCount": 25150,
+          "coprimeDensity": 0.00009197667866398516,
+          "randomCount": {
+            "mean": 8.3,
+            "std": 13.365706313665502,
+            "min": 0,
+            "max": 45
+          },
+          "randomDensity": {
+            "mean": 3.0354132521315186e-8,
+            "std": 4.888005068505804e-8,
+            "min": 0,
+            "max": 1.645705980071305e-7
+          },
+          "zCount": 1881.060335307111,
+          "densityRatio": 3030.1204819277104
+        },
+        {
+          "k": 10,
+          "coprimeCount": 10339,
+          "coprimeDensity": 0.00001219709973330267,
+          "randomCount": {
+            "mean": 0.05,
+            "std": 0.22360679774997894,
+            "min": 0,
+            "max": 1
+          },
+          "randomDensity": {
+            "mean": 5.898587742191058e-11,
+            "std": 2.637928632557242e-10,
+            "min": 0,
+            "max": 1.1797175484382116e-9
+          },
+          "zCount": 46237.19003194291,
+          "densityRatio": 206780
+        },
+        {
+          "k": 11,
+          "coprimeCount": 2778,
+          "coprimeDensity": 0.0000012016602948391624,
+          "randomCount": {
+            "mean": 0,
+            "std": 0,
+            "min": 0,
+            "max": 0
+          },
+          "randomDensity": {
+            "mean": 0,
+            "std": 0,
+            "min": 0,
+            "max": 0
+          },
+          "zCount": null,
+          "densityRatio": null
+        },
+        {
+          "k": 12,
+          "coprimeCount": 436,
+          "coprimeDensity": 7.804034982496087e-8,
+          "randomCount": {
+            "mean": 0,
+            "std": 0,
+            "min": 0,
+            "max": 0
+          },
+          "randomDensity": {
+            "mean": 0,
+            "std": 0,
+            "min": 0,
+            "max": 0
+          },
+          "zCount": null,
+          "densityRatio": null
+        },
+        {
+          "k": 13,
+          "coprimeCount": 30,
+          "coprimeDensity": 2.493097676256122e-9,
+          "randomCount": {
+            "mean": 0,
+            "std": 0,
+            "min": 0,
+            "max": 0
+          },
+          "randomDensity": {
+            "mean": 0,
+            "std": 0,
+            "min": 0,
+            "max": 0
+          },
+          "zCount": null,
+          "densityRatio": null
+        },
+        {
+          "k": 14,
+          "coprimeCount": 0,
+          "coprimeDensity": 0,
+          "randomCount": {
+            "mean": 0,
+            "std": 0,
+            "min": 0,
+            "max": 0
+          },
+          "randomDensity": {
+            "mean": 0,
+            "std": 0,
+            "min": 0,
+            "max": 0
+          },
+          "zCount": 0,
+          "densityRatio": null
+        }
+      ],
+      "gapEntropy": {
+        "k2": {
+          "k": 2,
+          "cliqueCount": 489,
+          "gapCount": 488,
+          "meanGap": 1.596311475409836,
+          "minGap": 1,
+          "maxGap": 6,
+          "entropy": 1.3502912175881943,
+          "maxEntropy": 8.930737337562887,
+          "entropyRatio": 0.151195938985781,
+          "uniqueGaps": 5
+        },
+        "k3": {
+          "k": 3,
+          "cliqueCount": 2968,
+          "gapCount": 2967,
+          "meanGap": 3.329288843950118,
+          "minGap": 1,
+          "maxGap": 98,
+          "entropy": 2.2938976878341157,
+          "maxEntropy": 11.534789211480266,
+          "entropyRatio": 0.19886775959035827,
+          "uniqueGaps": 39
+        }
+      }
+    }
+  ],
+  "limitations": [
+    "Comparacao usa G(n,p) Erdos-Renyi; nao controla sequencia de graus.",
+    "n<=40; ainda nao testa regime assintotico.",
+    "Gaps analisados apenas para k=2 e k=3 do TCG_n."
+  ]
+}

@@ -1,0 +1,153 @@
+╔═══════════════════════════════════════════════════════════════╗
+║  M2 EC via Schoof C++                                      ║
+╚═══════════════════════════════════════════════════════════════╝
+
+  Profile: lmfdb_12528a1
+  Curve:   y^2=x^3-387x+2930
+  Role:    zeros/L-function ground-truth baseline
+  Mode:    custom
+  Windows: 10 adaptive
+  N:       12528
+  MAX_P:   300000
+
+[GROUND_TRUTH] LMFDB 12528.a1 Frobenius traces
+  p=5   expected=-4   got=-4   PASS
+  p=7   expected=-2   got=-2   PASS
+  p=11  expected=-6   got=-6   PASS
+  p=13  expected=5    got=5    PASS
+  p=17  expected=3    got=3    PASS
+  p=19  expected=-3   got=-3   PASS
+  p=23  expected=-5   got=-5   PASS
+  p=31  expected=-3   got=-3   PASS
+  p=37  expected=4    got=4    PASS
+  p=41  expected=3    got=3    PASS
+  p=43  expected=5    got=5    PASS
+  p=47  expected=12   got=12   PASS
+  p=53  expected=-14  got=-14  PASS
+  p=59  expected=-11  got=-11  PASS
+  p=61  expected=0    got=0    PASS
+  p=67  expected=-6   got=-6   PASS
+  p=71  expected=9    got=9    PASS
+  p=73  expected=14   got=14   PASS
+  p=79  expected=8    got=8    PASS
+  p=83  expected=15   got=15   PASS
+  p=89  expected=-6   got=-6   PASS
+  p=97  expected=14   got=14   PASS
+[GROUND_TRUTH] 22/22 PASS
+
+  Small primes: 101 (up to 549)
+  Small primes done: 101 primes, S2=-10.51 (0.3s)
+  43.9% (12294 primes, 210.0s)
+  87.6% (23045 primes, 418.4s)
+  100.0% (25997 primes, 478.1s)
+
+  Total: 25997 primes, S2=79.89, LD_norm=674.98, power_events=126, smooth_events=26120
+  Tempo a_p: 478.1s
+  Drift μ = 0.00307313 per primo
+  Log-derivative normalized drift μ_LD = 0.02596393 per primo
+
+── OBSERVABLE AUDIT: BAD LOCAL FACTORS ──
+  p=2 local_ap=+0 events=0 BAD
+  p=3 local_ap=+0 events=0 BAD
+  p=29 local_ap=+1 events=3 BAD
+  bad_local_primes=3 bad_local_events=3 base_events=26120 with_bad_events=26123
+  bad-local delta by sigma: 0.12(mean_abs=0.004653 max_abs=0.116091) 0.16(mean_abs=0.006324 max_abs=0.116101) 0.20(mean_abs=0.007965 max_abs=0.116105) 0.24(mean_abs=0.009546 max_abs=0.116108) 0.28(mean_abs=0.011059 max_abs=0.116109)
+  Smooth explicit log-window sigmas: 0.12(mean=+24.111321) 0.16(mean=+28.946842) 0.20(mean=+33.028437) 0.24(mean=+36.603032) 0.28(mean=+39.716125) events=26120 default_sigma=0.20
+  Synthetic Sato-Tate centered events=26120 (deterministic hash seed=0x12528a1)
+  Log drift fit: S2 ≈ a*pi(x) + b*pi(x)/log(x), a=+0.0696537098 b=-0.8548079466
+
+── ARCHIMEDEAN FULL LOG-WINDOW DIAGNOSTICS ──
+  formula: A_arch(X,sigma)=log(Q)g(-logX)+int_0^inf [e^-t/t*g(-logX)-e^-t/2/(1-e^-t)*g(t-logX)]dt
+  applied pointwise as val_completed=val_arith-A_arch(X,sigma)
+  sigma=0.12
+    Janela           n            min           mean            max
+    [500,948]       55 -1.34631213e-02 -1.14511480e-02 -9.80264848e-03
+    [948,1797]      78 -9.77167549e-03 -8.35170630e-03 -7.12843331e-03
+    [1797,3407]     91 -7.10461851e-03 -6.05011195e-03 -5.16411831e-03
+    [3407,6460]     99 -5.14451418e-03 -4.41623352e-03 -3.75296960e-03
+    [6460,12247]   100 -3.74369007e-03 -3.20835127e-03 -2.72717733e-03
+    [12247,23220]  100 -2.71850723e-03 -2.32962271e-03 -1.97987162e-03
+    [23220,44023]  100 -1.97374644e-03 -1.69149549e-03 -1.43753387e-03
+    [44023,83462]  100 -1.43300793e-03 -1.22813807e-03 -1.04372758e-03
+    [83462,158236] 100 -1.04032591e-03 -8.91677610e-04 -7.57763105e-04
+    [158236,300000]  99 -7.55340561e-04 -6.48370909e-04 -5.51928563e-04
+  sigma=0.16
+    Janela           n            min           mean            max
+    [500,948]       55 -1.79763873e-02 -1.52898461e-02 -1.30886673e-02
+    [948,1797]      78 -1.30473107e-02 -1.11513095e-02 -9.51795434e-03
+    [1797,3407]     91 -9.48615618e-03 -8.07815553e-03 -6.89516066e-03
+    [3407,6460]     99 -6.86898494e-03 -5.89657562e-03 -5.01097880e-03
+    [6460,12247]   100 -4.99858869e-03 -4.28380050e-03 -3.64133414e-03
+    [12247,23220]  100 -3.62975778e-03 -3.11051747e-03 -2.64352847e-03
+    [23220,44023]  100 -2.63535012e-03 -2.25848782e-03 -1.91939760e-03
+    [44023,83462]  100 -1.91335456e-03 -1.63981188e-03 -1.39358661e-03
+    [83462,158236] 100 -1.38904471e-03 -1.19056923e-03 -1.01176636e-03
+    [158236,300000]  99 -1.00853178e-03 -8.65705732e-04 -7.36935768e-04
+  sigma=0.20
+    Janela           n            min           mean            max
+    [500,948]       55 -2.25116362e-02 -1.91471623e-02 -1.63905683e-02
+    [948,1797]      78 -1.63387769e-02 -1.39644137e-02 -1.19189769e-02
+    [1797,3407]     91 -1.18791566e-02 -1.01159488e-02 -8.63451664e-03
+    [3407,6460]     99 -8.60173761e-03 -7.38402298e-03 -6.27502284e-03
+    [6460,12247]   100 -6.25950719e-03 -5.36440714e-03 -4.55987362e-03
+    [12247,23220]  100 -4.54537704e-03 -3.89515536e-03 -3.31036601e-03
+    [23220,44023]  100 -3.30012463e-03 -2.82819731e-03 -2.40357035e-03
+    [44023,83462]  100 -2.39600293e-03 -2.05345827e-03 -1.74512197e-03
+    [83462,158236] 100 -1.73943436e-03 -1.49089293e-03 -1.26698660e-03
+    [158236,300000]  99 -1.26293608e-03 -1.08408183e-03 -9.22829354e-04
+  sigma=0.24
+    Janela           n            min           mean            max
+    [500,948]       55 -2.70744588e-02 -2.30278285e-02 -1.97123863e-02
+    [948,1797]      78 -1.96500961e-02 -1.67944476e-02 -1.43344212e-02
+    [1797,3407]     91 -1.42865302e-02 -1.21659670e-02 -1.03842965e-02
+    [3407,6460]     99 -1.03448744e-02 -8.88037901e-03 -7.54663334e-03
+    [6460,12247]   100 -7.52797339e-03 -6.45148006e-03 -5.48390796e-03
+    [12247,23220]  100 -5.46647368e-03 -4.68448627e-03 -3.98119138e-03
+    [23220,44023]  100 -3.96887462e-03 -3.40131346e-03 -2.89063804e-03
+    [44023,83462]  100 -2.88153713e-03 -2.46957779e-03 -2.09875903e-03
+    [83462,158236] 100 -2.09191886e-03 -1.79301211e-03 -1.52373262e-03
+    [158236,300000]  99 -1.51886129e-03 -1.30376344e-03 -1.10983425e-03
+  sigma=0.28
+    Janela           n            min           mean            max
+    [500,948]       55 -3.16705097e-02 -2.69366294e-02 -2.30581995e-02
+    [948,1797]      78 -2.29853333e-02 -1.96448763e-02 -1.67672380e-02
+    [1797,3407]     91 -1.67112176e-02 -1.42307106e-02 -1.21466321e-02
+    [3407,6460]     99 -1.21005190e-02 -1.03874653e-02 -8.82735729e-03
+    [6460,12247]   100 -8.80553045e-03 -7.54634122e-03 -6.41456048e-03
+    [12247,23220]  100 -6.39416742e-03 -5.47946956e-03 -4.65681975e-03
+    [23220,44023]  100 -4.64241274e-03 -3.97853265e-03 -3.38119244e-03
+    [44023,83462]  100 -3.37054705e-03 -2.88867599e-03 -2.45492737e-03
+    [83462,158236] 100 -2.44692639e-03 -2.09729376e-03 -1.78231631e-03
+    [158236,300000]  99 -1.77661830e-03 -1.52501740e-03 -1.29817759e-03
+
+── CALIBRATED 12528.a1 VS SYNTHETIC NULL ──
+  real statistic: centered EC prime powers / theoretical ST variance envelope
+  null: 20 deterministic Sato-Tate controls, paired by window and sigma
+  arch additive: full Mellin/log-window A_arch(X,sigma); variants none/subtract/add
+  criterion: rms_z in [0.70,1.30] and q10-q90 coverage>=0.70 in >=3 consecutive sigmas
+  arch_variant=none
+  sigma  rms_z max_abs_z qcov  low_z high_z pass
+  0.12   0.7033 1.0692    0.9000  -0.394  -0.747 PASS
+  0.16   0.6818 1.0338    0.9000  -0.438  -0.735 FAIL
+  0.20   0.6940 1.0322    0.9000  -0.418  -0.771 FAIL
+  0.24   0.7304 1.1491    0.9000  -0.396  -0.822 PASS
+  0.28   0.7670 1.2396    0.8000  -0.386  -0.864 PASS
+  calibrated 12528 criterion (none) >=3 consecutive => FAIL (run=2)
+  arch_variant=subtract
+  sigma  rms_z max_abs_z qcov  low_z high_z pass
+  0.12   0.7033 1.0689    0.9000  -0.395  -0.747 PASS
+  0.16   0.6818 1.0335    0.9000  -0.438  -0.735 FAIL
+  0.20   0.6940 1.0322    0.9000  -0.418  -0.771 FAIL
+  0.24   0.7304 1.1491    0.9000  -0.396  -0.822 PASS
+  0.28   0.7670 1.2396    0.8000  -0.386  -0.864 PASS
+  calibrated 12528 criterion (subtract) >=3 consecutive => FAIL (run=2)
+  arch_variant=add
+  sigma  rms_z max_abs_z qcov  low_z high_z pass
+  0.12   0.7033 1.0694    0.9000  -0.394  -0.747 PASS
+  0.16   0.6818 1.0341    0.9000  -0.438  -0.735 FAIL
+  0.20   0.6940 1.0322    0.9000  -0.418  -0.771 FAIL
+  0.24   0.7304 1.1491    0.9000  -0.396  -0.822 PASS
+  0.28   0.7670 1.2396    0.8000  -0.385  -0.864 PASS
+  calibrated 12528 criterion (add) >=3 consecutive => FAIL (run=2)
+
+[CALIBRATED_ONLY] stopping after paired calibrated metric.

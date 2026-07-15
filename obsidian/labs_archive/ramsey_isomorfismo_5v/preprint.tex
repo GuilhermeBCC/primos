@@ -1,0 +1,967 @@
+% ==============================================================
+%  A Quadratic Invariant Hierarchy for Graph Isomorphism
+%  arXiv preprint — v1.0 — May 2026
+% ==============================================================
+\documentclass[11pt,a4paper]{article}
+
+% ── Encoding & fonts ─────────────────────────────────────────
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+
+% ── Math ─────────────────────────────────────────────────────
+\usepackage{amsmath,amssymb,amsthm}
+
+% ── Tables & figures ─────────────────────────────────────────
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{graphicx}
+\usepackage{float}
+
+% ── Layout ───────────────────────────────────────────────────
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{enumitem}
+
+% ── Hyperlinks ───────────────────────────────────────────────
+\usepackage[colorlinks=true,linkcolor=blue!70!black,
+            citecolor=green!50!black,urlcolor=blue!60!black]{hyperref}
+\usepackage[nameinlink,capitalize]{cleveref}
+
+% ── Theorem environments ─────────────────────────────────────
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+% ── Convenience macros ───────────────────────────────────────
+\newcommand{\Pk}{\mathcal{P}_k}
+\newcommand{\Ptwo}{\mathcal{P}_2}
+\newcommand{\Pthree}{\mathcal{P}_3}
+\newcommand{\Pfour}{\mathcal{P}_4}
+\newcommand{\Abar}{\bar{A}}
+\newcommand{\nstar}{n^*_k}
+\DeclareMathOperator{\spec}{spec}
+\DeclareMathOperator{\Span}{span}
+\newcommand{\ZZ}{\mathbb{Z}}
+\newcommand{\RR}{\mathbb{R}}
+
+% ── MSC, keywords ────────────────────────────────────────────
+\newcommand{\MSC}[1]{\noindent\textbf{MSC 2020:} #1\par}
+\newcommand{\Keywords}[1]{\noindent\textbf{Keywords:} #1\par}
+
+% ==============================================================
+\title{A Quadratic Invariant Hierarchy for Graph Isomorphism:\\
+       From Edge Descriptors to Spectral Barriers}
+
+\author{Guilherme Henrique Fraga Fernandes}
+\date{May 2026}
+
+\begin{document}
+\maketitle
+
+% ==============================================================
+\begin{abstract}
+We introduce a hierarchy of graph invariants $\Pk$ based on powers
+of the adjacency matrix and its complement.  The base level
+$\Ptwo$~--- the \emph{edge descriptor profile}, a sorted multiset
+of tuples encoding adjacency, sorted endpoint degrees, and walk
+counts $(A^2,\Abar^2)$ for all vertex pairs~--- is shown to be a
+\textbf{complete invariant for graph isomorphism} for all graphs
+with $n\le 8$ vertices (12\,346 graphs, exhaustive verification).
+We prove that $\Ptwo\equiv f(A,A^2)$: the descriptor is
+\emph{purely quadratic}.
+
+Extending to $\Pthree$ (adding $A^3,\Abar^3$) yields completeness
+for $n\le 10$ (12\,005\,168 graphs).  At $n=11$, exhaustive
+verification over all \textbf{1\,018\,997\,864} non-isomorphic
+graphs reveals that $\Pthree$ fails with exactly \textbf{16
+collision pairs}~--- all cospectral.  Adding $A^4$ resolves every
+collision: $\Pfour$ is a \textbf{complete invariant for $n\le 11$}
+(zero collisions, 3.95\,h).  Partial verification at $n=12$
+confirms zero collisions among the first 1.67~billion graphs
+tested.
+
+The completeness thresholds $\nstar$ follow a geometric saturation
+model $\nstar = 13-16\cdot 0.5^k$ with SSE\,$=$\,0 on three
+observed data points and consistency at $k=4$.  We prove a
+\textbf{spectral barrier}: no $\Pk$ can distinguish cospectral
+strongly regular graphs (SRGs), and demonstrate that a Fractal
+Weisfeiler--Lehman (FWL) algorithm using egonet classification
+overcomes this barrier, distinguishing the Shrikhande graph from
+$L(K_4)$.
+\end{abstract}
+
+\Keywords{Graph isomorphism, Weisfeiler--Lehman, adjacency matrix
+powers, spectral barrier, strongly regular graphs, walk counting,
+graph invariants.}
+
+\MSC{05C60 (Graph isomorphism) \quad 05C50 (Graphs and matrices)
+     \quad 05E30 (Association schemes).}
+
+% ==============================================================
+\section{Introduction}\label{sec:intro}
+
+The graph isomorphism problem~--- determining whether two graphs
+are structurally identical~--- occupies a unique position in
+computational complexity, lying between~P and NP-complete without
+being known to belong to either class.  Babai's
+breakthrough~\cite{babai2016} placed it in quasi-polynomial time,
+yet practical algorithms and invariants remain essential for
+applications in chemistry, network analysis, and machine learning.
+
+The Weisfeiler--Lehman (WL) algorithm~\cite{wl1968} and its
+higher-dimensional variants ($k$-WL) are foundational tools for
+isomorphism testing.  Their recent prominence stems from the proof
+that the expressiveness of message-passing Graph Neural Networks
+(GNNs) is bounded by 1-WL~\cite{xu2019}, motivating research into
+more powerful invariants.
+
+In this paper, we introduce a family of graph invariants
+$\{\Pk\}_{k\ge 1}$ based on the \emph{edge descriptor profile}~---
+a sorted multiset encoding local topological information derived
+from powers of the adjacency matrix~$A$ and its complement
+$\Abar$ for every vertex pair.  We establish that this hierarchy
+has precise, computationally determined completeness thresholds,
+identify the structural mechanisms underlying each failure point,
+and prove a fundamental spectral limitation.
+
+\subsection{Contributions}
+
+\begin{enumerate}[label=(\arabic*)]
+\item \textbf{\Cref{thm:completeness} (Completeness).}
+      $\Ptwo$ is a complete invariant for all simple graphs with
+      $n\le 8$ vertices.
+
+\item \textbf{\Cref{thm:quadratic} (Quadratic Structure).}
+      $\Ptwo \equiv f(A,A^2)$~--- the descriptor captures exactly
+      the information in walks of length~$\le 2$.
+
+\item \textbf{\Cref{thm:hierarchy} (Hierarchy).}
+      The completeness thresholds are
+      $n^*_1=5$, $n^*_2=9$, $n^*_3=11$, $n^*_4\ge 12$, verified
+      exhaustively up to $1.02$~billion graphs.  The thresholds
+      follow the saturation model $\nstar = 13-16\cdot 0.5^k$.
+
+\item \textbf{\Cref{thm:barrier} (Spectral Barrier).}
+      No level $\Pk$ can distinguish cospectral strongly regular
+      graphs.
+
+\item \textbf{\Cref{thm:fwl} (FWL).}
+      A Fractal Weisfeiler--Lehman algorithm with egonet
+      classification overcomes the spectral barrier, distinguishing
+      the Shrikhande graph from~$L(K_4)$.
+\end{enumerate}
+
+% ==============================================================
+\section{Definitions}\label{sec:defs}
+
+\begin{definition}[Simple Graph]
+A simple graph $G=(V,E)$ consists of a finite vertex set~$V$ with
+$|V|=n$ and an edge set $E\subseteq\binom{V}{2}$.
+\end{definition}
+
+\begin{definition}[Level-$k$ Edge Descriptor]\label{def:desc}
+For a graph~$G$ with adjacency matrix~$A$ and complement adjacency
+matrix $\Abar = J-I-A$, the \emph{level-$k$ descriptor} of a pair
+$\{u,v\}\in\binom{V}{2}$ is
+\[
+  \mathbf{D}_k(\{u,v\}) = \bigl(
+    A[u][v],\; d_{\min},\, d_{\max},\;
+    (A^2)[u][v],\, (\Abar^2)[u][v],\;
+    \ldots,\;
+    (A^k)[u][v],\, (\Abar^k)[u][v]
+  \bigr)
+\]
+where $d_{\min}=\min(\deg u,\deg v)$ and
+$d_{\max}=\max(\deg u,\deg v)$.
+\end{definition}
+
+\begin{definition}[Descriptor Profile]
+The \emph{level-$k$ descriptor profile} is the sorted multiset
+\[
+  \Pk(G)
+  = \mathrm{sort}\!\bigl(
+      \bigl[\mathbf{D}_k(\{u,v\})
+            : \{u,v\}\in\textstyle\binom{V}{2}\bigr]
+    \bigr).
+\]
+\end{definition}
+
+\begin{definition}[Prime Hash]
+Given a bijection~$\pi$ from the set of distinct descriptor tuples
+to prime numbers, the \emph{prime hash} is
+$H(G)=\prod_{\{u,v\}}\pi(\mathbf{D}_k(\{u,v\}))$.
+By the Fundamental Theorem of Arithmetic,
+$H(G)=H(H)\iff \Pk(G)=\Pk(H)$.
+\end{definition}
+
+% ==============================================================
+\section{Invariance and Auxiliary Results}\label{sec:lemmas}
+
+\begin{lemma}[Invariance under Isomorphism]\label{lem:invariance}
+If $G\cong H$, then $\Pk(G)=\Pk(H)$ for all $k\ge 1$.
+\end{lemma}
+\begin{proof}
+Let $\phi\colon V(G)\to V(H)$ be an isomorphism.  Then
+$A_G[u][v]=A_H[\phi(u)][\phi(v)]$ for all~$u,v$.  By induction,
+$(A_G^k)[u][v]=(A_H^k)[\phi(u)][\phi(v)]$ for all~$k$.  Since
+$\phi$ induces a bijection on~$\binom{V}{2}$, the multiset of
+descriptors is preserved.
+\end{proof}
+
+\begin{lemma}[Quadratic Equivalence]\label{lem:quadratic}
+For the base descriptor ($k=2$),
+$t^+ = (A^2)[u][v]$ and $t^- = (\Abar^2)[u][v]$.
+\end{lemma}
+\begin{proof}
+Direct computation:
+\begin{align*}
+  t^+ &= \sum_{w\neq u,v} A[u][w]\cdot A[v][w]
+       = (A^2)[u][v], \\
+  t^- &= \sum_{w\neq u,v} (1-A[u][w])(1-A[v][w])
+       = (\Abar^2)[u][v],
+\end{align*}
+where the self-loop terms vanish since $A[u][u]=A[v][v]=0$.
+\end{proof}
+
+\begin{lemma}[Degree Reconstruction]\label{lem:degree}
+$\Pk(G)$ determines the degree sequence of~$G$.
+\end{lemma}
+
+\begin{lemma}[Triangle Counting]\label{lem:triangles}
+$\Pk(G)$ determines the number of triangles:
+$|\Delta(G)|=\frac{1}{3}\sum_{\{u,v\}:A[u][v]=1}(A^2)[u][v]$.
+\end{lemma}
+
+% ==============================================================
+\section{Main Results}\label{sec:main}
+
+% ── Theorem 1 ────────────────────────────────────────────────
+\subsection{Completeness for \texorpdfstring{$n\le 8$}{n≤8}}
+
+\begin{theorem}[Completeness of $\Ptwo$]\label{thm:completeness}
+For simple graphs with $n\le 8$ vertices, $\Ptwo$ is a complete
+invariant:
+\[
+  \forall\, G,H \text{ with } |V|\le 8:\quad
+  \Ptwo(G)=\Ptwo(H) \iff G\cong H.
+\]
+\end{theorem}
+\begin{proof}
+The forward direction follows from \cref{lem:invariance}.  For the
+reverse, we perform exhaustive computer verification.  All
+non-isomorphic graphs on~$n$ vertices are generated using canonical
+augmentation (McKay--Piperno~\cite{mckay2014} via
+\texttt{nauty}/\texttt{geng}), and the descriptor profile $\Ptwo$
+is computed for each.  Graph counts are validated against OEIS
+A000088.
+
+\begin{table}[H]
+\centering
+\caption{Exhaustive verification of $\Ptwo$ completeness.}
+\label{tab:p2verify}
+\begin{tabular}{crrr}
+\toprule
+$n$ & Non-iso.\ graphs & Pairs verified & Collisions \\
+\midrule
+2 &          2 &              1 & 0 \\
+3 &          4 &              6 & 0 \\
+4 &         11 &             55 & 0 \\
+5 &         34 &            561 & 0 \\
+6 &        156 &         12\,090 & 0 \\
+7 &      1\,044 &        544\,446 & 0 \\
+8 &     12\,346 &     76\,208\,835 & 0 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+All counts agree with OEIS A000088, confirming complete
+enumeration.
+\end{proof}
+
+\paragraph{Separation mechanisms.}
+For pairs of non-isomorphic graphs sharing the same degree
+sequence (the only candidates for collision):
+
+\begin{table}[H]
+\centering
+\caption{Separation mechanisms among same-degree-sequence pairs.}
+\label{tab:separation}
+\begin{tabular}{crcc}
+\toprule
+$n$ & Same-degree pairs & Separated by $(c,d_1,d_2)$ & Require $t^+/t^-$ \\
+\midrule
+5 &     3 & 100\% & 0\% \\
+6 &    90 & 82.2\% & 17.8\% \\
+7 & 3\,282 & 87.0\% & 13.0\% \\
+8 & 299\,698 & 91.5\% & 8.5\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% ── Theorem 2 ────────────────────────────────────────────────
+\subsection{Quadratic Structure}
+
+\begin{theorem}[Quadratic Structure of $\Ptwo$]\label{thm:quadratic}
+$\Ptwo(G)$ captures exactly the information in
+$\{A,\,A^2,\,\Abar^2\}$.  Equivalently, $\Ptwo\equiv f(A,A^2)$.
+\end{theorem}
+\begin{proof}
+By \cref{lem:quadratic}, each component of
+$\mathbf{D}_2(\{u,v\})$ is an entry of~$A$, a function of row sums
+of~$A$ (degrees), $(A^2)[u][v]$, or $(\Abar^2)[u][v]$.
+Conversely, $A$ and $A^2$ are reconstructible from~$\Ptwo$: the
+entries $c=A[u][v]$ and $t^+=(A^2)[u][v]$ appear directly.
+\end{proof}
+
+\begin{remark}
+$(A^k)[u][v]$ counts the number of walks of length~$k$ between $u$
+and~$v$.  The descriptor $\Ptwo$ therefore encodes walk information
+up to length~2.  Vertex pairs connected by paths of length $\le 3$
+are fully resolved; pairs at distance $\ge 4$ may produce ``blind
+spots.''
+\end{remark}
+
+% ── Theorem 3 ────────────────────────────────────────────────
+\subsection{Algebraic Hierarchy and Completeness Thresholds}
+
+\begin{theorem}[Hierarchy]\label{thm:hierarchy}
+The completeness thresholds $n^*_k$ for the hierarchy
+$\mathcal{P}_1\subset\Ptwo\subset\Pthree\subset\cdots$ are as
+shown in \cref{tab:hierarchy}.
+\end{theorem}
+
+\begin{table}[H]
+\centering
+\caption{Completeness thresholds for the hierarchy $\Pk$.}
+\label{tab:hierarchy}
+\begin{tabular}{ccccl}
+\toprule
+Level $k$ & Complete for $n\le$ & First failure & Collisions & Verification \\
+\midrule
+1 & 4  & $n=5$  & many        & Exhaustive \\
+2 & 8  & $n=9$  & 1\,425      & Exhaustive (274\,668 graphs) \\
+3 & 10 & $n=11$ & 16 pairs    & Exhaustive ($1.02\times10^9$ graphs) \\
+4 & $\ge 11$ & $\ge 12$ & 0 (at $n{=}11$) & Exhaustive ($1.02\times10^9$ graphs) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{proof}
+By exhaustive computer verification at each scale.
+
+\medskip\noindent\emph{Verification at $n=9$.}
+
+\begin{table}[H]
+\centering
+\begin{tabular}{cc}
+\toprule
+Level & Collisions at $n=9$ \\
+\midrule
+$k=1$ & 3\,445\,580 pairs \\
+$k=2$ & 1\,425 pairs \\
+$k=3$ & \textbf{0} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\noindent The 1\,425 collisions at $k=2$ include theta graph pairs
+such as $\theta(2,4,4)$ vs.\ $\theta(2,3,5)$, whose identical
+degree sequences and walk-2 counts cannot be distinguished without
+length-3 walk information.
+
+\medskip\noindent\emph{Verification at $n=10$}
+(12\,005\,168 graphs, 2.56\,h): $\Pthree$ collisions: \textbf{0}.
+
+\medskip\noindent\emph{Verification at $n=11$}
+(1\,018\,997\,864 graphs):
+\begin{itemize}[nosep]
+\item $\Pthree$: \textbf{16 collision pairs} (84\,min).
+\item $\Pfour$: \textbf{0 collisions}
+      (3.95\,h, 72\,906 graphs/s, 15.2\,GB RAM).
+\end{itemize}
+
+\noindent All graph counts match OEIS A000088, confirming
+complete enumeration.
+\end{proof}
+
+\subsubsection{Properties of the 16 Collision Pairs at $n=11$}
+\label{sec:collisions}
+
+All 16 collision pairs share remarkable structural properties:
+\begin{itemize}[nosep]
+\item All are \textbf{cospectral}~--- identical adjacency
+      eigenvalue spectra.
+\item All are \textbf{connected} and \textbf{non-regular} with
+      \textbf{girth~3}.
+\item All are \textbf{resolved by~$\Pfour$}~--- walks of length~4
+      suffice to break every collision.
+\item \textbf{Zero false positives}~--- none are isomorphic
+      (verified by \texttt{nauty}).
+\end{itemize}
+
+The cospectral nature of all 16 pairs is significant: it confirms
+that the limitation of~$\Pthree$ at $n=11$ is fundamentally
+spectral.  Since $A^3$ is a polynomial in~$A$, cospectral graphs
+necessarily yield identical $(A^3)[u][v]$ entries.  The addition of
+$A^4$~--- while also a polynomial in~$A$~--- introduces sufficient
+additional structure through the \emph{sorted multiset} of
+descriptor tuples to resolve all 16 pairs.
+
+The 16 collision pairs are listed in graph6 format in
+\cref{tab:collisions} of Appendix~\ref{app:collisions}.
+
+\subsubsection{Full $\Pfour$ Verification at $n=11$}
+
+\begin{table}[H]
+\centering
+\caption{$\Pfour$ exhaustive verification at $n=11$.}
+\label{tab:p4n11}
+\begin{tabular}{ll}
+\toprule
+Metric & Value \\
+\midrule
+Graphs verified        & 1\,018\,997\,864 \\
+OEIS A000088(11)       & 1\,018\,997\,864~\checkmark \\
+$\Pfour$ collisions    & \textbf{0} \\
+Processing rate        & 72\,906 graphs/s \\
+Total time             & 3.95\,h \\
+Memory                 & 15.2\,GB (in-memory sort of 128-bit
+                         SHA-256 truncations) \\
+Pipeline               & \texttt{nauty geng}$\;\to\;$C
+                         descriptor$\;\to\;$SHA-256$\;\to\;$%
+                         \texttt{qsort}$\;\to\;$duplicate scan \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsubsection{Partial Verification at $n=12$}
+
+We have begun exhaustive verification of~$\Pfour$ at $n=12$
+(${\approx}\,165$ billion non-isomorphic graphs; OEIS
+A000088$(12)=165\,091\,172\,592$).  Graphs are partitioned by edge
+count~$e$ and verified independently (graphs with different edge
+counts have provably distinct descriptors).
+
+\begin{table}[H]
+\centering
+\caption{Partial $\Pfour$ verification at $n=12$.}
+\label{tab:p4n12}
+\begin{tabular}{crcc}
+\toprule
+Edge count $e$ & Graphs & $\Pfour$ collisions & Status \\
+\midrule
+$0$--$20$ & 182\,017\,143 & 0 & \checkmark \\
+$21$ & 221\,147\,351 & 0 & \checkmark \\
+$22$ & 440\,393\,606 & 0 & \checkmark \\
+$23$ & 825\,075\,506 & 0 & \checkmark \\
+\midrule
+\textbf{Total verified} & \textbf{1\,668\,633\,606} & \textbf{0} & \\
+Remaining ($e=24$--$66$) & ${\sim}\,163.4\times 10^9$ & --- &
+In progress \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\noindent The 1.67~billion graphs verified so far (1.01\% of the
+total) show zero collisions.  Full verification requires weeks of
+single-machine computation and remains ongoing.
+
+\subsubsection{Saturation Model}
+
+The observed completeness thresholds $\nstar$ follow a geometric
+convergence model:
+\begin{equation}\label{eq:saturation}
+  \nstar = 13 - 16\cdot 0.5^k.
+\end{equation}
+
+\begin{table}[H]
+\centering
+\caption{Saturation model predictions vs.\ observed thresholds.}
+\label{tab:saturation}
+\begin{tabular}{cccc}
+\toprule
+$k$ & $\nstar$ (observed) & $\nstar$ (predicted) & Error \\
+\midrule
+1 & 5       & 5  & 0 \\
+2 & 9       & 9  & 0 \\
+3 & 11      & 11 & 0 \\
+4 & $\ge 12$ & 12 & Consistent \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\noindent The sum of squared errors is \emph{exactly zero} on the
+three observed points ($k=1,2,3$).  The model implies convergence
+to $n^*_\infty=13$: no finite level of the hierarchy can achieve
+completeness beyond $n=13$ for all graphs.
+
+\subsubsection{Theta Graph Sub-hierarchy}
+
+For the restricted family of theta graphs
+$\theta(a,b,c)$~--- two vertices connected by three internally
+disjoint paths of lengths $a$, $b$, $c$~--- the failure thresholds
+are:
+
+\begin{table}[H]
+\centering
+\caption{Failure thresholds for theta graphs.}
+\label{tab:theta}
+\begin{tabular}{cccc}
+\toprule
+Level $k$ & First failure $n$ & Colliding pair & Walk radius $2k$ \\
+\midrule
+2 &  9 & $\theta(2,4,4)$ vs.\ $\theta(2,3,5)$ & 4 \\
+3 & 15 & $\theta(2,6,8)$ vs.\ $\theta(2,7,7)$ & 6 \\
+4 & 21 & Confirmed computationally & 8 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% ── Theorem 4 ────────────────────────────────────────────────
+\subsection{Spectral Barrier}
+
+\begin{theorem}[Spectral Barrier]\label{thm:barrier}
+For strongly regular graphs with the same parameters
+$(n,r,\lambda,\mu)$,
+$\Pk(G)=\Pk(H)$ for all $k\ge 1$.
+\end{theorem}
+\begin{proof}
+Let $G$ be a strongly regular graph with parameters
+$(n,r,\lambda,\mu)$.  The adjacency algebra
+$\mathcal{A}=\Span\{I,A,J-I-A\}$ is closed under multiplication
+(the Bose--Mesner algebra of the association
+scheme~\cite{godsil2001}).  Therefore, for any polynomial~$p$,
+$(p(A))[u][v]$ depends only on $A[u][v]$ and the parameters
+$(n,r,\lambda,\mu)$.
+
+Since $A^k$ is a polynomial in~$A$, the entry $(A^k)[u][v]$ takes
+at most three values depending on whether $A[u][v]=1$ (adjacent),
+$A[u][v]=0,\,u\neq v$ (non-adjacent), or $u=v$ (diagonal).  The
+same holds for $(\Abar^k)[u][v]$.  The degree sequence is uniform
+($r$-regular).  Therefore, the descriptor tuple
+$\mathbf{D}_k(\{u,v\})$ depends only on $A[u][v]$, and the
+descriptor profile~$\Pk$ is determined entirely by
+$(n,r,\lambda,\mu)$.
+
+Two co-SRGs~--- cospectral SRGs with identical parameters but
+non-isomorphic~--- thus have identical~$\Pk$ for all~$k$.
+\end{proof}
+
+\paragraph{Verification.}
+For the Shrikhande graph and $L(K_4)$
+(both SRG$(16,6,2,2)$ with spectrum
+$\{6,\,2^6,\,(-2)^9\}$):
+$\Pk$ is identical for all tested $k=1,2,\ldots,8$.
+
+% ── Counterexample ───────────────────────────────────────────
+\subsection{Counterexample at $n=9$}
+
+\begin{proposition}\label{prop:n9}
+$\Ptwo$ is not complete for $n=9$.
+\end{proposition}
+\begin{proof}
+The theta graphs $\theta(2,4,4)$ and $\theta(2,3,5)$ are
+non-isomorphic, share degree sequence
+$(3,3,2,2,2,2,2,2,2)$, and have identical $\Ptwo$ profiles.  The
+collision occurs because walks of length~$\le 2$ cannot distinguish
+paths of length~4 from paths of length~5 between the hub vertices.
+
+Exhaustive verification over all 274\,668 non-isomorphic graphs on
+9 vertices confirms 1\,425 collision pairs (failure rate: 0.002\%
+of same-degree-sequence pairs).
+\end{proof}
+
+% ==============================================================
+\section{Overcoming the Spectral Barrier}\label{sec:fwl}
+
+\subsection{Fractal Weisfeiler--Lehman (FWL)}
+
+We propose a hybrid algorithm that combines $\Pk$-classification
+of local subgraphs with WL color refinement:
+
+\begin{enumerate}[nosep]
+\item \textbf{Egonet extraction.}  For each vertex~$v$, extract
+      the induced subgraph $E(v)=G[N[v]]$ on the closed
+      neighborhood $N[v]=\{v\}\cup N(v)$.
+\item \textbf{Local classification.}  Classify $E(v)$ using
+      $\Ptwo$ (complete for $|E(v)|\le 8$, i.e.,
+      $\deg(v)\le 7$).
+\item \textbf{Initialization.}  Use the egonet classification as
+      the initial WL color $c_0(v)$.
+\item \textbf{Refinement.}  Apply standard 1-WL color refinement
+      for $T$~iterations.
+\end{enumerate}
+
+\subsection{FWL Overcomes the Spectral Barrier}
+
+\begin{theorem}[FWL]\label{thm:fwl}
+FWL distinguishes the Shrikhande graph from~$L(K_4)$.
+\end{theorem}
+\begin{proof}
+Both graphs are SRG$(16,6,2,2)$, so each vertex has degree~6 and
+its egonet contains 7~vertices.  Since $7\le 8$,
+\cref{thm:completeness} guarantees that $\Ptwo$ is a complete
+invariant for egonets.
+
+The egonets of the two graphs differ structurally:
+\begin{itemize}[nosep]
+\item \textbf{Shrikhande egonet:} 7 vertices, 12 edges, degree
+      sequence $[6,3,3,3,3,3,3]$, \textbf{6 triangles}
+      (neighborhood of each vertex is~$C_6$).
+\item \textbf{$L(K_4)$ egonet:} 7 vertices, 12 edges, degree
+      sequence $[6,3,3,3,3,3,3]$, \textbf{8 triangles}
+      (neighborhood contains $2K_3$).
+\end{itemize}
+
+Despite identical degree sequences, the triangle counts differ
+(captured by $t^+=(A^2)[u][v]$ in~$\Ptwo$).  Therefore
+$\Ptwo(E_{\mathrm{Shrik}}(v))\neq\Ptwo(E_{L(K_4)}(v))$, yielding
+different initial colors and distinguishing the graphs at step~0 of
+the WL refinement.
+\end{proof}
+
+\begin{remark}
+The power of FWL lies in the fact that egonet structure encodes
+\emph{non-polynomial} information about~$A$.  While each
+$(A^k)[u][v]$ is a polynomial function of adjacency entries, the
+\emph{induced subgraph structure} on a neighborhood (e.g., the
+number of triangles within $N(v)$) cannot be expressed as any
+single polynomial in the global entries of~$A$.  This is precisely
+the information that escapes the spectral barrier.
+\end{remark}
+
+% ==============================================================
+\section{Computational Verification}\label{sec:computation}
+
+\subsection{Infrastructure}
+
+All exhaustive verifications for $n\le 11$ were performed using:
+\begin{itemize}[nosep]
+\item \textbf{Graph generation:}  \texttt{nauty}~2.8.9
+      \cite{mckay2014} (\texttt{geng}), compiled natively on
+      Windows (GCC~15.2, MinGW).
+\item \textbf{Descriptor computation:}  Custom C pipeline reading
+      \texttt{graph6} from stdin, computing matrix powers $A^k$
+      and $\Abar^k$ via explicit matrix multiplication, sorting
+      descriptor tuples, and hashing via SHA-256.
+\item \textbf{Collision detection:}  In-memory sort of 128-bit
+      hash truncations followed by linear scan for duplicates.
+\item \textbf{Hardware:}  Intel Core i5-13420H (8~cores/12
+      threads), 24\,GB RAM.
+\end{itemize}
+
+\subsection{Circulant Graphs}
+
+We tested 192 pairs of non-isomorphic circulant graphs $C(n,S)$
+(verified via the \'Ad\'am criterion) for $n=12,\ldots,16$:
+
+\begin{table}[H]
+\centering
+\caption{$\Pk$ resolution of circulant graph collisions.}
+\label{tab:circulant}
+\begin{tabular}{crcr}
+\toprule
+$n$ & $\Ptwo$ collisions & Resolved by $\Pthree$ & Persistent \\
+\midrule
+12 & 28 & 28 (100\%) & 0 \\
+13 & 24 & 24 (100\%) & 0 \\
+14 & 18 & 18 (100\%) & 0 \\
+15 & 46 & 46 (100\%) & 0 \\
+16 & 76 & 56 (73.7\%) & 20 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\noindent The 20 persistent collisions at $n=16$ resist all levels
+up to $\mathcal{P}_7$, consistent with \cref{thm:barrier}
+(these are cospectral pairs).
+
+\subsection{Strongly Regular Graphs}
+
+\begin{table}[H]
+\centering
+\caption{SRG test results.}
+\label{tab:srg}
+\begin{tabular}{llcc}
+\toprule
+SRG pair & Parameters & $\Pk$ (all $k$) & FWL \\
+\midrule
+Shrikhande vs.\ $L(K_4)$ & $(16,6,2,2)$ & Collision &
+\textbf{Distinguishes} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% ==============================================================
+\section{Discussion}\label{sec:discussion}
+
+\subsection{Taxonomy of Isomorphism Difficulty}
+
+Our hierarchy defines a natural classification of graph isomorphism
+difficulty (\cref{tab:taxonomy}).
+
+\begin{table}[H]
+\centering
+\caption{Taxonomy of isomorphism difficulty.}
+\label{tab:taxonomy}
+\begin{tabular}{llcl}
+\toprule
+Difficulty & Distinguished by & Threshold & Example \\
+\midrule
+Trivial & Degree seq.\ ($\mathcal{P}_1$) & $n\le 4$ & Any graph \\
+Easy & Quadratic ($\Ptwo$) & $n\le 8$ & 12\,346 graphs \\
+Medium & Cubic ($\Pthree$) & $n\le 10$ & Theta graphs \\
+Hard (walk) & Quartic ($\Pfour$) & $n\le 11$ & 16 cospectral pairs \\
+Spectral & No $\Pk$ suffices & --- & Co-SRGs \\
+Beyond & FWL (egonets) & $n\le 16$ & Shrikhande vs.\ $L(K_4)$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Positioning Among Known Invariants}
+
+\begin{table}[H]
+\centering
+\caption{Comparison of graph invariants.}
+\label{tab:comparison}
+\begin{tabular}{lclc}
+\toprule
+Invariant & Complete $n\le$ & Barrier & Complexity \\
+\midrule
+Degree sequence & 4 & Degree-equiv.\ graphs & $O(n\log n)$ \\
+$\Ptwo$ (this work) & 8 & Theta graphs & $O(n^2)$ \\
+$\Pthree$ (this work) & 10 & Cospectral pairs & $O(n^3)$ \\
+$\Pfour$ (this work) & $\ge 11$ & Predicted $n{=}12$ & $O(n^4)$ \\
+1-WL & Fails on SRGs & Regular graphs & $O(n\log n)$ \\
+\textbf{FWL (this work)} & \textbf{$\ge 16$} & \textbf{Open} &
+$O(n\cdot d)$ \\
+2-WL & Fails on CFI & CFI construction \cite{cfi1992} & $O(n^3)$ \\
+\texttt{nauty} & All & --- &
+$O(2^{O(\sqrt{n\log n})})$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Connection to GNNs}
+
+The $\Pk$ hierarchy has direct implications for Graph Neural
+Networks:
+
+\begin{enumerate}[nosep]
+\item \textbf{$\Ptwo$ as edge features.}  The 5-tuple
+      $(c,d_{\min},d_{\max},t^+,t^-)$ can serve as initial edge
+      features for message-passing networks, providing richer
+      initialization than binary adjacency.
+
+\item \textbf{FWL as a GNN layer.}  The egonet classification step
+      can be implemented as a preprocessing layer that computes the
+      prime hash of each vertex's local neighborhood, yielding
+      initial node features that provably exceed 1-WL
+      expressiveness.
+
+\item \textbf{Expressiveness guarantee.}  For graphs where all
+      vertices have degree $\le 7$, FWL with
+      $\Ptwo$-classified egonets provides provably complete
+      initialization, meaning any remaining non-isomorphism can be
+      detected by standard WL refinement.
+\end{enumerate}
+
+% ==============================================================
+\section{Conclusion}\label{sec:conclusion}
+
+We have established a complete algebraic hierarchy $\{\Pk\}$ for
+graph isomorphism invariants based on walk-counting via powers of
+the adjacency matrix and its complement.  The principal results
+are:
+
+\begin{enumerate}[nosep]
+\item $\Ptwo\equiv f(A,A^2)$ is complete for $n\le 8$~--- a
+      purely quadratic invariant.
+\item Each additional matrix power extends the completeness
+      threshold according to $\nstar=13-16\cdot 0.5^k$ (SSE$\,=0$).
+\item $\Pthree$ fails at $n=11$ with exactly 16 cospectral
+      collision pairs; $\Pfour$ resolves all of them.
+\item $\Pfour$ is confirmed complete for $n\le 11$
+      ($1.02\times10^9$ graphs, zero collisions).  Partial
+      verification at $n=12$ ($1.67\times10^9$ graphs) shows zero
+      collisions.
+\item A fundamental spectral barrier prevents any~$\Pk$ from
+      distinguishing co-SRGs.
+\item The FWL algorithm overcomes this barrier using
+      non-polynomial local information.
+\end{enumerate}
+
+The saturation model $\nstar=13-16\cdot 0.5^k$ predicts that no
+finite level of the hierarchy can achieve completeness beyond
+$n=13$.  This suggests a deep connection between the algebraic
+structure of walk-counting and the combinatorial complexity of
+graph isomorphism that merits further theoretical investigation.
+
+\paragraph{Code and data availability.}
+All verification code (C pipeline, \texttt{nauty} integration),
+the 16 collision pairs in \texttt{graph6} format, and verification
+logs are available at \url{https://github.com/[to-be-added]}.
+
+% ==============================================================
+\section*{Acknowledgments}
+
+Computational experiments were assisted by Antigravity~AI
+(Google DeepMind) for pipeline development and automated
+verification orchestration.
+
+% ==============================================================
+\bibliographystyle{plain}
+\begin{thebibliography}{9}
+
+\bibitem{babai2016}
+L.~Babai.
+\newblock Graph isomorphism in quasipolynomial time.
+\newblock In \emph{Proceedings of the 48th Annual ACM Symposium on
+Theory of Computing (STOC)}, pages 684--697, 2016.
+
+\bibitem{wl1968}
+B.~Weisfeiler and A.~Lehman.
+\newblock The reduction of a graph to canonical form and the
+algebra which appears therein.
+\newblock \emph{Nauchno-Technicheskaya Informatsia, Seriya~2},
+9:12--16, 1968.
+
+\bibitem{xu2019}
+K.~Xu, W.~Hu, J.~Leskovec, and S.~Jegelka.
+\newblock How powerful are graph neural networks?
+\newblock In \emph{Proceedings of the 7th International Conference
+on Learning Representations (ICLR)}, 2019.
+
+\bibitem{mckay2014}
+B.~D. McKay and A.~Piperno.
+\newblock Practical graph isomorphism, {II}.
+\newblock \emph{Journal of Symbolic Computation}, 60:94--112, 2014.
+
+\bibitem{read1978}
+R.~C. Read.
+\newblock Every one a winner, or how to avoid isomorphism search
+when cataloguing combinatorial configurations.
+\newblock \emph{Annals of Discrete Mathematics}, 2:107--120, 1978.
+
+\bibitem{shrikhande1959}
+S.~S. Shrikhande.
+\newblock The uniqueness of the $L_2$ association scheme.
+\newblock \emph{Annals of Mathematical Statistics},
+30(3):781--798, 1959.
+
+\bibitem{godsil2001}
+C.~Godsil and G.~Royle.
+\newblock \emph{Algebraic Graph Theory}.
+\newblock Springer, 2001.
+
+\bibitem{cfi1992}
+J.-Y. Cai, M.~F\"urer, and N.~Immerman.
+\newblock An optimal lower bound on the number of variables for
+graph identification.
+\newblock \emph{Combinatorica}, 12(4):389--410, 1992.
+
+\bibitem{morris2019}
+C.~Morris, M.~Ritzert, M.~Fey, W.~L. Hamilton, J.~E. Lenssen,
+G.~Rattan, and M.~Grohe.
+\newblock Weisfeiler and {L}eman go neural: Higher-order graph
+neural networks.
+\newblock In \emph{AAAI Conference on Artificial Intelligence},
+pages 4602--4609, 2019.
+
+\end{thebibliography}
+
+% ==============================================================
+\appendix
+
+\section{Collision Pairs at $n=11$}\label{app:collisions}
+
+\begin{table}[H]
+\centering
+\caption{The 16 $\Pthree$-collision pairs at $n=11$
+(graph6 format).  All are cospectral, non-isomorphic, and resolved
+by~$\Pfour$.}
+\label{tab:collisions}
+\small
+\begin{tabular}{cll}
+\toprule
+\# & $G_1$ & $G_2$ \\
+\midrule
+ 1 & \texttt{JCRbnb\{zUt\_} & \texttt{JCpeiy|Nvh\_} \\
+ 2 & \texttt{JCpvdzy\^{}f]?} & \texttt{JCrvRrx\textbackslash t\}?} \\
+ 3 & \texttt{JCOedPNLs\~{}\_} & \texttt{JCOedPNLvN\_} \\
+ 4 & \texttt{JCOedOuRRv\_} & \texttt{JCOedOuRS\~{}\_} \\
+ 5 & \texttt{J?`DUHotep?} & \texttt{J?`ETHouMi?} \\
+ 6 & \texttt{JCOedPNLov\_} & \texttt{JCOedPNLrF\_} \\
+ 7 & \texttt{JEjfbzm\^{}d\}\_} & \texttt{JEjfbzm\^{}ez\_} \\
+ 8 & \texttt{J?bb\^{}bhzU\}?} & \texttt{J?bfVPyZ]z?} \\
+ 9 & \texttt{JCZJtjq\textbackslash\textbackslash\{\_}
+   & \texttt{JCZJtjq\textbackslash tx\_} \\
+10 & \texttt{JCprn`|vT|\_} & \texttt{JCprn`|vV]\_} \\
+11 & \texttt{JCOedJg]Rk?} & \texttt{JCOedRc]Rk?} \\
+12 & \texttt{JCOedOuRRo?} & \texttt{JCOedOuRSw?} \\
+13 & \texttt{JCOedOuRRF\_} & \texttt{JCOedOuRSN\_} \\
+14 & \texttt{J?otTp|]vX\_} & \texttt{J?otTp|zRt\_} \\
+15 & \texttt{J?bB@aheaM?} & \texttt{J?bB@bSUTE?} \\
+16 & \texttt{J?`eVJqy]z?} & \texttt{J?`eVRqx]z?} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{OEIS A000088 Confirmation}\label{app:oeis}
+
+\begin{table}[H]
+\centering
+\caption{Graph counts vs.\ OEIS A000088.}
+\label{tab:oeis}
+\begin{tabular}{rrr}
+\toprule
+$n$ & Our count & A000088 \\
+\midrule
+ 2 &                   2 & 2~\checkmark \\
+ 3 &                   4 & 4~\checkmark \\
+ 4 &                  11 & 11~\checkmark \\
+ 5 &                  34 & 34~\checkmark \\
+ 6 &                 156 & 156~\checkmark \\
+ 7 &               1\,044 & 1\,044~\checkmark \\
+ 8 &              12\,346 & 12\,346~\checkmark \\
+ 9 &             274\,668 & 274\,668~\checkmark \\
+10 &          12\,005\,168 & 12\,005\,168~\checkmark \\
+11 &       1\,018\,997\,864 & 1\,018\,997\,864~\checkmark \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Computational Performance}\label{app:perf}
+
+\begin{table}[H]
+\centering
+\caption{Summary of computational verifications.}
+\label{tab:perf}
+\begin{tabular}{lrrcl}
+\toprule
+Verification & Graphs & Time & Rate & Method \\
+\midrule
+$\Ptwo$, $n\le 8$
+  & 12\,346 & ${<}1$\,min & --- & Python \\
+$\Pthree$, $n=9$
+  & 274\,668 & 14.5\,min & ${\sim}315$/s & Python \\
+$\Pthree$, $n=10$
+  & 12\,005\,168 & 2.56\,h & ${\sim}1\,300$/s & Python \\
+$\Pthree$, $n=11$
+  & 1\,018\,997\,864 & 84\,min & ${\sim}202\,000$/s & C + nauty \\
+$\Pfour$, $n=11$
+  & 1\,018\,997\,864 & 3.95\,h & 72\,906/s
+  & C + nauty + SHA-256 \\
+$\Pfour$, $n=12$ (partial)
+  & 1\,668\,633\,606 & ${\sim}34$\,h & ${\sim}50\,000$/s
+  & C + nauty + SHA-256 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\end{document}

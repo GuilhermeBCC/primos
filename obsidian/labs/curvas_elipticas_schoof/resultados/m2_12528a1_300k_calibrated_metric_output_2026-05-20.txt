@@ -1,0 +1,74 @@
+╔═══════════════════════════════════════════════════════════════╗
+║  M2 EC via Schoof C++                                      ║
+╚═══════════════════════════════════════════════════════════════╝
+
+  Profile: lmfdb_12528a1
+  Curve:   y^2=x^3-387x+2930
+  Role:    zeros/L-function ground-truth baseline
+  Mode:    custom
+  Windows: 10 adaptive
+  N:       12528
+  MAX_P:   300000
+
+[GROUND_TRUTH] LMFDB 12528.a1 Frobenius traces
+  p=5   expected=-4   got=-4   PASS
+  p=7   expected=-2   got=-2   PASS
+  p=11  expected=-6   got=-6   PASS
+  p=13  expected=5    got=5    PASS
+  p=17  expected=3    got=3    PASS
+  p=19  expected=-3   got=-3   PASS
+  p=23  expected=-5   got=-5   PASS
+  p=31  expected=-3   got=-3   PASS
+  p=37  expected=4    got=4    PASS
+  p=41  expected=3    got=3    PASS
+  p=43  expected=5    got=5    PASS
+  p=47  expected=12   got=12   PASS
+  p=53  expected=-14  got=-14  PASS
+  p=59  expected=-11  got=-11  PASS
+  p=61  expected=0    got=0    PASS
+  p=67  expected=-6   got=-6   PASS
+  p=71  expected=9    got=9    PASS
+  p=73  expected=14   got=14   PASS
+  p=79  expected=8    got=8    PASS
+  p=83  expected=15   got=15   PASS
+  p=89  expected=-6   got=-6   PASS
+  p=97  expected=14   got=14   PASS
+[GROUND_TRUTH] 22/22 PASS
+
+  Small primes: 101 (up to 549)
+  Small primes done: 101 primes, S2=-10.51 (0.2s)
+  43.9% (12294 primes, 142.6s)
+  87.6% (23045 primes, 288.2s)
+  100.0% (25997 primes, 330.9s)
+  DEBUG post-sieve: log_events=26120 prime_obs=25997 power_events=126
+  DEBUG post-sort log_events=26120
+
+  Total: 25997 primes, S2=79.89, LD_norm=674.98, power_events=126, smooth_events=26120
+  Tempo a_p: 330.9s
+  Drift μ = 0.00307313 per primo
+  Log-derivative normalized drift μ_LD = 0.02596393 per primo
+  DEBUG before bad-local audit
+
+── OBSERVABLE AUDIT: BAD LOCAL FACTORS ──
+  p=2 local_ap=+0 events=0 BAD
+  p=3 local_ap=+0 events=0 BAD
+  p=29 local_ap=+1 events=3 BAD
+  bad_local_primes=3 bad_local_events=3 base_events=26120 with_bad_events=26123
+  bad-local delta by sigma: 0.12(mean_abs=0.004653 max_abs=0.116091) 0.16(mean_abs=0.006324 max_abs=0.116101) 0.20(mean_abs=0.007965 max_abs=0.116105) 0.24(mean_abs=0.009546 max_abs=0.116108) 0.28(mean_abs=0.011059 max_abs=0.116109)
+  Smooth explicit log-window sigmas: 0.12(mean=+24.111321) 0.16(mean=+28.946842) 0.20(mean=+33.028437) 0.24(mean=+36.603032) 0.28(mean=+39.716125) events=26120 default_sigma=0.20
+  Synthetic Sato-Tate centered events=26120 (deterministic hash seed=0x12528a1)
+  Log drift fit: S2 ≈ a*pi(x) + b*pi(x)/log(x), a=+0.0696537098 b=-0.8548079466
+
+── CALIBRATED 12528.a1 VS SYNTHETIC NULL ──
+  real statistic: centered EC prime powers / theoretical ST variance envelope
+  null: 20 deterministic Sato-Tate controls, paired by window and sigma
+  criterion: rms_z in [0.70,1.30] and q10-q90 coverage>=0.70 in >=3 consecutive sigmas
+  sigma  rms_z max_abs_z qcov  low_z high_z pass
+  0.12   0.7033 1.0692    0.9000  -0.394  -0.747 PASS
+  0.16   0.6818 1.0338    0.9000  -0.438  -0.735 FAIL
+  0.20   0.6940 1.0322    0.9000  -0.418  -0.771 FAIL
+  0.24   0.7304 1.1491    0.9000  -0.396  -0.822 PASS
+  0.28   0.7670 1.2396    0.8000  -0.386  -0.864 PASS
+  calibrated 12528 criterion >=3 consecutive => FAIL (run=2)
+
+[CALIBRATED_ONLY] stopping after paired calibrated metric.

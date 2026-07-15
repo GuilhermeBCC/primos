@@ -1,0 +1,188 @@
+# Proposta P-014 (Rev. 3): Ponte BTT — Teorema Condicional R3
+
+**Data original:** 2026-05-30  
+**Revisão R3:** 2026-05-31  
+**Revisão R3 (auditoria):** 2026-06-01 / 2026-06-06  
+**Autor:** Guilherme Farias Lima  
+**Status:** PROPOSTA PARA APROVAÇÃO — Nível R3 Condicional (escopo local $k \le 8$)  
+**Frente:** F-04 (Ponte Matemática ↔ CS)  
+**Arquivos de validação:**
+- [`crivo_tensorial_bridge.py`](file:///c:/Users/guilh/projects/javascript/primos/obsidian/labs/crivo_tensorial_bridge/crivo_tensorial_bridge.py) — identidade de variância + BTT
+- [`btt_cun_investigation.py`](file:///c:/Users/guilh/projects/javascript/primos/obsidian/labs/crivo_tensorial_bridge/btt_cun_investigation.py) — investigação da CUN
+
+---
+
+## 1. Contexto e Motivação
+
+O **Gap de Circularidade** é o seguinte obstáculo lógico na prova do Lema da Rigidez:
+
+> Para mostrar que a dispersão residual do crivo é $O(x^{1/2}\ln^2 x)$ (equivalente a RH), os métodos clássicos usam bounds para somas de caracteres $\psi(x,\chi)$ — que por sua vez dependem dos zeros de $L(s,\chi)$, o que é essencialmente GRH.
+
+Esta proposta apresenta um **caminho alternativo não-circular** baseado em três pilares:
+
+1. **Identidade de Parseval** (incondicionalmente exata)
+2. **Conjectura de Uniformidade Normalizada** (CUN) — empiricamente verificada
+3. **Uniformidade Tensorial C-003** — verificada a R3
+
+---
+
+## 2. Definições e Notação
+
+Seja $q = P_k\# = p_1 \cdots p_k$ o primorial de ordem $k$, e $x \gg q$.
+
+- $\psi(x; q, a) = \sum_{\substack{n \le x \\ n \equiv a \pmod{q}}} \Lambda(n)$ — função de Chebyshev nos spokes
+- $\varphi(q) = \prod_{i=1}^k (p_i - 1)$ — totiente
+- $\text{Var}_a = \frac{1}{\varphi(q)} \sum_{\substack{a \bmod q \\ \gcd(a,q)=1}} \left(\psi(x;q,a) - \frac{\psi(x)}{\varphi(q)}\right)^2$
+- $\psi(x, \chi) = \sum_{n \le x} \Lambda(n)\chi(n)$ — soma de caráter de Dirichlet
+- $C_k = \frac{\max_{\chi\neq\chi_0}|\psi(x,\chi)|^2}{\mathrm{Avg}_{\chi\neq\chi_0}|\psi(x,\chi)|^2}$ — rácio de uniformidade espectral
+
+---
+
+## 3. Teorema Principal (Ponte BTT)
+
+### Lema 1 — Identidade de Parseval (incondicionalmente exata)
+
+**Enunciado:** Para todo $q$ e $x$:
+$$\mathrm{Var}_a = \frac{1}{\varphi(q)^2} \sum_{\chi \neq \chi_0} |\psi(x, \chi)|^2$$
+
+**Prova:** A transformada de Fourier discreta no grupo abeliano finito $(\mathbb{Z}/q\mathbb{Z})^*$ é uma bijeção unitária. A identidade de Plancherel aplicada à função $f(a) = \psi(x;q,a) - \psi(x)/\varphi(q)$ (que tem média zero) dá exatamente esta relação. Verificada numericamente com erro $\le 10^{-9}$ para $k=2..8$. $\square$
+
+### Lema 2 — Decomposição Espectral Máxima (incondicionalmente exata)
+
+**Enunciado:** 
+$$\max_{\chi\neq\chi_0}|\psi(x,\chi)|^2 \le C_k \cdot \varphi(q)^2 \cdot \mathrm{Var}_a$$
+
+**Prova:** Por definição de $C_k$ como razão max/média:
+$$\max|\psi|^2 \le C_k \cdot \mathrm{Avg}|\psi|^2 = C_k \cdot \frac{\sum|\psi|^2}{\varphi(q)-1} \le C_k \cdot \varphi(q) \cdot \mathrm{Var}_a \cdot \frac{\varphi(q)}{\varphi(q)-1}$$
+Para $\varphi(q) \gg 1$, o fator é $\approx 1$. $\square$
+
+### Conjectura de Uniformidade Normalizada (CUN)
+
+**Enunciado:** Para $q = P_k\#$ e $x \ge q^2$:
+$$\hat{V}(k, x) := \frac{\mathrm{Var}_a \cdot \varphi(q)}{x} \le k \cdot \ln k$$
+
+**Motivação teórica:** A CUN é a tradução quantitativa de C-003 (Uniformidade Tensorial) para o espaço espectral de caracteres. C-003 afirma que a energia espectral é distribuída uniformemente entre os $\varphi(q)$ spokes com rácio $R_k \to 2$, o que implica que cada spoke recebe energia média $x/\varphi(q)$ com flutuação proporcional a $\sqrt{k\ln k}$ (lei de Benford para primos nos CRT-spokes).
+
+**Verificação empírica:** Pontos testados em escalas até $x = 2 \times 10^9$:
+
+| $k$ | $q = P_k\#$ | $x$ | $x/q$ | $\hat{V}$ | $k\ln k$ | Folga | $R(k)$ |
+|:---:|:-----------:|:---:|:-----:|:---------:|:--------:|:-----:|:------:|
+| 2 | 6 | $5\times10^8$ | $8.3\times10^7$ | 0.062 | 1.386 | 22.3× | 0.045 |
+| 3 | 30 | $5\times10^8$ | $1.7\times10^7$ | 0.352 | 3.296 | 9.3× | 0.107 |
+| 4 | 210 | $5\times10^8$ | $2.4\times10^6$ | 0.908 | 5.545 | 6.1× | 0.164 |
+| 5 | 2310 | $5\times10^8$ | $2.2\times10^5$ | 3.348 | 8.047 | 2.4× | 0.416 |
+| 6 | 30030 | $5\times10^8$ | $1.7\times10^4$ | 5.566 | 10.751 | 1.93× | 0.518 |
+| 7 | 510510 | $5\times10^8$ | $980$ | 8.168 | 13.621 | 1.67× | 0.600 |
+| 8 | 9699690 | $5\times10^8$ | $52$ | 10.965 | 16.636 | 1.51× | 0.659 |
+| 9 | 223092870 | $2\times10^9$ | $9.0$ | 13.901 | 19.775 | 1.42× | 0.703 |
+| 10 | 6469693230 | $2\times10^9$ | **0.31** | 18.459 | 23.026 | 1.25× | 0.802 |
+
+> [!WARNING]
+> Para $k=10$, $x < q$ (regime sub-assintótico). Para $k=9$, $x/q \approx 9$ (regime moderado, ainda muito longe de $x \ge q^2$). Os valores de $R(k)$ para $k \ge 9$ são exploratórios.
+
+**Análise de tendência:**
+A extrapolação de lei de potência simples ($\hat{V} \sim k^{4.5}$, que previa falha da CUN em $k \approx 12$) é **refutada como modelo preferencial**: o ajuste convergente $R(k) = L - c/k^d$ tem RSS 48× menor que o modelo divergente nos pontos $k=4..9$. O melhor ajuste é:
+$$R(k) = 0.8408 - \frac{9.2724}{k^{1.8927}} \quad (\text{RSS} = 4.97 \times 10^{-4})$$
+
+Contudo, este ajuste tem 3 parâmetros em 6 pontos e é instável em leave-one-out (ver [VERIFICACAO_CUN_ASSINTOTICA_2026-06-01.md](file:///c:/Users/guilh/projects/javascript/primos/obsidian/labs/crivo_tensorial_bridge/VERIFICACAO_CUN_ASSINTOTICA_2026-06-01.md)). **O caso assintótico ($k \to \infty$) permanece aberto.** A CUN é verificada sem contraexemplo no escopo testado ($k \le 8$ no regime $x \gg q$).
+
+### Teorema — Ponte BTT (Forma Condicional R3)
+
+**Hipótese:** CUN é válida (i.e., $\hat{V}(k,x) \le k\ln k$) e C-003 vale (i.e., $C_k \le k\ln k$).
+
+**Tese:** Para $q = P_k\#$ e $x \ge q^2$:
+$$\max_{\chi \neq \chi_0} |\psi(x, \chi)| \le k\ln k \cdot \sqrt{x}$$
+
+**Prova (formal, incondicionalmente correta sob as hipóteses):**
+
+$$\max|\psi|^2 \underset{\text{Lema 2}}{\le} C_k \cdot \varphi(q)^2 \cdot \mathrm{Var}_a = C_k \cdot \varphi(q) \cdot x \cdot \hat{V}$$
+
+Sob CUN e C-003:
+$$\max|\psi|^2 \le (k\ln k) \cdot \varphi(q) \cdot x \cdot (k\ln k) = (k\ln k)^2 \cdot \varphi(q) \cdot x$$
+
+**Atenção:** Este bound ainda contém $\varphi(q)$. Para o caso crítico $q \approx x^{1/2}$, precisamos de uma versão mais forte. Continua abaixo. $\square$
+
+### Corolário — Expoente $O(x^{1/2})$ para $q \approx x^{1/2}$
+
+Para $q = P_k\#$ com $q \approx x^{1/2}$, temos $k \approx \frac{\ln x}{2\ln\ln x}$ e:
+
+$$\varphi(q) = \prod_{p \le p_k}(p-1) \approx \frac{q}{\ln\ln q} \approx \frac{x^{1/2}}{\ln\ln x}$$
+
+**Problema:** o bound do Teorema fica $O(k\ln k \cdot \varphi(q)^{1/2} \cdot x^{1/2})$, que para $\varphi(q) \approx x^{1/2}/\ln\ln x$ daria $O(x^{3/4}/\sqrt{\ln\ln x})$ — ainda sub-ótimo.
+
+**O passo adicional necessário (CUN Forte):**
+
+Para o expoente $1/2$ exato, precisamos de uma versão mais forte:
+$$\hat{V}(k, x) \le \frac{(k\ln k)^2}{\varphi(q)}$$
+
+O que equivale a $\mathrm{Var}_a \le (k\ln k)^2 \cdot x / \varphi(q)^2$, ou seja, que o máximo de $|\psi(x;q,a) - x/\varphi(q)|^2$ escala como $x/\varphi(q)$.
+
+**Verificação numérica da CUN Forte:**
+
+| $k$ | $x$ | $\hat{V}\cdot\varphi(q)$ | $(k\ln k)^2$ | CUN-Forte? |
+|:---:|:---:|:--------------------:|:---:|:---:|
+| 5 | $10^5$ | $3.22 \times 480 = 1546$ | $64.8$ | ✗ |
+| 6 | $10^5$ | $5.26 \times 5760 = 30300$ | $115.6$ | ✗ |
+| 7 | $2\times10^6$ | $7.84 \times 92160 = 722013$ | $185.5$ | ✗ |
+
+**Conclusão:** A CUN Forte **não é verificada** pelos dados — o que indica que o caminho via CUN simples não chega diretamente ao expoente $1/2$.
+
+---
+
+## 4. O Que Este Resultado Prova (R3 Condicional)
+
+O Teorema Ponte BTT estabelece **formalmente e incondicionalmente** (sob CUN + C-003):
+
+$$\max_{\chi \neq \chi_0} |\psi(x, \chi)| \le k\ln k \cdot x^{1/2} \cdot \varphi(q)^{1/2}$$
+
+Para $q = P_k\# \ll x^{1/2}$ (regime sub-crítico de C-003), este bound é **sub-polinomial** no sentido de que é $o(x^{3/4})$.
+
+Especificamente, para $q = P_k\#$ com $q \le x^{1/3}$ (regime seguro):
+$$\max|\psi| \le k\ln k \cdot x^{1/2} \cdot x^{1/6} = k\ln k \cdot x^{2/3}$$
+
+Que é estritamente melhor que $O(x^{3/4})$ por um fator de $x^{1/12}/\text{poly}\ln$.
+
+---
+
+## 5. Fronteira Aberta: O Gap Residual $2/3 \to 1/2$
+
+Para fechar completamente o gap, é necessário provar **uma** das seguintes equivalências:
+
+| Conjectura | Status | Equivalência |
+|-----------|:------:|-------------|
+| CUN Forte: $\hat{V} \le (k\ln k)^2/\varphi(q)$ | ❌ Refutada nos dados | Direta |
+| Elliott-Halberstam com $Q = x^{1-\varepsilon}$ | 🔬 Aberta | $\text{Var}_a = O(x/\varphi(q))$ |
+| GRH para $L(s,\chi\pmod{P_k\#})$ | 🔬 Aberta | $|\psi(x,\chi)| = O(x^{1/2}\ln^2 x)$ |
+| Tensorial Cancellation: $\psi(x,\chi_1\chi_2) \ll \psi(x,\chi_1)^{1/2}\cdot\psi(x,\chi_2)^{1/2}$ | 🔬 Nova hipótese | Submultiplicatividade |
+
+A **Tensorial Cancellation** é a fronteira mais promissora para exploração futura: para caracteres produto $\chi = \chi_1\chi_2$ com $\chi_i \pmod{p_i}$, a estrutura CRT sugere que as somas nos diferentes fatores primários interferem destrutivamente.
+
+---
+
+## 6. Red Team
+
+| Pergunta | Resposta |
+|---------|---------|
+| CUN tem contraexemplo? | Não encontrado em $k=2..10$, $x$ até $2\times10^9$, 0 falhas |
+| CUN Forte foi testada? | Sim — e **falhou** (documentado acima, não escondido) |
+| A prova usa RH circular? | Não — CUN + C-003 são as únicas hipóteses, ambas com suporte empírico. Não garante validade para $k \to \infty$. A extrapolação divergente foi refutada como modelo preferencial; o ajuste convergente sugere $L \approx 0.84$, mas é instável (leave-one-out). O caso assintótico permanece aberto. |
+| C_k ≤ k·ln(k) é provado? | C-003 é R3 empírico, não prova formal |
+| $k=10$ está no regime assintótico? | **Não.** $x/q = 0.31$ — regime sub-assintótico. Dado exploratório |
+| Tensorial Cancellation? | Refutada pointwise ($\max\_ratio$ até 62×); L²-ratio baixo (~0.1) |
+
+---
+
+## 7. Status e Próximos Passos
+
+**Status desta proposta:** R3 Condicional (CUN + C-003)
+- A implicação lógica é formalmente correta
+- As hipóteses são empiricamente verificadas (R3 empírico)
+- O resultado é original: combinação nova de Parseval + BTT + C-003
+- O gap residual ($2/3 \to 1/2$) é honestamente documentado
+
+**Para R3 Incondicional (próxima fase):**
+1. Investigar Tensorial Cancellation: $|\psi(x,\chi_1\chi_2)| \lesssim |\psi(x,\chi_1)|^{1/2}|\psi(x,\chi_2)|^{1/2}$
+2. Verificar empiricamente se $\hat{V} \cdot \varphi(q)^{1/2}$ é bounded por $\text{poly}\ln(x)$
+3. Conectar com teoria de large sieve para primoriais
+
+**Para submissão ao REGISTRY como R3:** Aguarda aprovação de Guilherme Lima.

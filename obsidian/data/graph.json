@@ -1,0 +1,115 @@
+{
+  "meta": {
+    "title": "Segundo Cérebro — Laboratório de Pesquisa",
+    "author": "Guilherme Farias Lima",
+    "institution": "Cientista da Computação — UFPA",
+    "updated": "2026-05-16",
+    "stats": {
+      "objectives": 6,
+      "frontiers": 6,
+      "claims_confirmed": 21,
+      "claims_partial": 1,
+      "claims_retracted": 3,
+      "retractions_total": 8,
+      "completed_research": 7,
+      "articles": 11,
+      "programs": 100,
+      "primes_tested": 50847534,
+      "max_scale": "1e18",
+      "red_team_survival": "23%"
+    }
+  },
+  "objectives": [
+    { "id": "O-01", "title": "Geração de Primos", "status": "madura", "icon": "⚡", "color": "#10b981", "frontiers": ["F-01"] },
+    { "id": "O-02", "title": "Verificação de Primalidade", "status": "concluida", "icon": "✔️", "color": "#6b7280", "frontiers": [] },
+    { "id": "O-03", "title": "Fatoração de Semiprimos", "status": "explorado", "icon": "🔑", "color": "#6b7280", "frontiers": [] },
+    { "id": "O-04", "title": "ECDLP e Curvas Elípticas", "status": "ativa", "icon": "🔐", "color": "#f59e0b", "frontiers": ["F-02", "F-03"] },
+    { "id": "O-05", "title": "Física e Termodinâmica", "status": "madura", "icon": "🌡️", "color": "#10b981", "frontiers": ["F-05"] },
+    { "id": "O-06", "title": "Hipótese de Riemann", "status": "em_foco", "icon": "🎯", "color": "#8b5cf6", "frontiers": ["F-04", "F-05", "F-06"] }
+  ],
+  "frontiers": [
+    { "id": "F-01", "title": "Uniformidade Tensorial", "status": "madura", "color": "#10b981", "icon": "📐", "claims": ["C-001", "C-002", "C-003"], "retracted": ["C-004"] },
+    { "id": "F-02", "title": "Curvas Elípticas & CM", "status": "madura", "color": "#3b82f6", "icon": "📈", "claims": ["C-010", "C-011", "C-012", "C-013", "C-014", "C-015"], "retracted": [] },
+    { "id": "F-03", "title": "NP × Bacias CRT", "status": "ativa", "color": "#f59e0b", "icon": "🔀", "claims": ["C-020"], "retracted": [] },
+    { "id": "F-04", "title": "Ponte Mat ↔ CS", "status": "parcial", "color": "#ef4444", "icon": "🌉", "claims": ["C-030", "C-031", "C-032", "C-033"], "retracted": ["C-034"] },
+    { "id": "F-05", "title": "Teoria RH", "status": "em_foco", "color": "#8b5cf6", "icon": "🎯", "claims": ["C-040", "C-041", "C-042", "C-043", "C-044", "C-045"], "retracted": ["C-046"] },
+    { "id": "F-06", "title": "Primos Gaps", "status": "madura", "color": "#06b6d4", "icon": "📊", "claims": ["C-050", "C-051"], "retracted": [] }
+  ],
+  "claims": [
+    { "id": "C-001", "text": "R_k → 2 subcrítico (gap 0.4%)", "status": "confirmed", "frontier": "F-01", "date": "2026-05-14", "detail": "R_k(k=8)=1.9958, convergência monotônica para 2" },
+    { "id": "C-002", "text": "OFF_k = 0 para todo k testado", "status": "confirmed", "frontier": "F-01", "date": "2026-05-14", "detail": "Decorrelação exata via CRT" },
+    { "id": "C-003", "text": "Cadeia CRT→Gauss→Exp→C_k~k·log(k)", "status": "confirmed", "frontier": "F-01", "date": "2026-05-14", "detail": "Prova completa do 4º momento" },
+    { "id": "C-004", "text": "C_k = O(k) forte", "status": "retracted", "frontier": "F-01", "retraction": "R-04", "date": "2026-05", "detail": "Red team: β=1.38, corrigido para k·log(k)" },
+    { "id": "C-010", "text": "Lei do Ressonador (-D/q)", "status": "confirmed", "frontier": "F-02", "date": "2026-05-14", "detail": "664K primos, 0 falhas, O/E=1.80 para quadráticos, 0.69 para não-quadráticos" },
+    { "id": "C-011", "text": "K_crit(R)=4, K_crit(N)=3, Δ=1", "status": "confirmed", "frontier": "F-02", "date": "2026-05-15", "detail": "Transição NP×CM universal" },
+    { "id": "C-012", "text": "Σa_p/√p é soma correta para M₂", "status": "confirmed", "frontier": "F-02", "date": "2026-05-16", "detail": "3 somas comparadas: Σa_p·log(p)→θ=1.5, Σa_p→θ=1.4, Σa_p/√p→θ=0.92" },
+    { "id": "C-013", "text": "θ_EC = 0.894, drift logarítmico", "status": "partial", "frontier": "F-02", "date": "2026-05-14", "detail": "Detrend linear insuficiente, drift residual é C·log(X)" },
+    { "id": "C-014", "text": "Schoof O(log⁵p) nativo C++", "status": "confirmed", "frontier": "F-02", "date": "2026-05-13", "detail": "__int128, 17ms/primo a p~10¹⁰, 20× vs JS" },
+    { "id": "C-015", "text": "Sato-Tate: genéricas → semicírculo", "status": "confirmed", "frontier": "F-02", "date": "2026-05-13", "detail": "CM→distorção mod 3, genéricas→semicírculo perfeito" },
+    { "id": "C-020", "text": "NP×CM: Ressonador governa SAT→UNSAT", "status": "confirmed", "frontier": "F-03", "date": "2026-05-15", "detail": "Ratio R/N geom: 1.38→1.93→2.92→3.63→∞" },
+    { "id": "C-030", "text": "Simpson Paradox na dispersão", "status": "confirmed", "frontier": "F-04", "date": "2026-05-15", "detail": "Faixa [0,10M] infla dispersão 3-40×" },
+    { "id": "C-031", "text": "Sub-Poisson a X fixo (>10M)", "status": "confirmed", "frontier": "F-04", "date": "2026-05-15", "detail": "Dispersão < 1 para todo H até 500K, 3 faixas testadas" },
+    { "id": "C-032", "text": "Dispersão decresce monotonicamente", "status": "confirmed", "frontier": "F-04", "date": "2026-05-16", "detail": "dispersao_v2.cpp com drift corrigido" },
+    { "id": "C-033", "text": "S₂(d) cancelamento par/ímpar 99.8%", "status": "confirmed", "frontier": "F-04", "date": "2026-05-15", "detail": "Pair correlation com estrutura CRT" },
+    { "id": "C-034", "text": "disp_min = 1-6/π²", "status": "retracted", "frontier": "F-04", "retraction": "R-08", "date": "2026-05-16", "detail": "Drift ln(x) + confirmation bias" },
+    { "id": "C-040", "text": "θ(ψ-x) ≈ 0.503 (M₂, 5 décadas)", "status": "confirmed", "frontier": "F-05", "date": "2026-05", "detail": "10⁶–10¹¹, consistente com RH (θ=0.5)" },
+    { "id": "C-041", "text": "Nicolas: 0 violações / 50.8M", "status": "confirmed", "frontier": "F-05", "date": "2026-05", "detail": "σ(n) > e^γ·n·ln(ln(n)) para todo n testado" },
+    { "id": "C-042", "text": "100K zeros Odlyzko reconstrução", "status": "confirmed", "frontier": "F-05", "date": "2026-05", "detail": "Reconstrução espectral completa da fórmula explícita" },
+    { "id": "C-043", "text": "R_crivo = -0.034 (GUE)", "status": "confirmed", "frontier": "F-05", "date": "2026-05", "detail": "Assinatura GUE irredutível no crivo" },
+    { "id": "C-044", "text": "4 Leis Termodinâmicas Primorial", "status": "confirmed", "frontier": "F-05", "date": "2026-05", "detail": "Framework termodinâmico completo" },
+    { "id": "C-045", "text": "6 equivalências RH validadas", "status": "confirmed", "frontier": "F-05", "date": "2026-05", "detail": "Zero violações em todas as equivalências" },
+    { "id": "C-046", "text": "CLT → |π-li| bounded → RH", "status": "retracted", "frontier": "F-05", "retraction": "R-03", "date": "2026-05", "detail": "π-li dominado por zeros de ζ(s), não por CLT" },
+    { "id": "C-050", "text": "Gaps: Poisson × S₂ (não GUE)", "status": "confirmed", "frontier": "F-06", "date": "2026-05", "detail": "Number variance Σ²(L) linear, refuta GUE" },
+    { "id": "C-051", "text": "Σ²(L) linear → refuta GUE", "status": "confirmed", "frontier": "F-06", "date": "2026-05", "detail": "Poisson corrigido por Hardy-Littlewood S₂(d)" }
+  ],
+  "retractions": [
+    { "id": "R-01", "claim": "δ>0 é viés de seleção", "reason": "δ_seleção = 0 exato; viés é floor() + p ímpar", "date": "2026-05" },
+    { "id": "R-02", "claim": "δ→0 ⟹ Cramér", "reason": "δ→0 é trivial (convergência floor)", "date": "2026-05" },
+    { "id": "R-03", "claim": "CLT → |π-li| bounded → RH", "reason": "π-li dominado por zeros, não CLT", "claimId": "C-046", "date": "2026-05" },
+    { "id": "R-04", "claim": "C_k = O(k) forte", "reason": "Red team: β=1.38 → k·log(k)", "claimId": "C-004", "date": "2026-05" },
+    { "id": "R-05", "claim": "I.M. 67× log-space", "reason": "99.8% artefato de discretização", "date": "2026-05" },
+    { "id": "R-06", "claim": "5.38M primos em 10¹²", "reason": "Fabricado — correto: 3.62M", "date": "2026-05" },
+    { "id": "R-07", "claim": "Gaps seguem GUE", "reason": "Σ²(L) linear, não log", "claimId": "C-051", "date": "2026-05" },
+    { "id": "R-08", "claim": "disp_min = 1-6/π²", "reason": "Drift ln(x) + confirmation bias", "claimId": "C-034", "date": "2026-05-16" }
+  ],
+  "connections": [
+    { "from": "O-06", "to": "F-05", "type": "drives" },
+    { "from": "O-06", "to": "F-04", "type": "drives" },
+    { "from": "O-06", "to": "F-06", "type": "drives" },
+    { "from": "O-04", "to": "F-02", "type": "drives" },
+    { "from": "O-04", "to": "F-03", "type": "drives" },
+    { "from": "O-01", "to": "F-01", "type": "drives" },
+    { "from": "O-05", "to": "F-05", "type": "drives" },
+    { "from": "F-02", "to": "F-03", "type": "discovery", "label": "Lei Ressonador → NP" },
+    { "from": "F-04", "to": "F-05", "type": "theoretical", "label": "Gap ≈ provar RH" },
+    { "from": "F-01", "to": "F-04", "type": "structural", "label": "CRT → sub-Poisson" },
+    { "from": "C-040", "to": "C-013", "type": "parallel", "label": "θ_Riemann vs θ_EC" },
+    { "from": "C-010", "to": "C-020", "type": "unification", "label": "Ressonador governa ambos" },
+    { "from": "C-030", "to": "C-034", "type": "caused_retraction", "label": "Simpson → retratação" }
+  ],
+  "next_steps": [
+    { "priority": 1, "action": "M₂ EC: detrend logarítmico + 10¹⁰", "frontier": "F-02", "effort": "1 sessão" },
+    { "priority": 2, "action": "LaTeX: preprint Uniformidade Tensorial", "frontier": "F-01", "effort": "2 sessões" },
+    { "priority": 3, "action": "arXiv: submeter Selberg + CM Resonance", "frontier": "F-05", "effort": "30 min" },
+    { "priority": 4, "action": "Schoof ℓ≥3: Frobenius no quociente", "frontier": "F-02", "effort": "1 sessão" }
+  ],
+  "completed": [
+    { "name": "Coordenadas Primoriais", "absorbed_by": null },
+    { "name": "Domínios Primoriais Amplos", "absorbed_by": "F-01" },
+    { "name": "Motor Binário", "absorbed_by": "O-01" },
+    { "name": "Padrões Não-Lineares", "absorbed_by": "F-05" },
+    { "name": "Relação Quadrado-Primo", "absorbed_by": null },
+    { "name": "Teorias (arquivo)", "absorbed_by": null },
+    { "name": "Teoria Unificada", "absorbed_by": "F-05" }
+  ],
+  "articles": [
+    { "num": 1, "title": "Primality Verification", "status": "draft", "objective": "O-02" },
+    { "num": 2, "title": "SpokeBit Cascade", "status": "draft", "objective": "O-01" },
+    { "num": 3, "title": "Primorial Cryptanalysis", "status": "draft", "objective": "O-03" },
+    { "num": 4, "title": "Primon Thermodynamics", "status": "draft", "objective": "O-05" },
+    { "num": 5, "title": "Riemann Geometric Constraint", "status": "draft", "objective": "O-06" },
+    { "num": 6, "title": "Tensorial Uniformity", "status": "ready", "frontier": "F-01" },
+    { "num": 7, "title": "Selberg Duplication", "status": "ready", "frontier": "F-05" },
+    { "num": 8, "title": "Piso Dispersão", "status": "retracted", "retraction": "R-08" }
+  ]
+}

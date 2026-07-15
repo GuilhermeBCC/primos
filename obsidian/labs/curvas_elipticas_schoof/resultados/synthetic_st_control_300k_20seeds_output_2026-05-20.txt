@@ -1,0 +1,8 @@
+[SYNTHETIC_ST_CONTROL]
+MAX_P=300000 windows=10 seeds=20 primes=25997 events=26123 samples=923
+criterion: mean_cv + sd_cv < 0.35 or pass_count>=16/20 for CV<0.35
+sigma=0.12 mean_cv=0.7377 sd=0.1971 range=[0.5266,1.2964] pass=0/20 FAIL
+sigma=0.16 mean_cv=0.8057 sd=0.2887 range=[0.4968,1.5911] pass=0/20 FAIL
+sigma=0.20 mean_cv=0.8556 sd=0.3401 range=[0.4783,1.7518] pass=0/20 FAIL
+sigma=0.24 mean_cv=0.8957 sd=0.3578 range=[0.4756,1.8022] pass=0/20 FAIL
+sigma=0.28 mean_cv=0.9278 sd=0.3606 range=[0.4769,1.8062] pass=0/20 FAIL

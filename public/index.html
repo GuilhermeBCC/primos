@@ -1,0 +1,545 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Primos e total_inf</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <main class="layout">
+      <section class="hero">
+        <p class="eyebrow">Distribuicao por primos</p>
+        <h1>Grafico da coluna <code>total_inf</code></h1>
+        <p class="lead">
+          A curva mostra a acumulacao do restante nao capturado pelos primos
+          anteriores, seguindo a mesma tabela gerada no terminal.
+        </p>
+      </section>
+
+      <section class="panel controls-panel">
+        <form id="controls-form" class="controls-form">
+          <label class="control-field" for="limit-input">
+            <span class="control-label">Calcular ate o primo X</span>
+            <input
+              id="limit-input"
+              name="x"
+              type="number"
+              min="2"
+              step="1"
+              value="100"
+            />
+          </label>
+          <label class="control-field" for="limit-y-input">
+            <span class="control-label">Bases primoriais (primo Y)</span>
+            <input
+              id="limit-y-input"
+              name="y"
+              type="number"
+              min="2"
+              step="1"
+              value="50"
+            />
+          </label>
+          <button type="submit" class="control-button">Atualizar</button>
+        </form>
+        <p class="control-help">
+          A pagina usa os primos menores ou iguais a <code>X</code> (padrao 100).<br>
+          A Tabela 3 desenhará Bases para primos menores ou iguais a <code>Y</code>.
+        </p>
+        <label class="control-field base-select-field" for="base-select">
+          <span class="control-label">Base Numérica Global</span>
+          <select id="base-select" name="base" class="control-select">
+            <option value="2">Base 2 (Binário)</option>
+            <option value="6">Base 6</option>
+            <option value="8">Base 8 (Octal)</option>
+            <option value="10" selected>Base 10 (Decimal)</option>
+            <option value="30">Base 30</option>
+          </select>
+        </label>
+      </section>
+
+      <section class="panel stats" id="stats"></section>
+
+      <section class="panel formula-panel">
+        <div class="panel-head">
+          <div>
+            <p class="panel-label">Modelo matematico</p>
+            <h2>Forma exata, aproximacao e limite</h2>
+          </div>
+          <p class="panel-note">
+            A curva acumulada converge para <code>1</code>.
+          </p>
+        </div>
+
+        <div class="formula-grid">
+          <article class="formula-card">
+            <h3>Forma exata</h3>
+            <p class="formula-text">
+              <code>total_inf(q) = 1 - prod(1 - 1/p)</code>, para todo primo
+              <code>p <= q</code>.
+            </p>
+          </article>
+
+          <article class="formula-card">
+            <h3>Aproximacao assintotica</h3>
+            <p class="formula-text">
+              <code>total_inf(x) ~ 1 - e^-gamma / ln(x)</code>
+            </p>
+            <p class="formula-subtext">
+              com <code>e^-gamma ~ 0.5614594836</code>.
+            </p>
+          </article>
+
+          <article class="formula-card">
+            <h3>Limite</h3>
+            <p class="formula-text">
+              <code>lim total_inf(q) = 1</code> quando <code>q -> inf</code>.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-head">
+          <div>
+            <p class="panel-label">Exploracao</p>
+            <h2>Grafico e tabela</h2>
+          </div>
+          <p class="panel-note">
+            Alterne entre a curva acumulada e a tabela completa.
+          </p>
+        </div>
+
+        <div class="tabs" role="tablist" aria-label="Visualizacoes">
+          <button
+            id="tab-button-chart"
+            class="tab-button is-active"
+            type="button"
+            role="tab"
+            aria-selected="true"
+            aria-controls="tab-panel-chart"
+            data-tab-target="chart"
+          >
+            Grafico
+          </button>
+          <button
+            id="tab-button-table"
+            class="tab-button"
+            type="button"
+            role="tab"
+            aria-selected="false"
+            aria-controls="tab-panel-table"
+            data-tab-target="table"
+          >
+            Tabela
+          </button>
+          <button
+            id="tab-button-tabela2"
+            class="tab-button"
+            type="button"
+            role="tab"
+            aria-selected="false"
+            aria-controls="tab-panel-tabela2"
+            data-tab-target="tabela2"
+          >
+            Tabela 2
+          </button>
+          <button
+            id="tab-button-tabela3"
+            class="tab-button"
+            type="button"
+            role="tab"
+            aria-selected="false"
+            aria-controls="tab-panel-tabela3"
+            data-tab-target="tabela3"
+          >
+            Tabela 3
+          </button>
+          <button
+            id="tab-button-tabela4"
+            class="tab-button"
+            type="button"
+            role="tab"
+            aria-selected="false"
+            aria-controls="tab-panel-tabela4"
+            data-tab-target="tabela4"
+          >
+            Tabela 4
+          </button>
+          <button
+            id="tab-button-tabela5"
+            class="tab-button"
+            type="button"
+            role="tab"
+            aria-selected="false"
+            aria-controls="tab-panel-tabela5"
+            data-tab-target="tabela5"
+          >
+            Tabela 5
+          </button>
+          <button
+            id="tab-button-tabela6"
+            class="tab-button"
+            type="button"
+            role="tab"
+            aria-selected="false"
+            aria-controls="tab-panel-tabela6"
+            data-tab-target="tabela6"
+          >
+            Tabela 6
+          </button>
+        </div>
+
+        <section
+          id="tab-panel-chart"
+          class="tab-panel is-active"
+          role="tabpanel"
+          aria-labelledby="tab-button-chart"
+        >
+          <div class="legend" aria-label="Legenda do grafico">
+            <span class="legend-item"
+              ><span class="legend-swatch legend-swatch-real"></span>Curva
+              real</span
+            >
+            <span class="legend-item"
+              ><span class="legend-swatch legend-swatch-approx"></span
+              >Aproximacao</span
+            >
+            <span class="legend-item"
+              ><span class="legend-swatch legend-swatch-limit"></span>Limite y =
+              1</span
+            >
+          </div>
+
+          <div class="chart-toolbar">
+            <p class="chart-help">
+              Roda do mouse: zoom horizontal. <kbd>Shift</kbd> + roda: zoom
+              vertical. Duplo clique: reset.
+            </p>
+            <button id="chart-reset" class="chart-reset" type="button">
+              Resetar zoom
+            </button>
+          </div>
+
+          <div class="chart-shell">
+            <svg
+              id="chart"
+              viewBox="0 0 960 420"
+              role="img"
+              aria-label="Grafico da coluna total_inf"
+            ></svg>
+            <div id="chart-tooltip" class="chart-tooltip" hidden></div>
+          </div>
+        </section>
+
+        <section
+          id="tab-panel-table"
+          class="tab-panel"
+          role="tabpanel"
+          aria-labelledby="tab-button-table"
+          hidden
+        >
+          <div class="matrix-toolbar">
+            <label class="matrix-size-control" for="matrix-width-input">
+              <span class="control-label">Largura das colunas</span>
+              <input
+                id="matrix-width-input"
+                type="range"
+                min="84"
+                max="220"
+                step="4"
+                value="108"
+              />
+              <output
+                id="matrix-width-output"
+                class="matrix-size-output"
+                for="matrix-width-input"
+                >108px</output
+              >
+            </label>
+          </div>
+          <div class="table-wrap matrix-wrap">
+            <table class="matrix-table">
+              <thead id="matrix-head"></thead>
+              <tbody id="matrix-body"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <section
+          id="tab-panel-tabela2"
+          class="tab-panel"
+          role="tabpanel"
+          aria-labelledby="tab-button-tabela2"
+          hidden
+        >
+          <div class="t2-intro">
+            <p class="t2-formula">
+              Valor(n) = 1 &minus;
+              <span class="t2-bracket">
+                <span class="t2-frac">
+                  <span>residual<sub>n&minus;1</sub></span>
+                  <span></span>
+                </span>
+                &times;
+                <span class="t2-frac">
+                  <span>p<sub>n</sub> &minus; 1</span>
+                  <span>p<sub>n</sub></span>
+                </span>
+              </span>
+            </p>
+            <p class="t2-desc">
+              <strong>Fator 1</strong>: residual acumulado da etapa anterior
+              (produto de todos os fatores (p&minus;1)/p anteriores).<br>
+              <strong>Fator 2</strong>: filtro do primo atual &mdash;
+              1&minus;1/p = (p&minus;1)/p.<br>
+              <strong>Resultado</strong>: 1 menos o novo residual, exibido como fração exata.<br>
+              <strong>Simplificado</strong>: resultado na forma irredutível e o fator de simplificação pelo qual foi dividido.
+            </p>
+          </div>
+          <div class="table-wrap t2-wrap">
+            <table class="t2-table">
+              <thead id="tabela2-head"></thead>
+              <tbody id="tabela2-body"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <section
+          id="tab-panel-tabela3"
+          class="tab-panel"
+          role="tabpanel"
+          aria-labelledby="tab-button-tabela3"
+          hidden
+        >
+          <div class="t2-intro">
+            <p class="t2-desc">
+              <strong>Progressão em Bases Primoriais</strong>: Onde cada número primo aterrisa nas colunas de Bases Primoriais clássicas.<br>
+              A coluna exata é dada calculando o resto da divisão do número primo pelo tamanho da Base (<code>p mod Base</code>). Se o modelo tiver integridade fractal, a coluna de aterrissagem em qualquer malha deve ser ou 1, ou um outro número primo livre de fatores!
+            </p>
+          </div>
+          </div>
+          
+          <div class="tabs-container" style="margin-bottom: 24px;">
+            <div class="tab-list" role="tablist">
+              <button id="subtab-tabela3-grade" class="tab-button" role="tab" aria-selected="true" aria-controls="subpanel-tabela3-grade">
+                Visualização em Grade
+              </button>
+              <button id="subtab-tabela3-arvore" class="tab-button" role="tab" aria-selected="false" aria-controls="subpanel-tabela3-arvore">
+                Árvore (Simples)
+              </button>
+              <button id="subtab-tabela3-arvore-formula" class="tab-button" role="tab" aria-selected="false" aria-controls="subpanel-tabela3-arvore-formula">
+                Árvore (Fórmula)
+              </button>
+              <button id="subtab-tabela3-arvore-linhas" class="tab-button" role="tab" aria-selected="false" aria-controls="subpanel-tabela3-arvore-linhas">
+                Árvore (Detalhada)
+              </button>
+              <button id="subtab-tabela3-arvore-matriz" class="tab-button" role="tab" aria-selected="false" aria-controls="subpanel-tabela3-arvore-matriz">
+                Árvore (Matriz Horizontal)
+              </button>
+            </div>
+            
+            <div id="subpanel-tabela3-grade" role="tabpanel" aria-labelledby="subtab-tabela3-grade">
+              <div class="table-wrap t2-wrap">
+                <table class="t2-table">
+                  <thead id="tabela3-head"></thead>
+                  <tbody id="tabela3-body"></tbody>
+                </table>
+              </div>
+            </div>
+
+            <div id="subpanel-tabela3-arvore" role="tabpanel" aria-labelledby="subtab-tabela3-arvore" hidden>
+              <div class="arvore-wrap" id="tabela3-arvore-container" style="background:var(--bg-panel); padding:20px; border-radius:8px; border:1px solid var(--border-color); overflow-x: auto; max-height: 800px; overflow-y: auto;">
+              </div>
+            </div>
+
+            <div id="subpanel-tabela3-arvore-formula" role="tabpanel" aria-labelledby="subtab-tabela3-arvore-formula" hidden>
+              <div class="arvore-wrap" id="tabela3-arvore-formula-container" style="background:var(--bg-panel); padding:20px; border-radius:8px; border:1px solid var(--border-color); overflow-x: auto; max-height: 800px; overflow-y: auto;">
+              </div>
+            </div>
+
+            <div id="subpanel-tabela3-arvore-linhas" role="tabpanel" aria-labelledby="subtab-tabela3-arvore-linhas" hidden>
+              <div style="padding:10px 15px; margin-bottom:15px; background:rgba(255,255,255,0.05); border-radius:6px; border-left:4px solid var(--accent-color); font-size:0.9em;">
+                <strong>Legenda Matemática: Como ler as conexões?</strong><br>
+                A árvore detalhada expõe a fórmula modular geradora de cada nó na cadeia primorial: <code>Descendente = Nó Ancestral + (Quantidade de Saltos &times; Tamanho do Ciclo da Base)</code>.<br>
+                <em style="opacity:0.75; font-size:0.9em; display:inline-block; margin-top:4px;">Exemplo: + (2 &times; 30) significa que o novo número avaliado foi formado somando 2 passos inteiros do ciclo primorial da Base 30 no topo do seu número Pai.</em>
+              </div>
+              <div class="arvore-wrap" id="tabela3-arvore-linhas-container" style="background:var(--bg-panel); padding:20px; border-radius:8px; border:1px solid var(--border-color); overflow-x: auto; max-height: 800px; overflow-y: auto;">
+              </div>
+            </div>
+
+            <div id="subpanel-tabela3-arvore-matriz" role="tabpanel" aria-labelledby="subtab-tabela3-arvore-matriz" hidden>
+              <div class="table-wrap t2-wrap" style="overflow-x:auto" onscroll="if(window.drawMatrizSvgLines) window.drawMatrizSvgLines()">
+                <div style="position:relative; display:inline-block; min-width:100%;">
+                   <svg id="matriz-svg-layer" style="position:absolute; top:0; left:0; width:100%; height:100%; pointer-events:none; z-index:0;"></svg>
+                   <table class="t2-table" style="position:relative; z-index:1; width:100%;">
+                     <thead id="tabela3-matriz-head"></thead>
+                     <tbody id="tabela3-matriz-body"></tbody>
+                   </table>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </section>
+      </section>
+
+      <section
+        id="tab-panel-tabela4"
+        class="tab-panel"
+        role="tabpanel"
+        aria-labelledby="tab-button-tabela4"
+        hidden
+      >
+        <div class="panel-head">
+          <h2 class="panel-title">Tabela 4: Expansão Polinomial (DNA Primorial)</h2>
+        </div>
+        <div class="panel-content">
+          <div class="tabs-container" style="margin-bottom: 24px;">
+            <div class="tab-list" role="tablist">
+              <button id="subtab-tabela4-primos" class="tab-button" role="tab" aria-selected="true" aria-controls="subpanel-tabela4-primos">
+                Apenas Primos
+              </button>
+              <button id="subtab-tabela4-completa" class="tab-button" role="tab" aria-selected="false" aria-controls="subpanel-tabela4-completa">
+                Completa (Primos e Lixo)
+              </button>
+            </div>
+            
+            <div id="subpanel-tabela4-primos" role="tabpanel" aria-labelledby="subtab-tabela4-primos">
+              <div class="table-wrap t2-wrap">
+                <table class="t2-table" style="text-align: center; width: 100%;">
+                  <thead id="tabela4-primos-head"></thead>
+                  <tbody id="tabela4-primos-body"></tbody>
+                </table>
+              </div>
+            </div>
+
+            <div id="subpanel-tabela4-completa" role="tabpanel" aria-labelledby="subtab-tabela4-completa" hidden>
+              <div class="table-wrap t2-wrap">
+                <table class="t2-table" style="text-align: center; width: 100%;">
+                  <thead id="tabela4-completa-head"></thead>
+                  <tbody id="tabela4-completa-body"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section
+        id="tab-panel-tabela5"
+        class="tab-panel"
+        role="tabpanel"
+        aria-labelledby="tab-button-tabela5"
+        hidden
+      >
+        <div class="panel-head">
+          <h2 class="panel-title">Tabela 5: O Problema do RSA na Matrioska (Pós-Roda)</h2>
+        </div>
+        <div id="tabela5-limites" style="display:flex; margin-top: 12px; font-size: 0.95em; opacity: 0.9; font-family: monospace;"></div>
+        <div class="panel-content">
+          <div class="t2-intro">
+            <p class="t2-desc" style="padding: 0 20px; text-align: left;">
+              Esta tabela mapeia a anatomia matemática dos semi-primos (RSA-style) com fatores p, q ≥ 5, exibindo sua extração isolando as componentes primoriais Base 30, 6 e 2. O espalhamento distributivo de p e q retorna aos restos puros sob (N - 1).
+            </p>
+          </div>
+          <div class="table-wrap t2-wrap">
+            <table class="t2-table" style="text-align: center; width: 100%;">
+              <thead id="tabela5-head">
+                <tr>
+                  <th class="t2-th">N</th>
+                  <th class="t2-th t2-primo">p</th>
+                  <th class="t2-th">C₁₁ × 2</th>
+                  <th class="t2-th">C₁₂ × 6</th>
+                  <th class="t2-th">C₁₃ × 30</th>
+                  <th class="t2-th t2-primo">q</th>
+                  <th class="t2-th">C₂₁ × 2</th>
+                  <th class="t2-th">C₂₂ × 6</th>
+                  <th class="t2-th">C₂₃ × 30</th>
+                </tr>
+              </thead>
+              <tbody id="tabela5-body"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section
+        id="tab-panel-tabela6"
+        class="tab-panel"
+        role="tabpanel"
+        aria-labelledby="tab-button-tabela6"
+        hidden
+      >
+        <div class="panel-head">
+          <h2 class="panel-title">Tabela 6: Roda Primorial — Ondas Diagonais</h2>
+        </div>
+        <div class="t6-controls">
+          <div class="t6-control-group">
+            <label class="control-label" for="t6-giros">Giros</label>
+            <input id="t6-giros" type="number" value="30" min="1" max="200" class="t6-input">
+          </div>
+          <div class="t6-control-group">
+            <label class="control-label" for="t6-start">Início</label>
+            <input id="t6-start" type="number" value="0" min="0" max="9999" class="t6-input">
+          </div>
+          <div class="t6-control-group">
+            <label class="control-label" for="t6-base">Base</label>
+            <select id="t6-base" class="t6-input" style="padding: 4px; border-radius: 4px; border: 1px solid var(--border-color); background: var(--bg-color); color: var(--text-color);">
+              <option value="2">2</option>
+              <option value="6">6</option>
+              <option value="30" selected>30</option>
+              <option value="210">210</option>
+            </select>
+          </div>
+          <div class="t6-control-group t6-wave-group">
+            <label class="control-label">Ondas Diagonais</label>
+            <div class="t6-wave-buttons" id="t6-wave-buttons-container">
+              <!-- Gerado dinamicamente pelo JS conforme a base selecionada -->
+            </div>
+          </div>
+        </div>
+        <div class="t6-stats" id="t6-stats"></div>
+        <div class="table-wrap t2-wrap">
+          <table class="t6-table" id="t6-table">
+            <thead id="t6-head"></thead>
+            <tbody id="t6-body"></tbody>
+          </table>
+        </div>
+        <div class="t6-legend">
+          <span class="t6-legend-item"><span class="t6-swatch t6-swatch-prime"></span>Primo</span>
+          <span class="t6-legend-item"><span class="t6-swatch t6-swatch-composite"></span>Composto (lixo)</span>
+          <span class="t6-legend-item"><span class="t6-swatch t6-swatch-one"></span>1 (unidade)</span>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-head">
+          <div>
+            <p class="panel-label">Resumo</p>
+            <h2>Pontos usados no grafico</h2>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Primo</th>
+                <th>total_inf</th>
+                <th>aproximacao</th>
+                <th>erro_aproximacao</th>
+                <th>1 - total_inf</th>
+                <th>Primos no Vazio</th>
+                <th>total_inf - 0.5</th>
+              </tr>
+            </thead>
+            <tbody id="rows"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+    <script src="/app.js" defer></script>
+  </body>
+</html>

@@ -1,0 +1,94 @@
+# Validacao Computacional -- Teorema da Assinatura Parcial
+
+> Pesquisa: Contadores Primoriais  
+> Autoria da pesquisa: Guilherme Farias Lima  
+> Data: 2026-05-10  
+> Script: `../codigos/validar_teorema_assinatura_parcial.py`
+
+---
+
+## Comando
+
+```bash
+python3 obsidian/brain/pesquisas/contadores_primoriais/codigos/validar_teorema_assinatura_parcial.py
+```
+
+Status:
+
+```text
+VALIDACAO_TEOREMA_ASSINATURA_PARCIAL_OK
+```
+
+---
+
+## Propriedades Validadas
+
+1. `dead_Q` construido por hiperplanos coincide com divisibilidade direta.
+2. `0 <= dead_Q(t) <= phi(W)`.
+3. `dead_Q(t)` e monotono em `Q`.
+4. `(spoke, dead_Q)` define particionamento finito.
+5. O histograma `(spoke, dead_Q)` reduz MAE de gaps em teste temporal.
+
+---
+
+## Resultado Formal
+
+| W | limite | Q | match hiperplano/direto | bounds | dead min | dead max |
+|---:|---:|---:|---|---|---:|---:|
+| 30 | 2.000.000 | 223 | sim | sim | 0 | 8 |
+| 30 | 2.000.000 | 887 | sim | sim | 0 | 8 |
+| 210 | 2.000.000 | 223 | sim | sim | 5 | 37 |
+| 210 | 2.000.000 | 887 | sim | sim | 5 | 43 |
+
+Monotonicidade em `Q`:
+
+| W | monotonia |
+|---:|---|
+| 30 | sim |
+| 210 | sim |
+
+---
+
+## Particionamento
+
+| W | phi(W) | max bins teorico | Q | bins observados |
+|---:|---:|---:|---:|---:|
+| 30 | 8 | 72 | 223 | 56 |
+| 30 | 8 | 72 | 887 | 56 |
+| 210 | 48 | 2.352 | 223 | 1.048 |
+| 210 | 48 | 2.352 | 887 | 1.242 |
+
+---
+
+## Teste Empirico de Gaps
+
+| W | Q | baseline MAE | `dead_Q` MAE | `dead_Q` ganho | `(spoke, dead_Q)` MAE | `(spoke, dead_Q)` ganho | cobertura |
+|---:|---:|---:|---:|---:|---:|---:|---:|
+| 30 | 223 | 8.58906 | 8.03473 | 6.45% | 7.75765 | 9.68% | 100.00% |
+| 30 | 887 | 8.58906 | 7.57255 | 11.84% | 7.09948 | 17.34% | 99.99% |
+| 210 | 223 | 8.58964 | 8.49019 | 1.16% | 8.32300 | 3.10% | 99.22% |
+| 210 | 887 | 8.58964 | 8.45696 | 1.54% | 8.27681 | 3.64% | 99.39% |
+
+---
+
+## Interpretacao
+
+A parte formal da teoria passou em `W=30` e `W=210`: os hiperplanos computam exatamente a mesma mortalidade parcial obtida por divisibilidade direta.
+
+A parte preditiva nao tem a mesma forca nas duas rodas. Em `W=30`, `(spoke, dead_Q)` tem ganho forte. Em `W=210`, o ganho existe mas e menor neste desenho experimental.
+
+Isso indica que a assinatura parcial e formalmente geral, mas sua utilidade preditiva depende da escolha de roda, escala, corte `Q` e tamanho dos bins.
+
+---
+
+## Conclusao
+
+```text
+VALIDACAO_TEOREMA_ASSINATURA_PARCIAL_OK
+```
+
+O resultado sustenta a criacao de:
+
+```text
+teorema_assinatura_parcial_v1.md
+```

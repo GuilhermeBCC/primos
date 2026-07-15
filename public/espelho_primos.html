@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Espelho dos Primos — p/(p-1) × (p-1)/p</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0f0f1a;--panel:rgba(22,22,40,0.85);--border:rgba(120,100,200,0.15);--text:#e8e4f0;--muted:#8a82a0;--accent1:#f59e42;--accent2:#6ec6ff;--accent3:#a78bfa}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;
+  background-image:radial-gradient(ellipse at 20% 0%,rgba(167,139,250,0.08),transparent 50%),radial-gradient(ellipse at 80% 100%,rgba(245,158,66,0.06),transparent 50%)}
+.layout{max-width:1100px;margin:0 auto;padding:32px 20px 64px}
+h1{font-size:clamp(1.6rem,4vw,2.4rem);font-weight:700;background:linear-gradient(135deg,var(--accent1),var(--accent2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;margin-bottom:6px}
+.lead{color:var(--muted);font-size:.95rem;line-height:1.6;max-width:65ch;margin-bottom:28px}
+.panel{padding:24px;border:1px solid var(--border);border-radius:20px;background:var(--panel);backdrop-filter:blur(12px);margin-bottom:28px;box-shadow:0 8px 32px rgba(0,0,0,0.3)}
+.panel-title{font-size:1.1rem;font-weight:600;margin-bottom:16px;display:flex;align-items:center;gap:10px}
+.badge{font-size:.7rem;padding:3px 10px;border-radius:99px;font-weight:500;letter-spacing:.04em}
+.badge-mirror{background:linear-gradient(135deg,var(--accent1),#e07020);color:#fff}
+.badge-series{background:linear-gradient(135deg,var(--accent2),var(--accent3));color:#fff}
+canvas{width:100%;border-radius:14px;background:rgba(0,0,0,0.25);cursor:crosshair;display:block}
+.controls{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-bottom:14px}
+.controls label{color:var(--muted);font-size:.85rem}
+select,input[type=number]{padding:8px 12px;border-radius:10px;border:1px solid var(--border);background:rgba(30,30,55,0.9);color:var(--text);font:inherit;font-size:.9rem}
+select:focus,input:focus{outline:none;border-color:var(--accent3);box-shadow:0 0 0 3px rgba(167,139,250,0.2)}
+.legend{display:flex;flex-wrap:wrap;gap:16px;margin-bottom:12px}
+.legend-item{display:flex;align-items:center;gap:6px;font-size:.82rem;color:var(--muted)}
+.dot{width:10px;height:10px;border-radius:50%}
+.tooltip{position:fixed;padding:10px 14px;border-radius:12px;background:rgba(15,15,30,0.95);border:1px solid var(--border);color:var(--text);font-size:.82rem;pointer-events:none;box-shadow:0 8px 24px rgba(0,0,0,0.4);z-index:99;display:none;max-width:240px;line-height:1.5}
+.info-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin-top:14px}
+.info-card{padding:14px;border-radius:14px;background:rgba(255,255,255,0.04);border:1px solid var(--border)}
+.info-val{font-size:1.3rem;font-weight:700;color:var(--accent1)}
+.info-label{font-size:.78rem;color:var(--muted);margin-top:4px}
+.btn-reset{padding:6px 14px;border-radius:10px;border:1px solid var(--border);background:rgba(167,139,250,0.15);color:var(--accent3);font:inherit;font-size:.8rem;cursor:pointer;transition:all .2s}
+.btn-reset:hover{background:rgba(167,139,250,0.3)}
+.chart-hint{font-size:.75rem;color:rgba(138,130,160,0.6);margin-top:6px}
+@media(max-width:600px){.layout{padding:18px 12px 40px}.panel{padding:16px;border-radius:16px}}
+</style>
+</head>
+<body>
+<div class="layout">
+  <h1>Espelho dos Primos</h1>
+  <p class="lead">p/(p−1) e (p−1)/p são espelhos: um sempre > 1, outro sempre < 1. Juntos revelam a geometria oculta da divisão nos primos.</p>
+
+  <div class="panel" id="panel1">
+    <div class="panel-title"><span class="badge badge-mirror">ESPELHO</span> p/(p−1) × (p−1)/p</div>
+    <div class="controls">
+      <label>Primos até: <input type="number" id="maxP1" value="100" min="3" max="10000"></label>
+      <label><input type="checkbox" id="showLine1" checked> y=x</label>
+      <label><input type="checkbox" id="showProduct1" checked> y=1/x</label>
+      <label><input type="checkbox" id="showVecSum1" checked> Soma vetorial</label>
+      <button class="btn-reset" id="reset1">⟲ Reset Zoom</button>
+    </div>
+    <div class="legend">
+      <div class="legend-item"><div class="dot" style="background:var(--accent1)"></div> (p/(p−1), (p−1)/p)</div>
+      <div class="legend-item"><div class="dot" style="background:var(--accent3)"></div> y = 1/x</div>
+      <div class="legend-item"><div class="dot" style="background:rgba(255,255,255,0.2)"></div> y = x</div>
+      <div class="legend-item"><div class="dot" style="background:#4ade80"></div> Σ vetorial</div>
+      <div class="legend-item"><div class="dot" style="background:#f472b6"></div> × vetorial</div>
+    </div>
+    <canvas id="chart1" height="520"></canvas>
+    <div class="chart-hint">🖱️ Scroll = zoom · Arrastar = pan · Duplo-clique = reset</div>
+    <div class="info-row" id="info1"></div>
+  </div>
+
+  <div class="panel" id="panel2">
+    <div class="panel-title"><span class="badge badge-series">SÉRIE</span> 1/p<sup>n</sup> — Potências do Primo</div>
+    <div class="controls">
+      <label>Primo: <select id="primeSelect"></select></label>
+      <label>De <input type="number" id="expMin" value="-4" style="width:60px"> a <input type="number" id="expMax" value="4" style="width:60px"></label>
+      <button class="btn-reset" id="reset2">⟲ Reset Zoom</button>
+    </div>
+    <div class="legend">
+      <div class="legend-item"><div class="dot" style="background:var(--accent2)"></div> 1/p<sup>n</sup> (n≥0)</div>
+      <div class="legend-item"><div class="dot" style="background:var(--accent1)"></div> 1/p<sup>n</sup> (n&lt;0) = p<sup>|n|</sup></div>
+      <div class="legend-item"><div class="dot" style="background:var(--accent3)"></div> p<sup>0</sup>=1</div>
+      <div class="legend-item"><div class="dot" style="background:#4ade80"></div> Σ vetorial</div>
+      <div class="legend-item"><div class="dot" style="background:#f472b6"></div> × vetorial</div>
+    </div>
+    <canvas id="chart2" height="470"></canvas>
+    <div class="chart-hint">🖱️ Scroll = zoom · Arrastar = pan · Duplo-clique = reset</div>
+    <div class="info-row" id="info2"></div>
+  </div>
+</div>
+<div class="tooltip" id="tip"></div>
+
+<script>
+function sieve(max){
+  if(max<2)return[];const s=new Uint8Array(max+1);
+  for(let i=2;i*i<=max;i++)if(!s[i])for(let j=i*i;j<=max;j+=i)s[j]=1;
+  const r=[];for(let i=2;i<=max;i++)if(!s[i])r.push(i);return r;
+}
+const allPrimes=sieve(10000);
+const tip=document.getElementById('tip');
+
+/* ── Reusable interactive chart engine ────────────────── */
+function InteractiveChart(canvas, opts){
+  const ctx=canvas.getContext('2d');
+  let view={xMin:opts.xMin,xMax:opts.xMax,yMin:opts.yMin,yMax:opts.yMax};
+  let defaultView={...view};
+  let dragging=false, lastMouse={x:0,y:0};
+  const pad={t:35,r:35,b:55,l:65};
+
+  function dims(){
+    const r=canvas.getBoundingClientRect();
+    return {W:r.width,H:r.height,cw:r.width-pad.l-pad.r,ch:r.height-pad.t-pad.b};
+  }
+  function sx(v){const d=dims();return(v-view.xMin)/(view.xMax-view.xMin)*d.cw+pad.l;}
+  function sy(v){const d=dims();return d.ch-(v-view.yMin)/(view.yMax-view.yMin)*d.ch+pad.t;}
+  function invX(px){const d=dims();return(px-pad.l)/d.cw*(view.xMax-view.xMin)+view.xMin;}
+  function invY(py){const d=dims();return(d.ch-(py-pad.t))/d.ch*(view.yMax-view.yMin)+view.yMin;}
+
+  function setupCanvas(){
+    const dpr=window.devicePixelRatio||1;
+    const r=canvas.getBoundingClientRect();
+    canvas.width=r.width*dpr;canvas.height=r.height*dpr;
+    ctx.setTransform(dpr,0,0,dpr,0,0);
+  }
+
+  function niceStep(range){
+    const raw=range/8;const mag=Math.pow(10,Math.floor(Math.log10(raw)));
+    const norm=raw/mag;
+    if(norm<=1.5)return mag;if(norm<=3)return 2*mag;if(norm<=7)return 5*mag;return 10*mag;
+  }
+
+  function drawGrid(){
+    const d=dims();
+    const xStep=niceStep(view.xMax-view.xMin);
+    const yStep=niceStep(view.yMax-view.yMin);
+    ctx.strokeStyle='rgba(255,255,255,0.06)';ctx.lineWidth=1;
+    for(let v=Math.ceil(view.xMin/xStep)*xStep;v<=view.xMax;v+=xStep){
+      ctx.beginPath();ctx.moveTo(sx(v),pad.t);ctx.lineTo(sx(v),d.H-pad.b);ctx.stroke();
+    }
+    for(let v=Math.ceil(view.yMin/yStep)*yStep;v<=view.yMax;v+=yStep){
+      ctx.beginPath();ctx.moveTo(pad.l,sy(v));ctx.lineTo(d.W-pad.r,sy(v));ctx.stroke();
+    }
+    // tick labels
+    ctx.fillStyle='#8a82a0';ctx.font='11px Inter';
+    ctx.textAlign='center';ctx.textBaseline='top';
+    const xPrec=xStep<0.01?4:xStep<0.1?2:xStep<1?1:0;
+    for(let v=Math.ceil(view.xMin/xStep)*xStep;v<=view.xMax;v+=xStep){
+      ctx.fillText(v.toFixed(xPrec),sx(v),d.H-pad.b+6);
+    }
+    ctx.textAlign='right';ctx.textBaseline='middle';
+    const yPrec=yStep<0.01?4:yStep<0.1?2:yStep<1?1:0;
+    for(let v=Math.ceil(view.yMin/yStep)*yStep;v<=view.yMax;v+=yStep){
+      ctx.fillText(v.toFixed(yPrec),pad.l-6,sy(v));
+    }
+    // axis border
+    ctx.strokeStyle='rgba(255,255,255,0.15)';ctx.lineWidth=1.5;
+    ctx.beginPath();ctx.moveTo(pad.l,pad.t);ctx.lineTo(pad.l,d.H-pad.b);ctx.lineTo(d.W-pad.r,d.H-pad.b);ctx.stroke();
+  }
+
+  function render(){
+    setupCanvas();
+    const d=dims();
+    ctx.clearRect(0,0,d.W,d.H);
+    // clip
+    ctx.save();ctx.beginPath();ctx.rect(pad.l,pad.t,d.cw,d.ch);ctx.clip();
+    opts.drawContent(ctx,sx,sy,view,d);
+    ctx.restore();
+    drawGrid();
+    if(opts.drawOverlay)opts.drawOverlay(ctx,sx,sy,view,d);
+  }
+
+  // Zoom with scroll
+  canvas.addEventListener('wheel',e=>{
+    e.preventDefault();
+    const rect=canvas.getBoundingClientRect();
+    const mx=e.clientX-rect.left,my=e.clientY-rect.top;
+    const wx=invX(mx),wy=invY(my);
+    const factor=e.deltaY>0?1.15:1/1.15;
+    view.xMin=wx-(wx-view.xMin)*factor;
+    view.xMax=wx+(view.xMax-wx)*factor;
+    view.yMin=wy-(wy-view.yMin)*factor;
+    view.yMax=wy+(view.yMax-wy)*factor;
+    render();
+  },{passive:false});
+
+  // Pan with drag
+  canvas.addEventListener('mousedown',e=>{
+    dragging=true;lastMouse={x:e.clientX,y:e.clientY};canvas.style.cursor='grabbing';
+  });
+  window.addEventListener('mousemove',e=>{
+    if(!dragging)return;
+    const rect=canvas.getBoundingClientRect();
+    const d=dims();
+    const dx=(e.clientX-lastMouse.x)/d.cw*(view.xMax-view.xMin);
+    const dy=(e.clientY-lastMouse.y)/d.ch*(view.yMax-view.yMin);
+    view.xMin-=dx;view.xMax-=dx;view.yMin+=dy;view.yMax+=dy;
+    lastMouse={x:e.clientX,y:e.clientY};
+    render();
+  });
+  window.addEventListener('mouseup',()=>{dragging=false;canvas.style.cursor='crosshair';});
+
+  // Double-click reset
+  canvas.addEventListener('dblclick',()=>{view={...defaultView};render();});
+
+  // Hover
+  canvas.addEventListener('mousemove',e=>{
+    if(dragging)return;
+    if(opts.onHover){
+      const rect=canvas.getBoundingClientRect();
+      opts.onHover(e.clientX-rect.left,e.clientY-rect.top,e.clientX,e.clientY,sx,sy,view);
+    }
+  });
+  canvas.addEventListener('mouseleave',()=>{if(opts.onLeave)opts.onLeave();tip.style.display='none';});
+
+  function resetView(newDefault){
+    if(newDefault)defaultView={...newDefault};
+    view={...defaultView};render();
+  }
+
+  window.addEventListener('resize',render);
+  render();
+  return {render,resetView,getView:()=>view};
+}
+
+/* ══════════════════════════════════════════════════════════
+   CHART 1 — Mirror scatter
+   ══════════════════════════════════════════════════════════ */
+(function(){
+  const canvas=document.getElementById('chart1');
+  const maxPIn=document.getElementById('maxP1');
+  const showLine=document.getElementById('showLine1');
+  const showProd=document.getElementById('showProduct1');
+  const showVecSum=document.getElementById('showVecSum1');
+  const infoDiv=document.getElementById('info1');
+  let hoveredPt=null;
+
+  function pts(){
+    const m=parseInt(maxPIn.value)||100;
+    return allPrimes.filter(p=>p<=m).map(p=>({p,x:p/(p-1),y:(p-1)/p}));
+  }
+  function vecCalc(data){
+    const sumX=data.reduce((s,d)=>s+d.x,0), sumY=data.reduce((s,d)=>s+d.y,0);
+    // cross products: consecutive pairs xi*y(i+1) - x(i+1)*yi
+    let crossSum=0;
+    for(let i=0;i<data.length-1;i++) crossSum+=data[i].x*data[i+1].y - data[i+1].x*data[i].y;
+    // dot product sum: sum of xi*yi
+    const dotSum=data.reduce((s,d)=>s+d.x*d.y,0);
+    return {sumX,sumY,crossSum,dotSum};
+  }
+
+  function calcDefaultView(){
+    const data=pts();if(!data.length)return{xMin:0.4,xMax:2.5,yMin:0.3,yMax:1.1};
+    const xs=data.map(d=>d.x),ys=data.map(d=>d.y);
+    const v=vecCalc(data);
+    const mx=0.08;
+    // include sum vector in view if checkbox on
+    const xMax2=showVecSum.checked?Math.max(...xs,v.sumX/data.length):Math.max(...xs);
+    return{xMin:Math.min(...xs)-mx,xMax:xMax2+mx,yMin:Math.min(...ys)-mx,yMax:Math.max(...ys)+mx};
+  }
+
+  function drawArrow(ctx,x1,y1,x2,y2,color){
+    const angle=Math.atan2(y2-y1,x2-x1),len=10;
+    ctx.strokeStyle=color;ctx.lineWidth=2.5;ctx.setLineDash([]);
+    ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);ctx.stroke();
+    ctx.fillStyle=color;ctx.beginPath();
+    ctx.moveTo(x2,y2);
+    ctx.lineTo(x2-len*Math.cos(angle-0.4),y2-len*Math.sin(angle-0.4));
+    ctx.lineTo(x2-len*Math.cos(angle+0.4),y2-len*Math.sin(angle+0.4));
+    ctx.closePath();ctx.fill();
+  }
+
+  const chart=InteractiveChart(canvas,{
+    ...calcDefaultView(),
+    drawContent(ctx,sx,sy,view,d){
+      // y=1/x curve
+      if(showProd.checked){
+        ctx.strokeStyle='rgba(167,139,250,0.5)';ctx.lineWidth=2;ctx.setLineDash([4,4]);
+        ctx.beginPath();let first=true;
+        for(let xv=Math.max(view.xMin,0.01);xv<=view.xMax;xv+=(view.xMax-view.xMin)/500){
+          const yv=1/xv;
+          if(first){ctx.moveTo(sx(xv),sy(yv));first=false}else ctx.lineTo(sx(xv),sy(yv));
+        }
+        ctx.stroke();ctx.setLineDash([]);
+      }
+      // y=x
+      if(showLine.checked){
+        ctx.strokeStyle='rgba(255,255,255,0.1)';ctx.lineWidth=1;ctx.setLineDash([6,6]);
+        ctx.beginPath();const lo=Math.max(view.xMin,view.yMin),hi=Math.min(view.xMax,view.yMax);
+        ctx.moveTo(sx(lo),sy(lo));ctx.lineTo(sx(hi),sy(hi));ctx.stroke();ctx.setLineDash([]);
+      }
+      const data=pts();
+      const vc=vecCalc(data);
+
+      // soma vetorial arrow (from centroid concept — show mean vector)
+      if(showVecSum.checked && data.length>0){
+        const meanX=vc.sumX/data.length, meanY=vc.sumY/data.length;
+        // draw arrow from (1,1) convergence point to mean
+        drawArrow(ctx,sx(1),sy(1),sx(meanX),sy(meanY),'#4ade80');
+        // label
+        ctx.fillStyle='#4ade80';ctx.font='bold 11px Inter';ctx.textAlign='left';
+        ctx.fillText('Σ/N=('+meanX.toFixed(3)+', '+meanY.toFixed(3)+')',sx(meanX)+12,sy(meanY)-4);
+        // draw individual contribution arrows (faint)
+        data.slice(0,15).forEach(dd=>{
+          ctx.strokeStyle='rgba(74,222,128,0.12)';ctx.lineWidth=1;ctx.setLineDash([3,3]);
+          ctx.beginPath();ctx.moveTo(sx(1),sy(1));ctx.lineTo(sx(dd.x),sy(dd.y));ctx.stroke();
+          ctx.setLineDash([]);
+        });
+      }
+
+      // cross product areas (signed area between consecutive vectors from origin)
+      if(showVecSum.checked && data.length>1){
+        for(let i=0;i<Math.min(data.length-1,20);i++){
+          const a=data[i],b=data[i+1];
+          const cross=a.x*b.y-b.x*a.y;
+          // draw triangle
+          ctx.fillStyle=cross>0?'rgba(244,114,182,0.08)':'rgba(110,198,255,0.08)';
+          ctx.beginPath();ctx.moveTo(sx(0),sy(0));
+          ctx.lineTo(sx(a.x),sy(a.y));ctx.lineTo(sx(b.x),sy(b.y));ctx.closePath();ctx.fill();
+        }
+      }
+
+      // points
+      data.forEach(dd=>{
+        const px=sx(dd.x),py=sy(dd.y);
+        const g=ctx.createRadialGradient(px,py,0,px,py,18);
+        g.addColorStop(0,'rgba(245,158,66,0.35)');g.addColorStop(1,'rgba(245,158,66,0)');
+        ctx.fillStyle=g;ctx.beginPath();ctx.arc(px,py,18,0,Math.PI*2);ctx.fill();
+        const isH=hoveredPt&&hoveredPt.p===dd.p;
+        ctx.fillStyle=isH?'#fff':'#f59e42';ctx.strokeStyle='rgba(0,0,0,0.4)';ctx.lineWidth=2;
+        ctx.beginPath();ctx.arc(px,py,isH?8:5,0,Math.PI*2);ctx.fill();ctx.stroke();
+        if(dd.p<=23||isH){
+          ctx.fillStyle='rgba(255,255,255,0.85)';ctx.font='11px Inter';ctx.textAlign='left';
+          ctx.fillText('p='+dd.p,px+10,py-7);
+        }
+      });
+    },
+    drawOverlay(ctx,sx,sy,view,d){
+      ctx.fillStyle='#a78bfa';ctx.font='12px Inter';ctx.textAlign='center';
+      ctx.fillText('x = p/(p−1)',d.W/2,d.H-4);
+      ctx.save();ctx.translate(12,d.H/2);ctx.rotate(-Math.PI/2);
+      ctx.fillText('y = (p−1)/p',0,0);ctx.restore();
+    },
+    onHover(mx,my,cx,cy,sx,sy){
+      const data=pts();let closest=null,minD=Infinity;
+      data.forEach(dd=>{const dx=sx(dd.x)-mx,dy=sy(dd.y)-my;const dist=dx*dx+dy*dy;if(dist<minD){minD=dist;closest=dd}});
+      if(minD<625&&closest){
+        hoveredPt=closest;tip.style.display='block';
+        tip.style.left=(cx+14)+'px';tip.style.top=(cy-10)+'px';
+        tip.innerHTML=`<strong>p = ${closest.p}</strong><br>p/(p−1) = ${closest.x.toFixed(8)}<br>(p−1)/p = ${closest.y.toFixed(8)}<br>escalar = ${(closest.x*closest.y).toFixed(10)}<br>soma = ${(closest.x+closest.y).toFixed(8)}`;
+      }else{hoveredPt=null;tip.style.display='none'}
+      chart.render();
+    },
+    onLeave(){hoveredPt=null;chart.render();}
+  });
+
+  function refresh(){chart.resetView(calcDefaultView());updateInfo();}
+  function updateInfo(){
+    const data=pts();
+    const vc=vecCalc(data);
+    infoDiv.innerHTML=`
+      <div class="info-card" style="border-color:rgba(74,222,128,0.3)">
+        <div class="info-val" style="color:#4ade80">Σ = (${vc.sumX.toFixed(4)}, ${vc.sumY.toFixed(4)})</div>
+        <div class="info-label">Soma vetorial de ${data.length} pontos<br>|Σ| = ${Math.sqrt(vc.sumX*vc.sumX+vc.sumY*vc.sumY).toFixed(6)}</div>
+      </div>
+      <div class="info-card" style="border-color:rgba(244,114,182,0.3)">
+        <div class="info-val" style="color:#f472b6">${vc.crossSum.toFixed(8)}</div>
+        <div class="info-label">Σ produto vetorial (2D)<br>Σ(xᵢyᵢ₊₁ − xᵢ₊₁yᵢ) = área com sinal</div>
+      </div>
+      <div class="info-card">
+        <div class="info-val">${vc.dotSum.toFixed(6)}</div>
+        <div class="info-label">Σ produto escalar<br>Σ(xᵢ·yᵢ) — cada par = 1</div>
+      </div>
+      <div class="info-card">
+        <div class="info-val">${(vc.sumX/data.length).toFixed(6)}, ${(vc.sumY/data.length).toFixed(6)}</div>
+        <div class="info-label">Centróide (Σ/N)<br>N = ${data.length} primos</div>
+      </div>`;
+  }
+  maxPIn.addEventListener('change',refresh);
+  showLine.addEventListener('change',()=>chart.render());
+  showProd.addEventListener('change',()=>chart.render());
+  showVecSum.addEventListener('change',()=>{chart.resetView(calcDefaultView());});
+  document.getElementById('reset1').addEventListener('click',()=>chart.resetView(calcDefaultView()));
+  updateInfo();
+})();
+
+/* ══════════════════════════════════════════════════════════
+   CHART 2 — Power series
+   ══════════════════════════════════════════════════════════ */
+(function(){
+  const canvas=document.getElementById('chart2');
+  const sel=document.getElementById('primeSelect');
+  const expMinIn=document.getElementById('expMin');
+  const expMaxIn=document.getElementById('expMax');
+  const infoDiv=document.getElementById('info2');
+
+  allPrimes.slice(0,100).forEach(p=>{const o=document.createElement('option');o.value=p;o.textContent=p;sel.appendChild(o)});
+
+  function getPoints(){
+    const p=parseInt(sel.value)||2;
+    const nMin=parseInt(expMinIn.value)||-4,nMax=parseInt(expMaxIn.value)||4;
+    const pts=[];for(let n=nMin;n<=nMax;n++)pts.push({n,val:Math.pow(p,-n)});
+    return {p,nMin,nMax,pts};
+  }
+  function calcView(){
+    const{nMin,nMax,pts}=getPoints();
+    const vals=pts.map(d=>d.val);
+    const logVals=vals.map(v=>Math.log10(v));
+    const lMin=Math.min(...logVals),lMax=Math.max(...logVals);
+    const margin=(lMax-lMin)*0.12||1;
+    return{xMin:nMin-0.5,xMax:nMax+0.5,yMin:lMin-margin,yMax:lMax+margin};
+  }
+
+  const chart=InteractiveChart(canvas,{
+    ...calcView(),
+    drawContent(ctx,sx,sy,view,d){
+      const{p,pts}=getPoints();
+      // y=0 in log scale = value 1
+      const y1Line=0; // log10(1)=0
+      if(y1Line>=view.yMin&&y1Line<=view.yMax){
+        ctx.strokeStyle='rgba(167,139,250,0.3)';ctx.lineWidth=1;ctx.setLineDash([6,4]);
+        ctx.beginPath();ctx.moveTo(sx(view.xMin),sy(y1Line));ctx.lineTo(sx(view.xMax),sy(y1Line));ctx.stroke();ctx.setLineDash([]);
+      }
+
+      // cross product triangles (from origin to consecutive pairs)
+      if(pts.length>1){
+        for(let i=0;i<pts.length-1;i++){
+          const a=pts[i],b=pts[i+1];
+          const aLog=Math.log10(a.val),bLog=Math.log10(b.val);
+          const cross=a.n*bLog-b.n*aLog;
+          ctx.fillStyle=cross>0?'rgba(244,114,182,0.12)':'rgba(110,198,255,0.1)';
+          ctx.beginPath();
+          ctx.moveTo(sx(0),sy(0));
+          ctx.lineTo(sx(a.n),sy(aLog));
+          ctx.lineTo(sx(b.n),sy(bLog));
+          ctx.closePath();ctx.fill();
+          // cross label at midpoint of triangle edge
+          const mx2=(sx(a.n)+sx(b.n))/2, my2=(sy(aLog)+sy(bLog))/2;
+          ctx.fillStyle='rgba(244,114,182,0.5)';ctx.font='9px Inter';ctx.textAlign='center';
+          ctx.fillText('×='+cross.toFixed(2),mx2,my2-8);
+        }
+      }
+
+      // soma vetorial arrow (centroid of all points in log space)
+      if(pts.length>0){
+        const meanN=pts.reduce((s,dd)=>s+dd.n,0)/pts.length;
+        const meanLogV=pts.reduce((s,dd)=>s+Math.log10(dd.val),0)/pts.length;
+        // arrow from origin to centroid
+        const ox=sx(0),oy=sy(0),tx=sx(meanN),ty=sy(meanLogV);
+        const angle=Math.atan2(ty-oy,tx-ox),alen=10;
+        ctx.strokeStyle='#4ade80';ctx.lineWidth=2.5;ctx.setLineDash([]);
+        ctx.beginPath();ctx.moveTo(ox,oy);ctx.lineTo(tx,ty);ctx.stroke();
+        ctx.fillStyle='#4ade80';ctx.beginPath();
+        ctx.moveTo(tx,ty);
+        ctx.lineTo(tx-alen*Math.cos(angle-0.4),ty-alen*Math.sin(angle-0.4));
+        ctx.lineTo(tx-alen*Math.cos(angle+0.4),ty-alen*Math.sin(angle+0.4));
+        ctx.closePath();ctx.fill();
+        // label
+        ctx.font='bold 11px Inter';ctx.textAlign='left';
+        ctx.fillText('Σ/N=('+meanN.toFixed(1)+', '+Math.pow(10,meanLogV).toPrecision(3)+')',tx+10,ty-6);
+      }
+
+      // connect
+      ctx.strokeStyle='rgba(110,198,255,0.3)';ctx.lineWidth=2;ctx.beginPath();
+      pts.forEach((dd,i)=>{const px=sx(dd.n),py=sy(Math.log10(dd.val));if(i===0)ctx.moveTo(px,py);else ctx.lineTo(px,py)});
+      ctx.stroke();
+      // dots
+      pts.forEach(dd=>{
+        const px=sx(dd.n),py=sy(Math.log10(dd.val));
+        const color=dd.n<0?'#f59e42':dd.n===0?'#a78bfa':'#6ec6ff';
+        const gc=dd.n<0?'245,158,66':dd.n===0?'167,139,250':'110,198,255';
+        const g=ctx.createRadialGradient(px,py,0,px,py,20);
+        g.addColorStop(0,`rgba(${gc},0.4)`);g.addColorStop(1,`rgba(${gc},0)`);
+        ctx.fillStyle=g;ctx.beginPath();ctx.arc(px,py,20,0,Math.PI*2);ctx.fill();
+        ctx.fillStyle=color;ctx.strokeStyle='rgba(0,0,0,0.5)';ctx.lineWidth=2;
+        ctx.beginPath();ctx.arc(px,py,7,0,Math.PI*2);ctx.fill();ctx.stroke();
+        // label
+        ctx.fillStyle='rgba(255,255,255,0.85)';ctx.font='11px Inter';ctx.textAlign='center';
+        const label=dd.n===0?'1':dd.n>0?'1/'+p+(dd.n>1?'^'+dd.n:''):p+((-dd.n)>1?'^'+(-dd.n):'');
+        ctx.fillText(label,px,py-16);
+        ctx.fillStyle='rgba(255,255,255,0.5)';ctx.font='10px Inter';
+        ctx.fillText(dd.val%1===0?dd.val.toString():dd.val.toPrecision(6),px,py+22);
+      });
+    },
+    drawOverlay(ctx,sx,sy,view,d){
+      const{p}=getPoints();
+      ctx.fillStyle='rgba(255,255,255,0.7)';ctx.font='bold 14px Inter';ctx.textAlign='left';
+      ctx.fillText('p = '+p,70,28);
+      ctx.fillStyle='#6ec6ff';ctx.font='12px Inter';ctx.textAlign='center';
+      ctx.fillText('expoente n',d.W/2,d.H-4);
+      ctx.save();ctx.translate(12,d.H/2);ctx.rotate(-Math.PI/2);
+      ctx.fillText('1/p^n (escala log₁₀)',0,0);ctx.restore();
+    }
+  });
+
+  function refresh(){chart.resetView(calcView());updateInfo();}
+  function updateInfo(){
+    const{p,nMin,nMax,pts}=getPoints();
+    const sumPos=pts.filter(d=>d.n>=0).reduce((s,d)=>s+d.val,0);
+    // Treat as 2D vectors: (n, val)
+    const vecSumX=pts.reduce((s,d)=>s+d.n,0);
+    const vecSumY=pts.reduce((s,d)=>s+d.val,0);
+    const vecMag=Math.sqrt(vecSumX*vecSumX+vecSumY*vecSumY);
+    // Cross product sum consecutive
+    let crossSum=0;
+    for(let i=0;i<pts.length-1;i++) crossSum+=pts[i].n*pts[i+1].val-pts[i+1].n*pts[i].val;
+    // Dot product sum
+    const dotSum=pts.reduce((s,d)=>s+d.n*d.val,0);
+    infoDiv.innerHTML=`
+      <div class="info-card"><div class="info-val">${p}</div><div class="info-label">Primo selecionado</div></div>
+      <div class="info-card" style="border-color:rgba(74,222,128,0.3)">
+        <div class="info-val" style="color:#4ade80">Σ = (${vecSumX}, ${vecSumY.toFixed(4)})</div>
+        <div class="info-label">Soma vetorial (n, 1/p^n)<br>|Σ| = ${vecMag.toFixed(6)}</div>
+      </div>
+      <div class="info-card" style="border-color:rgba(244,114,182,0.3)">
+        <div class="info-val" style="color:#f472b6">${crossSum.toFixed(6)}</div>
+        <div class="info-label">Σ produto vetorial (2D)<br>Σ(nᵢ·valᵢ₊₁ − nᵢ₊₁·valᵢ)</div>
+      </div>
+      <div class="info-card">
+        <div class="info-val">${dotSum.toFixed(6)}</div>
+        <div class="info-label">Σ produto escalar<br>Σ(n · 1/p^n)</div>
+      </div>
+      <div class="info-card">
+        <div class="info-val">${(p/(p-1)).toFixed(6)}</div>
+        <div class="info-label">p/(p−1) = Σ 1/p^n (∞)<br>parcial = ${sumPos.toFixed(6)}</div>
+      </div>`;
+  }
+  sel.addEventListener('change',refresh);
+  expMinIn.addEventListener('change',refresh);
+  expMaxIn.addEventListener('change',refresh);
+  document.getElementById('reset2').addEventListener('click',()=>chart.resetView(calcView()));
+  updateInfo();
+})();
+</script>
+</body>
+</html>

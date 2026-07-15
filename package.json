@@ -1,0 +1,17 @@
+{
+  "name": "primos",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Tabela e grafico da acumulacao da coluna total_inf para numeros primos.",
+  "scripts": {
+    "start": "node server.js",
+    "table": "node gerar-tabela.js",
+    "research:export": "node scripts/pesquisa-exportar-sequencia.js",
+    "research:analyze": "node scripts/pesquisa-analisar-sequencia.js",
+    "research:cycle": "node scripts/pesquisa-ciclo.js",
+    "research:second-order": "node scripts/pesquisa-ajustar-segunda-ordem.js"
+  },
+  "dependencies": {
+    "better-sqlite3": "^12.10.0"
+  }
+}

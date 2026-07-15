@@ -1,0 +1,834 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Função de Ondas dos Números Primos</title>
+    <style>
+        :root {
+            --bg-color: #0b0f19;
+            --text-color: #e2e8f0;
+            --accent: #38bdf8;
+            --panel-bg: rgba(30, 41, 59, 0.7);
+            --border: #334155;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            height: 100vh;
+        }
+
+        header {
+            padding: 1.5rem 2rem;
+            background: linear-gradient(to right, rgba(15, 23, 42, 0.9), rgba(15, 23, 42, 0.4));
+            border-bottom: 1px solid var(--border);
+            backdrop-filter: blur(10px);
+            z-index: 10;
+        }
+
+        h1 {
+            font-size: 1.5rem;
+            font-weight: 300;
+            letter-spacing: 1px;
+            background: linear-gradient(90deg, #38bdf8, #818cf8, #c084fc);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        #app-container {
+            display: flex;
+            flex: 1;
+            position: relative;
+        }
+
+        #controls {
+            width: 300px;
+            background: var(--panel-bg);
+            border-right: 1px solid var(--border);
+            padding: 1.5rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+            z-index: 10;
+            backdrop-filter: blur(10px);
+            overflow-y: auto;
+        }
+
+        #canvas-container {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            background: var(--bg-color);
+        }
+
+        .canvas-wrapper {
+            flex: 1;
+            position: relative;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .canvas-title {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            color: #94a3b8;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            background: rgba(15, 23, 42, 0.7);
+            padding: 4px 8px;
+            border-radius: 4px;
+            z-index: 5;
+        }
+
+        canvas {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+
+        .control-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        label {
+            font-size: 0.875rem;
+            color: #94a3b8;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .primes-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 0.5rem;
+        }
+
+        .prime-btn {
+            background: rgba(51, 65, 85, 0.5);
+            border: 1px solid var(--border);
+            color: var(--text-color);
+            padding: 0.5rem;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-weight: bold;
+        }
+
+        .prime-btn:hover {
+            background: rgba(51, 65, 85, 0.8);
+        }
+
+        .prime-btn.active {
+            background: var(--accent-color, #38bdf8);
+            color: #000;
+            box-shadow: 0 0 10px var(--accent-color, #38bdf8);
+            border-color: transparent;
+        }
+
+        .action-btn {
+            background: var(--accent);
+            color: white;
+            border: none;
+            padding: 10px 16px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-family: 'Inter', sans-serif;
+            font-weight: 600;
+            width: 100%;
+            margin-top: 15px;
+            transition: all 0.2s;
+        }
+        
+        .action-btn:hover {
+            background: #0ea5e9;
+            box-shadow: 0 0 12px rgba(14, 165, 233, 0.6);
+        }
+        
+        .action-btn:active {
+            transform: scale(0.98);
+        }
+
+        .slider-container {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        input[type="range"] {
+            flex: 1;
+            accent-color: var(--accent);
+        }
+
+        .toggle-container {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .switch {
+            position: relative;
+            display: inline-block;
+            width: 44px;
+            height: 24px;
+        }
+
+        .switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+
+        .slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: #334155;
+            transition: .4s;
+            border-radius: 24px;
+        }
+
+        .slider:before {
+            position: absolute;
+            content: "";
+            height: 16px;
+            width: 16px;
+            left: 4px;
+            bottom: 4px;
+            background-color: white;
+            transition: .4s;
+            border-radius: 50%;
+        }
+
+        input:checked + .slider {
+            background-color: var(--accent);
+        }
+
+        input:checked + .slider:before {
+            transform: translateX(20px);
+        }
+        
+        .tooltip {
+            position: absolute;
+            background: rgba(15, 23, 42, 0.95);
+            color: #e2e8f0;
+            padding: 8px 12px;
+            border-radius: 6px;
+            border: 1px solid var(--accent);
+            font-size: 0.85rem;
+            pointer-events: none;
+            opacity: 0;
+            transition: opacity 0.1s;
+            z-index: 100;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.5);
+            white-space: nowrap;
+            line-height: 1.4;
+        }
+
+        .info-panel {
+            background: rgba(15, 23, 42, 0.8);
+            padding: 1rem;
+            border-radius: 8px;
+            font-size: 0.85rem;
+            color: #cbd5e1;
+            line-height: 1.5;
+            border: 1px solid var(--border);
+            margin-top: auto;
+        }
+        
+        .value-display {
+            font-family: monospace;
+            background: #0f172a;
+            padding: 2px 6px;
+            border-radius: 4px;
+            color: #38bdf8;
+        }
+
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Função de Ondas dos Números Primos</h1>
+    </header>
+
+    <div id="app-container">
+        <div id="controls">
+            <div class="control-group">
+                <label>Primos Ativos</label>
+                <div class="primes-grid" id="primes-grid">
+                    <!-- Botões gerados via JS -->
+                </div>
+                <button id="collapse-btn" class="action-btn">Colapsar Próximo Primo</button>
+            </div>
+
+            <div class="control-group">
+                <label style="margin-top: 1rem;">Modo de Visualização</label>
+                <div class="toggle-container">
+                    <label class="switch">
+                        <input type="checkbox" id="mode-toggle" checked>
+                        <span class="slider"></span>
+                    </label>
+                    <span id="mode-label">Onda Composta (Soma)</span>
+                </div>
+            </div>
+
+            <div class="control-group">
+                <label style="margin-top: 1rem;">Velocidade de Deslocamento</label>
+                <div class="slider-container">
+                    <input type="range" id="speed-slider" min="0" max="100" value="0">
+                </div>
+            </div>
+
+            <div class="control-group">
+                <label style="margin-top: 1rem;">Zoom (Escala X)</label>
+                <div class="slider-container">
+                    <input type="range" id="zoom-slider" min="10" max="200" value="60">
+                </div>
+            </div>
+
+            <div class="info-panel">
+                <p>Cada primo <strong>P</strong> é representado por uma <strong>Série de Fourier</strong> (soma de cossenos) que cria interferência destrutiva perfeita: <br><br><span class="value-display">y = (1/P) * Σ cos(2πkx/P)</span></p>
+                <br>
+                <p>A sobreposição das ondas ilustra o crivo de Eratóstenes. O "Vazio" (faixas luminosas verdes) corresponde aos números que não são múltiplos de nenhum dos primos ativos.</p>
+            </div>
+        </div>
+
+        <div id="canvas-container">
+            <div class="canvas-wrapper">
+                <div class="canvas-title">Espaço (Série de Fourier dos Primos)</div>
+                <canvas id="wave-canvas"></canvas>
+            </div>
+            <div class="canvas-wrapper">
+                <div class="canvas-title">Frequência (Transformada de Fourier da Janela)</div>
+                <canvas id="fft-canvas"></canvas>
+            </div>
+        </div>
+    </div>
+    
+    <div id="graph-tooltip" class="tooltip"></div>
+
+    <script>
+        const canvas = document.getElementById('wave-canvas');
+        const ctx = canvas.getContext('2d', { alpha: false });
+        const fftCanvas = document.getElementById('fft-canvas');
+        const fftCtx = fftCanvas.getContext('2d', { alpha: false });
+        
+        // Elementos de UI
+        const primesGrid = document.getElementById('primes-grid');
+        const modeToggle = document.getElementById('mode-toggle');
+        const modeLabel = document.getElementById('mode-label');
+        const speedSlider = document.getElementById('speed-slider');
+        const zoomSlider = document.getElementById('zoom-slider');
+        const tooltip = document.getElementById('graph-tooltip');
+
+        let currentFFT = null;
+        let currentMaxFFT = 1;
+
+        // Estado da Aplicação
+        let time = 0;
+        let isCompositeMode = true;
+        let speed = 0;
+        let scaleX = 60;
+        let scaleY = 50;
+        let offsetX = -1; // Começar um pouco antes do 0
+        let isDragging = false;
+        let lastMouseX = 0;
+        
+        // Lista de primos iniciais
+        const primesList = [2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37];
+        
+        // Cores vibrantes (neon) para cada onda
+        const colors = [
+            '#ef4444', // Red
+            '#3b82f6', // Blue
+            '#10b981', // Emerald
+            '#f59e0b', // Amber
+            '#8b5cf6', // Violet
+            '#ec4899', // Pink
+            '#06b6d4', // Cyan
+            '#84cc16', // Lime
+            '#f43f5e', // Rose
+            '#6366f1', // Indigo
+            '#14b8a6', // Teal
+            '#d946ef'  // Fuchsia
+        ];
+
+        // Estado dos primos (quais estão ativos)
+        const activePrimes = new Set([2, 3, 5]);
+
+        // Redimensionamento do canvas
+        function resize() {
+            const waveRect = canvas.parentNode.getBoundingClientRect();
+            canvas.width = waveRect.width * (window.devicePixelRatio || 1);
+            canvas.height = waveRect.height * (window.devicePixelRatio || 1);
+            ctx.scale(window.devicePixelRatio || 1, window.devicePixelRatio || 1);
+            canvas.style.width = waveRect.width + 'px';
+            canvas.style.height = waveRect.height + 'px';
+            canvas.logicalWidth = waveRect.width;
+            canvas.logicalHeight = waveRect.height;
+            scaleY = canvas.logicalHeight / 3;
+
+            const fftRect = fftCanvas.parentNode.getBoundingClientRect();
+            fftCanvas.width = fftRect.width * (window.devicePixelRatio || 1);
+            fftCanvas.height = fftRect.height * (window.devicePixelRatio || 1);
+            fftCtx.scale(window.devicePixelRatio || 1, window.devicePixelRatio || 1);
+            fftCanvas.style.width = fftRect.width + 'px';
+            fftCanvas.style.height = fftRect.height + 'px';
+            fftCanvas.logicalWidth = fftRect.width;
+            fftCanvas.logicalHeight = fftRect.height;
+        }
+
+        window.addEventListener('resize', resize);
+
+        // Inicializar UI
+        function initUI() {
+            primesList.forEach((p, index) => {
+                const btn = document.createElement('button');
+                btn.className = `prime-btn ${activePrimes.has(p) ? 'active' : ''}`;
+                btn.textContent = p;
+                const color = colors[index % colors.length];
+                btn.style.setProperty('--accent-color', color);
+                
+                btn.addEventListener('click', () => {
+                    if (activePrimes.has(p)) {
+                        activePrimes.delete(p);
+                        btn.classList.remove('active');
+                    } else {
+                        activePrimes.add(p);
+                        btn.classList.add('active');
+                    }
+                });
+                
+                primesGrid.appendChild(btn);
+            });
+
+            modeToggle.addEventListener('change', (e) => {
+                isCompositeMode = e.target.checked;
+                modeLabel.textContent = isCompositeMode ? 'Onda Composta (Soma)' : 'Ondas Individuais';
+            });
+
+            speedSlider.addEventListener('input', (e) => {
+                speed = e.target.value / 1000;
+            });
+
+            zoomSlider.addEventListener('input', (e) => {
+                scaleX = parseInt(e.target.value);
+            });
+
+            const collapseBtn = document.getElementById('collapse-btn');
+            collapseBtn.addEventListener('click', () => {
+                if (activePrimes.size === 0) {
+                    const btn = Array.from(primesGrid.children).find(b => b.textContent === "2");
+                    if (btn) btn.click();
+                    return;
+                }
+                
+                const maxActive = Math.max(...Array.from(activePrimes));
+                
+                for (let x = maxActive + 1; x <= primesList[primesList.length - 1]; x++) {
+                    let sumY = 0;
+                    for (let p of activePrimes) {
+                        sumY += waveValue(x, p);
+                    }
+                    
+                    // Encontrou o primeiro inteiro onde as ondas se anulam
+                    if (sumY < 0.1) {
+                        const btn = Array.from(primesGrid.children).find(b => b.textContent === x.toString());
+                        if (btn) {
+                            btn.click(); // "Colapsa" a onda ativando o botão
+                            // Centralizar a tela no novo primo revelado
+                            const centerOffset = canvas.logicalWidth / (2 * scaleX);
+                            offsetX = - (x - centerOffset) * scaleX;
+                        }
+                        break;
+                    }
+                }
+            });
+
+            // Interação com o canvas (arrastar)
+            canvas.addEventListener('mousedown', (e) => {
+                isDragging = true;
+                lastMouseX = e.clientX;
+                canvas.style.cursor = 'grabbing';
+            });
+
+            window.addEventListener('mouseup', () => {
+                isDragging = false;
+                canvas.style.cursor = 'default';
+            });
+            
+            canvas.addEventListener('mouseleave', () => {
+                isDragging = false;
+                canvas.style.cursor = 'default';
+                tooltip.style.opacity = '0';
+            });
+
+            window.addEventListener('mousemove', (e) => {
+                if (isDragging) {
+                    const dx = e.clientX - lastMouseX;
+                    offsetX -= dx;
+                    lastMouseX = e.clientX;
+                }
+            });
+
+            // Eventos do Tooltip (Wave Canvas)
+            canvas.addEventListener('mousemove', (e) => {
+                const rect = canvas.getBoundingClientRect();
+                const mouseX = e.clientX - rect.left;
+                
+                const startX_math = (offsetX / scaleX) + time;
+                const mathX = startX_math + (mouseX / scaleX);
+                
+                let sumY = 0;
+                for (let p of activePrimes) sumY += waveValue(mathX, p);
+                
+                tooltip.style.opacity = '1';
+                tooltip.style.left = (e.clientX + 15) + 'px';
+                tooltip.style.top = (e.clientY + 15) + 'px';
+                
+                const nearest = Math.round(mathX);
+                const isNear = Math.abs(mathX - nearest) < 0.15;
+                
+                tooltip.innerHTML = `
+                    <strong>Onda Composta</strong><br>
+                    X: ${mathX.toFixed(2)} ${isNear ? `(≈ ${nearest})` : ''}<br>
+                    Amplitude: ${sumY.toFixed(2)}
+                `;
+            });
+            
+            // Eventos do Tooltip (FFT Canvas)
+            fftCanvas.addEventListener('mousemove', (e) => {
+                const rect = fftCanvas.getBoundingClientRect();
+                const mouseX = e.clientX - rect.left;
+                
+                const numFreqBins = 300;
+                const bin = Math.floor((mouseX / rect.width) * numFreqBins);
+                const freq = (mouseX / rect.width) * 1.0;
+                
+                let mag = 0;
+                if (currentFFT && bin >= 0 && bin < numFreqBins) {
+                    mag = currentFFT[bin];
+                }
+                const relMag = currentMaxFFT > 0 ? (mag / currentMaxFFT) : 0;
+
+                tooltip.style.opacity = '1';
+                tooltip.style.left = (e.clientX + 15) + 'px';
+                tooltip.style.top = (e.clientY + 15) + 'px';
+                
+                let possiblePrime = "";
+                if (freq > 0.05) {
+                    const p = 1 / freq;
+                    const rp = Math.round(p);
+                    if (Math.abs(p - rp) < 0.15 && primesList.includes(rp)) {
+                        possiblePrime = `<br><span style="color:#10b981">Frequência do Primo ${rp}</span>`;
+                    }
+                }
+
+                tooltip.innerHTML = `
+                    <strong>Espectro de Frequência</strong><br>
+                    Freq: ${freq.toFixed(3)} ciclos/unidade${possiblePrime}<br>
+                    Intensidade: ${(relMag * 100).toFixed(1)}%
+                `;
+            });
+            
+            fftCanvas.addEventListener('mouseleave', () => {
+                tooltip.style.opacity = '0';
+            });
+            
+            // Wheel para dar scroll no X
+            canvas.addEventListener('wheel', (e) => {
+                offsetX += e.deltaY * 0.5;
+                e.preventDefault();
+            }, { passive: false });
+        }
+
+        // Função Matemática da Onda (Série de Fourier do Crivo)
+        // Usa a soma de harmônicos (k=0 até p-1) para criar interferência destrutiva perfeita.
+        // A onda passa exatamente no 0 em TODOS os inteiros que não são múltiplos de p.
+        function waveValue(x, p) {
+            let sum = 1; // Termo k=0 (cos(0) = 1)
+            for (let k = 1; k < p; k++) {
+                sum += Math.cos(2 * Math.PI * k * x / p);
+            }
+            return sum / p;
+        }
+
+        // Loop de Renderização
+        function draw() {
+            const width = canvas.logicalWidth;
+            const height = canvas.logicalHeight;
+            const centerY = height / 2;
+
+            // Fundo escuro
+            ctx.fillStyle = '#0b0f19';
+            ctx.fillRect(0, 0, width, height);
+
+            // Calcular o range visível no eixo X (em unidades matemáticas)
+            // time atua como um offset global contínuo se speed > 0
+            const startX_math = (offsetX / scaleX) + time;
+            const endX_math = startX_math + (width / scaleX);
+            
+            // Desenhar Grid (Eixo X - Números Inteiros)
+            const firstInt = Math.floor(startX_math);
+            const lastInt = Math.ceil(endX_math);
+            
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'top';
+            
+            for (let i = firstInt; i <= lastInt; i++) {
+                const screenX = (i - startX_math) * scaleX;
+                
+                // Verificar se 'i' é divisível por algum dos primos ativos
+                let isMultipleActive = false;
+                for (let p of activePrimes) {
+                    if (i > 0 && i % p === 0) {
+                        isMultipleActive = true;
+                        break;
+                    }
+                }
+
+                // Vazio: Não é divisível por NENHUM primo ativo
+                let isVazio = !isMultipleActive && i > 0;
+
+                if (isVazio) {
+                    // Destacar o "Vazio" com uma coluna luminosa
+                    ctx.fillStyle = 'rgba(16, 185, 129, 0.1)'; // Verde transparente
+                    ctx.fillRect(screenX - (scaleX/2), 0, scaleX, height);
+                    
+                    ctx.strokeStyle = 'rgba(16, 185, 129, 0.3)';
+                    ctx.lineWidth = 1;
+                    ctx.setLineDash([5, 5]);
+                    ctx.beginPath();
+                    ctx.moveTo(screenX, 0);
+                    ctx.lineTo(screenX, height);
+                    ctx.stroke();
+                    ctx.setLineDash([]);
+                } else {
+                    // Linha vertical de grade sutil
+                    ctx.strokeStyle = 'rgba(30, 41, 59, 0.5)';
+                    ctx.lineWidth = 1;
+                    ctx.beginPath();
+                    ctx.moveTo(screenX, 0);
+                    ctx.lineTo(screenX, height);
+                    ctx.stroke();
+                }
+
+                // Eixo X central marcação
+                ctx.fillStyle = '#334155';
+                ctx.fillRect(screenX - 1, centerY - 5, 2, 10);
+
+                // Texto numérico e destaque
+                if (i <= 0) {
+                    ctx.fillStyle = '#475569';
+                    ctx.font = '12px monospace';
+                } else if (isVazio) {
+                    ctx.fillStyle = '#10b981'; // Verde luminoso (Vazio)
+                    ctx.font = 'bold 15px monospace';
+                } else {
+                    ctx.fillStyle = '#475569'; // Fora do vazio
+                    ctx.font = '12px monospace';
+                }
+                
+                ctx.fillText(i, screenX, centerY + 15);
+            }
+
+            // Eixo Y central (Zero)
+            ctx.strokeStyle = 'rgba(51, 65, 85, 0.8)';
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            ctx.moveTo(0, centerY);
+            ctx.lineTo(width, centerY);
+            ctx.stroke();
+
+            // Renderizar Ondas
+            ctx.lineJoin = 'round';
+            
+            // Coletar samples para a Transformada de Fourier
+            const samples = [];
+            
+            if (isCompositeMode) {
+                // Desenhar Onda Composta (Soma de todas as ativas)
+                ctx.beginPath();
+                let started = false;
+                
+                // Variável para calcular amplitude máxima
+                const maxAmplitude = activePrimes.size > 0 ? activePrimes.size : 1;
+                const adjustedScaleY = (height / 2.5) / maxAmplitude;
+
+                ctx.lineWidth = 3;
+
+                for (let px = 0; px <= width; px += 2) { 
+                    const mathX = startX_math + (px / scaleX);
+                    let sumY = 0;
+                    for (let p of activePrimes) {
+                        sumY += waveValue(mathX, p);
+                    }
+                    samples.push(sumY); // Guarda a amostra
+                    
+                    const screenY = centerY - (sumY * adjustedScaleY);
+                    
+                    if (!started) {
+                        ctx.moveTo(px, screenY);
+                        started = true;
+                    } else {
+                        ctx.lineTo(px, screenY);
+                    }
+                }
+                
+                ctx.shadowBlur = 15;
+                ctx.shadowColor = '#38bdf8';
+                ctx.strokeStyle = '#f8fafc';
+                ctx.stroke();
+                
+                ctx.lineTo(width, centerY);
+                ctx.lineTo(0, centerY);
+                ctx.fillStyle = 'rgba(56, 189, 248, 0.05)';
+                ctx.fill();
+                ctx.shadowBlur = 0;
+                
+            } else {
+                // Desenhar Ondas Individuais
+                let activeArray = Array.from(activePrimes);
+                
+                // Popula o array de samples de qualquer forma para a FFT mostrar a composição total
+                for (let px = 0; px <= width; px += 2) {
+                    const mathX = startX_math + (px / scaleX);
+                    let sumY = 0;
+                    for (let p of activePrimes) {
+                        sumY += waveValue(mathX, p);
+                    }
+                    samples.push(sumY);
+                }
+
+                ctx.lineWidth = 2;
+
+                activeArray.forEach((p) => {
+                    const colorIndex = primesList.indexOf(p);
+                    const color = colors[colorIndex !== -1 ? colorIndex : 0];
+                    
+                    ctx.beginPath();
+                    let started = false;
+                    
+                    for (let px = 0; px <= width; px += 2) {
+                        const mathX = startX_math + (px / scaleX);
+                        const val = waveValue(mathX, p);
+                        const screenY = centerY - (val * scaleY);
+                        
+                        if (!started) {
+                            ctx.moveTo(px, screenY);
+                            started = true;
+                        } else {
+                            ctx.lineTo(px, screenY);
+                        }
+                    }
+                    
+                    ctx.shadowBlur = 10;
+                    ctx.shadowColor = color;
+                    ctx.strokeStyle = color; 
+                    ctx.globalAlpha = 0.8;
+                    ctx.stroke();
+                    ctx.globalAlpha = 1.0;
+                    ctx.shadowBlur = 0;
+                });
+            }
+
+            // ========================================================
+            // TRANSFORMADA DE FOURIER (ESPECTRO DA JANELA EXIBIDA)
+            // ========================================================
+            const fftWidth = fftCanvas.logicalWidth;
+            const fftHeight = fftCanvas.logicalHeight;
+            fftCtx.fillStyle = '#0b0f19';
+            fftCtx.fillRect(0, 0, fftWidth, fftHeight);
+
+            const N = samples.length;
+            if (N > 0) {
+                const Ts = 2 / scaleX; // Intervalo de tempo entre as amostras em unidades do Eixo X
+                const numFreqBins = 300; // Resolução da FFT na tela
+                const f_max = 1.0; // Até 1 Hz (1 ciclo por inteiro)
+                
+                const magnitudes = new Float32Array(numFreqBins);
+                let maxMag = 0;
+                
+                for (let b = 1; b < numFreqBins; b++) {
+                    const f = (b / numFreqBins) * f_max;
+                    let re = 0;
+                    let im = 0;
+                    for (let n = 0; n < N; n++) {
+                        const t = n * Ts;
+                        const angle = 2 * Math.PI * f * t;
+                        re += samples[n] * Math.cos(angle);
+                        im -= samples[n] * Math.sin(angle);
+                    }
+                    const mag = Math.sqrt(re*re + im*im) / N;
+                    magnitudes[b] = mag;
+                    if (mag > maxMag) maxMag = mag;
+                }
+
+                if (maxMag === 0) maxMag = 1;
+                
+                currentFFT = magnitudes;
+                currentMaxFFT = maxMag;
+
+                // Desenhar Fundo do Eixo FFT
+                fftCtx.strokeStyle = 'rgba(51, 65, 85, 0.8)';
+                fftCtx.lineWidth = 1;
+                fftCtx.beginPath();
+                fftCtx.moveTo(0, fftHeight - 20);
+                fftCtx.lineTo(fftWidth, fftHeight - 20);
+                fftCtx.stroke();
+
+                // Desenhar as barras de frequência (Sinc envelopes)
+                const barWidth = fftWidth / numFreqBins;
+                for (let b = 1; b < numFreqBins; b++) {
+                    const x = b * barWidth;
+                    const mag = magnitudes[b];
+                    const h = (mag / maxMag) * (fftHeight - 40); // 20px padding
+                    
+                    const intensity = mag / maxMag;
+                    fftCtx.fillStyle = `rgba(56, 189, 248, ${0.2 + intensity * 0.8})`;
+                    
+                    fftCtx.fillRect(x, fftHeight - 20 - h, barWidth + 1, h);
+                }
+
+                // Eixo de Frequências (Labels)
+                fftCtx.fillStyle = '#94a3b8';
+                fftCtx.font = '10px monospace';
+                fftCtx.textAlign = 'center';
+                fftCtx.fillText("0 Hz", 15, fftHeight - 5);
+                fftCtx.fillText("f = 0.5 (Frequência Nyquist de P=2)", fftWidth / 2, fftHeight - 5);
+                fftCtx.fillText("1 Hz", fftWidth - 15, fftHeight - 5);
+            }
+
+            // Atualizar o tempo (deslocamento automático X)
+            time += speed;
+
+            // Chamar próximo frame
+            requestAnimationFrame(draw);
+        }
+
+        // Inicialização
+        resize();
+        initUI();
+        requestAnimationFrame(draw);
+    </script>
+</body>
+</html>

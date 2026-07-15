@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WebGPU Prime Sieve Benchmark (RTX 3050)</title>
+    <style>
+        :root {
+            --bg: #0f172a;
+            --text: #f8fafc;
+            --accent: #10b981;
+            --accent-hover: #059669;
+            --card: #1e293b;
+        }
+        body {
+            font-family: 'Inter', system-ui, sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            margin: 0;
+            padding: 2rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        .card {
+            background-color: var(--card);
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.5);
+            max-width: 800px;
+            width: 100%;
+        }
+        h1 { margin-top: 0; color: #38bdf8; }
+        button {
+            background-color: var(--accent);
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            font-size: 1.1rem;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: 0.2s;
+            margin: 20px 0;
+            width: 100%;
+        }
+        button:hover { background-color: var(--accent-hover); }
+        button:disabled { background-color: #475569; cursor: not-allowed; }
+        .log-area {
+            background: #000;
+            color: #32cd32;
+            font-family: monospace;
+            padding: 1rem;
+            border-radius: 6px;
+            min-height: 250px;
+            white-space: pre-wrap;
+            overflow-y: auto;
+            border: 1px solid #334155;
+        }
+        .highlight { color: #facc15; }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <h1>🚀 WebGPU Matrix Sieve</h1>
+        <p>Este benchmark usa a sua placa de vídeo (RTX 3050) diretamente pelo navegador usando a API WebGPU. O algoritmo calcula de uma só vez a projeção booleana para descobrir todos os números primos até <strong>1 Bilhão</strong>.</p>
+        
+        <button id="run-btn">Iniciar Benchmark na GPU</button>
+        
+        <div class="log-area" id="log">Aguardando...
+Verificando suporte a WebGPU...</div>
+    </div>
+
+    <script>
+        const logEl = document.getElementById('log');
+        const btn = document.getElementById('run-btn');
+
+        function log(msg) {
+            logEl.textContent += '\n' + msg;
+            logEl.scrollTop = logEl.scrollHeight;
+        }
+
+        // Gera primos até N (para alimentar a GPU) na CPU
+        function generatePrimesCPU(limit) {
+            const isPrime = new Uint8Array(limit + 1).fill(1);
+            isPrime[0] = isPrime[1] = 0;
+            for (let p = 2; p * p <= limit; p++) {
+                if (isPrime[p]) {
+                    for (let i = p * p; i <= limit; i += p) isPrime[i] = 0;
+                }
+            }
+            const primes = [];
+            for (let p = 2; p <= limit; p++) {
+                if (isPrime[p]) primes.push(p);
+            }
+            return primes;
+        }
+
+        async function initWebGPU() {
+            if (!navigator.gpu) {
+                log("❌ ERRO: Seu navegador não suporta WebGPU. Use Chrome ou Edge atualizado no PC.");
+                btn.disabled = true;
+                return false;
+            }
+            log("✅ WebGPU suportado! Solicitando acesso à Placa de Vídeo...");
+            return true;
+        }
+
+        async function runBenchmark() {
+            btn.disabled = true;
+            log("\n--- PREPARANDO DADOS ---");
+            
+            const adapter = await navigator.gpu.requestAdapter();
+            if (!adapter) {
+                log("❌ Falha ao obter Adapter (Placa de Vídeo).");
+                return;
+            }
+            const info = await adapter.requestAdapterInfo();
+            log(`GPU Detectada: <span class="highlight">${info.vendor} ${info.architecture}</span>`);
+            
+            const device = await adapter.requestDevice();
+
+            // Configuração do Limite
+            const LIMIT = 1_000_000_000; // 1 Bilhão
+            const SQRT_LIMIT = Math.floor(Math.sqrt(LIMIT));
+            
+            const t0 = performance.now();
+            log(`Calculando primos base até √${LIMIT} (${SQRT_LIMIT})...`);
+            const basePrimes = generatePrimesCPU(SQRT_LIMIT);
+            // Filtrar o 2, pois o shader só processa números ímpares
+            const oddPrimes = basePrimes.filter(p => p > 2);
+            log(`Gerados ${oddPrimes.length} primos-semente na CPU em ${(performance.now() - t0).toFixed(1)}ms.`);
+
+            // O shader processa 32 números ímpares por u32
+            // Número de ímpares até LIMIT = LIMIT / 2
+            // Número de u32s = (LIMIT / 2) / 32 = LIMIT / 64
+            const maxIdx = Math.ceil(LIMIT / 64);
+            const sieveBufferSize = maxIdx * 4; // 4 bytes per u32
+            
+            log(`Alocando ${sieveBufferSize.toLocaleString()} bytes na VRAM da GPU...`);
+
+            // 1. Buffer dos Primos Semente
+            const primesBuffer = device.createBuffer({
+                size: oddPrimes.length * 4,
+                usage: GPUBufferUsage.STORAGE | GPUBufferUsage.COPY_DST,
+            });
+            device.queue.writeBuffer(primesBuffer, 0, new Uint32Array(oddPrimes));
+
+            // 2. Buffer do Crivo (Onde a GPU escreverá os bits)
+            const sieveBuffer = device.createBuffer({
+                size: sieveBufferSize,
+                usage: GPUBufferUsage.STORAGE | GPUBufferUsage.COPY_SRC | GPUBufferUsage.COPY_DST,
+            });
+
+            // 3. Buffer de Leitura (Para trazer os dados de volta para a CPU)
+            const readBuffer = device.createBuffer({
+                size: sieveBufferSize,
+                usage: GPUBufferUsage.MAP_READ | GPUBufferUsage.COPY_DST,
+            });
+
+            // 4. Uniforms
+            const configBuffer = device.createBuffer({
+                size: 8, // 2 u32s
+                usage: GPUBufferUsage.UNIFORM | GPUBufferUsage.COPY_DST,
+            });
+            device.queue.writeBuffer(configBuffer, 0, new Uint32Array([oddPrimes.length, maxIdx]));
+
+            // Shader WGSL (A Mágica da Matriz na GPU)
+            const shaderCode = `
+                struct Config {
+                    num_primes: u32,
+                    max_idx: u32,
+                };
+                
+                @group(0) @binding(0) var<storage, read_write> sieve: array<u32>;
+                @group(0) @binding(1) var<storage, read> primes: array<u32>;
+                @group(0) @binding(2) var<uniform> config: Config;
+
+                @compute @workgroup_size(256)
+                fn main(@builtin(global_invocation_id) global_id: vec3<u32>) {
+                    let idx = global_id.x;
+                    if (idx >= config.max_idx) { return; }
+                    
+                    var word = 0xFFFFFFFFu;
+                    let base_val = idx * 64u + 1u;
+                    
+                    // Número 1 não é primo (idx 0, bit 0)
+                    if (idx == 0u) {
+                        word = word & 0xFFFFFFFEu;
+                    }
+                    
+                    let num_p = config.num_primes;
+                    for (var i = 0u; i < num_p; i = i + 1u) {
+                        let p = primes[i];
+                        
+                        // Otimização Absurda: Se o quadrado do primo é maior que o último número deste bloco, ignora todos os próximos primos!
+                        if (p * p > base_val + 62u) {
+                            break;
+                        }
+                        
+                        let r = base_val % p;
+                        var first_bit = 0u;
+                        if (r != 0u) {
+                            let inv2 = (p + 1u) / 2u;
+                            first_bit = ((p - r) * inv2) % p;
+                        }
+                        
+                        var bit = first_bit;
+                        while (bit < 32u) {
+                            let num = base_val + bit * 2u;
+                            // Previne cortar o próprio primo
+                            if (num != p) {
+                                word = word & ~(1u << bit);
+                            }
+                            bit = bit + p;
+                        }
+                    }
+                    
+                    sieve[idx] = word;
+                }
+            `;
+
+            const module = device.createShaderModule({ code: shaderCode });
+            const pipeline = device.createComputePipeline({
+                layout: 'auto',
+                compute: { module, entryPoint: 'main' }
+            });
+
+            const bindGroup = device.createBindGroup({
+                layout: pipeline.getBindGroupLayout(0),
+                entries: [
+                    { binding: 0, resource: { buffer: sieveBuffer } },
+                    { binding: 1, resource: { buffer: primesBuffer } },
+                    { binding: 2, resource: { buffer: configBuffer } }
+                ]
+            });
+
+            log("\n--- DISPARANDO TENSORS DA GPU ---");
+            const gpuStart = performance.now();
+
+            const commandEncoder = device.createCommandEncoder();
+            const passEncoder = commandEncoder.beginComputePass();
+            passEncoder.setPipeline(pipeline);
+            passEncoder.setBindGroup(0, bindGroup);
+            
+            // Lançar as Workgroups (Total de threads = maxIdx)
+            const workgroups = Math.ceil(maxIdx / 256);
+            log(`Despachando ${workgroups.toLocaleString()} blocos de trabalho massivos...`);
+            passEncoder.dispatchWorkgroups(workgroups);
+            passEncoder.end();
+
+            // Comando para copiar da VRAM pra RAM após o cálculo
+            commandEncoder.copyBufferToBuffer(sieveBuffer, 0, readBuffer, 0, sieveBufferSize);
+
+            // Submete tudo para a Placa de Vídeo
+            device.queue.submit([commandEncoder.finish()]);
+
+            // Aguarda a GPU terminar de processar e trazer os dados
+            await readBuffer.mapAsync(GPUMapMode.READ);
+            const gpuTime = performance.now() - gpuStart;
+            
+            log(`✅ GPU FINALIZOU! Tempo de processamento bruto: <span class="highlight">${gpuTime.toFixed(2)} ms</span>`);
+
+            // Validar contagem
+            log("\nContando primos (Popcount na CPU)...");
+            const resultBuffer = new Uint32Array(readBuffer.getMappedRange());
+            
+            // Popcount em JS
+            function popcount32(n) {
+                n = n - ((n >> 1) & 0x55555555);
+                n = (n & 0x33333333) + ((n >> 2) & 0x33333333);
+                return (((n + (n >> 4)) & 0x0F0F0F0F) * 0x01010101) >> 24;
+            }
+
+            let pi = 1; // Começa com 1 por causa do número 2 (que filtramos pois somos só ímpares)
+            for (let i = 0; i < maxIdx; i++) {
+                let word = resultBuffer[i];
+                // Caso seja o último bloco, limpar bits fora do range LIMIT
+                if (i === maxIdx - 1) {
+                    let base = i * 64 + 1;
+                    for (let bit = 0; bit < 32; bit++) {
+                        let num = base + bit * 2;
+                        if (num > LIMIT) {
+                            word &= ~(1 << bit);
+                        }
+                    }
+                }
+                pi += popcount32(word);
+            }
+
+            readBuffer.unmap();
+            
+            log(`\n--- RESULTADO ---`);
+            log(`Primos até ${LIMIT.toLocaleString()}: <span class="highlight">${pi.toLocaleString()}</span>`);
+            
+            // Validação formal
+            const gabarito1B = 50847534;
+            if (pi === gabarito1B) {
+                log(`🎯 Validação Matemática: SUCESSO (Igual ao gabarito A006880)`);
+            } else {
+                log(`❌ Erro na Validação. Esperado: ${gabarito1B}`);
+            }
+
+            btn.disabled = false;
+        }
+
+        initWebGPU().then(supported => {
+            if (supported) {
+                btn.addEventListener('click', runBenchmark);
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,1488 @@
+\n\n--- PAGE 1 ---\narXiv:2403.16326v3  [math.AG]  10 Oct 2024
+QUADRATIC RESIDUE PATTERNS, ALGEBRAIC CUR VES AND
+A K3 SURF ACE
+V ALENTINA KIRITCHENKO1, MICHAEL TSF ASMAN2, SERGE VL ˘ADUT ¸3,
+AND ILYA ZAKHAREVICH 4
+To the memory of Lydia Goncharova
+Abstract. Quadratic residue patterns modulo a prime are studied since 19th
+century. In the ﬁrst part we extend existing results on the numbe r of consecutive
+ℓ-tuples of quadratic residues, studying corresponding algebraic c urves and their
+Jacobians, which happen to be products of Jacobians of hyperellipt ic curves. In the
+second part we state the last unpublished result of Lydia Goncharo va on squares
+such that their diﬀerences are also squares, reformulate it in term s of algebraic
+geometry of a K3 surface, and prove it. The core of this theorem is an unexpected
+relation between the number of points on the K3 surface and that o n a CM elliptic
+curve.
+1. Introduction
+Patterns formed by quadratic residues and non-residues modulo a prime have been
+studied since the end of the XIX century [ A, St, J] and continue to attract attention
+of contemporary mathematicians [ C, MT]. Even the most elementary questions
+about distributions of quadratic (non)residues lead to diﬃcult prob lems and deep
+results of number theory. For instance, given a positive integer ℓ, does there exist
+a prime number p and an ℓ-tuple of consecutive integers between 1 and p − 1 such
+that the ℓ-tuple consists only of quadratic non-residues (or only of residues ) modulo
+p? How many such ℓ-tuples are there for given ℓ and p ? And how large is the
+least quadratic non-residue modulo p? Another possibility is, e.g., to ask about the
+number of quadratic residues such that their diﬀerences are also q uadratic residues.
+In the ﬁrst part of this note we study the following question. For a g iven ℓ and
+givenp can we calculate the number of ℓ-tuples of consecutive quadratic residues? Is
+there an explicit formula for that? If not, can we describe its asymp totic behaviour
+for growing p? Classical results in this direction were proved using sums of Legend re
+symbols. Our approach is that of algebraic geometry. It permits us to reprove known
+results easily, to go further in ℓ, and to obtain ﬁner asymptotic results. Our luck
+is that corresponding complete intersections of quadrics are very speciﬁc, they have
+Key words and phrases. quadratic residues, elliptic curves, K3 surfaces.
+The research of the second named author is supported by the MSH E project No. FSMG-2024-
+0048.
+1\n\n--- PAGE 2 ---\n2 V. KIRITCHENKO, M. TSF ASMAN, S. VL ˘ADUT ¸ , AND I. ZAKHAREVICH
+a basis consisting of quadrics of rank 3, and even stronger, the de terminant variety
+of the corresponding net of quadrics is a union of hyperplanes. We d erive that the
+Jacobians of corresponding curves up to an isogeny are always pro ducts of Jacobians
+of hyperelliptic curves (Theorem 2.3), and in some ﬁrst cases just of elliptic ones.
+In the second part we formulate a new result (Theorem 3.3) on patterns of qua-
+dratic (non)residues obtained by our late friend Lydia Goncharova . We recovered
+her result partly from her talk with the ﬁrst author in December 201 9, and partly
+from her older notes and e-mail correspondence. We are deeply gr ateful to David
+Kazhdan who helped us to understand the construction of Subsec tion 3.2, and to
+Alexei Skorobogatov for his interpretation of the proof given in Su bsection 4.2. Most
+likely Goncharova knew an elementary proof of the result. Unfortu nately, she had
+not written it down, and we were unable to restore it from her notes . However,
+switching to algebraic geometry we have found another proof.
+The geometric counterpart of this problem is also a complete interse ction of
+quadrics, this time a surface. Just as in the ﬁrst part, the deﬁning 3-dimensional
+pencil of quadrics in P5 enjoys a basis of rank 3 quadrics, and our surface S is not
+just a K3 surface, but a Kummer surface with a pencil of elliptic curv es. Point
+counting on S over a ﬁnite ﬁeld with p elements reduces to point counting on 4
+twists of an elliptic curve with complex multiplication.
+We would like to thank the referee for the careful reading and usef ul comments.
+Part 1. Consecutive quadratic residues and curves
+2. Quadratic residue patterns and algebraic curves
+Let p be an odd prime. Consider the sequence 1, 2, . . . , p − 1. Replace every
+number i in the sequence by the letter R if i is a quadratic residue modulo p, and
+by the letter N otherwise. Denote by Wp the resulting word.
+Deﬁnition 1. LetS be a word of length ℓ ≤ p − 1 that contains onlyR andN. Deﬁne
+np(S) as the number of sub-words of Wp that coincide with S, and are formed by ℓ
+consecutive elements of Wp. The word
+R...R
+
+ 
+l
+will be also denoted by Rℓ.
+Example 2.1. Let p = 17. Then Wp = RRNRNNNRRNNNRNRR =
+R2NRN 3R2N 3RNR 2. If ℓ = 3, then np(S) = 2 for all words S of length 3 ex-
+cept for S =R3, and np(R3) = 0.
+Below we will concentrate mainly on the behaviour of np(Rℓ). For other words S
+of length ℓ the problem is similar, and we mostly leave it for future investigators.\n\n--- PAGE 3 ---\nQUADRATIC RESIDUE PATTERNS, ALGEBRAIC CUR VES AND A K3 SURF A CE 3
+2.1. Early history. Note that if ℓ = 1, then np(S) = p− 1
+2 . Indeed, np(R) = np(N),
+i.e., the number of quadratic residues is equal to the number of non- residues, since
+the multiplicative group F∗
+p is cyclic of even order, and np(R) +np(N) = p − 1. This
+is known at least since P. Fermat.
+First works known to us dedicated to ℓ ≥ 2 date back to the end of the XIX
+century. Namely, Aladov’s paper [
+A] gives the answer for ℓ = 2 :
+np(RR) = p − 5
+4 , n p(RN ) = np(NR ) = np(NN ) = p − 1
+4 , if p = 4k + 1,
+np(RN ) = p + 1
+4 , n p(RR) = np(NR ) = np(NN ) = p − 3
+4 , if p = 4k + 3.
+The proof is completely elementary. Note that these formulae can b e rewritten as
+np(RR) =
+p − 4 −
+( − 1
+p
+)
+4 , n p(RN ) =
+p −
+( − 1
+p
+)
+4 ,
+np(NN ) = np(NR ) =
+p − 2 −
+( − 1
+p
+)
+4
+for all (odd) p. Here and below
+( a
+p
+)
+is the Legendre symbol.
+Forℓ = 3 there are simple explicit formulas for certain linear combinations su ch as
+np(RRR)+np(NNN ) [A, St]. Note that those papers treat only the most elementary
+cases when all answers are certain simple aﬃne-linear functions of p.
+Jacobstahl’s 1906 thesis [ J] (citing [ St]) explores the case ℓ = 3, which is much
+trickier. However, for p = 4k + 3 (and ℓ = 3), the formulas for np(S) are quite close
+to the above ones. Namely, [ J, Part III, Formula I]:
+np(RRR) = np(NNN ) = np(NRR ) = np(NNR ) =
+p − 3 − 2
+( 2
+p
+)
+8 ,
+np(RRN ) = np(NRN ) = np(RNR ) = np(RNN ) =
+p − 1 + 2
+( 2
+p
+)
+8 .
+On the contrary, for p = 4k + 1 the formulas for np(S) involve more complicated
+ingredients. Namely, deﬁne J(k) ∈ 2Z by
+a :=a(p) := J(k) =
+4k− 2∑
+i=1
+( i(i + 1)(i + 2)
+p
+)
+.
+Then [ J, Part III, Formula II]:
+np(RRN ) = np(NRR ) = np(RNR ) = np(NNN ) = p − 5
+8 − a
+8,\n\n--- PAGE 4 ---\n4 V. KIRITCHENKO, M. TSF ASMAN, S. VL ˘ADUT ¸ , AND I. ZAKHAREVICH
+np(RNN ) = np(NNR ) = p + 1
+8 + a
+8,
+np(RRR) = 1
+8
+(
+p − 11 − 4
+( 2
+p
+))
++ a
+8,
+np(NRN ) = 1
+8
+(
+p − 3 + 4
+( 2
+p
+))
++ a
+8.
+Moreover, one has [ J, Part II]:
+p = a(p)2
+4 + b(p)2
+4
+for
+b :=b(p) :=
+p∑
+i=1
+( i(i2 +s)
+p
+)
+, where
+( c
+p
+)
+= 0 for p|c,
+where s is any non-residue. This is closely related to the so-called “Gauss’ La st
+Entry” (see Subsection 2.3 below and [ M] ).
+After Jacobstahl, there was no progress in establishing explicit for mulas for larger
+ℓ (which is quite natural, see below the end of Subsection 2.3), and during 1920-1930
+there were many papers giving diﬀerent estimations of np(Rℓ), in particular, guar-
+anteeing its (strict) positiveness. All those numerous results are easy consequences
+of Theorem 2.2 below.
+2.2. A general formula. Let then ℓ ≥ 1 be arbitrary, and let p ≥ 3 be a prime.
+We still assume that ℓ<p . For a word S =S1...S ℓ as above, deﬁne εi =ε(Si) by
+setting ε(R) = 1 and ε(N) = − 1 for 1 ≤ i ≤ ℓ. Following exposition in [ C], we now
+recall the classical formula:
+(1) np(S) =
+p− ℓ− 1∑
+j=1
+ℓ∏
+i=1
+1
+2
+(
+1 +εi
+( i +j − 1
+p
+))
+,
+which generalizes the above Jacobsthal’s formula, see [ GL, p.223] for historical de-
+tails. We are grateful to Maxim Korolev for telling us about this refer ence. In
+particular, formula 1 was used in [ Mo] to get the following result:
+Theorem 2.2. For any S and p>ℓ one has
+⏐
+⏐np(S) − 2− ℓp
+⏐
+⏐< (ℓ − 1)√
+p +ℓ/ 2.
+The proof consists in developing the products in ( 1) and applying the Weil bound
+[W] which says that for a polynomial f ∈ Fp we have
+⏐
+⏐
+⏐
+⏐
+⏐
+⏐
+∑
+j∈ Fp
+( f (j)
+p
+) ⏐
+⏐
+⏐
+⏐
+⏐
+⏐
+≤ (degf − 1)√
+p.\n\n--- PAGE 5 ---\nQUADRATIC RESIDUE PATTERNS, ALGEBRAIC CUR VES AND A K3 SURF A CE 5
+In its turn, the Weil bound is a consequence of the Riemann Hypothe sis over ﬁnite
+ﬁelds, proved also by Andr´ e Weil in 1940-1941.
+That bound for np(S) is optimal concerning the power of p, but can be sometimes
+ameliorated for the coeﬃcient at √ p, see Subsection 2.3 below.
+In any case ( 1) shows that np(S) is controlled by some (hyperelliptic) curves and
+we are going to make them explicit. For simplicity of notation we suppos e that
+S =Rℓ, but the same is true mutatis mutandis for any S. However, below until the
+end of Section 2 we suppose that S =Rℓ.
+2.3. Curves controlling np(Rℓ). Since all εi = 1, for i = 1,...,ℓ , we can re-write
+(1) as follows:
+np(S) =
+p− ℓ− 1∑
+j=1
+ℓ∏
+i=1
+1
+2
+(
+1 +
+( i +j − 1
+p
+))
+=
+= 2 − ℓ
+p− ℓ− 1∑
+j=1
+
+
+
+ 1 +
+ℓ∑
+t=1
+∑
+T ⊆ [1,l ]
+|T |=t
+∏
+i∈ T
+( i +j − 1
+p
+)
+
+
+
+ =
+= 2 − ℓ
+
+
+
+ p +
+ℓ∑
+t=1
+∑
+T ⊆ [1,l ]
+|T |=t
+p∑
+j=1
+∏
+i∈ T
+( i +j − 1
+p
+)
+
+
+
+ +cp(ℓ) =
+= 2 − ℓ
+
+
+
+ p +
+ℓ∑
+t=1
+∑
+T ⊆ [1,l ]
+|T |=t
+∑
+j∈ Fp
+∏
+i∈ T
+( i +j − 1
+p
+)
+
+
+
+ +cp(ℓ) =
+= 2 − ℓp + 2− ℓ
+ℓ∑
+t=1
+∑
+T ⊆ [1,l ]
+|T |=t
+NT +cp(ℓ)
+for a certain constantcp(ℓ) ∈ 2− ℓZ which we will ignore sincecp(ℓ) for allp is bounded
+by a constant c(ℓ), which depends only on ℓ. Note, however, that, if necessary, cp(ℓ)
+can easily be calculated explicitly. Here we have deﬁned
+NT :=
+∑
+j∈ Fp
+∏
+i∈ T
+( i +j − 1
+p
+)
+=
+∑
+j∈ Fp
+( fT (j)
+p
+)
+∈ Z,
+for
+fT (X) :=
+∏
+(i+1)∈ T
+(X +i) ∈ Z[X].
+Let then CT be a hyper-elliptic curve of genus gT =g(CT )
+CT :y2 =fT (x), g (CT ) = ⌊(t − 1)/ 2⌋, t = |T |.\n\n--- PAGE 6 ---\n6 V. KIRITCHENKO, M. TSF ASMAN, S. VL ˘ADUT ¸ , AND I. ZAKHAREVICH
+Then it is clear that NT = |CT (Fp)| −p, where |CT (Fp)| is the number of solutions
+of y2 = fT (x) in F2
+p, that is, the number of the aﬃne points of CT (i.e., the total
+number of points |
+CT (Fp)| minus 2 or 0 for an even t, and minus 1 for an odd t,
+CT being the smooth projective closure of CT ). Recall, that Weil’s bound, i.e. the
+Riemann hypothesis in characteristic p says that
+||CT (Fp)| −p − 1| ≤ 2gT
+√ p,
+and this implies exactly the estimate of Theorem 2.2. Recall also that the number
+aT = p + 1 − |CT (Fp)| is called the trace of Frobenius and it is the trace of the
+Frobenius operator acting on the group of ´ etale ℓ-adic cohomologies H 1(CT, Qℓ) or
+its inverse acting on the Tate module Tℓ(JT ) of the CT ’s Jacobian JT . Therefore,
+the 2 ℓ − 1 curves CT controlnp(Rℓ) and also all np(S) of length ℓ.
+In fact, there are natural maps of the curve Cℓ of genus 2ℓ− 2(ℓ− 3)+1 corresponding
+to np(Rℓ) onto each CT , and its Jacobian J(Cℓ) splits up to an isogeny into the
+product of Jacobians J(CT ). These maps are given below in the proof of Theorem
+2.3.
+Let us look at small values of ℓ.
+ℓ = 2. Here we have three sets T , namely, T1 = {1}, T2 = {2}, T3 = {1, 2}. The
+corresponding curves are rational:
+C1 :y2 =x, C 2 :y2 =x + 1, C 1, 2 :y2 =x(x + 1),
+hence all traces are zero and one needs only to calculate cp(2), which leads to Al-
+adov’s result.
+ℓ = 3. Here we have three possible values of k = |T | = 1, 2, 3 and seven sets
+Ti, 3 with 1 element, 3 with 2 elements and the last T7 = {1, 2, 3}. The ﬁrst 6 give
+rational curves (conics) and the last one gives an elliptic curve E :y2 =x(x+1)(x+2)
+isomorphic (over Z and thus over Fp, p ≥ 5) to E0 :y2 =x3 − x.
+In particular, Jacobstahl’s calculation of the sum
+∑
+a∈ Fp
+( x(x + 1)(x + 2)
+p
+)
+shows that a0(p) = a0 = J(k), a0 being the trace of E0 if p = 4k + 1 (and that
+a0(p) = 0 for p = 4k + 3).
+Remarks. 1. There is an interesting historical connection with the famous Last
+Entry (of 14.07.1814) in Gauss’ Tagebuch which says that he had found “inductively”
+the following fact:
+Letp be a prime ≡ 1 mod 4 , then the number of solutions to
+x2 +y2 +x2y2 ≡ 1 mod p
+is p + 1 − 2a, wherep =a2 +b2, and a is odd.\n\n--- PAGE 7 ---\nQUADRATIC RESIDUE PATTERNS, ALGEBRAIC CUR VES AND A K3 SURF A CE 7
+Note that: (1) the sign of a is to be chosen “appropriately” ( a − 1 should be
+divisible by 2 + 2i in the ring of the Gauss integers Z[i]), and
+(2) there are four points at inﬁnity included in the solution set.
+The “lemniscatic” curve x2 +y2 +x2y2 = 1 is (birationally) isomorphic to E0 over
+Q(i) and thus over Fp with p = 4k + 1 (it is the Edwards form [
+E] of E0 over Q(i)
+and is singular).
+Therefore, Jacobstahl’s proof is essentially the ﬁrst proof of Gau ss’ Last Entry
+theorem, but this was not noted at the time and the ﬁrst recognize d proof was
+published some 15 years later [ Herg]; it uses completely diﬀerent methods of Com-
+plex Multiplication (i.e., the explicit Class ﬁeld theory of complex quadrat ic ﬁelds).
+The reader can consult [ M], [ V, Section 3.1],[ Ro, Section 3.4] for some interesting
+history perspectives of Gauss’ Last Entry, many of them being ba sed on the equal-
+ity End Q(i)(E0) = Z[i], i2 = − 1 i.e., on E0 being a CM (complex multiplication)
+curve, with End C(E0) = End Q(E0) ̸= Z. In fact, if we consider the natural action
+of Γ p := Gal( Fp/ Fp) on E0, then the image in End Fp(E0) = Z[i] of the p-Frobenius
+element in Γ p, Frobp : (x,y ) ↦→ (xp,y p), is just ω =a +bi.
+2. Thus, a0(p) = J(k) veriﬁes the relation J(k)2 + 4b2 = 4 p which can be
+easily expressed as a simple quadratic relation between np(R3),b (p) and p. One then
+naturally asks: is there a hope to get similar relations for np(Rℓ),ℓ ≥ 4?
+The answer is rather ”no” and we now brieﬂy explain why. As we will see below,
+np(Rℓ),ℓ ≥ 4 depends not only on a0(p), but also on the traces of some elliptic
+curves without CM.
+One notes that for a CM elliptic curve E the 2-dimensional ℓ-adic representation
+ψ ℓ (ℓ being an arbitrary prime) of the Galois group Γ = Gal( Q/ k) for k = End(E)⊗ Q
+ψ ℓ : Γ → End(Vℓ(E)), V ℓ :=Tℓ(E) ⊗ Q
+given by the action on the points of ℓ-primary torsion of E has an Abelian image
+which permits to apply the Complex Multiplication theory, to calculate t he Frobe-
+nius trace for a prime p ̸=ℓ and thus to obtain formulas close to those of Jacobstahl.
+On the other hand, for an elliptic curve without CM this image is almost a lways
+as large as possible, and thus, non-Abelian and even not solvable whic h prevents to
+get formulas similar to those by Jacobstahl.
+ℓ=4. Here we get 5 non-rational curves, all elliptic (for |T |= 3 or 4):
+E0 :y2 =x(x + 1)(x + 2); E1 : y2 =x(x + 1)(x + 3); E2 : y2 =x(x + 2)(x + 3);
+E3 : y2 = (x + 1)(x + 2)(x + 3); E4 : y2 =x(x + 1)(x + 2)(x + 3).
+CurvesE0 andE3 are isomorphic over Q, and curves E1 andE2 are isomorphic over
+Q(i), but not over Q, while E0 and E3 are CM curves, E1,E 2, and E4 are not.
+Forp = 4k + 3 the curve E0 is supersingular, i.e., a0(p) = 0. On the other hand,
+since − 1 is a non-residue in Fp, the curve E2 is a (non-trivial) quadratic twist of E1\n\n--- PAGE 8 ---\n8 V. KIRITCHENKO, M. TSF ASMAN, S. VL ˘ADUT ¸ , AND I. ZAKHAREVICH
+which implies a1(p) + a2(p) = 0 . Indeed, the non-trivial element σ ∈ Gal(Fp2/ Fp)
+acts as − 1 on the Tate module of E1 and trivially on that of E2.
+Therefore,
+(2) np(R4) = p
+16 − a4(p)
+16 +cp(4) for p = 4k + 3,
+(3) np(R4) = p
+16 − a0(p)
+8 − a1(p)
+8 − a4(p)
+16 +cp(4) for p = 4k + 1,
+whereai(p) is the Frobenius trace of Ei over Fp; in particular, a0(p) = J(k). Again,
+the function cp(4) of p can be computed explicitly, and is bounded by an absolute
+constantc(4).
+Note that since by the Riemann Hypothesis, |ai(p)|< 2√ p we get
+(4)
+⏐
+⏐
+⏐np(R4) − p
+16
+⏐
+⏐
+⏐ ≤
+√
+p
+8 +c(4) for p = 4k + 3;
+(5)
+⏐
+⏐
+⏐np(R4) − p
+16
+⏐
+⏐
+⏐ ≤ 5√
+p
+8 +c(4) for p = 4k + 1,
+which is a certain amelioration of the general estimate. Moreover, a s we will see
+below (Subsection 2.5) those estimates are tight in a very precise sense.
+2.4. Geometric properties of the Jacobians. Let the curve Cℓ be the following
+intersection of ℓ − 1 quadrics:
+x2
+2 − x2
+1 = 1, x 2
+3 − x2
+2 = 1,..., x 2
+ℓ − x2
+ℓ− 1 = 1
+and Cp,ℓ ⊂
+F
+ℓ
+p be its reduction modulo p. By a slight abuse of notation we shall
+often write Cℓ instead of Cp,ℓ . Then every point ( x1,...,x ℓ) ∈ Cℓ with non-zero
+coordinates produces the ℓ-tuple (x2
+1,x 2
+2,...,x 2
+ℓ) of consecutive quadratic residues
+modulo p. Taking into account that xi and −xi produce the same quadratic residue
+x2
+i we get
+np(Rℓ) = 2 − ℓ|C ◦
+ℓ (Fp)|,
+where C ◦
+ℓ ⊂ Cℓ consists of points whose coordinates are non-zero. Therefore, the
+curveCℓ controlsnp(Rℓ). By the adjunction formula, its genus gℓ is equal to 2 ℓ− 2(ℓ−
+3) + 1. In particular, g2 = 0,g 3 = 1,g 4 = 5, etc. Fortunately, gℓ equals the sum of
+all genera gT =g(CT ),T ⊆ [1,ℓ ], which can be written as
+gℓ = 2 ℓ− 2(ℓ − 3) + 1 =
+ℓ∑
+j≥ 3
+(
+j − 3 + 1
+2
+(
+1 + (− 1)j)
+) ) ( ℓ
+j
+)
+=
+∑
+T ⊆ [1,ℓ ]
+gT.
+It is not diﬃcult to prove this equality by induction for any ℓ ≥ 3.
+Since the Frobenius trace of Cp,ℓ coincides (in view of the last subsection) with the
+sum of those on all curves CT , it is natural to suppose that the Jacobian Jℓ =J(Cℓ)
+is isogenous to the product of all Jacobians JT = J(CT ). It is not immediately
+clear, since we get the coincidence of traces only over Fp, and not over all its (ﬁnite)\n\n--- PAGE 9 ---\nQUADRATIC RESIDUE PATTERNS, ALGEBRAIC CUR VES AND A K3 SURF A CE 9
+extensions. However, this is true and our nearest goal is to give a c onstruction
+implying this decomposition.
+Theorem 2.3. The Jacobian Jℓ = J(Cℓ) is isogenous (over Q) to the product of
+elliptic and hyperelliptic Jacobians JT =J(CT ) for all T ⊆ [1,ℓ ], card(T ) ≥ 3.
+Proof. First we rewrite the equations deﬁning Cℓ as
+x2
+2 − x2
+1 = 1, x 2
+3 − x2
+1 = 2,..., x 2
+ℓ − x2
+1 =ℓ − 1.
+Let T ⊆ [1,ℓ ], then we set
+x :=x2
+1, y T :=
+∏
+j∈ T
+xj.
+The map
+φ T : (x1,x 2,...,x l) ↦→ (x,y T )
+deﬁnes a surjective morphism φ T : Cℓ − → CT . When card( T ) ≥ 3, the genus
+gT :=g(CT ) ≥ 1, and φ T gives us a map of Jacobians ˜φ T :JCℓ − → JCT .
+Since one has
+dimJ(Cℓ) = gℓ =
+∑
+T ⊆ [1,ℓ ]
+gT,
+if we prove that the product of maps ˜φ = ∏
+T ⊆ [1,ℓ ], card(T )≥ 3
+˜φ T is a surjective map of
+Jacobians, then it is an isogeny.
+Indeed, the space of regular diﬀerential forms on CT is generated by xidx/y T,
+i = 0,...,g T − 1. Hence
+φ ∗
+T
+( xidx
+yT
+)
+= 2x2i+1
+1 dx1∏
+j∈ Txj
+are regular forms on Cℓ. For diﬀerent T these forms are linearly independent, and
+their total number is gCℓ. Therefore, the diﬀerential of ˜φ at zero is surjective, hence
+the map ˜φ is dominant, and we are done.
+□
+For example, for ℓ = 5 we have in the notation of Subsection 2.3 :
+C{1, 2, 3} =E0, C {1, 2, 4} =E1, C {1, 3, 4} =E2, C {2, 3, 4} =E3, C {1, 2, 3, 4} =E4.
+Remark. There is another, more geometric way to construct the maps φ T when
+CT is elliptic. We consider the projective closure C ℓ ⊂ Pℓ of Cℓ given by
+x2
+2 − x2
+1 =x2
+0, x 2
+3 − x2
+1 = 2x2
+0, ..., x 2
+ℓ − x2
+1 = (ℓ − 1)x2
+0.
+It is the intersection of (ℓ− 1) quadricsQi,i = 0, 1,...,ℓ − 2 all of rank 3. Consider
+the corresponding linear system of quadrics,
+Qz =
+ℓ− 2∑
+i=0
+ziQi, z ∈ Pℓ− 2.\n\n--- PAGE 10 ---\n10 V. KIRITCHENKO, M. TSF ASMAN, S. VL ˘ADUT ¸ , AND I. ZAKHAREVICH
+The singularity of Qz is equivalent to the singularity of the ( l + 1) × (l + 1)-matrix
+M(Qz) of the corresponding quadratic form, i.e., to the equation det M(Qz) = 0.
+This gives a degree ( ℓ+ 1) hypersurface Hℓ ⊂ Pℓ− 2 called the determinant variety of
+the system. Since the matrices M(Qi) are all diagonal, this hypersurface splits into
+a union of ( ℓ + 1) hyperplanes.
+In particular, for ℓ = 4, the curve H4 ⊂ P2 is just a union of 5 lines in the plane.
+Intersections of these lines correspond to quadrics of rank 3 in th e web Qz, while
+all other points on the lines correspond to those of rank 4, i.e., to qu adrics that
+are cones over non-degenerate quadric surfaces in P3. The vertex of any such cone
+depends only on the choice of the line l in H4, and not on the point on l. Thus
+the intersection of quadrics corresponding to points on l can be projected to the
+intersection of two non-degenerate quadrics in P3. Since H4 consists of 5 lines, we
+get 5 projections of C 4 onto intersections of two quadrics in P3, which are birational
+to our Ei, for i = 0,. . . , 4.
+One can repeat this construction for ℓ ≥ 5 obtaining some projections φ T but not
+all of them, only those onto elliptic curves.
+Remark. Theorem 2.3 exposes a very speciﬁc property of the Jacobian, and
+we wonder whether it is speciﬁc for these particular equations, or r ather for the
+geometry of the curve. Indeed, suppose that a smooth curve in P4 is given as a
+complete intersection of 3 quadrics, each of rank 3. If the determ inant curve of the
+corresponding net of quadrics is a union of 5 lines, then the Jacobian splits up to an
+isogeny into a product of elliptic curves. But the generic case (as po inted to us by
+W. Castryck) is the irreducible curve of degree 5 with 3 double points . In this case
+the Jacobian need not split. The same should be true for the interse ction of n − 1
+quadrics, each of rank 3, in Pn. In the generic case the Jacobian need not split into
+a product of hyperelliptic Jacobians. However, if the determinant v ariety is a union
+of hyperplanes, this might be true.
+2.5. Statistical properties of np(Rℓ). As we have seen in Subsection
+2.3, there
+is no hope to get a (more or less) explicit formula for Rℓ for ℓ ≥ 4. However, it is
+possible to get a very precise information on its statistical behaviou r as a function
+ofp, at least for ℓ = 4, 5, 6, and we are going now to explain this point. The general
+setting is as follows.
+We say that a sequence yp,p prime; lying in a set Y is equidistributed with respect
+to a measure µ on Y if for any µ-measurable subset X ⊂ Y
+lim
+x→∞
+card{p ≤ x :yp ∈ X}
+card{p ≤ x} =µ(X).
+Note, that this deﬁnition implies (Dirichlet plus Chebotareﬀ) that if we ﬁx positive
+integers r,d such that 1 ≤ r ≤ d − 1 with (r,d ) = 1, then there exists the measure
+µ d on Y which satisﬁes for any X ⊂ Y
+lim
+x→∞
+card{p ≤ x,p =md +r,m ∈ Z+ :yp ∈ X}
+card{p ≤ x} =µ d(X),\n\n--- PAGE 11 ---\nQUADRATIC RESIDUE PATTERNS, ALGEBRAIC CUR VES AND A K3 SURF A CE 11
+and
+µ = 1
+d
+∑
+1≤ r≤ d− 1, (r,d )=1
+µ d.
+In fact, we use below only the cases d = 4,r = 1, 3 which give the measures µ 1 and
+µ 3,µ = µ 1
+2 + µ 3
+2.
+Let E/ Q be an elliptic curve, then for any prime p with good reduction Ep/ Fp
+modulo p we have
+|E(Fp)|=p + 1 − ap(E), |ap(E)|< 2√ p,
+ap(E) being the trace of the p-Frobenius operator. There are two cases:
+A. E is a CM-curve, that is End C(E) ̸= Z;
+B. End C(E) = Z, that is, E has no complex multiplication.
+We can consider the normalized trace tE(p) := ap(E)
+2√ p ∈ I :=] − 1, 1[. Its behaviour
+in the cases A and B is very diﬀerent:
+A. The sequence
+T (E) := {tE(p) : E has a good reduction modulo p} = {tE(p) : p ∈ Primes\S(E)},
+(S(E) being a ﬁnite set) is equidistributed with respect to the following mea sure
+λ cm on I:
+(6) λ cm = δ0
+2 + µ cm
+2
+for
+(7) µ cm = dt
+π
+√
+1 − t2
+δ0 being the Dirac measure in 0. In this case the summand δ0/ 2 corresponds to the
+primes with supersingular reductions of E (that is, inert in the complex quadratic
+ﬁeld F = End C(E) ⊗ Q of complex multiplication), while µ cm/ 2 corresponds to the
+primes of ordinary reduction (that is, splitting in F ). Note also that for F = Q(√ − 1)
+this means that the subsequence measure corresponding to P3 := {p :p = 4m + 3}
+is µ 3 =δ0, while for P1 := {p :p = 4m + 1} we have µ 1 =µ cm.
+B. The sequence T (E) is equidistributed with respect to the “semi-circle” measure
+µ ST on I,
+(8) µ ST := 2
+√
+1 − t2
+π dt
+The result in the case A follows from the class ﬁeld theory, Hecke’s cla ssi-
+cal results on the expression of the (global) zeta-function of E via L-series with
+Gr¨ ossencharakter, equidistribution results from Appendix A of [ Se] and Chapter
+XV of [ La] ; all the details can be found in Section 2 of [ Su].\n\n--- PAGE 12 ---\n12 V. KIRITCHENKO, M. TSF ASMAN, S. VL ˘ADUT ¸ , AND I. ZAKHAREVICH
+The result in the case B is just the Sato–Tate conjecture stated a round 1960 and
+proved completely in [ HSBT], see the details in Section 2 of [ Su] .
+Let now ℓ = 4.
+Recall the following deﬁnition: let {s1,s 2,...,s d} be d real sequences
+si = {ai1,a i2,a i3,... },i = 1, 2,...,d
+where, say, |aij| ≤ 1 for any i,j . Suppose that for each i = 1, 2,...,d the se-
+quencesi is equidistributed with respect to some probabilistic measure µ i on [− 1, 1].
+Then these sequences are statistically (stochastically) independent if the sequence
+{v1, v2, v3,... } ⊂ [− 1, 1]d is equidistributed with respect to the product measure
+µ 1 × µ 2 × ... × µ d on [ − 1, 1]d, where
+vj = (a1j,a 2j,...,a d j) ∈ [− 1, 1]d.
+Fornp(R4) we get the following result
+Theorem 2.4. I. If p runs over the set of primes p ≡ 3 mod 4 then the sequence
+1√ pnp(R4) −
+√ p
+16
+is equidistributed with respect to the measure µ ST =µ 3.
+II. Suppose that the sequences a0(p),a 1(p),a 4(p) are statistically independent.
+Then for p running over the set of primes p ≡ 1 mod 4 the sequence
+1√ pnp(R4) −
+√ p
+16
+is equidistributed with respect to the measure
+λ ′
+cm ∗µ ′
+ST ∗µ ′′
+ST =µ 1,
+whereµ ∗λ denotes the convolution of measures, and
+λ ′
+cm(t) = 4µ cm(4t), µ ′
+ST (t) = 4µ ST (4t), µ ′′
+ST (t) = 8µ ST (8t),
+with µ cm(t) = dt
+π
+√
+1− t2, µ ST (t) = 2
+√
+1− t2dt
+π .
+It follows directly from formulas ( 2), ( 3),(6),(7) and ( 8). We see then that
+µ 1 = 256h1(t)dt
+π 3 , h 1 := 1√
+1 − 16v2 ∗
+√
+1 − 16s2 ∗
+√
+1 − 64u2.
+Therefore, h1 is the convolution of the functions f,g,h supported on the respective
+intervals [− 1/ 4, 1/ 4], [− 1/ 4, 1/ 4], [− 1/ 8, 1/ 8].
+As for the hypothesis in II, it looks quite plausible, moreover, it can b e deducted
+from some cases of the Generalised Sato-Tate conjecture (GST, see [ VST]).\n\n--- PAGE 13 ---\nQUADRATIC RESIDUE PATTERNS, ALGEBRAIC CUR VES AND A K3 SURF A CE 13
+Remark. Note that the support of both λ cm and µ ST equals the whole interval
+[− 1, 1] thus
+supp(λ ′
+cm) =
+[
+− 1
+4, 1
+4
+]
+, supp(µ ′
+ST ) =
+[
+− 1
+4, 1
+4
+]
+, supp(µ ′′
+ST ) =
+[
+− 1
+8, 1
+8
+]
+,
+and, therefore,
+supp(µ 3) =
+[
+− 1
+8, 1
+8
+]
+, supp(µ 1) =
+[
+− 5
+8, 5
+8
+]
+.
+Indeed, if
+supp(f ) = [a1,b 1], supp(g) = [a2,b 2], supp(h) = [a3,b 3]
+then supp(f ∗g ∗h) = [a1 +a2 +a3,b 1 +b2 +b3].
+Let us compare Theorem 2.4 with Theorem 2.2. On the one hand, our result
+concerns only the majority of primes, statistical approach saying nothing about
+particular primes and even about any sequence of primes of density 0, while the
+estimate of Theorem 2.2 holds for all primes. On the other hand, our theorem is
+much more precise for typical behaviour. For example, as a conseq uence we get the
+following result showing the tightness of estimates ( 4) and ( 5).
+Proposition 2.5. Under the conditions of Theorem 2.4 for any ε >0 there exist
+4 primes p1 ≡ 1 mod 4 , p3 ≡ 3 mod 4 , p′
+1 ≡ 1 mod 4 , p′
+3 ≡ 3 mod 4 , such that
+np1(R4) ≥ p1
+16 +
+( 5
+8 − ε
+) √ p1, n p′
+1(R4) ≤ p′
+1
+16 −
+( 5
+8 − ε
+) √
+p′
+1,
+np3(R4) ≥ p3
+16 +
+( 1
+8 − ε
+) √ p3, n p′
+3(R4) ≤ p′
+3
+16 −
+( 1
+8 − ε
+) √
+p′
+3.
+This result follows immediately from the above remark.
+Is it possible to obtain analogous results for ℓ> 4 ?
+Remark ℓ = 5.
+Forℓ = 5 the genus is 17, and the same approach yields 15 elliptic curves and a
+curve of genus 2, namely:
+C{1, 2, 3, 4, 5} : y2 =x(x + 1)(x + 2)(x + 3)(x + 4).
+However, counting points on this curve can be reduced to counting points on elliptic
+curves, since this curve has a non-hyperelliptic involution
+σ :x ↦→ − (x + 4), y ↦→ iy,
+and its Jacobian splits (over the base ﬁeld for p ≡ 1 mod 4 and over its quadratic
+extension for p ≡ 3 mod 4). Hence, the statistics for np(S) can still be given in
+terms of the Sato–Tate distribution for elliptic curves.\n\n--- PAGE 14 ---\n14 V. KIRITCHENKO, M. TSF ASMAN, S. VL ˘ADUT ¸ , AND I. ZAKHAREVICH
+More precisely, under corresponding independence conditions we s ee that forp ≡ 3
+mod 4 the sequence
+1√ pnp(R5) −
+√ p
+32
+is equidistributed with respect to the measure ψ , and for p ≡ 1 mod 4 it is equidis-
+tributed with respect to the measure ψ ′ where the measures ψ,ψ ′ are given by con-
+volution formulas, similar to (but more elaborated than) the convolu tion formula
+for ℓ = 4.
+Remark ℓ = 6.
+If ℓ = 6, the genus is 49, and we get 35 elliptic curves and 7 curves of genu s 2.
+Then some genus 2 curves CT, |T | = 5 have simple Jacobians, which conjecturally
+leads to the equividistribution of
+1√ pnp(R6) −
+√ p
+64
+with respect to some ψ i,i = 1,...m given by more complicated convolutions, con-
+structed from λ cm,µ ST and some 2-dimensional Sato–Tate distributions for curves
+of genus 2 (see [ Su, Theorem 4.8 and § 4.3]).
+Remark ℓ = 7.
+Forℓ = 7, the formulas should be of the same type as for ℓ = 6, since the only
+genus 3 curve CT, |T |= 7 has a non-hyperelliptic involution
+σ ′ :x ↦→ − (x + 6), y ↦→ iy,
+and its Jacobian splits into a product of an elliptic curve and the Jacob ian of a
+curve of genus 2. Note, however, that the dimension of the corre sponding Jacobian
+is already 129.
+Remark ℓ ≥ 8.
+Forℓ ≥ 8 some genus 3 curvesCT, |T |= 7 have simple Jacobians, and the situation
+is more complicated, but can be, in principle, treated using some case s of the GST.
+The dimensions (=genera) there begin with 321 for ℓ = 8.\n\n--- PAGE 15 ---\nQUADRATIC RESIDUE PATTERNS, ALGEBRAIC CUR VES AND A K3 SURF A CE 15
+Part 2. Goncharova Problem and a K3 Surface
+3. Generalizations, graphs and surfaces
+3.1. First generalization. As we have seen in Subsections 2.3–2.5 , the problem
+to compute np(Rℓ) becomes more and more diﬃcult when ℓ grows. Thus one can
+naturally consider some generalizations of the problem weakening th e conditions on
+the structure of ℓ-tuples of quadratic residues. In what follows, we consider ℓ-tuples
+of not necessarily consecutive residues ( r1,...,r ℓ) modulo p. We do not assume that
+ri is a quadratic residue.
+The most natural and naive idea is to replace the condition ri+1 − ri = 1 by the
+condition that ri+1 − ri is a (non-zero) square. Therefore, np(R3) gets replaced by
+the number of (non-zero) solutions or the system
+x2
+1 − x2
+0 =x2
+3, x 2
+2 − x2
+1 =x2
+4,
+in G5
+m(Fp) which gives us a cone over the intersection S2, 2 of two quadrics in P4.
+The surface S2, 2 is anti-canonically embedded (it is a degree 4 del Pezzo surface) and
+thus is rational over a certain extension of the base ﬁeld, which per mits to deduce
+a simple formula for |S2, 2(Fp)|.
+Note that here we can also consider the behaviour of ri+k − ri,k ≥ 2 and demand,
+e.g., the condition ri+k − ri =t2. This last condition is not interesting for consecutive
+residues, since the answer depends then only on the residue of p modulo some positive
+integer, for instance ri+2 − ri = 2 is a quadratic residue for p ≡ ± 1 mod 8 and is
+not otherwise. For triples, imposing the third condition ri+2 − ri = t2 leads to the
+system
+(9) x2
+1 − x2
+0 =x2
+3, x 2
+2 − x2
+1 =x2
+4, x 2
+2 − x2
+0 =x2
+5
+in G6
+m(Fp) deﬁning a cone over a singular K3 surface X in P5. Calculating the
+number of its Fp-points in terms of J(k) for p = 4k + 1 is a form of the Goncharova
+theorem, see Theorem
+3.3 below.
+3.2. Further generalizations. One can naturally associate a problem of the above
+type with a graph (non-oriented for p = 4k + 1, oriented for p = 4k + 3), namely:
+Non-oriented case. Forp = 4k + 1, let Γ = ( V,E ) be a non-oriented graph on ℓ
+vertices,V = {v0,...,v ℓ− 1}. For any edge e = (vi,v j) ∈ E we impose the condition
+ri − rj = y2
+e for i > jon variables ri, i = 0,...,ℓ − 1, and ye, e ∈ E which leads
+to a system of m := |E| quadratic equations in s := ℓ +m = |V |+ |E| variables
+giving an intersection YΓ of m quadrics in As over Fp. Note that the deﬁnition of
+YΓ depends on an enumeration of the vertices of Γ, however, all resu lting varieties
+will be isomorphic over Fp since p = 4k + 1. Indeed, − 1 is a quadratic residue, and
+ri − rj and rj − ri are either both quadratic residues or both non-residues. The
+dimension of the aﬃne variety YΓ is ℓ.\n\n--- PAGE 16 ---\n16 V. KIRITCHENKO, M. TSF ASMAN, S. VL ˘ADUT ¸ , AND I. ZAKHAREVICH
+Example 3.1. Let Γ = Kℓ be the complete graph. Put d = ( ℓ + 1)ℓ/ 2. Then
+YΓ ⊂ Aℓ × Ad is the aﬃne variety deﬁned by the system
+ri − rj =y2
+ij, 0 ≤ j <i ≤ ℓ − 1.
+When deﬁning YΓ we no longer assume that ri are quadratic residues. However,
+if the vertex v0 is connected with all vertices v1, . . . , vℓ− 1 by edges e1, . . . , eℓ− 1,
+respectively (that is, Γ is a cone over a graph on ℓ − 1 vertices), then ( r1 − r0), . . . ,
+(rℓ− 1− r0) are squares by deﬁnition of YΓ, namely,ri− r0 =y2
+i whereyi :=yei. In this
+case, we can also associate with Γ a projective variety XΓ ⊂ Pm− 1 with coordinates
+ye, e ∈ E. Deﬁne XΓ as the intersection of m − ℓ + 1 homogeneous quadrics: for
+every edgee = (vi,v j) ∈ E such that 0 <j <i we impose the condition y2
+i − y2
+j =y2
+e .
+The dimension of the projective variety XΓ is equal to ℓ − 2.
+Remark. Our principal example is the complete graph on 4 vertices K4, which
+is crucial for other cases. It is a cone over K3, and gives the above K3 surface
+X =XK4.
+Consider the graph K −
+4 which has one edge less. It is a cone over the unique (up
+to an isomorphism) graph on 3 vertices with 2 edges. The correspon ding surface
+XK −
+4
+is given by eliminating one equation (and one variable) from ( 9), i.e., it is a
+projection of XK4. It coincides with the surface S2, 2 considered above so its study
+is much simpler than that of XK4.
+For any ℓ, throwing out an edge is also a projection and the resulting variety is
+easier to study than the original one. If we throw out more edges, we get further
+projections.
+It is easy to relate the numbers |YΓ(Fp)|and |XΓ(Fp)|. We will do this in Section
+3.3 for the complete graph Γ = K4.
+With every non-oriented graph Γ we also associate the number np(Γ) as follows.
+Let A = (r1,...,r ℓ) be an ℓ-tuple of pairwise distinct residues modulo p. We no
+longer assume that they are consecutive. We may assign a graph Γ A to A by the
+following rule. Consider ℓ vertices v1,. . . , vℓ, and connect vi and vj by an edge
+if and only if the diﬀerence ri − rj is a quadratic residue modulo p (since − 1 is
+a quadratic residue this condition on ri − rj is symmetric in i and j). In what
+follows, we identify ℓ-tuples that can be obtained from each other by a permutation
+or an additive translation, that is, we do not distinguish between ( r1,...,r ℓ) and
+(rσ (1),...,r σ (ℓ)), where σ ∈ Sℓ, and between ( r1,...,r ℓ) and ( r1 +a,...,r ℓ +a),
+where a is a residue modulo p.
+Deﬁnition 2. Deﬁnenp(Γ) as the number of all such ℓ-tuplesA that Γ A is topologi-
+cally equivalent to Γ.
+Note that we impose conditions on ri − rj for all pairs ( i,j ). In particular, we
+require that ri − rj be a quadratic nonresidue if vi and vj are not connected by an
+edge. There is an alternative deﬁnition that does not include the latt er conditions.\n\n--- PAGE 17 ---\nQUADRATIC RESIDUE PATTERNS, ALGEBRAIC CUR VES AND A K3 SURF A CE 17
+Namely, deﬁne n′
+p(Γ) as the number of all such ℓ-tuplesA thatri − rj is a quadratic
+residue if vi and vj are connected by an edge in Γ.
+If Γ = Kℓ is the complete graph on ℓ vertices, then np(Γ) = n′
+p(Γ). Clearly, if we
+knownp(Γ) for all graphs with ℓ vertices we can compute n′
+p(Γ) and vice versa. The
+varietyYΓ can be used to compute n′
+p(Γ), and hence np(Γ).
+In Section
+3.3, we shall use the following description of np(Kℓ) for the complete
+graph Kℓ. Let Y0 ⊂ YKℓ be the subset where yij ̸= 0, 1 ≤ j <i ≤ ℓ. Then we have
+Proposition 3.2.
+(10) np(Kℓ) = 2 − d(ℓ!)− 1p− 1|Y0(Fp)|.
+Proof. This is clear in view of the free actions of the permutation group Sℓ (act-
+ing on {1,...,ℓ }), {± 1}d (acting on {yij}d by sign changes) and of Fp (acting by
+translations (x1,...,x ℓ) ↦→ (x1 +a,...,x ℓ +a)). □
+Note also that numbers np(Γ) can be interpreted in terms of the Paley graph
+associated with Fp. We are grateful to Alexander B. Kalmynin from whom we
+learned about Paley graphs. For instance, np(Kℓ) is equal to the number of ℓ-
+cliques in the Paley graph of Fp divided by p. In particular, Theorem
+3.3 below
+gives a formula for the number of 4-cliques in the Paley graph of Fp (cf. [ BB,
+Corollary 1.5]).
+Oriented case. Forp = 4k+3 the setting is the same, except that the graph should
+be oriented, since now the conditions ri − rj =y2
+e and rj − ri = y2
+e are opposite to
+each other.
+3.3. Main theorem. Goncharova’s main result concerns the case of quadruples for
+p = 4k + 1, the condition which we suppose to hold until the end of our paper . As
+there are 11 isomorphism classes of simple graphs with four vertices , there are 11
+numbersnp(Γ) for every p.
+Theorem 3.3 (Goncharova). Assume that p = 4k + 1. All functions np(Γ) (con-
+sidered as functions of k) can be explicitly expressed as polynomials in k and d(k)
+where
+d(k) = J(k)2 − 4
+32 .
+In particular for Γ = K4 one has
+(11) np(K4) = k(k − 1)(k − 4) + 2kd(k)
+24 .
+Goncharova had an elementary proof of this theorem, however, w e were unable to
+recover the proof of the second, most diﬃcult part of it, from her notes. It seems
+that results of a somewhat similar ﬂavor are proved in [ BE].
+Trying to understand her notes we started with numerical veriﬁca tion of a version
+of formula ( 11) for all odd primes p< 20000, namely the formula ( 14) in Section 4
+below, and much later we found out an algebraic geometry proof tha t we present in
+the next section.\n\n--- PAGE 18 ---\n18 V. KIRITCHENKO, M. TSF ASMAN, S. VL ˘ADUT ¸ , AND I. ZAKHAREVICH
+Very recently, a generalization of Theorem 3.3 in terms of 4-cliques in the Paley
+graphs for Z/n Z was proved in [ BB, Corollary 1.5] by elementary combinatorial
+methods.
+4. Proof: counting points on elliptic curves and a K3 surface
+4.1. A K3 surface. Let p = 4k + 1 and let Γ = K4 be the complete non-oriented
+graph on ℓ vertices. We consider the case ℓ = 4. First, using ( 10) we get
+np(K4) = 2 − 624− 1p− 1|Y0(Fp)|
+for the system
+r1 − r2 =y2
+12, r 1 − r3 =y2
+13, r 1 − r4 =y2
+14, r 2 − r3 =y2
+23, r 2 − r4 =y2
+24, r 3 − r4 =y2
+34,
+and yij ̸= 0, which deﬁnes Y0.
+Let us then put Y ′
+0 =Y0 ∩ {r4 = 0}. It is given by
+r1 − r2 =y2
+12, r 1 − r3 =y2
+13, r 1 =y2
+14, r 2 − r3 =y2
+23, r 2 =y2
+24, r 3 =y2
+34,
+and yij ̸= 0. Hence, we get
+np(K4) = 2 − 624− 1|Y ′
+0(Fp)|.
+Eliminating then r1,r2 and r3 and redeﬁning x0 =y14, x1 =y24,x2 =y34,x3 =y23,
+x4 =y12, x5 =y13, we get the system of equations
+(12) x2
+1 − x2
+2 =x2
+3, x 2
+0 − x2
+1 =x2
+4, x 2
+0 − x2
+2 =x2
+5,
+i.e., the intersection ˜S(Fp) of 3 quadrics, each of rank 3, in A6 and its image S(Fp)
+in P5.
+This surface S is not smooth, it has 16 simple singularities
+x1 =x2 =x3 = 0, and x0 = ±x4 = ±x5 or x0 = ±x4 = ∓x5;
+x0 =x1 =x4 = 0, and x2 = ±ix3 = ±ix5 or x2 = ±ix3 = ∓ix5;
+x0 =x2 =x5 = 0, and x1 = ±x3 = ±ix4 or x1 = ±x3 = ∓ix4;
+x3 =x4 =x5 = 0, and x0 = ±x1 = ±x2 or x0 = ±x1 = ∓x2.
+It is a singular K3 surface, and with its 16 singularities it is no wonder th at it is a
+Kummer surface, see subsection
+4.2. We consider its reduction modulo p, and we
+want to count the number |S0(Fp)|, where S0 is the intersection of S with the torus
+G5
+m, i.e., we consider only solutions with all xi ̸= 0. Note that the answer we need
+is
+(13) np(K4) = 1
+64 · 1
+24 ·(p − 1)|S0(Fp)|,
+where the factor ( p − 1) corresponds to the fact that ˜S is the cone over S.\n\n--- PAGE 19 ---\nQUADRATIC RESIDUE PATTERNS, ALGEBRAIC CUR VES AND A K3 SURF A CE 19
+Lemma 4.1. We have
+|S0(Fp)|= |S(Fp)| − 24p + 80,
+and hence
+np(K4) = 1
+64 · 1
+24 ·(p − 1)(|S(Fp)| − 24p + 80).
+Proof. Let us ﬁrst count the number of points in the aﬃne surface Sa :=S∩{x0 = 1}.
+The complement D :=S \Sa is given by equations
+x2
+1 − x2
+2 =x2
+3, −x2
+1 =x2
+4, −x2
+2 =x2
+5.
+Since D is a 4-fold ramiﬁed cover over a smooth conic with 4 ramiﬁcation points ,
+we have
+|D(Fp)|= 4(p − 3) + 8 = 4(p − 1).
+We now compute |(Sa \S0)(Fp)| using decomposition:
+Sa \S0 =S1 ⊔ S2 ⊔ S3,
+where Si ⊂ Sa consists of all points with exactly (6 − i) non-zero coordinates. Note
+that by deﬁnition of S the coordinates x0,. . . ,x5 correspond to 6 edges E0,. . . ,E5
+of the graph K4, and the deﬁning equations of S have form
+x2
+i − x2
+j =x2
+k
+for triples {i,j,k } such that the edges Ei,Ej andEk form a triangle. In particular,
+if two of coordinates xi, xj, xk vanish, then the third one also vanishes. It follows
+that S4 = ∅.
+To compute |Si(Fp)|it is convenient to reintroduce variables r1,. . . ,r4 correspond-
+ing to the vertices of K4. We have
+r1 − r4 =x2
+0 = 1, r 2 − r4 =x2
+1, r 3 − r4 =x2
+2,
+r2 − r3 =x2
+3, r 1 − r2 =x2
+4, r 1 − r3 =x2
+5.
+Then S1 can be decomposed as follows:
+S1 =
+⨆
+{i,j }̸={1, 4}
+S1 ∩ {ri =rj}.
+It is easy to check that |(S1 ∩ {ri =rj})(Fp)|= 2 4np(RR) = 16(k − 1) in all 5 cases.
+Indeed, using symmetries of K4 it is enough to consider just two cases: {i,j } = {2, 3}
+and {i,j } = {1, 2}. In the ﬁrst case, r2 − r4 = (r2 − r1) + (r1 − r4) so r2 − r4 and
+r2 − r1 are consecutive quadratic residues. In the second case, so are r3 − r4 and
+r3 − r1. It follows that |S1(Fp)|= 5 ·16(k − 1) = 20(p − 5).
+Similarly, we have the following decomposition:
+S2 = (S2 ∩ {r1 =r2, r3 =r4}) ⊔ (S2 ∩ {r1 =r3, r2 =r4}),
+which implies |S2(Fp)|= 2 ·23 = 16.
+Finally, we have
+S3 = (S3 ∩ {r1 =r2 =r3}) ⊔ (S3 ∩ {r2 =r3 =r4}),\n\n--- PAGE 20 ---\n20 V. KIRITCHENKO, M. TSF ASMAN, S. VL ˘ADUT ¸ , AND I. ZAKHAREVICH
+hence, |S3(Fp)|= 2 ·22 = 8.
+Combining all calculations together we get:
+|S0(Fp)|= |S(Fp)| − 4(p − 1) − 20(p − 5) − 16 − 8 = |S(Fp)| − 24p + 80.
+□
+Lemma 4.2. Formula (11) is equivalent to the following formula:
+(14) |S(Fp)|= (p + 1)2 +J(k)2.
+Proof. Indeed, ( 11) reads
+np(K4) = k(k − 1)(k − 4) + 2kd(k)
+24 , d(k) = J(k)2 − 4
+32 , k = p − 1
+4 .
+Since p = 4k + 1 we have
+np(K4) = k(k − 1)(k − 4) + 2k · J(k)2− 4
+32
+24 = k
+16 ·24 ·
+(
+(p − 5)(p − 17) +J(k)2 − 4
+)
+=
+= p − 1
+64 ·24
+(
+p2 − 22p + 81 +J(k)2)
+,
+which equals to
+p − 1
+64 ·24 (|S(Fp)| − 24p + 80)
+if
+|S(Fp)|= (p + 1)2 +J(k)2.
+□
+Lemma 4.3. Surface S is birationally isomorphic over Fp to the aﬃne surface X
+given by
+(15) z2 = (x2y2 + 1)(x2 +y2).
+Moreover, there is a regular isomorphism between S \D and X \D1, where the
+divisors D on S and D1 on X are given by {x1x5 = 0} and {xyz = 0}, respectively.
+Proof. Let us work with the aﬃne surface Sa given by x5 = 1 which is deﬁned (after
+substituting x2 ↦→ ix2) by the system
+x2
+1 +x2
+2 =x2
+3, x 2
+1 +x2
+4 =x2
+0, x 2
+0 +x2
+2 = 1.
+We use the following rational parameterization of the ﬁrst two quad rics deﬁning S:
+x2 = (x2 − 1)s, x 1 = 2xs, x 3 = (x2 + 1)s,
+x4 = (y2 − 1)t, x 1 = 2yt, x 0 = (y2 + 1)t.
+As follows from the middle column, xt− 1 =ys− 1, so if we introduce a new variable
+z := ys− 1 = xt− 1 and express x0 and x2 in terms of x, y and z, then the equation
+x2
+0 +x2
+2 = 1 reads (after a simpliﬁcation):
+z2 = (x2y2 + 1)(x2 +y2),\n\n--- PAGE 21 ---\nQUADRATIC RESIDUE PATTERNS, ALGEBRAIC CUR VES AND A K3 SURF A CE 21
+which deﬁnes a singular K3 surface X in a 3-space.
+This gives birational maps
+ϕ :X − → S, ψ :S − → X, ψ =ϕ − 1
+given by
+x0 = (y2 + 1)x
+z , x 1 = 2xy
+z , x 2 = (x2 − 1)y
+z ,
+x3 = (x2 + 1)y
+z , x 4 = (y2 − 1)x
+z , x 5 = 1
+(16)
+for ϕ and
+x = x2 +x3
+x1
+, y = x0 +x4
+x1
+, z = 2(x2 +x3)(x0 +x4)
+x3
+1
+forψ . These maps establish a bijection between X \D1 andS \D, where the divisors
+D1 and D are given by {xyz = 0} and {x1x5 = 0}, respectively. □
+Now we shall compare the number of points on S and X in order to get the
+following result.
+Lemma 4.4. For any p we have |S(Fp)|= |X(Fp)| − 1.
+Proof. Indeed,
+|S(Fp)|=
+⏐
+⏐(
+S \D
+)
+(Fp)
+⏐
+⏐ +
+⏐
+⏐D(Fp)
+⏐
+⏐ =
+⏐
+⏐(
+X \D1
+)
+(Fp)
+⏐
+⏐ +
+⏐
+⏐D(Fp)
+⏐
+⏐,
+where D = {x1 = 0} ∪ {x5 = 0}, and D1 = {x = 0} ∪ {y = 0} ∪ {z = 0}.
+Similarly to the proof of Lemma
+4.1, we get that both E1 := S ∩ {x1 = 0 } and
+E2 :=S ∩ {x5 = 0} consist of 4p − 4 points. The intersection E1 ∩ E2 is deﬁned by
+x2
+2 =x2
+3, x 2
+4 =x2
+0, x 2
+0 = −x2
+2,
+and consists of 8 points. Hence,
+|D(Fp)|= |E1(Fp)|+ |E2(Fp)| − |(E1 ∩ E2)(Fp)|= 2(4p − 4) − 8 = 8p − 16.
+Put Dx =X ∩ {x = 0 }, Dy =X ∩ {y = 0 }, and Dz =X ∩ {z = 0 }. Since Dz is
+deﬁned by
+(x2 +y2)(x2y2 + 1) = 0.
+we have
+⏐
+⏐Dz(Fp)
+⏐
+⏐ =
+⏐
+⏐{x2+y2 = 0}(Fp)
+⏐
+⏐+
+⏐
+⏐{x2y2 = − 1}(Fp)
+⏐
+⏐−
+⏐
+⏐{x2+y2 =x2y2+1 = 0 }(Fp)
+⏐
+⏐ =
+= 2p − 1 + 2(p − 1) − 8 = 4p − 11.
+Similarly, |Dx(Fp)| = |Dy(Fp)| = 2p − 1, and Dx ∩ Dy = Dx ∩ Dz = Dy ∩ Dz =
+Dx ∩ Dy ∩ Dz. We have
+|D1(Fp)|= |Dx(Fp)|+ |Dy(Fp)|+ |Dz(Fp)| − 2|{x =y =z}(Fp)|=
+= 2p − 1 + 2p − 1 + 4p − 11 − 2 = 8p − 15.\n\n--- PAGE 22 ---\n22 V. KIRITCHENKO, M. TSF ASMAN, S. VL ˘ADUT ¸ , AND I. ZAKHAREVICH
+Hence,
+|X(Fp)| − |S(Fp)|=
+⏐
+⏐D1(Fp)
+⏐
+⏐ −
+⏐
+⏐D(Fp)
+⏐
+⏐ = (8p − 15) − (8p − 16) = 1.
+□
+Now we can ﬁnish the proof of our main result that leads to the proof of the
+Goncharova theorem.
+Theorem 4.5. Consider the aﬃne surface X in a 3-space given by the equation:
+(17) z2 = (x2y2 + 1)(x2 +y2),
+and the aﬃne plane curve Ea given by the equation:
+(18) y2 =x3 − x.
+Let Mp and Np, respectively, denote the number of solutions of (
+17) and (18)
+modulo a prime p. Then Mp and Np are related as follows:
+(19) Mp = (p + 1)2 + (Np − p)2 + 1 =
+{
+(p + 1)2 +J(k)2 + 1 if p = 4k + 1
+(p + 1)2 + 1 if p = 4k + 3 .
+Proof. Putting x = x1, y = tx1, z = y1x1 we replace the surface X by the surface
+X ′ given by the equation:
+(20) y2
+1 = (t2x4
+1 + 1)(t2 + 1).
+Here we regard x1, y1 and t as coordinates in an aﬃne 3-space so that (
+20) deﬁnes
+a surface. Later we will treat t as a parameter, and ( 20) will deﬁne a genus 1 plane
+curve.
+It is easy to check that
+|X(Fp)|= |X ′(Fp)|+p.
+We now count separately points on X ′ \X ′
+0 and on X ′
+0 where X ′
+0 := X ′ ∩ ({x1 =
+0} ∪ {y1 = 0} ∪ {t = 0}).
+By inclusion–exclusion formula we get that if p ≡ 1 (mod 4), then
+|X ′
+0(Fp)|= |[X ′ ∩ {x1 = 0}](Fp)| + |[X ′ ∩ {y1 = 0}](Fp)| + |[X ′ ∩ {t = 0}](Fp)| −
+− | [X ′ ∩ {x1 =y1 = 0}](Fp)| − | [X ′ ∩ {x1 =t = 0}](Fp)| =
+= ( p − 1) + (4p − 10) + 2p − 2 − 2 = 7 p − 15
+Here we used that X ′ ∩ {y1 =t = 0} is empty.
+To count points on X ′\X ′
+0 we regard t as a parameter. If t is ﬁxed then equation
+(20) deﬁnes an elliptic curve Xt ⊂ X ′. The number of points on such a curve is
+uniquely determined by the quadratic residue pattern formed by (t,t 2+1). Moreover,
+if the pattern is ﬁxed, the corresponding ﬁbers Xt are isomorphic to each other over
+Fp. Hence, there are four cases to consider: RR, RN , NR , NN . There are four
+elliptic curves E1, E2, E3, E4, respectively. For instance, if ( t,t 2 + 1) has pattern
+RR then t = s2 and t2 + 1 = u2 where (s,u ) is a point with non-zero coordinates
+on the plane curve E1 given by the equation u2 = s4 + 1. Clearly, the points\n\n--- PAGE 23 ---\nQUADRATIC RESIDUE PATTERNS, ALGEBRAIC CUR VES AND A K3 SURF A CE 23
+(±s, ±u) correspond to the same value of t. Hence, the number of values t such
+that the pair ( t,t 2 + 1) has pattern RR is equal to 1
+4|E◦
+1(Fp)| where E◦
+1 denotes
+E1 \({s = 0} ∪ {u = 0}).
+It is interesting that for all values of t parameterized by Ei(Fp) the corresponding
+elliptic curveXt is isomorphic toEi over Fp. For instance, if t andt2+1 are quadratic
+residues, then Xt is isomorphic to the curve y2 =x4 + 1 by the change of variables
+x =sx1, y =u− 1y1. The same holds in the other three cases.
+Hence, we get the following identity:
+(21) |[X ′ \X ′
+0](Fp)|= 1
+4
+4∑
+i=1
+|E◦
+i (Fp)|2
+Leta be the trace of the elliptic curve y2 =x4 − 1 over Fp. Then for all quadratic
+twists of this curve the trace equals ±a.
+Using Table 1 we see that for p = 8k ± 1 the right hand side is equal to
+1
+4 [(p − 7 +a)2 + 2(p − 3 − a)2 + (p + 1 +a)2] = p2 − 6p + 17 +a2.
+The computation with Table 2 for p = 8k ± 3 yields the same answer. Here we use
+that E2 is the quadratic twist of E1, and E4 is the quadratic twist of E3, hence,
+their Frobenius traces have opposite signs. Note also that the tra ces of E, E1 and
+E3 are equal up to a sign since all curves have the CM ﬁeld Q(i) with the class
+number h = 1 (the ring of integers Z[i] is a PID). A direct calculation of |E1(Fp)|
+and |E3(Fp)| for p = 5 shows that their traces have opposite signs. Hence, if a
+denotes the trace of E1, then the traces of E2, E3 and E4 are equal to −a, −a and
+a, respectively. Since the trace of E is equal to ( Np − p), we also have
+a2 = (Np − p)2.
+Curve # points at ∞ # points at u = 0 or s = 0 sum trace of Frobenius
+u2 =s4 + 1 2 6 8 a
+δu2 =s4 + 1 0 4 4 −a
+u2 =δ2s4 + 1 2 2 4 −a
+δu2 =δ2s4 + 1 0 0 0 a
+Table 1. Case p = 8k ± 1
+Here and below δ ∈ F∗
+p denotes a quadratic non-residue.
+Let E0 be the curve given by y2 =x3 − x, and a0 be its trace. This curve enjoys
+complex multiplication by Q(i), just as the curve y2 =x4 − 1. Therefore, they are
+isogenous over Fp2, and a2 = a2
+0. If p = 4k + 3, the curve E is supersingular, and
+thusa =a0 = 0. For p = 4k + 1, a direct calculation shows that for p = 8k + 1 they
+are even isomorphic over Fp, and a =a0, whence for p = 8k + 5 they are isomorphic
+only over Fp2, and a = −a0.\n\n--- PAGE 24 ---\n24 V. KIRITCHENKO, M. TSF ASMAN, S. VL ˘ADUT ¸ , AND I. ZAKHAREVICH
+Curve # points at ∞ # points at u = 0 or s = 0 sum trace of Frobenius
+u2 =s4 + 1 2 2 4 a
+δu2 =s4 + 1 0 0 0 −a
+u2 =δ2s4 + 1 2 6 8 −a
+δu2 =δ2s4 + 1 0 4 4 a
+Table 2. Case p = 8k ± 3
+To prove the ﬁrst equality in ( 19) we combine the above formulas involving X,
+X ′ and X0. We get
+|X(Fp)|= |X ′(Fp)|+p = |[X ′ \X ′
+0](Fp)|+ |X ′
+0(Fp)|+p =
+= |[X ′ \X ′
+0](Fp)|+ (7p − 15) +p = (p2 − 6p + 17 +a2) + (7p − 15) +p
+= (p + 1)2 +a2 + 1 = (p + 1)2 + (Np − p)2 + 1.
+Now let us prove the second equality in ( 19).
+The curve E0 : y2 = x3 − x is isomorphic to E1 : y2 = x(x + 1)(x + 2). Thus,
+Jacobstahl’s sum for p = 4k + 1 is related to Np as follows:
+J(k) =
+∑
+a∈ Fp
+( x(x + 1)(x + 2)
+p
+)
+=a0 =p − Np,
+a0 being the trace of E0, and thus of E1, and Np as above being the number of
+Fp-points on the aﬃne curve y2 =x3 − x. □
+Recently, Alexey Ustinov (HSE University) found a short elementar y proof of
+Theorem 4.5 via algebraic manipulations with Jacobstahl’s sums [ U].
+And now the last
+Lemma 4.6. Formula (14) is equivalent to formula (19).
+Proof. Lemma 4.4 and ( 19) give
+|S(Fp)|=Mp − 1 = (p + 1)2 +J(k)2 + 1 − 1 = (p + 1)2 +J(k)2.
+□
+Now we are ready to prove the Goncharova Theorem.
+Proof of Theorem
+3.3.
+Just combine Theorem 4.5 with Lemmas 4.2 and 4.6. The second (diﬃcult) part of
+the Goncharova Theorem 3.3 concerning the complete graph K4 follows immediately.
+The case of other graphs is much easier, the corresponding surfa ces being rational,
+and we leave its proof to the reader. □\n\n--- PAGE 25 ---\nQUADRATIC RESIDUE PATTERNS, ALGEBRAIC CUR VES AND A K3 SURF A CE 25
+4.2. Alternative method. One can look at the surface X from another point of
+view, which is less elementary and more geometric, and leads to an alte rnative proof
+of formula ( 21). We keep the notation from the proof of Theorem 4.5.
+LetE1 be given by u2 =t4+1. The associate Kummer surface K = Kum(E1 × E1)
+is isomorphic to u2 = (r4 + 1)(v4 + 1).
+Look now at the equation ( 20), i.e., y2 = (t2x4
+1 + 1)(t2 + 1), which is a singular
+K3 surface X ′. It is birational to X and to the intersection of three quadrics S.
+Writeu = y, t = v2 and r = vx1. This gives a dominant rational map of degree 2
+fromK toX ′. So one has a dominant rational map of degree 4 from E1 × E1 toX ′.
+Generically it’s a Galois cover with group ( Z/ 2Z)2 given by extracting square roots
+oft andt2+1. Geometrically, this map is the quotient map with respect to the ac tion
+of (Z/ 2Z)2, where one generator is the antipodal involution ( P,Q ) ↦→ (−P, −Q) and
+the other generator is the translation ( P,Q ) ↦→ (P +R,Q +R) by a point R of order
+2.
+Therefore one has a ( Z/ 2Z)2-torsor E◦
+1 × E◦
+1 → X ′ \X ′
+0 given by simultaneously
+changing the sign of u and t on both copies of E1.
+We can twist this torsor by a pair of elements of F∗
+p. Up to isomorphism, this
+depends only on the classes modulo squares, and since F∗
+p/ F∗2
+p ≃ Z/ 2Z, we get four
+elliptic curves Ei given by u2 = a(b2t4 + 1), where a and b are representatives of
+cosets of F∗
+p mod F∗2
+p . Any Fp-point of X ′\X ′
+0 lifts to four distinct points on Ei × Ei
+for exactly one i, which implies formula (
+21).
+Remarks.
+1) The above argument shows also that X ′ is birational to the Kummer surface
+of the Abelian surface which is the quotient of E1 × E1 by the subgroup of order
+2 generated by ( R,R ), where R is a point of order 2 on E1. The translation by R
+sends (u,t ) to ( −u, −t).
+2) Note also that E1 is isomorphic to y2 =x3 − 4x over Q, which is isomorphic to
+y2 = 2(x3 − x), soE1 is the quadratic twist by 2 of E0 :y2 =x3 − x. One veriﬁes that
+the (elliptic) involution of E1 that changes the sign of u and preserves t is the same
+as the involution that changes the sign of y and preserves x, soK is also isomorphic
+to y2 = (x3 − x)(z3 − z).
+References
+[A] N.S. Aladov,
+Sur la distribution des r´ esidus quadratiques et non-quadr atiques d’un nombre premier P dans la suite 1,
+Mat. Sb., 18 (1896), no. 1, 61–75
+[BE] B.C. Berndt, R.J. Evans , Sums of Gauss, Jacobi, and Jacobsthal , Journal of Number
+Theory, 11 (1979), 349–398
+[BB] A. Bhowmik, R. Barman , Cliques of Orders Three and Four in the Paley-Type Graphs ,
+Graphs and Combinatorics, 40 (2024), article number 80
+[C] K. Conrad , Quadratic residue patterns modulo a prime , preprint 2014
+[E] H. M. Edwards , A normal form for elliptic curves , Bull. Amer. Math. Soc. (N.S.), 44
+(2007), no. 3, 393–422
+[J] E. Jacobsthal , Anwendungen einer Formel aus der Theorie der quadratischen Reste, Dis-
+sertation, Friedrich-Wilhelms-Universit¨ at zu Berlin, 1906\n\n--- PAGE 26 ---\n26 V. KIRITCHENKO, M. TSF ASMAN, S. VL ˘ADUT ¸ , AND I. ZAKHAREVICH
+[HSBT] M. Harris, N. Shepherd-Barron, and R. Taylor , A family of Calabi–Yau varieties
+and potential automorphy, Ann. of Math. (2) 171 (2010), no. 2, 779–813
+[Herg] G. Herglotz , Zur letzten Eintragung im Gausschen Tagebuch. Leipz. Ber., 73 (1921),
+271–276, 1921. In: Gustav Herglotz, Gesammelte Schriften, Van denHoek & Ruprecht, 1979,
+415–420
+[GL] A.O. Gelfond, Yu.V. Linnik , Elementary Methods in the Analytic Theory of Numbers
+(Russian), Fizmatgis, 1962
+[La] S. Lang , Algebraic Number Theory , Springer, GTM 110, 1994.
+[M] M.G. Monzingo, On the distribution of consecutive triples of quadratic res idues and quadratic non-residues and related 
+Fibonacci Quart., 23 (1985), no. 2, 133–138
+[MT] K. McGown and E. Trevi ˜no, The least quadratic non-residue , preprint 2019
+[Mo] B. Moroz , On the distribution of power residues and non-residues , (Russian) Vestnik LGU,
+19 (1961), no. 16, 164–169
+[Ro] P. Roquette , The Riemann Hypothesis in Characteristic p in Historical Pe rspective, 2018,
+Springer, LNM 2222.
+[Se] J.-P. Serre , Abelian ℓ-adic representations and elliptic curves , Research Notes in Mathe-
+matics 7, A.K. Peters, 1998.
+[S] J.H. Silverman , The arithmetic of elliptic curves , 2nd edition, Springer, 2009
+[St] R. von Sterneck , On the distribution of quadratic residues and non-residues of a prime number ,
+(Russian) Mat. Sb., 20 (1898), no. 2, 269–284
+[Su] A.V. Sutherland , Sato–Tate Distributions, Contemp. Math. 740 (2019), 197–248
+[U] A. Ustinov , On the last entry in Gauss mathematical diary (Russian), in preparation
+[V] S.G. Vl ˘adut ¸, Kronecker’s Jugendtraum and Modular Functions , Gordon and Breach Science
+Publ., 1991
+[VST] S.G. Vl ˘adut ¸, Quadratic residues and the Generalised Sato-Tate conjectu re, in prepara-
+tion.
+[W] A. Weil , On some exponential sums, Proc. Nat. Acad. Sci. U.S.A. 34 (1948), 204–207.
+1HSE University, Moscow, Russia
+2Higher School of Modern Mathematics MIPT, Russia
+3Aix Marseille Universit ´
+e, CNRS, I2M UMR 7373, Marseille, France
+4University of California, Berkeley, USA
+Email address : vkiritch@hse.ru
+Email address : mtsfasman@yandex.ru
+Email address : sergevladuts@ya.ru
+Email address : ilya@math.berkeley.edu

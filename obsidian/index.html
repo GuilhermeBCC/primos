@@ -1,0 +1,1007 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Segundo Cérebro — Laboratório de Pesquisa</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;900&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--bg:#0a0a0f;--surface:#12121a;--surface2:#1a1a2e;--border:#2a2a3e;--text:#e2e8f0;--dim:#64748b;--accent:#8b5cf6;--green:#10b981;--yellow:#f59e0b;--red:#ef4444;--blue:#3b82f6;--cyan:#06b6d4}
+body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);overflow:hidden;height:100vh}
+@media (min-width: 2500px) { html { font-size: 18px; } }
+.app{display:block;height:100vh;position:relative}
+
+
+
+/* MARKDOWN */
+.markdown-body h1, .markdown-body h2, .markdown-body h3 { border-bottom: 1px solid var(--border); padding-bottom: 4px; margin-top: 16px; }
+.markdown-body pre { background: var(--surface); padding: 10px; border-radius: 6px; overflow-x: auto; }
+.markdown-body code { background: var(--surface2); padding: 2px 4px; border-radius: 4px; font-family: monospace; }
+.markdown-body blockquote { border-left: 3px solid var(--dim); padding-left: 10px; color: var(--dim); margin-left: 0; }
+.markdown-body a { color: var(--accent); text-decoration: none; }
+.markdown-body a:hover { text-decoration: underline; }
+
+/* MODAL */
+.modal-overlay { position: fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.85); z-index:99999; display:flex; justify-content:center; align-items:center; backdrop-filter: blur(5px); }
+.doc-modal-content { background: var(--bg); width: 85%; max-width: 1200px; height: 90%; border-radius: 12px; border: 1px solid var(--border); overflow-y: auto; padding: 40px; box-shadow: 0 10px 50px rgba(0,0,0,0.8); }
+
+/* TOOLTIP */
+.tooltip { position: absolute; background: rgba(18, 18, 26, 0.95); border: 1px solid var(--border); padding: 16px; border-radius: 12px; pointer-events: none; opacity: 0; transition: opacity 0.2s, transform 0.2s; box-shadow: 0 10px 30px rgba(0,0,0,0.5); z-index: 100; color: var(--text); width: 320px; backdrop-filter: blur(10px); transform: translateY(10px); }
+.tooltip.visible { opacity: 1; transform: translateY(0); }
+.tooltip h3 { font-size: 0.95rem; margin-bottom: 6px; color: var(--text); display: flex; align-items: center; gap: 8px; }
+.tooltip p { font-size: 0.8rem; color: var(--dim); line-height: 1.5; }
+.tooltip .badge { display: inline-block; padding: 2px 8px; border-radius: 6px; font-size: 0.65rem; margin-top: 8px; font-weight: 700; letter-spacing: 0.5px; }
+/* CANVAS */
+.canvas-wrap{position:relative;overflow:hidden;height:100%}
+canvas{width:100%;height:100%;cursor:grab}
+canvas:active{cursor:grabbing}
+.canvas-overlay{position:absolute;top:20px;left:20px;pointer-events:none}
+.canvas-overlay h1{font-size:1.1rem;font-weight:700;color:var(--accent);letter-spacing:1px;text-transform:uppercase}
+.canvas-overlay p{font-size:.75rem;color:var(--dim);margin-top:4px}
+.legend{position:absolute;bottom:20px;left:20px;display:flex;gap:16px;font-size:.7rem;color:var(--dim)}
+.legend span{display:flex;align-items:center;gap:4px}
+.legend .dot{width:8px;height:8px;border-radius:50%;display:inline-block}
+/* SIDEBAR */
+.sidebar {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  width: clamp(380px, 22vw, 600px);
+  max-height: calc(100vh - 40px);
+  background: rgba(18, 18, 26, 0.85);
+  backdrop-filter: blur(15px);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  box-shadow: 0 10px 40px rgba(0,0,0,0.5);
+  display: flex;
+  flex-direction: column;
+  z-index: 50;
+  resize: both;
+  overflow: hidden;
+  min-width: 300px;
+  min-height: 400px;
+}
+.sidebar-header-drag {
+  padding: 10px;
+  background: rgba(0,0,0,0.2);
+  border-bottom: 1px solid var(--border);
+  cursor: grab;
+  font-weight: 700;
+  font-size: 0.75rem;
+  color: var(--dim);
+  text-align: center;
+  user-select: none;
+  letter-spacing: 1px;
+}
+.sidebar-header-drag:active { cursor: grabbing; }
+.sidebar-content {
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+  flex: 1;
+}
+.sidebar-content::-webkit-scrollbar { width: 4px; }
+.sidebar-content::-webkit-scrollbar-thumb { background: var(--border); border-radius: 2px; }
+.stats-bar{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--border);border-bottom:1px solid var(--border)}
+.stat{background:var(--surface);padding:12px 8px;text-align:center}
+.stat .val{font-size:1.4rem;font-weight:900;background:linear-gradient(135deg,var(--accent),var(--cyan));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.stat .lbl{font-size:.6rem;color:var(--dim);text-transform:uppercase;letter-spacing:1px;margin-top:2px}
+.tabs{display:flex;border-bottom:1px solid var(--border)}
+.tab{flex:1;padding:10px;text-align:center;font-size:.7rem;font-weight:600;text-transform:uppercase;letter-spacing:1px;color:var(--dim);cursor:pointer;border-bottom:2px solid transparent;transition:.2s}
+.tab.active{color:var(--accent);border-color:var(--accent)}
+.tab:hover{color:var(--text)}
+.panel{flex:1;overflow-y:auto;padding:12px}
+.panel::-webkit-scrollbar{width:4px}
+.panel::-webkit-scrollbar-thumb{background:var(--border);border-radius:2px}
+/* CARDS */
+.card{background:var(--surface2);border:1px solid var(--border);border-radius:8px;padding:12px;margin-bottom:8px;cursor:pointer;transition:.2s}
+.card:hover{border-color:var(--accent);transform:translateY(-1px)}
+.card.selected{border-color:var(--accent);box-shadow:0 0 20px rgba(139,92,246,.15)}
+.card-header{display:flex;align-items:center;gap:8px;margin-bottom:6px}
+.card-icon{font-size:1.2rem}
+.card-id{font-size:.6rem;font-weight:700;color:var(--accent);letter-spacing:1px}
+.card-title{font-size:.85rem;font-weight:600}
+.card-status{font-size:.6rem;padding:2px 8px;border-radius:10px;font-weight:600;display:inline-block;margin-top:4px}
+.s-confirmed,.s-madura,.s-ready{background:rgba(16,185,129,.15);color:var(--green)}
+.s-partial,.s-parcial,.s-ativa{background:rgba(245,158,11,.15);color:var(--yellow)}
+.s-retracted{background:rgba(239,68,68,.15);color:var(--red);text-decoration:line-through}
+.s-em_foco{background:rgba(139,92,246,.15);color:var(--accent)}
+.s-concluida,.s-explorado,.s-draft{background:rgba(100,116,139,.15);color:var(--dim)}
+/* DETAIL */
+.detail-panel{display:none;flex-direction:column;gap:8px}
+.detail-panel.show{display:flex}
+.detail-back{font-size:.7rem;color:var(--accent);cursor:pointer;padding:4px 0}
+.detail-back:hover{text-decoration:underline}
+.detail-title{font-size:1.1rem;font-weight:700}
+.detail-section{font-size:.65rem;font-weight:700;color:var(--dim);text-transform:uppercase;letter-spacing:1px;margin-top:8px}
+.detail-text{font-size:.8rem;line-height:1.5;color:var(--text)}
+.claim-row{display:flex;align-items:center;gap:6px;padding:6px 8px;border-bottom:1px solid var(--border);font-size:.78rem;cursor:pointer;transition:.2s;border-radius:4px;}
+.claim-row:hover{background:rgba(255,255,255,0.05)}
+.claim-dot{width:6px;height:6px;border-radius:50%;flex-shrink:0}
+.retraction-card{background:rgba(239,68,68,.08);border:1px solid rgba(239,68,68,.2);border-radius:6px;padding:8px;font-size:.75rem}
+.retraction-card .r-id{color:var(--red);font-weight:700}
+.next-step{display:flex;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid var(--border)}
+.next-num{width:22px;height:22px;border-radius:50%;background:var(--accent);color:white;font-size:.7rem;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.next-text{font-size:.78rem}
+.next-effort{font-size:.6rem;color:var(--dim)}
+/* MODAL & UI */
+.btn { background: var(--accent); color: #fff; border: none; padding: 6px 12px; border-radius: 6px; font-size: 0.75rem; font-weight: 600; cursor: pointer; transition: 0.2s; }
+.btn:hover { filter: brightness(1.2); }
+.btn-red { background: var(--red); }
+.btn-outline { background: transparent; border: 1px solid var(--border); color: var(--text); }
+.btn-outline:hover { background: var(--surface2); }
+.header-actions { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+/* Filters UI */
+.filters-container { margin-bottom: 16px; padding-bottom: 16px; border-bottom: 1px solid var(--border); }
+#search-input { width: 100%; background: rgba(0,0,0,0.3); border: 1px solid var(--border); padding: 8px 12px; border-radius: 6px; color: var(--text); font-size: 0.8rem; margin-bottom: 8px; font-family: inherit;}
+#search-input:focus { outline: none; border-color: var(--accent); }
+.filter-toggles { display: flex; gap: 6px; }
+.filter-btn { flex: 1; background: var(--surface2); border: 1px solid var(--border); color: var(--dim); padding: 4px; font-size: 0.65rem; border-radius: 4px; cursor: pointer; transition: 0.2s; font-weight: 600; text-transform: uppercase; }
+.filter-btn.active { background: rgba(139, 92, 246, 0.2); color: var(--accent); border-color: var(--accent); }
+
+.modal-backdrop { position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; background: rgba(0,0,0,0.7); display: none; justify-content: center; align-items: center; z-index: 1000; backdrop-filter: blur(4px); }
+.modal-backdrop.show { display: flex; }
+.modal { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 20px; width: 400px; max-width: 90vw; }
+.modal h2 { font-size: 1.1rem; margin-bottom: 16px; color: var(--accent); }
+.form-group { margin-bottom: 12px; }
+.form-group label { display: block; font-size: 0.7rem; color: var(--dim); margin-bottom: 4px; text-transform: uppercase; letter-spacing: 1px; font-weight: 700; }
+.form-group input, .form-group select, .form-group textarea { width: 100%; background: var(--surface2); border: 1px solid var(--border); color: var(--text); padding: 8px; border-radius: 6px; font-family: inherit; font-size: 0.8rem; }
+.form-group input:focus, .form-group select:focus, .form-group textarea:focus { outline: none; border-color: var(--accent); }
+.modal-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 20px; }
+</style>
+</head>
+<body>
+<div id="modal-backdrop" class="modal-backdrop">
+  <div class="modal">
+    <h2 id="modal-title">Novo Claim</h2>
+    <form id="claim-form">
+      <input type="hidden" id="f-mode" value="add">
+      <input type="hidden" id="f-target-id" value="">
+      <div class="form-group" id="group-id">
+        <label>ID do Claim</label>
+        <input type="text" id="f-id" placeholder="C-060" required>
+      </div>
+      <div class="form-group" id="group-text">
+        <label>Texto da Descoberta</label>
+        <textarea id="f-text" rows="2" required></textarea>
+      </div>
+      <div class="form-group" id="group-frontier">
+        <label>Fronteira</label>
+        <select id="f-frontier" required></select>
+      </div>
+      <div class="form-group" id="group-detail">
+        <label>Detalhes (Opcional)</label>
+        <textarea id="f-detail" rows="2"></textarea>
+      </div>
+      <div class="form-group" id="group-status">
+        <label>Status</label>
+        <select id="f-status">
+          <option value="confirmed">Confirmado</option>
+          <option value="partial">Parcial</option>
+        </select>
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-outline" onclick="closeModal()">Cancelar</button>
+        <button type="submit" class="btn">Salvar</button>
+      </div>
+    </form>
+  </div>
+</div>
+<div id="tooltip" class="tooltip"></div>
+<div class="app">
+  <div class="canvas-wrap">
+    <canvas id="graph"></canvas>
+    <div class="canvas-overlay">
+      <h1>🧠 Segundo Cérebro</h1>
+      <p>Laboratório de Pesquisa — Guilherme Farias Lima</p>
+    </div>
+    <div class="legend">
+      <span><span class="dot" style="background:var(--accent)"></span> Objetivo</span>
+      <span><span class="dot" style="background:var(--green)"></span> Confirmado</span>
+      <span><span class="dot" style="background:var(--yellow)"></span> Parcial</span>
+      <span><span class="dot" style="background:var(--red)"></span> Retratado</span>
+      <span><span class="dot" style="background:var(--blue)"></span> Fronteira</span>
+    </div>
+  </div>
+  <div class="sidebar" id="sidebar-left" style="left: 20px; right: auto;">
+    <div class="sidebar-header-drag" id="sidebar-left-drag-handle">:::: VISÃO GERAL ::::</div>
+    <div class="sidebar-content" style="padding: 12px;">
+      <div class="filters-container">
+         <input type="text" id="search-input" placeholder="Buscar no laboratório..." oninput="filterOverview()">
+         <div class="filter-toggles">
+           <button class="filter-btn active" onclick="toggleSection('obj', this)">Objetivos</button>
+           <button class="filter-btn active" onclick="toggleSection('front', this)">Fronteiras</button>
+         </div>
+      </div>
+      <div id="panel-overview"></div>
+    </div>
+  </div>
+  <div class="sidebar" id="sidebar">
+    <div class="sidebar-header-drag" id="sidebar-drag-handle">:::: REGISTROS ::::</div>
+    <div class="sidebar-content">
+      <div style="display:flex;gap:8px;padding-bottom:12px">
+        <button onclick="openSystemDoc('REGISTRY.md')" style="flex:1;background:var(--surface2);color:var(--accent);border:1px solid var(--border);border-radius:6px;padding:6px;cursor:pointer;font-weight:bold;font-size:0.75rem;">📜 REGISTRY</button>
+        <button onclick="openSystemDoc('ROADMAP.md')" style="flex:1;background:var(--surface2);color:var(--accent);border:1px solid var(--border);border-radius:6px;padding:6px;cursor:pointer;font-weight:bold;font-size:0.75rem;">🗺️ ROADMAP</button>
+      </div>
+      <div class="stats-bar">
+      <div class="stat"><div class="val" id="st-claims">0</div><div class="lbl">Claims</div></div>
+      <div class="stat"><div class="val" id="st-confirmed">0</div><div class="lbl">Confirmados</div></div>
+      <div class="stat"><div class="val" id="st-retracted">0</div><div class="lbl">Retratados</div></div>
+    </div>
+    <div class="tabs">
+      <div class="tab active" data-tab="claims">Claims</div>
+      <div class="tab" data-tab="retractions">Retratações</div>
+      <div class="tab" data-tab="proposals">Propostas <span id="prop-count" style="background:var(--accent);color:#000;border-radius:10px;padding:2px 6px;font-size:0.6rem;margin-left:4px">0</span></div>
+    </div>
+    <div class="panel" id="panel-claims" style="display:block"></div>
+    <div class="panel" id="panel-retractions" style="display:none"></div>
+    <div class="panel" id="panel-proposals" style="display:none"></div>
+    <div class="detail-panel" id="detail"></div>
+    </div>
+  </div>
+</div>
+
+<div id="doc-modal" class="modal-overlay" style="display:none">
+  <div class="modal-content doc-modal-content">
+    <div class="header-actions" style="margin-bottom: 20px;"><div class="detail-back" onclick="closeDocModal()" style="display:inline-block;cursor:pointer;color:var(--accent);font-weight:bold;font-size:1.1rem;">← Fechar Documentação</div></div>
+    <div id="doc-modal-body"></div>
+  </div>
+</div>
+
+<script>
+let DATA=null;const C=document.getElementById('graph'),X=C.getContext('2d');
+let nodes=[],edges=[],W,H,selected=null,drag=null,mx=0,my=0,camX=0,camY=0,camZ=1.2;
+let isCentered=false,isPanning=false,lastMouseX=0,lastMouseY=0;
+let hoveredNode=null;const tooltipEl=document.getElementById('tooltip');
+let PROPOSALS=[];
+let currentDocPath = null;
+
+const sidebarEl = document.getElementById('sidebar');
+const dragHandle = document.getElementById('sidebar-drag-handle');
+let isDraggingSidebar = false;
+let sidebarOffsetX = 0, sidebarOffsetY = 0;
+
+dragHandle.onmousedown = e => {
+  isDraggingSidebar = true;
+  const rect = sidebarEl.getBoundingClientRect();
+  sidebarOffsetX = e.clientX - rect.left;
+  sidebarOffsetY = e.clientY - rect.top;
+};
+const sidebarLeftEl = document.getElementById('sidebar-left');
+const dragHandleLeft = document.getElementById('sidebar-left-drag-handle');
+let isDraggingSidebarLeft = false;
+let sidebarLeftOffsetX = 0, sidebarLeftOffsetY = 0;
+
+dragHandleLeft.onmousedown = e => {
+  isDraggingSidebarLeft = true;
+  const rect = sidebarLeftEl.getBoundingClientRect();
+  sidebarLeftOffsetX = e.clientX - rect.left;
+  sidebarLeftOffsetY = e.clientY - rect.top;
+};
+
+window.addEventListener('mousemove', e => {
+  if (isDraggingSidebar) {
+    let tx = e.clientX - sidebarOffsetX;
+    let ty = e.clientY - sidebarOffsetY;
+    tx = Math.max(0, Math.min(window.innerWidth - sidebarEl.offsetWidth, tx));
+    ty = Math.max(0, Math.min(window.innerHeight - sidebarEl.offsetHeight, ty));
+    sidebarEl.style.left = tx + 'px';
+    sidebarEl.style.top = ty + 'px';
+    sidebarEl.style.right = 'auto';
+  }
+  if (isDraggingSidebarLeft) {
+    let tx = e.clientX - sidebarLeftOffsetX;
+    let ty = e.clientY - sidebarLeftOffsetY;
+    tx = Math.max(0, Math.min(window.innerWidth - sidebarLeftEl.offsetWidth, tx));
+    ty = Math.max(0, Math.min(window.innerHeight - sidebarLeftEl.offsetHeight, ty));
+    sidebarLeftEl.style.left = tx + 'px';
+    sidebarLeftEl.style.top = ty + 'px';
+    sidebarLeftEl.style.right = 'auto';
+  }
+});
+window.addEventListener('mouseup', () => { isDraggingSidebar = false; isDraggingSidebarLeft = false; });
+
+let secObj = true, secFront = true;
+function toggleSection(sec, btn) {
+  if(sec==='obj') secObj = !secObj;
+  if(sec==='front') secFront = !secFront;
+  btn.classList.toggle('active');
+  buildSidebar();
+}
+function filterOverview() { buildSidebar(); }
+
+async function init(){
+  try{const p=await fetch('/api/brain/proposals');if(p.ok)PROPOSALS=await p.json()}catch(e){}
+  // 1. Try API (works with npm start server)
+  try{const r=await fetch('/api/brain/graph');if(r.ok)DATA=await r.json()}catch(e){}
+  // 2. Try relative fetch (http-server standalone)
+  if(!DATA)try{const r=await fetch('data/graph.json');DATA=await r.json()}catch(e){}
+  // 3. Fallback: inline data (file:// protocol)
+  if(!DATA){const el=document.getElementById('graph-data');if(el)try{DATA=JSON.parse(el.textContent)}catch(e){}}
+  if(!DATA){document.querySelector('.canvas-overlay p').textContent='Erro: dados não encontrados';return}
+  // Normalize API format to graph format
+  if(DATA.claims && DATA.claims[0] && DATA.claims[0].frontier_id){
+    // Regra de segurança: Se existe uma retratação para a claim, forçamos o status
+    DATA.claims.forEach(c=>{
+      c.frontier=c.frontier_id;
+      if(!c.retraction)c.retraction=c.retraction_id;
+      if(DATA.retractions.some(r => r.claim_id === c.id || r.claimId === c.id)) {
+        c.status = 'retracted';
+      }
+    });
+    DATA.frontiers.forEach(f=>{
+      f.claims=DATA.claims.filter(c=>c.frontier===f.id&&c.status!=='retracted').map(c=>c.id);
+      f.retracted=DATA.claims.filter(c=>c.frontier===f.id&&c.status==='retracted').map(c=>c.id);
+    });
+    DATA.connections.forEach(c=>{c.from=c.from_id;c.to=c.to_id});
+    DATA.next_steps.forEach(n=>{n.frontier=n.frontier_id});
+    if(!DATA.meta)DATA.meta={stats:DATA.stats};
+  }
+  buildGraph();buildSidebar();resize();loop();
+  document.querySelectorAll('.tab').forEach(t=>t.onclick=()=>switchTab(t.dataset.tab));
+  // SSE: real-time updates
+  try{
+    const sse=new EventSource('/api/brain/events');
+    sse.addEventListener('claim_added',e=>{const c=JSON.parse(e.data);DATA.claims.push(c);rebuildAll()});
+    sse.addEventListener('claim_updated',e=>{const u=JSON.parse(e.data);const c=DATA.claims.find(x=>x.id===u.id);if(c)Object.assign(c,u);rebuildAll()});
+    sse.addEventListener('retraction_added',e=>{const r=JSON.parse(e.data);DATA.retractions.push(r);rebuildAll()});
+  }catch(e){}
+}
+function rebuildAll(){buildGraph();buildSidebar()}
+
+function parseNodeDate(node){
+  let dt=node.updated_at||node.date||node.created_at;
+  if(dt){
+    let dStr=dt;
+    if(typeof dStr==='string'&&dStr.length===19&&dStr.includes(' '))dStr=dStr.replace(' ','T')+'Z';
+    const nd=new Date(dStr);
+    if(!isNaN(nd))return nd.getTime();
+  }
+  return null;
+}
+
+function buildGraph(){
+  nodes=[];edges=[];let i=0;
+  const cx=0,cy=0;
+  // Objectives (outer ring)
+  DATA.objectives.forEach((o,j)=>{
+    const a=(j/DATA.objectives.length)*Math.PI*2-Math.PI/2;
+    nodes.push({...o,type:'objective',x:cx+Math.cos(a)*280,y:cy+Math.sin(a)*280,r:28,vx:0,vy:0,parsedDate:parseNodeDate(o)});
+  });
+  // Frontiers (middle ring)
+  DATA.frontiers.forEach((f,j)=>{
+    const a=(j/DATA.frontiers.length)*Math.PI*2-Math.PI/3;
+    nodes.push({...f,type:'frontier',x:cx+Math.cos(a)*150,y:cy+Math.sin(a)*150,r:22,vx:0,vy:0,parsedDate:parseNodeDate(f)});
+  });
+  // Claims (inner cloud)
+  DATA.claims.forEach((c,j)=>{
+    const parent=nodes.find(n=>n.id===(c.frontier_id||c.frontier));
+    const px=parent?parent.x:cx,py=parent?parent.y:cy;
+    const a=Math.random()*Math.PI*2,d=40+Math.random()*60;
+    nodes.push({...c,type:'claim',x:px+Math.cos(a)*d,y:py+Math.sin(a)*d,r:8,vx:0,vy:0,parsedDate:parseNodeDate(c)});
+  });
+  // Edges
+  DATA.connections.forEach(c=>{edges.push({from:c.from,to:c.to,type:c.type,label:c.label||''})});
+  // Frontier→Claim edges
+  DATA.frontiers.forEach(f=>{
+    [...(f.claims||[]),...(f.retracted||[])].forEach(cid=>{edges.push({from:f.id,to:cid,type:'contains'})});
+  });
+}
+
+function buildSidebar(){
+  const s=DATA.meta.stats;
+  document.getElementById('st-claims').textContent=DATA.claims.length;
+  document.getElementById('st-confirmed').textContent=s.claims_confirmed;
+  document.getElementById('st-retracted').textContent=s.retractions_total;
+  // Overview
+  const term = (document.getElementById('search-input')?.value || '').toLowerCase();
+  let h='';
+  if(secObj){
+    const objs = DATA.objectives.filter(o => !term || o.title.toLowerCase().includes(term) || o.id.toLowerCase().includes(term));
+    if(objs.length){
+      h+='<div style="font-size:.75rem;color:var(--dim);margin-bottom:8px">OBJETIVOS</div>';
+      objs.forEach(o=>{h+=cardHTML(o,'objective')});
+    }
+  }
+  if(secFront){
+    const fronts = DATA.frontiers.filter(f => !term || f.title.toLowerCase().includes(term) || f.id.toLowerCase().includes(term));
+    if(fronts.length){
+      h+='<div style="font-size:.75rem;color:var(--dim);margin:12px 0 8px">FRONTEIRAS</div>';
+      fronts.forEach(f=>{h+=cardHTML(f,'frontier')});
+    }
+  }
+
+  document.getElementById('panel-overview').innerHTML=h;
+  let ch='<div class="header-actions"><span style="font-size:.8rem;color:var(--dim);font-weight:700;letter-spacing:1px">REGISTROS</span></div>';
+  DATA.frontiers.forEach(f=>{
+    ch+=`<div style="font-size:.7rem;color:${f.color};font-weight:700;margin:10px 0 4px">${f.icon} ${f.title}</div>`;
+    DATA.claims.filter(c=>(c.frontier_id||c.frontier)===f.id).forEach(c=>{
+      const col=c.status==='retracted'?'var(--red)':c.status==='partial'?'var(--yellow)':'var(--green)';
+      let extraStyle = '';
+      let pDate = parseNodeDate(c);
+      if(pDate && c.status !== 'retracted'){
+        let ageHours = (Date.now() - pDate) / (1000 * 60 * 60);
+        if(ageHours >= 0 && ageHours <= 24){
+          let intensity = 1 - (ageHours / 24);
+          extraStyle = `border-left: 2px solid rgba(255,215,0,${intensity}); padding-left: 6px; background: rgba(255,215,0,${intensity * 0.05});`;
+        }
+      }
+      ch+=`<div class="claim-row" data-id="${c.id}" onmouseenter="listHover('${c.id}', event)" onmousemove="listMove(event)" onmouseleave="listLeave()" ondblclick="openClaimDoc('${c.id}')" style="${extraStyle}"><span class="claim-dot" style="background:${col}"></span><b style="color:var(--dim);min-width:40px">${c.id}</b><span${c.status==='retracted'?' style="text-decoration:line-through;color:var(--red)"':''}>${c.text}</span></div>`;
+    });
+  });
+  document.getElementById('panel-claims').innerHTML=ch;
+  // Retractions
+  let rh='<div style="font-size:.8rem;color:var(--red);font-weight:700;margin-bottom:8px">⚠️ 8 Retratações Formais</div><div style="font-size:.7rem;color:var(--dim);margin-bottom:12px">Taxa de sobrevivência Red Team: 23%</div>';
+  DATA.retractions.forEach(r=>{
+    rh+=`<div class="retraction-card" style="margin-bottom:6px"><span class="r-id">${r.id}</span> · <span style="text-decoration:line-through">${r.claim_text || r.claim}</span><br><span style="color:var(--dim)">${r.reason}</span></div>`;
+  });
+  document.getElementById('panel-retractions').innerHTML=rh;
+  // Proposals
+  buildProposals();
+  // Click handlers
+  document.querySelectorAll('.card').forEach(c=>c.onclick=()=>showDetail(c.dataset.id));
+}
+
+function buildProposals(){
+  const countEl = document.getElementById('prop-count');
+  if(countEl) countEl.textContent = PROPOSALS.length;
+  let ph = '';
+  if(PROPOSALS.length === 0){
+    ph = '<div style="padding:20px;text-align:center;color:var(--dim);font-size:0.8rem">Nenhuma proposta pendente.</div>';
+  } else {
+    PROPOSALS.forEach(p => {
+      let isRet = p.type === 'retraction';
+      ph += `<div class="card" style="border-left: 3px solid ${isRet ? 'var(--red)' : 'var(--accent)'}">
+        <div style="font-size:0.7rem;color:var(--dim)">📁 ${p.dir}</div>
+        <div style="font-weight:bold;margin:4px 0">${p.text || p.claim_text || 'Sem título'}</div>
+        <div style="font-size:0.75rem;margin-bottom:8px">${p.detail || p.reason || ''}</div>
+        <div style="display:flex;gap:6px">
+          <button style="flex:1;background:var(--green);color:#000;border:none;border-radius:4px;padding:4px;cursor:pointer;font-weight:bold" onclick='approveProposal(${JSON.stringify(p.dir)})'>✅ Aprovar</button>
+          <button style="flex:1;background:var(--bg-3);color:var(--text);border:none;border-radius:4px;padding:4px;cursor:pointer" onclick='rejectProposal(${JSON.stringify(p.dir)})'>❌ Rejeitar</button>
+        </div>
+      </div>`;
+    });
+  }
+  document.getElementById('panel-proposals').innerHTML = ph;
+}
+
+async function approveProposal(dir){
+  const p = PROPOSALS.find(x => x.dir === dir);
+  if(!p) return;
+  const isRet = p.type === 'retraction';
+  const ep = isRet ? '/api/brain/retractions' : '/api/brain/claims';
+  try {
+    await fetch(ep, { method: 'POST', body: JSON.stringify(p) });
+    await fetch('/api/brain/proposals/archive', { method: 'POST', body: JSON.stringify({ dir, status: 'approved' }) });
+    PROPOSALS = PROPOSALS.filter(x => x.dir !== dir);
+    buildProposals();
+  } catch(e) { alert('Erro ao aprovar proposta: ' + e.message); }
+}
+
+async function rejectProposal(dir){
+  try {
+    await fetch('/api/brain/proposals/archive', { method: 'POST', body: JSON.stringify({ dir, status: 'rejected' }) });
+    PROPOSALS = PROPOSALS.filter(x => x.dir !== dir);
+    buildProposals();
+  } catch(e) { alert('Erro ao rejeitar proposta: ' + e.message); }
+}
+
+function cardHTML(item,type){
+  const st=item.status||'';
+  return`<div class="card" data-id="${item.id}"><div class="card-header"><span class="card-icon">${item.icon||''}</span><span class="card-id">${item.id}</span></div><div class="card-title">${item.title}</div><span class="card-status s-${st}">${st.replace('_',' ')}</span></div>`;
+}
+
+function showDetail(id){
+  const node=nodes.find(n=>n.id===id);if(!node)return;
+  selected=id;
+  const d=document.getElementById('detail');
+  let h=`<div class="header-actions"><div class="detail-back" onclick="hideDetail()">← Voltar</div></div>`;
+  h+=`<div style="font-size:1.6rem">${node.icon||'📌'}</div>`;
+  h+=`<div class="detail-title">${node.title||node.text}</div>`;
+  h+=`<div style="display:flex;align-items:center;margin-top:4px"><span class="card-status s-${node.status}">${(node.status||'').replace('_',' ')}</span>`;
+  let dt = node.updated_at || node.date || node.created_at;
+  if(dt) h+=`<span style="font-size:0.65rem;color:var(--dim);margin-left:8px">🕒 ${formatDate(dt)}</span>`;
+  h+=`</div>`;
+  if(node.detail)h+=`<div class="detail-section">Detalhe</div><div class="detail-text">${node.detail}</div>`;
+  if(node.type==='frontier'||node.type==='objective'){
+    const claims=DATA.claims.filter(c=>(c.frontier_id||c.frontier)===id||(node.frontiers||[]).includes(c.frontier_id||c.frontier));
+    if(claims.length){
+      h+=`<div class="detail-section">Claims (${claims.length})</div>`;
+      claims.forEach(c=>{
+        const col=c.status==='retracted'?'var(--red)':c.status==='partial'?'var(--yellow)':'var(--green)';
+        h+=`<div class="claim-row" onclick="showDetail('${c.id}')"><span class="claim-dot" style="background:${col}"></span><b style="color:var(--dim)">${c.id}</b><span${c.status==='retracted'?' style="text-decoration:line-through;color:var(--red)"':''}>${c.text}</span></div>`;
+      });
+    }
+  }
+  if(node.retraction){
+    const r=DATA.retractions.find(r=>r.id===node.retraction);
+    if(r)h+=`<div class="detail-section">Retratação</div><div class="retraction-card"><span class="r-id">${r.id}</span><br>${r.reason}</div>`;
+  }
+  d.innerHTML=h;d.classList.add('show');
+  document.querySelectorAll('.panel').forEach(p=>p.style.display='none');
+}
+
+function hideDetail(){
+  selected=null;document.getElementById('detail').classList.remove('show');
+  switchTab(document.querySelector('.tab.active').dataset.tab);
+}
+
+function switchTab(tab){
+  document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('active',t.dataset.tab===tab));
+  document.querySelectorAll('.panel').forEach(p=>p.style.display='none');
+  document.getElementById('detail').classList.remove('show');
+  const panel = document.getElementById('panel-'+tab);
+  if(panel) panel.style.display='block';
+}
+
+async function openClaimDoc(id) {
+  try {
+    const res = await fetch(`/api/brain/claims/${id}/doc`);
+    if(!res.ok) throw new Error('Falha na API');
+    const docs = await res.json();
+    if(docs.length === 0) {
+      alert("Nenhuma documentação em Markdown encontrada para este nodo.");
+      return;
+    }
+    const doc = docs[0]; 
+    if (doc.path === currentDocPath) {
+      showDetail(id);
+      alert(`O claim ${id} está documentado exatamente neste arquivo que você já está lendo. O painel lateral direito foi atualizado com os dados dele.`);
+      return;
+    }
+    currentDocPath = doc.path;
+    let parsedHtml = marked.parse(doc.content);
+    // Parse Obsidian links para arquivos
+    parsedHtml = parsedHtml.replace(/\[\[([^\]]+\.[a-zA-Z0-9]+)\]\]/g, `<a href="#" onclick="openFileDoc('$1'); return false;" style="color:var(--accent);font-weight:bold">📄 $1</a>`);
+    // Parse Obsidian links para claims
+    parsedHtml = parsedHtml.replace(/\[\[(C-\d+)\]\]/g, `<a href="#" onclick="openClaimDoc('$1'); return false;" style="color:var(--accent);font-weight:bold">[[$1]]</a>`);
+    
+    let html = `
+      <div style="font-size:1.1rem; margin-bottom: 20px; color:var(--dim)">📄 Origem: ${doc.path}</div>
+      <div class="markdown-body" style="font-size:1.05rem; line-height:1.7; color:var(--text); padding-bottom:40px;">
+        ${parsedHtml}
+      </div>
+    `;
+    
+    document.getElementById('doc-modal-body').innerHTML = html;
+    document.getElementById('doc-modal').style.display = 'flex';
+  } catch(e) {
+    alert("Erro ao carregar documentação: " + e.message);
+  }
+}
+
+async function openSystemDoc(name) {
+  try {
+    const res = await fetch(`/api/brain/system-docs/${name}`);
+    if(!res.ok) throw new Error('Documento não encontrado');
+    const doc = await res.json();
+    currentDocPath = doc.path;
+    let parsedHtml = marked.parse(doc.content);
+    // Parse Obsidian links para arquivos
+    parsedHtml = parsedHtml.replace(/\[\[([^\]]+\.[a-zA-Z0-9]+)\]\]/g, `<a href="#" onclick="openFileDoc('$1'); return false;" style="color:var(--accent);font-weight:bold">📄 $1</a>`);
+    // Parse Obsidian links para claims
+    parsedHtml = parsedHtml.replace(/\[\[(C-\d+)\]\]/g, `<a href="#" onclick="openClaimDoc('$1'); return false;" style="color:var(--accent);font-weight:bold">[[$1]]</a>`);
+    
+    let html = `
+      <div style="font-size:1.1rem; margin-bottom: 20px; color:var(--dim)">📄 Sistema: ${doc.path}</div>
+      <div class="markdown-body" style="font-size:1.05rem; line-height:1.7; color:var(--text); padding-bottom:40px;">
+        ${parsedHtml}
+      </div>
+    `;
+    document.getElementById('doc-modal-body').innerHTML = html;
+    document.getElementById('doc-modal').style.display = 'flex';
+  } catch(e) {
+    alert("Erro ao carregar documento: " + e.message);
+  }
+}
+
+async function openFileDoc(name) {
+  try {
+    const res = await fetch(`/api/brain/find-doc?name=${encodeURIComponent(name)}`);
+    if(!res.ok) throw new Error('Arquivo não encontrado no Cérebro');
+    const doc = await res.json();
+    currentDocPath = doc.path;
+    let parsedHtml;
+    if (name.endsWith('.md')) {
+        parsedHtml = marked.parse(doc.content);
+        parsedHtml = parsedHtml.replace(/\[\[([^\]]+\.[a-zA-Z0-9]+)\]\]/g, `<a href="#" onclick="openFileDoc('$1'); return false;" style="color:var(--accent);font-weight:bold">📄 $1</a>`);
+        parsedHtml = parsedHtml.replace(/\[\[(C-\d+)\]\]/g, `<a href="#" onclick="openClaimDoc('$1'); return false;" style="color:var(--accent);font-weight:bold">[[$1]]</a>`);
+    } else {
+        const ext = name.split('.').pop();
+        parsedHtml = marked.parse(`\`\`\`${ext}\n${doc.content}\n\`\`\``);
+    }
+    
+    let html = `
+      <div style="font-size:1.1rem; margin-bottom: 20px; color:var(--dim)">📄 Arquivo: ${doc.path}</div>
+      <div class="markdown-body" style="font-size:1.05rem; line-height:1.7; color:var(--text); padding-bottom:40px;">
+        ${parsedHtml}
+      </div>
+    `;
+    document.getElementById('doc-modal-body').innerHTML = html;
+    document.getElementById('doc-modal').style.display = 'flex';
+  } catch(e) {
+    alert("Erro ao abrir arquivo: " + e.message);
+  }
+}
+
+function closeDocModal() {
+  document.getElementById('doc-modal').style.display = 'none';
+  document.getElementById('doc-modal-body').innerHTML = '';
+  currentDocPath = null;
+}
+
+function resize(){
+  W=C.width=C.parentElement.clientWidth*2;
+  H=C.height=C.parentElement.clientHeight*2;
+  C.style.width=C.parentElement.clientWidth+'px';
+  C.style.height=C.parentElement.clientHeight+'px';
+  if(!isCentered){
+    camX = W/2/camZ;
+    camY = H/2/camZ;
+    isCentered = true;
+  }
+}
+window.onresize=resize;
+
+function physics(){
+  const dt=.3;
+  nodes.forEach(a=>{
+    nodes.forEach(b=>{
+      if(a===b)return;
+      let dx=a.x-b.x,dy=a.y-b.y,d=Math.sqrt(dx*dx+dy*dy)||1;
+      const minD=a.r+b.r+20,f=d<minD?(minD-d)*0.05:0;
+      a.vx+=dx/d*f;a.vy+=dy/d*f;
+    });
+  });
+  edges.forEach(e=>{
+    const a=nodes.find(n=>n.id===e.from),b=nodes.find(n=>n.id===e.to);
+    if(!a||!b)return;
+    const dx=b.x-a.x,dy=b.y-a.y,d=Math.sqrt(dx*dx+dy*dy)||1;
+    const target=e.type==='contains'?60:180,f=(d-target)*0.002;
+    a.vx+=dx/d*f;a.vy+=dy/d*f;b.vx-=dx/d*f;b.vy-=dy/d*f;
+  });
+  nodes.forEach(n=>{n.vx*=.9;n.vy*=.9;n.x+=n.vx*dt;n.y+=n.vy*dt});
+}
+
+function draw(){
+  X.clearRect(0,0,W,H);X.save();X.scale(camZ,camZ);X.translate(camX,camY);
+  
+  let activeNodes = new Set(), activeEdges = new Set();
+  if (selected) {
+    activeNodes.add(selected);
+    edges.forEach(e => {
+      if (e.from === selected || e.to === selected) {
+        activeEdges.add(e);
+        activeNodes.add(e.from);
+        activeNodes.add(e.to);
+      }
+    });
+  }
+  
+  // Edges
+  edges.forEach(e=>{
+    const a=nodes.find(n=>n.id===e.from),b=nodes.find(n=>n.id===e.to);
+    if(!a||!b)return;
+    const isAct = selected ? activeEdges.has(e) : true;
+    
+    X.beginPath();X.moveTo(a.x*2,a.y*2);X.lineTo(b.x*2,b.y*2);
+    let alpha = isAct ? (e.type==='contains'?0.5:0.9) : 0.05;
+    if(!selected) alpha = e.type==='contains'?0.15:0.3;
+    
+    X.strokeStyle=e.type==='contains'?`rgba(100,116,139,${alpha})`:e.type==='caused_retraction'?`rgba(239,68,68,${alpha})`:`rgba(139,92,246,${alpha})`;
+    X.lineWidth=(e.type==='contains'?1:2) * (isAct && selected ? 1.5 : 1);
+    X.stroke();
+  });
+  // Nodes
+  nodes.forEach(n=>{
+    const isAct = selected ? activeNodes.has(n.id) : true;
+    const s=n.id===selected?1.3:(isAct?1.05:1);
+    const r=n.r*2*s;
+    const alphaN = isAct ? 1 : 0.15;
+    
+    X.beginPath();X.arc(n.x*2,n.y*2,r,0,Math.PI*2);
+    const c=n.status==='retracted'?'239,68,68':n.type==='objective'?'139,92,246':n.type==='frontier'?n.color?hexToRgb(n.color):'59,130,246':'16,185,129';
+    const grd=X.createRadialGradient(n.x*2,n.y*2,0,n.x*2,n.y*2,r);
+    grd.addColorStop(0,`rgba(${c},${0.9*alphaN})`);grd.addColorStop(1,`rgba(${c},${0.4*alphaN})`);
+    X.fillStyle=grd;X.fill();
+    
+    let isSelected = n.id===selected;
+    let drawnStroke = false;
+    if(n.parsedDate) {
+      let ageHours = (Date.now() - n.parsedDate) / (1000 * 60 * 60);
+      if (ageHours < 0) ageHours = 0;
+      if (ageHours <= 24) {
+        let intensity = ageHours <= 1 ? 1 : 1 - ((ageHours - 1) / 23);
+        let pulse = ageHours <= 1 ? (Math.sin(Date.now() / 200) * 0.5 + 0.5) : 0;
+        X.shadowColor = `rgba(255, 215, 0, ${intensity * alphaN})`;
+        X.shadowBlur = (15 + pulse * 10) * intensity;
+        X.strokeStyle = `rgba(255, 215, 0, ${intensity * alphaN})`;
+        X.lineWidth = isSelected ? 3 : 1.5 + (0.5 * intensity) + pulse * 1;
+        X.stroke();
+        X.shadowBlur = 0;
+        drawnStroke = true;
+      }
+    }
+    if(isSelected && !drawnStroke){X.strokeStyle=`rgba(${c},1)`;X.lineWidth=3;X.stroke()}
+    
+    // Label
+    X.fillStyle=`rgba(255,255,255,${alphaN})`;
+    X.font=`${n.type==='claim'?'bold 14px':'bold 18px'} Inter`;X.textAlign='center';X.textBaseline='middle';
+    if(n.type!=='claim')X.fillText(n.icon||'',n.x*2,n.y*2-6);
+    X.font=`bold ${n.type==='claim'?10:11}px Inter`;X.fillText(n.id,n.x*2,n.y*2+(n.type==='claim'?0:10));
+  });
+  X.restore();
+}
+
+function hexToRgb(h){const r=parseInt(h.slice(1,3),16),g=parseInt(h.slice(3,5),16),b=parseInt(h.slice(5,7),16);return`${r},${g},${b}`}
+function formatDate(str) {
+  if(!str) return '';
+  let dStr = str;
+  if(str.length === 19 && str.includes(' ')) dStr = str.replace(' ', 'T') + 'Z';
+  const d = new Date(dStr);
+  if(isNaN(d)) return str;
+  return d.toLocaleDateString('pt-BR') + (str.length > 10 ? ' às ' + d.toLocaleTimeString('pt-BR', {hour:'2-digit', minute:'2-digit'}) : '');
+}
+
+function loop(){physics();draw();requestAnimationFrame(loop)}
+
+function showNodeTooltip(hit, e) {
+  let c = hit.status==='retracted'?'var(--red)':hit.status==='partial'?'var(--yellow)':'var(--green)';
+  if(hit.type==='objective') c='var(--accent)';
+  if(hit.type==='frontier') c='var(--blue)';
+  let h = `<h3><span style="font-size:1.2rem">${hit.icon||'📌'}</span> ${hit.title||hit.id}</h3>`;
+  if(hit.text) h += `<p style="color:var(--text);font-weight:600;margin:6px 0">${hit.text}</p>`;
+  if(hit.detail) h += `<p>${hit.detail}</p>`;
+  let dt = hit.updated_at || hit.date || hit.created_at;
+  if(dt) h += `<p style="font-size:0.65rem;color:var(--dim);margin-top:6px;display:flex;align-items:center;gap:4px">🕒 ${formatDate(dt)}</p>`;
+  h += `<span class="badge" style="background:${c}22;color:${c}">${(hit.status||'').replace('_',' ').toUpperCase()}</span>`;
+  tooltipEl.innerHTML = h;
+  tooltipEl.classList.add('visible');
+  positionTooltip(e);
+}
+function hideNodeTooltip() {
+  tooltipEl.classList.remove('visible');
+}
+function positionTooltip(e) {
+  if(!e) return;
+  let tx = e.clientX + 20, ty = e.clientY + 20;
+  if(tx + 340 > window.innerWidth) tx = e.clientX - 340;
+  if(ty + tooltipEl.offsetHeight > window.innerHeight) ty = e.clientY - tooltipEl.offsetHeight - 20;
+  tooltipEl.style.left = tx + 'px';
+  tooltipEl.style.top = ty + 'px';
+}
+function listHover(id, e) {
+  const hit = nodes.find(n => n.id === id);
+  if(hit) {
+    selected = id;
+    hoveredNode = hit;
+    showNodeTooltip(hit, e);
+  }
+}
+function listMove(e) {
+  if(hoveredNode) positionTooltip(e);
+}
+function listLeave() {
+  selected = null;
+  hoveredNode = null;
+  hideNodeTooltip();
+}
+
+// Mouse
+C.onmousedown=e=>{
+  const rect=C.getBoundingClientRect();
+  const px=(e.clientX-rect.left)*2, py=(e.clientY-rect.top)*2;
+  const mx2=px/camZ-camX, my2=py/camZ-camY;
+  const hit=nodes.find(n=>Math.hypot(n.x*2-mx2,n.y*2-my2)<n.r*2.5);
+  if(hit){drag=hit;showDetail(hit.id);}
+  else{isPanning=true;lastMouseX=px;lastMouseY=py;}
+};
+C.onmousemove=e=>{
+  const rect=C.getBoundingClientRect();
+  const px=(e.clientX-rect.left)*2, py=(e.clientY-rect.top)*2;
+  const mx2=px/camZ-camX, my2=py/camZ-camY;
+  
+  if(drag){
+    drag.x=(mx2)/2;drag.y=(my2)/2;drag.vx=0;drag.vy=0;
+    hideNodeTooltip();
+  }
+  else if(isPanning){
+    camX+=(px-lastMouseX)/camZ;camY+=(py-lastMouseY)/camZ;lastMouseX=px;lastMouseY=py;
+    hideNodeTooltip();
+  } else {
+    const hit=nodes.find(n=>Math.hypot(n.x*2-mx2,n.y*2-my2)<n.r*2.5);
+    if(hit !== hoveredNode){
+      hoveredNode = hit;
+      C.style.cursor = hit ? 'pointer' : 'grab';
+      if(hit){
+        showNodeTooltip(hit, e);
+      } else {
+        hideNodeTooltip();
+      }
+    }
+  }
+  
+  if(hoveredNode && tooltipEl.classList.contains('visible')){
+    positionTooltip(e);
+  }
+};
+C.onmouseup=()=>{drag=null;isPanning=false;};
+C.onwheel=e=>{
+  e.preventDefault();
+  const rect=C.getBoundingClientRect();
+  const px=(e.clientX-rect.left)*2, py=(e.clientY-rect.top)*2;
+  const zoom=e.deltaY<0?1.1:0.9;
+  const newCamZ=camZ*zoom;
+  camX=px/newCamZ-(px/camZ-camX);
+  camY=py/newCamZ-(py/camZ-camY);
+  camZ=newCamZ;
+};
+
+function openAddClaim(){
+  document.getElementById('modal-title').textContent = 'Novo Claim';
+  document.getElementById('f-mode').value = 'add';
+  document.getElementById('group-id').style.display = 'block';
+  document.getElementById('group-text').style.display = 'block';
+  document.getElementById('group-frontier').style.display = 'block';
+  document.getElementById('group-detail').style.display = 'block';
+  document.getElementById('group-status').style.display = 'block';
+  
+  const sel = document.getElementById('f-frontier');
+  sel.innerHTML = '';
+  DATA.frontiers.forEach(f => { sel.innerHTML += `<option value="${f.id}">${f.id} - ${f.title}</option>`; });
+  
+  const nextId = 'C-' + String(DATA.claims.length + 1).padStart(3, '0');
+  document.getElementById('f-id').value = nextId;
+  document.getElementById('f-text').value = '';
+  document.getElementById('f-detail').value = '';
+  
+  document.getElementById('modal-backdrop').classList.add('show');
+}
+
+function closeModal(){
+  document.getElementById('modal-backdrop').classList.remove('show');
+}
+
+document.getElementById('claim-form').onsubmit = async (e) => {
+  e.preventDefault();
+  const mode = document.getElementById('f-mode').value;
+  
+  if (mode === 'add') {
+    const claim = {
+      id: document.getElementById('f-id').value,
+      text: document.getElementById('f-text').value,
+      frontier_id: document.getElementById('f-frontier').value,
+      detail: document.getElementById('f-detail').value,
+      status: document.getElementById('f-status').value
+    };
+    await fetch('/api/brain/claims', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(claim)
+    });
+  }
+  
+  closeModal();
+};
+
+init();
+</script>
+<script id="graph-data" type="application/json">{
+  "meta": {
+    "title": "Segundo Cérebro — Laboratório de Pesquisa",
+    "author": "Guilherme Farias Lima",
+    "institution": "Cientista da Computação — UFPA",
+    "updated": "2026-05-16",
+    "stats": {
+      "objectives": 6,
+      "frontiers": 6,
+      "claims_confirmed": 21,
+      "claims_partial": 1,
+      "claims_retracted": 3,
+      "retractions_total": 8,
+      "completed_research": 7,
+      "articles": 11,
+      "programs": 100,
+      "primes_tested": 50847534,
+      "max_scale": "1e18",
+      "red_team_survival": "23%"
+    }
+  },
+  "objectives": [
+    { "id": "O-01", "title": "Geração de Primos", "status": "madura", "icon": "⚡", "color": "#10b981", "frontiers": ["F-01"] },
+    { "id": "O-02", "title": "Verificação de Primalidade", "status": "concluida", "icon": "✔️", "color": "#6b7280", "frontiers": [] },
+    { "id": "O-03", "title": "Fatoração de Semiprimos", "status": "explorado", "icon": "🔑", "color": "#6b7280", "frontiers": [] },
+    { "id": "O-04", "title": "ECDLP e Curvas Elípticas", "status": "ativa", "icon": "🔐", "color": "#f59e0b", "frontiers": ["F-02", "F-03"] },
+    { "id": "O-05", "title": "Física e Termodinâmica", "status": "madura", "icon": "🌡️", "color": "#10b981", "frontiers": ["F-05"] },
+    { "id": "O-06", "title": "Hipótese de Riemann", "status": "em_foco", "icon": "🎯", "color": "#8b5cf6", "frontiers": ["F-04", "F-05", "F-06"] }
+  ],
+  "frontiers": [
+    { "id": "F-01", "title": "Uniformidade Tensorial", "status": "madura", "color": "#10b981", "icon": "📐", "claims": ["C-001", "C-002", "C-003"], "retracted": ["C-004"] },
+    { "id": "F-02", "title": "Curvas Elípticas & CM", "status": "madura", "color": "#3b82f6", "icon": "📈", "claims": ["C-010", "C-011", "C-012", "C-013", "C-014", "C-015"], "retracted": [] },
+    { "id": "F-03", "title": "NP × Bacias CRT", "status": "ativa", "color": "#f59e0b", "icon": "🔀", "claims": ["C-020"], "retracted": [] },
+    { "id": "F-04", "title": "Ponte Mat ↔ CS", "status": "parcial", "color": "#ef4444", "icon": "🌉", "claims": ["C-030", "C-031", "C-032", "C-033"], "retracted": ["C-034"] },
+    { "id": "F-05", "title": "Teoria RH", "status": "em_foco", "color": "#8b5cf6", "icon": "🎯", "claims": ["C-040", "C-041", "C-042", "C-043", "C-044", "C-045"], "retracted": ["C-046"] },
+    { "id": "F-06", "title": "Primos Gaps", "status": "madura", "color": "#06b6d4", "icon": "📊", "claims": ["C-050", "C-051"], "retracted": [] }
+  ],
+  "claims": [
+    { "id": "C-001", "text": "R_k → 2 subcrítico (gap 0.4%)", "status": "confirmed", "frontier": "F-01", "date": "2026-05-14", "detail": "R_k(k=8)=1.9958, convergência monotônica para 2" },
+    { "id": "C-002", "text": "OFF_k = 0 para todo k testado", "status": "confirmed", "frontier": "F-01", "date": "2026-05-14", "detail": "Decorrelação exata via CRT" },
+    { "id": "C-003", "text": "Cadeia CRT→Gauss→Exp→C_k~k·log(k)", "status": "confirmed", "frontier": "F-01", "date": "2026-05-14", "detail": "Prova completa do 4º momento" },
+    { "id": "C-004", "text": "C_k = O(k) forte", "status": "retracted", "frontier": "F-01", "retraction": "R-04", "date": "2026-05", "detail": "Red team: β=1.38, corrigido para k·log(k)" },
+    { "id": "C-010", "text": "Lei do Ressonador (-D/q)", "status": "confirmed", "frontier": "F-02", "date": "2026-05-14", "detail": "664K primos, 0 falhas, O/E=1.80 para quadráticos, 0.69 para não-quadráticos" },
+    { "id": "C-011", "text": "K_crit(R)=4, K_crit(N)=3, Δ=1", "status": "confirmed", "frontier": "F-02", "date": "2026-05-15", "detail": "Transição NP×CM universal" },
+    { "id": "C-012", "text": "Σa_p/√p é soma correta para M₂", "status": "confirmed", "frontier": "F-02", "date": "2026-05-16", "detail": "3 somas comparadas: Σa_p·log(p)→θ=1.5, Σa_p→θ=1.4, Σa_p/√p→θ=0.92" },
+    { "id": "C-013", "text": "θ_EC = 0.894, drift logarítmico", "status": "partial", "frontier": "F-02", "date": "2026-05-14", "detail": "Detrend linear insuficiente, drift residual é C·log(X)" },
+    { "id": "C-014", "text": "Schoof O(log⁵p) nativo C++", "status": "confirmed", "frontier": "F-02", "date": "2026-05-13", "detail": "__int128, 17ms/primo a p~10¹⁰, 20× vs JS" },
+    { "id": "C-015", "text": "Sato-Tate: genéricas → semicírculo", "status": "confirmed", "frontier": "F-02", "date": "2026-05-13", "detail": "CM→distorção mod 3, genéricas→semicírculo perfeito" },
+    { "id": "C-020", "text": "NP×CM: Ressonador governa SAT→UNSAT", "status": "confirmed", "frontier": "F-03", "date": "2026-05-15", "detail": "Ratio R/N geom: 1.38→1.93→2.92→3.63→∞" },
+    { "id": "C-030", "text": "Simpson Paradox na dispersão", "status": "confirmed", "frontier": "F-04", "date": "2026-05-15", "detail": "Faixa [0,10M] infla dispersão 3-40×" },
+    { "id": "C-031", "text": "Sub-Poisson a X fixo (>10M)", "status": "confirmed", "frontier": "F-04", "date": "2026-05-15", "detail": "Dispersão < 1 para todo H até 500K, 3 faixas testadas" },
+    { "id": "C-032", "text": "Dispersão decresce monotonicamente", "status": "confirmed", "frontier": "F-04", "date": "2026-05-16", "detail": "dispersao_v2.cpp com drift corrigido" },
+    { "id": "C-033", "text": "S₂(d) cancelamento par/ímpar 99.8%", "status": "confirmed", "frontier": "F-04", "date": "2026-05-15", "detail": "Pair correlation com estrutura CRT" },
+    { "id": "C-034", "text": "disp_min = 1-6/π²", "status": "retracted", "frontier": "F-04", "retraction": "R-08", "date": "2026-05-16", "detail": "Drift ln(x) + confirmation bias" },
+    { "id": "C-040", "text": "θ(ψ-x) ≈ 0.503 (M₂, 5 décadas)", "status": "confirmed", "frontier": "F-05", "date": "2026-05", "detail": "10⁶–10¹¹, consistente com RH (θ=0.5)" },
+    { "id": "C-041", "text": "Nicolas: 0 violações / 50.8M", "status": "confirmed", "frontier": "F-05", "date": "2026-05", "detail": "σ(n) > e^γ·n·ln(ln(n)) para todo n testado" },
+    { "id": "C-042", "text": "100K zeros Odlyzko reconstrução", "status": "confirmed", "frontier": "F-05", "date": "2026-05", "detail": "Reconstrução espectral completa da fórmula explícita" },
+    { "id": "C-043", "text": "R_crivo = -0.034 (GUE)", "status": "confirmed", "frontier": "F-05", "date": "2026-05", "detail": "Assinatura GUE irredutível no crivo" },
+    { "id": "C-044", "text": "4 Leis Termodinâmicas Primorial", "status": "confirmed", "frontier": "F-05", "date": "2026-05", "detail": "Framework termodinâmico completo" },
+    { "id": "C-045", "text": "6 equivalências RH validadas", "status": "confirmed", "frontier": "F-05", "date": "2026-05", "detail": "Zero violações em todas as equivalências" },
+    { "id": "C-046", "text": "CLT → |π-li| bounded → RH", "status": "retracted", "frontier": "F-05", "retraction": "R-03", "date": "2026-05", "detail": "π-li dominado por zeros de ζ(s), não por CLT" },
+    { "id": "C-050", "text": "Gaps: Poisson × S₂ (não GUE)", "status": "confirmed", "frontier": "F-06", "date": "2026-05", "detail": "Number variance Σ²(L) linear, refuta GUE" },
+    { "id": "C-051", "text": "Σ²(L) linear → refuta GUE", "status": "confirmed", "frontier": "F-06", "date": "2026-05", "detail": "Poisson corrigido por Hardy-Littlewood S₂(d)" }
+  ],
+  "retractions": [
+    { "id": "R-01", "claim": "δ>0 é viés de seleção", "reason": "δ_seleção = 0 exato; viés é floor() + p ímpar", "date": "2026-05" },
+    { "id": "R-02", "claim": "δ→0 ⟹ Cramér", "reason": "δ→0 é trivial (convergência floor)", "date": "2026-05" },
+    { "id": "R-03", "claim": "CLT → |π-li| bounded → RH", "reason": "π-li dominado por zeros, não CLT", "claimId": "C-046", "date": "2026-05" },
+    { "id": "R-04", "claim": "C_k = O(k) forte", "reason": "Red team: β=1.38 → k·log(k)", "claimId": "C-004", "date": "2026-05" },
+    { "id": "R-05", "claim": "I.M. 67× log-space", "reason": "99.8% artefato de discretização", "date": "2026-05" },
+    { "id": "R-06", "claim": "5.38M primos em 10¹²", "reason": "Fabricado — correto: 3.62M", "date": "2026-05" },
+    { "id": "R-07", "claim": "Gaps seguem GUE", "reason": "Σ²(L) linear, não log", "claimId": "C-051", "date": "2026-05" },
+    { "id": "R-08", "claim": "disp_min = 1-6/π²", "reason": "Drift ln(x) + confirmation bias", "claimId": "C-034", "date": "2026-05-16" }
+  ],
+  "connections": [
+    { "from": "O-06", "to": "F-05", "type": "drives" },
+    { "from": "O-06", "to": "F-04", "type": "drives" },
+    { "from": "O-06", "to": "F-06", "type": "drives" },
+    { "from": "O-04", "to": "F-02", "type": "drives" },
+    { "from": "O-04", "to": "F-03", "type": "drives" },
+    { "from": "O-01", "to": "F-01", "type": "drives" },
+    { "from": "O-05", "to": "F-05", "type": "drives" },
+    { "from": "F-02", "to": "F-03", "type": "discovery", "label": "Lei Ressonador → NP" },
+    { "from": "F-04", "to": "F-05", "type": "theoretical", "label": "Gap ≈ provar RH" },
+    { "from": "F-01", "to": "F-04", "type": "structural", "label": "CRT → sub-Poisson" },
+    { "from": "C-040", "to": "C-013", "type": "parallel", "label": "θ_Riemann vs θ_EC" },
+    { "from": "C-010", "to": "C-020", "type": "unification", "label": "Ressonador governa ambos" },
+    { "from": "C-030", "to": "C-034", "type": "caused_retraction", "label": "Simpson → retratação" }
+  ],
+  "next_steps": [
+    { "priority": 1, "action": "M₂ EC: detrend logarítmico + 10¹⁰", "frontier": "F-02", "effort": "1 sessão" },
+    { "priority": 2, "action": "LaTeX: preprint Uniformidade Tensorial", "frontier": "F-01", "effort": "2 sessões" },
+    { "priority": 3, "action": "arXiv: submeter Selberg + CM Resonance", "frontier": "F-05", "effort": "30 min" },
+    { "priority": 4, "action": "Schoof ℓ≥3: Frobenius no quociente", "frontier": "F-02", "effort": "1 sessão" }
+  ],
+  "completed": [
+    { "name": "Coordenadas Primoriais", "absorbed_by": null },
+    { "name": "Domínios Primoriais Amplos", "absorbed_by": "F-01" },
+    { "name": "Motor Binário", "absorbed_by": "O-01" },
+    { "name": "Padrões Não-Lineares", "absorbed_by": "F-05" },
+    { "name": "Relação Quadrado-Primo", "absorbed_by": null },
+    { "name": "Teorias (arquivo)", "absorbed_by": null },
+    { "name": "Teoria Unificada", "absorbed_by": "F-05" }
+  ],
+  "articles": [
+    { "num": 1, "title": "Primality Verification", "status": "draft", "objective": "O-02" },
+    { "num": 2, "title": "SpokeBit Cascade", "status": "draft", "objective": "O-01" },
+    { "num": 3, "title": "Primorial Cryptanalysis", "status": "draft", "objective": "O-03" },
+    { "num": 4, "title": "Primon Thermodynamics", "status": "draft", "objective": "O-05" },
+    { "num": 5, "title": "Riemann Geometric Constraint", "status": "draft", "objective": "O-06" },
+    { "num": 6, "title": "Tensorial Uniformity", "status": "ready", "frontier": "F-01" },
+    { "num": 7, "title": "Selberg Duplication", "status": "ready", "frontier": "F-05" },
+    { "num": 8, "title": "Piso Dispersão", "status": "retracted", "retraction": "R-08" }
+  ]
+}
+</script>
+</body>
+</html>
+

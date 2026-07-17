@@ -2,8 +2,25 @@
 
 **Data:** 2026-05-30  
 **Autor:** Guilherme Farias Lima / AI Partner  
-**Status:** AGUARDANDO REVISÃO — Proposta de consolidação das descobertas clássicas dos Artigos 1 e 2 (relacao_primo_quadrado_avancado)  
+**Status:** ✅ **ENACTADA + CURADA (2026-07-17)** — claims C-090..C-094 no REGISTRY (F-08); auditoria aplicada.  
 **Nível de Rigor:** R3 (Validado Numericamente e com Demonstrações Analíticas Prontas)
+
+---
+
+## ✅ ENAÇÃO / DECISÃO (2026-07-17 — auditoria Guilherme + agente)
+
+Os 5 claims já estavam no REGISTRY; a auditoria pós-hoc definiu o status final de cada um:
+
+| Claim | Status | Nota |
+|---|:---:|---|
+| **C-090** | ✅ | Reclassificado: **verificação numérica** da fórmula de Weil (freq. γ/2 a priori), não teorema novo |
+| **C-091** | ✅ | Constante **exata** $C=\tfrac12+\eta(\tfrac12)=1.1048986$ (analítica). Numérica $\ln A_n/\sqrt{2n}\approx 1.14$ converge devagar (~4%); reconciliado com P-007 (mesma quantidade — lab `p007_lei_parabolica_r3`) |
+| **C-092** | 🟡 | Não-falseável ("mais estável") → reescrever com métrica **ou** R1. Não promover |
+| **C-093** | 🟡 | Itens 1–4 = Kummer(1852)/Legendre [conhecidos]; só 5–7 candidatos. Atribuir no preprint |
+| **C-094** | 🟡 | Expoente $-0.415$ é fit empírico sem forma fechada → lei de potência **R2** |
+
+**Pendências de preprint (não bloqueiam a enação):** métrica para C-092, atribuições em C-093, forma fechada
+para C-094. São refinamentos de publicação, não novos claims. Proposta arquivada.
 
 ---
 

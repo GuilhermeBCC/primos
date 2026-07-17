@@ -34,8 +34,10 @@ __pycache__/
 *.cnf
 dp_pool/
 
-# === Backups do rebuild do db ===
+# === Backups do rebuild do db + sidecars WAL transientes do SQLite ===
 *.db.bak.*
+*.db-shm
+*.db-wal
 
 # === OS / editor ===
 .DS_Store

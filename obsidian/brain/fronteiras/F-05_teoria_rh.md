@@ -28,7 +28,7 @@ pasta_legado: legado2/pesquisas/teoria_rh/
 
 1. **Termômetro Espectral M₂**: Mede θ diretamente da flutuação de ψ(x)-x.
    θ=0.503 em 5 décadas (10⁶–10¹¹) é consistente com RH (θ=0.5).
-2. **Nicolas sem violações**: σ(n) > e^γ · n · ln(ln(n)) para todo n testado até 50.8M.
+2. **Nicolas sem violações**: N_k/φ(N_k) > e^γ · ln(ln(N_k)) para todo primorial N_k testado até 50.8M primos. *(Distinto de Robin: σ(n) < e^γ·n·ln ln n para n>5040. Correção P-015, Achado 3.)*
 3. **Duplicação de Selberg**: Preprint LaTeX completo, PDF gerado (307KB).
 
 ## Preprints

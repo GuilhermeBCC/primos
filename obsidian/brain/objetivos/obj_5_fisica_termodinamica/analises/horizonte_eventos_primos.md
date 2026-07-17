@@ -116,9 +116,9 @@ $$H(X) \cdot T(X) = \frac{2\varphi}{P\#} \cdot p(X) \cdot \log_2\left(\frac{1}{p
 
 Para $p(X) \approx \frac{c}{\ln X}$:
 
-$$\boxed{H \cdot T \approx \frac{2\varphi \cdot c}{P\#} \cdot \frac{\ln\ln X \cdot \log_2(\ln X / c)}{\ln X} \cdot \ln X \cdot \ln\ln X = \frac{2\varphi \cdot c}{P\#} \cdot (\ln\ln X)^2 \cdot \log_2\frac{\ln X}{c}}$$
+$$\boxed{H \cdot T \approx \frac{2\varphi \cdot c}{P\#} \cdot \frac{\log_2(\ln X / c)}{\ln X} \cdot \ln X \cdot \ln\ln X = \frac{2\varphi \cdot c}{P\#} \cdot \log_2\!\big(\tfrac{\ln X}{c}\big) \cdot \ln\ln X \sim \frac{2\varphi \cdot c}{P\#\,\ln 2} \cdot (\ln\ln X)^2}$$
 
-O produto $H \cdot T$ cresce como $(\ln\ln X)^2 \cdot \ln\ln X \sim (\ln\ln X)^3$ — **extremamente devagar**.
+O produto $H \cdot T$ cresce como $\ln\ln X \cdot \log_2(\ln X/c) \sim (\ln\ln X)^2/\ln 2$ — **extremamente devagar**. *(Correção R-12 / P-015: a versão anterior escrevia $(\ln\ln X)^3$ por duplicar o fator assintótico $\log_2(1/p)\sim\ln\ln X$ na entropia $H$.)*
 
 ---
 

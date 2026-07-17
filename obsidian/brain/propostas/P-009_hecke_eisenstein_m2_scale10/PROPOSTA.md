@@ -2,8 +2,20 @@
 
 **Data:** 2026-05-28 (Auditada em 30-mai-2026)  
 **Autor:** Guilherme Farias Lima  
-**Status:** EM REVISÃO — 2 claims propostos (1 R3, 1 R3)  
+**Status:** ⚖️ **DECIDIDA (2026-07-16)** — Claim 1 ENACTADO como **C-106**; Claim 2 DEVOLVIDO (ver bloco abaixo)  
 **Frentes:** F-02 (Curvas Elípticas & CM), O-07 (Hecke L-factorization)
+
+---
+
+## ⚖️ DECISÃO 2026-07-16 (avaliação Guilherme + verificação independente do agente)
+
+**Claim 1 (Hecke/Eisenstein CM) — ✅ ENACTADO como C-106** (NÃO "C-075", que já é o c₅ de Paley — ID reatribuído). Verificação independente: assinatura CM em **221/221 inertes** ($a_p=0$) + **206/206 split** ($4p-a_p^2=3b^2$), 0 violações (excl. má redução {2,3,7}). Postura epistêmica exemplar (atribui a Deuring/Ireland–Rosen; reivindica só a verificação computacional). Adições incorporadas ao claim: caso inerte, primos de má redução {2,3,7}, convenção primário/sinal ($\pi\equiv 2 \bmod 3$).
+
+**Claim 2 (M₂ em 10¹⁰, proposto como "C-076" — também ocupado) — ❌ DEVOLVIDO.** Duas exigências antes de enactar:
+1. **Seção de conformidade com R-09.** A F-02 já retratou exatamente esta metodologia (R-09: "Σa_p/√p é soma correta para M₂ EC" — a variância era o termo trivial $O(X/\ln X)$, não sinal GRH). A proposta não cita R-09 nem demonstra que o estimador atual **remove o termo trivial**. É condição de enação.
+2. **Justificar ou remover o fator $\sqrt{\ln X}$ de Kummer** (0.41→0.44) — parece terminologia importada da frente binomial sem derivação aqui.
+
+Reapresentar com θ no formato do C-040 (por década, com estabilidade de janela), idealmente já em 10¹¹–10¹² usando a própria engine (C-107, registrada como artefato técnico da F-02).
 
 ---
 

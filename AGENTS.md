@@ -1069,7 +1069,7 @@ node audit.js
 
 > Regra adicionada em 2026-05-17. Princípio: O Cérebro (brain.db / REGISTRY.md) é sagrado e não deve receber injeções automatizadas sem supervisão humana.
 
-É ESTRITAMENTE PROIBIDO que qualquer agente de IA (ou script automatizado executado pelo agente) insira, modifique ou delete Claims diretamente no banco de dados SQLite (`data/brain.db`) ou no `REGISTRY.md`.
+É ESTRITAMENTE PROIBIDO que qualquer agente de IA (ou script automatizado executado pelo agente) insira, modifique ou delete Claims no banco de dados SQLite (`data/brain.db`) ou no `REGISTRY.md` **por iniciativa própria** — isto é, **sem aprovação explícita do Guilherme no chat** para aquela proposta específica (ver passo 5). O guardrail é a aprovação humana, não o canal.
 
 **O Novo Protocolo (Fluxo de Proposta):**
 
@@ -1077,9 +1077,9 @@ node audit.js
 2. A proposta deve ser uma nova pasta criada dentro de `obsidian/brain/propostas/` (ex: `obsidian/brain/propostas/P-001_nome_da_descoberta/` ou `R-001_retratacao/`).
 3. Dentro dessa pasta, o agente salvará todos os artefatos: documentos `.md`, códigos `.cpp/.py`, validações, formulação teórica e argumentos do Red Team.
 4. O agente comunicará ao usuário que a proposta está pronta para revisão.
-5. **Aprovação**: Somente o usuário (Guilherme) revisará a pasta e, caso aprovada, ele mesmo fará a inserção/retratação oficial via interface do site `index.html` (Painel do Brain).
+5. **Aprovação (via chat)**: o usuário (Guilherme) revisa a pasta da proposta e **aprova explicitamente no chat**. **Não há mais aprovação pela interface do site** — o dashboard (`index.html`) exibe as propostas **apenas para leitura** (os botões Aprovar/Rejeitar foram removidos). Só após aprovação explícita no chat, para uma proposta específica, a enação é aplicada **sobre a SSoT em texto (`REGISTRY.md`)** — versionada em git, portanto reversível — e o `brain.db` é **regenerado a partir do REGISTRY** via `node sync_registry.js` (nunca escrito diretamente). Para retratação parcial, registrar a linha em §3 **sem** marcar o claim inteiro como retratado.
 
-Nenhum dado novo (adição ou retratação) entra no grafo visual ou no banco de dados da pesquisa sem passar pela avaliação humana. O agente propõe, o usuário dispõe.
+Nenhum dado novo (adição ou retratação) entra no `REGISTRY.md` nem no grafo/db sem **aprovação explícita do Guilherme no chat**. O agente propõe, o Guilherme dispõe — proposta primeiro, aprovação no chat depois, enação por último.
 
 ---
 

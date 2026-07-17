@@ -4,11 +4,24 @@
 **Revisão R3:** 2026-05-31  
 **Revisão R3 (auditoria):** 2026-06-01 / 2026-06-06  
 **Autor:** Guilherme Farias Lima  
-**Status:** PROPOSTA PARA APROVAÇÃO — Nível R3 Condicional (escopo local $k \le 8$)  
+**Status:** ❌ **DEVOLVIDA PARA REVISÃO (2026-07-16)** — NÃO enactar nesta forma (ver bloco de revisão abaixo)  
 **Frente:** F-04 (Ponte Matemática ↔ CS)  
 **Arquivos de validação:**
 - [`crivo_tensorial_bridge.py`](file:///c:/Users/guilh/projects/javascript/primos/obsidian/labs/crivo_tensorial_bridge/crivo_tensorial_bridge.py) — identidade de variância + BTT
 - [`btt_cun_investigation.py`](file:///c:/Users/guilh/projects/javascript/primos/obsidian/labs/crivo_tensorial_bridge/btt_cun_investigation.py) — investigação da CUN
+
+---
+
+## ⚠️ REVISÃO 2026-07-16 — DEVOLVIDA (não enactar)
+
+Auditoria independente (Guilherme) encontrou **3 erros concretos + 1 teto estrutural**. **NÃO enactar nesta forma** — o conteúdo é bom demais para registrar com o enunciado principal errado. Melhor cultura de Red Team das 3 propostas (CUN Forte reportada como falha — exemplar).
+
+1. **Enunciado do Teorema errado (~linha 94):** a Tese omite o fator $\sqrt{\varphi(q)}$ — escreve $\max|\psi(x,\chi)| \le k\ln k\cdot\sqrt{x}$, mas a própria prova (~101) e o §4 (~136) dão $k\ln k\cdot\sqrt{\varphi(q)\,x}$. Sem $\sqrt{\varphi(q)}$, o teorema teria a força de **GRH**.
+2. **Suporte da CUN superestimado (violação de regime):** a CUN vale para $x \ge q^2$, mas k=6 ($q^2=9.0\times10^8 > x=5\times10^8$), k=7 ($q^2=2.6\times10^{11}$) e k=8 ($q^2=9.4\times10^{13}$) estão **fora do regime**. Escopo honesto: **in-regime só para $k\le 5$** (4 pontos), não $k\le 8$. $R(k)$ cresce 0.045→0.80 → a margem está evaporando; o assintótico É a questão.
+3. **Contradição interna §5 vs §6:** §5 chama Tensorial Cancellation de "fronteira mais promissora"; o Red Team §6 diz "refutada pointwise (até 62×)". Reformular como hipótese **só-$L^2$** (o ratio ~0.1 sugere que a média pode viver) **ou** remover do §5.
+4. **Teto estrutural (arquiteto):** $\text{Var}_a$ é centrada em $\psi(x)/\varphi(q)$, o que **remove o caráter principal por construção**. A ponte vive em $\chi\ne\chi_0$: mesmo com CUN provada, entrega equidistribuição entre spokes (sabor **GRH**) e **nunca toca $\Delta(x)=\psi(x)-x$** — que é o que von Koch/Lema da Rigidez precisam. Coerente com a **obstrução de Parseval** (ciclo O-06). CUN para primorial fixo ≈ "GRH em média mod $q$": a hipótese carrega o peso inteiro. **Não é caminho não-circular para RH** — é redução condicional limpa + 2 resultados negativos valiosos.
+
+**Destino recomendado:** corrigir 1–3, reenquadrar o §1 (de "caminho para fechar o gap" → "**redução condicional + mapa de obstruções**"), e **fundir com o paper de resultado negativo do O-06** — a P-014 corrigida é o capítulo empírico ideal dele (Parseval como obstrução, CUN Forte refutada, Tensorial Cancellation refutada pointwise, bound honesto $x^{2/3}$ condicional em $q\le x^{1/3}$).
 
 ---
 

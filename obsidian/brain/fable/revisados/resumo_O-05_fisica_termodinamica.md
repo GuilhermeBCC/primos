@@ -95,7 +95,7 @@ e $\text{erro}\times\ln P \to 0$ confirma-se (0.785 em P=7 → 0.006 em P≈10�
 READMEs são o **erro absoluto** (0.233 / 0.0043) rotulado como percentual (multiplicaram por 100 e
 puseram "%" sem dividir por $\gamma$). O erro **relativo** correto é $\text{abs}/\gamma$ = **40.4% → 0.75%**
 (seus números). **Não é fabricação** (≠ padrão R-06) — é confusão absoluto-vs-relativo. Correção
-documental proposta em `propostas/P-015_correcao_C044_gamma_nicolas/`.
+documental proposta em `propostas_arquivadas/P-015_correcao_C044_gamma_nicolas/`.
 
 ## 6. As 5 pontes para a física (analogias — com um CAVEAT importante)
 
@@ -119,7 +119,7 @@ documental proposta em `propostas/P-015_correcao_C044_gamma_nicolas/`.
 - Modelo **heurístico-físico**: descreve com precisão, **não deriva** a formação dos primos.
 - "Gás de Primon" é analogia formal, **não** identidade.
 - Berry–Keating é **candidato** a operador de Hilbert–Pólya; ninguém o construiu de fato.
-- A 4ª lei ($H\cdot T \sim (\ln\ln X)^3$) é ajuste empírico sem derivação — trate como R1.
+- A 4ª lei foi **corrigida para $H\cdot T \sim (\ln\ln X)^2$** (retratação parcial R-12, P-015 enactada); o ³ era slip algébrico.
 
 ## 8. O que está em aberto (onde o Fable pode pensar)
 
@@ -136,7 +136,7 @@ documental proposta em `propostas/P-015_correcao_C044_gamma_nicolas/`.
   (1ª lei). Logo $H\cdot T = (\ln\ln X)^2$ identicamente — o código **nunca** produz $(\ln\ln X)^3$.
   Dos três desfechos que eu havia listado, o correto é o **(ii): o "³" de C-044 é erro de
   documentação**; a 2ª lei está certa, o erro está isolado na 4ª. Retratação **parcial** de C-044
-  proposta em `propostas/P-015_...` (leis 1ª–3ª permanecem). Expoente correto: **2**.
+  proposta em `propostas_arquivadas/P-015_...` (leis 1ª–3ª permanecem). Expoente correto: **2**.
 
 ## 9. Conexões (contexto)
 

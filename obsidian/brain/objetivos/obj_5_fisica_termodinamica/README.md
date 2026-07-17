@@ -17,7 +17,7 @@
 | 1ª | Entropia H ~ ln(ln X)/ln X → 0 (primos ficam raros) | ✅ Verificado |
 | 2ª | Temperatura T ~ ln X · ln(ln X) → ∞ (extraí-los custa mais) | ✅ Verificado |
 | 3ª | Dualidade: arrefecimento estatístico + aquecimento computacional | ✅ Formalizado |
-| 4ª | H·T ~ (ln ln X)³ — quase constante cosmológica aritmética | ✅ Observado |
+| 4ª | H·T ~ (ln ln X)² — quase constante cosmológica aritmética | ✅ Corrigido (R-12; era ³) |
 
 ### Horizonte de Eventos Primorial
 

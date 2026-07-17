@@ -457,36 +457,15 @@ function buildProposals(){
         <div style="font-size:0.7rem;color:var(--dim)">📁 ${p.dir}</div>
         <div style="font-weight:bold;margin:4px 0">${p.text || p.claim_text || 'Sem título'}</div>
         <div style="font-size:0.75rem;margin-bottom:8px">${p.detail || p.reason || ''}</div>
-        <div style="display:flex;gap:6px">
-          <button style="flex:1;background:var(--green);color:#000;border:none;border-radius:4px;padding:4px;cursor:pointer;font-weight:bold" onclick='approveProposal(${JSON.stringify(p.dir)})'>✅ Aprovar</button>
-          <button style="flex:1;background:var(--bg-3);color:var(--text);border:none;border-radius:4px;padding:4px;cursor:pointer" onclick='rejectProposal(${JSON.stringify(p.dir)})'>❌ Rejeitar</button>
-        </div>
+        <div style="font-size:0.7rem;color:var(--dim);font-style:italic">🔎 Somente leitura — aprovação via chat (revisar a pasta / PROPOSTA.md). Ver AGENTS.md §41.</div>
       </div>`;
     });
   }
   document.getElementById('panel-proposals').innerHTML = ph;
 }
 
-async function approveProposal(dir){
-  const p = PROPOSALS.find(x => x.dir === dir);
-  if(!p) return;
-  const isRet = p.type === 'retraction';
-  const ep = isRet ? '/api/brain/retractions' : '/api/brain/claims';
-  try {
-    await fetch(ep, { method: 'POST', body: JSON.stringify(p) });
-    await fetch('/api/brain/proposals/archive', { method: 'POST', body: JSON.stringify({ dir, status: 'approved' }) });
-    PROPOSALS = PROPOSALS.filter(x => x.dir !== dir);
-    buildProposals();
-  } catch(e) { alert('Erro ao aprovar proposta: ' + e.message); }
-}
-
-async function rejectProposal(dir){
-  try {
-    await fetch('/api/brain/proposals/archive', { method: 'POST', body: JSON.stringify({ dir, status: 'rejected' }) });
-    PROPOSALS = PROPOSALS.filter(x => x.dir !== dir);
-    buildProposals();
-  } catch(e) { alert('Erro ao rejeitar proposta: ' + e.message); }
-}
+// Aprovação/rejeição de propostas movida para o CHAT (Guilherme + agente) — ver AGENTS.md §41.
+// O dashboard exibe propostas apenas para leitura; nenhuma escrita ao brain (REGISTRY.md/db) via UI.
 
 function cardHTML(item,type){
   const st=item.status||'';

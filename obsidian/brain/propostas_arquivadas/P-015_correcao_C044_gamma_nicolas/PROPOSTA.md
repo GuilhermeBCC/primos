@@ -7,7 +7,7 @@
 > recebe o ID **R-12** no REGISTRY §3 (próximo da sequência R-01…R-11). *Não confundir a proposta (P-015)
 > com a retratação resultante (R-12).*
 > **Decisão:** ⏳ Revisada por Guilherme; findings aceitos. **Enação pendente** — a retratação de C-044 e a
-> correção de Nicolas em F-05 **só entram no REGISTRY/F-05 por ação do Guilherme via Painel (§41)**.
+> correção de Nicolas em F-05 **só entram no REGISTRY/F-05 por ação do Guilherme via chat (§41)**.
 > **Status do agente:** NÃO editei REGISTRY.md nem brain.db. A **varredura documental de γ (13 arquivos)
 > foi aplicada** (autorizada explicitamente); a retratação de C-044 e o Nicolas de F-05 permanecem intocados.
 > **⚠️ Verificação final (14/jul):** ampliou o Achado 1 — a fonte do ³ é um **slip algébrico** em
@@ -169,7 +169,7 @@ certa dada a definição de $T$ no código; a única via de reversão seria um s
 - `pesquisas/ponte_mat_cs/resultados/resultado_pnt_fita.md` — registra os erros absolutos 0.233 / 0.0043
 - `codigo/shared/algoritmos/em_validacao_3/entropia_salto_quadratico.js` — define $T=W/I$, conclui $T\sim\ln X\ln\ln X$
 
-## Checklist de enação (Guilherme, via Painel §41)
+## Checklist de enação (Guilherme, via chat §41)
 
 - [ ] **REGISTRY.md §3 (retratações):** adicionar a linha R-12 (texto pronto abaixo).
 - [ ] **REGISTRY.md — C-044:** anotar na coluna Evidência que a 4ª lei foi corrigida para $(\ln\ln X)^2$ (retratação parcial; leis 1ª–3ª intactas).
@@ -207,7 +207,7 @@ certa dada a definição de $T$ no código; a única via de reversão seria um s
   clarificados, não reescritos.
 
 **Reservado ao Guilherme (§41 — não executado pelo agente):**
-- Enação no REGISTRY.md/brain.db (linha R-12 + nota em C-044) via Painel.
+- Enação no REGISTRY.md/brain.db (linha R-12 + nota em C-044) via chat.
 - Correção da 4ª lei $(\ln\ln X)^3 \to (\ln\ln X)^2$ em `obj_5/README.md:20` (claim-substance da retratação;
   não é γ, então não entrou na varredura desta sessão — aguarda enação junto de R-12).
 
@@ -232,8 +232,8 @@ faixa — o modelo exato os absorve. (Aplicação direta do §32 e da §43.)
 
 ## Sequência de enação recomendada
 
-1. **Backup do REGISTRY.md** (commit git antes do Painel — rede de segurança).
-2. **Enação R-12 via Painel (§41):** linha de retratação (Causa acima) + nota em C-044.
+1. **Backup do REGISTRY.md** (commit git antes da enação — rede de segurança).
+2. **Enação R-12 via chat (§41):** linha de retratação (Causa acima) + nota em C-044.
 3. **Correções documentais (A)** — agente aplica: `obj_5:20`, `horizonte:119–121`, `F-05:31`.
 4. **Atualizar** `fable/revisados/resumo_O-05:122` (§7) → "² (R-12)".
 5. **Investigar `brain.db` zerado** como issue de integridade separada (nota abaixo).

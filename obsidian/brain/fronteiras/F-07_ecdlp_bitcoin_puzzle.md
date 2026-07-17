@@ -65,11 +65,11 @@ O caminho V1→V58 (58 versões) ensinou 5 bugs críticos:
 
 | Programa | Status | Localização |
 |----------|--------|-------------|
-| `v58_kangaroo_glv.cu` | ✅ Produção (Puzzle 66) | `propostas/P-004_motor_v58_estado_atual/` |
-| `n1_ck_vs_bits.py` | ✅ Abel discreta | `propostas/P-003_investigacao_ecdlp_orbita/` |
-| `n3_jacobian.py` | ✅ Simplético det=1 | `propostas/P-003_investigacao_ecdlp_orbita/` |
-| `n9_spectral.py` | ✅ Lyapunov caótico | `propostas/P-003_investigacao_ecdlp_orbita/` |
-| `schoof_256.py` | ✅ Motor SEA | `propostas/P-003_investigacao_ecdlp_orbita/` |
+| `v58_kangaroo_glv.cu` | ✅ Produção (Puzzle 66) | `propostas_arquivadas/P-004_motor_v58_estado_atual/` |
+| `n1_ck_vs_bits.py` | ✅ Abel discreta | `propostas_arquivadas/P-003_investigacao_ecdlp_orbita/` |
+| `n3_jacobian.py` | ✅ Simplético det=1 | `propostas_arquivadas/P-003_investigacao_ecdlp_orbita/` |
+| `n9_spectral.py` | ✅ Lyapunov caótico | `propostas_arquivadas/P-003_investigacao_ecdlp_orbita/` |
+| `schoof_256.py` | ✅ Motor SEA | `propostas_arquivadas/P-003_investigacao_ecdlp_orbita/` |
 
 ## Próximos Passos
 

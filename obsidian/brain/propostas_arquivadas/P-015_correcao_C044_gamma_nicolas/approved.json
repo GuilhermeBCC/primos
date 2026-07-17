@@ -1,0 +1,8 @@
+{
+  "type": "retraction",
+  "id": "R-12",
+  "claim_text": "4ª lei de C-044: H·T ~ (ln ln X)³ → (ln ln X)² (retratação PARCIAL — leis 1ª–3ª intactas)",
+  "reason": "Duplicação do fator assintótico na substituição 115→119 em horizonte_eventos_primos.md (log2(1/p)~ln ln X contado 2×). 3 linhas independentes dão expoente 2 (leis 1ª+2ª; eq. de estado:115; código). Fenomenologia intacta. Detalhe em PROPOSTA.md.",
+  "claim_ref": "C-044",
+  "_nota_agente": "Aprovacao via CHAT (AGENTS.md §41). Este json serve apenas para EXIBIR a proposta (read-only) no dashboard — os botoes de aprovar/rejeitar foram removidos. Enacao, apos aprovacao explicita no chat: adicionar a linha R-12 ao REGISTRY.md §3 SEM marcar C-044 inteiro como retratado (retratacao PARCIAL), aplicar as correcoes documentais (obj_5:20, horizonte:119-121, F-05:31), e regenerar o db via 'node sync_registry.js'. Ver PROPOSTA.md."
+}

@@ -34,6 +34,9 @@ __pycache__/
 *.cnf
 dp_pool/
 
+# === Backups do rebuild do db ===
+*.db.bak.*
+
 # === OS / editor ===
 .DS_Store
 Thumbs.db

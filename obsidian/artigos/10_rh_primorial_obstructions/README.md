@@ -35,7 +35,15 @@ Robin, Li e da fórmula explícita em escalas de $10^9$–$10^{11}$. Concluímos
 - O gap de circularidade (O-06): o Lema da Rigidez assume $\Delta\psi\le O(X^{1/2}\ln^2X)$ — que **é** RH.
 - Tese do paper: o gap não é contingente; há um teorema de obstrução por trás.
 
-### 2. Teorema-âncora: o No-Go de Parseval  *(o coração do paper — **C-109**, R4)*
+### 2. ~~Teorema-âncora~~ → **Preliminares: a obstrução conhecida**  *(**C-109**)*
+
+> 🚨 **REBAIXADA em 2026-07-20 pela varredura de literatura** ([`literatura_17.md`](literatura_17.md)).
+> O objeto é a **variância de Hooley**; a identidade é enunciada como *"Parseval's identity"* e a
+> consequência "bound ⟹ GRH" é **passo de rotina do §2 de Fiorilli–Martin** (arXiv 2008.05837), que
+> observa funcionar bem para módulo fixo. **Não é contribuição nossa.** A §2 passa a ser preliminar
+> com atribuição integral (Hooley; BDH; Fiorilli–Martin; Keating–Rudnick), e o **coração do paper
+> passa a ser a §3** (mapa de obstruções, ancorado em C-108). Ver §6 de `literatura_17.md` para as
+> duas opções editoriais — incluindo a de **não submeter como paper de pesquisa**.
 
 > ✅ **Prova completa escrita: [`theorem1_proof.md`](theorem1_proof.md)** (R4) — enunciado, prova, Corolários 1–3,
 > validação numérica e parágrafo de originalidade. O resumo abaixo é o do blueprint.
@@ -154,5 +162,8 @@ bloco de encerramento apontando para os claims que geraram.
 1. ✅ **Feito** — curva de margem de Nicolas (OP-022) + lei completa + **teste espectral** do resíduo (§4 congelada).
 2. ✅ **Feito** — prova completa do Teorema 1: [`theorem1_proof.md`](theorem1_proof.md) (Cor. 1–3, validada
    numericamente em 3 primoriais; corrigiu a forma do enunciado — ver ⚠️ na §2).
-3. ⏳ Converter para LaTeX no molde dos papers 01–09.
-4. ⏳ Checagem de literatura do BDH/no-go (para o parágrafo de originalidade §17) — ver §5 da prova.
+3. ⏳ Converter para LaTeX no molde dos papers 01–09 — **BLOQUEADO** até a decisão editorial abaixo.
+4. ✅ **Feito** — varredura de literatura: [`literatura_17.md`](literatura_17.md). **Resultado negativo para a §2:**
+   o teorema é conhecido (Fiorilli–Martin). 🔴 **Decisão pendente do Guilherme:** (a) reenquadrar como relato de
+   programa negativo com a §3/C-108 no centro, ou (b) não submeter e manter como documento interno de
+   encerramento da linha. **Não converter para LaTeX antes disso.**

@@ -1,12 +1,18 @@
 # Prova Formal Beta de `J(p)=2u`
 
+> Atualizacao de 2026-07-18: superada por `teorias/prova_composicao_j_2u_v1.md`.
+> O Lema 1 (ponte quartica global) foi fechado pela cadeia Selberg de seis elos
+> R3, e a dependencia externa do Lema 2 foi eliminada por um lema de paridade
+> interno (`Jrho == chi(2) mod 2Z[i]` via emparelhamento `x <-> 1-x`).
+> `J(p)=2u` esta promovida a R3. Esta nota permanece como registro historico.
+
 ## Autor
 
 Guilherme Farias Lima
 
 ## Status
 
-Prova beta condicional. Nao promover para R3.
+Superada. Ver `teorias/prova_composicao_j_2u_v1.md` (R3).
 
 ## Nivel de Rigor
 

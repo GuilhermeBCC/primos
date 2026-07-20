@@ -1,12 +1,19 @@
 # Prova Beta Split-Selberg para o Lema Global de J
 
+> Atualizacao de 2026-07-18: a passagem split/irredutivel foi promovida a R3
+> em `teorias/prova_split_irred_selberg_j_v1.md`, com auditoria independente
+> ponto a ponto em `teorias/auditoria_split_irred_selberg_j_v1.md` (21 primos,
+> zero falhas). A hipotese externa `Se_full = conjugado(Jrho^2)` foi fechada
+> pela cadeia de elos R3 de 2026-06-30. Esta nota beta permanece como registro
+> historico; usar a versao R3.
+
 ## Autor
 
 Guilherme Farias Lima
 
 ## Status
 
-Prova beta condicional. Nao promover para R3.
+Superada. Elo promovido a R3 em `teorias/prova_split_irred_selberg_j_v1.md`.
 
 ## Nivel de Rigor
 

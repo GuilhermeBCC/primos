@@ -185,7 +185,7 @@ Gate de conclusao: reducao reproduzivel do numero de termos sem alterar o valor 
 | S1-45 | T3 | P1 | DONE | Redigir a prova formal beta de `J(p)=2u` a partir de `J=2Re(J(rho,rho)^2)` e da normalizacao `A == -1 mod 4` | `teorias/prova_formal_beta_j_2u_v1.md` |
 | S1-46 | T3 | P1 | REVIEW | Isolar o sublema global como avaliacao Selberg/Dixon finita `S(chi,chi,chi)=J(rho,rho)^2+J(rho^-1,rho^-1)^2` e validar a forma candidata | `teorias/prova_beta_lema_global_selberg_dixon_j_v1.md` + `validacoes/validacao_sublema_selberg_dixon_j.py` + `resultados/validacao_sublema_selberg_dixon_j.txt` |
 | S1-47 | T1/T3 | P1 | DONE | Red-teamar se a Selberg sum total de Evans/Patterson prova diretamente o lema global de `J` | `referencias/AUDITORIA_SELBERG_DIXON_LEMA_J.md` + `validacoes/red_team_selberg_split_vs_full.py` + `resultados/red_team_selberg_split_vs_full.txt` |
-| S1-48 | T3 | P1 | REVIEW | Provar condicionalmente a passagem Selberg total -> locus split -> `J=2Re(Jrho^2)` e validar a decomposicao split/irredutivel | `teorias/prova_beta_split_selberg_j_v1.md` + `validacoes/validacao_decomposicao_split_irred_selberg_j.py` + `resultados/validacao_decomposicao_split_irred_selberg_j.txt` |
+| S1-48 | T3 | P1 | DONE | Provar condicionalmente a passagem Selberg total -> locus split -> `J=2Re(Jrho^2)` e validar a decomposicao split/irredutivel | `teorias/prova_beta_split_selberg_j_v1.md` superada; elo promovido a R3 em S1-63 |
 | S1-49 | T3 | P1 | REVIEW | Reduzir a Selberg total a soma explicita `sum_AB chi(AB)rho^-1((B-A-1)^2-4A)` e validar contra `J(rho^-1,rho^-1)^2` | `teorias/prova_beta_avaliacao_total_selberg_j_v1.md` + `validacoes/validacao_reducao_total_selberg_por_ab.py` + `resultados/validacao_reducao_total_selberg_por_ab.txt` |
 | S1-50 | T3 | P1 | REVIEW | Reduzir a soma `A,B` por fibras de discriminante e red-teamar se `N_D` depende apenas de `chi(D)` | `teorias/prova_beta_fibras_discriminante_selberg_j_v1.md` + `validacoes/validacao_fibras_discriminante_selberg_ab.py` + `resultados/validacao_fibras_discriminante_selberg_ab.txt` |
 | S1-51 | T3 | P1 | REVIEW | Avaliar `N_D=sum_u chi((u^2-D)((u+2)^2-D))` como traco de Legendre torcido e validar a soma transformada contra `J(rho^-1,rho^-1)^2` | `teorias/prova_beta_ND_legendre_v1.md` + `validacoes/validacao_ND_legendre_transform.py` + `resultados/validacao_ND_legendre_transform.txt` |
@@ -200,16 +200,21 @@ Gate de conclusao: reducao reproduzivel do numero de termos sem alterar o valor 
 | S1-60 | T3 | P1 | DONE | Provar `N_D -> Se` por decomposicao quadratica, 2-isogenia e transformacoes de Legendre, com singulares separados | `teorias/prova_ND_para_identidade_transformada_v1.md` + `validacoes/auditoria_ND_para_identidade_transformada.py` + `resultados/auditoria_ND_para_identidade_transformada.txt`; zero falhas por `D` em 13 primos |
 | S1-61 | T3 | P1 | DONE | Auditar exaustivamente a bijecao `(A,B)<->(D,u)` e a preservacao de `chi(AB)` | `teorias/prova_fibras_discriminante_AB_v1.md` + `validacoes/auditoria_fibras_discriminante_AB.py` + `resultados/auditoria_fibras_discriminante_AB.txt`; todos os `p^2` pares em 13 primos |
 | S1-62 | T3 | P1 | DONE | Auditar ponto a ponto a reducao da soma de Selberg total para a soma em coordenadas `(A,B)`, incluindo `D=0` | `teorias/prova_selberg_total_para_AB_v1.md` + auditoria exaustiva em todos os `p^2` pares para 14 primos; zero falhas |
+| S1-63 | T3 | P1 | DONE | Auditar e promover a R3 a passagem split/irredutivel `J_ordered = 2 Se_split = 2 Re(Se_full)`, com cobertura 2:1 fibra a fibra e imaginaridade termo a termo do locus irredutivel | `teorias/prova_split_irred_selberg_j_v1.md` + `teorias/auditoria_split_irred_selberg_j_v1.md` + `validacoes/auditoria_split_irred_selberg_j.py` + `resultados/auditoria_split_irred_selberg_j.txt`; 21/21 primos, zero falhas |
+| S1-64 | T3 | P1 | DONE | Consolidar a composicao ponta a ponta `J(p)=2u` pelos seis elos R3 e provar internamente o lema de paridade `Jrho == chi(2) mod 2Z[i]` | `teorias/prova_composicao_j_2u_v1.md` + `validacoes/validacao_composicao_j_2u_end_to_end.py` + `resultados/validacao_composicao_j_2u_end_to_end.txt`; 44/44 primos `p<500`; `J=2u` promovida a R3 |
+| S1-65 | T3 | P1 | DONE | Fechar as identidades auxiliares das 5 orbitas corretivas: Lema 0 (soma quadratica), momentos lineares `sum a_v=-2`, `sum chi(v)a_v=-2`, `sum chi(v(v-1))a_v=-2u`, bordas `-2`, e involucao afim `orbita_2=orbita_1` | `teorias/prova_momentos_lineares_av_v1.md` + `validacoes/auditoria_momentos_lineares_av.py` + `resultados/auditoria_momentos_lineares_av.txt`; Lema 0 exaustivo em 6 primos, lemas em 20 primos, involucao termo a termo em 5 primos |
+| S1-66 | T3 | P1 | DONE | Orbitas do bloco `15T5` sob o grupo afim `G = S3 x {id, t->1-t}`: colapso 4->3 orbitas; descoberta de que CADA monomio vale `T5(p)`; prova formal para as orbitas G1/G2 (9 monomios) via desacoplamento `(sum f)^2 - sum f^2` e twist `a_{1/v}=chi(v)a_v` | `teorias/prova_monomios_t5_g1_g2_v1.md` + `validacoes/validacao_grupo_afim_15_monomios_t5.py` + `validacoes/auditoria_monomios_t5_g1_g2.py` + resultados; 15/15=T5 numerico em 8 primos; 9/15 provados |
 
 ## Fila atual priorizada
 
-1. Auditar a passagem split/irredutivel da soma de Selberg total para `J_ordered = 2 S_e^{split}` em `teorias/prova_beta_split_selberg_j_v1.md`, incluindo a contagem 2:1 e a realidade da parte irredutivel.
-2. Fazer OCR textual completo ou transcricao seletiva das formulas principais de Carlitz 1956, Parnami 1982 e Katre-Rajwade 1985/1987.
-3. Buscar externamente a formula classica exata para a avaliacao Selberg/Jacobsthal total e para `J(rho,rho)=A+Bi` se o OCR local continuar insuficiente.
-4. Fazer busca externa por "K5 Paley graph" e "pairwise square differences"; a busca local nao encontrou formula direta.
-5. Definir uma metrica nao-`T_5` se a anomalia mod 7 ainda for usada como motivacao.
-6. Mapear qualquer formula futura de `c_6/W_3` para indices exatamente no formato `X_k` antes de aplicar orbitas.
-7. Desbloquear `c_6/W_3` apenas depois dos gates em `teorias/preparacao_c6_w3_bloqueada.md`.
+1. Provar a orbita G3 do bloco `T5` (rep `x*x-1*y-1*z*x-y*x-z*y-z`, 6 monomios): rota via soma quartica `sum_x chi(x(x-1)(x-y)(x-z)) = -1 - a(E_{y,z})` e fibracao no cross-ratio, fechando `15T5` e a hipotese forte "cada monomio = T5".
+2. Contabilidade formal das reparametrizacoes das orbitas corretivas (`y=xv`, `z=xt`, bordas `chi(f)^2`) para promover `soma_21_corretivos = -84-42u` a R3 pleno; os valores de todas as pecas ja estao provados (S1-65).
+3. Localizar fonte primaria Evans-Pulham-Sheehan 1981 e conferir se a ponte soma-dupla `J_ordered=2Re(Jrho^2)` e lema interno de la (rodada de precedencia 2026-07-18: valor `2u` e leitura modular 16.3.c.a ja sao conhecidos; ver `referencias/PRECEDENCIA_C5_T5.md`).
+4. Transcrever Props 1 & 2 de Katre-Rajwade 1987 (PNGs ja renderizados) para ancorar a normalizacao quartica; OCR de Carlitz 1956 e Parnami 1982 segue pendente para precedencia de `c_3(Gamma)/T_5`. Buscar "K5 Paley graph" e "pairwise square differences" externamente.
+5. Explorar a parte imaginaria `Im(Se_full) = -2AB` como contagem antissimetrica que enxerga o sinal de `B` (exploracao proativa de 2026-07-18).
+6. Definir uma metrica nao-`T_5` se a anomalia mod 7 ainda for usada como motivacao.
+7. Mapear qualquer formula futura de `c_6/W_3` para indices exatamente no formato `X_k` antes de aplicar orbitas.
+8. Desbloquear `c_6/W_3` apenas depois dos gates em `teorias/preparacao_c6_w3_bloqueada.md`.
 
 ## Checklist por sessao
 
@@ -268,4 +273,4 @@ Antes de concluir:
 - `R3`: prova formal completa ou reproducao independente conforme protocolo.
 - `R4`: pronto para artigo, com referencias, red team, reproducao e comparacao rigorosa.
 
-Estado atual da frente pelo scheduler: `R1` para a base combinatoria `K_3/K_4(P_p)` e para a ponte beta `c_5/T_5`; anomalia mod 7 falhou na metrica `T_5`; `c_6+` e `W_3(p)` permanecem `R0/R1` e bloqueados.
+Estado atual da frente pelo scheduler: `R1` para a base combinatoria `K_3/K_4(P_p)` e para a ponte beta `c_5/T_5`; a identidade auxiliar `J(p)=2u` esta em `R3` (composicao de seis elos R3 + lema de paridade interno, 2026-07-18); anomalia mod 7 falhou na metrica `T_5`; `c_6+` e `W_3(p)` permanecem `R0/R1` e bloqueados.

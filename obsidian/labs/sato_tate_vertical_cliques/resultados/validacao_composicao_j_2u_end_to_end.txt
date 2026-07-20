@@ -1,0 +1,59 @@
+﻿[VALIDACAO_COMPOSICAO_J_2U_END_TO_END]
+cadeia: J_ordered = 2 Se_split = 2 Re(Se_full) = 2 Re(Jrho^2) = 2u
+elos R3: prova_split_irred_selberg_j_v1, prova_selberg_total_para_AB_v1,
+         prova_fibras_discriminante_AB_v1, prova_ND_para_identidade_transformada_v1,
+         prova_identidade_transformada_para_U_v1, prova_3f2_sublema_U_v2
+lema de paridade: J(rho,rho) = 2S + chi(2), S em Z[i] (emparelhamento x <-> 1-x)
+entrada: todos os p == 1 mod 4, p < 500
+nivel_rigor: validacao da composicao R3
+
+p=  5 Jrho=(  -1,  -2) J_ordered=    -6 2u=    -6 chi(2)=-1 status=PASSOU
+p= 13 Jrho=(   3,  -2) J_ordered=    10 2u=    10 chi(2)=-1 status=PASSOU
+p= 17 Jrho=(  -1,   4) J_ordered=   -30 2u=   -30 chi(2)= 1 status=PASSOU
+p= 29 Jrho=(  -5,  -2) J_ordered=    42 2u=    42 chi(2)=-1 status=PASSOU
+p= 37 Jrho=(  -1,   6) J_ordered=   -70 2u=   -70 chi(2)=-1 status=PASSOU
+p= 41 Jrho=(  -5,   4) J_ordered=    18 2u=    18 chi(2)= 1 status=PASSOU
+p= 53 Jrho=(   7,  -2) J_ordered=    90 2u=    90 chi(2)=-1 status=PASSOU
+p= 61 Jrho=(  -5,   6) J_ordered=   -22 2u=   -22 chi(2)=-1 status=PASSOU
+p= 73 Jrho=(   3,   8) J_ordered=  -110 2u=  -110 chi(2)= 1 status=PASSOU
+p= 89 Jrho=(  -5,   8) J_ordered=   -78 2u=   -78 chi(2)= 1 status=PASSOU
+p= 97 Jrho=(  -9,  -4) J_ordered=   130 2u=   130 chi(2)= 1 status=PASSOU
+p=101 Jrho=(  -1, -10) J_ordered=  -198 2u=  -198 chi(2)=-1 status=PASSOU
+p=109 Jrho=(   3, -10) J_ordered=  -182 2u=  -182 chi(2)=-1 status=PASSOU
+p=113 Jrho=(   7,   8) J_ordered=   -30 2u=   -30 chi(2)= 1 status=PASSOU
+p=137 Jrho=(  11,   4) J_ordered=   210 2u=   210 chi(2)= 1 status=PASSOU
+p=149 Jrho=(   7, -10) J_ordered=  -102 2u=  -102 chi(2)=-1 status=PASSOU
+p=157 Jrho=(  11,   6) J_ordered=   170 2u=   170 chi(2)=-1 status=PASSOU
+p=173 Jrho=( -13,  -2) J_ordered=   330 2u=   330 chi(2)=-1 status=PASSOU
+p=181 Jrho=(  -9, -10) J_ordered=   -38 2u=   -38 chi(2)=-1 status=PASSOU
+p=193 Jrho=(   7,  12) J_ordered=  -190 2u=  -190 chi(2)= 1 status=PASSOU
+p=197 Jrho=(  -1,  14) J_ordered=  -390 2u=  -390 chi(2)=-1 status=PASSOU
+p=229 Jrho=(  15,  -2) J_ordered=   442 2u=   442 chi(2)=-1 status=PASSOU
+p=233 Jrho=( -13,  -8) J_ordered=   210 2u=   210 chi(2)= 1 status=PASSOU
+p=241 Jrho=(  15,   4) J_ordered=   418 2u=   418 chi(2)= 1 status=PASSOU
+p=257 Jrho=(  -1,  16) J_ordered=  -510 2u=  -510 chi(2)= 1 status=PASSOU
+p=269 Jrho=( -13, -10) J_ordered=   138 2u=   138 chi(2)=-1 status=PASSOU
+p=277 Jrho=(  -9, -14) J_ordered=  -230 2u=  -230 chi(2)=-1 status=PASSOU
+p=281 Jrho=(  -5, -16) J_ordered=  -462 2u=  -462 chi(2)= 1 status=PASSOU
+p=293 Jrho=( -17,  -2) J_ordered=   570 2u=   570 chi(2)=-1 status=PASSOU
+p=313 Jrho=( -13, -12) J_ordered=    50 2u=    50 chi(2)= 1 status=PASSOU
+p=317 Jrho=(  11,  14) J_ordered=  -150 2u=  -150 chi(2)=-1 status=PASSOU
+p=337 Jrho=(  -9,  16) J_ordered=  -350 2u=  -350 chi(2)= 1 status=PASSOU
+p=349 Jrho=(  -5, -18) J_ordered=  -598 2u=  -598 chi(2)=-1 status=PASSOU
+p=353 Jrho=( -17,   8) J_ordered=   450 2u=   450 chi(2)= 1 status=PASSOU
+p=373 Jrho=(   7, -18) J_ordered=  -550 2u=  -550 chi(2)=-1 status=PASSOU
+p=389 Jrho=( -17, -10) J_ordered=   378 2u=   378 chi(2)=-1 status=PASSOU
+p=397 Jrho=(  19,  -6) J_ordered=   650 2u=   650 chi(2)=-1 status=PASSOU
+p=401 Jrho=(  -1, -20) J_ordered=  -798 2u=  -798 chi(2)= 1 status=PASSOU
+p=409 Jrho=(   3,  20) J_ordered=  -782 2u=  -782 chi(2)= 1 status=PASSOU
+p=421 Jrho=(  15,  14) J_ordered=    58 2u=    58 chi(2)=-1 status=PASSOU
+p=433 Jrho=( -17, -12) J_ordered=   290 2u=   290 chi(2)= 1 status=PASSOU
+p=449 Jrho=(   7,  20) J_ordered=  -702 2u=  -702 chi(2)= 1 status=PASSOU
+p=457 Jrho=( -21,   4) J_ordered=   850 2u=   850 chi(2)= 1 status=PASSOU
+p=461 Jrho=(  19, -10) J_ordered=   522 2u=   522 chi(2)=-1 status=PASSOU
+
+[RESUMO]
+primos_testados: 44
+status: PASSOU
+escopo: composicao ponta a ponta com todos os elos R3 e lema de paridade interno
+limite: a congruencia mais fina Re(Jrho) == -1 mod 4 nao e necessaria para J=2u; segue pendente de citacao primaria

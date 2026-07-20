@@ -1864,3 +1864,193 @@ Nenhuma anomalia foi detectada. Em particular, os termos com discriminante zero,
 **Por que pode ser real (nao apenas analogia vaga):** todos os fatores do somando tornam-se funcoes explicitas de `AB` e de uma unica forma quadratica em `(A,B)`.
 **Teste minimo para verificar:** calcular a transformada aditiva bidimensional do kernel para primos pequenos e verificar se o suporte ou os autovalores exibem reducao estrutural reproduzivel.
 **Custo estimado:** medio.
+
+---
+
+## [18 Jul 2026] - Promocao R3 da passagem split/irredutivel e fechamento dos elos de J=2u
+
+* **Frente:** Sato-Tate Vertical & Espectro de Cliques
+* **Nivel de rigor:** R3 para o elo isolado
+* **Hipotese:** A passagem `J_ordered = 2 Se_split = 2 Re(Se_full)` vale com cobertura exatamente 2:1 dos pares ordenados sobre os quadraticos split e com contribuicao irredutivel puramente imaginaria termo a termo.
+* **Predicao:** Zero falhas em sete blocos de checagem: classificacao independente por busca bruta de raizes, cobertura 2:1 fibra a fibra, igualdade termo ordenado vs termo polinomial, imaginaridade de cada termo irredutivel, nulidade em `D=0`, identidades globais e fecho `J_ordered=2u` com paridade `Re(Jrho) == -1 mod 4`.
+* **Implementacao/Teste:** Criado auditor independente que nao importa rotinas anteriores, classifica quadraticos por busca de raizes (sem `chi(D)`), deriva `mu` da fatoracao explicita e usa aritmetica gaussiana exata. Executado em 21 primos `p == 1 mod 4`, de 5 a 197.
+* **Arquivos:** `teorias/prova_split_irred_selberg_j_v1.md`; `teorias/auditoria_split_irred_selberg_j_v1.md`; `validacoes/auditoria_split_irred_selberg_j.py`; `resultados/auditoria_split_irred_selberg_j.txt`; `teorias/prova_beta_split_selberg_j_v1.md` (marcada superada); `SCHEDULER_PESQUISA.md`; `LOG.md`.
+* **Resultado:** `PASSOU` em 21/21 primos com zero falhas ponto a ponto. Checks adicionais: a troca `rho -> rho^-1` conjuga `Se_full` e fixa `Se_split`; contagens estruturais `p(p-1)/2`, `p`, `p(p-1)/2` confirmadas; `Se_full = conj(Jrho^2)` e `J_ordered = 2u` exatos em todas as escalas; `Re(Jrho) == -1 mod 4` em todos os primos.
+* **Status:** O elo split/irredutivel foi promovido a R3. Com isso, todos os seis elos da cadeia `J_ordered -> Se_full -> (A,B) -> (D,u)/N_D -> Se -> U -> J(B,B)^2` possuem provas R3 isoladas.
+* **Motivo:** Prova formal curta (cobertura 2:1, `rho(D)=chi(x-y)` no split, `rho(D)=+-i` no irredutivel, `chi(-1)=1`) mais auditoria independente exaustiva em multiplas escalas, conforme protocolo R3.
+* **Red Team:** A dependencia em `chi(-1)=1` foi explicitada como intrinseca (`4 | p-1` e condicao de existencia de `rho`). A escolha do caractere quartico nao afeta `Se_split`. A unica pendencia externa da identidade global `J=2u` e a citacao primaria da paridade classica de `J(rho,rho)` (Gauss; Katre-Rajwade 1987 sem OCR pesquisavel).
+* **Deve repetir?** Nao para este elo, salvo mudanca de convencao de caracteres ou de `mu`.
+* **Proximo passo:** Consolidar a nota de composicao ponta a ponta `J_ordered = 2u` citando os seis elos R3 e atualizar `teorias/prova_formal_beta_j_2u_v1.md`; em paralelo, ancorar bibliograficamente a normalizacao quartica.
+* **Transferencia possivel:** O padrao "cobertura k:1 fibra a fibra + separacao real/imaginaria termo a termo" deve ser reaplicado quando `c_6/W_3` gerar somas sobre quarticos monicos, onde o locus de fatoracao tem mais estratos.
+
+### Deteccao de Anomalias
+
+Nenhuma anomalia foi detectada. Os unicos termos nulos foram exatamente os de raiz dupla (`D=0`), como previsto, e nenhum termo irredutivel teve parte real nao nula.
+
+### Exploracao Proativa
+
+**Resultado obtido:** a cadeia inteira de `J=2u` agora e uma sequencia de elos R3 auditados isoladamente; a identidade global deixou de depender de qualquer hipotese externa nao provada, restando apenas ancoragem bibliografica de uma paridade classica.
+
+**3 perguntas que ninguem fez:**
+
+1. A decomposicao real/imaginaria da Selberg quadratica generaliza para cubicos e quarticos monicos, com cada estrato de fatoracao contribuindo em uma unica classe de fase `rho(D)`?
+2. O fato de `Se_irred` ser puramente imaginaria significa que a parte irredutivel carrega exatamente a informacao do sinal de `B` em `Jrho = A+Bi`, que a parte split nao ve?
+3. Existe uma involucao natural no locus irredutivel (conjugacao de Frobenius nas raizes em `F_{p^2}`) que emparelha termos `+i` e `-i` e explica o valor exato de `Im(Se_full)` como soma de Jacobsthal?
+
+**Conexao inesperada mais promissora:** usar a parte imaginaria `Im(Se_full) = -2AB` (observada nos dados: por exemplo `p=13`: `Jrho=(3,-2)`, `Im(Se_full)=12=-2*3*(-2)`) como segunda equacao independente para extrair `A` e `B` separadamente de somas combinatorias reais.
+**Por que pode ser real:** `Se_full = conj(Jrho^2)` implica `Im(Se_full) = -2AB` exatamente; uma contagem combinatoria cuja assinatura seja a parte imaginaria daria acesso ao sinal de `B`, que nenhuma contagem simetrica atual distingue.
+**Teste minimo:** procurar uma soma ordenada antissimetrica em `(x,y)` cujo valor seja `Im(Se_full)` e validar contra `-2AB` nos mesmos 21 primos.
+**Custo estimado:** baixo.
+
+---
+
+## [18 Jul 2026] - Promocao R3 da identidade global J(p)=2u por composicao e lema de paridade interno
+
+* **Frente:** Sato-Tate Vertical & Espectro de Cliques
+* **Nivel de rigor:** R3 para a identidade global
+* **Hipotese:** Com os seis elos R3 fechados, `J(p)=sum chi(x(x-1)y(y-1)(x-y))=2u` segue por composicao, desde que a paridade `Re(Jrho)` impar seja provada sem depender de citacao externa.
+* **Predicao:** A contagem direta de `J(p)`, o valor composto `2Re(Jrho^2)` e o valor fechado `2u` devem coincidir para todos os primos `p == 1 mod 4` abaixo de 500, e o mecanismo do lema de paridade (`rho(1/4)=chi(2)`, `Jrho - chi(2)` divisivel por 2 em `Z[i]`) deve valer em todos.
+* **Implementacao/Teste:** Nova prova interna do lema de paridade: o emparelhamento `x <-> 1-x` em `J(rho,rho)` tem unico ponto fixo `x=1/2` com termo `rho(1/4)=chi(2)=+-1`, logo `Jrho=2S+chi(2)` com `S` em `Z[i]`, forcando `Re(Jrho)` impar e `Im(Jrho)` par; a unicidade da representacao por dois quadrados fecha `|A|=a`, `|B|=b`. Criada validacao ponta a ponta em 44 primos.
+* **Arquivos:** `teorias/prova_composicao_j_2u_v1.md`; `validacoes/validacao_composicao_j_2u_end_to_end.py`; `resultados/validacao_composicao_j_2u_end_to_end.txt`; `teorias/prova_formal_beta_j_2u_v1.md` (marcada superada); `SCHEDULER_PESQUISA.md`; `LOG.md`.
+* **Resultado:** `PASSOU` em 44/44 primos `p < 500`. Todas as igualdades e paridades exatas; zero falhas.
+* **Status:** `J(p)=2u` promovida a R3. A congruencia mais fina `A == -1 mod 4` nao e usada na prova e permanece como pendencia bibliografica apenas para normalizacoes com sinal.
+* **Motivo:** A antiga dependencia externa (Lema 2 da nota beta) foi substituida por prova interna autocontida; o Lema 1 (ponte quartica global) esta fechado pela cadeia Selberg de seis elos R3 auditados isoladamente.
+* **Red Team:** A validacao ponta a ponta compara contagem direta com valor fechado, detectando qualquer descasamento de convencao acumulado entre elos. A escolha `rho` vs `rho^-1` foi verificada como irrelevante. Promocao e sobre validade, nao originalidade: `J=2u` pode existir em Jacobsthal e sucessores; busca de precedencia adicionada a fila.
+* **Deve repetir?** Nao, salvo mudanca de convencao de caracteres.
+* **Proximo passo:** Retomar `teorias/prova_beta_orbitas_corretivas_c3_gamma.md` e fechar simbolicamente as identidades restantes das 5 orbitas corretivas (`-12-6u`, `-24-12u`), agora que a pece auxiliar `J=2u` e R3; alvo final: prova completa de `S_T5 = 15T5 - 42u - 84`.
+* **Transferencia possivel:** O truque do ponto fixo de involucao para paridades em `Z[i]` e reutilizavel para fixar paridades de somas de Jacobi de ordem maior em `c_6/W_3`, onde congruencias de normalizacao serao necessarias de novo.
+
+### Deteccao de Anomalias
+
+Nenhuma anomalia. O termo do ponto fixo `rho(1/4)` coincidiu com `chi(2)` em todos os 44 primos, cobrindo os dois casos `chi(2)=+1` (`p == +-1 mod 8`) e `chi(2)=-1`.
+
+### Exploracao Proativa
+
+**Resultado obtido:** a identidade auxiliar central das orbitas corretivas de `c_3(Gamma)` esta fechada em R3 com prova totalmente interna.
+
+**3 perguntas que ninguem fez:**
+
+1. O mesmo emparelhamento `x <-> 1-x` fixa paridades de `J(rho,rho^k)` para caracteres de ordem 8, antecipando as normalizacoes que `c_6/W_3` vai exigir?
+2. As identidades restantes das orbitas corretivas (`-12-6u`, `-24-12u`) podem ser reescritas como partes reais de somas de Selberg quadraticas menores, reutilizando a decomposicao split/irredutivel em vez de novas expansoes ad hoc?
+3. A cadeia inteira `J -> Selberg -> 3F2 -> Jacobi` e um caso da filosofia "toda contagem simetrica real e parte real de um objeto quartico"; a parte imaginaria `-2AB` tem contraparte combinatoria em `P_p`?
+
+**Conexao inesperada mais promissora:** reutilizar a decomposicao split/irredutivel como maquina geral: contagens reais = partes reais de somas sobre polinomios monicos com peso `rho(D)`.
+**Por que pode ser real:** funcionou exatamente para `J`; as somas das orbitas corretivas restantes tem a mesma estrutura `chi(quadratico em duas variaveis)`.
+**Teste minimo:** tentar escrever a orbita corretiva de alvo `-12-6u` como `2Re` de uma soma de Selberg quadratica com pesos deslocados e validar em 15 primos.
+**Custo estimado:** medio.
+
+---
+
+## [18 Jul 2026] - Precedencia de J=2u: valor conhecido, com leitura modular de peso 3 (16.3.c.a)
+
+* **Frente:** Sato-Tate Vertical & Espectro de Cliques
+* **Nivel de rigor:** R1 documental (precedencia)
+* **Hipotese:** A identidade `J=2u`, recem promovida a R3, pode ter precedente direto na literatura de Jacobsthal/ciclotomia de ordem 4 e na trilha K4 de Paley.
+* **Implementacao/Teste:** Busca externa por K5/Jacobsthal e releitura dirigida do texto local de Dawsey-McCarthy 2020, incluindo Lemma 3.5, Secao 8 e bibliografia.
+* **Arquivos:** `referencias/PRECEDENCIA_C5_T5.md` (nova secao); `teorias/prova_composicao_j_2u_v1.md` (limitacao de precedencia atualizada); `SCHEDULER_PESQUISA.md`; `LOG.md`.
+* **Resultado:** Tres achados verificaveis. (1) O valor `2Re(J(chi4,chi4)^2)=2x^2-2y^2` e conhecido: Dawsey-McCarthy 2020, Lemma 3.5(2), citando Katre-Rajwade 1987 Props 1 & 2 (PDF ja no lab; a transcricao seletiva agora tem alvo exato). (2) `2u = alpha(p)`, o p-esimo coeficiente da newform CM de peso 3 `eta(4z)^6` em `S_3(Gamma_0(16),(-4/.))` (LMFDB 16.3.c.a), com Corolario 8.1 expressando `K_4(G(p))` via `alpha(p)` - a "escada de pesos" ja toca peso 3 na camada K4, mas por forma CM. (3) A ponte soma-dupla `J_ordered=2Re(Jrho^2)` provavelmente e lema interno de Evans-Pulham-Sheehan 1981, cuja formula K4 contem `4y^2`; fonte primaria segue nao obtida. Busca externa por formula K5 de Paley continuou negativa (literatura para em K3/K4; contar k-cliques de ordem maior segue problema aberto).
+* **Status:** `J=2u` reclassificado como resultado conhecido em valor e leitura modular; a contribuicao interna e a rota de prova (Selberg quadratica + split/irredutivel + lema de paridade por ponto fixo) e a maquina de auditoria, reutilizaveis em `c_6/W_3`.
+* **Motivo:** Regra do lab: distinguir filosofia conhecida, formula conhecida e formula validada internamente. Aqui a formula e conhecida; a rota e o metodo nao foram encontrados na literatura consultada.
+* **Red Team:** A conclusao "conhecido" e mais segura que a anterior "possivelmente conhecido"; o risco agora e o inverso - subestimar a novidade da rota. Nao reivindicar originalidade da rota sem conferir a prova interna de EPS 1981.
+* **Deve repetir?** Sim, quando EPS 1981 for obtido.
+* **Proximo passo:** Voltar ao item 1 da fila: fechar simbolicamente as orbitas corretivas restantes de `c_3(Gamma)` usando a maquina split/irredutivel; em paralelo, obter EPS 1981.
+* **Transferencia possivel:** O fato de `K_4` ja se expressar por um coeficiente de peso 3 CM (16.3.c.a) da um alvo de controle para `c_6/W_3`: qualquer candidato modular para `W_3(p)` deve primeiro ser separado da componente CM conhecida antes de reivindicar conteudo nao-CM (ex.: 20.3.d.a).
+
+### Deteccao de Anomalias
+
+Nenhuma anomalia computacional; sessao documental. A observacao estrutural relevante: a forma 16.3.c.a e CM por `Q(i)`, exatamente o corpo dos `J(chi4,chi4)` - a aparicao de peso 3 na camada K4 e "abeliana/CM", compativel com a expectativa de que conteudo genuinamente novo em `c_6/W_3` deva ser nao-CM.
+
+### Exploracao Proativa
+
+**Resultado obtido:** a identidade auxiliar `J=2u` foi ancorada na literatura e ganhou leitura modular de peso 3 CM.
+
+**3 perguntas que ninguem fez:**
+
+1. O residuo `W_3(p)` de `c_6`, apos subtrair a componente CM 16.3.c.a (que ja sabemos presente via `u` e `u^2`), fica mais proximo de um unico coeficiente nao-CM como 20.3.d.a?
+2. A cadeia Selberg do lab, aplicada a cubicos monicos em vez de quadraticos, produz os analogos de peso mais alto que EPS nunca precisou?
+3. Os coeficientes `alpha(p)=2u` de 16.3.c.a aparecem em TODAS as camadas `c_k` (k>=4) como "esqueleto CM", com pesos crescentes entrando apenas nos residuos?
+
+**Conexao inesperada mais promissora:** usar 16.3.c.a como "forma de controle" para red team de qualquer identificacao modular futura de `W_3(p)`.
+**Por que pode ser real:** `u` e polinomios em `u` geram a parte CM; um ajuste espurio de `W_3` contra uma forma nao-CM seria detectado se a mesma qualidade de ajuste aparecer contra a componente CM conhecida.
+**Teste minimo:** quando houver serie `W_3(p)`, regredir contra `{1, p, p^2, u, u^2, alpha(p)}` antes de qualquer comparacao com 20.3.d.a.
+**Custo estimado:** baixo.
+
+---
+
+## [19 Jul 2026] - Fechamento das identidades auxiliares das 5 orbitas corretivas de c3(Gamma)
+
+* **Frente:** Sato-Tate Vertical & Espectro de Cliques
+* **Nivel de rigor:** R3 para os lemas isolados; orbitas corretivas sobem de R1 para R2
+* **Hipotese:** As identidades pendentes das orbitas corretivas (`sum peso(v)a_v = -2-2u`, somas em `v,t`, bordas `-2`) reduzem-se a momentos lineares elementares de `a_v` mais o `J=2u` ja R3, e a "soma cubica" da orbita 2 nao e uma identidade independente.
+* **Predicao:** (a) `sum_(v!=0,1) a_v = -2` com `a_0=a_1=1`; (b) `sum chi(v)a_v = -2`; (c) `sum chi(v(v-1))a_v = -2u`; (d) bordas `-2` via `J(chi,chi)=-1`; (e) o monomio da orbita 2 coincide termo a termo com o da orbita 1 sob `(x,y,z)->(1-x,1-y,1-z)`.
+* **Implementacao/Teste:** Provas formais curtas: Lema 0 (soma quadratica completa `sum chi(Ax^2+Bx+C)=-chi(A)`), Lemas B/C por ortogonalidade e `J(chi,chi)=-chi(-1)`, Lema D como corolario de `J=2u` (expandir `a_v` reproduz exatamente `J_ordered`), Proposicao E pela involucao afim que permuta os 9 fatores com fator `chi(-1)^3=1`. Auditor independente: Lema 0 exaustivo sobre todos os `(A,B,C)` em 6 primos; lemas e montagem em 20 primos; involucao termo a termo em 5 primos.
+* **Arquivos:** `teorias/prova_momentos_lineares_av_v1.md`; `validacoes/auditoria_momentos_lineares_av.py`; `resultados/auditoria_momentos_lineares_av.txt`; `teorias/prova_beta_orbitas_corretivas_c3_gamma.md` (status atualizado para R2); `SCHEDULER_PESQUISA.md`; `LOG.md`.
+* **Resultado:** `PASSOU` em todos os blocos. A montagem lemma-based recuperou `parte linear = -2-2u`, `borda = -2`, `representante = -4-2u` para as orbitas 1 e 4, nas duas formas (colapsada em `w` e soma dupla em `v,t`), e a soma das 5 orbitas da `-84-42u` exatamente.
+* **Status:** Todas as identidades auxiliares das orbitas corretivas estao provadas. O que resta para R3 pleno de `soma_21_corretivos = -84-42u` e a contabilidade formal das reparametrizacoes (`y=xv`, `z=xt`, bordas `chi(f)^2`), hoje validada contra soma direta tripla em primos pequenos.
+* **Motivo:** Os valores de cada peca sao agora teoremas; a pendencia restante e de bookkeeping, nao de identidade.
+* **Red Team:** A involucao da orbita 2 depende de `chi(-1)=1`; fora de `p == 1 mod 4` as orbitas 1 e 2 diferem por sinal. A descoberta de que a orbita 2 nao era identidade independente elimina uma frente de trabalho que a nota beta listava como pendente - red team positivo contra esforco redundante.
+* **Deve repetir?** Nao para os lemas; sim para a contabilidade formal das reparametrizacoes.
+* **Proximo passo:** Item 1 da fila: formalizar a contabilidade das reparametrizacoes das orbitas; depois atacar o bloco `15T5`.
+* **Transferencia possivel:** O par (Lema 0 + momentos lineares de `a_v`) e a caixa de ferramentas minima para qualquer expansao monomial futura; em `c_6/W_3`, os analogos serao momentos de `a_v` com pesos quarticos, e o mesmo padrao de involucoes afins deve ser testado antes de tratar orbitas como independentes.
+
+### Deteccao de Anomalias
+
+Nenhuma anomalia. A unica surpresa foi estrutural e positiva: a orbita 2 e imagem afim da orbita 1, o que a nota beta nao havia registrado (tratava como "companheira transladada/complementar", nao como igualdade termo a termo).
+
+### Exploracao Proativa
+
+**Resultado obtido:** as 5 orbitas corretivas colapsam em 2 identidades geometricas (orbitas 1=2, 4=5, mais a 3), todas alimentadas pelos mesmos 4 lemas.
+
+**3 perguntas que ninguem fez:**
+
+1. O grupo afim gerado por `(x,y,z)->(1-x,1-y,1-z)` e translacoes age sobre os 512 monomios; quantas das 28 assinaturas colapsam sob essa acao maior que `S_3`?
+2. Os 15 monomios do bloco `T5` tambem se emparelham sob a involucao afim, reduzindo a prova simbolica pendente de 4 orbitas para menos representantes?
+3. O padrao "peso c(1+c) = c+1" que converte restricoes `chi^2` em somas de dois momentos e um mecanismo geral para trocar bordas por momentos completos?
+
+**Conexao inesperada mais promissora:** aplicar o grupo afim completo (nao so `S_3`) a expansao dos 512 monomios antes da prova do bloco `15T5`.
+**Por que pode ser real:** a acao afim ja colapsou 2 das 5 orbitas corretivas sem custo; o bloco `T5` tem simetrias compativeis (os fatores sao os mesmos 9).
+**Teste minimo:** computar as orbitas dos 15 monomios `T5` sob o grupo gerado por `S_3`, `(x,y,z)->(1-x,1-y,1-z)` e translacao, e contar representantes.
+**Custo estimado:** baixo.
+
+---
+
+## [19 Jul 2026] - Descoberta: cada monomio do bloco T5 vale T5(p); prova formal para 9 dos 15
+
+* **Frente:** Sato-Tate Vertical & Espectro de Cliques
+* **Nivel de rigor:** R3 para os 9 monomios das orbitas G1/G2; R1 numerico para os 15
+* **Hipotese (inicial):** sob o grupo afim `G = S3 x {id, t->1-t}` (ordem 12), as 4 orbitas `S3` dos 15 monomios `T5` colapsam em menos orbitas.
+* **Predicao:** as orbitas de representantes `x*y*y-1*z*z-1*x-y*x-z` e `x-1*y*y-1*z*z-1*x-y*x-z` se fundem sob `sigma: t->1-t`; total 3 orbitas G.
+* **Implementacao/Teste:** acao de `sigma` e `S3` sobre mascaras de 9 fatores; verificacao numerica por soma direta tripla restrita em passada unica; depois prova formal e auditor dedicado.
+* **Arquivos:** `validacoes/validacao_grupo_afim_15_monomios_t5.py`; `resultados/validacao_grupo_afim_15_monomios_t5.txt`; `teorias/prova_monomios_t5_g1_g2_v1.md`; `validacoes/auditoria_monomios_t5_g1_g2.py`; `resultados/auditoria_monomios_t5_g1_g2.txt`; `SCHEDULER_PESQUISA.md`; `LOG.md`.
+* **Resultado:** Colapso 4->3 confirmado (tamanhos 3, 6, 6). **Descoberta alem da predicao:** as somas das tres orbitas coincidem entre si e com `T5(p)` - cada um dos 15 monomios vale exatamente `T5(p)`, verificado 15/15 em 8 primos (`p=13..73`). Em seguida, prova formal para G1 e G2 (9 monomios): fixado `x`, o par `(y,z)` desacopla e `sum_{y!=z} f(y)f(z) = (sum f)^2 - sum f^2 = a_x^2 - (p-3)`; com os pesos `chi(x)` (G2) e `chi(x(x-1))` (G1), os totais fecham em `T5` usando o twist novo `a_{1/v} = chi(v)a_v` (Lema T) e a troca de peso `sum chi(v(v-1))a_v^2 = sum chi(v)a_v^2` (Lema W). Auditoria 8/8 primos, incluindo os passos internos para todo `x`.
+* **Status:** 9/15 monomios do bloco `T5` promovidos a R3 individualmente. A afirmacao antiga "as 4 orbitas somam 15T5" foi substituida pela forma forte "cada monomio = T5", que e o enunciado certo a provar.
+* **Motivo:** A igualdade individual e mais forte e mais simples de provar que a agregada; o desacoplamento em `x` reduz cada monomio G1/G2 a momentos ja controlados.
+* **Red Team:** A igualdade entre orbitas G distintas nao e explicada pela simetria G (elas sao orbitas separadas) - e um fato adicional que a prova de G1/G2 confirma por calculo direto, mas que para G3 permanece conjectural ate a prova. O passo `sum f^2 = p-3` exige `0,1,x` distintos; a exclusao `x != 0,1` vem do dominio.
+* **Deve repetir?** Nao para G1/G2; sim para G3 quando a prova sair.
+* **Proximo passo:** Provar a orbita G3 (rep `x*x-1*y-1*z*x-y*x-z*y-z`): a soma em `x` e quartica, `sum_x chi(x(x-1)(x-y)(x-z)) = -1 - a(E_{y,z})`, e a soma dupla restante fibra no cross-ratio - mesma maquinaria dos elos `N_D` R3.
+* **Transferencia possivel:** O truque `(sum f)^2 - sum f^2` converte restricoes de colisao (`y != z`) em momentos quadraticos - e o mecanismo exato pelo qual cliques geram segundos momentos de Frobenius. Em `c_6`, colisoes triplas devem gerar `(sum f)^3 - 3(sum f)(sum f^2) + 2(sum f^3)`, prevendo momentos cubicos e a entrada de peso 3 nao-CM.
+
+### Deteccao de Anomalias
+
+**Contexto:** teste de colapso de orbitas sob o grupo afim.
+**O que era esperado:** somas iguais dentro de cada orbita G; valores distintos entre orbitas.
+**O que foi observado:** as tres orbitas G tem a MESMA soma, igual a `T5(p)`, em todos os primos testados.
+**Por que isso e estranho:** nao ha simetria evidente ligando orbitas G distintas; a igualdade atravessa classes de simetria.
+**Possiveis explicacoes:** (1) coincidencia finita - enfraquecida por 8 primos e pela prova formal de G1/G2; (2) uma bijecao oculta adicional (alem de G) entre os dominios; (3) todos os monomios sao avaliacoes diferentes do mesmo objeto geometrico (momento da familia de Legendre), e a igualdade e o conteudo real do bloco `T5`.
+**Teste para distinguir:** provar G3; se a prova de G3 tambem terminar em `T5` sem usar bijecao com G1/G2, a explicacao (3) prevalece.
+**Nivel:** Anomalia estrutural positiva - virou a hipotese de trabalho.
+
+### Exploracao Proativa
+
+**Resultado obtido:** o bloco `15T5` deixou de ser um agregado de regressao e virou 15 identidades individuais, 9 ja provadas.
+
+**3 perguntas que ninguem fez:**
+
+1. A formula de inclusao-exclusao de ordem 3 preve exatamente quais momentos cubicos de `a_v` aparecem em `c_6` - da para derivar a lista de monomios de `c_4(Gamma')` antes de expandir os `2^14` termos?
+2. O twist `a_{1/v}=chi(v)a_v` e a involucao `v->1-v` geram a acao de `S_3` no lambda da curva de Legendre; os pesos `chi(v)`, `chi(v-1)`, `chi(v(v-1))` sao um sistema completo de representantes dos twists - isso classifica TODOS os segundos momentos possiveis?
+3. A igualdade entre orbitas G distintas sugere uma "rigidez de momentos": qualquer monomio com assinatura `(vertex>=4, pair>=2)` contendo um par desacoplavel vale automaticamente `T5`?
+
+**Conexao inesperada mais promissora:** a pergunta 1 - prever a estrutura de `c_6` pela combinatoria de inclusao-exclusao antes de qualquer expansao bruta.
+**Por que pode ser real:** em `c_5`, o segundo momento entrou exatamente pelo termo `-sum f^2` da colisao dupla; em `c_6` ha colisoes triplas e o padrao combinatorio e forcado.
+**Teste minimo:** derivar simbolicamente a expansao de `c_4(Gamma)` (4-cliques na vizinhanca comum) so pela inclusao-exclusao e comparar com a contagem direta em 3 primos.
+**Custo estimado:** medio.

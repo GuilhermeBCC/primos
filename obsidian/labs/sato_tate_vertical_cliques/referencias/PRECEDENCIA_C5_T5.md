@@ -260,10 +260,49 @@ Alto para a filosofia geral.
 
 Medio/alto para a formula especifica, porque o problema de 5-cliques em Paley pode estar em literatura de cyclotomic numbers, quadratic residue patterns ou trabalhos antigos nao digitalizados.
 
+## Rodada 2026-07-18 - precedencia da identidade auxiliar J=2u
+
+Contexto: a identidade `J(p) = sum_{x,y} chi(x(x-1)y(y-1)(x-y)) = 2u` foi
+promovida a R3 internamente (`teorias/prova_composicao_j_2u_v1.md`). Esta
+rodada avaliou a precedencia do VALOR e da PONTE.
+
+Achados verificaveis, todos no texto local de Dawsey-McCarthy 2020:
+
+1. **O valor `2Re(J(chi4,chi4)^2) = 2x^2-2y^2` e conhecido.** Lemma 3.5(2) de
+   Dawsey-McCarthy 2020 (linha ~410 do texto extraido): `J(chi4,chi4)^2 +
+   J(chi4,conj(chi4))^2 = 2x^2-2y^2 = 2q-4y^2`, citando [27] = Katre-Rajwade
+   1987, Props 1 & 2, para `J(chi4,chi4) = -x +- iy` com `x == 1 mod 4`.
+   O PDF de Katre-Rajwade 1987 ja esta no lab; a transcricao seletiva agora
+   tem alvo exato: Props 1 & 2.
+2. **A leitura modular de peso 3 e conhecida.** Dawsey-McCarthy, Secao 8:
+   `alpha(p) = 2x^2-2y^2` e o p-esimo coeficiente da newform CM
+   `f = eta(4z)^6` em `S_3(Gamma_0(16), (-4/.))` (LMFDB 16.3.c.a), com
+   referencias [21] McCarthy-Osburn-Straub 2020, [23] Ono 1995, [30] Zagier
+   2008. Corolario 8.1: `K_4(G(p)) = p(p-1)((p-9)^2-2p+alpha(p))/(2^9*3)`.
+3. **Risco alto para a ponte soma-dupla.** A formula K4 de Evans-Pulham-
+   Sheehan 1981 contem `4y^2`; a expansao por caracteres de `K_4` gera somas
+   duplas do tipo `chi(x(x-1)y(y-1)(x-y))`, entao a ponte
+   `J_ordered = 2Re(Jrho^2)` provavelmente e um lema interno de [5] EPS 1981.
+   A fonte primaria EPS segue nao obtida; este e o unico item em aberto.
+
+Consequencias para o lab:
+
+- `J=2u` deve ser tratado como **resultado conhecido** (valor e leitura
+  modular); a contribuicao interna e apenas a rota de prova via Selberg
+  quadratica/split-irredutivel e o lema de paridade por ponto fixo, que
+  permanecem uteis como metodo para `c_6/W_3`.
+- A identidade `2u = alpha(p)` (peso 3, CM) mostra que a "escada de pesos" ja
+  toca peso 3 na camada `K_4` via forma CM 16.3.c.a - precedente conhecido.
+  A fronteira genuina do lab continua sendo o residuo nao-CM de `c_6/W_3`
+  (candidato 20.3.d.a), que nenhuma referencia local cobre.
+- A busca de precedencia da formula `c_3(Gamma)/T_5` (esta nota) nao muda:
+  segue sem precedente direto encontrado.
+
 ## Proximas buscas
 
 1. Fazer OCR textual completo ou transcricao das formulas principais de Carlitz 1956.
 2. Procurar por "cyclotomic numbers order 2/4" + "5 cliques Paley".
 3. Procurar por "Goncharova" e "4-cliques/5-cliques Paley" fora de arXiv.
-4. Localizar fonte primaria Evans-Pulham-Sheehan.
+4. Localizar fonte primaria Evans-Pulham-Sheehan (agora tambem para conferir se a ponte soma-dupla `J_ordered=2Re(Jrho^2)` e lema interno de la).
 5. Buscar termos equivalentes: "squares with pairwise square differences", "quadratic residue difference sets", "Paley graph K5 count".
+6. Transcrever Props 1 & 2 de Katre-Rajwade 1987 (paginas PNG ja renderizadas) para ancorar formalmente a normalizacao quartica.

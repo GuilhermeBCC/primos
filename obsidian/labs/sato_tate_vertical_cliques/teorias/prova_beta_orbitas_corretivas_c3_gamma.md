@@ -1,16 +1,27 @@
 # Prova Beta das Orbitas Corretivas de c3(Gamma)
 
+> Atualizacao de 2026-07-19: as quatro identidades pendentes desta nota foram
+> fechadas. `J=2u` esta em R3 (`teorias/prova_composicao_j_2u_v1.md`); os
+> momentos lineares (`sum a_v = -2`, `sum chi(v)a_v = -2`,
+> `sum chi(v(v-1))a_v = -2u`), as bordas `-2` e a involucao afim
+> `orbita_2 = orbita_1` estao provados em
+> `teorias/prova_momentos_lineares_av_v1.md` com auditoria em
+> `validacoes/auditoria_momentos_lineares_av.py`. Pendencia restante para R3
+> completo: contabilidade formal das reparametrizacoes (`y=xv`, `z=xt`,
+> bordas `chi(f)^2`), hoje validada contra soma direta em primos pequenos.
+
 ## Autor
 
 Guilherme Farias Lima
 
 ## Status
 
-Nota de prova beta / reducao simbolica parcial.
+Nota de prova beta / valores das 5 orbitas fechados por lemas R3; falta a
+contabilidade formal das reparametrizacoes.
 
 ## Nivel de Rigor
 
-R1.
+R2 (era R1; subiu com o fechamento das identidades auxiliares).
 
 ## Resumo
 

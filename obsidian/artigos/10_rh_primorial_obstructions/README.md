@@ -37,16 +37,29 @@ Robin, Li e da fórmula explícita em escalas de $10^9$–$10^{11}$. Concluímos
 
 ### 2. Teorema-âncora: o No-Go de Parseval  *(o coração do paper)*
 
+> ✅ **Prova completa escrita: [`theorem1_proof.md`](theorem1_proof.md)** (R4) — enunciado, prova, Corolários 1–3,
+> validação numérica e parágrafo de originalidade. O resumo abaixo é o do blueprint.
+
 **Teorema 1 (No-Go da variância primorial).** Seja $q$ fixo e
 $V_q(x)=\sum_{a\bmod q}^{*}\big|\psi(x;q,a)-\tfrac{x}{\varphi(q)}\big|^2$. Então, por ortogonalidade de caracteres,
-$$V_q(x)=\frac{1}{\varphi(q)}\,|\Delta(x)|^2+\frac{1}{\varphi(q)}\sum_{\chi\neq\chi_0}|\psi(x,\chi)|^2+O_q(\log^2 x),
-\qquad \Delta(x)=\psi(x)-x.$$
+vale a identidade **exata**
+$$V_q(x)=\frac{\big(\Delta(x)-\delta_q(x)\big)^2}{\varphi(q)}+\frac{1}{\varphi(q)}\sum_{\chi\neq\chi_0}|\psi(x,\chi)|^2,
+\qquad \Delta(x)=\psi(x)-x,\quad \delta_q(x)=\!\!\sum_{p\mid q,\ p^m\le x}\!\!\log p=O_q(\log x).$$
+> ⚠️ **Correção do blueprint** (feita ao escrever a prova): a versão anterior era
+> $\tfrac{1}{\varphi(q)}|\Delta|^2+\dots+O_q(\log^2x)$. Isso é **impreciso** — o termo cruzado
+> $2\Delta\delta_q/\varphi(q)$ só é $O(\log^2 x)$ se $\Delta$ já for pequeno (o que é o que se quer provar).
+> Com $(\Delta-\delta_q)^2$ a identidade é exata e **sem termo de erro**. Usar esta forma no paper.
+
 Logo $V_q(x)\ll x(\log x)^B$ (para $q$ fixo) $\iff$ **RH $\wedge$ GRH(mod $q$)** — estritamente mais forte que RH.
 A mudança de base resíduos↔caracteres é **unitária**; nenhuma reorganização primorial pode reduzir a variância
 total (Parseval preserva a norma $L^2$). Em particular, $\sigma_{\text{eff}}(\text{PRIM})=\sigma_{\text{eff}}(\text{GEN})$
 (observado empiricamente) é **forçado**.
 
 - **Corolário:** a rota "controlar $V_q$ de um primorial fixo → RH via von Koch" **contém** RH; não a alcança.
+- **Quantitativo** (`experiments/exp04_parseval_identity.js`, $x=10^6$): a fração de $V_q$ no termo $\chi_0$ — o
+  único que enxerga RH — **colapsa** com o primorial: **6.98%** ($q=30$) → **0.325%** ($210$) → **0.016%** ($2310$).
+  Quase toda a variância vive nos caracteres não principais: controlar $V_q$ é controlar $\varphi(q)-1$ funções $L$.
+  É GRH disfarçada, com RH como resíduo de medida desprezível.
 - **Originalidade (§17):** a identidade e o BDH são **clássicos** (Davenport; Barban–Davenport–Halberstam).
   A contribuição é *aplicá-los* para diagnosticar a conjectura primorial — declarar isso explicitamente.
 - Base no brain: derivação em `labs/arquitetura_cientifica_2026` (§O-06) e `pesquisas/ponte_mat_cs/`.
@@ -129,7 +142,8 @@ não a cria. O valor está no diagnóstico limpo do limite e na evidência — n
 - Evidência: C-040..C-045 (F-05); curva de Nicolas = OP-022 (ROADMAP).
 
 ## Pendências antes de submeter (não bloqueiam o esqueleto)
-1. Gerar a **curva de margem de Nicolas** (OP-022) para a §4.
-2. Escrever a prova completa do Teorema 1 (2–3 páginas; a identidade é 1 página, o resto é von Koch + unitariedade).
-3. Converter para LaTeX no molde dos papers 01–09.
-4. Checagem de literatura do BDH/no-go (para o parágrafo de originalidade §17).
+1. ✅ **Feito** — curva de margem de Nicolas (OP-022) + lei completa + **teste espectral** do resíduo (§4 congelada).
+2. ✅ **Feito** — prova completa do Teorema 1: [`theorem1_proof.md`](theorem1_proof.md) (Cor. 1–3, validada
+   numericamente em 3 primoriais; corrigiu a forma do enunciado — ver ⚠️ na §2).
+3. ⏳ Converter para LaTeX no molde dos papers 01–09.
+4. ⏳ Checagem de literatura do BDH/no-go (para o parágrafo de originalidade §17) — ver §5 da prova.

@@ -1,0 +1,135 @@
+# Paper 10 — Limites Estruturais de uma Abordagem Primorial à Hipótese de Riemann
+
+> **Tipo:** resultado negativo rigoroso + evidência computacional honesta (O-06 / OP-021).
+> **Autor:** Guilherme Farias Lima.
+> **Status:** 🦴 **ESQUELETO** (2026-07-17) — blueprint; prosa e LaTeX a preencher.
+> **Tese:** a rota primorial/CRT para a RH bate num **muro estrutural** (no-go de Parseval); várias pontes
+> tentadas são **obstruídas** (M₂-EC, BTT/Tensorial); mas o material rende um **framework condicional limpo**
+> e **evidência computacional forte** — desde que cada peça seja rotulada pelo que é.
+
+## Título de trabalho
+
+*"Structural Limits of a Primorial Approach to the Riemann Hypothesis: A No-Go Theorem, an Obstruction Map,
+and Honest Computational Evidence."*
+
+## Abstract (rascunho)
+
+Reformulações da RH via a roda primorial / Teorema Chinês do Resto são atraentes porque a decorrelação exata
+do CRT sugere controle sobre a variância de $\psi(x)$. Mostramos que essa promessa tem um **limite estrutural**:
+para um módulo (primorial) fixo $q$, a variância de $\psi$ nas classes reduzidas satisfaz uma identidade de
+Parseval que a decompõe em $|\psi(x)-x|^2$ **mais** somas de caracteres — de modo que controlá-la é *equivalente*
+a RH $\wedge$ GRH(mod $q$), **estritamente mais forte** que RH. Como a mudança de base resíduos↔caracteres é
+unitária, nenhuma reorganização primorial pode reduzir a variância total (Teorema 1, "no-go"). Catalogamos então
+as pontes que herdam essa obstrução — o termômetro $M_2$ para $L(E,s)$ (que mede variância trivial $O(X/\ln X)$,
+não os zeros) e a Ponte Tensorial BTT (que vive inteira no setor não-principal e nunca toca $\psi(x)-x$) — e
+apresentamos a evidência computacional que a rota **de fato** entrega: verificação das equivalências de Nicolas,
+Robin, Li e da fórmula explícita em escalas de $10^9$–$10^{11}$. Concluímos separando o que a peneira primorial
+**pode** (evidência quantitativa, framework condicional) do que ela **não pode** (fechar o gap de circularidade).
+
+---
+
+## Estrutura (seções)
+
+### 1. Introdução: a promessa primorial e o gap de circularidade
+- O apelo: CRT decorrelaciona exatamente (OFF_k=0, C-002); parece controlar a variância de $\psi$.
+- O gap de circularidade (O-06): o Lema da Rigidez assume $\Delta\psi\le O(X^{1/2}\ln^2X)$ — que **é** RH.
+- Tese do paper: o gap não é contingente; há um teorema de obstrução por trás.
+
+### 2. Teorema-âncora: o No-Go de Parseval  *(o coração do paper)*
+
+**Teorema 1 (No-Go da variância primorial).** Seja $q$ fixo e
+$V_q(x)=\sum_{a\bmod q}^{*}\big|\psi(x;q,a)-\tfrac{x}{\varphi(q)}\big|^2$. Então, por ortogonalidade de caracteres,
+$$V_q(x)=\frac{1}{\varphi(q)}\,|\Delta(x)|^2+\frac{1}{\varphi(q)}\sum_{\chi\neq\chi_0}|\psi(x,\chi)|^2+O_q(\log^2 x),
+\qquad \Delta(x)=\psi(x)-x.$$
+Logo $V_q(x)\ll x(\log x)^B$ (para $q$ fixo) $\iff$ **RH $\wedge$ GRH(mod $q$)** — estritamente mais forte que RH.
+A mudança de base resíduos↔caracteres é **unitária**; nenhuma reorganização primorial pode reduzir a variância
+total (Parseval preserva a norma $L^2$). Em particular, $\sigma_{\text{eff}}(\text{PRIM})=\sigma_{\text{eff}}(\text{GEN})$
+(observado empiricamente) é **forçado**.
+
+- **Corolário:** a rota "controlar $V_q$ de um primorial fixo → RH via von Koch" **contém** RH; não a alcança.
+- **Originalidade (§17):** a identidade e o BDH são **clássicos** (Davenport; Barban–Davenport–Halberstam).
+  A contribuição é *aplicá-los* para diagnosticar a conjectura primorial — declarar isso explicitamente.
+- Base no brain: derivação em `labs/arquitetura_cientifica_2026` (§O-06) e `pesquisas/ponte_mat_cs/`.
+
+### 3. Mapa de obstruções: as pontes que herdam o muro
+
+**3.1. O termômetro $M_2$ não transfere de $\zeta$ para $L(E,s)$** *(verificado — obstrução, não evidência)*
+- Estimador: $S(X)=\sum_{p\le X}a_p/\sqrt p$, detrend, expoente $\theta$ (R-09/R-10 retratados).
+- **Mecanismo verificado (2026-07-17):** $\mathrm{Var}(S)$ é dominada pela diagonal $\sum a_p^2/p\sim X/\ln X$
+  (Sato-Tate; razão medida $\approx1.09$, ordem-invariante). Logo $\theta\to 0.5^-$ ($\approx0.44$) **com ou sem GRH**.
+- ⛔ **NÃO entra como evidência de GRH.** Entra como obstrução: a linha crítica em $\mathrm{Re}(s)=1$ e a ausência
+  de drift exato subtraível impedem isolar o sinal. (Ref.: `labs/curvas_elipticas_schoof/verify_r09_wall_resultado.md`.)
+- *Subproduto que sobrevive:* a engine sêxtupla 60× (C-107) — nota de rodapé, não resultado do paper.
+
+**3.2. A Ponte Tensorial (BTT) é uma redução condicional, não um caminho não-circular** *(P-014 corrigida)*
+- $\mathrm{Var}_a$ é centrada em $\psi(x)/\varphi(q)$ → **remove o caráter principal por construção** → a ponte vive
+  em $\chi\neq\chi_0$ e **nunca toca $\Delta(x)=\psi(x)-x$** (coerente com o Teorema 1).
+- Escopo honesto: enunciado com o fator $\sqrt{\varphi(q)}$ correto; CUN **in-regime só até $k\le 5$**; bound
+  condicional $x^{2/3}$ no regime $q\le x^{1/3}$; **CUN Forte refutada**; **Tensorial Cancellation refutada
+  pointwise** (razão até 62×) — ⛔ não "promissora".
+
+### 4. O que a peneira primorial ENTREGA: evidência computacional  *(o lado positivo, honesto)*
+
+Verificações **consistentes com** RH (não provas — RH é sobre infinitos zeros):
+
+| Equivalência | Escala | Resultado | Claim |
+|---|:---:|---|:---:|
+| Nicolas ($N_k/\varphi(N_k)>e^\gamma\ln\ln N_k$) | $10^9$ (50.8M primos) | 0 violações + **curva de margem** (OP-022) | C-041 |
+| Robin ($\sigma(n)<e^\gamma n\ln\ln n$, $n>5040$) | $10^8$ | 0 violações (26 exceções $\le5040$ previstas) | C-045 |
+| $\theta_{M_2}(\psi-x)$ | $10^6$–$10^{11}$ | $\approx0.503$ (5 décadas) | C-040 |
+| Fórmula explícita (100K zeros) | $10^6$ | erro 0.003 | C-042 |
+| Li ($\lambda_n>0$), Re=0.5 vs 0.6 | 100K zeros | Re=0.5 vence 1286× | C-045 |
+
+- **Estrela da seção — GERADA + VALIDADA (OP-022, `experiments/nicolas_margin.js`):** a margem de Nicolas
+  $X_n = N_k/\varphi(N_k) - e^\gamma\ln\theta(p_k)$ é **> 0 em todos os 1.27M primoriais** até $\ln N=2\times10^7$
+  (0 violações). Medimos a **lei completa** (não só o expoente): $X_n \approx \dfrac{2e^\gamma}{\sqrt{\ln N_k}}$ —
+  a constante normalizada $X_n\sqrt{\ln N}/e^\gamma \to 2.0005$ (0.025% no endpoint), o que reconcilia o expoente
+  ½ com os slopes locais de ~0.508 (coeficiente ainda decaindo).
+  - ⚠️ **Não é novidade (§17):** $X_n$ é a sequência-margem **clássica de Nicolas** (Nicolas 1983; arXiv 1012.3613).
+    A lei $\sim c/\sqrt{\ln N}$ é largamente **determinística** (contabilidade de Mertens + $\theta(x)-x$); o
+    coeficiente $2$ provavelmente sai daí — **citar Nicolas antes de reivindicar**. Contribuição nossa: a
+    **verificação computacional em escala** ($10^7$) e o uso como **2º termômetro de ½ independente do $M_2$**.
+  - **Conteúdo-RH (o que blinda a estrela):** NÃO é o expoente/lei (determinístico), e sim **(i)** as 0 violações
+    e **(ii)** o **resíduo** $X_n - 2e^\gamma/\sqrt{\ln N}$ permanecer **limitado** — um zero em $\sigma>1/2$ faria
+    o termo $(\ln N)^{\sigma-1}$ eventualmente dominar o colchão $2e^\gamma(\ln N)^{-1/2}$. Detalhe + validação:
+    `experiments/nicolas_margin_resultado.md`.
+
+- **Teste espectral do resíduo — GERADO E BLINDADO (`experiments/exp03_spectral_residual.js`):** o espectro de
+  potência do resíduo (em $u=\ln x$) tem **picos exatamente nos zeros de ζ**: γ₁ (75×), γ₂ (24×), γ₃ (12×), com
+  os **dois maiores picos de todo o espectro** em γ₁ (Δ=0.02) e γ₂ (Δ=0.03) e amplitude decaindo $\sim1/\gamma$
+  (fórmula explícita). **Controle §27 (embaralhamento) colapsa os picos** (75→2.1, 24→0.3, 12→2.8) → sinal real,
+  não artefato de detrend. **O resíduo da margem É os zeros** — o termômetro vira teste **espectral** e conecta a
+  §4 ao C-042. Framing (§17): verificação da fórmula explícita (Riemann–von Mangoldt) num objeto novo, não teorema.
+  Detalhe: `experiments/exp03_spectral_resultado.md`. **→ §4 pronta para congelar.**
+
+### 5. Discussão: o que pode e o que não pode
+- **Pode:** framework condicional (RH ⟺ von Koch ⟺ $s_c=2$), evidência quantitativa, um teorema de obstrução citável.
+- **Não pode:** fechar o gap de circularidade — o Teorema 1 mostra que a rota de $L^2$ sobre resíduos é $\ge$ RH.
+  Momentos mais altos seguem $\ge$ GRH; o único respiro incondicional (BDH) é uma média sobre $q$, que não alimenta von Koch.
+- **Honestidade de método:** o próprio ciclo que produziu este paper inclui refutações com critério de morte
+  pré-registrado (M₂-EC/R-09, Tensorial pointwise, extrapolação P-007) — resultado negativo é o material, não o refugo.
+
+### 6. Conclusão
+A estrutura primorial é **necessária mas não suficiente** para a RH: ela reorganiza a variância (unitariamente),
+não a cria. O valor está no diagnóstico limpo do limite e na evidência — não numa prova.
+
+---
+
+## Cortes editoriais (o que NÃO entra) — decididos por Guilherme
+
+- ❌ O $\theta=0.41$–$0.44$ do M₂-EC como evidência de GRH (só como obstrução).
+- ❌ Tensorial Cancellation como "promissora" (entra como refutada pointwise).
+- ❌ Linguagem de "prova" / "resolvido" — é framework condicional + obstrução.
+
+## Fontes no brain (rastreio)
+
+- Teorema 1: `pesquisas/ponte_mat_cs/`, `objetivos/obj_6_riemann_hypothesis/analises/conjectura_variancia_primorial.md`.
+- Obstrução M₂-EC: `labs/curvas_elipticas_schoof/verify_r09_wall_resultado.md`; R-09/R-10 (REGISTRY §3).
+- BTT: `propostas/P-014_ponte_btt_circularidade/` (com o bloco de revisão de 2026-07-16).
+- Evidência: C-040..C-045 (F-05); curva de Nicolas = OP-022 (ROADMAP).
+
+## Pendências antes de submeter (não bloqueiam o esqueleto)
+1. Gerar a **curva de margem de Nicolas** (OP-022) para a §4.
+2. Escrever a prova completa do Teorema 1 (2–3 páginas; a identidade é 1 página, o resto é von Koch + unitariedade).
+3. Converter para LaTeX no molde dos papers 01–09.
+4. Checagem de literatura do BDH/no-go (para o parágrafo de originalidade §17).

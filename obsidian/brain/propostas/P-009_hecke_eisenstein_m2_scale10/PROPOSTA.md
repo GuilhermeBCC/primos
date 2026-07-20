@@ -17,6 +17,18 @@
 
 Reapresentar com θ no formato do C-040 (por década, com estabilidade de janela), idealmente já em 10¹¹–10¹² usando a própria engine (C-107, registrada como artefato técnico da F-02).
 
+### ✅ ATUALIZAÇÃO 2026-07-17 — Muro R-09 VERIFICADO (a exigência #1 foi executada)
+
+Rodei a verificação (lab `curvas_elipticas_schoof/verify_r09_wall_resultado.md`) em vez de assumir por analogia.
+**Resultado: o estimador de C-076 mede a variância trivial, provadamente.** Mecanismo: $\mathrm{Var}(S(X))$ é
+dominada pela diagonal $\sum_{p\le X}a_p^2/p$, que por Sato-Tate $\sim X/\ln X$ (razão medida $\approx 1.09$, constante
+em 4 escalas) e é **invariante à ordem** (soma de quadrados). Logo $|S(X)|\sim\sqrt{X/\ln X}$ força $\theta\to 0.5^-$
+(os 0.41–0.44) **com ou sem GRH**. O sinal dos zeros está nas covariâncias off-diagonais que o M₂ não resolve.
+
+**Decisão final: C-076 ENCERRADO como resultado negativo VERIFICADO** (não abandonado por suspeita). Vai para o
+paper de O-06 como **obstrução documentada** (não como evidência de GRH). O fator $\sqrt{\ln X}$ (exigência #2) é
+um ajuste ad-hoc dentro desse regime trivial — irrelevante dado o encerramento. **Engine C-107 sobrevive.**
+
 ---
 
 ## Contexto

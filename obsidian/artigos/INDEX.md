@@ -15,6 +15,8 @@ tags: [artigos, preprint, arxiv]
 | 06 | Tensorial Uniformity | ✅ Pronto | [[F-01]] | `artigos/06_tensorial_uniformity/` |
 | 07 | ~~Selberg Duplication~~ | ❌ DESCARTADO (R-11) — identidade trivial de Fourier | ~~[[F-05]]~~ | `artigos/07_selberg_duplication/` |
 | 08 | ~~Piso Dispersão~~ | ❌ RETRATADO [[R-08]] | ~~[[F-04]]~~ | `artigos/08_piso_dispersao/` |
+| 09 | Paley-Clique-Ramsey | ✅ Pronto | [[F-09]] | `artigos/09_paley_clique_ramsey/` |
+| 10 | RH Primorial Obstructions (no-go + evidência) | 🦴 Esqueleto | [[O-06]] | `artigos/10_rh_primorial_obstructions/` |
 
 ### Preprints Prontos para Submissão
 - **CM Resonance**: `../brain/pesquisas/primos_curva_eliptica/preprint_cm_resonance.tex` (compilar PDF)

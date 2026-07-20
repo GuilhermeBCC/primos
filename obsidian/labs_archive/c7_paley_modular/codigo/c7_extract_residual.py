@@ -8,7 +8,7 @@ import json
 import numpy as np
 
 # Paths
-BASE_DIR = r"c:\Users\guilh\projects\javascript\primos\obsidian\labs\c6_paley_modular"
+BASE_DIR = r"c:\Users\guilh\projects\javascript\primos\obsidian\labs\sato_tate_vertical_cliques\exploratorio_c6\codigo"
 C7_DATA_PATH = os.path.join(BASE_DIR, "c7_full_analysis.json")
 OUTPUT_PATH = os.path.join(r"c:\Users\guilh\projects\javascript\primos\obsidian\labs\c7_paley_modular", "c7_w5_residual.json")
 

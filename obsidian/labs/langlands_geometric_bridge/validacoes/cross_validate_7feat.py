@@ -3,8 +3,8 @@ import os
 import json
 import numpy as np
 
-# Paths to data from c6_paley_modular
-BASE_DIR = r"c:\Users\guilh\projects\javascript\primos\obsidian\labs\c6_paley_modular"
+# Paths to data from sato_tate_vertical_cliques/exploratorio_c6
+BASE_DIR = r"c:\Users\guilh\projects\javascript\primos\obsidian\labs\sato_tate_vertical_cliques\exploratorio_c6\codigo"
 C6_PATH = os.path.join(BASE_DIR, "c6_data_corrected.json")
 GENUS2_PATH = os.path.join(BASE_DIR, "genus2_a2_data.json")
 CROSS_TERMS_PATH = os.path.join(BASE_DIR, "cross_terms_data.json")

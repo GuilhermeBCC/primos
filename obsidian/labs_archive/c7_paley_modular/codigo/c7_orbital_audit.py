@@ -8,7 +8,7 @@ import json
 import numpy as np
 
 # Paths
-BASE_DIR = r"c:\Users\guilh\projects\javascript\primos\obsidian\labs\c6_paley_modular"
+BASE_DIR = r"c:\Users\guilh\projects\javascript\primos\obsidian\labs\sato_tate_vertical_cliques\exploratorio_c6\codigo"
 W5_ORBITS_PATH = os.path.join(BASE_DIR, "exp16_wht5_results.json")
 
 # Edge pairs mapping (from exp16_wht5.js)

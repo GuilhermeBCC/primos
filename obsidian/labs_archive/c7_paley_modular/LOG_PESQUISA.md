@@ -18,9 +18,9 @@ F-09, documentos do lab C7, LOG do lab C6 e execucao dos validadores existentes
 
 - `obsidian/labs/c7_paley_modular/ESTRATEGIA_C7_v1_beta.md`
 - `obsidian/labs/c7_paley_modular/c7_rank_analysis.py`
-- `obsidian/labs/c6_paley_modular/exp16_wht5_final.js`
-- `obsidian/labs/c6_paley_modular/c7_full_analysis.json`
-- `obsidian/labs/c6_paley_modular/exp16_wht5_results.json`
+- `obsidian/labs/sato_tate_vertical_cliques/exploratorio_c6/codigo/exp16_wht5_final.js`
+- `obsidian/labs/sato_tate_vertical_cliques/exploratorio_c6/codigo/c7_full_analysis.json`
+- `obsidian/labs/sato_tate_vertical_cliques/exploratorio_c6/codigo/exp16_wht5_results.json`
 
 **Resultado:** O plano SVD/PCA orbital e promissor, mas o dataset orbital atual
 tem apenas 16 primos e base polinomial de rank 14, deixando DOF=2. Logo, a
@@ -65,7 +65,7 @@ resultados foram comparados com as afirmacoes do relatorio colado.
 - `obsidian/labs/c7_paley_modular/c7_svd_rank_analysis.py`
 - `obsidian/labs/c7_paley_modular/c7_geometric_svd_analysis.py`
 - `obsidian/labs/c7_paley_modular/c7_compute_and_test_invariants.py`
-- `obsidian/labs/c6_paley_modular/exp16_wht5_results.json`
+- `obsidian/labs/sato_tate_vertical_cliques/exploratorio_c6/codigo/exp16_wht5_results.json`
 
 **Resultado:** A parte de SVD geral foi majoritariamente reproduzida: para
 prefixos `N=24,28,29`, o rank residual segue os graus de liberdade apos a base
@@ -113,7 +113,7 @@ em `p=353` com `c7_wht5_single.js` terminou por timeout apos 120s.
 - `obsidian/labs/c7_paley_modular/c7_orbital_correlation_search.py`
 - `obsidian/labs/c7_paley_modular/c7_test_o256_regression.py`
 - `obsidian/labs/c7_paley_modular/c7_wht5_single.js`
-- `obsidian/labs/c6_paley_modular/exp16_wht5_results.json`
+- `obsidian/labs/sato_tate_vertical_cliques/exploratorio_c6/codigo/exp16_wht5_results.json`
 
 **Resultado:** A reproducao confirmou `O256` com coeficiente
 `0.6666666667`, `O11` com coeficiente `-3.3333332037` e max residual
@@ -200,7 +200,7 @@ prematura de coeficientes racionais em modelos mal condicionados.
 - `obsidian/labs/c7_paley_modular/c7_lll_exact_formula.py`
 - `obsidian/labs/c7_paley_modular/c7_test_pure_polynomial_formula.py`
 - `obsidian/labs/c7_paley_modular/c7_queue_primes.py`
-- `obsidian/labs/c6_paley_modular/exp16_wht5_results.json`
+- `obsidian/labs/sato_tate_vertical_cliques/exploratorio_c6/codigo/exp16_wht5_results.json`
 
 **Resultado:** A hipotese foi **completamente provada e validada de forma definitiva**.
 O LLL exato sobre todos os 35 primos provou que todos os coeficientes modulares/elípticos complexos sao rigorosamente zero, unificando a base em uma polinomial pura de grau 5 em $p$:

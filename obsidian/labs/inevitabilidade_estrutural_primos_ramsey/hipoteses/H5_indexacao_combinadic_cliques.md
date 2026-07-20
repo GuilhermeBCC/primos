@@ -96,7 +96,7 @@ A hipótese será enfraquecida se:
 
 ## Relação com Outras Frentes
 
-- **c6_paley_modular**: indexação de cliques em grafos de Paley
+- **sato_tate_vertical_cliques/exploratorio_c6**: indexação de cliques em grafos de Paley
 - **sato_tate_vertical_cliques**: distribuição vertical de cliques
 - **H3 (Polinômio de clique = Binômio)**: C(G,x) = Σ |S_k| x^k é o polinômio de clique; |S_k| é o tamanho do espaço válido no nível k
 

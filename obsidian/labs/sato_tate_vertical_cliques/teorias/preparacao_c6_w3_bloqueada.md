@@ -4,6 +4,30 @@ Autor intelectual da frente: Guilherme Farias Lima.
 
 Status: preparacao operacional, nao validacao.
 
+## Atualizacao 2026-07-19 - fusao do lab c6_paley_modular
+
+O lab `obsidian/labs/c6_paley_modular/` foi absorvido como subarvore
+`exploratorio_c6/` deste lab. **Isso nao altera este bloqueio.**
+
+O material agora fisicamente presente em `exploratorio_c6/` e exploratorio
+(R1-R2, regressao/LOOCV) e inclui retratacoes explicitas: `invH*u`,
+`P1_sq`, `tw_quad` e `T1^2/p` foram identificados como espurios ao passar
+de 56 para 82 primos; e o lab `langlands_geometric_bridge` (H-002)
+registra que as "formulas exatas" de `W_3` por `3F2` e por newforms de
+peso 3 obtidas la eram sobreajuste.
+
+Consequencia operacional: os gates abaixo continuam valendo integralmente.
+A proximidade fisica dos dados **aumenta** o risco de promocao acidental,
+entao vale uma regra adicional:
+
+- Nenhum valor, coeficiente ou "invariante" de `exploratorio_c6/` pode ser
+  usado como evidencia positiva na raiz do lab sem revalidacao propria sob
+  o protocolo R0-R4.
+- Ao reusar qualquer serie de la, aplicar primeiro o controle de forma CM
+  registrado em 2026-07-18: regredir contra `{1, p, p^2, u, u^2, alpha(p)}`
+  (alpha = coeficiente da newform CM 16.3.c.a) antes de comparar com
+  qualquer candidata nao-CM como 20.3.d.a.
+
 ## Motivo do bloqueio
 
 A preparacao de `c_6/W_3` so deve avancar apos:

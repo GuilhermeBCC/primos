@@ -5,7 +5,7 @@ import subprocess
 import time
 
 # Paths
-BASE_DIR = r"c:\Users\guilh\projects\javascript\primos\obsidian\labs\c6_paley_modular"
+BASE_DIR = r"c:\Users\guilh\projects\javascript\primos\obsidian\labs\sato_tate_vertical_cliques\exploratorio_c6\codigo"
 GENUS2_PATH = os.path.join(BASE_DIR, "genus2_a2_data.json")
 CROSS_TERMS_PATH = os.path.join(BASE_DIR, "cross_terms_data.json")
 EXE_PATH = r"c:\Users\guilh\projects\javascript\primos\obsidian\labs\langlands_geometric_bridge\validacoes\compute_genus2_a2.exe"

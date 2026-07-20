@@ -8,7 +8,7 @@ import os
 import json
 
 # Paths
-BASE_C6_DIR = r"c:\Users\guilh\projects\javascript\primos\obsidian\labs\c6_paley_modular"
+BASE_C6_DIR = r"c:\Users\guilh\projects\javascript\primos\obsidian\labs\sato_tate_vertical_cliques\exploratorio_c6\codigo"
 RESULTS_JSON_PATH = os.path.join(BASE_C6_DIR, "exp16_wht5_results.json")
 LOG_PATH = r"C:\Users\guilh\.gemini\antigravity\brain\b7a2ee62-3e5a-4035-8f9c-ba927c1bcc96\.system_generated\tasks\task-2230.log"
 

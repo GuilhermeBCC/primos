@@ -21,7 +21,7 @@ A abordagem: usar a Walsh-Hadamard Transform (WHT) sobre assinaturas de 5-tuplas
 - Compilacao e execucao de [c7_wht5_fast.cpp](file:///c:/Users/guilh/projects/javascript/primos/obsidian/labs/c7_paley_modular/c7_wht5_fast.cpp) e [c7_wht5_single.js](file:///c:/Users/guilh/projects/javascript/primos/obsidian/labs/c7_paley_modular/c7_wht5_single.js) para computar orbitas WHT5 para primos $p \equiv 1 \pmod{4}$
 - Pipeline automatizado via [c7_queue_primes.py](file:///c:/Users/guilh/projects/javascript/primos/obsidian/labs/c7_paley_modular/c7_queue_primes.py)
 - Expansao do banco de dados de 30 para 35 primos (ate $p = 401$)
-- Dados armazenados em [exp16_wht5_results.json](file:///c:/Users/guilh/projects/javascript/primos/obsidian/labs/c6_paley_modular/exp16_wht5_results.json): 35 primos, 12208 orbitas sob $S_5$
+- Dados armazenados em [exp16_wht5_results.json](file:///c:/Users/guilh/projects/javascript/primos/obsidian/labs/sato_tate_vertical_cliques/exploratorio_c6/codigo/exp16_wht5_results.json): 35 primos, 12208 orbitas sob $S_5$
 
 ### Fase 2: Busca por Formula Exata (2026-06-01)
 
@@ -278,5 +278,5 @@ A dominancia de $p^5$ e $p^4$ reflete que $c_5$ cresce como ~$p^5/120$ (o fatori
 ## 8. Metadados
 
 - **Artefatos**: [AUDITORIA_INDEPENDENTE_C7_2026-06-06.md](file:///C:/Users/guilh/.gemini/antigravity/brain/b7a2ee62-3e5a-4035-8f9c-ba927c1bcc96/AUDITORIA_INDEPENDENTE_C7_2026-06-06.md)
-- **Dados**: [exp16_wht5_results.json](file:///c:/Users/guilh/projects/javascript/primos/obsidian/labs/c6_paley_modular/exp16_wht5_results.json) (35 primos, 12208 orbitas)
+- **Dados**: [exp16_wht5_results.json](file:///c:/Users/guilh/projects/javascript/primos/obsidian/labs/sato_tate_vertical_cliques/exploratorio_c6/codigo/exp16_wht5_results.json) (35 primos, 12208 orbitas)
 - **Log de pesquisa**: [LOG_PESQUISA.md](file:///c:/Users/guilh/projects/javascript/primos/obsidian/labs/c7_paley_modular/LOG_PESQUISA.md)

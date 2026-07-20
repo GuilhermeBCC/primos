@@ -3,7 +3,7 @@
 > **Criado**: 07 Jun 2026
 > **Autor**: Guilherme Farias Lima
 > **Nível de Rigor**: R0 → R1 (exploratório, hipóteses iniciais)
-> **Dependências**: Pesquisa sobre primos (F-01, F-06), Grafos de Paley (c6_paley_modular)
+> **Dependências**: Pesquisa sobre primos (F-01, F-06), Grafos de Paley (sato_tate_vertical_cliques/exploratorio_c6)
 
 ---
 

@@ -1,7 +1,7 @@
 import json
 import os
 
-path = r"c:\Users\guilh\projects\javascript\primos\obsidian\labs\c6_paley_modular\c7_full_analysis.json"
+path = r"c:\Users\guilh\projects\javascript\primos\obsidian\labs\sato_tate_vertical_cliques\exploratorio_c6\codigo\c7_full_analysis.json"
 with open(path, "r") as f:
     data = json.load(f)
 

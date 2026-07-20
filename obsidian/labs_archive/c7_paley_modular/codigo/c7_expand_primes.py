@@ -10,7 +10,7 @@ import time
 from concurrent.futures import ThreadPoolExecutor, as_completed
 
 # Paths
-BASE_C6_DIR = r"c:\Users\guilh\projects\javascript\primos\obsidian\labs\c6_paley_modular"
+BASE_C6_DIR = r"c:\Users\guilh\projects\javascript\primos\obsidian\labs\sato_tate_vertical_cliques\exploratorio_c6\codigo"
 RESULTS_JSON_PATH = os.path.join(BASE_C6_DIR, "exp16_wht5_results.json")
 LAB_DIR = r"c:\Users\guilh\projects\javascript\primos\obsidian\labs\c7_paley_modular"
 JS_SCRIPT_PATH = os.path.join(LAB_DIR, "c7_wht5_single.js")

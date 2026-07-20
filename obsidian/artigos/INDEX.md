@@ -16,7 +16,7 @@ tags: [artigos, preprint, arxiv]
 | 07 | ~~Selberg Duplication~~ | ❌ DESCARTADO (R-11) — identidade trivial de Fourier | ~~[[F-05]]~~ | `artigos/07_selberg_duplication/` |
 | 08 | ~~Piso Dispersão~~ | ❌ RETRATADO [[R-08]] | ~~[[F-04]]~~ | `artigos/08_piso_dispersao/` |
 | 09 | Paley-Clique-Ramsey | ✅ Pronto | [[F-09]] | `artigos/09_paley_clique_ramsey/` |
-| 10 | RH Primorial Obstructions (no-go + evidência) | 🦴 Esqueleto | [[O-06]] | `artigos/10_rh_primorial_obstructions/` |
+| 10 | ~~RH Primorial Obstructions~~ → **documento interno de encerramento** | 📕 **NÃO SUBMETER** (20/jul) — teorema-âncora já é conhecido (variância de Hooley; Fiorilli–Martin arXiv 2008.05837). Ver `literatura_17.md`. Claims sobreviventes: C-108..C-111 | [[O-06]] | `artigos/10_rh_primorial_obstructions/` |
 
 ### Preprints Prontos para Submissão
 - **CM Resonance**: `../brain/pesquisas/primos_curva_eliptica/preprint_cm_resonance.tex` (compilar PDF)

@@ -1,6 +1,6 @@
 import os
 
-dir_path = r"c:\Users\guilh\projects\javascript\primos\obsidian\labs\c6_paley_modular"
+dir_path = r"c:\Users\guilh\projects\javascript\primos\obsidian\labs\sato_tate_vertical_cliques\exploratorio_c6\codigo"
 files = [f for f in os.listdir(dir_path) if f.endswith(".py")]
 
 for f in files:

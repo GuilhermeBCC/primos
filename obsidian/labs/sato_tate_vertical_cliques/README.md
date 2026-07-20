@@ -1,4 +1,25 @@
-# 🧪 Lab: Sato-Tate Vertical & Espectro de Cliques
+# 🧪 Lab: Sato-Tate Vertical & Espectro de Cliques (Escada de Paley)
+
+> ## 🔀 Lab unificado (19 Jul 2026)
+>
+> Este lab absorveu `obsidian/labs/c6_paley_modular/`, que passou a ser a
+> subárvore **[`exploratorio_c6/`](exploratorio_c6/)**. Os dois eram o mesmo
+> programa — contagens de $k$-cliques em $P_p$ como momentos verticais de
+> famílias de Legendre — investigados por métodos diferentes.
+>
+> **Divisão de rigor (a coisa mais importante a entender aqui):**
+>
+> | | Raiz deste lab | `exploratorio_c6/` |
+> |---|---|---|
+> | Método | prova formal + auditoria independente | regressão, LOOCV, busca de features |
+> | Escopo | $c_3$–$c_5$, cadeia Selberg, $J=2u$ | $c_6$, $c_7$, $W_3$, WHT, genus-2 |
+> | Rigor | **R3** nos elos fechados | **R1–R2**, com retratações registradas |
+> | Como citar | teorema | hipótese / mapa de terreno |
+>
+> A fusão preservou os 240 arquivos byte-a-byte (renames R100); nenhum
+> conteúdo foi editado. **$c_6/W_3$ permanece bloqueado** por
+> [`teorias/preparacao_c6_w3_bloqueada.md`](teorias/preparacao_c6_w3_bloqueada.md)
+> — aproximar o material não promove seu status.
 
 > **Status:** 🟡 Em Andamento (Fronteira F-09)  
 > **Conexão:** Teoria dos Números ↔ Teoria de Grafos ↔ Formas Modulares (Programa de Langlands)  

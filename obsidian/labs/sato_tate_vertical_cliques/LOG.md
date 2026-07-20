@@ -2054,3 +2054,20 @@ Nenhuma anomalia. A unica surpresa foi estrutural e positiva: a orbita 2 e image
 **Por que pode ser real:** em `c_5`, o segundo momento entrou exatamente pelo termo `-sum f^2` da colisao dupla; em `c_6` ha colisoes triplas e o padrao combinatorio e forcado.
 **Teste minimo:** derivar simbolicamente a expansao de `c_4(Gamma)` (4-cliques na vizinhanca comum) so pela inclusao-exclusao e comparar com a contagem direta em 3 primos.
 **Custo estimado:** medio.
+
+---
+
+## [19 Jul 2026] - Fusao dos labs: c6_paley_modular absorvido como exploratorio_c6
+
+* **Frente:** operacional (organizacao do lab), sem conteudo matematico novo.
+* **Nivel de rigor:** N/A - nenhuma alegacao foi criada, alterada ou promovida.
+* **Motivacao:** os dois labs eram o mesmo programa (k-cliques de `P_p` como momentos verticais de familias de Legendre), atacado por metodos diferentes: prova formal aqui, regressao/LOOCV la.
+* **Implementacao:** `git mv` do lab inteiro para `exploratorio_c6/`, preservando sua estrutura interna (`codigo/`, `orbit_structure/`, `LOG.md`, `README.md`). Decisao do autor: manter o nome `sato_tate_vertical_cliques` e preservar a subarvore intacta em vez de redistribuir nas pastas deste lab.
+* **Verificacao de integridade:** 240 arquivos rastreados movidos, todos como rename `R100` (conteudo byte-a-byte identico); 241 em disco (1 e `__pycache__` ignorado). Contagens conferem com a origem. Nenhum arquivo editado, renomeado ou descartado.
+* **Referencias atualizadas:** 46 arquivos, 69 referencias no total - 12 scripts de `langlands_geometric_bridge/validacoes/`, 34 scripts de `labs_archive/c7_paley_modular/`, e docs de 4 labs. Verificacao final: 74/74 caminhos citados apontam para alvos existentes; zero referencias ao caminho antigo no repo.
+* **Defeito pre-existente encontrado e corrigido:** os `BASE_DIR` desses 46 scripts apontavam para a RAIZ do lab c6, mas os dados sempre estiveram em `codigo/`. Provado contra `HEAD` anterior a fusao: os scripts ja falhariam em `load_data()` antes do move. Reapontados para `exploratorio_c6/codigo`; `stepwise_W3.py` agora executa ate o fim (exit 0, carrega 19 primos) - antes era impossivel.
+* **Erro proprio detectado e revertido:** a primeira tentativa de edicao usou `Set-Content -Encoding utf8` do PowerShell 5.1, que injetou BOM em 12 arquivos `.py` e inflou o diff (ate +14/-14 linhas). Revertido com `git checkout` e refeito por substituicao em nivel de bytes: resultado final e exatamente 1 linha alterada por arquivo, zero BOM.
+* **Gate de rigor preservado:** `c_6/W_3` continua BLOQUEADO. A subarvore recebeu cabecalho de status declarando que e R1-R2 com retratacoes (`invH*u`, `P1_sq`, `tw_quad`, `T1^2/p` espurios com 82 primos; e o registro de H-002 do `langlands_geometric_bridge` de que as "formulas exatas" de `W_3` por `3F2`/newforms eram sobreajuste). Regra nova em `preparacao_c6_w3_bloqueada.md`: nenhum valor de la entra numa prova da raiz sem revalidacao R0-R4, e qualquer serie reusada passa antes pelo controle CM `{1,p,p^2,u,u^2,alpha(p)}`.
+* **Regressao:** as 4 auditorias da raiz foram reexecutadas apos a fusao; todas `PASSOU`, exit 0.
+* **Risco assumido:** proximidade fisica entre material provado e material ajustado aumenta a chance de promocao acidental. Mitigado por cabecalho de status na subarvore, tabela de rigor no README, nota no scheduler e regra explicita no arquivo de bloqueio.
+* **Proximo passo:** inalterado - item 1 da fila (orbita G3 do bloco `T5`). A fusao nao muda a fila de pesquisa.

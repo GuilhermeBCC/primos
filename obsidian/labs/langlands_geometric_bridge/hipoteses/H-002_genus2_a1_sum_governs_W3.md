@@ -29,7 +29,7 @@ Uma análise dimensional rigorosa revela o motivo do fracasso:
 
 ## Resolução do Paradoxo da Sobreadaptação (Overfitting)
 
-A análise do lab anterior `c6_paley_modular` alegou ter encontrado "fórmulas exatas" para $W_3(p)$ em termos de $_3F_2$ hipergeométricas e novas formas modulares de peso 3 do LMFDB. Contudo, nossa validação cruzada revelou que essas fórmulas eram pura sobreadaptação decorrente de:
+A análise do lab anterior `sato_tate_vertical_cliques/exploratorio_c6` alegou ter encontrado "fórmulas exatas" para $W_3(p)$ em termos de $_3F_2$ hipergeométricas e novas formas modulares de peso 3 do LMFDB. Contudo, nossa validação cruzada revelou que essas fórmulas eram pura sobreadaptação decorrente de:
 1. **Erro de grau polinomial**: A definição exata de $W_3(p) = 16384 \cdot c_4(\Gamma) - L_0(p) - L_3(p,u)$ é dominada por um termo de leading order $O(p^4)$. As regressões tentavam aproximar essa curva de grau 4 usando pools de recursos restritos a graus $\leq 3$ (como $a_p \cdot p^2$), forçando coeficientes de ajuste ruidosos.
 2. **Espaço de Hecke Multidimensional**: Pela correspondência de Langlands e pela fórmula do traço de Arthur-Selberg, a soma sobre a família de curvas genus-2 (que é uma soma sobre os pontos racionais do stack de moduli) é igual ao traço de operadores de Hecke agindo no espaço global de formas modulares de Siegel de nível e peso correspondentes. 
    - Esse espaço global tem dimensão $d > 1$, contendo muitas formas modulares independentes.

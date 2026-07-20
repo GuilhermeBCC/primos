@@ -2,7 +2,7 @@
 """Top contributing orbits to c5(Gamma)."""
 import json
 
-d = json.load(open(r"c:\Users\guilh\projects\javascript\primos\obsidian\labs\c6_paley_modular\exp16_wht5_results.json"))
+d = json.load(open(r"c:\Users\guilh\projects\javascript\primos\obsidian\labs\sato_tate_vertical_cliques\exploratorio_c6\codigo\exp16_wht5_results.json"))
 primes = d['primes']
 orbits = d['orbitSums']
 N = 1 << 20

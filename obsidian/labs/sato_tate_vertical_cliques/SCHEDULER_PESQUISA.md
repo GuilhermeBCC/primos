@@ -8,6 +8,13 @@ Data de inicio: 2026-06-06.
 
 Regra de escopo: todos os artefatos deste scheduler devem permanecer em `obsidian/labs/sato_tate_vertical_cliques/`, salvo autorizacao explicita.
 
+Fusao 2026-07-19: o lab `c6_paley_modular` foi absorvido como subarvore
+`exploratorio_c6/`. Ela **nao** e governada por este scheduler: e material
+exploratorio R1-R2 preservado como esta, com retratacoes proprias. Tarefas
+deste scheduler que consumirem dados de la devem declarar isso explicitamente
+e revalidar sob o protocolo R0-R4. Ver `README.md` e
+`teorias/preparacao_c6_w3_bloqueada.md`.
+
 ## Objetivo do scheduler
 
 Gerenciar a pesquisa para maximizar extracao de informacao da relacao proposta entre:

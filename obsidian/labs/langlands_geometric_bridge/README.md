@@ -40,7 +40,7 @@ A Conjectura de Langlands Geométrica estabelece uma correspondência profunda e
 ### Frente A: O Mistério de $W_3(p)$ e GSp(4) (F-09 → F-02)
 * **Objetivo**: Identificar a origem geométrica do invariante limitado $W_3(p)$ em $c_6$.
 * **Hipótese**: O invariante $W_3(p)$ emerge do segundo coeficiente de Frobenius $a_2$ do L-polinômio de superfícies abelianas (Jacobiano da curva de genus-2 $Y^2 = w(w-1)(x-w)(y-w)(z-w)$) ou de formas automorfas de Siegel de peso superior.
-* **Status**: Investigações preliminares em [[c6_paley_modular/]] indicam que regressões lineares simples de $a_2$ puro não capturam $W_3$. É preciso testar combinações não-lineares, convoluções com termos de genus-1, ou torções locais (números de Tamagawa).
+* **Status**: Investigações preliminares em [[sato_tate_vertical_cliques/exploratorio_c6/]] indicam que regressões lineares simples de $a_2$ puro não capturam $W_3$. É preciso testar combinações não-lineares, convoluções com termos de genus-1, ou torções locais (números de Tamagawa).
 
 ### Frente B: Fatoração de Hecke de Curvas CM (F-02 → F-05)
 * **Objetivo**: Fatorar o termo $L(E, s) = L(\psi, s) \cdot L(\bar{\psi}, s)$ para verificar GRH e analisar o alinhamento dos zeros.

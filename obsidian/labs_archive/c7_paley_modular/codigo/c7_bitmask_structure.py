@@ -19,7 +19,7 @@ Let's analyze which orbit groups contribute most to this sum.
 import json
 import numpy as np
 
-DATA_PATH = r"c:\Users\guilh\projects\javascript\primos\obsidian\labs\c6_paley_modular\exp16_wht5_results.json"
+DATA_PATH = r"c:\Users\guilh\projects\javascript\primos\obsidian\labs\sato_tate_vertical_cliques\exploratorio_c6\codigo\exp16_wht5_results.json"
 
 with open(DATA_PATH, 'r') as f:
     data = json.load(f)

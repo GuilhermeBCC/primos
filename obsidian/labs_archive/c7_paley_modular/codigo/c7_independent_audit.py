@@ -133,7 +133,7 @@ def decompose_prime(p):
     raise ValueError(f"Cannot decompose {p}")
 
 def main():
-    RESULTS_PATH = r"c:\Users\guilh\projects\javascript\primos\obsidian\labs\c6_paley_modular\exp16_wht5_results.json"
+    RESULTS_PATH = r"c:\Users\guilh\projects\javascript\primos\obsidian\labs\sato_tate_vertical_cliques\exploratorio_c6\codigo\exp16_wht5_results.json"
     
     print("=" * 80)
     print("  C7 PALEY MODULAR — FULL INDEPENDENT AUDIT")

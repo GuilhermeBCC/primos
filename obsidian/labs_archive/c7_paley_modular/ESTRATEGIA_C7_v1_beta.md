@@ -59,8 +59,8 @@ Arquivos lidos/executados:
 - `obsidian/labs/c7_paley_modular/c7_paley_modular_report.md`
 - `obsidian/labs/c7_paley_modular/analyze_c7_modularity.py`
 - `obsidian/labs/c7_paley_modular/c7_rank_analysis.py`
-- `obsidian/labs/c6_paley_modular/LOG.md`
-- `obsidian/labs/c6_paley_modular/exp16_wht5_final.js`
+- `obsidian/labs/sato_tate_vertical_cliques/exploratorio_c6/LOG.md`
+- `obsidian/labs/sato_tate_vertical_cliques/exploratorio_c6/codigo/exp16_wht5_final.js`
 
 Resultados reproduzidos:
 
@@ -81,7 +81,7 @@ observacoes: selecao stepwise melhora ajuste numerico, mas nao prova estrutura a
 [VALIDACAO]
 hipotese: a SVD/PCA orbital atual mede rank aritmetico de W5.
 arquivo_teorico: obsidian/labs/c7_paley_modular/README.md
-arquivo_teste: obsidian/labs/c6_paley_modular/exp16_wht5_final.js
+arquivo_teste: obsidian/labs/sato_tate_vertical_cliques/exploratorio_c6/codigo/exp16_wht5_final.js
 entrada: exp16_wht5_results.json, 12.208 orbitas, 16 primos p=29..181
 resultado_esperado: rank residual confiavel
 resultado_obtido: base polinomial deg<=5,u<=2 tem rank 14 em 16 pontos; DOF=2; rank residual=2.

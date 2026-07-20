@@ -42,7 +42,7 @@
 - `obsidian/labs/langlands_geometric_bridge/validacoes/stepwise_W3.py`
 - `obsidian/labs/langlands_geometric_bridge/validacoes/cross_validate_7feat.py`
 - `obsidian/labs/langlands_geometric_bridge/validacoes/cross_validate_15feat.py`
-- `obsidian/labs/c6_paley_modular/genus2_a2_data.json` (modificado/estendido)
+- `obsidian/labs/sato_tate_vertical_cliques/exploratorio_c6/codigo/genus2_a2_data.json` (modificado/estendido)
 **Resultado:** 
 - O Red Team revelou que os fits de 7 e 15 features que pareciam exatos no dataset pequeno (10 primos) eram na verdade sobreadaptações (overfitting) — o erro de teste explodiu para 271.1 e 321.2.
 - A regressão stepwise nos 19 primos estabilizou em um resíduo mínimo de 1.81 no passo 15, confirmando que W3(p) não é uma combinação linear simples dos candidatos testados e sugerindo que falta um ingrediente (invariante de maior dimensão ou torção local).
@@ -65,7 +65,7 @@
 **Arquivos:**
 - `obsidian/labs/langlands_geometric_bridge/validacoes/compute_genus2_a2.cpp`
 - `obsidian/labs/langlands_geometric_bridge/validacoes/cross_validate_a1_only.py`
-- `obsidian/labs/c6_paley_modular/cross_validate_modular.py`
+- `obsidian/labs/sato_tate_vertical_cliques/exploratorio_c6/codigo/cross_validate_modular.py`
 - `obsidian/labs/langlands_geometric_bridge/hipoteses/H-002_genus2_a1_sum_governs_W3.md`
 **Resultado:**
 - Confirmado que os novos termos de $a_1$ também não reduzem o erro out-of-sample de forma isolada (o erro de teste de $a_1$ explode na segunda etapa de stepwise).

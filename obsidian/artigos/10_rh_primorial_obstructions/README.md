@@ -1,13 +1,49 @@
-# Paper 10 — Limites Estruturais de uma Abordagem Primorial à Hipótese de Riemann
+# Documento de Encerramento — A Rota Primorial para a Hipótese de Riemann
 
-> **Tipo:** resultado negativo rigoroso + evidência computacional honesta (O-06 / OP-021).
+> ## 🔴 NÃO É UM PAPER. NÃO SUBMETER.
+>
+> **Status:** 📕 **LINHA ENCERRADA** (2026-07-20, decisão do Guilherme).
+> **Tipo:** documento **interno** de encerramento. Não é submissão; não tem versão LaTeX; não terá.
 > **Autor:** Guilherme Farias Lima.
-> **Status:** 🦴 **ESQUELETO** (2026-07-17) — blueprint; prosa e LaTeX a preencher.
-> **Tese:** a rota primorial/CRT para a RH bate num **muro estrutural** (no-go de Parseval); várias pontes
-> tentadas são **obstruídas** (M₂-EC, BTT/Tensorial); mas o material rende um **framework condicional limpo**
-> e **evidência computacional forte** — desde que cada peça seja rotulada pelo que é.
+>
+> **Por quê:** a varredura de literatura ([`literatura_17.md`](literatura_17.md)) mostrou que o teorema-âncora
+> desta linha — o no-go de Parseval — **já é conhecido**. O objeto é a **variância de Hooley**; Fiorilli–Martin
+> (arXiv 2008.05837) enunciam a mesma identidade como *"Parseval's identity"* e usam "bound ⟹ GRH" como passo
+> de rotina, para módulo fixo. E o Teorema 1.2 deles é **mais forte** que o nosso, incondicionalmente.
+> Sem teorema próprio, não há paper de pesquisa. Encerrar é a leitura honesta.
+>
+> **O que este documento passa a ser:** o registro de *por que* a rota primorial/CRT foi abandonada,
+> com as verificações que fizemos. Serve para não repetir o caminho — e para dar contexto a quem
+> reencontrar essas ideias no brain.
 
-## Título de trabalho
+## O que sobreviveu ao encerramento
+
+Nem tudo morreu com a linha. Continuam válidos, **como claims no REGISTRY**:
+
+| claim | o que é | vale porque |
+|---|---|---|
+| **C-108** | muro $M_2$-EC verificado (obstrução) | verificação própria; **não localizada na literatura** — a peça mais original |
+| **C-109** | no-go de Parseval | prova correta + validação numérica nossas; **sem** pretensão de novidade |
+| **C-110** | CUN Forte refutada | red team próprio, refutação limpa (24×→3892×) |
+| **C-111** | redução condicional $x^{2/3}$ | teorema condicional correto, com escopo honesto |
+| **C-041/C-042** + exp01–05 | Nicolas a $\ln N=2\times10^7$; teste espectral do resíduo | verificação computacional em escala |
+
+O **teste espectral** (`exp03`) e a **decomposição do coeficiente 2** (`exp05`) seguem sendo os melhores
+artefatos técnicos produzidos aqui — ambos honestamente rotulados como *verificação da fórmula explícita*,
+não como resultados novos.
+
+## Se algum dia for reaberto
+
+O único fio com chance de virar algo é o **C-108**: um estimador $M_2$ para $L(E,s)$ que **subtraia a diagonal**
+$\sum a_p^2/p$ e meça só o termo fora-da-diagonal. Antes de investir, checar se o muro já está descrito na
+literatura de Sato-Tate/momentos — não foi checado.
+
+---
+
+<details>
+<summary><b>Conteúdo original do esqueleto (preservado para referência histórica — não atualizado após o encerramento)</b></summary>
+
+## Título de trabalho *(obsoleto)*
 
 *"Structural Limits of a Primorial Approach to the Riemann Hypothesis: A No-Go Theorem, an Obstruction Map,
 and Honest Computational Evidence."*
@@ -167,3 +203,5 @@ bloco de encerramento apontando para os claims que geraram.
    o teorema é conhecido (Fiorilli–Martin). 🔴 **Decisão pendente do Guilherme:** (a) reenquadrar como relato de
    programa negativo com a §3/C-108 no centro, ou (b) não submeter e manter como documento interno de
    encerramento da linha. **Não converter para LaTeX antes disso.**
+
+</details>

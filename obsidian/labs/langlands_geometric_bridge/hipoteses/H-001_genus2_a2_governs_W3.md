@@ -29,7 +29,7 @@ A hipótese será apoiada se o erro residual $|R| = |W_3(p) - f(a_1, a_2)|$ da r
 ## Critério de Fracasso
 
 A hipótese será enfraquecida/refutada se:
-1. Nenhuma combinação linear ou polinomial de $a_2$ (genus-2) e $a_1$ (genus-1) reduzir o resíduo abaixo dos limites atuais obtidos no lab `c6_paley_modular/` (resíduo $\approx 63.3$).
+1. Nenhuma combinação linear ou polinomial de $a_2$ (genus-2) e $a_1$ (genus-1) reduzir o resíduo abaixo dos limites atuais obtidos no lab `sato_tate_vertical_cliques/exploratorio_c6/` (resíduo $\approx 63.3$).
 2. O aumento de dados para $N \geq 50$ primos demonstrar que a correlação de qualquer recurso envolvendo $a_2$ decai monotonicamente para zero (indicando overfitting estatístico em amostras pequenas).
 
 ---

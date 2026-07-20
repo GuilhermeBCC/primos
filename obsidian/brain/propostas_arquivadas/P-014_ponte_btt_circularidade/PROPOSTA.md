@@ -4,7 +4,7 @@
 **Revisão R3:** 2026-05-31  
 **Revisão R3 (auditoria):** 2026-06-01 / 2026-06-06  
 **Autor:** Guilherme Farias Lima  
-**Status:** ❌ **DEVOLVIDA PARA REVISÃO (2026-07-16)** — NÃO enactar nesta forma (ver bloco de revisão abaixo)  
+**Status:** ✅ **ENCERRADA E ARQUIVADA (2026-07-20)** — 3 claims enactados **em forma corrigida**: C-109, C-110, C-111  
 **Frente:** F-04 (Ponte Matemática ↔ CS)  
 **Arquivos de validação:**
 - [`crivo_tensorial_bridge.py`](file:///c:/Users/guilh/projects/javascript/primos/obsidian/labs/crivo_tensorial_bridge/crivo_tensorial_bridge.py) — identidade de variância + BTT
@@ -199,3 +199,42 @@ A **Tensorial Cancellation** é a fronteira mais promissora para exploração fu
 3. Conectar com teoria de large sieve para primoriais
 
 **Para submissão ao REGISTRY como R3:** Aguarda aprovação de Guilherme Lima.
+
+---
+
+## ✅ ENCERRAMENTO (2026-07-20) — 3 claims enactados, proposta arquivada
+
+Decisão do Guilherme (chat, §41). As peças sólidas foram extraídas **com os erros da auditoria corrigidos
+no próprio enunciado do claim** — a proposta fica como registro histórico; o REGISTRY é a versão válida.
+
+| peça | destino | ID |
+|---|---|---|
+| Teto estrutural (item 4 da auditoria) | ✅ **provado** e enactado (R4) | **C-109** |
+| CUN Forte refutada (red team do autor) | ✅ enactado (resultado negativo) | **C-110** |
+| Teorema BTT / bound $x^{2/3}$ condicional | ✅ enactado **com o enunciado corrigido** | **C-111** |
+| Tensorial Cancellation | ❌ **não enactado** — refutada pointwise (§6); versão só-$L^2$ é especulação sem teste | — |
+
+### O item 4 da auditoria deixou de ser diagnóstico e virou teorema
+
+A revisão de 2026-07-16 observou, como leitura de arquiteto, que $\mathrm{Var}_a$ remove o caráter principal
+por construção, que a ponte vive em $\chi\ne\chi_0$ e "nunca toca $\Delta(x)$". **Isso foi provado**
+(`artigos/10_rh_primorial_obstructions/theorem1_proof.md` → **C-109**): a identidade de Parseval é exata, o
+bound de variância é **equivalente** a RH ∧ GRH(mod $q$), e a unitariedade da base resíduos↔caracteres
+impede que qualquer reorganização primorial reduza $V_q$.
+
+O quantitativo é ainda mais duro que a intuição: a fração de $V_q$ no termo $\chi_0$ — o **único** que enxerga
+RH — colapsa **6.98% → 0.325% → 0.016%** para $q=30,210,2310$. A ponte estava operando sobre um objeto
+cuja massa é ~toda GRH; o conteúdo-RH é resíduo de medida desprezível. **Confirma o veredito da auditoria:
+não é caminho não-circular para RH** — é redução condicional limpa + resultados negativos valiosos.
+
+### Erros corrigidos na enação (não propagados ao REGISTRY)
+
+1. **Fator $\sqrt{\varphi(q)}$** omitido na Tese (~linha 107) — restaurado em **C-111** (sem ele o teorema teria
+   força de GRH). O fator já constava da própria prova (~111) e do §4 (~149).
+2. **Regime da CUN** — C-111 declara escopo honesto: in-regime só $k\le5$, $R(k)$ 0.045→0.80, assintótico aberto.
+3. **Contradição §5 vs §6** — resolvida por omissão: Tensorial Cancellation **não** virou claim.
+
+### Onde a linha continua
+
+Lab `crivo_tensorial_bridge` (ativo) segue como sede dos experimentos. A rota de variância está **fechada por
+teorema** (C-109); o que sobrevive é o **mapa de obstruções**, que é o paper 10 (§2 = C-109, §3 = C-108/C-110/C-111).

@@ -2,7 +2,7 @@
 
 **Data:** 2026-05-28 (Auditada em 30-mai-2026)  
 **Autor:** Guilherme Farias Lima  
-**Status:** ⚖️ **DECIDIDA (2026-07-16)** — Claim 1 ENACTADO como **C-106**; Claim 2 DEVOLVIDO (ver bloco abaixo)  
+**Status:** ✅ **ENCERRADA E ARQUIVADA (2026-07-20)** — Claim 1 → **C-106**; Claim 2 → **C-108** (reformulado como obstrução)  
 **Frentes:** F-02 (Curvas Elípticas & CM), O-07 (Hecke L-factorization)
 
 ---
@@ -150,3 +150,27 @@ Isso permitiu processar 455M primos em **389 segundos** (~6.5 min), comparado co
 2. **Injetar C-076** no REGISTRY.md (Fronteira F-02, nível R3, com a redação conservadora auditada)
 3. **Atualizar O-07** de "🟢 EM FOCO" para "✅ EXECUTADO"
 4. **Atualizar F-02** para refletir os 2 novos claims
+
+---
+
+## ✅ ENCERRAMENTO (2026-07-20) — proposta arquivada, 2 claims enactados
+
+Decisão do Guilherme (chat, §41): cada proposta pendente vira **claim + arquivo** ou **volta ao lab + exclusão**.
+Esta foi pela primeira via — ambos os claims foram enactados no REGISTRY.
+
+| claim da proposta | destino | ID |
+|---|---|---|
+| Claim 1 — Hecke/Eisenstein CM (secp256k1) | ✅ enactado (verificação: 221/221 inertes + 206/206 split) | **C-106** (+ **C-107**, engine) |
+| Claim 2 — M₂ em 10¹⁰ ("θ=0.44 como evidência de GRH") | ⚠️ **reformulado** e enactado como **obstrução** | **C-108** |
+
+**Sobre o Claim 2 — a exigência #1 foi cumprida e o resultado foi negativo.** A condição de enação era demonstrar
+que o estimador remove o termo trivial. A verificação (2026-07-17, `labs/curvas_elipticas_schoof/`) mostrou o
+**oposto**: o estimador *é* o termo trivial — a diagonal $\sum a_p^2/p\sim X/\ln X$ domina, é invariante à ordem
+(confirmado por shuffle) e força $\theta\approx0.44$ **independentemente de GRH**. Logo:
+
+- ❌ o Claim 2 **não** se sustenta como evidência de GRH (era o que ele reivindicava);
+- ✅ mas o **mecanismo verificado** é um resultado negativo sólido e citável → **C-108**;
+- a exigência #2 (fator $\sqrt{\ln X}$ de Kummer) tornou-se **moot** — o estimador foi descartado como sonda de GRH.
+
+**Onde a linha continua:** lab `curvas_elipticas_schoof` (ativo). Para ressuscitar M₂-EC seria preciso um
+estimador que **subtraia a diagonal** e meça só o termo fora-da-diagonal — problema em aberto, não agendado.

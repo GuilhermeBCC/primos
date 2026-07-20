@@ -67,3 +67,48 @@ convergência logarítmica sugere que mesmo lá o erro ficaria em ~2% — **insu
 1. Derivação analítica de $C_\infty(\theta)$ (rota principal).
 2. Se houver forma fechada: falsear com θ=2/5, 3/7 (out-of-sample, $r>1$).
 3. Registrar como R2→R3 **só** quando a forma fechada existir e passar no teste $r>1$.
+
+---
+
+# Conjectura absorvida da proposta P-007 (2026-07-20)
+
+> A proposta `P-007_ruido_multinomial_linear` foi **encerrada e excluída** da fila: por §42 ela não podia
+> entrar no REGISTRY (R2 < R3 mínimo) e a rota numérica para R3 foi refutada **aqui**. Todo o conteúdo vivo
+> dela está preservado nesta seção — este lab passa a ser a sede única da linha.
+> **Autoria:** Guilherme Farias Lima (2026-05-26/27). **Scripts originais:** `codigo/24_ruido_multinomial_k.py`,
+> `codigo/24b_ruido_binomial_geral.py`.
+
+## Enunciado (Conjectura R2 — decomposição telescópica com ruído parabólico)
+
+O ruído de Kummer na base do cone ($p\le\sqrt{kn}$) para o multinomial $k$-central
+$M_k(n)=\frac{(kn)!}{(n!)^k}$ é a soma das valorações da decomposição telescópica
+$$M_k(n)=\prod_{i=1}^{k-1}\binom{(i+1)n}{n}.$$
+A constante resultante **não** segue a lei linear homogênea $(k-1)C$, e sim a soma ponderada
+$$C_k=\sum_{i=1}^{k-1}C\!\left(\frac{1}{i+1}\right)\sqrt{\frac{i+1}{k}},$$
+com a constante do binomial geral $\binom{mn}{rn}$, $\theta=r/m$, governada pela **lei parabólica de carries**
+$$C(\theta)\approx 0.76+1.65\,\theta(1-\theta).$$
+O pico em $\theta=1/2$ (binomial central) e o decaimento quadrático nas bordas refletem a variância de
+Bernoulli da escolha de dígitos.
+
+**Evidência original:** 3 escalas ($N=5000,10^4,1.5\times10^4$), constantes estáveis (<3% nos termos estáveis);
+ajuste por mínimos quadrados com RMS $\approx0.04$, superando modelos de entropia simples e de semicírculo.
+
+## Red Team (herdado)
+
+- **Lei linear homogênea original: REFUTADA** — desvios de até 11.3% em $k=5,6$. A versão parabólica
+  (soma de constantes assimétricas) corrige isso.
+- **A forma $\theta(1-\theta)$ se sustenta** (~1% em cross-validation).
+- ❌ **Inconsistência central (não resolvida):** a parábola dá $C(1/2)=1.1725$, mas o **C-091 enactado** fixa
+  o valor **exato** $C(1/2)=\tfrac12+\eta(1/2)=1.1049$ — **6.1% de erro na única âncora exata**. Os
+  coeficientes $(A,B)$ derivam com $n$ (fits pré-assintóticos, verificado até $n=1.2\times10^6$).
+
+## Caminho para R3 — estado dos 3 passos
+
+| passo | descrição | estado |
+|:---:|---|---|
+| 1 | Re-fit com extrapolação $C(\theta,n)=C_\infty(\theta)+a/\ln n$, restringindo $C_\infty(1/2)$ ao exato | ❌ **refutado** (este lab, §acima) |
+| 2 | Derivar $C_\infty(\theta)$ em **forma fechada** (família $\eta$-ponderada?) estendendo C-091 | ⏳ **rota principal, em aberto** |
+| 3 | Teste fora-da-amostra com $r>1$ (ex. $\theta=2/5$ via $\binom{5n}{2n}$ — hoje tudo é $r=1$) | ⏳ bloqueado pelo passo 2 |
+
+**Situação:** a linha está viva mas **travada em trabalho analítico**, não em curadoria. Sem forma fechada não
+há R3, e sem R3 não há claim — logo, por decisão de 2026-07-20, **não alimenta paper algum** por enquanto.

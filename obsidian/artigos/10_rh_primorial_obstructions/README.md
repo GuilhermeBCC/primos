@@ -35,7 +35,7 @@ Robin, Li e da fórmula explícita em escalas de $10^9$–$10^{11}$. Concluímos
 - O gap de circularidade (O-06): o Lema da Rigidez assume $\Delta\psi\le O(X^{1/2}\ln^2X)$ — que **é** RH.
 - Tese do paper: o gap não é contingente; há um teorema de obstrução por trás.
 
-### 2. Teorema-âncora: o No-Go de Parseval  *(o coração do paper)*
+### 2. Teorema-âncora: o No-Go de Parseval  *(o coração do paper — **C-109**, R4)*
 
 > ✅ **Prova completa escrita: [`theorem1_proof.md`](theorem1_proof.md)** (R4) — enunciado, prova, Corolários 1–3,
 > validação numérica e parágrafo de originalidade. O resumo abaixo é o do blueprint.
@@ -66,7 +66,7 @@ total (Parseval preserva a norma $L^2$). Em particular, $\sigma_{\text{eff}}(\te
 
 ### 3. Mapa de obstruções: as pontes que herdam o muro
 
-**3.1. O termômetro $M_2$ não transfere de $\zeta$ para $L(E,s)$** *(verificado — obstrução, não evidência)*
+**3.1. O termômetro $M_2$ não transfere de $\zeta$ para $L(E,s)$** *(**C-108** — obstrução verificada, não evidência)*
 - Estimador: $S(X)=\sum_{p\le X}a_p/\sqrt p$, detrend, expoente $\theta$ (R-09/R-10 retratados).
 - **Mecanismo verificado (2026-07-17):** $\mathrm{Var}(S)$ é dominada pela diagonal $\sum a_p^2/p\sim X/\ln X$
   (Sato-Tate; razão medida $\approx1.09$, ordem-invariante). Logo $\theta\to 0.5^-$ ($\approx0.44$) **com ou sem GRH**.
@@ -74,7 +74,7 @@ total (Parseval preserva a norma $L^2$). Em particular, $\sigma_{\text{eff}}(\te
   de drift exato subtraível impedem isolar o sinal. (Ref.: `labs/curvas_elipticas_schoof/verify_r09_wall_resultado.md`.)
 - *Subproduto que sobrevive:* a engine sêxtupla 60× (C-107) — nota de rodapé, não resultado do paper.
 
-**3.2. A Ponte Tensorial (BTT) é uma redução condicional, não um caminho não-circular** *(P-014 corrigida)*
+**3.2. A Ponte Tensorial (BTT) é uma redução condicional, não um caminho não-circular** *(**C-110**, **C-111**)*
 - $\mathrm{Var}_a$ é centrada em $\psi(x)/\varphi(q)$ → **remove o caráter principal por construção** → a ponte vive
   em $\chi\neq\chi_0$ e **nunca toca $\Delta(x)=\psi(x)-x$** (coerente com o Teorema 1).
 - Escopo honesto: enunciado com o fator $\sqrt{\varphi(q)}$ correto; CUN **in-regime só até $k\le 5$**; bound
@@ -136,10 +136,19 @@ não a cria. O valor está no diagnóstico limpo do limite e na evidência — n
 
 ## Fontes no brain (rastreio)
 
-- Teorema 1: `pesquisas/ponte_mat_cs/`, `objetivos/obj_6_riemann_hypothesis/analises/conjectura_variancia_primorial.md`.
-- Obstrução M₂-EC: `labs/curvas_elipticas_schoof/verify_r09_wall_resultado.md`; R-09/R-10 (REGISTRY §3).
-- BTT: `propostas/P-014_ponte_btt_circularidade/` (com o bloco de revisão de 2026-07-16).
-- Evidência: C-040..C-045 (F-05); curva de Nicolas = OP-022 (ROADMAP).
+> **Regra (Guilherme, 2026-07-20): o paper cita apenas CLAIMS do REGISTRY** — nunca propostas.
+> Toda a matéria-prima deste paper foi enactada em 20/jul; a fila de propostas está zerada.
+
+| seção | claims que a sustentam |
+|---|---|
+| §2 — Teorema 1 (no-go de Parseval) | **C-109** (R4, prova em `theorem1_proof.md`) |
+| §3.1 — obstrução M₂-EC | **C-108** (muro R-09 verificado); R-09/R-10 (retrações, §3) |
+| §3.2 — BTT como redução condicional | **C-111** (bound condicional, enunciado corrigido) + **C-110** (CUN Forte refutada) |
+| §4 — evidência computacional | **C-040**–**C-045** (F-05); curva de Nicolas = OP-022 (ROADMAP) |
+| rodapé — engine sêxtupla | **C-107** |
+
+Proveniência (histórico, **não citável no paper**): P-009 e P-014 → `propostas_arquivadas/`, cada uma com seu
+bloco de encerramento apontando para os claims que geraram.
 
 ## Pendências antes de submeter (não bloqueiam o esqueleto)
 1. ✅ **Feito** — curva de margem de Nicolas (OP-022) + lei completa + **teste espectral** do resíduo (§4 congelada).

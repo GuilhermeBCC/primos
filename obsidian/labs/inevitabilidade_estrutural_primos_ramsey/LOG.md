@@ -463,3 +463,22 @@ CV_x MÁXIMO cresce com n (0.47→0.58→0.70) nos bins de g baixo (muito compos
 **Conexão mais promissora:** pergunta 3 — fecha a família δ_∞(k) e é o degrau natural para a Proposta.
 **Teste mínimo:** E[K₄]_β no core (soma de produtos de 6 p's sobre 4-uplas — O(n⁴) ingênuo, O(n³) via traços parciais) vs contagem exata de K₄, n≤60 empírico + analítico.
 **Custo:** médio.
+
+---
+
+## 2026-07-20 — NOTA DE PROCESSO: gate de tautologia (AGENTS.md §44)
+
+**Contexto:** a auditoria do arquivo `c7_paley_modular` (retratação R-13/P-016) revelou uma
+classe de erro que este lab também pode sofrer, pois faz **ajustes/regressões** de quantidades
+de grafos de Paley (déficit δ_∞(k), momentos do β-model, E[K₄] no core): uma "fórmula exata"
+para uma quantidade **aritmética** que na verdade é polinômio puro na variável de escala —
+válida para entradas sem sentido aritmético, logo vazia. Validação out-of-sample com erro zero
+NÃO pega isso.
+
+**Direção:** ao propor qualquer fórmula fechada para uma quantidade que dependa de `p`
+(traços, símbolos de Legendre, contagens modulares em `P_p`), antes de promover a R2+:
+avaliá-la em `p` **não-primo**; se continuar valendo, é identidade formal → R0. Ferramenta
+pronta: `../sato_tate_vertical_cliques/validacoes/detector_tautologia_polinomial.js`.
+(Quantidades puramente combinatórias como δ_∞(k) do β-model, que não pretendem codificar
+aritmética de `F_p`, ficam fora do escopo do gate — o gate mira fórmulas que **alegam**
+conteúdo aritmético.)

@@ -3,6 +3,14 @@
 """
 c7_independent_audit.py — Full independent validation of all C7 claims.
 
+PROVENIENCIA (2026-07-20): recuperado do lab arquivado c7_paley_modular antes
+de sua exclusao. E o template de auditoria "padrao-ouro" do projeto (8 camadas,
+incluindo contagem bruta de ground truth) que RETRATOU a falsa formula "exata"
+de c5(Gamma)/c7 em 2026-06-06 — a retratacao proposta como R-13 (P-016). O dado
+que ele audita (exp16_wht5_results.json) sobreviveu na mesma pasta. Reusar antes
+de promover qualquer formula orbital em c6/c7. Ver tambem, para o teste minimo,
+`../../validacoes/detector_tautologia_polinomial.js`.
+
 This script validates from scratch without relying on any existing analysis scripts.
 It performs the following checks:
 

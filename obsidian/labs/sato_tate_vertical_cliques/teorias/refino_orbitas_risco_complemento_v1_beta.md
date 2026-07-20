@@ -68,6 +68,11 @@ Orbitas encontradas:
   O12 tamanho 1, rep 511, formula u*p=2, u=-8
 ```
 
+Atualizacao 2026-07-20: a orbita O12/mask `511` foi promovida a R3 em
+`teorias/prova_mask511_completa_v1.md`, com auditoria em
+`validacoes/auditoria_mask511_completa.py` e resultado
+`resultados/auditoria_mask511_completa.txt`.
+
 ## Criterio de Sucesso
 
 - Cobrir exatamente 52 masks.

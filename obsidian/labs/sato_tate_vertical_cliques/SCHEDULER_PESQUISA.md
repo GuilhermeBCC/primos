@@ -216,17 +216,37 @@ Gate de conclusao: reducao reproduzivel do numero de termos sem alterar o valor 
 | S1-69 | T3 | P1 | DONE | Consolidar a prova `S_T5 = 15T5 - 42u - 84` nas 36 masks centrais das assinaturas `(4,3)`, `(5,2)`, `(6,2)` | `teorias/prova_ST5_36_monomios_v1.md` + `validacoes/auditoria_ST5_36_monomios.py` + `resultados/auditoria_ST5_36_monomios.txt`; 15/15 primos, particao 15+21, subtotais e soma direta agregada |
 | S1-70 | T3 | P1 | DONE | Mapear o complemento das 512 masks por assinatura e maquina candidata, verificando ausencia de `T5` fora das 36 masks centrais | `teorias/mapa_complemento_512_masks_v1_beta.md` + `validacoes/mapa_maquinas_complemento_512.py` + `resultados/mapa_maquinas_complemento_512.txt`; 476 masks complementares, zero `T5` fora do bloco central, 52 masks de maior risco priorizadas |
 | S1-71 | T3 | P1 | DONE | Refinar por orbitas `S_3` as 52 masks de maior risco no complemento, confirmando formulas por orbita e ausencia de `T5` | `teorias/refino_orbitas_risco_complemento_v1_beta.md` + `validacoes/refino_orbitas_risco_complemento.py` + `resultados/refino_orbitas_risco_complemento.txt`; 12 orbitas, zero ajustes falhos, zero orbitas com `T5`; alvo formal minimo: mask 511 = `2u(p-4)` |
+| S1-72 | T3 | P1 | DONE | Provar a orbita unica `(6,3)`/mask `511` por soma quartica em `z` e fibras de cross-ratio, promovendo `S_511=2u(p-4)` a R3 | `teorias/prova_mask511_completa_v1.md` + `validacoes/auditoria_mask511_completa.py` + `resultados/auditoria_mask511_completa.txt`; 14/14 primos, soma direta, identidade quartica ponto a ponto, fibras e decomposicao final |
 
 ## Fila atual priorizada
 
-1. Provar a orbita unica `(6,3)`/mask `511`: `sum_D chi(x(x-1)y(y-1)z(z-1)(x-y)(x-z)(y-z)) = 2u(p-4)`, provavelmente por fibra livre sobre `J=2u`.
-2. Provar as duas orbitas `(5,3)` de reps `479` e `495`, ambas com formula `-12-6u`, usando translacao/complemento e bordas.
-3. Refinar/provar as 9 orbitas `(4,2)`; priorizar as quatro formulas distintas `p=6,1=-42`, `p=3,1=-21`, `p=12,1=-48`, `1=-24,u=-12`, `p=9,1=-27`.
-4. Localizar fonte primaria Evans-Pulham-Sheehan 1981 e conferir se a ponte soma-dupla `J_ordered=2Re(Jrho^2)` e lema interno de la (rodada de precedencia 2026-07-18: valor `2u` e leitura modular 16.3.c.a ja sao conhecidos; ver `referencias/PRECEDENCIA_C5_T5.md`).
-5. Transcrever Props 1 & 2 de Katre-Rajwade 1987 (PNGs ja renderizados) para ancorar a normalizacao quartica; OCR de Carlitz 1956 e Parnami 1982 segue pendente para precedencia de `c_3(Gamma)/T_5`. Buscar "K5 Paley graph" e "pairwise square differences" externamente.
-6. Definir uma metrica nao-`T_5` se a anomalia mod 7 ainda for usada como motivacao.
-7. Mapear qualquer formula futura de `c_6/W_3` para indices exatamente no formato `X_k` antes de aplicar orbitas.
-8. Desbloquear `c_6/W_3` apenas depois dos gates em `teorias/preparacao_c6_w3_bloqueada.md`.
+1. Provar as duas orbitas `(5,3)` de reps `479` e `495`, ambas com formula `-12-6u`, usando translacao/complemento e bordas; testar se sao bordas/remocoes controladas da mask 511.
+2. Refinar/provar as 9 orbitas `(4,2)`; priorizar as quatro formulas distintas `p=6,1=-42`, `p=3,1=-21`, `p=12,1=-48`, `1=-24,u=-12`, `p=9,1=-27`.
+3. Localizar fonte primaria Evans-Pulham-Sheehan 1981 e conferir se a ponte soma-dupla `J_ordered=2Re(Jrho^2)` e lema interno de la (rodada de precedencia 2026-07-18: valor `2u` e leitura modular 16.3.c.a ja sao conhecidos; ver `referencias/PRECEDENCIA_C5_T5.md`).
+4. Transcrever Props 1 & 2 de Katre-Rajwade 1987 (PNGs ja renderizados) para ancorar a normalizacao quartica; OCR de Carlitz 1956 e Parnami 1982 segue pendente para precedencia de `c_3(Gamma)/T_5`. Buscar "K5 Paley graph" e "pairwise square differences" externamente.
+5. Definir uma metrica nao-`T_5` se a anomalia mod 7 ainda for usada como motivacao.
+6. Mapear qualquer formula futura de `c_6/W_3` para indices exatamente no formato `X_k` antes de aplicar orbitas.
+7. Desbloquear `c_6/W_3` apenas depois dos gates em `teorias/preparacao_c6_w3_bloqueada.md`.
+
+### GATE DE TAUTOLOGIA (obrigatorio para todo o trabalho de c_6/W_3 em `exploratorio_c6/`)
+
+> Adicionado em 2026-07-20 apos recuperar a retratacao do c_7 (P-016/R-13). AGENTS.md §44.
+
+Antes de QUALQUER regressao/LLL/busca orbital que pretenda identificar invariante
+modular em `c_6/W_3/c_7`:
+
+1. Rodar `validacoes/detector_tautologia_polinomial.js` sobre os candidatos; qualquer
+   campo com residuo polinomial < 1e-9 e **tautologico** (poly puro em `p`, sem conteudo
+   aritmetico) e deve ser **excluido** — foi assim que a formula falsa do c_7 nasceu.
+2. Pre-filtro herdado e validado (re-derivado do `exp16_wht5_results.json` cru, 2026-07-20):
+   das **12208 orbitas, 1062 sao poly puro em `p` (excluir), 11146 tem conteudo aritmetico**.
+   (O rotulo gravado no dado, `orbitsFittingPoly=513`, usa classificacao diferente — usar 1062.)
+3. Auditar qualquer formula candidata por contagem bruta com
+   `exploratorio_c6/codigo/c7_independent_audit.py` (template 8 camadas, recuperado do c_7)
+   e avalia-la em `p` NAO-primo. Se valer para composto/negativo/zero, e identidade formal — R0.
+4. Verificacao ja feita (positiva): o dataset `W_3` (34 primos) passou no detector — `u`, `T5`,
+   `I1..I3` sao aritmeticos, 0 tautologicos (`validacoes/auditoria_tautologia_c6_resultado.md`).
+   Isso descarta a classe de erro do c_7; NAO valida `W_3(p)`.
 
 ## Checklist por sessao
 
@@ -272,7 +292,7 @@ Antes de concluir:
 | --- | --- |
 | PDFs fichados | 10 |
 | Formulas extraidas com normalizacao | 5 |
-| Validacoes exatas pequenas | 51 atingidas: `K_3/K_4` por formula fechada, `K_3/K_4` por expansao de caracteres, `c_5/T_5`, normalizacao `c_5`, orbitas `3F2`, `c_3(Gamma)` por indicadores ciclotomicos, expansao numerica dos 512 monomios, ajuste por grupos contra `p,u,T5`, validacao direta do bloco candidato `T5`, localizacao dos 15 monomios individuais, orbitas `S_3` dos 15 monomios, separacao `15T5` versus `-42u-84`, orbitas dos 21 corretivos, reparametrizacoes das 5 orbitas corretivas, comparacao `J` vs `Phi_2` em `F_{p^2}`, reducao quartica `J = 2 Re(J(rho,rho)^2)`, normalizacao quartica `J(rho,rho)=A+Bi` com `A == -1 mod 4`, ponte global `J=S4+conj(S4)`, red team de caminhos locais, rota Fourier-Gauss para `J`, reducao multiplicativa de `H(t)`, red team de suporte nao esparso na soma em `A`, involucao `A -> chi A^{-1}`, grupo conjugacao+involucao com orbitas reais, perfil dos valores orbitais, conjugacao termo a termo, unidade de fase para `Re(T(A))`, decomposicao de `U(A)` em fases Gauss/Jacobi, simplificacao de `U(A)` para razao/produto de Gauss sums, reducao por reflexao ao par misto `M(A)`, analise orbital/red team de invariantes rasos para `V(A)`, parametrizacao trigonometrica da soma orbital por `arg M(A)`, decomposicao global como momento cubico com excepcionais `-2/(p-1)`, sublema excepcional `T(1)=T(chi)=-1/(p-1)`, expansao ortogonal de `sum_A V(A)`, reducao torica dupla da soma restrita, identificacao de `Q(p)` por fibras de Legendre, validacao do sublema Selberg/Dixon candidato para `J`, red team Selberg total versus locus split, decomposicao split/irredutivel da Selberg quadratica, reducao `A,B` da Selberg total, reducao por fibras de discriminante, reducao de `N_D` a traco de Legendre torcido, isolamento do sublema Dixon/Jacobi transformado, reparametrizacao Appell do sublema `U` , identificacao como momento de Greene `2F1` e reducao para o par especial/degenerado `3F2`; 11 notas beta consolidadas; 2 red teams formais (`sum_A V(A)->Q(p)->J(p)`, Selberg split/full) |
+| Validacoes exatas pequenas | 52 atingidas: `K_3/K_4` por formula fechada, `K_3/K_4` por expansao de caracteres, `c_5/T_5`, normalizacao `c_5`, orbitas `3F2`, `c_3(Gamma)` por indicadores ciclotomicos, expansao numerica dos 512 monomios, ajuste por grupos contra `p,u,T5`, validacao direta do bloco candidato `T5`, localizacao dos 15 monomios individuais, orbitas `S_3` dos 15 monomios, separacao `15T5` versus `-42u-84`, orbitas dos 21 corretivos, reparametrizacoes das 5 orbitas corretivas, comparacao `J` vs `Phi_2` em `F_{p^2}`, reducao quartica `J = 2 Re(J(rho,rho)^2)`, normalizacao quartica `J(rho,rho)=A+Bi` com `A == -1 mod 4`, ponte global `J=S4+conj(S4)`, red team de caminhos locais, rota Fourier-Gauss para `J`, reducao multiplicativa de `H(t)`, red team de suporte nao esparso na soma em `A`, involucao `A -> chi A^{-1}`, grupo conjugacao+involucao com orbitas reais, perfil dos valores orbitais, conjugacao termo a termo, unidade de fase para `Re(T(A))`, decomposicao de `U(A)` em fases Gauss/Jacobi, simplificacao de `U(A)` para razao/produto de Gauss sums, reducao por reflexao ao par misto `M(A)`, analise orbital/red team de invariantes rasos para `V(A)`, parametrizacao trigonometrica da soma orbital por `arg M(A)`, decomposicao global como momento cubico com excepcionais `-2/(p-1)`, sublema excepcional `T(1)=T(chi)=-1/(p-1)`, expansao ortogonal de `sum_A V(A)`, reducao torica dupla da soma restrita, identificacao de `Q(p)` por fibras de Legendre, validacao do sublema Selberg/Dixon candidato para `J`, red team Selberg total versus locus split, decomposicao split/irredutivel da Selberg quadratica, reducao `A,B` da Selberg total, reducao por fibras de discriminante, reducao de `N_D` a traco de Legendre torcido, isolamento do sublema Dixon/Jacobi transformado, reparametrizacao Appell do sublema `U` , identificacao como momento de Greene `2F1` e reducao para o par especial/degenerado `3F2`, prova/auditoria da mask completa `511`; 11 notas beta consolidadas; 2 red teams formais (`sum_A V(A)->Q(p)->J(p)`, Selberg split/full) |
 | Primos testados por validacao | 9 em cada validacao `c_3/c_4`; 8 na validacao `c_5/T_5` |
 | Red teams executados | 4: normalizacao `c_5`; mod 7 em `T_5`; protocolo mod 7 geral formalizado; falha inicial/correcao de dominio em orbitas `3F2` |
 | Claims promovidos | 0 ate prova/validacao independente |

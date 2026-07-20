@@ -2,7 +2,7 @@
 
 **Data:** 2026-07-20
 **Autor:** Guilherme Farias Lima (auditoria e contra-auditoria pelo agente Fable 5)
-**Status:** AGUARDANDO APROVAÇÃO (§41)
+**Status:** PARCIALMENTE ENACTADA — **R-13 ainda AGUARDA APROVAÇÃO (§41)**
 **Frente:** F-09 (Álgebra Aritmética de Cliques)
 **Origem:** auditoria de recuperação de `labs_archive/c7_paley_modular`
 
@@ -10,6 +10,14 @@
 > Esta proposta contém (1) uma retratação já contra-auditada, (2) uma regra de processo,
 > (3) correções documentais em labs — as duas últimas dentro da alçada do agente mediante
 > "ok" do Guilherme; a primeira exige enação via Painel.
+
+> **⚠️ ATUALIZAÇÃO 2026-07-20 (2ª sessão — Opus 4.8, a pedido do Guilherme "direcione os 3
+> labs e exclua o arquivo"):** os itens de alçada do agente foram **enactados** e o arquivo
+> `labs_archive/c7_paley_modular` foi **excluído** após extração. Validação independente
+> re-executada: o template `c7_independent_audit.py` roda até o fim e reconfirma o ground
+> truth (LAYER 1: `c5(Γ)` bruto = 0/21 vs órbita = milhões; LAYER 4: identidade polinomial);
+> o pré-filtro **1062/11146** foi re-derivado do dado cru. **Só falta a enação de R-13 no
+> `REGISTRY.md`** — o agente não a fez (§41). O que mudou por item está marcado abaixo.
 
 ---
 
@@ -69,9 +77,16 @@ original cita 35. Divergência imaterial para o veredito, mas anotada por §43.)
 
 | ID | Afirmação retratada | Data | Causa | Evidência |
 |----|---------------------|------|-------|-----------|
-| R-13 | "Fórmula exata de $c_5(\Gamma)$ / c₇: $3c_5(\Gamma)-2O_{256}+10O_{11}=3p^5-315p^3+14712p-43560$ (R3, 01/jun)" | 06/jun/2026 (registro 20/jul) | Erro **semântico**: $T[0]$ da WHT identificado como $c_5(\Gamma)$. As órbitas usadas são polinômios puros em $p$ → identidade formal em $\mathbb{Z}[p]$, sem conteúdo aritmético. Sobreviveu a 5 predições cegas out-of-sample com erro zero. | `labs_archive/c7_paley_modular/c7_independent_audit.py`; contra-auditoria §29 (5 camadas, BigInt) em `NOTE_ARQUIVO.md` |
+| R-13 | "Fórmula exata de $c_5(\Gamma)$ / c₇: $3c_5(\Gamma)-2O_{256}+10O_{11}=3p^5-315p^3+14712p-43560$ (R3, 01/jun)" | 06/jun/2026 (registro 20/jul) | Erro **semântico**: $T[0]$ da WHT identificado como $c_5(\Gamma)$. As órbitas usadas são polinômios puros em $p$ → identidade formal em $\mathbb{Z}[p]$, sem conteúdo aritmético. Sobreviveu a 5 predições cegas out-of-sample com erro zero. | Template de auditoria preservado em `labs/sato_tate_vertical_cliques/exploratorio_c6/codigo/c7_independent_audit.py` (8 camadas, reconfirmado 20/jul); contra-auditoria §29 (5 camadas, BigInt) reproduzida na §3 desta proposta |
 
 Espelhar em `.research/RETRACTIONS.md` (append-only).
+
+> **Nota de evidência (pós-exclusão do arquivo):** as evidências originais citavam
+> `labs_archive/c7_paley_modular/c7_independent_audit.py` e `NOTE_ARQUIVO.md`. Com o arquivo
+> excluído em 20/jul, o **template de auditoria foi preservado** (movido, com histórico git,
+> para `labs/sato_tate_vertical_cliques/exploratorio_c6/codigo/`) e a **contra-auditoria §29
+> está integralmente reproduzida na §3 desta proposta**. A cadeia de evidência permanece
+> intacta e regenerável (§43).
 
 **Nota de escopo:** R-13 **não** afeta nenhum claim confirmado — a fórmula nunca chegou ao
 REGISTRY (blindagem §41 funcionou). O problema é ausência de registro da retratação, não
@@ -112,14 +127,19 @@ reprodutibilidade, §33 red team) não cobrem.
 
 | # | Alvo | Ação | Status |
 |:-:|---|---|:-:|
-| 1 | `labs_archive/c7_paley_modular/NOTE_ARQUIVO.md` | Nota de arquivo: retratação, contra-auditoria, paths quebrados, ativos aproveitáveis | ✅ criado |
-| 2 | `labs/sato_tate_vertical_cliques/validacoes/detector_tautologia_polinomial.js` | Detector permanente com auto-teste | ✅ criado |
-| 3 | `labs/sato_tate_vertical_cliques/validacoes/auditoria_tautologia_c6_resultado.md` | Auditoria do W₃: **PASSOU**, 0 tautológicos | ✅ criado |
-| 4 | `AGENTS.md` | Inserir §NN (Gate de Tautologia) | ⏳ aguarda aprovação |
-| 5 | `labs/sato_tate_vertical_cliques/LOG.md` (entrada 06/jun) | Nota de clarificação na declaração "c₆ Modular & W₃ Identificado" — foi escrita **antes de validação** e o próprio lab depois a bloqueou (`teorias/preparacao_c6_w3_bloqueada.md`) | ⏳ aguarda aprovação |
-| 6 | READMEs da escada de Paley | Corrigir $c_3$: $(p-3)/48 \to (p-5)/48$; $c_5$: divisor $/20 \to /40$; reconciliar "147 primos"; IDs C-074/C-075 errados | ⏳ aguarda aprovação |
+| 1 | `labs_archive/c7_paley_modular/NOTE_ARQUIVO.md` | Nota de arquivo: retratação, contra-auditoria, paths quebrados, ativos aproveitáveis | ✅ criado → **excluído com o arquivo (conteúdo consolidado nesta proposta + §44)** |
+| 2 | `labs/sato_tate_vertical_cliques/validacoes/detector_tautologia_polinomial.js` | Detector permanente com auto-teste | ✅ criado (commit 829e96f) |
+| 3 | `labs/sato_tate_vertical_cliques/validacoes/auditoria_tautologia_c6_resultado.md` | Auditoria do W₃: **PASSOU**, 0 tautológicos | ✅ criado (commit 829e96f) |
+| 4 | `AGENTS.md` | Inserir §44 (Gate de Tautologia) | ✅ **ENACTADO (2ª sessão)** — inclui gate de arquivamento |
+| 5 | `SCHEDULER_PESQUISA.md` + `LOG.md` da escada | Bloco GATE DE TAUTOLOGIA na fila de c₆/W₃ + entrada de LOG | ✅ **ENACTADO (2ª sessão)** |
+| 6 | `c7_independent_audit.py` (template de auditoria) | Preservar antes de excluir o arquivo | ✅ **ENACTADO** — `git mv` para `exploratorio_c6/codigo/` (histórico preservado) |
+| 7 | `langlands_geometric_bridge/LOG_PESQUISA.md` + `inevitabilidade.../LOG.md` | Direcionamento dos labs expostos | ✅ **ENACTADO (2ª sessão)** |
+| 8 | `REGISTRY.md` + `.research/RETRACTIONS.md` | Enactar R-13 | ⏳ **AGUARDA APROVAÇÃO — o agente não editou o REGISTRY (§41)** |
+| 9 | READMEs da escada (fórmulas $c_3$, $c_5$, "147 primos", IDs) | Correções documentais | ⏳ aguarda aprovação (fora do escopo pedido nesta sessão) |
 
-> Itens 5 e 6 seguem §43: LOGs históricos são **clarificados com nota**, não reescritos.
+> Itens seguem §43: LOGs históricos são **clarificados com nota**, não reescritos.
+> O único item pendente que exige a **aprovação explícita do Guilherme no chat** é o **#8
+> (enação de R-13)** — a linha da tabela §4 está pronta para colar no `REGISTRY.md`.
 
 ---
 

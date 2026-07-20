@@ -1134,3 +1134,31 @@ O `REGISTRY.md` (e `brain.db`) são reservados **exclusivamente** para claims de
 
 **Regra de higiene retroativa:** ao encontrar um número sem fonte durante qualquer sessão, o agente deve (a) tentar regenerá-lo do script citado; (b) se reproduzir, anotar a fonte; (c) se **não** reproduzir, sinalizar como suspeito e propor correção via Proposta (§41) — **nunca** silenciar (§35). LOGs históricos e resultados datados são **clarificados com nota**, não reescritos.
 
+---
+
+## 44. Gate de Tautologia Polinomial (fórmula aritmética avaliada em não-primo)
+
+> Regra adicionada em 2026-07-20 após a auditoria de recuperação de `labs_archive/c7_paley_modular` (retratação proposta como R-13/P-016). Fica **ao lado dos controles do §27** (shuffle/jitter): §27 pega artefato estatístico; este pega **erro semântico**.
+
+**A lição que custou um R3.** Em 2026-06-01 declarou-se R3 uma "fórmula exata" para uma quantidade aritmética ($c_5(\Gamma)$), com **erro absoluto zero em 35 primos, incluindo 5 predições cegas out-of-sample** e redução LLL em inteiros exatos. Era **vazia**: a quantidade medida (`0_rep0x0_sz1`) não era $c_5(\Gamma)$ e sim $T[0]=(p-2)(p-3)(p-4)(p-5)(p-6)$, e as órbitas usadas eram polinômios puros em $p$. A "fórmula" era uma **identidade polinomial em $\mathbb{Z}[p]$** — válida para todo $p$, sem traços de Frobenius nem símbolos de Legendre.
+
+> **Validação out-of-sample com erro zero NÃO protege contra erro semântico.** Nenhum controle estatístico (§27–§33) detecta isto: os dados batem porque o objeto medido está errado, não porque há ruído.
+
+**O teste que pega — obrigatório antes de promover a R2+ qualquer fórmula fechada que pretenda descrever uma quantidade aritmética** (dependente de $\mathbb{F}_p$: traços de Frobenius, símbolos de Legendre, somas de Jacobi/Gauss, contagens modulares, cliques de Paley):
+
+1. **Avaliar a fórmula em $p$ não-primo** (e, quando fizer sentido, em $p$ negativo e $p=0$).
+2. A fórmula **deve falhar** nesses pontos. Se continuar valendo, ela é uma identidade polinomial/formal e **não tem conteúdo aritmético** → rigor máximo **R0**, registrar e não promover.
+3. Em buscas **orbitais/espectrais/WHT/LLL**, **excluir a priori** as componentes que são polinômios puros na variável de escala. Foi exatamente delas que a fórmula falsa foi construída.
+
+**Critério de morte automático:** se um polinômio de grau baixo na variável de escala reproduz o alvo com resíduo relativo < 1e-9, o alvo é **tautológico** — não pode sustentar claim aritmético.
+
+**Implementação disponível** (com auto-teste de ground truth usando as órbitas c₇ conhecidamente ruins, §30):
+
+```bash
+node obsidian/labs/sato_tate_vertical_cliques/validacoes/detector_tautologia_polinomial.js
+```
+
+Template de auditoria por contagem bruta (8 camadas): `obsidian/labs/sato_tate_vertical_cliques/exploratorio_c6/codigo/c7_independent_audit.py`.
+
+**Gate de arquivamento associado:** ao **arquivar ou fundir um lab**, checar retratações/rebaixamentos pendentes antes de mover artefatos — a retratação do c₇ (06/jun) perdeu-se por ~6 semanas justamente porque o lab foi arquivado no mesmo período sem esse passo.
+

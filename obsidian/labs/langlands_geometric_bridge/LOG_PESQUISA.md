@@ -260,3 +260,35 @@
 **Deve repetir?** Sim, mas nao apenas aumentando threads. A proxima repeticao deve atacar enumeracao de shell.
 **Proximo passo:** Paralelizar a enumeracao de shells por particao da coordenada externa e/ou implementar cache persistente por norma; em seguida testar `p=13` e `p=17`. Para escala `p>=97`, iniciar reducao por orbitas/estabilizadores de Weyl ou formulas theta.
 **Transferencia possivel:** A instrumentacao por fase deve ser mantida em qualquer frente com enumeracao combinatoria, pois separa custo de geracao de candidatos do custo de agregacao.
+
+---
+
+## 2026-07-20 — DIRECIONAMENTO: gate de tautologia obrigatório na Frente A (W₃)
+
+**Frente:** A (W₃ / GSp(4)) — direcionamento pós-auditoria do arquivo c₇.
+**Nível de rigor:** regra de processo (não é um teste novo).
+**Contexto:** a auditoria de `labs_archive/c7_paley_modular` (retratação proposta R-13/P-016)
+mostrou que uma "fórmula exata" com erro zero em 35 primos e 5 predições cegas out-of-sample
+era **vazia** — a órbita medida era um polinômio puro em `p` ($T[0]$), não a quantidade
+aritmética pretendida. Este lab é o **mais exposto** a essa classe de erro: a Frente A
+regride $W_3$ contra $a_2$ genus-2 e eigenvalues de Hecke — exatamente o tipo de busca
+orbital/regressão que produziu o falso positivo do c₇. A própria H-002 deste lab já havia
+sinalizado que "fórmulas exatas" de $W_3$ por $_3F_2$/newforms eram **sobreajuste**; é a
+mesma família de falha.
+
+**Direção (obrigatória antes de qualquer nova regressão de W₃ contra formas modulares):**
+1. Rodar `../sato_tate_vertical_cliques/validacoes/detector_tautologia_polinomial.js` sobre
+   TODA feature candidata; excluir as que derem resíduo polinomial < 1e-9.
+2. Excluir a priori as **1062 órbitas poly-puro** (de 12208) do banco
+   `../sato_tate_vertical_cliques/exploratorio_c6/codigo/exp16_wht5_results.json` — pré-filtro
+   validado em 2026-07-20; é delas que a fórmula falsa do c₇ foi construída.
+3. Avaliar qualquer fórmula candidata para $W_3(p)$ em `p` **não-primo**. Se continuar valendo,
+   é identidade formal — R0, não modular. (AGENTS.md §44.)
+4. Antes de promover, auditar por contagem bruta com o template recuperado
+   `../sato_tate_vertical_cliques/exploratorio_c6/codigo/c7_independent_audit.py`.
+
+**Status:** 🧱 Direção registrada. O ataque a $W_3$ segue aberto, agora com gate anti-tautologia.
+**Nota positiva:** o dataset $W_3$ (34 primos) já passou no detector (0 tautológicos) — as
+fundações aritméticas de `u`, `T5` são reais; o defeito do c₇ **não** contaminou o c₆.
+**Transferência possível:** o gate vale para toda regressão de invariante aritmético contra
+base modular neste lab (Frentes A–E), não só W₃.

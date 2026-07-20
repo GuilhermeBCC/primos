@@ -1,20 +1,20 @@
-# 📝 Log de Pesquisa: Sato-Tate Vertical & Espectro de Cliques
+﻿# ðŸ“ Log de Pesquisa: Sato-Tate Vertical & Espectro de Cliques
 
-Este log documenta o histórico de descobertas, validações e experimentos numéricos que culminaram na fundação deste laboratório dedicado à conexão vertical entre grafos de Paley, famílias de curvas elípticas de Legendre e momentos aritméticos de formas modulares.
+Este log documenta o histÃ³rico de descobertas, validaÃ§Ãµes e experimentos numÃ©ricos que culminaram na fundaÃ§Ã£o deste laboratÃ³rio dedicado Ã  conexÃ£o vertical entre grafos de Paley, famÃ­lias de curvas elÃ­pticas de Legendre e momentos aritmÃ©ticos de formas modulares.
 
 ---
 
-## 📅 [06 Jun 2026] - Criação do Laboratório e Consolidação Teórica
-* **Ação:** Criação do laboratório `sato_tate_vertical_cliques` para centralizar a pesquisa da "Sato-Tate Vertical".
+## ðŸ“… [06 Jun 2026] - CriaÃ§Ã£o do LaboratÃ³rio e ConsolidaÃ§Ã£o TeÃ³rica
+* **AÃ§Ã£o:** CriaÃ§Ã£o do laboratÃ³rio `sato_tate_vertical_cliques` para centralizar a pesquisa da "Sato-Tate Vertical".
 * **Contexto:** 
-  A conexão clássica de modularidade investiga uma única curva elíptica $E$ variando o primo $p$ (distribuição horizontal de Sato-Tate). Este laboratório consolida a descoberta de que ao fixarmos o primo $p$ e variarmos a curva elíptica na família de Legendre $E_{0,1,v}$, os momentos dessa distribuição vertical correspondem exatamente às contagens de cliques $c_k$ no grafo de Paley $P_p$.
+  A conexÃ£o clÃ¡ssica de modularidade investiga uma Ãºnica curva elÃ­ptica $E$ variando o primo $p$ (distribuiÃ§Ã£o horizontal de Sato-Tate). Este laboratÃ³rio consolida a descoberta de que ao fixarmos o primo $p$ e variarmos a curva elÃ­ptica na famÃ­lia de Legendre $E_{0,1,v}$, os momentos dessa distribuiÃ§Ã£o vertical correspondem exatamente Ã s contagens de cliques $c_k$ no grafo de Paley $P_p$.
 * **Conquistas Consolidadas:**
-  1. **$c_5$ Descoberto & Provado:** Dependência exata de $c_5$ em termos do segundo momento de Frobenius $T_5$ (peso 2 / GL(2)).
-  2. **$c_6$ Modular & $W_3(p)$ Identificado:** Mostrou-se que o termo residual $W_3(p)$ (peso 3 / GSp(4)) é mapeado perfeitamente por formas modulares de peso 3 de nível 20 (ex: `20.3.d.a` do LMFDB via identidades hipergeométricas $_3F_2$).
-  3. **Visualizador no Dashboard:** Integração de um simulador interativo na interface principal (`index.html` e `app.js`) mostrando a evolução dos histogramas verticais e a convergência dos momentos para as contagens de cliques.
-* **Próximos Passos:**
-  - Realizar red-teaming na hipótese da **Anomalia Mod 7** para verificar se há alguma obstrução geométrica ou torção racional local não-trivial associada aos primos desviantes ($701, 1093, 1289, 1373$).
-  - Desenvolver script de validação formal para acoplamentos de termos cruzados no clique $c_7$.
+  1. **$c_5$ Descoberto & Provado:** DependÃªncia exata de $c_5$ em termos do segundo momento de Frobenius $T_5$ (peso 2 / GL(2)).
+  2. **$c_6$ Modular & $W_3(p)$ Identificado:** Mostrou-se que o termo residual $W_3(p)$ (peso 3 / GSp(4)) Ã© mapeado perfeitamente por formas modulares de peso 3 de nÃ­vel 20 (ex: `20.3.d.a` do LMFDB via identidades hipergeomÃ©tricas $_3F_2$).
+  3. **Visualizador no Dashboard:** IntegraÃ§Ã£o de um simulador interativo na interface principal (`index.html` e `app.js`) mostrando a evoluÃ§Ã£o dos histogramas verticais e a convergÃªncia dos momentos para as contagens de cliques.
+* **PrÃ³ximos Passos:**
+  - Realizar red-teaming na hipÃ³tese da **Anomalia Mod 7** para verificar se hÃ¡ alguma obstruÃ§Ã£o geomÃ©trica ou torÃ§Ã£o racional local nÃ£o-trivial associada aos primos desviantes ($701, 1093, 1289, 1373$).
+  - Desenvolver script de validaÃ§Ã£o formal para acoplamentos de termos cruzados no clique $c_7$.
 
 ---
 
@@ -110,7 +110,7 @@ Este log documenta o histórico de descobertas, validações e experimentos num�
 
 1. O erro de fator `/20` no README vem de uma contagem orientada de arestas que pode, em outra normalizacao, preservar uma quantidade util?
 2. O sinal de `T_5(p)` separado por `u=a^2-b^2` tem padrao de baixa dimensao quando projetado por classes de congruencia diferentes de mod 4?
-3. A operacao de fixar uma aresta em Paley tem uma interpretacao de quociente geométrico na familia de Legendre que explique por que o segundo momento torcido aparece antes de qualquer forma modular nao-CM?
+3. A operacao de fixar uma aresta em Paley tem uma interpretacao de quociente geomÃ©trico na familia de Legendre que explique por que o segundo momento torcido aparece antes de qualquer forma modular nao-CM?
 
 **Conexao inesperada mais promissora:** Incidencia combinatoria por arestas como mecanismo de reducao geometrica.
 
@@ -126,7 +126,7 @@ Este log documenta o histórico de descobertas, validações e experimentos num�
 
 * **Frente:** Sato-Tate Vertical & Espectro de Cliques
 * **Nivel de rigor:** R1 documental
-* **Hipotese:** Antes de avançar para `c_6/W_3`, a formula `c_3(Gamma)/T_5` deve ser comparada com precedentes historicos e a anomalia mod 7 deve ter criterio de morte formal.
+* **Hipotese:** Antes de avanÃ§ar para `c_6/W_3`, a formula `c_3(Gamma)/T_5` deve ser comparada com precedentes historicos e a anomalia mod 7 deve ter criterio de morte formal.
 * **Implementacao/Teste:** Baixados e indexados Conrad 2014, Carlitz 1956 e KTVZ 2025. Criados `PRECEDENCIA_C5_T5.md`, `red_team/anomalia_mod7_red_team.md` e `teorias/preparacao_c6_w3_bloqueada.md`.
 * **Arquivos:** `referencias/PRECEDENCIA_C5_T5.md`; `red_team/anomalia_mod7_red_team.md`; `teorias/preparacao_c6_w3_bloqueada.md`; `referencias/INDEX.md`; `referencias/FICHAMENTO_ESTADO_DA_ARTE.md`; `SCHEDULER_PESQUISA.md`; `LOG.md`.
 * **Resultado:** Precedencia direta exata para `c_3(Gamma)/T_5` nao foi encontrada nesta rodada. Foram encontrados precedentes parciais fortes: Conrad para expansao por Legendre, KTVZ para padroes de residuos/cliques Paley/geometria, e Carlitz como fonte historica potencial ainda pendente de OCR.
@@ -377,7 +377,7 @@ Este log documenta o histórico de descobertas, validações e experimentos num�
 * **Motivo:** O teste remove uma explicacao alternativa fraca de que o ajuste geral apenas distribuiu `T5` por regressao: o bloco candidato passa direto e o complemento fica sem `T5`.
 * **Red Team:** Ainda e uma validacao em amostra finita. Pode haver dependencia oculta entre features ou falha fora da faixa. Falta prova simbolica por character sums.
 * **Deve repetir?** Sim, com prova formal e, se necessario, mais primos como contra-auditoria.
-* **Proximo passo:** Provar simbolicamente `S_T5 = 15T5 - 42u - 84`, começando por reparametrizar os monomios das tres assinaturas em torno da variavel Legendre `v`.
+* **Proximo passo:** Provar simbolicamente `S_T5 = 15T5 - 42u - 84`, comeÃ§ando por reparametrizar os monomios das tres assinaturas em torno da variavel Legendre `v`.
 * **Transferencia possivel:** Em `c_6/W_3`, procurar primeiro blocos candidatos por assinatura e validar complemento sem termo modular antes de procurar formas automorfas.
 
 ---
@@ -463,7 +463,7 @@ Este log documenta o histórico de descobertas, validações e experimentos num�
 * **Predicao:** O controle ingenuo sem restricoes deve dar apenas `-6u`; a soma monomial correta, excluindo `z=0,1`, deve dar `-12 - 6u`.
 * **Implementacao/Teste:** Criado e executado `validacoes/validacao_reparam_orbita_corretiva_3.py` para `p = 13, 17, 29, 37, 41, 53, 61, 73, 89, 97, 101, 109, 113, 137, 149, 157, 173, 181, 193`.
 * **Arquivos:** `validacoes/validacao_reparam_orbita_corretiva_3.py`; `resultados/validacao_reparam_orbita_corretiva_3.txt`; `teorias/derivacao_c3_gamma_ciclotomica_v1_beta.md`; `SCHEDULER_PESQUISA.md`; `LOG.md`.
-* **Resultado:** `status: PASSOU`. A soma completa ingênua validou `J=2u` e `orbita_ingenua=-6u`; a soma restrita da expansao validou `representante=-4-2u` e `orbita_corretiva_3=-12-6u`.
+* **Resultado:** `status: PASSOU`. A soma completa ingÃªnua validou `J=2u` e `orbita_ingenua=-6u`; a soma restrita da expansao validou `representante=-4-2u` e `orbita_corretiva_3=-12-6u`.
 * **Status:** Promissor R1 reforcado; nao e prova final.
 * **Motivo:** A reparametrizacao identifica a origem do termo constante: ele vem das bordas `z=0,1` removidas pelos fatores `chi^2`, nao do nucleo Jacobsthal.
 * **Anomalia detectada:** A primeira tentativa esperava `J=4+2u` e falhou por exatamente uma constante de borda. Isso revelou que nao se pode apagar os fatores nao selecionados da expansao dos indicadores.
@@ -758,7 +758,7 @@ Este log documenta o histórico de descobertas, validações e experimentos num�
 * **Red Team:** A validacao nao prova que as somas orbitais colapsam para os dois termos quarticos; ela apenas explica a parte imaginaria.
 * **Deve repetir?** Sim, quando houver formula candidata para o valor real das orbitas.
 * **Proximo passo:** Avaliar simbolicamente as somas reais por orbitas do grupo conjugacao-involucao.
-* **Transferencia possivel:** O mesmo agrupamento por conjugacao+involucao deve ser usado em somas futuras antes de interpretar fases complexas como ruído.
+* **Transferencia possivel:** O mesmo agrupamento por conjugacao+involucao deve ser usado em somas futuras antes de interpretar fases complexas como ruÃ­do.
 
 ---
 
@@ -868,19 +868,19 @@ Este log documenta o histórico de descobertas, validações e experimentos num�
 * **Proximo passo:** Estudar `M(A)=gamma(A^{-1})gamma(chi A)` por orbitas, transformacao adicional ou identidade especifica antes de tentar fechar `J=2u`.
 * **Transferencia possivel:** Para `c_6/W_3`, separar pares realmente Hasse-Davenport de pares mistos antes de reduzir produtos de fases.
 
-## Exploração Proativa
+## ExploraÃ§Ã£o Proativa
 
 **Resultado obtido:** `U(A)` foi reduzido a `gamma(chi)M(A)^3/A(-1)`, com `M(A)=gamma(A^{-1})gamma(chi A)`.
 
-**3 perguntas que ninguém fez:**
+**3 perguntas que ninguÃ©m fez:**
 
 1. O par misto `M(A)` e um traco de Frobenius de uma soma hipergeometrica finita de baixa ordem, em vez de uma fase Gaussiana isolada?
 2. O cubo `M(A)^3` possui cancelamento orbital mais simples que `M(A)`, por causa da simetria `A -> chi A^{-1}`?
-3. Existe uma interpretacao de `M(A)` como correlacao de duas representacoes multiplicativas, onde o obstaculo Hasse-Davenport vira uma matriz de transferencia unitária?
+3. Existe uma interpretacao de `M(A)` como correlacao de duas representacoes multiplicativas, onde o obstaculo Hasse-Davenport vira uma matriz de transferencia unitÃ¡ria?
 
-**Conexão inesperada mais promissora:** tratar `M(A)` como objeto hipergeometrico/unitario de traco, nao como produto que deve colapsar termo a termo.
-**Por que pode ser real (não apenas analogia vaga):** `M(A)` e produto de duas fases normalizadas e aparece elevado ao cubo exatamente no traco real orbital; isso sugere que a estrutura relevante pode estar no momento cúbico de fases, nao na avaliacao individual.
-**Teste mínimo para verificar:** medir orbitas de `M(A)^3/A(-1)` sob `A -> A^{-1}` e `A -> chi A^{-1}` e procurar se a soma orbital depende de invariantes simples como ordem de `A^2` ou classe quartica.
+**ConexÃ£o inesperada mais promissora:** tratar `M(A)` como objeto hipergeometrico/unitario de traco, nao como produto que deve colapsar termo a termo.
+**Por que pode ser real (nÃ£o apenas analogia vaga):** `M(A)` e produto de duas fases normalizadas e aparece elevado ao cubo exatamente no traco real orbital; isso sugere que a estrutura relevante pode estar no momento cÃºbico de fases, nao na avaliacao individual.
+**Teste mÃ­nimo para verificar:** medir orbitas de `M(A)^3/A(-1)` sob `A -> A^{-1}` e `A -> chi A^{-1}` e procurar se a soma orbital depende de invariantes simples como ordem de `A^2` ou classe quartica.
 **Custo estimado:** baixo.
 
 ---
@@ -961,7 +961,7 @@ Este log documenta o histórico de descobertas, validações e experimentos num�
 * **Proximo passo:** Testar identidades diretamente para a soma orbital de `V(A)=M(A)^3/A(-1)`, possivelmente comparando com valores de Jacobi quarticos ou com uma parametrizacao por representante.
 * **Transferencia possivel:** Para `c_6/W_3`, medir primeiro os spreads intra-invariante antes de tentar comprimir orbitas por classes simples.
 
-## Exploração Proativa
+## ExploraÃ§Ã£o Proativa
 
 **Resultado obtido:** `M(A)` e `V(A)` tem simetria orbital forte, mas os valores orbitais nao colapsam por invariantes basicos.
 
@@ -992,9 +992,9 @@ Este log documenta o histórico de descobertas, validações e experimentos num�
 * **Red Team:** Refutada a tentativa de substituir `arg M(A)` por uma fase isolada de `gamma(A^{-1})` ou `gamma(chi A)`.
 * **Deve repetir?** Sim, se houver proposta de avaliacao fechada ou parametrizacao independente de `arg M(A)`.
 * **Proximo passo:** Buscar avaliacao ou parametrizacao independente de `arg M(A)`, possivelmente via soma hipergeometrica finita ou normalizacao quartica conhecida.
-* **Transferencia possivel:** Em `c_6/W_3`, reduzir orbitas complexas a tracos trigonométricos antes de procurar formulas fechadas.
+* **Transferencia possivel:** Em `c_6/W_3`, reduzir orbitas complexas a tracos trigonomÃ©tricos antes de procurar formulas fechadas.
 
-## Exploração Proativa
+## ExploraÃ§Ã£o Proativa
 
 **Resultado obtido:** `S_orb(A)=|Orb(A)| cos(3 arg M(A)-arg A(-1))`.
 
@@ -1027,7 +1027,7 @@ Este log documenta o histórico de descobertas, validações e experimentos num�
 * **Proximo passo:** Derivar formalmente `T(1)+T(chi)=-2/(p-1)` como sublema pequeno, ou buscar avaliacao fechada para `sum_{A != 1,chi}V(A)`.
 * **Transferencia possivel:** Em `c_6/W_3`, separar termos excepcionais antes de interpretar o momento global generico.
 
-## Exploração Proativa
+## ExploraÃ§Ã£o Proativa
 
 **Resultado obtido:** a parte generica da soma e exatamente `2u+2/(p-1)` depois de retirar os excepcionais `-2/(p-1)`.
 
@@ -1078,7 +1078,7 @@ Este log documenta o histórico de descobertas, validações e experimentos num�
 * **Proximo passo:** Reduzir a restricao `x1x2x3=-y1y2y3` por mudanca de variaveis para uma soma de Legendre/Jacobi menor.
 * **Transferencia possivel:** Em `c_6/W_3`, expandir momentos de fases antes de procurar suporte esparso pode transformar cancelamento global em restricoes multiplicativas exatas.
 
-## Exploração Proativa
+## ExploraÃ§Ã£o Proativa
 
 **Resultado obtido:** `sum_A V(A)` virou uma soma com restricao `prod x = -prod y`.
 
@@ -1206,7 +1206,7 @@ Este log documenta o histórico de descobertas, validações e experimentos num�
 * **Resultado:** `status: PASSOU` para `p = 5, 13, 17, 29, 37, 41, 53, 61, 73, 89, 97, 101, 109, 113, 137, 149, 157, 173, 181, 193, 197, 229, 233, 241`.
 * **Status:** Promissor; normalizacao interna auditada, mas precedencia textual ainda parcial.
 * **Motivo:** A ambiguidade de sinal que afeta `A` foi resolvida pela regra `A == -1 mod 4`; o sinal de `B` depende da escolha de `rho` e nao altera `Re(J(rho,rho)^2)`.
-* **Red Team:** A validacao nao substitui OCR/transcricao completa de Katre-Rajwade/Parnami; ela apenas confirma que a normalizacao computacional do lab e compatível com a regra classica esperada.
+* **Red Team:** A validacao nao substitui OCR/transcricao completa de Katre-Rajwade/Parnami; ela apenas confirma que a normalizacao computacional do lab e compatÃ­vel com a regra classica esperada.
 * **Deve repetir?** Sim, se a escolha do caracter quartico ou da raiz primitiva for alterada.
 * **Proximo passo:** Redigir a prova formal beta de `J(p)=2u` a partir de `J=2Re(J(rho,rho)^2)` e da normalizacao `A == -1 mod 4`.
 * **Transferencia possivel:** Para outras somas quarticas corretivas, sempre separar o sinal de `A` fixado por congruencia do sinal de `B` dependente do caracter.
@@ -1421,7 +1421,7 @@ Este log documenta o histórico de descobertas, validações e experimentos num�
 3. Em grau 3, as fibras de discriminante viram superficies cujo traco e exatamente o candidato `W_3`?
 
 **Conexao inesperada mais promissora:** tratar `N_D` como familia eliptica vertical e a soma contra `rho^-1(D)` como momento torcido.
-**Por que pode ser real:** `N_D` e uma soma de Legendre de quartica separavel em pares quadráticos, forma típica de modelo hipereliptico genus 1 quando nao ha raizes repetidas.
+**Por que pode ser real:** `N_D` e uma soma de Legendre de quartica separavel em pares quadrÃ¡ticos, forma tÃ­pica de modelo hipereliptico genus 1 quando nao ha raizes repetidas.
 **Teste minimo:** calcular invariantes ou tracos de `y^2=(u^2-D)((u+2)^2-D)` e comparar com uma familia de Legendre parametrizada por `D`.
 **Custo estimado:** medio.
 
@@ -1469,7 +1469,7 @@ Este log documenta o histórico de descobertas, validações e experimentos num�
 3. O peso `rho^-1(lambda(lambda-1))` e uma forma de monodromia Kummer que pode antecipar quais twists aparecem em `W_3`?
 
 **Conexao inesperada mais promissora:** degeneracoes da familia de fibras podem explicar termos residuais que antes pareciam anomalias modulares.
-**Por que pode ser real:** nesta validacao, os casos singulares nao sao ruído; eles contribuem exatamente para a constante correta da identidade total.
+**Por que pode ser real:** nesta validacao, os casos singulares nao sao ruÃ­do; eles contribuem exatamente para a constante correta da identidade total.
 **Teste minimo:** no proximo modelo de grau maior, separar primeiro as fibras singulares e comparar a soma residual antes de procurar forma modular.
 **Custo estimado:** medio.
 
@@ -1517,7 +1517,7 @@ Este log documenta o histórico de descobertas, validações e experimentos num�
 3. Existe uma interpretacao categorica simples: `J^2` como parte cuspidal e `+1` como parte Eisenstein/constante?
 
 **Conexao inesperada mais promissora:** separar desde cedo partes constantes/Eisenstein de partes cuspidais nos momentos verticais.
-**Por que pode ser real:** aqui a parte constante nao e ruído numerico; ela e necessaria para fechar a identidade exata.
+**Por que pode ser real:** aqui a parte constante nao e ruÃ­do numerico; ela e necessaria para fechar a identidade exata.
 **Teste minimo:** reescrever o proximo candidato de `W_3` como soma total menos contribuicoes degeneradas antes de ajustar contra forma modular.
 **Custo estimado:** medio.
 
@@ -2137,7 +2137,7 @@ Nenhuma anomalia nova. A principal fragilidade historica foi confirmada como ris
 
 **3 perguntas que ninguem fez:**
 
-1. O complemento dos 512 monomios tambem se decompõe em maquinas pequenas (`L0`, momentos lineares, cross-ratio), ou exige um novo tipo de soma?
+1. O complemento dos 512 monomios tambem se decompÃµe em maquinas pequenas (`L0`, momentos lineares, cross-ratio), ou exige um novo tipo de soma?
 2. A parte `-42u` dos corretivos e a parte `15T5` podem ser vistas como projecoes ortogonais de uma mesma representacao de `PGL_2(F_p)`?
 3. Em `c_6`, quais termos de borda geram componente CM antes de aparecer qualquer forma modular nao-CM?
 
@@ -2213,7 +2213,7 @@ Nenhuma anomalia negativa. Observacao estrutural: a assinatura `(6,3)` tem formu
 **3 perguntas que ninguem fez:**
 
 1. A assinatura `(6,3)` e um discriminante/volume orientado que mede apenas a componente CM `u*p`?
-2. As 45 masks `(4,2)` se decompõem em orbitas ja equivalentes a O1/O4 por complementacao de fatores?
+2. As 45 masks `(4,2)` se decompÃµem em orbitas ja equivalentes a O1/O4 por complementacao de fatores?
 3. Existe uma filtragem geral por `pair_count` em que `pair=2` e `pair=3` separam, respectivamente, segundo momento real e componente CM de borda?
 
 **Conexao inesperada mais promissora:** a assinatura `(6,3)` como teste-miniatura para componentes CM de alta densidade.
@@ -2227,7 +2227,7 @@ Nenhuma anomalia negativa. Observacao estrutural: a assinatura `(6,3)` tem formu
 
 * **Frente:** Sato-Tate Vertical & Espectro de Cliques
 * **Nivel de rigor:** R1 diagnostico por orbita.
-* **Hipotese:** As 52 masks de maior risco no complemento (`(4,2)`, `(5,3)`, `(6,3)`) se decompõem em poucas orbitas `S_3`, sem coeficiente `T5` quando ajustadas por orbita.
+* **Hipotese:** As 52 masks de maior risco no complemento (`(4,2)`, `(5,3)`, `(6,3)`) se decompÃµem em poucas orbitas `S_3`, sem coeficiente `T5` quando ajustadas por orbita.
 * **Predicao:** O refino deve cobrir 52 masks, produzir formulas por orbita na base `[p^3,p^2,p,1,u*p,u,T5]`, e manter `orbitas_com_T5=[]`.
 * **Implementacao/Teste:** Criado `validacoes/refino_orbitas_risco_complemento.py`, que agrupa as masks alvo por orbitas `S_3`, recalcula somas por Hadamard em 11 primos e ajusta cada orbita. Criada nota `teorias/refino_orbitas_risco_complemento_v1_beta.md`.
 * **Arquivos:** `teorias/refino_orbitas_risco_complemento_v1_beta.md`; `validacoes/refino_orbitas_risco_complemento.py`; `resultados/refino_orbitas_risco_complemento.txt`; `SCHEDULER_PESQUISA.md`; `LOG.md`.
@@ -2252,7 +2252,7 @@ Nenhuma anomalia negativa. Observacao estrutural: a assinatura `(6,3)` tem formu
 
 ### Exploracao Proativa
 
-**Resultado obtido:** as 52 masks mais perigosas nao contêm `T5` por orbita, e a maior densidade `(6,3)` aponta para `2u(p-4)`.
+**Resultado obtido:** as 52 masks mais perigosas nao contÃªm `T5` por orbita, e a maior densidade `(6,3)` aponta para `2u(p-4)`.
 
 **3 perguntas que ninguem fez:**
 
@@ -2264,3 +2264,71 @@ Nenhuma anomalia negativa. Observacao estrutural: a assinatura `(6,3)` tem formu
 **Por que pode ser real:** 511 contem todos os fatores; remover um fator de vertice produz as orbitas `(5,3)`.
 **Teste minimo:** fixar `(x,y)` e somar em `z` na mask 511, preservando as bordas, para ver se aparece `J=2u` multiplicado por contagem livre.
 **Custo estimado:** baixo.
+
+---
+
+## [20 Jul 2026] - Validacao da retratacao c7, direcionamento e exclusao do arquivo
+
+* **Frente:** operacional/auditoria (recuperacao do arquivo `c7_paley_modular`), sem matematica nova na escada.
+* **Nivel de rigor:** validacao de retratacao (Â§29) + regra de processo (Â§44). Nenhum claim promovido.
+* **Contexto:** analise externa apontou que a retratacao R3->R0 do c7 (06/jun) nunca chegou ao REGISTRY, que os scripts do arquivo tinham caminhos quebrados, e que o pre-filtro de orbitas (poly puro vs aritmetico) era um ativo enterrado. Pediu-se validar, direcionar e excluir o arquivo apos extrair o relevante.
+* **Validacao executada (independente):**
+  1. **R-13 confirmada:** REGISTRY vai so ate R-12; a retratacao do c7 esta ausente. O template `c7_independent_audit.py` (recuperado) roda ate o fim: LAYER 1 mostra `c5(Gamma)` por contagem bruta = 0/21 enquanto a orbita `0_rep0x0_sz1` vale milhoes (e `T[0]=(p-2)...(p-6)`), e LAYER 4 confirma a identidade polinomial. Erro semantico, nao estatistico.
+  2. **Pre-filtro 1062/11146 re-derivado do dado cru** (`exp16_wht5_results.json`, def. do detector: poly grau<=6 em `p`, res<1e-9): 1062 tautologicas, 11146 aritmeticas. Difere do rotulo gravado `orbitsFittingPoly=513` (classificacao diferente) â€” usar 1062.
+  3. **c6 limpo:** detector no dataset `W_3` (34 primos) da 0 tautologicos; `u`, `T5`, `I1..I3` aritmeticos.
+* **Arquivos (direcionamento duravel):**
+  - `AGENTS.md` Â§44 (Gate de Tautologia Polinomial) â€” novo.
+  - `SCHEDULER_PESQUISA.md` â€” bloco GATE DE TAUTOLOGIA na fila de c_6/W_3.
+  - `exploratorio_c6/codigo/c7_independent_audit.py` â€” template preservado (git mv do arquivo antes de excluir).
+  - `../langlands_geometric_bridge/LOG_PESQUISA.md` â€” direcao para a Frente A (mais exposta).
+  - `../inevitabilidade_estrutural_primos_ramsey/LOG.md` â€” nota de processo leve.
+  - `../../brain/propostas/P-016_retratacao_c7_gate_tautologia/PROPOSTA.md` â€” atualizada.
+* **Exclusao:** `labs_archive/c7_paley_modular` removido apos extrair: (a) template de auditoria (preservado), (b) dado de orbitas (ja em `exploratorio_c6/codigo` desde a fusao), (c) licao+pre-filtro (no detector, na auditoria c6 e no Â§44), (d) retratacao (em P-016). Nada perdido.
+* **Pendente de aprovacao do Guilherme (Â§41):** enacao de R-13 no `REGISTRY.md` + `.research/RETRACTIONS.md`. O agente NAO editou o REGISTRY; a linha esta pronta em P-016.
+* **Status:** direcionamento aplicado; arquivo excluido; R-13 aguarda enacao.
+* **Transferencia possivel:** o par (detector de tautologia + template de auditoria por contagem bruta) e reutilizavel em qualquer frente que ajuste formula para quantidade aritmetica â€” F-08 (Kummer), F-05 (RH), qualquer regressao de invariante.
+
+---
+
+## [20 Jul 2026] - Prova da mask completa 511
+
+* **Frente:** Sato-Tate Vertical & Espectro de Cliques
+* **Nivel de rigor:** R3 para a orbita unica `(6,3)`/mask `511`.
+* **Hipotese:** A mask completa
+  `chi(x(x-1)y(y-1)z(z-1)(x-y)(x-z)(y-z))` colapsa para `2u(p-4)` ao somar primeiro em `z` e reparametrizar `(x,y)` pelo cross-ratio `lambda=x(1-y)/(x-y)`.
+* **Predicao:** A soma direta tripla deve satisfazer `S_511=2u(p-4)`, e a decomposicao deve bater ponto a ponto com o lema quartico, `J=2u`, e `sum chi(lambda(lambda-1))a_lambda=-2u`.
+* **Implementacao/Teste:** Criada a prova `teorias/prova_mask511_completa_v1.md`. Criada auditoria independente `validacoes/auditoria_mask511_completa.py`, recalculando caracteres, `a_lambda`, soma direta, identidade quartica para todos os pares admissiveis, fibras de cross-ratio e decomposicao final.
+* **Arquivos:** `teorias/prova_mask511_completa_v1.md`; `validacoes/auditoria_mask511_completa.py`; `resultados/auditoria_mask511_completa.txt`; `teorias/refino_orbitas_risco_complemento_v1_beta.md`; `SCHEDULER_PESQUISA.md`; `LOG.md`.
+* **Resultado:** `PASSOU` em 14/14 primos `p == 1 mod 4` (`13..137`). Zero falhas na soma direta, na identidade quartica, nas fibras e na decomposicao `-J-(p-3)M=2u(p-4)`.
+* **Status:** `S_511=2u(p-4)` promovida a R3 no escopo `p == 1 mod 4`.
+* **Motivo:** A prova nao depende de ajuste numerico; o ajuste R1 anterior foi substituido por uma identidade formal curta apoiada por lemas R3 ja existentes.
+* **Red Team:** O primeiro teste falhou por confusao de normalizacao: foi usado incorretamente `u` como coeficiente pequeno da representacao por dois quadrados. Corrigido para a convencao do lab, `u=A^2-B^2=J/2`. A auditoria agora deriva `u` por `A^2-B^2` e checa independentemente `J=2u`.
+* **Deve repetir?** Nao para a mask `511`; repetir se a convencao de `u` ou de `a_lambda` mudar.
+* **Proximo passo:** Provar as duas orbitas `(5,3)` reps `479` e `495`, ambas `-12-6u`, testando se sao bordas/remocoes controladas da mask completa.
+* **Transferencia possivel:** A tecnica "somar em uma variavel, converter a quartica em `a_lambda`, e usar fibra de cross-ratio com peso constante" deve ser tentada nas orbitas `(5,3)` antes de abrir uma maquina nova.
+
+### Deteccao de Anomalias
+
+**Contexto:** primeira execucao da auditoria da mask `511`.
+**O que era esperado:** `S_511=2u(p-4)` com `u` conforme usado nos validadores anteriores.
+**O que foi observado:** falha imediata em `p=13` quando `u` foi tomado como coeficiente pequeno de `p=a^2+b^2`.
+**Por que isso e estranho:** a formula global estava correta numericamente; a falha apontou apenas para mistura de convencoes de `u`.
+**Possiveis explicacoes:** (1) bug no script de `u`; (2) ambiguidade documental entre `A`, `B` e `u=A^2-B^2`; (3) regressao conceitual se a convencao nao for explicitada.
+**Teste para distinguir:** recalcular `u=A^2-B^2`, verificar `J=2u` e repetir a decomposicao completa.
+**Nivel:** anomalia leve, corrigida; deve servir como alerta de normalizacao.
+
+### Exploracao Proativa
+
+**Resultado obtido:** a mask de maior densidade `(6,3)` nao carrega `T5`; ela e controlada por `J=2u` via uma fibra de tamanho `p-3` e o termo inicial `-J`.
+
+**3 perguntas que ninguem fez:**
+
+1. As orbitas `(5,3)` sao exatamente residuos de remover um fator de vertice da prova da mask `511`?
+2. Existe uma filtragem por numero de raizes fixas na quartica que prediz automaticamente quando aparece `T5`, `J` ou apenas polinomio em `p`?
+3. Em linguagem geomÃ©trica, a mask `511` mede o discriminante de cinco pontos em `P^1`; a decomposicao por cross-ratio pode ser uma sombra de uma contagem em moduli `M_{0,5}`?
+
+**Conexao inesperada mais promissora:** bordas da mask `511` como caminho para as orbitas `(5,3)`.
+**Por que pode ser real:** os reps `479` e `495` removem fatores de vertice mantendo as tres diferencas, exatamente o tipo de perturbacao que deve trocar `J` por bordas lineares.
+**Teste minimo:** decompor reps `479` e `495` pela mesma soma em `z`, listar o peso de fibra em `lambda`, e checar se ele reduz a combinacao dos lemas lineares ja provados.
+**Custo estimado:** baixo.
+

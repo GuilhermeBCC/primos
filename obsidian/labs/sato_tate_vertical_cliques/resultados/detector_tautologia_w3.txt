@@ -1,0 +1,17 @@
+﻿Dataset: w3_invariants_34primes.json — 34 primos (97..461)
+
+=== AUTO-TESTE (ground truth da retratação c7) ===
+  O_256 (c7, tautológico)    grau 4  res=5.62e-16  ✅
+  O_11  (c7, tautológico)    grau 3  res=3.37e-16  ✅
+  T[0]  (c7, tautológico)    grau 5  res=2.16e-15  ✅
+
+=== CAMPOS DO DATASET ===
+campo        | grau | resíduo rel. | veredito
+-------------|------|--------------|------------------------------
+u            |    2 |      9.40e-1 | 🟢 conteúdo aritmético real
+T5           |    4 |      9.83e-1 | 🟢 conteúdo aritmético real
+I1           |    2 |      1.00e+0 | 🟢 conteúdo aritmético real
+I2           |    1 |      1.00e+0 | 🟢 conteúdo aritmético real
+I3           |    4 |      1.00e+0 | 🟢 conteúdo aritmético real
+
+status_global: PASSOU — 5 campo(s) aritmético(s), 0 tautológico(s).

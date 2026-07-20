@@ -1,0 +1,200 @@
+{
+  "validation_name": "exp06_deficit_triangulos",
+  "hypothesis": "delta(3,n)=N_3(TCG)/E[T]_config tem forma fechada (Newman) e converge para delta_inf(3).",
+  "theoreticalFile": "hipoteses/H5d_deficit_limite_pontual_beta.md",
+  "testFile": "codigo/exp06_deficit_triangulos.js",
+  "started": "2026-07-18T01:34:58.599Z",
+  "finished": "2026-07-18T01:35:02.793Z",
+  "runtimeSeconds": 4.192601000000001,
+  "node": "v22.20.0",
+  "method": "N_3 e S,m exatos (O(n^2)); E[T]_config=S^3/(48 m^3) [Newman]; null empirico=double-edge swap (alvo 20*m aceitos, 20 seeds) so em n<=60",
+  "expected": "validacao E[T]_config/<null> em [0.85,1.15] E delta_config(3,n) converge (|d(2n)-d(n)|<0.01).",
+  "obtained": "ACHADO NEGATIVO SOBRE O METODO + POSITIVO SOBRE OS DADOS. (1) O deficit EMPIRICO delta_emp(3,n)=N_3/<null> e ACHATADO ~0.945 (deriva -0.009 em n=30..60) — reconfirma a invariancia do Exp05. (2) MAS a formula esparsa de Newman tem VIES CRESCENTE (E[T]/<null> sobe 1.013->1.075) porque o TCG tem densidade constante ~6/pi^2, nunca esparso. Logo delta_config drifta para 0.822 acompanhando o vies, e NAO estabelece delta_inf(3): o valor confiavel e o empirico ~0.945, mensuravel so ate n=60. Criterio de morte parcial da H5d: a via Newman NAO captura delta_inf(3); precisa de formula de configuration model DENSO.",
+  "status": "INCONCLUSIVO",
+  "rigor": "R1",
+  "groundTruth": {
+    "status": "PASSOU",
+    "failures": []
+  },
+  "validationPass": true,
+  "validationMinimal": true,
+  "convergenceSupported": true,
+  "formulaBiasGrowing": true,
+  "empiricalFlat": true,
+  "ratioDrift": 0.062261959569191117,
+  "deltaEmpDrift": -0.00941180817810816,
+  "validation": [
+    {
+      "n": 30,
+      "m": 277,
+      "S": 11174,
+      "N3": 1285,
+      "ETconfig": 1367.5570618937525,
+      "nullMean": 1349.8,
+      "nullStd": 4.225237458291234,
+      "ratio_ET_null": 1.0131553281180563,
+      "delta_empirical": 0.9519928878352348,
+      "delta_config": 0.9396317241933365
+    },
+    {
+      "n": 35,
+      "m": 383,
+      "S": 18186,
+      "N3": 2088,
+      "ETconfig": 2230.3550352358225,
+      "nullMean": 2214.85,
+      "nullStd": 6.149668369321356,
+      "ratio_ET_null": 1.0070004899816343,
+      "delta_empirical": 0.9427274984761949,
+      "delta_config": 0.9361738230071649
+    },
+    {
+      "n": 40,
+      "m": 489,
+      "S": 26378,
+      "N3": 2968,
+      "ETconfig": 3270.0754787942424,
+      "nullMean": 3163.15,
+      "nullStd": 8.177472264188914,
+      "ratio_ET_null": 1.0338034803263336,
+      "delta_empirical": 0.9383051704787948,
+      "delta_config": 0.907624309972923
+    },
+    {
+      "n": 45,
+      "m": 627,
+      "S": 38702,
+      "N3": 4431,
+      "ETconfig": 4899.551939506125,
+      "nullMean": 4678.25,
+      "nullStd": 10.238600850136754,
+      "ratio_ET_null": 1.0473044278322288,
+      "delta_empirical": 0.9471490407737936,
+      "delta_config": 0.9043684105625881
+    },
+    {
+      "n": 50,
+      "m": 773,
+      "S": 53352,
+      "N3": 6106,
+      "ETconfig": 6849.7132993184605,
+      "nullMean": 6447.9,
+      "nullStd": 14.234502191210584,
+      "ratio_ET_null": 1.062316924784575,
+      "delta_empirical": 0.9469749841033516,
+      "delta_config": 0.8914241710828307
+    },
+    {
+      "n": 55,
+      "m": 939,
+      "S": 71432,
+      "N3": 8166,
+      "ETconfig": 9171.500956624846,
+      "nullMean": 8653.5,
+      "nullStd": 14.507711198205124,
+      "ratio_ET_null": 1.0598602827324026,
+      "delta_empirical": 0.9436644132431964,
+      "delta_config": 0.8903668045851815
+    },
+    {
+      "n": 60,
+      "m": 1101,
+      "S": 90932,
+      "N3": 10287,
+      "ETconfig": 11736.727881767927,
+      "nullMean": 10913.65,
+      "nullStd": 21.32770622058497,
+      "ratio_ET_null": 1.0754172876872474,
+      "delta_empirical": 0.9425810796571267,
+      "delta_config": 0.8764793819561955
+    }
+  ],
+  "convergence": [
+    {
+      "n": 50,
+      "m": 773,
+      "S": 53352,
+      "N3": 6106,
+      "ETconfig": 6849.7132993184605,
+      "delta_config": 0.8914241710828307,
+      "runtimeSeconds": 0.0005190000000002328
+    },
+    {
+      "n": 100,
+      "m": 3043,
+      "S": 421030,
+      "N3": 47086,
+      "ETconfig": 55181.31322950261,
+      "delta_config": 0.8532961113876779,
+      "runtimeSeconds": 0.0011270999999997001
+    },
+    {
+      "n": 200,
+      "m": 12231,
+      "S": 3438348,
+      "N3": 387439,
+      "ETconfig": 462830.9089713375,
+      "delta_config": 0.8371070135767307,
+      "runtimeSeconds": 0.0016482000000005428
+    },
+    {
+      "n": 400,
+      "m": 48677,
+      "S": 27335488,
+      "N3": 3056038,
+      "ETconfig": 3689502.793042273,
+      "delta_config": 0.8283061895936571,
+      "runtimeSeconds": 0.006354099999999562
+    },
+    {
+      "n": 800,
+      "m": 194749,
+      "S": 219234122,
+      "N3": 24505779,
+      "ETconfig": 29720595.161705676,
+      "delta_config": 0.8245386361433014,
+      "runtimeSeconds": 0.010994099999999889
+    },
+    {
+      "n": 1600,
+      "m": 778231,
+      "S": 1752537326,
+      "N3": 195641751,
+      "ETconfig": 237922224.97444484,
+      "delta_config": 0.8222928775191718,
+      "runtimeSeconds": 0.059316499999999904
+    }
+  ],
+  "doublings": [
+    {
+      "from": 50,
+      "to": 100,
+      "dDelta": -0.03812805969515276
+    },
+    {
+      "from": 100,
+      "to": 200,
+      "dDelta": -0.01618909781094724
+    },
+    {
+      "from": 200,
+      "to": 400,
+      "dDelta": -0.00880082398307358
+    },
+    {
+      "from": 400,
+      "to": 800,
+      "dDelta": -0.0037675534503557317
+    },
+    {
+      "from": 800,
+      "to": 1600,
+      "dDelta": -0.002245758624129568
+    }
+  ],
+  "limitations": [
+    "Configuration model (Newman) e aproximacao esparsa; o TCG e denso (vertice universal). A parte A mede exatamente o erro.",
+    "Convergencia analitica testada ate n=1600; sugestivo, nao prova de limite.",
+    "null empirico limitado a n<=60 (custo de enumeracao de triangulos do null denso)."
+  ]
+}

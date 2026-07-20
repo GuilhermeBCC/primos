@@ -9,6 +9,11 @@
 > `validacoes/auditoria_momentos_lineares_av.py`. Pendencia restante para R3
 > completo: contabilidade formal das reparametrizacoes (`y=xv`, `z=xt`,
 > bordas `chi(f)^2`), hoje validada contra soma direta em primos pequenos.
+>
+> Atualizacao de 2026-07-20: a pendencia de contabilidade formal dos 21
+> corretivos foi fechada em `teorias/prova_orbitas_corretivas_21_v1.md`, com
+> auditoria `validacoes/auditoria_contabilidade_21_corretivos.py`. Esta nota
+> beta fica preservada como historico da reducao; nao usar como fonte final.
 
 ## Autor
 
@@ -16,12 +21,12 @@ Guilherme Farias Lima
 
 ## Status
 
-Nota de prova beta / valores das 5 orbitas fechados por lemas R3; falta a
-contabilidade formal das reparametrizacoes.
+Nota de prova beta preservada como historico. A versao final para os 21
+corretivos e `teorias/prova_orbitas_corretivas_21_v1.md`.
 
 ## Nivel de Rigor
 
-R2 (era R1; subiu com o fechamento das identidades auxiliares).
+Superada. Ver versao R3 em `teorias/prova_orbitas_corretivas_21_v1.md`.
 
 ## Resumo
 

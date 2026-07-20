@@ -2071,3 +2071,196 @@ Nenhuma anomalia. A unica surpresa foi estrutural e positiva: a orbita 2 e image
 * **Regressao:** as 4 auditorias da raiz foram reexecutadas apos a fusao; todas `PASSOU`, exit 0.
 * **Risco assumido:** proximidade fisica entre material provado e material ajustado aumenta a chance de promocao acidental. Mitigado por cabecalho de status na subarvore, tabela de rigor no README, nota no scheduler e regra explicita no arquivo de bloqueio.
 * **Proximo passo:** inalterado - item 1 da fila (orbita G3 do bloco `T5`). A fusao nao muda a fila de pesquisa.
+
+---
+
+## [20 Jul 2026] - Fechamento da orbita G3 e do bloco 15T5
+
+* **Frente:** Sato-Tate Vertical & Espectro de Cliques
+* **Nivel de rigor:** R3 para os 6 monomios da orbita G3; bloco `15T5` fechado em R3 quando combinado com S1-66.
+* **Hipotese:** O representante G3 `x*x-1*y-1*z*x-y*x-z*y-z` tambem vale `T5(p)`, embora nao seja ligado a G1/G2 pela simetria afim `G`.
+* **Predicao:** Fixando `(y,z)`, a soma em `x` deve reduzir a uma soma quartica de Legendre com `lambda = y(1-z)/(y-z)`; a soma dupla restante deve fibrar em `lambda` e produzir `sum chi(lambda-1)a_lambda^2 + p - 3 = T5(p)`.
+* **Implementacao/Teste:** Prova formal por cross-ratio: `sum_x chi(x(x-1)(x-y)(x-z)) = -1 - chi(y-z)a_lambda`; parametrizacao da fibra `z = y(1-lambda)/(y-lambda)` com `p-3` pontos; pesos fibrados `chi((y-1)z(y-z)) = chi(1-lambda)` e `sum_y chi((y-1)z) = -chi(1-lambda)a_lambda`; uso do Lema W para trocar `chi(lambda-1)` por `chi(lambda)`. Auditoria independente checou a identidade quartica para todos os pares `(y,z)`, a bijecao das fibras, os dois termos fibrados, a soma direta de `S_475` e os 6 masks G3.
+* **Arquivos:** `teorias/prova_monomios_t5_g3_v1.md`; `validacoes/auditoria_monomios_t5_g3.py`; `resultados/auditoria_monomios_t5_g3.txt`; `SCHEDULER_PESQUISA.md`; `LOG.md`.
+* **Resultado:** `PASSOU` em 11/11 primos `p == 1 mod 4` (`13..101`). Todos os 6 monomios G3 tiveram soma direta restrita igual a `T5(p)`. Com S1-66, cada um dos 15 monomios do bloco `T5` vale individualmente `T5(p)`, logo o bloco agregado e `15T5`.
+* **Status:** G3 promovida a R3. O bloco `15T5` esta fechado; falta apenas a contabilidade formal dos 21 corretivos para promover a formula completa `S_T5 = 15T5 - 42u - 84`.
+* **Motivo:** A prova elimina a ultima parte conjectural do bloco `T5` e explica a igualdade entre orbitas G distintas como manifestacao da mesma familia de Legendre via fibra de cross-ratio, nao como coincidencia numerica.
+* **Red Team:** Escopo depende de `p == 1 mod 4` e `chi(-1)=1`. A auditoria separa os passos para reduzir risco de uma soma direta mascarar erro de parametrizacao. Originalidade nao foi reivindicada; a busca de precedencia para decomposicoes monomiais de `K_5(P_p)` segue aberta.
+* **Deve repetir?** Nao para G3 no escopo atual; repetir apenas se a convencao de `a_v` ou do dominio restrito mudar.
+* **Proximo passo:** Formalizar a contabilidade das 21 orbitas corretivas e consolidar a prova completa de `S_T5 = 15T5 - 42u - 84`.
+* **Transferencia possivel:** A fibra de cross-ratio converte um monomio com tres diferencas em segundo momento de Legendre. Em `c_6`, monomios com mais diferencas podem exigir fibras de configuracoes de quatro pontos e devem ser atacados por cross-ratio antes de qualquer expansao bruta.
+
+### Deteccao de Anomalias
+
+Nenhuma anomalia computacional. A anomalia estrutural anterior foi resolvida: G3 nao e simetrica a G1/G2, mas fibrationa para o mesmo segundo momento `T5`.
+
+### Exploracao Proativa
+
+**Resultado obtido:** o bloco `15T5` foi fechado por duas maquinas complementares: desacoplamento `(sum f)^2 - sum f^2` para G1/G2 e fibra de cross-ratio para G3.
+
+**3 perguntas que ninguem fez:**
+
+1. A classificacao dos 512 monomios por "tipo de maquina" (desacoplamento, cross-ratio, momento linear, borda) reduz a prova completa a uma tabela de quatro lemas?
+2. Em `c_6`, as configuracoes de quatro pontos geram diretamente momentos cubicos de Legendre ou entram como tracos de superficies antes de reduzir a curvas?
+3. A igualdade individual dos 15 monomios sugere uma rigidez por acao de `PGL_2(F_p)` que poderia provar familias inteiras de monomios de uma vez?
+
+**Conexao inesperada mais promissora:** classificar os monomios por maquina de reducao, nao por mascara bruta.
+**Por que pode ser real:** G1/G2 e G3 tinham mascaras diferentes, mas ambas reduziram ao mesmo momento por mecanismos estruturais simples.
+**Teste minimo:** pegar os 21 corretivos ja avaliados e etiquetar cada orbita com a maquina usada (`momento linear`, `borda`, `involucao afim`) antes de escrever a prova final.
+**Custo estimado:** baixo.
+
+---
+
+## [20 Jul 2026] - Contabilidade formal dos 21 corretivos sem T5
+
+* **Frente:** Sato-Tate Vertical & Espectro de Cliques
+* **Nivel de rigor:** R3 para `soma_21_corretivos = -84 - 42u`.
+* **Hipotese:** Os 21 monomios corretivos sem `T5` se agrupam em 5 orbitas `S3`, e a preservacao explicita das restricoes `chi(f)^2` fecha a soma em `-84 - 42u`.
+* **Predicao:** As orbitas devem valer `O1=O2=-24-12u` e `O3=O4=O5=-12-6u`; o total deve ser `-84-42u`.
+* **Implementacao/Teste:** Criada prova final `teorias/prova_orbitas_corretivas_21_v1.md`, combinando os lemas R3 de `prova_momentos_lineares_av_v1.md` com a contabilidade das bordas. Criada auditoria independente que checa: orbitas `S3` disjuntas cobrindo 21 masks; somas diretas por Hadamard/contagem de sinais; decomposicoes de O1, O3, O4/O5; involucao afim `O2=O1`; total agregado.
+* **Arquivos:** `teorias/prova_orbitas_corretivas_21_v1.md`; `validacoes/auditoria_contabilidade_21_corretivos.py`; `resultados/auditoria_contabilidade_21_corretivos.txt`; `teorias/prova_beta_orbitas_corretivas_c3_gamma.md`; `SCHEDULER_PESQUISA.md`; `LOG.md`.
+* **Resultado:** `PASSOU` em 11/11 primos `p == 1 mod 4` (`13..101`). As cinco orbitas bateram com os valores fechados, e o total direto dos 21 masks foi exatamente `-84 - 42u`.
+* **Status:** 21 corretivos promovidos a R3. A nota beta foi marcada como historica/superada para este ponto.
+* **Motivo:** A pendencia nao era mais de identidade, mas de bookkeeping das restricoes. A auditoria detectaria exatamente o erro antigo de tratar `chi(f)^2` como `1` sem remover bordas.
+* **Red Team:** A prova depende de `chi(-1)=1`; fora de `p == 1 mod 4`, a involucao `O2=O1` pode mudar sinal. O complemento dos 512 monomios ainda nao esta coberto por esta prova.
+* **Deve repetir?** Nao no escopo atual; repetir se mudar a convencao do dominio restrito ou dos masks.
+* **Proximo passo:** Consolidar a prova `S_T5 = 15T5 - 42u - 84`, combinando S1-66/S1-67 com S1-68 e auditando as 36 masks agregadas.
+* **Transferencia possivel:** Para `c_6/W_3`, as bordas `chi(f)^2` devem ser tratadas como restricoes de dominio desde o primeiro dia; do contrario, constantes e termos CM podem ser deslocados sem alterar a aparencia assintotica.
+
+### Deteccao de Anomalias
+
+Nenhuma anomalia nova. A principal fragilidade historica foi confirmada como risco real: remover as restricoes `chi(f)^2` desloca constantes de borda.
+
+### Exploracao Proativa
+
+**Resultado obtido:** os 36 monomios das assinaturas que carregam `T5` agora se separam em dois blocos R3: `15T5` e `-84-42u`.
+
+**3 perguntas que ninguem fez:**
+
+1. O complemento dos 512 monomios tambem se decompõe em maquinas pequenas (`L0`, momentos lineares, cross-ratio), ou exige um novo tipo de soma?
+2. A parte `-42u` dos corretivos e a parte `15T5` podem ser vistas como projecoes ortogonais de uma mesma representacao de `PGL_2(F_p)`?
+3. Em `c_6`, quais termos de borda geram componente CM antes de aparecer qualquer forma modular nao-CM?
+
+**Conexao inesperada mais promissora:** tratar bordas como fonte de componentes CM previsiveis.
+**Por que pode ser real:** aqui as bordas geraram exatamente constantes e multiplos de `u`, sem tocar `T5`.
+**Teste minimo:** antes de usar dados de `exploratorio_c6`, separar nos masks de `c_6` a contribuicao dos termos com bordas dominantes e regredir primeiro contra `{1,p,p^2,u,u^2}`.
+**Custo estimado:** medio.
+
+---
+
+## [20 Jul 2026] - Consolidacao de S_T5 nas 36 masks centrais
+
+* **Frente:** Sato-Tate Vertical & Espectro de Cliques
+* **Nivel de rigor:** R3 para `S_T5 = 15T5 - 42u - 84` no escopo das 36 masks centrais.
+* **Hipotese:** As 36 masks das assinaturas `(4,3)`, `(5,2)` e `(6,2)` sao a uniao disjunta do bloco `15T5` (S1-66/S1-67) com os 21 corretivos (S1-68).
+* **Predicao:** A soma direta das 36 masks deve ser `15T5 - 42u - 84`, com subtotal `15T5` nas 15 masks `T5` e subtotal `-84-42u` nas 21 masks corretivas.
+* **Implementacao/Teste:** Criada prova de composicao `teorias/prova_ST5_36_monomios_v1.md`. Criada auditoria independente por contagem de padroes de sinais/Hadamard, sem importar os validadores anteriores, checando particao `15+21=36`, cada mask `T5 = T5(p)`, subtotal corretivo e total agregado.
+* **Arquivos:** `teorias/prova_ST5_36_monomios_v1.md`; `validacoes/auditoria_ST5_36_monomios.py`; `resultados/auditoria_ST5_36_monomios.txt`; `SCHEDULER_PESQUISA.md`; `LOG.md`.
+* **Resultado:** `PASSOU` em 15/15 primos `p == 1 mod 4` (`13..149`). A particao passou; todos os subtotais e o total direto das 36 masks bateram exatamente.
+* **Status:** `S_T5 = 15T5 - 42u - 84` promovida a R3 para as 36 masks centrais.
+* **Motivo:** A prova agora e composicao de tres blocos R3 independentes: G1/G2, G3 e 21 corretivos. A auditoria reduz o risco de erro de particao ou mask duplicada.
+* **Red Team:** A promocao nao cobre o complemento das 512 masks, apenas o bloco central onde aparece `T5`. O escopo segue `p == 1 mod 4` e dominio restrito.
+* **Deve repetir?** Nao para as 36 masks; repetir se a lista de masks ou a convencao de assinatura mudar.
+* **Proximo passo:** Mapear o complemento das 512 masks por maquinas de reducao para decidir se a prova completa de `c_3(Gamma)` pode ser fechada sem nova identidade.
+* **Transferencia possivel:** A estrategia "particionar masks por blocos R3 antes de expandir tudo" deve ser obrigatoria em `c_6/W_3`; evita regressao global opaca e deixa cada componente auditavel.
+
+### Deteccao de Anomalias
+
+Nenhuma anomalia nova. A auditoria confirmou que a particao `15+21` cobre exatamente as 36 masks centrais, sem duplicatas.
+
+### Exploracao Proativa
+
+**Resultado obtido:** o bloco central que contem `T5` esta fechado em R3 por composicao modular.
+
+**3 perguntas que ninguem fez:**
+
+1. O complemento das 512 masks tem algum bloco de momento quadratico oculto que cancela antes de aparecer na formula final?
+2. A decomposicao `15T5 - 42u - 84` e a primeira linha de uma filtragem por profundidade de colisoes (`T5` = colisao dupla; `u` = borda/Jacobsthal)?
+3. O mesmo esquema de masks pode gerar automaticamente candidatos de momentos para `c_6` antes de qualquer ajuste numerico?
+
+**Conexao inesperada mais promissora:** filtragem por profundidade de colisoes.
+**Por que pode ser real:** os termos `T5` vieram de momentos quadraticos e os corretivos de bordas/momentos lineares.
+**Teste minimo:** classificar as 512 masks por numero de fatores de diferenca e de vertices ausentes, e comparar a classe com o tipo de maquina de reducao ja provada.
+**Custo estimado:** baixo.
+
+---
+
+## [20 Jul 2026] - Mapa R1 do complemento das 512 masks
+
+* **Frente:** Sato-Tate Vertical & Espectro de Cliques
+* **Nivel de rigor:** R1 diagnostico.
+* **Hipotese:** Fora das 36 masks centrais ja fechadas em R3, nao deve haver componente `T5`; o complemento deve ser roteavel por maquinas de baixa ordem (`L0`, momentos lineares, bordas, separacao de vertices e somas triangulares sem momento quadratico).
+* **Predicao:** Agrupando as 512 masks por assinatura `(vertex,pair)` e ajustando cada assinatura na base `[p^3,p^2,p,1,u*p,u,T5]`, o coeficiente de `T5` deve aparecer apenas em `(4,3)`, `(5,2)` e `(6,2)`.
+* **Implementacao/Teste:** Criado `validacoes/mapa_maquinas_complemento_512.py`, que recompila as somas por contagem de padroes de sinais/Hadamard em 11 primos e rotula cada assinatura por maquina candidata. Criada nota `teorias/mapa_complemento_512_masks_v1_beta.md`.
+* **Arquivos:** `teorias/mapa_complemento_512_masks_v1_beta.md`; `validacoes/mapa_maquinas_complemento_512.py`; `resultados/mapa_maquinas_complemento_512.txt`; `SCHEDULER_PESQUISA.md`; `LOG.md`.
+* **Resultado:** `PASSOU`. Controles: `total_masks=512`, `central_masks_R3=36`, `complement_masks=476`, `assinaturas_com_ajuste_falho=[]`, `T5_fora_do_bloco_central=[]`.
+* **Resumo por maquina:** `L0` cobre 192 masks; momentos lineares/bordas 126; separavel/Jacobi baixa ordem 64; triangulo com bordas 42; duas diferencas sem `T5` aparente 45; triangulo alto sem `T5` aparente 7.
+* **Status:** Mapa R1 concluido. Nao promove o complemento; apenas remove a suspeita imediata de `T5` oculto fora do bloco central.
+* **Motivo:** A ausencia de `T5` fora das 36 masks reduz o risco de ter fechado apenas uma parte do momento quadratico. O gargalo passa a ser provar o complemento por orbitas, nao procurar novo momento `T5`.
+* **Red Team:** Agrupar por assinatura pode esconder cancelamento entre orbitas. Ajuste finito nao prova ausencia de `T5`; a proxima etapa deve refinar por orbitas `S_3`, especialmente nas classes de maior risco.
+* **Deve repetir?** Sim, apos refino por orbitas ou se mudar a base de features.
+* **Proximo passo:** Refinar por orbitas `S_3` as 52 masks de maior risco: `(4,2)` com 45 masks e triangulares altas `(5,3),(6,3)` com 7 masks.
+* **Transferencia possivel:** Para `c_6/W_3`, este mapa sugere iniciar por assinaturas e detectar o suporte do momento antes de qualquer regressao modular.
+
+### Deteccao de Anomalias
+
+Nenhuma anomalia negativa. Observacao estrutural: a assinatura `(6,3)` tem formula `2u*p - 8u`, ou seja, termo `u*p` sem `T5`; isso e uma classe pequena mas de alto risco para prova, pois combina todos os vertices e todas as diferencas.
+
+### Exploracao Proativa
+
+**Resultado obtido:** o `T5` esta concentrado nas 36 masks centrais; o complemento nao mostra momento quadratico na base testada.
+
+**3 perguntas que ninguem fez:**
+
+1. A assinatura `(6,3)` e um discriminante/volume orientado que mede apenas a componente CM `u*p`?
+2. As 45 masks `(4,2)` se decompõem em orbitas ja equivalentes a O1/O4 por complementacao de fatores?
+3. Existe uma filtragem geral por `pair_count` em que `pair=2` e `pair=3` separam, respectivamente, segundo momento real e componente CM de borda?
+
+**Conexao inesperada mais promissora:** a assinatura `(6,3)` como teste-miniatura para componentes CM de alta densidade.
+**Por que pode ser real:** ela usa todos os 9 fatores, mas ainda nao contem `T5`; o resultado `2u*p-8u` sugere cancelamento forte do momento quadratico.
+**Teste minimo:** isolar a mask `(6,3)` unica e tentar reparametrizar por cross-ratio ou por `J=2u` com um fator livre gerando o multiplicador `p-4`.
+**Custo estimado:** baixo.
+
+---
+
+## [20 Jul 2026] - Refino por orbitas das 52 masks de maior risco
+
+* **Frente:** Sato-Tate Vertical & Espectro de Cliques
+* **Nivel de rigor:** R1 diagnostico por orbita.
+* **Hipotese:** As 52 masks de maior risco no complemento (`(4,2)`, `(5,3)`, `(6,3)`) se decompõem em poucas orbitas `S_3`, sem coeficiente `T5` quando ajustadas por orbita.
+* **Predicao:** O refino deve cobrir 52 masks, produzir formulas por orbita na base `[p^3,p^2,p,1,u*p,u,T5]`, e manter `orbitas_com_T5=[]`.
+* **Implementacao/Teste:** Criado `validacoes/refino_orbitas_risco_complemento.py`, que agrupa as masks alvo por orbitas `S_3`, recalcula somas por Hadamard em 11 primos e ajusta cada orbita. Criada nota `teorias/refino_orbitas_risco_complemento_v1_beta.md`.
+* **Arquivos:** `teorias/refino_orbitas_risco_complemento_v1_beta.md`; `validacoes/refino_orbitas_risco_complemento.py`; `resultados/refino_orbitas_risco_complemento.txt`; `SCHEDULER_PESQUISA.md`; `LOG.md`.
+* **Resultado:** `PASSOU`. Foram encontradas 12 orbitas cobrindo 52 masks; `ajustes_falhos=[]`; `orbitas_com_T5=[]`.
+* **Orbitas destacadas:** `(6,3)` e uma unica mask `511`, com formula `2u*p - 8u = 2u(p-4)`; `(5,3)` tem duas orbitas, ambas `-12-6u`; `(4,2)` tem 9 orbitas com formulas sem `T5`.
+* **Status:** R1 concluido; nao promove nenhuma orbita do complemento a R3.
+* **Motivo:** O refino remove o risco de cancelamento por assinatura esconder `T5` dentro das 52 masks mais perigosas. Agora ha representantes concretos para prova formal.
+* **Red Team:** Ajuste finito por orbita ainda nao e prova. A presenca de `u*p` na mask 511 e estruturalmente forte e pode exigir argumento novo, embora pareca derivar de uma fibra livre sobre `J=2u`.
+* **Deve repetir?** Sim, quando houver prova de alguma orbita ou se a base de features for alterada.
+* **Proximo passo:** Provar a orbita unica `(6,3)`/mask 511: `sum_D chi(produto dos 9 fatores) = 2u(p-4)`.
+* **Transferencia possivel:** Em `c_6/W_3`, orbitas unitarias de assinatura maxima podem funcionar como detectores precoces de componentes CM multiplicadas por potencias de `p`.
+
+### Deteccao de Anomalias
+
+**Contexto:** refino por orbitas das masks de maior risco.
+**O que era esperado:** formulas sem `T5`; possivelmente muitas orbitas distintas.
+**O que foi observado:** apenas 12 orbitas; a unica mask `(6,3)` tem formula `2u(p-4)`.
+**Por que isso e estranho:** a mask 511 usa todos os 9 fatores, mas nao gera `T5`; ela parece colapsar para componente CM `u` com uma fibra livre de tamanho `p-4`.
+**Possiveis explicacoes:** (1) cancelamento por simetria total; (2) fibra sobre o Jacobsthal `J=2u`; (3) artefato de ajuste finito, embora 11 primos e zero falhas tornem isso menos provavel.
+**Teste para distinguir:** derivar mask 511 por uma reparametrizacao que exponha `J=2u` vezes uma fibra de cardinalidade `p-4`.
+**Nivel:** anomalia estrutural significativa, mas ainda R1.
+
+### Exploracao Proativa
+
+**Resultado obtido:** as 52 masks mais perigosas nao contêm `T5` por orbita, e a maior densidade `(6,3)` aponta para `2u(p-4)`.
+
+**3 perguntas que ninguem fez:**
+
+1. A mask completa 511 e o determinante de uma configuracao de tres pontos em `P^1`, cuja fibra natural tem tamanho `p-4`?
+2. As duas orbitas `(5,3)` com `-12-6u` sao exatamente bordas da mask 511 quando um dos seis fatores de vertice e removido?
+3. As formulas `(4,2)` sem `u` sao todas casos de Lema 0 iterado, enquanto as com `u` sao sombras de `J=2u`?
+
+**Conexao inesperada mais promissora:** provar 511 primeiro e obter as orbitas `(5,3)` como bordas dela.
+**Por que pode ser real:** 511 contem todos os fatores; remover um fator de vertice produz as orbitas `(5,3)`.
+**Teste minimo:** fixar `(x,y)` e somar em `z` na mask 511, preservando as bordas, para ver se aparece `J=2u` multiplicado por contagem livre.
+**Custo estimado:** baixo.

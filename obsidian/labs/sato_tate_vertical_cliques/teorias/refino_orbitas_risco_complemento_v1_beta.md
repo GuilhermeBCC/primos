@@ -73,6 +73,38 @@ Atualizacao 2026-07-20: a orbita O12/mask `511` foi promovida a R3 em
 `validacoes/auditoria_mask511_completa.py` e resultado
 `resultados/auditoria_mask511_completa.txt`.
 
+Atualizacao 2026-07-20: as orbitas O10/O11, reps `479` e `495`, foram
+promovidas a R3 em `teorias/prova_orbitas_5_3_479_495_v1.md`, com auditoria em
+`validacoes/auditoria_orbitas_5_3_479_495.py` e resultado
+`resultados/auditoria_orbitas_5_3_479_495.txt`.
+
+Nota de dominio: os valores deste refino sao somas no dominio restrito `D`,
+isto e, todos os nove fatores nao nulos. Para rep `479`, a soma completa vale
+`-2-2u`; a borda nao selecionada `z=1` vale `2`, e por isso a soma restrita
+vale `-4-2u`.
+
+Atualizacao 2026-07-20: o bloco `p-7` das orbitas `(4,2)` O01, O02, O05, O06
+e O07 foi promovido a R3 em `teorias/prova_orbitas_4_2_bloco_p7_v1.md`, com
+auditoria em `validacoes/auditoria_orbitas_4_2_bloco_p7.py` e resultado
+`resultados/auditoria_orbitas_4_2_bloco_p7.txt`.
+
+Atualizacao 2026-07-20: as orbitas polinomiais restantes O03 e O09 foram
+promovidas a R3 em `teorias/prova_orbitas_4_2_polinomiais_restantes_v1.md`,
+com auditoria em `validacoes/auditoria_orbitas_4_2_polinomiais_restantes.py` e
+resultado `resultados/auditoria_orbitas_4_2_polinomiais_restantes.txt`.
+
+Atualizacao 2026-07-20: as orbitas O04/O08 com termo `u` foram promovidas a
+R3 em `teorias/prova_orbitas_4_2_u_restantes_v1.md`, com auditoria em
+`validacoes/auditoria_orbitas_4_2_u_restantes.py` e resultado
+`resultados/auditoria_orbitas_4_2_u_restantes.txt`. Com isso, todas as 9
+orbitas `(4,2)` de maior risco estao cobertas por provas R3.
+
+Atualizacao 2026-07-20: as 12 orbitas de maior risco foram consolidadas em R3
+em `teorias/prova_agregada_12_orbitas_risco_v1.md`, com auditoria em
+`validacoes/auditoria_agregada_12_orbitas_risco.py` e resultado
+`resultados/auditoria_agregada_12_orbitas_risco.txt`. A soma agregada das 52
+masks e `45p-315+2up-44u`.
+
 ## Criterio de Sucesso
 
 - Cobrir exatamente 52 masks.

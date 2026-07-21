@@ -2332,3 +2332,479 @@ Nenhuma anomalia negativa. Observacao estrutural: a assinatura `(6,3)` tem formu
 **Teste minimo:** decompor reps `479` e `495` pela mesma soma em `z`, listar o peso de fibra em `lambda`, e checar se ele reduz a combinacao dos lemas lineares ja provados.
 **Custo estimado:** baixo.
 
+---
+
+## [20 Jul 2026] - Prova das orbitas (5,3) reps 479 e 495
+
+* **Frente:** Sato-Tate Vertical & Espectro de Cliques
+* **Nivel de rigor:** R3 para as duas orbitas `(5,3)` no dominio restrito `D`.
+* **Hipotese:** As orbitas de reps `479` e `495` sao bordas controladas da mask completa: cada representante vale `-4-2u` em `D`, e cada orbita de tamanho 3 vale `-12-6u`.
+* **Predicao:** Para rep `479`, a soma completa deve valer `-2-2u`; a borda nao selecionada `z=1` deve valer `2`; portanto a soma restrita deve valer `-4-2u`. Rep `495` deve ser igual por involucao `(x,y,z)->(1-x,1-y,1-z)`.
+* **Implementacao/Teste:** Criada prova `teorias/prova_orbitas_5_3_479_495_v1.md`. Criada auditoria `validacoes/auditoria_orbitas_5_3_479_495.py`, checando soma completa, momentos lineares, borda `z=1`, reps restritos, orbitas e involucao termo a termo.
+* **Arquivos:** `teorias/prova_orbitas_5_3_479_495_v1.md`; `validacoes/auditoria_orbitas_5_3_479_495.py`; `resultados/auditoria_orbitas_5_3_479_495.txt`; `teorias/refino_orbitas_risco_complemento_v1_beta.md`; `SCHEDULER_PESQUISA.md`; `LOG.md`.
+* **Resultado:** `PASSOU` em 14/14 primos `p == 1 mod 4` (`13..137`). Zero falhas na involucao `479->495`; orbitas `479,503,509` e `495,507,510` bateram `-12-6u`.
+* **Status:** Orbitas `(5,3)` promovidas a R3 no dominio restrito `D`.
+* **Motivo:** A prova separa explicitamente soma completa e borda do dominio. Isso resolve a diferenca entre o calculo direto completo (`-2-2u`) e o valor do refino restrito (`-4-2u`).
+* **Red Team:** O risco principal era comparar objetos diferentes: soma completa em `F_p^3` versus soma no dominio restrito usado pelo Hadamard de sign-patterns. A auditoria agora testa os dois valores e a borda de diferenca.
+* **Deve repetir?** Nao para O10/O11; repetir se o refino de masks passar a usar soma completa em vez de dominio `D`.
+* **Proximo passo:** Provar as 9 orbitas `(4,2)`, comecando pelas formulas puramente polinomiais (`6p-42`, `3p-21`, `12p-48`, `9p-27`) antes das duas orbitas com `u`.
+* **Transferencia possivel:** Para as orbitas `(4,2)`, tratar cada mask como soma completa mais bordas de fatores nao selecionados deve evitar falsas discrepancias com o refino restrito.
+
+### Deteccao de Anomalias
+
+**Contexto:** inicio da prova dos reps `(5,3)`.
+**O que era esperado:** o representante individual deveria valer `-4-2u`.
+**O que foi observado:** a soma completa inicial de rep `479` valeu `-2-2u`.
+**Por que isso e estranho:** o ajuste por orbita salvo no refino indicava `-12-6u`, isto e, `-4-2u` por representante.
+**Possiveis explicacoes:** (1) erro no refino; (2) erro na derivacao; (3) diferenca entre soma completa e dominio restrito.
+**Teste para distinguir:** medir a borda `z=1` que o dominio restrito exclui, mas a soma completa permite porque `z-1` nao e fator selecionado.
+**Nivel:** anomalia metodologica resolvida. A borda vale exatamente `2`.
+
+### Exploracao Proativa
+
+**Resultado obtido:** as duas orbitas `(5,3)` sao controladas por momentos lineares de Legendre mais uma borda constante.
+
+**3 perguntas que ninguem fez:**
+
+1. As orbitas `(4,2)` polinomiais sao apenas somas completas elementares corrigidas por um conjunto pequeno de bordas constantes?
+2. As orbitas `(4,2)` com `u` aparecem exatamente quando uma borda deixa um momento `J=2u` sem cancelar?
+3. A distincao "soma completa versus dominio restrito" pode ser formalizada como operador de inclusao-exclusao sobre o hipergrafo dos nove fatores?
+
+**Conexao inesperada mais promissora:** usar inclusao-exclusao de bordas como linguagem comum para o complemento inteiro.
+**Por que pode ser real:** a discrepancia inteira em O10/O11 foi explicada por uma unica borda de valor `2`.
+**Teste minimo:** para cada orbita `(4,2)`, comparar soma completa com soma restrita e listar quais bordas nao selecionadas carregam as correcoes.
+**Custo estimado:** baixo.
+
+---
+
+## [20 Jul 2026] - Prova do bloco p-7 nas orbitas (4,2)
+
+* **Frente:** Sato-Tate Vertical & Espectro de Cliques
+* **Nivel de rigor:** R3 para cinco orbitas `(4,2)`: O01, O02, O05, O06 e O07.
+* **Hipotese:** As orbitas `(4,2)` com formulas `6p-42` e `3p-21` sao geradas por representantes que valem `p-7` no dominio restrito `D`.
+* **Predicao:** Para reps-base `207`, `215` e `222`, a soma em `z` deve decompor a soma em tres componentes universais `[-2, -2, p-3]`, resultando em `p-7`; reps `235` e `237` devem seguir por involucao global.
+* **Implementacao/Teste:** Criada prova `teorias/prova_orbitas_4_2_bloco_p7_v1.md`. Criada auditoria `validacoes/auditoria_orbitas_4_2_bloco_p7.py`, que checa as formulas internas em `z`, componentes, valores restritos dos reps, involucoes e totais orbitais.
+* **Arquivos:** `teorias/prova_orbitas_4_2_bloco_p7_v1.md`; `validacoes/auditoria_orbitas_4_2_bloco_p7.py`; `resultados/auditoria_orbitas_4_2_bloco_p7.txt`; `teorias/refino_orbitas_risco_complemento_v1_beta.md`; `SCHEDULER_PESQUISA.md`; `LOG.md`.
+* **Resultado:** `PASSOU` em 14/14 primos `p == 1 mod 4` (`13..137`). Todas as componentes bateram `[-2,-2,p-3]`; O01/O05/O07 bateram `6p-42`; O02/O06 bateram `3p-21`.
+* **Status:** Bloco `p-7` promovido a R3.
+* **Motivo:** A prova usa uma reducao elementar em `z` no proprio dominio restrito `D`; a auditoria verifica as subidentidades, nao apenas o valor agregado.
+* **Red Team:** A primeira versao da auditoria por soma direta repetida ficou lenta demais e foi encerrada; a versao final usa cache de sign-patterns restritos e Hadamard, mantendo a mesma contagem direta para todos os masks. Risco remanescente: a prova escrita ainda deixa as identidades bidimensionais `-2,-2,p-3` como lemas elementares auditados; se a meta for artigo, convem expandir essas tres avaliacoes em linhas completas.
+* **Deve repetir?** Nao para O01/O02/O05/O06/O07; repetir se o dominio `D` ou a ordem dos fatores mudar.
+* **Proximo passo:** Provar O03 (`12p-48`) e O09 (`9p-27`), depois O04/O08 (`-24-12u`).
+* **Transferencia possivel:** O padrao `soma em z -> tres componentes universais` deve ser testado em O03/O09; se aparecerem componentes `p-3` duplicadas, explica os coeficientes `2p-8` e `3p-9` por representante.
+
+### Deteccao de Anomalias
+
+**Contexto:** auditoria do bloco `p-7`.
+**O que era esperado:** contagem direta simples encerrar rapidamente.
+**O que foi observado:** a versao inicial repetia varreduras triplas para cada mask e ficou lenta demais.
+**Por que isso e estranho:** a matematica era simples, mas a implementacao desperdicava tempo de pesquisa.
+**Possiveis explicacoes:** custo multiplicado por 5 orbitas, 14 primos e varias chamadas independentes.
+**Teste para distinguir:** substituir por uma unica varredura restrita por primo e transformada de Hadamard para obter todos os masks.
+**Nivel:** anomalia operacional resolvida.
+
+### Exploracao Proativa
+
+**Resultado obtido:** cinco das nove orbitas `(4,2)` foram reduzidas ao mesmo esqueleto `[-2,-2,p-3]`.
+
+**3 perguntas que ninguem fez:**
+
+1. O03 e O09 sao apenas multiplicidades maiores do mesmo componente `p-3`?
+2. O04/O08 introduzem `u` porque uma das tres componentes universais troca `p-3` por `J=2u`?
+3. Existe uma base pequena de componentes bidimensionais que gera todas as 52 masks de risco sem regressao numerica?
+
+**Conexao inesperada mais promissora:** construir uma tabela de componentes bidimensionais, em vez de provar cada mask isoladamente.
+**Por que pode ser real:** cinco orbitas diferentes colapsaram no mesmo triplo de componentes.
+**Teste minimo:** decompor O03/O09/O04/O08 em componentes apos soma em `z` e agrupar os componentes por valor (`-2`, `p-3`, `2u`, etc.).
+**Custo estimado:** baixo.
+
+---
+
+## [20 Jul 2026] - Prova das orbitas (4,2) polinomiais O03 e O09
+
+* **Frente:** Sato-Tate Vertical & Espectro de Cliques
+* **Nivel de rigor:** R3 para O03 e O09.
+* **Hipotese:** As duas orbitas `(4,2)` polinomiais restantes sao geradas por componentes bidimensionais simples no dominio restrito `D`.
+* **Predicao:** Rep `219` deve decompor em `[-2,p-3,p-3]`, valendo `2p-8`; rep `252` deve decompor em `[p-3,p-3,p-3]`, valendo `3p-9`.
+* **Implementacao/Teste:** Criada prova `teorias/prova_orbitas_4_2_polinomiais_restantes_v1.md`. Criada auditoria `validacoes/auditoria_orbitas_4_2_polinomiais_restantes.py`, checando formulas internas, componentes, reps restritos e totais orbitais com cache de sign-patterns.
+* **Arquivos:** `teorias/prova_orbitas_4_2_polinomiais_restantes_v1.md`; `validacoes/auditoria_orbitas_4_2_polinomiais_restantes.py`; `resultados/auditoria_orbitas_4_2_polinomiais_restantes.txt`; `teorias/refino_orbitas_risco_complemento_v1_beta.md`; `SCHEDULER_PESQUISA.md`; `LOG.md`.
+* **Resultado:** `PASSOU` em 14/14 primos `p == 1 mod 4` (`13..137`). O03 bateu `12p-48`; O09 bateu `9p-27`; zero falhas nas formulas internas.
+* **Status:** O03 e O09 promovidas a R3.
+* **Motivo:** A prova reduz ambas a somas quadraticas elementares no dominio restrito; a auditoria verifica as subcomponentes, nao apenas o total.
+* **Red Team:** Nao ha termo aritmetico novo aqui; qualquer tentativa de interpretar O03/O09 como sinal modular seria overclaim. Elas sao polinomiais no escopo provado.
+* **Deve repetir?** Nao para O03/O09; repetir se a definicao de `D` mudar.
+* **Proximo passo:** Provar O04/O08, ambas `-24-12u`; espera-se que uma componente exponha `J=2u`.
+* **Transferencia possivel:** A decomposicao por componentes agora cobre 7 das 9 orbitas `(4,2)`. Para O04/O08, buscar exatamente qual componente troca `p-3` por `-2u` ou combinacao equivalente.
+
+### Deteccao de Anomalias
+
+Nenhuma anomalia nova. O03/O09 confirmaram a expectativa de serem puramente polinomiais.
+
+### Exploracao Proativa
+
+**Resultado obtido:** todas as orbitas `(4,2)` polinomiais foram fechadas por componentes elementares.
+
+**3 perguntas que ninguem fez:**
+
+1. O04/O08 sao o unico ponto do complemento `(4,2)` onde a familia de Legendre entra de fato?
+2. A presenca de `u` em O04/O08 depende de selecionar exatamente um dos pares `x`/`x-1` de forma assimetrica?
+3. A tabela de componentes pode virar um certificado automatico para o complemento inteiro das 512 masks?
+
+**Conexao inesperada mais promissora:** usar O04/O08 como detector minimo do momento `J=2u` dentro de `(4,2)`.
+**Por que pode ser real:** todas as outras orbitas `(4,2)` ja colapsaram para constantes e multiplos de `p-3`.
+**Teste minimo:** decompor rep `221` por soma em `z`, listar componentes e comparar com os lemas `sum a_v=-2`, `sum chi(v)a_v=-2`, `sum chi(v(v-1))a_v=-2u`.
+**Custo estimado:** baixo.
+
+---
+
+## [20 Jul 2026] - Prova das orbitas (4,2) com termo u O04/O08
+
+* **Frente:** Sato-Tate Vertical & Espectro de Cliques
+* **Nivel de rigor:** R3 para O04 e O08.
+* **Hipotese:** As duas orbitas `(4,2)` restantes sao os unicos casos desse bloco que carregam `u`, por uma componente bidimensional equivalente ao momento torcido `sum chi(v(v-1))a_v=-2u`.
+* **Predicao:** Reps `221` e `238` devem decompor no dominio restrito `D` em `[-2,-2u,-2]`, valendo `-4-2u`; as orbitas de tamanho 6 devem valer `-24-12u`.
+* **Implementacao/Teste:** Criada prova `teorias/prova_orbitas_4_2_u_restantes_v1.md`. Criada auditoria `validacoes/auditoria_orbitas_4_2_u_restantes.py`, checando formulas internas em `z`, componentes, reps restritos e totais orbitais com cache de sign-patterns.
+* **Arquivos:** `teorias/prova_orbitas_4_2_u_restantes_v1.md`; `validacoes/auditoria_orbitas_4_2_u_restantes.py`; `resultados/auditoria_orbitas_4_2_u_restantes.txt`; `teorias/refino_orbitas_risco_complemento_v1_beta.md`; `SCHEDULER_PESQUISA.md`; `LOG.md`.
+* **Resultado:** `PASSOU` em 14/14 primos `p == 1 mod 4` (`13..137`). O04 e O08 bateram `-24-12u`; zero falhas nas formulas internas.
+* **Status:** O04/O08 promovidas a R3. Com S1-74 e S1-75, todas as 9 orbitas `(4,2)` de maior risco estao provadas em R3.
+* **Motivo:** A decomposicao separa o termo aritmetico `u` em uma componente unica e reutiliza lemas lineares R3 ja estabelecidos.
+* **Red Team:** O risco principal e normalizacao de `u`; a auditoria usa `u=A^2-B^2` e os valores batem com `J=2u`. A prova nao reivindica novidade para o lema `J=2u`, apenas sua aplicacao nesta contabilidade de masks.
+* **Deve repetir?** Nao para O04/O08; repetir apenas se a convencao de `u`, `a_v` ou dominio `D` mudar.
+* **Proximo passo:** Consolidar as 12 orbitas de maior risco `((4,2),(5,3),(6,3))` em uma nota agregada R3, substituindo o mapa R1.
+* **Transferencia possivel:** A tabela de componentes `[-2]`, `[p-3]`, `[-2u]` agora cobre todo o bloco `(4,2)` e deve ser usada como modelo para qualquer complemento futuro em `c_6/W_3`.
+
+### Deteccao de Anomalias
+
+Nenhuma anomalia nova. O04/O08 confirmaram a predicao de que o termo `u` entra por uma unica componente `-2u`.
+
+### Exploracao Proativa
+
+**Resultado obtido:** as 9 orbitas `(4,2)` de maior risco foram fechadas por uma algebra de componentes pequena.
+
+**3 perguntas que ninguem fez:**
+
+1. A soma das 12 orbitas de maior risco possui uma formula agregada simples que revele cancelamentos entre `u*p`, `u` e termos polinomiais?
+2. A mesma algebra de componentes classifica automaticamente as 476 masks complementares, reduzindo a prova global a uma tabela finita?
+3. Em `c_6/W_3`, os termos de maior risco podem ser isolados por uma tabela analoga antes de qualquer regressao modular?
+
+**Conexao inesperada mais promissora:** consolidar a prova das 52 masks de risco como uma tabela de componentes, nao como 12 provas soltas.
+**Por que pode ser real:** todas as orbitas fechadas usaram poucas maquinas: quartica/cross-ratio, momentos lineares e somas quadraticas.
+**Teste minimo:** criar uma nota agregada com tabela por orbita, dependencia de lemas e total das 52 masks.
+**Custo estimado:** baixo.
+
+---
+
+## [20 Jul 2026] - Consolidacao R3 das 12 orbitas de maior risco
+
+* **Frente:** Sato-Tate Vertical & Espectro de Cliques
+* **Nivel de rigor:** R3 para o bloco agregado das 52 masks de maior risco.
+* **Hipotese:** As 12 orbitas de maior risco `((4,2),(5,3),(6,3))` ja provadas individualmente compoem uma soma agregada simples e auditavel.
+* **Predicao:** A uniao das 12 orbitas deve cobrir exatamente 52 masks sem duplicata, e a soma direta no dominio restrito `D` deve ser `45p-315+2up-44u`.
+* **Implementacao/Teste:** Criada nota `teorias/prova_agregada_12_orbitas_risco_v1.md`. Criada auditoria `validacoes/auditoria_agregada_12_orbitas_risco.py`, checando cobertura, assinaturas, formulas por orbita e soma direta das 52 masks por Hadamard restrito.
+* **Arquivos:** `teorias/prova_agregada_12_orbitas_risco_v1.md`; `validacoes/auditoria_agregada_12_orbitas_risco.py`; `resultados/auditoria_agregada_12_orbitas_risco.txt`; `teorias/refino_orbitas_risco_complemento_v1_beta.md`; `SCHEDULER_PESQUISA.md`; `LOG.md`.
+* **Resultado:** `PASSOU` em 14/14 primos `p == 1 mod 4` (`13..137`). Cobertura: 52 masks totais, 52 unicas, assinaturas corretas. Soma agregada: `45p-315+2up-44u`.
+* **Status:** Bloco das 12 orbitas de maior risco promovido a R3 agregado.
+* **Motivo:** O mapa R1 de S1-71 agora foi substituido, para essas 52 masks, por uma composicao de provas R3 locais mais auditoria agregada independente.
+* **Red Team:** Nao provar o complemento inteiro por extrapolacao. O resultado cobre apenas as 52 masks priorizadas; as outras 424 masks complementares continuam dependendo do mapa de maquinas R1.
+* **Deve repetir?** Sim se a lista de masks de risco mudar; nao para a composicao atual.
+* **Proximo passo:** Escolher a proxima classe do complemento para prova R3, preferindo `triangulo_de_diferencas_com_bordas` ou `momentos_lineares_e_bordas`.
+* **Transferencia possivel:** Para `c_6/W_3`, o padrao util e provar blocos por orbitas, depois auditar cobertura agregada antes de procurar invariantes modulares.
+
+### Deteccao de Anomalias
+
+Nenhuma anomalia nova. A soma agregada revelou uma forma compacta:
+
+```txt
+45(p-7) + 2u(p-22).
+```
+
+Isso e apenas uma reorganizacao das orbitas provadas, nao uma nova formula global.
+
+### Exploracao Proativa
+
+**Resultado obtido:** 52 masks de maior risco foram consolidadas em R3 com formula agregada.
+
+**3 perguntas que ninguem fez:**
+
+1. A forma `45(p-7)+2u(p-22)` indica que o bloco de risco tem duas camadas independentes: componente combinatoria e componente CM?
+2. As classes restantes do complemento podem ser ordenadas por qual componente da algebra `{-2,p-3,-2u,2u(p-4),T5}` elas usam?
+3. O mesmo procedimento de cobertura agregada detectaria automaticamente tautologias polinomiais antes de chegar em `c_6/W_3`?
+
+**Conexao inesperada mais promissora:** classificar o complemento restante por algebra de componentes, nao por assinatura bruta.
+**Por que pode ser real:** a assinatura `(4,2)` so ficou compreensivel quando agrupada por componentes, nao apenas por contagem de fatores.
+**Teste minimo:** gerar uma tabela para as 424 masks restantes com maquina candidata, assinatura, tamanho de orbita e base de componentes esperada.
+**Custo estimado:** medio.
+
+---
+
+## [20 Jul 2026] - Refino R1 da classe triangulo de diferencas com bordas
+
+* **Frente:** Sato-Tate Vertical & Espectro de Cliques
+* **Nivel de rigor:** R1 diagnostico por orbita.
+* **Hipotese:** A classe `triangulo_de_diferencas_com_bordas`, assinaturas `(v,3)` com `v <= 3`, deve se decompor por orbitas `S_3` sem coeficiente `T5`.
+* **Predicao:** O refino deve cobrir 42 masks, produzir formulas por orbita na base `[p^3,p^2,p,1,u*p,u,T5]`, e manter `orbitas_com_T5=[]`.
+* **Implementacao/Teste:** Criado `validacoes/refino_orbitas_triangulo_bordas.py`, que agrupa as 42 masks por orbitas `S_3`, recalcula somas por Hadamard no dominio restrito `D` e ajusta cada orbita. Criada nota `teorias/refino_orbitas_triangulo_bordas_v1_beta.md`.
+* **Arquivos:** `teorias/refino_orbitas_triangulo_bordas_v1_beta.md`; `validacoes/refino_orbitas_triangulo_bordas.py`; `resultados/refino_orbitas_triangulo_bordas.txt`; `SCHEDULER_PESQUISA.md`; `LOG.md`.
+* **Resultado:** `PASSOU`. Foram encontradas 13 orbitas cobrindo 42 masks; `ajustes_falhos=[]`; `orbitas_com_T5=[]`.
+* **Resumo:** formulas repetidas: `1=-12,u=-6` em 4 orbitas; `p=6,1=-24` em 3; `p=6,1=-42` em 3; `u*p=2,u=-8` em 2; `1=-6` em 1.
+* **Status:** R1 concluido; nenhuma orbita desta classe foi promovida a R3 nesta sessao.
+* **Motivo:** O refino transforma uma classe por assinatura em alvos orbitais pequenos e mostra que ainda nao ha `T5` fora do bloco central.
+* **Red Team:** Ajuste finito por orbita nao e prova. As orbitas unitarias com `u*p` podem reutilizar a mask 511, mas isso precisa ser demonstrado por mudanca de variaveis ou auditoria local.
+* **Deve repetir?** Sim, se a base de features ou o dominio `D` mudar.
+* **Proximo passo:** Provar as orbitas unitarias O01 rep `448=-6`, O10 rep `469=2u(p-4)` e O13 rep `490=2u(p-4)`.
+* **Transferencia possivel:** Esta classe sugere que a mask 511 gera novas sombras `2u(p-4)` quando apenas tres fatores de vertice sao escolhidos.
+
+### Deteccao de Anomalias
+
+**Contexto:** refino da classe `(v,3)`, `v<=3`.
+**O que era esperado:** formulas sem `T5`, possivelmente polinomiais e lineares em `u`.
+**O que foi observado:** duas orbitas unitarias, reps `469` e `490`, tem a mesma formula `2u(p-4)` da mask completa `511`.
+**Por que isso e estranho:** essas masks usam apenas tres fatores de vertice, mas retêm o mesmo termo `u*p-4u` da mask completa.
+**Possiveis explicacoes:** (1) transladadas/complementos parciais da prova da mask 511; (2) cancelamento de bordas; (3) coincidencia de ajuste finito.
+**Teste para distinguir:** reparametrizar reps `469` e `490` pela mesma soma quartica/cross-ratio usada na mask 511.
+**Nivel:** anomalia estrutural leve/promissora, ainda R1.
+
+### Exploracao Proativa
+
+**Resultado obtido:** a classe triangulo com bordas tem 13 orbitas e nenhuma evidencia de `T5`.
+
+**3 perguntas que ninguem fez:**
+
+1. Por que `469` e `490` preservam exatamente `2u(p-4)` mesmo com apenas metade dos fatores de vertice?
+2. As quatro orbitas `-12-6u` sao bordas das orbitas unitarias `2u(p-4)`, como ocorreu em `(5,3)`?
+3. Existe uma acao afim maior que `S_3` agrupando `448`, `469`, `490` e `511` como faces de um mesmo discriminante?
+
+**Conexao inesperada mais promissora:** tratar `469/490` como sombras da mask completa `511`.
+**Por que pode ser real:** a formula coincide exatamente, inclusive o deslocamento `p-4`.
+**Teste minimo:** somar primeiro na variavel sem fator de vertice faltante e verificar se aparece a mesma fibra de cross-ratio.
+**Custo estimado:** baixo.
+
+---
+
+## [20 Jul 2026] - Prova das orbitas unitarias do triangulo com bordas
+
+* **Frente:** Sato-Tate Vertical & Espectro de Cliques
+* **Nivel de rigor:** R3 para O01, O10 e O13 da classe `triangulo_de_diferencas_com_bordas`.
+* **Hipotese:** As orbitas unitarias reps `448`, `469` e `490` admitem provas curtas: `448` por soma quadratica restrita e `469/490` por momento torcido `J=2u` com tres bordas removidas.
+* **Predicao:** Rep `448` deve decompor em `[-2,-2,-2]`; rep `469` deve ter soma completa `2u(p-1)`, tres bordas `2u`, e soma restrita `2u(p-4)`; rep `490` deve ser equivalente a `469` por translacao global.
+* **Implementacao/Teste:** Criada prova `teorias/prova_orbitas_unitarias_triangulo_bordas_v1.md`. Criada auditoria `validacoes/auditoria_orbitas_unitarias_triangulo_bordas.py`, checando componentes, momento torcido, soma completa, bordas, restricao a `D` e translacao termo a termo.
+* **Arquivos:** `teorias/prova_orbitas_unitarias_triangulo_bordas_v1.md`; `validacoes/auditoria_orbitas_unitarias_triangulo_bordas.py`; `resultados/auditoria_orbitas_unitarias_triangulo_bordas.txt`; `teorias/refino_orbitas_triangulo_bordas_v1_beta.md`; `SCHEDULER_PESQUISA.md`; `LOG.md`.
+* **Resultado:** `PASSOU` em 14/14 primos `p == 1 mod 4` (`13..137`). `448=-6`; `469=490=2u(p-4)`; translacao `469->490` sem falhas.
+* **Status:** O01/O10/O13 promovidas a R3.
+* **Motivo:** A prova separa a soma completa de `469` das bordas `x=1,y=1,z=1`, evitando confundir dominio completo com dominio restrito `D`.
+* **Red Team:** O resultado de `469/490` coincide com a mask completa `511`, mas por uma decomposicao propria; nao foi assumida equivalencia sem prova. A auditoria mede as bordas separadamente.
+* **Deve repetir?** Nao para O01/O10/O13; repetir se o dominio `D` mudar.
+* **Proximo passo:** Provar as quatro orbitas `-12-6u`: O05 rep `453`, O08 rep `458`, O11 rep `470`, O12 rep `474`.
+* **Transferencia possivel:** As orbitas `-12-6u` provavelmente sao bordas das unitarias `469/490`, como as orbitas `(5,3)` foram bordas de uma soma maior.
+
+### Deteccao de Anomalias
+
+Nenhuma anomalia nova. A coincidencia `469=490=511=2u(p-4)` foi explicada por soma completa mais bordas, nao por ajuste numerico.
+
+### Exploracao Proativa
+
+**Resultado obtido:** tres orbitas unitarias da classe triangular foram fechadas em R3.
+
+**3 perguntas que ninguem fez:**
+
+1. As quatro orbitas `-12-6u` sao exatamente as bordas individuais das unitarias `469/490`?
+2. A orbita `448=-6` funciona como termo de Euler/caracteristica da configuracao de tres pontos evitando `{0,1}`?
+3. A igualdade de valor entre `469`, `490` e `511` indica uma invariancia de discriminante sob adicionar/remover os tres fatores complementares?
+
+**Conexao inesperada mais promissora:** interpretar `469/490/511` como tres modelos equivalentes apos correcao de bordas.
+**Por que pode ser real:** todos produzem exatamente `2u(p-4)` por mecanismos de borda distintos.
+**Teste minimo:** decompor O05/O08/O11/O12 como remocoes de uma borda das unitarias.
+**Custo estimado:** baixo.
+
+---
+
+## [21 Jul 2026] - Prova das quatro orbitas -12-6u do triangulo com bordas
+
+* **Frente:** Sato-Tate Vertical & Espectro de Cliques
+* **Nivel de rigor:** R3 para O05, O08, O11 e O12 da classe `triangulo_de_diferencas_com_bordas`.
+* **Hipotese:** As quatro orbitas `-12-6u` sao controladas por componentes elementares e pelo momento torcido `sum chi(v(v-1))a_v=-2u`.
+* **Predicao:** Reps `453`, `458`, `470` e `474` devem valer `-4-2u` no dominio restrito `D`; orbitas de tamanho 3 devem valer `-12-6u`.
+* **Implementacao/Teste:** Criada prova `teorias/prova_orbitas_menos12_menos6u_triangulo_bordas_v1.md`. Criada auditoria `validacoes/auditoria_orbitas_menos12_menos6u_triangulo_bordas.py`, checando formulas internas em `z`, componentes, reps restritos e totais orbitais.
+* **Arquivos:** `teorias/prova_orbitas_menos12_menos6u_triangulo_bordas_v1.md`; `validacoes/auditoria_orbitas_menos12_menos6u_triangulo_bordas.py`; `resultados/auditoria_orbitas_menos12_menos6u_triangulo_bordas.txt`; `teorias/refino_orbitas_triangulo_bordas_v1_beta.md`; `SCHEDULER_PESQUISA.md`; `LOG.md`.
+* **Resultado:** `PASSOU` em 14/14 primos `p == 1 mod 4` (`13..137`). Componentes: `453=[-2,-2,-2u]`, `458=[-2,-2u,-2]`, `470/474=[-2-2u,-2]`.
+* **Status:** O05/O08/O11/O12 promovidas a R3.
+* **Motivo:** As quatro orbitas foram reduzidas aos lemas lineares R3 ja estabelecidos, com auditoria local das formulas internas.
+* **Red Team:** A prova de `474` usa analogia estrutural com `470`, mas a auditoria verifica componentes e soma restrita ponto a ponto. Nao ha promocao para as seis orbitas polinomiais restantes.
+* **Deve repetir?** Nao para O05/O08/O11/O12; repetir se a convencao de `a_v`, `u` ou dominio `D` mudar.
+* **Proximo passo:** Provar as seis orbitas polinomiais restantes: O02/O03/O04 `6p-24` e O06/O07/O09 `6p-42`.
+* **Transferencia possivel:** A classe triangular agora tem 7/13 orbitas em R3; a prova das seis restantes deve ser puramente quadratica, sem `u`.
+
+### Deteccao de Anomalias
+
+Nenhuma anomalia nova. A estrutura prevista se confirmou: as orbitas `-12-6u` sao componentes de borda com uma unica contribuicao `-2u`.
+
+### Exploracao Proativa
+
+**Resultado obtido:** quatro orbitas triangulares com termo `u` foram fechadas.
+
+**3 perguntas que ninguem fez:**
+
+1. As seis orbitas polinomiais restantes compartilham apenas dois esqueletos, `p-4` e `p-7`, como nos blocos anteriores?
+2. A classe triangular inteira pode ser consolidada em uma formula agregada simples antes de provar o complemento restante?
+3. O padrao de componentes `[-2,-2,-2u]` aparece em outras assinaturas com duas diferencas?
+
+**Conexao inesperada mais promissora:** depois das seis polinomiais, consolidar a classe triangular completa em R3.
+**Por que pode ser real:** ja ha 7/13 orbitas provadas e as seis restantes nao carregam `u` nem `T5`.
+**Teste minimo:** decompor O02/O03/O04/O06/O07/O09 por soma quadratica restrita e verificar componentes.
+**Custo estimado:** baixo.
+
+---
+
+## [21 Jul 2026] - Prova das seis orbitas polinomiais do triangulo com bordas
+
+* **Frente:** Sato-Tate Vertical & Espectro de Cliques
+* **Nivel de rigor:** R3 para O02, O03, O04, O06, O07 e O09 da classe `triangulo_de_diferencas_com_bordas`.
+* **Hipotese:** As seis orbitas restantes sao puramente quadraticas: O02/O03/O04 devem valer `6p-24` e O06/O07/O09 devem valer `6p-42`.
+* **Predicao:** Os reps `449/450/451` devem valer `2p-8`, com componentes permutadas `[p-3,p-3,-2]`; os reps `454/455/459` devem valer `p-7`, com componentes permutadas `[p-3,-2,-2]`.
+* **Implementacao/Teste:** Criada prova `teorias/prova_orbitas_polinomiais_triangulo_bordas_v1.md`. Criada auditoria `validacoes/auditoria_orbitas_polinomiais_triangulo_bordas.py`, checando formula interna em `z`, componentes, reps restritos e totais orbitais.
+* **Arquivos:** `teorias/prova_orbitas_polinomiais_triangulo_bordas_v1.md`; `validacoes/auditoria_orbitas_polinomiais_triangulo_bordas.py`; `resultados/auditoria_orbitas_polinomiais_triangulo_bordas.txt`; `teorias/refino_orbitas_triangulo_bordas_v1_beta.md`; `SCHEDULER_PESQUISA.md`; `LOG.md`.
+* **Resultado:** `PASSOU` em 14/14 primos `p == 1 mod 4` (`13..137`). O02/O03/O04 valem `6p-24`; O06/O07/O09 valem `6p-42`.
+* **Status:** O02/O03/O04/O06/O07/O09 promovidas a R3. A classe `triangulo_de_diferencas_com_bordas` agora tem 13/13 orbitas cobertas por provas R3 locais.
+* **Motivo:** A derivacao remove explicitamente as bordas `z=0,1,x,y` da soma quadratica completa e reduz os reps a componentes elementares.
+* **Red Team:** O risco principal era confundir ajuste finito com prova; mitigado por derivacao por componentes e auditoria de todos os masks das orbitas via Hadamard no dominio `D`.
+* **Deve repetir?** Nao para estas seis orbitas; repetir se o dominio `D` ou a ordenacao dos nove fatores mudar.
+* **Proximo passo:** Consolidar as 13 orbitas da classe triangular em uma prova agregada R3 e atualizar o mapa complementar dos 512 masks.
+* **Transferencia possivel:** O mesmo padrao de soma interna `-1 - chi(xy) - chi((x-1)(y-1))` deve ajudar a fechar outras classes com exatamente dois fatores envolvendo `z`.
+
+### Deteccao de Anomalias
+
+Nenhuma anomalia nova. As seis orbitas restantes seguiram o padrao quadratico previsto, sem termo `u` e sem `T5`.
+
+### Exploracao Proativa
+
+**Resultado obtido:** a classe triangular com bordas esta fechada localmente em 13/13 orbitas R3.
+
+**3 perguntas que ninguem fez:**
+
+1. A soma agregada da classe triangular simplifica para um bloco curto combinavel com as 52 orbitas de risco?
+2. O operador "somar primeiro na variavel ausente" classifica automaticamente todas as classes sem `T5`?
+3. Existe uma decomposicao por grafo de fatores que prediz quando a saida sera polinomial, linear em `u` ou `T5`?
+
+**Conexao inesperada mais promissora:** usar a prova triangular como detector estrutural para classes sem `T5`.
+**Por que pode ser real:** todas as 13 orbitas fecharam por apenas duas somas internas: quadratica comum e momento torcido `a_v`.
+**Teste minimo:** consolidar a classe triangular e comparar seu agregado com o mapa dos 476 masks complementares.
+**Custo estimado:** baixo.
+
+---
+
+## [21 Jul 2026] - Consolidacao agregada da classe triangulo com bordas
+
+* **Frente:** Sato-Tate Vertical & Espectro de Cliques
+* **Nivel de rigor:** R3 para a soma agregada da classe `triangulo_de_diferencas_com_bordas`.
+* **Hipotese:** As 13 orbitas provadas localmente somam um bloco fechado `36p-252+4u(p-10)`.
+* **Predicao:** A soma por orbitas e a soma direta dos 42 masks no dominio `D` devem coincidir com `36p-252+4u(p-10)` para cada primo testado.
+* **Implementacao/Teste:** Criada prova `teorias/prova_agregada_triangulo_bordas_v1.md`. Criada auditoria `validacoes/auditoria_agregada_triangulo_bordas.py`, checando unicidade dos masks, valores orbitais, soma por orbitas e soma direta via Hadamard.
+* **Arquivos:** `teorias/prova_agregada_triangulo_bordas_v1.md`; `validacoes/auditoria_agregada_triangulo_bordas.py`; `resultados/auditoria_agregada_triangulo_bordas.txt`; `teorias/refino_orbitas_triangulo_bordas_v1_beta.md`; `SCHEDULER_PESQUISA.md`; `LOG.md`.
+* **Resultado:** `PASSOU` em 14/14 primos `p == 1 mod 4` (`13..137`); `masks_total=42`, `masks_unicos=42`.
+* **Status:** Classe triangular consolidada em R3.
+* **Motivo:** A soma agregada foi verificada por dois caminhos: composicao das orbitas provadas e soma direta dos 42 masks.
+* **Red Team:** O risco de dupla contagem foi controlado por unicidade dos masks; o risco de erro aritmetico foi controlado por soma direta independente.
+* **Deve repetir?** Nao para esta classe; repetir se o mapa de masks ou dominio `D` mudar.
+* **Proximo passo:** Atualizar o mapa complementar dos 512 masks incorporando `S_triangulo_bordas = 36p-252+4u(p-10)`.
+* **Transferencia possivel:** O agregado fornece um bloco fechado adicional para reduzir o complemento dos 512 masks sem introduzir `T5`.
+
+### Deteccao de Anomalias
+
+Nenhuma anomalia nova. O agregado preservou exatamente a estrutura esperada: termo polinomial `36(p-7)` mais correcao `4u(p-10)`.
+
+### Exploracao Proativa
+
+**Resultado obtido:** a classe triangular foi consolidada como bloco fechado R3.
+
+**3 perguntas que ninguem fez:**
+
+1. Quantos dos 476 masks complementares ja podem ser cobertos por blocos R3 fechados sem novas provas locais?
+2. O coeficiente `4u(p-10)` aponta para quatro copias corrigidas da fibra quartica `2u(p-4)`?
+3. A decomposicao por classes de assinatura gera uma algebra pequena de blocos `p-7`, `2u(p-4)` e `T5`?
+
+**Conexao inesperada mais promissora:** recomputar o complemento global por blocos R3 em vez de por masks individuais.
+**Por que pode ser real:** agora ha blocos centrais, de risco e triangulares com formulas fechadas e auditorias diretas.
+**Teste minimo:** atualizar `mapa_complemento_512_masks_v1_beta.md` com uma tabela de cobertura R3 e saldo pendente.
+**Custo estimado:** baixo.
+
+---
+
+## [21 Jul 2026] - Mapa complementar v2 com cobertura R3 de 130 masks
+
+* **Frente:** Sato-Tate Vertical & Espectro de Cliques
+* **Nivel de rigor:** R2 para o mapa global; R3 herdado apenas dos blocos provados.
+* **Hipotese:** Os blocos R3 central, risco 52 e triangulo com bordas sao disjuntos, cobrem 130 masks e somam `15T5+81p-651+6up-126u`.
+* **Predicao:** A auditoria deve obter `covered_unique=130`, saldo `382`, e soma direta dos 130 masks igual a formula agregada para cada primo testado.
+* **Implementacao/Teste:** Criado `teorias/mapa_complemento_512_masks_v2_beta.md`. Criada auditoria `validacoes/auditoria_mapa_complemento_512_v2.py`, checando cobertura, saldo por assinatura e soma direta dos blocos.
+* **Arquivos:** `teorias/mapa_complemento_512_masks_v2_beta.md`; `validacoes/auditoria_mapa_complemento_512_v2.py`; `resultados/auditoria_mapa_complemento_512_v2.txt`; `SCHEDULER_PESQUISA.md`; `LOG.md`.
+* **Resultado:** `PASSOU` em 14/14 primos `p == 1 mod 4` (`13..137`). Controles: `central_masks=36`, `risco_masks=52`, `triangulo_bordas_masks=42`, `covered_total=130`, `covered_unique=130`, `unresolved_total=382`.
+* **Status:** Mapa v2 criado; cobertura R3 atual consolidada em 130/512 masks.
+* **Motivo:** O mapa v1 era apenas diagnostico R1; a versao v2 separa o que ja e bloco R3 do saldo ainda aberto.
+* **Red Team:** Nao foi promovido o complemento completo. A ausencia de `T5` nos 382 masks pendentes continua R1, baseada em ajuste por assinatura.
+* **Deve repetir?** Sim, sempre que novo bloco for promovido a R3.
+* **Proximo passo:** Refinar por orbitas `S_3` o bloco `L0_soma_quadratica_em_uma_variavel`, priorizando `(3,1)` e `(2,1)`.
+* **Transferencia possivel:** A auditoria de cobertura permite promover blocos futuros sem recalcular toda a teoria, desde que os conjuntos sejam disjuntos e a soma direta bata.
+
+### Deteccao de Anomalias
+
+Nenhuma anomalia nova. A soma dos blocos R3 fechados bateu diretamente com `15T5+81p-651+6up-126u`.
+
+### Exploracao Proativa
+
+**Resultado obtido:** mapa v2 separa 130 masks R3 e 382 masks pendentes.
+
+**3 perguntas que ninguem fez:**
+
+1. O bloco `L0` pode ser fechado por uma unica prova parametrizada por assinatura, em vez de orbitas individuais?
+2. O saldo `(3,1)+(2,1)` concentra toda a dificuldade real ou apenas a maior massa combinatoria?
+3. A formula dos 130 masks ja sugere cancelamento parcial com algum subconjunto `L0` de mesmo termo `up`?
+
+**Conexao inesperada mais promissora:** tratar `L0` como operador universal de remocao de tres bordas.
+**Por que pode ser real:** as orbitas polinomiais triangulares usaram exatamente soma quadratica completa menos pontos proibidos.
+**Teste minimo:** refinar `(3,1)` e `(2,1)` por orbitas `S_3`, ajustar em `[p^3,p^2,p,1,u*p,u,T5]` e verificar se `T5` continua ausente.
+**Custo estimado:** baixo.
+
+---
+
+## [21 Jul 2026] - Refino L0 das assinaturas (2,1) e (3,1)
+
+* **Frente:** Sato-Tate Vertical & Espectro de Cliques
+* **Nivel de rigor:** R1 diagnostico por orbita.
+* **Hipotese:** As assinaturas L0 `(2,1)` e `(3,1)` refinam por orbitas `S_3` sem coeficiente `T5`.
+* **Predicao:** O refino deve cobrir 105 masks, produzir ajustes exatos por orbita na base `[p^3,p^2,p,1,u*p,u,T5]`, e manter `orbitas_com_T5=[]`.
+* **Implementacao/Teste:** Criado `validacoes/refino_l0_assinaturas_21_31.py`, que agrupa os 105 masks por orbitas `S_3`, recalcula somas por Hadamard no dominio restrito `D` e ajusta cada orbita. Criada nota `teorias/refino_l0_assinaturas_21_31_v1_beta.md`.
+* **Arquivos:** `teorias/refino_l0_assinaturas_21_31_v1_beta.md`; `validacoes/refino_l0_assinaturas_21_31.py`; `resultados/refino_l0_assinaturas_21_31.txt`; `SCHEDULER_PESQUISA.md`; `LOG.md`.
+* **Resultado:** `PASSOU`. Foram encontradas 21 orbitas cobrindo 105 masks; `ajustes_falhos=[]`; `orbitas_com_T5=[]`.
+* **Resumo:** formulas: `12p-48` em 8 orbitas; `6p-24` em 4; `6p-42` em 3; `-18` em 3; uma orbita quadratica `-6p^2+42p-72`.
+* **Status:** R1 concluido; nenhuma orbita L0 foi promovida a R3 nesta sessao.
+* **Motivo:** O refino transforma as maiores assinaturas pendentes do bloco L0 em alvos orbitais pequenos e confirma ausencia experimental de `T5`.
+* **Red Team:** Ajuste finito por orbita nao e prova. A orbita O03 tem termo `p^2` e deve ser tratada separadamente, pois foge do padrao linear simples.
+* **Deve repetir?** Sim, se a base de features, dominio `D` ou acao `S_3` mudar.
+* **Proximo passo:** Provar as tres orbitas constantes `-18`: O12 rep `90`, O16 rep `101`, O19 rep `112`.
+* **Transferencia possivel:** O mesmo refinador pode ser aplicado ao restante do bloco L0: `(0,1)`, `(1,1)`, `(4,1)`, `(5,1)`, `(6,1)`.
+
+### Deteccao de Anomalias
+
+**Contexto:** refino L0 de `(2,1)` e `(3,1)`.
+**O que era esperado:** formulas lineares em `p` sem `T5`.
+**O que foi observado:** a orbita O03, rep `70`, tem formula `-6p^2+42p-72`.
+**Por que isso e estranho:** o rotulo L0 sugere soma quadratica em uma variavel, mas esta orbita mantem termo quadratico agregado.
+**Possiveis explicacoes:** (1) a variavel somada nao remove todos os graus livres; (2) a orbita mistura seis masks com uma componente separavel de ordem `p^2`; (3) artefato de ajuste finito, embora tenha passado em 11 primos.
+**Teste para distinguir:** provar O03 separadamente por soma em uma variavel e decompor os componentes restantes.
+**Nivel:** anomalia estrutural leve, ainda R1.
+
+### Exploracao Proativa
+
+**Resultado obtido:** o maior bloco pendente testado ate agora, 105 masks, nao apresentou `T5`.
+
+**3 perguntas que ninguem fez:**
+
+1. As orbitas constantes `-18` sao apenas tres copias de uma borda universal com tamanho orbital 3?
+2. A unica orbita quadratica O03 e o representante de uma familia separavel que deveria sair do rótulo L0?
+3. O saldo L0 inteiro pode ser fechado por uma arvore de casos baseada em quantos fatores de vertice pertencem a extremidade da diferenca escolhida?
+
+**Conexao inesperada mais promissora:** usar as orbitas constantes `-18` como primeiro bloco R3 de L0.
+**Por que pode ser real:** formulas constantes costumam reduzir a somas quadráticas/bordas ja usadas em provas anteriores.
+**Teste minimo:** provar reps `90`, `101` e `112` por soma interna e auditar os tres totais orbitais.
+**Custo estimado:** baixo.
+

@@ -2,9 +2,17 @@
 
 **Data:** 2026-07-20
 **Autor:** Guilherme Farias Lima (auditoria e contra-auditoria pelo agente Fable 5)
-**Status:** PARCIALMENTE ENACTADA — **R-13 ainda AGUARDA APROVAÇÃO (§41)**
+**Status:** ✅ **ENACTADA na íntegra** (R-13 aprovado no chat "pode enactar se for R3" — 2026-07-20/21)
 **Frente:** F-09 (Álgebra Aritmética de Cliques)
 **Origem:** auditoria de recuperação de `labs_archive/c7_paley_modular`
+
+> **✅ ENAÇÃO COMPLETA (Opus 4.8):** R-13 aprovado sob a condição "se for R3". A qualificação
+> foi confirmada de forma independente: o núcleo da retratação é uma **identidade polinomial
+> exata em ℤ[p]** (LHS−RHS = 0 em composto/negativo/zero/racional) — tier máximo de evidência
+> (§16) e o caso do §31 (identidade exata = R3 com 1 configuração); a contra-auditoria §29
+> passou com controle negativo discriminante. **R-13 registrado** em `REGISTRY.md §3` (rodapé
+> 12→13) e espelhado em `.research/RETRACTIONS.md` (junto com R-12, que havia ficado só no
+> REGISTRY). `brain.db` regenerado via `node rebuild_db.js` (13 retrações, integrity: ok).
 
 > **Status do agente:** NÃO editei `REGISTRY.md`, `RETRACTIONS.md` nem `brain.db`.
 > Esta proposta contém (1) uma retratação já contra-auditada, (2) uma regra de processo,
@@ -134,12 +142,14 @@ reprodutibilidade, §33 red team) não cobrem.
 | 5 | `SCHEDULER_PESQUISA.md` + `LOG.md` da escada | Bloco GATE DE TAUTOLOGIA na fila de c₆/W₃ + entrada de LOG | ✅ **ENACTADO (2ª sessão)** |
 | 6 | `c7_independent_audit.py` (template de auditoria) | Preservar antes de excluir o arquivo | ✅ **ENACTADO** — `git mv` para `exploratorio_c6/codigo/` (histórico preservado) |
 | 7 | `langlands_geometric_bridge/LOG_PESQUISA.md` + `inevitabilidade.../LOG.md` | Direcionamento dos labs expostos | ✅ **ENACTADO (2ª sessão)** |
-| 8 | `REGISTRY.md` + `.research/RETRACTIONS.md` | Enactar R-13 | ⏳ **AGUARDA APROVAÇÃO — o agente não editou o REGISTRY (§41)** |
+| 8 | `REGISTRY.md` + `.research/RETRACTIONS.md` | Enactar R-13 | ✅ **ENACTADO (aprovado no chat)** — REGISTRY §3 (13 retrações), RETRACTIONS.md, `brain.db` regenerado |
 | 9 | READMEs da escada (fórmulas $c_3$, $c_5$, "147 primos", IDs) | Correções documentais | ⏳ aguarda aprovação (fora do escopo pedido nesta sessão) |
 
 > Itens seguem §43: LOGs históricos são **clarificados com nota**, não reescritos.
-> O único item pendente que exige a **aprovação explícita do Guilherme no chat** é o **#8
-> (enação de R-13)** — a linha da tabela §4 está pronta para colar no `REGISTRY.md`.
+> **Único item ainda pendente: #9** (correções de fórmula nos READMEs da escada), fora do
+> escopo desta enação. Observação de higiene: o cabeçalho do REGISTRY e a §5 ("Retrações: 9"
+> / "Claims retratados: 9") divergem do §3 (13 eventos) — inconsistência **pré-existente**
+> (já era 9-vs-12 antes de R-13); não tocada aqui por §43, sinalizada para decisão do Guilherme.
 
 ---
 

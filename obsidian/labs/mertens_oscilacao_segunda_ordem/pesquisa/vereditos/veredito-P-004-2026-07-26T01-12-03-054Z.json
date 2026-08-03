@@ -1,0 +1,140 @@
+{
+  "geradoEm": "2026-07-26T01:12:03.054Z",
+  "proposta": "P-004",
+  "arquivoProposta": "C:\\projects\\javascript\\primos\\pesquisa\\propostas\\P-004-erro-de-contagem-aninhado.md",
+  "arquivoMetricas": "C:\\projects\\javascript\\primos\\pesquisa\\dados\\confirmacao-P004-2026-07-26T01-10-37-041Z.json",
+  "margemRefutacaoRelativa": 0.25,
+  "veredito": "REFUTADO",
+  "regras": [
+    {
+      "id": "r1",
+      "descricao": "Artigo 3.1 (vitoria preditiva sobre o nulo): MAE do candidato ANINHADO <= 0.8x MAE do nulo de tendencia na uniao da faixa de teste limpa 10^6..10^7. Com o aninhamento (D-1 fechado), candidato e nulo diferem SO por b*E*, entao r1 mede o VALOR INCREMENTAL preditivo de E* sobre a mesma tendencia - a pergunta cientifica exata, sem via de identidade (o nulo agora tambem modela a tendencia). Mantido no piso constitucional 0.8 (nao endurecido): sob o risco residual (c) de extrapolacao de tendencia comum, esta razao pode tender a 1 e reprovar por artefato; endurecer o piso so amplificaria esse risco de falso-REFUTADO sem proteger contra falsa confirmacao, que e o alvo da severidade. Diagnostico do risco: razaoViesRuidoNuloTeste (emitida, lida no parecer).",
+      "metrica": "razaoCandidatoNuloTeste",
+      "comparador": "<=",
+      "observado": 0.6193467786986837,
+      "alvo": 0.8,
+      "passou": true,
+      "falhaRelativa": 0
+    },
+    {
+      "id": "r2",
+      "descricao": "Discriminante de H4 (erro de contagem vs lacuna): MAE do candidato <= 0.7x MAE do rival gap/ln aninhado, na faixa de teste. Sob aninhamento, candidato e rival compartilham a tendencia e diferem so no preditor adicionado, entao a razao isola E* vs gap/ln. RESSALVA registrada: como gap/ln carrega ~0 da flutuacao (N-002), o rival de lacuna colapsa ao nulo (b_lacuna->0) e r2 aproxima-se de r1, herdando a mesma vulnerabilidade (c); portanto r2 NAO e salvaguarda independente contra (c). A robustez a (c) vem de r4-r7 (R^2 dentro de janela). Alvo severo coerente com N-002 (razao esperada ~0.2-0.3).",
+      "metrica": "razaoCandidatoLacunaTeste",
+      "comparador": "<=",
+      "observado": 0.6188479266606474,
+      "alvo": 0.7,
+      "passou": true,
+      "falhaRelativa": 0
+    },
+    {
+      "id": "r3",
+      "descricao": "Rival de lacuna agregada (Acount, D-003): MAE do candidato <= 0.9x MAE do rival Acount aninhado na faixa de teste. Portao SECUNDARIO e deliberadamente lasso: Acount e cumulativo e capta PARTE da tendencia (N-002 [D2]: R^2 detrend instavel 0.001-0.284); sob aninhamento seu valor incremental cai, mas o fator 0.9 evita bloqueio espurio por rival parcialmente contaminado por tendencia. Herda a ressalva (c) de r1 sobre MAE cru.",
+      "metrica": "maeCandidatoTeste",
+      "comparador": "<=",
+      "observado": 0.000009134351546170976,
+      "alvo": 0.0003673653520016235,
+      "passou": true,
+      "falhaRelativa": 0
+    },
+    {
+      "id": "r4",
+      "descricao": "Lacuna carrega ~nada, sub-faixa T1 (10^6..3.16*10^6): R^2 detrended de gap/ln em T1 <= 0.05. R^2 aqui = (Pearson)^2 entre O e gap/ln AMBOS detrended localmente em {1,1/ln,1/ln^2} dentro de T1; invariante a offset/deslocamento e computado sem extrapolacao => IMUNE ao risco (c). N-002 [D2] mede 0.001-0.004. Refuta a geometria local de lacunas como preditor. Portao (c)-robusto do nucleo cientifico de H4.",
+      "metrica": "r2LacunaT1",
+      "comparador": "<=",
+      "observado": 0.00044272071591752537,
+      "alvo": 0.05,
+      "passou": true,
+      "falhaRelativa": 0
+    },
+    {
+      "id": "r5",
+      "descricao": "Lacuna carrega ~nada, sub-faixa T2 (3.16*10^6..10^7): R^2 detrended de gap/ln em T2 <= 0.05, mesma definicao de r4. Segunda faixa disjunta (Artigo 3.3). (c)-robusto.",
+      "metrica": "r2LacunaT2",
+      "comparador": "<=",
+      "observado": 0.00014534150586740846,
+      "alvo": 0.05,
+      "passou": true,
+      "falhaRelativa": 0
+    },
+    {
+      "id": "r6",
+      "descricao": "Erro de contagem carrega a oscilacao, sub-faixa T1: R^2 detrended de E* em T1 >= 0.75. Mesma definicao de detrend local de r4 (O e E* detrended em {1,1/ln,1/ln^2} dentro de T1). ENDURECIDO em relacao a P-003 (que usava R^2 CRU com piso 0.5): a definicao detrended isola a flutuacao, onde N-002 [D2] mede 0.982-0.987 no patamar plano acima de 10^5; piso 0.75 e severo e deixa margem para degradacao out-of-fit na faixa fresca. Invariante a offset e computado dentro da sub-faixa => (c)-robusto. Junto com r4 e o par que sustenta empiricamente a refutacao de H4 sem depender de MAE preditivo.",
+      "metrica": "r2CandidatoT1",
+      "comparador": ">=",
+      "observado": 0.9648744085727582,
+      "alvo": 0.75,
+      "passou": true,
+      "falhaRelativa": 0
+    },
+    {
+      "id": "r7",
+      "descricao": "Erro de contagem carrega a oscilacao, sub-faixa T2: R^2 detrended de E* em T2 >= 0.75, mesma definicao de r6. Segunda faixa disjunta (Artigo 3.3). A estabilidade T1~T2 (N-002: patamar plano 0.986->0.982->0.987) e a evidencia da 'taxa prevista pelo proprio modelo' (patamar constante) exigida pelo Artigo 3.3 para uma relacao de carregamento. (c)-robusto.",
+      "metrica": "r2CandidatoT2",
+      "comparador": ">=",
+      "observado": 0.966562828929572,
+      "alvo": 0.75,
+      "passou": true,
+      "falhaRelativa": 0
+    },
+    {
+      "id": "r8",
+      "descricao": "Escada de escalas (Artigo 3.3), faixa disjunta T1: MAE do candidato <= 0.8x MAE do nulo em T1. Vitoria preditiva na 1a das 2 faixas disjuntas. Herda a ressalva (c) de r1 (MAE cru confundido por extrapolacao de tendencia comum); mantido no piso 0.8 pela mesma razao de r1.",
+      "metrica": "maeCandidatoT1",
+      "comparador": "<=",
+      "observado": 0.000006525839415766753,
+      "alvo": 0.000006244333984933562,
+      "passou": false,
+      "falhaRelativa": 0.0450817383426979
+    },
+    {
+      "id": "r9",
+      "descricao": "Escada de escalas (Artigo 3.3), faixa disjunta T2: MAE do candidato <= 0.8x MAE do nulo em T2. Vitoria na 2a faixa disjunta; r8 E r9 juntas satisfazem 'vale em >=2 faixas disjuntas'. Mesma ressalva (c).",
+      "metrica": "maeCandidatoT2",
+      "comparador": "<=",
+      "observado": 0.00001002478066497589,
+      "alvo": 0.000013694699461508693,
+      "passou": true,
+      "falhaRelativa": 0
+    },
+    {
+      "id": "r10",
+      "descricao": "Distribuicao nula Cramer (Artigo 3.2): percentil da vantagem preditiva real (1 - MAE_cand/MAE_nulo) na faixa de teste limpa >= 99, contra >=1000 replicas do gerador gerarSequenciaCramer, com li/E/E*/gap/restante/O RECALCULADOS coerentemente sobre cada replica pelo MESMO pipeline (fecha B2 de P-002). Nome de metrica PROPRIO (nao reaproveitar percentilContraNulos* de research:nulos, que mede o coeficiente c de 2a ordem - estatistica distinta). Este portao e PARCIALMENTE (c)-robusto: o vies de extrapolacao de tendencia e comum a real e replicas e cancela em parte no percentil.",
+      "metrica": "percentilVantagemContraNulosCramer",
+      "comparador": ">=",
+      "observado": 65.3,
+      "alvo": 99,
+      "passou": false,
+      "falhaRelativa": 0.34040404040404043
+    },
+    {
+      "id": "r11",
+      "descricao": "Distribuicao nula Paridade (Artigo 3.2, 2o modelo distinto): mesmo percentil da vantagem preditiva real >= 99 contra >=1000 replicas de gerarSequenciaParidade, mesmo pipeline recalculado. r10 E r11 exigidas em conjunto (Artigo 3.2 pede >=2 nulos distintos). Fecha B2 igual a r10.",
+      "metrica": "percentilVantagemContraNulosParidade",
+      "comparador": ">=",
+      "observado": 45.9,
+      "alvo": 99,
+      "passou": false,
+      "falhaRelativa": 0.5363636363636364
+    },
+    {
+      "id": "r12",
+      "descricao": "Guarda numerica (Artigo 4.1): rmsOscilacaoTeste >= sinalMinimoPromovivel (=1000x o erro de float) medido por research:oraculo na PROPRIA faixa 10^6..10^7 (nao reaproveitar a execucao de 10^6). maxErroRelFloat e sinalMinimoPromovivel conferidos como saidas do objeto 'metricas' de pesquisa-oraculo-exato.js (linhas 125-131). O alarme do Artigo 4.2 (divergencia float vs Kahan, maxDivergenciaFloatKahan) NAO e regra mecanica de proposito - a constituicao manda 'pausar ate diagnostico' (juizo nao-escalar), lido do relatorio do oraculo.",
+      "metrica": "rmsOscilacaoTeste",
+      "comparador": ">=",
+      "observado": 0.00001852220808721017,
+      "alvo": 9.660298340606008e-13,
+      "passou": true,
+      "falhaRelativa": 0
+    },
+    {
+      "id": "r13",
+      "descricao": "Falsificador barato de sinal (adicionado pelo revisor): bCandidatoCalibrado < 0. Predicao arriscada e verificavel da literatura (L-004): como li>pi em toda a faixa (E<0) e o produto de Mertens fica abaixo de e^-gamma/ln x, o coeficiente de E* na calibracao deve ser NEGATIVO (N-002 [B]: correlacao detrended de E* com O = -0.32). Um b >= 0 sinaliza erro de implementacao ou mecanismo diferente do suposto e deve BLOQUEAR (b positivo contra alvo 0 da falha relativa >>0.25 => REFUTADO, pela escala 1e-15 do motor). Sinal so e reproduzivel com a convencao de li cravada acima. b e robustamente ~O(1) negativo, sem risco de flip por ruido.",
+      "metrica": "bCandidatoCalibrado",
+      "comparador": "<",
+      "observado": -0.00006770588770376832,
+      "alvo": 0,
+      "passou": true,
+      "falhaRelativa": 0
+    }
+  ]
+}

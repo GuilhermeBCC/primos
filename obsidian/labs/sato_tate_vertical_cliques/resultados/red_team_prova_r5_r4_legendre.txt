@@ -1,0 +1,17 @@
+﻿[VALIDACAO]
+hipotese: red team linha a linha da prova candidata R5=(p-4)R4 via Legendre
+arquivo_teorico: teorias/prova_r5_r4_via_legendre_lambda_v1_beta.md
+arquivo_teste: validacoes/red_team_prova_r5_r4_legendre.py
+entrada: bijecao lambda/u, pesos, Mobius, omitidos, cubico e normalizacao S4/S5
+nivel_rigor: R2 beta
+
+p=13 falhas=0
+p=17 falhas=0
+p=29 falhas=0
+p=37 falhas=0
+p=41 falhas=0
+p=53 falhas=0
+
+resultado_obtido: nenhum erro encontrado nos lemas auditados
+status: PASSOU_COMO_RED_TEAM
+observacoes: auditoria computacional nao substitui revisao formal humana; escopo p<=53 para lemas locais e p<=37 para S4/S5 direto

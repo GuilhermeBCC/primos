@@ -1,0 +1,28 @@
+[VALIDACAO]
+hipotese: orbitas setimas de tamanho 8 podem ser diagnosticadas por familias baseline e fator p-5
+arquivo_teorico: teorias/diagnostico_setimas_tamanho8_c4_gamma_v1.md
+arquivo_teste: validacoes/diagnostico_setimas_tamanho8_c4_gamma.py
+entrada: 6 representantes de tamanho 8 de resultados/classificacao_setima_c4_gamma.csv
+criterio_sucesso: avaliar orbitas, testar baseline conservador, fator p-5 e holdout p=53
+nivel_rigor: R1/R2 computacional local
+
+train_primes=[13, 17, 29, 37, 41]
+holdout_primes=[53]
+orbitas_tamanho8=6
+familias_por_vetor_treino=3
+histograma_familias_baseline={'-6(p-5)': 2, '3(p-3)(p-5)': 1, 'SEM_AJUSTE_BASELINE': 3}
+orbitas_com_baseline=3
+orbitas_sem_baseline=3
+holdout_failures=[]
+pminus5_failures=['C7_076', 'C7_079', 'C7_108']
+
+[FAMILIAS_POR_VETOR]
+classes=['C7_076', 'C7_079', 'C7_108'] valores_train=(-48, 312, -912, 2112, -600)
+classes=['C7_001', 'C7_075'] valores_train=(-48, -72, -144, -192, -216)
+classes=['C7_083'] valores_train=(240, 504, 1872, 3264, 4104)
+
+[RESUMO]
+status_global: PASSOU
+resultado_obtido: diagnostico das 6 orbitas setimas de tamanho 8 salvo em CSV
+limite_da_validacao: baseline conservador; orbitas sem ajuste nao sao familia nova provada; nao valida X_k nem W_3
+proximo_passo: consolidar diagnostico setimo por tamanhos antes de qualquer subtotal setimo

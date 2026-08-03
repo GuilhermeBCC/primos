@@ -1,5 +1,12 @@
 # Lab 23: Ponte de Langlands Geométrica — Convergência Teórica e Aritmética
 
+> **Escopo corrigido em 2026-07-26.** O ataque a `W₃(p)` (H-001…H-007, 23
+> validações, teoria Siegel/Hecke) saiu daqui para
+> [`../sato_tate_vertical_cliques/w3_langlands/`](../sato_tate_vertical_cliques/w3_langlands/),
+> porque `W₃` é o resíduo de `c₆(P_p)` e pertence àquele lab. **Este lab mantém o
+> escopo conceitual:** Gaitsgory, decategorificação de Hecke Eigensheaves, a
+> Rosetta Stone e o mapa de convergência F-01…F-09.
+
 > **Criado**: 30 Mai 2026
 > **Objetivo**: Explorar, formalizar e validar computacionalmente a unificação das fronteiras (F-01 a F-09) e objetivos (O-01 a O-06) sob o framework da Conjectura de Langlands Geométrica (Gaitsgory et al., 2024).
 > **Foco Principal**: Decategorificação de Hecke Eigensheaves, escada de representações de Galois ($c_k$ cliques) e fatoração de Hecke para L-functions.

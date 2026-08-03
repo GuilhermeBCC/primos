@@ -1,0 +1,1493 @@
+arXiv:1404.7716v5  [math.CO]  14 Feb 2020
+ON HIGHL Y REGULAR STRONGL Y REGULAR GRAPHS
+CHRISTIAN PECH
+Abstract. In this paper we unify several existing regularity conditio ns for graphs, including
+strong regularity, k-isoregularity, and the t-vertex condition. W e develop an algebraic composi-
+tion/decomposition theory of regularity conditions.
+Using our theoretical results we show that a family of non ran k 3 graphs known to satisfy
+the 7-vertex condition fulﬁlls an even stronger condition, (3, 7)-regularity (the notion is deﬁned
+in the text).
+Derived from this family we obtain a new inﬁnite family of non rank 3 strongly regular graphs
+satisfying the 6-vertex condition. This strengthens and ge neralizes previous results by Reichard.
+1. Introduction
+Strongly regular graphs (srgs) are simple regular graphs with the p roperty that the number
+of common neighbors of a pair of distinct vertices depends only on wh ether the two vertices are
+connected by an edge or not. Originally introduced by R. C. Bose in [4], they are one of the
+central notions of modern algebraic graph theory. Small examples include the pentagon, the
+Petersen graph, triangular graphs, the Clebsch graph,. . . (A. E. Brouwer maintains a list of known
+small examples at [5]). Srgs arise, e.g. as orbital graphs of permuta tion groups of rank three (such
+srgs are usually called rank 3 graphs or 2 -homogeneous graphs ). Thanks to the classiﬁcation of
+ﬁnite simple groups, all rank 3 graphs are known by now (cf. [2, 25, 31]). However, by no means all
+srgs arise in this way. In fact strongly regular graphs exist in such a n abundance that nowadays a
+complete classiﬁcation up to isomorphism seems hopeless (cf. [12,3 5,44]). In order to single out the
+more interesting specimen it is necessary to impose stronger regula rity conditions. One possible
+such regularity condition is the so-called t-vertex condition that was introduced by D. G. Higman
+in [19] (cf. also [18]). A graph is said to fulﬁll the t-vertex condition if the number of subgraphs
+with at most t vertices of a given isomorphism type over a ﬁxed pair of vertices dep ends only
+on whether or not the vertices are connected by an edge or wheth er they are equal. Thus the t-
+vertex condition is in fact a class of regularity conditions parameter ized by t which generalizes the
+regularity conditions of strongly regular graphs. In particular, th e srgs are precisely the graphs
+that fulﬁll the 3-vertex condition. Clearly, all rank 3 graphs satisf y the t-vertex condition for
+arbitrary t. Of special interest are non-rank 3 graphs that satisfy the t-vertex condition for some
+t > 3. The smallest examples for t = 4 have order 36 (cf. [28]). As non-rank 3 srgs with the
+t-vertex condition for t > 3 appear to be very rare, there has been an ongoing research eﬀo rt to
+discover new examples and to understand their nature (cf. [21, 22 , 26, 28, 39, 41]).
+Another class of regularity conditions strengthening strong regu larity is k-isoregularity. A
+graph is said to be k-isoregular if for every set S of at most k vertices the number of common
+neighbors of the elements of S depends only on the isomorphism type of the subgraph induced by
+S. The srgs are precisely the 2-isoregular graphs. In the same way t hat the t-vertex condition is a
+combinatorial approximation of 2-homogeneity, k-isoregularity is a combinatorial approximation
+of k-homogeneity. The notion of k-isoregularity has its origins in works by J. M. J. Buczak,
+Ja. Ju. Gol’fand, and M. Klin ([6, 17]).
+For a comprehensive overview on the history and the literature rela ted to the t-vertex condition
+and to k-isoregularity we refer to Section 9 of Reichard’s [41].
+2010 Mathematics Subject Classiﬁcation. 05E30 (51E12).
+Key words and phrases. strongly regular graphs, invariants, k-isoregularity, t-vertex condition, partial quadran-
+gles, generalized quadrangles, partial linear spaces.
+1
+
+2 CH. PECH
+Every 5-isoregular ﬁnite graph is homogeneous (cf. [8]), i.e. every is omorphism between sub-
+graphs extends to an automorphism. Similarly, it was conjectured b y M. Klin (cf. [11]) that there
+is a number t0 such that an srg is 2-homogeneous if and only if it satisﬁes the t0-vertex condition.
+In order to prove or refute this conjecture it is necessary to hav e good methods for observing
+whether or not a given graph fulﬁlls the t-vertex condition. Already in [18] Hestenes and Higman
+noticed that in order to verify the 4-vertex condition it is enough to test it just for two types of
+subgraphs. More results on how to simplify the testing of the t-vertex condition were given by
+A. V. Ivanov and S. Reichard [22, 39].
+In this paper we develop a general theory of regularity conditions a pplicable, in principle, to
+many categories of combinatorial objects. This leads us to new crit eria for the t-vertex condition
+and for ( k, t)-regularity (a regularity condition that strengthens the concep t of k-isoregularity in
+the same way as the t-vertex condition strengthens the concept of 2-isoregularity).
+Using our theory, we show that the point graphs of partial quadra ngles (in the sense of [7])
+fulﬁll the 5-vertex condition (cf. Theorem 5.5). Moreover, we sho w that if the point graph of
+a partial quadrangle is 3-isoregular, then it is (3 , 7)-regular (cf. Theorem 5.14). In particular,
+the point graphs of generalized quadrangles of order ( q, q2) are (3 , 7)-regular (this strengthens a
+recent result by S. Reichard [41] stating that the point graphs of G Q(q, q2) satisfy the 7-vertex
+condition). As a consequence we obtain that the point graphs of pa rtial quadrangles of order
+(s, t, µ) = ( q − 1, q2, q2 − q) satisfy the 6-vertex condition (cf. Corollary 5.16).
+In this paper problems from algebraic graph theory are treated us ing methods from category
+theory. While the paper is written in a mostly self-contained manner, it may be helpful to have
+some standard literature from both ﬁelds at hand. A modern sourc e for algebraic graph theory is
+[16]. For notions from category theory we refer to the classics [3, 3 2]. Finally, for a recent survey
+on homogeneous structures we refer to [33].
+2. Preliminaries
+Let us start by ﬁxing some notations: A graph is a pair ( V, E) where V is a ﬁnite set of
+vertices and E ⊆
+(V
+2
+)
+is a set of undirected edges. If Γ is a graph, then by V (Γ) we denote the
+vertex set and by E(Γ) we denote the edge set of Γ. If M ⊆ V (Γ), then by Γ( M ) we denote the
+subgraph of Γ induced by M . As usual, the order of a graph is the number of its vertices and the
+valency of a vertex is the number of its neighbors. A graph Γ for which E(Γ) =
+(V (Γ)
+2
+)
+is called a
+complete graph. A complete graph of order n is denoted by Kn. The complement of a graph Γ is
+(V (Γ),
+(V (Γ)
+2
+)
+\E(Γ)). It is denoted by Γ.
+The class of all graphs can be naturally equipped with a concept of ho momorphisms: A graph
+homomorphism (or short: homomorphism) from a graph Γ 1 to a graph Γ 2 is a function f : V (Γ1) →
+V (Γ2) with the property that for each {v, w} ∈ E(Γ1) we have that {f (v), f(w)} ∈ E(Γ2). A one-
+to-one homomorphism f : Γ 1 → Γ2 is called an embedding if for all {v, w} ∈
+(V (Γ1)
+2
+)
+: {v, w} ∈
+E(Γ1) ⇐ ⇒ { f (v), f(w)} ∈ E(Γ2).
+Following the tradition of category theory (and conﬂicting with part s of the tradition of algebraic
+graph theory), whenever f : A → B, and g : B → C, then the composition of f and g is a morphism
+from A to C that is denoted by g ◦ f . That is, we use the intuition that morphisms are functions
+that are applied to elements of their domain from the left, so that ( f ◦ g)(x) = f (g(x)).
+Next we introduce the main construction principle of graphs relevan t for this paper. It has a
+combinatorial and a category theoretic dimension. Let us start wit h the category theoretic one:
+Deﬁnition 2.1. Let ∆, Θ 1, Θ 2 be graphs and let f1 : ∆ → Θ1, f2 : ∆ → Θ2 be homomorphisms.
+A compatible cocone of ( f1, f2) is a pair ( g1, g2) where g1 : Θ 1 → Θ, g2 : Θ 2 → Θ for some graph
+Θ, such that the following diagram commutes:
+(1)
+Θ1 Θ
+∆ Θ 2
+g1
+f1
+f2
+g2
+
+ON HIGHLY REGULAR STRONGLY REGULAR GRAPHS 3
+(g1, g2) is called a limiting cocone of ( f1, f2) if for any other compatible cocone ( h1, h2) of ( f1, f2)
+where h1 : Θ 1 → Γ, h2 : Θ 2 → Γ there exists a unique homomorphism k : Θ → Γ such that the
+following diagram commutes:
+Γ
+Θ1 Θ
+∆ Θ 2
+g1
+h1
+k
+f1
+f2
+g2
+h2
+In that case the diagram (1) is called a pushout square .
+For us, only the special case when ( f2, f2) is a pair of embeddings is of interest. In this case, for
+every limiting cocone ( g1, g2) of ( f1, f2) we have that g1 and g2 are embeddings, too. A concrete
+construction of limiting cocones of pairs of embeddings in the catego ry of graphs goes as follows:
+Construction. Let f1 : ∆֒→Θ1, f2 : ∆֒→Θ2 be embeddings. Let ˜Θ be the disjoint union of
+Θ1 and Θ 2. Let θ ⊆ V ( ˜Θ)2 be the smallest equivalence relation that contains {(f1(v), f2(v)) |v ∈
+V (∆)}. Let Θ := ˜Θ/θ (vertices of Θ are equivalence classes of θ and two classes are connected
+by an edge if some representatives of the classes are connected b y an edge in ˜Θ). Finally, let
+g1 : Θ 1֒→Θ and g2 : Θ 2֒→Θ be given by g1 : v ↦→ [v]θ, g2 : w ↦→ [w]θ. Then ( g1, g2) is a limiting
+cocone for ( f1, f2).
+Note that θ has equivalence classes of size ≤ 2. One can imagine that Θ is obtained by glueing
+Θ1 and Θ 2 together at a copy of ∆, which is marked in Θ 1 and Θ 2 through f1 and f2, respectively.
+This construction is also known under the name graph amalgamation, ﬁbered sum or amalgamated
+free sum (cf. [32, 36]).
+Example 2.2. Consider the following three graphs:
+∆ : x y Θ1 :
+u1 u2
+u3
+Θ2 :
+v1 v2
+v3 v4
+Deﬁne f1 : ∆֒→Θ1 and f2 : ∆֒→Θ2 according to
+f1 : x ↦→ u1, y ↦→ u2; f2 : x ↦→ v3, y ↦→ v4.
+According to the construction of amalgamated free sums we have V (Θ) = ( V (Θ1) ˙∪ V (Θ2))/θ,
+where θ is the equivalence relation on V (Θ1) ˙∪ V (Θ2) generated by
+{(f1(x), f2(x)), (f1(y), f2(y))} = {(u1, v3), (u2, v4)}.
+In other words, V (Θ) = {{u1, v3}, {u2, v4}, {u3}, {v1}, {v2}}, and Θ is given by
+Θ :
+{v1} {v2}
+{u1, v3} {u2, v4}
+{u3}
+3. Graph types and regularity conditions
+The t-vertex condition arises from a local invariant of pairs of vertices o f a graph. Let Γ = ( V, E)
+be a graph and let ( x, y) ∈ V 2. We consider all induced subgraphs of Γ that contain x and y and
+that have order ≤ t. Two such subgraphs are said to be of the same type if they are isom orphic by
+an isomorphism that ﬁxes x and y. The possible types of subgraphs correspond to all isomorphism
+
+4 CH. PECH
+classes of graphs of order ≤ t with a pair of distinguished vertices. To the pair ( x, y) ∈ V 2 we
+may associate a function ϕ x,y from the types to the natural numbers that maps every type to
+the number of induced subgraphs of Γ that contain x and y and that are of this type. Graphs
+where the function ϕ x,y does not depend directly on the pair ( x, y) but only on whether x = y or
+{x, y} ∈ E or {x, y} ∈
+(V
+2
+)
+\E, are said to fulﬁll the t-vertex condition . In the following we give
+an equivalent deﬁnition of the t-vertex condition using the language of category theory.
+3.1. Basic deﬁnitions.
+Deﬁnition 3.1. A graph type T is a triple (∆ , ι,Θ) where ∆ and Θ are graphs and ι: ∆֒→Θ is
+an embedding. The order of T is the pair ( n, m) where n is the order of ∆ and m is the order of
+Θ. The graphs ∆ and Θ are called base graph and underlying graph of T, respectively.
+Example 3.2. Consider the following graphs:
+∆ : a1 a2 Θ :
+b1 b2
+b3 b4
+ι: ∆֒→Θ shall be given by ι: a1 ↦→ b1, a2 ↦→ b2. Then T = (∆ , ι,Θ) is a graph type of order
+(2, 4).
+For given graph types T1 = (∆1, ι1, Θ1) and T2 = (∆ 2, ι2, Θ2) a morphism from T1 to T2 is pair
+(f, g) of graph homomorphisms such that f : ∆ 1 → ∆2, g : Θ 1 → Θ2 and such that the following
+diagram commutes.
+∆2 Θ2
+∆1 Θ1
+ι1
+ι1
+f g
+With this choice of morphisms graph types form a category. In part icular, there is a natural
+concept of isomorphism between graph types.
+Remark 3.3. When we depict a graph type T = (∆, ι,Θ), we prefer a more compact representation,
+than in Example 3.2. We draw a picture of Θ. Then we mark ι(v) in black, for all v ∈ V (∆).
+Clearly, this determines the graph type up to isomorphism. For insta nce, the graph type from
+Example 3.2 is depicted as follows:
+T :
+In case it is not implied otherwise by the context, we always assume th at the base graph ∆ is an
+induced subgraph of Θ and that the embedding ι is the identical embedding.
+A ﬁrst observation about the category of graph types is:
+Lemma 3.4. Given natural numbers m and n such that m ≤ n, there are just ﬁnitely many
+isomorphism classes of graph types of order (m, n).
+Proof. There are just ﬁnitely many (say, k) unlabeled graphs of order n. Moreover, every graph
+of order n accounts for at most
+(n
+m
+)
+graph types of order ( m, n), up to isomorphism. Hence, there
+are at most k
+(n
+m
+)
+isomorphism classes of graph types of order ( m, n). □
+Deﬁnition 3.5. Let T = (∆ , ι,Θ) be a graph type, let Γ be a graph, and let κ : ∆֒→Γ be an
+embedding. An embedding ˆκ : Θ֒→Γ is called an extension of κ along ι if the following diagram
+commutes:
+Θ Γ
+∆
+ˆκ
+κι
+
+ON HIGHLY REGULAR STRONGLY REGULAR GRAPHS 5
+The number of all extensions of κ along ι is denoted by #(Γ , T, κ). If ∆ embeds into Γ and if
+for every pair of embeddings κ, κ ′: ∆֒→Γ we have #(Γ , T, κ) = #(Γ , T, κ′), then this number is
+denoted by #(Γ , T). In case that ∆ does not embed into Γ, we deﬁne #(Γ , T) := 0. In both cases
+Γ is called T-regular.
+Example 3.6. Let us consider the complement graph Γ 1 of the Petersen graph:
+Γ1 : 1
+6
+2
+7
+3
+8
+4
+9
+5
+10
+Take the graph type from Example 3.2. Let us ﬁx an embedding κ : ∆֒→Γ1, say, κ : a1 ↦→ 1, a2 ↦→
+2. The joint neighbors of 1 and 2 in Γ 1 are 4, 6, 7, and 8. These vertices induce a 4-cycle. Thus,
+there are exactly eight extensions of κ along ι, namely
+ˆκ 1 : b1 ↦→ 1, b2 ↦→ 2, b3 ↦→ 4, b4 ↦→ 6, ˆκ 2 : b1 ↦→ 1, b2 ↦→ 2, b3 ↦→ 6, b4 ↦→ 4,
+ˆκ 3 : b1 ↦→ 1, b2 ↦→ 2, b3 ↦→ 4, b4 ↦→ 8, ˆκ 4 : b1 ↦→ 1, b2 ↦→ 2, b3 ↦→ 8, b4 ↦→ 4,
+ˆκ 5 : b1 ↦→ 1, b2 ↦→ 2, b3 ↦→ 6, b4 ↦→ 7, ˆκ 6 : b1 ↦→ 1, b2 ↦→ 2, b3 ↦→ 7, b4 ↦→ 6,
+ˆκ 7 : b1 ↦→ 1, b2 ↦→ 2, b3 ↦→ 7, b4 ↦→ 8, ˆκ 8 : b1 ↦→ 1, b2 ↦→ 2, b3 ↦→ 8, b4 ↦→ 7.
+In particular, we observe that #(Γ 1, T, κ) = 8. Since the automorphism group of Γ 1 is a rank 3
+group, this number does not depend on the particular choice of κ. In other words, Γ 1 is T-regular
+with #(Γ 1, T) = 8.
+Let us now consider the Shrikhande graph Γ 2:
+Γ2 : 1 9
+2
+10
+3
+11
+4
+12
+513
+6
+14
+7
+15
+8
+16
+consider the embedding κ : ∆֒→Γ2 given by κ : a1 ↦→ 1, a2 ↦→ 9. The joint neighbors of 1 and 9
+are 10 and 16, respectively. These two vertices are connected by an edge. Hence there are exactly
+
+6 CH. PECH
+two extensions of κ along ι, namely
+ˆκ 1 : b1 ↦→ 1, b2 ↦→ 9, b3 ↦→ 10, b4 ↦→ 16, ˆκ 2 : b1 ↦→ 1, b2 ↦→ 9, b3 ↦→ 16, b4 ↦→ 10.
+Thus, we have that #(Γ 2, T, κ) = 2. However, if we consider κ ′: ∆֒→Γ2 given by κ ′: a1 ↦→
+1, a2 ↦→ 5, then the two joint neighbors 3 and 7 of 1 and 5 are not connected by an edge in Γ 2.
+Consequently, there is no extension of κ ′ along ι in Γ 2. In other words, #(Γ 2, T, κ′) = 0. It follows
+that the Shrikhande graph is not T-regular.
+Remarks 3.7. • If T = (∆ , ι,Θ) is a graph type of order (0 , n), and if Γ is an arbitrary graph,
+then Γ is T-regular. In this case #(Γ , T) is equal to the number of subgraphs of Γ isomorphic
+to Θ.
+• If T = (∆, ι,Θ) is a graph type of order ( n, n), and if Γ is an arbitrary graph, then Γ is T-regular.
+In this case #(Γ , T) ∈ { 0, 1}. It is 1 if Γ has a subgraph isomorphic to Θ and 0 otherwise.
+• If T1 and T2 are isomorphic graph types, then every graph Γ that is T1-regular, is also T2-regular.
+Moreover, in this case we have #(Γ , T1) = #(Γ , T2).
+• A concept equivalent to T-regularity, but in the category of complete colored graphs, was in tro-
+duced and studied by S. Evdokimov and I. Ponomarenko in [10] in relat ion with the t-vertex
+condition for association schemes.
+A simple but important observation is:
+Lemma 3.8. Let Γ be T-regular for T = (∆, ι,Θ). Then Γ is T-regular, where T := (∆, ι,Θ).
+Proof. Clear. □
+Deﬁnition 3.9. Let m ≤ n be two natural numbers. We say that a graph Γ is
+• (=m, =n)-regular if it is T-regular for all graph types T of order ( m, n).
+• (=m, n)-regular if it is ( =m, =l)-regular for all m ≤ l ≤ n,
+• (m, =n)-regular if it is ( =k, =n)-regular for all k ≤ m,
+• (m, n)-regular if it is ( =k, n)-regular for all k ≤ m,
+The concept of ( m, n)-regularity is a combinatorial approximation of the notion of m-homo-
+geneity. Recall:
+Deﬁnition 3.10. A graph Γ is called m-homogeneous if every isomorphism between induced
+subgraphs of order at most m extends to an automorphism of Γ. It is called homogeneous if every
+isomorphism between ﬁnite induced subgraphs extends to an autom orphism.
+It is not hard to see that for every graph Γ of order n we have that m-homogeneity is equivalent
+to ( m, n)-regularity.
+Lemma 3.11. A graph Γ satisﬁes the t-vertex condition if and only if it is (2, t)-regular.
+Proof. Clear. □
+3.2. Composition of graph types.
+Deﬁnition 3.12. Let T1 = (∆ 1, ι1, Θ1) and T2 = (∆ 2, ι2, Θ2) be graph types, and let e : ∆ 2֒→Θ1.
+Let Λ be a graph, λ 1 : Θ 1֒→Λ, λ 2 : Θ 2֒→Λ such that the following is a pushout square
+(cf. Deﬁnition 2.1):
+Θ2 Λ
+∆2 Θ1
+λ2
+ι2
+e
+λ1
+Then the graph type (∆ 1, λ1 ◦ ι1, Λ) is called the free sum of T1 and T2 with respect to e. It is
+denoted by T1 ⊕ e T2.
+Remark 3.13. The following picture illustrates the construction of a free sum of ty pes:
+
+ON HIGHLY REGULAR STRONGLY REGULAR GRAPHS 7
+T1 T2 T1 ⊕ e T2
+In the picture on the left we see T1. In the picture in the middle we see T2, and how ∆ 2 is
+embedded by e into Θ 1. In the picture on the right we see how Θ 1 and Θ 2 are glued together
+along ∆ 2, to obtain Λ. Now, ∆ 1 still naturally embeds into Λ and we obtain the free sum of the
+types with respect to e.
+Example 3.14. Let us consider the graph types T1 = (∆ 1, ι1, Θ1) and T2 = (∆ 2, ι2, Θ2) given
+by the following pictures:
+T1 :
+x y
+z
+T2 :
+u v
+w
+Let e : ∆ 2֒→Θ1 be given by
+e : u ↦→ z, v ↦→ y
+To obtain the free sum of T1 and T2 with respect to e, we have to take the disjoint union of Θ 1
+and Θ 2, and to identify u with z and v with y. We end up with the graph Λ in the following
+picture:
+Λ :
+{x} {y, v}
+{z, u} {w}
+Finally, we have T1 ⊕ e T2 = (∆1, ι,Λ), where ι: ∆ 1֒→Λ is given by ι: x ↦→ { x}, y ↦→ { y, v}. If we
+forget about the labelling, we obtain:
+T1 ⊕ e T2 :
+3.3. Decomposition of graph types.
+Deﬁnition 3.15. Let T, T2 be graph types. We say that T is T2-reducible if T ∼
+= T1 ⊕ e T2 for
+some T1 ≇ T and for some e.
+Remark 3.16. With the notions from above T = (∆ , ι,Θ) is T2-reducible if and only if the set
+V (Θ) can be decomposed as a disjoint union of subsets M1, M2, and M3, such that
+(1) im( ι) ⊆ M1 ∪ M3,
+(2) M2 ̸= ∅
+(3) there are no edges in Θ between vertices from M1 and vertices from M2,
+(4) T′
+2 := (Θ(M3), ι′, Θ(M2 ∪ M3)) ∼
+= T2 (here ι′ denotes the identical embedding).
+M2
+M3
+M1
+In this case, we have T1 = (∆, ι,Θ(M1 ∪ M3)) and T ∼
+= T1 ⊕ e T′
+2, where e is the identical embedding
+of M3 into M1 ∪ M3.
+
+8 CH. PECH
+Remark 3.17. In Example 3.14, T1 ⊕ e T2 is T2-reducible. Beware that there are some degenerate
+forms of reducibility that we need to take care of: Every graph typ e T = (∆, ι,Θ) is T-reducible,
+since T ∼
+= T∆ ⊕ 1∆ T, where T∆ = (∆ , 1∆, ∆) (here 1 ∆ denotes the identity on V (∆)). Note that
+whenever T ∼
+= T′ ⊕ e T for some T′ and some e, then T′ ∼
+= T∆ and e is an isomorphism of ∆ to the
+base-graph of T′.
+Deﬁnition 3.18. A graph type T is called ( m, n)-irreducible if whenever T ∼
+= T1 ⊕ e T2 for a graph
+type T1 and a graph type T2, where T2 is of order ( k, l) with k ≤ m and l ≤ n, then we already
+have T ∼
+= T1 or T ∼
+= T2. Otherwise, we call T (m, n)-reducible
+Remark 3.19. A graph type T is ( m, n)-reducible if and only if it is T′-reducible, for some graph
+type T′ of order ( k, l), where k ≤ m and l ≤ n, such that T′ ≇ T .
+Example 3.20. Consider the following graph type of order (1 , 4):
+x y
+u v
+It is (2 , 4)-reducible, since
+x y
+u v
+∼
+=
+x y ⊕ e
+x′ y′
+u v
+Moreover, the graph type
+x y
+u v
+of order (2 , 4) is (2 , 3)-reducible (and hence also (2 , 4)-reducible), because
+x y
+u v
+∼
+= x y
+u
+⊕ e
+x′ y′
+v
+In both examples, e : x′ ↦→ x, y′ ↦→ y.
+In the following it is our goal to link the concept of ( m, n)-reducibility to classical graph-
+theoretical terms.
+Deﬁnition 3.21. Let T = (∆ , ι,Θ) be a graph type of order ( m, n). Suppose Θ = ( T, E ). Let
+S ⊆ T be the image of ι. Then we deﬁne Cl( T) to be the graph with vertex set T and with edge
+set E ∪
+(S
+2
+)
+.
+Example 3.22.
+T :
+Cl(T) :
+Recall that a graph Γ is called k-decomposable if there exists a k-element set of vertices
+whose deletion makes the graph disconnected. Moreover, Γ is called (k + 1)-connected if it is
+l-indecomposable, for all l ∈ { 0, . . . , k }.
+
+ON HIGHLY REGULAR STRONGLY REGULAR GRAPHS 9
+Lemma 3.23. Let m + 2 ≤ n. A graph type T = (∆, ι,Θ) of order (m, n) is (m, n)-irreducible if
+and only if Cl(T) is (m + 1)-connected.
+Proof. “⇐ :” Suppose that T = (∆ , ι,Θ) is ( m, n)-reducible. Then T is T′-reducible for some
+graph type T′ of order ( k, l), where k ≤ m and l ≤ n, such that T′ ≇ T (cf. Remark 3.19). Let us
+ﬁx some such graph type T′. Like in Remark 3.16 we may decompose V (Θ) as a disjoint union
+of subsets M1, M2, M3, such that im( ι) ⊆ M1 ∪ M2, M2 ̸= ∅, there are no edges in Θ between
+vertices from M1 and M2, and such that T′ ∼
+= T′′ := (Θ( M3), ι′′, Θ(M2 ∪ M3)), where ι′′ is the
+identical embedding. We claim that M1 cannot be empty. Suppose on the contrary that M1 = ∅.
+Then im( ι) ⊆ M3. Since |im(ι)| = m ≥ k and since |M3| = k, it follows that im( ι) = M3. Let ˜ι
+be the image-restriction of ι to Θ( M3). Then, evidently, the following diagram commutes:
+∆ Θ
+Θ(M3) Θ( M2 ∪ M3).
+ι
+˜ι ∼
+=
+=
+ι′′
+=
+In other words, (˜ι,1Θ) is an isomorphism from T to T′′, a contradiction.
+Now we observe that in Cl( T) there are still no edges between vertices from M1 and vertices from
+M2, since only edges between vertices in im( ι) ⊆ M1 are added in the course of the construction
+of Cl( T). Thus, removing the k vertices of M3 from Cl( T) makes the remainder disconnected. It
+follows that Cl( T) is k-decomposable. Consequently, Cl( T) is not ( m + 1)-connected.
+“⇒ :” Suppose that ˆΘ := Cl( T) is not ( m + 1)-connected. Then there exists some k ≤ m such
+that ˆΘ is k-decomposable. Thus, there exists pairwise disjoint subsets M1, M2, M3 of V ( ˆΘ), such
+that M1 ∪ M2 ∪ M3 = V ( ˆΘ), M1, M2 ̸= ∅, |M3|= k, and such that there are no edges in ˆΘ between
+vertices from M1 and vertices from M2. Thus, if M ⊆ V (Θ) denotes the image of ι, then we have
+M ⊆ M1 ∪ M3 or M ⊆ M2 ∪ M3. Without loss of generality assume that M ⊆ M1 ∪ M3. Let
+∆′ := Θ( M3), and let Θ ′ := Θ( M2 ∪ M3). Then, with T′ = (∆ ′, ι′, Θ′) (where ι′ is the identical
+embedding), we obtain that T is T′-reducible (cf. Remark 3.16). By construction we have that T′
+is of order ( k, l), where l = |M2 ∪ M3| < n . Thus T′ ≇ T . Consequently, T is ( m, n)-reducible
+(cf. Remark 3.19). □
+Example 3.24. The only 3-connected graph of order 4 is the complete graph K4. Thus, the only
+(2, 4)-irreducible graph types of order (2 , 4) are:
+3.4. The dominance quasiorder of graph types.
+Deﬁnition 3.25. Let T1 = (∆ 1, ι1, Θ1), T2 = (∆ 2, ι2, Θ2) be graph types. Then we deﬁne
+T1 ⪯ T2 (T2 dominates T1) if there exists a morphism ( f, g) : T2 → T1 such that f : ∆ 2 → ∆1 is
+an isomorphism and such that g : Θ 2 → Θ1 is surjective on vertices. If, in addition, g is not an
+isomorphism, then we write T1 ≺ T2.
+Lemma 3.26. The relation ⪯ deﬁnes a quasiorder on graph types. For ﬁnite graph types T1, T2
+we have T1 ∼
+= T2 if and only if T1 ⪯ T2 and T2 ⪯ T1.
+Proof. Clear. □
+Example 3.27. In the picture below the order diagram of the domination quasiorder of all graph
+types of order (2 , k) for 2 ≤ k ≤ 4 with base graph ∆ isomorphic to K2 can be found (in this
+diagram, a graph type T2 dominates a graph type T1 iﬀ T2 can be reached by an upwards-sloped
+
+10 CH. PECH
+path starting from T1).
+3.5. The type counting lemma. Now all preparations are made so that we can come to the
+central auxiliary result of this paper from which all other results de pend crucially. It is the place
+where algebraic graph theory meets category theory. Its proof critically depends on the universal
+property of amalgamated free sums.
+Lemma 3.28 (Type counting lemma) . Given a graph Γ and graph types T1 = (∆ 1, ι1, Θ1) and
+T2 = (∆2, ι2, Θ2). Let e : ∆ 2֒→Θ1 be an embedding. Then Γ is T1 ⊕ e T2-regular if
+(1) Γ is T1-regular,
+(2) Γ is T2-regular, and
+(3) Γ is T-regular for every T ≺ T1 ⊕ e T2.
+Before coming to the proof of the type counting lemma, we need to p repare a few auxiliary
+tools:
+Deﬁnition 3.29. Let Θ and Γ be graphs, and let h : Θ → Γ be a graph homomorphism. By Θ /h
+we denote the graph whose vertex set is V (Θ)/ ker h and whose edge set is given by
+E(Θ/h ) := {{M1, M2} | M1, M2 ∈ V (Θ/h ),
+{h(m1), h(m2)} ∈ E(Γ), for some m1 ∈ M1, and m2 ∈ M2}
+Lemma 3.30. Let h : Θ → Γ be a graph homomorphism. Then the natural mapping χ h : V (Θ) →
+V (Θ/h ) deﬁned by χ h : v ↦→ [v]ker h is a surjective graph homomorphism to Θ/h . Moreover, there
+is a unique graph embedding ˜h from Θ/h to Γ such that h = ˜h ◦ χ h.
+Proof. Straightforward. □
+Now we are ready to prove the type counting lemma. The reader is inv ited to study Exam-
+ple 3.31 in parallel:
+
+ON HIGHLY REGULAR STRONGLY REGULAR GRAPHS 11
+Proof of Lemma 3.28. Let us start by ﬁxing some notations. Suppose T1 ⊕ e T2 = (∆ 1, ι,Θ). Let
+λ 1, λ 2 be given such that the following is a pushout square:
+Θ2 Θ
+∆2 Θ1
+λ2
+ι2
+e
+λ1
+and such that ι = λ 1 ◦ ι1.
+For every compatible cocone ( µ 1, µ 2) of ( e, ι2), let us denote by hµ1,µ2 : Θ → Υ the unique
+homomorphism that makes the following diagram commutative:
+Υ
+Θ2 Θ
+∆2 Θ1
+λ2
+µ2
+hµ1 ,µ2
+ι2
+e
+λ1
+µ1
+By Lemma 3.30 we have that every hµ1,µ2 decomposes uniquely into the natural homomorphism
+χ µ1,µ2 : Θ → Θ/h µ1,µ2 and an embedding ˜hµ1,µ2 : Θ /h µ1,µ2֒→Υ.
+Let us deﬁne Tµ1,µ2 := (∆ 1, χ µ1,µ2 ◦ ι,Θ/h µ1,µ2 ). We claim that if µ 1 and µ 2 are embeddings,
+then Tµ1,µ2 is a graph type, that is, χ µ1,µ2 ◦ ι is an embedding. To see this, observe that
+˜hµ1,µ2 ◦ χ µ1,µ2 ◦ ι = hµ1,µ2 ◦ ι = hµ1,µ2 ◦ λ 1 ◦ ι1 = µ 1 ◦ ι1.
+Thus, since µ 1 ◦ ι1 and ˜hµ1,µ2 are embeddings, it follows that so is χ µ1,µ2 ◦ ι. Note that T1 ⊕ e T2
+dominates Tµ1,µ2, since (1 ∆1, χ µ1,µ2 ) : T1 ⊕ e T2 → Tµ1,µ2 , and since χ µ1,µ2 is surjective. Let us
+collect the graph types obtained in this way in a set T :
+T := {Tµ1,µ2 |(µ 1, µ 2) is a compatible cocone of ( e, ι2), and µ 1, µ 2 are embeddings }.
+Note that in the deﬁnition of T the compatible cocones ( µ 1, µ 2) of ( e, ι2) are not restricted to a
+ﬁxed codomain Υ. In particular they form a proper class and it is not c lear a priori that T is
+actually a set. Next we will prove the following claims:
+(A) T is a ﬁnite set.
+(B) Exactly one element of T , namely Tλ1,λ2, is isomorphic to T1 ⊕ e T2. In particular, all other
+elements of T are strictly dominated by T1 ⊕ e T2.
+About (A): Recall that for every compatible cocone ( µ 1, µ 2) of (e, ι2) we have Tµ1,µ2 = (∆ 1, χ µ1,µ2 ◦
+ι,Θ/h µ1,µ2 ). Let us analyze Θ /h µ1,µ2. According to Deﬁnition 3.29 its vertex set is V (Θ)/ ker hµ1,µ2 .
+Thus, the number of possible quotients Θ /h µ1,µ2 is bounded from above by Bn · 2(
+n
+2), where
+n = |V (Θ)| and where Bn denotes the n-th Bell number. Since χ µ1,µ2 ◦ ι: ∆ 1 → Θ/h µ1,µ2 is an
+embedding, it is in particular a function. Thus, the cardinality of T can be estimated from above
+by Bn ·2(n
+2) ·nm, where m = |V (∆1)|.
+About (B): First we note that Tλ1,λ2 ∈ T , since λ 1 and λ 2 are embeddings and since ( λ 1, λ2)
+is a limiting cocone for ( e, ι2). Clearly, hλ1,λ2 = 1 Θ. So ker hλ1,λ2 is the equality relation and
+Θ/h λ1,λ2 is obtained from Θ by renaming each vertex v to the singleton class {v} = [ v]ker hλ1,λ2 .
+In particular, χ λ1,λ2 : Θ → Θ/h λ1,λ2 is an isomorphism. Thus (1 ∆1, χ λ1,λ2) : T1 ⊕ e T2 → Tλ1,λ2 is
+an isomorphism, too. It remains to show that Tλ1,λ2 is the only element of T that is isomorphic
+to T1 ⊕ e T2: Suppose that Tµ1,µ2 = (∆ 1, χ µ1,µ2 ◦ ι,Θ/h µ1,µ2 ) is an element of T isomorphic to
+T1 ⊕ e T2. Then in particular, Θ /h µ1,µ2 is isomorphic to Θ. Since |V (Θ/h µ1,µ2 )| = |V (Θ)|, we
+have that ker hµ1,µ2 is the equality relation. Thus V (Θ/h λ1,λ2) = V (Θ/h µ1,µ2), and χ λ1,λ2 and
+χ µ1,µ2 coincide as functions. Moreover, since |E(Θ)|= |E(Θ/h µ1,µ2 )|, we obtain, that χ µ1,µ2 is an
+isomorphism. Consequently, Tµ1,µ2 = Tλ1,λ2 , which proves Claim (B).
+At this point it is essential to notice that T only depends on T1, T2, and e, but not on Γ.
+Let us ﬁx an embedding κ : ∆ 1 → Γ. Let µ 1 : Θ 1֒→Γ, µ 2 : Θ 2֒→Γ. Then ( µ 1, µ 2) is called a
+κ-compatible pair if
+
+12 CH. PECH
+a) µ 1 extends κ along ι1 (i.e. κ = µ 1 ◦ ι1),
+b) µ 2 extends µ 1 ◦ e along ι2 (i.e. µ 1 ◦ e = µ 2 ◦ ι2).
+Clearly, every κ-compatible pair is a compatible cocone for ( e, ι2). Thus, to every κ-compatible
+pair we can associate the graph type Tµ1,µ2 from T . Let us deﬁne
+Pκ := {(µ 1, µ 2) |(µ 1, µ 2) is a κ-compatible pair },
+Pκ,T := {(µ 1, µ 2) |(µ 1, µ 2) ∈ Pκ, Tµ1,µ2 = T}.
+In the following we will show that for every T = (∆1, ˜ι, ˜Θ) ∈ T there is a one to one correspondence
+between the elements of Pκ,T and the extensions of κ along ˜ι: Let T = (∆1, ˜ι, ˜Θ) ∈ T . Then there
+exists a compatible cocone ( ν1, ν2) of ( e, ι2), such that ν1 and ν2 are embeddings, and such that
+T = Tν1,ν2 . In particular, ˜ι = χ ν1,ν2 ◦ ι and ˜Θ = Θ /h ν1,ν2.
+Let ˆκ : ˜Θ֒→Γ be an extension of κ along ˜ι (i.e. κ = ˆκ ◦ ˜ι). Deﬁne µ [ˆκ]
+1 : Θ 1֒→Γ by µ [ˆκ]
+1 :=
+ˆκ ◦ χ ν1,ν2 ◦ λ 1 and µ [ˆκ]
+2 : Θ 2֒→Γ by µ [ˆκ]
+2 := ˆκ ◦ χ ν1,ν2 ◦ λ 2.
+Θ2 Θ ˜Θ Γ
+∆2 Θ1 ∆1.
+µ[ˆκ]
+2
+λ2 χν1 ,ν2 ˆκ
+e
+ι2 µ[ˆκ]
+1
+λ1 κ
+ι1
+We claim that ( µ [ˆκ]
+1 , µ [ˆκ]
+2 ) is a κ-compatible pair. First we note that µ [ˆκ]
+1 is an embedding, since
+˜hν1,ν2 ◦ (χ ν1,ν2 ◦ λ 1) = ν1 is an embedding and µ [ˆκ]
+2 is an embedding, since ˜hν1,ν2 ◦ (χ ν1,ν2 ◦ λ 2) = ν2
+is an embedding. Next we compute that
+µ [ˆκ]
+1 ◦ ι1 = ˆκ ◦ χ ν1,ν2 ◦ λ 1 ◦ ι1 = ˆκ ◦ χ ν1,ν2 ◦ ι = ˆκ ◦ ˜ι = κ,
+thus µ [ˆκ]
+1 extends κ along ι1, and
+µ [ˆκ]
+1 ◦ e = ˆκ ◦ χ ν1,ν2 ◦ λ 1 ◦ e = ˆκ ◦ χ ν1,ν2 ◦ λ 2 ◦ ι2 = µ [ˆκ]
+2 ◦ ι2,
+thus µ [ˆκ]
+2 extends µ [ˆκ]
+1 ◦ e along ι2 and the claim is proved.
+The next step is to show that the assignment ˆ κ ↦→ (µ [ˆκ]
+1 , µ [ˆκ]
+2 ) is a bijection.
+“injectivity”: Let ˆ κ 1 and ˆκ 2 be extensions of κ along ˜ι and suppose that ( µ [ˆκ1]
+1 , µ [ˆκ1]
+2 ) =
+(µ [ˆκ2]
+1 , µ [ˆκ2]
+2 ). Note that ˆ κ 1 ◦ χ ν1,ν2 is the unique mediating morphism from the limiting cocone
+(λ 1, λ2) to ( µ [ˆκ1]
+1 , µ [ˆκ1]
+2 ), and that ˆκ 2 ◦ χ ν1,ν2 is the unique mediating morphism from ( λ 1, λ2) to
+(µ [ˆκ2]
+1 , µ [ˆκ2]
+2 ). Since ( µ [ˆκ1]
+1 , µ [ˆκ1]
+2 ) = ( µ [ˆκ2]
+1 , µ [ˆκ2]
+2 ), we have ˆκ 1 ◦ χ ν1,ν2 = ˆκ 2 ◦ χ ν1,ν2. Since χ ν1,ν2 is
+surjective, we conclude ˆκ 1 = ˆκ 2.
+“surjectivity”: Let ( µ 1, µ 2) be any κ-compatible pair such that Tµ1,µ2 = T = Tν1,ν2. In
+particular, Θ /h µ1,µ2 = ˜Θ = Θ /h ν1,ν2 , and thus also χ µ1,µ2 = χ ν1,ν2 . We claim that ˜hµ1,µ2 is an
+extension of κ along ˜ι. Indeed, we may compute
+˜hµ1,µ2 ◦ ˜ι = ˜
+hµ1,µ2 ◦ χ ν1,ν2 ◦ ι = ˜hµ1,µ2 ◦ χ µ1,µ2 ◦ ι = hµ1,µ2 ◦ ι = hµ1,µ2 ◦ λ 1 ◦ ι1 = µ 1 ◦ ι1 = κ.
+It remains to show that ˜hµ1,µ2 is really a preimage of ( µ 1, µ 2) under our correspondence. For this
+we compute
+˜hµ1,µ2 ◦ χ ν1,ν2 ◦ λ 1 = ˜
+hµ1,µ2 ◦ χ µ1,µ2 ◦ λ 1 = hµ1,µ2 ◦ λ 1 = µ 1, and
+˜hµ1,µ2 ◦ χ ν1,ν2 ◦ λ 2 = ˜
+hµ1,µ2 ◦ χ µ1,µ2 ◦ λ 2 = hµ1,µ2 ◦ λ 2 = µ 2.
+Now we are able to count the number of κ-compatible pairs in two diﬀerent ways. From one
+hand, by deﬁnition, we have
+|Pκ|= #(Γ, T1) ·#(Γ, T2).
+
+ON HIGHLY REGULAR STRONGLY REGULAR GRAPHS 13
+From the other hand, by what we showed above, we have
+|Pκ|=
+∑
+T∈ T
+|Pκ,T|=
+∑
+T∈ T
+#(Γ, T, κ).
+Let {T(1), . . . , T(m)} be a transversal of the isomorphism classes of the graph types in T . Without
+loss of generality, let T(m) ∼
+= T1 ⊕ e T2. For each i ∈ { 1, . . . , m }, by ci we denote the number of
+graph types in T isomorphic to T(i). Note that cm = 1 and that #(Γ , T(m), κ) = #(Γ , T1 ⊕ e T2, κ).
+With this in mind, we may rewrite
+#(Γ, T1 ⊕ e T2, κ) = #(Γ , T1) ·#(Γ, T2) −
+m− 1∑
+i=1
+ci ·#(Γ, T(i)).
+It follows that #(Γ , T1 ⊕ e T2, κ) actually does not depend on κ. In other words, Γ is T1 ⊕ e T2-
+regular. □
+The type counting lemma is the technical backbone of all further re sults in this paper. Alas,
+while the language of category theory used in the proof assures co rrectness, is not ideal to illustrate
+the combinatorial intuitions behind the proof. To amend this situatio n, we elaborate on an
+extended example:
+Example 3.31. Suppose, we are given a (2 , 4)-regular graph Γ. In other words, Γ is strongly
+regular and satisﬁes the 4-vertex condition. Let us illustrate the id ea behind the type counting
+lemma by analyzing the graph type T = (∆ , ι,Θ) given by the following picture (here ∆ =
+Θ({x, y}), and ι: ∆֒→Θ is the identical embedding):
+T :
+x y
+u v
+w
+Our ﬁrst observation is that T is (2 , 4)-reducible. In particular we have T ∼
+= T1 ⊕ e T2, where
+T1 = (∆, ι1, Θ1) and T2 = (∆ 2, ι2, Θ2) are given by:
+T1 :
+x y
+u
+T2 :
+u
+v
+w
+y
+and where e : ∆ 2֒→Θ1 is the identical embedding. Since Γ is (2 , 4)-regular, it is T1- and T2-
+regular.
+Let ( µ 1, µ 2) be an arbitrary compatible cocone of ( e, ι2), where µ i : Θ i֒→Υ ( i ∈ { 1, 2}), say
+µ 1 : x ↦→ a, y ↦→ b, u ↦→ c,
+µ 2 : y ↦→ b, u ↦→ c, v ↦→ d, w ↦→ o, where a, b, c, d, o ∈ V (Υ).
+Then the unique mediating morphism hµ1,µ2 is given by
+hµ1,µ2 : x ↦→ a, y ↦→ b, u ↦→ c, v ↦→ d, w ↦→ o.
+In the following we list all possibilities what the subgraph of Υ induced by {a, b, c, d, o} might
+look like (depending on Υ and on ( µ 1, µ 2)). This list is obtained by constructing all graphs vertex
+labeled by {a, b, c, d, o} in such a way that every vertex has at least one label and such that every
+label is used exactly once, subject to the condition that the above given functions µ 1 and µ 2 deﬁne
+
+14 CH. PECH
+graph-embeddings. In our case this means that the subgraph indu ced by the vertices labeled by
+elements of {a, b, c} induce K3 and those labeled by elements from {b, c, d, o} induce K4:
+(1) :
+a b
+c d
+o
+(2) :
+a b
+c o
+d
+(3) :
+a = o
+c
+d
+b
+(4) :
+c
+o
+a = d
+b
+(5) :
+a b
+c d
+o
+(6) :
+a b
+c
+d
+o
+Now we are ready to construct the set T mentioned in the proof of the type counting Lemma. In
+cases (1) and (2) we obtain
+T(1) := Tµ1,µ2 :
+{x} {y}
+{u} {v}
+{w}
+˜hµ1,µ2 :
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+{x} ↦→ a,
+{y} ↦→ b,
+{u} ↦→ c,
+{v} ↦→ d,
+{w} ↦→ o.
+In case (3) we obtain
+T(2) := Tµ1,µ2 :
+{x, w}
+{u}
+{v}
+{y}
+˜hµ1,µ2 :
+
+
+
+
+
+
+
+
+
+{x, w} ↦→ a(= o),
+{y} ↦→ b,
+{u} ↦→ c,
+{v} ↦→ d.
+In case (4) we obtain
+T(3) := Tµ1,µ2
+∼
+= T(2) :
+{u}
+{w}
+{x, v}
+{y}
+˜hµ1,µ2 :
+
+
+
+
+
+
+
+
+
+{x, v} ↦→ a(= d),
+{y} ↦→ b,
+{u} ↦→ c,
+{w} ↦→ o.
+In case (5) we obtain
+T(4) := Tµ1,µ2
+∼
+= T :
+{x} {y}
+{u} {v}
+{w}
+˜hµ1,µ2 :
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+{x} ↦→ a,
+{y} ↦→ b,
+{u} ↦→ c,
+{v} ↦→ d,
+{w} ↦→ o.
+
+ON HIGHLY REGULAR STRONGLY REGULAR GRAPHS 15
+In case (6) we obtain
+T(5) := Tµ1,µ2 :
+{x} {y}
+{u}
+{v}
+{w}
+˜hµ1,µ2 :
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+{x} ↦→ a,
+{y} ↦→ b,
+{u} ↦→ c,
+{v} ↦→ d,
+{w} ↦→ o.
+To sum up, we have
+T = {T(1), T(2), T(3), T(4), T(5)}
+Let us ﬁx an embedding κ : ∆֒→Γ. Then the set Pκ of all κ-compatible pairs is given by
+Pκ = {(µ 1, µ 2) |µ 1 extends κ along ι1 and µ 2 extends µ 1 ◦ e along ι2}.
+Thus, we have
+#(Γ, T1) ·#(Γ, T2) = |Pκ|=
+5∑
+i=1
+#(Γ, T(i), κ).
+If we suppose that Γ is T(1)-, T(2)-, and T(5)-regular, then, taking into account that T(2) ∼
+= T(3),
+we obtain
+#(Γ, T(4), κ) = #(Γ , T1) ·#(Γ, T2) − #(Γ, T(1)) − 2 ·#(Γ, T(2)) − #(Γ, T(5)).
+Finally, observing that #(Γ , T, κ) = #(Γ , T(4), κ). we arrive at
+#(Γ, T, κ) = #(Γ , T1) ·#(Γ, T2) − #(Γ, T(1)) − 2 ·#(Γ, T(2)) − #(Γ, T(5)).
+As this does not depend on κ, we conclude that Γ is T-regular.
+Remark 3.32. The formulation of the type counting Lemma is not as strong as it cou ld be. In
+particular, when analyzing the proof it becomes clear that the third condition can be weakened. It
+is not necessary that Γ is T-regular for all graph types T strictly dominated by T1 ⊕ e T2. Instead
+it is suﬃcient to claim that Γ is T-regular for all those graph types T for which there exists a
+morphism ( f, g) : T1 ⊕ e T2 ։ T such that
+(1) f is an isomorphism,
+(2) g is surjective and not an isomorphism,
+(3) g ◦ λ 1 and g ◦ λ 2 are embeddings,
+where ( λ 1, λ2) is a limiting cocone for ( e, ι2).
+3.6. Criteria for (m, n)-regularity. The proofs of the following propositions make use of a very
+basic induction principle for ﬁnite posets:
+Lemma 3.33. Let (P, ≤ ) be a ﬁnite partially ordered set and let B ⊆ P . If
+(2) ∀p ∈ P :
+(
+{q ∈ P |q < p } ⊆ B ⇒ p ∈ B
+)
+,
+then we already have that B is equal to P .
+Proof. Suppose that (2) holds for B, but that B ̸= P . Let x be a minimal element of P \B in
+(P, ≤ ) (this exists because P is ﬁnite). Then for all y < x we have y ∈ B. Thus, by (2), we also
+have x ∈ B, a contradiction. □
+Proposition 3.34. Let Γ be an (m, m)-regular graph. Then, Γ is (m, n)-regular if and only if it
+is (=m, n)-regular.
+Proof. By deﬁnition, from ( m, n)-regularity follows ( =m, n)-regularity.
+Suppose that Γ is ( =m, n)-regular and (m, m)-regular. Let P be a transversal of the isomorphism
+classes of graph types of order ( k, l) for k ≤ m and for l ≤ n. Then, by Lemma 3.4, ( P, ⪯) is a
+ﬁnite poset. Moreover, whenever T ∈ P and T′ ⪯ T, then T′ is isomorphic to an element of P .
+
+16 CH. PECH
+Let T = (∆, ι,Θ) ∈ P be of order ( k, l). Suppose that for all T′ ≺ T the graph Γ is T′-regular.
+If l ≤ m, then Γ is T-regular, by assumption. So suppose that m < l ≤ n. Let ˆ∆ be an induced
+subgraph of order m of Θ that contains the image of ι, and let ˆι be the identical embedding of ˆ∆
+into Θ. Then T1 := (∆, ι, ˆ∆) is a graph type of order ( k, m), and T2 := ( ˆ∆, ˆι,Θ) is a graph type of
+order ( m, l). Moreover, T ∼
+= T1 ⊕ ˆι T2. By the assumptions, we have that Γ is T1- and T2-regular.
+Hence, by the type counting lemma, we conclude that Γ is T-regular.
+By the arguments above and by Lemma 3.33, Γ is T-regular for all graph types T from P . In
+other words, Γ is ( m, n)-regular. □
+Note that a graph is (2 , 2)-regular if and only if it is regular. Thus, the previous proposition
+generalizes a classic result by A.V. Ivanov:
+Theorem 3.35 (A.V. Ivanov [22, Proposition 2.1]) . Let Γ be a regular graph. Then Γ satisﬁes
+the the t-vertex condition if and only if it is (=2, t)-regular.
+Deﬁnition 3.36. A graph Γ = ( V, E) is called k-isoregular if for every subset X ⊆ V with |X| ≤ k
+the number of vertices v / ∈ X that are adjacent to all elements of X does not depend on X but
+only on the isomorphism type of the subgraph of Γ induced by X.
+Proposition 3.37. Let Γ be a graph and let k > 0 be a natural number. Then the following are
+equivalent:
+(1) Γ is k-isoregular,
+(2) Γ is (=l, =l + 1)-regular for every 1 ≤ l ≤ k,
+(3) Γ is (k, k + 1)-regular.
+Proof. “(1)⇒ (2):” Let l ∈ { 1, . . . , k }, and let P be a transversal of the isomorphism classes of
+graph types of order ( l, m) where m ∈ { l, l + 1}. Without loss of generality we may assume for
+every graph type T = (∆, ι,Θ) ∈ P that ι is the identical embedding (i.e. ∆ is an induced subgraph
+of Θ). By Lemma 3.4, ( P, ⪯) is a ﬁnite poset. Moreover, for every T ∈ P of order ( l, m) and for
+every T′ ≺ T we have that the order of T′ is (l, n) for some l ≤ n ≤ m; hence there exists a unique
+T′′∈ P such that T′ ∼
+= T′′.
+In the following we show that Γ is T-regular, for all T ∈ P . Let T = (∆ , ι,Θ) be an element
+of P . Moreover, suppose that for all T′ ≺ T from P the graph Γ is T′-regular. If the order of T
+is ( l, l), then Γ is T-regular. So suppose that T has order ( l, l + 1). Let v be the unique vertex
+of Θ that is not in V (∆). If v has valency l, then Γ is T-regular, because Γ is k-isoregular. So,
+suppose that the valency of v is equal to m < l . Let ˆ∆ be the subgraph of ∆ induced by the
+neighbors of v, let ˆΘ be the subgraph of Θ induced by the vertices of ˆ∆ together with v itself, and
+let ˆι: ˆ∆֒→ˆΘ be the identical embedding. Then T1 := (∆ , 1∆, ∆) and T2 := ( ˆ∆, ˆι, ˆΘ) are graph
+types. Moreover, T ∼
+= T1 ⊕ e T2, where e denotes the identical embedding of ˆ∆ into ∆.
+v
+ˆ∆
+∆
+∆ Θ V (Θ) = V (∆) ∪ { v}
+ˆ∆ ˆΘ V ( ˆΘ) = V ( ˆ∆) ∪ { v}.
+ι
+=
+ˆι
+=
+e = =
+Then T1 is of order ( l, l) thus, Γ is T1-regular. Moreover, T2 is of order ( m, m + 1) and the
+T2-regularity of Γ follows from the k-isoregularity of Γ. Now, from the type counting lemma it
+follows that Γ is T-regular. Finally, from Lemma 3.33 it follows that Γ is regular for all typ es from
+P . In particular, Γ is ( =l, =l + 1)-regular.
+“(2)⇒ (3):” We show that Γ is ( l, l+1)-regular for all l ∈ { 1, . . . , k }. We proceed by induction on
+l. For the induction base we note that Γ is (1 , 2)-regular if and only if it is ( =1, =1), and ( =1, =2)-
+regular. The ﬁrst regularity condition is trivially fulﬁlled and the ( =1, =2)-regularity is given by
+
+ON HIGHLY REGULAR STRONGLY REGULAR GRAPHS 17
+assumption. Suppose, we know that Γ is ( l, l + 1)-regular and ( =l + 1, =l + 2)-regular, for some
+1 ≤ l ≤ k − 1. Then from the ( l, l + 1)-regularity follows immediately the ( l + 1, l + 1)-regularity
+(indeed, a graph is ( l + 1, l+ 1)-regular iﬀ it is ( l, l + 1)-regular and (=l + 1, =l + 1)-regular; however,
+trivially, every graph is ( =l + 1, =l + 1)-regular). Moreover, we have that Γ is ( =l + 1, l + 2)-regular,
+because Γ is ( =l + 1, =l + 1)-regular and Γ is ( =l + 1, =l + 2)-regular. Hence, from Proposition 3.34,
+it follows that Γ is ( l + 1, l + 2)-regular.
+“(3)⇒ (1):” k-isoregularity of Γ follows immediately from the ( k, k + 1)-regularity. □
+The following criterion by S. Reichard characterizes, when a k-isoregular graph with the ( t − 1)-
+vertex condition satisﬁes the t-vertex condition:
+Theorem 3.38 ([39, Theorem 3]) . Let Γ be a k-isoregular graph that satisﬁes the (t − 1)-vertex
+condition for t > 3. Then, in order to verify the t-vertex condition, it suﬃces to test the T-
+regularity for graph types T = (∆, ι,Θ) of order (2, t) with the property that all vertices of Θ that
+are not in the image of ι have valency ≥ k + 1.
+Our next goal is to generalize this result:
+Proposition 3.39. Let Γ be an (m, t)-regular graph. Let M be a set of graph types and suppose
+that Γ is T-regular, for all T ∈ M . Then, in order to verify the (m, t + 1)-regularity of Γ it suﬃces
+to test the T-regularity for graph types of order (m, t + 1) that are ˆT-irreducible for all ˆT ∈ M .
+Proof. Let P be a transversal of the isomorphism classes of graph types of ord er (m, t + 1). Then,
+by Lemma 3.4, ( P, ⪯) is a ﬁnite poset. Moreover, whenever T ∈ P and T′ ⪯ T is a graph type of
+order ( m, t + 1), then T′ is isomorphic to an element of P .
+We will use the induction principle from Lemma 3.33 on ( P, ⪯): Let T = (∆ , ι,Θ) ∈ P and
+suppose that Γ is T′-regular for all T′ ∈ P with T′ ≺ T. Note that for every graph type T′′ ≺ T
+we either have that T′′ is isomorphic to an element of P or it has order ( m, l) for some l < t + 1.
+In both cases we conclude that Γ is T′′-regular.
+If T is ˆT-irreducible for all ˆT ∈ M , then Γ is T-regular, by assumption. So suppose that there
+exists a ˆT ∈ M , such that T is ˆT-reducible. Then T ∼
+= T1 ⊕ e ˆT for some graph type T1 ≇ T .
+But then the order of T1 is ( m, l), for some l < t + 1. Hence, by assumption Γ is T1-regular and
+ˆT-regular. By the type counting lemma we obtain that Γ is T-regular.
+Now, it remains to invoke Lemma 3.33, to obtain that Γ is regular for all types from P .
+Consequently, Γ is ( =m, =t + 1)-regular. By assumption, Γ is ( m, t)- and in particular ( m, m)-
+regular. Hence, by Proposition 3.34, we have that Γ is ( m, t + 1)-regular. □
+Proposition 3.40. Let Γ be a graph. Then Γ is (m, n+1)-regular if and only if Γ is (m, n)-regular
+and it is T-regular for every (m, n + 1)-irreducible graph type T of order (m, n + 1).
+Proof. “⇒ :” This is clear.
+“⇐ :” Let M be a transversal of the isomorphism classes of graph types of ord er (k, l), where k ≤
+m and where l ≤ n. By Assumption, Γ is regular for all graph types from M. By Proposition 3.39,
+in order to show that Γ is ( m, n + 1)-regular it suﬃces to show that Γ is T-regular, for all graph
+types T of order ( m, n + 1) that are ˆT-irreducible, for all ˆT ∈ M .
+It remains to show that a graph type T of order ( m, n + 1) is ( m, n + 1)-reducible if and only
+if it is ˆT-reducible for some ˆT ∈ M .
+So suppose that T is ( m, n + 1)-reducible. Then T ∼
+= T1 ⊕ e T2 such that T2 has order ( k, k′)
+where k ≤ m and k′ ≤ n + 1, and where neither T1 nor T2 is isomorphic to T. It follows that T is
+T2-reducible. Note that T1 has order ( m, k′′), where k′′≤ n, for otherwise T1 ∼
+= T. In particular,
+by assumption, Γ is T1-regular. It remains to show that T2 is isomorphic to an element of M,
+or, in other words, that k′ ≤ n. Suppose on the contrary that k′ = n + 1. Then k′′ = k because
+k′ − k + k′′ = n + 1. Since k ≤ m and k′′ ≥ m, we conclude k′′ = k = m. Thus T2 has the same
+order as T. It follows that T2 and T are isomorphic, a contradiction. Hence k′ ≤ n.
+Suppose now that T is ˆT-reducible for some ˆT ∈ M . Then T ∼
+= T1 ⊕ e ˆT, where T1 ≇ T . Suppose
+that the order of ˆT is ( k, l). Then k ≤ m and l ≤ n. It follows that T ≇ ˆT. From the deﬁnition of
+(=m, =n + 1)-irreducibility, it follows that T is ( m, n + 1)-reducible. □
+
+18 CH. PECH
+Corollary 3.41. A graph Γ is (m, n + 1) -regular if and only if it is (m, n)-regular and it is
+T-regular for all graph types T of order (m, n + 1) for which Cl(T) is (m + 1)-connected.
+Proof. This follows immediately from Proposition 3.40 in conjunction with Lemma 3.23. □
+Deﬁnition 3.42. Let Γ be a graph and let v ∈ V (Γ). Then with Γ 1(v) we denote the subgraph
+of Γ induced by the neighbors of v. Moreover, with Γ 2(v) we denote the subgraph of Γ induced
+by the non-neighbors of v (except v itself). Γ 1(v) and Γ 2(v) are called the ﬁrst and the second
+subconstituent of Γ with respect to v, respectively.
+The following proposition relates the regularities of a graph with the r egularities of its subcon-
+stituents. This is used later on to identify a new class of graphs satis fying the 6-vertex condition:
+Proposition 3.43. Let Γ be an (m, n)-regular graph where m ≥ 1, and let v ∈ V (Γ). Then Γ1(v)
+and Γ2(v) are both (m − 1, n − 1)-regular.
+Proof. About Γ 1(v): Let T = (∆ , ι,Θ) be a graph type of order ( r, s) where r ≤ m − 1 and
+s ≤ n − 1. Let ∆ ′ := ∆ + {x} and Θ ′ := Θ + {y} be graphs obtained from ∆ and Θ by adjoining
+a single new vertex that is connected to all old vertices, respective ly. Let ι′: ∆ ′֒→Θ′ be deﬁned
+according to
+ι′: w ↦→
+{
+ι(w) w ∈ V (∆)
+y w = x.
+Then T′ := (∆ ′, ι′, Θ′) is a graph type of order ( r + 1, s + 1). As r + 1 ≤ m and s + 1 ≤ n, we have
+that Γ is T′-regular. Let κ : ∆֒→Γ1(v). Deﬁne κ ′: ∆ ′֒→Γ according to
+κ ′: w ↦→
+{
+κ(w) w ∈ V (∆),
+v w = x.
+We claim that there is a bijection between set of extensions of κ along ι in Γ 1(v) and the set of
+extensions of κ ′ along ι′ in Γ:
+Let ˆκ be any extension of κ along ι in Γ 1(v). We deﬁne ˆκ ′: Θ ′֒→Γ according to
+ˆκ ′: w ↦→
+{
+ˆκ(w) w ∈ V (Θ),
+v w = y.
+Clearly, ˆκ ′ is an extension of κ ′ along ι′ in Γ.
+Let on the other hand ˆκ ′ be any extension of κ ′ along ι′ in Γ. Then ˆκ := ˆκ ′↾V (Θ) is an extension
+of κ along ι in Γ1(v). This establishes the desired bijection between extensions of κ along ι in Γ1(v)
+and extensions of κ ′ along ι′ in Γ. In particular, we have #(Γ 1(v), T, κ) = #(Γ , T′, κ′) = #(Γ , T′).
+Thus, Γ 1(v) is T-regular. As T was chosen arbitrarily, we conclude that Γ 1(v) is ( m − 1, n − 1)-
+regular.
+About Γ 2(v): From Lemma 3.8 it follows that Γ is ( m, n)-regular. Clearly, we have Γ1(v) =
+Γ2(v). From the ﬁrst part of the proof it follows that Γ1(v) is ( m − 1, n − 1)-regular. Again using
+Lemma 3.8 we conclude that Γ 2(v) is ( m − 1, n − 1)-regular. □
+Remark 3.44. The previous proposition generalizes a well-known result from algebr aic graph the-
+ory to the case of ( m, n)-regular graphs. Namely, if a graph is k + 1-isoregular, then all sub-
+constituents are k-isoregular. This observation, together with spectral methods, stands at the
+center of Gol’fand’s lost proof that 5-isoregular graphs are homog eneous (see [41, Section 9.2] for
+a historical account and for further references).
+4. Checking the t-vertex condition
+Every graph satisﬁes the 1-vertex condition. A graph satisﬁes th e 2-vertex condition if and
+only if it is regular. A bit less obvious but rather straight forward is th e observation that a graph
+satisﬁes the 3-vertex condition if and only if it is strongly regular, i.e. it is regular and the number
+of joint neighbors of every edge is equal to a constant λ and the number of joint neighbors of every
+non-edge is equal to a constant µ . A criterion for the 4-vertex condition is given by:
+
+ON HIGHLY REGULAR STRONGLY REGULAR GRAPHS 19
+Theorem 4.1 (M.D. Hestenes, D.G. Higman [18]) . Let Γ be a strongly regular graph. Then, in
+order to verify the 4-vertex condition it suﬃces to test the T-regularity for the following two graph
+types of order (2, 4):
+In our terminology, this is a special case of Corollary 3.41 ( m = 2 and n = 3, cf. Example 3.24).
+More generally, we have:
+Proposition 4.2. Let Γ be a graph that satisﬁes the t-vertex condition for t ≥ 3. Then, in order
+to verify the (t + 1)-vertex condition it suﬃces to test the T-regularity for all those graph types T
+of order (2, t + 1) for which Cl(T) is 3-connected.
+Proof. This is a special case of Corollary 3.41 ( m = 2, n = t). □
+In [40, Theorem 4.9] S. Reichard proved that a graph satisfying the 4-vertex condition satisﬁes
+the 5-vertex condition if and only if it is regular for a list of 16 graph ty pes. The following
+proposition reduces the number of graph types to be tested to 10 :
+Proposition 4.3. Given a graph Γ that fulﬁlls the 4-vertex condition. Then in order to test
+whether Γ satisﬁes also the 5-vertex condition it suﬃces to count the graph types in the ta ble
+below.
+Proof. According to Proposition 4.2, Γ satisﬁes the 5-vertex condition if an d only if it is T-regular
+for all T such that Cl( T) is 3-connected. So we start by enumerating all 3-connected gra phs of
+order 5. While this task is routine for a human, it is trivial for a comput er. Here and below
+we used the geng-utility from the package nauty and traces (cf. [34]) in conjunction with GAP
+(cf. [13]) and GRAPE (cf. [42]). This gives us the following three graphs:
+Next, for each graph Θ from this list we computed the orbits of Aut( Θ) in its action on edges.
+Each orbit representative corresponds to a two-vertex subgra ph ∆ ∼
+= K2, producing a graph
+type (∆ , ι,Θ) (as usually, ι is the identical embedding). This produces the upper row of graph
+types. The lower row is obtained by removing the distinguished edge in each case. Clearly, this
+produces a transversal of the isomorphism classes of graph type s T of order (2 , 5) for which Cl( T)
+is 3-connected. □
+5. Point graphs of partial quadrangles
+An incidence structure is a triple ( P, L , I), where P is a set of points (denoted by capital Latin
+letters P, Q, . . . ), L is a set of lines (denoted by small Latin letters l, s, t, . . . ), and I ⊆ P × L is
+an incidence relation. The elements of I are called ﬂags and the elements of ( P × L ) \I are called
+antiﬂags. A point P is called incident with a line l if ( P, l) is a ﬂag. Slightly abusing the notation
+we write in this case P ∈ l. Two distinct ﬂags ( P, p) and ( Q, q) are called collinear if p = q, and
+
+20 CH. PECH
+concurrent if P = Q. Two distinct points P and Q are called collinear if there exists a line l such
+that ( P, l) and ( Q, l) are ﬂags. In this case we say that l goes through P and Q. Dually, we say
+that two lines p and q are intersecting each other if there is a point P such that P ∈ p and P ∈ q.
+For every incidence structure we may deﬁne its point graph. This is a simple graph which has
+as vertices the points of the incidence structure such that betwe en two points there is an edge if
+and only if the points are collinear.
+In the following we restrict our attention to so-called partial linear s paces:
+Deﬁnition 5.1. A partial linear space of order (s, t) (short PLS( s, t)) is an incidence structure
+(P, L , I) with the following properties:
+PLS1. every line is incident with the same number s + 1 of points,
+PLS2. every point is incident with the same number t + 1 of lines,
+PLS3. through any two distinct points goes at most one line,
+If two lines p and q of a partial linear space intersect each other, then we denote the unique
+point of intersection by p ∩ q.
+We are interested in partial linear spaces because there are intere sting classes of them whose
+point graphs are strongly regular graphs. Two such classes are de ﬁned below. The ﬁrst class of
+interest is the one of generalized quadrangles as introduced by J. T its in [43]:
+Deﬁnition 5.2. A generalized quadrangle of order ( s, t) (short GQ( s, t)) is a partial linear space
+of order ( s, t) with the the following additional property:
+GQ1. for every antiﬂag ( P, q) there is a unique point Q such that P and Q are collinear and such
+that Q ∈ q.
+It is well-known that the point graph of a generalized quadrangle of o rder ( s, t) is strongly
+regular with parameters ( v, k, λ, µ ) where
+v = (s + 1)(st + 1) k = s(t + 1) λ = s − 1 µ = t + 1
+Axiom GQ1 ensures that a generalized quadrangle does not contain t riples of pairwise collinear
+points that are not all three on one line. From this follows that every set of points that induces a
+clique in the point graph is a subset of some line. In particular, the gen eralized quadrangle can
+be reconstructed from its point graph up to isomorphism by taking a s points the vertices of the
+point graph, as lines the maximal cliques and as incidence relation the ∈ -relation. Moreover, the
+point graph of a generalized quadrangle cannot contain K4 − e as an induced subgraph because
+this would imply the existence of two distinct maximal cliques that inter sect in at least two points
+which cannot happen because of axiom PLS3.
+In [7] P. J. Cameron examined point graphs of generalized quadrang les and made the above
+observations. These observation lead him to study strongly regula r graphs that do not contain
+K4 − e. It turns out that such graphs always arise as point graph of cert ain partial linear spaces.
+The class of partial linear spaces that have as a point graph an srg w ithout K4 − e as induced
+subgraph, are called partial quadrangles. Below we give an axiomatization:
+Deﬁnition 5.3. A partial quadrangle with parameters ( s, t, µ) (short PQ(s, t, µ)) is a partial linear
+space ( P, L , I) of order ( s, t) with the following properties:
+PQ1. if three points are pairwise collinear, then they are all three on one line,
+PQ2. for every pair ( P, Q) of non-collinear points there exist µ points X that are collinear with
+both points P and Q.
+Clearly, every generalized quadrangle is a partial quadrangle. Howe ver, there are examples of
+partial quadrangles that are not generalized quadrangles. For ins tance, the Petersen graph is the
+point graph of a partial quadrangle but not of a generalized quadra ngle. The papers [1, 9] can be
+used as a starting point to get an overview on the known construct ions of partial quadrangles.
+Theorem 5.4 (P. J. Cameron [7, Theorem 2]) . Let Γ = ( V, E) be a strongly regular graph with
+parameters (v, k, λ, µ ). Then Γ is isomorphic to the point graph of a partial quadrangle if an d only
+if µ > 0 and it does not contain any induced subgraph isomorphic to K4 − e.
+
+ON HIGHLY REGULAR STRONGLY REGULAR GRAPHS 21
+Let us recall that starting from a strongly regular graph Γ with par ameters ( v, k, λ, µ ) that
+has no induced subgraph isomorphic to K4 − e, we can construct a partial quadrangle by taking
+as points the vertices of Γ and as lines the maximal cliques. The result ing partial quadrangle
+has parameters ( λ + 1, k
+λ+1 − 1, µ). On the other hand, the parameters of the point graph of a
+PQ(s, t, ˜µ ) are
+v = s(t + 1)(µ + st)
+µ + 1, k = s(t + 1), λ = s − 1, µ = ˜µ.
+Now we are ready to formulate the ﬁrst result of this section:
+Theorem 5.5. Let Γ be the point graph of a partial quadrangle. Then Γ satisﬁes the 5-vertex
+condition.
+Proof. At ﬁrst we note that by Theorem 4.1, in order to test the 4-vertex condition for Γ it is
+enough to test it for
+T1 :
+,
+as Γ does not contain K4 − e as an induced subgraph. Clearly, we have
+#(Γ, T1) = ( s − 1)(s − 2).
+Secondly we note that from all the graph types given in Proposition 4 .3 only the underlying graph
+of the ﬁrst one does not contain K4 − e as an induced subgraph. Thus, in order to test the 5-vertex
+condition, we have only to consider
+T2 :
+.
+However, we easily compute
+#(Γ, T2) = ( s − 1)(s − 2)(s − 3). □
+Let us also have a look at a criterion for the 6-vertex condition for p artial quadrangles:
+Proposition 5.6. Let Γ be the point graph of a partial quadrangle. Then in order to te st the
+6-vertex condition for Γ it suﬃces to check it for the following 8 graph types:
+Proof. The above given 8 graph types form a transversal of the isomorph ism classes of all those
+graph types T = (∆ , ι,Θ) of order (2 , 6) for which Cl( T) is 3-connected and for which Θ does
+not contain an induced subgraph isomorphic to K4 − e. Now the claim follows from Theorem 5.5
+together with Proposition 4.2. □
+In the special case of generalized quadrangles S. Reichard showed in [40] among these 8 graph
+types there are 5 types T such that the point graph of every generalized quadrangle is T-regular.
+Together with this observation we obtain:
+
+22 CH. PECH
+Proposition 5.7. The point graph of a generalized quadrangle satisﬁes the 6-vertex condition if
+and only if it is regular for the following graph types:
+Proof. By Proposition 5.6, in order to proof the claim, we need to show that Γ is regular for the
+following graph-types (to get a better understanding, we depict t he types not as graphs but as
+geometrical conﬁgurations):
+T1 T2 T3 T4 T5.
+Suppose that the generalized quadrangle Π = ( P, L ) has order ( s, t) and the parameters of its
+point graph Γ as a strongly regular graph are ( v, k, λ, µ ). Then we can count:
+#(Γ, T1) = t2s(s − 1),
+#(Γ, T2) = ( t + 1)t(s − 1)(s − 2),
+#(Γ, T3) = ( k − s)t(s − 1),
+#(Γ, T4) = ( t + 1)t(s − 1).
+Counting #(Γ , T5) is slightly more involved. Observe that
+#(Γ, T5) = µ (|L | − 3t − 1) − #(Γ, ˜T5) = ( t + 1)t(st + s − 2) − #(Γ, ˜T5),
+where ˜T5 is given by:
+From Theorem 5.5 it follows that Γ is ˜T5-regular. Thus it is also T5-regular. □
+Recall, that in a partial linear space, three pairwise non-collinear poin ts are called a triad.
+Moreover, a center of a triad is a point collinear to all three points of the triad.
+Theorem 5.8 (P. J. Cameron [7, Theorem 2]) . Given a partial quadrangle of order (s, t, µ). Then
+(
+s(t − 1) + (µ − 1)(µ − 2)
+)( (t + 1)ts2
+µ − 1 − (t + 1)s + µ
+)
+≥ µ (t − 1)2s2.
+Moreover, equality holds if and only if every triad in the par tial quadrangle has the same number
+c of centers. In this case we have
+c = 1 + (µ − 1)(µ − 2)
+s(t − 1)
+For the special case of generalized quadrangles this simpliﬁes to the following well-known result
+by Higman:
+Theorem 5.9 (D. G. Higman 1971 cf. [7, Corollary to Theorem 1]) . Given a generalized quad-
+rangle of order (s, t). Then s2 ≥ t. Moreover, equality holds if and only if every triad in the
+generalized quadrangle has the same number (s + 1) of centers.
+
+ON HIGHLY REGULAR STRONGLY REGULAR GRAPHS 23
+Corollary 5.10 ([41, Corollary 3]) . Let Γ be the point graph of a generalized quadrangle of order
+(q, q2). Then Γ is 3-isoregular.
+Proposition 5.11. Let Π be a partial quadrangle of order (s, t, µ), such that every triad in Π has
+the same number c of centers, and let Γ be its point graph. Then Γ is 3-isoregular if and only if
+either Π is a generalized quadrangle and t = s2, or Γ is triangle-free (i.e. s = 1).
+Proof. “⇒ :” Suppose that Γ is 3-isoregular. Consider the following graph type T = (∆ , ι,Θ) of
+order (3 , 4):
+x
+y
+z
+Then any embedding κ of ∆ into Γ determines a line l of Π (spanned by κ(x) and κ(y)) and a
+vertex p = κ(z) not on this line such that neither κ(x) nor κ(y) is collinear with p. In any partial
+quadrangle there exists at most one vertex q on l that is collinear with p (otherwise Π would
+contain a triangle of lines). So we have #(Γ , T) ∈ { 0, 1}. If #(Γ , T) = 0, then Γ is triangle-free
+and if #(Γ , T) = 1, then Π is a generalized quadrangle. By Theorem 5.9, we obtain th at t = s2.
+“⇐ :” If Π is a generalized quadrangle of order ( s, s2), then Γ is 3-isoregular, by Corollary 5.10.
+So suppose that Γ is triangle-free. Let u, v, w be three mutually distinct vertices of Γ. If the
+subgraph of Γ induced by u, v, and w contains an edge, then neither of the edges has a common
+neighbor (otherwise Γ would contain triangles). So u, v, w form a triad in Π. Hence, they have c
+common neighbors in Γ. Consequently, Γ is 3-isoregular. □
+3-isoregular triangle free graphs appear to be extremely rare. Th e following observation was
+made by R. Noda:
+Proposition 5.12 (cf. [7, Page 70]) . Let Γ be a non-degenerate triangle-free 3-isoregular graph in
+which any three pairwise non-adjacent points are joint to ex actly n vertices. Then Γ is the point
+graph of a PQ((n2 + 2n − 1)(n + 1), 1, n(n + 1)).
+Remark 5.13. The ﬁrst two members of this series are the Clebsch graph ( n = 1) and the
+Higman-Sims graph ( n = 2). For n = 3 the putative graph would have parameters ( v, k, λ, µ ) =
+(324, 57, 0, 12). It was shown by A. L. Gavrilyuk and A. A. Makhnev in [15] that su ch a graph
+does not exist. For a very interesting account about the history o f the discovery of the Higman-
+Sims-graph we refer to [29].
+Theorem 5.14. Let Γ be the point graph of a partial quadrangle and suppose that Γ is 3-isoregular.
+Then Γ is (3, 7)-regular.
+Proof. As Γ is 3-isoregular, it is (3 , 4)-regular. By Corollary 3.41, in order to prove (3 , 5)-regularity
+of Γ it suﬃces to prove the T-regularity for all graph types T of order (3 , 5) for which Cl( T) is
+4-connected. Since Γ does not have K4 − e as an induced subgraph, we can shorten this list by all
+T whose underlying graph contains K4 − e. A computer search reveals that only the graph type
+type Ta depicted below fulﬁlls all these requirements:
+Ta Tb Tc
+However, it is easy to see that
+#(Γ, Ta) =
+{
+(s − 2)(s − 3) s ≥ 4
+0 else.
+
+24 CH. PECH
+Thus, Γ is (3 , 5)-regular.
+With the same reasoning as before and again using a computer, we ob tain that Γ is (3 , 6)-regular
+if and only if it is Tb-regular. However, it is easy to see that
+#(Γ, Tb) =
+{
+(s − 2)(s − 3)(s − 4) s ≥ 5
+0 else.
+Thus, Γ is (3 , 6)-regular.
+Finally, once more using the same reasoning as above and using a comp uter, we obtain that Γ
+is (3 , 7)-regular if and only if it is Tc-regular. However, it is easy to see that
+#(Γ, Tc) =
+{
+(s − 2)(s − 3)(s − 4)(s − 5) s ≥ 6
+0 else.
+Thus, Γ is (3 , 7)-regular. □
+The previous theorem generalizes a result by Reichard ([41, Theore m 2]) that states that the
+point graphs of generalized quadrangles of order ( q, q2) satisfy the 7-vertex condition.
+Corollary 5.15. Let Γ be the point graph of a partial quadrangle and suppose that Γ is 3-isoregular.
+Then, for every v ∈ V (Γ), the second subconstituent Γ2(v) satisﬁes the 6-vertex condition.
+Proof. This follows from Proposition 3.43. □
+The previous corollary applies in particular to the point graphs of gen eralized quadrangles of
+order ( q, q2). It is clear, that if Γ is the point graph of a generalized quadrangle o f of order ( q, q2),
+then for every v ∈ V (Γ), the graph Γ 2(v) is the point graph of a partial quadrangle of order
+(q − 1, q2, q2 − q). On the other hand it was shown by A. A. Ivanov and S. V. Shpecto rov in
+[20, Theorem A] that every partial quadrangle of order ( q − 1, q2, q2 + q) extends to a generalized
+quadrangle of order ( q, q2). Consequently, we obtain.
+Corollary 5.16. Let Γ be the point graph of a partial quadrangle of order (q − 1, q2, q2 − q). Then
+Γ satisﬁes the 6-vertex condition.
+Example 5.17. There exists an inﬁnite family of generalized quadrangles of order ( q, q2) whose
+point graphs are non rank 3 graphs (cf. [23,24,38]). By Theorem 5 .14, the point graph of any such
+generalized quadrangle is (3 , 7)-regular. The second subconstituents of these graphs give ris e to a
+hitherto unknown family of non-rank 3 graphs satisfying the 6-ver tex condition.
+The smallest actual example is the point graph Γ of a non-classical ge neralized quadrangle of
+order (5 , 25). Its parameters are given by ( v, k, λ, µ ) = (756 , 130, 4, 26). Its automorphism group
+is intransitive of rank 11.
+Γ has two non-isomorphic second subconstituents Γ ′ and Γ′′. Both satisfy the 6-vertex condition
+and both are in turn point graphs of partial quadrangles of order ( 4, 25, 20). The automorphism
+group of Γ ′ is intransitive of rank 52 and the automorphism group of Γ ′′ is transitive of rank 5.
+Proposition 5.18. Let Γ be the point graph of a partial quadrangle, and suppose that Γ is 3-
+isoregular. Then Γ satisﬁes the 8-vertex condition if and only if it is regular for the followi ng
+graph types:
+Proof. By Theorem 5.14 we already know that Γ is (3 , 7)-regular. Let M be a transversal of
+all isomorphism classes of graph types of order ( m, n), where m ≤ 3 and n ≤ 7. To show that
+Γ satisﬁes the 8-vertex condition means to show that it is (2 , 8)-regular. By Proposition 3.39 it
+suﬃces to show that Γ is T-regular for all graph types of order (2 , 8) that are ˆT-irreducible, for all
+ˆT ∈ M . We can reduce the list of graph types further by observing that t hey should not contain
+
+ON HIGHLY REGULAR STRONGLY REGULAR GRAPHS 25
+an induced subgraph isomorphic to K4 − e. When asking the computer for a complete list of such
+graph types it returns the above depicted graph types and the fo ur graph types given below (for
+better visibility they are depicted as geometric conﬁgurations rath er than graphs):
+T1 T2 T3 T4
+By Proposition 5.11, Γ is either the point graph of a generalized quadr angle of order ( q, q2) or it is
+triangle free. Neither of the graph types T1, . . . , T4 is triangle free. Thus, if Γ is triangle free then
+we are done. Suppose therefore that Γ is the point graph of a gene ralized quadrangle Π = ( P, L )
+of order ( q, q2), and suppose that the parameters of Γ, considered as a strong ly regular graph, are
+(v, k, λ, µ ). Then we compute:
+#(Γ, T1) = ( t + 1)t(s − 1)(s − 2)(s − 3),
+#(Γ, T2) = ( t + 1)t(s − 2)(s − 2),
+#(Γ, T3) = ( k − 2)t(s − 1)(s − 2),
+#(Γ, T4) = t2s(s − 1)(s − 2). □
+Let us at the end have a look on partial quadrangles Π in which every t riad has the same
+number c of centers, but where the point graph Γ is not necessarily 3-isoreg ular.
+Lemma 5.19. Let Π be a partial quadrangle in which every triad has c centers, and let Γ be the
+point graph of Π. Then Γ is regular for all graph types of order (3, 4), except possibly the following:
+Proof. The above list of graph types was obtained by computer analysis of t he domination order
+of graph types of order (3 , 3) and (3 , 4), using the known regularities of Γ and the type counting
+lemma. In this case, since the amount of work is not too high, we give a computer free proof: Let
+
+26 CH. PECH
+us ﬁrst of all list all graph types of order (3 , 4) not mentioned above:
+T1,1 T1,2 T1,3 T1,4
+T2,1 T2,2 T2,3 T2,4 T2,5 T2,6
+T3,1 T3,2 T3,3 T3,4
+Suppose that the parameters of Γ as a strongly regular graph are (v, k, λ, µ ). Then we count:
+#(Γ, T1,4) = c,
+#(Γ, T1,3) = λ − #(Γ, T1,4),
+#(Γ, T1,2) = k − 2#(Γ, T1,3) − #(Γ, T1,4),
+#(Γ, T1,1) = v − 3#(Γ, T1,2) − 3#(Γ, T1,3) − #(Γ, T1,4),
+#(Γ, T2,6) = 0 ,
+#(Γ, T2,5) = µ − 1,
+#(Γ, T2,4) = λ,
+#(Γ, T2,3) = ( k − 2) − 2#(Γ, T2,4),
+#(Γ, T2,2) = ( k − 1) − #(Γ, T2,4) − #(Γ, T2,5),
+#(Γ, T2,1) = v − 2#(Γ, T2,2) − #(Γ, T2,3) − 2#(Γ, T2,4) − #(Γ, T2,5). □
+Proposition 5.20. Let Π be a partial quadrangle in which every triad has c centers, and let Γ
+be the point graph of Π. Then Γ satisﬁes the 6-vertex condition if and only if it is regular for the
+following graph type:
+Proof. The three given graph types are exactly those from Proposition 5.6 that are irreducible for
+any of the graph types of order (3 , 4) depicted in the proof of Lemma 5.19. Now the claim follows
+from Proposition 3.39. □
+6. Concluding remarks
+The (m, n)-regularity introduced in Section 3 is a very strong condition. It is in fact interesting
+only for m ≤ 4, because any 5-isoregular graph is 5-homogeneous and, in fact, homogeneous
+([8,14,17]). At ﬁrst sight this appears to limit the use of the genera l theory of regularity conditions
+that is developed in this paper. However, in principle the deﬁnitions an d results from Section 3
+are applicable to other categories of combinatorial objects. Finite metric spaces (possibly with
+integer or with rational distances), directed graphs, or semilinear spaces come to mind.
+
+ON HIGHLY REGULAR STRONGLY REGULAR GRAPHS 27
+For the category of ﬁnite graphs, the most interesting are ( m, n)-regular graphs where m ∈
+{2, 3, 4}. Here the goal is to ﬁnd ( m, n)-regular graphs that are not m-homogeneous and, if
+feasible, to classify such graphs completely, up to isomorphism.
+As was noted above, every graph Γ is (0 , n)-regular, because for every graph type T = (∅, ι,Θ)
+the number #(Γ , T) is equal to the number of embeddings of Θ into Γ. Nevertheless, co unting sub-
+graphs of a graph has been used as a global invariant for distinguish ing non-isomorphic graphs. For
+instance, in [27] subgraphs isomorphic to K4 are counted in order to distinguish point-symmetric
+strongly regular graphs in three inﬁnite families.
+We would also like to mention K. Kov´ a¸ cikov´ a’s Dissertation Thesis [30] about counting sub-
+graphs in strongly regular graphs, where she, among other things , counts the induced subgraphs
+of order ≤ 9 in the putative Moore graph of valency 47. Her methods involve the solution of huge
+linear systems of equations. It will be interesting to compare her ap proach with the one given in
+this paper.
+The (2 , t)-regular graphs correspond exactly to the graphs that satisfy the t-vertex condition.
+There is a longstanding conjecture by M. Klin [11], that there exists a natural number t0 such
+that for each t ≥ t0 all (2 , t)-regular graphs are 2-homogeneous (i.e. they are rank 3 graphs ). The
+largest t for which the existence of a non rank 3, (2 , t)-regular graph is settled is t = 7, due to
+Reichard [41, Theorem 2]. Thus in Klin’s conjecture we have t0 ≥ 8.
+We should mention that the motivation to study graphs with the t-vertex condition comes not
+only from Klin’s conjecture. The driving motivation to introduce the t-vertex condition was to
+distinguish the rank-3-graphs from other strongly regular graph s with the same parameters. In
+the times before the announcement of the classiﬁcation of ﬁnite sim ple groups there was the hope
+to uncover in this way new sporadic ﬁnite simple groups. A typical exa mple for the use of the
+t-vertex condition as a distinguishing invariant is [37].
+Up till now, (3 , t)-regular graphs were known only for t = 4 (apart from the 3-homogeneous
+graphs). In this paper, the ﬁrst cases of non 3-homogeneous (3 , 7)-regular graphs are observed.
+Among the examples there are graphs whose automorphism group is intransitive. In view of Klin’s
+conjecture and in view of the observation that (3 , t)-regular graphs appear to be much rarer than
+(2, t)-regular graphs, it seems sensible to ask whether there exists a t0 such that all (3 , t)-regular
+graphs with t ≥ t0 are 3-homogeneous. This paper shows that if such t0 exists, then t0 ≥ 8. Note
+that every (3 , t)-regular graph is (2 , t)-regular. Thus, if Klin’s conjecture turns out to be true,
+then this question can be answered using the classiﬁcation of rank 3 graphs.
+There is known only one (4 , 5)-regular graph that is not 4-homogeneous, the McLaughlin grap h
+on 275 vertices. A computer experiment showed that this graph is n ot (4 , 6)-regular. Is every
+(4, 6)-regular graph 4-homogeneous?
+Acknowledgements. The present paper owes much to the numerous discussions with Mish a Klin
+and Sven Reichard that we had over the years on the topic of regula rity conditions of strongly
+regular graphs. My thanks go to Andy Woldar whose comments helpe d to improve a preliminary
+version of the paper.
+References
+[1] John Bamberg, Frank De Clerck, and Nicola Durante, Intriguing sets in partial quadrangles , J. Combin. Des.
+19 (2011), no. 3, 217–245.
+[2] Eiichi Bannai, Maximal subgroups of low rank of ﬁnite symmetric and alterna ting groups , J. Fac. Sci. Univ.
+Tokyo Sect. IA Math. 18 (1971/72), 475–486.
+[3] Francis Borceux, Handbook of categorical algebra (vol. 1) , Encyclopedia of Mathematics and its Applications,
+vol. 50, Cambridge University Press, Cambridge, 1994.
+[4] Raj C. Bose, Strongly regular graphs, partial geometries and partially balanced designs, Paciﬁc J. Math. 13
+(1963), 389–419.
+[5] Andries E. Brouwer, Parameters of strongly regular graphs, https://www.win.tue.nl/~aeb/graphs/srg/srgtab.html.
+[6] J. M. J. Buczak, Finite group theory , D.phil. thesis, Oxford University, 1980.
+[7] Peter J. Cameron, Partial quadrangles , Quart. J. Math. Oxford Ser. (2) 26 (1975), 61–73.
+[8] , 6 -transitive graphs, J. Combin. Theory Ser. B 28 (1980), no. 2, 168–179.
+[9] Antonio Cossidente, Combinatorial structures in ﬁnite classical polar spaces , Surveys in combinatorics 2017,
+London Math. Soc. Lecture Note Ser., vol. 440, Cambridge Uni v. Press, Cambridge, 2017, pp. 204–237.
+
+28 CH. PECH
+[10] Sergei Evdokimov and Ilia Ponomarenko, Separability number and Schurity number of coherent conﬁgu rations,
+Electron. J. Combin. 7 (2000), Research Paper 31, 33.
+[11] Igor A. Faradˇ zev, Mikhail H. Klin, and Mikhail E. Muzic huk, Cellular rings and groups of automorphisms of
+graphs, Investigations in algebraic theory of combinatorial obje cts, Math. Appl. (Soviet Ser.), vol. 84, Kluwer
+Acad. Publ., Dordrecht, 1994, pp. 1–152.
+[12] Dmitry G. Fon-Der-Flaass, New proliﬁc constructions of strongly regular graphs , Adv. Geom. 2 (2002), no. 3,
+301–306.
+[13] The GAP Group, GAP – Groups, Algorithms, and Programming, Version 4.8.10 , 2018,
+https://www.gap-system.org.
+[14] Anthony Gardiner, Homogeneous graphs, J. Combinatorial Theory Ser. B 20 (1976), no. 1, 94–102.
+[15] Alexander L. Gavrilyuk and Alexander A. Makhnev, On Krein graphs without triangles. , Dokl. Math. 72
+(2005), no. 1, 591–594.
+[16] Chris Godsil and Gordon Royle, Algebraic graph theory , Graduate Texts in Mathematics, vol. 207, Springer-
+Verlag, New York, 2001.
+[17] Ja. Ju. Gol’fand and M. H. Klin, On k-homogeneous graphs, Algorithmic studies in combinatorics (Russian),
+Nauka, Moscow, 1978, pp. 76–85, 186 (errata insert).
+[18] Marshall D. Hestenes and Donald G. Higman, Rank 3 groups and strongly regular graphs , Computers in algebra
+and number theory (Proc. SIAM-AMS Sympos. Appl. Math., New Y ork, 1970), Amer. Math. Soc., Providence,
+R.I., 1971, pp. 141–159. SIAM–AMS Proc., Vol. IV.
+[19] Donald G. Higman, Partial geometries, generalized quadrangles and strongly regular graphs, Atti del Con-
+vegno di Geometria Combinatoria e sue Applicazioni (Univ. P erugia, Perugia, 1970), Ist. Mat., Univ. Perugia,
+Perugia, 1971, pp. 263–293.
+[20] Alexander A. Ivanov and Sergey V. Shpectorov, A characterization of the association schemes of Hermitian
+forms, J. Math. Soc. Japan 43 (1991), no. 1, 25–48.
+[21] Andrei V. Ivanov, Non-rank-3 strongly regular graphs with the 5-vertex condition , Combinatorica 9 (1989),
+no. 3, 255–260.
+[22] , Two families of strongly regular graphs with the 4-vertex condition, Discrete Math. 127 (1994), no. 1-3,
+221–242.
+[23] William M. Kantor, Generalized quadrangles associated with G2(q), J. Combin. Theory Ser. A 29 (1980), no. 2,
+212–219.
+[24] , Some generalized quadrangles with parameters q2, q, Math. Z. 192 (1986), no. 1, 45–50.
+[25] William M. Kantor and Robert A. Liebler, The rank 3 permutation representations of the ﬁnite classic al
+groups, Trans. Am. Math. Soc. 271 (1982), 1–71.
+[26] Petteri Kaski, Mahdad Khatirinejad, and Patric R. J. ¨Osterg ˚ ard,Steiner triple systems satisfying the 4-vertex
+condition, Des. Codes Cryptogr. 62 (2012), no. 3, 323–330.
+[27] Mikhail Klin, Nimrod Kriger, and Andrew W oldar, Classiﬁcation of highly symmetrical translation loops of
+order 2p, p prime, Beitr. Algebra Geom. 55 (2014), no. 1, 253–276.
+[28] Mikhail Klin, Mariusz Meszka, Sven Reichard, and Alex R osa, The smallest non-rank 3 strongly regular graphs
+which satisfy the 4-vertex condition , Bayreuth. Math. Schr. (2005), no. 74, 145–205.
+[29] Mikhail H. Klin and Andrew J. W oldar, The strongly regular graph with parameters (100, 22, 0, 6): hidden
+history and beyond , Acta Univ. M. Belii Ser. Math. 25 (2017), 5–62.
+[30] Krist ´ ına Kov´ aˇ cikov´ a,Induced subgraphs in strongly regular graphs , Dissertation Thesis, Comenius University
+in Bratislava, 2015, arXiv:1812.05353.
+[31] Martin W. Liebeck and Jan Saxl, The ﬁnite primitive permutation groups of rank three , Bull. Lond. Math.
+Soc. 18 (1986), 165–172.
+[32] Saunders Mac Lane, Categories for the working mathematician , second ed., Graduate Texts in Mathematics,
+vol. 5, Springer-Verlag, New York, 1998.
+[33] Dugald Macpherson, A survey of homogeneous structures , Discrete Math. 311 (2011), no. 15, 1599–1634.
+[34] Brendan D. McKay and Adolfo Piperno, Practical graph isomorphism, II , J. Symbolic Comput. 60 (2014),
+94–112.
+[35] Mikhail Muzychuk, A generalization of Wallis–Fon-Der-Flaass construction o f strongly regular graphs , J.
+Algebr. Comb. 25 (2007), no. 2, 169–187.
+[36] Jaroslav Neˇ setˇ ril,Amalgamation of graphs and its applications , Second International Conference on Combina-
+torial Mathematics (New York, 1978), Ann. New York Acad. Sci ., vol. 319, New York Acad. Sci., New York,
+1979, pp. 415–428.
+[37] Dmitrii V. Pasechnik, Skew-symmetric association schemes with two classes and st rongly regular graphs of type
+L2n−1(4n − 1), Acta Appl. Math. 29 (1992), no. 1-2, 129–138, Interactions between algebra and combinatorics.
+[38] Stanley E. Payne, Collineations of the generalized quadrangles associated w ith q-clans, Combinatorics ’90
+(Gaeta, 1990), Ann. Discrete Math., vol. 52, North-Holland , Amsterdam, 1992, pp. 449–461.
+[39] Sven Reichard, A criterion for the t-vertex condition of graphs , J. Combin. Theory Ser. A 90 (2000), no. 2,
+304–314.
+[40] , Computational and theoretical analysis of coherent conﬁgu rations and related incidence structures ,
+Ph.D thesis, University of Delaware, 2003, https://cage.ugent.be/geometry/Theses/27/sreichard.ps.
+[41] , Strongly regular graphs with the 7-vertex condition , J. Algebraic Combin. 41 (2015), no. 3, 817–842.
+
+ON HIGHLY REGULAR STRONGLY REGULAR GRAPHS 29
+[42] Leonard H. Soicher, The GRAPE package for GAP, Version 4.7 , 2016,
+http://www.maths.qmul.ac.uk/~lsoicher/grape/.
+[43] Jacques Tits, Sur la trialit´ e et certains groupes qui s’en d´ eduisent, Inst. Hautes ´Etudes Sci. Publ. Math. (1959),
+no. 2, 13–60.
+[44] W alter D. W allis, Construction of strongly regular graphs using aﬃne designs , Bull. Aust. Math. Soc. 4 (1971),
+41–49.
+ORCID ID: 0000-0002-5018-013X
+E-mail address : cpech@freenet.de
+URL: https://www.researchgate.net/profile/Christian
+Pech2

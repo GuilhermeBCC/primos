@@ -1,0 +1,46 @@
+[VALIDACAO]
+hipotese: diagnosticos setimos por tamanho revelam se ha familia faltante recorrente antes de subtotal
+arquivo_teorico: teorias/consolidacao_diagnostico_setimo_por_tamanhos_v1.md
+arquivo_teste: validacoes/consolidacao_diagnostico_setimo_por_tamanhos.py
+entrada: CSVs de diagnostico tamanho 48/24/12/8
+criterio_sucesso: total 108 orbitas e tamanhos 48,36,18,6
+nivel_rigor: R2 computacional local
+
+total_orbitas=108
+size_ok={48: True, 24: True, 12: True, 8: True}
+familias_globais={'(p-5)(p-7)': 4, '-2(p-5)(u+2)': 4, '-6(p-5)': 19, '2u-4p+26': 16, '3(p-3)(p-5)': 1, '4u-2p+22': 29, 'SEM_AJUSTE_BASELINE': 35}
+orbitas_com_baseline=73
+orbitas_sem_baseline=35
+falhas_p_minus_5=78
+recurrent_sem_vectors=5
+
+[POR_TAMANHO]
+tamanho=48 orbitas=48 com_baseline=34 sem_baseline=14 falhas_p_minus_5=40 familias={'(p-5)(p-7)': 1, '-2(p-5)(u+2)': 1, '-6(p-5)': 6, '2u-4p+26': 16, '4u-2p+22': 10, 'SEM_AJUSTE_BASELINE': 14}
+tamanho=24 orbitas=36 com_baseline=24 sem_baseline=12 falhas_p_minus_5=23 familias={'(p-5)(p-7)': 1, '-2(p-5)(u+2)': 1, '-6(p-5)': 9, '4u-2p+22': 13, 'SEM_AJUSTE_BASELINE': 12}
+tamanho=12 orbitas=18 com_baseline=12 sem_baseline=6 falhas_p_minus_5=12 familias={'(p-5)(p-7)': 2, '-2(p-5)(u+2)': 2, '-6(p-5)': 2, '4u-2p+22': 6, 'SEM_AJUSTE_BASELINE': 6}
+tamanho=8 orbitas=6 com_baseline=3 sem_baseline=3 falhas_p_minus_5=3 familias={'-6(p-5)': 2, '3(p-3)(p-5)': 1, 'SEM_AJUSTE_BASELINE': 3}
+
+[VETORES_SEM_BASELINE_RECORRENTES]
+vetor=(-48, 312, -912, 2112, -600) classes=['C7_060(sz48)', 'C7_012(sz24)', 'C7_022(sz24)', 'C7_098(sz24)', 'C7_004(sz12)', 'C7_019(sz12)', 'C7_026(sz12)', 'C7_107(sz12)', 'C7_076(sz8)', 'C7_079(sz8)', 'C7_108(sz8)']
+vetor=(48, -8, 272, -320, -184) classes=['C7_015(sz48)', 'C7_016(sz48)', 'C7_033(sz48)', 'C7_047(sz48)', 'C7_054(sz48)', 'C7_056(sz48)', 'C7_067(sz48)', 'C7_072(sz48)', 'C7_103(sz48)', 'C7_063(sz24)', 'C7_091(sz24)']
+vetor=(-16, -8, 80, -320, -376) classes=['C7_034(sz48)', 'C7_055(sz48)', 'C7_093(sz48)', 'C7_017(sz24)', 'C7_086(sz24)', 'C7_092(sz24)', 'C7_099(sz24)']
+vetor=(80, 56, 496, -448, -344) classes=['C7_059(sz48)', 'C7_089(sz24)', 'C7_025(sz12)', 'C7_104(sz12)']
+vetor=(-208, -648, -4848, 5056, 6984) classes=['C7_014(sz24)', 'C7_053(sz24)']
+
+[VETORES_MAIS_RECORRENTES_TODOS]
+vetor=(16, -72, 48, -192, -24) n=29 classes=['C7_005(sz48)', 'C7_011(sz48)', 'C7_028(sz48)', 'C7_037(sz48)', 'C7_042(sz48)', 'C7_058(sz48)', 'C7_061(sz48)', 'C7_064(sz48)', 'C7_097(sz48)', 'C7_101(sz48)', 'C7_023(sz24)', 'C7_031(sz24)', 'C7_036(sz24)', 'C7_051(sz24)', 'C7_052(sz24)', 'C7_062(sz24)', 'C7_069(sz24)', 'C7_077(sz24)', 'C7_081(sz24)', 'C7_084(sz24)', 'C7_087(sz24)', 'C7_090(sz24)', 'C7_096(sz24)', 'C7_003(sz12)', 'C7_007(sz12)', 'C7_021(sz12)', 'C7_024(sz12)', 'C7_074(sz12)', 'C7_102(sz12)']
+vetor=(-48, -72, -144, -192, -216) n=19 classes=['C7_038(sz48)', 'C7_049(sz48)', 'C7_071(sz48)', 'C7_082(sz48)', 'C7_095(sz48)', 'C7_100(sz48)', 'C7_027(sz24)', 'C7_029(sz24)', 'C7_030(sz24)', 'C7_039(sz24)', 'C7_040(sz24)', 'C7_050(sz24)', 'C7_065(sz24)', 'C7_070(sz24)', 'C7_088(sz24)', 'C7_006(sz12)', 'C7_073(sz12)', 'C7_001(sz8)', 'C7_075(sz8)']
+vetor=(-16, -72, -48, -192, -120) n=16 classes=['C7_008(sz48)', 'C7_013(sz48)', 'C7_018(sz48)', 'C7_032(sz48)', 'C7_035(sz48)', 'C7_043(sz48)', 'C7_044(sz48)', 'C7_046(sz48)', 'C7_048(sz48)', 'C7_057(sz48)', 'C7_066(sz48)', 'C7_068(sz48)', 'C7_080(sz48)', 'C7_085(sz48)', 'C7_094(sz48)', 'C7_106(sz48)']
+vetor=(-48, 312, -912, 2112, -600) n=11 classes=['C7_060(sz48)', 'C7_012(sz24)', 'C7_022(sz24)', 'C7_098(sz24)', 'C7_004(sz12)', 'C7_019(sz12)', 'C7_026(sz12)', 'C7_107(sz12)', 'C7_076(sz8)', 'C7_079(sz8)', 'C7_108(sz8)']
+vetor=(48, -8, 272, -320, -184) n=11 classes=['C7_015(sz48)', 'C7_016(sz48)', 'C7_033(sz48)', 'C7_047(sz48)', 'C7_054(sz48)', 'C7_056(sz48)', 'C7_067(sz48)', 'C7_072(sz48)', 'C7_103(sz48)', 'C7_063(sz24)', 'C7_091(sz24)']
+vetor=(-16, -8, 80, -320, -376) n=7 classes=['C7_034(sz48)', 'C7_055(sz48)', 'C7_093(sz48)', 'C7_017(sz24)', 'C7_086(sz24)', 'C7_092(sz24)', 'C7_099(sz24)']
+vetor=(-112, 312, -1104, 2112, -792) n=4 classes=['C7_010(sz48)', 'C7_041(sz24)', 'C7_002(sz12)', 'C7_020(sz12)']
+vetor=(48, 120, 528, 960, 1224) n=4 classes=['C7_045(sz48)', 'C7_078(sz24)', 'C7_009(sz12)', 'C7_105(sz12)']
+vetor=(80, 56, 496, -448, -344) n=4 classes=['C7_059(sz48)', 'C7_089(sz24)', 'C7_025(sz12)', 'C7_104(sz12)']
+vetor=(-208, -648, -4848, 5056, 6984) n=2 classes=['C7_014(sz24)', 'C7_053(sz24)']
+
+[RESUMO]
+status_global: PASSOU
+resultado_obtido: auditar vetores recorrentes SEM_AJUSTE_BASELINE antes de subtotal setimo
+limite_da_validacao: vetores recorrentes nao provam familia estrutural; nao valida X_k nem W_3
+proximo_passo: auditar vetores recorrentes SEM_AJUSTE_BASELINE e residuos modulo p-5 antes de subtotal setimo

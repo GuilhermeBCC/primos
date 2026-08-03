@@ -1,0 +1,2 @@
+p,mod,d4_ok,pattern_count,e7_residue,e8_residue,e7e8_residue,patternwise_div,nonzero_count,classification,involution_14_minus_n,involution_15_minus_n,involution_adjacent,zero_groups
+61,56,True,14,40,0,40,False,9,cancelamento_global_sem_pareamento,False,False,False,"[[(3, 40), (4, 16)], [(9, 16), (14, 40)], [(2, 24), (6, 24), (13, 8)], [(11, 16), (12, 24)]]"

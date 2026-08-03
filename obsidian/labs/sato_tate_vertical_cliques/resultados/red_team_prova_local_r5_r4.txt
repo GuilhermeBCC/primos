@@ -1,0 +1,41 @@
+﻿[VALIDACAO]
+hipotese: R5=(p-4)R4 segue de prova local simples em (u,v)
+arquivo_teorico: red_team/prova_local_r5_r4_red_team.md
+arquivo_teste: validacoes/red_team_prova_local_r5_r4.py
+entrada: p em {13,17,29}; u,v distintos fora de {0,1}
+resultado_esperado: se prova local simples funcionar, Q constante ou orbitas/involucoes devem cancelar localmente
+
+p=13
+  Q_constante: False
+  Q_histograma: {-7: 6, -3: 32, 1: 48, 5: 24}
+  orbitas_testadas: 110 pares cobertos
+  orbitas_com_soma_nao_zero: 6
+  primeira_falha_orbita: [(2, 3, 36, 12), (2, 4, 12, -4), (2, 7, 6, -10)]
+  involucao_sucessos_locais: 76
+  involucao_falhas_locais: 34
+  primeira_falha_involucao: [(2, 5, 5, 1), (2, 10, 5, 1), (3, 8, 5, 1)]
+
+p=17
+  Q_constante: False
+  Q_histograma: {-7: 24, -3: 54, 1: 72, 5: 60}
+  orbitas_testadas: 210 pares cobertos
+  orbitas_com_soma_nao_zero: 6
+  primeira_falha_orbita: [(2, 3, 36, -44), (2, 4, 36, -84), (2, 9, 6, -14)]
+  involucao_sucessos_locais: 116
+  involucao_falhas_locais: 94
+  primeira_falha_involucao: [(2, 3, -3, -1), (2, 4, 5, -1), (2, 8, -7, 1)]
+
+p=29
+  Q_constante: False
+  Q_histograma: {-11: 24, -7: 120, -3: 144, 1: 168, 5: 192, 9: 54}
+  orbitas_testadas: 702 pares cobertos
+  orbitas_com_soma_nao_zero: 15
+  primeira_falha_orbita: [(2, 3, 36, 28), (2, 4, 36, 44), (2, 5, 36, 132)]
+  involucao_sucessos_locais: 308
+  involucao_falhas_locais: 394
+  primeira_falha_involucao: [(2, 3, -7, -1), (2, 5, 5, 1), (2, 6, -7, -1)]
+
+resultado_obtido: Q nao e constante; orbitas anharmonicas nao zeram; candidatos racionais simples nao cobrem todos os pares
+status: PASSOU_COMO_RED_TEAM_NEGATIVO
+nivel_rigor: R1
+observacoes: refuta apenas tres mecanismos locais simples; nao refuta uma prova global nem uma involucao racional mais sofisticada

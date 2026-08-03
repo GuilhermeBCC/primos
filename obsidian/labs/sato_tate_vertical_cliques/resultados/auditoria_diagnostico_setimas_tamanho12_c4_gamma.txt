@@ -1,0 +1,31 @@
+[VALIDACAO]
+hipotese: orbitas setimas de tamanho 12 podem ser diagnosticadas por familias baseline e fator p-5
+arquivo_teorico: teorias/diagnostico_setimas_tamanho12_c4_gamma_v1.md
+arquivo_teste: validacoes/diagnostico_setimas_tamanho12_c4_gamma.py
+entrada: 18 representantes de tamanho 12 de resultados/classificacao_setima_c4_gamma.csv
+criterio_sucesso: avaliar orbitas, testar baseline conservador, fator p-5 e holdout p=53
+nivel_rigor: R1/R2 computacional local
+
+train_primes=[13, 17, 29, 37, 41]
+holdout_primes=[53]
+orbitas_tamanho12=18
+familias_por_vetor_treino=6
+histograma_familias_baseline={'(p-5)(p-7)': 2, '-2(p-5)(u+2)': 2, '-6(p-5)': 2, '4u-2p+22': 6, 'SEM_AJUSTE_BASELINE': 6}
+orbitas_com_baseline=12
+orbitas_sem_baseline=6
+holdout_failures=[]
+pminus5_failures=['C7_003', 'C7_004', 'C7_007', 'C7_019', 'C7_021', 'C7_024', 'C7_025', 'C7_026', 'C7_074', 'C7_102', 'C7_104', 'C7_107']
+
+[FAMILIAS_POR_VETOR]
+classes=['C7_003', 'C7_007', 'C7_021', 'C7_024', 'C7_074', 'C7_102'] valores_train=(16, -72, 48, -192, -24)
+classes=['C7_004', 'C7_019', 'C7_026', 'C7_107'] valores_train=(-48, 312, -912, 2112, -600)
+classes=['C7_002', 'C7_020'] valores_train=(-112, 312, -1104, 2112, -792)
+classes=['C7_006', 'C7_073'] valores_train=(-48, -72, -144, -192, -216)
+classes=['C7_009', 'C7_105'] valores_train=(48, 120, 528, 960, 1224)
+classes=['C7_025', 'C7_104'] valores_train=(80, 56, 496, -448, -344)
+
+[RESUMO]
+status_global: PASSOU
+resultado_obtido: diagnostico das 18 orbitas setimas de tamanho 12 salvo em CSV
+limite_da_validacao: baseline conservador; orbitas sem ajuste nao sao familia nova provada; nao valida X_k nem W_3
+proximo_passo: diagnosticar orbitas setimas de tamanho 8 antes de qualquer subtotal setimo

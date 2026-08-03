@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Teoria de Ramsey: A Matemática do Acaso Inevitável</title>
+    <meta name="description" content="Uma jornada interativa e visual pelos mistérios dos Números de Ramsey e a dificuldade de sua computação.">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome para Ícones -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Fundo Dinâmico de Grafos Flutuantes -->
+    <canvas id="bg-canvas"></canvas>
+
+    <!-- Contêiner Principal da Apresentação -->
+    <div class="presentation-container">
+        <!-- Cabeçalho / Progresso -->
+        <header class="presentation-header">
+            <div class="logo">
+                <span class="logo-icon"><i class="fa-solid fa-circle-nodes"></i></span>
+                <span class="logo-text">Ramsey<span>Explorer</span></span>
+            </div>
+            <nav class="slide-navigation-menu">
+                <button class="nav-menu-item active" data-slide="0">Capa</button>
+                <button class="nav-menu-item" data-slide="1">Problema da Festa</button>
+                <button class="nav-menu-item" data-slide="2">Definição R(r,s)</button>
+                <button class="nav-menu-item" data-slide="3">Playground de Grafos</button>
+                <button class="nav-menu-item" data-slide="4">Explosão Combinatória</button>
+                <button class="nav-menu-item" data-slide="5">O Espelho Aritmético</button>
+                <button class="nav-menu-item" data-slide="6">Futuro da Pesquisa</button>
+            </nav>
+        </header>
+
+        <!-- Slides Wrapper -->
+        <main class="slides-wrapper">
+            
+            <!-- SLIDE 1: CAPA -->
+            <section class="slide active" id="slide-0">
+                <div class="slide-content hero-slide">
+                    <div class="hero-text-container">
+                        <div class="badge"><i class="fa-solid fa-compass"></i> Teoria dos Grafos</div>
+                        <h1 class="hero-title">A Matemática do<br><span class="text-gradient">Acaso Inevitável</span></h1>
+                        <p class="hero-subtitle">Uma jornada visual e interativa pela Teoria de Ramsey: por que a desordem completa é matematicamente impossível, e por que calcular essa inevitabilidade desafia a própria humanidade.</p>
+                        <div class="hero-actions">
+                            <button class="btn btn-primary btn-lg next-slide-btn">
+                                Iniciar Apresentação <i class="fa-solid fa-arrow-right"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="hero-visual">
+                        <div class="interactive-card floating-card">
+                            <div class="card-header-clean">
+                                <i class="fa-solid fa-diagram-project text-primary"></i>
+                                <span>R(3,3) Completo</span>
+                            </div>
+                            <div class="hero-graph-preview" id="hero-graph-container"></div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SLIDE 2: O PROBLEMA DA FESTA -->
+            <section class="slide" id="slide-1">
+                <div class="slide-content split-layout">
+                    <div class="slide-text">
+                        <div class="badge badge-accent"><i class="fa-solid fa-gamepad"></i> Desafio Interativo</div>
+                        <h2 class="slide-title">O Problema da Festa: <span class="text-accent">R(3, 3) = 6</span></h2>
+                        <p class="slide-description">
+                            Em qualquer grupo de <strong>6 pessoas</strong>, pelo menos <strong>3 se conhecem mutuamente</strong> ou <strong>3 são completas desconhecidas</strong> entre si.
+                        </p>
+                        
+                        <div class="explanation-box card-blur">
+                            <h3><i class="fa-solid fa-circle-info"></i> Como jogar:</h3>
+                            <p>As 6 pessoas são os círculos (vértices). As conexões entre elas são as linhas (arestas):</p>
+                            <ul>
+                                <li><span class="dot dot-red"></span> Linha <strong>Vermelha</strong>: Duas pessoas se conhecem.</li>
+                                <li><span class="dot dot-blue"></span> Linha <strong>Azul</strong>: Duas pessoas não se conhecem.</li>
+                            </ul>
+                            <p class="challenge-text">
+                                <strong>Seu Desafio:</strong> Clique nas lines para mudar a cor delas. Tente colorir o grafo de forma que <strong>não exista</strong> nenhum triângulo totalmente vermelho nem totalmente azul!
+                            </p>
+                        </div>
+
+                        <div class="game-controls">
+                            <button id="btn-reset-r33" class="btn btn-secondary"><i class="fa-solid fa-rotate-left"></i> Resetar</button>
+                            <button id="btn-solve-r33" class="btn btn-accent"><i class="fa-solid fa-wand-magic-sparkles"></i> Mostrar Solução Quase-Livre</button>
+                        </div>
+                    </div>
+                    <div class="slide-visual">
+                        <div class="graph-card card-blur">
+                            <div class="graph-card-header">
+                                <span class="graph-status-title">Grafo de Relações K₆</span>
+                                <div id="game-status-indicator" class="status-badge alert">
+                                    <i class="fa-solid fa-triangle-exclamation"></i> Triângulo Encontrado!
+                                </div>
+                            </div>
+                            <div class="graph-viewport-wrapper">
+                                <svg id="r33-svg" class="graph-svg" viewBox="0 0 500 500"></svg>
+                            </div>
+                            <div class="graph-stats">
+                                <div class="stat-pill"><i class="fa-solid fa-triangle-exclamation text-red"></i> Triângulos Vermelhos: <span id="red-triangle-count">0</span></div>
+                                <div class="stat-pill"><i class="fa-solid fa-triangle-exclamation text-blue"></i> Triângulos Azuis: <span id="blue-triangle-count">0</span></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SLIDE 3: DEFINIÇÃO FORMAL -->
+            <section class="slide" id="slide-2">
+                <div class="slide-content split-layout">
+                    <div class="slide-text">
+                        <div class="badge"><i class="fa-solid fa-book"></i> Conceito Teórico</div>
+                        <h2 class="slide-title">O que é o Número de Ramsey <span class="text-primary">R(r, s)</span>?</h2>
+                        <p class="slide-description">
+                            Formalmente, o número de Ramsey <strong>R(r, s)</strong> é a quantidade mínima de vértices <strong>N</strong> necessária para garantir que, ao colorirmos as arestas de um grafo completo <strong>K<sub>N</sub></strong> com duas cores (Vermelho e Azul), tenhamos:
+                        </p>
+                        
+                        <div class="definition-cards-container">
+                            <div class="concept-card card-blur">
+                                <div class="card-icon text-red"><i class="fa-solid fa-circle-nodes"></i></div>
+                                <h4>Clique Vermelho (K<sub>r</sub>)</h4>
+                                <p>Um conjunto de <strong>r</strong> vértices onde <strong>todas</strong> as conexões mútuas são vermelhas.</p>
+                            </div>
+                            
+                            <div class="concept-card card-blur">
+                                <div class="card-icon text-blue"><i class="fa-solid fa-circle-nodes"></i></div>
+                                <h4>Clique Azul (K<sub>s</sub>)</h4>
+                                <p>Um conjunto de <strong>s</strong> vértices onde <strong>todas</strong> as conexões mútuas são azuis.</p>
+                            </div>
+                        </div>
+
+                        <div class="explanation-box card-blur highlight-border">
+                            <p>
+                                Para provar que o número de Ramsey $R(r,s)$ é igual a um valor $N$, precisamos provar duas coisas:
+                            </p>
+                            <ol>
+                                <li><strong>Universalidade:</strong> Qualquer coloração de $K_N$ contém $K_r$ vermelho ou $K_s$ azul.</li>
+                                <li><strong>Contraexemplo:</strong> Existe uma coloração de $K_{N-1}$ que <strong>não</strong> contém $K_r$ vermelho nem $K_s$ azul.</li>
+                            </ol>
+                        </div>
+                    </div>
+                    
+                    <div class="slide-visual">
+                        <div class="theory-visual-card card-blur">
+                            <h3>Visualizando Subgrafos Completos (Cliques)</h3>
+                            <p class="visual-card-sub">Exemplo de K₄ (Completo de 4 vértices) e K₃ (Triângulo)</p>
+                            
+                            <div class="visual-explanation-graphics">
+                                <div class="graphics-box">
+                                    <svg viewBox="0 0 150 150" class="mini-graph">
+                                        <!-- K3 -->
+                                        <line x1="75" y1="20" x2="25" y2="120" stroke="var(--color-red)" stroke-width="3"></line>
+                                        <line x1="25" y1="120" x2="125" y2="120" stroke="var(--color-red)" stroke-width="3"></line>
+                                        <line x1="125" y1="120" x2="75" y2="20" stroke="var(--color-red)" stroke-width="3"></line>
+                                        <circle cx="75" cy="20" r="10" fill="var(--color-bg-light)" stroke="var(--color-red)" stroke-width="3"></circle>
+                                        <circle cx="25" cy="120" r="10" fill="var(--color-bg-light)" stroke="var(--color-red)" stroke-width="3"></circle>
+                                        <circle cx="125" cy="120" r="10" fill="var(--color-bg-light)" stroke="var(--color-red)" stroke-width="3"></circle>
+                                    </svg>
+                                    <span>Clique Vermelho K₃<br>(Triângulo)</span>
+                                </div>
+                                <div class="graphics-box">
+                                    <svg viewBox="0 0 150 150" class="mini-graph">
+                                        <!-- K4 -->
+                                        <line x1="30" y1="30" x2="120" y2="30" stroke="var(--color-blue)" stroke-width="3"></line>
+                                        <line x1="120" y1="30" x2="120" y2="120" stroke="var(--color-blue)" stroke-width="3"></line>
+                                        <line x1="120" y1="120" x2="30" y2="120" stroke="var(--color-blue)" stroke-width="3"></line>
+                                        <line x1="30" y1="120" x2="30" y2="30" stroke="var(--color-blue)" stroke-width="3"></line>
+                                        <line x1="30" y1="30" x2="120" y2="120" stroke="var(--color-blue)" stroke-width="3"></line>
+                                        <line x1="120" y1="30" x2="30" y2="120" stroke="var(--color-blue)" stroke-width="3"></line>
+                                        <circle cx="30" cy="30" r="10" fill="var(--color-bg-light)" stroke="var(--color-blue)" stroke-width="3"></circle>
+                                        <circle cx="120" cy="30" r="10" fill="var(--color-bg-light)" stroke="var(--color-blue)" stroke-width="3"></circle>
+                                        <circle cx="120" cy="120" r="10" fill="var(--color-bg-light)" stroke="var(--color-blue)" stroke-width="3"></circle>
+                                        <circle cx="30" cy="120" r="10" fill="var(--color-bg-light)" stroke="var(--color-blue)" stroke-width="3"></circle>
+                                    </svg>
+                                    <span>Clique Azul K₄<br>(6 conexões)</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SLIDE 4: PLAYGROUND DE GRAFOS DE RAMSEY -->
+            <section class="slide" id="slide-3">
+                <div class="slide-content split-layout">
+                    <div class="slide-text">
+                        <div class="badge badge-accent"><i class="fa-solid fa-shapes"></i> Galeria Interativa</div>
+                        <h2 class="slide-title">Explorador de <span class="text-accent">Contraexemplos</span></h2>
+                        <p class="slide-description">
+                            Os grafos abaixo representam o limite máximo antes do inevitável. Eles têm <strong>N - 1</strong> vértices e foram coloridos de modo que <strong>não contêm</strong> cliques proibidos.
+                        </p>
+
+                        <!-- Abas de seleção de Grafos -->
+                        <div class="graph-selector-tabs">
+                            <button class="tab-btn active" data-graph="r33">R(3,3) &gt; 5<br><span class="tab-sub">Pentágono</span></button>
+                            <button class="tab-btn" data-graph="r34">R(3,4) &gt; 8<br><span class="tab-sub">Circulante-8</span></button>
+                            <button class="tab-btn" data-graph="r35">R(3,5) &gt; 13<br><span class="tab-sub">Cúbico-13</span></button>
+                            <button class="tab-btn" data-graph="r44">R(4,4) &gt; 17<br><span class="tab-sub">Paley-17</span></button>
+                        </div>
+
+                        <!-- Detalhes do Grafo Selecionado -->
+                        <div class="graph-info-card card-blur">
+                            <h4 id="selected-graph-name">Contraexemplo de R(3,3) - Grafo C₅</h4>
+                            <p id="selected-graph-desc">Um ciclo simples de 5 vértices. Se as arestas externas são vermelhas e as internas (estrela) azuis, nenhum triângulo é formado em nenhuma cor.</p>
+                            
+                            <div class="filters-container">
+                                <h5><i class="fa-solid fa-filter"></i> Filtro de Arestas:</h5>
+                                <div class="filter-buttons">
+                                    <button class="filter-btn active" data-filter="all">Todas</button>
+                                    <button class="filter-btn text-red" data-filter="red">Apenas Vermelhas</button>
+                                    <button class="filter-btn text-blue" data-filter="blue">Apenas Azuis</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="verification-controls">
+                            <button id="btn-verify-cliques" class="btn btn-primary"><i class="fa-solid fa-shield-halved"></i> Verificar Ausência de Cliques</button>
+                        </div>
+                    </div>
+                    
+                    <div class="slide-visual">
+                        <div class="graph-card card-blur">
+                            <div class="graph-card-header">
+                                <span id="viewport-title">Visualizador: N = 5 vértices</span>
+                                <span class="tip-drag"><i class="fa-solid fa-hand-pointer"></i> Arraste os nós!</span>
+                            </div>
+                            <div class="graph-viewport-wrapper">
+                                <svg id="playground-svg" class="graph-svg" viewBox="0 0 500 500"></svg>
+                            </div>
+                            <!-- Painel de Verificação -->
+                            <div id="verification-panel" class="verification-panel hidden">
+                                <div class="verification-panel-content">
+                                    <h4><i class="fa-solid fa-microchip"></i> Resultado da Verificação:</h4>
+                                    <div class="verification-results-grid">
+                                        <div class="result-box">
+                                            <span class="result-label">Cliques Vermelhos (<span id="verify-red-target">K₃</span>)</span>
+                                            <span class="result-value" id="verify-red-count">0</span>
+                                            <span class="result-status success"><i class="fa-solid fa-circle-check"></i> Livre</span>
+                                        </div>
+                                        <div class="result-box">
+                                            <span class="result-label">Cliques Azuis (<span id="verify-blue-target">K₃</span>)</span>
+                                            <span class="result-value" id="verify-blue-count">0</span>
+                                            <span class="result-status success"><i class="fa-solid fa-circle-check"></i> Livre</span>
+                                        </div>
+                                    </div>
+                                    <p class="verification-summary-text">
+                                        Nenhum subgrafo proibido encontrado. Este grafo é um contraexemplo matemático válido!
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SLIDE 5: EXPLOSÃO COMBINATÓRIA -->
+            <section class="slide" id="slide-4">
+                <div class="slide-content split-layout">
+                    <div class="slide-text">
+                        <div class="badge badge-warning"><i class="fa-solid fa-bolt"></i> Dificuldade Computacional</div>
+                        <h2 class="slide-title">A Explosão <span class="text-warning">Combinatória</span></h2>
+                        <p class="slide-description">
+                            Por que calcular números de Ramsey maiores como $R(5,5)$ ou $R(6,6)$ é considerado impossível?
+                        </p>
+                        
+                        <div class="quote-card card-blur">
+                            <p class="quote-text">
+                                "Imagine que uma força alienígena muito mais poderosa pouse na Terra e exija o valor de R(5,5) em um ano ou destruirá o planeta. Nós deveríamos reunir todos os nossos computadores e matemáticos para calculá-lo. Mas se eles exigirem R(6,6), nossa melhor chance seria atacar os alienígenas antes que eles nos destruam."
+                            </p>
+                            <span class="quote-author">— Paul Erdős (Lenda da Matemática)</span>
+                        </div>
+
+                        <div class="calculator-card card-blur">
+                            <h3><i class="fa-solid fa-calculator"></i> Simulador de Espaço de Busca</h3>
+                            <p>Ajuste o número de vértices (N) para ver o tamanho do problema:</p>
+                            
+                            <div class="slider-container">
+                                <input type="range" id="vertex-slider" min="3" max="45" value="6" class="custom-slider">
+                                <div class="slider-labels">
+                                    <span>N = 3</span>
+                                    <span class="current-slider-val" id="slider-val-display">N = 6</span>
+                                    <span>N = 45</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="slide-visual">
+                        <div class="stats-comparison-card card-blur">
+                            <h3>Métricas do Grafo K<sub><span id="calc-n">6</span></sub></h3>
+                            
+                            <div class="metrics-grid">
+                                <div class="metric-item">
+                                    <span class="metric-icon text-primary"><i class="fa-solid fa-share-nodes"></i></span>
+                                    <div class="metric-details">
+                                        <span class="metric-label">Número de Arestas</span>
+                                        <span class="metric-value" id="calc-edges">15</span>
+                                    </div>
+                                </div>
+                                <div class="metric-item">
+                                    <span class="metric-icon text-accent"><i class="fa-solid fa-palette"></i></span>
+                                    <div class="metric-details">
+                                        <span class="metric-label">Colorações Possíveis (2-cores)</span>
+                                        <span class="metric-value text-gradient" id="calc-colorings">32.768</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="astronomical-comparison">
+                                <h4><i class="fa-solid fa-globe"></i> Comparação com o Mundo Real:</h4>
+                                <div class="comparison-display" id="calc-comparison-box">
+                                    <i class="fa-solid fa-microchip"></i>
+                                    <p id="calc-comparison-text">Facilmente computável em qualquer celular em menos de um milissegundo.</p>
+                                </div>
+                                <div class="progress-bar-container">
+                                    <div class="progress-bar-fill" id="calc-difficulty-bar" style="width: 5%;"></div>
+                                </div>
+                                <span class="difficulty-level-label">Dificuldade: <span id="calc-difficulty-label">Trivial</span></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SLIDE 6: O ESPELHO ARITMÉTICO -->
+            <section class="slide" id="slide-5">
+                <div class="slide-content split-layout">
+                    <div class="slide-text">
+                        <div class="badge badge-accent"><i class="fa-solid fa-infinity"></i> Conexão Curvas-Primos</div>
+                        <h2 class="slide-title">O Espelho Aritmético: <span class="text-accent">Sato-Tate Vertical</span></h2>
+                        <p class="slide-description">
+                            Nossa pesquisa revelou uma ponte inédita: as contagens de cliques em grafos de Paley $P_p$ são, na verdade, os <strong>momentos</strong> de uma distribuição vertical de traços de curvas elípticas.
+                        </p>
+                        
+                        <div class="theory-visual-card card-blur">
+                            <div class="st-contrast" style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+                                <div class="st-contrast-item" style="border-right: 1px solid rgba(255, 255, 255, 0.1); padding-right: 15px;">
+                                    <h4 class="text-blue" style="font-size: 0.9rem; margin-bottom: 5px; color: var(--color-blue);"><i class="fa-solid fa-arrows-left-right"></i> Sato-Tate Horizontal</h4>
+                                    <p style="font-size: 0.75rem; line-height: 1.4; color: rgba(255, 255, 255, 0.7); margin: 0;">Fixamos <strong>uma curva</strong> $E$ e variamos <strong>o primo</strong> $p$. Os traços normalizados $a_p(E)/2\sqrt{p}$ seguem a clássica distribuição semicircular.</p>
+                                </div>
+                                <div class="st-contrast-item" style="padding-left: 15px;">
+                                    <h4 class="text-accent" style="font-size: 0.9rem; margin-bottom: 5px; color: var(--color-accent);"><i class="fa-solid fa-arrows-up-down"></i> Sato-Tate Vertical</h4>
+                                    <p style="font-size: 0.75rem; line-height: 1.4; color: rgba(255, 255, 255, 0.7); margin: 0;">Fixamos <strong>o primo</strong> $p$ e variamos <strong>a curva</strong> na família de Legendre $E_v$. Os momentos dessa distribuição contam as cliques do grafo!</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="explanation-box card-blur" style="padding: 12px; margin-top: 10px;">
+                            <h4 style="font-size: 0.85rem; margin-bottom: 6px; color: var(--color-accent); margin-top: 0;"><i class="fa-solid fa-list-check"></i> Escada de Clique-Momento:</h4>
+                            <ul class="clique-moment-list" style="font-size: 0.75rem; line-height: 1.4; margin-left: 15px; padding-left: 0; margin-bottom: 0;">
+                                <li style="margin-bottom: 3px;"><strong>3-cliques ($c_3$)</strong>: Puramente polinomial em $p$ ($c_3 = \frac{p(p-1)(p-5)}{48}$).</li>
+                                <li style="margin-bottom: 3px;"><strong>4-cliques ($c_4$)</strong>: Depende de somas de caracteres $S_4$ (Jacobi).</li>
+                                <li style="margin-bottom: 3px;"><strong>5-cliques ($c_5$)</strong>: Depende do <strong>2º momento torcido</strong> $T_5 = \sum \chi(v) a_p(E_v)^2$.</li>
+                                <li style="margin-bottom: 0;"><strong>6-cliques ($c_6$)</strong>: Depende de momentos $W_3$ (formas automorfas e Rankin-Selberg).</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <div class="slide-visual">
+                        <div class="graph-card card-blur" style="display: flex; flex-direction: column; height: 100%;">
+                            <div class="graph-card-header" style="display: flex; justify-content: space-between; align-items: center; padding: 10px 15px; border-bottom: 1px solid rgba(255, 255, 255, 0.1);">
+                                <span class="graph-status-title" style="font-size: 0.9rem; font-weight: 500;"><i class="fa-solid fa-chart-simple text-accent"></i> Distribuição Vertical mod p</span>
+                                <div class="prime-selector-wrapper" style="display: flex; align-items: center; gap: 8px; font-size: 0.8rem;">
+                                    <label for="st-prime-select">Escolha p:</label>
+                                    <select id="st-prime-select" class="custom-select" style="background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.1); color: var(--color-text); border-radius: 4px; padding: 2px 6px; outline: none; cursor: pointer;">
+                                        <option value="13">13</option>
+                                        <option value="17">17</option>
+                                        <option value="29">29</option>
+                                        <option value="37">37</option>
+                                        <option value="41">41</option>
+                                        <option value="53">53</option>
+                                        <option value="61">61</option>
+                                        <option value="73">73</option>
+                                        <option value="89">89</option>
+                                        <option value="97" selected>97</option>
+                                        <option value="109">109</option>
+                                        <option value="113">113</option>
+                                        <option value="137">137</option>
+                                        <option value="149">149</option>
+                                        <option value="157">157</option>
+                                    </select>
+                                </div>
+                            </div>
+                            
+                            <div class="chart-viewport-wrapper" style="height: 180px; padding: 10px; display: flex; align-items: center; justify-content: center;">
+                                <svg id="st-histogram-svg" viewBox="0 0 500 180" class="graph-svg" style="width: 100%; height: 100%;"></svg>
+                            </div>
+                            
+                            <div class="arithmetic-details-card" style="padding: 12px; border-top: 1px solid rgba(255, 255, 255, 0.1); background: rgba(0, 0, 0, 0.2);">
+                                <div class="arithmetic-grid" style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 8px;">
+                                    <div class="arith-item" style="display: flex; flex-direction: column; gap: 2px;">
+                                        <span class="arith-label" style="font-size: 0.75rem; color: rgba(255, 255, 255, 0.5);">Fatoração de Gauss</span>
+                                        <span class="arith-value" id="st-gauss-fact" style="font-size: 0.85rem; font-weight: 600;">97 = 9² + 4²</span>
+                                    </div>
+                                    <div class="arith-item" style="display: flex; flex-direction: column; gap: 2px;">
+                                        <span class="arith-label" style="font-size: 0.75rem; color: rgba(255, 255, 255, 0.5);">Invariante u (a² - b²)</span>
+                                        <span class="arith-value" id="st-u-val" style="font-size: 0.85rem; font-weight: 600;">65</span>
+                                    </div>
+                                    <div class="arith-item font-highlight" style="display: flex; flex-direction: column; gap: 2px;">
+                                        <span class="arith-label" style="font-size: 0.75rem; color: var(--color-accent); opacity: 0.8;">2º Momento T₅</span>
+                                        <span class="arith-value" id="st-t5-val" style="font-size: 0.85rem; font-weight: 600; color: var(--color-accent);">474</span>
+                                    </div>
+                                    <div class="arith-item font-highlight" style="display: flex; flex-direction: column; gap: 2px;">
+                                        <span class="arith-label" style="font-size: 0.75rem; color: var(--color-primary); opacity: 0.8;">5-Cliques c₅(P_p)</span>
+                                        <span class="arith-value" id="st-c5-val" style="font-size: 0.85rem; font-weight: 600; color: var(--color-primary);">41904</span>
+                                    </div>
+                                </div>
+                                <div class="st-formula-box" style="font-size: 0.75rem; border-top: 1px dashed rgba(255, 255, 255, 0.1); padding-top: 6px; display: flex; flex-direction: column; gap: 2px;">
+                                    <strong>Fórmula Reconstruída de c₅:</strong>
+                                    <div class="formula-text" id="st-formula-c5" style="font-family: 'JetBrains Mono', monospace; color: var(--color-accent); font-size: 0.7rem;">
+                                        c₅ = 97·96/40 · c₃(Γ) = 41904
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SLIDE 7: O FUTURO DA PESQUISA -->
+            <section class="slide" id="slide-6">
+                <div class="slide-content split-layout">
+                    <div class="slide-text">
+                        <div class="badge"><i class="fa-solid fa-graduation-cap"></i> Pesquisa Moderna</div>
+                        <h2 class="slide-title">Como Enfrentamos o <span class="text-primary">Infinito</span>?</h2>
+                        <p class="slide-description">
+                            Diante da impossibilidade da força bruta, matemáticos e cientistas da computação utilizam estratégias inovadoras para estreitar os limites dos números de Ramsey.
+                        </p>
+
+                        <div class="research-methods">
+                            <div class="method-row card-blur">
+                                <div class="method-icon"><i class="fa-solid fa-gears"></i></div>
+                                <div class="method-text">
+                                    <h4>Heurísticas e Algoritmos Genéticos</h4>
+                                    <p>Em vez de testar todas as colorações, computadores buscam de forma inteligente, gerando e cruzando grafos quase-livres de cliques para achar novos limites inferiores.</p>
+                                </div>
+                            </div>
+                            
+                            <div class="method-row card-blur">
+                                <div class="method-icon"><i class="fa-solid fa-square-root-variable"></i></div>
+                                <div class="method-text">
+                                    <h4>Métodos Algébricos (Grafos de Paley)</h4>
+                                    <p>Uso de estruturas algébricas avançadas (como corpos finitos e resíduos quadráticos) para criar contraexemplos perfeitos matematicamente, sem precisar de computador.</p>
+                                </div>
+                            </div>
+                            
+                            <div class="method-row card-blur">
+                                <div class="method-icon"><i class="fa-solid fa-brain"></i></div>
+                                <div class="method-text">
+                                    <h4>Inteligência Artificial & SAT Solvers</h4>
+                                    <p>Conversão do problema em lógica booleana gigante (SAT) resolvida por softwares massivamente paralelos que reduzem bilhões de combinações em instantes.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="slide-visual">
+                        <div class="summary-card card-blur">
+                            <h3>Tabela Atualizada de Números de Ramsey R(r,s)</h3>
+                            <p class="summary-sub">Apenas os valores pequenos são conhecidos com exatidão:</p>
+                            
+                            <div class="ramsey-table-wrapper">
+                                <table class="ramsey-table">
+                                    <thead>
+                                        <tr>
+                                            <th>r \ s</th>
+                                            <th>3</th>
+                                            <th>4</th>
+                                            <th>5</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <th>3</th>
+                                            <td class="exact-val">6</td>
+                                            <td class="exact-val">9</td>
+                                            <td class="exact-val">14</td>
+                                        </tr>
+                                        <tr>
+                                            <th>4</th>
+                                            <td class="exact-val">9</td>
+                                            <td class="exact-val">18</td>
+                                            <td class="range-val">25 - 26</td>
+                                        </tr>
+                                        <tr>
+                                            <th>5</th>
+                                            <td class="exact-val">14</td>
+                                            <td class="range-val">25 - 26</td>
+                                            <td class="range-val active-range">43 - 46 <span class="highlight-range">R(5,5)</span></td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                            <div class="table-legend">
+                                <span><span class="legend-box exact"></span> Valor exato provado</span>
+                                <span><span class="legend-box range"></span> Limite (Desconhecido)</span>
+                            </div>
+                            
+                            <div class="restart-container">
+                                <button id="btn-restart-presentation" class="btn btn-primary"><i class="fa-solid fa-rotate-left"></i> Recomeçar Apresentação</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Barra de Controles Inferior -->
+        <footer class="presentation-footer">
+            <div class="footer-left">
+                <span class="kbd-guide"><kbd><i class="fa-solid fa-arrow-left"></i></kbd> <kbd><i class="fa-solid fa-arrow-right"></i></kbd> Use as setas do teclado para navegar</span>
+            </div>
+            <div class="footer-center">
+                <div class="slide-dots">
+                    <span class="dot-indicator active" data-slide="0"></span>
+                    <span class="dot-indicator" data-slide="1"></span>
+                    <span class="dot-indicator" data-slide="2"></span>
+                    <span class="dot-indicator" data-slide="3"></span>
+                    <span class="dot-indicator" data-slide="4"></span>
+                    <span class="dot-indicator" data-slide="5"></span>
+                    <span class="dot-indicator" data-slide="6"></span>
+                </div>
+            </div>
+            <div class="footer-right">
+                <button class="btn-ctrl" id="prev-slide-btn"><i class="fa-solid fa-chevron-left"></i> Anterior</button>
+                <span class="slide-counter"><span id="current-slide-num">1</span>/7</span>
+                <button class="btn-ctrl" id="next-slide-btn"><i class="fa-solid fa-chevron-right"></i> Próximo</button>
+            </div>
+        </footer>
+    </div>
+    
+    <script src="app.js"></script>
+</body>
+</html>

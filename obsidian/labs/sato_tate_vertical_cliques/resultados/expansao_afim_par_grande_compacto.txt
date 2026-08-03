@@ -1,0 +1,45 @@
+﻿[VALIDACAO]
+hipotese: F(0,1,x,y,z) admite expansao compacta por suportes de fatores lineares afins
+arquivo_teorico: teorias/expansao_afim_par_grande_compacto_v1_beta.md
+arquivo_teste: validacoes/expansao_afim_par_grande_compacto.py
+entrada: F=K5*(sum_brooms-2*sum_wedges), fatores x,y,z,1-x,1-y,1-z,x-y,x-z,y-z
+criterio_sucesso: expansao por suportes deve igualar avaliacao direta e soma afim deve zerar
+nivel_rigor: R1
+
+brooms=60 wedges=30
+suportes_nao_nulos=90
+classes_s3=21
+graus={5: 36, 6: 24, 7: 24, 8: 6}
+coeficientes={-2: 30, 1: 60}
+
+classes_s3_resumo:
+C01: tamanho= 3 graus=[5] soma_coef=  3 coef_hist=[(1, 3)] rep=1-x 1-y x-y x-z y-z
+C02: tamanho= 3 graus=[7] soma_coef= -6 coef_hist=[(-2, 3)] rep=x 1-x 1-y 1-z x-y x-z y-z
+C03: tamanho= 6 graus=[6] soma_coef=  6 coef_hist=[(1, 6)] rep=x 1-x 1-y 1-z x-y y-z
+C04: tamanho= 6 graus=[5] soma_coef=  6 coef_hist=[(1, 6)] rep=x 1-x 1-y x-y y-z
+C05: tamanho= 3 graus=[6] soma_coef=  3 coef_hist=[(1, 3)] rep=x 1-y 1-z x-y x-z y-z
+C06: tamanho= 3 graus=[6] soma_coef=  3 coef_hist=[(1, 3)] rep=x y 1-x 1-y 1-z x-y
+C07: tamanho= 6 graus=[7] soma_coef=-12 coef_hist=[(-2, 6)] rep=x y 1-x 1-y 1-z x-y x-z
+C08: tamanho= 3 graus=[8] soma_coef= -6 coef_hist=[(-2, 3)] rep=x y 1-x 1-y 1-z x-y x-z y-z
+C09: tamanho= 3 graus=[7] soma_coef= -6 coef_hist=[(-2, 3)] rep=x y 1-x 1-y x-y x-z y-z
+C10: tamanho= 6 graus=[5] soma_coef=  6 coef_hist=[(1, 6)] rep=x y 1-x 1-y x-z
+C11: tamanho= 6 graus=[5] soma_coef=  6 coef_hist=[(1, 6)] rep=x y 1-x 1-z x-y
+C12: tamanho= 6 graus=[5] soma_coef=  6 coef_hist=[(1, 6)] rep=x y 1-x 1-z x-z
+C13: tamanho= 6 graus=[5] soma_coef=  6 coef_hist=[(1, 6)] rep=x y 1-x x-y y-z
+C14: tamanho= 3 graus=[6] soma_coef=  3 coef_hist=[(1, 3)] rep=x y 1-z x-y x-z y-z
+C15: tamanho= 3 graus=[5] soma_coef=  3 coef_hist=[(1, 3)] rep=x y x-y x-z y-z
+C16: tamanho= 3 graus=[7] soma_coef= -6 coef_hist=[(-2, 3)] rep=x y z 1-x 1-y 1-z x-y
+C17: tamanho= 3 graus=[6] soma_coef=  3 coef_hist=[(1, 3)] rep=x y z 1-x 1-y x-y
+C18: tamanho= 6 graus=[7] soma_coef=-12 coef_hist=[(-2, 6)] rep=x y z 1-x 1-y x-y x-z
+C19: tamanho= 3 graus=[8] soma_coef= -6 coef_hist=[(-2, 3)] rep=x y z 1-x 1-y x-y x-z y-z
+C20: tamanho= 3 graus=[7] soma_coef= -6 coef_hist=[(-2, 3)] rep=x y z 1-x x-y x-z y-z
+C21: tamanho= 6 graus=[6] soma_coef=  6 coef_hist=[(1, 6)] rep=x y z 1-x x-y y-z
+
+p= 13 match=True affine_sum=     0 ok=True
+p= 17 match=True affine_sum=     0 ok=True
+p= 29 match=True affine_sum=     0 ok=True
+p= 37 match=True affine_sum=     0 ok=True
+
+resultado_obtido: expansao afim validada e soma afim zerou nas escalas testadas
+status: PASSOU
+observacoes: esta expansao ainda nao fornece parametrizacao projetiva; ela reduz o alvo a suportes afins

@@ -1,0 +1,102 @@
+﻿[VALIDACAO]
+hipotese: a quartica {0,1,w,r} reduz a traco Legendre por transformacao de Mobius
+arquivo_teorico: teorias/parametro_legendre_kernel_quartico_v1_beta.md
+arquivo_teste: validacoes/parametro_legendre_kernel_quartico.py
+entrada: beta != 0, w fora de {0,1}; todos lambdas !=0,1; primos p==1 mod4 ate 113
+criterio_sucesso: soma quartica completa = chi(beta*(w-r))*(L_p(t)-ponto_omitido)
+nivel_rigor: R2 beta
+
+p=13 checados=110 casos_especiais=0
+  lambda=  2 w=  2 beta= 10 r= 10 t=  2 fator=-1 soma=    5
+  lambda=  2 w=  3 beta=  9 r=  8 t=  2 fator=-1 soma=    5
+  lambda=  2 w=  4 beta=  8 r= 12 t=  2 fator= 1 soma=   -5
+  lambda=  2 w=  5 beta=  7 r=  6 t=  2 fator=-1 soma=    7
+  lambda=  2 w=  6 beta=  6 r= 11 t=  2 fator= 1 soma=   -5
+
+p=17 checados=210 casos_especiais=0
+  lambda=  2 w=  2 beta= 14 r=  7 t=  2 fator= 1 soma=   -1
+  lambda=  2 w=  3 beta= 13 r= 10 t=  2 fator=-1 soma=    1
+  lambda=  2 w=  4 beta= 12 r=  5 t=  2 fator=-1 soma=    3
+  lambda=  2 w=  5 beta= 11 r= 13 t=  2 fator=-1 soma=    3
+  lambda=  2 w=  6 beta= 10 r=  9 t=  2 fator= 1 soma=   -1
+
+p=29 checados=702 casos_especiais=0
+  lambda=  2 w=  2 beta= 26 r= 11 t=  2 fator=-1 soma=   -9
+  lambda=  2 w=  3 beta= 25 r= 16 t=  2 fator= 1 soma=    9
+  lambda=  2 w=  4 beta= 24 r= 19 t=  2 fator=-1 soma=  -11
+  lambda=  2 w=  5 beta= 23 r= 21 t=  2 fator= 1 soma=    9
+  lambda=  2 w=  6 beta= 22 r= 10 t=  2 fator= 1 soma=    9
+
+p=37 checados=1190 casos_especiais=0
+  lambda=  2 w=  2 beta= 34 r= 26 t=  2 fator=-1 soma=   -3
+  lambda=  2 w=  3 beta= 33 r= 20 t=  2 fator=-1 soma=   -3
+  lambda=  2 w=  4 beta= 32 r=  9 t=  2 fator= 1 soma=    3
+  lambda=  2 w=  5 beta= 31 r= 14 t=  2 fator=-1 soma=   -1
+  lambda=  2 w=  6 beta= 30 r=  7 t=  2 fator= 1 soma=    1
+
+p=41 checados=1482 casos_especiais=0
+  lambda=  2 w=  2 beta= 38 r= 15 t=  2 fator= 1 soma=   -9
+  lambda=  2 w=  3 beta= 37 r= 22 t=  2 fator=-1 soma=    9
+  lambda=  2 w=  4 beta= 36 r= 18 t=  2 fator=-1 soma=    9
+  lambda=  2 w=  5 beta= 35 r= 29 t=  2 fator= 1 soma=   -9
+  lambda=  2 w=  6 beta= 34 r= 31 t=  2 fator=-1 soma=   11
+
+p=53 checados=2550 casos_especiais=0
+  lambda=  2 w=  2 beta= 50 r= 19 t=  2 fator=-1 soma=   15
+  lambda=  2 w=  3 beta= 49 r= 28 t=  2 fator= 1 soma=  -15
+  lambda=  2 w=  4 beta= 48 r= 44 t=  2 fator=-1 soma=   15
+  lambda=  2 w=  5 beta= 47 r= 37 t=  2 fator=-1 soma=   13
+  lambda=  2 w=  6 beta= 46 r= 32 t=  2 fator=-1 soma=   13
+
+p=61 checados=3422 casos_especiais=0
+  lambda=  2 w=  2 beta= 58 r= 42 t=  2 fator=-1 soma=  -11
+  lambda=  2 w=  3 beta= 57 r= 32 t=  2 fator=-1 soma=  -11
+  lambda=  2 w=  4 beta= 56 r= 26 t=  2 fator= 1 soma=    9
+  lambda=  2 w=  5 beta= 55 r= 22 t=  2 fator= 1 soma=   11
+  lambda=  2 w=  6 beta= 54 r= 54 t=  2 fator=-1 soma=   -9
+
+p=73 checados=4970 casos_especiais=0
+  lambda=  2 w=  2 beta= 70 r= 50 t=  2 fator= 1 soma=    5
+  lambda=  2 w=  3 beta= 69 r= 38 t=  2 fator= 1 soma=    5
+  lambda=  2 w=  4 beta= 68 r= 60 t=  2 fator= 1 soma=    7
+  lambda=  2 w=  5 beta= 67 r= 26 t=  2 fator=-1 soma=   -7
+  lambda=  2 w=  6 beta= 66 r= 33 t=  2 fator=-1 soma=   -5
+
+p=89 checados=7482 casos_especiais=0
+  lambda=  2 w=  2 beta= 86 r= 31 t=  2 fator= 1 soma=   -9
+  lambda=  2 w=  3 beta= 85 r= 46 t=  2 fator=-1 soma=    9
+  lambda=  2 w=  4 beta= 84 r= 55 t=  2 fator=-1 soma=    9
+  lambda=  2 w=  5 beta= 83 r= 61 t=  2 fator= 1 soma=   -9
+  lambda=  2 w=  6 beta= 82 r= 78 t=  2 fator=-1 soma=   11
+
+p=97 checados=8930 casos_especiais=0
+  lambda=  2 w=  2 beta= 94 r= 66 t=  2 fator= 1 soma=  -19
+  lambda=  2 w=  3 beta= 93 r= 50 t=  2 fator= 1 soma=  -19
+  lambda=  2 w=  4 beta= 92 r= 21 t=  2 fator= 1 soma=  -17
+  lambda=  2 w=  5 beta= 91 r= 34 t=  2 fator=-1 soma=   17
+  lambda=  2 w=  6 beta= 90 r= 71 t=  2 fator=-1 soma=   19
+
+p=101 checados=9702 casos_especiais=0
+  lambda=  2 w=  2 beta= 98 r= 35 t=  2 fator=-1 soma=   -1
+  lambda=  2 w=  3 beta= 97 r= 52 t=  2 fator= 1 soma=    1
+  lambda=  2 w=  4 beta= 96 r= 42 t=  2 fator=-1 soma=   -3
+  lambda=  2 w=  5 beta= 95 r= 69 t=  2 fator= 1 soma=    1
+  lambda=  2 w=  6 beta= 94 r= 45 t=  2 fator= 1 soma=    3
+
+p=109 checados=11342 casos_especiais=0
+  lambda=  2 w=  2 beta=106 r= 74 t=  2 fator=-1 soma=    5
+  lambda=  2 w=  3 beta=105 r= 56 t=  2 fator=-1 soma=    5
+  lambda=  2 w=  4 beta=104 r= 67 t=  2 fator= 1 soma=   -7
+  lambda=  2 w=  5 beta=103 r= 38 t=  2 fator= 1 soma=   -5
+  lambda=  2 w=  6 beta=102 r= 64 t=  2 fator=-1 soma=    5
+
+p=113 checados=12210 casos_especiais=0
+  lambda=  2 w=  2 beta=110 r= 39 t=  2 fator= 1 soma=   15
+  lambda=  2 w=  3 beta=109 r= 58 t=  2 fator=-1 soma=  -15
+  lambda=  2 w=  4 beta=108 r= 92 t=  2 fator=-1 soma=  -13
+  lambda=  2 w=  5 beta=107 r= 77 t=  2 fator=-1 soma=  -13
+  lambda=  2 w=  6 beta=106 r= 34 t=  2 fator= 1 soma=   13
+
+resultado_obtido: toda quartica nao degenerada reduz ao traco Legendre com fator previsto
+status: PASSOU
+observacoes: o parametro t fica na orbita anharmonica de lambda; falta somar o fator em w, o ponto omitido e o caso beta=0

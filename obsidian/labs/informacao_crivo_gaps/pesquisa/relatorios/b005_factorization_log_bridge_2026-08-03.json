@@ -1,0 +1,295 @@
+{
+  "ground_truth": {
+    "rule": "Nenhum resultado posterior é válido se algum gate falhar.",
+    "pi_lucy_hedgehog": [
+      {
+        "x": 1000000,
+        "expected": 78498,
+        "obtained": 78498,
+        "pass": true
+      },
+      {
+        "x": 10000000,
+        "expected": 664579,
+        "obtained": 664579,
+        "pass": true
+      },
+      {
+        "x": 100000000,
+        "expected": 5761455,
+        "obtained": 5761455,
+        "pass": true
+      },
+      {
+        "x": 1000000000,
+        "expected": 50847534,
+        "obtained": 50847534,
+        "pass": true
+      }
+    ],
+    "direct_S_identity": [
+      {
+        "x": 10000,
+        "z": 100,
+        "direct_count": 1205,
+        "identity_count": 1205,
+        "pass": true
+      },
+      {
+        "x": 100000,
+        "z": 316,
+        "direct_count": 9528,
+        "identity_count": 9528,
+        "pass": true
+      },
+      {
+        "x": 1000000,
+        "z": 1000,
+        "direct_count": 78331,
+        "identity_count": 78331,
+        "pass": true
+      }
+    ],
+    "all_pass": true
+  },
+  "preregistered_targets": {
+    "pi_over_x_logx": 1,
+    "S_over_x_logx": 1,
+    "M_over_x_logx": 1.1229189671337703,
+    "S_over_M": 0.890536208995099
+  },
+  "parameters": {
+    "x_grid": [
+      10000,
+      100000,
+      1000000,
+      10000000,
+      100000000,
+      1000000000
+    ],
+    "z_definition": "floor(sqrt(x))",
+    "prime_count_method": "exact Lucy-Hedgehog transform",
+    "product_method": "finite product over primes p <= z, primes sieved through floor(sqrt(1e9))",
+    "direct_S_grid": [
+      10000,
+      100000,
+      1000000
+    ]
+  },
+  "results": [
+    {
+      "x": 10000,
+      "z": 100,
+      "pi_x": 1229,
+      "pi_z": 25,
+      "S_exact": 1205,
+      "mertens_product": 0.12031729047493521,
+      "M_marginal": 1203.172904749352,
+      "x_over_ln_x": 1085.7362047581294,
+      "pi_over_x_logx": 1.131950831715873,
+      "S_over_x_logx": 1.1098460148231302,
+      "M_over_x_logx": 1.1081631979080813,
+      "S_over_M": 1.0015185641593456
+    },
+    {
+      "x": 100000,
+      "z": 316,
+      "pi_x": 9592,
+      "pi_z": 65,
+      "S_exact": 9528,
+      "mertens_product": 0.09651938696906015,
+      "M_marginal": 9651.938696906014,
+      "x_over_ln_x": 8685.889638065037,
+      "pi_over_x_logx": 1.1043198105999443,
+      "S_over_x_logx": 1.0969515383023634,
+      "M_over_x_logx": 1.1112205080994082,
+      "S_over_M": 0.9871591914538638
+    },
+    {
+      "x": 1000000,
+      "z": 1000,
+      "pi_x": 78498,
+      "pi_z": 168,
+      "S_exact": 78331,
+      "mertens_product": 0.08096526350684251,
+      "M_marginal": 80965.26350684252,
+      "x_over_ln_x": 72382.41365054197,
+      "pi_over_x_logx": 1.0844899477790795,
+      "S_over_x_logx": 1.0821827575158995,
+      "M_over_x_logx": 1.1185764528071422,
+      "S_over_M": 0.967464275508473
+    },
+    {
+      "x": 10000000,
+      "z": 3162,
+      "pi_x": 664579,
+      "pi_z": 446,
+      "S_exact": 664134,
+      "mertens_product": 0.06960139559231272,
+      "M_marginal": 696013.9559231272,
+      "x_over_ln_x": 620420.6884332169,
+      "pi_over_x_logx": 1.0711747889618228,
+      "S_over_x_logx": 1.0704575337053552,
+      "M_over_x_logx": 1.1218419515970852,
+      "S_over_M": 0.954196384064103
+    },
+    {
+      "x": 100000000,
+      "z": 10000,
+      "pi_x": 5761455,
+      "pi_z": 1229,
+      "S_exact": 5760227,
+      "mertens_product": 0.060884692455838364,
+      "M_marginal": 6088469.245583836,
+      "x_over_ln_x": 5428681.023790647,
+      "pi_over_x_logx": 1.0612992317564809,
+      "S_over_x_logx": 1.0610730257969452,
+      "M_over_x_logx": 1.1215374819227237,
+      "S_over_M": 0.9460878864056149
+    },
+    {
+      "x": 1000000000,
+      "z": 31622,
+      "pi_x": 50847534,
+      "pi_z": 3401,
+      "S_exact": 50844134,
+      "mertens_product": 0.05416682235259858,
+      "M_marginal": 54166822.35259858,
+      "x_over_ln_x": 48254942.433694646,
+      "pi_over_x_logx": 1.0537269642351712,
+      "S_over_x_logx": 1.0536565051313256,
+      "M_over_x_logx": 1.1225134591555515,
+      "S_over_M": 0.9386582374914009
+    }
+  ],
+  "trend_checks": [
+    {
+      "field": "pi_over_x_logx",
+      "target": 1,
+      "values_from_1e6": [
+        1.0844899477790795,
+        1.0711747889618228,
+        1.0612992317564809,
+        1.0537269642351712
+      ],
+      "absolute_distances_from_target": [
+        0.08448994777907948,
+        0.07117478896182283,
+        0.06129923175648089,
+        0.053726964235171204
+      ],
+      "steps_toward_target": 3,
+      "steps_away_from_target": 0,
+      "no_three_consecutive_contradictions": true
+    },
+    {
+      "field": "S_over_x_logx",
+      "target": 1,
+      "values_from_1e6": [
+        1.0821827575158995,
+        1.0704575337053552,
+        1.0610730257969452,
+        1.0536565051313256
+      ],
+      "absolute_distances_from_target": [
+        0.08218275751589954,
+        0.07045753370535524,
+        0.06107302579694518,
+        0.05365650513132558
+      ],
+      "steps_toward_target": 3,
+      "steps_away_from_target": 0,
+      "no_three_consecutive_contradictions": true
+    },
+    {
+      "field": "M_over_x_logx",
+      "target": 1.1229189671337703,
+      "values_from_1e6": [
+        1.1185764528071422,
+        1.1218419515970852,
+        1.1215374819227237,
+        1.1225134591555515
+      ],
+      "absolute_distances_from_target": [
+        0.004342514326628022,
+        0.0010770155366850442,
+        0.0013814852110465292,
+        0.0004055079782188109
+      ],
+      "steps_toward_target": 2,
+      "steps_away_from_target": 1,
+      "no_three_consecutive_contradictions": true
+    },
+    {
+      "field": "S_over_M",
+      "target": 0.890536208995099,
+      "values_from_1e6": [
+        0.967464275508473,
+        0.954196384064103,
+        0.9460878864056149,
+        0.9386582374914009
+      ],
+      "absolute_distances_from_target": [
+        0.07692806651337403,
+        0.06366017506900401,
+        0.05555167741051592,
+        0.04812202849630187
+      ],
+      "steps_toward_target": 3,
+      "steps_away_from_target": 0,
+      "no_three_consecutive_contradictions": true
+    }
+  ],
+  "anomalies_before_interpretation": [
+    {
+      "type": "convergencia_nao_monotona",
+      "field": "M_over_x_logx",
+      "detail": "1 passo(s) afastando-se do alvo entre 10^6 e 10^9",
+      "level": "leve; convergência lenta era prevista"
+    }
+  ],
+  "criteria": {
+    "ground_truth_and_direct_identity_pass": true,
+    "exact_S_closer_to_1_than_M_at_1e9": true,
+    "marginal_product_has_order_1_over_log_on_grid": true,
+    "no_target_trend_contradicted_at_three_consecutive_scales": true,
+    "interpretation_does_not_call_experiment_a_proof": true
+  },
+  "red_team_circularity": [
+    {
+      "level": 1,
+      "name": "definicao_finita",
+      "statement": "Primo não possui divisor primo até sqrt(n); S=1+pi(x)-pi(z) é identidade finita."
+    },
+    {
+      "level": 2,
+      "name": "escala_de_crivo",
+      "statement": "Mertens dá ordem 1/ln(x), mas na borda z=sqrt(x) entrega a constante 2e^-gamma, não 1."
+    },
+    {
+      "level": 3,
+      "name": "normalizacao_exata",
+      "statement": "A constante assintótica 1 requer o termo principal do PNT (equivalentemente psi(x)~x); este experimento não o demonstra."
+    },
+    {
+      "level": 4,
+      "name": "RH",
+      "statement": "RH melhora o termo de erro e não é necessária para o termo principal 1/ln(x)."
+    }
+  ],
+  "conclusion": "PASSOU em R1 como sanity check de teoremas conhecidos: a fatoração finita explica a escala 1/ln(x), enquanto a constante 1 exige a normalização global do PNT. Não é prova independente do PNT nem evidência de RH.",
+  "status": "PASSOU_R1_SANITY_CHECK",
+  "valid_results": true,
+  "environment": {
+    "node": "v25.2.0",
+    "v8": "14.1.146.11-node.13",
+    "platform": "win32-x64",
+    "os_release": "10.0.26200",
+    "cpu": "13th Gen Intel(R) Core(TM) i5-13420H",
+    "logical_cpus": 12,
+    "total_memory_bytes": 25459286016
+  },
+  "runtime_seconds": 0.1834178,
+  "peak_rss_bytes": 54140928,
+  "output_path": "C:\\Users\\guilh\\projects\\javascript\\primos\\obsidian\\labs\\informacao_crivo_gaps\\pesquisa\\relatorios\\b005_factorization_log_bridge_2026-08-03.json"
+}

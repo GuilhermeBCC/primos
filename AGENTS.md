@@ -44,6 +44,30 @@ O `LOG_PESQUISA.md` (no legado) registra o que foi tentado, o que funcionou, o q
 
 ---
 
+## 1.1 Divisão de Trabalho entre Modelos (delegação obrigatória)
+
+O modelo principal (Opus) é caro e deve ser gasto em **raciocínio**: formular hipóteses, julgar rigor, decidir o que vale testar, escrever prova e redação final. Trabalho mecânico não é função dele.
+
+**Regra:** antes de fazer você mesmo, pergunte "isso é raciocínio ou é braçal?". Se for braçal, delegue via `Agent`.
+
+| Tarefa                                                                 | Quem faz                    |
+| ---------------------------------------------------------------------- | --------------------------- |
+| Vasculhar labs/brain, localizar claim, conferir precedência, ler LOG    | `explorador` (Sonnet)       |
+| Rodar script, benchmark, experimento numérico, teste, coletar CSV       | `executor` (Sonnet)         |
+| Formular hipótese, avaliar nível de rigor (R0–R4), decidir retratação   | Opus (modelo principal)     |
+| Escrever prova, artigo LaTeX, texto final de descoberta                 | Opus (modelo principal)     |
+| Edição pontual de arquivo já lido e decidido                            | Opus (modelo principal)     |
+
+Detalhes:
+
+- Delegue **em paralelo** quando as buscas/execuções forem independentes (várias chamadas `Agent` na mesma mensagem).
+- O prompt do subagente deve ser autossuficiente: ele começa sem o contexto desta conversa. Inclua caminhos, IDs de claim e o critério de sucesso.
+- Peça **conclusão + evidência**, nunca despejo de arquivo — o retorno do subagente entra no contexto do Opus.
+- Exceção legítima a delegar: leitura única de um arquivo já identificado, ou um comando cujo resultado você precisa ver na hora para decidir o passo seguinte. Duas ou três leituras/buscas encadeadas já justificam o `explorador`.
+- O julgamento do resultado continua sendo do Opus: subagente entrega números e caminhos; quem decide se aquilo é R2 ou R3 é o modelo principal.
+
+---
+
 ## 2. Níveis de Rigor
 
 Nem toda ideia precisa do mesmo peso metodológico. O agente deve classificar a tarefa antes de agir.
@@ -1042,8 +1066,10 @@ O arquivo `audit.js` na raiz do projeto valida a integridade da pesquisa. Ele si
 ### Comando
 
 ```bash
-node audit.js
+node obsidian/scripts/audit.js
 ```
+
+> **Correção de caminho (2026-07-26).** Esta seção dizia "o arquivo `audit.js` na raiz do projeto" e `node audit.js`. O arquivo está em `obsidian/scripts/audit.js`; não há `audit.js` na raiz. Rodar o comando antigo falha com `MODULE_NOT_FOUND` — ou seja, uma regra de bloqueio obrigatória em toda sessão estava inexecutável como documentada. Verificado nesta data: o script existe, roda e reporta `PASSOU — pesquisa íntegra` (10 OK, 0 avisos, 0 erros).
 
 ### Regra de bloqueio
 
@@ -1161,4 +1187,205 @@ node obsidian/labs/sato_tate_vertical_cliques/validacoes/detector_tautologia_pol
 Template de auditoria por contagem bruta (8 camadas): `obsidian/labs/sato_tate_vertical_cliques/exploratorio_c6/codigo/c7_independent_audit.py`.
 
 **Gate de arquivamento associado:** ao **arquivar ou fundir um lab**, checar retratações/rebaixamentos pendentes antes de mover artefatos — a retratação do c₇ (06/jun) perdeu-se por ~6 semanas justamente porque o lab foi arquivado no mesmo período sem esse passo.
+
+---
+
+## 45. Governança dos Labs e do Loop Autônomo
+
+> Regra adicionada em 2026-07-26. Um lab passou a operar em **loop autônomo** (agentes agendados que dirigem e executam pesquisa sem humano no ciclo). As regras nasceram dentro desse lab e foram promovidas a camada global. Esta seção registra o que é obrigatório para **todo** lab.
+
+### 45.1 Onde ficam as regras
+
+```
+obsidian/labs/_governanca/
+  constituicao.md      regras invioláveis do loop (só o dono edita — deny em .claude/settings.json)
+  protocolo.md         o ciclo, papéis, coordenação diretor↔executor
+  orcamento.md         tetos de ritmo e computação (só o dono edita — ask)
+  LABS-INSCRITOS.md    quais labs o loop atende
+  TEMPLATE-lab/        esqueleto para inscrever um lab novo
+```
+
+Precedência: **este `AGENTS.md` → `obsidian/labs/README.md` → `_governanca/constituicao.md` → `_governanca/protocolo.md` → arquivos de cada lab.** O de cima vence sempre. Um lab não pode afrouxar a constituição; a constituição não contraria este documento.
+
+### 45.2 Separação: pesquisa × engenharia
+
+- `obsidian/labs/` — frentes de **pesquisa** (hipótese → pré-registro → confirmação → veredito);
+- `obsidian/engenharia/` — frentes de **engenharia** (motores, performance, GPU: `bitcoin_puzzle`, `index_calculus_gpu`);
+- `obsidian/labs_archive/` — encerrados.
+
+O loop autônomo assume o ciclo de hipótese e **não se aplica** a frentes de engenharia. Não inscrevê-las é decisão de desenho, não esquecimento.
+
+### 45.3 `LOG_PESQUISA.md` é obrigatório em todo lab
+
+Todo lab tem `<lab>/LOG_PESQUISA.md` na raiz, registrando **o que foi tentado, o que funcionou, o que falhou, caminhos abandonados, linhas promissoras e hipóteses pendentes** (§1). Seções mínimas:
+
+1. **Inventário de hipóteses** com status — incluindo `⛔ não testar` e o porquê;
+2. **Cronologia** de tentativas, com artefatos e motivo de cada falha;
+3. **O que NÃO fazer** — cada item declarando o **custo real** da lição. Sem o custo, um agente futuro trata como opinião e repete o erro;
+4. **Linhas abandonadas** com motivo e se podem reabrir;
+5. **Próximos experimentos** ranqueados.
+
+> Um agente que ignora o LOG e repete técnica já marcada como falha está desperdiçando tempo de pesquisa (§1). O LOG é a única defesa contra isso quando cada sessão começa sem memória.
+
+### 45.4 Numeração de propostas — `P-NNN` é do brain
+
+Propostas de lab usam **`<PREFIXO>-P-NNN`** (ex.: `MER-P-005`), com o prefixo registrado em `LABS-INSCRITOS.md`. `P-NNN` **sem prefixo** pertence exclusivamente ao brain (§41).
+
+Isto não é hipotético: existiam `brain/propostas_arquivadas/P-003_investigacao_ecdlp_orbita/` e `P-004_motor_v58_estado_atual/` ao mesmo tempo que um lab tinha `P-003` e `P-004` sobre assunto totalmente diverso. Buscar "P-004" no repositório devolvia dois objetos sem relação. Propostas anteriores a 26/jul **não foram renumeradas** (§43: documento datado se clarifica com nota, não se reescreve) — a equivalência fica no `fila.md` do lab.
+
+### 45.4-bis Destino `(e)`: OP madura cujo OBJETO é de lab inscrito → `ROADMAP.md` §4
+
+> Regra adicionada em **2026-08-01, por autorização explícita do dono**, para fechar um impasse medido. Vale para o **curador** e para o **diretor**.
+
+O ciclo de vida da OP tinha quatro destinos — criar lab, manter pendente, descartar, escalar — e **nenhum deles servia** para o caso mais comum da fila: a OP é madura, testável e não duplica nada, mas o **objeto** dela (o grafo, a fórmula, as escalas contaminadas, o nulo) pertence a um lab **já inscrito**. O curador não cria lab sobre objeto de lab ativo (forkaria o núcleo dele) e não toca em lab. Resultado: a OP ficava em §1 **para sempre**, re-anotada a cada despertar.
+
+**O custo era mensurável, não hipotético:** entre 29/jul e 01/ago o diretor registrou **7** OPs novas; **6** eram deste caso (`OP-039`→STV, `OP-040`→IPR, `OP-041`→IPR, `OP-043`→STV, `OP-044`→CTB, e a `OP-034` já resolvida pelo dono). A fila não estava entupida por indecisão — estava sem destino previsto no desenho.
+
+**Separe as duas falhas do critério 3 do curador.** Elas têm destinos opostos:
+
+| falha | o que é | destino |
+|---|---|---|
+| **(3a) duplicação real** | repete trabalho, re-pesquisa claim ✅, ou se apoia em claim RETRATADO | **(c) descartar** → §3 |
+| **(3b) posse do objeto** | não duplica nada; o objeto é de lab inscrito | **(e) encaminhar** → §4 |
+
+**Regras do destino `(e)`:**
+
+1. **Curador** — só encaminha OP que passa nos critérios 1, 2, 4, 5 e 6 e cuja **única** falha no 3 é (3b). Escreve na coluna `Notas`, com data, **o lab destino** e **o que aquele lab precisa decidir**. **Não escreve nada dentro do lab** — o guardrail "nunca tocar em lab existente" continua íntegro, e é justamente por isso que o encaminhamento passa pelo ROADMAP.
+2. **Diretor** — no seu Passo 4, na situação *"sem trabalho em andamento"*, **antes** de inventar briefing de exploração: leia `ROADMAP.md` §4 e veja se há linha encaminhada ao lab que você está atendendo. Se houver, ela é candidata **preferencial** a briefing, porque já foi avaliada contra os 6 critérios por um agente que chegou frio. Você pode **aceitar** (vira briefing; mova a linha para §2 com o caminho do lab) ou **recusar por escrito** na coluna `Notas`, com motivo e data. **Recusar é legítimo** — a agenda é do lab.
+3. **Duas recusas devolvem a OP a §1**, com os dois motivos registrados. A partir daí o critério 3 está documentadamente resolvido ("o lab dono não a quer") e o curador recupera (a), (c) e (d). **Sem este item a §4 vira um segundo cemitério** e o impasse só teria mudado de endereço.
+4. **Exceção `STV`** — a agenda daquele lab é do `SCHEDULER_PESQUISA.md`, não do diretor (`_governanca/LABS-INSCRITOS.md`, "regra de convivência"). Linha encaminhada ao `STV` é recomendação **ao dono**; o diretor **não** a converte em briefing por conta própria.
+
+**Por que a seção é `§4` e não `§1b`:** `detectar-contradicoes.js` identifica seção pela regex `/^##\s*§(\d)\./` — **um dígito só**. Um cabeçalho `§1b` **não casa**, e as OPs abaixo dele seriam contadas silenciosamente como §1, sem erro e sem aviso. O número é **ID de parser**, não posição no ciclo de vida. `verificar-loop.js` passou a exigir §4 (01/ago) para que a seção não possa sumir por descuido. **Não renumere §2 nem §3.**
+
+### 45.5 `D1/D2/D3` (refutação) ≠ `R0–R4` (rigor)
+
+A fila de propostas de um lab prioriza por **régua de refutação**: D3 pode refutar hipótese ativa ou decidir entre modelos rivais; D2 aperta um parâmetro; D1 só adiciona confirmação. **Não confundir com os níveis de rigor R0–R4 do §2**, onde R3 significa "validado, promovível" — sentido quase oposto. A régua chamava-se R1/R2/R3 e foi renomeada em 26/jul justamente por isso.
+
+### 45.6 Lições do primeiro ciclo completo (custo real)
+
+O lab `mertens_oscilacao_segunda_ordem` rodou o ciclo inteiro e produziu 3 devoluções e 1 REFUTADO. As causas são reutilizáveis:
+
+- **Ajuste bom não é evidência.** `MER-P-004` teve `R² = 0,96` fora da amostra em faixa limpa e foi refutada porque a vantagem preditiva era típica de sequências aleatórias de mesma densidade (percentil 45,9). Era o §44 se manifestando por outra porta: **o teste que separa lei de identidade é o das nulas, não o ajuste.**
+- **Rode a triagem nula na exploração, não na confirmação.** Era mensurável numa tarde, em faixa já contaminada. Descobrir na confirmação custou as 2 tentativas do §6.3 e a única faixa limpa do lab.
+- **Pré-mortem funciona.** O diretor escreveu na proposta o motivo mais provável de ela morrer — e foi exatamente esse. Vale exigir a seção sempre.
+- **Revisor deve endurecer, não devolver.** Devolução consome uma das 2 tentativas; critério mais severo não. A única proposta que chegou à confirmação foi a que o revisor endureceu (piso 0,5→0,75, convenção cravada, falsificador novo) em vez de devolver.
+- **Regra que depende de disciplina falha** (§40). Os gates §27/§28/§44 só passaram a ter efeito quando entraram na constituição do loop — enquanto eram "boa prática" nos prompts, foram ignorados.
+
+---
+
+## 46. Piso de Rigor para Retratações (a assimetria adicionar × retratar)
+
+> Regra adicionada em 2026-08-02 após auditoria das 13 retratações existentes
+> mostrar que elas **não** seguem um padrão único de evidência, e que quatro delas
+> (`R-01`, `R-02`, `R-05`, `R-06`) têm a coluna Evidência **vazia** (`—`) no
+> `REGISTRY.md` §3. Complementa a §29 (contra-auditoria) e a §43 (rastreabilidade).
+
+### 46.1 A assimetria que esta regra fecha
+
+O projeto tem piso duro para **adicionar** e nenhum para **retirar**:
+
+| operação | exigência hoje |
+| --- | --- |
+| adicionar claim ao REGISTRY | **R3 mínimo** (§42) + Proposta (§41) + **aprovação explícita do dono no chat** |
+| retratar | acrescentar uma linha |
+
+Mas **retratação também é um claim**: "X é falso" é uma afirmação sobre o mundo e
+pode estar errada. Não é hipótese — o projeto **já foi mordido duas vezes**, e as
+duas cicatrizes estão registradas neste documento como origem de regra:
+
+- **§28** — *"regra adicionada após Red Team com 1 seed causar **retratação falsa**"*;
+- **§29** — *"regra adicionada após **retratação incorreta precisar ser revertida**"*.
+
+Ou seja, o custo já foi pago: pelo menos um resultado válido foi derrubado e teve
+de ser restaurado. A §29 respondeu a isso exigindo contra-auditoria — mas **só
+quando o resultado retratado era R3**. Um resultado R2, ou sem classificação,
+continua podendo ser derrubado por asserção.
+
+### 46.2 Duas classes de retratação — e só uma derruba claim
+
+Deliberadamente **binário**, não graduado. O §45.5 registra o custo de escalas
+confundíveis (`D1–D3` × `R0–R4`); uma terceira escala repetiria o erro.
+
+| classe | exigência | efeito sobre o claim original |
+| --- | --- | --- |
+| ✅ **CONFIRMADA** | pelo menos **um** de: (a) **artefato regenerável** — script nomeado + comando + saída; (b) **demonstração formal completa**, sem gap identificado; (c) **fonte publicada** que estabelece o erro ou a precedência | claim vai a **❌ RETRATADO** |
+| ⏳ **PENDENTE** | só argumento, analogia, ou medição não reproduzível | claim vai a **⚠️ CONTESTADO** — **não** a ❌ |
+
+**O item que faz a regra funcionar:** uma retratação fraca **não derruba** um
+claim, apenas o **suspende**. Claim ⚠️ CONTESTADO não pode sustentar resultado
+novo nem entrar em preprint, mas também não é declarado falso — e continua
+visível como disputa aberta, não como fato encerrado. É o estado que faltava em
+2026-05-11, quando uma retratação de 1 seed derrubou um resultado válido.
+
+Retratação ⏳ PENDENTE que passe **dois ciclos** sem virar CONFIRMADA volta à
+pauta: ou alguém produz o artefato, ou o claim é restaurado com a contestação
+registrada. Pendência não é arquivo morto.
+
+### 46.3 Todo número de uma retratação cita sua fonte (§43, sem exceção)
+
+A §43 vale para o texto da retratação **como vale para qualquer documento**. Os
+números que aparecem no motivo — `99,8%`, `3,62M`, `β = 1,38`, `0,4%` — são
+afirmações quantitativas e exigem (a) o script que os gera e (b) a quantidade
+exata que medem (absoluto × relativo, contagem × densidade).
+
+**Custo real medido nesta auditoria:** `R-05` afirma *"99,8% artefato de
+discretização"* e `R-06` afirma *"correto: 3,62M"*, ambos com Evidência `—`. São
+exatamente a anatomia que a §43 existe para impedir: número real, mal ancorado,
+que sobrevive por não citar origem — e que ninguém consegue reconferir três meses
+depois.
+
+### 46.4 Uma retratação declara UMA causa
+
+Se dois documentos atribuírem causas diferentes ao mesmo `R-NN`, isso é **erro
+documental §43**, não detalhe de redação, e deve ser resolvido **antes** de a
+retratação contar como CONFIRMADA.
+
+**Caso real que originou o item:** `R-06`. O `RETRACTIONS.md` diz
+**"Fabricado"** (número inventado — má conduta); o `brain/README.md` diz
+**"contagem inválida devido a sobreposição CRT local"** (bug de dupla contagem —
+erro honesto). São materialmente distintos: um acusa o autor, o outro acusa o
+código. A mesma retratação não pode significar as duas coisas.
+
+### 46.5 Retratação de artefato publicado preserva o que sobrevive
+
+Ao retratar preprint, artigo ou documento distribuído, a proposta **deve** conter
+uma seção declarando **qual leitura do resultado original continua válida** — ou
+declarar explicitamente que nenhuma continua.
+
+**Motivo:** retratação total quando a parcial bastaria destrói trabalho correto.
+Quase toda alegação forte tem um núcleo condicional honesto por baixo
+(*"se X for provado, então Y"*), e esse núcleo costuma ser verdadeiro mesmo quando
+a alegação de equivalência é circular. Matá-lo junto é perda pura.
+
+### 46.6 Não é retroativa — mas a dívida fica nomeada
+
+As 13 retratações anteriores a esta data **permanecem como estão**: §43 manda
+clarificar registro datado com nota, não reescrevê-lo. Elas devem receber a
+classificação da §46.2 numa auditoria única, sem alterar o texto original.
+
+**Levantamento de 02/ago/2026, para não se perder:**
+
+| classe | retratações | observação |
+| --- | --- | --- |
+| ✅ CONFIRMADA | `R-08`, `R-09`, `R-10`, `R-12`, `R-13` | todas com script nomeado ou vias independentes; `R-13` é o padrão-ouro (8 camadas + contra-auditoria §29 em BigInt + teste em não-primo) |
+| ⏳ PENDENTE | `R-01`, `R-02`, `R-03`, `R-04`, `R-05`, `R-06`, `R-07`, `R-11` | argumento correto mas sem artefato regenerável; `R-05` e `R-06` acumulam violação da §43 (número sem fonte) e `R-06` também da §46.4 (duas causas) |
+
+O corte é **cronológico**: a §29 entrou em 11/mai; de `R-08` (16/mai) em diante,
+toda retratação tem script ou via independente. Mesmo padrão observado na pesquisa
+`concluidas/coordenadas_primoriais/` — **a qualidade de um artefato acompanha a
+data em que a disciplina existia**, não o cuidado de quem o escreveu.
+
+⚠️ **Classificar como ⏳ PENDENTE não é dizer que a retratação está errada.** Oito
+das treze provavelmente estão certas — `R-11` (identidade trivial de Fourier em
+duas linhas) é verificável à mão em minutos. É dizer que **hoje ninguém consegue
+reconferi-las sem refazer o trabalho**, e que nenhuma delas deve ser citada como
+precedente encerrado sem esse passo.
+
+### 46.7 Higiene de contadores
+
+O `RETRACTIONS.md` traz `# Taxa de sobrevivência Red Team: 8/35 = 23%` e
+`# Taxa atualizada: 8/37 = 22%`, ambas paradas na época de `R-10`. Com 79 linhas
+de claim no `REGISTRY` e 13 retratações, os dois números estão **obsoletos**.
+Contador que não é atualizado vira afirmação falsa por omissão — ou se atualiza
+junto com a linha nova, ou se remove.
 

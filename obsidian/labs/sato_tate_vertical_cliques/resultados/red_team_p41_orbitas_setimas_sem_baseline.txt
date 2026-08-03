@@ -1,0 +1,49 @@
+[VALIDACAO]
+hipotese: falha p=41 pode ser artefato de CSV ou agrupamento orbital
+arquivo_teorico: teorias/red_team_p41_orbitas_setimas_sem_baseline_v1.md
+arquivo_teste: validacoes/red_team_p41_orbitas_setimas_sem_baseline.py
+entrada: 35 classes SEM_AJUSTE_BASELINE dos CSVs setimos
+criterio_sucesso: recomputar valores p=41 e residuo 24 mod 36
+nivel_rigor: R2 computacional local
+
+p=41
+chi_sanity={'zeros': 1, 'positivos': 20, 'negativos': 20, 'soma': 0}
+chi_sanity_ok=True
+classes_sem_baseline=35
+mismatches_csv=[]
+orbit_size_mismatches=[]
+weighted_total_p41=8448
+weighted_residue_mod36=24
+
+[CONTRIBUINTES_RESIDUO_NAOZERO]
+C7_015:size=48:value=-184:res=24
+C7_016:size=48:value=-184:res=24
+C7_033:size=48:value=-184:res=24
+C7_034:size=48:value=-376:res=24
+C7_047:size=48:value=-184:res=24
+C7_054:size=48:value=-184:res=24
+C7_055:size=48:value=-376:res=24
+C7_056:size=48:value=-184:res=24
+C7_059:size=48:value=-344:res=12
+C7_067:size=48:value=-184:res=24
+C7_072:size=48:value=-184:res=24
+C7_093:size=48:value=-376:res=24
+C7_103:size=48:value=-184:res=24
+C7_017:size=24:value=-376:res=12
+C7_063:size=24:value=-184:res=12
+C7_086:size=24:value=-376:res=12
+C7_089:size=24:value=-344:res=24
+C7_091:size=24:value=-184:res=12
+C7_092:size=24:value=-376:res=12
+C7_099:size=24:value=-376:res=12
+C7_025:size=12:value=-344:res=12
+C7_104:size=12:value=-344:res=12
+C7_076:size=8:value=-600:res=24
+C7_079:size=8:value=-600:res=24
+C7_108:size=8:value=-600:res=24
+
+[RESUMO]
+status_global: PASSOU
+resultado_obtido: falha_p41_reproduzida_por_recomputacao_direta_dos_representantes
+limite_da_validacao: recomputa representantes e tamanhos orbitais, nao todos os membros de cada orbita; nao valida X_k nem W_3
+proximo_passo: auditar constancia por membro orbital ou testar cancelamento com grau 8+ antes de subtotal setimo

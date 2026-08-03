@@ -2,6 +2,81 @@
 
 Este log consolida o histórico de desenvolvimento, as descobertas experimentais e as ferramentas criadas durante a investigação da conexão entre Curvas Elípticas com Complex Multiplication (CM) e a distribuição dos números primos.
 
+---
+
+## O que NÃO fazer — leia isto ANTES de qualquer coisa
+
+> Seção obrigatória (`AGENTS.md` §45.3 / `_governanca/protocolo.md`). Estava **ausente**
+> deste LOG até 01/ago; criada no 1º ciclo do diretor após a inscrição. Teto: **15 itens** —
+> ao chegar em 15, o próximo ciclo **funde ou retira** antes de acrescentar. Cada item
+> declara o **custo real**; sem isso, um agente futuro trata como opinião e repete o erro.
+
+1. **NÃO reabrir M₂ EC, em nenhuma forma** — nenhuma soma `Σ a_p/√p`, nenhum expoente `θ`,
+   nenhum detrending, nenhum artefato `m2_*`. *Custo real, já pago:* **duas retratações no
+   mesmo mês** (`R-09` e `R-10`, 17/mai), mais o mecanismo depois explicado por `C-108`
+   (20/jul): o estimador mede a variância trivial diagonal `Σa_p²/p ~ X/ln X`, invariante à
+   ordem, logo `θ→0.5` **com ou sem GRH**. A proibição está em `_governanca/LABS-INSCRITOS.md`.
+2. **NÃO tratar o `STATE.md` como autoridade sobre este lab.** Ele está datado de 17/mai e
+   ainda lista *"M₂ EC: detrend logarítmico + escala 10¹⁰ → θ → 0.5"* como próximo passo —
+   exatamente o que `R-09`/`R-10`/`C-108` fecharam. *Custo real:* zero até hoje, porque foi
+   pego no portão do brain de 01/ago — mas é a rota mais curta para violar o item 1.
+3. **NÃO converter uma OP do `ROADMAP` em briefing sem quebrá-la em cláusulas e buscar
+   CADA UMA no `REGISTRY`.** *Custo real evitado, 01/ago:* a `OP-029` tem duas cláusulas; a
+   primeira já estava entregue por `C-106` (✅ 16/jul, teorema clássico de Deuring,
+   verificado `p≤3000`), e só o `ROADMAP` a listava pendente. Executá-la como escrita teria
+   gastado **a exploração de bootstrap inteira** do lab re-pesquisando claim CONFIRMADO,
+   proibido pelo `AGENTS.md` §1. Generalizado em `_governanca/LICOES-TRANSFERIVEIS.md`
+   `LT-008`.
+4. **NÃO citar `C-106` como "a fatoração de Hecke está fechada"** sem dizer a faixa. A
+   manchete `221/221 + 206/206` cobre **uma** curva (`d=−3`), `p≤3000`, ao nível dos
+   **fatores de Euler** (`a_p`) — não os 33 zeros de `C-017`, não os outros discriminantes.
+   *Custo real:* nenhum ainda; é a aplicação da `LT-014` a este lab, feita na leitura do
+   claim antes de escrever o `B-001`.
+5. **NÃO reportar `excesso` / `ratio` da Lei do Ressonador como evidência sem um nulo.**
+   `codigo/conjectura_ressonador.js` emite `excesso`, `avgSplit`, `avgInert` e
+   `ratio = avgSplit/avgInert` (`p<2000`, `q∈{5..47}`, 8 discriminantes) e **não tem modelo
+   nulo nenhum**. *Custo real, de outro lab:* `MER-P-004` foi **REFUTADO** com `R²=0,96`
+   fora da amostra porque a vantagem ficou no percentil 45,9 das réplicas nulas — `LT-001`.
+6. **NÃO tocar `p ≥ 10^8` nem ler `codigo/ap_D7_10M.csv` em exploração.** É a única faixa
+   limpa reservada do lab para confirmação futura. *Custo real, de outro lab:* o `MER`
+   queimou a sua única faixa limpa numa proposta que morreu, e ficou sem onde confirmar.
+7. **NÃO usar `calcularNp` (de `conjectura_ressonador.js`) fora de escala pequena.** É força
+   bruta O(p) por primo — o fonte trava em `LIMIT = 2000n` por isso. Para `a_p` em escala,
+   use Cornacchia ou o motor Schoof do lab (`C-014`, `C-062`), **sem** reusar pipeline de M₂.
+8. **NÃO rodar varredura sem checkpoint por escala.** *Custo real, de outro lab:* a `T-001`
+   do `IPR` rodou >6 h e entregou **zero artefato** — nem nota, nem parcial —, consumindo uma
+   das 2 tentativas do Artigo 6.3 e um ciclo inteiro. `LT-009`.
+9. **NÃO citar a tabela `cmCurvas` de `codigo/conjectura_ressonador.js` — 3 das 8 curvas estão
+   com o discriminante ERRADO, e a correção já existe no lab desde antes.** Medido em 02/ago
+   (`N-001` item 1, `s0_diag_curvas.js`, por `j`-invariante + `4p − a_p² = |D|b²`):
+   `A=−120,B=506` rotulada `−11` é **`−27`**; `A=−595,B=5586` rotulada `−19` é **`−28`**;
+   `A=−7370,B=243528` rotulada `−43` **não é curva CM** (o `+y` de `y²+y = x³−7370x+243528`
+   se perdeu na conversão para forma curta). `codigo/correcao_e_funcao_L.js` linhas 6-17 **já
+   dizia isso** — a correção foi escrita num arquivo e nunca chegou ao script da manchete.
+   *Custo real:* zero na `N-001`, porque ela refez tudo nas 7 curvas canônicas com `j`
+   conferido **antes** de medir; mas a manchete agregada "8 discriminantes" está no preprint e
+   3/8 dela são de objetos não declarados. `OP-048`, `LT-003`.
+10. **NÃO usar a rotulagem `AMP`/`SUP`/`NEU` (linha 111 daquele mesmo script) em `q` pequeno.**
+   O limiar é **fixo** (`> 1.2` / `< 0.8`) mas o valor neutro **depende de `q`**:
+   `excesso₀(q) = q(q³−2q)/((q²−1)(q²−q))` vale `1.198` em `q=5` e `1.021` em `q=47`. *Custo
+   real, medido:* a curva **sem CM** `y²=x³+3x+5` dá `excesso = 1.2064 ± 0.0076` em `q=5`
+   (`p ≤ 10⁶`) e é rotulada **`"AMP"`** por flutuação amostral. O conserto é uma linha —
+   comparar contra `excesso₀(q)`. `OP-047`, `LT-018`.
+11. **NÃO citar "664K primos, 0 falhas" como suporte de `C-010`.** Marcado **NÃO-VERIFICADO**
+   (§43) em 02/ago: não existe no lab artefato com essa contagem que meça o excesso de
+   `q | N_p`. O `664579` aparece **uma vez**, em `PREPRINT_SCHOOF_M2.md` §4, dentro da saída
+   do `m2_schoof.exe` — artefato **M₂ EC**, domínio retratado. "0 falhas" no sentido de
+   auditoria é `1653/1653` e é do **Schoof**, não do ressonador. Três artefatos, três faixas.
+   `LT-014`.
+12. **NÃO reabrir a ATRIBUIÇÃO da Lei do Ressonador.** Encerrada em 02/ago com bifurcação (A)
+   em **7/7** discriminantes (`ratio_real` dentro de `⟨ratio_null⟩ ± 2σ`, maior desvio
+   `0.62σ`), zero calibrado e célula construída passando. *Custo de reabrir:* um ciclo para
+   re-derivar o que a `N-001` já fechou. O que **continua aberto** é outra coisa e está em
+   `pesquisa/direcoes.md` `D-002`/`D-003`: a fórmula vale fora da família testada (ordens
+   não-maximais, `h > 1`)? Isso é objeto novo, não reabertura.
+
+---
+
 ## 1. Fase 1: Primeiros Experimentos e Identificação CM
 - **Descoberta:** Identificação da "Bifurcação mod 3" em secp256k1 (y² = x³ + 7). Para primos $p \equiv 2 \pmod 3$, $a_p = 0$ (100% dos casos). Apenas primes $p \equiv 1 \pmod 3$ têm $a_p \neq 0$.
 - **Mecanismo:** Isso ocorre devido à simetria sêxtupla introduzida pelo discriminante $D=-3$. A curva tem CM pelo anel de inteiros de $\mathbb{Q}(\sqrt{-3})$.
@@ -1572,3 +1647,61 @@ para secp256k1. Pollard rho/Kangaroo permanece ótimo.
 | Index Calculus | 25(N10) | Impraticável |
 
 **Veredicto FINAL (25 exp):** O(√n) é ÓTIMAL. Próximo passo: V58 + GLV + CUDA.
+
+---
+
+## 2026-08-02 — A Lei do Ressonador é COROLÁRIO da decomposição CM (`N-001`, sob o loop)
+
+**Primeiro resultado do lab produzido sob o rito do loop** (pré-registro → execução em
+contexto limpo → arquivamento com motivo). Briefing `B-001`, nota `N-001`, arquivada no mesmo
+ciclo em que chegou.
+
+**Pergunta, e ela não é a que parece.** Não *"o excesso existe?"* — existe, é `C-010`,
+**CONFIRMADO**, e nada aqui o toca. A pergunta é de **atribuição** (`LT-015`): o excesso é
+consequência da lei de decomposição CM que `C-106` já verifica, ou sobra conteúdo aritmético
+na escolha do `π` primário / do caráter `χ₆`?
+
+**Resposta: não sobra nada.** Um nulo que preserva a decomposição (classe inerte/split,
+`a_p = 0` nos inertes, vínculo de norma `4p = a_p² + |D|b²`) e randomiza **só** a escolha
+aritmética devolve o efeito inteiro:
+
+| medida | resultado |
+|---|---|
+| `ratio_real` dentro de `⟨ratio_null⟩ ± 2σ` (`p ≤ 10⁶`, 30 seeds) | **7/7** discriminantes, maior desvio `0.62σ` (`1.69σ` em `10⁵`) |
+| valor absoluto vs predição de **zero parâmetro ajustado** | **87/87** pares `(D,q)`, `\|z_bin\| ≤ 1.12` |
+| calibração do zero, seeds **disjuntos** (`LT-012`) | `pseudo/⟨null⟩ ∈ [0.9961, 1.0040]` — zero **não** deslocado |
+| célula construída, curva **sem CM** (`LT-013`) | `ratio ∈ [0.968, 1.050]` contra `[2.58, 2.94]` nas CM — separa nada, como previsto |
+| ground truth §30 antes de tudo | `647/647`, `9589/9589`, `21/21` vs Schoof do lab, `300/300` BSGS |
+
+**O que ficou de mais valioso não foi o nulo — foi a predição de zero parâmetro.** Da imagem
+de Galois no normalizador de um subgrupo de Cartan (split se `(D/q)=+1`, não-split se `−1`),
+por contagem exata de classes de conjugação:
+
+```
+excesso₊(q) = q(3q−4) / (2(q−1)²)        →  3/2   quando q → ∞
+excesso₋(q) = q(q+2)  / (2(q²−1))        →  1/2
+excesso₀(q) = q(q³−2q)/((q²−1)(q²−q))    →  1     (sem CM)
+```
+
+Conferida por **enumeração exaustiva do grupo** em `q ∈ {5,7,11,13}` (concordância a `1e−12`)
+**antes** de tocar em primos. O `ratio ~ 3` que o lab observava empiricamente é o limite
+`q → ∞` de `(3q−4)(q+1)/((q−1)(q+2))`. E `(D/q)` não só separa: seleciona o **ramo**, com `q`
+ordenando o efeito **dentro** dele (`1.716 → 1.511` na classe `+1`; `0.727 → 0.519` na `−1`),
+o que é muito mais forte que "dois extremos" (`LT-015`).
+
+**Status:** linha **encerrada** como descoberta; registrada como **validação numérica da
+literatura** (Artigo 5.3) — teto declarado antes de gastar, e (A) era o desfecho mais provável.
+Fecha a cláusula 2 de `OP-029`.
+
+**Ressalva que sobrevive à nota:** o enunciado de imagem de Galois está apoiado em fonte
+primária com **ficha conferida, não lida** (Serre 1971/72; Lang–Trotter LNM 504, 1976;
+Deuring 1941). A enumeração exaustiva verifica a **aritmética da dedução**, não o enunciado.
+Enquanto isso não fechar, todo resultado que descenda dessa fórmula carrega a ressalva por
+escrito. Ver `pesquisa/direcoes.md` `D-004`.
+
+**Deve repetir?** Não. **Próximo passo:** `D-002`/`D-003` — a fórmula sobrevive fora da
+família em que foi verificada (ordens **não-maximais**, class number `h > 1`)? É objeto novo
+com predição de zero parâmetro já disponível, não reabertura.
+
+**Transferência:** `LT-018` criada (limiar constante × valor neutro dependente do parâmetro);
+`LT-003` e `LT-002` ganharam evidência nova deste ciclo.

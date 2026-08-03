@@ -6,10 +6,19 @@
   "scripts": {
     "start": "node server.js",
     "table": "node gerar-tabela.js",
-    "research:export": "node scripts/pesquisa-exportar-sequencia.js",
-    "research:analyze": "node scripts/pesquisa-analisar-sequencia.js",
-    "research:cycle": "node scripts/pesquisa-ciclo.js",
-    "research:second-order": "node scripts/pesquisa-ajustar-segunda-ordem.js"
+    "research:export": "node obsidian/labs/mertens_oscilacao_segunda_ordem/codigo/pesquisa-exportar-sequencia.js",
+    "research:analyze": "node obsidian/labs/mertens_oscilacao_segunda_ordem/codigo/pesquisa-analisar-sequencia.js",
+    "research:cycle": "node obsidian/labs/mertens_oscilacao_segunda_ordem/codigo/pesquisa-ciclo.js",
+    "research:second-order": "node obsidian/labs/mertens_oscilacao_segunda_ordem/codigo/pesquisa-ajustar-segunda-ordem.js",
+    "research:veredito": "node obsidian/labs/mertens_oscilacao_segunda_ordem/codigo/pesquisa-veredito.js",
+    "research:oraculo": "node obsidian/labs/mertens_oscilacao_segunda_ordem/codigo/pesquisa-oraculo-exato.js",
+    "research:nulos": "node obsidian/labs/mertens_oscilacao_segunda_ordem/codigo/pesquisa-gerar-nulos.js",
+    "research:confirmar": "node obsidian/labs/mertens_oscilacao_segunda_ordem/codigo/pesquisa-confirmar-preditor.js",
+    "research:verificar": "node obsidian/labs/_governanca/ferramentas/verificar-loop.js",
+    "research:contradicoes": "node obsidian/labs/_governanca/ferramentas/detectar-contradicoes.js",
+    "research:audit": "node obsidian/scripts/audit.js",
+    "research:reindex": "node rebuild_db.js",
+    "research:preflight": "npm run research:reindex && npm run research:audit && npm run research:verificar && npm run research:contradicoes"
   },
   "dependencies": {
     "better-sqlite3": "^12.10.0"

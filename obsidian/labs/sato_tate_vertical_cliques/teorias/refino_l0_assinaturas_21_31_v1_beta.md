@@ -140,3 +140,50 @@ Prioridade recomendada:
 1. Provar as tres orbitas constantes `-18`: O12, O16 e O19.
 2. Provar as orbitas `6p-42`, que devem ser análogas aos blocos `p-7`.
 3. Tratar O03 separadamente por causa do termo `-6p^2`.
+
+Atualizacao 2026-07-21: as orbitas constantes O12/O16/O19 foram promovidas a
+R3 em `teorias/prova_orbitas_constantes_l0_v1.md`, com auditoria em
+`validacoes/auditoria_orbitas_constantes_l0.py` e resultado
+`resultados/auditoria_orbitas_constantes_l0.txt`. Cada representante vale `-6`
+por componentes `[-2,-2,-2]`, e cada orbita vale `-18`.
+
+Atualizacao 2026-07-21: as orbitas `6p-42` O07/O09/O14/O15 foram promovidas a
+R3 em `teorias/prova_orbitas_6p42_l0_v1.md`, com auditoria em
+`validacoes/auditoria_orbitas_6p42_l0.py` e resultado
+`resultados/auditoria_orbitas_6p42_l0.txt`. Cada representante vale `p-7`, e
+cada orbita de tamanho 6 vale `6p-42`.
+
+Atualizacao 2026-07-21: as orbitas `6p-24` O02/O05/O10/O18 foram promovidas a
+R3 em `teorias/prova_orbitas_6p24_l0_v1.md`, com auditoria em
+`validacoes/auditoria_orbitas_6p24_l0.py` e resultado
+`resultados/auditoria_orbitas_6p24_l0.txt`. Cada representante vale `2p-8`, e
+cada orbita de tamanho 3 vale `6p-24`.
+
+Atualizacao 2026-07-21: as orbitas `12p-48`
+O01/O04/O06/O08/O11/O13/O17/O20/O21 foram promovidas a R3 em
+`teorias/prova_orbitas_12p48_l0_v1.md`, com auditoria em
+`validacoes/auditoria_orbitas_12p48_l0.py` e resultado
+`resultados/auditoria_orbitas_12p48_l0.txt`. Cada representante vale `2p-8`, e
+cada orbita de tamanho 6 vale `12p-48`.
+
+Com isso, 20 das 21 orbitas do refino L0 `(2,1)/(3,1)` estao provadas em R3.
+Resta apenas a orbita quadratica O03, rep `70`, com formula
+`-6p^2+42p-72`.
+
+Atualizacao 2026-07-21: a orbita quadratica O03 foi promovida a R3 em
+`teorias/prova_orbita_quadratica_l0_o03_v1.md`, com auditoria em
+`validacoes/auditoria_orbita_quadratica_l0_o03.py` e resultado
+`resultados/auditoria_orbita_quadratica_l0_o03.txt`. O representante `70` vale
+`-(p-3)(p-4)` e a orbita vale `-6p^2+42p-72`.
+
+Com isso, as 21 orbitas do refino L0 `(2,1)/(3,1)` estao cobertas por provas
+R3 locais.
+
+Atualizacao 2026-07-21: as 21 orbitas foram consolidadas em R3 em
+`teorias/prova_agregada_l0_21_31_v1.md`, com auditoria em
+`validacoes/auditoria_agregada_l0_21_31.py` e resultado
+`resultados/auditoria_agregada_l0_21_31.txt`. A formula agregada e:
+
+```txt
+S_L0(2,1)/(3,1) = -6p^2 + 198p - 822.
+```

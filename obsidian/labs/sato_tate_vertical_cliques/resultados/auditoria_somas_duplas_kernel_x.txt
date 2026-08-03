@@ -1,0 +1,27 @@
+﻿[VALIDACAO]
+hipotese: as quatro somas duplas do kernel x satisfazem S0=Su=Sv=2 e Suv=2u
+arquivo_teorico: teorias/prova_somas_duplas_kernel_x_v1_beta.md
+arquivo_teste: validacoes/auditoria_somas_duplas_kernel_x.py
+entrada: componentes S0,Su,Sv,Suv do nucleo A/kernel x
+criterio_sucesso: formulas internas, componentes globais e Suv=Q=2u
+nivel_rigor: R2 beta
+
+p= 13 inner_fail=  0 legendre_fail=  0 S0=  2 Su=  2 Sv=  2 Suv=   10 Q=   10 2u=   10 ok=True
+p= 17 inner_fail=  0 legendre_fail=  0 S0=  2 Su=  2 Sv=  2 Suv=  -30 Q=  -30 2u=  -30 ok=True
+p= 29 inner_fail=  0 legendre_fail=  0 S0=  2 Su=  2 Sv=  2 Suv=   42 Q=   42 2u=   42 ok=True
+p= 37 inner_fail=  0 legendre_fail=  0 S0=  2 Su=  2 Sv=  2 Suv=  -70 Q=  -70 2u=  -70 ok=True
+p= 41 inner_fail=  0 legendre_fail=  0 S0=  2 Su=  2 Sv=  2 Suv=   18 Q=   18 2u=   18 ok=True
+p= 53 inner_fail=  0 legendre_fail=  0 S0=  2 Su=  2 Sv=  2 Suv=   90 Q=   90 2u=   90 ok=True
+p= 61 inner_fail=  0 legendre_fail=  0 S0=  2 Su=  2 Sv=  2 Suv=  -22 Q=  -22 2u=  -22 ok=True
+p= 73 inner_fail=  0 legendre_fail=  0 S0=  2 Su=  2 Sv=  2 Suv= -110 Q= -110 2u= -110 ok=True
+p= 89 inner_fail=  0 legendre_fail=  0 S0=  2 Su=  2 Sv=  2 Suv=  -78 Q=  -78 2u=  -78 ok=True
+p= 97 inner_fail=  0 legendre_fail=  0 S0=  2 Su=  2 Sv=  2 Suv=  130 Q=  130 2u=  130 ok=True
+p=101 inner_fail=  0 legendre_fail=  0 S0=  2 Su=  2 Sv=  2 Suv= -198 Q= -198 2u= -198 ok=True
+p=109 inner_fail=  0 legendre_fail=  0 S0=  2 Su=  2 Sv=  2 Suv= -182 Q= -182 2u= -182 ok=True
+p=113 inner_fail=  0 legendre_fail=  0 S0=  2 Su=  2 Sv=  2 Suv=  -30 Q=  -30 2u=  -30 ok=True
+p=137 inner_fail=  0 legendre_fail=  0 S0=  2 Su=  2 Sv=  2 Suv=  210 Q=  210 2u=  210 ok=True
+p=149 inner_fail=  0 legendre_fail=  0 S0=  2 Su=  2 Sv=  2 Suv= -102 Q= -102 2u= -102 ok=True
+
+resultado_obtido: auditoria das quatro somas duplas passou em todos os primos testados
+status: PASSOU
+observacoes: usa a identidade Q=2u como elo ja estabelecido; ainda requer red team textual da prova

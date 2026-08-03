@@ -1,0 +1,49 @@
+[VALIDACAO]
+hipotese: residuos de padroes e7+e8 cancelam por involucoes simples ou pequenos agrupamentos
+arquivo_teorico: teorias/auditoria_congruencia_contagens_padroes_e7_e8_v1.md
+arquivo_teste: validacoes/auditoria_congruencia_contagens_padroes_e7_e8.py
+entrada: resultados/e7_e8_por_padroes.csv
+criterio_sucesso: soma residual zero nos primos problematicos e classificacao dos pareamentos
+nivel_rigor: R2 computacional local
+
+primos=[13, 17, 29, 37, 41, 53]
+
+[POR_PRIMO]
+p=13 mod=8 nonzero=[] total_res=0 classification=padrao_a_padrao
+  involucao=14-n ok=True detalhes=[]
+  involucao=15-n ok=True detalhes=[]
+  involucao=adjacent ok=True detalhes=[]
+  grupos_zero=[]
+p=17 mod=12 nonzero=[] total_res=0 classification=padrao_a_padrao
+  involucao=14-n ok=True detalhes=[]
+  involucao=15-n ok=True detalhes=[]
+  involucao=adjacent ok=True detalhes=[]
+  grupos_zero=[]
+p=29 mod=24 nonzero=[] total_res=0 classification=padrao_a_padrao
+  involucao=14-n ok=True detalhes=[]
+  involucao=15-n ok=True detalhes=[]
+  involucao=adjacent ok=True detalhes=[]
+  grupos_zero=[]
+p=37 mod=32 nonzero=[(2, 24), (4, 8), (6, 24), (8, 8), (9, 16), (10, 16), (12, 16), (13, 16)] total_res=0 classification=agrupamentos_pequenos
+  involucao=14-n ok=False detalhes=['n=2,m=12 soma=8', 'n=4,m=10 soma=24', 'n=6,m=8 soma=0', 'n=9 sem_par=5 residue=16', 'n=13 sem_par=1 residue=16']
+  involucao=15-n ok=False detalhes=['n=2,m=13 soma=8', 'n=4 sem_par=11 residue=8', 'n=6,m=9 soma=8', 'n=8 sem_par=7 residue=8', 'n=10 sem_par=5 residue=16', 'n=12 sem_par=3 residue=16']
+  involucao=adjacent ok=False detalhes=['n=2 sem_par=3 residue=24', 'n=4 sem_par=5 residue=8', 'n=6 sem_par=7 residue=24', 'n=8,m=9 soma=24', 'n=10 sem_par=11 residue=16', 'n=12,m=13 soma=0']
+  grupos_zero=[[(2, 24), (4, 8)], [(6, 24), (8, 8)], [(9, 16), (10, 16)], [(12, 16), (13, 16)]]
+p=41 mod=36 nonzero=[(7, 24), (8, 12)] total_res=0 classification=involucao_simples
+  involucao=14-n ok=False detalhes=['n=7,m=7 soma=12', 'n=8 sem_par=6 residue=12']
+  involucao=15-n ok=True detalhes=['n=7,m=8 soma=0']
+  involucao=adjacent ok=False detalhes=['n=7 sem_par=6 residue=24', 'n=8 sem_par=9 residue=12']
+  grupos_zero=[[(7, 24), (8, 12)]]
+p=53 mod=48 nonzero=[(2, 24), (4, 24), (8, 24), (14, 24)] total_res=0 classification=agrupamentos_pequenos
+  involucao=14-n ok=False detalhes=['n=2 sem_par=12 residue=24', 'n=4 sem_par=10 residue=24', 'n=8 sem_par=6 residue=24', 'n=14 sem_par=0 residue=24']
+  involucao=15-n ok=False detalhes=['n=2 sem_par=13 residue=24', 'n=4 sem_par=11 residue=24', 'n=8 sem_par=7 residue=24', 'n=14 sem_par=1 residue=24']
+  involucao=adjacent ok=False detalhes=['n=2 sem_par=3 residue=24', 'n=4 sem_par=5 residue=24', 'n=8 sem_par=9 residue=24', 'n=14 sem_par=15 residue=24']
+  grupos_zero=[[(2, 24), (4, 24)], [(8, 24), (14, 24)]]
+
+[RESUMO]
+status_global: PASSOU
+resultado_obtido: involucoes_simples_insuficientes
+all_total_residue_zero=True
+simple_all=False
+limite_da_validacao: particoes pequenas nao sao prova canonica; nao valida X_k nem W_3
+proximo_passo: se involucoes simples falham, tentar provar congruencia das contagens por formulas em p ou ampliar primos

@@ -1,5 +1,12 @@
 # 🧪 Lab: Sato-Tate Vertical & Espectro de Cliques (Escada de Paley)
 
+> ## ⛔ c₆ / W₃ — leia [`DOSSIE_C6.md`](DOSSIE_C6.md) ANTES de responder qualquer coisa sobre c₆
+>
+> A "fórmula exata" de `W₃` via ₃F₂ / newform de peso 3 `20.3.d.a` **é sobreajuste**
+> e já foi declarada "R3 confirmada" por cinco agentes de IA diferentes — todas erradas.
+> O ajuste perfeito é *step 34* de uma stepwise sobre **34 primos**: saturado por
+> construção. Veredito, evidência e o que faltaria estão no dossiê.
+
 > ## 🔀 Lab unificado (19 Jul 2026)
 >
 > Este lab absorveu `obsidian/labs/c6_paley_modular/`, que passou a ser a
@@ -24,6 +31,39 @@
 > **Status:** 🟡 Em Andamento (Fronteira F-09)  
 > **Conexão:** Teoria dos Números ↔ Teoria de Grafos ↔ Formas Modulares (Programa de Langlands)  
 > **Foco:** Decomposição espectral de primos $p$ por meio do cálculo de momentos verticais de famílias de curvas elípticas Legendre / superfícies abelianas correspondentes a contagens de cliques em Grafos de Paley $P_p$.
+
+## Status de Rigor e Precedencia (23 Jul 2026)
+
+Autor intelectual da frente: Guilherme Farias Lima.
+
+Este README resume a frente, mas a classificacao formal dos resultados deve seguir `SCHEDULER_PESQUISA.md`, `LOG.md` e os arquivos em `validacoes/`, `resultados/`, `red_team/` e `referencias/`.
+
+Estado atual dos pontos centrais:
+
+| Item | Status interno | Precedencia localizada |
+| --- | --- | --- |
+| `K_3(P_p)` e `K_4(P_p)` | Validacoes pequenas e literatura consolidada | Conhecido; Dawsey-McCarthy, EPS 1981 e extensoes por somas de caracteres |
+| `J(p)=2u` | R3 interno, com validacao e composicao formal no lab | Valor conhecido via Jacobi/Jacobsthal; contribuicao interna e a rota de prova/auditoria |
+| `c_3(Gamma)` / `K_5(P_p)` por aresta | Formula exata computacionalmente validada e normalizacao red-teamada; **validacao numerica de C-075; derivacao formal segue pendente** | **Precedente interno: claim `C-075` do `REGISTRY.md`** (fronteira F-09, `labs_archive/ramsey_paley_clique/`, confirmado 24/mai/2026) — mesma formula. Na literatura **externa**, EPS/Wage/Atanasov param em `K_4` ou em triangulos no subgrafo dos quadrados |
+| `c_6/W_3` | Bloqueado | Nao promover antes dos gates em `teorias/preparacao_c6_w3_bloqueada.md` |
+
+Formula normalizada atualmente validada para a camada `K_5`:
+
+```txt
+S_512(p) = p^3 - 54p^2 + 866p - 3579 + 12u(p-19) + 15T5
+c_3(Gamma) = S_512(p)/3072
+K_5(P_p) = p(p-1)S_512(p)/122880
+```
+
+Arquivos de auditoria principais:
+
+- `teorias/mapa_complemento_512_masks_final_v1.md`
+- `validacoes/auditoria_mapa_complemento_512_final.py`
+- `resultados/auditoria_mapa_complemento_512_final.txt`
+- `red_team/normalizacao_s512_c3_gamma_red_team.md`
+- `referencias/PRECEDENCIA_C5_T5.md`
+
+Limite de linguagem: esta cadeia **tem** precedente direto — `C-075` no `REGISTRY.md` interno, confirmado em 24/mai/2026. A formulacao obrigatoria e **"validacao numerica de C-075, com notacao propria do lab"**. A ausencia de precedente **externo** localizado segue sem provar originalidade (§17) e **nao pode ser invocada para esta cadeia**.
 
 ---
 
@@ -56,12 +96,15 @@ Para um primo $p \equiv 1 \pmod 4$ fixado, o grafo de Paley $P_p$ codifica a ari
 * **Conexão**: O número de 5-cliques decompõe-se usando o segundo momento da distribuição de Frobenius das curvas elípticas de Legendre.
 * **Fórmula de redução validada por incidência**:
   $$c_5(P_p) = \frac{p(p-1)}{40} c_3(\Gamma)$$
-  onde o número de triângulos na vizinhança comum de uma aresta $\Gamma$ é:
-  $$3072 \cdot c_3(\Gamma) = p^3 - 54p^2 + 866p - 3579 + 12u(p-19) + 15 T_5$$
-  **Status:** fator $1/40$ validado em `validacoes/validacao_momentos_legendre_c5.py` e red-teamado em `validacoes/red_team_normalizacao_c5.py`. O fator $1/20$ foi refutado para a normalização não orientada usada neste lab.
+  onde `Gamma=N(0) cap N(1)` e o número de triângulos nessa vizinhança comum satisfaz:
+  $$c_3(\Gamma)=\frac{p^3 - 54p^2 + 866p - 3579 + 12u(p-19) + 15 T_5}{3072}.$$
+  Equivalentemente:
+  $$c_5(P_p)=\frac{p(p-1)}{122880}\left(p^3 - 54p^2 + 866p - 3579 + 12u(p-19) + 15T_5\right).$$
+  **Status:** formula `S_512 -> c_3(Gamma) -> K_5(P_p)` validada em `validacoes/auditoria_mapa_complemento_512_final.py` e red-teamada em `validacoes/red_team_normalizacao_s512_c3_gamma.py`. As normalizacoes alternativas `/512`, `/20` e soma ordenada como triangulos foram refutadas para a convencao nao orientada deste lab.
+* **Precedencia historica:** EPS 1981 e seus desenvolvimentos posteriores fornecem precedente direto para `K_4(P_p)`/arestas em `Gamma`, e Wage 2006/Atanasov et al. reforcam a cadeia `K_4(P_p) <-> triangulos em G_2(q) <-> 64 somas`. A busca registrada em `referencias/PRECEDENCIA_C5_T5.md` cobriu apenas literatura **externa** e nao localizou formula direta ate 23 Jul 2026; ela **nao** verificou o `REGISTRY.md` interno. Em 27 Jul 2026 constatou-se que o claim **`C-075`** (F-09, confirmado 24/mai/2026) ja contem exatamente esta formula.
 * **Segundo Momento (Traço de Frobenius $T_5$)**:
   $$T_5 = \sum_{v \neq 0, 1} \chi(v) a_v^2 + p - 3$$
-  Onde $a_v$ é o traço da curva elíptica $E_v$. Por ser uma família de genus 1, esta camada é governada por **formas modulares de peso 2**.
+  Onde $a_v$ é o traço da curva elíptica $E_v$. Por ser uma família de genus 1, esta camada sugere uma leitura modular de peso 2; a documentacao formal deve distinguir essa interpretacao da identidade combinatoria validada.
 
 ### 3. Camada $c_6$ (Peso 3 / GSp(4))
 > **Status:** bloqueada para validação. Ver `teorias/preparacao_c6_w3_bloqueada.md`. Esta camada deve permanecer como hipótese até passar pelos gates de normalização, precedência e red team.

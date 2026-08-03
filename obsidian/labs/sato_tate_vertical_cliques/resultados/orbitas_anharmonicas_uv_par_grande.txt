@@ -1,0 +1,32 @@
+﻿[VALIDACAO]
+hipotese: as fibras uv do par grande cancelam por classes anharmonicas de cr(0,1;u,v)
+arquivo_teorico: teorias/orbitas_anharmonicas_uv_par_grande_v1_beta.md
+arquivo_teste: validacoes/orbitas_anharmonicas_uv_par_grande.py
+entrada: valores de fibra uv; lambda=u(1-v)/(v(1-u))
+criterio_sucesso: soma por classe anharmonica deve zerar ou reduzir fortemente as classes nao nulas
+nivel_rigor: R1
+
+p= 13 classes=   3 tamanhos={20: 1, 30: 1, 60: 1} total=     0 nonzero_classes=   3 max_abs_class=  960
+  class=2 size=30 sum=960 nonzero_members=30 max_abs_member=64
+  class=3 size=60 sum=-768 nonzero_members=60 max_abs_member=48
+  class=4 size=20 sum=-192 nonzero_members=8 max_abs_member=24
+p= 17 classes=   3 tamanhos={42: 1, 84: 2} total=     0 nonzero_classes=   3 max_abs_class= 2112
+  class=2 size=42 sum=-1536 nonzero_members=42 max_abs_member=80
+  class=3 size=84 sum=-576 nonzero_members=84 max_abs_member=56
+  class=4 size=84 sum=2112 nonzero_members=84 max_abs_member=40
+p= 29 classes=   5 tamanhos={78: 1, 156: 4} total=     0 nonzero_classes=   5 max_abs_class= 1920
+  class=2 size=78 sum=-960 nonzero_members=78 max_abs_member=96
+  class=3 size=156 sum=-768 nonzero_members=156 max_abs_member=48
+  class=4 size=156 sum=1920 nonzero_members=156 max_abs_member=120
+  class=5 size=156 sum=960 nonzero_members=96 max_abs_member=88
+  class=9 size=156 sum=-1152 nonzero_members=156 max_abs_member=72
+p= 37 classes=   7 tamanhos={68: 1, 102: 1, 204: 5} total=     0 nonzero_classes=   5 max_abs_class= 4800
+  class=2 size=102 sum=1536 nonzero_members=78 max_abs_member=88
+  class=4 size=204 sum=-4800 nonzero_members=204 max_abs_member=160
+  class=5 size=204 sum=4224 nonzero_members=204 max_abs_member=80
+  class=6 size=204 sum=384 nonzero_members=204 max_abs_member=112
+  class=11 size=68 sum=-1344 nonzero_members=68 max_abs_member=288
+
+resultado_obtido: classes anharmonicas simples nao zeram localmente; falhas=[(13, 3, 960), (17, 3, 2112), (29, 5, 1920), (37, 5, 4800)]
+status: REFUTOU_CLASSE_ANHARMONICA_SIMPLES
+observacoes: se falhar, proximo teste deve trocar a ordem da soma e analisar os 15 nucleos em x separadamente

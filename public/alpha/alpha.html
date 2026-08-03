@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>alfa (α): O Eixo de Escala do Universo Quântico</title>
+    <meta name="description" content="Um ensaio visual interativo explorando a constante de estrutura fina como ponte entre força eletromagnética, movimento ligado e correções quânticas.">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome para Ícones -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- KaTeX para renderização de fórmulas matemáticas -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.css">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.body, {delimiters: [{left: '$$', right: '$$', display: true}, {left: '$', right: '$', display: false}]});"></script>
+    <link rel="stylesheet" href="alpha.css">
+</head>
+<body>
+    <!-- Fundo de Partículas / Ondas Quânticas -->
+    <canvas id="bg-canvas"></canvas>
+
+    <!-- Contêiner Principal da Apresentação -->
+    <div class="presentation-container">
+        <!-- Cabeçalho -->
+        <header class="presentation-header">
+            <div class="logo">
+                <span class="logo-icon"><i class="fa-solid fa-atom"></i></span>
+                <span class="logo-text">Alpha<span>Unifier</span></span>
+            </div>
+            <div class="header-badge">
+                <i class="fa-solid fa-microscope text-accent"></i> Ensaio Conceitual & Simulador
+            </div>
+            <a href="index.html" class="btn-back-home"><i class="fa-solid fa-arrow-left"></i> Ramsey Explorer</a>
+        </header>
+
+        <!-- Área Principal (Split Layout) -->
+        <main class="main-content-layout">
+            <!-- Esquerda: Ensaio e Controles Narrativos -->
+            <section class="narrative-panel">
+                <div class="panel-header">
+                    <div class="badge badge-accent"><i class="fa-solid fa-compass"></i> Física Teórica</div>
+                    <h1 class="essay-title">A Constante $\alpha$ como <br><span class="text-gradient">Parâmetro de Escala</span></h1>
+                    <p class="essay-intro">
+                        A constante de estrutura fina ($\alpha \approx 1/137.036$) não é apenas um número puro que mede a força da interação eletromagnética. Ela opera como um <strong>eixo unificador</strong> que divide o comportamento da matéria e da luz em três regimes distintos de energia e velocidade.
+                    </p>
+                </div>
+
+                <!-- Abas dos Regimes -->
+                <div class="regime-selector">
+                    <button class="regime-tab-btn active" data-regime="1">
+                        <span class="tab-exponent">$\alpha^1$</span>
+                        <span class="tab-label">Acoplamento & Velocidade</span>
+                    </button>
+                    <button class="regime-tab-btn" data-regime="2">
+                        <span class="tab-exponent">$\alpha^2$</span>
+                        <span class="tab-label">Ligação Atômica</span>
+                    </button>
+                    <button class="regime-tab-btn" data-regime="3">
+                        <span class="tab-exponent">$\alpha/2\pi$</span>
+                        <span class="tab-label">Flutuação do Vácuo (QED)</span>
+                    </button>
+                </div>
+
+                <!-- Textos Dinâmicos de cada Regime -->
+                <div class="narrative-body card-blur">
+                    <!-- REGIME 1: ALFA 1 -->
+                    <div class="regime-text-content active" id="text-regime-1">
+                        <h3 class="regime-title text-accent">Regime I: A Velocidade do Elétron ($\alpha$)</h3>
+                        <p>
+                            No átomo de hidrogênio clássico, a força eletrostática determina a órbita do elétron. A relação entre a velocidade média do elétron no estado fundamental ($v$) e a velocidade da luz no vácuo ($c$) é dada exatamente pela constante de estrutura fina:
+                        </p>
+                        <div class="formula-block">
+                            $$ \frac{v}{c} = \alpha \approx 7.297 \times 10^{-3} \approx \frac{1}{137} $$
+                        </div>
+                        <p>
+                            Neste regime, $\alpha$ traduz diretamente a <strong>intensidade do acoplamento</strong>. Ele determina quão veloz o elétron deve orbitar para não colapsar sob a atração coulombiana. Note que como $\alpha \ll 1$, o movimento atômico é essencialmente **não-relativístico**, permitindo a estabilidade da química orgânica clássica.
+                        </p>
+                        <div class="highlight-info">
+                            <i class="fa-solid fa-gauge-high text-accent"></i>
+                            <span>A velocidade do elétron no hidrogênio é cerca de <strong>2.188 km/s</strong>, exatamente $0.73\%$ da velocidade da luz.</span>
+                        </div>
+                    </div>
+
+                    <!-- REGIME 2: ALFA 2 -->
+                    <div class="regime-text-content" id="text-regime-2">
+                        <h3 class="regime-title text-primary">Regime II: A Escala de Energia do Átomo ($\alpha^2$)</h3>
+                        <p>
+                            Ao passarmos para os estados ligados, a energia cinética do elétron e sua energia potencial eletrostática determinam a estabilidade do sistema. A energia necessária para ionizar o átomo de Hidrogênio (energia de Rydberg $E_H$) é escalada pelo quadrado de $\alpha$ em relação à energia de repouso do elétron ($m_e c^2$):
+                        </p>
+                        <div class="formula-block">
+                            $$ E_H = \frac{1}{2} m_e c^2 \alpha^2 \approx 13.605 \text{ eV} $$
+                        </div>
+                        <p>
+                            Aqui, $\alpha^2$ atua como o conversor entre a escala de massa (relativística/alta energia, $m_e c^2 \approx 511 \text{ keV}$) e a escala química de energia de ligação atômica (baixa energia, $\sim 13.6 \text{ eV}$). O fator $\alpha^2 \approx 5.3 \times 10^{-5}$ representa essa monumental redução de escala.
+                        </p>
+                        <div class="highlight-info" style="border-left-color: var(--color-primary);">
+                            <i class="fa-solid fa-bolt text-primary"></i>
+                            <span>A energia química de ligação é cerca de <strong>37.500 vezes menor</strong> que a energia contida na própria massa de repouso do elétron.</span>
+                        </div>
+                    </div>
+
+                    <!-- REGIME 3: ALFA/2PI -->
+                    <div class="regime-text-content" id="text-regime-3">
+                        <h3 class="regime-title text-red">Regime III: O Momento Magnético e Correções QED ($\alpha/2\pi$)</h3>
+                        <p>
+                            Quando entramos na Eletrodinâmica Quântica (QED), o elétron não é apenas uma partícula pontual clássica. Ele interage constantemente com o "vácuo quântico", emitindo e reabsorvendo fótons virtuais. A primeira e mais famosa dessas correções radiativas altera o momento magnético do elétron ($g-2$):
+                        </p>
+                        <div class="formula-block">
+                            $$ a_e = \frac{g - 2}{2} \approx \frac{\alpha}{2\pi} \approx 0.0011614 $$
+                        </div>
+                        <p>
+                            Esta é a famosa <strong>Correção de Schwinger</strong>. O fator $\alpha/2\pi$ atua como a amplitude de probabilidade de o elétron interagir com uma flutuação quântica do vácuo no primeiro laço (one-loop). Esse fator quantifica a escala na qual os efeitos de campos quânticos perturbam os observáveis de partículas estáveis.
+                        </p>
+                        <div class="highlight-info" style="border-left-color: var(--color-red);">
+                            <i class="fa-solid fa-wave-square text-red"></i>
+                            <span>O valor medido experimentalmente de $a_e$ coincide com as previsões teóricas da QED com uma precisão incrível de 12 casas decimais.</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Slider Geral de Escala de Potências -->
+                <div class="scale-slider-container card-blur">
+                    <div class="slider-header">
+                        <span><i class="fa-solid fa-sliders text-accent"></i> Sintonizador de Regime Físico</span>
+                        <span id="slider-scale-display" class="font-mono text-accent">Regime: α (Velocidade)</span>
+                    </div>
+                    <input type="range" id="power-slider" min="1" max="3" step="1" value="1" class="custom-slider">
+                    <div class="slider-ticks">
+                        <span class="tick active" data-val="1">$\alpha^1$<br><small>Acoplamento</small></span>
+                        <span class="tick" data-val="2">$\alpha^2$<br><small>Ligação</small></span>
+                        <span class="tick" data-val="3">$\alpha/2\pi$<br><small>Flutuação</small></span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Direita: O Visualizador Dinâmico (Canvas/SVG interativo) -->
+            <section class="visualizer-panel">
+                <div class="visualizer-card card-blur">
+                    <div class="visualizer-header">
+                        <span id="visualizer-title" class="visualizer-title"><i class="fa-solid fa-gear fa-spin text-accent"></i> Modelo Físico: Velocidade Orbital</span>
+                        <div class="visualizer-controls-row">
+                            <button id="btn-pause-visuals" class="btn-icon" title="Pausar/Retomar Simulação"><i class="fa-solid fa-pause"></i></button>
+                        </div>
+                    </div>
+
+                    <!-- Área de Simulação Dinâmica -->
+                    <div class="simulation-viewport">
+                        <!-- Canvas principal para animações fluidas -->
+                        <canvas id="sim-canvas"></canvas>
+
+                        <!-- Elementos de overlay dinâmicos (por exemplo, fórmulas flutuantes) -->
+                        <div id="sim-overlay" class="sim-overlay"></div>
+                    </div>
+
+                    <!-- Painel de Métricas em Tempo Real -->
+                    <div class="simulation-stats">
+                        <div class="stat-pill-wrapper">
+                            <span class="pill-label">Fórmula do Regime</span>
+                            <span class="pill-value font-mono text-accent" id="metric-formula">v/c = α</span>
+                        </div>
+                        <div class="stat-pill-wrapper">
+                            <span class="pill-label">Valor Equivalente</span>
+                            <span class="pill-value font-mono" id="metric-value">~ 0.007297</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Seção Inferior: Ensaio de Nova Física e Critérios de Inovação -->
+        <section class="innovation-footer-section">
+            <div class="innovation-card card-blur">
+                <div class="innovation-header">
+                    <h3><i class="fa-solid fa-chart-line text-accent"></i> Da Reinterpretação Didática à Inovação Científica</h3>
+                    <p class="innovation-subtitle">
+                        Como essa organização conceitual de $\alpha$ como "eixo de escala" pode cruzar a linha e se tornar física inédita?
+                    </p>
+                </div>
+                
+                <div class="criteria-grid">
+                    <div class="criterion-item">
+                        <div class="crit-num font-mono">1</div>
+                        <div class="crit-content">
+                            <h4>Derivação de $\alpha$</h4>
+                            <p>Uma derivação teórica inédita que explique <strong>por que</strong> a constante vale exatamente $1/137.035999...$, em vez de ser apenas medida experimentalmente.</p>
+                        </div>
+                    </div>
+                    <div class="criterion-item">
+                        <div class="crit-num font-mono">2</div>
+                        <div class="crit-content">
+                            <h4>Previsão Testável</h4>
+                            <p>Criar uma relação física que leve a um novo efeito ou correção mensurável em espectros atômicos, $g-2$ do múon ou limites de campos intensos.</p>
+                        </div>
+                    </div>
+                    <div class="criterion-item">
+                        <div class="crit-num font-mono">3</div>
+                        <div class="crit-content">
+                            <h4>Nova Estrutura Matemática</h4>
+                            <p>Explicar a emergência de $\alpha$, $\alpha^2$ e $\alpha/2\pi$ sob um mesmo princípio gerador comum (ex: fluxos de renormalização, teoria geométrica de campos).</p>
+                        </div>
+                    </div>
+                    <div class="criterion-item">
+                        <div class="crit-num font-mono">4</div>
+                        <div class="crit-content">
+                            <h4>Previsão Antecipada</h4>
+                            <p>Gerar previsões numéricas ou de comportamento que possam ser medidas em experimentos futuros, fugindo do mero ajuste de fórmulas (overfitting).</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="thesis-conclusion-box">
+                    <p>
+                        <strong>Tese Proposta:</strong> A constante de estrutura fina não é meramente uma medida acoplamento; ela opera como um <em>parâmetro gerador de escala</em> que transforma interações eletromagnéticas locais ($\alpha$) em movimento ligado estável ($\alpha^2$) e flutuações quânticas radiativas de laço ($\alpha/2\pi$).
+                    </p>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- MathJax / JavaScript local -->
+    <script src="alpha.js"></script>
+</body>
+</html>

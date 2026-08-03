@@ -1,0 +1,7 @@
+p,mod,sanity_ok,d4_ok,pattern_count,grau7,grau7_res,grau8,grau8_res,grau7_plus_8,grau7_plus_8_res,grau7_plus_8_div,cauda8_14,cauda8_14_res,grau7_plus_cauda8_14,grau7_plus_cauda8_14_res,grau7_plus_cauda8_14_div,todos_graus_positivos,todos_graus_positivos_res,todos_graus_positivos_div
+13,8,True,True,6,-21120,0,-18480,0,-39600,0,True,15360,0,-5760,0,True,-7920,0,True
+17,12,True,True,8,-82752,0,-72408,0,-155160,0,True,6432,0,-76320,0,True,-32760,0,True
+29,24,True,True,10,-324480,0,-283920,0,-608400,0,True,-72960,0,-397440,0,True,-421200,0,True
+37,32,True,True,12,278016,0,243264,0,521280,0,True,-239616,0,38400,0,True,-1256640,0,True
+41,36,True,True,12,-147648,24,-129192,12,-276840,0,True,-437856,12,-585504,0,True,-1974024,0,True
+53,48,True,True,14,-744192,0,-651168,0,-1395360,0,True,-1698048,0,-2442240,0,True,-5997600,0,True

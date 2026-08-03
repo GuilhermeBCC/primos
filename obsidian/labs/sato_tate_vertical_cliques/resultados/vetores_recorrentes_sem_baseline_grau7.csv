@@ -1,0 +1,6 @@
+label,vetor,classes,size_counts,peso,consistent_values,restored_primes,failed_weighted_primes,weighted_p13,weighted_residue_p13,weighted_div_p13,weighted_p17,weighted_residue_p17,weighted_div_p17,weighted_p29,weighted_residue_p29,weighted_div_p29,weighted_p37,weighted_residue_p37,weighted_div_p37,weighted_p41,weighted_residue_p41,weighted_div_p41,weighted_p53,weighted_residue_p53,weighted_div_p53
+V1,"(-48, 312, -912, 2112, -600)",11,"{48: 1, 24: 3, 12: 4, 8: 3}",192,True,[41],[],-9216,0,True,59904,0,True,-175104,0,True,405504,0,True,-115200,0,True,-792576,0,True
+V2,"(48, -8, 272, -320, -184)",11,"{48: 9, 24: 2}",480,True,"[17, 29]",[41],23040,0,True,-3840,0,True,130560,0,True,-153600,0,True,-88320,24,False,-46080,0,True
+V3,"(-16, -8, 80, -320, -376)",7,"{48: 3, 24: 4}",240,True,"[17, 29]",[41],-3840,0,True,-1920,0,True,19200,0,True,-76800,0,True,-90240,12,False,-115200,0,True
+V4,"(80, 56, 496, -448, -344)",4,"{48: 1, 24: 1, 12: 2}",96,True,"[17, 29]",[41],7680,0,True,5376,0,True,47616,0,True,-43008,0,True,-33024,24,False,-27648,0,True
+V5,"(-208, -648, -4848, 5056, 6984)",2,{24: 2},48,True,[],[],-9984,0,True,-31104,0,True,-232704,0,True,242688,0,True,335232,0,True,548352,0,True

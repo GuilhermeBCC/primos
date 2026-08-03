@@ -1,0 +1,27 @@
+[VALIDACAO]
+hipotese: o fechamento e7+e8 modulo p-5 por padroes sobrevive em primos maiores
+arquivo_teorico: teorias/red_team_e7_e8_padroes_primos_maiores_v1.md
+arquivo_teste: validacoes/red_team_e7_e8_padroes_primos_maiores.py
+entrada: 14 fatores de c4(Gamma_e), dominio D4, primos maiores informados por --primes
+criterio_sucesso: e7+e8_res=0 modulo p-5 e sanity D4 em todos os primos
+nivel_rigor: R2 computacional local
+
+primos=[61]
+
+[POR_PRIMO]
+p=61 mod=56 d4_ok=True pattern_count=14 e7_res=40 e8_res=0 e7e8_res=40 patternwise_div=False nonzero_count=9 classification=cancelamento_global_sem_pareamento
+  residuos_naozero=[(0, 2, 27456, -429, 24), (0, 3, 163392, 99, 40), (0, 4, 563376, 99, 16), (0, 6, 2071656, -45, 24), (0, 9, 1381104, -45, 16), (0, 11, 204864, 99, 16), (0, 12, 40848, 99, 24), (0, 13, 4224, -429, 8), (0, 14, 120, -429, 40)]
+  involucao=14-n ok=False detalhes=['n=2,m=12 soma=48', 'n=3,m=11 soma=0', 'n=4 sem_par=10 residue=16', 'n=6 sem_par=8 residue=24', 'n=9 sem_par=5 residue=16', 'n=13 sem_par=1 residue=8', 'n=14 sem_par=0 residue=40']
+  involucao=15-n ok=False detalhes=['n=2,m=13 soma=32', 'n=3,m=12 soma=8', 'n=4,m=11 soma=32', 'n=6,m=9 soma=40', 'n=14 sem_par=1 residue=40']
+  involucao=adjacent ok=False detalhes=['n=2,m=3 soma=8', 'n=4 sem_par=5 residue=16', 'n=6 sem_par=7 residue=24', 'n=9 sem_par=8 residue=16', 'n=11 sem_par=10 residue=16', 'n=12,m=13 soma=32', 'n=14 sem_par=15 residue=40']
+  grupos_zero=[[(3, 40), (4, 16)], [(9, 16), (14, 40)], [(2, 24), (6, 24), (13, 8)], [(11, 16), (12, 24)]]
+
+[RESUMO]
+status_global: FALHOU
+resultado_obtido: fechamento_falhou
+sanity_all=True
+e7e8_all=False
+simple_all=False
+small_groups_all=False
+limite_da_validacao: tres primos maiores ainda nao provam congruencia geral; agrupamentos pequenos nao sao prova canonica; nao valida X_k/W_3
+proximo_passo: se fechamento sobreviver, buscar dependencia por classes congruenciais e formulas de contagem de padroes

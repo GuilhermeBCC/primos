@@ -12,6 +12,11 @@
   --grid: rgba(35, 23, 11, 0.12);
   --shadow: 0 18px 40px rgba(92, 59, 28, 0.12);
   --matrix-col-width: 108px;
+  --bg-panel: var(--panel);
+  --bg-color: #fffaf2;
+  --text-color: var(--text);
+  --border-color: var(--panel-border);
+  --accent-color: var(--accent);
 }
 
 * {
@@ -45,6 +50,9 @@ body::before {
 }
 
 .layout {
+  width: calc(100% - 48px);
+  max-width: 1120px;
+  margin: 0 auto;
   padding: 48px 0 64px;
 }
 
@@ -77,7 +85,8 @@ body::before {
   font-size: 0.95rem;
 }
 
-.control-field input {
+.control-field input,
+.control-select {
   width: min(220px, 70vw);
   padding: 12px 14px;
   border-radius: 14px;
@@ -85,6 +94,11 @@ body::before {
   background: rgba(255, 255, 255, 0.82);
   color: var(--text);
   font: inherit;
+}
+
+.control-select {
+  min-height: 46px;
+  cursor: pointer;
 }
 
 .control-button {
@@ -218,6 +232,7 @@ h1 {
 
 .tabs {
   display: flex;
+  flex-wrap: wrap;
   gap: 10px;
   margin-bottom: 18px;
 }
@@ -337,6 +352,7 @@ h1 {
 .table-wrap {
   overflow-x: auto;
   overflow-y: clip;
+  max-width: 100%;
 }
 
 .matrix-toolbar {
@@ -592,7 +608,8 @@ tbody tr:last-child td {
 
 @media (max-width: 720px) {
   .layout {
-    width: min(100vw - 18px, 1120px);
+    width: calc(100vw - 18px);
+    max-width: 1120px;
     padding-top: 28px;
   }
 
@@ -616,6 +633,22 @@ tbody tr:last-child td {
 
   .controls-form {
     width: 100%;
+  }
+
+  .control-field,
+  .control-field input,
+  .control-select,
+  .control-button {
+    width: 100%;
+  }
+
+  .tabs {
+    gap: 8px;
+  }
+
+  .tab-button {
+    flex: 1 1 calc(50% - 8px);
+    padding-inline: 12px;
   }
 
   .chart-tooltip {
@@ -1210,5 +1243,3 @@ tbody tr:last-child td {
   background: rgba(111, 90, 70, 0.08);
   border: 1.5px solid var(--muted);
 }
-
-

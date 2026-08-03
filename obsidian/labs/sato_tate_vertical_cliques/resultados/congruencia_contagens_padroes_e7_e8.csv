@@ -1,0 +1,7 @@
+p,mod,nonzero_count,total_residue,classification,involution_14_minus_n,involution_15_minus_n,involution_adjacent,zero_groups
+13,8,0,0,padrao_a_padrao,True,True,True,[]
+17,12,0,0,padrao_a_padrao,True,True,True,[]
+29,24,0,0,padrao_a_padrao,True,True,True,[]
+37,32,8,0,agrupamentos_pequenos,False,False,False,"[[(2, 24), (4, 8)], [(6, 24), (8, 8)], [(9, 16), (10, 16)], [(12, 16), (13, 16)]]"
+41,36,2,0,involucao_simples,False,True,False,"[[(7, 24), (8, 12)]]"
+53,48,4,0,agrupamentos_pequenos,False,False,False,"[[(2, 24), (4, 24)], [(8, 24), (14, 24)]]"

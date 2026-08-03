@@ -1,0 +1,157 @@
+﻿[VALIDACAO]
+hipotese: cada classe de razao cruzada pode ser parametrizada por v=u/(lambda+(1-lambda)u)
+arquivo_teorico: teorias/parametrizacao_classe_razao_cruzada_r5_r4_v1_beta.md
+arquivo_teste: validacoes/parametrizacao_classe_razao_cruzada_r5_r4.py
+entrada: lambdas fora de {0,1}; primos p==1 mod 4
+criterio_sucesso: cada soma de defeito com lambda fixo zera e a uniao das lambdas anharmonicas cobre a classe
+nivel_rigor: R2 beta
+
+p=13
+  classes: 3
+  falhas: 0
+  primeiras_classes:
+    orbit=(2, 7, 12) tamanho=30 soma=0 partes=[(2, 0, 10), (7, 0, 10), (12, 0, 10)] ok=True
+    orbit=(3, 5, 6, 8, 9, 11) tamanho=60 soma=0 partes=[(3, 0, 10), (5, 0, 10), (6, 0, 10), (8, 0, 10), (9, 0, 10), (11, 0, 10)] ok=True
+    orbit=(4, 10) tamanho=20 soma=0 partes=[(4, 0, 10), (10, 0, 10)] ok=True
+
+p=17
+  classes: 3
+  falhas: 0
+  primeiras_classes:
+    orbit=(2, 9, 16) tamanho=42 soma=0 partes=[(2, 0, 14), (9, 0, 14), (16, 0, 14)] ok=True
+    orbit=(3, 6, 8, 10, 12, 15) tamanho=84 soma=0 partes=[(3, 0, 14), (6, 0, 14), (8, 0, 14), (10, 0, 14), (12, 0, 14), (15, 0, 14)] ok=True
+    orbit=(4, 5, 7, 11, 13, 14) tamanho=84 soma=0 partes=[(4, 0, 14), (5, 0, 14), (7, 0, 14), (11, 0, 14), (13, 0, 14), (14, 0, 14)] ok=True
+
+p=29
+  classes: 5
+  falhas: 0
+  primeiras_classes:
+    orbit=(2, 15, 28) tamanho=78 soma=0 partes=[(2, 0, 26), (15, 0, 26), (28, 0, 26)] ok=True
+    orbit=(3, 10, 14, 16, 20, 27) tamanho=156 soma=0 partes=[(3, 0, 26), (10, 0, 26), (14, 0, 26), (16, 0, 26), (20, 0, 26), (27, 0, 26)] ok=True
+    orbit=(4, 8, 11, 19, 22, 26) tamanho=156 soma=0 partes=[(4, 0, 26), (8, 0, 26), (11, 0, 26), (19, 0, 26), (22, 0, 26), (26, 0, 26)] ok=True
+    orbit=(5, 6, 7, 23, 24, 25) tamanho=156 soma=0 partes=[(5, 0, 26), (6, 0, 26), (7, 0, 26), (23, 0, 26), (24, 0, 26), (25, 0, 26)] ok=True
+    orbit=(9, 12, 13, 17, 18, 21) tamanho=156 soma=0 partes=[(9, 0, 26), (12, 0, 26), (13, 0, 26), (17, 0, 26), (18, 0, 26), (21, 0, 26)] ok=True
+
+p=37
+  classes: 7
+  falhas: 0
+  primeiras_classes:
+    orbit=(2, 19, 36) tamanho=102 soma=0 partes=[(2, 0, 34), (19, 0, 34), (36, 0, 34)] ok=True
+    orbit=(3, 13, 18, 20, 25, 35) tamanho=204 soma=0 partes=[(3, 0, 34), (13, 0, 34), (18, 0, 34), (20, 0, 34), (25, 0, 34), (35, 0, 34)] ok=True
+    orbit=(4, 10, 12, 26, 28, 34) tamanho=204 soma=0 partes=[(4, 0, 34), (10, 0, 34), (12, 0, 34), (26, 0, 34), (28, 0, 34), (34, 0, 34)] ok=True
+    orbit=(5, 9, 15, 23, 29, 33) tamanho=204 soma=0 partes=[(5, 0, 34), (9, 0, 34), (15, 0, 34), (23, 0, 34), (29, 0, 34), (33, 0, 34)] ok=True
+    orbit=(6, 7, 16, 22, 31, 32) tamanho=204 soma=0 partes=[(6, 0, 34), (7, 0, 34), (16, 0, 34), (22, 0, 34), (31, 0, 34), (32, 0, 34)] ok=True
+
+p=41
+  classes: 7
+  falhas: 0
+  primeiras_classes:
+    orbit=(2, 21, 40) tamanho=114 soma=0 partes=[(2, 0, 38), (21, 0, 38), (40, 0, 38)] ok=True
+    orbit=(3, 14, 20, 22, 28, 39) tamanho=228 soma=0 partes=[(3, 0, 38), (14, 0, 38), (20, 0, 38), (22, 0, 38), (28, 0, 38), (39, 0, 38)] ok=True
+    orbit=(4, 11, 15, 27, 31, 38) tamanho=228 soma=0 partes=[(4, 0, 38), (11, 0, 38), (15, 0, 38), (27, 0, 38), (31, 0, 38), (38, 0, 38)] ok=True
+    orbit=(5, 9, 10, 32, 33, 37) tamanho=228 soma=0 partes=[(5, 0, 38), (9, 0, 38), (10, 0, 38), (32, 0, 38), (33, 0, 38), (37, 0, 38)] ok=True
+    orbit=(6, 7, 8, 34, 35, 36) tamanho=228 soma=0 partes=[(6, 0, 38), (7, 0, 38), (8, 0, 38), (34, 0, 38), (35, 0, 38), (36, 0, 38)] ok=True
+
+p=53
+  classes: 9
+  falhas: 0
+  primeiras_classes:
+    orbit=(2, 27, 52) tamanho=150 soma=0 partes=[(2, 0, 50), (27, 0, 50), (52, 0, 50)] ok=True
+    orbit=(3, 18, 26, 28, 36, 51) tamanho=300 soma=0 partes=[(3, 0, 50), (18, 0, 50), (26, 0, 50), (28, 0, 50), (36, 0, 50), (51, 0, 50)] ok=True
+    orbit=(4, 14, 19, 35, 40, 50) tamanho=300 soma=0 partes=[(4, 0, 50), (14, 0, 50), (19, 0, 50), (35, 0, 50), (40, 0, 50), (50, 0, 50)] ok=True
+    orbit=(5, 13, 22, 32, 41, 49) tamanho=300 soma=0 partes=[(5, 0, 50), (13, 0, 50), (22, 0, 50), (32, 0, 50), (41, 0, 50), (49, 0, 50)] ok=True
+    orbit=(6, 9, 21, 33, 45, 48) tamanho=300 soma=0 partes=[(6, 0, 50), (9, 0, 50), (21, 0, 50), (33, 0, 50), (45, 0, 50), (48, 0, 50)] ok=True
+
+p=61
+  classes: 11
+  falhas: 0
+  primeiras_classes:
+    orbit=(2, 31, 60) tamanho=174 soma=0 partes=[(2, 0, 58), (31, 0, 58), (60, 0, 58)] ok=True
+    orbit=(3, 21, 30, 32, 41, 59) tamanho=348 soma=0 partes=[(3, 0, 58), (21, 0, 58), (30, 0, 58), (32, 0, 58), (41, 0, 58), (59, 0, 58)] ok=True
+    orbit=(4, 16, 20, 42, 46, 58) tamanho=348 soma=0 partes=[(4, 0, 58), (16, 0, 58), (20, 0, 58), (42, 0, 58), (46, 0, 58), (58, 0, 58)] ok=True
+    orbit=(5, 13, 15, 47, 49, 57) tamanho=348 soma=0 partes=[(5, 0, 58), (13, 0, 58), (15, 0, 58), (47, 0, 58), (49, 0, 58), (57, 0, 58)] ok=True
+    orbit=(6, 11, 12, 50, 51, 56) tamanho=348 soma=0 partes=[(6, 0, 58), (11, 0, 58), (12, 0, 58), (50, 0, 58), (51, 0, 58), (56, 0, 58)] ok=True
+
+p=73
+  classes: 13
+  falhas: 0
+  primeiras_classes:
+    orbit=(2, 37, 72) tamanho=210 soma=0 partes=[(2, 0, 70), (37, 0, 70), (72, 0, 70)] ok=True
+    orbit=(3, 25, 36, 38, 49, 71) tamanho=420 soma=0 partes=[(3, 0, 70), (25, 0, 70), (36, 0, 70), (38, 0, 70), (49, 0, 70), (71, 0, 70)] ok=True
+    orbit=(4, 19, 24, 50, 55, 70) tamanho=420 soma=0 partes=[(4, 0, 70), (19, 0, 70), (24, 0, 70), (50, 0, 70), (55, 0, 70), (70, 0, 70)] ok=True
+    orbit=(5, 18, 30, 44, 56, 69) tamanho=420 soma=0 partes=[(5, 0, 70), (18, 0, 70), (30, 0, 70), (44, 0, 70), (56, 0, 70), (69, 0, 70)] ok=True
+    orbit=(6, 13, 29, 45, 61, 68) tamanho=420 soma=0 partes=[(6, 0, 70), (13, 0, 70), (29, 0, 70), (45, 0, 70), (61, 0, 70), (68, 0, 70)] ok=True
+
+p=89
+  classes: 15
+  falhas: 0
+  primeiras_classes:
+    orbit=(2, 45, 88) tamanho=258 soma=0 partes=[(2, 0, 86), (45, 0, 86), (88, 0, 86)] ok=True
+    orbit=(3, 30, 44, 46, 60, 87) tamanho=516 soma=0 partes=[(3, 0, 86), (30, 0, 86), (44, 0, 86), (46, 0, 86), (60, 0, 86), (87, 0, 86)] ok=True
+    orbit=(4, 23, 31, 59, 67, 86) tamanho=516 soma=0 partes=[(4, 0, 86), (23, 0, 86), (31, 0, 86), (59, 0, 86), (67, 0, 86), (86, 0, 86)] ok=True
+    orbit=(5, 18, 22, 68, 72, 85) tamanho=516 soma=0 partes=[(5, 0, 86), (18, 0, 86), (22, 0, 86), (68, 0, 86), (72, 0, 86), (85, 0, 86)] ok=True
+    orbit=(6, 15, 19, 71, 75, 84) tamanho=516 soma=0 partes=[(6, 0, 86), (15, 0, 86), (19, 0, 86), (71, 0, 86), (75, 0, 86), (84, 0, 86)] ok=True
+
+p=97
+  classes: 17
+  falhas: 0
+  primeiras_classes:
+    orbit=(2, 49, 96) tamanho=282 soma=0 partes=[(2, 0, 94), (49, 0, 94), (96, 0, 94)] ok=True
+    orbit=(3, 33, 48, 50, 65, 95) tamanho=564 soma=0 partes=[(3, 0, 94), (33, 0, 94), (48, 0, 94), (50, 0, 94), (65, 0, 94), (95, 0, 94)] ok=True
+    orbit=(4, 25, 32, 66, 73, 94) tamanho=564 soma=0 partes=[(4, 0, 94), (25, 0, 94), (32, 0, 94), (66, 0, 94), (73, 0, 94), (94, 0, 94)] ok=True
+    orbit=(5, 24, 39, 59, 74, 93) tamanho=564 soma=0 partes=[(5, 0, 94), (24, 0, 94), (39, 0, 94), (59, 0, 94), (74, 0, 94), (93, 0, 94)] ok=True
+    orbit=(6, 17, 40, 58, 81, 92) tamanho=564 soma=0 partes=[(6, 0, 94), (17, 0, 94), (40, 0, 94), (58, 0, 94), (81, 0, 94), (92, 0, 94)] ok=True
+
+p=101
+  classes: 17
+  falhas: 0
+  primeiras_classes:
+    orbit=(2, 51, 100) tamanho=294 soma=0 partes=[(2, 0, 98), (51, 0, 98), (100, 0, 98)] ok=True
+    orbit=(3, 34, 50, 52, 68, 99) tamanho=588 soma=0 partes=[(3, 0, 98), (34, 0, 98), (50, 0, 98), (52, 0, 98), (68, 0, 98), (99, 0, 98)] ok=True
+    orbit=(4, 26, 35, 67, 76, 98) tamanho=588 soma=0 partes=[(4, 0, 98), (26, 0, 98), (35, 0, 98), (67, 0, 98), (76, 0, 98), (98, 0, 98)] ok=True
+    orbit=(5, 21, 25, 77, 81, 97) tamanho=588 soma=0 partes=[(5, 0, 98), (21, 0, 98), (25, 0, 98), (77, 0, 98), (81, 0, 98), (97, 0, 98)] ok=True
+    orbit=(6, 17, 20, 82, 85, 96) tamanho=588 soma=0 partes=[(6, 0, 98), (17, 0, 98), (20, 0, 98), (82, 0, 98), (85, 0, 98), (96, 0, 98)] ok=True
+
+p=109
+  classes: 19
+  falhas: 0
+  primeiras_classes:
+    orbit=(2, 55, 108) tamanho=318 soma=0 partes=[(2, 0, 106), (55, 0, 106), (108, 0, 106)] ok=True
+    orbit=(3, 37, 54, 56, 73, 107) tamanho=636 soma=0 partes=[(3, 0, 106), (37, 0, 106), (54, 0, 106), (56, 0, 106), (73, 0, 106), (107, 0, 106)] ok=True
+    orbit=(4, 28, 36, 74, 82, 106) tamanho=636 soma=0 partes=[(4, 0, 106), (28, 0, 106), (36, 0, 106), (74, 0, 106), (82, 0, 106), (106, 0, 106)] ok=True
+    orbit=(5, 22, 27, 83, 88, 105) tamanho=636 soma=0 partes=[(5, 0, 106), (22, 0, 106), (27, 0, 106), (83, 0, 106), (88, 0, 106), (105, 0, 106)] ok=True
+    orbit=(6, 19, 23, 87, 91, 104) tamanho=636 soma=0 partes=[(6, 0, 106), (19, 0, 106), (23, 0, 106), (87, 0, 106), (91, 0, 106), (104, 0, 106)] ok=True
+
+p=113
+  classes: 19
+  falhas: 0
+  primeiras_classes:
+    orbit=(2, 57, 112) tamanho=330 soma=0 partes=[(2, 0, 110), (57, 0, 110), (112, 0, 110)] ok=True
+    orbit=(3, 38, 56, 58, 76, 111) tamanho=660 soma=0 partes=[(3, 0, 110), (38, 0, 110), (56, 0, 110), (58, 0, 110), (76, 0, 110), (111, 0, 110)] ok=True
+    orbit=(4, 29, 39, 75, 85, 110) tamanho=660 soma=0 partes=[(4, 0, 110), (29, 0, 110), (39, 0, 110), (75, 0, 110), (85, 0, 110), (110, 0, 110)] ok=True
+    orbit=(5, 28, 46, 68, 86, 109) tamanho=660 soma=0 partes=[(5, 0, 110), (28, 0, 110), (46, 0, 110), (68, 0, 110), (86, 0, 110), (109, 0, 110)] ok=True
+    orbit=(6, 19, 45, 69, 95, 108) tamanho=660 soma=0 partes=[(6, 0, 110), (19, 0, 110), (45, 0, 110), (69, 0, 110), (95, 0, 110), (108, 0, 110)] ok=True
+
+p=137
+  classes: 23
+  falhas: 0
+  primeiras_classes:
+    orbit=(2, 69, 136) tamanho=402 soma=0 partes=[(2, 0, 134), (69, 0, 134), (136, 0, 134)] ok=True
+    orbit=(3, 46, 68, 70, 92, 135) tamanho=804 soma=0 partes=[(3, 0, 134), (46, 0, 134), (68, 0, 134), (70, 0, 134), (92, 0, 134), (135, 0, 134)] ok=True
+    orbit=(4, 35, 47, 91, 103, 134) tamanho=804 soma=0 partes=[(4, 0, 134), (35, 0, 134), (47, 0, 134), (91, 0, 134), (103, 0, 134), (134, 0, 134)] ok=True
+    orbit=(5, 34, 55, 83, 104, 133) tamanho=804 soma=0 partes=[(5, 0, 134), (34, 0, 134), (55, 0, 134), (83, 0, 134), (104, 0, 134), (133, 0, 134)] ok=True
+    orbit=(6, 23, 56, 82, 115, 132) tamanho=804 soma=0 partes=[(6, 0, 134), (23, 0, 134), (56, 0, 134), (82, 0, 134), (115, 0, 134), (132, 0, 134)] ok=True
+
+p=149
+  classes: 25
+  falhas: 0
+  primeiras_classes:
+    orbit=(2, 75, 148) tamanho=438 soma=0 partes=[(2, 0, 146), (75, 0, 146), (148, 0, 146)] ok=True
+    orbit=(3, 50, 74, 76, 100, 147) tamanho=876 soma=0 partes=[(3, 0, 146), (50, 0, 146), (74, 0, 146), (76, 0, 146), (100, 0, 146), (147, 0, 146)] ok=True
+    orbit=(4, 38, 51, 99, 112, 146) tamanho=876 soma=0 partes=[(4, 0, 146), (38, 0, 146), (51, 0, 146), (99, 0, 146), (112, 0, 146), (146, 0, 146)] ok=True
+    orbit=(5, 30, 37, 113, 120, 145) tamanho=876 soma=0 partes=[(5, 0, 146), (30, 0, 146), (37, 0, 146), (113, 0, 146), (120, 0, 146), (145, 0, 146)] ok=True
+    orbit=(6, 25, 31, 119, 125, 144) tamanho=876 soma=0 partes=[(6, 0, 146), (25, 0, 146), (31, 0, 146), (119, 0, 146), (125, 0, 146), (144, 0, 146)] ok=True
+
+resultado_obtido: a parametrizacao por lambda cobre exatamente cada classe e cada soma com lambda fixo zera
+status: PASSOU
+observacoes: o alvo formal foi refinado para uma identidade univariada em lambda, mais forte que o cancelamento por orbita

@@ -1,0 +1,20 @@
+﻿[VALIDACAO]
+hipotese: o par residual grande 00bb+00ff e K5*(soma_brooms - 2*soma_wedges)
+arquivo_teorico: teorias/estrutura_par_residual_grande_wedges_arvores_v1_beta.md
+arquivo_teste: validacoes/estrutura_par_residual_grande_wedges_arvores.py
+entrada: 5-conjuntos de Paley; primos p==1 mod4 ate 37
+criterio_sucesso: 60 brooms, 30 wedges e soma compacta zero
+nivel_rigor: R1
+
+brooms=60 wedges=30
+degree6_complementos=60 degree8_complementos=30
+degseq_broom=(1, 1, 1, 2, 3) degseq_wedge=(0, 0, 1, 1, 2)
+
+p= 13 compact_sum=     0 residual_scaled=compact_sum/256=0? True
+p= 17 compact_sum=     0 residual_scaled=compact_sum/256=0? True
+p= 29 compact_sum=     0 residual_scaled=compact_sum/256=0? True
+p= 37 compact_sum=     0 residual_scaled=compact_sum/256=0? True
+
+resultado_obtido: a forma compacta soma zero nos primos testados
+status: PASSOU_COMO_COMPRESSAO
+observacoes: ainda nao e prova; o proximo alvo e parametrizar a soma compacta por razao cruzada/projetiva

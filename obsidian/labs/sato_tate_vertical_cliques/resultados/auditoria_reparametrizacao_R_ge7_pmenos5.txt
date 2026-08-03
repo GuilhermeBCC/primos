@@ -1,0 +1,53 @@
+[VALIDACAO]
+hipotese: R_ge7/(8(p-5)) deve revelar se p-5 e borda simples ou apenas fator parcial
+arquivo_teorico: teorias/reparametrizacao_R_ge7_pmenos5_v1.md
+arquivo_teste: validacoes/auditoria_reparametrizacao_R_ge7_pmenos5.py
+entrada: resultados/fatores_finos_R_ge7.csv
+criterio_sucesso: testar p-5, (p-5)^2, gcd residual e LOO em bases pequenas
+nivel_rigor: R2 computacional local; amostra curta
+
+linhas=6
+gcd_R_over_p_minus_5=8
+gcd_E7=1
+p_minus_5_squared_all=False
+p_minus_5_squared_flags=[True, True, True, False, False, True]
+
+[TABELA]
+p= 13 u=    5 R=     -5760 R/(p-5)=    -720 E7=    -90 div_(p-5)^2=True
+p= 17 u=  -15 R=    -76320 R/(p-5)=   -6360 E7=   -795 div_(p-5)^2=True
+p= 29 u=   21 R=   -397440 R/(p-5)=  -16560 E7=  -2070 div_(p-5)^2=True
+p= 37 u=  -35 R=     38400 R/(p-5)=    1200 E7=    150 div_(p-5)^2=False
+p= 41 u=    9 R=   -585504 R/(p-5)=  -16264 E7=  -2033 div_(p-5)^2=False
+p= 53 u=   45 R=  -2442240 R/(p-5)=  -50880 E7=  -6360 div_(p-5)^2=True
+
+[AJUSTES_EXATOS]
+base=constante termos=['1']
+  full_fit=nao_aplicavel_ou_singular
+  loo=nao_aplicavel_por_dimensao
+base=linear_p_u termos=['1', 'p', 'u']
+  full_fit=nao_aplicavel_ou_singular
+  loo=nao_aplicavel_por_dimensao
+base=quadratica_sem_u2 termos=['1', 'p', 'u', 'p2', 'pu']
+  full_fit=nao_aplicavel_ou_singular
+  loo_failures=6
+    holdout_p=13 motivo=singular pred=None esperado=-90
+    holdout_p=17 motivo=diff pred=-5245/2 esperado=-795
+    holdout_p=29 motivo=diff pred=-1339 esperado=-2070
+    holdout_p=37 motivo=diff pred=8660/9 esperado=150
+    holdout_p=41 motivo=diff pred=-4797/2 esperado=-2033
+    holdout_p=53 motivo=diff pred=-4898 esperado=-6360
+base=quadratica_total termos=['1', 'p', 'u', 'p2', 'pu', 'u2']
+  full_fit_ok=True
+  coeffs=1:111223/72, p:-46915/288, u:6289/96, p2:5141/2304, pu:-421/128, u2:-731/2304
+  loo=nao_aplicavel_por_dimensao
+
+[RED_TEAM]
+risco_amostra_curta=alto
+quadratica_total_com_6_coeficientes=interpolacao_nao_promovida
+xk_w3_validado=False
+
+[RESUMO]
+status_global=PASSOU
+resultado_obtido: borda_parcial: p-5 divide R_ge7 e normaliza para E7 inteiro, mas nenhuma base pequena com LOO passou
+limite_da_validacao: seis primos; nao prova borda assintotica e nao fecha grau 7
+proximo_passo: classificar grau 7 por orbitas ou ampliar amostra se a classificacao exigir holdout

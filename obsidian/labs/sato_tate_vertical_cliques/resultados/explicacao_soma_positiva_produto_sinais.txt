@@ -1,0 +1,26 @@
+[VALIDACAO]
+hipotese: sum_{d>=1} e_d fecha porque e prod_i(1+s_i)-1 estratificado por sinais
+arquivo_teorico: teorias/explicacao_soma_positiva_produto_sinais_v1.md
+arquivo_teste: validacoes/explicacao_soma_positiva_produto_sinais.py
+entrada: CSVs de padroes para p=61,73,89
+criterio_sucesso: reproduzir all_positive_res=0 e decompor contribuicoes por zeros/negs
+nivel_rigor: R2 computacional local
+
+primos=[61, 73, 89]
+
+[POR_PRIMO]
+p=61 mod=56 total=-10923024 total_res=0 negs_positive_res=0 negs_zero_res=0 zero_free_res=0 zero_present_res=0
+  padroes=[(0, 1, 1680, -1, 0), (0, 2, 27456, -1, 40), (0, 3, 163392, -1, 16), (0, 4, 563376, -1, 40), (0, 5, 1287216, -1, 0), (0, 6, 2071656, -1, 8), (0, 7, 2417856, -1, 0), (0, 8, 2115624, -1, 0), (0, 9, 1381104, -1, 24), (0, 10, 643608, -1, 0), (0, 11, 204864, -1, 40), (0, 12, 40848, -1, 32), (0, 13, 4224, -1, 32), (0, 14, 120, -1, 48)]
+p=73 mod=68 total=-23319240 total_res=0 negs_positive_res=0 negs_zero_res=0 zero_free_res=0 zero_present_res=0
+  padroes=[(0, 1, 5040, -1, 60), (0, 2, 68328, -1, 12), (0, 3, 378816, -1, 12), (0, 4, 1249776, -1, 64), (0, 5, 2767920, -1, 20), (0, 6, 4365216, -1, 44), (0, 7, 5136000, -1, 40), (0, 8, 4494000, -1, 52), (0, 9, 2910144, -1, 52), (0, 10, 1383960, -1, 44), (0, 11, 454464, -1, 48), (0, 12, 94704, -1, 20), (0, 13, 10512, -1, 28), (0, 14, 360, -1, 48)]
+p=89 mod=84 total=-53421480 total_res=0 negs_positive_res=0 negs_zero_res=0 zero_free_res=0 zero_present_res=0
+  padroes=[(0, 1, 18480, -1, 0), (0, 2, 179712, -1, 48), (0, 3, 918144, -1, 60), (0, 4, 2950992, -1, 12), (0, 5, 6360960, -1, 24), (0, 6, 9999504, -1, 24), (0, 7, 11634816, -1, 24), (0, 8, 10180464, -1, 0), (0, 9, 6666336, -1, 72), (0, 10, 3180480, -1, 12), (0, 11, 1073088, -1, 12), (0, 12, 229536, -1, 36), (0, 13, 27648, -1, 72), (0, 14, 1320, -1, 24)]
+
+[RESUMO]
+status_global: PASSOU
+resultado_obtido: soma_positiva_explicada_por_produto_global_de_sinais
+all_positive_all=True
+decomposition_consistent=True
+identidade_pontual: se negs>0, coeff=-1; se negs=0, coeff=2^(14-zeros)-1
+limite_da_validacao: explica avaliacao global, mas nao prova formula fechada para contagens de estratos; nao valida X_k/W_3
+proximo_passo: derivar ou auditar congruencia das contagens de estratos que zera a soma modulo p-5

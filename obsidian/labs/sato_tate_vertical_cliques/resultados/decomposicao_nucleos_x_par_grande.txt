@@ -1,0 +1,39 @@
+﻿[VALIDACAO]
+hipotese: a soma uv do par grande decompoe em poucos nucleos x com cancelamentos identificaveis
+arquivo_teorico: teorias/decomposicao_nucleos_x_par_grande_v1_beta.md
+arquivo_teste: validacoes/decomposicao_nucleos_x_par_grande.py
+entrada: 15 nucleos x da parametrizacao u=y/x, v=z/x
+criterio_sucesso: classificar nucleos zero, residuais e possiveis pares cancelantes
+nivel_rigor: R1
+
+nucleos=15
+totais_por_nucleo:
+K01: kernel=1-ux                   outer_terms= 3 soma_coef=   0 valores=(0, 0, 0, 0) zero_all=True
+K02: kernel=1-vx                   outer_terms= 3 soma_coef=   0 valores=(0, 0, 0, 0) zero_all=True
+K03: kernel=1-x                    outer_terms= 3 soma_coef=   0 valores=(0, 0, 0, 0) zero_all=True
+K04: kernel=x                      outer_terms= 3 soma_coef=   3 valores=(-42, 78, -138, 198) zero_all=False
+K05: kernel=1-ux*1-vx              outer_terms= 3 soma_coef=   0 valores=(0, 0, 0, 0) zero_all=True
+K06: kernel=1-x*1-ux               outer_terms= 3 soma_coef=   0 valores=(0, 0, 0, 0) zero_all=True
+K07: kernel=1-x*1-vx               outer_terms= 3 soma_coef=   0 valores=(0, 0, 0, 0) zero_all=True
+K08: kernel=x*1-ux                 outer_terms= 3 soma_coef=   3 valores=(-42, 78, -138, 198) zero_all=False
+K09: kernel=x*1-vx                 outer_terms= 3 soma_coef=   3 valores=(-42, 78, -138, 198) zero_all=False
+K10: kernel=x*1-x                  outer_terms= 3 soma_coef=   3 valores=(-42, 78, -138, 198) zero_all=False
+K11: kernel=1-x*1-ux*1-vx          outer_terms=12 soma_coef= -24 valores=(336, -624, 1104, -1584) zero_all=False
+K12: kernel=x*1-ux*1-vx            outer_terms=12 soma_coef=   3 valores=(-42, 78, -138, 198) zero_all=False
+K13: kernel=x*1-x*1-ux             outer_terms=12 soma_coef=   3 valores=(-42, 78, -138, 198) zero_all=False
+K14: kernel=x*1-x*1-vx             outer_terms=12 soma_coef=   3 valores=(-42, 78, -138, 198) zero_all=False
+K15: kernel=x*1-x*1-ux*1-vx        outer_terms=12 soma_coef=   3 valores=(-42, 78, -138, 198) zero_all=False
+
+grupos_por_vetor_de_valores:
+valores=(-42, 78, -138, 198) count=8 kernels=['x', 'x*1-ux', 'x*1-vx', 'x*1-x', 'x*1-ux*1-vx', 'x*1-x*1-ux', 'x*1-x*1-vx', 'x*1-x*1-ux*1-vx']
+valores=(0, 0, 0, 0) count=6 kernels=['1-ux', '1-vx', '1-x', '1-ux*1-vx', '1-x*1-ux', '1-x*1-vx']
+valores=(336, -624, 1104, -1584) count=1 kernels=['1-x*1-ux*1-vx']
+
+pares_cancelantes_por_vetor:
+nenhum par exato por vetor nos primos testados
+
+totais_por_primo=(0, 0, 0, 0)
+zero_kernels=6 nonzero_kernels=9
+resultado_obtido: decomposicao por nucleos recompoe soma zero; varios nucleos sao residuais
+status: PASSOU_COMO_DECOMPOSICAO
+observacoes: nucleos nao nulos devem ser reagrupados por tipo Legendre/soma dupla antes de nova prova

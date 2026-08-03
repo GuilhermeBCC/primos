@@ -6,7 +6,7 @@ Guilherme Farias Lima
 
 ## Status
 
-Transcricao seletiva / apoio de precedencia. Nao prova a identidade interna `J=2u`.
+Transcricao seletiva + validacao local R1. Apoia a normalizacao quartica usada no lab, mas nao prova a identidade interna `J=2u`.
 
 ## Referencia
 
@@ -23,6 +23,7 @@ Paginas consultadas:
 ```txt
 referencias/katre_rajwade_1987_scan_pages/katre_rajwade_1987_sign_ambiguity_cyclotomic_order4_jacobsthal_page_01.png
 referencias/katre_rajwade_1987_scan_pages/katre_rajwade_1987_sign_ambiguity_cyclotomic_order4_jacobsthal_page_02.png
+referencias/katre_rajwade_1987_scan_pages/katre_rajwade_1987_sign_ambiguity_cyclotomic_order4_jacobsthal_page_03.png
 ```
 
 ## Pontos Transcritos/Parafraseados
@@ -56,6 +57,82 @@ u = a^2 - b^2.
 
 Portanto, a quantidade `u` do lab coincide com o parametro `s` de ordem 4 quando se olha a extensao quadratica `q=p^2`, ate a convencao de sinal de `s0`.
 
+## Teorema 1 - Numeros ciclotomicos de ordem 4
+
+Na pagina 1, os autores fixam:
+
+```txt
+q = p^n == 1 mod 4,
+q = 1 + 4f,
+v gerador de F_q^*.
+```
+
+Se `p == -1 mod 4`, tomam:
+
+```txt
+s = (-p)^(n/2),  t = 0.
+```
+
+Se `p == 1 mod 4`, escolhem `s,t` por:
+
+```txt
+q = s^2 + t^2,
+p nao divide s,
+s == 1 mod 4,
+v^((q-1)/4) == s/t mod p.
+```
+
+Com essa normalizacao, os numeros ciclotomicos de ordem 4 correspondentes a `v` ficam determinados sem ambiguidade de sinal.
+
+### Caso `f` par
+
+Para `f` par, a tabela transcrita das paginas 1-2 e:
+
+```txt
+A = (0,0) = (q - 11 - 6s)/16
+B = (0,1) = (1,0) = (3,3) = (q - 3 + 2s + 4t)/16
+C = (0,2) = (2,0) = (2,2) = (q - 3 + 2s)/16
+D = (0,3) = (3,0) = (1,1) = (q - 3 + 2s - 4t)/16
+E = (1,2) = (2,1) = (1,3) = (3,1) = (2,3) = (3,2) = (q + 1 - 2s)/16
+```
+
+### Caso `f` impar
+
+Para `f` impar, a tabela transcrita da pagina 2 e:
+
+```txt
+A = (0,0) = (2,0) = (2,2) = (q - 7 + 2s)/16
+B = (0,1) = (1,3) = (3,2) = (q + 1 + 2s - 4t)/16
+C = (0,2) = (q + 1 - 6s)/16
+D = (0,3) = (1,2) = (3,1) = (q + 1 + 2s + 4t)/16
+E = (1,0) = (1,1) = (2,1) = (2,3) = (3,0) = (3,3) = (q - 3 - 2s)/16
+```
+
+## Parametros `s,t` para `q=p^n`
+
+Ainda na pagina 2, os autores registram que, para `p == 1 mod 4`, se:
+
+```txt
+p = s0^2 + t0^2,
+s0 == 1 mod 4,
+v^((q-1)/4) == s0/t0 mod p,
+```
+
+entao os parametros de `q=p^n` podem ser escritos por expansoes binomiais:
+
+```txt
+s = s0^n - binom(n,2)s0^(n-2)t0^2 + binom(n,4)s0^(n-4)t0^4 - ...
+t = t0[binom(n,1)s0^(n-1) - binom(n,3)s0^(n-3)t0^2 + ...].
+```
+
+Para `n=2`, isso da:
+
+```txt
+s = s0^2 - t0^2.
+```
+
+Esta e a ponte direta com a quantidade `u=a^2-b^2` usada no lab.
+
 ## Soma de Jacobsthal
 
 Na pagina 2, os autores definem a soma de Jacobsthal correspondente como:
@@ -67,6 +144,24 @@ Phi_2(a;q) = sum_{x in F_q} chi( x(x^2+a) ),
 para `a in F_q^*` e `q == 1 mod 4`.
 
 Eles citam o resultado classico de Jacobsthal para `q=p`, `p == 1 mod 4`, no qual o valor de `Phi_2(a;p)` depende de a ser quarta potencia, quadrado nao quarta potencia, ou nao quadrado, em termos de `s0` e `t0`.
+
+## Teorema 2 - Resolucao da soma de Jacobsthal
+
+Na pagina 3, os autores declaram que, para `q=p^n == 1 mod 4` e `a != 0`, a soma `Phi_2(a)` fica sem ambiguidade por:
+
+```txt
+Phi_2(a) = -2s,  se a e quarta potencia em F_q,
+Phi_2(a) =  2s,  se a e quadrado mas nao quarta potencia em F_q,
+Phi_2(a) =  2t,  se a nao e quadrado em F_q,
+```
+
+com `s,t` normalizados como acima; no caso em que `a` nao e quadrado, o sinal de `t` e fixado em termos de `a` por:
+
+```txt
+a^((q-1)/4) == s/t mod p.
+```
+
+Eles tambem dao a formulacao alternativa em termos de `s0,t0` para `q=p^n`, paralela as expansoes binomiais anteriores.
 
 ## Relevancia para J=2u
 
@@ -118,6 +213,26 @@ Re(J(rho,rho)^2)=A^2-B^2=a^2-b^2=u.
 ```
 
 Limite: esta auditoria confirma a normalizacao internamente, mas nao substitui OCR/transcricao integral da formula classica em Katre-Rajwade/Parnami.
+
+## Validacao Computacional da Transcricao
+
+Em 2026-07-23, foi adicionada a validacao:
+
+```txt
+validacoes/validacao_katre_rajwade_ordem4.py
+resultados/validacao_katre_rajwade_ordem4.txt
+```
+
+Ela verifica o caso `q=p` por contagem direta de numeros ciclotomicos:
+
+```txt
+(i,j) = #{x in C_i : x+1 in C_j},
+C_i = <v^4>v^i.
+```
+
+Resultado: `PASSOU` para `p = 5,13,17,29,37,41,53,61,73,89,97,101`.
+
+Limite: valida a leitura das tabelas no caso primo `q=p`, mas nao valida extensoes `p^n` nem transforma a soma interna do lab em `Phi_2`.
 
 ## Proximo Passo
 

@@ -1,0 +1,51 @@
+[VALIDACAO]
+hipotese: falha p=41 pode ser artefato de constancia orbital
+arquivo_teorico: teorias/auditoria_constancia_orbital_p41_sem_baseline_grau7_v1.md
+arquivo_teste: validacoes/auditoria_constancia_orbital_p41_sem_baseline_grau7.py
+entrada: 35 orbitas SEM_AJUSTE_BASELINE dos CSVs setimos
+criterio_sucesso: todos os membros orbitais constantes em p=41 e residuo 24 mod 36 reproduzido
+nivel_rigor: R2 computacional local
+
+p=41
+classes_sem_baseline=35
+membros_orbitais_total=1056
+pattern_count=16327
+unique_masks_avaliados=1056
+orbit_size_mismatches=[]
+csv_mismatches=[]
+constancia_failures=[]
+weighted_total_p41=8448
+weighted_residue_mod36=24
+
+[CLASSES_RESIDUO_NAOZERO]
+C7_015 size=48 value=-184 residue=24
+C7_016 size=48 value=-184 residue=24
+C7_033 size=48 value=-184 residue=24
+C7_034 size=48 value=-376 residue=24
+C7_047 size=48 value=-184 residue=24
+C7_054 size=48 value=-184 residue=24
+C7_055 size=48 value=-376 residue=24
+C7_056 size=48 value=-184 residue=24
+C7_059 size=48 value=-344 residue=12
+C7_067 size=48 value=-184 residue=24
+C7_072 size=48 value=-184 residue=24
+C7_093 size=48 value=-376 residue=24
+C7_103 size=48 value=-184 residue=24
+C7_017 size=24 value=-376 residue=12
+C7_063 size=24 value=-184 residue=12
+C7_086 size=24 value=-376 residue=12
+C7_089 size=24 value=-344 residue=24
+C7_091 size=24 value=-184 residue=12
+C7_092 size=24 value=-376 residue=12
+C7_099 size=24 value=-376 residue=12
+C7_025 size=12 value=-344 residue=12
+C7_104 size=12 value=-344 residue=12
+C7_076 size=8 value=-600 residue=24
+C7_079 size=8 value=-600 residue=24
+C7_108 size=8 value=-600 residue=24
+
+[RESUMO]
+status_global: PASSOU
+resultado_obtido: constancia_orbital_p41_confirmada_para_sem_baseline_setimo
+limite_da_validacao: apenas p=41 e sem-baseline; nao prova formula geral, nao valida X_k nem W_3
+proximo_passo: testar se grau 8+ cancela o residuo 24 mod 36 do grau 7 em p=41

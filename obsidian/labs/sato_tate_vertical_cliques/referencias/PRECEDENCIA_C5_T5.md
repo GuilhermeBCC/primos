@@ -95,6 +95,165 @@ Relevancia para `c_5/T_5`:
 - Reforca que a normalizacao por translacao e permutacao e padrao na literatura; a incidencia `/40` do lab deve ser apresentada como conversao entre a contagem global `K_5(P_p)` e o subproblema com uma aresta fixada.
 - Nao foi encontrada no texto uma formula direta para `K_5` ou para `c_3(Gamma)` usando `T_5`.
 
+### Buchaev-Tsfasman 2026 - Quadratic residue patterns of length 4 and 5
+
+Referencia: Abdulkadyr Buchaev, Michael Tsfasman, "Quadratic residue patterns of length 4 and 5", arXiv:2607.17418, 2026.
+
+Arquivos locais:
+
+- `referencias/buchaev_tsfasman_2026_quadratic_residue_patterns_length_4_5_arxiv2607.17418.pdf`
+- `referencias/buchaev_tsfasman_2026_quadratic_residue_patterns_length_4_5_arxiv2607.17418.txt`
+- `referencias/FICHAMENTO_BUCHAEV_TSFASMAN_2026_QR_LENGTH_4_5.md`
+
+URL: `https://arxiv.org/abs/2607.17418`
+
+Status: estado da arte adjacente para padroes quadraticos de comprimento 5; nao e precedencia direta para `K_5(P_p)`.
+
+Pontos relevantes:
+
+- O artigo afirma formulas explicitas para palavras consecutivas arbitrarias de comprimento `l = 4` e `l = 5` sobre o alfabeto `{R,N}`.
+- As formulas usam tracos de Frobenius de uma colecao finita de curvas elipticas e hiperelipticas, mais termos corretivos.
+- A secao estatistica usa uma abordagem de Sato-Tate generalizado para distribuicoes normalizadas no caso `l = 4`.
+- O problema contado e de palavras consecutivas `a,a+1,...,a+l-1`, nao de cinco pontos arbitrarios com todas as diferencas quadraticas.
+
+Relevancia para `c_5/T_5`:
+
+- Atualiza o estado da arte para "residue patterns length 5".
+- Reforca que termos de erro de comprimento 5 podem carregar informacao de Frobenius, o que e conceitualmente compativel com a presenca de `T_5`.
+- Nao fornece `c_3(Gamma)=S_512/3072` nem `K_5(P_p)=p(p-1)S_512/122880`.
+- Deve ser citado como adjacencia, nao como precedente direto.
+
+### Evans-Pulham-Sheehan 1981 - K4 por aresta recuperado e validado
+
+Referencia: R. J. Evans, J. R. Pulham, J. Sheehan, "On the number of complete subgraphs contained in certain graphs", Journal of Combinatorial Theory, Series B 30, 364-371, 1981.
+
+Arquivos locais:
+
+- `referencias/evans_pulham_sheehan_1981_complete_subgraphs_pulham.pdf`
+- `referencias/evans_pulham_sheehan_1981_complete_subgraphs_pulham.txt`
+- `referencias/FICHAMENTO_EVANS_PULHAM_SHEEHAN_1981_K4.md`
+- `validacoes/validacao_eps_1981_k4_por_aresta.py`
+- `resultados/validacao_eps_1981_k4_por_aresta.txt`
+
+Status: precedencia direta para `K_4(P_p)` por aresta, validada computacionalmente em 12 primos.
+
+Pontos relevantes:
+
+- Define `R_1={x in R: x-1 in R}`, que coincide com a `Gamma` do lab para a aresta `{0,1}`.
+- Conta as arestas em `Gamma`, isto e, `K_4(P_p)` contendo a aresta fixa.
+- Formula validada: `f(p)=((p-9)^2-4m^2)/64`, com `p=m^2+n^2` e `n` impar.
+- Nao conta triangulos em `Gamma`; portanto nao fornece `K_5(P_p)`.
+
+### Blokhuis / van Lint-MacWilliams / Brouwer-Martin - diferencas par-a-par
+
+Arquivo de busca: `referencias/BUSCA_PAIRWISE_SQUARE_DIFFERENCES_2026-07-23.md`
+
+Status: precedencia direta para a linguagem "subsets with square differences" e cliques Paley, mas nao para contagem `K_5`.
+
+Pontos relevantes:
+
+- Blokhuis 1984 caracteriza subconjuntos de `GF(q^2)` com diferencas par-a-par quadradas ou nao-quadradas.
+- Asgarli-Yip 2022 trata a conjectura de van Lint-MacWilliams como problema de cliques maximas em grafos de Paley/Cayley.
+- Brouwer-Martin 2021 estuda intersecoes triplas de Paley e cita EPS 1981 para `K_4` por aresta.
+- Nenhum desses resultados fornece formula para `triangulos em Gamma`.
+
+### Segunda camada - intersecoes de ordem 4 / triangulos em Gamma
+
+Arquivo de busca: `referencias/BUSCA_INTERSECOES_ORDEM4_PALEY_2026-07-23.md`
+
+Status: busca negativa para formula direta de `c_3(Gamma)`.
+
+Separacao atual:
+
+| Camada | Objeto | Precedente localizado |
+| --- | --- | --- |
+| pares | `|N(a) cap N(b)|` | parametros SRG de Paley |
+| aresta fixa | arestas em `Gamma=N(0) cap N(1)` | Evans-Pulham-Sheehan 1981 |
+| triangulo fixo | vertices comuns a `a,b,c` | Brouwer-Martin 2021 |
+| aresta fixa, ordem 5 | triangulos em `Gamma` | formula do lab; sem precedente direto localizado |
+
+Conclusao: "triple intersection numbers" e adjacente, mas nao substitui a formula `c_3(Gamma)=S_512/3072`.
+
+### Camada estrutural - t-vertex condition, isoregularidade e subconstituintes
+
+Arquivo de busca: `referencias/BUSCA_CAMADA_ESTRUTURAL_REGULARIDADE_SRG_2026-07-23.md`
+
+Tabela tecnica: `teorias/tabela_camadas_srg_eps_brouwer_lab_v1_beta.md`
+
+Referencias baixadas:
+
+- Christian Pech, "On highly regular strongly regular graphs", arXiv:1404.7716.
+- Sven Reichard, "Strongly regular graphs with the 7-vertex condition", arXiv:1401.6816.
+
+Status: precedencia estrutural adjacente; sem formula direta localizada.
+
+Pontos relevantes:
+
+- A `t`-vertex condition conta subgrafos induzidos de ate `t` vertices contendo um par fixo.
+- Grafos fortemente regulares correspondem a uma camada baixa desse esquema: `3`-vertex condition / `2`-isoregularidade.
+- Para o problema do lab, `c_3(Gamma)` e naturalmente uma contagem de 5 vertices sobre uma aresta fixa: `{0,1}` mais um triangulo dentro de `Gamma`.
+- Essa linguagem explica onde a formula deve ser procurada, mas nao fornece a avaliacao aritmetica `p,u,T_5`.
+
+Conclusao: a camada estrutural fortalece a apresentacao do problema e reduz risco de busca por termos errados. Ela nao e precedencia direta para
+
+```txt
+K_5(P_p)=p(p-1)S_512(p)/122880.
+```
+
+### Kovacikova 2018 - subgrafos induzidos em SRG
+
+Referencia: Kristina Kovacikova, "Induced Subgraphs in Strongly Regular Graphs", arXiv:1812.05353.
+
+Arquivos locais:
+
+- `referencias/kovacikova_2018_induced_subgraphs_srg_arxiv1812.05353.pdf`
+- `referencias/kovacikova_2018_induced_subgraphs_srg_arxiv1812.05353.txt`
+- `referencias/FICHAMENTO_KOVACIKOVA_2018_INDUCED_SUBGRAPHS_SRG.md`
+
+Status: precedencia estrutural adjacente; sem formula direta para Paley.
+
+Pontos relevantes:
+
+- A busca textual nao encontrou `Paley`.
+- A tese desenvolve sistemas lineares para numeros de subgrafos induzidos em SRG.
+- Em SRG arbitrario, para ordem 5, o sistema tem `60` equacoes, `34` variaveis, rank `31` e `3` variaveis livres.
+- A tese registra que, conhecidos os subgrafos de ordem 4, subgrafos de ordem 5 dependem de `k,lambda,mu` e tres parametros adicionais.
+
+Relevancia para o lab:
+
+- Isso reforca que `K_5(P_p)` nao deve ser esperado como consequencia dos parametros SRG apenas.
+- O termo `T_5(p)` do lab pode ser interpretado, de modo ainda R0/R1, como uma especializacao aritmetica Paley de graus de liberdade de ordem 5.
+- Nao ha precedencia direta para `c_3(Gamma)=S_512/3072`.
+
+### Cameron-Goethals-Seidel 1978 - subconstituintes fortemente regulares
+
+Referencia: P. J. Cameron, J. M. Goethals, J. J. Seidel, "Strongly regular graphs having strongly regular subconstituents", Journal of Algebra 55(2), 257-280, 1978.
+
+DOI: `10.1016/0021-8693(78)90220-X`
+
+Arquivo local:
+
+- `referencias/AUDITORIA_CAMERON_GOETHALS_SEIDEL_1978_SUBCONSTITUINTES.md`
+- `referencias/cameron_goethals_seidel_1978_st_andrews_metadata.html`
+
+Status: metadados primarios localizados; sem PDF aberto direto nesta rodada.
+
+Relevancia:
+
+- Referencia classica para a pergunta "quando subconstituintes de um SRG sao novamente fortemente regulares".
+- Fornece contexto estrutural para pensar em grafos locais de Paley.
+- Nao foi verificada formula para `K_5(P_p)`, `c_3(Gamma)`, `S_512/3072` ou `T_5(p)`.
+
+Conclusao: CGS 1978 pode ser citado como adjacencia estrutural sobre subconstituintes, mas nao como precedencia direta da formula do lab.
+
+Atualizacao computacional:
+
+- Red team: `red_team/gamma_srg_red_team.md`
+- Validacao: `validacoes/red_team_gamma_srg.py`
+- Resultado: `resultados/red_team_gamma_srg.txt`
+
+O teste refutou a rota direta "Gamma e fortemente regular". Em 20 primos `p == 1 mod 4` ate `193`, apenas os tres casos degenerados pequenos `p=5,13,17` passaram; `p=29` ja e regular mas nao SRG, e de `p=37` em diante `Gamma` nem e regular. Logo CGS permanece como adjacencia estrutural, nao como explicacao direta de `c_3(Gamma)`.
+
 ## Rodada local de 2026-06-08 - termos equivalentes
 
 Busca executada nos textos locais por:
@@ -110,6 +269,10 @@ Resultado:
 - Dawsey-McCarthy cita literatura de cyclotomic numbers, incluindo Parnami-Agrawal-Rajwade e Katre-Rajwade, mas o texto fichado continua restrito a `K_3/K_4`.
 - Conrad fortalece a trilha historica de padroes quadraticos, mas nao toca o subgrafo `Gamma` nem o momento torcido de Legendre.
 - KTVZ/Goncharova e o precedente mais proximo em linguagem geometrica, mas o ponto explicitamente formulado e `K_4`, nao `K_5`.
+- Buchaev-Tsfasman 2026 cobre padroes consecutivos de comprimento `5`; isso reduz o espaco de busca por "length 5", mas nao substitui a busca por cinco pontos arbitrarios/diferencas par-a-par.
+- EPS 1981 agora foi recuperado: e precedente direto para arestas em `Gamma`/`K_4` por aresta, mas nao para triangulos em `Gamma`/`K_5`.
+- Blokhuis e van Lint-MacWilliams fixam a linguagem de diferencas par-a-par quadradas em cliques maximas; nao sao formulas enumerativas de `K_5`.
+- Brouwer-Martin 2021 cobre intersecoes triplas/`K_4` sobre triangulo; a busca de segunda camada nao encontrou formula de `triangulos em Gamma`.
 
 Conclusao desta rodada: a busca local aumenta o risco de a formula estar escondida em literatura de cyclotomic numbers ou em notas antigas sobre padroes de residuos, mas nao encontrou precedencia direta verificavel para a normalizacao `c_3(Gamma)/T_5`.
 
@@ -182,6 +345,12 @@ Relevancia para `c_5/T_5`:
 
 - Forte precedente para a linguagem de classes ciclotomicas e para contagens baseadas em condicoes simultaneas `chi(v)` e `chi(v+1)`, que aparecem na vizinhanca comum `Gamma`.
 - Nao foi encontrada na leitura visual minima uma formula direta para grafos de Paley, `K_5`, triangulos em `Gamma`, curvas de Legendre ou `T_5`.
+
+Atualizacao 2026-07-23: criada transcricao seletiva em `referencias/TRANSCRICAO_PARNAMI_AGRAWAL_RAJWADE_1982_AIJ_JACOBI.md` e validacao `validacoes/validacao_parnami_aij_jacobi.py`.
+
+O artigo define `A_ij` por classes simultaneas `chi(v)=zeta^i`, `chi(v+1)=zeta^j`, introduz `J(i,j)=sum_v chi^i(v)chi^j(v+1)` e registra a transformada finita que recupera `A_ab` a partir dos `J(i,j)`. A validacao passou para `l=3,5,7` em 18 primos.
+
+Conclusao refinada: precedente metodologico forte para converter contagens ciclotomicas locais em Jacobi sums, mas ainda sem formula direta para `K_5`, `c_3(Gamma)`, `S_512/3072` ou `T_5`.
 - A referencia aumenta o risco de que partes da formula estejam implicitamente expressas em numeros ciclotomicos/Jacobi sums, mas nao fornece precedencia direta na normalizacao do lab.
 
 Limite: sem OCR pesquisavel, a leitura ainda e manual e parcial.
@@ -195,6 +364,40 @@ Resultados verificaveis encontrados:
 3. EUDML tambem indexa Parnami-Agrawal-Rajwade 1982 em `https://eudml.org/doc/205828`, com palavras-chave `cyclotomic numbers` e `Jacobi sums`.
 
 Conclusao: a trilha cyclotomic numbers tem referencias primarias acessiveis e deve ser auditada antes de qualquer claim de originalidade sobre a formula `c_3(Gamma)/T_5`. A prioridade imediata e baixar/fichar Katre-Rajwade 1985 ou a resolucao de ordem 4/Jacobsthal de 1987.
+
+### Evans-Pulham-Sheehan 1981 - metadados primarios localizados
+
+Referencia: R. J. Evans, J. R. Pulham, J. Sheehan, "On the number of complete subgraphs contained in certain graphs", Journal of Combinatorial Theory, Series B 30(3), 364-371, 1981. DOI `10.1016/0095-8956(81)90054-X`.
+
+Status em 2026-07-23: metadados verificados em ScienceDirect/OpenAIRE/Cambridge Core; PDF ainda nao baixado. A tentativa via endpoint `pdfft` da ScienceDirect falhou porque a conexao foi encerrada pelo servidor. Ver `referencias/AUDITORIA_EVANS_PULHAM_SHEEHAN_1981.md`.
+
+Impacto: confirma a referencia primaria para `K_4(P_p)`, mas ainda nao confirma precedencia direta para `K_5`, `c_3(Gamma)`, `S_512/3072` ou o termo `T_5`.
+
+### Carlitz 1956 - equacao diagonal em corpo finito
+
+Referencia: L. Carlitz, "The number of solutions of a particular equation in a finite field", Publicationes Mathematicae Debrecen 4 (1956), 379-383.
+
+Status em 2026-07-23: criada transcricao seletiva em `referencias/TRANSCRICAO_CARLITZ_1956_EQUACAO_DIAGONAL.md` e validacao `validacoes/validacao_carlitz_1956_equacao_diagonal.py`.
+
+O artigo conta solucoes de uma equacao diagonal em `GF(q^2)`:
+
+```txt
+alpha_1 xi_1^m + ... + alpha_s xi_s^m = alpha,
+```
+
+com `m | q+1`, usando classes multiplicativas `A_i`, caracteres aditivos e somas de Gauss/Jacobi-Kummer. A validacao local reproduziu o Teorema 1 em exemplos pequenos de `GF(p^2)`.
+
+Conclusao: precedente historico/metodologico para colapsar contagens por classes multiplicativas e ortogonalidade aditiva, mas sem formula direta para `K_5`, `c_3(Gamma)`, `S_512/3072` ou `T_5`.
+
+### Busca externa direta 2026-07-23
+
+Arquivo: `referencias/BUSCA_EXTERNA_PRECEDENCIA_K5_C3_2026-07-23.md`.
+
+Termos buscados: `"K_5" "Paley graph"`, `"five cliques" "Paley graph"`, `"complete subgraphs of order five" "Paley"`, `"common neighborhood" "Paley graph" "triangles"`, `"number of K_5" "Paley graph"`.
+
+Resultado: nao foi encontrada formula direta para `K_5(P_p)`, `c_3(Gamma)`, `S_512/3072` ou `T_5`. Dawsey-McCarthy 2020 e Gallo-Videla 2025 reforcam que a literatura explicita localizada trabalha com `K_3/K_4` ou reduz a cliques conhecidas de ordem `3,4`. Yip/literatura de clique number trata `omega(P_p)`, nao contagem de `5`-cliques.
+
+Conclusao: a ausencia de precedente direto nesta rodada aumenta a prioridade da busca por EPS 1981 e por notacoes ciclotomicas equivalentes, mas nao prova originalidade.
 
 ### Katre-Rajwade 1985 - Complete solution of the cyclotomic problem
 
@@ -245,12 +448,14 @@ Relevancia para `c_5/T_5`:
 | Item | Status | Comentario |
 | --- | --- | --- |
 | Indicadores por Legendre | Conhecido | Conrad, literatura classica. |
-| Padroes consecutivos por curvas/tracos | Conhecido | KTVZ e predecessores. |
+| Padroes consecutivos por curvas/tracos | Conhecido | Conrad, KTVZ, Buchaev-Tsfasman 2026 e predecessores. |
 | Cliques Paley como padroes de diferencas | Conhecido | KTVZ explicita `n_p(K_ell)` e Paley. |
 | Normalizacao por translacao/permutacao | Conhecido | KTVZ/Goncharova usam `n_p(K_ell)` como cliques divididos por `p`; converter com cuidado para `K_ell(P_p)`. |
 | Numeros ciclotomicos `A_ij` e Jacobi sums | Conhecido | Parnami-Agrawal-Rajwade 1982; Katre-Rajwade 1985. |
 | Ordem 4/Jacobsthal e ambiguidade de sinal | Conhecido | Katre-Rajwade 1987; relevante para termos Gaussianos/quarticos, nao para `T_5` direto. |
 | `K_3`, `K_4` Paley/generalized Paley | Conhecido | Dawsey-McCarthy; Bhowmik-Barman. |
+| `K_4(P_p)` via subgrafo dos quadrados `G_2(q)` e 64 character sums | Conhecido | Wage 2006; Atanasov-Budden-Lambert-Murphy-Penland; extensao de EPS por outra normalizacao. |
+| Triangulos em grafos de residuos quarticos via Jacobi sums | Conhecido | Budden-Calkins-Hack-Lambert-Thompson 2012; precedente metodologico, nao Paley quadratico `K_5`. |
 | `c_3(Gamma)` via `T_5` na normalizacao do lab | Nao encontrado nesta rodada | Manter beta; buscar mais. |
 | Fator `/40` para `K_5=p(p-1)c_3(Gamma)/40` | Red team R1 passou | Ver `red_team/normalizacao_c5_red_team.md`; `/20` refutado na normalizacao nao orientada. |
 
@@ -304,5 +509,25 @@ Consequencias para o lab:
 2. Procurar por "cyclotomic numbers order 2/4" + "5 cliques Paley".
 3. Procurar por "Goncharova" e "4-cliques/5-cliques Paley" fora de arXiv.
 4. Localizar fonte primaria Evans-Pulham-Sheehan (agora tambem para conferir se a ponte soma-dupla `J_ordered=2Re(Jrho^2)` e lema interno de la).
+5. Montar mapa formal separando palavras consecutivas `RRRRR` de configuracoes `K_5` com todas as diferencas quadraticas.
 5. Buscar termos equivalentes: "squares with pairwise square differences", "quadratic residue difference sets", "Paley graph K5 count".
 6. Transcrever Props 1 & 2 de Katre-Rajwade 1987 (paginas PNG ja renderizadas) para ancorar formalmente a normalizacao quartica.
+
+### Busca externa EPS/ciclotomica 2026-07-23
+
+Arquivo: `referencias/BUSCA_CITACOES_EPS_CICLOTOMICAS_2026-07-23.md`.
+
+Novas fontes relevantes:
+
+1. Nicholas Wage, "Character sums and Ramsey properties of generalized Paley graphs", Integers 6 (2006), Paper A18. EUDML: `https://eudml.org/doc/126187`.
+2. Risto Atanasov, Mark Budden, Joshua Lambert, Kyle Murphy, Andrew Penland, "On Certain Induced Subgraphs of Paley Graphs", texto aberto consultado em `https://studylib.net/doc/10526088/on-certain-induced-subgraphs-of-paley-graphs`.
+3. Mark Budden, Nicole Calkins, William Nathan Hack, Joshua Lambert, Kimberly Thompson, "Enumeration of Triangles in Quartic Residue Graphs", Integers 12(1), 57-73, DOI `10.1515/integ.2011.083`.
+4. Seminario de Dermot McCarthy, "Generalized Paley Graphs, Finite Field Hypergeometric Functions and Modular Forms", Tsinghua Qiuzhen College, `https://qzc.tsinghua.edu.cn/info/1192/3178.htm`.
+
+Refino de precedencia:
+
+- Wage/Atanasov et al. tornam explicita a cadeia `K_4(P_p) <-> triangulos no subgrafo dos quadrados <-> expansao de 64 somas <-> Jacobi/3F2`.
+- Isso e precedente forte para a tecnica e para a normalizacao global-local de `K_4`.
+- A formula do lab, porem, e `K_5(P_p)` por aresta, isto e, triangulos em `Gamma=N(0) cap N(1)`, nao apenas triangulos no subgrafo dos quadrados.
+
+Conclusao: a busca aumenta a precisao historica da camada `K_4`, mas ainda nao localiza formula fechada direta para `K_5(P_p)` ou `c_3(Gamma)`.

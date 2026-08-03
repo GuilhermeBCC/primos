@@ -1,0 +1,48 @@
+﻿[VALIDACAO]
+hipotese: as fibras uv do par grande cancelam por orbitas S3 dos vertices moveis
+arquivo_teorico: teorias/orbitas_s3_uv_par_grande_v1_beta.md
+arquivo_teste: validacoes/orbitas_s3_uv_par_grande.py
+entrada: valores de fibra apos u=y/x, v=z/x
+criterio_sucesso: soma por orbita S3 deve zerar para todos os blocos
+nivel_rigor: R1 red-team de estrategia local
+
+p= 13 orbitas=  19 tamanhos={2: 1, 6: 18} total=     0 nonzero_orbits=  17 max_abs_orbit= 384
+  orb=(2, 4) size=6 sum=-288 nonzero_members=6 max_abs_member=48
+  orb=(2, 5) size=6 sum=144 nonzero_members=6 max_abs_member=24
+  orb=(2, 6) size=6 sum=-48 nonzero_members=6 max_abs_member=8
+  orb=(2, 8) size=6 sum=-288 nonzero_members=6 max_abs_member=48
+  orb=(2, 9) size=6 sum=-48 nonzero_members=6 max_abs_member=8
+  orb=(2, 10) size=6 sum=144 nonzero_members=6 max_abs_member=24
+  orb=(2, 11) size=6 sum=-288 nonzero_members=6 max_abs_member=48
+  orb=(3, 4) size=6 sum=288 nonzero_members=6 max_abs_member=48
+p= 17 orbitas=  35 tamanhos={6: 35} total=     0 nonzero_orbits=  35 max_abs_orbit= 480
+  orb=(2, 3) size=6 sum=192 nonzero_members=6 max_abs_member=32
+  orb=(2, 4) size=6 sum=336 nonzero_members=6 max_abs_member=56
+  orb=(2, 5) size=6 sum=-48 nonzero_members=6 max_abs_member=8
+  orb=(2, 6) size=6 sum=240 nonzero_members=6 max_abs_member=40
+  orb=(2, 7) size=6 sum=-96 nonzero_members=6 max_abs_member=16
+  orb=(2, 8) size=6 sum=-192 nonzero_members=6 max_abs_member=32
+  orb=(2, 10) size=6 sum=336 nonzero_members=6 max_abs_member=56
+  orb=(2, 11) size=6 sum=-192 nonzero_members=6 max_abs_member=32
+p= 29 orbitas= 117 tamanhos={6: 117} total=     0 nonzero_orbits= 107 max_abs_orbit= 720
+  orb=(2, 3) size=6 sum=480 nonzero_members=6 max_abs_member=80
+  orb=(2, 4) size=6 sum=48 nonzero_members=6 max_abs_member=8
+  orb=(2, 5) size=6 sum=-432 nonzero_members=6 max_abs_member=72
+  orb=(2, 6) size=6 sum=144 nonzero_members=6 max_abs_member=24
+  orb=(2, 7) size=6 sum=288 nonzero_members=6 max_abs_member=48
+  orb=(2, 8) size=6 sum=-432 nonzero_members=6 max_abs_member=72
+  orb=(2, 10) size=6 sum=-144 nonzero_members=6 max_abs_member=24
+  orb=(2, 11) size=6 sum=-384 nonzero_members=6 max_abs_member=64
+p= 37 orbitas= 199 tamanhos={2: 1, 6: 198} total=     0 nonzero_orbits= 175 max_abs_orbit=1728
+  orb=(2, 3) size=6 sum=-672 nonzero_members=6 max_abs_member=112
+  orb=(2, 4) size=6 sum=48 nonzero_members=6 max_abs_member=8
+  orb=(2, 5) size=6 sum=192 nonzero_members=6 max_abs_member=32
+  orb=(2, 7) size=6 sum=-240 nonzero_members=6 max_abs_member=40
+  orb=(2, 8) size=6 sum=-48 nonzero_members=6 max_abs_member=8
+  orb=(2, 9) size=6 sum=-384 nonzero_members=6 max_abs_member=64
+  orb=(2, 10) size=6 sum=-240 nonzero_members=6 max_abs_member=40
+  orb=(2, 11) size=6 sum=672 nonzero_members=6 max_abs_member=112
+
+resultado_obtido: orbitas S3 nao zeram localmente; falhas=[(13, 17, 384), (17, 35, 480), (29, 107, 720), (37, 175, 1728)]
+status: REFUTOU_ESTRATEGIA_LOCAL_S3
+observacoes: mesmo com falha local, a soma total continua zerando; testar agrupamento anharmonico/razao cruzada maior

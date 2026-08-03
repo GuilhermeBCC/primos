@@ -1,0 +1,101 @@
+﻿[VALIDACAO]
+hipotese: o defeito de R5=(p-4)R4 pode cancelar por classes de razao cruzada
+arquivo_teorico: teorias/defeito_r5_r4_razao_cruzada_v1_beta.md
+arquivo_teste: validacoes/analise_defeito_r5_r4_por_razao_cruzada.py
+entrada: pares ordenados (u,v), u,v distintos fora de {0,1}
+criterio_sucesso_exploratorio: soma do defeito por classe anharmonica igual a zero
+nivel_rigor: R1
+
+p=13
+  classes_anharmonicas: 3
+  defeito_global: 0
+  classes_com_defeito_nao_zero: 0
+  primeiras_classes_nao_zero: []
+
+p=17
+  classes_anharmonicas: 3
+  defeito_global: 0
+  classes_com_defeito_nao_zero: 0
+  primeiras_classes_nao_zero: []
+
+p=29
+  classes_anharmonicas: 5
+  defeito_global: 0
+  classes_com_defeito_nao_zero: 0
+  primeiras_classes_nao_zero: []
+
+p=37
+  classes_anharmonicas: 7
+  defeito_global: 0
+  classes_com_defeito_nao_zero: 0
+  primeiras_classes_nao_zero: []
+
+p=41
+  classes_anharmonicas: 7
+  defeito_global: 0
+  classes_com_defeito_nao_zero: 0
+  primeiras_classes_nao_zero: []
+
+p=53
+  classes_anharmonicas: 9
+  defeito_global: 0
+  classes_com_defeito_nao_zero: 0
+  primeiras_classes_nao_zero: []
+
+p=61
+  classes_anharmonicas: 11
+  defeito_global: 0
+  classes_com_defeito_nao_zero: 0
+  primeiras_classes_nao_zero: []
+
+p=73
+  classes_anharmonicas: 13
+  defeito_global: 0
+  classes_com_defeito_nao_zero: 0
+  primeiras_classes_nao_zero: []
+
+p=89
+  classes_anharmonicas: 15
+  defeito_global: 0
+  classes_com_defeito_nao_zero: 0
+  primeiras_classes_nao_zero: []
+
+p=97
+  classes_anharmonicas: 17
+  defeito_global: 0
+  classes_com_defeito_nao_zero: 0
+  primeiras_classes_nao_zero: []
+
+p=101
+  classes_anharmonicas: 17
+  defeito_global: 0
+  classes_com_defeito_nao_zero: 0
+  primeiras_classes_nao_zero: []
+
+p=109
+  classes_anharmonicas: 19
+  defeito_global: 0
+  classes_com_defeito_nao_zero: 0
+  primeiras_classes_nao_zero: []
+
+p=113
+  classes_anharmonicas: 19
+  defeito_global: 0
+  classes_com_defeito_nao_zero: 0
+  primeiras_classes_nao_zero: []
+
+p=137
+  classes_anharmonicas: 23
+  defeito_global: 0
+  classes_com_defeito_nao_zero: 0
+  primeiras_classes_nao_zero: []
+
+p=149
+  classes_anharmonicas: 25
+  defeito_global: 0
+  classes_com_defeito_nao_zero: 0
+  primeiras_classes_nao_zero: []
+
+resultado_obtido: defeito zera em cada classe anharmonica
+status: PASSOU_COMO_ESTRUTURA_LOCALIZADA
+observacoes: se houver classes nao nulas, a prova deve acoplar classes ou usar uma identidade global mais forte

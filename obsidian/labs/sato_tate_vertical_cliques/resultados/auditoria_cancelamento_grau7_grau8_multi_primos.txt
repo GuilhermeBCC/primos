@@ -1,0 +1,27 @@
+[VALIDACAO]
+hipotese: grau7+grau8 ou grau7+cauda8_14 cancela residuos modulo p-5 em varios primos
+arquivo_teorico: teorias/auditoria_cancelamento_grau7_grau8_multi_primos_v1.md
+arquivo_teste: validacoes/auditoria_cancelamento_grau7_grau8_multi_primos.py
+entrada: 14 fatores de c4(Gamma_e), dominio D4, primos 13,17,29,37,41,53
+criterio_sucesso: sanity e D4 passam; fechamento registrado sem CSV e sem interpolacao
+nivel_rigor: R2 computacional local
+
+primos=[13, 17, 29, 37, 41, 53]
+sanity_all=True
+grau7_plus_8_all=True
+grau7_plus_cauda8_14_all=True
+todos_graus_positivos_all=True
+
+[POR_PRIMO]
+p=13 mod=8 g7_res=0 g8_res=0 g7+g8_res=0 g7+g8_div=True tail_res=0 g7+tail_res=0 g7+tail_div=True all_pos_res=0 all_pos_div=True
+p=17 mod=12 g7_res=0 g8_res=0 g7+g8_res=0 g7+g8_div=True tail_res=0 g7+tail_res=0 g7+tail_div=True all_pos_res=0 all_pos_div=True
+p=29 mod=24 g7_res=0 g8_res=0 g7+g8_res=0 g7+g8_div=True tail_res=0 g7+tail_res=0 g7+tail_div=True all_pos_res=0 all_pos_div=True
+p=37 mod=32 g7_res=0 g8_res=0 g7+g8_res=0 g7+g8_div=True tail_res=0 g7+tail_res=0 g7+tail_div=True all_pos_res=0 all_pos_div=True
+p=41 mod=36 g7_res=24 g8_res=12 g7+g8_res=0 g7+g8_div=True tail_res=12 g7+tail_res=0 g7+tail_div=True all_pos_res=0 all_pos_div=True
+p=53 mod=48 g7_res=0 g8_res=0 g7+g8_res=0 g7+g8_div=True tail_res=0 g7+tail_res=0 g7+tail_div=True all_pos_res=0 all_pos_div=True
+
+[RESUMO]
+status_global: PASSOU
+resultado_obtido: grau7_plus_8_fecha_em_todos_os_primos
+limite_da_validacao: seis primos pequenos; fechamento modular nao prova formula, nao valida X_k nem W_3
+proximo_passo: se fechamento for uniforme, buscar explicacao elementar por graus; se nao, isolar excecoes por primo

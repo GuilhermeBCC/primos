@@ -1,0 +1,5 @@
+# Sequencias brutas regeneraveis via `npm run research:export` (52 MB).
+# Principio do projeto: dado gerado regeneravel nao e conhecimento.
+# As metricas de confirmacao, nulas e oraculo NAO sao ignoradas — sao a
+# trilha de auditoria dos vereditos (Artigo 2 da constituicao do lab).
+pesquisa/dados/sequencia-*.json

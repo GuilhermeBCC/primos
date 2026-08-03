@@ -1,5 +1,11 @@
 # Preparacao c6/W3 - Bloqueada por Gates
 
+> ⛔ **c₆/W₃ — veredito consolidado em [`DOSSIE_C6.md`](../DOSSIE_C6.md).**
+> A "fórmula exata" de `W₃` via ₃F₂ / newform de peso 3 é **sobreajuste** (34 features
+> para 34 primos). Já foi declarada "R3 confirmada" por cinco agentes de IA — todas
+> erradas. **Leia o dossiê antes de usar qualquer número deste arquivo.**
+
+
 Autor intelectual da frente: Guilherme Farias Lima.
 
 Status: preparacao operacional, nao validacao.

@@ -1,5 +1,10 @@
 # 🧬 Impacto de Langlands Geométrico (Gaitsgory et al.) na Pesquisa
 
+> ℹ️ As menções a `W₃` aqui são conceituais. A pesquisa de `W₃` (hipóteses,
+> validações, refutações) vive em
+> [`../sato_tate_vertical_cliques/w3_langlands/`](../sato_tate_vertical_cliques/w3_langlands/);
+> o veredito está em [`../sato_tate_vertical_cliques/DOSSIE_C6.md`](../sato_tate_vertical_cliques/DOSSIE_C6.md).
+
 Este documento apresenta uma análise profunda do impacto direto da prova da **Conjectura de Langlands Geométrica** (estabelecida por Dennis Gaitsgory e 8 colaboradores em 2024) sobre a nossa pesquisa de Teoria dos Números, Grafos de Paley e Criptografia.
 
 ---

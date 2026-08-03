@@ -1,0 +1,2717 @@
+
+
+===== PAGE 1 =====
+arXiv:1812.05353v1  [math.CO]  13 Dec 2018
+F aculty of Mathematics, Physics and Informatics
+Comenius University in Bratisla v a
+Induced Subgraphs in Strongly Regular Graphs
+Dissertation Thesis
+Mgr. Kristína Kováčiková 2015
+
+===== PAGE 2 =====
+Induced Subgraphs in Strongly Regular
+Graphs
+Dissertation Thesis
+Mgr. Kristína Kováčiková
+Comenius University in Bratislava
+Faculty of Mathematics, Physics and Informatics
+Department of Algebra, Geometry, and Mathematical Educati on
+Specialization: Discrete mathematics
+Advisor:
+Doc. RNDr. Martin Mačaj, PhD.
+Bratislava 2015
+
+===== PAGE 3 =====
+Declaration on word of honour
+I hereby declare that I wrote this thesis by myself, only with the help of the
+referenced literature, under the careful supervision of my thesis advisor.
+Bratislava 28. 5. 2015 . . . . . . . . . . . . . . . . . . . . . . . . . . .
+signature
+
+===== PAGE 4 =====
+Acknowledgement
+I want to thank my supervisor Doc. RNDr. Martin Mačaj, PhD., f or his help,
+the materials he gave me and for all the insightful answers to my questions.
+
+===== PAGE 5 =====
+Thesis title: Induced Subgraphs in Strongly Regular Graphs
+Department: Department of Algebra, Geometry, and Mathemat ical Education,
+FMPI CU Bratislava
+Author: Mgr. Kristína Kováčiková
+Supervisor: Doc. RNDr. Martin Mačaj, PhD.
+Date: 28. 5. 2015
+Keywords: Strongly regular graphs, Induced subgraphs, Aut omorphism group
+Abstract: This thesis focuses on theoretical and algorithm ic tools for determ-
+ining the numbers of induced subgraphs in strongly regular g raphs,
+SRGs, and on further applications of such numbers. We consid er in
+more detail a restricted class of these graphs, speciﬁcally those with
+no triangles. In this special case, there are inﬁnitely many feasible
+sets of parameters for SRGs. Despite this fact there are only seven
+known examples of such graphs.
+we develop an algorithm which produces linear equations des cribing
+various relations between numbers of induced subgraphs of o rders o
+and o − 1 in a SRG. We apply our results also on srg(3250, 57, 0, 1)
+(existence of which is a famous open problem). In this case, t he
+number of induced subgraphs isomorphic to a given graph on 10
+vertices depends only on the number of induced Petersen grap hs.
+Furthermore, we provide new insights about automorphisms o f
+srg(3250, 57, 0, 1) as well as bounds for the numbers of induced
+K3,3 in general triangle-free SRGs. At the end of the thesis we dis -
+cuss possible extension of our approach for the study of so ca lled
+t-vertex condition.
+
+===== PAGE 6 =====
+Contents
+Introduction 1
+1 Strongly regular graphs 3
+1.1 Basic deﬁnitions and known results . . . . . . . . . . . . . . . . . . . 3
+1.2 Other feasibility criteria . . . . . . . . . . . . . . . . . . . . . . . . . 8
+1.2.1 The Krein condition . . . . . . . . . . . . . . . . . . . . . . . 8
+1.2.2 The absolute bound . . . . . . . . . . . . . . . . . . . . . . . . 9
+1.2.3 Spherical t-designs . . . . . . . . . . . . . . . . . . . . . . . . 10
+2 Triangle-free SRGs 12
+3 Small subgraphs in SRGs 14
+3.1 Equations for a general SRG . . . . . . . . . . . . . . . . . . . . . . . 18
+3.2 The algorithm . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 20
+3.2.1 Propositions used in the algorithm . . . . . . . . . . . . . . . 2 1
+3.3 Results . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 28
+3.3.1 Subgraphs of triangle free SRGs . . . . . . . . . . . . . . . . 29
+3.3.2 Induced subgraphs of srg(3250, 57, 0, 1) . . . . . . . . . . . . . 30
+3.3.3 Subgraphs of arbitrary SRGs . . . . . . . . . . . . . . . . . . 31
+4 Geometry of the spectra of srg 32
+4.1 Zonal spherical harmonics . . . . . . . . . . . . . . . . . . . . . . . . 3 2
+4.2 Gegenbauer polynomials and induced subgraphs in SRGs . . . . . . . 36
+4.3 Results . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 37
+5 Automorphism group(s) of the missing Moore graph(s) 39
+5.1 Automorphisms of order 7 . . . . . . . . . . . . . . . . . . . . . . . . 40
+5.2 A srg(3250, 57, 0, 1) with no induced Petersen graph . . . . . . . . . . 42
+6 t-vertex condition in SRG 44
+Conclusion 47
+
+===== PAGE 7 =====
+FMPI CU in Bratislava Dissertation Thesis Page N ◦ 1
+Introduction
+Strongly regular graphs (also referred to as SRGs) are objec ts standing somewhere
+between highly symmetric and random graphs. They form an imp ortant class of
+graphs with applications in various ﬁelds such as coding the ory, theoretical chem-
+istry, or group theory.
+SRGs appeared for the ﬁrst time in the work of R. C. Bose [4], wh o in cooperation
+with D. M. Mesner explained their connection to linear algeb ra [5]. An SRG is a
+regular graph which can be described by four parameters: its number of vertices ( n),
+its degree ( k), the number of common neighbors for any pair of adjacent ver tices
+(λ) and the number of common neighbors for any pair of non-adjac ent vertices ( µ).
+The strongest techniques in this area uses the theory of grap h spectra. This
+fact is illustrated by the inﬂuential paper of J. Hoﬀman and R . Singleton [22] where
+authors show that there are only four feasible values for the degree of Moore graphs
+with diameter two (that is SRGs with λ = 0 and µ = 1 ), namely, 2, 3, 7 and 57.
+Hoﬀman an Singleton have successfully constructed three of these, but the existence
+of the Moore graph of valency 57 remains unknown. Actually, this question became
+a famous open problem in graph theory. For illustration we re fer to the monograph
+of A. E. Brouwer and W. H. Haemers [7].
+Spectral methods provide extremely strong necessary condi tions for the paramet-
+ers of an SRG. As a consequence, researchers usually apply combinatoria l techniques
+on very limited systems of parameters sets. A notable except ion is an important
+connection between SRGs and design theory [5], [4].
+A useful combinatorial technique is the study of interplay o f some small conﬁg-
+urations in a given object and deriving of the number of their occurrences can help
+to ﬁnd new conditions for the existence of the object. This me thod is used in [9]
+where 4-cycle systems are explored.
+We focus on theoretical and algorithmic tools for determini ng the numbers of
+induced subgraphs in SRGs from their parameters and on furth er applications of this
+method. Although the information about small induced subgr aphs was eﬃciently
+used in the study of graphs with concrete parameter sets, for example in [7] and [3],
+we are not aware of general results in this direction. Simila r methods were used in
+the study of graphs satisfying the so called t-vertex condition.
+For a given order o, we develop an algorithm that produces relations between
+numbers of induced subgraphs of orders o and o − 1 for an arbitrary SRG. Moreover,
+the algorithm can be easily modiﬁed to consider only triangl e-free SRGs or Moore
+graphs. The relationships are given by a system of linear equ ations.
+Our main result is an extensive analysis of solutions of thes e systems. For in-
+stance, it turns out that in a putative Moore graph Γ of valency 57, the number of
+
+===== PAGE 8 =====
+FMPI CU in Bratislava Dissertation Thesis Page N ◦ 2
+induced subgraphs isomorphic to a given graph on 10 vertices depends only on the
+number of induced subgraphs isomorphic to the Petersen grap h in Γ. Among the
+applications of our methods, there are new results about aut omorphisms of order 7
+in a Moore graph of valency 57 and new bounds on the numbers of induced K3,3 in
+triangle-free SRGs with small number of vertices.
+The thesis is organized as follows. The summary of basic noti ons and results
+about SRGs and triangle-free SRGs is discussed in Section 1 a nd Section 2. Section
+3 contains detailed description of our algorithm together w ith output analysis. The
+last three sections are devoted to possible applications of our results. In Section 4 we
+combine ou results about triangle-free SRGs with the method recently developed by
+Bondarenko, Prymak and Radchenko [3] to derive new bounds on the number of K3,3
+in triangle-free SRGs. In Section 5 we improve upon results o n automorphism group
+of Moore graph of valency 57 from [10]. Finally, in section 6 we discuss extensions
+of our approach to the study of the t-vertex condition.
+
+===== PAGE 9 =====
+FMPI CU in Bratislava Dissertation Thesis Page N ◦ 3
+1 Strongly regular graphs
+In this chapter we introduce a formal deﬁnition of SRGs as wel l as some other terms
+which we will use later in the thesis. We also present some imp ortant results from
+this part of graph theory.
+1.1 Basic deﬁnitions and known results
+Among the possible ways to deﬁne an SRG, we propose the follow ing one:
+Deﬁnition 1.1. A strongly regular graph with parameters n, k, λ and µ is a k-regular
+graph on n vertices with following properties:
+1. Any two adjacent vertices have exactly λ common neighbours.
+2. Any two non-adjacent vertices have exactly µ common neighbours.
+We use the notation srg(n, k, λ, µ) for such a graph.
+In fact, it is not necessary to use all four parameters. The fo llowing proposition
+shows a relations between them.
+Proposition 1.1. Let us consider Γ = srg(n, k, µ, λ). Then the following identity
+holds:
+(k − λ − 1)k = (n − k − 1)µ
+Proof. Let v be some vertex in Γ. We denote the set of all its neighbours by N and
+the set of remaining vertices by R. It is easy to see that the cardinalities of N and R
+are k and n − k − 1, respectively. Since Γ is an SRG, every edge lies in λ triangles.
+Therefore each vertex of N has λ neighbours in N and k − λ − 1 neighbours in R.
+On the other hand, each vertex in R has µ common neighbours with v. Hence, we
+obtain the required equation.
+Proposition 1.1 says that the four parameters describing th e structure of a given
+SRG are not independent. It is suﬃcient to know values of paramet ers k, λ and µ.
+This triple already determines the value of the remaining pa rameter n.
+The following proposition contains an obvious but importan t information. If we
+have some SRG, it immediately allows us to obtain another SRG.
+
+===== PAGE 10 =====
+FMPI CU in Bratislava Dissertation Thesis Page N ◦ 4
+Proposition 1.2. Let Γ be an srg(n, k, λ, µ). The complement of Γ is also strongly
+regular, with parameters:
+n = n
+k = n − k − 1
+λ = n + µ − 2(k − 1)
+µ = n + λ − 2k
+Note that any disconnected SRG has to be a disjoint union of co mplete graphs of
+the same order and it is considered to be of little interest. S ince the complementary
+graph of any SRG is also strongly regular we consider only SRG s for which both
+their complements and themselves are connected. SRGs of thi s kind are called
+primitive. If some SRG is not primitive we call it imprimitiv e. Note that SRGs with
+disconnected complements are complete multi-partite grap hs.
+Figure 1 – 1 The srg(10, 3, 0, 1) (Petersen graph)
+A famous example of a primitive SRG is the Petersen graph (see ﬁgure 1 – 4)
+with parameters (10, 3, 0, 1). In fact, Petersen graph is the only SRG with this
+parameter set. However, there are feasible parameter sets n, k, λ, µ with multiple
+SRGs. To illustrate this fact we choose two non-isomorphic S RGs with parameters
+(16, 6, 2, 2). Let us pick a vertex v of this graph and denote the set of its neighbours
+by N. Since µ = 2, any edge lies in two diﬀerent triangles. This condition has to be
+satisﬁed also by edges, which contain the vertex v. It follows that N has to induce a
+union of cycles. Figure 1 – 2 presents the case when N consists of two triangles. The
+
+===== PAGE 11 =====
+FMPI CU in Bratislava Dissertation Thesis Page N ◦ 5
+Figure 1 – 2 A srg(16, 6, 2, 2) (L2(4) graph)
+second possibility to arrange vertices of N is to let them form a 6-cycle as shown in
+ﬁgure 1 – 3. Note that if the set of neighbours for some vertex i n a srg(16, 6, 2, 2)
+consists of two triangles then it has to be so for any vertex of this graph. Therefore
+there are no more SRGs with this set of parameters.
+Figure 1 – 3 srg(16, 6, 2, 2) (Shrikhande graph)
+
+===== PAGE 12 =====
+FMPI CU in Bratislava Dissertation Thesis Page N ◦ 6
+There are even more extreme cases than srg(16, 6, 2, 2). For example, there exists
+a unique srg(36, 10, 4, 2). On the other hand, the computation of McKay and Spence
+[28] shows that the number of graphs with parameters (36, 15, 6, 6) is 32548. This
+pattern continues as an inﬁnite class of SRGs. There is a uniq ue srg(m2, 2(m −
+1), m − 2, 2) but more than exponentially many srg(m2, 3(m − 1), m, 6)s. This
+suggests that depending on the choice of parameters, SRGs ca n behave in either a
+highly structured or an apparently random manner.
+Figure 1 – 4 A srg(16, 6, 2, 2) drown on the torus
+Deﬁnition 1.2. The adjacency matrix for a graph with n vertices is an n× n matrix
+whose (i, j)th entry is 1 if the ith vertex and jth vertex are adjacent, and 0 if they
+are not.
+When speaking about graph spectra we will refer to the spectr um of its adjacency
+matrix.
+Let A be an adjacency matrix of some graph Γ. Then Γ is an SRG with para-
+meters n, k, λ and µ if and only if A satisﬁes
+i) A has row sum k
+ii) If J denotes the all-one matrix and I the identity matrix, then
+A2 − (λ − µ)A − (k − µ)I = µJ (1.1)
+Using the equation 1.1 together with basic knowledge of matr ix theory we can
+obtain the following proposition.
+Theorem 1.1. The spectrum of any SRG(n, k, λ, µ) consists of eigenvalues k, r
+and s, where
+r, s = λ − µ ±
+√
+(λ − µ)2 + 4(k − µ)
+2
+
+===== PAGE 13 =====
+FMPI CU in Bratislava Dissertation Thesis Page N ◦ 7
+Their respective multiplicities are 1, f and g with f and g satisfying
+f, g = 1
+2
+(
+n − 1 ∓ 2k + (n − 1)(λ − µ)√
+(µ − λ)2 + 4(k − µ)
+)
+Proof. [13] Let A be the adjacency matrix of Γ = SRG(n, k, λ, µ). We already know
+that A satisﬁes the following
+A2 − (µ − λ)A − (k − µ)I = µJ
+Since A has row sum k, the vector of ones j is an eigenvector of A with eigenvalue
+k. Let v be some other eigenvector of A with corresponding eigenvalue x.
+The eigenvector v has to be orthogonal to j. It follows that
+A2v − (µ − λ)Av − (k − µ)Iv = µJv
+x2 − (µ − λ)x − (k − µ)x = 0
+From this we can obtain the eigenvalues r, s and (using the fact that trace of A
+equals zero) also their respective multiplicities f , g.
+Let n, k, λ and µ be non-negative integers. Then a srg(n, k, λ, µ) exists only if
+the expression
+(n − 1)(µ − λ) − 2k√
+(µ − λ)2 + 4(k − µ)
+is an integer with the same parity as n − 1. The parameter sets that can be
+obtained from this criterion are called feasible.
+On the basis of this result we can classify SRGs into two class es.
+I. Conference graphs where (n − 1)(µ − λ) − 2k = 0. This implies that λ = µ − 1,
+k = 2µ, and n = 4µ + 1. This class consists of SRGs with the same parameters
+as their complements. It is known that they exist only if n is a sum of two
+squares.
+II. Graphs for which (µ − λ)2 + 4(k − µ) = d2, where d ∈ N and divides
+(n − 1)(µ − λ) − 2k with quotient congruent to n − 1 mod 2 .
+A table of feasible values of parameters of SRGs on up to 1300 vertices can be
+found on the home page of A. E. Brouwer [6].
+
+===== PAGE 14 =====
+FMPI CU in Bratislava Dissertation Thesis Page N ◦ 8
+1.2 Other feasibility criteria
+Except for the integral criteria there are few other restric tions on parameters of
+SRGs. In this section we describe two of these which can also b e determined from
+properties of graph spectra, namely, the Krein condition an d the absolute bound
+[13]. Some authors consider these two also as criteria of fea sibility for SRGs.
+1.2.1 The Krein condition
+One of the most important conditions satisﬁed by parameters of an SRG is the
+Krein condition. It was ﬁrst proved by Scott [23], using a res ult of Krein [25] from
+harmonic analysis.
+Proposition 1.3 (The Krein condition) . [23] Let Γ be an arbitrary srg(n, k, λ, µ)
+with eigenvalues k, r and s. Then the following holds:
+(r + 1)(k + r + 2rs) ≤ (k + r)(s + 1)2
+(s + 1)(k + s + 2rs) ≤ (k + s)(r + 1)2
+This condition rules out several possible parameter sets fo r SRGs. For example,
+a srg(144, 78, 52, 30) is excluded by the ﬁrst Krein condition and a srg(28, 9, 0, 4)
+does not satisfy the second one.
+An SRG is called a Krein graph if the equality holds in one of Krein’s conditions.
+Let us ﬁx a vertex v in some Krein graph. Then the subgraphs induced by neighbour s
+of v and by its non-neighbours are both strongly regular. These a re called linked
+graphs [14].
+For example, in the Higman-Sims graph ( srg(100, 22, 0, 6)) the subgraph induced by
+non-neighbours of any vertex is the Mesner graph ( srg(77, 16, 0, 6)).
+In this section we consider even more speciﬁc subclass of the se remarkable struc-
+tures, namely, triangle-free Krein graphs.
+Lemma 1.1. [15] Let Γ be a triangle-free Krein graph with 2 < µ < k . Then, Γ has
+a parameter set ((r2 + 3r)2, r3 + 3r2 + r, 0, r2 + r) if and only if any triple of vertices
+inducing a
+K 3 in Γ have exactly r common neighbours.
+Note that the value r from the above lemma fully describes a parameter set for a
+given Krein graph, such that one can simply use notation Kr (r). Some authors use
+the notation N Lr(r2 + 3r) instead. The reason is that Krein graphs, as we describe
+them, are members of the family of negative Latin square grap hs, N Lr(n). It is easy
+to show that N Lr(n) is a Krein graph if and only if n = r2 + 3r.
+
+===== PAGE 15 =====
+FMPI CU in Bratislava Dissertation Thesis Page N ◦ 9
+It is well known that for r ∈ { 1, 2} there are unique graphs Kr (r), the Clebsch
+graph ( srg(16, 5, 0, 2)) and the Higman-Sims graph. There are no more known
+examples of Kr (r) but the following statement has to be satisﬁed.
+Proposition 1.4. [19]
+• There is no Kr (3).
+• Kr (r) does not contain Kr,r as an induced subgraph for r ≥ 9
+1.2.2 The absolute bound
+Let Γ be an srg(v, k, λ, µ) and let A be its adjacency matrix. We will use the
+notation l for the number of vertices that are not adjacent to a given ver tex. As it
+was already shown in the theorem 1.1 the matrix A has exactly three eigenvalues:
+1. A trivial eigenvalue k of multiplicity 1.
+2. A positive eigenvalue r of multiplicity f .
+3. A negative eigenvalue s of multiplicity g.
+Any vertex vi of Γ can be identiﬁed with the vector constructed by the ith row of
+the adjacency matrix A. As we consider only primitive SRGs, all eigenvalues of A are
+non-zero. It follows that the set of vertices represented by vectors {v1, . . . , vn} forms
+a basis of R. Let V0, V1, V2 denote eigenspaces for the eigenvalues k, r, s respectively,
+and let E1, E2 and E3 be their orthogonal projection onto the eigenspace Vi. The
+adjacency matrix A can be then rewritten as the sum
+A = kE0 + rE1 + sE2.
+Now, let us restrict our attention to one of the non-trivial e igenspaces, V2. We
+will consider here (normalized) projections of vectors vi into this eigenspace:
+xi = viE2
+||viE2||
+It is easy to verify the following property of these vectors.
+Proposition 1.5. Let Γ be a primitive srg(n, k, λ, µ) wit eigenvalues k > r > s
+and for i ∈ { 1, . . . , n} let xi denote orthogonal projection of the vertex vi onto the
+eigenspace corresponding to the eigenvalue s. Then the inner product of the vectors
+xi and xj satisﬁes:
+
+===== PAGE 16 =====
+FMPI CU in Bratislava Dissertation Thesis Page N ◦ 10
+xi ·xj =
+
+
+
+
+
+1 if i = j,
+p if i ∼ j,
+q otherwise,
+where p = s
+k and q = − (s+1)
+(n− k− 1) .
+Moreover, as Γ is connected and not complete multipartite, xi ̸= xj for i ̸= j.
+The proposition above says that all the projected vectors li e on a unit sphere
+in a g-dimensional Euclidean vector space with a speciﬁc distanc e from each other.
+Delsarte et al. prove the following result:
+Theorem 1.2 (The absolute bound [17]) . Let g ̸= 1 be the multiplicity of an eigen-
+value of a srg(n, k, λ, µ). Then
+n ≤
+(g + 2
+2
+)
+− 1
+The absolute bound can be translated into an inequality on pa rameters of an
+SRG and gives a strong tool for handling feasible parameters obtained by spectral
+techniques. There are several parameter sets that have been ruled out using the ab-
+solute bound. Eight of them were for graphs on up to 100 vertices, which illustrates
+the power of this method. The quadruple (50, 21, 4, 12) and the triangle free case
+(64, 21, 0, 10) are examples of these cases.
+1.2.3 Spherical t-designs
+Deﬁnition 1.3. Let X = {x1, x2, . . . , xn} be a set of vectors lying on a unit sphere
+Sg− 1 in an Euclidean space Rg. Then, X is called a spherical t-design if, for any
+polynomial function F of degree at most t, we have:
+1
+n
+n∑
+i=1
+F (xi) = 1
+vol(Sg− 1)
+∫
+g− 1
+F (x)dx
+In other words, the ﬁnite set X "approximates the sphere up to degree t".
+For small t, there is a mechanical interpretation. Place unit masses at the points of
+X. Then X is a spherical 1-design if and only if the centre of mass is at the origin,
+and is a spherical 2-design if, in addition, the inertia ellipsoid is a sphere (t hat is,
+the moments of inertia are all equal and the products of inert ia are zero).
+Theorem 1.3. Let Γ be a connected primitive SRG and let X be the normalized
+projection of the vectors representing its vertices onto a n on-trivial eigenspace. Then
+i.) X is a spherical 2-design.
+
+===== PAGE 17 =====
+FMPI CU in Bratislava Dissertation Thesis Page N ◦ 11
+ii.) X is a spherical 3-design iﬀ the Krein condition corresponding to this eigen-
+space is attained.
+iii.) X is a spherical 4-design iﬀ the absolute bound is attained.
+iv.) X is never a spherical 5-design.
+
+===== PAGE 18 =====
+FMPI CU in Bratislava Dissertation Thesis Page N ◦ 12
+2 Triangle-free SRGs
+As the last part of previous section indicated, the family of triangle-free strongly
+regular graphs (tfSRGs) is interesting in many ways. This se ction focusses exactly on
+these graphs. The triangle-free condition in our deﬁnition means that the parameter
+λ of such SRG equals zero. Simplest examples of such graphs are complete bipartite
+graphs Km,m. As these graphs are imprimitive we will not consider them fu rther on.
+The integral criterion for parameter µ /∈ { 2, 4, 6} of tfSRG leaves only ﬁnitely
+many admissible values of k. Since there are inﬁnitely many values of k which satisfy
+the integral condition [18] for each µ ∈ { 2, 4, 6}, tfSRGs are together represented by
+an inﬁnite family of feasible parameter sets.
+On the other hand there are only seven known examples of tfSRG s. Three
+of them are members of the famous family of Moore graphs with d iameter two.
+Their sets of parameters are (5, 2, 0, 1) (pentagon), (10, 3, 0, 1) (Petersen graph) and
+(50, 7, 0, 1) (Hoﬀman-Singleton graph). This family contains only one mo re paramet-
+ers set, (3250, 57, 0, 1), but there is no known example of such a graph. Parameters
+of the remaining four known tfSRGs are (16, 5, 0, 2) (Clebsch graph), (56, 10, 0, 2)
+(Sims-Gewirtz graph), (77, 16, 0, 4) (Mesners M22 graph) and (100, 22, 0, 6) (Mesner,
+Higman-Sims graph). Each of these graphs is uniquely determ ined by its parameters
+and it is unknown whether there are more tfSRGs.
+Pentagon Petersen Clebsch HoSi SimGe Mesner HiSim
+Pentagon 1 12 192 1260 8060 88704 443520
+Petersen 1 16 525 13440 1921920 35481600
+Clebsch 1 0 0 0 924000
+HoSi 1 0 0 704
+SimGe 1 22 1030
+Mesner 1 100
+HiSim 1
+T able 2 – 1 Number of tfSRGs inside of tfSRGs [29]
+Note that all the known primitive tf SRGs (except Higman-Sims graph) can be
+found as induced subgraphs of some larger one [29]. Known res ults are presented in
+the table 2 – 1. The remarkable fact is that any known tfSRG doe s not contains K3,3
+as induced subgraph. On the other hand, each Kr (r) with r > 2 has to contain an
+induced K3,3. According to lemma 1.1, their number is determined uniquel y. Hence,
+the question about induced K3,3 in tf SRGs are natural.
+Obviously, the missing Moore graph does not contain an induc ed K3,3. Yet there is
+
+===== PAGE 19 =====
+FMPI CU in Bratislava Dissertation Thesis Page N ◦ 13
+another interesting open problem. It is not known whether it can contain an induced
+Petersen graph. We have observed that feasible parameters f or many tfSRGs of small
+orders have a speciﬁc form. They can be described as follows:
+k = N(2N + 1 + M(N + 1))) = N(N(M + 2) + (M + 1)),
+µ = N(M + 1),
+s = − N(M + 2),
+where N ∈ N, M ∈ N0 and M ≤ N. This is summarized in Table 2 – 2. The cases
+that are ruled out by integral criterion are denoted by ∗.
+An interesting observation is that the last two parameter se ts of each column (with
+N = M and N = M + 1) represent a pair of linked graphs. The larger graph of a
+pair is always one of the Krein graphs described in the lemma 1 .1. According to the
+result of N. L. Bigs [2], there are no other pairs of such graph s:
+Theorem 2.1. The parameters of a linked pair Γ, Γ′ of tfSRGs must be of the form
+k = N(N 2 + 3N + 1),
+µ = N(N + 1),
+k′ = N 2(N + 2),
+µ′ = N 2,
+where N is a positive integer.
+Since there is no graph for parameters (324, 57, 0, 12) (proposition 1.4), the ex-
+istence of the smaller graph Γ′ of a linked pair may not guarantee the existence of
+the bigger one.
+N=1 2 3 4 5 6
+M=0 (10, 3, 0, 1) (56, 10, 0, 2) (162, 21, 0, 3) (352, 36, 0, 4) (650, 55, 0, 5) (1080, 78, 0, 6)
+1 (16, 5, 0, 2) (77, 16, 0, 4) (210, 33, 0, 6) (442, 56, 0, 8)∗ (800, 85, 0, 10) (1311, 120, 0, 12)∗
+2 (100, 22, 0, 6) (266, 45, 0, 9) (552, 76, 0, 12) (990, 115, 0, 15)∗ (1612, 162, 0, 18)∗
+3 (324, 57, 0, 12) (667, 96, 0, 16) (1190, 145, 0, 20) (1930.5, 204, 0, 24)
+4 (784, 116, 0, 20) (1394, 175, 0, 25) (2256, 246, 0, 30)
+5 (1600, 205, 0, 30) (2585, 288, 0, 36)
+6 (2916, 330, 0, 42)
+T able 2 – 2 tfSRGs (* - g is not integral)
+There are only nine feasible parameter sets with n ≤ 1300 that are not included in
+table 2 – 2, namely (5, 2, 0, 1), (50, 7, 0, 1), (176, 25, 0, 4), (352, 26, 0, 2), (392, 46, 0, 6),
+(638, 49, 0, 4), (704, 37, 0, 2), (1073, 64, 0, 4) and (1276, 50, 0, 2).
+
+===== PAGE 20 =====
+FMPI CU in Bratislava Dissertation Thesis Page N ◦ 14
+3 Small subgraphs in SRGs
+Let Γ be a srg(n, k, λ, µ). For every graph G on t vertices there is a value representing
+the number of copies of G as an induced subgraph in Γ. This value is, for some G,
+constant and depends only on the parameters n, k, λ and µ. For example, it is easy to
+derive a formula for the number of triangles in Γ. We know that any pair of adjacent
+vertices (x, y) in Γ has λ common neighbors. The vertices x and y together with
+any of these neighbors induce a triangle in Γ. Therefore the total number of induced
+triangles in Γ equals nk
+2
+λ
+3 . If we continue with calculating numbers of other 3-vertex
+subgraphs we obtain that Γ contains
+[( n
+2
+)
+− nk
+2
+]
+µ subgraphs isomorphic to K1,2. The
+number of induced subgraphs on three vertices with one edge i s nk
+2 (n − 2k + λ). All
+the remaining subgraphs on three vertices are isomorphic to K3 and their number
+together with the previous numbers sum up to
+(n
+3
+)
+.
+Lemma 3.1. The number of occurrences of any 3-vertex graph as induced subgraph
+in srg(n, k, λ, µ) is determined uniquely by the parameters n, k, λ and µ. The exact
+numbers are summarized in the following table:
+G of order 3 The number of G in srg(n, k, λ, µ)
+nk
+2
+λ
+3
+[( n
+2
+)
+− nk
+2
+]
+µ
+nk
+2 (n − 2k + λ)
+(n
+3
+)
+−
+(n
+2
+)
+µ − nk
+2
+[ λ
+3 − µ + (n − 2k + λ)
+]
+With increasing the order of subgraphs, graphs whose number s of copies in Γ are
+not determined uniquely by n, k, λ and µ start to appear. To illustrate this we look
+back into the two srg(16, 6, 2, 2) on ﬁgures 1 – 2, 1 – 3. The ﬁrst of them contains
+eight K4 subgraphs, while in the second graph there are none.
+In this chapter we begin our analysis of subgraphs in tf SRGs. However, the
+method can be extended also for general SRGs.
+To show that this strategy can be successful we refer to [7], w here the authors
+signiﬁcantly use the number of induced C4 to prove uniqueness of Gewirtz graph.
+Proposition 3.1. Let Γ be a srg(n, k, 0, µ) and let G be a graph on at most 4
+vertices. Then the number of induced subgraphs isomorphic t o G depends only on
+parameters n, k and µ.
+
+===== PAGE 21 =====
+FMPI CU in Bratislava Dissertation Thesis Page N ◦ 15
+Proof. Let G be a subgraph of Γ with vertex set VG. The case where |VG| = 3 is
+already solved in lemma 3.1. Therefore we only need to show th at the proposition
+holds for any G with |VG|= 4. It is easy to see that there are seven non-isomorphic
+triangle-free graphs on four vertices. Let us denote them G1, G2, . . . , G7 in cor-
+respondence with the ﬁgure 3 – 1. Then their respective occur rences in Γ will be
+represented by P1, P2, . . . , P7.
+Figure 3 – 1
+When we compute values Pi we use properties of all possible graphs Gi − { v},
+where v is some vertex of Gi. Since the order of Gi − { v} is for any v equal 3
+its number of copies is determined by parameters of Γ (Lemma 3.1). There are
+only three triangle-free graphs on three vertices, namely K1,2, a graph with a single
+edge, and K3. Let us denote the numbers copies of these graphs in Γ as a, b and c,
+respectively.
+Let H be a ﬁxed subgraph of Γ isomorphic to K1,2. Its vertex set VH = {v1, v2, v3} is
+labeled such that v1 represents a vertex of order 2 in H. Now we can derive numbers
+of triangle-free graphs in Γ which can be constructed by adding one more vertex into
+K1,2 induced in Γ. There are four such non-isomorphic graphs.
+1. The quadrangle ( G1). Let us focus on subgraph H of Γ. There are exactly
+µ − 1 vertices in Γ − H such that their addition VH gives a quadrangle. On
+the other hand, any quadrangle of Γ contains four induced K1,2. Therefore
+we obtain a(µ − 1) = 4 P1, from which the total number of quadrangles in Γ
+follows.
+2. The path of length three ( G2). By adding a vertex adjacent either to v2 or to
+v3 into VH we create exactly a graph isomorphic to G2. Each of vertices v2,
+v3 have k − 1 neighbours in Γ − H. We have to remember that µ − 1 of them
+
+===== PAGE 22 =====
+FMPI CU in Bratislava Dissertation Thesis Page N ◦ 16
+form together with VH a quadrangle and it is necessary to subtract them. As
+any G2 contains two copies of K1,2 it follows that 2(k − 1)a − 2 ·4P1 = 2 P2.
+Since we already know the value P1, it is easy to derive also P2.
+3. The star K1,3 (G3). In this case we need to add a vertex adjacent to v1 to VH.
+Since Γ is triangle-free the new vertex cannot have another neighbo ur in the
+created graph. There are exactly k − 2 such vertices in Γ. Each K1,3 contains
+K1,2 three times. Hence, we obtain an equality (k − 2)a = 3P3.
+4. The disconnected case consisting of K1,2 and one isolated vertex ( G5). Since
+the total number of 4-vertex subgraphs containing a ﬁxed K1,2 in Γ is n − 3
+we have an equality (n − 3)a = 4 P1 + 2P2 + 3P3 + P5. Hence, we can easily
+obtain also the remaining value P5.
+There remain only three graphs for which we have not determin ed the numbers
+of occurrences in Γ yet. Recall that the number of copies of 3-vertex graph with
+a single edge in Γ is denoted by b. It contains one isolated vertex. Since the
+valency of Γ is k we obtain kb = 2 P2 + 4 P4. This already gives the value P4.
+The equation (n − 3)b = 2 P2 + 4P4 + 2P5 + 2P6, that can be derived similarly to
+the step 4 for K1,2, determines the value P6. The last 4-vertex graph for which
+the number of occurrences in Γ is still unknown is K4 (G7). To obtain it we use
+the equation
+(n
+4
+)
+= ∑7
+i=1 Pi which counts the total number of 4-vertex subgraphs
+in Γ. The following table summarizes the numbers of induced Gi in Γ, for each
+i ∈ { 1, 2, . . . ,7}.
+Gi
+The number of Gi in srg(n, k, 0, µ)
+(µ− 1)µ
+4
+[( n
+2
+)
+− nk
+2
+]
+(k − µ)µ
+[( n
+2
+)
+− nk
+2
+]
+(k− 2)µ
+3
+[( n
+2
+)
+− nk
+2
+]
+nk2
+8 (n − 2k + λ) − (k− µ)µ
+2
+[( n
+2
+)
+− nk
+2
+]
+(n − 3k + µ)µ
+[( n
+2
+)
+− nk
+2
+]
+nk(n− k− 3)
+4 (n − 2k + λ) − (n − 3k + µ)µ
+[( n
+2
+)
+− nk
+2
+]
+(n
+4
+)
+− (10k− 9µ− 11)µ
+12
+[( n
+2
+)
+− nk
+2
+]
++ nk(k− 2µ+6)
+8 (n − 2k + λ)
+
+===== PAGE 23 =====
+FMPI CU in Bratislava Dissertation Thesis Page N ◦ 17
+LHS G1 G2 G3 G4 G5 G6 G7
+(n − 3)a 4 2 3 1
+(k − 2)a 3
+2(k − 1)a 8 2
+(µ − 1)a 4
+(n − 3)b 2 4 2 2
+2(k − 1)b 2 2
+kb 2 4
+2µb 2
+(n − 3)c 1 1 2 4
+3kc 3 2 2
+3µc 3 1(n
+4
+)
+1 1 1 1 1 1 1
+T able 3 – 1 Equations for 4-vertex subgraphs in SRG(n, k, 0, µ)
+Each step of the previous proof can be expressed using a singl e equation. For
+example, when we have computed numbers of graphs coming from K1,2 we have
+used the equations:
+1. a(µ − 1) = 4 P1 + 0P2 + 0P3 + 0P4 + 0P5 + 0P6 + 0P7,
+2. 2(k − 1)a = 8P1 + 2P2 + 0P3 + 0P4 + 0P5 + 0P6 + 0P7,
+3. (k − 2)a = 0P1 + 0P2 + 3P3 + 0P4 + 0P5 + 0P6 + 0P7,
+4. (n − 3)a = 4P1 + 2P2 + 3P3 + 0P4 + 1P5 + 0P6 + 0P7.
+There is a similar set of equations for each of the three trian gle free graphs
+of order 3. All of them are written down in the table 3 – 1. It is created as a
+matrix of these equations. The ﬁrst column represents the le ft side of equations.
+Remaining columns refer to the graph in the heading row and ap propriate column.
+Each row is indexed by 3-vertex graph to which a given equation corresponds. For
+example, ﬁrst four rows are dedicated to the graph K1,2 in the reverse order like they
+
+===== PAGE 24 =====
+FMPI CU in Bratislava Dissertation Thesis Page N ◦ 18
+were constructed in the proof. The last row displays the tota l number of 4-vertex
+subgraphs in srg(n, k, 0, µ). In the similar way we can understand all rows of the
+table. It is possible to divide equations of this system into three types (except the
+last one). First, there are equations for adding an arbitrar y vertex. The second type
+of equations represents relations between graphs that appe ar by adding a neighbor of
+some vertex into given 3-vertex graph. Equations of the last type describe situatio n
+of adding a common neighbor of a pair of non-adjacent vertice s into given 3-vertex
+graph.
+Obviously, the solution of this system consists of numbers o f occurrences of all
+seven 4-vertex triangle-free graphs as induced subgraphs in Γ. As it was already
+shown in the proof of 3.1, not all of these equations are neces sary. The reason is
+that some of them are linear combinations of others. In this p articular case, the
+rank of the system of created equations equals the number of t riangle free graphs of
+order 4. Hence, we obtain a unique solution. But this does not hold in general. Our
+aim is to generalize this method for an arbitrary SRG and for s ubgraphs of higher
+order where the structure is more complicated. We need there fore to work with all
+equations. Here, the rank of the system can be lower and its so lution not unique.
+Clearly, the number of new parameters is equal to the number o f graphs constructed
+by this method minus rank of the created system.
+3.1 Equations for a general SRG
+Generally, it is not easy to calculate the numbers of all t-vertex subgraphs of some
+srg(n, k, λ, µ).In the special case where λ equals zero, these numbers are for t > 5
+not determined uniquely by n, k and µ but one can observe some dependencies
+between occurrences of subgraphs. We develop a method for de riving all dependen-
+cies between numbers of t-vertex subgraphs for any small value of t.
+The method we propose is a generalization of the one in the pro of of 3.1. It is
+based on a recursion. We already know that it is possible to co mpute the number
+of all 3-vertex subgraphs in Γ = srg(n, k, λ, µ) using only numbers of edges and
+non-edges.
+Suppose that the numbers of all subgraps on t− 1 vertices in Γ are given. Similarly
+to the triangle-free case for t = 4 we use strong regularity to construct special
+equations for each of (t − 1)-vertex graph.
+Let G be a graph on t − 1 vertices.
+1. We have one equation saying which types of subgraphs can be created by
+adding one arbitrary vertex from Γ to subgraphs isomorphic to G. The left-
+hand side of this equation contains the number of occurrence s of G as induced
+subgraph in Γ multiplied by n− (t− 1). The right-hand side consists of the sum
+
+===== PAGE 25 =====
+FMPI CU in Bratislava Dissertation Thesis Page N ◦ 19
+of copies of all t-vertex graphs as induced subgraphs in Γ. Each of summands
+is multiplied by a constant saying how many times G occurs in the appropriate
+graph.
+2. For every vertex v of G there is an equation describing subgraphs, that can be
+obtained by adding a vertex adjacent to v.
+3. For any pair of adjacent vertices x and y in G we have an equation for sub-
+graphs that can be created by adding a common neighbor of x and y.
+4. For any pair of non-adjacent vertices x, y in G there is an equation for sub-
+graphs that can be created by adding their common neighbors.
+The cases 2., 3. and 4. are more complicated. It is necessary t o care about
+situations when a new vertex has degree higher than 1 (in the second case) or 2 (the
+third and fourth case). This will be explained in more detail s in Section 3.2. This
+procedure has to be repeated for each graph of order t − 1. At least we create an
+equation which says that the total number of t-vertex subgraphs of SRG(n, k, 0, µ)
+is
+(n
+t
+)
+. The solution of this system consists of numbers of all t-vertex graphs induced
+in Γ. In the case when the solution is not unique we need extra para meters, that
+describe relations between t-vertex subgraphs.
+The construction of equations itself could be tedious for hi gher values of t, not to
+mention that this system has to be solved as well. Therefore w e created an algorithm
+which implements the above ideas.
+
+===== PAGE 26 =====
+FMPI CU in Bratislava Dissertation Thesis Page N ◦ 20
+3.2 The algorithm
+Deﬁnition 3.1. For a graph G we denote by PG(H) the number of copies of G in
+a graph H as induced subgraph.
+In the following text we repeatedly use a value PG(Γ), where Γ is a ﬁxed SRG
+and G varies. In these cases we can omit Γ and simplify the notation on PG which
+corresponds also to the notation in the previous section.
+The input:
+• Parameters of the graph Γ = srg(n, k, λ, µ)
+• The list L0 = {G1, G2, . . . , G|L0|} of all graphs of order o − 1
+• The values PG for every graph G ∈ L0
+• The list L of graphs of order o
+The output:
+• System of linear equations, which are satisﬁed by values PH, for H ∈ L
+The procedure:
+(1) Initialize i=1
+(2) Take Gi ∈ L0
+(3) Find all H of order o containing Gi as induced subgraph
+(4) Determine the equation that follows from parameter n of Γ
+(5) Determine all equations that follow from parameter k of Γ
+(6) Determine all equations that follow from parameter λ of Γ
+(7) Determine all equations that follow from parameter µ of Γ
+(8) Increase i by 1.
+(9) If i ≤ | L0|, return to step (2)
+(10) Return:
+The system of linear equations in the form M x = b satisﬁed by PH , for
+H ∈ L.
+
+===== PAGE 27 =====
+FMPI CU in Bratislava Dissertation Thesis Page N ◦ 21
+The algorithm works with parameters n, k, λ and µ as with abstract variables,
+therefore the solution is universal for any SRG. However, th e matrix M contains
+just integers and does not depend on the choice of SRG. Since t he right hand side
+of the output is derived using n, k, λ and µ, the solution (possible values of PH, for
+H ∈ L) can be also expressed by these parameters.
+Steps 4, 5, 6, 7 are provided using statements in the followin g proposition:
+3.2.1 Propositions used in the algorithm
+This section contains several proofs that help describe the method for constructing
+equations in steps 4, 5, 6, 7 of the algorithm.
+Denote by Γ an arbitrary but ﬁxed srg(n, k, λ, µ). During this part we need to
+distinguish between two types of graphs of a given (small) or der. The ﬁrst one is an
+induced subgraph of Γ, which is labeled in correspondence with labeling of vertic es
+in Γ. For this we reserve upper case letters of the Greek alphabet , ∆ or Ω. The
+second type is an abstract graph and in this case we use the not ation G or H.
+As deﬁned above, PG will be the number of induced copies of graph G in Γ. It
+follows that
+PG =
+∑
+∆⊆ Γ
+∆≃ G
+1
+(as we consider only induced subgraph by ∆ ⊆ Γ we always mean that ∆ is an
+induced subgraph of Γ.)
+Let Aut(G) be the automorphism group of the graph G. The decompositions of
+the sets VG, EG,
+EG (the set of non-edges in G) into orbits according to the action
+of Aut(G) on them will be denoted in the following way:
+• VG = ∪ iV i
+G
+Here, each V i
+G is regarded as the system of one-element subsets of VG.
+• EG = ∪ iEi
+G
+• EG = ∪ iE
+i
+G
+All the statements in the following lemma are well known in al gebraic graph
+theory.
+Lemma 3.2. Let G and G′ represent two isomorphic graphs. Let V 1
+G, V 2
+G, . . . , Va
+G be
+the orbits of VG with respect to Aut(G) and V 1
+G′, V 2
+G′, . . . , Va′
+G′ be the orbits of VG′ for
+Aut(G′). Then
+1. Aut(G) ≃ Aut(G′),
+
+===== PAGE 28 =====
+FMPI CU in Bratislava Dissertation Thesis Page N ◦ 22
+2. a = a′,
+3. There exists a permutation ψ ∈ Sa, such that for each isomorphism φ : G − →
+G′:
+(V i
+G)φ = V
+iψ
+G ,
+4. For each i ∈ { 1, . . . , a} and for each pair of vertices v ∈ V i
+G and v′ ∈ V
+iψ
+G′ there
+exists an isomorphism φ : G − → G′ such that:
+v ↦→ v′.
+We assume that the permutation ψ for any pair of isomorphic graphs in the
+previous lemma is always the identity.
+Let G be a graph on o − 1 vertices with orbits V 1
+G, . . . V a
+G of VG and let ∆ be
+a subgraph of Γ isomorphic to G. Let us ﬁx a vertex v ∈ V i
+∆. Then there are
+k − deg∆(v) vertices in Γ − ∆ that are adjacent to v. We will use the notation Ω for
+a subgraph ∆ ∪ u ⊆ Γ on o vertices, where v ∼ u.
+The graph Γ contains exactly PG copies of G. Each of them can be extended in
+degG(v)|V i
+G| ways to a subgraph of Γ of order o by adding a vertex u ∼ v, where
+v ∈ V i
+∆. Hence, the total number of created subgraphs of order o is
+(k − degG(v))|V i
+G|PG. (3.1)
+Note that some subgraphs could be created more than once and w e need to count
+the contribution of each subgraph Ω ⊆ Γ of order o into the value 3.1. If there is no
+vertex u ∈ VΩ such that Ω − u ≃ G, then the contribution of Ω is zero. In the other
+case, the contribution is the number of neighbors of u ∈ VΩ in the orbit V i
+G, for each
+u satisfying Ω − u ≃ G. This value will be counted by a function f (V i
+G, Ω, u). Going
+through all subgraphs of order o in Γ we obtain the value:
+∑
+H
+∑
+j
+f (V i
+G, H, uj)|Vj(H)|PH, (3.2)
+where H is a graph of order o and uj is a vertex from the orbit V j
+H a the vertex set
+VH. Clearly the values 3.1 and 3.1 have to be equal.
+The same idea can be repeated also for orbits of EG and EG. Therefore, the function
+f has to be deﬁned also for these cases.
+Let SG be an orbit of some of the sets VG, EG and EG with respect to Aut(G)
+and let H be a graph on |VG|+ 1 vertices. Then the function f will be deﬁned as
+follows:
+f (SG, H, u) =
+{
+0 if G ̸≃ H − u,
+|{S ∈ SG : u ∼ v, ∀v ∈ S}| otherwise.
+
+===== PAGE 29 =====
+FMPI CU in Bratislava Dissertation Thesis Page N ◦ 23
+The orbit of any subset of VG with respect to Aut(G) is invariant under auto-
+morphisms of G. It follows that the function f is well deﬁned.
+If we choose the set SG with no restrictions, f could be ambiguous. For better
+understanding we can consider graphs G and H as in the ﬁgure 3 – 2. Obviously,
+G and H − u are isomorphic. If SG = {{v2}} the value f (SG, H, u) depends on
+the isomorphism θ between G and H − u. In the case when θ(v2) = u2 the value
+f (SG, H, u) equals 1. But if θ(v2) = u1 then f (SG, H, u) = 0 .
+G
+v1
+v2 v3
+H
+u1
+u2 u3
+u
+Figure 3 – 2
+The degree of a set S ⊆ VG in G is deﬁned as the number of common neighbors
+for all vertices of S in G:
+degG(S) = |{v ∈ VG : u ∼ v, ∀u ∈ S}|
+If some vertex v is included in {v ∈ VG : u ∼ v, ∀u ∈ S} we use the notation
+v ∼ S. Hence, degG(v) of a vertex v ∈ VG is just the degree of v in the graph G.
+Lemma 3.3. Let us ﬁx a subgraph ∆ ⊆ Γ and let S∆ be an orbit of some of sets
+V∆, E∆ and E∆. Then the following equality holds:
+|S∆|(α − deg∆(S)) =
+∑
+u∈ VΓ− V∆
+f (S∆, ∆ ∪ u, u),
+where α ∈ { k, λ, µ}.
+Proof. Let us consider a ﬁxed element s ∈ S∆. Then, there are α − deg∆(s) vertices
+in Γ that are adjacent to each vertex of s, where α ∈ { k, λ, µ}. This gives an equality
+
+===== PAGE 30 =====
+FMPI CU in Bratislava Dissertation Thesis Page N ◦ 24
+α − deg∆(S) =
+∑
+u∈ VΓ− V∆
+u∼ S
+1.
+Since this holds for each set S ∈ S∆, we can modify the equality as follows:
+∑
+S∈ S∆
+(α − deg∆(S)) =
+∑
+S∈ S∆
+
+
+
+∑
+u∈ VΓ− V∆
+u∼ S
+1
+
+
+ ,
+|S∆|(α − deg∆(S)) =
+∑
+S∈ S∆
+
+
+
+∑
+u∈ VΓ− V∆
+u∼ S
+1
+
+
+ .
+The contribution of each vertex u ∈ VΓ − V∆ to the double sum on the right-hand
+side of the equality is exactly f (S∆, ∆ ∪ u, u), which eventually proves the statement
+of the lemma.
+Let us consider a ﬁxed subgraph ∆ of Γ isomorphic to G. Let H be a graph on
+|VG|+ 1 vertices containing G as an induced subgraph. Now we derive the relation
+between ∆ and the value PH. Clearly, the number of subgraphs in Γ isomorphic to
+H, that contain ∆ as induced subgraph depends on the choice of ∆. Hence, this
+number can diﬀer also for two subgraphs ∆1 and ∆2 both isomorphic to G. On the
+other hand, we can sum these numbers for all subgraphs ∆ ⊆ Γ isomorphic to G
+and derive a relation between this sum and the value PH. Using the described idea
+and the strong regularity of Γ we obtain the following proposition.
+Proposition 3.2. Let L be the set of all graphs on o vertices. For H ∈ L, the vertex
+uj will be a representative of the orbit V j
+H. If G is a graph of order o − 1, then the
+following statements holds:
+i.
+(n − o + 1)PG =
+∑
+H∈ L
+PG(H)PH
+ii. For any v ∈ V i
+G with degG(v) ≤ k
+(k − degG(v))|V i
+G|PG =
+∑
+H∈ L
+∑
+j
+f (V i
+G, H, uj)|V j
+H|PH,
+
+===== PAGE 31 =====
+FMPI CU in Bratislava Dissertation Thesis Page N ◦ 25
+iii. For any edge (v1, v2) ∈ EG
+i such that degG(v1, v2) ≤ λ
+(λ − degG(v1, v2))|Ei
+G|PG =
+∑
+H∈ L
+∑
+j
+f (EG
+i , H, uj)|V j
+H|PH,
+iv. For any non-edge (v1, v2) ∈ E
+i
+G such that degG(v1, v2) ≤ µ
+(µ − degG(v1, v2))|
+E
+i
+G|PG =
+∑
+H∈ L
+∑
+j
+f (
+E
+i
+G, H, uj)|V j
+H|PH.
+Proof. i. The equation comes from an easy observation. Let us ﬁx some induced
+subgraph ∆ ∈ Γ isomorphic to G. Then there are exactly n − (o − 1) possibilities
+to extend ∆ by adding one new vertex of Γ into V∆. Obviously, we obtain n − o + 1
+new subgraphs of Γ. This can be written as follows:
+(n − o + 1) =
+∑
+v∈ VΓ− V∆
+1 =
+∑
+Ω⊆ Γ
+|VΩ|=o
+1Ω(∆),
+where 1Ω is a characteristic function of Ω deﬁned as
+1Ω(∆) =
+{
+1 if ∆ ⊆ Ω,
+0 otherwise.
+At last, we sum the obtained equation over all subgraphs of Γ isomorphic to
+G. Clearly, the left hand side is for any subgraph ∆ ≃ G the same. So it is just
+multiplied by the total number of subgraphs of Γ isomorphic to G:
+(n − o + 1)PG =
+∑
+∆⊆ Γ
+∆≃ G
+∑
+Ω⊆ Γ
+|VΩ|=o
+1Ω(∆) =
+∑
+Ω⊆ Γ
+|VΩ|=o
+PG(Ω)
+After identifying all Ω ⊆ Γ that are mutually isomorphic we obtain the ﬁnal
+equation:
+(n − o + 1)PG =
+∑
+H∈ L
+PG(H)PH.
+
+===== PAGE 32 =====
+FMPI CU in Bratislava Dissertation Thesis Page N ◦ 26
+v
+u
+H
+Figure 3 – 3
+ii. Let us ﬁx once more an induced subgraph ∆ isomorphic to G in Γ and let a
+vertex v be a representative of the orbit V i
+G with deg∆(v) < k as . Since the degree
+of each vertex in Γ equals k, V i
+G satisﬁes the requirements of the lemma 3.3, which
+gives:
+(k − deg∆(v))|V i
+G|=
+∑
+u∈ VΓ− V∆
+f (V i
+G, ∆ ∪ u, u).
+If we sum up the above equation over all subgraphs isomorphic to G, the left
+hand side will be just multiplied by value PG:
+(k − deg∆(v))|V i
+G|PG =
+∑
+∆⊆ Γ
+∆≃ G
+∑
+u∈ VΓ− V∆
+f (V i
+G, ∆ ∪ u, u).
+This can by modiﬁed to obtain:
+(k − degG(v))|V i
+G|PG =
+∑
+Ω⊆ Γ
+|VΩ|=o
+∑
+j
+f (V i
+G, Ω, uj)|V j
+H|
+=
+∑
+H∈ L
+∑
+j
+f (V i
+G, H, uj)|V j
+H|PH
+iii. and iv. can be proven in a way similar to the part ii.
+
+===== PAGE 33 =====
+FMPI CU in Bratislava Dissertation Thesis Page N ◦ 27
+Remark. In part i of Proposition 3.2 it is suﬃcient to use the value PG(H) in
+the right-hand side of the equation. This is diﬀerent in the r emaining parts of the
+Proposition. Here we need to distinguish between elements, which are not in the
+same orbit of VH, EH or EH. For better understanding we illustrate this in Figure
+3 – 3.
+The vertices u and v in 3 – 3 are obviously members of diﬀerent orbits of VH.
+In the ﬁgure 3 – 4 there are two graphs obtained by omitting u or v. They are
+isomorphic to the same graph G. Now let V i
+G be the set of vertices of degree two that
+are adjacent to a list in the graph G. There is just one such vertex. f (V i
+G, H, v) = 1
+and f (V i
+G, H, u) = 0 .
+v
+H-u
+u
+H-v
+Figure 3 – 4 Two isomorphic subgraphs of H
+Proposition 3.3. Let Γ be a srg(n, k, λ, µ). Then, the number of all induced sub-
+graph of order o in Γ equals to
+(n
+o
+)
+and the equation
+(n
+o
+)
+=
+∑
+H∈ L
+PH
+is a linear combination of equations of the type i. in 3.2.
+Proof. We just need to sum equation i. through all subgraphs G of order o − 1 in Γ
+and modify the result.
+∑
+G
+(n − o + 1)PG =
+∑
+G
+∑
+H∈ L
+PG(H)PH
+(n − o + 1)
+( n
+o − 1
+)
+=
+∑
+H∈ L
+oPH
+
+===== PAGE 34 =====
+FMPI CU in Bratislava Dissertation Thesis Page N ◦ 28
+(n − o + 1)
+o
+( n
+o − 1
+)
+=
+∑
+H∈ L
+PH
+(n
+o
+)
+=
+∑
+H∈ L
+PH
+Note that there is another equation describing relations be tween induced sub-
+graphs. It can be from characteristic polynomial of Γ. However, in each case when
+we included also this equation to our computations, we did no t obtain any new
+result.
+3.3 Results
+This section summarize the results that follow from outputs of our algorithm. The
+solution of the system of equations described in the previou s part gives us total
+numbers of all induced subgraphs of a given order in some srg(n, k, λ, µ). This
+solution can be for some SRGs unique (if and only if the rank of the system is
+equal to the number of created graphs) but in general it is not . Hence we are
+obtaining a set of solutions with the integrability require ment. In this case there
+are dependences between numbers of occurrences of subgraph s. These we represent
+using new parameters ( P1, P2, . . .) denoting occurrences of appropriate subgraphs
+in a given SRG. Clearly, there are always more options to distribute param eters Pi
+and we describe our result by choosing one of them. The number s graphs of small
+order in the following table are taken from [27].
+
+===== PAGE 35 =====
+FMPI CU in Bratislava Dissertation Thesis Page N ◦ 29
+Type of graphs
+order general C3-free (C3, C4)-free
+1 1 1 1
+2 2 2 2
+3 4 3 3
+4 11 7 6
+5 34 14 11
+6 156 38 23
+7 1044 107 48
+8 12346 410 114
+9 274668 1897 293
+10 12005168 12172 869
+11 1018997864 105071 2963
+T able 3 – 2 Numbers of non-isomorphic graphs of small orders
+3.3.1 Subgraphs of triangle free SRGs
+In this section, Γ always denotes a srg(n, k, 0, µ). It was already shown that the
+numbers of all subgraph in Γ of order at most 4 depend only on n, k and µ. We
+present here results for subgraphs of higher orders.
+Proposition 3.4. The system of equations provided by our algorithm for srg(n, k, 0, µ)
+and o ∈ { 5, 6, 7, 8} has the following parameters:
+number of number of rank of number of number of
+o equations variables the system free variables new parameters
+5 30 14 14 0 0
+6 86 38 37 1 1
+7 301 107 106 1 2
+8 1238 410 402 8 10
+The more detailed analysis of the results from the previous p roposition allows
+us to obtain new information about relation between subgrap hs of srg(n, k, 0, µ).
+These are summarized in following theorems.
+Theorem 3.1. The value PG is, for any graph G on at most 5 vertices, determined
+uniquely by parameters k and µ.
+
+===== PAGE 36 =====
+FMPI CU in Bratislava Dissertation Thesis Page N ◦ 30
+Theorem 3.2. There are 12 graphs on 6 vertices for which their numbers of induced
+copies in Γ are determined uniquely only by parameters k and µ. The values PG for
+remaining 26 cases depend also on the number of induced K3,3 subgraphs in Γ, which
+is represented by the parameter P1.
+Theorem 3.3. There are 15 graphs on 7 vertices for which their numbers of oc-
+currences in Γ are determined uniquely by values k and µ. Among the remaining
+92 cases there are 91 graphs whose occurrences depend also on PK3,3 =: P1 and
+occurrences of 76 of them (including K3,4) depend on PK3,4 =: P2.
+Theorem 3.4. There exist eight graphs on 8 vertices, each containing induced C4,
+with occurrences in Γ denoted by P3, P4, . . . P10, such that the number of occurrences
+of any graph of order 8 depends on parameters k, µ and on P1, P2, . . . , P10.
+3.3.2 Induced subgraphs of srg(3250, 57, 0, 1)
+The missing Moore graph is speciﬁc because of its small value of µ. This implies
+that the number of occurrences of many graphs as induced subg raphs is in this par-
+ticular case equal to zero. Clearly, a srg(3250, 57, 0, 1) cannot contain an induced
+4-cycle. Hence, also its subgraphs have to be triangle-free w ith no 4-cycle, which
+corresponds to the last column of Table 3 – 2.
+It follows from theorems from the previous section that the n umbers of occurrences
+of all graphs of orders at most 8 in srg(3250, 57, 0, 1) are determined uniquely. Cal-
+culations for this special case conﬁrm this result independ ently.
+Proposition 3.5. The systems of equations provided by our algorithm for
+a srg(3250, 57, 0, 1) and o ∈ { 9, 10}:
+1. If o = 9 then the system contains 1234 equations on 293 variables. The rank
+of this system is 293, therefore it has a unique solution.
+2. If o = 10 then the system contains 4221 equations on 869 variables. The rank
+of this system is 868, therefore it has 1 free variable.
+Theorem 3.5. The number of induced copies of any graph on at most 9 vertices in
+Γ is constant.
+Theorem 3.6. There are 595 graphs of order 10 whose number of occurrences in Γ
+is constant. Occurrences of remaining 274 cases depend on the number of induced
+Petersen graphs in Γ.
+The number of induced subgraph of any type has to be a non-nega tive integer.
+This fact together with the solution of system of equations f or Γ and o = 10 give
+the upper and lower bound for the number of induced Petersen g raph Γ.
+
+===== PAGE 37 =====
+FMPI CU in Bratislava Dissertation Thesis Page N ◦ 31
+Theorem 3.7. Γ contains at most 266 266 000 induced Petersen graphs. The lower
+bound for the number of induced Petersen graphs in Γ is equal to zero.
+3.3.3 Subgraphs of arbitrary SRGs
+As we will see in the section 4, relationships among subgraph s of an arbitrary SRG
+can also be utilized. Moreover, they can be used also as a test of correctness of
+results obtained for triangle free case.
+Proposition 3.6. The system of equations provided by our algorithm for srg(n, k, λ, µ)
+and o equal to 4 and 5 satisﬁes:
+1. If o = 4 then the system contains 17 equations on 11 variables. The rank of
+this system is 10, therefore it has 1 free variable.
+2. If o = 5 then the system contains 60 equations on 34 variables. The rank of
+this system is 31, therefore it has 3 free variables.
+Theorem 3.8. For any graph G of order 4 the value PG for Γ = srg(n, k, λ, µ)
+depends on parameters k, λ, µ and on the value P1 := PK1,3.
+The previous theorem says that there is no graph on 4 vertices for which its
+number of occurrences would be determined uniquely only by p arameters of Γ. On
+the other hand, if we would know the number of occurrences of a ny graph on 4
+vertices then this value would be known for each graph of orde r 4. An equivalent
+result can also be found in [21] where authors use mostly comb inatorial tools.
+Proposition 3.7. Let us assume that the numbers of all induced subgraphs on 4
+in a Γ = ( n, k, λ, µ) vertices are known. Then PG for any graph on 5 vertices is
+determined by k, λ, µ and 3 new parameters P2, P3 and P4 denoting the number of
+induced copies of K1,4, K1,4 with one extra edge and K2,3 in Γ, respectively.
+In the case when Γ is triangle-free, the number K1,3 contained in Γ equals n
+(k
+3
+)
+.
+So, the numbers of induced subgraphs in Γ are determined uniquely by its parameters
+which is in correspondence with Proposition 3.1.
+If P2, P3 and P4 denote the same graphs as in the Proposition 3.7 and Γ is triangle-
+free, then P2 = n
+(k
+4
+)
+and P3 = 0 . Each non-edge of Γ lies in
+(µ
+3
+)
+induced K2,3
+subgraphs. So the value P4 is determined uniquely as well. Thus we obtain an
+independent proof of Theorem 3.1.
+
+===== PAGE 38 =====
+FMPI CU in Bratislava Dissertation Thesis Page N ◦ 32
+4 Geometry of the spectra of srg
+This chapter brings two approaches for dealing with SRGs together. The ﬁrst comes
+from the algorithm that we designed. The second follows from the geometrical
+representation of SRGs.
+The idea comes from the work of Bondarenko, Prymak and Radche nko [24].
+They use a geometrical representation of vertices of SRG on t he unit sphere Sg− 1
+in the Euclidean vector space Rg (introduced in Section 1.2.2), extended by vectors
+representing edges of SRG as a normalized sum of vertices tha t form a given edge.
+This can be easily generalized to representation of any indu ced subgraph of a SRG
+on Sg− 1. The inner product of two representatives of subgraphs foll ows from the
+inner product of vertices inducing them and from their mutua l positions. Therefore
+they derive relations between numbers of induced subgraphs of SRGs on up to four
+vertices. As we have already proven, these numbers are uniqu ely determined by
+parameters n, k, λ and µ for all subgraphs of order at most 3. In the case of order 4,
+it is suﬃcient to know the number of occurrences of any subgra ph on four vertices in a
+given SRG. This corresponds to the result in [24]. The Riesz r epresentation theorem
+allows the authors to convert vectors of Sg− 1 into special polynomials with inputs
+from the sphere of the same dimension. The inner product of tw o such polynomials
+is then given by the inner product of vectors of the original r epresentation. Here
+they can use classical properties of spaces with an inner pro duct such as Cauchy-
+Schwartz inequality, which leads to the lower bound for numb er of induced K4 in
+SRG. In the case of a srg(76, 30, 8, 14), this lower bound is greater than zero. This
+step allows them to show that it has to contain one of the three larger induced
+subgraphs. Each of these cases leads to a contradiction.
+The technique was not developed for subgraphs of higher orde rs. The reason
+may have been increasing complexity of dependencies betwee n induced subgraphs
+of SRG. Since our algorithm derives these dependencies, we c an generalised the
+idea just described. Most interesting for us is to derive the bound for the number of
+induced K3,3 subgraphs in tfSRGs. In this case we need to consider mutual p ositions
+between subgraphs of order at most 3.
+4.1 Zonal spherical harmonics
+This section describes an alternative view on the geometric al representation of SRGs
+[24]. Instead of working directly with vectors of the sphere Sg− 1 we will translate
+the whole problem into the world of special polynomials with inputs from Sg− 1. The
+inner product of these polynomials will depend on the inner p roduct of "vertices"
+projected into the eigenspace V2. This connection allows us to use properties of
+
+===== PAGE 39 =====
+FMPI CU in Bratislava Dissertation Thesis Page N ◦ 33
+polynomials for SRGs.
+The tools leading to this representation of SRGs are outside of the area of our
+study, so we include only deﬁnitions and statements of impor tant results without
+proofs. For more details we recommend [16] and [20].
+Theorem 4.1 (Riesz representation theorem) . Let H be a Hilbert space with inner
+product ⟨., .⟩ and let H ∗ be the dual space of H. For any functional g ∈ H ∗ there
+exists a unique y ∈ H such that
+g(x) = ⟨x, y⟩, for all x ∈ H
+We say that a function f : Rg − → R is homogeneous of degree t if and only if
+f (ax) = atf (x) for all x ∈ Rg and a > 0.
+Deﬁnition 4.1. Let Pt(g) denote the space of homogeneous polynomials of degree t
+in g variables with real coeﬃcients. Then Pt(Sg− 1) is the restriction of polynomials
+in Pt(g) to the sphere Sg− 1.
+Let Ht(g) denote the space of (real) harmonics polynomial deﬁned as
+Ht(g) = {P ∈ Pt(g)|∆P = 0}.
+The symbol ∆ in the deﬁnition above represents the Laplace operator and i ts
+acting on P satisﬁes
+∆P =
+g∑
+i=1
+∂2P
+xi
+.
+Finally, let Ht(Sg− 1) be the set of restrictions of harmonic polynomials in Ht(g)
+to the sphere Sg− 1.
+Elements of Ht(Sg− 1) are called (real) spherical harmonics and form a Hilbert
+space with the usual inner product
+⟨P, Q⟩ =
+∫
+Sg− 1
+P (x)Q(x)dωg(x),
+where P, Q ∈ Ht(Sg− 1) and µg is a Lebesque measure on the unit sphere Sg− 1.
+We are now prepared to deﬁne polynomials properties of which are useful for our
+purpose.
+Deﬁnition 4.2. For a ﬁxed vector x ∈ Sg− 1, the zonal spherical harmonic Z t
+x of
+degree t is deﬁned as the dual (Riesz) representation of the mapping P ↦→ P (x) where
+P ∈ Ht(Sg− 1). In other words, Z t
+x(y) satisﬁes the following reproducing property:
+
+===== PAGE 40 =====
+FMPI CU in Bratislava Dissertation Thesis Page N ◦ 34
+P (x) =
+∫
+Sg− 1
+Z t
+x(y)P (y)dωg(y),
+for all P ∈ Ht(Sg− 1).
+The following property follows from the uniqueness of the el ement y in Theorem
+4.1.
+Lemma 4.1. The zonal spherical harmonics satisfy the equality:
+⟨
+Z t
+y, Zt
+x
+⟩
+=
+∫
+Sg− 1
+Z t
+y(ξ)Z t
+x(ξ)dωg(ξ) = Z t
+y(x)
+Each polynomial Z t
+x is an element of Ht(Sg− 1), which is a Hilbert space. Hence
+we can use the Cauchy-Schwartz inequality for Z t
+x and Z t
+y.
+⟨Z t
+x, Zt
+y⟩2 ≤ ⟨ Z t
+x, Zt
+x⟩⟨Z t
+y, Zt
+y⟩
+Now If X = {x1, x2, . . .} and Y = {y1, y2, . . .} are two ﬁnite subsets of points
+from the unit sphere Sg− 1, then:
+(∑
+i,j
+⟨Z t
+xi, Zt
+yj ⟩
+) 2
+=
+(⟨∑
+i
+Z t
+xi,
+∑
+j
+Z t
+yj
+⟩) 2
+≤
+⟨∑
+i
+Z t
+xi,
+∑
+i
+Z t
+xi
+⟩ ⟨∑
+j
+Z t
+yj ,
+∑
+j
+Z t
+yj
+⟩
+=
+∑
+i,i′
+⟨Z t
+xi, Zt
+xi′⟩
+∑
+j,j ′
+⟨Z t
+yj , Zt
+yj′⟩
+Using lemma 4.1, which uniquely determines the value of the i nner product of
+two zonal harmonics , we have:
+(∑
+i,j
+Z t
+xi(yj)
+) 2
+≤
+∑
+i,i′
+Z t
+xi(xi′)
+∑
+j,j ′
+Z t
+yj (yj′) (4.1)
+For our purpose the deﬁnition of zonal spherical harmonics t hat use Gegenbauer
+polynomial is more useful. The reason will be obvious as soon as we present this
+alternative.
+Deﬁnition 4.3. The Gegenbauer polynomial C α
+t (x) is deﬁned recursively by
+
+===== PAGE 41 =====
+FMPI CU in Bratislava Dissertation Thesis Page N ◦ 35
+C α
+0 (x) = 1 ,
+C α
+1 (x) = 2 αx,
+.
+.
+.
+C α
+t (x) = 1
+t
+[
+2x(α + t − 1)C α
+t− 1(x) − (2α + t − 2)C α
+n− 2(x)
+]
+.
+This can be written parametrically as
+C α
+t (x) =
+t/2∑
+i=0
+(− 1)iαt− i(2x)t− 2i
+i!(t − 2i)! ,
+where αt = α(α + 1) . . . (α + t − 1).
+The Gegenbauer polynomial is even if the parameter t is even number (in the
+other case it is odd).
+Proposition 4.1. The zonal spherical harmonic Z t
+x(y) can be expressed as follows.
+Z t
+x(y) = 1
+cg,t
+C α
+t (x ·y),
+where α = g− 2
+2 and x ·y is the usual inner product of vectors x, y ∈ Rg. The value
+cg,t is constant and satisﬁes
+cg,t = 1
+ωg− 1
+2t + g − 2
+g − 2 ,
+where ωg− 1 denotes the surface area of the g − 1 dimensional sphere.
+After the transition to new deﬁnition of zonal harmonics we o btain an easy way
+to compute their values for given vectors x and y. Moreover, the constant cg,t does
+not depends on the choice of x and y. It follows that the inequality 4.1 can be
+rewritten in a more usable form.
+Proposition 4.2. Let X = {x1, x2, . . .} and Y = {y1, y2, . . .} be ﬁnite subsets of
+points of the unit sphere Sg− 1. Then the Gegenbauer polynomial C α
+t with α = g− 2
+2
+has the following property
+(∑
+i,j
+C α
+t (xi ·yj)
+) 2
+≤
+∑
+i,i′
+C α
+t (xi ·xi′)
+∑
+j,j ′
+C α
+t (yj ·yj′)
+Proof. The property comes straightforwardly from inequality 4.1 a nd proposition
+4.1.
+
+===== PAGE 42 =====
+FMPI CU in Bratislava Dissertation Thesis Page N ◦ 36
+4.2 Gegenbauer polynomials and induced subgraphs in SRGs
+Let us recall the geometric representation of Γ = srg(n, k, λ, µ) from the section
+1.2.2 which uses the spectra of Γ. Each vertex vi ∈ VΓ can be represented by the
+vector xi ∈ Sg− 1, where g is a multiplicity of non-trivial eigenvalue of Γ. The angle
+between two representatives xi and xj depends only on the adjacency between vi
+and vj:
+xi ·xj =
+
+
+
+
+
+1 if i = j,
+p if i ∼ j,
+q otherwise,
+Let ∆ be a subgraph of Γ induced by vertices {v∆
+1 , v∆
+2 , . . . , v∆
+o }. The vector x∆
+constructed as
+x∆ =
+∑o
+i=1 x∆
+i
+||∑o
+i=1 x∆
+i ||
+will represent the subgraph ∆ on the sphere Sg− 1.
+Let us ﬁx two graphs G and H, and let X and Y be systems of all subgraphs of Γ
+isomorphic to G and H, respectively. Hence, the inner product of representative s of
+graphs ∆ ∈ X and Ω ∈ Y satisﬁes:
+x∆ ·xΩ =
+∑
+i,j x∆
+i ·xΩ
+j
+|∑
+i x∆
+i ||∑
+j xΩ
+j |.
+The value x∆
+i ·xΩ
+j equals 1, p or q depending on adjacency of vertices v∆
+i and vΩ
+j .
+In other words, if we denote e(∆, Ω) the cardinality of the set {(u, v)|u ∈ V∆, v ∈
+VΩ, u ∼ v} and
+e(∆, Ω) the cardinality of the set {(u, v)|u ∈ V∆, v ∈ VΩ, u ≁ v} then
+x∆ ·xΩ = |V∆ ∩ VΩ|+ e(∆, Ω)p + e(∆, Ω)q√(
+|V∆|+ 2p|E∆|+ 2q|E∆|
+) (
+|VΩ|+ 2p|EΩ|+ 2q|EΩ|
+) .
+Note that this expression depends only on the type of a subgra ph induced by
+vertices V∆ ∪ VΩ. This fact will be important later.
+Let us consider a system L of such graphs W for which there exist two subsets
+V 1
+W , V 2
+W of VW with following properties. First, the union V 1
+W ∪ V 2
+W is the whole
+set VW . Second, V 1
+W induces a subgraph isomorphic to G in W and V 2
+W induces a
+subgraph isomorphic to H in W .
+Lemma 4.2. Let us continue with notation L, X and Y in correspondence with the
+discussion above. Then
+
+===== PAGE 43 =====
+FMPI CU in Bratislava Dissertation Thesis Page N ◦ 37
+∑
+∆∈ X
+Ω∈ Y
+C(x∆ ·xΩ)
+∥
+∑
+W ∈ L
+PW (Γ)
+∑
+∆,Ω⊂ W
+V∆∪ VΩ=VW
+|V∆ ∩ VΩ|+ e(∆, Ω)p + e(∆, Ω)q√(
+|V∆|+ 2p|E∆|+ 2q|E∆|
+) (
+|VΩ|+ 2p|EΩ|+ 2q|EΩ|
+) ,
+where ∆ and Ω represent ﬁxed subgraphs in Γ or in W that are isomorphic to G and
+H, respectively. PW (Γ) is the number of induced subgraphs of Γ that are isomorphic
+to W .
+4.3 Results
+Lemma 4.2 together with Proposition 4.2 give us a new tool to h andle numbers of
+induced subgraphs of a given SRG with respect to each other.
+In [24], the set X is chosen as the entire vertex set of a SRG. The members of
+the set Y are representatives of edges in a SRG. Hence, in this case it i s necessary
+to know all possibilities for subgraphs that can be induced b y two vertices, by a
+vertex-edge pair and by two edges in an SRG. Numbers of all the se substructures
+can be expressed by k, λ, µ and the number of induced K4 in a SRG. By setting
+t = 4 , the Proposition 4.2 gives for these X and Y the lower bound of the number
+of induced K4 in an SRG.
+In the triangle-free case, the lowest order such that the num bers PGs are not
+determined uniquely by parameters k and µ is 6. However, they are determined by
+parameters of a tfSRG and by the number of its induced K3,3. Therefore, if we chose
+Y as the set of representatives of induced K1,2 and X as the set of representatives
+of some induced subgraph of order at most 2, we obtain a bound on the number of
+induced K3,3 in a tfSRG. In most cases the best results were obtained for X con-
+taining representatives of edges in a tfSRG. In all cases tha t we tested the inequality
+gave a lower bound of induced K3,3 for even values of t and an upper bound for the
+odd values of t. The lower bounds are all negative and therefore they do not g ive
+any new result. On the other hand, odd values of t lead for some tfSRGs to new
+upper bounds for their induced K3,3. In the case of Krein graphs Kr (r) the upper
+bound is exactly the same as the one coming from the statement of the Proposition
+1.1, which we state as a lemma.
+Lemma 4.3. Let us consider Krein graph Kr (r). The number of induced K3,3 in
+this SRG is equal to 1
+2PK 3
+(r
+3
+)
+
+===== PAGE 44 =====
+FMPI CU in Bratislava Dissertation Thesis Page N ◦ 38
+All results for tfSRGs are summarized in Table 4 – 1. The ﬁrst c olumn of the
+table represents the parameter set of the considered tfSRG. The second column be-
+longs to the upper bound coming from the solution of the syste m of linear equations
+obtained by our algorithm for triangle-free case. The headi ng row describes the
+choice of X, Y and t. The illustration of the results for even t can be found in the
+last column, where the lower bound is negative.
+The ﬁrst four parameter sets represented in the table are Kre in graphs. One sees
+that the results obtained geometrical approach are better f or those graphs, where
+the Krein inequality is tighter.
+tfSRG
+X Y t X Y t X Y t
+n k µ lin. equations K1 K1,2 5 K1,1 K1,2 5 K1,1 K1,2 6
+100 22 6 51 333.33 0.00 0.00 -2 189.08
+324 57 12 15 800 400.00 1 580 040.00 1 580 040.00 -717 648.25
+784 116 20 894 206 880.00 99 356 320.00 99 356 320.00 -171 378 969.69
+1600 205 30 21 129 322 667.00 2 263 856 000.00 2 263 856 000.00 -384 925 3316.17
+77 16 4 3 080.00 534.63 552.27 -378.11
+162 21 3 1 890.00 124 452.56 42 409.60 -36 672.31
+176 25 4 17 600.00 218 854.15 74 550.28 -60 480.70
+210 33 6 246 400.00 524 614.17 210 718.23 -136 110.87
+266 45 9 2 867 480.00 1 186 988.94 730 655.25 -350 790.83
+352 36 4 73 920.00 20 793 353.15 1 851 582.50 -2 252 418.82
+392 46 6 901 600.00 46 206 927.87 3 943 905.78 -4 572 373.08
+552 76 12 48 070 000.00 202 641 567.42 24 938 590.19 -25 958 718.19
+638 49 4 250 096.00 546 336 456.15 17 861 596.71 -35 169 414.63
+650 55 5 965 250.00 78 212 8175.56 22 335 864.64 -46 682 434.69
+667 96 16 248 390 800.00 286 405 500.67 57 611 096.19 -70 157 307.76
+800 85 10 45 696 000.00 3 196 736 243.94 70 873 609.74 -153 636 540.68
+1073 64 4 721 056.00 7 483 465 849.76 128 237 091.68 -331 449 507.48
+T able 4 – 1 Bounds for induced K3,3 in tf SRGs on up to 1100 vertices
+We have tried to obtain new bounds also for the number of induc ed Petersen
+graphs in the missing Moore graph by this method. The upper bo und following from
+our algorithm equals 266 266 000 and the lower bound is 0. The bounds obtained
+from the geometrical approach are for all cases which we test ed much worse. Some
+of them are presented in the Table 4 – 2. The set Y consists of all representatives
+for induced C5 in srg(3250, 57, 0, 1). The notation P 4 in the table is used for a path
+of length 4. Even values of t give the lower bound and odd values the upper bound
+for induced Petersen graphs.
+
+===== PAGE 45 =====
+FMPI CU in Bratislava Dissertation Thesis Page N ◦ 39
+X : K1 K1,1 P 4
+t = 5 22 694 158 422 336.21 4 835 831 221 300.89 2 403 005 672 027.93
+6 -18 674 394 364 791.40 -4 326 814 304 388.56 -20 580 486 113 004.44
+7 27 779 257 927 613.66 8 370 869 868 988.79 3 331 657 191 483.46
+T able 4 – 2 Bounds for induced Petersen graphs in srg(3250, 57, 0, 1)
+5 Automorphism group(s) of the missing
+Moore graph(s)
+The family of Moore graphs is a special class of tf SRGs with µ = 1 . According
+to [22], there are exactly four feasible parameter sets for s uch graph. These are
+namely (5, 2, 0, 1) (pentagon), (10, 3, 0, 1) (Petersen graph), (50, 7, 0, 1) (Hoﬀman-
+Singleton graph) and (3250, 57, 0, 1). The proof of the feasibility of parameters is
+analogous to 1.1. Hoﬀman and Singleton proved uniqueness of graphs with the ﬁrst
+three parameter sets. The existence of the fourth case is a fa mous open problem in
+algebraic graph theory. For the rest of this section let Γ denote a srg(3250, 57, 0, 1).
+The automorphism group of Γ is well studied. In 1971 Aschbacher proved that
+Γ is not rank three graph [1] and Higman showed in his unpublish ed notes that Γ
+cannot be vertex transitive (for the proof see Cameron monog raph [11]). Later in
+2001, Makhnev and Paduchikh showed that if Γ has an involutive automorphism
+then |Aut(Γ)| ≤ 550 [26]. Finally in 2009 Mačaj and Širáň proved that if |Aut(Γ)|
+is odd then |Aut(Γ)| ≤ 275 and |Aut(Γ)| ≤ 110 otherwise [10].
+We apply our results about small subgraphs in tfSRG to give a n ew information
+about automorphism of Γ of order 7. We begin by introducing relevant notions and
+known results.
+Proposition 5.1. [1] Let X be a group of automorphisms of Γ and let F ix(X)
+denote the subgraph induced by the set of all ﬁxed points. The n F ix(X) is the empty
+graph, an isolated vertex, a pentagon, the Petersen graph, t he Hoﬀman-Singleton
+graph, or a star K1,m for some m > 0.
+Since Γ has diameter 2, the image vx of any vertex v under the automorphism
+x is either itself or a neighbour of v, or a vertex at the distance two from v. Let
+ai(x) = |{v ∈ Γ; d(v, vx) = i}| where d denotes the distance between two vertices in
+Γ and i ∈ { 1, 2, 3}.
+
+===== PAGE 46 =====
+FMPI CU in Bratislava Dissertation Thesis Page N ◦ 40
+Proposition 5.2. [10] Let x be an automorphism of graph Γ of a prime order p.
+Then the value a1(x) satisﬁes
+a0(x) p a1(x)
+0 5 50 + 75k ≤ 500
+0 13 65 + 195k ≤ 500
+1 3 27 + 45k = 0
+1 19 57 + 285k ≤ 500
+5 5 10 + 75k ≤ 500
+5 11 55 + 165k ≤ 500
+10 3 0
+50 5 25 + 75k ≤ 350
+56 2 112
+2 7 49 + 105k ≤ 500
+9 7 98 + 105k ≤ 500
+16 7 42 + 105k ≤ 500
+23 7 91 + 105k ≤ 500
+30 7 35 + 105k ≤ 500
+37 7 84 + 105k ≤ 392
+44 7 28 + 105k ≤ 260
+51 7 77
+Lemma 5.1. If x is an automorphism of a prime order p of Γ, then any graph G
+satisﬁes the following:
+PG ≡ |{ ∆ ⊆ Γ; ∆ ≃ G, ∆x = ∆}| mod p.
+Proof. If ∆ ≃ G is an induced subgraph of Γ then ∆x is an induced subgraph of
+Γ isomorphic to G as well. Hence, the set Ox(∆) = {∆xi
+; i ∈ { 0, 1, . . . ,(p − 1)}}
+consists either of p induced subgraphs of Γ isomorphic to G, or it contains only
+G. This way we decompose the set of subgraphs of Γ isomorphic to G into several
+p-tuples and individuals. Hence, if the number of occurrence s of G in Γ is congruent
+to a mod p where a ∈ { 0, 1, . . . , p}, then the number of induced subgraphs of Γ
+isomorphic to G that are ﬁxed by automorphism x equals a mod p.
+5.1 Automorphisms of order 7
+The following result follows from the output of our algorith m.
+Proposition 5.3. The number of induced copies of any 7-vertex graph except K7 in
+Γ is a multiple of 7. The number of induced K7 in Γ is equal to 2 mod 7 .
+
+===== PAGE 47 =====
+FMPI CU in Bratislava Dissertation Thesis Page N ◦ 41
+Corollary 5.1. Let x be an automorphism of order 7 of Γ.
+• Let G be a graph on 7 vertices not isomorphic to K7. Then the number of in-
+duced subgraphs of Γ isomorphic to G and ﬁxed by x is congruent to 0 mod 7 .
+• The number of induced subgraph G in Γ isomorphic to K7 and ﬁxed by x is
+congruent to 2 mod 7 .
+Lemma 5.2. Let x be an automorphism of Γ of order 7 and let v /∈ F ix(x) be a
+vertex in this graph. The subgraph induced by the set Ox(v) := {vxi
+; i ∈ { 0, 1, . . . ,6}}
+is either K7 or C7.
+Proof. If v has no neighbors in the set Ox(v) then the graph induced by this set has
+to be K7. Let us suppose that v and vxi
+for i ∈ { 1, 2, . . . ,6} are neighbors ( v ∼ vxi
+).
+Therefore also vxi
+∼ vx2i
+, vx2i
+∼ vx3i
+, . . . , vx6i
+∼ v, which forms a C7. The vertex v
+can not be joined to other vertices from the set Ox(v) as there would be a triangle
+or a quadrangle in Γ.
+This way the automorphism x decomposes vertices of Γ into (3250 − a0(x))/7
+sets, each representing a set Ox(v) for some vertex v /∈ F ix(x). There are three
+possibilities how the Ox(v) can induce C7 subgraph (ﬁgure 5 – 1) and each of them
+occurs in the same number [10]. With this knowledge we are abl e to derive the
+number of Ox(v) of the shape C7 using only column a1(x) of the table in proposition
+5.2.
+v
+vx
+vx2
+vx3
+vx4
+vx5
+vx6
+v
+vx
+vx2
+vx3
+vx4
+vx5
+vx6
+v
+vx
+vx2
+vx3
+vx4
+vx5
+vx vx6
+vx
+a) b) c)
+Figure 5 – 1
+
+===== PAGE 48 =====
+FMPI CU in Bratislava Dissertation Thesis Page N ◦ 42
+Lemma 5.3. Let x be an automorphism of Γ of order 7. Then the number of Ox(v)
+forming C7 is 3a1(x)
+7 , which has to be a multiple of seven.
+Now we are ready to update the table from proposition 5.2 in th e following way.
+Theorem 5.1. Let x be an automorphism of srg(3250, 57, 0, 1) of order 7. Then the
+value a1(x) is a multiple of 49.
+a0(x) a1(x)
+2 49
+9 98
+16 147
+23 196
+30 245
+37 294
+44 −
+51 −
+Proof. Since 3a1(x)
+7 is a multiple of 7, x can by an automorphism of order 7 of Γ only
+if a1(x) is a multiple of 49. For each possible value a0(x) there is at most one such
+a1(x) and there are two cases, speciﬁcally a0(x) ∈ { 44, 51}, when there is no feasible
+value for a1(x). Each of the possible values of a1(x) satisﬁes also the condition which
+follows from the number of subgraphs isomorphic to K7.
+An analogy of this method can be used for any automorphism of p rime order.
+We have used it also for automorphism of order 5 but it led to no new results.
+5.2 A srg(3250, 57, 0, 1) with no induced Petersen graph
+The case when a srg(3250, 57, 0, 1) does not contain Petersen graph as induced
+subgraph is not excluded by our algorithm. Therefore the inf ormation about its
+automorphism group is naturally interesting.
+Let x be an automorphism of a prime order p of srg(3250, 57, 0, 1) with no induced
+Petersen graph. Then the set F ix(x), containing all vertices that are ﬁxed by x,
+can induce neither Petersen graph nor Hoﬀman-Singleton gra ph. If subgraph ∆ is
+ﬁxed by x and its vertex-set is not a subset of F ix(x), then there has to be an
+automorphism of order p of ∆. So, if a value PG for some G with no automorphism
+of order p is congruent to a mod p, then the set F ix(x) contains a mod p copies
+of G. By analyzing induced subgraphs of higher orders we obtain t he following.
+
+===== PAGE 49 =====
+FMPI CU in Bratislava Dissertation Thesis Page N ◦ 43
+Lemma 5.4. A srg(3250, 57, 0, 1) with no induced Petersen graph does not have an
+automorphism of order 3 and automorphism of order 5 ﬁxing the Hoﬀman-Singleton
+graph.
+Proposition 5.4. The number of induced copies of any graph G of order 10 in a
+srg(3250, 57, 0, 1) with no induced Petersen graph is congruent to 0 mod p for each
+p ∈ { 7, 11, 13, 19}.
+Hence, obtained results correspond to already known proper ties of a srg(3250, 57, 0, 1).
+We can see that the assumption that a srg(3250, 57, 0, 1) does not contains induced
+Petersen graph does not restrict the automorphism group of t his graph. Therefore
+it can be interesting to look for Petersen-free Moore graphs .
+
+===== PAGE 50 =====
+FMPI CU in Bratislava Dissertation Thesis Page N ◦ 44
+6 t-vertex condition in SRG
+In this chapter we introduce the concept of a t-vertex condition together with known
+results on this topic. We show a connection with our approach , which gives a way
+to extend our algorithm to solve problems in this area.
+Let us start with a remark that each known tfSRG is highly symm etric. By this
+we mean that for all pairs of edges (non-edges) (u, v), (u′, v′) in a tf SRG Γ there
+exists an automorphism of this graph mapping u onto u′ and v onto v′, which is
+equivalent to saying that the full automorphism group is a ra nk-three group. Such
+graphs are called rank-three graphs.
+Proposition 6.1. Every rank-three graph is strongly regular.
+Proof. The number of common neighbors of any couple of vertices in gr aph Γ has to
+be the same as the number of common neighbors of their images u nder some auto-
+morphism of Γ. As Γ is a rank-three graph, its automorphism group acts transiti vely
+on its edges and non-edges as well, from which follows that Γ is an SRG.
+This fascinating symmetry of existing tfSRG is a motivation for introducing the
+concept of a t-vertex condition, which is in a way a generalization of prop erties of
+rank-three graphs. This idea is discussed in [21] and we pres ent a sketch here.
+First, we need to deﬁne which subgraphs of Γ will be considered equivalent. We
+say that two subgraphs of Γ are of the same type with respect to a pair (x, y) of
+distinct vertices if both contain vertices x, y and there exists an isomorphism of one
+onto the other mapping x to x and y to y. In the ﬁgure 6 – 1 there are all possible
+types of 3-vertex subgraphs with respect to an edge (x, y). Clearly, the last one
+cannot be contained in a tfSRG, but we consider also this case for full illustration.
+x
+y
+x x x
+y y y
+Figure 6 – 1
+Deﬁnition 6.1. Let t be an integer greater than one. We say that a graph Γ satisﬁes
+a t-vertex condition if the number of its t-vertex subgraphs of any type with respect
+to a given pair of distinct vertices (x, y) depends only on whether (x, y) is an edge
+or not.
+It is easy to verify that each rank-three graph satisﬁes a t-vertex condition for
+all t ≥ 2. The long-standing conjecture by M. Klin [32] suggests that it could by
+
+===== PAGE 51 =====
+FMPI CU in Bratislava Dissertation Thesis Page N ◦ 45
+interesting to consider graphs which are not rank three grap hs and satisfy the t-
+vertex condition for large t. The conjecture predicts a number t0 such that the only
+graphs satisfying the t0-vertex condition are rank-three graphs. Since S. Reichard
+shows in [31] that for any ﬁxed t the t-vertex condition can be checked in polynomial
+time, a proof of Klin’s conjecture would have the remarkable consequence that rank-
+three graphs can be recognised combinatorially in polynomi al time.
+Since not all SRGs are rank three graphs we look individually at SRGs and
+t-vertex condition for these graphs. Let us reformulate the d eﬁnition of SRG in
+the following way. The ﬁrst condition says that any edge of a srg(n, k, λ, µ) lies
+in λ triangles. The second one determines the number of K1,2 in which any non-
+edge occurs. Now, note that it is also possible to compute num bers of remaining
+subgraphs with respect to an edge or a non-edge using only n, k, λ and µ. For
+example the number of K1,2 with respect to an edge (x, y) with y of order two is
+k − λ − 1. Therefore the 3-vertex condition holds for any SRG. However, the t-vertex
+condition for t > 3 is not satisﬁed in general. In [21] the authors show the follo wing
+property of 4-vertex subgraphs of any SRG.
+Theorem 6.1. Let Γ be a SRG. If the number of 4-vertex subgraphs of Γ of one type
+with respect to an edge (non-edge) (x, y) is independent of the choice (x, y), then so
+is the number of 4-vertex subgraphs of each type with respect to (x, y).
+Recently, S. Reichard improved in [31] this result in the fol lowing way.
+Theorem 6.2. Let Γ be an SRG satisfying a t − 1-vertex condition. Then, in order
+to check that Γ satisﬁes a t-vertex condition it suﬃces to consider graph types G
+with respect to a pair of vertices (x, y), in which each vertex from VG − { x, y} has
+valency at least 3.
+Finally, C. Pech continued with this approach [30] and furth er reduced the list
+of graph types whose count matters when checking whether a gr aph satisﬁes the
+5-vertex and 6-vertex condition.
+As the number of induced K4 in any tfSRG equals zero, it follows that the 4-
+vertex condition holds in this case. Looking at the list prov ided by C. Pech it follows
+that any tfSRG satisﬁes the 5-vertex condition as well. As some of the 6-vertex graph
+types from [30] do not contain triangles the existence of a tf SRG which does not
+satisfy the 6-vertex condition still remains an open problem. In a simila r way it
+can be proven that any Moore graph of valency 57 satisﬁes the 9-vertex conditions.
+Let us note that these numbers are the same as our maximum orde rs for which the
+numbers of induced subgraphs of each type depend only on k and µ in tfSRGs and
+only on k in Moore graphs.
+
+===== PAGE 52 =====
+FMPI CU in Bratislava Dissertation Thesis Page N ◦ 46
+The main idea in the proof of Theorem 6.1 is very similar to our approach
+described in Section 3. The authors derive relations betwee n induced subgraph of
+order 4 with respect to a pair of vertices in an SRG. Therefore, at lea st in principle
+it is possible to derive all the numbers of subgraphs of order 4 of given type with
+respect to a pair of vertices. On the other hand, S. Reichard a nd C. Pech obtained
+their results using other approaches. In particular, using their approach it is not
+possible to derive all the numbers of subgraphs of given type with respect to a pair
+of vertices or to provide diﬀerent systems of graphs which ar e suﬃcient for checking
+the t-vertex conditions.
+Therefore, one can expect that modiﬁcation of our technique s will provide more
+detailed results than in [30], [31]. Moreover, the bounds on the number of induced
+subgraphs in an SRG further restrict possible numbers of sub graphs of given type
+with respect to a pair of vertices in graphs satisfying t-vertex condition for a given
+t.
+
+===== PAGE 53 =====
+FMPI CU in Bratislava Dissertation Thesis Page N ◦ 47
+Conclusion
+Strongly regular graphs are described by two simple conditi ons. They are regular and
+the number of common neighbors of a pair of vertices in a given SRG depends only on
+whether they are adjacent or not. In spite of the simplicity o f this characterization
+there are signiﬁcant applications of SRGs in combinatorics , algebra, statistics, and
+group theory, including discovery of several sporadic simp le groups.
+The goal of this thesis was to ﬁnd theoretical and algorithmi c tools for determ-
+ining the numbers of induced subgraphs in strongly regular g raphs just from their
+parameters n, k, λ, µ and further applications of such numbers. We considered in
+more detail a restricted class of these graphs, speciﬁcally those with no triangles.
+In this special case, there are inﬁnitely many feasible sets of parameters for SRGs.
+Despite this fact there are only seven known examples of such graphs.
+One of the most important parts of our work is an algorithm whi ch produces
+linear equations describing various relations between num bers of induced subgraphs
+of orders o and o − 1 in an SRG. The analysis of the systems of equations provided
+by our algorithm gives rise to the main result of the thesis. N amely, we are able to
+prove that in any srg(n, k, 0, µ) the number of induced subgraphs isomorphic to a
+given graph G on up to 7 vertices depends only on parameters k and µ and on the
+number of induced K3,3s and K3,4s. Moreover, in any srg(3250, 57, 0, 1), the number
+of induced subgraphs isomorphic to a given graph on up to 10 vertices depends only
+on the number of induced Petersen graphs in this SRG.
+Among the applications of our methods, there were new result s about auto-
+morphisms of srg(3250, 57, 0, 1) and new bounds for the numbers of induced K3,3 in
+triangle-free SRGs. At the end of the thesis we discussed pos sible extension of our
+approach for the study of t-vertex condition.
+Despite our best eﬀort we were not able to show that Moore grap h of valency 57
+has to contain a Petersen graph as induced subgraph. We feel t hat it is worthwhile
+to look for Petersen-free Moore graphs.
+As it was observed in Section 4 in the case of small triangle fr ee Krein graphs,
+our computations provide tight bounds for induced K3,3 subgraphs in these SRGs.
+It would be nice to have the conﬁrmation of this observation f or all triangle-free
+Krein graphs.
+
+===== PAGE 54 =====
+FMPI CU in Bratislava Dissertation Thesis Page N ◦ 48
+References
+[1] M. Aschbacher. The nonexistence of rank three permutati on group of degree
+3250 and subdegree 57. J. Algebra, 19(3):538–540, 1971.
+[2] N. L. Biggs. Strongly regular graphs with no triangles. a rXiv:0911.2160v1.,
+September 2009.
+[3] A. V. Bondarenko, A. Prymak, and D. Radchenko. Non-exist ence of
+(76, 30, 8, 14) strongly regular graph and some structural tools. preprint .
+[4] R. C. Bose. Strongly Regular Graphs, Partial Geometries and Partially Bal-
+anced Designs. Paciﬁc J. Math. , 13:389–419, 1963.
+[5] R. C. Bose and D. M. Mesner. On Linear Associative Algebra s Corresponding
+to Association Schemes of Partially Balanced Designs. Annals. Math. Stat. ,
+36:21–38, 1959.
+[6] A. E. Brouwer. A table of parameters of strongly regular g raphs.
+www.win.tue.nl/ aeb.
+[7] A. E. Brouwer and W. H. Haemers. The Gewirtz Graph: An Exer cise in the
+Theory of Graph Spectra. Europ. J. Combinatorics , 14:397–407, 1993.
+[8] Andries E. Brouwer and Willem H. Haemers. Spectra of Graphs . Springer.
+[9] D. Bryant, M. Grannell, T. Griggs, and M. Mačaj. Conﬁgura tions in 4-Cycle
+System . Graphs and Combinatorics , 20:161–179, 2004.
+[10] M. Mačaj and J. Širáň. Search for properties of the missi ng Moore graph.
+Linear Algebra and Its Applications , pages 223–241, 2009.
+[11] P. Cameron. Permutation Groups. Cambridge University Press , 1999.
+[12] P. Cameron. The prehistory of the higman-sims graph. Pe ter Cameron‘s blog,
+November 2011.
+[13] P. Cameron. Strongly regular graphs. Queen Mary, Unive rsity of London, April
+2011.
+[14] P. J. Cameron, J.-M. Goethals, and J. J. Seidel. Strongl y regular graphs with
+strongly regular subconstituent. J. Algebra, 55:257–280, 1978.
+[15] P. J. Cameron and J. H. Van Lint. Designs, Graphs, Codes and Their Links .
+Cambridge University Press, 1981.
+
+===== PAGE 55 =====
+FMPI CU in Bratislava Dissertation Thesis Page N ◦ 49
+[16] F. Dai and Y. Xu. Approximation Theory and Harmonic Analysis on Spheres
+and Balls . Springer, 2013.
+[17] P. Delsarte, J.-M. Goethals, and J.J. Seidel and. Spher ical codes and designs.
+Geometriae Dedicata, 6:363–388, 1977.
+[18] R. J. Elzinga. Strongly regular graphs: values of λ and µ for which there are
+only ﬁnitely many feasible (v, k, λ, µ). Electron. J. Linear Algebra , 10:232–239,
+2003.
+[19] A. L. Gavrilyuk and A. A. Makhnev. On krein graphs withou t triangles. Dok-
+lady Mathematics , 72(1):591–594, 2005.
+[20] C. Helanow. Spherical harmonics: a theoretical and gra phical study. Stock-
+holms Univesitet, 2009.
+[21] M. D. Hestenes and D. G. Higman. Rank 3 Groups and Strongl y Regular
+Graphs. AMS, 4:141–159, 1970.
+[22] A.J. Hoﬀman and R.R. Singleton. On Moore Graphs with Dia meter 2 and 3.
+IBM J. Res. Develop. , 4:497–504, 1960.
+[23] L. L. Scott Jr. A condition on Higmans parameters. Notices Amer. Math. Soc. ,
+20(A-97), 1973.
+[24] M. H. Klin and A. J. Woldar. The strongly regular graph wi th parameters
+(100, 22, 0, 6): hidden history and beyond. preprint.
+[25] M. G. Krein. Hermitian-positive kernels ii. Amer. Math. Soc. Transl. ,
+35(2):109–164, 1963.
+[26] A. A. Makhnev and D. V. Paduchikh. Automorphisms of Asch bachers graphs.
+Algebra Logic, 40(2):69–74, 2001.
+[27] B. D. McKay. Isomorphism-free exhaustive generation. J Algorithms , 26:306–
+324, 1998.
+[28] B. D. McKay and E. Spence. Classiﬁcation of regular two- graphs on 36 and 38
+vertices. Australasian J. of Combin. , 24:293–300, 2001.
+[29] M.Klin and M. Ziv-A v. Computer algebra investigation o f known primitive
+triangle-free strongly regular graphs. Ben-Gurion Univer sity of the Negev, 2013.
+[30] C. Pech. On highly regular strongly regular graphs. May 2014.
+
+===== PAGE 56 =====
+FMPI CU in Bratislava Dissertation Thesis Page N ◦ 50
+[31] S. Reichard. Strongly regular graphs with the 7-vertex condition. Technische
+Universitat Dresden, Jan. 2014.
+[32] I. A. Faradžev, M. H., and M. E. Muzychuk. Cellular rings and groups of
+automorphisms of graphs. in investigations in algebraic th eory of combinatorial
+objects. Math. Appl. (Soviet Ser.) , 84:1–152, 1994.
+
+===== PAGE 57 =====
+FMPI CU in Bratislava Dissertation Thesis Page N ◦ 51
+Appendix
+For illustration of the form of our results, we present numbe r of induced subraphs
+for selected orders. Upon interest, we are able to oﬀer also o ther numbers in some
+more appropriate format.
+tfSRG
+order 4:
+1.
+0 0 1 1
+0 0 1 1
+1 1 0 0
+1 1 0 0
+2.
+0 0 0 1
+0 0 0 1
+0 0 0 1
+1 1 1 0
+3.
+0 0 1 0
+0 0 0 1
+1 0 0 1
+0 1 1 0
+4.
+0 0 0 0
+0 0 0 1
+0 0 0 1
+0 1 1 0
+5.
+0 0 0 1
+0 0 1 0
+0 1 0 0
+1 0 0 0
+6.
+0 0 0 0
+0 0 0 0
+0 0 0 1
+0 0 1 0
+7.
+0 0 0 0
+0 0 0 0
+0 0 0 0
+0 0 0 0
+1. 1/8(µ + kµ + k2 − k)k(k − 1)/µ(µ − 1)
+2. 1/6(µ + kµ + k2 − k)k(k − 1)/µ(k − 2)
+3. 1/2(µ + kµ + k2 − k)k(k − 1)(k − µ)/µ
+4. 1/2(µ + kµ + k2 − k)k(k − 1)(− 2kµ + k2 − k + µ + µ2)/µ2
+5. 1/8(µ + kµ + k2 − k)k(3kµ − 3k2µ + k3 − k2 + 2kµ2 − 2µ2)/µ2
+6. 1/4(µ + kµ + k2 − k)k(− kµ − 3µk3 + k4 − 2k3 + k2 + 4k2µ2 + 4k2µ − 4kµ2 − 2kµ3 + 2µ3)/µ3
+7. 1/24(µ + kµ + k2 − k)k(− 3kµ − k2 − 2µ2 + 3k2µ + 2kµ2 + 3k3 + 3kµ3 + 3µk3 − 6k2µ3 − 3k4µ + k5 − 3k4 + 6k3µ2 −
+6k2µ2 + 3µ4k − 3µ4 + 3µ3)/µ4
+order 5:
+1.
+0 0 0 1 1
+0 0 0 1 1
+0 0 0 1 1
+1 1 1 0 0
+1 1 1 0 0
+2.
+0 0 0 0 1
+0 0 0 1 1
+0 0 0 1 1
+0 1 1 0 0
+1 1 1 0 0
+3.
+0 0 0 0 0
+0 0 1 1 0
+0 1 0 0 1
+0 1 0 0 1
+0 0 1 1 0
+4.
+0 0 0 0 1
+0 0 0 0 1
+0 0 0 0 1
+0 0 0 0 1
+1 1 1 1 0
+5.
+0 0 0 0 1
+0 0 0 0 1
+0 0 0 1 0
+0 0 1 0 1
+1 1 0 1 0
+6.
+0 0 0 0 0
+0 0 0 0 1
+0 0 0 0 1
+0 0 0 0 1
+0 1 1 1 0
+7.
+0 0 1 0 1
+0 0 0 1 1
+1 0 0 1 0
+0 1 1 0 0
+1 1 0 0 0
+8.
+0 0 0 1 0
+0 0 0 0 1
+0 0 0 1 1
+1 0 1 0 0
+0 1 1 0 0
+9.
+0 0 0 0 0
+0 0 0 1 0
+0 0 0 0 1
+0 1 0 0 1
+0 0 1 1 0
+10.
+0 0 0 1 0
+0 0 0 0 1
+0 0 0 0 1
+1 0 0 0 0
+0 1 1 0 0
+11.
+0 0 0 0 0
+0 0 0 0 0
+0 0 0 0 1
+0 0 0 0 1
+0 0 1 1 0
+12.
+0 0 0 0 0
+0 0 1 0 0
+0 1 0 0 0
+0 0 0 0 1
+0 0 0 1 0
+13.
+0 0 0 0 0
+0 0 0 0 0
+0 0 0 0 0
+0 0 0 0 1
+0 0 0 1 0
+14.
+0 0 0 0 0
+0 0 0 0 0
+0 0 0 0 0
+0 0 0 0 0
+0 0 0 0 0
+
+===== PAGE 58 =====
+FMPI CU in Bratislava Dissertation Thesis Page N ◦ 52
+1. 1/12(µ + kµ + k2 − k)k(k − 1)(µ − 1)(µ − 2)/µ
+2. 1/2(µ + kµ + k2 − k)k(k − 1)(µ − 1)(k − µ)/µ
+3. 1/8(µ + kµ + k2 − k)k(k − 1)(µ − 1)(µ − 3kµ + k2 − k + 2µ2)/µ2
+4. 1/24(µ + kµ + k2 − k)k(k − 1)/µ(k − 2)(k − 3)
+5. 1/2(µ + kµ + k2 − k)k(k − 1)(− 2kµ + k2 − k + µ + µ2)/µ
+6. 1/6(µ + kµ + k2 − k)k(k − 1)(k3 − 3k2 − 3k2µ + 3kµ2 + 2k + 6kµ − 3µ2 − µ3 − 2µ)/µ2
+7. 1/10(µ + kµ + k2 − k)k(k − 1)(k − µ)
+8. 1/2(µ + kµ + k2 − k)k(k − 1)(− 3kµ + k2 + 2µ2)/µ
+9. 1/2(µ + kµ + k2 − k)k(k − 1)(− 4k2µ + k3 − k2 + 6kµ2 − µ2 − 3µ3 + 2kµ)/µ2
+10. 1/4(µ + kµ + k2 − k)k(k − 1)(− 5k2µ + k3 − k2 + 3kµ + 8kµ2 − 2µ2 − 4µ3)/µ2
+11. 1/4(µ + kµ + k2 − k)k(k − 1)(− 7kµ2 − 5µk3 + k4 − 2k3 + k2 + 3µ3 + 11k2µ2 + 6k2µ − 12kµ3 + 5µ4 − kµ)/µ3
+12. 1/8(µ + kµ + k2 − k)k(5kµ2 − 20k2µ2 + 10µk3 + 15k3µ2 − 6k4µ + k5 − 2k4 + k3 + 20kµ3 − 18k2µ3 − 2µ3 − 4k2µ −
+8µ4 + 8µ4k)/µ3
+13. 1/12(µ + kµ + k2 − k)k(kµ2 − k3 + 8k2µ2 − 5kµ3 − 6µk3 − 27k3µ2 + 36k2µ3 + 12k4µ − 3k5 + 3k4 − 30µ4k + 12µ5 −
+31k3µ3 + 30k2µ4 + 18k4µ2 − 6µk5 − 12µ5k + k6)/µ4
+14. 1/120(µ + kµ + k2 − k)k(6k2µ + 11kµ2 + 6µ3 + k3 − 11µ4 − 10k2µ2 − 13kµ3 − 12µk3 + 8k3µ2 + 10k2µ3 + 6k5 −
+4k4 − 4µ4k + 15µ5 + 43k3µ3 − 51k2µ4 − 30k4µ2 + 12µk5 + 42µ5k − 46k4µ3 + 66k3µ4 + 21k5µ2 − 6k6µ − 57k2µ5 +
+k7 − 4k6 + 22µ6k − 22µ6)/µ5
+order 6:
+1.
+0 0 0 1 1 1
+0 0 0 1 1 1
+0 0 0 1 1 1
+1 1 1 0 0 0
+1 1 1 0 0 0
+1 1 1 0 0 0
+2.
+0 0 0 1 1 0
+0 0 1 0 0 1
+0 1 0 1 1 0
+1 0 1 0 0 1
+1 0 1 0 0 1
+0 1 0 1 1 0
+3.
+0 0 0 0 1 1
+0 0 0 0 1 1
+0 0 0 0 1 1
+0 0 0 0 1 1
+1 1 1 1 0 0
+1 1 1 1 0 0
+4.
+0 0 0 0 0 1
+0 0 0 0 1 1
+0 0 0 0 1 1
+0 0 0 0 1 1
+0 1 1 1 0 0
+1 1 1 1 0 0
+5.
+0 0 0 0 0 1
+0 0 0 1 1 0
+0 0 0 1 1 0
+0 1 1 0 0 1
+0 1 1 0 0 1
+1 0 0 1 1 0
+6.
+0 0 0 0 0 0
+0 0 0 0 1 1
+0 0 0 0 1 1
+0 0 0 0 1 1
+0 1 1 1 0 0
+0 1 1 1 0 0
+7.
+0 0 0 1 1 0
+0 0 1 0 1 0
+0 1 0 0 0 1
+1 0 0 0 0 1
+1 1 0 0 0 1
+0 0 1 1 1 0
+8.
+0 0 0 1 1 0
+0 0 0 0 1 1
+0 0 0 0 1 1
+1 0 0 0 0 1
+1 1 1 0 0 0
+0 1 1 1 0 0
+9.
+0 0 0 0 0 1
+0 0 0 0 0 1
+0 0 0 1 0 1
+0 0 1 0 1 0
+0 0 0 1 0 1
+1 1 1 0 1 0
+10.
+0 0 0 0 1 0
+0 0 0 0 0 1
+0 0 0 0 1 1
+0 0 0 0 1 1
+1 0 1 1 0 0
+0 1 1 1 0 0
+11.
+0 0 0 0 1 0
+0 0 0 0 0 1
+0 0 0 1 0 1
+0 0 1 0 1 0
+1 0 0 1 0 1
+0 1 1 0 1 0
+12.
+0 0 0 0 1 0
+0 0 0 1 0 1
+0 0 0 1 0 1
+0 1 1 0 0 0
+1 0 0 0 0 1
+0 1 1 0 1 0
+13.
+0 0 0 0 0 0
+0 0 0 0 0 1
+0 0 0 1 0 1
+0 0 1 0 1 0
+0 0 0 1 0 1
+0 1 1 0 1 0
+14.
+0 1 0 0 0 0
+1 0 0 0 0 0
+0 0 0 0 1 1
+0 0 0 0 1 1
+0 0 1 1 0 0
+0 0 1 1 0 0
+15.
+0 0 0 0 0 0
+0 0 0 0 0 0
+0 0 0 0 1 1
+0 0 0 0 1 1
+0 0 1 1 0 0
+0 0 1 1 0 0
+
+===== PAGE 59 =====
+FMPI CU in Bratislava Dissertation Thesis Page N ◦ 53
+16.
+0 0 0 0 0 1
+0 0 0 0 0 1
+0 0 0 0 0 1
+0 0 0 0 0 1
+0 0 0 0 0 1
+1 1 1 1 1 0
+17.
+0 0 0 0 0 1
+0 0 0 0 0 1
+0 0 0 0 0 1
+0 0 0 0 1 0
+0 0 0 1 0 1
+1 1 1 0 1 0
+18.
+0 0 0 0 0 0
+0 0 0 0 0 1
+0 0 0 0 0 1
+0 0 0 0 0 1
+0 0 0 0 0 1
+0 1 1 1 1 0
+19.
+0 0 0 0 0 1
+0 0 0 0 1 1
+0 0 0 1 1 0
+0 0 1 0 0 1
+0 1 1 0 0 0
+1 1 0 1 0 0
+20.
+0 0 0 0 1 0
+0 0 0 0 1 0
+0 0 0 0 0 1
+0 0 0 0 0 1
+1 1 0 0 0 1
+0 0 1 1 1 0
+21.
+0 0 0 0 0 1
+0 0 0 0 0 1
+0 0 0 0 1 0
+0 0 0 0 1 1
+0 0 1 1 0 0
+1 1 0 1 0 0
+22.
+0 0 0 0 0 1
+0 0 0 1 0 0
+0 0 0 0 1 0
+0 1 0 0 0 1
+0 0 1 0 0 1
+1 0 0 1 1 0
+23.
+0 0 0 0 0 0
+0 0 0 0 0 1
+0 0 0 0 1 0
+0 0 0 0 0 1
+0 0 1 0 0 1
+0 1 0 1 1 0
+24.
+0 0 0 0 1 0
+0 0 0 0 0 1
+0 0 0 0 0 1
+0 0 0 0 0 1
+1 0 0 0 0 0
+0 1 1 1 0 0
+25.
+0 0 0 0 0 0
+0 0 0 0 0 0
+0 0 0 0 0 1
+0 0 0 0 0 1
+0 0 0 0 0 1
+0 0 1 1 1 0
+26.
+0 0 0 0 0 0
+0 0 0 1 1 0
+0 0 0 1 0 1
+0 1 1 0 0 0
+0 1 0 0 0 1
+0 0 1 0 1 0
+27.
+0 0 0 1 0 1
+0 0 0 0 1 1
+0 0 0 1 1 0
+1 0 1 0 0 0
+0 1 1 0 0 0
+1 1 0 0 0 0
+28.
+0 0 0 0 1 0
+0 0 0 0 0 1
+0 0 0 1 1 0
+0 0 1 0 0 1
+1 0 1 0 0 0
+0 1 0 1 0 0
+29.
+0 0 0 0 0 0
+0 0 0 0 1 0
+0 0 0 1 0 0
+0 0 1 0 0 1
+0 1 0 0 0 1
+0 0 0 1 1 0
+30.
+0 0 0 1 0 0
+0 0 0 0 0 1
+0 0 0 0 1 0
+1 0 0 0 0 0
+0 0 1 0 0 1
+0 1 0 0 1 0
+31.
+0 0 0 0 0 0
+0 0 0 0 0 0
+0 0 0 0 1 0
+0 0 0 0 0 1
+0 0 1 0 0 1
+0 0 0 1 1 0
+32.
+0 0 0 0 1 0
+0 0 0 0 1 0
+0 0 0 0 0 1
+0 0 0 0 0 1
+1 1 0 0 0 0
+0 0 1 1 0 0
+33.
+0 0 0 0 0 0
+0 0 0 0 0 1
+0 0 0 0 0 1
+0 0 0 0 1 0
+0 0 0 1 0 0
+0 1 1 0 0 0
+34.
+0 0 0 0 0 0
+0 0 0 0 0 0
+0 0 0 0 0 0
+0 0 0 0 0 1
+0 0 0 0 0 1
+0 0 0 1 1 0
+35.
+0 0 0 0 0 1
+0 0 1 0 0 0
+0 1 0 0 0 0
+0 0 0 0 1 0
+0 0 0 1 0 0
+1 0 0 0 0 0
+36.
+0 0 0 0 0 0
+0 0 0 0 0 0
+0 0 0 0 0 1
+0 0 0 0 1 0
+0 0 0 1 0 0
+0 0 1 0 0 0
+37.
+0 0 0 0 0 0
+0 0 0 0 0 0
+0 0 0 0 0 0
+0 0 0 0 0 0
+0 0 0 0 0 1
+0 0 0 0 1 0
+38.
+0 0 0 0 0 0
+0 0 0 0 0 0
+0 0 0 0 0 0
+0 0 0 0 0 0
+0 0 0 0 0 0
+0 0 0 0 0 0
+
+===== PAGE 60 =====
+FMPI CU in Bratislava Dissertation Thesis Page N ◦ 54
+1. P1
+2. 1/8(− 20µk3 + k3µ4 + k4µ3 − 5k4µ2 + k2µ3 + 8k2µ − 5k2µ2 + 5kµ3 − 8kµ2 − 4k2 + 4kµ + 8k3 − µ4k − 4k4 − 7k3µ3 +
+8k4µ + 18k3µ2 − 72P1µ)/µ
+3. 1/48(µ + kµ + k2 − k)k(k − 1)(µ − 1)(µ − 2)/µ(µ − 3)
+4. 1/6(µ + kµ + k2 − k)k(k − 1)(µ − 1)(µ − 2)(k − µ)/µ
+5. 1/4(k5µ2 + 21µk3 − 2k3µ4 − k4µ3 − 3µk5 + 3k4µ2 − 3k2µ3 − 12k2µ + 11k2µ2 − 8kµ3 + 10kµ2 + 4k2 − 4kµ − 6k3 +
+2µ4k + 2k5 + 12k3µ3 − 2k4µ − 25k3µ2 + 72P1µ)/µ
+6. 1/12(− 15k4µ2 + 8k2µ4 + 32k3µ3 + 6k5µ2 + 3k4µ + 6k4µ3 − 10k3µ2 − 11kµ3 + 2kµ2 − 3k6µ − 4µ5k − 21k3µ4 + 6k4 −
+6k5 − 2k3 + 2k6 + 13µ4k − 24k2µ3 − 3µk3 − 3k5µ3 − 72P1µ2 + 4k3µ5 + k6µ2 + 3µk5 + 16k2µ2)/µ2
+7. 1/4(k5µ2 + 20µk3 − 2k3µ4 − k4µ3 − 2µk5 + 3k4µ2 − 3k2µ3 − 10k2µ + 9k2µ2 − 7kµ3 + 9kµ2 + 4k2 − 4kµ − 7k3 +
+2µ4k + k5 + 2k4 + 11k3µ3 − 4k4µ − 22k3µ2 + 72P1µ)/µ
+8. 1/4(µ + kµ + k2 − k)k(k − 1)(µ − 1)(k − µ)
+9. 1/4(µ + kµ + k2 − k)k(k − 1)(µ − 1)(− 2kµ + k2 − k + µ + µ2)/µ
+10. 1/4(µ + kµ + k2 − k)k(k − 1)(µ − 1)(− 3kµ + k2 + 2µ2)/µ
+11. 1/2(− 2k5µ2 − 17µk3 + 3k3µ4 + µk5 + 2k4µ2 + 6k2µ3 + 10k2µ − 12k2µ2 + 8kµ3 − 9kµ2 − 4k2 + 4kµ + 7k3 − 3µ4k +
+k5 − k6 − 3k4 − 14k3µ3 + k4µ + k6µ + 21k3µ2 − 72P1µ)/µ
+12. 1/2(− 3k5µ2 − 16µk3 + 4k3µ4 + 2µk5 + 4k4µ2 + 8k2µ3 + 10k2µ − 14k2µ2 + 9kµ3 − 9kµ2 − 4k2 + 4kµ + 7k3 − 4µ4k +
+k5 − k6 − 3k4 − 17k3µ3 − k4µ + k6µ + 22k3µ2 − 72P1µ)/µ
+13. 1/2(k4µ2 + 4k2µ − 15k2µ4 − 14k3µ3 + 6k5µ2 + 11k4µ − 16k4µ3 + 8k3µ2 + 8kµ3 − 4kµ2 + µk7 + k6µ + 6µ5k + 22k3µ4 +
+k4 − 3k5 + 3k6 − k7 − 10µ4k + 18k2µ3 − 10µk3 + 4k5µ3 + 72P1µ2 − 6k3µ5 + 3k4µ4 − 4k6µ2 − 7µk5 − 7k2µ2)/µ2
+14. 1/16(5k4µ2 + 8k2µ − 28k2µ4 − 33k3µ3 + 5k5µ2 + 17k4µ − 27k4µ3 + 19k3µ2 + 16kµ3 − 8kµ2 + µk7 + 3k6µ + 12µ5k +
+44k3µ4+k4− 3k5+3k6− k7− 20µ4k+35k2µ3− 18µk3+9k5µ3+144P1µ2− 12k3µ5+4k4µ4− 6k6µ2− 11µk5− 15k2µ2)/µ2
+15. 1/16(− 38k4µ2 − 42k2µ4 − 4k3µ3 + 16k5µ2 − 11k4µ + 8k4µ3 + 30k3µ2 + 8kµ3 + 16k3µ6 + k8µ + 2µk7 − 6k7µ2 −
+8k5µ4 − 12k4µ5 + 13k6µ3 − 14k6µ + 22µ5k + 10k3µ4 − 144P1µ3 − k4 + 4k5 − 6k6 + 4k7 − k8 − 14µ4k + 7k2µ3 +
+2µk3 − 32k5µ3 − 54k3µ5 + 54k4µ4 + 7k6µ2 + 20µk5 − 16µ6k + 44k2µ5 − 9k2µ2)/µ3
+16. 1/120(µ + kµ + k2 − k)k(k − 1)/µ(k − 2)(k − 3)(k − 4)
+17. 1/6(µ + kµ + k2 − k)k(k − 1)(k3 − 3k2 − 3k2µ + 3kµ2 + 2k + 6kµ − 3µ2 − µ3 − 2µ)/µ
+18. 1/24(µ + kµ + k2 − k)k(k − 1)(− 4µk3 + k4 − 6k3 + 18k2µ + 11k2 − 22kµ + 6k2µ2 − 4kµ3 − 6k + 6µ − 18kµ2 + 6µ3 +
+µ4 + 11µ2)/µ2
+19. − k5 + 1/2k4 + 5/2k2µ2 − kµ3 − 2µk3 − 2k3µ2 + 3k4µ − µk5 + k3µ3 − 1/2k4µ2 + 1/2k6
+20. 1/8(2k5µ2 + 25µk3 − 4k3µ4 + 2k4µ3 + 7µk5 − 6k4µ2 − 10k2µ3 − 12k2µ + 6k2µ2 − 6kµ3 + 10kµ2 + 4k2 − 4kµ − 6k3 +
+4µ4k + 5k5 − 3k6 − k4 + k7 + 14k3µ3 − 13k4µ − 3k6µ − 12k3µ2 + 72P1µ)/µ
+21. 1/2(µ + kµ + k2 − k)k(k − 1)(− 5k2µ + k3 − k2 + 3kµ + 8kµ2 − 2µ2 − 4µ3)/µ
+22. 1/2(4k5µ2 + 20µk3 − 6k3µ4 + 3k4µ3 + 8µk5 − 13k4µ2 − 15k2µ3 − 10k2µ + 9k2µ2 − 7kµ3 + 9kµ2 + 4k2 − 4kµ − 7k3 +
+6µ4k + 2k5 − 2k6 + 2k4 + k7 + 19k3µ3 − 10k4µ − 4k6µ − 9k3µ2 + 72P1µ)/µ
+23. 1/2(42k4µ2 − 4k2µ + 27k2µ4 − 17k3µ3 − 30k5µ2 + 11k4µ + 26k4µ3 − 38k3µ2 − 10kµ3 + 4kµ2 − 5µk7 + 17k6µ − 9µ5k −
+21k3µ4+k4− 4k5+6k6− 4k7+k8+3µ4k+4k2µ3+4µk3− 3k5µ3− 72P1µ2+9k3µ5− 9k4µ4+9k6µ2− 23µk5+13k2µ2)/µ2
+24. 1/12(µ + kµ + k2 − k)k(k − 1)(k4 − 3k3 − 7µk3 + 18k2µ2 + 2k2 + 15k2µ − 24kµ2 − 20kµ3 − 6kµ + 4µ2 + 12µ3 + 8µ4)/µ2
+25. 1/12(− 92k4µ2 − 51k2µ4 + 119k3µ3 + 116k5µ2 − 24k4µ − 140k4µ3 + 25k3µ2 − 4kµ3 − 14k3µ6 − 6k8µ + 30µk7 +
+15k7µ2 − 3k5µ4 + 21k4µ5 − 16k6µ3 − 58k6µ + 10µ5k + 77k3µ4 + 72P1µ3 − 2k4 + 9k5 − 16k6 + 14k7 − 6k8 + k9 +
+16µ4k − 34k2µ3 + 4µk3 + 75k5µ3 + 18k3µ5 − 39k4µ4 − 66k6µ2 + 54µk5 + 14µ6k − 49k2µ5 + 2k2µ2)/µ3
+26. 1/10(µ + kµ + k2 − k)k(k − 1)(2kµ + k3 − k2 − µ2 + 9kµ2 − 5k2µ − 5µ3)/µ
+27. 1/12(− 3k5µ2 − 20µk3 + 4k3µ4 + 3k4µ2 + 8k2µ3 + 10k2µ − 9k2µ2 + 7kµ3 − 9kµ2 − 4k2 + 4kµ + 7k3 − 4µ4k − k5 −
+2k4 − 15k3µ3 + 5k4µ + k6µ + 18k3µ2 − 72P1µ)/µ
+28. 1/2(6k5µ2 + 20µk3 − 8k3µ4 + 4k4µ3 + 10µk5 − 19k4µ2 − 20k2µ3 − 10k2µ + 9k2µ2 − 7kµ3 + 9kµ2 + 4k2 − 4kµ −
+7k3 + 8µ4k + 2k5 − 2k6 + 2k4 + k7 + 23k3µ3 − 11k4µ − 5k6µ − 5k3µ2 + 72P1µ)/µ
+29. 1/2(41k4µ2 − 4k2µ + 41k2µ4 − 28k3µ3 − 39k5µ2 + 3k4µ + 46k4µ3 − 29k3µ2 − 9kµ3 + 4kµ2 − 6µk7 + 17k6µ − 14µ5k −
+33k3µ4 − k5+3k6− 3k7 +k8+5µ4k− 2k2µ3 +7µk3 − 7k5µ3 − 72P1µ2 +14k3µ5 − 13k4µ4 +13k6µ2 − 17µk5 +10k2µ2)/µ2
+30. 1/4(51k4µ2 − 8k2µ + 56k2µ4 − 19k3µ3 − 47k5µ2 + k4µ + 59k4µ3 − 49k3µ2 − 18kµ3 + 8kµ2 − 7µk7 + 19k6µ − 20µ5k −
+52k3µ4 − k5 + 3k6 − 3k7 + k8 + 12µ4k − 11k2µ3 + 14µk3 − 11k5µ3 − 144P1µ2 + 20k3µ5 − 16k4µ4 + 17k6µ2 − 19µk5 +
+20k2µ2)/µ2
+31. 1/4(− 28k4µ2 − 4k2µ4 + 77k3µ3 + 78k5µ2 − 3k4µ − 128k4µ3 − 11k3µ2 − 8kµ3 − 29k3µ6 − 7k8µ + 24µk7 + 21k7µ2 +
+5k5µ4 + 34k4µ5 − 29k6µ3 − 30k6µ − 9µ5k + 85k3µ4 + 144P1µ3 + k5 − 4k6 + 6k7 − 4k8 + k9 + 18µ4k − 21k2µ3 +
+109k5µ3 + 67k3µ5 − 104k4µ4 − 68k6µ2 + 16µk5 + 29µ6k − 92k2µ5 + 8k2µ2)/µ3
+32. 1/8(67k4µ2 − 4k2µ + 48k2µ4 − 47k3µ3 − 52k5µ2 + 16k4µ + 51k4µ3 − 50k3µ2 − 11kµ3 + 4kµ2 − 7µk7 + 24k6µ −
+16µ5k − 31k3µ4 + k4 − 4k5 + 6k6 − 4k7 + k8 − µ4k + 15k2µ3 + 3µk3 − 8k5µ3 − 72P1µ2 + 16k3µ5 − 16k4µ4 + 16k6µ2 −
+32µk5 + 15k2µ2)/µ2
+
+===== PAGE 61 =====
+FMPI CU in Bratislava Dissertation Thesis Page N ◦ 55
+33. 1/4(− 51k4µ2 − 31k2µ4 + 111k3µ3 + 111k5µ2 − 5k4µ − 183k4µ3 − 5k3µ2 − 8kµ3 − 36k3µ6 − 8k8µ + 29µk7 + 26k7µ2 +
+7k5µ4 + 44k4µ5 − 38k6µ3 − 39k6µ + 133k3µ4 + 144P1µ3 + k5 − 4k6 + 6k7 − 4k8 + k9 + 20µ4k − 27k2µ3 + 145k5µ3 +
+72k3µ5 − 129k4µ4 − 89k6µ2 + 23µk5 + 36µ6k − 116k2µ5 + 8k2µ2)/µ3
+34. 1/12(18k4µ2 + 33k2µ4 + 6k3µ3 − 90k5µ2 + k4µ + 132k4µ3 + k3µ2 + 61k3µ7 + 30k8µ2 − 62k7µ3 + 12k5µ5 − 89k4µ6 +
+61k6µ4 − 8µk9 − 125k3µ6 + 33k8µ − 52µk7 − 61µ7k − 111k7µ2 − 300k5µ4 + 243k4µ5 + 229k6µ3 + 38k6µ − 26µ5k −
+196k3µ4 + 211k2µ6 − k5 + 5k6 − 10k7 + 10k8 − 5k9 + k10 + 12 µ4k − 13k2µ3 − 292k5µ3 − 216P1µ4 − 280k3µ5 +
+390k4µ4 + 152k6µ2 − 12µk5 + 3µ6k + 51k2µ5)/µ4
+35. 1/48(− 21k4µ2 + 6k2µ4 + 123k3µ3 + 99k5µ2 − 201k4µ3 − 28k3µ2 − 16kµ3 − 56k3µ6 − 9k8µ + 27µk7 + 33k7µ2 +
+18k5µ4 + 60k4µ5 − 55k6µ3 − 27k6µ− 20µ5k + 138k3µ4 + 288P1µ3 − k6 + 3k7 − 3k8 + k9 + 36µ4k − 40k2µ3 + 189k5µ3 +
+132k3µ5 − 198k4µ4 − 99k6µ2 + 9µk5 + 56µ6k − 172k2µ5 + 16k2µ2)/µ3
+36. 1/16(9k4µ2 +42k2µ4 +21k3µ3 − 68k5µ2 +112k4µ3 +88k3µ7 +37k8µ2 − 83k7µ3 +8k5µ5 − 124k4µ6 +90k6µ4 − 9µk9 −
+188k3µ6+32k8µ− 42µk7− 88µ7k− 124k7µ2− 416k5µ4+364k4µ5+288k6µ3+24k6µ− 36µ5k− 208k3µ4+300k2µ6+k6−
+4k7+6k8− 4k9+k10+16µ4k− 16k2µ3− 322k5µ3− 288P1µ4− 372k3µ5+476k4µ4+146k6µ2− 5µk5+12µ6k+36k2µ5)/µ4
+37. 1/48(3k4µ2 + 432P1µ5 + 22k2µ4 + k3µ3 + 9k5µ2 + 164µ8k + 376k3µ7 − 141k8µ2 + 376k7µ3 + 921k5µ5 − 781k4µ6 −
+709k6µ4 + 35µk9 + 781k3µ6 − 50k8µ − 592k2µ7 + 30µk7 − 48µ7k + 174k7µ2 + 735k5µ4 − 967k4µ5 − 411k6µ3 −
+5k6µ − 24µ5k − 64k3µ4 + 21k2µ6 − k6 + 5k7 − 10k8 + 10k9 − 5k10 + k11 + 147k5µ3 + 264k4µ7 + 41k9µ2 − 164k3µ8 −
+113k8µ3 − 148k6µ5 − 73k5µ6 + 189k7µ4 − 9k10µ + 263k3µ5 − 173k4µ4 − 86k6µ2 − µk5 + 52µ6k − 45k2µ5)/µ5
+38. 1/720(25k4µ2 − 26k2µ4 +15k3µ3 − 70k5µ2 +228µ8k− 85k4µ3 − 720P1µ6 − 345µ9k− 1527k3µ7 +175k8µ2 +1293k2µ8 −
+395k7µ3 − 1316k5µ5 + 1735k4µ6 + 840k6µ4 − 45µk9 − 36k3µ6 − 504k2µ7 + 45µk7 − 165µ7k − 100k7µ2 − 120k5µ4 −
+148k4µ5 + 10k6µ3 − 36k6µ − 24µ5k − 98k3µ4 + 190k2µ6 + k6 − 6k7 + 15k8 − 20k9 + 15k10 − 6k11 + k12 + 165k5µ3 +
+1944k4µ7− 150k9µ2− 918k3µ8+435k8µ3 +1731k6µ5− 2232k5µ6− 990k7µ4+36k10µ+345k3µ9+252k5µ7+45k10µ2 −
+603k4µ8 − 145k9µ3 − 432k7µ5 +253k6µ6 +315k8µ4 − 9k11µ+224k3µ5 +79k4µ4 +75k6µ2 +9µk5 +90µ6k− 35k2µ5)/µ6
+General SRG
+order 4:
+1.
+0 0 0 1
+0 0 0 1
+0 0 0 1
+1 1 1 0
+2.
+0 0 0 1
+0 0 1 1
+0 1 0 1
+1 1 1 0
+3.
+0 0 1 1
+0 0 1 1
+1 1 0 1
+1 1 1 0
+4.
+0 0 1 1
+0 0 1 1
+1 1 0 0
+1 1 0 0
+5.
+0 0 1 0
+0 0 0 1
+1 0 0 1
+0 1 1 0
+6.
+0 0 0 0
+0 0 0 1
+0 0 0 1
+0 1 1 0
+7.
+0 1 1 1
+1 0 1 1
+1 1 0 1
+1 1 1 0
+8.
+0 0 0 0
+0 0 1 1
+0 1 0 1
+0 1 1 0
+9.
+0 0 0 1
+0 0 1 0
+0 1 0 0
+1 0 0 0
+10.
+0 0 0 0
+0 0 0 0
+0 0 0 1
+0 0 1 0
+11.
+0 0 0 0
+0 0 0 0
+0 0 0 0
+0 0 0 0
+1. P1
+2. 1/2(− 2k3µλ + k2µλ2 − 2k2 + 2kµ − k2µ + 5k3 − 5k2λ + k2µλ + 3kµλ − 2k3µ + 8k3λ − 4k2λ2 − 4k4 + k4µ + k5 −
+3k4λ + 3k3λ2 + kµλ2 − k2λ3 − 6P1µ)/µ
+3. − 1/4(− 3k3µλ + 2k2µλ2 − 2k2 + 2kµ − k2µ + 5k3 − 6k2λ + k2µλ + 4kµλ − 2k3µ + 10k3λ − 6k2λ2 − 4k4 + k4µ +
+k5 − 4k4λ + 5k3λ2 + 2kµλ2 − 2k2λ3 − 6P1µ)/µ
+4. 1/8(− k2µ2λ − 5k3µλ + 3k2µλ2 − 3k2 + 3kµ + 7k3 − 8k2λ − kµ2 − kµ2λ + 4k2µλ + 5kµλ − 5k3µ + 12k3λ − 7k2λ2 −
+5k4 + k3µ2 + 2k4µ + k5 − 4k4λ + 5k3λ2 + 2kµλ2 − 2k2λ3 − 6P1µ)/µ
+5. − 1/2(− k2µ2λ − 3k3µλ + 2k2µλ2 − 2k2 + 2kµ + k2µ + 4k3 − 5k2λ − kµ2 − kµ2λ + 4k2µλ + 3kµλ − 4k3µ + 6k3λ −
+4k2λ2 − 2k4 + k3µ2 + k4µ − k4λ + 2k3λ2 + kµλ2 − k2λ3 − 6P1µ)/µ
+6. 1/2(− k3µ2λ + 4k2µ2λ − k2µ3λ + k2µ2λ2 − k3 + kµ2 + kµ2λ − kµ3 + 2k2µ2 − 3k3λ + 3k4 − 3k3µ2 − kµ3λ + k6 −
+3k5 + k3µ3 − 3k5λ + 3k4λ2 + 6k4λ − k3λ3 − 3k3λ2 − 6P1µ2)/µ2
+
+===== PAGE 62 =====
+FMPI CU in Bratislava Dissertation Thesis Page N ◦ 56
+7. 1/24(− 3k3µλ + 3k2µλ2 − 2k2 + 2kµ − k2µ + 5k3 − 5k2λ + 3kµλ − 2k3µ + 9k3λ − 6k2λ2 − 4k4 + k4µ + k5 − 4k4λ +
+6k3λ2 + 3kµλ2 − 3k2λ3 − 6P1µ)/µ
+8. − 1/6(− k3µ2λ + k2µ2λ + 6k3µλ − 3k4µλ − k2µλ2 + 2k3µλ2 − 2k2µ + 2kµ2 + 2kµ2λ − 3k2µλ + 5k3µ − k2µ2 − k3λ −
+2k3µ2 − 4k4µ + k4µ2 + µk5 − k5λ + 2k4λ2 + 2k4λ − k3λ3 − 2k3λ2 − 6P1µ2)/µ2
+9. 1/8(4k2µ2 + kλ2µ2 − 4k2µλ2 + 3kµ2λ + 8k2µ2λ − 6k3µ2 − 3k3µ2λ − 2k2µ3λ − 2kµ3 + 3k2µ2λ2 − 2k5 − 2kµ3λ + 2kµ2 +
+2k3µ3 − 5k2µλ + k6 + k4λ2 − 2k5λ − 6P1µ2 + 2k4µ + 2k4λ + k3µ − 2k2µ − k2µλ3 + k3µλ − µk5 + k4 + 2k4µλ)/µ2
+10. 1/4(k2µ2 + 6k3µλ2 + 2µ4k − 2k6µ + 2µ4kλ + 2k3µλ3 + k2µ2λ + 2k3µ2 + 4k3µ2λ − 9k2µ3λ − 2kµ3 − 5k2µ3 + 3k5 +
+6P1µ3 − 2kµ3λ + 6k3µ3 + k3µ2λ2 + 6µk5λ − 6k4µλ2 − 3k6 + 2k2µ4λ − 3k4λ2 + 6k5λ + k4µ3 − 2k3µ4 − 6k4µ +
+k3µ3λ − k4µ2λ − 2k2µ3λ2 − 3k4λ + 2k3µ − 3k6λ + 3k5λ2 + k7 + 6k3µλ − 3k4µ2 + 6µk5 − k4λ3 − k4 − 12k4µλ)/µ3
+11. 1/24(− k2µ2 + 6k3µλ2 − 6µk5λ2 − 3kµ5λ + 5µ4k + 8k2µ4 − 2k7µ − 2k4µ4 + 4k6µ + 3k6µ2 − 12k5µ2 + 5µ4kλ +
+2k3µλ3 − 2k2µ2λ − 4k3µ2 − 14k3µ2λ − 8k2µ3λ − 2kµ3 − k2µ2λ2 − 5k2µ3 − 4k5 − 2kµ3λ + 6k6µλ + k5µ3 + k4λ4 +
+k3µ3 − 14k3µ2λ2 − 6µk5λ + 6k6 − 3kµ5 − 6P1µ4 + 16k2µ4λ + 6k4λ2 − 12k5λ + 5k4µ3 − 10k5µ2λ − 11k3µ4 − 4k4µ −
+6k3µ3λ + 26k4µ2λ − k2µ3λ2 + 4k4λ + 11k4µ2λ2 + 2k3µ + 12k6λ − 12k5λ2 − 4k7 − 4k3λ3µ2 + k8 + 6k3µλ + 14k4µ2 −
+k3µ4λ − 4k7λ − k3µ3λ2 + 4k4λ3 − 3k2µ5λ + 3k2λ2µ4 + k4 + 6k6λ2 − 4k5λ3 + 3k3µ5 − 6k4µλ + 2k4µλ3)/µ4

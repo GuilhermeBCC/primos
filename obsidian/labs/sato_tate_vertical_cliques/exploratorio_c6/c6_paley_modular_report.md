@@ -1,5 +1,11 @@
 # Clique Modularity in Paley Graphs: Abelian Surfaces and Weight-3 Newforms
 
+> ⛔ **c₆/W₃ — veredito consolidado em [`DOSSIE_C6.md`](../DOSSIE_C6.md).**
+> A "fórmula exata" de `W₃` via ₃F₂ / newform de peso 3 é **sobreajuste** (34 features
+> para 34 primos). Já foi declarada "R3 confirmada" por cinco agentes de IA — todas
+> erradas. **Leia o dossiê antes de usar qualquer número deste arquivo.**
+
+
 > [!NOTE]
 > This report summarizes our investigation into the conjecture that the count of 6-cliques ($c_6$) in Paley graphs $P_p$ depends on abelian surfaces, corresponding to weight-3 modular newforms. 
 

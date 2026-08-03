@@ -1,5 +1,17 @@
 # LOG_PESQUISA — Lab 23: Ponte de Langlands Geométrica
 
+> ## 📦 O ataque a W₃ foi MOVIDO em 2026-07-26
+>
+> As hipóteses H-001…H-007, as 23 validações e a teoria Siegel/Hecke de W₃ estão
+> agora em [`../sato_tate_vertical_cliques/w3_langlands/`](../sato_tate_vertical_cliques/w3_langlands/).
+> Motivo: `W₃` é o resíduo de `c₆(P_p)` — pesquisa do lab Sato-Tate. Manter o
+> ataque aqui e o objeto lá foi a causa direta de a refutação do sobreajuste
+> ficar invisível, e de `c₆` ser declarada "R3 confirmada" cinco vezes.
+>
+> **As sessões 1–11 abaixo NÃO foram movidas nem reescritas** (§43: log datado se
+> clarifica com nota). Elas continuam sendo o registro cronológico do ataque.
+> Veredito consolidado: [`../sato_tate_vertical_cliques/DOSSIE_C6.md`](../sato_tate_vertical_cliques/DOSSIE_C6.md).
+
 > Registro cronológico de hipóteses, implementações, testes, benchmarks e descobertas do laboratório.
 > 
 > **Diretriz**: Sempre atualize este log ao final de cada sessão técnica (Regra 12 de `AGENTS.md`).

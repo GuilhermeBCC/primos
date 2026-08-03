@@ -1,0 +1,63 @@
+[EXPERIMENTO] B_excesso vs corte do crivo y
+janela: [1.0000e+10, 1.0090e+10)   voltas=3.000.000
+sqrt(N) = 100449  |  y max testado = 30011
+seeds por controle: 20 (§28)
+
+  snapshot y=    47  (12 primos usados)
+  snapshot y=   210  (43 primos usados)
+  snapshot y=  1009  (166 primos usados)
+  snapshot y=  2311  (341 primos usados)
+  snapshot y= 10007  (1227 primos usados)
+  snapshot y= 30011  (3243 primos usados)
+
+T0 GROUND TRUTH (§30): primos na janela = 3.907.697
+  densidade observada=4.341886e-2  1/ln(x)=4.342098e-2  razao=0.99995
+  OK
+
+====================================================================================================
+ALVO (a) MESMA VOLTA   k(t)
+====================================================================================================
+      y | n.primos |  I(y) bits |  I_hat real | ctrl global |  ctrl spoke |  B(global) |   B(spoke) | vence max
+----------------------------------------------------------------------------------------------------
+     47 |       12 |      2.8499 |    0.108878 |    0.000392 |    0.000395 |   0.108486 |   0.108484 |       sim
+    210 |       43 |      3.2668 |    0.251314 |    0.000385 |    0.000394 |   0.250930 |   0.250920 |       sim
+   1009 |      166 |      3.6280 |    0.460481 |    0.000377 |    0.000387 |   0.460104 |   0.460093 |       sim
+   2311 |      341 |      3.7902 |    0.583485 |    0.000371 |    0.000384 |   0.583114 |   0.583101 |       sim
+  10007 |     1227 |      4.0379 |    0.856143 |    0.000366 |    0.000372 |   0.855777 |   0.855771 |       sim
+  30011 |     3243 |      4.1992 |    1.183010 |    0.000358 |    0.000358 |   1.182653 |   1.182652 |       sim
+
+  Teste das tres leis (usando B(spoke)):
+    amplitude de B ao longo de y : 1.085e-1 .. 1.183e+0   (fator 10.90x)
+    amplitude de I(y)            : 2.850 .. 4.199 bits   (delta 1.349)
+    correlacao Pearson B vs I(y) : 0.9507
+    (H-A) constante  -> preve amplitude ~0 e rho indefinido
+    (H-B) ~ I(y)     -> preve rho ~ +1 e B/I(y) estavel
+    razao B/I(y) por nivel       : 3.81e-2  7.68e-2  1.27e-1  1.54e-1  2.12e-1  2.82e-1
+
+====================================================================================================
+ALVO (b) HORIZONTE h=5  kf(t)
+====================================================================================================
+      y | n.primos |  I(y) bits |  I_hat real | ctrl global |  ctrl spoke |  B(global) |   B(spoke) | vence max
+----------------------------------------------------------------------------------------------------
+     47 |       12 |      2.8499 |    0.011813 |    0.000731 |    0.000743 |   0.011083 |   0.011070 |       sim
+    210 |       43 |      3.2668 |    0.027200 |    0.000737 |    0.000740 |   0.026462 |   0.026459 |       sim
+   1009 |      166 |      3.6280 |    0.049905 |    0.000735 |    0.000743 |   0.049169 |   0.049162 |       sim
+   2311 |      341 |      3.7902 |    0.062348 |    0.000734 |    0.000741 |   0.061614 |   0.061608 |       sim
+  10007 |     1227 |      4.0379 |    0.087392 |    0.000729 |    0.000739 |   0.086663 |   0.086652 |       sim
+  30011 |     3243 |      4.1992 |    0.113277 |    0.000725 |    0.000741 |   0.112552 |   0.112535 |       sim
+
+  Teste das tres leis (usando B(spoke)):
+    amplitude de B ao longo de y : 1.107e-2 .. 1.125e-1   (fator 10.17x)
+    amplitude de I(y)            : 2.850 .. 4.199 bits   (delta 1.349)
+    correlacao Pearson B vs I(y) : 0.9687
+    (H-A) constante  -> preve amplitude ~0 e rho indefinido
+    (H-B) ~ I(y)     -> preve rho ~ +1 e B/I(y) estavel
+    razao B/I(y) por nivel       : 3.88e-3  8.10e-3  1.36e-2  1.63e-2  2.15e-2  2.68e-2
+
+====================================================================================================
+PROVENIENCIA (§43): este script e uma RECONSTRUCAO independente a partir da
+descricao textual de c61_consolidado_pesquisa_atual_2026-05-14.md. Os scripts
+originais (codigos/c61_*.py) NAO foram executados nesta sessao. Portanto os
+valores absolutos NAO sao comparaveis celula a celula com o C61; o que este
+experimento decide e a DEPENDENCIA de B_excesso em y, dentro de um pipeline
+internamente consistente.

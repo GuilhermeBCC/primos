@@ -1,0 +1,343 @@
+- main [ref=f4e2]:
+  - generic [ref=f4e3]:
+    - paragraph [ref=f4e4]: Distribuicao por primos
+    - heading [level=1] [ref=f4e5]:
+      - text: Grafico da coluna
+      - code [ref=f4e6]: total_inf
+    - paragraph [ref=f4e7]: A curva mostra a acumulacao do restante nao capturado pelos primos anteriores, seguindo a mesma tabela gerada no terminal.
+  - generic [ref=f4e8]:
+    - generic [ref=f4e9]:
+      - generic [ref=f4e10]:
+        - generic [ref=f4e11]: Calcular ate o primo X
+        - spinbutton "Calcular ate o primo X" [ref=f4e12]: "100"
+      - generic [ref=f4e13]:
+        - generic [ref=f4e14]: Bases primoriais (primo Y)
+        - spinbutton "Bases primoriais (primo Y)" [ref=f4e15]: "50"
+      - button "Atualizar" [ref=f4e16] [cursor=pointer]
+    - paragraph [ref=f4e17]:
+      - text: A pagina usa os primos menores ou iguais a
+      - code [ref=f4e18]: X
+      - text: (padrao 100). A Tabela 3 desenhará Bases para primos menores ou iguais a
+      - code [ref=f4e19]: "Y"
+      - text: .
+    - generic [ref=f4e20]:
+      - generic [ref=f4e21]: Base Numérica Global
+      - combobox "Base Numérica Global" [ref=f4e22] [cursor=pointer]:
+        - option "Base 2 (Binário)"
+        - option "Base 6"
+        - option "Base 8 (Octal)"
+        - option "Base 10 (Decimal)" [selected]
+        - option "Base 30"
+  - generic [ref=f4e23]:
+    - article [ref=f4e24]:
+      - generic [ref=f4e25]: "100"
+      - generic [ref=f4e26]: X informado
+    - article [ref=f4e27]:
+      - generic [ref=f4e28]: 2 -> 0.5000000
+      - generic [ref=f4e29]: Primeiro ponto
+    - article [ref=f4e30]:
+      - generic [ref=f4e31]: 97 -> 0.8796827
+      - generic [ref=f4e32]: Ultimo ponto
+    - article [ref=f4e33]:
+      - generic [ref=f4e34]: "0.1203173"
+      - generic [ref=f4e35]: Distancia ate 1
+    - article [ref=f4e36]:
+      - generic [ref=f4e37]: "25"
+      - generic [ref=f4e38]: Quantidade de primos
+  - generic [ref=f4e39]:
+    - generic [ref=f4e40]:
+      - generic [ref=f4e41]:
+        - paragraph [ref=f4e42]: Modelo matematico
+        - heading "Forma exata, aproximacao e limite" [level=2] [ref=f4e43]
+      - paragraph [ref=f4e44]:
+        - text: A curva acumulada converge para
+        - code [ref=f4e45]: "1"
+        - text: .
+    - generic [ref=f4e46]:
+      - article [ref=f4e47]:
+        - heading "Forma exata" [level=3] [ref=f4e48]
+        - paragraph [ref=f4e49]:
+          - code [ref=f4e50]: total_inf(q) = 1 - prod(1 - 1/p)
+          - text: ", para todo primo"
+          - code [ref=f4e51]: p <= q
+          - text: .
+      - article [ref=f4e52]:
+        - heading "Aproximacao assintotica" [level=3] [ref=f4e53]
+        - paragraph [ref=f4e54]:
+          - code [ref=f4e55]: total_inf(x) ~ 1 - e^-gamma / ln(x)
+        - paragraph [ref=f4e56]:
+          - text: com
+          - code [ref=f4e57]: e^-gamma ~ 0.5614594836
+          - text: .
+      - article [ref=f4e58]:
+        - heading "Limite" [level=3] [ref=f4e59]
+        - paragraph [ref=f4e60]:
+          - code [ref=f4e61]: lim total_inf(q) = 1
+          - text: quando
+          - code [ref=f4e62]: q -> inf
+          - text: .
+  - generic [ref=f4e63]:
+    - generic [ref=f4e64]:
+      - generic [ref=f4e65]:
+        - paragraph [ref=f4e66]: Exploracao
+        - heading "Grafico e tabela" [level=2] [ref=f4e67]
+      - paragraph [ref=f4e68]: Alterne entre a curva acumulada e a tabela completa.
+    - tablist "Visualizacoes" [ref=f4e69]:
+      - tab "Grafico" [selected] [ref=f4e70] [cursor=pointer]
+      - tab "Tabela" [ref=f4e71] [cursor=pointer]
+      - tab "Tabela 2" [ref=f4e72] [cursor=pointer]
+      - tab "Tabela 3" [ref=f4e73] [cursor=pointer]
+      - tab "Tabela 4" [ref=f4e74] [cursor=pointer]
+      - tab "Tabela 5" [ref=f4e75] [cursor=pointer]
+      - tab "Tabela 6" [ref=f4e76] [cursor=pointer]
+    - tabpanel "Grafico" [ref=f4e77]:
+      - generic "Legenda do grafico" [ref=f4e78]:
+        - generic [ref=f4e79]: Curva real
+        - generic [ref=f4e81]: Aproximacao
+        - generic [ref=f4e83]: Limite y = 1
+      - generic [ref=f4e85]:
+        - paragraph [ref=f4e86]: "Roda do mouse: zoom horizontal. Shift + roda: zoom vertical. Duplo clique: reset."
+        - button "Resetar zoom" [ref=f4e87] [cursor=pointer]
+      - img "Grafico da coluna total_inf" [ref=f4e89]:
+        - generic [ref=f4e91]: "0.0927834"
+        - generic [ref=f4e92]: "0.2742267"
+        - generic [ref=f4e93]: "0.4556700"
+        - generic [ref=f4e94]: "0.6371134"
+        - generic [ref=f4e95]: "0.8185567"
+        - generic [ref=f4e96]: "1.0000000"
+        - generic [ref=f4e97]: "2"
+        - generic [ref=f4e98]: "7"
+        - generic [ref=f4e99]: "17"
+        - generic [ref=f4e100]: "29"
+        - generic [ref=f4e101]: "41"
+        - generic [ref=f4e102]: "53"
+        - generic [ref=f4e103]: "67"
+        - generic [ref=f4e104]: "79"
+        - generic [ref=f4e105]: "97"
+        - generic [ref=f4e106]: limite = 1
+        - generic [ref=f4e111]: "0.5000000"
+        - generic [ref=f4e115]: "0.7714286"
+        - generic [ref=f4e119]: "0.8194746"
+        - generic [ref=f4e123]: "0.8420528"
+        - generic [ref=f4e127]: "0.8549063"
+        - generic [ref=f4e131]: "0.8639130"
+        - generic [ref=f4e135]: "0.8703766"
+        - generic [ref=f4e139]: "0.8755485"
+        - generic [ref=f4e143]: "0.8796827"
+        - generic [ref=f4e169]: Primo da linha
+        - generic [ref=f4e170]: total_inf acumulado
+  - generic [ref=f4e171]:
+    - generic [ref=f4e173]:
+      - paragraph [ref=f4e174]: Resumo
+      - heading "Pontos usados no grafico" [level=2] [ref=f4e175]
+    - table [ref=f4e177]:
+      - rowgroup [ref=f4e178]:
+        - row [ref=f4e179]:
+          - columnheader "Primo" [ref=f4e180]
+          - columnheader "total_inf" [ref=f4e181]
+          - columnheader "aproximacao" [ref=f4e182]
+          - columnheader "erro_aproximacao" [ref=f4e183]
+          - columnheader "1 - total_inf" [ref=f4e184]
+          - columnheader "Primos no Vazio" [ref=f4e185]
+          - columnheader "total_inf - 0.5" [ref=f4e186]
+      - rowgroup [ref=f4e187]:
+        - row [ref=f4e188]:
+          - cell "2" [ref=f4e189]
+          - cell "0.5000000" [ref=f4e190]
+          - cell "0.1899852" [ref=f4e191]
+          - cell "0.3100148" [ref=f4e192]
+          - cell "0.5000000" [ref=f4e193]
+          - cell "96.00%" [ref=f4e194]
+          - cell "0.0000000" [ref=f4e195]
+        - row [ref=f4e196]:
+          - cell "3" [ref=f4e197]
+          - cell "0.6666667" [ref=f4e198]
+          - cell "0.4889376" [ref=f4e199]
+          - cell "0.1777291" [ref=f4e200]
+          - cell "0.3333333" [ref=f4e201]
+          - cell "92.00%" [ref=f4e202]
+          - cell "0.1666667" [ref=f4e203]
+        - row [ref=f4e204]:
+          - cell "5" [ref=f4e205]
+          - cell "0.7333333" [ref=f4e206]
+          - cell "0.6511456" [ref=f4e207]
+          - cell "0.0821877" [ref=f4e208]
+          - cell "0.2666667" [ref=f4e209]
+          - cell "88.00%" [ref=f4e210]
+          - cell "0.2333333" [ref=f4e211]
+        - row [ref=f4e212]:
+          - cell "7" [ref=f4e213]
+          - cell "0.7714286" [ref=f4e214]
+          - cell "0.7114669" [ref=f4e215]
+          - cell "0.0599617" [ref=f4e216]
+          - cell "0.2285714" [ref=f4e217]
+          - cell "84.00%" [ref=f4e218]
+          - cell "0.2714286" [ref=f4e219]
+        - row [ref=f4e220]:
+          - cell "11" [ref=f4e221]
+          - cell "0.7922078" [ref=f4e222]
+          - cell "0.7658532" [ref=f4e223]
+          - cell "0.0263546" [ref=f4e224]
+          - cell "0.2077922" [ref=f4e225]
+          - cell "80.00%" [ref=f4e226]
+          - cell "0.2922078" [ref=f4e227]
+        - row [ref=f4e228]:
+          - cell "13" [ref=f4e229]
+          - cell "0.8081918" [ref=f4e230]
+          - cell "0.7811031" [ref=f4e231]
+          - cell "0.0270887" [ref=f4e232]
+          - cell "0.1918082" [ref=f4e233]
+          - cell "76.00%" [ref=f4e234]
+          - cell "0.3081918" [ref=f4e235]
+        - row [ref=f4e236]:
+          - cell "17" [ref=f4e237]
+          - cell "0.8194746" [ref=f4e238]
+          - cell "0.8018294" [ref=f4e239]
+          - cell "0.0176452" [ref=f4e240]
+          - cell "0.1805254" [ref=f4e241]
+          - cell "72.00%" [ref=f4e242]
+          - cell "0.3194746" [ref=f4e243]
+        - row [ref=f4e244]:
+          - cell "19" [ref=f4e245]
+          - cell "0.8289760" [ref=f4e246]
+          - cell "0.8093153" [ref=f4e247]
+          - cell "0.0196607" [ref=f4e248]
+          - cell "0.1710240" [ref=f4e249]
+          - cell "68.00%" [ref=f4e250]
+          - cell "0.3289760" [ref=f4e251]
+        - row [ref=f4e252]:
+          - cell "23" [ref=f4e253]
+          - cell "0.8364118" [ref=f4e254]
+          - cell "0.8209343" [ref=f4e255]
+          - cell "0.0154775" [ref=f4e256]
+          - cell "0.1635882" [ref=f4e257]
+          - cell "64.00%" [ref=f4e258]
+          - cell "0.3364118" [ref=f4e259]
+        - row [ref=f4e260]:
+          - cell "29" [ref=f4e261]
+          - cell "0.8420528" [ref=f4e262]
+          - cell "0.8332610" [ref=f4e263]
+          - cell "0.0087918" [ref=f4e264]
+          - cell "0.1579472" [ref=f4e265]
+          - cell "60.00%" [ref=f4e266]
+          - cell "0.3420528" [ref=f4e267]
+        - row [ref=f4e268]:
+          - cell "31" [ref=f4e269]
+          - cell "0.8471478" [ref=f4e270]
+          - cell "0.8364992" [ref=f4e271]
+          - cell "0.0106486" [ref=f4e272]
+          - cell "0.1528522" [ref=f4e273]
+          - cell "56.00%" [ref=f4e274]
+          - cell "0.3471478" [ref=f4e275]
+        - row [ref=f4e276]:
+          - cell "37" [ref=f4e277]
+          - cell "0.8512790" [ref=f4e278]
+          - cell "0.8445106" [ref=f4e279]
+          - cell "0.0067684" [ref=f4e280]
+          - cell "0.1487210" [ref=f4e281]
+          - cell "52.00%" [ref=f4e282]
+          - cell "0.3512790" [ref=f4e283]
+        - row [ref=f4e284]:
+          - cell "41" [ref=f4e285]
+          - cell "0.8549063" [ref=f4e286]
+          - cell "0.8488088" [ref=f4e287]
+          - cell "0.0060975" [ref=f4e288]
+          - cell "0.1450937" [ref=f4e289]
+          - cell "48.00%" [ref=f4e290]
+          - cell "0.3549063" [ref=f4e291]
+        - row [ref=f4e292]:
+          - cell "43" [ref=f4e293]
+          - cell "0.8582806" [ref=f4e294]
+          - cell "0.8507233" [ref=f4e295]
+          - cell "0.0075573" [ref=f4e296]
+          - cell "0.1417194" [ref=f4e297]
+          - cell "44.00%" [ref=f4e298]
+          - cell "0.3582806" [ref=f4e299]
+        - row [ref=f4e300]:
+          - cell "47" [ref=f4e301]
+          - cell "0.8612959" [ref=f4e302]
+          - cell "0.8541720" [ref=f4e303]
+          - cell "0.0071239" [ref=f4e304]
+          - cell "0.1387041" [ref=f4e305]
+          - cell "40.00%" [ref=f4e306]
+          - cell "0.3612959" [ref=f4e307]
+        - row [ref=f4e308]:
+          - cell "53" [ref=f4e309]
+          - cell "0.8639130" [ref=f4e310]
+          - cell "0.8585848" [ref=f4e311]
+          - cell "0.0053282" [ref=f4e312]
+          - cell "0.1360870" [ref=f4e313]
+          - cell "36.00%" [ref=f4e314]
+          - cell "0.3639130" [ref=f4e315]
+        - row [ref=f4e316]:
+          - cell "59" [ref=f4e317]
+          - cell "0.8662195" [ref=f4e318]
+          - cell "0.8623043" [ref=f4e319]
+          - cell "0.0039152" [ref=f4e320]
+          - cell "0.1337805" [ref=f4e321]
+          - cell "32.00%" [ref=f4e322]
+          - cell "0.3662195" [ref=f4e323]
+        - row [ref=f4e324]:
+          - cell "61" [ref=f4e325]
+          - cell "0.8684126" [ref=f4e326]
+          - cell "0.8634209" [ref=f4e327]
+          - cell "0.0049917" [ref=f4e328]
+          - cell "0.1315874" [ref=f4e329]
+          - cell "28.00%" [ref=f4e330]
+          - cell "0.3684126" [ref=f4e331]
+        - row [ref=f4e332]:
+          - cell "67" [ref=f4e333]
+          - cell "0.8703766" [ref=f4e334]
+          - cell "0.8664684" [ref=f4e335]
+          - cell "0.0039082" [ref=f4e336]
+          - cell "0.1296234" [ref=f4e337]
+          - cell "24.00%" [ref=f4e338]
+          - cell "0.3703766" [ref=f4e339]
+        - row [ref=f4e340]:
+          - cell "71" [ref=f4e341]
+          - cell "0.8722023" [ref=f4e342]
+          - cell "0.8682849" [ref=f4e343]
+          - cell "0.0039174" [ref=f4e344]
+          - cell "0.1277977" [ref=f4e345]
+          - cell "20.00%" [ref=f4e346]
+          - cell "0.3722023" [ref=f4e347]
+        - row [ref=f4e348]:
+          - cell "73" [ref=f4e349]
+          - cell "0.8739530" [ref=f4e350]
+          - cell "0.8691377" [ref=f4e351]
+          - cell "0.0048153" [ref=f4e352]
+          - cell "0.1260470" [ref=f4e353]
+          - cell "16.00%" [ref=f4e354]
+          - cell "0.3739530" [ref=f4e355]
+        - row [ref=f4e356]:
+          - cell "79" [ref=f4e357]
+          - cell "0.8755485" [ref=f4e358]
+          - cell "0.8715033" [ref=f4e359]
+          - cell "0.0040452" [ref=f4e360]
+          - cell "0.1244515" [ref=f4e361]
+          - cell "12.00%" [ref=f4e362]
+          - cell "0.3755485" [ref=f4e363]
+        - row [ref=f4e364]:
+          - cell "83" [ref=f4e365]
+          - cell "0.8770479" [ref=f4e366]
+          - cell "0.8729396" [ref=f4e367]
+          - cell "0.0041083" [ref=f4e368]
+          - cell "0.1229521" [ref=f4e369]
+          - cell "8.00%" [ref=f4e370]
+          - cell "0.3770479" [ref=f4e371]
+        - row [ref=f4e372]:
+          - cell "89" [ref=f4e373]
+          - cell "0.8784294" [ref=f4e374]
+          - cell "0.8749154" [ref=f4e375]
+          - cell "0.0035140" [ref=f4e376]
+          - cell "0.1215706" [ref=f4e377]
+          - cell "4.00%" [ref=f4e378]
+          - cell "0.3784294" [ref=f4e379]
+        - row [ref=f4e380]:
+          - cell "97" [ref=f4e381]
+          - cell "0.8796827" [ref=f4e382]
+          - cell "0.8772689" [ref=f4e383]
+          - cell "0.0024138" [ref=f4e384]
+          - cell "0.1203173" [ref=f4e385]
+          - cell "0.00%" [ref=f4e386]
+          - cell "0.3796827" [ref=f4e387]

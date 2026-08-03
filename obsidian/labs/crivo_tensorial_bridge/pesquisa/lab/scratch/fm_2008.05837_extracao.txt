@@ -1,0 +1,1764 @@
+===== PAGE 1 =====
+arXiv:2008.05837v1  [math.NT]  13 Aug 2020
+A DISPROOF OF HOOLEY’S CONJECTURE
+DANIEL FIORILLI AND GREG MARTIN
+Abstract. Deﬁne G(x; q) to be the variance of primes p ≤ x in the arithmetic progressions
+modulo q, weighted by log p. Hooley conjectured that as soon as q tends to inﬁnity and
+x ≥ q, we have the upper bound G(x; q) ≪ x log q. In this paper we show that the upper
+bound does not hold in general, and that G(x; q) can be asymptotically as large as x(log q +
+log log log x)2/4.
+1. Introduction and statement of results
+Forx>q ≥ 3, we deﬁne the variance
+G(x;q) :=
+∑
+a mod q
+(a,q )=1
+⏐
+⏐
+⏐
+∑
+p≤x
+p≡a mod q
+logp − x
+φ(q)
+⏐
+⏐
+⏐
+2
+,
+as well as the closely related (and perhaps slightly more nat ural)
+VΛ (x;q) :=
+∑
+a mod q
+(a,q )=1
+⏐
+⏐
+⏐
+∑
+n≤x
+n≡a mod q
+Λ(n) − 1
+φ(q)
+∑
+n≤x
+(n,q )=1
+Λ(n)
+⏐
+⏐
+⏐
+2
+.
+Since the pioneering work of Barban, Davenport and Halberst am [
+Ba, DH], the study of this
+variance has seen a long line of developments, and continues to be an active research topic.
+To cite a few of the numerous papers written over the years, we mention the works [ M, H1,
+FG1, FG2, GV, V, Liu, Pe, HS], as well as Hooley’s series of 19 research papers and 2 surve y
+papers (see for instance [ H2, H5, H7, HI, HM]). We also have the recent works [ MP, KR,
+BaF, BW, Sm, CLLR], which explore sparse averages over q, as well as analogues for number
+ﬁelds and function ﬁelds.
+Hooley conjectured [ HM, p. 217], [ H5, equation (2)] that as soon as q tends to inﬁnity
+with x, we have the upper bound
+G(x;q) ≪x logq. (1)
+Our main result is a disproof of this conjecture.
+Theorem 1.1. There exists an inﬁnite sequence of pairs (qj,x j), with qj <x j both tending
+to inﬁnity, for which
+lim
+j→∞
+G(xj;qj)
+xj logqj
+= ∞. (2)
+The same holds for VΛ (xj;qj) in place of G(xj;qj).
+Date: August 14, 2020.
+1
+===== PAGE 2 =====
+One can ask whether the size of G(x;q) and VΛ (x;q) in ( 2) can be made more explicit in
+terms of x and q. Moreover, in light of the work of Keating and Rudnick [ KR, Section 2.2]
+and of the ﬁrst author [ F, Conjecture 1.1], one might be curious as to the correspondi ng size
+ofq relative to x. Finally, one can ask whether the density of the set of moduli qj described
+in Theorem 3.9 can be quantiﬁed.
+These questions are answered in the following more precise v ersion of Theorem 1.1, in
+which we believe the range of q in terms of x is essentially best possible. To make this range
+explicit, we will consider functions h : R≥0 → R≥0 such that
+h(x) is increasing to inﬁnity, and h
+(
+eyA)
+≪A,h h(ey) for every A> 1, (3)
+the prototypical example of which is h(x) = max {log logx, 1}.
+Theorem 1.2. Leth(x) be a function satisfying equation (3), and let ε> 0. If
+ε log logx
+log log logx ≤h(x) ≤ log logx (4)
+when x ≥e3, then for a positive proportion of moduli q, there exist associated values xq such
+that q ≍h(xq) and
+G(xq;q) ≫εxq logq · log logxq
+q . (5)
+In particular, when δ >0 is suﬃciently small, equation (1) cannot hold in any range of q
+that satisﬁes q <δlog logx.
+If on the other hand the function
+h(x) ≤ε log logx
+log log logx,
+for x ≥ e3, then for a positive proportion of moduli q, there exist associated values xq such
+that q ≍h(xq) and
+G(xq;q) ≥
+(1
+4 −ε
+)
+xq · (logq + log log logxq)2 ≫xq(logq)2.
+The same statements hold for VΛ (xq;q) in place of G(xq,q ).
+Remark 1.3. Under GRH, the generalized Riemann hypothesis for Dirichle t L-functions,
+omega results similar to Theorem 1.2 hold for all moduli q. Indeed, we will show in Theo-
+rem 3.9 that for any function h satisfying equation ( 3) andh(x) ≤δ log logx withδ >0 small
+enough, there exists a sequence {xq}q≥1 such thatφ(q) ≍h(xq) and having the property that
+G(xq;q)/ (xq logq) tends to inﬁnity as q → ∞.
+Our method also produces an omega result in a wider range, nam ely for
+log logx
+log log logx ≤q ≤ (logx)δ
+with δ small enough. Indeed, G(x;q) can be as large as (x log logx)(logq)/φ (q) (combine
+Theorem 3.9 with Proposition 2.3). However, in this range sharper omega results will be
+obtained in [ BrF] for a weighted variant of VΛ (x;q) and all higher even moments.
+One might wonder whether omega results analogous to Theorem 1.2 also hold for ﬁxed
+values of q, as x → ∞. For instance, in the case q = 4,
+VΛ (x; 4) = |ψ (x,χ −4)|2
+2 = Ω
+(
+x(log log logx)2)
+2
+===== PAGE 3 =====
+by Littlewood’s celebrated result [Lit]. This result has been generalized by Davidoﬀ to all real
+Dirichlet characters (private communication), and as a res ult, an application of Parseval’s
+identity results in
+VΛ (x;q) = Ω
+(x(log log logx)2
+φ(q)
+)
+, (6)
+which is comparable to [ FG1, equation (1.22)]. In the next theorem we generalize the res ults
+of Littlewood and Davidoﬀ to all characters modulo q. We also show that the large values
+of |ψ (x,χ )| withχ running over the Dirichlet characters modulo q can be synchronized, and
+as a result we obtain an omega result sharper than ( 6).
+Theorem 1.4. Letq ≥ 3 be ﬁxed. For any ﬁxed nonprincipal character χ modq,
+ℜ(θ(x,χ )) = Ω −
+(
+x
+1
+2 log log logx
+)
+. (7)
+Moreover,
+G(x;q) = Ω
+(
+x(log log logx)2)
+. (8)
+The same oscillation resuts hold with ψ (x,χ ) and VΛ (x;q) in place of θ(x,χ ) and G(x;q),
+respectively.
+We remark that the sequence of x-values implied by these oscillation results depends upon χ
+or q; the implied Ω -constants, however, are absolute.
+Our ﬁnal theorem is an omega result on the average of V (x;q) overq. Hooley conjectured
+the upper bound (
+1) based on his result [ H5, Theorem 1], which states (assuming GRH) that
+uniformly for q ≤x, one has the upper bound
+1
+T
+∫ T
+log 2
+e−yG(ey;q)dy ≪ logq,
+that is, equation ( 1) holds on average over logx. A natural question to ask here would
+be whether replacing this average with a more classical q-average would result in the same
+upper bound, that is, whether
+1
+Q
+∑
+q≤Q
+G(x;q) ≪x logQ. (9)
+As it turns out, this assertion is also false, as we show below .
+Theorem 1.5. Let ε >0 be small enough, and let Q : R≥0 → N be a monotonic function
+with the property (
+3) and such that Q(x) ≤ε(log logx)
+1
+2/ (log log logx)
+1
+2 . Then we have the
+omega result
+1
+Q(x)
+∑
+Q(x)<q≤2Q(x)
+G(x;q) = Ω
+(
+x(log log logx)2)
+,
+and the same statement holds for VΛ (x;q) in place of G(x;q).
+Let us brieﬂy describe the tools used in the proofs of Theorem s 1.2, 1.4, and 1.5. The
+ﬁrst step, which is carried out in Section 2, is to show that if GRH is false, then a stronger
+but ineﬀective omega result holds. Indeed, if L(s,χ ) has a non-trivial zero ρχ = Θ χ +iγχ
+oﬀ the critical line, then by Landau’s theorem |θ(x,χ ) − 1χ =χ 0x| can be as large as xΘ χ −ε.
+(Here 1χ =χ 0 equals 1 if χ = χ 0 and 0 otherwise.) This works well for ﬁxed moduli q (as in
+Theorem 1.4); however, one needs to modify this approach to have a result which is uniform
+3
+===== PAGE 4 =====
+in the range q ≤xo(1) (for Theorem 1.2). To achieve this, we apply Parseval’s identity ( 11)
+and positivity.
+Let us use GRH(χ ) to denote the generalized Riemann hypothesis for a speciﬁc D irichletL-
+functionL(s,χ ). If qe is the least modulus for which a character χ e exists such that GRH (χ e)
+is false, then χ e will induce a character modulo every multiple of qe whose associated Dirichlet
+L-function also violates GRH. As a result, we will deduce (see Proposition 2.3) that G(x;q)
+can be as large as x2Θ χ e −ε/φ (q); since Θ χ e is independent of q and x, this deduction will
+violate Hooley’s conjecture ( 1) in the range q ≤xo(1) for a positive proportion of moduli q.
+In other words, Hooley’s conjecture in any range of the form q ≍ xo(1) is stronger than
+GRH; indeed, Hooley’s conjecture in a range of the form q ≍ xδ implies the zero-free strip
+ℜ(s)> 1
+2 + δ
+2 for all Dirichlet L-functions modulo q (see Proposition 2.2).
+A diﬃculty arises in this approach when one is looking for a re sult which holds for many
+values of q. Indeed, if one uses the oscillations of θ(x,χ e) − 1χ =χ 0x to create large values
+of G(x;q), say on a sequence xj, then the condition q ≍ h(xq) will force q to be in a set
+which is possibly thin, since Landau’s theorem alone does no t give the rate of growth of xj.
+To circumvent this possible issue we applied a reﬁned omega r esult of Kaczorowski and
+Pintz [ KP], which gives a rate of growth for xj; however, their main theorem requires the
+assumption that L(σ,χ e) ̸= 0 for 1
+2 ≤σ <1. Fortunately, for our purposes it is suﬃcient to
+apply a weaker result, which as we will show can be proven unco nditionally.
+In the second step, which is more intricate, we assume that GR H holds. Our general
+strategy in Section 3 is to apply the explicit formula and to synchronize the summa nds using
+homogeneous Diophantine approximation. This goes back to L ittlewood’s original approach,
+modiﬁed as in [ MV, Theorem 15.11] and [ RS, Lemma 2.4]. However, working uniformly in q
+poses signiﬁcant new challenges. In the classical proofs, t he quantity x− 1
+2 (ψ (x) −x) is ex-
+pressed as a sum over zeros of ζ(s), which under the Riemann hypothesis is approximated by
+−
+∑
+ρ
+xiγ
+ρ ≈ −
+∑
+γ
+xiγ
+iγ = −2
+∑
+γ> 0
+sin(γ logx)
+γ . (10)
+If one applies the same approximation to ψ (x,χ ), then one runs into the problem of potential
+real zeros ρχ = 1
+2 , that is, γχ = 0. Even assuming Chowla’s conjecture L( 1
+2,χ ) ̸= 0, we would
+still not be able to control the ordinate of the smallest zero uniformly in q. Moreover, the
+approximation ( 10) has an error term of size x
+1
+2 , which translates to x
+1
+2 logq in the case of
+ψ (x,χ ). This error term would need to be smaller than a main term ≍ x
+1
+2 log(q log logx),
+which is not the case in the range (log logx)δ ≤q ≤ log logx.
+In order to circumvent these issues, we keep the term on the le ft hand side of equation ( 10)
+as it is, and bound the contribution of real zeros by applying a generalization of the 1-level
+density result of Hughes and Rudnick [ HR], as well as a result of Selberg [ Se] on multiplicities
+of zeros of L(s,χ ) (see Lemma 3.1 for both applications). We compute the average of ψ (ey,χ )
+in suitable short intervals, which will be determined by an a pplication of homogeneous Dio-
+phantine approximation, to synchronize the frequencies yγχ/ 2π mod 1 simultaneously for all
+zeros ρχ = 1
+2 +iγχ , with height at most T , of all L(s,χ ) with χ modq. Interestingly, in
+certain ranges, rather than synchronizing an unbounded num ber of frequencies for a single
+character, we synchronize a large enough but bounded number of frequencies for each char-
+acter modulo q. This step forces the value of logx to be as large as exp
+(
+cφ(q)T log(qT )
+)
+for
+4
+===== PAGE 5 =====
+some constant c> 0, which explains the range q ≤ log logx/ log log logx in the second part
+of Theorem 1.2.
+We also localize the large values fairly precisely in Theorem 1.2, that is, we obtain two-sided
+bounds on x in terms of q andT . The key observation here is that we can exploit the almost-
+periodicity of ψ (ey,χ ) as in [ RS, Section 2.2] by ﬁnding many values of n in the Diophantine
+approximation step, which will force one of these values to b e ≥ exp
+(c
+3φ(q)T log(qT )
+)
+. Once
+this is done, the last step is to estimate the resulting sums u sing the Riemann–von Mangoldt
+formula and an evaluation of the average log-conductor [ FiMa, Proposition 3.3], which yields
+the second part of Theorem 1.2.
+In order to obtain the full range in Theorem 1.2 (that is, q ≤ ε log logx), this approach
+needs to be further modiﬁed. Indeed, the fact that we are sync hronizing the frequencies
+yγχ/ 2π mod 1 for all charactersχ modq forcesx to be as large as exp(qO(q)). To reduce this
+bound, we instead synchronize a subset of characters moduloq, resulting in the weaker omega
+result ( 5), which is still strong enough to contradict Hooley’s conje cture ( 1). This approach
+introduces additional diﬃculties in the estimation of the a verage of the log-conductor, which
+are overcome by applying the recent statistical results [ BrF, Lemma 3.1] and [ F, Lemma 3.2]
+(see Lemmas 3.2 and 3.6 below).
+In summary, in Section 2 we establish propositions that imply our main theorems when
+GRH is false; in Section 3 we prove more delicate results that imply our main theorems w hen
+GRH is true. In particular, our main technical result is Theo rem 3.9, after which we deduce
+Theorems 1.1, 1.2, 1.4, and 1.5.
+2. Hooley’s conjecture and GRH
+The goal of this section is to show that Hooley’s conjecture ( 1) in any range of the form
+q ≍ xo(1) is stronger than GRH; as a result, in the proof of Theorem 1.1 (that is, when
+disproving Hooley’s conjecture) we will be able to assume GR H in subsequent sections. We
+will use the classical notation
+ψ (x;q,a ) :=
+∑
+n≤x
+n≡a mod q
+Λ(n); θ(x;q,a ) :=
+∑
+p≤x
+p≡a mod q
+logp,
+and for a Dirichlet character χ modq,
+ψ (x,χ ) :=
+∑
+n≤x
+χ (n)Λ(n); θ(x,χ ) :=
+∑
+p≤x
+χ (p) logp.
+We record the Parseval identities
+VΛ (x;q) = 1
+φ(q)
+∑
+χ mod q
+χ ̸=χ 0
+|ψ (x,χ )|2; G(x;q) = 1
+φ(q)
+∑
+χ mod q
+|θ(x,χ ) − 1χ =χ 0x|2. (11)
+Our ﬁrst step is to see that if χ modq is a character for which L(s,χ ) does not satisfy
+the Riemann Hypothesis, then |ψ (x,χ )| and |θ(x,χ ) − 1χ =χ 0x| have large values. This will
+follow from a result of Kaczorowski and Pintz [ KP] which we will adapt in order to obtain
+an unconditional statement. One should keep in mind that thi s will give no information
+about uniformity in q. We also mention that for χ =χ 0, we have the more precise results of
+Pintz [ Pi] and Schlage–Puchta [ SP].
+5
+===== PAGE 6 =====
+Lemma 2.1. Fix ε >0, let q ≥ 1, and let χ be a character modq. Deﬁne Θ χ ≥ 1
+2 to be
+the supremum of the real parts of the zeros of L(s,χ ). Then, for every large enough X (in
+terms of χ and ε), there exists x ∈ [X 1−ε,X ] such that
+ℜ(ψ (x,χ )) − 1χ =χ 0x< −xΘ χ −ε.
+Proof. Suppose ﬁrst that L(Θ χ,χ ) ̸= 0 . Then the claim follows from setting f (x) =
+ℜ(ψ (x,χ ) − 1χ =χ 01x≥1x) and applying [ KP, Theorem 1]. Indeed,
+∫ ∞
+0
+f (x)x−s−1dx = − 1
+2s
+(L′(s,χ )
+L(s,χ ) + L′(s, χ )
+L(s, χ )
+)
+− 1χ =χ 0
+s − 1,
+which is regular in the half plane ℜ(s)> Θ χ but not in any half plane of the form ℜ(s)> Θ χ −
+ε. Here we used the fact that the residues of L′(s,χ )/L (s,χ ) are nonnegative, since L(s,χ ) −
+1χ =χ 0/ (s − 1) is entire (in other words, the poles of L′(s,χ )/L (s,χ ) and L′(s, χ )/L (s, χ )
+cannot cancel each other).
+Suppose otherwise that L(Θ χ,χ ) = 0 , and thus χ ̸= χ 0. The explicit formula [ MV,
+Theorems 12.5 and 12.10] implies that for T ≥ 1,
+ψ (x,χ ) = −
+∑
+ρχ
+|ℑ(ρχ )|≤T
+xρχ
+ρχ
++O
+(
+log(qx) + x(log(qxT ))2
+T
+)
+.
+We deduce that for any 0<T 1 <T 2,
+1
+T2 −T1
+∫ T2
+T1
+e−Θ χ tψ (et,χ )dt = −
+∑
+ρχ ̸=Θ χ
+eT2(ρχ −Θ χ ) −eT1(ρχ −Θ χ )
+ρχ (ρχ − Θ χ )(T2 −T1) − ords=Θ χL(s,χ )
+Θ χ
++O
+(
+e−Θ χ T1 log(qT2)
+)
+.
+Taking T1 = (1 −ε) logX and T2 = log X, and noting that the inﬁnite sum over zeros
+in the last equation converges absolutely, we deduce that fo r large enough X there exists
+x ∈ [X 1−ε,X ] for which
+x−Θ χ ℜ(ψ (x,χ ))< −ords=Θ χL(s,χ )
+2Θ χ
+.
+The claim follows. □
+With this omega result in hand, we will deduce that in certain ranges, the upper bound ( 1)
+is stronger than GRH. This is made precise in the following pr oposition. The goal here is to
+overcome the uniformity problems caused by the fact that Θ χ depends on χ in Lemma 2.1.
+This will be done by noticing that for many moduli q, characters of small conductor occur
+in the sums in equation ( 11).
+Proposition 2.2. Fix 0<δ < 1, and assume that equation (1) holds in the range xδ ≤q ≤
+2xδ. Then every Dirichlet L-function is nonvanishing in the half-plane ℜ(s)> 1
+2 + δ
+2. If one
+replacesG(x;q) with VΛ (x;q) in equation (1), then the same half-plane is zero-free for all
+Dirichlet L-functions corresponding to nonprincipal characters.
+Proof. We prove the contrapositive. Suppose that there exists a pri mitive Dirichlet L-
+function L(s,χ e) of conductor qe ≥ 1 that has a zero with real part βe > 1
+2 + δ
+2. By
+6
+===== PAGE 7 =====
+Lemma 2.1, for every 0 < ε < βe there exists an increasing sequence {xj}j≥1 tending to
+inﬁnity such that
+|θ(xj,χ e) − 1χ =χ 0xj| ≥ xβ e−ε
+j .
+We may assume that each xj > q1/δ
+e , so that any interval of length xδ
+j contains a multiple
+of qe. For each j ≥ 1, choose an integer xδ
+j ≤qj ≤ 2xδ
+j that is a multiple of qe, and let χ j be
+the character modqj induced by χ e. Note that
+|θ(xj,χ e) −θ(xj,χ j)| ≤ logqj ≪δ logxj, (12)
+and hence for j large enough in terms of χ e and ε,
+|θ(xj,χ j) − 1χ =χ 0xj| ≥ xβ e−ε
+j (13)
+as well. Consequently, when j is large enough we have that
+G(xj;qj) = 1
+φ(qj)
+∑
+χ mod qj
+|θ(xj,χ ) − 1χ =χ 0xj|2
+≥ |θ(xj,χ j) − 1χ =χ 0xj|2
+qj
+≥ x2(β e−ε)
+j
+2xδ
+j
+= x2β e−δ−2ε
+j
+2 , (14)
+so that
+G(xj;qj)
+xj logqj
+≫ x2β e−1−δ−2ε
+j
+logqj
+≫ x2β e−1−δ−2ε
+j
+δ logxj
+. (15)
+By assumption, 2βe − 1 −δ >0, and so the exponent 2βe − 1 −δ − 2ε is positive as long as
+ε is chosen small enough. Therefore
+lim
+j→∞
+G(xj;qj)
+xj logqj
+= ∞,
+contradicting equation ( 1). The proof is identical for VΛ (x;q). □
+We now adapt the arguments in the proof of Proposition 2.2 to prove a proposition that
+is more suitable for the proof of Theorem 1.1.
+Proposition 2.3. Assume that GRH is false. Then there exists an absolute const ant δ >0
+with the following property. Let h(x) be an increasing function tending to inﬁnity such that
+h(x) = o(xδ) as x → ∞ . For a positive proportion of moduli q, there exist associated
+values xq such that h(x1−δ
+q ) ≤q ≤h(xq) and
+G(xq;q) ≥x1+δ
+q .
+If GRH (χ ) is false for some nonprincipal character χ , then the same lower bound holds with
+VΛ (xq;q) in place of G(xq;q).
+Proof. Fix a modulus qe ≥ 1 for which there exists an associated primitive character χ e such
+thatL(s,χ e) has a zero with real part βe> 1
+2. Fix a positive number ε<β e − 1
+2, and choose
+a positive number δ <βe − 1
+2 −ε ≤ 1
+2. Now let q be any large enough multiple of qe; the set
+of such moduli q has positive (though ineﬀective) density in N. By Lemma 2.1, there exists
+xq ∈ [h−1(q),h −1(q)
+1
+1− δ ] such that
+|θ(xq,χ e)|>x β e−ε
+q .
+7
+===== PAGE 8 =====
+Note that this implies that q ∈ [h(x1−δ
+q ),h (xq)]. Denote by χ q the character modq induced
+byχ e. Then the calculations in equations ( 12) through ( 14) apply exactly to this situation;
+we conclude that
+G(xq;q) ≫x2β e−δ−2ε
+q ,
+and the right-hand side is eventually larger than x1+δ
+j by our choice of δ, establishing the
+asserted lower bound. The proof for VΛ (x;q) is identical as long as χ e is nonprincipal. □
+To end this section, we further adapt Proposition 2.2 with the aim of proving Theorem 1.4.
+This situation is much easier since there are no uniformity i ssues (that is, q is ﬁxed).
+Proposition 2.4. Fix q ≥ 1, and assume that there exists a character χ e modq such that
+GRH(χ e) is false. Then, there exists a sequence {xi}i≥1, depending on q, such that for each
+ε> 0,
+G(xi;q) ≥ 1
+φ(q)|θ(xi,χ e) − 1χ e=χ 0xi|2 ≫ε,q x2Θ χ e −ε
+i .
+Here, Θ χ e is the supremum of real parts of zeros of L(s,χ e) with χ modq. Similarly for
+VΛ (x;q) and ψ (x,χ ).
+Proof. This follows at once from equation ( 11) and Lemma 2.1. □
+3. Explicit formulas and homogeneous Diophantine approximat ion
+The goal of this section is to show that GRH implies Theorem 1.2. Our goal will be to
+synchronize the arguments of the summands in the explicit fo rmula, but only for a subset Fq
+of the set Xq of characters modulo q.
+Throughout,γχ denotes the imaginary part of a nontrivial zero of L(s,χ ), and qχ denotes
+the conductor of χ . We let ∥t∥ denote the distance from t to the nearest integer, and we use
+the shorthand log2t = log logt and log3t = log log logt.
+Lemma 3.1. Letq ≥ 3 be an integer. If χ modq is a nonprincipal character, then assuming
+GRH(χ ) we have the bound
+ords= 1
+2
+L(s,χ ) ≪ logq
+log2q.
+Moreover, if GRH (χ ) is true for all nonprincipal χ modq, then
+∑
+χ mod q
+ords= 1
+2
+L(s,χ ) ≤
+(1
+2 +oq→∞(1)
+)
+φ(q).
+Proof. The ﬁrst bound is well known (see [ Se] or [ IK, Proposition 5.21]). As for the second,
+it follows from [ FiMi, Theorem 2.1] (which generalizes [ HR] to composite moduli). Indeed,
+letting f (x) := (sin(2πx)/ 2πx)2, we have
+ˆf (x) =
+{
+1
+2 − |x|
+4 , if |x| ≤ 2,
+0, otherwise. (16)
+8
+===== PAGE 9 =====
+Since ζ( 1
+2) ̸= 0 and we are assuming that all non-trivial zeros of L(s,χ ) with χ ̸= χ 0 have
+real part 1
+2, it follows that
+∑
+χ mod q
+ords= 1
+2
+L(s,χ ) ≤
+∑
+χ mod q
+χ ̸=χ 0
+f
+(logq
+2π γχ
+)
+,
+which by [ FiMi, Theorem 2.1] is ≲ φ(q)/ 2. □
+We will also need to control the conductors of the characters in Fq. We deﬁne Φ q = #Fq.
+We will require Fq to have the property that
+χ ∈ F q if and only if χ ∈ F q. (17)
+Lemma 3.2. Letw(q)> 0 be any function tending to zero as q → ∞. For each q ≥ 3, there
+exists a subset Fq ⊂ X q of the set of characters modulo q of cardinality
+Φ q = #Fq ≥φ(q)
+(
+1 −O(w(q)2)
+)
+, (18)
+having the property (17), such that logqχ = log q + O
+(
+w(q)−1 log2q
+)
+for each character
+χ ∈ F q.
+Proof. By [ BrF, Lemma 3.1], we have the estimate
+1
+φ(q)
+∑
+χ mod q
+(logqχ − logq)2 ≪ (log2q)2. (19)
+Combined with [ FiMa, Proposition 3.3] and Chebyshev’s inequality, this yields
+1
+φ(q)#{χ modq : | logqχ − logq|>w (q)−1 log2q} ≪ w(q)2.
+Since qχ =qχ , the characters not included in the above set have the proper ty ( 17), and the
+desired estimate ( 18) follows. □
+We are now ready to estimate the logarithmic averages of ψ (x,χ ) andθ(x,χ ) over a short
+interval. By carefully choosing this interval to synchroni ze the frequencies in the explicit
+formula, we will ultimately create large values of G(x;q) and VΛ (x;q). The Riemann–von
+Mangoldt formula
+N(T,χ ) := # {ρχ : |ℑ(ρχ )| ≤ T } = T
+π log
+(qχT
+2πe
+)
++O(log(qT )) (20)
+forT ≥ 2 will be central in our analysis. The next lemma records some e stimates that follow
+easily from this asymptotic formula and partial summation.
+Lemma 3.3. For any real parameters, 0<δ < 1 and T ≥δ−1,
+∑
+|γχ |>T
+eiyγχ
+ρ2
+χ
+(i sin(δγχ )
+δ + cos(δγχ )
+2
+)
+≪ 1
+δ
+∑
+|γχ |>T
+1
+γ2χ
+≪ logqT
+δT ;
+max
+{ ∑
+0≤γχ ≤T
+sin2(δγχ )
+δ|ρχ |4 ,
+∑
+0≤γχ ≤T
+γχ | sin(δγχ ) cos(δγχ )|
+|ρχ |4
+}
+≪δ
+∑
+0≤γχ ≤T
+1
+γ2
+χ
+≪δ logq.
+9
+===== PAGE 10 =====
+The next lemma is a careful evaluation of the averages of ψ (et,χ ) − 1χ =χ 0et andθ(et,χ ) −
+1χ =χ 0et over a short interval. The speciﬁc interval will be chosen la ter using homegeneous
+Diophantine approximation, and will contain a large value o f those functions.
+Lemma 3.4. Let q ≥ 1 be an integer, and let Fq be a set of characters modulo q with the
+property (17) such that GRH (χ ) is true for all χ ∈ F q. Moreover, let 0 < δ <1, T ≥ δ−1,
+and M ≥ 1 be real parameters, and deﬁne
+Rδ(y) := 1
+2δ
+∫ y+δ
+y−δ
+∑
+χ ∈Fq
+(ψ (et,χ ) − 1χ =χ 0et)dt;
+Sδ(y) := 1
+2δ
+∫ y+δ
+y−δ
+∑
+χ ∈Fq
+(θ(et,χ ) − 1χ =χ 0et)dt.
+(a) For all y ≥ 0,
+Sδ(y) = Rδ(y) +O(e
+y
+2 Φ q). (21)
+(b) If n ∈ N satisﬁes ∥nγχδ/ 2π∥ < M−1 for each 0 ≤ γχ ≤ T with χ ∈ F q, then
+y = (n + 1)δ has the property that
+Rδ(y) = −e
+y
+2
+∑
+χ ∈Fq
+∑
+0≤γχ ≤T
+(2γχ sin(δγχ )(γχ sin(δγχ ) + cos(δγχ ))
+δ|ρχ |4 +
+(1
+4 −γ2
+χ
+) cos2(δγχ )
+|ρχ |4
+)
++O
+(
+e
+y
+2 Φ q
+(log(qT )
+δT + min
+(φ(q)
+Φ q
+, logq
+log2q
+)
++ y logq
+e
+y
+2
++ log(qT ) logT
+M +δ logq
+))
+. (22)
+Proof. We begin by noting that part (a) is a direct consequence of the bound
+|ψ (x,χ ) −θ(x,χ )| ≤
+∑
+pk≤x
+k≥2
+logp ≪x
+1
+2.
+As for part (b), we can transfer the question to primitive cha racters by noting that if χ ∗
+denotes the primitive character inducing χ , then
+∑
+χ ∈Fq
+ψ (et,χ ) −
+∑
+χ ∈Fq
+ψ (et,χ ∗) ≪ Φ qt logq.
+Moreover,L(s,χ ) and L(s,χ ∗) have the same zeros on the critical line. Hence, the explicit
+formula [ MV, Theorems 12.5 and 12.10] gives that for y ≥ 1 and S ≥ 1,
+Rδ(y) = − 1
+2δ
+∫ y+δ
+y−δ
+∑
+χ ∈Fq
+∑
+ρχ
+|ℑ(ρχ )|≤S
+etρχ
+ρχ
+dt +O
+(
+Φ qy logq + Φ qey(log(qeyS))2
+S
+)
+= − 1
+2δ
+∑
+χ ∈Fq
+∑
+ρχ
+|ℑ(ρχ )|≤S
+eyρχ
+ρ2
+χ
+(eδρχ −e−δρχ ) +O
+(
+Φ qy logq + Φ qey(log(qeyS))2
+S
+)
+= − 1
+2δ
+∑
+χ ∈Fq
+∑
+ρχ
+eyρχ
+ρ2
+χ
+(eδρχ −e−δρχ ) +O(Φ qy logq)
+10
+===== PAGE 11 =====
+after taking S → ∞ . Using e±δρχ = e±iδγχ (1 ± δ
+2 +O(δ2)) and truncating the inﬁnite sum
+over zeros using Lemma 3.3, we deduce the estimate
+Rδ(y) = −e
+y
+2
+∑
+χ ∈Fq
+∑
+ρχ
+eiyγχ
+ρ2
+χ
+(i sin(δγχ )
+δ + cos(δγχ )
+2
+)
++O(Φ qy logq + Φ qδe
+y
+2 logq)
+= −e
+y
+2
+∑
+χ ∈Fq
+∑
+0≤γχ ≤T
+(i sin(δγχ )
+δ
+(eiyγχ
+ρ2
+χ
+−e−iyγχ
+ρχ 2
+)
++ cos(δγχ )
+2
+(eiyγχ
+ρ2
+χ
++ e−iyγχ
+ρχ 2
+))
+(23)
++O
+(
+e
+y
+2
+Φ q log(qT )
+δT +e
+y
+2 min
+(
+φ(q), Φ q
+logq
+log2q
+)
++ Φ qy logq + Φ qδe
+y
+2 logq
+)
+.
+where we have grouped conjugate zeros together, using Lemma 3.1 to bound the contribution
+from possible zeros at s = 1
+2 for which this grouping is erroneous.
+We now apply the hypothesis thaty = (n+1)δ with ∥nγχδ/ 2π∥<M −1 for each 0 ≤γχ ≤T
+andχ ∈ F q. It follows that e±iyγχ =e±iδγχ (1 +O(M −1)), and thus the main term ( 23) equals
+−e
+y
+2
+∑
+χ ∈Fq
+∑
+0≤γχ ≤T
+(i sin(δγχ )
+δ
+(eiδγχ
+ρ2
+χ
+−e−iδγχ
+ρχ 2
+)
++ cos(δγχ )
+2
+(eiδγχ
+ρ2
+χ
++ e−iδγχ
+ρχ 2
+))
++O
+(e
+y
+2
+M
+∑
+χ ∈Fq
+∑
+0≤γχ ≤T
+1
+|ρχ |
+)
+= −e
+y
+2
+∑
+χ ∈Fq
+∑
+0≤γχ ≤T
+{ −2 sin(δγχ )
+δ|ρχ |4
+((1
+4 −γ2
+χ
+)
+sin(δγχ ) −γχ cos(δγχ )
+)
++ cos(δγχ )
+|ρχ |4
+((1
+4 −γ2
+χ
+)
+cos(δγχ ) +γχ sin(δγχ )
+) }
++O
+(
+Φ q
+e
+y
+2
+M log(qT ) logT
+)
+= −e
+y
+2
+∑
+χ ∈Fq
+∑
+0≤γχ ≤T
+(2γχ sin(δγχ )(γχ sin(δγχ ) + cos(δγχ ))
+δ|ρχ |4 +
+(1
+4 −γ2
+χ
+) cos2(δγχ )
+|ρχ |4
+)
++O
+(
+Φ q
+e
+y
+2
+M log(qT ) logT + Φ qδe
+y
+2 logq
+)
+by Lemma 3.3. □
+Now that we have expressed averages of θ(x,χ ) and ψ (x,χ ) in suitable short intervals in
+terms of sums over zeros, our strategy is to estimate the sums in equation ( 22) using the
+Riemann–von Mangoldt formula ( 20).
+Lemma 3.5. Let q ≥ 1 be an integer, and let Fq be a set of characters modulo q with the
+property (17) such that GRH (χ ) is true for all χ ∈ F q. For any 0<δ ≤e−1 and T ≥eδ−1,
+δ
+∑
+χ ∈Fq
+∑
+0≤γχ ≤T
+2γ4
+χ
+|ρχ |4
+sin2(δγχ )
+(δγχ )2 = Φ q
+2 log(qδ−1)
++O
+(
+δΦ q log(qT ) logT +δ
+1
+2 Φ q log(qδ−1) + (Eq + Φ q) log(Tδ ) + Φ q log(qT )
+δT
+)
+, (24)
+11
+===== PAGE 12 =====
+where
+Eq :=
+∑
+χ ∈Fq
+(logq − logqχ ). (25)
+Proof. We will see that the main contribution in the sum on the left ha nd side of ( 24) comes
+from zeros γχ of intermediate size. We can therefore discard low-lying ze ros as follows:
+δ
+∑
+χ ∈Fq
+∑
+0≤γχ ≤T
+2γ4
+χ
+|ρχ |4
+sin2(δγχ )
+(δγχ )2 =δ
+∑
+χ ∈Fq
+∑
+δ− 1
+2 <γχ ≤T
+2γ4
+χ
+|ρχ |4
+sin2(δγχ )
+(δγχ )2 +O
+(
+δ
+∑
+χ ∈Fq
+N(δ− 1
+2,χ )
+)
+=δ
+∑
+χ ∈Fq
+∑
+δ− 1
+2 <γχ ≤T
+(
+2 +O
+( 1
+γ2χ
+)) sin2(δγχ )
+(δγχ )2 +O(Φ qδ
+1
+2 log(qδ− 1
+2 ))
+= 2δ
+∑
+χ ∈Fq
+∑
+δ− 1
+2 <γχ ≤T
+sin2(δγχ )
+(δγχ )2 +O(Φ qδ
+3
+2 log(qδ− 1
+2 ) + Φ qδ
+1
+2 log(qδ−1)),
+and the ﬁrst error term is smaller than the second. Deﬁne
+N(t, Fq) :=
+∑
+χ ∈Fq
+N(t,χ ) =
+∑
+χ ∈Fq
+(t
+π log
+(qχt
+2πe
+)
++O(log(qt))
+)
+=
+∑
+χ ∈Fq
+t
+π log(qt) −
+∑
+χ ∈Fq
+t
+π (logq − logqχ ) +O
+( ∑
+χ ∈Fq
+(
+t + log(qt)
+) )
+= Φ q
+t
+π log(qt) +O
+(
+Eqt + Φ q
+(
+t + log(qt)
+))
+by the asymptotic formula ( 20). Notice that counting only zeros above the real axis would
+yield 1
+2N(t, Fq) in place of N(t, Fq) thanks to the property ( 17) and the functional equation
+for Dirichlet L-functions. We may now compute
+2δ
+∑
+χ ∈Fq
+∑
+δ− 1
+2 <γχ ≤T
+sin2(δγχ )
+(δγχ )2 = 2δ
+∫ T
+δ− 1
+2
+sin2(δt)
+(δt)2 d
+(1
+2N(t, Fq)
+)
+(26)
+=δN(t, Fq) sin2(δt)
+(δt)2
+⏐
+⏐
+⏐
+⏐
+T
+δ− 1
+2
+−δ
+∫ T
+δ− 1
+2
+(2 sin(δt) cos(δt)
+δt2 − 2 sin2(δt)
+δ2t3
+)
+N(t, Fq)dt
+= −δ
+∫ T
+δ− 1
+2
+2
+(sin(2δt)
+2δt2 − sin2(δt)
+δ2t3
+)
+N(t, Fq)dt +O
+(
+δ
+1
+2 Φ q log(qδ− 1
+2 ) + Φ q log(qT )
+δT
+)
+= −Φ qδ
+π
+∫ T
+δ− 1
+2
+2
+(sin(2δt)
+2δt2 − sin2(δt)
+δ2t3
+)
+t log(qt)dt
++O
+(
+Φ q
+(
+δ log(qT ) logT + log(Tδ )
+)
++Eq log(Tδ ) +δ
+1
+2 Φ q log(qδ−1) + Φ q log(qT )
+δT
+)
+,
+12
+===== PAGE 13 =====
+using sin u
+u ≪ min{1, 1
+|u|}. Finally, integrating by parts in the other direction, the m ain term
+in this expression equals
+− Φ qδ
+π t log(qt) sin2(δt)
+(δt)2
+⏐
+⏐
+⏐
+⏐
+T
+δ− 1
+2
++ Φ qδ
+π
+∫ T
+δ− 1
+2
+sin2(δt)
+(δt)2 (log(qt) + 1)dt
+= Φ q
+π
+∫ ∞
+0
+sin2u
+u2 (log(qδ−1u) + 1)du +O
+(
+δ
+1
+2 Φ q log(qδ− 1
+2 ) + Φ q log(qT )
+δT
+)
+= Φ q
+2 log(qδ−1) +O
+(
+δ
+1
+2 Φ q log(qδ−1) + Φ q log(qT )
+δT + Φ q
+)
+by the evaluation
+∫ ∞
+0
+sin2 u
+u2 du = π
+2 (which can be derived from equation ( 16)). □
+Now that we have evaluated some of the main terms in equation ( 22), we can deduce a
+precise estimate of the values attained by Rδ(y) and Sδ(y) in Lemma 3.4.
+Lemma 3.6. Let q ≥ 1 be an integer, and let Fq be a set of characters modulo q with the
+property (17) such that GRH (χ ) is true for all χ ∈ F q. Let δ >0 be small enough (in absolute
+terms), T ≥ eδ−1 and M ≥ 1. If n ∈ N satisﬁes ∥nγχδ/ 2π∥ < M−1 for each 0 ≤ γχ ≤ T
+with χ ∈ F q, then y = (n + 1)δ has the property that
+Rδ(y) = −e
+y
+2 Φ q log(q2δ−1)
+2
++O
+(
+e
+y
+2 Φ q
+(log(qT )
+δT +
+(Eq
+Φ q
++ 1
+)
+log(Tδ ) +y logq
+e
+y
+2
++ log(qT ) logT
+M +δ
+1
+2 log(qT ) + logq
+log2q
+))
+,
+whereEq was deﬁned in equation (25).
+Proof. We ﬁrst truncate part of the sum in Lemma 3.4, in order to expand sin(δγχ ) and
+cos(δγχ ) into Taylor series. Doing so, we see that the main term in the e stimate ( 22) equals
+−e
+y
+2
+∑
+χ ∈Fq
+∑
+0≤γχ ≤δ− 1
+2
+(2γχ sin(δγχ ) cos(δγχ )
+δ|ρχ |4 +
+(1
+4 −γ2
+χ
+) cos2(δγχ )
+|ρχ |4
+)
+−e
+y
+2δ
+∑
+χ ∈Fq
+∑
+0≤γχ ≤T
+2γ4
+χ
+|ρχ |4
+sin2(δγχ )
+(δγχ )2 +O
+(
+e
+y
+2δ
+1
+2 Φ q log(qδ−1)
+)
+= −e
+y
+2δ
+∑
+χ ∈Fq
+∑
+0≤γχ ≤T
+2γ4
+χ
+|ρχ |4
+sin2(δγχ )
+(δγχ )2 −e
+y
+2
+∑
+χ ∈Fq
+∑
+0≤γχ ≤δ− 1
+2
+1
+4 +γ2
+χ
+|ρχ |4 +O
+(
+e
+y
+2δ
+1
+2 Φ q log(qδ−1)
+)
+= −e
+y
+2δ
+∑
+χ ∈Fq
+∑
+γχ ≥0
+2γ4
+χ
+|ρχ |4
+sin2(δγχ )
+(δγχ )2 −e
+y
+2
+∑
+χ ∈Fq
+∑
+γχ ≥0
+1
+|ρχ |2 +O
+(
+e
+y
+2δ
+1
+2 Φ q log(qδ−1) +e
+y
+2 Φ q
+log(qT )
+δT
+)
+.
+(27)
+The second double sum can be treated by using the functional e quation (with Lemma 3.1
+accounting for possible zeros at s = 1
+2), and applying [ FiMa, Lemma 3.5] and the Littlewood
+13
+===== PAGE 14 =====
+bound L′(1,χ )/L (1,χ ) ≪ log2q; we obtain
+∑
+χ ∈Fq
+∑
+γχ ≥0
+1
+|ρχ |2 = 1
+2
+∑
+χ ∈Fq
+∑
+γχ
+1
+|ρχ |2 +O
+(Φ q logq
+log2q
+)
+= 1
+2
+∑
+χ ∈Fq
+logqχ +O
+(Φ q logq
+log2q
+)
+= Φ q logq
+2 +O
+(Φ q logq
+log2q +Eq
+)
+.
+Combining this evaluation with Lemma 3.5, we ﬁnd that the sum of the ﬁrst two terms in
+equation ( 27) equals
+−e
+y
+2
+Φ q log(q2δ−1)
+2
++O
+(
+e
+y
+2 Φ q
+(
+δ log(qT ) logT +δ
+1
+2 log(qδ−1) + log(qT )
+δT +
+(Eq
+Φ q
++ 1
+)
+log(Tδ ) + logq
+log2q
+))
+. □
+Now that we know exactly how large Rδ(y) andSδ(y) can be, it is time to understand more
+precisely the set of y which are admissible. In particular, it is important for us t o localize
+these values in terms of the modulus q. This will be done using a counting argument, inspired
+by the proof of [ RS, Lemma 2.4].
+Lemma 3.7. Let Λ = {λ 1,...,λ k} be a set of real numbers. For any positive integers M
+and N,
+#{n ≤N : ∥nλ∥ ≤ M −1 for all λ ∈ Λ } ≥ N
+M k − 1.
+Proof. Consider the integer multiples nv, with 1 ≤n ≤N, of the vector v = (λ 1,...,λ k) ∈
+Rk/ Zk. If we divide Rk/ Zk into M k cubes of side length M −1, then one of these cubes will
+contains ≥N/M k multiples of v. If the integers producing these multiples are m1 <m 2 <
+· · ·<m s, then we have
+{n ≤N : ∥nλ∥ ≤ M −1 for all λ ∈ Λ } ⊃ {m2 −m1,m 3 −m1,...m s −m1},
+and the cardinality of the right-hand side is at least N/M k − 1. □
+Proposition 3.8. Fix ε> 0 suﬃciently small, and let f,g : N → R>0 be two functions such
+thatf is minorized by a large enough constant, and such that (ε−1 logq)/φ (q) ≤g(q) ≤ logq.
+If GRH is true, then for each suﬃciently large q there exists xq satisfying
+log2xq ≍ε φ(q)f (q)g(q)
+(
+1 + log(f (q))
+logq
+)
+with the property that
+G(xq;q)
+xq
+≥
+(1
+4 − 2ε
+) g(q)(log(q2f (q)))2
+logq .
+Under the slightly weaker assumption that GRH (χ ) is true for every nonprincipal character χ ,
+the same statement holds with G(xq;q) replaced by VΛ (xq;q).
+Proof. We apply Lemma 3.2 with w(q) = (log 2q)−1. We deduce the existence of a set Gq
+of characters modulo q for which |Gq| ≥ φ(q)(1 −K(log2q)−2), where K >0 is an absolute
+constant, such that logqχ = log q +O((log2q)2) for each χ ∈ G q. We can assume that
+all elements of Gq are complex characters, since there are ≪ 2ω (q) ≪ √q real characters
+14
+===== PAGE 15 =====
+modulo q. Since qχ = qχ , we can also assume that Gq has the property ( 17). We extract a
+subset Fq ⊂ G q of cardinality
+Φ q = 2
+⌊φ(q)g(q)
+2 logq (1 −K(log2q)−2)
+⌋
+for which ( 17) holds, where the right-hand side is at least 2 when q is suﬃciently large. By
+Lemma 3.2, the error term ( 25) then satisﬁes the bound
+Eq ≪ Φ q(log2q)2.
+We now apply Lemma 3.7 to the set Λ = {0 ≤ γχ ≤ T,χ ∈ F q}. For T large enough, it
+follows from equation ( 20) that the set S of values ofn ≤N for which ∥nδγχ/ 2π∥< (2πM )−1
+has at least NM (−1+o(1))Φ q T log(qT )/ 2π −1 elements. Taking N =M Φ qT log(qT )/π , we obtain that
+S ∩ [N
+1
+3,N ] ̸= ∅ . Then, Lemma 3.6 implies that for y =δ(n + 1) with n ∈S,
+Sδ(y) = −e
+y
+2 Φ q log(q2δ−1)
+2
++O
+(
+e
+y
+2 Φ q
+(log(qT )
+δT + (log2q)2 log(δT ) + y logq
+e
+y
+2
++ log(qT ) logT
+M +δ
+1
+2 log(qT ) + logq
+log2q
+))
+.
+If C =C(ε)> 0 is large enough, then picking T =C/δ , M =C logT and 0<δ <C −2 will
+result, for q and y large enough, in the bound
+Sδ(y) ≤ −e
+y
+2 Φ q log(q2δ−1)
+(1 − 3ε
+4
+) 1
+2
+. (28)
+Now Sδ(y) is the average of the function ∑
+χ ∈Fq (θ(et,χ ) − 1χ =χ 0et) over the short interval
+et ∈ [ey−δ,e y+δ], and hence this function itself has such a large negative val ue in that interval.
+In other words, there exists a value x =ey(1 +O(δ)) such that
+∑
+χ ∈Fq
+(θ(x,χ ) − 1χ =χ 0x) ≤ −x
+1
+2 Φ q log(q2δ−1)
+(1 − 2ε
+4
+) 1
+2
+, (29)
+since C is large enough in terms of ε. Using positivity in ( 11) and applying the Cauchy-
+Schwarz inequality, we obtain that
+G(x;q) ≥ 1
+φ(q)
+∑
+χ ∈Fq
+|θ(x,χ ) − 1χ =χ 0x|2 ≥ 1
+φ(q)Φ q
+⏐
+⏐
+⏐
+∑
+χ ∈Fq
+(θ(x,χ ) − 1χ =χ 0x)
+⏐
+⏐
+⏐
+2
+≥x Φ q
+φ(q) (log(q2δ−1))2
+(1 − 2ε
+4
+)
+. (30)
+Since y =δ(n + 1) with n ∈ [N
+1
+3,N ], it follows that the associated x satisﬁes
+log2x ≍ε δ−1 log2(δ−1)Φ q log(qδ−1). (31)
+The result follows from taking δ =f (q)−1 log2f (q).
+The proof is identical for VΛ (x;q). □
+We are now ready to prove our main technical theorem, at which point we will be able to
+deduce Theorems 1.1, 1.2, 1.4, and 1.5.
+Theorem 3.9. Assume GRH, and ﬁx ε> 0 small enough.
+15
+===== PAGE 16 =====
+(a) If h(x) is an increasing function satisfying
+εlog2x
+log3x ≤h(x) ≤ (logx)
+ε2
+3 (32)
+for all x ≥ e3, then for all moduli q there exist associated values xq satisfying
+h(exp((logxq)c1ε− 1
+)) ≤φ(q) ≤h(exp((logxq)c2ε− 1
+)) such that
+G(xq;q) ≫εxq logq · log2xq
+φ(q) .
+(b) If h(x) is a function with the property (3) and satisfying
+h(x) ≤εlog2x
+log3x (33)
+for all x ≥e3, then for all suﬃciently large moduli q there exist associated values xq
+satisfying φ(q) ≍ε h(xq) such that
+G(xq;q) ≥
+(1
+4 −ε
+)
+xq(logq + log3xq)2.
+These results hold with VΛ (xq;q) in place of G(xq;q), under the weaker assumption that
+GRH(χ ) is true for every nonprincipal character χ .
+Proof. Under the condition ( 32), we apply Proposition 3.8 with f (q) equal to a suﬃciently
+large absolute constant, and with g(q) = ε log2(h−1(φ(q)))/ (2φ(q)). Note that the inequal-
+ity h(exp(q2ε− 1φ (q))) ≥ φ(q) holds for q large enough, and thus g(q) ≤ logq. Moreover,
+h(exp(q2ε− 2
+)) ≤ q
+2
+3 ≤ φ(q), and hence g(q) ≥ (ε−1 logq)/φ (q). Therefore, the hypotheses
+of Proposition 3.8 are satisﬁed. We deduce the existence of a sequence {xq}q≥q0 such that
+log2xq ≍φ(q)g(q) and
+G(xq;q)
+xq
+≫g(q) logq ≍ log2xq · logq
+φ(q) ,
+establishing part (a).
+On the other hand, under the conditions ( 3) and ( 33), we make the choices g(q) = log q
+and
+f (q) :=
+
+
+
+
+
+
+
+log2(h−1(φ(q)))
+φ(q) logq , if log2(h−1(φ(q))) ≤q2,
+log2(h−1(φ(q)))
+φ(q) log3(h−1(φ(q))), otherwise.
+The condition ( 33) ensures that f (q) is minorized by a large enough positive constant when q
+is suﬃciently large. Moreover, one can check that
+φ(q)f (q) logq ·
+(
+1 + log(f (q))
+logq
+)
+≍ log2(h−1(φ(q))).
+16
+===== PAGE 17 =====
+Hence, Proposition 3.8 (applied with ε
+4 in place of 2ε) yields a real number xq satisfying
+log2xq ≍ log2(h−1(φ(q))) with the property that if log2(h−1(φ(q)))>q 2,
+G(xq;q)
+xq
+≥
+(1
+4 − ε
+2
+)
+(log(q2f (q)))2
+≥
+(1
+4 − ε
+2
+)(
+log
+(q log2(h−1(φ(q)))
+log3(h−1(φ(q)))
+)) 2
+≥
+(1
+4 −ε
+) (
+log
+(
+q log2(h−1(φ(q)))
+)) 2
+,
+when q is suﬃciently large, and similarly when log2(h−1(φ(q))) ≤ q2. Moreover, the esti-
+mate log2xq ≍ log2(h−1(φ(q))) combined with the property ( 3) implies that φ(q) ≍ h(xq),
+establishing part (b). □
+Proof of Theorems 1.1 and 1.2. We prove Theorem 1.2 which implies Theorem 1.1. If we
+assume that GRH is false, then the desired result for G(x;q) follows from Proposition 2.3.
+On the other hand, if we assume that GRH holds, then the desire d result follows from
+applying Theorem 3.9, which holds for all moduli q, and then restricting to the positive
+proportion of moduli q that satisfy φ(q) ≥ 1
+2q, say. (The constant 1
+2 is unimportant here; any
+constant less than 1 suﬃces, since we know [ Sch2, Theorem 1, §8] (see also [ Sch1, Section 5])
+that the limiting distribution function φ(q)/q is strictly increasing on (0, 1).)
+The proof is similar for VΛ (x;q), and the Riemann hypothesis for principal characters χ 0
+is never needed (see the formulas ( 11)). □
+Proof of Theorem 1.4. If GRH (χ ) is false, then the desired result for θ(x,χ ) follows from
+Proposition 2.4. If GRH (χ ) is true, then we argue analogously to the proof of Propositio n 3.8.
+Take Fq = {χ, χ } in Lemma 3.6, as well as T = C/δ , M = C logT and δ < C−2
+with C large enough. Take moreover N = M T log(qT )/π in Lemma 3.7. Hence, there exists
+n ∈ [N
+1
+3,N ] such that y = (n + 1)δ has the property that
+Sδ(y) ≤ − 1
+2e
+y
+2 log(δ−1).
+Since log2x = logy ≍q δ−1 log(δ−1) log2(δ−1), we have that e
+y
+2 log(δ−1) ≍q x
+1
+2 log3x and the
+lower bound ( 7) follows. The proof of the lower bound ( 8) is similar, this time taking Fq to
+be the set of all characters modulo q and applying equation ( 30). □
+Proof of Theorem 1.5. IfQ(x) is bounded, and thus is eventually constant Q(x) = Q0, then
+the result follows from the bound ∑
+Q0<q≤2Q0
+G(x;q) ≥G(x; 2Q0)
+and Theorem 1.4.
+We now assume that Q(x) tends to inﬁnity. If GRH is false, we let χ e modqe be a
+primitive character for which L(s,χ e) has a non-trivial zero oﬀ the critical line. Then, for x
+large enough the interval (Q(x), 2Q(x)] will contain a multiple qj of qe. Hence, if χ j modqj
+is the character induced by χ e, we have that
+∑
+Q(x)<q≤2Q(x)
+G(x;q) ≥ |θ(x,χ j) − 1χ j=χ 0|2
+φ(q) ,
+and the rest of the proof proceeds as in the proof of Propositi on 2.2.
+17
+===== PAGE 18 =====
+If GRH is true, then we argue as in the proof of Proposition 3.8. We apply Lemma 3.7 to
+the set Λ = {0 ≤γχ ≤T : χ modq, Q<q ≤ 2Q}. Taking N =M 2Q2T log(QT )/π , we see that
+the set S of values of n ≤ N for which ∥nδQγχ/ 2π∥ < (2πM )−1 has at least one element
+exceeding N
+1
+9 . Then we set T =C/δ Q, M =C logT and δQ ≤C −2 with C large enough in
+Lemma 3.6, and obtain that for y =δQ(n + 1) with n ∈S,
+SδQ(y) ≤ −
+(1
+2 −ε
+)
+e
+y
+2φ(q) log(q2δ−1
+Q ).
+Hence, as in ( 30), for each large enough Q there exists xQ such that
+1
+Q
+∑
+Q<q≤2Q
+G(xQ;q) ≫ xQ
+Q
+∑
+Q<q≤2Q
+(log(q2δ−1
+Q ))2 ≫xQ(log(Q2δ−1
+Q ))2,
+and for which
+log2xQ ≍Q2δ−1
+Q log(Qδ−1
+Q ).
+The rest of the proof proceeds as in the proof of Theorem 3.9. □
+Acknowledgements
+The work of the ﬁrst author was supported at the University of Ottawa by an NSERC
+discovery grant and at the Institut Mathématique de Jussieu by a postdoctoral fellowship
+from the Fondation Sciences Mathématiques de Paris, and was initiated at the University of
+Michigan. The second author was supported in part by a Natura l Sciences and Engineering
+Research Council of Canada Discovery Grant. We would like to thank Régis de la Bretèche
+for helpful discussions and for his comments.
+References
+[BaF] R. Baker and T. Freiberg, Sparser variance for primes in arithmetic progression. Monatsh. Math. 187
+(2018), no. 2, 217–236.
+[BrF] R. de la Bretèche and D. Fiorilli, Moments of moments of primes in arithmetic progressions . Preprint.
+[Ba] M. B. Barban, The large sieve method and its applications in the theory of nu mbers. Uspekhi Mat.
+Nauk 21 (1966) 51–102 (Russian), Russian Math. Surveys 22 (1966) 49–103.
+[BW] J. Brüdern and T. D. Wooley, Sparse variance for primes in arithmetic progression. Q. J. Math. 62
+(2011), no. 2, 289–305.
+[CLLR] V. Chandee, Y. Lee, S.-C. Liu, M. Radziwiłł, Simple zeros of primitive Dirichlet L-functions and
+the asymptotic large sieve. Q. J. Math. 65 (2014), no. 1, 63–87.
+[D] Harold Davenport, Multiplicative number theory. Third edition. Revised and with a preface by Hugh L.
+Montgomery. Graduate Texts in Mathematics, 74. Springer-V erlag, New York, 2000. xiv+177 pp.
+[DH] H. Davenport and H. Halberstam, Primes in arithmetic progressions. Michigan Math. J. 13 (1966)
+485–489.
+[F] Daniel Fiorilli, The Distribution of the Variance of Primes in Arithmetic Progres sions. Int. Math. Res.
+Not. IMRN 2015, no. 12, 4421–4448.
+[FiMa] Daniel Fiorilli and Greg Martin, Inequities in the Shanks-Rényi Prime Number Race: An asymptot ic
+formula for the densities. J. Reine Angew. Math. 676 (2013), 121–212.
+[FiMi] Daniel Fiorilli and Steven J. Miller, Surpassing the ratios conjecture in the 1-level density of Dirichlet
+L-functions. Algebra Number Theory 9 (2015), no. 1, 13–52.
+[FG1] J. B. Friedlander, D. A. Goldston, Variance of distribution of primes in residue classes. Quart. J.
+Math. Oxford Ser. (2) 47 (1996), no. 187, 313–336.
+[FG2] J. B. Friedlander, D. A. Goldston, Note on a variance in the distribution of primes. Number theory
+in progress, Vol. 2 (Zakopane-Kościelisko, 1997), 841–848 , de Gruyter, Berlin, 1999.
+[G] P. X. Gallagher, The large sieve. Mathematika 14 (1967) 14–20.
+18
+===== PAGE 19 =====
+[GV] Daniel A. Goldston and Robert C. Vaughan, On the Montgomery-Hooley asymptotic formula. Sieve
+methods, exponential sums, and their applications in numbe r theory (Cardiﬀ, 1995), 117–142, London
+Math. Soc. Lecture Note Ser., 237, Cambridge Univ. Press, Ca mbridge, 1997.
+[HS] A.J. Harper, K. Soundararajan, Lower bounds for the variance of sequences in arithmetic progr essions:
+primes and divisor functions. Q. J. Math. 68 (2017), no. 1, 97–123.
+[H1] C. Hooley, On the Barban-Davenport-Halberstam theorem. I. Collection of articles dedicated to Helmut
+Hasse on his seventy-ﬁfth birthday, III. J. Reine Angew. Mat h. 274/275 (1975), 206–223
+[H2] C. Hooley, On the Barban-Davenport-Halberstam theorem. II. J. London Math. Soc. (2) 9 (1974/75),
+625–636.
+[H5] Hooley, C. On the Barban-Davenport-Halberstam theorem. V. Proc. London Math. Soc. (3) 33 (1976),
+no. 3, 535?548.
+[H7] C. Hooley, On the Barban-Davenport-Halberstam theorem. VII. J. London Math. Soc. (2) 16 (1977),
+no. 1, 1–8.
+[HI] C. Hooley, The distribution of sequences in arithmetic progressions. Proceedings of the International
+Congress of Mathematicians (Vancouver, B.C., 1974), Vol. 1 , pp. 357–364. Canad. Math. Congress,
+Montreal, Que., 1975.
+[HM] C. Hooley, On theorems of Barban-Davenport-Halberstam type. Number theory for the millennium, II
+(Urbana, IL, 2000), 195–228, A K Peters, Natick, MA, 2002.
+[HR] C. Hughes and Z. Rudnick, Linear Statistics of Low-Lying Zeros of L-functions, Quart. J. Math. Oxford
+54 (2003), 309–333.
+[IK] H. Iwaniec and E. Kowalski, Analytic number theory. Ame rican Mathematical Society Colloquium
+Publications, 53. American Mathematical Society, Provide nce, RI, 2004. xii+615 pp. ISBN: 0-8218-
+3633-1
+[KP] J. Kaczorowski and J. Pintz, Oscillatory properties of arithmetical functions. I. Acta Math. Hungar.
+48 (1986), no. 1-2, 173–185.
+[KR] J. P. Keating and Z. Rudnick, The Variance of the Number of Prime Polynomials in Short Intervals
+and in Residue Classes . To appear, International Mathematics Research Notices.
+[Lit] J. E. Littlewood, Sur la distribution des nombres premiers. C. R. Acad. Sci. Paris, vol. 158, 1914,
+263–266.
+[Liu] H.-Q. Liu, Lower bounds for sums of Barban-Davenport-Halberstam type. J. Reine Angew. Math. 438
+(1993), 163–174.
+[MP] H. Mikawa, T. P. Peneva, Primes in arithmetic progressions to spaced moduli. Arch. Math. (Basel) 84
+(2005), no. 3, 239–248.
+[M] Hugh L. Montgomery, Primes in arithmetic progressions. Michigan Math. J. 17 (1970) 33–39.
+[MV] Hugh L. Montgomery and Robert C. Vaughan, Multiplicative number theory. I. Classical theory. Cam-
+bridge Studies in Advanced Mathematics, 97. Cambridge Univ ersity Press, Cambridge, (2007). xviii+552
+pp.
+[Pe] A. Perelli, The L 1 norm of certain exponential sums in number theory: a survey. Number theory, II
+(Rome, 1995). Rend. Sem. Mat. Univ. Politec. Torino 53 (1995), no. 4, 405–418.
+[Pi] J. Pintz, Oscillatory properties of the remainder term of the prime number formula. Studies in pure
+mathematics, 551–560, Birkhäuser, Basel, 1983.
+[RS] Michael Rubinstein and Peter Sarnak, Chebyshev’s bias. Experiment. Math. 3 (1994), no. 3, 173-197.
+[SP] J.-C. Schlage-Puchta, Oscillations of the error term in the prime number theorem. Acta Math. Hungar.
+156 (2018), no. 2, 303–308.
+[Sch1] I. J. Schoenberg, Über die asymptotische Verteilung reeller Zahlen mod 1, Math. Z. 28 (1928), 171–
+199.
+[Sch2] I. J. Schoenberg, On asymptotic distributions of arithmetical functions. Trans. Amer. Math. Soc. 39
+(1936), no. 2, 315–330.
+[Se] Atle Selberg, Contributions to the theory of Dirichlet’s L-functions. Skr. Norske Vid. Akad. Oslo. I.
+(1946). no. 3, 62 pp.
+[Sm] E. Smith, A Barban-Davenport-Halberstam asymptotic for number ﬁelds. Proc. Amer. Math. Soc. 138
+(2010), no. 7, 2301–2309.
+19
+===== PAGE 20 =====
+[T] Gérald Tenenbaum, Introduction à la théorie analytique et probabiliste des nomb res. Deuxième édition,
+Cours Spécialisés, 1. Société Mathématique de France, Pari s, (1995). xv+457 pp.
+[V] Robert C. Vaughan, On a variance associated with the distribution of primes in arith metic progressions.
+Proc. London Math. Soc. (3) 82 (2001), no. 3, 533–553.
+CNRS, Université Paris-Saclay, Laboratoire de mathématique s d’Orsay, 91405, Orsay,
+France.
+E-mail address : daniel.fiorilli@universite-paris-saclay.fr
+Department of Mathematics, University of British Columbia, Ro om 121, 1984 Mathematics
+Road, Canada V6T 1Z2
+E-mail address : gerg@math.ubc.ca
+20

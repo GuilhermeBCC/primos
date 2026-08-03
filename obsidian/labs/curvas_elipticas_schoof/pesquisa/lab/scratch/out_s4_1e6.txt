@@ -1,0 +1,80 @@
+=== §30 ground truth BSGS (curva generica) ===
+  BSGS vs contagem direta, p<2000: 300/300 PASS
+═══ SCHOOF COMPLETO — TODOS OS ℓ VIA FROBENIUS ═══
+
+secp256k1 CM: y^2=x^3+7: 17/17 ✓ 
+generic non-CM: y^2=x^3+3x+5: 16/16 ✓ 
+LMFDB 12528.a1: y^2=x^3-387x+2930: 16/16 ✓ 
+y^2=x^3+x: 17/17 ✓ 
+y^2=x^3+1: 17/17 ✓ 
+y^2=x^3+2x+3: 17/17 ✓ 
+
+── Primos maiores ──
+  secp256k1 CM: y^2=x^3+7
+    p=251: Schoof=0 Real=0 ✓
+    p=509: Schoof=0 Real=0 ✓
+    p=1021: Schoof=-14 Real=-14 ✓
+    p=2003: Schoof=0 Real=0 ✓
+    p=4007: Schoof=0 Real=0 ✓
+    p=8009: Schoof=0 Real=0 ✓
+    p=10007: Schoof=0 Real=0 ✓
+    p=20011: Schoof=-112 Real=-112 ✓
+    p=50021: Schoof=0 Real=0 ✓
+  generic non-CM: y^2=x^3+3x+5
+    p=251: Schoof=27 Real=27 ✓
+    p=509: Schoof=18 Real=18 ✓
+    p=1021: Schoof=-23 Real=-23 ✓
+    p=2003: Schoof=-36 Real=-36 ✓
+    p=4007: Schoof=42 Real=42 ✓
+    p=8009: Schoof=68 Real=68 ✓
+    p=10007: Schoof=-117 Real=-117 ✓
+    p=20011: Schoof=41 Real=41 ✓
+    p=50021: Schoof=88 Real=88 ✓
+  LMFDB 12528.a1: y^2=x^3-387x+2930
+    p=251: Schoof=-12 Real=-12 ✓
+    p=509: Schoof=-10 Real=-10 ✓
+    p=1021: Schoof=5 Real=5 ✓
+    p=2003: Schoof=-48 Real=-48 ✓
+    p=4007: Schoof=-67 Real=-67 ✓
+    p=8009: Schoof=168 Real=168 ✓
+    p=10007: Schoof=28 Real=28 ✓
+    p=20011: Schoof=158 Real=158 ✓
+    p=50021: Schoof=-18 Real=-18 ✓
+Total: 27/27
+
+── Timing comparison ──
+  lmfdb_12528a1 p=10007: Direto=28 (5ms) | Schoof=28 (17ms) ✓
+  lmfdb_12528a1 p=50021: Direto=-18 (29ms) | Schoof=-18 (23ms) ✓
+  lmfdb_12528a1 p=100003: Direto=176 (89ms) | Schoof=176 (10ms) ✓
+  BSGS vs Schoof(lab) em {1e4..1e6}: 5/5 PASS
+  estimativa: ~20s para 78495 primos (BSGS)
+  [ck] ck_ap_GEN_1000000.json n=78495 15.1s
+  a_p = 0 em 98/78495 (0.125%)  [curva CM daria ~50%]
+
+=== item 5: excesso por q, curva generica (sem CM) ===
+q	exc_real	se_bin	exc_pred_GL2	z	exc_pred_CMsplit	exc_pred_CMinert
+5	1.2064		0.0076	1.1979		1.12	1.7188		0.7292
+7	1.1369		0.0092	1.1424		-0.59	1.6528		0.6563
+11	1.1062		0.0118	1.0908		1.30	1.5950		0.5958
+13	1.0937		0.0129	1.0769		1.31	1.5799		0.5804
+17	1.0751		0.0148	1.0588		1.10	1.5605		0.5608
+19	1.0629		0.0156	1.0526		0.66	1.5540		0.5542
+23	1.0463		0.0171	1.0435		0.17	1.5444		0.5445
+29	1.0197		0.0191	1.0345		-0.78	1.5351		0.5351
+31	1.0244		0.0198	1.0323		-0.39	1.5328		0.5328
+37	1.0139		0.0216	1.0270		-0.61	1.5274		0.5274
+41	1.0488		0.0231	1.0244		1.06	1.5247		0.5247
+43	1.0337		0.0235	1.0233		0.44	1.5235		0.5235
+47	1.0377		0.0246	1.0213		0.66	1.5215		0.5215
+
+=== item 5: ratio com particao fantasma (D/q) — predicao pre-registrada: ~1 ===
+D	avgSplit	avgInert	ratio_fantasma	ratio_esperado_GL2
+-3	1.0609		1.0772		0.9849		0.9923
+-4	1.0763		1.0640		1.0115		1.0113
+-7	1.0440		1.0784		0.9680		0.9789
+-8	1.0653		1.0724		0.9934		0.9795
+-11	1.0658		1.0673		0.9986		1.0051
+-19	1.0918		1.0401		1.0497		1.0419
+-43	1.0618		1.0880		0.9759		0.9623
+
+[ck] ck_generica_1000000.json

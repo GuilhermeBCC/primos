@@ -1,0 +1,44 @@
+[VALIDACAO]
+hipotese: R_ge7 pode ter normalizacao global e/ou fator de borda simples detectavel na amostra atual
+arquivo_teorico: teorias/fatores_finos_R_ge7_c4_gamma_v1.md
+arquivo_teste: validacoes/auditoria_fatores_finos_R_ge7.py
+entrada: resultados/bloco_sextico_total_c4_gamma.csv
+criterio_sucesso: reproduzir gcd 96 e testar p-a, pares (p-a)(p-b), potencias e sinais
+nivel_rigor: R2 computacional local; amostra curta
+
+linhas_naozero=6
+gcd_global=96
+sign_gcds={'positive': 38400, 'negative': 288}
+linear_p_minus_a_universal_full_range=[5, 33, 49, 77]
+linear_p_minus_a_border_range_0_14=[5]
+pair_p_minus_a_p_minus_b_universal=[]
+pair_count=0
+gcd_after_dividing_p_minus_5=8
+
+[POTENCIAS_PRIMAS]
+q=2 min_vq=5 exps=[7, 5, 7, 9, 5, 10]
+q=3 min_vq=1 exps=[2, 2, 3, 1, 2, 2]
+q=5 min_vq=0 exps=[1, 1, 1, 2, 0, 1]
+q=7 min_vq=0 exps=[0, 0, 0, 0, 0, 0]
+q=11 min_vq=0 exps=[0, 0, 0, 0, 0, 0]
+q=13 min_vq=0 exps=[0, 0, 0, 0, 0, 0]
+
+[TABELA_NORMALIZADA]
+p= 13 u=    5 R_ge7=     -5760 R/96=     -60 R/(p-5)=    -720 R/g=     -60 fatores=[(2, 2), (3, 1), (5, 1)]
+p= 17 u=  -15 R_ge7=    -76320 R/96=    -795 R/(p-5)=   -6360 R/g=    -795 fatores=[(3, 1), (5, 1), (53, 1)]
+p= 29 u=   21 R_ge7=   -397440 R/96=   -4140 R/(p-5)=  -16560 R/g=   -4140 fatores=[(2, 2), (3, 2), (5, 1), (23, 1)]
+p= 37 u=  -35 R_ge7=     38400 R/96=     400 R/(p-5)=    1200 R/g=     400 fatores=[(2, 4), (5, 2)]
+p= 41 u=    9 R_ge7=   -585504 R/96=   -6099 R/(p-5)=  -16264 R/g=   -6099 fatores=[(3, 1), (19, 1), (107, 1)]
+p= 53 u=   45 R_ge7=  -2442240 R/96=  -25440 R/(p-5)=  -50880 R/g=  -25440 fatores=[(2, 5), (3, 1), (5, 1), (53, 1)]
+
+[RED_TEAM]
+risco_amostra_curta=alto
+fatores_por_sinal_nao_promovidos=True
+xk_w3_validado=False
+
+[RESUMO]
+status_global=PASSOU
+resultado_obtido: gcd global 96 auditado; fator linear p-5 divide todos os residuos; nenhum par (p-a)(p-b) universal no intervalo [-20,80]
+observacao: p-33, p-49 e p-77 tambem aparecem no range amplo, mas sao aliases frageis de seis pontos ate ampliacao de amostra
+limite_da_validacao: seis primos; nao prova fator assintotico e nao valida X_k ou W_3
+proximo_passo: reparametrizar R_ge7/(p-5) e so depois decidir classificacao de grau 7

@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "lab": "STV",
+  "seq": 1,
+  "headHash": "0d7744c7664c073fd62868a689fcb88485e5111e22192ceeeb6432b88c651d80",
+  "lastEventAt": "2026-08-04T22:30:00.000Z",
+  "activeTask": null,
+  "activeProposal": null,
+  "tasks": {},
+  "attempts": {},
+  "notes": {},
+  "proposals": {},
+  "escalations": {},
+  "blockingEscalations": [],
+  "counters": {
+    "nonIdleCycles": 1,
+    "cyclesWithoutGain": 0,
+    "nonIdleSinceConsolidation": 1
+  },
+  "consolidation": {
+    "due": false,
+    "lastCompletedSeq": null,
+    "lastCompletedAt": null
+  }
+}

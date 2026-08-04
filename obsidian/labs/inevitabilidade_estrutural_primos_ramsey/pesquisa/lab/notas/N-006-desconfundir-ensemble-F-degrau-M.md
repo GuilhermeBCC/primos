@@ -929,4 +929,8 @@ ordem em que o custo manda:**
 
 ## Desfecho
 
-(preenchido depois: virou P-XXX / arquivada em (data) por (motivo))
+**ARQUIVADA em 2026-08-03.** Esta nota permaneceu aberta como base da decisao
+terminal da linha `delta_k` e foi absorvida pelo desfecho C da `N-008`: no alvo
+de mistura convergido, `delta_k` nao separa o `TCG_n` do componente `F`. Os
+resultados numericos desta nota permanecem evidencia exploratoria; a atribuicao
+causal e a rota para `IPR-P-002` foram encerradas, sem promocao.

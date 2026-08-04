@@ -4,6 +4,7 @@
   "private": true,
   "description": "Tabela e grafico da acumulacao da coluna total_inf para numeros primos.",
   "scripts": {
+    "test": "node --test test/brain-file-backend.test.js test/registry-parser.test.js obsidian/labs/_governanca/tests/lease-lock.test.js obsidian/labs/_governanca/tests/ledger-operacional.test.js obsidian/labs/_governanca/tests/template_contract.test.js",
     "start": "node server.js",
     "table": "node gerar-tabela.js",
     "research:export": "node obsidian/labs/mertens_oscilacao_segunda_ordem/codigo/pesquisa-exportar-sequencia.js",
@@ -17,10 +18,8 @@
     "research:verificar": "node obsidian/labs/_governanca/ferramentas/verificar-loop.js",
     "research:contradicoes": "node obsidian/labs/_governanca/ferramentas/detectar-contradicoes.js",
     "research:audit": "node obsidian/scripts/audit.js",
-    "research:reindex": "node rebuild_db.js",
-    "research:preflight": "npm run research:reindex && npm run research:audit && npm run research:verificar && npm run research:contradicoes"
-  },
-  "dependencies": {
-    "better-sqlite3": "^12.10.0"
+    "research:registry": "node obsidian/scripts/validate_registry.js",
+    "research:operacao": "node obsidian/labs/_governanca/ferramentas/verificar-ledgers.js",
+    "research:preflight": "npm run research:registry && npm run research:operacao && npm run research:audit && npm run research:verificar && npm run research:contradicoes"
   }
 }

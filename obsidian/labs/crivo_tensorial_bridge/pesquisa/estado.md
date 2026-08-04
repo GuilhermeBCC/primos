@@ -1,9 +1,9 @@
 # Estado do loop - Crivo Tensorial Bridge (Ponte BTT) (`CTB`)
 
-Atualizado em: 2026-08-03 (ciclo 2 do diretor — `N-001` fechada, `CTB-P-001` escrita e em revisao)
+Atualizado em: 2026-08-04 (correcao de governanca — execucao suspensa pelo Artigo 7.6)
 Prefixo de proposta: `CTB` (registrado em `_governanca/LABS-INSCRITOS.md`)
 Script de veredito: `_governanca/ferramentas/veredito.js` (motor compartilhado)
-Fase atual: **revisao adversarial de `CTB-P-001`** (Artigo 1.2)
+Fase atual: **BLOQUEADA** — `P-ESC-001` exige decisao do usuario pelo Artigo 7.6 antes de qualquer revisao ou experimento
 Briefing ativo: nenhum (`B-001` concluido; nota `N-001` entregue e **fechada**)
 Proposta ativa: **`CTB-P-001`** — `v̂(k,x)` tende a `O(1)`, nao a `ln q`; a subida de `R(k)` e
 efeito de regime `x < q²`. Classe **D3**, Artigo 3 classe **PREDICAO**, teto Artigo 5.3
@@ -109,8 +109,9 @@ e enunciada nao e evidencia sobre a cota** (`LT-019`).
   ⛔ nao edite a tese, o desenho ou qualquer secao 0-8 da proposta — se estiverem erradas,
   **devolva**; ⛔ nada em `brain/`; ⛔ nao altere `hipoteses.md`, `avancos.md`, `diario.md`,
   `LOG_PESQUISA.md` nem `estado.md`. Teto de parede 45 min.
-- status: pendente
-- resultado:
+- status: bloqueada
+- bloqueio: Artigo 7.6 — `P-ESC-001` questiona os claims `C-109` e `C-111`; aguardar decisao explicita do usuario
+- resultado: execucao suspensa sem parecer; nao contar como tentativa nem como veredito
 
 ## Historico de tarefas encerradas
 
@@ -124,7 +125,7 @@ e enunciada nao e evidencia sobre a cota** (`LT-019`).
 ## Pendencias de escalada ao usuario
 
 **`P-ESC-001` (aberta em 2026-08-03) — duas correcoes no `brain/` que so o dono aprova
-(§41 / Artigo 7.6). Nenhuma foi aplicada; nao bloqueiam o lab.**
+(§41 / Artigo 7.6). Nenhuma foi aplicada; elas bloqueiam este lab ate decisao explicita.**
 
 1. **`C-109` atribui o teorema errado.** O campo de evidencia diz *"F–M Thm 1.2 da,
    incondicionalmente, `G(x;q)=Ω(x(log₃x)²)` para todo `q` fixo"*. A `N-001` leu o PDF primario

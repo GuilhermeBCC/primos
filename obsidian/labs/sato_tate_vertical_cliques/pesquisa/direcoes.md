@@ -158,6 +158,46 @@ decomposicao esta completa. Ate la isto fica aqui, como backlog, sem consumir
 nada. Registrado tambem em `obsidian/brain/ROADMAP.md` como `OP-043` — quem
 decide se vale e o curador, nao o diretor.
 
+**[+2026-08-04 — atualizacao de estado, §43: clarificacao, nao reescrita. O
+pre-requisito desta `D-003` NAO chegou; ele foi refutado.]** O texto acima
+condiciona o teste a `R_ge7 → 0`. Entre 01/ago e 04/ago o scheduler avancou de
+`S1-296` para `S1-311` e o grau 7 **nao fechou**: `S1-298`/`S1-299` estabeleceram
+`grau7+grau8 ≡ 0 (mod p−5)` nos mesmos seis primos `{13,17,29,37,41,53}`
+(`validacoes/auditoria_cancelamento_grau7_grau8_multi_primos.py`), `S1-302`
+**refutou** o fechamento uniforme na primeira extensao (`p=61`: `e7_res=40`,
+`e8_res=0`, `e7+e8_res=40 mod 56`, `d4_ok=True`), `S1-303` (P0) **confirmou** o
+contraexemplo (`direct_pattern_match=True`, `previous_csv_mismatches=[]`) e
+`S1-304` reproduziu a falha em `p=73` (`40 mod 68`) e `p=89` (`60 mod 84`).
+`S1-308` esta `PIVOT`, `S1-309` reprovou cinco agrupamentos em `29/29` linhas.
+
+**Leitura conservadora, e ela e contra esta propria `D-003`:** o criterio de
+morte (a) que o diretor escreveu em 01/ago — *"encerrada se o grau 7 nao
+fechar"* — esta satisfeito ao pe da letra. A `D-003` **como enunciada** esta
+morta; nao ha prefixo fechado `P_total` para avaliar nos 27 primos, porque a
+decomposicao nao fechou.
+
+**O que sobrevive, e ficou mais forte, nao mais fraco:**
+
+- `p=61`, `73` e `89` sao **tambem degenerados** (`c4_gamma_edge_01 = 0`), logo a
+  refutacao de `S1-302`–`S1-304` aconteceu **ainda dentro** do estrato onde o alvo
+  e zero — nao e o teste que a `D-003` propunha, e sim mais evidencia de que a
+  rota foi construida inteira dentro dele;
+- o unico ponto nao-degenerado ja tocado, `p=97` (`c4=70`), **tambem reprovou**:
+  `S1-306` mediu `2^14·N_all_positive − |D4|` com residuo `8 mod 92`
+  (`N_all_positive=1680`), e o proprio scheduler concluiu *"produto global falha
+  quando `c4>0`"*;
+- `S1-307` fixou um gate novo — *"todo agregado candidato deve sobreviver a
+  `p=61,73,89,97` e declarar dependencia de `|D4|`/`c4(Gamma_e)`"* — que e, sem
+  cita-la, **o principio desta `D-003`**, alcancado de forma independente pelo
+  lado do scheduler tres dias depois. Convergencia, nao coincidencia: e o sinal
+  de que a observacao de cobertura estava certa.
+
+**Consequencia pratica:** nao redespachar esta `D-003` na forma atual. Se a
+decomposicao de `c4(Gamma_e)` for retomada por outra rota, o que se reaproveita e
+o **criterio de cobertura** (nenhum ajuste pode ser lido sem tocar os primos com
+`c4 ≠ 0`), nao o teste especifico. `OP-043` atualizada no `ROADMAP.md` com esta
+evidencia; a estrutura abstrata foi promovida a `LT-021`.
+
 ## Observacoes de acompanhamento
 
 - **2026-07-26** — lab inscrito no loop (`STV`) com regra de convivencia
@@ -174,6 +214,25 @@ decide se vale e o curador, nao o diretor.
   sem-baseline, `S1-295`). A condicao da saida (b) esta satisfeita ao pe da
   letra: **ciclo ocioso**, sem briefing, sem competir na agenda. A contribuicao
   deste ciclo e a `D-003` acima.
+
+- **2026-08-04** — **verificado antes de gastar, de novo.** O ciclo de 01/ago
+  condicionou o proximo a duas coisas: (i) reler a "Fila atual priorizada" do
+  scheduler; (ii) se o subtotal setimo tivesse fechado, a `D-003` viraria
+  candidata a briefing/pre-parecer; se nao, ocioso com throttle. **Verificado:
+  nao fechou — foi refutado** (`S1-302`/`S1-303`/`S1-304`; detalhe no bloco de
+  04/ago da `D-003`). O scheduler avancou de `S1-296` para `S1-311` (**15
+  tarefas**) e esta em `S1-311` `READY` ("testar graus/caudas com gate completo
+  apos falha por `negs` simples"), com `S1-308` marcada `PIVOT`. O throttle **nao**
+  se aplica: a ultima contribuicao ociosa foi ha 3 dias e o estado mudou
+  materialmente. **Logo: ciclo ocioso de novo, sem briefing.** As contribuicoes
+  deste ciclo sao (a) o bloco de atualizacao da `D-003`, que a declara morta na
+  forma enunciada e preserva o que sobrevive; (b) `LT-021` em
+  `_governanca/LICOES-TRANSFERIVEIS.md`; (c) `OP-043` atualizada e `OP-052`
+  registrada no `ROADMAP.md`; (d) o refresh do resumo de fila no `LOG_PESQUISA.md`,
+  que estava em 29/jul e ja mandou um ciclo do loop para linha fechada uma vez.
+  **Nao emiti briefing** e **nao rodei nada** — os itens 1 e 2 da fila do
+  scheduler estao sendo executados pelo proprio lab, e os itens 3-5 sao os
+  bloqueios de `c₆`/`W₃`.
 
 - **Ressalva de linguagem (01/ago), §43 — clarificacao, nao reescrita.** A ultima
   frase da secao "Levantamentos bibliograficos" abaixo ainda manda formular como

@@ -93,3 +93,25 @@ assintótica nessa borda para provar `pi(x)~x/ln x` seria circular. O passo glob
 é `psi(x)~x`; RH só controla o erro. Foi detectada uma formulação forte demais em
 `brain/shared/teorias/implicacoes_teoria_primos.md` (“Mertens dá exatamente o
 PNT”). O lab registrou a inconsistência sem editar o `brain/`.
+
+## 2026-08-03 — B-006 emitido: objeto coletivo e residual pós-Buchstab
+
+O dono pediu que a síntese conceitual não permanecesse apenas no chat e entrasse
+na pipeline processável. O preflight oficial passou com Node 22: reindexação,
+auditoria, verificação do loop e detector de contradições terminaram sem erros.
+
+Foi pré-registrada H6/E8 e emitido `B-006`. A tarefa separa três camadas que não
+podem voltar a ser somadas como evidências independentes: o conjunto clássico de
+números `y`-rough `Phi(x,y)`, a correção conhecida de Buchstab entre o período CRT
+e a janela, e um possível residual local de `mask8` depois dos nulos. Nenhuma
+faixa nova foi autorizada; a execução deve primeiro entregar um instrumento,
+faixas limpas e termo explícito sem parâmetro livre. `T-006` ficou pendente para
+o executor.
+
+## 2026-08-04 — correcao operacional: `T-006` suspensa pelo Artigo 7.6
+
+A pendencia `P-017` ja exigia decisao explicita do usuario, mas o estado a
+declarava nao bloqueante e mantinha `T-006` pendente. Isso contradizia o Artigo
+7.6. A tarefa foi marcada `bloqueada`, sem inicio e sem consumo de tentativa ou
+ciclo executado. O diretor deve revalidar o escopo somente apos a decisao do
+usuario.

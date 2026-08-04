@@ -124,3 +124,18 @@ esta **encerrada** como objeto de pesquisa do loop.
 **Saida (b), recomendada em 29/jul e EXECUTADA em 01/ago:** verificar se
 `S1-248` continuava `READY` antes de gastar briefing. **Nao continuava** — ver
 `estado.md`, secao "Ultimo ciclo".
+
+---
+
+## Pendencias de escalada RESOLVIDAS (movidas do `estado.md` em 2026-08-04, teto de 150 linhas)
+
+- **2026-07-27 — precedencia interna (`C-075`).** ✅ **RESOLVIDA em 30/jul** por
+  decisao delegada do dono: (a) correcoes de linguagem aplicadas — `README.md`
+  linhas 47, 66 e 104 e `LOG_PESQUISA.md` itens 6/9 **conferidos aplicados em
+  01/ago**; (b) a varredura de duplicacao silenciosa vira **uma passada unica**
+  sob `OP-034`, decidida pelo curador, **nao vira lab**. Texto integral acima,
+  na secao do ciclo de 27/jul.
+- **2026-07-29 — autorizacao para editar 3 trechos do `README.md`.** ✅
+  **RESOLVIDA** — autorizada pelo dono e aplicada em 30/jul; verificado no ciclo
+  de 01/ago. Nenhuma alegacao de "sem precedente" sobrou sem o qualificador
+  *externo*.

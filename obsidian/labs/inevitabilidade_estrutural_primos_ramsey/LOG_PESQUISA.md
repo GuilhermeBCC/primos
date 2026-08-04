@@ -12,15 +12,17 @@
 ## Onde a pesquisa realmente está
 
 O lab nasceu de uma intuição ampla (primos e Ramsey como "estruturas
-inevitáveis") e **convergiu para um objeto concreto e mensurável**: o déficit
+inevitáveis") e convergiu para um objeto concreto e mensurável: o déficit
 
 ```
 δ_graus(k,n) = N_k(TCG_n) / ⟨N_k(null grau-preservado)⟩
 ```
 
-no grafo de coprimalidade `TCG_n`. Toda a atividade de jul/2026 (Exp04–Exp09)
-gira em torno dele. As hipóteses H1–H4 do README continuam **R0 pendentes** e
-não foram testadas — quem carrega o lab é a linha **H5**.
+no grafo de coprimalidade `TCG_n`. Toda a atividade de jul–ago/2026
+(Exp04–Exp09 e `N-001`–`N-008`) girou em torno dele. A linha **H5 foi arquivada
+por medida em 2026-08-03**, no desfecho C pré-registrado da `N-008`: no alvo de
+mistura convergido, `δ_k` não separou o `TCG_n` do componente `F`. As hipóteses
+H1, H2 e H4 continuam **R0 pendentes**, nunca testadas.
 
 ---
 
@@ -32,13 +34,13 @@ não foram testadas — quem carrega o lab é a linha **H5**.
 | H2 | Aritmética codificada no Grafo de Cayley | R0 | 🟡 pendente, nunca testada |
 | H3 | Polinômio de clique = Binômio de Newton | R0→R1 | ✅ identidade verificada (`C(K_n,x)=(1+x)^n`) |
 | H4 | Distribuição de cliques controlada por Ramsey | R0 | 🟡 pendente, nunca testada |
-| H5 | Indexação combinádica de cliques | R0→R1 | 🔵 **linha ativa** — ver H5b–H5g |
+| H5 | Indexação combinádica de cliques / linha `δ_k` | R0→R2 histórico | 🗄️ **ARQUIVADA POR MEDIDA** (`N-008`, desfecho C; sem promoção) |
 | H5b | Excesso de cliques é k-ádico | R1 | ❌ **REFUTADA com reversão de sinal** (Exp04) |
 | H5c | Pressão de exclusão colapsa sob reescala | R1 | ⚠️ inconclusiva; achado maior no lugar (Exp05) |
-| H5d | Limite pontual δ_∞(k) | R1 | 🟡 aberta — Exp06/06b fecharam um caminho |
+| H5d | Limite pontual δ_∞(k) | R1 | 🗄️ arquivada com a linha H5; Exp06/06b fecharam a rota de forma fechada |
 | H5e | Universais exatos + β-model no core | R2 | ✅ **PASSOU** (Exp07) |
 | H5f | Colapso grafônico em φ(n)/n | R1 | ✅ PASSOU (Exp08) |
-| H5g | δ discrimina heterogeneidade aritmética | R1 forte | ⚠️ **PASSOU no Exp09, mas a LEITURA está fora de uso sem qualificador** — ver "O que NÃO fazer" item 12. O contraste que a sustentava cai 436×→4,6×→1,9× (k=3→4→5) e **inverte** em q=101; e a `N-004` mediu déficit com `cvGraus = 0` **exato**, logo a heterogeneidade **não é necessária**. Os números do Exp09 seguem válidos; o enunciado, não |
+| H5g | δ discrimina heterogeneidade aritmética | R1 forte | 🗄️ **ARQUIVADA/REFUTADA COMO LEITURA**. O contraste cai 436×→4,6×→1,9× (k=3→4→5), inverte em q=101 e a `N-004` mede déficit com `cvGraus = 0` exato. Os números exploratórios seguem válidos; o enunciado causal, não |
 
 ---
 
@@ -552,6 +554,7 @@ independentes, `mIncidencia = mTcg = 1101` em n=60; GT4 `margensPreservadas` pos
 | Excesso k-ádico de cliques (H5b) | refutada com reversão de sinal (Exp04) | Não nesta forma |
 | Colapso de escala da pressão de exclusão (H5c) | inconclusiva; os dados dizem que a escala não se move | Substituída por H5d |
 | Forma fechada de δ via configuration model | falha nas duas direções (Exp06/06b) | Não |
+| **Linha `δ_k` do `TCG_n` contra nulos condicionados** | **ARQUIVADA POR MEDIDA em 03/ago (`N-008`, desfecho C pré-registrado).** O portão de literatura não cobriu o regime, mas no alvo de mistura convergido o `TCG_n` ficou dentro da faixa do componente `F` para `k=3,4,5`; logo o resíduo não discrimina o objeto. Negativo limpo, sem proposta e sem promoção | **Não sem decisão explícita do dono.** A tentativa restante do Artigo 6.3 não foi gasta e o holdout continua intacto, mas não autorizam reabertura automática |
 | **`\|δ₄(P_q)−1\|` decai ou satura? (ramo Paley)** | **ENCERRADA em 29/jul por duas vias independentes.** (i) *Literatura* (28/jul): `δ_k(P_q) → 1` para todo `k` fixo é corolário de quasialeatoriedade (CGW `P1(l)` + Teorema 4.10 de Alon), e o denominador tem assintótica conhecida na faixa de `P_q` (Greenhill–Isaev–McKay 2021) — `IPR-P-001` **retirada** antes de ser escrita (`pesquisa/propostas/fila.md`). (ii) *Medida própria* (`N-003` item 1): `δ_k` **não separa** `P_q` de um circulante regular aleatório em k=4,5 — 6/6 células dentro da faixa do ensemble, 0,05–1,17 σ. O ramo não tinha o que medir | **Não.** Não há pergunta viva: mesmo a validação numérica perdeu sentido, porque a estatística não distingue o objeto de um genérico da mesma 1ª ordem. O que sobra é da *literatura*, não deste lab: a *taxa* explícita em `k` (só o limiar `q ≫ 4^{k−2}` é conhecido) e a constante de Greenhill–Isaev–McKay, não extraída |
 | **Preencher a célula "regular + exclusão" por RECORTE aritmético do domínio** | `INT[n,2n]` e `COMP[n,2n]` reprovam o portão de `cvGraus` em **8/8** células (`N-003` item 3), por mecanismos **opostos**: recortar os inteiros pequenos **cria** universais (`nUniversais = π(2n)−π(n)` exato), recortar também os primos **cria** párias de grau 1–3. Para preencher seria preciso `cvGraus` abaixo de ≈0,389 mantendo exclusão; o melhor obtido foi **0,408**, 4,8 % **acima** | **Não nesta forma.** Substituída por **construção sintética** (regularidade por projeto + exclusão dura imposta) — `B-005` item 3, grafos de Kneser `K(P,r)`, vértice-transitivos ⟹ `cvGraus = 0` exatamente |
 
@@ -577,31 +580,54 @@ Anomalia aberta (§35): `δ_core_β` ainda deriva para cima na parte analítica
 
 ## Próximos experimentos (ranqueados)
 
-> ⚠️ **Lista anterior à `N-002`; o item 1 foi executado e o quadro mudou.** k=4 e
-> k=5 estão feitos (N-001, N-002) e a leitura de "curva de pressão" **não se
-> sustentou**: a razão consecutiva `(1−δ_{k+1})/(1−δ_k)` vale ≈2,8 (k=3→4) e
-> **≈1,8** (k=4→5) — não é constante em k. As duas prioridades reais hoje são o
-> `D-001` (interpretação) e o segundo null do TCG (Artigo 3.2), ambas no `B-004`.
+> A linha `δ_k` está encerrada. Nenhum item abaixo autoriza reabri-la, gastar a
+> tentativa remanescente do Artigo 6.3 ou tocar o holdout preservado.
 
-1. ~~**k=4 nas duas famílias**~~ — **FEITO** (N-001, 14 escalas; N-002 estendeu a
-   k=5). Não repetir. `E[K₄]_β` no core **não** foi calculado: a `N-002` contou
-   K₄/K₅ direto por bitset ancorado, sem decomposição por universais.
-2. **Dial de heterogeneidade.** Existe grafo aritmético intermediário
-   (coprimalidade restrita a livres de quadrados, ou a [n,2n] sem o 1 e sem
-   primos pequenos) onde δ interpola continuamente entre 0,929 e 1? Tornaria δ
-   uma função, não um rótulo binário.
-3. **Expansão em cumulantes de 1−δ_∞(k)** por contribuições `c_p(k)/p²` — o
-   Exp03 dá o lado TCG, o β-model dá o lado null.
-4. **Estruturas do resíduo de ξ(g).** CV máximo cresce com n (0,47→0,70) nos
-   bins de g baixo: φ(i)/i próximos mas radicais distintos. É estrutura
-   aritmética real no resíduo, candidata a estudo próprio.
-5. H1, H2 e H4 continuam **nunca testadas**. Se o lab quiser voltar à motivação
-   original (Ramsey), elas precisam virar hipótese registrada com critério de
-   morte — hoje são narrativa, não pesquisa.
+1. **Passe de consolidação obrigatório:** fundir/retirar itens do "O que NÃO
+   fazer", podar `direcoes.md` e consolidar lições transferíveis; nenhuma tarefa
+   nova é delegada nesse passe.
+2. **Decisão de agenda após a consolidação:** formalizar uma hipótese testável,
+   com critério de morte, a partir de H1, H2 ou H4; ou encerrar o lab se nenhuma
+   delas produzir objeto mensurável. As três continuam R0 e nunca testadas.
+3. **Não são próximos experimentos:** dial de heterogeneidade, cumulantes de
+   `1−δ_∞(k)` e resíduos de `ξ(g)` pertenciam à linha arquivada. Qualquer retorno
+   exigiria decisão explícita do dono, não variação superficial de briefing.
 
 ---
 
-## Estado atual (2026-08-02, após o `PP-001`) — o pré-parecer disse que a proposta seria devolvida, e o defeito é o ALVO DE MISTURA nunca pré-registrado
+## Estado atual (2026-08-03, após a `N-008`) — linha `δ_k` arquivada por medida
+
+O `B-009` tinha desfechos terminais pré-registrados. A `N-008` documentou o
+desfecho C: o candidato bibliográfico `arXiv:2508.18731` **não cobre** o regime
+do `TCG_n`, mas o componente `F` convergiu no alvo de operação registrado por
+`pesquisa/lab/scratch/B009-alvo-convergido.js` e
+`tcgDentroDaFaixa_k(F) = true` para cada célula `k=3,4,5`. Essa quantidade é o
+booleano real-versus-faixa do nulo, não correlação nem ajuste.
+
+Consequência: `δ_k` **não discrimina** o `TCG_n` de um sistema de conjuntos com
+a mesma incidência e viabilidade de produto no alvo convergido. A linha foi
+arquivada como negativo limpo e ganho; `IPR-P-002` não foi aberta; a tentativa
+remanescente do Artigo 6.3 não foi gasta; `N-006` e `N-007` foram fechadas pelo
+mesmo desfecho; o holdout permaneceu intacto. O melhor R2 histórico do Exp07
+continua como resultado exploratório, não como avanço confirmado.
+
+O vão assintótico da `OP-037` permanece matematicamente aberto porque o terceiro
+artigo também não cobre o regime. Ele deixou de ser caminho deste lab: o
+resíduo que justificaria explorá-lo não separou o objeto. O ROADMAP registra
+essa distinção para não transformar "linha arquivada" em "problema resolvido".
+
+Os três achados não previstos da `N-008` foram endereçados no diário: a
+extrapolação de dois pontos foi invalidada como dimensionamento preditivo; a
+cadeia `R` não convergiu; e sua assimetria final foi tratada como sensibilidade,
+sem atribuição causal. Nenhum abre OP nova. A transferência já está coberta por
+`LT-002`, `LT-017` e `LT-020`; não foi criada lição duplicada.
+
+Próximo ato: passe de consolidação, sem delegação. Depois dele, decidir entre
+formalizar H1/H2/H4 ou encerrar o lab.
+
+---
+
+## Estado anterior (2026-08-02, após o `PP-001`) — o pré-parecer disse que a proposta seria devolvida, e o defeito é o ALVO DE MISTURA nunca pré-registrado
 
 **O que ficou sabido, e é o item mais acionável que este lab produziu desde a `N-004`:** a
 estatística `zTriagem_k` da escada `R`/`M`/`F` foi medida inteira num **alvo de mistura de

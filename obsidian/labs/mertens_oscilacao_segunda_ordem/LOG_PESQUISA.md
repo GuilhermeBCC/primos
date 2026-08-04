@@ -123,6 +123,26 @@ Diagnóstico secundário: `razaoViesRuidoNuloTeste = 2,011` explica r8 (viés de
 extrapolação ≈ 2× o ruído residual), mas **não** r10/r11, que são robustas a
 isso. A refutação não é artefato.
 
+### 2026-08-03 — T-008 falhou operacionalmente; D-005 permanece sem evidência
+
+O diretor processou `T-008` como `falhou`: o executor excedeu seis horas e não
+deixou nota `N-003`, checkpoint, log ou artefato `B003-*` em
+`pesquisa/lab/scratch/`. A busca em disco foi negativa. Portanto:
+
+- **resultado científico:** nenhum; o timeout não confirma nem refuta D-005;
+- **custo protocolar:** 1ª de 2 tentativas de D-005 consumida (Artigo 6.3);
+- **faixa e promoção:** nenhuma faixa nova comprovadamente tocada e nada a
+  promover;
+- **próxima tentativa:** somente um novo `B-004`/`T-009`, com checkpoint
+  incremental e orçamento progressivo; será a 2ª e última tentativa.
+
+No mesmo despertar foi executado o passe obrigatório de consolidação: os
+estados extensos foram preservados em `pesquisa/estado-historico.md` e
+`pesquisa/direcoes-historico.md`; os arquivos vivos foram condensados; a
+instrução duplicada de `LT-004` foi absorvida por `LT-002`. A consolidação não
+conta como tentativa nem como ciclo sem ganho e, por isso, nenhuma tarefa foi
+despachada neste passe.
+
 ---
 
 ## O que NÃO fazer
@@ -147,6 +167,11 @@ isso. A refutação não é artefato.
 7. **Não tocar a faixa 10⁶–10⁷ em exploração.** Era a única limpa; foi gasta em
    MER-P-004. Qualquer confirmação futura precisa de faixa nova (> 10⁷ exige
    aprovação do dono).
+8. **Não lançar computação longa sem checkpoint incremental e orçamento por
+   escala.** `T-008` excedeu seis horas e terminou sem nota, log ou artefato:
+   custo real de uma tentativa de `D-005` para zero evidência. Auditar o disco
+   antes de interpretar o status e executar do barato para o caro
+   (`LT-009`/`LT-020`).
 
 ---
 
@@ -160,26 +185,33 @@ isso. A refutação não é artefato.
 
 ---
 
-## Próximos experimentos (ranqueados)
+## Próximo experimento elegível
 
-1. **Qualquer estatística que discrimine primos de sequência aleatória de mesma
-   densidade — por construção.** É a barra que derrubou tudo até aqui. Antes de
-   gastar orçamento, responder: *"esta estatística poderia dar o mesmo valor
-   numa réplica de Cramér?"* Se a resposta for sim ou "não sei", a linha não
-   está pronta.
-2. **H4 com preditor não-local.** Se a oscilação é a flutuação do erro do TNP,
-   preditores locais são proxies ruidosos por natureza. Formulações que usem a
-   estrutura de zeros teriam poder discriminante real — mas exigem ferramental
-   que o lab não tem.
-3. **Triagem nula na exploração, sempre.** Não é experimento, é procedimento:
-   custa uma tarde em faixa contaminada e teria evitado gastar duas tentativas
-   e a única faixa limpa.
+Somente depois do passe de consolidação: escrever
+`B-004-null-de-contagem-casada-delta-mertens-retentativa.md` e despachar
+`T-009` como **2ª e última tentativa** de `D-005`.
+
+O desenho vinculante está em `pesquisa/direcoes.md`: ground truth impresso
+antes das medições; pelo menos 1.000 réplicas por modelo em pelo menos 20
+seeds; dois esquemas; shuffle, jitter e sensibilidade a bins; estatísticas de
+posição, dispersão, assimetria e percentil; calibração null-como-real com seeds
+disjuntos; enumeração das invariantes induzidas por casar `π(x)`; checkpoints
+por grade/esquema/seed/`x`; custo estimado e ordem barato → caro. A exploração
+fica em scratch e em `x ≤ 10^7`; sucesso autoriza no máximo avaliação beta.
 
 ---
 
-## Estado atual (2026-07-26)
+## Estado atual (2026-08-03)
 
-Loop **pausado por orçamento** (10/10 ciclos na semana). Confirmações
-concluídas: 1. Ciclos sem ganho consecutivos: 4 — o gatilho de escalada
-obrigatória (Artigo 7.4) é 5. Nenhuma proposta na fila. `avancos.md` **não foi
-alterado** por nada deste ciclo: nada foi confirmado, nada a promover.
+`D-005` está ativa e sem evidência, com **1/2 tentativas gastas** pelo timeout
+operacional de `T-008`. O passe de consolidação foi concluído; não há tarefa
+viva nem nota aberta. Ciclos sem ganho consecutivos: `0/5`. O próximo ciclo
+elegível pode escrever `B-004` e despachar `T-009`; se a segunda tentativa
+falhar, a linha será arquivada e o encerramento do lab será escalado ao dono.
+`avancos.md` permanece intocado: não houve resultado promovível.
+
+### Estado anterior (2026-07-26)
+
+O loop estava pausado pelo antigo orçamento semanal, depois removido pelo dono
+ao reativar o lab em 30/jul. Havia 1 confirmação concluída, nenhuma proposta na
+fila e nenhuma promoção.

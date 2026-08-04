@@ -405,4 +405,8 @@ causa, não rodei nada, não corrigi nenhuma das duas notas.
 
 ## Desfecho
 
-(preenchido depois: virou P-XXX / arquivada em (data) por (motivo))
+**ARQUIVADA em 2026-08-03.** Esta nota foi absorvida pelo desfecho C da
+`N-008`. O terceiro candidato bibliografico foi examinado e nao cobre o regime
+do `TCG_n`; o vao teorico da `OP-037` permanece aberto, mas deixou de sustentar
+esta linha porque o residuo medido nao discrimina o objeto no alvo convergido.
+Nao virou proposta e nao houve promocao.

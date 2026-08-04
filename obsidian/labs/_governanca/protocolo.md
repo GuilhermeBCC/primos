@@ -135,11 +135,12 @@ A seção **"O que NÃO fazer"** é a mais valiosa e cada item deve declarar o
 npm run research:preflight
 ```
 
-Encadeia quatro passos e **para no primeiro que falhar**:
+Encadeia cinco passos e **para no primeiro que falhar**:
 
 | passo | verifica | nasceu de |
 |---|---|---|
-| `research:reindex` | **regenera o índice derivado** (`rebuild_db.js`: brain.db ← REGISTRY.md) | índice reconstruído esporadicamente fica velho igual ao Markdown — e pior, parece autoritativo |
+| `research:registry` | valida a fonte canônica em arquivos (`REGISTRY.md`), incluindo IDs, status e linhas com `|` interno | o antigo `brain.db` criava uma segunda fonte persistente, sujeita a lock, divergência e parsing parcial |
+| `research:operacao` | verifica a cadeia append-only e o snapshot derivado dos 10 labs, confrontando tarefa/status/contador com `estado.md`, e valida reservas de OP | edição concorrente fazia tarefa, contador e fila discordarem sem alarme |
 | `research:audit` | integridade do **brain** (§40): wikilinks, claim retratado citado como válido | regra §40, cujo caminho documentado estava errado até 26/jul |
 | `research:verificar` | coerência do **loop**: os 7 arquivos que o diretor lê, ambiguidade na seção "Tarefa delegada", prefixo duplicado, script de veredito inexistente, seções do ROADMAP | histórico de tarefas sob o mesmo cabeçalho da tarefa viva quase fez o diretor reprocessar um veredito emitido |
 | `research:contradicoes` | **as fontes concordam entre si?** objetos vigiados, claim ✅ também retratado, OP em duas seções, OP fechada sem claim correspondente | `c₆` declarada "R3 confirmada" **cinco vezes** porque ROADMAP, REGISTRY e o lab discordavam e ninguém comparava |
@@ -153,13 +154,64 @@ Quem roda e quando:
   na maioria dos despertares encerra em duas leituras. Falha aqui vira
   `falhou (FORMAL: …)`, que **não consome tentativa do Artigo 6.3**.
 
-### Por que a regeneração vem primeiro
+### Por que a validação dos arquivos vem primeiro
 
-O gargalo de um índice consultável nunca é a estrutura de dados — é **quando ele
-é reconstruído**. Regenerado sob demanda, ele fica desatualizado como o Markdown,
-com o agravante de parecer fonte autoritativa. Regenerar na abertura do despertar
-é o que torna "o agente sempre acha informação atualizada" verdadeiro em vez de
-aspiracional.
+O `REGISTRY.md` é a única fonte persistente de claims. O preflight o interpreta
+diretamente e falha se encontrar linha ambígua, ID duplicado ou status inválido.
+Consumidores podem montar projeções efêmeras em memória, mas não podem persistir
+um espelho autoritativo. Assim, o dado consultado é exatamente o dado versionado.
+
+### Ledger operacional e leases (adicionado em 2026-08-04)
+
+Cada lab inscrito tem duas superfícies mecânicas:
+
+- `pesquisa/ledger.jsonl` — fonte operacional **append-only**, encadeada por
+  SHA-256; nunca editar ou reordenar linhas manualmente;
+- `pesquisa/estado-operacional.json` — snapshot **derivado** pelo reducer. Ele
+  contém tarefa viva, propostas/fila, tentativas, contadores, escaladas e gate
+  de consolidação. Pode ser regenerado integralmente a partir do ledger.
+
+`estado.md` e `propostas/fila.md` continuam como vistas humanas. Toda mudança
+operacional é primeiro anexada pelo CLI ao ledger, que atualiza o snapshot; a
+vista Markdown é então refletida no mesmo lease. `research:operacao` falha se a
+tarefa, o status ou o contador de ciclos sem ganho divergirem.
+
+```bash
+# anexar evento e atualizar snapshot derivado
+node obsidian/labs/_governanca/ferramentas/ledger-operacional.js append \
+  --ledger <lab>/pesquisa/ledger.jsonl --snapshot <lab>/pesquisa/estado-operacional.json \
+  --lab <PREFIXO> --type <evento> --payload '<json>' --owner <agente>
+
+# verificar/regenerar
+node obsidian/labs/_governanca/ferramentas/ledger-operacional.js verify \
+  --ledger <lab>/pesquisa/ledger.jsonl --snapshot <lab>/pesquisa/estado-operacional.json \
+  --lab <PREFIXO>
+```
+
+Estados de tarefa do ledger: `pending`, `running`, `blocked`, `completed` e
+`failed`. `completed`/`failed` permanecem tarefa viva até o diretor anexar
+`task.processed`; isso preserva a ordem por proximidade de fechamento. Tarefa
+`blocked` só retoma depois de resolver todas as escaladas bloqueantes e o passe
+de consolidação vencido.
+
+Antes de um diretor ou executor escrever, ele adquire lease exclusiva com
+`lease-lock.js acquire` em `<lab>/pesquisa/.locks/diretor.lock` ou
+`tarefa-<ID>.lock`, guarda o token, renova o TTL durante trabalho longo e libera
+com o mesmo token. Criação é atômica (`wx`); token alheio não renova nem libera;
+lease expirada pode ser recuperada com trilha verificável.
+
+IDs `OP-NNN` também são serializados. É proibido escolher `max+1` fora do lock:
+
+```bash
+node obsidian/labs/_governanca/ferramentas/lease-lock.js allocate-op \
+  --lock obsidian/labs/_governanca/.locks/op.lock \
+  --roadmap obsidian/brain/ROADMAP.md \
+  --reservations obsidian/labs/_governanca/OP-RESERVAS.jsonl \
+  --owner <agente>
+```
+
+O ID retornado fica queimado na cadeia de reservas mesmo se a redação da OP
+falhar; isso é deliberado e impede reutilização concorrente.
 
 ### O detector de contradições
 
@@ -296,8 +348,10 @@ DETECTAR/REGISTRAR  →  AVALIAR/DECIDIR  →  EXECUTAR  →  FECHAR
      diretor              curador            loop      curador/dono
 ```
 
-- **`lab-mertens-diretor`** (a cada 6h) — registra a OP em `brain/ROADMAP.md` §1
-  com ID `OP-NNN` e origem rastreável (lab + artefato). **Não decide se vale.**
+- **`lab-mertens-diretor`** (a cada 6h) — reserva o ID pelo alocador com lease
+  (`lease-lock.js allocate-op`) e registra a OP em `brain/ROADMAP.md` §1 com a
+  origem rastreável (lab + artefato). **Não escolhe `max+1` diretamente e não
+  decide se vale.**
 - **`labs-curador-oportunidades`** (1×/dia) — avalia as pendentes contra seis
   critérios e toma UMA decisão: criar lab · manter pendente com nota do que
   falta · descartar (§1 → §3 com motivo) · escalar ao dono.

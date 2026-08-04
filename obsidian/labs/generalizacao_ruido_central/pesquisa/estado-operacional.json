@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "lab": "GRC",
+  "seq": 1,
+  "headHash": "603c1fb507d0a15ca1f503b0e1d72d094f4971c05dcf7e0ba1663bb078e10880",
+  "lastEventAt": "2026-08-04T22:30:00.000Z",
+  "activeTask": null,
+  "activeProposal": null,
+  "tasks": {},
+  "attempts": {},
+  "notes": {},
+  "proposals": {},
+  "escalations": {},
+  "blockingEscalations": [],
+  "counters": {
+    "nonIdleCycles": 0,
+    "cyclesWithoutGain": 0,
+    "nonIdleSinceConsolidation": 0
+  },
+  "consolidation": {
+    "due": false,
+    "lastCompletedSeq": null,
+    "lastCompletedAt": null
+  }
+}

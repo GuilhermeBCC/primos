@@ -1140,4 +1140,23 @@ em contexto limpo e o veredito sairia de script.
 
 ---
 
+## Ciclos 11–12 — `B-009`, `T-010`/`T-011` e arquivamento da linha `δ_k`
+
+- `T-010` foi marcada como timeout pelo vigia, mas a auditoria do disco encontrou
+  `B009-parcial.json` e `B009-run.log` completos. Foi reclassificada como falha
+  formal de entrega, sem consumir tentativa científica (`LT-020`).
+- `T-011` redigiu, sem computação nova, a nota
+  `lab/notas/N-008-portao-de-literatura-e-alvo-de-mistura-convergido.md`.
+- Em 2026-08-03 o diretor aceitou o desfecho C pré-registrado: o portão de
+  literatura não cobre o regime, mas `tcgDentroDaFaixa_k(F) = true` para
+  `k=3,4,5` no alvo de mistura convergido, conforme
+  `lab/scratch/B009-alvo-convergido.js` e `B009-parcial.json`.
+- Decisão: linha `δ_k` arquivada por medida como negativo limpo; `IPR-P-002` não
+  aberta; tentativa restante do Artigo 6.3 não gasta; holdout intacto;
+  `N-006`, `N-007` e `N-008` fechadas pelo Artigo 6.4.
+- A tarefa viva foi esvaziada. O próximo ciclo do lab é passe de consolidação,
+  sem delegação.
+
+---
+
 

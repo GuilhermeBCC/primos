@@ -34,10 +34,12 @@ __pycache__/
 *.cnf
 dp_pool/
 
-# === Backups do rebuild do db + sidecars WAL transientes do SQLite ===
-*.db.bak.*
-*.db-shm
-*.db-wal
+# === SQLite aposentado no Segundo Cerebro ===
+/obsidian/data/brain.db*
+
+# === Leases operacionais transientes ===
+/obsidian/labs/**/pesquisa/.locks/
+/obsidian/labs/_governanca/.locks/
 
 # === OS / editor ===
 .DS_Store

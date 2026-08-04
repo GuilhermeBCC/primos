@@ -1043,3 +1043,52 @@ distintos (nada / parcial / plano concluído sem nota), cada um pedindo ação d
 vez de abrir oportunidade, e essa atualização entra quando a `N-008` existir, para não citar
 número sem a nota que o sustenta. `OP-051` (o furo do `## Desfecho` no `verificar-loop.js`) foi
 registrada no ciclo do `CTB` e vale para este lab também.
+
+---
+
+## 2026-08-03 — `N-008` processada: linha `δ_k` arquivada por medida
+
+**Decisão:** aceitei o desfecho C pré-registrado do `B-009` e arquivei a linha
+`δ_k` como **GANHO**. Não é promoção nem "vitória parcial": é um resultado
+negativo exploratório que respondeu à pergunta na métrica e no alvo fixados
+antes da leitura final.
+
+**Evidência decisória (§43):** `pesquisa/lab/scratch/B009-alvo-convergido.js`
+gera `alvoDeOperacao.F` e o booleano `tcgDentroDaFaixa_k`; o checkpoint
+`B009-parcial.json` e a `N-008` registram `tcgDentroDaFaixa_k(F) = true` em cada
+célula `k=3,4,5` no alvo convergido. O item bibliográfico da mesma nota registra
+que `arXiv:2508.18731` não cobre o regime. Ground truth passou e o holdout não
+foi tocado.
+
+**Governança aplicada:** `IPR-P-002` não foi aberta porque somente o desfecho B
+a autorizava. A tentativa restante do Artigo 6.3 não foi gasta. Preenchi os
+desfechos de `N-006`, `N-007` e `N-008`; notas abertas = 0. Condensei
+`estado.md` e movi a síntese histórica de `T-010`/`T-011` para
+`estado-historico.md`. O próximo ciclo é passe de consolidação, sem tarefa nova.
+
+**Achados não previstos da `N-008`, endereçados um a um:**
+
+1. **Extrapolação de dois pontos:** acatada como falsificação do dimensionamento
+   preditivo do `PP-001`, não como lei nova. Os valores medidos já resolvem a
+   pergunta e não alteram C; não vira OP.
+2. **Cadeia `R` não monotônica:** acatada como limitação. `R` não convergiu e era
+   item cortável fora da bifurcação; não extrapolar nem citar como estabilizada;
+   não vira OP.
+3. **Assimetria final de `R`:** acatada como sensibilidade, sem atribuição causal
+   e sem ser usada para explicar o item 2. Como a quantidade não convergiu e não
+   participa da decisão, não abre oportunidade independente.
+
+**ROADMAP:** atualizei a `OP-037` em vez de criar OP nova. O vão assintótico
+continua aberto — o terceiro artigo também não cobre o regime —, mas deixou de
+ser caminho do IPR porque o resíduo não discrimina o objeto no alvo convergido.
+
+**Transferência entre frentes (§15): avaliada e já coberta.** O padrão
+"condicione o nulo e aceite fechamento quando o resíduo desaparece" já está em
+`LT-002`; a necessidade de fixar amostragem por convergência está em `LT-017`;
+e a auditoria de status contra o disco está em `LT-020`. Aplicam-se aos outros
+labs inscritos conforme essas entradas. Não criei lição duplicada. As anomalias
+de `R` são específicas de uma cadeia não convergida e não transferem.
+
+**O que não fiz:** não executei experimento, não rodei script do lab, não toquei
+o holdout, não escrevi proposta, não alterei `avancos.md`, não promovi claim e
+não inseri nada no `REGISTRY`.

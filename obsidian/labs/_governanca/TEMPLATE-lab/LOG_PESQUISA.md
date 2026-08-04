@@ -4,18 +4,19 @@
 > experimento neste lab (`AGENTS.md` §1). Ele existe para impedir que se repita
 > uma técnica já marcada como falha.
 > **Governança:** `obsidian/labs/_governanca/`.
-> **Código:** `codigo/` — permanentes. Descartáveis em `pesquisa/lab/scratch/`.
+> **Código:** `codigo/` — permanente. Descartáveis e checkpoints temporários em
+> `pesquisa/lab/scratch/`, sujeitos à política de retenção daquela pasta.
 > **Prefixo de propostas:** `<PREFIXO>-P-NNN`.
 
 ---
 
 ## Inventário de hipóteses
 
-| # | Hipótese | Status | Testável? |
-|---|---|:---:|:---:|
-| H0 | | ⚪ aberta | |
+| id | hipótese | status | rigor | testável? | evidência principal |
+|---|---|:---:|:---:|:---:|---|
+| H-001 | | aberta | R0 | | |
 
-Legenda: ✅ confirmada · 🟡 aberta · 🔴 encerrada · ⛔ não testar (dizer por quê)
+Legenda: `confirmada` · `aberta` · `encerrada` · `não testar` (sempre dizer por quê).
 
 ---
 
@@ -23,10 +24,14 @@ Legenda: ✅ confirmada · 🟡 aberta · 🔴 encerrada · ⛔ não testar (diz
 
 ### <AAAA-MM-DD> — <título da tentativa>
 
+- **objetivo/hipótese:**
 - **o que foi tentado:**
 - **o que funcionou:**
 - **o que falhou, e por quê:**
-- **artefatos:** (briefing, nota, proposta, veredito, métricas)
+- **artefatos:** briefing, nota, proposta, métricas e/ou veredito
+- **classificação:** validado | promissor | inconclusivo | refutado | bloqueado | pivotar
+- **limitação e próximo passo:**
+- **transferência avaliada:** sim/não, com destino ou motivo
 
 ---
 
@@ -34,6 +39,7 @@ Legenda: ✅ confirmada · 🟡 aberta · 🔴 encerrada · ⛔ não testar (diz
 
 > A seção mais valiosa do arquivo. Cada item deve dizer **o custo real** que a
 > lição teve — sem isso, um agente futuro a trata como opinião e repete o erro.
+> Máximo: 15 itens; ao atingir o teto, consolidar antes de acrescentar.
 
 1.
 
@@ -41,18 +47,24 @@ Legenda: ✅ confirmada · 🟡 aberta · 🔴 encerrada · ⛔ não testar (diz
 
 ## Linhas abandonadas
 
-| linha | motivo | pode reabrir? |
-|---|---|---|
+| linha/linhagem | motivo | tentativas consumidas | pode reabrir? | condição de reabertura |
+|---|---|---:|---|---|
 
 ---
 
 ## Próximos experimentos (ranqueados)
 
-1.
+| ordem | ação | classe D1–D3 | custo | pré-condição | critério de fechamento |
+|---:|---|:---:|---|---|---|
+| 1 | | | | | |
 
 ---
 
-## Estado atual (<data>)
+## Estado curado (<data>)
 
-Confirmações concluídas: 0 · Ciclos sem ganho consecutivos: 0 (gatilho do
-Artigo 7.4 = 5) · Orçamento da semana: 0/10.
+- confirmações concluídas:
+- ciclos consecutivos sem fechamento: (gatilho do Artigo 7.4 = 5)
+- linhas com tentativa disponível:
+- próxima decisão científica:
+
+O estado operacional vivo, bloqueios, tarefas e ledgers ficam em `pesquisa/estado.md`.

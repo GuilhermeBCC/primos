@@ -103,6 +103,7 @@ function verificarLab({ prefixo, dir }) {
   // foi encontrado pelo proprio verificador na primeira execucao.
   const status = [...sec.matchAll(/^-[ \t]*status:[ \t]*(.*)$/gm)].map((m) => m[1].trim());
   const ids = [...sec.matchAll(/^-[ \t]*id:[ \t]*(.*)$/gm)].map((m) => m[1].trim());
+  const bloqueios = [...sec.matchAll(/^-[ \t]*bloqueio:[ \t]*(.*)$/gm)].map((m) => m[1].trim());
 
   if (status.length > 1) {
     err(
@@ -128,12 +129,15 @@ function verificarLab({ prefixo, dir }) {
       .replace(/[̀-ͯ]/g, "");
     const valido =
       s === "" ||
-      /^(pendente|concluida|falhou\b)/.test(s) ||
+      /^(pendente|concluida|falhou\b|bloqueada\b)/.test(s) ||
       /^em execucao desde /.test(s);
     if (!valido) {
       err(`[${prefixo}] status de tarefa nao reconhecido: "${status[0]}".`);
     } else {
       ok(`[${prefixo}] tarefa delegada legivel (status: ${status[0] || "vazio"}).`);
+    }
+    if (/^bloqueada\b/.test(s) && (bloqueios.length !== 1 || !bloqueios[0])) {
+      err(`[${prefixo}] tarefa bloqueada exige exatamente um campo "- bloqueio:" nao vazio.`);
     }
     // falha FORMAL nao pode contar como tentativa — so avisa se faltar o prefixo
     if (/^falhou/.test(s) && !/formal:/i.test(s) && /(declaracao|ambigu|conflito|retratad)/i.test(s)) {

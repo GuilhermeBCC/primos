@@ -284,6 +284,29 @@ pareado por `spoke`, roda `W = 30` com 8 spokes.
   `pesquisa/relatorios/b005_factorization_log_bridge_2026-08-03.json`,
   `pesquisa/lab/notas/N-005-ponte-fatoracao-um-sobre-log.md`.
 
+### 2026-08-03 — síntese conceitual entrou na pipeline como B-006/H6-E8
+
+- **Frente:** separar conjunto de sobreviventes, correção de janela e residual
+  local depois dos controles.
+- **Nível:** R0 de formalização; nenhuma nova evidência numérica e nenhuma
+  alegação de originalidade.
+- **Objeto registrado:** `P(y)=prod_{p<=y}p`,
+  `Phi(x,y)=#{n<=x:gcd(n,P(y))=1}`,
+  `M=x*prod(1-1/p)` e
+  `E_janela=Phi/M-e^gamma*omega(u)`, `u=ln(x)/ln(y)`.
+- **Refutações preservadas com escopo:** H5 matou “Mertens é exatamente PNT”;
+  a reconstrução matou a constância de `B_excesso` apenas em seu pipeline, pois
+  o E6 original permanece inconclusivo.
+- **Hipótese nova:** H6 pergunta se, depois do baseline conhecido e de uma coorte
+  comum, sobra termo local explícito, sem parâmetro livre, estável em `u`, escala
+  e posição. Morte automática se o residual ficar nos nulos ou se a rota reduzir
+  a `C-109`.
+- **Status:** `T-006` pendente para produzir `N-006`; novas faixas estão proibidas
+  neste ciclo de desenho.
+- **Arquivos:** `pesquisa/hipoteses.md`, `pesquisa/direcoes.md`,
+  `pesquisa/estado.md` e
+  `pesquisa/lab/briefings/B-006-objeto-sobreviventes-residual-buchstab.md`.
+
 ---
 
 ## O que NÃO fazer

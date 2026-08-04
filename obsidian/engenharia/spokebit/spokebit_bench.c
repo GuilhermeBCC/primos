@@ -42,10 +42,12 @@
   #define OPT_SYS 1
 #endif
 
-#ifdef OPT_SYS
-  #define WINDOW_SIZE 16          /* [5b] */
-#else
-  #define WINDOW_SIZE 128
+#ifndef WINDOW_SIZE
+  #ifdef OPT_SYS
+    #define WINDOW_SIZE 16        /* [5b] */
+  #else
+    #define WINDOW_SIZE 128
+  #endif
 #endif
 #define WINDOW_MASK (WINDOW_SIZE - 1)
 
@@ -121,6 +123,16 @@ static int64_t run_spokebit(int64_t limit) {
     fastdiv_t* fd = (fastdiv_t*)malloc(p_count * sizeof(fastdiv_t));
     for (int64_t i = 0; i < p_count; i++) fd[i] = fd_make((uint32_t)intrusos[i]);
 #endif
+#ifdef OPT_DIV2
+    /* layout empacotado: 16B por primo num unico stream (era 32B em 3 streams) */
+    typedef struct { uint64_t M; uint32_t d; uint32_t inv; } pk_t;
+    pk_t* pk = (pk_t*)malloc(p_count * sizeof(pk_t));
+    for (int64_t i = 0; i < p_count; i++) {
+        pk[i].d = (uint32_t)intrusos[i];
+        pk[i].inv = (uint32_t)inv_map[i];
+        pk[i].M = (uint64_t)((((__uint128_t)1) << 64) / (uint32_t)intrusos[i]);
+    }
+#endif
 #ifdef OPT_SYS
     /* [5b] a janela deslizante precisa cobrir o salto maximo: 1 + max_p/SEG_BITS */
     int64_t salto_max = 1 + max_p / SEG_BITS;
@@ -171,15 +183,27 @@ static int64_t run_spokebit(int64_t limit) {
 
         /* ---------- FASE 1: fases iniciais (o gargalo em N pequeno) ---------- */
         for (int64_t i = 0; i < p_count; i++) {
-            int64_t P = intrusos[i];
-#ifdef OPT_DIV
-            /* [2] S < BASE, logo P > BASE  =>  S % P == S, sem divisao */
+#if defined(OPT_DIV2)
+            /* stream unico de 16B/primo: {M, d, inv} */
+            const uint64_t M = pk[i].M;
+            const uint32_t Pd = pk[i].d;
+            const int64_t P = (int64_t)Pd;
+            uint64_t sv;
+            if (P > BASE) { sv = (uint64_t)S; }
+            else { uint64_t q = (uint64_t)(((__uint128_t)(uint64_t)S * M) >> 64);
+                   sv = (uint64_t)S - q * Pd; while (sv >= Pd) sv -= Pd; }
+            uint64_t prod = sv * (uint64_t)pk[i].inv;
+            uint64_t q2 = (uint64_t)(((__uint128_t)prod * M) >> 64);
+            uint64_t r2 = prod - q2 * Pd; while (r2 >= Pd) r2 -= Pd;
+            int64_t kf = r2 ? (int64_t)(Pd - r2) : 0;
+#elif defined(OPT_DIV)
+            const int64_t P = intrusos[i];
             int64_t v_mod = (P > BASE) ? S : (int64_t)fd_mod((uint64_t)S, fd[i]);
-            /* [1] (-v_mod * inv) mod P por Barrett */
-            int64_t prod = v_mod * inv_map[i];                 /* < P^2 <= 2^44 */
+            int64_t prod = v_mod * inv_map[i];
             int64_t r = (int64_t)fd_mod((uint64_t)prod, fd[i]);
             int64_t kf = r ? (P - r) : 0;
 #else
+            const int64_t P = intrusos[i];
             int64_t v_mod = S % P;
             int64_t kf = ((-v_mod * inv_map[i]) % P + P) % P;
 #endif
@@ -299,6 +323,9 @@ static int64_t run_spokebit(int64_t limit) {
 #ifdef OPT_DIV
     free(fd);
 #endif
+#ifdef OPT_DIV2
+    free(pk);
+#endif
     return global_primes;
 }
 
@@ -323,7 +350,9 @@ int main(int argc, char** argv) {
     int64_t L = atoll(argv[1]);
     int reps = (argc > 2) ? atoi(argv[2]) : 5;
 
-#if defined(OPT_DIV) && defined(OPT_SYS)
+#if defined(OPT_DIV2)
+    const char* variante = "DIV-PACK ";
+#elif defined(OPT_DIV) && defined(OPT_SYS)
     const char* variante = "DIV+SYS  ";
 #elif defined(OPT_DIV)
     const char* variante = "SO-DIV   ";

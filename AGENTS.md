@@ -1093,9 +1093,9 @@ node obsidian/scripts/audit.js
 
 ## 41. Blindagem do Brain (Propostas de Adição e Retratação)
 
-> Regra adicionada em 2026-05-17. Princípio: O Cérebro (brain.db / REGISTRY.md) é sagrado e não deve receber injeções automatizadas sem supervisão humana.
+> Regra adicionada em 2026-05-17 e atualizada em 2026-08-04. Princípio: o Cérebro em arquivos (`REGISTRY.md` e documentos associados) é sagrado e não deve receber injeções automatizadas sem supervisão humana. O antigo `brain.db`, que era somente uma projeção para o frontend, foi removido.
 
-É ESTRITAMENTE PROIBIDO que qualquer agente de IA (ou script automatizado executado pelo agente) insira, modifique ou delete Claims no banco de dados SQLite (`data/brain.db`) ou no `REGISTRY.md` **por iniciativa própria** — isto é, **sem aprovação explícita do Guilherme no chat** para aquela proposta específica (ver passo 5). O guardrail é a aprovação humana, não o canal.
+É ESTRITAMENTE PROIBIDO que qualquer agente de IA (ou script automatizado executado pelo agente) insira, modifique ou delete Claims no `REGISTRY.md` **por iniciativa própria** — isto é, **sem aprovação explícita do Guilherme no chat** para aquela proposta específica (ver passo 5). O guardrail é a aprovação humana, não o canal.
 
 **O Novo Protocolo (Fluxo de Proposta):**
 
@@ -1103,11 +1103,11 @@ node obsidian/scripts/audit.js
 2. A proposta deve ser uma nova pasta criada dentro de `obsidian/brain/propostas/` (ex: `obsidian/brain/propostas/P-001_nome_da_descoberta/` ou `R-001_retratacao/`).
 3. Dentro dessa pasta, o agente salvará todos os artefatos: documentos `.md`, códigos `.cpp/.py`, validações, formulação teórica e argumentos do Red Team.
 4. O agente comunicará ao usuário que a proposta está pronta para revisão.
-5. **Aprovação (via chat)**: o usuário (Guilherme) revisa a pasta da proposta e **aprova explicitamente no chat**. **Não há mais aprovação pela interface do site** — o dashboard (`index.html`) exibe as propostas **apenas para leitura** (os botões Aprovar/Rejeitar foram removidos). Só após aprovação explícita no chat, para uma proposta específica, a enação é aplicada **sobre a SSoT em texto (`REGISTRY.md`)** — versionada em git, portanto reversível — e o `brain.db` é **regenerado a partir do REGISTRY** via **`node rebuild_db.js`** (nunca escrito diretamente). Para retratação parcial, registrar a linha em §3 **sem** marcar o claim inteiro como retratado.
+5. **Aprovação (via chat)**: o usuário (Guilherme) revisa a pasta da proposta e **aprova explicitamente no chat**. **Não há aprovação pela interface do site** — o dashboard (`index.html`) exibe as propostas **apenas para leitura**. Só após aprovação explícita no chat, para uma proposta específica, a enação é aplicada **sobre a SSoT em texto (`REGISTRY.md`)**, versionada em git e reversível. Em seguida, executar `npm run research:registry`; falha do parser ou da integridade bloqueia a enação. Para retratação parcial, registrar a linha em §3 **sem** marcar o claim inteiro como retratado.
 
-> **Regeneração do db — use `rebuild_db.js`, não `sync_registry.js`.** O `sync_registry.js` é **aditivo-only**: insere/atualiza claims e fronteiras, mas **não deleta** (deixa fantasmas de reorganizações antigas) nem **propaga retrações** (§3). O `rebuild_db.js` é cirúrgico e idempotente: purga claims/fronteiras que não existem mais no REGISTRY, propaga todas as retrações, limpa connections órfãs e **preserva** objectives/connections-válidas/next_steps (que não vêm do REGISTRY), com backup automático + `integrity_check`. É o caminho canônico de regeneração.
+> **Não existe espelho SQLite.** Consumidores devem ler os arquivos canônicos ou uma projeção efêmera gerada em memória/build, nunca manter uma segunda fonte persistente. `npm run research:registry` valida o `REGISTRY.md`, inclusive IDs duplicados, status e células com `|` interno.
 
-Nenhum dado novo (adição ou retratação) entra no `REGISTRY.md` nem no grafo/db sem **aprovação explícita do Guilherme no chat**. O agente propõe, o Guilherme dispõe — proposta primeiro, aprovação no chat depois, enação por último.
+Nenhum dado novo (adição ou retratação) entra no `REGISTRY.md` sem **aprovação explícita do Guilherme no chat**. O grafo do frontend, quando migrado, será somente uma projeção de leitura dos arquivos. O agente propõe, o Guilherme dispõe — proposta primeiro, aprovação no chat depois, enação por último.
 
 ---
 
@@ -1115,7 +1115,7 @@ Nenhum dado novo (adição ou retratação) entra no `REGISTRY.md` nem no grafo/
 
 > Regra adicionada em 2026-05-31 após claim R2 (C-035) ser injetado indevidamente no REGISTRY.md pelo agente, violando §41.
 
-O `REGISTRY.md` (e `brain.db`) são reservados **exclusivamente** para claims de nível **R3 ou superior**.
+O `REGISTRY.md` é reservado **exclusivamente** para claims de nível **R3 ou superior**.
 
 | Nível | Destino permitido |
 |:-----:|-------------------|
@@ -1388,4 +1388,3 @@ O `RETRACTIONS.md` traz `# Taxa de sobrevivência Red Team: 8/35 = 23%` e
 de claim no `REGISTRY` e 13 retratações, os dois números estão **obsoletos**.
 Contador que não é atualizado vira afirmação falsa por omissão — ou se atualiza
 junto com a linha nova, ou se remove.
-

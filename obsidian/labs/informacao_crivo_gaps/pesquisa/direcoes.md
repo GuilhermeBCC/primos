@@ -95,3 +95,28 @@ Direção resultante para E8: parametrizar por `u=ln x/ln y`, usar uma coorte
 comum e testar a curva `Phi/M` contra `omega(u)/e^-gamma` em pelo menos
 `u={2,3,4,6}` e duas escalas. Isso transforma a busca por uma constante em uma
 curva pré-dita e separa dependência de janela de densidade marginal.
+
+### 2026-08-03 — três peças encaminhadas à pipeline
+
+**Objeto matemático mais correto.** O objeto coletivo passa a ser
+`S(x,y)={n<=x:gcd(n,P(y))=1}` e sua contagem `Phi(x,y)`, comparada ao produto
+marginal `M(x,y)`. Em `y=sqrt(x)`, vale exatamente
+`Phi=1+pi(x)-pi(sqrt(x))`. A origem técnica está em `N-005`; a forma operacional
+está agora no briefing `B-006` e em `H6/E8`.
+
+**Hipóteses falsas eliminadas, com escopo declarado.** A leitura “Mertens até
+`sqrt(x)` dá exatamente o PNT” foi refutada por H5/B005: a constante marginal é
+`2e^-gamma`, não 1. Separadamente, a reconstrução da varredura de `B_excesso`
+refutou a constância estrutural dentro daquele pipeline (`10,9x` de variação),
+mas o E6 original continua inconclusivo e não pode ser chamado de retratação
+definitiva do valor histórico.
+
+**Caminho experimental mais limpo.** Medir primeiro o erro global
+`E_janela=Phi/M-e^gamma*omega(u)` e, em outra camada, o residual local em bits
+sobre uma coorte comum `y_max`-rough. Um sinal só avança se houver termo teórico
+explícito e prévio que sobreviva a `u`, escala, posição e nulos pareados.
+
+Formulação-guia salva: **o que falta não é outra representação dos mesmos dados;
+é um mecanismo novo de cancelamento ou um controle novo do erro entre o período
+CRT completo e o intervalo observado.** `C-109` impede vender uma mudança de base
+resíduos↔caracteres como esse mecanismo.

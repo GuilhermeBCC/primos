@@ -280,3 +280,107 @@ com nota, nao se reescreve), e condensei o resto. Resultado: **142 linhas**. O
 - **Nao atendi um segundo lab.** A excecao de throughput de 30/jul exige um
   segundo lab com tarefa `concluida` ou `falhou` nao processada; nao havia
   nenhum, e fila ou ociosidade nao habilitam a excecao.
+
+---
+
+## 2026-08-04 — ciclo do diretor, OCIOSO (a condicao pre-registrada respondeu CONTRA o briefing)
+
+**Escolha do lab.** Preflight `PASSOU` (26 ok, 4 avisos historicos de numeracao no
+`MER`, 0 erros; detector de contradicoes 6 ok / 0). Varri os 10 labs inscritos:
+**nenhum** tem tarefa `concluida` ou `falhou` nao processada e **nenhuma** fila de
+propostas tem item — `CTB` (`T-002`, revisao adversarial) e `ICG` (`T-006`,
+exploracao) estao com tarefa `pendente`, e os outros oito estao no **degrau 9**
+(nada em andamento). Empate no degrau 9 se resolve por **grupo de qualidade do
+dono**, e o `STV` e o unico do grupo 1. Logo: `STV`.
+
+**A condicao herdada, e ela e o ponto do ciclo.** O ciclo de 01/ago nao deixou o
+proximo em aberto: pre-registrou que *se o subtotal setimo tivesse fechado
+(`R_ge7 → 0`), a `D-003` viraria briefing/pre-parecer; se nao, ocioso com
+throttle*. **Nao fechou — foi refutado**, e a refutacao e mais informativa que o
+adiamento que eu esperava encontrar. Entre 01/ago e hoje o scheduler avancou de
+`S1-296` para `S1-311` (15 tarefas):
+
+- `S1-298`/`S1-299` estabeleceram `grau7+grau8 ≡ 0 (mod p−5)` nos **mesmos** seis
+  primos `{13,17,29,37,41,53}` de sempre;
+- `S1-302` estendeu para `p=61` e **refutou** (`e7_res=40`, `e8_res=0`,
+  `e7+e8_res=40 mod 56`, `d4_ok=True`); a contra-auditoria P0 `S1-303`
+  **confirmou** o contraexemplo; `S1-304` reproduziu em `p=73` e `p=89`;
+- `S1-305` mostrou que o agregado sobrevivente `sum_{d≥1} e_d` e **tautologico**:
+  em `p=61,73,89` todo padrao tem `zeros=0` e `negs>0`, logo `prod(1+s_i)−1 = −1`
+  ponto a ponto e a soma e `−|D4|` por algebra, nao por aritmetica;
+- `S1-306` mediu em `p=97` — **o primeiro primo com `c₄(Γ_e) > 0`** — e o produto
+  global **falha** (`8 mod 92`);
+- `S1-307` fixou um gate novo: *sobreviver a `p=61,73,89,97` e declarar dependencia
+  de `|D4|`/`c₄`*. `S1-308` = `PIVOT`, `S1-309` reprovou 5 agrupamentos em `29/29`.
+
+**O que decidi.** (a) A `D-003` esta **morta na forma enunciada** — o criterio de
+morte (a) que o diretor de 01/ago escreveu contra ela esta satisfeito ao pe da
+letra, e a leitura conservadora e mata-la, nao adia-la. Registrei isso na propria
+`D-003` como bloco datado (§43: clarifica, nao reescreve). (b) O que **sobrevive** e
+o criterio de cobertura, e ele ficou mais forte: `p=61,73,89` sao **tambem**
+degenerados (`c₄=0`), entao a refutacao aconteceu ainda **dentro** do estrato do
+treino, e o unico ponto nao-degenerado ja tocado (`p=97`) tambem reprovou.
+(c) Notei que o `S1-307` chegou sozinho, tres dias depois e pelo lado do scheduler,
+ao mesmo criterio de cobertura da `D-003` — convergencia independente, que e o
+melhor argumento a favor da observacao original **e** a melhor evidencia da
+pendencia aberta de 29/jul (loop e scheduler nao se veem).
+
+**Transferencia (Passo 6 / §15) — SIM, e virou `LT-021`.** Pergunta obrigatoria:
+*a estrutura abstrata deste resultado se aplica a outro lab inscrito?* Aplica-se a
+todos. A estrutura e: **uma regularidade medida sobre um conjunto onde o alvo (ou
+um ingrediente estratificador) e constante nao e sinal — e identidade induzida pela
+degenerescencia do conjunto.** Custo real declarado: 9 tarefas (`S1-300`–`S1-308`)
+para desmontar o que a distribuicao de `(zeros, negs)` decidia na primeira delas.
+A licao inclui o corolario que faltava explicito no projeto: **um holdout so e
+out-of-sample se estiver fora do estrato do treino** — sortear ponto do mesmo
+estrato da `PASSOU` de graca. Distinta de `LT-007` (aqui pode nao haver ajuste
+nenhum), de `LT-019` (la se mede **fora** do dominio; aqui **dentro** de uma
+sub-regiao degenerada dele) e de `LT-003` (aqui o objeto esta certo).
+
+**Passo 7 — ROADMAP.** `OP-043` ja existia e cobria a face (1): **atualizei a coluna
+`Notas`** com a evidencia nova, sem apagar a anterior, e registrei que o criterio de
+morte dela disparou. Registrei **`OP-052`** nova em §1 (reli o maior ID
+imediatamente antes de gravar: `OP-051`): o gate do §44 nao alcanca formula com
+ingrediente aritmetico (`u_p`, `T₅`) porque ela nao e avaliavel fora do dominio —
+mas o teste de **constancia de estrato** alcanca, roda **dentro** do dominio e custa
+uma coluna. Promove-lo a §44.b e do dono; eu so registro.
+
+**Passo 4-bis — §4 do ROADMAP.** Li. Ha uma linha deste lab, `OP-039`. **Deixei-a
+intacta**, por instrucao explicita da excecao `STV`: linha encaminhada a este lab e
+recomendacao **ao dono**, e o diretor nao a converte em briefing nem a recusa.
+
+**Achado nao previsto (item 0b do encerramento).** Nao havia nota deste ciclo, logo
+nao havia secao "Achado nao previsto" a enderecar. O analogo — o achado que ninguem
+pediu — foi o `S1-305`: enderecado, virou `LT-021` e `OP-052`.
+
+**O que eu NAO fiz, e por que:**
+
+- **Nao emiti briefing.** Os itens 1-2 da fila do scheduler estao sendo executados
+  pelo proprio lab; os 3-5 sao bloqueios de `c₆`/`W₃`. Inventar agenda para o `STV`
+  e proibido pela regra de convivencia. Ocioso e a acao correta, nao desistencia.
+- **Nao rodei nada.** Nem script do lab, nem `--help`. Todo numero desta entrada
+  saiu de `Read`/`grep` no `SCHEDULER_PESQUISA.md` e nomeia a tarefa `S1-NNN` e o
+  script que a produziu (§43). As unicas execucoes foram o preflight e o detector
+  de contradicoes, que sao atos de diretor.
+- **Nao redespachei a `D-003`.** O pre-requisito dela foi refutado, nao adiado;
+  redespachar seria tratar uma refutacao como atraso.
+- **Nao toquei `c₆`/`W₃`/`c₇` nem `exploratorio_c6/`.** Gates.
+- **Nao promovi nada** em `hipoteses.md`/`avancos.md`. Nada inserido no `brain/`
+  alem do `ROADMAP.md`, que e o Passo 7 e nao e claim.
+- **Nao movi `OP-043` de §1** nem fechei nenhuma OP — isso e do curador. Registrei
+  que o criterio de morte dela disparou; quem decide fechar e ele.
+- **Nao atendi um segundo lab.** A excecao de 30/jul exige um segundo lab com
+  tarefa `concluida` ou `falhou` nao processada; nao havia nenhum em nenhum dos dez.
+
+**Escrevi no `LOG_PESQUISA.md`, ao contrario do ciclo de 01/ago**, e o motivo e a
+diferenca de custo declarado: o ciclo de 01/ago registrou uma **observacao** sem
+custo medido e corretamente a deixou fora do LOG; hoje ha uma rota **refutada** com
+custo real de 9 tarefas, que e exatamente o que a secao "O que NAO fazer" existe
+para impedir que se repita (item 12). Refresquei tambem o "Fila atual (resumo)", que
+estava em 29/jul — esse resumo ja mandou um ciclo do loop para linha fechada uma
+vez, e envelhecer e o modo de falha conhecido dele.
+
+**Higiene (teto de tamanho, `protocolo.md`).** O `estado.md` passou de 143 para 163
+linhas com as atualizacoes; movi as **duas pendencias de escalada ja resolvidas**
+(27/jul e 29/jul) na integra para `estado-historico.md` e condensei secoes sem
+apagar conteudo. Resultado: **150 linhas**, no teto.

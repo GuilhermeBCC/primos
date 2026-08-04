@@ -1,76 +1,137 @@
-# P-XXX. Titulo da proposta
+# <PREFIXO>-P-NNN. <Título da proposta>
 
-Status: rascunho | em revisao | na fila | em execucao | concluida | retirada
-Classe: R1 | R2 | R3
-Custo estimado: (ciclos / limite computacional)
-Nota de origem: N-XXX
+Status: rascunho | pre-parecer | em revisao | aceita | em execucao | concluida | retirada
+Classe de refutação: D1 | D2 | D3
+Classe de afirmação: PREDICAO | ESTIMATIVA | DEMONSTRACAO
+Nível de rigor atual: R1 | R2 | R3 | R4
+Custo estimado: <ciclos, escala e limite computacional>
+Linhagem: L-NNN
+Tentativa: 1/2 | 2/2 | não consome
+Nota de origem: N-NNN
 
-## Hipotese-alvo
+## Portão de precedência e retratações
 
-Qual hipotese de `hipoteses.md` esta em teste (ou nova hipotese proposta).
+- `STATE.md`, `RETRACTIONS.md` e `REGISTRY.md` consultados em:
+- termos exatos buscados:
+- claims confirmados relacionados: nenhum | C-NNN
+- claims retratados/contestados relacionados: nenhum | R-NN/C-NNN
+- cláusulas já cobertas que NÃO serão re-pesquisadas:
+- ausências: <não encontrar precedente não prova originalidade>
 
-## Modelos rivais
+## Hipótese-alvo
 
-Obrigatorio incluir o modelo nulo (Artigo 3).
+Qual hipótese de `hipoteses.md` está em teste. Para DEMONSTRACAO, enuncie a
+proposição, hipóteses formais e domínio exato.
 
-1. **Candidato**: formula ou regra explicita.
-2. **Nulo**: transiente da assintotica conhecida, sem termo novo.
-3. (outros rivais, se houver)
+## Predição ou conclusão formal pretendida
 
-## Desenho do experimento
+## Modelos rivais / vias independentes
 
-- scripts a usar/criar (permanentes, nao os do scratch);
-- parametros exatos (limites, janelas, replicas, seed);
-- quais metricas o JSON de resultado deve conter (nomes exatos).
+- **PREDICAO:** candidato + pelo menos dois nulos distintos pelo que preservam.
+- **ESTIMATIVA:** pelo menos dois métodos independentes e critério de convergência.
+- **DEMONSTRACAO:** prova principal + auditoria/prova independente; declare gates
+  estatísticos `N/A` com justificativa, nunca invente uma distribuição nula.
 
-## Faixas contaminadas
+## Pré-mortem
 
-Faixas de dados tocadas na exploracao de origem. O criterio DEVE ser
-avaliado fora delas ou contra oraculos independentes (nulos, teoria,
-oraculo exato).
+- motivo mais provável de falha:
+- confundidor mais perigoso:
+- artefato semântico/numerico provável:
+- observação que mataria a linhagem:
 
-## Relacao com a literatura
+## Desenho da confirmação ou auditoria formal
 
-A forma funcional testada e conhecida? Referencias. Postura padrao:
-presumir redescoberta (Artigo 5).
+- scripts permanentes em `<lab>/codigo/` e suas versões/hashes;
+- parâmetros exatos, faixas, réplicas e seeds;
+- ordem barato → caro e checkpoints por célula;
+- ground truth executado no início do mesmo programa;
+- artefatos e comandos reproduzíveis;
+- para DEMONSTRACAO: lemas, dependências e pontos de auditoria independentes.
 
-## Analise de erro numerico prevista
+## Definições das métricas
 
-Como o Artigo 4 sera cumprido (faixa do oraculo exato, margem esperada).
+| nome exato no JSON | definição/fórmula | unidade | domínio | fonte/hash | margem |
+|---|---|---|---|---|---|
 
-## Criterios (escrito EXCLUSIVAMENTE pelo revisor adversarial)
+Cada métrica usada nos critérios deve existir nesta tabela. A margem declara
+`relativa | absoluta | padronizada`; alvo zero exige tolerância absoluta explícita.
+
+## Faixas contaminadas e holdout
+
+- contaminadas pela exploração:
+- limpas autorizadas para confirmação:
+- proibidas:
+- domínio de validade e razão `ponto/fronteira` a emitir:
+
+## Relação com a literatura
+
+- fontes primárias:
+- classificação esperada: conhecido | adjacente | aparentemente novo
+- teto de recompensa:
+
+## Ground truth, erro numérico e controles
+
+- ground truth e tolerâncias:
+- oráculo exato e margem de ponto flutuante:
+- acumulação ingênua × compensada:
+- nulos e invariantes preservadas:
+- >=20 seeds; >=100 realizações se o critério exigir p99 empírico:
+- shuffle/jitter/binning quando aplicável:
+- null-como-real com seeds disjuntos:
+- gate de tautologia/semântica:
+
+## Critérios
+
+> Bloco escrito EXCLUSIVAMENTE pelo revisor adversarial. O diretor deixa o
+> bloco sem regras no rascunho. O revisor confere no código os nomes exatos das
+> métricas e não altera hipótese, desenho ou linhagem.
 
 ```json criterios
 {
-  "proposta": "P-XXX",
-  "regras": [
-    {
-      "id": "r1",
-      "descricao": "vitoria preditiva sobre o nulo",
-      "metrica": "erroPreditivoCandidato",
-      "comparador": "<=",
-      "referencia": "erroPreditivoNulo",
-      "fator": 0.8
-    },
-    {
-      "id": "r2",
-      "descricao": "estatistica real alem do percentil 99 dos nulos Cramer",
-      "metrica": "percentilContraNulosCramer",
-      "comparador": ">=",
-      "valor": 99
-    }
-  ]
+  "proposta": "<PREFIXO>-P-NNN",
+  "classe_afirmacao": "PREDICAO | ESTIMATIVA | DEMONSTRACAO",
+  "regras": []
 }
 ```
 
-Comparadores aceitos: `<`, `<=`, `>`, `>=`, e as variantes `abs<`, `abs<=`,
-`abs>`, `abs>=` (aplicam valor absoluto ao observado). Cada regra usa
-`valor` (constante) ou `referencia` (outra metrica) com `fator` opcional.
+Formato de uma regra escalar, quando aplicável:
+
+```json
+{
+  "id": "r1",
+  "descricao": "<critério falsificável>",
+  "metrica": "<nome exato no JSON>",
+  "comparador": "<=",
+  "valor": 0.0,
+  "tipo_margem": "absoluta",
+  "tolerancia_absoluta": 1e-12,
+  "unidade": "<unidade>"
+}
+```
+
+Comparadores: `<`, `<=`, `>`, `>=`, `abs<`, `abs<=`, `abs>`, `abs>=`.
+Use `valor` ou `referencia` com `fator`; nunca os dois. Alvo zero não usa margem
+relativa. Regras compostas devem expor cada célula exigida como métrica separada.
 
 ## Parecer do revisor adversarial
 
-(defeitos procurados, severidade dos criterios, aprovacao ou devolucao)
+- defeitos procurados:
+- critérios endurecidos:
+- nomes de métricas conferidos no código:
+- decisão: aprovar | devolver com defeito corrigível
+- devolução consome tentativa? <registrar conforme a regra vigente e o ledger>
 
-## Veredito
+## Manifest da execução
 
-(preenchido apos `npm run research:veredito`; caminho do arquivo de veredito)
+- JSON de métricas:
+- log/checkpoints:
+- script/hash:
+- veredito mecânico:
+
+## Veredito e decisão
+
+- veredito: CONFIRMADO | INCONCLUSIVO | REFUTADO | ainda não emitido
+- caminho do veredito:
+- gates pós-veredito: numérico | bibliográfico | dono
+- decisão do diretor:
+- tentativa consumida e saldo da linhagem:

@@ -37,18 +37,32 @@ mesma estrutura de primeira ordem? Se sim ou "não sei", ela não está pronta.
 
 ## LT-002. Condicione o nulo a tudo que ele consegue casar; meça o resíduo ⭐
 
-**Origem:** `IPR`, construção do déficit δ (Exp04–Exp09).
+**Origem:** `IPR`, construção e encerramento da linha do déficit δ
+(Exp04–Exp09; `N-008`, 2026-08-03), com fechamento independente no `SCH/N-001`.
 
-**Estrutura abstrata:** é um **gerador de estatísticas com poder discriminante
-por construção** — a resposta direta à LT-001.
+**Estrutura abstrata:** é um **gerador de testes honestos** — a resposta direta
+à LT-001. Ele pode revelar resíduo ou fechar a linha; "poder discriminante por
+construção" não significa que o objeto real será separado.
 
-> Escolha um nulo que absorva toda a estrutura óbvia do objeto (lá: a sequência
-> de graus). Meça `real / ⟨nulo⟩`. A razão vale **exatamente 1** quando não há
-> estrutura além da absorvida, e ≠ 1 quando há.
+> Escolha um nulo que absorva a estrutura de primeira ordem do objeto. Meça
+> `real / ⟨nulo⟩` e calibre o valor neutro com null-como-real (`LT-012`). Se o
+> real cair dentro da distribuição condicionada, isso é fechamento legítimo,
+> não falha do teste.
 
-`δ_Paley = 1,0000 ± 0,0007` (regular) contra `δ_TCG = 0,929` — contraste de 436×
-sob protocolo idêntico. A estatística **não pode** dar o mesmo valor por acaso,
-porque o nulo já contém tudo que seria coincidência.
+**Correção incorporada no passe de 03/ago.** O exemplo original desta lição
+citava o contraste baixo-`k` Paley–TCG como se o `δ` já discriminasse a causa.
+A sequência posterior mostrou que o contraste dependia de `k` (`LT-010`), e a
+`N-008` encerrou a própria linha: no alvo de mistura convergido, o booleano
+`tcgDentroDaFaixa_k(F)` gerado por
+`IPR/pesquisa/lab/scratch/B009-alvo-convergido.js` vale `true` para cada célula
+`k=3,4,5`. O nulo condicionado mais forte devolveu o efeito. A lição que
+sobrevive é o **método de decisão**, não a interpretação antiga do número.
+
+**Estrutura antes registrada como `LT-004`, agora absorvida aqui:** nulo fraco
+demais atribui ao objeto a primeira ordem que não preserva e pode até inverter
+o sinal quando o nulo correto entra. Custo real: Exp01/Exp02 do IPR leram
+"excesso" contra `G(n,p)`; Exp04, contra sequência de graus preservada, inverteu
+a leitura. Fontes e números históricos permanecem no `IPR/LOG_PESQUISA.md`.
 
 **Frentes candidatas e o que cada nulo deve absorver:**
 
@@ -146,22 +160,12 @@ dela são de objetos não declarados. Registrado como `OP-048`.
 
 ---
 
-## LT-004. Nulo que não casa a 1ª ordem atribui ao objeto o que é dela
+## LT-004. Absorvida por `LT-002` — ponte histórica
 
-**Origem:** `IPR`, Exp04 (2026-07-17) — refutação **com reversão de sinal**.
-
-**Estrutura abstrata:** comparar contra um nulo fraco demais produz "excesso"
-que na verdade pertence à estrutura que o nulo não reproduz. O sinal pode até
-**inverter** quando o nulo correto entra.
-
-**Custo real:** Exp01/Exp02 mediram excesso de cliques do grafo de coprimalidade
-contra `G(n,p)` (20 seeds, R2) — parecia estrutura aritmética. Contra o nulo
-grau-preservado (Maslov–Sneppen), o nulo tem **mais** cliques em todo `k ≥ 3`
-(razão 0,454 → 0,168; `z` até −24). O excesso era da sequência de graus. Duas
-heurísticas razoáveis erraram o sinal ao mesmo tempo.
-
-**Frentes candidatas:** qualquer comparação contra "aleatório". A pergunta é
-sempre: *aleatório preservando o quê?*
+A estrutura abstrata, o custo do IPR/Exp04 e a pergunta *"aleatório preservando
+o quê?"* foram fundidos em `LT-002` no passe de consolidação de 2026-08-03.
+Este cabeçalho permanece para não quebrar referências históricas; não é uma
+segunda regra.
 
 ---
 
@@ -980,6 +984,93 @@ log e pular a nota. O executor continua sendo quem escreve a nota, e a separaç�
 muda — o que muda é que o redespacho vira redação de custo quase zero em vez de re-execução. E
 não confundir com reinterpretar veredito (Artigo 2.3): aqui não há veredito nenhum, há uma
 tarefa de exploração cujo artefato não foi escrito.
+
+## LT-021. Imprima a distribuição do INGREDIENTE sobre o conjunto medido — regularidade num estrato degenerado é identidade, não sinal ⭐
+
+**Origem:** `STV`, tarefas `S1-300`–`S1-308` do `SCHEDULER_PESQUISA.md`
+(31/jul–03/ago/2026), lidas no ciclo do diretor de 04/ago. Confluência com a
+`D-003` do mesmo lab (`OP-043`, 01/ago), que previu o defeito pelo outro lado.
+
+**Estrutura abstrata:** uma regularidade (fechamento modular, resíduo zero,
+ajuste que bate) é medida num conjunto de pontos e lida como propriedade do
+objeto. Mas ela é construída a partir de **ingredientes por ponto** — estratos,
+padrões de sinal, contagens indicadoras, o próprio alvo. Se algum desses
+ingredientes for **constante em todo o conjunto medido**, a expressão colapsa
+algebricamente e a regularidade é consequência dessa constância — vale ali por
+degenerescência, e não diz nada sobre o objeto. O ponto perigoso é que a tabela
+**parece** informativa: cada linha tem um `p` diferente, o script é o mesmo, o
+fechamento é exato. A coluna que denunciaria o problema — *a distribuição do
+ingrediente* — tipicamente não é impressa.
+
+Duas faces, ambas medidas no mesmo lab, e é a soma delas que fecha a lição:
+
+1. **O alvo é identicamente zero no conjunto medido.** A derivação orbital
+   inteira de `c₄(Γ_e)` (blocos `B2`…`B6`, graus 3–7) treina **e** faz holdout em
+   `p ∈ {13,17,29,37,41,53}` — e os seis estão entre os 11 primos onde
+   `c4_gamma_edge_01 = 0` em `resultados/tabela_bruta_c4_gamma_k6.csv` (38 linhas,
+   `p` de 5 a 401). Como `validacoes/auditoria_prefixo_quintico_c4_gamma.py` define
+   `m4 = SCALE_M4·c4` com `SCALE_M4 = 24·2¹⁴ = 393216`, o alvo agregado `M4` é
+   **zero exatamente ali**. "Out-of-sample" existia (holdout `p=53`) e era vazio:
+   o holdout estava dentro do mesmo estrato degenerado que o treino.
+2. **O ingrediente que carregaria o conteúdo é constante.** O agregado
+   `sum_{d≥1} e_d` fechava `≡ 0 (mod p−5)` em `p = 61,73,89` e isso foi lido como
+   sinal modular. `validacoes/explicacao_soma_positiva_produto_sinais.py` (`S1-305`)
+   imprimiu o par `(zeros, negs)` de cada padrão e achou **`zeros = 0` e `negs > 0`
+   em todos**: logo `prod_i(1+s_i) − 1 = −1` ponto a ponto, a soma é `−|D4|` por
+   álgebra, e a divisibilidade é de escala finita, não aritmética.
+
+**Custo real, e é o maior desta lista desde a `LT-001`:** a rota `e7+e8` foi
+estabelecida em `S1-298`/`S1-299` nos mesmos seis primos, **refutada na primeira
+extensão genuína** — `p=61`, `S1-302`: `e7_res=40`, `e8_res=0`, `e7+e8_res=40 mod 56`
+com `d4_ok=True` — e o contraexemplo **confirmado** pela contra-auditoria P0
+`S1-303` (`direct_pattern_match=True`, `previous_csv_mismatches=[]`). `S1-304`
+reproduziu a falha em `p=73` (`40 mod 68`) e `p=89` (`60 mod 84`). O agregado
+sobrevivente caiu como tautologia em `S1-305`, e em `S1-306` o produto global
+falhou no **primeiro primo não-degenerado**, `p=97` (`c4=70`, `N_all_positive=1680`,
+resíduo `8 mod 92`). `S1-308` está `PIVOT`; `S1-309` reprovou cinco agrupamentos
+em `29/29` linhas. **Nove tarefas** (`S1-300`–`S1-308`) para desmontar o que uma
+coluna impressa na primeira teria decidido. Nada disso é erro de medição: todos
+os números estão certos e foram reproduzidos.
+
+**Frentes candidatas:** todas — a pergunta é sempre *"que quantidade é constante
+em todas as minhas linhas sem que eu tenha reparado?"*.
+
+| lab | ingrediente que pode estar constante/degenerado | a coluna que falta |
+|---|---|---|
+| `STV` | `c4_gamma_edge_01` no conjunto de treino; `(zeros, negs)` por padrão | é o caso de origem — as duas |
+| `IPR` | famílias avaliadas só em escalas onde a contagem-alvo é rara ou nula | o valor do alvo por célula, antes da razão |
+| `MER` | faixas de `x` onde o termo de erro domina o sinal | o alvo bruto por faixa, não só a razão/percentil |
+| `CTB` | `x/q²` (a `LT-019` é a versão **domínio** deste mesmo defeito) | a razão ao limite do domínio, por linha |
+| `SCH`, `KUM`, `GEA`, `GRC`, `PLP` | qualquer varredura cujo alvo seja zero/constante na parte barata da grade | histograma do alvo **antes** de ajustar |
+
+**Teste mínimo, e é literalmente uma coluna:** antes de ajustar ou de ler
+qualquer fechamento, imprima o **histograma do alvo** e o das quantidades
+estratificadoras sobre o conjunto medido. Se o alvo for constante (em especial
+zero) ou se um estratificador não variar, escreva isso ao lado do resultado e
+**não** leia a regularidade como propriedade do objeto até medir um ponto fora
+daquele estrato. Corolário barato: **um holdout só é out-of-sample se estiver
+fora do estrato do treino** — sortear um ponto do mesmo estrato dá `PASSOU` de
+graça.
+
+**Relação com as outras lições, e é de ordem.** A `LT-007` conta *features vs
+pontos*; aqui pode não haver ajuste nenhum (a face 2 é álgebra exata). A `LT-019`
+é a versão **domínio**: lá se mede fora do conjunto onde a afirmação vale; aqui
+se mede **dentro** de uma sub-região degenerada dele. A `LT-003` é erro de
+referência (objeto medido ≠ objeto pretendido); aqui o objeto está certo e o
+fechamento é real — só é implicado pela degenerescência do conjunto. E note o que
+esta lição **resolve** que a `D-001` do `STV` deixou aberto: o gate do `AGENTS.md`
+§44 avalia a fórmula em `p` **não-primo**, e não tem onde pisar quando ela contém
+`u_p`/`T₅`, indefinidos fora do domínio. O teste de constância de estrato roda
+**dentro** do domínio e pegou um caso que o §44 não alcançaria. Registrado como
+`OP-052` — promovê-lo a §44.b é decisão do dono, não do diretor.
+
+**Risco de falsa analogia:** constância **não** implica vacuidade. Um
+estratificador pode ser legitimamente constante e a regularidade continuar
+significativa; o que a lição obriga é a **declarar** a constância junto com o
+resultado, não a descartá-lo. E cuidado com a direção da conclusão: os pontos
+degenerados continuam corretos e úteis — inclusive para localizar onde o estrato
+não-degenerado começa. O que eles não podem é ser lidos como evidência sobre o
+regime geral.
 
 ---
 

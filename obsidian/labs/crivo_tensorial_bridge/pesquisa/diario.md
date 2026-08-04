@@ -191,3 +191,12 @@ numerada** — não há dívida acumulada, o risco é prospectivo. Normalizei o 
 (mantendo "seção 12" no texto) e registrei `OP-051`. **Não editei a ferramenta**: é de governança,
 e as duas correções possíveis (tolerar numeração; promover a ausência de aviso a erro) são decisão
 de quem mantém o loop, não minha.
+
+## 2026-08-04 — correcao operacional: `T-002` suspensa pelo Artigo 7.6
+
+A pendencia `P-ESC-001` ja exigia decisao do usuario sobre `C-109` e `C-111`,
+mas o estado dizia que ela nao bloqueava o lab e chegou a marcar `T-002` em
+execucao. Isso contradizia o Artigo 7.6. A tarefa foi marcada `bloqueada`, sem
+parecer e sem consumo de tentativa. O trabalho so pode ser retomado depois de
+decisao explicita do usuario; antes disso, nenhum resultado da revisao pode ser
+processado.

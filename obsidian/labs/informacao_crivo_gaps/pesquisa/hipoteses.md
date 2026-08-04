@@ -138,6 +138,42 @@ finita + Mertens explica a ordem `1/ln x`; a constante 1 exige a normalização
 global `psi(x)~x` do PNT. Buchstab organiza a correção, mas em `u=2` não é prova
 independente. Evidência: `pesquisa/lab/notas/N-005-ponte-fatoracao-um-sobre-log.md`.
 
+## H6/E8 — residual estruturado após descontar Mertens–Buchstab (pré-registrada em 2026-08-03)
+
+**Objeto:** para `P(y)=prod_{p<=y}p`, usar
+`Phi(x,y)=#{n<=x:gcd(n,P(y))=1}` e
+`M(x,y)=x*prod_{p<=y}(1-1/p)`, com `u=ln(x)/ln(y)`.
+
+**Baseline conhecido:** no regime uniforme apropriado,
+`Phi(x,y)/M(x,y) ~ e^gamma*omega(u)`. Isso corrige a diferença entre a
+densidade no período CRT completo e a janela inicial; não é descoberta local.
+
+**H0:** depois dessa correção e de posição, `spoke` e `dead_count`, o residual
+local de `mask8` fica dentro da banda dos nulos pareados em uma coorte comum
+`y_max`-rough. Reorganizar os mesmos resíduos não cria cancelamento novo.
+
+**H1 testável:** existe um termo residual explícito, sem parâmetro ajustado,
+fixado antes da confirmação, que prevê sinal e escala do residual em
+`u={2,3,4,6}`, pelo menos duas escalas e três posições.
+
+**Predição de H1:** a curva real−nulo mantém o sinal e a forma predita fora das
+bandas simultâneas dos controles, sem depender de um único corte, faixa ou seed.
+
+**Critério de morte de H1:** abandonar se (a) nenhum termo explícito puder ser
+escrito antes de tocar faixas limpas; (b) o residual ficar dentro da banda de
+equivalência em todos os cortes/escalas; (c) a curva mudar de sinal sem previsão;
+ou (d) o bound necessário reduzir-se à variância fechada por `C-109`.
+
+**Número máximo de tentativas:** duas; a segunda somente para bug ou defeito
+formal identificado sem alterar a hipótese após os dados.
+
+**Nível:** R0 enquanto o instrumento é formalizado; no máximo R1 após a
+exploração `B-006`. Qualquer confirmação futura exige proposta e revisão
+adversarial próprias.
+
+**Status:** ativa; tarefa `T-006` pendente. Briefing:
+`pesquisa/lab/briefings/B-006-objeto-sobreviventes-residual-buchstab.md`.
+
 > **Esqueleto criado em 02/ago pelo diretor**, nao pelo agente que inscreveu o lab: os quatro
 > arquivos que o `verificar-loop.js` exige (`diario`, `hipoteses`, `avancos`, `direcoes`)
 > estavam ausentes e **faziam o preflight FALHAR para todos os labs**, nao so para este. O

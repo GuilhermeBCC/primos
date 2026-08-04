@@ -11,16 +11,16 @@ modelo de tarefa deste loop. Ver `README.md` desta pasta para o passo a passo.
 
 | prefixo | lab | script de veredito | orçamento semanal | estado |
 |---|---|---|---|---|
-| `IPR` | `inevitabilidade_estrutural_primos_ramsey` | `_governanca/ferramentas/veredito.js` (compartilhado) | **sem teto** | 🟢 **ativo** — 8 ciclos, `N-006` processada e aceita, `N-003` arquivada (Artigo 6.4 corrigido), `B-008` em execução; linha `δ_k` tem teto de 3 ciclos do dono a partir de 30/jul (ver `estado.md`, "DECISÃO DE ESCOPO") |
+| `IPR` | `inevitabilidade_estrutural_primos_ramsey` | `_governanca/ferramentas/veredito.js` (compartilhado) | **sem teto** | 🟢 **ativo** — linha `δ_k` arquivada em 03/ago pelo desfecho C pré-registrado da `N-008` (negativo limpo, sem promoção); `N-006`/`N-007` fechadas pelo Artigo 6.4; próximo ciclo obrigatório é passe de consolidação antes de escolher H1/H2/H4 ou encerrar o lab |
 | `STV` | `sato_tate_vertical_cliques` | `_governanca/ferramentas/veredito.js` (compartilhado) | **sem teto** | 🟢 **ativo** — correções de originalidade do `README` **aplicadas em 30/jul** (autorização do dono); ver regra de convivência abaixo |
-| `MER` | `mertens_oscilacao_segunda_ordem` | `codigo/pesquisa-veredito.js` (próprio) | **sem teto** | 🟢 **REATIVADO em 30/jul**; direção definida: `D-005` (o null que absorve `π(x)` exato). Duas linhas já esgotadas pelo Artigo 6.3 — `D-005` é a última carta declarada |
+| `MER` | `mertens_oscilacao_segunda_ordem` | `codigo/pesquisa-veredito.js` (próprio) | **sem teto** | 🟢 **ativo** — `D-005` segue sem evidência, com 1/2 tentativas consumida pelo timeout operacional de `T-008`; consolidação concluída em 03/ago, sem tarefa viva; próximo ciclo: escrever `B-004` e despachar `T-009` como 2ª e última tentativa |
 | `SCH` | `curvas_elipticas_schoof` | `_governanca/ferramentas/veredito.js` (compartilhado) | **sem teto** | 🟢 **inscrito 30/jul** — grupo 2 (sólido/publicável). ⛔ `R-09`/`R-10`: **não reabrir M₂ EC** |
-| `CTB` | `crivo_tensorial_bridge` | `_governanca/ferramentas/veredito.js` (compartilhado) | **sem teto** | 🟢 **inscrito 30/jul** — grupo 2. Valor no **resultado negativo** (no-go de Parseval, `C-109`) |
+| `CTB` | `crivo_tensorial_bridge` | `_governanca/ferramentas/veredito.js` (compartilhado) | **sem teto** | 🟠 **bloqueado pelo Artigo 7.6** — `P-ESC-001` aguarda decisão explícita sobre `C-109`/`C-111`; `T-002` suspensa sem parecer |
 | `KUM` | `crivagem_kummer_altas_dimensoes` | `_governanca/ferramentas/veredito.js` (compartilhado) | **sem teto** | 🟢 **inscrito 30/jul** — grupo 3. Só empírico; falta hipótese com critério de morte |
 | `GEA` | `generalizacao_espectral_algebrica` | `_governanca/ferramentas/veredito.js` (compartilhado) | **sem teto** | 🟢 **inscrito 30/jul** — grupo 3, **maior alavanca do grupo**: só formulado, sobe de status se rodar e confirmar (liga a `C-072`) |
 | `GRC` | `generalizacao_ruido_central` | `_governanca/ferramentas/veredito.js` (compartilhado) | **sem teto** | 🟢 **inscrito 30/jul** — grupo 3, retorno declarado **baixo-médio**. ⛔ `R-04` retratou `C_k = O(k)` forte |
 | `PLP` | `p007_lei_parabolica_r3` | `_governanca/ferramentas/veredito.js` (compartilhado) | **sem teto** | 🟢 **inscrito 30/jul** — grupo 3. Ativo é uma **refutação honesta**; §44 se aplica por construção ("lei") |
-| `ICG` | `informacao_crivo_gaps` | `_governanca/ferramentas/veredito.js` (compartilhado) | **sem teto** | 🟢 **criado e inscrito 02/ago** por instrução explícita do dono no chat. Objeto: `B_excesso` (bits que uma assinatura parcial de hiperplanos primoriais remove sobre classes locais de gaps). ⛔ **não é lab de RH/`C_k`** — esses objetos são do `CTB` e a rota está fechada por `C-109`. Primeira tarefa é `E1` (precedência), que **pode encerrar o lab** |
+| `ICG` | `informacao_crivo_gaps` | `_governanca/ferramentas/veredito.js` (compartilhado) | **sem teto** | 🟠 **bloqueado pelo Artigo 7.6** — `P-017` aguarda decisão explícita do usuário; `T-006` não iniciada |
 
 ### Script de veredito compartilhado
 

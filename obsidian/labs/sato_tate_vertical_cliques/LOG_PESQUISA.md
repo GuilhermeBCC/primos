@@ -159,6 +159,31 @@ Aproximar fisicamente os arquivos (fusão de 19/jul) **não promoveu status**.
     mesmo ciclo — o scheduler manda na agenda (regra de convivência), mas não lê
     `pesquisa/estado.md` sozinho.
 
+12. **⛔ Não reabrir `e7+e8` nem `sum_{d≥1} e_d` como fechamento modular de
+    `c₄(Γ_e)`.** Os dois caíram, por mecanismos diferentes, entre 31/jul e 03/ago:
+    - `e7+e8 ≡ 0 (mod p−5)` foi estabelecido em `S1-298`/`S1-299` nos seis primos
+      `{13,17,29,37,41,53}` e **refutado na primeira extensão genuína** — `p=61`,
+      `S1-302`: `e7_res=40`, `e8_res=0`, `e7+e8_res=40 mod 56`, com `d4_ok=True`.
+      A contra-auditoria P0 `S1-303` **confirmou** o contraexemplo
+      (`direct_pattern_match=True`, `previous_csv_mismatches=[]`); `S1-304`
+      reproduziu em `p=73` (`40 mod 68`) e `p=89` (`60 mod 84`);
+    - `sum_{d≥1} e_d` é **tautológico** (`S1-305`,
+      `validacoes/explicacao_soma_positiva_produto_sinais.py`): em `p=61,73,89`
+      todo padrão tem `zeros=0` e `negs>0`, logo `prod_i(1+s_i)−1 = −1` ponto a
+      ponto e a soma é `−|D4|` — divisível por `p−5` por escala finita, não por
+      aritmética. E em `p=97` (primeiro primo com `c₄>0`, `c4=70`) ele **falha**:
+      resíduo `8 mod 92` (`S1-306`). `S1-308` está `PIVOT`; `S1-309` reprovou cinco
+      agrupamentos por `(zeros,negs)` em `29/29` linhas.
+
+    *Custo real:* **nove tarefas do scheduler** (`S1-300`–`S1-308`) para estabelecer,
+    estender e desmontar a rota. A coluna que decidiu a questão — a distribuição de
+    `(zeros, negs)` sobre os pontos medidos — já era computável na primeira delas.
+    **Gate herdado de `S1-307`, e ele vale para qualquer candidato futuro:** deve
+    sobreviver a `p = 61, 73, 89, 97` **e** declarar dependência de `|D4|`/`c₄(Γ_e)`.
+    Generalizado em `_governanca/LICOES-TRANSFERIVEIS.md` `LT-021` e registrado como
+    `OP-052`; a `D-003` de `pesquisa/direcoes.md` está morta na forma enunciada
+    porque o pré-requisito dela (`R_ge7 → 0`) foi refutado, não adiado.
+
 ---
 
 ## Bloqueios conhecidos (do `SCHEDULER_PESQUISA.md`)
@@ -174,14 +199,28 @@ Aproximar fisicamente os arquivos (fusão de 19/jul) **não promoveu status**.
 
 ## Fila atual (resumo — a autoritativa é `SCHEDULER_PESQUISA.md`)
 
-> **Atualizado em 29/jul.** Os 6 itens anteriores estavam todos DONE ou
-> encerrados e induziam a retrabalho — foi assim que este resumo mandou um ciclo
-> do loop para uma linha já fechada. Espelho da "Fila atual priorizada" do
-> scheduler nesta data:
+> **Atualizado em 04/ago** (antes: 29/jul). Este resumo envelhece a ~10
+> tarefas/dia e **já mandou um ciclo do loop para uma linha fechada** — por isso é
+> refrescado a cada ciclo do diretor, e por isso a autoritativa continua sendo a
+> "Fila atual priorizada" do `SCHEDULER_PESQUISA.md`. Espelho de 04/ago
+> (ponteiro do scheduler: **`S1-311`, `READY`**):
 
-1. Escolher e derivar primeiras classes cúbicas maiores por fibra (`S1-248`, **READY**).
-2. Ampliar a tabela bruta **só** se a derivação precisar de mais casos, sem regressão.
-3. Desbloquear `c₆`/`W₃` **apenas** após os gates.
+1. Testar graus/caudas com gate completo após falha por `negs` simples (`S1-311`, **READY**).
+2. Se graus/caudas falharem, pivotar para órbitas ou decomposições que **não**
+   dependam apenas de contagem de negativos.
+3. Manter `e7+e8`, `sum_{d≥1} e_d`, correções globais óbvias e agrupamentos
+   simples por `negs` como recortes **refutados/tautológicos** (ver item 12 de
+   "O que NÃO fazer").
+4. Manter `X_k`/`W₃` bloqueados até haver prova local e validação além de seis primos.
+5. Desbloquear `c₆`/`W₃` **apenas** após os gates.
+
+**Onde o loop está nisto: em lugar nenhum, de propósito.** Os itens 1-2 estão
+sendo executados pelo próprio lab; os 3-5 são bloqueios. Pela regra de
+convivência, o diretor do loop não despacha aqui. Ver `pesquisa/direcoes.md`,
+observação de 04/ago.
+
+**Itens de 29/jul e onde foram parar:** `S1-248` (classes cúbicas por fibra)
+**DONE**; a tabela bruta não precisou ser ampliada; `c₆`/`W₃` seguem bloqueados.
 
 **Itens antigos deste resumo, e onde foram parar** (não reabrir sem motivo novo):
 

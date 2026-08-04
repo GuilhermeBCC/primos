@@ -800,3 +800,42 @@ para o loop fazer ali sem competir com a agenda propria, `LABS-INSCRITOS.md`
 - proxima acao: aguardar o executor rodar `T-008` e entregar `N-003`; o
   proximo diretor processa a nota (aceitar/explorar mais/descartar) e
   preenche o `## Desfecho` dela (Artigo 6.4).
+
+## 2026-08-03 — Diretor: falha T-008 processada e consolidação concluída
+
+Este foi o segundo e último lab processado no despertar, pela exceção expressa
+do protocolo: `T-008` estava `falhou` e ainda não havia sido incorporada ao
+estado científico. O primeiro lab foi `IPR`, cuja `N-008` estava concluída.
+
+- **auditoria da falha:** não existe `N-003`, checkpoint, log nem artefato
+  `B003-*` em `pesquisa/lab/scratch/`; o timeout superior a seis horas é uma
+  falha operacional sem resultado científico;
+- **decisão:** D-005 continua sem evidência, mas o Artigo 6.3 faz o timeout
+  consumir a 1ª de 2 tentativas. Não confirmar, refutar ou promover nada;
+- **faixa:** não há artefato que demonstre medição nova; nenhuma faixa é
+  declarada gasta por evidência científica;
+- **consolidação obrigatória:** o estado anterior foi preservado integralmente
+  em `estado-historico.md`, e as direções anteriores em
+  `direcoes-historico.md`; `estado.md` e `direcoes.md` foram reduzidos às
+  decisões vivas, ambos abaixo de 150 linhas;
+- **deduplicação global:** `LT-002` passou a conter a instrução operacional
+  antes repetida em `LT-004`; o ID `LT-004` foi preservado como ponte histórica;
+- **próxima tentativa:** no próximo ciclo elegível, escrever um novo `B-004` e
+  só então despachar `T-009`, a 2ª e última tentativa. O desenho deve ter
+  ground truth prévio, checkpoints incrementais, custo progressivo, pelo menos
+  1.000 réplicas/modelo em pelo menos 20 seeds, dois esquemas, os três controles
+  estatísticos, resumos robustos, null-como-real com seeds disjuntos e lista de
+  invariantes induzidas por casar `π(x)`;
+- **transferência:** nenhuma lição nova foi aberta. O custo do timeout já é
+  coberto por `LT-009`, e a auditoria de artefatos por `LT-020`; a intervenção
+  global foi apenas consolidar `LT-002`/`LT-004`;
+- **ROADMAP:** nenhuma oportunidade nova foi criada. D-005 já é a direção viva
+  do lab, e um timeout sem dados não constitui oportunidade científica;
+- **portão do brain:** `STATE.md`, `RETRACTIONS.md` e `REGISTRY.md` foram
+  consultados; nenhum claim ou retração cobre D-005/`deltaMertens`. Ausência
+  interna não prova originalidade;
+- **o que não fiz:** não rodei experimento, não escrevi programa, briefing,
+  proposta ou nota, não alterei `hipoteses.md`/`avancos.md` e não deleguei nova
+  tarefa, porque o passe de consolidação proíbe despacho;
+- **classificação:** falha operacional processada; hipótese científica
+  **inconclusiva/sem evidência**; consolidação concluída.

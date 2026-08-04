@@ -2,35 +2,15 @@ const http = require("http");
 const fs = require("fs");
 const path = require("path");
 const { DEFAULT_LIMITE, gerarPrimosAte, gerarTabela } = require("./lib/tabela");
-const { initDB, api: brainApi } = require("./brain");
-const syncRegistryToDB = require("./sync_registry");
+const { api: brainApi } = require("./brain");
 
-// Init SQLite
-const db = initDB();
-console.log('  🧠 Segundo Cérebro: SQLite ativo');
+console.log("  🧠 Segundo Cérebro: arquivos do projeto (SQLite removido)");
 
 const initialPort = Number(process.env.PORT) || 3000;
 let currentPort = initialPort;
 const publicDir = path.join(__dirname, "public");
 
 const obsidianDir = path.join(__dirname, "obsidian");
-const registryPath = path.join(obsidianDir, "brain", "REGISTRY.md");
-
-// Watch REGISTRY.md for changes
-if (fs.existsSync(registryPath)) {
-  console.log("  👀 Observando REGISTRY.md por mudanças...");
-  let syncTimeout;
-  fs.watch(registryPath, (eventType) => {
-    if (eventType === 'change') {
-      clearTimeout(syncTimeout);
-      syncTimeout = setTimeout(() => {
-        console.log("Detectada alteração no REGISTRY.md. Sincronizando com o SQLite...");
-        syncRegistryToDB();
-      }, 500); // Debounce
-    }
-  });
-}
-
 const mimeTypes = {
   ".html": "text/html; charset=utf-8",
   ".css": "text/css; charset=utf-8",

@@ -85,7 +85,7 @@ roda em faixa contaminada, holdout reservado à confirmação) foi cumprida lite
 |---|---:|---|---:|
 | `GT1` + `GT3` | 3,0 s | `F` `n=60` `500·` | 18,7 s |
 | `GT2` (F+R `20·`, bit-exato) | 32,2 s | `F` `n=60` `2 500·` | 17,7 s |
-| item 2 (`grauMin`, 4 escalas) | ~s (dentro dos 3,0 s do bloco) | `R` `n=60` `500·` | 8,9 s |
+| item 2 (`grauMin`, 4 escalas) | não cronometrado separadamente; `elapsed()` cumulativo do item 2 + `GT1` + `GT3` = 3,0 s | `R` `n=60` `500·` | 8,9 s |
 | — | — | `R` `n=60` `2 500·` | 10,1 s |
 
 **`parede total: 87,7 s`** (4,9 % **do teto de 1 800 s** — porcentagem **relativa ao teto**, não
@@ -143,7 +143,9 @@ Artigo, como registrado em `B009-parcial.json` → `item0_literatura.artigo`:
 
 **Regime do `TCG_n` contra o qual a hipótese foi checada** (números **citados**, não remedidos
 aqui): densidade **0,6220–0,6368**, `cvGraus` ≈ **0,39** (`N-006` §5.1, reconfirmados nesta corrida
-no item 2); `‖Δ‖_∞/n` = **0,351–0,372**, **não decrescente** (`N-003`/`OP-037`); `n ∈ {30,40,50,60}`.
+no item 2); `‖Δ‖_∞/n` = **0,351–0,372**, **não decrescente**, quantidade
+`(grauMax−grauMedio)/n` gerada por `pesquisa/lab/scratch/B004-heterogeneidade-vs-exclusao.js`
+e registrada na `N-003`/`OP-037`; `n ∈ {30,40,50,60}`.
 
 **Consequência lógica, e é só ela:** o desfecho A da tabela do `B-009` §8 **está descartado** — o
 denominador de `δ_k` **não** vira literatura por este artigo. Este era o terceiro e último
@@ -520,6 +522,13 @@ paro.** Não uso isto para explicar (2), não uso para explicar nada, e não pro
 
 ## Desfecho
 
+**ARQUIVADA em 2026-08-03 por desfecho C da bifurcação pré-registrada.** A linha
+`δ_k` foi fechada por medida como negativo limpo: o portão de literatura
+retornou **NÃO COBRE**, mas `tcgDentroDaFaixa_k(F) = true` para `k = 3,4,5` no
+alvo de mistura convergido. A tentativa restante do Artigo 6.3 não foi gasta; a
+faixa limpa permaneceu intacta; `IPR-P-002` não foi aberta; e nenhum resultado
+foi promovido.
+
 **Desfecho `C` da bifurcação pré-declarada do `B-009` §8** — escrita **antes** de qualquer medida,
 e **não reaberta por esta nota**, que documenta e não decide.
 
@@ -546,6 +555,6 @@ incidência + viabilidade de produto. A linha **está fechada por medida**."*
 Refutação pré-registrada é resultado. A tentativa restante do Artigo 6.3 **não se gasta** (só se
 gastaria no desfecho B). A faixa limpa volta ao lab intacta.
 
-**Esta nota não promove achado, não tira conclusão estratégica, não roda veredito, não cria tarefa
-e não altera nenhum arquivo de governança ou de estado.** O preenchimento final desta seção
-(*"arquivada em (data) por (motivo)"*) é do diretor.
+**Esta nota não promove achado, não roda veredito e não cria tarefa.** O diretor
+registrou acima o arquivamento terminal; as atualizações de estado, LOG, diário
+e ROADMAP ficam nos artefatos próprios do ciclo.

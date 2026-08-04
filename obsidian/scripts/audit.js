@@ -13,6 +13,10 @@
 
 const fs = require('fs');
 const path = require('path');
+const {
+    RegistryValidationError,
+    parseRegistryFile
+} = require('../../lib/registry-parser');
 
 const ROOT = path.join(__dirname, '..');
 const LEGACY = path.join(ROOT, 'brain', 'codigo');
@@ -34,39 +38,23 @@ function parseRegistry() {
         err('REGISTRY.md não encontrado!');
         return null;
     }
-    const content = fs.readFileSync(REGISTRY, 'utf-8');
-    const claims = new Map(); // ID → { status, claim, date }
-    const retractions = new Map(); // R-NN → { claim, date, reason }
-    
-    // Parse claims table (lines with | C-NNN |)
-    const claimRegex = /\|\s*(C-\d+)\s*\|\s*(.+?)\s*\|\s*(✅|⚠️|❌\s*R-\d+)\s*\|\s*(.+?)\s*\|\s*(.+?)\s*\|/g;
-    let m;
-    while ((m = claimRegex.exec(content)) !== null) {
-        const id = m[1];
-        const claim = m[2].trim();
-        const statusRaw = m[3].trim();
-        const isRetracted = statusRaw.includes('❌');
-        claims.set(id, {
-            claim,
-            status: isRetracted ? 'RETRACTED' : statusRaw.includes('⚠') ? 'PARTIAL' : 'CONFIRMED',
-            retraction: isRetracted ? statusRaw.match(/R-\d+/)?.[0] : null,
-            evidence: m[4].trim(),
-            date: m[5].trim()
-        });
+    try {
+        const parsed = parseRegistryFile(REGISTRY);
+        return {
+            claims: parsed.claimsById,
+            retractions: parsed.retractionsById,
+            content: parsed.content,
+            counts: parsed.counts
+        };
+    } catch (error) {
+        if (error instanceof RegistryValidationError) {
+            for (const issue of error.issues) {
+                err(`REGISTRY.md:${issue.line} — ${issue.message}`, REGISTRY);
+            }
+            return null;
+        }
+        throw error;
     }
-    
-    // Parse retractions table
-    const retractRegex = /\|\s*(R-\d+)\s*\|\s*(.+?)\s*\|\s*(.+?)\s*\|\s*(.+?)\s*\|\s*(.+?)\s*\|/g;
-    while ((m = retractRegex.exec(content)) !== null) {
-        retractions.set(m[1], {
-            claim: m[2].trim(),
-            date: m[3].trim(),
-            reason: m[4].trim(),
-            evidence: m[5].trim()
-        });
-    }
-    
-    return { claims, retractions, content };
 }
 
 // ═══ 2. SCAN ALL MD FILES ═══
@@ -238,6 +226,11 @@ function checkRegistryIntegrity(registry) {
     const retracted = [...claims.values()].filter(c => c.status === 'RETRACTED').length;
     
     console.log(`\n  ${C}Claims:${W} ${confirmed} ✅ | ${partial} ⚠️ | ${retracted} ❌`);
+    console.log(
+        `  ${C}Marcadores:${W} ${registry.counts.byMarker['✅']} ✅ | ` +
+        `${registry.counts.byMarker['⚠️']} ⚠️ | ${registry.counts.byMarker['🟡']} 🟡 | ` +
+        `${registry.counts.byMarker['❌']} ❌`
+    );
     console.log(`  ${C}Retratações:${W} ${retractions.size}`);
 }
 

@@ -1,0 +1,19 @@
+{
+  "source": "pesquisa/estado.md em <AAAA-MM-DD>",
+  "counters": {
+    "nonIdleCycles": 0,
+    "cyclesWithoutGain": 0,
+    "nonIdleSinceConsolidation": 0
+  },
+  "attempts": {},
+  "tasks": {},
+  "activeTask": null,
+  "proposals": {},
+  "activeProposal": null,
+  "escalations": {},
+  "consolidation": {
+    "due": false,
+    "lastCompletedAt": null
+  },
+  "notes": {}
+}

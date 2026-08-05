@@ -87,14 +87,25 @@ Documento novo segue `research/taxonomia/` (vocabulários) e `research/schemas/`
 Todo arquivo carrega cabeçalho — front matter no Markdown, bloco `research-meta` no código,
 sidecar `.meta.md` em dado e binário. Contrato em `research/schemas/cabecalho.schema.md`.
 
-### 2.7 Todo arquivo tem histórico, e ele guarda o porquê
+### 2.7 Persistência
+
+Markdown + YAML + Wikilinks são a persistência canônica. `brain.db`, WAL, SHM, backups
+SQLite e scripts de sincronização permanecem **proibidos** — o validador falha se
+reaparecerem. Consumidores leem os arquivos ou uma projeção efêmera; nunca uma segunda
+fonte persistente.
+
+`research/projecoes/` é saída gerada: pode ser apagada e reconstruída sem perda
+científica. Git local é o mecanismo de recuperação nesta etapa; proteção fora da máquina
+continua pendente.
+
+### 2.8 Todo arquivo tem histórico, e ele guarda o porquê
 
 Para cada `X.md` existe `X.log.md` append-only, com o **motivo** de cada mudança. O diff
 mostra o quê; o histórico existe para o porquê, que nenhuma ferramenta recupera depois.
 `"atualiza documento"` não é motivo. Protocolo em
 `research/governanca/protocolos/historico-de-arquivo.md`.
 
-### 2.8 Oportunidade se registra, não se decide
+### 2.9 Oportunidade se registra, não se decide
 
 Achou algo que vale e ninguém pediu — efeito lateral, pergunta melhor revelada por um
 resultado negativo, defeito de ferramenta, vão de literatura? Registre pelo protocolo

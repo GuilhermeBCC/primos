@@ -1,0 +1,165 @@
+// research-meta
+// id: research.testes.nucleo
+// tipo_documento: evidencia.codigo
+// estado_documental: ativo
+// autoria: Guilherme Farias Lima
+// criado_em: 2026-08-04
+// atualizado_em: 2026-08-04
+"use strict";
+
+const assert = require("node:assert/strict");
+const fs = require("node:fs");
+const os = require("node:os");
+const path = require("node:path");
+const test = require("node:test");
+
+const { parseMarkdown, parseYamlSubset } = require("../ferramentas/metadata");
+const { OwnershipError, parseOwnership, validateOwnership } = require("../ferramentas/propriedade");
+const { buildGraph, renderHtml, renderIndex, validateRetractionLedger } = require("../ferramentas/projetar");
+const { validateResearch } = require("../ferramentas/validar");
+const { assertNoRetiredDatabaseArtifacts, findRetiredDatabaseArtifacts } = require("../ferramentas/artefatos-aposentados");
+const { comparePreparedClaim, prepareClaim } = require("../ferramentas/migrar");
+const { createHistory } = require("../ferramentas/historico");
+
+const PROJECT_ROOT = path.resolve(__dirname, "..", "..");
+
+test("parser de front matter separa eixos e listas", () => {
+  const parsed = parseMarkdown([
+    "---",
+    "id: EVD-A-001",
+    "tipo_documento: evidencia.dossie",
+    "rigor: R3",
+    "modo_sustentacao:",
+    "  - evidencia_computacional",
+    "  - referencia_primaria",
+    "relacoes:",
+    "  apoia:",
+    "    - '[[arquivo#^A-001]]'",
+    "---",
+    "corpo",
+  ].join("\n"));
+  assert.equal(parsed.metadata.id, "EVD-A-001");
+  assert.deepEqual(parsed.metadata.modo_sustentacao, [
+    "evidencia_computacional",
+    "referencia_primaria",
+  ]);
+  assert.deepEqual(parsed.metadata.relacoes.apoia, ["[[arquivo#^A-001]]"]);
+  assert.equal(parsed.body, "corpo");
+});
+
+test("manifesto impede duas origens e detecta hash legado alterado", () => {
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), "research-owner-"));
+  try {
+    fs.mkdirSync(path.join(root, "obsidian"));
+    fs.mkdirSync(path.join(root, "research", "evidencias"), { recursive: true });
+    fs.writeFileSync(path.join(root, "obsidian", "C-001.md"), "legado");
+    const manifest = parseOwnership([
+      "| Entidade | Origem atual | Destino | Fase | Origem legada | Hash legado | Atualizado em |",
+      "|---|---|---|---|---|---|---|",
+      "| C-001 | research | research/evidencias/C-001.md | preparada | obsidian/C-001.md | incorreto | 2026-08-04 |",
+    ].join("\n"));
+    assert.throws(() => validateOwnership(manifest, root), OwnershipError);
+  } finally {
+    fs.rmSync(root, { recursive: true, force: true });
+  }
+});
+
+test("projecao viva representa o REGISTRY completo", () => {
+  const graph = buildGraph({ projectRoot: PROJECT_ROOT });
+  assert.equal(graph.claims.length, 79);
+  assert.equal(graph.retractions.length, 13);
+  assert.equal(graph.claims.find((claim) => claim.id === "C-046").status, "retracted");
+  assert(graph.frontiers.length >= 9);
+  assert(graph.frontiers.find((frontier) => frontier.id === "F-05").claims.includes("C-044"));
+  assert.deepEqual(buildGraph({ projectRoot: PROJECT_ROOT }), graph);
+  assert.match(graph.meta.source_digest, /^[0-9a-f]{64}$/);
+  assert.match(renderIndex(graph), /GERADO AUTOMATICAMENTE/);
+  assert.match(renderHtml(graph), /nao e fonte cientifica/);
+});
+
+test("ledger de retratacoes divergente bloqueia a projecao", () => {
+  assert.throws(() => validateRetractionLedger([{ id: "R-01" }, { id: "R-02" }], "R-01 | data | claim | motivo\nR-03 | data | claim | motivo"), (error) => error.code === "RETRACTION_LEDGER_DIVERGED");
+});
+
+test("validador rejeita classificacoes derivadas declaradas", () => {
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), "research-schema-"));
+  try {
+    fs.mkdirSync(path.join(root, "research", "migracao"), { recursive: true });
+    fs.writeFileSync(
+      path.join(root, "research", "migracao", "propriedade.md"),
+      [
+        "---",
+        "id: MIG-PROPRIEDADE",
+        "tipo_documento: governanca.protocolo",
+        "estado_documental: ativo",
+        "autoria: Guilherme Farias Lima",
+        "---",
+        "| Entidade | Origem atual | Destino | Fase | Origem legada | Hash legado | Atualizado em |",
+        "|---|---|---|---|---|---|---|",
+      ].join("\n"),
+    );
+    fs.writeFileSync(
+      path.join(root, "research", "invalido.md"),
+      [
+        "---",
+        "id: DOC-INVALIDO",
+        "tipo_documento: estudo.relatorio",
+        "estado_documental: final",
+        "autoria: Guilherme Farias Lima",
+        "fato_cientifico: true",
+        "---",
+      ].join("\n"),
+    );
+    const result = validateResearch(root);
+    assert.equal(result.ok, false);
+    assert(result.issues.some((issue) => issue.includes("classificacao derivada")));
+  } finally {
+    fs.rmSync(root, { recursive: true, force: true });
+  }
+});
+
+test("parser YAML recusa chaves duplicadas", () => {
+  assert.throws(() => parseYamlSubset("id: A\nid: B", "fixture"), /chave duplicada/);
+});
+
+test("brain.db e arquivos auxiliares bloqueiam startup e preflight", () => {
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), "research-retired-db-"));
+  try {
+    const directory = path.join(root, "qualquer", "lugar");
+    fs.mkdirSync(directory, { recursive: true });
+    fs.writeFileSync(path.join(directory, "brain.db-wal"), "aposentado");
+    assert.deepEqual(findRetiredDatabaseArtifacts(root), ["qualquer/lugar/brain.db-wal"]);
+    assert.throws(() => assertNoRetiredDatabaseArtifacts(root), (error) => error.code === "RETIRED_BRAIN_DATABASE_PRESENT");
+  } finally {
+    fs.rmSync(root, { recursive: true, force: true });
+  }
+});
+
+test("preparacao de claim exige classificacao e compara shadow read sem mudar autoridade", () => {
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), "research-migration-"));
+  try {
+    fs.mkdirSync(path.join(root, "obsidian", "brain"), { recursive: true });
+    fs.mkdirSync(path.join(root, "research", "migracao"), { recursive: true });
+    fs.copyFileSync(path.join(PROJECT_ROOT, "obsidian", "brain", "REGISTRY.md"), path.join(root, "obsidian", "brain", "REGISTRY.md"));
+    fs.writeFileSync(path.join(root, "research", "migracao", "propriedade.md"), [
+      "---", "id: propriedade:test", "tipo_documento: governanca.protocolo", "estado_documental: ativo", "autoria: Guilherme Farias Lima",
+      "criado_em: 2026-08-05", "atualizado_em: 2026-08-05", "---", "",
+      "| Entidade | Origem atual | Destino | Fase | Origem legada | Hash legado | Atualizado em |", "|---|---|---|---|---|---|---|", "", "## Regras da tabela", "", "Teste.", "",
+    ].join("\n"));
+    createHistory(path.join(root, "research", "migracao", "propriedade.md"), {
+      motivo: "fixture de teste do manifesto de propriedade, criada pelo proprio caso de teste",
+      papel: "arquiteto", origem: "nucleo.test.js", data: "2026-08-05", root,
+    });
+    const prepared = prepareClaim({ projectRoot: root, claimId: "C-046", statementType: "resultado_computacional", rigor: "R1", originality: "nao_avaliada", supportModes: ["evidencia_computacional"] });
+    assert.equal(prepared.ok, true);
+    assert.equal(validateResearch(root).ok, true);
+    const ownership = fs.readFileSync(path.join(root, "research", "migracao", "propriedade.md"), "utf8");
+    assert.match(ownership, /\| C-046 \| obsidian \| research\/evidencias\/brain\/C-046\/evidencia\.md \| preparada \|/);
+    fs.appendFileSync(path.join(root, "obsidian", "brain", "REGISTRY.md"), "\n");
+    const diverged = comparePreparedClaim({ projectRoot: root, claimId: "C-046" });
+    assert.equal(diverged.ok, false);
+    assert(diverged.issues.some((issue) => issue.includes("REGISTRY mudou")));
+  } finally {
+    fs.rmSync(root, { recursive: true, force: true });
+  }
+});

@@ -1,0 +1,167 @@
+// research-meta
+// id: research.ferramentas.metadata
+// tipo_documento: evidencia.codigo
+// estado_documental: ativo
+// autoria: Guilherme Farias Lima
+// criado_em: 2026-08-04
+// atualizado_em: 2026-08-04
+"use strict";
+
+const fs = require("node:fs");
+const path = require("node:path");
+
+class MetadataError extends Error {
+  constructor(source, message, line = null) {
+    super(`${source}${line ? `:${line}` : ""}: ${message}`);
+    this.name = "MetadataError";
+    this.source = source;
+    this.line = line;
+  }
+}
+
+function stripComment(value) {
+  let quote = null;
+  for (let index = 0; index < value.length; index += 1) {
+    const character = value[index];
+    if ((character === '"' || character === "'") && value[index - 1] !== "\\") {
+      quote = quote === character ? null : quote || character;
+    }
+    if (character === "#" && quote === null && (index === 0 || /\s/.test(value[index - 1]))) {
+      return value.slice(0, index).trimEnd();
+    }
+  }
+  return value;
+}
+
+function splitInlineList(value) {
+  const items = [];
+  let current = "";
+  let quote = null;
+  for (const character of value) {
+    if ((character === '"' || character === "'") && !current.endsWith("\\")) {
+      quote = quote === character ? null : quote || character;
+      current += character;
+    } else if (character === "," && quote === null) {
+      items.push(current.trim());
+      current = "";
+    } else {
+      current += character;
+    }
+  }
+  if (current.trim() || value.trim()) items.push(current.trim());
+  return items;
+}
+
+function parseScalar(rawValue) {
+  const value = stripComment(rawValue.trim());
+  if (value === "") return "";
+  if (value === "null" || value === "~") return null;
+  if (value === "true") return true;
+  if (value === "false") return false;
+  if (/^-?\d+(?:\.\d+)?$/.test(value)) return Number(value);
+  if (value.startsWith("[") && value.endsWith("]")) {
+    const content = value.slice(1, -1).trim();
+    return content ? splitInlineList(content).map(parseScalar) : [];
+  }
+  if (
+    (value.startsWith('"') && value.endsWith('"')) ||
+    (value.startsWith("'") && value.endsWith("'"))
+  ) {
+    return value.slice(1, -1).replace(/\\([\\"'])/g, "$1");
+  }
+  return value;
+}
+
+function nextContainer(lines, currentIndex, indent) {
+  for (let index = currentIndex + 1; index < lines.length; index += 1) {
+    if (!lines[index].trim() || lines[index].trimStart().startsWith("#")) continue;
+    const nextIndent = lines[index].match(/^\s*/)[0].length;
+    if (nextIndent <= indent) return {};
+    return lines[index].trimStart().startsWith("- ") ? [] : {};
+  }
+  return {};
+}
+
+function parseYamlSubset(content, source = "front matter") {
+  const root = {};
+  const stack = [{ indent: -1, value: root }];
+  const lines = content.split(/\r?\n/);
+
+  for (let index = 0; index < lines.length; index += 1) {
+    const rawLine = lines[index];
+    if (!rawLine.trim() || rawLine.trimStart().startsWith("#")) continue;
+    if (/\t/.test(rawLine.match(/^\s*/)[0])) {
+      throw new MetadataError(source, "tabs nao sao permitidos no YAML", index + 1);
+    }
+    const indent = rawLine.match(/^ */)[0].length;
+    const text = rawLine.trim();
+    while (stack.length > 1 && indent <= stack.at(-1).indent) stack.pop();
+    const parent = stack.at(-1).value;
+
+    if (text.startsWith("- ")) {
+      if (!Array.isArray(parent)) {
+        throw new MetadataError(source, "item de lista fora de uma lista", index + 1);
+      }
+      parent.push(parseScalar(text.slice(2)));
+      continue;
+    }
+
+    const match = text.match(/^([A-Za-z_][A-Za-z0-9_-]*):(?:\s*(.*))?$/);
+    if (!match || Array.isArray(parent)) {
+      throw new MetadataError(source, `linha YAML nao suportada: '${text}'`, index + 1);
+    }
+    const [, key, rawValue = ""] = match;
+    if (Object.hasOwn(parent, key)) {
+      throw new MetadataError(source, `chave duplicada '${key}'`, index + 1);
+    }
+    if (rawValue.trim() === "") {
+      const container = nextContainer(lines, index, indent);
+      parent[key] = container;
+      stack.push({ indent, value: container });
+    } else {
+      parent[key] = parseScalar(rawValue);
+    }
+  }
+  return root;
+}
+
+function parseMarkdown(content, source = "documento") {
+  const normalized = content.replace(/^\uFEFF/, "");
+  if (!normalized.startsWith("---\n") && !normalized.startsWith("---\r\n")) {
+    return { metadata: null, body: normalized, frontMatter: null };
+  }
+  const match = normalized.match(/^---\r?\n([\s\S]*?)\r?\n---(?:\r?\n|$)/);
+  if (!match) throw new MetadataError(source, "front matter nao foi fechado");
+  return {
+    metadata: parseYamlSubset(match[1], source),
+    body: normalized.slice(match[0].length),
+    frontMatter: match[1],
+  };
+}
+
+function parseMarkdownFile(filePath) {
+  const resolved = path.resolve(filePath);
+  return parseMarkdown(fs.readFileSync(resolved, "utf8"), resolved);
+}
+
+function listMarkdownFiles(root, options = {}) {
+  const excluded = new Set(options.exclude || []);
+  const result = [];
+  if (!fs.existsSync(root)) return result;
+  for (const entry of fs.readdirSync(root, { withFileTypes: true })) {
+    if (excluded.has(entry.name)) continue;
+    const target = path.join(root, entry.name);
+    if (entry.isDirectory()) result.push(...listMarkdownFiles(target, options));
+    else if (entry.isFile() && entry.name.endsWith(".md")) result.push(target);
+  }
+  return result;
+}
+
+module.exports = {
+  MetadataError,
+  listMarkdownFiles,
+  parseMarkdown,
+  parseMarkdownFile,
+  parseScalar,
+  parseYamlSubset,
+};

@@ -1,0 +1,130 @@
+#!/usr/bin/env node
+// research-meta
+// id: research.ferramentas.migrar
+// tipo_documento: evidencia.codigo
+// estado_documental: ativo
+// autoria: Guilherme Farias Lima
+// criado_em: 2026-08-04
+// atualizado_em: 2026-08-04
+"use strict";
+
+const crypto = require("node:crypto");
+const fs = require("node:fs");
+const path = require("node:path");
+const { parseRegistryFile } = require("../../lib/registry-parser");
+const { parseMarkdownFile } = require("./metadata");
+const { parseOwnershipFile, ownershipByEntity, sha256File, validateOwnership } = require("./propriedade");
+const { createHistory } = require("./historico");
+const { STATEMENT_TYPES, SUPPORT_MODES } = require("./validar");
+
+const EPISTEMIC = { CONFIRMED: "confirmado_no_escopo", PARTIAL: "apoiado_parcialmente", RETRACTED: "retratado" };
+const ORIGINALITY = new Set(["nao_avaliada", "conhecida", "reconstrucao_independente", "adjacente", "candidata_original", "originalidade_aprovada"]);
+const RIGOR = new Set(["R0", "R1", "R2", "R3", "R4"]);
+
+function migrationError(code, message) { const error = new Error(message); error.code = code; return error; }
+function hashText(text) { return crypto.createHash("sha256").update(text, "utf8").digest("hex"); }
+function atomicWrite(file, content) { const temporary = `${file}.tmp-${crypto.randomUUID()}`; fs.writeFileSync(temporary, content, { encoding: "utf8", flag: "wx", mode: 0o600 }); fs.renameSync(temporary, file); }
+
+function renderDossier(claim, options, registryHash) {
+  const assertionId = `A-BRAIN-${claim.id}`;
+  const modes = options.supportModes.map((mode) => `  - ${mode}`).join("\n");
+  return [
+    "---",
+    `id: EVD-${assertionId}`,
+    "tipo_documento: evidencia.dossie",
+    "estado_documental: em_revisao",
+    "autoria: Guilherme Farias Lima",
+    `criado_em: ${options.at || new Date().toISOString().slice(0,10)}`,
+    `atualizado_em: ${options.at || new Date().toISOString().slice(0,10)}`,
+    `alvo: "[[research/evidencias/brain/${claim.id}/evidencia.md#^${assertionId}]]"`,
+    `tipo_enunciado: ${options.statementType}`,
+    `estado_epistemico: ${EPISTEMIC[claim.status]}`,
+    `rigor: ${options.rigor}`,
+    `originalidade: ${options.originality}`,
+    "modo_sustentacao:", modes,
+    `legado_id: ${claim.id}`,
+    `legado_status: ${claim.status}`,
+    `legado_claim_sha256: ${hashText(claim.claim)}`,
+    `legado_evidencia_sha256: ${hashText(claim.evidence)}`,
+    `legado_registry_sha256: ${registryHash}`,
+    "relacoes:",
+    "  cita:",
+    "    - '[[obsidian/brain/REGISTRY.md]]'",
+    "---", "", `# Dossiê preparado — ${claim.id}`, "",
+    `> [!afirmacao] ${assertionId} — ${options.statementType}`,
+    `> ${claim.claim}`,
+    `> Evidência: [[research/evidencias/brain/${claim.id}/evidencia.md]]`,
+    `^${assertionId}`, "",
+    "## Estado legado", "", `- Status: ${claim.status}`, `- Escopo: ${claim.scope}`, `- Data: ${claim.date}`, "",
+    "## Evidência registrada no legado", "", claim.evidence, "",
+    "## Limitações", "", "Equivalente em fase `preparada`: não é autoritativo e não altera o claim legado. Classificação e equivalência exigem revisão do revisor-integrador.", "",
+    "## Proveniência e reprodução", "", `Fonte: [[obsidian/brain/REGISTRY.md]]. SHA-256 do arquivo: \`${registryHash}\`.`, "",
+  ].join("\n");
+}
+
+function insertOwnershipRecord(content, row) {
+  const marker = "\n## Regras da tabela";
+  const index = content.indexOf(marker);
+  if (index < 0) throw migrationError("INVALID_OWNERSHIP", "Secao de regras ausente no manifesto de propriedade.");
+  return `${content.slice(0, index).trimEnd()}\n${row}\n${content.slice(index)}`;
+}
+
+function prepareClaim(options) {
+  const projectRoot = path.resolve(options.projectRoot || path.join(__dirname, "..", ".."));
+  const claimId = String(options.claimId || "");
+  if (!/^C-\d{3,}$/.test(claimId)) throw migrationError("INVALID_CLAIM", "claimId invalido.");
+  if (!STATEMENT_TYPES.has(options.statementType)) throw migrationError("INVALID_CLASSIFICATION", "tipo_enunciado deve ser fornecido e ser canonico.");
+  if (!RIGOR.has(options.rigor) || !ORIGINALITY.has(options.originality)) throw migrationError("INVALID_CLASSIFICATION", "rigor/originalidade invalidos.");
+  const supportModes = Array.isArray(options.supportModes) ? options.supportModes : [];
+  if (!supportModes.length || supportModes.some((mode) => !SUPPORT_MODES.has(mode))) throw migrationError("INVALID_CLASSIFICATION", "modo_sustentacao deve usar valores canonicos.");
+  const registryPath = path.join(projectRoot, "obsidian", "brain", "REGISTRY.md"), registry = parseRegistryFile(registryPath);
+  const claim = registry.claims.find((item) => item.id === claimId);
+  if (!claim) throw migrationError("CLAIM_NOT_FOUND", `${claimId} nao existe no REGISTRY.`);
+  const ownershipPath = path.join(projectRoot, "research", "migracao", "propriedade.md"), manifest = validateOwnership(parseOwnershipFile(ownershipPath), projectRoot);
+  if (ownershipByEntity(manifest).has(claimId)) throw migrationError("OWNERSHIP_EXISTS", `${claimId} ja consta no manifesto.`);
+  const relative = `research/evidencias/brain/${claimId}/evidencia.md`, destination = path.join(projectRoot, ...relative.split("/"));
+  if (fs.existsSync(destination)) throw migrationError("DESTINATION_EXISTS", `${relative} ja existe.`);
+  const registryHash = sha256File(registryPath), dossier = renderDossier(claim, { ...options, supportModes }, registryHash);
+  fs.mkdirSync(path.dirname(destination), { recursive: true });
+  try {
+    fs.writeFileSync(destination, dossier, { encoding: "utf8", flag: "wx", mode: 0o600 });
+    // Gerador tem de produzir artefato conforme: documento sem historico companheiro
+    // reprova na validacao, e a norma nao pode valer para todos menos para a ferramenta.
+    createHistory(destination, {
+      motivo: `dossie preparado a partir do claim legado ${claimId}, com classificacao explicita nos eixos canonicos`,
+      papel: "revisor-integrador",
+      origem: `migracao/prepare-claim ${claimId}`,
+      data: new Date().toISOString().slice(0, 10),
+      root: projectRoot,
+    });
+    const row = `| ${claimId} | obsidian | ${relative} | preparada | obsidian/brain/REGISTRY.md | ${registryHash} | ${new Date().toISOString()} |`;
+    atomicWrite(ownershipPath, insertOwnershipRecord(fs.readFileSync(ownershipPath, "utf8"), row));
+  } catch (error) {
+    fs.rmSync(destination, { force: true });
+    try { fs.rmdirSync(path.dirname(destination)); } catch {}
+    throw error;
+  }
+  return comparePreparedClaim({ projectRoot, claimId });
+}
+
+function comparePreparedClaim(options) {
+  const projectRoot = path.resolve(options.projectRoot || path.join(__dirname, "..", "..")), claimId = String(options.claimId || "");
+  const registryPath = path.join(projectRoot, "obsidian", "brain", "REGISTRY.md"), registry = parseRegistryFile(registryPath), claim = registry.claims.find((item) => item.id === claimId);
+  if (!claim) throw migrationError("CLAIM_NOT_FOUND", `${claimId} nao existe no REGISTRY.`);
+  const ownershipPath = path.join(projectRoot, "research", "migracao", "propriedade.md"), manifest = parseOwnershipFile(ownershipPath), record = ownershipByEntity(manifest).get(claimId);
+  if (!record) throw migrationError("OWNERSHIP_MISSING", `${claimId} nao consta no manifesto.`);
+  const destination = path.join(projectRoot, ...String(record.destino).split("/")), metadata = parseMarkdownFile(destination).metadata || {}, issues = [];
+  if (record.fase !== "preparada" && record.fase !== "validada") issues.push(`fase ${record.fase} nao e comparavel como equivalente em shadow read`);
+  if (metadata.legado_id !== claim.id) issues.push("ID legado diverge");
+  if (metadata.legado_status !== claim.status) issues.push("status legado diverge");
+  if (metadata.legado_claim_sha256 !== hashText(claim.claim)) issues.push("enunciado legado diverge");
+  if (metadata.legado_evidencia_sha256 !== hashText(claim.evidence)) issues.push("evidencia legada diverge");
+  if (metadata.legado_registry_sha256 !== sha256File(registryPath)) issues.push("arquivo REGISTRY mudou desde a preparacao");
+  return { ok: issues.length === 0, claimId, phase: record.fase, destination: record.destino, issues };
+}
+
+function flags(argv) { const [command, ...rest] = argv, values = {}; for (let index = 0; index < rest.length; index += 2) { if (!rest[index]?.startsWith("--") || rest[index + 1] === undefined) throw migrationError("INVALID_ARGUMENT", "Flags invalidas."); values[rest[index].slice(2)] = rest[index + 1]; } return { command, values }; }
+function main(argv = process.argv.slice(2)) { const { command, values } = flags(argv); let result; if (command === "prepare-claim") result = prepareClaim({ projectRoot: values.root, claimId: values.claim, statementType: values["tipo-enunciado"], rigor: values.rigor, originality: values.originalidade, supportModes: String(values.modos || "").split(",").filter(Boolean) }); else if (command === "compare-claim") result = comparePreparedClaim({ projectRoot: values.root, claimId: values.claim }); else throw migrationError("INVALID_ARGUMENT", "Uso: migrar.js prepare-claim|compare-claim."); process.stdout.write(`${JSON.stringify(result, null, 2)}\n`); }
+
+module.exports = { comparePreparedClaim, prepareClaim };
+if (require.main === module) { try { main(); } catch (error) { process.stderr.write(`[${error.code || "ERROR"}] ${error.message}\n`); process.exitCode = 1; } }

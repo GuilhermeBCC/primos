@@ -1,0 +1,225 @@
+// research-meta
+// id: research.ferramentas.oportunidades
+// tipo_documento: evidencia.codigo
+// estado_documental: ativo
+// autoria: Guilherme Farias Lima
+// criado_em: 2026-08-05
+// atualizado_em: 2026-08-05
+"use strict";
+
+const fs = require("node:fs");
+const path = require("node:path");
+const { listMarkdownFiles, parseMarkdownFile } = require("./metadata");
+
+const TYPES = new Set(["pesquisa", "defeito", "registro"]);
+const STATES = new Set(["aberta", "aceita", "em_tarefa", "recusada", "encerrada"]);
+const LOCK_RETRIES = 50;
+const LOCK_WAIT_MS = 40;
+
+function projectRoot() {
+  return path.resolve(__dirname, "..", "..");
+}
+
+function dirs() {
+  const base = path.join(projectRoot(), "research", "oportunidades");
+  return { base, ledger: path.join(base, "RESERVAS.jsonl"), lock: path.join(base, ".reserva.lock") };
+}
+
+function stripDiacritics(text) {
+  return text.normalize("NFD").replace(/[̀-ͯ]/g, "");
+}
+
+function slugify(text) {
+  return stripDiacritics(String(text))
+    .toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "")
+    .slice(0, 60);
+}
+
+function readLedger() {
+  const { ledger } = dirs();
+  if (!fs.existsSync(ledger)) return [];
+  return fs.readFileSync(ledger, "utf8").split(/\r?\n/).filter(Boolean).map((line) => JSON.parse(line));
+}
+
+// Alocacao atomica: lockfile exclusivo. Ler o maior ID e somar 1 sem lock ja produziu
+// dois OP-046 distintos em escritas concorrentes.
+function withLock(action) {
+  const { lock } = dirs();
+  fs.mkdirSync(path.dirname(lock), { recursive: true });
+  let handle = null;
+  for (let attempt = 0; attempt < LOCK_RETRIES; attempt += 1) {
+    try {
+      handle = fs.openSync(lock, "wx");
+      break;
+    } catch (error) {
+      if (error.code !== "EEXIST") throw error;
+      Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, LOCK_WAIT_MS);
+    }
+  }
+  if (handle === null) throw new Error("lock de reserva ocupado; tente novamente");
+  try {
+    fs.writeSync(handle, `${process.pid}`);
+    return action();
+  } finally {
+    fs.closeSync(handle);
+    fs.rmSync(lock, { force: true });
+  }
+}
+
+function reserveId() {
+  return withLock(() => {
+    const { ledger } = dirs();
+    const highest = readLedger().reduce((max, entry) => Math.max(max, entry.numero), 0);
+    const numero = highest + 1;
+    const record = { numero, id: `OP-${String(numero).padStart(3, "0")}`, reservado_em: new Date().toISOString() };
+    fs.appendFileSync(ledger, `${JSON.stringify(record)}\n`, "utf8");
+    return record;
+  });
+}
+
+function listOpportunities() {
+  const { base } = dirs();
+  if (!fs.existsSync(base)) return [];
+  return listMarkdownFiles(base, { exclude: ["_templates"] })
+    .filter((file) => !file.endsWith(".log.md"))
+    .map((file) => {
+      try {
+        const { metadata } = parseMarkdownFile(file);
+        return metadata && metadata.tipo_documento === "investigacao.oportunidade"
+          ? { file, metadata }
+          : null;
+      } catch { return null; }
+    })
+    .filter(Boolean)
+    .sort((a, b) => String(a.metadata.id).localeCompare(String(b.metadata.id)));
+}
+
+function createOpportunity({ titulo, tipo, origem, data }) {
+  if (!TYPES.has(tipo)) throw new Error(`--tipo deve ser ${[...TYPES].join(" | ")}`);
+  if (!titulo) throw new Error("--titulo e obrigatorio");
+  if (!origem) throw new Error("--origem e obrigatorio: nomeie a tarefa ou artefato onde apareceu");
+  const { base } = dirs();
+  fs.mkdirSync(base, { recursive: true });
+  const record = reserveId();
+  const file = path.join(base, `${record.id}-${slugify(titulo)}.md`);
+  const morte = tipo === "pesquisa"
+    ? ["## Critério de morte", "", "<!-- obrigatório em tipo pesquisa: o que descarta esta oportunidade -->", ""]
+    : [];
+  fs.writeFileSync(file, [
+    "---",
+    `id: ${record.id}`,
+    "tipo_documento: investigacao.oportunidade",
+    "estado_documental: ativo",
+    "autoria: Guilherme Farias Lima",
+    `tipo: ${tipo}`,
+    "estado: aberta",
+    `origem: ${origem}`,
+    `criado_em: ${data}`,
+    `atualizado_em: ${data}`,
+    "---",
+    "",
+    `# ${record.id} — ${titulo}`,
+    "",
+    "## Oportunidade", "", "<!-- uma frase falseável -->", "",
+    "## Por que vale", "", "<!-- ganho concreto, e o que se perde ao não fazer -->", "",
+    "## Custo estimado", "", "<!-- ordem de grandeza, e o que a torna cara -->", "",
+    ...morte,
+    "## Busca de duplicata", "", "<!-- o que foi buscado, e o que foi encontrado -->", "",
+    "## Decisão", "", "<!-- preenchido pelo dono: aceita | recusada, com motivo e data -->", "",
+  ].join("\n"), "utf8");
+  return { id: record.id, file };
+}
+
+function renderQueue() {
+  const items = listOpportunities();
+  const byState = (state) => items.filter((item) => item.metadata.estado === state);
+  const row = (item) => {
+    const meta = item.metadata;
+    const name = path.basename(item.file, ".md");
+    return `| ${meta.id} | \`${meta.tipo}\` | ${meta.estado} | ${meta.origem} | ${meta.criado_em} | [[research/oportunidades/${name}]] |`;
+  };
+  const section = (title, rows) => [
+    `## ${title}`, "",
+    rows.length ? "| ID | tipo | estado | origem | criada | documento |" : "_vazio._",
+    ...(rows.length ? ["|:--:|:----:|:------:|--------|:------:|-----------|", ...rows.map(row)] : []),
+    "",
+  ];
+  return [
+    "---",
+    "id: research.projecao.fila-oportunidades",
+    "tipo_documento: operacao.fila",
+    "estado_documental: ativo",
+    "autoria: Guilherme Farias Lima",
+    `criado_em: ${new Date().toISOString().slice(0, 10)}`,
+    `atualizado_em: ${new Date().toISOString().slice(0, 10)}`,
+    "---",
+    "",
+    "# Fila de oportunidades — projeção",
+    "",
+    "**Gerado por** `node research/ferramentas/oportunidades.js fila`. Não editar à mão:",
+    "divergência entre esta projeção e os documentos é defeito da projeção.",
+    "",
+    `Total: ${items.length}.`,
+    "",
+    ...section("Aguardando decisão do dono", byState("aberta")),
+    ...section("Aceitas", [...byState("aceita"), ...byState("em_tarefa")]),
+    ...section("Recusadas", byState("recusada")),
+    ...section("Encerradas", byState("encerrada")),
+  ].join("\n");
+}
+
+function parseArgs(argv) {
+  const options = {};
+  for (let index = 0; index < argv.length; index += 1) {
+    if (!argv[index].startsWith("--")) continue;
+    const key = argv[index].slice(2);
+    options[key] = argv[index + 1] && !argv[index + 1].startsWith("--") ? argv[(index += 1)] : "true";
+  }
+  return options;
+}
+
+function main(argv) {
+  const [command, ...rest] = argv;
+  const options = parseArgs(rest);
+
+  if (command === "criar") {
+    const created = createOpportunity({
+      titulo: options.titulo !== "true" ? options.titulo : null,
+      tipo: options.tipo,
+      origem: options.origem !== "true" ? options.origem : null,
+      data: options.data && options.data !== "true" ? options.data : new Date().toISOString().slice(0, 10),
+    });
+    console.log(`${created.id} -> ${path.relative(projectRoot(), created.file).replace(/\\/g, "/")}`);
+    console.log("preencha o corpo e crie o historico: node research/ferramentas/historico.js criar <arquivo> --motivo <causa>");
+    return 0;
+  }
+
+  if (command === "fila") {
+    const output = path.join(projectRoot(), "research", "projecoes", "fila-oportunidades.md");
+    fs.mkdirSync(path.dirname(output), { recursive: true });
+    fs.writeFileSync(output, `${renderQueue()}\n`, "utf8");
+    console.log(`projecao regenerada: ${path.relative(projectRoot(), output).replace(/\\/g, "/")}`);
+    return 0;
+  }
+
+  if (command === "listar") {
+    const items = listOpportunities();
+    items.forEach(({ metadata }) => console.log(`${metadata.id} [${metadata.tipo}/${metadata.estado}] ${metadata.origem}`));
+    console.log(`${items.length} oportunidade(s)`);
+    return 0;
+  }
+
+  console.log("uso: oportunidades.js <criar|fila|listar> [--titulo T] [--tipo pesquisa|defeito|registro] [--origem O]");
+  return 1;
+}
+
+if (require.main === module) {
+  try {
+    process.exitCode = main(process.argv.slice(2));
+  } catch (error) {
+    console.error(`[OPORTUNIDADES] ${error.message}`);
+    process.exitCode = 1;
+  }
+}
+
+module.exports = { STATES, TYPES, createOpportunity, listOpportunities, renderQueue, reserveId };

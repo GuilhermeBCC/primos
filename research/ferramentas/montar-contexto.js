@@ -1,0 +1,278 @@
+#!/usr/bin/env node
+// research-meta
+// id: research.ferramentas.montar-contexto
+// tipo_documento: evidencia.codigo
+// estado_documental: ativo
+// autoria: Guilherme Farias Lima
+// criado_em: 2026-08-04
+// atualizado_em: 2026-08-04
+"use strict";
+
+const crypto = require("node:crypto");
+const fs = require("node:fs");
+const path = require("node:path");
+const { TextDecoder } = require("node:util");
+const { parseMarkdownFile } = require("./metadata.js");
+const { ownershipByEntity, parseOwnershipFile, validateOwnership } = require("./propriedade.js");
+const { resolveWithin } = require("./tarefas.js");
+
+const DEFAULT_MAX_BYTES = 1_000_000;
+const CORE_ENTITIES = ["SRC-BRAIN-REGISTRY", "SRC-BRAIN-STATE", "SRC-BRAIN-RETRACTIONS"];
+const NORMATIVE_PATHS = [
+  "research/MANIFESTO.md",
+  "research/taxonomia/documentos.md",
+  "research/taxonomia/enunciados.md",
+  "research/taxonomia/estados.md",
+  "research/taxonomia/relacoes.md",
+  "research/taxonomia/aliases-legado.md",
+  "research/schemas/documento.schema.md",
+  "research/schemas/evidencia.schema.md",
+  "research/schemas/estudo.schema.md",
+  "research/schemas/tarefa.schema.md",
+  "research/schemas/evento.schema.md",
+  "research/governanca/protocolos/isolamento-aplicacao.md",
+  "research/governanca/protocolos/ciclo-tarefa.md",
+];
+const decoder = new TextDecoder("utf-8", { fatal: true });
+function bundleError(code, message) { const error = new Error(message); error.code = code; return error; }
+function sha256(value) { return crypto.createHash("sha256").update(value).digest("hex"); }
+function stripTicks(value) { return String(value || "").replace(/`/g, "").trim().replace(/\\/g, "/"); }
+function validRelative(value, label) {
+  const relative = stripTicks(value);
+  if (!relative || path.isAbsolute(relative) || relative.includes("\0") || relative.split("/").some((part) => !part || part === "..") || /[*?\[\]]/.test(relative)) throw bundleError("INVALID_PATH", `${label} invalido: ${value}`);
+  return relative;
+}
+function splitRow(line) {
+  const cells = []; let current = "";
+  for (let index = 1; index < line.length - 1; index += 1) {
+    if (line[index] === "|" && line[index - 1] !== "\\") { cells.push(current.trim().replace(/\\\|/g, "|")); current = ""; }
+    else current += line[index];
+  }
+  cells.push(current.trim().replace(/\\\|/g, "|")); return cells;
+}
+function normalize(value) { return value.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim().replace(/\s+/g, "_"); }
+function table(body, heading) {
+  const section = body.split(/^## /m).find((part) => normalize(part.split(/\r?\n/, 1)[0]) === normalize(heading));
+  if (!section) return [];
+  const lines = section.split(/\r?\n/).filter((line) => line.trim().startsWith("|") && line.trim().endsWith("|"));
+  if (lines.length < 2) return [];
+  const headers = splitRow(lines[0].trim()).map(normalize); const records = [];
+  for (const line of lines.slice(1)) {
+    const cells = splitRow(line.trim()); if (cells.every((cell) => /^:?-{3,}:?$/.test(cell))) continue;
+    if (cells.length === headers.length) records.push(Object.fromEntries(headers.map((key, index) => [key, cells[index]])));
+  }
+  return records;
+}
+function section(body, heading) {
+  const match = body.match(new RegExp(`^## ${heading}\\r?\\n\\r?\\n([\\s\\S]*?)(?:\\r?\\n## |$)`, "mi"));
+  return match?.[1].trim() || "";
+}
+function textFile(file, label) {
+  const stat = fs.lstatSync(file); if (!stat.isFile() || stat.isSymbolicLink()) throw bundleError("INVALID_PATH", `${label} deve ser arquivo regular.`);
+  const content = fs.readFileSync(file); let text;
+  try { text = decoder.decode(content); } catch { throw bundleError("INVALID_TEXT", `${label} nao e UTF-8.`); }
+  return { content, text, bytes: content.length, sha256: sha256(content) };
+}
+function mdFront(fields, title, body = "") {
+  return ["---", ...Object.entries(fields).map(([key, value]) => `${key}: ${value === null ? "null" : value}`), "---", "", `# ${title}`, "", body.trim(), ""].join("\n");
+}
+function write(file, content) { fs.mkdirSync(path.dirname(file), { recursive: true }); fs.writeFileSync(file, content, { encoding: Buffer.isBuffer(content) ? undefined : "utf8", mode: 0o600 }); }
+
+function parseAssemblyManifest(file) {
+  const parsed = parseMarkdownFile(file), meta = parsed.metadata;
+  if (!meta || meta.tipo_documento !== "operacao.manifesto_contexto" || !meta.tarefa_id || !meta.papel || !meta.tarefa_sha256) throw bundleError("INVALID_MANIFEST", "Manifesto de montagem sem campos obrigatorios.");
+  const files = table(parsed.body, "Arquivos");
+  const exclusions = table(parsed.body, "Exclusoes");
+  const unresolved = table(parsed.body, "Referencias nao resolvidas");
+  const instructions = section(parsed.body, "Instrucoes");
+  if (!instructions) throw bundleError("INVALID_MANIFEST", "Secao Instrucoes vazia.");
+  const outbox = Array.isArray(meta.outbox) ? meta.outbox.map((item, index) => validRelative(item, `outbox[${index}]`)) : [];
+  if (!outbox.length) throw bundleError("INVALID_OUTBOX", "Outbox deve declarar ao menos uma entrega.");
+  return { parsed, meta, files, exclusions, unresolved, instructions, outbox };
+}
+
+function authoritativePath(record) {
+  return record.origem_atual === "research" ? stripTicks(record.destino) : stripTicks(record.origem_legada);
+}
+
+function researchFrameworkSource(projectRoot, entity, requested) {
+  if (!requested.startsWith("research/")) return null;
+  const file = resolveWithin(projectRoot, requested, "fonte normativa");
+  if (!fs.existsSync(file)) return null;
+  const metadata = parseMarkdownFile(file).metadata;
+  if (!metadata?.id || String(metadata.id) !== String(entity)) return null;
+  return { origin: "research", file };
+}
+
+function resolveSources(spec, projectRoot, ownership) {
+  const records = ownershipByEntity(ownership); const resolved = []; const unresolved = [...spec.unresolved]; const exclusions = [...spec.exclusions];
+  const seen = new Set();
+  for (const item of spec.files) {
+    const entity = item.entidade?.trim(), requested = validRelative(item.caminho, "arquivo de contexto");
+    if (!entity || !/^[0-9a-f]{64}$/.test(item.sha256 || "") || seen.has(requested)) throw bundleError("INVALID_MANIFEST", `Linha de arquivo invalida: ${requested}`);
+    seen.add(requested); const owner = records.get(entity);
+    const framework = owner ? null : researchFrameworkSource(projectRoot, entity, requested);
+    if (!owner && !framework) { unresolved.push({ referencia: entity, motivo: "entidade ausente do manifesto de propriedade" }); exclusions.push({ caminho: requested, motivo: "propriedade nao resolvida" }); continue; }
+    const origin = framework?.origin || owner.origem_atual;
+    const authoritative = framework ? requested : authoritativePath(owner);
+    if (!authoritative) { unresolved.push({ referencia: entity, motivo: `origem ${origin} sem caminho autoritativo` }); exclusions.push({ caminho: requested, motivo: "caminho autoritativo ausente" }); continue; }
+    if (requested !== authoritative) throw bundleError("OWNERSHIP_MISMATCH", `${entity}: solicitado ${requested}, mas ${origin} possui ${authoritative}.`);
+    const file = resolveWithin(projectRoot, requested, "fonte");
+    if (!fs.existsSync(file)) { unresolved.push({ referencia: entity, motivo: `arquivo ausente: ${requested}` }); exclusions.push({ caminho: requested, motivo: "arquivo ausente" }); continue; }
+    const source = textFile(file, requested);
+    if (source.sha256 !== item.sha256) throw bundleError("HASH_MISMATCH", `Hash diverge para ${requested}.`);
+    // O `hash_legado` da fase `legado` e um marco de quando o snapshot foi tomado, nao um
+    // invariante vivo: a entidade ainda pertence ao repositorio antigo e muda por rotina.
+    // A integridade do bundle ja esta garantida pela comparacao com `item.sha256` acima.
+    if (origin === "obsidian" && owner.hash_legado && owner.fase !== "legado" && owner.hash_legado !== source.sha256) throw bundleError("HASH_MISMATCH", `Hash legado diverge para ${entity}.`);
+    resolved.push({ entity, path: requested, origin, purpose: item.finalidade || "contexto", ...source });
+  }
+  return { resolved, unresolved, exclusions };
+}
+
+function linkedPaths(text) {
+  const links = [];
+  for (const match of text.matchAll(/\[\[([^\]|#]+)(?:#[^\]|]+)?(?:\|[^\]]+)?\]\]/g)) {
+    const target = stripTicks(match[1]);
+    if (/^(?:research|obsidian)\//.test(target)) links.push(path.extname(target) ? target : `${target}.md`);
+  }
+  return links;
+}
+
+function renderAssemblyManifest({ taskId, role, taskHash, outbox, files, exclusions, unresolved, instructions }) {
+  return [
+    "---",
+    `id: montagem:${taskId}:${crypto.randomUUID()}`,
+    "tipo_documento: operacao.manifesto_contexto",
+    "estado_documental: em_revisao",
+    "autoria: Guilherme Farias Lima",
+    "gerado_por: montador-contexto",
+    `tarefa_id: ${taskId}`,
+    `papel: ${role}`,
+    `tarefa_sha256: ${taskHash}`,
+    `outbox: [${outbox.join(", ")}]`,
+    "---", "", `# Plano automático de contexto — ${taskId}`, "",
+    "## Instrucoes", "", instructions, "",
+    "## Arquivos", "", tableMd(["entidade", "caminho", "sha256", "finalidade"], files), "",
+    "## Exclusoes", "", tableMd(["caminho", "motivo"], exclusions), "",
+    "## Referencias nao resolvidas", "", tableMd(["referencia", "motivo"], unresolved), "",
+  ].join("\n");
+}
+
+function planContext(options) {
+  const taskDir = path.resolve(options.taskDir || "");
+  const projectRoot = path.resolve(options.projectRoot || path.join(__dirname, "..", ".."));
+  const ownershipPath = path.resolve(options.ownershipPath || path.join(projectRoot, "research", "migracao", "propriedade.md"));
+  const output = path.resolve(options.output || path.join(taskDir, "manifesto-montagem.md"));
+  if (!options.taskDir || output !== path.join(taskDir, "manifesto-montagem.md")) throw bundleError("INVALID_PATH", "O plano deve ser <tarefa>/manifesto-montagem.md.");
+  const taskPath = path.join(taskDir, "tarefa.md"), task = textFile(taskPath, "tarefa.md"), taskParsed = parseMarkdownFile(taskPath);
+  const taskId = String(taskParsed.metadata?.tarefa_id || ""), role = String(options.role || taskParsed.metadata?.papel || "");
+  if (!taskId || !role) throw bundleError("INVALID_TASK", "tarefa_id e papel sao obrigatorios.");
+  const ownership = validateOwnership(parseOwnershipFile(ownershipPath), projectRoot), records = ownershipByEntity(ownership);
+  const byPath = new Map(ownership.records.map((record) => [authoritativePath(record), record]));
+  const requestedEntities = [...new Set([...(options.includeCore === false ? [] : CORE_ENTITIES), ...(options.entities || [])])];
+  const queue = [];
+  const unresolved = [], exclusions = [], files = [], seen = new Set();
+  for (const entity of requestedEntities) {
+    const record = records.get(entity);
+    if (!record) { unresolved.push({ referencia: entity, motivo: "entidade ausente do manifesto de propriedade" }); continue; }
+    const sourcePath = authoritativePath(record);
+    if (!sourcePath) { unresolved.push({ referencia: entity, motivo: "entidade sem caminho autoritativo" }); continue; }
+    queue.push({ entity, path: sourcePath, purpose: "fonte cientifica autoritativa" });
+  }
+  const rolePath = `research/governanca/papeis/${role}.md`;
+  for (const sourcePath of [...NORMATIVE_PATHS, rolePath]) {
+    const absolute = resolveWithin(projectRoot, sourcePath, "norma");
+    if (!fs.existsSync(absolute)) { exclusions.push({ caminho: sourcePath, motivo: "norma ou papel ausente" }); continue; }
+    const metadata = parseMarkdownFile(absolute).metadata;
+    if (!metadata?.id) { exclusions.push({ caminho: sourcePath, motivo: "norma sem ID" }); continue; }
+    queue.push({ entity: String(metadata.id), path: sourcePath, purpose: "perfil normativo e papel" });
+  }
+  while (queue.length) {
+    const item = queue.shift();
+    if (seen.has(item.path)) continue;
+    seen.add(item.path);
+    const absolute = resolveWithin(projectRoot, item.path, "fonte de contexto");
+    if (!fs.existsSync(absolute)) { exclusions.push({ caminho: item.path, motivo: "arquivo ausente" }); continue; }
+    const source = textFile(absolute, item.path);
+    files.push({ entidade: item.entity, caminho: item.path, sha256: source.sha256, finalidade: item.purpose });
+    for (const linked of linkedPaths(source.text)) {
+      if (seen.has(linked)) continue;
+      const linkedAbsolute = resolveWithin(projectRoot, linked, "Wikilink");
+      if (!fs.existsSync(linkedAbsolute)) { unresolved.push({ referencia: linked, motivo: "Wikilink sem arquivo" }); continue; }
+      const record = byPath.get(linked);
+      if (record) queue.push({ entity: record.entidade, path: linked, purpose: `Wikilink de ${item.path}` });
+      else {
+        const metadata = linked.startsWith("research/") ? parseMarkdownFile(linkedAbsolute).metadata : null;
+        if (metadata?.id) queue.push({ entity: String(metadata.id), path: linked, purpose: `Wikilink normativo de ${item.path}` });
+        else unresolved.push({ referencia: linked, motivo: "Wikilink sem propriedade registrada" });
+      }
+    }
+  }
+  const taskInstructions = section(taskParsed.body, "Instrucoes") || section(taskParsed.body, "Instruções");
+  const instructions = [taskInstructions, "Use somente o bundle. Nao leia o repositorio nem escreva fora da outbox. Se faltar contexto, registre a lacuna sem pesquisar por conta propria."].filter(Boolean).join("\n\n");
+  const outbox = (options.outbox || ["resultado.md"]).map((item, index) => validRelative(item, `outbox[${index}]`));
+  if (unresolved.length && options.allowUnresolved !== true) {
+    const error = bundleError("CONTEXT_UNRESOLVED", `O contexto automatico possui ${unresolved.length} referencia(s) nao resolvida(s).`);
+    error.unresolved = unresolved;
+    throw error;
+  }
+  const rendered = renderAssemblyManifest({ taskId, role, taskHash: task.sha256, outbox, files, exclusions, unresolved, instructions });
+  fs.writeFileSync(output, rendered, { encoding: "utf8", flag: options.overwrite ? "w" : "wx", mode: 0o600 });
+  return { output, taskId, role, files: files.length, exclusions, unresolvedReferences: unresolved };
+}
+
+function tableMd(headers, rows) {
+  const escape = (value) => String(value ?? "").replace(/\|/g, "\\|").replace(/\r?\n/g, " ");
+  return [`| ${headers.join(" | ")} |`, `|${headers.map(() => "---").join("|")}|`, ...rows.map((row) => `| ${headers.map((header) => escape(row[header])).join(" | ")} |`)].join("\n");
+}
+
+function mountContext(options) {
+  const taskDir = path.resolve(options.taskDir || ""), projectRoot = path.resolve(options.projectRoot || path.join(__dirname, "..", ".."));
+  const manifestPath = path.resolve(options.manifestPath || ""), ownershipPath = path.resolve(options.ownershipPath || path.join(projectRoot, "research", "migracao", "propriedade.md"));
+  const output = path.resolve(options.output || path.join(taskDir, "bundle")); const maxBytes = Number(options.maxBytes ?? DEFAULT_MAX_BYTES);
+  if (!options.taskDir || !options.manifestPath || !Number.isInteger(maxBytes) || maxBytes <= 0) throw bundleError("INVALID_ARGUMENT", "taskDir, manifestPath e maxBytes valido sao obrigatorios.");
+  if (output !== path.join(taskDir, "bundle")) throw bundleError("INVALID_PATH", "Bundle deve ser publicado em <tarefa>/bundle.");
+  const task = textFile(path.join(taskDir, "tarefa.md"), "tarefa.md"), taskMeta = parseMarkdownFile(path.join(taskDir, "tarefa.md")).metadata;
+  const spec = parseAssemblyManifest(manifestPath);
+  if (taskMeta.tarefa_id !== spec.meta.tarefa_id || taskMeta.papel !== spec.meta.papel || task.sha256 !== spec.meta.tarefa_sha256) throw bundleError("HASH_MISMATCH", "Tarefa/papel/hash divergem do manifesto.");
+  const ownership = validateOwnership(parseOwnershipFile(ownershipPath), projectRoot);
+  const sources = resolveSources(spec, projectRoot, ownership);
+  const manifestSource = textFile(manifestPath, "manifesto de montagem"), ownershipSource = textFile(ownershipPath, "manifesto de propriedade");
+  const totalBytes = task.bytes + manifestSource.bytes + ownershipSource.bytes + Buffer.byteLength(spec.instructions) + sources.resolved.reduce((sum, item) => sum + item.bytes, 0);
+  if (totalBytes > maxBytes) throw bundleError("CONTEXT_TOO_LARGE", `Contexto exige ${totalBytes} bytes, acima de ${maxBytes}; nenhum conteudo foi truncado.`);
+  const bundleId = `bundle:${crypto.randomUUID()}`, assembledAt = new Date().toISOString();
+  const contextBody = sources.resolved.map((item) => `## ${item.path}\n\n${item.text.trimEnd()}`).join("\n\n");
+  const contextMd = mdFront({ id: `${bundleId}:contexto`, tipo_documento: "operacao.manifesto_contexto", estado_documental: "final", autoria: "Guilherme Farias Lima", gerado_por: "montador-contexto", bundle_id: bundleId }, `Contexto — ${taskMeta.tarefa_id}`, contextBody || "Nenhuma fonte resolvida foi incorporada.");
+  const proofBody = [
+    "## Fontes incorporadas", "", tableMd(["entidade", "path", "origin", "sha256", "bytes"], sources.resolved.map((item) => ({ entidade: item.entity, path: item.path, origin: item.origin, sha256: item.sha256, bytes: item.bytes }))), "",
+    "## Exclusoes", "", tableMd(["caminho", "motivo"], sources.exclusions), "",
+    "## Referencias nao resolvidas", "", tableMd(["referencia", "motivo"], sources.unresolved), "",
+    `Total de bytes de origem: ${totalBytes}. Limite: ${maxBytes}.`,
+  ].join("\n");
+  const proofMd = mdFront({ id: `${bundleId}:prova-contexto`, tipo_documento: "avaliacao.auditoria", estado_documental: "final", autoria: "Guilherme Farias Lima", gerado_por: "montador-contexto", bundle_id: bundleId, tarefa_sha256: task.sha256, manifesto_propriedade_sha256: ownershipSource.sha256, contexto_sha256: sha256(contextMd) }, "Prova de contexto", proofBody);
+  const roleMd = mdFront({ id: `${bundleId}:papel`, tipo_documento: "governanca.papel", estado_documental: "final", autoria: "Guilherme Farias Lima", gerado_por: "montador-contexto", bundle_id: bundleId, papel: spec.meta.papel }, "Papel", `Papel autorizado: **${spec.meta.papel}**.`);
+  const instructionsMd = mdFront({ id: `${bundleId}:instrucoes`, tipo_documento: "operacao.briefing", estado_documental: "final", autoria: "Guilherme Farias Lima", gerado_por: "montador-contexto", bundle_id: bundleId }, "Instrucoes", spec.instructions);
+  const manifestMd = mdFront({ id: bundleId, tipo_documento: "operacao.manifesto_contexto", estado_documental: "final", autoria: "Guilherme Farias Lima", gerado_por: "montador-contexto", bundle_id: bundleId, assembled_at: assembledAt, tarefa_id: taskMeta.tarefa_id, papel: spec.meta.papel, limite_bytes: maxBytes }, "Manifesto do bundle", `## Componentes\n\n- tarefa.md\n- papel.md\n- instrucoes.md\n- contexto.md\n- prova-contexto.md\n- manifesto.md\n- arquivos/\n- outbox/\n\n## Outbox permitida\n\n${spec.outbox.map((entry) => `- ${entry}`).join("\n")}`);
+  const outboxManifest = mdFront({ id: `${bundleId}:outbox`, tipo_documento: "operacao.manifesto_contexto", estado_documental: "ativo", autoria: "Guilherme Farias Lima", gerado_por: "montador-contexto", bundle_id: bundleId }, "Outbox permitida", spec.outbox.map((entry) => `- ${entry}`).join("\n"));
+  const temporary = `${output}.tmp-${crypto.randomUUID()}`; fs.mkdirSync(temporary);
+  try {
+    write(path.join(temporary, "tarefa.md"), task.content); write(path.join(temporary, "papel.md"), roleMd); write(path.join(temporary, "instrucoes.md"), instructionsMd); write(path.join(temporary, "contexto.md"), contextMd); write(path.join(temporary, "prova-contexto.md"), proofMd); write(path.join(temporary, "manifesto.md"), manifestMd);
+    fs.mkdirSync(path.join(temporary, "arquivos")); fs.mkdirSync(path.join(temporary, "outbox")); write(path.join(temporary, "outbox", "MANIFESTO.md"), outboxManifest);
+    for (const source of sources.resolved) write(resolveWithin(path.join(temporary, "arquivos"), source.path, "destino congelado"), source.content);
+    if (fs.existsSync(output)) { if (fs.readdirSync(output).length) throw bundleError("OUTPUT_EXISTS", "Diretorio bundle nao esta vazio."); fs.rmdirSync(output); }
+    fs.renameSync(temporary, output);
+  } catch (error) { fs.rmSync(temporary, { recursive: true, force: true }); throw error; }
+  return { output, bundleId, totalBytes, sources: sources.resolved.map((item) => ({ entity: item.entity, path: item.path, origin: item.origin, sha256: item.sha256 })), exclusions: sources.exclusions, unresolvedReferences: sources.unresolved, outbox: spec.outbox };
+}
+
+function validateOutboxWrite(bundlePath, relative) {
+  const allowed = parseMarkdownFile(path.join(path.resolve(bundlePath), "outbox", "MANIFESTO.md")).body.split(/\r?\n/).map((line) => line.match(/^- (.+)$/)?.[1]).filter(Boolean);
+  const normalized = validRelative(relative, "saida"); if (!allowed.includes(normalized)) throw bundleError("OUTBOX_DENIED", `Saida nao autorizada: ${normalized}`);
+  return resolveWithin(path.join(path.dirname(path.resolve(bundlePath)), "outbox"), normalized, "saida");
+}
+function parseFlags(argv) { const [command, ...rest] = argv, flags = {}; for (let i = 0; i < rest.length; i += 2) { if (!rest[i]?.startsWith("--") || rest[i + 1] === undefined) throw bundleError("INVALID_ARGUMENT", "Flags invalidas."); flags[rest[i].slice(2)] = rest[i + 1]; } return { command, flags }; }
+function main(argv = process.argv.slice(2)) { const { command, flags } = parseFlags(argv); let result; const common = { taskDir: flags["task-dir"], projectRoot: flags["project-root"], ownershipPath: flags.ownership, entities: flags.entities ? flags.entities.split(",").filter(Boolean) : [], outbox: flags.outbox ? flags.outbox.split(",").filter(Boolean) : undefined }; if (command === "plan") result = planContext({ ...common, output: flags.output }); else if (command === "assemble") { const plan = planContext(common); const bundle = mountContext({ taskDir: common.taskDir, projectRoot: common.projectRoot, manifestPath: plan.output, ownershipPath: common.ownershipPath, maxBytes: flags["max-bytes"] ? Number(flags["max-bytes"]) : undefined }); result = { plan, bundle }; } else if (command === "build") result = mountContext({ taskDir: flags["task-dir"], projectRoot: flags["project-root"], manifestPath: flags.manifest, ownershipPath: flags.ownership, output: flags.output, maxBytes: flags["max-bytes"] ? Number(flags["max-bytes"]) : undefined }); else if (command === "validate-outbox") result = { path: validateOutboxWrite(flags.bundle, flags.path) }; else throw bundleError("INVALID_ARGUMENT", "Uso: montar-contexto.js plan|assemble|build|validate-outbox."); process.stdout.write(`${JSON.stringify(result, null, 2)}\n`); }
+
+module.exports = { CORE_ENTITIES, DEFAULT_MAX_BYTES, mountContext, planContext, sha256, validateOutboxWrite };
+if (require.main === module) { try { main(); } catch (error) { process.stderr.write(`[${error.code || "ERROR"}] ${error.message}\n`); process.exitCode = 1; } }

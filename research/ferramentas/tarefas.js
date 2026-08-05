@@ -1,0 +1,282 @@
+#!/usr/bin/env node
+// research-meta
+// id: research.ferramentas.tarefas
+// tipo_documento: evidencia.codigo
+// estado_documental: ativo
+// autoria: Guilherme Farias Lima
+// criado_em: 2026-08-04
+// atualizado_em: 2026-08-04
+"use strict";
+
+const crypto = require("node:crypto");
+const fs = require("node:fs");
+const path = require("node:path");
+const { parseMarkdownFile } = require("./metadata.js");
+const { acquireLease, isExpired, readLease, releaseLease } = require("./lease.js");
+
+const TASK_ID = /^T-\d{3,}$/;
+const STATES = [
+  "criada", "contexto_pendente", "montando_contexto", "contexto_pronto",
+  "reivindicada", "executando", "resultado_entregue", "em_revisao",
+];
+const TERMINAL = new Set(["concluida", "falhou", "cancelada"]);
+const NEXT = Object.fromEntries(STATES.map((state, index) => [state, new Set(index === STATES.length - 1 ? [...TERMINAL] : [STATES[index + 1]])]));
+for (const state of TERMINAL) NEXT[state] = new Set();
+
+function taskError(code, message) { const error = new Error(message); error.code = code; return error; }
+function stable(value) {
+  if (Array.isArray(value)) return value.map(stable);
+  if (value && typeof value === "object") return Object.fromEntries(Object.keys(value).sort().map((key) => [key, stable(value[key])]));
+  return value;
+}
+function sha256(value) { return crypto.createHash("sha256").update(value).digest("hex"); }
+function eventHash(event) { const unsigned = { ...event }; delete unsigned.hash; return sha256(JSON.stringify(stable(unsigned))); }
+function ensureId(id) { if (!TASK_ID.test(id)) throw taskError("INVALID_TASK_ID", `ID invalido: ${id}`); return id; }
+function resolveWithin(root, relative, label = "caminho") {
+  if (typeof relative !== "string" || !relative || path.isAbsolute(relative) || relative.includes("\0")) throw taskError("INVALID_PATH", `${label} invalido.`);
+  const base = path.resolve(root); const resolved = path.resolve(base, relative);
+  if (resolved === base || !resolved.startsWith(`${base}${path.sep}`)) throw taskError("INVALID_PATH", `${label} escapa da raiz.`);
+  return resolved;
+}
+function taskDirectory(root, id) { return resolveWithin(root, ensureId(id), "tarefa"); }
+
+function validateBundleReady(directory, id) {
+  const bundle = path.join(directory, "bundle");
+  const manifestPath = path.join(bundle, "manifesto.md"), proofPath = path.join(bundle, "prova-contexto.md"), contextPath = path.join(bundle, "contexto.md");
+  for (const file of [manifestPath, proofPath, contextPath]) {
+    if (!fs.existsSync(file) || !fs.lstatSync(file).isFile() || fs.lstatSync(file).isSymbolicLink()) throw taskError("BUNDLE_NOT_READY", `Bundle incompleto para ${id}: ${path.basename(file)}.`);
+  }
+  const manifest = parseMarkdownFile(manifestPath).metadata, proof = parseMarkdownFile(proofPath).metadata;
+  if (manifest?.tipo_documento !== "operacao.manifesto_contexto" || manifest.tarefa_id !== id || proof?.tipo_documento !== "avaliacao.auditoria") throw taskError("BUNDLE_NOT_READY", `Manifesto/prova de contexto invalidos para ${id}.`);
+  if (proof.tarefa_sha256 !== sha256(fs.readFileSync(path.join(directory, "tarefa.md")))) throw taskError("BUNDLE_NOT_READY", `Hash da tarefa diverge para ${id}.`);
+  if (proof.contexto_sha256 !== sha256(fs.readFileSync(contextPath))) throw taskError("BUNDLE_NOT_READY", `Hash do contexto diverge para ${id}.`);
+}
+
+function validateDeliveryReady(directory, id) {
+  const manifestPath = path.join(directory, "bundle", "outbox", "MANIFESTO.md");
+  if (!fs.existsSync(manifestPath)) throw taskError("DELIVERY_NOT_READY", `Allowlist da outbox ausente para ${id}.`);
+  const allowed = parseMarkdownFile(manifestPath).body.split(/\r?\n/).map((line) => line.match(/^- (.+)$/)?.[1]).filter(Boolean);
+  if (!allowed.length) throw taskError("DELIVERY_NOT_READY", `Outbox sem entregas declaradas para ${id}.`);
+  for (const relative of allowed) {
+    const file = resolveWithin(path.join(directory, "outbox"), relative, "entrega");
+    if (!fs.existsSync(file) || !fs.lstatSync(file).isFile() || fs.lstatSync(file).isSymbolicLink()) throw taskError("DELIVERY_NOT_READY", `Entrega ausente ou invalida: ${relative}.`);
+  }
+}
+
+function requireClaimLease(directory, token) {
+  const lease = readLease(path.join(directory, "lease"));
+  if (!lease || isExpired(lease) || !token || lease.token !== token) throw taskError("CLAIM_LEASE_REQUIRED", "Lease ativa e token do agente sao obrigatorios.");
+  return lease;
+}
+
+function renderTask(state) {
+  return [
+    "---",
+    `id: ${state.id}`,
+    "tipo_documento: operacao.tarefa",
+    "estado_documental: ativo",
+    `autoria: ${state.authorship}`,
+    `tarefa_id: ${state.id}`,
+    `estado_operacional: ${state.status}`,
+    `papel: ${state.role}`,
+    `criado_em: ${state.createdAt}`,
+    `atualizado_em: ${state.updatedAt}`,
+    "---", "", `# ${state.id} — ${state.title}`, "", "## Objetivo", "", state.objective,
+    "", "## Instrucoes", "", state.instructions, "",
+  ].join("\n");
+}
+
+function renderEvent(event) {
+  const lines = [
+    "---",
+    "tipo_documento: operacao.evento",
+    "estado_documental: final",
+    "autoria: Guilherme Farias Lima",
+    "gerado_por: sistema-operacional",
+    `criado_em: ${event.at}`,
+    `atualizado_em: ${event.at}`,
+    `id: ${event.eventId}`,
+    `evento_id: ${event.eventId}`,
+    `tarefa_id: ${event.taskId}`,
+    `sequencia: ${event.seq}`,
+    `tipo_evento: ${event.type}`,
+    `ocorrido_em: ${event.at}`,
+    `hash_anterior: ${event.prevHash || "null"}`,
+    `hash: ${event.hash}`,
+  ];
+  for (const [key, value] of Object.entries(event.payload)) {
+    if (value !== null && value !== undefined && typeof value !== "object") lines.push(`${key}: ${String(value).replace(/\r?\n/g, " ")}`);
+  }
+  lines.push("---", "", `# Evento ${String(event.seq).padStart(6, "0")} — ${event.type}`, "", "## Motivo", "", event.payload.motivo || "Nao informado.", "");
+  return lines.join("\n");
+}
+
+function eventFromFile(file) {
+  const { metadata, body } = parseMarkdownFile(file);
+  if (!metadata || metadata.tipo_documento !== "operacao.evento") throw taskError("EVENT_CHAIN_CORRUPT", `Evento sem taxonomia: ${file}`);
+  const motivo = (body.match(/^## Motivo\r?\n\r?\n([\s\S]*?)(?:\r?\n## |$)/m) || [])[1]?.trim() || "Nao informado.";
+  const payload = {};
+  for (const key of ["estado_anterior", "estado_destino", "titulo", "papel", "objetivo_sha256", "instrucoes_sha256"]) {
+    if (metadata[key] !== undefined) payload[key] = String(metadata[key]);
+  }
+  payload.motivo = motivo;
+  return {
+    version: 1, taskId: String(metadata.tarefa_id), seq: Number(metadata.sequencia),
+    eventId: String(metadata.evento_id), at: String(metadata.ocorrido_em),
+    type: String(metadata.tipo_evento), payload,
+    prevHash: metadata.hash_anterior === null || metadata.hash_anterior === "null" ? null : String(metadata.hash_anterior),
+    hash: String(metadata.hash), file,
+  };
+}
+
+function readEvents(directory) {
+  const eventsDir = path.join(directory, "eventos");
+  if (!fs.existsSync(eventsDir)) return [];
+  const files = fs.readdirSync(eventsDir).filter((name) => /^\d{6}-[a-z0-9_-]+\.md$/.test(name)).sort();
+  return files.map((name) => eventFromFile(path.join(eventsDir, name)));
+}
+
+function verifyEvents(events, expectedId = null) {
+  let previous = null; const ids = new Set();
+  events.forEach((event, index) => {
+    if (event.version !== 1 || event.seq !== index + 1 || !Number.isFinite(Date.parse(event.at)) || !event.eventId || ids.has(event.eventId) || (expectedId && event.taskId !== expectedId)) throw taskError("EVENT_CHAIN_CORRUPT", `Evento ${index + 1} malformado.`);
+    ids.add(event.eventId);
+    const unsigned = { ...event }; delete unsigned.file;
+    if (event.prevHash !== previous || event.hash !== eventHash(unsigned)) throw taskError("EVENT_CHAIN_CORRUPT", `Hash invalido no evento ${index + 1}.`);
+    previous = event.hash;
+  });
+  return { count: events.length, headHash: previous };
+}
+
+function reduceEvents(events, expectedId = null) {
+  verifyEvents(events, expectedId);
+  if (!events.length || events[0].type !== "tarefa.criada") throw taskError("EVENT_CHAIN_CORRUPT", "Primeiro evento deve ser tarefa.criada.");
+  let status = "criada";
+  for (let index = 1; index < events.length; index += 1) {
+    const event = events[index];
+    if (event.type !== "tarefa.transicao" || event.payload.estado_anterior !== status || !NEXT[status]?.has(event.payload.estado_destino)) throw taskError("INVALID_TRANSITION", `Transicao invalida no evento ${event.seq}.`);
+    status = event.payload.estado_destino;
+  }
+  return { status, headHash: events.at(-1).hash, updatedAt: events.at(-1).at };
+}
+
+function nextId(root) {
+  const numbers = fs.existsSync(root) ? fs.readdirSync(root, { withFileTypes: true }).filter((entry) => entry.isDirectory() && TASK_ID.test(entry.name)).map((entry) => Number(entry.name.slice(2))) : [];
+  return `T-${String((numbers.length ? Math.max(...numbers) : 0) + 1).padStart(3, "0")}`;
+}
+function writeAtomic(file, text) { const temporary = `${file}.tmp-${crypto.randomUUID()}`; fs.writeFileSync(temporary, text, { encoding: "utf8", flag: "wx", mode: 0o600 }); fs.renameSync(temporary, file); }
+function appendEvent(directory, event) {
+  const slug = event.type.replace(/[^a-z0-9]+/g, "-");
+  const file = path.join(directory, "eventos", `${String(event.seq).padStart(6, "0")}-${slug}.md`);
+  fs.writeFileSync(file, renderEvent(event), { encoding: "utf8", flag: "wx", mode: 0o600 });
+}
+
+async function createTask(root, input, options = {}) {
+  const base = path.resolve(root); fs.mkdirSync(base, { recursive: true });
+  const allocatorDir = path.join(base, ".criacao-lease");
+  const lease = await acquireLease(allocatorDir, { owner: options.owner, waitMs: options.waitMs ?? 5_000, ttlMs: options.ttlMs });
+  try {
+    const id = ensureId(input.id || nextId(base)); const directory = taskDirectory(base, id);
+    const title = String(input.title || "").trim(), role = String(input.role || "").trim();
+    const objective = String(input.objective || input.title || "").trim(), instructions = String(input.instructions || "").trim();
+    const authorship = String(input.authorship || "Guilherme Farias Lima").trim();
+    if (!title || !role || !objective || !instructions || !authorship) throw taskError("INVALID_ARGUMENT", "title, role, objective, instructions e authorship sao obrigatorios.");
+    fs.mkdirSync(directory);
+    for (const subdir of ["bundle", "outbox", "lease", "eventos"]) fs.mkdirSync(path.join(directory, subdir));
+    try {
+      const at = input.at || new Date().toISOString(); if (!Number.isFinite(Date.parse(at))) throw taskError("INVALID_ARGUMENT", "Timestamp invalido.");
+      const state = { id, title, role, objective, instructions, authorship, status: "criada", createdAt: at, updatedAt: at };
+      writeAtomic(path.join(directory, "tarefa.md"), renderTask(state));
+      const event = { version: 1, taskId: id, seq: 1, eventId: input.eventId || crypto.randomUUID(), at, type: "tarefa.criada", payload: { titulo: title, papel: role, objetivo_sha256: sha256(objective), instrucoes_sha256: sha256(instructions), motivo: "Tarefa criada." }, prevHash: null };
+      event.hash = eventHash(event); appendEvent(directory, event);
+      return { directory, event, state };
+    } catch (error) { fs.rmSync(directory, { recursive: true, force: true }); throw error; }
+  } finally { releaseLease(allocatorDir, lease.token); }
+}
+
+function readTask(root, id) {
+  const directory = taskDirectory(root, id); const events = readEvents(directory); const reduced = reduceEvents(events, id);
+  const parsed = parseMarkdownFile(path.join(directory, "tarefa.md"));
+  if (!parsed.metadata || parsed.metadata.tipo_documento !== "operacao.tarefa" || parsed.metadata.tarefa_id !== id || parsed.metadata.estado_operacional !== reduced.status) throw taskError("PROJECTION_MISMATCH", `tarefa.md diverge dos eventos de ${id}.`);
+  return { directory, events, state: { ...parsed.metadata, id, status: reduced.status, updatedAt: reduced.updatedAt }, projection: parsed };
+}
+
+function projectionFields(directory, id) {
+  const projection = parseMarkdownFile(path.join(directory, "tarefa.md"));
+  const meta = projection.metadata;
+  if (!meta || meta.tipo_documento !== "operacao.tarefa" || meta.tarefa_id !== id) throw taskError("PROJECTION_CORRUPT", `tarefa.md invalida para ${id}.`);
+  const title = projection.body.match(/^# .*? — (.*)$/m)?.[1] || id;
+  const objective = projection.body.match(/^## Objetivo\r?\n\r?\n([\s\S]*?)\r?\n## Instrucoes/m)?.[1].trim() || "";
+  const instructions = projection.body.match(/^## Instrucoes\r?\n\r?\n([\s\S]*)$/m)?.[1].trim() || "";
+  if (!objective || !instructions || !meta.papel || !meta.autoria || !meta.criado_em) throw taskError("PROJECTION_CORRUPT", `tarefa.md perdeu campos irrecuperaveis de ${id}.`);
+  return { projection, meta, title, objective, instructions };
+}
+
+function repairTaskProjection(root, id) {
+  const directory = taskDirectory(root, id), events = readEvents(directory), reduced = reduceEvents(events, id);
+  const fields = projectionFields(directory, id);
+  writeAtomic(path.join(directory, "tarefa.md"), renderTask({ id, title: fields.title, role: fields.meta.papel, objective: fields.objective, instructions: fields.instructions, authorship: fields.meta.autoria, status: reduced.status, createdAt: fields.meta.criado_em, updatedAt: reduced.updatedAt }));
+  return readTask(root, id);
+}
+
+async function recoverTask(root, id, options = {}) {
+  const directory = taskDirectory(root, id), leaseDir = path.join(directory, "lease", "mutacao");
+  const lease = await acquireLease(leaseDir, { owner: options.owner, waitMs: options.waitMs ?? 5_000, ttlMs: options.ttlMs });
+  try { return repairTaskProjection(root, id); }
+  finally { releaseLease(leaseDir, lease.token); }
+}
+
+async function transitionTask(root, id, status, options = {}) {
+  const directory = taskDirectory(root, id); const leaseDir = path.join(directory, "lease", "mutacao");
+  const lease = await acquireLease(leaseDir, { owner: options.owner, waitMs: options.waitMs ?? 5_000, ttlMs: options.ttlMs });
+  let claimed = null;
+  try {
+    let current;
+    try { current = readTask(root, id); }
+    catch (error) {
+      if (error.code !== "PROJECTION_MISMATCH") throw error;
+      current = repairTaskProjection(root, id);
+    }
+    const existing = options.eventId && current.events.find((event) => event.eventId === options.eventId);
+    if (existing) {
+      if (existing.type !== "tarefa.transicao" || existing.payload.estado_destino !== status) throw taskError("EVENT_ID_CONFLICT", `eventId ${options.eventId} ja foi usado para outro evento.`);
+      return { event: existing, state: current.state, duplicate: true };
+    }
+    const previous = current.state.status;
+    if (!NEXT[previous]?.has(status)) throw taskError("INVALID_TRANSITION", `${previous} -> ${status} nao permitido.`);
+    if (status === "contexto_pronto") validateBundleReady(directory, id);
+    if (status === "reivindicada") claimed = await acquireLease(path.join(directory, "lease"), { owner: options.owner, waitMs: 0, ttlMs: options.claimTtlMs ?? 300_000 });
+    if (new Set(["executando", "resultado_entregue"]).has(status)) requireClaimLease(directory, options.claimToken);
+    if (status === "resultado_entregue") validateDeliveryReady(directory, id);
+    if (TERMINAL.has(status) && !String(options.reason || "").trim()) throw taskError("REASON_REQUIRED", `Motivo obrigatorio para ${status}.`);
+    const event = { version: 1, taskId: id, seq: current.events.length + 1, eventId: options.eventId || crypto.randomUUID(), at: options.at || new Date().toISOString(), type: "tarefa.transicao", payload: { estado_anterior: previous, estado_destino: status, motivo: options.reason || "Transicao operacional." }, prevHash: current.events.at(-1).hash };
+    event.hash = eventHash(event); appendEvent(directory, event);
+    const meta = current.projection.metadata;
+    const { title, objective, instructions } = projectionFields(directory, id);
+    writeAtomic(path.join(directory, "tarefa.md"), renderTask({ id, title, role: meta.papel, objective, instructions, authorship: meta.autoria, status, createdAt: meta.criado_em, updatedAt: event.at }));
+    const result = { event, state: readTask(root, id).state };
+    if (claimed) result.claimLease = claimed;
+    if (status === "resultado_entregue") releaseLease(path.join(directory, "lease"), options.claimToken);
+    return result;
+  } catch (error) {
+    if (claimed) {
+      try { releaseLease(path.join(directory, "lease"), claimed.token); } catch {}
+    }
+    throw error;
+  } finally { releaseLease(leaseDir, lease.token); }
+}
+
+function parseFlags(argv) { const [command, ...rest] = argv, flags = {}; for (let i = 0; i < rest.length; i += 2) { if (!rest[i]?.startsWith("--") || rest[i + 1] === undefined) throw taskError("INVALID_ARGUMENT", "Flags invalidas."); flags[rest[i].slice(2)] = rest[i + 1]; } return { command, flags }; }
+async function main(argv = process.argv.slice(2)) {
+  const { command, flags } = parseFlags(argv); if (!flags.root) throw taskError("INVALID_ARGUMENT", "--root e obrigatorio."); let result;
+  if (command === "create") result = await createTask(flags.root, { id: flags.id, title: flags.title, role: flags.role, objective: flags.objective, instructions: flags.instructions });
+  else if (command === "transition") result = await transitionTask(flags.root, flags.id, flags.status, { reason: flags.reason, eventId: flags["event-id"], owner: flags.owner, claimToken: flags["claim-token"], claimTtlMs: flags["claim-ttl-ms"] ? Number(flags["claim-ttl-ms"]) : undefined });
+  else if (command === "recover") result = await recoverTask(flags.root, flags.id);
+  else if (command === "show") result = readTask(flags.root, flags.id);
+  else if (command === "verify") { const task = readTask(flags.root, flags.id); result = { ok: true, id: task.state.id, status: task.state.status, events: task.events.length }; }
+  else throw taskError("INVALID_ARGUMENT", "Uso: tarefas.js create|transition|recover|show|verify --root <dir>.");
+  process.stdout.write(`${JSON.stringify(result, null, 2)}\n`);
+}
+
+module.exports = { createTask, eventHash, readEvents, readTask, recoverTask, reduceEvents, resolveWithin, transitionTask, verifyEvents };
+if (require.main === module) main().catch((error) => { process.stderr.write(`[${error.code || "ERROR"}] ${error.message}\n`); process.exitCode = 1; });

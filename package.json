@@ -4,7 +4,7 @@
   "private": true,
   "description": "Tabela e grafico da acumulacao da coluna total_inf para numeros primos.",
   "scripts": {
-    "test": "node --test test/brain-file-backend.test.js test/registry-parser.test.js obsidian/labs/_governanca/tests/lease-lock.test.js obsidian/labs/_governanca/tests/ledger-operacional.test.js obsidian/labs/_governanca/tests/template_contract.test.js",
+    "test": "node --test test/brain-file-backend.test.js test/registry-parser.test.js research/testes/nucleo.test.js research/testes/operacao.test.js obsidian/labs/_governanca/tests/lease-lock.test.js obsidian/labs/_governanca/tests/ledger-operacional.test.js obsidian/labs/_governanca/tests/template_contract.test.js",
     "start": "node server.js",
     "table": "node gerar-tabela.js",
     "research:export": "node obsidian/labs/mertens_oscilacao_segunda_ordem/codigo/pesquisa-exportar-sequencia.js",
@@ -20,6 +20,13 @@
     "research:audit": "node obsidian/scripts/audit.js",
     "research:registry": "node obsidian/scripts/validate_registry.js",
     "research:operacao": "node obsidian/labs/_governanca/ferramentas/verificar-ledgers.js",
-    "research:preflight": "npm run research:registry && npm run research:operacao && npm run research:audit && npm run research:verificar && npm run research:contradicoes"
+    "research:validate": "node research/ferramentas/validar.js",
+    "research:project": "node research/ferramentas/projetar.js",
+    "research:task": "node research/ferramentas/tarefas.js",
+    "research:context": "node research/ferramentas/montar-contexto.js",
+    "research:migrate": "node research/ferramentas/migrar.js",
+    "research:preflight": "npm run research:registry && npm run research:validate && npm run research:operacao && npm run research:audit && npm run research:verificar && npm run research:contradicoes",
+    "research:historico": "node research/ferramentas/historico.js",
+    "research:oportunidade": "node research/ferramentas/oportunidades.js"
   }
 }

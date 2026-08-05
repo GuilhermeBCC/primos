@@ -1,0 +1,436 @@
+// research-meta
+// id: research.ferramentas.validar
+// tipo_documento: evidencia.codigo
+// estado_documental: ativo
+// autoria: Guilherme Farias Lima
+// criado_em: 2026-08-04
+// atualizado_em: 2026-08-05
+"use strict";
+
+const crypto = require("node:crypto");
+const fs = require("node:fs");
+const path = require("node:path");
+const { listMarkdownFiles, parseMarkdownFile } = require("./metadata");
+const { parseOwnershipFile, validateOwnership } = require("./propriedade");
+const { findRetiredDatabaseArtifacts } = require("./artefatos-aposentados");
+
+const DOCUMENT_TYPES = new Set([
+  ...["norma", "constituicao", "protocolo", "papel", "template", "decisao"].map((v) => `governanca.${v}`),
+  ...["tarefa", "briefing", "fila", "estado", "roadmap", "log", "diario", "manifesto_contexto", "evento", "lease", "historico_arquivo"].map((v) => `operacao.${v}`),
+  ...["pergunta", "objetivo", "hipoteses", "conjectura", "tese_argumentativa", "proposta", "pre_registro", "plano_estudo", "oportunidade"].map((v) => `investigacao.${v}`),
+  ...["definicoes", "modelo_teorico", "derivacao", "rascunho_demonstracao", "prova", "contraexemplo", "obstrucao_no_go"].map((v) => `formal.${v}`),
+  ...["protocolo", "relatorio", "registro_execucao"].map((v) => `estudo.${v}`),
+  ...["dossie", "dataset", "dados_entrada", "codigo", "workflow", "ambiente", "saida_bruta", "resultado_processado", "figura_tabela", "fonte_primaria", "fonte_secundaria"].map((v) => `evidencia.${v}`),
+  ...["relatorio_validacao", "red_team", "revisao_adversarial", "revisao_critica", "retrospectiva", "parecer", "auditoria", "veredito", "reproducao_independente", "correcao", "retratacao"].map((v) => `avaliacao.${v}`),
+  ...["nota_tecnica", "revisao_narrativa", "revisao_sistematica", "estado_da_arte", "meta_analise", "relatorio_final"].map((v) => `sintese.${v}`),
+  ...["preprint", "artigo", "tese_academica", "dissertacao", "suplemento", "apresentacao", "poster"].map((v) => `publicacao.${v}`),
+]);
+
+const STATEMENT_TYPES = new Set([
+  "definicao", "notacao", "escopo", "premissa", "metodo", "pergunta", "intuicao",
+  "hipotese_experimental", "conjectura_matematica", "predicao", "tese_argumentativa",
+  "axioma", "lema", "proposicao_demonstrada", "teorema", "corolario", "identidade",
+  "equivalencia", "limite", "afirmacao_condicional", "contraexemplo", "no_go", "observacao",
+  "medicao", "estimativa", "resultado_computacional", "resultado_experimental",
+  "resultado_estatistico", "resultado_benchmark", "resultado_negativo",
+  "reproducao_resultado_conhecido", "interpretacao", "limitacao", "afirmacao_precedencia",
+  "afirmacao_originalidade", "veredito", "correcao", "retratacao",
+]);
+
+const ALLOWED = {
+  estado_documental: new Set(["rascunho", "em_revisao", "ativo", "final", "substituido", "arquivado"]),
+  estado_epistemico: new Set(["nao_testado", "em_teste", "apoiado", "apoiado_parcialmente", "confirmado_no_escopo", "inconclusivo", "contestado", "refutado", "retratado", "superado"]),
+  estado_prova: new Set(["nao_iniciada", "rascunho", "incompleta", "completa", "verificada_independentemente", "invalidada"]),
+  estado_execucao: new Set(["nao_executado", "executando", "passou", "falhou", "inconclusivo", "erro"]),
+  originalidade: new Set(["nao_avaliada", "conhecida", "reconstrucao_independente", "adjacente", "candidata_original", "originalidade_aprovada"]),
+  estado_publicacao: new Set(["interno", "rascunho", "preprint_pronto", "nao_submeter", "submetido", "publicado", "retirado"]),
+  rigor: new Set(["R0", "R1", "R2", "R3", "R4"]),
+  fase_estudo: new Set(["planejamento", "exploratorio", "confirmatorio", "reproducao", "replicacao", "sintese"]),
+  desenho_estudo: new Set(["experimento", "observacional", "simulacao", "benchmark", "estudo_de_caso", "prova_de_conceito", "verificacao_exaustiva", "analise_formal", "revisao_literatura", "meta_analise"]),
+  forca_refutacao: new Set(["D1", "D2", "D3"]),
+};
+
+const RELATIONS = new Set([
+  "define", "depende_de", "deriva_de", "apoia", "apoia_parcialmente", "refuta",
+  "demonstra", "reproduz", "replica", "valida", "contradiz", "corrige", "retrata",
+  "substitui", "cita", "gera",
+]);
+
+const SUPPORT_MODES = new Set([
+  "definicional", "referencia_primaria", "referencia_secundaria", "argumento_teorico",
+  "evidencia_computacional", "evidencia_experimental", "evidencia_observacional",
+  "evidencia_estatistica", "demonstracao_formal", "contraexemplo", "hibrida",
+  "nao_aplicavel",
+]);
+
+function flattenValues(value, key = "", output = []) {
+  if (Array.isArray(value)) value.forEach((item) => flattenValues(item, key, output));
+  else if (value && typeof value === "object") {
+    for (const [childKey, childValue] of Object.entries(value)) flattenValues(childValue, childKey, output);
+  } else output.push({ key, value });
+  return output;
+}
+
+function validateMetadata(metadata, file, issues) {
+  const label = path.relative(process.cwd(), file).replace(/\\/g, "/");
+  for (const required of ["id", "tipo_documento", "estado_documental", "autoria", "criado_em", "atualizado_em"]) {
+    if (!metadata[required]) issues.push(`${label}: campo obrigatorio ausente: ${required}`);
+  }
+  for (const dateField of ["criado_em", "atualizado_em"]) {
+    if (metadata[dateField] !== undefined && !/^\d{4}-\d{2}-\d{2}([T ].+)?$/.test(String(metadata[dateField]))) {
+      issues.push(`${label}: ${dateField} deve ser ISO-8601 '${metadata[dateField]}'`);
+    }
+  }
+  if (metadata.tipo_documento && !DOCUMENT_TYPES.has(metadata.tipo_documento)) {
+    issues.push(`${label}: tipo_documento desconhecido '${metadata.tipo_documento}'`);
+  }
+  if (metadata.tipo_enunciado && !STATEMENT_TYPES.has(metadata.tipo_enunciado)) {
+    issues.push(`${label}: tipo_enunciado desconhecido '${metadata.tipo_enunciado}'`);
+  }
+  for (const [field, values] of Object.entries(ALLOWED)) {
+    if (metadata[field] !== undefined && !values.has(String(metadata[field]))) {
+      issues.push(`${label}: ${field} invalido '${metadata[field]}'`);
+    }
+  }
+  const supportModes = Array.isArray(metadata.modo_sustentacao)
+    ? metadata.modo_sustentacao
+    : metadata.modo_sustentacao === undefined ? [] : [metadata.modo_sustentacao];
+  for (const mode of supportModes) {
+    if (!SUPPORT_MODES.has(String(mode))) issues.push(`${label}: modo_sustentacao invalido '${mode}'`);
+  }
+  if (metadata.relacoes !== undefined) {
+    if (!metadata.relacoes || Array.isArray(metadata.relacoes) || typeof metadata.relacoes !== "object") {
+      issues.push(`${label}: relacoes deve ser um mapa de relacao para alvos`);
+    } else {
+      for (const relation of Object.keys(metadata.relacoes)) {
+        if (!RELATIONS.has(relation)) issues.push(`${label}: relacao desconhecida '${relation}'`);
+      }
+    }
+  }
+  const flattened = flattenValues(metadata);
+  for (const forbidden of ["fato_cientifico", "descoberta"]) {
+    if (flattened.some((entry) => entry.key === forbidden)) {
+      issues.push(`${label}: '${forbidden}' e classificacao derivada e nao pode ser declarada`);
+    }
+  }
+  const relationValues = flattened
+    .filter((entry) => entry.key === "demonstra")
+    .map((entry) => String(entry.value));
+  if (
+    relationValues.length &&
+    (String(metadata.tipo_documento || "").startsWith("estudo.") || metadata.desenho_estudo === "benchmark")
+  ) {
+    issues.push(`${label}: estudo/benchmark nao pode usar a relacao 'demonstra'`);
+  }
+  if (
+    metadata.tipo_enunciado === "hipotese_experimental" &&
+    metadata.estado_epistemico === "confirmado_no_escopo" &&
+    !new Set(["R3", "R4"]).has(metadata.rigor)
+  ) {
+    issues.push(`${label}: hipotese confirmada no escopo exige R3 ou R4`);
+  }
+  if (
+    metadata.tipo_enunciado === "conjectura_matematica" &&
+    metadata.estado_epistemico === "confirmado_no_escopo" &&
+    metadata.estado_prova !== "verificada_independentemente"
+  ) {
+    issues.push(`${label}: conjectura nao vira confirmada sem prova independente`);
+  }
+  if (metadata.tipo_documento === "formal.prova" && !new Set(["completa", "verificada_independentemente"]).has(metadata.estado_prova)) {
+    issues.push(`${label}: formal.prova exige estado_prova completa ou verificada_independentemente`);
+  }
+  if (metadata.tipo_documento === "formal.prova" && /(?:^|[_-])beta(?:[_\.-]|$)/i.test(path.basename(file))) {
+    issues.push(`${label}: 'prova beta' e proibida; use formal.rascunho_demonstracao`);
+  }
+  if (metadata.tipo_documento === "formal.rascunho_demonstracao" && new Set(["completa", "verificada_independentemente"]).has(metadata.estado_prova)) {
+    issues.push(`${label}: demonstracao completa deve ser reclassificada como formal.prova`);
+  }
+  if (metadata.tipo_documento === "evidencia.dossie") {
+    for (const required of ["alvo", "tipo_enunciado", "estado_epistemico", "rigor", "originalidade", "modo_sustentacao"]) {
+      if (metadata[required] === undefined || metadata[required] === "") {
+        issues.push(`${label}: dossie sem campo obrigatorio ${required}`);
+      }
+    }
+  }
+}
+
+const HISTORY_SUFFIX = ".log.md";
+const HISTORY_CHANGE_TYPES = new Set([
+  "criacao", "correcao", "extensao", "reclassificacao", "retratacao", "consolidacao", "migracao", "remocao",
+]);
+const OPPORTUNITY_TYPES = new Set(["pesquisa", "defeito", "registro"]);
+const OPPORTUNITY_STATES = new Set(["aberta", "aceita", "em_tarefa", "recusada", "encerrada"]);
+
+function shortDigest(filePath) {
+  return crypto.createHash("sha256").update(fs.readFileSync(filePath)).digest("hex").slice(0, 12);
+}
+
+function parseHistoryEntries(body) {
+  const rows = [];
+  for (const line of body.split(/\r?\n/)) {
+    const text = line.trim();
+    if (!text.startsWith("|") || !text.endsWith("|")) continue;
+    const cells = text.slice(1, -1).split("|").map((cell) => cell.trim());
+    if (cells.length !== 7 || !/^\d+$/.test(cells[0])) continue;
+    rows.push({
+      numero: Number(cells[0]), data: cells[1], papel: cells[2], origem: cells[3],
+      tipo_mudanca: cells[4], motivo: cells[5], digest: cells[6],
+    });
+  }
+  return rows;
+}
+
+function sectionBody(body, title) {
+  const pattern = new RegExp(`^##\\s+${title}\\s*$([\\s\\S]*?)(?=^##\\s|$(?![\\s\\S]))`, "m");
+  const match = body.match(pattern);
+  return match ? match[1].trim() : null;
+}
+
+function validateOpportunity(metadata, body, file, projectRoot, issues) {
+  const label = path.relative(projectRoot, file).replace(/\\/g, "/");
+  const named = path.basename(file, ".md").match(/^(OP-\d+)-.+$/);
+  if (!named) {
+    issues.push(`${label}: oportunidade deve se chamar OP-NNN-<slug>.md`);
+  } else if (String(metadata.id) !== named[1]) {
+    issues.push(`${label}: id '${metadata.id}' nao casa com o nome do arquivo '${named[1]}'`);
+  }
+  if (!OPPORTUNITY_TYPES.has(String(metadata.tipo))) {
+    issues.push(`${label}: tipo de oportunidade invalido '${metadata.tipo}'`);
+  }
+  if (!OPPORTUNITY_STATES.has(String(metadata.estado))) {
+    issues.push(`${label}: estado de oportunidade invalido '${metadata.estado}'`);
+  }
+  if (!metadata.origem) issues.push(`${label}: oportunidade sem 'origem'`);
+  if (metadata.estado === "recusada" && (sectionBody(body, "Decis[aã]o") || "").length < 20) {
+    issues.push(`${label}: estado 'recusada' exige motivo escrito em '## Decisao'`);
+  }
+  if (metadata.tipo === "pesquisa" && sectionBody(body, "Crit[eé]rio de morte") === null) {
+    issues.push(`${label}: tipo 'pesquisa' exige a secao '## Criterio de morte'`);
+  }
+}
+
+// Isento quem ja tem historia por construcao: evento e imutavel, e `tarefa.md` e projecao
+// do fluxo de eventos. Exigir `.log.md` deles seria a escrituracao dupla que a arquitetura
+// proibe.
+function exemptFromHistory(file) {
+  const normalized = file.replace(/\\/g, "/");
+  return /\/eventos\//.test(normalized) || path.basename(normalized) === "tarefa.md";
+}
+
+function validateHistories(files, projectRoot, issues, warnings) {
+  const documented = new Set();
+  const label = (file) => path.relative(projectRoot, file).replace(/\\/g, "/");
+
+  for (const file of files.filter((candidate) => candidate.endsWith(HISTORY_SUFFIX))) {
+    const target = `${file.slice(0, -HISTORY_SUFFIX.length)}.md`;
+    if (!fs.existsSync(target)) {
+      issues.push(`${label(file)}: historico orfao, alvo inexistente`);
+      continue;
+    }
+    documented.add(path.resolve(target));
+    let parsed;
+    try { parsed = parseMarkdownFile(file); } catch { continue; }
+    const metadata = parsed.metadata || {};
+    if (!metadata.alvo) {
+      issues.push(`${label(file)}: campo obrigatorio ausente: alvo`);
+    } else if (path.resolve(projectRoot, String(metadata.alvo)) !== path.resolve(target)) {
+      issues.push(`${label(file)}: 'alvo' declarado nao casa com o arquivo documentado`);
+    }
+    const rows = parseHistoryEntries(parsed.body);
+    if (!rows.length) {
+      issues.push(`${label(file)}: historico sem entradas`);
+      continue;
+    }
+    rows.forEach((row, index) => {
+      if (row.numero !== index + 1) {
+        issues.push(`${label(file)}: numeracao fora de sequencia na entrada ${row.numero} (esperado ${index + 1})`);
+      }
+      if (!HISTORY_CHANGE_TYPES.has(row.tipo_mudanca)) {
+        issues.push(`${label(file)}: tipo_mudanca invalido '${row.tipo_mudanca}' na entrada ${row.numero}`);
+      }
+      if (row.motivo.length < 20) {
+        issues.push(`${label(file)}: motivo insuficiente na entrada ${row.numero} — descreva a causa, nao o ato`);
+      }
+    });
+    if (rows[0].tipo_mudanca !== "criacao") {
+      issues.push(`${label(file)}: a primeira entrada deve ser 'criacao'`);
+    }
+    const last = rows.at(-1);
+    if (/^[0-9a-f]{12}$/.test(last.digest) && shortDigest(target) !== last.digest) {
+      warnings.push(`${label(target)}: mudou fora do protocolo — digest nao bate com a ultima entrada do historico`);
+    }
+  }
+
+  for (const file of files.filter((candidate) => !candidate.endsWith(HISTORY_SUFFIX))) {
+    if (exemptFromHistory(file)) continue;
+    if (!documented.has(path.resolve(file))) {
+      issues.push(`${label(file)}: sem historico companheiro '${path.basename(file, ".md")}${HISTORY_SUFFIX}'`);
+    }
+  }
+}
+
+const CODE_EXTENSIONS = new Set([".js", ".py", ".c", ".cpp", ".cu", ".wgsl"]);
+
+function listCodeFiles(root, excluded = new Set()) {
+  const result = [];
+  if (!fs.existsSync(root)) return result;
+  for (const entry of fs.readdirSync(root, { withFileTypes: true })) {
+    if (excluded.has(entry.name) || entry.name.startsWith(".")) continue;
+    const target = path.join(root, entry.name);
+    if (entry.isDirectory()) result.push(...listCodeFiles(target, excluded));
+    else if (entry.isFile() && CODE_EXTENSIONS.has(path.extname(entry.name))) result.push(target);
+  }
+  return result;
+}
+
+// research/schemas/cabecalho.schema.md: o vocabulario e um so; muda o portador.
+function validateCodeHeaders(projectRoot, issues) {
+  const root = path.join(projectRoot, "research");
+  const excluded = new Set(["projecoes", "bundle", "lease", "outbox", "node_modules"]);
+  for (const file of listCodeFiles(root, excluded)) {
+    const label = path.relative(projectRoot, file).replace(/\\/g, "/");
+    const head = fs.readFileSync(file, "utf8").split(/\r?\n/).slice(0, 12);
+    const start = head.findIndex((line) => /^\s*(?:\/\/|#)\s*research-meta\s*$/.test(line));
+    if (start === -1) {
+      issues.push(`${label}: sem bloco de cabecalho 'research-meta'`);
+      continue;
+    }
+    const declared = new Map();
+    for (const line of head.slice(start + 1)) {
+      const match = line.match(/^\s*(?:\/\/|#)\s*([a-z_]+):\s*(.+?)\s*$/);
+      if (!match) break;
+      declared.set(match[1], match[2]);
+    }
+    for (const required of ["id", "tipo_documento", "estado_documental", "autoria", "criado_em", "atualizado_em"]) {
+      if (!declared.has(required)) issues.push(`${label}: cabecalho sem campo obrigatorio '${required}'`);
+    }
+    const type = declared.get("tipo_documento");
+    if (type && !DOCUMENT_TYPES.has(type)) issues.push(`${label}: tipo_documento desconhecido '${type}'`);
+    const state = declared.get("estado_documental");
+    if (state && !ALLOWED.estado_documental.has(state)) issues.push(`${label}: estado_documental invalido '${state}'`);
+  }
+}
+
+function normalizeWikiTarget(file, rawTarget, projectRoot) {
+  const target = rawTarget.trim().replace(/\\/g, "/");
+  if (!target) return file;
+  const base = /^(?:research|obsidian)\//.test(target) ? projectRoot : path.dirname(file);
+  let resolved = path.resolve(base, target);
+  if (!path.extname(resolved)) resolved += ".md";
+  const relative = path.relative(projectRoot, resolved);
+  if (relative.startsWith("..") || path.isAbsolute(relative)) return null;
+  return resolved;
+}
+
+function validateLinksAndBlocks(files, projectRoot, issues) {
+  const blockOwners = new Map();
+  const parsedFiles = new Map();
+  for (const file of files) {
+    let parsed;
+    try { parsed = parseMarkdownFile(file); } catch { continue; }
+    parsedFiles.set(path.resolve(file), parsed);
+    for (const match of parsed.body.matchAll(/^\^([A-Za-z0-9][A-Za-z0-9-]*)\s*$/gm)) {
+      const id = match[1];
+      if (blockOwners.has(id)) issues.push(`${path.relative(projectRoot, file)}: block ID ^${id} duplicado com ${path.relative(projectRoot, blockOwners.get(id))}`);
+      else blockOwners.set(id, file);
+    }
+  }
+  for (const [file, parsed] of parsedFiles) {
+    const label = path.relative(projectRoot, file).replace(/\\/g, "/");
+    for (const match of parsed.body.matchAll(/\[\[([^\]|#]+)?(?:#(\^[^\]|]+|[^\]|]+))?(?:\|[^\]]+)?\]\]/g)) {
+      const [, rawTarget = "", anchor = ""] = match;
+      const target = normalizeWikiTarget(file, rawTarget, projectRoot);
+      if (!target || !fs.existsSync(target) || !fs.statSync(target).isFile()) {
+        issues.push(`${label}: Wikilink nao resolvido '${match[0]}'`);
+        continue;
+      }
+      if (anchor.startsWith("^")) {
+        const targetParsed = parsedFiles.get(path.resolve(target)) || (() => { try { return parseMarkdownFile(target); } catch { return null; } })();
+        if (!targetParsed || !new RegExp(`^\\^${anchor.slice(1).replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}\\s*$`, "m").test(targetParsed.body)) {
+          issues.push(`${label}: block ID nao resolvido em '${match[0]}'`);
+        }
+      }
+    }
+  }
+}
+
+function validateAssertionBlocks(body, file, issues) {
+  const label = path.relative(process.cwd(), file).replace(/\\/g, "/");
+  const regex = />\s*\[!afirmacao\]\s+(A-[A-Z0-9-]+)/g;
+  for (const match of body.matchAll(regex)) {
+    const id = match[1];
+    const excerpt = body.slice(match.index, match.index + 1400);
+    if (!new RegExp(`\\^${id}(?![A-Z0-9-])`).test(excerpt)) {
+      issues.push(`${label}: afirmacao ${id} sem block ID correspondente`);
+    }
+    if (!/\[\[research\/evidencias\/[\s\S]+?\/evidencia\.md(?:#[^\]]+)?\]\]/.test(excerpt)) {
+      issues.push(`${label}: afirmacao ${id} sem dossie canonico em research/evidencias`);
+    }
+  }
+}
+
+function validateResearch(projectRoot) {
+  const root = path.join(projectRoot, "research");
+  const issues = [];
+  const warnings = [];
+  const ids = new Map();
+  const files = listMarkdownFiles(root, { exclude: ["projecoes", "bundle", "lease", "outbox"] });
+  for (const file of files) {
+    let parsed;
+    try {
+      parsed = parseMarkdownFile(file);
+    } catch (error) {
+      issues.push(error.message);
+      continue;
+    }
+    const label = path.relative(projectRoot, file).replace(/\\/g, "/");
+    if (!parsed.metadata) {
+      issues.push(`${label}: documento sem front matter`);
+      continue;
+    }
+    validateMetadata(parsed.metadata, file, issues);
+    validateAssertionBlocks(parsed.body, file, issues);
+    if (parsed.metadata.tipo_documento === "investigacao.oportunidade") {
+      validateOpportunity(parsed.metadata, parsed.body, file, projectRoot, issues);
+    }
+    if (parsed.metadata.id) {
+      if (ids.has(parsed.metadata.id)) issues.push(`${label}: id duplicado com ${ids.get(parsed.metadata.id)}`);
+      else ids.set(parsed.metadata.id, label);
+    }
+  }
+  validateLinksAndBlocks(files, projectRoot, issues);
+  validateHistories(files, projectRoot, issues, warnings);
+  validateCodeHeaders(projectRoot, issues);
+  const ownershipPath = path.join(root, "migracao", "propriedade.md");
+  if (!fs.existsSync(ownershipPath)) issues.push("research/migracao/propriedade.md: ausente");
+  else {
+    try {
+      validateOwnership(parseOwnershipFile(ownershipPath), projectRoot, { warnings });
+    } catch (error) {
+      issues.push(...(error.issues || [error.message]));
+    }
+  }
+  const retiredArtifacts = findRetiredDatabaseArtifacts(projectRoot);
+  if (retiredArtifacts.length) issues.push(`artefatos SQLite aposentados reapareceram: ${retiredArtifacts.join(", ")}`);
+  const packagePath = path.join(projectRoot, "package.json");
+  if (fs.existsSync(packagePath) && /better-sqlite3|research:reindex|rebuild_db|sync_registry/.test(fs.readFileSync(packagePath, "utf8"))) {
+    issues.push("package.json: dependencia ou comando SQLite aposentado reapareceu");
+  }
+  return { ok: issues.length === 0, issues, warnings, files: files.length, ids: ids.size };
+}
+
+if (require.main === module) {
+  const projectRoot = path.resolve(__dirname, "..", "..");
+  const result = validateResearch(projectRoot);
+  result.warnings.forEach((warning) => console.warn(`[AVISO] ${warning}`));
+  if (!result.ok) {
+    console.error(`[RESEARCH] FALHOU (${result.issues.length} erro(s))`);
+    result.issues.forEach((issue) => console.error(`- ${issue}`));
+    process.exitCode = 1;
+  } else {
+    const suffix = result.warnings.length ? `, ${result.warnings.length} aviso(s)` : "";
+    console.log(`[RESEARCH] PASSOU: ${result.files} documentos, ${result.ids} IDs${suffix}`);
+  }
+}
+
+module.exports = { ALLOWED, DOCUMENT_TYPES, RELATIONS, STATEMENT_TYPES, SUPPORT_MODES, validateResearch };

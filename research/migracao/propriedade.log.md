@@ -1,0 +1,20 @@
+---
+id: research.historico.migracao-propriedade
+tipo_documento: operacao.historico_arquivo
+estado_documental: ativo
+autoria: Guilherme Farias Lima
+alvo: research/migracao/propriedade.md
+criado_em: 2026-08-04
+atualizado_em: 2026-08-04
+---
+
+# Histórico — propriedade.md
+
+Append-only. Protocolo: `research/governanca/protocolos/historico-de-arquivo.md`.
+
+## Entradas
+
+| # | data | papel | origem | tipo_mudanca | motivo | digest_depois |
+|--:|------|-------|--------|--------------|--------|---------------|
+| 1 | 2026-08-04 | arquiteto | DEC-001 | criacao | criado no lote inicial da camada research/, conforme a decisao DEC-001 de convivencia controlada | 2db70a51d7bc |
+| 2 | 2026-08-05 | arquiteto | adicao-arquitetural-05ago | correcao | hash em fase legado era tratado como invariante vivo e derrubava o preflight a cada escrita legitima no ROADMAP | f261c2360c60 |

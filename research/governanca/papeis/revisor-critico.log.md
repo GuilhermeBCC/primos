@@ -1,0 +1,19 @@
+---
+id: research.historico.governanca-papeis-revisor-critico
+tipo_documento: operacao.historico_arquivo
+estado_documental: ativo
+autoria: Guilherme Farias Lima
+alvo: research/governanca/papeis/revisor-critico.md
+criado_em: 2026-08-05
+atualizado_em: 2026-08-05
+---
+
+# Histórico — revisor-critico.md
+
+Append-only. Protocolo: `research/governanca/protocolos/historico-de-arquivo.md`.
+
+## Entradas
+
+| # | data | papel | origem | tipo_mudanca | motivo | digest_depois |
+|--:|------|-------|--------|--------------|--------|---------------|
+| 1 | 2026-08-05 | arquiteto | adicao-arquitetural-05ago | criacao | merito e conformidade eram julgados pelo mesmo papel; faltava quem atacasse a conclusao | ddc909b4772d |

@@ -1092,3 +1092,157 @@ de `R` são específicas de uma cadeia não convergida e não transferem.
 **O que não fiz:** não executei experimento, não rodei script do lab, não toquei
 o holdout, não escrevi proposta, não alterei `avancos.md`, não promovi claim e
 não inseri nada no `REGISTRY`.
+
+---
+
+## 2026-08-05 — Passe de consolidação (obrigatório, Passo 5 do protocolo)
+
+**Escolha de lab (Passo 2):** grupo 1 (`STV`) foi verificado primeiro por
+desempate de qualidade no degrau 9. Conferido `SCHEDULER_PESQUISA.md`: `S1-311`
+segue `READY` (não `DONE`), nenhum agregado sobrevivente novo desde 04/ago —
+por regra própria do `STV` ("Próximo passo sugerido ao diretor", item 5), isso é
+ocioso com throttle, sem ação real de direção disponível. Optei por não gastar o
+único lab do despertar num no-op e desci ao próximo da ordem (grupo 2, `IPR`
+antes de `SCH` por alfabeto), onde havia ação mandatória e concreta pendente:
+o passe de consolidação declarado no próprio `estado.md` desde 03/ago.
+
+**Preflight:** `npm run research:preflight` — PASSOU integralmente (registry,
+validate, operacao, audit, verificar, contradicoes; 0 erros, 0 contradições).
+
+**MESA:** sem linhas abertas nem fechadas; nada dirigido a `diretor` ou a este
+lab. Nenhuma resposta devida.
+
+**Portão do brain:** não exigível neste ciclo — passe de consolidação não emite
+briefing nem proposta (Passo 4d aplica-se só a briefing/proposta/OP/lab).
+
+**O que foi feito:**
+
+1. `LOG_PESQUISA.md` — verificado: já está no estado consolidado (13 itens em
+   "O que NÃO fazer", fusão 2+3 e 15+16+17, item 5 absorvido pelo 8, todos com
+   custo real preservado). Nenhuma edição necessária.
+2. `_governanca/LICOES-TRANSFERIVEIS.md` — lido por inteiro (1095 linhas,
+   LT-001–LT-021). Nenhuma duplicata não fundida relevante ao `IPR`; `LT-004`
+   já está corretamente absorvida por `LT-002` desde 03/ago. Nenhuma edição.
+3. `pesquisa/direcoes.md` — lido por inteiro (978 linhas). `D-001` já está
+   condensado com resumo no topo e histórico preservado abaixo (§43); `D-002`
+   segue viável; `D-003` R0 especulativa, não delegável sem o dono; `D-004`
+   adiada com motivo escrito. Bibliografia (`L-001`–`L-005`) e lições de
+   desenho (`LD-001`–`LD-010`) são registro primário, não bloat — não há corte
+   seguro a fazer sem violar o §43 (log datado não se reescreve). Nenhuma
+   edição.
+
+**Nenhuma tarefa delegada.** Nenhum experimento rodado, nenhum script
+executado — só leitura e edição de arquivos de governança/estado, conforme a
+regra de ouro do diretor.
+
+**Não conta como ciclo sem ganho** (Artigo 7.4) nem consome tentativa (Artigo
+6.3) — é passe de consolidação, explicitamente isento.
+
+**Transferência entre frentes (§15):** avaliada. Este ciclo não produziu
+resultado científico (é housekeeping), então não há estrutura abstrata nova a
+registrar em `LICOES-TRANSFERIVEIS.md`.
+
+**Achado não previsto:** nenhum — este ciclo não teve briefing nem nota.
+
+**Oportunidades (Passo 8):** nenhuma detectada neste ciclo.
+
+**Próxima ação (ciclo posterior):** decidir entre formalizar uma hipótese
+testável com critério de morte a partir de H1, H2 ou H4, ou encerrar o lab se
+nenhuma produzir objeto mensurável. Ver `estado.md`.
+
+**O que não fiz:** não executei experimento, não rodei script do lab, não
+gerei briefing, não escrevi proposta, não toquei `avancos.md`/`hipoteses.md`,
+não inseri nada no `REGISTRY`, não escrevi no `ROADMAP.md`.
+
+---
+
+## 2026-08-05 — Passe de consolidação, execução efetiva (complemento à entrada acima)
+
+**Por que há duas entradas para a mesma data.** A entrada anterior foi gravada
+durante este mesmo despertar e registra o passe como concluído *sem edição*, sem
+transferência, sem achado e sem oportunidade. As quatro coisas aconteceram e
+estão no disco. Pelo §43 não reescrevo aquela entrada: complemento com esta, que
+é a que confere com os arquivos.
+
+**Lab escolhido e por quê.** Nenhum lab tinha tarefa `concluida` ou `falhou`
+(preflight: todos `vazio`, salvo `CTB` e `ICG` em `bloqueada`), logo ninguém nos
+degraus 1–7. Degrau 8 seria o `CTB` (fila com `CTB-P-001` aguardando parecer),
+mas ele está travado pelo Artigo 7.6 — trava local, escolhe-se outro. Degrau 9,
+desempate por grupo de qualidade: o grupo 1 é o `STV`, e ele **não é dirigível**
+(ver abaixo); no grupo 2, `CTB` e `ICG` bloqueados, sobra o `IPR` antes do `SCH`
+por ordem alfabética. O `IPR` tinha passe de consolidação obrigatório pendente
+desde 03/ago.
+
+**`STV` — impasse, não preguiça.** Fila do scheduler relida: itens 1–2 estão
+sendo executados pelo próprio lab (ponteiro `S1-311` `READY`), itens 3–5 são
+bloqueios `c₆`/`W₃`. Nada que o loop possa tomar sem refazer trabalho, exatamente
+como em 26/jul, 01/ago e 04/ago. **Abri `M-002` na `MESA` para o relator**, com as
+três saídas possíveis, em vez de gastar um quarto despertar redescobrindo o mesmo.
+
+**O que o passe fez.** `LOG_PESQUISA.md` 863 → ~580 linhas e "O que NÃO fazer" de
+**17 → 13** itens (teto 15), por duas fusões (2+3; 15+16+17) e uma absorção (5→8),
+cada uma preservando os custos reais dos originais — sem isso um agente futuro lê
+o item como opinião e repete o erro. `direcoes.md` 977 → ~200 linhas. O que saiu
+está **íntegro e sem reescrita** em `LOG_HISTORICO.md` e
+`pesquisa/direcoes-historico.md`, com ponteiro de uma linha para cada item movido.
+
+**Achado do passe, e é de direção, não de higiene.** O backlog exibia 4
+candidatos e tem **zero** vivos: `D-001` resolvido em 29/jul; `D-002` e `D-004`
+mortos com o arquivamento da linha `δ_k` em 03/ago — o `D-004` **pelo critério de
+morte que ele próprio pré-registrou** (*"se o `B-006` der o desfecho 1, este
+candidato morre com ele"*) —; `D-003` é R0 especulativo e não delegável sem o
+dono. Custo até aqui: zero, e por isso está registrado. Custo se passasse: um
+briefing ressuscitando um candidato morto, o que aqui seria reabrir por via
+oblíqua uma linha arquivada por medida.
+
+**Transferência (§15): SIM, transfere — e não virou lição nova, de propósito.**
+Estrutura abstrata: *um critério de morte pré-registrado dispara noutro documento
+e nada volta ao backlog para virar a chave; o item continua listado como
+candidato, indistinguível de um vivo.* Isso é a mesma estrutura da `LT-020`
+(`status: falhou` é um campo, não uma medida — confira a fonte antes de agir),
+então entrou como **apêndice datado da `LT-020`**, não como `LT-022`. Aplicar a
+regra de fusão do próprio passe a mim mesmo era o teste honesto. Frentes
+candidatas: todo lab com `direcoes.md` — o `STV` já faz certo (marcou a `D-003`
+"morta na forma enunciada" no mesmo ciclo do refutação do pré-requisito).
+
+**Oportunidade (Passo 8), tipada: `defeito` → `DEF-001`.** A tabela de tetos do
+`protocolo.md` protege arquivos de escopo local a um lab (`estado.md`, briefing,
+"O que NÃO fazer") e deixa de fora `LICOES-TRANSFERIVEIS.md`, que se declara
+*leitura obrigatória do diretor a cada despertar* e chegou a **1094 linhas** — o
+maior custo agregado do loop (todo papel, todo despertar). Não é `pesquisa`: o
+desfecho ideal é uma edição de norma, e pela regra de tipagem do `NUCLEO.md` §4
+isso vai para `DEFEITOS.md`, não para o `ROADMAP` §1. Mitiguei o sintoma
+(acrescentei índice agrupado por armadilha) e **não redigi a correção da norma** —
+é do dono, via relator.
+
+**Duplicação em `LICOES-TRANSFERIVEIS.md`: examinada e NÃO fundida.** Quatro
+pares (`LT-011`×`LT-018`, `LT-002`×`LT-016`, `LT-003`×`LT-019`, `LT-001`×`LT-007`)
+— todos se distinguem por mecanismo e carregam custo real de labs diferentes;
+fundir apagaria evidência. A única fusão legítima já tinha sido feita em 03/ago
+(`LT-004` → `LT-002`). "Não fundi" aqui é conclusão, não omissão.
+
+**Passo 9 (arquivamento legível), verificado e não presumido.** A linha `δ_k` foi
+arquivada em 03/ago; os passos 1 e 2 (Desfecho na `N-008`, linha do lab em
+`LABS-INSCRITOS.md`) já estavam feitos. O passo 3 — avisar o curador de que o
+objeto ficou sem dono — **já estava satisfeito na chegada**: o curador aplicou
+hoje o `NUCLEO.md` §5 e devolveu `OP-040` e `OP-041` de §4 para §1, com o evento e
+a fonte anotados no contrato da §4. Conferi no `ROADMAP` em vez de abrir linha
+redundante na `MESA` (teto de 12).
+
+**Passo 5-bis:** a §4 do `ROADMAP` não tem linha para o `IPR` — só `OP-039` (→
+`STV`, exceção) e `OP-046` (→ `CTB`). Nada a aceitar nem a recusar.
+
+**Não conta como ciclo sem ganho** (Artigo 7.4) nem consome tentativa (Artigo
+6.3): passe de consolidação é explicitamente isento.
+
+**Próxima ação, e não há alternativa a ela:** formalizar H1, H2 ou H4 com critério
+de morte, **ou encerrar o lab**. O backlog está vazio; não há item para escolher
+no lugar dessa decisão.
+
+**O que NÃO fiz, e por quê:** não rodei nenhum script — nem do lab, nem `--help`
+(regra de ouro; um diretor já sujou `pesquisa/dados/` assim). Não li dado bruto de
+`pesquisa/dados/`. Não emiti briefing nem proposta (o passe proíbe delegar). Não
+toquei `avancos.md` nem `hipoteses.md` (só mudam após confirmação). Não escrevi no
+`REGISTRY`/`brain` — nem no `ROADMAP.md`, porque a oportunidade deste ciclo é
+`defeito` e o destino dela é `DEFEITOS.md`. Não atendi um segundo lab: a exceção
+de dois labs exige resultado entregue não processado, e não havia nenhum.

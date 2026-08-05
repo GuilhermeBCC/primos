@@ -883,3 +883,177 @@ vem carimbado (3b) na origem, e o material elegível nunca foi examinado.
 deveria ter consumido uma decisão minha. Se o padrão se mantiver, vale considerar se o diretor
 deve registrar defeito de norma/registro no `ROADMAP` — que é fila de **pesquisa** — ou num canal
 próprio.
+
+---
+
+## 2026-08-05
+
+**Preflight:** `npm run research:preflight` passou — **26 ok | 4 avisos | 0 erros** no
+`verificar-loop`, e `6 ok | 0 avisos | 0 contradições` no `detectar-contradicoes`
+(REGISTRY 72 claims ✅, ROADMAP 51 OPs cada uma numa seção só). Uma execução, sem falha
+de ambiente. Os 4 avisos são as propostas históricas `P-001`…`P-004` do `MER` sem prefixo
+(§41), pré-existentes e declaradas "historicas: ok".
+
+**Freio estrutural:** labs criados **por mim** e ainda não inscritos = **0** (este log
+registra 0 criações em 8 despertares). Freio **não bloqueia** — (a) estava disponível hoje.
+
+**MESA (Passo 1a):** tabela "Abertas" **vazia** — nenhuma linha dirigida ao curador.
+Nada a responder. (Abri `M-001` hoje; ver decisão.)
+
+**Sondas devolvidas (Passo 1, item 7):** o diretório `_governanca/sondas/` **não existia**
+— `S-001` é a primeira sonda do projeto. Nada a colher.
+
+**Varredura §2 (Passo 1b):** a tabela está **vazia**. Nenhum lab tem OP correspondente
+em andamento; nada a fechar, nada a anotar, nada a mover para §3.
+
+**Varredura §4 (Passo 1c) — e é aqui que o despertar produziu movimento.**
+
+Quatro linhas em §4. Condição **(i) recusas escritas**: nenhuma das quatro tem uma única
+recusa registrada — o contrato de duas recusas não foi acionado em lugar nenhum, e não o
+invoquei. Condição **(ii) posse extinta** (`NUCLEO.md` §5, regra nova de 04/ago):
+
+| OP | lab destino | posse | evento / fonte | ação |
+|---|---|---|---|---|
+| `OP-039` | `STV` | **ativa** | `LABS-INSCRITOS.md`: 🟢 ativo; scheduler próprio rodando (`S1-311` READY) | não toquei |
+| `OP-040` | `IPR` | **EXTINTA** | linha `δ_k` arquivada em 03/ago — `LABS-INSCRITOS.md` + `estado.md` ("sem linha científica ativa") | **devolvida a §1** |
+| `OP-041` | `IPR` | **EXTINTA** | idem | **devolvida a §1** |
+| `OP-046` | `CTB` | **ativa** | 🟠 bloqueado pelo Artigo 7.6 (`P-ESC-001`), o que é *suspensão*, não arquivamento nem encerramento; nenhum dos 4 eventos do §5 ocorreu | não toquei |
+
+**`OP-040` e `OP-041` voltaram para §1**, com o evento e as **duas** fontes anotados em
+cada célula. Registro a distinção porque ela é o ponto da regra: **não é recusa** — o `IPR`
+nunca disse "não quero"; **deixou de haver dono**. O encaminhamento de 01/ago estava
+correto quando foi feito; o que mudou foi o mundo, em 03/ago.
+
+Acrescentei ao cabeçalho da §4 um **item 6** de contrato, apontando que o item 4 (duas
+recusas) **não é o único caminho de volta**. Sem isso, o contrato lido isoladamente
+continuaria dizendo que só recusa devolve — e foi essa leitura que manteve as duas presas
+sobre um dono que já tinha largado o objeto.
+
+**`OP-037`** (já em §1) recebeu anotação de estado pelo mesmo motivo: a posse do `TCG`/`δ_k`
+também se extinguiu, o que derruba o motivo **(ii)** da nota de 29/jul. **O motivo (i)
+continua de pé** — o critério 1 falha, porque a OP enuncia um vão bibliográfico e não uma
+hipótese. Isso é **formulação**, não informação: nenhuma sonda pode ir buscá-lo. Anotação
+de estado, **não decisão**.
+
+**Nenhum arquivo dentro de lab nenhum foi tocado.** Escrevi em `ROADMAP.md`, na `MESA.md`,
+em `sondas/` e neste log — e em nada mais.
+
+---
+
+### Passo 3 — avaliação obrigatória de uma OP SEM DONO, contra os 6 critérios
+
+Escolhi **`OP-027`** (*Espectro de elevação `X→X²` vs GUE, com os 3 controles do §27*).
+Motivo da escolha: é a primeira da fila de exame que **eu mesmo** fixei em 04/ago ao
+diagnosticar o viés de volume documental, é órfã de nascença (documento de planejamento de
+13/jul, não nasceu em lab) e **nunca foi examinada** em 8 despertares. Cumprir a fila que
+eu escrevi é o mínimo; despachá-la de novo em bloco seria repetir o defeito.
+
+**Portão do brain, por termo exato e não por tema (`LT-008`):** `GUE` → `C-043`
+("R_crivo = −0.034 (assinatura GUE)", ✅) e `C-051` ("Σ²(L) linear (não log) → não-GUE", ✅);
+`Odlyzko` → `C-042` (100K zeros, ✅, `formula_650_zeros.cpp`); `Berry`, `Keating`,
+`Hilbert`, `eleva`, `dilata` → **zero** ocorrências no `REGISTRY.md`. Retratações:
+**`R-07`** ("Gaps seguem GUE", mai/2026, motivo *"Σ²(L) linear, não log → Poisson × S₂"*).
+
+| # | critério | veredito | por quê |
+|---|---|:---:|---|
+| 1 | hipótese testável com critério de morte | **FALHA** | O enunciado é *"comparar estatística de espaçamento com os 100K zeros de Odlyzko"*. Comparar não é hipótese. E o objeto central — *"o espectro de elevação `X→X²`"* — **não está definido**: não se diz que operador, sobre que espaço, com que discretização, nem em que truncamento. Sem isso não há o que testar, e não dá para escrever *"isto seria falso se ___"*. A nota traz uma condição de artefato (*"se o sinal colapsa sob shuffle/jitter"*), que é um **controle**, não um critério de morte da hipótese |
+| 2 | poder discriminante contra as nulas **por construção** (`LT-001`/`LT-002`) | **FALHA, e é o critério que decide** | A pergunta do critério é literal: *a estatística poderia dar o mesmo valor num objeto aleatório de mesma estrutura de primeira ordem?* Para espaçamento GUE a resposta é **sim, por definição do ensemble** — uma matriz hermitiana aleatória da mesma classe de simetria entrega GUE exatamente. "Bater com GUE" é, como enunciado, uma afirmação de **potência discriminante nula**. Não é hipótese minha: é o mecanismo de **`R-07`**, retratada neste projeto por precisamente esta classe de leitura. Os 3 controles do §27 estão declarados e são o instrumento certo — mas a OP **pré-declara o desfecho negativo** (*"registrar e não promover"*) sem dizer o que contaria como positivo discriminante |
+| 3 | não duplica, não depende de coisa morta | **passa** | Não duplica: `C-043` é assinatura GUE do **crivo**, `C-051` é `Σ²(L)` de **gaps de primos**, `C-042` é o conjunto de zeros de Odlyzko — nenhum é o espectro de um mapa de dilatação `X→X²`. Não se apoia em retratado: `R-07` **nega** a leitura GUE para gaps, e esta OP não a invoca como apoio. `Berry`/`Keating`/`Hilbert` têm zero ocorrências no `REGISTRY` — ausência registrada, que **não** prova originalidade (§17). **Não é (3b):** o objeto não pertence a lab inscrito nenhum — é órfã do documento de 13/jul, e é por isso que foi escolhida |
+| 4 | é pesquisa, não engenharia | **passa** | Estatística espectral de um operador aritmético. Não há motor, performance nem GPU; §45.2 não se aplica |
+| 5 | tem dado ou ferramenta acessível | **FALHA parcial** | O lado do **alvo** existe e é sólido: os 100K zeros de Odlyzko estão em disco (`C-042`). O lado do **objeto** não existe: não há, no projeto, implementação do "espectro de elevação `X→X²`" — e ela não pode ser escrita antes que o critério 1 diga **o que** discretizar. A ferramenta está bloqueada pela mesma indefinição que trava o critério 1, não por falta de infraestrutura |
+| 6 | teto de recompensa declarado (Artigo 5) | **declarado** (não reprova) | Teto: **exploração numérica numa vizinhança com literatura ativa e densa** (Berry–Keating `H=xp`, correspondência quântica-caótica), nunca descoberta. A própria OP já veda a promessa do operador de Hilbert–Pólya (§16), e essa vedação está certa |
+
+**Veredito:** `OP-027` reprova nos critérios **1**, **2** e parcialmente no **5**.
+O destino natural é **(b)**, e o teste de (b) da reforma o confirma: o que falta é
+**formulação** — alguém precisa escrever qual operador é diagonalizado e contra que nulo
+a estatística discrimina —, e **não** informação que alguém pudesse ir buscar. Nenhuma
+sonda resolve isto; encomendar uma seria fingir que a indefinição é uma pergunta.
+
+**Não executei esse destino hoje** (uma decisão por despertar; a decisão do dia é outra e
+está abaixo). `OP-027` fica **intocada em §1** e é a candidata natural do próximo despertar,
+com o veredito já pronto acima. Registro assim, em vez de decidir duas coisas, porque o
+guardrail de uma decisão vale mais que a economia de um dia.
+
+---
+
+### Decisão do dia: `OP-040` → **(f) ENCOMENDAR SONDA**
+
+**O critério que decidiu: o 2, na sua forma determinista.**
+
+O caminho até aqui importa. A `OP-040` estava em §4 desde 01/ago com um diagnóstico
+explícito: *"passa em 1, 4, 5 e 6; critério 2 **não se aplica na forma estatística**; o
+critério 3 falha só pela posse do objeto"*. Hoje o critério 3 **caiu** — posse extinta. Pela
+leitura mecânica, ela passaria nos seis e o destino seria **(a) criar lab**, o primeiro do
+meu mandato, com o freio liberado. **Não criei, e o motivo não é cautela: é que o critério 2
+nunca tinha sido de fato avaliado.**
+
+A regra reformada de 04/ago fecha a saída que a avaliação de 01/ago usou — *afirmação
+determinista não escapa, só muda de forma: pergunte que fração do enunciado já é
+consequência elementar de algo conhecido*. Aplicada à `OP-040`:
+
+- **numerador** — `N_k(K(P,r)) = P!/((P−rk)!·(r!)^k·k!)` é identidade combinatória
+  elementar, já conferida **exata** em 21/21 células (`N-004`, `formulaMatchingOK = true`).
+  Informação **zero**;
+- **denominador** — teorema **publicado** (Greenhill–Isaev–McKay, CPC 30 (2021) 460–497,
+  `arXiv:1801.09813`), cujas hipóteses esta OP já verificou satisfeitas em fonte primária
+  (`cvGraus = 0` exato em 7/7 escalas ⟹ `‖Δ‖_∞ = 0`; `λ` = 0,29–0,69). Informação **zero**;
+- **a composição** é imediata.
+
+Ou seja: o enunciado inteiro é consequência de duas coisas já sabidas — o mesmo padrão que
+parou a `OP-038`, só que aqui as **duas** metades são grátis, não uma. A única quantidade
+genuinamente desconhecida é **se uma assintótica já vale nas escalas finitas onde as medidas
+existem**. Isso é pergunta binária, barata, e é exatamente o critério de morte que a própria
+OP pré-registrou em 29/jul.
+
+**Por que não (b):** o que falta **não é formulação**. A OP está formulada desde o registro,
+com o teste, as 7 escalas, os números-alvo e a tolerância de 10 % escritos. Falta
+**informação barata** — aritmética de planilha sobre números já em disco. Anotar "precisa
+amadurecer" seria a quarta ocorrência do modo de falha que a reforma diagnosticou.
+
+**Por que não (a):** um lab é a unidade errada para um cálculo que a própria OP descreve
+como *"aritmética de planilha sobre números já medidos, sem computação nova"*. Se a resposta
+couber num despertar, criar lab é montar governança em volta de meia página.
+
+**Por que não (c) ainda:** o critério de morte é claro, mas **não foi executado**.
+Descartar sem rodá-lo seria decidir por suposição.
+
+**Sonda `S-001`** — `_governanca/sondas/S-001-assintotica-gim-em-kneser.md`:
+
+| campo | conteúdo |
+|---|---|
+| **pergunta** (uma, binária) | a assintótica de GIM, avaliada em `K(P,r)` nas 7 escalas já contaminadas (`\|V\|` = 36/45/55/66 e 120/165/220), reproduz `⟨N_k(swap)⟩` medido na `IPR/N-004` §3/§4 dentro de **±10 %**, para `k = 3,4,5`? |
+| **critério de morte** | pré-registrado pela própria OP em 29/jul, **não inventado pela sonda**: erra > 10 % ⟹ a OP se descarta |
+| **custo** | ≤ 1 despertar do executor; zero computação nova |
+| **faixas** | **nenhuma limpa** — só escalas já contaminadas pela `N-004`. O holdout `n ∈ {80,100,120}` do `TCG_n` é outro objeto e está explicitamente vedado |
+| **destinatário** | executor, pela `MESA` `M-001`, prazo 2 despertares |
+
+**O que ela destrava, nos dois ramos:** erro > 10 % ⟹ **(c) descartar**, com motivo medido
+(o teorema é assintótico e não serve nessas escalas — a ressalva que o `L-003` item 4 já
+registrava); erro ≤ 10 % ⟹ critério 2 resolvido **por medida**, a régua é construível, e a
+OP volta à fila para **(a)** ou **(e)**. Em nenhum ramo ela volta ao limbo.
+
+As três proibições estão escritas dentro da sonda: **não promove nada** (o número não vira
+claim nem entra no `REGISTRY`), **não toca faixa limpa**, **não substitui exploração** (se
+exigir mais de um despertar, o executor deve devolver "não é sonda" — aí é briefing, e
+briefing é do diretor). Acrescentei uma quarta, específica: **não escrever nada dentro do
+`IPR`** — a `N-004` é insumo de leitura, e o lab está em passe de consolidação.
+
+**Sem recomendação de inscrição** (nenhum lab criado). **Sem escalada** ao dono hoje: as
+duas escalações abertas (`OP-045`, `OP-049`) seguem em §1 aguardando decisão dele, e nada
+mudou nelas.
+
+---
+
+### Observação ao relator (informação, não escalação)
+
+A regra de posse contingente (`NUCLEO.md` §5) foi aplicada hoje pela primeira vez e
+**funcionou como projetada**: devolveu duas OPs à fila elegível em um despertar, sem
+afrouxar nenhum critério. A fila de OPs **sem dono** passou de ~15 (quase todas do documento
+de 13/jul, com duas linhas cada) para ~17, agora com três delas densamente documentadas
+(`OP-037`, `OP-040`, `OP-041`). O laço fechado que o `NUCLEO.md` §0 descreve está aberto.
+
+O que **continua** sem solução é o insumo: nenhuma OP nova entrou na fila desde 04/ago, e o
+batedor não registrou nada. Não abro linha na MESA para ele hoje porque o teto de decisão é
+meu, não dele, e a fila **não** secou — tenho candidatas sem dono de sobra e uma já com
+veredito pronto (`OP-027`). Se no próximo despertar a §1 não tiver recebido nada de fora dos
+labs, aí sim a providência certa é uma linha dirigida ao batedor.

@@ -7,6 +7,7 @@ const { EventEmitter } = require("node:events");
 const test = require("node:test");
 
 const { api } = require("../brain.js");
+const { parseRegistryFile } = require("../lib/registry-parser.js");
 
 function callApi(method, pathname) {
   const req = new EventEmitter();
@@ -34,32 +35,57 @@ test("backend inicia sem qualquer artefato brain.db", () => {
   const dataDir = path.resolve(__dirname, "..", "obsidian", "data");
   const artifacts = fs
     .readdirSync(dataDir)
-    .filter((name) => name === "brain.db" || name.startsWith("brain.db."));
+    .filter((name) => /^brain\.db(?:[.-].*)?$/i.test(name));
   assert.deepEqual(artifacts, []);
 });
 
-test("status declara arquivos como armazenamento e migracao do grafo pendente", () => {
+test("status declara arquivos como armazenamento e projecao do grafo", () => {
   const { handled, response } = callApi("GET", "/api/brain/status");
   assert.equal(handled, true);
   assert.equal(response.status, 200);
   const body = JSON.parse(response.body);
   assert.equal(body.storage, "project-files");
   assert.equal(body.database, "removed");
-  assert.equal(body.graph, "migration-pending");
+  assert.equal(body.database_guard, "startup-and-preflight");
+  assert.equal(body.graph, "file-projection");
+  assert.equal(body.ownership_manifest, "research/migracao/propriedade.md");
 });
 
-test("grafo falha explicitamente enquanto a tarefa do frontend esta pendente", () => {
+test("grafo e projetado do REGISTRY sem banco ou arquivo estatico", () => {
   const { response } = callApi("GET", "/api/brain/graph");
-  assert.equal(response.status, 503);
+  assert.equal(response.status, 200);
   const body = JSON.parse(response.body);
-  assert.equal(body.error, "BRAIN_FILE_MIGRATION_PENDING");
-  assert.match(body.migration_task, /frontend_brain_files\/TAREFA\.md$/);
+  const registry = parseRegistryFile(path.resolve(__dirname, "..", "obsidian", "brain", "REGISTRY.md"));
+  assert.equal(body.meta.projection, true);
+  assert.equal(body.claims.length, registry.claims.length);
+  assert.equal(body.retractions.length, registry.retractions.length);
+  assert.equal(body.meta.stats.claims_confirmed, registry.claims.filter((claim) => claim.status === "CONFIRMED").length);
+  assert.equal(body.claims.find((claim) => claim.id === "C-046").status, "retracted");
 });
 
-test("API mutavel de claims permanece removida", () => {
-  const { response } = callApi("POST", "/api/brain/claims");
+test("toda API mutavel do brain permanece removida", () => {
+  for (const method of ["POST", "PUT", "PATCH", "DELETE"]) {
+    for (const route of ["/api/brain/claims", "/api/brain/retractions", "/api/brain/events"]) {
+      const { response } = callApi(method, route);
+      assert.equal(response.status, 410, `${method} ${route}`);
+      assert.equal(JSON.parse(response.body).error, "DATABASE_WRITE_API_REMOVED");
+    }
+  }
+});
+
+test("guard mutavel precede inclusive a rota SSE", () => {
+  const { response } = callApi("POST", "/api/brain/events");
   assert.equal(response.status, 410);
   assert.equal(JSON.parse(response.body).error, "DATABASE_WRITE_API_REMOVED");
+});
+
+test("propostas sao projetadas de PROPOSTA.md, sem proposal.json", () => {
+  const { response } = callApi("GET", "/api/brain/proposals");
+  assert.equal(response.status, 200);
+  const proposals = JSON.parse(response.body);
+  assert(proposals.length >= 3);
+  assert(proposals.every((proposal) => proposal.source === "obsidian-markdown"));
+  assert(proposals.some((proposal) => proposal.dir.startsWith("P-018_")));
 });
 
 test("rotas documentais continuam lendo arquivos do projeto", () => {
@@ -70,3 +96,10 @@ test("rotas documentais continuam lendo arquivos do projeto", () => {
   assert.match(body.content, /C-046/);
 });
 
+test("frontend nao contem escrita nem segunda fonte estatica do grafo", () => {
+  const html = fs.readFileSync(path.resolve(__dirname, "..", "obsidian", "index.html"), "utf8");
+  assert.doesNotMatch(html, /id=["']graph-data["']/);
+  assert.doesNotMatch(html, /\/api\/brain\/claims["']/);
+  assert.doesNotMatch(html, /data\/graph\.json/);
+  assert.match(html, /Erro na projeção canônica/i);
+});

@@ -2,21 +2,28 @@
  * Backend documental do Segundo Cérebro.
  *
  * O SQLite foi removido em 2026-08-04. As rotas que já liam arquivos continuam
- * disponíveis. A montagem do grafo a partir dos arquivos canônicos está
- * registrada em obsidian/engenharia/frontend_brain_files/TAREFA.md.
+ * disponíveis. O grafo é montado em memória a partir das fontes autorizadas;
+ * projeções persistidas são apenas derivados descartáveis.
  */
 
 const fs = require("fs");
 const path = require("path");
+const { buildGraph } = require("./research/ferramentas/projetar");
+const { assertNoRetiredDatabaseArtifacts } = require("./research/ferramentas/artefatos-aposentados");
 
 const BRAIN_DIR = path.join(__dirname, "obsidian", "brain");
 const MIGRATION_TASK = "obsidian/engenharia/frontend_brain_files/TAREFA.md";
+const RESEARCH_ROOT = path.join(__dirname, "research");
 const AUTHORITATIVE_FILES = [
   "obsidian/brain/REGISTRY.md",
   "obsidian/brain/ROADMAP.md",
   "obsidian/brain/.research/STATE.md",
   "obsidian/brain/.research/RETRACTIONS.md",
+  "research/migracao/propriedade.md",
+  "research/evidencias/**",
 ];
+
+assertNoRetiredDatabaseArtifacts(__dirname);
 
 let sseClients = [];
 
@@ -58,15 +65,52 @@ function scanMarkdown(dir, predicate, baseDir = BRAIN_DIR) {
   return docs;
 }
 
+function readProposals() {
+  const proposalsDir = path.join(BRAIN_DIR, "propostas");
+  if (!fs.existsSync(proposalsDir)) return [];
+  const proposals = [];
+  for (const entry of fs.readdirSync(proposalsDir, { withFileTypes: true })) {
+    if (!entry.isDirectory() || entry.name.startsWith(".")) continue;
+    const proposalPath = path.join(proposalsDir, entry.name, "PROPOSTA.md");
+    if (!fs.existsSync(proposalPath)) continue;
+    const content = fs.readFileSync(proposalPath, "utf8");
+    const title = content.match(/^#\s+(.+)$/m)?.[1]?.trim() || entry.name;
+    const status = content.match(/^\*\*Status:\*\*\s*(.+)$/mi)?.[1]?.trim() || "nao informado";
+    const declaredType = content.match(/^\*\*Tipo:\*\*\s*(.+)$/mi)?.[1]?.trim() || "proposta";
+    proposals.push({
+      dir: entry.name,
+      path: `propostas/${entry.name}/PROPOSTA.md`,
+      type: /retrata/i.test(`${title} ${declaredType}`) ? "retraction" : "proposal",
+      text: title,
+      detail: status,
+      status,
+      source: "obsidian-markdown",
+    });
+  }
+  return proposals.sort((left, right) => left.dir.localeCompare(right.dir));
+}
+
 function api(req, res, url) {
   const route = url.pathname;
+
+  if (route.startsWith("/api/brain/") && ["POST", "PUT", "PATCH", "DELETE"].includes(req.method)) {
+    sendJson(res, 410, {
+      error: "DATABASE_WRITE_API_REMOVED",
+      message: "Alterações no brain exigem o fluxo de proposta e edição aprovada dos arquivos canônicos.",
+      migration_task: MIGRATION_TASK,
+    });
+    return true;
+  }
 
   if (route === "/api/brain/status" && req.method === "GET") {
     sendJson(res, 200, {
       storage: "project-files",
       database: "removed",
-      graph: "migration-pending",
-      migration_task: MIGRATION_TASK,
+      database_guard: "startup-and-preflight",
+      graph: "file-projection",
+      migration: "controlled-coexistence",
+      research_root: "research",
+      ownership_manifest: "research/migracao/propriedade.md",
       authoritative_files: AUTHORITATIVE_FILES,
     });
     return true;
@@ -88,12 +132,15 @@ function api(req, res, url) {
   }
 
   if (route === "/api/brain/graph" && req.method === "GET") {
-    sendJson(res, 503, {
-      error: "BRAIN_FILE_MIGRATION_PENDING",
-      message: "O brain.db foi removido; o grafo ainda precisa ser derivado dos arquivos canônicos.",
-      migration_task: MIGRATION_TASK,
-      authoritative_files: AUTHORITATIVE_FILES,
-    });
+    try {
+      sendJson(res, 200, buildGraph({ projectRoot: __dirname }));
+    } catch (error) {
+      sendJson(res, 500, {
+        error: "BRAIN_FILE_PROJECTION_FAILED",
+        message: error.message,
+        authoritative_files: AUTHORITATIVE_FILES,
+      });
+    }
     return true;
   }
 
@@ -103,6 +150,13 @@ function api(req, res, url) {
     const docs = scanMarkdown(
       BRAIN_DIR,
       (name, content) => !["REGISTRY.md", "CLAIMS.md"].includes(name) && content.includes(id),
+    );
+    docs.push(
+      ...scanMarkdown(
+        path.join(RESEARCH_ROOT, "evidencias"),
+        (_name, content) => content.includes(id),
+        __dirname,
+      ),
     );
     const indexes = new Set(["timeline.md", "state.md", "roadmap.md", "readme.md"]);
     docs.sort((a, b) => {
@@ -117,21 +171,7 @@ function api(req, res, url) {
   }
 
   if (route === "/api/brain/proposals" && req.method === "GET") {
-    const proposalsDir = path.join(BRAIN_DIR, "propostas");
-    const proposals = [];
-    if (fs.existsSync(proposalsDir)) {
-      for (const entry of fs.readdirSync(proposalsDir, { withFileTypes: true })) {
-        if (!entry.isDirectory() || entry.name.startsWith(".")) continue;
-        const jsonPath = path.join(proposalsDir, entry.name, "proposal.json");
-        if (!fs.existsSync(jsonPath)) continue;
-        try {
-          proposals.push({ dir: entry.name, ...JSON.parse(fs.readFileSync(jsonPath, "utf8")) });
-        } catch {
-          // Proposta malformada é ignorada nesta rota legada; o preflight é o gate canônico.
-        }
-      }
-    }
-    sendJson(res, 200, proposals);
+    sendJson(res, 200, readProposals());
     return true;
   }
 
@@ -150,17 +190,9 @@ function api(req, res, url) {
   if (route === "/api/brain/find-doc" && req.method === "GET") {
     const name = path.basename(url.searchParams.get("name") || "");
     const docs = scanMarkdown(BRAIN_DIR, (entryName) => entryName === name);
+    docs.push(...scanMarkdown(RESEARCH_ROOT, (entryName) => entryName === name, __dirname));
     if (docs.length === 0) sendJson(res, 404, { error: "Not found" });
     else sendJson(res, 200, docs[0]);
-    return true;
-  }
-
-  if (route.startsWith("/api/brain/") && ["POST", "PUT", "PATCH", "DELETE"].includes(req.method)) {
-    sendJson(res, 410, {
-      error: "DATABASE_WRITE_API_REMOVED",
-      message: "Alterações no brain exigem o fluxo de proposta e edição aprovada dos arquivos canônicos.",
-      migration_task: MIGRATION_TASK,
-    });
     return true;
   }
 

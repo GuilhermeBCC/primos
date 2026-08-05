@@ -13,6 +13,56 @@ declara a **estrutura abstrata** — porque é ela que transfere, não o caso.
 
 ---
 
+## Índice — 21 lições, agrupadas por armadilha
+
+> **Acrescentado em 2026-08-05** (passe de consolidação do `IPR`). Este arquivo é
+> **leitura obrigatória a cada despertar** e chegou a 1094 linhas: é o maior custo
+> de contexto recorrente do loop inteiro, maior que qualquer arquivo de lab. O
+> índice existe para que o diretor **localize** a lição relevante ao que vai
+> despachar e leia o corpo dela, em vez de varrer o arquivo — ou, pior, de pular a
+> leitura e reencenar o erro. **Nada foi removido nem reescrito.**
+>
+> **Verificação de duplicação feita neste passe, e o resultado é "não fundir":**
+> `LT-011` × `LT-018` (a segunda declara explicitamente que é defeito de
+> **rotulagem**, não do **estimador do centro**, e cita a primeira), `LT-002` ×
+> `LT-016` (a segunda é a ressalva de execução da primeira, citada por nome no
+> `IPR`), `LT-003` × `LT-019` (a segunda é um domínio específico, com custo próprio
+> de outro lab) e `LT-001` × `LT-007` (evidência × contagem de graus de liberdade).
+> Fundir qualquer par destes apagaria um custo real medido. A única fusão legítima
+> já foi feita: `LT-004` → `LT-002`, em 03/ago.
+
+| id | a regra em uma linha | origem |
+|---|---|:--:|
+| **Nulo, e o que conta como evidência contra ele** ||
+| `LT-001` ⭐ | ajuste bom não é evidência — o teste é a nula | `MER` |
+| `LT-002` ⭐ | condicione o nulo a tudo que ele consegue casar; meça o resíduo | `IPR` |
+| `LT-011` ⭐ | razão contra a **média** de um nulo assimétrico está enviesada por construção | `IPR` |
+| `LT-012` ⭐ | triagem: ponha o **ensemble** no lugar do objeto real e veja se ainda separa | `IPR` |
+| `LT-013` ⭐ | célula de controle se **constrói**; recortar o domínio não a produz | `IPR` |
+| `LT-015` ⭐ | variável nomeada como mecanismo tem de **ordenar** o efeito — dois extremos não a elegem | `IPR` |
+| `LT-016` ⭐ | nulo que ganha **uma** restrição ganha várias — declare o que ela arrasta junto | `IPR` |
+| **O objeto medido não é o objeto que você pensa medir** ||
+| `LT-003` ⭐ | erro semântico é invisível a controle estatístico | `STV` |
+| `LT-010` ⭐ | contraste medido numa ordem não se estende à seguinte — declare em que `k` mediu | `IPR` |
+| `LT-018` ⭐ | limiar constante só é honesto se o **valor neutro** for constante | `SCH` |
+| `LT-019` ⭐ | medida fora do **domínio** em que a cota é enunciada não é evidência sobre a cota | `CTB` |
+| `LT-021` ⭐ | imprima a distribuição do **ingrediente**: regularidade em estrato degenerado é identidade | `STV` |
+| **Pré-registro, asserção e o que o "PASSOU" cobre** ||
+| `LT-005` | red team que falha é **resultado** — não reciclar a métrica | `STV` |
+| `LT-007` ⭐ | ajuste saturado não é fórmula — conte features contra pontos | `STV` |
+| `LT-014` ⭐ | `N/N PASS` cobre só o que entra na **asserção**; variável calculada e não testada vale zero | `STV` |
+| `LT-017` ⭐ | o **orçamento de amostragem** é parâmetro livre do pré-registro — declare-o | `IPR` |
+| **Higiene de execução, nomes e registro** ||
+| `LT-006` | nome de métrica se confere **no código**, não na proposta | `MER` |
+| `LT-008` ⭐ | precedência se busca também no `REGISTRY` interno, por **termo técnico exato** | `STV` |
+| `LT-009` ⭐ | sem checkpoint por escala, timeout vira **zero** informação | `IPR` |
+| `LT-020` ⭐ | `status: falhou` é um campo, não uma medida — **leia o disco** antes de acreditar | `IPR` |
+| `LT-004` | *absorvida por `LT-002`* (03/ago) — cabeçalho mantido para não quebrar referências | — |
+
+⭐ = lição que já custou uma retratação, uma proposta ou um ciclo inteiro a algum lab.
+
+---
+
 ## LT-001. Ajuste bom não é evidência — o teste é a nula ⭐
 
 **Origem:** `MER`, veredito de `MER-P-004` (2026-07-26).
@@ -984,6 +1034,25 @@ log e pular a nota. O executor continua sendo quem escreve a nota, e a separaç�
 muda — o que muda é que o redespacho vira redação de custo quase zero em vez de re-execução. E
 não confundir com reinterpretar veredito (Artigo 2.3): aqui não há veredito nenhum, há uma
 tarefa de exploração cujo artefato não foi escrito.
+
+**[Apêndice de 2026-08-05 — a mesma estrutura fora de `status`: o CRITÉRIO DE MORTE que
+disparou não arquiva o item sozinho.]** Origem: `IPR`, passe de consolidação. Um candidato de
+backlog pode trazer, escrita por quem o registrou, a condição exata que o mata — o `D-004` do
+`IPR` dizia *"se o `B-006` der o desfecho 1, este candidato morre com ele"*. O gatilho disparou
+**noutro documento** (a nota, depois o arquivamento da linha em `N-008`), e nada volta ao
+backlog para virar a chave: o item continua listado como candidato, com classe e custo
+estimado, indistinguível de um vivo. **Medido:** o `direcoes.md` do `IPR` exibia **4
+candidatos** e tinha **0** vivos — `D-001` resolvido em 29/jul, `D-002` e `D-004` mortos desde
+03/ago pelos próprios critérios, `D-003` explicitamente não delegável sem o dono. *Custo real:*
+zero até aqui, e é por isso que está registrado — a fila aparentava agenda por dois ciclos, e a
+decisão que o lab de fato devia estar tomando (formalizar `H1`/`H2`/`H4` **ou encerrar o lab**)
+ficava escondida atrás de uma lista que parecia cheia. *Custo se passasse:* um briefing gasto
+ressuscitando um candidato morto — que, aqui, seria reabrir por via oblíqua uma linha arquivada
+por medida. **Teste mínimo, no mesmo espírito do anterior:** ao ler um backlog, para cada item
+com condição de morte escrita, confira **a fonte que o gatilho tocaria** (a nota, o veredito, o
+`LABS-INSCRITOS.md`) antes de tratá-lo como candidato — e, se disparou, marque no backlog **no
+mesmo ciclo**. Vale para todo lab com `direcoes.md`; o `STV` já faz isso bem (marcou a `D-003`
+*"morta na forma enunciada"* no mesmo ciclo em que o pré-requisito foi refutado).
 
 ## LT-021. Imprima a distribuição do INGREDIENTE sobre o conjunto medido — regularidade num estrato degenerado é identidade, não sinal ⭐
 

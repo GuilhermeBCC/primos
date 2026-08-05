@@ -2,9 +2,9 @@
 
 ## Status
 
-**PENDENTE** — o backend SQLite foi removido em 2026-08-04. Ate esta tarefa ser
-concluida, `GET /api/brain/graph` responde `503 BRAIN_FILE_MIGRATION_PENDING`;
-as rotas documentais de leitura continuam funcionando.
+**CONCLUIDA em 2026-08-04** — o frontend e o backend leem a projecao documental
+em memoria. `GET /api/brain/graph` usa o parser canonico, falha de modo fechado e
+nao depende de banco, WAL, backup ou reindexacao persistente.
 
 ## Objetivo
 
@@ -60,11 +60,12 @@ compartilhada obrigatoria; nao criar um segundo parser no frontend.
 
 ## Entregaveis
 
-1. adaptador de leitura dos arquivos e testes;
-2. endpoint de grafo migrado;
-3. frontend ajustado para erro/estado vazio e schema final;
-4. remocao do `503` temporario de `brain.js`;
-5. documentacao de operacao sem referencias ativas ao SQLite.
+1. `research/ferramentas/projetar.js`: adaptador de leitura e projecao derivada;
+2. endpoint de grafo migrado para a projecao documental em memoria;
+3. frontend sem fallback silencioso para `graph.json` ou grafo inline obsoleto;
+4. rotas mutaveis bloqueadas antes de qualquer endpoint especifico;
+5. testes de integracao e bloqueio contra o reaparecimento de `brain.db`;
+6. propostas projetadas diretamente dos arquivos `PROPOSTA.md`.
 
 ## Pendencia documental protegida
 
@@ -75,6 +76,6 @@ reintroduzir o banco enquanto a documentacao aguarda.
 
 ## Definition of Done
 
-A tarefa termina somente quando o frontend funciona a partir de um clone limpo
-sem `.db`, as contagens batem com o parser canonico, as rotas mutaveis continuam
-bloqueadas e os testes de regressao passam.
+A tarefa foi encerrada quando o frontend passou a funcionar a partir dos
+arquivos, as contagens passaram a vir do parser canonico, as rotas mutaveis
+permaneceram bloqueadas e os testes de regressao passaram.

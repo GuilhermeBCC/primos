@@ -1388,3 +1388,80 @@ O `RETRACTIONS.md` traz `# Taxa de sobrevivência Red Team: 8/35 = 23%` e
 de claim no `REGISTRY` e 13 retratações, os dois números estão **obsoletos**.
 Contador que não é atualizado vira afirmação falsa por omissão — ou se atualiza
 junto com a linha nova, ou se remove.
+
+---
+
+## 47. Arquitetura `research/`: Convivência, Contexto e Isolamento
+
+> Regra adicionada em 2026-08-04 por aprovação explícita do Guilherme. A pasta
+> `research/` introduz a arquitetura documental nova sem reescrever em massa o
+> legado de `obsidian/`.
+
+### 47.1 Uma entidade, uma origem
+
+Antes de ler ou integrar entidade coberta pela migração, consultar
+`research/migracao/propriedade.md`:
+
+- `legado`, `preparada` ou `validada`: `obsidian/` continua autoritativo;
+- `migrada`, `legado_projetado` ou `encerrada`: `research/` é autoritativo;
+- é proibido escrever a mesma entidade nos dois lados;
+- projeção, índice, HTML ou snapshot derivado nunca substitui a fonte indicada no
+  manifesto.
+
+Entidade ausente do manifesto permanece legada. Alterar a fase de propriedade não
+promove rigor, originalidade, claim ou retratação.
+
+### 47.2 Papéis obrigatoriamente separados
+
+1. **`montador-contexto`**: único papel de tarefa autorizado a percorrer o projeto
+   completo. Resolve a propriedade, seleciona fontes, registra conflitos, hashes,
+   exclusões e referências não resolvidas. Não pesquisa, conclui, executa ou integra.
+2. **`agente-cientifico`**: recebe somente o bundle congelado da tarefa, trabalha
+   dentro de `research/tarefas/T-NNN/` e escreve apenas na `outbox/`. Não procura
+   contexto adicional nem altera o projeto.
+3. **`revisor-integrador`**: valida classificação, evidência, hashes e conclusão;
+   integra uma transição canônica ou escala ao dono. Não corrige silenciosamente o
+   experimento nem muda critérios depois do resultado.
+
+A segregação não substitui os gates de aprovação humana das §§41–42.
+
+### 47.3 Contrato de tarefa
+
+Toda tarefa nova da arquitetura fica em `research/tarefas/T-NNN/` e contém:
+
+- `tarefa.md` e eventos Markdown append-only com cadeia de hashes;
+- `lease/` para posse temporária e recuperação após expiração;
+- `bundle/` com `tarefa.md`, `papel.md`, `instrucoes.md`, `contexto.md`,
+  `prova-contexto.md`, `manifesto.md` e `arquivos/`;
+- `outbox/` como única superfície de escrita do agente científico.
+
+O montador não pode truncar contexto silenciosamente. Acima do limite configurado
+(padrão: 1.000.000 bytes textuais), a montagem falha e exige decomposição explícita.
+Fonte crítica ausente, hash divergente, conflito de propriedade ou referência não
+resolvida bloqueia a execução.
+
+### 47.4 Classificação científica
+
+Documentos novos seguem os vocabulários canônicos em `research/taxonomia/` e os
+contratos em `research/schemas/`. Separar sempre:
+
+- `tipo_documento` e `tipo_enunciado`;
+- método/modo de sustentação;
+- estado epistemológico, estado da prova e estado da execução;
+- rigor R0–R4;
+- originalidade, publicação e ciclo documental.
+
+`PASSOU` é estado de execução, não confirmação de claim. Estudo, simulação e
+benchmark produzem evidência, não demonstração formal. `fato_cientifico` e
+`descoberta` são rótulos derivados e não podem ser declarados manualmente.
+
+### 47.5 Armazenamento e projeções
+
+- Markdown + YAML + Wikilinks são persistência canônica da camada nova.
+- `brain.db`, WAL, SHM, backups SQLite e scripts de sincronização permanecem
+  proibidos.
+- Consumidores usam leitura direta ou projeção efêmera/reconstruível.
+- `research/projecoes/` é somente saída gerada e pode ser apagada/reconstruída sem
+  perda científica.
+- Git local é o mecanismo de recuperação nesta etapa; proteção fora da máquina
+  permanece pendente.

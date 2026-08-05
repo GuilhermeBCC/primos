@@ -17,3 +17,4 @@ Append-only. Protocolo: `research/governanca/protocolos/historico-de-arquivo.md`
 | # | data | papel | origem | tipo_mudanca | motivo | digest_depois |
 |--:|------|-------|--------|--------------|--------|---------------|
 | 1 | 2026-08-04 | arquiteto | DEC-001 | criacao | criado no lote inicial da camada research/, conforme a decisao DEC-001 de convivencia controlada | c332dc2c591d |
+| 2 | 2026-08-05 | arquiteto | redistribuicao-agents-05ago | extensao | faltavam portao de precedencia, criterio de morte no bundle e regra de nao truncar, que estavam dispersos no AGENTS.md | 058c23439a69 |

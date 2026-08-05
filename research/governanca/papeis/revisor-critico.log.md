@@ -17,3 +17,4 @@ Append-only. Protocolo: `research/governanca/protocolos/historico-de-arquivo.md`
 | # | data | papel | origem | tipo_mudanca | motivo | digest_depois |
 |--:|------|-------|--------|--------------|--------|---------------|
 | 1 | 2026-08-05 | arquiteto | adicao-arquitetural-05ago | criacao | merito e conformidade eram julgados pelo mesmo papel; faltava quem atacasse a conclusao | ddc909b4772d |
+| 2 | 2026-08-05 | arquiteto | redistribuicao-agents-05ago | extensao | gate de tautologia, hierarquia de evidencia e classes de retratacao migraram do AGENTS.md para o papel que os aplica | 34f86f3f023d |

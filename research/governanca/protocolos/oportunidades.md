@@ -23,6 +23,40 @@ a tarefa em curso: registra-se e segue.
 **Quem detecta não decide se vale.** Essa separação é o que impede a fila de virar agenda
 própria de quem escreve nela.
 
+## 1-bis. Gatilhos de detecção
+
+Detectar não é esperar a ideia aparecer. Estes são os gatilhos que, historicamente, deram
+resultado neste projeto — quando um disparar, registre, mesmo no meio de outra coisa.
+
+**Coincidência numérica.** Um número aparece em dois contextos independentes; um algoritmo
+converge para valor "bonito" (inteiro, fração simples, raiz); duas frentes produzem o mesmo
+padrão. Registre **antes** de julgar se é coincidência — julgar primeiro é como se perde.
+
+**Anomalia estrutural.** Estrutura que se repete em escala diferente sem previsão;
+simplificação que remove informação e melhora o resultado; bug que revela algo que funciona
+melhor. Erro produtivo é oportunidade, não constrangimento.
+
+**Adjacência não explorada.** Áreas que tocam o problema por um lado diferente do óbvio:
+teoria de números → geometria algébrica; distribuição de primos → matrizes aleatórias;
+crivos → teoria da informação; aritmética modular → representações; cascatas
+multiplicativas → física estatística; primalidade → complexidade; fórmulas exatas →
+análise funcional. Ao registrar, diga **por que ainda não foi explorada** — em geral é o
+dado mais informativo da linha.
+
+**Resultado negativo bem-feito.** Refutação pré-registrada revela a pergunta melhor com
+mais frequência do que confirmação. Ao fechar uma linha por critério de morte, a pergunta
+que sobrou é candidata natural a oportunidade.
+
+**Pergunta não óbvia.** Ao terminar uma tarefa com sinal positivo, force três perguntas que
+não sejam o próximo passo lógico, sendo ao menos uma de outro domínio. Prefira as que geram
+predição testável às filosóficas. Se as três saírem óbvias, o registro honesto é *"estou
+preso em padrões conhecidos"* — e isso também é informação sobre o estado da linha.
+
+**Disciplina do especulativo.** Especulação sem limite vira lixo e some. Cada item nasce com
+uma frase de hipótese, uma de por que pode funcionar e uma de teste mínimo. Não cabe nisso,
+não está pronto para virar oportunidade. Nenhuma especulação vira código sem decisão do
+dono.
+
 ## 2. Tipagem — antes de qualquer coisa
 
 > Se o desfecho ideal for **uma edição em documento do projeto**, não é `pesquisa`.

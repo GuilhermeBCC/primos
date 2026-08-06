@@ -44,6 +44,18 @@ lexicais seguras, e uma referência a `research/migracao/MAPEAMENTO-LEGADO.md` e
 `PROTOCOLO-DE-CONVIVENCIA.md` §5 — **arquivo que não existe**. Nenhuma oportunidade
 anterior sobre o tema: esta fila começa aqui.
 
+## Evidência nova — 05/ago
+
+O mapa que faltava foi levantado a partir do corpus real e gravado em
+[[research/migracao/MAPEAMENTO-LEGADO.md]] (`em_revisao`, cobre 682 dos 1266 arquivos).
+Ele **não substitui** esta oportunidade: decide-se ainda o que fazer com
+`aliases-legado.md`, que continua mapeando vocabulário inexistente.
+
+O levantamento mediu algo que reforça a urgência: **o termo legado não determina o tipo
+canônico em 61 % do corpus**. Só 163 de 682 arquivos (24 %) convertem pelo rótulo.
+`resultado`, o termo mais comum, tem 159 ocorrências e **33 %** de concordância — ele
+cobre simultaneamente saída de execução, análise e validação contra critério.
+
 ## Decisão
 
 <!-- preenchido pelo dono: aceita | recusada, com motivo e data -->

@@ -12,13 +12,16 @@ atualizado_em: 2026-08-06
 **Gerado por** `node research/ferramentas/oportunidades.js fila`. Não editar à mão:
 divergência entre esta projeção e os documentos é defeito da projeção.
 
-Total: 1.
+Total: 4.
 
 ## Aguardando decisão do dono
 
 | ID | tipo | estado | origem | criada | documento |
 |:--:|:----:|:------:|--------|:------:|-----------|
 | OP-001 | `defeito` | aberta | auditoria de arquitetura, 05/ago | 2026-08-05 | [[research/oportunidades/OP-001-aliases-legado-mapeia-vocabulario-ingles-ausente-do-legado-r]] |
+| OP-002 | `registro` | aberta | inventario sato_tate, 05/ago | 2026-08-05 | [[research/oportunidades/OP-002-lab-c7-paley-modular-citado-por-5-documentos-nao-existe]] |
+| OP-003 | `registro` | aberta | inventario sato_tate, 05/ago | 2026-08-05 | [[research/oportunidades/OP-003-duas-causas-distintas-para-o-mesmo-sobreajuste-de-w3]] |
+| OP-004 | `defeito` | aberta | inventario sato_tate, 05/ago | 2026-08-05 | [[research/oportunidades/OP-004-detector-de-tautologia-nao-avalia-p-nao-primo]] |
 
 ## Aceitas
 

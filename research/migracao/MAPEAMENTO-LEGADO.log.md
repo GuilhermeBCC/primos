@@ -18,3 +18,5 @@ Append-only. Protocolo: `research/governanca/protocolos/historico-de-arquivo.md`
 |--:|------|-------|--------|--------------|--------|---------------|
 | 1 | 2026-08-05 | arquiteto | inventario de migracao, 05/ago | criacao | PROTOCOLO-DE-CONVIVENCIA referenciava este arquivo desde 04/ago e ele nao existia; aliases-legado cobre vocabulario ingles ausente do corpus real | 80153a38df74 |
 | 2 | 2026-08-05 | arquiteto | inventario de migracao, 05/ago | extensao | corpus subiu de 682 para 982 arquivos lidos; ambiguidade caiu de 61 para 54 por cento e apareceu o padrao dos prefixos de derivacao | 72732fdaa76b |
+| 3 | 2026-08-05 | arquiteto | inventario de migracao, 05/ago | extensao | inventario fechado em 1266 arquivos com auditoria de cobertura zerada; documento sai de em_revisao para ativo | 4336064ab6cf |
+| 4 | 2026-08-05 | arquiteto | inventario de migracao, 05/ago | correcao | tabela de ambiguos e contagem do andaime tinham ficado com numeros da rodada anterior apos o fechamento do inventario | 9f3c1ede072b |

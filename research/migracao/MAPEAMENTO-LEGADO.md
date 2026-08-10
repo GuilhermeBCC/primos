@@ -1,7 +1,7 @@
 ---
 id: research.migracao.mapeamento-legado.v1
 tipo_documento: governanca.norma
-estado_documental: em_revisao
+estado_documental: ativo
 autoria: Guilherme Farias Lima
 criado_em: 2026-08-05
 atualizado_em: 2026-08-05
@@ -26,42 +26,54 @@ usa** (`termo_legado`) junto do `tipo_documento` canônico proposto.
 
 | medida | valor |
 |---|--:|
-| documentos inventariados por leitura | **982** |
-| classificados por regra determinística (andaime do loop) | 139 |
+| universo `.md` em `obsidian/` | 1266 |
+| classificados individualmente | **1218** |
 | resolvidos por ponteiro (`labs_archive`) | 84 |
-| **total resolvido** | **1205** de 1266 |
-| termos legados distintos | **193** |
-| termos seguros (≥85 % de concordância, n≥3) | 37 termos, **304** arquivos |
-| termos ambíguos (<85 %, n≥3) | 29 termos, **534** arquivos |
-| cauda (n<3) | 127 termos, 144 arquivos |
+| **sem classificação** | **0** |
+| registros que não casam com arquivo | 0 |
+| termos legados distintos | **220** |
+| termos seguros (≥85 % de concordância, n≥3) | 37 termos, **393** arquivos |
+| termos ambíguos (<85 %, n≥3) | 36 termos, **660** arquivos |
+| cauda (n<3) | 147 termos, 165 arquivos |
 
-Faltam **98** arquivos, em fatias pequenas: `mertens` (20), `inevitabilidade` (18),
-`_governanca` (12), `informacao_crivo_gaps` (11), `engenharia` (13), `artigos` (8) e
-labs menores. Esta tabela será revista quando fecharem.
+**Inventário completo.** Auditoria final conferiu cada `.md` do legado contra os registros:
+nenhum arquivo ficou sem classificação e nenhum registro aponta para arquivo inexistente.
+
+Distribuição sobre os 1218 classificados:
+
+| eixo | distribuição |
+|---|---|
+| população | científico 768 · operacional 296 · morto 96 · espinha 58 |
+| destino | migrar 670 · não 285 · talvez 263 |
+| confiança | alta 797 · média 295 · baixa 126 |
 
 ## 2. O achado que governa a migração
 
 > **O termo legado não determina o tipo canônico em 54 % do corpus.**
 
-Só 304 dos 982 arquivos lidos (31 %) podem ser convertidos pelo rótulo. Isso **não** é
-falha dos classificadores — é a medida do defeito que a arquitetura nova existe para
-corrigir.
+Só 393 dos 1218 arquivos (32 %) podem ser convertidos pelo rótulo. Isso **não** é falha dos
+classificadores — é a medida do defeito que a arquitetura nova existe para corrigir.
 
-O caso central é `resultado`, o termo mais comum do legado, com **196 arquivos** e apenas
+O caso central é `resultado`, o termo mais comum do legado, com **200 arquivos** e apenas
 38 % de concordância. Classificadores independentes o distribuíram assim:
 
 | tipo canônico | n | o que significa |
 |---|--:|---|
-| `estudo.registro_execucao` | ~75 | o que a execução produziu |
+| `estudo.registro_execucao` | 76 | o que a execução produziu |
+| `estudo.relatorio` | 56 | a análise daquilo |
 | `avaliacao.relatorio_validacao` | 55 | o teste contra critério pré-registrado |
-| `estudo.relatorio` | 52 | a análise daquilo |
-| outros | ~14 | — |
+| outros | 13 | — |
 
-São três autoridades epistêmicas diferentes sob uma palavra só. É exatamente por isso que
-`PASSOU` virava "confirmado" no registro antigo: o vocabulário não tinha onde escrever a
-diferença.
+Três autoridades epistêmicas distintas, quase empatadas, sob uma palavra só. Um segundo
+caso com a mesma anatomia apareceu no fechamento: **`nota`** (19 arquivos, 37 %) —
+`estudo.registro_execucao`, `sintese.nota_tecnica` e `avaliacao.relatorio_validacao`
+disputam, porque "nota" no legado designava o **lugar** onde se escrevia, não o que se
+escrevia.
 
-O segundo caso é `prova`. Numa varredura dos 90 arquivos `prova_*` de um único lab,
+É exatamente por isso que `PASSOU` virava "confirmado" no registro antigo: o vocabulário
+não tinha onde escrever a diferença.
+
+O terceiro caso é `prova`. Numa varredura dos 90 arquivos `prova_*` de um único lab,
 **4 eram `formal.prova`**; 71 eram `formal.derivacao` e 15 `formal.rascunho_demonstracao`.
 O prefixo era enganoso em 96 % dos casos.
 
@@ -115,7 +127,7 @@ legado já distinguia bem — o problema não é o legado inteiro, são termos e
 
 O andaime operacional do loop descontinuado — `estado`, `fila`, `diario`, `direcoes`,
 `avancos`, `template`, `readme`, `indice` — foi classificado por regra determinística
-(175 arquivos, sem julgamento) e **não migra**. Ver §4 do
+(138 arquivos, sem julgamento) e **não migra**. Ver §4 do
 [[research/governanca/PROTOCOLO-DE-CONVIVENCIA.md]]: a unidade de corte é a linhagem.
 
 ## 4. Termos que exigem julgamento
@@ -124,22 +136,24 @@ Conversão automática destes é **proibida**. Cada arquivo precisa ser aberto e
 
 | termo legado | n | tipo dominante | concordância | disputantes |
 |---|--:|---|--:|---|
-| `resultado` | 196 | `estudo.registro_execucao` | **38%** | `avaliacao.relatorio_validacao` 55, `estudo.relatorio` 52 |
-| `prova` | 61 | `formal.derivacao` | **72%** | `avaliacao.relatorio_validacao` 10, `formal.prova` 6 |
-| `analise` | 43 | `sintese.nota_tecnica` | **33%** | `formal.derivacao` 6, `estudo.relatorio` 5 |
-| `teoria` | 30 | `formal.modelo_teorico` | **80%** | `formal.definicoes` 3 |
+| `resultado` | 200 | `estudo.registro_execucao` | **38%** | `estudo.relatorio` 56, `avaliacao.relatorio_validacao` 55 |
+| `prova` | 62 | `formal.derivacao` | **71%** | `avaliacao.relatorio_validacao` 10, `formal.prova` 7 |
+| `analise` | 45 | `sintese.nota_tecnica` | **33%** | `estudo.relatorio` 6, `formal.derivacao` 6 |
+| `teoria` | 32 | `formal.modelo_teorico` | **81%** | `formal.definicoes` 3 |
+| `template` | 30 | `operacao.log` | **77%** | `governanca.template` 7 |
 | `referencia` | 27 | `avaliacao.auditoria` | **56%** | `evidencia.fonte_secundaria` 10 |
-| `auditoria` | 23 | `avaliacao.relatorio_validacao` | **70%** | `avaliacao.auditoria` 7 |
+| `auditoria` | 24 | `avaliacao.relatorio_validacao` | **67%** | `avaliacao.auditoria` 8 |
+| `nota` | 19 | `estudo.registro_execucao` | **37%** | `sintese.nota_tecnica` 6, `avaliacao.relatorio_validacao` 3 |
 | `diagnostico` | 17 | `avaliacao.relatorio_validacao` | **71%** | `sintese.nota_tecnica` 2 |
+| `resumo` | 15 | `operacao.estado` | **47%** | `operacao.log` 6, `sintese.relatorio_final` 2 |
 | `teorema` | 14 | `formal.prova` | **71%** | `formal.modelo_teorico` 2 |
+| `relatorio` | 14 | `estudo.relatorio` | **57%** | `estudo.registro_execucao` 3 |
+| `estado` | 13 | `operacao.log` | **62%** | `operacao.estado` 4 |
+| `diario` | 12 | `operacao.log` | **58%** | `operacao.diario` 5 |
 | `descoberta` | 11 | `sintese.nota_tecnica` | **55%** | `evidencia.dossie` 1 |
 | `documentacao` | 10 | `sintese.nota_tecnica` | **40%** | `formal.modelo_teorico` 2 |
-| `sintese` | 9 | `sintese.nota_tecnica` | **78%** | `sintese.meta_analise` 1 |
-| `resumo` | 9 | `operacao.estado` | **78%** | `sintese.relatorio_final` 2 |
 | `readme` | 9 | `operacao.estado` | **33%** | `governanca.protocolo` 3 |
 | `revisao` | 6 | `avaliacao.auditoria` | **17%** | `avaliacao.revisao_adversarial` 1 |
-| `relatorio` | 6 | `estudo.relatorio` | **50%** | `estudo.registro_execucao` 1 |
-| `algoritmo` | 6 | `sintese.nota_tecnica` | **50%** | `evidencia.workflow` 1 |
 | `exploratorio` | 6 | `estudo.relatorio` | **50%** | `investigacao.conjectura` 1 |
 | `derivacao` | 5 | `formal.derivacao` | **80%** | `sintese.nota_tecnica` 1 |
 | `consolidado` | 5 | `sintese.nota_tecnica` | **20%** | `sintese.relatorio_final` 1 |
@@ -172,11 +186,8 @@ antes de usar a tabela como fonte.
 
 ## 6. Limitações
 
-Cobre 1205 de 1266 arquivos. Os 98 pendentes estão em fatias pequenas e dispersas; podem
-introduzir termos novos, mas dificilmente movem as concordâncias já medidas — os termos de
-maior volume estão fechados. A tabela é `em_revisao` até que os 98 fechem.
-
-Duas limitações de método, declaradas porque afetam a leitura dos números:
+O inventário está completo, mas duas limitações de método permanecem e afetam a leitura de
+todos os números acima:
 
 1. **Classificador único por arquivo.** Cada documento foi classificado por um agente só. A
    "concordância" mede acordo **entre arquivos do mesmo termo**, não entre classificadores

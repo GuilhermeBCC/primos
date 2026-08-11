@@ -3,8 +3,8 @@ id: research.protocolo.oportunidades.v1
 tipo_documento: governanca.protocolo
 estado_documental: ativo
 autoria: Guilherme Farias Lima
-criado_em: 2026-08-05
-atualizado_em: 2026-08-05
+criado_em: 2026-08-10
+atualizado_em: 2026-08-10
 ---
 
 # Protocolo de detecção e fila de oportunidades

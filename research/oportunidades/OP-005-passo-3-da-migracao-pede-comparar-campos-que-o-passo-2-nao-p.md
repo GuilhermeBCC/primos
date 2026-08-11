@@ -6,8 +6,8 @@ autoria: Guilherme Farias Lima
 tipo: defeito
 estado: encerrada
 origem: piloto de migracao CTB, 05/ago
-criado_em: 2026-08-05
-atualizado_em: 2026-08-05
+criado_em: 2026-08-10
+atualizado_em: 2026-08-10
 ---
 
 # OP-005 — passo 3 da migracao pede comparar campos que o passo 2 nao pode criar
@@ -58,7 +58,7 @@ assuntos.
 
 ## Decisão
 
-**Aceita pelo dono em 2026-08-05**, em conversa, com instrução de resolver e seguir para
+**Aceita pelo dono em 2026-08-10**, em conversa, com instrução de resolver e seguir para
 `validada`.
 
 **Resolvida em** [[research/governanca/protocolos/migracao-entidade.md]], que passou a

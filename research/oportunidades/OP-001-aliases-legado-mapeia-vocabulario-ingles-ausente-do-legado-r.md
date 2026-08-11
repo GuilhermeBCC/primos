@@ -6,8 +6,8 @@ autoria: Guilherme Farias Lima
 tipo: defeito
 estado: aberta
 origem: auditoria de arquitetura, 05/ago
-criado_em: 2026-08-05
-atualizado_em: 2026-08-05
+criado_em: 2026-08-10
+atualizado_em: 2026-08-10
 ---
 
 # OP-001 — aliases-legado mapeia vocabulario ingles ausente do legado real
@@ -20,7 +20,7 @@ valores canônicos, mas **nenhum desses termos existe no legado deste projeto**.
 
 ## Por que vale
 
-Medido em 05/ago: os 8 termos mais centrais da tabela foram buscados nos **1266 arquivos
+Medido em 10/ago: os 8 termos mais centrais da tabela foram buscados nos **1266 arquivos
 `.md`** de `obsidian/` e retornaram **0 ocorrências cada**. O legado real é português —
 `hipoteses.md`, `avancos.md`, `estado.md`, `diario.md`, `direcoes.md`, `LOG_PESQUISA.md`,
 `vereditos/`, `notas/`, `briefings/`, `propostas/`.

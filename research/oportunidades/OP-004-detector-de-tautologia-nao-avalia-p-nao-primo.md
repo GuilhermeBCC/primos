@@ -6,8 +6,8 @@ autoria: Guilherme Farias Lima
 tipo: defeito
 estado: aberta
 origem: inventario sato_tate, 05/ago
-criado_em: 2026-08-05
-atualizado_em: 2026-08-05
+criado_em: 2026-08-10
+atualizado_em: 2026-08-10
 ---
 
 # OP-004 — detector de tautologia nao avalia p nao-primo

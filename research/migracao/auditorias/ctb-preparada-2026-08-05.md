@@ -3,8 +3,8 @@ id: AUD-MIG-2026-08-05-001
 tipo_documento: avaliacao.auditoria
 estado_documental: final
 autoria: Guilherme Farias Lima
-criado_em: 2026-08-05
-atualizado_em: 2026-08-05
+criado_em: 2026-08-10
+atualizado_em: 2026-08-10
 ---
 
 # Auditoria da fase `preparada` — linhagem `crivo_tensorial_bridge`

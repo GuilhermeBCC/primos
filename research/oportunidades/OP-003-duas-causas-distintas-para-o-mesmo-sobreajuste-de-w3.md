@@ -6,8 +6,8 @@ autoria: Guilherme Farias Lima
 tipo: registro
 estado: aberta
 origem: inventario sato_tate, 05/ago
-criado_em: 2026-08-05
-atualizado_em: 2026-08-05
+criado_em: 2026-08-10
+atualizado_em: 2026-08-10
 ---
 
 # OP-003 — duas causas distintas para o mesmo sobreajuste de W3

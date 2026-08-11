@@ -3,8 +3,8 @@ id: MER-P-002
 tipo_documento: investigacao.proposta
 estado_documental: em_revisao
 autoria: Guilherme Farias Lima
-criado_em: 2026-08-05
-atualizado_em: 2026-08-05
+criado_em: 2026-08-10
+atualizado_em: 2026-08-10
 ---
 
 > **Documento migrado — fase `preparada`.** O legado continua autoritativo até a fase

@@ -6,8 +6,8 @@ autoria: Guilherme Farias Lima
 tipo: registro
 estado: aberta
 origem: auditoria de migracao MER, 05/ago
-criado_em: 2026-08-05
-atualizado_em: 2026-08-05
+criado_em: 2026-08-10
+atualizado_em: 2026-08-10
 ---
 
 # OP-006 — veredito inapelavel cita evidencia por caminho absoluto morto
@@ -26,7 +26,7 @@ Proposta: C:\projects\javascript\primos\pesquisa\propostas\P-004-erro-de-contage
 Metricas: C:\projects\javascript\primos\pesquisa\dados\confirmacao-P004-2026-07-26T01-10-37-041Z.json
 ```
 
-Verificado em 05/ago: `C:\projects\javascript\primos` não existe. O projeto está em
+Verificado em 10/ago: `C:\projects\javascript\primos` não existe. O projeto está em
 `C:\Users\guilh\projects\javascript\primos`, e a estrutura `pesquisa/` na raiz virou
 `obsidian/labs/<lab>/pesquisa/`.
 

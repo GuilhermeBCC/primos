@@ -3,8 +3,8 @@ id: IPR-primos-ramsey-inevitabilidade-estrutural
 tipo_documento: investigacao.tese_argumentativa
 estado_documental: em_revisao
 autoria: Guilherme Farias Lima
-criado_em: 2026-08-05
-atualizado_em: 2026-08-05
+criado_em: 2026-08-10
+atualizado_em: 2026-08-10
 ---
 
 > **Documento migrado — fase `preparada`.** O legado continua autoritativo até a fase

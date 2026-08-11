@@ -4,8 +4,8 @@ tipo_documento: operacao.historico_arquivo
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 alvo: research/migracao/auditorias/ctb-validada-2026-08-05.md
-criado_em: 2026-08-05
-atualizado_em: 2026-08-05
+criado_em: 2026-08-10
+atualizado_em: 2026-08-10
 ---
 
 # Histórico — ctb-validada-2026-08-05.md
@@ -17,3 +17,4 @@ Append-only. Protocolo: `research/governanca/protocolos/historico-de-arquivo.md`
 | # | data | papel | origem | tipo_mudanca | motivo | digest_depois |
 |--:|------|-------|--------|--------------|--------|---------------|
 | 1 | 2026-08-05 | arquiteto | piloto de migracao CTB, 05/ago | criacao | transicao para validada exige auditoria registrada; esta certifica fidelidade e delimita o que nao certifica | 99ef467de711 |
+| 2 | 2026-08-10 | arquiteto | correcao de datas, 10/ago | correcao | data corrigida de 2026-08-05 para 2026-08-10: os artefatos foram datados pela ultima atividade do loop legado em vez do relogio, e o gerador de claims expos a divergencia ao gravar a data real | 0075691cc2e8 |

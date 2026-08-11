@@ -4,8 +4,8 @@ tipo_documento: operacao.historico_arquivo
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 alvo: research/governanca/papeis/revisor-critico.md
-criado_em: 2026-08-05
-atualizado_em: 2026-08-05
+criado_em: 2026-08-10
+atualizado_em: 2026-08-10
 ---
 
 # Histórico — revisor-critico.md
@@ -18,3 +18,4 @@ Append-only. Protocolo: `research/governanca/protocolos/historico-de-arquivo.md`
 |--:|------|-------|--------|--------------|--------|---------------|
 | 1 | 2026-08-05 | arquiteto | adicao-arquitetural-05ago | criacao | merito e conformidade eram julgados pelo mesmo papel; faltava quem atacasse a conclusao | ddc909b4772d |
 | 2 | 2026-08-05 | arquiteto | redistribuicao-agents-05ago | extensao | gate de tautologia, hierarquia de evidencia e classes de retratacao migraram do AGENTS.md para o papel que os aplica | 34f86f3f023d |
+| 3 | 2026-08-10 | arquiteto | correcao de datas, 10/ago | correcao | data corrigida de 2026-08-05 para 2026-08-10: os artefatos foram datados pela ultima atividade do loop legado em vez do relogio, e o gerador de claims expos a divergencia ao gravar a data real | 0e7987980755 |

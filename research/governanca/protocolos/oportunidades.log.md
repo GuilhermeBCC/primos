@@ -4,8 +4,8 @@ tipo_documento: operacao.historico_arquivo
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 alvo: research/governanca/protocolos/oportunidades.md
-criado_em: 2026-08-05
-atualizado_em: 2026-08-05
+criado_em: 2026-08-10
+atualizado_em: 2026-08-10
 ---
 
 # Histórico — oportunidades.md
@@ -18,3 +18,4 @@ Append-only. Protocolo: `research/governanca/protocolos/historico-de-arquivo.md`
 |--:|------|-------|--------|--------------|--------|---------------|
 | 1 | 2026-08-05 | arquiteto | adicao-arquitetural-05ago | criacao | oportunidade detectada durante uma tarefa morria com ela, sem fila nem tipagem | e0a7fb8326ce |
 | 2 | 2026-08-05 | arquiteto | redistribuicao-agents-05ago | extensao | gatilhos de deteccao do AGENTS.md morreriam com o legado; adjacencias e serendipidade preservadas aqui | f95a7f450e03 |
+| 3 | 2026-08-10 | arquiteto | correcao de datas, 10/ago | correcao | data corrigida de 2026-08-05 para 2026-08-10: os artefatos foram datados pela ultima atividade do loop legado em vez do relogio, e o gerador de claims expos a divergencia ao gravar a data real | 576fc0b1a49d |

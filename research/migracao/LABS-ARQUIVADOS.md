@@ -3,13 +3,13 @@ id: research.migracao.labs-arquivados.v1
 tipo_documento: governanca.decisao
 estado_documental: ativo
 autoria: Guilherme Farias Lima
-criado_em: 2026-08-05
-atualizado_em: 2026-08-05
+criado_em: 2026-08-10
+atualizado_em: 2026-08-10
 ---
 
 # Decisão — labs arquivados entram por ponteiro, não por inventário
 
-**Decidido pelo dono em 2026-08-05.** Os 5 labs de `obsidian/labs_archive/` **não** são
+**Decidido pelo dono em 2026-08-10.** Os 5 labs de `obsidian/labs_archive/` **não** são
 inventariados arquivo a arquivo. Cada um é referenciado a partir do documento de interesse
 correspondente, e a pasta permanece onde está.
 

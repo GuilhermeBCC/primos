@@ -4,8 +4,8 @@ tipo_documento: operacao.historico_arquivo
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 alvo: research/migracao/MAPEAMENTO-LEGADO.md
-criado_em: 2026-08-05
-atualizado_em: 2026-08-05
+criado_em: 2026-08-10
+atualizado_em: 2026-08-10
 ---
 
 # Histórico — MAPEAMENTO-LEGADO.md
@@ -20,3 +20,4 @@ Append-only. Protocolo: `research/governanca/protocolos/historico-de-arquivo.md`
 | 2 | 2026-08-05 | arquiteto | inventario de migracao, 05/ago | extensao | corpus subiu de 682 para 982 arquivos lidos; ambiguidade caiu de 61 para 54 por cento e apareceu o padrao dos prefixos de derivacao | 72732fdaa76b |
 | 3 | 2026-08-05 | arquiteto | inventario de migracao, 05/ago | extensao | inventario fechado em 1266 arquivos com auditoria de cobertura zerada; documento sai de em_revisao para ativo | 4336064ab6cf |
 | 4 | 2026-08-05 | arquiteto | inventario de migracao, 05/ago | correcao | tabela de ambiguos e contagem do andaime tinham ficado com numeros da rodada anterior apos o fechamento do inventario | 9f3c1ede072b |
+| 5 | 2026-08-10 | arquiteto | correcao de datas, 10/ago | correcao | data corrigida de 2026-08-05 para 2026-08-10: os artefatos foram datados pela ultima atividade do loop legado em vez do relogio, e o gerador de claims expos a divergencia ao gravar a data real | a1ba2aebc8eb |

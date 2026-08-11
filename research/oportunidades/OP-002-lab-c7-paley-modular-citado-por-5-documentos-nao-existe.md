@@ -6,8 +6,8 @@ autoria: Guilherme Farias Lima
 tipo: registro
 estado: aberta
 origem: inventario sato_tate, 05/ago
-criado_em: 2026-08-05
-atualizado_em: 2026-08-05
+criado_em: 2026-08-10
+atualizado_em: 2026-08-10
 ---
 
 # OP-002 — lab c7_paley_modular citado por 5 documentos nao existe
@@ -19,7 +19,7 @@ existe em lugar nenhum do projeto**, mas continua sendo citado por 5 documentos.
 
 ## Por que vale
 
-Verificado em 05/ago: busca por qualquer diretório com `c7_paley` retorna vazio. Citam a
+Verificado em 10/ago: busca por qualquer diretório com `c7_paley` retorna vazio. Citam a
 pasta:
 
 - `brain/propostas/P-016_retratacao_c7_gate_tautologia/PROPOSTA.md` — a própria proposta de

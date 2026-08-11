@@ -3,8 +3,8 @@ id: research.papel.revisor-critico.v1
 tipo_documento: governanca.papel
 estado_documental: ativo
 autoria: Guilherme Farias Lima
-criado_em: 2026-08-05
-atualizado_em: 2026-08-05
+criado_em: 2026-08-10
+atualizado_em: 2026-08-10
 ---
 
 # Papel: revisor-critico

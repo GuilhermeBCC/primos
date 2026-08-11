@@ -18,3 +18,4 @@ Append-only. Protocolo: `research/governanca/protocolos/historico-de-arquivo.md`
 |--:|------|-------|--------|--------------|--------|---------------|
 | 1 | 2026-08-04 | arquiteto | DEC-001 | criacao | criado no lote inicial da camada research/, conforme a decisao DEC-001 de convivencia controlada | d282cba06357 |
 | 2 | 2026-08-05 | arquiteto | redistribuicao-agents-05ago | extensao | piso de rigor R3, pacote minimo de avanco e idempotencia da transicao estavam fora do arquivo do papel | 1035ebf93a21 |
+| 3 | 2026-08-10 | arquiteto | correcao de datas, 10/ago | correcao | data corrigida de 2026-08-05 para 2026-08-10: os artefatos foram datados pela ultima atividade do loop legado em vez do relogio, e o gerador de claims expos a divergencia ao gravar a data real | 9c60d699545f |

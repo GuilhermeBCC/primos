@@ -3,8 +3,8 @@ id: research.schemas.oportunidade.v1
 tipo_documento: governanca.norma
 estado_documental: ativo
 autoria: Guilherme Farias Lima
-criado_em: 2026-08-05
-atualizado_em: 2026-08-05
+criado_em: 2026-08-10
+atualizado_em: 2026-08-10
 ---
 
 # Schema canônico de oportunidade

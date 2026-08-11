@@ -1,0 +1,42 @@
+---
+id: CCL-organizacao-dominios-2026-05-09
+tipo_documento: estudo.registro_execucao
+estado_documental: em_revisao
+autoria: Guilherme Farias Lima
+criado_em: 2026-08-11
+atualizado_em: 2026-08-11
+---
+
+> **Documento migrado — fase `preparada`.** O legado continua autoritativo até a fase
+> `migrada`. O corpo abaixo é o original **verbatim**: nada foi reescrito ou
+> reclassificado. Nenhum campo epistemológico foi atribuído — a preparação transcreve,
+> não atribui (`research/governanca/protocolos/migracao-entidade.md`).
+>
+> - **origem legada:** `obsidian/brain/concluidas/dominios_primoriais_amplos/resultados/organizacao_dominios_2026-05-09.md`
+> - **digest da origem:** `f6260db812944400…`
+> - **o original declara:** nada sobre status ou rigor
+
+---
+# Validacao da Organizacao dos Dominios
+
+> Autoria da pesquisa: Guilherme Farias Lima.
+> Validacao: `../codigos/validar_organizacao_dominios.py`
+
+## Status
+
+```text
+PASSOU
+```
+
+## Estrutura validada
+
+| grupo | quantidade |
+|---|---:|
+| diretorios obrigatorios | 9 |
+| arquivos raiz obrigatorios | 3 |
+| documentos catalogados | 14 |
+| scripts-chave | 4 |
+
+## Resultado
+
+A pasta esta organizada com indice, documentos versionados fora da raiz, codigo e resultados em pastas estaveis.

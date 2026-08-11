@@ -53,6 +53,23 @@ restantes de `legado/` que **não** são duplicata seguem a mesma regra, pelo me
 declarado na v2 — mas ficam nomeados aqui para que uma revisão futura possa reabri-los sem
 ter de redescobrir quais são.
 
+### 3.1 Uma exceção, achada ao executar — e ela não é violação da regra
+
+`shared/teorias/legado/fundamentos/base_de_tudo_harmonica_primos.md` **foi migrado**, em
+2026-08-11, com a linhagem `SHD`.
+
+A regra do §3 cobre os **17 arquivos marcados `talvez`**. Este foi classificado **`sim`**
+pelo inventário, logo nunca esteve no escopo dela. Ao encontrá-lo na execução, verifiquei
+antes de decidir:
+
+- **não é duplicata**: o digest não bate com nenhum arquivo da raiz de `teorias/`;
+- **306 linhas de conteúdo único**, que se autodeclaram *"Documento fundamental"* e nomeiam
+  o script que o sustenta.
+
+Nenhuma das duas razões que fundamentam o §3 — material bruto superseded, e 13 duplicatas —
+se aplica a ele. Migrar foi o certo, e registrar a exceção aqui evita que a regra pareça ter
+sido furada em silêncio.
+
 ## 4. O que estas três regras resolvem, e o que deixam
 
 | | arquivos |

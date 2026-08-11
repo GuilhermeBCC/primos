@@ -1,0 +1,97 @@
+---
+id: PSQ-teoria-rh-resumo
+tipo_documento: operacao.estado
+estado_documental: em_revisao
+autoria: Guilherme Farias Lima
+criado_em: 2026-08-11
+atualizado_em: 2026-08-11
+---
+
+> **Documento migrado — fase `preparada`.** O legado continua autoritativo até a fase
+> `migrada`. O corpo abaixo é o original **verbatim**: nada foi reescrito ou
+> reclassificado. Nenhum campo epistemológico foi atribuído — a preparação transcreve,
+> não atribui (`research/governanca/protocolos/migracao-entidade.md`).
+>
+> - **origem legada:** `obsidian/brain/pesquisas/teoria_rh/RESUMO.md`
+> - **digest da origem:** `4254576d7225857d…`
+> - **o original declara:** *"Status**: melhor candidato a publicação"* · *"Status**: publicável como matemática experimental"* · *"Status**: nota curta + errata metodológica"*
+
+---
+# Teoria RH — Resumo & Próximos Passos
+
+> **Frente H** | **Status:** EM FOCO PRINCIPAL — framework condicional + 2 artigos publicáveis
+
+---
+
+## Estado Atual
+
+A frente amadureceu: **deixou de ser narrativa de prova** e passou a conter uma linha publicável clara centrada em uniformidade tensorial, com laboratório computacional extenso.
+
+### Descobertas por Classificação de Confiança
+
+#### Publicáveis (Alta Confiança)
+| # | Resultado | Nível |
+|---|-----------|:-----:|
+| 1 | **Uniformidade Tensorial C_k = O(k log k)** em módulos primoriais, k=2..11 | R3 exp + R2 teórico |
+| 2 | **Interferência destrutiva Vaughan**: ρ < 0 estrutural, identidade algébrica | R4 local |
+| 3 | **Termômetro M₂**: θ_eff = 0.4961, estável em 5 décadas (10⁶–10¹¹) | R3 evidência |
+| 4 | **Elliott-Halberstam restrita**: primoriais excedem BV por 10¹¹× | R3 experimental |
+| 5 | **Nicolas verificado 10⁹**: 50.847.534 primos, zero violações | R3 computacional |
+
+#### Corrigidos/Rebaixados (Honestidade)
+| # | Afirmação Original | Correção |
+|---|-------------------|-----------|
+| 1 | "A fita prova RH" | A fita fornece evidência compatível |
+| 2 | "Escudo de Taylor prova Nicolas" | Erro de Mertens domina — mecanismo segue aberto |
+| 3 | "Ecos primoriais causam macro-variância" | Hardy-Littlewood explica a maior parte |
+| 4 | "C_k = O(k)" | Dados favorecem O(k log k), não O(k) |
+
+### Inventário
+- **25 arquivos** na pasta (artigos, compilados, resultados, código)
+- **36 relatórios** em `resultados/teoria_rh`
+- **20+ programas C++** citados/presentes
+- **1 artigo formal** (`artigo_final_primorial_dilation.md`, 23KB)
+- **1 compilado crítico** (470 linhas, 19KB)
+
+## Pacote Publicável Recomendado
+
+### Artigo 1: Uniformidade Tensorial (MELHOR CANDIDATO)
+> *"Tensorial Uniformity of Character Sums over Primorial Moduli"*
+- C_k dados k=2..11, estabilidade vs N, exponencial/EVT, Vaughan ρ<0
+- **Status**: melhor candidato a publicação
+
+### Artigo 2: Laboratório Computacional da RH
+- Nicolas 10⁹, Fórmula Explícita 10⁸, M₂ e θ_eff, resultado negativo CLT→RH
+- **Status**: publicável como matemática experimental
+
+### Nota Técnica: Autocorrelação e Hardy-Littlewood
+- Correlação positiva de longo alcance + controles + singular series
+- **Status**: nota curta + errata metodológica
+
+## Próximos Passos
+
+| # | Ação | Prioridade | Esforço |
+|:-:|------|:----------:|:-------:|
+| 1 | **Empacotar C_k**: reexecutar `ck_k11_v2.cpp` e `ck_estabilidade_N.cpp` com saída padrão | 🥇 | 1 sessão |
+| 2 | **Escalar C_k para k=12** se memória permitir, ou bound por amostragem | 🥇 | 1 sessão |
+| 3 | **Formalizar ρ<0 em desigualdade quantitativa** para C_k (Tipo I, II, potências) | 🥇 | difícil |
+| 4 | **Reescrever manifestos Frentes A/B/C** com erratas dos 4 nós | 🥈 | 1 sessão |
+| 5 | **Criar tabela de programas**: caminho real, compilação, hash, resultado salvo | 🥈 | 30 min |
+| 6 | **Separar "provas locais" de "evidência global"** em todos os documentos | 🥈 | revisão |
+| 7 | **Fechar o gap de circularidade**: provar que CRT/IE restringe variância mais que Vinogradov-Korobov | 🥉 | pesquisa profunda |
+
+## Bloqueadores
+
+- **Gap de circularidade**: Lema da Rigidez assume implicitamente RH (o CRT prova alcance mecânico mas não controla variância estatística a O(X^{1/2}))
+- **k=12**: requer ~φ(P₁₂#) = 92.160 × 37 ≈ 3.4M caracteres — pode exceder RAM
+- **Conexão Λ=0 ↔ CRT**: analógica, não dedutiva — precisa de lema intermediário
+
+## Arquivos-chave
+- `compilado_resultados_teoria_rh_2026-05-15.md` — compilado crítico (470 linhas)
+- `artigo_final_primorial_dilation.md` — paper formal (23KB)
+- `compilado_descobertas_rh.md` — 6 descobertas da teoria unificada
+- `LOG_PESQUISA.md` — registro completo (24KB)
+- `rh_large_sieve_tensorial.md` — Large Sieve (13KB)
+- `rh_termometro_espectral.md` — Termômetro M₂ (7KB)
+- `rh_trace_selberg_operador.md` — Duplicação Selberg (5KB)
+- `codigo/` — programas C++ de validação

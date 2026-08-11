@@ -4,7 +4,7 @@
 // estado_documental: ativo
 // autoria: Guilherme Farias Lima
 // criado_em: 2026-08-04
-// atualizado_em: 2026-08-05
+// atualizado_em: 2026-08-11
 "use strict";
 
 const crypto = require("node:crypto");
@@ -71,7 +71,43 @@ function flattenValues(value, key = "", output = []) {
   return output;
 }
 
-function validateMetadata(metadata, file, issues) {
+// Conteudo em `research/linhagens/` e copia VERBATIM do legado: carrega os wikilinks e
+// block IDs escritos na convencao do Obsidian, e NAO carrega campo epistemologico algum,
+// porque a preparacao transcreve e nao atribui. Exigir aqui que os links resolvam obrigaria
+// a reescrever o corpo, e exigir rigor/estado obrigaria o migrador a inventar classificacao
+// — as duas coisas que a migracao proibe.
+//
+// A isencao e limitada pela FASE, nao pelo caminho: vale enquanto a entidade esta em
+// `preparada`/`validada`, quando o legado ainda e autoritativo. Ao passar para `migrada` a
+// entidade sai da isencao e as regras plenas voltam a valer — que e justamente o que
+// distingue transferir autoridade de apenas copiar. Documento sob `linhagens/` que nao
+// esteja no manifesto nao e isento: sem registro de fase, nao ha o que isentar.
+const FASES_ISENTAS = new Set(["preparada", "validada"]);
+
+// Le do manifesto DO PROJETO VALIDADO — nunca do projeto real quando a validacao roda
+// sobre uma raiz temporaria, senao um teste herdaria as isencoes de producao.
+function caminhosIsentos(projectRoot) {
+  const isentos = new Set();
+  const manifesto = path.join(projectRoot, "research", "migracao", "propriedade.md");
+  if (!fs.existsSync(manifesto)) return isentos;
+  try {
+    for (const record of parseOwnershipFile(manifesto).records) {
+      if (!record.destino || !FASES_ISENTAS.has(record.fase)) continue;
+      isentos.add(record.destino.replace(/`/g, "").replace(/\\/g, "/").trim());
+    }
+  } catch { /* manifesto invalido e reportado por validateOwnership */ }
+  return isentos;
+}
+
+function migradoVerbatim(file, isentos) {
+  if (!isentos) return false;
+  const normalizado = path.resolve(file).replace(/\\/g, "/");
+  const marcador = "/research/linhagens/";
+  if (!normalizado.includes(marcador)) return false;
+  return isentos.has(normalizado.slice(normalizado.indexOf(marcador) + 1));
+}
+
+function validateMetadata(metadata, file, issues, isentos) {
   const label = path.relative(process.cwd(), file).replace(/\\/g, "/");
   for (const required of ["id", "tipo_documento", "estado_documental", "autoria", "criado_em", "atualizado_em"]) {
     if (!metadata[required]) issues.push(`${label}: campo obrigatorio ausente: ${required}`);
@@ -136,7 +172,7 @@ function validateMetadata(metadata, file, issues) {
   ) {
     issues.push(`${label}: conjectura nao vira confirmada sem prova independente`);
   }
-  if (metadata.tipo_documento === "formal.prova" && !new Set(["completa", "verificada_independentemente"]).has(metadata.estado_prova)) {
+  if (metadata.tipo_documento === "formal.prova" && !migradoVerbatim(file, isentos) && !new Set(["completa", "verificada_independentemente"]).has(metadata.estado_prova)) {
     issues.push(`${label}: formal.prova exige estado_prova completa ou verificada_independentemente`);
   }
   if (metadata.tipo_documento === "formal.prova" && /(?:^|[_-])beta(?:[_\.-]|$)/i.test(path.basename(file))) {
@@ -145,7 +181,9 @@ function validateMetadata(metadata, file, issues) {
   if (metadata.tipo_documento === "formal.rascunho_demonstracao" && new Set(["completa", "verificada_independentemente"]).has(metadata.estado_prova)) {
     issues.push(`${label}: demonstracao completa deve ser reclassificada como formal.prova`);
   }
-  if (metadata.tipo_documento === "evidencia.dossie") {
+  // Dossie canonico exige os eixos completos; copia em fase preparada/validada nao os tem
+  // ainda (ver `migradoVerbatim`). Passam a ser exigidos quando um revisor classificar.
+  if (metadata.tipo_documento === "evidencia.dossie" && !migradoVerbatim(file, isentos)) {
     for (const required of ["alvo", "tipo_enunciado", "estado_epistemico", "rigor", "originalidade", "modo_sustentacao"]) {
       if (metadata[required] === undefined || metadata[required] === "") {
         issues.push(`${label}: dossie sem campo obrigatorio ${required}`);
@@ -322,10 +360,11 @@ function normalizeWikiTarget(file, rawTarget, projectRoot) {
   return resolved;
 }
 
-function validateLinksAndBlocks(files, projectRoot, issues) {
+
+function validateLinksAndBlocks(files, projectRoot, issues, isentos) {
   const blockOwners = new Map();
   const parsedFiles = new Map();
-  for (const file of files) {
+  for (const file of files.filter((f) => !migradoVerbatim(f, isentos))) {
     let parsed;
     try { parsed = parseMarkdownFile(file); } catch { continue; }
     parsedFiles.set(path.resolve(file), parsed);
@@ -375,6 +414,7 @@ function validateResearch(projectRoot) {
   const warnings = [];
   const ids = new Map();
   const files = listMarkdownFiles(root, { exclude: ["projecoes", "bundle", "lease", "outbox"] });
+  const isentos = caminhosIsentos(projectRoot);
   for (const file of files) {
     let parsed;
     try {
@@ -388,7 +428,7 @@ function validateResearch(projectRoot) {
       issues.push(`${label}: documento sem front matter`);
       continue;
     }
-    validateMetadata(parsed.metadata, file, issues);
+    validateMetadata(parsed.metadata, file, issues, isentos);
     validateAssertionBlocks(parsed.body, file, issues);
     if (parsed.metadata.tipo_documento === "investigacao.oportunidade") {
       validateOpportunity(parsed.metadata, parsed.body, file, projectRoot, issues);
@@ -398,7 +438,7 @@ function validateResearch(projectRoot) {
       else ids.set(parsed.metadata.id, label);
     }
   }
-  validateLinksAndBlocks(files, projectRoot, issues);
+  validateLinksAndBlocks(files, projectRoot, issues, isentos);
   validateHistories(files, projectRoot, issues, warnings);
   validateCodeHeaders(projectRoot, issues);
   const ownershipPath = path.join(root, "migracao", "propriedade.md");

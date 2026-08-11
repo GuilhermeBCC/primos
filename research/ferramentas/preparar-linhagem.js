@@ -50,20 +50,52 @@ function transcrever(conteudo) {
   return achados;
 }
 
+const slugificar = (texto, tamanho) => texto.normalize("NFD").replace(/[̀-ͯ]/g, "")
+  .toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, tamanho);
+
+// O ID preserva o ID local quando existe (a norma exige: IDs locais recebem apenas
+// namespace qualificador). Quando nao existe, deriva do basename — que NAO e unico:
+// quatro `RESUMO.md` em frentes diferentes colidem. Por isso `idsUnicos` abaixo
+// reprocessa os colididos a partir do caminho, antes de qualquer escrita.
 function idPara(prefixo, caminhoRel) {
   const base = path.basename(caminhoRel, ".md");
   const local = base.match(/^((?:[A-Z]{1,3}-)?(?:N|B|PP|P|exp)[-_]?\d+[a-z]?)/i);
   if (local) return `${prefixo}-${local[1].replace(/_/g, "-")}`;
-  const slug = base.normalize("NFD").replace(/[̀-ͯ]/g, "")
-    .toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 50);
-  return `${prefixo}-${slug}`;
+  return `${prefixo}-${slugificar(base, 50)}`;
 }
 
-function prepararUm(prefixo, origemRel, tipoDocumento, destDir, data) {
+// Desambigua pelo caminho relativo a raiz comum da linhagem, e falha se ainda colidir —
+// nunca grava com ID duplicado, e nunca grava nada se algum ID for irresoluvel.
+function idsUnicos(prefixo, caminhos) {
+  const segmentos = caminhos.map((c) => c.split("/").slice(0, -1));
+  let comum = 0;
+  while (segmentos.every((s) => s[comum] && s[comum] === segmentos[0][comum])) comum += 1;
+
+  const ids = new Map();
+  const contagem = {};
+  for (const c of caminhos) {
+    const id = idPara(prefixo, c);
+    contagem[id] = (contagem[id] || 0) + 1;
+    ids.set(c, id);
+  }
+  for (const [c, id] of ids) {
+    if (contagem[id] === 1) continue;
+    const rel = c.split("/").slice(comum).join("/").replace(/\.md$/, "");
+    ids.set(c, `${prefixo}-${slugificar(rel, 70)}`);
+  }
+  const vistos = new Map();
+  for (const [c, id] of ids) {
+    if (vistos.has(id)) throw new Error(`ID duplicado irresoluvel '${id}': ${vistos.get(id)} e ${c}`);
+    vistos.set(id, c);
+  }
+  return ids;
+}
+
+function prepararUm(prefixo, origemRel, tipoDocumento, destDir, data, idResolvido) {
   const origemAbs = path.join(PROJECT_ROOT, origemRel);
   const conteudo = fs.readFileSync(origemAbs, "utf8");
   const digest = sha256(origemAbs);
-  const id = idPara(prefixo, origemRel);
+  const id = idResolvido || idPara(prefixo, origemRel);
   const destAbs = path.join(destDir, `${id}.md`);
   const declaracoes = transcrever(conteudo);
 
@@ -138,8 +170,16 @@ function main(argv) {
   const itens = fs.readFileSync(path.resolve(opts.lista), "utf8").split(/\r?\n/).filter(Boolean)
     .map((l) => JSON.parse(l)).filter((o) => o.migrar === "sim");
 
+  const mapaIds = idsUnicos(prefixo, itens.map((i) => i.caminho));
+  // Falha antes de gravar qualquer coisa: uma corrida anterior deixou 4 arquivos
+  // orfaos ao morrer no meio, e estado parcial e pior que nenhum.
+  for (const [, id] of mapaIds) {
+    if (fs.existsSync(path.join(destDir, `${id}.md`))) {
+      throw new Error(`destino ja existe: ${id}.md — nada foi gravado`);
+    }
+  }
   const registros = [];
-  for (const item of itens) registros.push(prepararUm(prefixo, item.caminho, item.tipo_documento, destDir, data));
+  for (const item of itens) registros.push(prepararUm(prefixo, item.caminho, item.tipo_documento, destDir, data, mapaIds.get(item.caminho)));
   registrarPropriedade(registros, data);
 
   console.log(`${registros.length} documentos preparados em research/linhagens/${prefixo.toLowerCase()}/`);
@@ -153,4 +193,4 @@ if (require.main === module) {
   catch (error) { console.error(`[LINHAGEM] ${error.message}`); process.exitCode = 1; }
 }
 
-module.exports = { idPara, prepararUm, transcrever };
+module.exports = { idPara, idsUnicos, prepararUm, transcrever };

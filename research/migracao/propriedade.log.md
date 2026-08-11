@@ -27,3 +27,5 @@ Append-only. Protocolo: `research/governanca/protocolos/historico-de-arquivo.md`
 | 9 | 2026-08-11 | arquiteto | migracao da espinha, 11/ago | migracao | 24 claims do lote 2 registrados na fase preparada apos revisao adversarial que corrigiu quatro atribuicoes | c8cb9340cf1a |
 | 10 | 2026-08-11 | arquiteto | migracao da espinha, 11/ago | migracao | 23 claims do lote 3 registrados na fase preparada; espinha elegivel fechada em 70 de 79 | 8f7c46bb8fab |
 | 11 | 2026-08-11 | arquiteto | fase 1 do plano do brain, 11/ago | migracao | 13 retratacoes registradas na fase preparada, com classe transcrita da triagem do Artigo 46.6 | 36f8355bd3d5 |
+| 12 | 2026-08-11 | arquiteto | fase 2 do plano do brain | correcao | registra 334 entidades das linhagens PSQ, SHD, PRP e CCL na fase preparada, geradas por preparar-linhagem.js com corpo verbatim | 29824bb3000f |
+| 13 | 2026-08-11 | arquiteto | fase 2 do plano do brain | correcao | transicao de 334 entidades de PSQ, SHD, PRP e CCL para validada, fundamentada na AUDITORIA-FASE-2: 334/334 verbatim, 334/334 digest, zero campo epistemologico atribuido | 31eef0040d1a |

@@ -118,6 +118,54 @@ test("validador rejeita classificacoes derivadas declaradas", () => {
   }
 });
 
+test("isencao da linhagem vale na fase preparada e cai na fase migrada", () => {
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), "research-linhagem-"));
+  const destino = "research/linhagens/tst/TST-prova.md";
+  const manifesto = (fase) => [
+    "---", "id: MIG-PROPRIEDADE", "tipo_documento: governanca.protocolo", "estado_documental: ativo",
+    "autoria: Guilherme Farias Lima", "criado_em: 2026-08-11", "atualizado_em: 2026-08-11", "---", "",
+    "| Entidade | Origem atual | Destino | Fase | Origem legada | Hash legado | Atualizado em |",
+    "|---|---|---|---|---|---|---|",
+    // origem_atual segue a fase: o legado so deixa de ser autoritativo em `migrada`
+    `| TST-PROVA | ${fase === "migrada" ? "research" : "obsidian"} | ${destino} | ${fase} | | | 2026-08-11 |`,
+  ].join("\n");
+  const provaSemEstado = [
+    "---", "id: TST-PROVA", "tipo_documento: formal.prova", "estado_documental: em_revisao",
+    "autoria: Guilherme Farias Lima", "criado_em: 2026-08-11", "atualizado_em: 2026-08-11", "---", "",
+    // wikilink na convencao do Obsidian: nome nu, que so resolve por busca no cofre legado
+    "corpo verbatim citando [[um-arquivo-que-nao-existe-aqui]]",
+  ].join("\n");
+  const caminhoManifesto = path.join(root, "research", "migracao", "propriedade.md");
+  const falhas = (fase) => {
+    fs.writeFileSync(caminhoManifesto, manifesto(fase));
+    return validateResearch(root).issues.filter((issue) => issue.includes("TST-prova"));
+  };
+  try {
+    fs.mkdirSync(path.join(root, "research", "migracao"), { recursive: true });
+    fs.mkdirSync(path.join(root, "research", "linhagens", "tst"), { recursive: true });
+    fs.writeFileSync(path.join(root, destino), provaSemEstado);
+    createHistory(path.join(root, destino), {
+      motivo: "fixture de linhagem preparada, criada pelo proprio caso de teste",
+      papel: "arquiteto", origem: "nucleo.test.js", data: "2026-08-11", root,
+    });
+
+    // Copia fiel: o legado ainda e autoritativo, e a preparacao transcreve sem atribuir.
+    assert.deepEqual(falhas("preparada"), []);
+    assert.deepEqual(falhas("validada"), []);
+
+    // Autoridade transferida: as regras plenas voltam, e o documento nao as cumpre.
+    const aposMigrar = falhas("migrada");
+    assert(aposMigrar.some((issue) => issue.includes("formal.prova exige estado_prova")));
+    assert(aposMigrar.some((issue) => issue.includes("um-arquivo-que-nao-existe-aqui")));
+
+    // Fora do manifesto nao ha fase — logo nao ha isencao, mesmo estando sob linhagens/.
+    fs.writeFileSync(caminhoManifesto, manifesto("preparada").replace(/^\| TST-PROVA .*$/m, ""));
+    assert(validateResearch(root).issues.some((issue) => issue.includes("formal.prova exige estado_prova")));
+  } finally {
+    fs.rmSync(root, { recursive: true, force: true });
+  }
+});
+
 test("parser YAML recusa chaves duplicadas", () => {
   assert.throws(() => parseYamlSubset("id: A\nid: B", "fixture"), /chave duplicada/);
 });

@@ -12,7 +12,7 @@ atualizado_em: 2026-08-11
 **Gerado por** `node research/ferramentas/oportunidades.js fila`. Não editar à mão:
 divergência entre esta projeção e os documentos é defeito da projeção.
 
-Total: 5.
+Total: 6.
 
 ## Aguardando decisão do dono
 
@@ -22,6 +22,7 @@ Total: 5.
 | OP-002 | `registro` | aberta | inventario sato_tate, 05/ago | 2026-08-05 | [[research/oportunidades/OP-002-lab-c7-paley-modular-citado-por-5-documentos-nao-existe]] |
 | OP-003 | `registro` | aberta | inventario sato_tate, 05/ago | 2026-08-05 | [[research/oportunidades/OP-003-duas-causas-distintas-para-o-mesmo-sobreajuste-de-w3]] |
 | OP-004 | `defeito` | aberta | inventario sato_tate, 05/ago | 2026-08-05 | [[research/oportunidades/OP-004-detector-de-tautologia-nao-avalia-p-nao-primo]] |
+| OP-006 | `registro` | aberta | auditoria de migracao MER, 05/ago | 2026-08-05 | [[research/oportunidades/OP-006-veredito-inapelavel-cita-evidencia-por-caminho-absoluto-mort]] |
 
 ## Aceitas
 

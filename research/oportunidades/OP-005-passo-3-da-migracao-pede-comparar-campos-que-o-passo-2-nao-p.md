@@ -4,7 +4,7 @@ tipo_documento: investigacao.oportunidade
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
-estado: aberta
+estado: encerrada
 origem: piloto de migracao CTB, 05/ago
 criado_em: 2026-08-05
 atualizado_em: 2026-08-05
@@ -58,4 +58,18 @@ assuntos.
 
 ## Decisão
 
-<!-- preenchido pelo dono: aceita | recusada, com motivo e data -->
+**Aceita pelo dono em 2026-08-05**, em conversa, com instrução de resolver e seguir para
+`validada`.
+
+**Resolvida em** [[research/governanca/protocolos/migracao-entidade.md]], que passou a
+distinguir os dois verbos e a declarar o que cada fase exige:
+
+- a preparação **transcreve** o que o legado declara, em bloco delimitado com origem e
+  digest, e **não** atribui campo epistemológico;
+- `validada` certifica **fidelidade** — pergunta mecânica, decidível por digest;
+- `migrada` exige **classificação canônica atribuída por revisor**, porque fonte
+  autoritativa que contém enunciado precisa satisfazer o schema da sua classe.
+
+O corte é entre fidelidade e autoridade. Com ele, entidade não-claim deixa de ficar travada:
+pode permanecer em `validada` indefinidamente, com o legado ainda autoritativo e a cópia
+provada fiel, até haver revisor.

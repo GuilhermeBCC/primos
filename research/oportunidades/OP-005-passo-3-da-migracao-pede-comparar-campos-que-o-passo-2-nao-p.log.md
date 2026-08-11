@@ -17,3 +17,4 @@ Append-only. Protocolo: `research/governanca/protocolos/historico-de-arquivo.md`
 | # | data | papel | origem | tipo_mudanca | motivo | digest_depois |
 |--:|------|-------|--------|--------------|--------|---------------|
 | 1 | 2026-08-05 | arquiteto | piloto de migracao CTB, 05/ago | criacao | piloto de migracao travou na fase validada por dependencia circular entre os passos 2 e 3 do protocolo | 6464181879ce |
+| 2 | 2026-08-05 | arquiteto | decisao do dono, 05/ago | reclassificacao | dono aceitou e a correcao foi aplicada ao protocolo; oportunidade encerrada apontando o artefato que a resolveu | e4643d855ca6 |

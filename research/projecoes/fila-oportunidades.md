@@ -22,7 +22,6 @@ Total: 5.
 | OP-002 | `registro` | aberta | inventario sato_tate, 05/ago | 2026-08-05 | [[research/oportunidades/OP-002-lab-c7-paley-modular-citado-por-5-documentos-nao-existe]] |
 | OP-003 | `registro` | aberta | inventario sato_tate, 05/ago | 2026-08-05 | [[research/oportunidades/OP-003-duas-causas-distintas-para-o-mesmo-sobreajuste-de-w3]] |
 | OP-004 | `defeito` | aberta | inventario sato_tate, 05/ago | 2026-08-05 | [[research/oportunidades/OP-004-detector-de-tautologia-nao-avalia-p-nao-primo]] |
-| OP-005 | `defeito` | aberta | piloto de migracao CTB, 05/ago | 2026-08-05 | [[research/oportunidades/OP-005-passo-3-da-migracao-pede-comparar-campos-que-o-passo-2-nao-p]] |
 
 ## Aceitas
 
@@ -34,5 +33,7 @@ _vazio._
 
 ## Encerradas
 
-_vazio._
+| ID | tipo | estado | origem | criada | documento |
+|:--:|:----:|:------:|--------|:------:|-----------|
+| OP-005 | `defeito` | encerrada | piloto de migracao CTB, 05/ago | 2026-08-05 | [[research/oportunidades/OP-005-passo-3-da-migracao-pede-comparar-campos-que-o-passo-2-nao-p]] |
 

@@ -1,0 +1,48 @@
+---
+id: EVD-A-BRAIN-C-081
+tipo_documento: evidencia.dossie
+estado_documental: em_revisao
+autoria: Guilherme Farias Lima
+criado_em: 2026-08-11
+atualizado_em: 2026-08-11
+alvo: "[[research/evidencias/brain/C-081/evidencia.md#^A-BRAIN-C-081]]"
+tipo_enunciado: estimativa
+estado_epistemico: confirmado_no_escopo
+rigor: R2
+originalidade: nao_avaliada
+modo_sustentacao:
+  - evidencia_computacional
+legado_id: C-081
+legado_status: CONFIRMED
+legado_claim_sha256: 7ae33aa388ec703dd6b8a65235f3c41560ca2b1e5dec6bafd3b033c77c3e8db4
+legado_evidencia_sha256: 93029532df5bed63569101c5f387882614784b56d7588f7eeae32e0be97a3743
+legado_registry_sha256: 036c032f34243aaf900c9e2d30da772225954a4edfb933f7365128950bf39463
+relacoes:
+  cita:
+    - '[[obsidian/brain/REGISTRY.md]]'
+---
+
+# Dossiê preparado — C-081
+
+> [!afirmacao] A-BRAIN-C-081 — estimativa
+> Conjectura polilogarítmica empírica: ω₀/ln(p) ≈ 1.17 para 95 primos (p≤1201)
+> Evidência: [[research/evidencias/brain/C-081/evidencia.md]]
+^A-BRAIN-C-081
+
+## Estado legado
+
+- Status: CONFIRMED
+- Escopo: F-09
+- Data: 24/mai
+
+## Evidência registrada no legado
+
+`complexity_analysis.js`, consistente com ω=O(log p)
+
+## Limitações
+
+Equivalente em fase `preparada`: não é autoritativo e não altera o claim legado. Classificação e equivalência exigem revisão do revisor-integrador.
+
+## Proveniência e reprodução
+
+Fonte: [[obsidian/brain/REGISTRY.md]]. SHA-256 do arquivo: `036c032f34243aaf900c9e2d30da772225954a4edfb933f7365128950bf39463`.

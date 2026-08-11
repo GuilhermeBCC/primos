@@ -1,0 +1,48 @@
+---
+id: EVD-A-BRAIN-C-034
+tipo_documento: evidencia.dossie
+estado_documental: em_revisao
+autoria: Guilherme Farias Lima
+criado_em: 2026-08-11
+atualizado_em: 2026-08-11
+alvo: "[[research/evidencias/brain/C-034/evidencia.md#^A-BRAIN-C-034]]"
+tipo_enunciado: estimativa
+estado_epistemico: retratado
+rigor: R0
+originalidade: nao_avaliada
+modo_sustentacao:
+  - nao_aplicavel
+legado_id: C-034
+legado_status: RETRACTED
+legado_claim_sha256: 371cdd5d5836ecdb001da75ddd2cf655635d239eff44a698bdab3d7a97412fd1
+legado_evidencia_sha256: b1f69795277dc2da432725ff71f966ec263c82f9de45f3488dea21afae6db30b
+legado_registry_sha256: 036c032f34243aaf900c9e2d30da772225954a4edfb933f7365128950bf39463
+relacoes:
+  cita:
+    - '[[obsidian/brain/REGISTRY.md]]'
+---
+
+# Dossiê preparado — C-034
+
+> [!afirmacao] A-BRAIN-C-034 — estimativa
+> ~~disp_min = 1-6/π² = 0.3921~~
+> Evidência: [[research/evidencias/brain/C-034/evidencia.md]]
+^A-BRAIN-C-034
+
+## Estado legado
+
+- Status: RETRACTED
+- Escopo: F-04
+- Data: 15→16/mai
+
+## Evidência registrada no legado
+
+Drift ln(x) + confirmation bias
+
+## Limitações
+
+Equivalente em fase `preparada`: não é autoritativo e não altera o claim legado. Classificação e equivalência exigem revisão do revisor-integrador.
+
+## Proveniência e reprodução
+
+Fonte: [[obsidian/brain/REGISTRY.md]]. SHA-256 do arquivo: `036c032f34243aaf900c9e2d30da772225954a4edfb933f7365128950bf39463`.

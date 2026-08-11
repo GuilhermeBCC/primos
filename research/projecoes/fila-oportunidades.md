@@ -12,7 +12,7 @@ atualizado_em: 2026-08-11
 **Gerado por** `node research/ferramentas/oportunidades.js fila`. Não editar à mão:
 divergência entre esta projeção e os documentos é defeito da projeção.
 
-Total: 7.
+Total: 9.
 
 ## Aguardando decisão do dono
 
@@ -24,6 +24,8 @@ Total: 7.
 | OP-004 | `defeito` | aberta | inventario sato_tate, 05/ago | 2026-08-10 | [[research/oportunidades/OP-004-detector-de-tautologia-nao-avalia-p-nao-primo]] |
 | OP-006 | `registro` | aberta | auditoria de migracao MER, 05/ago | 2026-08-10 | [[research/oportunidades/OP-006-veredito-inapelavel-cita-evidencia-por-caminho-absoluto-mort]] |
 | OP-007 | `registro` | aberta | auditoria de claims lote 1, 10/ago | 2026-08-10 | [[research/oportunidades/OP-007-c-020-confirmado-no-registro-sem-evidencia-que-sustente-qual]] |
+| OP-008 | `registro` | aberta | revisao adversarial do lote 2 de claims, 11/ago | 2026-08-11 | [[research/oportunidades/OP-008-c-041-cita-script-que-nao-alcanca-a-escala-que-o-claim-afirm]] |
+| OP-009 | `registro` | aberta | revisao adversarial do lote 2 de claims, 11/ago | 2026-08-11 | [[research/oportunidades/OP-009-c-097-empacota-equivalencia-e-barreira-espectral-num-claim-s]] |
 
 ## Aceitas
 

@@ -12,7 +12,7 @@ atualizado_em: 2026-08-11
 **Gerado por** `node research/ferramentas/oportunidades.js fila`. Não editar à mão:
 divergência entre esta projeção e os documentos é defeito da projeção.
 
-Total: 10.
+Total: 11.
 
 ## Aguardando decisão do dono
 
@@ -24,6 +24,7 @@ Total: 10.
 | OP-008 | `registro` | aberta | revisao adversarial do lote 2 de claims, 11/ago | 2026-08-11 | [[research/oportunidades/OP-008-c-041-cita-script-que-nao-alcanca-a-escala-que-o-claim-afirm]] |
 | OP-009 | `registro` | aberta | revisao adversarial do lote 2 de claims, 11/ago | 2026-08-11 | [[research/oportunidades/OP-009-c-097-empacota-equivalencia-e-barreira-espectral-num-claim-s]] |
 | OP-010 | `registro` | aberta | revisao adversarial do lote 3 de claims, 11/ago | 2026-08-11 | [[research/oportunidades/OP-010-c-043-cita-como-evidencia-um-script-que-refuta-o-proprio-cla]] |
+| OP-011 | `registro` | aberta | fase 1 do plano do brain, 11/ago | 2026-08-11 | [[research/oportunidades/OP-011-10-das-13-retratacoes-nao-tem-claim-que-se-declare-retratado]] |
 
 ## Aceitas
 

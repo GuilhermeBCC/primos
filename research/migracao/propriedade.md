@@ -134,6 +134,19 @@ inventario e da validacao de proveniencia previstos no plano de migracao.
 | C-100 | obsidian | research/evidencias/brain/C-100/evidencia.md | preparada | obsidian/brain/REGISTRY.md | 036c032f34243aaf900c9e2d30da772225954a4edfb933f7365128950bf39463 | 2026-08-11T14:41:52.187Z |
 | C-101 | obsidian | research/evidencias/brain/C-101/evidencia.md | preparada | obsidian/brain/REGISTRY.md | 036c032f34243aaf900c9e2d30da772225954a4edfb933f7365128950bf39463 | 2026-08-11T14:41:52.331Z |
 | C-105 | obsidian | research/evidencias/brain/C-105/evidencia.md | preparada | obsidian/brain/REGISTRY.md | 036c032f34243aaf900c9e2d30da772225954a4edfb933f7365128950bf39463 | 2026-08-11T14:41:52.476Z |
+| R-01 | obsidian | research/evidencias/brain/R-01/retratacao.md | preparada | obsidian/brain/REGISTRY.md | 036c032f34243aaf900c9e2d30da772225954a4edfb933f7365128950bf39463 | 2026-08-11T22:05:24.112Z |
+| R-02 | obsidian | research/evidencias/brain/R-02/retratacao.md | preparada | obsidian/brain/REGISTRY.md | 036c032f34243aaf900c9e2d30da772225954a4edfb933f7365128950bf39463 | 2026-08-11T22:05:24.241Z |
+| R-03 | obsidian | research/evidencias/brain/R-03/retratacao.md | preparada | obsidian/brain/REGISTRY.md | 036c032f34243aaf900c9e2d30da772225954a4edfb933f7365128950bf39463 | 2026-08-11T22:05:24.382Z |
+| R-04 | obsidian | research/evidencias/brain/R-04/retratacao.md | preparada | obsidian/brain/REGISTRY.md | 036c032f34243aaf900c9e2d30da772225954a4edfb933f7365128950bf39463 | 2026-08-11T22:05:24.544Z |
+| R-05 | obsidian | research/evidencias/brain/R-05/retratacao.md | preparada | obsidian/brain/REGISTRY.md | 036c032f34243aaf900c9e2d30da772225954a4edfb933f7365128950bf39463 | 2026-08-11T22:05:24.689Z |
+| R-06 | obsidian | research/evidencias/brain/R-06/retratacao.md | preparada | obsidian/brain/REGISTRY.md | 036c032f34243aaf900c9e2d30da772225954a4edfb933f7365128950bf39463 | 2026-08-11T22:05:24.818Z |
+| R-07 | obsidian | research/evidencias/brain/R-07/retratacao.md | preparada | obsidian/brain/REGISTRY.md | 036c032f34243aaf900c9e2d30da772225954a4edfb933f7365128950bf39463 | 2026-08-11T22:05:24.965Z |
+| R-11 | obsidian | research/evidencias/brain/R-11/retratacao.md | preparada | obsidian/brain/REGISTRY.md | 036c032f34243aaf900c9e2d30da772225954a4edfb933f7365128950bf39463 | 2026-08-11T22:05:25.115Z |
+| R-08 | obsidian | research/evidencias/brain/R-08/retratacao.md | preparada | obsidian/brain/REGISTRY.md | 036c032f34243aaf900c9e2d30da772225954a4edfb933f7365128950bf39463 | 2026-08-11T22:05:25.254Z |
+| R-09 | obsidian | research/evidencias/brain/R-09/retratacao.md | preparada | obsidian/brain/REGISTRY.md | 036c032f34243aaf900c9e2d30da772225954a4edfb933f7365128950bf39463 | 2026-08-11T22:05:25.386Z |
+| R-10 | obsidian | research/evidencias/brain/R-10/retratacao.md | preparada | obsidian/brain/REGISTRY.md | 036c032f34243aaf900c9e2d30da772225954a4edfb933f7365128950bf39463 | 2026-08-11T22:05:25.495Z |
+| R-12 | obsidian | research/evidencias/brain/R-12/retratacao.md | preparada | obsidian/brain/REGISTRY.md | 036c032f34243aaf900c9e2d30da772225954a4edfb933f7365128950bf39463 | 2026-08-11T22:05:25.648Z |
+| R-13 | obsidian | research/evidencias/brain/R-13/retratacao.md | preparada | obsidian/brain/REGISTRY.md | 036c032f34243aaf900c9e2d30da772225954a4edfb933f7365128950bf39463 | 2026-08-11T22:05:25.782Z |
 
 ## Regras da tabela
 

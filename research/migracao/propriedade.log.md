@@ -20,3 +20,4 @@ Append-only. Protocolo: `research/governanca/protocolos/historico-de-arquivo.md`
 | 2 | 2026-08-05 | arquiteto | adicao-arquitetural-05ago | correcao | hash em fase legado era tratado como invariante vivo e derrubava o preflight a cada escrita legitima no ROADMAP | f261c2360c60 |
 | 3 | 2026-08-05 | arquiteto | piloto de migracao da linhagem CTB, 05/ago | migracao | cinco entidades da linhagem crivo_tensorial_bridge registradas na fase preparada, com destino e digest da origem | 5d5d5c3e3a7b |
 | 4 | 2026-08-05 | arquiteto | piloto de migracao CTB, 05/ago | migracao | cinco entidades da linhagem CTB passam de preparada para validada apos auditoria de fidelidade AUD-MIG-2026-08-05-002 | 99d6e0738c4f |
+| 5 | 2026-08-05 | arquiteto | piloto de migracao IPR, 05/ago | migracao | 28 entidades da linhagem inevitabilidade registradas e promovidas a validada apos auditoria AUD-MIG-2026-08-05-003 | 29cec0584172 |

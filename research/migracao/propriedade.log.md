@@ -25,3 +25,4 @@ Append-only. Protocolo: `research/governanca/protocolos/historico-de-arquivo.md`
 | 7 | 2026-08-10 | arquiteto | correcao de datas, 10/ago | correcao | data corrigida de 2026-08-05 para 2026-08-10: os artefatos foram datados pela ultima atividade do loop legado em vez do relogio, e o gerador de claims expos a divergencia ao gravar a data real | d866a3325b58 |
 | 8 | 2026-08-10 | arquiteto | migracao da espinha, 10/ago | migracao | 23 claims do lote 1 registrados na fase preparada pelo prepare-claim, com classificacao revisada adversarialmente | d866a3325b58 |
 | 9 | 2026-08-11 | arquiteto | migracao da espinha, 11/ago | migracao | 24 claims do lote 2 registrados na fase preparada apos revisao adversarial que corrigiu quatro atribuicoes | c8cb9340cf1a |
+| 10 | 2026-08-11 | arquiteto | migracao da espinha, 11/ago | migracao | 23 claims do lote 3 registrados na fase preparada; espinha elegivel fechada em 70 de 79 | 8f7c46bb8fab |

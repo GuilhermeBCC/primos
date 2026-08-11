@@ -1,0 +1,48 @@
+---
+id: EVD-A-BRAIN-C-073
+tipo_documento: evidencia.dossie
+estado_documental: em_revisao
+autoria: Guilherme Farias Lima
+criado_em: 2026-08-11
+atualizado_em: 2026-08-11
+alvo: "[[research/evidencias/brain/C-073/evidencia.md#^A-BRAIN-C-073]]"
+tipo_enunciado: limite
+estado_epistemico: confirmado_no_escopo
+rigor: R3
+originalidade: nao_avaliada
+modo_sustentacao:
+  - evidencia_computacional
+legado_id: C-073
+legado_status: CONFIRMED
+legado_claim_sha256: 6d84b4ee0592d26e66612c5e0d38e11714b3c21df1ef888731b679b620e07ab7
+legado_evidencia_sha256: a5cc5778b44bf265a1f1aa691eb0341fa71a99b57c72d3159ea3859c2425cf39
+legado_registry_sha256: 036c032f34243aaf900c9e2d30da772225954a4edfb933f7365128950bf39463
+relacoes:
+  cita:
+    - '[[obsidian/brain/REGISTRY.md]]'
+---
+
+# Dossiê preparado — C-073
+
+> [!afirmacao] A-BRAIN-C-073 — limite
+> Densidade squarefree de trinomiais (D=3) converge a zero de forma sub-exponencial rápida $O(N^{-1.5})$: $41.6\% \to 1.5\%$ em 12 escalas monotônicas
+> Evidência: [[research/evidencias/brain/C-073/evidencia.md]]
+^A-BRAIN-C-073
+
+## Estado legado
+
+- Status: CONFIRMED
+- Escopo: F-08
+- Data: 26/mai
+
+## Evidência registrada no legado
+
+`25_densidade_nula_3d.py`, 302.621 elementos em N=120
+
+## Limitações
+
+Equivalente em fase `preparada`: não é autoritativo e não altera o claim legado. Classificação e equivalência exigem revisão do revisor-integrador.
+
+## Proveniência e reprodução
+
+Fonte: [[obsidian/brain/REGISTRY.md]]. SHA-256 do arquivo: `036c032f34243aaf900c9e2d30da772225954a4edfb933f7365128950bf39463`.

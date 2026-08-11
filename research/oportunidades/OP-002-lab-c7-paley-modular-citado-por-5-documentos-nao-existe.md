@@ -4,10 +4,10 @@ tipo_documento: investigacao.oportunidade
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: registro
-estado: aberta
+estado: encerrada
 origem: inventario sato_tate, 05/ago
 criado_em: 2026-08-10
-atualizado_em: 2026-08-10
+atualizado_em: 2026-08-11
 ---
 
 # OP-002 — lab c7_paley_modular citado por 5 documentos nao existe
@@ -51,4 +51,12 @@ sobre o tema. `OP-001` trata de vocabulário legado, assunto distinto.
 
 ## Decisão
 
-<!-- preenchido pelo dono: aceita | recusada, com motivo e data -->
+**Resolvida em 2026-08-11**, por instrução do dono, pela via que não toca no legado.
+
+Criado [[research/migracao/EQUIVALENCIAS-DE-CAMINHO.md]], que liga a referência morta
+`labs_archive/c7_paley_modular/` ao caminho vivo onde o material foi absorvido, e nomeia o
+artefato que sustenta `R-13`.
+
+Os 5 documentos legados **não foram editados**: registro datado se clarifica com nota, não
+se reescreve. Quem lê a partir da camada nova encontra a rota; o original permanece como
+foi escrito.

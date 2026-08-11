@@ -1,13 +1,23 @@
 ---
 id: research.taxonomia.aliases-legado.v1
 tipo_documento: governanca.norma
-estado_documental: ativo
+estado_documental: substituido
 autoria: Guilherme Farias Lima
 criado_em: 2026-08-04
-atualizado_em: 2026-08-04
+atualizado_em: 2026-08-11
 ---
 
 # Aliases não canônicos do legado
+
+> **SUBSTITUÍDO em 2026-08-11.** Esta tabela mapeia 37 termos **ingleses**. Nenhum deles
+> ocorre no corpus real do projeto: os 8 mais centrais foram buscados nos 1266 arquivos
+> `.md` de `obsidian/` e retornaram **zero ocorrências cada**. O legado real é português.
+>
+> O de-para que vale é [[research/migracao/MAPEAMENTO-LEGADO.md]], levantado por leitura do
+> corpus completo: 1218 documentos, 220 termos.
+>
+> **Não use esta tabela para converter nada.** Ela fica como registro do que se supôs antes
+> de medir — apagá-la esconderia a suposição em vez de corrigi-la.
 
 **Autor intelectual:** Guilherme Farias Lima
 

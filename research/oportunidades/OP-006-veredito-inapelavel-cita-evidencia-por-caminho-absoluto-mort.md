@@ -4,10 +4,10 @@ tipo_documento: investigacao.oportunidade
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: registro
-estado: aberta
+estado: encerrada
 origem: auditoria de migracao MER, 05/ago
 criado_em: 2026-08-10
-atualizado_em: 2026-08-10
+atualizado_em: 2026-08-11
 ---
 
 # OP-006 — veredito inapelavel cita evidencia por caminho absoluto morto
@@ -63,4 +63,15 @@ veredito inapelável — origem e severidade distintas.
 
 ## Decisão
 
-<!-- preenchido pelo dono: aceita | recusada, com motivo e data -->
+**Resolvida em 2026-08-11**, por instrução do dono, pela mesma via do `OP-002`.
+
+[[research/migracao/EQUIVALENCIAS-DE-CAMINHO.md]] liga os dois caminhos absolutos extintos
+citados pelo veredito aos arquivos vivos correspondentes — proposta e JSON de métricas,
+ambos verificados presentes.
+
+O veredito **não foi tocado**. Ele é inapelável por norma, e a correção de rota não o
+reavalia: restaura a possibilidade de auditá-lo, que era exatamente o que estava perdido.
+
+Fica pendente a prevenção que a oportunidade também levanta: se o gerador de veredito for
+reaproveitado, deve emitir caminho relativo. Isso é decisão de ferramenta, não desta
+oportunidade.

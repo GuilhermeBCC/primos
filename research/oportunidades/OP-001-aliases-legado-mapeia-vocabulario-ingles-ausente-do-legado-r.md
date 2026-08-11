@@ -4,10 +4,10 @@ tipo_documento: investigacao.oportunidade
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
-estado: aberta
+estado: encerrada
 origem: auditoria de arquitetura, 05/ago
 criado_em: 2026-08-10
-atualizado_em: 2026-08-10
+atualizado_em: 2026-08-11
 ---
 
 # OP-001 — aliases-legado mapeia vocabulario ingles ausente do legado real
@@ -51,11 +51,23 @@ O mapa que faltava foi levantado a partir do corpus real e gravado em
 Ele **não substitui** esta oportunidade: decide-se ainda o que fazer com
 `aliases-legado.md`, que continua mapeando vocabulário inexistente.
 
-O levantamento mediu algo que reforça a urgência: **o termo legado não determina o tipo
-canônico em 61 % do corpus**. Só 163 de 682 arquivos (24 %) convertem pelo rótulo.
-`resultado`, o termo mais comum, tem 159 ocorrências e **33 %** de concordância — ele
-cobre simultaneamente saída de execução, análise e validação contra critério.
+O levantamento mediu algo que reforça a urgência. Números do inventário **fechado** (1218
+documentos lidos, 220 termos): **o termo legado não determina o tipo canônico em 54 % do
+corpus**; só 393 arquivos (32 %) convertem pelo rótulo. `resultado`, o termo mais comum, tem
+200 ocorrências e **38 %** de concordância — cobre simultaneamente saída de execução,
+análise e validação contra critério.
+
+*(Os números citados antes — 61 %, 163 de 682 — eram do inventário parcial e foram
+substituídos ao fechar o corpus. A conclusão não mudou.)*
 
 ## Decisão
 
-<!-- preenchido pelo dono: aceita | recusada, com motivo e data -->
+**Resolvida em 2026-08-11**, por instrução do dono.
+
+`research/taxonomia/aliases-legado.md` passou a `estado_documental: substituido`, com aviso
+no topo dizendo que a tabela não deve ser usada para converter nada.
+[[research/migracao/MAPEAMENTO-LEGADO.md]] declara `substitui` apontando para ela.
+
+**Não foi apagada**, deliberadamente: ela é o registro do que se supôs sobre o legado antes
+de medi-lo. Apagar esconderia a suposição em vez de corrigi-la — e a suposição custou uma
+referência normativa pendurada desde 04/ago.

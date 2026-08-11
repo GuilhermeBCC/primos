@@ -3,8 +3,8 @@ id: research.projecao.fila-oportunidades
 tipo_documento: operacao.fila
 estado_documental: ativo
 autoria: Guilherme Farias Lima
-criado_em: 2026-08-06
-atualizado_em: 2026-08-06
+criado_em: 2026-08-11
+atualizado_em: 2026-08-11
 ---
 
 # Fila de oportunidades — projeção
@@ -12,7 +12,7 @@ atualizado_em: 2026-08-06
 **Gerado por** `node research/ferramentas/oportunidades.js fila`. Não editar à mão:
 divergência entre esta projeção e os documentos é defeito da projeção.
 
-Total: 4.
+Total: 5.
 
 ## Aguardando decisão do dono
 
@@ -22,6 +22,7 @@ Total: 4.
 | OP-002 | `registro` | aberta | inventario sato_tate, 05/ago | 2026-08-05 | [[research/oportunidades/OP-002-lab-c7-paley-modular-citado-por-5-documentos-nao-existe]] |
 | OP-003 | `registro` | aberta | inventario sato_tate, 05/ago | 2026-08-05 | [[research/oportunidades/OP-003-duas-causas-distintas-para-o-mesmo-sobreajuste-de-w3]] |
 | OP-004 | `defeito` | aberta | inventario sato_tate, 05/ago | 2026-08-05 | [[research/oportunidades/OP-004-detector-de-tautologia-nao-avalia-p-nao-primo]] |
+| OP-005 | `defeito` | aberta | piloto de migracao CTB, 05/ago | 2026-08-05 | [[research/oportunidades/OP-005-passo-3-da-migracao-pede-comparar-campos-que-o-passo-2-nao-p]] |
 
 ## Aceitas
 

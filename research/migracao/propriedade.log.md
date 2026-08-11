@@ -18,3 +18,4 @@ Append-only. Protocolo: `research/governanca/protocolos/historico-de-arquivo.md`
 |--:|------|-------|--------|--------------|--------|---------------|
 | 1 | 2026-08-04 | arquiteto | DEC-001 | criacao | criado no lote inicial da camada research/, conforme a decisao DEC-001 de convivencia controlada | 2db70a51d7bc |
 | 2 | 2026-08-05 | arquiteto | adicao-arquitetural-05ago | correcao | hash em fase legado era tratado como invariante vivo e derrubava o preflight a cada escrita legitima no ROADMAP | f261c2360c60 |
+| 3 | 2026-08-05 | arquiteto | piloto de migracao da linhagem CTB, 05/ago | migracao | cinco entidades da linhagem crivo_tensorial_bridge registradas na fase preparada, com destino e digest da origem | 5d5d5c3e3a7b |

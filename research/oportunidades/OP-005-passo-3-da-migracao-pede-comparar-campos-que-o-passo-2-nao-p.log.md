@@ -1,0 +1,19 @@
+---
+id: research.historico.oportunidades-op-005-passo-3-da-migracao-pede-comparar-campos-que-o-passo-2-nao-p
+tipo_documento: operacao.historico_arquivo
+estado_documental: ativo
+autoria: Guilherme Farias Lima
+alvo: research/oportunidades/OP-005-passo-3-da-migracao-pede-comparar-campos-que-o-passo-2-nao-p.md
+criado_em: 2026-08-05
+atualizado_em: 2026-08-05
+---
+
+# Histórico — OP-005-passo-3-da-migracao-pede-comparar-campos-que-o-passo-2-nao-p.md
+
+Append-only. Protocolo: `research/governanca/protocolos/historico-de-arquivo.md`.
+
+## Entradas
+
+| # | data | papel | origem | tipo_mudanca | motivo | digest_depois |
+|--:|------|-------|--------|--------------|--------|---------------|
+| 1 | 2026-08-05 | arquiteto | piloto de migracao CTB, 05/ago | criacao | piloto de migracao travou na fase validada por dependencia circular entre os passos 2 e 3 do protocolo | 6464181879ce |

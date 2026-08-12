@@ -167,16 +167,35 @@ function verifyEvents(events, expectedId = null) {
   return { count: events.length, headHash: previous };
 }
 
+// Historia e fato; `NEXT` e politica sobre o FUTURO. Confundir os dois quebrou 8 tarefas ja
+// concluidas no dia em que `em_conformidade` entrou na maquina: elas registravam
+// `em_revisao -> concluida`, valido quando aconteceu e invalido depois, e passaram a ser
+// ilegiveis. Nenhuma delas mudou — a regua mudou.
+//
+// A integridade da historia e garantida pela CADEIA DE HASH, que `verifyEvents` confere e que
+// nenhuma alteracao de politica afeta. A continuidade (`estado_anterior` casa com o estado
+// corrente) tambem e propriedade da propria historia e continua sendo erro duro.
+//
+// O que deixa de ser erro e a transicao que hoje nao existe mais no `NEXT`. Ela fica
+// registrada como historica, para que uma auditoria consiga ve-la sem que a tarefa deixe de
+// ser legivel. Quem decide o que pode acontecer AGORA e `transitionTask`, e la `NEXT` vale
+// integralmente.
 function reduceEvents(events, expectedId = null) {
   verifyEvents(events, expectedId);
   if (!events.length || events[0].type !== "tarefa.criada") throw taskError("EVENT_CHAIN_CORRUPT", "Primeiro evento deve ser tarefa.criada.");
   let status = "criada";
+  const historicas = [];
   for (let index = 1; index < events.length; index += 1) {
     const event = events[index];
-    if (event.type !== "tarefa.transicao" || event.payload.estado_anterior !== status || !NEXT[status]?.has(event.payload.estado_destino)) throw taskError("INVALID_TRANSITION", `Transicao invalida no evento ${event.seq}.`);
+    if (event.type !== "tarefa.transicao" || event.payload.estado_anterior !== status) {
+      throw taskError("EVENT_CHAIN_CORRUPT", `Cadeia descontinua no evento ${event.seq}: esperado partir de '${status}'.`);
+    }
+    if (!NEXT[status]?.has(event.payload.estado_destino)) {
+      historicas.push({ seq: event.seq, de: status, para: event.payload.estado_destino });
+    }
     status = event.payload.estado_destino;
   }
-  return { status, headHash: events.at(-1).hash, updatedAt: events.at(-1).at };
+  return { status, headHash: events.at(-1).hash, updatedAt: events.at(-1).at, transicoesHistoricas: historicas };
 }
 
 function nextId(root) {
@@ -215,6 +234,7 @@ function listTasks(root, options = {}) {
       eventos: tarefa.events.length,
       ator_entrega: atorDe(tarefa.events, "resultado_entregue"),
       ator_revisao: atorDe(tarefa.events, "em_revisao"),
+      transicoes_historicas: tarefa.state.transicoesHistoricas || [],
       lease: leaseAtiva(taskDirectory(root, nome)),
     });
   }
@@ -304,7 +324,7 @@ function readTask(root, id) {
   const directory = taskDirectory(root, id); const events = readEvents(directory); const reduced = reduceEvents(events, id);
   const parsed = parseMarkdownFile(path.join(directory, "tarefa.md"));
   if (!parsed.metadata || parsed.metadata.tipo_documento !== "operacao.tarefa" || parsed.metadata.tarefa_id !== id || parsed.metadata.estado_operacional !== reduced.status) throw taskError("PROJECTION_MISMATCH", `tarefa.md diverge dos eventos de ${id}.`);
-  return { directory, events, state: { ...parsed.metadata, id, status: reduced.status, updatedAt: reduced.updatedAt }, projection: parsed };
+  return { directory, events, state: { ...parsed.metadata, id, status: reduced.status, updatedAt: reduced.updatedAt, transicoesHistoricas: reduced.transicoesHistoricas }, projection: parsed };
 }
 
 function projectionFields(directory, id) {

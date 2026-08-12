@@ -22,7 +22,7 @@ const fs = require("node:fs");
 const path = require("node:path");
 const { listTasks, readTask, transitionTask } = require("./tarefas");
 const { planejar } = require("./planejar");
-const { semTarefaViva } = require("./labs");
+const { ler: lerLabs, semTarefaViva } = require("./labs");
 const { lerOportunidades } = require("./planejar");
 const { dataLocal } = require("./metadata");
 
@@ -83,6 +83,20 @@ const PRIORIDADE = [
   },
 ];
 
+// Falha absorvida = o `lab.md` nomeia a tarefa em "Tecnicas descartadas". Enquanto nao
+// nomear, a falha nao virou memoria do lab.
+function falhasNaoAbsorvidas(root) {
+  const labs = lerLabs();
+  return listTasks(root)
+    .filter((t) => t.status === "falhou" && t.lab)
+    .filter((t) => {
+      const lab = labs.find((l) => l.id === t.lab);
+      if (!lab) return false;
+      try { return !fs.readFileSync(path.join(PROJECT_ROOT, lab.arquivo), "utf8").includes(t.id); }
+      catch { return false; }
+    });
+}
+
 function arquivoDePapel(papel) {
   const alvo = path.join(PROJECT_ROOT, PAPEIS, `${papel}.md`);
   return fs.existsSync(alvo) ? path.join(PAPEIS, `${papel}.md`).split(path.sep).join("/") : null;
@@ -139,6 +153,30 @@ function selecionar(root, ator, options = {}) {
   // oportunidades — reage ao que ja foi achado. Diretor olha o estado da pesquisa e decide
   // o que perseguir, inclusive quando nao ha oportunidade nenhuma na fila. Um lab aberto e
   // parado e o sinal mais forte de que falta direcao, nao de que falta triagem.
+  // Falha que o lab ainda nao absorveu vem ANTES de lab parado: o conhecimento produzido ao
+  // falhar e perecivel — enquanto a tecnica nao entrar em "Tecnicas descartadas", o proximo
+  // diretor pode repetir a tentativa que acabou de custar um ciclo inteiro.
+  const naoAbsorvidas = falhasNaoAbsorvidas(root);
+  if (naoAbsorvidas.length) {
+    const f = naoAbsorvidas[0];
+    return {
+      ordem: {
+        tarefa: f.id,
+        lab: f.lab,
+        titulo: `absorver a falha de ${f.id} em ${f.lab}`,
+        papel: "diretor",
+        arquivo_do_papel: arquivoDePapel("diretor"),
+        pasta: `${root.split(path.sep).join("/")}/${f.id}`,
+        estado_atual: "falhou",
+        proximo_estado: null,
+        porque: "tarefa falhou e o lab ainda nao registrou a tecnica descartada; o sistema pagou pela informacao e nao guardou",
+        como: `node research/ferramentas/labs.js atualizar --lab <slug> --descartar "<tecnica>, falhou em ${f.id} porque <motivo>"`,
+        ator,
+      },
+      recusadas,
+    };
+  }
+
   const orfaos = semTarefaViva({ root });
   if (orfaos.length) {
     const lab = orfaos[0];

@@ -19,6 +19,7 @@ const { despertar } = require("../ferramentas/despertar.js");
 const { triar } = require("../ferramentas/planejar.js");
 const { semTarefaViva } = require("../ferramentas/labs.js");
 const { confirmar, iniciar, ler: lerPropostas } = require("../ferramentas/propor.js");
+const { achados: achadosRetro } = require("../ferramentas/retrospectiva.js");
 const { mountContext, planContext, sha256, validateOutboxWrite } = require("../ferramentas/montar-contexto.js");
 
 const PROJECT_ROOT = path.resolve(__dirname, "..", "..");
@@ -417,4 +418,32 @@ test("proposta sem decisao barra a revisao, e falha sem rastro barra o encerrame
   } finally {
     fs.rmSync(raiz, { recursive: true, force: true });
   }
+});
+
+test("historia e fato, NEXT e politica: mudar a maquina nao pode invalidar tarefa concluida", () => {
+  // Ao introduzir `em_conformidade`, 8 tarefas ja concluidas ficaram ilegiveis: registravam
+  // `em_revisao -> concluida`, valido quando aconteceu e ausente do NEXT depois. Nenhuma
+  // delas mudou — a regua mudou. A integridade da historia e a cadeia de hash; NEXT governa
+  // o que pode acontecer AGORA.
+  const t = readTask("research/tarefas", "T-008");
+  assert.equal(t.state.status, "concluida");
+  assert.deepEqual(t.state.transicoesHistoricas, [{ seq: 9, de: "em_revisao", para: "concluida" }]);
+});
+
+test("retrospectiva separa morte pelo criterio de ma formulacao", () => {
+  // A distincao que o resto da arquitetura tornou registravel: morrer pelo proprio criterio
+  // e RESULTADO; nao chegar a testar e defeito de quem formulou.
+  const semCriterio = achadosRetro({
+    falhas: { total: 4, por_criterio: 0, ma_formulacao: 4, nao_absorvidas_pelo_lab: [] },
+    bloqueios: [], labs: { total: 1, sem_objeto: 0 }, oportunidades: { para_lab: 0 },
+  });
+  assert(semCriterio.some((x) => /criterio de morte esta decorativo/.test(x.texto)));
+  assert(semCriterio.some((x) => /defeito de formulacao/.test(x.texto)));
+
+  // Falhas todas pelo criterio: nenhum achado. Rota que nao existia nao e defeito de ninguem.
+  const saudavel = achadosRetro({
+    falhas: { total: 4, por_criterio: 4, ma_formulacao: 0, nao_absorvidas_pelo_lab: [] },
+    bloqueios: [], labs: { total: 1, sem_objeto: 0 }, oportunidades: { para_lab: 0 },
+  });
+  assert.deepEqual(saudavel, []);
 });

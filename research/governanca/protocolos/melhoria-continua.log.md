@@ -18,3 +18,4 @@ Append-only. Protocolo: `research/governanca/protocolos/historico-de-arquivo.md`
 |--:|------|-------|--------|--------------|--------|---------------|
 | 1 | 2026-08-05 | arquiteto | adicao-arquitetural-05ago | criacao | o fluxo nao tinha processo que o criticasse com medida em vez de impressao | 4ee4ec296694 |
 | 2 | 2026-08-10 | arquiteto | correcao de datas, 10/ago | correcao | data corrigida de 2026-08-05 para 2026-08-10: os artefatos foram datados pela ultima atividade do loop legado em vez do relogio, e o gerador de claims expos a divergencia ao gravar a data real | 8c0187eb8183 |
+| 3 | 2026-08-12 | arquiteto | fechar as duas ultimas pontas | correcao | retrospectiva deixa de ser protocolo sem ferramenta: research/ferramentas/retrospectiva.js mede o fluxo e nomeia dono por achado | 8c0187eb8183 |

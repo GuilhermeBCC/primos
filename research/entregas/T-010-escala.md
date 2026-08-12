@@ -60,9 +60,22 @@ Sem o segundo conserto a ferramenta acertaria `C-041` pelo motivo errado.
 | **artefato citado não existe no repositório** | **3** |
 | evidência cita documento, não código | 3 |
 
-**A cobertura real é de 17 claims, não 79**, e a ferramenta diz isso em vez de silenciar. Os
-62 primeiros estão fora do escopo por construção: sem grandeza afirmada não há escala a
-auditar.
+> **Corrigido na revisão.** Esta seção dizia "a cobertura real é de 17 claims, não 79".
+> **Está errado, e erra 17×.** Dezessete claims afirmam uma grandeza; desses, dezesseis
+> caem por outra causa antes de qualquer comparação. **Um único claim foi de fato comparado**
+> — `C-041`.
+
+**A cobertura real é de 1 claim em 79.** A ferramenta compara grandeza afirmada com alcance
+declarado, e só um claim no corpus tem os dois lados disponíveis.
+
+É desconfortável e é o número certo. Vale registrar a ironia: a entrega sobre a ferramenta
+que detecta grandeza afirmada além do que o artefato sustenta afirmava cobertura 17× maior
+que a medida. O mesmo defeito, na mesma página.
+
+Os 62 sem grandeza estão fora do escopo por construção. **Os outros 16 são o achado real
+desta varredura:** claims que afirmam número e cuja evidência não permite conferir — três
+citam artefato inexistente, quatro não citam executável, três citam documento, seis têm
+artefato sem limite declarado.
 
 **Os 3 com artefato inexistente são achado adjacente** — mesma família de `OP-006` (caminho
 morto), colhida de graça por esta varredura.
@@ -70,6 +83,8 @@ morto), colhida de graça por esta varredura.
 ## Critério de aceitação, conferido
 
 - ✅ roda sobre os 79 e reporta por claim, com motivo;
+- ⚠️ **cobertura de 1/79** — a ferramenta cumpre o critério, e o critério revela que quase
+  nada no corpus é auditável por esta via;
 - ✅ nenhum silêncio: toda incerteza vira `nao_verificavel` **com causa nomeada**;
 - ✅ falso positivo aceitável — nenhum ocorreu, e o falso **negativo** que ocorreu foi
   achado e consertado.

@@ -17,3 +17,4 @@ Append-only. Protocolo: `research/governanca/protocolos/historico-de-arquivo.md`
 | # | data | papel | origem | tipo_mudanca | motivo | digest_depois |
 |--:|------|-------|--------|--------------|--------|---------------|
 | 1 | 2026-08-11 | agente-cientifico | execucao das tarefas T-008 a T-015 | criacao | entrega da tarefa, com criterio de aceitacao conferido e limites declarados | 410dec4f600d |
+| 2 | 2026-08-11 | revisor-critico | revisao das oito entregas | correcao | correcao aplicada apos revisao: ver research/entregas/REVISAO-T008-T015.md | 59139760c70c |

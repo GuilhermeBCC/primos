@@ -4,10 +4,10 @@ tipo_documento: operacao.tarefa
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tarefa_id: T-012
-estado_operacional: resultado_entregue
+estado_operacional: concluida
 papel: agente-cientifico
 criado_em: 2026-08-12T03:18:31.728Z
-atualizado_em: 2026-08-12T03:46:24.944Z
+atualizado_em: 2026-08-12T03:55:59.830Z
 ---
 
 # T-012 — Decidir qual causa produz o sobreajuste de W3, ou se as duas operam

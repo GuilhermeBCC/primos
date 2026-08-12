@@ -4,10 +4,10 @@ tipo_documento: operacao.tarefa
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tarefa_id: T-014
-estado_operacional: resultado_entregue
+estado_operacional: concluida
 papel: agente-cientifico
 criado_em: 2026-08-12T03:18:31.790Z
-atualizado_em: 2026-08-12T03:46:25.002Z
+atualizado_em: 2026-08-12T03:55:59.957Z
 ---
 
 # T-014 — Classificar as 10 retratacoes orfas e declarar as intencionais

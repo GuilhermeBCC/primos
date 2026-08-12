@@ -6,6 +6,7 @@ autoria: Guilherme Farias Lima
 tarefa_id: T-004
 estado_operacional: criada
 papel: montador-contexto
+lab: LAB-LANGLANDS-GEOMETRIC-BRIDGE
 criado_em: 2026-08-11T20:57:50.322Z
 atualizado_em: 2026-08-11T20:57:50.322Z
 ---

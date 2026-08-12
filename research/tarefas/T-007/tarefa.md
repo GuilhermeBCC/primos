@@ -6,6 +6,7 @@ autoria: Guilherme Farias Lima
 tarefa_id: T-007
 estado_operacional: criada
 papel: montador-contexto
+lab: LAB-GENERALIZACAO-RUIDO-CENTRAL
 criado_em: 2026-08-11T20:57:50.569Z
 atualizado_em: 2026-08-11T20:57:50.569Z
 ---

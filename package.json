@@ -10,6 +10,7 @@
     "research:task": "node research/ferramentas/tarefas.js",
     "research:despertar": "node research/ferramentas/despertar.js",
     "research:planejar": "node research/ferramentas/planejar.js",
+    "research:labs": "node research/ferramentas/labs.js",
     "research:fila": "node research/ferramentas/tarefas.js list --root research/tarefas",
     "research:revisao": "node research/ferramentas/revisao-critica.js",
     "research:context": "node research/ferramentas/montar-contexto.js",

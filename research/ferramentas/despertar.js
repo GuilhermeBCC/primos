@@ -22,6 +22,7 @@ const fs = require("node:fs");
 const path = require("node:path");
 const { listTasks, readTask, transitionTask } = require("./tarefas");
 const { planejar } = require("./planejar");
+const { semTarefaViva } = require("./labs");
 const { dataLocal } = require("./metadata");
 
 const PROJECT_ROOT = path.resolve(__dirname, "..", "..");
@@ -130,7 +131,35 @@ function selecionar(root, ator, options = {}) {
       };
     }
   }
-  // Nenhuma tarefa pede atencao. Antes de dizer "fila vazia", verifica se ha o que planejar
+  // Nenhuma tarefa pede atencao. Antes de qualquer outra coisa, a pergunta que so passou a
+  // existir quando lab virou entidade: ha PESQUISA ABERTA sem trabalho em curso?
+  //
+  // Isto vem antes do planejador de proposito. Planejador trabalha a partir da fila de
+  // oportunidades — reage ao que ja foi achado. Diretor olha o estado da pesquisa e decide
+  // o que perseguir, inclusive quando nao ha oportunidade nenhuma na fila. Um lab aberto e
+  // parado e o sinal mais forte de que falta direcao, nao de que falta triagem.
+  const orfaos = semTarefaViva({ root });
+  if (orfaos.length) {
+    const lab = orfaos[0];
+    return {
+      ordem: {
+        tarefa: null,
+        lab: lab.id,
+        titulo: `dirigir ${lab.id}: pesquisa aberta sem tarefa viva`,
+        papel: "diretor",
+        arquivo_do_papel: arquivoDePapel("diretor"),
+        pasta: path.dirname(lab.arquivo),
+        estado_atual: lab.estado_lab,
+        proximo_estado: null,
+        porque: "lab aberto sem tarefa viva: avaliar o estado da pesquisa, tracar o plano e criar as tarefas dele",
+        labs_parados: orfaos.length,
+        ator,
+      },
+      recusadas,
+    };
+  }
+
+  // Depois do diretor: verifica se ha o que planejar
   // — e essa e a diferenca entre um sistema que para quando a fila esvazia e um que nao.
   try {
     const plano = planejar({ root, ator, teto: options.teto });

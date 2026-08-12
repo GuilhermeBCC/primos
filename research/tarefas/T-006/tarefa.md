@@ -6,6 +6,7 @@ autoria: Guilherme Farias Lima
 tarefa_id: T-006
 estado_operacional: criada
 papel: montador-contexto
+lab: LAB-GENERALIZACAO-ESPECTRAL-ALGEBRICA
 criado_em: 2026-08-11T20:57:50.492Z
 atualizado_em: 2026-08-11T20:57:50.492Z
 ---

@@ -6,6 +6,7 @@ autoria: Guilherme Farias Lima
 tarefa_id: T-003
 estado_operacional: criada
 papel: montador-contexto
+lab: LAB-INFORMACAO-CRIVO-GAPS
 criado_em: 2026-08-11T20:57:50.232Z
 atualizado_em: 2026-08-11T20:57:50.232Z
 ---

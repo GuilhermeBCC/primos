@@ -18,7 +18,7 @@ const { bloqueios } = require("./revisao-critica");
 const DOCUMENT_TYPES = new Set([
   ...["norma", "constituicao", "protocolo", "papel", "template", "decisao"].map((v) => `governanca.${v}`),
   ...["tarefa", "briefing", "fila", "estado", "roadmap", "log", "diario", "manifesto_contexto", "evento", "lease", "historico_arquivo"].map((v) => `operacao.${v}`),
-  ...["pergunta", "objetivo", "hipoteses", "conjectura", "tese_argumentativa", "proposta", "pre_registro", "plano_estudo", "oportunidade"].map((v) => `investigacao.${v}`),
+  ...["pergunta", "objetivo", "hipoteses", "conjectura", "tese_argumentativa", "proposta", "pre_registro", "plano_estudo", "oportunidade", "lab"].map((v) => `investigacao.${v}`),
   ...["definicoes", "modelo_teorico", "derivacao", "rascunho_demonstracao", "prova", "contraexemplo", "obstrucao_no_go"].map((v) => `formal.${v}`),
   ...["protocolo", "relatorio", "registro_execucao"].map((v) => `estudo.${v}`),
   ...["dossie", "dataset", "dados_entrada", "codigo", "workflow", "ambiente", "saida_bruta", "resultado_processado", "figura_tabela", "fonte_primaria", "fonte_secundaria"].map((v) => `evidencia.${v}`),
@@ -194,6 +194,18 @@ function validateMetadata(metadata, file, issues, isentos) {
     }
     if (metadata.estado && !new Set(["aberta", "resolvida", "retirada"]).has(String(metadata.estado))) {
       issues.push(`${label}: estado de parecer invalido '${metadata.estado}'`);
+    }
+  }
+  // Lab e pesquisa EM ABERTO, e os dois campos abaixo sao o que impede que ele vire
+  // deposito: sem objeto nao se sabe o que se investiga, e sem criterio de encerramento o
+  // lab nunca fecha. Encerrar exige `desfecho`, porque "resolvida" e "abandonada" contam a
+  // mesma coisa no indice e significam coisas opostas para quem for reabrir.
+  if (metadata.tipo_documento === "investigacao.lab" && !migradoVerbatim(file, isentos)) {
+    if (!new Set(["aberta", "em_curso", "suspensa", "encerrada"]).has(String(metadata.estado_lab))) {
+      issues.push(`${label}: estado_lab invalido '${metadata.estado_lab}'`);
+    }
+    if (metadata.estado_lab === "encerrada" && !new Set(["resolvida", "refutada", "abandonada", "superada", "absorvida"]).has(String(metadata.desfecho))) {
+      issues.push(`${label}: lab encerrado exige desfecho (resolvida|refutada|abandonada|superada|absorvida)`);
     }
   }
   // Dossie canonico exige os eixos completos; copia em fase preparada/validada nao os tem

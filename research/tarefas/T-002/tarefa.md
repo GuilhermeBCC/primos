@@ -6,6 +6,7 @@ autoria: Guilherme Farias Lima
 tarefa_id: T-002
 estado_operacional: criada
 papel: montador-contexto
+lab: LAB-CURVAS-ELIPTICAS-SCHOOF
 criado_em: 2026-08-11T20:57:50.148Z
 atualizado_em: 2026-08-11T20:57:50.148Z
 ---

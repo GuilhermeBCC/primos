@@ -6,6 +6,7 @@ autoria: Guilherme Farias Lima
 tarefa_id: T-005
 estado_operacional: criada
 papel: montador-contexto
+lab: LAB-CRIVAGEM-KUMMER-ALTAS-DIMENSOES
 criado_em: 2026-08-11T20:57:50.406Z
 atualizado_em: 2026-08-11T20:57:50.406Z
 ---

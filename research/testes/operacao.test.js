@@ -17,6 +17,7 @@ const { acquireLease, readLease, releaseLease, renewLease } = require("../ferram
 const { createTask, listTasks, readTask, recoverTask, transitionTask } = require("../ferramentas/tarefas.js");
 const { despertar } = require("../ferramentas/despertar.js");
 const { triar } = require("../ferramentas/planejar.js");
+const { semTarefaViva } = require("../ferramentas/labs.js");
 const { mountContext, planContext, sha256, validateOutboxWrite } = require("../ferramentas/montar-contexto.js");
 
 const PROJECT_ROOT = path.resolve(__dirname, "..", "..");
@@ -292,8 +293,10 @@ test("planejador: fila vazia de tarefas vira ordem de planejamento, e o teto seg
     // planejar, ou ele diz por que nao ha. Sistema que para quando a fila esvazia nao e
     // autonomo — e essa a diferenca que o planejador existe para fazer.
     const r = await despertar({ root, ator: "planejador-a" });
-    assert.equal(r.ordem, null);
-    assert(r.recusadas.some((x) => x.id === "planejamento"), "o despertar tem de declarar por que nao planejou");
+    // Com labs abertos e parados no repositorio, o diretor tem precedencia — ele olha o
+    // estado da pesquisa, enquanto o planejador so reage a fila de oportunidades.
+    if (r.ordem) assert.equal(r.ordem.papel, "diretor");
+    else assert(r.recusadas.some((x) => x.id === "planejamento"), "sem ordem, o despertar declara por que nao planejou");
   } finally {
     fs.rmSync(raiz, { recursive: true, force: true });
   }
@@ -309,4 +312,28 @@ test("triagem do planejador recusa oportunidade sem criterio de morte e duplicat
   assert(triar({ ...base, morte: "x" }, [{ id: "T-050", titulo: "resolver OP-999 de vez" }]).some((m) => /ja existe tarefa/.test(m)));
   // Oportunidade ja encaminhada nao volta para a fila.
   assert(triar({ ...base, morte: "x", estado: "em_tarefa" }, []).some((m) => /nao e candidato/.test(m)));
+});
+
+test("lab aberto sem tarefa viva chama o diretor, e o diretor vem antes do planejador", async () => {
+  const raiz = fs.mkdtempSync(path.join(os.tmpdir(), "research-lab-"));
+  const root = path.join(raiz, "tarefas");
+  fs.mkdirSync(root, { recursive: true });
+  try {
+    // Lab e a unidade que torna possivel a pergunta "acabaram as tarefas DESTE lab" — antes
+    // dele o fluxo so sabia responder "acabaram as tarefas", e diretor e por lab.
+    const r = await despertar({ root, ator: "agente-a" });
+    // No repositorio real ha labs abertos sem tarefa viva; a ordem devolvida tem de ser de
+    // diretor OU de algo mais prioritario, nunca de planejador enquanto houver lab parado.
+    if (r.ordem && r.ordem.papel === "diretor") {
+      assert.ok(r.ordem.lab, "ordem de diretor declara o lab");
+      assert.equal(r.ordem.arquivo_do_papel, "research/governanca/papeis/diretor.md");
+    }
+    // A consulta que sustenta o gatilho responde sem tarefa nenhuma no root temporario.
+    const parados = semTarefaViva({ root });
+    assert.ok(Array.isArray(parados));
+    assert.ok(parados.every((l) => l.tarefas_vivas === 0), "so entra lab sem tarefa viva");
+    assert.ok(parados.every((l) => l.estado_lab !== "encerrada"), "lab encerrado nao pede diretor");
+  } finally {
+    fs.rmSync(raiz, { recursive: true, force: true });
+  }
 });

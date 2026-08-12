@@ -91,6 +91,7 @@ function renderTask(state) {
     `tarefa_id: ${state.id}`,
     `estado_operacional: ${state.status}`,
     `papel: ${state.role}`,
+    ...(state.lab ? [`lab: ${state.lab}`] : []),
     `criado_em: ${state.createdAt}`,
     `atualizado_em: ${state.updatedAt}`,
     "---", "", `# ${state.id} — ${state.title}`, "", "## Objetivo", "", state.objective,
@@ -206,6 +207,7 @@ function listTasks(root, options = {}) {
       id: nome,
       status: tarefa.state.status,
       papel: meta.papel,
+      lab: meta.lab || null,
       titulo: projectionFields(taskDirectory(root, nome), nome).title,
       atualizado_em: tarefa.state.updatedAt,
       eventos: tarefa.events.length,
@@ -284,7 +286,10 @@ async function createTask(root, input, options = {}) {
     for (const subdir of ["bundle", "outbox", "lease", "eventos"]) fs.mkdirSync(path.join(directory, subdir));
     try {
       const at = input.at || new Date().toISOString(); if (!Number.isFinite(Date.parse(at))) throw taskError("INVALID_ARGUMENT", "Timestamp invalido.");
-      const state = { id, title, role, objective, instructions, authorship, status: "criada", createdAt: at, updatedAt: at };
+      // `lab` liga a tarefa a uma pesquisa aberta. Tarefa sem lab e legitima — trabalho
+      // de plataforma nao pertence a lab nenhum — mas so tarefa COM lab conta para decidir
+      // se aquele lab ficou sem trabalho e precisa de diretor.
+      const state = { id, title, role, objective, instructions, authorship, lab: input.lab ? String(input.lab).trim() : null, status: "criada", createdAt: at, updatedAt: at };
       writeAtomic(path.join(directory, "tarefa.md"), renderTask(state));
       const event = { version: 1, taskId: id, seq: 1, eventId: input.eventId || crypto.randomUUID(), at, type: "tarefa.criada", payload: { titulo: title, papel: role, objetivo_sha256: sha256(objective), instrucoes_sha256: sha256(instructions), motivo: "Tarefa criada." }, prevHash: null };
       event.hash = eventHash(event); appendEvent(directory, event);
@@ -314,7 +319,7 @@ function projectionFields(directory, id) {
 function repairTaskProjection(root, id) {
   const directory = taskDirectory(root, id), events = readEvents(directory), reduced = reduceEvents(events, id);
   const fields = projectionFields(directory, id);
-  writeAtomic(path.join(directory, "tarefa.md"), renderTask({ id, title: fields.title, role: fields.meta.papel, objective: fields.objective, instructions: fields.instructions, authorship: fields.meta.autoria, status: reduced.status, createdAt: fields.meta.criado_em, updatedAt: reduced.updatedAt }));
+  writeAtomic(path.join(directory, "tarefa.md"), renderTask({ id, title: fields.title, role: fields.meta.papel, objective: fields.objective, instructions: fields.instructions, authorship: fields.meta.autoria, lab: fields.meta.lab, status: reduced.status, createdAt: fields.meta.criado_em, updatedAt: reduced.updatedAt }));
   return readTask(root, id);
 }
 
@@ -353,7 +358,7 @@ async function transitionTask(root, id, status, options = {}) {
     event.hash = eventHash(event); appendEvent(directory, event);
     const meta = current.projection.metadata;
     const { title, objective, instructions } = projectionFields(directory, id);
-    writeAtomic(path.join(directory, "tarefa.md"), renderTask({ id, title, role: meta.papel, objective, instructions, authorship: meta.autoria, status, createdAt: meta.criado_em, updatedAt: event.at }));
+    writeAtomic(path.join(directory, "tarefa.md"), renderTask({ id, title, role: meta.papel, objective, instructions, authorship: meta.autoria, lab: meta.lab, status, createdAt: meta.criado_em, updatedAt: event.at }));
     const result = { event, state: readTask(root, id).state };
     if (claimed) result.claimLease = claimed;
     if (status === "resultado_entregue") releaseLease(path.join(directory, "lease"), options.claimToken);
@@ -369,7 +374,7 @@ async function transitionTask(root, id, status, options = {}) {
 function parseFlags(argv) { const [command, ...rest] = argv, flags = {}; for (let i = 0; i < rest.length; i += 2) { if (!rest[i]?.startsWith("--") || rest[i + 1] === undefined) throw taskError("INVALID_ARGUMENT", "Flags invalidas."); flags[rest[i].slice(2)] = rest[i + 1]; } return { command, flags }; }
 async function main(argv = process.argv.slice(2)) {
   const { command, flags } = parseFlags(argv); if (!flags.root) throw taskError("INVALID_ARGUMENT", "--root e obrigatorio."); let result;
-  if (command === "create") result = await createTask(flags.root, { id: flags.id, title: flags.title, role: flags.role, objective: flags.objective, instructions: flags.instructions });
+  if (command === "create") result = await createTask(flags.root, { id: flags.id, title: flags.title, role: flags.role, objective: flags.objective, instructions: flags.instructions, lab: flags.lab });
   else if (command === "transition") result = await transitionTask(flags.root, flags.id, flags.status, { reason: flags.reason, ator: flags.ator, eventId: flags["event-id"], owner: flags.owner, claimToken: flags["claim-token"], claimTtlMs: flags["claim-ttl-ms"] ? Number(flags["claim-ttl-ms"]) : undefined });
   else if (command === "list") result = listTasks(flags.root, { status: flags.status ? flags.status.split(",") : undefined });
   else if (command === "recover") result = await recoverTask(flags.root, flags.id);

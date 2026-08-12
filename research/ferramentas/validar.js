@@ -13,6 +13,7 @@ const path = require("node:path");
 const { listMarkdownFiles, parseMarkdownFile } = require("./metadata");
 const { parseOwnershipFile, validateOwnership } = require("./propriedade");
 const { findRetiredDatabaseArtifacts } = require("./artefatos-aposentados");
+const { bloqueios } = require("./revisao-critica");
 
 const DOCUMENT_TYPES = new Set([
   ...["norma", "constituicao", "protocolo", "papel", "template", "decisao"].map((v) => `governanca.${v}`),
@@ -180,6 +181,20 @@ function validateMetadata(metadata, file, issues, isentos) {
   }
   if (metadata.tipo_documento === "formal.rascunho_demonstracao" && new Set(["completa", "verificada_independentemente"]).has(metadata.estado_prova)) {
     issues.push(`${label}: demonstracao completa deve ser reclassificada como formal.prova`);
+  }
+  // Parecer de merito e o unico documento que pode BLOQUEAR promocao, entao seus campos
+  // de controle sao obrigatorios: sem alvo nao ha o que bloquear, e sem estado/severidade
+  // o bloqueio nao tem como ser levantado.
+  if (metadata.tipo_documento === "avaliacao.revisao_critica" && !migradoVerbatim(file, isentos)) {
+    for (const required of ["alvo_entidade", "severidade", "estado"]) {
+      if (!metadata[required]) issues.push(`${label}: revisao_critica sem campo obrigatorio ${required}`);
+    }
+    if (metadata.severidade && !new Set(["bloqueante", "maior", "menor"]).has(String(metadata.severidade))) {
+      issues.push(`${label}: severidade invalida '${metadata.severidade}'`);
+    }
+    if (metadata.estado && !new Set(["aberta", "resolvida", "retirada"]).has(String(metadata.estado))) {
+      issues.push(`${label}: estado de parecer invalido '${metadata.estado}'`);
+    }
   }
   // Dossie canonico exige os eixos completos; copia em fase preparada/validada nao os tem
   // ainda (ver `migradoVerbatim`). Passam a ser exigidos quando um revisor classificar.
@@ -408,6 +423,25 @@ function validateAssertionBlocks(body, file, issues) {
   }
 }
 
+// A porta. `C-043` acumulou uma auditoria que o contradizia enquanto seguia marcado como
+// confirmado — porque nada ligava o parecer ao estado do claim. Aqui a ligacao e mecanica:
+// enquanto houver parecer aberto e bloqueante contra a entidade, ela nao passa de
+// `validada`. Levantar o bloqueio exige fechar o parecer, nao contorna-lo.
+function validateCriticalReviews(projectRoot, issues) {
+  const manifesto = path.join(projectRoot, "research", "migracao", "propriedade.md");
+  if (!fs.existsSync(manifesto)) return;
+  let registros;
+  try { registros = parseOwnershipFile(manifesto).records; } catch { return; }
+  const abertos = bloqueios(projectRoot);
+  if (!abertos.size) return;
+  for (const record of registros) {
+    if (!new Set(["migrada", "legado_projetado", "encerrada"]).has(record.fase)) continue;
+    const pareceres = abertos.get(record.entidade);
+    if (!pareceres) continue;
+    issues.push(`research/migracao/propriedade.md:${record.line}: ${record.entidade} em fase ${record.fase} com parecer bloqueante aberto: ${pareceres.map((p) => p.arquivo).join(", ")}`);
+  }
+}
+
 function validateResearch(projectRoot) {
   const root = path.join(projectRoot, "research");
   const issues = [];
@@ -441,6 +475,7 @@ function validateResearch(projectRoot) {
   validateLinksAndBlocks(files, projectRoot, issues, isentos);
   validateHistories(files, projectRoot, issues, warnings);
   validateCodeHeaders(projectRoot, issues);
+  validateCriticalReviews(projectRoot, issues);
   const ownershipPath = path.join(root, "migracao", "propriedade.md");
   if (!fs.existsSync(ownershipPath)) issues.push("research/migracao/propriedade.md: ausente");
   else {

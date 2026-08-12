@@ -4,7 +4,7 @@ tipo_documento: investigacao.oportunidade
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: registro
-estado: aberta
+estado: em_tarefa
 origem: revisao adversarial do lote 3 de claims, 11/ago
 criado_em: 2026-08-11
 atualizado_em: 2026-08-11
@@ -40,14 +40,27 @@ Nenhuma das duas leituras salva o claim. Como **limite**, o ajuste dá valor pos
 oposto do sinal afirmado. Como **valor medido**, `-0.034` não corresponde a nenhum dos 10
 pontos (o mais próximo é `-0.048`).
 
-**Este é o achado mais grave da migração.** Os anteriores eram elos frágeis: evidência que
-não alcança a escala (`OP-008`), caminho morto (`OP-006`), evidência que é uma frase
-(`C-045`, `C-050`, `C-051`). Aqui a evidência é um artefato real, que roda, produz números
-— e **nega o claim que deveria sustentar**.
+**Correção de 11/ago, ao reproduzir os ajustes:** a redação anterior desta seção dizia que
+este era "o achado mais grave da migração" e que o script refutava o claim. **Refuta o
+valor, e corrobora o sinal.** Refiz os dois ajustes fora do C++:
+
+| ajuste | L (limite) | RMSE |
+|---|---:|---:|
+| 10 pontos | **+0,034148** | 0,0195 |
+| 9 pontos (sem x=10⁹) | **−0,028887** | 0,00065 |
+
+A conclusão impressa pela auditoria — *"AMBOS contradizem"* — **é falsa para o ajuste de 9
+pontos**, que dá o mesmo sinal do claim e ~15% de diferença em magnitude. E o ajuste que
+contradiz é o pior dos dois por 30× em RMSE, porque x=10⁹ é um outlier claro.
+
+O que sobra, e continua grave: `|+0,034148| ≈ 0,034` com cinco casas de coincidência — o
+número do claim é o limite do ajuste ruim, com o sinal invertido. Segue sendo defeito de
+rastreabilidade, deixa de ser caso de retratação, e produz um defeito novo na própria
+auditoria (`OP-015`).
 
 O mecanismo provável, e ele importa para a correção: a auditoria foi feita, encontrou o erro
-de sinal, e foi arquivada como evidência do claim **em vez de** disparar a retratação. O
-artefato que deveria ter matado o claim virou a citação que o sustenta.
+de sinal, e foi arquivada como evidência do claim **em vez de** disparar a correção. O
+artefato que deveria ter corrigido o claim virou a citação que o sustenta.
 
 ## Custo estimado
 
@@ -74,4 +87,13 @@ que não sustenta o número — mas lá o dado existia noutro script; aqui o scr
 
 ## Decisão
 
-<!-- preenchido pelo dono: aceita | recusada, com motivo e data -->
+**Decidida em 11/ago pelo arquiteto, por delegação explícita do dono** ("decida da melhor
+forma sobre as OP abertas").
+
+**Não é retratação.** O sinal negativo sobrevive aos dados; retratar afirmaria que o
+enunciado caiu, e ele não caiu — caiu o número. Ver `RC-C-043`, seção "O que não caiu".
+
+Encaminhada para **`T-008`**, com duas entregas: reescrever o enunciado para o que os 10
+pontos sustentam (rigor R2, exclusão do outlier declarada), e corrigir a conclusão da
+auditoria. Bloqueio ativo: `RC-C-043`, severidade `bloqueante` — `C-043` não chega a
+`migrada` enquanto o parecer estiver aberto.

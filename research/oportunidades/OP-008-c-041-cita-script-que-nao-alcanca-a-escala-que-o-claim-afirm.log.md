@@ -17,3 +17,4 @@ Append-only. Protocolo: `research/governanca/protocolos/historico-de-arquivo.md`
 | # | data | papel | origem | tipo_mudanca | motivo | digest_depois |
 |--:|------|-------|--------|--------------|--------|---------------|
 | 1 | 2026-08-11 | arquiteto | revisao adversarial do lote 2, 11/ago | criacao | script citado nao alcanca a escala afirmada pelo claim; achado por auditoria de codigo na revisao adversarial | 059628ab8867 |
+| 2 | 2026-08-11 | arquiteto | decisao das oportunidades abertas, por delegacao do dono | correcao | decisao registrada e estado atualizado; encaminhamento para tarefa ou encerramento por conserto estrutural | b4c6590f4f9d |

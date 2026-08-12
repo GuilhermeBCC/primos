@@ -185,6 +185,56 @@ test("data civil usa o fuso do projeto, nao UTC", () => {
   assert.equal(dataLocal(new Date("2026-08-12T03:00:01Z")), "2026-08-12");
 });
 
+test("parecer bloqueante aberto impede a entidade de chegar a migrada", () => {
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), "research-parecer-"));
+  const linha = (fase) => `| C-999 | ${fase === "migrada" ? "research" : "obsidian"} | research/evidencias/C-999.md | ${fase} | | | 2026-08-11 |`;
+  const manifesto = (fase) => [
+    "---", "id: MIG-PROPRIEDADE", "tipo_documento: governanca.protocolo", "estado_documental: ativo",
+    "autoria: Guilherme Farias Lima", "criado_em: 2026-08-11", "atualizado_em: 2026-08-11", "---", "",
+    "| Entidade | Origem atual | Destino | Fase | Origem legada | Hash legado | Atualizado em |",
+    "|---|---|---|---|---|---|---|", linha(fase),
+  ].join(String.fromCharCode(10));
+  const parecer = (estado, severidade) => [
+    "---", "id: RC-C-999", "tipo_documento: avaliacao.revisao_critica", "estado_documental: ativo",
+    "autoria: Guilherme Farias Lima", "alvo_entidade: C-999", `severidade: ${severidade}`, `estado: ${estado}`,
+    "criado_em: 2026-08-11", "atualizado_em: 2026-08-11", "---", "", "# RC-C-999", "",
+  ].join(String.fromCharCode(10));
+  const dossie = [
+    "---", "id: EVD-C-999", "tipo_documento: evidencia.dossie", "estado_documental: ativo",
+    "autoria: Guilherme Farias Lima", "criado_em: 2026-08-11", "atualizado_em: 2026-08-11",
+    "alvo: C-999", "tipo_enunciado: medicao", "estado_epistemico: apoiado", "rigor: R2",
+    "originalidade: nao_avaliada", "modo_sustentacao:", "  - evidencia_computacional", "---", "", "corpo", "",
+  ].join(String.fromCharCode(10));
+
+  const bloqueada = (fase, estado, severidade) => {
+    fs.writeFileSync(path.join(root, "research", "migracao", "propriedade.md"), manifesto(fase));
+    fs.writeFileSync(path.join(root, "research", "revisoes", "RC-C-999-x.md"), parecer(estado, severidade));
+    return validateResearch(root).issues.some((issue) => issue.includes("parecer bloqueante aberto"));
+  };
+
+  try {
+    for (const dir of ["migracao", "revisoes", "evidencias"]) fs.mkdirSync(path.join(root, "research", dir), { recursive: true });
+    fs.writeFileSync(path.join(root, "research", "evidencias", "C-999.md"), dossie);
+    for (const [nome, arquivo] of [["C-999", "evidencias/C-999.md"], ["RC-C-999-x", "revisoes/RC-C-999-x.md"]]) {
+      fs.writeFileSync(path.join(root, "research", `${arquivo.slice(0, -3)}.log.md`), "");
+    }
+
+    // Em `validada` o legado ainda manda, e o parecer nao impede nada: ele existe para
+    // barrar a transferencia de autoridade, nao a copia.
+    assert.equal(bloqueada("validada", "aberta", "bloqueante"), false);
+
+    // Em `migrada` o parecer aberto e bloqueante fecha a porta.
+    assert.equal(bloqueada("migrada", "aberta", "bloqueante"), true);
+
+    // Fechar o parecer levanta o bloqueio; rebaixar a severidade tambem — `maior` e
+    // registro, nao porta.
+    assert.equal(bloqueada("migrada", "resolvida", "bloqueante"), false);
+    assert.equal(bloqueada("migrada", "aberta", "maior"), false);
+  } finally {
+    fs.rmSync(root, { recursive: true, force: true });
+  }
+});
+
 test("parser YAML recusa chaves duplicadas", () => {
   assert.throws(() => parseYamlSubset("id: A\nid: B", "fixture"), /chave duplicada/);
 });

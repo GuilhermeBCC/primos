@@ -4,10 +4,10 @@ tipo_documento: investigacao.oportunidade
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: registro
-estado: aberta
+estado: em_tarefa
 origem: inventario sato_tate, 05/ago
 criado_em: 2026-08-10
-atualizado_em: 2026-08-10
+atualizado_em: 2026-08-11
 ---
 
 # OP-003 — duas causas distintas para o mesmo sobreajuste de W3
@@ -51,4 +51,13 @@ Buscado por `W3`, `sobreajuste` e `overfitting` em `research/`: nenhuma ocorrên
 
 ## Decisão
 
-<!-- preenchido pelo dono: aceita | recusada, com motivo e data -->
+**Decidida em 11/ago pelo arquiteto, por delegação explícita do dono.**
+
+Não decido qual causa é a real — não tenho como, e inventar uma seria pior que deixar em
+aberto. O que decido é **como se decide**: as duas causas se separam por experimento, porque
+implicam manipulações diferentes (reduzir features com os mesmos pontos × mudar o grau com
+as mesmas features).
+
+Encaminhada para **`T-012`**, com critério de morte declarado: se nenhuma das manipulações
+alterar o sobreajuste de forma distinguível do nulo, as duas causas estão erradas — e esse é
+o achado.

@@ -4,7 +4,7 @@ tipo_documento: investigacao.oportunidade
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: registro
-estado: aberta
+estado: em_tarefa
 origem: fase 1 do plano do brain, 11/ago
 criado_em: 2026-08-11
 atualizado_em: 2026-08-11
@@ -80,4 +80,13 @@ não de ligação. `pendencias.md` cobre 3 dos 10 casos, sem quantificar o resto
 
 ## Decisão
 
-<!-- preenchido pelo dono: aceita | recusada, com motivo e data -->
+**Decidida em 11/ago pelo arquiteto, por delegação explícita do dono.**
+
+Encaminhada para **`T-014`**, com a separação preservada: órfã por blindagem que funcionou e
+órfã porque não era claim **são resultados corretos** e devem ser declaradas intencionais;
+ligação que faltou é defeito. As duas primeiras se resolvem no documento da retratação; a
+terceira **não se toca**, porque altera o registro canônico e `pendencias.md` já a registra
+como bloqueada por revisão científica — e essa continua sendo a resposta certa.
+
+Alvo principal: `R-01`, `R-02`, `R-05`, `R-06`, `R-07`, que não têm explicação declarada em
+lugar nenhum.

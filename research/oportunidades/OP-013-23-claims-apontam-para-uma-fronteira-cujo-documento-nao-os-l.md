@@ -4,7 +4,7 @@ tipo_documento: investigacao.oportunidade
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
-estado: aberta
+estado: encerrada
 origem: fase 3 do plano do brain, comparacao entre projecao da espinha e navegacao legada
 criado_em: 2026-08-11
 atualizado_em: 2026-08-11
@@ -66,4 +66,19 @@ datado, nao afirmacao viva, e por isso **nao** entra como divergencia.
 
 ## Decisão
 
-<!-- preenchido pelo dono: aceita | recusada, com motivo e data -->
+**Decidida e encerrada em 11/ago pelo arquiteto, por delegação explícita do dono.**
+
+Encerrada por **conserto estrutural, não por conserto dos 23 casos**. Reconciliar as listas à
+mão devolveria o mesmo defeito no próximo claim registrado; a defasagem é possível porque a
+lista é mantida em dois lugares.
+
+`research/ferramentas/projetar-espinha.js` passa a ser a fonte da lista de claims por
+fronteira, gerada do escopo que cada claim declara. Uma lista derivada não pode estar
+defasada em relação à sua fonte — o defeito deixa de ser possível em vez de ser corrigido.
+
+Os documentos legados de fronteira continuam válidos pelo que só eles têm: a pergunta, a
+conexão entre fronteiras, a leitura de maturidade. A lista de claims sai de lá.
+
+**O que isto não faz:** não reescreve os documentos legados (a migração não escreve em
+`obsidian/`), e não cobre os 9 claims fora da migração — a projeção só mostra o que migrou, e
+declara isso no cabeçalho.

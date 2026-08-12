@@ -18,3 +18,4 @@ Append-only. Protocolo: `research/governanca/protocolos/historico-de-arquivo.md`
 |--:|------|-------|--------|--------------|--------|---------------|
 | 1 | 2026-08-05 | arquiteto | inventario de migracao, 05/ago | criacao | a ferramenta que carrega o nome do gate implementa o proxy e nao o teste direto | e097d2d2d47e |
 | 2 | 2026-08-10 | arquiteto | correcao de datas, 10/ago | correcao | data corrigida de 2026-08-05 para 2026-08-10: os artefatos foram datados pela ultima atividade do loop legado em vez do relogio, e o gerador de claims expos a divergencia ao gravar a data real | 0ae33bc1ccf7 |
+| 3 | 2026-08-11 | arquiteto | decisao das oportunidades abertas, por delegacao do dono | correcao | decisao registrada e estado atualizado para em_tarefa; encaminhada para T-013 pela saida minima honesta | dfdc92a454c2 |

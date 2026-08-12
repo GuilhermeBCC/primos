@@ -4,7 +4,7 @@ tipo_documento: investigacao.oportunidade
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
-estado: aberta
+estado: encerrada
 origem: fase 3 do plano do brain, comparacao entre projecao da espinha e navegacao legada
 criado_em: 2026-08-11
 atualizado_em: 2026-08-11
@@ -53,4 +53,21 @@ campo nao existe.
 
 ## Decisão
 
-<!-- preenchido pelo dono: aceita | recusada, com motivo e data -->
+**Decidida e encerrada em 11/ago pelo arquiteto, por delegação explícita do dono.**
+
+A decisão de arquitetura que a oportunidade pedia: **um claim pode se ligar a uma fronteira
+ou diretamente a um objetivo, e as duas formas são legítimas.**
+
+Verificado antes de decidir: `O-01` declara `fronteiras: [F-01]`, e os 4 claims escopados em
+`O-01` (C-068 a C-071) são conjunto **distinto** dos 4 de `F-01` (C-001 a C-004). Não são
+claims mal escopados que deveriam estar na fronteira — são trabalho que pende do objetivo
+direto. Forçá-los a passar por fronteira criaria uma fronteira artificial para acomodar o
+modelo.
+
+O que faltava não era regra, era o **índice reverso**, e ele agora existe:
+`research/projecoes/objetivos.md`, gerado da espinha.
+
+**O que isto não faz:** objetivos ainda não existem como entidade na camada nova, então a
+relação objetivo → fronteira continua vivendo só no documento legado. A projeção declara essa
+lacuna no cabeçalho em vez de preenchê-la pelo legado. Isso é trabalho de migração futura,
+não resíduo deste defeito.

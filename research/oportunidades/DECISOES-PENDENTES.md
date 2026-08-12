@@ -1,13 +1,19 @@
 ---
 id: research.oportunidades.decisoes-pendentes.v1
 tipo_documento: operacao.fila
-estado_documental: ativo
+estado_documental: substituido
 autoria: Guilherme Farias Lima
 criado_em: 2026-08-11
 atualizado_em: 2026-08-11
 ---
 
 # Decisões pendentes do dono — oportunidades que a migração não pode resolver
+
+
+> **Substituido por `DEC-003` em 11/ago.** O dono delegou a decisao das dez oportunidades
+> abertas ao arquiteto. Este documento existia porque a decisao era dele; deixa de valer como
+> fila e permanece como registro do que estava pendente e por que. As seis descritas abaixo
+> foram decididas em `DEC-003` secao 4.
 
 Seis oportunidades ficaram abertas **por regra, não por falta de trabalho**. Cada uma exige
 alterar o registro canônico ou tomar uma decisão científica, e nenhuma dessas é ato de

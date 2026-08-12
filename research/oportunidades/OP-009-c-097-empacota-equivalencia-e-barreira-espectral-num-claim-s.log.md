@@ -17,3 +17,4 @@ Append-only. Protocolo: `research/governanca/protocolos/historico-de-arquivo.md`
 | # | data | papel | origem | tipo_mudanca | motivo | digest_depois |
 |--:|------|-------|--------|--------------|--------|---------------|
 | 1 | 2026-08-11 | arquiteto | revisao adversarial do lote 2, 11/ago | criacao | claim empacota dois enunciados distintos, o que impede estado epistemologico coerente | 4ac3077df4b1 |
+| 2 | 2026-08-11 | arquiteto | decisao das oportunidades abertas, por delegacao do dono | correcao | decisao registrada e estado atualizado; encaminhamento para tarefa ou encerramento por conserto estrutural | d942a4ba6f83 |

@@ -4,10 +4,10 @@ tipo_documento: investigacao.oportunidade
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: registro
-estado: aberta
+estado: em_tarefa
 origem: auditoria de claims lote 1, 10/ago
 criado_em: 2026-08-10
-atualizado_em: 2026-08-10
+atualizado_em: 2026-08-11
 ---
 
 # OP-007 — C-020 confirmado no registro sem evidencia que sustente qualquer classificacao valida
@@ -73,4 +73,11 @@ são os primeiros candidatos — mas essa varredura é decisão dele, não desta
 
 ## Decisão
 
-<!-- preenchido pelo dono: aceita | recusada, com motivo e data -->
+**Decidida em 11/ago pelo arquiteto, por delegação explícita do dono.**
+
+**Não é retratação e não é troca de tipo.** O enunciado nunca foi levantado — não há o que
+derrubar; e escolher tipo pela guarda que ele evita é o defeito, não a saída.
+
+Encaminhada para **`T-009`**: localizar o artefato das três frentes, ou propor rebaixamento
+para `nao_testado` mantendo `hipotese_experimental`. Bloqueio ativo: `RC-C-020`, severidade
+`bloqueante`.

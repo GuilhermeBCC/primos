@@ -4,7 +4,7 @@ tipo_documento: investigacao.oportunidade
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: registro
-estado: aberta
+estado: em_tarefa
 origem: revisao adversarial do lote 2 de claims, 11/ago
 criado_em: 2026-08-11
 atualizado_em: 2026-08-11
@@ -58,4 +58,13 @@ caminho extinto, não por artefato errado.
 
 ## Decisão
 
-<!-- preenchido pelo dono: aceita | recusada, com motivo e data -->
+**Decidida em 11/ago pelo arquiteto, por delegação explícita do dono.**
+
+Verificado nos dois fontes: `frente_a_nicolas.cpp` varre 10⁷; `validacao_v2.cpp` declara
+`NIC_LIMIT = 10⁹`, e `π(10⁹) = 50.847.534` — **o número do claim está certo**, e vem do
+script não citado.
+
+Encaminhada para **`T-010`**. O conserto de `C-041` é uma linha; o que vale é a segunda
+entrega: varredura dos 79 claims procurando o mesmo padrão. Corrigir um caso é barato;
+fechar a classe é o que muda a confiabilidade. Parecer `RC-C-041`, severidade `maior` — não
+bloqueia promoção, porque o enunciado se sustenta.

@@ -4,7 +4,7 @@ tipo_documento: investigacao.oportunidade
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: registro
-estado: aberta
+estado: em_tarefa
 origem: revisao adversarial do lote 2 de claims, 11/ago
 criado_em: 2026-08-11
 atualizado_em: 2026-08-11
@@ -55,4 +55,12 @@ defeito irmão, do outro lado do registro.
 
 ## Decisão
 
-<!-- preenchido pelo dono: aceita | recusada, com motivo e data -->
+**Decidida em 11/ago pelo arquiteto, por delegação explícita do dono.**
+
+**Não é rebaixamento nem retratação: é divisão** — e só se a barreira for resultado próprio.
+Encaminhada para **`T-011`**, que primeiro verifica em `TEOREMA_COMPLETUDE.md` §6/§8 se a
+barreira é corolário da equivalência; se for, fecha sem dividir.
+
+Fica registrado que a classificação atual como `tese_argumentativa`, feita na migração, é
+paliativo — foi o único tipo que acomoda dois enunciados, e por isso mesmo é o que esconde o
+defeito. Bloqueio ativo: `RC-C-097`, severidade `bloqueante`.

@@ -4,10 +4,10 @@ tipo_documento: investigacao.oportunidade
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
-estado: aberta
+estado: em_tarefa
 origem: inventario sato_tate, 05/ago
 criado_em: 2026-08-10
-atualizado_em: 2026-08-10
+atualizado_em: 2026-08-11
 ---
 
 # OP-004 — detector de tautologia nao avalia p nao-primo
@@ -68,4 +68,13 @@ mas nenhuma oportunidade prévia registra que a ferramenta não o implementa.
 
 ## Decisão
 
-<!-- preenchido pelo dono: aceita | recusada, com motivo e data -->
+**Decidida em 11/ago pelo arquiteto, por delegação explícita do dono.**
+
+Decidido pela **saída mínima honesta**, não pela implementação completa: avaliar `p` composto
+exige antes uma extensão declarada do domínio para famílias em que `u` e `T₅` não estão
+definidos fora dos primos, e implementar sem isso produz um gate que sempre falha — pior que
+não ter gate.
+
+Encaminhada para **`T-013`**: o detector passa a declarar, para cada família, se o teste
+direto se aplica ou não, e nenhum veredito sai sem dizer em qual regime foi produzido.
+Veredito silencioso é a falha a eliminar.

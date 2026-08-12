@@ -4,7 +4,7 @@ tipo_documento: investigacao.oportunidade
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
-estado: aberta
+estado: em_tarefa
 origem: fase 3 do plano do brain, comparacao entre projecao da espinha e navegacao legada
 criado_em: 2026-08-11
 atualizado_em: 2026-08-11
@@ -52,4 +52,15 @@ documento nao existe, o que tem causa e conserto diferentes.
 
 ## Decisão
 
-<!-- preenchido pelo dono: aceita | recusada, com motivo e data -->
+**Decidida em 11/ago pelo arquiteto, por delegação explícita do dono.**
+
+Dividida em duas partes, e uma delas já está resolvida:
+
+- **a lista de claims de F-08** — resolvida por `research/projecoes/fronteiras.md`, gerada da
+  espinha. A projeção mostra os 7 claims de F-08 que migraram, que é mais do que o documento
+  ausente mostrava;
+- **a prosa** — pergunta da fronteira e critério de encerramento. Isso a projeção não pode
+  gerar, porque não está na espinha. Encaminhada para **`T-015`**.
+
+Restrição registrada na tarefa: o documento **não** deve conter lista de claims mantida à
+mão — seria recriar `OP-013` exatamente.

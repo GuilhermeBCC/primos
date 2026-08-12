@@ -17,3 +17,4 @@ Append-only. Protocolo: `research/governanca/protocolos/historico-de-arquivo.md`
 | # | data | papel | origem | tipo_mudanca | motivo | digest_depois |
 |--:|------|-------|--------|--------------|--------|---------------|
 | 1 | 2026-08-11 | arquiteto | revisao adversarial do lote 3, 11/ago | criacao | script citado como evidencia conclui textualmente que o numero do claim tem erro de sinal; achado por leitura de codigo na revisao adversarial | 9eae6d0cf0be |
+| 2 | 2026-08-11 | arquiteto | decisao das oportunidades abertas, por delegacao do dono | correcao | decisao registrada e estado atualizado; encaminhamento para tarefa ou encerramento por conserto estrutural | 768b431aeacd |

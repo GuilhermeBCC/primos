@@ -97,6 +97,37 @@ function falhasNaoAbsorvidas(root) {
     });
 }
 
+// Quantos atores DISTINTOS podem receber a mesma ordem sem que o estado mude. Dois: o
+// segundo confirma o que o primeiro achou, e isso tem valor. O terceiro so repete — foi
+// literalmente o que aconteceu, com `agente-3` escrevendo "nada mudou desde a confirmacao de
+// agente-2".
+const ATORES_ANTES_DE_ESCALAR = 2;
+
+const arquivoTentativas = (dir) => path.join(dir, "tentativas.jsonl");
+
+// Tentativa e "recebi esta ordem e o estado nao mudou". Fica no diretorio da tarefa, fora da
+// cadeia de eventos de proposito: evento e ato, e receber ordem sem conseguir agir nao e ato.
+function registrarTentativa(dir, ator, estado) {
+  try {
+    fs.mkdirSync(dir, { recursive: true });
+    fs.appendFileSync(arquivoTentativas(dir), `${JSON.stringify({ ator, estado })}\n`, "utf8");
+  } catch { /* tentativa e telemetria: nunca deve impedir a ordem de sair */ }
+}
+
+// So contam as tentativas no estado ATUAL. Se a tarefa andou, o muro anterior deixou de
+// existir e a contagem recomeca — senao uma tarefa longa acabaria escalada por ter passado
+// por muitas maos legitimamente.
+function atoresQueBateram(dir, estado) {
+  try {
+    const linhas = fs.readFileSync(arquivoTentativas(dir), "utf8").split(/\r?\n/).filter(Boolean);
+    const atores = new Set();
+    for (const l of linhas) {
+      try { const t = JSON.parse(l); if (t.estado === estado) atores.add(t.ator); } catch { /* linha truncada */ }
+    }
+    return atores;
+  } catch { return new Set(); }
+}
+
 function arquivoDePapel(papel) {
   const alvo = path.join(PROJECT_ROOT, PAPEIS, `${papel}.md`);
   return fs.existsSync(alvo) ? path.join(PAPEIS, `${papel}.md`).split(path.sep).join("/") : null;
@@ -129,6 +160,33 @@ function selecionar(root, ator, options = {}) {
         recusadas.push({ id: tarefa.id, motivo: `${ator} deu o parecer de merito e nao pode atestar a conformidade; aguarda terceiro ator` });
         continue;
       }
+      // Muro: dois atores distintos ja receberam esta ordem sem que o estado mudasse. Dar a
+      // um terceiro produz a terceira confirmacao do mesmo bloqueio, e nao produz progresso.
+      const bateram = atoresQueBateram(path.resolve(PROJECT_ROOT, root, tarefa.id), tarefa.status);
+      // Escala independente de quem esta perguntando. A primeira versao pedia tambem que o
+      // ator fosse novo (`!bateram.has(ator)`), e isso era o contrario do certo: quando os
+      // tres ja tinham batido, ninguem escalava e o muro voltava a ser eterno. Quem esta
+      // walled e a TAREFA, nao o ator — e quem ja bateu e justamente quem menos deve
+      // receber a mesma ordem de novo.
+      if (bateram.size >= ATORES_ANTES_DE_ESCALAR) {
+        return {
+          ordem: {
+            tarefa: tarefa.id,
+            lab: tarefa.lab || null,
+            titulo: `destravar ${tarefa.id}: ${bateram.size} atores bateram em '${tarefa.status}' sem progresso`,
+            papel: "diretor",
+            arquivo_do_papel: arquivoDePapel("diretor"),
+            pasta: `${root.split(path.sep).join("/")}/${tarefa.id}`,
+            estado_atual: tarefa.status,
+            proximo_estado: null,
+            porque: `${[...bateram].join(", ")} receberam esta ordem e nao conseguiram avanca-la; decompor ou reescopar e de quem cria tarefa, nao de quem executa`,
+            como: `registre o achado com 'oportunidades.js criar', depois 'tarefas.js transition --id ${tarefa.id} --status bloqueada --oportunidade OP-NNN --ator ${ator} --reason "<o que mediu>"'`,
+            ator,
+          },
+          recusadas,
+        };
+      }
+
       const papel = faixa.papel(tarefa);
       return {
         ordem: {
@@ -156,6 +214,28 @@ function selecionar(root, ator, options = {}) {
   // Falha que o lab ainda nao absorveu vem ANTES de lab parado: o conhecimento produzido ao
   // falhar e perecivel — enquanto a tecnica nao entrar em "Tecnicas descartadas", o proximo
   // diretor pode repetir a tentativa que acabou de custar um ciclo inteiro.
+  // Bloqueada sai da fila de execucao: ela ja esta com quem pode destrava-la, e devolve-la
+  // aos executores recria a livelock que o estado existe para acabar.
+  const bloqueadas = listTasks(root).filter((t) => t.status === "bloqueada");
+  if (bloqueadas.length) {
+    const b = bloqueadas[0];
+    return {
+      ordem: {
+        tarefa: b.id,
+        lab: b.lab || null,
+        titulo: `decompor ou reescopar ${b.id}, bloqueada`,
+        papel: "diretor",
+        arquivo_do_papel: arquivoDePapel("diretor"),
+        pasta: `${root.split(path.sep).join("/")}/${b.id}`,
+        estado_atual: "bloqueada",
+        proximo_estado: null,
+        porque: "tarefa bloqueada espera decomposicao; sair do bloqueio e 'contexto_pendente' (reescopada) ou 'cancelada' (decomposta, filhas a substituem)",
+        ator,
+      },
+      recusadas,
+    };
+  }
+
   const naoAbsorvidas = falhasNaoAbsorvidas(root);
   if (naoAbsorvidas.length) {
     const f = naoAbsorvidas[0];
@@ -259,6 +339,12 @@ async function despertar(options = {}) {
 
   // Reservar e opcional: um despertar de inspecao nao deve mexer no estado. Com --reservar,
   // o agente sai do despertar ja dono da tarefa.
+  // Ordem sem proximo estado e ordem que nao transiciona nada — o agente recebe trabalho e o
+  // estado fica onde estava. E exatamente a situacao em que um muro se esconde, entao ela e
+  // registrada como tentativa.
+  if (options.reservar && ordem.tarefa && !ordem.proximo_estado) {
+    registrarTentativa(path.resolve(PROJECT_ROOT, root, ordem.tarefa), ator, ordem.estado_atual);
+  }
   if (options.reservar && ordem.proximo_estado) {
     const r = await transitionTask(root, ordem.tarefa, ordem.proximo_estado, {
       reason: `despertar de ${ator}: ${ordem.porque}`,

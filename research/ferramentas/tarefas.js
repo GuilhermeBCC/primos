@@ -37,6 +37,22 @@ for (const state of TERMINAL) NEXT[state] = new Set();
 NEXT.em_revisao.add("falhou");
 NEXT.em_revisao.add("cancelada");
 
+// `bloqueada` nao esta na cadeia linear: e uma saida LATERAL de qualquer estado de trabalho.
+//
+// Existe por causa de uma livelock real. T-001 ficou em `montando_contexto`, cujo proximo
+// estado e "retomar montagem", e o corpus media 1,34 MB contra um limite de 1 MB — a tarefa
+// era impossivel como escrita. O montador acertou ao recusar e ao parar na borda da propria
+// autoridade (decompor e do diretor). Mas o despertar continuou entregando a MESMA tarefa a
+// cada ator que acordava, e como `montando_contexto` tem prioridade alta, o diretor nunca
+// era chamado. Tres agentes gastaram tres rodadas no mesmo muro.
+//
+// Uma tarefa bloqueada sai da fila de execucao e vira trabalho de quem pode destrava-la.
+const BLOQUEAVEIS = new Set(["montando_contexto", "contexto_pronto", "reivindicada", "executando", "resultado_entregue"]);
+for (const estado of BLOQUEAVEIS) NEXT[estado].add("bloqueada");
+// Sair do bloqueio: `contexto_pendente` remonta do zero apos a tarefa ser reescopada, e
+// `cancelada` e o caso em que ela foi decomposta e as filhas a substituem.
+NEXT.bloqueada = new Set(["contexto_pendente", "cancelada"]);
+
 function taskError(code, message) { const error = new Error(message); error.code = code; return error; }
 function stable(value) {
   if (Array.isArray(value)) return value.map(stable);
@@ -383,6 +399,17 @@ async function transitionTask(root, id, status, options = {}) {
       const pend = propostasPendentes(directory);
       if (pend) {
         throw taskError("PROPOSTAS_PENDENTES", `${pend.total - pend.decididas} proposta(s) sem decisao em ${pend.arquivo}. Rode 'node research/ferramentas/propor.js confirmar --task-dir ${directory} --ator <voce>' antes de revisar.`);
+      }
+    }
+
+    // Porta 3 — bloqueio sem achado. Tarefa bloqueada E um achado: alguem mediu por que ela
+    // nao anda, e essa medicao vale para quem for decompo-la. Sem oportunidade, o achado
+    // morre dentro da pasta da tarefa, que foi exatamente o que aconteceu com T-001 — o
+    // calculo de 1,34 MB contra 1 MB so existia num arquivo que ninguem fora dali lia.
+    if (status === "bloqueada") {
+      const op = String(options.oportunidade || "").trim();
+      if (!/^OP-\d{3,}$/.test(op)) {
+        throw taskError("BLOQUEIO_SEM_ACHADO", "Bloquear exige --oportunidade OP-NNN: registre o achado com 'node research/ferramentas/oportunidades.js criar' antes, para que o motivo do bloqueio saia da pasta da tarefa e chegue a quem pode decompo-la.");
       }
     }
 

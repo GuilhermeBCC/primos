@@ -17,3 +17,4 @@ Append-only. Protocolo: `research/governanca/protocolos/historico-de-arquivo.md`
 | # | data | papel | origem | tipo_mudanca | motivo | digest_depois |
 |--:|------|-------|--------|--------------|--------|---------------|
 | 1 | 2026-08-12 | arquiteto | criacao dos tres schedulers | criacao | contrato que o agente segue do despertar ao fim da rodada; versionado no repo para o prompt do scheduler ficar minimo | 2564dc7c9f4b |
+| 2 | 2026-08-12 | arquiteto | livelock observado na primeira rodada real dos tres agentes | correcao | acrescenta 5.5: ordem que nao pode ser cumprida vira oportunidade mais bloqueio, em vez de terceira confirmacao do mesmo muro | c173bd129b74 |

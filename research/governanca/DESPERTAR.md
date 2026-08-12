@@ -68,9 +68,33 @@ Três portas vão te barrar, e **as três estão certas**:
   `propor.js confirmar` antes de revisar;
 - **`SEPARACAO_VIOLADA` / `QUORUM_INSUFICIENTE`** — você já tocou nesta tarefa num papel
   incompatível. Pare e deixe para outro ator;
+- **`BLOQUEIO_SEM_ACHADO`** — bloquear exige `--oportunidade OP-NNN`. Veja §5.5;
 - **`FALHA_SEM_RASTRO`** — falhar exige `--por-criterio-de-morte` (a tarefa mediu o que
   prometia e o efeito não estava lá: isso é **resultado**) ou `--oportunidade OP-NNN` (a
   falha achou algo que volta para a fila).
+
+## 5.5 Quando a ordem não pode ser cumprida
+
+Se você bateu num limite real — corpus acima do teto de contexto, entrada que não existe,
+autoridade que o seu papel não tem — **não escreva um artefato parcial e não confirme o
+bloqueio de quem veio antes**. Já aconteceu: três agentes gastaram três rodadas na mesma
+tarefa, o terceiro registrando *"nada mudou desde a confirmação do segundo"*.
+
+Faça, nesta ordem:
+
+1. **registre o achado**, porque ele vale fora desta pasta —
+   `node research/ferramentas/oportunidades.js criar --titulo "<o que mediu>" --tipo defeito --origem "<T-NNN>"`;
+2. **bloqueie a tarefa**, citando a oportunidade —
+   `node research/ferramentas/tarefas.js transition --root research/tarefas --id <T-NNN> --status bloqueada --oportunidade OP-NNN --ator <SEU ATOR> --reason "<a medição>"`.
+
+A tarefa sai da fila de execução e passa a esperar quem pode decompô-la. **O bloqueio exige
+a oportunidade**: sem ela, a medição que você fez morre dentro da pasta, e quem for
+decompor recomeça do zero.
+
+Se a ordem que você recebeu **já** for de destravar (`papel: diretor`, com `porque` dizendo
+que outros bateram), o trabalho é seu e é outro: decompor em tarefas que caibam, ou reescopar.
+Saídas do bloqueio são `contexto_pendente` (reescopada) ou `cancelada` (decomposta, as filhas
+a substituem).
 
 ## 6. Antes de encerrar a rodada
 

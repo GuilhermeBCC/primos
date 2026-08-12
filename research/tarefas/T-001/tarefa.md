@@ -4,11 +4,11 @@ tipo_documento: operacao.tarefa
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tarefa_id: T-001
-estado_operacional: criada
+estado_operacional: montando_contexto
 papel: montador-contexto
 lab: LAB-SATO-TATE-VERTICAL-CLIQUES
 criado_em: 2026-08-11T20:57:50.063Z
-atualizado_em: 2026-08-11T20:57:50.063Z
+atualizado_em: 2026-08-12T05:10:34.102Z
 ---
 
 # T-001 — Migrar a linhagem sato_tate_vertical_cliques

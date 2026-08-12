@@ -447,3 +447,54 @@ test("retrospectiva separa morte pelo criterio de ma formulacao", () => {
   });
   assert.deepEqual(saudavel, []);
 });
+
+test("livelock: dois atores no mesmo muro escalam para o diretor, e bloqueada sai da fila", async () => {
+  const raiz = fs.mkdtempSync(path.join(os.tmpdir(), "research-muro-"));
+  const root = path.join(raiz, "tarefas");
+  fs.mkdirSync(root, { recursive: true });
+  try {
+    await createTask(root, { id: "T-800", title: "Tarefa impossivel como escrita", role: "agente-cientifico", objective: "o", instructions: "i" });
+    await transitionTask(root, "T-800", "contexto_pendente", { reason: "f" });
+    await transitionTask(root, "T-800", "montando_contexto", { reason: "f" });
+
+    // `montando_contexto` nao transiciona nada: e "retomar montagem". Foi essa ordem que
+    // T-001 devolveu a tres atores seguidos, cada um confirmando o muro do anterior.
+    let r = await despertar({ root, ator: "agente-1", reservar: true });
+    assert.equal(r.ordem.papel, "montador-contexto");
+    r = await despertar({ root, ator: "agente-2", reservar: true });
+    assert.equal(r.ordem.papel, "montador-contexto");
+
+    // O terceiro NAO repete: quem pode decompor e outro papel.
+    r = await despertar({ root, ator: "agente-3", reservar: true });
+    assert.equal(r.ordem.papel, "diretor");
+    assert.match(r.ordem.porque, /agente-1, agente-2 receberam esta ordem/);
+
+    // E escala tambem para quem JA bateu. Exigir ator novo fazia o muro voltar a ser eterno
+    // assim que os tres tivessem tentado — quem esta walled e a tarefa, nao o ator.
+    r = await despertar({ root, ator: "agente-1" });
+    assert.equal(r.ordem.papel, "diretor");
+
+    // Bloquear sem achado e recusado: a medicao morreria dentro da pasta.
+    await assert.rejects(
+      () => transitionTask(root, "T-800", "bloqueada", { reason: "corpus acima do teto", ator: "agente-3" }),
+      (e) => e.code === "BLOQUEIO_SEM_ACHADO",
+    );
+    await transitionTask(root, "T-800", "bloqueada", { reason: "corpus 1,34 MB contra teto de 1 MB", ator: "agente-3", oportunidade: "OP-042" });
+
+    // Bloqueada sai da fila de execucao e vira trabalho de quem destrava.
+    r = await despertar({ root, ator: "agente-1" });
+    assert.equal(r.ordem.tarefa, "T-800");
+    assert.equal(r.ordem.papel, "diretor");
+    assert.equal(r.ordem.estado_atual, "bloqueada");
+
+    // Saidas do bloqueio: reescopar ou decompor. Nao ha volta direta a montagem.
+    await assert.rejects(
+      () => transitionTask(root, "T-800", "montando_contexto", { reason: "voltar direto", ator: "agente-1" }),
+      (e) => e.code === "INVALID_TRANSITION",
+    );
+    await transitionTask(root, "T-800", "contexto_pendente", { reason: "reescopada em lotes", ator: "agente-1" });
+    assert.equal(readTask(root, "T-800").state.status, "contexto_pendente");
+  } finally {
+    fs.rmSync(raiz, { recursive: true, force: true });
+  }
+});

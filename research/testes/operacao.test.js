@@ -14,7 +14,8 @@ const os = require("node:os");
 const path = require("node:path");
 const test = require("node:test");
 const { acquireLease, readLease, releaseLease, renewLease } = require("../ferramentas/lease.js");
-const { createTask, readTask, recoverTask, transitionTask } = require("../ferramentas/tarefas.js");
+const { createTask, listTasks, readTask, recoverTask, transitionTask } = require("../ferramentas/tarefas.js");
+const { despertar } = require("../ferramentas/despertar.js");
 const { mountContext, planContext, sha256, validateOutboxWrite } = require("../ferramentas/montar-contexto.js");
 
 const PROJECT_ROOT = path.resolve(__dirname, "..", "..");
@@ -60,9 +61,10 @@ test("tarefa cria estrutura completa e percorre apenas o plano operacional exato
   const claimToken = claimed.claimLease.token;
   await transitionTask(tasks, "T-001", "executando", { claimToken });
   fs.writeFileSync(path.join(tasks, "T-001", "outbox", "resultado.md"), "resultado");
-  await transitionTask(tasks, "T-001", "resultado_entregue", { claimToken });
-  await transitionTask(tasks, "T-001", "em_revisao");
-  await transitionTask(tasks, "T-001", "concluida", { reason: "Entrega revisada e aceita." });
+  await transitionTask(tasks, "T-001", "resultado_entregue", { claimToken, ator: "executor-teste" });
+  // A partir daqui o ator muda: quem entregou nao revisa.
+  await transitionTask(tasks, "T-001", "em_revisao", { ator: "critico-teste" });
+  await transitionTask(tasks, "T-001", "concluida", { reason: "Entrega revisada e aceita.", ator: "critico-teste" });
   const current = readTask(tasks, "T-001"); assert.equal(current.state.status, "concluida"); assert.equal(current.events.length, 9);
   const eventFiles = fs.readdirSync(path.join(tasks, "T-001", "eventos"));
   assert.equal(eventFiles.length, 9); assert.ok(eventFiles.every((name, index) => name.startsWith(String(index + 1).padStart(6, "0")) && name.endsWith(".md")));
@@ -162,4 +164,100 @@ test("CLIs sao invocaveis e persistem somente Markdown", (t) => {
   const verified = spawnSync(process.execPath, [tarefasCli, "verify", "--root", tasks, "--id", "T-021"], { encoding: "utf8" }); assert.equal(verified.status, 0, verified.stderr);
   const leaseDir = path.join(tasks, "T-021", "lease"), acquired = spawnSync(process.execPath, [leaseCli, "acquire", "--lease", leaseDir, "--owner", "cli"], { encoding: "utf8" }); assert.equal(acquired.status, 0, acquired.stderr);
   const token = JSON.parse(acquired.stdout).token, released = spawnSync(process.execPath, [leaseCli, "release", "--lease", leaseDir, "--token", token], { encoding: "utf8" }); assert.equal(released.status, 0, released.stderr);
+});
+
+
+// Leva uma tarefa ate `resultado_entregue` com bundle que passa nas portas do fluxo.
+// Extraido porque dois testes precisam do mesmo caminho, e reproduzi-lo a mao foi o que
+// fez a primeira versao deles falhar em BUNDLE_NOT_READY.
+async function entregar(root, id, titulo, ator) {
+  await createTask(root, { id, title: titulo, role: "agente-cientifico", objective: "medir", instructions: "medir e entregar" });
+  const dir = path.join(root, id), bundle = path.join(dir, "bundle");
+  await transitionTask(root, id, "contexto_pendente");
+  await transitionTask(root, id, "montando_contexto");
+  const contexto = "---\nid: b:ctx\ntipo_documento: operacao.manifesto_contexto\nestado_documental: final\nautoria: Guilherme Farias Lima\n---\n\n# Contexto\n";
+  fs.writeFileSync(path.join(bundle, "contexto.md"), contexto);
+  fs.writeFileSync(path.join(bundle, "manifesto.md"), `---\nid: b:man\ntipo_documento: operacao.manifesto_contexto\nestado_documental: final\nautoria: Guilherme Farias Lima\ntarefa_id: ${id}\n---\n`);
+  fs.writeFileSync(path.join(bundle, "prova-contexto.md"), `---\nid: b:prova\ntipo_documento: avaliacao.auditoria\nestado_documental: final\nautoria: Guilherme Farias Lima\ntarefa_sha256: ${sha256(fs.readFileSync(path.join(dir, "tarefa.md")))}\ncontexto_sha256: ${sha256(Buffer.from(contexto))}\n---\n`);
+  fs.mkdirSync(path.join(bundle, "outbox"), { recursive: true });
+  fs.writeFileSync(path.join(bundle, "outbox", "MANIFESTO.md"), "---\nid: b:out\ntipo_documento: operacao.manifesto_contexto\nestado_documental: ativo\nautoria: Guilherme Farias Lima\n---\n\n# Outbox\n\n- resultado.md\n");
+  fs.writeFileSync(path.join(dir, "outbox", "resultado.md"), "resultado");
+  await transitionTask(root, id, "contexto_pronto");
+  const c = await transitionTask(root, id, "reivindicada", { claimTtlMs: 600_000 });
+  await transitionTask(root, id, "executando", { claimToken: c.claimLease.token });
+  await transitionTask(root, id, "resultado_entregue", { claimToken: c.claimLease.token, ator });
+  return c.claimLease.token;
+}
+
+test("separacao executor/critico: quem entrega nao revisa", async () => {
+  const raiz = fs.mkdtempSync(path.join(os.tmpdir(), "research-separacao-"));
+  const root = path.join(raiz, "tarefas");
+  fs.mkdirSync(root, { recursive: true });
+  try {
+    await entregar(root, "T-900", "Tarefa de teste da separacao", "agente-a");
+
+    // O executor tenta revisar a si mesmo.
+    await assert.rejects(
+      () => transitionTask(root, "T-900", "em_revisao", { reason: "auto-revisao", ator: "agente-a" }),
+      (e) => e.code === "SEPARACAO_VIOLADA",
+    );
+    // Ator distinto passa, e a proibicao segue valendo ate o estado terminal.
+    await transitionTask(root, "T-900", "em_revisao", { reason: "revisao por outro ator", ator: "agente-b" });
+    await assert.rejects(
+      () => transitionTask(root, "T-900", "concluida", { reason: "auto-aprovacao", ator: "agente-a" }),
+      (e) => e.code === "SEPARACAO_VIOLADA",
+    );
+    await transitionTask(root, "T-900", "concluida", { reason: "aprovada pelo critico", ator: "agente-b" });
+    assert.equal(readTask(root, "T-900").state.status, "concluida");
+  } finally {
+    fs.rmSync(raiz, { recursive: true, force: true });
+  }
+});
+
+test("transicao terminal sem ator e recusada: identidade nao conferivel e o mesmo que sem separacao", async () => {
+  const raiz = fs.mkdtempSync(path.join(os.tmpdir(), "research-ator-"));
+  const root = path.join(raiz, "tarefas");
+  fs.mkdirSync(root, { recursive: true });
+  try {
+    await assert.rejects(() => entregar(root, "T-920", "Sem ator", undefined), (e) => e.code === "ATOR_OBRIGATORIO");
+  } finally {
+    fs.rmSync(raiz, { recursive: true, force: true });
+  }
+});
+
+test("despertar prioriza revisao pendente, e recusa devolve-la a quem entregou", async () => {
+  const raiz = fs.mkdtempSync(path.join(os.tmpdir(), "research-despertar-"));
+  const root = path.join(raiz, "tarefas");
+  fs.mkdirSync(root, { recursive: true });
+  try {
+    await createTask(root, { id: "T-910", title: "Tarefa nova sem contexto", role: "agente-cientifico", objective: "o", instructions: "i" });
+    let r = await despertar({ root, ator: "agente-a" });
+    assert.equal(r.ordem.tarefa, "T-910");
+    assert.equal(r.ordem.papel, "montador-contexto");
+
+    // Entrega esperando parecer passa na frente de tarefa nova: trabalho ja pago que ainda
+    // nao virou resultado e o pior estoque em processo.
+    await entregar(root, "T-911", "Tarefa entregue", "agente-a");
+    r = await despertar({ root, ator: "agente-b" });
+    assert.equal(r.ordem.tarefa, "T-911");
+    assert.equal(r.ordem.papel, "revisor-critico");
+    assert.equal(r.ordem.arquivo_do_papel, "research/governanca/papeis/revisor-critico.md");
+
+    // Para quem entregou, a mesma fila devolve a OUTRA tarefa, com o motivo da recusa —
+    // a separacao e checada na SELECAO, antes de gastar o ciclo do agente.
+    r = await despertar({ root, ator: "agente-a" });
+    assert.equal(r.ordem.tarefa, "T-910");
+    assert(r.recusadas.some((x) => x.id === "T-911" && /nao pode revisa-la/.test(x.motivo)));
+
+    // Despertar de inspecao NAO mexe no estado: selecionar e reservar sao atos separados.
+    assert.equal(listTasks(root, { status: "criada" }).length, 1);
+
+    // Com --reservar, o agente sai do despertar ja dono, e a tarefa some da fila dos outros.
+    r = await despertar({ root, ator: "agente-a", reservar: true });
+    assert.equal(r.ordem.tarefa, "T-910");
+    assert.equal(r.ordem.estado_atual, "contexto_pendente");
+    assert.equal(listTasks(root, { status: "criada" }).length, 0);
+  } finally {
+    fs.rmSync(raiz, { recursive: true, force: true });
+  }
 });

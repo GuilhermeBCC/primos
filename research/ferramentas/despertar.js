@@ -1,0 +1,161 @@
+#!/usr/bin/env node
+// research-meta
+// id: research.ferramentas.despertar
+// tipo_documento: evidencia.codigo
+// estado_documental: ativo
+// autoria: Guilherme Farias Lima
+// criado_em: 2026-08-11
+// atualizado_em: 2026-08-11
+"use strict";
+
+// Ponto de entrada do fluxo. Responde a UMA pergunta: "acordei — o que eu faco agora?"
+//
+// Nao ha papel de scheduler nesta arquitetura. O agente acorda ja sabendo que existe uma
+// ordem de trabalho a buscar, pega a proxima, e trabalha dentro da pasta da tarefa sem
+// conhecer nada fora dela. Este arquivo produz essa ordem.
+//
+// O que ele NAO faz, de proposito: nao executa a tarefa, nao transiciona alem de reservar,
+// e nao decide merito. Ele seleciona e entrega o contrato. Misturar selecao com execucao
+// devolveria o scheduler pela porta dos fundos.
+
+const fs = require("node:fs");
+const path = require("node:path");
+const { listTasks, readTask, transitionTask } = require("./tarefas");
+const { dataLocal } = require("./metadata");
+
+const PROJECT_ROOT = path.resolve(__dirname, "..", "..");
+const RAIZ_TAREFAS = path.join("research", "tarefas");
+const PAPEIS = path.join("research", "governanca", "papeis");
+
+// Ordem de atendimento. Nao e arbitraria: fila que so cresce na frente nunca fecha nada.
+//
+// Revisao vem primeiro porque tarefa entregue e trabalho ja pago que ainda nao virou
+// resultado — deixa-la esperando enquanto se abre tarefa nova e a forma mais barata de
+// acumular estoque em processo. Execucao vem antes de montagem pela mesma razao: contexto
+// pronto e investimento feito.
+const PRIORIDADE = [
+  {
+    estado: "resultado_entregue",
+    papel: () => "revisor-critico",
+    proximo: "em_revisao",
+    porque: "entrega aguardando parecer de merito; fechar o que ja foi feito vem antes de comecar o proximo",
+  },
+  {
+    estado: "contexto_pronto",
+    papel: (t) => t.papel,
+    proximo: "reivindicada",
+    porque: "contexto montado e investimento feito; executar antes de montar outro",
+  },
+  {
+    estado: "montando_contexto",
+    papel: () => "montador-contexto",
+    proximo: null,
+    porque: "montagem interrompida no meio; retomar antes de iniciar outra",
+  },
+  {
+    estado: "criada",
+    papel: () => "montador-contexto",
+    proximo: "contexto_pendente",
+    porque: "tarefa nova, sem contexto",
+  },
+  {
+    estado: "contexto_pendente",
+    papel: () => "montador-contexto",
+    proximo: "montando_contexto",
+    porque: "contexto pendente de montagem",
+  },
+];
+
+function arquivoDePapel(papel) {
+  const alvo = path.join(PROJECT_ROOT, PAPEIS, `${papel}.md`);
+  return fs.existsSync(alvo) ? path.join(PAPEIS, `${papel}.md`).split(path.sep).join("/") : null;
+}
+
+// Selecao. Devolve a primeira tarefa atendivel na ordem de prioridade, mais o motivo pelo
+// qual as que ficaram para tras ficaram — silencio aqui viraria "nao ha trabalho" quando na
+// verdade ha trabalho bloqueado, que sao coisas opostas.
+function selecionar(root, ator, options = {}) {
+  const todas = listTasks(root);
+  const recusadas = [];
+  for (const faixa of PRIORIDADE) {
+    const candidatas = todas
+      .filter((t) => t.status === faixa.estado)
+      .sort((a, b) => String(a.atualizado_em).localeCompare(String(b.atualizado_em)));
+    for (const tarefa of candidatas) {
+      if (tarefa.lease && !options.ignorarLease) {
+        recusadas.push({ id: tarefa.id, motivo: `lease viva ate ${tarefa.lease.expira_em} (owner ${tarefa.lease.owner})` });
+        continue;
+      }
+      // A separacao e verificada AQUI, na selecao, e nao so na transicao. Entregar a tarefa
+      // ao proprio executor e depois recusar a transicao desperdicaria o ciclo inteiro.
+      if (faixa.estado === "resultado_entregue" && tarefa.ator_entrega && tarefa.ator_entrega === ator) {
+        recusadas.push({ id: tarefa.id, motivo: `${ator} entregou esta tarefa e nao pode revisa-la; aguarda ator distinto` });
+        continue;
+      }
+      const papel = faixa.papel(tarefa);
+      return {
+        ordem: {
+          tarefa: tarefa.id,
+          titulo: tarefa.titulo,
+          papel,
+          arquivo_do_papel: arquivoDePapel(papel),
+          pasta: `${root.split(path.sep).join("/")}/${tarefa.id}`,
+          estado_atual: tarefa.status,
+          proximo_estado: faixa.proximo,
+          porque: faixa.porque,
+          ator,
+        },
+        recusadas,
+      };
+    }
+  }
+  return { ordem: null, recusadas };
+}
+
+async function despertar(options = {}) {
+  const root = options.root || RAIZ_TAREFAS;
+  const ator = String(options.ator || "").trim();
+  if (!ator) throw new Error("--ator obrigatorio: sem identidade o fluxo nao consegue separar quem executa de quem revisa.");
+  const { ordem, recusadas } = selecionar(root, ator, options);
+  if (!ordem) return { data: dataLocal(), ator, ordem: null, recusadas, mensagem: recusadas.length ? "nada atendivel agora: ha trabalho, mas bloqueado" : "fila vazia" };
+
+  // Reservar e opcional: um despertar de inspecao nao deve mexer no estado. Com --reservar,
+  // o agente sai do despertar ja dono da tarefa.
+  if (options.reservar && ordem.proximo_estado) {
+    const r = await transitionTask(root, ordem.tarefa, ordem.proximo_estado, {
+      reason: `despertar de ${ator}: ${ordem.porque}`,
+      ator,
+      claimTtlMs: options.ttlMs,
+    });
+    ordem.estado_atual = r.state.status;
+    if (r.claimLease) ordem.lease_token = r.claimLease.token;
+  }
+  return { data: dataLocal(), ator, ordem, recusadas };
+}
+
+async function main(argv) {
+  const flags = {};
+  for (let i = 0; i < argv.length; i += 1) {
+    if (!argv[i].startsWith("--")) continue;
+    flags[argv[i].slice(2)] = argv[i + 1] && !argv[i + 1].startsWith("--") ? argv[(i += 1)] : "true";
+  }
+  const r = await despertar({
+    root: flags.root,
+    ator: flags.ator,
+    reservar: flags.reservar === "true",
+    ignorarLease: flags["ignorar-lease"] === "true",
+    // 5 minutos e o padrao da lease e e curto demais para pesquisa: uma tarefa que passa
+    // disso perde o token no meio da execucao. Aqui o padrao e 1 hora.
+    ttlMs: flags.ttl ? Number(flags.ttl) : 3_600_000,
+  });
+  process.stdout.write(`${JSON.stringify(r, null, 2)}\n`);
+  return r.ordem ? 0 : 0;
+}
+
+if (require.main === module) {
+  main(process.argv.slice(2))
+    .then((c) => { process.exitCode = c; })
+    .catch((e) => { console.error(`[DESPERTAR] ${e.message}`); process.exitCode = 1; });
+}
+
+module.exports = { PRIORIDADE, despertar, selecionar };

@@ -116,7 +116,11 @@ function eventFromFile(file) {
   if (!metadata || metadata.tipo_documento !== "operacao.evento") throw taskError("EVENT_CHAIN_CORRUPT", `Evento sem taxonomia: ${file}`);
   const motivo = (body.match(/^## Motivo\r?\n\r?\n([\s\S]*?)(?:\r?\n## |$)/m) || [])[1]?.trim() || "Nao informado.";
   const payload = {};
-  for (const key of ["estado_anterior", "estado_destino", "titulo", "papel", "objetivo_sha256", "instrucoes_sha256"]) {
+  // Allowlist, e ela e uma armadilha: campo de payload que nao estiver aqui some no
+  // round-trip, o hash recalculado diverge, e a falha aparece como "Hash invalido" — que se
+  // le como adulteracao da cadeia, nao como campo faltando no parser. Foi exatamente o que
+  // aconteceu ao introduzir `ator`. Quem acrescentar campo ao payload tem de acrescentar aqui.
+  for (const key of ["estado_anterior", "estado_destino", "titulo", "papel", "objetivo_sha256", "instrucoes_sha256", "ator"]) {
     if (metadata[key] !== undefined) payload[key] = String(metadata[key]);
   }
   payload.motivo = motivo;
@@ -169,6 +173,74 @@ function appendEvent(directory, event) {
   const slug = event.type.replace(/[^a-z0-9]+/g, "-");
   const file = path.join(directory, "eventos", `${String(event.seq).padStart(6, "0")}-${slug}.md`);
   fs.writeFileSync(file, renderEvent(event), { encoding: "utf8", flag: "wx", mode: 0o600 });
+}
+
+
+// Consulta por estado. Nao existia, e a ausencia era o que impedia qualquer despertar
+// automatico: nada no repositorio sabia responder "o que esta esperando trabalho".
+function listTasks(root, options = {}) {
+  const raiz = path.resolve(root);
+  if (!fs.existsSync(raiz)) return [];
+  const filtro = options.status ? new Set([].concat(options.status)) : null;
+  const saida = [];
+  for (const nome of fs.readdirSync(raiz).sort()) {
+    if (!TASK_ID.test(nome)) continue;
+    let tarefa;
+    try { tarefa = readTask(root, nome); }
+    catch (error) { saida.push({ id: nome, status: null, erro: error.message }); continue; }
+    const meta = tarefa.projection.metadata;
+    if (filtro && !filtro.has(tarefa.state.status)) continue;
+    saida.push({
+      id: nome,
+      status: tarefa.state.status,
+      papel: meta.papel,
+      titulo: projectionFields(taskDirectory(root, nome), nome).title,
+      atualizado_em: tarefa.state.updatedAt,
+      eventos: tarefa.events.length,
+      ator_entrega: atorDe(tarefa.events, "resultado_entregue"),
+      lease: leaseAtiva(taskDirectory(root, nome)),
+    });
+  }
+  return saida;
+}
+
+// Lease viva significa que alguem esta com a tarefa agora. O despertar precisa saber disso
+// para nao entregar a mesma tarefa a dois agentes.
+function leaseAtiva(directory) {
+  const arquivo = path.join(directory, "lease", "lease.md");
+  if (!fs.existsSync(arquivo)) return null;
+  const texto = fs.readFileSync(arquivo, "utf8");
+  const expira = (texto.match(/^expira_em:\s*(\S+)/m) || [])[1];
+  const owner = (texto.match(/^owner:\s*(\S+)/m) || [])[1];
+  if (!expira) return null;
+  const viva = Date.parse(expira) > Date.now();
+  return viva ? { owner, expira_em: expira } : null;
+}
+
+// ---------------- item 3: separacao executor x critico ----------------
+// O ator de cada transicao fica no evento. Sem isso nao ha como checar a separacao — e a
+// checagem e o ponto: rodando sozinho, o mesmo agente executa e aprova a propria entrega,
+// que foi exatamente o vicio declarado em research/entregas/REVISAO-T008-T015.md.
+function atorDe(eventos, estadoDestino) {
+  for (let i = eventos.length - 1; i >= 0; i -= 1) {
+    const e = eventos[i];
+    if (e.type === "tarefa.transicao" && e.payload.estado_destino === estadoDestino) return e.payload.ator || null;
+  }
+  return null;
+}
+
+const EXIGEM_ATOR = new Set(["resultado_entregue", "em_revisao", "concluida", "falhou"]);
+
+function exigirSeparacao(eventos, status, ator) {
+  if (!EXIGEM_ATOR.has(status)) return;
+  if (!String(ator || "").trim()) {
+    throw taskError("ATOR_OBRIGATORIO", `Transicao para ${status} exige --ator: sem identidade nao ha como conferir a separacao executor/critico.`);
+  }
+  if (status === "resultado_entregue") return;
+  const executor = atorDe(eventos, "resultado_entregue");
+  if (executor && executor === ator) {
+    throw taskError("SEPARACAO_VIOLADA", `${ator} entregou esta tarefa e nao pode revisa-la. Revisao de merito exige ator distinto (research/governanca/protocolos/revisao-critica.md secao 5).`);
+  }
 }
 
 async function createTask(root, input, options = {}) {
@@ -249,7 +321,8 @@ async function transitionTask(root, id, status, options = {}) {
     if (new Set(["executando", "resultado_entregue"]).has(status)) requireClaimLease(directory, options.claimToken);
     if (status === "resultado_entregue") validateDeliveryReady(directory, id);
     if (TERMINAL.has(status) && !String(options.reason || "").trim()) throw taskError("REASON_REQUIRED", `Motivo obrigatorio para ${status}.`);
-    const event = { version: 1, taskId: id, seq: current.events.length + 1, eventId: options.eventId || crypto.randomUUID(), at: options.at || new Date().toISOString(), type: "tarefa.transicao", payload: { estado_anterior: previous, estado_destino: status, motivo: options.reason || "Transicao operacional." }, prevHash: current.events.at(-1).hash };
+    exigirSeparacao(current.events, status, options.ator);
+    const event = { version: 1, taskId: id, seq: current.events.length + 1, eventId: options.eventId || crypto.randomUUID(), at: options.at || new Date().toISOString(), type: "tarefa.transicao", payload: { estado_anterior: previous, estado_destino: status, motivo: options.reason || "Transicao operacional.", ...(options.ator ? { ator: options.ator } : {}) }, prevHash: current.events.at(-1).hash };
     event.hash = eventHash(event); appendEvent(directory, event);
     const meta = current.projection.metadata;
     const { title, objective, instructions } = projectionFields(directory, id);
@@ -270,7 +343,8 @@ function parseFlags(argv) { const [command, ...rest] = argv, flags = {}; for (le
 async function main(argv = process.argv.slice(2)) {
   const { command, flags } = parseFlags(argv); if (!flags.root) throw taskError("INVALID_ARGUMENT", "--root e obrigatorio."); let result;
   if (command === "create") result = await createTask(flags.root, { id: flags.id, title: flags.title, role: flags.role, objective: flags.objective, instructions: flags.instructions });
-  else if (command === "transition") result = await transitionTask(flags.root, flags.id, flags.status, { reason: flags.reason, eventId: flags["event-id"], owner: flags.owner, claimToken: flags["claim-token"], claimTtlMs: flags["claim-ttl-ms"] ? Number(flags["claim-ttl-ms"]) : undefined });
+  else if (command === "transition") result = await transitionTask(flags.root, flags.id, flags.status, { reason: flags.reason, ator: flags.ator, eventId: flags["event-id"], owner: flags.owner, claimToken: flags["claim-token"], claimTtlMs: flags["claim-ttl-ms"] ? Number(flags["claim-ttl-ms"]) : undefined });
+  else if (command === "list") result = listTasks(flags.root, { status: flags.status ? flags.status.split(",") : undefined });
   else if (command === "recover") result = await recoverTask(flags.root, flags.id);
   else if (command === "show") result = readTask(flags.root, flags.id);
   else if (command === "verify") { const task = readTask(flags.root, flags.id); result = { ok: true, id: task.state.id, status: task.state.status, events: task.events.length }; }
@@ -278,5 +352,5 @@ async function main(argv = process.argv.slice(2)) {
   process.stdout.write(`${JSON.stringify(result, null, 2)}\n`);
 }
 
-module.exports = { createTask, eventHash, readEvents, readTask, recoverTask, reduceEvents, resolveWithin, transitionTask, verifyEvents };
+module.exports = { atorDe, createTask, leaseAtiva, listTasks, eventHash, readEvents, readTask, recoverTask, reduceEvents, resolveWithin, transitionTask, verifyEvents };
 if (require.main === module) main().catch((error) => { process.stderr.write(`[${error.code || "ERROR"}] ${error.message}\n`); process.exitCode = 1; });

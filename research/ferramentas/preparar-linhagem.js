@@ -5,7 +5,7 @@
 // estado_documental: ativo
 // autoria: Guilherme Farias Lima
 // criado_em: 2026-08-05
-// atualizado_em: 2026-08-05
+// atualizado_em: 2026-08-11
 "use strict";
 
 // Prepara uma linhagem legada para a fase `preparada`, conforme
@@ -20,6 +20,7 @@
 const crypto = require("node:crypto");
 const fs = require("node:fs");
 const path = require("node:path");
+const { dataLocal } = require("./metadata");
 const { createHistory } = require("./historico");
 
 const PROJECT_ROOT = path.resolve(__dirname, "..", "..");
@@ -162,7 +163,7 @@ function main(argv) {
     console.log("  a lista e JSON Lines com {caminho, tipo_documento, migrar}; so `migrar: sim` e preparado.");
     return 1;
   }
-  const data = opts.data && opts.data !== "true" ? opts.data : new Date().toISOString().slice(0, 10);
+  const data = opts.data && opts.data !== "true" ? opts.data : dataLocal();
   const prefixo = opts.prefixo.toUpperCase();
   const destDir = path.join(PROJECT_ROOT, "research", "linhagens", prefixo.toLowerCase());
   fs.mkdirSync(destDir, { recursive: true });

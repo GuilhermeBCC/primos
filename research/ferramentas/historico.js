@@ -4,13 +4,13 @@
 // estado_documental: ativo
 // autoria: Guilherme Farias Lima
 // criado_em: 2026-08-05
-// atualizado_em: 2026-08-05
+// atualizado_em: 2026-08-11
 "use strict";
 
 const crypto = require("node:crypto");
 const fs = require("node:fs");
 const path = require("node:path");
-const { listMarkdownFiles, parseMarkdownFile } = require("./metadata");
+const { dataLocal, listMarkdownFiles, parseMarkdownFile } = require("./metadata");
 
 const HISTORY_SUFFIX = ".log.md";
 const CHANGE_TYPES = new Set([
@@ -145,7 +145,7 @@ function requireReason(motivo) {
 function main(argv) {
   const [command, ...rest] = argv;
   const { options, positional } = parseArgs(rest);
-  const data = options.data && options.data !== "true" ? options.data : new Date().toISOString().slice(0, 10);
+  const data = options.data && options.data !== "true" ? options.data : dataLocal();
   const papel = options.papel && options.papel !== "true" ? options.papel : "arquiteto";
   const origem = options.origem && options.origem !== "true" ? options.origem : "manual";
 

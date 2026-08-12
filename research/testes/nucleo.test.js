@@ -4,7 +4,7 @@
 // estado_documental: ativo
 // autoria: Guilherme Farias Lima
 // criado_em: 2026-08-04
-// atualizado_em: 2026-08-04
+// atualizado_em: 2026-08-11
 "use strict";
 
 const assert = require("node:assert/strict");
@@ -20,6 +20,8 @@ const { validateResearch } = require("../ferramentas/validar");
 const { assertNoRetiredDatabaseArtifacts, findRetiredDatabaseArtifacts } = require("../ferramentas/artefatos-aposentados");
 const { comparePreparedClaim, prepareClaim } = require("../ferramentas/migrar");
 const { createHistory } = require("../ferramentas/historico");
+const { escopoDe } = require("../ferramentas/projetar-espinha");
+const { dataLocal } = require("../ferramentas/metadata");
 
 const PROJECT_ROOT = path.resolve(__dirname, "..", "..");
 
@@ -164,6 +166,23 @@ test("isencao da linhagem vale na fase preparada e cai na fase migrada", () => {
   } finally {
     fs.rmSync(root, { recursive: true, force: true });
   }
+});
+
+test("projecao da espinha falha alto quando o dossie nao declara escopo", () => {
+  const corpo = (linhas) => linhas.join(String.fromCharCode(10));
+  const comEscopo = { relativo: "d.md", body: corpo(["## Estado legado", "", "- Status: CONFIRMED", "- Escopo: F-09", ""]) };
+  assert.equal(escopoDe(comEscopo), "F-09");
+  // Sem escopo o claim sairia da fronteira sem deixar rastro. Perder claim em silencio e
+  // pior que a projecao nao rodar, entao o leitor tem de estourar.
+  const semEscopo = { relativo: "d.md", body: corpo(["## Estado legado", "", "- Status: CONFIRMED", ""]) };
+  assert.throws(() => escopoDe(semEscopo), /sem 'Escopo'/);
+});
+
+test("data civil usa o fuso do projeto, nao UTC", () => {
+  // 12/ago 02:58Z ainda e 11/ago em -03:00. Carimbar UTC datava os documentos um dia a
+  // frente do resto do acervo por tres horas todo dia — e isso chegou a acontecer.
+  assert.equal(dataLocal(new Date("2026-08-12T02:58:59Z")), "2026-08-11");
+  assert.equal(dataLocal(new Date("2026-08-12T03:00:01Z")), "2026-08-12");
 });
 
 test("parser YAML recusa chaves duplicadas", () => {

@@ -4,12 +4,12 @@
 // estado_documental: ativo
 // autoria: Guilherme Farias Lima
 // criado_em: 2026-08-05
-// atualizado_em: 2026-08-05
+// atualizado_em: 2026-08-11
 "use strict";
 
 const fs = require("node:fs");
 const path = require("node:path");
-const { listMarkdownFiles, parseMarkdownFile } = require("./metadata");
+const { dataLocal, listMarkdownFiles, parseMarkdownFile } = require("./metadata");
 
 const TYPES = new Set(["pesquisa", "defeito", "registro"]);
 const STATES = new Set(["aberta", "aceita", "em_tarefa", "recusada", "encerrada"]);
@@ -150,8 +150,8 @@ function renderQueue() {
     "tipo_documento: operacao.fila",
     "estado_documental: ativo",
     "autoria: Guilherme Farias Lima",
-    `criado_em: ${new Date().toISOString().slice(0, 10)}`,
-    `atualizado_em: ${new Date().toISOString().slice(0, 10)}`,
+    `criado_em: ${dataLocal()}`,
+    `atualizado_em: ${dataLocal()}`,
     "---",
     "",
     "# Fila de oportunidades — projeção",
@@ -187,7 +187,7 @@ function main(argv) {
       titulo: options.titulo !== "true" ? options.titulo : null,
       tipo: options.tipo,
       origem: options.origem !== "true" ? options.origem : null,
-      data: options.data && options.data !== "true" ? options.data : new Date().toISOString().slice(0, 10),
+      data: options.data && options.data !== "true" ? options.data : dataLocal(),
     });
     console.log(`${created.id} -> ${path.relative(projectRoot(), created.file).replace(/\\/g, "/")}`);
     console.log("preencha o corpo e crie o historico: node research/ferramentas/historico.js criar <arquivo> --motivo <causa>");

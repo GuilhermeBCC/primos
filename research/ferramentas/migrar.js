@@ -5,14 +5,14 @@
 // estado_documental: ativo
 // autoria: Guilherme Farias Lima
 // criado_em: 2026-08-04
-// atualizado_em: 2026-08-04
+// atualizado_em: 2026-08-11
 "use strict";
 
 const crypto = require("node:crypto");
 const fs = require("node:fs");
 const path = require("node:path");
 const { parseRegistryFile } = require("../../lib/registry-parser");
-const { parseMarkdownFile } = require("./metadata");
+const { agoraLocal, dataLocal, parseMarkdownFile } = require("./metadata");
 const { parseOwnershipFile, ownershipByEntity, sha256File, validateOwnership } = require("./propriedade");
 const { createHistory } = require("./historico");
 const { STATEMENT_TYPES, SUPPORT_MODES } = require("./validar");
@@ -34,8 +34,8 @@ function renderDossier(claim, options, registryHash) {
     "tipo_documento: evidencia.dossie",
     "estado_documental: em_revisao",
     "autoria: Guilherme Farias Lima",
-    `criado_em: ${options.at || new Date().toISOString().slice(0,10)}`,
-    `atualizado_em: ${options.at || new Date().toISOString().slice(0,10)}`,
+    `criado_em: ${options.at || dataLocal()}`,
+    `atualizado_em: ${options.at || dataLocal()}`,
     `alvo: "[[research/evidencias/brain/${claim.id}/evidencia.md#^${assertionId}]]"`,
     `tipo_enunciado: ${options.statementType}`,
     `estado_epistemico: ${EPISTEMIC[claim.status]}`,
@@ -94,10 +94,10 @@ function prepareClaim(options) {
       motivo: `dossie preparado a partir do claim legado ${claimId}, com classificacao explicita nos eixos canonicos`,
       papel: "revisor-integrador",
       origem: `migracao/prepare-claim ${claimId}`,
-      data: new Date().toISOString().slice(0, 10),
+      data: dataLocal(),
       root: projectRoot,
     });
-    const row = `| ${claimId} | obsidian | ${relative} | preparada | obsidian/brain/REGISTRY.md | ${registryHash} | ${new Date().toISOString()} |`;
+    const row = `| ${claimId} | obsidian | ${relative} | preparada | obsidian/brain/REGISTRY.md | ${registryHash} | ${agoraLocal()} |`;
     atomicWrite(ownershipPath, insertOwnershipRecord(fs.readFileSync(ownershipPath, "utf8"), row));
   } catch (error) {
     fs.rmSync(destination, { force: true });
@@ -204,7 +204,7 @@ function prepareRetraction(options) {
   if (fs.existsSync(destination)) throw migrationError("DESTINATION_EXISTS", `${relative} ja existe.`);
 
   const registryHash = sha256File(registryPath);
-  const at = options.at || new Date().toISOString().slice(0, 10);
+  const at = options.at || dataLocal();
   const conteudo = renderRetraction(retraction, { ...options, supportModes, at }, alvos, registryHash);
   fs.mkdirSync(path.dirname(destination), { recursive: true });
   try {
@@ -216,7 +216,7 @@ function prepareRetraction(options) {
       data: at,
       root: projectRoot,
     });
-    const row = `| ${retractionId} | obsidian | ${relative} | preparada | obsidian/brain/REGISTRY.md | ${registryHash} | ${new Date().toISOString()} |`;
+    const row = `| ${retractionId} | obsidian | ${relative} | preparada | obsidian/brain/REGISTRY.md | ${registryHash} | ${agoraLocal()} |`;
     atomicWrite(ownershipPath, insertOwnershipRecord(fs.readFileSync(ownershipPath, "utf8"), row));
   } catch (error) {
     fs.rmSync(destination, { force: true });

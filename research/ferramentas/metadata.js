@@ -4,7 +4,7 @@
 // estado_documental: ativo
 // autoria: Guilherme Farias Lima
 // criado_em: 2026-08-04
-// atualizado_em: 2026-08-04
+// atualizado_em: 2026-08-11
 "use strict";
 
 const fs = require("node:fs");
@@ -157,8 +157,25 @@ function listMarkdownFiles(root, options = {}) {
   return result;
 }
 
+// Data civil no fuso do projeto (-03:00), nao em UTC.
+// `new Date().toISOString().slice(0, 10)` da o dia ERRADO das 21h as 24h locais: as 23h58
+// de 11/ago em -03:00 ja e 12/ago em UTC, e os documentos passam a se datar um dia a
+// frente do resto do acervo. Instante (lease, evento de tarefa) continua em UTC com Z —
+// instante nao tem fuso; data civil tem.
+const FUSO_MINUTOS = -180;
+
+function dataLocal(agora = new Date()) {
+  return new Date(agora.getTime() + FUSO_MINUTOS * 60_000).toISOString().slice(0, 10);
+}
+
+function agoraLocal(agora = new Date()) {
+  return `${dataLocal(agora)}T${new Date(agora.getTime() + FUSO_MINUTOS * 60_000).toISOString().slice(11, 19)}-03:00`;
+}
+
 module.exports = {
   MetadataError,
+  agoraLocal,
+  dataLocal,
   listMarkdownFiles,
   parseMarkdown,
   parseMarkdownFile,

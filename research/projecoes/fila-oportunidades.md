@@ -3,8 +3,8 @@ id: research.projecao.fila-oportunidades
 tipo_documento: operacao.fila
 estado_documental: ativo
 autoria: Guilherme Farias Lima
-criado_em: 2026-08-11
-atualizado_em: 2026-08-11
+criado_em: 2026-08-12
+atualizado_em: 2026-08-12
 ---
 
 # Fila de oportunidades — projeção
@@ -12,7 +12,7 @@ atualizado_em: 2026-08-11
 **Gerado por** `node research/ferramentas/oportunidades.js fila`. Não editar à mão:
 divergência entre esta projeção e os documentos é defeito da projeção.
 
-Total: 11.
+Total: 14.
 
 ## Aguardando decisão do dono
 
@@ -25,6 +25,9 @@ Total: 11.
 | OP-009 | `registro` | aberta | revisao adversarial do lote 2 de claims, 11/ago | 2026-08-11 | [[research/oportunidades/OP-009-c-097-empacota-equivalencia-e-barreira-espectral-num-claim-s]] |
 | OP-010 | `registro` | aberta | revisao adversarial do lote 3 de claims, 11/ago | 2026-08-11 | [[research/oportunidades/OP-010-c-043-cita-como-evidencia-um-script-que-refuta-o-proprio-cla]] |
 | OP-011 | `registro` | aberta | fase 1 do plano do brain, 11/ago | 2026-08-11 | [[research/oportunidades/OP-011-10-das-13-retratacoes-nao-tem-claim-que-se-declare-retratado]] |
+| OP-012 | `defeito` | aberta | fase 3 do plano do brain, comparacao entre projecao da espinha e navegacao legada | 2026-08-11 | [[research/oportunidades/OP-012-f-08-tem-7-claims-na-espinha-e-nenhum-documento-de-fronteira]] |
+| OP-013 | `defeito` | aberta | fase 3 do plano do brain, comparacao entre projecao da espinha e navegacao legada | 2026-08-11 | [[research/oportunidades/OP-013-23-claims-apontam-para-uma-fronteira-cujo-documento-nao-os-l]] |
+| OP-014 | `defeito` | aberta | fase 3 do plano do brain, comparacao entre projecao da espinha e navegacao legada | 2026-08-11 | [[research/oportunidades/OP-014-claims-escopados-direto-em-objetivo-mas-documento-de-objetiv]] |
 
 ## Aceitas
 

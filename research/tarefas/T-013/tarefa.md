@@ -4,10 +4,10 @@ tipo_documento: operacao.tarefa
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tarefa_id: T-013
-estado_operacional: criada
+estado_operacional: resultado_entregue
 papel: agente-cientifico
 criado_em: 2026-08-12T03:18:31.757Z
-atualizado_em: 2026-08-12T03:18:31.757Z
+atualizado_em: 2026-08-12T03:46:24.971Z
 ---
 
 # T-013 — Fazer o detector de tautologia declarar nao-aplicabilidade em vez de veredito silencioso

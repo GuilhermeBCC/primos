@@ -4,10 +4,10 @@ tipo_documento: operacao.tarefa
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tarefa_id: T-010
-estado_operacional: criada
+estado_operacional: resultado_entregue
 papel: agente-cientifico
 criado_em: 2026-08-12T03:18:31.638Z
-atualizado_em: 2026-08-12T03:18:31.638Z
+atualizado_em: 2026-08-12T03:46:24.873Z
 ---
 
 # T-010 — Corrigir a citacao de C-041 e varrer a classe: numero afirmado alem do alcance do script citado

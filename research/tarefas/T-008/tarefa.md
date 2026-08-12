@@ -4,10 +4,10 @@ tipo_documento: operacao.tarefa
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tarefa_id: T-008
-estado_operacional: criada
+estado_operacional: resultado_entregue
 papel: agente-cientifico
 criado_em: 2026-08-12T03:18:31.581Z
-atualizado_em: 2026-08-12T03:18:31.581Z
+atualizado_em: 2026-08-12T03:46:24.420Z
 ---
 
 # T-008 — Reescrever C-043 para o que os 10 pontos sustentam, e corrigir a conclusao da auditoria

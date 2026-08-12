@@ -4,10 +4,10 @@ tipo_documento: operacao.tarefa
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tarefa_id: T-011
-estado_operacional: criada
+estado_operacional: resultado_entregue
 papel: agente-cientifico
 criado_em: 2026-08-12T03:18:31.709Z
-atualizado_em: 2026-08-12T03:18:31.709Z
+atualizado_em: 2026-08-12T03:46:24.905Z
 ---
 
 # T-011 — Verificar se a barreira espectral de C-097 e corolario ou resultado proprio, e dividir se for

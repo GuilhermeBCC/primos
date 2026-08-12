@@ -12,7 +12,7 @@ const crypto = require("node:crypto");
 const fs = require("node:fs");
 const path = require("node:path");
 const { TextDecoder } = require("node:util");
-const { parseMarkdownFile } = require("./metadata.js");
+const { dataLocal, parseMarkdownFile } = require("./metadata.js");
 const { ownershipByEntity, parseOwnershipFile, validateOwnership } = require("./propriedade.js");
 const { resolveWithin } = require("./tarefas.js");
 
@@ -145,6 +145,11 @@ function renderAssemblyManifest({ taskId, role, taskHash, outbox, files, exclusi
     `id: montagem:${taskId}:${crypto.randomUUID()}`,
     "tipo_documento: operacao.manifesto_contexto",
     "estado_documental: em_revisao",
+    // Datas passaram a ser obrigatorias no schema depois que este gerador foi escrito, e
+    // ele seguiu emitindo manifesto sem elas — o validador so pegou quando um bundle real
+    // foi montado. Artefato gerado tambem obedece ao schema.
+    `criado_em: ${dataLocal()}`,
+    `atualizado_em: ${dataLocal()}`,
     "autoria: Guilherme Farias Lima",
     "gerado_por: montador-contexto",
     `tarefa_id: ${taskId}`,

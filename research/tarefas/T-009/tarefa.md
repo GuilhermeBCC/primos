@@ -4,10 +4,10 @@ tipo_documento: operacao.tarefa
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tarefa_id: T-009
-estado_operacional: criada
+estado_operacional: resultado_entregue
 papel: agente-cientifico
 criado_em: 2026-08-12T03:18:31.609Z
-atualizado_em: 2026-08-12T03:18:31.609Z
+atualizado_em: 2026-08-12T03:46:24.845Z
 ---
 
 # T-009 — Localizar o artefato das tres frentes de C-020, ou rebaixar o claim

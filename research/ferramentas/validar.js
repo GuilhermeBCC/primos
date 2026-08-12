@@ -262,12 +262,12 @@ function validateOpportunity(metadata, body, file, projectRoot, issues) {
   }
 }
 
-// Isento quem ja tem historia por construcao: evento e imutavel, e `tarefa.md` e projecao
-// do fluxo de eventos. Exigir `.log.md` deles seria a escrituracao dupla que a arquitetura
-// proibe.
+// Isento quem ja tem historia por construcao: evento e imutavel, e `tarefa.md` e
+// `manifesto-montagem.md` sao projecao do fluxo de eventos, gerados pelas ferramentas.
+// Exigir `.log.md` deles seria a escrituracao dupla que a arquitetura proibe.
 function exemptFromHistory(file) {
   const normalized = file.replace(/\\/g, "/");
-  return /\/eventos\//.test(normalized) || path.basename(normalized) === "tarefa.md";
+  return /\/eventos\//.test(normalized) || ["tarefa.md", "manifesto-montagem.md"].includes(path.basename(normalized));
 }
 
 function validateHistories(files, projectRoot, issues, warnings) {

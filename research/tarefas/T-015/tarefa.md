@@ -4,10 +4,10 @@ tipo_documento: operacao.tarefa
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tarefa_id: T-015
-estado_operacional: criada
+estado_operacional: resultado_entregue
 papel: agente-cientifico
 criado_em: 2026-08-12T03:18:31.818Z
-atualizado_em: 2026-08-12T03:18:31.818Z
+atualizado_em: 2026-08-12T03:46:25.028Z
 ---
 
 # T-015 — Escrever o documento de F-08, a unica fronteira do REGISTRY sem um

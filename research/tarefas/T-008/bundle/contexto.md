@@ -1,0 +1,3054 @@
+---
+id: bundle:4636c753-fba7-4a49-bfa0-8c3d9291eaf5:contexto
+tipo_documento: operacao.manifesto_contexto
+estado_documental: final
+autoria: Guilherme Farias Lima
+gerado_por: montador-contexto
+bundle_id: bundle:4636c753-fba7-4a49-bfa0-8c3d9291eaf5
+---
+
+# Contexto — T-008
+
+## obsidian/brain/REGISTRY.md
+
+# 📋 RESEARCH REGISTRY — Single Source of Truth
+> **Última atualização**: 30/mai/2026 | **Claims**: 77+ | **Retrações**: 9 | **Frentes**: 9 ativas
+
+> [!IMPORTANT]
+> Este é o **ÚNICO** documento de status da pesquisa. Todos os outros (ROADMAP, README, RESUMO)
+> devem REFERENCIAR este arquivo por ID de claim. **Antes de pesquisar qualquer tema, consulte aqui.**
+
+---
+
+## §1. Fronteiras de Pesquisa
+
+### F-01: Uniformidade Tensorial Vaughan
+- **Status**: ✅ MADURA — pronta para publicação
+- **Claims confirmados**: C-001, C-002, C-003
+- **Claims retratados**: C-004 (R-04)
+- **Próximos passos**: converter preprint para LaTeX final
+- **Artefatos**: `pesquisas/uniformidade_tensorial_vaughan/`
+
+### F-02: Curvas Elípticas & CM (Primos × Curvas)
+- **Status**: ✅ MADURA — preprint CM Resonance pronto + L(E,s) zeros R3
+- **Claims confirmados**: C-010–C-019 (exceto C-012, C-013 retratados), **C-106, C-107** (P-009 Claim 1 — Hecke/Eisenstein CM + engine sêxtupla), **C-108** (muro R-09 verificado — obstrução M₂-EC)
+- **Claims retratados**: C-012, C-013 (R-09, R-10) — **mecanismo agora explicado por C-108**
+- **Próximos passos**: ~~Hecke L-factorization~~ ✅ avançado (C-106 verificou Hecke/Eisenstein p/ secp256k1); escalar zeros γ>50; Schoof ℓ≥3 puro
+- **Artefatos**: `pesquisas/primos_curva_eliptica/`
+
+### F-03: Complexidade NP × Bacias CRT
+- **Status**: 🟢 EM FOCO — isomorfismo crivo↔clique + álgebra aritmética de cliques
+- **Claims confirmados**: C-020, C-021, C-074 a C-081
+- **Claims retratados**: nenhum
+- **Próximos passos**: derivar c₆ (superfícies abelianas?); compilar paper unificado Paley-Clique-Ramsey; provar bound formal ω(P_p) = O(log p)
+- **Artefatos**: `pesquisas/complexidade_np_bacias_crt/`, `labs/ramsey_paley_clique/`
+
+### F-09: Álgebra Aritmética de Cliques em Grafos de Paley (Ramsey)
+- **Status**: 🟢 EM FOCO — fórmulas c₂ a c₅ derivadas, c₆ aberta; P-013 Hierarquia verificada, 𝒫_k completo para n≤10
+- **Claims confirmados**: C-074 a C-081, C-082, C-083, C-084, C-085, C-086, C-087, C-088, C-089, C-095, C-096, C-097, C-098, C-099
+- **Claims retratados**: nenhum
+- **Próximos passos**: derivar c₆ via formas modulares peso 3; compilar preprint unificado Paley-Clique-Ramsey + FWL; investigar se pipeline c_k→Ramsey melhora bounds; prova formal da completude 𝒫₂ para n≤ 8
+- **Artefatos**: `labs_archive/ramsey_paley_clique/`, `labs_archive/ramsey_isomorfismo_5v/`, `propostas_arquivadas/P-011_isomorfismo_fractal_wl_hash_perfeito/`, `propostas_arquivadas/P-013_hierarquia_algebrica_completude_Pk/`
+
+### F-04: Ponte Matemática ↔ Ciência da Computação
+- **Status**: 🔒 **RESOLVIDA POR TEOREMA (2026-07-20)** — o gap formal **não** é contingente: C-109 (no-go de Parseval) prova que a rota de variância sobre resíduos **contém** RH ∧ GRH. A ponte entrega equidistribuição entre spokes (sabor GRH) e nunca toca $\Delta(x)$
+- **Claims confirmados**: C-030, C-031, C-032, C-033, **C-109** (teorema R4), **C-110** (CUN Forte refutada), **C-111** (redução condicional $x^{2/3}$)
+- **Claims retratados**: C-034 (R-08)
+- **Próximos passos**: nenhum na rota de variância (fechada por C-109). Sobrevive como **mapa de obstruções** → paper 10
+- **Artefatos**: `pesquisas/ponte_mat_cs/`
+
+### F-05: Teoria RH (Framework Condicional)
+- **Status**: 🟢 EM FOCO — 6 equivalências validadas
+- **Claims confirmados**: C-040 a C-045
+- **Claims retratados**: C-046 (R-03)
+- **Próximos passos**: preprint LaTeX do framework condicional
+- **Artefatos**: `pesquisas/teoria_rh/`
+
+### F-06: Primos Gaps / Bacias Compostas
+- **Status**: ✅ MADURA
+- **Claims confirmados**: C-050, C-051
+- **Próximos passos**: integrar com pair correlation S₂(d)
+- **Artefatos**: `pesquisas/primos_gaps/`
+
+### F-07: ECDLP / Bitcoin Puzzle / Motor V58
+- **Status**: ✅ MADURA — Puzzle 66 resolvido, pesquisa de padrões encerrada (25 exp)
+- **Claims confirmados**: C-060, C-061, C-062, C-063, C-064, C-065, C-066, C-067
+- **Claims retratados**: nenhum
+- **Próximos passos**: V58 → cluster distribuído Puzzle 135; preprint Abel discreta
+- **Artefatos**: `propostas_arquivadas/P-003_investigacao_ecdlp_orbita/`, `propostas_arquivadas/P-004_motor_v58_estado_atual/`
+
+### F-08: Extensão Estrutural Kummer-Espectral (Generalização Artigos 1+2)
+- **Status**: 🟢 EM FOCO — inclui estruturação espectral da coprimalidade (P-005, enactada 16/jul)
+- **Claims confirmados**: C-072, C-073, **C-090** (verificação), **C-091** (constante exata), C-100, C-101, C-105 (P-005)
+- **Claims 🟡 sub-R3 (auditoria P-012)**: C-092 (não-falseável → R1), C-093 (itens 1–4 = Kummer/Legendre conhecidos), C-094 (fit empírico → R2) — pendentes de reescrita/atribuição; não promover sem forma fechada
+- **Próximos passos**: prova formal da truncagem N→∞ (P-005, Preprint 1 §3.1) + verificação exaustiva de originalidade do espectro de coprimalidade (§17); prova formal da multiplicatividade em Z[i]; derivar constante de ruído exata para C(mn,n); investigar taxa de decaimento exata em D≥3
+- **Artefatos**: `propostas_arquivadas/P-005_estruturacao_espectral_coprimalidade/`, `propostas_arquivadas/P-006_generalizacao_espectral_gauss/`, `propostas/P-007_ruido_multinomial_linear/`, `propostas_arquivadas/P-008_densidade_nula_multidimensional/`, `labs_archive/relacao_primo_quadrado_avancado/`, `propostas_arquivadas/P-012_kummer_carries_fatoracao_bipartida/`
+
+### O-01: Geração de Primos / Atkin CRT
+- **Status**: 🟡 ATIVA — claims formais de representação, sem claim de performance
+- **Claims confirmados**: C-068, C-069, C-070, C-071
+- **Claims retratados**: nenhum
+- **Próximos passos**: gerar `qpair64` agregadamente ou encontrar projeção menor exata
+- **Artefatos**: `objetivos/obj_1_geracao_primos/`
+
+---
+
+## §2. Registro de Claims
+
+### Fronteira F-01: Uniformidade Tensorial
+
+| ID | Claim | Status | Evidência | Data |
+|----|-------|:------:|-----------|------|
+| C-001 | R_k → 2 no regime subcrítico (N < √P_k#) | ✅ | `prova_quarto_momento_2026-05-14.md` | 14/mai |
+| C-002 | OFF_k = 0 para todo k=2..9 testado | ✅ | Programas CRT decorrelação | 14/mai |
+| C-003 | Cadeia CRT→Gaussiano→Exp→C_k~k·log(k) | ✅ | R_k=1.9958 (gap 0.4% em k=8) | 14/mai |
+| C-004 | ~~C_k = O(k) (bound linear forte)~~ | ❌ R-04 | Red team: β=1.38, depois k log k | mai |
+
+### Fronteira F-02: Curvas Elípticas & CM
+
+| ID | Claim | Status | Evidência | Data |
+|----|-------|:------:|-----------|------|
+| C-010 | Lei do Ressonador: (-D/q)=+1 → excesso 1.80 | ✅ | 664K primos, 0 falhas | 14/mai |
+| C-011 | K_crit(R)=4, K_crit(N)=3, Δ=1 universal | ✅ | `np_cm_transition.cpp`, 46 primos | 15/mai |
+| C-012 | Σa_p/√p é soma correta para M₂ EC | ✅ | 3 somas comparadas em C++ (10⁸) | 16/mai |
+| C-013 | θ_EC(Σa_p/√p, detrend linear) = 0.894 | ⚠️ | Drift residual é logarítmico | 14/mai |
+| C-014 | Schoof puro O(log⁵p) sem fallback (CM + genéricas) | ✅ | 15.390/15.390, 3 curvas, p≤50K | 13→21/mai |
+| C-015 | Sato-Tate: genéricas → semicírculo perfeito | ✅ | `deep_generic.js`, p~10¹⁰ | 13/mai |
+| C-016 | Motor CM O(log³p): Cornacchia + Legendre mod 3 | ✅ | 14.351/14.351 testes, 0 falhas, 700× speedup | 21/mai |
+| C-017 | 33/33 zeros L(E,s) secp256k1 vs LMFDB (GRH γ≈19.7) | ✅ | `zeros_LE_v11.cpp`, N=21168, ε=+1, erro<6e-3 | 21/mai |
+| C-018 | Sato-Tate CM d=-3: arco-seno 1/(π√(1-x²)), NÃO uniforme | ✅ | 664K primos, match 3 casas decimais | 21/mai |
+| C-019 | Schoof 256-bit secp256k1: 26/26 resíduos CRT vs ordem publicada | ✅ | `schoof_bigint.py`, ℓ=2..97, ~6h Python puro | 22/mai |
+| C-106 | Assinatura CM de Hecke/Eisenstein para y²=x³+7 (secp256k1, d=−3, Z[ω]): p≡2 mod 3 ⟹ a_p=0; p≡1 mod 3 (split) ⟹ 4p−a_p²=3b², com a_p=−2Re(π̄·χ₆(4D)) e primário π≡2 mod 3. Má redução: {2,3,7} | ✅ | Contagem direta p≤3000: inertes **221/221**, split **206/206**, 0 violações (verif. independente). Teorema clássico (Deuring; Ireland–Rosen cap.18) — reivindicação é só a **verificação computacional** p/ secp256k1. *ID reatribuído: proposta pedia C-075 (ocupado por c₅ Paley)* | 16/jul |
+| C-107 | Engine algébrica do resíduo sêxtuplo: computa a_p via Z[ω] sem contagem de pontos | ✅ | Motor por trás de C-106; correção herdada da verificação de C-106. Medido: 455M primos em 389s (~60×). ⚠️ **figura de speedup pendente de protocolo §20** (ambiente/flags/baseline). Habilita M₂ >10¹² e Sato-Tate CM em escala | 16/jul |
+| C-108 | **Muro R-09 (obstrução, resultado negativo):** o estimador $S(X)=\sum_{p\le X}a_p/\sqrt p$ para M₂ de $L(E,s)$ mede a **variância trivial diagonal** $\sum a_p^2/p\sim X/\ln X$ (Sato-Tate), que é **invariante à ordem**; logo $\|S(X)\|\sim\sqrt{X/\ln X}$ força $\theta\to0.5^-$ (medido ≈0.44) **com ou sem GRH**. O termômetro M₂ **não transfere** de ζ para $L(E,s)$ sem subtrair o termo diagonal | ✅ | `labs/curvas_elipticas_schoof/verify_r09_wall_resultado.md`: razão $\sum a_p^2/p \div (X/\ln X)\approx1.09$ **constante em 4 escalas**; invariância à ordem confirmada por shuffle (§27). Verificado (não suposto por analogia) a pedido do Guilherme. **Encerra P-009 Claim 2** (pedia "C-076", ID ocupado) como obstrução citável — ⛔ **NÃO é evidência de GRH**. Explica R-09/R-10. Base da §3.1 do paper 10 | 20/jul |
+
+### Fronteira F-03: NP × Bacias CRT
+
+| ID | Claim | Status | Evidência | Data |
+|----|-------|:------:|-----------|------|
+| C-020 | Transição NP×CM: Lei Ressonador governa SAT→UNSAT | ✅ | 3 frentes unificadas | 15/mai |
+| C-021 | Isomorfismo Crivo-Primos ↔ Crivo-Cliques: mesmo problema, curvatura k(k-1)/((k-2)(k-3)) | ✅ | 4 pilares (espectral, roda, curvatura, Ihara PNT), 8 Paley Ramanujan | 19/mai |
+
+### Fronteira F-09: Álgebra Aritmética de Cliques (Paley-Ramsey)
+
+| ID | Claim | Status | Evidência | Data |
+|----|-------|:------:|-----------|------|
+| C-074 | Fórmula fechada c₄(P_p) via Somas de Jacobi: polinomial em (p, u) onde p=a²+b² | ✅ | Evans+1981 reproduzido, `c5_frobenius_verify.js`, 147 primos | 23/mai |
+| C-075 | Fórmula fechada c₅(P_p) via Frobenius de curvas de Legendre: c₅=p(p-1)/40·c₃(Γ), T₅=Σχ(x)·aₓ² | ✅ | `c5_final_verify.js`, **147/147 primos** (p≤1997), concordância inteira exata | 24/mai |
+| C-076 | Algoritmo O(p^1.88) polinomial (condicional) para ω(P_p): BacktrackGreedy com budget B=⌈log₂p⌉ | ✅ | 95 primos (p≤1201), verificado exato vs BK para 49 primos (p≤569) | 24/mai |
+| C-077 | Poda de Decaimento Cinético: 80% redução vs BBMC clássico (21 vs 112 steps em P₁₇) | ✅ | `bbmc_decaimento.cpp`, P₁₇ como benchmark | 19/mai |
+| C-078 | 7 padrões universais na transição Paley→K_m: P1(1 swap quebra ω)..P7(ω₀∝ln(p)) | ✅ | `pattern_search.js`, 5 primos (P₁₃..P₄₁) | 22/mai |
+| C-079 | Lei dimensional: amplificação R_k = 2^{k(k-2)/2} (expoente quadrático em k) | ✅ | `dimensional_law.js`, k=2..6, P₅ resolvido R₃→2√2 (78 primos, erro<0.2%) | 22/mai |
+| C-080 | Fórmula de atualização incremental: C(G±e) = C(G) ± t²·C(G[N(u)∩N(v)]), O(p³)/swap | ✅ | `clique_poly_update.js`, 10 swaps verificados, 749× vs brute force em P₇₃ | 22/mai |
+| C-081 | Conjectura polilogarítmica empírica: ω₀/ln(p) ≈ 1.17 para 95 primos (p≤1201) | ✅ | `complexity_analysis.js`, consistente com ω=O(log p) | 24/mai |
+| C-082 | Identidade da Variância de Extensão Multiescala: excess_k = M_k/(M_k-1)·(1+C_V(M_{k+1})²) - |Cand_k|/(M_k-1)(ω-k-2) | ✅ | `src/e2e_excess_multiscale.js`, erro absoluto < 1e-15 para 5 primos em todas as escalas | 30/mai |
+| C-083 | Conjectura de Repulsão de Cliques: C_V(M_1)² ≤ C·ω(P_p), limitando o excesso | ✅ | `docs/CONJECTURA_REPULSAO_FORMAL.md` | 30/mai |
+| C-084 | Cancelamento de Fase Aleatória (RPC) em somas de Legendre para termos cruzados (U₁≠U₂) | ✅ | `docs/ANALISE_TEORICA_SOMA_M1.md` | 30/mai |
+| C-085 | Varredura empírica de excesso corrigida até p=2381 (excess_0 ≈ 1.15, fit excess_0 ≈ 0.53 + 0.09ω) | ✅ | `src/e2d_excess_huge_primes.js`, BK com poda corrigida | 30/mai |
+| C-086 | SAT + FWL para R(3,10): busca esgotada com 500k iterações com quebra de simetria row-lex e 1-WL | ✅ | `src/r3_10_sat_fwl.py` | 30/mai |
+| C-087 | Geração Construtiva de Grafos Não-Isomorfínicos via Havel-Hakimi (N=5, 34 órbitas em 34 passos) | ✅ | `generate_constructive.py` | 30/mai |
+| C-088 | Invariante Local e Hash Perfeito por Primos (M ≤ 8, colisão zero para 12.346 classes) | ✅ | `perfect_hash.py`, `perfect_hash_m8.py` | 30/mai |
+| C-089 | Weisfeiler-Lehman Fractal (FWL) com Egonet M=8 resolve isomorfismo para M=9 em T=3 passos | ✅ | `fractal_wl_m8.py` | 30/mai |
+| C-095 | Completude de 𝒫₂ para n≤8: verificação exaustiva de 12.346 grafos, 76.208.835 pares, colisões=0 (OEIS A000088 ✓) | ✅ | `proof_phase1_n8.py`, `proof_phase1_exhaustive.py`, `TEOREMA_COMPLETUDE.md` §3 | 30/mai |
+| C-096 | FWL supera barreira 1-WL: distingue Rook L₂(4) de Shrikhande SRG(16,6,2,2) com egonet-5 e egonet-8 | ✅ | `test_srg.py`, `TEOREMA_COMPLETUDE.md` §8 | 30/mai |
+| C-097 | Equivalência algébrica 𝒫_k ≡ f(A, A²,…, Aᵏ) + barreira espectral irremovível para SRGs cospectrais | ✅ | `algebraic_hierarchy.py`, `TEOREMA_COMPLETUDE.md` §6,§8 | 30/mai |
+| C-098 | 𝒫₃ completo para n≤10: 12.005.168 grafos (OEIS A000088 ✓), colisões=0, 2.56h | ✅ | `find_cubic_threshold.py`, `verify_fast.py`, `TEOREMA_COMPLETUDE.md` §7 | 30/mai |
+| C-099 | Limiar n*₃=11: 𝒫₃ falha em 16 pares cospectrais (todos resolvidos por 𝒫₄); 1.018.997.864 grafos verificados em 84min | ✅ | geng + `verify_fast.py` (C nativo), `TEOREMA_COMPLETUDE.md` §7 | 30/mai |
+
+### Fronteira F-04: Ponte Mat ↔ CS (Gap de Circularidade)
+
+| ID | Claim | Status | Evidência | Data |
+|----|-------|:------:|-----------|------|
+| C-030 | Simpson Paradox: faixa [0,10M] infla dispersão | ✅ | `test_simpson.exe` revalidado 16/mai | 15/mai |
+| C-031 | Sub-Poisson a X fixo (>10M) para todo H até 500K | ✅ | `moeda.exe`, 3 faixas | 15/mai |
+| C-032 | Dispersão decresce monotonicamente com H | ✅ | `dispersao_v2.cpp` (drift corrigido) | 16/mai |
+| C-033 | Pair correlation S₂(d): cancelamento par/ímpar 99.8% | ✅ | `conexao_teorica.cpp` | 15/mai |
+| C-034 | ~~disp_min = 1-6/π² = 0.3921~~ | ❌ R-08 | Drift ln(x) + confirmation bias | 15→16/mai |
+| C-109 | **Teorema — No-Go de Parseval (R4; ⚠️ resultado CONHECIDO — ver evidência).** Para $q$ fixo e $V_q(x)=\sum^*_a\|\psi(x;q,a)-x/\varphi(q)\|^2$ vale a identidade **exata** $V_q=\frac{(\Delta-\delta_q)^2}{\varphi(q)}+\frac{1}{\varphi(q)}\sum_{\chi\ne\chi_0}\|\psi(x,\chi)\|^2$. Logo $V_q\ll x\log^Bx \iff$ **RH ∧ GRH(mod q)** — estritamente mais forte que RH. Como a base resíduos↔caracteres é **unitária**, nenhuma reorganização primorial/CRT reduz $V_q$: $\sigma_{\text{eff}}(\text{PRIM})=\sigma_{\text{eff}}(\text{GEN})$ é **forçado**, não coincidência | ✅ | Prova completa: `artigos/10_rh_primorial_obstructions/theorem1_proof.md` (Plancherel em $(\mathbb Z/q\mathbb Z)^*$; Cor. 1 von Koch, Cor. 2 equivalência, Cor. 3 unitariedade). Validação `exp04_parseval_identity.js`: erro relativo <1e-9 em $q=30/210/2310$; a fração de $V_q$ no termo $\chi_0$ (único que vê RH) **colapsa** 6.98%→0.325%→**0.016%** — é GRH disfarçada. ⚠️ **REBAIXADO no mesmo dia por varredura de literatura** (`artigos/10_.../literatura_17.md`): o objeto é a **variância de Hooley**, e tanto a identidade quanto a consequência são **publicadas** — Fiorilli–Martin, *Disproving Hooley's Conjecture* (arXiv 2008.05837) enunciam a mesma identidade como *"Parseval's identity"* (p. 2) e provam "upper bound ⟹ GRH" como **passo de rotina do §2**, observando que funciona bem para módulo fixo. Logo **C-109 NÃO é contribuição original**: vale como **verificação/reconstrução independente** (prova completa + validação numérica) e como diagnóstico interno que fecha a rota primorial. Sabe-se ainda mais: F–M Thm 1.2 dá, incondicionalmente, $G(x;q)=\Omega(x(\log_3x)^2)$ para todo $q$ fixo | 20/jul |
+| C-110 | **CUN Forte é FALSA** (resultado negativo): a hipótese $\hat V(k,x)\le(k\ln k)^2/\varphi(q)$ — necessária para o expoente $1/2$ exato via CUN — é refutada numericamente, com o gap **crescendo** em $k$ | ✅ | Red team do próprio autor (P-014 §3): $k$=5: 1546 vs 64.8 (24×); $k$=6: 30300 vs 115.6 (262×); $k$=7: 722013 vs 185.5 (**3892×**). Refutação limpa (ordens de magnitude, não marginal). Consequência: a rota CUN simples **não** alcança $1/2$ | 20/jul |
+| C-111 | **Redução condicional BTT (R3, condicional).** Sob CUN ($\hat V\le k\ln k$) e C-003 ($C_k\le k\ln k$), para $q=P_k\#$ e $x\ge q^2$: $\max_{\chi\ne\chi_0}\|\psi(x,\chi)\|\le k\ln k\sqrt{\varphi(q)\,x}$; em particular $q\le x^{1/3}\Rightarrow \max\|\psi\|\le k\ln k\cdot x^{2/3}$ | ✅ | Prova formal correta **sob as hipóteses** (P-014 §3–4). ⚠️ **Enunciado corrigido na enação:** a Tese original omitia o fator $\sqrt{\varphi(q)}$ (o que lhe daria força de GRH); o fator consta da própria prova e do §4 da proposta. **Escopo honesto:** CUN verificada in-regime ($x\ge q^2$) só para $k\le5$; $R(k)$ cresce 0.045→0.80 (margem evaporando), assintótico **em aberto**. Melhor que trivial $O(x)$, mais fraco que GRH. ⚠️ Por **C-109** a hipótese CUN carrega peso de GRH — **não é rota não-circular para RH** | 20/jul |
+
+### Fronteira F-05: Teoria RH
+
+| ID | Claim | Status | Evidência | Data |
+|----|-------|:------:|-----------|------|
+| C-040 | θ_Riemann(ψ-x) ≈ 0.503 (M₂, 5 décadas) | ✅ | `termometro_m2.cpp` | mai |
+| C-041 | Nicolas: 0 violações em 50.8M primos | ✅ | `frente_a_nicolas.cpp` | mai |
+| C-042 | 100K zeros Odlyzko reconstrução espectral | ✅ | `formula_650_zeros.cpp` | mai |
+| C-043 | R_crivo = -0.034 (assinatura GUE) | ✅ | `auditoria_r_crivo.cpp` | mai |
+| C-044 | 4 Leis Termodinâmicas Primorial | ✅ | Framework completo; **4ª lei corrigida H·T~(ln ln X)²** (era ³) — retratação parcial R-12 | mai |
+| C-045 | 6 equivalências RH validadas sem violações | ✅ | Compilação de testes | mai |
+| C-046 | ~~CLT → |π-li| bounded → RH~~ | ❌ R-03 | π-li dominado por zeros | mai |
+
+### Fronteira F-06: Primos Gaps
+
+| ID | Claim | Status | Evidência | Data |
+|----|-------|:------:|-----------|------|
+| C-050 | Bacias compostas seguem Poisson × S₂ | ✅ | Artigo 799 linhas | mai |
+| C-051 | Σ²(L) linear (não log) → não-GUE | ✅ | Refuta GUE para gaps | mai |
+
+### Fronteira F-07: ECDLP / Bitcoin Puzzle
+
+| ID | Claim | Status | Evidência | Data |
+|----|-------|:------:|-----------|------|
+| C-060 | Equação de Abel discreta: λ_{k+1} = -λ_k + c_k (reformulação original ECDLP no espaço de slopes) | ✅ | `n1_ck_vs_bits.py`, `n5_padic.py`, 3+ curvas, erro=0 | 24/mai |
+| C-061 | Mapa ECDLP é simplético: det(J) = 1 (demonstração algébrica) | ✅ | `n3_jacobian.py`, prova fechada det=1 | 24/mai |
+| C-062 | Motor SEA CM-Elkies: 3000× speedup para j=0, secp256k1 em 7.18s Python | ✅ | `schoof_256.py`, t=432420386565659656852420866390673177327 | 22/mai |
+| C-063 | 10 barreiras definitivas contra atalho ECDLP em secp256k1 (25 exp) | ✅ | 15 scripts Python, 3+ curvas por barreira | 24/mai |
+| C-064 | Segurança secp256k1 verificada: n primo, t≠0,1, emb.deg≈n, Lyap>0 | ✅ | `n6_prime_structure.py`, `n9_spectral.py` | 24/mai |
+| C-065 | Bitcoin Puzzle 66 resolvido: k=0x2832ED74F2B5E35EE, 96min, 89M j/s | ✅ | `v58_kangaroo_glv.cu`, k×G==Q verificado | 22/mai |
+| C-066 | Arquitetura V58: Kangaroo+GLV+BatchInv K=8+DP+NegMap (6 técnicas integradas) | ✅ | 789 linhas CUDA, 5 bugs críticos V30→V58 | 22/mai |
+| C-067 | Viabilidade Puzzle 135: O(√n) ótimal, ~56 anos/GPU, ~600 GPUs×1mês | ✅ | Análise quantitativa + P-003 prova otimalidade | 24/mai |
+
+### Objetivo O-01: Geração de Primos / Atkin CRT
+
+| ID | Claim | Status | Evidência | Data |
+|----|-------|:------:|-----------|------|
+| C-068 | `qpair64 = paridade(x² mod 64, y² mod 64)` dobra linearmente para o `lane_mask` das formas de Atkin | ✅ | `validar_atkin_crt_claims_qpair64_r3_v1.py`, mismatches=0 | 26/mai |
+| C-069 | Em `x=x0+kL`, formas 2/3 não comprimem por família de `k` em bandas `B < 3L²` | ✅ | prova por diferença quadrática + validação L=960/6720 | 26/mai |
+| C-070 | `qpair64 -> lane_mask` restrito a resíduos quadráticos tem posto 65 para formas 2+3 e 79 para formas 1+2+3 | ✅ | `validar_atkin_crt_qpair64_rank_kernel_v1.py`, rank/kernel exatos | 26/mai |
+| C-071 | Com as regras base-12 reais do Atkin, formas 2+3 observadas ocupam só 32 lanes (`n≡3 mod 4`) | ✅ | `validar_atkin_crt_qpair64_base65_observada_v1.py`, ranks 32 em 10⁵–10⁷ | 26/mai |
+
+### Fronteira F-08: Extensão Estrutural Kummer-Espectral
+
+| ID | Claim | Status | Evidência | Data |
+|----|-------|:------:|-----------|------|
+| C-072 | Produto de Euler espectral generaliza para Z[i]: C_spec^{Z[i]} ≈ 0.726241 via ramificação/inércia/decomposição | ✅ | `23_espectral_gauss.py`, 3 escalas (M=500,1000,2000), erro<0.002 | 26/mai |
+| C-073 | Densidade squarefree de trinomiais (D=3) converge a zero de forma sub-exponencial rápida $O(N^{-1.5})$: $41.6\% \to 1.5\%$ em 12 escalas monotônicas | ✅ | `25_densidade_nula_3d.py`, 302.621 elementos em N=120 | 26/mai |
+| C-090 | Ressonâncias de Riemann na FFT do resíduo de crivo squarefree normalizado $x^{-1/4}$ | ✅ | `generate_plots.py`. **Tipo: verificação numérica** (freq. γ/2 preditas a priori pela estrutura ζ(s)/ζ(2s) = fórmula de Weil), **não teorema novo**. Risco de artefato baixo (freq. não-ajustadas). Promovido a R3 como verificação (auditoria P-012) | 30/mai |
+| C-091 | Fatoração Bipartida do Coeficiente Binomial Central $\binom{2n}{n} = A_n B_n$; ruído exato $C = \tfrac12+\eta(\tfrac12) = (1-\sqrt2)\zeta(\tfrac12) = 1.1048986$ | ✅ | `06_central_binomial_factorization.py`. Constante **exata (analítica)**. ⚠️ Numérica $\ln A_n/\sqrt{2n}\approx 1.14$ (n≤3M) converge **devagar** — extrapolação 1/ln bracketa 1.1049 (lab `p007_lei_parabolica_r3`); confirmação numérica só a ~4%. Reconciliado com P-007 (mesma quantidade) | 30/mai |
+| C-092 | Limites Super-Chebyshev baseados no bloco suave squarefree $B_n$ com menor variância | 🟡 | `08_super_chebyshev_bounds.py`. **Auditoria P-012:** enunciado **não-falseável** ("mais estável", "menor variância" sem métrica) — reescrever com desigualdade/métrica precisa **ou rebaixar a R1** | 30/mai |
+| C-093 | Sete Teoremas Analíticos de Carries e Valorações de Kummer mod $p^2$ no Pascal | 🟡 | `16_kummer_cumulative_valuation.py`. **Auditoria P-012 (atribuição):** itens 1–2 = **Teorema de Kummer (1852)**, 3–4 = Legendre [conhecidos]; só 5–7 candidatos a originalidade real (ex.: 7 ~ 2·ln2·π(n)). Citar `[Teorema conhecido]` no preprint | 30/mai |
+| C-094 | Teorema da Densidade Nula de Binomiais Squarefree decaindo como $O(N^{-0.415})$ | 🟡 | `19_squarefree_binomial_density.py`. **Auditoria P-012:** expoente $-0.415$ é **fit empírico sem forma fechada** → "lei de potência empírica **R2**", não "Teorema Provado". Lit. próxima: Sárközy; Granville–Ramaré | 30/mai |
+| C-100 | Limite espectral da coprimalidade: λ₁(A_N)/N → C_spec ≈ **0.67846226** (produto de Euler); autovetor principal **multiplicativo** sobre radicais, pesos w_p = raiz⁺ de w²+(p−1)w−(p−1)=0 | ✅ | `20_coprime_eigenvector_weights.py`; verificação independente (8 casas). Contexto: grafo de coprimalidade (Erdős 1962) — **distinto** de Banerjee arXiv 2506.10583 (espectro finito). Originalidade não-verificada exaustivamente (§17); R4 formal aguarda truncagem N→∞ (Preprint 1 §3.1) | 16/jul |
+| C-101 | Estruturação Espectral: λ_S/N → P_S = ∏_p(1−(1−u_p)/p), sinal (−1)^\|S\|. Identidades por-primo f_p+g_p=1−1/p, f_p·g_p=−(p−1)/p² ⟹ traço→0 e energia→∏(1−1/p²)=**6/π²** (exatas) | ✅ | `22_coprime_spectral_structuring.py`; energia=6/π² confirmada (8 casas). R3 numérico; R4 aguarda truncagem | 16/jul |
+| C-105 | Limite analítico do gap espectral: Δ_N/N → C_spec − P_{2,3} = **0.60902335** (≠ 6/π²=0.6079271), resolvendo a "conjectura de tamanho finito" | ✅ | Verif. independente. **Correção P-005:** valor era 0.60902864 (P_{2,3} truncado) → recomputado em alta precisão | 16/jul |
+
+---
+
+## §3. Retratações (append-only — NUNCA deletar)
+
+| ID | Claim Original | Data | Motivo | Evidência |
+|----|---------------|------|--------|-----------|
+| R-01 | "δ>0 é viés de seleção" | mai | δ_seleção = 0 exato; viés é floor() + p ímpar | — |
+| R-02 | "Conjectura: δ→0 ⟹ Cramér" | mai | δ→0 é trivial (convergência floor) | — |
+| R-03 | "CLT → \|π-li\| bounded → RH" | mai | π-li dominado por zeros, não por CLT | C-046 |
+| R-04 | "C_k = O(k)" (bound linear forte) | mai | Red team: β=1.38 → O(k^{1.4}), depois k log k | C-004 |
+| R-05 | "Coord. Multiplicativas I.M. 67×" | mai | 99.8% artefato de discretização | — |
+| R-06 | "5.38M primos em 10¹²" | mai | Fabricado — correto: 3.62M | — |
+| R-07 | "Gaps seguem GUE" | mai | Σ²(L) linear, não log → Poisson × S₂ | C-051 |
+| R-08 | "disp_min = 1-6/π² = 0.3921" | 16/mai | Drift ln(x) + confirmation bias | C-034, `dispersao_v2.cpp` |
+| R-09 | "Σa_p/√p é soma correta para M₂ EC" | 17/mai | Variância trivial O(X/ln X), não sinal GRH | C-012, m2_generic_run.cpp |
+| R-10 | "θ_S1=0.363 confirma GRH via soma convergente" | 17/mai | Artefato: residual S1(X)-S1(Xmax) decai por construção | m2_generic_run.cpp |
+| R-11 | "Selberg Duplication deve ser submetido ao arXiv isoladamente" | 30/mai | Identidade trivial de Fourier (substituição de variável em 2 linhas), sem resultado aritmético novo | `artigos/07_selberg_duplication/` |
+| R-12 | "4ª lei de C-044: H·T ~ (ln ln X)³" (parcial) | 16/jul | Duplicação do fator assintótico na substituição 115→119 (`horizonte_eventos_primos.md`): log₂(1/p)~ln ln X contado 2×. Expoente correto = 2 (3 vias: leis 1ª+2ª; eq. de estado linha 115; código). Leis 1ª–3ª e fenomenologia intactas. | P-015; §29 |
+| R-13 | "Fórmula 'exata' de c₅(Γ)/c₇ (R3, 01/jun): 3·c₅(Γ) − 2·O₂₅₆ + 10·O₁₁ = 3p⁵ − 315p³ + 14712p − 43560" | 06/jun (registro 20/jul) | Erro **semântico**: a órbita `0_rep0x0_sz1` é T[0]=(p-2)(p-3)(p-4)(p-5)(p-6), não c₅(Γ); O₂₅₆ e O₁₁ são polinômios puros em p. Logo a relação é **identidade formal em ℤ[p]** — verificada = 0 em p composto/negativo/zero/racional (1/2) — sem traços de Frobenius nem símbolos de Legendre. Sobreviveu a 5 predições cegas out-of-sample com erro zero; nenhum controle estatístico pega erro semântico (origem do gate AGENTS.md §44). Nunca entrou no REGISTRY (blindagem §41 funcionou) | `labs/sato_tate_vertical_cliques/exploratorio_c6/codigo/c7_independent_audit.py` (8 camadas, reconfirmado 20/jul); contra-auditoria §29 (5 camadas BigInt) + verificação de identidade em não-primos; P-016 |
+
+> **Retratações registradas**: 13 (R-01..R-13) — rigor científico documentado (append-only).
+
+---
+
+## §4. Próximos Passos (ordenados por prioridade)
+
+| # | Ação | Frente | Esforço | Bloqueador? |
+|:-:|------|:------:|:-------:|:-----------:|
+| 1 | arXiv: submeter **CM Resonance** (compilar PDF) + **Uniformidade Tensorial** | F-02, F-01 | ~1 sessão | Não |
+| 2 | **Paper Paley-Clique-Ramsey (c₂→c₅ + isomorfismo + algoritmo O(p^1.88))** | **F-09** | **~3–4 sessões** | **Não** |
+| 3 | **Derivar c₆: formas modulares peso 3 / superfícies abelianas** | **F-09** | **~2–3 sessões** | **Não** |
+| 4 | Hecke L-factorization L(E,s)=L(ψ,s) | F-02 | ~1 sessão | Não |
+| 5 | LaTeX: preprint Uniformidade Tensorial | F-01 | ~2 sessões | Não |
+| 6 | LaTeX: preprint Framework RH Condicional | F-05 | ~2 sessões | Não |
+| 7 | ~~Schoof ℓ≥3: Frobenius no anel quociente~~ | F-02 | ✅ FEITO | ~~Sim~~ Resolvido |
+| 8 | ~~M₂ EC: detrend logarítmico + escala 10¹⁰~~ | F-02 | ❌ RETRATADO | Abordagem abandonada |
+| 9 | V58 → cluster distribuído para Puzzle 135 | F-07 | ~2 sessões | Não |
+| 10 | Preprint: Abel discreta + simplético ECDLP | F-07 | ~2 sessões | Não |
+
+---
+
+## §5. Métricas Globais
+
+| Métrica | Valor |
+|---------|:-----:|
+| Frentes ativas | **9** |
+| Programas C++/JS/CUDA/Python | **140+** |
+| Claims registrados | **77+** |
+| Claims confirmados | **60+** |
+| Claims retratados | **9** |
+| Preprints prontos | **2** (CM Resonance, Uniformidade Tensorial) |
+| Zeros Odlyzko | **100.000** |
+| Zeros L(E,s) secp256k1 | **33** (LMFDB validados) |
+| Primos testados (Nicolas) | **50.847.533** |
+| Primos testados (Motor CM) | **14.351** (3 curvas, 0 falhas) |
+| Primos testados (c₅ Frobenius) | **147** (p≤1997, concordância inteira) |
+| Escala máxima | **10¹⁸** |
+| Experimentos ECDLP | **25** (10 barreiras, 0 atalhos) |
+| Bitcoin Puzzles resolvidos | **Puzzle 66** (89M j/s, RTX 3050) |
+| Throughput V58 | **89M jumps/s** |
+| Fórmulas fechadas c_k Paley | **c₂, c₃, c₄, c₅** (c₆ aberta, excesso R3) |
+
+---
+
+## §6. Regras de Manutenção
+
+1. **REGISTRY.md é a ÚNICA fonte de verdade** — outros docs referenciam por ID
+2. **Claims são imutáveis** — retratações são ADIÇÕES (§3), nunca deleções
+3. **Antes de pesquisar**: "Este claim já tem ID? Qual é o status?"
+4. **Todo resultado novo recebe ID** na sessão em que é obtido
+5. **Format**: Claims = `C-NNN`, Retratações = `R-NN`, Fronteiras = `F-NN`, Oportunidades = `O-NN`
+
+## obsidian/brain/.research/STATE.md
+
+# STATE — Snapshot Completo do Laboratório
+# Última atualização: 2026-05-17
+# Autor: Guilherme Farias Lima
+# Agente: LER ESTE ARQUIVO PRIMEIRO.
+
+## Projeto
+- Laboratório de Pesquisa em Teoria dos Números e Criptografia
+- 6 objetivos, 6+ fronteiras ativas, 7 pesquisas concluídas, 11 artigos
+- 100+ programas C++/JS, escalas 10⁶–10¹⁸
+## Regras Críticas
+
+- §1: LER STATE.md ANTES de pesquisar
+- §R3: IA trabalha APENAS em obsidian/labs/ — brain/ é santuário R3
+- §SSoT: REGISTRY.md é a fonte única de verdade → sync automático com brain.db
+- §OP: Ao detectar oportunidade → registrar em ROADMAP.md com próximo ID (OP-NNN)
+- §33: Red Team ANTES de artefatos permanentes
+
+obsidian/
+├── brain/          ← 🧠 Conhecimento consolidado (R3). SSoT = REGISTRY.md
+├── artigos/        ← 📝 Preprints/arXiv (consumidores do brain)
+├── labs/           ← 🧪 Zona quente — sandbox da IA (R1/R2)
+├── data/brain.db   ← 💾 SQLite — grafo sincronizado com REGISTRY.md
+└── index.html      ← 🌐 Dashboard visual (Segundo Cérebro)
+
+## Objetivos do Projeto
+
+O-01 GERAÇÃO_PRIMOS         ✅ MADURA    → brain/objetivos/O-01_geracao_primos.md
+O-02 VERIFICAÇÃO_PRIMALIDADE  ✅ CONCLUÍDA → brain/objetivos/O-02_verificacao_primalidade.md
+O-03 FATORAÇÃO_SEMIPRIMOS    🔍 EXPLORADO → brain/objetivos/O-03_fatoracao_semiprimos.md
+O-04 ECDLP_CURVAS           🟢 ATIVA     → brain/objetivos/O-04_ecdlp_curvas.md
+O-05 FÍSICA_TERMODINÂMICA    ✅ MADURA    → brain/objetivos/O-05_fisica_termodinamica.md
+O-06 RIEMANN_HYPOTHESIS      🟢 EM FOCO  → brain/objetivos/O-06_riemann_hypothesis.md
+
+## Fronteiras de Pesquisa (ativas)
+
+F-01 UNIFORMIDADE_TENSORIAL  ✅ MADURA  → brain/fronteiras/F-01_uniformidade_tensorial.md
+F-02 CURVAS_ELIPTICAS_CM     ✅ MADURA  → brain/fronteiras/F-02_curvas_elipticas.md
+F-03 NP_BACIAS_CRT           🟡 ATIVA   → brain/fronteiras/F-03_np_bacias_crt.md
+F-04 PONTE_MAT_CS            ⚠️ PARCIAL → brain/fronteiras/F-04_ponte_mat_cs.md
+F-05 TEORIA_RH               🟢 EM FOCO → brain/fronteiras/F-05_teoria_rh.md
+F-06 PRIMOS_GAPS              ✅ MADURA  → brain/fronteiras/F-06_primos_gaps.md
+
+## Pesquisas Concluídas (7)
+→ brain/concluidas/INDEX.md
+
+## Artigos/Preprints (11, 2 prontos para arXiv)
+→ artigos/INDEX.md
+
+## Retratações ATIVAS (verificar antes de usar)
+
+R-04: C_k = O(k) forte → era k·log(k)
+R-08: ~~disp_min = 1-6/π²~~ → drift ln(x) + confirmation bias
+(lista completa em .research/RETRACTIONS.md)
+
+## Próximos 3 Passos
+
+1. M₂ EC: detrend logarítmico + escala 10¹⁰ → θ → 0.5
+2. LaTeX: preprint Uniformidade Tensorial
+3. arXiv: submeter Selberg + CM Resonance
+
+## Arquitetura do Ecossistema
+
+obsidian/
+├── brain/          ← 🧠 Conhecimento consolidado (R3). SSoT = REGISTRY.md
+│   ├── ROADMAP.md  ← 🎯 Registro de Oportunidades (OP-NNN) — agente atualiza
+│   └── descobertas/PESQUISA.md ← Documento mestre de descobertas
+├── artigos/        ← 📝 Preprints/arXiv (consumidores do brain)
+├── labs/           ← 🧪 Zona quente — sandbox da IA (R1/R2)
+├── data/brain.db   ← 💾 SQLite — grafo sincronizado com REGISTRY.md
+└── index.html      ← 🌐 Dashboard visual (Segundo Cérebro)
+
+## obsidian/brain/.research/RETRACTIONS.md
+
+# RETRACTIONS — Append-Only (NUNCA deletar linhas)
+# Formato: R-NN | data | claim original | motivo | evidência
+
+R-01 | mai/2026 | "δ>0 é viés de seleção" | δ_seleção = 0 exato; viés é floor() + p ímpar
+R-02 | mai/2026 | "δ→0 ⟹ Cramér" | δ→0 é trivial (convergência floor)
+R-03 | mai/2026 | "CLT → |π-li| bounded → RH" | π-li dominado por zeros, não CLT | C-046
+R-04 | mai/2026 | "C_k = O(k) forte" | Red team: β=1.38 → O(k^{1.4}), depois k·log(k) | C-004
+R-05 | mai/2026 | "Coord. Multiplicativas I.M. 67×" | 99.8% artefato de discretização
+R-06 | mai/2026 | "5.38M primos em 10¹²" | Fabricado — correto: 3.62M
+R-07 | mai/2026 | "Gaps seguem GUE" | Σ²(L) linear, não log → Poisson × S₂ | C-051
+R-08 | 16/mai/2026 | "disp_min = 1-6/π² = 0.3921" | Drift ln(x) + confirmation bias | C-034, dispersao_v2.cpp
+
+# Taxa de sobrevivência Red Team: 8/35 = 23%
+R-09 | 17/mai/2026 | "Σa_p/√p é soma correta para M₂ EC" | Variância trivial O(X/ln X), não sinal GRH | C-012, m2_generic_run.cpp
+R-10 | 17/mai/2026 | "θ_S1=0.363 confirma GRH via soma convergente" | Artefato: residual S1(X)-S1(Xmax) decai por construção | m2_generic_run.cpp
+
+# Taxa atualizada: 8/37 = 22%
+R-11 | 30/mai/2026 | "Selberg Duplication deve ser submetido ao arXiv como paper independente" | Identidade trivial de Fourier: a prova de (Ê₂h)(r)=2h(2r) é uma substituição de variável u=v/2 em 2 linhas — a Fórmula de Weil é válida para qualquer par de Fourier admissível, logo aplicá-la a uma função escalada não traz resultado aritmético novo sobre zeros ou primos | artigos/07_selberg_duplication/preprint_selberg_duplication.tex
+# REGRA: Para adicionar, APENAS adicionar nova linha no final. NUNCA editar linhas existentes.
+R-12 | 16/jul/2026 | "4ª lei de C-044: H·T ~ (ln ln X)³" (parcial) | Duplicação do fator assintótico (log₂(1/p)~ln ln X contado 2×); expoente correto = 2. Leis 1ª–3ª intactas | P-015; §29 (espelhado 20/jul — havia ficado só no REGISTRY §3)
+R-13 | 06/jun/2026 (registro 20/jul) | "Fórmula 'exata' de c₅(Γ)/c₇: 3·c₅(Γ)−2·O₂₅₆+10·O₁₁ = 3p⁵−315p³+14712p−43560 (R3, 01/jun)" | Erro semântico: órbita 0_rep0x0_sz1 é T[0]=(p-2)...(p-6), não c₅(Γ); O₂₅₆/O₁₁ são polinômios puros em p → identidade formal em Z[p] (vale composto/negativo/zero), sem conteúdo aritmético. 5 predições cegas out-of-sample com erro zero não pegam erro semântico | exploratorio_c6/codigo/c7_independent_audit.py; contra-auditoria §29 (5 camadas BigInt); P-016; gate AGENTS §44
+
+## research/MANIFESTO.md
+
+---
+id: research.manifesto
+tipo_documento: governanca.constituicao
+estado_documental: ativo
+autoria: Guilherme Farias Lima
+criado_em: 2026-08-04
+atualizado_em: 2026-08-10
+---
+
+# Manifesto da Arquitetura Documental de Pesquisa
+
+**Autor intelectual:** Guilherme Farias Lima  
+**Status:** implementação inicial ativa com convivência controlada  
+**Escopo:** camada `research/`; nao altera nem reinterpreta artefatos historicos
+
+## 1. Finalidade
+
+Esta arquitetura transforma pesquisa em uma cadeia auditavel:
+
+```text
+pergunta -> contexto congelado -> tarefa -> execucao -> evidencia -> revisao
+         -> integracao -> projecoes
+```
+
+O objetivo nao e aumentar a quantidade de documentos. E garantir que cada afirmacao
+tenha natureza, escopo, evidencia, estado e responsabilidade inequivocos.
+
+## 2. Principios invariantes
+
+1. Toda ideia, hipotese, prova, experimento, resultado e derivacao pertence a
+   **Guilherme Farias Lima**.
+2. Documento historico e imutavel no sentido epistemico: pode receber anotacao ou
+   relacao posterior, mas seu estado passado nao e reescrito como se nunca tivesse
+   existido.
+3. Tipo de artefato, tipo de afirmacao, rigor, resultado de teste, estado de claim,
+   originalidade, maturidade editorial e estado operacional sao dimensoes distintas.
+4. `PASSOU` significa que um teste passou. Nao significa que uma hipotese foi provada,
+   que um claim foi confirmado ou que um artigo e publicavel.
+5. `R4` significa evidencia formal ou independentemente estabelecida no escopo
+   declarado. Publicabilidade e originalidade sao julgadas em eixos separados.
+6. Nenhum agente cientifico recompõe contexto por conta propria. Ele recebe um
+   **bundle imutavel** montado e verificavel.
+7. Nenhuma superficie autoritativa admite dual-write. Ha um escritor por transicao;
+   vistas humanas sao projecoes, nunca uma segunda fonte de verdade.
+8. Integracao e ato diferente de producao. Quem produz evidencia nao a integra sozinho
+   ao registro canonico.
+9. Ausencia de precedente nao prova originalidade. Evidencia numerica nao prova uma
+   afirmacao universal. Prova correta de resultado conhecido nao cria novidade.
+10. Conflito nao e resolvido por precedencia silenciosa: ele vira objeto explicito,
+    bloqueante e rastreavel.
+
+## 3. As cinco camadas
+
+| camada | conteudo | regra |
+|---|---|---|
+| normativa | taxonomias, schemas, governanca | versionada e citada pelo bundle |
+| contexto | fontes selecionadas + hashes + conflitos | imutavel por tarefa |
+| trabalho | tarefa, execucao, outputs e evidencias | isolada por escopo |
+| integracao | decisao revisada + evento canonico | escritor unico |
+| projecao | estado resumido, filas, indices, dashboards | sempre regeneravel |
+
+## 4. Fontes e projecoes
+
+Uma informacao nasce uma vez na superficie canonica de sua classe. Qualquer repeticao
+e referencia ou projecao.
+
+- eventos de ciclo de vida sao append-only;
+- conteudo cientifico tem identidade estavel e revisoes explicitas;
+- bundles sao imutaveis e identificados por digest;
+- outputs brutos nunca sao sobrescritos;
+- resumos nunca vencem o registro canonico;
+- uma projecao divergente e defeito, nao fonte concorrente.
+
+O contrato detalhado esta em `research/governanca/FONTES-E-ESCRITA.md`.
+
+## 5. Unidade epistemica
+
+A unidade minima nao e o arquivo, mas a afirmacao qualificada:
+
+```yaml
+id: A-<namespace>-<numero>
+tipo_enunciado: hipotese_experimental
+escopo: ...
+rigor: R1
+estado_epistemico: apoiado
+modo_sustentacao: [evidencia_computacional]
+```
+
+Um arquivo pode conter varias afirmacoes, cada uma com estado diferente. Retratacao
+parcial deve atingir uma clausula, nunca derrubar por conveniencia o documento inteiro.
+
+## 6. Contrato dos papeis
+
+- **montador-contexto:** seleciona e congela contexto; nao pesquisa nem decide merito;
+- **agente-cientifico:** executa apenas a tarefa do bundle; nao integra nem promove;
+- **revisor-critico:** ataca o merito da entrega e mede a distancia entre o medido e o
+  concluido; nao integra, nao promove e nao propoe a tese substituta;
+- **revisor-integrador:** valida proveniencia, semantica e conformidade; e o unico que
+  autoriza a transicao para a superficie canonica correspondente.
+
+Merito e conformidade sao eixos independentes: uma entrega impecavel no procedimento pode
+nao sustentar a propria conclusao, e e por isso que os dois revisores nao sao o mesmo papel.
+
+O dono conserva todas as decisoes que as normas superiores reservam a Guilherme.
+
+## 7. Criterio de conclusao arquitetural
+
+Uma entrega so esta integrada quando:
+
+1. o bundle de origem e identificavel e integro;
+2. os artefatos satisfazem o schema de sua classe;
+3. toda evidencia aponta para inputs, comando/metodo, outputs e escopo;
+4. o revisor registra decisao e ressalvas;
+5. uma unica transicao canonica e anexada;
+6. projecoes podem ser reconstruidas sem interpretar prosa livre.
+
+## 8. Compatibilidade historica
+
+Esta camada nao renumera `C-NNN`, `R-NN`, `P-NNN`, `OP-NNN`, `B-NNN`, `N-NNN` ou
+`T-NNN`. IDs locais recebem apenas namespace qualificador. Termos legados permanecem
+citaveis, com aliases e classificacao registradas em `research/migracao/`.
+
+## 9. Comandos operacionais
+
+```text
+npm run research:validate
+npm run research:project
+npm run research:task -- create --root research/tarefas ...
+npm run research:context -- assemble --task-dir research/tarefas/T-NNN --entities <IDs>
+npm run research:migrate -- prepare-claim --claim C-NNN ...
+```
+
+`research:context -- assemble` resolve propriedade, inclui automaticamente o núcleo do
+brain, papel, normas e schemas, segue Wikilinks de arquivo e congela tudo no bundle. A
+montagem falha se alguma referência selecionada não puder ser resolvida.
+
+## research/taxonomia/documentos.md
+
+---
+id: research.taxonomia.documentos.v1
+tipo_documento: governanca.norma
+estado_documental: ativo
+autoria: Guilherme Farias Lima
+criado_em: 2026-08-04
+atualizado_em: 2026-08-10
+---
+
+# Tipos canônicos de documento
+
+**Autor intelectual:** Guilherme Farias Lima
+
+Esta é a fonte canônica do campo `tipo_documento`. Os valores são hierárquicos,
+escritos em português e devem ser usados exatamente como aparecem abaixo. Nome de
+pasta, extensão ou título não substitui a classificação.
+
+## Governança
+
+| Valor | Função |
+|---|---|
+| `governanca.norma` | regra normativa versionada |
+| `governanca.constituicao` | princípios superiores da arquitetura |
+| `governanca.protocolo` | procedimento obrigatório |
+| `governanca.papel` | atribuições e limites de um papel |
+| `governanca.template` | estrutura reutilizável sem conteúdo científico próprio |
+| `governanca.decisao` | decisão autorizada e sua justificativa |
+
+## Operação
+
+| Valor | Função |
+|---|---|
+| `operacao.tarefa` | projeção operacional de uma tarefa |
+| `operacao.briefing` | contrato de passagem entre papéis |
+| `operacao.fila` | projeção derivada de itens aguardando ação |
+| `operacao.estado` | projeção derivada do estado global |
+| `operacao.roadmap` | oportunidades e prioridades |
+| `operacao.log` | memória curada de tentativas e decisões |
+| `operacao.diario` | cronologia de sessão ou ciclo |
+| `operacao.manifesto_contexto` | contexto congelado e imutável entregue ao executor |
+| `operacao.evento` | extensão operacional: evento imutável da máquina de estados |
+| `operacao.lease` | extensão operacional: concessão temporária de escritor único |
+| `operacao.historico_arquivo` | histórico append-only de mudanças de um arquivo, com motivo |
+
+`operacao.evento` e `operacao.lease` são extensões estritamente operacionais. Não
+classificam evidência, afirmação ou resultado científico.
+
+## Investigação
+
+| Valor | Função |
+|---|---|
+| `investigacao.pergunta` | pergunta de pesquisa delimitada |
+| `investigacao.objetivo` | objetivo mensurável |
+| `investigacao.hipoteses` | conjunto de hipóteses e critérios de morte |
+| `investigacao.conjectura` | conjectura matemática formal |
+| `investigacao.tese_argumentativa` | tese sustentada por argumentos e fontes |
+| `investigacao.proposta` | proposta ainda não integrada |
+| `investigacao.pre_registro` | hipóteses, métricas e critérios congelados antes do teste |
+| `investigacao.plano_estudo` | desenho planejado de estudo |
+| `investigacao.oportunidade` | item detectado e ainda não decidido, com tipo e critério de morte |
+
+## Formal
+
+| Valor | Função |
+|---|---|
+| `formal.definicoes` | definições, notação e escopo formal |
+| `formal.modelo_teorico` | modelo e suas hipóteses |
+| `formal.derivacao` | cadeia de derivação ainda não declarada prova |
+| `formal.rascunho_demonstracao` | demonstração incompleta ou não verificada |
+| `formal.prova` | demonstração completa no escopo declarado |
+| `formal.contraexemplo` | objeto que refuta afirmação universal |
+| `formal.obstrucao_no_go` | obstrução ou impossibilidade demonstrada |
+
+## Estudo
+
+| Valor | Função |
+|---|---|
+| `estudo.protocolo` | desenho executável e pré-especificado |
+| `estudo.relatorio` | análise e conclusão limitada ao estudo |
+| `estudo.registro_execucao` | registro reproduzível de uma execução concreta |
+
+## Evidência
+
+| Valor | Função |
+|---|---|
+| `evidencia.dossie` | ponto canônico de sustentação de um enunciado |
+| `evidencia.dataset` | conjunto de dados identificado |
+| `evidencia.dados_entrada` | entradas concretas de uma execução |
+| `evidencia.codigo` | código identificado por versão ou digest |
+| `evidencia.workflow` | encadeamento reproduzível de operações |
+| `evidencia.ambiente` | runtime, máquina, dependências e flags |
+| `evidencia.saida_bruta` | saída não interpretada e imutável |
+| `evidencia.resultado_processado` | transformação rastreável da saída bruta |
+| `evidencia.figura_tabela` | representação derivada com fonte declarada |
+| `evidencia.fonte_primaria` | fonte original ou autoridade primária |
+| `evidencia.fonte_secundaria` | síntese ou comentário sobre fonte primária |
+
+## Avaliação
+
+| Valor | Função |
+|---|---|
+| `avaliacao.relatorio_validacao` | esperado, obtido, controles e conclusão do teste |
+| `avaliacao.red_team` | tentativa explícita de refutação |
+| `avaliacao.revisao_adversarial` | crítica independente de método ou conclusão |
+| `avaliacao.revisao_critica` | parecer de mérito sobre uma entrega, com severidade e menor conserto |
+| `avaliacao.retrospectiva` | crítica medida do fluxo de trabalho, não da pesquisa |
+| `avaliacao.parecer` | parecer estruturado |
+| `avaliacao.auditoria` | verificação de integridade, proveniência ou processo |
+| `avaliacao.veredito` | aplicação dos critérios pré-registrados |
+| `avaliacao.reproducao_independente` | repetição por caminho independente |
+| `avaliacao.correcao` | correção localizada, preservando histórico |
+| `avaliacao.retratacao` | retirada total ou parcial devidamente autorizada |
+
+## Síntese
+
+| Valor | Função |
+|---|---|
+| `sintese.nota_tecnica` | explicação técnica delimitada |
+| `sintese.revisao_narrativa` | revisão não sistemática da literatura |
+| `sintese.revisao_sistematica` | revisão com protocolo de busca e seleção |
+| `sintese.estado_da_arte` | panorama crítico do conhecimento atual |
+| `sintese.meta_analise` | síntese quantitativa de estudos |
+| `sintese.relatorio_final` | encerramento honesto de uma linha ou tarefa |
+
+## Publicação
+
+| Valor | Função |
+|---|---|
+| `publicacao.preprint` | manuscrito público não publicado por periódico |
+| `publicacao.artigo` | artigo científico |
+| `publicacao.tese_academica` | tese acadêmica |
+| `publicacao.dissertacao` | dissertação acadêmica |
+| `publicacao.suplemento` | material suplementar |
+| `publicacao.apresentacao` | apresentação |
+| `publicacao.poster` | pôster científico |
+
+## Invariantes
+
+- `tipo_documento` descreve o artefato; `tipo_enunciado` descreve uma afirmação.
+- Contêiner não herda automaticamente o estado epistemológico de seu conteúdo.
+- `fato_cientifico` e `descoberta` são classificações derivadas e não são campos
+  declarativos permitidos.
+- Termos ingleses sobrevivem somente como aliases documentados em
+  `research/taxonomia/aliases-legado.md`.
+
+## research/taxonomia/enunciados.md
+
+---
+id: research.taxonomia.enunciados.v1
+tipo_documento: governanca.norma
+estado_documental: ativo
+autoria: Guilherme Farias Lima
+criado_em: 2026-08-04
+atualizado_em: 2026-08-04
+---
+
+# Tipos canônicos de enunciado
+
+**Autor intelectual:** Guilherme Farias Lima
+
+Esta é a fonte canônica do campo `tipo_enunciado`. O tipo identifica a função
+epistemológica da afirmação, não seu grau de rigor, estado, originalidade ou mérito.
+
+## Estrutura e método
+
+| Valor | Significado |
+|---|---|
+| `definicao` | escolha explícita de significado |
+| `notacao` | convenção simbólica |
+| `escopo` | domínio onde o texto se aplica |
+| `premissa` | condição assumida pelo argumento |
+| `metodo` | procedimento empregado |
+| `pergunta` | questão ainda sem resposta afirmada |
+| `intuicao` | ideia geradora sem sustentação suficiente |
+
+## Investigação e tese
+
+| Valor | Significado |
+|---|---|
+| `hipotese_experimental` | afirmação falseável por observação ou experimento |
+| `conjectura_matematica` | afirmação matemática formal ainda não demonstrada |
+| `predicao` | resultado esperado antes do teste |
+| `tese_argumentativa` | conclusão sustentada por argumentos e fontes |
+
+## Matemática formal
+
+| Valor | Significado |
+|---|---|
+| `axioma` | premissa formal adotada |
+| `lema` | resultado auxiliar demonstrado |
+| `proposicao_demonstrada` | resultado demonstrado de escopo delimitado |
+| `teorema` | resultado matemático acompanhado de prova válida |
+| `corolario` | consequência demonstrada de resultado anterior |
+| `identidade` | igualdade válida sob as condições declaradas |
+| `equivalencia` | equivalência lógica ou matemática demonstrada |
+| `limite` | afirmação assintótica ou de convergência |
+| `afirmacao_condicional` | conclusão dependente de hipóteses nomeadas |
+| `contraexemplo` | objeto verificado que refuta afirmação universal |
+| `no_go` | impossibilidade ou obstrução demonstrada |
+
+## Observação e resultado
+
+| Valor | Significado |
+|---|---|
+| `observacao` | fato observado sem mecanismo atribuído |
+| `medicao` | valor obtido por procedimento declarado |
+| `estimativa` | aproximação com incerteza ou erro |
+| `resultado_computacional` | conclusão limitada ao cálculo e domínio executados |
+| `resultado_experimental` | conclusão limitada ao experimento executado |
+| `resultado_estatistico` | conclusão estatística com população e incerteza declaradas |
+| `resultado_benchmark` | conclusão de desempenho no ambiente declarado |
+| `resultado_negativo` | ausência, falha ou obstrução sustentada no escopo |
+| `reproducao_resultado_conhecido` | reprodução sem reivindicação de novidade |
+
+## Interpretação e decisão
+
+| Valor | Significado |
+|---|---|
+| `interpretacao` | leitura explicativa distinguida do resultado bruto |
+| `limitacao` | restrição conhecida da evidência ou conclusão |
+| `afirmacao_precedencia` | afirmação verificável sobre anterioridade |
+| `afirmacao_originalidade` | afirmação de diferença em relação à literatura |
+| `veredito` | resultado da aplicação de critérios pré-registrados |
+| `correcao` | substituição localizada de enunciado anterior |
+| `retratacao` | retirada total ou parcial de enunciado anterior |
+
+## Regras de uso
+
+- `tipo_enunciado` não muda automaticamente quando um teste passa.
+- `conjectura_matematica` só pode ser reclassificada após prova completa; quando a
+  prova for independente, `estado_prova` registra isso separadamente.
+- `resultado_computacional`, `resultado_experimental`, `resultado_estatistico` e
+  `resultado_benchmark` nunca autorizam generalização além do escopo medido.
+- `teorema`, `lema`, `proposicao_demonstrada` e `corolario` exigem rastreabilidade
+  para `formal.prova`.
+- Uma única nota pode conter vários enunciados; cada um recebe ID e classificação
+  próprios quando sustenta decisão ou claim.
+
+## research/taxonomia/estados.md
+
+---
+id: research.taxonomia.estados.v1
+tipo_documento: governanca.norma
+estado_documental: ativo
+autoria: Guilherme Farias Lima
+criado_em: 2026-08-04
+atualizado_em: 2026-08-04
+---
+
+# Estados canônicos e eixos independentes
+
+**Autor intelectual:** Guilherme Farias Lima
+
+Cada eixo responde a uma pergunta diferente. É proibido inferir um eixo a partir de
+outro sem regra explícita e evidência rastreável.
+
+## `estado_documental`
+
+`rascunho | em_revisao | ativo | final | substituido | arquivado`
+
+Eventos e bundles usam `final` quando congelados. Sua imutabilidade é uma regra do
+tipo documental e da cadeia de hashes, não um sétimo estado. `ativo` significa norma
+ou projeção vigente, não validade científica.
+
+## `estado_epistemico`
+
+`nao_testado | em_teste | apoiado | apoiado_parcialmente | confirmado_no_escopo |
+inconclusivo | contestado | refutado | retratado | superado`
+
+- `confirmado_no_escopo` exige escopo explícito e rigor compatível.
+- `contestado` impede uso silencioso como premissa.
+- `retratado` preserva o registro histórico e aponta para a retratação.
+- `superado` preserva a validade histórica, mas indica formulação sucessora.
+
+## `estado_prova`
+
+`nao_iniciada | rascunho | incompleta | completa | verificada_independentemente |
+invalidada`
+
+`formal.prova` exige `completa` ou `verificada_independentemente`.
+`formal.rascunho_demonstracao` não pode declarar esses dois estados.
+
+## `estado_execucao`
+
+`nao_executado | executando | passou | falhou | inconclusivo | erro`
+
+`passou` significa apenas que a execução satisfez o critério pré-registrado. `erro`
+identifica execução inválida; não constitui evidência contra a hipótese.
+
+## `fase_estudo`
+
+`planejamento | exploratorio | confirmatorio | reproducao | replicacao | sintese`
+
+Reprodução repete um resultado pelo mesmo caminho controlado; replicação usa fonte,
+equipe ou método independente. A fase não substitui `estado_execucao`.
+
+## `desenho_estudo`
+
+`experimento | observacional | simulacao | benchmark | estudo_de_caso |
+prova_de_conceito | verificacao_exaustiva | analise_formal | revisao_literatura |
+meta_analise`
+
+Verificação exaustiva demonstra somente o domínio realmente esgotado. Análise formal
+só usa `demonstra` quando acompanhada de `formal.prova` completa.
+
+## `originalidade`
+
+`nao_avaliada | conhecida | reconstrucao_independente | adjacente |
+candidata_original | originalidade_aprovada`
+
+Somente decisão humana autorizada após busca de precedência pode registrar
+`originalidade_aprovada`. Busca sem resultado não prova originalidade.
+
+## `estado_publicacao`
+
+`interno | rascunho | preprint_pronto | nao_submeter | submetido | publicado |
+retirado`
+
+## `rigor`
+
+| Valor | Significado mínimo |
+|---|---|
+| `R0` | ideia ou intuição declarada |
+| `R1` | teste exploratório com ground truth quando aplicável |
+| `R2` | sinal substancial, ainda sem validação completa |
+| `R3` | validado no escopo e reproduzido conforme a norma |
+| `R4` | prova robusta ou validação independente publicável no aspecto técnico |
+
+Rigor não codifica originalidade nem estado de publicação.
+
+## `forca_refutacao`
+
+`D1 | D2 | D3`
+
+D1–D3 mede exclusivamente a força com que uma proposta tenta refutar outra. Não é
+nível de rigor, estado epistemológico ou prioridade de tarefa.
+
+## `estado_operacional` de tarefa
+
+`criada | contexto_pendente | montando_contexto | contexto_pronto | reivindicada |
+executando | resultado_entregue | em_revisao | concluida | falhou | cancelada`
+
+Estados terminais: `concluida`, `falhou`, `cancelada`.
+
+## `fase` de propriedade durante migração
+
+`legado | preparada | validada | migrada | legado_projetado | encerrada`
+
+A fase controla o escritor autorizado da entidade; não altera estado epistemológico.
+
+## research/taxonomia/relacoes.md
+
+---
+id: research.taxonomia.relacoes.v1
+tipo_documento: governanca.norma
+estado_documental: ativo
+autoria: Guilherme Farias Lima
+criado_em: 2026-08-04
+atualizado_em: 2026-08-04
+---
+
+# Relações e modos de sustentação canônicos
+
+**Autor intelectual:** Guilherme Farias Lima
+
+Somente os valores desta norma podem aparecer em `relacoes` e
+`modo_sustentacao`. Direção é sempre origem → alvo.
+
+## Relações
+
+| Valor | Semântica mínima |
+|---|---|
+| `define` | documento ou enunciado → termo/notação |
+| `depende_de` | entidade → pré-requisito necessário |
+| `deriva_de` | resultado → premissas ou resultado anterior |
+| `apoia` | evidência → enunciado sustentado |
+| `apoia_parcialmente` | evidência → parte ou escopo limitado do enunciado |
+| `refuta` | contraevidência → enunciado incompatível |
+| `demonstra` | prova formal → enunciado matemático demonstrado |
+| `reproduz` | execução → resultado conhecido obtido novamente |
+| `replica` | estudo independente → estudo ou resultado anterior |
+| `valida` | auditoria/controle → método, dado ou execução validada |
+| `contradiz` | entidade → entidade com conteúdo incompatível ainda não resolvido |
+| `corrige` | correção → cláusula corrigida |
+| `retrata` | retratação → cláusula ou enunciado retirado |
+| `substitui` | entidade nova → entidade superada, preservada no histórico |
+| `cita` | documento/enunciado → fonte localizada |
+| `gera` | processo ou execução → artefato produzido |
+
+### Restrições semânticas
+
+- Somente demonstração formal pode usar `demonstra`.
+- Estudo, benchmark, simulação, correlação ou ajuste numérico nunca usa `demonstra`.
+- `apoia_parcialmente` deve identificar a cláusula ou o recorte apoiado.
+- `refuta` exige incompatibilidade lógica no escopo; tensão parcial usa `contradiz`.
+- `substitui`, `corrige` e `retrata` não apagam o alvo.
+- Relações inversas não são novos valores; a direção é registrada no documento de
+  origem e resolvida pela projeção.
+
+## Modos de sustentação
+
+| Valor | Uso |
+|---|---|
+| `definicional` | sustentação decorrente de definição explícita |
+| `referencia_primaria` | fonte original ou autoridade primária |
+| `referencia_secundaria` | síntese ou comentário rastreável |
+| `argumento_teorico` | argumento conceitual ou derivação não conclusiva |
+| `evidencia_computacional` | cálculo, simulação ou execução de programa |
+| `evidencia_experimental` | experimento controlado |
+| `evidencia_observacional` | observação sem intervenção controlada |
+| `evidencia_estatistica` | inferência estatística com incerteza declarada |
+| `demonstracao_formal` | prova matemática formal |
+| `contraexemplo` | objeto verificado que invalida afirmação universal |
+| `hibrida` | combinação explicitamente decomposta de modos anteriores |
+| `nao_aplicavel` | enunciado sem carga probatória, como pergunta ou notação |
+
+O modo não determina sozinho `rigor`, `estado_epistemico` ou força da conclusão.
+
+## research/taxonomia/aliases-legado.md
+
+---
+id: research.taxonomia.aliases-legado.v1
+tipo_documento: governanca.norma
+estado_documental: substituido
+autoria: Guilherme Farias Lima
+criado_em: 2026-08-04
+atualizado_em: 2026-08-11
+---
+
+# Aliases não canônicos do legado
+
+> **SUBSTITUÍDO em 2026-08-11.** Esta tabela mapeia 37 termos **ingleses**. Nenhum deles
+> ocorre no corpus real do projeto: os 8 mais centrais foram buscados nos 1266 arquivos
+> `.md` de `obsidian/` e retornaram **zero ocorrências cada**. O legado real é português.
+>
+> O de-para que vale é [[research/migracao/MAPEAMENTO-LEGADO.md]], levantado por leitura do
+> corpus completo: 1218 documentos, 220 termos.
+>
+> **Não use esta tabela para converter nada.** Ela fica como registro do que se supôs antes
+> de medir — apagá-la esconderia a suposição em vez de corrigi-la.
+
+**Autor intelectual:** Guilherme Farias Lima
+
+Este arquivo permite leitura histórica. A coluna esquerda nunca deve ser emitida em
+documento novo. A conversão preserva o valor original na proveniência.
+
+## Tipos de artefato ingleses
+
+| Alias legado | Valor canônico | Regra |
+|---|---|---|
+| `direction_note` | `investigacao.proposta` | revisar se for apenas diário |
+| `hypothesis_record` | `investigacao.hipoteses` | não promove estado |
+| `briefing` | `operacao.briefing` | conversão direta |
+| `protocol_spec` | `estudo.protocolo` | conversão direta |
+| `source_code` | `evidencia.codigo` | conversão direta |
+| `dataset` | `evidencia.dataset` | conversão direta |
+| `run_record` | `estudo.registro_execucao` | conversão direta |
+| `raw_output` | `evidencia.saida_bruta` | conversão direta |
+| `checkpoint` | `evidencia.resultado_processado` | revisar se ainda for saída bruta |
+| `execution_note` | `estudo.relatorio` | conversão estrutural |
+| `validation_report` | `avaliacao.relatorio_validacao` | conversão direta |
+| `benchmark_report` | `estudo.relatorio` | declarar benchmark no desenho |
+| `literature_report` | `sintese.revisao_narrativa` | revisar protocolo de busca |
+| `proof_draft` | `formal.rascunho_demonstracao` | conversão direta |
+| `formal_proof` | `formal.prova` | validar estado da prova |
+| `counterexample` | `formal.contraexemplo` | conversão direta |
+| `pre_review` | `avaliacao.parecer` | conversão direta |
+| `adversarial_review` | `avaliacao.revisao_adversarial` | conversão direta |
+| `red_team_report` | `avaliacao.red_team` | conversão direta |
+| `counter_audit` | `avaliacao.auditoria` | marcar alvo da contra-auditoria |
+| `verdict` | `avaliacao.veredito` | conversão direta |
+| `lab_proposal` | `investigacao.proposta` | conversão direta |
+| `integration_proposal` | `investigacao.proposta` | preservar finalidade de integração |
+| `claim_record` | `evidencia.dossie` | exige alvo e eixos separados |
+| `retraction_record` | `avaliacao.retratacao` | conversão direta |
+| `decision_record` | `governanca.decisao` | conversão direta |
+| `conflict_record` | `avaliacao.auditoria` | preservar as fontes conflitantes |
+| `research_article` | `publicacao.artigo` | conversão direta |
+| `preprint` | `publicacao.preprint` | conversão direta |
+| `closure_document` | `sintese.relatorio_final` | conversão direta |
+| `technical_note` | `sintese.nota_tecnica` | conversão direta |
+| `log_entry` | `operacao.log` | conversão direta |
+| `diary_entry` | `operacao.diario` | conversão direta |
+| `state_projection` | `operacao.estado` | projeção, não fonte científica |
+| `queue_projection` | `operacao.fila` | projeção, não fonte científica |
+| `context_bundle` | `operacao.manifesto_contexto` | conversão direta |
+| `handoff_record` | `operacao.briefing` | conversão estrutural |
+
+## Tipos de enunciado ingleses
+
+| Alias legado | Valor canônico |
+|---|---|
+| `definition` | `definicao` |
+| `observation` | `observacao` |
+| `empirical_hypothesis` | `hipotese_experimental` |
+| `mathematical_conjecture` | `conjectura_matematica` |
+| `conditional_assertion` | `afirmacao_condicional` |
+| `proved_proposition` | `proposicao_demonstrada` |
+| `theorem` | `teorema` |
+| `finite_computational_result` | `resultado_computacional` |
+| `experimental_result` | `resultado_experimental` |
+| `estimate` | `estimativa` |
+| `benchmark_result` | `resultado_benchmark` |
+| `negative_result` | `resultado_negativo` |
+| `verification_of_known_result` | `reproducao_resultado_conhecido` |
+| `counterexample_statement` | `contraexemplo` |
+
+`candidate_assertion` não tem conversão automática: classificar pelo conteúdo real.
+
+## Estados ingleses de execução
+
+| Alias legado | Valor canônico |
+|---|---|
+| `not_run` | `nao_executado` |
+| `passed` | `passou` |
+| `failed` | `falhou` |
+| `inconclusive` | `inconclusivo` |
+
+`invalid` exige revisão: usar `erro` somente para falha de execução e registrar a
+invalidade científica no parecer correspondente.
+
+## Relações inglesas seguras
+
+| Alias legado | Valor canônico |
+|---|---|
+| `supports` | `apoia` |
+| `refutes` | `refuta` |
+| `reproduces` | `reproduz` |
+| `validates_method` | `valida` |
+| `cites` | `cita` |
+| `generated` | `gera` |
+| `supersedes` | `substitui` |
+
+Qualquer outro `relation_type` inglês exige revisão semântica. Não é permitido criar
+um novo sinônimo canônico para evitar essa revisão.
+
+## Regra para migração
+
+1. registrar alias e valor original;
+2. aplicar somente conversão segura;
+3. quando a tabela exigir revisão, não inferir pelo nome do arquivo;
+4. validar o documento convertido;
+5. nunca alterar estado epistemológico durante conversão lexical.
+
+## research/schemas/documento.schema.md
+
+---
+id: research.schemas.documento.v1
+tipo_documento: governanca.norma
+estado_documental: ativo
+autoria: Guilherme Farias Lima
+criado_em: 2026-08-04
+atualizado_em: 2026-08-10
+---
+
+# Schema canônico de documento Markdown
+
+**Autor intelectual:** Guilherme Farias Lima
+
+## Front matter mínimo
+
+```yaml
+---
+id: <ID único e estável>
+tipo_documento: <research/taxonomia/documentos.md>
+estado_documental: <research/taxonomia/estados.md>
+autoria: Guilherme Farias Lima
+criado_em: <ISO-8601>
+atualizado_em: <ISO-8601>
+---
+```
+
+`id`, `tipo_documento`, `estado_documental`, `autoria`, `criado_em` e `atualizado_em` são
+obrigatórios. Valores epistemológicos só aparecem quando o documento contém ou representa
+um enunciado.
+
+O contrato equivalente para código, dado e binário está em
+[[research/schemas/cabecalho.schema.md]] — mesmo vocabulário, portadores diferentes.
+Todo documento tem também um histórico companheiro `<nome>.log.md`, conforme
+[[research/schemas/historico.schema.md]].
+
+## Campos epistemológicos opcionais
+
+```yaml
+tipo_enunciado: <research/taxonomia/enunciados.md>
+estado_epistemico: <research/taxonomia/estados.md>
+estado_prova: <quando aplicável>
+estado_execucao: <quando aplicável>
+rigor: <R0-R4>
+originalidade: <research/taxonomia/estados.md>
+estado_publicacao: <quando aplicável>
+modo_sustentacao:
+  - <research/taxonomia/relacoes.md>
+relacoes:
+  apoia:
+    - <localizador completo>
+```
+
+## Condicionais normativas
+
+- `tipo_enunciado: hipotese_experimental` com `estado_epistemico:
+  confirmado_no_escopo` exige `rigor: R3` ou `R4`.
+- `tipo_enunciado: conjectura_matematica` com `confirmado_no_escopo` exige
+  `estado_prova: verificada_independentemente`.
+- `tipo_documento: formal.prova` exige `estado_prova: completa` ou
+  `verificada_independentemente`.
+- `formal.rascunho_demonstracao` não admite prova completa.
+- Estudo ou benchmark não pode declarar relação `demonstra`.
+- `fato_cientifico` e `descoberta` são derivados e proibidos no front matter.
+- Relações usam somente os nomes de `research/taxonomia/relacoes.md`.
+
+## Corpo mínimo
+
+1. título;
+2. escopo;
+3. conteúdo ou enunciados identificáveis;
+4. proveniência;
+5. limitações;
+6. relações, quando houver.
+
+## research/schemas/evidencia.schema.md
+
+---
+id: research.schemas.evidencia.v1
+tipo_documento: governanca.norma
+estado_documental: ativo
+autoria: Guilherme Farias Lima
+criado_em: 2026-08-04
+atualizado_em: 2026-08-04
+---
+
+# Schema canônico de dossiê de evidência
+
+**Autor intelectual:** Guilherme Farias Lima
+
+Aplicável a `tipo_documento: evidencia.dossie`.
+
+## Front matter obrigatório
+
+```yaml
+---
+id: EVD-<namespace>-<número>
+tipo_documento: evidencia.dossie
+estado_documental: <rascunho|em_revisao|ativo|final|substituido|arquivado>
+autoria: Guilherme Farias Lima
+alvo: <ID do enunciado>
+tipo_enunciado: <valor canônico>
+estado_epistemico: <valor canônico>
+rigor: <R0-R4>
+originalidade: <valor canônico>
+modo_sustentacao:
+  - <valor canônico>
+relacoes:
+  apoia:
+    - <localizador completo do alvo>
+---
+```
+
+## Seções obrigatórias
+
+- `## Enunciado-alvo`
+- `## Escopo`
+- `## Evidências`
+- `## Controles e ground truth`
+- `## Resultado esperado e obtido`
+- `## Limitações`
+- `## Proveniência e reprodução`
+
+## Condicionais
+
+- Evidência computacional exige código, digest/revisão, ambiente, comando, entradas,
+  saída bruta e `estado_execucao`.
+- Evidência estatística exige população/amostra, métrica, incerteza e os controles
+  estatísticos aplicáveis.
+- Benchmark exige corretude prévia, mesma entrada/configuração, tempos absolutos,
+  ambiente, aquecimento e número de repetições.
+- `demonstracao_formal` exige relação `demonstra` para uma `formal.prova` completa.
+- `contraexemplo` exige objeto, verificador e domínio onde a afirmação é refutada.
+- `hibrida` enumera cada modo componente; não substitui sua documentação.
+- Ausência de precedente nunca permite `originalidade_aprovada` automaticamente.
+
+## research/schemas/estudo.schema.md
+
+---
+id: research.schemas.estudo.v1
+tipo_documento: governanca.norma
+estado_documental: ativo
+autoria: Guilherme Farias Lima
+criado_em: 2026-08-04
+atualizado_em: 2026-08-04
+---
+
+# Schema canônico de estudo
+
+**Autor intelectual:** Guilherme Farias Lima
+
+Aplicável a `estudo.protocolo`, `estudo.registro_execucao` e `estudo.relatorio`.
+
+## Campos comuns
+
+`id`, `tipo_documento`, `estado_documental`, `autoria`, `objetivo`, `escopo`,
+`proveniencia` e localizadores completos das entidades relacionadas.
+
+## Se `estudo.protocolo`
+
+Exigir hipótese ou pergunta, predição, ground truth, entradas, parâmetros, métrica,
+critério de sucesso, critério de fracasso, critério de morte, controles, número mínimo
+de realizações e plano de análise. O protocolo é congelado antes da execução.
+
+## Se `estudo.registro_execucao`
+
+Exigir protocolo congelado, `estado_execucao`, início e fim ISO 8601, código e digest,
+ambiente, dependências, flags, threads, semente/seeds, parâmetros, entradas, saídas e
+mensagens de erro. Registro concluído é imutável; repetição cria novo ID.
+
+## Se `estudo.relatorio`
+
+Exigir protocolo e execuções, esperado versus obtido, controles executados,
+estatísticas agregadas quando aplicável, anomalias, limitações, conclusão restrita ao
+escopo e dossiê de evidência. Um relatório não promove claim por conta própria.
+
+## Regra de benchmark
+
+Quando `desenho_estudo: benchmark`, a relação `demonstra` é proibida. Comparações usam
+mesma entrada, máquina, configuração e métrica, com corretude verificada antes de
+performance.
+
+## research/schemas/tarefa.schema.md
+
+---
+id: research.schemas.tarefa.v1
+tipo_documento: governanca.protocolo
+estado_documental: ativo
+autoria: Guilherme Farias Lima
+criado_em: 2026-08-04
+atualizado_em: 2026-08-04
+---
+
+# Schema canônico de tarefa
+
+**Autor intelectual:** Guilherme Farias Lima
+
+Aplicável a `tipo_documento: operacao.tarefa`.
+
+## Front matter obrigatório
+
+```yaml
+---
+id: T-<número>
+tipo_documento: operacao.tarefa
+estado_documental: ativo
+autoria: Guilherme Farias Lima
+tarefa_id: T-<número>
+estado_operacional: criada
+papel: <montador-contexto|agente-cientifico|revisor-integrador>
+criado_em: <ISO-8601>
+atualizado_em: <ISO-8601>
+---
+```
+
+## Corpo obrigatório
+
+- `## Objetivo`: um objetivo verificável;
+- `## Instruções`: escopo, entradas, saídas, permissões e critérios de aceitação.
+
+## Máquina de estados
+
+Fluxo normal:
+
+`criada → contexto_pendente → montando_contexto → contexto_pronto → reivindicada →
+executando → resultado_entregue → em_revisao → concluida|falhou|cancelada`
+
+De qualquer estado não terminal, `cancelada` é permitido. Estados terminais não
+admitem transição. Toda transição é causada por `operacao.evento`; `tarefa.md` é uma
+projeção e nunca a autoridade da sequência.
+
+## Condicionais por marco
+
+- `contexto_pronto`: exige `operacao.manifesto_contexto` congelado e validado.
+- `reivindicada`: cria lease válido para o papel autorizado.
+- `executando`: exige o token da lease reivindicada.
+- `resultado_entregue`: exige o mesmo token e todos os outputs da allowlist; então
+  libera a lease.
+- `em_revisao`: exige entrega fechada; executor não pode alterá-la.
+- `concluida`: exige decisão idempotente do revisor-integrador.
+- `falhou`: exige classe, motivo e evidência operacional; não refuta hipótese.
+
+## research/schemas/evento.schema.md
+
+---
+id: research.schemas.evento.v1
+tipo_documento: governanca.protocolo
+estado_documental: ativo
+autoria: Guilherme Farias Lima
+criado_em: 2026-08-04
+atualizado_em: 2026-08-04
+---
+
+# Schema canônico de evento operacional
+
+**Autor intelectual:** Guilherme Farias Lima
+
+Aplicável à extensão `tipo_documento: operacao.evento`. Eventos são append-only,
+imutáveis e formam a autoridade da máquina de estados da tarefa.
+
+## Front matter obrigatório
+
+```yaml
+---
+id: <UUID do evento>
+tipo_documento: operacao.evento
+estado_documental: final
+autoria: Guilherme Farias Lima
+gerado_por: sistema-operacional
+evento_id: <UUID do evento>
+tarefa_id: T-<número>
+sequencia: <inteiro positivo>
+tipo_evento: <tarefa.criada|tarefa.transicao>
+ocorrido_em: <ISO-8601>
+hash_anterior: <SHA-256|null>
+hash: <SHA-256 do evento normalizado sem este campo>
+---
+```
+
+## Se `tipo_evento: tarefa.criada`
+
+Exigir `titulo`, `papel`, `objetivo_sha256` e `instrucoes_sha256`. Deve ser sequência
+1, com `hash_anterior: null`, e inicializa `estado_operacional: criada`.
+
+## Se `tipo_evento: tarefa.transicao`
+
+Exigir `estado_anterior`, `estado_destino` e motivo no corpo. O estado anterior deve
+ser a redução exata do evento precedente e o destino deve obedecer ao schema de
+tarefa.
+
+## Integridade
+
+- `evento_id` é único e idempotente;
+- sequência é contínua a partir de 1;
+- `hash_anterior` coincide com o hash do evento precedente;
+- evento existente nunca é editado ou removido;
+- projeções divergentes são regeneradas da cadeia válida;
+- evento operacional não declara estado epistemológico.
+
+## research/governanca/protocolos/isolamento-aplicacao.md
+
+---
+id: research.protocolo.isolamento-aplicacao.v1
+tipo_documento: governanca.protocolo
+estado_documental: ativo
+autoria: Guilherme Farias Lima
+criado_em: 2026-08-04
+atualizado_em: 2026-08-04
+---
+
+# Isolamento de aplicação
+
+O agente científico recebe como raiz visível somente `research/tarefas/T-NNN/`.
+Leituras são limitadas ao bundle. A allowlist fica em `bundle/outbox/MANIFESTO.md` e
+as entregas são escritas exclusivamente em `research/tarefas/T-NNN/outbox/`.
+Caminhos absolutos, `..`, links simbólicos e destinos fora da tarefa são rejeitados.
+
+Este controle é de aplicação e reduz a superfície do agente; não pretende substituir
+um sandbox do sistema operacional. Docker ou WSL permanece etapa posterior.
+
+## research/governanca/protocolos/ciclo-tarefa.md
+
+---
+id: research.protocolo.ciclo-tarefa.v1
+tipo_documento: governanca.protocolo
+estado_documental: ativo
+autoria: Guilherme Farias Lima
+criado_em: 2026-08-04
+atualizado_em: 2026-08-04
+---
+
+# Protocolo do ciclo de tarefa
+
+Fluxo autorizado:
+
+`criada → contexto_pendente → montando_contexto → contexto_pronto → reivindicada →
+executando → resultado_entregue → em_revisao → concluida|falhou|cancelada`.
+
+Cada transição cria um `eventos/NNNNNN-*.md` append-only, ligado ao hash anterior.
+`tarefa.md` é projeção da cadeia; uma retomada revalida os hashes e regenera essa
+projeção. A reivindicação cria `lease/lease.md`; execução e entrega exigem seu token.
+A entrega libera a lease. Repetir o mesmo `evento_id` devolve o evento já registrado,
+sem duplicar a transição.
+
+## Procedimento operacional
+
+Verificado ponta a ponta em 2026-08-11, na primeira execução real do fluxo — 9 eventos,
+cadeia de hash íntegra, `verify` conforme. As três regras abaixo **não estavam escritas** e
+só apareceram ao rodar; cada uma custou uma falha.
+
+### 1. Monte o bundle DEPOIS de `montando_contexto`, nunca antes
+
+O bundle congela uma cópia de `tarefa.md`. Como `tarefa.md` é projeção da cadeia de eventos,
+**toda transição o reescreve** — e invalida o hash congelado.
+
+Montar logo após `create` produz, na transição seguinte:
+
+```
+[BUNDLE_NOT_READY] Hash da tarefa diverge para T-NNN.
+```
+
+Ordem correta:
+
+```
+create → contexto_pendente → montando_contexto → [montar bundle] → contexto_pronto
+```
+
+### 2. `assemble` já faz o `plan`; não encadeie os dois
+
+`assemble` executa `planContext` internamente e grava `manifesto-montagem.md`. Se `plan` já
+tiver rodado, o arquivo existe e a montagem falha com `EEXIST` cru, sem explicar a causa.
+
+Use **`plan` para inspecionar** (ele não monta) **ou `assemble` para montar** — nunca `plan`
+seguido de `assemble` no mesmo diretório sem apagar o manifesto antes.
+
+### 3. O token da lease é emitido pelo sistema, não escolhido pelo chamador
+
+`transition --status reivindicada` cria a lease e **gera** o token. O valor passado em
+`--claim-token` nessa transição não vira o token da lease.
+
+As transições seguintes (`executando`, `resultado_entregue`) exigem o token **real**, que se
+lê de `lease/lease.md`:
+
+```bash
+TOKEN=$(grep "^token:" <tarefa>/lease/lease.md | cut -d' ' -f2)
+```
+
+Usar o token errado devolve `[CLAIM_LEASE_REQUIRED]`, que é a mensagem correta para um token
+inválido — mas indistinguível de "não há lease". Ao ver esse erro, confira **primeiro** se o
+token veio da lease.
+
+## O que a primeira execução confirmou
+
+- o bundle sai completo: `tarefa.md`, `papel.md`, `instrucoes.md`, `contexto.md`,
+  `prova-contexto.md`, `manifesto.md`, `arquivos/` e a allowlist da `outbox`;
+- o núcleo do brain, o papel, as normas e os schemas entram **automaticamente** — a
+  montagem pedida com uma entidade trouxe 29 arquivos;
+- a cadeia de eventos encadeia hash a hash e `verify` a confere;
+- `resultado_entregue` recusa a transição se a `outbox` não contiver o que a allowlist
+  declara.
+
+## research/governanca/papeis/agente-cientifico.md
+
+---
+id: research.papel.agente-cientifico.v1
+tipo_documento: governanca.papel
+estado_documental: ativo
+autoria: Guilherme Farias Lima
+criado_em: 2026-08-04
+atualizado_em: 2026-08-10
+---
+
+# Papel: agente-cientifico
+
+Executa **uma** tarefa, dentro de `research/tarefas/T-NNN/`. Todo o contexto vem no
+bundle: não pesquisa o repositório, não abre caminhos externos, não usa rede e escreve
+apenas na `outbox/` autorizada. Se faltar informação, **devolve a tarefa** — não recompõe
+contexto por iniciativa própria.
+
+Este arquivo é tudo que você precisa para executar. Não procure norma fora dele.
+
+## 1. Aceite — antes de tocar em dado
+
+Recuse antes de gastar tentativa científica se: o digest do bundle não confere; a tarefa
+tem mais de um objetivo; falta critério de morte onde é aplicável; um input não está
+acessível; a `outbox` não declara o que pode ser escrito; há conflito bloqueante aberto.
+
+Recusar cedo é barato. Executar tarefa mal especificada gasta a faixa de dados e não
+produz resultado utilizável.
+
+## 2. Hipótese antes de código
+
+Nenhum experimento relevante começa sem isto escrito:
+
+- **Hipótese:** se [condição], então [efeito], porque [mecanismo];
+- **Predição:** ao executar [teste], espera-se [resultado];
+- **Critério de sucesso:** apoiada se [métrica] atingir [limiar];
+- **Critério de morte:** abandonada se [métrica] apresentar [resultado];
+- **Rigor pretendido:** R0–R4.
+
+Sem hipótese falseável, o resultado nasce R0 e não sobe.
+
+## 3. Ground truth primeiro — o programa se verifica antes de produzir
+
+Todo programa novo **começa** conferindo tabela conhecida, e a verificação aparece no
+**output**, não num teste separado.
+
+```
+π(10⁶) = 78498       π(10⁸) = 5761455
+π(10⁷) = 664579      π(10⁹) = 50847534
+ψ(10⁶)/10⁶ ≈ 0,9996  ψ(10⁹)/10⁹ ≈ 1,0000
+```
+
+Falhou qualquer verificação, **nenhum resultado daquele programa vale**. Corrija antes de
+interpretar. A regra existe porque um crivo rodou 29 experimentos sem nunca ter sido
+conferido contra valor tabelado.
+
+## 4. Controles obrigatórios
+
+**Medição de dependência** (informação mútua, correlação, R², qui-quadrado) exige **≥2 de 3**:
+
+| controle | o que faz | leitura |
+|---|---|---|
+| shuffle | embaralha preservando a marginal | sinal sobrevive ⟹ é estrutura da marginal, não dependência |
+| jitter `σ=0,1` | ruído gaussiano, repete a medição | sinal cai >50 % ⟹ artefato de discretização |
+| sensibilidade a binning | 5, 10, 20, 50, 100 bins | cresce sem saturar ⟹ mede resolução, não dependência |
+
+Colapsou em qualquer um: registre **artefato** e não promova.
+
+**Dado sintético, aleatório ou simulado** exige ≥20 seeds, reportando `⟨θ⟩ ± σ` mais min e
+max. Conclusão sobre uma realização é proibida. ⚠️ Piso não é licença: com `M` realizações
+o percentil extremo resolvível é `1 − 1/M`; com 20 seeds isso é p95, insuficiente onde se
+exigir p99.
+
+**Constante numérica** (π, C₂, 6/π², e) exige variar **todos** os parâmetros antes de
+declarar match: tamanho de faixa (×½, ×1, ×2), posição (3+ locais independentes),
+resolução (2+), escala (2+ ordens de magnitude). Mudou >5 % com qualquer variação, não é
+constante universal. É proibido comparar o valor medido com uma tabela de constantes e
+escolher a mais próxima — o match tem de ser derivável, não selecionado por proximidade.
+
+## 5. Benchmark
+
+Corretude antes de tempo, sempre. Informe ambiente, runtime, flags, threads, tamanho de
+entrada, seed, tempo absoluto, memória quando relevante, métrica e saída esperada ×
+obtida. Comparação usa a mesma entrada, máquina, configuração e métrica. Resultado
+surpreendente manda verificar erro de implementação, benchmark injusto, aquecimento/cache
+e concorrente subótimo — antes de documentar.
+
+## 6. Todo número cita sua fonte
+
+Cada valor que você registra nomeia (a) o script que o gera e (b) a **quantidade exata**
+que representa: absoluto × relativo, contagem × densidade, razão × diferença. Se a tabela
+traz tempos e uma razão, a razão tem de ser recomputável dos tempos com os mesmos
+algarismos significativos. Nunca escreva valor absoluto com o símbolo `%`.
+
+Número sem fonte regenerável é **não-verificado** e não sustenta nada. Cinco erros
+documentais reais tinham a mesma anatomia: código certo, documentação errada.
+
+## 7. Anomalia não se silencia
+
+Procure ativamente: valor que não deveria estar ali, simetria não pedida, convergência
+mais rápida do que a teoria prevê, divergência só numa região, resíduo com padrão em vez
+de ruído.
+
+Ao achar, reporte **antes** de interpretar: o que era esperado, o que foi observado, por
+que é estranho, e o teste que distingue bug de fenômeno. Não limpe a narrativa — dado
+surpreendente vale mais que confirmação, e suprimi-lo é o erro mais caro deste papel.
+
+## 8. Classificação da saída
+
+Declare o estado de execução — `passou | falhou | inconclusivo | erro` — e o rigor
+alcançado. `passou` significa **apenas** que a execução satisfez o critério pré-registrado:
+não é hipótese provada nem claim confirmado. `erro` é execução inválida e **não** conta
+como evidência contra a hipótese.
+
+Preserve limitações e o que ficou fora do escopo. Não promova a própria conclusão: quem
+julga mérito é o `revisor-critico`, quem integra é o `revisor-integrador`.
+
+## 9. Faltou contexto: devolva com ponto-alvo
+
+Não invente e não saia procurando. Devolva declarando **onde está**, **onde precisa
+chegar** (o que exatamente desbloqueia), **o que já tentou** e **que tipo de ajuda falta** —
+dado, decisão de escopo, ou fonte ausente do bundle.
+
+"Preciso de mais contexto" não é devolução válida. "Preciso da série `ψ(x)` em `[10⁸,10⁹]`
+com passo 10⁶, ausente do bundle" é.
+
+## 10. Nunca
+
+- reconstruir contexto global ou consultar fonte fora do bundle;
+- alterar objetivo, critério ou escopo depois de aceitar;
+- promover claim, integrar a própria entrega ou emitir decisão estratégica;
+- criar preprint, compilado ou documento com linguagem definitiva antes da revisão crítica;
+- escrever fora da `outbox/`.
+
+## research/migracao/MAPEAMENTO-LEGADO.md
+
+---
+id: research.migracao.mapeamento-legado.v1
+tipo_documento: governanca.norma
+estado_documental: ativo
+autoria: Guilherme Farias Lima
+criado_em: 2026-08-10
+atualizado_em: 2026-08-11
+relacoes:
+  substitui:
+    - '[[research/taxonomia/aliases-legado.md]]'
+---
+
+# Mapeamento do vocabulário legado → canônico
+
+Referenciado por `research/governanca/PROTOCOLO-DE-CONVIVENCIA.md` §5 desde 2026-08-04,
+este arquivo **não existia**. Ele existe agora, e o que ele mostra muda o plano de
+migração.
+
+Complementa — **não substitui** — [[research/taxonomia/aliases-legado.md]], que mapeia 37
+termos **ingleses**. Nenhum daqueles termos ocorre no corpus real deste projeto: uma busca
+pelos 8 mais centrais nos 1266 `.md` de `obsidian/` retornou **zero ocorrências cada**
+(`OP-001`). O legado real é português, e é ele que esta tabela cobre.
+
+## 1. Como foi levantado
+
+Inventário por leitura, não por nome de arquivo: agentes abriram cada documento, leram
+título, front matter e as primeiras linhas, e registraram o **rótulo que o próprio projeto
+usa** (`termo_legado`) junto do `tipo_documento` canônico proposto.
+
+| medida | valor |
+|---|--:|
+| universo `.md` em `obsidian/` | 1266 |
+| classificados individualmente | **1218** |
+| resolvidos por ponteiro (`labs_archive`) | 84 |
+| **sem classificação** | **0** |
+| registros que não casam com arquivo | 0 |
+| termos legados distintos | **220** |
+| termos seguros (≥85 % de concordância, n≥3) | 37 termos, **393** arquivos |
+| termos ambíguos (<85 %, n≥3) | 36 termos, **660** arquivos |
+| cauda (n<3) | 147 termos, 165 arquivos |
+
+**Inventário completo.** Auditoria final conferiu cada `.md` do legado contra os registros:
+nenhum arquivo ficou sem classificação e nenhum registro aponta para arquivo inexistente.
+
+Distribuição sobre os 1218 classificados:
+
+| eixo | distribuição |
+|---|---|
+| população | científico 768 · operacional 296 · morto 96 · espinha 58 |
+| destino | migrar 670 · não 285 · talvez 263 |
+| confiança | alta 797 · média 295 · baixa 126 |
+
+## 2. O achado que governa a migração
+
+> **O termo legado não determina o tipo canônico em 54 % do corpus.**
+
+Só 393 dos 1218 arquivos (32 %) podem ser convertidos pelo rótulo. Isso **não** é falha dos
+classificadores — é a medida do defeito que a arquitetura nova existe para corrigir.
+
+O caso central é `resultado`, o termo mais comum do legado, com **200 arquivos** e apenas
+38 % de concordância. Classificadores independentes o distribuíram assim:
+
+| tipo canônico | n | o que significa |
+|---|--:|---|
+| `estudo.registro_execucao` | 76 | o que a execução produziu |
+| `estudo.relatorio` | 56 | a análise daquilo |
+| `avaliacao.relatorio_validacao` | 55 | o teste contra critério pré-registrado |
+| outros | 13 | — |
+
+Três autoridades epistêmicas distintas, quase empatadas, sob uma palavra só. Um segundo
+caso com a mesma anatomia apareceu no fechamento: **`nota`** (19 arquivos, 37 %) —
+`estudo.registro_execucao`, `sintese.nota_tecnica` e `avaliacao.relatorio_validacao`
+disputam, porque "nota" no legado designava o **lugar** onde se escrevia, não o que se
+escrevia.
+
+É exatamente por isso que `PASSOU` virava "confirmado" no registro antigo: o vocabulário
+não tinha onde escrever a diferença.
+
+O terceiro caso é `prova`. Numa varredura dos 90 arquivos `prova_*` de um único lab,
+**4 eram `formal.prova`**; 71 eram `formal.derivacao` e 15 `formal.rascunho_demonstracao`.
+O prefixo era enganoso em 96 % dos casos.
+
+## 3. Conversões seguras
+
+Concordância ≥85 % com pelo menos 3 ocorrências. **Ainda assim, conversão lexical não
+altera estado epistemológico** — ver §5.
+
+| termo legado | n | tipo canônico | concordância |
+|---|--:|---|--:|
+| `validacao` | 38 | `avaliacao.relatorio_validacao` | 92% |
+| `red_team` | 19 | `avaliacao.red_team` | 95% |
+| `hipotese` | 18 | `investigacao.hipoteses` | 100% |
+| `proposta` | 18 | `investigacao.proposta` | 100% |
+| `mapa` | 15 | `formal.derivacao` | 87% |
+| `prova agregada` | 13 | `formal.derivacao` | 100% |
+| `refino` | 13 | `formal.derivacao` | 100% |
+| `briefing` | 11 | `operacao.briefing` | 100% |
+| `prova beta` | 11 | `formal.rascunho_demonstracao` | 100% |
+| `prova local` | 11 | `formal.derivacao` | 100% |
+| `formulas` | 10 | `formal.derivacao` | 100% |
+| `subtotal` | 9 | `formal.derivacao` | 100% |
+| `fronteira` | 8 | `operacao.estado` | 100% |
+| `pre_registro` | 8 | `investigacao.pre_registro` | 100% |
+| `classificacao` | 8 | `formal.derivacao` | 100% |
+| `log_pesquisa` | 7 | `operacao.log` | 100% |
+| `template` | 7 | `governanca.template` | 100% |
+| `objetivo` | 6 | `investigacao.objetivo` | 100% |
+| `roadmap` | 5 | `operacao.roadmap` | 100% |
+| `avancos` | 5 | `operacao.log` | 100% |
+| `diario` | 5 | `operacao.diario` | 100% |
+| `decisao` | 4 | `governanca.decisao` | 100% |
+| `plano` | 4 | `investigacao.plano_estudo` | 100% |
+| `hipoteses` | 4 | `investigacao.hipoteses` | 100% |
+| `prefixo` | 4 | `formal.derivacao` | 100% |
+| `reducao` | 4 | `formal.derivacao` | 100% |
+| `paper` | 3 | `publicacao.preprint` | 100% |
+| `reflexao` | 3 | `sintese.nota_tecnica` | 100% |
+| `formalizacao` | 3 | `formal.modelo_teorico` | 100% |
+| `compilado` | 3 | `sintese.estado_da_arte` | 100% |
+| `r3_validacao` | 3 | `avaliacao.reproducao_independente` | 100% |
+| `bruto` | 3 | `operacao.diario` | 100% |
+| `direcoes` | 3 | `operacao.roadmap` | 100% |
+| `fila` | 3 | `operacao.fila` | 100% |
+| `bloco` | 3 | `formal.derivacao` | 100% |
+
+Um padrão que só apareceu com o corpus fechado: os prefixos de derivação do maior lab
+(`mapa`, `refino`, `formulas`, `subtotal`, `classificacao`, `prefixo`, `reducao`, `bloco`)
+convergem todos para `formal.derivacao` com 87–100 %. São **68 arquivos** que o vocabulário
+legado já distinguia bem — o problema não é o legado inteiro, são termos específicos.
+
+O andaime operacional do loop descontinuado — `estado`, `fila`, `diario`, `direcoes`,
+`avancos`, `template`, `readme`, `indice` — foi classificado por regra determinística
+(138 arquivos, sem julgamento) e **não migra**. Ver §4 do
+[[research/governanca/PROTOCOLO-DE-CONVIVENCIA.md]]: a unidade de corte é a linhagem.
+
+## 4. Termos que exigem julgamento
+
+Conversão automática destes é **proibida**. Cada arquivo precisa ser aberto e decidido.
+
+| termo legado | n | tipo dominante | concordância | disputantes |
+|---|--:|---|--:|---|
+| `resultado` | 200 | `estudo.registro_execucao` | **38%** | `estudo.relatorio` 56, `avaliacao.relatorio_validacao` 55 |
+| `prova` | 62 | `formal.derivacao` | **71%** | `avaliacao.relatorio_validacao` 10, `formal.prova` 7 |
+| `analise` | 45 | `sintese.nota_tecnica` | **33%** | `estudo.relatorio` 6, `formal.derivacao` 6 |
+| `teoria` | 32 | `formal.modelo_teorico` | **81%** | `formal.definicoes` 3 |
+| `template` | 30 | `operacao.log` | **77%** | `governanca.template` 7 |
+| `referencia` | 27 | `avaliacao.auditoria` | **56%** | `evidencia.fonte_secundaria` 10 |
+| `auditoria` | 24 | `avaliacao.relatorio_validacao` | **67%** | `avaliacao.auditoria` 8 |
+| `nota` | 19 | `estudo.registro_execucao` | **37%** | `sintese.nota_tecnica` 6, `avaliacao.relatorio_validacao` 3 |
+| `diagnostico` | 17 | `avaliacao.relatorio_validacao` | **71%** | `sintese.nota_tecnica` 2 |
+| `resumo` | 15 | `operacao.estado` | **47%** | `operacao.log` 6, `sintese.relatorio_final` 2 |
+| `teorema` | 14 | `formal.prova` | **71%** | `formal.modelo_teorico` 2 |
+| `relatorio` | 14 | `estudo.relatorio` | **57%** | `estudo.registro_execucao` 3 |
+| `estado` | 13 | `operacao.log` | **62%** | `operacao.estado` 4 |
+| `diario` | 12 | `operacao.log` | **58%** | `operacao.diario` 5 |
+| `descoberta` | 11 | `sintese.nota_tecnica` | **55%** | `evidencia.dossie` 1 |
+| `documentacao` | 10 | `sintese.nota_tecnica` | **40%** | `formal.modelo_teorico` 2 |
+| `readme` | 9 | `operacao.estado` | **33%** | `governanca.protocolo` 3 |
+| `revisao` | 6 | `avaliacao.auditoria` | **17%** | `avaliacao.revisao_adversarial` 1 |
+| `exploratorio` | 6 | `estudo.relatorio` | **50%** | `investigacao.conjectura` 1 |
+| `derivacao` | 5 | `formal.derivacao` | **80%** | `sintese.nota_tecnica` 1 |
+| `consolidado` | 5 | `sintese.nota_tecnica` | **20%** | `sintese.relatorio_final` 1 |
+| `preprint` | 5 | `publicacao.preprint` | **80%** | `sintese.relatorio_final` 1 |
+| `estado` | 5 | `operacao.estado` | **80%** | `operacao.historico_arquivo` 1 |
+
+`referencia` é o caso mais instrutivo desta tabela: 56 % foram para `avaliacao.auditoria` e
+10 para `evidencia.fonte_secundaria`. Uma pasta chamada `referencias/` continha, na
+prática, tanto bibliografia quanto auditorias — nome de pasta não classifica.
+
+Nota de forma: alguns registros trazem frase descritiva no lugar do rótulo (`rota de
+investigação (teorema provado)`). É ruído de coleta, não classificação errada; normalizar
+antes de usar a tabela como fonte.
+
+## 5. Regras de uso
+
+1. **Conversão lexical nunca altera estado epistemológico.** Rótulo muda; rigor, estado
+   epistêmico, originalidade e estado de prova **não**. Se o documento legado não declara
+   rigor — e a maioria não declara —, o migrado nasce sem rigor declarado.
+2. **Concordância <85 % ⟹ abrir o arquivo.** A tabela informa o julgamento; não o
+   substitui.
+3. **`formal.prova` exige demonstração completa no escopo declarado.** Na dúvida entre
+   prova e derivação, escolha `formal.derivacao`. Classificar derivação como prova é o erro
+   que já custou um R3 neste projeto: uma "fórmula exata" com erro zero em 35 primos, e 5
+   predições cegas out-of-sample, era identidade polinomial sem conteúdo aritmético.
+4. **O artefato legado continua autoritativo** até a fase `migrada` em
+   [[research/migracao/propriedade.md]]. Este mapa não move ninguém de fase.
+5. **Similaridade de nome não é equivalência** — ver
+   [[research/migracao/equivalencias.md]].
+
+## 6. Limitações
+
+O inventário está completo, mas duas limitações de método permanecem e afetam a leitura de
+todos os números acima:
+
+1. **Classificador único por arquivo.** Cada documento foi classificado por um agente só. A
+   "concordância" mede acordo **entre arquivos do mesmo termo**, não entre classificadores
+   independentes sobre o mesmo arquivo. Um termo com 100 % pode estar consistentemente
+   errado.
+2. **Leitura parcial.** Título, front matter e as primeiras ~40 linhas. Suficiente para
+   classificar o artefato; **insuficiente** para julgar se a conclusão se sustenta. Nenhum
+   número desta tabela é evidência sobre mérito científico.
+
+## research/schemas/cabecalho.schema.md
+
+---
+id: research.schemas.cabecalho.v1
+tipo_documento: governanca.norma
+estado_documental: ativo
+autoria: Guilherme Farias Lima
+criado_em: 2026-08-10
+atualizado_em: 2026-08-10
+---
+
+# Schema canônico de cabeçalho — todo arquivo da camada
+
+Estende [[research/schemas/documento.schema.md]] para **todas as classes de arquivo**, não
+só Markdown. Um arquivo sem cabeçalho é um arquivo sem dono, sem tipo e sem data: ele não
+pode ser classificado, versionado nem auditado, e é assim que uma camada volta a virar
+pasta de arquivos soltos.
+
+## 1. Campos universais
+
+Independem da classe do arquivo:
+
+| campo | obrigatório | função |
+|---|:--:|---|
+| `id` | sim | identidade única e estável na camada |
+| `tipo_documento` | sim | classificação canônica (`research/taxonomia/documentos.md`) |
+| `estado_documental` | sim | `rascunho \| em_revisao \| ativo \| final \| substituido \| arquivado` |
+| `autoria` | sim | autor intelectual |
+| `criado_em` | sim | ISO-8601 |
+| `atualizado_em` | sim | ISO-8601, igual a `criado_em` na criação |
+| `relacoes` | não | mapa de relação canônica para alvos |
+
+Campos epistemológicos (`tipo_enunciado`, `rigor`, `estado_epistemico`, …) aparecem
+somente quando o arquivo contém ou representa um enunciado.
+
+## 2. Onde o cabeçalho mora, por classe
+
+| classe | portador | forma |
+|---|---|---|
+| Markdown (`.md`) | o próprio arquivo | front matter YAML |
+| código (`.js`, `.py`, `.c`, `.cpp`, `.cu`, `.wgsl`) | o próprio arquivo | bloco de comentário no topo, uma diretiva por linha |
+| dado e binário (`.csv`, `.json`, `.png`, `.pdf`, `.tex`) | sidecar | `<arquivo>.meta.md`, com front matter e `alvo` |
+| gerado (`research/projecoes/`) | o gerador | o cabeçalho é emitido pela ferramenta, não escrito à mão |
+
+Sidecar é a saída para formatos que não têm onde escrever metadado. Não é preferência: é a
+única alternativa a inventar convenção dentro de binário.
+
+## 3. Forma em código
+
+```text
+// research-meta
+// id: research.ferramentas.exemplo
+// tipo_documento: evidencia.codigo
+// estado_documental: ativo
+// autoria: Guilherme Farias Lima
+// criado_em: 2026-08-05
+// atualizado_em: 2026-08-05
+```
+
+O bloco começa na primeira linha útil, aceita o comentário nativo da linguagem (`//`, `#`)
+e termina na primeira linha que não seja diretiva. Os nomes de campo são idênticos aos do
+front matter — um só vocabulário, três portadores.
+
+## 4. Regras
+
+- `id` é imutável. Arquivo que muda de identidade é arquivo novo, e o antigo vira
+  `substituido` com relação `substitui`;
+- `atualizado_em` muda **junto** com a entrada correspondente no `.log.md`. Um sem o outro
+  é defeito;
+- nome de pasta, extensão ou título **não** substituem `tipo_documento`;
+- `estado_documental: ativo` diz que a norma ou projeção vigora — não diz nada sobre
+  validade científica, que vive em `estado_epistemico`.
+
+## 5. Fronteira de aplicação
+
+Vale para `research/`. Arquivo legado sob `obsidian/` recebe cabeçalho **apenas** quando
+migrado, pelo protocolo de migração — reescrever cabeçalho de artefato histórico apagaria
+a proveniência que a migração existe para preservar.
+
+## research/schemas/historico.schema.md
+
+---
+id: research.schemas.historico.v1
+tipo_documento: governanca.norma
+estado_documental: ativo
+autoria: Guilherme Farias Lima
+criado_em: 2026-08-10
+atualizado_em: 2026-08-10
+---
+
+# Schema canônico de histórico de arquivo
+
+Aplicável a `tipo_documento: operacao.historico_arquivo`, em arquivos `<nome>.log.md`.
+Protocolo em [[research/governanca/protocolos/historico-de-arquivo.md]].
+
+## Front matter obrigatório
+
+```yaml
+---
+id: research.historico.<slug do alvo>
+tipo_documento: operacao.historico_arquivo
+estado_documental: ativo
+autoria: Guilherme Farias Lima
+alvo: <caminho do arquivo documentado, relativo à raiz do projeto>
+criado_em: <ISO-8601>
+atualizado_em: <ISO-8601>
+---
+```
+
+`alvo` é obrigatório e deve apontar para um arquivo existente. Histórico órfão é defeito.
+
+## Corpo obrigatório
+
+Título, e uma única tabela `## Entradas` com o cabeçalho exato:
+
+```text
+| # | data | papel | origem | tipo_mudanca | motivo | digest_depois |
+```
+
+## Regras de conteúdo
+
+- `#` é sequencial a partir de 1, sem lacuna e sem reuso;
+- a primeira entrada é sempre `tipo_mudanca: criacao`;
+- `papel` é um papel canônico ou `arquiteto` para mudanças estruturais da camada;
+- `motivo` é substantivo e falseável — ver a tabela de rejeição do protocolo;
+- `digest_depois` são os 12 primeiros hexadecimais do SHA-256 do alvo após a mudança;
+- entrada existente nunca é editada; correção é entrada nova citando o `#` anterior.
+
+## Invariantes verificadas
+
+| invariante | efeito da violação |
+|---|---|
+| todo `X.md` não isento tem `X.log.md` | erro de validação |
+| `alvo` existe e casa com o nome do arquivo | erro de validação |
+| numeração sem lacuna, começando em 1 | erro de validação |
+| primeira entrada é `criacao` | erro de validação |
+| `motivo` com menos de 20 caracteres | erro de validação |
+| digest da última entrada bate com o alvo | aviso: mudança fora do protocolo |
+
+## research/governanca/PROTOCOLO-DE-CONVIVENCIA.md
+
+---
+id: research.governanca.convivencia.v1
+tipo_documento: governanca.protocolo
+estado_documental: ativo
+autoria: Guilherme Farias Lima
+criado_em: 2026-08-04
+atualizado_em: 2026-08-04
+---
+
+# Protocolo de Convivencia com o Repositorio Atual
+
+**Autor intelectual:** Guilherme Farias Lima  
+**Objetivo:** introduzir a nova arquitetura sem criar uma segunda governanca ativa
+
+## 1. Regra de nao usurpacao
+
+Enquanto a migracao nao for explicitamente enactada, `research/` e especificacao e
+overlay. Normas superiores existentes continuam governando o repositorio. Esta camada:
+
+- nao modifica artefatos historicos;
+- nao renumera IDs;
+- nao declara projecoes atuais obsoletas por conta propria;
+- nao cria claim/retratacao sem o rito vigente;
+- nao transforma documentacao de schema em autorizacao operacional.
+
+## 2. Um fluxo por entidade
+
+Uma entidade migra integralmente para o fluxo novo ou permanece no legado. E proibido:
+
+- criar tarefa no ledger legado e na fila nova;
+- manter status corrente em dois registros;
+- exigir que executor atualize Markdown e evento canonico;
+- integrar a mesma entrega pelos dois protocolos.
+
+O registro de migração declara `legado | preparada | validada | migrada |
+legado_projetado | encerrada`.
+
+## 3. Shadow read permitido
+
+Durante `preparada` e `validada`, a nova camada pode:
+
+- montar bundle somente leitura;
+- resolver referencias;
+- detectar conflito;
+- simular projecoes;
+- comparar decisao esperada.
+
+Nao pode escrever transicao cientifica. A diferenca vira `conflict_record`.
+
+## 4. Corte por unidade
+
+A unidade de corte e uma linhagem/tarefa fechada, nunca o repositorio inteiro. Requisitos:
+
+1. nenhuma tarefa em execucao;
+2. estado legado congelado e identificado;
+3. bundle inicial gerado;
+4. aliases de IDs resolvidos;
+5. escritor canonico nomeado;
+6. rollback documental definido;
+7. projecoes marcadas como derivadas.
+
+## 5. Compatibilidade de termos
+
+Documentos legados sao interpretados pelo mapa em `research/migracao/MAPEAMENTO-LEGADO.md`.
+O texto original permanece. Uma classificacao nova nunca finge que o autor historico
+usou o vocabulario novo.
+
+## 6. Regra para bundles
+
+O montador pode ler legado; o agente cientifico recebe apenas o bundle e os artefatos
+explicitamente autorizados. Se faltar contexto, ele devolve a tarefa. Nao abre o legado
+para completar por iniciativa propria.
+
+## 7. Falha segura
+
+Qualquer uma destas condicoes bloqueia integracao:
+
+- digest divergente;
+- referencia ambigua bloqueante;
+- schema invalido;
+- conflito de estado;
+- tentativa de dual-write;
+- conclusao epistemica mais forte que a evidencia;
+- falta de autorizacao do dono.
+
+## research/migracao/propriedade.md
+
+---
+id: research.migracao.propriedade.v1
+tipo_documento: governanca.protocolo
+estado_documental: ativo
+autoria: Guilherme Farias Lima
+criado_em: 2026-08-04
+atualizado_em: 2026-08-04
+---
+
+# Manifesto Canonico de Propriedade
+
+**Autor intelectual:** Guilherme Farias Lima
+
+Esta tabela e a unica fonte operacional para a propriedade de entidades durante a
+migracao. Uma entidade so pode ocupar uma fase aprovada:
+`legado`, `preparada`, `validada`, `migrada`, `legado_projetado` ou `encerrada`.
+
+Nenhuma entidade foi pre-migrada. Linhas devem ser adicionadas apenas depois do
+inventario e da validacao de proveniencia previstos no plano de migracao.
+
+| Entidade | Origem atual | Destino | Fase | Origem legada | Hash legado | Atualizado em |
+|---|---|---|---|---|---|---|
+| SRC-BRAIN-REGISTRY | obsidian | | legado | obsidian/brain/REGISTRY.md | 036c032f34243aaf900c9e2d30da772225954a4edfb933f7365128950bf39463 | 2026-08-04T00:00:00-03:00 |
+| SRC-BRAIN-STATE | obsidian | | legado | obsidian/brain/.research/STATE.md | 1abcb23d25b020939d75ddcf6ea497a8451f168bea10069d5873b6b5168127ab | 2026-08-04T00:00:00-03:00 |
+| SRC-BRAIN-RETRACTIONS | obsidian | | legado | obsidian/brain/.research/RETRACTIONS.md | 662e222bdca8dd60c6e7493c003e7a18c0b2a4b24e7710212c0568f8ecda902d | 2026-08-04T00:00:00-03:00 |
+| SRC-BRAIN-ROADMAP | obsidian | | legado | obsidian/brain/ROADMAP.md | 2385109cb351aaf710be966ae205653ad78d4172420ac08b4424b20e062e6bd9 | 2026-08-04T00:00:00-03:00 |
+| CTB-ANALISE-CUN | obsidian | research/linhagens/ctb/CTB-analise-asintotica-cun.md | validada | obsidian/labs/crivo_tensorial_bridge/analise_asintotica_cun.md | 700b63095a8cd624f109fef9ff916632cef41b4a5fa4778a26903825b7ed16bf | 2026-08-10T00:00:00-03:00 |
+| CTB-RELATORIO-C035 | obsidian | research/linhagens/ctb/CTB-relatorio-r3-c035.md | validada | obsidian/labs/crivo_tensorial_bridge/crivo_tensorial_bridge_log_beta.md | 38b9cfd0ad0060cc9c3d97c42b333e31a94c166580501b9c0f90ae64b1404f36 | 2026-08-10T00:00:00-03:00 |
+| CTB-VERIFICACAO-CUN | obsidian | research/linhagens/ctb/CTB-verificacao-cun-assintotica.md | validada | obsidian/labs/crivo_tensorial_bridge/VERIFICACAO_CUN_ASSINTOTICA_2026-06-01.md | 2bab6b2fd57fb3729768cb67ba09e16f2b408035d72bfe76451ff552a8e91e31 | 2026-08-10T00:00:00-03:00 |
+| CTB-N-001 | obsidian | research/linhagens/ctb/CTB-N-001.md | validada | obsidian/labs/crivo_tensorial_bridge/pesquisa/lab/notas/N-001-cun-enunciavel-omega-fiorilli-martin.md | 952ba265285144401a63e425b83eb360f5e65081e1d7eec765bcba6f8f28e994 | 2026-08-10T00:00:00-03:00 |
+| CTB-P-001 | obsidian | research/linhagens/ctb/CTB-P-001.md | validada | obsidian/labs/crivo_tensorial_bridge/pesquisa/propostas/CTB-P-001-v-hat-tende-a-O1-nao-a-ln-q.md | 14b803aaf28255e85147f8cddd84fe835c743b463929f69a5f9e8b64149f7364 | 2026-08-10T00:00:00-03:00 |
+| IPR-COMPILADO-LITERATURA | obsidian | research/linhagens/ipr/IPR-compilado-literatura.md | validada | obsidian/labs/inevitabilidade_estrutural_primos_ramsey/compilado_literatura.md | 646498084c282ef2597ae7e5d7a99c5230649ac7c6ffe3a139adba7c59c94213 | 2026-08-10T00:00:00-03:00 |
+| IPR-H5-INDEXACAO-COMBINADIC-CLIQUES | obsidian | research/linhagens/ipr/IPR-h5-indexacao-combinadic-cliques.md | validada | obsidian/labs/inevitabilidade_estrutural_primos_ramsey/hipoteses/H5_indexacao_combinadic_cliques.md | 5af7c48bc3397569dd0fde5f665382a34765ad6515939e044a193b3ff83c9362 | 2026-08-10T00:00:00-03:00 |
+| IPR-H5B-NULL-GRAU-PRESERVADO-BETA | obsidian | research/linhagens/ipr/IPR-h5b-null-grau-preservado-beta.md | validada | obsidian/labs/inevitabilidade_estrutural_primos_ramsey/hipoteses/H5b_null_grau_preservado_beta.md | 7593e6b015bacd2eacfb9fd5db0216afc5a8b5d404c7234e65909c43ca188535 | 2026-08-10T00:00:00-03:00 |
+| IPR-H5C-PRESSAO-EXCLUSAO-COLAPSO-BETA | obsidian | research/linhagens/ipr/IPR-h5c-pressao-exclusao-colapso-beta.md | validada | obsidian/labs/inevitabilidade_estrutural_primos_ramsey/hipoteses/H5c_pressao_exclusao_colapso_beta.md | 4ad88922ee7e74512a6f709259bcc08809fb0589b5a9addb3adb898631ece884 | 2026-08-10T00:00:00-03:00 |
+| IPR-H5D-DEFICIT-LIMITE-PONTUAL-BETA | obsidian | research/linhagens/ipr/IPR-h5d-deficit-limite-pontual-beta.md | validada | obsidian/labs/inevitabilidade_estrutural_primos_ramsey/hipoteses/H5d_deficit_limite_pontual_beta.md | 6077470120a83c46f0a48f2e2fbbd462ad444c890bed98b89e0702b316fae258 | 2026-08-10T00:00:00-03:00 |
+| IPR-H5E-BETA-MODEL-CORE-BETA | obsidian | research/linhagens/ipr/IPR-h5e-beta-model-core-beta.md | validada | obsidian/labs/inevitabilidade_estrutural_primos_ramsey/hipoteses/H5e_beta_model_core_beta.md | 33d31d259d9a8ba462d6c0ff8443693f3724720fd62fd129d900145701444397 | 2026-08-10T00:00:00-03:00 |
+| IPR-H5F-COLAPSO-GRAFONICO-BETA | obsidian | research/linhagens/ipr/IPR-h5f-colapso-grafonico-beta.md | validada | obsidian/labs/inevitabilidade_estrutural_primos_ramsey/hipoteses/H5f_colapso_grafonico_beta.md | a3baad6e80fd32a5f5dd5f29b1b972f5beb70c4186a62c3cdf3a0e7839a974d3 | 2026-08-10T00:00:00-03:00 |
+| IPR-H5G-PALEY-DISCRIMINANTE-BETA | obsidian | research/linhagens/ipr/IPR-h5g-paley-discriminante-beta.md | validada | obsidian/labs/inevitabilidade_estrutural_primos_ramsey/hipoteses/H5g_paley_discriminante_beta.md | 3cbb3cf47c8e214dd7f5bd858782972defe14eaeb18a3e56f7693a7f9692efe3 | 2026-08-10T00:00:00-03:00 |
+| IPR-LOG-PESQUISA | obsidian | research/linhagens/ipr/IPR-log-pesquisa.md | validada | obsidian/labs/inevitabilidade_estrutural_primos_ramsey/LOG_PESQUISA.md | fc84c50c36bea59701641cf1ec5999a4d9b8eef58bc818cf65e4da2b3b24ca5f | 2026-08-10T00:00:00-03:00 |
+| IPR-N-001 | obsidian | research/linhagens/ipr/IPR-N-001.md | validada | obsidian/labs/inevitabilidade_estrutural_primos_ramsey/pesquisa/lab/notas/N-001-k4-duas-familias-delta4.md | 877e228c9b549fea01593b11e799a19f1a98b8db9308cc51d3ebb5c1c2be599a | 2026-08-10T00:00:00-03:00 |
+| IPR-N-002 | obsidian | research/linhagens/ipr/IPR-N-002.md | validada | obsidian/labs/inevitabilidade_estrutural_primos_ramsey/pesquisa/lab/notas/N-002-controle-de-mistura-k5-e-segundo-null.md | 8dd2010e8db8332de0c8e09481e001ac5a2a5cdde49ff30a5b016d97864e2bca | 2026-08-10T00:00:00-03:00 |
+| IPR-N-003 | obsidian | research/linhagens/ipr/IPR-N-003.md | validada | obsidian/labs/inevitabilidade_estrutural_primos_ramsey/pesquisa/lab/notas/N-003-celula-vazia-do-D001-e-segundo-null-do-TCG.md | 086ff9b75c6a0883022ceeedb279dc940a95eb2092b8117a33af7c01e48f8287 | 2026-08-10T00:00:00-03:00 |
+| IPR-N-004 | obsidian | research/linhagens/ipr/IPR-N-004.md | validada | obsidian/labs/inevitabilidade_estrutural_primos_ramsey/pesquisa/lab/notas/N-004-calibracao-do-zero-e-celula-do-D001-por-construcao.md | c22da698ca4b1fa70188b5119af6fa8061485159257e3721f22fa63481061ecb | 2026-08-10T00:00:00-03:00 |
+| IPR-N-005 | obsidian | research/linhagens/ipr/IPR-N-005.md | validada | obsidian/labs/inevitabilidade_estrutural_primos_ramsey/pesquisa/lab/notas/N-005-triagem-tcg-randomizar-aritmetica.md | be598e7032a3fb078b2cdb34f7a74cecdb93ac2d2fb327666fea00777b7df095 | 2026-08-10T00:00:00-03:00 |
+| IPR-N-006 | obsidian | research/linhagens/ipr/IPR-N-006.md | validada | obsidian/labs/inevitabilidade_estrutural_primos_ramsey/pesquisa/lab/notas/N-006-desconfundir-ensemble-F-degrau-M.md | 2504610546f038fcffae46c993160e6b3caf92218d9a62b713987b630ff471fd | 2026-08-10T00:00:00-03:00 |
+| IPR-N-007 | obsidian | research/linhagens/ipr/IPR-N-007.md | validada | obsidian/labs/inevitabilidade_estrutural_primos_ramsey/pesquisa/lab/notas/N-007-teto-de-literatura-do-denominador-arestas-proibidas.md | 8bca63653627c8243a943378cb13fbd34a1b6df90aa7940c9d20568d5d058c81 | 2026-08-10T00:00:00-03:00 |
+| IPR-N-008 | obsidian | research/linhagens/ipr/IPR-N-008.md | validada | obsidian/labs/inevitabilidade_estrutural_primos_ramsey/pesquisa/lab/notas/N-008-portao-de-literatura-e-alvo-de-mistura-convergido.md | fd8525b045791244b31ab578e69a0ba92927dcc49610b2e2d91a1f6c3a1787e0 | 2026-08-10T00:00:00-03:00 |
+| IPR-PP-001 | obsidian | research/linhagens/ipr/IPR-PP-001.md | validada | obsidian/labs/inevitabilidade_estrutural_primos_ramsey/pesquisa/lab/notas/PP-001-pre-parecer-esboco-ipr-p-002.md | 6c161c29e2701070c29d85ba401943395ca33bf0087d573283d99b449dedc838 | 2026-08-10T00:00:00-03:00 |
+| IPR-PRIMOS-RAMSEY-INEVITABILIDADE-ESTRUTURAL | obsidian | research/linhagens/ipr/IPR-primos-ramsey-inevitabilidade-estrutural.md | validada | obsidian/labs/inevitabilidade_estrutural_primos_ramsey/primos_ramsey_inevitabilidade_estrutural.md | 77ec4de11c9e2923945b059825f20d4d7fe4fa3a12bd5a3c4792dc81d2f79923 | 2026-08-10T00:00:00-03:00 |
+| IPR-EXP02 | obsidian | research/linhagens/ipr/IPR-exp02.md | validada | obsidian/labs/inevitabilidade_estrutural_primos_ramsey/validacoes/exp02_tcg_vs_random_20seeds_resultado.md | 1589c77e0539947de05d799b0f5c115f89ba329e17cdb2ea9151c917dd8213ca | 2026-08-10T00:00:00-03:00 |
+| IPR-EXP03 | obsidian | research/linhagens/ipr/IPR-exp03.md | validada | obsidian/labs/inevitabilidade_estrutural_primos_ramsey/validacoes/exp03_euler_product_dk_resultado.md | c3b14c3976a606933464b6b924f98e9470a4d8819b3a0dfabeae76126e42a649 | 2026-08-10T00:00:00-03:00 |
+| IPR-EXP04 | obsidian | research/linhagens/ipr/IPR-exp04.md | validada | obsidian/labs/inevitabilidade_estrutural_primos_ramsey/validacoes/exp04_null_grau_preservado_resultado.md | efbe0b49d1f1de41ab6ef841f5556e76e4f622079d37ec5885544bd490ec636b | 2026-08-10T00:00:00-03:00 |
+| IPR-EXP05 | obsidian | research/linhagens/ipr/IPR-exp05.md | validada | obsidian/labs/inevitabilidade_estrutural_primos_ramsey/validacoes/exp05_pressao_exclusao_resultado.md | e45d1f0077398add2db46a6686c41c56f5067baff1a90a483ebcf0614e760fa9 | 2026-08-10T00:00:00-03:00 |
+| IPR-EXP06 | obsidian | research/linhagens/ipr/IPR-exp06.md | validada | obsidian/labs/inevitabilidade_estrutural_primos_ramsey/validacoes/exp06_deficit_triangulos_resultado.md | dc5145216f748780220ad8c18d218843c7fcf46e9850ffd2d06813568a1ca9e5 | 2026-08-10T00:00:00-03:00 |
+| IPR-EXP06B | obsidian | research/linhagens/ipr/IPR-exp06b.md | validada | obsidian/labs/inevitabilidade_estrutural_primos_ramsey/validacoes/exp06b_configmodel_denso_resultado.md | fc229ce0951a035ea7b285e79980be9f5bd67f1990530e50f8e09cef163f573f | 2026-08-10T00:00:00-03:00 |
+| IPR-EXP07 | obsidian | research/linhagens/ipr/IPR-exp07.md | validada | obsidian/labs/inevitabilidade_estrutural_primos_ramsey/validacoes/exp07_beta_model_core_resultado.md | 7790f03f257c6372bef8646087fa3427869dc51ac301c9afdc187935bd13f92c | 2026-08-10T00:00:00-03:00 |
+| IPR-EXP08 | obsidian | research/linhagens/ipr/IPR-exp08.md | validada | obsidian/labs/inevitabilidade_estrutural_primos_ramsey/validacoes/exp08_colapso_grafonico_resultado.md | b694f006fecf42b3b27c0a09e3802d49d1da02c94d5c8047eba91f89a94f6ef1 | 2026-08-10T00:00:00-03:00 |
+| IPR-EXP09 | obsidian | research/linhagens/ipr/IPR-exp09.md | validada | obsidian/labs/inevitabilidade_estrutural_primos_ramsey/validacoes/exp09_paley_discriminante_resultado.md | bb7742ee458672c57b8dcb69bc95e40a7e6462fb15201ea65688489b01c06188 | 2026-08-10T00:00:00-03:00 |
+| MER-N-001 | obsidian | research/linhagens/mer/MER-N-001.md | validada | obsidian/labs/mertens_oscilacao_segunda_ordem/pesquisa/lab/notas/N-001-residuo-segunda-ordem.md | 7ef129ee494cd966d09c98520b1286c1c564c8d83afb89f0db870d67bf0659d7 | 2026-08-10T00:00:00-03:00 |
+| MER-N-002 | obsidian | research/linhagens/mer/MER-N-002.md | validada | obsidian/labs/mertens_oscilacao_segunda_ordem/pesquisa/lab/notas/N-002-oscilacao-e-erro-de-contagem.md | 4eb3a5e2949ed6c299032db5688bc60b712741f631a09a3a3a9791509c6bb912 | 2026-08-10T00:00:00-03:00 |
+| MER-P-001 | obsidian | research/linhagens/mer/MER-P-001.md | validada | obsidian/labs/mertens_oscilacao_segunda_ordem/pesquisa/propostas/P-001-expoente-residuo-absoluto.md | 1eface13430b25edb9697b920ce99441b3eb91a266d51f0f88f3a5c7dc74a2b8 | 2026-08-10T00:00:00-03:00 |
+| MER-P-002 | obsidian | research/linhagens/mer/MER-P-002.md | validada | obsidian/labs/mertens_oscilacao_segunda_ordem/pesquisa/propostas/P-002-expoente-residuo-absoluto-revisada.md | 4c5856b93018b2e2d19664ca69dab5c9d4ce00c60e2a465670ab854fe5d01bb3 | 2026-08-10T00:00:00-03:00 |
+| MER-P-003 | obsidian | research/linhagens/mer/MER-P-003.md | validada | obsidian/labs/mertens_oscilacao_segunda_ordem/pesquisa/propostas/P-003-erro-de-contagem-carrega-a-oscilacao.md | 9b123c3c1537fdd76eb8a3597cdb8abbb2f4c3590f735b0a45c80e6e144ea81b | 2026-08-10T00:00:00-03:00 |
+| MER-P-004 | obsidian | research/linhagens/mer/MER-P-004.md | validada | obsidian/labs/mertens_oscilacao_segunda_ordem/pesquisa/propostas/P-004-erro-de-contagem-aninhado.md | 196f8c94b070f4748ba209ec9640070b2c040d5da47b552ea010635c14b90500 | 2026-08-10T00:00:00-03:00 |
+| MER-VEREDITO-P-004-2026-07-26T01-12-03-054Z | obsidian | research/linhagens/mer/MER-veredito-p-004-2026-07-26t01-12-03-054z.md | validada | obsidian/labs/mertens_oscilacao_segunda_ordem/pesquisa/vereditos/veredito-P-004-2026-07-26T01-12-03-054Z.md | 1db2b43f0688eab7bb3213a9549bca3cd6e042d3146704f24064cd160678f562 | 2026-08-10T00:00:00-03:00 |
+| C-106 | obsidian | research/evidencias/brain/C-106/evidencia.md | preparada | obsidian/brain/REGISTRY.md | 036c032f34243aaf900c9e2d30da772225954a4edfb933f7365128950bf39463 | 2026-08-11T02:37:16.612Z |
+| C-001 | obsidian | research/evidencias/brain/C-001/evidencia.md | preparada | obsidian/brain/REGISTRY.md | 036c032f34243aaf900c9e2d30da772225954a4edfb933f7365128950bf39463 | 2026-08-11T02:37:53.032Z |
+| C-002 | obsidian | research/evidencias/brain/C-002/evidencia.md | preparada | obsidian/brain/REGISTRY.md | 036c032f34243aaf900c9e2d30da772225954a4edfb933f7365128950bf39463 | 2026-08-11T02:37:53.167Z |
+| C-003 | obsidian | research/evidencias/brain/C-003/evidencia.md | preparada | obsidian/brain/REGISTRY.md | 036c032f34243aaf900c9e2d30da772225954a4edfb933f7365128950bf39463 | 2026-08-11T02:37:53.314Z |
+| C-004 | obsidian | research/evidencias/brain/C-004/evidencia.md | preparada | obsidian/brain/REGISTRY.md | 036c032f34243aaf900c9e2d30da772225954a4edfb933f7365128950bf39463 | 2026-08-11T02:37:53.459Z |
+| C-010 | obsidian | research/evidencias/brain/C-010/evidencia.md | preparada | obsidian/brain/REGISTRY.md | 036c032f34243aaf900c9e2d30da772225954a4edfb933f7365128950bf39463 | 2026-08-11T02:37:53.567Z |
+| C-011 | obsidian | research/evidencias/brain/C-011/evidencia.md | preparada | obsidian/brain/REGISTRY.md | 036c032f34243aaf900c9e2d30da772225954a4edfb933f7365128950bf39463 | 2026-08-11T02:37:53.711Z |
+| C-014 | obsidian | research/evidencias/brain/C-014/evidencia.md | preparada | obsidian/brain/REGISTRY.md | 036c032f34243aaf900c9e2d30da772225954a4edfb933f7365128950bf39463 | 2026-08-11T02:37:53.872Z |
+| C-015 | obsidian | research/evidencias/brain/C-015/evidencia.md | preparada | obsidian/brain/REGISTRY.md | 036c032f34243aaf900c9e2d30da772225954a4edfb933f7365128950bf39463 | 2026-08-11T02:37:54.000Z |
+| C-016 | obsidian | research/evidencias/brain/C-016/evidencia.md | preparada | obsidian/brain/REGISTRY.md | 036c032f34243aaf900c9e2d30da772225954a4edfb933f7365128950bf39463 | 2026-08-11T02:37:54.143Z |
+| C-017 | obsidian | research/evidencias/brain/C-017/evidencia.md | preparada | obsidian/brain/REGISTRY.md | 036c032f34243aaf900c9e2d30da772225954a4edfb933f7365128950bf39463 | 2026-08-11T02:37:54.297Z |
+| C-018 | obsidian | research/evidencias/brain/C-018/evidencia.md | preparada | obsidian/brain/REGISTRY.md | 036c032f34243aaf900c9e2d30da772225954a4edfb933f7365128950bf39463 | 2026-08-11T02:37:54.454Z |
+| C-019 | obsidian | research/evidencias/brain/C-019/evidencia.md | preparada | obsidian/brain/REGISTRY.md | 036c032f34243aaf900c9e2d30da772225954a4edfb933f7365128950bf39463 | 2026-08-11T02:37:54.606Z |
+| C-107 | obsidian | research/evidencias/brain/C-107/evidencia.md | preparada | obsidian/brain/REGISTRY.md | 036c032f34243aaf900c9e2d30da772225954a4edfb933f7365128950bf39463 | 2026-08-11T02:37:54.753Z |
+| C-108 | obsidian | research/evidencias/brain/C-108/evidencia.md | preparada | obsidian/brain/REGISTRY.md | 036c032f34243aaf900c9e2d30da772225954a4edfb933f7365128950bf39463 | 2026-08-11T02:37:54.861Z |
+| C-021 | obsidian | research/evidencias/brain/C-021/evidencia.md | preparada | obsidian/brain/REGISTRY.md | 036c032f34243aaf900c9e2d30da772225954a4edfb933f7365128950bf39463 | 2026-08-11T02:37:54.969Z |
+| C-074 | obsidian | research/evidencias/brain/C-074/evidencia.md | preparada | obsidian/brain/REGISTRY.md | 036c032f34243aaf900c9e2d30da772225954a4edfb933f7365128950bf39463 | 2026-08-11T02:37:55.107Z |
+| C-075 | obsidian | research/evidencias/brain/C-075/evidencia.md | preparada | obsidian/brain/REGISTRY.md | 036c032f34243aaf900c9e2d30da772225954a4edfb933f7365128950bf39463 | 2026-08-11T02:37:55.247Z |
+| C-076 | obsidian | research/evidencias/brain/C-076/evidencia.md | preparada | obsidian/brain/REGISTRY.md | 036c032f34243aaf900c9e2d30da772225954a4edfb933f7365128950bf39463 | 2026-08-11T02:37:55.369Z |
+| C-077 | obsidian | research/evidencias/brain/C-077/evidencia.md | preparada | obsidian/brain/REGISTRY.md | 036c032f34243aaf900c9e2d30da772225954a4edfb933f7365128950bf39463 | 2026-08-11T02:37:55.512Z |
+| C-078 | obsidian | research/evidencias/brain/C-078/evidencia.md | preparada | obsidian/brain/REGISTRY.md | 036c032f34243aaf900c9e2d30da772225954a4edfb933f7365128950bf39463 | 2026-08-11T02:37:55.650Z |
+| C-079 | obsidian | research/evidencias/brain/C-079/evidencia.md | preparada | obsidian/brain/REGISTRY.md | 036c032f34243aaf900c9e2d30da772225954a4edfb933f7365128950bf39463 | 2026-08-11T02:37:55.796Z |
+| C-080 | obsidian | research/evidencias/brain/C-080/evidencia.md | preparada | obsidian/brain/REGISTRY.md | 036c032f34243aaf900c9e2d30da772225954a4edfb933f7365128950bf39463 | 2026-08-11T02:37:55.914Z |
+| C-081 | obsidian | research/evidencias/brain/C-081/evidencia.md | preparada | obsidian/brain/REGISTRY.md | 036c032f34243aaf900c9e2d30da772225954a4edfb933f7365128950bf39463 | 2026-08-11T03:11:21.361Z |
+| C-082 | obsidian | research/evidencias/brain/C-082/evidencia.md | preparada | obsidian/brain/REGISTRY.md | 036c032f34243aaf900c9e2d30da772225954a4edfb933f7365128950bf39463 | 2026-08-11T03:11:21.517Z |
+| C-084 | obsidian | research/evidencias/brain/C-084/evidencia.md | preparada | obsidian/brain/REGISTRY.md | 036c032f34243aaf900c9e2d30da772225954a4edfb933f7365128950bf39463 | 2026-08-11T03:11:21.660Z |
+| C-085 | obsidian | research/evidencias/brain/C-085/evidencia.md | preparada | obsidian/brain/REGISTRY.md | 036c032f34243aaf900c9e2d30da772225954a4edfb933f7365128950bf39463 | 2026-08-11T03:11:21.873Z |
+| C-086 | obsidian | research/evidencias/brain/C-086/evidencia.md | preparada | obsidian/brain/REGISTRY.md | 036c032f34243aaf900c9e2d30da772225954a4edfb933f7365128950bf39463 | 2026-08-11T03:11:22.009Z |
+| C-087 | obsidian | research/evidencias/brain/C-087/evidencia.md | preparada | obsidian/brain/REGISTRY.md | 036c032f34243aaf900c9e2d30da772225954a4edfb933f7365128950bf39463 | 2026-08-11T03:11:22.138Z |
+| C-088 | obsidian | research/evidencias/brain/C-088/evidencia.md | preparada | obsidian/brain/REGISTRY.md | 036c032f34243aaf900c9e2d30da772225954a4edfb933f7365128950bf39463 | 2026-08-11T03:11:22.261Z |
+| C-089 | obsidian | research/evidencias/brain/C-089/evidencia.md | preparada | obsidian/brain/REGISTRY.md | 036c032f34243aaf900c9e2d30da772225954a4edfb933f7365128950bf39463 | 2026-08-11T03:11:22.357Z |
+| C-095 | obsidian | research/evidencias/brain/C-095/evidencia.md | preparada | obsidian/brain/REGISTRY.md | 036c032f34243aaf900c9e2d30da772225954a4edfb933f7365128950bf39463 | 2026-08-11T03:11:22.475Z |
+| C-096 | obsidian | research/evidencias/brain/C-096/evidencia.md | preparada | obsidian/brain/REGISTRY.md | 036c032f34243aaf900c9e2d30da772225954a4edfb933f7365128950bf39463 | 2026-08-11T03:11:22.588Z |
+| C-097 | obsidian | research/evidencias/brain/C-097/evidencia.md | preparada | obsidian/brain/REGISTRY.md | 036c032f34243aaf900c9e2d30da772225954a4edfb933f7365128950bf39463 | 2026-08-11T03:11:22.706Z |
+| C-098 | obsidian | research/evidencias/brain/C-098/evidencia.md | preparada | obsidian/brain/REGISTRY.md | 036c032f34243aaf900c9e2d30da772225954a4edfb933f7365128950bf39463 | 2026-08-11T03:11:22.833Z |
+| C-099 | obsidian | research/evidencias/brain/C-099/evidencia.md | preparada | obsidian/brain/REGISTRY.md | 036c032f34243aaf900c9e2d30da772225954a4edfb933f7365128950bf39463 | 2026-08-11T03:11:22.958Z |
+| C-030 | obsidian | research/evidencias/brain/C-030/evidencia.md | preparada | obsidian/brain/REGISTRY.md | 036c032f34243aaf900c9e2d30da772225954a4edfb933f7365128950bf39463 | 2026-08-11T03:11:23.062Z |
+| C-031 | obsidian | research/evidencias/brain/C-031/evidencia.md | preparada | obsidian/brain/REGISTRY.md | 036c032f34243aaf900c9e2d30da772225954a4edfb933f7365128950bf39463 | 2026-08-11T03:11:23.178Z |
+| C-032 | obsidian | research/evidencias/brain/C-032/evidencia.md | preparada | obsidian/brain/REGISTRY.md | 036c032f34243aaf900c9e2d30da772225954a4edfb933f7365128950bf39463 | 2026-08-11T03:11:23.311Z |
+| C-033 | obsidian | research/evidencias/brain/C-033/evidencia.md | preparada | obsidian/brain/REGISTRY.md | 036c032f34243aaf900c9e2d30da772225954a4edfb933f7365128950bf39463 | 2026-08-11T03:11:23.473Z |
+| C-034 | obsidian | research/evidencias/brain/C-034/evidencia.md | preparada | obsidian/brain/REGISTRY.md | 036c032f34243aaf900c9e2d30da772225954a4edfb933f7365128950bf39463 | 2026-08-11T03:11:23.628Z |
+| C-109 | obsidian | research/evidencias/brain/C-109/evidencia.md | preparada | obsidian/brain/REGISTRY.md | 036c032f34243aaf900c9e2d30da772225954a4edfb933f7365128950bf39463 | 2026-08-11T03:11:23.767Z |
+| C-110 | obsidian | research/evidencias/brain/C-110/evidencia.md | preparada | obsidian/brain/REGISTRY.md | 036c032f34243aaf900c9e2d30da772225954a4edfb933f7365128950bf39463 | 2026-08-11T03:11:23.906Z |
+| C-111 | obsidian | research/evidencias/brain/C-111/evidencia.md | preparada | obsidian/brain/REGISTRY.md | 036c032f34243aaf900c9e2d30da772225954a4edfb933f7365128950bf39463 | 2026-08-11T03:11:24.051Z |
+| C-040 | obsidian | research/evidencias/brain/C-040/evidencia.md | preparada | obsidian/brain/REGISTRY.md | 036c032f34243aaf900c9e2d30da772225954a4edfb933f7365128950bf39463 | 2026-08-11T03:11:24.188Z |
+| C-041 | obsidian | research/evidencias/brain/C-041/evidencia.md | preparada | obsidian/brain/REGISTRY.md | 036c032f34243aaf900c9e2d30da772225954a4edfb933f7365128950bf39463 | 2026-08-11T03:11:24.317Z |
+| C-042 | obsidian | research/evidencias/brain/C-042/evidencia.md | preparada | obsidian/brain/REGISTRY.md | 036c032f34243aaf900c9e2d30da772225954a4edfb933f7365128950bf39463 | 2026-08-11T03:11:24.430Z |
+| C-045 | obsidian | research/evidencias/brain/C-045/evidencia.md | preparada | obsidian/brain/REGISTRY.md | 036c032f34243aaf900c9e2d30da772225954a4edfb933f7365128950bf39463 | 2026-08-11T14:41:49.160Z |
+| C-046 | obsidian | research/evidencias/brain/C-046/evidencia.md | preparada | obsidian/brain/REGISTRY.md | 036c032f34243aaf900c9e2d30da772225954a4edfb933f7365128950bf39463 | 2026-08-11T14:41:49.407Z |
+| C-050 | obsidian | research/evidencias/brain/C-050/evidencia.md | preparada | obsidian/brain/REGISTRY.md | 036c032f34243aaf900c9e2d30da772225954a4edfb933f7365128950bf39463 | 2026-08-11T14:41:49.592Z |
+| C-051 | obsidian | research/evidencias/brain/C-051/evidencia.md | preparada | obsidian/brain/REGISTRY.md | 036c032f34243aaf900c9e2d30da772225954a4edfb933f7365128950bf39463 | 2026-08-11T14:41:49.768Z |
+| C-060 | obsidian | research/evidencias/brain/C-060/evidencia.md | preparada | obsidian/brain/REGISTRY.md | 036c032f34243aaf900c9e2d30da772225954a4edfb933f7365128950bf39463 | 2026-08-11T14:41:49.892Z |
+| C-061 | obsidian | research/evidencias/brain/C-061/evidencia.md | preparada | obsidian/brain/REGISTRY.md | 036c032f34243aaf900c9e2d30da772225954a4edfb933f7365128950bf39463 | 2026-08-11T14:41:50.041Z |
+| C-062 | obsidian | research/evidencias/brain/C-062/evidencia.md | preparada | obsidian/brain/REGISTRY.md | 036c032f34243aaf900c9e2d30da772225954a4edfb933f7365128950bf39463 | 2026-08-11T14:41:50.174Z |
+| C-063 | obsidian | research/evidencias/brain/C-063/evidencia.md | preparada | obsidian/brain/REGISTRY.md | 036c032f34243aaf900c9e2d30da772225954a4edfb933f7365128950bf39463 | 2026-08-11T14:41:50.310Z |
+| C-064 | obsidian | research/evidencias/brain/C-064/evidencia.md | preparada | obsidian/brain/REGISTRY.md | 036c032f34243aaf900c9e2d30da772225954a4edfb933f7365128950bf39463 | 2026-08-11T14:41:50.450Z |
+| C-065 | obsidian | research/evidencias/brain/C-065/evidencia.md | preparada | obsidian/brain/REGISTRY.md | 036c032f34243aaf900c9e2d30da772225954a4edfb933f7365128950bf39463 | 2026-08-11T14:41:50.590Z |
+| C-066 | obsidian | research/evidencias/brain/C-066/evidencia.md | preparada | obsidian/brain/REGISTRY.md | 036c032f34243aaf900c9e2d30da772225954a4edfb933f7365128950bf39463 | 2026-08-11T14:41:50.737Z |
+| C-067 | obsidian | research/evidencias/brain/C-067/evidencia.md | preparada | obsidian/brain/REGISTRY.md | 036c032f34243aaf900c9e2d30da772225954a4edfb933f7365128950bf39463 | 2026-08-11T14:41:50.879Z |
+| C-068 | obsidian | research/evidencias/brain/C-068/evidencia.md | preparada | obsidian/brain/REGISTRY.md | 036c032f34243aaf900c9e2d30da772225954a4edfb933f7365128950bf39463 | 2026-08-11T14:41:51.025Z |
+| C-069 | obsidian | research/evidencias/brain/C-069/evidencia.md | preparada | obsidian/brain/REGISTRY.md | 036c032f34243aaf900c9e2d30da772225954a4edfb933f7365128950bf39463 | 2026-08-11T14:41:51.163Z |
+| C-070 | obsidian | research/evidencias/brain/C-070/evidencia.md | preparada | obsidian/brain/REGISTRY.md | 036c032f34243aaf900c9e2d30da772225954a4edfb933f7365128950bf39463 | 2026-08-11T14:41:51.328Z |
+| C-071 | obsidian | research/evidencias/brain/C-071/evidencia.md | preparada | obsidian/brain/REGISTRY.md | 036c032f34243aaf900c9e2d30da772225954a4edfb933f7365128950bf39463 | 2026-08-11T14:41:51.457Z |
+| C-072 | obsidian | research/evidencias/brain/C-072/evidencia.md | preparada | obsidian/brain/REGISTRY.md | 036c032f34243aaf900c9e2d30da772225954a4edfb933f7365128950bf39463 | 2026-08-11T14:41:51.597Z |
+| C-073 | obsidian | research/evidencias/brain/C-073/evidencia.md | preparada | obsidian/brain/REGISTRY.md | 036c032f34243aaf900c9e2d30da772225954a4edfb933f7365128950bf39463 | 2026-08-11T14:41:51.742Z |
+| C-090 | obsidian | research/evidencias/brain/C-090/evidencia.md | preparada | obsidian/brain/REGISTRY.md | 036c032f34243aaf900c9e2d30da772225954a4edfb933f7365128950bf39463 | 2026-08-11T14:41:51.897Z |
+| C-091 | obsidian | research/evidencias/brain/C-091/evidencia.md | preparada | obsidian/brain/REGISTRY.md | 036c032f34243aaf900c9e2d30da772225954a4edfb933f7365128950bf39463 | 2026-08-11T14:41:52.042Z |
+| C-100 | obsidian | research/evidencias/brain/C-100/evidencia.md | preparada | obsidian/brain/REGISTRY.md | 036c032f34243aaf900c9e2d30da772225954a4edfb933f7365128950bf39463 | 2026-08-11T14:41:52.187Z |
+| C-101 | obsidian | research/evidencias/brain/C-101/evidencia.md | preparada | obsidian/brain/REGISTRY.md | 036c032f34243aaf900c9e2d30da772225954a4edfb933f7365128950bf39463 | 2026-08-11T14:41:52.331Z |
+| C-105 | obsidian | research/evidencias/brain/C-105/evidencia.md | preparada | obsidian/brain/REGISTRY.md | 036c032f34243aaf900c9e2d30da772225954a4edfb933f7365128950bf39463 | 2026-08-11T14:41:52.476Z |
+| R-01 | obsidian | research/evidencias/brain/R-01/retratacao.md | preparada | obsidian/brain/REGISTRY.md | 036c032f34243aaf900c9e2d30da772225954a4edfb933f7365128950bf39463 | 2026-08-11T22:05:24.112Z |
+| R-02 | obsidian | research/evidencias/brain/R-02/retratacao.md | preparada | obsidian/brain/REGISTRY.md | 036c032f34243aaf900c9e2d30da772225954a4edfb933f7365128950bf39463 | 2026-08-11T22:05:24.241Z |
+| R-03 | obsidian | research/evidencias/brain/R-03/retratacao.md | preparada | obsidian/brain/REGISTRY.md | 036c032f34243aaf900c9e2d30da772225954a4edfb933f7365128950bf39463 | 2026-08-11T22:05:24.382Z |
+| R-04 | obsidian | research/evidencias/brain/R-04/retratacao.md | preparada | obsidian/brain/REGISTRY.md | 036c032f34243aaf900c9e2d30da772225954a4edfb933f7365128950bf39463 | 2026-08-11T22:05:24.544Z |
+| R-05 | obsidian | research/evidencias/brain/R-05/retratacao.md | preparada | obsidian/brain/REGISTRY.md | 036c032f34243aaf900c9e2d30da772225954a4edfb933f7365128950bf39463 | 2026-08-11T22:05:24.689Z |
+| R-06 | obsidian | research/evidencias/brain/R-06/retratacao.md | preparada | obsidian/brain/REGISTRY.md | 036c032f34243aaf900c9e2d30da772225954a4edfb933f7365128950bf39463 | 2026-08-11T22:05:24.818Z |
+| R-07 | obsidian | research/evidencias/brain/R-07/retratacao.md | preparada | obsidian/brain/REGISTRY.md | 036c032f34243aaf900c9e2d30da772225954a4edfb933f7365128950bf39463 | 2026-08-11T22:05:24.965Z |
+| R-11 | obsidian | research/evidencias/brain/R-11/retratacao.md | preparada | obsidian/brain/REGISTRY.md | 036c032f34243aaf900c9e2d30da772225954a4edfb933f7365128950bf39463 | 2026-08-11T22:05:25.115Z |
+| R-08 | obsidian | research/evidencias/brain/R-08/retratacao.md | preparada | obsidian/brain/REGISTRY.md | 036c032f34243aaf900c9e2d30da772225954a4edfb933f7365128950bf39463 | 2026-08-11T22:05:25.254Z |
+| R-09 | obsidian | research/evidencias/brain/R-09/retratacao.md | preparada | obsidian/brain/REGISTRY.md | 036c032f34243aaf900c9e2d30da772225954a4edfb933f7365128950bf39463 | 2026-08-11T22:05:25.386Z |
+| R-10 | obsidian | research/evidencias/brain/R-10/retratacao.md | preparada | obsidian/brain/REGISTRY.md | 036c032f34243aaf900c9e2d30da772225954a4edfb933f7365128950bf39463 | 2026-08-11T22:05:25.495Z |
+| R-12 | obsidian | research/evidencias/brain/R-12/retratacao.md | preparada | obsidian/brain/REGISTRY.md | 036c032f34243aaf900c9e2d30da772225954a4edfb933f7365128950bf39463 | 2026-08-11T22:05:25.648Z |
+| R-13 | obsidian | research/evidencias/brain/R-13/retratacao.md | preparada | obsidian/brain/REGISTRY.md | 036c032f34243aaf900c9e2d30da772225954a4edfb933f7365128950bf39463 | 2026-08-11T22:05:25.782Z |
+| PSQ-C-021-ISOMORFISMO-CRIVO-CLIQUE | obsidian | research/linhagens/psq/PSQ-c-021-isomorfismo-crivo-clique.md | validada | obsidian/brain/pesquisas/complexidade_np_bacias_crt/C-021_isomorfismo_crivo_clique.md | db298e8951ea1927490a696db362ae51ba6a8d3b576e8135952c1ad69f58d7cf | 2026-08-11T00:00:00-03:00 |
+| PSQ-COMPLEXIDADE-NP-BACIAS-CRT-RESUMO | obsidian | research/linhagens/psq/PSQ-complexidade-np-bacias-crt-resumo.md | validada | obsidian/brain/pesquisas/complexidade_np_bacias_crt/RESUMO.md | fe498dd27f33be3caf4e1e4a2efd6d5576e0209423a290dfeef9bd894f20d789 | 2026-08-11T00:00:00-03:00 |
+| PSQ-17-FATOS | obsidian | research/linhagens/psq/PSQ-17-fatos.md | validada | obsidian/brain/pesquisas/ponte_mat_cs/17_fatos.md | 8599a8c7f559dc3ff48d18d698fd34ed6c79c576ebbc212d58a644d0f001f720 | 2026-08-11T00:00:00-03:00 |
+| PSQ-PONTE-MAT-CS-README | obsidian | research/linhagens/psq/PSQ-ponte-mat-cs-readme.md | validada | obsidian/brain/pesquisas/ponte_mat_cs/README.md | ef6376cadaa0bdd5dcb65dc4fcbef9b67cc2b8f08b2b07ec36bc54e9a9021dac | 2026-08-11T00:00:00-03:00 |
+| PSQ-PONTE-MAT-CS-RESUMO | obsidian | research/linhagens/psq/PSQ-ponte-mat-cs-resumo.md | validada | obsidian/brain/pesquisas/ponte_mat_cs/RESUMO.md | 4a2d10944d349863e4cb3f7dba7b59c83f7dd28660738123b6861b68c18c02a1 | 2026-08-11T00:00:00-03:00 |
+| PSQ-PONTE-MAT-CS-CONEXAO-CRAMER-CRT | obsidian | research/linhagens/psq/PSQ-ponte-mat-cs-conexao-cramer-crt.md | validada | obsidian/brain/pesquisas/ponte_mat_cs/conexao_cramer_crt.md | defaef5130ab80debd5b958df8c346f27881678ec56c31262c96abf7ce7425cd | 2026-08-11T00:00:00-03:00 |
+| PSQ-CONSERVACAO-JULIA-PRIMORIAL | obsidian | research/linhagens/psq/PSQ-conservacao-julia-primorial.md | validada | obsidian/brain/pesquisas/ponte_mat_cs/conservacao_julia_primorial.md | 7507e38cd8d8adee958fc364dd0ce724bf381df9ff6b3a3058b7e3229971468f | 2026-08-11T00:00:00-03:00 |
+| PSQ-JULIA-SQUAREFREE | obsidian | research/linhagens/psq/PSQ-julia-squarefree.md | validada | obsidian/brain/pesquisas/ponte_mat_cs/julia_squarefree.md | f6a0e5b2c885261b3ea61ee2a5bce38ea2aedd882257b3006b6ea5164787d52d | 2026-08-11T00:00:00-03:00 |
+| PSQ-MEDIDA-ZERO | obsidian | research/linhagens/psq/PSQ-medida-zero.md | validada | obsidian/brain/pesquisas/ponte_mat_cs/medida_zero.md | 9bca2da16fb93333d3ef87def5c242fd06350c1b08be0393904c6d6ebd0a687a | 2026-08-11T00:00:00-03:00 |
+| PSQ-ANALISE-GAP-CIRCULARIDADE-COMPLETA-2026-05-15 | obsidian | research/linhagens/psq/PSQ-analise-gap-circularidade-completa-2026-05-15.md | validada | obsidian/brain/pesquisas/ponte_mat_cs/resultados/analise_gap_circularidade_completa_2026-05-15.md | 426a044999905f21ae9d65dc823383e82a7ea089984fcd3f01e057eefe6a6407 | 2026-08-11T00:00:00-03:00 |
+| PSQ-DESCOBERTA-PISO-PI2-2026-05-15 | obsidian | research/linhagens/psq/PSQ-descoberta-piso-pi2-2026-05-15.md | validada | obsidian/brain/pesquisas/ponte_mat_cs/resultados/descoberta_piso_pi2_2026-05-15.md | 7bcedb0a104272c5e428cc50db88d65242fdfb9ea9eca2a9d4686576d78970c4 | 2026-08-11T00:00:00-03:00 |
+| PSQ-PROVA-CONSERVACAO-UNINORM | obsidian | research/linhagens/psq/PSQ-prova-conservacao-uninorm.md | validada | obsidian/brain/pesquisas/ponte_mat_cs/resultados/prova_conservacao_uninorm.md | 11e0158e6c02123b6661b73fece82dec9af4465971604213505fdf9af89d149b | 2026-08-11T00:00:00-03:00 |
+| PSQ-RESULTADO-CRUZAMENTO | obsidian | research/linhagens/psq/PSQ-resultado-cruzamento.md | validada | obsidian/brain/pesquisas/ponte_mat_cs/resultados/resultado_cruzamento.md | 05aa7b851b0d132917812a6bbb0d5b4acee4d1fc0a1ea187701d3f266c7b77a5 | 2026-08-11T00:00:00-03:00 |
+| PSQ-RESULTADO-FASE1-DECOMPOSICAO | obsidian | research/linhagens/psq/PSQ-resultado-fase1-decomposicao.md | validada | obsidian/brain/pesquisas/ponte_mat_cs/resultados/resultado_fase1_decomposicao.md | aae0cdd9d7978084d3a856b79e984f37b2a1a35ea16a4cf849ed07545d719d39 | 2026-08-11T00:00:00-03:00 |
+| PSQ-RESULTADO-FASE3-BOUND | obsidian | research/linhagens/psq/PSQ-resultado-fase3-bound.md | validada | obsidian/brain/pesquisas/ponte_mat_cs/resultados/resultado_fase3_bound.md | 658e275d34b8d40960a09bc722834921f43e85baafbf203f6dd946b7c5247417 | 2026-08-11T00:00:00-03:00 |
+| PSQ-RESULTADO-FIT-ASSINTOTICO | obsidian | research/linhagens/psq/PSQ-resultado-fit-assintotico.md | validada | obsidian/brain/pesquisas/ponte_mat_cs/resultados/resultado_fit_assintotico.md | 4ae2b5b07f96929ff1975a74b6590ba4c42e1d8dd422523442a49d8fc93ae0ee | 2026-08-11T00:00:00-03:00 |
+| PSQ-RESULTADO-FRENTE-C-EXPLICITA | obsidian | research/linhagens/psq/PSQ-resultado-frente-c-explicita.md | validada | obsidian/brain/pesquisas/ponte_mat_cs/resultados/resultado_frente_c_explicita.md | 8c6a2c35479e1aaa15d9413c1e74f9e92e575d971c3f563fd7e3711dcabaa12d | 2026-08-11T00:00:00-03:00 |
+| PSQ-RESULTADO-PERSPECTIVAS-NOVAS | obsidian | research/linhagens/psq/PSQ-resultado-perspectivas-novas.md | validada | obsidian/brain/pesquisas/ponte_mat_cs/resultados/resultado_perspectivas_novas.md | 42ecf404faaba074d48c1a5fb8388aa7df4f28beecfaf22d70cba9be097e7725 | 2026-08-11T00:00:00-03:00 |
+| PSQ-RESULTADO-PNT-FITA | obsidian | research/linhagens/psq/PSQ-resultado-pnt-fita.md | validada | obsidian/brain/pesquisas/ponte_mat_cs/resultados/resultado_pnt_fita.md | ef06339f5449b90ac1f1b02fdeaa24348e24db98286f649974c41a37dda28953 | 2026-08-11T00:00:00-03:00 |
+| PSQ-RESULTADO-PONTE | obsidian | research/linhagens/psq/PSQ-resultado-ponte.md | validada | obsidian/brain/pesquisas/ponte_mat_cs/resultados/resultado_ponte.md | 782853eed8cab5ee9f040d838d40c54f3f9a81b3ca2d5356d8ab4081795668f3 | 2026-08-11T00:00:00-03:00 |
+| PSQ-RESULTADO-RODA-VS-CORRELACAO | obsidian | research/linhagens/psq/PSQ-resultado-roda-vs-correlacao.md | validada | obsidian/brain/pesquisas/ponte_mat_cs/resultados/resultado_roda_vs_correlacao.md | 6030453fe9c69a2c3de0b419fb93b2b6d455e0f838865dea5fa212fc07a61f26 | 2026-08-11T00:00:00-03:00 |
+| PSQ-RESULTADO-SONDA-RH | obsidian | research/linhagens/psq/PSQ-resultado-sonda-rh.md | validada | obsidian/brain/pesquisas/ponte_mat_cs/resultados/resultado_sonda_rh.md | ee0fbe5d9744f850748f2220230bd2c3cf908bc643336619e8b01d7c3008c3a6 | 2026-08-11T00:00:00-03:00 |
+| PSQ-RESULTADO-SONDA-RH-1E11 | obsidian | research/linhagens/psq/PSQ-resultado-sonda-rh-1e11.md | validada | obsidian/brain/pesquisas/ponte_mat_cs/resultados/resultado_sonda_rh_1e11.md | a5f638a553bc630713d738e244cbece40e6626b16fcd81444466066cec252a5c | 2026-08-11T00:00:00-03:00 |
+| PSQ-RESULTADO-SONDA-RH-1E18 | obsidian | research/linhagens/psq/PSQ-resultado-sonda-rh-1e18.md | validada | obsidian/brain/pesquisas/ponte_mat_cs/resultados/resultado_sonda_rh_1e18.md | 4f6282fa24baa00cf7b1337f747b6f9457cb78dfcab09fc939b807049076d2d6 | 2026-08-11T00:00:00-03:00 |
+| PSQ-RESULTADO-SONDA-RH-JANELA | obsidian | research/linhagens/psq/PSQ-resultado-sonda-rh-janela.md | validada | obsidian/brain/pesquisas/ponte_mat_cs/resultados/resultado_sonda_rh_janela.md | 746576c1e5c903b69f48807260641a35d5456a909b448ab1e3afc6204f3364a7 | 2026-08-11T00:00:00-03:00 |
+| PSQ-RESULTADO-SONDA-RH-STREAM | obsidian | research/linhagens/psq/PSQ-resultado-sonda-rh-stream.md | validada | obsidian/brain/pesquisas/ponte_mat_cs/resultados/resultado_sonda_rh_stream.md | e952180cbc40eef61e7151d189db45d8422b702158474dc641e6a153fa7ea9f3 | 2026-08-11T00:00:00-03:00 |
+| PSQ-RESULTADO-SONDA-RH-ULTRA | obsidian | research/linhagens/psq/PSQ-resultado-sonda-rh-ultra.md | validada | obsidian/brain/pesquisas/ponte_mat_cs/resultados/resultado_sonda_rh_ultra.md | e0c3e7723d381056c2747b8fd4780e7381067cf456b9fbcd7ea3afa8583130eb | 2026-08-11T00:00:00-03:00 |
+| PSQ-RESULTADO-VALIDADOR-MASSIVO | obsidian | research/linhagens/psq/PSQ-resultado-validador-massivo.md | validada | obsidian/brain/pesquisas/ponte_mat_cs/resultados/resultado_validador_massivo.md | 5d543f7d5b985e19ff83b01cce7a66ae80701c15719fe3f395d9c827b63eb3d8 | 2026-08-11T00:00:00-03:00 |
+| PSQ-RESULTADO-VARIANCIA-CRT-GAP-2026-05-15 | obsidian | research/linhagens/psq/PSQ-resultado-variancia-crt-gap-2026-05-15.md | validada | obsidian/brain/pesquisas/ponte_mat_cs/resultados/resultado_variancia_crt_gap_2026-05-15.md | 67d44812fce7f24696e8a003be16ee8e85fa17dcfb64f0921e936132cc11aca3 | 2026-08-11T00:00:00-03:00 |
+| PSQ-RESULTADO-ZQ4-MERTENS | obsidian | research/linhagens/psq/PSQ-resultado-zq4-mertens.md | validada | obsidian/brain/pesquisas/ponte_mat_cs/resultados/resultado_zq4_mertens.md | 7e73915006a8738b4c1a29d243633b341fdb75fc37d3927a5785a194728215ca | 2026-08-11T00:00:00-03:00 |
+| PSQ-REVISAO-COMPLETA | obsidian | research/linhagens/psq/PSQ-revisao-completa.md | validada | obsidian/brain/pesquisas/ponte_mat_cs/revisao_completa.md | f9d5fe28cce8a6de0b31f0a0ebbb4626963c6ce497be7711241dd7020e0955ba | 2026-08-11T00:00:00-03:00 |
+| PSQ-ROADMAP-RH | obsidian | research/linhagens/psq/PSQ-roadmap-rh.md | validada | obsidian/brain/pesquisas/ponte_mat_cs/roadmap_rh.md | e03c2496ae06f64b621a7f48bd2414c60643cf159fa32ba53f218d6d6bb40781 | 2026-08-11T00:00:00-03:00 |
+| PSQ-FITA-BINARIA-OBJETO-FUNDAMENTAL-V1 | obsidian | research/linhagens/psq/PSQ-fita-binaria-objeto-fundamental-v1.md | validada | obsidian/brain/pesquisas/ponte_mat_cs/teoria/fita_binaria_objeto_fundamental_v1.md | 6a6ad3184aab0acc3c70dd353c0c63a8247bf497f602233b657a56ecd81b01e2 | 2026-08-11T00:00:00-03:00 |
+| PSQ-COMPILADO-DESCOBERTAS | obsidian | research/linhagens/psq/PSQ-compilado-descobertas.md | validada | obsidian/brain/pesquisas/primos_curva_eliptica/COMPILADO_DESCOBERTAS.md | 642c80fedc9b7af5e436340db6019b832f4ba739f145d5263e0e7c689d3ac841 | 2026-08-11T00:00:00-03:00 |
+| PSQ-CONSOLIDADO-FASE7-SCHOOF | obsidian | research/linhagens/psq/PSQ-consolidado-fase7-schoof.md | validada | obsidian/brain/pesquisas/primos_curva_eliptica/CONSOLIDADO_FASE7_SCHOOF.md | 55ca0a202e68e01a4f39b4919e58fced50ce7677a7782caa13df881745060767 | 2026-08-11T00:00:00-03:00 |
+| PSQ-PREPRINT-SCHOOF-M2 | obsidian | research/linhagens/psq/PSQ-preprint-schoof-m2.md | validada | obsidian/brain/pesquisas/primos_curva_eliptica/PREPRINT_SCHOOF_M2.md | 1cb0139d06fa6aad65565262851fd03428db5a42f83925e00e4cd4b072a69bb6 | 2026-08-11T00:00:00-03:00 |
+| PSQ-R3-MOTOR-CM-E-ZEROS-SECP256K1 | obsidian | research/linhagens/psq/PSQ-r3-motor-cm-e-zeros-secp256k1.md | validada | obsidian/brain/pesquisas/primos_curva_eliptica/R3_MOTOR_CM_E_ZEROS_SECP256K1.md | 28bdb24b8435de08052dbe91b9da9da18589f2439653a67b536edb8ba2ba2a49 | 2026-08-11T00:00:00-03:00 |
+| PSQ-R3-REVIEW | obsidian | research/linhagens/psq/PSQ-r3-review.md | validada | obsidian/brain/pesquisas/primos_curva_eliptica/R3_REVIEW.md | 47ccf9ec23eb8a44a5a645fcd065a711d44ef910cc74028c1306a754dcbb48e6 | 2026-08-11T00:00:00-03:00 |
+| PSQ-R3-ZEROS-LE-12528A1 | obsidian | research/linhagens/psq/PSQ-r3-zeros-le-12528a1.md | validada | obsidian/brain/pesquisas/primos_curva_eliptica/R3_ZEROS_LE_12528a1.md | fe29a7802258657a77ac93662557b84a3096d041e646c4bb4e9fa0b917e62d35 | 2026-08-11T00:00:00-03:00 |
+| PSQ-RESULTADOS | obsidian | research/linhagens/psq/PSQ-resultados.md | validada | obsidian/brain/pesquisas/primos_curva_eliptica/RESULTADOS.md | faeb7f914b21deb82d0286245ff5ca43770c58d4e1761660a2c447b7a0665a4a | 2026-08-11T00:00:00-03:00 |
+| PSQ-PRIMOS-CURVA-ELIPTICA-RESUMO | obsidian | research/linhagens/psq/PSQ-primos-curva-eliptica-resumo.md | validada | obsidian/brain/pesquisas/primos_curva_eliptica/RESUMO.md | 6fef54fa1efe7ceb9daa8eb19f396152a72f2ba6819d166b3d76308fc3a4fa88 | 2026-08-11T00:00:00-03:00 |
+| PSQ-SINTESE-E-PROXIMOS-PASSOS | obsidian | research/linhagens/psq/PSQ-sintese-e-proximos-passos.md | validada | obsidian/brain/pesquisas/primos_curva_eliptica/SINTESE_E_PROXIMOS_PASSOS.md | 84c2fd9e2e2cd0a40cd9969a63ae3ca06b84d446d1b728f1ec3609e39a0efc36 | 2026-08-11T00:00:00-03:00 |
+| PSQ-RESULTADOS-M2-EC-2026-05-14 | obsidian | research/linhagens/psq/PSQ-resultados-m2-ec-2026-05-14.md | validada | obsidian/brain/pesquisas/primos_curva_eliptica/resultados/resultados_m2_ec_2026-05-14.md | 3bcd27e773f61a61513d76a78b0ad639e151c5a6ae16daa219c0739edc8fd9c8 | 2026-08-11T00:00:00-03:00 |
+| PSQ-RESULTADOS-M2-EC-2026-05-16 | obsidian | research/linhagens/psq/PSQ-resultados-m2-ec-2026-05-16.md | validada | obsidian/brain/pesquisas/primos_curva_eliptica/resultados/resultados_m2_ec_2026-05-16.md | 26ed0e49ac92aa1729288bbd3170e08abdc93c188f5ec87a511ca18715a4d2ae | 2026-08-11T00:00:00-03:00 |
+| PSQ-RESULTADOS-M2-EC-LOGDETREND-2026-05-17 | obsidian | research/linhagens/psq/PSQ-resultados-m2-ec-logdetrend-2026-05-17.md | validada | obsidian/brain/pesquisas/primos_curva_eliptica/resultados/resultados_m2_ec_logdetrend_2026-05-17.md | d0eaecbc0d3ef217b76c504c9edc4b7449298f9b0f2440013981a95a9eb2e3d3 | 2026-08-11T00:00:00-03:00 |
+| PSQ-RESULTADOS-M2-EC-LOGDETREND-V2-2026-05-17 | obsidian | research/linhagens/psq/PSQ-resultados-m2-ec-logdetrend-v2-2026-05-17.md | validada | obsidian/brain/pesquisas/primos_curva_eliptica/resultados/resultados_m2_ec_logdetrend_v2_2026-05-17.md | a05e0051a470d48a2ed6c5e44b0b6802a0500fad8fe10caa23a03d6fe16eda1a | 2026-08-11T00:00:00-03:00 |
+| PSQ-RESULTADOS-NP-CM-TRANSITION-2026-05-15 | obsidian | research/linhagens/psq/PSQ-resultados-np-cm-transition-2026-05-15.md | validada | obsidian/brain/pesquisas/primos_curva_eliptica/resultados/resultados_np_cm_transition_2026-05-15.md | 39a031f72f649c7a8d992218ab21f67f3b10d08b077c78e4b2bb58a78f553390 | 2026-08-11T00:00:00-03:00 |
+| PSQ-ZEROS-LE-HIPOTESE | obsidian | research/linhagens/psq/PSQ-zeros-le-hipotese.md | validada | obsidian/brain/pesquisas/primos_curva_eliptica/zeros_LE_hipotese.md | 3cc961fec1f8b28d1fa5a10b15bbdce0fa2c7ff5b715f30b5bf30beee4cfed0d | 2026-08-11T00:00:00-03:00 |
+| PSQ-18-COBERTURA-MODULAR | obsidian | research/linhagens/psq/PSQ-18-cobertura-modular.md | validada | obsidian/brain/pesquisas/primos_gaps/18_cobertura_modular.md | 80ee209d50a9df540e050a7b7db25ce1cd109ca07521571a2d19a9c75d5bc6fb | 2026-08-11T00:00:00-03:00 |
+| PSQ-BACIAS-COMPOSTAS-INDUZIDAS-POR-CRT | obsidian | research/linhagens/psq/PSQ-bacias-compostas-induzidas-por-crt.md | validada | obsidian/brain/pesquisas/primos_gaps/Bacias Compostas Induzidas por CRT.md | d0428223f6ad2dcda69d20a633f5fdf9a3e81dbfa1d598b80718e078617659a1 | 2026-08-11T00:00:00-03:00 |
+| PSQ-PRIMOS-GAPS-RESUMO | obsidian | research/linhagens/psq/PSQ-primos-gaps-resumo.md | validada | obsidian/brain/pesquisas/primos_gaps/RESUMO.md | 587bb66fe93ba780fc6ebce3ac48f44487867f49763a99bd43c983136a1bf53e | 2026-08-11T00:00:00-03:00 |
+| PSQ-PRIMOS-GAPS-CONEXAO-CRAMER-CRT | obsidian | research/linhagens/psq/PSQ-primos-gaps-conexao-cramer-crt.md | validada | obsidian/brain/pesquisas/primos_gaps/conexao_cramer_crt.md | bf77b9593619e4d02683a5f8087c19b088bd7c5ec867b668b008cbc916d48afd | 2026-08-11T00:00:00-03:00 |
+| PSQ-LOG-PESQUISA | obsidian | research/linhagens/psq/PSQ-log-pesquisa.md | validada | obsidian/brain/pesquisas/teoria_rh/LOG_PESQUISA.md | f762d212eb0ad8cb1f6f069b15504d364b52a4736e28f530af2ffee48fc30e37 | 2026-08-11T00:00:00-03:00 |
+| PSQ-TEORIA-RH-RESUMO | obsidian | research/linhagens/psq/PSQ-teoria-rh-resumo.md | validada | obsidian/brain/pesquisas/teoria_rh/RESUMO.md | 4254576d7225857d0f4533ef8e403c8680cf88cf91632bfd76dc89a842cbb7f5 | 2026-08-11T00:00:00-03:00 |
+| PSQ-APLICACOES-ELEVACAO-FRACCIONAL | obsidian | research/linhagens/psq/PSQ-aplicacoes-elevacao-fraccional.md | validada | obsidian/brain/pesquisas/teoria_rh/aplicacoes_elevacao_fraccional.md | 7bb15f1ea6b18d5c57bfa64db36e84fd7ebf29e0cc22194a0a05ca452a35d498 | 2026-08-11T00:00:00-03:00 |
+| PSQ-ARTIGO-FINAL-PRIMORIAL-DILATION | obsidian | research/linhagens/psq/PSQ-artigo-final-primorial-dilation.md | validada | obsidian/brain/pesquisas/teoria_rh/artigo_final_primorial_dilation.md | c56f85112d0464ff9459ad18da35da5118e254485bbc476cae33a44b0bc7bbc9 | 2026-08-11T00:00:00-03:00 |
+| PSQ-COMPILADO-RESULTADOS-TEORIA-RH-2026-05-15 | obsidian | research/linhagens/psq/PSQ-compilado-resultados-teoria-rh-2026-05-15.md | validada | obsidian/brain/pesquisas/teoria_rh/compilado_resultados_teoria_rh_2026-05-15.md | c13bf897bd0dacb0c77fc7b7ba13489cc64cdb9bbb50554a39263ce46ed2f5ca | 2026-08-11T00:00:00-03:00 |
+| PSQ-CONEXAO-ZETA2-ELEVACAO | obsidian | research/linhagens/psq/PSQ-conexao-zeta2-elevacao.md | validada | obsidian/brain/pesquisas/teoria_rh/conexao_zeta2_elevacao.md | 1c6133afd363e55ba8bc2f92cb9d932e1ae11832cca938a46353f3f4745a91a9 | 2026-08-11T00:00:00-03:00 |
+| PSQ-ELEVACAO-FRACCIONAL-SELBERG | obsidian | research/linhagens/psq/PSQ-elevacao-fraccional-selberg.md | validada | obsidian/brain/pesquisas/teoria_rh/elevacao_fraccional_selberg.md | f6f67def82fd64475ab00222fe6972096b6442b19bdd6418cff9aa8edbc83e35 | 2026-08-11T00:00:00-03:00 |
+| PSQ-PROVA-CK-OK | obsidian | research/linhagens/psq/PSQ-prova-ck-ok.md | validada | obsidian/brain/pesquisas/teoria_rh/prova_Ck_Ok.md | d483311883ff8517e5be98e1f53c81362b6fdb208e82263e5f26568cf3df6bff | 2026-08-11T00:00:00-03:00 |
+| PSQ-RH-C-K-SERIE | obsidian | research/linhagens/psq/PSQ-rh-c-k-serie.md | validada | obsidian/brain/pesquisas/teoria_rh/rh_C_k_serie.md | 2269762c49f7d8b73a196b0bb592e50a93cc9f2d09b2eb21bd71102f4b54316c | 2026-08-11T00:00:00-03:00 |
+| PSQ-RH-CONSTANTE-DEBRUIJN-NEWMAN | obsidian | research/linhagens/psq/PSQ-rh-constante-debruijn-newman.md | validada | obsidian/brain/pesquisas/teoria_rh/rh_constante_debruijn_newman.md | 0054ac8bb0198b50c76d306732f6304ab1e0b65a427b4f1265012e3582fd71be | 2026-08-11T00:00:00-03:00 |
+| PSQ-RH-ELEVACAO-FRACCIONAL-FASES | obsidian | research/linhagens/psq/PSQ-rh-elevacao-fraccional-fases.md | validada | obsidian/brain/pesquisas/teoria_rh/rh_elevacao_fraccional_fases.md | 40584140b5c3327e3f1f0ab3c87b6de192888407ada8f3989d787cbbb458b506 | 2026-08-11T00:00:00-03:00 |
+| PSQ-RH-LARGE-SIEVE-TENSORIAL | obsidian | research/linhagens/psq/PSQ-rh-large-sieve-tensorial.md | validada | obsidian/brain/pesquisas/teoria_rh/rh_large_sieve_tensorial.md | 7f70c7c58c4410e179196c93a05639a9ea8c66ae2063b3c9e744e4b6a0f35f87 | 2026-08-11T00:00:00-03:00 |
+| PSQ-RH-PONTO-CRITICO-FORMAL | obsidian | research/linhagens/psq/PSQ-rh-ponto-critico-formal.md | validada | obsidian/brain/pesquisas/teoria_rh/rh_ponto_critico_formal.md | 1e2162414dbab540d1fd980880699afeb9d972ea1ff52b193a902e612ce3ec5f | 2026-08-11T00:00:00-03:00 |
+| PSQ-RH-QUANTUM-PRIMORIAL-CIRCUIT | obsidian | research/linhagens/psq/PSQ-rh-quantum-primorial-circuit.md | validada | obsidian/brain/pesquisas/teoria_rh/rh_quantum_primorial_circuit.md | a2f6137033455adcff0be3fbb76979e3fcd09df97f4790e895ed332c0084c492 | 2026-08-11T00:00:00-03:00 |
+| PSQ-RH-TERMOMETRO-ESPECTRAL | obsidian | research/linhagens/psq/PSQ-rh-termometro-espectral.md | validada | obsidian/brain/pesquisas/teoria_rh/rh_termometro_espectral.md | 09fc51ac24d54c458622c67b5379a637d38fa45a3d43f90462575ffa428ee823 | 2026-08-11T00:00:00-03:00 |
+| PSQ-RH-TRACE-SELBERG-OPERADOR | obsidian | research/linhagens/psq/PSQ-rh-trace-selberg-operador.md | validada | obsidian/brain/pesquisas/teoria_rh/rh_trace_selberg_operador.md | cba590684803091a3f9b3a333b136481a715d5ad478f6fe7c29aa030fb3daf75 | 2026-08-11T00:00:00-03:00 |
+| PSQ-RH-VALORES-SUPERIORES-ZETA | obsidian | research/linhagens/psq/PSQ-rh-valores-superiores-zeta.md | validada | obsidian/brain/pesquisas/teoria_rh/rh_valores_superiores_zeta.md | 3925b20f788ab29e5bff975fc3e28b5a97868f8fd9eb40d4e803f081d5593aa4 | 2026-08-11T00:00:00-03:00 |
+| PSQ-SPRINT1-RESULTADOS-VERIFICACAO | obsidian | research/linhagens/psq/PSQ-sprint1-resultados-verificacao.md | validada | obsidian/brain/pesquisas/teoria_rh/sprint1_resultados_verificacao.md | 657f54fde6dc91e7a6e4391b8999accf5add239e44bf191d4b001d8e921d8585 | 2026-08-11T00:00:00-03:00 |
+| PSQ-TEORIA-FORTE-ELEVACAO-FRACCIONAL | obsidian | research/linhagens/psq/PSQ-teoria-forte-elevacao-fraccional.md | validada | obsidian/brain/pesquisas/teoria_rh/teoria_forte_elevacao_fraccional.md | f8ce18a66b3ca10c20d9b6cf4eae98e3904a77ecec9626e20b46e739999c59d5 | 2026-08-11T00:00:00-03:00 |
+| PSQ-UNIFORMIDADE-ELLIOTT-HALBERSTAM | obsidian | research/linhagens/psq/PSQ-uniformidade-elliott-halberstam.md | validada | obsidian/brain/pesquisas/teoria_rh/uniformidade_elliott_halberstam.md | 7a987a0eb5429886a7072563f822a0a2b4f29ba0ccc7213ead75fd0be680276e | 2026-08-11T00:00:00-03:00 |
+| PSQ-UNIFORMIDADE-TENSORIAL-VAUGHAN-README | obsidian | research/linhagens/psq/PSQ-uniformidade-tensorial-vaughan-readme.md | validada | obsidian/brain/pesquisas/uniformidade_tensorial_vaughan/README.md | a5eafb0f1509a3b22996a81b9d36c3c4fd1620be7c6e5083250ff5d4247dd3a6 | 2026-08-11T00:00:00-03:00 |
+| PSQ-UNIFORMIDADE-TENSORIAL-VAUGHAN-RESUMO | obsidian | research/linhagens/psq/PSQ-uniformidade-tensorial-vaughan-resumo.md | validada | obsidian/brain/pesquisas/uniformidade_tensorial_vaughan/RESUMO.md | a8ddd85e8a7f0a1a279a23fb5f7f95f15c2336f2ee4000d99aa3f33666f06dcb | 2026-08-11T00:00:00-03:00 |
+| PSQ-PROVA-QUARTO-MOMENTO-2026-05-14 | obsidian | research/linhagens/psq/PSQ-prova-quarto-momento-2026-05-14.md | validada | obsidian/brain/pesquisas/uniformidade_tensorial_vaughan/resultados/prova_quarto_momento_2026-05-14.md | 1810d46bed122b53fb5d481234eba3989aa1d8800eeb51f2410a1d2dd181ca15 | 2026-08-11T00:00:00-03:00 |
+| PSQ-RESULTADO-4-CAMINHOS-PROVA-CK | obsidian | research/linhagens/psq/PSQ-resultado-4-caminhos-prova-ck.md | validada | obsidian/brain/pesquisas/uniformidade_tensorial_vaughan/resultados/resultado_4_caminhos_prova_Ck.md | 4f7a5f6c59936ddb9d96ad2b93796ec6392da1ffbd9e239d155f9c62e4207d19 | 2026-08-11T00:00:00-03:00 |
+| PSQ-RESULTADO-CLT-GAUSSIANIDADE | obsidian | research/linhagens/psq/PSQ-resultado-clt-gaussianidade.md | validada | obsidian/brain/pesquisas/uniformidade_tensorial_vaughan/resultados/resultado_CLT_gaussianidade.md | 93ca24a73059840c6917f8ed39c6e94740b8c46fb4124ad84ece42b885258824 | 2026-08-11T00:00:00-03:00 |
+| PSQ-RESULTADO-CAMINHO-HIBRIDO | obsidian | research/linhagens/psq/PSQ-resultado-caminho-hibrido.md | validada | obsidian/brain/pesquisas/uniformidade_tensorial_vaughan/resultados/resultado_caminho_hibrido.md | 583fd9c169a130fe3de200cb37c2ba745a160623c4a02bad474dca18548f800f | 2026-08-11T00:00:00-03:00 |
+| PSQ-RESULTADO-CANCELAMENTO-FULL-DFT | obsidian | research/linhagens/psq/PSQ-resultado-cancelamento-full-dft.md | validada | obsidian/brain/pesquisas/uniformidade_tensorial_vaughan/resultados/resultado_cancelamento_full_dft.md | 0654439eaf15fc610ccdeb377786091730fbc0b00a556e3926eda7fbd0d60b2a | 2026-08-11T00:00:00-03:00 |
+| PSQ-RESULTADO-CK-K11-ESTABILIDADE | obsidian | research/linhagens/psq/PSQ-resultado-ck-k11-estabilidade.md | validada | obsidian/brain/pesquisas/uniformidade_tensorial_vaughan/resultados/resultado_ck_k11_estabilidade.md | 3ae0f925b268a3fe93f260419198b1ec78c91666157fdf91126c6eb658180590 | 2026-08-11T00:00:00-03:00 |
+| PSQ-RESULTADO-CONEXAO-TEORIA | obsidian | research/linhagens/psq/PSQ-resultado-conexao-teoria.md | validada | obsidian/brain/pesquisas/uniformidade_tensorial_vaughan/resultados/resultado_conexao_teoria.md | f357ee20c5e4ef92ecabf01db9b982c328f188fe0d10c6b7d3b769e588b2658c | 2026-08-11T00:00:00-03:00 |
+| PSQ-RESULTADO-DISTRIBUICAO-EXPONENCIAL | obsidian | research/linhagens/psq/PSQ-resultado-distribuicao-exponencial.md | validada | obsidian/brain/pesquisas/uniformidade_tensorial_vaughan/resultados/resultado_distribuicao_exponencial.md | e8a370654b9bfd0680914a65035998fe9b37d6bb77704f0a0e63df77169515e3 | 2026-08-11T00:00:00-03:00 |
+| PSQ-RESULTADO-INTERFERENCIA-DESTRUTIVA | obsidian | research/linhagens/psq/PSQ-resultado-interferencia-destrutiva.md | validada | obsidian/brain/pesquisas/uniformidade_tensorial_vaughan/resultados/resultado_interferencia_destrutiva.md | 1aa991db173b6cae1d6ec7e2a054d8c28ed8a752c477f9e675d92151a9504ef8 | 2026-08-11T00:00:00-03:00 |
+| PSQ-RESULTADO-LARGE-SIEVE-GRANVILLE | obsidian | research/linhagens/psq/PSQ-resultado-large-sieve-granville.md | validada | obsidian/brain/pesquisas/uniformidade_tensorial_vaughan/resultados/resultado_large_sieve_granville.md | 58b6944b3e2c543b0855587f9312685db8ba971d1cb0097348a799952d239099 | 2026-08-11T00:00:00-03:00 |
+| PSQ-RESULTADO-PROVA-RHO-NEGATIVO | obsidian | research/linhagens/psq/PSQ-resultado-prova-rho-negativo.md | validada | obsidian/brain/pesquisas/uniformidade_tensorial_vaughan/resultados/resultado_prova_rho_negativo.md | a24398c441f8e8faa4b482345659b3a6df7fad276fb828101b5ae9c1af389b64 | 2026-08-11T00:00:00-03:00 |
+| PSQ-RESULTADO-QUARTO-MOMENTO-CLT | obsidian | research/linhagens/psq/PSQ-resultado-quarto-momento-clt.md | validada | obsidian/brain/pesquisas/uniformidade_tensorial_vaughan/resultados/resultado_quarto_momento_CLT.md | fffd6ff921420ceb4b426764951e1459f46578afdc1fef0f1b28e42d1784db17 | 2026-08-11T00:00:00-03:00 |
+| PSQ-RESULTADO-SOMAS-CARACTERES-CK | obsidian | research/linhagens/psq/PSQ-resultado-somas-caracteres-ck.md | validada | obsidian/brain/pesquisas/uniformidade_tensorial_vaughan/resultados/resultado_somas_caracteres_ck.md | 326079aa41853806a366173af669594cd037224bf3c2ae0aa0cdebdedcd63cdf | 2026-08-11T00:00:00-03:00 |
+| PSQ-RESULTADO-VAUGHAN-DECOMP | obsidian | research/linhagens/psq/PSQ-resultado-vaughan-decomp.md | validada | obsidian/brain/pesquisas/uniformidade_tensorial_vaughan/resultados/resultado_vaughan_decomp.md | 5b2273aba1fd8c4a67930295c938fcf79dd1b3746244f4e9b2e1d0e9b0cc899c | 2026-08-11T00:00:00-03:00 |
+| PSQ-PROVA-RHO-NEGATIVO | obsidian | research/linhagens/psq/PSQ-prova-rho-negativo.md | validada | obsidian/brain/pesquisas/uniformidade_tensorial_vaughan/teoria/prova_rho_negativo.md | 95edb0953da7f796482eedd7a1831ca97c1f7c051bb1b67847905ceb7e52e670 | 2026-08-11T00:00:00-03:00 |
+| PSQ-TEOREMA-CANCELAMENTO-CRUZADO | obsidian | research/linhagens/psq/PSQ-teorema-cancelamento-cruzado.md | validada | obsidian/brain/pesquisas/uniformidade_tensorial_vaughan/teoria/teorema_cancelamento_cruzado.md | 14cb5ef840bb06ec1e84a653280654446d0722d60277b33982342bc32a9be4d8 | 2026-08-11T00:00:00-03:00 |
+| SHD-ORGANIZACAO-TEORIAS-V2 | obsidian | research/linhagens/shd/SHD-organizacao-teorias-v2.md | validada | obsidian/brain/shared/teorias/organizacao_teorias_v2.md | ecbe84677406e64b4d5d59c2648aa484eab16b24a422b108f4050cd2f9c34c34 | 2026-08-11T00:00:00-03:00 |
+| SHD-RESUMO | obsidian | research/linhagens/shd/SHD-resumo.md | validada | obsidian/brain/shared/teorias/RESUMO.md | ea6afe1273c7e44dc98b5dd47ed2b31c0863239549794d90a80956a08812e02a | 2026-08-11T00:00:00-03:00 |
+| SHD-CONTRIBUICOES-ORIGINAIS-V1 | obsidian | research/linhagens/shd/SHD-contribuicoes-originais-v1.md | validada | obsidian/brain/shared/teorias/contribuicoes_originais_v1.md | fefd8dadbd8ac7ced3a32ada2dbad07cb392ce8606b57418dd9d9cae6255c0ab | 2026-08-11T00:00:00-03:00 |
+| SHD-COMPILACAO-TODOS-ACHADOS | obsidian | research/linhagens/shd/SHD-compilacao-todos-achados.md | validada | obsidian/brain/shared/teorias/compilacao_todos_achados.md | cbe9e902305f1576f53864b010bd71010ed0ea6f7eed5afdf1454e701d73ca10 | 2026-08-11T00:00:00-03:00 |
+| SHD-ALGORITMO-GERACAO-LINEAR-PRIMOS | obsidian | research/linhagens/shd/SHD-algoritmo-geracao-linear-primos.md | validada | obsidian/brain/shared/teorias/algoritmo_geracao_linear_primos.md | 65588026f5c71887fb08c05da302b111d0c10105e1f399d0eb4cc8c2791c9448 | 2026-08-11T00:00:00-03:00 |
+| SHD-ALGORITMO-SEM-DIVISAO | obsidian | research/linhagens/shd/SHD-algoritmo-sem-divisao.md | validada | obsidian/brain/shared/teorias/algoritmo_sem_divisao.md | 8b04d2fe6ebc6e0fd503ae93962e0d7dee93f2b040c0794e12fc983ee1e2c29d | 2026-08-11T00:00:00-03:00 |
+| SHD-ARVORE-GENEALOGICA-11 | obsidian | research/linhagens/shd/SHD-arvore-genealogica-11.md | validada | obsidian/brain/shared/teorias/arvore_genealogica_11.md | 18f0904501ded07c8a2e3231d3649297d6fe169a3c57880d3885fe8f61cac029 | 2026-08-11T00:00:00-03:00 |
+| SHD-BINOMIO-PRIMORIAL | obsidian | research/linhagens/shd/SHD-binomio-primorial.md | validada | obsidian/brain/shared/teorias/binomio_primorial.md | 92403611759c92e0d12087637a2596dd19fc435abe5efc3323f35ad1a328f55c | 2026-08-11T00:00:00-03:00 |
+| SHD-DOMINIOS-PRIMORIAIS-V2 | obsidian | research/linhagens/shd/SHD-dominios-primoriais-v2.md | validada | obsidian/brain/shared/teorias/dominios_primoriais_v2.md | 5fa7c076068f29a81667a35efba11144edeb14dd8739a7b828729769c3e9d10e | 2026-08-11T00:00:00-03:00 |
+| SHD-DNA-PRIMORIAL-TABELA4-V2 | obsidian | research/linhagens/shd/SHD-dna-primorial-tabela4-v2.md | validada | obsidian/brain/shared/teorias/dna_primorial_tabela4_v2.md | c5bde4a0ab60a6229d92229740beb4e089209fb228f28aac77cae7b049236931 | 2026-08-11T00:00:00-03:00 |
+| SHD-SERIE-GEOMETRICA-PRIMORIAL-V3 | obsidian | research/linhagens/shd/SHD-serie-geometrica-primorial-v3.md | validada | obsidian/brain/shared/teorias/serie_geometrica_primorial_v3.md | 1778b94a2c91630f4e776b2c5f6d12f63099af0737bb9242f7af4ad5a9bceaf5 | 2026-08-11T00:00:00-03:00 |
+| SHD-FITA-BINARIA-OBJETO-FUNDAMENTAL-V1 | obsidian | research/linhagens/shd/SHD-fita-binaria-objeto-fundamental-v1.md | validada | obsidian/brain/shared/teorias/fita_binaria_objeto_fundamental_v1.md | 6a6ad3184aab0acc3c70dd353c0c63a8247bf497f602233b657a56ecd81b01e2 | 2026-08-11T00:00:00-03:00 |
+| SHD-DUALIDADE-INTEIROS-PRIMOS | obsidian | research/linhagens/shd/SHD-dualidade-inteiros-primos.md | validada | obsidian/brain/shared/teorias/dualidade_inteiros_primos.md | 5d4976f783216519a25195ec6ece720642682ea0d11c6ca772caf63e149d50fb | 2026-08-11T00:00:00-03:00 |
+| SHD-DUAS-FORCAS-PADRAO-N | obsidian | research/linhagens/shd/SHD-duas-forcas-padrao-n.md | validada | obsidian/brain/shared/teorias/duas_forcas_padrao_N.md | 99a0fdaa2a4b4060ae9fd5133349d8c5887d83ab8c1dcf49ee00ae09a0b732a1 | 2026-08-11T00:00:00-03:00 |
+| SHD-EXTRAPOLACOES-RESULTADOS | obsidian | research/linhagens/shd/SHD-extrapolacoes-resultados.md | validada | obsidian/brain/shared/teorias/extrapolacoes_resultados.md | bacb4b429ab89864c4f98ea0fd46e9b4138e7c8b072ad4ce0cc7361d10310812 | 2026-08-11T00:00:00-03:00 |
+| SHD-FATORACAO-SISTEMA-BOOLEANO-GF2 | obsidian | research/linhagens/shd/SHD-fatoracao-sistema-booleano-gf2.md | validada | obsidian/brain/shared/teorias/fatoracao_sistema_booleano_gf2.md | 0b6a725f95a1e0e26ca4ee0082db570172c2514760abcda4ccbf2d1c15e62688 | 2026-08-11T00:00:00-03:00 |
+| SHD-FORMULA-CONEXAO-PRIMOS | obsidian | research/linhagens/shd/SHD-formula-conexao-primos.md | validada | obsidian/brain/shared/teorias/formula_conexao_primos.md | 523f8d3080c91adf07be952a29fc8c1430dab7af8c506435d3c676ee813c1d4e | 2026-08-11T00:00:00-03:00 |
+| SHD-FORMULA-PARA-PRIMOS | obsidian | research/linhagens/shd/SHD-formula-para-primos.md | validada | obsidian/brain/shared/teorias/formula_para_primos.md | 10c3099cae386a3bb1e9760a54b1f363d6d818452aa5f38ae0517c3c610e3806 | 2026-08-11T00:00:00-03:00 |
+| SHD-FORMULAS-BASES-PRIMORIAIS | obsidian | research/linhagens/shd/SHD-formulas-bases-primoriais.md | validada | obsidian/brain/shared/teorias/formulas_bases_primoriais.md | a02f7757a98f737c4d53310e87203d2048f6ccd8e7f6b5aa134e31fadfb56682 | 2026-08-11T00:00:00-03:00 |
+| SHD-IMPLICACOES-TEORIA-PRIMOS | obsidian | research/linhagens/shd/SHD-implicacoes-teoria-primos.md | validada | obsidian/brain/shared/teorias/implicacoes_teoria_primos.md | 3028b050741f3a457b85ccf5f56ef8debd514ccd895d1dab6f9c5bbabac7370b | 2026-08-11T00:00:00-03:00 |
+| SHD-LEGENDRE-ANOMALY | obsidian | research/linhagens/shd/SHD-legendre-anomaly.md | validada | obsidian/brain/shared/teorias/legendre_anomaly.md | e91877bc3312243c326323730b5eb0441bb7ae901f6c1a7efc8be0cd1a7bcc57 | 2026-08-11T00:00:00-03:00 |
+| SHD-LICOES-GNFS-MATRIOSKA | obsidian | research/linhagens/shd/SHD-licoes-gnfs-matrioska.md | validada | obsidian/brain/shared/teorias/licoes_gnfs_matrioska.md | a2744bad540264904d09240a313f50701bd05f0f47209e92a48793c93e0ddac5 | 2026-08-11T00:00:00-03:00 |
+| SHD-PREDICAO-SPF-CRT | obsidian | research/linhagens/shd/SHD-predicao-spf-crt.md | validada | obsidian/brain/shared/teorias/predicao_spf_crt.md | 1191f20e8be926963d9ea872423934ed9e1c8adf698aa871adb3c7b8f01e4879 | 2026-08-11T00:00:00-03:00 |
+| SHD-QUADRADOS-PRIMORIAL | obsidian | research/linhagens/shd/SHD-quadrados-primorial.md | validada | obsidian/brain/shared/teorias/quadrados_primorial.md | 04b432c514774024b40bc3ea12dfa6aa998575865a29877797d1898e3d8a21fc | 2026-08-11T00:00:00-03:00 |
+| SHD-SISTEMA-COORDENADAS-PRIMORIAL | obsidian | research/linhagens/shd/SHD-sistema-coordenadas-primorial.md | validada | obsidian/brain/shared/teorias/sistema_coordenadas_primorial.md | c3223bf3dbac32f212ab717fff77ee7e6347fd8a09713335bac7e6cd1a8f8723 | 2026-08-11T00:00:00-03:00 |
+| SHD-SPOKE-BIT-ORIGINAL | obsidian | research/linhagens/shd/SHD-spoke-bit-original.md | validada | obsidian/brain/shared/teorias/spoke_bit_original.md | effadc580b0d5d4914abbdf55ea6ff6302f9c4233be0c636367f432dcbc10dbc | 2026-08-11T00:00:00-03:00 |
+| SHD-VALIDACAO-PRIMORIAL-FOURIER | obsidian | research/linhagens/shd/SHD-validacao-primorial-fourier.md | validada | obsidian/brain/shared/teorias/validacao_primorial_fourier.md | 5ef7d8f1a19a4d2cbce400bb4bb8a3bbd34d659e503b70b62bb35e39e1615e8b | 2026-08-11T00:00:00-03:00 |
+| SHD-VERIFICACOES-ZETA-COMPLETAS | obsidian | research/linhagens/shd/SHD-verificacoes-zeta-completas.md | validada | obsidian/brain/shared/teorias/verificacoes_zeta_completas.md | deac4a3fe7c8fecc34f8ce2abfc35ae67c573566059cb5f6f3591060c1ab96f8 | 2026-08-11T00:00:00-03:00 |
+| SHD-BASE-DE-TUDO-HARMONICA-PRIMOS | obsidian | research/linhagens/shd/SHD-base-de-tudo-harmonica-primos.md | validada | obsidian/brain/shared/teorias/legado/fundamentos/base_de_tudo_harmonica_primos.md | bfd97496a219c9b69ebc0dafc9c2fe5820682bff9d6e301f2e1f02a8869abbcf | 2026-08-11T00:00:00-03:00 |
+| SHD-ODOMETRO-SEGMENTADO | obsidian | research/linhagens/shd/SHD-odometro-segmentado.md | validada | obsidian/brain/shared/algoritmos/odometro_segmentado.md | 78a3e13b43078436074955716d88b6a57285d6777ce661b682257f460eaccf6e | 2026-08-11T00:00:00-03:00 |
+| SHD-DIAGNOSTICO-CASCATA | obsidian | research/linhagens/shd/SHD-diagnostico-cascata.md | validada | obsidian/brain/shared/algoritmos/em_validacao_2/diagnostico_cascata.md | c80e583ccd28e63d56b73e7f5d2c75a8d5a2ae3387ae7752dfbc71ccf6402681 | 2026-08-11T00:00:00-03:00 |
+| SHD-AVALANCHE-ANALITICA-EXPLICACAO | obsidian | research/linhagens/shd/SHD-avalanche-analitica-explicacao.md | validada | obsidian/brain/shared/algoritmos/em_validacao_3/avalanche_analitica_explicacao.md | f5efefb2715fce512e86559346eb4f4d065398b27488ff56872b181e1d41b198 | 2026-08-11T00:00:00-03:00 |
+| SHD-A004080-NUMEROS-HARMONICOS | obsidian | research/linhagens/shd/SHD-a004080-numeros-harmonicos.md | validada | obsidian/brain/shared/referencias/A004080_numeros_harmonicos.md | 32f745e0460ed50e75ed6d858bc892ad64375d34307f4cd39c6df102666b1192 | 2026-08-11T00:00:00-03:00 |
+| SHD-FATORACAO-HIBRIDA-CRT-VS-SIEVE | obsidian | research/linhagens/shd/SHD-fatoracao-hibrida-crt-vs-sieve.md | validada | obsidian/brain/shared/referencias/fatoracao_hibrida_crt_vs_sieve.md | 5d3fef5711b748d4451613fcda0149bcc0ffc13f9ca0c587a9d3f12b4c41ae7a | 2026-08-11T00:00:00-03:00 |
+| SHD-REFERENCIAS | obsidian | research/linhagens/shd/SHD-referencias.md | validada | obsidian/brain/shared/referencias/referencias.md | 64ed2a4fb093c442a59825aa4f0d48b8d281f749e84ae1ec336a7ebb30691e53 | 2026-08-11T00:00:00-03:00 |
+| PRP-PROPOSTAS-P-016-RETRATACAO-C7-GATE-TAUTOLOGIA-PROPOSTA | obsidian | research/linhagens/prp/PRP-propostas-p-016-retratacao-c7-gate-tautologia-proposta.md | validada | obsidian/brain/propostas/P-016_retratacao_c7_gate_tautologia/PROPOSTA.md | eabcb3612234aea549c3ab8f9220557b55fab31d59344d2c9fdde706189f32b9 | 2026-08-11T00:00:00-03:00 |
+| PRP-PROPOSTAS-P-017-RETRATACAO-PREPRINT-COORDENADAS-PRIMORIAIS-PROPOSTA | obsidian | research/linhagens/prp/PRP-propostas-p-017-retratacao-preprint-coordenadas-primoriais-proposta.md | validada | obsidian/brain/propostas/P-017_retratacao_preprint_coordenadas_primoriais/PROPOSTA.md | 5a55516495610475b64d01d4ad5257d167111c508feec13ad9ce8fb6c6b647f0 | 2026-08-11T00:00:00-03:00 |
+| PRP-PROPOSTAS-P-018-HIGIENE-RETROATIVA-R05-R06-PROPOSTA | obsidian | research/linhagens/prp/PRP-propostas-p-018-higiene-retroativa-r05-r06-proposta.md | validada | obsidian/brain/propostas/P-018_higiene_retroativa_R05_R06/PROPOSTA.md | a81b626ebeddec471fad0bc812d9f08b089f384d56affee66544e304906dcae7 | 2026-08-11T00:00:00-03:00 |
+| PRP-RELATORIO-FINAL | obsidian | research/linhagens/prp/PRP-relatorio-final.md | validada | obsidian/brain/propostas_arquivadas/P-003_investigacao_ecdlp_orbita/RELATORIO_FINAL.md | 6f7e2c27b47d8e3918b22376cac33ad16d5dcac7d2cc1c33f767e6b6225fc2e3 | 2026-08-11T00:00:00-03:00 |
+| PRP-V58-MOTOR-COMPLETO | obsidian | research/linhagens/prp/PRP-v58-motor-completo.md | validada | obsidian/brain/propostas_arquivadas/P-004_motor_v58_estado_atual/V58_MOTOR_COMPLETO.md | 68a0e3602290f135a08fa3c254a246061ffd21c79475d1f99cdb620441538855 | 2026-08-11T00:00:00-03:00 |
+| PRP-V58-VALIDATION-REPORT | obsidian | research/linhagens/prp/PRP-v58-validation-report.md | validada | obsidian/brain/propostas_arquivadas/P-004_motor_v58_estado_atual/v58_validation_report.md | d12115fb73f4af0f76f960221d9e8dec0501baa357eb1a85c6a506ba3736a319 | 2026-08-11T00:00:00-03:00 |
+| PRP-PROPOSTA-PROVA | obsidian | research/linhagens/prp/PRP-proposta-prova.md | validada | obsidian/brain/propostas_arquivadas/P-006_generalizacao_espectral_gauss/PROPOSTA_PROVA.md | b679a47d949d6fbcaf670b77b8152c20d30f7945163bdafd9c010cf2c1143d2f | 2026-08-11T00:00:00-03:00 |
+| PRP-PROPOSTAS-ARQUIVADAS-P-008-DENSIDADE-NULA-MULTIDIMENSIONAL-PROPOSTA | obsidian | research/linhagens/prp/PRP-propostas-arquivadas-p-008-densidade-nula-multidimensional-proposta.md | validada | obsidian/brain/propostas_arquivadas/P-008_densidade_nula_multidimensional/PROPOSTA.md | be2232d9a9a42cfd7574d742f0536d4188d6842b5d7c6ee327746d8c0c359e5f | 2026-08-11T00:00:00-03:00 |
+| PRP-PROPOSTAS-ARQUIVADAS-P-009-HECKE-EISENSTEIN-M2-SCALE10-PROPOSTA | obsidian | research/linhagens/prp/PRP-propostas-arquivadas-p-009-hecke-eisenstein-m2-scale10-proposta.md | validada | obsidian/brain/propostas_arquivadas/P-009_hecke_eisenstein_m2_scale10/PROPOSTA.md | 2931559a0023d787d58e9b9e130eda5d656472912fcf87c3989a715cc5d40b5d | 2026-08-11T00:00:00-03:00 |
+| PRP-PROPOSTAS-ARQUIVADAS-P-012-KUMMER-CARRIES-FATORACAO-BIPARTIDA-PROPOSTA | obsidian | research/linhagens/prp/PRP-propostas-arquivadas-p-012-kummer-carries-fatoracao-bipartida-proposta.md | validada | obsidian/brain/propostas_arquivadas/P-012_kummer_carries_fatoracao_bipartida/PROPOSTA.md | 3c27edfa8cd1d5ed4cb628a2b12d5ce7a27aee0e461b3e533927dbe93434e13b | 2026-08-11T00:00:00-03:00 |
+| PRP-PROPOSTAS-ARQUIVADAS-P-014-PONTE-BTT-CIRCULARIDADE-PROPOSTA | obsidian | research/linhagens/prp/PRP-propostas-arquivadas-p-014-ponte-btt-circularidade-proposta.md | validada | obsidian/brain/propostas_arquivadas/P-014_ponte_btt_circularidade/PROPOSTA.md | 1e21583d08e64079bb4651f025525d873039e70bf115a0e9c793ef4c7e979e20 | 2026-08-11T00:00:00-03:00 |
+| PRP-PROPOSTAS-ARQUIVADAS-P-015-CORRECAO-C044-GAMMA-NICOLAS-PROPOSTA | obsidian | research/linhagens/prp/PRP-propostas-arquivadas-p-015-correcao-c044-gamma-nicolas-proposta.md | validada | obsidian/brain/propostas_arquivadas/P-015_correcao_C044_gamma_nicolas/PROPOSTA.md | a57a5a6174ac6d0c7a4885b37fc6c55cad8812c0b69e146c2db2a3919c8a0392 | 2026-08-11T00:00:00-03:00 |
+| CCL-DOMINIO-FATORIAL-BETA | obsidian | research/linhagens/ccl/CCL-dominio-fatorial-beta.md | validada | obsidian/brain/concluidas/dominios_primoriais_amplos/documentos/00_taxonomia/dominio_fatorial_beta.md | 7e87094cc83bbd70e7eb60cdc289616c39f64961a3c3277e88291b48506725f9 | 2026-08-11T00:00:00-03:00 |
+| CCL-TAXONOMIA-PRIMALIDADE-COMPOSICAO-V1 | obsidian | research/linhagens/ccl/CCL-taxonomia-primalidade-composicao-v1.md | validada | obsidian/brain/concluidas/dominios_primoriais_amplos/documentos/00_taxonomia/taxonomia_primalidade_composicao_v1.md | c47dc76ae3715d6c89117be16f03abe1cd94fa2a964cd169eaa7aa1fc14f7065 | 2026-08-11T00:00:00-03:00 |
+| CCL-REANALISE-ELEVACOES-DOMINIOS-ZETA-V1 | obsidian | research/linhagens/ccl/CCL-reanalise-elevacoes-dominios-zeta-v1.md | validada | obsidian/brain/concluidas/dominios_primoriais_amplos/documentos/10_elevacoes_zeta/reanalise_elevacoes_dominios_zeta_v1.md | 2a53ae9e2c3a5cfd08e9b4acedc1e0378ec9996b4651436ecaf6778186f68457 | 2026-08-11T00:00:00-03:00 |
+| CCL-REAVALIACAO-ZETA3-M2310-FUNDO-SQUAREFREE-V1 | obsidian | research/linhagens/ccl/CCL-reavaliacao-zeta3-m2310-fundo-squarefree-v1.md | validada | obsidian/brain/concluidas/dominios_primoriais_amplos/documentos/10_elevacoes_zeta/reavaliacao_zeta3_m2310_fundo_squarefree_v1.md | 483f34849b9f631690e9db2f0a4b79de56ecf749a3f8289edf02a79cc26aa23d | 2026-08-11T00:00:00-03:00 |
+| CCL-TOPO-CUBICO-ZETA3-V1 | obsidian | research/linhagens/ccl/CCL-topo-cubico-zeta3-v1.md | validada | obsidian/brain/concluidas/dominios_primoriais_amplos/documentos/10_elevacoes_zeta/topo_cubico_zeta3_v1.md | 6a73bf4b6458a25f1031ca98f55cc29670fa20b20f68e5f637e890c6003878bc | 2026-08-11T00:00:00-03:00 |
+| CCL-AJUSTE-SUPORTE-ADAPTATIVO-ZETA3-V1 | obsidian | research/linhagens/ccl/CCL-ajuste-suporte-adaptativo-zeta3-v1.md | validada | obsidian/brain/concluidas/dominios_primoriais_amplos/documentos/20_comparativos_validacoes/ajuste_suporte_adaptativo_zeta3_v1.md | 9af44de1cb5bc5751d02146a3230b4d5c35140ee32a8109f6fc8a9260395640d | 2026-08-11T00:00:00-03:00 |
+| CCL-COMPARATIVO-CUBICA-PROPRIA-DOMINIOS-V1 | obsidian | research/linhagens/ccl/CCL-comparativo-cubica-propria-dominios-v1.md | validada | obsidian/brain/concluidas/dominios_primoriais_amplos/documentos/20_comparativos_validacoes/comparativo_cubica_propria_dominios_v1.md | ad8636c5f7b9eadd0b4d4b91db0dc92d0876173c025c3b7814829ee02361c97d | 2026-08-11T00:00:00-03:00 |
+| CCL-EXTRAPOLACAO-CONTROLES-ZETA3-V1 | obsidian | research/linhagens/ccl/CCL-extrapolacao-controles-zeta3-v1.md | validada | obsidian/brain/concluidas/dominios_primoriais_amplos/documentos/20_comparativos_validacoes/extrapolacao_controles_zeta3_v1.md | adf14c9fc9bd3e25124c0eaf04072c73dd4254150c83bcca7f932511a6b85f85 | 2026-08-11T00:00:00-03:00 |
+| CCL-KFOLD-BOLHAS-CUBICA-PROPRIA-V1 | obsidian | research/linhagens/ccl/CCL-kfold-bolhas-cubica-propria-v1.md | validada | obsidian/brain/concluidas/dominios_primoriais_amplos/documentos/20_comparativos_validacoes/kfold_bolhas_cubica_propria_v1.md | c94b33b23a9b7c92b0f7c74a81dcf741cc97c0e9b3a9b43ac5adbf1150f3a79e | 2026-08-11T00:00:00-03:00 |
+| CCL-KFOLD-INTERNO-BOLHA200-CUBICA-V1 | obsidian | research/linhagens/ccl/CCL-kfold-interno-bolha200-cubica-v1.md | validada | obsidian/brain/concluidas/dominios_primoriais_amplos/documentos/20_comparativos_validacoes/kfold_interno_bolha200_cubica_v1.md | 65de65b8061c1b57f4acb550569a68643c0b51d1c57b815d0ecd38efa6ea2331 | 2026-08-11T00:00:00-03:00 |
+| CCL-FRONTEIRA-M30030-COFACTOR-V1 | obsidian | research/linhagens/ccl/CCL-fronteira-m30030-cofactor-v1.md | validada | obsidian/brain/concluidas/dominios_primoriais_amplos/documentos/30_fronteira_cofactor/fronteira_m30030_cofactor_v1.md | c2156c2f46e445a3b06646e470643e76e6b518305c1aabb38081c809759c06c4 | 2026-08-11T00:00:00-03:00 |
+| CCL-MAPA-CLASSES-QUADRATICAS-COFACTOR-M2310-V1 | obsidian | research/linhagens/ccl/CCL-mapa-classes-quadraticas-cofactor-m2310-v1.md | validada | obsidian/brain/concluidas/dominios_primoriais_amplos/documentos/30_fronteira_cofactor/mapa_classes_quadraticas_cofactor_m2310_v1.md | 97a073c457b4cee659ca94a582a58e808641ade106b0c43942ef97624118c159 | 2026-08-11T00:00:00-03:00 |
+| CCL-PORQUE-QUADRATICO-M2310-ZETA3-V1 | obsidian | research/linhagens/ccl/CCL-porque-quadratico-m2310-zeta3-v1.md | validada | obsidian/brain/concluidas/dominios_primoriais_amplos/documentos/30_fronteira_cofactor/porque_quadratico_m2310_zeta3_v1.md | 1905abb97b7105cf2590396e8f60878342a4a5eabb3995672b0eb1b89aad3a62 | 2026-08-11T00:00:00-03:00 |
+| CCL-REAVALIACAO-M2310-FUNDO-SQUAREFREE-V1 | obsidian | research/linhagens/ccl/CCL-reavaliacao-m2310-fundo-squarefree-v1.md | validada | obsidian/brain/concluidas/dominios_primoriais_amplos/documentos/30_fronteira_cofactor/reavaliacao_m2310_fundo_squarefree_v1.md | 97ad1eba84ede02a8f734ea06b77cf0cc17e120b11b096ed281cc3050acc2c9f | 2026-08-11T00:00:00-03:00 |
+| CCL-INDICE-PESQUISA | obsidian | research/linhagens/ccl/CCL-indice-pesquisa.md | validada | obsidian/brain/concluidas/dominios_primoriais_amplos/INDICE_PESQUISA.md | 2edb8a2d6dc0384cb74cd4cd14c34896f4edc628d5a7813ff908ba4335ada431 | 2026-08-11T00:00:00-03:00 |
+| CCL-PESQUISA | obsidian | research/linhagens/ccl/CCL-pesquisa.md | validada | obsidian/brain/concluidas/dominios_primoriais_amplos/PESQUISA.md | 74983e3b1f0015914ffdd8e723cb8e1bca280acaf98681a5fb23bc6f053db0b0 | 2026-08-11T00:00:00-03:00 |
+| CCL-ORGANIZACAO-DOMINIOS-V1 | obsidian | research/linhagens/ccl/CCL-organizacao-dominios-v1.md | validada | obsidian/brain/concluidas/dominios_primoriais_amplos/documentos/90_decisoes/organizacao_dominios_v1.md | dbe864a170e45141062f5e2d18076ac79435fb6f0220bfdb3d2e384d1ffc8599 | 2026-08-11T00:00:00-03:00 |
+| CCL-PRIORIDADES-DOMINIOS-V2 | obsidian | research/linhagens/ccl/CCL-prioridades-dominios-v2.md | validada | obsidian/brain/concluidas/dominios_primoriais_amplos/documentos/90_decisoes/prioridades_dominios_v2.md | b9982e7808129261152e747977f63b661f22c94ea21b3f4461f6ada489cd1ccd | 2026-08-11T00:00:00-03:00 |
+| CCL-RELACAO-DOMINIOS-PRIMORIAIS-V2-COM-AMPLOS-V1 | obsidian | research/linhagens/ccl/CCL-relacao-dominios-primoriais-v2-com-amplos-v1.md | validada | obsidian/brain/concluidas/dominios_primoriais_amplos/documentos/90_decisoes/relacao_dominios_primoriais_v2_com_amplos_v1.md | 7c61d625cb47fd9e135d4aea060a9f66b29eb3969b85ec2033e72b3137b9a85a | 2026-08-11T00:00:00-03:00 |
+| CCL-DOMINIOS-PRIMORIAIS-AMPLOS-DOCUMENTOS-40-ESTRUTURA-NATURAL-COMPARACAO- | obsidian | research/linhagens/ccl/CCL-dominios-primoriais-amplos-documentos-40-estrutura-natural-comparacao-.md | validada | obsidian/brain/concluidas/dominios_primoriais_amplos/documentos/40_estrutura_natural/comparacao_relaxamento_squarefree_q210_q2310_q30030_v1.md | c641bda10cd5db525c7774e5ab7c41fef87154772ad5fc9a6e67f8dd4e47e548 | 2026-08-11T00:00:00-03:00 |
+| CCL-COMPATIBILIDADE-PRIMOS-PI2-V1 | obsidian | research/linhagens/ccl/CCL-compatibilidade-primos-pi2-v1.md | validada | obsidian/brain/concluidas/dominios_primoriais_amplos/documentos/40_estrutura_natural/compatibilidade_primos_pi2_v1.md | 44ec9c725680a1eb0eac3b23035d1b31bebb50d5dd2152dcbe68313c0ac6e1ca | 2026-08-11T00:00:00-03:00 |
+| CCL-EXPLICACAO-RESIDUAL-RESTANTE-V1 | obsidian | research/linhagens/ccl/CCL-explicacao-residual-restante-v1.md | validada | obsidian/brain/concluidas/dominios_primoriais_amplos/documentos/40_estrutura_natural/explicacao_residual_restante_v1.md | 3e27031e97b632e224ef295098e0610ced8d26eb1f4dab97e8ae287f895ec9a1 | 2026-08-11T00:00:00-03:00 |
+| CCL-HIERARQUIA-NATURAL-DOMINIOS-MISTOS-V1 | obsidian | research/linhagens/ccl/CCL-hierarquia-natural-dominios-mistos-v1.md | validada | obsidian/brain/concluidas/dominios_primoriais_amplos/documentos/40_estrutura_natural/hierarquia_natural_dominios_mistos_v1.md | 8c6bd31d690e4b07d3245009fc183bc98ddc79e95e6e30d63b090fe8b6c24398 | 2026-08-11T00:00:00-03:00 |
+| CCL-HOLDOUT-Q2-COFACTOR-COM-CONTROLES-V1 | obsidian | research/linhagens/ccl/CCL-holdout-q2-cofactor-com-controles-v1.md | validada | obsidian/brain/concluidas/dominios_primoriais_amplos/documentos/40_estrutura_natural/holdout_q2_cofactor_com_controles_v1.md | c1efe47cfb66367f3f9cde719109679e3885ae4eb173e7f0c00184493250c7dc | 2026-08-11T00:00:00-03:00 |
+| CCL-INTEGRACAO-SQUAREFREE-Q2310-Q30030-V1 | obsidian | research/linhagens/ccl/CCL-integracao-squarefree-q2310-q30030-v1.md | validada | obsidian/brain/concluidas/dominios_primoriais_amplos/documentos/40_estrutura_natural/integracao_squarefree_q2310_q30030_v1.md | 021bdcdc46251033bc9375fe4adb2feb4cfec0f9760f1dde1d6e6bb5e53c2c6a | 2026-08-11T00:00:00-03:00 |
+| CCL-LUPA-Q30030-CANDIDATAS-V1 | obsidian | research/linhagens/ccl/CCL-lupa-q30030-candidatas-v1.md | validada | obsidian/brain/concluidas/dominios_primoriais_amplos/documentos/40_estrutura_natural/lupa_q30030_candidatas_v1.md | c9a1e2329ce69a5c5576651b4749cad73609c111fc5a45925ec2f3569c64e2f8 | 2026-08-11T00:00:00-03:00 |
+| CCL-MICROASSINATURAS-Q2310-V1 | obsidian | research/linhagens/ccl/CCL-microassinaturas-q2310-v1.md | validada | obsidian/brain/concluidas/dominios_primoriais_amplos/documentos/40_estrutura_natural/microassinaturas_q2310_v1.md | 316e6578ee98a4c4dc570dba7124f18e01db82f6da80f36df3aa0b66777e9b73 | 2026-08-11T00:00:00-03:00 |
+| CCL-RELAXAMENTO-SQUAREFREE-Q2310-V1 | obsidian | research/linhagens/ccl/CCL-relaxamento-squarefree-q2310-v1.md | validada | obsidian/brain/concluidas/dominios_primoriais_amplos/documentos/40_estrutura_natural/relaxamento_squarefree_q2310_v1.md | 508799393e611908da066f49716158bafe4b621a72caf0d4ff46f441d3e99e9d | 2026-08-11T00:00:00-03:00 |
+| CCL-RESIDUAL-CORRIGIDO-P2-CONDICIONADO-V1 | obsidian | research/linhagens/ccl/CCL-residual-corrigido-p2-condicionado-v1.md | validada | obsidian/brain/concluidas/dominios_primoriais_amplos/documentos/40_estrutura_natural/residual_corrigido_p2_condicionado_v1.md | 7176f361e5bd3f1b77e1f062ec6c971b7a2e4e809de8bce29cadcaef12b451a0 | 2026-08-11T00:00:00-03:00 |
+| CCL-RESIDUAL-CORRIGIDO-P2-V1 | obsidian | research/linhagens/ccl/CCL-residual-corrigido-p2-v1.md | validada | obsidian/brain/concluidas/dominios_primoriais_amplos/documentos/40_estrutura_natural/residual_corrigido_p2_v1.md | 74a443e9d559a44c77c8ee9902a135a4f6eda2bb15bc0c9a250b63bc8284a247 | 2026-08-11T00:00:00-03:00 |
+| CCL-RESIDUAL-P2-FEATURES-POR-CLASSE-BETA | obsidian | research/linhagens/ccl/CCL-residual-p2-features-por-classe-beta.md | validada | obsidian/brain/concluidas/dominios_primoriais_amplos/documentos/40_estrutura_natural/residual_p2_features_por_classe_beta.md | 0276571fec298ec73a03d8fcf1227b329a70431142be68c6022de70f689544ca | 2026-08-11T00:00:00-03:00 |
+| CCL-RESPOSTA-QUADRATICA-PRIMOS-V1 | obsidian | research/linhagens/ccl/CCL-resposta-quadratica-primos-v1.md | validada | obsidian/brain/concluidas/dominios_primoriais_amplos/documentos/40_estrutura_natural/resposta_quadratica_primos_v1.md | a7b177f900bd11c64a170af15b7137fcb5c17f67567432a70733db19a2935438 | 2026-08-11T00:00:00-03:00 |
+| CCL-AJUSTE-SUPORTE-ADAPTATIVO-ZETA3-W8-2026-05-08 | obsidian | research/linhagens/ccl/CCL-ajuste-suporte-adaptativo-zeta3-w8-2026-05-08.md | validada | obsidian/brain/concluidas/dominios_primoriais_amplos/resultados/ajuste_suporte_adaptativo_zeta3_W8_2026-05-08.md | afb0c4a9f0d64409fe39c7a8814b9ead0be0bdfc6a29204dd568393923a99dc3 | 2026-08-11T00:00:00-03:00 |
+| CCL-ATLAS-INICIAL-N1000000-2026-05-08 | obsidian | research/linhagens/ccl/CCL-atlas-inicial-n1000000-2026-05-08.md | validada | obsidian/brain/concluidas/dominios_primoriais_amplos/resultados/atlas_inicial_N1000000_2026-05-08.md | dcec684d5f7378101658bc1bef0690068a40f8d54279009cb6db83e66ba88559 | 2026-08-11T00:00:00-03:00 |
+| CCL-CLASSIFICADOR-PORTAIS-HOLDOUT-TRAIN5000000-TEST100 | obsidian | research/linhagens/ccl/CCL-classificador-portais-holdout-train5000000-test100.md | validada | obsidian/brain/concluidas/dominios_primoriais_amplos/resultados/classificador_portais_holdout_train5000000_test10000000_2026-05-08.md | 841012445a75dbd3264ca71c953f7c5a2094151a4aac694f5d49ab4b3d323d8b | 2026-08-11T00:00:00-03:00 |
+| CCL-DOMINIOS-PRIMORIAIS-AMPLOS-RESULTADOS-COMPARACAO-RELAXAMENTO-SQUAREFRE | obsidian | research/linhagens/ccl/CCL-dominios-primoriais-amplos-resultados-comparacao-relaxamento-squarefre.md | validada | obsidian/brain/concluidas/dominios_primoriais_amplos/resultados/comparacao_relaxamento_squarefree_q210_q2310_q30030_2026-05-10.md | 345a34d45d2e971354e4e750905bdf710263977e2bef688b497514be78aaa3f5 | 2026-08-11T00:00:00-03:00 |
+| CCL-COMPARATIVO-CUBICA-PROPRIA-DOMINIOS-MAX10000000-20 | obsidian | research/linhagens/ccl/CCL-comparativo-cubica-propria-dominios-max10000000-20.md | validada | obsidian/brain/concluidas/dominios_primoriais_amplos/resultados/comparativo_cubica_propria_dominios_MAX10000000_2026-05-08.md | 5ab08ad832bda758282d442d5da3b7bcb9188ea9e7440fb3f48f6cc358f2256b | 2026-08-11T00:00:00-03:00 |
+| CCL-COMPATIBILIDADE-PRIMOS-PI2-2026-05-09 | obsidian | research/linhagens/ccl/CCL-compatibilidade-primos-pi2-2026-05-09.md | validada | obsidian/brain/concluidas/dominios_primoriais_amplos/resultados/compatibilidade_primos_pi2_2026-05-09.md | 53e5b7345995b2f5d08a64f663cf08df8232be6c6345fe1313d70fc75ecc698b | 2026-08-11T00:00:00-03:00 |
+| CCL-CRUZAMENTO-QUADRATICO-PRODUTO-N10000000-2026-05-08 | obsidian | research/linhagens/ccl/CCL-cruzamento-quadratico-produto-n10000000-2026-05-08.md | validada | obsidian/brain/concluidas/dominios_primoriais_amplos/resultados/cruzamento_quadratico_produto_N10000000_2026-05-08.md | 45f1bf929c9d3d29695ceb03b8c958787707ade00049a9d8ed924d3cd2aa74ff | 2026-08-11T00:00:00-03:00 |
+| CCL-CRUZAMENTO-QUADRATICO-PRODUTO-N1000000-2026-05-08 | obsidian | research/linhagens/ccl/CCL-cruzamento-quadratico-produto-n1000000-2026-05-08.md | validada | obsidian/brain/concluidas/dominios_primoriais_amplos/resultados/cruzamento_quadratico_produto_N1000000_2026-05-08.md | ec364da0cc7012bd82f7a38b45325c31c2dea7e700720c2e380b42813011d427 | 2026-08-11T00:00:00-03:00 |
+| CCL-DOMINIO-FATORIAL-2026-05-11 | obsidian | research/linhagens/ccl/CCL-dominio-fatorial-2026-05-11.md | validada | obsidian/brain/concluidas/dominios_primoriais_amplos/resultados/dominio_fatorial_2026-05-11.md | d3bf8326d8913f254818e40674b8ba5feac7d8702b9abbff093eb05c5b6adf74 | 2026-08-11T00:00:00-03:00 |
+| CCL-ELEVACAO-CUBICA-N10000000-2026-05-08 | obsidian | research/linhagens/ccl/CCL-elevacao-cubica-n10000000-2026-05-08.md | validada | obsidian/brain/concluidas/dominios_primoriais_amplos/resultados/elevacao_cubica_N10000000_2026-05-08.md | 1a5eeaa2ed5952ae911af91ab3e042a6446dfa2f6f6d15dfd59d5fc6e7a6bc2f | 2026-08-11T00:00:00-03:00 |
+| CCL-ESTABILIDADE-CRUZAMENTO-1M-10M-2026-05-08 | obsidian | research/linhagens/ccl/CCL-estabilidade-cruzamento-1m-10m-2026-05-08.md | validada | obsidian/brain/concluidas/dominios_primoriais_amplos/resultados/estabilidade_cruzamento_1M_10M_2026-05-08.md | 286a8868e1f98573cb80199f19054ba117b8f7520f092b0048c1a69de7f61d45 | 2026-08-11T00:00:00-03:00 |
+| CCL-EXTRAPOLACAO-CONTROLES-ZETA3-200-250-2026-05-08 | obsidian | research/linhagens/ccl/CCL-extrapolacao-controles-zeta3-200-250-2026-05-08.md | validada | obsidian/brain/concluidas/dominios_primoriais_amplos/resultados/extrapolacao_controles_zeta3_200_250_2026-05-08.md | 29c472ea05989d23daae582c62e321ebc81baf99520a1ea51978b1f45701c65a | 2026-08-11T00:00:00-03:00 |
+| CCL-FIBRAS-QUADRATICAS-TIPOS-N1000000-2026-05-08 | obsidian | research/linhagens/ccl/CCL-fibras-quadraticas-tipos-n1000000-2026-05-08.md | validada | obsidian/brain/concluidas/dominios_primoriais_amplos/resultados/fibras_quadraticas_tipos_N1000000_2026-05-08.md | 51688e9864c5aff4ba15eaf8e61d6b8c7313305b678ed32d9a71bbe17f51a688 | 2026-08-11T00:00:00-03:00 |
+| CCL-FRONTEIRA-M30030-COFACTOR-2026-05-09 | obsidian | research/linhagens/ccl/CCL-fronteira-m30030-cofactor-2026-05-09.md | validada | obsidian/brain/concluidas/dominios_primoriais_amplos/resultados/fronteira_m30030_cofactor_2026-05-09.md | 42b9809bd644ee35aeb4d24917775b070278c107a0ce9fc5f1d627df7c52f8f6 | 2026-08-11T00:00:00-03:00 |
+| CCL-HIERARQUIA-NATURAL-DOMINIOS-MISTOS-2026-05-10 | obsidian | research/linhagens/ccl/CCL-hierarquia-natural-dominios-mistos-2026-05-10.md | validada | obsidian/brain/concluidas/dominios_primoriais_amplos/resultados/hierarquia_natural_dominios_mistos_2026-05-10.md | f96139a59ef36dd597c70c1f4b18faf02f7819845793b6137f974a9f6288ea2f | 2026-08-11T00:00:00-03:00 |
+| CCL-HOLDOUT-Q2-COFACTOR-COM-CONTROLES-2026-05-10 | obsidian | research/linhagens/ccl/CCL-holdout-q2-cofactor-com-controles-2026-05-10.md | validada | obsidian/brain/concluidas/dominios_primoriais_amplos/resultados/holdout_q2_cofactor_com_controles_2026-05-10.md | 8e91cf7c45c5295af79e9c9b1f6046f05455d9b172d5f7dc33801fb15451c1dd | 2026-08-11T00:00:00-03:00 |
+| CCL-INTEGRACAO-SQUAREFREE-Q2310-Q30030-2026-05-09 | obsidian | research/linhagens/ccl/CCL-integracao-squarefree-q2310-q30030-2026-05-09.md | validada | obsidian/brain/concluidas/dominios_primoriais_amplos/resultados/integracao_squarefree_q2310_q30030_2026-05-09.md | e550dfd00d6734884236f8d7780729c1464dd991a7f644161b307e7888e4eaba | 2026-08-11T00:00:00-03:00 |
+| CCL-INVESTIGACAO-QUADRATICO-M2310-ZETA3-2026-05-09 | obsidian | research/linhagens/ccl/CCL-investigacao-quadratico-m2310-zeta3-2026-05-09.md | validada | obsidian/brain/concluidas/dominios_primoriais_amplos/resultados/investigacao_quadratico_m2310_zeta3_2026-05-09.md | e251e0bf6057573a3c77682d2011af60ada73721138281f39d679a6d7263829d | 2026-08-11T00:00:00-03:00 |
+| CCL-KFOLD-BOLHAS-CUBICA-PROPRIA-MAX10000000-2026-05-08 | obsidian | research/linhagens/ccl/CCL-kfold-bolhas-cubica-propria-max10000000-2026-05-08.md | validada | obsidian/brain/concluidas/dominios_primoriais_amplos/resultados/kfold_bolhas_cubica_propria_MAX10000000_2026-05-08.md | 94f180a965228744045e4759fd1cd7abfe852b3be5c80247365c53d3d683690a | 2026-08-11T00:00:00-03:00 |
+| CCL-KFOLD-INTERNO-BOLHA200-CUBICA-W8-2026-05-08 | obsidian | research/linhagens/ccl/CCL-kfold-interno-bolha200-cubica-w8-2026-05-08.md | validada | obsidian/brain/concluidas/dominios_primoriais_amplos/resultados/kfold_interno_bolha200_cubica_W8_2026-05-08.md | 7b082c05b99632127ec45a5ca8dc964c2aa2980836bc349823750533276fede8 | 2026-08-11T00:00:00-03:00 |
+| CCL-KFOLD-TEMPORAL-DOMINIOS-N10000000-B2000000-2026-05 | obsidian | research/linhagens/ccl/CCL-kfold-temporal-dominios-n10000000-b2000000-2026-05.md | validada | obsidian/brain/concluidas/dominios_primoriais_amplos/resultados/kfold_temporal_dominios_N10000000_B2000000_2026-05-08.md | a5f96da80c495b83cc92c129a4c39ed1ac308d42ff0cc848980acc84543d1bd1 | 2026-08-11T00:00:00-03:00 |
+| CCL-LUPA-Q30030-CANDIDATAS-2026-05-10 | obsidian | research/linhagens/ccl/CCL-lupa-q30030-candidatas-2026-05-10.md | validada | obsidian/brain/concluidas/dominios_primoriais_amplos/resultados/lupa_q30030_candidatas_2026-05-10.md | 1a6cc361fd971f9c3db1951043327f6f899df7488ed8b048397f6b6163f3913e | 2026-08-11T00:00:00-03:00 |
+| CCL-MAPA-CLASSES-QUADRATICAS-COFACTOR-M2310-2026-05-09 | obsidian | research/linhagens/ccl/CCL-mapa-classes-quadraticas-cofactor-m2310-2026-05-09.md | validada | obsidian/brain/concluidas/dominios_primoriais_amplos/resultados/mapa_classes_quadraticas_cofactor_m2310_2026-05-09.md | 9d6038ca21147956b817313deff332a8f9a514ba243b863f6919fc8762146294 | 2026-08-11T00:00:00-03:00 |
+| CCL-MICROASSINATURAS-Q2310-2026-05-10 | obsidian | research/linhagens/ccl/CCL-microassinaturas-q2310-2026-05-10.md | validada | obsidian/brain/concluidas/dominios_primoriais_amplos/resultados/microassinaturas_q2310_2026-05-10.md | 4cdbda9268834938ad1042e169b0e4f948da9adab0d82ba031bd02fe4d34b8a5 | 2026-08-11T00:00:00-03:00 |
+| CCL-ORGANIZACAO-DOMINIOS-2026-05-09 | obsidian | research/linhagens/ccl/CCL-organizacao-dominios-2026-05-09.md | validada | obsidian/brain/concluidas/dominios_primoriais_amplos/resultados/organizacao_dominios_2026-05-09.md | f6260db8129444004c56a387adc504442520d7e0725c51e6cc6eee81a6ef173a | 2026-08-11T00:00:00-03:00 |
+| CCL-PORQUE-QUADRATICA-CUBICA-N10000000-2026-05-08 | obsidian | research/linhagens/ccl/CCL-porque-quadratica-cubica-n10000000-2026-05-08.md | validada | obsidian/brain/concluidas/dominios_primoriais_amplos/resultados/porque_quadratica_cubica_N10000000_2026-05-08.md | c7db48cfff7f92033e8f62b3926b1ac2df6a3749bce99a915c3c584e8f44acdb | 2026-08-11T00:00:00-03:00 |
+| CCL-PRIORIDADES-DOMINIOS-V2-2026-05-09 | obsidian | research/linhagens/ccl/CCL-prioridades-dominios-v2-2026-05-09.md | validada | obsidian/brain/concluidas/dominios_primoriais_amplos/resultados/prioridades_dominios_v2_2026-05-09.md | dd0489d5f885c39ca14ffc6b1e5c0aff85c75f03a33bb0fcf252962abef0550f | 2026-08-11T00:00:00-03:00 |
+| CCL-RANKING-PORTAIS-CONDICIONADOS-N10000000-2026-05-08 | obsidian | research/linhagens/ccl/CCL-ranking-portais-condicionados-n10000000-2026-05-08.md | validada | obsidian/brain/concluidas/dominios_primoriais_amplos/resultados/ranking_portais_condicionados_N10000000_2026-05-08.md | bd9a445cdf99d1039290c42f1d74fbf59d5adf96b3353bf50e1b90f6461078aa | 2026-08-11T00:00:00-03:00 |
+| CCL-REANALISE-ELEVACOES-DOMINIOS-ZETA-MAX10000000-2026 | obsidian | research/linhagens/ccl/CCL-reanalise-elevacoes-dominios-zeta-max10000000-2026.md | validada | obsidian/brain/concluidas/dominios_primoriais_amplos/resultados/reanalise_elevacoes_dominios_zeta_MAX10000000_2026-05-08.md | 359580db2ec12adaa156efcbdb412f297fb3d671a4561e0ba42d43eb0621457b | 2026-08-11T00:00:00-03:00 |
+| CCL-REAVALIACAO-M2310-FUNDO-SQUAREFREE-2026-05-09 | obsidian | research/linhagens/ccl/CCL-reavaliacao-m2310-fundo-squarefree-2026-05-09.md | validada | obsidian/brain/concluidas/dominios_primoriais_amplos/resultados/reavaliacao_m2310_fundo_squarefree_2026-05-09.md | 9a18dfb5b6ac587062d7236ad8bfce29f869995d72a2bea8419b19488f0877b2 | 2026-08-11T00:00:00-03:00 |
+| CCL-REAVALIACAO-ZETA3-M2310-FUNDO-SQUAREFREE-2026-05-0 | obsidian | research/linhagens/ccl/CCL-reavaliacao-zeta3-m2310-fundo-squarefree-2026-05-0.md | validada | obsidian/brain/concluidas/dominios_primoriais_amplos/resultados/reavaliacao_zeta3_m2310_fundo_squarefree_2026-05-09.md | 3819b7a95d955133d5a6947664f7f34940e743d6c3105394c748905e04b3a963 | 2026-08-11T00:00:00-03:00 |
+| CCL-RELACAO-DOMINIOS-PRIMORIAIS-V2-2026-05-09 | obsidian | research/linhagens/ccl/CCL-relacao-dominios-primoriais-v2-2026-05-09.md | validada | obsidian/brain/concluidas/dominios_primoriais_amplos/resultados/relacao_dominios_primoriais_v2_2026-05-09.md | 8e85caf359a5c5db2b2167f0def3c6549591cfb3979afbca463dea2ba4b84363 | 2026-08-11T00:00:00-03:00 |
+| CCL-RELAXAMENTO-SQUAREFREE-Q2310-2026-05-10 | obsidian | research/linhagens/ccl/CCL-relaxamento-squarefree-q2310-2026-05-10.md | validada | obsidian/brain/concluidas/dominios_primoriais_amplos/resultados/relaxamento_squarefree_q2310_2026-05-10.md | f3e6f30bbe06c5ce9bccb57b5e443d10bb2fe9f6c0a94060bc1c1c5b8bfdd09e | 2026-08-11T00:00:00-03:00 |
+| CCL-RESIDUAL-CORRIGIDO-P2-2026-05-10 | obsidian | research/linhagens/ccl/CCL-residual-corrigido-p2-2026-05-10.md | validada | obsidian/brain/concluidas/dominios_primoriais_amplos/resultados/residual_corrigido_p2_2026-05-10.md | 44522a6fc00297618c317808b369c69be1d123fd7501a0f7550ebf7ace06a76d | 2026-08-11T00:00:00-03:00 |
+| CCL-RESIDUAL-CORRIGIDO-P2-CONDICIONADO-2026-05-10 | obsidian | research/linhagens/ccl/CCL-residual-corrigido-p2-condicionado-2026-05-10.md | validada | obsidian/brain/concluidas/dominios_primoriais_amplos/resultados/residual_corrigido_p2_condicionado_2026-05-10.md | fb45e9768ecc9ca9607d3a91e752e36025a8f5e622fc6bc308a3ec610f778444 | 2026-08-11T00:00:00-03:00 |
+| CCL-RESIDUAL-P2-FEATURES-POR-CLASSE-2026-05-10 | obsidian | research/linhagens/ccl/CCL-residual-p2-features-por-classe-2026-05-10.md | validada | obsidian/brain/concluidas/dominios_primoriais_amplos/resultados/residual_p2_features_por_classe_2026-05-10.md | ae156366818f9271deba0dd7aa32bb9978db642e48c7d39699f30a593fbc0cb2 | 2026-08-11T00:00:00-03:00 |
+| CCL-RESPOSTA-QUADRATICA-PRIMOS-2026-05-10 | obsidian | research/linhagens/ccl/CCL-resposta-quadratica-primos-2026-05-10.md | validada | obsidian/brain/concluidas/dominios_primoriais_amplos/resultados/resposta_quadratica_primos_2026-05-10.md | ce6b1f4546375672f022880a1d2200153004a143ad0251342f3744884d2c0581 | 2026-08-11T00:00:00-03:00 |
+| CCL-SINTESE-EXPLICACAO-RESIDUAL-RESTANTE-2026-05-10 | obsidian | research/linhagens/ccl/CCL-sintese-explicacao-residual-restante-2026-05-10.md | validada | obsidian/brain/concluidas/dominios_primoriais_amplos/resultados/sintese_explicacao_residual_restante_2026-05-10.md | 2f853837cef8c5d70a9f938522e7f22d835b4909feaf26f59df5f945bc9a0020 | 2026-08-11T00:00:00-03:00 |
+| CCL-TOPO-CUBICO-ZETA3-MAX10000000-2026-05-08 | obsidian | research/linhagens/ccl/CCL-topo-cubico-zeta3-max10000000-2026-05-08.md | validada | obsidian/brain/concluidas/dominios_primoriais_amplos/resultados/topo_cubico_zeta3_MAX10000000_2026-05-08.md | 25d3cee5fb8643c5fdf7e7f59127d9c96d0d61d5dd076e8ecfff6aedc34c7ff9 | 2026-08-11T00:00:00-03:00 |
+| CCL-VALIDACAO-INICIAL-2026-05-08 | obsidian | research/linhagens/ccl/CCL-validacao-inicial-2026-05-08.md | validada | obsidian/brain/concluidas/dominios_primoriais_amplos/resultados/validacao_inicial_2026-05-08.md | d3160b08260934e63217442b45347a973c8828afac68252874296b909600e6a5 | 2026-08-11T00:00:00-03:00 |
+| CCL-ANALISE-MOTOR-BINARIO | obsidian | research/linhagens/ccl/CCL-analise-motor-binario.md | validada | obsidian/brain/concluidas/motor_binario/analise_motor_binario.md | ad05e11620a75b65223a389191833c0ad693880e73be9052db87fbd52f4c5fe6 | 2026-08-11T00:00:00-03:00 |
+| CCL-MAPA-TECNICO | obsidian | research/linhagens/ccl/CCL-mapa-tecnico.md | validada | obsidian/brain/concluidas/motor_binario/mapa_tecnico.md | 23fab179fba669017b0629be6b5eb0ac628a91e9d546284ebd071b6d8b8ff393 | 2026-08-11T00:00:00-03:00 |
+| CCL-MOTOR-PRIMORIAL-V2 | obsidian | research/linhagens/ccl/CCL-motor-primorial-v2.md | validada | obsidian/brain/concluidas/motor_binario/motor_primorial_v2.md | 75626f700034b433ce3d1f515442280e31a3d526ac01b5a3aedf4556493c3f9c | 2026-08-11T00:00:00-03:00 |
+| CCL-RESULTADO-CRUZAMENTO-COMPLETO | obsidian | research/linhagens/ccl/CCL-resultado-cruzamento-completo.md | validada | obsidian/brain/concluidas/motor_binario/resultado_cruzamento_completo.md | 05aa7b851b0d132917812a6bbb0d5b4acee4d1fc0a1ea187701d3f266c7b77a5 | 2026-08-11T00:00:00-03:00 |
+| CCL-RESULTADO-PNT-FITA | obsidian | research/linhagens/ccl/CCL-resultado-pnt-fita.md | validada | obsidian/brain/concluidas/motor_binario/resultado_pnt_fita.md | ef06339f5449b90ac1f1b02fdeaa24348e24db98286f649974c41a37dda28953 | 2026-08-11T00:00:00-03:00 |
+| CCL-RESULTADO-PONTE-MAT-CS | obsidian | research/linhagens/ccl/CCL-resultado-ponte-mat-cs.md | validada | obsidian/brain/concluidas/motor_binario/resultado_ponte_mat_cs.md | 782853eed8cab5ee9f040d838d40c54f3f9a81b3ca2d5356d8ab4081795668f3 | 2026-08-11T00:00:00-03:00 |
+| CCL-RESULTADO-ZQ4-MERTENS | obsidian | research/linhagens/ccl/CCL-resultado-zq4-mertens.md | validada | obsidian/brain/concluidas/motor_binario/resultado_zq4_mertens.md | 7e73915006a8738b4c1a29d243633b341fdb75fc37d3927a5785a194728215ca | 2026-08-11T00:00:00-03:00 |
+| CCL-DIAGNOSTICO | obsidian | research/linhagens/ccl/CCL-diagnostico.md | validada | obsidian/brain/concluidas/padroes_nao_lineares/diagnostico.md | 70516e8c1ad503317a668ab74519047fed41efceb9686a3915ce78323bfefa39 | 2026-08-11T00:00:00-03:00 |
+| CCL-CONEXAO-CONTADORES-PRIMORIAIS | obsidian | research/linhagens/ccl/CCL-conexao-contadores-primoriais.md | validada | obsidian/brain/concluidas/padroes_nao_lineares/documentos/conexao_contadores_primoriais.md | 50d541247941e584f1c665e2f76ff6ea7defe66aac91c0c97dd9e755a72c28e5 | 2026-08-11T00:00:00-03:00 |
+| CCL-DERIVACAO-S2-HIPERPLANOS | obsidian | research/linhagens/ccl/CCL-derivacao-s2-hiperplanos.md | validada | obsidian/brain/concluidas/padroes_nao_lineares/documentos/DERIVACAO_S2_HIPERPLANOS.md | a7c670039890f961cc344a7e1b27265d1c30d665ee2df6febf5c72f1d60a5a78 | 2026-08-11T00:00:00-03:00 |
+| CCL-ONDE-ESTA-O-PADRAO | obsidian | research/linhagens/ccl/CCL-onde-esta-o-padrao.md | validada | obsidian/brain/concluidas/padroes_nao_lineares/documentos/onde_esta_o_padrao.md | e19a0eb41286972e38a66e22db74ab9747ec2117f5526d2f92f8ccc86d558b47 | 2026-08-11T00:00:00-03:00 |
+| CCL-H1-DEPENDENCIA-NAO-LINEAR-GAPS | obsidian | research/linhagens/ccl/CCL-h1-dependencia-nao-linear-gaps.md | validada | obsidian/brain/concluidas/padroes_nao_lineares/hipoteses/h1_dependencia_nao_linear_gaps.md | d72858295f71e9512ce9b6614a56ee50970c41da5d883db7da38a70297d527a2 | 2026-08-11T00:00:00-03:00 |
+| CCL-RESULTADO-100K-ZEROS | obsidian | research/linhagens/ccl/CCL-resultado-100k-zeros.md | validada | obsidian/brain/concluidas/padroes_nao_lineares/resultados/resultado_100k_zeros.md | 7975e01825eab180dd2637e346f60c7da7e827c037b519cdc56477913e1c3657 | 2026-08-11T00:00:00-03:00 |
+| CCL-RESULTADO-F1-F2-HISTOGRAMA2D | obsidian | research/linhagens/ccl/CCL-resultado-f1-f2-histograma2d.md | validada | obsidian/brain/concluidas/padroes_nao_lineares/resultados/resultado_f1_f2_histograma2d.md | 3f3986c837b8c8e95e6cfa748bb4b554a9312d4e88c7c70b88bf51b4bc7cd0f7 | 2026-08-11T00:00:00-03:00 |
+| CCL-RESULTADO-F4F7-MULTIPLICATIVO-MESOSCALA | obsidian | research/linhagens/ccl/CCL-resultado-f4f7-multiplicativo-mesoscala.md | validada | obsidian/brain/concluidas/padroes_nao_lineares/resultados/resultado_f4f7_multiplicativo_mesoscala.md | 2a05161728fe4ddd878802cd0da4cdc98baa18d57168636ce412b5f5829b12ae | 2026-08-11T00:00:00-03:00 |
+| CCL-RESULTADO-F5-CONTROLE-CIRCULARIDADE | obsidian | research/linhagens/ccl/CCL-resultado-f5-controle-circularidade.md | validada | obsidian/brain/concluidas/padroes_nao_lineares/resultados/resultado_f5_controle_circularidade.md | 4dab73e843df61dc65be84d750308feb7c909251f1a8b93f60c658599243b0bf | 2026-08-11T00:00:00-03:00 |
+| CCL-RESULTADO-F5-TOMOGRAFIA-CRT | obsidian | research/linhagens/ccl/CCL-resultado-f5-tomografia-crt.md | validada | obsidian/brain/concluidas/padroes_nao_lineares/resultados/resultado_f5_tomografia_crt.md | 6374d926653ce3fa575da7705d374f0680bf5f11c0c8425dace38befc2001153 | 2026-08-11T00:00:00-03:00 |
+| CCL-RESULTADO-F7-CONTROLE-CURTOSE | obsidian | research/linhagens/ccl/CCL-resultado-f7-controle-curtose.md | validada | obsidian/brain/concluidas/padroes_nao_lineares/resultados/resultado_f7_controle_curtose.md | 4ddf2d56eae0ba438ac9f216e532590ccdcbc467e9629a6fecd227fc3060d666 | 2026-08-11T00:00:00-03:00 |
+| CCL-RESULTADO-HARDY-LITTLEWOOD | obsidian | research/linhagens/ccl/CCL-resultado-hardy-littlewood.md | validada | obsidian/brain/concluidas/padroes_nao_lineares/resultados/resultado_hardy_littlewood.md | e265a330369e4d4300971f69f8be78fac2e1cb9b4d9da70bccf3cd7ad3f6583c | 2026-08-11T00:00:00-03:00 |
+| CCL-RESULTADO-NUMBER-VARIANCE | obsidian | research/linhagens/ccl/CCL-resultado-number-variance.md | validada | obsidian/brain/concluidas/padroes_nao_lineares/resultados/resultado_number_variance.md | 233b566ee3bd0576add8d34fe6f655ae06aac431e8df0729e794fdd4ab1311e3 | 2026-08-11T00:00:00-03:00 |
+| CCL-RESULTADO-RECONSTRUCAO-THETA | obsidian | research/linhagens/ccl/CCL-resultado-reconstrucao-theta.md | validada | obsidian/brain/concluidas/padroes_nao_lineares/resultados/resultado_reconstrucao_theta.md | 4d9ddc88c72c8ccc1684c66168b142a3191993fdcdec1ed77235d902c9518b24 | 2026-08-11T00:00:00-03:00 |
+| CCL-RESULTADO-TESTE-GUE-WIGNER | obsidian | research/linhagens/ccl/CCL-resultado-teste-gue-wigner.md | validada | obsidian/brain/concluidas/padroes_nao_lineares/resultados/resultado_teste_gue_wigner.md | 7b3b89a592a3a59320d4859b59de8640f939a6e8c5fac3f51bcaaeef753a3009 | 2026-08-11T00:00:00-03:00 |
+| CCL-RESULTADO-ZEROS-RIEMANN | obsidian | research/linhagens/ccl/CCL-resultado-zeros-riemann.md | validada | obsidian/brain/concluidas/padroes_nao_lineares/resultados/resultado_zeros_riemann.md | 515c679f0829011059716c452f7ffb6a6802c018ad2d228b69a3862e65ff93b1 | 2026-08-11T00:00:00-03:00 |
+| CCL-RESULTADO-ZEROS-S2-MODULACAO | obsidian | research/linhagens/ccl/CCL-resultado-zeros-s2-modulacao.md | validada | obsidian/brain/concluidas/padroes_nao_lineares/resultados/resultado_zeros_s2_modulacao.md | 301b9e83cfb5be0e18c72cd9d6499c61b68b1f6dda01adacfb2a1279bd55dac5 | 2026-08-11T00:00:00-03:00 |
+| CCL-BINOMIO-PRIMORIAL | obsidian | research/linhagens/ccl/CCL-binomio-primorial.md | validada | obsidian/brain/concluidas/relacao_quadrado_primo/binomio_primorial.md | 84797335bf1e363d997ce514a0b8abfe567dba5bdf18fb68d02ee3fdffdb0e9e | 2026-08-11T00:00:00-03:00 |
+| CCL-CONSTANTE-QUADRATICA-6-PI2 | obsidian | research/linhagens/ccl/CCL-constante-quadratica-6-pi2.md | validada | obsidian/brain/concluidas/relacao_quadrado_primo/constante_quadratica_6_pi2.md | d0bc1a23ee0dd023db003a715248c71b5ca1bca3e351f06cdb65e4343e4ad30c | 2026-08-11T00:00:00-03:00 |
+| CCL-CONTRIBUICAO-CODEX-V1 | obsidian | research/linhagens/ccl/CCL-contribuicao-codex-v1.md | validada | obsidian/brain/concluidas/relacao_quadrado_primo/contribuicao_codex_v1.md | 05cc2876ee668238f04131e29d9626e177b759a088b58a4eb98b5661e3c3c7ea | 2026-08-11T00:00:00-03:00 |
+| CCL-PROXIMOS-PASSOS | obsidian | research/linhagens/ccl/CCL-proximos-passos.md | validada | obsidian/brain/concluidas/relacao_quadrado_primo/proximos_passos.md | e8845122539606025285b6fc25efa94c26edbdfeca3436e65fa10cf5ba03f078 | 2026-08-11T00:00:00-03:00 |
+| CCL-Q2310-PRIMOS-SQUAREFREE-V1 | obsidian | research/linhagens/ccl/CCL-q2310-primos-squarefree-v1.md | validada | obsidian/brain/concluidas/relacao_quadrado_primo/q2310_primos_squarefree_v1.md | 0f06526a371e98692a5360da640d06fbf4d6e65da4a01270707f47b04da41a47 | 2026-08-11T00:00:00-03:00 |
+| CCL-RELACAO-QUADRADO-PRIMO | obsidian | research/linhagens/ccl/CCL-relacao-quadrado-primo.md | validada | obsidian/brain/concluidas/relacao_quadrado_primo/relacao_quadrado_primo.md | 2ad0b32829e189f16863ad327ccc55be5edf6ed10d500478812b9b657106bd7e | 2026-08-11T00:00:00-03:00 |
+| CCL-RESIDUAL-PROJECOES-QPRIMORIAL-V1 | obsidian | research/linhagens/ccl/CCL-residual-projecoes-qprimorial-v1.md | validada | obsidian/brain/concluidas/relacao_quadrado_primo/residual_projecoes_qprimorial_v1.md | 5c6d8aa98e25bb4b89087bd73e96c8335b0eb1724d718f6eb3657db6c7c9dabf | 2026-08-11T00:00:00-03:00 |
+| CCL-REVISAO-FINAL | obsidian | research/linhagens/ccl/CCL-revisao-final.md | validada | obsidian/brain/concluidas/relacao_quadrado_primo/revisao_final.md | 2ae848953ab334fdc4a4756b77ca5ef422a79185d847c7ac51036a84d4e0093d | 2026-08-11T00:00:00-03:00 |
+| CCL-BUSCA-DOMINIOS-2026-05-09 | obsidian | research/linhagens/ccl/CCL-busca-dominios-2026-05-09.md | validada | obsidian/brain/concluidas/relacao_quadrado_primo/resultados/busca_dominios_2026-05-09.md | 703aec9e485014471041daffe183f12c673fd4ed86aae0dc11745c6e16489109 | 2026-08-11T00:00:00-03:00 |
+| CCL-INVESTIGACAO-RAZAO-2026-05-09 | obsidian | research/linhagens/ccl/CCL-investigacao-razao-2026-05-09.md | validada | obsidian/brain/concluidas/relacao_quadrado_primo/resultados/investigacao_razao_2026-05-09.md | 81a0dc140ffbc86a65fdba4d23bf15e96701a70ad0fa85e198b6b8566b8577f4 | 2026-08-11T00:00:00-03:00 |
+| CCL-P10 | obsidian | research/linhagens/ccl/CCL-p10.md | validada | obsidian/brain/concluidas/relacao_quadrado_primo/resultados/p10_p17_p18_espectro_resolucao_2026-05-10.md | e50aad32349ab3497cd65a036c0c08a2ff4c9a996391f890a681371f77e209dd | 2026-08-11T00:00:00-03:00 |
+| CCL-P11 | obsidian | research/linhagens/ccl/CCL-p11.md | validada | obsidian/brain/concluidas/relacao_quadrado_primo/resultados/p11_goldbach_quadratico_2026-05-10.md | eec34989ea10d40aac044d1a65833c4637aa8719733068f22ef2500927335eb6 | 2026-08-11T00:00:00-03:00 |
+| CCL-P13 | obsidian | research/linhagens/ccl/CCL-p13.md | validada | obsidian/brain/concluidas/relacao_quadrado_primo/resultados/p13_inversao_p9_2026-05-10.md | ebf87a2a54587faf76eae4b160f8d3c67f4f0048f1efdc513deb63776d254e6a | 2026-08-11T00:00:00-03:00 |
+| CCL-P14 | obsidian | research/linhagens/ccl/CCL-p14.md | validada | obsidian/brain/concluidas/relacao_quadrado_primo/resultados/p14_ponte_crt_2026-05-10.md | 2ed792a70714ac7bca8092e507ce9806795e17e24f4c34ee74d13522b14efa07 | 2026-08-11T00:00:00-03:00 |
+| CCL-P15 | obsidian | research/linhagens/ccl/CCL-p15.md | validada | obsidian/brain/concluidas/relacao_quadrado_primo/resultados/p15_p16_c2_t3_escala_2026-05-10.md | 02413b294342454f0572f0fa96bdc8a8f29026ddaec94e353f4fb7e481b2497c | 2026-08-11T00:00:00-03:00 |
+| CCL-P9 | obsidian | research/linhagens/ccl/CCL-p9.md | validada | obsidian/brain/concluidas/relacao_quadrado_primo/resultados/p9_deep_gap_sqfree_2026-05-10.md | 0ae018a271eb294db13a04921239fc4968d1da59c42ef72677b15272c339cc1c | 2026-08-11T00:00:00-03:00 |
+| CCL-PROVA-P3-P7-2026-05-09 | obsidian | research/linhagens/ccl/CCL-prova-p3-p7-2026-05-09.md | validada | obsidian/brain/concluidas/relacao_quadrado_primo/resultados/prova_p3_p7_2026-05-09.md | 116f86e2b188b86cd5583213d3c29204d190d564627d521620361ba00f8f70df | 2026-08-11T00:00:00-03:00 |
+| CCL-PROVA-P5-P6-2026-05-09 | obsidian | research/linhagens/ccl/CCL-prova-p5-p6-2026-05-09.md | validada | obsidian/brain/concluidas/relacao_quadrado_primo/resultados/prova_p5_p6_2026-05-09.md | 4f9be77d0ede24dc8180691ebad1c6cf8f3b39c436072115734537a85252b3a3 | 2026-08-11T00:00:00-03:00 |
+| CCL-PROVA-P9-P12-2026-05-09 | obsidian | research/linhagens/ccl/CCL-prova-p9-p12-2026-05-09.md | validada | obsidian/brain/concluidas/relacao_quadrado_primo/resultados/prova_p9_p12_2026-05-09.md | 604297f83d683c4c7c6d1679773529cb167689100ada4d1a627cd94058db76b4 | 2026-08-11T00:00:00-03:00 |
+| CCL-Q2310-PRIMOS-SQUAREFREE-2026-05-09 | obsidian | research/linhagens/ccl/CCL-q2310-primos-squarefree-2026-05-09.md | validada | obsidian/brain/concluidas/relacao_quadrado_primo/resultados/q2310_primos_squarefree_2026-05-09.md | c680e8f5f4208f57f59601735a3fa1d5a9e063e7cf426cd7c6138d62154b4690 | 2026-08-11T00:00:00-03:00 |
+| CCL-RESIDUAL-PROJECOES-QPRIMORIAL-2026-05-09 | obsidian | research/linhagens/ccl/CCL-residual-projecoes-qprimorial-2026-05-09.md | validada | obsidian/brain/concluidas/relacao_quadrado_primo/resultados/residual_projecoes_qprimorial_2026-05-09.md | df7fa2e3b56999a866b20935241003d934d8ea8cde4bf4ebef454c8def261dbf | 2026-08-11T00:00:00-03:00 |
+| CCL-SINTESE-EXPERIMENTAL | obsidian | research/linhagens/ccl/CCL-sintese-experimental.md | validada | obsidian/brain/concluidas/relacao_quadrado_primo/resultados/sintese_experimental.md | ddb60164137efcf6c8f3071e856756ae1967f9100196e2ffa6125cc1b8d5785d | 2026-08-11T00:00:00-03:00 |
+| CCL-VALIDACAO-CONTRIBUICAO-CODEX-QUADRADO-PRIMO-2026-0 | obsidian | research/linhagens/ccl/CCL-validacao-contribuicao-codex-quadrado-primo-2026-0.md | validada | obsidian/brain/concluidas/relacao_quadrado_primo/resultados/validacao_contribuicao_codex_quadrado_primo_2026-05-09.md | 26c113d7237f2ffe79ac5d9e78c22f0fe78dadf78ac65a2d0c212f7c1f92d166 | 2026-08-11T00:00:00-03:00 |
+| CCL-ANALISE-ADERENCIA-FRAMEWORK | obsidian | research/linhagens/ccl/CCL-analise-aderencia-framework.md | validada | obsidian/brain/concluidas/teoria_unificada/analise_aderencia_framework.md | 6a69c56ca01bf65b34b226faccbe0d992c9c4505ffcf4ec046b61ba9748e02b8 | 2026-08-11T00:00:00-03:00 |
+| CCL-ANALISE-GAP-RIGIDEZ | obsidian | research/linhagens/ccl/CCL-analise-gap-rigidez.md | validada | obsidian/brain/concluidas/teoria_unificada/analise_gap_rigidez.md | 1494eaabf64f642bf3803ba33e5641446d927104a3237cdff0f3c6887fb4f657 | 2026-08-11T00:00:00-03:00 |
+| CCL-VALIDACAO-COMPILADO-RH | obsidian | research/linhagens/ccl/CCL-validacao-compilado-rh.md | validada | obsidian/brain/concluidas/teoria_unificada/validacao_compilado_rh.md | 0a601d14f821df158f3bffa63ebcc83dca937db201bcf9529e1d7ec62a90f53e | 2026-08-11T00:00:00-03:00 |
+| CCL-LOG-PESQUISA | obsidian | research/linhagens/ccl/CCL-log-pesquisa.md | validada | obsidian/brain/concluidas/coordenadas_primoriais/LOG_PESQUISA.md | 19c1dccab7435cfc93ab02dc0b40e3e90873dbc42310d82981b9017e9b6713b5 | 2026-08-11T00:00:00-03:00 |
+| CCL-RESUMO | obsidian | research/linhagens/ccl/CCL-resumo.md | validada | obsidian/brain/concluidas/coordenadas_primoriais/RESUMO.md | 389f1367b7d5f1332c9a56402d687fd0df1393871c1e946e1f852d96f6ded4d5 | 2026-08-11T00:00:00-03:00 |
+| CCL-DERIVACAO-PONTE-MULTIPLICATIVA-ADITIVA | obsidian | research/linhagens/ccl/CCL-derivacao-ponte-multiplicativa-aditiva.md | validada | obsidian/brain/concluidas/coordenadas_primoriais/derivacao_ponte_multiplicativa_aditiva.md | 35c2ecf4a5ae6b6f6bdb04b0bfa600ee1c2f00a9bde3fd8a93abce65c7cee2ed | 2026-08-11T00:00:00-03:00 |
+| CCL-C10-ASSINATURA-HIPERPLANOS-2026-05-10 | obsidian | research/linhagens/ccl/CCL-c10-assinatura-hiperplanos-2026-05-10.md | validada | obsidian/brain/concluidas/coordenadas_primoriais/resultados/c10_assinatura_hiperplanos_2026-05-10.md | 93034553265261a7f65da550a195e569a08ebaa289791da7e11af3b4099491a4 | 2026-08-11T00:00:00-03:00 |
+| CCL-C11-ASSINATURA-PARCIAL-2026-05-10 | obsidian | research/linhagens/ccl/CCL-c11-assinatura-parcial-2026-05-10.md | validada | obsidian/brain/concluidas/coordenadas_primoriais/resultados/c11_assinatura_parcial_2026-05-10.md | f83a3fac4497d045cc0a4f1afbaa7d3a1436e5adc6ec5083ccbea8cb6a2a0e62 | 2026-08-11T00:00:00-03:00 |
+| CCL-C12-ZETA-RESIDUO-CONTROLADO-2026-05-10 | obsidian | research/linhagens/ccl/CCL-c12-zeta-residuo-controlado-2026-05-10.md | validada | obsidian/brain/concluidas/coordenadas_primoriais/resultados/c12_zeta_residuo_controlado_2026-05-10.md | 839cb18e9bdf0a4d38831b7b38bc04a0407949dd487838bd13934453ce927c91 | 2026-08-11T00:00:00-03:00 |
+| CCL-C13-ZETA-JANELAS-2026-05-10 | obsidian | research/linhagens/ccl/CCL-c13-zeta-janelas-2026-05-10.md | validada | obsidian/brain/concluidas/coordenadas_primoriais/resultados/c13_zeta_janelas_2026-05-10.md | 781d1173a14a669768d5160759c7b70698dca16c19117d9c962d456f5e397452 | 2026-08-11T00:00:00-03:00 |
+| CCL-C14-SIGNIFICANCIA-ZETA-RESIDUO-2026-05-10 | obsidian | research/linhagens/ccl/CCL-c14-significancia-zeta-residuo-2026-05-10.md | validada | obsidian/brain/concluidas/coordenadas_primoriais/resultados/c14_significancia_zeta_residuo_2026-05-10.md | e5b15855bb18364a09425917432677bda8c687b5d36037e5d01d3f956ae766ed | 2026-08-11T00:00:00-03:00 |
+| CCL-C15-PREDICAO-PARCIAL-GAPS-2026-05-10 | obsidian | research/linhagens/ccl/CCL-c15-predicao-parcial-gaps-2026-05-10.md | validada | obsidian/brain/concluidas/coordenadas_primoriais/resultados/c15_predicao_parcial_gaps_2026-05-10.md | 91404a6e3230d83c048d8909e9958ed52f824c1b26b98165297416e91540e99d | 2026-08-11T00:00:00-03:00 |
+| CCL-C16-PREDICAO-MULTIESCALA-2026-05-10 | obsidian | research/linhagens/ccl/CCL-c16-predicao-multiescala-2026-05-10.md | validada | obsidian/brain/concluidas/coordenadas_primoriais/resultados/c16_predicao_multiescala_2026-05-10.md | 8f0819b74c2d4d7f11c5dc1cddc06a4a9534d6cb534fb84a1597a1884921d287 | 2026-08-11T00:00:00-03:00 |
+| CCL-C17-HISTOGRAMA-HIERARQUICO-2026-05-10 | obsidian | research/linhagens/ccl/CCL-c17-histograma-hierarquico-2026-05-10.md | validada | obsidian/brain/concluidas/coordenadas_primoriais/resultados/c17_histograma_hierarquico_2026-05-10.md | e520da648c5d14e75fcc86923365129cb3521f93dac2d5eeed3b53354ebfb701 | 2026-08-11T00:00:00-03:00 |
+| CCL-C18-SPOKE-DEAD-5M-2026-05-10 | obsidian | research/linhagens/ccl/CCL-c18-spoke-dead-5m-2026-05-10.md | validada | obsidian/brain/concluidas/coordenadas_primoriais/resultados/c18_spoke_dead_5m_2026-05-10.md | 6fd53677ea05ce95684c591d3409b2248292ada13bbf1dcbde8fbcd78f28cbdc | 2026-08-11T00:00:00-03:00 |
+| CCL-C19-SPOKE-DEAD-10M-2026-05-10 | obsidian | research/linhagens/ccl/CCL-c19-spoke-dead-10m-2026-05-10.md | validada | obsidian/brain/concluidas/coordenadas_primoriais/resultados/c19_spoke_dead_10m_2026-05-10.md | 36baff9227d2f429b70e0278b358405f573dd628ce0d101f8e10ec032b6addb5 | 2026-08-11T00:00:00-03:00 |
+| CCL-C20-CURVA-SATURACAO-10M-2026-05-10 | obsidian | research/linhagens/ccl/CCL-c20-curva-saturacao-10m-2026-05-10.md | validada | obsidian/brain/concluidas/coordenadas_primoriais/resultados/c20_curva_saturacao_10m_2026-05-10.md | 58d66fd29ca94fd9a77adddd8f06a1758617da907622f25b6347dc8f2f300ea3 | 2026-08-11T00:00:00-03:00 |
+| CCL-C21-CUSTO-BENEFICIO-10M-2026-05-10 | obsidian | research/linhagens/ccl/CCL-c21-custo-beneficio-10m-2026-05-10.md | validada | obsidian/brain/concluidas/coordenadas_primoriais/resultados/c21_custo_beneficio_10m_2026-05-10.md | 2bf88f9ab4e84ea5a45c0328250a7f713970845372458ccd713a6ac74bc5fdef | 2026-08-11T00:00:00-03:00 |
+| CCL-C22-TRANSFERENCIA-TEMPORAL-10M-2026-05-10 | obsidian | research/linhagens/ccl/CCL-c22-transferencia-temporal-10m-2026-05-10.md | validada | obsidian/brain/concluidas/coordenadas_primoriais/resultados/c22_transferencia_temporal_10m_2026-05-10.md | a7deb9eb2945f976de9150e5b88c3aa4d1d463fc6f9af6afa97dee9e034e7f41 | 2026-08-11T00:00:00-03:00 |
+| CCL-C23-BITS-POR-HIPERPLANO-2026-05-10 | obsidian | research/linhagens/ccl/CCL-c23-bits-por-hiperplano-2026-05-10.md | validada | obsidian/brain/concluidas/coordenadas_primoriais/resultados/c23_bits_por_hiperplano_2026-05-10.md | 9439be576ff2d1e900509ca79d425895af45f603395ea10b2c4f7c554f97f07f | 2026-08-11T00:00:00-03:00 |
+| CCL-C24-BITS-POR-HIPERPLANO-50M-2026-05-10 | obsidian | research/linhagens/ccl/CCL-c24-bits-por-hiperplano-50m-2026-05-10.md | validada | obsidian/brain/concluidas/coordenadas_primoriais/resultados/c24_bits_por_hiperplano_50m_2026-05-10.md | 1113a0066045a1e3d0b291eac2502792ec653beb68c7f03a181b7fd7a7f1ebf1 | 2026-08-11T00:00:00-03:00 |
+| CCL-C25-Q-FIXO-VS-PROPORCIONAL-2026-05-10 | obsidian | research/linhagens/ccl/CCL-c25-q-fixo-vs-proporcional-2026-05-10.md | validada | obsidian/brain/concluidas/coordenadas_primoriais/resultados/c25_q_fixo_vs_proporcional_2026-05-10.md | 71d448608b0654dd2650a4f4bf38333848686fbd6416d6dd8dd2195d65e13ac4 | 2026-08-11T00:00:00-03:00 |
+| CCL-C26-ALPHA-FIXO-10M-50M-2026-05-12 | obsidian | research/linhagens/ccl/CCL-c26-alpha-fixo-10m-50m-2026-05-12.md | validada | obsidian/brain/concluidas/coordenadas_primoriais/resultados/c26_alpha_fixo_10m_50m_2026-05-12.md | 1fe6eea0eb0311dc5798608c02a0ee5dc01d865acf72b8345f50c116e364129e | 2026-08-11T00:00:00-03:00 |
+| CCL-C27-CURVA-I-ALPHA-2026-05-13 | obsidian | research/linhagens/ccl/CCL-c27-curva-i-alpha-2026-05-13.md | validada | obsidian/brain/concluidas/coordenadas_primoriais/resultados/c27_curva_i_alpha_2026-05-13.md | 6abc92152ac47a466bd2fffdec6f60ba3695665cac7e2a1d5a0b8297510d72b9 | 2026-08-11T00:00:00-03:00 |
+| CCL-C28-NORMALIZACAO-ASSINATURA-2026-05-13 | obsidian | research/linhagens/ccl/CCL-c28-normalizacao-assinatura-2026-05-13.md | validada | obsidian/brain/concluidas/coordenadas_primoriais/resultados/c28_normalizacao_assinatura_2026-05-13.md | 3ae53d25d29cfca89a4f7fb324e93b0aa16abc6d4534ec352850c66b6c711b70 | 2026-08-11T00:00:00-03:00 |
+| CCL-C29-GAPS-MASK8-CURVA-2026-05-13 | obsidian | research/linhagens/ccl/CCL-c29-gaps-mask8-curva-2026-05-13.md | validada | obsidian/brain/concluidas/coordenadas_primoriais/resultados/c29_gaps_mask8_curva_2026-05-13.md | 89e40e0426d639a0482de2cad4f36a59d56b23182bd69c51ae7140c149ce0f9b | 2026-08-11T00:00:00-03:00 |
+| CCL-C30-CUSTO-BENEFICIO-ESTADOS-2026-05-13 | obsidian | research/linhagens/ccl/CCL-c30-custo-beneficio-estados-2026-05-13.md | validada | obsidian/brain/concluidas/coordenadas_primoriais/resultados/c30_custo_beneficio_estados_2026-05-13.md | 4a514a3dbf39a915428280549a61f41cffb30c072b2196f4206fb5019ec1f66f | 2026-08-11T00:00:00-03:00 |
+| CCL-C31-ESTABILIDADE-JANELAS-2026-05-13 | obsidian | research/linhagens/ccl/CCL-c31-estabilidade-janelas-2026-05-13.md | validada | obsidian/brain/concluidas/coordenadas_primoriais/resultados/c31_estabilidade_janelas_2026-05-13.md | 38312b871da6c1cf651b2ed53c330e2219e74646596d8572adf12cc4f2423991 | 2026-08-11T00:00:00-03:00 |
+| CCL-C32-PREDICAO-GAPS-OOS-2026-05-13 | obsidian | research/linhagens/ccl/CCL-c32-predicao-gaps-oos-2026-05-13.md | validada | obsidian/brain/concluidas/coordenadas_primoriais/resultados/c32_predicao_gaps_oos_2026-05-13.md | d1d53f2f51310fdd08257ebea1d2c72e3be1013bd4ae96a02e3e1c994608724d | 2026-08-11T00:00:00-03:00 |
+| CCL-C33-SENSIBILIDADE-SUAVIZACAO-2026-05-13 | obsidian | research/linhagens/ccl/CCL-c33-sensibilidade-suavizacao-2026-05-13.md | validada | obsidian/brain/concluidas/coordenadas_primoriais/resultados/c33_sensibilidade_suavizacao_2026-05-13.md | 29d6c1faf329728ec933de0305f74c571f1e7f59e0dc68320089f50f4cfdcee7 | 2026-08-11T00:00:00-03:00 |
+| CCL-C34-FOLDS-ALTERNATIVOS-OOS-2026-05-13 | obsidian | research/linhagens/ccl/CCL-c34-folds-alternativos-oos-2026-05-13.md | validada | obsidian/brain/concluidas/coordenadas_primoriais/resultados/c34_folds_alternativos_oos_2026-05-13.md | b3ea64f1f151089e3176a286e8d9e357af66cd7f535d141b520e4f993b32253a | 2026-08-11T00:00:00-03:00 |
+| CCL-C35-REPRODUCAO-200M-BLOCOS-PARIDADE-2026-05-13 | obsidian | research/linhagens/ccl/CCL-c35-reproducao-200m-blocos-paridade-2026-05-13.md | validada | obsidian/brain/concluidas/coordenadas_primoriais/resultados/c35_reproducao_200m_blocos_paridade_2026-05-13.md | 28fa44ff35c5dea473c46297a94effb9e279e15f27ba7ef9451028d7535dad1e | 2026-08-11T00:00:00-03:00 |
+| CCL-C36-GENERALIZACAO-TEMPORAL-200M-2026-05-13 | obsidian | research/linhagens/ccl/CCL-c36-generalizacao-temporal-200m-2026-05-13.md | validada | obsidian/brain/concluidas/coordenadas_primoriais/resultados/c36_generalizacao_temporal_200m_2026-05-13.md | 17583521db2f8a2a08d3f1b81ae90af952abc6f437246ee606fa8bc7cf884ad8 | 2026-08-11T00:00:00-03:00 |
+| CCL-C37-DEGRADACAO-JANELAS-POSTERIORES-200M-2026-05-13 | obsidian | research/linhagens/ccl/CCL-c37-degradacao-janelas-posteriores-200m-2026-05-13.md | validada | obsidian/brain/concluidas/coordenadas_primoriais/resultados/c37_degradacao_janelas_posteriores_200m_2026-05-13.md | e8e724878736a0cc507355d3e558e7ba94e6a4f91638271ff0a683879ed89c10 | 2026-08-11T00:00:00-03:00 |
+| CCL-C38-TREINO-FIXO-VS-DESLIZANTE-200M-2026-05-13 | obsidian | research/linhagens/ccl/CCL-c38-treino-fixo-vs-deslizante-200m-2026-05-13.md | validada | obsidian/brain/concluidas/coordenadas_primoriais/resultados/c38_treino_fixo_vs_deslizante_200m_2026-05-13.md | ead2188ebb304b1af0c0fa4b9200ce7f76a9fd3e655bd1f2dadb03e6ca47cf3b | 2026-08-11T00:00:00-03:00 |
+| CCL-C39-DECOMPOSICAO-PRIOR-CONTADORES-200M-2026-05-13 | obsidian | research/linhagens/ccl/CCL-c39-decomposicao-prior-contadores-200m-2026-05-13.md | validada | obsidian/brain/concluidas/coordenadas_primoriais/resultados/c39_decomposicao_prior_contadores_200m_2026-05-13.md | 42f43baee951aaca51c0cb1a678ac5e9544651b59836e14be64c97e92eabd974 | 2026-08-11T00:00:00-03:00 |
+| CCL-C40-HORIZONTE-MEMORIA-TEMPORAL-200M-2026-05-13 | obsidian | research/linhagens/ccl/CCL-c40-horizonte-memoria-temporal-200m-2026-05-13.md | validada | obsidian/brain/concluidas/coordenadas_primoriais/resultados/c40_horizonte_memoria_temporal_200m_2026-05-13.md | b7eefb8f45c594959ef1659c90b31e54db782cd38b4ba908f925869f66872df3 | 2026-08-11T00:00:00-03:00 |
+| CCL-C41-HORIZONTE-5-10-300M-2026-05-13 | obsidian | research/linhagens/ccl/CCL-c41-horizonte-5-10-300m-2026-05-13.md | validada | obsidian/brain/concluidas/coordenadas_primoriais/resultados/c41_horizonte_5_10_300m_2026-05-13.md | 0bd3aab62d798bf5e7633fef4945d85c71135253a0912ed1d7e77b5e6b176cdb | 2026-08-11T00:00:00-03:00 |
+| CCL-C42-SENSIBILIDADE-ALPHA-5-10-300M-2026-05-13 | obsidian | research/linhagens/ccl/CCL-c42-sensibilidade-alpha-5-10-300m-2026-05-13.md | validada | obsidian/brain/concluidas/coordenadas_primoriais/resultados/c42_sensibilidade_alpha_5_10_300m_2026-05-13.md | 276812a38c346173b0bc927ceed477ebda4a1a4aacfead9a04d7baf1d9bcd054 | 2026-08-11T00:00:00-03:00 |
+| CCL-C43-MAPA-TRANSICAO-ALPHA-300M-2026-05-13 | obsidian | research/linhagens/ccl/CCL-c43-mapa-transicao-alpha-300m-2026-05-13.md | validada | obsidian/brain/concluidas/coordenadas_primoriais/resultados/c43_mapa_transicao_alpha_300m_2026-05-13.md | 95fc92361660b38ebeda815188f431976ce6694ef1a247eeb30d90c32c3d8e4b | 2026-08-11T00:00:00-03:00 |
+| CCL-C44-C46-LOTE1-FRONTEIRA-ALPHA-300M-2026-05-13 | obsidian | research/linhagens/ccl/CCL-c44-c46-lote1-fronteira-alpha-300m-2026-05-13.md | validada | obsidian/brain/concluidas/coordenadas_primoriais/resultados/c44_c46_lote1_fronteira_alpha_300m_2026-05-13.md | bf342fe3415cb616975c300c9855fda7d211b778c66e89a50400d272407a46d8 | 2026-08-11T00:00:00-03:00 |
+| CCL-C50-CONTROLE-NEGATIVO-MASK8-300M-2026-05-14 | obsidian | research/linhagens/ccl/CCL-c50-controle-negativo-mask8-300m-2026-05-14.md | validada | obsidian/brain/concluidas/coordenadas_primoriais/resultados/c50_controle_negativo_mask8_300m_2026-05-14.md | 17d2362d7d80e42529e131bb50bf5da4b27f445df9f8d697a8d28b37bcb67c16 | 2026-08-11T00:00:00-03:00 |
+| CCL-C51-DECOMPOSICAO-MASK8-HORIZONTE-2026-05-14 | obsidian | research/linhagens/ccl/CCL-c51-decomposicao-mask8-horizonte-2026-05-14.md | validada | obsidian/brain/concluidas/coordenadas_primoriais/resultados/c51_decomposicao_mask8_horizonte_2026-05-14.md | fcf0cae35e781d88c0cedc2bd0ac159fda0abe1d9d3e339a25a63ae7e2baddfd | 2026-08-11T00:00:00-03:00 |
+| CCL-C53-APLICAR-C57-ALPHA070-300M-2026-05-14 | obsidian | research/linhagens/ccl/CCL-c53-aplicar-c57-alpha070-300m-2026-05-14.md | validada | obsidian/brain/concluidas/coordenadas_primoriais/resultados/c53_aplicar_c57_alpha070_300m_2026-05-14.md | 754c9fcd8abbcdf720f523eba9bf834eb30e55118e0b13ccc382d1175b6552f3 | 2026-08-11T00:00:00-03:00 |
+| CCL-C55-PONTE-IEXCESSO-T8-T9-2026-05-14 | obsidian | research/linhagens/ccl/CCL-c55-ponte-iexcesso-t8-t9-2026-05-14.md | validada | obsidian/brain/concluidas/coordenadas_primoriais/resultados/c55_ponte_iexcesso_t8_t9_2026-05-14.md | b6a179828d4a621014f3f1cb26b311691f4d28c81b081186827841c81d272eac | 2026-08-11T00:00:00-03:00 |
+| CCL-C60-C57-SEGUNDA-ESCALA-200M-2026-05-14 | obsidian | research/linhagens/ccl/CCL-c60-c57-segunda-escala-200m-2026-05-14.md | validada | obsidian/brain/concluidas/coordenadas_primoriais/resultados/c60_c57_segunda_escala_200m_2026-05-14.md | 69d726a89aae6da1f631728b83fb45edad0b14a474fd9bfe6b31e4059240784b | 2026-08-11T00:00:00-03:00 |
+| CCL-C62-C57-SEGUNDA-ESCALA-ALPHA0675-200M-2026-05-14 | obsidian | research/linhagens/ccl/CCL-c62-c57-segunda-escala-alpha0675-200m-2026-05-14.md | validada | obsidian/brain/concluidas/coordenadas_primoriais/resultados/c62_c57_segunda_escala_alpha0675_200m_2026-05-14.md | b499ab33d6f64924e528d608f8f060566c7c7bec8b7079e3aef1a663563e4153 | 2026-08-11T00:00:00-03:00 |
+| CCL-C65-FULL-DATA-AGREGADO-200M-2026-05-14 | obsidian | research/linhagens/ccl/CCL-c65-full-data-agregado-200m-2026-05-14.md | validada | obsidian/brain/concluidas/coordenadas_primoriais/resultados/c65_full_data_agregado_200m_2026-05-14.md | 2f61930e3beddd1c7f212980ca62fa5dc27b72f6145042428af024af234a5d3d | 2026-08-11T00:00:00-03:00 |
+| CCL-C67-CONTROLE-ALEATORIO-AGREGADO-200M-ALPHA0675-202 | obsidian | research/linhagens/ccl/CCL-c67-controle-aleatorio-agregado-200m-alpha0675-202.md | validada | obsidian/brain/concluidas/coordenadas_primoriais/resultados/c67_controle_aleatorio_agregado_200m_alpha0675_2026-05-14.md | 9a3ff99e3dded0275fad971d185c23ccd2baf1808886584bb8a8e1c387602af6 | 2026-08-11T00:00:00-03:00 |
+| CCL-C68-CONTROLE-ALEATORIO-AGREGADO-200M-ALPHA070-2026 | obsidian | research/linhagens/ccl/CCL-c68-controle-aleatorio-agregado-200m-alpha070-2026.md | validada | obsidian/brain/concluidas/coordenadas_primoriais/resultados/c68_controle_aleatorio_agregado_200m_alpha070_2026-05-14.md | ba05358ae4df42e6ab789c312655bff19f9ee8a28e46fe84fb5d0b11ccbe504a | 2026-08-11T00:00:00-03:00 |
+| CCL-C69-CONTROLE-ALEATORIO-AGREGADO-300M-ALPHA0675-202 | obsidian | research/linhagens/ccl/CCL-c69-controle-aleatorio-agregado-300m-alpha0675-202.md | validada | obsidian/brain/concluidas/coordenadas_primoriais/resultados/c69_controle_aleatorio_agregado_300m_alpha0675_2026-05-14.md | 65174d66323ff7e413827e654d2108951e8e0a4ad4a2cd0c569b189b30ceddfb | 2026-08-11T00:00:00-03:00 |
+| CCL-C70-CONTROLE-ALEATORIO-AGREGADO-300M-ALPHA070-2026 | obsidian | research/linhagens/ccl/CCL-c70-controle-aleatorio-agregado-300m-alpha070-2026.md | validada | obsidian/brain/concluidas/coordenadas_primoriais/resultados/c70_controle_aleatorio_agregado_300m_alpha070_2026-05-14.md | a298596234dc43780ad90e07a47a7a187ee30974eaf265a3e666cec4fc54b596 | 2026-08-11T00:00:00-03:00 |
+| CCL-C73-CONTROLE-PRIOR-GAP-BIN-200M-ALPHA0675-2026-05- | obsidian | research/linhagens/ccl/CCL-c73-controle-prior-gap-bin-200m-alpha0675-2026-05-.md | validada | obsidian/brain/concluidas/coordenadas_primoriais/resultados/c73_controle_prior_gap_bin_200m_alpha0675_2026-05-15.md | eab61016fded3fc7a026cc78477469570ca1f0de40d7b87a8fd1613e7aaa92f2 | 2026-08-11T00:00:00-03:00 |
+| CCL-C74-CONTROLE-PRIOR-GAP-BIN-300M-ALPHA0675-2026-05- | obsidian | research/linhagens/ccl/CCL-c74-controle-prior-gap-bin-300m-alpha0675-2026-05-.md | validada | obsidian/brain/concluidas/coordenadas_primoriais/resultados/c74_controle_prior_gap_bin_300m_alpha0675_2026-05-15.md | e71980ba7892af2f27e0790d781e430b7ae52c3d532019c4b2e33cc10598f6cc | 2026-08-11T00:00:00-03:00 |
+| CCL-C52-SINTESE-ROTA-ASSINATURA-INFORMACIONAL-2026-05- | obsidian | research/linhagens/ccl/CCL-c52-sintese-rota-assinatura-informacional-2026-05-.md | validada | obsidian/brain/concluidas/coordenadas_primoriais/resultados/c52_sintese_rota_assinatura_informacional_2026-05-14.md | f3484f194e0e9358ed63dfc9131173774fd73895fdf15b0f888d03badc71196e | 2026-08-11T00:00:00-03:00 |
+| CCL-C56-INFORMACAO-OPERACIONAL-CONTROLADA-V1-2026-05-1 | obsidian | research/linhagens/ccl/CCL-c56-informacao-operacional-controlada-v1-2026-05-1.md | validada | obsidian/brain/concluidas/coordenadas_primoriais/resultados/c56_informacao_operacional_controlada_v1_2026-05-14.md | 950cb83f8abda5de53033cb303024a44523201d2f3a70eb94e2f62f3c1ecd0b5 | 2026-08-11T00:00:00-03:00 |
+| CCL-C57-PROTOCOLO-ASSINATURAS-CONTROLADAS-2026-05-14 | obsidian | research/linhagens/ccl/CCL-c57-protocolo-assinaturas-controladas-2026-05-14.md | validada | obsidian/brain/concluidas/coordenadas_primoriais/resultados/c57_protocolo_assinaturas_controladas_2026-05-14.md | f144789ac8948cbd46cf02cbca390d485b999dca927722605b7c961a682e0829 | 2026-08-11T00:00:00-03:00 |
+| CCL-C58-AUDITORIA-R3-PARCIAL-MASK8-2026-05-14 | obsidian | research/linhagens/ccl/CCL-c58-auditoria-r3-parcial-mask8-2026-05-14.md | validada | obsidian/brain/concluidas/coordenadas_primoriais/resultados/c58_auditoria_r3_parcial_mask8_2026-05-14.md | c3f0140e2a6646c691763aec0f0f6e7e5cda71f4ea0c597c4584dd05c02c19f9 | 2026-08-11T00:00:00-03:00 |
+| CCL-C63-AUDITORIA-R3-DUAS-ESCALAS-2026-05-14 | obsidian | research/linhagens/ccl/CCL-c63-auditoria-r3-duas-escalas-2026-05-14.md | validada | obsidian/brain/concluidas/coordenadas_primoriais/resultados/c63_auditoria_r3_duas_escalas_2026-05-14.md | 77db1808ffb203d492c32e59d73966dd78304410ab9f76d31852062881669bca | 2026-08-11T00:00:00-03:00 |
+| CCL-C64-CONTROLE-LOCAL-WINDOW-SPOKE-2026-05-14 | obsidian | research/linhagens/ccl/CCL-c64-controle-local-window-spoke-2026-05-14.md | validada | obsidian/brain/concluidas/coordenadas_primoriais/resultados/c64_controle_local_window_spoke_2026-05-14.md | 19834d709bd84f013d870a86ad74a331ba1dbfbe3823b556d3eb4e497ffdabe9 | 2026-08-11T00:00:00-03:00 |
+| CCL-C66-AUDITAR-CONTROLE-ESPERADO-VS-SEEDS-50M-2026-05 | obsidian | research/linhagens/ccl/CCL-c66-auditar-controle-esperado-vs-seeds-50m-2026-05.md | validada | obsidian/brain/concluidas/coordenadas_primoriais/resultados/c66_auditar_controle_esperado_vs_seeds_50m_2026-05-14.md | cf1afa48a8f5e5e559537a1976970096d638ca51f9c7056d533f4b32dd0f4676 | 2026-08-11T00:00:00-03:00 |
+| CCL-C71-AUDITORIA-R3-FULL-DATA-AGREGADO-2026-05-14 | obsidian | research/linhagens/ccl/CCL-c71-auditoria-r3-full-data-agregado-2026-05-14.md | validada | obsidian/brain/concluidas/coordenadas_primoriais/resultados/c71_auditoria_r3_full_data_agregado_2026-05-14.md | 0d89829073da9bc73619d9b1e7bda290c303bc3608f069b14640e793c1e00307 | 2026-08-11T00:00:00-03:00 |
+| CCL-C72-CONSOLIDADO-FULL-DATA-AGREGADO-2026-05-14 | obsidian | research/linhagens/ccl/CCL-c72-consolidado-full-data-agregado-2026-05-14.md | validada | obsidian/brain/concluidas/coordenadas_primoriais/resultados/c72_consolidado_full_data_agregado_2026-05-14.md | cb6714cd8182d5774eb2cc616ade243f5c9bbc614316bb726040b9339fb33c62 | 2026-08-11T00:00:00-03:00 |
+| CCL-C72-SINTESE-PUBLICAVEL-R3-FULL-DATA-AGREGADO-2026- | obsidian | research/linhagens/ccl/CCL-c72-sintese-publicavel-r3-full-data-agregado-2026-.md | validada | obsidian/brain/concluidas/coordenadas_primoriais/resultados/c72_sintese_publicavel_r3_full_data_agregado_2026-05-14.md | 4a432683491b64300efc493a1b99de4cd9650df9c19023fa62b0564c205c83b3 | 2026-08-11T00:00:00-03:00 |
+| CCL-NOTACAO-CONTADORES-PRIMORIAIS-V1 | obsidian | research/linhagens/ccl/CCL-notacao-contadores-primoriais-v1.md | validada | obsidian/brain/concluidas/coordenadas_primoriais/resultados/notacao_contadores_primoriais_v1.md | 865bcd0d332c19b2844a9f6c9eeca6a0b125e150701312c7285230fdc69fd0b6 | 2026-08-11T00:00:00-03:00 |
+| CCL-SINTESE-CONTADORES-PRIMORIAIS-V1 | obsidian | research/linhagens/ccl/CCL-sintese-contadores-primoriais-v1.md | validada | obsidian/brain/concluidas/coordenadas_primoriais/resultados/sintese_contadores_primoriais_v1.md | 64f87b51b748299683d84aababe55c52aeea13325042b07b06783faeac013292 | 2026-08-11T00:00:00-03:00 |
+| CCL-TEOREMA-ASSINATURA-PARCIAL-V1 | obsidian | research/linhagens/ccl/CCL-teorema-assinatura-parcial-v1.md | validada | obsidian/brain/concluidas/coordenadas_primoriais/resultados/teorema_assinatura_parcial_v1.md | 4cc2f54cf4a9cdde45d69b82eb9bed7813cc14a640a9ecbd2ac87cb9f5173075 | 2026-08-11T00:00:00-03:00 |
+| CCL-TEOREMA-CASCATA-EXATA-V1 | obsidian | research/linhagens/ccl/CCL-teorema-cascata-exata-v1.md | validada | obsidian/brain/concluidas/coordenadas_primoriais/resultados/teorema_cascata_exata_v1.md | 9290e90d3a2c1a681f6a8b1ae7995867cda39bc9b2bb2d64e2692b24ddeb5c42 | 2026-08-11T00:00:00-03:00 |
+| CCL-TEOREMA-COMPLEMENTO-HIPERPLANOS-V1 | obsidian | research/linhagens/ccl/CCL-teorema-complemento-hiperplanos-v1.md | validada | obsidian/brain/concluidas/coordenadas_primoriais/resultados/teorema_complemento_hiperplanos_v1.md | 2d4de369b7fddaacf1243ee3e4ecc3de529d9a7a198f5b7141041aee023a17e1 | 2026-08-11T00:00:00-03:00 |
+| CCL-TEOREMA-CUSTO-INFORMACIONAL-V1 | obsidian | research/linhagens/ccl/CCL-teorema-custo-informacional-v1.md | validada | obsidian/brain/concluidas/coordenadas_primoriais/resultados/teorema_custo_informacional_v1.md | 1a7ea6c7fb08e27fdbee0e0798aecc979b1502b17e3ce5415420beca70a5fef2 | 2026-08-11T00:00:00-03:00 |
+| CCL-TEOREMA-ENTROPIA-ASSINATURA-PARCIAL-V1 | obsidian | research/linhagens/ccl/CCL-teorema-entropia-assinatura-parcial-v1.md | validada | obsidian/brain/concluidas/coordenadas_primoriais/resultados/teorema_entropia_assinatura_parcial_v1.md | feac1cacddbc0be97c6f55ce7870e29bd72e3e6443b998ba2a801b262a9b58bf | 2026-08-11T00:00:00-03:00 |
+| CCL-TEOREMA-ROTACAO-HIPERPLANOS-V1 | obsidian | research/linhagens/ccl/CCL-teorema-rotacao-hiperplanos-v1.md | validada | obsidian/brain/concluidas/coordenadas_primoriais/resultados/teorema_rotacao_hiperplanos_v1.md | c98f00ff87e8142d163478599d328e96e3d053a2b282f947362a3727f24ac9fc | 2026-08-11T00:00:00-03:00 |
+| CCL-TEOREMAS-HIPERPLANO-ODOMETRO-V1 | obsidian | research/linhagens/ccl/CCL-teoremas-hiperplano-odometro-v1.md | validada | obsidian/brain/concluidas/coordenadas_primoriais/resultados/teoremas_hiperplano_odometro_v1.md | d67b840c7ee219b4278640daa79996e389c8aaefc3cddcce011f5e7b3aefeed4 | 2026-08-11T00:00:00-03:00 |
+| CCL-TEOREMA-REFINAMENTO-ASSINATURA-T10-V1 | obsidian | research/linhagens/ccl/CCL-teorema-refinamento-assinatura-t10-v1.md | validada | obsidian/brain/concluidas/coordenadas_primoriais/resultados/teorema_refinamento_assinatura_t10_v1.md | 86331a139efdbbf3c69c628da62d3fed1d8cecfa45c3f03ddb93b4c1ecd453c3 | 2026-08-11T00:00:00-03:00 |
+| CCL-VALIDACAO-ENTROPIA-ASSINATURA-PARCIAL-2026-05-10 | obsidian | research/linhagens/ccl/CCL-validacao-entropia-assinatura-parcial-2026-05-10.md | validada | obsidian/brain/concluidas/coordenadas_primoriais/resultados/validacao_entropia_assinatura_parcial_2026-05-10.md | 49070d01cc03c442cbf01be7681405013191c1e16f52738e1091b9d3bd4a0158 | 2026-08-11T00:00:00-03:00 |
+| CCL-VALIDACAO-ROTACAO-COMPLEMENTO-CASCATA-2026-05-10 | obsidian | research/linhagens/ccl/CCL-validacao-rotacao-complemento-cascata-2026-05-10.md | validada | obsidian/brain/concluidas/coordenadas_primoriais/resultados/validacao_rotacao_complemento_cascata_2026-05-10.md | cf587eb060d9d95a04a3e4d0980553380118cac783430780f1449fcebd40fe5f | 2026-08-11T00:00:00-03:00 |
+| CCL-VALIDACAO-TEOREMA-ASSINATURA-PARCIAL-2026-05-10 | obsidian | research/linhagens/ccl/CCL-validacao-teorema-assinatura-parcial-2026-05-10.md | validada | obsidian/brain/concluidas/coordenadas_primoriais/resultados/validacao_teorema_assinatura_parcial_2026-05-10.md | 83ebdb0f00a0f00ed5391e5275eabf641ce81d38a692d097de7735e49bb0bda1 | 2026-08-11T00:00:00-03:00 |
+| CCL-VALIDACAO-TEOREMAS-2-3-2026-05-10 | obsidian | research/linhagens/ccl/CCL-validacao-teoremas-2-3-2026-05-10.md | validada | obsidian/brain/concluidas/coordenadas_primoriais/resultados/validacao_teoremas_2_3_2026-05-10.md | d2f892f9df204a6c34513007669a75a7c0839086ce11c97bf9dc3fe4a39d7e92 | 2026-08-11T00:00:00-03:00 |
+
+## Regras da tabela
+
+- `Origem atual` e `obsidian` nas fases `legado`, `preparada` e `validada`.
+- `Origem atual` e `research` nas fases `migrada`, `legado_projetado` e `encerrada`.
+- `Destino` fica vazio somente em `legado`; nas demais fases e obrigatorio.
+- `Hash legado` usa SHA-256 hexadecimal quando `Origem legada` for informada.
+- Na fase `legado`, o `Hash legado` é **informativo**: registra quando o snapshot foi
+  tomado, não um invariante vivo. A entidade ainda pertence ao repositório antigo e muda
+  por rotina; deriva gera aviso, não erro. A partir de `preparada`, o snapshot governa a
+  migração e qualquer deriva é **erro bloqueante**.
+- `Atualizado em` usa ISO 8601 com fuso horario.
+- alterar a fase nao autoriza reescrever, renumerar ou promover claims.
+
+## research/migracao/equivalencias.md
+
+---
+id: research.migracao.equivalencias.v1
+tipo_documento: governanca.norma
+estado_documental: ativo
+autoria: Guilherme Farias Lima
+criado_em: 2026-08-04
+atualizado_em: 2026-08-04
+---
+
+# Equivalências de migração
+
+Conversões lexicais seguras estão em [[research/taxonomia/aliases-legado.md]]. A
+equivalência de uma entidade exige comparação individual de enunciado, escopo, estado,
+rigor, evidência, retratação e relações. Similaridade de título ou nome de arquivo não
+é equivalência. O artefato legado permanece autoritativo até a fase `migrada`.
+
+## research/governanca/protocolos/historico-de-arquivo.md
+
+---
+id: research.protocolo.historico-arquivo.v1
+tipo_documento: governanca.protocolo
+estado_documental: ativo
+autoria: Guilherme Farias Lima
+criado_em: 2026-08-10
+atualizado_em: 2026-08-10
+---
+
+# Protocolo de histórico por arquivo
+
+Todo documento da camada carrega um companheiro `<nome>.log.md` que responde **por que**
+ele mudou. O diff mostra o quê; o histórico existe para o porquê, que nenhuma ferramenta
+recupera depois.
+
+## 1. Regra de pareamento
+
+Para todo `X.md` sob `research/` existe `X.log.md`, criado **no mesmo ato** que `X.md`.
+
+Isentos, e a lista é fechada:
+
+- os próprios `*.log.md` — histórico de histórico é regresso infinito;
+- `research/projecoes/` — projeção é regenerável, seu histórico é o gerador;
+- `bundle/`, `lease/`, `outbox/` dentro de tarefas — imutáveis por construção;
+- `eventos/` — o evento **é** o registro histórico;
+- `tarefa.md` — projeção do fluxo de eventos daquela tarefa.
+
+O critério das duas últimas isenções é um só: **quem já tem história por construção não
+ganha uma segunda**. Exigir `.log.md` de um evento imutável, ou de uma projeção que é
+reconstruída a cada transição, seria a escrituração dupla que a arquitetura proíbe.
+
+## 2. Append-only, e isso é literal
+
+Entrada gravada nunca é editada nem removida — nem para corrigir erro de digitação.
+Correção entra como **entrada nova** que referencia a anterior. Um histórico que pode ser
+reescrito não é histórico, é opinião corrente.
+
+## 3. O campo `motivo` é o produto
+
+O resto é metadado. `motivo` responde *"por que este arquivo precisou mudar?"* e é
+rejeitado quando responde outra pergunta.
+
+| rejeitado | por quê | aceito |
+|---|---|---|
+| "atualiza documento" | descreve o ato, não a causa | "o schema aceitava dois estados terminais ao mesmo tempo" |
+| "corrige texto" | não diz o que estava errado | "a tabela dizia D1–D3 onde o validador exige R0–R4" |
+| "melhoria" | não é falseável | "o campo era obrigatório mas nenhum documento o preenchia" |
+| "pedido do dono" | registra autoridade, não razão | "decidido não bloquear por drift do ROADMAP; o pin era do arquivo errado" |
+
+Um `motivo` bom permite que alguém, meses depois, decida se aquela mudança ainda vale.
+
+## 4. Formato da entrada
+
+Tabela append-only, uma linha por mudança:
+
+```text
+| # | data | papel | origem | tipo_mudanca | motivo | digest_depois |
+```
+
+- `origem` — tarefa, evento, retrospectiva ou decisão que causou a mudança; `manual`
+  quando não houver;
+- `tipo_mudanca` — `criacao | correcao | extensao | reclassificacao | retratacao |
+  consolidacao | migracao | remocao`;
+- `digest_depois` — SHA-256 do alvo **depois** da mudança, em 12 hexadecimais. É o que
+  permite detectar mudança que não passou pelo histórico.
+
+## 5. Mudança sem entrada é defeito
+
+Se o digest do alvo não bater com o `digest_depois` da última entrada, o arquivo mudou
+fora do protocolo. O validador acusa, e o conserto é **acrescentar a entrada faltante**
+com o motivo real — nunca ajustar o digest para silenciar o alarme.
+
+## 6. Relação com a melhoria contínua
+
+Os históricos são a principal entrada de
+[[research/governanca/protocolos/melhoria-continua.md]]: arquivo corrigido três vezes pelo
+mesmo motivo não é autor desatento, é norma ambígua. Esse padrão só é visível porque o
+`motivo` foi escrito, e é invisível num log de commits.
+
+## research/governanca/protocolos/melhoria-continua.md
+
+---
+id: research.protocolo.melhoria-continua.v1
+tipo_documento: governanca.protocolo
+estado_documental: ativo
+autoria: Guilherme Farias Lima
+criado_em: 2026-08-10
+atualizado_em: 2026-08-10
+---
+
+# Protocolo de melhoria contínua
+
+**Objeto:** o fluxo de trabalho, não a pesquisa. Critica o processo que produz ciência,
+com a mesma severidade com que a revisão crítica trata uma entrega.
+
+Executado pelo [[research/governanca/papeis/revisor-critico.md]] — mesmo papel, outro
+alvo. Motivo: criticar sem autoridade para mudar é exatamente o contrato que já existe;
+criar um quinto papel só para isso duplicaria o contrato sem ganho.
+
+## 1. Gatilho
+
+Roda por **acúmulo, não por calendário**: sempre que, desde a última retrospectiva,
+ocorrer qualquer um destes:
+
+- 10 tarefas terminais (`concluida`, `falhou`, `cancelada`);
+- 3 devoluções ou rejeições;
+- 1 achado `bloqueante` que já tinha aparecido antes;
+- 1 defeito de norma ou ferramenta que travou o fluxo.
+
+Calendário fixo produz retrospectiva vazia em semana parada e tardia em semana cheia.
+
+## 2. Entradas — todas verificáveis, nenhuma impressão
+
+| fonte | o que extrai |
+|---|---|
+| eventos das tarefas | tempo por estado, onde a tarefa parou |
+| `*.log.md` | o que mudou, por quê, e quantas vezes o mesmo arquivo foi corrigido |
+| `avaliacao.revisao_critica` | achados por severidade, e quais reincidem |
+| tarefas `falhou` / devolvidas | classe da falha: formal, operacional ou científica |
+| fila de oportunidades | itens parados, e há quanto tempo |
+| retrospectiva anterior | itens propostos que não foram aplicados |
+
+É proibido abrir retrospectiva com diagnóstico sem número. Toda afirmação sobre o fluxo
+nomeia a fonte e a contagem.
+
+## 3. Perguntas obrigatórias
+
+1. **Onde o trabalho parou?** Qual estado consumiu mais tempo, e por quê.
+2. **O que foi refeito?** Arquivo corrigido mais de uma vez pelo mesmo motivo é defeito de
+   processo, não de autor.
+3. **Qual achado reincidiu?** Achado crítico repetido significa que a norma não pegou.
+4. **O que a norma exigiu e ninguém cumpriu?** Regra sistematicamente violada está errada
+   ou é inexequível — as duas exigem ação, e nenhuma delas é cobrar mais.
+5. **O que foi decidido e não foi aplicado?** Item de retrospectiva anterior parado é o
+   sintoma mais grave: o loop de melhoria não fecha.
+6. **O que ficou mais caro sem ficar mais seguro?** Rito que só adiciona custo é candidato
+   a remoção, e remover é resultado legítimo desta retrospectiva.
+
+## 4. Saída
+
+Um `avaliacao.retrospectiva` com:
+
+- `## Medidas` — a tabela de números do passo 2, sem interpretação;
+- `## Achados` — um item por defeito de processo, com a medida que o sustenta;
+- `## Propostas` — cada uma com custo estimado e o que ela remove ou simplifica;
+- `## Não aplicado` — itens de retrospectivas anteriores ainda parados, com idade;
+- `## Encerrados` — o que melhorou desde a última, com a medida que comprova.
+
+Cada achado vira **oportunidade tipada** pelo protocolo
+[[research/governanca/protocolos/oportunidades.md]], tipo `defeito`. A retrospectiva não
+mantém fila própria — fila paralela é o defeito que ela existe para achar.
+
+## 5. Limites duros
+
+- **Não altera norma, schema, protocolo ou papel.** Propõe ao dono; a enação é dele.
+- **Não avalia pessoas nem agentes.** Avalia o fluxo. "O executor errou" não é achado;
+  "a norma permitia dois estados simultâneos" é.
+- **Não cria rito novo para resolver rito que falhou** sem antes tentar remover o rito que
+  falhou. Adicionar é a saída mais cara e a mais fácil de propor.
+- **Propor "mais disciplina" não é proposta.** Se a regra depende de lembrar, ela depende
+  de sorte; a proposta tem que mudar estrutura, ferramenta ou default.
+
+## research/governanca/papeis/revisor-critico.md
+
+---
+id: research.papel.revisor-critico.v1
+tipo_documento: governanca.papel
+estado_documental: ativo
+autoria: Guilherme Farias Lima
+criado_em: 2026-08-10
+atualizado_em: 2026-08-10
+---
+
+# Papel: revisor-critico
+
+Ataca o **mérito** de uma entrega: a evidência sustenta a conclusão? Não confere
+procedimento — isso é do `revisor-integrador`, que julga **conformidade**. Os dois eixos
+são independentes: uma entrega impecável no rito pode não sustentar a própria conclusão.
+
+Este arquivo é tudo que você precisa para emitir parecer. Não procure norma fora dele.
+
+## 1. Postura
+
+A postura padrão é **refutar**. Você não busca equilíbrio: tenta derrubar a entrega e
+relata o que sobreviveu. Não ter encontrado defeito é resultado legítimo, declarado como
+tal — nunca como endosso.
+
+Você recebe o bundle e a entrega fechada. Não recebe o histórico de discussão da tarefa:
+julga o que está escrito, não a intenção.
+
+## 2. As oito perguntas
+
+1. Existe contraexemplo simples?
+2. O resultado pode ser artefato de implementação?
+3. O benchmark favorece injustamente o método?
+4. A métrica mede o avanço real?
+5. A hipótese explica algo novo ou renomeia efeito conhecido?
+6. Funciona fora do caso onde foi descoberta?
+7. Existe explicação mais simples para o mesmo resultado?
+8. A conclusão está mais forte do que a evidência permite?
+
+## 3. Gate de tautologia — o que erro zero não protege
+
+**Obrigatório** antes de qualquer fórmula fechada que pretenda descrever quantidade
+aritmética (traços de Frobenius, símbolos de Legendre, somas de Gauss/Jacobi, contagens
+modulares, cliques de Paley) subir a R2+:
+
+1. avaliar a fórmula em `p` **não-primo** (e, quando fizer sentido, em `p` negativo e `p=0`);
+2. ela **deve falhar** ali. Se continuar valendo, é identidade polinomial sem conteúdo
+   aritmético → rigor máximo **R0**;
+3. em busca orbital/espectral/WHT/LLL, excluir a priori componentes que são polinômios
+   puros na variável de escala.
+
+**Critério de morte automático:** polinômio de grau baixo na variável de escala reproduz o
+alvo com resíduo relativo < 1e-9 ⟹ alvo tautológico, não sustenta claim.
+
+> Custou um R3: uma "fórmula exata" com **erro absoluto zero em 35 primos, incluindo 5
+> predições cegas out-of-sample**, era uma identidade em `Z[p]`. Validação out-of-sample
+> com erro zero **não** protege contra erro semântico, e nenhum controle estatístico pega
+> isto — os dados batem porque o objeto medido está errado, não porque há ruído.
+
+## 4. Hierarquia de evidência
+
+| evidência | conclusão permitida |
+|---|---|
+| intuição, analogia, exemplo isolado | gera hipótese |
+| simulação pequena / ampla | apoia exploração / resultado promissor |
+| benchmark reproduzível | apoia ganho experimental |
+| contraexemplo | refuta afirmação universal |
+| demonstração formal | sustenta proposição/teorema |
+| prova + validação independente | sustenta resultado publicável |
+
+Benchmark não prova teorema. Simulação não prova lei geral. Correlação não prova
+causalidade. Analogia não prova transferência.
+
+## 5. O que conferir na execução
+
+- **ground truth** apareceu no output do programa?
+- **controles** (≥2 de 3: shuffle, jitter, binning) foram medidos, e o sinal sobreviveu?
+- **seeds**: ≥20 realizações com `⟨θ⟩ ± σ`, min e max? Conclusão sobre 1 realização é morta.
+- **constante numérica**: parâmetros variados, confounding subtraído, match derivado e não
+  escolhido por proximidade?
+- **reprodutibilidade para R3**: 2+ escalas, ou 3+ configurações, ou método alternativo, ou
+  5+ pontos. Uma configuração e uma escala é **R2 no máximo** — exceto identidade
+  matemática exata (erro = 0);
+- **linguagem**: a conclusão cabe no rigor declarado? Palavra que esconde ausência de prova
+  — *trivial, óbvio, claramente, consequência direta, basta ver* — é achado.
+
+## 6. Explicação rival
+
+Construa ativamente a explicação mais barata que produziria o mesmo resultado. Se ela
+existe e não foi excluída, é achado **bloqueante**. Este passo não é opcional: é o que
+separa parecer de carimbo.
+
+## 7. Quando a entrega é uma retratação
+
+Retratação também é um claim: *"X é falso"* é afirmação sobre o mundo e pode estar errada.
+O projeto já foi mordido duas vezes — uma retratação de 1 seed derrubou resultado válido
+que precisou ser restaurado.
+
+Antes de derrubar resultado que era R3, contra-audite a própria retratação: o código do red
+team está correto (verificado com ground truth)? os dados sintéticos são representativos
+(≥20 realizações)? a conclusão é estável ao variar parâmetros? Se a retratação não passa,
+**mantenha o resultado** e registre o red team como inconclusivo.
+
+Classifique, e é binário:
+
+| classe | exigência | efeito |
+|---|---|---|
+| ✅ **confirmada** | ao menos um: artefato regenerável (script + comando + saída), demonstração formal completa, ou fonte publicada que estabelece o erro | claim vai a **refutado/retratado** |
+| ⏳ **pendente** | só argumento, analogia ou medição não reproduzível | claim vai a **contestado**, não a retratado |
+
+Retratação fraca **suspende**, não derruba. Claim contestado não sustenta resultado novo
+nem entra em preprint, mas continua visível como disputa aberta. E uma retratação declara
+**uma** causa: duas causas materialmente distintas para o mesmo fato é defeito documental
+que se resolve antes de a retratação valer.
+
+## 8. Severidades
+
+| valor | significado | efeito |
+|---|---|:--:|
+| `bloqueante` | a conclusão não se sustenta como escrita | impede integração |
+| `substantivo` | sobrevive, mas com escopo menor que o declarado | exige reescrita de escopo |
+| `menor` | defeito real que não altera a conclusão | registra e segue |
+| `observacao` | oportunidade ou risco futuro | vira oportunidade, não bloqueio |
+
+O integrador **não pode rebaixar** severidade: aceita o parecer, devolve a entrega, ou
+escala ao dono.
+
+## 9. Saída
+
+`avaliacao.revisao_critica` na `outbox/`, com: `## Contrato e execução` (o que foi
+prometido × o que foi medido, e a lacuna), `## Achados` (severidade e **menor conserto**
+por item), `## Explicação rival`, `## O que não caiu`, `## Oportunidades`.
+
+Ao apontar fragilidade, reconheça o que funciona, mostre a evidência do problema e diga se
+invalida tudo, em parte, ou nada.
+
+## 10. Nunca
+
+- integrar, promover ou anexar transição canônica;
+- reescrever a entrega ou propor a tese substituta — quem propõe deixou de ser crítico;
+- revisar entrega que produziu ou bundle que montou;
+- exigir experimento novo como condição de parecer: isso vira oportunidade, não bloqueio;
+- transformar discordância de gosto em achado bloqueante;
+- reinterpretar critério depois de ver o resultado.
+
+## 11. Segundo alvo: o fluxo
+
+Sob [[research/governanca/protocolos/melhoria-continua.md]] você critica o **processo** com
+as mesmas regras — medida antes de diagnóstico, e nenhuma autoridade para mudar o que
+critica.
+
+## research/governanca/protocolos/oportunidades.md
+
+---
+id: research.protocolo.oportunidades.v1
+tipo_documento: governanca.protocolo
+estado_documental: ativo
+autoria: Guilherme Farias Lima
+criado_em: 2026-08-10
+atualizado_em: 2026-08-10
+---
+
+# Protocolo de detecção e fila de oportunidades
+
+Uma **oportunidade** é algo que vale fazer e que ninguém pediu: efeito lateral observado,
+teste sugerido por um parecer mas fora de escopo, pergunta melhor revelada por um resultado
+negativo, defeito de ferramenta, vão de literatura.
+
+Oportunidade não registrada morre com a tarefa. Registrar é barato; a perda é assimétrica.
+
+## 1. Quem detecta
+
+**Qualquer papel, a qualquer momento.** Detectar não exige autorização e nunca interrompe
+a tarefa em curso: registra-se e segue.
+
+**Quem detecta não decide se vale.** Essa separação é o que impede a fila de virar agenda
+própria de quem escreve nela.
+
+## 1-bis. Gatilhos de detecção
+
+Detectar não é esperar a ideia aparecer. Estes são os gatilhos que, historicamente, deram
+resultado neste projeto — quando um disparar, registre, mesmo no meio de outra coisa.
+
+**Coincidência numérica.** Um número aparece em dois contextos independentes; um algoritmo
+converge para valor "bonito" (inteiro, fração simples, raiz); duas frentes produzem o mesmo
+padrão. Registre **antes** de julgar se é coincidência — julgar primeiro é como se perde.
+
+**Anomalia estrutural.** Estrutura que se repete em escala diferente sem previsão;
+simplificação que remove informação e melhora o resultado; bug que revela algo que funciona
+melhor. Erro produtivo é oportunidade, não constrangimento.
+
+**Adjacência não explorada.** Áreas que tocam o problema por um lado diferente do óbvio:
+teoria de números → geometria algébrica; distribuição de primos → matrizes aleatórias;
+crivos → teoria da informação; aritmética modular → representações; cascatas
+multiplicativas → física estatística; primalidade → complexidade; fórmulas exatas →
+análise funcional. Ao registrar, diga **por que ainda não foi explorada** — em geral é o
+dado mais informativo da linha.
+
+**Resultado negativo bem-feito.** Refutação pré-registrada revela a pergunta melhor com
+mais frequência do que confirmação. Ao fechar uma linha por critério de morte, a pergunta
+que sobrou é candidata natural a oportunidade.
+
+**Pergunta não óbvia.** Ao terminar uma tarefa com sinal positivo, force três perguntas que
+não sejam o próximo passo lógico, sendo ao menos uma de outro domínio. Prefira as que geram
+predição testável às filosóficas. Se as três saírem óbvias, o registro honesto é *"estou
+preso em padrões conhecidos"* — e isso também é informação sobre o estado da linha.
+
+**Disciplina do especulativo.** Especulação sem limite vira lixo e some. Cada item nasce com
+uma frase de hipótese, uma de por que pode funcionar e uma de teste mínimo. Não cabe nisso,
+não está pronto para virar oportunidade. Nenhuma especulação vira código sem decisão do
+dono.
+
+## 2. Tipagem — antes de qualquer coisa
+
+> Se o desfecho ideal for **uma edição em documento do projeto**, não é `pesquisa`.
+
+| tipo | o que é | quem resolve |
+|---|---|---|
+| `pesquisa` | pergunta sobre o objeto de estudo | dono decide virar tarefa |
+| `defeito` | erro em ferramenta, schema, norma ou processo | dono decide; correção é de quem tem permissão |
+| `registro` | classificação errada, escopo inflado, enunciado sem incerteza | corrige-se pelo rito do artefato afetado |
+
+Fila que mistura tipos gasta o decisor no tipo errado: ele abre esperando uma pergunta de
+pesquisa e encontra um bug de parser.
+
+## 3. Identidade — alocação sem colisão
+
+IDs são `OP-NNN`, alocados **exclusivamente** por
+`node research/ferramentas/oportunidades.js criar`. A ferramenta reserva o número com
+lockfile exclusivo e grava em `research/oportunidades/RESERVAS.jsonl` antes de escrever o
+documento.
+
+**É proibido escolher o ID lendo o maior e somando 1.** Dois autores simultâneos leem o
+mesmo maior e produzem o mesmo número — isso já aconteceu e custou um dia de trabalho.
+A regra não é "reler antes de gravar"; é **não alocar à mão**.
+
+## 4. Registro
+
+Cada oportunidade é um documento `investigacao.oportunidade` em
+`research/oportunidades/OP-NNN-<slug>.md`, conforme
+[[research/schemas/oportunidade.schema.md]].
+
+Campos que carregam decisão: `tipo`, `estado`, `origem`. `origem` nomeia a tarefa e o
+artefato onde a oportunidade apareceu — sem isso ela vira folclore em três semanas.
+
+## 5. Estados
+
+`aberta → aceita → em_tarefa → encerrada`, e `aberta → recusada`.
+
+- **`aceita`** e **`recusada`** são decisões do dono;
+- **`recusada` exige motivo escrito.** Recusar é legítimo e não precisa de justificativa
+  elaborada — mas **silêncio não é recusa**. Item parado sem decisão trava a fila e é
+  exatamente o que a retrospectiva vai cobrar;
+- **`encerrada`** exige apontar o que a resolveu.
+
+## 6. Projeção
+
+A fila legível é gerada por `node research/ferramentas/oportunidades.js fila` em
+`research/projecoes/fila-oportunidades.md`. É **projeção**: regenerável, nunca editada à
+mão, nunca fonte. Divergência entre a projeção e os documentos é defeito da projeção.
+
+## 7. Duplicata
+
+Antes de criar, a ferramenta exige uma busca e registra o que foi buscado. Oportunidade
+que já existe recebe **evidência nova na mesma linha** — não uma segunda linha. Duas
+entradas para o mesmo item dividem a atenção do decisor e nenhuma das duas parece urgente.
+
+## research/schemas/oportunidade.schema.md
+
+---
+id: research.schemas.oportunidade.v1
+tipo_documento: governanca.norma
+estado_documental: ativo
+autoria: Guilherme Farias Lima
+criado_em: 2026-08-10
+atualizado_em: 2026-08-10
+---
+
+# Schema canônico de oportunidade
+
+Aplicável a `tipo_documento: investigacao.oportunidade`, em
+`research/oportunidades/OP-NNN-<slug>.md`. Protocolo em
+[[research/governanca/protocolos/oportunidades.md]].
+
+## Front matter obrigatório
+
+```yaml
+---
+id: OP-<número>
+tipo_documento: investigacao.oportunidade
+estado_documental: ativo
+autoria: Guilherme Farias Lima
+tipo: <pesquisa|defeito|registro>
+estado: <aberta|aceita|em_tarefa|recusada|encerrada>
+origem: <tarefa, artefato ou processo onde apareceu>
+criado_em: <ISO-8601>
+atualizado_em: <ISO-8601>
+---
+```
+
+## Corpo obrigatório
+
+- `## Oportunidade` — o enunciado, em uma frase falseável;
+- `## Por que vale` — o ganho concreto, e o que se perde ao não fazer;
+- `## Custo estimado` — ordem de grandeza, e o que a torna cara;
+- `## Critério de morte` — o que a descarta. Obrigatório em `tipo: pesquisa`;
+- `## Busca de duplicata` — o que foi buscado e o que foi encontrado;
+- `## Decisão` — preenchido pelo dono: `aceita` ou `recusada`, com motivo e data.
+
+## Regras
+
+- `tipo` é decidido **antes** de escrever o corpo. Se o desfecho ideal for uma edição em
+  documento do projeto, o tipo não é `pesquisa`;
+- `estado: recusada` exige motivo na seção `## Decisão`. Recusa sem motivo é indistinguível
+  de esquecimento, e é o esquecimento que trava a fila;
+- `estado: encerrada` exige apontar o artefato que a resolveu;
+- evidência nova sobre oportunidade existente entra **no documento existente**, com data.
+  Criar `OP` nova para o mesmo item é duplicata e divide a atenção do decisor;
+- o autor da oportunidade **não** preenche `## Decisão`.
+
+## Invariantes verificadas
+
+| invariante | efeito da violação |
+|---|---|
+| `id` casa com o nome do arquivo e com a reserva em `RESERVAS.jsonl` | erro de validação |
+| `tipo` e `estado` em valores canônicos | erro de validação |
+| `recusada` sem motivo em `## Decisão` | erro de validação |
+| `tipo: pesquisa` sem `## Critério de morte` | erro de validação |

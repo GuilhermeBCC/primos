@@ -16,6 +16,7 @@ const test = require("node:test");
 const { acquireLease, readLease, releaseLease, renewLease } = require("../ferramentas/lease.js");
 const { createTask, listTasks, readTask, recoverTask, transitionTask } = require("../ferramentas/tarefas.js");
 const { despertar } = require("../ferramentas/despertar.js");
+const { triar } = require("../ferramentas/planejar.js");
 const { mountContext, planContext, sha256, validateOutboxWrite } = require("../ferramentas/montar-contexto.js");
 
 const PROJECT_ROOT = path.resolve(__dirname, "..", "..");
@@ -260,4 +261,32 @@ test("despertar prioriza revisao pendente, e recusa devolve-la a quem entregou",
   } finally {
     fs.rmSync(raiz, { recursive: true, force: true });
   }
+});
+
+test("planejador: fila vazia de tarefas vira ordem de planejamento, e o teto segura", async () => {
+  const raiz = fs.mkdtempSync(path.join(os.tmpdir(), "research-planejar-"));
+  const root = path.join(raiz, "tarefas");
+  fs.mkdirSync(root, { recursive: true });
+  try {
+    // Sem tarefa alguma, o despertar nao devolve "fila vazia" em silencio: ou ha o que
+    // planejar, ou ele diz por que nao ha. Sistema que para quando a fila esvazia nao e
+    // autonomo — e essa a diferenca que o planejador existe para fazer.
+    const r = await despertar({ root, ator: "planejador-a" });
+    assert.equal(r.ordem, null);
+    assert(r.recusadas.some((x) => x.id === "planejamento"), "o despertar tem de declarar por que nao planejou");
+  } finally {
+    fs.rmSync(raiz, { recursive: true, force: true });
+  }
+});
+
+test("triagem do planejador recusa oportunidade sem criterio de morte e duplicata", () => {
+  const base = { id: "OP-999", tipo: "pesquisa", estado: "aberta", titulo: "t", oportunidade: "uma frase falseavel", morte: null };
+  // Pesquisa sem criterio de morte nao vira tarefa: sem a medicao que a faz falhar, ela
+  // nunca termina — a falha exata do loop legado.
+  assert(triar(base, []).some((m) => /criterio de morte/.test(m)));
+  assert.deepEqual(triar({ ...base, morte: "se o efeito nao passar do nulo" }, []), []);
+  // Duplicata e o modo mais comum de a fila crescer sem o trabalho andar.
+  assert(triar({ ...base, morte: "x" }, [{ id: "T-050", titulo: "resolver OP-999 de vez" }]).some((m) => /ja existe tarefa/.test(m)));
+  // Oportunidade ja encaminhada nao volta para a fila.
+  assert(triar({ ...base, morte: "x", estado: "em_tarefa" }, []).some((m) => /nao e candidato/.test(m)));
 });

@@ -63,8 +63,8 @@ dono.
 
 | tipo | o que é | quem resolve |
 |---|---|---|
-| `pesquisa` | pergunta sobre o objeto de estudo | dono decide virar tarefa |
-| `defeito` | erro em ferramenta, schema, norma ou processo | dono decide; correção é de quem tem permissão |
+| `pesquisa` | pergunta sobre o objeto de estudo | `planejador` decide virar tarefa |
+| `defeito` | erro em ferramenta, schema, norma ou processo | `planejador` decide; correção é de quem tem permissão |
 | `registro` | classificação errada, escopo inflado, enunciado sem incerteza | corrige-se pelo rito do artefato afetado |
 
 Fila que mistura tipos gasta o decisor no tipo errado: ele abre esperando uma pergunta de
@@ -94,7 +94,8 @@ artefato onde a oportunidade apareceu — sem isso ela vira folclore em três se
 
 `aberta → aceita → em_tarefa → encerrada`, e `aberta → recusada`.
 
-- **`aceita`** e **`recusada`** são decisões do dono;
+- **`aceita`** e **`recusada`** são decisões do `planejador` (`DEC-004`), tomadas com
+  critério declarado. O dono pode reverter qualquer uma, e não é esperado para nenhuma;
 - **`recusada` exige motivo escrito.** Recusar é legítimo e não precisa de justificativa
   elaborada — mas **silêncio não é recusa**. Item parado sem decisão trava a fila e é
   exatamente o que a retrospectiva vai cobrar;

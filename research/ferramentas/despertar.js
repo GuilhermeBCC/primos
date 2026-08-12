@@ -21,6 +21,7 @@
 const fs = require("node:fs");
 const path = require("node:path");
 const { listTasks, readTask, transitionTask } = require("./tarefas");
+const { planejar } = require("./planejar");
 const { dataLocal } = require("./metadata");
 
 const PROJECT_ROOT = path.resolve(__dirname, "..", "..");
@@ -108,6 +109,33 @@ function selecionar(root, ator, options = {}) {
         recusadas,
       };
     }
+  }
+  // Nenhuma tarefa pede atencao. Antes de dizer "fila vazia", verifica se ha o que planejar
+  // — e essa e a diferenca entre um sistema que para quando a fila esvazia e um que nao.
+  try {
+    const plano = planejar({ root, ator, teto: options.teto });
+    if (plano.vagas > 0 && plano.candidatas.length) {
+      return {
+        ordem: {
+          tarefa: null,
+          titulo: `planejar ${Math.min(plano.vagas, plano.candidatas.length)} tarefa(s) a partir da fila de oportunidades`,
+          papel: "planejador",
+          arquivo_do_papel: arquivoDePapel("planejador"),
+          pasta: "research/oportunidades",
+          estado_atual: null,
+          proximo_estado: null,
+          porque: `fila de tarefas com ${plano.vagas} vaga(s) e ${plano.candidatas.length} oportunidade(s) elegivel(is)`,
+          candidatas: plano.candidatas.map((c) => ({ id: c.id, tipo: c.tipo, titulo: c.titulo })),
+          ator,
+        },
+        recusadas,
+      };
+    }
+    recusadas.push({ id: "planejamento", motivo: plano.vagas <= 0
+      ? `fila cheia: ${plano.vivas}/${plano.teto} tarefas vivas`
+      : `sem oportunidade elegivel: ${plano.recusadas.length} recusada(s) na triagem` });
+  } catch (e) {
+    recusadas.push({ id: "planejamento", motivo: e.message });
   }
   return { ordem: null, recusadas };
 }

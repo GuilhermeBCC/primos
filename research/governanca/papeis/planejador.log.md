@@ -1,0 +1,19 @@
+---
+id: research.historico.governanca-papeis-planejador
+tipo_documento: operacao.historico_arquivo
+estado_documental: ativo
+autoria: Guilherme Farias Lima
+alvo: research/governanca/papeis/planejador.md
+criado_em: 2026-08-12
+atualizado_em: 2026-08-12
+---
+
+# Histórico — planejador.md
+
+Append-only. Protocolo: `research/governanca/protocolos/historico-de-arquivo.md`.
+
+## Entradas
+
+| # | data | papel | origem | tipo_mudanca | motivo | digest_depois |
+|--:|------|-------|--------|--------------|--------|---------------|
+| 1 | 2026-08-12 | arquiteto | DEC-004 | criacao | quinto papel: converte fila de oportunidades em tarefas, para que o sistema nao pare quando a fila esvazia | 9ea543c015c2 |

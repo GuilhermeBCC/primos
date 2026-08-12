@@ -72,11 +72,23 @@ Ao encontrar número sem fonte: tente regenerá-lo; se reproduzir, anote a fonte
 sinalize como suspeito. **Nunca silencie.** Registro histórico datado se clarifica com
 nota, não se reescreve.
 
-### 2.5 Aprovação do dono é gate
+### 2.5 A barra de evidência é o gate
 
-Nada entra na superfície canônica — adição ou retratação — sem **aprovação explícita do
-dono** para aquela proposta específica. Aprovação automática por política do sistema não
-substitui a humana. `README.md` não se modifica sem autorização.
+Substitui a aprovação do dono em `DEC-004`. Nada entra na superfície canônica — adição,
+promoção ou retratação — sem **as quatro condições, simultaneamente**:
+
+1. **artefato regenerável** — script + comando + saída, prova formal completa, ou fonte
+   publicada;
+2. **nenhum parecer crítico bloqueante aberto** contra a entidade;
+3. **quorum adversarial de dois atores distintos**, nenhum deles o executor, cada um
+   instruído a refutar e tendo falhado;
+4. **conformidade verificada** pelo `revisor-integrador`, papel distinto do crítico.
+
+Nenhum ator dispensa qualquer uma delas, e isso **inclui o dono**: ele veta, e não promove
+por assinatura. A barra não tem os estados que uma pessoa tem — confiança, cansaço, pressa.
+
+**Mudar esta regra continua sendo exclusivo do dono.** Um sistema que reescreve o próprio
+gate de promoção contorna a barra por dentro. `README.md` não se modifica sem autorização.
 
 ### 2.6 Classificação
 

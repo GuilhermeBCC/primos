@@ -125,7 +125,7 @@ function createOpportunity({ titulo, tipo, origem, data }) {
     "## Custo estimado", "", "<!-- ordem de grandeza, e o que a torna cara -->", "",
     ...morte,
     "## Busca de duplicata", "", "<!-- o que foi buscado, e o que foi encontrado -->", "",
-    "## Decisão", "", "<!-- preenchido pelo dono: aceita | recusada, com motivo e data -->", "",
+    "## Decisão", "", "<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->", "",
   ].join("\n"), "utf8");
   return { id: record.id, file };
 }

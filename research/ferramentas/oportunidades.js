@@ -150,6 +150,9 @@ function renderQueue() {
     "tipo_documento: operacao.fila",
     "estado_documental: ativo",
     "autoria: Guilherme Farias Lima",
+    // `destino: lab` e o que acorda o curador. Sem alguem escrevendo isto, o papel dele era
+    // inalcancavel — existia e nunca era chamado, que foi o mesmo defeito do integrador.
+    ...(options.destino === "lab" ? ["destino: lab"] : []),
     `criado_em: ${dataLocal()}`,
     `atualizado_em: ${dataLocal()}`,
     "---",
@@ -209,7 +212,7 @@ function main(argv) {
     return 0;
   }
 
-  console.log("uso: oportunidades.js <criar|fila|listar> [--titulo T] [--tipo pesquisa|defeito|registro] [--origem O]");
+  console.log("uso: oportunidades.js <criar|fila|listar> [--titulo T] [--tipo pesquisa|defeito|registro] [--origem O] [--destino tarefa|lab]");
   return 1;
 }
 

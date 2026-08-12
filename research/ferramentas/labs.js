@@ -142,6 +142,40 @@ function semTarefaViva(options = {}) {
     .filter((l) => l.tarefas_vivas === 0);
 }
 
+// O diretor precisa poder ESCREVER o objeto e o criterio que o papel dele manda formular.
+// Sem isto ele acordava, lia que a primeira entrega era formular o objeto, e nao tinha onde.
+function atualizar(slugLab, campos) {
+  const arquivo = path.join(LABS, slugLab, "lab.md");
+  if (!fs.existsSync(arquivo)) throw new Error(`lab nao encontrado: ${slugLab}`);
+  let texto = fs.readFileSync(arquivo, "utf8");
+  const secoes = { objeto: "Objeto", encerramento: "Critério de encerramento", dados: "Dados a conferir", nao_e: "O que este lab NÃO é", heranca: "Herança" };
+  for (const [chave, titulo] of Object.entries(secoes)) {
+    if (!campos[chave]) continue;
+    const re = new RegExp(`(^## ${titulo}\\s*$)([\\s\\S]*?)(?=^## |\\Z)`, "m");
+    if (!re.test(texto)) throw new Error(`secao '${titulo}' ausente em ${slugLab}`);
+    texto = texto.replace(re, `$1\n\n${campos[chave]}\n\n`);
+  }
+  // Tecnica descartada e append-only: e o registro que impede o proximo diretor de repetir
+  // tentativa ja marcada como falha, e sobrescreve-lo apagaria exatamente isso.
+  if (campos.descartar) {
+    const re = /(^## Técnicas descartadas\s*$)([\s\S]*?)(?=^## |\Z)/m;
+    texto = texto.replace(re, (m, cab, corpo) => `${cab}${corpo.replace(/\s*$/, "")}\n\n- ${campos.descartar}\n\n`);
+  }
+  if (campos.estado) {
+    if (!ESTADOS.has(campos.estado)) throw new Error(`estado_lab invalido '${campos.estado}'`);
+    texto = texto.replace(/^estado_lab: .*$/m, `estado_lab: ${campos.estado}`);
+  }
+  if (campos.desfecho) {
+    if (!DESFECHOS.has(campos.desfecho)) throw new Error(`desfecho invalido '${campos.desfecho}'`);
+    texto = /^desfecho: /m.test(texto)
+      ? texto.replace(/^desfecho: .*$/m, `desfecho: ${campos.desfecho}`)
+      : texto.replace(/^estado_lab: (.*)$/m, `estado_lab: $1\ndesfecho: ${campos.desfecho}`);
+  }
+  texto = texto.replace(/^atualizado_em: .*$/m, `atualizado_em: ${campos.data || dataLocal()}`);
+  fs.writeFileSync(arquivo, texto, "utf8");
+  return path.relative(PROJECT_ROOT, arquivo).split(path.sep).join("/");
+}
+
 function main(argv) {
   const [comando, ...resto] = argv;
   const o = {};
@@ -156,13 +190,19 @@ function main(argv) {
     console.log(`${labs.length} lab(s)`);
     return 0;
   }
+  if (comando === "atualizar") { console.log(`atualizado: ${atualizar(o.lab, o)}`); return 0; }
+  if (comando === "encerrar") {
+    if (!o.desfecho) throw new Error("--desfecho obrigatorio: 'resolvida' e 'abandonada' contam a mesma coisa no indice e significam coisas opostas para quem for reabrir");
+    console.log(`encerrado: ${atualizar(o.lab, { ...o, estado: "encerrada" })}`);
+    return 0;
+  }
   if (comando === "sem-tarefa") {
     const labs = semTarefaViva({ root: o.root });
     for (const l of labs) console.log(`${l.id.padEnd(42)} ${l.estado_lab} — sem tarefa viva, precisa de diretor`);
     console.log(`${labs.length} lab(s) sem tarefa viva`);
     return 0;
   }
-  console.log("uso: labs.js <criar|listar|sem-tarefa> [--nome N --objeto O --encerramento E]");
+  console.log("uso: labs.js <criar|listar|atualizar|encerrar|sem-tarefa> [--lab slug] [--objeto O] [--encerramento E] [--descartar T] [--desfecho D]");
   return 1;
 }
 
@@ -171,4 +211,4 @@ if (require.main === module) {
   catch (e) { console.error(`[LABS] ${e.message}`); process.exitCode = 1; }
 }
 
-module.exports = { DESFECHOS, ESTADOS, criar, ler, semTarefaViva };
+module.exports = { DESFECHOS, ESTADOS, atualizar, criar, ler, semTarefaViva };

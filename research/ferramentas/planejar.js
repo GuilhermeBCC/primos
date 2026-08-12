@@ -26,6 +26,7 @@ const fs = require("node:fs");
 const path = require("node:path");
 const { createTask, listTasks } = require("./tarefas");
 const { dataLocal, listMarkdownFiles, parseMarkdownFile } = require("./metadata");
+const { appendHistory } = require("./historico");
 
 const PROJECT_ROOT = path.resolve(__dirname, "..", "..");
 const OPORTUNIDADES = path.join(PROJECT_ROOT, "research", "oportunidades");
@@ -133,7 +134,28 @@ async function criar(op, options) {
     objective: (op.oportunidade || op.titulo).split(/\r?\n/).join(" ").slice(0, 400),
     instructions: instrucoes,
   });
+  // Marcar a origem e o que fecha o laco. Sem isto a OP continua `aberta`, volta a ser
+  // candidata na rodada seguinte, e o planejador recria a mesma tarefa indefinidamente — a
+  // guarda de duplicata por titulo so atenua, e depende de o titulo casar.
+  marcarEmTarefa(op, r.state?.id || r.id);
   return { tarefa: r.state?.id || r.id, oportunidade: op.id };
+}
+
+function marcarEmTarefa(op, tarefaId) {
+  const arquivo = path.join(PROJECT_ROOT, op.caminho);
+  let texto = fs.readFileSync(arquivo, "utf8");
+  texto = texto.replace(/^estado: .*$/m, "estado: em_tarefa");
+  texto = texto.replace(/^atualizado_em: .*$/m, `atualizado_em: ${dataLocal()}`);
+  const i = texto.search(/^## Decis[aã]o\s*$/m);
+  const decisao = `\n**Aceita pelo planejador em ${dataLocal()}.** Encaminhada para \`${tarefaId}\`.\n`;
+  texto = i === -1 ? `${texto.replace(/\s*$/, "")}\n\n## Decisão\n${decisao}` : texto.slice(0, texto.indexOf("\n", i) + 1) + decisao;
+  fs.writeFileSync(arquivo, texto, "utf8");
+  try {
+    appendHistory(arquivo, {
+      motivo: `aceita pelo planejador e encaminhada para ${tarefaId}; sem esta marca a oportunidade voltaria a ser candidata na proxima rodada`,
+      papel: "planejador", origem: "planejar.js", data: dataLocal(), root: PROJECT_ROOT,
+    });
+  } catch { /* historico ausente nao deve derrubar a criacao da tarefa */ }
 }
 
 async function main(argv) {

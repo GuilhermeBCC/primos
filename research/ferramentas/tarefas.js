@@ -13,6 +13,8 @@ const fs = require("node:fs");
 const path = require("node:path");
 const { parseMarkdownFile } = require("./metadata.js");
 const { acquireLease, isExpired, readLease, releaseLease } = require("./lease.js");
+// Carregado sob demanda: `propor.js` requer `tarefas.js`, e o ciclo quebraria no topo.
+const propostasPendentes = (dir) => require("./propor.js").propostasPendentes(dir);
 
 const TASK_ID = /^T-\d{3,}$/;
 // `em_conformidade` separa os dois eixos de julgamento, que sao independentes: o critico
@@ -133,7 +135,7 @@ function eventFromFile(file) {
   // round-trip, o hash recalculado diverge, e a falha aparece como "Hash invalido" — que se
   // le como adulteracao da cadeia, nao como campo faltando no parser. Foi exatamente o que
   // aconteceu ao introduzir `ator`. Quem acrescentar campo ao payload tem de acrescentar aqui.
-  for (const key of ["estado_anterior", "estado_destino", "titulo", "papel", "objetivo_sha256", "instrucoes_sha256", "ator"]) {
+  for (const key of ["estado_anterior", "estado_destino", "titulo", "papel", "objetivo_sha256", "instrucoes_sha256", "ator", "oportunidade", "por_criterio_de_morte"]) {
     if (metadata[key] !== undefined) payload[key] = String(metadata[key]);
   }
   payload.motivo = motivo;
@@ -354,7 +356,28 @@ async function transitionTask(root, id, status, options = {}) {
     if (status === "resultado_entregue") validateDeliveryReady(directory, id);
     if (TERMINAL.has(status) && !String(options.reason || "").trim()) throw taskError("REASON_REQUIRED", `Motivo obrigatorio para ${status}.`);
     exigirSeparacao(current.events, status, options.ator);
-    const event = { version: 1, taskId: id, seq: current.events.length + 1, eventId: options.eventId || crypto.randomUUID(), at: options.at || new Date().toISOString(), type: "tarefa.transicao", payload: { estado_anterior: previous, estado_destino: status, motivo: options.reason || "Transicao operacional.", ...(options.ator ? { ator: options.ator } : {}) }, prevHash: current.events.at(-1).hash };
+
+    // Porta 1 — proposta sem decisao. O executor pode ter proposto tarefa ou oportunidade na
+    // outbox; se a revisao passar por cima, o achado some e o canal de proposta vira teatro.
+    if (status === "em_revisao") {
+      const pend = propostasPendentes(directory);
+      if (pend) {
+        throw taskError("PROPOSTAS_PENDENTES", `${pend.total - pend.decididas} proposta(s) sem decisao em ${pend.arquivo}. Rode 'node research/ferramentas/propor.js confirmar --task-dir ${directory} --ator <voce>' antes de revisar.`);
+      }
+    }
+
+    // Porta 2 — falha que nao realimenta. Tarefa morta pelo PROPRIO criterio e resultado
+    // cientifico legitimo e nao gera nada; qualquer outra falha tem de deixar rastro na fila,
+    // senao o sistema esquece o que descobriu ao falhar.
+    if (status === "falhou") {
+      const porCriterio = options.porCriterioDeMorte === true || options.porCriterioDeMorte === "true";
+      const op = String(options.oportunidade || "").trim();
+      if (!porCriterio && !op) {
+        throw taskError("FALHA_SEM_RASTRO", "Falhar exige --por-criterio-de-morte (a tarefa morreu pela medicao que ela mesma declarou, e isso e resultado) OU --oportunidade OP-NNN (a falha achou algo que volta para a fila).");
+      }
+      if (op && !/^OP-\d{3,}$/.test(op)) throw taskError("FALHA_SEM_RASTRO", `--oportunidade invalida: '${op}'`);
+    }
+    const event = { version: 1, taskId: id, seq: current.events.length + 1, eventId: options.eventId || crypto.randomUUID(), at: options.at || new Date().toISOString(), type: "tarefa.transicao", payload: { estado_anterior: previous, estado_destino: status, motivo: options.reason || "Transicao operacional.", ...(options.ator ? { ator: options.ator } : {}), ...(options.oportunidade ? { oportunidade: options.oportunidade } : {}), ...(options.porCriterioDeMorte ? { por_criterio_de_morte: "sim" } : {}) }, prevHash: current.events.at(-1).hash };
     event.hash = eventHash(event); appendEvent(directory, event);
     const meta = current.projection.metadata;
     const { title, objective, instructions } = projectionFields(directory, id);
@@ -375,7 +398,7 @@ function parseFlags(argv) { const [command, ...rest] = argv, flags = {}; for (le
 async function main(argv = process.argv.slice(2)) {
   const { command, flags } = parseFlags(argv); if (!flags.root) throw taskError("INVALID_ARGUMENT", "--root e obrigatorio."); let result;
   if (command === "create") result = await createTask(flags.root, { id: flags.id, title: flags.title, role: flags.role, objective: flags.objective, instructions: flags.instructions, lab: flags.lab });
-  else if (command === "transition") result = await transitionTask(flags.root, flags.id, flags.status, { reason: flags.reason, ator: flags.ator, eventId: flags["event-id"], owner: flags.owner, claimToken: flags["claim-token"], claimTtlMs: flags["claim-ttl-ms"] ? Number(flags["claim-ttl-ms"]) : undefined });
+  else if (command === "transition") result = await transitionTask(flags.root, flags.id, flags.status, { reason: flags.reason, ator: flags.ator, oportunidade: flags.oportunidade, porCriterioDeMorte: flags["por-criterio-de-morte"], eventId: flags["event-id"], owner: flags.owner, claimToken: flags["claim-token"], claimTtlMs: flags["claim-ttl-ms"] ? Number(flags["claim-ttl-ms"]) : undefined });
   else if (command === "list") result = listTasks(flags.root, { status: flags.status ? flags.status.split(",") : undefined });
   else if (command === "recover") result = await recoverTask(flags.root, flags.id);
   else if (command === "show") result = readTask(flags.root, flags.id);

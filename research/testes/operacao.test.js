@@ -380,3 +380,41 @@ test("executor propoe na outbox, revisor confirma, e o executor nao confirma a s
     fs.rmSync(raiz, { recursive: true, force: true });
   }
 });
+
+test("proposta sem decisao barra a revisao, e falha sem rastro barra o encerramento", async () => {
+  const raiz = fs.mkdtempSync(path.join(os.tmpdir(), "research-portas-"));
+  const root = path.join(raiz, "tarefas");
+  fs.mkdirSync(root, { recursive: true });
+  const L = (a) => a.join(String.fromCharCode(10));
+  try {
+    await entregar(root, "T-700", "Tarefa com proposta pendente", "agente-a");
+    const td = path.join(root, "T-700");
+    iniciar(td);
+    fs.appendFileSync(path.join(td, "outbox", "propostas.md"),
+      L(["", "### tarefa: proposta esquecida", "- morte: um criterio qualquer", ""]));
+
+    // Sem isto, uma proposta esquecida na outbox some sem ninguem notar e o canal vaza.
+    await assert.rejects(
+      () => transitionTask(root, "T-700", "em_revisao", { reason: "r", ator: "critico-b" }),
+      (e) => e.code === "PROPOSTAS_PENDENTES",
+    );
+    await confirmar(td, { ator: "critico-b", executor: "agente-a", root });
+    await transitionTask(root, "T-700", "em_revisao", { reason: "r", ator: "critico-b" });
+
+    // Falhar exige rastro: ou morreu pelo proprio criterio (resultado legitimo), ou achou
+    // algo que volta para a fila. Falha muda sem nenhum dos dois some da memoria do sistema.
+    await assert.rejects(
+      () => transitionTask(root, "T-700", "falhou", { reason: "nao deu certo", ator: "critico-b" }),
+      (e) => e.code === "FALHA_SEM_RASTRO",
+    );
+    await transitionTask(root, "T-700", "falhou", {
+      reason: "o efeito nao passou do nulo na escala pedida", ator: "critico-b", porCriterioDeMorte: true,
+    });
+    assert.equal(readTask(root, "T-700").state.status, "falhou");
+    // O rastro fica no evento, nao so no console.
+    const ev = readTask(root, "T-700").events.at(-1);
+    assert.equal(ev.payload.por_criterio_de_morte, "sim");
+  } finally {
+    fs.rmSync(raiz, { recursive: true, force: true });
+  }
+});

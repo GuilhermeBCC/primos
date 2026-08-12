@@ -15,13 +15,25 @@ const { parseMarkdownFile } = require("./metadata.js");
 const { acquireLease, isExpired, readLease, releaseLease } = require("./lease.js");
 
 const TASK_ID = /^T-\d{3,}$/;
+// `em_conformidade` separa os dois eixos de julgamento, que sao independentes: o critico
+// julga MERITO (a evidencia sustenta a conclusao?) e o integrador julga RITO (a entrega
+// cumpriu o processo?). Entrega impecavel no rito pode nao sustentar a propria conclusao, e
+// o inverso tambem acontece — colapsar os dois num estado so faz um dos eixos sumir.
+//
+// O estado tambem e o que torna a condicao 4 de AGENTS.md secao 2.5 executavel em vez de
+// declarativa: antes dele, o fluxo ia de `em_revisao` direto a `concluida` e o integrador
+// era papel escrito que nunca era chamado.
 const STATES = [
   "criada", "contexto_pendente", "montando_contexto", "contexto_pronto",
-  "reivindicada", "executando", "resultado_entregue", "em_revisao",
+  "reivindicada", "executando", "resultado_entregue", "em_revisao", "em_conformidade",
 ];
 const TERMINAL = new Set(["concluida", "falhou", "cancelada"]);
 const NEXT = Object.fromEntries(STATES.map((state, index) => [state, new Set(index === STATES.length - 1 ? [...TERMINAL] : [STATES[index + 1]])]));
 for (const state of TERMINAL) NEXT[state] = new Set();
+// Merito reprovado encerra na hora: nao ha por que conferir o rito de uma entrega cuja
+// conclusao nao se sustenta.
+NEXT.em_revisao.add("falhou");
+NEXT.em_revisao.add("cancelada");
 
 function taskError(code, message) { const error = new Error(message); error.code = code; return error; }
 function stable(value) {
@@ -198,6 +210,7 @@ function listTasks(root, options = {}) {
       atualizado_em: tarefa.state.updatedAt,
       eventos: tarefa.events.length,
       ator_entrega: atorDe(tarefa.events, "resultado_entregue"),
+      ator_revisao: atorDe(tarefa.events, "em_revisao"),
       lease: leaseAtiva(taskDirectory(root, nome)),
     });
   }
@@ -229,17 +242,31 @@ function atorDe(eventos, estadoDestino) {
   return null;
 }
 
-const EXIGEM_ATOR = new Set(["resultado_entregue", "em_revisao", "concluida", "falhou"]);
+const EXIGEM_ATOR = new Set(["resultado_entregue", "em_revisao", "em_conformidade", "concluida", "falhou"]);
 
+// Tres atores distintos, e cada exclusao tem uma razao propria:
+//
+//   critico     != executor    ninguem julga o merito do que produziu;
+//   integrador  != executor    ninguem atesta o rito do que produziu;
+//   integrador  != critico     e isto que MATERIALIZA o quorum adversarial da condicao 3 de
+//                              AGENTS.md secao 2.5. Um so revisor e ponto unico de falha, e
+//                              dois pareceres do mesmo ator sao um parecer escrito duas vezes.
 function exigirSeparacao(eventos, status, ator) {
   if (!EXIGEM_ATOR.has(status)) return;
   if (!String(ator || "").trim()) {
-    throw taskError("ATOR_OBRIGATORIO", `Transicao para ${status} exige --ator: sem identidade nao ha como conferir a separacao executor/critico.`);
+    throw taskError("ATOR_OBRIGATORIO", `Transicao para ${status} exige --ator: sem identidade nao ha como conferir a separacao entre executor, critico e integrador.`);
   }
   if (status === "resultado_entregue") return;
   const executor = atorDe(eventos, "resultado_entregue");
+  const critico = atorDe(eventos, "em_revisao");
   if (executor && executor === ator) {
-    throw taskError("SEPARACAO_VIOLADA", `${ator} entregou esta tarefa e nao pode revisa-la. Revisao de merito exige ator distinto (research/governanca/protocolos/revisao-critica.md secao 5).`);
+    throw taskError("SEPARACAO_VIOLADA", `${ator} entregou esta tarefa e nao pode julga-la. Merito e conformidade exigem ator distinto do executor (research/governanca/protocolos/revisao-critica.md secao 5).`);
+  }
+  // So `concluida` exige o terceiro ator. `em_conformidade` e o critico FECHANDO o proprio
+  // parecer e passando a bola — proibi-lo ali deixaria a tarefa sem ninguem que pudesse
+  // move-la, que foi o que a primeira versao desta regra fez.
+  if (status === "concluida" && critico && critico === ator) {
+    throw taskError("QUORUM_INSUFICIENTE", `${ator} emitiu o parecer de merito e nao pode tambem atestar a conformidade. A condicao 3 de AGENTS.md secao 2.5 exige dois atores distintos, nenhum deles o executor.`);
   }
 }
 

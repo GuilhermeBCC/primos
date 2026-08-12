@@ -34,12 +34,26 @@ const PAPEIS = path.join("research", "governanca", "papeis");
 // resultado — deixa-la esperando enquanto se abre tarefa nova e a forma mais barata de
 // acumular estoque em processo. Execucao vem antes de montagem pela mesma razao: contexto
 // pronto e investimento feito.
+const JULGAMENTO = new Set(["resultado_entregue", "em_revisao", "em_conformidade"]);
+
 const PRIORIDADE = [
   {
     estado: "resultado_entregue",
     papel: () => "revisor-critico",
     proximo: "em_revisao",
     porque: "entrega aguardando parecer de merito; fechar o que ja foi feito vem antes de comecar o proximo",
+  },
+  {
+    estado: "em_conformidade",
+    papel: () => "revisor-integrador",
+    proximo: "concluida",
+    porque: "merito ja julgado; falta o atestado de conformidade, que e o segundo voto do quorum",
+  },
+  {
+    estado: "em_revisao",
+    papel: () => "revisor-critico",
+    proximo: "em_conformidade",
+    porque: "parecer de merito em curso; concluir antes de abrir frente nova",
   },
   {
     estado: "contexto_pronto",
@@ -89,8 +103,14 @@ function selecionar(root, ator, options = {}) {
       }
       // A separacao e verificada AQUI, na selecao, e nao so na transicao. Entregar a tarefa
       // ao proprio executor e depois recusar a transicao desperdicaria o ciclo inteiro.
-      if (faixa.estado === "resultado_entregue" && tarefa.ator_entrega && tarefa.ator_entrega === ator) {
-        recusadas.push({ id: tarefa.id, motivo: `${ator} entregou esta tarefa e nao pode revisa-la; aguarda ator distinto` });
+      if (JULGAMENTO.has(faixa.estado) && tarefa.ator_entrega && tarefa.ator_entrega === ator) {
+        recusadas.push({ id: tarefa.id, motivo: `${ator} entregou esta tarefa e nao pode julga-la; aguarda ator distinto` });
+        continue;
+      }
+      // O integrador tambem nao pode ser o critico: entregar-lhe a tarefa e recusar a
+      // transicao depois gastaria o ciclo inteiro por nada.
+      if (faixa.estado === "em_conformidade" && tarefa.ator_revisao && tarefa.ator_revisao === ator) {
+        recusadas.push({ id: tarefa.id, motivo: `${ator} deu o parecer de merito e nao pode atestar a conformidade; aguarda terceiro ator` });
         continue;
       }
       const papel = faixa.papel(tarefa);

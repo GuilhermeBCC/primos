@@ -12,7 +12,16 @@ atualizado_em: 2026-08-04
 Fluxo autorizado:
 
 `criada → contexto_pendente → montando_contexto → contexto_pronto → reivindicada →
-executando → resultado_entregue → em_revisao → concluida|falhou|cancelada`.
+executando → resultado_entregue → em_revisao → em_conformidade → concluida|falhou|cancelada`.
+
+`em_revisao` também vai direto a `falhou`: mérito reprovado encerra na hora, e não há por que
+conferir o rito de uma entrega cuja conclusão não se sustenta.
+
+**Três atores distintos, e cada exclusão tem razão própria.** Quem executou não julga o
+mérito nem atesta o rito do que produziu; e quem deu o parecer de mérito não atesta a
+conformidade — dois pareceres do mesmo ator são um parecer escrito duas vezes. É essa
+terceira exclusão que materializa o quórum adversarial da condição 3 de `AGENTS.md` §2.5.
+O fluxo confere nas duas pontas: na transição e na seleção do despertar.
 
 Cada transição cria um `eventos/NNNNNN-*.md` append-only, ligado ao hash anterior.
 `tarefa.md` é projeção da cadeia; uma retomada revalida os hashes e regenera essa

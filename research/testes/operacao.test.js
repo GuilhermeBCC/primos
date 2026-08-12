@@ -65,10 +65,12 @@ test("tarefa cria estrutura completa e percorre apenas o plano operacional exato
   await transitionTask(tasks, "T-001", "resultado_entregue", { claimToken, ator: "executor-teste" });
   // A partir daqui o ator muda: quem entregou nao revisa.
   await transitionTask(tasks, "T-001", "em_revisao", { ator: "critico-teste" });
-  await transitionTask(tasks, "T-001", "concluida", { reason: "Entrega revisada e aceita.", ator: "critico-teste" });
-  const current = readTask(tasks, "T-001"); assert.equal(current.state.status, "concluida"); assert.equal(current.events.length, 9);
+  // Terceiro ator: merito e rito sao eixos independentes, e o integrador e o segundo voto.
+  await transitionTask(tasks, "T-001", "em_conformidade", { reason: "Merito julgado.", ator: "critico-teste" });
+  await transitionTask(tasks, "T-001", "concluida", { reason: "Conformidade atestada.", ator: "integrador-teste" });
+  const current = readTask(tasks, "T-001"); assert.equal(current.state.status, "concluida"); assert.equal(current.events.length, 10);
   const eventFiles = fs.readdirSync(path.join(tasks, "T-001", "eventos"));
-  assert.equal(eventFiles.length, 9); assert.ok(eventFiles.every((name, index) => name.startsWith(String(index + 1).padStart(6, "0")) && name.endsWith(".md")));
+  assert.equal(eventFiles.length, 10); assert.ok(eventFiles.every((name, index) => name.startsWith(String(index + 1).padStart(6, "0")) && name.endsWith(".md")));
   assert.match(fs.readFileSync(path.join(tasks, "T-001", "eventos", eventFiles[1]), "utf8"), /hash_anterior: [0-9a-f]{64}/);
   await assert.rejects(transitionTask(tasks, "T-001", "falhou"), (error) => error.code === "INVALID_TRANSITION");
 });
@@ -204,11 +206,20 @@ test("separacao executor/critico: quem entrega nao revisa", async () => {
     );
     // Ator distinto passa, e a proibicao segue valendo ate o estado terminal.
     await transitionTask(root, "T-900", "em_revisao", { reason: "revisao por outro ator", ator: "agente-b" });
+    await transitionTask(root, "T-900", "em_conformidade", { reason: "merito julgado", ator: "agente-b" });
+
+    // O executor tampouco atesta a conformidade do que produziu.
     await assert.rejects(
       () => transitionTask(root, "T-900", "concluida", { reason: "auto-aprovacao", ator: "agente-a" }),
       (e) => e.code === "SEPARACAO_VIOLADA",
     );
-    await transitionTask(root, "T-900", "concluida", { reason: "aprovada pelo critico", ator: "agente-b" });
+    // E o critico nao e o proprio integrador: dois pareceres do mesmo ator sao um parecer
+    // escrito duas vezes, e a condicao 3 de AGENTS.md 2.5 pede dois atores.
+    await assert.rejects(
+      () => transitionTask(root, "T-900", "concluida", { reason: "critico atesta a si mesmo", ator: "agente-b" }),
+      (e) => e.code === "QUORUM_INSUFICIENTE",
+    );
+    await transitionTask(root, "T-900", "concluida", { reason: "conformidade atestada pelo terceiro ator", ator: "agente-c" });
     assert.equal(readTask(root, "T-900").state.status, "concluida");
   } finally {
     fs.rmSync(raiz, { recursive: true, force: true });
@@ -248,7 +259,16 @@ test("despertar prioriza revisao pendente, e recusa devolve-la a quem entregou",
     // a separacao e checada na SELECAO, antes de gastar o ciclo do agente.
     r = await despertar({ root, ator: "agente-a" });
     assert.equal(r.ordem.tarefa, "T-910");
-    assert(r.recusadas.some((x) => x.id === "T-911" && /nao pode revisa-la/.test(x.motivo)));
+    assert(r.recusadas.some((x) => x.id === "T-911" && /nao pode julga-la/.test(x.motivo)));
+
+    // Com merito julgado, o despertar chama o INTEGRADOR — e recusa devolve-lo ao critico.
+    await transitionTask(root, "T-911", "em_revisao", { reason: "m", ator: "agente-b" });
+    await transitionTask(root, "T-911", "em_conformidade", { reason: "m", ator: "agente-b" });
+    r = await despertar({ root, ator: "agente-c" });
+    assert.equal(r.ordem.tarefa, "T-911");
+    assert.equal(r.ordem.papel, "revisor-integrador");
+    r = await despertar({ root, ator: "agente-b" });
+    assert(r.recusadas.some((x) => x.id === "T-911" && /nao pode atestar a conformidade/.test(x.motivo)));
 
     // Despertar de inspecao NAO mexe no estado: selecionar e reservar sao atos separados.
     assert.equal(listTasks(root, { status: "criada" }).length, 1);

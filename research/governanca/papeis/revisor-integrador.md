@@ -27,14 +27,24 @@ Nesta ordem, parando no primeiro que reprovar:
 6. **Parecer crítico** — existe, e nenhum achado `bloqueante` está aberto;
 7. **Linguagem epistemológica** — a conclusão não excede a evidência;
 8. **Originalidade**, quando pertinente;
-9. **Autorização** para a transição pretendida.
+9. **A barra de `AGENTS.md` §2.5**, quando a entrega toca a superfície canônica. Você é a
+   condição 4 dela, e confere as outras três: artefato regenerável, nenhum parecer
+   bloqueante aberto, e quórum de dois atores distintos — você e o crítico, nenhum dos dois
+   o executor.
+
+Você é quem transiciona `em_conformidade → concluida`. Enquanto não fizer, a tarefa não
+fecha, e é por isso que este papel deixou de ser decorativo em `DEC-004`.
 
 ## 2. Achado crítico não se rebaixa
 
 `bloqueante` aberto impede integração, e **você não pode reclassificá-lo**. Suas saídas
-são: aceitar, devolver por defeito formal, rejeitar, ou escalar ao dono. Rebaixar
-severidade transformaria a revisão crítica em carimbo — o modo de falha que a separação de
-papéis existe para impedir.
+são: aceitar, devolver por defeito formal, ou rejeitar (`falhou`). Rebaixar severidade
+transformaria a revisão crítica em carimbo — o modo de falha que a separação de papéis
+existe para impedir.
+
+**Escalar ao dono deixou de ser saída** (`DEC-004`): ele não é gate, e nada espera por ele.
+O que antes escalaria vira `falhou` com motivo escrito, mais oportunidade registrada — que é
+o canal por onde o problema volta à fila em vez de dormir numa caixa de entrada.
 
 ## 3. Distinga as três falhas
 

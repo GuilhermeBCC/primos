@@ -18,7 +18,7 @@ const { bloqueios } = require("./revisao-critica");
 const DOCUMENT_TYPES = new Set([
   ...["norma", "constituicao", "protocolo", "papel", "template", "decisao"].map((v) => `governanca.${v}`),
   ...["tarefa", "briefing", "fila", "estado", "roadmap", "log", "diario", "manifesto_contexto", "evento", "lease", "historico_arquivo"].map((v) => `operacao.${v}`),
-  ...["pergunta", "objetivo", "hipoteses", "conjectura", "tese_argumentativa", "proposta", "pre_registro", "plano_estudo", "oportunidade", "lab"].map((v) => `investigacao.${v}`),
+  ...["pergunta", "objetivo", "hipoteses", "conjectura", "tese_argumentativa", "proposta", "pre_registro", "plano_estudo", "oportunidade", "lab", "proposta_trabalho"].map((v) => `investigacao.${v}`),
   ...["definicoes", "modelo_teorico", "derivacao", "rascunho_demonstracao", "prova", "contraexemplo", "obstrucao_no_go"].map((v) => `formal.${v}`),
   ...["protocolo", "relatorio", "registro_execucao"].map((v) => `estudo.${v}`),
   ...["dossie", "dataset", "dados_entrada", "codigo", "workflow", "ambiente", "saida_bruta", "resultado_processado", "figura_tabela", "fonte_primaria", "fonte_secundaria"].map((v) => `evidencia.${v}`),
@@ -266,6 +266,9 @@ function validateOpportunity(metadata, body, file, projectRoot, issues) {
     issues.push(`${label}: estado de oportunidade invalido '${metadata.estado}'`);
   }
   if (!metadata.origem) issues.push(`${label}: oportunidade sem 'origem'`);
+  if (metadata.destino !== undefined && !new Set(["tarefa", "lab"]).has(String(metadata.destino))) {
+    issues.push(`${label}: destino invalido '${metadata.destino}' (tarefa|lab)`);
+  }
   if (metadata.estado === "recusada" && (sectionBody(body, "Decis[aã]o") || "").length < 20) {
     issues.push(`${label}: estado 'recusada' exige motivo escrito em '## Decisao'`);
   }

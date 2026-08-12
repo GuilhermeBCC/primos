@@ -18,6 +18,7 @@ const { createTask, listTasks, readTask, recoverTask, transitionTask } = require
 const { despertar } = require("../ferramentas/despertar.js");
 const { triar } = require("../ferramentas/planejar.js");
 const { semTarefaViva } = require("../ferramentas/labs.js");
+const { confirmar, iniciar, ler: lerPropostas } = require("../ferramentas/propor.js");
 const { mountContext, planContext, sha256, validateOutboxWrite } = require("../ferramentas/montar-contexto.js");
 
 const PROJECT_ROOT = path.resolve(__dirname, "..", "..");
@@ -333,6 +334,48 @@ test("lab aberto sem tarefa viva chama o diretor, e o diretor vem antes do plane
     assert.ok(Array.isArray(parados));
     assert.ok(parados.every((l) => l.tarefas_vivas === 0), "so entra lab sem tarefa viva");
     assert.ok(parados.every((l) => l.estado_lab !== "encerrada"), "lab encerrado nao pede diretor");
+  } finally {
+    fs.rmSync(raiz, { recursive: true, force: true });
+  }
+});
+
+test("executor propoe na outbox, revisor confirma, e o executor nao confirma a si mesmo", async () => {
+  const raiz = fs.mkdtempSync(path.join(os.tmpdir(), "research-propor-"));
+  const td = path.join(raiz, "tarefas", "T-500");
+  fs.mkdirSync(path.join(td, "outbox"), { recursive: true });
+  const L = (a) => a.join(String.fromCharCode(10));
+  fs.writeFileSync(path.join(td, "tarefa.md"), L([
+    "---", "id: T-500", "tipo_documento: operacao.tarefa", "estado_documental: ativo",
+    "autoria: G", "tarefa_id: T-500", "papel: agente-cientifico", "lab: LAB-X",
+    "criado_em: 2026-08-12", "atualizado_em: 2026-08-12", "---", "", "# T-500 — x", "",
+  ]));
+  try {
+    iniciar(td);
+    // O template ensina por exemplo, e o exemplo tem a forma exata de uma proposta. Se o
+    // parser nao descartasse comentario HTML, `iniciar` sozinho ja criaria tarefa fantasma.
+    assert.equal(lerPropostas(td).length, 0);
+
+    fs.appendFileSync(path.join(td, "outbox", "propostas.md"), L([
+      "", "### tarefa: medir na escala seguinte",
+      "- objetivo: o desvio persiste?",
+      "- morte: se o desvio cair abaixo do nulo em 10^9", "",
+      "### tarefa: ideia sem criterio", "- objetivo: investigar melhor", "",
+      "### oportunidade: numero sem fonte no dossie vizinho", "- tipo: defeito", "",
+    ]));
+    assert.equal(lerPropostas(td).length, 3);
+
+    const r = await confirmar(td, { ator: "critico-b", executor: "agente-a", root: path.join(raiz, "tarefas") });
+    assert.equal(r.criadas.length, 1, "so a tarefa com criterio de morte e criada");
+    assert.match(r.recusadas.find((x) => x.n === "2").motivo, /sem criterio de morte/);
+    // Oportunidade nao e criada aqui: `oportunidades.js` aloca ID sob lock, e duplicar a
+    // criacao em dois lugares seria o dual-write que a arquitetura proibe.
+    assert.match(r.recusadas.find((x) => x.n === "3").motivo, /oportunidades\.js criar/);
+
+    // O canal existe justamente para que quem executa nao encha a propria fila.
+    await assert.rejects(
+      () => confirmar(td, { ator: "agente-a", executor: "agente-a", root: path.join(raiz, "tarefas") }),
+      /nao pode confirmar as proprias propostas/,
+    );
   } finally {
     fs.rmSync(raiz, { recursive: true, force: true });
   }

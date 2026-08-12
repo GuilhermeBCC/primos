@@ -58,6 +58,7 @@ function lerOportunidades() {
       id: String(meta.id),
       tipo: String(meta.tipo),
       estado: String(meta.estado),
+      destino: meta.destino ? String(meta.destino) : "tarefa",
       titulo: (parsed.body.match(/^#\s+\S+\s+—\s+(.+)$/m) || [])[1] || String(meta.id),
       oportunidade: secao(parsed.body, "Oportunidade"),
       porque: secao(parsed.body, "Por que vale"),
@@ -75,6 +76,10 @@ function lerOportunidades() {
 function triar(op, tarefas) {
   const recusas = [];
   if (op.estado !== "aberta" && op.estado !== "aceita") recusas.push(`estado '${op.estado}' nao e candidato`);
+  // Marcada para virar lab: nao cabe numa tarefa, entao o planejador a recusaria de qualquer
+  // forma — mas em silencio, e ela ficaria parada. Nomear a recusa e o que a encaminha ao
+  // curador, que e quem decide se ela vira frente propria.
+  if (op.destino === "lab") recusas.push("destino 'lab': cabe ao curador, nao ao planejador");
   if (!op.oportunidade) recusas.push("sem secao 'Oportunidade' preenchida");
   if (op.tipo === "pesquisa" && !op.morte) recusas.push("tipo 'pesquisa' sem criterio de morte declarado");
   const jaTem = tarefas.find((t) => new RegExp(`\\b${op.id}\\b`).test(String(t.titulo || "")));

@@ -122,10 +122,36 @@ dado, decisão de escopo, ou fonte ausente do bundle.
 "Preciso de mais contexto" não é devolução válida. "Preciso da série `ψ(x)` em `[10⁸,10⁹]`
 com passo 10⁶, ausente do bundle" é.
 
+## 9.5 Propor tarefa e oportunidade
+
+Você **pode e deve** propor, e o canal é `outbox/propostas.md` — a mesma outbox onde já
+entrega. Nada aqui afrouxa a regra de escrever só ali: você escreve a **proposta**, e quem
+cria de fato é o revisor, ao confirmar.
+
+A assimetria é de propósito. **Propor é barato**, e tem de ser: a melhor hora de notar o
+próximo experimento é no meio do atual, e exigir cerimônia perderia o achado. **Admitir é
+caro**, e por isso é de outro ator — se você pudesse criar direto, encheria a própria fila.
+
+`node research/ferramentas/propor.js iniciar --task-dir <sua pasta>`
+
+**Tarefa proposta exige critério de morte.** A medição que a faz falhar. Sem isso a
+ferramenta recusa, e a razão é a mesma que vale para a sua: tarefa que não pode falhar não
+termina.
+
+**Oportunidade** é para o que você achou e que **não é desta tarefa** — defeito num artefato
+vizinho, pergunta que o resultado abriu, número sem fonte. Registrar não é desvio de escopo;
+seguir investigando seria.
+
+Não julgue o que propôs. Proposta recusada pelo revisor não volta para discussão nesta
+tarefa.
+
 ## 10. Nunca
 
 - reconstruir contexto global ou consultar fonte fora do bundle;
 - alterar objetivo, critério ou escopo depois de aceitar;
 - promover claim, integrar a própria entrega ou emitir decisão estratégica;
 - criar preprint, compilado ou documento com linguagem definitiva antes da revisão crítica;
-- escrever fora da `outbox/`.
+- escrever fora da `outbox/`;
+- criar tarefa, oportunidade ou lab diretamente — você **propõe** (§9.5), quem cria é o
+  revisor ou o curador;
+- confirmar as próprias propostas.

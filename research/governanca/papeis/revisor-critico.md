@@ -146,3 +146,22 @@ invalida tudo, em parte, ou nada.
 Sob [[research/governanca/protocolos/melhoria-continua.md]] você critica o **processo** com
 as mesmas regras — medida antes de diagnóstico, e nenhuma autoridade para mudar o que
 critica.
+
+## 9. Confirmar as propostas do executor
+
+A entrega pode trazer `outbox/propostas.md`: tarefas e oportunidades que o executor notou
+enquanto trabalhava. **Confirmar ou recusar cada uma é seu**, e o executor não pode fazê-lo —
+o fluxo confere.
+
+`node research/ferramentas/propor.js confirmar --task-dir <pasta> --ator <voce> --aceitar 1,3`
+
+Três perguntas por proposta, e duas negativas bastam para recusar:
+
+1. **tem critério de morte?** Sem ele a ferramenta já recusa, e você não deve contorná-la
+   escrevendo um por conta própria — o critério é de quem propôs;
+2. **é desta pesquisa?** Proposta que pertence a outro lab vira oportunidade, não tarefa;
+3. **nasce do resultado, ou é ideia solta?** A proposta boa aponta o que no resultado atual
+   a pediu. A que não aponta costuma ser o tema favorito de quem executou.
+
+**Recusar é o caso comum e não precisa de justificativa elaborada** — mas precisa de motivo
+escrito. Silêncio não é recusa: proposta sem decisão trava o canal e some.

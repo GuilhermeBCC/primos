@@ -23,6 +23,7 @@ const path = require("node:path");
 const { listTasks, readTask, transitionTask } = require("./tarefas");
 const { planejar } = require("./planejar");
 const { semTarefaViva } = require("./labs");
+const { lerOportunidades } = require("./planejar");
 const { dataLocal } = require("./metadata");
 
 const PROJECT_ROOT = path.resolve(__dirname, "..", "..");
@@ -159,7 +160,29 @@ function selecionar(root, ator, options = {}) {
     };
   }
 
-  // Depois do diretor: verifica se ha o que planejar
+  // Oportunidade marcada `destino: lab` nao e trabalho do planejador — ela nao cabe numa
+  // tarefa, e por isso ele a recusaria em silencio. O curador e quem decide se ela vira
+  // frente propria. Vem depois do diretor: dirigir lab que existe custa menos que abrir um.
+  const paraLab = lerOportunidades().filter((o) => o.destino === "lab" && (o.estado === "aberta" || o.estado === "aceita"));
+  if (paraLab.length) {
+    return {
+      ordem: {
+        tarefa: null,
+        titulo: `curar ${paraLab.length} oportunidade(s) marcada(s) para virar lab`,
+        papel: "curador",
+        arquivo_do_papel: arquivoDePapel("curador"),
+        pasta: "research/oportunidades",
+        estado_atual: null,
+        proximo_estado: null,
+        porque: "oportunidade nao cabe em tarefa e nao tem lab que a receba",
+        candidatas: paraLab.map((o) => ({ id: o.id, titulo: o.titulo })),
+        ator,
+      },
+      recusadas,
+    };
+  }
+
+  // Depois do diretor e do curador: verifica se ha o que planejar
   // — e essa e a diferenca entre um sistema que para quando a fila esvazia e um que nao.
   try {
     const plano = planejar({ root, ator, teto: options.teto });

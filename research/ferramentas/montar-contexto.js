@@ -104,6 +104,26 @@ function researchFrameworkSource(projectRoot, entity, requested) {
   return { origin: "research", file };
 }
 
+// Entidade ausente de `propriedade.md` permanece LEGADA — e isso e resolucao, nao falha.
+// `research/governanca/papeis/montador-contexto.md` §1 sempre disse isso; o codigo e que
+// tratava a ausencia como referencia irresoluvel e bloqueava a montagem inteira. Medido em
+// T-032, decidido pelo dono em OP-025 a favor da norma.
+//
+// O conservadorismo antigo nao comprava nada: `propriedade.md` e ledger de MIGRACAO, nao lista
+// de permissao. Ausencia significa que a entidade nunca comecou a migrar, logo `obsidian/` e
+// autoritativo COM CERTEZA — nao ha o dual-write contra o qual o bloqueio protegeria. E a
+// integridade do bundle nao vem daqui: vem do digest conferido em `resolveSources`.
+//
+// A guarda que a decisao acrescentou, e que nenhuma das duas opcoes originais tinha: ausencia
+// so resolve para `obsidian/`. Caminho fora de la reivindica autoridade do lado `research/`
+// sem registro algum, e ai a irresolucao esta certa.
+function entidadeLegada(projectRoot, requested) {
+  if (!requested.startsWith("obsidian/")) return null;
+  const file = resolveWithin(projectRoot, requested, "fonte legada");
+  if (!fs.existsSync(file)) return null;
+  return { origin: "obsidian", file };
+}
+
 function resolveSources(spec, projectRoot, ownership) {
   const records = ownershipByEntity(ownership); const resolved = []; const unresolved = [...spec.unresolved]; const exclusions = [...spec.exclusions];
   const seen = new Set();
@@ -112,9 +132,16 @@ function resolveSources(spec, projectRoot, ownership) {
     if (!entity || !/^[0-9a-f]{64}$/.test(item.sha256 || "") || seen.has(requested)) throw bundleError("INVALID_MANIFEST", `Linha de arquivo invalida: ${requested}`);
     seen.add(requested); const owner = records.get(entity);
     const framework = owner ? null : researchFrameworkSource(projectRoot, entity, requested);
-    if (!owner && !framework) { unresolved.push({ referencia: entity, motivo: "entidade ausente do manifesto de propriedade" }); exclusions.push({ caminho: requested, motivo: "propriedade nao resolvida" }); continue; }
-    const origin = framework?.origin || owner.origem_atual;
-    const authoritative = framework ? requested : authoritativePath(owner);
+    const legada = owner || framework ? null : entidadeLegada(projectRoot, requested);
+    if (!owner && !framework && !legada) {
+      // Ausencia do manifesto NAO e mais motivo de irresolucao — ver `entidadeLegada`. O que
+      // sobra aqui e ausencia com caminho que reivindica o lado `research/` sem registro.
+      unresolved.push({ referencia: entity, motivo: `entidade ausente do manifesto de propriedade e caminho fora de obsidian/: ${requested}` });
+      exclusions.push({ caminho: requested, motivo: "propriedade nao resolvida" });
+      continue;
+    }
+    const origin = framework?.origin || legada?.origin || owner.origem_atual;
+    const authoritative = framework || legada ? requested : authoritativePath(owner);
     if (!authoritative) { unresolved.push({ referencia: entity, motivo: `origem ${origin} sem caminho autoritativo` }); exclusions.push({ caminho: requested, motivo: "caminho autoritativo ausente" }); continue; }
     if (requested !== authoritative) throw bundleError("OWNERSHIP_MISMATCH", `${entity}: solicitado ${requested}, mas ${origin} possui ${authoritative}.`);
     const file = resolveWithin(projectRoot, requested, "fonte");
@@ -124,7 +151,7 @@ function resolveSources(spec, projectRoot, ownership) {
     // O `hash_legado` da fase `legado` e um marco de quando o snapshot foi tomado, nao um
     // invariante vivo: a entidade ainda pertence ao repositorio antigo e muda por rotina.
     // A integridade do bundle ja esta garantida pela comparacao com `item.sha256` acima.
-    if (origin === "obsidian" && owner.hash_legado && owner.fase !== "legado" && owner.hash_legado !== source.sha256) throw bundleError("HASH_MISMATCH", `Hash legado diverge para ${entity}.`);
+    if (origin === "obsidian" && owner?.hash_legado && owner.fase !== "legado" && owner.hash_legado !== source.sha256) throw bundleError("HASH_MISMATCH", `Hash legado diverge para ${entity}.`);
     resolved.push({ entity, path: requested, origin, purpose: item.finalidade || "contexto", ...source });
   }
   return { resolved, unresolved, exclusions };
@@ -180,7 +207,24 @@ function planContext(options) {
   const unresolved = [], exclusions = [], files = [], seen = new Set();
   for (const entity of requestedEntities) {
     const record = records.get(entity);
-    if (!record) { unresolved.push({ referencia: entity, motivo: "entidade ausente do manifesto de propriedade" }); continue; }
+    // Ausencia do manifesto e RESOLUCAO, nao falha: a entidade permanece legada, e para claim
+    // legado o portador autoritativo — `obsidian/brain/REGISTRY.md` — ja entra no bundle como
+    // entidade-nucleo. Pedir `--entities C-020` nao acrescenta arquivo nenhum; o enunciado ja
+    // esta congelado ali. Antes disto, a ausencia bloqueava a montagem inteira e nenhuma tarefa
+    // que tocasse claim fora do manifesto podia ser montada — medido em T-032, decidido em
+    // OP-025 a favor do §1 do papel `montador-contexto`.
+    //
+    // Fica registrado em `exclusions`, e nao em silencio: o executor precisa saber que aquela
+    // entidade veio pelo nucleo e nao por arquivo proprio, senao le a ausencia de linha na
+    // tabela de arquivos como esquecimento da montagem.
+    if (!record) {
+      if (options.includeCore === false) {
+        unresolved.push({ referencia: entity, motivo: "entidade ausente do manifesto e nucleo legado excluido da montagem" });
+        continue;
+      }
+      exclusions.push({ caminho: entity, motivo: "entidade legada nao registrada em propriedade.md; enunciado autoritativo ja incluido via obsidian/brain/REGISTRY.md (entidade-nucleo)" });
+      continue;
+    }
     const sourcePath = authoritativePath(record);
     if (!sourcePath) { unresolved.push({ referencia: entity, motivo: "entidade sem caminho autoritativo" }); continue; }
     queue.push({ entity, path: sourcePath, purpose: "fonte cientifica autoritativa" });

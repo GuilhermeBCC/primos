@@ -4,7 +4,7 @@ tipo_documento: investigacao.oportunidade
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
-estado: aberta
+estado: encerrada
 origem: merge para main em 12/ago, que reexpos a arvore de trabalho
 criado_em: 2026-08-12
 atualizado_em: 2026-08-12
@@ -84,4 +84,28 @@ aviso de proposito. Estes 45 sao erro, em fases `preparada` e `validada`. Busque
 
 ## Decisão
 
-<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+**Decidida pelo dono em 2026-08-12: saida (a), com os 3 separados.**
+
+Os **42** de artefato de fim de linha foram regravados sem ressalva. Os **3** que nao eram
+artefato ficaram nomeados um a um em `research/migracao/propriedade.md`, secao *Regravacao de
+2026-08-12*:
+
+- `SRC-BRAIN-ROADMAP` — mudou de verdade, 4 commits desde o baseline; fase `legado`, onde o
+  hash e marco de snapshot e nao invariante vivo. Era o unico aviso que o preflight ja dava
+  antes do merge;
+- `PSQ-DESCOBERTA-PISO-PI2-2026-05-15` e `SHD-SPOKE-BIT-ORIGINAL` — o valor anterior nao
+  correspondia a **nenhuma** das 8 formas testadas (LF, CRLF, com e sem BOM, NFC, NFD, o
+  destino preparado, o destino sem cabecalho), e os arquivos so aparecem no commit inicial e
+  nunca mudaram. **Os hashes foram gravados errados na origem** — certificacao falsa desde o
+  dia em que foi escrita.
+
+Do outro lado, 45 documentos de `research/linhagens/` tinham o mesmo defeito espelhado: foram
+preparados carregando CRLF herdado da origem, e seus `.log.md` registraram esse digest. Como
+`.log.md` e append-only, a correcao entrou como **entrada nova** em cada um, nunca por
+reescrita.
+
+Estado final: **461 de 461 hashes legados batem**, preflight sem aviso algum, 37/37 testes.
+
+O que isto NAO conserta, e esta escrito no proprio manifesto: hash regravado certifica o
+conteudo de hoje, nao prova que o conteudo de maio era esse. Para os dois ultimos, regravar
+torna o registro verdadeiro daqui para a frente sem recuperar o que se perdeu.

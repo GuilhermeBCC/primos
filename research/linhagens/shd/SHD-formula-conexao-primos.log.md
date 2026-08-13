@@ -17,3 +17,4 @@ Append-only. Protocolo: `research/governanca/protocolos/historico-de-arquivo.md`
 | # | data | papel | origem | tipo_mudanca | motivo | digest_depois |
 |--:|------|-------|--------|--------------|--------|---------------|
 | 1 | 2026-08-11 | arquiteto | preparacao da linhagem SHD | criacao | migrado do legado na fase preparada; corpo verbatim, sem atribuir rigor nem estado epistemologico | f61354803d7a |
+| 2 | 2026-08-12 | arquiteto | OP-026 | correcao | renormalizacao de fim de linha em 12/ago: o digest anterior foi gravado quando o arquivo carregava CRLF herdado da origem legada, e o repositorio passou a guardar LF por .gitattributes; conteudo inalterado, so os bytes de quebra de linha | 8e144f28d7fc |

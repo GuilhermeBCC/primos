@@ -18,3 +18,4 @@ Append-only. Protocolo: `research/governanca/protocolos/historico-de-arquivo.md`
 |--:|------|-------|--------|--------------|--------|---------------|
 | 1 | 2026-08-05 | arquiteto | preparacao da linhagem IPR | criacao | migrado do legado na fase preparada; corpo verbatim, sem atribuir rigor nem estado epistemologico | b2a36d2d526f |
 | 2 | 2026-08-10 | arquiteto | correcao de datas, 10/ago | correcao | data corrigida de 2026-08-05 para 2026-08-10: os artefatos foram datados pela ultima atividade do loop legado em vez do relogio, e o gerador de claims expos a divergencia ao gravar a data real | ea8f8e04645c |
+| 3 | 2026-08-12 | arquiteto | OP-026 | correcao | renormalizacao de fim de linha em 12/ago: o digest anterior foi gravado quando o arquivo carregava CRLF herdado da origem legada, e o repositorio passou a guardar LF por .gitattributes; conteudo inalterado, so os bytes de quebra de linha | e36ec3aec127 |

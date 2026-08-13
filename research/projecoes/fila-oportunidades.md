@@ -12,7 +12,7 @@ atualizado_em: 2026-08-12
 **Gerado por** `node research/ferramentas/oportunidades.js fila`. Não editar à mão:
 divergência entre esta projeção e os documentos é defeito da projeção.
 
-Total: 25.
+Total: 26.
 
 ## Aguardando decisão do dono
 
@@ -21,7 +21,7 @@ Total: 25.
 | OP-016 | `defeito` | aberta | T-001 | 2026-08-12 | [[research/oportunidades/OP-016-t-001-nao-cabe-em-bundle-unico-corpus-sim-lista-minimos-soma]] |
 | OP-023 | `pesquisa` | aberta | EXT-ZETA23 apendice C, registrado em research/evidencias/externas/ZETA23-anthropic-dois-tercos-linha-critica.md | 2026-08-12 | [[research/oportunidades/OP-023-reabrir-a-saida-a-de-dec-005-painel-de-refutadores-distintos]] |
 | OP-024 | `defeito` | aberta | AUD-ZETA23 errata 3, achado por revisao adversarial em 12/ago | 2026-08-12 | [[research/oportunidades/OP-024-a-rota-crt-do-fronteira3-e-circular-e-quem-a-refuta-e-c-109-]] |
-| OP-025 | `defeito` | aberta | T-032, primeira montagem real apos a recriacao da fila | 2026-08-12 | [[research/oportunidades/OP-025-montador-contexto-md-diz-que-entidade-ausente-do-manifesto-e]] |
+| OP-026 | `defeito` | aberta | merge para main em 12/ago, que reexpos a arvore de trabalho | 2026-08-12 | [[research/oportunidades/OP-026-45-hashes-do-legado-certificam-bytes-que-o-git-nunca-armazen]] |
 
 ## Aceitas
 
@@ -57,4 +57,5 @@ _vazio._
 | OP-017 | `defeito` | encerrada | T-002 | 2026-08-12 | [[research/oportunidades/OP-017-preparar-linhagem-js-escreve-fora-de-outbox-e-nenhum-papel-d]] |
 | OP-021 | `defeito` | encerrada | decisao de OP-017 (rota a), 12/ago | 2026-08-12 | [[research/oportunidades/OP-021-as-11-tarefas-de-linhagem-mandam-escrever-onde-a-rota-a-de-o]] |
 | OP-022 | `defeito` | encerrada | EXT-ZETA23 (Anthropic, 11/ago), registrado em research/evidencias/externas/ZETA23-anthropic-dois-tercos-linha-critica.md | 2026-08-12 | [[research/oportunidades/OP-022-conferir-se-algum-claim-de-f-01-f-04-muda-com-a-nova-frontei]] |
+| OP-025 | `defeito` | encerrada | T-032, primeira montagem real apos a recriacao da fila | 2026-08-12 | [[research/oportunidades/OP-025-montador-contexto-md-diz-que-entidade-ausente-do-manifesto-e]] |
 

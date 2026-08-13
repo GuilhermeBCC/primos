@@ -1,12 +1,21 @@
 # Integridade por digest: este repositorio registra sha256 de arquivo em `.log.md`,
 # em `propriedade.md` (hash_legado) e nos bundles (tarefa_sha256, contexto_sha256).
-# Com conversao de fim de linha no checkout, TODOS esses digests quebram de uma vez —
-# aconteceu no merge para main em 2026-08-12: 579 documentos passaram a acusar
-# "mudou fora do protocolo" sem ninguem ter editado nada.
+# Conversao de fim de linha no checkout quebra todos eles de uma vez — aconteceu no
+# merge para main em 2026-08-12, e a medicao mostrou que os dois niveis foram
+# gravados contra finais DIFERENTES:
 #
-# LF em tudo, sempre, em qualquer plataforma. Nao e preferencia de estilo: e o que
-# mantem o digest de um arquivo igual ao que o historico dele registrou.
+#   research/   digests em LF   — arquivos escritos pelas ferramentas Node, com 
+
+#   obsidian/   hashes em CRLF  — arquivos vindos do checkout com autocrlf=true
+#
+# Conferido: research/entregas/T-008-c-043.md bate em LF (eb5527803b8e); e
+# obsidian/brain/concluidas/relacao_quadrado_primo/resultados/prova_p3_p7_2026-05-09.md
+# bate em CRLF (116f86e2...), como propriedade.md linha 399 registra.
+#
+# A regra e assimetrica de proposito: o legado carrega 461 hashes certificando 374
+# entidades e e declarado intocavel, entao quem cede e a configuracao, nao o registro.
 * text=auto eol=lf
+obsidian/** eol=crlf
 
 *.png binary
 *.jpg binary

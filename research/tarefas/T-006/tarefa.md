@@ -4,11 +4,11 @@ tipo_documento: operacao.tarefa
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tarefa_id: T-006
-estado_operacional: criada
+estado_operacional: cancelada
 papel: montador-contexto
 lab: LAB-GENERALIZACAO-ESPECTRAL-ALGEBRICA
 criado_em: 2026-08-11T20:57:50.492Z
-atualizado_em: 2026-08-11T20:57:50.492Z
+atualizado_em: 2026-08-12T22:28:08.050Z
 ---
 
 # T-006 — Migrar a linhagem generalizacao_espectral_algebrica

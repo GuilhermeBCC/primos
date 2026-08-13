@@ -29,11 +29,38 @@ Nesta ordem, parando no primeiro que reprovar:
 8. **Originalidade**, quando pertinente;
 9. **A barra de `AGENTS.md` §2.5**, quando a entrega toca a superfície canônica. Você é a
    condição 4 dela, e confere as outras três: artefato regenerável, nenhum parecer
-   bloqueante aberto, e quórum de dois atores distintos — você e o crítico, nenhum dos dois
-   o executor.
+   bloqueante aberto, e um parecer de mérito emitido por um ator que não é o executor — nem
+   você.
+
+   Conferir a condição 3 é conferir que o parecer **existe e é de outro ator**, não que ele
+   está certo. Julgar o mérito de novo é o que o seu papel proíbe, e por `DEC-005` ninguém
+   mais o julga depois do crítico: se ele errou, a barra não pega.
 
 Você é quem transiciona `em_conformidade → concluida`. Enquanto não fizer, a tarefa não
 fecha, e é por isso que este papel deixou de ser decorativo em `DEC-004`.
+
+## 1-bis. Integração de linhagem — o ato que só você pode fazer
+
+Tarefa de **migração de linhagem** entrega na `outbox/`: os documentos preparados e um
+`propriedade-pendente.md`, que é o **pedido** de integração e não a tabela. O executor não
+pode escrever em `research/linhagens/` nem em `research/migracao/propriedade.md` — nenhum
+papel do fluxo pode, e foi o que travou seis tarefas até `OP-017`.
+
+Você aplica:
+
+```
+node research/ferramentas/preparar-linhagem.js aplicar --outbox <tarefa>/outbox --ator <você>
+```
+
+A ferramenta **reverifica a procedência antes de mover**: cada documento preparado declara a
+origem legada e o digest dela, e a origem é lida de novo agora. Se divergir, o legado mudou
+depois da preparação e a integração para — integrar registraria procedência falsa. Nada se
+move até o lote inteiro passar; estado parcial na superfície canônica é pior que integração
+nenhuma.
+
+Isto **não** promove nada: a fase é `preparada`, o legado continua autoritativo, e nenhum
+campo epistemológico é atribuído. Promover para `migrada` é outro ato, e passa pela barra de
+`AGENTS.md` §2.5.
 
 ## 2. Achado crítico não se rebaixa
 

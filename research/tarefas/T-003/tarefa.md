@@ -4,11 +4,11 @@ tipo_documento: operacao.tarefa
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tarefa_id: T-003
-estado_operacional: criada
+estado_operacional: cancelada
 papel: montador-contexto
 lab: LAB-INFORMACAO-CRIVO-GAPS
 criado_em: 2026-08-11T20:57:50.232Z
-atualizado_em: 2026-08-11T20:57:50.232Z
+atualizado_em: 2026-08-12T22:28:07.671Z
 ---
 
 # T-003 — Migrar a linhagem informacao_crivo_gaps

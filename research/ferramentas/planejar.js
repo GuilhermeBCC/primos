@@ -34,11 +34,32 @@ const RAIZ_TAREFAS = path.join("research", "tarefas");
 
 // Teto da fila: tarefas vivas, isto e, nao concluidas nem canceladas nem falhadas.
 const TETO_PADRAO = 12;
+// Cota por classe. O teto sozinho nao bastou: em 12/ago as 10 tarefas vivas eram TODAS de
+// migracao de linhagem — o legado consumiu a fila inteira e o planejador ficou sem vaga, com
+// a fila de oportunidades cheia. Teto compartilhado faz um tipo de trabalho matar o outro
+// por ocupacao, sem ninguem decidir isso.
+//
+// A cota nao limita quem cria migracao; limita quanto da fila a migracao pode ESCONDER do
+// planejador. Migracao acima da cota nao conta como vaga ocupada para efeito de planejamento.
+const COTA_MIGRACAO = 4;
 const VIVAS = new Set(["criada", "contexto_pendente", "montando_contexto", "contexto_pronto", "reivindicada", "executando", "resultado_entregue", "em_revisao"]);
 
 // Ordem de escolha, por custo de deixar parado — nao por interesse. Espelha a secao 4 do
 // papel; mudar aqui sem mudar la deixa a norma mentindo sobre o comportamento.
 const PRIORIDADE_TIPO = { defeito: 0, pesquisa: 1, registro: 2 };
+
+// Traducao da ordem de triagem para a prioridade de ATENDIMENTO da tarefa. Sao escalas
+// diferentes: a de cima decide o que vira tarefa, esta decide quando a tarefa e servida.
+// Espalhadas na faixa 0-9 de proposito, para caber o que o diretor coloca entre elas.
+const PRIORIDADE_TAREFA = { defeito: 1, pesquisa: 3, registro: 6 };
+
+// Classe da tarefa. Tarefa criada depois da guarda de classe declara a sua; tarefa anterior
+// nao tem o campo, e cai num fallback NOMEADO em vez de virar `pesquisa` por omissao —
+// classificar 10 tarefas de migracao como pesquisa zeraria a cota silenciosamente.
+function classeDe(tarefa) {
+  if (tarefa.classe) return tarefa.classe;
+  return /^migrar\b/i.test(String(tarefa.titulo || "").trim()) ? "migracao" : "pesquisa";
+}
 
 function secao(corpo, titulo) {
   const re = new RegExp(`^##\\s+${titulo}\\s*$([\\s\\S]*?)(?=^##\\s|\\Z)`, "m");
@@ -65,6 +86,7 @@ function lerOportunidades() {
       porque: secao(parsed.body, "Por que vale"),
       custo: secao(parsed.body, "Custo estimado"),
       morte: secao(parsed.body, "Crit[ée]rio de morte"),
+      papel: meta.papel ? String(meta.papel) : null,
       caminho: path.relative(PROJECT_ROOT, arquivo).split(path.sep).join("/"),
     });
   }
@@ -82,7 +104,12 @@ function triar(op, tarefas) {
   // curador, que e quem decide se ela vira frente propria.
   if (op.destino === "lab") recusas.push("destino 'lab': cabe ao curador, nao ao planejador");
   if (!op.oportunidade) recusas.push("sem secao 'Oportunidade' preenchida");
-  if (op.tipo === "pesquisa" && !op.morte) recusas.push("tipo 'pesquisa' sem criterio de morte declarado");
+  // Vale para TODO tipo, e nao so para pesquisa. Enquanto a triagem exigia apenas de
+  // `pesquisa`, uma oportunidade de defeito passava aqui e era recusada logo depois por
+  // `criar`, que exige de todas: a candidata aparecia elegivel e nunca virava tarefa. O lado
+  // certo da discordancia e o de `criar` — o papel do planejador lista "criar tarefa sem
+  // criterio de morte" entre os nunca, sem ressalva por tipo.
+  if (!op.morte) recusas.push("sem criterio de morte declarado (obrigatorio em todo tipo)");
   const jaTem = tarefas.find((t) => new RegExp(`\\b${op.id}\\b`).test(String(t.titulo || "")));
   if (jaTem) recusas.push(`ja existe tarefa para ${op.id}: ${jaTem.id}`);
   return recusas;
@@ -96,7 +123,13 @@ function planejar(options = {}) {
 
   const tarefas = listTasks(root);
   const vivas = tarefas.filter((t) => VIVAS.has(t.status));
-  const vagas = teto - vivas.length;
+  const migracaoViva = vivas.filter((t) => classeDe(t) === "migracao");
+  const cota = Number.isFinite(options.cotaMigracao) ? options.cotaMigracao : COTA_MIGRACAO;
+  // Migracao excedente nao ocupa vaga de planejamento. Ela continua na fila e continua sendo
+  // executada — o que ela deixa de fazer e bloquear a criacao de trabalho de pesquisa.
+  const excedenteMigracao = Math.max(0, migracaoViva.length - cota);
+  const ocupadas = vivas.length - excedenteMigracao;
+  const vagas = teto - ocupadas;
   const oportunidades = lerOportunidades();
 
   const candidatas = [];
@@ -108,7 +141,7 @@ function planejar(options = {}) {
   }
   candidatas.sort((a, b) => (PRIORIDADE_TIPO[a.tipo] ?? 9) - (PRIORIDADE_TIPO[b.tipo] ?? 9) || a.id.localeCompare(b.id));
 
-  return { vagas, teto, vivas: vivas.length, candidatas, recusadas };
+  return { vagas, teto, vivas: vivas.length, cota_migracao: cota, migracao_viva: migracaoViva.length, excedente_migracao: excedenteMigracao, candidatas, recusadas };
 }
 
 // A criacao e um ato separado da triagem, e de proposito: `planejar` inspeciona sem mexer,
@@ -130,9 +163,18 @@ async function criar(op, options) {
 
   const r = await createTask(root, {
     title: op.titulo.slice(0, 120),
-    role: "agente-cientifico",
+    // O papel era fixo em agente-cientifico, e isso produzia tarefa mal-endereçada: uma
+    // oportunidade cujo conserto e "o diretor formula o objeto de 16 labs" nao e trabalho de
+    // executor, e quem a pegasse bloquearia por falta de autoridade — mais uma rodada
+    // queimada pelo mesmo motivo de OP-017. A oportunidade pode declarar `papel:`.
+    role: options.papel || op.papel || "agente-cientifico",
     objective: (op.oportunidade || op.titulo).split(/\r?\n/).join(" ").slice(0, 400),
     instructions: instrucoes,
+    // O criterio ja vai no texto das instrucoes; aqui vai tambem como CAMPO, porque e assim
+    // que a guarda de createTask e a retrospectiva o leem sem parsear prosa.
+    morte: String(morte).split(/\r?\n/).join(" "),
+    classe: "pesquisa",
+    prioridade: options.prioridade !== undefined ? options.prioridade : PRIORIDADE_TAREFA[op.tipo],
   });
   // Marcar a origem e o que fecha o laco. Sem isto a OP continua `aberta`, volta a ser
   // candidata na rodada seguinte, e o planejador recria a mesma tarefa indefinidamente — a
@@ -153,6 +195,10 @@ function marcarEmTarefa(op, tarefaId) {
   try {
     appendHistory(arquivo, {
       motivo: `aceita pelo planejador e encaminhada para ${tarefaId}; sem esta marca a oportunidade voltaria a ser candidata na proxima rodada`,
+      // `tipo` faltava, e `appendHistory` nao tem padrao: gravava `tipo_mudanca: undefined`,
+      // que o validador recusa. So apareceu quando o planejador criou tarefa pela primeira
+      // vez de verdade — ate entao este caminho nunca tinha rodado.
+      tipo: "reclassificacao",
       papel: "planejador", origem: "planejar.js", data: dataLocal(), root: PROJECT_ROOT,
     });
   } catch { /* historico ausente nao deve derrubar a criacao da tarefa */ }
@@ -190,4 +236,4 @@ if (require.main === module) {
     .catch((e) => { console.error(`[PLANEJAR] ${e.message}`); process.exitCode = 1; });
 }
 
-module.exports = { PRIORIDADE_TIPO, TETO_PADRAO, criar, lerOportunidades, planejar, triar };
+module.exports = { PRIORIDADE_TAREFA, PRIORIDADE_TIPO, TETO_PADRAO, criar, lerOportunidades, planejar, triar };

@@ -20,7 +20,7 @@
 
 const fs = require("node:fs");
 const path = require("node:path");
-const { listTasks, readTask, transitionTask } = require("./tarefas");
+const { PRIORIDADE_PADRAO, listTasks, readTask, transitionTask } = require("./tarefas");
 const { planejar } = require("./planejar");
 const { ler: lerLabs, semTarefaViva } = require("./labs");
 const { lerOportunidades } = require("./planejar");
@@ -49,7 +49,7 @@ const PRIORIDADE = [
     estado: "em_conformidade",
     papel: () => "revisor-integrador",
     proximo: "concluida",
-    porque: "merito ja julgado; falta o atestado de conformidade, que e o segundo voto do quorum",
+    porque: "merito ja julgado; falta o atestado de rito, e ele e de um terceiro ator (condicao 4 de AGENTS.md 2.5)",
   },
   {
     estado: "em_revisao",
@@ -133,16 +133,37 @@ function arquivoDePapel(papel) {
   return fs.existsSync(alvo) ? path.join(PAPEIS, `${papel}.md`).split(path.sep).join("/") : null;
 }
 
+// Quantas horas paradas valem um degrau de prioridade. Sem isto, prioridade nao ordena a
+// fila: ela apenas troca quem passa fome. Com a cota de migracao e prioridade fixa, um lote
+// de linhagem em prioridade alta nunca mais seria atendido enquanto houvesse pesquisa viva —
+// que e exatamente o defeito medido em 12/ago, com o sinal invertido.
+//
+// A tarefa envelhece ate 0, entao toda tarefa parada tempo suficiente chega na frente. E
+// julgamento declarado, nao lei: mudar o numero e um ato visivel.
+const ENVELHECIMENTO_HORAS = 24;
+
+// Menor e antes. Legado sem o campo vale o padrao — nao 0, que o poria na frente de tudo por
+// nao ter sido classificado, nem 9, que o esconderia pela mesma razao.
+function prioridadeEfetiva(tarefa, agora) {
+  const base = Number.isInteger(tarefa.prioridade) ? tarefa.prioridade : PRIORIDADE_PADRAO;
+  const parada = Date.parse(tarefa.atualizado_em);
+  if (!Number.isFinite(parada)) return base;
+  const degraus = Math.floor(Math.max(0, agora - parada) / (ENVELHECIMENTO_HORAS * 3_600_000));
+  return Math.max(0, base - degraus);
+}
+
 // Selecao. Devolve a primeira tarefa atendivel na ordem de prioridade, mais o motivo pelo
 // qual as que ficaram para tras ficaram — silencio aqui viraria "nao ha trabalho" quando na
 // verdade ha trabalho bloqueado, que sao coisas opostas.
 function selecionar(root, ator, options = {}) {
   const todas = listTasks(root);
   const recusadas = [];
+  const agora = options.agora ? Date.parse(options.agora) : Date.now();
   for (const faixa of PRIORIDADE) {
     const candidatas = todas
       .filter((t) => t.status === faixa.estado)
-      .sort((a, b) => String(a.atualizado_em).localeCompare(String(b.atualizado_em)));
+      .sort((a, b) => prioridadeEfetiva(a, agora) - prioridadeEfetiva(b, agora)
+        || String(a.atualizado_em).localeCompare(String(b.atualizado_em)));
     for (const tarefa of candidatas) {
       if (tarefa.lease && !options.ignorarLease) {
         recusadas.push({ id: tarefa.id, motivo: `lease viva ate ${tarefa.lease.expira_em} (owner ${tarefa.lease.owner})` });
@@ -152,6 +173,13 @@ function selecionar(root, ator, options = {}) {
       // ao proprio executor e depois recusar a transicao desperdicaria o ciclo inteiro.
       if (JULGAMENTO.has(faixa.estado) && tarefa.ator_entrega && tarefa.ator_entrega === ator) {
         recusadas.push({ id: tarefa.id, motivo: `${ator} entregou esta tarefa e nao pode julga-la; aguarda ator distinto` });
+        continue;
+      }
+      // Mesma economia para a montagem: quem montou o bundle nao executa dentro dele. Sem
+      // esta linha o ator receberia a ordem e a transicao para `reivindicada` estouraria
+      // depois, gastando a rodada.
+      if (faixa.estado === "contexto_pronto" && tarefa.ator_montagem && tarefa.ator_montagem === ator) {
+        recusadas.push({ id: tarefa.id, motivo: `${ator} montou o contexto desta tarefa e nao pode executa-la; aguarda ator distinto` });
         continue;
       }
       // O integrador tambem nao pode ser o critico: entregar-lhe a tarefa e recusar a
@@ -382,4 +410,4 @@ if (require.main === module) {
     .catch((e) => { console.error(`[DESPERTAR] ${e.message}`); process.exitCode = 1; });
 }
 
-module.exports = { PRIORIDADE, despertar, selecionar };
+module.exports = { ENVELHECIMENTO_HORAS, PRIORIDADE, despertar, prioridadeEfetiva, selecionar };

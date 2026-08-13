@@ -15,12 +15,13 @@ const path = require("node:path");
 const test = require("node:test");
 const { acquireLease, readLease, releaseLease, renewLease } = require("../ferramentas/lease.js");
 const { createTask, listTasks, readTask, recoverTask, transitionTask } = require("../ferramentas/tarefas.js");
-const { despertar } = require("../ferramentas/despertar.js");
-const { triar } = require("../ferramentas/planejar.js");
+const { despertar, prioridadeEfetiva, selecionar } = require("../ferramentas/despertar.js");
+const { planejar, triar } = require("../ferramentas/planejar.js");
 const { semTarefaViva } = require("../ferramentas/labs.js");
 const { confirmar, iniciar, ler: lerPropostas } = require("../ferramentas/propor.js");
-const { achados: achadosRetro } = require("../ferramentas/retrospectiva.js");
+const { achados: achadosRetro, medirVazao } = require("../ferramentas/retrospectiva.js");
 const { mountContext, planContext, sha256, validateOutboxWrite } = require("../ferramentas/montar-contexto.js");
+const { PENDENTE, aplicar, escreverPendente, lerPendente } = require("../ferramentas/preparar-linhagem.js");
 
 const PROJECT_ROOT = path.resolve(__dirname, "..", "..");
 
@@ -46,7 +47,7 @@ test("lease documental usa lease/lease.md, token, renovacao e expiracao", async 
 
 test("tarefa cria estrutura completa e percorre apenas o plano operacional exato", async (t) => {
   const root = temporaryRoot(t), tasks = path.join(root, "tarefas");
-  const created = await createTask(tasks, { title: "Validar", objective: "Validar um objeto.", role: "agente-cientifico", instructions: "Execute o protocolo." });
+  const created = await createTask(tasks, { morte: "criterio de teste: a asercao seguinte nao se sustenta", title: "Validar", objective: "Validar um objeto.", role: "agente-cientifico", instructions: "Execute o protocolo." });
   assert.equal(created.state.status, "criada");
   for (const entry of ["tarefa.md", "bundle", "outbox", "lease", "eventos"]) assert.ok(fs.existsSync(path.join(tasks, "T-001", entry)), entry);
   const taskText = fs.readFileSync(path.join(tasks, "T-001", "tarefa.md"), "utf8");
@@ -60,8 +61,13 @@ test("tarefa cria estrutura completa e percorre apenas o plano operacional exato
   fs.writeFileSync(path.join(bundle, "prova-contexto.md"), `---\nid: bundle:test:prova\ntipo_documento: avaliacao.auditoria\nestado_documental: final\nautoria: Guilherme Farias Lima\ntarefa_sha256: ${taskHashAtAssembly}\ncontexto_sha256: ${sha256(Buffer.from(contextText))}\n---\n`);
   fs.mkdirSync(path.join(bundle, "outbox"));
   fs.writeFileSync(path.join(bundle, "outbox", "MANIFESTO.md"), "---\nid: bundle:test:outbox\ntipo_documento: operacao.manifesto_contexto\nestado_documental: ativo\nautoria: Guilherme Farias Lima\n---\n\n# Outbox\n\n- resultado.md\n");
-  await transitionTask(tasks, "T-001", "contexto_pronto");
-  const claimed = await transitionTask(tasks, "T-001", "reivindicada", { owner: "agente-teste" });
+  await transitionTask(tasks, "T-001", "contexto_pronto", { ator: "montador-teste" });
+  // Ator distinto do montador: quem escolhe as fontes nao executa dentro delas.
+  await assert.rejects(
+    transitionTask(tasks, "T-001", "reivindicada", { owner: "x", ator: "montador-teste" }),
+    (e) => e.code === "SEPARACAO_VIOLADA",
+  );
+  const claimed = await transitionTask(tasks, "T-001", "reivindicada", { owner: "agente-teste", ator: "executor-teste" });
   const claimToken = claimed.claimLease.token;
   await transitionTask(tasks, "T-001", "executando", { claimToken });
   fs.writeFileSync(path.join(tasks, "T-001", "outbox", "resultado.md"), "resultado");
@@ -80,7 +86,7 @@ test("tarefa cria estrutura completa e percorre apenas o plano operacional exato
 
 test("salto de estado e adulteracao da cadeia falham fechados", async (t) => {
   const root = temporaryRoot(t), tasks = path.join(root, "tarefas");
-  await createTask(tasks, { id: "T-009", title: "Auditar", role: "revisor-integrador", instructions: "Revise.", objective: "Revisar entrega." });
+  await createTask(tasks, { morte: "criterio de teste: a asercao seguinte nao se sustenta", id: "T-009", title: "Auditar", role: "revisor-integrador", instructions: "Revise.", objective: "Revisar entrega." });
   await assert.rejects(transitionTask(tasks, "T-009", "executando"), (error) => error.code === "INVALID_TRANSITION");
   const event = path.join(tasks, "T-009", "eventos", "000001-tarefa-criada.md");
   fs.writeFileSync(event, fs.readFileSync(event, "utf8").replace(/^hash: [0-9a-f]{64}$/m, `hash: ${"0".repeat(64)}`));
@@ -89,7 +95,7 @@ test("salto de estado e adulteracao da cadeia falham fechados", async (t) => {
 
 test("retomada repara projecao apos crash e entrega evento idempotente", async (t) => {
   const root = temporaryRoot(t), tasks = path.join(root, "tarefas");
-  await createTask(tasks, { id: "T-010", title: "Retomar", role: "montador-contexto", instructions: "Monte.", objective: "Montar contexto." });
+  await createTask(tasks, { morte: "criterio de teste: a asercao seguinte nao se sustenta", id: "T-010", title: "Retomar", role: "montador-contexto", instructions: "Monte.", objective: "Montar contexto." });
   const eventId = "00000000-0000-4000-8000-000000000010";
   await transitionTask(tasks, "T-010", "contexto_pendente", { eventId });
   const taskFile = path.join(tasks, "T-010", "tarefa.md");
@@ -103,7 +109,7 @@ test("retomada repara projecao apos crash e entrega evento idempotente", async (
 
 async function fixture(t) {
   const root = temporaryRoot(t), tasks = path.join(root, "tarefas");
-  await createTask(tasks, { id: "T-007", title: "Executar", objective: "Executar validacao.", role: "agente-cientifico", instructions: "Siga o bundle." });
+  await createTask(tasks, { morte: "criterio de teste: a asercao seguinte nao se sustenta", id: "T-007", title: "Executar", objective: "Executar validacao.", role: "agente-cientifico", instructions: "Siga o bundle." });
   const sources = path.join(root, "fontes"); fs.mkdirSync(sources);
   const legacy = path.join(sources, "legado.md"), migrated = path.join(sources, "migrado.md"), old = path.join(sources, "antigo.md");
   fs.writeFileSync(legacy, "# Legado\n\nFonte historica.\n"); fs.writeFileSync(migrated, "# Migrado\n\nFonte nova.\n"); fs.writeFileSync(old, "# Antigo\n");
@@ -148,7 +154,7 @@ test("montador nao trunca e rejeita hash, propriedade e destino divergentes ante
 
 test("planejador monta automaticamente nucleo, papel, normas e fonte pedida", async (t) => {
   const root = temporaryRoot(t), tasks = path.join(root, "tarefas");
-  const created = await createTask(tasks, { id: "T-031", title: "Contexto automatico", objective: "Revisar o roadmap.", role: "agente-cientifico", instructions: "Classifique a evidencia sem pesquisar arquivos." });
+  const created = await createTask(tasks, { morte: "criterio de teste: a asercao seguinte nao se sustenta", id: "T-031", title: "Contexto automatico", objective: "Revisar o roadmap.", role: "agente-cientifico", instructions: "Classifique a evidencia sem pesquisar arquivos." });
   const taskDir = created.directory;
   const planned = planContext({ taskDir, projectRoot: PROJECT_ROOT, entities: ["SRC-BRAIN-ROADMAP"], outbox: ["resultado.md"] });
   assert(planned.files >= 10);
@@ -165,8 +171,14 @@ test("planejador monta automaticamente nucleo, papel, normas e fonte pedida", as
 test("CLIs sao invocaveis e persistem somente Markdown", (t) => {
   const root = temporaryRoot(t), tasks = path.join(root, "tarefas");
   const tarefasCli = path.resolve(__dirname, "../ferramentas/tarefas.js"), leaseCli = path.resolve(__dirname, "../ferramentas/lease.js");
-  const created = spawnSync(process.execPath, [tarefasCli, "create", "--root", tasks, "--id", "T-021", "--title", "CLI", "--objective", "Validar CLI", "--role", "agente-cientifico", "--instructions", "Execute."], { encoding: "utf8" });
+  const semMorte = spawnSync(process.execPath, [tarefasCli, "create", "--root", tasks, "--id", "T-022", "--title", "CLI sem criterio", "--objective", "Validar CLI", "--role", "agente-cientifico", "--instructions", "Execute."], { encoding: "utf8" });
+  assert.equal(semMorte.status, 1, "criacao sem criterio de morte tem de falhar tambem pelo CLI, que era a porta destrancada");
+  assert.match(semMorte.stderr, /SEM_CRITERIO_DE_MORTE/);
+  assert.equal(fs.existsSync(path.join(tasks, "T-022")), false, "tarefa recusada nao deixa diretorio para tras");
+
+  const created = spawnSync(process.execPath, [tarefasCli, "create", "--root", tasks, "--id", "T-021", "--title", "CLI", "--objective", "Validar CLI", "--role", "agente-cientifico", "--instructions", "Execute.", "--morte", "o CLI nao devolve status 0"], { encoding: "utf8" });
   assert.equal(created.status, 0, created.stderr); assert.equal(JSON.parse(created.stdout).state.id, "T-021");
+  assert.match(fs.readFileSync(path.join(tasks, "T-021", "tarefa.md"), "utf8"), /^criterio_de_morte: o CLI nao devolve status 0$/m);
   const verified = spawnSync(process.execPath, [tarefasCli, "verify", "--root", tasks, "--id", "T-021"], { encoding: "utf8" }); assert.equal(verified.status, 0, verified.stderr);
   const leaseDir = path.join(tasks, "T-021", "lease"), acquired = spawnSync(process.execPath, [leaseCli, "acquire", "--lease", leaseDir, "--owner", "cli"], { encoding: "utf8" }); assert.equal(acquired.status, 0, acquired.stderr);
   const token = JSON.parse(acquired.stdout).token, released = spawnSync(process.execPath, [leaseCli, "release", "--lease", leaseDir, "--token", token], { encoding: "utf8" }); assert.equal(released.status, 0, released.stderr);
@@ -177,7 +189,7 @@ test("CLIs sao invocaveis e persistem somente Markdown", (t) => {
 // Extraido porque dois testes precisam do mesmo caminho, e reproduzi-lo a mao foi o que
 // fez a primeira versao deles falhar em BUNDLE_NOT_READY.
 async function entregar(root, id, titulo, ator) {
-  await createTask(root, { id, title: titulo, role: "agente-cientifico", objective: "medir", instructions: "medir e entregar" });
+  await createTask(root, { morte: "criterio de teste: a asercao seguinte nao se sustenta", id, title: titulo, role: "agente-cientifico", objective: "medir", instructions: "medir e entregar" });
   const dir = path.join(root, id), bundle = path.join(dir, "bundle");
   await transitionTask(root, id, "contexto_pendente");
   await transitionTask(root, id, "montando_contexto");
@@ -188,8 +200,8 @@ async function entregar(root, id, titulo, ator) {
   fs.mkdirSync(path.join(bundle, "outbox"), { recursive: true });
   fs.writeFileSync(path.join(bundle, "outbox", "MANIFESTO.md"), "---\nid: b:out\ntipo_documento: operacao.manifesto_contexto\nestado_documental: ativo\nautoria: Guilherme Farias Lima\n---\n\n# Outbox\n\n- resultado.md\n");
   fs.writeFileSync(path.join(dir, "outbox", "resultado.md"), "resultado");
-  await transitionTask(root, id, "contexto_pronto");
-  const c = await transitionTask(root, id, "reivindicada", { claimTtlMs: 600_000 });
+  await transitionTask(root, id, "contexto_pronto", { ator: `montador-${id}` });
+  const c = await transitionTask(root, id, "reivindicada", { claimTtlMs: 600_000, ator });
   await transitionTask(root, id, "executando", { claimToken: c.claimLease.token });
   await transitionTask(root, id, "resultado_entregue", { claimToken: c.claimLease.token, ator });
   return c.claimLease.token;
@@ -245,7 +257,7 @@ test("despertar prioriza revisao pendente, e recusa devolve-la a quem entregou",
   const root = path.join(raiz, "tarefas");
   fs.mkdirSync(root, { recursive: true });
   try {
-    await createTask(root, { id: "T-910", title: "Tarefa nova sem contexto", role: "agente-cientifico", objective: "o", instructions: "i" });
+    await createTask(root, { morte: "criterio de teste: a asercao seguinte nao se sustenta", id: "T-910", title: "Tarefa nova sem contexto", role: "agente-cientifico", objective: "o", instructions: "i" });
     let r = await despertar({ root, ator: "agente-a" });
     assert.equal(r.ordem.tarefa, "T-910");
     assert.equal(r.ordem.papel, "montador-contexto");
@@ -453,7 +465,7 @@ test("livelock: dois atores no mesmo muro escalam para o diretor, e bloqueada sa
   const root = path.join(raiz, "tarefas");
   fs.mkdirSync(root, { recursive: true });
   try {
-    await createTask(root, { id: "T-800", title: "Tarefa impossivel como escrita", role: "agente-cientifico", objective: "o", instructions: "i" });
+    await createTask(root, { morte: "criterio de teste: a asercao seguinte nao se sustenta", id: "T-800", title: "Tarefa impossivel como escrita", role: "agente-cientifico", objective: "o", instructions: "i" });
     await transitionTask(root, "T-800", "contexto_pendente", { reason: "f" });
     await transitionTask(root, "T-800", "montando_contexto", { reason: "f" });
 
@@ -497,4 +509,157 @@ test("livelock: dois atores no mesmo muro escalam para o diretor, e bloqueada sa
   } finally {
     fs.rmSync(raiz, { recursive: true, force: true });
   }
+});
+
+
+// A guarda de criterio de morte tem uma saida, e ela precisa ser NOMEADA. Isento em silencio
+// e o defeito que a guarda existe para impedir; isento com motivo e auditavel.
+test("isencao de criterio de morte exige motivo e fica registrada no evento de criacao", async (t) => {
+  const root = path.join(temporaryRoot(t), "tarefas");
+
+  await assert.rejects(
+    () => createTask(root, { id: "T-500", title: "Sem nada", role: "agente-cientifico", objective: "o", instructions: "i" }),
+    (e) => e.code === "SEM_CRITERIO_DE_MORTE",
+  );
+  await assert.rejects(
+    () => createTask(root, { id: "T-501", title: "Isencao vazia", role: "agente-cientifico", objective: "o", instructions: "i", isencaoMorte: "porque sim" }),
+    (e) => e.code === "SEM_CRITERIO_DE_MORTE",
+    "isencao curta demais nao diz POR QUE, e passar seria pior que nao ter guarda",
+  );
+
+  const r = await createTask(root, {
+    id: "T-502", title: "Mover arquivo", role: "montador-contexto", objective: "o", instructions: "i",
+    classe: "plataforma", isencaoMorte: "copia verbatim de arquivo: ou o digest confere ou nao, nao ha medicao que a faca falhar",
+  });
+  assert.equal(r.event.payload.isencao_criterio_de_morte.startsWith("copia verbatim"), true);
+  assert.equal(r.event.payload.classe, "plataforma");
+  assert.match(fs.readFileSync(path.join(root, "T-502", "tarefa.md"), "utf8"), /^isencao_criterio_de_morte: copia verbatim/m);
+
+  // Round-trip da cadeia: campo novo no payload que nao esteja na allowlist do parser some e
+  // o hash recalculado diverge. Ler de volta e o que prova que a allowlist foi atualizada.
+  assert.equal(readTask(root, "T-502").events[0].payload.classe, "plataforma");
+});
+
+// Teto compartilhado fazia migracao matar pesquisa por ocupacao: em 12/ago as 10 tarefas
+// vivas eram todas de linhagem e o planejador ficou sem vaga com a fila cheia.
+test("cota de migracao: lote de linhagem acima da cota nao ocupa vaga de planejamento", async (t) => {
+  const root = path.join(temporaryRoot(t), "tarefas");
+  for (let i = 0; i < 9; i += 1) {
+    await createTask(root, {
+      id: `T-6${String(i).padStart(2, "0")}`, title: `Migrar a linhagem lote_${i}`, role: "montador-contexto",
+      objective: "o", instructions: "i", classe: "migracao",
+      isencaoMorte: "migracao verbatim: o criterio e o digest da origem conferir, nao uma medicao que falseie hipotese",
+    });
+  }
+  const so = planejar({ root, ator: "planejador-teste" });
+  assert.equal(so.vivas, 9);
+  assert.equal(so.migracao_viva, 9);
+  assert.equal(so.excedente_migracao, 9 - so.cota_migracao);
+  assert.equal(so.vagas, so.teto - so.cota_migracao, "acima da cota, migracao deixa de esconder vaga do planejador");
+
+  await createTask(root, { id: "T-700", title: "Medir o desvio", role: "agente-cientifico", objective: "o", instructions: "i", morte: "o desvio nao passa de 2 sigma" });
+  const com = planejar({ root, ator: "planejador-teste" });
+  assert.equal(com.migracao_viva, 9, "tarefa de pesquisa nao e contada como migracao");
+  assert.equal(com.vagas, so.vagas - 1, "pesquisa, essa sim, ocupa vaga");
+});
+
+
+// A ordem que o diretor escolhe precisa sobreviver ate a hora de servir. Antes disto o
+// despertar servia FIFO por atualizado_em e descartava a decisao.
+test("prioridade ordena o atendimento, e o envelhecimento impede que a baixa passe fome", async (t) => {
+  const root = path.join(temporaryRoot(t), "tarefas");
+  const comum = { role: "agente-cientifico", objective: "o", instructions: "i", morte: "a medicao nao aparece" };
+  await createTask(root, { ...comum, id: "T-401", title: "Registro tardio", prioridade: 6 });
+  await createTask(root, { ...comum, id: "T-402", title: "Defeito que bloqueia", prioridade: 1 });
+  await createTask(root, { ...comum, id: "T-403", title: "Pesquisa comum", prioridade: 3 });
+
+  // T-401 foi criada PRIMEIRO: sob FIFO puro ela seria servida antes das outras duas.
+  const ordem = selecionar(root, "ator-1", {}).ordem;
+  assert.equal(ordem.tarefa, "T-402", "prioridade 1 e servida antes de 3 e de 6, mesmo tendo chegado depois");
+
+  const t401 = { id: "T-401", prioridade: 6, atualizado_em: "2026-08-01T00:00:00.000Z" };
+  const t402 = { id: "T-402", prioridade: 1, atualizado_em: "2026-08-12T00:00:00.000Z" };
+  const agora = Date.parse("2026-08-12T12:00:00.000Z");
+  assert.equal(prioridadeEfetiva(t402, agora), 1, "tarefa recente mantem a prioridade declarada");
+  assert.equal(prioridadeEfetiva(t401, agora), 0, "parada 11 dias, a prioridade 6 envelheceu ate 0 e passa na frente");
+
+  // Legado sem o campo nao vai para nenhum extremo: nao ganha a fila por nao ter sido
+  // classificado, nem some por isso.
+  assert.equal(prioridadeEfetiva({ id: "T-000", atualizado_em: new Date(agora).toISOString() }, agora), 5);
+});
+
+
+// Vazao reconstruida da cadeia: o tempo em cada estado e a diferenca entre transicoes
+// consecutivas, e o estado ATUAL de uma tarefa viva conta o tempo ainda aberto — senao a
+// tarefa parada ha dias, que e a que importa, nao aparece na soma.
+test("vazao mede espera por estado e o que esta preso agora, e sao medidas diferentes", async (t) => {
+  const root = path.join(temporaryRoot(t), "tarefas");
+  const base = Date.parse("2026-08-10T00:00:00.000Z");
+  const emH = (h) => new Date(base + h * 3_600_000).toISOString();
+
+  await createTask(root, { id: "T-301", title: "Anda", role: "agente-cientifico", objective: "o", instructions: "i", morte: "m", at: emH(0) });
+  await transitionTask(root, "T-301", "contexto_pendente", { at: emH(5) });
+  await createTask(root, { id: "T-302", title: "Presa", role: "agente-cientifico", objective: "o", instructions: "i", morte: "m", at: emH(0) });
+
+  const agora = base + 30 * 3_600_000;
+  const v = medirVazao(root, listTasks(root), agora);
+  const porEstado = Object.fromEntries(v.espera_por_estado.map((e) => [e.estado, e]));
+
+  // T-301: 5h fechadas em `criada` + 25h ainda abertas em `contexto_pendente`.
+  // T-302: 30h abertas em `criada`. Total de `criada` = 35h.
+  assert.equal(porEstado.criada.horas, 35);
+  assert.equal(porEstado.contexto_pendente.horas, 25);
+  assert.equal(v.gargalo.estado, "criada", "gargalo e o estado que mais acumula espera");
+
+  // Preso agora e outra pergunta: T-301 esta parada ha 25h, T-302 ha 30h.
+  assert.equal(v.parada_mais_antiga.id, "T-302");
+  assert.equal(v.parada_mais_antiga.horas, 30);
+  assert.equal(v.paradas.length, 2);
+  assert.equal(v.concluidas.total, 0, "nenhuma terminal: mediana de ciclo nao se inventa com fila viva");
+});
+
+
+// OP-017: a ferramenta de linhagem escrevia direto na superficie canonica, e nenhum papel do
+// fluxo tem autoridade para isso. A rota escolhida partiu o ato em dois — o executor prepara
+// na outbox, o integrador reverifica e aplica.
+test("integracao de linhagem recusa lote cuja proveniencia divergiu do legado", (t) => {
+  const raiz = temporaryRoot(t);
+  const outbox = path.join(raiz, "outbox");
+  const legado = path.join(raiz, "origem.md");
+  fs.writeFileSync(legado, "corpo original");
+
+  // O pendente aponta destino canonico; o documento preparado declara origem e digest.
+  const registros = [{ entidade: "TST-N-001", destinoCanonico: "research/linhagens/tst/TST-N-001.md", origemRel: "x", digest: "d", destRel: "y" }];
+  escreverPendente(path.join(outbox, PENDENTE), registros, "2026-08-12", "TST");
+  assert.equal(lerPendente(path.join(outbox, PENDENTE))[0].entidade, "TST-N-001");
+
+  // Sem o documento na outbox, o pendente promete o que nao entrega.
+  assert.throws(() => aplicar({ outbox, ator: "integrador-teste" }), /ausente da outbox/);
+
+  // Ator e obrigatorio: aplicar e ato de integrador, e o registro diz quem foi.
+  assert.throws(() => aplicar({ outbox }), /--ator obrigatorio/);
+
+  // Destino fora de research/linhagens/ e recusado antes de qualquer escrita.
+  escreverPendente(path.join(outbox, PENDENTE), [{ ...registros[0], destinoCanonico: "obsidian/brain/REGISTRY.md" }], "2026-08-12", "TST");
+  assert.throws(() => aplicar({ outbox, ator: "integrador-teste" }), /destino fora de/);
+});
+
+
+// Selo de vizinhanca externa: eixo separado de status e de contested. O risco que ele carrega
+// e ser lido como corroboracao, entao o teste fixa justamente o que ele NAO faz.
+test("vizinhanca externa marca o claim sem tocar em status, e denuncia entidade inexistente", () => {
+  const { buildGraph } = require("../ferramentas/projetar.js");
+  const g = buildGraph({});
+  const c108 = g.claims.find((c) => c.id === "C-108");
+
+  assert.ok(c108.external_neighbours, "C-108 tem vizinhanca declarada em EXT-ZETA23");
+  assert.equal(c108.external_neighbours[0].id, "EXT-ZETA23");
+  assert.equal(c108.status, "confirmed", "vizinhanca NAO altera o estado do claim");
+  assert.equal(c108.contested, undefined, "vizinhanca NAO e contestacao");
+
+  // C-111 foi deliberadamente excluido: adjacencia tematica nao e vizinhanca.
+  assert.equal(g.claims.find((c) => c.id === "C-111").external_neighbours, undefined);
+
+  assert.equal(g.external_sources.length >= 1, true);
+  assert.deepEqual(g.external_orphans, [], "nenhuma vizinhanca aponta para entidade inexistente");
 });

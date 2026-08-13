@@ -11,6 +11,46 @@ atualizado_em: 2026-08-10
 
 **Autor intelectual:** Guilherme Farias Lima
 
+## 0. Origem do trabalho
+
+O passo 1 recebe um objetivo. Esta seção diz de onde ele vem — a ponta que `DEC-004` criou ao
+tirar o dono do gate, e que até 2026-08-12 não estava escrita aqui.
+
+Não há papel de *scheduler*. O agente acorda sem papel e pede uma ordem:
+
+```
+npm run research:despertar -- --ator <ele> --reservar
+```
+
+`research/ferramentas/despertar.js` percorre as condições **nesta ordem** e despacha a
+primeira atendida. A ordem não é arbitrária: fechar o que já foi pago vem antes de abrir
+frente nova, porque entrega parada é estoque em processo.
+
+| # | condição | papel |
+|--:|---|---|
+| 1 | `resultado_entregue` | `revisor-critico` |
+| 2 | `em_conformidade` | `revisor-integrador` |
+| 3 | `em_revisao` | `revisor-critico` |
+| 4 | `contexto_pronto` | o papel escrito na tarefa (`agente-cientifico`) |
+| 5 | `montando_contexto`, `criada`, `contexto_pendente` | `montador-contexto` |
+| 6 | dois atores receberam a mesma ordem e o estado não mudou | `diretor` — decompor ou reescopar |
+| 7 | há tarefa `bloqueada` | `diretor` |
+| 8 | falha que o lab ainda não absorveu | `diretor` — registrar técnica descartada |
+| 9 | lab aberto sem tarefa viva | `diretor` — formular objeto e traçar plano |
+| 10 | oportunidade com `destino: lab` | `curador` |
+| 11 | vaga na fila e oportunidade elegível | `planejador` |
+| — | nada atende | pare: fila vazia é estado legítimo |
+
+Antes de despachar, o seletor descarta candidatas e registra o motivo em `recusadas`: lease
+viva de outro ator, `SEPARACAO_VIOLADA` e `QUORUM_INSUFICIENTE`.
+
+**Uma rodada, uma ordem.** Encadear parece eficiente e destrói a separação de atores, porque
+o mesmo agente acaba sendo os três. O contrato completo está em
+[[research/governanca/DESPERTAR.md]].
+
+O dono não aparece nesta escada de propósito: por `DEC-004` ele é fonte e veto, não gate. O
+que ele cria entra na frente, sem passar pelas cinco perguntas do planejador.
+
 ## 1. Montagem
 
 1. receber objetivo e identidade da tarefa;
@@ -44,6 +84,17 @@ Se falhar, rejeita antes de tocar dados ou consumir tentativa cientifica.
 6. classificar anomalias e limitacoes;
 7. fechar manifest;
 8. entregar ao revisor.
+
+## 3-ter. Quando a ordem nao pode ser cumprida
+
+Limite real — corpus acima do teto de contexto, entrada inexistente, autoridade que o papel
+nao tem — nao produz artefato parcial. Produz, nesta ordem: **oportunidade registrada** com a
+medicao, e **`bloqueada`** citando-a. Sem a oportunidade a medicao morre dentro da pasta, e
+quem for decompor recomeca do zero — foi o que aconteceu com `T-001`, e e por isso que
+`BLOQUEIO_SEM_ACHADO` e porta e nao aviso.
+
+A tarefa sai da fila de execucao e vira trabalho do `diretor`. Saidas do bloqueio:
+`contexto_pendente` (reescopada) ou `cancelada` (decomposta, as filhas a substituem).
 
 ## 3-bis. Revisao critica
 

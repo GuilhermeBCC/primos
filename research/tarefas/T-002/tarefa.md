@@ -4,11 +4,11 @@ tipo_documento: operacao.tarefa
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tarefa_id: T-002
-estado_operacional: criada
+estado_operacional: cancelada
 papel: montador-contexto
 lab: LAB-CURVAS-ELIPTICAS-SCHOOF
 criado_em: 2026-08-11T20:57:50.148Z
-atualizado_em: 2026-08-11T20:57:50.148Z
+atualizado_em: 2026-08-12T22:28:07.632Z
 ---
 
 # T-002 — Migrar a linhagem curvas_elipticas_schoof

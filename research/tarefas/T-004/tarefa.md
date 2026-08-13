@@ -4,11 +4,11 @@ tipo_documento: operacao.tarefa
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tarefa_id: T-004
-estado_operacional: criada
+estado_operacional: cancelada
 papel: montador-contexto
 lab: LAB-LANGLANDS-GEOMETRIC-BRIDGE
 criado_em: 2026-08-11T20:57:50.322Z
-atualizado_em: 2026-08-11T20:57:50.322Z
+atualizado_em: 2026-08-12T22:28:07.809Z
 ---
 
 # T-004 — Migrar a linhagem langlands_geometric_bridge

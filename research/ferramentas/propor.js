@@ -121,6 +121,14 @@ async function confirmar(taskDir, options = {}) {
           "NAO promover claim e nao escrever em obsidian/.",
         ].filter(Boolean).join(" "),
         lab: p.lab || meta.lab || null,
+        // O criterio ja era exigido acima e ja ia no texto; agora vai tambem como campo, que
+        // e o que a guarda de createTask e a retrospectiva leem sem parsear prosa.
+        morte: p.morte,
+        classe: "pesquisa",
+        // Proposta do executor nasce na prioridade de pesquisa. Quem propoe no meio da
+        // execucao nao tem visao da fila inteira para arbitrar urgencia — isso e de quem
+        // planeja ou dirige, e os dois podem reordenar depois.
+        prioridade: 3,
       });
       resultado.criadas.push({ tipo: "tarefa", id: r.state.id, titulo: p.titulo });
     } else {

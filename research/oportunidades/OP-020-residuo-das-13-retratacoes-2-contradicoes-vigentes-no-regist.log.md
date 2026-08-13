@@ -1,0 +1,22 @@
+---
+id: research.historico.oportunidades-op-020-residuo-das-13-retratacoes-2-contradicoes-vigentes-no-regist
+tipo_documento: operacao.historico_arquivo
+estado_documental: ativo
+autoria: Guilherme Farias Lima
+alvo: research/oportunidades/OP-020-residuo-das-13-retratacoes-2-contradicoes-vigentes-no-regist.md
+criado_em: 2026-08-12
+atualizado_em: 2026-08-12
+---
+
+# Histórico — OP-020-residuo-das-13-retratacoes-2-contradicoes-vigentes-no-regist.md
+
+Append-only. Protocolo: `research/governanca/protocolos/historico-de-arquivo.md`.
+
+## Entradas
+
+| # | data | papel | origem | tipo_mudanca | motivo | digest_depois |
+|--:|------|-------|--------|--------------|--------|---------------|
+| 1 | 2026-08-12 | sistema | T-014 (entrega concluida), reaberto na avaliacao do quadro geral | criacao | T-014 concluiu com dois residuos declarados abertos — (c) contradicao vigente e (g) quatro sem explicacao — e nenhum deles tinha oportunidade propria; sem isso o achado morria na entrega | cf8903ff9f2f |
+| 2 | 2026-08-12 | arquiteto | alinhamento triagem/criacao | extensao | faltava criterio de morte, que a triagem so exigia de tipo pesquisa e a criacao exige de todos: a candidata passava na triagem e era recusada na criacao, e nunca virava tarefa | a723b4405316 |
+| 3 | 2026-08-12 | planejador | planejar.js | reclassificacao | aceita pelo planejador e encaminhada para T-033; sem esta marca a oportunidade voltaria a ser candidata na proxima rodada | cfa34a581f0c |
+| 4 | undefined | arquiteto | reparo do defeito de marcarEmTarefa | correcao | a entrada anterior foi gravada com tipo_mudanca invalido ('undefined') por marcarEmTarefa nao passar o tipo; o campo foi reparado para 'reclassificacao' e a ferramenta corrigida — o ato registrado na entrada anterior continua valendo | cfa34a581f0c |

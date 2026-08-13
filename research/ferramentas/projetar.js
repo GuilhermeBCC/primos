@@ -11,8 +11,9 @@ const crypto = require("node:crypto");
 const fs = require("node:fs");
 const path = require("node:path");
 const { parseRegistryFile } = require("../../lib/registry-parser");
-const { parseMarkdownFile } = require("./metadata");
+const { listMarkdownFiles, parseMarkdownFile } = require("./metadata");
 const { ownershipByEntity, parseOwnershipFile, validateOwnership } = require("./propriedade");
+const { bloqueios } = require("./revisao-critica");
 
 const STATUS_MAP = {
   CONFIRMED: "confirmed",
@@ -87,6 +88,112 @@ function applyResearchOwnership(claims, manifest, projectRoot) {
   });
 }
 
+// Parecer critico bloqueante aberto e a condicao 2 da barra de AGENTS.md secao 2.5 — a que
+// impede a promocao. Ela nao aparecia aqui: C-020, C-043 e C-097 sairam da projecao como
+// `confirmed` limpos enquanto tinham parecer aberto contra eles, e a projecao e a superficie
+// mais lida do projeto. Quem consultava nao via o que bloqueava.
+//
+// Isto NAO reclassifica nada: `status` continua vindo do registro canonico. O que a projecao
+// ganha e um eixo separado — `contested` — porque estado epistemico e objecao aberta sao
+// coisas distintas, e derivar um do outro seria a inferencia entre eixos que a taxonomia
+// proibe.
+function applyOpenObjections(claims, projectRoot) {
+  const abertos = bloqueios(projectRoot);
+  if (!abertos.size) return claims;
+  return claims.map((claim) => {
+    const pareceres = abertos.get(claim.id);
+    return pareceres ? { ...claim, contested: true, contested_by: pareceres.map((p) => p.id), objections: pareceres } : claim;
+  });
+}
+
+// O REGISTRY afirma os dois estados para os mesmos claims: a prosa da fronteira diz
+// "**Claims retratados**: C-012, C-013" e a tabela diz ✅ e ⚠️. O parser le a TABELA, entao
+// toda projecao derivada propagava `C-012 = confirmed` sem avisar — medido em T-014.
+//
+// Isto e pior que ligacao faltante: ligacao faltante e silencio, e aqui o registro afirma as
+// duas coisas e a maquina escolhe uma. A projecao passa a carregar a contradicao em vez de
+// resolve-la, porque resolver altera o registro canonico e depende de revisao cientifica
+// (categoria (c) de T-014). Aviso, nao excecao: derrubar a projecao inteira bloquearia todo
+// mundo por algo que ninguem nesta camada tem autoridade para consertar.
+function applyRegistryContradictions(claims, registryContent) {
+  const declaradosRetratados = new Set();
+  for (const line of registryContent.split(/\r?\n/)) {
+    const m = line.match(/\*\*Claims retratados\*\*:\s*(.*)$/);
+    if (!m) continue;
+    // Corta na travessao. Depois dele vem comentario, e comentario cita claim no papel
+    // OPOSTO: "C-012, C-013 (R-09, R-10) — mecanismo agora explicado por C-108" retrata os
+    // dois primeiros e nomeia o terceiro como a EXPLICACAO. Ler a linha inteira marcava
+    // C-108 como contradito, que e o mesmo erro de sentido que T-014 achou no ledger.
+    for (const id of m[1].split("—")[0].match(/C-\d+/g) || []) declaradosRetratados.add(id);
+  }
+  if (!declaradosRetratados.size) return { claims, contradictions: [] };
+  const contradictions = [];
+  const marcados = claims.map((claim) => {
+    if (!declaradosRetratados.has(claim.id) || claim.status === "retracted") return claim;
+    contradictions.push({ id: claim.id, prosa: "retratado", tabela: claim.status });
+    return { ...claim, registry_contradiction: { prosa: "retratado", tabela: claim.status } };
+  });
+  return { claims: marcados, contradictions };
+}
+
+// Vizinhanca externa: trabalho publicado fora do projeto que incide sobre o TERRENO de um
+// claim. Um claim cujo terreno tem publicacao externa e cuja pagina nao diz isso e defeito —
+// foi preciso uma leitura manual em 12/ago para alguem notar que o estado da arte de zeros na
+// linha critica tinha mudado, e nada no registro apontava para la.
+//
+// Eixo SEPARADO de `status` e de `contested`, e a distincao e o ponto:
+//
+//   contested            ha parecer critico bloqueante ABERTO contra a entidade. E juizo, e
+//                        e a condicao 2 da barra: impede promocao.
+//   vizinhanca externa   existe trabalho externo registrado no mesmo terreno. NAO e juizo:
+//                        nao apoia e nao contesta. So diz "isto existe, leia antes".
+//
+// A tentacao de ler o selo como corroboracao e real — quem montou este registro cometeu
+// exatamente esse erro ao repassar "C-108 sai reforcado" antes de ler a fonte. Por isso a
+// legenda no topo do index.md diz o que o selo NAO significa, e nao so o que ele significa.
+//
+// O vinculo mora na FONTE (campo `entidades_vizinhas`), nunca no dossie do claim: dossie em
+// fase `preparada` e transcricao do legado e nao admite atribuicao, e a projecao e regeneravel
+// justamente para carregar este tipo de leitura sem tocar na superficie transcrita.
+function applyExternalNeighbourhood(claims, projectRoot) {
+  const dir = path.join(projectRoot, "research", "evidencias", "externas");
+  if (!fs.existsSync(dir)) return { claims, fontes: [] };
+  const porClaim = new Map();
+  const fontes = [];
+  for (const arquivo of listMarkdownFiles(dir)) {
+    if (arquivo.endsWith(".log.md")) continue;
+    let meta;
+    try { meta = parseMarkdownFile(arquivo).metadata || {}; } catch { continue; }
+    if (!String(meta.tipo_documento || "").startsWith("evidencia.fonte_")) continue;
+    const vizinhas = Array.isArray(meta.entidades_vizinhas) ? meta.entidades_vizinhas : [];
+    if (!vizinhas.length) continue;
+    const fonte = {
+      id: String(meta.id),
+      titulo: meta.fonte_titulo ? String(meta.fonte_titulo) : String(meta.id),
+      url: meta.fonte_url ? String(meta.fonte_url) : null,
+      documento: path.relative(projectRoot, arquivo).split(path.sep).join("/"),
+      entidades: vizinhas.map(String),
+    };
+    fontes.push(fonte);
+    for (const entidade of fonte.entidades) {
+      if (!porClaim.has(entidade)) porClaim.set(entidade, []);
+      porClaim.get(entidade).push(fonte);
+    }
+  }
+  if (!porClaim.size) return { claims, fontes };
+  const marcados = claims.map((claim) => {
+    const vizinhas = porClaim.get(claim.id);
+    return vizinhas
+      ? { ...claim, external_neighbours: vizinhas.map((f) => ({ id: f.id, titulo: f.titulo, url: f.url, documento: f.documento })) }
+      : claim;
+  });
+  // Fonte que declara vizinhanca com entidade inexistente e defeito da fonte, nao do registro:
+  // sinalizar e barato e o silencio custaria um link morto que ninguem revisita.
+  const conhecidos = new Set(claims.map((c) => c.id));
+  const orfas = [...porClaim.keys()].filter((id) => !conhecidos.has(id));
+  return { claims: marcados, fontes, orfas };
+}
+
 function projectionSourceDigest(projectRoot, manifest, fixedPaths) {
   const migrated = manifest.records
     .filter((record) => new Set(["migrada", "legado_projetado", "encerrada"]).has(record.fase))
@@ -147,6 +254,11 @@ function buildGraph(options = {}) {
     source: "obsidian",
   }));
   claims = applyResearchOwnership(claims, manifest, projectRoot);
+  claims = applyOpenObjections(claims, projectRoot);
+  const contradicoes = applyRegistryContradictions(claims, registry.content);
+  claims = contradicoes.claims;
+  const vizinhanca = applyExternalNeighbourhood(claims, projectRoot);
+  claims = vizinhanca.claims;
   const frontiers = parseFrontiers(registry.content, claims);
   const stateContent = fs.existsSync(statePath) ? fs.readFileSync(statePath, "utf8") : "";
   const retractions = registry.retractions.map((item) => {
@@ -171,6 +283,9 @@ function buildGraph(options = {}) {
         claims_confirmed: claims.filter((claim) => claim.status === "confirmed").length,
         claims_partial: claims.filter((claim) => claim.status === "partial").length,
         claims_retracted: claims.filter((claim) => claim.status === "retracted").length,
+        claims_contested: claims.filter((claim) => claim.contested).length,
+        claims_registry_contradiction: contradicoes.contradictions.length,
+        claims_with_external_neighbours: claims.filter((claim) => claim.external_neighbours).length,
         retractions_total: retractions.length,
       },
       projection: true,
@@ -185,6 +300,8 @@ function buildGraph(options = {}) {
     frontiers,
     claims,
     retractions,
+    external_sources: vizinhanca.fontes,
+    external_orphans: vizinhanca.orfas || [],
     connections: [],
     next_steps: [],
     completed: [],
@@ -210,11 +327,34 @@ function renderIndex(graph) {
     `- Parciais: ${graph.meta.stats.claims_partial}`,
     `- Retratados: ${graph.meta.stats.claims_retracted}`,
     `- Retratacoes registradas: ${graph.retractions.length}`,
+    `- **Contestados** (parecer critico bloqueante aberto): ${graph.meta.stats.claims_contested}`,
+    `- **Contradicao no REGISTRY** (prosa diz retratado, tabela diz outra coisa): ${graph.meta.stats.claims_registry_contradiction}`,
+    `- **Com vizinhanca externa registrada**: ${graph.meta.stats.claims_with_external_neighbours}`,
     "",
+    ...(graph.meta.stats.claims_contested
+      ? ["> Claim marcado `CONTESTADO` tem parecer bloqueante ABERTO contra ele. Isso nao muda",
+         "> o estado epistemico — muda o que a barra de `AGENTS.md` §2.5 permite: a condicao 2",
+         "> recusa promocao enquanto durar. Nao usar como premissa sem ler o parecer.", ""]
+      : []),
+    // A legenda diz primeiro o que o selo NAO significa. Selo de vizinhanca lido como
+    // corroboracao e o erro que esta projecao existe para nao induzir — e ele ja foi cometido
+    // uma vez, por leitura apressada de fonte externa.
+    ...(graph.meta.stats.claims_with_external_neighbours
+      ? ["> `VIZINHANCA EXTERNA` aponta trabalho publicado FORA deste projeto que incide sobre o",
+         "> mesmo terreno do claim. **Nao e apoio e nao e contestacao**: nao altera enunciado,",
+         "> estado epistemico nem rigor, e nao conta para condicao alguma da barra de `AGENTS.md`",
+         "> §2.5. O selo diz apenas *isto existe, leia antes de trabalhar aqui*. A avaliacao de",
+         "> impacto, quando houver, e documento proprio — para `EXT-ZETA23` e `AUD-ZETA23`, que",
+         "> concluiu **sem impacto medido** sobre os 79 claims.", ""]
+      : []),
     ...graph.frontiers.flatMap((frontier) => [
       `## ${frontier.id} — ${frontier.title}`,
       "",
-      ...graph.claims.filter((claim) => claim.frontier === frontier.id).map((claim) => `- ${claim.id}: ${claim.text} (${claim.status})`),
+      ...graph.claims.filter((claim) => claim.frontier === frontier.id).map((claim) => {
+        const selo = [claim.contested ? `**[CONTESTADO: ${claim.contested_by.join(", ")}]**` : null, claim.registry_contradiction ? `**[REGISTRY SE CONTRADIZ: prosa diz retratado, tabela diz ${claim.registry_contradiction.tabela}]**` : null, claim.external_neighbours ? `**[VIZINHANCA EXTERNA: ${claim.external_neighbours.map((f) => f.id).join(", ")}]**` : null].filter(Boolean).join(" ");
+        const sufixo = selo ? ` ${selo}` : "";
+        return `- ${claim.id}: ${claim.text} (${claim.status})${sufixo}`;
+      }),
       "",
     ]),
   ].join("\n");
@@ -239,6 +379,9 @@ function writeProjections(options = {}) {
 if (require.main === module) {
   const graph = writeProjections();
   console.log(`[PROJECAO] PASSOU: ${graph.claims.length} claims, ${graph.retractions.length} retratacoes`);
+  if (graph.external_orphans?.length) console.warn(`[PROJECAO] AVISO: vizinhanca declarada para entidade inexistente: ${graph.external_orphans.join(", ")} — defeito da fonte externa, nao do registro.`);
+  if (graph.meta.stats.claims_with_external_neighbours) console.log(`[PROJECAO] ${graph.meta.stats.claims_with_external_neighbours} claim(s) com vizinhanca externa registrada — selo neutro, nao e apoio nem contestacao.`);
+  if (graph.meta.stats.claims_registry_contradiction) console.warn(`[PROJECAO] AVISO: ${graph.meta.stats.claims_registry_contradiction} claim(s) com contradicao no REGISTRY — a projecao marca, nao resolve: resolver e revisao cientifica sobre o registro canonico.`);
 }
 
 module.exports = { buildGraph, renderHtml, renderIndex, validateRetractionLedger, writeProjections };

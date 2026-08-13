@@ -2,13 +2,16 @@
   "meta": {
     "title": "Segundo Cerebro — projecao dos arquivos do projeto",
     "author": "Guilherme Farias Lima",
-    "source_digest": "55fb71a1bda71b6ed7455751e210a92466b177223b6728fe69d76a7c0ca4c7be",
+    "source_digest": "47e7205db1c04eb18983d8c76a01a9d3fa163185e1852dc0fea89fe582303260",
     "stats": {
       "objectives": 6,
       "frontiers": 9,
       "claims_confirmed": 72,
       "claims_partial": 4,
       "claims_retracted": 3,
+      "claims_contested": 3,
+      "claims_registry_contradiction": 2,
+      "claims_with_external_neighbours": 3,
       "retractions_total": 13
     },
     "projection": true,
@@ -315,7 +318,11 @@
       "detail": "3 somas comparadas em C++ (10⁸)",
       "evidence": "3 somas comparadas em C++ (10⁸)",
       "retraction": null,
-      "source": "obsidian"
+      "source": "obsidian",
+      "registry_contradiction": {
+        "prosa": "retratado",
+        "tabela": "confirmed"
+      }
     },
     {
       "id": "C-013",
@@ -326,7 +333,11 @@
       "detail": "Drift residual é logarítmico",
       "evidence": "Drift residual é logarítmico",
       "retraction": null,
-      "source": "obsidian"
+      "source": "obsidian",
+      "registry_contradiction": {
+        "prosa": "retratado",
+        "tabela": "partial"
+      }
     },
     {
       "id": "C-014",
@@ -425,7 +436,15 @@
       "detail": "`labs/curvas_elipticas_schoof/verify_r09_wall_resultado.md`: razão $\\sum a_p^2/p \\div (X/\\ln X)\\approx1.09$ **constante em 4 escalas**; invariância à ordem confirmada por shuffle (§27). Verificado (não suposto por analogia) a pedido do Guilherme. **Encerra P-009 Claim 2** (pedia \"C-076\", ID ocupado) como obstrução citável — ⛔ **NÃO é evidência de GRH**. Explica R-09/R-10. Base da §3.1 do paper 10",
       "evidence": "`labs/curvas_elipticas_schoof/verify_r09_wall_resultado.md`: razão $\\sum a_p^2/p \\div (X/\\ln X)\\approx1.09$ **constante em 4 escalas**; invariância à ordem confirmada por shuffle (§27). Verificado (não suposto por analogia) a pedido do Guilherme. **Encerra P-009 Claim 2** (pedia \"C-076\", ID ocupado) como obstrução citável — ⛔ **NÃO é evidência de GRH**. Explica R-09/R-10. Base da §3.1 do paper 10",
       "retraction": null,
-      "source": "obsidian"
+      "source": "obsidian",
+      "external_neighbours": [
+        {
+          "id": "EXT-ZETA23",
+          "titulo": "More than two thirds of the zeros of the Riemann zeta function lie on the critical line",
+          "url": "https://www-cdn.anthropic.com/564f962e60643842f5fcb4a17c9dbc8f608f1c37.pdf",
+          "documento": "research/evidencias/externas/ZETA23-anthropic-dois-tercos-linha-critica.md"
+        }
+      ]
     },
     {
       "id": "C-020",
@@ -436,7 +455,17 @@
       "detail": "3 frentes unificadas",
       "evidence": "3 frentes unificadas",
       "retraction": null,
-      "source": "obsidian"
+      "source": "obsidian",
+      "contested": true,
+      "contested_by": [
+        "RC-C-020"
+      ],
+      "objections": [
+        {
+          "id": "RC-C-020",
+          "arquivo": "research/revisoes/RC-C-020-evidencia-declarada-e-uma-frase-nao-um-artefato.md"
+        }
+      ]
     },
     {
       "id": "C-021",
@@ -656,7 +685,17 @@
       "detail": "`algebraic_hierarchy.py`, `TEOREMA_COMPLETUDE.md` §6,§8",
       "evidence": "`algebraic_hierarchy.py`, `TEOREMA_COMPLETUDE.md` §6,§8",
       "retraction": null,
-      "source": "obsidian"
+      "source": "obsidian",
+      "contested": true,
+      "contested_by": [
+        "RC-C-097"
+      ],
+      "objections": [
+        {
+          "id": "RC-C-097",
+          "arquivo": "research/revisoes/RC-C-097-dois-enunciados-sob-um-unico-status-rigor-e-retratacao.md"
+        }
+      ]
     },
     {
       "id": "C-098",
@@ -744,7 +783,15 @@
       "detail": "Prova completa: `artigos/10_rh_primorial_obstructions/theorem1_proof.md` (Plancherel em $(\\mathbb Z/q\\mathbb Z)^*$; Cor. 1 von Koch, Cor. 2 equivalência, Cor. 3 unitariedade). Validação `exp04_parseval_identity.js`: erro relativo <1e-9 em $q=30/210/2310$; a fração de $V_q$ no termo $\\chi_0$ (único que vê RH) **colapsa** 6.98%→0.325%→**0.016%** — é GRH disfarçada. ⚠️ **REBAIXADO no mesmo dia por varredura de literatura** (`artigos/10_.../literatura_17.md`): o objeto é a **variância de Hooley**, e tanto a identidade quanto a consequência são **publicadas** — Fiorilli–Martin, *Disproving Hooley's Conjecture* (arXiv 2008.05837) enunciam a mesma identidade como *\"Parseval's identity\"* (p. 2) e provam \"upper bound ⟹ GRH\" como **passo de rotina do §2**, observando que funciona bem para módulo fixo. Logo **C-109 NÃO é contribuição original**: vale como **verificação/reconstrução independente** (prova completa + validação numérica) e como diagnóstico interno que fecha a rota primorial. Sabe-se ainda mais: F–M Thm 1.2 dá, incondicionalmente, $G(x;q)=\\Omega(x(\\log_3x)^2)$ para todo $q$ fixo",
       "evidence": "Prova completa: `artigos/10_rh_primorial_obstructions/theorem1_proof.md` (Plancherel em $(\\mathbb Z/q\\mathbb Z)^*$; Cor. 1 von Koch, Cor. 2 equivalência, Cor. 3 unitariedade). Validação `exp04_parseval_identity.js`: erro relativo <1e-9 em $q=30/210/2310$; a fração de $V_q$ no termo $\\chi_0$ (único que vê RH) **colapsa** 6.98%→0.325%→**0.016%** — é GRH disfarçada. ⚠️ **REBAIXADO no mesmo dia por varredura de literatura** (`artigos/10_.../literatura_17.md`): o objeto é a **variância de Hooley**, e tanto a identidade quanto a consequência são **publicadas** — Fiorilli–Martin, *Disproving Hooley's Conjecture* (arXiv 2008.05837) enunciam a mesma identidade como *\"Parseval's identity\"* (p. 2) e provam \"upper bound ⟹ GRH\" como **passo de rotina do §2**, observando que funciona bem para módulo fixo. Logo **C-109 NÃO é contribuição original**: vale como **verificação/reconstrução independente** (prova completa + validação numérica) e como diagnóstico interno que fecha a rota primorial. Sabe-se ainda mais: F–M Thm 1.2 dá, incondicionalmente, $G(x;q)=\\Omega(x(\\log_3x)^2)$ para todo $q$ fixo",
       "retraction": null,
-      "source": "obsidian"
+      "source": "obsidian",
+      "external_neighbours": [
+        {
+          "id": "EXT-ZETA23",
+          "titulo": "More than two thirds of the zeros of the Riemann zeta function lie on the critical line",
+          "url": "https://www-cdn.anthropic.com/564f962e60643842f5fcb4a17c9dbc8f608f1c37.pdf",
+          "documento": "research/evidencias/externas/ZETA23-anthropic-dois-tercos-linha-critica.md"
+        }
+      ]
     },
     {
       "id": "C-110",
@@ -799,7 +846,15 @@
       "detail": "`formula_650_zeros.cpp`",
       "evidence": "`formula_650_zeros.cpp`",
       "retraction": null,
-      "source": "obsidian"
+      "source": "obsidian",
+      "external_neighbours": [
+        {
+          "id": "EXT-ZETA23",
+          "titulo": "More than two thirds of the zeros of the Riemann zeta function lie on the critical line",
+          "url": "https://www-cdn.anthropic.com/564f962e60643842f5fcb4a17c9dbc8f608f1c37.pdf",
+          "documento": "research/evidencias/externas/ZETA23-anthropic-dois-tercos-linha-critica.md"
+        }
+      ]
     },
     {
       "id": "C-043",
@@ -810,7 +865,17 @@
       "detail": "`auditoria_r_crivo.cpp`",
       "evidence": "`auditoria_r_crivo.cpp`",
       "retraction": null,
-      "source": "obsidian"
+      "source": "obsidian",
+      "contested": true,
+      "contested_by": [
+        "RC-C-043"
+      ],
+      "objections": [
+        {
+          "id": "RC-C-043",
+          "arquivo": "research/revisoes/RC-C-043-o-numero-nao-se-sustenta-mas-a-auditoria-que-o-contesta-tamb.md"
+        }
+      ]
     },
     {
       "id": "C-044",
@@ -1214,6 +1279,19 @@
       "date": "06/jun (registro 20/jul)",
       "evidence": "`labs/sato_tate_vertical_cliques/exploratorio_c6/codigo/c7_independent_audit.py` (8 camadas, reconfirmado 20/jul); contra-auditoria §29 (5 camadas BigInt) + verificação de identidade em não-primos; P-016",
       "claimId": null
+    }
+  ],
+  "external_sources": [
+    {
+      "id": "EXT-ZETA23",
+      "titulo": "More than two thirds of the zeros of the Riemann zeta function lie on the critical line",
+      "url": "https://www-cdn.anthropic.com/564f962e60643842f5fcb4a17c9dbc8f608f1c37.pdf",
+      "documento": "research/evidencias/externas/ZETA23-anthropic-dois-tercos-linha-critica.md",
+      "entidades": [
+        "C-042",
+        "C-108",
+        "C-109"
+      ]
     }
   ],
   "connections": [],

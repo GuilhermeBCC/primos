@@ -16,6 +16,21 @@
 //   2. nenhum campo epistemologico e atribuido no front matter;
 //   3. o que o legado declara sobre si e TRANSCRITO como citacao literal;
 //   4. origem, digest e data ficam registrados no proprio documento.
+//
+// DOIS ATOS, e a separacao e o que OP-017 comprou. Ate 12/ago esta ferramenta escrevia direto
+// em research/linhagens/ e em propriedade.md — superficie canonica — e NENHUM dos papeis do
+// fluxo tem autoridade para isso: `agente-cientifico` so escreve na propria outbox, e a
+// restricao e enforcada em montar-contexto.js#validateOutboxWrite. Seis tarefas de migracao
+// ficaram inexecutaveis por isso: quem as aceitasse violaria o proprio papel.
+//
+//   preparar   executor, dentro da tarefa. Com --destino e --propriedade apontando para a
+//              outbox, nada sai dela. Produz os documentos e as LINHAS de propriedade.
+//   aplicar    revisor-integrador, unico papel que toca superficie canonica. Reverifica a
+//              proveniencia contra o legado ANTES de mover — se o digest que o documento
+//              declara nao bate com a origem hoje, a integracao para.
+//
+// A reverificacao e o que torna o segundo ato mais que um `mv`: e a condicao 1 da lista do
+// integrador (proveniencia e hashes) aplicada a um lote que ele nao produziu.
 
 const crypto = require("node:crypto");
 const fs = require("node:fs");
@@ -92,7 +107,7 @@ function idsUnicos(prefixo, caminhos) {
   return ids;
 }
 
-function prepararUm(prefixo, origemRel, tipoDocumento, destDir, data, idResolvido) {
+function prepararUm(prefixo, origemRel, tipoDocumento, destDir, data, idResolvido, papel) {
   const origemAbs = path.join(PROJECT_ROOT, origemRel);
   const conteudo = fs.readFileSync(origemAbs, "utf8");
   const digest = sha256(origemAbs);
@@ -131,7 +146,9 @@ function prepararUm(prefixo, origemRel, tipoDocumento, destDir, data, idResolvid
   }
   createHistory(destAbs, {
     motivo: `migrado do legado na fase preparada; corpo verbatim, sem atribuir rigor nem estado epistemologico`,
-    papel: "arquiteto",
+    // O papel deixou de ser fixo em "arquiteto": quando isto roda dentro de uma tarefa, quem
+    // prepara e o executor dela, e o historico tem de dizer quem foi de verdade.
+    papel: papel || "arquiteto",
     origem: `preparacao da linhagem ${prefixo}`,
     data,
     root: PROJECT_ROOT,
@@ -139,7 +156,11 @@ function prepararUm(prefixo, origemRel, tipoDocumento, destDir, data, idResolvid
   return { id, entidade: `${prefixo}-${id.slice(prefixo.length + 1)}`.toUpperCase(), origemRel, destRel: rel(destAbs), digest, declaracoes };
 }
 
-function registrarPropriedade(registros, data) {
+const linhaPropriedade = (r, data, destRel) =>
+  `| ${r.entidade} | obsidian | ${destRel || r.destRel} | preparada | ${r.origemRel} | ${r.digest} | ${data}T00:00:00-03:00 |`;
+
+// Splice na tabela canonica. So o integrador chega aqui.
+function registrarPropriedade(linhasNovas) {
   const conteudo = fs.readFileSync(OWNERSHIP, "utf8");
   const linhas = conteudo.split(/\r?\n/);
   let ultima = -1;
@@ -147,25 +168,140 @@ function registrarPropriedade(registros, data) {
     if (/^\|\s*[A-Z]/.test(linhas[i]) && linhas[i].split("|").length === 9) ultima = i;
   }
   if (ultima === -1) throw new Error("tabela de propriedade nao localizada");
-  const novas = registros.map((r) =>
-    `| ${r.entidade} | obsidian | ${r.destRel} | preparada | ${r.origemRel} | ${r.digest} | ${data}T00:00:00-03:00 |`);
-  linhas.splice(ultima + 1, 0, ...novas);
+  linhas.splice(ultima + 1, 0, ...linhasNovas);
   fs.writeFileSync(OWNERSHIP, linhas.join("\n"), "utf8");
+}
+
+// Arquivo que o executor deixa na outbox: as linhas de propriedade que a integracao vai
+// aplicar, e o destino canonico pretendido de cada documento. Nao e a tabela: e o pedido.
+const PENDENTE = "propriedade-pendente.md";
+
+function escreverPendente(arquivo, registros, data, prefixo) {
+  fs.mkdirSync(path.dirname(arquivo), { recursive: true });
+  fs.writeFileSync(arquivo, [
+    "---",
+    `id: PROP-PENDENTE-${prefixo}`,
+    "tipo_documento: operacao.manifesto_contexto",
+    "estado_documental: final",
+    "autoria: Guilherme Farias Lima",
+    `prefixo: ${prefixo}`,
+    `criado_em: ${data}`,
+    `atualizado_em: ${data}`,
+    "---",
+    "",
+    `# Propriedade pendente — linhagem ${prefixo}`,
+    "",
+    "> Escrito pelo executor na `outbox/`. **Não é a tabela canônica**: é o pedido de",
+    "> integração. Quem aplica é o `revisor-integrador`, com",
+    "> `preparar-linhagem.js aplicar`, que reverifica cada digest contra o legado antes de",
+    "> mover qualquer coisa.",
+    "",
+    "| entidade | destino_canonico | linha |",
+    "|---|---|---|",
+    ...registros.map((r) => `| ${r.entidade} | ${r.destinoCanonico} | ${linhaPropriedade(r, data, r.destinoCanonico).replace(/\|/g, "¦")} |`),
+    "",
+  ].join("\n"), "utf8");
+}
+
+function lerPendente(arquivo) {
+  const texto = fs.readFileSync(arquivo, "utf8");
+  const registros = [];
+  for (const linha of texto.split(/\r?\n/)) {
+    const m = linha.match(/^\|\s*([A-Z][^|]*?)\s*\|\s*([^|]+?)\s*\|\s*(¦[^|]*¦)\s*\|$/);
+    if (m) registros.push({ entidade: m[1].trim(), destinoCanonico: m[2].trim(), linha: m[3].replace(/¦/g, "|").trim() });
+  }
+  if (!registros.length) throw new Error(`${rel(arquivo)} nao declara nenhuma entidade a integrar`);
+  return registros;
+}
+
+// O ato do integrador. Reverifica ANTES de mover: o documento preparado declara o digest da
+// origem, e a origem e lida de novo agora. Se divergirem, o legado mudou depois da preparacao
+// e integrar seria registrar proveniencia falsa.
+function aplicar({ outbox, ator }) {
+  if (!ator) throw new Error("--ator obrigatorio: aplicar e ato de revisor-integrador, e o registro diz quem foi");
+  const outAbs = path.resolve(outbox);
+  const pendente = path.join(outAbs, PENDENTE);
+  if (!fs.existsSync(pendente)) throw new Error(`sem ${PENDENTE} em ${rel(outAbs)}: nada declarado para integrar`);
+  const registros = lerPendente(pendente);
+
+  const movimentos = [];
+  for (const r of registros) {
+    const destino = path.resolve(PROJECT_ROOT, r.destinoCanonico);
+    const raizLinhagens = path.join(PROJECT_ROOT, "research", "linhagens");
+    if (!destino.startsWith(`${raizLinhagens}${path.sep}`)) {
+      throw new Error(`${r.entidade}: destino fora de research/linhagens/ (${r.destinoCanonico}) — recusado`);
+    }
+    if (fs.existsSync(destino)) throw new Error(`${r.entidade}: destino ja existe (${r.destinoCanonico}) — nada foi movido`);
+    const origemNaOutbox = path.join(outAbs, "linhagens", path.basename(path.dirname(destino)), path.basename(destino));
+    if (!fs.existsSync(origemNaOutbox)) throw new Error(`${r.entidade}: declarado no pendente e ausente da outbox (${rel(origemNaOutbox)})`);
+
+    // Reverificacao de proveniencia: o preparado declara origem e digest; conferimos contra
+    // o legado como ele esta AGORA.
+    const corpo = fs.readFileSync(origemNaOutbox, "utf8");
+    const origemDecl = (corpo.match(/^> - \*\*origem legada:\*\* `(.+?)`$/m) || [])[1];
+    const digestDecl = (corpo.match(/^> - \*\*digest da origem:\*\* `([0-9a-f]+)…`$/m) || [])[1];
+    if (!origemDecl || !digestDecl) throw new Error(`${r.entidade}: documento preparado nao declara origem e digest — nao integravel`);
+    const origemAbs = path.join(PROJECT_ROOT, origemDecl);
+    if (!fs.existsSync(origemAbs)) throw new Error(`${r.entidade}: origem legada declarada nao existe (${origemDecl})`);
+    const digestAgora = sha256(origemAbs);
+    if (!digestAgora.startsWith(digestDecl)) {
+      throw new Error(`${r.entidade}: PROVENIENCIA DIVERGE. O documento declara digest ${digestDecl}… e a origem ${origemDecl} hoje tem ${digestAgora.slice(0, 16)}…. O legado mudou depois da preparacao; integrar registraria proveniencia falsa.`);
+    }
+    movimentos.push({ ...r, destino, origemNaOutbox });
+  }
+
+  // So depois de TUDO conferido e que alguma coisa se move. Estado parcial na superficie
+  // canonica e pior que integracao nenhuma.
+  for (const m of movimentos) {
+    fs.mkdirSync(path.dirname(m.destino), { recursive: true });
+    fs.copyFileSync(m.origemNaOutbox, m.destino);
+    const logOrigem = `${m.origemNaOutbox.slice(0, -3)}.log.md`;
+    if (fs.existsSync(logOrigem)) fs.copyFileSync(logOrigem, `${m.destino.slice(0, -3)}.log.md`);
+  }
+  registrarPropriedade(movimentos.map((m) => m.linha));
+  return { integradas: movimentos.length, entidades: movimentos.map((m) => m.entidade), ator };
 }
 
 function main(argv) {
   const opts = {};
+  const comando = argv[0] && !argv[0].startsWith("--") ? argv[0] : "preparar";
   for (let i = 0; i < argv.length; i += 1) {
     if (argv[i].startsWith("--")) opts[argv[i].slice(2)] = argv[i + 1] && !argv[i + 1].startsWith("--") ? argv[(i += 1)] : "true";
   }
+
+  if (comando === "aplicar") {
+    if (!opts.outbox) {
+      console.log("uso: preparar-linhagem.js aplicar --outbox <tarefa>/outbox --ator <voce>");
+      console.log("  ato do revisor-integrador: reverifica proveniencia e move para research/linhagens/.");
+      return 1;
+    }
+    const r = aplicar({ outbox: opts.outbox, ator: opts.ator !== "true" ? opts.ator : null });
+    console.log(`${r.integradas} entidade(s) integradas por ${r.ator}: ${r.entidades.join(", ")}`);
+    console.log("propriedade.md atualizado na fase 'preparada'");
+    return 0;
+  }
+
   if (!opts.prefixo || !opts.lista) {
     console.log("uso: preparar-linhagem.js --prefixo IPR --lista <arquivo.jsonl> [--data 2026-08-05]");
+    console.log("                          [--destino <dir>] [--ator <voce>]");
     console.log("  a lista e JSON Lines com {caminho, tipo_documento, migrar}; so `migrar: sim` e preparado.");
+    console.log("");
+    console.log("  DENTRO de uma tarefa, passe --destino <tarefa>/outbox/linhagens: nenhum papel do");
+    console.log("  fluxo pode escrever fora da propria outbox. A integracao e o segundo ato:");
+    console.log("    preparar-linhagem.js aplicar --outbox <tarefa>/outbox --ator <integrador>");
     return 1;
   }
   const data = opts.data && opts.data !== "true" ? opts.data : dataLocal();
   const prefixo = opts.prefixo.toUpperCase();
-  const destDir = path.join(PROJECT_ROOT, "research", "linhagens", prefixo.toLowerCase());
+  const papel = opts.ator && opts.ator !== "true" ? opts.ator : null;
+  // Sem --destino, escreve na superficie canonica: e o caminho do dono/arquiteto, que existe
+  // desde antes do fluxo de tarefas e continua valido. Com --destino, escreve onde mandarem —
+  // e dentro de tarefa isso e a outbox, que e o unico lugar onde o executor pode escrever.
+  const dirCanonico = path.join(PROJECT_ROOT, "research", "linhagens", prefixo.toLowerCase());
+  const destDir = opts.destino && opts.destino !== "true"
+    ? path.resolve(opts.destino, prefixo.toLowerCase())
+    : dirCanonico;
+  const redirecionado = destDir !== dirCanonico;
   fs.mkdirSync(destDir, { recursive: true });
 
   const itens = fs.readFileSync(path.resolve(opts.lista), "utf8").split(/\r?\n/).filter(Boolean)
@@ -180,9 +316,25 @@ function main(argv) {
     }
   }
   const registros = [];
-  for (const item of itens) registros.push(prepararUm(prefixo, item.caminho, item.tipo_documento, destDir, data, mapaIds.get(item.caminho)));
-  registrarPropriedade(registros, data);
+  for (const item of itens) {
+    const r = prepararUm(prefixo, item.caminho, item.tipo_documento, destDir, data, mapaIds.get(item.caminho), papel);
+    // O destino canonico e sempre o mesmo, tenha a escrita ido para a outbox ou nao. E o que
+    // a integracao usa depois, e o que impede o pendente de apontar para qualquer lugar.
+    r.destinoCanonico = `research/linhagens/${prefixo.toLowerCase()}/${r.id}.md`;
+    registros.push(r);
+  }
 
+  if (redirecionado) {
+    const pendente = path.join(path.resolve(opts.destino, ".."), PENDENTE);
+    escreverPendente(pendente, registros, data, prefixo);
+    console.log(`${registros.length} documentos preparados em ${rel(destDir)} (outbox)`);
+    console.log(`${registros.filter((r) => r.declaracoes.length).length} com declaracao de estado transcrita`);
+    console.log(`pedido de integracao em ${rel(pendente)} — propriedade.md NAO foi tocado`);
+    console.log(`o integrador aplica com: node research/ferramentas/preparar-linhagem.js aplicar --outbox ${rel(path.resolve(opts.destino, ".."))} --ator <ele>`);
+    return 0;
+  }
+
+  registrarPropriedade(registros.map((r) => linhaPropriedade(r, data)));
   console.log(`${registros.length} documentos preparados em research/linhagens/${prefixo.toLowerCase()}/`);
   console.log(`${registros.filter((r) => r.declaracoes.length).length} com declaracao de estado transcrita`);
   console.log(`${registros.length} entidades registradas em propriedade.md como 'preparada'`);
@@ -194,4 +346,4 @@ if (require.main === module) {
   catch (error) { console.error(`[LINHAGEM] ${error.message}`); process.exitCode = 1; }
 }
 
-module.exports = { idPara, idsUnicos, prepararUm, transcrever };
+module.exports = { PENDENTE, aplicar, escreverPendente, idPara, idsUnicos, lerPendente, prepararUm, transcrever };

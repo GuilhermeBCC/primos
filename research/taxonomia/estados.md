@@ -97,10 +97,30 @@ nível de rigor, estado epistemológico ou prioridade de tarefa.
 
 ## `estado_operacional` de tarefa
 
+Cadeia linear:
+
 `criada | contexto_pendente | montando_contexto | contexto_pronto | reivindicada |
-executando | resultado_entregue | em_revisao | concluida | falhou | cancelada`
+executando | resultado_entregue | em_revisao | em_conformidade | concluida | falhou |
+cancelada`
+
+Fora da cadeia linear, como saída lateral de qualquer estado de trabalho: `bloqueada`.
+
+- `em_revisao` é o parecer de **mérito**, do `revisor-critico`. Vai direto a `falhou` quando
+  o mérito é reprovado: não há por que conferir o rito de uma entrega cuja conclusão não se
+  sustenta.
+- `em_conformidade` é o parecer de mérito **fechado**, esperando o atestado de **rito**. É o
+  estado que materializa a independência dos dois eixos, e é onde o terceiro ator entra:
+  quem deu o parecer não atesta a conformidade.
+- `bloqueada` é a tarefa que bateu num limite real — corpus acima do teto, entrada
+  inexistente, autoridade que o papel não tem. Sai da fila de execução e passa a esperar
+  quem pode decompô-la. Entrar exige `--oportunidade OP-NNN`: sem ela a medição morre dentro
+  da pasta. Sair é para `contexto_pendente` (reescopada) ou `cancelada` (decomposta, as
+  filhas a substituem).
 
 Estados terminais: `concluida`, `falhou`, `cancelada`.
+
+A lista autoritativa é `STATES`/`NEXT` em `research/ferramentas/tarefas.js`; esta seção é a
+mesma máquina escrita em português, e divergir dela é defeito **desta** seção.
 
 ## `fase` de propriedade durante migração
 

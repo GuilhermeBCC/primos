@@ -17,3 +17,4 @@ Append-only. Protocolo: `research/governanca/protocolos/historico-de-arquivo.md`
 | # | data | papel | origem | tipo_mudanca | motivo | digest_depois |
 |--:|------|-------|--------|--------------|--------|---------------|
 | 1 | 2026-08-12 | arquiteto | decisao do dono: sistema totalmente autonomo | criacao | registra a revogacao do gate de aprovacao do dono e a barra de evidencia que o substitui | 076461d6ac77 |
+| 2 | 2026-08-12 | arquiteto | DEC-005 | correcao | anotacao de substituicao: a condicao 3 descrevia dois refutadores que o fluxo nunca construiu; DEC-005 a substitui e o texto original fica preservado | 1ca216c6b402 |

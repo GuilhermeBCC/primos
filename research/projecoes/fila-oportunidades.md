@@ -12,11 +12,15 @@ atualizado_em: 2026-08-12
 **Gerado por** `node research/ferramentas/oportunidades.js fila`. Não editar à mão:
 divergência entre esta projeção e os documentos é defeito da projeção.
 
-Total: 15.
+Total: 24.
 
 ## Aguardando decisão do dono
 
-_vazio._
+| ID | tipo | estado | origem | criada | documento |
+|:--:|:----:|:------:|--------|:------:|-----------|
+| OP-016 | `defeito` | aberta | T-001 | 2026-08-12 | [[research/oportunidades/OP-016-t-001-nao-cabe-em-bundle-unico-corpus-sim-lista-minimos-soma]] |
+| OP-023 | `pesquisa` | aberta | EXT-ZETA23 apendice C, registrado em research/evidencias/externas/ZETA23-anthropic-dois-tercos-linha-critica.md | 2026-08-12 | [[research/oportunidades/OP-023-reabrir-a-saida-a-de-dec-005-painel-de-refutadores-distintos]] |
+| OP-024 | `defeito` | aberta | AUD-ZETA23 errata 3, achado por revisao adversarial em 12/ago | 2026-08-12 | [[research/oportunidades/OP-024-a-rota-crt-do-fronteira3-e-circular-e-quem-a-refuta-e-c-109-]] |
 
 ## Aceitas
 
@@ -31,6 +35,9 @@ _vazio._
 | OP-011 | `registro` | em_tarefa | fase 1 do plano do brain, 11/ago | 2026-08-11 | [[research/oportunidades/OP-011-10-das-13-retratacoes-nao-tem-claim-que-se-declare-retratado]] |
 | OP-012 | `defeito` | em_tarefa | fase 3 do plano do brain, comparacao entre projecao da espinha e navegacao legada | 2026-08-11 | [[research/oportunidades/OP-012-f-08-tem-7-claims-na-espinha-e-nenhum-documento-de-fronteira]] |
 | OP-015 | `defeito` | em_tarefa | parecer RC-C-043, ao reproduzir os dois ajustes fora do C++ | 2026-08-11 | [[research/oportunidades/OP-015-auditoria-conclui-que-ambos-os-ajustes-contradizem-o-claim-m]] |
+| OP-018 | `defeito` | em_tarefa | retrospectiva:bloqueios-abertos (2026-08-12) | 2026-08-12 | [[research/oportunidades/OP-018-3-entidade-s-com-parecer-bloqueante-aberto-c-020-c-043-c-097]] |
+| OP-019 | `registro` | em_tarefa | retrospectiva:labs-sem-objeto (2026-08-12) | 2026-08-12 | [[research/oportunidades/OP-019-16-de-18-labs-sem-objeto-declarado]] |
+| OP-020 | `defeito` | em_tarefa | T-014 (entrega concluida), reaberto na avaliacao do quadro geral | 2026-08-12 | [[research/oportunidades/OP-020-residuo-das-13-retratacoes-2-contradicoes-vigentes-no-regist]] |
 
 ## Recusadas
 
@@ -46,4 +53,7 @@ _vazio._
 | OP-006 | `registro` | encerrada | auditoria de migracao MER, 05/ago | 2026-08-10 | [[research/oportunidades/OP-006-veredito-inapelavel-cita-evidencia-por-caminho-absoluto-mort]] |
 | OP-013 | `defeito` | encerrada | fase 3 do plano do brain, comparacao entre projecao da espinha e navegacao legada | 2026-08-11 | [[research/oportunidades/OP-013-23-claims-apontam-para-uma-fronteira-cujo-documento-nao-os-l]] |
 | OP-014 | `defeito` | encerrada | fase 3 do plano do brain, comparacao entre projecao da espinha e navegacao legada | 2026-08-11 | [[research/oportunidades/OP-014-claims-escopados-direto-em-objetivo-mas-documento-de-objetiv]] |
+| OP-017 | `defeito` | encerrada | T-002 | 2026-08-12 | [[research/oportunidades/OP-017-preparar-linhagem-js-escreve-fora-de-outbox-e-nenhum-papel-d]] |
+| OP-021 | `defeito` | encerrada | decisao de OP-017 (rota a), 12/ago | 2026-08-12 | [[research/oportunidades/OP-021-as-11-tarefas-de-linhagem-mandam-escrever-onde-a-rota-a-de-o]] |
+| OP-022 | `defeito` | encerrada | EXT-ZETA23 (Anthropic, 11/ago), registrado em research/evidencias/externas/ZETA23-anthropic-dois-tercos-linha-critica.md | 2026-08-12 | [[research/oportunidades/OP-022-conferir-se-algum-claim-de-f-01-f-04-muda-com-a-nova-frontei]] |
 

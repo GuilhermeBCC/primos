@@ -10,6 +10,7 @@
 const fs = require("node:fs");
 const path = require("node:path");
 const { dataLocal, listMarkdownFiles, parseMarkdownFile } = require("./metadata");
+const { createHistory } = require("./historico");
 
 const TYPES = new Set(["pesquisa", "defeito", "registro"]);
 const STATES = new Set(["aberta", "aceita", "em_tarefa", "recusada", "encerrada"]);
@@ -94,7 +95,10 @@ function listOpportunities() {
     .sort((a, b) => String(a.metadata.id).localeCompare(String(b.metadata.id)));
 }
 
-function createOpportunity({ titulo, tipo, origem, data }) {
+// `secoes` preenche o corpo em vez do template. Oportunidade emitida por ferramenta precisa
+// nascer preenchida: `planejar.triar` recusa "sem secao 'Oportunidade' preenchida", entao uma
+// OP automatica com o template vazio entraria na fila para nunca sair dela.
+function createOpportunity({ titulo, tipo, origem, data, destino, secoes = {}, motivoHistorico }) {
   if (!TYPES.has(tipo)) throw new Error(`--tipo deve ser ${[...TYPES].join(" | ")}`);
   if (!titulo) throw new Error("--titulo e obrigatorio");
   if (!origem) throw new Error("--origem e obrigatorio: nomeie a tarefa ou artefato onde apareceu");
@@ -102,9 +106,11 @@ function createOpportunity({ titulo, tipo, origem, data }) {
   fs.mkdirSync(base, { recursive: true });
   const record = reserveId();
   const file = path.join(base, `${record.id}-${slugify(titulo)}.md`);
-  const morte = tipo === "pesquisa"
-    ? ["## Critério de morte", "", "<!-- obrigatório em tipo pesquisa: o que descarta esta oportunidade -->", ""]
-    : [];
+  const secao = (titulo_, valor, placeholder) => [`## ${titulo_}`, "", valor ? String(valor).trim() : placeholder, ""];
+  // Secao presente em TODO tipo: `planejar.triar` e `criar` exigem o criterio de qualquer
+  // oportunidade, e um template que so o oferece a `pesquisa` produz candidata que passa na
+  // triagem e morre na criacao.
+  const morte = secao("Critério de morte", secoes.morte, "<!-- obrigatório: a medição que faria a tarefa derivada falhar -->");
   fs.writeFileSync(file, [
     "---",
     `id: ${record.id}`,
@@ -114,19 +120,33 @@ function createOpportunity({ titulo, tipo, origem, data }) {
     `tipo: ${tipo}`,
     "estado: aberta",
     `origem: ${origem}`,
+    ...(destino === "lab" ? ["destino: lab"] : []),
     `criado_em: ${data}`,
     `atualizado_em: ${data}`,
     "---",
     "",
     `# ${record.id} — ${titulo}`,
     "",
-    "## Oportunidade", "", "<!-- uma frase falseável -->", "",
-    "## Por que vale", "", "<!-- ganho concreto, e o que se perde ao não fazer -->", "",
-    "## Custo estimado", "", "<!-- ordem de grandeza, e o que a torna cara -->", "",
+    ...secao("Oportunidade", secoes.oportunidade, "<!-- uma frase falseável -->"),
+    ...secao("Por que vale", secoes.porque, "<!-- ganho concreto, e o que se perde ao não fazer -->"),
+    ...secao("Custo estimado", secoes.custo, "<!-- ordem de grandeza, e o que a torna cara -->"),
     ...morte,
-    "## Busca de duplicata", "", "<!-- o que foi buscado, e o que foi encontrado -->", "",
+    ...secao("Busca de duplicata", secoes.duplicata, "<!-- o que foi buscado, e o que foi encontrado -->"),
     "## Decisão", "", "<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->", "",
   ].join("\n"), "utf8");
+
+  // Historico no MESMO ato, como manda o protocolo. Ate aqui a criacao so IMPRIMIA o lembrete
+  // de criar o log depois, e o esquecimento derrubava o preflight — OP-017 nasceu assim.
+  try {
+    createHistory(file, {
+      motivo: motivoHistorico || `achado em ${origem}: ${titulo}`,
+      papel: "sistema", origem, data,
+    });
+  } catch (error) {
+    // Historico e obrigatorio, mas nao pode desfazer a OP ja escrita: quem falha aqui deixa a
+    // OP sem log e o preflight avisa, que e melhor que perder o achado.
+    console.error(`[OPORTUNIDADES] historico nao criado para ${record.id}: ${error.message}`);
+  }
   return { id: record.id, file };
 }
 
@@ -150,9 +170,6 @@ function renderQueue() {
     "tipo_documento: operacao.fila",
     "estado_documental: ativo",
     "autoria: Guilherme Farias Lima",
-    // `destino: lab` e o que acorda o curador. Sem alguem escrevendo isto, o papel dele era
-    // inalcancavel — existia e nunca era chamado, que foi o mesmo defeito do integrador.
-    ...(options.destino === "lab" ? ["destino: lab"] : []),
     `criado_em: ${dataLocal()}`,
     `atualizado_em: ${dataLocal()}`,
     "---",
@@ -190,10 +207,11 @@ function main(argv) {
       titulo: options.titulo !== "true" ? options.titulo : null,
       tipo: options.tipo,
       origem: options.origem !== "true" ? options.origem : null,
+      destino: options.destino !== "true" ? options.destino : undefined,
       data: options.data && options.data !== "true" ? options.data : dataLocal(),
     });
     console.log(`${created.id} -> ${path.relative(projectRoot(), created.file).replace(/\\/g, "/")}`);
-    console.log("preencha o corpo e crie o historico: node research/ferramentas/historico.js criar <arquivo> --motivo <causa>");
+    console.log("historico criado no mesmo ato; preencha o corpo do documento antes de a fila ser triada");
     return 0;
   }
 

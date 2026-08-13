@@ -80,12 +80,23 @@ promoção ou retratação — sem **as quatro condições, simultaneamente**:
 1. **artefato regenerável** — script + comando + saída, prova formal completa, ou fonte
    publicada;
 2. **nenhum parecer crítico bloqueante aberto** contra a entidade;
-3. **quorum adversarial de dois atores distintos**, nenhum deles o executor, cada um
+3. **um parecer de mérito** emitido pelo `revisor-critico`, ator distinto do executor,
    instruído a refutar e tendo falhado;
-4. **conformidade verificada** pelo `revisor-integrador`, papel distinto do crítico.
+4. **conformidade verificada** pelo `revisor-integrador`, ator distinto do crítico **e** do
+   executor — três atores por entrega, e o fluxo confere na transição e na seleção.
 
 Nenhum ator dispensa qualquer uma delas, e isso **inclui o dono**: ele veta, e não promove
 por assinatura. A barra não tem os estados que uma pessoa tem — confiança, cansaço, pressa.
+
+**A condição 3 é um refutador, não dois — e isso é declarado, não omitido.** Até 2026-08-12
+o texto dizia *"quorum adversarial de dois atores distintos, cada um instruído a refutar"*. O
+sistema nunca fez isso: o segundo ator é o `revisor-integrador`, cujo eixo é **rito**, e o
+papel dele proíbe julgar mérito. `DEC-005` alinhou a norma ao que o fluxo executa, em vez de
+manter escrita uma redundância que não existia.
+
+O que a barra **não** protege, então: erro de mérito que um único crítico não enxerga
+atravessa. O que ela protege continua de pé — ninguém julga o que produziu, ninguém assina
+duas vezes, e nenhuma promoção acontece sem artefato regenerável e sem parecer.
 
 **Mudar esta regra continua sendo exclusivo do dono.** Um sistema que reescreve o próprio
 gate de promoção contorna a barra por dentro. `README.md` não se modifica sem autorização.

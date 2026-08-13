@@ -4,11 +4,11 @@ tipo_documento: operacao.tarefa
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tarefa_id: T-007
-estado_operacional: criada
+estado_operacional: cancelada
 papel: montador-contexto
 lab: LAB-GENERALIZACAO-RUIDO-CENTRAL
 criado_em: 2026-08-11T20:57:50.569Z
-atualizado_em: 2026-08-11T20:57:50.569Z
+atualizado_em: 2026-08-12T22:28:08.178Z
 ---
 
 # T-007 — Migrar a linhagem generalizacao_ruido_central

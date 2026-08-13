@@ -4,11 +4,11 @@ tipo_documento: operacao.tarefa
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tarefa_id: T-005
-estado_operacional: criada
+estado_operacional: cancelada
 papel: montador-contexto
 lab: LAB-CRIVAGEM-KUMMER-ALTAS-DIMENSOES
 criado_em: 2026-08-11T20:57:50.406Z
-atualizado_em: 2026-08-11T20:57:50.406Z
+atualizado_em: 2026-08-12T22:28:07.918Z
 ---
 
 # T-005 — Migrar a linhagem crivagem_kummer_altas_dimensoes

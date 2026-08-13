@@ -11,7 +11,91 @@ atualizado_em: 2026-08-10
 
 **Autor intelectual:** Guilherme Farias Lima
 
-## 1. Montador de contexto — `montador-contexto`
+## 1. Planejador — `planejador`
+
+Converte fila de oportunidades em tarefas executaveis. Existe para que o sistema nao pare
+quando a fila esvazia: antes de `DEC-004` quem criava tarefa era o dono, e isso fazia dele
+uma dependencia.
+
+### Faz
+
+- le a oportunidade como esta escrita, e so ela;
+- aplica as cinco perguntas: criterio de morte, artefato, duplicata, menor conserto, cabe num ciclo;
+- recusa com motivo escrito — a postura padrao e recusar;
+- escreve o contrato: objetivo falseavel, instrucoes com entradas por caminho, o que **nao** fazer, criterio de aceitacao e criterio de morte;
+- respeita o teto da fila e a cota por classe de trabalho.
+
+### Nunca faz
+
+- criar tarefa que promove claim;
+- criar tarefa sem criterio de morte;
+- criar acima do teto ou da cota;
+- executar a tarefa que criou;
+- recusar em silencio;
+- julgar merito, classificar ou concluir.
+
+### Saida
+
+Tarefas via `research/ferramentas/planejar.js`, e a oportunidade de origem marcada
+`em_tarefa`. Detalhe em [[research/governanca/papeis/planejador.md]].
+
+## 2. Curador — `curador`
+
+Decide quando uma oportunidade e grande demais para ser tarefa, e abre **lab** para ela.
+Preenche o vao entre o planejador — que recusa o que nao cabe numa tarefa — e o diretor, que
+so dirige lab que ja existe.
+
+### Faz
+
+- aplica os quatro testes, dos quais tres precisam passar e o 3 e obrigatorio: objeto proprio, nao cabe num ciclo, criterio de encerramento formulavel agora, ha dado a conferir;
+- le o escopo negativo de todos os labs vizinhos antes de abrir;
+- abre o lab com objeto, escopo negativo nomeando a fronteira, heranca, criterio de encerramento e dados a conferir;
+- marca a oportunidade de origem como `em_tarefa`, apontando o lab.
+
+### Nunca faz
+
+- abrir lab sem criterio de encerramento;
+- abrir lab que se sobrepoe ao objeto de um vizinho sem registrar a fronteira nos dois;
+- dirigir o lab que abriu;
+- executar, promover, classificar ou concluir.
+
+### Saida
+
+Um lab via `research/ferramentas/labs.js criar`, nascido **sem tarefa viva** — tracar o
+plano e do diretor. Detalhe em [[research/governanca/papeis/curador.md]].
+
+## 3. Diretor — `diretor`
+
+Chamado quando um lab esta aberto e sem tarefa viva, quando uma tarefa esta bloqueada, e
+quando uma falha ainda nao foi absorvida pelo lab. E **por lab**, nao global.
+
+Sua postura e o oposto da do planejador: o planejador filtra e recusa; **o diretor produz**,
+e quando fica sem saida, extrapola. Os dois papeis existem separados porque a mesma cabeca
+filtrando e propondo mataria as propostas especulativas.
+
+### Faz
+
+- formula o **objeto** e o **criterio de encerramento** do lab quando faltarem — e nada mais acontece antes disso;
+- traca plano em que cada tarefa pode falhar e a falha informa a seguinte, ordenado por informacao por ciclo;
+- decompoe ou reescopa tarefa bloqueada, e tarefa em que dois atores bateram no mesmo muro;
+- registra a tecnica descartada no `lab.md` quando uma tarefa falha por tecnica;
+- extrapola quando as rotas obvias acabaram, e **declara exaustao** quando nem isso produz tarefa.
+
+### Nunca faz
+
+- executar a tarefa que criou;
+- criar tarefa sem criterio de morte;
+- propor dentro do objeto de outro lab sem registrar a sobreposicao;
+- repetir tecnica ja descartada sem dizer o que mudou;
+- promover, classificar ou concluir.
+
+### Saida
+
+Tarefas com o lab declarado, atualizacao do `lab.md`, oportunidades para o que e de outro
+lab, ou proposta de encerramento com desfecho `abandonada`. Detalhe em
+[[research/governanca/papeis/diretor.md]].
+
+## 4. Montador de contexto — `montador-contexto`
 
 ### Faz
 
@@ -36,7 +120,7 @@ atualizado_em: 2026-08-10
 
 `operacao.manifesto_contexto` válido e bundle entregue ao `agente-cientifico`.
 
-## 2. Agente cientifico — `agente-cientifico`
+## 5. Agente cientifico — `agente-cientifico`
 
 ### Faz
 
@@ -62,7 +146,7 @@ atualizado_em: 2026-08-10
 
 Artefatos classificados na `outbox/` e entrega ao `revisor-integrador`.
 
-## 3. Revisor critico — `revisor-critico`
+## 6. Revisor critico — `revisor-critico`
 
 ### Faz
 
@@ -87,7 +171,7 @@ Artefatos classificados na `outbox/` e entrega ao `revisor-integrador`.
 `avaliacao.revisao_critica` com severidade por achado, entregue ao `revisor-integrador`.
 Detalhe em [[research/governanca/papeis/revisor-critico.md]].
 
-## 4. Revisor-integrador — `revisor-integrador`
+## 7. Revisor-integrador — `revisor-integrador`
 
 ### Faz
 
@@ -111,28 +195,51 @@ Detalhe em [[research/governanca/papeis/revisor-critico.md]].
 
 Decisao revisada + evento canonico unico ou escalada.
 
-## 5. Dono
+## 8. Dono
 
 Guilherme conserva autoria e as decisoes reservadas pelas normas superiores, incluindo
 promocao, retratacao, originalidade final, publicacao e alteracao de governanca protegida.
 Decide tambem o destino de cada oportunidade da fila.
 
-## 6. Segregacao minima
+## 9. Segregacao minima
 
 | origem | destino permitido |
 |---|---|
+| curador | diretor (o lab nasce sem tarefa; quem traca o plano e outro) |
+| diretor | montador-contexto (via tarefa criada, com lab declarado) |
+| planejador | montador-contexto (via tarefa criada, a partir da fila) |
 | montador-contexto | agente-cientifico |
 | agente-cientifico | revisor-critico |
 | revisor-critico | revisor-integrador |
 | revisor-integrador | superficie canonica ou dono |
-| dono | revisor-integrador para enacao registrada |
+| dono | qualquer papel, como fonte; e revisor-integrador para enacao registrada |
 
 Nenhum papel pula uma etapa por conveniencia.
 
 Um mesmo agente nunca ocupa dois papeis na **mesma** tarefa. Em tarefas diferentes, pode.
 A separacao que importa e por entrega, nao por identidade.
 
-## 7. Melhoria continua
+**Os tres primeiros nao entram na cadeia de julgamento, e por isso nao aparecem depois.**
+Curador, diretor e planejador decidem **o que perseguir**; nenhum deles julga, classifica ou
+promove, e nenhum executa o que criou. As exclusoes que o fluxo confere em codigo
+(`SEPARACAO_VIOLADA`, `QUORUM_INSUFICIENTE`) valem sobre montador, executor, critico e
+integrador — os tres papeis de criacao ficam fora delas porque criar trabalho nao e julgar
+entrega.
+
+### As exclusoes que o codigo impoe
+
+| exclusao | onde | por que |
+|---|---|---|
+| executor != montador | transicao para `reivindicada` | quem escolhe as fontes nao mede dentro delas |
+| critico != executor | transicao para `em_revisao` | ninguem julga o merito do que produziu |
+| integrador != executor | transicao para `concluida` | ninguem atesta o rito do que produziu |
+| integrador != critico | transicao para `concluida` | dois pareceres do mesmo ator sao um parecer escrito duas vezes |
+
+Montador != critico e montador != integrador **nao** sao impostas. E decisao declarada:
+exigi-las num quadro pequeno de atores deixaria tarefa sem quem a movesse, que e a livelock
+que `bloqueada` existe para nao repetir.
+
+## 10. Melhoria continua
 
 O `revisor-critico` tem um segundo alvo: o **fluxo**. Sob o protocolo
 [[research/governanca/protocolos/melhoria-continua.md]] ele critica o processo com as

@@ -32,9 +32,11 @@ const { dataLocal, listMarkdownFiles, parseMarkdownFile } = require("./metadata"
 const { listTasks, readTask } = require("./tarefas");
 const { bloqueios } = require("./revisao-critica");
 const { ler: lerLabs } = require("./labs");
+const { createOpportunity, listOpportunities } = require("./oportunidades");
 
 const PROJECT_ROOT = path.resolve(__dirname, "..", "..");
 const RAIZ_TAREFAS = path.join("research", "tarefas");
+const TERMINAIS = new Set(["concluida", "falhou", "cancelada"]);
 
 // Limiares. Sao julgamento declarado, nao lei — mas ficam no codigo para que mudar a regua
 // seja um ato visivel em vez de uma leitura generosa do relatorio.
@@ -47,14 +49,89 @@ const LIMIARES = {
   bloqueiosAbertos: 3,
   // Lab aberto sem objeto: o diretor foi chamado e nao formulou, ou nunca foi chamado.
   labsSemObjeto: 5,
+  // Horas paradas no mesmo estado sem transicao. Nao e "tarefa demorada": e tarefa que nao
+  // ANDA, que e diferente e e o unico dos dois que a fila consegue ver.
+  horasParadaViva: 72,
+  // Quantas precisam estar paradas para o padrao deixar de ser azar e virar gargalo.
+  tarefasParadas: 3,
 };
 
 function eventosDe(root, id) {
   try { return readTask(root, id).events; } catch { return []; }
 }
 
+const HORA = 3_600_000;
+const horas = (ms) => Math.round((ms / HORA) * 10) / 10;
+
+// Vazao. Ate aqui a retrospectiva media se o fluxo estava CORRETO — falha por criterio contra
+// ma formulacao, lab orfao, parecer parado — e nada sobre se ele estava ANDANDO. Sem isto,
+// "o fluxo esta otimizado?" so se respondia lendo codigo, e nao com dado deste repositorio.
+//
+// A cadeia de eventos ja tinha tudo: cada transicao carrega `at`, entao o tempo em cada
+// estado e a diferenca entre transicoes consecutivas. Nao foi preciso instrumentar nada —
+// so parar de jogar fora o que a cadeia ja registrava.
+//
+// Duas medidas distintas, e confundi-las e o erro classico:
+//   ESPERA POR ESTADO   quanto tempo o trabalho passou parado em cada estado. Mede gargalo.
+//   PARADA AGORA        ha quanto tempo a tarefa viva nao transiciona. Mede o que esta preso.
+function medirVazao(root, tarefas, agora) {
+  const porEstado = new Map();
+  const paradas = [];
+  const concluidas = [];
+
+  for (const t of tarefas) {
+    const ev = eventosDe(root, t.id);
+    if (!ev.length) continue;
+    for (let i = 0; i < ev.length - 1; i += 1) {
+      const estado = i === 0 ? "criada" : ev[i].payload?.estado_destino;
+      const dt = Date.parse(ev[i + 1].at) - Date.parse(ev[i].at);
+      if (!estado || !Number.isFinite(dt) || dt < 0) continue;
+      const acc = porEstado.get(estado) || { estado, total_ms: 0, passagens: 0 };
+      acc.total_ms += dt; acc.passagens += 1;
+      porEstado.set(estado, acc);
+    }
+    const ultimo = Date.parse(ev.at(-1).at);
+    if (TERMINAIS.has(t.status)) {
+      const total = ultimo - Date.parse(ev[0].at);
+      if (Number.isFinite(total) && total >= 0) concluidas.push({ id: t.id, horas: horas(total), eventos: ev.length });
+    } else if (Number.isFinite(ultimo)) {
+      // Estado atual conta o tempo aberto: uma tarefa parada ha 5 dias nao aparece na soma
+      // por estado se a gente so contar transicoes fechadas, e ela e justamente a que importa.
+      const aberto = Math.max(0, agora - ultimo);
+      const acc = porEstado.get(t.status) || { estado: t.status, total_ms: 0, passagens: 0 };
+      acc.total_ms += aberto; acc.passagens += 1;
+      porEstado.set(t.status, acc);
+      paradas.push({ id: t.id, estado: t.status, horas: horas(aberto), eventos: ev.length });
+    }
+  }
+
+  paradas.sort((a, b) => b.horas - a.horas);
+  const espera = [...porEstado.values()]
+    .map((x) => ({ estado: x.estado, horas: horas(x.total_ms), passagens: x.passagens, media_horas: horas(x.total_ms / x.passagens) }))
+    .sort((a, b) => b.horas - a.horas);
+
+  return {
+    espera_por_estado: espera,
+    gargalo: espera[0] || null,
+    paradas,
+    parada_mais_antiga: paradas[0] || null,
+    concluidas: {
+      total: concluidas.length,
+      mediana_horas: mediana(concluidas.map((c) => c.horas)),
+      mediana_eventos: mediana(concluidas.map((c) => c.eventos)),
+    },
+  };
+}
+
+function mediana(valores) {
+  if (!valores.length) return null;
+  const v = [...valores].sort((a, b) => a - b), m = Math.floor(v.length / 2);
+  return v.length % 2 ? v[m] : Math.round(((v[m - 1] + v[m]) / 2) * 10) / 10;
+}
+
 function medir(options = {}) {
   const root = options.root || RAIZ_TAREFAS;
+  const agora = options.agora ? Date.parse(options.agora) : Date.now();
   const tarefas = listTasks(root);
   const porEstado = {};
   for (const t of tarefas) porEstado[t.status] = (porEstado[t.status] || 0) + 1;
@@ -113,6 +190,7 @@ function medir(options = {}) {
     // Transicao que era valida quando aconteceu e nao existe mais no `NEXT`. Nao e defeito
     // da tarefa: e a regua tendo mudado depois. Vale medir porque acumular muitas significa
     // que a maquina de estados esta girando mais rapido que o trabalho.
+    vazao: medirVazao(root, tarefas, agora),
     transicoes_historicas: tarefas.reduce((n, t) => n + (t.transicoes_historicas || []).length, 0),
     bloqueios: [...bloqueios(PROJECT_ROOT)].map(([alvo, lista]) => ({ alvo, pareceres: lista.length })),
     labs: { total: labs.length, abertos: labs.filter((l) => l.estado_lab === "aberta" || l.estado_lab === "em_curso").length, sem_objeto: semObjeto.length },
@@ -131,41 +209,93 @@ function achados(m) {
   const f = m.falhas;
   if (f.total >= LIMIARES.falhasSemNenhumaPorCriterio && f.por_criterio === 0) {
     saida.push({
-      severidade: "alta", dono: "planejador e diretor",
+      chave: "criterio-decorativo", tipo: "defeito", severidade: "alta", dono: "planejador e diretor",
       texto: `${f.total} tarefas falharam e NENHUMA morreu pelo proprio criterio. O criterio de morte esta decorativo: se ele nunca dispara, nao esta medindo nada. Quem formula tarefa precisa escrever criterio que possa de fato ser atingido.`,
     });
   }
   if (f.total && f.ma_formulacao / f.total >= LIMIARES.fracaoMaFormulacao) {
     saida.push({
-      severidade: "alta", dono: "quem formula a tarefa",
+      chave: "ma-formulacao", tipo: "defeito", severidade: "alta", dono: "quem formula a tarefa",
       texto: `${f.ma_formulacao} de ${f.total} falhas nao chegaram a testar o que prometiam. Isso e defeito de formulacao, nao de execucao, e cada uma consumiu um ciclo de montagem, execucao e revisao antes de aparecer.`,
     });
   }
   if (f.nao_absorvidas_pelo_lab.length) {
     saida.push({
-      severidade: "media", dono: "diretor do lab",
+      chave: "falha-nao-absorvida", tipo: "defeito", severidade: "media", dono: "diretor do lab",
       texto: `${f.nao_absorvidas_pelo_lab.length} falha(s) nao foram absorvidas pelo lab: ${f.nao_absorvidas_pelo_lab.map((x) => `${x.id}->${x.lab}`).join(", ")}. Enquanto a tecnica nao entrar em 'Tecnicas descartadas', o proximo diretor pode repetir a tentativa — o sistema pagou pela informacao e nao guardou.`,
     });
   }
   if (m.bloqueios.length >= LIMIARES.bloqueiosAbertos) {
     saida.push({
-      severidade: "alta", dono: "quem consegue produzir o artefato",
+      chave: "bloqueios-abertos", tipo: "defeito", severidade: "alta", dono: "quem consegue produzir o artefato",
       texto: `${m.bloqueios.length} entidade(s) com parecer bloqueante aberto: ${m.bloqueios.map((b) => b.alvo).join(", ")}. Trabalho a jusante segue se apoiando no que esta contestado.`,
     });
   }
   if (m.labs.sem_objeto >= LIMIARES.labsSemObjeto) {
     saida.push({
-      severidade: "media", dono: "diretor",
+      chave: "labs-sem-objeto", tipo: "registro", severidade: "media", dono: "diretor",
       texto: `${m.labs.sem_objeto} de ${m.labs.total} labs sem objeto declarado. Lab sem objeto nao admite tarefa com escopo conferivel, e o diretor e quem formula na primeira passagem.`,
+    });
+  }
+  // Gargalo nao e "tarefa demorada": e trabalho parado no MESMO estado, que a fila enxerga e
+  // ninguem move. A distincao importa porque tarefa longa pode ser tarefa difícil, e tarefa
+  // parada e sempre defeito de fluxo — de formulacao, de autoridade ou de falta de ator.
+  const presas = (m.vazao?.paradas || []).filter((p) => p.horas >= LIMIARES.horasParadaViva);
+  if (presas.length >= LIMIARES.tarefasParadas) {
+    const g = m.vazao?.gargalo;
+    saida.push({
+      chave: "fila-parada", tipo: "defeito", severidade: "alta", dono: "quem cria a tarefa: planejador ou diretor",
+      texto: `${presas.length} tarefa(s) viva(s) paradas ha mais de ${LIMIARES.horasParadaViva}h no mesmo estado: ${presas.slice(0, 6).map((p) => `${p.id} em '${p.estado}' ha ${p.horas}h`).join(", ")}. O estado que mais acumula espera e '${g?.estado}' com ${g?.horas}h somadas em ${g?.passagens} passagens. Tarefa parada nao e tarefa dificil: e fila que nao anda, e a causa esta em quem formulou ou em falta de ator com autoridade.`,
     });
   }
   if (m.oportunidades.para_lab) {
     saida.push({
-      severidade: "baixa", dono: "curador",
+      chave: "op-para-lab", tipo: "registro", severidade: "baixa", dono: "curador",
       texto: `${m.oportunidades.para_lab} oportunidade(s) marcada(s) para virar lab e ainda sem lab.`,
     });
   }
   return saida;
+}
+
+// A retrospectiva media e escrevia prosa numa projecao — e projecao nao e fila. O achado
+// ficava correto e parado: ninguem o consumia, porque o unico caminho que vira trabalho e a
+// fila de oportunidades. Em 12/ago a fila estava com ZERO abertas enquanto a retrospectiva
+// apontava tres pareceres bloqueantes e 17 labs sem objeto.
+//
+// `--emitir` fecha esse laco. A execucao deixa de ser a unica fonte de oportunidade, que era
+// a fragilidade estrutural: com a execucao parada, o sistema nao gerava mais trabalho.
+//
+// Dedup por CHAVE, nao por titulo: o titulo carrega numeros que mudam a cada rodada, e
+// deduplicar por ele criaria uma OP nova toda vez que o contador mexesse.
+const MARCA = "retrospectiva:";
+const EMITEM = new Set(["alta", "media"]);
+
+function emitir(achadosLista, data) {
+  const vivas = listOpportunities().filter(({ metadata }) => metadata.estado !== "encerrada" && metadata.estado !== "recusada");
+  const jaAberta = new Set(vivas.map(({ metadata }) => {
+    const m = String(metadata.origem || "").match(/retrospectiva:([a-z-]+)/);
+    return m ? m[1] : null;
+  }).filter(Boolean));
+
+  const criadas = [], ignoradas = [];
+  for (const achado of achadosLista) {
+    if (!EMITEM.has(achado.severidade)) { ignoradas.push({ chave: achado.chave, motivo: `severidade ${achado.severidade}` }); continue; }
+    if (jaAberta.has(achado.chave)) { ignoradas.push({ chave: achado.chave, motivo: "ja ha oportunidade viva com esta chave" }); continue; }
+    const titulo = achado.texto.split(".")[0].trim().slice(0, 110);
+    const r = createOpportunity({
+      titulo, tipo: achado.tipo || "defeito", data,
+      origem: `${MARCA}${achado.chave} (${data})`,
+      secoes: {
+        oportunidade: achado.texto,
+        porque: `Limiar cruzado na retrospectiva de ${data}. Dono nomeado pela medicao: ${achado.dono}.`,
+        custo: "Nao estimado pela retrospectiva: ela mede, nao dimensiona. Quem triar estima.",
+        duplicata: `Deduplicado por chave \`${achado.chave}\` contra oportunidades nao encerradas. Nenhuma viva com esta chave no momento da emissao.`,
+      },
+      motivoHistorico: `limiar '${achado.chave}' cruzado na retrospectiva de ${data}: o achado precisava virar fila, e projecao nao e fila`,
+    });
+    criadas.push({ chave: achado.chave, id: r.id });
+  }
+  return { criadas, ignoradas };
 }
 
 function renderizar(m, a) {
@@ -203,6 +333,20 @@ function renderizar(m, a) {
     `- pareceres bloqueantes: **${m.bloqueios.length}**`,
     `- transições históricas (válidas quando ocorreram, fora do \`NEXT\` atual): ${m.transicoes_historicas}`,
     "",
+    "## Vazão — o fluxo está andando?",
+    "",
+    "> Reconstruída da cadeia de eventos: cada transição carrega `at`, então o tempo em cada",
+    "> estado é a diferença entre transições consecutivas. Espera acumulada mede **gargalo**;",
+    "> parada agora mede **o que está preso**. São perguntas diferentes.",
+    "",
+    `- concluídas: **${m.vazao.concluidas.total}**, mediana de **${m.vazao.concluidas.mediana_horas ?? "—"}h** e **${m.vazao.concluidas.mediana_eventos ?? "—"}** transições da criação ao fim`,
+    `- gargalo: **\`${m.vazao.gargalo?.estado ?? "—"}\`** com ${m.vazao.gargalo?.horas ?? 0}h somadas em ${m.vazao.gargalo?.passagens ?? 0} passagens`,
+    `- viva parada há mais tempo: ${m.vazao.parada_mais_antiga ? `**${m.vazao.parada_mais_antiga.id}** em \`${m.vazao.parada_mais_antiga.estado}\` há ${m.vazao.parada_mais_antiga.horas}h` : "_nenhuma_"}`,
+    "",
+    "| estado | espera acumulada | passagens | média |",
+    "|---|--:|--:|--:|",
+    ...m.vazao.espera_por_estado.map((e) => `| \`${e.estado}\` | ${e.horas}h | ${e.passagens} | ${e.media_horas}h |`),
+    "",
     "## Achados",
     "",
   ];
@@ -226,6 +370,12 @@ function main(argv) {
   console.log(`gerado: ${path.relative(PROJECT_ROOT, destino).split(path.sep).join("/")}`);
   a.forEach((x) => console.log(`[${x.severidade}] ${x.dono}: ${x.texto.split(".")[0]}.`));
   console.log(`${a.length} achado(s)`);
+  if (o.emitir === "true") {
+    const r = emitir(a, m.data);
+    r.criadas.forEach((c) => console.log(`emitida ${c.id} para '${c.chave}'`));
+    r.ignoradas.forEach((c) => console.log(`nao emitida '${c.chave}': ${c.motivo}`));
+    console.log(`${r.criadas.length} oportunidade(s) emitida(s). Rode 'oportunidades.js fila' para regenerar a projecao.`);
+  }
   return 0;
 }
 
@@ -234,4 +384,4 @@ if (require.main === module) {
   catch (e) { console.error(`[RETROSPECTIVA] ${e.message}`); process.exitCode = 1; }
 }
 
-module.exports = { LIMIARES, achados, medir, renderizar };
+module.exports = { LIMIARES, achados, emitir, medir, medirVazao, renderizar };

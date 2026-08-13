@@ -17,8 +17,8 @@ em que acorda até o momento em que para.
 
 Você recebeu um `--ator`. **Ele é seu, e é o que sustenta a separação de papéis:** o fluxo
 recusa que o mesmo ator execute e depois julgue a própria entrega, e recusa que quem deu o
-parecer de mérito também ateste a conformidade. Três atores distintos por tarefa, e é por
-isso que existem três agendas.
+parecer de mérito também ateste a conformidade — e recusa que quem montou o contexto execute
+dentro dele. Quatro atores distintos por tarefa, e é por isso que existem quatro agendas.
 
 Use o mesmo `--ator` em **toda** transição desta rodada. Nunca use o de outro.
 

@@ -14,13 +14,32 @@ atualizado_em: 2026-08-12
 
 ## Objeto
 
-<!-- O legado NAO declara objeto para este lab: nenhuma secao 'Objeto do lab' em LOG_PESQUISA/README/LOG. Formular o objeto e trabalho do diretor, e ele nao pode ser adivinhado por esta migracao. -->
+Formulado pelo diretor (agente-3) em 2026-08-12, lendo `obsidian/labs/sato_tate_vertical_cliques/README.md` (o próprio ponto de entrada que o lab aponta para sua classificação de rigor):
 
-Objeto nao declarado no legado — pendente de formulacao pelo diretor.
+Para o grafo de Paley $P_p$ ($p \equiv 1 \pmod 4$), determinar se cada camada de clique
+$c_k(P_p)$ admite fórmula fechada em $p$ e nos invariantes quadráticos ($u$, $T_5$, ...),
+lendo $c_k$ como momento vertical de traços de Frobenius da família de Legendre
+$E_{0,1,v}: Y^2=X(X-1)(X-v)$ — e provar essa fórmula por prova formal + auditoria
+independente (padrão R3 do próprio lab) antes de qualquer promoção. Estado por camada
+(README, tabela "Status de Rigor e Precedência" e §"Hierarquia Aritmética das Cliques"):
+$c_3$–$c_5$ com fórmula validada e composição formal (R3 interno para $J(p)=2u$); $c_6$/$W_3$
+(peso 3, GSp(4)) **bloqueada** para validação por `teorias/preparacao_c6_w3_bloqueada.md`;
+$c_7$ (momentos torcidos) aberta, decomposição incompleta.
 
 ## O que este lab NÃO é
 
-<!-- escopo negativo: os objetos vizinhos que pertencem a OUTROS labs, nomeados. Sem isto o lab absorve tudo que encosta nele. -->
+- Não é o eixo Sato-Tate horizontal clássico (curva elíptica única $E/\mathbb{Q}$, $p$
+  variando ao infinito) — README §"Rosetta Stone": este lab é o eixo vertical ($p$ fixo,
+  parâmetro $v$ da família variando). Resultado sobre distribuição horizontal pertence a
+  outra frente/literatura, não a este objeto;
+- Não é o trabalho de migração/infraestrutura (mover documentos do legado para a fase
+  `preparada`) — isso é plataforma, não pesquisa do objeto acima. Tratado por T-001 e suas
+  tarefas filhas (`montador-contexto`), não por tarefas de `agente-cientifico` deste lab;
+- A subárvore interna `exploratorio_c6/` (ex-`c6_paley_modular`, absorvido em 19/jul/2026)
+  cobre $c_6$, $c_7$, $W_3$, WHT e genus-2 por método de regressão/LOOCV — rigor R1–R2, com
+  retratações registradas (ver Técnicas descartadas). Continua parte deste lab (não é lab
+  vizinho), mas README é explícito: citar como hipótese/mapa de terreno, nunca como teorema,
+  até passar pelos mesmos gates da raiz.
 
 ## Herança
 
@@ -28,16 +47,35 @@ Lab legado em `obsidian/labs/sato_tate_vertical_cliques/`. O conteudo permanece 
 
 ## Critério de encerramento
 
-<!-- Nao declarado no legado. O diretor formula na primeira passagem, e ate la o lab nao admite tarefa nova: lab sem criterio de encerramento vira deposito. -->
-
-Pendente de formulacao pelo diretor.
+Formulado pelo diretor (agente-3) em 2026-08-12: o lab encerra quando (a) todas as camadas
+até $c_7$ tiverem fórmula fechada com prova formal R3 e auditoria independente registradas
+— desfecho `resolvida` —, OU (b) $c_6$/$W_3$ e $c_7$ forem demonstrados sem fórmula fechada
+acessível por este método (obstrução formal, um `no_go` documentado com o que foi tentado) —
+desfecho igualmente legítimo, README §17 já adverte que ausência de precedente não prova
+originalidade e o mesmo padrão de rigor vale para provar impossibilidade.
 
 ## Técnicas descartadas
 
-<!-- Append-only. Cada linha: técnica, por que falhou, e onde está a evidência.
-     Existe para impedir que um agente repita tentativa já marcada como falha —
-     dado se recomputa, tentativa fracassada se repete. -->
+- **Fórmula "exata" $c_5(\Gamma)/c_7$**: $3c_5(\Gamma)-2\cdot O_{256}+10\cdot O_{11} =
+  3p^5-315p^3+14712p-43560$. Retratada como **R-13**
+  (`obsidian/brain/.research/RETRACTIONS.md`): erro semântico — a órbita
+  `0_rep0x0_sz1` é $T[0]=(p-2)\cdots(p-6)$, não $c_5(\Gamma)$; $O_{256}/O_{11}$ são
+  polinômios puros em $p$, logo a "identidade" vale para $p$ composto/negativo/zero — sem
+  conteúdo aritmético. 5 predições cegas out-of-sample com erro zero não capturam erro
+  semântico. Qualquer documento desta linhagem que cite essa fórmula sem qualificação está
+  no lado "caiu" ao ser preparado (ver `research/tarefas/T-001/bundle/BLOQUEIO-MONTAGEM.md`
+  §2 e `OP-016`).
+- **Fórmula "exata" de $W_3$ via $_3F_2$ / newform de peso 3 `20.3.d.a`**: sobreajuste —
+  ajuste perfeito é *step 34* de uma stepwise sobre 34 primos, saturado por construção.
+  Já foi declarada "R3 confirmada" por cinco agentes de IA diferentes, todas erradas.
+  Evidência: `obsidian/labs/sato_tate_vertical_cliques/DOSSIE_C6.md` (leitura obrigatória
+  do próprio README antes de responder qualquer coisa sobre $c_6$).
 
 ## Dados a conferir
 
-<!-- A conferir: o inventario do lab legado ainda nao foi verificado nesta camada. -->
+Inventário do legado medido em 2026-08-12 (`OP-016`, confirmado independentemente por
+agente-1, agente-2 e agente-3): 323 registros classificados para a linhagem
+`sato_tate_vertical_cliques` — 206 `migrar: sim` (919.226 bytes), 109 `talvez` (420.995
+bytes, aguardando decisão do dono), 8 `nao` (fora de escopo da migração). O bundle mínimo
+excede o limite de contexto de 1.000.000 bytes; T-001 foi decomposta por arquivo-fonte do
+inventário (ver tarefas filhas) para caber.

@@ -18,3 +18,5 @@ Append-only. Protocolo: `research/governanca/protocolos/historico-de-arquivo.md`
 |--:|------|-------|--------|--------------|--------|---------------|
 | 1 | 2026-08-04 | arquiteto | DEC-001 | criacao | criado no lote inicial da camada research/, conforme a decisao DEC-001 de convivencia controlada | c78ea81929ba |
 | 2 | 2026-08-05 | arquiteto | adicao-arquitetural-05ago | correcao | campos de data usavam criada_em/atualizada_em, divergindo do vocabulario universal do cabecalho | ac1864bc1032 |
+| 3 | 2026-08-12 | arquiteto | avaliacao do quadro geral, achado 04 | extensao | o schema nao tinha classe nem criterio_de_morte, que passaram a ser escritos no front matter pela guarda de createTask; schema atras do codigo e a mesma divergencia que a avaliacao achou na taxonomia | e82dca6c81e5 |
+| 4 | 2026-08-12 | arquiteto | otimizacao do fluxo: prioridade, vazao e separacao montador x executor | extensao | faltava prioridade, que passou a governar a ordem de atendimento e o envelhecimento no despertar; schema atras do codigo repete a divergencia que a avaliacao achou na taxonomia | 7b65d1ae253b |

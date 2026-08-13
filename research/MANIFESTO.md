@@ -101,6 +101,12 @@ parcial deve atingir uma clausula, nunca derrubar por conveniencia o documento i
 Merito e conformidade sao eixos independentes: uma entrega impecavel no procedimento pode
 nao sustentar a propria conclusao, e e por isso que os dois revisores nao sao o mesmo papel.
 
+Antes desses quatro ha tres que decidem **o que perseguir**, e que `DEC-004` criou ao tirar o
+dono do gate: **planejador** converte oportunidade em tarefa e recusa por padrao; **curador**
+abre lab quando a oportunidade nao cabe em tarefa; **diretor** dirige lab que existe, decompoe
+tarefa bloqueada e absorve falha. Nenhum dos tres executa, julga, classifica ou promove.
+Contrato completo em [[research/governanca/PAPEIS.md]].
+
 O dono conserva todas as decisoes que as normas superiores reservam a Guilherme.
 
 ## 7. Criterio de conclusao arquitetural

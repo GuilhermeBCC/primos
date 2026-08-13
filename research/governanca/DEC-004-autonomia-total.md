@@ -59,6 +59,13 @@ sem elas.
    Mérito e rito são eixos independentes: entrega impecável no rito pode não sustentar a
    própria conclusão, e o inverso também acontece.
 
+> **Anotação posterior — a condição 3 acima foi substituída por `DEC-005` em 2026-08-12.**
+> O texto original fica registrado como foi decidido, e não é reescrito. O que ele descreve
+> — dois atores **cada um instruído a refutar** — nunca foi construído: o segundo ator é o
+> `revisor-integrador`, e o eixo dele é rito, não mérito. `DEC-005` trocou a condição 3 por
+> *um parecer de mérito do `revisor-critico`*, e deixou a condição 4 carregando sozinha o
+> segundo ator. Leia `DEC-005` antes de aplicar esta seção.
+
 **A barra é mais alta do que a assinatura do dono era.** Um humano aprova por confiança,
 cansaço ou pressa; as quatro condições não têm nenhum desses estados.
 

@@ -30,6 +30,18 @@ const STATES = [
   "reivindicada", "executando", "resultado_entregue", "em_revisao", "em_conformidade",
 ];
 const TERMINAL = new Set(["concluida", "falhou", "cancelada"]);
+// Classe de trabalho. Nao e taxonomia cientifica: e o eixo pelo qual a fila e cotada, para
+// que um lote de migracao nao consuma sozinho o teto e deixe a pesquisa sem vaga.
+const CLASSES = new Set(["pesquisa", "migracao", "plataforma"]);
+
+// Prioridade de ATENDIMENTO: menor e antes. Existe porque o papel `diretor` manda ordenar o
+// plano por "informacao por ciclo" — primeiro o experimento que mais reduz incerteza — e
+// essa decisao nao tinha onde morar: o despertar servia FIFO por `atualizado_em`, entao a
+// ordem que o diretor escolhia era descartada na hora de servir.
+//
+// Faixa 0-9 e nao um numero livre: escala aberta convida a inflacao, e prioridade em que
+// todo mundo e 0 nao ordena nada. Tarefa sem o campo e legado e vale PRIORIDADE_PADRAO.
+const PRIORIDADE_MIN = 0, PRIORIDADE_MAX = 9, PRIORIDADE_PADRAO = 5;
 const NEXT = Object.fromEntries(STATES.map((state, index) => [state, new Set(index === STATES.length - 1 ? [...TERMINAL] : [STATES[index + 1]])]));
 for (const state of TERMINAL) NEXT[state] = new Set();
 // Merito reprovado encerra na hora: nao ha por que conferir o rito de uma entrega cuja
@@ -110,6 +122,15 @@ function renderTask(state) {
     `estado_operacional: ${state.status}`,
     `papel: ${state.role}`,
     ...(state.lab ? [`lab: ${state.lab}`] : []),
+    // Emitidos SO quando existem, e isso nao e economia de bytes. `tarefa.md` e projecao, e
+    // o bundle congela o hash dela: escrever um campo novo em tarefa legada invalidaria o
+    // bundle ja montado na proxima transicao, com a mensagem BUNDLE_NOT_READY, que se le
+    // como bundle corrompido e nao como "a projecao ganhou um campo". Tarefa criada antes
+    // desta guarda continua sem `classe`; quem consome trata ausencia como legado.
+    ...(state.classe ? [`classe: ${state.classe}`] : []),
+    ...(state.prioridade === undefined || state.prioridade === null ? [] : [`prioridade: ${state.prioridade}`]),
+    ...(state.morte ? [`criterio_de_morte: ${state.morte}`] : []),
+    ...(state.isencaoMorte ? [`isencao_criterio_de_morte: ${state.isencaoMorte}`] : []),
     `criado_em: ${state.createdAt}`,
     `atualizado_em: ${state.updatedAt}`,
     "---", "", `# ${state.id} — ${state.title}`, "", "## Objetivo", "", state.objective,
@@ -151,7 +172,7 @@ function eventFromFile(file) {
   // round-trip, o hash recalculado diverge, e a falha aparece como "Hash invalido" — que se
   // le como adulteracao da cadeia, nao como campo faltando no parser. Foi exatamente o que
   // aconteceu ao introduzir `ator`. Quem acrescentar campo ao payload tem de acrescentar aqui.
-  for (const key of ["estado_anterior", "estado_destino", "titulo", "papel", "objetivo_sha256", "instrucoes_sha256", "ator", "oportunidade", "por_criterio_de_morte"]) {
+  for (const key of ["estado_anterior", "estado_destino", "titulo", "papel", "objetivo_sha256", "instrucoes_sha256", "ator", "oportunidade", "por_criterio_de_morte", "classe", "prioridade", "criterio_de_morte", "isencao_criterio_de_morte"]) {
     if (metadata[key] !== undefined) payload[key] = String(metadata[key]);
   }
   payload.motivo = motivo;
@@ -245,9 +266,14 @@ function listTasks(root, options = {}) {
       status: tarefa.state.status,
       papel: meta.papel,
       lab: meta.lab || null,
+      classe: meta.classe || null,
+      prioridade: meta.prioridade === undefined ? null : Number(meta.prioridade),
+      criterio_de_morte: meta.criterio_de_morte || null,
+      isencao_criterio_de_morte: meta.isencao_criterio_de_morte || null,
       titulo: projectionFields(taskDirectory(root, nome), nome).title,
       atualizado_em: tarefa.state.updatedAt,
       eventos: tarefa.events.length,
+      ator_montagem: atorDe(tarefa.events, "contexto_pronto"),
       ator_entrega: atorDe(tarefa.events, "resultado_entregue"),
       ator_revisao: atorDe(tarefa.events, "em_revisao"),
       transicoes_historicas: tarefa.state.transicoesHistoricas || [],
@@ -282,19 +308,36 @@ function atorDe(eventos, estadoDestino) {
   return null;
 }
 
-const EXIGEM_ATOR = new Set(["resultado_entregue", "em_revisao", "em_conformidade", "concluida", "falhou"]);
+// `contexto_pronto` e `reivindicada` entraram depois: sem eles a identidade de QUEM MONTOU o
+// bundle nao era gravada em lugar nenhum, e a regra de PAPEIS.md — "um mesmo agente nunca
+// ocupa dois papeis na mesma tarefa" — era inexequivel para montador x executor. Um ator
+// podia selecionar o proprio contexto e depois executar dentro dele, que e escolher a prova
+// antes de fazer o teste.
+const EXIGEM_ATOR = new Set(["contexto_pronto", "reivindicada", "resultado_entregue", "em_revisao", "em_conformidade", "concluida", "falhou"]);
 
 // Tres atores distintos, e cada exclusao tem uma razao propria:
 //
 //   critico     != executor    ninguem julga o merito do que produziu;
 //   integrador  != executor    ninguem atesta o rito do que produziu;
-//   integrador  != critico     e isto que MATERIALIZA o quorum adversarial da condicao 3 de
-//                              AGENTS.md secao 2.5. Um so revisor e ponto unico de falha, e
-//                              dois pareceres do mesmo ator sao um parecer escrito duas vezes.
+//   executor    != montador    quem escolhe as fontes nao executa dentro delas;
+//   integrador  != critico     merito e rito sao eixos independentes e nao saem do mesmo
+//                              ator: dois pareceres do mesmo ator sao um parecer escrito
+//                              duas vezes. Condicoes 3 e 4 de AGENTS.md secao 2.5.
+//
+// O que estas tres exclusoes NAO dao: um segundo ataque ao merito. O integrador confere
+// rito, e o papel dele proibe julgar merito. A condicao 3 e um refutador so — decisao
+// registrada em research/governanca/DEC-005-quorum-e-um-refutador-mais-um-auditor.md.
 function exigirSeparacao(eventos, status, ator) {
   if (!EXIGEM_ATOR.has(status)) return;
   if (!String(ator || "").trim()) {
-    throw taskError("ATOR_OBRIGATORIO", `Transicao para ${status} exige --ator: sem identidade nao ha como conferir a separacao entre executor, critico e integrador.`);
+    throw taskError("ATOR_OBRIGATORIO", `Transicao para ${status} exige --ator: sem identidade nao ha como conferir a separacao entre montador, executor, critico e integrador.`);
+  }
+  // Montagem nao tem quem excluir: quando ela fecha, nenhum dos papeis seguintes agiu ainda.
+  // O ator e exigido para ser GRAVADO, e a exclusao acontece um estado depois.
+  if (status === "contexto_pronto") return;
+  const montador = atorDe(eventos, "contexto_pronto");
+  if (status === "reivindicada" && montador && montador === ator) {
+    throw taskError("SEPARACAO_VIOLADA", `${ator} montou o contexto desta tarefa e nao pode executa-la. Quem escolhe as fontes nao executa dentro delas: seria escolher a prova antes de fazer o teste (research/governanca/PAPEIS.md, segregacao minima).`);
   }
   if (status === "resultado_entregue") return;
   const executor = atorDe(eventos, "resultado_entregue");
@@ -306,7 +349,7 @@ function exigirSeparacao(eventos, status, ator) {
   // parecer e passando a bola — proibi-lo ali deixaria a tarefa sem ninguem que pudesse
   // move-la, que foi o que a primeira versao desta regra fez.
   if (status === "concluida" && critico && critico === ator) {
-    throw taskError("QUORUM_INSUFICIENTE", `${ator} emitiu o parecer de merito e nao pode tambem atestar a conformidade. A condicao 3 de AGENTS.md secao 2.5 exige dois atores distintos, nenhum deles o executor.`);
+    throw taskError("QUORUM_INSUFICIENTE", `${ator} emitiu o parecer de merito e nao pode tambem atestar a conformidade. As condicoes 3 e 4 de AGENTS.md secao 2.5 exigem que merito e rito venham de atores distintos, nenhum deles o executor.`);
   }
 }
 
@@ -320,6 +363,30 @@ async function createTask(root, input, options = {}) {
     const objective = String(input.objective || input.title || "").trim(), instructions = String(input.instructions || "").trim();
     const authorship = String(input.authorship || "Guilherme Farias Lima").trim();
     if (!title || !role || !objective || !instructions || !authorship) throw taskError("INVALID_ARGUMENT", "title, role, objective, instructions e authorship sao obrigatorios.");
+
+    // Criterio de morte na PORTA de criacao, e nao so no planejador. Enquanto a exigencia
+    // viveu apenas em planejar.js, o caminho direto (`tarefas.js create`) criou 7 tarefas sem
+    // criterio nenhum — e os papeis `planejador` e `diretor` afirmavam, por escrito, que "a
+    // ferramenta recusa sem". Duas portas, uma tranca.
+    //
+    // A isencao existe porque trabalho de plataforma as vezes nao tem medicao que o faca
+    // falhar: migrar um arquivo verbatim ou consertar um caminho quebrado ou funciona ou nao.
+    // Mas ela e NOMEADA e vai para o evento de criacao — isento com motivo e auditavel;
+    // isento em silencio e o defeito que esta guarda existe para impedir.
+    const classe = String(input.classe || "pesquisa").trim();
+    if (!CLASSES.has(classe)) throw taskError("INVALID_ARGUMENT", `classe deve ser ${[...CLASSES].join(" | ")}.`);
+    const prioridade = input.prioridade === undefined || input.prioridade === null || input.prioridade === ""
+      ? PRIORIDADE_PADRAO
+      : Number(input.prioridade);
+    if (!Number.isInteger(prioridade) || prioridade < PRIORIDADE_MIN || prioridade > PRIORIDADE_MAX) {
+      throw taskError("INVALID_ARGUMENT", `prioridade deve ser inteiro de ${PRIORIDADE_MIN} a ${PRIORIDADE_MAX} (menor e atendida antes).`);
+    }
+    const morte = String(input.morte || input.deathCriterion || "").trim().split(/\r?\n/).join(" ");
+    const isencaoMorte = String(input.isencaoMorte || "").trim().split(/\r?\n/).join(" ");
+    if (!morte && !isencaoMorte) {
+      throw taskError("SEM_CRITERIO_DE_MORTE", "Toda tarefa declara a medicao que a faz falhar: passe --morte '<medicao>'. Sem isso a tarefa nunca termina, que e a falha do loop legado. Se este trabalho genuinamente nao tem criterio, use --isencao-morte '<por que nao tem>' — a isencao fica no evento de criacao e aparece na retrospectiva.");
+    }
+    if (isencaoMorte && isencaoMorte.length < 20) throw taskError("SEM_CRITERIO_DE_MORTE", "--isencao-morte precisa dizer POR QUE esta tarefa nao tem medicao que a faca falhar, com ao menos 20 caracteres.");
     fs.mkdirSync(directory);
     for (const subdir of ["bundle", "outbox", "lease", "eventos"]) fs.mkdirSync(path.join(directory, subdir));
     try {
@@ -327,9 +394,9 @@ async function createTask(root, input, options = {}) {
       // `lab` liga a tarefa a uma pesquisa aberta. Tarefa sem lab e legitima — trabalho
       // de plataforma nao pertence a lab nenhum — mas so tarefa COM lab conta para decidir
       // se aquele lab ficou sem trabalho e precisa de diretor.
-      const state = { id, title, role, objective, instructions, authorship, lab: input.lab ? String(input.lab).trim() : null, status: "criada", createdAt: at, updatedAt: at };
+      const state = { id, title, role, objective, instructions, authorship, lab: input.lab ? String(input.lab).trim() : null, classe, prioridade, morte, isencaoMorte, status: "criada", createdAt: at, updatedAt: at };
       writeAtomic(path.join(directory, "tarefa.md"), renderTask(state));
-      const event = { version: 1, taskId: id, seq: 1, eventId: input.eventId || crypto.randomUUID(), at, type: "tarefa.criada", payload: { titulo: title, papel: role, objetivo_sha256: sha256(objective), instrucoes_sha256: sha256(instructions), motivo: "Tarefa criada." }, prevHash: null };
+      const event = { version: 1, taskId: id, seq: 1, eventId: input.eventId || crypto.randomUUID(), at, type: "tarefa.criada", payload: { titulo: title, papel: role, classe, prioridade: String(prioridade), ...(morte ? { criterio_de_morte: morte } : {}), ...(isencaoMorte ? { isencao_criterio_de_morte: isencaoMorte } : {}), objetivo_sha256: sha256(objective), instrucoes_sha256: sha256(instructions), motivo: "Tarefa criada." }, prevHash: null };
       event.hash = eventHash(event); appendEvent(directory, event);
       return { directory, event, state };
     } catch (error) { fs.rmSync(directory, { recursive: true, force: true }); throw error; }
@@ -357,7 +424,7 @@ function projectionFields(directory, id) {
 function repairTaskProjection(root, id) {
   const directory = taskDirectory(root, id), events = readEvents(directory), reduced = reduceEvents(events, id);
   const fields = projectionFields(directory, id);
-  writeAtomic(path.join(directory, "tarefa.md"), renderTask({ id, title: fields.title, role: fields.meta.papel, objective: fields.objective, instructions: fields.instructions, authorship: fields.meta.autoria, lab: fields.meta.lab, status: reduced.status, createdAt: fields.meta.criado_em, updatedAt: reduced.updatedAt }));
+  writeAtomic(path.join(directory, "tarefa.md"), renderTask({ id, title: fields.title, role: fields.meta.papel, objective: fields.objective, instructions: fields.instructions, authorship: fields.meta.autoria, lab: fields.meta.lab, classe: fields.meta.classe, prioridade: fields.meta.prioridade, morte: fields.meta.criterio_de_morte, isencaoMorte: fields.meta.isencao_criterio_de_morte, status: reduced.status, createdAt: fields.meta.criado_em, updatedAt: reduced.updatedAt }));
   return readTask(root, id);
 }
 
@@ -428,7 +495,7 @@ async function transitionTask(root, id, status, options = {}) {
     event.hash = eventHash(event); appendEvent(directory, event);
     const meta = current.projection.metadata;
     const { title, objective, instructions } = projectionFields(directory, id);
-    writeAtomic(path.join(directory, "tarefa.md"), renderTask({ id, title, role: meta.papel, objective, instructions, authorship: meta.autoria, lab: meta.lab, status, createdAt: meta.criado_em, updatedAt: event.at }));
+    writeAtomic(path.join(directory, "tarefa.md"), renderTask({ id, title, role: meta.papel, objective, instructions, authorship: meta.autoria, lab: meta.lab, classe: meta.classe, prioridade: meta.prioridade, morte: meta.criterio_de_morte, isencaoMorte: meta.isencao_criterio_de_morte, status, createdAt: meta.criado_em, updatedAt: event.at }));
     const result = { event, state: readTask(root, id).state };
     if (claimed) result.claimLease = claimed;
     if (status === "resultado_entregue") releaseLease(path.join(directory, "lease"), options.claimToken);
@@ -444,7 +511,7 @@ async function transitionTask(root, id, status, options = {}) {
 function parseFlags(argv) { const [command, ...rest] = argv, flags = {}; for (let i = 0; i < rest.length; i += 2) { if (!rest[i]?.startsWith("--") || rest[i + 1] === undefined) throw taskError("INVALID_ARGUMENT", "Flags invalidas."); flags[rest[i].slice(2)] = rest[i + 1]; } return { command, flags }; }
 async function main(argv = process.argv.slice(2)) {
   const { command, flags } = parseFlags(argv); if (!flags.root) throw taskError("INVALID_ARGUMENT", "--root e obrigatorio."); let result;
-  if (command === "create") result = await createTask(flags.root, { id: flags.id, title: flags.title, role: flags.role, objective: flags.objective, instructions: flags.instructions, lab: flags.lab });
+  if (command === "create") result = await createTask(flags.root, { id: flags.id, title: flags.title, role: flags.role, objective: flags.objective, instructions: flags.instructions, lab: flags.lab, classe: flags.classe, prioridade: flags.prioridade, morte: flags.morte, isencaoMorte: flags["isencao-morte"] });
   else if (command === "transition") result = await transitionTask(flags.root, flags.id, flags.status, { reason: flags.reason, ator: flags.ator, oportunidade: flags.oportunidade, porCriterioDeMorte: flags["por-criterio-de-morte"], eventId: flags["event-id"], owner: flags.owner, claimToken: flags["claim-token"], claimTtlMs: flags["claim-ttl-ms"] ? Number(flags["claim-ttl-ms"]) : undefined });
   else if (command === "list") result = listTasks(flags.root, { status: flags.status ? flags.status.split(",") : undefined });
   else if (command === "recover") result = await recoverTask(flags.root, flags.id);
@@ -454,5 +521,5 @@ async function main(argv = process.argv.slice(2)) {
   process.stdout.write(`${JSON.stringify(result, null, 2)}\n`);
 }
 
-module.exports = { atorDe, createTask, leaseAtiva, listTasks, eventHash, readEvents, readTask, recoverTask, reduceEvents, resolveWithin, transitionTask, verifyEvents };
+module.exports = { CLASSES, PRIORIDADE_MAX, PRIORIDADE_MIN, PRIORIDADE_PADRAO, atorDe, createTask, leaseAtiva, listTasks, eventHash, readEvents, readTask, recoverTask, reduceEvents, resolveWithin, transitionTask, verifyEvents };
 if (require.main === module) main().catch((error) => { process.stderr.write(`[${error.code || "ERROR"}] ${error.message}\n`); process.exitCode = 1; });

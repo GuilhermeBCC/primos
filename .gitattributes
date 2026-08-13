@@ -12,10 +12,10 @@
 # obsidian/brain/concluidas/relacao_quadrado_primo/resultados/prova_p3_p7_2026-05-09.md
 # bate em CRLF (116f86e2...), como propriedade.md linha 399 registra.
 #
-# A regra e assimetrica de proposito: o legado carrega 461 hashes certificando 374
-# entidades e e declarado intocavel, entao quem cede e a configuracao, nao o registro.
+# Nao ha politica que reproduza os 45: eles certificam um estado transitorio da arvore
+# de trabalho, anterior ao versionamento. LF e o que o git de fato guarda, entao LF e o
+# maximo de reprodutibilidade alcancavel. Os 45 estao registrados em OP-026.
 * text=auto eol=lf
-obsidian/** eol=crlf
 
 *.png binary
 *.jpg binary

@@ -4,13 +4,13 @@ tipo_documento: operacao.tarefa
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tarefa_id: T-032
-estado_operacional: resultado_entregue
+estado_operacional: falhou
 papel: agente-cientifico
 classe: pesquisa
 prioridade: 1
 criterio_de_morte: Se, para qualquer uma das tres entidades (C-020, C-043, C-097), o artefato regeneravel exigido pela condicao 1 da barra NAO puder ser produzido a partir do que existe hoje no repositorio — script mais comando mais saida, ou prova formal completa —, a tarefa falha por criterio proprio e registra a entidade como sustentada por evidencia inexistente. Nao vale substituir artefato por argumento: a medicao e a existencia do artefato, nao a plausibilidade do claim.
 criado_em: 2026-08-12T22:30:43.820Z
-atualizado_em: 2026-08-13T01:29:31.176Z
+atualizado_em: 2026-08-13T22:49:46.809Z
 ---
 
 # T-032 — 3 entidade(s) com parecer bloqueante aberto: C-020, C-043, C-097

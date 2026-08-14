@@ -3,8 +3,8 @@ id: research.projecao.fila-oportunidades
 tipo_documento: operacao.fila
 estado_documental: ativo
 autoria: Guilherme Farias Lima
-criado_em: 2026-08-12
-atualizado_em: 2026-08-12
+criado_em: 2026-08-13
+atualizado_em: 2026-08-13
 ---
 
 # Fila de oportunidades — projeção

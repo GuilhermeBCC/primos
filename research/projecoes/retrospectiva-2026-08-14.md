@@ -16,7 +16,8 @@ atualizado_em: 2026-08-14
 - total: **41**
 - `cancelada`: 19
 - `concluida`: 13
-- `criada`: 8
+- `contexto_pendente`: 1
+- `criada`: 7
 - `falhou`: 1
 
 ## Falhas — e a distinção que importa
@@ -31,7 +32,7 @@ atualizado_em: 2026-08-14
 ## Labs e fila
 
 - labs: 18, abertos 13, sem objeto **16**
-- oportunidades: 51, abertas 18, marcadas para lab 0
+- oportunidades: 51, abertas 16, marcadas para lab 0
 - pareceres bloqueantes: **4**
 - transições históricas (válidas quando ocorreram, fora do `NEXT` atual): 8
 
@@ -44,7 +45,7 @@ atualizado_em: 2026-08-14
 
 | classe | vivos |
 |---|--:|
-| `divergencia-nao-comparada` | 14 |
+| `divergencia-nao-comparada` | 13 |
 | `residuo-de-conserto` | 3 |
 | `conclusao-alem-da-amostra` | 2 |
 | `passivo-cientifico` | 1 |
@@ -56,20 +57,20 @@ atualizado_em: 2026-08-14
 > parada agora mede **o que está preso**. São perguntas diferentes.
 
 - concluídas: **33**, mediana de **25.5h** e **5** transições da criação ao fim
-- gargalo: **`criada`** com 780.1h somadas em 41 passagens
-- viva parada há mais tempo: **T-034** em `criada` há 48.6h
+- gargalo: **`criada`** com 783.6h somadas em 41 passagens
+- viva parada há mais tempo: **T-035** em `criada` há 0.7h
 
 | estado | espera acumulada | passagens | média |
 |---|--:|--:|--:|
-| `criada` | 780.1h | 41 | 19h |
+| `criada` | 783.6h | 41 | 19.1h |
 | `resultado_entregue` | 33.5h | 14 | 2.4h |
 | `bloqueada` | 14.5h | 20 | 0.7h |
 | `montando_contexto` | 9.2h | 34 | 0.3h |
 | `contexto_pronto` | 2.6h | 14 | 0.2h |
 | `em_conformidade` | 2.6h | 5 | 0.5h |
 | `reivindicada` | 2.3h | 14 | 0.2h |
+| `contexto_pendente` | 0.9h | 35 | 0h |
 | `em_revisao` | 0.9h | 14 | 0.1h |
-| `contexto_pendente` | 0.8h | 34 | 0h |
 | `executando` | 0.4h | 14 | 0h |
 
 ## Achados

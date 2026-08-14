@@ -14,7 +14,7 @@ atualizado_em: 2026-08-14
 >
 > - **origem legada:** `obsidian/labs/informacao_crivo_gaps/pesquisa/lab/notas/N-002-hazard-informacional-proximo-primo.md`
 > - **digest da origem:** `1f8be012c01665ff…`
-> - **o original declara:** nada sobre status ou rigor
+> - **o original declara:** *"Nível: R1 exploratório"*
 
 ---
 # N-002. Hazard informacional para o próximo primo

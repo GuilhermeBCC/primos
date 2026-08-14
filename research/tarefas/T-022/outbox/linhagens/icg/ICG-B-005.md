@@ -14,7 +14,7 @@ atualizado_em: 2026-08-14
 >
 > - **origem legada:** `obsidian/labs/informacao_crivo_gaps/pesquisa/lab/briefings/B-005-ponte-fatoracao-um-sobre-log.md`
 > - **digest da origem:** `2bf83ebea6f30ed8…`
-> - **o original declara:** nada sobre status ou rigor
+> - **o original declara:** *"Nível: R1 — verificação numérica de teoremas conhecidos, sem alegação de originalidade"*
 
 ---
 # B-005. Ponte entre fatoração finita e a lei `1/ln x`

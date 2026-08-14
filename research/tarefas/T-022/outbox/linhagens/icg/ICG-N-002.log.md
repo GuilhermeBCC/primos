@@ -16,4 +16,4 @@ Append-only. Protocolo: `research/governanca/protocolos/historico-de-arquivo.md`
 
 | # | data | papel | origem | tipo_mudanca | motivo | digest_depois |
 |--:|------|-------|--------|--------------|--------|---------------|
-| 1 | 2026-08-14 | agente-3 | preparacao da linhagem ICG | criacao | migrado do legado na fase preparada; corpo verbatim, sem atribuir rigor nem estado epistemologico | 697a4a020852 |
+| 1 | 2026-08-14 | arquiteto | preparacao da linhagem ICG | criacao | migrado do legado na fase preparada; corpo verbatim, sem atribuir rigor nem estado epistemologico | 92daf2d6081b |

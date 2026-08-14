@@ -14,7 +14,7 @@ atualizado_em: 2026-08-14
 >
 > - **origem legada:** `obsidian/labs/curvas_elipticas_schoof/resultados/resultados_curve_profiles_2026-05-18.md`
 > - **digest da origem:** `fb036cd1fad64ed0…`
-> - **o original declara:** *"status: PASSOU para JS; PASSOU para reproducibilidade C++; INCONCLUSIVO para theta_eff nesta escala"*
+> - **o original declara:** *"Status: Resultado Experimental"* · *"Nivel de Rigor: R1"* · *"status: PASSOU para JS; PASSOU para reproducibilidade C++; INCONCLUSIVO para theta_eff nesta escala"*
 
 ---
 # Resultado — Perfis de Curvas para Schoof/M2

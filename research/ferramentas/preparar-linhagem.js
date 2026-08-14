@@ -36,7 +36,7 @@ const crypto = require("node:crypto");
 const fs = require("node:fs");
 const path = require("node:path");
 const { dataLocal } = require("./metadata");
-const { createHistory } = require("./historico");
+const { appendHistory, createHistory } = require("./historico");
 
 const PROJECT_ROOT = path.resolve(__dirname, "..", "..");
 const OWNERSHIP = path.join(PROJECT_ROOT, "research", "migracao", "propriedade.md");
@@ -45,6 +45,10 @@ const OWNERSHIP = path.join(PROJECT_ROOT, "research", "migracao", "propriedade.m
 const PADROES_DECLARACAO = [
   /^\s*[*_>#\s-]*\**\s*status\s*\**\s*[:：]/i,
   /^\s*[*_>#\s-]*\**\s*n[íi]vel de rigor\s*\**\s*[:：]/i,
+  // `Nível:` seco, sem "de Rigor". `B-005` declara `Nível: R1 — verificacao numerica de
+  // teoremas conhecidos` e `N-002` declara `**Nível:** R1 exploratorio`; o padrao acima
+  // exige as palavras "de rigor" entre o rotulo e os dois-pontos e perdia os dois.
+  /^\s*[*_>#\s-]*\**\s*n[íi]vel\s*\**\s*[:：]/i,
   /^\s*[*_>#\s-]*\**\s*rigor\s*\**\s*[:：]/i,
   /^\s*[*_>#\s-]*\**\s*validade\s*\**\s*[:：]/i,
   /^\s*[*_>#\s-]*\**\s*classe de refuta[cç][aã]o\s*\**\s*[:：]/i,
@@ -65,6 +69,34 @@ const sha256 = (file) => crypto.createHash("sha256").update(fs.readFileSync(file
 const rel = (abs) => path.relative(PROJECT_ROOT, abs).replace(/\\/g, "/");
 
 // Transcricao: cita literalmente o que o original declara. Nao interpreta.
+// Uma declaracao pode vir no MEIO da linha, separada por barras: o legado escreve
+// `> **Claim C-019** | Data: 22/mai/2026 | Status: ✅ Validado`, e um padrao ancorado no
+// inicio perde o `Status:` que esta depois da segunda barra. A linha inteira vem primeiro
+// para que o caso comum siga sendo o caso comum.
+function segmentos(linha) {
+  return linha.includes("|") ? [linha, ...linha.split("|")] : [linha];
+}
+
+// O veredito costuma vir em negrito, com prosa de continuacao na MESMA linha:
+// `**INCONCLUSIVO por orcamento computacional; R1.** Nenhuma afirmacao sobre a`. Levar a
+// linha toda transcreveria meia frase cortada e o proprio `**` junto; o vao em negrito e
+// a declaracao, e a prosa depois dele e comentario.
+function valorDeclarado(linha) {
+  const negrito = linha.match(/^\s*\*\*(.+?)\*\*/);
+  if (negrito) return negrito[1].trim();
+  return linha.replace(/^[\s*_>-]+/, "").replace(/\s+$/, "");
+}
+
+// O negrito que envolve o ROTULO nao e conteudo: `**Nível:**` e `**Status**:` deixam um
+// `**` orfao colado nos dois-pontos quando so a decoracao da esquerda e removida. Estas
+// duas formas sao tratadas pelo comeco da linha de proposito — negrito no VALOR
+// (`Status: **VALIDADO**`) e conteudo do original, e sai verbatim.
+function limparRotulo(trecho) {
+  return trecho
+    .replace(/^(\s*)\*\*([^*]*?[:：])\*\*/, "$1$2")
+    .replace(/^(\s*)\*\*([^*]*?)\*\*(\s*[:：])/, "$1$2$3");
+}
+
 function transcrever(conteudo) {
   const achados = [];
   const linhas = conteudo.split(/\r?\n/).slice(0, 80);
@@ -73,15 +105,18 @@ function transcrever(conteudo) {
     if (PADROES_CABECALHO.some((p) => p.test(linha))) {
       const valor = linhas.slice(i + 1, i + 4).find((l) => l.trim());
       if (valor) {
-        const par = `${linha.replace(/^[\s#*_-]+/, "").replace(/\s+$/, "")}: ${valor.replace(/^[\s*_>-]+/, "").trim()}`;
+        const rotulo = linha.replace(/^[\s#*_-]+/, "").replace(/[\s*_]+$/, "");
+        const par = `${rotulo}: ${valorDeclarado(valor)}`;
         if (!achados.includes(par)) achados.push(par);
       }
       if (achados.length >= 4) break;
       continue;
     }
-    if (PADROES_DECLARACAO.some((p) => p.test(linha))) {
-      const limpa = linha.replace(/^[\s*_>#-]+/, "").replace(/\s+$/, "");
+    for (const trecho of segmentos(linha)) {
+      if (!PADROES_DECLARACAO.some((p) => p.test(trecho))) continue;
+      const limpa = limparRotulo(trecho).replace(/^[\s*_>#-]+/, "").replace(/\s+$/, "");
       if (limpa && !achados.includes(limpa)) achados.push(limpa);
+      break; // uma declaracao por linha: o segmento vence a linha inteira
     }
     if (achados.length >= 4) break;
   }
@@ -305,6 +340,18 @@ function aplicar({ outbox, ator }) {
     }
   }
   registrarPropriedade(movimentos.map((m) => m.linha));
+
+  // `propriedade.md` tem historico proprio, e `validar.js` compara o digest do arquivo com
+  // a ultima entrada dele. Escrever a tabela sem registrar deixava o aviso *"mudou fora do
+  // protocolo"* atras de cada integracao — e ele foi fechado a mao uma vez, o que e pior
+  // que nao fechar: some o sintoma e a causa fica. Quem move a linha registra o movimento.
+  appendHistory(OWNERSHIP, {
+    motivo: `integracao de ${movimentos.length} entidade(s) na fase preparada: ${movimentos.map((m) => m.entidade).join(", ")}`,
+    tipo: "criacao",
+    papel: ator,
+    origem: `preparar-linhagem.js aplicar --outbox ${rel(outAbs)}`,
+  });
+
   return { integradas: movimentos.length, entidades: movimentos.map((m) => m.entidade), ator };
 }
 

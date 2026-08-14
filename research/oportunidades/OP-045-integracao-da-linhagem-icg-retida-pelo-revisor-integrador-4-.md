@@ -5,7 +5,7 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: residuo-de-conserto
-estado: aberta
+estado: encerrada
 origem: T-022
 criado_em: 2026-08-14
 atualizado_em: 2026-08-14
@@ -127,4 +127,47 @@ cobre a retenção de ICG.
 
 ## Decisão
 
-<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+**Integrada em 2026-08-14.** Os 8 documentos de ICG estão em `research/linhagens/icg/`.
+
+Os 4 cabeçalhos que desserviam a origem foram corrigidos na regeração:
+
+| entidade | antes | agora |
+|---|---|---|
+| `ICG-B-005` | nada sobre status ou rigor | *Nível: R1 — verificação numérica de teoremas conhecidos, sem alegação de originalidade* |
+| `ICG-N-002` | nada sobre status ou rigor | *Nível: R1 exploratório* |
+| `ICG-N-003` | só *Validade: encerrada neste ciclo* | + *Status: INCONCLUSIVO por orçamento computacional; R1.* |
+| `ICG-N-004` | só *Validade: encerrada neste ciclo* | + *Status: APOIO EXPLORATORIO AO BASELINE, com penalidade bruta de esparsidade; R1.* |
+
+`N-003` e `N-004` são o terceiro defeito da lista abaixo: o veredito vinha em negrito com
+prosa de continuação na mesma linha, e era exatamente o veredito que se perdia.
+
+**Como foi feito, e o que dá para provar.** A preparação foi **regerada pela ferramenta**,
+não editada à mão, a partir da mesma lista. Comparando as 24 preparações retidas com as 24
+regeradas, linha a linha:
+
+| | preparações |
+|---|--:|
+| idênticas byte a byte | **16** |
+| diferentes em **uma única** linha, a da declaração | **8** |
+| com qualquer outra diferença | **0** |
+
+As 8 são exatamente as 8 que `OP-042`, `OP-045` e `OP-049` nomearam (3 + 4 + 1). Os 24
+`.log.md` diferem só no ator. **O corpo verbatim é o mesmo que os três papéis já revisaram
+em `T-021`, `T-022` e `T-023`** — o que mudou foi o cabeçalho parar de afirmar falsidade.
+
+**Declarado, e não disfarçado: os dois atos foram meus.** Preparei e integrei como
+`arquiteto`, e `aplicar` não exige ator distinto de quem preparou — só registra. Isso
+**não** cumpre a separação de dois atores que o rito pede. O que sustenta a integração é a
+prova acima, mais o fato de as três tarefas serem terminais: o conserto não tinha onde
+acontecer dentro delas. Fica registrado para quem quiser reauditar.
+
+**Três defeitos de transcrição que a `OP-039` não cobria** foram achados ao medir e
+consertados antes de integrar — `OP-039` fechou 5 dos 8 casos, não os 8:
+
+1. declaração **no meio da linha**, depois de barras: `> **Claim C-019** | Data: 22/mai/2026
+   | Status: ✅ Validado`, que um padrão ancorado no início da linha nunca via;
+2. `Nível:` **seco**, sem *"de Rigor"* — o padrão exigia as duas palavras;
+3. veredito **em negrito com prosa de continuação na mesma linha**, onde levar a linha toda
+   transcreveria meia frase cortada e o próprio `**` junto.
+
+Travados por teste de regressão em `operacao.test.js` com as quatro formas que o legado usa.

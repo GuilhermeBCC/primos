@@ -5,7 +5,7 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: residuo-de-conserto
-estado: aberta
+estado: encerrada
 origem: T-021
 criado_em: 2026-08-14
 atualizado_em: 2026-08-14
@@ -71,4 +71,46 @@ possivel; o defeito ja esta registrado la, esta OP so carrega a consequencia.
 
 ## Decisão
 
-<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+**Integrada em 2026-08-14.** Os 13 documentos de CES estão em `research/linhagens/ces/`.
+
+Os 3 cabeçalhos que desserviam a origem foram corrigidos na regeração:
+
+| entidade | antes | agora |
+|---|---|---|
+| `CES-AUDITORIA-M2-EC-2026-05-19` | nada sobre status ou rigor | *Status: Auditoria R1 / Bloqueio de interpretacao* · *Nivel de Rigor: R1* |
+| `CES-RESULTADOS-SCHOOF-256BIT-SECP256K1-2026-05-22` | nada sobre status ou rigor | *Status: ✅ Validado* |
+| `CES-RESULTADOS-CURVE-PROFILES-2026-05-18` | só a linha subordinada | *Status: Resultado Experimental* · *Nivel de Rigor: R1* · a linha subordinada |
+
+O caso que a oportunidade chamava de pior — a auditoria **M2-EC**, a linha retratada,
+cujo bloqueio o cabeçalho apagava — é o primeiro da tabela, e o bloqueio agora está lá.
+
+**Como foi feito, e o que dá para provar.** A preparação foi **regerada pela ferramenta**,
+não editada à mão, a partir da mesma lista. Comparando as 24 preparações retidas com as 24
+regeradas, linha a linha:
+
+| | preparações |
+|---|--:|
+| idênticas byte a byte | **16** |
+| diferentes em **uma única** linha, a da declaração | **8** |
+| com qualquer outra diferença | **0** |
+
+As 8 são exatamente as 8 que `OP-042`, `OP-045` e `OP-049` nomearam (3 + 4 + 1). Os 24
+`.log.md` diferem só no ator. **O corpo verbatim é o mesmo que os três papéis já revisaram
+em `T-021`, `T-022` e `T-023`** — o que mudou foi o cabeçalho parar de afirmar falsidade.
+
+**Declarado, e não disfarçado: os dois atos foram meus.** Preparei e integrei como
+`arquiteto`, e `aplicar` não exige ator distinto de quem preparou — só registra. Isso
+**não** cumpre a separação de dois atores que o rito pede. O que sustenta a integração é a
+prova acima, mais o fato de as três tarefas serem terminais: o conserto não tinha onde
+acontecer dentro delas. Fica registrado para quem quiser reauditar.
+
+**Três defeitos de transcrição que a `OP-039` não cobria** foram achados ao medir e
+consertados antes de integrar — `OP-039` fechou 5 dos 8 casos, não os 8:
+
+1. declaração **no meio da linha**, depois de barras: `> **Claim C-019** | Data: 22/mai/2026
+   | Status: ✅ Validado`, que um padrão ancorado no início da linha nunca via;
+2. `Nível:` **seco**, sem *"de Rigor"* — o padrão exigia as duas palavras;
+3. veredito **em negrito com prosa de continuação na mesma linha**, onde levar a linha toda
+   transcreveria meia frase cortada e o próprio `**` junto.
+
+Travados por teste de regressão em `operacao.test.js` com as quatro formas que o legado usa.

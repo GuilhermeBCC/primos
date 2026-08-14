@@ -775,3 +775,35 @@ test("tres despertares seguidos nao levam a tarefa da entrega ao terminal", asyn
     fs.rmSync(raiz, { recursive: true, force: true });
   }
 });
+
+test("transcricao de linhagem le as quatro formas que o legado usa para declarar estado", () => {
+  const { transcrever } = require("../ferramentas/preparar-linhagem.js");
+
+  // 1. Rotulo com dois-pontos na propria linha — a forma que sempre funcionou.
+  assert.deepEqual(transcrever("Nível de Rigor: R2"), ["Nível de Rigor: R2"]);
+
+  // 2. Cabecalho Markdown, valor na linha seguinte (OP-039). Antes disto o preparado
+  // AFIRMAVA "o original declara: nada sobre status ou rigor" sobre original que declarava.
+  assert.deepEqual(transcrever("## Status\n\nTeoria (R2 — Promissora)"), ["Status: Teoria (R2 — Promissora)"]);
+
+  // 3. Declaracao no meio da linha, depois de barras — `C-019` no legado de Schoof.
+  assert.deepEqual(
+    transcrever("> **Claim C-019** | Data: 22/mai/2026 | Status: ✅ Validado"),
+    ["Status: ✅ Validado"],
+  );
+
+  // 4. Veredito em negrito com prosa de continuacao na mesma linha: so o vao em negrito e a
+  // declaracao. Levar a linha toda transcreveria meia frase cortada e o `**` junto.
+  assert.deepEqual(
+    transcrever("## Status\n\n**INCONCLUSIVO por orçamento computacional; R1.** Nenhuma afirmação sobre a"),
+    ["Status: INCONCLUSIVO por orçamento computacional; R1."],
+  );
+
+  // O negrito que envolve o ROTULO e decoracao e sai; o que envolve o VALOR e conteudo e fica.
+  assert.deepEqual(transcrever("**Nível:** R1 exploratório"), ["Nível: R1 exploratório"]);
+  assert.deepEqual(transcrever("**Status**: Validado"), ["Status: Validado"]);
+  assert.deepEqual(transcrever("Status: **VALIDADO**"), ["Status: **VALIDADO**"]);
+
+  // Original que de fato nao declara nada continua nao declarando nada.
+  assert.deepEqual(transcrever("# Titulo\n\nCorpo qualquer sem declaracao."), []);
+});

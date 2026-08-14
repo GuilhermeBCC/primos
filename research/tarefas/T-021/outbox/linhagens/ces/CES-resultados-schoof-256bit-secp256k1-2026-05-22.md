@@ -14,7 +14,7 @@ atualizado_em: 2026-08-14
 >
 > - **origem legada:** `obsidian/labs/curvas_elipticas_schoof/resultados/resultados_schoof_256bit_secp256k1_2026-05-22.md`
 > - **digest da origem:** `b1fb90bd17cffc5b…`
-> - **o original declara:** nada sobre status ou rigor
+> - **o original declara:** *"Status: ✅ Validado"*
 
 ---
 # Schoof 256-bit secp256k1 — Resultados Finais

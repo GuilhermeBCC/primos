@@ -1,0 +1,32 @@
+# Generalização do Ruído Central para Coeficientes Multinomiais
+
+## 1. O Problema
+No Artigo 2, demonstramos que o coeficiente binomial central $\binom{2n}{n}$ fatora-se num bloco ruidoso $A_n$ (acumulando flutuações de *carries*) e num bloco suave $B_n$. O crescimento da amplitude logarítmica do ruído $A_n$ segue a lei assintótica:
+$$\ln A_n \sim C \sqrt{2n}$$
+com a constante de ruído $C = \frac{1}{2} + \eta(1/2) \approx 1.1048986$.
+
+O objetivo agora é investigar o que ocorre quando generalizamos o coeficiente central para o **coeficiente multinomial k-central**:
+$$M_k(n) = \frac{(kn)!}{(n!)^k}$$
+
+## 2. Decomposição do Ruído
+A valoração p-ádica de $M_k(n)$ é dada por:
+$$ \nu_p(M_k(n)) = \sum_{j=1}^{\infty} \left( \left\lfloor \frac{kn}{p^j} \right\rfloor - k \left\lfloor \frac{n}{p^j} \right\rfloor \right) $$
+
+O termo $\left\lfloor kx \right\rfloor - k \left\lfloor x \right\rfloor$ representa o excesso de *carries* ao somarmos $n$ consigo mesmo $k$ vezes na base $p$.
+Assim como no caso $k=2$, o bloco de ruído $A_n^{(k)}$ é formado pelos primos "pequenos" $p \le \sqrt{kn}$.
+
+## 3. Resultados Empíricos e Hipótese de Linearidade
+Através de scripts de crivagem e cômputo da amplitude $\ln A_n^{(k)}$ em função de $\sqrt{kn}$, extraímos as constantes de ruído $C_k$ limitadas empiricamente para $N=10.000$:
+
+*   $k=2: C_2 \approx 1.21$ (Convergindo lentamente para $C \approx 1.104$)
+*   $k=3: C_3 \approx 2.19$ (Aprox. $2 \times 1.1$)
+*   $k=4: C_4 \approx 3.26$ (Aprox. $3 \times 1.1$)
+*   $k=5: C_5 \approx 3.96$
+*   $k=6: C_6 \approx 4.92$
+
+Percebe-se empiricamente uma dependência estrutural. A razão é que o multinomial $M_k(n)$ pode ser escrito como um produto telescopico de coeficientes binomiais generalizados:
+$$ M_k(n) = \prod_{i=1}^{k-1} \binom{(i+1)n}{n} $$
+
+Como a valoração p-ádica é completamente aditiva, o ruído total $\ln A_n^{(k)}$ é a soma dos ruídos logarítmicos de cada termo binomial da produtória. Cada termo individual gera um ruído proporcional a $C$, levando a uma aproximação linear onde o ruído de Kummer generalizado escala conforme a dimensão $k$.
+
+**Conclusão do Lab 2:** O comportamento assintótico da constante de ruído $C$ não apenas se estende para as dimensões superiores $k$, mas se multiplica de forma linear-aditiva, obedecendo ao Teorema Fundamental da Fatoração de blocos binomiais. O ruído generalizado $C_k$ é governado pelas propriedades de *carries* da soma $(k-1) \times n$.

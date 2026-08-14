@@ -14,7 +14,7 @@ atualizado_em: 2026-08-14
 >
 > - **origem legada:** `obsidian/labs/informacao_crivo_gaps/pesquisa/lab/notas/N-003-e6-varredura-y-pipeline-original.md`
 > - **digest da origem:** `83af005473e1b9eb…`
-> - **o original declara:** *"Validade: encerrada neste ciclo"*
+> - **o original declara:** *"Validade: encerrada neste ciclo"* · *"Status: INCONCLUSIVO por orçamento computacional; R1."*
 
 ---
 # N-003. E6 — varredura de `y` no pipeline original

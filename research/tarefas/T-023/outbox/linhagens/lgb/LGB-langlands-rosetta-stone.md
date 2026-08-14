@@ -14,7 +14,7 @@ atualizado_em: 2026-08-14
 >
 > - **origem legada:** `obsidian/labs/langlands_geometric_bridge/teorias/langlands_rosetta_stone.md`
 > - **digest da origem:** `c4053faa0bb8f025…`
-> - **o original declara:** nada sobre status ou rigor
+> - **o original declara:** *"Status: Teoria (R2 — Promissora)"* · *"Nível de Rigor: R2"*
 
 ---
 # Teoria: A Pedra de Rosetta Aritmético-Geométrica

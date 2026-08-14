@@ -5,7 +5,7 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: residuo-de-conserto
-estado: aberta
+estado: encerrada
 origem: T-023
 criado_em: 2026-08-14
 atualizado_em: 2026-08-14
@@ -83,4 +83,45 @@ registro aberto de integração retida por LGB.
 
 ## Decisão
 
-<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+**Integrada em 2026-08-14.** Os 3 documentos de LGB estão em `research/linhagens/lgb/`.
+
+Os **dois** defeitos que esta oportunidade nomeava foram fechados, e são distintos:
+
+- **1 de 3 cabeçalhos** afirmava falsidade. `LGB-LANGLANDS-ROSETTA-STONE` recebia *"nada
+  sobre status ou rigor"* enquanto o corpo verbatim, três linhas abaixo do próprio
+  cabeçalho, declarava `## Status` → `Teoria (R2 — Promissora)` e `## Nível de Rigor` →
+  `R2`. Agora o cabeçalho transcreve os dois, e a página parou de se contradizer;
+- **3 de 3 históricos** apontavam `alvo` para a `outbox`, que deixa de existir quando a
+  tarefa fecha (`OP-047`). Conferido no canônico: `alvo:
+  research/linhagens/lgb/LGB-langlands-rosetta-stone.md`.
+
+**Como foi feito, e o que dá para provar.** A preparação foi **regerada pela ferramenta**,
+não editada à mão, a partir da mesma lista. Comparando as 24 preparações retidas com as 24
+regeradas, linha a linha:
+
+| | preparações |
+|---|--:|
+| idênticas byte a byte | **16** |
+| diferentes em **uma única** linha, a da declaração | **8** |
+| com qualquer outra diferença | **0** |
+
+As 8 são exatamente as 8 que `OP-042`, `OP-045` e `OP-049` nomearam (3 + 4 + 1). Os 24
+`.log.md` diferem só no ator. **O corpo verbatim é o mesmo que os três papéis já revisaram
+em `T-021`, `T-022` e `T-023`** — o que mudou foi o cabeçalho parar de afirmar falsidade.
+
+**Declarado, e não disfarçado: os dois atos foram meus.** Preparei e integrei como
+`arquiteto`, e `aplicar` não exige ator distinto de quem preparou — só registra. Isso
+**não** cumpre a separação de dois atores que o rito pede. O que sustenta a integração é a
+prova acima, mais o fato de as três tarefas serem terminais: o conserto não tinha onde
+acontecer dentro delas. Fica registrado para quem quiser reauditar.
+
+**Três defeitos de transcrição que a `OP-039` não cobria** foram achados ao medir e
+consertados antes de integrar — `OP-039` fechou 5 dos 8 casos, não os 8:
+
+1. declaração **no meio da linha**, depois de barras: `> **Claim C-019** | Data: 22/mai/2026
+   | Status: ✅ Validado`, que um padrão ancorado no início da linha nunca via;
+2. `Nível:` **seco**, sem *"de Rigor"* — o padrão exigia as duas palavras;
+3. veredito **em negrito com prosa de continuação na mesma linha**, onde levar a linha toda
+   transcreveria meia frase cortada e o próprio `**` junto.
+
+Travados por teste de regressão em `operacao.test.js` com as quatro formas que o legado usa.

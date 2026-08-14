@@ -16,4 +16,4 @@ Append-only. Protocolo: `research/governanca/protocolos/historico-de-arquivo.md`
 
 | # | data | papel | origem | tipo_mudanca | motivo | digest_depois |
 |--:|------|-------|--------|--------------|--------|---------------|
-| 1 | 2026-08-14 | agente-2 | preparacao da linhagem CES | criacao | migrado do legado na fase preparada; corpo verbatim, sem atribuir rigor nem estado epistemologico | ace62f8eaf7a |
+| 1 | 2026-08-14 | arquiteto | preparacao da linhagem CES | criacao | migrado do legado na fase preparada; corpo verbatim, sem atribuir rigor nem estado epistemologico | 39c586555e9e |

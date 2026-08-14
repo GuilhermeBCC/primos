@@ -14,7 +14,7 @@ atualizado_em: 2026-08-14
 >
 > - **origem legada:** `obsidian/labs/curvas_elipticas_schoof/resultados/auditoria_m2_ec_2026-05-19.md`
 > - **digest da origem:** `9d129774652b1965…`
-> - **o original declara:** nada sobre status ou rigor
+> - **o original declara:** *"Status: Auditoria R1 / Bloqueio de interpretacao"* · *"Nivel de Rigor: R1"*
 
 ---
 # Auditoria — M2 EC e Detrends para 12528.a1

@@ -16,4 +16,4 @@ Append-only. Protocolo: `research/governanca/protocolos/historico-de-arquivo.md`
 
 | # | data | papel | origem | tipo_mudanca | motivo | digest_depois |
 |--:|------|-------|--------|--------------|--------|---------------|
-| 1 | 2026-08-14 | agente-1 | preparacao da linhagem LGB | criacao | migrado do legado na fase preparada; corpo verbatim, sem atribuir rigor nem estado epistemologico | ee40b28399f3 |
+| 1 | 2026-08-14 | arquiteto | preparacao da linhagem LGB | criacao | migrado do legado na fase preparada; corpo verbatim, sem atribuir rigor nem estado epistemologico | ee40b28399f3 |

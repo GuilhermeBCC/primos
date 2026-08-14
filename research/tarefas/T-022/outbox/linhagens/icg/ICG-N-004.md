@@ -14,7 +14,7 @@ atualizado_em: 2026-08-14
 >
 > - **origem legada:** `obsidian/labs/informacao_crivo_gaps/pesquisa/lab/notas/N-004-e7-primos-versus-p2.md`
 > - **digest da origem:** `96684e40e4365c87…`
-> - **o original declara:** *"Validade: encerrada neste ciclo"*
+> - **o original declara:** *"Validade: encerrada neste ciclo"* · *"Status: APOIO EXPLORATORIO AO BASELINE, com penalidade bruta de esparsidade; R1."*
 
 ---
 # N-004. E7 — primos versus P2 `y`-rough

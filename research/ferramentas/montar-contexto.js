@@ -63,8 +63,19 @@ function table(body, heading) {
   }
   return records;
 }
+// A flag `m` estava aqui e truncava a secao na PRIMEIRA quebra de linha: sob `m` o `$` casa fim
+// de LINHA, nao fim de texto, entao a quantificacao preguicosa `[\s\S]*?` parava ali. O
+// `instrucoes.md` que o bundle entrega ao executor saia cortado.
+//
+// Medido em T-033: 1760 bytes entregues contra 5336 corretos — o executor recebeu 33% do
+// briefing e ninguem percebeu, porque tarefa criada pelo planejador tem instrucao de UMA linha
+// (`planejar.criar` faz `.join(" ")`) e nela o truncamento e invisivel. So aparece quando o
+// montador escreve manifesto estendido a mao, que foi o que a rodada 4 fez.
+//
+// Sem `m`, `$` volta a significar fim de texto; o `^` inicial vira `(?:^|\n)` para continuar
+// ancorando no comeco de linha.
 function section(body, heading) {
-  const match = body.match(new RegExp(`^## ${heading}\\r?\\n\\r?\\n([\\s\\S]*?)(?:\\r?\\n## |$)`, "mi"));
+  const match = body.match(new RegExp(`(?:^|\\n)## ${heading}\\r?\\n\\r?\\n([\\s\\S]*?)(?:\\r?\\n## |$)`, "i"));
   return match?.[1].trim() || "";
 }
 function textFile(file, label) {

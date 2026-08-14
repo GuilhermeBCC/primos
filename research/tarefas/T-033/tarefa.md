@@ -4,13 +4,13 @@ tipo_documento: operacao.tarefa
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tarefa_id: T-033
-estado_operacional: resultado_entregue
+estado_operacional: concluida
 papel: agente-cientifico
 classe: pesquisa
 prioridade: 1
 criterio_de_morte: Duas medicoes independentes. (1) Se a origem legada de R-01, R-02, R-05 e R-06 nao permitir reconstruir o que cada uma retratou, elas ficam declaradas residuo irrecuperavel e a tarefa falha por criterio proprio nessa metade — nao se inventa ligacao. (2) A contradicao C-012/C-013 NAO e resolvida por esta tarefa em nenhuma hipotese: REGISTRY.md vive em obsidian/, intocavel, e escolher entre as duas afirmacoes e revisao cientifica. A tarefa entrega a escolha instruida ao dono; se nao conseguir instruir a escolha (isto e, se nao conseguir dizer que evidencia sustenta cada lado), falha.
 criado_em: 2026-08-12T22:30:43.860Z
-atualizado_em: 2026-08-14T03:34:14.476Z
+atualizado_em: 2026-08-14T12:37:56.274Z
 ---
 
 # T-033 — residuo das 13 retratacoes: 2 contradicoes vigentes no REGISTRY e 4 sem explicacao declarada

@@ -5,7 +5,7 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: divergencia-nao-comparada
-estado: aberta
+estado: encerrada
 origem: T-033, executor terminado por limite de sessao em 13/ago
 criado_em: 2026-08-14
 atualizado_em: 2026-08-14
@@ -72,4 +72,9 @@ caso oposto (tarefa entregue demais, nao de menos) e nem chegou a virar oportuni
 
 ## Decisão
 
-<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+**Consertada em 2026-08-13, e encerrada em 14/ago.** As faixas `executando` e `reivindicada`
+entraram em `PRIORIDADE` no mesmo turno em que esta oportunidade foi registrada — a T-033
+voltou a ser alcançavel e a rodada 5 a executou.
+
+Ficou aberta por esquecimento de quem consertou. Registrado assim porque oportunidade
+consertada e nao encerrada e ruido na fila, e a fila ja tem 23.

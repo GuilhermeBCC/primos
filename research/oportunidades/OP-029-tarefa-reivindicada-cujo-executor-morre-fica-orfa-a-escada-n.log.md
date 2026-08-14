@@ -17,3 +17,4 @@ Append-only. Protocolo: `research/governanca/protocolos/historico-de-arquivo.md`
 | # | data | papel | origem | tipo_mudanca | motivo | digest_depois |
 |--:|------|-------|--------|--------------|--------|---------------|
 | 1 | 2026-08-14 | sistema | T-033, executor terminado por limite de sessao em 13/ago | criacao | a quinta rodada real expos que tarefa reivindicada cujo executor morre some da escada: nao ha faixa para reivindicada nem executando, e a lease expirada nunca e comparada com o estado | ddac88472d4c |
+| 2 | undefined | arquiteto | consertos de 14/ago | reclassificacao | consertada no mesmo dia em que foi registrada, e a oportunidade ficou aberta por esquecimento meu | 8048a04a1c12 |

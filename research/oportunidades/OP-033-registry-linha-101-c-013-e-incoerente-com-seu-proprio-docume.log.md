@@ -1,0 +1,20 @@
+---
+id: research.historico.oportunidades-op-033-registry-linha-101-c-013-e-incoerente-com-seu-proprio-docume
+tipo_documento: operacao.historico_arquivo
+estado_documental: ativo
+autoria: Guilherme Farias Lima
+alvo: research/oportunidades/OP-033-registry-linha-101-c-013-e-incoerente-com-seu-proprio-docume.md
+criado_em: 2026-08-14
+atualizado_em: 2026-08-14
+---
+
+# Histórico — OP-033-registry-linha-101-c-013-e-incoerente-com-seu-proprio-docume.md
+
+Append-only. Protocolo: `research/governanca/protocolos/historico-de-arquivo.md`.
+
+## Entradas
+
+| # | data | papel | origem | tipo_mudanca | motivo | digest_depois |
+|--:|------|-------|--------|--------------|--------|---------------|
+| 1 | 2026-08-14 | sistema | T-033 | criacao | achado em T-033: REGISTRY linha 101 (C-013) e incoerente com seu proprio documento-base: datada 14/mai contra base de 17/mai, guarda 0.894 que a base chama insuficiente | 3850e8baa43d |
+| 2 | 2026-08-14 | revisor-critico | parecer de merito de T-033 (REV-T-033) | extensao | preenche oportunidade, por-que-vale, custo, criterio de morte e busca de duplicata com a medicao que originou o achado; o template criado pela ferramenta estava vazio e a fila nao pode ser triada assim | 247310a3a644 |

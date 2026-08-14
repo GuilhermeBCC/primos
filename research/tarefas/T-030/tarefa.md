@@ -4,14 +4,14 @@ tipo_documento: operacao.tarefa
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tarefa_id: T-030
-estado_operacional: criada
+estado_operacional: cancelada
 papel: montador-contexto
 lab: LAB-SATO-TATE-VERTICAL-CLIQUES
 classe: migracao
 prioridade: 5
 isencao_criterio_de_morte: transcricao verbatim: a correcao e o digest da origem conferir na integracao, nao uma medicao que possa falsear hipotese
 criado_em: 2026-08-12T22:28:08.735Z
-atualizado_em: 2026-08-12T22:28:08.735Z
+atualizado_em: 2026-08-14T22:51:58.868Z
 ---
 
 # T-030 — Migrar sato_tate_vertical_cliques - lote s4 (filha de T-001, OP-016)

@@ -663,3 +663,22 @@ test("vizinhanca externa marca o claim sem tocar em status, e denuncia entidade 
   assert.equal(g.external_sources.length >= 1, true);
   assert.deepEqual(g.external_orphans, [], "nenhuma vizinhanca aponta para entidade inexistente");
 });
+
+// A flag `m` em section() fazia o cifrao casar fim de LINHA, e a quantificacao preguicosa
+// parava ali: o bundle entregava instrucao truncada. Medido em T-033, 1760 de 5336 bytes.
+//
+// Invisivel em tarefa do planejador, cuja instrucao e uma linha so (`criar` faz `.join(" ")`).
+// So aparece com manifesto estendido a mao, que foi o que a rodada 4 fez.
+test("section do bundle nao trunca instrucao multilinha", () => {
+  const fonte = fs.readFileSync(path.join(PROJECT_ROOT, "research", "ferramentas", "montar-contexto.js"), "utf8");
+  const trecho = fonte.match(/function section\(body, heading\)[\s\S]*?"([a-z]+)"\)\);/);
+  assert.ok(trecho, "section() localizada no fonte");
+  assert.equal(trecho[1].includes("m"), false, "flag m trunca a secao na primeira quebra de linha");
+
+  const corpo = ["## Instrucoes", "", "primeira linha.", "segunda linha.", "terceira.", "", "## Arquivos", "", "x"].join("\n");
+  const re = new RegExp("(?:^|\\n)## Instrucoes\\r?\\n\\r?\\n([\\s\\S]*?)(?:\\r?\\n## |$)", "i");
+  const captura = corpo.match(re);
+  assert.ok(captura, "a regex casa a secao");
+  assert.match(captura[1], /terceira/, "a ultima linha da secao tem de sobreviver ao corte");
+  assert.doesNotMatch(captura[1], /## Arquivos/, "e a secao seguinte nao pode vazar para dentro");
+});

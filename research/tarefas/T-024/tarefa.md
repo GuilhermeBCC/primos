@@ -4,14 +4,14 @@ tipo_documento: operacao.tarefa
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tarefa_id: T-024
-estado_operacional: criada
+estado_operacional: concluida
 papel: montador-contexto
 lab: LAB-CRIVAGEM-KUMMER-ALTAS-DIMENSOES
 classe: migracao
 prioridade: 5
 isencao_criterio_de_morte: transcricao verbatim: a correcao e o digest da origem conferir na integracao, nao uma medicao que possa falsear hipotese
 criado_em: 2026-08-12T22:28:07.946Z
-atualizado_em: 2026-08-12T22:28:07.946Z
+atualizado_em: 2026-08-14T23:05:36.282Z
 ---
 
 # T-024 — Migrar a linhagem crivagem_kummer_altas_dimensoes

@@ -1,0 +1,165 @@
+---
+id: OP-030
+tipo_documento: investigacao.oportunidade
+estado_documental: ativo
+autoria: Guilherme Farias Lima
+tipo: defeito
+classe_defeito: divergencia-nao-comparada
+estado: aberta
+origem: T-033, atestado de rito de agente-3 em 14/ago
+criado_em: 2026-08-14
+atualizado_em: 2026-08-14
+---
+
+# OP-030 — despertar --reservar transiciona sem conferir o artefato do papel anterior: T-033 fechou em 2,9s sem nenhum parecer de merito
+
+## Oportunidade
+
+Medido em `T-033`, nos eventos 8, 9 e 10:
+
+| evento | `ocorrido_em` | transicao | ator |
+|---|---|---|---|
+| 000008 | 2026-08-14T12:37:53.357Z | `resultado_entregue -> em_revisao` | `agente-2` |
+| 000009 | 2026-08-14T12:37:55.903Z | `em_revisao -> em_conformidade` | `agente-1` |
+| 000010 | 2026-08-14T12:37:56.274Z | `em_conformidade -> concluida` | `agente-3` |
+
+**2,917 segundos entre a entrega e o encerramento terminal, e nenhum trabalho entre eles.**
+As tres agendas dispararam no mesmo instante; cada `despertar --reservar` avancou um degrau
+da escada, e o degrau seguinte ja encontrou o estado que autoriza o proprio avanco.
+
+**Nao existe parecer de merito de `T-033` em lugar nenhum.** Conferido: `research/revisoes/`
+tem 5 pareceres (`RC-C-020`, `RC-C-041`, `RC-C-043`, `RC-C-097`, `RC-T-032`) e nenhum e
+`RC-T-033`; nenhum documento do repositorio tem `tipo_documento: avaliacao.revisao_critica`
+com alvo `T-033`. A condicao 3 de `AGENTS.md` 2.5 — parecer de merito emitido por ator que
+nao e o executor nem o integrador — esta **nao satisfeita**, e a tarefa esta `concluida`.
+
+A divergencia que ninguem compara: o **estado** afirma *"merito ja julgado"* (e o proprio
+`porque` da faixa `em_conformidade` em `despertar.js` diz isso, por escrito, ao integrador)
+enquanto o **acervo de pareceres** afirma que nada foi julgado. Sao duas representacoes do
+mesmo fato — a mesma classe de `OP-029`, onde a lease dizia *ninguem segura* e o estado dizia
+*reivindicada*.
+
+Causa, nos dois arquivos:
+
+1. `research/ferramentas/despertar.js:397` — `--reservar` chama `transitionTask` para
+   `ordem.proximo_estado` **na hora de reservar**, antes de qualquer trabalho. Reservar e
+   entregar o resultado do papel viraram o mesmo ato;
+2. `research/ferramentas/tarefas.js:330` (`exigirSeparacao`) — confere que os atores sao
+   **distintos**, e so isso. Tres nomes diferentes bastam. A funcao nunca pergunta se o
+   artefato do papel anterior existe.
+
+Agravante que impede o conserto nesta rodada: `concluida` e TERMINAL
+(`tarefas.js:32`), `NEXT.concluida` e vazio, e `BLOQUEAVEIS` (`tarefas.js:61`) nao a inclui.
+**Uma tarefa fechada por engano nao tem saida** — nem `bloqueada`, nem devolucao formal. As
+tres saidas que o papel `revisor-integrador` preve (aceitar, devolver por defeito formal,
+rejeitar) sao todas inalcancaveis depois que a escada chega ao fim sozinha.
+
+Efeito colateral ja materializado: a `outbox/resultado.md` de `T-033` deixa tres propostas
+explicitas ao revisor (P1 tarefa, P2 e P3 oportunidades, secao 5) e **nenhuma foi decidida**,
+porque nenhum revisor rodou. Elas estao encerradas dentro de uma tarefa terminal.
+
+## Por que vale
+
+A barra de `AGENTS.md` 2.5 e o unico mecanismo que separa resultado revisado de resultado
+afirmado, e ela acabou de ser atravessada por tres despertares concorrentes sem que ninguem
+lesse a entrega. Enquanto durar, **qualquer tarefa cuja fila de agendas dispare junta fecha
+sozinha**: o custo nao e uma tarefa, e a confiabilidade de todo `concluida` no repositorio.
+
+O que se perde ao nao fazer: `concluida` deixa de significar "revisada". A retrospectiva mede
+tarefa parada, nao tarefa que andou rapido demais — este defeito e invisivel para ela, e so
+apareceu porque o integrador foi conferir se o parecer existia.
+
+O que **nao** e o defeito: nao e agente que morreu (`OP-029`), nem tarefa que nao anda
+(`ATORES_ANTES_DE_ESCALAR`). E tarefa que anda **sem que o trabalho tenha acontecido** — a
+escada girando no vazio.
+
+**Extensao de 2026-08-14 (atestado de rito de T-022, `agente-2`). Segunda instancia
+materializada, e ela mede o que a primeira nao podia: a guarda de existencia proposta abaixo
+NAO teria pego este caso.**
+
+Em `T-022`, o evento 000010 (`2026-08-14T17:25:25.490Z`, `em_conformidade -> concluida`, ator
+`agente-2`) foi escrito pelo proprio `despertar --reservar` do integrador, antes de ele ter
+lido uma linha da entrega; o `motivo` gravado e a string fixa da faixa
+(`despertar.js:49-52`), nao uma medicao. Ate aqui e `T-033` de novo.
+
+A diferenca que importa: em `T-033` **nenhum** parecer de merito existia, entao exigir um
+`avaliacao.revisao_critica` com alvo da tarefa — a *guarda de existencia* da secao seguinte —
+teria recusado a transicao. Em `T-022` o parecer **existe**, esta no lugar certo
+(`outbox/revisao-critica.md`), e o ator e distinto do executor e do integrador: as tres
+condicoes verificaveis de `AGENTS.md` 2.5 estao satisfeitas **na forma**. E o veredito dele e
+`devolver`, com um achado `bloqueante` **aberto** (4 de 8 preparados afirmando falsidade sobre
+a origem, `OP-039`). A escada fechou a tarefa por cima de um parecer que mandava devolver.
+
+Consequencia para o conserto: **a guarda tem de ler o veredito e a severidade, nao a
+existencia do arquivo.** Um parecer com `veredito: devolver`, ou com qualquer achado
+`bloqueante` aberto, deve tornar `em_conformidade -> concluida` inalcancavel — que e
+exatamente o que o papel `revisor-integrador` ja diz por escrito (secao 2: aceitar, devolver
+ou rejeitar; nunca rebaixar) e que a maquina de estados nao executa. Guarda de existencia
+sozinha fecharia `T-033` e continuaria deixando `T-022` passar.
+
+O agravante tambem se repetiu, e agora com dano medido: as **tres** saidas do papel eram
+inalcancaveis quando o integrador comecou a verificar. O atestado existe
+(`research/tarefas/T-022/outbox/parecer-conformidade.md`) e diz **integracao retida**,
+enquanto `estado_operacional: concluida` diz que o rito foi atestado. As duas leituras do
+mesmo fato divergem, e nenhuma ferramenta as compara — a mesma classe
+`divergencia-nao-comparada` desta oportunidade, agora dentro dela. A linhagem que ficou sem
+integrar esta registrada em `OP-045`.
+
+Registro colateral do mesmo evento, medido no atestado e nao decidido por ele: `agente-2` foi
+`montador-contexto` **e** `revisor-integrador` de `T-022`, entao a tarefa teve tres atores e
+nao os quatro que `DESPERTAR.md` 1 afirma. `exigirSeparacao` (`tarefas.js:330-354`) permite,
+porque so barra montador→executor, executor→julgamento e critico→`concluida`. Nao e violacao
+da regra escrita; e a regra escrita ficando aquem do texto do contrato, e quem avaliar esta
+oportunidade deve decidir se as duas devem casar.
+
+## Custo estimado
+
+Baixo em execucao, alto em decisao de desenho.
+
+- **Guarda de existencia** (barato): `exigirSeparacao` passa a exigir, para `concluida`, um
+  documento `avaliacao.revisao_critica` com alvo da tarefa — a funcao `bloqueios()` de
+  `revisao-critica.js` ja varre o repositorio e da o indice pronto. Analogo para
+  `em_conformidade` exigir a entrega. Poucas linhas, e fecha o buraco na porta certa;
+- **Reserva que nao transiciona** (medio, e a decisao de desenho): separar *pegar a ordem* de
+  *entregar o resultado do papel*. Mexe no contrato de `DESPERTAR.md` e nas 7 faixas de
+  `despertar.js`; deve ser reescopado por quem tem essa autoridade, nao emendado de lado;
+- **Saida de `concluida`** (medio, e delicado): hoje nao existe. Sem ela, nenhum conserto
+  alcanca `T-033`. Reabrir estado terminal precisa de regra propria — um estado
+  `reaberta` com motivo obrigatorio, ou uma tarefa nova que cite a fechada — e a escolha e do
+  dono, porque afeta o que "terminal" garante.
+
+Custo de **nao** fechar `T-033` corretamente: a entrega de 35.537 bytes, o bundle de 47
+fontes e as tres propostas ficam sem parecer, e o trabalho ja pago nao conta como avanco.
+
+## Critério de morte
+
+Reproduzir a corrida em tarefa de teste: com uma entrega em `resultado_entregue` e **nenhum**
+`RC-` correspondente, disparar tres `despertar --reservar` seguidos com atores distintos.
+
+- Se a tarefa chegar a `concluida`, o defeito esta vivo;
+- Se a transicao para `concluida` (ou para `em_conformidade`) for **recusada** com erro que
+  nomeia o parecer ausente, o defeito esta fechado.
+
+Falseia a tarefa derivada: se a corrida **nao** reproduzir — isto e, se a escada recusar
+sozinha — entao a causa medida aqui esta errada, o fechamento de `T-033` tem outra origem, e
+a investigacao recomeca pelos eventos.
+
+## Busca de duplicata
+
+Buscadas as 29 oportunidades existentes por `despertar`, `separacao`, `parecer`, `2.5` e
+`concluida`. As proximas, e por que sao outras:
+
+- **`OP-029`** (mesma classe, mesma tarefa): trata de tarefa que **deixa de ser entregue**
+  porque nao ha faixa para `reivindicada`/`executando`. Esta trata de tarefa **entregue rapido
+  demais**, pelas faixas que existem. Sao os dois lados do mesmo `despertar.js`, e nenhuma
+  cobre a outra;
+- **`OP-028`** (`despertar.js` nao entrega oportunidades ao montador): mesmo arquivo, outro
+  ponto — conteudo do bundle, nao transicao de estado;
+- **`OP-020`**, origem de `T-033`: e o objeto cientifico da tarefa (as 13 retratacoes), nao o
+  rito que a fechou.
+
+Nenhuma duplicata. Registro novo.
+
+## Decisão
+
+<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->

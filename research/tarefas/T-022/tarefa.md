@@ -4,14 +4,14 @@ tipo_documento: operacao.tarefa
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tarefa_id: T-022
-estado_operacional: criada
+estado_operacional: concluida
 papel: montador-contexto
 lab: LAB-INFORMACAO-CRIVO-GAPS
 classe: migracao
 prioridade: 5
 isencao_criterio_de_morte: transcricao verbatim: a correcao e o digest da origem conferir na integracao, nao uma medicao que possa falsear hipotese
 criado_em: 2026-08-12T22:28:07.706Z
-atualizado_em: 2026-08-12T22:28:07.706Z
+atualizado_em: 2026-08-14T17:25:25.490Z
 ---
 
 # T-022 — Migrar a linhagem informacao_crivo_gaps

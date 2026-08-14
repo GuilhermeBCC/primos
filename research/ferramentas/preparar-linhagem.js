@@ -50,13 +50,35 @@ const PADROES_DECLARACAO = [
   /^\s*[*_>#\s-]*\**\s*classe de refuta[cç][aã]o\s*\**\s*[:：]/i,
 ];
 
+// Declaracao escrita como CABECALHO, com o valor na linha seguinte — `## Status` e nao
+// `Status:`. Os padroes acima exigem dois-pontos e perdiam essas, e o documento preparado
+// passava a afirmar "o original declara: nada sobre status ou rigor" sobre original que
+// declarava (OP-039). Transcrever de menos e pior que nao transcrever: afirma ausencia.
+const PADROES_CABECALHO = [
+  /^\s{0,3}#{1,6}\s*\**\s*status\s*\**\s*$/i,
+  /^\s{0,3}#{1,6}\s*\**\s*(n[íi]vel de )?rigor\s*\**\s*$/i,
+  /^\s{0,3}#{1,6}\s*\**\s*validade\s*\**\s*$/i,
+  /^\s{0,3}#{1,6}\s*\**\s*classe de refuta[cç][aã]o\s*\**\s*$/i,
+];
+
 const sha256 = (file) => crypto.createHash("sha256").update(fs.readFileSync(file)).digest("hex");
 const rel = (abs) => path.relative(PROJECT_ROOT, abs).replace(/\\/g, "/");
 
 // Transcricao: cita literalmente o que o original declara. Nao interpreta.
 function transcrever(conteudo) {
   const achados = [];
-  for (const linha of conteudo.split(/\r?\n/).slice(0, 80)) {
+  const linhas = conteudo.split(/\r?\n/).slice(0, 80);
+  for (const [i, linha] of linhas.entries()) {
+    // Cabecalho: o rotulo esta nesta linha e o valor na proxima nao vazia.
+    if (PADROES_CABECALHO.some((p) => p.test(linha))) {
+      const valor = linhas.slice(i + 1, i + 4).find((l) => l.trim());
+      if (valor) {
+        const par = `${linha.replace(/^[\s#*_-]+/, "").replace(/\s+$/, "")}: ${valor.replace(/^[\s*_>-]+/, "").trim()}`;
+        if (!achados.includes(par)) achados.push(par);
+      }
+      if (achados.length >= 4) break;
+      continue;
+    }
     if (PADROES_DECLARACAO.some((p) => p.test(linha))) {
       const limpa = linha.replace(/^[\s*_>#-]+/, "").replace(/\s+$/, "");
       if (limpa && !achados.includes(limpa)) achados.push(limpa);
@@ -240,12 +262,23 @@ function aplicar({ outbox, ator }) {
     const corpo = fs.readFileSync(origemNaOutbox, "utf8");
     const origemDecl = (corpo.match(/^> - \*\*origem legada:\*\* `(.+?)`$/m) || [])[1];
     const digestDecl = (corpo.match(/^> - \*\*digest da origem:\*\* `([0-9a-f]+)…`$/m) || [])[1];
+    // O digest COMPLETO vem da linha de propriedade do pendente, nao do documento preparado:
+    // o cabecalho do documento so carrega 16 hex (`digest.slice(0, 16)`), e comparar 64 bits com
+    // `startsWith` era reverificacao de fachada — 2^-64 de colisao e melhor que nada, mas os 256
+    // bits ja estavam ali, parseados por esta mesma ferramenta, e nunca eram olhados (OP-040).
+    const digestPleno = (r.linha.match(/\b([0-9a-f]{64})\b/) || [])[1];
     if (!origemDecl || !digestDecl) throw new Error(`${r.entidade}: documento preparado nao declara origem e digest — nao integravel`);
     const origemAbs = path.join(PROJECT_ROOT, origemDecl);
     if (!fs.existsSync(origemAbs)) throw new Error(`${r.entidade}: origem legada declarada nao existe (${origemDecl})`);
     const digestAgora = sha256(origemAbs);
-    if (!digestAgora.startsWith(digestDecl)) {
-      throw new Error(`${r.entidade}: PROVENIENCIA DIVERGE. O documento declara digest ${digestDecl}… e a origem ${origemDecl} hoje tem ${digestAgora.slice(0, 16)}…. O legado mudou depois da preparacao; integrar registraria proveniencia falsa.`);
+    if (!digestPleno) {
+      throw new Error(`${r.entidade}: a linha de propriedade do pendente nao carrega digest de 64 hex — sem ele a reverificacao seria so o prefixo de 16, e prefixo nao certifica.`);
+    }
+    if (digestAgora !== digestPleno) {
+      throw new Error(`${r.entidade}: PROVENIENCIA DIVERGE. O pendente declara ${digestPleno.slice(0, 16)}… e a origem ${origemDecl} hoje tem ${digestAgora.slice(0, 16)}…. O legado mudou depois da preparacao; integrar registraria proveniencia falsa.`);
+    }
+    if (!digestPleno.startsWith(digestDecl)) {
+      throw new Error(`${r.entidade}: o documento preparado declara ${digestDecl}… e o pendente declara ${digestPleno.slice(0, 16)}…. As duas metades do pedido de integracao discordam entre si.`);
     }
     movimentos.push({ ...r, destino, origemNaOutbox });
   }
@@ -255,8 +288,21 @@ function aplicar({ outbox, ator }) {
   for (const m of movimentos) {
     fs.mkdirSync(path.dirname(m.destino), { recursive: true });
     fs.copyFileSync(m.origemNaOutbox, m.destino);
+    // O `.log.md` nasceu na outbox e `createHistory` derivou `alvo` e `id` DAQUELE caminho —
+    // que deixa de existir quando a tarefa fecha. Copiar sem reescrever deixaria o historico
+    // integrado apontando para um caminho transitorio, e `validateHistories` compara `alvo`
+    // com o arquivo ao lado (OP-047).
     const logOrigem = `${m.origemNaOutbox.slice(0, -3)}.log.md`;
-    if (fs.existsSync(logOrigem)) fs.copyFileSync(logOrigem, `${m.destino.slice(0, -3)}.log.md`);
+    if (fs.existsSync(logOrigem)) {
+      const destinoLog = `${m.destino.slice(0, -3)}.log.md`;
+      const relDestino = rel(m.destino);
+      const slug = path.basename(m.destino, ".md").toLowerCase().replace(/[^a-z0-9]+/g, "-");
+      const texto = fs.readFileSync(logOrigem, "utf8")
+        .replace(/^alvo: .*$/m, `alvo: ${relDestino}`)
+        .replace(/^id: .*$/m, `id: research.historico.${slug}`);
+      fs.mkdirSync(path.dirname(destinoLog), { recursive: true });
+      fs.writeFileSync(destinoLog, texto, "utf8");
+    }
   }
   registrarPropriedade(movimentos.map((m) => m.linha));
   return { integradas: movimentos.length, entidades: movimentos.map((m) => m.entidade), ator };
@@ -306,6 +352,13 @@ function main(argv) {
 
   const itens = fs.readFileSync(path.resolve(opts.lista), "utf8").split(/\r?\n/).filter(Boolean)
     .map((l) => JSON.parse(l)).filter((o) => o.migrar === "sim");
+
+  // Lista multi-populacao prepara documento de lab alheio sob um unico prefixo, em silencio.
+  // A ferramenta filtrava so por `migrar === "sim"` e nunca olhava de onde o item vinha (OP-048).
+  const populacoes = [...new Set(itens.map((i) => String(i.caminho).split("/").slice(0, 3).join("/")))];
+  if (populacoes.length > 1 && opts["aceitar-multi-populacao"] !== "true") {
+    throw new Error(`--lista abrange ${populacoes.length} populacoes distintas (${populacoes.join(", ")}). Preparar tudo sob o prefixo ${prefixo} misturaria labs. Fatie a lista, ou passe --aceitar-multi-populacao true se a mistura for deliberada.`);
+  }
 
   const mapaIds = idsUnicos(prefixo, itens.map((i) => i.caminho));
   // Falha antes de gravar qualquer coisa: uma corrida anterior deixou 4 arquivos

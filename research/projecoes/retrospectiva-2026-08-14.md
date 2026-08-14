@@ -13,12 +13,11 @@ atualizado_em: 2026-08-14
 
 ## Tarefas
 
-- total: **34**
-- `cancelada`: 12
-- `concluida`: 8
-- `criada`: 12
+- total: **41**
+- `cancelada`: 19
+- `concluida`: 13
+- `criada`: 8
 - `falhou`: 1
-- `reivindicada`: 1
 
 ## Falhas — e a distinção que importa
 
@@ -32,8 +31,8 @@ atualizado_em: 2026-08-14
 ## Labs e fila
 
 - labs: 18, abertos 13, sem objeto **16**
-- oportunidades: 29, abertas 6, marcadas para lab 0
-- pareceres bloqueantes: **3**
+- oportunidades: 51, abertas 18, marcadas para lab 0
+- pareceres bloqueantes: **4**
 - transições históricas (válidas quando ocorreram, fora do `NEXT` atual): 8
 
 ## Defeitos vivos, por classe
@@ -45,8 +44,9 @@ atualizado_em: 2026-08-14
 
 | classe | vivos |
 |---|--:|
-| `divergencia-nao-comparada` | 8 |
-| `conclusao-alem-da-amostra` | 1 |
+| `divergencia-nao-comparada` | 14 |
+| `residuo-de-conserto` | 3 |
+| `conclusao-alem-da-amostra` | 2 |
 | `passivo-cientifico` | 1 |
 
 ## Vazão — o fluxo está andando?
@@ -55,21 +55,22 @@ atualizado_em: 2026-08-14
 > estado é a diferença entre transições consecutivas. Espera acumulada mede **gargalo**;
 > parada agora mede **o que está preso**. São perguntas diferentes.
 
-- concluídas: **21**, mediana de **8.5h** e **5** transições da criação ao fim
-- gargalo: **`criada`** com 568.2h somadas em 34 passagens
-- viva parada há mais tempo: **T-021** em `criada` há 28.9h
+- concluídas: **33**, mediana de **25.5h** e **5** transições da criação ao fim
+- gargalo: **`criada`** com 780.1h somadas em 41 passagens
+- viva parada há mais tempo: **T-034** em `criada` há 48.6h
 
 | estado | espera acumulada | passagens | média |
 |---|--:|--:|--:|
-| `criada` | 568.2h | 34 | 16.7h |
-| `resultado_entregue` | 22.4h | 9 | 2.5h |
-| `bloqueada` | 14.5h | 13 | 1.1h |
-| `montando_contexto` | 8.9h | 23 | 0.4h |
-| `reivindicada` | 2.1h | 10 | 0.2h |
-| `contexto_pronto` | 0.9h | 10 | 0.1h |
-| `contexto_pendente` | 0.5h | 23 | 0h |
-| `em_revisao` | 0.2h | 9 | 0h |
-| `executando` | 0.1h | 9 | 0h |
+| `criada` | 780.1h | 41 | 19h |
+| `resultado_entregue` | 33.5h | 14 | 2.4h |
+| `bloqueada` | 14.5h | 20 | 0.7h |
+| `montando_contexto` | 9.2h | 34 | 0.3h |
+| `contexto_pronto` | 2.6h | 14 | 0.2h |
+| `em_conformidade` | 2.6h | 5 | 0.5h |
+| `reivindicada` | 2.3h | 14 | 0.2h |
+| `em_revisao` | 0.9h | 14 | 0.1h |
+| `contexto_pendente` | 0.8h | 34 | 0h |
+| `executando` | 0.4h | 14 | 0h |
 
 ## Achados
 
@@ -79,7 +80,7 @@ atualizado_em: 2026-08-14
 
 ### alta — dono: quem consegue produzir o artefato
 
-3 entidade(s) com parecer bloqueante aberto: C-020, C-043, C-097. Trabalho a jusante segue se apoiando no que esta contestado.
+4 entidade(s) com parecer bloqueante aberto: T-033, C-020, C-043, C-097. Trabalho a jusante segue se apoiando no que esta contestado.
 
 ### media — dono: diretor
 

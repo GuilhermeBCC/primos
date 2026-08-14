@@ -4,14 +4,14 @@ tipo_documento: operacao.tarefa
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tarefa_id: T-026
-estado_operacional: criada
+estado_operacional: cancelada
 papel: montador-contexto
 lab: LAB-GENERALIZACAO-RUIDO-CENTRAL
 classe: migracao
 prioridade: 5
 isencao_criterio_de_morte: transcricao verbatim: a correcao e o digest da origem conferir na integracao, nao uma medicao que possa falsear hipotese
 criado_em: 2026-08-12T22:28:08.201Z
-atualizado_em: 2026-08-12T22:28:08.201Z
+atualizado_em: 2026-08-14T22:51:58.449Z
 ---
 
 # T-026 — Migrar a linhagem generalizacao_ruido_central

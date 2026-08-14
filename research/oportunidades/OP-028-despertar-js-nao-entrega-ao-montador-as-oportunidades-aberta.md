@@ -49,6 +49,16 @@ montador, e a correcao dependera de o dono lembrar de anexa-la ao prompt. Um flu
 funciona quando o humano transporta o achado a mao nao esta fechando o ciclo que
 `melhoria-continua.md` descreve.
 
+**Terceira instancia, medida em 2026-08-14 (parecer de merito de T-022, `agente-1`).**
+`OP-039` foi reservada as **13:57:48Z** e `OP-042` as **15:10:15Z**; o bundle de `T-022` foi
+montado as **15:34Z**. As duas descrevem o defeito da ferramenta que a propria `tarefa.md` de
+T-022 manda usar (`preparar-linhagem.js`), e a segunda registra que o integrador **reteve** a
+integracao da linhagem CES por causa dele. Nenhuma das duas aparece em `bundle/contexto.md`
+nem em `manifesto-montagem.md` (0 ocorrencias de `OP-039` e `OP-042` em ambos), e o executor
+de T-022 reproduziu o mesmo defeito em 4 de 8 documentos sem nunca ter sido informado de que
+ele existia. Diferenca em relacao a `OP-027`: ali faltou ao montador um documento de
+**medicao**; aqui faltou o registro de um **defeito conhecido da ferramenta obrigatoria**.
+
 ## Custo estimado
 
 Baixo em execucao, e a escolha e de escopo, nao de implementacao. A fila ja e legivel

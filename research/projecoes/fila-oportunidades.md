@@ -29,12 +29,8 @@ Total: 52.
 | OP-034 | `defeito` | aberta | T-033 | 2026-08-14 | [[research/oportunidades/OP-034-cabecalho-do-registry-subconta-retratacoes-diz-retracoes-9-c]] |
 | OP-036 | `registro` | aberta | T-033 | 2026-08-14 | [[research/oportunidades/OP-036-allowlist-de-bundle-colide-com-papel-nenhuma-das-10-outboxes]] |
 | OP-038 | `defeito` | aberta | T-033 | 2026-08-14 | [[research/oportunidades/OP-038-t-033-fechada-como-concluida-com-parecer-de-merito-pendente-]] |
-| OP-042 | `defeito` | aberta | T-021 | 2026-08-14 | [[research/oportunidades/OP-042-integracao-da-linhagem-ces-retida-pelo-revisor-integrador-3-]] |
-| OP-045 | `defeito` | aberta | T-022 | 2026-08-14 | [[research/oportunidades/OP-045-integracao-da-linhagem-icg-retida-pelo-revisor-integrador-4-]] |
-| OP-049 | `defeito` | aberta | T-023 | 2026-08-14 | [[research/oportunidades/OP-049-integracao-da-linhagem-lgb-retida-pelo-revisor-integrador-1-]] |
 | OP-050 | `defeito` | aberta | T-024 | 2026-08-14 | [[research/oportunidades/OP-050-campo-motivo-do-inventario-carrega-intencao-de-migracao-parc]] |
 | OP-051 | `defeito` | aberta | T-024 | 2026-08-14 | [[research/oportunidades/OP-051-c-073-confirmado-carrega-dois-expoentes-materialmente-distin]] |
-| OP-052 | `defeito` | aberta | protocolo pulso-da-pesquisa, criado por instrucao do dono em 2026-08-14 | 2026-08-14 | [[research/oportunidades/OP-052-retrospectiva-js-nao-emite-a-secao-pulso-da-pesquisa-que-o-p]] |
 
 ## Aceitas
 
@@ -79,9 +75,13 @@ _vazio._
 | OP-039 | `defeito` | encerrada | T-021 | 2026-08-14 | [[research/oportunidades/OP-039-preparar-linhagem-js-padroes-declaracao-nao-reconhece-status]] |
 | OP-040 | `defeito` | encerrada | T-021 | 2026-08-14 | [[research/oportunidades/OP-040-preparar-linhagem-js-aplicar-gateia-proveniencia-em-prefixo-]] |
 | OP-041 | `defeito` | encerrada | T-021 | 2026-08-14 | [[research/oportunidades/OP-041-gerador-de-tarefas-de-migracao-emite-em-11-11-tarefas-t-021-]] |
+| OP-042 | `defeito` | encerrada | T-021 | 2026-08-14 | [[research/oportunidades/OP-042-integracao-da-linhagem-ces-retida-pelo-revisor-integrador-3-]] |
 | OP-043 | `defeito` | encerrada | T-022 | 2026-08-14 | [[research/oportunidades/OP-043-bundle-instrucoes-md-sai-truncado-da-montagem-347-bytes-cont]] |
 | OP-044 | `defeito` | encerrada | T-022 | 2026-08-14 | [[research/oportunidades/OP-044-preparar-linhagem-transcreve-nada-sobre-status-ou-rigor-em-3]] |
+| OP-045 | `defeito` | encerrada | T-022 | 2026-08-14 | [[research/oportunidades/OP-045-integracao-da-linhagem-icg-retida-pelo-revisor-integrador-4-]] |
 | OP-046 | `defeito` | encerrada | T-023 | 2026-08-14 | [[research/oportunidades/OP-046-montar-contexto-js-section-trunca-as-instrucoes-na-primeira-]] |
 | OP-047 | `defeito` | encerrada | T-023 | 2026-08-14 | [[research/oportunidades/OP-047-historicos-preparados-com-destino-carregam-alvo-id-da-outbox]] |
 | OP-048 | `defeito` | encerrada | T-023 | 2026-08-14 | [[research/oportunidades/OP-048-preparar-linhagem-js-aceita-lista-multi-populacao-sem-reclam]] |
+| OP-049 | `defeito` | encerrada | T-023 | 2026-08-14 | [[research/oportunidades/OP-049-integracao-da-linhagem-lgb-retida-pelo-revisor-integrador-1-]] |
+| OP-052 | `defeito` | encerrada | protocolo pulso-da-pesquisa, criado por instrucao do dono em 2026-08-14 | 2026-08-14 | [[research/oportunidades/OP-052-retrospectiva-js-nao-emite-a-secao-pulso-da-pesquisa-que-o-p]] |
 

@@ -5,7 +5,7 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: divergencia-nao-comparada
-estado: aberta
+estado: encerrada
 origem: protocolo pulso-da-pesquisa, criado por instrucao do dono em 2026-08-14
 criado_em: 2026-08-14
 atualizado_em: 2026-08-14
@@ -51,4 +51,10 @@ trata de medir progresso científico. As retrospectivas existentes
 
 ## Decisão
 
-<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+**Encerrada — 2026-08-14, por decisão direta do dono**, que ordenou a implementação na
+mesma sessão em que o protocolo nasceu (o dono é fonte e entra na frente da fila,
+`planejador.md` §4). O critério de morte da tarefa derivada foi atendido sem tarefa:
+`retrospectiva.js` emite `## Pulso da pesquisa` com as cinco medidas do §2, cada uma com
+fonte, e a marca legível por máquina que a regra do vazio usa para contar pulsos
+consecutivos. Verificação: `retrospectiva-2026-08-14.md` regenerada com a seção; testes
+`operacao.test.js` 32/32; `research:preflight` PASSOU.

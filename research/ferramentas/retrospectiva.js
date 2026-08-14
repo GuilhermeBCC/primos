@@ -5,7 +5,7 @@
 // estado_documental: ativo
 // autoria: Guilherme Farias Lima
 // criado_em: 2026-08-12
-// atualizado_em: 2026-08-12
+// atualizado_em: 2026-08-14
 "use strict";
 
 // Mede o proprio fluxo. E a peca que separa um sistema que RODA de um que MELHORA: sem ela,
@@ -25,6 +25,11 @@
 //
 // Ela NAO conserta nada. Mede, e registra oportunidade quando o padrao passa do limiar —
 // consertar e de quem tem o papel.
+//
+// Desde 2026-08-14 ela tambem emite o PULSO DA PESQUISA (protocolo pulso-da-pesquisa.md):
+// o fluxo e meio, e um sistema pode passar em toda medida de fluxo enquanto zera a ciencia.
+// O pulso mede o fim — hipoteses testadas, movimento epistemologico, labs vivos — e a regra
+// do vazio do protocolo dispara por ele.
 
 const fs = require("node:fs");
 const path = require("node:path");
@@ -129,6 +134,103 @@ function mediana(valores) {
   return v.length % 2 ? v[m] : Math.round(((v[m - 1] + v[m]) / 2) * 10) / 10;
 }
 
+const DIA = 24 * HORA;
+
+// Pulso da pesquisa (pulso-da-pesquisa.md). O periodo e "desde o pulso anterior", e o pulso
+// anterior vive na propria projecao: a marca legivel por maquina no rodape da secao. Sem
+// marca no anterior — primeiro pulso, ou retrospectiva pre-pulso — a regra do vazio nao tem
+// como contar dois consecutivos, e nao dispara. Isso e deliberado: a regra exige DOIS zeros
+// MEDIDOS, e zero nao-medido nao e zero.
+function pulsoAnterior(hoje) {
+  const dir = path.join(PROJECT_ROOT, "research", "projecoes");
+  if (!fs.existsSync(dir)) return null;
+  const datas = fs.readdirSync(dir)
+    .map((n) => n.match(/^retrospectiva-(\d{4}-\d{2}-\d{2})\.md$/))
+    .filter(Boolean).map((x) => x[1]).filter((d) => d < hoje).sort();
+  if (!datas.length) return null;
+  let hipoteses = null;
+  try {
+    const marca = fs.readFileSync(path.join(dir, `retrospectiva-${datas.at(-1)}.md`), "utf8")
+      .match(/<!-- pulso hipoteses_testadas=(\d+)/);
+    if (marca) hipoteses = Number(marca[1]);
+  } catch { /* projecao ilegivel: validar.js reporta */ }
+  return { data: datas.at(-1), hipoteses };
+}
+
+function medirPulso(root, tarefas, oportunidades, agora, hoje) {
+  const anterior = pulsoAnterior(hoje);
+  const inicio = anterior ? Date.parse(anterior.data) : null;
+
+  const noPeriodo = (t) => {
+    if (inicio === null) return true; // primeiro pulso: o periodo e toda a historia, e a projecao declara
+    const ev = eventosDe(root, t.id);
+    const ultimo = ev.length ? Date.parse(ev.at(-1).at) : NaN;
+    return Number.isFinite(ultimo) && ultimo >= inicio;
+  };
+
+  const terminais = tarefas.filter((t) => TERMINAIS.has(t.status) && noPeriodo(t));
+  const porClasse = {};
+  for (const t of terminais) {
+    const k = t.classe || "sem_classe";
+    porClasse[k] = (porClasse[k] || 0) + 1;
+  }
+
+  // Hipotese testada: tarefa de classe `pesquisa` terminal que respondeu a propria pergunta —
+  // concluida, ou falhou PELO criterio de morte. Resultado negativo e resultado; `cancelada`
+  // e ma formulacao nao respondem nada.
+  const hipoteses = terminais.filter((t) => {
+    if (t.classe !== "pesquisa") return false;
+    if (t.status === "concluida") return true;
+    if (t.status !== "falhou") return false;
+    const ev = eventosDe(root, t.id).filter((e) => e.payload?.estado_destino === "falhou").at(-1);
+    return ev?.payload?.por_criterio_de_morte === "sim";
+  });
+
+  // Movimento epistemologico: cada linha de propriedade.log.md e um lote registrado de
+  // mudanca de fase ou estado. Conta-se o registro; intencao sem registro nao conta.
+  const movimentos = [];
+  try {
+    const txt = fs.readFileSync(path.join(PROJECT_ROOT, "research", "migracao", "propriedade.log.md"), "utf8");
+    for (const linha of txt.split("\n")) {
+      const c = linha.split("|").map((x) => x.trim());
+      if (c.length < 8 || !/^\d+$/.test(c[1]) || !/^\d{4}-\d{2}-\d{2}$/.test(c[2])) continue;
+      if (inicio !== null && Date.parse(c[2]) < inicio) continue;
+      movimentos.push({ data: c[2], tipo: c[5] });
+    }
+  } catch { /* sem manifesto de propriedade: nada a contar */ }
+
+  // Atividade de lab: a ultima entrada datada do lab.log.md. Arquivo mexido sem entrada de
+  // historico nao conta — mudanca sem historico ja e defeito por outro protocolo.
+  const labs = lerLabs();
+  const ativos = labs.filter((l) => {
+    try {
+      const txt = fs.readFileSync(path.join(PROJECT_ROOT, l.arquivo.replace(/lab\.md$/, "lab.log.md")), "utf8");
+      const datas = [...txt.matchAll(/^\|\s*\d+\s*\|\s*(\d{4}-\d{2}-\d{2})\s*\|/gm)].map((x) => x[1]);
+      return datas.length > 0 && (inicio === null || Date.parse(datas.at(-1)) >= inicio);
+    } catch { return false; }
+  });
+
+  const pesquisaOPs = oportunidades.filter((o) => o.tipo === "pesquisa");
+  const abertas = pesquisaOPs.filter((o) => o.estado === "aberta");
+  const idades = abertas
+    .map((o) => (o.criado_em ? Math.round((agora - Date.parse(o.criado_em)) / DIA) : null))
+    .filter((x) => Number.isFinite(x));
+
+  return {
+    periodo: { inicio: anterior ? anterior.data : null, fim: hoje },
+    hipoteses_testadas: hipoteses.map((t) => ({ id: t.id, status: t.status })),
+    terminais_por_classe: Object.entries(porClasse).sort((a, b) => b[1] - a[1]).map(([classe, n]) => ({ classe, n })),
+    movimentos_epistemologicos: movimentos.length,
+    labs_ativos: { n: ativos.length, total: labs.length, ids: ativos.map((l) => l.id) },
+    oportunidades_pesquisa: {
+      abertas: abertas.length,
+      aceitas: pesquisaOPs.filter((o) => o.estado === "aceita" || o.estado === "em_tarefa").length,
+      idade_mediana_dias: mediana(idades),
+    },
+    hipoteses_pulso_anterior: anterior ? anterior.hipoteses : null,
+  };
+}
+
 function medir(options = {}) {
   const root = options.root || RAIZ_TAREFAS;
   const agora = options.agora ? Date.parse(options.agora) : Date.now();
@@ -173,13 +275,15 @@ function medir(options = {}) {
       if (a.endsWith(".log.md")) continue;
       try {
         const m = parseMarkdownFile(a).metadata || {};
-        if (m.tipo_documento === "investigacao.oportunidade") oportunidades.push({ id: String(m.id), estado: String(m.estado), tipo: String(m.tipo || ""), classe: m.classe_defeito ? String(m.classe_defeito) : null, destino: m.destino ? String(m.destino) : "tarefa" });
+        if (m.tipo_documento === "investigacao.oportunidade") oportunidades.push({ id: String(m.id), estado: String(m.estado), tipo: String(m.tipo || ""), classe: m.classe_defeito ? String(m.classe_defeito) : null, destino: m.destino ? String(m.destino) : "tarefa", criado_em: m.criado_em ? String(m.criado_em) : null });
       } catch { /* ignorado: validar.js ja reporta arquivo ilegivel */ }
     }
   }
 
+  const hoje = dataLocal();
   return {
-    data: dataLocal(),
+    data: hoje,
+    pulso: medirPulso(root, tarefas, oportunidades, agora, hoje),
     tarefas: { total: tarefas.length, porEstado },
     falhas: {
       total: falhas.length,
@@ -263,6 +367,22 @@ function achados(m) {
       texto: `${m.oportunidades.para_lab} oportunidade(s) marcada(s) para virar lab e ainda sem lab.`,
     });
   }
+  // Regra do vazio (pulso-da-pesquisa.md §3): dois pulsos consecutivos MEDIDOS com zero
+  // hipotese testada tem consequencia automatica na ordem do planejador, e o achado e o que
+  // a declara em vigor. Um zero so, ou zero contra anterior nao-medido, nao dispara.
+  const p = m.pulso;
+  if (p && p.hipoteses_testadas.length === 0 && p.hipoteses_pulso_anterior === 0) {
+    saida.push({
+      chave: "regra-do-vazio", tipo: "defeito", severidade: "alta", dono: "planejador",
+      texto: `Dois pulsos consecutivos com ZERO hipotese testada (ate ${p.periodo.fim}). A regra do vazio esta EM VIGOR: oportunidade de pesquisa com artefato pronto passa a frente de defeito de rastreabilidade na ordem de escolha, ate um pulso registrar ao menos uma hipotese testada (planejador.md secao 4). O rito esta andando e a ciencia nao.`,
+    });
+  }
+  if (p && p.hipoteses_testadas.length === 0 && p.oportunidades_pesquisa.abertas === 0) {
+    saida.push({
+      chave: "funil-de-pesquisa-seco", tipo: "defeito", severidade: "alta", dono: "curador e diretor",
+      texto: `Zero hipoteses testadas no periodo E zero oportunidades de pesquisa abertas na fila. Nao ha o que o planejador aceite para reverter o quadro: o funil de ideias secou, que o protocolo pulso-da-pesquisa.md secao 3 registra como o achado pior que o vazio simples.`,
+    });
+  }
   return saida;
 }
 
@@ -320,7 +440,23 @@ function renderizar(m, a) {
     "",
     `# Retrospectiva do fluxo — ${m.data}`,
     "",
-    "> GERADO por `research/ferramentas/retrospectiva.js`. Mede o fluxo, não a pesquisa.",
+    "> GERADO por `research/ferramentas/retrospectiva.js`. Mede o fluxo e, na seção",
+    "> `## Pulso da pesquisa`, o fim que o fluxo serve.",
+    "",
+    "## Pulso da pesquisa",
+    "",
+    "> Par da retrospectiva (`research/governanca/protocolos/pulso-da-pesquisa.md`): mede a",
+    "> **pesquisa**, não o fluxo. Resultado negativo conta como progresso; o que se acusa aqui",
+    "> é hipótese **não testada**, nunca hipótese que caiu.",
+    "",
+    `- período: ${m.pulso.periodo.inicio ? `de **${m.pulso.periodo.inicio}** (pulso anterior)` : "**toda a história** (primeiro pulso)"} até **${m.pulso.periodo.fim}**`,
+    `- **hipóteses testadas: ${m.pulso.hipoteses_testadas.length}**${m.pulso.hipoteses_testadas.length ? ` — ${m.pulso.hipoteses_testadas.map((h) => `${h.id} (\`${h.status}\`)`).join(", ")}` : ""} — fonte: eventos das tarefas de classe \`pesquisa\` terminais que responderam à própria pergunta (\`falhou\` só conta pelo critério de morte)`,
+    `- tarefas terminais no período, por classe: ${m.pulso.terminais_por_classe.map((c) => `\`${c.classe}\` ${c.n}`).join(", ") || "_nenhuma_"} — fonte: campo \`classe\` de \`tarefa.md\``,
+    `- movimentos de fase/estado epistemológico: **${m.pulso.movimentos_epistemologicos}** lote(s) registrado(s) — fonte: \`research/migracao/propriedade.log.md\``,
+    `- labs com atividade registrada: **${m.pulso.labs_ativos.n}** de ${m.pulso.labs_ativos.total}${m.pulso.labs_ativos.n ? ` — ${m.pulso.labs_ativos.ids.join(", ")}` : ""} — fonte: última entrada datada de cada \`lab.log.md\``,
+    `- oportunidades de pesquisa: abertas **${m.pulso.oportunidades_pesquisa.abertas}**${m.pulso.oportunidades_pesquisa.idade_mediana_dias != null ? ` (idade mediana ${m.pulso.oportunidades_pesquisa.idade_mediana_dias} dia(s))` : ""}, aceitas/em tarefa ${m.pulso.oportunidades_pesquisa.aceitas} — fonte: front matter em \`research/oportunidades/\``,
+    "",
+    `<!-- pulso hipoteses_testadas=${m.pulso.hipoteses_testadas.length} periodo=${m.pulso.periodo.inicio || "inicio"}..${m.pulso.periodo.fim} -->`,
     "",
     "## Tarefas",
     "",
@@ -406,4 +542,4 @@ if (require.main === module) {
   catch (e) { console.error(`[RETROSPECTIVA] ${e.message}`); process.exitCode = 1; }
 }
 
-module.exports = { LIMIARES, achados, emitir, medir, medirVazao, renderizar };
+module.exports = { LIMIARES, achados, emitir, medir, medirPulso, medirVazao, renderizar };

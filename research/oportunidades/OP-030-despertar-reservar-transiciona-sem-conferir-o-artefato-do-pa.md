@@ -5,7 +5,7 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: divergencia-nao-comparada
-estado: aberta
+estado: encerrada
 origem: T-033, atestado de rito de agente-3 em 14/ago
 criado_em: 2026-08-14
 atualizado_em: 2026-08-14
@@ -112,6 +112,44 @@ porque so barra montador→executor, executor→julgamento e critico→`concluid
 da regra escrita; e a regra escrita ficando aquem do texto do contrato, e quem avaliar esta
 oportunidade deve decidir se as duas devem casar.
 
+**Extensao de 2026-08-14 (atestado de rito de T-024, `agente-1`). Terceira instancia, e ela
+mede o caso feliz: mesmo quando a conformidade PASSA, o veredito do integrador nao tem onde
+ser gravado.**
+
+Em `T-024` as tres condicoes verificaveis de `AGENTS.md` 2.5 estao satisfeitas de fato, e nao
+so na forma: o parecer de merito `REV-T-024` existe, e de `agente-3` (distinto do executor
+`agente-2` e de mim), o veredito e *sustenta-se*, e ha **0 achado bloqueante**. A verificacao
+de rito percorreu os 9 itens do papel e nenhum reprovou. Nada foi fechado por engano.
+
+O que a instancia mede a mais: **a transicao de fechamento e inalcancavel para quem fecha.**
+
+    node research/ferramentas/tarefas.js transition --id T-024 --status concluida --ator agente-1
+    [INVALID_TRANSITION] concluida -> concluida nao permitido.
+
+O evento 000010 (`2026-08-14T23:05:36.282Z`, `em_conformidade -> concluida`) foi escrito pelo
+proprio `despertar --reservar`, e o `motivo` que ele carrega e a string fixa da faixa
+(`despertar.js:49-52`). Como `concluida` e terminal (`tarefas.js:32`), a transicao que o papel
+`revisor-integrador` descreve como **o** ato dele — `em_conformidade -> concluida`, com
+`--reason` medida — ja foi consumida por um efeito colateral da reserva, e a segunda chamada e
+recusada. O atestado nao cabe em lugar nenhum da cadeia de eventos: virou arquivo
+(`research/tarefas/T-024/outbox/parecer-conformidade.md`), como em `T-021`, `T-022` e `T-023`.
+
+Consequencia que as duas instancias anteriores nao expuseram, porque nelas a integracao foi
+**retida** e o dano ja aparecia no resultado: aqui a integracao foi **aplicada**, e mesmo assim
+quem ler so os eventos de `T-024` ve (a) uma tarefa fechada cujo unico registro de fechamento e
+uma string generica de agenda, e (b) as duas entidades entrando em `research/linhagens/kum/` e
+em `propriedade.md` **depois** do estado dizer `concluida`. A ordem real dos atos — verificar,
+integrar, atestar — fica invisivel, e a ordem aparente esta invertida.
+
+Isso amplia o conserto proposto abaixo por um lado que nao era obvio: nao basta **barrar** a
+transicao indevida. Enquanto a reserva consumir a transicao, **nenhum** integrador consegue
+gravar veredito no evento, nem o que aceita nem o que retem. A separacao *pegar a ordem* x
+*entregar o resultado do papel* (segundo item do custo) deixa de ser so a correcao elegante e
+passa a ser a unica que devolve a cadeia de eventos a funcao de registro.
+
+O agravante colateral de `T-022` repetiu-se identico: `agente-1` foi `montador-contexto`
+(eventos 000002-000004) **e** `revisor-integrador` de `T-024`. Tres atores, nao quatro.
+
 ## Custo estimado
 
 Baixo em execucao, alto em decisao de desenho.
@@ -162,4 +200,39 @@ Nenhuma duplicata. Registro novo.
 
 ## Decisão
 
-<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+**Consertada em 2026-08-14, nos dois lados.**
+
+O diagnóstico desta oportunidade estava certo e era metade do problema. `--reservar`
+transicionava sem conferir artefato, mas tirar só a transição deixaria a porta aberta a
+quem chamasse `tarefas.js transition` direto. Os dois lados foram fechados:
+
+**Lado do despacho** (`despertar.js`). As duas faixas de *veredito* passaram a
+`proximo: null`:
+
+| faixa | antes | agora |
+|---|---|---|
+| `resultado_entregue` | → `em_revisao` | → `em_revisao` (inalterada) |
+| `em_revisao` | → `em_conformidade` | **não transiciona** |
+| `em_conformidade` | → `concluida` | **não transiciona** |
+
+A primeira ficou como estava de propósito: `em_revisao` diz que a revisão **começou**, e
+começar é exatamente o que reservar significa. As outras duas diziam que o julgamento
+**terminou**, e ali reservar virava julgar.
+
+**Lado da transição** (`tarefas.js`, portas 4 e 5). `em_conformidade` exige que exista
+parecer `avaliacao.revisao_critica` com `alvo_entidade` da tarefa (`PARECER_AUSENTE`), e
+parecer aberto e bloqueante barra tanto `em_conformidade` quanto `concluida`
+(`PARECER_BLOQUEANTE_ABERTO`) — a mesma regra que `validar.js` já aplicava a entidade em
+`propriedade.md`.
+
+**Por que a separação de atores não bastava.** Ela responde *quem*, e respondia bem: os
+três atores de `T-033` eram distintos e nenhuma guarda foi violada. Ela não responde *o
+que foi feito*, e para um degrau de veredito a resposta tem de ser um artefato.
+
+**Travado por três testes**, sendo o último a rodada reproduzida: `entregar` seguido de
+três `despertar --reservar` de três atores agora termina em `em_revisao`, e não em
+`concluida`.
+
+Um parecer de lote conta para as tarefas da faixa que nomeia — `REVISAO-T008-T015.md`
+tem alvo `T-008..T-015` e é o único parecer de oito tarefas. Sem essa faixa a porta 4
+pediria parecer que já fora escrito.

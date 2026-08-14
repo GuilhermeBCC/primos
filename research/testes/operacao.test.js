@@ -25,6 +25,17 @@ const { PENDENTE, aplicar, escreverPendente, lerPendente } = require("../ferrame
 
 const PROJECT_ROOT = path.resolve(__dirname, "..", "..");
 
+// Um parecer minimo, no formato que `revisao-critica.js` grava. As portas 4 e 5 de
+// `transitionTask` leem `alvo_entidade`, `estado` e `severidade`; o resto e cerimonia.
+// Escrito na pasta VARRIDA — a mae da raiz das tarefas —, que e onde a porta procura.
+function escreverParecer(raizVarrida, alvo, { severidade = "menor", estado = "aberta" } = {}) {
+  const destino = path.join(raizVarrida, "revisoes");
+  fs.mkdirSync(destino, { recursive: true });
+  const arquivo = path.join(destino, `RC-${alvo}-${severidade}.md`);
+  fs.writeFileSync(arquivo, `---\nid: RC-${alvo}\ntipo_documento: avaliacao.revisao_critica\nestado_documental: ativo\nautoria: Guilherme Farias Lima\nalvo_entidade: ${alvo}\nseveridade: ${severidade}\nestado: ${estado}\n---\n\n# Parecer de teste\n`);
+  return arquivo;
+}
+
 function temporaryRoot(t) {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), "research-operacao-"));
   t.after(() => { assert.ok(path.resolve(root).startsWith(path.resolve(os.tmpdir()))); fs.rmSync(root, { recursive: true, force: true }); });
@@ -74,6 +85,8 @@ test("tarefa cria estrutura completa e percorre apenas o plano operacional exato
   await transitionTask(tasks, "T-001", "resultado_entregue", { claimToken, ator: "executor-teste" });
   // A partir daqui o ator muda: quem entregou nao revisa.
   await transitionTask(tasks, "T-001", "em_revisao", { ator: "critico-teste" });
+  // O parecer e o que faz `em_conformidade` significar algo: sem ele a porta 4 recusa.
+  escreverParecer(root, "T-001");
   // Terceiro ator: merito e rito sao eixos independentes, e o integrador e o segundo voto.
   await transitionTask(tasks, "T-001", "em_conformidade", { reason: "Merito julgado.", ator: "critico-teste" });
   await transitionTask(tasks, "T-001", "concluida", { reason: "Conformidade atestada.", ator: "integrador-teste" });
@@ -221,6 +234,7 @@ test("separacao executor/critico: quem entrega nao revisa", async () => {
     );
     // Ator distinto passa, e a proibicao segue valendo ate o estado terminal.
     await transitionTask(root, "T-900", "em_revisao", { reason: "revisao por outro ator", ator: "agente-b" });
+    escreverParecer(raiz, "T-900");
     await transitionTask(root, "T-900", "em_conformidade", { reason: "merito julgado", ator: "agente-b" });
 
     // O executor tampouco atesta a conformidade do que produziu.
@@ -278,6 +292,7 @@ test("despertar prioriza revisao pendente, e recusa devolve-la a quem entregou",
 
     // Com merito julgado, o despertar chama o INTEGRADOR — e recusa devolve-lo ao critico.
     await transitionTask(root, "T-911", "em_revisao", { reason: "m", ator: "agente-b" });
+    escreverParecer(raiz, "T-911");
     await transitionTask(root, "T-911", "em_conformidade", { reason: "m", ator: "agente-b" });
     r = await despertar({ root, ator: "agente-c" });
     assert.equal(r.ordem.tarefa, "T-911");
@@ -681,4 +696,82 @@ test("section do bundle nao trunca instrucao multilinha", () => {
   assert.ok(captura, "a regex casa a secao");
   assert.match(captura[1], /terceira/, "a ultima linha da secao tem de sobreviver ao corte");
   assert.doesNotMatch(captura[1], /## Arquivos/, "e a secao seguinte nao pode vazar para dentro");
+});
+
+test("portas 4 e 5: em_conformidade exige parecer, e parecer bloqueante barra o degrau", async () => {
+  const raiz = fs.mkdtempSync(path.join(os.tmpdir(), "research-portao-"));
+  const root = path.join(raiz, "tarefas");
+  fs.mkdirSync(root, { recursive: true });
+  try {
+    await entregar(root, "T-950", "Tarefa de teste do portao de julgamento", "agente-a");
+    await transitionTask(root, "T-950", "em_revisao", { reason: "revisao aberta", ator: "agente-b" });
+
+    // Porta 4 — sem parecer, `em_conformidade` e declaracao sem lastro. Era assim que T-033
+    // andou tres degraus em 2,917 segundos: cada `--reservar` avancava um, e ninguem escrevia.
+    await assert.rejects(
+      () => transitionTask(root, "T-950", "em_conformidade", { reason: "merito julgado", ator: "agente-b" }),
+      (e) => e.code === "PARECER_AUSENTE",
+    );
+
+    // Porta 5 — parecer bloqueante aberto barra o degrau mesmo existindo. Merito reprovado
+    // nao e merito julgado a favor, e a saida para ele e `bloqueada`, nao `em_conformidade`.
+    const bloqueante = escreverParecer(raiz, "T-950", { severidade: "bloqueante" });
+    await assert.rejects(
+      () => transitionTask(root, "T-950", "em_conformidade", { reason: "merito julgado", ator: "agente-b" }),
+      (e) => e.code === "PARECER_BLOQUEANTE_ABERTO",
+    );
+
+    // Resolver o parecer abre o degrau. Levantar o bloqueio e fecha-lo, nao contorna-lo.
+    fs.writeFileSync(bloqueante, fs.readFileSync(bloqueante, "utf8").replace("estado: aberta", "estado: resolvida"));
+    await transitionTask(root, "T-950", "em_conformidade", { reason: "merito julgado", ator: "agente-b" });
+
+    // E um parecer bloqueante que aparece DEPOIS ainda barra o terminal — foi exatamente a
+    // ordem dos fatos em T-033, onde o parecer chegou 13 minutos apos `concluida`.
+    escreverParecer(raiz, "T-950", { severidade: "bloqueante" });
+    await assert.rejects(
+      () => transitionTask(root, "T-950", "concluida", { reason: "atesto", ator: "agente-c" }),
+      (e) => e.code === "PARECER_BLOQUEANTE_ABERTO",
+    );
+  } finally {
+    fs.rmSync(raiz, { recursive: true, force: true });
+  }
+});
+
+test("parecer de lote cobre as tarefas da faixa que nomeia", () => {
+  const { alvoCobre } = require("../ferramentas/revisao-critica.js");
+  // `REVISAO-T008-T015.md` tem alvo `T-008..T-015` e e o unico parecer de oito tarefas.
+  for (const id of ["T-008", "T-010", "T-015"]) assert.ok(alvoCobre("T-008..T-015", id), id);
+  for (const id of ["T-007", "T-016", "C-010"]) assert.ok(!alvoCobre("T-008..T-015", id), id);
+  assert.ok(alvoCobre("C-043", "C-043"));
+  assert.ok(!alvoCobre("C-043", "C-044"));
+  // Faixa mal formada nao cobre nada, em vez de cobrir tudo.
+  assert.ok(!alvoCobre("..", "T-001"));
+  assert.ok(!alvoCobre("T-008..", "T-010"));
+});
+
+test("tres despertares seguidos nao levam a tarefa da entrega ao terminal", async () => {
+  const raiz = fs.mkdtempSync(path.join(os.tmpdir(), "research-rodada-"));
+  const root = path.join(raiz, "tarefas");
+  fs.mkdirSync(root, { recursive: true });
+  try {
+    await entregar(root, "T-960", "Tarefa de teste da rodada simultanea", "agente-a");
+
+    // A rodada de 14/ago, reproduzida: tres agendas, tres atores, um `--reservar` cada, e
+    // nenhum trabalho entre eles. Assim T-033 foi de `resultado_entregue` a `concluida` em
+    // 2,917 segundos — cada reserva avancava um degrau, e a separacao de atores, satisfeita,
+    // nada dizia sobre o que fora feito.
+    const estados = [];
+    for (const ator of ["agente-b", "agente-c", "agente-d"]) {
+      await despertar({ root, ator, reservar: true });
+      estados.push(readTask(root, "T-960").state.status);
+    }
+
+    // A primeira reserva ainda avanca — `em_revisao` diz que a revisao COMECOU, e comecar e
+    // exatamente o que reservar significa. As duas seguintes nao movem nada: sao os degraus
+    // de veredito, e veredito exige artefato.
+    assert.deepEqual(estados, ["em_revisao", "em_revisao", "em_revisao"]);
+    assert.equal(readTask(root, "T-960").state.status, "em_revisao");
+  } finally {
+    fs.rmSync(raiz, { recursive: true, force: true });
+  }
 });

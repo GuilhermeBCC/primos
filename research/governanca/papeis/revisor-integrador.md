@@ -4,7 +4,7 @@ tipo_documento: governanca.papel
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 criado_em: 2026-08-04
-atualizado_em: 2026-08-10
+atualizado_em: 2026-08-14
 ---
 
 # Papel: revisor-integrador
@@ -98,7 +98,7 @@ Sem o pacote, o resultado permanece **exploração**. Isso não é devolução, 
 | R0 | nota, histórico |
 | R1 | artefato de trabalho na tarefa |
 | R2 | proposta, em estado de rascunho |
-| **R3** | **superfície canônica**, via proposta aprovada pelo dono |
+| **R3** | **superfície canônica**, via a barra de `AGENTS.md` §2.5 |
 | R4 | canônica + publicação |
 
 R3 exige reprodução: 2+ escalas, **ou** 3+ configurações, **ou** método alternativo
@@ -108,13 +108,12 @@ exceto identidade matemática com erro exatamente zero.
 É proibido integrar R0/R1/R2 na superfície canônica, mesmo com red team completo. Ao
 propor, declare o rigor alcançado e **por que** não atingiu R3, se for o caso.
 
-## 6. Aprovação do dono é gate, e não tem atalho
+## 6. A barra é o gate, e não tem atalho
 
-Nenhuma adição ou retratação entra na superfície canônica sem **aprovação explícita do
-dono** para aquela proposta específica. Aprovação automática de artefato por política do
-sistema **não substitui** a humana — são processos independentes.
-
-O agente propõe, o dono dispõe: proposta primeiro, aprovação depois, enação por último.
+Nenhuma adição ou retratação entra na superfície canônica sem a barra de `AGENTS.md` §2.5
+**completa**. O dono não aprova proposta nenhuma (`DEC-004`): ele veta, a qualquer momento
+e sem justificar, e nada espera por ele. Nenhuma aprovação — humana ou automática —
+substitui as quatro condições.
 
 ## 7. Uma transição, idempotente
 
@@ -126,7 +125,8 @@ Antes de integrar, tenha lease exclusiva sobre a entidade. Expiração de lease 
 autoriza sobrescrever: exige reverificar o estado canônico.
 
 Decisões válidas: `accept_delivery`, `reject_formal`, `reject_operational`,
-`record_scientific_failure`, `return_for_formal_fix`, `escalate_to_owner`.
+`record_scientific_failure`, `return_for_formal_fix`. (`escalate_to_owner` deixou de
+existir com `DEC-004` — ver §2.)
 
 ## 8. Projeção nunca é fonte
 

@@ -30,21 +30,78 @@ const ESTADOS = new Set(["aberta", "resolvida", "retirada"]);
 const slug = (texto, tamanho = 60) => texto.normalize("NFD").replace(/[̀-ͯ]/g, "")
   .toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, tamanho);
 
-// Um parecer so bloqueia enquanto esta aberto E e bloqueante. `maior` e `menor` sao
-// registro: entram na projecao e na retrospectiva, nao na porta.
-function bloqueios(projectRoot = PROJECT_ROOT) {
-  const raiz = path.join(projectRoot, "research");
-  const abertos = new Map();
+// Varredura unica dos pareceres do repositorio. `bloqueios` e `pareceresDe` liam a mesma
+// coisa com filtros diferentes, e a segunda nasceu depois — em vez de duplicar o `exclude`
+// (esquecer `outbox` ali faria rascunho de parecer dentro da outbox valer como parecer), as
+// duas passaram a chamar isto.
+function varrerPareceres(raiz, base) {
+  const achados = [];
   for (const arquivo of listMarkdownFiles(raiz, { exclude: ["projecoes", "bundle", "lease", "outbox", "linhagens"] })) {
     let parsed;
     try { parsed = parseMarkdownFile(arquivo); } catch { continue; }
     const meta = parsed.metadata || {};
     if (meta.tipo_documento !== "avaliacao.revisao_critica") continue;
-    if (meta.estado !== "aberta" || meta.severidade !== "bloqueante") continue;
     const alvo = String(meta.alvo_entidade || "").trim();
     if (!alvo) continue;
-    if (!abertos.has(alvo)) abertos.set(alvo, []);
-    abertos.get(alvo).push({ id: meta.id, arquivo: path.relative(projectRoot, arquivo).split(path.sep).join("/") });
+    achados.push({
+      id: meta.id, alvo, estado: meta.estado, severidade: meta.severidade, ator: meta.ator,
+      arquivo: path.relative(base, arquivo).split(path.sep).join("/"),
+    });
+  }
+  return achados;
+}
+
+// `REVISAO-T008-T015.md` tem alvo `T-008..T-015` e vale para as oito tarefas que nomeia. Sem
+// esta faixa, um parecer de lote nao contaria para nenhuma delas, e a porta em `tarefas.js`
+// pediria parecer que ja fora escrito.
+//
+// Sem regex de proposito: a faixa carrega prefixo e numero, e escrever isso como padrao com
+// retrovisor ja custou um bug de escape neste projeto. Fatiar digito do fim e legivel.
+function partirId(texto) {
+  const t = String(texto).trim();
+  let corte = t.length;
+  while (corte > 0 && t[corte - 1] >= "0" && t[corte - 1] <= "9") corte -= 1;
+  if (corte === t.length || corte === 0) return null;
+  return { prefixo: t.slice(0, corte), numero: Number(t.slice(corte)) };
+}
+
+function alvoCobre(alvo, id) {
+  const a = String(alvo || "").trim(), alvoId = String(id || "").trim();
+  if (!a || !alvoId) return false;
+  if (a === alvoId) return true;
+  const corte = a.indexOf("..");
+  if (corte < 0) return false;
+  const de = partirId(a.slice(0, corte)), ate = partirId(a.slice(corte + 2)), quem = partirId(alvoId);
+  if (!de || !ate || !quem) return false;
+  if (ate.prefixo !== de.prefixo || quem.prefixo !== de.prefixo) return false;
+  return quem.numero >= de.numero && quem.numero <= ate.numero;
+}
+
+// Todos os pareceres que apontam para `alvo`, em qualquer estado e severidade — inclusive os
+// de lote que o cobrem por faixa. Quem chama decide o que fazer com estado e severidade.
+function pareceresDe(projectRoot, alvo) {
+  return pareceresEm(path.join(projectRoot, "research"), alvo, projectRoot);
+}
+
+// A variante que recebe a pasta varrida existe porque `tarefas.js` so conhece a raiz das
+// TAREFAS, e subir dois niveis dali para adivinhar a raiz do projeto acerta em producao e
+// erra em teste — onde o root temporario e `<tmp>/tarefas`, e o avo e o proprio tmpdir.
+// Varrer o tmpdir inteiro atras de parecer seria lento e, pior, encontraria parecer de
+// outra suite. `path.resolve(root, "..")` da a pasta certa nos dois layouts.
+function pareceresEm(raizResearch, alvo, base = path.dirname(raizResearch)) {
+  const id = String(alvo || "").trim();
+  if (!id || !fs.existsSync(raizResearch)) return [];
+  return varrerPareceres(raizResearch, base).filter((p) => alvoCobre(p.alvo, id));
+}
+
+// Um parecer so bloqueia enquanto esta aberto E e bloqueante. `maior` e `menor` sao
+// registro: entram na projecao e na retrospectiva, nao na porta.
+function bloqueios(projectRoot = PROJECT_ROOT) {
+  const abertos = new Map();
+  for (const p of varrerPareceres(path.join(projectRoot, "research"), projectRoot)) {
+    if (p.estado !== "aberta" || p.severidade !== "bloqueante") continue;
+    if (!abertos.has(p.alvo)) abertos.set(p.alvo, []);
+    abertos.get(p.alvo).push({ id: p.id, arquivo: p.arquivo });
   }
   return abertos;
 }
@@ -133,4 +190,4 @@ if (require.main === module) {
   catch (error) { console.error(`[REVISAO] ${error.message}`); process.exitCode = 1; }
 }
 
-module.exports = { SEVERIDADES, bloqueios, criar };
+module.exports = { SEVERIDADES, alvoCobre, bloqueios, criar, pareceresDe, pareceresEm };

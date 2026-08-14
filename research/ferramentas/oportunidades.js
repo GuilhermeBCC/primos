@@ -4,7 +4,7 @@
 // estado_documental: ativo
 // autoria: Guilherme Farias Lima
 // criado_em: 2026-08-05
-// atualizado_em: 2026-08-11
+// atualizado_em: 2026-08-14
 "use strict";
 
 const fs = require("node:fs");
@@ -218,7 +218,7 @@ function renderQueue() {
     "",
     `Total: ${items.length}.`,
     "",
-    ...section("Aguardando decisão do dono", byState("aberta")),
+    ...section("Aguardando triagem do planejador", byState("aberta")),
     ...section("Aceitas", [...byState("aceita"), ...byState("em_tarefa")]),
     ...section("Recusadas", byState("recusada")),
     ...section("Encerradas", byState("encerrada")),

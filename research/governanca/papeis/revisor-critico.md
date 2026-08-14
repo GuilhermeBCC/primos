@@ -4,7 +4,7 @@ tipo_documento: governanca.papel
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 criado_em: 2026-08-10
-atualizado_em: 2026-08-10
+atualizado_em: 2026-08-14
 ---
 
 # Papel: revisor-critico
@@ -121,7 +121,7 @@ que se resolve antes de a retratação valer.
 | `observacao` | oportunidade ou risco futuro | vira oportunidade, não bloqueio |
 
 O integrador **não pode rebaixar** severidade: aceita o parecer, devolve a entrega, ou
-escala ao dono.
+rejeita (`falhou`) com motivo escrito — escalar ao dono deixou de ser saída (`DEC-004`).
 
 ## 9. Saída
 

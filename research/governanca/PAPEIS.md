@@ -4,7 +4,7 @@ tipo_documento: governanca.papel
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 criado_em: 2026-08-04
-atualizado_em: 2026-08-10
+atualizado_em: 2026-08-14
 ---
 
 # Papeis da Nova Arquitetura
@@ -179,7 +179,7 @@ Detalhe em [[research/governanca/papeis/revisor-critico.md]].
 - audita conformidade semantica e epistemica;
 - distingue falha formal, operacional e cientifica;
 - confere que conclusoes nao excedem evidencia;
-- aceita, rejeita, devolve por defeito formal ou escala ao dono;
+- aceita, rejeita ou devolve por defeito formal — escalar ao dono deixou de ser saida (`DEC-004`);
 - anexa uma unica transicao na superficie canonica;
 - aciona/propoe reconstrucao das projecoes.
 
@@ -188,18 +188,20 @@ Detalhe em [[research/governanca/papeis/revisor-critico.md]].
 - reexecutar silenciosamente com parametros novos;
 - consertar resultado cientifico dentro da integracao;
 - mudar criterio pos hoc;
-- integrar claim/retratacao sem autorizacao do dono quando exigida;
+- integrar claim/retratacao sem a barra de `AGENTS.md` §2.5 completa;
 - escrever diretamente em projecao e fonte canonica.
 
 ### Saida
 
-Decisao revisada + evento canonico unico ou escalada.
+Decisao revisada + evento canonico unico.
 
 ## 8. Dono
 
-Guilherme conserva autoria e as decisoes reservadas pelas normas superiores, incluindo
-promocao, retratacao, originalidade final, publicacao e alteracao de governanca protegida.
-Decide tambem o destino de cada oportunidade da fila.
+Guilherme conserva autoria e as decisoes reservadas pelas normas superiores: originalidade
+final, publicacao, alteracao de governanca protegida, escrita em `obsidian/` e veto — a
+qualquer momento, sem justificar. O destino das oportunidades da fila e decisao do
+`planejador` (`DEC-004`); o dono pode reverter, e nada espera por ele. Promocao e
+retratacao passam pela barra de `AGENTS.md` §2.5, que vale inclusive para ele.
 
 ## 9. Segregacao minima
 

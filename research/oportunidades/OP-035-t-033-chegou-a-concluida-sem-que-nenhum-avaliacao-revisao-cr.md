@@ -4,7 +4,7 @@ tipo_documento: investigacao.oportunidade
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: registro
-estado: aberta
+estado: encerrada
 origem: T-033
 criado_em: 2026-08-14
 atualizado_em: 2026-08-14
@@ -34,4 +34,24 @@ Buscado por revisao_critica, por em_conformidade e por parecer na fila OP-001..O
 
 ## Decisão
 
-<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+**Encerrada em 2026-08-14 como sintoma de `OP-030`, cuja porta 4 torna o caso
+impossível daqui em diante.** Passar a `em_conformidade` sem parecer com
+`alvo_entidade` da tarefa agora falha com `PARECER_AUSENTE`.
+
+**O que esta oportunidade mediu, e continua verdadeiro sobre `T-033`:** quando ela
+chegou a `concluida`, às 12:37:56Z, não existia parecer algum contra ela. O parecer
+existe hoje — `research/entregas/T-033-revisao-critica.md`, `severidade: bloqueante`,
+`estado: aberta` — e foi escrito **13 minutos depois** do estado terminal.
+
+**O que não dá para consertar.** `concluida` é terminal e o log é encadeado: não há
+transição de saída, e reescrever o evento quebraria a cadeia de hashes. `T-033` fica
+como está, num estado que a regra nova proíbe. Registrado aqui em vez de silenciado.
+
+**O que foi verificado antes de encerrar.** O parecer não morreu junto com o portão: seu
+achado bloqueante — a metade (g) rotula `resíduo irrecuperável` sem excluir a explicação
+mais barata, *nunca ter havido artefato* — voltou à fila como `OP-032`. E a varredura do
+repositório não acha `resíduo irrecuperável` em nenhuma superfície canônica: o rótulo que
+o parecer barra **não vazou** de `research/tarefas/T-033/` e `research/entregas/`.
+
+O parecer segue **aberto e bloqueante**, e isso é conteúdo científico, não fluxo: quem
+o resolver precisa decidir sobre o rótulo, não sobre o portão.

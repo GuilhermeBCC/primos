@@ -31,6 +31,17 @@ npm run research:despertar -- --ator <SEU ATOR> --reservar
 A saída traz `ordem` com: `tarefa` (ou `lab`), `papel`, `arquivo_do_papel`, `pasta`,
 `proximo_estado` e `porque`.
 
+**`proximo_estado: null` não é ordem incompleta — é ordem que não transiciona nada.** Nos
+degraus de *trabalho*, reservar avança o estado, porque o estado destino diz que o trabalho
+começou. Nos degraus de *veredito* — `em_revisao → em_conformidade` e
+`em_conformidade → concluida` — o estado destino diz que o julgamento **terminou**, e ali
+reservar viraria julgar. Você recebe a ordem, faz o trabalho, e transiciona você mesmo.
+
+Isso não é zelo abstrato. Em 14/ago três agendas dispararam no mesmo instante e a `T-033`
+foi de `resultado_entregue` a `concluida` em **2,917 segundos**, com três atores distintos
+e nenhum trabalho entre eles: cada `--reservar` avançou um degrau. Quando a tarefa fechou,
+não existia parecer nenhum contra ela — o parecer, *bloqueante*, apareceu 13 minutos depois.
+
 **Se `ordem` for `null`, pare.** Leia `recusadas` para saber por quê e diga isso em uma
 linha. Não invente trabalho: fila vazia é um estado legítimo, e um agente que fabrica tarefa
 para não ficar ocioso é exatamente o defeito que o teto de fila existe para conter.
@@ -62,10 +73,19 @@ node research/ferramentas/tarefas.js transition --root research/tarefas \
 
 O `--claim-token` veio na ordem, ou está em `pasta/lease/lease.md`.
 
-Três portas vão te barrar, e **as três estão certas**:
+Estas portas vão te barrar, e **todas estão certas**:
 
 - **`PROPOSTAS_PENDENTES`** — o executor propôs algo na outbox e ninguém decidiu. Rode
   `propor.js confirmar` antes de revisar;
+- **`PARECER_AUSENTE`** — `em_conformidade` afirma que o mérito foi julgado, e sem parecer
+  a afirmação não tem lastro. Escreva-o antes:
+  `node research/ferramentas/revisao-critica.js criar --alvo <T-NNN> --severidade
+  bloqueante|maior|menor --titulo "<o que você mediu>"`;
+- **`PARECER_BLOQUEANTE_ABERTO`** — há parecer *aberto* e *bloqueante* contra a tarefa.
+  Mérito reprovado não é mérito julgado a favor: ou o parecer é resolvido (`estado:
+  resolvida` ou `retirada`), ou a tarefa vai para `bloqueada` com `--oportunidade`, que ao
+  menos devolve o achado à fila. É a mesma regra que `validar.js` já aplica a entidade em
+  `propriedade.md`: levantar o bloqueio é fechá-lo, não contorná-lo;
 - **`SEPARACAO_VIOLADA` / `QUORUM_INSUFICIENTE`** — você já tocou nesta tarefa num papel
   incompatível. Pare e deixe para outro ator;
 - **`BLOQUEIO_SEM_ACHADO`** — bloquear exige `--oportunidade OP-NNN`. Veja §5.5;

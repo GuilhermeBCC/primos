@@ -38,6 +38,22 @@ const PAPEIS = path.join("research", "governanca", "papeis");
 // pronto e investimento feito.
 const JULGAMENTO = new Set(["resultado_entregue", "em_revisao", "em_conformidade"]);
 
+// Os dois degraus de VEREDITO — `em_revisao -> em_conformidade` e `em_conformidade ->
+// concluida` — tem `proximo: null` de proposito, ao contrario dos degraus de trabalho.
+//
+// Reservar significa 'peguei isto para fazer'. Nos degraus de trabalho o estado destino
+// diz que o trabalho COMECOU, e transicionar ao reservar esta certo. Nos degraus de
+// veredito o estado destino diz que o julgamento TERMINOU — e ai reservar vira julgar.
+//
+// Foi o que aconteceu com T-033: tres agendas dispararam no mesmo instante, cada
+// `--reservar` avancou um degrau, e a tarefa foi de `resultado_entregue` a `concluida` em
+// 2,917 segundos sem que ninguem lesse nada. A separacao de atores estava satisfeita, os
+// tres eram distintos. O que faltava era exigir o artefato, e isso agora e a porta 4 de
+// `tarefas.js` — que sem esta mudanca faria todo `--reservar` desta faixa estourar.
+//
+// Sem `proximo`, a ordem e entregue e o estado fica onde estava: o agente le, escreve, e
+// transiciona com `tarefas.js transition`. A tarefa segue no topo da fila ate isso
+// acontecer, que e onde uma revisao inacabada deve mesmo estar.
 const PRIORIDADE = [
   {
     estado: "resultado_entregue",
@@ -48,14 +64,14 @@ const PRIORIDADE = [
   {
     estado: "em_conformidade",
     papel: () => "revisor-integrador",
-    proximo: "concluida",
-    porque: "merito ja julgado; falta o atestado de rito, e ele e de um terceiro ator (condicao 4 de AGENTS.md 2.5)",
+    proximo: null,
+    porque: "merito ja julgado; falta o atestado de rito, e ele e de um terceiro ator (condicao 4 de AGENTS.md 2.5). Reservar nao encerra: confira a entrega e o parecer, e feche com 'tarefas.js transition --status concluida --ator <voce>'",
   },
   {
     estado: "em_revisao",
     papel: () => "revisor-critico",
-    proximo: "em_conformidade",
-    porque: "parecer de merito em curso; concluir antes de abrir frente nova",
+    proximo: null,
+    porque: "parecer de merito em curso; concluir antes de abrir frente nova. Reservar nao aprova: escreva o parecer com 'revisao-critica.js criar --alvo <tarefa>' e so entao 'tarefas.js transition --status em_conformidade --ator <voce>'",
   },
   // Execucao ABANDONADA vem antes de execucao nova, e as duas faixas abaixo existem por causa
   // de uma orfandade real: em 13/ago o executor de T-033 reservou a ordem e morreu por limite

@@ -14,7 +14,7 @@ divergência entre esta projeção e os documentos é defeito da projeção.
 
 Total: 51.
 
-## Aguardando decisão do dono
+## Aguardando triagem do planejador
 
 | ID | tipo | estado | origem | criada | documento |
 |:--:|:----:|:------:|--------|:------:|-----------|

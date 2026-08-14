@@ -17,3 +17,4 @@ Append-only. Protocolo: `research/governanca/protocolos/historico-de-arquivo.md`
 | # | data | papel | origem | tipo_mudanca | motivo | digest_depois |
 |--:|------|-------|--------|--------------|--------|---------------|
 | 1 | 2026-08-12 | arquiteto | DEC-004 | criacao | quinto papel: converte fila de oportunidades em tarefas, para que o sistema nao pare quando a fila esvazia | 9ea543c015c2 |
+| 2 | 2026-08-14 | arquiteto | instrucao do dono, sessao 2026-08-14 | extensao | a ordem da secao 4 punha todo defeito na frente de toda pesquisa, sem valvula: com fila dominada por rito o sistema podia rodar indefinidamente sem testar hipotese e nenhuma regra o acusava; a regra do vazio do pulso-da-pesquisa inverte classe 2 e 3 quando dois pulsos seguidos registram zero hipotese testada | cf723e7fd881 |

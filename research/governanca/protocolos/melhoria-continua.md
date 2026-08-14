@@ -4,7 +4,7 @@ tipo_documento: governanca.protocolo
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 criado_em: 2026-08-10
-atualizado_em: 2026-08-10
+atualizado_em: 2026-08-14
 ---
 
 # Protocolo de melhoria contínua
@@ -15,6 +15,9 @@ com a mesma severidade com que a revisão crítica trata uma entrega.
 Executado pelo [[research/governanca/papeis/revisor-critico.md]] — mesmo papel, outro
 alvo. Motivo: criticar sem autoridade para mudar é exatamente o contrato que já existe;
 criar um quinto papel só para isso duplicaria o contrato sem ganho.
+
+Este protocolo tem um par: [[research/governanca/protocolos/pulso-da-pesquisa.md]], com o
+mesmo gatilho e no mesmo ato, mede **a pesquisa**. Fluxo é meio; o par confere o fim.
 
 ## 1. Gatilho
 

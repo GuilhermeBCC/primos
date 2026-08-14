@@ -4,7 +4,7 @@ tipo_documento: governanca.papel
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 criado_em: 2026-08-12
-atualizado_em: 2026-08-12
+atualizado_em: 2026-08-14
 ---
 
 # Papel: planejador
@@ -68,6 +68,12 @@ de deixar parado:
 3. **oportunidade de pesquisa com artefato pronto** — a pergunta existe e o dado existe;
 4. **oportunidade de pesquisa sem artefato** — precisa produzir o dado antes;
 5. **registro** — anotar o que se sabe. Último, e legítimo.
+
+**A regra do vazio** ([[research/governanca/protocolos/pulso-da-pesquisa.md]]): se o pulso
+registrar dois períodos consecutivos com **zero hipótese testada**, a classe 3 passa à
+frente da classe 2 até o pulso seguinte registrar ao menos uma. A classe 1 continua
+primeiro — pesquisa sobre base contestada não é pesquisa válida. Fluxo é meio; se só o
+rito anda, a ordem acima está produzindo a falha que ela existia para evitar.
 
 Tarefa criada pelo dono entra **na frente de tudo**, sem passar pelas cinco perguntas. Ele é
 fonte, não candidato.

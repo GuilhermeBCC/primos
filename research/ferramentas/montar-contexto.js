@@ -99,7 +99,12 @@ function parseAssemblyManifest(file) {
   if (!instructions) throw bundleError("INVALID_MANIFEST", "Secao Instrucoes vazia.");
   const outbox = Array.isArray(meta.outbox) ? meta.outbox.map((item, index) => validRelative(item, `outbox[${index}]`)) : [];
   if (!outbox.length) throw bundleError("INVALID_OUTBOX", "Outbox deve declarar ao menos uma entrega.");
-  return { parsed, meta, files, exclusions, unresolved, instructions, outbox };
+  // Ausente em manifesto antigo, e ausencia vira lista vazia: bundle montado antes desta
+  // chave continua legivel, com a allowlist toda obrigatoria como era.
+  const outboxOpcional = Array.isArray(meta.outbox_opcional)
+    ? meta.outbox_opcional.map((item, index) => validRelative(item, `outbox_opcional[${index}]`))
+    : [];
+  return { parsed, meta, files, exclusions, unresolved, instructions, outbox, outboxOpcional };
 }
 
 function authoritativePath(record) {
@@ -177,7 +182,48 @@ function linkedPaths(text) {
   return links;
 }
 
-function renderAssemblyManifest({ taskId, role, taskHash, outbox, files, exclusions, unresolved, instructions, cruzamento = [] }) {
+// A allowlist da outbox significava DUAS coisas ao mesmo tempo: o que o executor pode
+// escrever (`validateOutboxWrite`) e o que tem de existir para entregar
+// (`validateDeliveryReady`, em `tarefas.js`). Para `resultado.md` as duas coincidem; para
+// `propostas.md` nao — o papel `agente-cientifico` manda propor ali, mas quem nao tem o
+// que propor nao pode ser barrado na entrega.
+//
+// Sem a distincao o executor tinha de escolher entre a allowlist e o papel. Em T-033 ele
+// escolheu a allowlist e registrou as tres propostas DENTRO do resultado: `propor.js`
+// ficou vazio, a porta PROPOSTAS_PENDENTES nunca disparou, e as propostas viraram texto
+// que ninguem era obrigado a decidir. Zero das 41 outboxes do repositorio tem
+// `propostas.md`, que e o canal desenhado para forcar essa decisao.
+const MARCA_OPCIONAL = " (opcional)";
+
+// Saidas que o PAPEL autoriza alem do resultado, lidas do proprio documento do papel e
+// nao de uma tabela aqui. O papel e a unica norma do agente; uma lista paralela no codigo
+// divergiria dele na primeira edicao — que e exatamente o defeito que `validateNormVsCode`
+// existe para pegar em outras cinco enumeracoes.
+function saidasDoPapel(projectRoot, rolePath) {
+  const abs = path.join(projectRoot, rolePath);
+  if (!fs.existsSync(abs)) return [];
+  const achadas = new Set();
+  for (const m of fs.readFileSync(abs, "utf8").matchAll(/`outbox\/([a-z0-9-]+\.md)`/g)) achadas.add(m[1]);
+  achadas.delete("resultado.md");
+  return [...achadas].sort();
+}
+
+// Parser unico da allowlist gravada em `outbox/MANIFESTO.md`. Exportado porque `tarefas.js`
+// le a mesma lista com a pergunta oposta — nao "pode escrever?" e sim "tem de existir?" —,
+// e dois parsers da mesma linha divergem.
+function lerAllowlist(body) {
+  return body.split(/\r?\n/).map((line) => line.match(/^- (.+)$/)?.[1]).filter(Boolean)
+    .map((item) => (item.endsWith(MARCA_OPCIONAL)
+      ? { nome: item.slice(0, -MARCA_OPCIONAL.length).trim(), obrigatoria: false }
+      : { nome: item.trim(), obrigatoria: true }));
+}
+
+const marcar = (obrigatorias, opcionais) => [
+  ...obrigatorias.map((n) => `- ${n}`),
+  ...opcionais.map((n) => `- ${n}${MARCA_OPCIONAL}`),
+].join("\n");
+
+function renderAssemblyManifest({ taskId, role, taskHash, outbox, outboxOpcional = [], files, exclusions, unresolved, instructions, cruzamento = [] }) {
   return [
     "---",
     `id: montagem:${taskId}:${crypto.randomUUID()}`,
@@ -194,6 +240,9 @@ function renderAssemblyManifest({ taskId, role, taskHash, outbox, files, exclusi
     `papel: ${role}`,
     `tarefa_sha256: ${taskHash}`,
     `outbox: [${outbox.join(", ")}]`,
+    // Chave separada, e nao um sufixo dentro de `outbox`: cada item de `outbox` passa por
+    // `validRelative`, que recusa espaco e parenteses. A marca vive so no MANIFESTO.md.
+    `outbox_opcional: [${outboxOpcional.join(", ")}]`,
     "---", "", `# Plano automático de contexto — ${taskId}`, "",
     "## Instrucoes", "", instructions, "",
     "## Arquivos", "", tableMd(["entidade", "caminho", "sha256", "finalidade"], files), "",
@@ -347,12 +396,13 @@ function planContext(options) {
   const taskInstructions = section(taskParsed.body, "Instrucoes") || section(taskParsed.body, "Instruções");
   const instructions = [taskInstructions, "Use somente o bundle. Nao leia o repositorio nem escreva fora da outbox. Se faltar contexto, registre a lacuna sem pesquisar por conta propria."].filter(Boolean).join("\n\n");
   const outbox = (options.outbox || ["resultado.md"]).map((item, index) => validRelative(item, `outbox[${index}]`));
+  const outboxOpcional = saidasDoPapel(projectRoot, rolePath).filter((nome) => !outbox.includes(nome));
   if (unresolved.length && options.allowUnresolved !== true) {
     const error = bundleError("CONTEXT_UNRESOLVED", `O contexto automatico possui ${unresolved.length} referencia(s) nao resolvida(s).`);
     error.unresolved = unresolved;
     throw error;
   }
-  const rendered = renderAssemblyManifest({ taskId, role, taskHash: task.sha256, outbox, files, exclusions, unresolved, instructions, cruzamento });
+  const rendered = renderAssemblyManifest({ taskId, role, taskHash: task.sha256, outbox, outboxOpcional, files, exclusions, unresolved, instructions, cruzamento });
   fs.writeFileSync(output, rendered, { encoding: "utf8", flag: options.overwrite ? "w" : "wx", mode: 0o600 });
   return { output, taskId, role, files: files.length, exclusions, unresolvedReferences: unresolved };
 }
@@ -388,8 +438,8 @@ function mountContext(options) {
   const proofMd = mdFront({ id: `${bundleId}:prova-contexto`, tipo_documento: "avaliacao.auditoria", estado_documental: "final", autoria: "Guilherme Farias Lima", gerado_por: "montador-contexto", bundle_id: bundleId, tarefa_sha256: task.sha256, manifesto_propriedade_sha256: ownershipSource.sha256, contexto_sha256: sha256(contextMd) }, "Prova de contexto", proofBody);
   const roleMd = mdFront({ id: `${bundleId}:papel`, tipo_documento: "governanca.papel", estado_documental: "final", autoria: "Guilherme Farias Lima", gerado_por: "montador-contexto", bundle_id: bundleId, papel: spec.meta.papel }, "Papel", `Papel autorizado: **${spec.meta.papel}**.`);
   const instructionsMd = mdFront({ id: `${bundleId}:instrucoes`, tipo_documento: "operacao.briefing", estado_documental: "final", autoria: "Guilherme Farias Lima", gerado_por: "montador-contexto", bundle_id: bundleId }, "Instrucoes", spec.instructions);
-  const manifestMd = mdFront({ id: bundleId, tipo_documento: "operacao.manifesto_contexto", estado_documental: "final", autoria: "Guilherme Farias Lima", gerado_por: "montador-contexto", bundle_id: bundleId, assembled_at: assembledAt, tarefa_id: taskMeta.tarefa_id, papel: spec.meta.papel, limite_bytes: maxBytes }, "Manifesto do bundle", `## Componentes\n\n- tarefa.md\n- papel.md\n- instrucoes.md\n- contexto.md\n- prova-contexto.md\n- manifesto.md\n- arquivos/\n- outbox/\n\n## Outbox permitida\n\n${spec.outbox.map((entry) => `- ${entry}`).join("\n")}`);
-  const outboxManifest = mdFront({ id: `${bundleId}:outbox`, tipo_documento: "operacao.manifesto_contexto", estado_documental: "ativo", autoria: "Guilherme Farias Lima", gerado_por: "montador-contexto", bundle_id: bundleId }, "Outbox permitida", spec.outbox.map((entry) => `- ${entry}`).join("\n"));
+  const manifestMd = mdFront({ id: bundleId, tipo_documento: "operacao.manifesto_contexto", estado_documental: "final", autoria: "Guilherme Farias Lima", gerado_por: "montador-contexto", bundle_id: bundleId, assembled_at: assembledAt, tarefa_id: taskMeta.tarefa_id, papel: spec.meta.papel, limite_bytes: maxBytes }, "Manifesto do bundle", `## Componentes\n\n- tarefa.md\n- papel.md\n- instrucoes.md\n- contexto.md\n- prova-contexto.md\n- manifesto.md\n- arquivos/\n- outbox/\n\n## Outbox permitida\n\n${marcar(spec.outbox, spec.outboxOpcional || [])}`);
+  const outboxManifest = mdFront({ id: `${bundleId}:outbox`, tipo_documento: "operacao.manifesto_contexto", estado_documental: "ativo", autoria: "Guilherme Farias Lima", gerado_por: "montador-contexto", bundle_id: bundleId }, "Outbox permitida", marcar(spec.outbox, spec.outboxOpcional || []));
   const temporary = `${output}.tmp-${crypto.randomUUID()}`; fs.mkdirSync(temporary);
   try {
     write(path.join(temporary, "tarefa.md"), task.content); write(path.join(temporary, "papel.md"), roleMd); write(path.join(temporary, "instrucoes.md"), instructionsMd); write(path.join(temporary, "contexto.md"), contextMd); write(path.join(temporary, "prova-contexto.md"), proofMd); write(path.join(temporary, "manifesto.md"), manifestMd);
@@ -402,12 +452,13 @@ function mountContext(options) {
 }
 
 function validateOutboxWrite(bundlePath, relative) {
-  const allowed = parseMarkdownFile(path.join(path.resolve(bundlePath), "outbox", "MANIFESTO.md")).body.split(/\r?\n/).map((line) => line.match(/^- (.+)$/)?.[1]).filter(Boolean);
-  const normalized = validRelative(relative, "saida"); if (!allowed.includes(normalized)) throw bundleError("OUTBOX_DENIED", `Saida nao autorizada: ${normalized}`);
+  const allowed = lerAllowlist(parseMarkdownFile(path.join(path.resolve(bundlePath), "outbox", "MANIFESTO.md")).body);
+  const normalized = validRelative(relative, "saida");
+  if (!allowed.some((a) => a.nome === normalized)) throw bundleError("OUTBOX_DENIED", `Saida nao autorizada: ${normalized}`);
   return resolveWithin(path.join(path.dirname(path.resolve(bundlePath)), "outbox"), normalized, "saida");
 }
 function parseFlags(argv) { const [command, ...rest] = argv, flags = {}; for (let i = 0; i < rest.length; i += 2) { if (!rest[i]?.startsWith("--") || rest[i + 1] === undefined) throw bundleError("INVALID_ARGUMENT", "Flags invalidas."); flags[rest[i].slice(2)] = rest[i + 1]; } return { command, flags }; }
 function main(argv = process.argv.slice(2)) { const { command, flags } = parseFlags(argv); let result; const common = { taskDir: flags["task-dir"], projectRoot: flags["project-root"], ownershipPath: flags.ownership, entities: flags.entities ? flags.entities.split(",").filter(Boolean) : [], outbox: flags.outbox ? flags.outbox.split(",").filter(Boolean) : undefined }; if (command === "plan") result = planContext({ ...common, output: flags.output }); else if (command === "assemble") { const plan = planContext(common); const bundle = mountContext({ taskDir: common.taskDir, projectRoot: common.projectRoot, manifestPath: plan.output, ownershipPath: common.ownershipPath, maxBytes: flags["max-bytes"] ? Number(flags["max-bytes"]) : undefined }); result = { plan, bundle }; } else if (command === "build") result = mountContext({ taskDir: flags["task-dir"], projectRoot: flags["project-root"], manifestPath: flags.manifest, ownershipPath: flags.ownership, output: flags.output, maxBytes: flags["max-bytes"] ? Number(flags["max-bytes"]) : undefined }); else if (command === "validate-outbox") result = { path: validateOutboxWrite(flags.bundle, flags.path) }; else throw bundleError("INVALID_ARGUMENT", "Uso: montar-contexto.js plan|assemble|build|validate-outbox."); process.stdout.write(`${JSON.stringify(result, null, 2)}\n`); }
 
-module.exports = { CORE_ENTITIES, cruzarRegistro, DEFAULT_MAX_BYTES, mountContext, planContext, sha256, validateOutboxWrite };
+module.exports = { CORE_ENTITIES, cruzarRegistro, DEFAULT_MAX_BYTES, lerAllowlist, mountContext, planContext, saidasDoPapel, sha256, validateOutboxWrite };
 if (require.main === module) { try { main(); } catch (error) { process.stderr.write(`[${error.code || "ERROR"}] ${error.message}\n`); process.exitCode = 1; } }

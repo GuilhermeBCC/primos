@@ -5,7 +5,7 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: divergencia-nao-comparada
-estado: aberta
+estado: encerrada
 origem: T-033, montagem de contexto por opus-rodada-4
 criado_em: 2026-08-13
 atualizado_em: 2026-08-13
@@ -104,4 +104,41 @@ Nenhuma trata de como uma oportunidade **chega** ao papel que pode aplica-la. Se
 
 ## Decisão
 
-<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+**Consertada em 2026-08-14, com uma rota que esta oportunidade não tinha considerado.**
+
+O texto enxergava duas saídas e descartava a primeira pelo custo: **(a)** campo
+`papel_alvo` no schema, migrando as 27 existentes, ou **(b)** casar por menção literal,
+*"barato e ruidoso"*. A terceira é **(a) com o campo opcional**: quem registra declara
+quando sabe, ausência significa *"não roteada por declaração"*, e **nenhuma das 27**
+precisou mudar. Retroativo obrigatório já mordeu este repositório uma vez, no `objeto` da
+`OP-019`, e o custo que assustava era o da obrigatoriedade, não o do campo.
+
+`ordem.oportunidades` traz `id`, `arquivo`, `titulo` e `porque`. Dois sinais:
+
+1. **`papel_alvo` declarado** bate com o papel da ordem;
+2. a oportunidade **cita uma ferramenta (`*.js`) ou caminho** que a `tarefa.md` ou o
+   documento do papel também citam.
+
+**Medido nas duas instâncias que esta oportunidade registrou:**
+
+| instância | sinal | alcança? |
+|---|---|---|
+| `OP-039`/`OP-042` → montador de `T-022` | 2 — a `tarefa.md` manda usar `preparar-linhagem.js`, e as duas descrevem defeitos dele | **sim** |
+| `OP-027` → montador de `T-033` | 2 sozinho | **não** |
+| `OP-027` → montador, com `papel_alvo` | 1 | **sim** |
+
+**O sinal 2 não pega `OP-027`, e isso está medido e não escondido:** a `tarefa.md` de
+`T-033` nomeia um único caminho (`OP-020`), e `OP-027` não o nomeia. Não há o que
+intersectar. Por isso `OP-027` recebeu `papel_alvo: montador-contexto` — uma edição, não
+vinte e sete. Conferido na fila viva: a ordem de `T-036` (papel `montador-contexto`) sai
+com 4 oportunidades, entre elas `OP-027` por declaração, e nenhuma delas é falso-positivo
+para quem monta uma tarefa de migração.
+
+**A rota não adivinha o que ninguém escreveu.** Achado sobre processo que não declare
+`papel_alvo` nem nomeie artefato em comum continua sem chegar — limite conhecido,
+documentado em `DESPERTAR.md`, e não defeito silencioso.
+
+**Critério de morte, medido antes de consertar.** A varredura pedia: *"se ao menos duas
+oportunidades abertas descreverem defeito de um papel do fluxo que outro papel possa
+aplicar"*. Descrevem — `OP-016`, `OP-027`, `OP-050` alcançam o montador hoje. A rota
+precisava existir.

@@ -807,3 +807,73 @@ test("transcricao de linhagem le as quatro formas que o legado usa para declarar
   // Original que de fato nao declara nada continua nao declarando nada.
   assert.deepEqual(transcrever("# Titulo\n\nCorpo qualquer sem declaracao."), []);
 });
+
+test("allowlist da outbox separa o que pode ser escrito do que tem de ser entregue", async (t) => {
+  const f = await fixture(t);
+  fs.writeFileSync(f.manifest, fs.readFileSync(f.manifest, "utf8").replace(
+    "outbox: [resultado.md, dados/metricas.md]",
+    "outbox: [resultado.md]\noutbox_opcional: [propostas.md]",
+  ));
+  mountContext({ taskDir: f.taskDir, projectRoot: f.root, manifestPath: f.manifest, ownershipPath: f.ownership });
+  const bundle = path.join(f.taskDir, "bundle");
+
+  // A marca vive no MANIFESTO.md e nao no front matter: cada item de `outbox` passa por
+  // `validRelative`, que recusa espaco e parenteses.
+  const manifesto = fs.readFileSync(path.join(bundle, "outbox", "MANIFESTO.md"), "utf8");
+  assert.match(manifesto, /^- resultado\.md$/m);
+  assert.match(manifesto, /^- propostas\.md \(opcional\)$/m);
+
+  // Pode escrever as duas; o que nao esta na lista segue negado.
+  assert.equal(validateOutboxWrite(bundle, "resultado.md"), path.join(f.taskDir, "outbox", "resultado.md"));
+  assert.equal(validateOutboxWrite(bundle, "propostas.md"), path.join(f.taskDir, "outbox", "propostas.md"));
+  assert.throws(() => validateOutboxWrite(bundle, "extra.md"), /nao autorizada/);
+
+  // Mas so `resultado.md` e cobrada na entrega. Exigir `propostas.md` pararia toda tarefa
+  // cujo executor nao tem o que propor, e foi a colisao entre allowlist e papel que fez o
+  // executor de T-033 registrar as tres propostas DENTRO do resultado, deixando `propor.js`
+  // vazio e a porta PROPOSTAS_PENDENTES muda.
+  const { lerAllowlist } = require("../ferramentas/montar-contexto.js");
+  const lista = lerAllowlist(fs.readFileSync(path.join(bundle, "outbox", "MANIFESTO.md"), "utf8").split("---")[2] || manifesto);
+  assert.deepEqual(lista.filter((a) => a.obrigatoria).map((a) => a.nome), ["resultado.md"]);
+  assert.deepEqual(lista.filter((a) => !a.obrigatoria).map((a) => a.nome), ["propostas.md"]);
+});
+
+test("as saidas opcionais do bundle saem do documento do papel, e nao de uma lista no codigo", () => {
+  const { saidasDoPapel } = require("../ferramentas/montar-contexto.js");
+  // O elo norma-codigo: `agente-cientifico.md` manda propor em `outbox/propostas.md`. Se a
+  // frase sair do papel, esta asercao cai — que e o ponto. Uma tabela paralela no codigo
+  // divergiria do papel em silencio.
+  assert.deepEqual(saidasDoPapel(PROJECT_ROOT, "research/governanca/papeis/agente-cientifico.md"), ["propostas.md"]);
+  // Papel que nao autoriza saida extra nao ganha nenhuma.
+  assert.deepEqual(saidasDoPapel(PROJECT_ROOT, "research/governanca/papeis/montador-contexto.md"), []);
+  // Papel inexistente nao explode: o montador segue com a allowlist minima.
+  assert.deepEqual(saidasDoPapel(PROJECT_ROOT, "research/governanca/papeis/nao-existe.md"), []);
+});
+
+test("a ordem entrega ao papel as oportunidades abertas que o alcancam, por declaracao ou por mencao", () => {
+  const { oportunidadesDaOrdem } = require("../ferramentas/despertar.js");
+
+  // Sinal 1 — `papel_alvo` declarado. `OP-027` descreve omissao de fonte em bundle, e o
+  // montador e quem monta bundle. Antes disto ela so chegou a quem montou T-033 porque o
+  // dono a colou no prompt, e a propria OP-028 mediu isso como defeito do fluxo.
+  const doMontador = oportunidadesDaOrdem("montador-contexto", null);
+  const op027 = doMontador.find((o) => o.id === "OP-027");
+  assert.ok(op027, "OP-027 deve alcancar o montador-contexto");
+  assert.equal(op027.porque, "papel_alvo declarado");
+
+  // Sinal 2 — mencao a ferramenta que a propria ordem usa. O papel `revisor-integrador`
+  // cita `preparar-linhagem.js`; oportunidade sobre essa ferramenta o alcanca sem declaracao.
+  for (const o of oportunidadesDaOrdem("revisor-integrador", null)) {
+    assert.ok(["papel_alvo declarado", "cita ferramenta ou artefato desta ordem"].includes(o.porque));
+  }
+
+  // O que a rota NAO faz: adivinhar. Papel sem documento nao recebe nada por mencao, e
+  // oportunidade encerrada nao entra em ordem nenhuma.
+  const inexistente = oportunidadesDaOrdem("papel-que-nao-existe", null);
+  assert.deepEqual(inexistente.filter((o) => o.porque !== "papel_alvo declarado"), []);
+  const todas = oportunidadesDaOrdem("montador-contexto", null);
+  for (const o of todas) {
+    const texto = fs.readFileSync(path.join(PROJECT_ROOT, o.arquivo), "utf8");
+    assert.match(texto, /^estado: aberta$/m, `${o.id} deveria estar aberta`);
+  }
+});

@@ -7,6 +7,7 @@ tipo: defeito
 classe_defeito: divergencia-nao-comparada
 estado: aberta
 origem: T-032, revisao critica de merito por opus-rodada-3
+papel_alvo: montador-contexto
 criado_em: 2026-08-13
 atualizado_em: 2026-08-13
 ---

@@ -29,7 +29,30 @@ npm run research:despertar -- --ator <SEU ATOR> --reservar
 ```
 
 A saída traz `ordem` com: `tarefa` (ou `lab`), `papel`, `arquivo_do_papel`, `pasta`,
-`proximo_estado` e `porque`.
+`proximo_estado`, `porque` e `oportunidades`.
+
+**`oportunidades` são achados abertos que alcançam esta ordem, e você tem de lê-los.** Cada
+um traz `id`, `arquivo`, `titulo` e `porque` — este último dizendo por qual dos dois sinais
+chegou: `papel_alvo declarado` (alguém escreveu que o achado é do seu papel) ou `cita
+ferramenta ou artefato desta ordem` (o achado nomeia um `.js` ou um caminho que a sua
+`tarefa.md` ou o seu papel também nomeiam).
+
+Isso existe porque o ciclo não fechava. `OP-027` — *o bundle de `T-032` omitiu os pareceres
+que já localizavam os artefatos* — só chegou a quem montou `T-033` porque o dono a colou no
+prompt. Um fluxo que só funciona quando o humano transporta o achado à mão não fecha o ciclo
+que `melhoria-continua.md` descreve.
+
+**A rota não adivinha.** Se nada declarou `papel_alvo` e o achado não nomeia nada em comum
+com a sua ordem, ele não chega — e isso é limite conhecido, não bug. Ao registrar uma
+oportunidade sobre o **processo**, declare o destino:
+
+```
+node research/ferramentas/oportunidades.js criar --tipo defeito --classe <classe> \
+  --titulo "<o que foi medido>" --origem "<onde apareceu>" --papel-alvo <papel>
+```
+
+O campo é opcional e ninguém precisou migrar as 27 oportunidades que já existiam: ausência
+significa *"não roteada por declaração"*, e o segundo sinal ainda pode alcançá-la.
 
 **`proximo_estado: null` não é ordem incompleta — é ordem que não transiciona nada.** Nos
 degraus de *trabalho*, reservar avança o estado, porque o estado destino diz que o trabalho

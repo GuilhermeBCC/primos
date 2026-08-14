@@ -20,3 +20,4 @@ Append-only. Protocolo: `research/governanca/protocolos/historico-de-arquivo.md`
 | 2 | 2026-08-12 | arquiteto | livelock observado na primeira rodada real dos tres agentes | correcao | acrescenta 5.5: ordem que nao pode ser cumprida vira oportunidade mais bloqueio, em vez de terceira confirmacao do mesmo muro | c173bd129b74 |
 | 3 | 2026-08-12 | arquiteto | otimizacao do fluxo: prioridade, vazao e separacao montador x executor | correcao | o contrato dizia tres atores e tres agendas, numero que deixou de valer quando a montagem passou a gravar identidade e a ser excluida da execucao | 9e249c37866b |
 | 4 | undefined | arquiteto | conserto do portao de julgamento (OP-030) | correcao | documenta proximo_estado null nos degraus de veredito e as portas PARECER_AUSENTE e PARECER_BLOQUEANTE_ABERTO | 6056872253d5 |
+| 5 | 2026-08-14 | arquiteto | OP-028 | correcao | documenta ordem.oportunidades e o campo opcional papel-alvo | 3063efce01f3 |

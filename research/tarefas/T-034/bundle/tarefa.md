@@ -4,13 +4,13 @@ tipo_documento: operacao.tarefa
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tarefa_id: T-034
-estado_operacional: contexto_pendente
+estado_operacional: montando_contexto
 papel: diretor
 classe: pesquisa
 prioridade: 6
 criterio_de_morte: Por lab: se o legado nao registrar material suficiente para formular UMA quantidade ou pergunta em uma frase, aquele lab NAO recebe objeto inventado — e proposto para encerramento com desfecho `abandonada`, escrevendo o que foi procurado. A tarefa falha por criterio proprio se mais da metade dos labs cair nesse caso, porque ai o defeito nao e falta de diretor: e a migracao ter trazido entidades sem conteudo que as sustente.
 criado_em: 2026-08-12T22:30:43.907Z
-atualizado_em: 2026-08-14T23:25:26.789Z
+atualizado_em: 2026-08-14T23:39:53.940Z
 ---
 
 # T-034 — 16 de 18 labs sem objeto declarado

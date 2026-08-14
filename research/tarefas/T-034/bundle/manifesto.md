@@ -1,11 +1,11 @@
 ---
-id: bundle:9c8ee48f-87b1-4687-819c-18dc96bd43da
+id: bundle:119cdf32-8cd7-4330-8edf-1eac00a36c6c
 tipo_documento: operacao.manifesto_contexto
 estado_documental: final
 autoria: Guilherme Farias Lima
 gerado_por: montador-contexto
-bundle_id: bundle:9c8ee48f-87b1-4687-819c-18dc96bd43da
-assembled_at: 2026-08-14T23:38:12.896Z
+bundle_id: bundle:119cdf32-8cd7-4330-8edf-1eac00a36c6c
+assembled_at: 2026-08-14T23:40:36.138Z
 tarefa_id: T-034
 papel: diretor
 limite_bytes: 1000000

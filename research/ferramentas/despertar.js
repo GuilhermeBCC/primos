@@ -30,6 +30,55 @@ const PROJECT_ROOT = path.resolve(__dirname, "..", "..");
 const RAIZ_TAREFAS = path.join("research", "tarefas");
 const PAPEIS = path.join("research", "governanca", "papeis");
 
+// A `ordem` nao tinha nenhum campo citando oportunidade, e por isso uma oportunidade sobre
+// o PROCESSO nao tinha rota ate o papel que poderia aplica-la: `OP-027` — o bundle de
+// T-032 omitiu os pareceres que localizavam os artefatos — so chegou a quem montou T-033
+// porque o dono a colou no prompt. Um fluxo que so funciona quando o humano transporta o
+// achado a mao nao fecha o ciclo que `melhoria-continua.md` descreve.
+//
+// Dois sinais, e nenhum deles adivinha:
+//
+// 1. `papel_alvo` declarado na oportunidade bate com o papel da ordem — preciso, e so
+//    existe se alguem declarou;
+// 2. a oportunidade cita uma FERRAMENTA (`*.js`) ou um caminho que a `tarefa.md` ou o
+//    documento do papel tambem citam. Medido: `OP-039` e `OP-042` descrevem defeitos de
+//    `preparar-linhagem.js`, que a `tarefa.md` de T-022 manda usar, e as duas casam.
+//
+// O sinal 2 NAO pega `OP-027` para o montador de T-033: aquela `tarefa.md` nao nomeia
+// ferramenta nem artefato que `OP-027` nomeie, e nao ha o que intersectar. Esse caso
+// depende do sinal 1, declarado. A rota nao adivinha o que ninguem escreveu.
+const RX_FERRAMENTA = /([a-z0-9-]+\.js)/g;
+const RX_CAMINHO = /[a-zA-Z0-9_.-]+(?:\/[a-zA-Z0-9_.-]+)+\.md/g;
+const chavesDe = (texto) => new Set([
+  ...[...texto.matchAll(RX_FERRAMENTA)].map((m) => m[1]),
+  ...[...texto.matchAll(RX_CAMINHO)].map((m) => m[0]),
+]);
+
+function oportunidadesDaOrdem(papel, tarefaDir) {
+  const base = path.join(PROJECT_ROOT, "research", "oportunidades");
+  if (!fs.existsSync(base)) return [];
+  const contexto = new Set();
+  for (const doc of [tarefaDir && path.join(tarefaDir, "tarefa.md"), path.join(PROJECT_ROOT, PAPEIS, `${papel}.md`)]) {
+    if (doc && fs.existsSync(doc)) for (const k of chavesDe(fs.readFileSync(doc, "utf8"))) contexto.add(k);
+  }
+  const achadas = [];
+  for (const nome of fs.readdirSync(base).filter((f) => f.endsWith(".md") && !f.endsWith(".log.md"))) {
+    const texto = fs.readFileSync(path.join(base, nome), "utf8");
+    if (!/^estado: aberta$/m.test(texto)) continue;
+    const declarado = (texto.match(/^papel_alvo: (.+)$/m) || [])[1]?.trim();
+    const porDeclaracao = declarado === papel;
+    const porMencao = [...chavesDe(texto)].some((k) => contexto.has(k));
+    if (!porDeclaracao && !porMencao) continue;
+    achadas.push({
+      id: nome.slice(0, 6),
+      arquivo: path.join("research", "oportunidades", nome).split(path.sep).join("/"),
+      titulo: (texto.match(/^# OP-\d+ — (.+)$/m) || [])[1] || "",
+      porque: porDeclaracao ? "papel_alvo declarado" : "cita ferramenta ou artefato desta ordem",
+    });
+  }
+  return achadas;
+}
+
 // Ordem de atendimento. Nao e arbitraria: fila que so cresce na frente nunca fecha nada.
 //
 // Revisao vem primeiro porque tarefa entregue e trabalho ja pago que ainda nao virou
@@ -264,6 +313,7 @@ function selecionar(root, ator, options = {}) {
           proximo_estado: faixa.proximo,
           porque: faixa.porque,
           ator,
+          oportunidades: oportunidadesDaOrdem(papel, path.resolve(PROJECT_ROOT, root, tarefa.id)),
         },
         recusadas,
       };
@@ -447,4 +497,4 @@ if (require.main === module) {
     .catch((e) => { console.error(`[DESPERTAR] ${e.message}`); process.exitCode = 1; });
 }
 
-module.exports = { ENVELHECIMENTO_HORAS, PRIORIDADE, despertar, prioridadeEfetiva, selecionar };
+module.exports = { ENVELHECIMENTO_HORAS, PRIORIDADE, despertar, oportunidadesDaOrdem, prioridadeEfetiva, selecionar };

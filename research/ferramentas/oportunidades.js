@@ -127,7 +127,13 @@ function listOpportunities() {
 // `secoes` preenche o corpo em vez do template. Oportunidade emitida por ferramenta precisa
 // nascer preenchida: `planejar.triar` recusa "sem secao 'Oportunidade' preenchida", entao uma
 // OP automatica com o template vazio entraria na fila para nunca sair dela.
-function createOpportunity({ titulo, tipo, origem, data, destino, classe, secoes = {}, motivoHistorico }) {
+// `papel_alvo` e OPCIONAL de proposito. A oportunidade que o pediu (`OP-028`) enxergava
+// duas rotas — campo novo no schema, migrando as 27 existentes, ou casar por mencao
+// literal, barato e ruidoso — e descartava a primeira pelo custo da migracao. O campo
+// opcional e a terceira: quem registra declara o papel quando sabe, ausencia significa
+// "nao roteada por declaracao", e nenhuma das 27 precisa mudar. Retroativo obrigatorio ja
+// mordeu este repositorio uma vez, no `objeto` da OP-019.
+function createOpportunity({ titulo, tipo, origem, data, destino, classe, papelAlvo, secoes = {}, motivoHistorico }) {
   if (!TYPES.has(tipo)) throw new Error(`--tipo deve ser ${[...TYPES].join(" | ")}`);
   // Exigido so de `defeito`, e so na CRIACAO. Retroativo obrigatorio ja mordeu este repositorio
   // uma vez: OP-019 exigiu `objeto` de 18 labs migrados, 16 receberam texto vazio, a metrica
@@ -138,6 +144,10 @@ function createOpportunity({ titulo, tipo, origem, data, destino, classe, secoes
   }
   if (!titulo) throw new Error("--titulo e obrigatorio");
   if (!origem) throw new Error("--origem e obrigatorio: nomeie a tarefa ou artefato onde apareceu");
+  if (papelAlvo) {
+    const doc = path.join(projectRoot(), "research", "governanca", "papeis", `${papelAlvo}.md`);
+    if (!fs.existsSync(doc)) throw new Error(`--papel-alvo '${papelAlvo}' nao tem documento em research/governanca/papeis/: papel que nao existe nao recebe rota`);
+  }
   const { base } = dirs();
   fs.mkdirSync(base, { recursive: true });
   const record = reserveId();
@@ -158,6 +168,7 @@ function createOpportunity({ titulo, tipo, origem, data, destino, classe, secoes
     "estado: aberta",
     `origem: ${origem}`,
     ...(destino === "lab" ? ["destino: lab"] : []),
+    ...(papelAlvo ? [`papel_alvo: ${papelAlvo}`] : []),
     `criado_em: ${data}`,
     `atualizado_em: ${data}`,
     "---",
@@ -246,6 +257,7 @@ function main(argv) {
       classe: options.classe !== "true" ? options.classe : undefined,
       origem: options.origem !== "true" ? options.origem : null,
       destino: options.destino !== "true" ? options.destino : undefined,
+      papelAlvo: options["papel-alvo"] !== "true" ? options["papel-alvo"] : undefined,
       data: options.data && options.data !== "true" ? options.data : dataLocal(),
     });
     console.log(`${created.id} -> ${path.relative(projectRoot(), created.file).replace(/\\/g, "/")}`);

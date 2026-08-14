@@ -97,9 +97,16 @@ function validateBundleReady(directory, id) {
 function validateDeliveryReady(directory, id) {
   const manifestPath = path.join(directory, "bundle", "outbox", "MANIFESTO.md");
   if (!fs.existsSync(manifestPath)) throw taskError("DELIVERY_NOT_READY", `Allowlist da outbox ausente para ${id}.`);
-  const allowed = parseMarkdownFile(manifestPath).body.split(/\r?\n/).map((line) => line.match(/^- (.+)$/)?.[1]).filter(Boolean);
+  // A allowlist responde duas perguntas, e esta funcao faz so uma delas: o que TEM de
+  // existir para entregar. `propostas.md` e autorizada pelo papel mas nao obrigatoria —
+  // exigi-la pararia toda tarefa cujo executor nao tem o que propor. O parser vem de
+  // `montar-contexto.js`, que escreve a lista: dois parsers da mesma linha divergem.
+  const { lerAllowlist } = require("./montar-contexto.js");
+  const allowed = lerAllowlist(parseMarkdownFile(manifestPath).body);
   if (!allowed.length) throw taskError("DELIVERY_NOT_READY", `Outbox sem entregas declaradas para ${id}.`);
-  for (const relative of allowed) {
+  const obrigatorias = allowed.filter((a) => a.obrigatoria).map((a) => a.nome);
+  if (!obrigatorias.length) throw taskError("DELIVERY_NOT_READY", `Outbox de ${id} so declara saidas opcionais: nao ha o que entregar.`);
+  for (const relative of obrigatorias) {
     const file = resolveWithin(path.join(directory, "outbox"), relative, "entrega");
     if (!fs.existsSync(file) || !fs.lstatSync(file).isFile() || fs.lstatSync(file).isSymbolicLink()) throw taskError("DELIVERY_NOT_READY", `Entrega ausente ou invalida: ${relative}.`);
   }

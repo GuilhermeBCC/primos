@@ -1,5 +1,5 @@
 ---
-id: montagem:T-034:1848052a-9ec0-4eca-9d76-1b3da4a76d80
+id: montagem:T-034:79769e81-c3a0-42f9-a6b5-d5b20124d669
 tipo_documento: operacao.manifesto_contexto
 estado_documental: em_revisao
 criado_em: 2026-08-14
@@ -8,7 +8,7 @@ autoria: Guilherme Farias Lima
 gerado_por: montador-contexto
 tarefa_id: T-034
 papel: diretor
-tarefa_sha256: 2e147615e673b829fde3dc8113a791c202cb0ff7dbd95d10827ba08261580a14
+tarefa_sha256: c72c15f46af86b82254bb57b411adec13428d8151610cfd032211e7baf370fd4
 outbox: [resultado.md, propostas.md]
 ---
 

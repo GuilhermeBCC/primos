@@ -57,6 +57,27 @@ const PRIORIDADE = [
     proximo: "em_conformidade",
     porque: "parecer de merito em curso; concluir antes de abrir frente nova",
   },
+  // Execucao ABANDONADA vem antes de execucao nova, e as duas faixas abaixo existem por causa
+  // de uma orfandade real: em 13/ago o executor de T-033 reservou a ordem e morreu por limite
+  // de sessao. A lease expirou, mas o estado continuou `reivindicada` — e como nao havia faixa
+  // para esse estado, o despertar passou a PULAR a tarefa e entregar outra. Trabalho pago,
+  // contexto montado, e invisivel para o fluxo permanentemente.
+  //
+  // A lease viva ja e filtrada acima (vai para `recusadas`), entao chegar aqui significa que
+  // ninguem segura mais: e retomada, nao roubo. `proximo` e null porque o agente precisa
+  // primeiro readquirir a lease — `lease.js acquire` — e so entao seguir com o token.
+  {
+    estado: "executando",
+    papel: (t) => t.papel,
+    proximo: null,
+    porque: "execucao abandonada: a lease expirou e ninguem segura mais a tarefa; readquira com lease.js acquire e retome de onde a outbox parou",
+  },
+  {
+    estado: "reivindicada",
+    papel: (t) => t.papel,
+    proximo: null,
+    porque: "reivindicada e abandonada: a lease expirou antes de a execucao comecar; readquira com lease.js acquire e execute",
+  },
   {
     estado: "contexto_pronto",
     papel: (t) => t.papel,

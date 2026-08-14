@@ -3,8 +3,8 @@ id: research.projecao.fila-oportunidades
 tipo_documento: operacao.fila
 estado_documental: ativo
 autoria: Guilherme Farias Lima
-criado_em: 2026-08-13
-atualizado_em: 2026-08-13
+criado_em: 2026-08-14
+atualizado_em: 2026-08-14
 ---
 
 # Fila de oportunidades — projeção
@@ -12,7 +12,7 @@ atualizado_em: 2026-08-13
 **Gerado por** `node research/ferramentas/oportunidades.js fila`. Não editar à mão:
 divergência entre esta projeção e os documentos é defeito da projeção.
 
-Total: 26.
+Total: 29.
 
 ## Aguardando decisão do dono
 
@@ -21,6 +21,9 @@ Total: 26.
 | OP-016 | `defeito` | aberta | T-001 | 2026-08-12 | [[research/oportunidades/OP-016-t-001-nao-cabe-em-bundle-unico-corpus-sim-lista-minimos-soma]] |
 | OP-023 | `pesquisa` | aberta | EXT-ZETA23 apendice C, registrado em research/evidencias/externas/ZETA23-anthropic-dois-tercos-linha-critica.md | 2026-08-12 | [[research/oportunidades/OP-023-reabrir-a-saida-a-de-dec-005-painel-de-refutadores-distintos]] |
 | OP-024 | `defeito` | aberta | AUD-ZETA23 errata 3, achado por revisao adversarial em 12/ago | 2026-08-12 | [[research/oportunidades/OP-024-a-rota-crt-do-fronteira3-e-circular-e-quem-a-refuta-e-c-109-]] |
+| OP-027 | `defeito` | aberta | T-032, revisao critica de merito por opus-rodada-3 | 2026-08-13 | [[research/oportunidades/OP-027-bundle-de-t-032-omitiu-os-3-pareceres-rc-c-e-as-3-entregas-q]] |
+| OP-028 | `defeito` | aberta | T-033, montagem de contexto por opus-rodada-4 | 2026-08-13 | [[research/oportunidades/OP-028-despertar-js-nao-entrega-ao-montador-as-oportunidades-aberta]] |
+| OP-029 | `defeito` | aberta | T-033, executor terminado por limite de sessao em 13/ago | 2026-08-14 | [[research/oportunidades/OP-029-tarefa-reivindicada-cujo-executor-morre-fica-orfa-a-escada-n]] |
 
 ## Aceitas
 

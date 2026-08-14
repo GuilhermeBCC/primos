@@ -4,6 +4,7 @@ tipo_documento: investigacao.oportunidade
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
+classe_defeito: divergencia-nao-comparada
 estado: em_tarefa
 origem: inventario sato_tate, 05/ago
 criado_em: 2026-08-10

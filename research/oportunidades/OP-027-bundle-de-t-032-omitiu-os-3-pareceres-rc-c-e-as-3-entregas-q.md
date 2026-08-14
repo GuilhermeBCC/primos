@@ -4,6 +4,7 @@ tipo_documento: investigacao.oportunidade
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
+classe_defeito: divergencia-nao-comparada
 estado: aberta
 origem: T-032, revisao critica de merito por opus-rodada-3
 criado_em: 2026-08-13

@@ -4,6 +4,7 @@ tipo_documento: investigacao.oportunidade
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
+classe_defeito: divergencia-nao-comparada
 estado: em_tarefa
 origem: fase 3 do plano do brain, comparacao entre projecao da espinha e navegacao legada
 criado_em: 2026-08-11

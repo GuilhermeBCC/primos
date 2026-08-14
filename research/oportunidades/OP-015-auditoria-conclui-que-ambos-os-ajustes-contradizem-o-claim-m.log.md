@@ -17,3 +17,4 @@ Append-only. Protocolo: `research/governanca/protocolos/historico-de-arquivo.md`
 | # | data | papel | origem | tipo_mudanca | motivo | digest_depois |
 |--:|------|-------|--------|--------------|--------|---------------|
 | 1 | 2026-08-11 | revisor-critico | parecer RC-C-043 | criacao | registra defeito na conclusao da auditoria, achado ao reproduzir os dois ajustes fora do C++ | 15fedd7fb031 |
+| 2 | undefined | arquiteto | conserto 1 — classe de defeito | extensao | classe_defeito atribuida no backfill das 9 vivas: a auditoria conclui que ambos os ajustes contradizem o claim medindo menos do que a conclusao afirma | 72147294d8aa |

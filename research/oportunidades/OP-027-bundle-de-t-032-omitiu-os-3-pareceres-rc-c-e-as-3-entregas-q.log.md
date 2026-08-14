@@ -18,3 +18,4 @@ Append-only. Protocolo: `research/governanca/protocolos/historico-de-arquivo.md`
 |--:|------|-------|--------|--------------|--------|---------------|
 | 1 | 2026-08-13 | sistema | T-032, revisao critica de merito por opus-rodada-3 | criacao | achado em T-032, revisao critica de merito por opus-rodada-3: Bundle de T-032 omitiu os 3 pareceres RC-C-* e as 3 entregas que ja tinham localizado os artefatos de C-020, C-043 e C-097 | bf4950a3dd9f |
 | 2 | 2026-08-13 | revisor-critico | T-032, revisao critica de merito por opus-rodada-3 | extensao | corpo preenchido: oportunidade falseavel, por que vale, custo, criterio de morte e busca de duplicata | 91f7a5677c1e |
+| 3 | undefined | arquiteto | conserto 1 — classe de defeito | extensao | classe_defeito atribuida no backfill das 9 vivas: o bundle e uma representacao do repositorio que divergiu dele: omitiu a entrega que ja media a mesma entidade | f06ce961496d |

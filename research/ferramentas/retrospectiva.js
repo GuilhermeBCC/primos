@@ -173,7 +173,7 @@ function medir(options = {}) {
       if (a.endsWith(".log.md")) continue;
       try {
         const m = parseMarkdownFile(a).metadata || {};
-        if (m.tipo_documento === "investigacao.oportunidade") oportunidades.push({ id: String(m.id), estado: String(m.estado), destino: m.destino ? String(m.destino) : "tarefa" });
+        if (m.tipo_documento === "investigacao.oportunidade") oportunidades.push({ id: String(m.id), estado: String(m.estado), tipo: String(m.tipo || ""), classe: m.classe_defeito ? String(m.classe_defeito) : null, destino: m.destino ? String(m.destino) : "tarefa" });
       } catch { /* ignorado: validar.js ja reporta arquivo ilegivel */ }
     }
   }
@@ -198,6 +198,15 @@ function medir(options = {}) {
       total: oportunidades.length,
       abertas: oportunidades.filter((o) => o.estado === "aberta").length,
       para_lab: oportunidades.filter((o) => o.destino === "lab" && o.estado !== "encerrada").length,
+      // Agregacao por CLASSE, e `nao_classificada` aparece explicito em vez de sumir. Fingir
+      // cobertura total sobre defeito encerrado antes do campo existir seria atribuir causa que
+      // ninguem observou.
+      por_classe: (() => {
+        const vivos = oportunidades.filter((o) => o.tipo === "defeito" && !["encerrada", "recusada"].includes(o.estado));
+        const m = {};
+        for (const o of vivos) { const k = o.classe || "nao_classificada"; m[k] = (m[k] || 0) + 1; }
+        return Object.entries(m).sort((a, b) => b[1] - a[1]).map(([classe, n]) => ({ classe, n }));
+      })(),
     },
   };
 }
@@ -333,6 +342,19 @@ function renderizar(m, a) {
     `- pareceres bloqueantes: **${m.bloqueios.length}**`,
     `- transições históricas (válidas quando ocorreram, fora do \`NEXT\` atual): ${m.transicoes_historicas}`,
     "",
+    ...(m.oportunidades.por_classe && m.oportunidades.por_classe.length
+      ? ["## Defeitos vivos, por classe",
+         "",
+         "> Agrega **causa**, não contagem. Nasceu de uma revisão adversarial que mediu os achados",
+         "> de uma sessão e mostrou que não eram N problemas — eram poucas formas repetidas.",
+         "> Defeito encerrado antes de o campo existir aparece como `nao_classificada`, e não como",
+         "> coberto: classificá-lo hoje seria atribuir causa que ninguém observou.",
+         "",
+         "| classe | vivos |",
+         "|---|--:|",
+         ...m.oportunidades.por_classe.map((c) => `| \`${c.classe}\` | ${c.n} |`),
+         ""]
+      : []),
     "## Vazão — o fluxo está andando?",
     "",
     "> Reconstruída da cadeia de eventos: cada transição carrega `at`, então o tempo em cada",

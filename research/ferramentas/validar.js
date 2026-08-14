@@ -457,6 +457,125 @@ function validateCriticalReviews(projectRoot, issues) {
   }
 }
 
+
+// Comparador norma <-> codigo. Compara ENUMERACOES, nunca listas de campo obrigatorio, e a
+// restricao e o que torna isto util em vez de ruidoso: campo obrigatorio tem excecao legada
+// documentada — 20 das 34 tarefas nasceram antes de `classe`, `prioridade` e
+// `criterio_de_morte` existirem, e preenche-los dispara BUNDLE_NOT_READY. Um comparador de
+// campos produziria ~60 achados que ninguem pode consertar, e preflight com achado inconsertavel
+// vira preflight que ninguem le.
+//
+// Enumeracao e outra coisa: tem fonte unica no codigo, e divergir dela e defeito da norma. A
+// propria `taxonomia/estados.md` ja declara isso — "a lista autoritativa e STATES/NEXT em
+// tarefas.js; divergir dela e defeito desta secao".
+//
+// Nasceu da medicao de 7 divergencias norma<->codigo numa sessao so, todas achadas por leitura
+// humana porque nada as comparava.
+function enumeracaoDe(texto, marcador) {
+  const linha = texto.split(/\r?\n/).find((l) => l.includes(marcador));
+  if (!linha) return null;
+  const m = linha.match(/<([^>]+)>/);
+  return m ? m[1].split("|").map((v) => v.trim()).filter(Boolean) : null;
+}
+
+// `classe_defeito` e validada quando PRESENTE, nunca exigida de documento ja escrito. Exigir
+// retroativamente daria 18 erros de preflight sobre documentos que ninguem tem autoridade para
+// reclassificar — e preflight vermelho por defeito inconsertavel e preflight que ninguem le.
+function validateDefectClass(projectRoot, issues) {
+  const dir = path.join(projectRoot, "research", "oportunidades");
+  if (!fs.existsSync(dir)) return;
+  const { CLASSES_DEFEITO } = require("./oportunidades.js");
+  for (const nome of fs.readdirSync(dir)) {
+    if (!nome.endsWith(".md") || nome.endsWith(".log.md")) continue;
+    let meta;
+    try { meta = parseMarkdownFile(path.join(dir, nome)).metadata || {}; } catch { continue; }
+    const classe = meta.classe_defeito;
+    if (classe && !CLASSES_DEFEITO.has(String(classe))) {
+      issues.push(`research/oportunidades/${nome}: classe_defeito invalida '${classe}'`);
+    }
+  }
+}
+
+function validateNormVsCode(projectRoot, issues) {
+  const ler = (rel) => {
+    const p = path.join(projectRoot, rel);
+    return fs.existsSync(p) ? fs.readFileSync(p, "utf8") : null;
+  };
+
+  // Par 1 — estados.md contra STATES uniao TERMINAL. Comparar so contra STATES daria 3 falsos
+  // positivos permanentes (os terminais), que foi o erro da primeira especificacao deste par.
+  const estados = ler("research/taxonomia/estados.md");
+  const tarefasJs = ler("research/ferramentas/tarefas.js");
+  if (estados && tarefasJs) {
+    const naNorma = new Set((estados.match(/^`criada[\s\S]*?`/m) || [""])[0]
+      .replace(/`/g, "").split("|").map((v) => v.trim()).filter(Boolean));
+    const emStates = new Set([
+      ...(tarefasJs.match(/const STATES = \[([\s\S]*?)\]/) || ["", ""])[1].match(/"([a-z_]+)"/g) || [],
+      ...(tarefasJs.match(/const TERMINAL = new Set\(\[([\s\S]*?)\]\)/) || ["", ""])[1].match(/"([a-z_]+)"/g) || [],
+    ].map((v) => v.replace(/"/g, "")));
+    if (naNorma.size && emStates.size) {
+      const soNorma = [...naNorma].filter((v) => !emStates.has(v));
+      const soCodigo = [...emStates].filter((v) => !naNorma.has(v));
+      if (soNorma.length) issues.push(`research/taxonomia/estados.md: estado listado na norma e ausente de STATES/TERMINAL: ${soNorma.join(", ")}`);
+      if (soCodigo.length) issues.push(`research/taxonomia/estados.md: estado vivo em tarefas.js e ausente da norma: ${soCodigo.join(", ")}`);
+    }
+  }
+
+  // Papeis: a listagem de arquivos e a fonte. PAPEIS.md e o schema sao projecoes dela.
+  const dirPapeis = path.join(projectRoot, "research", "governanca", "papeis");
+  const papeisReais = fs.existsSync(dirPapeis)
+    ? new Set(fs.readdirSync(dirPapeis).filter((f) => f.endsWith(".md") && !f.endsWith(".log.md")).map((f) => f.slice(0, -3)))
+    : new Set();
+
+  // Par 2 — PAPEIS.md contra os arquivos de papel.
+  const papeisMd = ler("research/governanca/PAPEIS.md");
+  if (papeisMd && papeisReais.size) {
+    const declarados = new Set([...papeisMd.matchAll(/^## \d+\. .*— `([a-z-]+)`$/gm)].map((m) => m[1]));
+    const soNorma = [...declarados].filter((p) => !papeisReais.has(p));
+    const soArquivo = [...papeisReais].filter((p) => !declarados.has(p));
+    if (soNorma.length) issues.push(`research/governanca/PAPEIS.md: papel declarado sem arquivo em governanca/papeis/: ${soNorma.join(", ")}`);
+    if (soArquivo.length) issues.push(`research/governanca/PAPEIS.md: papel com arquivo e nao declarado na norma: ${soArquivo.join(", ")}`);
+  }
+
+  // Par 3 — o enum de `papel` do schema de tarefa contra os papeis que existem. Este e o par
+  // que substituiu "schema contra renderTask": aquele comparava listas de campo, achava zero, e
+  // gritaria pelos 20 legados. Este acha divergencia real — o schema declarava 3 de 7 papeis
+  // enquanto `papel: diretor` ja rodava em producao.
+  const schemaTarefa = ler("research/schemas/tarefa.schema.md");
+  if (schemaTarefa && papeisReais.size) {
+    const enumPapel = enumeracaoDe(schemaTarefa, "papel:");
+    if (enumPapel) {
+      const faltando = [...papeisReais].filter((p) => !enumPapel.includes(p));
+      const sobrando = enumPapel.filter((p) => !papeisReais.has(p));
+      if (faltando.length) issues.push(`research/schemas/tarefa.schema.md: enum de 'papel' nao inclui papel existente: ${faltando.join(", ")}`);
+      if (sobrando.length) issues.push(`research/schemas/tarefa.schema.md: enum de 'papel' cita papel inexistente: ${sobrando.join(", ")}`);
+    }
+  }
+
+  // Par 4 — o enum de `classe` do schema contra CLASSES em tarefas.js.
+  if (schemaTarefa && tarefasJs) {
+    const enumClasse = enumeracaoDe(schemaTarefa, "classe:");
+    const noCodigo = (tarefasJs.match(/const CLASSES = new Set\(\[([\s\S]*?)\]\)/) || ["", ""])[1].match(/"([a-z]+)"/g);
+    if (enumClasse && noCodigo) {
+      const codigo = noCodigo.map((v) => v.replace(/"/g, ""));
+      const dif = [...enumClasse.filter((v) => !codigo.includes(v)), ...codigo.filter((v) => !enumClasse.includes(v))];
+      if (dif.length) issues.push(`research/schemas/tarefa.schema.md: enum de 'classe' diverge de CLASSES em tarefas.js: ${dif.join(", ")}`);
+    }
+  }
+
+  // Par 5 — o valor de `papel` usado nas tarefas vivas contra os papeis que existem. Pega
+  // producao, nao so documento: e o que teria mostrado `papel: diretor` fora do enum.
+  const raizTarefas = path.join(projectRoot, "research", "tarefas");
+  if (fs.existsSync(raizTarefas) && papeisReais.size) {
+    for (const dir of fs.readdirSync(raizTarefas).filter((d) => /^T-\d+$/.test(d))) {
+      const arquivo = path.join(raizTarefas, dir, "tarefa.md");
+      if (!fs.existsSync(arquivo)) continue;
+      const papel = (fs.readFileSync(arquivo, "utf8").match(/^papel: (.+)$/m) || [])[1];
+      if (papel && !papeisReais.has(papel.trim())) issues.push(`research/tarefas/${dir}/tarefa.md: papel '${papel.trim()}' nao tem arquivo em governanca/papeis/`);
+    }
+  }
+}
+
 function validateResearch(projectRoot) {
   const root = path.join(projectRoot, "research");
   const issues = [];
@@ -491,6 +610,8 @@ function validateResearch(projectRoot) {
   validateHistories(files, projectRoot, issues, warnings);
   validateCodeHeaders(projectRoot, issues);
   validateCriticalReviews(projectRoot, issues);
+  validateNormVsCode(projectRoot, issues);
+  validateDefectClass(projectRoot, issues);
   const ownershipPath = path.join(root, "migracao", "propriedade.md");
   if (!fs.existsSync(ownershipPath)) issues.push("research/migracao/propriedade.md: ausente");
   else {
@@ -523,4 +644,4 @@ if (require.main === module) {
   }
 }
 
-module.exports = { ALLOWED, DOCUMENT_TYPES, RELATIONS, STATEMENT_TYPES, SUPPORT_MODES, validateResearch };
+module.exports = { ALLOWED, validateNormVsCode, DOCUMENT_TYPES, RELATIONS, STATEMENT_TYPES, SUPPORT_MODES, validateResearch };

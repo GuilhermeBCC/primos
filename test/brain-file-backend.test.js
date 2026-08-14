@@ -33,9 +33,17 @@ function callApi(method, pathname) {
 
 test("backend inicia sem qualquer artefato brain.db", () => {
   const dataDir = path.resolve(__dirname, "..", "obsidian", "data");
-  const artifacts = fs
-    .readdirSync(dataDir)
-    .filter((name) => /^brain\.db(?:[.-].*)?$/i.test(name));
+  // O diretorio NAO existir e a forma mais forte da garantia, nao um caso de erro: zero
+  // artefato e zero lugar onde pode haver um. `obsidian/data/brain.db*` e gitignorado, entao
+  // o diretorio so existia na maquina onde o banco tinha rodado; num clone limpo ele nunca
+  // aparece, e o teste quebrava com ENOENT ao tentar ler o que nao ha.
+  //
+  // Isto deixava `npm test` vermelho enquanto `npm run research:preflight` passava — e a
+  // sessao inteira de 12/ago reportou "37/37" rodando so os dois arquivos de research/testes,
+  // sem tocar o portao completo.
+  const artifacts = fs.existsSync(dataDir)
+    ? fs.readdirSync(dataDir).filter((name) => /^brain\.db(?:[.-].*)?$/i.test(name))
+    : [];
   assert.deepEqual(artifacts, []);
 });
 

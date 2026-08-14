@@ -4,6 +4,7 @@ tipo_documento: investigacao.oportunidade
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
+classe_defeito: passivo-cientifico
 estado: em_tarefa
 origem: retrospectiva:bloqueios-abertos (2026-08-12)
 criado_em: 2026-08-12

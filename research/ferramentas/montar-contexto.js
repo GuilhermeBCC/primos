@@ -166,7 +166,7 @@ function linkedPaths(text) {
   return links;
 }
 
-function renderAssemblyManifest({ taskId, role, taskHash, outbox, files, exclusions, unresolved, instructions }) {
+function renderAssemblyManifest({ taskId, role, taskHash, outbox, files, exclusions, unresolved, instructions, cruzamento = [] }) {
   return [
     "---",
     `id: montagem:${taskId}:${crypto.randomUUID()}`,
@@ -188,7 +188,78 @@ function renderAssemblyManifest({ taskId, role, taskHash, outbox, files, exclusi
     "## Arquivos", "", tableMd(["entidade", "caminho", "sha256", "finalidade"], files), "",
     "## Exclusoes", "", tableMd(["caminho", "motivo"], exclusions), "",
     "## Referencias nao resolvidas", "", tableMd(["referencia", "motivo"], unresolved), "",
+    // Listado, NAO incluido: o montador decide o que entra. Incluir automaticamente custaria
+    // um terco do teto de bundle; listar custa bytes desprezveis. Omitir custou OP-027.
+    ...(cruzamento.length ? [
+      "## Registro que ja mediu estas entidades", "",
+      "> Cruzamento do registro consigo mesmo. O executor de T-032 concluiu que um artefato nao",
+      "> existia enquanto a entrega que o localizava estava no repositorio ha dois dias (OP-027).",
+      "",
+      tableMd(["caminho", "entidades", "via", "titulo"], cruzamento), "",
+    ] : []),
   ].join("\n");
+}
+
+
+// Cruzamento do registro consigo mesmo. Quando a tarefa nomeia uma entidade, o montador precisa
+// saber que documentos JA a mediram — senao o executor remede pior, e foi o que aconteceu em
+// T-032: o bundle omitiu `research/entregas/T-009-c-020.md`, cujo titulo e "o artefato de C-020
+// existe, e o claim nao o cita", e o executor concluiu que o artefato nao existia (OP-027).
+//
+// FORMA HIBRIDA, e ela vem de duas medicoes que se corrigem:
+//
+//   por campo `alvo_entidade`   preciso, mas existe em 6 documentos no repositorio inteiro —
+//                               e T-009-c-020.md NAO tem o campo. A regra que OP-027 propos
+//                               teria perdido exatamente a entrega cuja omissao custou a rodada;
+//   por co-mencao livre         pega tudo, e custa caro: 139 KB so para C-020, ~300-400 KB para
+//                               as tres entidades de T-032, contra teto de bundle de 1 MB que ja
+//                               matou T-001 (OP-016, 1.051.945 B).
+//
+// O hibrido cobra o preco do primeiro e alcanca o que importa do segundo: campo `alvo_entidade`
+// MAIS mencao no titulo H1 de avaliacao ou entrega. Titulo e onde o documento diz de que trata;
+// mencao no corpo e ruido.
+//
+// E o resultado vai para o MANIFESTO como referencia, nunca para dentro do bundle: listar custa
+// bytes desprezveis, incluir custaria um terco do teto.
+const TIPOS_CRUZAVEIS = /^(avaliacao|investigacao)\./;
+
+function cruzarRegistro(projectRoot, entidades) {
+  if (!entidades || !entidades.length) return [];
+  const alvos = new Set(entidades.map((e) => String(e).trim()).filter(Boolean));
+  const achados = [];
+  const raizes = ["research/revisoes", "research/entregas", "research/evidencias/externas", "research/oportunidades"];
+
+  for (const raiz of raizes) {
+    const dir = path.join(projectRoot, raiz);
+    if (!fs.existsSync(dir)) continue;
+    for (const nome of fs.readdirSync(dir)) {
+      if (!nome.endsWith(".md") || nome.endsWith(".log.md")) continue;
+      const arquivo = path.join(dir, nome);
+      let parsed;
+      try { parsed = parseMarkdownFile(arquivo); } catch { continue; }
+      const meta = parsed.metadata || {};
+      const rel = `${raiz}/${nome}`;
+
+      // (a) campo declarado — preciso e barato.
+      const porCampo = [...alvos].filter((e) => String(meta.alvo_entidade || "").includes(e));
+
+      // (b) titulo H1 — pega quem nunca teve o campo. O titulo e onde o documento declara de
+      // que trata; buscar no corpo inteiro devolveria a projecao, a fila e a retrospectiva.
+      const h1 = (parsed.body.match(/^# (.+)$/m) || [])[1] || "";
+      const porTitulo = [...alvos].filter((e) => new RegExp(`\\b${e}\\b`).test(h1));
+
+      const casadas = [...new Set([...porCampo, ...porTitulo])];
+      if (!casadas.length) continue;
+      if (!TIPOS_CRUZAVEIS.test(String(meta.tipo_documento || "")) && !porCampo.length) continue;
+      achados.push({
+        caminho: rel,
+        entidades: casadas.join(", "),
+        via: porCampo.length ? "alvo_entidade" : "titulo",
+        titulo: h1.slice(0, 90),
+      });
+    }
+  }
+  return achados.sort((a, b) => a.caminho.localeCompare(b.caminho));
 }
 
 function planContext(options) {
@@ -229,6 +300,10 @@ function planContext(options) {
     if (!sourcePath) { unresolved.push({ referencia: entity, motivo: "entidade sem caminho autoritativo" }); continue; }
     queue.push({ entity, path: sourcePath, purpose: "fonte cientifica autoritativa" });
   }
+  // Cruzamento antes de montar a lista: o montador precisa ver o que ja mediu estas entidades
+  // enquanto ainda pode decidir o que incluir.
+  const cruzamento = cruzarRegistro(projectRoot, options.entities || []);
+
   const rolePath = `research/governanca/papeis/${role}.md`;
   for (const sourcePath of [...NORMATIVE_PATHS, rolePath]) {
     const absolute = resolveWithin(projectRoot, sourcePath, "norma");
@@ -266,7 +341,7 @@ function planContext(options) {
     error.unresolved = unresolved;
     throw error;
   }
-  const rendered = renderAssemblyManifest({ taskId, role, taskHash: task.sha256, outbox, files, exclusions, unresolved, instructions });
+  const rendered = renderAssemblyManifest({ taskId, role, taskHash: task.sha256, outbox, files, exclusions, unresolved, instructions, cruzamento });
   fs.writeFileSync(output, rendered, { encoding: "utf8", flag: options.overwrite ? "w" : "wx", mode: 0o600 });
   return { output, taskId, role, files: files.length, exclusions, unresolvedReferences: unresolved };
 }
@@ -323,5 +398,5 @@ function validateOutboxWrite(bundlePath, relative) {
 function parseFlags(argv) { const [command, ...rest] = argv, flags = {}; for (let i = 0; i < rest.length; i += 2) { if (!rest[i]?.startsWith("--") || rest[i + 1] === undefined) throw bundleError("INVALID_ARGUMENT", "Flags invalidas."); flags[rest[i].slice(2)] = rest[i + 1]; } return { command, flags }; }
 function main(argv = process.argv.slice(2)) { const { command, flags } = parseFlags(argv); let result; const common = { taskDir: flags["task-dir"], projectRoot: flags["project-root"], ownershipPath: flags.ownership, entities: flags.entities ? flags.entities.split(",").filter(Boolean) : [], outbox: flags.outbox ? flags.outbox.split(",").filter(Boolean) : undefined }; if (command === "plan") result = planContext({ ...common, output: flags.output }); else if (command === "assemble") { const plan = planContext(common); const bundle = mountContext({ taskDir: common.taskDir, projectRoot: common.projectRoot, manifestPath: plan.output, ownershipPath: common.ownershipPath, maxBytes: flags["max-bytes"] ? Number(flags["max-bytes"]) : undefined }); result = { plan, bundle }; } else if (command === "build") result = mountContext({ taskDir: flags["task-dir"], projectRoot: flags["project-root"], manifestPath: flags.manifest, ownershipPath: flags.ownership, output: flags.output, maxBytes: flags["max-bytes"] ? Number(flags["max-bytes"]) : undefined }); else if (command === "validate-outbox") result = { path: validateOutboxWrite(flags.bundle, flags.path) }; else throw bundleError("INVALID_ARGUMENT", "Uso: montar-contexto.js plan|assemble|build|validate-outbox."); process.stdout.write(`${JSON.stringify(result, null, 2)}\n`); }
 
-module.exports = { CORE_ENTITIES, DEFAULT_MAX_BYTES, mountContext, planContext, sha256, validateOutboxWrite };
+module.exports = { CORE_ENTITIES, cruzarRegistro, DEFAULT_MAX_BYTES, mountContext, planContext, sha256, validateOutboxWrite };
 if (require.main === module) { try { main(); } catch (error) { process.stderr.write(`[${error.code || "ERROR"}] ${error.message}\n`); process.exitCode = 1; } }

@@ -13,6 +13,35 @@ const { dataLocal, listMarkdownFiles, parseMarkdownFile } = require("./metadata"
 const { createHistory } = require("./historico");
 
 const TYPES = new Set(["pesquisa", "defeito", "registro"]);
+
+// Classe do defeito. Nasceu de uma revisao adversarial que mediu 19 achados numa sessao e
+// mostrou que eles nao eram 19 problemas: eram poucas formas repetidas. Sem o campo, a
+// retrospectiva agrega contagem e nao causa.
+//
+// As duas primeiras sao os eixos que sobreviveram a revisao — a taxonomia anterior, de cinco
+// classes, foi derrubada por mapear os INSTRUMENTOS de descoberta em vez das falhas:
+//
+//   divergencia-nao-comparada   duas representacoes do mesmo fato que nada comparava, ate o
+//                               primeiro exercicio real. Norma x codigo, hash x bytes do git,
+//                               documento x documento, codigo x primeira execucao;
+//   conclusao-alem-da-amostra   conclusao afirmada sobre universo maior que o medido. Foi o que
+//                               reprovou a entrega de T-032, e o que produziu quatro erros de
+//                               auditoria na mesma sessao;
+//   regressao                   funcionava e parou. NAO e caminho novo — distinguir importa
+//                               porque ledger de primeira execucao fica calado aqui;
+//   residuo-de-conserto         criado por consertar outra coisa;
+//   passivo-cientifico          o registro de pesquisa e fino, e isso nao e defeito do sistema;
+//   nao-classificada            declarado, para defeito encerrado antes do campo existir.
+//                               Classificar a posteriori seria atribuir causa que ninguem
+//                               observou — o erro que `migradoVerbatim` existe para impedir.
+const CLASSES_DEFEITO = new Set([
+  "divergencia-nao-comparada",
+  "conclusao-alem-da-amostra",
+  "regressao",
+  "residuo-de-conserto",
+  "passivo-cientifico",
+  "nao-classificada",
+]);
 const STATES = new Set(["aberta", "aceita", "em_tarefa", "recusada", "encerrada"]);
 const LOCK_RETRIES = 50;
 const LOCK_WAIT_MS = 40;
@@ -98,8 +127,15 @@ function listOpportunities() {
 // `secoes` preenche o corpo em vez do template. Oportunidade emitida por ferramenta precisa
 // nascer preenchida: `planejar.triar` recusa "sem secao 'Oportunidade' preenchida", entao uma
 // OP automatica com o template vazio entraria na fila para nunca sair dela.
-function createOpportunity({ titulo, tipo, origem, data, destino, secoes = {}, motivoHistorico }) {
+function createOpportunity({ titulo, tipo, origem, data, destino, classe, secoes = {}, motivoHistorico }) {
   if (!TYPES.has(tipo)) throw new Error(`--tipo deve ser ${[...TYPES].join(" | ")}`);
+  // Exigido so de `defeito`, e so na CRIACAO. Retroativo obrigatorio ja mordeu este repositorio
+  // uma vez: OP-019 exigiu `objeto` de 18 labs migrados, 16 receberam texto vazio, a metrica
+  // passou a contar o texto vazio, e virou T-034 — que segue sem executor.
+  if (tipo === "defeito") {
+    if (!classe) throw new Error(`--classe obrigatoria em tipo 'defeito': ${[...CLASSES_DEFEITO].join(" | ")}`);
+    if (!CLASSES_DEFEITO.has(classe)) throw new Error(`--classe invalida '${classe}': ${[...CLASSES_DEFEITO].join(" | ")}`);
+  }
   if (!titulo) throw new Error("--titulo e obrigatorio");
   if (!origem) throw new Error("--origem e obrigatorio: nomeie a tarefa ou artefato onde apareceu");
   const { base } = dirs();
@@ -118,6 +154,7 @@ function createOpportunity({ titulo, tipo, origem, data, destino, secoes = {}, m
     "estado_documental: ativo",
     "autoria: Guilherme Farias Lima",
     `tipo: ${tipo}`,
+    ...(classe ? [`classe_defeito: ${classe}`] : []),
     "estado: aberta",
     `origem: ${origem}`,
     ...(destino === "lab" ? ["destino: lab"] : []),
@@ -206,6 +243,7 @@ function main(argv) {
     const created = createOpportunity({
       titulo: options.titulo !== "true" ? options.titulo : null,
       tipo: options.tipo,
+      classe: options.classe !== "true" ? options.classe : undefined,
       origem: options.origem !== "true" ? options.origem : null,
       destino: options.destino !== "true" ? options.destino : undefined,
       data: options.data && options.data !== "true" ? options.data : dataLocal(),
@@ -243,4 +281,4 @@ if (require.main === module) {
   }
 }
 
-module.exports = { STATES, TYPES, createOpportunity, listOpportunities, renderQueue, reserveId };
+module.exports = { CLASSES_DEFEITO, STATES, TYPES, createOpportunity, listOpportunities, renderQueue, reserveId };

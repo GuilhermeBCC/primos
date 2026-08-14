@@ -4,6 +4,7 @@ tipo_documento: investigacao.oportunidade
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
+classe_defeito: conclusao-alem-da-amostra
 estado: em_tarefa
 origem: parecer RC-C-043, ao reproduzir os dois ajustes fora do C++
 criado_em: 2026-08-11

@@ -43,7 +43,9 @@ const OWNERSHIP = path.join(PROJECT_ROOT, "research", "migracao", "propriedade.m
 
 // Linhas que declaram estado no legado. Casam o rotulo; o valor vai verbatim.
 const PADROES_DECLARACAO = [
-  /^\s*[*_>#\s-]*\**\s*status\s*\**\s*[:：]/i,
+  // `status_global:` e `status_final:` sao o mesmo rotulo com sufixo, e o padrao exigia
+  // que os dois-pontos viessem colados em `status` (OP-092).
+  /^\s*[*_>#\s-]*\**\s*status(?:_[a-z]+)?\s*\**\s*[:：]/i,
   /^\s*[*_>#\s-]*\**\s*n[íi]vel de rigor\s*\**\s*[:：]/i,
   // `Nível:` seco, sem "de Rigor". `B-005` declara `Nível: R1 — verificacao numerica de
   // teoremas conhecidos` e `N-002` declara `**Nível:** R1 exploratorio`; o padrao acima
@@ -73,8 +75,13 @@ const rel = (abs) => path.relative(PROJECT_ROOT, abs).replace(/\\/g, "/");
 // `> **Claim C-019** | Data: 22/mai/2026 | Status: ✅ Validado`, e um padrao ancorado no
 // inicio perde o `Status:` que esta depois da segunda barra. A linha inteira vem primeiro
 // para que o caso comum siga sendo o caso comum.
+// Alem da barra, o travessao separa declaracao do resto do titulo: o legado escreve
+// `# Auditoria de Tautologia do dataset W3 (c6) — status_global: PASSOU` na LINHA 1, e
+// nenhuma das duas rotas alcancava — a de cabecalho exige que o cabecalho contenha so o
+// rotulo, e a de segmento so quebrava em `|` (OP-092).
+const SEPARADORES = /[|—–]/;
 function segmentos(linha) {
-  return linha.includes("|") ? [linha, ...linha.split("|")] : [linha];
+  return SEPARADORES.test(linha) ? [linha, ...linha.split(SEPARADORES)] : [linha];
 }
 
 // O veredito costuma vir em negrito, com prosa de continuacao na MESMA linha:
@@ -210,7 +217,18 @@ function prepararUm(prefixo, origemRel, tipoDocumento, destDir, data, idResolvid
     `> - **digest da origem:** \`${digest.slice(0, 16)}…\``,
     declaracoes.length
       ? `> - **o original declara:** ${declaracoes.map((d) => `*"${d}"*`).join(" · ")}`
-      : "> - **o original declara:** nada sobre status ou rigor",
+      // A negativa dizia *"o original declara: nada sobre status ou rigor"* — afirmacao
+      // sobre o DOCUMENTO feita a partir de uma lista de padroes. Toda vez que o legado
+      // declarava numa forma nao prevista, o preparado mentia com a assinatura da
+      // ferramenta: aconteceu com cabecalho Markdown (OP-039), com rotulo depois de barra
+      // e com veredito em negrito (OP-042/045/049), com rotulo apos travessao no titulo
+      // (OP-092) e com rigor declarado em prosa (OP-080). Cada conserto anterior
+      // acrescentou um padrao e deixou a mentira de pe para o proximo formato.
+      //
+      // Agora a linha relata a VARREDURA, que e o que a ferramenta de fato sabe. Nao
+      // fecha OP-080 — prosa continua sem ser reconhecida —, mas transforma uma asercao
+      // falsa numa verdadeira, e passa a decisao a quem classifica na fase `migrada`.
+      : "> - **nenhum rotulo de status ou rigor reconhecido** nas 80 primeiras linhas. Isto e sobre a varredura, nao sobre o original: ele pode declarar em prosa ou em forma nao prevista, e a leitura cabe a fase `migrada`.",
     ...(pedeRecorte(motivo)
       ? [`> - **o inventario pediu recorte, e a preparacao NAO recorta:** *"${String(motivo).trim()}"* — o corpo abaixo e o original inteiro, e a selecao e trabalho da fase \`migrada\`.`]
       : []),

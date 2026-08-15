@@ -5,7 +5,7 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: residuo-de-conserto
-estado: aberta
+estado: encerrada
 origem: T-041 (agente-1, ato 1 do lote s5)
 papel_alvo: montador-contexto
 criado_em: 2026-08-15
@@ -105,4 +105,49 @@ travessao". Nova.
 
 ## Decisão
 
-<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+**Consertada em 2026-08-15.** O caso medido em `T-041` foi reproduzido antes de qualquer
+conserto e passa a ser reconhecido:
+
+```
+linha 1: # Auditoria de Tautologia do dataset W₃ (c₆) — status_global: PASSOU
+antes:  transcrever() => []
+agora:  transcrever() => ["status_global: PASSOU"]
+```
+
+Duas causas, e as duas foram fechadas:
+
+1. **`segmentos()` só quebrava em `|`.** Agora quebra também em travessão (`—`, `–`), que
+   é como o legado separa declaração do resto do título;
+2. **o rótulo exigia dois-pontos colados em `status`.** `status_global:` e `status_final:`
+   são o mesmo rótulo com sufixo, e agora casam.
+
+## A raiz é a negativa, e ela era uma asserção falsa assinada pela ferramenta
+
+Quando `transcrever()` não reconhecia nada, o cabeçalho do preparado imprimia:
+
+> `> - **o original declara:** nada sobre status ou rigor`
+
+Isso afirma algo sobre o **documento** a partir do que só se sabe sobre a **lista de
+padrões**. E mentiu uma vez por formato, cada um consertado acrescentando um padrão e
+deixando a mentira de pé para o próximo:
+
+| formato do legado | quem pegou |
+|---|---|
+| cabeçalho Markdown com valor na linha seguinte | `OP-039` |
+| rótulo depois de barra; veredito em negrito com prosa | `OP-042`/`OP-045`/`OP-049` |
+| rótulo depois de travessão, no título | `OP-092` |
+| rigor declarado em prosa | `OP-080` |
+
+A linha agora relata a **varredura**:
+
+> `> - **nenhum rotulo de status ou rigor reconhecido** nas 80 primeiras linhas. Isto e
+> sobre a varredura, nao sobre o original: ele pode declarar em prosa ou em forma nao
+> prevista, e a leitura cabe a fase `migrada`.`
+
+Deixou de ser afirmação falsa e passou a ser afirmação verdadeira, com a decisão devolvida a
+quem classifica. **Isto não faz `transcrever()` entender prosa** — não fecha `OP-080` no
+mérito —, mas tira o dano: o preparado não desmente mais o original com a assinatura da
+ferramenta.
+
+Travado por teste em `operacao.test.js` que confere as três formas novas **e** que a negativa
+antiga não volta.

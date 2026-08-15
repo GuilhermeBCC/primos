@@ -963,3 +963,35 @@ test("intencao de recorte do inventario viaja no cabecalho, e a preparacao nao r
     fs.rmSync(raiz, { recursive: true, force: true });
   }
 });
+
+test("a transcricao nao afirma ausencia: a negativa fala da varredura, nao do original", () => {
+  const { prepararUm, transcrever } = require("../ferramentas/preparar-linhagem.js");
+  const raiz = fs.mkdtempSync(path.join(os.tmpdir(), "research-negativa-"));
+  try {
+    // Rotulo depois de TRAVESSAO, na primeira linha — a forma que `OP-092` mediu em T-041:
+    // `# Auditoria de Tautologia do dataset W3 (c6) — status_global: PASSOU`.
+    assert.deepEqual(
+      transcrever("# Auditoria de Tautologia do dataset W3 (c6) — status_global: PASSOU"),
+      ["status_global: PASSOU"],
+    );
+    // Sufixo no rotulo: `status_global` e o mesmo rotulo, e o padrao exigia dois-pontos colados.
+    assert.deepEqual(transcrever("status_final: APROVADO"), ["status_final: APROVADO"]);
+    assert.deepEqual(transcrever("# Nota — Nível: R1 exploratório"), ["Nível: R1 exploratório"]);
+
+    // E a mudanca que vale para a CLASSE: quando nada e reconhecido, o cabecalho relata a
+    // VARREDURA. Antes ele afirmava "o original declara: nada sobre status ou rigor" — uma
+    // asercao sobre o documento tirada de uma lista de padroes, que mentiu uma vez por
+    // formato (OP-039, OP-042/045/049, OP-092) e continua falsa para prosa (OP-080).
+    const origem = path.join(raiz, "origem.md");
+    fs.writeFileSync(origem, "# So prosa\n\nO metodo e exploratorio e nao pretende rigor formal.\n");
+    const rel = path.relative(PROJECT_ROOT, origem).split(path.sep).join("/");
+    const r = prepararUm("NEG", rel, "sintese.nota_tecnica", raiz, "2026-08-15", "NEG-x", "arquiteto");
+    const texto = fs.readFileSync(r.destino || path.join(raiz, "NEG-x.md"), "utf8");
+
+    assert.match(texto, /nenhum rotulo de status ou rigor reconhecido/);
+    assert.doesNotMatch(texto, /o original declara:\*\* nada sobre/);
+    assert.ok(texto.endsWith(fs.readFileSync(origem, "utf8")), "corpo segue verbatim");
+  } finally {
+    fs.rmSync(raiz, { recursive: true, force: true });
+  }
+});

@@ -5,7 +5,7 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: residuo-de-conserto
-estado: aberta
+estado: encerrada
 origem: T-038
 papel_alvo: diretor
 criado_em: 2026-08-15
@@ -88,4 +88,54 @@ Encontradas quatro, e nenhuma cobre este ramo:
 
 ## Decisão
 
-<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+**Parcialmente consertada em 2026-08-15, e o que ficou de fora está declarado.**
+
+Esta oportunidade tem duas metades, e só uma foi resolvida:
+
+| metade | estado |
+|---|---|
+| a negativa é *"falsa sobre o documento, não sobre a lista de padrões"* | **resolvida** |
+| `transcrever()` não reconhece rigor declarado em **prosa** | **não resolvida** |
+
+**Por que não persegui a prosa.** Cada conserto anterior desta função acrescentou um
+padrão e deixou o defeito de pé para o formato seguinte — quatro vezes seguidas. Prosa não
+tem forma fechada: um padrão que reconheça *"o método é exploratório e não pretende rigor
+formal"* vai errar em outra frase, e desta vez errando para **mais** — transcrevendo como
+declaração o que é comentário. Transcrever demais é pior que transcrever de menos, porque
+atribui rigor que o original não declarou, e a fase `preparada` proíbe atribuir.
+
+**O que resta, para quem retomar:** decidir se `transcrever()` deve tentar prosa. A saída
+barata é não tentar — a negativa já não mente, e a fase `migrada` é onde alguém lê o
+documento inteiro. A saída cara é um classificador, que precisaria do seu próprio critério
+de morte.
+
+## A raiz é a negativa, e ela era uma asserção falsa assinada pela ferramenta
+
+Quando `transcrever()` não reconhecia nada, o cabeçalho do preparado imprimia:
+
+> `> - **o original declara:** nada sobre status ou rigor`
+
+Isso afirma algo sobre o **documento** a partir do que só se sabe sobre a **lista de
+padrões**. E mentiu uma vez por formato, cada um consertado acrescentando um padrão e
+deixando a mentira de pé para o próximo:
+
+| formato do legado | quem pegou |
+|---|---|
+| cabeçalho Markdown com valor na linha seguinte | `OP-039` |
+| rótulo depois de barra; veredito em negrito com prosa | `OP-042`/`OP-045`/`OP-049` |
+| rótulo depois de travessão, no título | `OP-092` |
+| rigor declarado em prosa | `OP-080` |
+
+A linha agora relata a **varredura**:
+
+> `> - **nenhum rotulo de status ou rigor reconhecido** nas 80 primeiras linhas. Isto e
+> sobre a varredura, nao sobre o original: ele pode declarar em prosa ou em forma nao
+> prevista, e a leitura cabe a fase `migrada`.`
+
+Deixou de ser afirmação falsa e passou a ser afirmação verdadeira, com a decisão devolvida a
+quem classifica. **Isto não faz `transcrever()` entender prosa** — não fecha `OP-080` no
+mérito —, mas tira o dano: o preparado não desmente mais o original com a assinatura da
+ferramenta.
+
+Travado por teste em `operacao.test.js` que confere as três formas novas **e** que a negativa
+antiga não volta.

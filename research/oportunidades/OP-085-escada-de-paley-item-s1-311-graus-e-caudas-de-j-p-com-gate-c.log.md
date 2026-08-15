@@ -1,0 +1,22 @@
+---
+id: research.historico.oportunidades-op-085-escada-de-paley-item-s1-311-graus-e-caudas-de-j-p-com-gate-c
+tipo_documento: operacao.historico_arquivo
+estado_documental: ativo
+autoria: Guilherme Farias Lima
+alvo: research/oportunidades/OP-085-escada-de-paley-item-s1-311-graus-e-caudas-de-j-p-com-gate-c.md
+criado_em: 2026-08-15
+atualizado_em: 2026-08-15
+---
+
+# Histórico — OP-085-escada-de-paley-item-s1-311-graus-e-caudas-de-j-p-com-gate-c.md
+
+Append-only. Protocolo: `research/governanca/protocolos/historico-de-arquivo.md`.
+
+## Entradas
+
+| # | data | papel | origem | tipo_mudanca | motivo | digest_depois |
+|--:|------|-------|--------|--------------|--------|---------------|
+| 1 | 2026-08-15 | sistema | estado do lab sato-tate-vertical-cliques; SCHEDULER legado S1-311 READY; dono mandou por ciencia na esteira, 2026-08-15 | criacao | achado em estado do lab sato-tate-vertical-cliques; SCHEDULER legado S1-311 READY; dono mandou por ciencia na esteira, 2026-08-15: escada de Paley, item S1-311: graus e caudas de J(p) com gate completo, o proximo passo declarado do lab | bba2670ba0a6 |
+| 2 | 2026-08-15 | arquiteto | dono mandou por ciencia na esteira, 2026-08-15 | extensao | o esqueleto gerado exige corpo preenchido antes da triagem; preenchidos pergunta falseavel, artefato com caminho, custo, criterio de morte e busca de duplicata a partir do levantamento de estado dos labs | 0102b73acea9 |
+| 3 | 2026-08-15 | planejador | planejar.js | reclassificacao | aceita pelo planejador e encaminhada para T-050; sem esta marca a oportunidade voltaria a ser candidata na proxima rodada | eb791180815b |
+| 4 | 2026-08-15 | arquiteto | ordem do dono, sessao 2026-08-15 | correcao | o texto padrao da ferramenta atribuia a criacao ao planejador, mas T-050 nasceu por ordem direta do dono com prioridade 0 pelo caminho de planejador.md secao 4; a atribuicao errada esconderia que a fila estava no teto e a tarefa furou por direito do dono | 031b1b8cae28 |

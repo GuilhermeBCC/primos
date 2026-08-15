@@ -12,21 +12,13 @@ atualizado_em: 2026-08-15
 **Gerado por** `node research/ferramentas/oportunidades.js fila`. Não editar à mão:
 divergência entre esta projeção e os documentos é defeito da projeção.
 
-Total: 84.
+Total: 91.
 
 ## Aguardando triagem do planejador
 
 | ID | tipo | estado | origem | criada | documento |
 |:--:|:----:|:------:|--------|:------:|-----------|
 | OP-023 | `pesquisa` | aberta | EXT-ZETA23 apendice C, registrado em research/evidencias/externas/ZETA23-anthropic-dois-tercos-linha-critica.md | 2026-08-12 | [[research/oportunidades/OP-023-reabrir-a-saida-a-de-dec-005-painel-de-refutadores-distintos]] |
-| OP-024 | `defeito` | aberta | AUD-ZETA23 errata 3, achado por revisao adversarial em 12/ago | 2026-08-12 | [[research/oportunidades/OP-024-a-rota-crt-do-fronteira3-e-circular-e-quem-a-refuta-e-c-109-]] |
-| OP-031 | `defeito` | aberta | T-033 | 2026-08-14 | [[research/oportunidades/OP-031-c-108-sustenta-se-em-razao-constante-em-4-escalas-que-nao-se]] |
-| OP-032 | `defeito` | aberta | T-033 | 2026-08-14 | [[research/oportunidades/OP-032-r-06-tem-duas-causas-materialmente-distintas-ledger-declara-]] |
-| OP-053 | `defeito` | aberta | OP-033, ao marcar C-012 | 2026-08-14 | [[research/oportunidades/OP-053-resumo-do-registry-declara-c-013-retratado-por-r-10-mas-a-r-]] |
-| OP-054 | `defeito` | aberta | revisao do sistema de papeis, 2026-08-14 | 2026-08-14 | [[research/oportunidades/OP-054-gatilho-da-melhoria-continua-nao-pertence-a-escada-do-desper]] |
-| OP-055 | `defeito` | aberta | revisao do sistema de papeis, 2026-08-14 | 2026-08-14 | [[research/oportunidades/OP-055-recriacao-de-tarefa-zera-o-relogio-de-parada-e-o-gargalo-cri]] |
-| OP-056 | `defeito` | aberta | revisao do sistema de papeis, 2026-08-14 | 2026-08-14 | [[research/oportunidades/OP-056-labs-js-encerrar-nao-exige-segundo-ator-quem-dirige-o-lab-ap]] |
-| OP-057 | `defeito` | aberta | OP-033, metade que sobreviveu a refutacao de datas (OP-038) | 2026-08-14 | [[research/oportunidades/OP-057-linha-101-do-registry-cita-como-evidencia-o-achado-que-inval]] |
 | OP-058 | `registro` | aberta | T-034 proposta do executor (agente-1), confirmada por agente-3 | 2026-08-15 | [[research/oportunidades/OP-058-sobreposicao-de-objeto-entre-lab-generalizacao-ruido-central]] |
 | OP-059 | `registro` | aberta | T-034 proposta do executor (agente-1), confirmada por agente-3 | 2026-08-15 | [[research/oportunidades/OP-059-sobreposicao-entre-lab-ramsey-paley-clique-e-lab-sato-tate-v]] |
 | OP-060 | `pesquisa` | aberta | T-034 proposta do executor (agente-1), confirmada por agente-3 | 2026-08-15 | [[research/oportunidades/OP-060-bacia-de-complexidade-k-0-43-pi-2-nao-tem-lab-dono]] |
@@ -54,6 +46,12 @@ Total: 84.
 | OP-082 | `defeito` | aberta | T-039 | 2026-08-15 | [[research/oportunidades/OP-082-montagem-declara-verdade-conferida-o-zero-de-declaracoes-de-]] |
 | OP-083 | `defeito` | aberta | T-038 | 2026-08-15 | [[research/oportunidades/OP-083-despertar-oferece-t-038-como-revisor-critico-a-3-dos-4-atore]] |
 | OP-084 | `defeito` | aberta | revisao adversarial do pulso, 2026-08-15 | 2026-08-15 | [[research/oportunidades/OP-084-createhistory-grava-data-undefined-em-propriedade-log-md-qua]] |
+| OP-086 | `pesquisa` | aberta | objeto do LAB-CURVAS-ELIPTICAS-SCHOOF formulado por T-034; dono mandou por ciencia na esteira, 2026-08-15 | 2026-08-15 | [[research/oportunidades/OP-086-excesso-de-ressonancia-rho-q-d-em-curvas-cm-rho-maior-que-1-]] |
+| OP-087 | `pesquisa` | aberta | objeto do LAB-UNIFICACAO-FINE-STRUCTURE-ALPHA; baseline SNR 7,71 em N=2e6; dono mandou por ciencia na esteira, 2026-08-15 | 2026-08-15 | [[research/oportunidades/OP-087-picos-fft-em-gamma-n-2-do-crivo-squarefree-sobrevivem-a-n-1e]] |
+| OP-088 | `pesquisa` | aberta | objeto do LAB-CRIVO-TENSORIAL-BRIDGE; CTB-P-001 formulada no legado; dono mandou por ciencia na esteira, 2026-08-15 | 2026-08-15 | [[research/oportunidades/OP-088-v-chapeu-k-x-e-o-1-em-x-ou-cresce-como-ln-q-decide-o-que-res]] |
+| OP-089 | `pesquisa` | aberta | objeto do LAB-MERTENS-OSCILACAO-SEGUNDA-ORDEM; D-005 com 2a e ultima tentativa; dono mandou por ciencia na esteira, 2026-08-15 | 2026-08-15 | [[research/oportunidades/OP-089-estatistica-de-o-p-de-mertens-2a-ordem-com-poder-discriminan]] |
+| OP-090 | `defeito` | aberta | levantamento de estado dos labs, 2026-08-15 | 2026-08-15 | [[research/oportunidades/OP-090-lab-md-da-inevitabilidade-trata-delta-k-como-pergunta-viva-m]] |
+| OP-091 | `defeito` | aberta | colocar ciencia na esteira expos o furo, 2026-08-15 | 2026-08-15 | [[research/oportunidades/OP-091-planejar-js-nao-implementa-a-regra-do-vazio-a-norma-inverte-]] |
 
 ## Aceitas
 
@@ -71,6 +69,15 @@ Total: 84.
 | OP-018 | `defeito` | em_tarefa | retrospectiva:bloqueios-abertos (2026-08-12) | 2026-08-12 | [[research/oportunidades/OP-018-3-entidade-s-com-parecer-bloqueante-aberto-c-020-c-043-c-097]] |
 | OP-019 | `registro` | em_tarefa | retrospectiva:labs-sem-objeto (2026-08-12) | 2026-08-12 | [[research/oportunidades/OP-019-16-de-18-labs-sem-objeto-declarado]] |
 | OP-020 | `defeito` | em_tarefa | T-014 (entrega concluida), reaberto na avaliacao do quadro geral | 2026-08-12 | [[research/oportunidades/OP-020-residuo-das-13-retratacoes-2-contradicoes-vigentes-no-regist]] |
+| OP-024 | `defeito` | em_tarefa | AUD-ZETA23 errata 3, achado por revisao adversarial em 12/ago | 2026-08-12 | [[research/oportunidades/OP-024-a-rota-crt-do-fronteira3-e-circular-e-quem-a-refuta-e-c-109-]] |
+| OP-031 | `defeito` | em_tarefa | T-033 | 2026-08-14 | [[research/oportunidades/OP-031-c-108-sustenta-se-em-razao-constante-em-4-escalas-que-nao-se]] |
+| OP-032 | `defeito` | em_tarefa | T-033 | 2026-08-14 | [[research/oportunidades/OP-032-r-06-tem-duas-causas-materialmente-distintas-ledger-declara-]] |
+| OP-053 | `defeito` | em_tarefa | OP-033, ao marcar C-012 | 2026-08-14 | [[research/oportunidades/OP-053-resumo-do-registry-declara-c-013-retratado-por-r-10-mas-a-r-]] |
+| OP-054 | `defeito` | em_tarefa | revisao do sistema de papeis, 2026-08-14 | 2026-08-14 | [[research/oportunidades/OP-054-gatilho-da-melhoria-continua-nao-pertence-a-escada-do-desper]] |
+| OP-055 | `defeito` | em_tarefa | revisao do sistema de papeis, 2026-08-14 | 2026-08-14 | [[research/oportunidades/OP-055-recriacao-de-tarefa-zera-o-relogio-de-parada-e-o-gargalo-cri]] |
+| OP-056 | `defeito` | em_tarefa | revisao do sistema de papeis, 2026-08-14 | 2026-08-14 | [[research/oportunidades/OP-056-labs-js-encerrar-nao-exige-segundo-ator-quem-dirige-o-lab-ap]] |
+| OP-057 | `defeito` | em_tarefa | OP-033, metade que sobreviveu a refutacao de datas (OP-038) | 2026-08-14 | [[research/oportunidades/OP-057-linha-101-do-registry-cita-como-evidencia-o-achado-que-inval]] |
+| OP-085 | `pesquisa` | em_tarefa | estado do lab sato-tate-vertical-cliques; SCHEDULER legado S1-311 READY; dono mandou por ciencia na esteira, 2026-08-15 | 2026-08-15 | [[research/oportunidades/OP-085-escada-de-paley-item-s1-311-graus-e-caudas-de-j-p-com-gate-c]] |
 
 ## Recusadas
 

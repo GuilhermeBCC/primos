@@ -18,3 +18,4 @@ Append-only. Protocolo: `research/governanca/protocolos/historico-de-arquivo.md`
 |--:|------|-------|--------|--------------|--------|---------------|
 | 1 | 2026-08-14 | sistema | OP-033, ao marcar C-012 | criacao | achado em OP-033, ao marcar C-012: resumo do REGISTRY declara C-013 retratado por R-10, mas a R-10 retrata outra frase e nao o cita | 95cc00aedd1e |
 | 2 | 2026-08-14 | arquiteto | OP-033 | correcao | corpo preenchido: o cruzamento das 13 retratacoes com a tabela, e as tres saidas possiveis para C-013 | 49e3dc296fbd |
+| 3 | 2026-08-15 | planejador | planejar.js | reclassificacao | aceita pelo planejador e encaminhada para T-045; sem esta marca a oportunidade voltaria a ser candidata na proxima rodada | a988c3ff4051 |

@@ -5,10 +5,10 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: divergencia-nao-comparada
-estado: aberta
+estado: em_tarefa
 origem: AUD-ZETA23 errata 3, achado por revisao adversarial em 12/ago
 criado_em: 2026-08-12
-atualizado_em: 2026-08-12
+atualizado_em: 2026-08-15
 ---
 
 # OP-024 — a rota CRT do fronteira3 e circular, e quem a refuta e C-109 do proprio projeto
@@ -75,4 +75,4 @@ Busquei `fronteira3`, `CRT` e `circular` em `research/oportunidades/*.md`: nenhu
 
 ## Decisão
 
-<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+**Aceita pelo planejador em 2026-08-15.** Encaminhada para `T-042`.

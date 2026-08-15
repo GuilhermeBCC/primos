@@ -5,10 +5,10 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: conclusao-alem-da-amostra
-estado: aberta
+estado: em_tarefa
 origem: T-033
 criado_em: 2026-08-14
-atualizado_em: 2026-08-14
+atualizado_em: 2026-08-15
 ---
 
 # OP-031 — C-108 sustenta-se em razao constante em 4 escalas que nao se mantem fora da decada testada (1.101 em X=2e5); enunciado limpo e E(X) -> pi(X)
@@ -35,4 +35,4 @@ Buscado por C-108, por constante em 4 escalas e por 1.09 nas 47 fontes do bundle
 
 ## Decisão
 
-<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+**Aceita pelo planejador em 2026-08-15.** Encaminhada para `T-043`.

@@ -18,3 +18,4 @@ Append-only. Protocolo: `research/governanca/protocolos/historico-de-arquivo.md`
 |--:|------|-------|--------|--------------|--------|---------------|
 | 1 | 2026-08-14 | sistema | revisao do sistema de papeis, 2026-08-14 | criacao | achado em revisao do sistema de papeis, 2026-08-14: recriacao de tarefa zera o relogio de parada e o gargalo criada cresce sem disparar fila-parada | 7a1f5ef25761 |
 | 2 | 2026-08-14 | arquiteto | revisao do sistema de papeis, 2026-08-14 | extensao | o esqueleto gerado pela ferramenta exige corpo preenchido antes da triagem; preenchidos defeito, ganho, custo, criterio de morte e busca de duplicata com a evidencia da revisao de papeis | bbfb401324ef |
+| 3 | 2026-08-15 | planejador | planejar.js | reclassificacao | aceita pelo planejador e encaminhada para T-047; sem esta marca a oportunidade voltaria a ser candidata na proxima rodada | 9330657c287a |

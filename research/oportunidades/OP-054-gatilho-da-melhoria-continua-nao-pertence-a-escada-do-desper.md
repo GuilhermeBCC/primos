@@ -5,10 +5,10 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: divergencia-nao-comparada
-estado: aberta
+estado: em_tarefa
 origem: revisao do sistema de papeis, 2026-08-14
 criado_em: 2026-08-14
-atualizado_em: 2026-08-14
+atualizado_em: 2026-08-15
 ---
 
 # OP-054 — gatilho da melhoria continua nao pertence a escada do despertar: ninguem dispara a retrospectiva
@@ -51,4 +51,4 @@ sobre quem dispara a retrospectiva.
 
 ## Decisão
 
-<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+**Aceita pelo planejador em 2026-08-15.** Encaminhada para `T-046`.

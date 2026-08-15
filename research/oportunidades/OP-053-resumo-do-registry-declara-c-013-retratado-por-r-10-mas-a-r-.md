@@ -5,11 +5,11 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: divergencia-nao-comparada
-estado: aberta
+estado: em_tarefa
 origem: OP-033, ao marcar C-012
 papel_alvo: revisor-critico
 criado_em: 2026-08-14
-atualizado_em: 2026-08-14
+atualizado_em: 2026-08-15
 ---
 
 # OP-053 — resumo do REGISTRY declara C-013 retratado por R-10, mas a R-10 retrata outra frase e nao o cita
@@ -92,4 +92,4 @@ Nenhuma registra que o resumo afirma uma retratação que a seção 3 não corro
 
 ## Decisão
 
-<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+**Aceita pelo planejador em 2026-08-15.** Encaminhada para `T-045`.

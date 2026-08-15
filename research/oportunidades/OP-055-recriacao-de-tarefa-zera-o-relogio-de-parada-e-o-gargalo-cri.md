@@ -5,10 +5,10 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: divergencia-nao-comparada
-estado: aberta
+estado: em_tarefa
 origem: revisao do sistema de papeis, 2026-08-14
 criado_em: 2026-08-14
-atualizado_em: 2026-08-14
+atualizado_em: 2026-08-15
 ---
 
 # OP-055 — recriacao de tarefa zera o relogio de parada e o gargalo criada cresce sem disparar fila-parada
@@ -50,4 +50,4 @@ entre retrospectivas.
 
 ## Decisão
 
-<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+**Aceita pelo planejador em 2026-08-15.** Encaminhada para `T-047`.

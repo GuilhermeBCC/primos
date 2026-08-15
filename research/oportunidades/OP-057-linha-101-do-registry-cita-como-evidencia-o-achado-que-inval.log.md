@@ -18,3 +18,4 @@ Append-only. Protocolo: `research/governanca/protocolos/historico-de-arquivo.md`
 |--:|------|-------|--------|--------------|--------|---------------|
 | 1 | 2026-08-14 | sistema | OP-033, metade que sobreviveu a refutacao de datas (OP-038) | criacao | achado em OP-033, metade que sobreviveu a refutacao de datas (OP-038): linha 101 do REGISTRY cita como evidencia o achado que invalida o metodo do proprio valor: 0.894 por detrend linear contra Drift residual e logaritmico | c51c9d7e5337 |
 | 2 | 2026-08-14 | arquiteto | OP-038 | correcao | corpo preenchido: a metade de conteudo que sobreviveu a OP-033, com as tres saidas e a interacao com OP-053 | f8e76b931d41 |
+| 3 | 2026-08-15 | planejador | planejar.js | reclassificacao | aceita pelo planejador e encaminhada para T-049; sem esta marca a oportunidade voltaria a ser candidata na proxima rodada | da1273a4cf74 |

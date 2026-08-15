@@ -18,3 +18,4 @@ Append-only. Protocolo: `research/governanca/protocolos/historico-de-arquivo.md`
 |--:|------|-------|--------|--------------|--------|---------------|
 | 1 | 2026-08-14 | sistema | T-033 | criacao | achado em T-033: C-108 sustenta-se em razao constante em 4 escalas que nao se mantem fora da decada testada (1.101 em X=2e5); enunciado limpo e E(X) -> pi(X) | 36864765d560 |
 | 2 | 2026-08-14 | revisor-critico | parecer de merito de T-033 (REV-T-033) | extensao | preenche oportunidade, por-que-vale, custo, criterio de morte e busca de duplicata com a medicao que originou o achado; o template criado pela ferramenta estava vazio e a fila nao pode ser triada assim | 3871fc12fcc5 |
+| 3 | 2026-08-15 | planejador | planejar.js | reclassificacao | aceita pelo planejador e encaminhada para T-043; sem esta marca a oportunidade voltaria a ser candidata na proxima rodada | 189df4daeae2 |

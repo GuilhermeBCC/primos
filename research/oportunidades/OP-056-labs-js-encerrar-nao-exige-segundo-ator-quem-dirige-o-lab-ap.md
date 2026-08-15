@@ -5,11 +5,11 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: divergencia-nao-comparada
-estado: aberta
+estado: em_tarefa
 origem: revisao do sistema de papeis, 2026-08-14
 papel_alvo: curador
 criado_em: 2026-08-14
-atualizado_em: 2026-08-14
+atualizado_em: 2026-08-15
 ---
 
 # OP-056 — labs.js encerrar nao exige segundo ator: quem dirige o lab aprova o proprio encerramento
@@ -49,4 +49,4 @@ outras transições. Nenhuma OP viva sobre encerramento de lab ou sobre o papel 
 
 ## Decisão
 
-<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+**Aceita pelo planejador em 2026-08-15.** Encaminhada para `T-048`.

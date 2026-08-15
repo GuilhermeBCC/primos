@@ -20,7 +20,7 @@ atualizado_em: 2026-08-15
 
 - período: de **2026-08-14** (pulso anterior) até **2026-08-15**
 - **hipóteses testadas: 1** — T-033 (`concluida`) — fonte: eventos das tarefas de classe `pesquisa` terminais que responderam à própria pergunta (`falhou` só conta pelo critério de morte)
-- tarefas terminais no período, por classe: `migracao` 11, `pesquisa` 1 — fonte: campo `classe` de `tarefa.md`
+- tarefas terminais no período, por classe: `migracao` 12, `pesquisa` 1 — fonte: campo `classe` de `tarefa.md`
 - movimentos de fase/estado epistemológico: **3** lote(s) registrado(s) — fonte: `research/migracao/propriedade.log.md`
 - labs com atividade registrada: **0** de 18 — fonte: última entrada datada de cada `lab.log.md`
 - oportunidades de pesquisa: abertas **2** (idade mediana 1.5 dia(s)), aceitas/em tarefa 0 — fonte: front matter em `research/oportunidades/`
@@ -31,8 +31,8 @@ atualizado_em: 2026-08-15
 
 - total: **41**
 - `cancelada`: 19
-- `concluida`: 13
-- `contexto_pronto`: 7
+- `concluida`: 14
+- `contexto_pronto`: 6
 - `em_revisao`: 1
 - `falhou`: 1
 
@@ -48,7 +48,7 @@ atualizado_em: 2026-08-15
 ## Labs e fila
 
 - labs: 18, abertos 13, sem objeto **2**
-- oportunidades: 69, abertas 22, marcadas para lab 0
+- oportunidades: 71, abertas 24, marcadas para lab 0
 - pareceres bloqueantes: **4**
 - transições históricas (válidas quando ocorreram, fora do `NEXT` atual): 8
 
@@ -61,7 +61,7 @@ atualizado_em: 2026-08-15
 
 | classe | vivos |
 |---|--:|
-| `divergencia-nao-comparada` | 15 |
+| `divergencia-nao-comparada` | 17 |
 | `conclusao-alem-da-amostra` | 2 |
 | `passivo-cientifico` | 1 |
 
@@ -71,22 +71,22 @@ atualizado_em: 2026-08-15
 > estado é a diferença entre transições consecutivas. Espera acumulada mede **gargalo**;
 > parada agora mede **o que está preso**. São perguntas diferentes.
 
-- concluídas: **33**, mediana de **25.5h** e **5** transições da criação ao fim
+- concluídas: **34**, mediana de **25.5h** e **5** transições da criação ao fim
 - gargalo: **`criada`** com 808h somadas em 41 passagens
-- viva parada há mais tempo: **T-035** em `contexto_pronto` há 4.3h
+- viva parada há mais tempo: **T-034** em `em_revisao` há 2h
 
 | estado | espera acumulada | passagens | média |
 |---|--:|--:|--:|
 | `criada` | 808h | 41 | 19.7h |
-| `resultado_entregue` | 37.2h | 15 | 2.5h |
+| `resultado_entregue` | 37.5h | 16 | 2.3h |
+| `contexto_pronto` | 18.4h | 22 | 0.8h |
 | `bloqueada` | 14.5h | 20 | 0.7h |
 | `montando_contexto` | 12.5h | 42 | 0.3h |
-| `contexto_pronto` | 8.1h | 22 | 0.4h |
-| `em_conformidade` | 2.6h | 5 | 0.5h |
-| `reivindicada` | 2.3h | 15 | 0.2h |
-| `em_revisao` | 1.3h | 15 | 0.1h |
+| `em_revisao` | 3h | 16 | 0.2h |
+| `em_conformidade` | 2.9h | 6 | 0.5h |
+| `reivindicada` | 2.4h | 16 | 0.2h |
 | `contexto_pendente` | 1.2h | 42 | 0h |
-| `executando` | 0.7h | 15 | 0h |
+| `executando` | 0.7h | 16 | 0h |
 
 ## Achados
 

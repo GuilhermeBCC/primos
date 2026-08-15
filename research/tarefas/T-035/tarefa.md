@@ -4,14 +4,14 @@ tipo_documento: operacao.tarefa
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tarefa_id: T-035
-estado_operacional: em_conformidade
+estado_operacional: concluida
 papel: montador-contexto
 lab: LAB-GENERALIZACAO-ESPECTRAL-ALGEBRICA
 classe: migracao
 prioridade: 5
 isencao_criterio_de_morte: transcricao verbatim: a correcao e o digest da origem conferir na integracao, nao uma medicao que possa falsear hipotese
 criado_em: 2026-08-14T22:51:58.368Z
-atualizado_em: 2026-08-15T05:32:59.072Z
+atualizado_em: 2026-08-15T05:52:46.128Z
 ---
 
 # T-035 — Migrar a linhagem generalizacao_espectral_algebrica

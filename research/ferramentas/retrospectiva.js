@@ -5,7 +5,7 @@
 // estado_documental: ativo
 // autoria: Guilherme Farias Lima
 // criado_em: 2026-08-12
-// atualizado_em: 2026-08-14
+// atualizado_em: 2026-08-15
 "use strict";
 
 // Mede o proprio fluxo. E a peca que separa um sistema que RODA de um que MELHORA: sem ela,
@@ -35,7 +35,7 @@ const fs = require("node:fs");
 const path = require("node:path");
 const { dataLocal, listMarkdownFiles, parseMarkdownFile } = require("./metadata");
 const { listTasks, readTask } = require("./tarefas");
-const { bloqueios } = require("./revisao-critica");
+const { alvoCobre, bloqueios } = require("./revisao-critica");
 const { ler: lerLabs } = require("./labs");
 const { createOpportunity, listOpportunities } = require("./oportunidades");
 
@@ -159,7 +159,9 @@ function pulsoAnterior(hoje) {
 
 function medirPulso(root, tarefas, oportunidades, agora, hoje, bloqueados = new Set()) {
   const anterior = pulsoAnterior(hoje);
-  const inicio = anterior ? Date.parse(anterior.data) : null;
+  // A data civil do projeto e -03:00 (metadata.js, FUSO_MINUTOS). Date.parse("YYYY-MM-DD")
+  // sozinho daria meia-noite UTC e roubaria 3h da fronteira do periodo.
+  const inicio = anterior ? Date.parse(`${anterior.data}T00:00:00-03:00`) : null;
 
   const noPeriodo = (t) => {
     if (inicio === null) return true; // primeiro pulso: o periodo e toda a historia, e a projecao declara
@@ -188,18 +190,26 @@ function medirPulso(root, tarefas, oportunidades, agora, hoje, bloqueados = new 
     const ev = eventosDe(root, t.id).filter((e) => e.payload?.estado_destino === "falhou").at(-1);
     return ev?.payload?.por_criterio_de_morte === "sim";
   });
-  const hipoteses = respondidas.filter((t) => !bloqueados.has(t.id));
-  const contestadas = respondidas.filter((t) => bloqueados.has(t.id));
+  // Cobertura por alvoCobre, nao por igualdade: parecer em lote (T-008..T-015) e formato
+  // real deste repositorio, e Set.has nao enxerga faixa.
+  const bloqueada = (t) => [...bloqueados].some((alvo) => alvoCobre(alvo, t.id));
+  const hipoteses = respondidas.filter((t) => !bloqueada(t));
+  const contestadas = respondidas.filter(bloqueada);
 
   // Movimento epistemologico: cada linha de propriedade.log.md e um lote registrado de
   // mudanca de fase ou estado. Conta-se o registro; intencao sem registro nao conta.
   const movimentos = [];
+  let movimentosSemData = 0;
   try {
     const txt = fs.readFileSync(path.join(PROJECT_ROOT, "research", "migracao", "propriedade.log.md"), "utf8");
     for (const linha of txt.split("\n")) {
       const c = linha.split("|").map((x) => x.trim());
-      if (c.length < 8 || !/^\d+$/.test(c[1]) || !/^\d{4}-\d{2}-\d{2}$/.test(c[2])) continue;
-      if (inicio !== null && Date.parse(c[2]) < inicio) continue;
+      if (c.length < 9 || !/^\d+$/.test(c[1])) continue; // linha completa: 2 bordas + 7 celulas
+      // Data ilegivel ("undefined", defeito do escritor) nao se descarta em silencio: sem
+      // data nao ha periodo, entao conta a parte, sempre — numero suspeito nunca vira
+      // omissao (AGENTS.md 2.4). A primeira medicao publicou 3 onde o log tinha 9.
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(c[2])) { movimentosSemData += 1; continue; }
+      if (anterior && c[2] < anterior.data) continue; // datas civis comparam como texto
       movimentos.push({ data: c[2], tipo: c[5] });
     }
   } catch { /* sem manifesto de propriedade: nada a contar */ }
@@ -211,7 +221,7 @@ function medirPulso(root, tarefas, oportunidades, agora, hoje, bloqueados = new 
     try {
       const txt = fs.readFileSync(path.join(PROJECT_ROOT, l.arquivo.replace(/lab\.md$/, "lab.log.md")), "utf8");
       const datas = [...txt.matchAll(/^\|\s*\d+\s*\|\s*(\d{4}-\d{2}-\d{2})\s*\|/gm)].map((x) => x[1]);
-      return datas.length > 0 && (inicio === null || Date.parse(datas.at(-1)) >= inicio);
+      return datas.length > 0 && (!anterior || datas.at(-1) >= anterior.data);
     } catch { return false; }
   });
 
@@ -227,6 +237,7 @@ function medirPulso(root, tarefas, oportunidades, agora, hoje, bloqueados = new 
     contestadas: contestadas.map((t) => ({ id: t.id, status: t.status })),
     terminais_por_classe: Object.entries(porClasse).sort((a, b) => b[1] - a[1]).map(([classe, n]) => ({ classe, n })),
     movimentos_epistemologicos: movimentos.length,
+    movimentos_sem_data: movimentosSemData,
     labs_ativos: { n: ativos.length, total: labs.length, ids: ativos.map((l) => l.id) },
     oportunidades_pesquisa: {
       abertas: abertas.length,
@@ -462,7 +473,7 @@ function renderizar(m, a) {
       ? [`- contestadas, fora da conta: ${m.pulso.contestadas.map((h) => `${h.id} (\`${h.status}\`, bloqueante aberto)`).join(", ")} — resposta em disputa não é resposta`]
       : []),
     `- tarefas terminais no período, por classe: ${m.pulso.terminais_por_classe.map((c) => `\`${c.classe}\` ${c.n}`).join(", ") || "_nenhuma_"} — fonte: campo \`classe\` de \`tarefa.md\``,
-    `- movimentos de fase/estado epistemológico: **${m.pulso.movimentos_epistemologicos}** lote(s) registrado(s) — fonte: \`research/migracao/propriedade.log.md\``,
+    `- movimentos de fase/estado epistemológico: **${m.pulso.movimentos_epistemologicos}** lote(s) no período${m.pulso.movimentos_sem_data ? ` + **${m.pulso.movimentos_sem_data}** com data ilegível no log, contados à parte por não terem período` : ""} — fonte: \`research/migracao/propriedade.log.md\``,
     `- labs com atividade registrada: **${m.pulso.labs_ativos.n}** de ${m.pulso.labs_ativos.total}${m.pulso.labs_ativos.n ? ` — ${m.pulso.labs_ativos.ids.join(", ")}` : ""} — fonte: última entrada datada de cada \`lab.log.md\``,
     `- oportunidades de pesquisa: abertas **${m.pulso.oportunidades_pesquisa.abertas}**${m.pulso.oportunidades_pesquisa.idade_mediana_dias != null ? ` (idade mediana ${m.pulso.oportunidades_pesquisa.idade_mediana_dias} dia(s))` : ""}, aceitas/em tarefa ${m.pulso.oportunidades_pesquisa.aceitas} — fonte: front matter em \`research/oportunidades/\``,
     "",

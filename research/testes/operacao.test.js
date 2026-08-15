@@ -475,6 +475,29 @@ test("retrospectiva separa morte pelo criterio de ma formulacao", () => {
   assert.deepEqual(saudavel, []);
 });
 
+test("pulso: a regra do vazio exige dois zeros MEDIDOS, e funil seco e achado proprio", () => {
+  // Zero nao-medido nao e zero: pulso anterior sem marca (null) nao arma a regra, senao a
+  // primeira rodada apos criar o protocolo ja inverteria a fila sem dois zeros reais.
+  const base = {
+    falhas: { total: 0, por_criterio: 0, ma_formulacao: 0, nao_absorvidas_pelo_lab: [] },
+    bloqueios: [], labs: { total: 1, sem_objeto: 0 }, oportunidades: { para_lab: 0 },
+  };
+  const pulso = (prev, abertas) => ({
+    periodo: { inicio: "2026-08-14", fim: "2026-08-15" },
+    hipoteses_testadas: [], contestadas: [], terminais_por_classe: [],
+    movimentos_epistemologicos: 0, movimentos_sem_data: 0,
+    labs_ativos: { n: 0, total: 1, ids: [] },
+    oportunidades_pesquisa: { abertas, aceitas: 0, idade_mediana_dias: null },
+    hipoteses_pulso_anterior: prev,
+  });
+  const chaves = (m) => achadosRetro(m).map((x) => x.chave);
+  assert(chaves({ ...base, pulso: pulso(0, 1) }).includes("regra-do-vazio"));
+  assert(!chaves({ ...base, pulso: pulso(null, 1) }).includes("regra-do-vazio"));
+  assert(!chaves({ ...base, pulso: pulso(1, 1) }).includes("regra-do-vazio"));
+  assert(chaves({ ...base, pulso: pulso(null, 0) }).includes("funil-de-pesquisa-seco"));
+  assert(!chaves({ ...base, pulso: pulso(null, 1) }).includes("funil-de-pesquisa-seco"));
+});
+
 test("livelock: dois atores no mesmo muro escalam para o diretor, e bloqueada sai da fila", async () => {
   const raiz = fs.mkdtempSync(path.join(os.tmpdir(), "research-muro-"));
   const root = path.join(raiz, "tarefas");

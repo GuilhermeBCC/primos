@@ -22,7 +22,7 @@ atualizado_em: 2026-08-15
 - **hipóteses testadas: 0** — fonte: eventos das tarefas de classe `pesquisa` terminais que responderam à própria pergunta (`falhou` só conta pelo critério de morte; parecer bloqueante aberto não conta)
 - contestadas, fora da conta: T-033 (`concluida`, bloqueante aberto) — resposta em disputa não é resposta
 - tarefas terminais no período, por classe: `migracao` 15, `pesquisa` 1 — fonte: campo `classe` de `tarefa.md`
-- movimentos de fase/estado epistemológico: **3** lote(s) registrado(s) — fonte: `research/migracao/propriedade.log.md`
+- movimentos de fase/estado epistemológico: **3** lote(s) no período + **7** com data ilegível no log, contados à parte por não terem período — fonte: `research/migracao/propriedade.log.md`
 - labs com atividade registrada: **0** de 18 — fonte: última entrada datada de cada `lab.log.md`
 - oportunidades de pesquisa: abertas **3** (idade mediana 1 dia(s)), aceitas/em tarefa 0 — fonte: front matter em `research/oportunidades/`
 
@@ -49,7 +49,7 @@ atualizado_em: 2026-08-15
 ## Labs e fila
 
 - labs: 18, abertos 13, sem objeto **2**
-- oportunidades: 83, abertas 36, marcadas para lab 0
+- oportunidades: 84, abertas 36, marcadas para lab 0
 - pareceres bloqueantes: **5**
 - transições históricas (válidas quando ocorreram, fora do `NEXT` atual): 8
 
@@ -76,14 +76,14 @@ atualizado_em: 2026-08-15
 
 - concluídas: **37**, mediana de **24.3h** e **5** transições da criação ao fim
 - gargalo: **`criada`** com 808h somadas em 41 passagens
-- viva parada há mais tempo: **T-034** em `em_revisao` há 12.1h
+- viva parada há mais tempo: **T-034** em `em_revisao` há 12.4h
 
 | estado | espera acumulada | passagens | média |
 |---|--:|--:|--:|
 | `criada` | 808h | 41 | 19.7h |
-| `contexto_pronto` | 54.5h | 22 | 2.5h |
+| `contexto_pronto` | 54.8h | 22 | 2.5h |
 | `resultado_entregue` | 38.4h | 21 | 1.8h |
-| `em_revisao` | 18.7h | 21 | 0.9h |
+| `em_revisao` | 19.6h | 21 | 0.9h |
 | `bloqueada` | 14.5h | 20 | 0.7h |
 | `montando_contexto` | 12.5h | 42 | 0.3h |
 | `em_conformidade` | 5.8h | 9 | 0.6h |

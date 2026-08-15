@@ -107,6 +107,32 @@ O achado da proposta continua valendo; o **numero** que o acompanha, nao.
 **Menor conserto:** ja aplicado por mim na oportunidade encaminhada — **`OP-061`** transcreve a
 proposta e carrega a ressalva escrita, para que a triagem nao herde o 13.
 
+### A4 — sem severidade contra esta entrega: as 14 entradas de historico ficaram **sem data**, e a culpa nao e do executor
+
+Registro aqui porque foi conferindo **esta** entrega que eu o achei, e porque ele muda o que a
+retrospectiva de hoje diz. As 14 entradas que `T-034` escreveu em `lab.log.md` sao, literalmente:
+
+```
+| 2 | undefined | diretor | labs.js atualizar (T-034) | correcao | objeto/criterio formulados ... |
+```
+
+A coluna de data traz a string `undefined`. **Nao e defeito de `agente-1`:** ele usou
+`labs.js atualizar`, o preflight passou, e a causa e anterior — `historico.js` da a `data` um
+padrao **so na CLI** (`main:148`), de modo que qualquer chamador programatico que a omita grava
+`undefined`. Extensao medida em todo o `research/`: **49 entradas sem data contra 963 datadas**,
+em mais de 20 arquivos, entre eles `research/governanca/DESPERTAR.log.md` e
+`research/migracao/propriedade.log.md`.
+
+**Por que importa para a leitura desta entrega:** a retrospectiva de 2026-08-15 imprime
+`labs com atividade registrada: **0** de 18` no mesmo periodo em que `T-034` mexeu em **14**
+labs. O numero nao contradiz a entrega — `retrospectiva.js:208` exige `\d{4}-\d{2}-\d{2}` na
+celula de data, nao acha nenhuma, e cai para a data de criacao. Quem ler a retrospectiva de hoje
+sem este paragrafo conclui que os labs estao parados no dia em que 14 andaram.
+
+Registrado em **`OP-069`**. Nao atribuo severidade contra `T-034`: nenhuma afirmacao da entrega
+fica falsa por isto, e §5.7 diz a verdade quando afirma ter registrado a entrada faltante em cada
+`lab.log.md` — ela foi registrada, e a ferramenta e que nao a datou.
+
 ## Explicação rival
 
 A explicacao mais barata que produziria o mesmo resultado: **os 14 objetos sao invencao do
@@ -208,6 +234,9 @@ pedir perdao.
 ## Oportunidades
 
 - **`OP-058` a `OP-067`** — as 10 acima, encaminhadas por mim ao decidir as propostas;
+- **`OP-069`** — achado meu (A4), sobre o **fluxo**: `historico.js` grava data `undefined` quando
+  chamado como modulo (49 entradas no repositorio), e por isso o `## Pulso da pesquisa` de hoje
+  le 0 labs ativos num dia de 14. E o instrumento de medir o fluxo cego para as proprias escritas;
 - **`OP-068`** — achado meu, sobre o **fluxo** e nao sobre a pesquisa (papel §11): o vocabulario
   de severidade do papel (`bloqueante|substantivo|menor|observacao`) nao existe na ferramenta que
   grava o parecer (`bloqueante|maior|menor`), e `DESPERTAR.md` §5 usa o da ferramenta. O papel se

@@ -12,7 +12,7 @@ atualizado_em: 2026-08-15
 **Gerado por** `node research/ferramentas/oportunidades.js fila`. Não editar à mão:
 divergência entre esta projeção e os documentos é defeito da projeção.
 
-Total: 68.
+Total: 69.
 
 ## Aguardando triagem do planejador
 
@@ -39,6 +39,7 @@ Total: 68.
 | OP-066 | `registro` | aberta | T-034 proposta do executor (agente-1), confirmada por agente-3 | 2026-08-15 | [[research/oportunidades/OP-066-encerrar-lab-relacao-primo-quadrado-avancado-com-desfecho-re]] |
 | OP-067 | `defeito` | aberta | T-034 proposta do executor (agente-1), confirmada por agente-3 | 2026-08-15 | [[research/oportunidades/OP-067-campo-tipo-de-uma-proposta-sobrescreve-o-tipo-do-bloco-em-pr]] |
 | OP-068 | `defeito` | aberta | agente-3 (revisor-critico) ao emitir o parecer de T-034 | 2026-08-15 | [[research/oportunidades/OP-068-vocabulario-de-severidade-do-papel-revisor-critico-nao-exist]] |
+| OP-069 | `defeito` | aberta | agente-3 (revisor-critico) ao conferir a retrospectiva de 2026-08-15 contra o que T-034 escreveu | 2026-08-15 | [[research/oportunidades/OP-069-historico-js-grava-a-data-literal-undefined-quando-chamado-c]] |
 
 ## Aceitas
 

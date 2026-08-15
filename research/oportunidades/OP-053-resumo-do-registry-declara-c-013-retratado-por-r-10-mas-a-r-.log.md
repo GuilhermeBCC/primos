@@ -1,0 +1,19 @@
+---
+id: research.historico.oportunidades-op-053-resumo-do-registry-declara-c-013-retratado-por-r-10-mas-a-r-
+tipo_documento: operacao.historico_arquivo
+estado_documental: ativo
+autoria: Guilherme Farias Lima
+alvo: research/oportunidades/OP-053-resumo-do-registry-declara-c-013-retratado-por-r-10-mas-a-r-.md
+criado_em: 2026-08-14
+atualizado_em: 2026-08-14
+---
+
+# Histórico — OP-053-resumo-do-registry-declara-c-013-retratado-por-r-10-mas-a-r-.md
+
+Append-only. Protocolo: `research/governanca/protocolos/historico-de-arquivo.md`.
+
+## Entradas
+
+| # | data | papel | origem | tipo_mudanca | motivo | digest_depois |
+|--:|------|-------|--------|--------------|--------|---------------|
+| 1 | 2026-08-14 | sistema | OP-033, ao marcar C-012 | criacao | achado em OP-033, ao marcar C-012: resumo do REGISTRY declara C-013 retratado por R-10, mas a R-10 retrata outra frase e nao o cita | 95cc00aedd1e |

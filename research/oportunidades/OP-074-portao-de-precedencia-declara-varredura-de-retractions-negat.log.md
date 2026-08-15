@@ -1,0 +1,20 @@
+---
+id: research.historico.oportunidades-op-074-portao-de-precedencia-declara-varredura-de-retractions-negat
+tipo_documento: operacao.historico_arquivo
+estado_documental: ativo
+autoria: Guilherme Farias Lima
+alvo: research/oportunidades/OP-074-portao-de-precedencia-declara-varredura-de-retractions-negat.md
+criado_em: 2026-08-15
+atualizado_em: 2026-08-15
+---
+
+# Histórico — OP-074-portao-de-precedencia-declara-varredura-de-retractions-negat.md
+
+Append-only. Protocolo: `research/governanca/protocolos/historico-de-arquivo.md`.
+
+## Entradas
+
+| # | data | papel | origem | tipo_mudanca | motivo | digest_depois |
+|--:|------|-------|--------|--------------|--------|---------------|
+| 1 | 2026-08-15 | sistema | T-036 (agente-3, revisor-integrador), achado 1 de RC-T-036 | criacao | achado em T-036 (agente-3, revisor-integrador), achado 1 de RC-T-036: portao de precedencia declara varredura de RETRACTIONS negativa a partir de lista de termos que nao inclui o simbolo da conclusao do documento migrado, e o resultado negativo e artefato da lista | 3aba0dc49204 |
+| 2 | 2026-08-15 | revisor-integrador | T-036 (agente-3) | correcao | corpo preenchido no mesmo ato da criacao: oportunidade, por que vale com a varredura remedida contra obsidian/brain/.research/RETRACTIONS.md (5 termos do portao = 0 ocorrencias, C_k nao buscado = 1, R-04), custo, criterio de morte e busca de duplicata (OP-070/071/073/028/051/053/032/003 conferidas como eixo diferente) | 24bb2206c459 |

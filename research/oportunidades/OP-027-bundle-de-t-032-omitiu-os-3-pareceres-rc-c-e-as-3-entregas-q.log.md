@@ -20,3 +20,4 @@ Append-only. Protocolo: `research/governanca/protocolos/historico-de-arquivo.md`
 | 2 | 2026-08-13 | revisor-critico | T-032, revisao critica de merito por opus-rodada-3 | extensao | corpo preenchido: oportunidade falseavel, por que vale, custo, criterio de morte e busca de duplicata | 91f7a5677c1e |
 | 3 | undefined | arquiteto | conserto 1 — classe de defeito | extensao | classe_defeito atribuida no backfill das 9 vivas: o bundle e uma representacao do repositorio que divergiu dele: omitiu a entrega que ja media a mesma entidade | f06ce961496d |
 | 4 | 2026-08-14 | arquiteto | OP-028 | correcao | papel_alvo montador-contexto: a oportunidade descreve defeito de montagem e agora tem rota ate quem monta | 5a4257c62638 |
+| 5 | undefined | arquiteto | as quatro mecanicas de 14/ago | reclassificacao | o cruzamento ganhou o sinal do nome do arquivo e passou a achar as 6 fontes omitidas, contra 5 antes | d211acadf26b |

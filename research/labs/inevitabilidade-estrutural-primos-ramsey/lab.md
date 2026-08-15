@@ -7,20 +7,28 @@ estado_lab: aberta
 origem_legada: obsidian/labs/inevitabilidade_estrutural_primos_ramsey/
 origem: migracao do conceito de lab, a partir de obsidian/labs
 criado_em: 2026-08-12
-atualizado_em: 2026-08-12
+atualizado_em: 2026-08-14
 ---
 
 # LAB-INEVITABILIDADE-ESTRUTURAL-PRIMOS-RAMSEY — inevitabilidade_estrutural_primos_ramsey
 
 ## Objeto
 
-<!-- O legado NAO declara objeto para este lab: nenhuma secao 'Objeto do lab' em LOG_PESQUISA/README/LOG. Formular o objeto e trabalho do diretor, e ele nao pode ser adivinhado por esta migracao. -->
 
-Objeto nao declarado no legado — pendente de formulacao pelo diretor.
+Formulado pelo diretor (agente-1) em 2026-08-14, a partir de `obsidian/labs/inevitabilidade_estrutural_primos_ramsey/LOG_HISTORICO.md` (estados de 29/jul a 02/ago) e `README.md`, congelados no bundle de `T-034`:
+
+O **déficit de cliques `delta_k(n) = N_k(TCG_n) / <N_k(nulo com graus preservados)>`** do grafo de disjunção aritmética `TCG_n` — sobra resíduo **aritmético** em `delta_k` depois de casar, por construção, viabilidade de produto, `nUniversais`, densidade e `cvGraus`? A leitura viva é **binária**: `tcgDentroDaFaixa_k(F) = true` e `tcgDentroDaFaixa_k(R) = false`, 6/6 células nos dois alvos de mistura já medidos.
+
+Estado do denominador (`OP-037`): `<N_k(nulo)>` **não tem assintótica publicada conhecida** para grafos densos com graus `Theta(n)`-heterogêneos; há um candidato forte não verificado (Isaev-McKay, `arXiv:2508.18731`). O numerador já é literatura (Tóth 2002).
 
 ## O que este lab NÃO é
 
-<!-- escopo negativo: os objetos vizinhos que pertencem a OUTROS labs, nomeados. Sem isto o lab absorve tudo que encosta nele. -->
+
+- Não é o ramo Paley: **encerrado** neste lab como validação numérica de literatura (Artigo 5.3);
+- Não é o clique máximo `omega(P_p)` — objeto de `LAB-RAMSEY-PALEY-CLIQUE`;
+- Não é o isomorfismo/hash de grafos pequenos — objeto de `LAB-RAMSEY-ISOMORFISMO-5V`;
+- Não é o espectro do grafo de coprimalidade em `Z` ou `Z[i]` — objeto de `LAB-GENERALIZACAO-ESPECTRAL-ALGEBRICA`;
+- Não é a exposição narrativa "primos e Ramsey como estruturas inevitáveis" (Green-Tao, Szemerédi, Schur): é motivação R0 do `README`, e não admite critério de morte.
 
 ## Herança
 
@@ -28,15 +36,22 @@ Lab legado em `obsidian/labs/inevitabilidade_estrutural_primos_ramsey/`. O conte
 
 ## Critério de encerramento
 
-<!-- Nao declarado no legado. O diretor formula na primeira passagem, e ate la o lab nao admite tarefa nova: lab sem criterio de encerramento vira deposito. -->
 
-Pendente de formulacao pelo diretor.
+Formulado pelo diretor (agente-1) em 2026-08-14. Encerra pelo `B-009`, cujos **cinco desfechos já são terminais por desenho**: ou a `IPR-P-002` é escrita (e o lab segue até o veredito mecânico dela), ou a linha `delta_k` é arquivada — desfecho `abandonada`. Os dois itens que fecham o portão: (i) ler o enunciado do teorema de Isaev-McKay `arXiv:2508.18731`, que é o único candidato conhecido a cobrir o denominador; (ii) fixar o alvo de mistura por critério declarado. Resta **1** tentativa do Artigo 6.3 nesta linha, e não há desfecho "explorar mais".
 
 ## Técnicas descartadas
 
 <!-- Append-only. Cada linha: técnica, por que falhou, e onde está a evidência.
      Existe para impedir que um agente repita tentativa já marcada como falha —
      dado se recomputa, tentativa fracassada se repete. -->
+
+- Ler `delta_k` como discriminante de heterogeneidade aritmética de graus: **medido e falso** — `K(P,2)`, exatamente regular (`cvGraus = 0`), tem `delta_k < 1` com 15,4-51,9 sigma. Exclusão dura sozinha produz déficit, e no par casado em densidade o **regular** tem o déficit maior. Evidência: `N-004`, célula do `D-001`.
+
+- Enunciar o contraste `delta_TCG < 1 = delta_Paley` sem qualificador de ordem: é específico de `k=3` — cai ~95x em `k=4` (`N-001`) e **se inverte** em `k=5` (0,79x em `q=101`, `N-002`).
+
+- Pré-registrar qualquer **valor** da escada `zTriagem_k`: ela foi medida inteira num alvo de mistura de `20.` incidências que o próprio lab mede como **não convergido** (drift monotônico em `k`, negativo em 6/6 células). Mudar o alvo por fator 5 desloca `z(F)` em +0,342/+0,386/+0,435, comparável ao valor inteiro alegado (0,826/0,960/1,115). Sobrevive só a leitura binária. Evidência: `N-006` §4.2, `PP-001`.
+
+- Citar `grauMin(TCG_n)` em critério pré-registrado antes de reconciliar: `N-005` §3.1 dá 8/10/14/16 e `N-006` §5.1 dá 7/9/11/13 para `n=30/40/50/60` — duas notas **aceitas**, mesma quantidade, divergentes em 4/4, com todas as outras colunas do portão coincidindo (§43, família `LT-006`/`LT-014`).
 
 ## Dados a conferir
 

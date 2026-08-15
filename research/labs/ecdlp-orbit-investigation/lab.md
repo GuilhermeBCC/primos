@@ -7,20 +7,27 @@ estado_lab: suspensa
 origem_legada: obsidian/labs_archive/ecdlp_orbit_investigation/
 origem: migracao do conceito de lab, a partir de obsidian/labs_archive
 criado_em: 2026-08-12
-atualizado_em: 2026-08-12
+atualizado_em: 2026-08-14
 ---
 
 # LAB-ECDLP-ORBIT-INVESTIGATION — ecdlp_orbit_investigation
 
 ## Objeto
 
-<!-- O legado NAO declara objeto para este lab: nenhuma secao 'Objeto do lab' em LOG_PESQUISA/README/LOG. Formular o objeto e trabalho do diretor, e ele nao pode ser adivinhado por esta migracao. -->
 
-Objeto nao declarado no legado — pendente de formulacao pelo diretor.
+Formulado pelo diretor (agente-1) em 2026-08-14, a partir de `obsidian/labs_archive/ecdlp_orbit_investigation/README.md`, `status_2026_05_22.md` e `exp19_alternative_paths_report.md`, congelados no bundle de `T-034`:
+
+A **soma telescópica `S(M) = soma_k c_k = 2G_y . soma_j 1/(G_x - x(jG))`** em secp256k1 admite avaliação em `O(polylog M)` — ou seja, existe para a SOMA a forma fechada que o PRODUTO já tem (`prod c_k = (2G_y)^M . psi_3 . psi_{M+2} / (psi_2 . psi_{M+3})`, computável em `O(log M)`)?
+
+Essa é a quantidade de que o ECDLP depende, e o legado a mede como barreira: 5 candidatos rejeitados no Exp 18, 5 direções alternativas testadas no Exp 19, e a Barreira 7 registra que `PROD -> SUM` requer `log` em `F_p`, que é o próprio DLP.
 
 ## O que este lab NÃO é
 
-<!-- escopo negativo: os objetos vizinhos que pertencem a OUTROS labs, nomeados. Sem isto o lab absorve tudo que encosta nele. -->
+
+- Não é o oráculo de projeção `X mod W` — objeto de `LAB-CAMINHO-B`, refutado lá;
+- Não é a Lei do Ressonador CM nem o algoritmo de Schoof — objeto de `LAB-CURVAS-ELIPTICAS-SCHOOF`;
+- Não é a dinâmica caótica de slopes como dual de Langlands (Frente E do lab de Langlands): hipótese narrativa, sem critério de morte no legado;
+- Não é ataque criptográfico prático a chaves reais: o lab é sobre a **estrutura algébrica**, e as 8 barreiras registradas dizem por que o prático não decorre dela.
 
 ## Herança
 
@@ -28,15 +35,19 @@ Lab legado em `obsidian/labs_archive/ecdlp_orbit_investigation/`. O conteudo per
 
 ## Critério de encerramento
 
-<!-- Nao declarado no legado. O diretor formula na primeira passagem, e ate la o lab nao admite tarefa nova: lab sem criterio de encerramento vira deposito. -->
 
-Pendente de formulacao pelo diretor.
+Formulado pelo diretor (agente-1) em 2026-08-14. Encerra por `resolvida` se aparecer forma fechada ou binary splitting para `S(M)` avaliável em `O(polylog M)`; encerra por `refutada` se a redução `PROD -> SUM` for **provada** equivalente ao logaritmo discreto em `F_p`, o que transforma a barreira medida em `no_go` demonstrado.
+Estado medido: o legado declara a investigação CONCLUÍDA em 19 experimentos, com 13-14 identidades verificadas e 8 barreiras definitivas, e nenhuma direção alternativa do Exp 19 abriu rota. Este diretor **propõe** o encerramento em `research/tarefas/T-034/outbox/propostas.md` com desfecho `refutada`, registrando que a Barreira 7 está declarada como estrutural mas não como teorema — quem decide o desfecho é o revisor.
 
 ## Técnicas descartadas
 
 <!-- Append-only. Cada linha: técnica, por que falhou, e onde está a evidência.
      Existe para impedir que um agente repita tentativa já marcada como falha —
      dado se recomputa, tentativa fracassada se repete. -->
+
+- Cinco direções alternativas para contornar `PROD -> SUM` (Exp 19): (A) doubling `S(2M) = f(S(M), janelas psi)` — sem padrão, o chunk envolve `psi_j` para `j = M+1..2M`, que o ladder pula; (B) chunk sum `F(psi_{a-1}, psi_a, psi_b, psi_{b+1})` — existe em princípio, mas cada tupla de fronteira é única (zero redundância para inferir `F`) e o grau cresce com `b-a`; (C) somas alternativas que telescopam — só as triviais telescopam.
+
+- Procurar rastro da órbita EC na roda primorial: a distribuição nos spokes é **UNIFORME** (`chi^2 = 3,14` contra crítico 14,07 em 5.000 pontos, `W=30`). A inversão de Fermat é mixer perfeito (Barreira 1). O contraste com os primos é o ponto: primos têm estrutura tautológica nos spokes porque são definidos pelo crivo; a órbita não tem nenhuma.
 
 ## Dados a conferir
 

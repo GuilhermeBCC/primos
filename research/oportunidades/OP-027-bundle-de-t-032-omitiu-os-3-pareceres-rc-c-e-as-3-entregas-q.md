@@ -5,7 +5,7 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: divergencia-nao-comparada
-estado: aberta
+estado: encerrada
 origem: T-032, revisao critica de merito por opus-rodada-3
 papel_alvo: montador-contexto
 criado_em: 2026-08-13
@@ -72,4 +72,32 @@ trata da **seleção** de documentos de disputa para o bundle. Sem duplicata.
 
 ## Decisão
 
-<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+**Consertada em 2026-08-14, e o último sexto exigiu um terceiro sinal.**
+
+O cruzamento de registro (`cruzarRegistro`) nasceu desta oportunidade e cobria dois
+sinais — campo `alvo_entidade` e menção no título H1. Medido contra as **seis** fontes
+que esta oportunidade nomeou, achava **cinco**:
+
+| fonte omitida em `T-032` | sinal que a pega |
+|---|---|
+| `RC-C-020…` | `alvo_entidade` |
+| `RC-C-043…` | `alvo_entidade` |
+| `RC-C-097…` | `alvo_entidade` |
+| `T-008-c-043.md` | título |
+| `T-009-c-020.md` | título |
+| `T-011-c-097.md` | **nenhum** — agora: nome do arquivo |
+
+`T-011-c-097.md` não tem o campo **e** o H1 não cita a entidade: *"T-011 — a barreira
+espectral é resultado próprio, e o enunciado é maior que a prova"*. Quem batiza um
+arquivo de `T-011-c-097.md` está declarando o alvo no nome, e o nome é tão deliberado
+quanto o campo — só não é legível por schema.
+
+**Custo do terceiro sinal, medido:** o cruzamento das três entidades de `T-032` passou de
+11 para **12** achados. Exatamente o documento que faltava, e nenhum falso-positivo.
+Entidade que ninguém cita continua devolvendo lista vazia.
+
+O resultado vai ao `MANIFESTO` como **referência**, nunca para dentro do bundle: listar
+custa bytes desprezíveis, incluir custaria um terço do teto que `OP-016` mediu.
+
+**Rota de fluxo, de quebra:** esta oportunidade recebeu `papel_alvo: montador-contexto`
+ao consertar `OP-028`, e hoje chega sozinha a quem monta — foi ela que motivou a rota.

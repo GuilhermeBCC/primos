@@ -17,3 +17,4 @@ Append-only. Protocolo: `research/governanca/protocolos/historico-de-arquivo.md`
 | # | data | papel | origem | tipo_mudanca | motivo | digest_depois |
 |--:|------|-------|--------|--------------|--------|---------------|
 | 1 | 2026-08-14 | agente-2 | preparacao da linhagem KUM | criacao | migrado do legado na fase preparada; corpo verbatim, sem atribuir rigor nem estado epistemologico | 783bd05508f2 |
+| 2 | 2026-08-14 | arquiteto | OP-050 | correcao | cabecalho passou a transcrever a instrucao de recorte do inventario, que a preparacao nao executa (OP-050) | 7bb7adf1c5f7 |

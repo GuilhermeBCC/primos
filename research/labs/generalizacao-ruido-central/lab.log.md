@@ -17,3 +17,4 @@ Append-only. Protocolo: `research/governanca/protocolos/historico-de-arquivo.md`
 | # | data | papel | origem | tipo_mudanca | motivo | digest_depois |
 |--:|------|-------|--------|--------------|--------|---------------|
 | 1 | 2026-08-12 | arquiteto | migracao do conceito de lab | criacao | registra o lab legado como entidade da camada nova; conteudo permanece no legado e o objeto foi transcrito quando declarado | 4eac300ce53b |
+| 2 | undefined | diretor | labs.js atualizar (T-034) | correcao | objeto/criterio formulados pelo diretor (agente-1) em 2026-08-14, a partir do bundle de T-034 | 3541fd30e52b |

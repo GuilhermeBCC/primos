@@ -22,6 +22,7 @@
 
 const fs = require("node:fs");
 const path = require("node:path");
+const { appendHistory } = require("./historico.js");
 const { dataLocal, listMarkdownFiles, parseMarkdownFile } = require("./metadata");
 const { listTasks } = require("./tarefas");
 
@@ -173,6 +174,19 @@ function atualizar(slugLab, campos) {
   }
   texto = texto.replace(/^atualizado_em: .*$/m, `atualizado_em: ${campos.data || dataLocal()}`);
   fs.writeFileSync(arquivo, texto, "utf8");
+
+  // `lab.md` tem historico proprio, e `validar.js` compara o digest do arquivo com a ultima
+  // entrada dele. Esta funcao reescrevia secoes e nunca registrava, entao TODA formulacao de
+  // objeto pelo diretor deixava o aviso *"mudou fora do protocolo"* para tras — 14 labs de
+  // uma vez, na rodada de 14/ago. Quem escreve registra; foi o mesmo conserto que
+  // `preparar-linhagem.js aplicar` recebeu no mesmo dia, pela mesma causa.
+  appendHistory(arquivo, {
+    motivo: `campos atualizados: ${Object.keys(campos).filter((k) => campos[k]).join(", ")}`,
+    tipo: "correcao",
+    papel: campos.ator || "diretor",
+    origem: "labs.js atualizar",
+  });
+
   return path.relative(PROJECT_ROOT, arquivo).split(path.sep).join("/");
 }
 

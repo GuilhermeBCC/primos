@@ -308,13 +308,21 @@ function cruzarRegistro(projectRoot, entidades) {
       const h1 = (parsed.body.match(/^# (.+)$/m) || [])[1] || "";
       const porTitulo = [...alvos].filter((e) => new RegExp(`\\b${e}\\b`).test(h1));
 
-      const casadas = [...new Set([...porCampo, ...porTitulo])];
+      // (c) nome do arquivo. Medido: `T-011-c-097.md` — uma das seis omissoes que a OP-027
+      // nomeia — nao tem o campo E o H1 nao cita a entidade (*"a barreira espectral e
+      // resultado proprio"*). Os dois primeiros sinais a perdiam, e ela e entrega de parecer
+      // sobre C-097. Quem batiza `T-011-c-097.md` esta declarando o alvo no nome, e o nome
+      // e tao deliberado quanto o campo — so nao e legivel por schema.
+      const base = nome.slice(0, -3).toLowerCase();
+      const porNome = [...alvos].filter((e) => new RegExp(`(^|[^a-z0-9])${e.toLowerCase()}([^a-z0-9]|$)`).test(base));
+
+      const casadas = [...new Set([...porCampo, ...porTitulo, ...porNome])];
       if (!casadas.length) continue;
       if (!TIPOS_CRUZAVEIS.test(String(meta.tipo_documento || "")) && !porCampo.length) continue;
       achados.push({
         caminho: rel,
         entidades: casadas.join(", "),
-        via: porCampo.length ? "alvo_entidade" : "titulo",
+        via: porCampo.length ? "alvo_entidade" : (porTitulo.length ? "titulo" : "nome do arquivo"),
         titulo: h1.slice(0, 90),
       });
     }

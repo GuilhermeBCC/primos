@@ -15,6 +15,7 @@ atualizado_em: 2026-08-14
 > - **origem legada:** `obsidian/labs/crivagem_kummer_altas_dimensoes/LOG_PESQUISA.md`
 > - **digest da origem:** `34efda7f9b2838bf…`
 > - **o original declara:** nada sobre status ou rigor
+> - **o inventario pediu recorte, e a preparacao NAO recorta:** *"apenas a secao 'O que NAO fazer' (licoes com custo real) deve migrar; o resto e andaime do rito do loop, que esta sendo descontinuado."* — o corpo abaixo e o original inteiro, e a selecao e trabalho da fase `migrada`.
 
 ---
 # LOG DE PESQUISA - Crivagem de Kummer em Altas Dimensoes (`KUM`)

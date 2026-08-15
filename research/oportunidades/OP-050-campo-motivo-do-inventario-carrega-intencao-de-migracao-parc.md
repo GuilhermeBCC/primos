@@ -5,7 +5,7 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: divergencia-nao-comparada
-estado: aberta
+estado: encerrada
 origem: T-024
 criado_em: 2026-08-14
 atualizado_em: 2026-08-14
@@ -62,4 +62,28 @@ recorte. Nenhuma duplicata.
 
 ## Decisão
 
-<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+**Consertada em 2026-08-14, com a contagem que a própria oportunidade dizia não existir.**
+
+*"Hoje nada mede quantas linhas do inventário o fazem."* Medido: **1 em 1.218** —
+`crivagem_kummer_altas_dimensoes/LOG_PESQUISA.md`, a mesma que a oportunidade nomeia. É
+classe e não caso, como ela diz, mas a incidência decide o tamanho do conserto: carregar
+a intenção, e **não** construir um motor de recorte.
+
+**Recortar não era opção.** A preparação grava o arquivo inteiro por invariante
+(`dest.endsWith(conteudo)`), e é essa invariante que torna a transcrição verificável.
+Recortar trocaria transcrição por edição, que é exatamente o que a fase `preparada`
+proíbe. O que se perdia era a **intenção**, não o corpo.
+
+O cabeçalho do preparado passou a trazer, quando o `motivo` do inventário pede recorte:
+
+> - **o inventario pediu recorte, e a preparacao NAO recorta:** *"apenas a secao 'O que
+>   NAO fazer' (licoes com custo real) deve migrar; …"* — o corpo abaixo e o original
+>   inteiro, e a selecao e trabalho da fase `migrada`.
+
+Mesma regra que já vale para status e rigor: transcreve, não atribui.
+
+**Aplicado retroativamente ao documento que já estava no canônico.**
+`research/linhagens/kum/KUM-log-pesquisa.md` foi regerado pela ferramenta e comparado com
+o que estava lá: **uma única linha acrescentada, nenhuma outra diferença**. Quem
+classificar na fase `migrada` agora sabe que 3 lições eram o alvo e o resto é andaime de
+um rito descontinuado.

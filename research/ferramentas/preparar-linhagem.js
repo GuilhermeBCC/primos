@@ -164,7 +164,26 @@ function idsUnicos(prefixo, caminhos) {
   return ids;
 }
 
-function prepararUm(prefixo, origemRel, tipoDocumento, destDir, data, idResolvido, papel) {
+// O campo `motivo` do inventario as vezes carrega INSTRUCAO DE RECORTE — "apenas a secao
+// 'O que NAO fazer' deve migrar" — e nenhuma ferramenta do fluxo recorta: a preparacao
+// grava o arquivo inteiro por invariante (`dest.endsWith(conteudo)`), e essa invariante e
+// o que torna a transcricao verificavel. Recortar aqui seria trocar transcricao por
+// edicao, que e exatamente o que a fase `preparada` proibe.
+//
+// O que se perdia era a INTENCAO: `KUM-log-pesquisa.md` saiu com os 2575 bytes integrais e
+// nada no preparado dizia que 3 licoes eram o alvo e o resto andaime de um rito
+// descontinuado. Quem classificasse na fase `migrada` leria o documento inteiro sem saber.
+// Agora a intencao viaja junto, como transcricao e nao como acao — mesma regra que vale
+// para status e rigor.
+//
+// Medido no inventario inteiro antes de escrever isto: **1 linha em 1218** pede recorte
+// (`crivagem_kummer_altas_dimensoes/LOG_PESQUISA.md`). E classe e nao caso — reaparece em
+// qualquer lote onde o classificador escreva recorte —, mas a incidencia justifica
+// carregar a intencao, nao construir um motor de corte.
+const RX_RECORTE = /\b(apenas|somente|s[óo])\s+(a|as|o|os)?\s*(se[cç][aã]o|li[cç][oõ]es|parte|trecho|item|primeira|ultima)/i;
+const pedeRecorte = (motivo) => RX_RECORTE.test(String(motivo || ""));
+
+function prepararUm(prefixo, origemRel, tipoDocumento, destDir, data, idResolvido, papel, motivo) {
   const origemAbs = path.join(PROJECT_ROOT, origemRel);
   const conteudo = fs.readFileSync(origemAbs, "utf8");
   const digest = sha256(origemAbs);
@@ -192,6 +211,9 @@ function prepararUm(prefixo, origemRel, tipoDocumento, destDir, data, idResolvid
     declaracoes.length
       ? `> - **o original declara:** ${declaracoes.map((d) => `*"${d}"*`).join(" · ")}`
       : "> - **o original declara:** nada sobre status ou rigor",
+    ...(pedeRecorte(motivo)
+      ? [`> - **o inventario pediu recorte, e a preparacao NAO recorta:** *"${String(motivo).trim()}"* — o corpo abaixo e o original inteiro, e a selecao e trabalho da fase \`migrada\`.`]
+      : []),
     "",
     "---",
     "",
@@ -417,7 +439,7 @@ function main(argv) {
   }
   const registros = [];
   for (const item of itens) {
-    const r = prepararUm(prefixo, item.caminho, item.tipo_documento, destDir, data, mapaIds.get(item.caminho), papel);
+    const r = prepararUm(prefixo, item.caminho, item.tipo_documento, destDir, data, mapaIds.get(item.caminho), papel, item.motivo);
     // O destino canonico e sempre o mesmo, tenha a escrita ido para a outbox ou nao. E o que
     // a integracao usa depois, e o que impede o pendente de apontar para qualquer lugar.
     r.destinoCanonico = `research/linhagens/${prefixo.toLowerCase()}/${r.id}.md`;

@@ -7,20 +7,27 @@ estado_lab: aberta
 origem_legada: obsidian/labs/crivagem_kummer_altas_dimensoes/
 origem: migracao do conceito de lab, a partir de obsidian/labs
 criado_em: 2026-08-12
-atualizado_em: 2026-08-12
+atualizado_em: 2026-08-14
 ---
 
 # LAB-CRIVAGEM-KUMMER-ALTAS-DIMENSOES — crivagem_kummer_altas_dimensoes
 
 ## Objeto
 
-<!-- O legado NAO declara objeto para este lab: nenhuma secao 'Objeto do lab' em LOG_PESQUISA/README/LOG. Formular o objeto e trabalho do diretor, e ele nao pode ser adivinhado por esta migracao. -->
 
-Objeto nao declarado no legado — pendente de formulacao pelo diretor.
+Formulado pelo diretor (agente-1) em 2026-08-14, a partir de `obsidian/labs/crivagem_kummer_altas_dimensoes/README.md`, `01_topologia_p_adica_kummer.md` e `LOG_PESQUISA.md` (congelados no bundle de `T-034`):
+
+A densidade **`D_{K-free}^{(D)}(N)`** de coeficientes multinomiais `K`-free (valoração p-ádica `< K` para todo primo `p`) no simplexo discreto `Delta_N^D = { x : soma x_i <= N }` — existe expoente de decaimento `beta(D,K)` com `D_{K-free}^{(D)}(N) = O(N^{-beta(D,K)})` em forma fechada nos dois índices, estendendo o caso binomial `D=2`?
+
+Medido no legado, e é o ponto de partida (não o objeto): `D=3`, squarefree cai de 41,61% (`N=10`) a 3,10% (`N=80`); cubefree de 75,52% a 14,80%.
 
 ## O que este lab NÃO é
 
-<!-- escopo negativo: os objetos vizinhos que pertencem a OUTROS labs, nomeados. Sem isto o lab absorve tudo que encosta nele. -->
+
+- Não é o caso binomial `D=2` — o expoente `O(N^{-0,415})` é `C-094`, já medido e **amarelo** com ressalva de auditoria (`P-012`);
+- Não é a constante de ruído `C_k` do multinomial k-central `M_k(n)=(kn)!/(n!)^k` — objeto de `LAB-GENERALIZACAO-RUIDO-CENTRAL`;
+- Não é a lei parabólica `C(theta)` do binomial geral — objeto de `LAB-P007-LEI-PARABOLICA-R3`;
+- Não é a bipartição de Chebyshev / fronteira `p^2 <= 2n` — origem em `LAB-RELACAO-PRIMO-QUADRADO-AVANCADO`, de onde esta linha saiu como direção 3 de `PROXIMOS_PASSOS.md`.
 
 ## Herança
 
@@ -28,15 +35,19 @@ Lab legado em `obsidian/labs/crivagem_kummer_altas_dimensoes/`. O conteudo perma
 
 ## Critério de encerramento
 
-<!-- Nao declarado no legado. O diretor formula na primeira passagem, e ate la o lab nao admite tarefa nova: lab sem criterio de encerramento vira deposito. -->
 
-Pendente de formulacao pelo diretor.
+Formulado pelo diretor (agente-1) em 2026-08-14. Encerra quando:
+(a) existir forma fechada ou cota provada para `beta(D,K)`, validada **fora do domínio de ajuste** (`D>=4` ou `K>=4`), com o caso `D=2` reproduzido como controle pelo mesmo código — desfecho `resolvida`; OU
+(b) se medir que as escalas acessíveis não distinguem candidatos de `beta` (a mesma falha que deixou `C-094` em R2: ajuste empírico sem forma fechada) — desfecho `abandonada`, com o teto de escala registrado.
+Ambos são resultado; (b) é o mais barato e deve ser testado antes de escalar `N`.
 
 ## Técnicas descartadas
 
 <!-- Append-only. Cada linha: técnica, por que falhou, e onde está a evidência.
      Existe para impedir que um agente repita tentativa já marcada como falha —
      dado se recomputa, tentativa fracassada se repete. -->
+
+- Herdar a linguagem forte de `C-094` (expoente `-0,415` como se fosse teorema): é **fit empírico sem forma fechada**, tratável só como lei de potência empírica R2. Evidência: `LOG_PESQUISA.md` "O que NÃO fazer" item 1, ressalva de auditoria `P-012`. Literatura próxima identificada e não esgotada: Sarkozy; Granville-Ramare.
 
 ## Dados a conferir
 

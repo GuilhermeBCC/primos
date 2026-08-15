@@ -54,11 +54,15 @@ const chavesDe = (texto) => new Set([
   ...[...texto.matchAll(RX_CAMINHO)].map((m) => m[0]),
 ]);
 
-function oportunidadesDaOrdem(papel, tarefaDir) {
-  const base = path.join(PROJECT_ROOT, "research", "oportunidades");
+// `raiz` existe para o teste: sem ela a funcao so seria exercitavel contra a fila viva do
+// repositorio, e um teste ancorado numa oportunidade especifica quebra no dia em que ela
+// for encerrada — foi o que aconteceu com a primeira versao deste teste, escrita e
+// quebrada no mesmo turno. Mecanismo se testa com fixture; a fila viva e dado, nao contrato.
+function oportunidadesDaOrdem(papel, tarefaDir, raiz = PROJECT_ROOT) {
+  const base = path.join(raiz, "research", "oportunidades");
   if (!fs.existsSync(base)) return [];
   const contexto = new Set();
-  for (const doc of [tarefaDir && path.join(tarefaDir, "tarefa.md"), path.join(PROJECT_ROOT, PAPEIS, `${papel}.md`)]) {
+  for (const doc of [tarefaDir && path.join(tarefaDir, "tarefa.md"), path.join(raiz, PAPEIS, `${papel}.md`)]) {
     if (doc && fs.existsSync(doc)) for (const k of chavesDe(fs.readFileSync(doc, "utf8"))) contexto.add(k);
   }
   const achadas = [];

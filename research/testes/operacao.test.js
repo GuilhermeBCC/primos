@@ -852,28 +852,91 @@ test("as saidas opcionais do bundle saem do documento do papel, e nao de uma lis
 
 test("a ordem entrega ao papel as oportunidades abertas que o alcancam, por declaracao ou por mencao", () => {
   const { oportunidadesDaOrdem } = require("../ferramentas/despertar.js");
+  const raiz = fs.mkdtempSync(path.join(os.tmpdir(), "research-rota-"));
+  try {
+    const ops = path.join(raiz, "research", "oportunidades");
+    const papeis = path.join(raiz, "research", "governanca", "papeis");
+    fs.mkdirSync(ops, { recursive: true });
+    fs.mkdirSync(papeis, { recursive: true });
+    const op = (id, estado, papelAlvo, corpo) => fs.writeFileSync(
+      path.join(ops, id + '-x.md'),
+      ['---', 'id: ' + id, 'tipo_documento: investigacao.oportunidade', 'estado: ' + estado]
+        .concat(papelAlvo ? ['papel_alvo: ' + papelAlvo] : [])
+        .concat(['---', '', '# ' + id + ' — titulo de teste', '', corpo, ''])
+        .join('\n'),
+    );
+    fs.writeFileSync(path.join(papeis, "montador-contexto.md"), "# Montador\n\nUse research/ferramentas/montar-contexto.js.\n");
 
-  // Sinal 1 — `papel_alvo` declarado. `OP-027` descreve omissao de fonte em bundle, e o
-  // montador e quem monta bundle. Antes disto ela so chegou a quem montou T-033 porque o
-  // dono a colou no prompt, e a propria OP-028 mediu isso como defeito do fluxo.
-  const doMontador = oportunidadesDaOrdem("montador-contexto", null);
-  const op027 = doMontador.find((o) => o.id === "OP-027");
-  assert.ok(op027, "OP-027 deve alcancar o montador-contexto");
-  assert.equal(op027.porque, "papel_alvo declarado");
+    // Sinal 1 — declaracao. Era o unico capaz de levar `OP-027` ao montador: a `tarefa.md`
+    // de T-033 nao nomeia ferramenta nem artefato que `OP-027` nomeie, e nao ha o que
+    // intersectar. Aqui a fixture reproduz esse formato: alcanca sem nada em comum.
+    op('OP-901', 'aberta', 'montador-contexto', 'nada em comum com a ordem.');
+    // Sinal 2 — mencao a ferramenta que a ordem usa, sem declaracao nenhuma.
+    op('OP-902', 'aberta', null, 'defeito em montar-contexto.js medido em duas rodadas.');
+    // Nao alcancam: encerrada com declaracao, e aberta sem nada em comum.
+    op('OP-903', 'encerrada', 'montador-contexto', 'ja resolvida.');
+    op('OP-904', 'aberta', null, 'assunto alheio, sem ferramenta citada.');
 
-  // Sinal 2 — mencao a ferramenta que a propria ordem usa. O papel `revisor-integrador`
-  // cita `preparar-linhagem.js`; oportunidade sobre essa ferramenta o alcanca sem declaracao.
-  for (const o of oportunidadesDaOrdem("revisor-integrador", null)) {
-    assert.ok(["papel_alvo declarado", "cita ferramenta ou artefato desta ordem"].includes(o.porque));
+    const r = oportunidadesDaOrdem("montador-contexto", null, raiz);
+    assert.deepEqual(r.map((o) => o.id).sort(), ['OP-901', 'OP-902']);
+    assert.equal(r.find((o) => o.id === 'OP-901').porque, 'papel_alvo declarado');
+    assert.equal(r.find((o) => o.id === 'OP-902').porque, 'cita ferramenta ou artefato desta ordem');
+
+    // A rota nao adivinha: papel sem documento nao recebe nada por mencao.
+    assert.deepEqual(oportunidadesDaOrdem("papel-inexistente", null, raiz).map((o) => o.id), []);
+  } finally {
+    fs.rmSync(raiz, { recursive: true, force: true });
   }
+});
 
-  // O que a rota NAO faz: adivinhar. Papel sem documento nao recebe nada por mencao, e
-  // oportunidade encerrada nao entra em ordem nenhuma.
-  const inexistente = oportunidadesDaOrdem("papel-que-nao-existe", null);
-  assert.deepEqual(inexistente.filter((o) => o.porque !== "papel_alvo declarado"), []);
-  const todas = oportunidadesDaOrdem("montador-contexto", null);
-  for (const o of todas) {
-    const texto = fs.readFileSync(path.join(PROJECT_ROOT, o.arquivo), "utf8");
-    assert.match(texto, /^estado: aberta$/m, `${o.id} deveria estar aberta`);
+test("o cruzamento acha as seis fontes que o bundle de T-032 omitiu, pelos tres sinais", () => {
+  const { cruzarRegistro } = require("../ferramentas/montar-contexto.js");
+  const achados = cruzarRegistro(PROJECT_ROOT, ["C-020", "C-043", "C-097"]);
+  const via = (fragmento) => achados.find((a) => a.caminho.includes(fragmento))?.via;
+
+  // As seis omissoes que `OP-027` nomeou, e o sinal que pega cada uma. A lista existe para
+  // que remover um sinal quebre o teste no ponto exato — nao em "achou menos".
+  assert.equal(via("RC-C-020"), "alvo_entidade");
+  assert.equal(via("RC-C-043"), "alvo_entidade");
+  assert.equal(via("RC-C-097"), "alvo_entidade");
+  assert.equal(via("T-008-c-043"), "titulo");
+  assert.equal(via("T-009-c-020"), "titulo");
+  // Esta nao tem o campo e o H1 nao cita a entidade — so o nome do arquivo a denuncia. Era a
+  // sexta, e o executor de T-032 concluiu "para C-020 nao ha o que procurar" sem ver as tres
+  // entregas que ja tinham localizado os artefatos em disco.
+  assert.equal(via("T-011-c-097"), "nome do arquivo");
+
+  // O sinal do nome nao pode virar rede de arrasto: entidade que ninguem cita nao traz nada.
+  assert.deepEqual(cruzarRegistro(PROJECT_ROOT, ["C-99999"]), []);
+  // E sem entidade pedida o cruzamento nao roda — bundle de tarefa sem escopo de entidade
+  // nao paga o preco da varredura.
+  assert.deepEqual(cruzarRegistro(PROJECT_ROOT, []), []);
+});
+
+test("intencao de recorte do inventario viaja no cabecalho, e a preparacao nao recorta", () => {
+  const { prepararUm } = require("../ferramentas/preparar-linhagem.js");
+  const raiz = fs.mkdtempSync(path.join(os.tmpdir(), "research-recorte-"));
+  try {
+    const origem = path.join(raiz, "origem.md");
+    fs.writeFileSync(origem, "# Log\n\n## O que NAO fazer\n\nLicao cara.\n\n## Andaime\n\nRito.\n");
+    const rel = path.relative(PROJECT_ROOT, origem).split(path.sep).join("/");
+    const motivo = "apenas a secao 'O que NAO fazer' (licoes com custo real) deve migrar; o resto e andaime.";
+
+    const r = prepararUm("TST", rel, "sintese.nota_tecnica", raiz, "2026-08-14", "TST-origem", "arquiteto", motivo);
+    const texto = fs.readFileSync(r.destino || path.join(raiz, "TST-origem.md"), "utf8");
+
+    // A intencao aparece, citada e nao executada.
+    assert.match(texto, /o inventario pediu recorte, e a preparacao NAO recorta/);
+    assert.ok(texto.includes(motivo), "o motivo sai verbatim");
+    // E o corpo continua sendo o original INTEIRO: a invariante `dest.endsWith(orig)` e o que
+    // torna a transcricao verificavel, e recortar aqui trocaria transcricao por edicao.
+    assert.ok(texto.endsWith(fs.readFileSync(origem, "utf8")), "corpo verbatim, sem corte");
+    assert.match(texto, /## Andaime/, "a secao que o inventario queria fora continua la");
+
+    // Motivo sem instrucao de recorte nao suja o cabecalho de ninguem.
+    const r2 = prepararUm("TST", rel, "sintese.nota_tecnica", raiz, "2026-08-14", "TST-origem-2", "arquiteto", "documento central do lab, parte da cadeia empirica");
+    assert.doesNotMatch(fs.readFileSync(r2.destino || path.join(raiz, "TST-origem-2.md"), "utf8"), /pediu recorte/);
+  } finally {
+    fs.rmSync(raiz, { recursive: true, force: true });
   }
 });

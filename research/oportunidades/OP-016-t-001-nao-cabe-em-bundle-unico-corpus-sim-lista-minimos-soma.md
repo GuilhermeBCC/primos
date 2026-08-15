@@ -5,7 +5,7 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: divergencia-nao-comparada
-estado: aberta
+estado: encerrada
 origem: T-001
 criado_em: 2026-08-12
 atualizado_em: 2026-08-12
@@ -51,6 +51,29 @@ linhagem. Nenhuma duplicata encontrada.
 
 ## Decisão
 
-Aceita pelo diretor (agente-3) em 2026-08-12: decompor T-001 em tarefas por arquivo-fonte
-do inventário (ver tarefas T-002..T-006 criadas nesta rodada). T-001 cancelada, filhas a
-substituem.
+**Encerrada em 2026-08-14, com a medição que faltava.**
+
+A decomposição que esta oportunidade pedia **já foi feita**: `T-037`..`T-041`, cinco
+lotes filhos de `T-001`, cada um nomeando `OP-016` no próprio título. O que nunca foi
+medido é se cada lote de fato cabe — a oportunidade afirmava *"bem abaixo de 1 MB"* sem
+número. Medido agora, com o núcleo do bundle incluído:
+
+| lote | `sim` | corpo + `talvez` | lista | subtotal | + núcleo (299.590 B) | % do teto |
+|---|--:|--:|--:|--:|--:|--:|
+| `s1-provas` | 4 | 345.680 | 56.853 | 402.533 | 702.123 | 70% |
+| `s2-auditoria` | 22 | 78.359 | 16.708 | 95.067 | 394.657 | 39% |
+| `s3` | 70 | 199.304 | 46.322 | 245.626 | 545.216 | 55% |
+| `s4` | 65 | 210.090 | 43.169 | 253.259 | 552.849 | 55% |
+| `s5` | 45 | 506.334 | 36.713 | 543.047 | **842.637** | **84%** |
+
+Os cinco somam os **206** documentos `migrar: sim` que a oportunidade contou. Todos cabem.
+
+**Correção ao texto da oportunidade:** *"bem abaixo de 1 MB"* não descreve `s5`. Com o
+núcleo de 33 arquivos (299.590 B) ele fica a **157.363 B** do teto — cabe, e é o lote a
+vigiar. Um documento grande a mais no lab, ou dois arquivos a mais no núcleo, e `s5`
+reencontra a parede que matou `T-001`.
+
+**O estouro do desenho original piorou desde a medição:** `T-001` inteira soma hoje
+**1.121.655 B** (a oportunidade mediu 1.051.945). `T-001` está `cancelada`, então o
+número é só confirmação de que não havia como cumpri-la sem truncar — e truncar é
+proibido pelo papel `montador-contexto` §5.

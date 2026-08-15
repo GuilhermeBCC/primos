@@ -157,7 +157,7 @@ function pulsoAnterior(hoje) {
   return { data: datas.at(-1), hipoteses };
 }
 
-function medirPulso(root, tarefas, oportunidades, agora, hoje) {
+function medirPulso(root, tarefas, oportunidades, agora, hoje, bloqueados = new Set()) {
   const anterior = pulsoAnterior(hoje);
   const inicio = anterior ? Date.parse(anterior.data) : null;
 
@@ -177,14 +177,19 @@ function medirPulso(root, tarefas, oportunidades, agora, hoje) {
 
   // Hipotese testada: tarefa de classe `pesquisa` terminal que respondeu a propria pergunta —
   // concluida, ou falhou PELO criterio de morte. Resultado negativo e resultado; `cancelada`
-  // e ma formulacao nao respondem nada.
-  const hipoteses = terminais.filter((t) => {
+  // e ma formulacao nao respondem nada. E terminal com parecer bloqueante aberto NAO conta:
+  // resposta em disputa nao e resposta — vira `contestada`, visivel mas fora do numero que a
+  // regra do vazio le. A primeira medicao real ja mordeu isto: T-033 contou como testada no
+  // mesmo relatorio que a listava entre os quatro bloqueios abertos.
+  const respondidas = terminais.filter((t) => {
     if (t.classe !== "pesquisa") return false;
     if (t.status === "concluida") return true;
     if (t.status !== "falhou") return false;
     const ev = eventosDe(root, t.id).filter((e) => e.payload?.estado_destino === "falhou").at(-1);
     return ev?.payload?.por_criterio_de_morte === "sim";
   });
+  const hipoteses = respondidas.filter((t) => !bloqueados.has(t.id));
+  const contestadas = respondidas.filter((t) => bloqueados.has(t.id));
 
   // Movimento epistemologico: cada linha de propriedade.log.md e um lote registrado de
   // mudanca de fase ou estado. Conta-se o registro; intencao sem registro nao conta.
@@ -219,6 +224,7 @@ function medirPulso(root, tarefas, oportunidades, agora, hoje) {
   return {
     periodo: { inicio: anterior ? anterior.data : null, fim: hoje },
     hipoteses_testadas: hipoteses.map((t) => ({ id: t.id, status: t.status })),
+    contestadas: contestadas.map((t) => ({ id: t.id, status: t.status })),
     terminais_por_classe: Object.entries(porClasse).sort((a, b) => b[1] - a[1]).map(([classe, n]) => ({ classe, n })),
     movimentos_epistemologicos: movimentos.length,
     labs_ativos: { n: ativos.length, total: labs.length, ids: ativos.map((l) => l.id) },
@@ -281,9 +287,10 @@ function medir(options = {}) {
   }
 
   const hoje = dataLocal();
+  const bloqueiosLista = [...bloqueios(PROJECT_ROOT)].map(([alvo, lista]) => ({ alvo, pareceres: lista.length }));
   return {
     data: hoje,
-    pulso: medirPulso(root, tarefas, oportunidades, agora, hoje),
+    pulso: medirPulso(root, tarefas, oportunidades, agora, hoje, new Set(bloqueiosLista.map((b) => b.alvo))),
     tarefas: { total: tarefas.length, porEstado },
     falhas: {
       total: falhas.length,
@@ -296,7 +303,7 @@ function medir(options = {}) {
     // que a maquina de estados esta girando mais rapido que o trabalho.
     vazao: medirVazao(root, tarefas, agora),
     transicoes_historicas: tarefas.reduce((n, t) => n + (t.transicoes_historicas || []).length, 0),
-    bloqueios: [...bloqueios(PROJECT_ROOT)].map(([alvo, lista]) => ({ alvo, pareceres: lista.length })),
+    bloqueios: bloqueiosLista,
     labs: { total: labs.length, abertos: labs.filter((l) => l.estado_lab === "aberta" || l.estado_lab === "em_curso").length, sem_objeto: semObjeto.length },
     oportunidades: {
       total: oportunidades.length,
@@ -450,7 +457,10 @@ function renderizar(m, a) {
     "> é hipótese **não testada**, nunca hipótese que caiu.",
     "",
     `- período: ${m.pulso.periodo.inicio ? `de **${m.pulso.periodo.inicio}** (pulso anterior)` : "**toda a história** (primeiro pulso)"} até **${m.pulso.periodo.fim}**`,
-    `- **hipóteses testadas: ${m.pulso.hipoteses_testadas.length}**${m.pulso.hipoteses_testadas.length ? ` — ${m.pulso.hipoteses_testadas.map((h) => `${h.id} (\`${h.status}\`)`).join(", ")}` : ""} — fonte: eventos das tarefas de classe \`pesquisa\` terminais que responderam à própria pergunta (\`falhou\` só conta pelo critério de morte)`,
+    `- **hipóteses testadas: ${m.pulso.hipoteses_testadas.length}**${m.pulso.hipoteses_testadas.length ? ` — ${m.pulso.hipoteses_testadas.map((h) => `${h.id} (\`${h.status}\`)`).join(", ")}` : ""} — fonte: eventos das tarefas de classe \`pesquisa\` terminais que responderam à própria pergunta (\`falhou\` só conta pelo critério de morte; parecer bloqueante aberto não conta)`,
+    ...(m.pulso.contestadas.length
+      ? [`- contestadas, fora da conta: ${m.pulso.contestadas.map((h) => `${h.id} (\`${h.status}\`, bloqueante aberto)`).join(", ")} — resposta em disputa não é resposta`]
+      : []),
     `- tarefas terminais no período, por classe: ${m.pulso.terminais_por_classe.map((c) => `\`${c.classe}\` ${c.n}`).join(", ") || "_nenhuma_"} — fonte: campo \`classe\` de \`tarefa.md\``,
     `- movimentos de fase/estado epistemológico: **${m.pulso.movimentos_epistemologicos}** lote(s) registrado(s) — fonte: \`research/migracao/propriedade.log.md\``,
     `- labs com atividade registrada: **${m.pulso.labs_ativos.n}** de ${m.pulso.labs_ativos.total}${m.pulso.labs_ativos.n ? ` — ${m.pulso.labs_ativos.ids.join(", ")}` : ""} — fonte: última entrada datada de cada \`lab.log.md\``,

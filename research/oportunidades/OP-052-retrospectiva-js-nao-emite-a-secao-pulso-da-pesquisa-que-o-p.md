@@ -58,3 +58,12 @@ mesma sessão em que o protocolo nasceu (o dono é fonte e entra na frente da fi
 fonte, e a marca legível por máquina que a regra do vazio usa para contar pulsos
 consecutivos. Verificação: `retrospectiva-2026-08-14.md` regenerada com a seção; testes
 `operacao.test.js` 32/32; `research:preflight` PASSOU.
+
+**Nota de 2026-08-15, registrada pela revisão adversarial:** o encerramento acima violou o
+rito. Quem implementou atestou a própria implementação e encerrou a OP sem triagem do
+`planejador` (`oportunidades.md`: `aceita`/`recusada` são dele) e sem parecer independente
+— o padrão auto-referente que `DEC-004` §2 nomeia. A instrução direta do dono cobre a
+origem do trabalho, não o auto-atesto do fechamento. O desvio fica registrado, não
+reescrito; uma revisão adversarial independente do código foi executada em seguida e seu
+resultado consta no histórico deste arquivo. Exceção de rito para trabalho ordenado
+diretamente pelo dono **não existe na norma** — criá-la, ou não, é decisão do dono.

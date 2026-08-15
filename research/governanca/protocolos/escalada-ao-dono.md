@@ -17,8 +17,12 @@ migração exigiam "decisão do dono" sem nenhuma norma que sustentasse a exigê
 
 ## 1. O que é do dono, e a lista é fechada
 
-1. **Mudar norma protegida** — `AGENTS.md` §2.5, `README.md`, as decisões `DEC-*` e este
-   protocolo (`DEC-004` §5: mudar norma continua exclusivo);
+1. **Mudar norma** — `AGENTS.md`, `README.md`, as decisões `DEC-*`, os papéis
+   (`research/governanca/papeis/`), os protocolos (`research/governanca/protocolos/`) e os
+   demais documentos de `research/governanca/`. É o que `PAPEIS.md` §8 chama de
+   *governança protegida*, e o escopo é o de `DEC-004` §5 — *mudar norma continua
+   exclusivo*, sem qualificação. Nenhum papel do fluxo edita norma, nem a que descreve o
+   próprio papel;
 2. **Escrever em `obsidian/`** — o santuário com hashes registrados e entidades
    certificadas (`DEC-004` §4);
 3. **Originalidade final e publicação** — só decisão humana autorizada registra

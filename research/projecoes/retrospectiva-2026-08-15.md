@@ -19,22 +19,22 @@ atualizado_em: 2026-08-15
 > é hipótese **não testada**, nunca hipótese que caiu.
 
 - período: de **2026-08-14** (pulso anterior) até **2026-08-15**
-- **hipóteses testadas: 1** — T-033 (`concluida`) — fonte: eventos das tarefas de classe `pesquisa` terminais que responderam à própria pergunta (`falhou` só conta pelo critério de morte)
-- tarefas terminais no período, por classe: `migracao` 13, `pesquisa` 1 — fonte: campo `classe` de `tarefa.md`
+- **hipóteses testadas: 0** — fonte: eventos das tarefas de classe `pesquisa` terminais que responderam à própria pergunta (`falhou` só conta pelo critério de morte; parecer bloqueante aberto não conta)
+- contestadas, fora da conta: T-033 (`concluida`, bloqueante aberto) — resposta em disputa não é resposta
+- tarefas terminais no período, por classe: `migracao` 15, `pesquisa` 1 — fonte: campo `classe` de `tarefa.md`
 - movimentos de fase/estado epistemológico: **3** lote(s) registrado(s) — fonte: `research/migracao/propriedade.log.md`
 - labs com atividade registrada: **0** de 18 — fonte: última entrada datada de cada `lab.log.md`
-- oportunidades de pesquisa: abertas **3** (idade mediana 0 dia(s)), aceitas/em tarefa 0 — fonte: front matter em `research/oportunidades/`
+- oportunidades de pesquisa: abertas **3** (idade mediana 1 dia(s)), aceitas/em tarefa 0 — fonte: front matter em `research/oportunidades/`
 
-<!-- pulso hipoteses_testadas=1 periodo=2026-08-14..2026-08-15 -->
+<!-- pulso hipoteses_testadas=0 periodo=2026-08-14..2026-08-15 -->
 
 ## Tarefas
 
 - total: **41**
 - `cancelada`: 19
-- `concluida`: 15
-- `contexto_pronto`: 4
-- `em_conformidade`: 1
-- `em_revisao`: 1
+- `concluida`: 17
+- `contexto_pronto`: 1
+- `em_revisao`: 3
 - `falhou`: 1
 
 ## Falhas — e a distinção que importa
@@ -49,8 +49,8 @@ atualizado_em: 2026-08-15
 ## Labs e fila
 
 - labs: 18, abertos 13, sem objeto **2**
-- oportunidades: 78, abertas 31, marcadas para lab 0
-- pareceres bloqueantes: **4**
+- oportunidades: 83, abertas 36, marcadas para lab 0
+- pareceres bloqueantes: **5**
 - transições históricas (válidas quando ocorreram, fora do `NEXT` atual): 8
 
 ## Defeitos vivos, por classe
@@ -62,10 +62,10 @@ atualizado_em: 2026-08-15
 
 | classe | vivos |
 |---|--:|
-| `divergencia-nao-comparada` | 19 |
-| `conclusao-alem-da-amostra` | 3 |
+| `divergencia-nao-comparada` | 20 |
+| `conclusao-alem-da-amostra` | 4 |
+| `residuo-de-conserto` | 4 |
 | `passivo-cientifico` | 2 |
-| `residuo-de-conserto` | 1 |
 | `regressao` | 1 |
 
 ## Vazão — o fluxo está andando?
@@ -74,22 +74,22 @@ atualizado_em: 2026-08-15
 > estado é a diferença entre transições consecutivas. Espera acumulada mede **gargalo**;
 > parada agora mede **o que está preso**. São perguntas diferentes.
 
-- concluídas: **35**, mediana de **25.5h** e **5** transições da criação ao fim
+- concluídas: **37**, mediana de **24.3h** e **5** transições da criação ao fim
 - gargalo: **`criada`** com 808h somadas em 41 passagens
-- viva parada há mais tempo: **T-034** em `em_revisao` há 6.1h
+- viva parada há mais tempo: **T-034** em `em_revisao` há 12.1h
 
 | estado | espera acumulada | passagens | média |
 |---|--:|--:|--:|
 | `criada` | 808h | 41 | 19.7h |
-| `contexto_pronto` | 39h | 22 | 1.8h |
-| `resultado_entregue` | 38h | 18 | 2.1h |
+| `contexto_pronto` | 54.5h | 22 | 2.5h |
+| `resultado_entregue` | 38.4h | 21 | 1.8h |
+| `em_revisao` | 18.7h | 21 | 0.9h |
 | `bloqueada` | 14.5h | 20 | 0.7h |
 | `montando_contexto` | 12.5h | 42 | 0.3h |
-| `em_revisao` | 7.4h | 18 | 0.4h |
-| `em_conformidade` | 3.5h | 8 | 0.4h |
-| `reivindicada` | 2.5h | 18 | 0.1h |
+| `em_conformidade` | 5.8h | 9 | 0.6h |
+| `reivindicada` | 2.7h | 21 | 0.1h |
 | `contexto_pendente` | 1.2h | 42 | 0h |
-| `executando` | 0.8h | 18 | 0h |
+| `executando` | 1.2h | 21 | 0.1h |
 
 ## Achados
 
@@ -99,4 +99,4 @@ atualizado_em: 2026-08-15
 
 ### alta — dono: quem consegue produzir o artefato
 
-4 entidade(s) com parecer bloqueante aberto: T-033, C-020, C-043, C-097. Trabalho a jusante segue se apoiando no que esta contestado.
+5 entidade(s) com parecer bloqueante aberto: T-033, C-020, C-043, C-097, T-038. Trabalho a jusante segue se apoiando no que esta contestado.

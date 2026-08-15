@@ -17,3 +17,4 @@ Append-only. Protocolo: `research/governanca/protocolos/historico-de-arquivo.md`
 | # | data | papel | origem | tipo_mudanca | motivo | digest_depois |
 |--:|------|-------|--------|--------------|--------|---------------|
 | 1 | 2026-08-14 | arquiteto | instrucao do dono, sessao 2026-08-14 | criacao | DEC-004 revogou o gate do dono mas nao dizia caso a caso o que continua dele; sem lista fechada os agentes escalavam por duvida - 18 OPs rotuladas aguardando decisao do dono e cerca de 15 tarefas de migracao exigindo decisao dele sem norma que sustente | 8aca9611d520 |
+| 2 | 2026-08-15 | arquiteto | revisao adversarial da sessao, achado 1 | correcao | a lista fechada do item 1 nomeava AGENTS.md, README.md e DEC-* mas nao os papeis e protocolos de research/governanca/ - um agente lendo so este protocolo poderia concluir que edita PAPEIS.md sem o dono, contradizendo DEC-004 secao 5 que reserva mudar norma sem qualificacao | 27d542693d23 |

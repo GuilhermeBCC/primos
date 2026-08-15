@@ -129,8 +129,10 @@ Decisoes validas:
 - `reject_formal`;
 - `reject_operational`;
 - `record_scientific_failure`;
-- `return_for_formal_fix`;
-- `escalate_to_owner`.
+- `return_for_formal_fix`.
+
+`escalate_to_owner` deixou de existir (`DEC-004`): o que antes escalaria vira `falhou` com
+motivo escrito, mais oportunidade registrada.
 
 Aceite gera exatamente um evento canonico. Projecoes sao atualizadas apenas por
 derivacao posterior.

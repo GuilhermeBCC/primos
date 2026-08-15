@@ -1,0 +1,19 @@
+---
+id: research.historico.stv-estado-historico
+tipo_documento: operacao.historico_arquivo
+estado_documental: ativo
+autoria: Guilherme Farias Lima
+alvo: research/linhagens/stv/STV-estado-historico.md
+criado_em: 2026-08-15
+atualizado_em: 2026-08-15
+---
+
+# Histórico — STV-estado-historico.md
+
+Append-only. Protocolo: `research/governanca/protocolos/historico-de-arquivo.md`.
+
+## Entradas
+
+| # | data | papel | origem | tipo_mudanca | motivo | digest_depois |
+|--:|------|-------|--------|--------------|--------|---------------|
+| 1 | 2026-08-15 | agente-1 | preparacao da linhagem STV | criacao | migrado do legado na fase preparada; corpo verbatim, sem atribuir rigor nem estado epistemologico | 65c067f1abd1 |

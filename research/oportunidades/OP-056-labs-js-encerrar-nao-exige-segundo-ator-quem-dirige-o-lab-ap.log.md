@@ -17,3 +17,4 @@ Append-only. Protocolo: `research/governanca/protocolos/historico-de-arquivo.md`
 | # | data | papel | origem | tipo_mudanca | motivo | digest_depois |
 |--:|------|-------|--------|--------------|--------|---------------|
 | 1 | 2026-08-14 | sistema | revisao do sistema de papeis, 2026-08-14 | criacao | achado em revisao do sistema de papeis, 2026-08-14: labs.js encerrar nao exige segundo ator: quem dirige o lab aprova o proprio encerramento | 176721ec0920 |
+| 2 | 2026-08-14 | arquiteto | revisao do sistema de papeis, 2026-08-14 | extensao | o esqueleto gerado pela ferramenta exige corpo preenchido antes da triagem; preenchidos defeito, ganho, custo, criterio de morte e busca de duplicata com a evidencia da revisao de papeis | f4563b5172b0 |

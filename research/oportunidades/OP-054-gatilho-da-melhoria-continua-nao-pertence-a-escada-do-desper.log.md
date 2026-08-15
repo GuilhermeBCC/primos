@@ -17,3 +17,4 @@ Append-only. Protocolo: `research/governanca/protocolos/historico-de-arquivo.md`
 | # | data | papel | origem | tipo_mudanca | motivo | digest_depois |
 |--:|------|-------|--------|--------------|--------|---------------|
 | 1 | 2026-08-14 | sistema | revisao do sistema de papeis, 2026-08-14 | criacao | achado em revisao do sistema de papeis, 2026-08-14: gatilho da melhoria continua nao pertence a escada do despertar: ninguem dispara a retrospectiva | f902b3c0b565 |
+| 2 | 2026-08-14 | arquiteto | revisao do sistema de papeis, 2026-08-14 | extensao | o esqueleto gerado pela ferramenta exige corpo preenchido antes da triagem; preenchidos defeito, ganho, custo, criterio de morte e busca de duplicata com a evidencia da revisao de papeis | a400c1cd99a7 |

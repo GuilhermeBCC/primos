@@ -15,23 +15,39 @@ atualizado_em: 2026-08-14
 
 ## Oportunidade
 
-<!-- uma frase falseável -->
+`melhoria-continua.md` §1 define gatilho por acúmulo (10 tarefas terminais, 3 devoluções,
+1 bloqueante reincidente, 1 trava de norma/ferramenta) e nenhum ponto do sistema o
+verifica: a escada do `despertar.js` (`FLUXO.md`) não tem condição para retrospectiva, e a
+tabela de comandos de `AGENTS.md` §3 não lista o comando — norma exige um ato periódico e
+nada o dispara.
 
 ## Por que vale
 
-<!-- ganho concreto, e o que se perde ao não fazer -->
+A retrospectiva e o pulso da pesquisa são o único laço de melhoria e a única medição de
+progresso científico do sistema, e hoje dependem de alguém lembrar — regra que depende de
+lembrar depende de sorte (`melhoria-continua.md` §5). As três retrospectivas existentes
+(2026-08-12/13/14) foram disparadas à mão. Sem gatilho na escada, a regra do vazio
+(`pulso-da-pesquisa.md` §3) pode passar sem nunca ser avaliada.
 
 ## Custo estimado
 
-<!-- ordem de grandeza, e o que a torna cara -->
+Pequeno: uma condição na escada do `despertar.js` — contar tarefas terminais desde o
+último `avaliacao.retrospectiva` e despachar o `revisor-critico` quando qualquer item do
+gatilho de `melhoria-continua.md` §1 cruzar — mais uma linha na tabela de comandos de
+`AGENTS.md`. O que encarece: decidir a posição na escada (antes ou depois das condições de
+tarefa).
 
 ## Critério de morte
 
-<!-- obrigatório: a medição que faria a tarefa derivada falhar -->
+Com 10+ tarefas terminais acumuladas desde a última retrospectiva, rodar o `despertar.js`:
+se ele não despachar o papel que executa a retrospectiva, a tarefa derivada falhou.
 
 ## Busca de duplicata
 
-<!-- o que foi buscado, e o que foi encontrado -->
+Buscado "retrospectiva", "gatilho", "despertar" em `research/oportunidades/`: OP-052
+(encerrada) instrumentou a **emissão** do pulso, não o gatilho; OP-028 trata de despertar ×
+oportunidades abertas para o montador; OP-030/OP-037 tratam de `reservar`. Nenhuma OP viva
+sobre quem dispara a retrospectiva.
 
 ## Decisão
 

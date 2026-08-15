@@ -12,25 +12,22 @@ atualizado_em: 2026-08-14
 **Gerado por** `node research/ferramentas/oportunidades.js fila`. Não editar à mão:
 divergência entre esta projeção e os documentos é defeito da projeção.
 
-Total: 52.
+Total: 56.
 
 ## Aguardando triagem do planejador
 
 | ID | tipo | estado | origem | criada | documento |
 |:--:|:----:|:------:|--------|:------:|-----------|
-| OP-016 | `defeito` | aberta | T-001 | 2026-08-12 | [[research/oportunidades/OP-016-t-001-nao-cabe-em-bundle-unico-corpus-sim-lista-minimos-soma]] |
 | OP-023 | `pesquisa` | aberta | EXT-ZETA23 apendice C, registrado em research/evidencias/externas/ZETA23-anthropic-dois-tercos-linha-critica.md | 2026-08-12 | [[research/oportunidades/OP-023-reabrir-a-saida-a-de-dec-005-painel-de-refutadores-distintos]] |
 | OP-024 | `defeito` | aberta | AUD-ZETA23 errata 3, achado por revisao adversarial em 12/ago | 2026-08-12 | [[research/oportunidades/OP-024-a-rota-crt-do-fronteira3-e-circular-e-quem-a-refuta-e-c-109-]] |
-| OP-027 | `defeito` | aberta | T-032, revisao critica de merito por opus-rodada-3 | 2026-08-13 | [[research/oportunidades/OP-027-bundle-de-t-032-omitiu-os-3-pareceres-rc-c-e-as-3-entregas-q]] |
-| OP-028 | `defeito` | aberta | T-033, montagem de contexto por opus-rodada-4 | 2026-08-13 | [[research/oportunidades/OP-028-despertar-js-nao-entrega-ao-montador-as-oportunidades-aberta]] |
 | OP-031 | `defeito` | aberta | T-033 | 2026-08-14 | [[research/oportunidades/OP-031-c-108-sustenta-se-em-razao-constante-em-4-escalas-que-nao-se]] |
 | OP-032 | `defeito` | aberta | T-033 | 2026-08-14 | [[research/oportunidades/OP-032-r-06-tem-duas-causas-materialmente-distintas-ledger-declara-]] |
-| OP-033 | `defeito` | aberta | T-033 | 2026-08-14 | [[research/oportunidades/OP-033-registry-linha-101-c-013-e-incoerente-com-seu-proprio-docume]] |
-| OP-034 | `defeito` | aberta | T-033 | 2026-08-14 | [[research/oportunidades/OP-034-cabecalho-do-registry-subconta-retratacoes-diz-retracoes-9-c]] |
-| OP-036 | `registro` | aberta | T-033 | 2026-08-14 | [[research/oportunidades/OP-036-allowlist-de-bundle-colide-com-papel-nenhuma-das-10-outboxes]] |
 | OP-038 | `defeito` | aberta | T-033 | 2026-08-14 | [[research/oportunidades/OP-038-t-033-fechada-como-concluida-com-parecer-de-merito-pendente-]] |
-| OP-050 | `defeito` | aberta | T-024 | 2026-08-14 | [[research/oportunidades/OP-050-campo-motivo-do-inventario-carrega-intencao-de-migracao-parc]] |
 | OP-051 | `defeito` | aberta | T-024 | 2026-08-14 | [[research/oportunidades/OP-051-c-073-confirmado-carrega-dois-expoentes-materialmente-distin]] |
+| OP-053 | `defeito` | aberta | OP-033, ao marcar C-012 | 2026-08-14 | [[research/oportunidades/OP-053-resumo-do-registry-declara-c-013-retratado-por-r-10-mas-a-r-]] |
+| OP-054 | `defeito` | aberta | revisao do sistema de papeis, 2026-08-14 | 2026-08-14 | [[research/oportunidades/OP-054-gatilho-da-melhoria-continua-nao-pertence-a-escada-do-desper]] |
+| OP-055 | `defeito` | aberta | revisao do sistema de papeis, 2026-08-14 | 2026-08-14 | [[research/oportunidades/OP-055-recriacao-de-tarefa-zera-o-relogio-de-parada-e-o-gargalo-cri]] |
+| OP-056 | `defeito` | aberta | revisao do sistema de papeis, 2026-08-14 | 2026-08-14 | [[research/oportunidades/OP-056-labs-js-encerrar-nao-exige-segundo-ator-quem-dirige-o-lab-ap]] |
 
 ## Aceitas
 
@@ -63,14 +60,20 @@ _vazio._
 | OP-006 | `registro` | encerrada | auditoria de migracao MER, 05/ago | 2026-08-10 | [[research/oportunidades/OP-006-veredito-inapelavel-cita-evidencia-por-caminho-absoluto-mort]] |
 | OP-013 | `defeito` | encerrada | fase 3 do plano do brain, comparacao entre projecao da espinha e navegacao legada | 2026-08-11 | [[research/oportunidades/OP-013-23-claims-apontam-para-uma-fronteira-cujo-documento-nao-os-l]] |
 | OP-014 | `defeito` | encerrada | fase 3 do plano do brain, comparacao entre projecao da espinha e navegacao legada | 2026-08-11 | [[research/oportunidades/OP-014-claims-escopados-direto-em-objetivo-mas-documento-de-objetiv]] |
+| OP-016 | `defeito` | encerrada | T-001 | 2026-08-12 | [[research/oportunidades/OP-016-t-001-nao-cabe-em-bundle-unico-corpus-sim-lista-minimos-soma]] |
 | OP-017 | `defeito` | encerrada | T-002 | 2026-08-12 | [[research/oportunidades/OP-017-preparar-linhagem-js-escreve-fora-de-outbox-e-nenhum-papel-d]] |
 | OP-021 | `defeito` | encerrada | decisao de OP-017 (rota a), 12/ago | 2026-08-12 | [[research/oportunidades/OP-021-as-11-tarefas-de-linhagem-mandam-escrever-onde-a-rota-a-de-o]] |
 | OP-022 | `defeito` | encerrada | EXT-ZETA23 (Anthropic, 11/ago), registrado em research/evidencias/externas/ZETA23-anthropic-dois-tercos-linha-critica.md | 2026-08-12 | [[research/oportunidades/OP-022-conferir-se-algum-claim-de-f-01-f-04-muda-com-a-nova-frontei]] |
 | OP-025 | `defeito` | encerrada | T-032, primeira montagem real apos a recriacao da fila | 2026-08-12 | [[research/oportunidades/OP-025-montador-contexto-md-diz-que-entidade-ausente-do-manifesto-e]] |
 | OP-026 | `defeito` | encerrada | merge para main em 12/ago, que reexpos a arvore de trabalho | 2026-08-12 | [[research/oportunidades/OP-026-45-hashes-do-legado-certificam-bytes-que-o-git-nunca-armazen]] |
+| OP-027 | `defeito` | encerrada | T-032, revisao critica de merito por opus-rodada-3 | 2026-08-13 | [[research/oportunidades/OP-027-bundle-de-t-032-omitiu-os-3-pareceres-rc-c-e-as-3-entregas-q]] |
+| OP-028 | `defeito` | encerrada | T-033, montagem de contexto por opus-rodada-4 | 2026-08-13 | [[research/oportunidades/OP-028-despertar-js-nao-entrega-ao-montador-as-oportunidades-aberta]] |
 | OP-029 | `defeito` | encerrada | T-033, executor terminado por limite de sessao em 13/ago | 2026-08-14 | [[research/oportunidades/OP-029-tarefa-reivindicada-cujo-executor-morre-fica-orfa-a-escada-n]] |
 | OP-030 | `defeito` | encerrada | T-033, atestado de rito de agente-3 em 14/ago | 2026-08-14 | [[research/oportunidades/OP-030-despertar-reservar-transiciona-sem-conferir-o-artefato-do-pa]] |
+| OP-033 | `defeito` | encerrada | T-033 | 2026-08-14 | [[research/oportunidades/OP-033-registry-linha-101-c-013-e-incoerente-com-seu-proprio-docume]] |
+| OP-034 | `defeito` | encerrada | T-033 | 2026-08-14 | [[research/oportunidades/OP-034-cabecalho-do-registry-subconta-retratacoes-diz-retracoes-9-c]] |
 | OP-035 | `registro` | encerrada | T-033 | 2026-08-14 | [[research/oportunidades/OP-035-t-033-chegou-a-concluida-sem-que-nenhum-avaliacao-revisao-cr]] |
+| OP-036 | `registro` | encerrada | T-033 | 2026-08-14 | [[research/oportunidades/OP-036-allowlist-de-bundle-colide-com-papel-nenhuma-das-10-outboxes]] |
 | OP-037 | `defeito` | encerrada | T-033 | 2026-08-14 | [[research/oportunidades/OP-037-despertar-reservar-avanca-estado-como-efeito-colateral-agend]] |
 | OP-039 | `defeito` | encerrada | T-021 | 2026-08-14 | [[research/oportunidades/OP-039-preparar-linhagem-js-padroes-declaracao-nao-reconhece-status]] |
 | OP-040 | `defeito` | encerrada | T-021 | 2026-08-14 | [[research/oportunidades/OP-040-preparar-linhagem-js-aplicar-gateia-proveniencia-em-prefixo-]] |
@@ -83,5 +86,6 @@ _vazio._
 | OP-047 | `defeito` | encerrada | T-023 | 2026-08-14 | [[research/oportunidades/OP-047-historicos-preparados-com-destino-carregam-alvo-id-da-outbox]] |
 | OP-048 | `defeito` | encerrada | T-023 | 2026-08-14 | [[research/oportunidades/OP-048-preparar-linhagem-js-aceita-lista-multi-populacao-sem-reclam]] |
 | OP-049 | `defeito` | encerrada | T-023 | 2026-08-14 | [[research/oportunidades/OP-049-integracao-da-linhagem-lgb-retida-pelo-revisor-integrador-1-]] |
+| OP-050 | `defeito` | encerrada | T-024 | 2026-08-14 | [[research/oportunidades/OP-050-campo-motivo-do-inventario-carrega-intencao-de-migracao-parc]] |
 | OP-052 | `defeito` | encerrada | protocolo pulso-da-pesquisa, criado por instrucao do dono em 2026-08-14 | 2026-08-14 | [[research/oportunidades/OP-052-retrospectiva-js-nao-emite-a-secao-pulso-da-pesquisa-que-o-p]] |
 

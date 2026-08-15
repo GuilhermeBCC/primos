@@ -995,3 +995,32 @@ test("a transcricao nao afirma ausencia: a negativa fala da varredura, nao do or
     fs.rmSync(raiz, { recursive: true, force: true });
   }
 });
+
+test("historico: a data tem padrao e o escape de barra nao reinicia a numeracao", () => {
+  const { createHistory, appendHistory } = require("../ferramentas/historico.js");
+  const raiz = fs.mkdtempSync(path.join(os.tmpdir(), "research-historico-"));
+  try {
+    const alvo = path.join(raiz, "x.md");
+    fs.writeFileSync(alvo, "---\nid: x\n---\n\n# x\n");
+
+    // Nenhuma chamada passa `data`: era assim que 48 arquivos do acervo ganharam a string
+    // literal `undefined` na coluna de data de um ledger append-only, invisiveis para a
+    // medicao de vazao, que exige \d{4}-\d{2}-\d{2} (OP-069, OP-084).
+    createHistory(alvo, { motivo: "titulo com | barra vertical", papel: "arquiteto", origem: "teste" });
+    appendHistory(alvo, { motivo: "segunda", papel: "arquiteto", origem: "teste", tipo: "correcao" });
+    // `escapeCell` grava `\|`; partir em barra crua quebrava a linha em 9 celulas, ela deixava
+    // de ser contada, e a numeracao REINICIAVA gravando um numero ja usado (OP-078).
+    appendHistory(alvo, { motivo: "terceira | tambem com barra", papel: "arquiteto", origem: "teste", tipo: "correcao" });
+    appendHistory(alvo, { motivo: "quarta", papel: "arquiteto", origem: "teste", tipo: "correcao" });
+
+    const texto = fs.readFileSync(path.join(raiz, "x.log.md"), "utf8");
+    const linhas = texto.split(/\r?\n/).filter((l) => /^\| \d/.test(l));
+    const numeros = linhas.map((l) => l.split("|")[1].trim());
+
+    assert.deepEqual(numeros, ["1", "2", "3", "4"], "numeracao append-only nao pode reiniciar");
+    assert.doesNotMatch(texto, /undefined/, "data omitida tem de cair no padrao, nao virar 'undefined'");
+    for (const l of linhas) assert.match(l, /\| \d{4}-\d{2}-\d{2} \|/, "a data precisa casar o formato que retrospectiva.js exige");
+  } finally {
+    fs.rmSync(raiz, { recursive: true, force: true });
+  }
+});

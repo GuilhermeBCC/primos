@@ -5,7 +5,7 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: divergencia-nao-comparada
-estado: aberta
+estado: encerrada
 origem: agente-3 (revisor-critico) ao conferir a retrospectiva de 2026-08-15 contra o que T-034 escreveu
 papel_alvo: revisor-critico
 criado_em: 2026-08-15
@@ -50,4 +50,21 @@ Buscado por `undefined`, `historico`, `lab.log`, `pulso` e `labs ativos` na fila
 
 ## Decisão
 
-<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+**Consertada em 2026-08-15.** `createHistory` e `appendHistory` passaram a ter
+`data = dataLocal()` como padrão do parâmetro. O padrão vive na função, e não no chamador,
+porque errar em silêncio era exatamente o modo de falha: só a CLI aplicava `dataLocal()`, e
+todo chamador programático que omitisse `data` gravava a string literal `undefined`.
+
+**Alcance do dano, medido antes de consertar: 48 arquivos** `.log.md` do acervo já carregam
+`| undefined |`. Como `retrospectiva.js` exige `\d{4}-\d{2}-\d{2}`, cada uma dessas entradas
+é invisível para a medição de vazão do fluxo.
+
+Travado por teste em `operacao.test.js` — *"historico: a data tem padrao e o escape de barra
+nao reinicia a numeracao"* —, que grava quatro entradas **sem passar `data`**, uma delas com
+barra vertical no motivo, e exige numeração `1,2,3,4`, ausência de `undefined` e o formato
+`\d{4}-\d{2}-\d{2}` em toda linha.
+
+**O que NÃO foi feito, e é de propósito:** as entradas `undefined` já gravadas ficaram como
+estão. O ledger é **append-only** — `RETRACTIONS.md` e os `.log.md` seguem a mesma regra —, e
+reescrever data histórica seria inventar quando algo aconteceu. Elas continuam invisíveis para
+a medição de vazão, e isso é dano consumado, não pendência.

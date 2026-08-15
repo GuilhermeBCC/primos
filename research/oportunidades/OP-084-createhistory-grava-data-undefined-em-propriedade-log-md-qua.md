@@ -5,7 +5,7 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: divergencia-nao-comparada
-estado: aberta
+estado: encerrada
 origem: revisao adversarial do pulso, 2026-08-15
 criado_em: 2026-08-15
 atualizado_em: 2026-08-15
@@ -49,4 +49,11 @@ não do escritor.
 
 ## Decisão
 
-<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+**Encerrada em 2026-08-15 junto de `OP-069`, que era a mesma causa vista de outro
+chamador.** `createHistory` gravava `undefined` em `propriedade.log.md` porque o parâmetro
+`data` não tinha padrão; agora tem. Registrada separadamente em vez de apagada porque as
+duas mediram chamadores diferentes e ambas estavam certas.
+
+Alcance medido: **48 arquivos** `.log.md` do acervo carregam `| undefined |`, e ficam como
+estão — o ledger é append-only, e reescrever data histórica seria inventar quando algo
+aconteceu.

@@ -5,7 +5,7 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: regressao
-estado: aberta
+estado: encerrada
 origem: T-037
 papel_alvo: diretor
 criado_em: 2026-08-15
@@ -70,4 +70,25 @@ nao de parser.
 
 ## Decisão
 
-<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+**Consertada em 2026-08-15.** `readEntries` partia a linha em `|` cru enquanto
+`escapeCell` grava `\|` — a linha virava 9 células em vez de 7, deixava de ser contada, e
+`next = entries.length + 1` **gravava um número já usado**. Numeração append-only que
+reinicia é pior que numeração ausente: ela parece íntegra.
+
+Agora o split é `/(?<!\\)\|/` e cada célula é desescapada. Reproduzido antes e depois com
+quatro entradas, uma com barra vertical no motivo:
+
+```
+antes:  1, 2, 2, 3   (a terceira entrada reiniciou a contagem)
+agora:  1, 2, 3, 4
+```
+
+Travado por teste em `operacao.test.js` — *"historico: a data tem padrao e o escape de barra
+nao reinicia a numeracao"* —, que grava quatro entradas **sem passar `data`**, uma delas com
+barra vertical no motivo, e exige numeração `1,2,3,4`, ausência de `undefined` e o formato
+`\d{4}-\d{2}-\d{2}` em toda linha.
+
+**O que NÃO foi feito, e é de propósito:** as entradas `undefined` já gravadas ficaram como
+estão. O ledger é **append-only** — `RETRACTIONS.md` e os `.log.md` seguem a mesma regra —, e
+reescrever data histórica seria inventar quando algo aconteceu. Elas continuam invisíveis para
+a medição de vazão, e isso é dano consumado, não pendência.

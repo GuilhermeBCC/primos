@@ -48,7 +48,11 @@ function readEntries(historyPath) {
   for (const line of body.split(/\r?\n/)) {
     const text = line.trim();
     if (!text.startsWith("|") || !text.endsWith("|")) continue;
-    const cells = text.slice(1, -1).split("|").map((cell) => cell.trim());
+    // `escapeCell` grava `|` para barra vertical dentro de celula, e partir em `|` cru
+    // quebrava a linha em 9 celulas em vez de 7 — a linha deixava de ser contada, e a
+    // numeracao append-only REINICIAVA, gravando um numero ja usado (OP-078). Partir so em
+    // barra nao escapada, e desescapar depois.
+    const cells = text.slice(1, -1).split(/(?<!\\)\|/).map((cell) => cell.trim().replace(/\\\|/g, "|"));
     if (cells.length === 7 && /^\d+$/.test(cells[0])) rows.push(cells);
   }
   return rows;
@@ -58,7 +62,13 @@ function escapeCell(value) {
   return String(value).replace(/\|/g, "\\|").replace(/\r?\n/g, " ").trim();
 }
 
-function createHistory(target, { motivo, papel, origem, data, root }) {
+// `data` nao tinha padrao: so a CLI aplicava `dataLocal()`, e todo chamador programatico
+// que a omitisse gravava a string literal `undefined` na coluna de data de um ledger
+// APPEND-ONLY — e `retrospectiva.js` exige `\d{4}-\d{2}-\d{2}`, entao a entrada some da
+// medicao do fluxo. Medido em 2026-08-15: 48 arquivos de historico ja carregam `undefined`
+// (OP-069, OP-084). O padrao vive aqui, e nao no chamador, porque errar em silencio era
+// exatamente o modo de falha.
+function createHistory(target, { motivo, papel, origem, data = dataLocal(), root }) {
   const historyPath = historyPathFor(target);
   if (fs.existsSync(historyPath)) throw new Error(`historico ja existe: ${relative(historyPath)}`);
   const content = [
@@ -87,7 +97,7 @@ function createHistory(target, { motivo, papel, origem, data, root }) {
   return historyPath;
 }
 
-function appendHistory(target, { motivo, papel, origem, tipo, data }) {
+function appendHistory(target, { motivo, papel, origem, tipo, data = dataLocal() }) {
   const historyPath = historyPathFor(target);
   if (!fs.existsSync(historyPath)) throw new Error(`historico ausente: ${relative(historyPath)} — use 'criar'`);
   const entries = readEntries(historyPath);

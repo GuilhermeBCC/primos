@@ -18,3 +18,4 @@ Append-only. Protocolo: `research/governanca/protocolos/historico-de-arquivo.md`
 |--:|------|-------|--------|--------------|--------|---------------|
 | 1 | 2026-08-15 | arquiteto | manual | criacao | parecer de merito de T-038 emitido por agente-2: bloqueante | 3da614f95c08 |
 | 2 | 2026-08-15 | revisor-critico | T-038 | correcao | precisao sobre a medicao da porta 5 e sobre o estado em que a tarefa fica | 909765c6fb46 |
+| 3 | 2026-08-15 | revisor-critico | T-038 | correcao | agente-2 anexa OP-083 as oportunidades do parecer: a fila reoferece T-038 no papel revisor-critico a 3 dos 4 atores com o merito ja julgado | 5e4a9385da1f |

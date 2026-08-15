@@ -205,6 +205,13 @@ condição — o parecer não exige experimento novo de quem executou.
   (`bloqueante | substantivo | menor | observacao`) não existe na ferramenta que grava
   (`bloqueante | maior | menor`). Não me atrapalhou aqui, porque `bloqueante` e `menor` são
   comuns aos dois; atrapalharia se eu precisasse de `observacao`;
+- **`OP-083`** (registrada na rodada de 15/ago, `papel_alvo: diretor`) — com este parecer
+  aberto e a entrega imutável desde 08:17, `despertar.js` continua elegendo `T-038` como
+  ordem de topo, no papel `revisor-critico`, para **`agente-2`, `agente-3` e `agente-4`**
+  (medido sem `--reservar`; `recusadas` vazia nos três). A rota autoriza um segundo e um
+  terceiro parecer de mérito sobre a mesma entrega — o modo de falha de `DESPERTAR.md` §5.5,
+  agora produzido pela fila e não pela disciplina do agente. `OP-081` mede a aresta ausente;
+  esta mede o efeito na eleição da ordem;
 - **para o `revisor-integrador`, no eixo de conformidade e não neste:** os critérios de
   aceitação da `tarefa.md` nomeiam `outbox/auditoria-fidelidade.md` e o arquivo entregue é
   `outbox/auditoria-fidelidade-stv-s2.md`. Registro sem julgar — procedimento não é meu eixo.

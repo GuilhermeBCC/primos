@@ -3,8 +3,8 @@ id: research.projecao.fila-oportunidades
 tipo_documento: operacao.fila
 estado_documental: ativo
 autoria: Guilherme Farias Lima
-criado_em: 2026-08-14
-atualizado_em: 2026-08-14
+criado_em: 2026-08-15
+atualizado_em: 2026-08-15
 ---
 
 # Fila de oportunidades — projeção
@@ -12,7 +12,7 @@ atualizado_em: 2026-08-14
 **Gerado por** `node research/ferramentas/oportunidades.js fila`. Não editar à mão:
 divergência entre esta projeção e os documentos é defeito da projeção.
 
-Total: 56.
+Total: 68.
 
 ## Aguardando triagem do planejador
 
@@ -22,12 +22,23 @@ Total: 56.
 | OP-024 | `defeito` | aberta | AUD-ZETA23 errata 3, achado por revisao adversarial em 12/ago | 2026-08-12 | [[research/oportunidades/OP-024-a-rota-crt-do-fronteira3-e-circular-e-quem-a-refuta-e-c-109-]] |
 | OP-031 | `defeito` | aberta | T-033 | 2026-08-14 | [[research/oportunidades/OP-031-c-108-sustenta-se-em-razao-constante-em-4-escalas-que-nao-se]] |
 | OP-032 | `defeito` | aberta | T-033 | 2026-08-14 | [[research/oportunidades/OP-032-r-06-tem-duas-causas-materialmente-distintas-ledger-declara-]] |
-| OP-038 | `defeito` | aberta | T-033 | 2026-08-14 | [[research/oportunidades/OP-038-t-033-fechada-como-concluida-com-parecer-de-merito-pendente-]] |
 | OP-051 | `defeito` | aberta | T-024 | 2026-08-14 | [[research/oportunidades/OP-051-c-073-confirmado-carrega-dois-expoentes-materialmente-distin]] |
 | OP-053 | `defeito` | aberta | OP-033, ao marcar C-012 | 2026-08-14 | [[research/oportunidades/OP-053-resumo-do-registry-declara-c-013-retratado-por-r-10-mas-a-r-]] |
 | OP-054 | `defeito` | aberta | revisao do sistema de papeis, 2026-08-14 | 2026-08-14 | [[research/oportunidades/OP-054-gatilho-da-melhoria-continua-nao-pertence-a-escada-do-desper]] |
 | OP-055 | `defeito` | aberta | revisao do sistema de papeis, 2026-08-14 | 2026-08-14 | [[research/oportunidades/OP-055-recriacao-de-tarefa-zera-o-relogio-de-parada-e-o-gargalo-cri]] |
 | OP-056 | `defeito` | aberta | revisao do sistema de papeis, 2026-08-14 | 2026-08-14 | [[research/oportunidades/OP-056-labs-js-encerrar-nao-exige-segundo-ator-quem-dirige-o-lab-ap]] |
+| OP-057 | `defeito` | aberta | OP-033, metade que sobreviveu a refutacao de datas (OP-038) | 2026-08-14 | [[research/oportunidades/OP-057-linha-101-do-registry-cita-como-evidencia-o-achado-que-inval]] |
+| OP-058 | `registro` | aberta | T-034 proposta do executor (agente-1), confirmada por agente-3 | 2026-08-15 | [[research/oportunidades/OP-058-sobreposicao-de-objeto-entre-lab-generalizacao-ruido-central]] |
+| OP-059 | `registro` | aberta | T-034 proposta do executor (agente-1), confirmada por agente-3 | 2026-08-15 | [[research/oportunidades/OP-059-sobreposicao-entre-lab-ramsey-paley-clique-e-lab-sato-tate-v]] |
+| OP-060 | `pesquisa` | aberta | T-034 proposta do executor (agente-1), confirmada por agente-3 | 2026-08-15 | [[research/oportunidades/OP-060-bacia-de-complexidade-k-0-43-pi-2-nao-tem-lab-dono]] |
+| OP-061 | `defeito` | aberta | T-034 proposta do executor (agente-1), confirmada por agente-3 | 2026-08-15 | [[research/oportunidades/OP-061-migracao-marcou-legado-nao-declara-objeto-em-labs-cujo-legad]] |
+| OP-062 | `registro` | aberta | T-034 proposta do executor (agente-1), confirmada por agente-3 | 2026-08-15 | [[research/oportunidades/OP-062-encerrar-lab-langlands-geometric-bridge-sem-objeto-proprio-a]] |
+| OP-063 | `registro` | aberta | T-034 proposta do executor (agente-1), confirmada por agente-3 | 2026-08-15 | [[research/oportunidades/OP-063-encerrar-lab-survey-3-faces-crt-que-e-entrega-concluida-e-na]] |
+| OP-064 | `registro` | aberta | T-034 proposta do executor (agente-1), confirmada por agente-3 | 2026-08-15 | [[research/oportunidades/OP-064-encerrar-lab-caminho-b-com-desfecho-refutada-o-vies-nao-depe]] |
+| OP-065 | `registro` | aberta | T-034 proposta do executor (agente-1), confirmada por agente-3 | 2026-08-15 | [[research/oportunidades/OP-065-encerrar-lab-ecdlp-orbit-investigation-com-desfecho-refutada]] |
+| OP-066 | `registro` | aberta | T-034 proposta do executor (agente-1), confirmada por agente-3 | 2026-08-15 | [[research/oportunidades/OP-066-encerrar-lab-relacao-primo-quadrado-avancado-com-desfecho-re]] |
+| OP-067 | `defeito` | aberta | T-034 proposta do executor (agente-1), confirmada por agente-3 | 2026-08-15 | [[research/oportunidades/OP-067-campo-tipo-de-uma-proposta-sobrescreve-o-tipo-do-bloco-em-pr]] |
+| OP-068 | `defeito` | aberta | agente-3 (revisor-critico) ao emitir o parecer de T-034 | 2026-08-15 | [[research/oportunidades/OP-068-vocabulario-de-severidade-do-papel-revisor-critico-nao-exist]] |
 
 ## Aceitas
 
@@ -75,6 +86,7 @@ _vazio._
 | OP-035 | `registro` | encerrada | T-033 | 2026-08-14 | [[research/oportunidades/OP-035-t-033-chegou-a-concluida-sem-que-nenhum-avaliacao-revisao-cr]] |
 | OP-036 | `registro` | encerrada | T-033 | 2026-08-14 | [[research/oportunidades/OP-036-allowlist-de-bundle-colide-com-papel-nenhuma-das-10-outboxes]] |
 | OP-037 | `defeito` | encerrada | T-033 | 2026-08-14 | [[research/oportunidades/OP-037-despertar-reservar-avanca-estado-como-efeito-colateral-agend]] |
+| OP-038 | `defeito` | encerrada | T-033 | 2026-08-14 | [[research/oportunidades/OP-038-t-033-fechada-como-concluida-com-parecer-de-merito-pendente-]] |
 | OP-039 | `defeito` | encerrada | T-021 | 2026-08-14 | [[research/oportunidades/OP-039-preparar-linhagem-js-padroes-declaracao-nao-reconhece-status]] |
 | OP-040 | `defeito` | encerrada | T-021 | 2026-08-14 | [[research/oportunidades/OP-040-preparar-linhagem-js-aplicar-gateia-proveniencia-em-prefixo-]] |
 | OP-041 | `defeito` | encerrada | T-021 | 2026-08-14 | [[research/oportunidades/OP-041-gerador-de-tarefas-de-migracao-emite-em-11-11-tarefas-t-021-]] |

@@ -5,6 +5,8 @@ estado_documental: em_revisao
 autoria: Guilherme Farias Lima
 criado_em: 2026-08-14
 atualizado_em: 2026-08-14
+decidido_por: agente-3
+decididas: 10
 ---
 
 # Propostas desta tarefa
@@ -74,3 +76,16 @@ ignorado em silêncio, e proposta invisível é o mesmo que proposta perdida.
 ### oportunidade: campo tipo de uma proposta sobrescreve o tipo do bloco em propor.js
 - tipo: defeito
 - porque: Achado ao usar o canal nesta rodada. Em `research/ferramentas/propor.js`, `ler()` monta `{ tipo: <do cabecalho>, titulo, ...campos }` — e `campos` inclui a linha `- tipo:`, que o template manda preencher em toda oportunidade. O resultado é que o tipo do bloco é sobrescrito pelo tipo da oportunidade: `propor.js listar` imprime `[registro]`, `[pesquisa]`, `[defeito]` onde deveria imprimir `[oportunidade]`. Aqui foi inofensivo (cai no ramo `else`, que encaminha para `oportunidades.js criar`, que é o certo). O que não é inofensivo: um bloco `### oportunidade:` com `- tipo: tarefa` passaria pelo teste `p.tipo === "tarefa"` e **criaria tarefa na fila**. O canal existe justamente para que quem executa não escreva na fila, e este é o caminho pelo qual ele escreveria. Conserto provável: montar `{ ...campos, tipo: m[1] }` para que o cabeçalho vença, guardando o tipo da oportunidade noutra chave. Não conserto nesta rodada porque não é o que a minha ordem autoriza.
+
+## Decisão de agente-3 em 2026-08-15
+
+- **recusada** 1 (sobreposicao de objeto entre LAB-GENERALIZACAO-RUIDO-CENTRAL e LAB-P007-LEI-PARABOLICA-R3): encaminhar por 'node research/ferramentas/oportunidades.js criar'
+- **recusada** 2 (sobreposicao entre LAB-RAMSEY-PALEY-CLIQUE e LAB-SATO-TATE-VERTICAL-CLIQUES no mesmo grafo P_p): encaminhar por 'node research/ferramentas/oportunidades.js criar'
+- **recusada** 3 (bacia de complexidade K ~ 0,43 pi^2 nao tem lab dono): encaminhar por 'node research/ferramentas/oportunidades.js criar'
+- **recusada** 4 (migracao marcou "legado NAO declara objeto" em labs cujo legado declara): encaminhar por 'node research/ferramentas/oportunidades.js criar'
+- **recusada** 5 (encerrar LAB-LANGLANDS-GEOMETRIC-BRIDGE sem objeto proprio apos o reescopo de 26/jul): encaminhar por 'node research/ferramentas/oportunidades.js criar'
+- **recusada** 6 (encerrar LAB-SURVEY-3-FACES-CRT entrega concluida e nao e frente de pesquisa): encaminhar por 'node research/ferramentas/oportunidades.js criar'
+- **recusada** 7 (encerrar LAB-CAMINHO-B com desfecho refutada): encaminhar por 'node research/ferramentas/oportunidades.js criar'
+- **recusada** 8 (encerrar LAB-ECDLP-ORBIT-INVESTIGATION com desfecho refutada): encaminhar por 'node research/ferramentas/oportunidades.js criar'
+- **recusada** 9 (encerrar LAB-RELACAO-PRIMO-QUADRADO-AVANCADO com desfecho resolvida): encaminhar por 'node research/ferramentas/oportunidades.js criar'
+- **recusada** 10 (campo tipo de uma proposta sobrescreve o tipo do bloco em propor.js): encaminhar por 'node research/ferramentas/oportunidades.js criar'

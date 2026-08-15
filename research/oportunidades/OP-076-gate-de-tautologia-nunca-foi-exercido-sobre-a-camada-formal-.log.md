@@ -1,0 +1,20 @@
+---
+id: research.historico.oportunidades-op-076-gate-de-tautologia-nunca-foi-exercido-sobre-a-camada-formal-
+tipo_documento: operacao.historico_arquivo
+estado_documental: ativo
+autoria: Guilherme Farias Lima
+alvo: research/oportunidades/OP-076-gate-de-tautologia-nunca-foi-exercido-sobre-a-camada-formal-.md
+criado_em: 2026-08-15
+atualizado_em: 2026-08-15
+---
+
+# Histórico — OP-076-gate-de-tautologia-nunca-foi-exercido-sobre-a-camada-formal-.md
+
+Append-only. Protocolo: `research/governanca/protocolos/historico-de-arquivo.md`.
+
+## Entradas
+
+| # | data | papel | origem | tipo_mudanca | motivo | digest_depois |
+|--:|------|-------|--------|--------------|--------|---------------|
+| 1 | 2026-08-15 | sistema | T-037 (agente-2, revisor-critico), achado E do parecer de merito | criacao | achado em T-037 (agente-2, revisor-critico), achado E do parecer de merito: gate de tautologia nunca foi exercido sobre a camada formal STV: 4 documentos entram em preparada declarando R3 e um declara 'identidade global' na mesma linhagem em que R-13 caiu por identidade formal em Z[p] | e61dbf1e0329 |
+| 2 | 2026-08-15 | revisor-critico | parecer de merito de T-037 (agente-2), achado E | extensao | corpo preenchido no mesmo ato do registro: oportunidade, por que vale ancorado em R-13 e no alerta do inventario, custo, criterio de morte com as 3 saidas e busca de duplicata | a58181aeb58a |

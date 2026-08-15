@@ -28,6 +28,14 @@ const path = require("node:path");
 const { parseRegistryFile } = require("../../lib/registry-parser");
 
 const PROJECT_ROOT = path.resolve(__dirname, "..", "..");
+// A varredura cobre SO `obsidian/`, e a mensagem emitida abaixo dizia "nao encontrado no
+// repositorio" — afirmacao sobre o repositorio inteiro tirada de um indice de um diretorio.
+// Ha codigo executavel fora daqui: `lib/`, `bin/`, `brain.js`, `server.js` e 61 `.cpp` em
+// `primesieve_src/`. T-010 herdou a frase e concluiu "artefato citado nao existe no
+// repositorio" para 3 claims, sem qualificar o escopo, e o parecer unico nao pegou.
+//
+// Mesma classe do defeito da negativa em `preparar-linhagem.js`: relatar a varredura, nao
+// o mundo. Se a lista mudar, a mensagem acompanha sozinha.
 const BUSCA = ["obsidian"];
 
 // --- grandezas afirmadas no enunciado -------------------------------------------------
@@ -165,7 +173,7 @@ function auditar(projectRoot = PROJECT_ROOT) {
     const maiorAfirmada = afirmadas.reduce((a, b) => (b.valor > a.valor ? b : a));
     if (!resolvidos.length) {
       const motivo = ausentes.length
-        ? `artefato citado nao encontrado no repositorio: ${ausentes.join(", ")}`
+        ? `artefato citado nao encontrado sob ${BUSCA.join(", ")}/ (escopo da varredura, nao o repositorio inteiro): ${ausentes.join(", ")}`
         : citadosNaoExecutaveis.length
           ? `evidencia cita documento, nao codigo: ${citadosNaoExecutaveis.slice(0, 3).join(", ")}`
           : "evidencia nao cita artefato executavel";

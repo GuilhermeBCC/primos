@@ -1,0 +1,20 @@
+---
+id: research.historico.oportunidades-op-057-linha-101-do-registry-cita-como-evidencia-o-achado-que-inval
+tipo_documento: operacao.historico_arquivo
+estado_documental: ativo
+autoria: Guilherme Farias Lima
+alvo: research/oportunidades/OP-057-linha-101-do-registry-cita-como-evidencia-o-achado-que-inval.md
+criado_em: 2026-08-14
+atualizado_em: 2026-08-14
+---
+
+# Histórico — OP-057-linha-101-do-registry-cita-como-evidencia-o-achado-que-inval.md
+
+Append-only. Protocolo: `research/governanca/protocolos/historico-de-arquivo.md`.
+
+## Entradas
+
+| # | data | papel | origem | tipo_mudanca | motivo | digest_depois |
+|--:|------|-------|--------|--------------|--------|---------------|
+| 1 | 2026-08-14 | sistema | OP-033, metade que sobreviveu a refutacao de datas (OP-038) | criacao | achado em OP-033, metade que sobreviveu a refutacao de datas (OP-038): linha 101 do REGISTRY cita como evidencia o achado que invalida o metodo do proprio valor: 0.894 por detrend linear contra Drift residual e logaritmico | c51c9d7e5337 |
+| 2 | 2026-08-14 | arquiteto | OP-038 | correcao | corpo preenchido: a metade de conteudo que sobreviveu a OP-033, com as tres saidas e a interacao com OP-053 | f8e76b931d41 |

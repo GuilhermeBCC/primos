@@ -5,7 +5,7 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: divergencia-nao-comparada
-estado: aberta
+estado: encerrada
 origem: T-024
 criado_em: 2026-08-14
 atualizado_em: 2026-08-14
@@ -59,4 +59,51 @@ duplicata.
 
 ## Decisão
 
-<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+**Consertada em 2026-08-15, rodando o script que a própria linha cita.** Não arbitrei entre
+os dois documentos: medi.
+
+`obsidian/brain/propostas_arquivadas/P-008_densidade_nula_multidimensional/experiments/25_densidade_nula_3d.py`
+— o `25_densidade_nula_3d.py` nomeado na célula de Evidência do `REGISTRY` — executado hoje,
+302.621 elementos em `N=120`:
+
+```
+N= 10 | Elementos:     286 | Densidade Squarefree: 0.416084
+N=120 | Elementos:  302621 | Densidade Squarefree: 0.015343
+
+Expoente de decaimento polinomial: alpha ~ 1.4359
+Status: PASSOU (Convergência a zero e caráter sub-exponencial validados)
+```
+
+| campo | `REGISTRY` dizia | `P-008` diz | **medido hoje** |
+|---|---|---|---|
+| expoente | `O(N^-1.5)` | `O(N^-1.44)` | **α ≈ 1.4359** |
+| densidade final | `1.5%` | `1.53%` | **1.5343%** |
+| elementos em N=120 | 302.621 | 302.621 | 302.621 ✓ |
+| densidade inicial | 41.6% | 41.6% | 41.6084% ✓ |
+
+**`1.5` não é arredondamento de `1.4359`** — este arredonda para `1.4`. Os dois números são
+materialmente distintos, como a oportunidade afirmava, e o `REGISTRY` estava com o errado.
+
+A `P-008` explica de onde veio o valor certo: o red team **impôs** a troca, *"o que obrigou a
+suavização do claim original de 'taxa puramente exponencial' para 'decaimento rápido
+sub-exponencial governado por lei de potência O(N^-1.44)'"* (`PROPOSTA.md:34`). O `REGISTRY`
+carregava um expoente que nem era o original nem o corrigido.
+
+## O que foi corrigido, e o que ficou de propósito
+
+O valor havia **propagado para cinco documentos**. Corrigi dois:
+
+| documento | ação | por quê |
+|---|---|---|
+| `obsidian/brain/REGISTRY.md:204` | **corrigido** | é a fonte do claim |
+| `research/evidencias/brain/C-073/evidencia.md` | **corrigido** | dossiê em fase `preparada` que **transcreve** a linha; transcrição acompanha a fonte |
+| `obsidian/labs/crivagem_kummer_altas_dimensoes/LOG_PESQUISA.md:23` | **intocado** | legado, e legado errado é o estado normal antes de `migrada` |
+| `obsidian/labs/crivagem_kummer_altas_dimensoes/pesquisa/estado.md:20` | **intocado** | idem |
+| `research/linhagens/kum/KUM-log-pesquisa.md:43` | **intocado, e não pode ser tocado** | é cópia **verbatim** do legado acima, e a invariante `dest.endsWith(orig)` é o que torna a transcrição verificável. Corrigi-lo isoladamente quebraria a única garantia que ele oferece |
+
+Os três intocados continuam dizendo `O(N^-1.5)`. Isso **não é defeito pendente**: é a fase
+`preparada` funcionando — o legado permanece como estava, e a superfície canônica é que
+carrega o valor medido. Quem for classificar `KUM-log-pesquisa.md` na fase `migrada` decide
+então o que fazer com a menção.
+
+84 entidades recertificadas (`recertificar.js`).

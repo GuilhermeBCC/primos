@@ -17,3 +17,4 @@ Append-only. Protocolo: `research/governanca/protocolos/historico-de-arquivo.md`
 | # | data | papel | origem | tipo_mudanca | motivo | digest_depois |
 |--:|------|-------|--------|--------------|--------|---------------|
 | 1 | 2026-08-11 | revisor-integrador | migracao/prepare-claim C-073 | criacao | dossie preparado a partir do claim legado C-073, com classificacao explicita nos eixos canonicos | dc88c70476a8 |
+| 2 | 2026-08-15 | arquiteto | OP-051 | correcao | transcricao acompanha a fonte: expoente 1.44 e densidade final 1.53%, medidos rodando 25_densidade_nula_3d.py (alpha ~ 1.4359) | 9aeeaddabbba |

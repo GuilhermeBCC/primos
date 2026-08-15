@@ -25,7 +25,7 @@ relacoes:
 # Dossiê preparado — C-073
 
 > [!afirmacao] A-BRAIN-C-073 — limite
-> Densidade squarefree de trinomiais (D=3) converge a zero de forma sub-exponencial rápida $O(N^{-1.5})$: $41.6\% \to 1.5\%$ em 12 escalas monotônicas
+> Densidade squarefree de trinomiais (D=3) converge a zero de forma sub-exponencial rápida $O(N^{-1.44})$: $41.6\% \to 1.53\%$ em 12 escalas monotônicas
 > Evidência: [[research/evidencias/brain/C-073/evidencia.md]]
 ^A-BRAIN-C-073
 

@@ -50,10 +50,13 @@ test("parseia o REGISTRY real, incluindo C-046 e todos os marcadores", () => {
   assert.deepEqual(registry.counts, {
     claims: 79,
     retractions: 13,
-    confirmed: 72,
+    confirmed: 71,
     partial: 4,
-    retracted: 3,
-    byMarker: { "✅": 72, "⚠️": 1, "🟡": 3, "❌": 3 },
+    retracted: 4,
+    // C-012 saiu de ✅ para ❌ em 2026-08-14: estava marcado confirmado enquanto o resumo
+    // do proprio REGISTRY e a R-09 o declaravam retratado (OP-033). Esta contagem e o que
+    // pegou a mudanca, e e por isso que ela e exata e nao um piso.
+    byMarker: { "✅": 71, "⚠️": 1, "🟡": 3, "❌": 4 },
   });
 
   const c046 = registry.claimsById.get("C-046");

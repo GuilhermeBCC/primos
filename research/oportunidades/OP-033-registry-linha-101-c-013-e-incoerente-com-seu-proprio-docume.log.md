@@ -18,3 +18,4 @@ Append-only. Protocolo: `research/governanca/protocolos/historico-de-arquivo.md`
 |--:|------|-------|--------|--------------|--------|---------------|
 | 1 | 2026-08-14 | sistema | T-033 | criacao | achado em T-033: REGISTRY linha 101 (C-013) e incoerente com seu proprio documento-base: datada 14/mai contra base de 17/mai, guarda 0.894 que a base chama insuficiente | 3850e8baa43d |
 | 2 | 2026-08-14 | revisor-critico | parecer de merito de T-033 (REV-T-033) | extensao | preenche oportunidade, por-que-vale, custo, criterio de morte e busca de duplicata com a medicao que originou o achado; o template criado pela ferramenta estava vazio e a fila nao pode ser triada assim | 247310a3a644 |
+| 3 | undefined | arquiteto | decisao do dono | reclassificacao | premissa de data cai (OP-038 tem razao); C-012 marcado com a convencao de retratacao; C-013 vira OP-053 | 4aca1d3d1873 |

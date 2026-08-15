@@ -5,7 +5,7 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: divergencia-nao-comparada
-estado: aberta
+estado: encerrada
 origem: T-033
 criado_em: 2026-08-14
 atualizado_em: 2026-08-14
@@ -35,4 +35,40 @@ Buscado por C-013, por 0.894, por 0.893 e por linha 101 nas 47 fontes do bundle 
 
 ## Decisão
 
-<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+**Encerrada em 2026-08-14. A acusação como escrita cai; o defeito ao lado dela é real e foi
+consertado.**
+
+**O que cai.** A oportunidade afirma que a linha 101 é *"datada 14/mai contra base de
+17/mai"*. A premissa é que a coluna `Data` registra quando a linha foi **escrita**, e o
+próprio `REGISTRY` a refuta: `C-014`, três linhas abaixo, tem `13→21/mai`. Uma linha escrita
+uma vez não tem duas datas de escrita; uma **medição** tem. `OP-038` já havia registrado
+isso, e tem razão.
+
+**O que é real, e nenhuma das duas viu.** O mesmo arquivo se contradizia: a linha 22 declara
+*"Claims retratados: C-012, C-013"* enquanto a linha 100 mostrava `C-012` com **✅**. A
+convenção de retratação existe e é aplicada em `C-004`, `C-034` e `C-046` — texto riscado,
+`❌`, e o `R-NN`. `C-012` não a tinha. Agora tem:
+
+> `| C-012 | ~~Σa_p/√p é soma correta para M₂ EC~~ | ❌ R-09 | … |`
+
+O instrumento é mais duro que o registro: `m2_ec_psiE.cpp` imprime *"θ_EC (Σa_p/√p,
+**ANTIGO**): 0.894 (era soma **ERRADA**!)"*. `R-09` retratou exatamente o enunciado de
+`C-012`, em 17/mai.
+
+**A varredura das 13, e dois falso-positivos meus.** Das 13 retrações, 6 citam claim. Três
+estavam marcadas. Das outras três, **só `C-012` era defeito**:
+
+| claim | por que não é defeito |
+|---|---|
+| `C-051` | `R-07` retrata *"Gaps seguem GUE"*; `C-051` diz *"não-GUE"* e *"Refuta GUE"*. É a **prova** da retração, não o retratado |
+| `C-044` | `R-12` é retratação **parcial** da 4ª lei, e a linha de `C-044` já a documenta em texto. Leis 1–3 intactas |
+
+A coluna de referência de uma retração mistura *o claim retratado* com *a evidência que a
+sustenta*, e só ler o enunciado distingue os dois. Quase marquei `C-051` como retratado.
+
+**O que ficou aberto:** `C-013` é declarado retratado **só no resumo** — a linha de `R-10`
+retrata outra frase e cita `m2_generic_run.cpp`, não `C-013`. Marcá-lo com base só no resumo
+seria afirmar mais do que a evidência sustenta. Registrado como `OP-053`, com as três saídas
+possíveis e o critério que decide entre elas.
+
+84 entidades recertificadas (`recertificar.js`).

@@ -5,7 +5,7 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: conclusao-alem-da-amostra
-estado: aberta
+estado: encerrada
 origem: T-041 (agente-2, revisor-critico), RC-T-041 secao Oportunidades
 papel_alvo: diretor
 criado_em: 2026-08-15
@@ -98,3 +98,59 @@ Buscado contra `OP-016` (a origem do teto) e por `byte`, `teto` e `contexto` na 
   (`montar-contexto.js`), objeto diferente.
 
 Nenhuma cobre a composicao da conta do teto. Nao encontrei duplicata.
+
+## Decisão
+
+**Consertada em 2026-08-15 — e a medição mudou a rota recomendada pelo próprio corpo.**
+
+**Medido antes de mexer no teto, como pedido.** `research/migracao/propriedade.md` está hoje
+em **181.935 B** (18,2% do teto de 1.000.000 B) — mais que os 168.024 B que este documento
+mediu horas antes, confirmando o crescimento por rotina que o corpo descreve. Não é lixo: é a
+tabela canônica de propriedade, em uso ativo. Subir o teto para caber isso, sem entender por
+que isso está no teto, teria sido o conserto errado que a tarefa me pediu para evitar.
+
+**O que a medição extra achou.** Fui conferir *para onde* esses 181.935 B vão dentro do bundle
+montado, e a resposta é: **para lugar nenhum.** `mountContext` lê `propriedade.md` inteiro só
+para (a) validar a propriedade das entidades pedidas e (b) gravar o sha256 dele como
+`manifesto_propriedade_sha256` em `prova-contexto.md` — um hash-pin de proveniência. O
+conteúdo do arquivo **nunca é escrito** em `arquivos/`, `contexto.md` ou qualquer outro
+artefato do bundle; o executor nunca o lê, porque a instrução do bundle é "use somente o
+bundle". `ownershipSource.bytes` entrava na soma de `totalBytes` mesmo assim.
+
+Isso muda a rota do Custo estimado: não é "decidir o que o montador tem direito de não ler"
+(rota 2, que seria decisão do `diretor`, daí `papel_alvo: diretor`) — o montador já não lê o
+conteúdo para entregar, só para resolver propriedade em memória. É contabilidade errada, não
+política de leitura. **Excluí a fonte da conta do teto, sem excluir a fonte da validação**:
+o hash continua conferindo qual snapshot de `propriedade.md` foi usado.
+
+**O conserto:** `mountContext` não soma mais `ownershipSource.bytes` a `totalBytes`
+(`montar-contexto.js`, comentário no ponto exato). `ownershipSource.sha256` continua gravado
+em `prova-contexto.md`.
+
+**Antes/depois, medido com uma tarefa real** (`planContext` + `mountContext`, `entities: []`,
+`includeCore: false`, contra o `propriedade.md` real do repositório):
+
+| | totalBytes |
+|---|--:|
+| antes (fórmula antiga reconstruída) | 491.826 |
+| depois (conserto aplicado) | 309.891 |
+
+Diferença: 181.935 B — exatamente o tamanho do arquivo que deixou de ser cobrado.
+
+**Critério de morte da própria OP, reavaliado.** O critério pedia montar duas vezes e comparar
+`totalBytes` com o lote inalterado, falhando se não crescer ou se crescer pouco. Com o
+conserto, o resultado desse experimento passa a ser **zero crescimento por definição** — não
+porque o efeito seja pequeno, mas porque a causa (contar bytes de um arquivo nunca entregue)
+foi removida. Teste de regressão cobre exatamente isso: cresci `propriedade.md` em 50.000 B
+entre duas montagens do mesmo lote e confirmei `totalBytes` invariante.
+
+**O que deixei de fora.** Não toquei no conteúdo de `propriedade.md` — não há nada para
+enxugar ali; o problema nunca foi o tamanho do arquivo, foi cobrá-lo contra um orçamento de
+conteúdo entregue quando ele não é conteúdo entregue. Também não mudei a contabilidade de
+`manifestSource.bytes` (o `manifesto-montagem.md` bruto, que soma a tabela de Arquivos
+duplicada com o que já vai para `contexto.md`): é uma sobreposição real, mas bem menor
+(dezenas de KB, não centenas), e fora do que esta OP mediu e pediu.
+
+**Regressão:** teste `"OP-095: crescimento de propriedade.md nao move totalBytes, so o
+hash-pin muda"` em `research/testes/operacao.test.js`. `npm test` e
+`npm run research:preflight` passam.

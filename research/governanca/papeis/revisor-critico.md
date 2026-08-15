@@ -4,7 +4,7 @@ tipo_documento: governanca.papel
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 criado_em: 2026-08-10
-atualizado_em: 2026-08-14
+atualizado_em: 2026-08-15
 ---
 
 # Papel: revisor-critico
@@ -116,9 +116,17 @@ que se resolve antes de a retratação valer.
 | valor | significado | efeito |
 |---|---|:--:|
 | `bloqueante` | a conclusão não se sustenta como escrita | impede integração |
-| `substantivo` | sobrevive, mas com escopo menor que o declarado | exige reescrita de escopo |
+| `maior` | sobrevive, mas com escopo menor que o declarado | exige reescrita de escopo |
 | `menor` | defeito real que não altera a conclusão | registra e segue |
-| `observacao` | oportunidade ou risco futuro | vira oportunidade, não bloqueio |
+| `observacao` | oportunidade ou risco futuro | vira oportunidade, não bloqueio (não é gravada aqui — veja abaixo) |
+
+`bloqueante`, `maior` e `menor` são os três valores que
+`research/ferramentas/revisao-critica.js` aceita para `--severidade`, e o parecer se grava
+com um deles (`OP-068`: esta tabela chamava o degrau intermediário de `substantivo`, valor
+que a ferramenta nunca aceitou — todo parecer que precisou dele foi gravado como `maior` com
+nota no corpo explicando a divergência). `observacao` não é um quarto valor de
+`--severidade`: pelo efeito já declarado na tabela, ela vira oportunidade
+(`node research/ferramentas/oportunidades.js criar`), não parecer.
 
 O integrador **não pode rebaixar** severidade: aceita o parecer, devolve a entrega, ou
 rejeita (`falhou`) com motivo escrito — escalar ao dono deixou de ser saída (`DEC-004`).

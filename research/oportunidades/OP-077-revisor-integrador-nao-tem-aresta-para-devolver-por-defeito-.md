@@ -5,7 +5,7 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: residuo-de-conserto
-estado: aberta
+estado: encerrada
 origem: T-037
 papel_alvo: diretor
 criado_em: 2026-08-15
@@ -124,4 +124,45 @@ Nenhuma mede o que esta mede: `NEXT.em_conformidade` nao contem destino de devol
 
 ## Decisão
 
-<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+Aceita e consertada em 2026-08-15 (arquiteto, drenagem da fila).
+
+**O que era.** `em_conformidade` so oferecia os tres terminais (`concluida`, `falhou`,
+`cancelada`); `NEXT.em_conformidade` nao tinha aresta de devolucao. Isso contradizia dois
+documentos de norma ja escritos — `revisor-integrador.md` §3 e §7 (que nomeiam "devolve para
+conserto; nao consome tentativa cientifica" e `return_for_formal_fix` como decisao valida) e
+`FLUXO.md` §5 (mesma lista) — entao aqui o codigo estava atras da norma, e o conserto e
+alcanca-la, nao contraria-la.
+
+**O que medi.** Reproduzi ANTES do conserto: `transitionTask(..., "resultado_entregue", ...)`
+a partir de `em_conformidade` devolvia `INVALID_TRANSITION`, tanto no script de reproducao
+(`node repro-antes.js`, fora do repo) quanto no teste novo `research/testes/operacao.test.js`
+("OP-077: em_conformidade devolve por defeito formal...").
+
+**O que consertei.** `research/ferramentas/tarefas.js`:
+1. `NEXT.em_conformidade.add("resultado_entregue")` — a aresta de devolucao;
+2. `requireClaimLease` deixou de ser exigida quando o alvo e `resultado_entregue` E a origem
+   e `em_conformidade` (o integrador que devolve nunca segurou a claim lease do executor —
+   ela ja foi liberada na entrega original);
+3. motivo (`--reason`) passou a ser obrigatorio nesta transicao especifica, mesmo nao sendo
+   terminal — e a unica coisa que fica escrita dizendo QUAL defeito formal fez a tarefa
+   voltar;
+4. `exigirSeparacao` recebeu o estado anterior (`previous`) e, so quando a entrada em
+   `resultado_entregue` vem de `em_conformidade`, volta a rodar a checagem `executor === ator`
+   que a entrada NORMAL (vinda de `executando`) pula de proposito. Sem isto o proprio
+   executor poderia se autodevolver fingindo ser o integrador.
+
+Medido DEPOIS: a mesma transicao sucede: `resultado_entregue`, e a segunda volta completa —
+nova revisao (`em_revisao`, novo critico), `em_conformidade` (novo integrador, reaproveitando
+o parecer nao-bloqueante da primeira volta) e `concluida` (terceiro ator) — sem
+`QUORUM_INSUFICIENTE` nem `SEPARACAO_VIOLADA`, satisfazendo o criterio de morte declarado
+acima. Regressao em `research/testes/operacao.test.js`.
+
+**O que deixei de fora, e por que.** O alvo escolhido para a devolucao e `resultado_entregue`
+(reentra na cadeia de julgamento existente), nao um estado `devolvida` novo — mais barato, e
+o custo estimado ja listava as duas opcoes. Nao decidi (nem toquei) se `em_conformidade`
+tambem entra em `BLOQUEAVEIS`: essa e uma pergunta distinta (bloquear em vez de devolver) que
+nenhuma das quatro oportunidades deste lote pediu. E, mais importante: o codigo nao impede que
+QUALQUER ator (nao so quem esta de fato jogando o papel `revisor-integrador`) chame esta
+transicao — como em todo o resto de `tarefas.js`, a disciplina de papel e convencao (o agente
+segue o `papel.md` que recebeu), nao ACL em codigo; isto e consistente com o desenho existente,
+mas fica registrado como limite conhecido.

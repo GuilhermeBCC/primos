@@ -5,7 +5,7 @@
 // estado_documental: ativo
 // autoria: Guilherme Farias Lima
 // criado_em: 2026-08-12
-// atualizado_em: 2026-08-12
+// atualizado_em: 2026-08-15
 "use strict";
 
 // O canal pelo qual o executor propoe TAREFA e OPORTUNIDADE sem ganhar escrita na fila.
@@ -47,7 +47,18 @@ function ler(taskDir) {
       const c = linha.match(/^-\s*([a-z_]+)\s*:\s*(.+)$/i);
       if (c) campos[c[1].toLowerCase()] = c[2].trim();
     }
-    propostas.push({ tipo: m[1].toLowerCase(), titulo: m[2].trim(), ...campos });
+    // O cabecalho do bloco (`### oportunidade:`) e quem decide o CANAL de encaminhamento —
+    // e por isso vence por ultimo no spread. Um campo `- tipo:` dentro de uma oportunidade
+    // (ex. `- tipo: defeito`) e a CLASSE da oportunidade, nao o canal; guarda-lo sob outra
+    // chave evita que `- tipo: tarefa` dentro de um bloco `### oportunidade:` seja lido como
+    // proposta de tarefa e abra a fila ao executor (OP-067).
+    const canal = m[1].toLowerCase();
+    propostas.push({
+      titulo: m[2].trim(),
+      ...campos,
+      ...(campos.tipo !== undefined ? { tipo_oportunidade: campos.tipo } : {}),
+      tipo: canal,
+    });
   }
   return propostas;
 }

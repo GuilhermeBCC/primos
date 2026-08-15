@@ -208,6 +208,21 @@ function saidasDoPapel(projectRoot, rolePath) {
   return [...achadas].sort();
 }
 
+// `preparar-linhagem.js` grava, por documento preparado em `linhagens/<pfx>/<ID>.md`, um
+// SEGUNDO arquivo — o `.log.md` que `historico-de-arquivo.md` exige — por `fs` direto,
+// sem consultar `validateOutboxWrite`. A allowlist enumerava so o primeiro; `validate-outbox`
+// negava o segundo, e nada barrava a escrita real porque ela nunca passa por esta funcao
+// (OP-070, medido em T-035: `validate-outbox` aceitava `GEA-01-...md` e negava
+// `GEA-01-....log.md` do mesmo documento). Derivado aqui, e nao exigido do montador: e
+// efeito colateral automatico da ferramenta, nao escolha humana — por isso opcional
+// (`outbox_opcional`), e nao obrigatoria, exatamente como `outbox_opcional` foi desenhada em
+// OP-036 para o que "pode existir" sem barrar a entrega de quem nao o produziu.
+function companheirosDeLog(outbox) {
+  return outbox
+    .filter((item) => /^linhagens\/[^/]+\/[^/]+\.md$/.test(item))
+    .map((item) => `${item.slice(0, -3)}.log.md`);
+}
+
 // Parser unico da allowlist gravada em `outbox/MANIFESTO.md`. Exportado porque `tarefas.js`
 // le a mesma lista com a pergunta oposta — nao "pode escrever?" e sim "tem de existir?" —,
 // e dois parsers da mesma linha divergem.
@@ -404,7 +419,8 @@ function planContext(options) {
   const taskInstructions = section(taskParsed.body, "Instrucoes") || section(taskParsed.body, "Instruções");
   const instructions = [taskInstructions, "Use somente o bundle. Nao leia o repositorio nem escreva fora da outbox. Se faltar contexto, registre a lacuna sem pesquisar por conta propria."].filter(Boolean).join("\n\n");
   const outbox = (options.outbox || ["resultado.md"]).map((item, index) => validRelative(item, `outbox[${index}]`));
-  const outboxOpcional = saidasDoPapel(projectRoot, rolePath).filter((nome) => !outbox.includes(nome));
+  const outboxOpcional = [...new Set([...saidasDoPapel(projectRoot, rolePath), ...companheirosDeLog(outbox)])]
+    .filter((nome) => !outbox.includes(nome));
   if (unresolved.length && options.allowUnresolved !== true) {
     const error = bundleError("CONTEXT_UNRESOLVED", `O contexto automatico possui ${unresolved.length} referencia(s) nao resolvida(s).`);
     error.unresolved = unresolved;
@@ -432,7 +448,18 @@ function mountContext(options) {
   const ownership = validateOwnership(parseOwnershipFile(ownershipPath), projectRoot);
   const sources = resolveSources(spec, projectRoot, ownership);
   const manifestSource = textFile(manifestPath, "manifesto de montagem"), ownershipSource = textFile(ownershipPath, "manifesto de propriedade");
-  const totalBytes = task.bytes + manifestSource.bytes + ownershipSource.bytes + Buffer.byteLength(spec.instructions) + sources.resolved.reduce((sum, item) => sum + item.bytes, 0);
+  // `propriedade.md` (`ownershipSource`) entra na conta so pelo sha256 (`manifesto_propriedade_sha256`
+  // em prova-contexto.md, hash-pin de proveniencia) — o CONTEUDO dele nunca e escrito em arquivo
+  // nenhum do bundle: nao vai para `arquivos/`, nao entra em `contexto.md`, e o executor nunca o
+  // le (a instrucao do bundle e "use somente o bundle"). Antes desta linha, `ownershipSource.bytes`
+  // somava ao teto um arquivo append-only e alheio ao lote que a tarefa nunca recebe. Removido da
+  // soma; o hash continua conferindo qual versao foi usada para resolver propriedade, que e a
+  // garantia que este numero de fato precisa dar.
+  //
+  // Medido em 2026-08-15 (OP-095): `propriedade.md` estava em 181.935 B (18,2% do teto de
+  // 1.000.000 B) — acima dos 168.024 B que a propria OP-095 tinha medido horas antes, prova de
+  // que o arquivo cresce por rotina e nao pelo lote de nenhuma tarefa especifica.
+  const totalBytes = task.bytes + manifestSource.bytes + Buffer.byteLength(spec.instructions) + sources.resolved.reduce((sum, item) => sum + item.bytes, 0);
   if (totalBytes > maxBytes) throw bundleError("CONTEXT_TOO_LARGE", `Contexto exige ${totalBytes} bytes, acima de ${maxBytes}; nenhum conteudo foi truncado.`);
   const bundleId = `bundle:${crypto.randomUUID()}`, assembledAt = new Date().toISOString();
   const contextBody = sources.resolved.map((item) => `## ${item.path}\n\n${item.text.trimEnd()}`).join("\n\n");

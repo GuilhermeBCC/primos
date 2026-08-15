@@ -4,7 +4,7 @@ tipo_documento: governanca.protocolo
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 criado_em: 2026-08-12
-atualizado_em: 2026-08-12
+atualizado_em: 2026-08-15
 ---
 
 # Contrato de despertar
@@ -16,9 +16,13 @@ em que acorda até o momento em que para.
 ## 1. Sua identidade
 
 Você recebeu um `--ator`. **Ele é seu, e é o que sustenta a separação de papéis:** o fluxo
-recusa que o mesmo ator execute e depois julgue a própria entrega, e recusa que quem deu o
-parecer de mérito também ateste a conformidade — e recusa que quem montou o contexto execute
-dentro dele. Quatro atores distintos por tarefa, e é por isso que existem quatro agendas.
+recusa que o mesmo ator execute e depois julgue a própria entrega (mérito ou rito), recusa
+que quem deu o parecer de mérito também ateste a conformidade, e recusa que quem montou o
+contexto execute dentro dele. São três recusas, não quatro atores obrigatórios por tarefa: o
+executor nunca coincide com montador, crítico ou integrador, e o crítico nunca coincide com o
+integrador — mas o montador **pode** coincidir com o crítico ou com o integrador, por decisão
+deliberada e não por lacuna (`PAPEIS.md` §9), para não travar a tarefa quando a agenda tem
+poucos agentes ativos.
 
 Use o mesmo `--ator` em **toda** transição desta rodada. Nunca use o de outro.
 

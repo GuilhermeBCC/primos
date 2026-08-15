@@ -5,7 +5,7 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: divergencia-nao-comparada
-estado: aberta
+estado: encerrada
 origem: T-038 (agente-1, ato 1 do lote s2-auditoria)
 papel_alvo: diretor
 criado_em: 2026-08-15
@@ -103,4 +103,48 @@ diretor decidir consertar `transcrever()`, os dois ramos devem ser tratados no m
 
 ## Decisão
 
-<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+Aceita e consertada em 2026-08-15 (drenagem do cluster preparar-linhagem.js).
+
+**Medido antes do conserto**, com o critério de morte da própria oportunidade, sobre os DOIS
+casos que ela nomeia: rodei `transcrever()` sobre o conteúdo real de
+`obsidian/labs/sato_tate_vertical_cliques/teorias/auditoria_promocao_s512_c3_k5_v1.md` (rótulo
+`Status:` sozinho na linha 78, valor `status: PASSOU` numa cerca que fecha na linha 82) e de
+`obsidian/brain/concluidas/coordenadas_primoriais/resultados/c10_assinatura_hiperplanos_2026-05-10.md`
+(mesma forma, valor `C10_ASSINATURA_HIPERPLANOS_OK`). Antes do conserto, os achados incluíam
+`"Status:"` vazio nos dois casos, e o valor da cerca nunca aparecia — exatamente como descrito.
+
+**O que consertei:** quando o segmento casado deixa o rótulo sem valor na mesma linha
+(`/[:：]\s*$/`), a função agora olha as linhas seguintes — pulando linha em branco — e, se vier
+cerca (` ``` `), transcreve o conteúdo dela até o fechamento, anexado ao rótulo. Depois do
+conserto: o caso do STV passa a incluir `"Status: status: PASSOU"` (contém `status: PASSOU`,
+o critério de morte pede exatamente isso) e o caso `c10` passa a `["Status:
+C10_ASSINATURA_HIPERPLANOS_OK"]`.
+
+**Achado durante a medição, fora do escopo original da OP:** o rótulo `Status:` de
+`auditoria_promocao_s512_c3_k5_v1.md` está na linha 78, e a varredura de `transcrever()` para
+em 80 linhas — o lookahead da cerca, se restrito às mesmas 80 linhas capadas, não alcançava a
+linha 81 (o conteúdo da cerca) e o defeito reaparecia só nesta borda, com o achado ainda saindo
+vazio. Corrigido separando as duas fontes dentro de `transcrever()`: `linhas` (capada em 80,
+para a varredura de rótulos — custo de escaneamento inalterado) e `todas` (sem teto, só para os
+lookaheads de janela de cabeçalho e de cerca, que already are bounded pelo próprio padrão de
+fechamento). Sem essa separação o teste de regressão com o arquivo real falharia.
+
+**O que deixei de fora, e por quê:**
+
+- **o passivo já integrado** — os 46/402 preparados canônicos com declaração de valor vazio
+  medidos pela própria oportunidade, todos em `ccl` — não foi reemitido. É ato do
+  `revisor-integrador`; a própria oportunidade já separava as duas decisões.
+- **não refiz a varredura completa dos 402 preparados** para recontar o passivo após o
+  conserto — isso muda o número só depois que o `revisor-integrador` reemitir os documentos
+  afetados, e essa reemissão está fora do escopo desta ferramenta.
+- **valor fora de cerca** (ex.: valor numa linha de prosa comum, sem crase tripla, logo após
+  o rótulo vazio) continua não resolvido — o conserto cobre especificamente o caso cercado que
+  a oportunidade mediu; prosa solta é outro padrão, não medido aqui.
+- **a via de cabeçalho** (`## Status` com parágrafo cortado) é outro ramo da mesma função —
+  ver OP-075, corrigida separadamente nesta mesma drenagem, como a própria OP-079 já previa
+  (*"se o diretor decidir consertar `transcrever()`, os dois ramos devem ser tratados no mesmo
+  ato"*).
+
+Teste de regressão em `research/testes/operacao.test.js`, usando o arquivo real de origem (não
+uma reconstrução sintética) para travar também o caso de borda da janela de 80 linhas.
+Histórico registrado via `historico.js registrar` nesta execução.

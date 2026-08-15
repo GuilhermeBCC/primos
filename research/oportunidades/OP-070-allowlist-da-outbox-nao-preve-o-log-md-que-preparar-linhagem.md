@@ -5,7 +5,7 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: divergencia-nao-comparada
-estado: aberta
+estado: encerrada
 origem: T-035
 papel_alvo: montador-contexto
 criado_em: 2026-08-15
@@ -90,4 +90,36 @@ Nenhuma duplicata.
 
 ## Decisão
 
-<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+**Consertada em 2026-08-15.**
+
+**Reproduzido antes do conserto**, exatamente como o corpo descreve:
+
+    node research/ferramentas/montar-contexto.js validate-outbox --bundle research/tarefas/T-035/bundle --path linhagens/gea/GEA-01-hipotese-espectral-aneis.md
+    -> { "path": ".../outbox/linhagens/gea/GEA-01-hipotese-espectral-aneis.md" }
+
+    node research/ferramentas/montar-contexto.js validate-outbox --bundle research/tarefas/T-035/bundle --path linhagens/gea/GEA-01-hipotese-espectral-aneis.log.md
+    -> [OUTBOX_DENIED] Saida nao autorizada: linhagens/gea/GEA-01-hipotese-espectral-aneis.log.md
+
+**O que consertei.** `planContext` (`montar-contexto.js`) agora deriva, para cada entrada da
+`outbox` obrigatória que casa `linhagens/<pfx>/<id>.md`, o companheiro
+`linhagens/<pfx>/<id>.log.md` e o inclui em `outbox_opcional` — a chave que `OP-036` criou para
+"pode existir sem barrar a entrega", que é exatamente o estatuto certo aqui: o `.log.md` é
+efeito colateral automático de `preparar-linhagem.js` via `createHistory`, não escolha do
+montador. Função nova `companheirosDeLog`, chamada em `planContext` junto de `saidasDoPapel`.
+
+**Depois do conserto** (medido com uma tarefa nova e `outbox: ["resultado.md",
+"linhagens/tst/TST-01-exemplo.md"]`): o manifesto gerado grava
+`outbox_opcional: [linhagens/tst/TST-01-exemplo.log.md]`, e `validate-outbox` aceita os dois
+caminhos do mesmo documento. Um terceiro caminho inventado
+(`linhagens/tst/TST-01-exemplo.terceiro.md`) continua negado — a allowlist não ficou permissiva
+além do previsto, só deixou de mentir sobre o que a ferramenta de fato grava.
+
+**O que deixei de fora.** Bundles de tarefas já concluídas (`T-035`, `T-036`, `T-039`, ...) não
+foram remontados nem tiveram `manifesto-montagem.md` reescrito: são histórico, e o conserto é
+prospectivo — vale para toda montagem futura que use `linhagens/<pfx>/<id>.md` na outbox
+obrigatória. Caminho fora do padrão `linhagens/<pfx>/<id>.md` (por exemplo `.log.md` de um
+arquivo que não segue esse layout) não ganha derivação; não apareceu nenhum caso assim na fila.
+
+**Regressão:** teste `"OP-070: planContext deriva o companheiro .log.md de cada
+linhagens/<pfx>/<id>.md como outbox_opcional"` em `research/testes/operacao.test.js`.
+`npm test` e `npm run research:preflight` passam.

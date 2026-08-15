@@ -83,4 +83,60 @@ Nao encontrada duplicata.
 
 ## Decisão
 
-<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+**Não consertei — o conserto exige `research/ferramentas/tarefas.js`, fora do meu mandato
+nesta rodada.** Confirmei a divergência lendo o código atual: `STATES` (linha ~28) termina em
+`em_conformidade`, `NEXT` é derivado por índice (linha ~45) e por isso `NEXT.em_conformidade`
+era só `TERMINAL` (`concluida`, `falhou`, `cancelada`) antes de qualquer edição desta sessão —
+sem aresta de volta a `resultado_entregue` nem a `executando`. `revisor-integrador.md §3` e
+`§7` (não editados) declaram `return_for_formal_fix` como decisão válida e mandam devolver
+defeito de forma "sem consumir tentativa científica". Os dois lados continuam divergindo no
+código como está em `HEAD`; não decidi qual lado está certo porque não preciso — ambos os
+outros achados deste cluster (`OP-067`, `OP-068`, `OP-072`) tinham resolução só de documento,
+este não tem.
+
+**Qual lado eu julgaria certo, para registro.** A norma (`revisor-integrador.md`): o caso
+`RC-T-041` descrito na oportunidade é concreto e caro nos dois sentidos que ela previu —
+`falhou` descartaria 45/45 verbatim corretos por um dígito, e aceitar gravou `7` na superfície
+canônica (`research/migracao/auditorias/stv-s5-preparada-2026-08-15.md`) quando a contagem
+correta é `8`. Isso é custo real já pago, não hipotético, e pesa a favor de a máquina alcançar
+a norma, não a norma recuar para a máquina.
+
+**Achado, não ação: o conserto já existe, não commitado, e não é meu.** `git status` no início
+desta sessão já mostrava `research/ferramentas/tarefas.js`, `despertar.js`,
+`montar-contexto.js` e `preparar-linhagem.js` modificados por outro agente. Lendo o diff
+(`git diff research/ferramentas/tarefas.js`, só leitura, não editei): há uma aresta nova
+`NEXT.em_conformidade.add("resultado_entregue")`, com guarda de motivo obrigatório e uma
+correção em `exigirSeparacao` para que o executor da entrega original não possa se autodevolver
+fingindo ser o integrador — citando **`OP-077`**, não esta oportunidade. Há também um teste já
+presente em `research/testes/operacao.test.js` ("OP-077: em_conformidade devolve por defeito
+formal, com motivo e sem autodevolução do executor"), que passei a rodar (sem editar) e que
+**passa** no estado atual do repositório. Não posso atestar que esse conserto está correto ou
+completo — não o auditei, e não é meu papel nesta rodada validar trabalho não commitado de
+outro agente — só registro que ele existe, ataca exatamente esta divergência, e cobre o mesmo
+código-fonte que `OP-096` mede.
+
+**`OP-077` é a mesma oportunidade, achada duas vezes, e a busca de duplicata desta não a
+achou.** `OP-077` (`revisor-integrador nao tem aresta para devolver por defeito formal`,
+origem `T-037`, ainda `aberta` no disco) descreve **o mesmo par de arestas ausentes**
+(`NEXT.em_conformidade` sem destino de devolução) com a mesma citação de código
+(`tarefas.js:47`, `BLOQUEAVEIS`) e a mesma proposta de conserto
+(`em_conformidade -> resultado_entregue`). A tabela "Busca de duplicata" desta oportunidade
+(`OP-096`) lista `OP-081`, `OP-030`, `OP-072`, `OP-093`, `OP-094` — não `OP-077`. Isso não é
+culpa de má-fé: `OP-096` foi criada com origem em `T-041` e `OP-077` em `T-037`, atos
+independentes no mesmo dia, e a lista de busca (`revisor-integrador`, `menor conserto`,
+`conserto pendente`, `parecer aberto`, `achado menor`) não incluiu os termos que teriam achado
+`OP-077` (`devolv`, `em_conformidade`, `return_for_formal`, que são exatamente os termos que a
+própria `OP-077` usou na sua busca). Não estou reclassificando `OP-096` como duplicata
+formalmente — isso é decisão do planejador (`DEC-004`) — mas registro que resolver `OP-077`
+resolve `OP-096` pelo mesmo código, e que ambas deveriam ser fechadas ou mantidas juntas, não
+separadamente.
+
+**O que fica pendente, e para quem.** (1) Verificar/revisar o conserto não commitado em
+`tarefas.js` (papel de crítico ou integrador, não meu nesta rodada); (2) decidir, no
+planejamento, que `OP-096` acompanha `OP-077` — mesma causa, mesmo código, resolução conjunta;
+(3) se o conserto commitar como está, o critério de morte desta oportunidade (`RC-T-041`
+consegue percorrer `em_conformidade -> resultado_entregue -> em_revisao -> em_conformidade ->
+concluida`) pode ser reexecutado literalmente contra `T-041`, que continua com o parecer
+`menor` aberto e o `7` errado gravado no canônico até alguém rodar a devolução real. Deixo
+`estado: aberta` porque não consertei — a regra deste cluster manda registrar o que o código
+precisaria mudar e não fechar, e é isso que fiz.

@@ -287,22 +287,22 @@ function selecionar(root, ator, options = {}) {
       // walled e a TAREFA, nao o ator — e quem ja bateu e justamente quem menos deve
       // receber a mesma ordem de novo.
       if (bateram.size >= ATORES_ANTES_DE_ESCALAR) {
-        return {
-          ordem: {
-            tarefa: tarefa.id,
-            lab: tarefa.lab || null,
-            titulo: `destravar ${tarefa.id}: ${bateram.size} atores bateram em '${tarefa.status}' sem progresso`,
-            papel: "diretor",
-            arquivo_do_papel: arquivoDePapel("diretor"),
-            pasta: `${root.split(path.sep).join("/")}/${tarefa.id}`,
-            estado_atual: tarefa.status,
-            proximo_estado: null,
-            porque: `${[...bateram].join(", ")} receberam esta ordem e nao conseguiram avanca-la; decompor ou reescopar e de quem cria tarefa, nao de quem executa`,
-            como: `registre o achado com 'oportunidades.js criar', depois 'tarefas.js transition --id ${tarefa.id} --status bloqueada --oportunidade OP-NNN --ator ${ator} --reason "<o que mediu>"'`,
-            ator,
-          },
-          recusadas,
-        };
+        // OP-099 (medido em 2026-08-15): este ramo fazia `return` e, com isso, ESCONDIA a
+        // fila inteira — os outros quatro filtros vizinhos (lease, ator_entrega,
+        // ator_montagem, ator_revisao) recusam e CONTINUAM, so este devolvia a ordem na hora.
+        // Efeito medido: agente-2/3/4 receberam `T-038 / diretor` tres rodadas seguidas
+        // enquanto T-040 (revisor-critico, zero pareceres), T-050 (contexto_pronto) e 8
+        // tarefas em `criada` ficavam servveis atras dela — e a ordem servida prescrevia
+        // `--status bloqueada` a partir de `em_revisao`, aresta que so passou a existir com
+        // OP-081. Agora o muro se comporta como os vizinhos: recusa, nomeia o motivo em
+        // `recusadas` (o achado nao desaparece — so deixa de ser servido como ordem
+        // impossivel) e a selecao segue para a proxima candidata, na mesma faixa ou nas
+        // seguintes. Fora de escopo aqui, por decisao (nao por esquecimento): reescrever o
+        // `como` da escalada e recalibrar `registrarTentativa` sao os itens 2 e 3 do custo
+        // estimado de OP-099, e o proprio achado registra que o item 1, sozinho, ja resolve
+        // o caso medido.
+        recusadas.push({ id: tarefa.id, motivo: `${[...bateram].join(", ")} bateram em '${tarefa.status}' sem progresso (muro); aguarda diretor destravar, mas nao esconde a fila` });
+        continue;
       }
 
       const papel = faixa.papel(tarefa);

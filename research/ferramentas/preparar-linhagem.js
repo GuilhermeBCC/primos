@@ -104,14 +104,46 @@ function limparRotulo(trecho) {
     .replace(/^(\s*)\*\*([^*]*?)\*\*(\s*[:：])/, "$1$2$3");
 }
 
+// Rotulo casado sem sobra na propria linha: o valor pode estar no bloco cercado
+// logo abaixo (```...```), nao numa linha de prosa — o legado escreve `Status:`
+// sozinho, uma linha em branco, e o valor dentro da cerca. Sem isto o achado citava
+// so o rotulo, como `auditoria_promocao_s512_c3_k5_v1.md` (`Status:` vazio, perdendo
+// `status: PASSOU`) e `c10_assinatura_hiperplanos_2026-05-10.md` (perdendo
+// `C10_ASSINATURA_HIPERPLANOS_OK`) — medido em 46/402 preparados canonicos (OP-079).
+function valorEmCerca(linhas, apartirDe) {
+  let j = apartirDe;
+  while (j < linhas.length && !linhas[j].trim()) j += 1;
+  if (j >= linhas.length || !/^\s*```/.test(linhas[j])) return null;
+  const conteudo = [];
+  for (j += 1; j < linhas.length && !/^\s*```/.test(linhas[j]); j += 1) conteudo.push(linhas[j]);
+  const texto = conteudo.join(" ").trim();
+  return texto || null;
+}
+
 function transcrever(conteudo) {
   const achados = [];
-  const linhas = conteudo.split(/\r?\n/).slice(0, 80);
+  // A VARREDURA de rotulos para em 80 linhas (custo de escanear o documento inteiro
+  // por declaracao). Mas o valor de um rotulo achado perto da borda pode estar numa
+  // linha alem dela — em `auditoria_promocao_s512_c3_k5_v1.md` o rotulo `Status:` e a
+  // linha 78 e o valor esta na cerca que fecha na 82; cortar o LOOKAHEAD no mesmo
+  // teto da varredura reproduzia o defeito de OP-079 so nesta borda. `linhas` fica
+  // capado para a varredura; `todas` alimenta os lookaheads de janela e cerca.
+  const todas = conteudo.split(/\r?\n/);
+  const linhas = todas.slice(0, 80);
   for (const [i, linha] of linhas.entries()) {
     // Cabecalho: o rotulo esta nesta linha e o valor na proxima nao vazia.
     if (PADROES_CABECALHO.some((p) => p.test(linha))) {
-      const valor = linhas.slice(i + 1, i + 4).find((l) => l.trim());
-      if (valor) {
+      const janela = todas.slice(i + 1, i + 4);
+      const inicio = janela.findIndex((l) => l.trim());
+      if (inicio !== -1) {
+        // Acumula as linhas nao-vazias ate a proxima linha em branco (ou o fim da
+        // janela de 3 linhas): o legado quebra o paragrafo por LARGURA, nao por
+        // sentido, e `find()` levava so a primeira linha fisica, cortando a
+        // continuacao sem marca de elisao — em `prova_composicao_j_2u_v1` a frase
+        // perdida era "Promovido a R3 como identidade global." (OP-075).
+        const paragrafo = [];
+        for (let j = inicio; j < janela.length && janela[j].trim(); j += 1) paragrafo.push(janela[j].trim());
+        const valor = paragrafo.join(" ");
         const rotulo = linha.replace(/^[\s#*_-]+/, "").replace(/[\s*_]+$/, "");
         const par = `${rotulo}: ${valorDeclarado(valor)}`;
         if (!achados.includes(par)) achados.push(par);
@@ -121,7 +153,11 @@ function transcrever(conteudo) {
     }
     for (const trecho of segmentos(linha)) {
       if (!PADROES_DECLARACAO.some((p) => p.test(trecho))) continue;
-      const limpa = limparRotulo(trecho).replace(/^[\s*_>#-]+/, "").replace(/\s+$/, "");
+      let limpa = limparRotulo(trecho).replace(/^[\s*_>#-]+/, "").replace(/\s+$/, "");
+      if (/[:：]\s*$/.test(limpa)) {
+        const cerca = valorEmCerca(todas, i + 1);
+        if (cerca) limpa = `${limpa} ${cerca}`;
+      }
       if (limpa && !achados.includes(limpa)) achados.push(limpa);
       break; // uma declaracao por linha: o segmento vence a linha inteira
     }
@@ -213,6 +249,17 @@ function prepararUm(prefixo, origemRel, tipoDocumento, destDir, data, idResolvid
     "> reclassificado. Nenhum campo epistemológico foi atribuído — a preparação transcreve,",
     "> não atribui (`research/governanca/protocolos/migracao-entidade.md`).",
     ">",
+    // `criado_em`/`atualizado_em` no front matter datam ESTE artefato preparado — a data
+    // do ato de migracao —, nao a origem legada. Sem isto, uma origem sem front matter
+    // (ex.: `01_hipotese_espectral_aneis.md`, que abre direto em `# Hipotese...`) fica
+    // carimbada com a data de hoje e a ordem cronologica se inverte: quem le so o
+    // preparado le uma pergunta datada de agosto que na verdade foi respondida em maio
+    // (C-072). Testado tambem contra origem COM `criado_em` proprio no front matter: a
+    // ferramenta sobrescreve nos dois casos — o defeito e mais largo do que "so origem
+    // sem front matter" media a principio (OP-071). Preservar a data original exigiria
+    // um campo novo (`preparado_em`) e decidir o passivo ja integrado; a saida barata e
+    // esta linha, que nao inventa campo nem mexe no que ja foi migrado.
+    "> - **`criado_em`/`atualizado_em` datam esta preparação, não a origem legada** — a datação original, se existir, está no corpo verbatim abaixo (ou no bloco `o original declara`, quando reconhecida).",
     `> - **origem legada:** \`${origemRel}\``,
     `> - **digest da origem:** \`${digest.slice(0, 16)}…\``,
     declaracoes.length

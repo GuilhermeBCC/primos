@@ -4,7 +4,7 @@
 // estado_documental: ativo
 // autoria: Guilherme Farias Lima
 // criado_em: 2026-08-04
-// atualizado_em: 2026-08-11
+// atualizado_em: 2026-08-15
 "use strict";
 
 const crypto = require("node:crypto");
@@ -14,6 +14,7 @@ const { listMarkdownFiles, parseMarkdownFile } = require("./metadata");
 const { parseOwnershipFile, validateOwnership } = require("./propriedade");
 const { findRetiredDatabaseArtifacts } = require("./artefatos-aposentados");
 const { bloqueios } = require("./revisao-critica");
+const { readEntries: readHistoryEntries } = require("./historico");
 
 const DOCUMENT_TYPES = new Set([
   ...["norma", "constituicao", "protocolo", "papel", "template", "decisao"].map((v) => `governanca.${v}`),
@@ -230,19 +231,17 @@ function shortDigest(filePath) {
   return crypto.createHash("sha256").update(fs.readFileSync(filePath)).digest("hex").slice(0, 12);
 }
 
-function parseHistoryEntries(body) {
-  const rows = [];
-  for (const line of body.split(/\r?\n/)) {
-    const text = line.trim();
-    if (!text.startsWith("|") || !text.endsWith("|")) continue;
-    const cells = text.slice(1, -1).split("|").map((cell) => cell.trim());
-    if (cells.length !== 7 || !/^\d+$/.test(cells[0])) continue;
-    rows.push({
-      numero: Number(cells[0]), data: cells[1], papel: cells[2], origem: cells[3],
-      tipo_mudanca: cells[4], motivo: cells[5], digest: cells[6],
-    });
-  }
-  return rows;
+// Antes lia a tabela com um `split("|")` proprio, sem respeitar o escape `\|` que
+// `historico.js` grava para barra vertical dentro de celula (o mesmo defeito que OP-078
+// corrigiu em `historico.js:readEntries`, mas so la — este arquivo tinha copia propria e
+// desatualizada do parser, e voltou a acusar "mudou fora do protocolo" em qualquer entrada
+// cujo motivo ou origem contivesse `|`, mesmo escapado corretamente). Reusar `readEntries`
+// elimina a segunda copia em vez de corrigi-la de novo no mesmo lugar.
+function parseHistoryEntries(file) {
+  return readHistoryEntries(file).map((cells) => ({
+    numero: Number(cells[0]), data: cells[1], papel: cells[2], origem: cells[3],
+    tipo_mudanca: cells[4], motivo: cells[5], digest: cells[6],
+  }));
 }
 
 function sectionBody(body, title) {
@@ -304,7 +303,7 @@ function validateHistories(files, projectRoot, issues, warnings) {
     } else if (path.resolve(projectRoot, String(metadata.alvo)) !== path.resolve(target)) {
       issues.push(`${label(file)}: 'alvo' declarado nao casa com o arquivo documentado`);
     }
-    const rows = parseHistoryEntries(parsed.body);
+    const rows = parseHistoryEntries(file);
     if (!rows.length) {
       issues.push(`${label(file)}: historico sem entradas`);
       continue;

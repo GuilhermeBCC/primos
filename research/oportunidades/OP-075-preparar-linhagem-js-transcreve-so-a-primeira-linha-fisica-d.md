@@ -5,7 +5,7 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: divergencia-nao-comparada
-estado: aberta
+estado: encerrada
 origem: T-037 (agente-2, revisor-critico), achado A do parecer de merito
 papel_alvo: diretor
 criado_em: 2026-08-15
@@ -79,4 +79,39 @@ duplicata.
 
 ## Decisão
 
-<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+Aceita e consertada em 2026-08-15 (drenagem do cluster preparar-linhagem.js).
+
+**Medido antes do conserto**, com o critério de morte da própria oportunidade: rodei
+`transcrever()` sobre `"## Status\n\nComposicao de elos R3 auditados isoladamente, com lema
+de\nparidade interno novo. Promovido a R3 como identidade global.\n"` — reproduz a estrutura
+real de `STV-prova-composicao-j-2u-v1`. Antes do conserto, o achado saía cortado na primeira
+linha física: `["Status: Composicao de elos R3 auditados isoladamente, com lema de"]` — a
+frase que liga o documento ao modo de falha de R-13 (*"Promovido a R3 como identidade
+global."*) não aparecia.
+
+**O que consertei:** a via de **cabeçalho** de `transcrever()` (`## Status` com valor na
+linha seguinte). Trocado o `linhas.slice(i+1, i+4).find(l => l.trim())` — que pega só a
+primeira linha não vazia da janela de 3 linhas — por uma acumulação de todas as linhas não
+vazias da mesma janela até a primeira linha em branco (ou o fim da janela). Depois do
+conserto, o mesmo caso devolve o parágrafo inteiro:
+`["Status: Composicao de elos R3 auditados isoladamente, com lema de paridade interno novo.
+Promovido a R3 como identidade global."]`. Os testes já existentes para essa via (parágrafo
+de uma linha só, veredito em negrito) continuam passando sem alteração — a janela de 3 linhas
+não mudou de tamanho, só passou a acumular em vez de parar na primeira.
+
+**O que deixei de fora, e por quê:**
+
+- **a janela continua limitada a 3 linhas** (`linhas.slice(i+1, i+4)`), o mesmo teto que já
+  existia. Um parágrafo com 4+ linhas de continuação ainda perde o final, sem marca de
+  elisão — não medi nenhum caso real assim no corpus, e alargar a janela é decisão
+  independente (custo de escaneamento vs. cobertura) que não estava no critério de morte
+  desta oportunidade.
+- **o passivo já integrado** (os preparados que já saíram cortados, incluindo
+  `STV-prova-composicao-j-2u-v1` e `STV-prova-monomios-t5-g1-g2-v1`) não foi reemitido — isso
+  é ato do `revisor-integrador`, que reverifica proveniência antes de qualquer reescrita na
+  superfície canônica.
+- **a via de segmento** (`Status:` no meio da linha) é outro ramo da mesma função — ver
+  OP-079, corrigida separadamente nesta mesma drenagem.
+
+Teste de regressão em `research/testes/operacao.test.js`. Histórico registrado via
+`historico.js registrar` nesta execução.

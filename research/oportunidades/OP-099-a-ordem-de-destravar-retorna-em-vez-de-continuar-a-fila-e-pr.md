@@ -5,7 +5,7 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: residuo-de-conserto
-estado: aberta
+estado: encerrada
 origem: T-038
 papel_alvo: diretor
 criado_em: 2026-08-15
@@ -120,3 +120,52 @@ deixar de aparecer em `recusadas` com motivo nomeado, o achado foi silenciado, n
   muro nem o `como` da ordem;
 - varredura por `tentativas.jsonl`, `ATORES_ANTES_DE_ESCALAR` e `destravar` sobre as 100
   oportunidades: 2 arquivos, os dois acima.
+
+## Decisão
+
+Parcialmente aceita e consertada em 2026-08-15 (arquiteto, drenagem da fila) — apenas o item
+1 do custo estimado.
+
+**O que era.** Em `research/ferramentas/despertar.js`, o ramo do muro (`bateram.size >=
+ATORES_ANTES_DE_ESCALAR`) fazia `return`, ao contrário dos quatro filtros vizinhos (lease,
+`ator_entrega`, `ator_montagem`, `ator_revisao`), que recusam e `continue`am. Isso escondia a
+fila inteira atrás da tarefa muro: um `return` interrompe `selecionar()` na hora, então
+nenhuma candidata seguinte — na mesma faixa ou nas faixas seguintes — chegava a ser avaliada.
+
+**O que medi.** Reproduzi ANTES do conserto (`node repro-antes.js`, fora do repo, e o teste
+novo "OP-099: o muro recusa e segue a fila..."): com dois atores já tendo batido em `T-996`
+(`em_revisao`), um terceiro ator recebia `T-996 / diretor` — a ordem impossível — mesmo com
+`T-997` (mesma faixa, zero tentativas) servível logo atrás, e `recusadas` vinha vazio (o
+achado não aparecia em lugar nenhum).
+
+**O que consertei — só o item 1.** Troquei o `return` por
+`recusadas.push({ id, motivo }); continue;`, no mesmo padrão dos quatro filtros vizinhos. O
+próprio texto da oportunidade já apontava que este item, sozinho, resolve o caso medido
+("O item 1 sozinho já devolve T-040, T-050 e as 8 de criada à fila").
+
+Medido DEPOIS: com o mesmo fixture, o terceiro ator recebe `T-997 / revisor-critico` em vez
+de `T-996 / diretor`, e `recusadas` nomeia `T-996` com o motivo do muro — o achado não
+desaparece, só deixa de travar a rodada. Satisfaz a parte do critério de morte sobre não
+silenciar ("se T-038 deixar de aparecer em recusadas com motivo nomeado, o achado foi
+silenciado, não resolvido"). Regressão em `research/testes/operacao.test.js` (teste novo, e a
+"livelock" pré-existente foi atualizada para a mesma expectativa).
+
+**O que deixei de fora, e por quê — itens 2 e 3, deliberadamente não feitos.**
+
+- **Item 2** (o campo `como` da ordem de destravar escolher a saída pelo estado — `bloqueada`
+  nos degraus de trabalho, e nos degraus de veredito a saída que `OP-081` definiu): com o item
+  1 aplicado, a ordem de destravar só é servida quando NADA MAIS é atendível (o muro deixou de
+  interromper a busca cedo); nesse caso raro, o `como` desatualizado é um defeito menor e
+  isolado, não mais uma ordem servida sistematicamente a vários atores por rodada. Registro
+  como conhecido, não consertado: `despertar.js` ainda escreve `--status bloqueada
+  --oportunidade OP-NNN` sem checar se o estado atual permite; `OP-081`, agora resolvida,
+  torna essa aresta válida ao menos para `em_revisao` — mas o `como` continua fixo, não
+  condicional ao estado;
+- **Item 3** (gravar a tentativa no fim da rodada, ou não gravá-la quando o ator já tiver ato
+  registrado): não mexi em `registrarTentativa` nem em `atoresQueBateram`. O contador continua
+  contando recebimento, não fracasso — o próprio achado já apontava isso como uma distinção
+  separada, e mudar a semântica de `tentativas.jsonl` afeta todo `--reservar` cujo
+  `proximo_estado` seja `null` (os dois degraus de veredito), não só o muro.
+
+Ambos ficam como trabalho futuro, fora deste conserto por decisão (não por esquecimento), e
+nenhum dos dois era necessário para o critério de morte específico desta oportunidade.

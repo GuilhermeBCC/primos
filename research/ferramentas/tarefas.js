@@ -59,11 +59,34 @@ NEXT.em_revisao.add("cancelada");
 // era chamado. Tres agentes gastaram tres rodadas no mesmo muro.
 //
 // Uma tarefa bloqueada sai da fila de execucao e vira trabalho de quem pode destrava-la.
-const BLOQUEAVEIS = new Set(["montando_contexto", "contexto_pronto", "reivindicada", "executando", "resultado_entregue"]);
+//
+// `em_revisao` entrou por OP-081 (medido em T-038, 2026-08-15): um parecer BLOQUEANTE do
+// revisor-critico nao tinha para onde ir — `em_conformidade` e barrada pela porta 5,
+// `falhou` e decisao do integrador — e a tarefa ficava presa no topo da fila do despertar,
+// servida a cada critico que acordasse sem que nenhum pudesse fechar a rodada.
+// `DESPERTAR.md` §5 ja prescrevia esta saida ("a tarefa vai para 'bloqueada' com
+// --oportunidade") antes de a maquina a implementar: aqui o codigo alcanca a norma escrita,
+// nao o contrario. `bloqueada` continua exigindo `--oportunidade` (porta 3), entao o achado
+// do critico sai da pasta da tarefa em vez de morrer nela.
+const BLOQUEAVEIS = new Set(["montando_contexto", "contexto_pronto", "reivindicada", "executando", "resultado_entregue", "em_revisao"]);
 for (const estado of BLOQUEAVEIS) NEXT[estado].add("bloqueada");
 // Sair do bloqueio: `contexto_pendente` remonta do zero apos a tarefa ser reescopada, e
 // `cancelada` e o caso em que ela foi decomposta e as filhas a substituem.
 NEXT.bloqueada = new Set(["contexto_pendente", "cancelada"]);
+
+// OP-077 (medido em T-037, 2026-08-15): o papel `revisor-integrador` declara tres saidas —
+// aceitar, DEVOLVER POR DEFEITO FORMAL, rejeitar — e `revisor-integrador.md` §7 nomeia
+// `return_for_formal_fix` como decisao valida; `FLUXO.md` §5 tambem a lista. Mas `NEXT` so
+// oferecia, de `em_conformidade`, os tres terminais: o defeito formal (a UNICA classe que o
+// proprio papel manda nao consumir tentativa cientifica — §3) nao tinha aresta. Aqui o
+// codigo alcanca a norma ja escrita nos dois documentos acima, nao o contrario.
+//
+// O alvo escolhido e `resultado_entregue`, nao um estado `devolvida` novo: reentra no mesmo
+// ponto por onde a cadeia de julgamento (`em_revisao` -> `em_conformidade`) ja sabe correr,
+// entao a segunda volta usa a maquina existente sem estado extra. O custo fica nas duas
+// guardas abaixo (`requireClaimLease` e `exigirSeparacao`), que tratam a REENTRADA como caso
+// distinto da entrega original.
+NEXT.em_conformidade.add("resultado_entregue");
 
 function taskError(code, message) { const error = new Error(message); error.code = code; return error; }
 function stable(value) {
@@ -334,7 +357,7 @@ const EXIGEM_ATOR = new Set(["contexto_pronto", "reivindicada", "resultado_entre
 // O que estas tres exclusoes NAO dao: um segundo ataque ao merito. O integrador confere
 // rito, e o papel dele proibe julgar merito. A condicao 3 e um refutador so — decisao
 // registrada em research/governanca/DEC-005-quorum-e-um-refutador-mais-um-auditor.md.
-function exigirSeparacao(eventos, status, ator) {
+function exigirSeparacao(eventos, status, ator, previous) {
   if (!EXIGEM_ATOR.has(status)) return;
   if (!String(ator || "").trim()) {
     throw taskError("ATOR_OBRIGATORIO", `Transicao para ${status} exige --ator: sem identidade nao ha como conferir a separacao entre montador, executor, critico e integrador.`);
@@ -346,7 +369,13 @@ function exigirSeparacao(eventos, status, ator) {
   if (status === "reivindicada" && montador && montador === ator) {
     throw taskError("SEPARACAO_VIOLADA", `${ator} montou o contexto desta tarefa e nao pode executa-la. Quem escolhe as fontes nao executa dentro delas: seria escolher a prova antes de fazer o teste (research/governanca/PAPEIS.md, segregacao minima).`);
   }
-  if (status === "resultado_entregue") return;
+  // A entrada NORMAL em `resultado_entregue` (`executando` -> `resultado_entregue`) e sempre
+  // o proprio executor gravando a si mesmo: nao ha quem excluir ainda. Mas OP-077 abriu uma
+  // segunda porta de entrada, `em_conformidade` -> `resultado_entregue` (devolucao por
+  // defeito formal), e ali `ator` e o revisor-integrador, nao o executor — e o executor da
+  // RODADA ANTERIOR e exatamente quem a checagem abaixo tem de barrar: sem isto, o proprio
+  // executor poderia "devolver" a propria entrega se passando por integrador.
+  if (status === "resultado_entregue" && previous !== "em_conformidade") return;
   const executor = atorDe(eventos, "resultado_entregue");
   const critico = atorDe(eventos, "em_revisao");
   if (executor && executor === ator) {
@@ -462,10 +491,19 @@ async function transitionTask(root, id, status, options = {}) {
     if (!NEXT[previous]?.has(status)) throw taskError("INVALID_TRANSITION", `${previous} -> ${status} nao permitido.`);
     if (status === "contexto_pronto") validateBundleReady(directory, id);
     if (status === "reivindicada") claimed = await acquireLease(path.join(directory, "lease"), { owner: options.owner, waitMs: 0, ttlMs: options.claimTtlMs ?? 300_000 });
-    if (new Set(["executando", "resultado_entregue"]).has(status)) requireClaimLease(directory, options.claimToken);
+    // OP-077: `em_conformidade -> resultado_entregue` (devolucao por defeito formal) tambem
+    // entra em `resultado_entregue`, mas quem devolve e o revisor-integrador, que nunca
+    // segurou a claim lease do executor — ela ja foi liberada na entrega original (abaixo).
+    // Exigi-la aqui bloquearia a UNICA aresta que este conserto abre.
+    if (status === "executando" || (status === "resultado_entregue" && previous !== "em_conformidade")) requireClaimLease(directory, options.claimToken);
     if (status === "resultado_entregue") validateDeliveryReady(directory, id);
     if (TERMINAL.has(status) && !String(options.reason || "").trim()) throw taskError("REASON_REQUIRED", `Motivo obrigatorio para ${status}.`);
-    exigirSeparacao(current.events, status, options.ator);
+    // Devolucao tambem exige motivo, embora nao seja terminal: e a unica coisa que fica
+    // escrita dizendo QUAL defeito formal a fez voltar (revisor-integrador.md §3).
+    if (status === "resultado_entregue" && previous === "em_conformidade" && !String(options.reason || "").trim()) {
+      throw taskError("REASON_REQUIRED", `Motivo obrigatorio para devolver ${id} por defeito formal.`);
+    }
+    exigirSeparacao(current.events, status, options.ator, previous);
 
     // Porta 1 — proposta sem decisao. O executor pode ter proposto tarefa ou oportunidade na
     // outbox; se a revisao passar por cima, o achado some e o canal de proposta vira teatro.

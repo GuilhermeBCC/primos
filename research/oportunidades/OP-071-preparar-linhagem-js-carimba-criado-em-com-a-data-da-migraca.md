@@ -5,7 +5,7 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: divergencia-nao-comparada
-estado: aberta
+estado: encerrada
 origem: T-035 (RC-T-035, achado 5)
 papel_alvo: montador-contexto
 criado_em: 2026-08-15
@@ -73,4 +73,40 @@ allowlist não prever o `.log.md`. Nenhuma registra este.
 
 ## Decisão
 
-<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+Aceita e consertada em 2026-08-15 (drenagem do cluster preparar-linhagem.js).
+
+**Medido antes do conserto**, com o critério de morte da própria oportunidade: rodei
+`prepararUm` sobre uma origem **com** front matter datado (`criado_em: 2020-01-01`) e sobre
+uma origem **sem** front matter. Nos dois casos o preparado saiu com `criado_em: 2026-08-15`
+(a data da migração) — a ferramenta nunca lê a origem para essa data. Isso confirma o que o
+critério de morte previa como a saída mais larga: *"se sobrescrever mesmo quando a origem
+declara data, o defeito é mais largo do que esta oportunidade descreve e o título precisa ser
+reescrito"*. O título fala só de "origem sem front matter"; na prática o comportamento é
+uniforme nos dois casos.
+
+**O que consertei:** a saída (3) da lista de custo estimado — a mais barata, e a que não
+inventa campo novo nem decide o passivo já integrado. Acrescentei uma linha ao bloco de
+citação do documento preparado: *"`criado_em`/`atualizado_em` datam esta preparação, não a
+origem legada — a datação original, se existir, está no corpo verbatim abaixo (ou no bloco `o
+original declara`, quando reconhecida)."* Isso não muda o valor do campo `criado_em` — que
+continua sendo a data do ato de preparação, convenção que já vale em todo `research-meta` do
+projeto (conferido em ~30 documentos de `research/governanca/`, todos com `criado_em` = data
+de criação do PRÓPRIO arquivo, nunca de uma fonte externa) — só torna explícito, no próprio
+documento, que o leitor não deve tratar `criado_em` como a data do original.
+
+**O que deixei de fora, e por quê:**
+
+- **as saídas (1) e (2)** — omitir o campo ou introduzir `preparado_em` — não foram
+  implementadas. (1) quebraria `validar.js:validateMetadata`, que exige `criado_em` como
+  campo obrigatório em todo documento (`for (const required of [..., "criado_em", ...])`);
+  omitir teria feito `research:validate` falhar em todo preparado futuro. (2) exige um campo
+  novo no schema e decidir semântica nova — norma que não é minha para fixar sem o dono.
+- **o passivo já integrado** (documentos `preparada`/`migrada` que já saíram com `criado_em`
+  = data da migração, sem a linha de aviso) não foi retroagido. Reemitir esses documentos é
+  ato do `revisor-integrador`, que precisa reverificar proveniência — a própria oportunidade
+  já apontava isso como o que encarece qualquer uma das três saídas.
+- **teste de regressão** acrescentado em `research/testes/operacao.test.js` cobre os dois
+  casos (com e sem front matter na origem) e confere que a linha de aviso aparece no front
+  matter do preparado, não que o valor de `criado_em` mudou — porque ele não muda.
+
+Histórico registrado via `historico.js registrar` nesta execução.

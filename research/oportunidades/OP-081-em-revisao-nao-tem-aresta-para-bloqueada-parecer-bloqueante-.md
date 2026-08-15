@@ -5,7 +5,7 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: residuo-de-conserto
-estado: aberta
+estado: encerrada
 origem: T-038
 papel_alvo: diretor
 criado_em: 2026-08-15
@@ -79,4 +79,32 @@ uma tarefa só.
 
 ## Decisão
 
-<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+Aceita e consertada em 2026-08-15 (arquiteto, drenagem da fila).
+
+**O que era.** `em_revisao` nao estava em `BLOQUEAVEIS` (`tarefas.js`), entao um parecer
+`bloqueante` aberto contra uma tarefa em `em_revisao` a prendia sem transicao legal: a porta
+5 barra `em_conformidade`, `falhou` e decisao do integrador, e `bloqueada` nao era alcancavel
+dali. `DESPERTAR.md` §5 ja prescrevia essa saida ("ou a tarefa vai para 'bloqueada' com
+--oportunidade") ANTES de a maquina a aceitar — aqui tambem o codigo estava atras da norma
+escrita, nao o contrario.
+
+**O que medi.** Reproduzi ANTES do conserto: `transitionTask(..., "bloqueada", ...)` a partir
+de `em_revisao` devolvia `INVALID_TRANSITION` (`node repro-antes.js`, fora do repo, e o teste
+novo "OP-081: em_revisao bloqueia com --oportunidade...").
+
+**O que consertei.** Uma linha em `research/ferramentas/tarefas.js`: `em_revisao` entrou em
+`BLOQUEAVEIS`, o que automaticamente lhe da a aresta `-> bloqueada` (via o loop que ja
+existia) e a submete a mesma porta 3 generica (`BLOQUEIO_SEM_ACHADO`), que ja exigia
+`--oportunidade` para qualquer estado bloqueavel — nao precisei duplicar essa exigencia.
+
+Medido DEPOIS: com parecer bloqueante aberto, `bloquear` sem `--oportunidade` continua
+recusado (`BLOQUEIO_SEM_ACHADO`); com `--oportunidade`, a tarefa vai a `bloqueada`; e o
+despertar seguinte (`selecionar()`) nao a oferece mais a um `revisor-critico` — ela some da
+faixa `em_revisao` e passa a aparecer so no degrau final de tarefas bloqueadas, servida ao
+`diretor`. Satisfaz o criterio de morte declarado acima. Regressao em
+`research/testes/operacao.test.js`.
+
+**O que deixei de fora, e por que.** Nao acrescentei `em_conformidade` a `BLOQUEAVEIS` — essa
+e a pergunta de `OP-077` (devolver, nao bloquear), e as duas oportunidades sao explicitamente
+distintas por desenho (ver "Busca de duplicata" acima). Tambem nao mudei o comentario de
+`DESPERTAR.md` §5, que ja estava certo; so o codigo precisava alcanca-lo.

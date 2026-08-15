@@ -213,7 +213,7 @@ retratacao passam pela barra de `AGENTS.md` §2.5, que vale inclusive para ele.
 | montador-contexto | agente-cientifico |
 | agente-cientifico | revisor-critico |
 | revisor-critico | revisor-integrador |
-| revisor-integrador | superficie canonica ou dono |
+| revisor-integrador | superficie canonica |
 | dono | qualquer papel, como fonte; e revisor-integrador para enacao registrada |
 
 Nenhum papel pula uma etapa por conveniencia.
@@ -248,3 +248,7 @@ O `revisor-critico` tem um segundo alvo: o **fluxo**. Sob o protocolo
 mesmas regras com que critica uma entrega — medida antes de diagnostico, e nenhuma
 autoridade para mudar o que critica. Propostas vao ao dono; achados viram oportunidade
 tipada.
+
+A retrospectiva emite no mesmo ato o `## Pulso da pesquisa`
+([[research/governanca/protocolos/pulso-da-pesquisa.md]]): o fluxo e meio, e o pulso
+confere o fim.

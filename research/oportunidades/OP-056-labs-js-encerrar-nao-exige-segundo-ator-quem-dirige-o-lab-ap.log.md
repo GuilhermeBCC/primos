@@ -1,0 +1,19 @@
+---
+id: research.historico.oportunidades-op-056-labs-js-encerrar-nao-exige-segundo-ator-quem-dirige-o-lab-ap
+tipo_documento: operacao.historico_arquivo
+estado_documental: ativo
+autoria: Guilherme Farias Lima
+alvo: research/oportunidades/OP-056-labs-js-encerrar-nao-exige-segundo-ator-quem-dirige-o-lab-ap.md
+criado_em: 2026-08-14
+atualizado_em: 2026-08-14
+---
+
+# Histórico — OP-056-labs-js-encerrar-nao-exige-segundo-ator-quem-dirige-o-lab-ap.md
+
+Append-only. Protocolo: `research/governanca/protocolos/historico-de-arquivo.md`.
+
+## Entradas
+
+| # | data | papel | origem | tipo_mudanca | motivo | digest_depois |
+|--:|------|-------|--------|--------------|--------|---------------|
+| 1 | 2026-08-14 | sistema | revisao do sistema de papeis, 2026-08-14 | criacao | achado em revisao do sistema de papeis, 2026-08-14: labs.js encerrar nao exige segundo ator: quem dirige o lab aprova o proprio encerramento | 176721ec0920 |

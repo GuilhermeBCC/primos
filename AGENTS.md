@@ -27,7 +27,7 @@ autossuficiente:
 | `arquiteto` | este arquivo + `research/MANIFESTO.md` | desenha o fluxo; não faz pesquisa |
 
 Mérito e conformidade são eixos independentes — por isso são dois revisores. A sequência é
-`montador → cientifico → critico → integrador → canônico ou dono`, e ninguém pula etapa por
+`montador → cientifico → critico → integrador → canônico`, e ninguém pula etapa por
 conveniência. Um mesmo agente nunca ocupa dois papéis **na mesma tarefa**; em tarefas
 diferentes, pode.
 

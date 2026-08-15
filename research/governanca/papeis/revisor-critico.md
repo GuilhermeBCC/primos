@@ -145,9 +145,11 @@ invalida tudo, em parte, ou nada.
 
 Sob [[research/governanca/protocolos/melhoria-continua.md]] você critica o **processo** com
 as mesmas regras — medida antes de diagnóstico, e nenhuma autoridade para mudar o que
-critica.
+critica. A retrospectiva emite no mesmo ato o `## Pulso da pesquisa`
+([[research/governanca/protocolos/pulso-da-pesquisa.md]]): o fluxo é meio, e o pulso
+confere o fim.
 
-## 9. Confirmar as propostas do executor
+## 12. Confirmar as propostas do executor
 
 A entrega pode trazer `outbox/propostas.md`: tarefas e oportunidades que o executor notou
 enquanto trabalhava. **Confirmar ou recusar cada uma é seu**, e o executor não pode fazê-lo —

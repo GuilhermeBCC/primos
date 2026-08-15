@@ -4,14 +4,14 @@ tipo_documento: operacao.tarefa
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tarefa_id: T-038
-estado_operacional: montando_contexto
+estado_operacional: contexto_pronto
 papel: montador-contexto
 lab: LAB-SATO-TATE-VERTICAL-CLIQUES
 classe: migracao
 prioridade: 5
 isencao_criterio_de_morte: transcricao verbatim: a correcao e o digest da origem conferir na integracao, nao uma medicao que possa falsear hipotese
 criado_em: 2026-08-14T22:51:58.672Z
-atualizado_em: 2026-08-15T04:05:27.109Z
+atualizado_em: 2026-08-15T04:07:12.177Z
 ---
 
 # T-038 — Migrar sato_tate_vertical_cliques - lote s2-auditoria (filha de T-001, OP-016)

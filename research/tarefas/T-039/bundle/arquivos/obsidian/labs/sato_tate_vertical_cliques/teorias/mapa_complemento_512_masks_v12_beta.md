@@ -1,0 +1,86 @@
+# Mapa complemento 512 masks v12
+
+## Autor
+
+Guilherme Farias Lima
+
+## Status
+
+Resultado experimental / mapa de contabilidade R2, com blocos locais R3.
+
+## Nivel de Rigor
+
+R2/R3. A contabilidade global e auditada computacionalmente; as formulas dos
+blocos incorporados herdam provas locais R3. O mapa inteiro ainda permanece
+beta ate os 11 masks restantes serem fechados.
+
+## Resumo
+
+O mapa v12 incorpora os blocos extremos `(1,0)` e `(5,0)` ao mapa v11. A
+cobertura esperada passa de `489/512` para `501/512`.
+
+## Hipotese Central
+
+Os 12 masks dos blocos `(1,0)/(5,0)` sao disjuntos da cobertura v11 e podem ser
+somados pela formula agregada:
+
+```txt
+S_(1,0) + S_(5,0) = -6p^2 + 48p - 114.
+```
+
+## Formula v12
+
+Somando o bloco extremo a v11:
+
+```txt
+v11 = 15T5 - 36p^2 + 762p - 3360 + 12up - 222u
+extremos = -6p^2 + 48p - 114
+v12 = 15T5 - 42p^2 + 810p - 3474 + 12up - 222u
+```
+
+## Validacao Computacional
+
+- Arquivo: `validacoes/auditoria_mapa_complemento_512_v12.py`
+- Resultado: `resultados/auditoria_mapa_complemento_512_v12.txt`
+- Status: `PASSOU`
+- Cobertura esperada: `501/512`
+- Saldo esperado: `11`
+
+## Saldo Restante
+
+O saldo esperado apos v12 fica concentrado em:
+
+```txt
+(0,0): 1
+(0,1): 3
+(0,2): 3
+(6,0): 1
+(6,1): 3
+```
+
+## Red Team
+
+**Possivel contraexemplo:** sobreposicao dos 12 masks extremos com cobertura
+v11. A auditoria checa `overlap_ok=True` e `covered_unique=501`.
+
+**Risco de artefato:** medio para o mapa completo, pois ainda e uma soma de
+varios blocos importados. Baixo para os blocos novos `(1,0)/(5,0)`, que ja tem
+auditoria local e agregada.
+
+**Metrica mede o avanco real?** Sim para reducao de saldo e contabilidade
+global; nao mede originalidade historica nem prova dos 11 masks restantes.
+
+**Conclusao:** manter v12 como mapa beta global; usar como base para refinar os
+11 masks finais.
+
+## Limitacoes
+
+Ainda nao ha fechamento total dos 512 masks. As assinaturas restantes incluem
+casos unitarios e blocos pequenos que podem ser triviais, mas ainda nao foram
+provados nesta versao.
+
+## Proximos Testes
+
+1. Refinar `(0,1)`, `(0,2)` e `(6,1)`, com 3 masks cada.
+2. Fechar `(0,0)` e `(6,0)`.
+3. Criar mapa v13 ou fechamento completo, conforme o saldo restante.

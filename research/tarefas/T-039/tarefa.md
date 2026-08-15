@@ -4,14 +4,14 @@ tipo_documento: operacao.tarefa
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tarefa_id: T-039
-estado_operacional: criada
+estado_operacional: contexto_pronto
 papel: montador-contexto
 lab: LAB-SATO-TATE-VERTICAL-CLIQUES
 classe: migracao
 prioridade: 5
 isencao_criterio_de_morte: transcricao verbatim: a correcao e o digest da origem conferir na integracao, nao uma medicao que possa falsear hipotese
 criado_em: 2026-08-14T22:51:58.785Z
-atualizado_em: 2026-08-14T22:51:58.785Z
+atualizado_em: 2026-08-15T04:10:33.933Z
 ---
 
 # T-039 — Migrar sato_tate_vertical_cliques - lote s3 (filha de T-001, OP-016)

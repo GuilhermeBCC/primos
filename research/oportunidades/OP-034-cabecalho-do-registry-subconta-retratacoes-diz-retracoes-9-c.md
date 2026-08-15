@@ -5,7 +5,7 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: divergencia-nao-comparada
-estado: aberta
+estado: encerrada
 origem: T-033
 criado_em: 2026-08-14
 atualizado_em: 2026-08-14
@@ -35,4 +35,25 @@ Buscado por Retracoes, por Retratacoes registradas e por Ultima atualizacao nas 
 
 ## Decisão
 
-<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+**Consertada em 2026-08-14, com escopo ampliado por decisão do dono.**
+
+O cabeçalho tinha três campos errados ou vagos, não um. Como o preço da correção é a
+recertificação das 84 entidades — o mesmo para uma linha ou para três campos —, o dono
+escolheu corrigir os três de uma vez:
+
+| campo | antes | agora | fonte da medição |
+|---|---|---|---|
+| Retrações | 9 | **13** | seção 3 lista `R-01..R-13`, e o rodapé (linha 234) do próprio arquivo já dizia 13 |
+| Claims | 77+ | **79** | contagem das linhas `C-NNN` da tabela |
+| Última atualização | 30/mai/2026 | **20/jul/2026** | `git log -1` do próprio arquivo |
+| Frentes | 9 ativas | *inalterado* | 9 cabeçalhos `### F-NN` — **estava certo** |
+
+O arquivo se contradizia sozinho: o rodapé dava razão à seção 3 contra o cabeçalho.
+
+**A decisão de fundo, que destravou esta e as outras três de REGISTRY.** O `hash_legado`
+certifica o arquivo INTEIRO, e 84 entidades declaram o REGISTRY como origem — 83 em fase
+`preparada`, onde divergência é erro. Mudar uma vírgula derrubava as 84. O dono decidiu
+**manter a granularidade do arquivo e regravar a cada edição**, em vez de trocar o hash
+para a linha transcrita. `research/ferramentas/recertificar.js` é o que torna isso barato:
+regrava célula a célula, na linha exata, só das entidades cujo digest divergiu, e registra
+no histórico de `propriedade.md`. As 84 foram recertificadas nesta correção.

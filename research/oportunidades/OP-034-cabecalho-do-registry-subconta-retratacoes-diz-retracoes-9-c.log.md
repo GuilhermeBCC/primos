@@ -18,3 +18,4 @@ Append-only. Protocolo: `research/governanca/protocolos/historico-de-arquivo.md`
 |--:|------|-------|--------|--------------|--------|---------------|
 | 1 | 2026-08-14 | sistema | T-033 | criacao | achado em T-033: Cabecalho do REGISTRY subconta retratacoes: diz Retracoes 9 contra 13 listadas na secao 3 e nota de rodape do mesmo arquivo que diz 13 | bd81da76b3ee |
 | 2 | 2026-08-14 | revisor-critico | parecer de merito de T-033 (REV-T-033) | extensao | preenche oportunidade, por-que-vale, custo, criterio de morte e busca de duplicata com a medicao que originou o achado; o template criado pela ferramenta estava vazio e a fila nao pode ser triada assim | ce3b37b44f21 |
+| 3 | undefined | arquiteto | decisao do dono | reclassificacao | cabecalho do REGISTRY corrigido nos tres campos, e as 84 entidades recertificadas | 82ee27ec4126 |

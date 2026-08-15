@@ -1,5 +1,5 @@
 # 📋 RESEARCH REGISTRY — Single Source of Truth
-> **Última atualização**: 30/mai/2026 | **Claims**: 77+ | **Retrações**: 9 | **Frentes**: 9 ativas
+> **Última atualização**: 20/jul/2026 | **Claims**: 79 | **Retrações**: 13 | **Frentes**: 9 ativas
 
 > [!IMPORTANT]
 > Este é o **ÚNICO** documento de status da pesquisa. Todos os outros (ROADMAP, README, RESUMO)

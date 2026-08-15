@@ -23,7 +23,7 @@ atualizado_em: 2026-08-15
 - tarefas terminais no período, por classe: `migracao` 13, `pesquisa` 1 — fonte: campo `classe` de `tarefa.md`
 - movimentos de fase/estado epistemológico: **3** lote(s) registrado(s) — fonte: `research/migracao/propriedade.log.md`
 - labs com atividade registrada: **0** de 18 — fonte: última entrada datada de cada `lab.log.md`
-- oportunidades de pesquisa: abertas **2** (idade mediana 1.5 dia(s)), aceitas/em tarefa 0 — fonte: front matter em `research/oportunidades/`
+- oportunidades de pesquisa: abertas **3** (idade mediana 0 dia(s)), aceitas/em tarefa 0 — fonte: front matter em `research/oportunidades/`
 
 <!-- pulso hipoteses_testadas=1 periodo=2026-08-14..2026-08-15 -->
 
@@ -32,7 +32,8 @@ atualizado_em: 2026-08-15
 - total: **41**
 - `cancelada`: 19
 - `concluida`: 15
-- `contexto_pronto`: 5
+- `contexto_pronto`: 4
+- `em_conformidade`: 1
 - `em_revisao`: 1
 - `falhou`: 1
 
@@ -48,7 +49,7 @@ atualizado_em: 2026-08-15
 ## Labs e fila
 
 - labs: 18, abertos 13, sem objeto **2**
-- oportunidades: 74, abertas 27, marcadas para lab 0
+- oportunidades: 78, abertas 31, marcadas para lab 0
 - pareceres bloqueantes: **4**
 - transições históricas (válidas quando ocorreram, fora do `NEXT` atual): 8
 
@@ -61,9 +62,11 @@ atualizado_em: 2026-08-15
 
 | classe | vivos |
 |---|--:|
-| `divergencia-nao-comparada` | 18 |
+| `divergencia-nao-comparada` | 19 |
 | `conclusao-alem-da-amostra` | 3 |
 | `passivo-cientifico` | 2 |
+| `residuo-de-conserto` | 1 |
+| `regressao` | 1 |
 
 ## Vazão — o fluxo está andando?
 
@@ -73,20 +76,20 @@ atualizado_em: 2026-08-15
 
 - concluídas: **35**, mediana de **25.5h** e **5** transições da criação ao fim
 - gargalo: **`criada`** com 808h somadas em 41 passagens
-- viva parada há mais tempo: **T-034** em `em_revisao` há 4h
+- viva parada há mais tempo: **T-034** em `em_revisao` há 6.1h
 
 | estado | espera acumulada | passagens | média |
 |---|--:|--:|--:|
 | `criada` | 808h | 41 | 19.7h |
-| `resultado_entregue` | 37.7h | 17 | 2.2h |
-| `contexto_pronto` | 29.7h | 22 | 1.4h |
+| `contexto_pronto` | 39h | 22 | 1.8h |
+| `resultado_entregue` | 38h | 18 | 2.1h |
 | `bloqueada` | 14.5h | 20 | 0.7h |
 | `montando_contexto` | 12.5h | 42 | 0.3h |
-| `em_revisao` | 5.2h | 17 | 0.3h |
-| `em_conformidade` | 3.2h | 7 | 0.5h |
-| `reivindicada` | 2.5h | 17 | 0.1h |
+| `em_revisao` | 7.4h | 18 | 0.4h |
+| `em_conformidade` | 3.5h | 8 | 0.4h |
+| `reivindicada` | 2.5h | 18 | 0.1h |
 | `contexto_pendente` | 1.2h | 42 | 0h |
-| `executando` | 0.8h | 17 | 0h |
+| `executando` | 0.8h | 18 | 0h |
 
 ## Achados
 

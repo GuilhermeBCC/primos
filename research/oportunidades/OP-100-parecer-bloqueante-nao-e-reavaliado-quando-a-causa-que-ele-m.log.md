@@ -1,0 +1,20 @@
+---
+id: research.historico.oportunidades-op-100-parecer-bloqueante-nao-e-reavaliado-quando-a-causa-que-ele-m
+tipo_documento: operacao.historico_arquivo
+estado_documental: ativo
+autoria: Guilherme Farias Lima
+alvo: research/oportunidades/OP-100-parecer-bloqueante-nao-e-reavaliado-quando-a-causa-que-ele-m.md
+criado_em: 2026-08-15
+atualizado_em: 2026-08-15
+---
+
+# Histórico — OP-100-parecer-bloqueante-nao-e-reavaliado-quando-a-causa-que-ele-m.md
+
+Append-only. Protocolo: `research/governanca/protocolos/historico-de-arquivo.md`.
+
+## Entradas
+
+| # | data | papel | origem | tipo_mudanca | motivo | digest_depois |
+|--:|------|-------|--------|--------------|--------|---------------|
+| 1 | 2026-08-15 | sistema | T-038 (agente-3, diretor, ordem de destravar) | criacao | achado em T-038 (agente-3, diretor, ordem de destravar): parecer bloqueante nao e reavaliado quando a causa que ele mediu e consertada fora da tarefa: RC-T-038 achado 1 caiu as 14:45 e a rodada das 18:32 ainda decidiu como se estivesse de pe | fbf51b592b33 |
+| 2 | 2026-08-15 | diretor | T-038 (ordem de destravar) | correcao | corpo preenchido pelo diretor (agente-3) no mesmo ato do registro: as cinco secoes que criar deixa como placeholder, com o par medido OP-080 (14:45) x RC-T-038 (12:32) x OP-099 (18:32) | 9c79a5e2c492 |

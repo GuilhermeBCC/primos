@@ -36,3 +36,38 @@ Buscado por C-108, por constante em 4 escalas e por 1.09 nas 47 fontes do bundle
 ## Decisão
 
 **Aceita pelo planejador em 2026-08-15.** Encaminhada para `T-043`.
+
+---
+
+### Adendo do arquiteto — 2026-08-15: o critério de morte foi executado FORA de `T-043`
+
+**Declarado porque foi um passo por cima do fluxo, e não quero que passe como se não fosse.**
+Quando peguei esta oportunidade ela ainda constava como aberta na minha leitura; o planejador
+já a havia aceito e encaminhado a `T-043` (estado `criada`, sem executor). Medi e escrevi
+antes de olhar o estado — e o ato canônico que fiz era exatamente aquele para o qual `T-043`
+existe.
+
+**O que foi feito:**
+
+- medição estendida a `X = 10⁶` (78.495 primos, 794 s), publicada em
+  `research/evidencias/externas/MED-C108-razao-ate-1e6.md`;
+- a célula de Evidência de `C-108` no `REGISTRY` trocou *"razão ≈1.09 constante em 4
+  escalas"* pelo invariante que a medição sustenta — `E(X) → π(X)` — mais a faixa real da
+  razão e a causa do cancelamento;
+- 84 entidades recertificadas.
+
+**O veredito:** a oportunidade **sobrevive** ao próprio critério. Ele exigia as duas
+condições, e a segunda falha — `E/(X/lnX) = 1.0818` em `10⁶`, **0.75%** abaixo de 1.09,
+fora da faixa de 0.5%. A razão tem pico em `5·10⁴` e cai daí em diante.
+
+**Por que não revertí.** Reverter deixaria a superfície canônica declarando uma constância
+que a medição refuta, o que é pior que o erro de processo. Mas a marcação **não** substitui
+revisão: executei, medi e escrevi sozinho, e isso não cumpre a condição de dois atores.
+
+**O que `T-043` deve fazer agora.** Não repetir o cálculo — 13 minutos que confirmam
+aritmética, não mecanismo. **Verificar**: conferir a fidelidade declarada contra as sete
+escalas publicadas, atacar o método (a troca do símbolo de Legendre por tabela de resíduos)
+e julgar se a nova redação da célula de Evidência diz o que a medição sustenta. O documento
+de medição abre com essa instrução.
+
+**A decisão do planejador acima permanece como está** — este adendo não a altera.

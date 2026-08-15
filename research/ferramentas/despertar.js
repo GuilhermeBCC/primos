@@ -248,6 +248,14 @@ function prioridadeEfetiva(tarefa, agora) {
 function selecionar(root, ator, options = {}) {
   const todas = listTasks(root);
   const recusadas = [];
+  // Tarefas que bateram no muro nesta varredura. O conserto de OP-099 trocou o `return` do
+  // ramo do muro por `push+continue`, o que parou de esconder a fila — mas tirou junto a
+  // unica rota que levava a tarefa emparedada ao diretor, e a mensagem de recusa passou a
+  // prometer "aguarda diretor destravar" sem ninguem para destravar. Medido em 2026-08-15:
+  // com T-800 emparedada por dois atores, tres despertares seguidos serviram um LAB ao
+  // diretor e T-800 nao foi oferecida a ninguem. A faixa abaixo devolve a rota sem devolver
+  // o defeito: o executor segue recebendo trabalho servivel, e o muro vira ordem do diretor.
+  const muradas = [];
   const agora = options.agora ? Date.parse(options.agora) : Date.now();
   for (const faixa of PRIORIDADE) {
     const candidatas = todas
@@ -301,7 +309,8 @@ function selecionar(root, ator, options = {}) {
         // `como` da escalada e recalibrar `registrarTentativa` sao os itens 2 e 3 do custo
         // estimado de OP-099, e o proprio achado registra que o item 1, sozinho, ja resolve
         // o caso medido.
-        recusadas.push({ id: tarefa.id, motivo: `${[...bateram].join(", ")} bateram em '${tarefa.status}' sem progresso (muro); aguarda diretor destravar, mas nao esconde a fila` });
+        recusadas.push({ id: tarefa.id, motivo: `${[...bateram].join(", ")} bateram em '${tarefa.status}' sem progresso (muro); vai ao diretor depois da fila servivel, e nao esconde a fila` });
+        muradas.push({ tarefa, bateram: [...bateram] });
         continue;
       }
 
@@ -335,6 +344,32 @@ function selecionar(root, ator, options = {}) {
   // diretor pode repetir a tentativa que acabou de custar um ciclo inteiro.
   // Bloqueada sai da fila de execucao: ela ja esta com quem pode destrava-la, e devolve-la
   // aos executores recria a livelock que o estado existe para acabar.
+  // Muro antes de `bloqueada`, e a ordem entre os dois nao e arbitraria: a bloqueada JA tem
+  // achado na fila — `BLOQUEIO_SEM_ACHADO` exige `--oportunidade` para chegar la —, enquanto
+  // a emparedada queimou dois ciclos e nao registrou nada. Servir o muro primeiro estanca o
+  // sangramento; servir a bloqueada primeiro deixaria o muro sangrando com o achado ausente.
+  if (muradas.length) {
+    const m = muradas[0];
+    return {
+      ordem: {
+        tarefa: m.tarefa.id,
+        lab: m.tarefa.lab || null,
+        titulo: `decompor, reescopar ou bloquear ${m.tarefa.id}, emparedada em '${m.tarefa.status}'`,
+        papel: "diretor",
+        arquivo_do_papel: arquivoDePapel("diretor"),
+        pasta: `${root.split(path.sep).join("/")}/${m.tarefa.id}`,
+        estado_atual: m.tarefa.status,
+        // Nao transiciona: qual saida cabe — reescopar, decompor ou bloquear com achado — e
+        // julgamento do diretor, e reservar nao pode julgar (mesma regra dos degraus de
+        // veredito, que tambem tem `proximo: null`).
+        proximo_estado: null,
+        porque: `${m.bateram.join(", ")} receberam esta ordem em '${m.tarefa.status}' e o estado nao mudou: um terceiro executor produziria a terceira confirmacao do mesmo bloqueio. Saidas: reescopar, decompor em filhas, ou 'bloqueada' com --oportunidade`,
+        ator,
+      },
+      recusadas,
+    };
+  }
+
   const bloqueadas = listTasks(root).filter((t) => t.status === "bloqueada");
   if (bloqueadas.length) {
     const b = bloqueadas[0];

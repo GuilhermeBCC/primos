@@ -1293,3 +1293,40 @@ test("OP-079: quando o rotulo casa sem valor na mesma linha, a transcricao busca
   const c10 = "## X\n\nStatus:\n\n```text\nC10_ASSINATURA_HIPERPLANOS_OK\n```\n";
   assert.deepEqual(transcrever(c10), ["Status: C10_ASSINATURA_HIPERPLANOS_OK"]);
 });
+
+test("muro: nao esconde a fila servivel, E chega ao diretor quando nao ha o que servir", async () => {
+  const raiz = fs.mkdtempSync(path.join(os.tmpdir(), "research-muro-diretor-"));
+  const root = path.join(raiz, "tarefas");
+  fs.mkdirSync(root, { recursive: true });
+  const morte = "criterio de teste: a asercao seguinte nao se sustenta";
+  try {
+    for (const id of ["T-800", "T-801"]) {
+      await createTask(root, { morte, id, title: `tarefa ${id}`, role: "agente-cientifico", objective: "o", instructions: "i" });
+      await transitionTask(root, id, "contexto_pendente", { reason: "f" });
+      await transitionTask(root, id, "montando_contexto", { reason: "f" });
+    }
+    // Dois atores recebem a MESMA ordem e o estado nao muda: e a definicao do muro.
+    for (const ator of ["agente-1", "agente-2"]) await despertar({ root, ator, reservar: true });
+
+    // Propriedade 1 (OP-099): o muro nao pode esconder a fila. Antes do conserto, este ramo
+    // fazia `return` e o terceiro ator recebia uma ordem impossivel com trabalho servivel
+    // atras dela.
+    const terceiro = await despertar({ root, ator: "agente-3", reservar: true });
+    assert.equal(terceiro.ordem.tarefa, "T-801");
+    assert.equal(terceiro.ordem.papel, "montador-contexto");
+    assert.ok(terceiro.recusadas.some((x) => x.id === "T-800"), "o muro precisa aparecer nomeado em recusadas");
+
+    // Propriedade 2: a tarefa emparedada tem de CHEGAR a quem pode destrava-la. O conserto
+    // de OP-099 tirou o `return` e, com ele, a unica rota que levava o muro ao diretor — a
+    // mensagem de recusa prometia "aguarda diretor destravar" sem ninguem para destravar.
+    // As duas propriedades so foram medidas juntas depois de a interacao criar o buraco.
+    fs.rmSync(path.join(root, "T-801"), { recursive: true, force: true });
+    const quarto = await despertar({ root, ator: "agente-4", reservar: true });
+    assert.equal(quarto.ordem.tarefa, "T-800");
+    assert.equal(quarto.ordem.papel, "diretor");
+    assert.equal(quarto.ordem.proximo_estado, null, "reservar nao pode julgar qual saida cabe");
+    assert.match(quarto.ordem.porque, /agente-1, agente-2/);
+  } finally {
+    fs.rmSync(raiz, { recursive: true, force: true });
+  }
+});

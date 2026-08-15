@@ -5,7 +5,7 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: divergencia-nao-comparada
-estado: aberta
+estado: encerrada
 origem: T-033
 criado_em: 2026-08-14
 atualizado_em: 2026-08-14
@@ -92,4 +92,64 @@ Rebuscado no fechamento, e **retirado desta oportunidade tudo que já estava cob
 
 ## Decisão
 
-<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+**Encerrada em 2026-08-14. A divergência foi comparada, que era o conteúdo desta
+oportunidade — e a comparação mudou de mãos: dois revisores independentes, cegos ao meu
+trabalho, leram os dois pareceres e o `REGISTRY`.**
+
+## O fato: os dois pareceres concordam, e divergem no alcance
+
+Nenhum dos dois discute que a coluna `Data` registra o fato:
+
+- `agente-1` (`research/entregas/T-033-revisao-critica.md:180-183`): *"a coluna de data do
+  `REGISTRY` é a data do **claim**, não do último toque na linha (…). Uma linha pode ter sido
+  reafirmada depois sem mudar a data"*;
+- `agente-2` (`research/tarefas/T-033/outbox/revisao-critica.md:59-60`): *"ela registra a data
+  do **fato**, não a da escrita da linha"*.
+
+A divergência é **até onde cada um rastreou a consequência**. `agente-1` a aplicou à
+frase-tópico de §3.6 e ao reforço 1. `agente-2` a rastreou a quatro lugares, incluindo a
+proposta `P2` — *"que existe só por causa de §3.6-2"* (`revisao-critica.md:72-79`).
+
+## A severidade que a evidência sustenta: `bloqueante`
+
+Pela régua do próprio projeto (`research/governanca/papeis/revisor-critico.md`):
+`bloqueante` = *"a conclusão não se sustenta como escrita"*.
+
+E foi o que aconteceu **no acervo, não em tese**: `P2` virou `OP-033`, e `OP-033` foi
+encerrada em 14/ago com a decisão de que a acusação **não se sustenta como escrita**, pelo
+mesmo motivo que `agente-2` deu. `menor` (*"defeito real que não altera a conclusão"*) não
+descreve um achado que derrubou a proposta inteira.
+
+## A contradição interna de `agente-1`, que nem ele nem `agente-2` apontaram
+
+No **mesmo documento**, `agente-1` desqualifica o argumento de gap de datas em §2.7 e o usa
+para aceitar `P2` na linha 262: *"conferi: C-013 datada 14/mai, base de 17/mai"*. As duas
+passagens nunca se citam, e não há exceção declarada nem `P2` re-derivada sem o argumento de
+datas. `agente-2` sinalizou a divergência **entre** os pareceres (foi o que gerou esta
+oportunidade), mas não a contradição **dentro** de um deles.
+
+## Duas correções à evidência desta própria oportunidade
+
+1. **`C-015` está trocado.** Esta oportunidade cita `C-015` = `15→16/mai` como intervalo. É
+   `13/mai`, data única. O intervalo é do **`C-034`**. Medido: das 79 linhas de claim, 67 têm
+   dia/mês, **2** têm intervalo (`C-014` e `C-034`) e **10** têm só o mês — este último número
+   confere exatamente com o que a oportunidade afirma.
+2. **`R-13` não é prova no lugar.** Ele vive na tabela `§3 Retratações`, cujo cabeçalho é
+   `ID | Claim Original | Data | Motivo | Evidência` — diferente do de `§2 Registro de
+   Claims`, `ID | Claim | Status | Evidência | Data`, onde `C-012`/`C-013` moram. O gap de 44
+   dias de `R-13` é **analogia entre tabelas**. Quem prova na tabela certa é `C-014`
+   (`13→21/mai`), e é nele que a decisão de `OP-033` se apoiou.
+
+   *Eu mesmo afirmei ao dono que "`R-13` sozinho já decide" antes desta revisão. Não decide.*
+
+## O que fica em aberto, e não é desta oportunidade
+
+**§3.6-2 tem dois argumentos, não um**, e só o primeiro caiu. Depois do gap de datas, o
+original acrescenta (`research/tarefas/T-033/outbox/resultado.md:352-358`, marcado *"Pior:"*)
+que a linha 101 guarda `0.894` — obtido por *detrend linear* — enquanto cita como evidência
+*"Drift residual é logarítmico"*, que é o achado que substitui esse valor. **Isso é coerência
+de conteúdo e não depende da coluna `Data`.**
+
+A decisão que encerrou `OP-033` derrubou a metade das datas e **não separou nem resolveu essa
+metade**. Nenhum dos três documentos — parecer de `agente-1`, parecer de `agente-2`, decisão
+de `OP-033` — faz essa separação explicitamente. Registrado para o dono.

@@ -1,0 +1,13 @@
+[CONTROLE_COUNTS] reenumeracao independente x tabelas congeladas
+  estratos_congelados=57 estratos_controle=57
+  estratos_comparados=57 divergencias=0
+  STATUS=OK
+
+[ALL_POSITIVE] N_all_positive = count(zeros=0, negs=0), por primo
+  p=61: congelado=ausente controle=0 |D4|=10923024 heuristico_|D4|/2^14=666.7
+  p=73: congelado=ausente controle=0 |D4|=23319240 heuristico_|D4|/2^14=1423.3
+  p=89: congelado=ausente controle=0 |D4|=53421480 heuristico_|D4|/2^14=3260.6
+  p=97: congelado=1680 controle=1680 |D4|=76405080 heuristico_|D4|/2^14=4663.4
+
+[ZEROS] a coluna zeros e constante? (o dominio D4 exclui x=0, x=1 e repeticoes)
+  valores de zeros no controle: [0]

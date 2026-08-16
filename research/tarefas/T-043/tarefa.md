@@ -4,13 +4,13 @@ tipo_documento: operacao.tarefa
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tarefa_id: T-043
-estado_operacional: contexto_pronto
+estado_operacional: resultado_entregue
 papel: agente-cientifico
 classe: pesquisa
 prioridade: 1
 criterio_de_morte: Estender a medicao a X = 1e6 e comparar E(X) com pi(X) e com X/lnX. Se |E(X)/pi(X) - 1| NAO decrescer monotonicamente e a razao E/(X/lnX) permanecer dentro de 0.5% de 1.09 em X = 1e6, a constancia declarada esta certa e esta oportunidade morre.
 criado_em: 2026-08-15T16:38:07.495Z
-atualizado_em: 2026-08-16T03:19:19.560Z
+atualizado_em: 2026-08-16T20:08:08.428Z
 ---
 
 # T-043 — C-108 sustenta-se em razao constante em 4 escalas que nao se mantem fora da decada testada (1.101 em X=2e5); enunciado l

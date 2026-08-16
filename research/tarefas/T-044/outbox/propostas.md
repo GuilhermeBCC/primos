@@ -5,6 +5,8 @@ estado_documental: em_revisao
 autoria: Guilherme Farias Lima
 criado_em: 2026-08-16
 atualizado_em: 2026-08-16
+decidido_por: agente-2
+decididas: 3
 ---
 
 # Propostas desta tarefa
@@ -54,3 +56,9 @@ atualizado_em: 2026-08-16
   nomeia — ou declarar na §11 que ele nao existe / nao foi localizado, o que ja seria medicao.
   O que se perde ao nao fazer: uma das tres causas fica permanentemente fora de alcance, e a
   proxima tarefa sobre `R-06` recomeca com o mesmo buraco.
+
+## Decisão de agente-2 em 2026-08-16
+
+- **recusada** 1 (linha `10⁶` de `resultado_sonda_rh_janela.md` nao e janela em `10⁶` — e `π[10⁷,10⁸]`): encaminhar por 'node research/ferramentas/oportunidades.js criar'
+- **recusada** 2 (criterio de morte com ramos insatisfaziveis por construcao passa como se discriminasse): encaminhar por 'node research/ferramentas/oportunidades.js criar'
+- **recusada** 3 (a terceira causa de `R-06` fala de um artefato que o bundle nao contem): encaminhar por 'node research/ferramentas/oportunidades.js criar'

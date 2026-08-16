@@ -146,9 +146,18 @@ defeito que `OP-099` acabou de consertar. O que muda é o que a ordem pede.
 ## O que ficou de fora, e por quê
 
 **Rotear a ordem para quem escreveu o parecer** seria o passo seguinte natural, e não dá:
-`RC-T-040` tem `ator: undefined`. É a mesma família do defeito de `OP-069` — campo sem
-padrão gravando a string literal `undefined` —, agora em `revisao-critica.js` em vez de
-`historico.js`. Sem autor legível, não há para quem rotear.
+os pareceres **não registram autor**. Medido: **14 de 16** documentos
+`avaliacao.revisao_critica` do acervo não têm o campo `ator` — `revisao-critica.js criar`
+não o aceita nem o emite, e os 2 que o têm foram escritos à mão.
+
+*Correção ao que escrevi antes nesta mesma decisão:* afirmei que `RC-T-040` tinha
+`ator: undefined` gravado, e que era a mesma família de `OP-069`. **Não é.** Zero arquivos
+do acervo têm a string literal `undefined` nesse campo; o `undefined` que eu vi era o valor
+JavaScript de uma chave **ausente**, lido por `pareceresEm`. Campo que nunca foi escrito e
+campo escrito errado são defeitos diferentes, e confundir os dois manda o conserto para o
+arquivo errado.
+
+Registrado como `OP-108`, com o número medido.
 
 Registrado aqui em vez de consertado de passagem porque é outro arquivo e outro achado, e
 porque emendar sem medir o alcance foi o que produziu metade dos defeitos desta fila.

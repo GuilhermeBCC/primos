@@ -17,3 +17,4 @@ Append-only. Protocolo: `research/governanca/protocolos/historico-de-arquivo.md`
 | # | data | papel | origem | tipo_mudanca | motivo | digest_depois |
 |--:|------|-------|--------|--------------|--------|---------------|
 | 1 | 2026-08-15 | sistema | OP-083 | criacao | achado em OP-083: revisao-critica.js grava ator undefined quando criar e chamado sem ator, e a ordem nao tem para quem rotear o parecer | f091639ef71d |
+| 2 | 2026-08-15 | arquiteto | OP-083 | correcao | corpo preenchido: 14 de 16 pareceres sem campo ator, e a distincao da familia de OP-069 | e98547bb1c10 |

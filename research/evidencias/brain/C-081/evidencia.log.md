@@ -17,3 +17,5 @@ Append-only. Protocolo: `research/governanca/protocolos/historico-de-arquivo.md`
 | # | data | papel | origem | tipo_mudanca | motivo | digest_depois |
 |--:|------|-------|--------|--------------|--------|---------------|
 | 1 | 2026-08-11 | revisor-integrador | migracao/prepare-claim C-081 | criacao | dossie preparado a partir do claim legado C-081, com classificacao explicita nos eixos canonicos | 2b6cd0690ed9 |
+| 2 | 2026-08-15 | arquiteto | OP-105 | correcao | nota de suspeicao AGENTS.md 2.4: o 1,17 nao regenera; medicao exata da 1,5512 e o rotulo O(log p) e falso por citacao. Retratacao NAO executada, pendente de OP-105 | 956af59dd5b4 |
+| 3 | 2026-08-15 | arquiteto | preflight | correcao | wikilinks de OP-105/106/107 reescritos em caminho completo, exigencia do validador de links | b16220c985ff |

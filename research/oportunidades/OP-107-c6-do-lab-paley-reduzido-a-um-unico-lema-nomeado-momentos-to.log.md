@@ -17,3 +17,5 @@ Append-only. Protocolo: `research/governanca/protocolos/historico-de-arquivo.md`
 | # | data | papel | origem | tipo_mudanca | motivo | digest_depois |
 |--:|------|-------|--------|--------------|--------|---------------|
 | 1 | 2026-08-15 | sistema | relatorio externo Discovery Harness 2026-08-15 (c6_report.json), artefatos ausentes neste repositorio | criacao | achado em relatorio externo Discovery Harness 2026-08-15 (c6_report.json), artefatos ausentes neste repositorio: c6 do lab Paley reduzido a um unico lema nomeado (momentos torcidos de genero 2) segundo relatorio externo cujos artefatos nao existem neste repositorio | f291e8f16554 |
+| 2 | 2026-08-15 | arquiteto | MED-C081-omega-exato-ate-1493 | extensao | corpo preenchido: medicao exata, precedencia verificada, criterio de morte e busca de duplicata | 530be30b41d7 |
+| 3 | 2026-08-15 | arquiteto | preflight | correcao | wikilinks de OP-105/106/107 reescritos em caminho completo, exigencia do validador de links | d5ca54620e13 |

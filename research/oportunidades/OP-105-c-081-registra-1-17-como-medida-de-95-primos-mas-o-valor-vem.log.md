@@ -17,3 +17,5 @@ Append-only. Protocolo: `research/governanca/protocolos/historico-de-arquivo.md`
 | # | data | papel | origem | tipo_mudanca | motivo | digest_depois |
 |--:|------|-------|--------|--------------|--------|---------------|
 | 1 | 2026-08-15 | sistema | relatorio externo Discovery Harness 2026-08-15 trazido pelo dono; regeneracao local pelo arquiteto | criacao | achado em relatorio externo Discovery Harness 2026-08-15 trazido pelo dono; regeneracao local pelo arquiteto: C-081 registra 1,17 como medida de 95 primos mas o valor vem dos 5 primos de C-078 (p<=41); a medicao exata da mesma amostra da 1,5512 e o script citado nao computa a razao | d84c0668b731 |
+| 2 | 2026-08-15 | arquiteto | MED-C081-omega-exato-ate-1493 | extensao | corpo preenchido: medicao exata, precedencia verificada, criterio de morte e busca de duplicata | 704ded4bff90 |
+| 3 | 2026-08-15 | arquiteto | preflight | correcao | wikilinks de OP-105/106/107 reescritos em caminho completo, exigencia do validador de links | 16064980b057 |

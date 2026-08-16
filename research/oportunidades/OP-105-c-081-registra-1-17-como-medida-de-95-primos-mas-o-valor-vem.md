@@ -88,8 +88,8 @@ verificados como distintos:
   aponta a origem do 1,17;
 - `OP-033`, `OP-034`, `OP-053`, `OP-057` — incoerências do `REGISTRY`, nenhuma sobre `C-081`.
 
-Nenhuma duplicata. Relacionadas nascidas do mesmo achado: [[OP-106]] (estado do lab) e
-[[OP-107]] (c₆).
+Nenhuma duplicata. Relacionadas nascidas do mesmo achado: [[research/oportunidades/OP-106-omega-p-p-o-log-p-e-falso-por-citacao-graham-ringrose-e-a-me.md]] (estado do lab) e
+[[research/oportunidades/OP-107-c6-do-lab-paley-reduzido-a-um-unico-lema-nomeado-momentos-to.md]] (c₆).
 
 ## Já feito na fonte, sob `AGENTS.md §2.4`
 

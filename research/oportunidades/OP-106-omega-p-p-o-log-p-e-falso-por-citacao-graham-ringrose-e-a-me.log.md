@@ -17,3 +17,4 @@ Append-only. Protocolo: `research/governanca/protocolos/historico-de-arquivo.md`
 | # | data | papel | origem | tipo_mudanca | motivo | digest_depois |
 |--:|------|-------|--------|--------------|--------|---------------|
 | 1 | 2026-08-15 | sistema | relatorio externo Discovery Harness 2026-08-15; medicao MED-C081 do arquiteto | criacao | achado em relatorio externo Discovery Harness 2026-08-15; medicao MED-C081 do arquiteto: omega(P_p)=O(log p) e falso por citacao (Graham-Ringrose) e a medicao exata da faixa fresca p>1201 toca o criterio de encerramento de LAB-RAMSEY-PALEY-CLIQUE | c912d8cb7bcf |
+| 2 | 2026-08-15 | arquiteto | MED-C081-omega-exato-ate-1493 | extensao | corpo preenchido: medicao exata, precedencia verificada, criterio de morte e busca de duplicata | 22193bcdaafd |

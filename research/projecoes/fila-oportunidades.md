@@ -12,7 +12,7 @@ atualizado_em: 2026-08-16
 **Gerado por** `node research/ferramentas/oportunidades.js fila`. Não editar à mão:
 divergência entre esta projeção e os documentos é defeito da projeção.
 
-Total: 114.
+Total: 121.
 
 ## Aguardando triagem do planejador
 
@@ -54,6 +54,13 @@ Total: 114.
 | OP-112 | `defeito` | aberta | T-034 (agente-2, revisor-critico, despertar de 2026-08-16T13:27Z) | 2026-08-16 | [[research/oportunidades/OP-112-duas-agendas-concorrentes-leem-o-mesmo-resultado-entregue-e-]] |
 | OP-113 | `defeito` | aberta | T-044 (agente-1, montador-contexto) | 2026-08-16 | [[research/oportunidades/OP-113-fonte-legada-viva-muda-entre-plan-e-build-e-derruba-a-montag]] |
 | OP-114 | `defeito` | aberta | rodada do pulso de 2026-08-16, T-042..T-049 nascidas de OPs defeito com classe pesquisa | 2026-08-16 | [[research/oportunidades/OP-114-planejar-js-carimba-classe-pesquisa-em-toda-tarefa-criada-e-]] |
+| OP-115 | `pesquisa` | aberta | T-050 | 2026-08-16 | [[research/oportunidades/OP-115-n-all-positive-de-c4-gamma-e-zera-em-4-dos-7-primos-medidos]] |
+| OP-116 | `defeito` | aberta | T-050 | 2026-08-16 | [[research/oportunidades/OP-116-gate-de-s1-309-julga-grupo-presente-em-um-primo-so-como-se-f]] |
+| OP-117 | `defeito` | aberta | T-050 | 2026-08-16 | [[research/oportunidades/OP-117-modulo-auditoria-classificacao-quadratica-c4-gamma-ausente-d]] |
+| OP-118 | `defeito` | aberta | T-050 / RC-T-050 | 2026-08-16 | [[research/oportunidades/OP-118-nulo-entra-como-controle-sem-que-ninguem-meca-o-poder-dele-c]] |
+| OP-119 | `registro` | aberta | adendo externo Discovery Harness 2026-08-16 (claim_c093.py) trazido pelo dono; contradicao interna e regeneracao local pelo arquiteto | 2026-08-16 | [[research/oportunidades/OP-119-rota-22-prova-lim-omega-c-2n-n-pi-n-3-2-mas-o-item-7-do-prop]] |
+| OP-120 | `defeito` | aberta | T-045 (agente-1, montador-contexto) | 2026-08-16 | [[research/oportunidades/OP-120-validar-js-resolve-wikilink-dentro-de-citacao-verbatim-no-ma]] |
+| OP-121 | `registro` | aberta | secao 3 do relatorio externo Discovery Harness 2026-08-15/16 trazido pelo dono; assinatura confirmada em C-081 (OP-105/106) e C-093 (OP-119) | 2026-08-16 | [[research/oportunidades/OP-121-registry-aceita-rotulo-consistente-com-x-sem-nomear-qual-teo]] |
 
 ## Aceitas
 

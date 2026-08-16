@@ -4,13 +4,13 @@ tipo_documento: operacao.tarefa
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tarefa_id: T-050
-estado_operacional: resultado_entregue
+estado_operacional: em_conformidade
 papel: agente-cientifico
 classe: pesquisa
 prioridade: 0
 criterio_de_morte: O gate completo reprovar graus ou caudas na faixa declarada por `S1-311` — negativo limpo que encerra a subcamada e se registra como resultado. Falha formal distinta: os artefatos do gate não reproduzirem (devolve, não conta como ciência).
 criado_em: 2026-08-15T16:40:11.655Z
-atualizado_em: 2026-08-16T14:03:00.556Z
+atualizado_em: 2026-08-16T15:21:25.843Z
 ---
 
 # T-050 — escada de Paley, item S1-311: graus e caudas de J(p) com gate completo, o proximo passo declarado do lab

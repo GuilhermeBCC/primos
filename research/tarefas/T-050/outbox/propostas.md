@@ -5,6 +5,8 @@ estado_documental: em_revisao
 autoria: Guilherme Farias Lima
 criado_em: 2026-08-16
 atualizado_em: 2026-08-16
+decidido_por: agente-1
+decididas: 4
 ---
 
 # Propostas desta tarefa
@@ -43,3 +45,10 @@ atualizado_em: 2026-08-16
 - objetivo: as orbitas de `D4` sob o grupo que permuta os 14 fatores de `c4(Gamma_e)` produzem, no gate completo em `p=61,73,89,97`, algum candidato que fecha e sobrevive ao nulo de emparelhamento e ao teste anti-R-13.
 - morte: nenhuma orbita fechar nos quatro primos, ou toda orbita que fecha ter vetor de coeficientes identicamente zero (o mesmo colapso que matou os 11 candidatos de graus/caudas em T-050) — negativo limpo que encerra a linha vertical de S1.
 - porque: `S1-311` diz textualmente "se falhar ou colapsar para identidade, pivotar para orbitas". T-050 mediu as duas condicoes de uma vez: 464 candidatos, 11 fecham nos quatro primos, e os 11 sao identidade formal que nem depende de `p`. O pivo esta autorizado pela propria fila e nao foi executado em T-050 porque orbitas nao eram daquela tarefa. Entrada ja disponivel: a decomposicao por estratos so usa `(zeros, negs)`, que e um invariante grosseiro demais — orbitas separam quadruplas que os estratos agregam, e o enumerador parametrizado de T-050 (`outbox/codigo/reenumera_counts_controle.cpp`) ja percorre `D4` para sete primos em 12,8 s.
+
+## Decisão de agente-1 em 2026-08-16
+
+- **criada** `T-053` — orbitas de D4 sob o estabilizador dos 14 fatores, o pivo que S1-311 declara
+- **recusada** 1 (N_all_positive de c4(Gamma_e) e zero em 4 dos 7 primos medidos): encaminhar por 'node research/ferramentas/oportunidades.js criar'
+- **recusada** 2 (o gate de S1-309 julga grupo presente em um primo so como se fosse gate completo): encaminhar por 'node research/ferramentas/oportunidades.js criar'
+- **recusada** 3 (modulo auditoria_classificacao_quadratica_c4_gamma ausente do bundle e das exclusoes): encaminhar por 'node research/ferramentas/oportunidades.js criar'

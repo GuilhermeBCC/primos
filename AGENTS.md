@@ -135,6 +135,41 @@ resultado negativo, defeito de ferramenta, vão de literatura? Registre pelo pro
 `research/governanca/protocolos/oportunidades.md`, tipado em `pesquisa | defeito |
 registro`. **Quem detecta não decide se vale.** Registrar é barato e a perda é assimétrica.
 
+### 2.10 Afirmação sobre o repositório nomeia o comando que a produziu
+
+A §2.4 cobre **número**. Esta cobre **afirmação de fato**: o que um arquivo contém, o que
+uma ferramenta faz, se algo existe, se um argumento foi resolvido, se um defeito reproduz.
+
+**A regra.** Ao afirmar algo sobre o estado do repositório, nomeie o comando que produziu a
+afirmação — `grep`, o script que rodou, o teste que passou. Se a afirmação veio de **ler** e
+não de **rodar**, ela é leitura e se escreve como leitura: *"lendo X, parece que…"*.
+
+**Por que existe.** Em 2026-08-15 três afirmações minhas entraram em documento de decisão
+vindas de leitura, e a medição posterior desmentiu as três:
+
+| afirmado | medido depois |
+|---|---|
+| *"`R-13` sozinho já decide a questão da coluna `Data`"* | vive em **outra tabela**, com outro cabeçalho — é analogia, não prova no lugar |
+| *"`RC-T-040` tem `ator: undefined` gravado"* | **zero** arquivos têm essa string; era chave **ausente**, outra família de defeito |
+| *"a acusação de `OP-033` cai"* | caiu **metade**; a outra não dependia de datas e sobreviveu inteira |
+
+As três eram plausíveis, e é isso que as torna caras: afirmação errada com a assinatura de
+quem tem autoridade circula sem ser reconferida. Nenhuma foi pega por revisão de estilo —
+duas foram pegas por revisor adversarial, e uma por mim, tarde.
+
+**Como se confere.** É verificação de artefato, não de intenção: leia o parecer, a decisão
+ou o resultado e pergunte, por afirmação, *"onde está o comando?"*. Afirmação sem comando é
+**não-verificada** e não sustenta conclusão — mesma consequência que a §2.4 dá a número sem
+fonte.
+
+**O que a regra não pede.** Não pede comando para juízo (*"este desenho é mais barato"*),
+para citação de documento que você reproduz literalmente, nem para o que você declara como
+hipótese. Pede para o que você apresenta como **fato do repositório**.
+
+**Rodar é mais barato que corrigir.** Em todos os três casos o comando que teria desfeito o
+erro levava menos de um minuto, e os três custaram uma correção pública dentro do mesmo
+turno — mais cara em confiança do que qualquer minuto economizado.
+
 ---
 
 ## 3. Comandos

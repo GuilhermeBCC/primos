@@ -1484,3 +1484,20 @@ test("cada formato tem UM parser: copia divergente e a classe de defeito que rea
     assert.ok(marca.test(fonte.get(dono)), `${dono} deveria conter o parser de ${formato}`);
   }
 });
+
+test("todo bundle entrega a regra 2.10, porque o papel manda nao ler AGENTS.md", async (t) => {
+  const f = await fixture(t);
+  mountContext({ taskDir: f.taskDir, projectRoot: f.root, manifestPath: f.manifest, ownershipPath: f.ownership });
+  const instrucoes = fs.readFileSync(path.join(f.taskDir, "bundle", "instrucoes.md"), "utf8");
+
+  // `DESPERTAR.md` secao 3 manda o agente do fluxo NAO ler `AGENTS.md` — o papel e
+  // autossuficiente. Regra que more so la nao alcanca quem executa, e copiar o texto nos
+  // sete documentos de papel criaria sete copias que divergem. Ela e GERADA aqui.
+  assert.match(instrucoes, /AGENTS\.md 2\.10/);
+  assert.match(instrucoes, /nomeia o comando que a produziu/);
+  assert.match(instrucoes, /Se veio de LER e nao de RODAR/);
+  // E a regra declara o proprio limite: nao vale para juizo nem para hipotese.
+  assert.match(instrucoes, /nao para juizo nem para hipotese/);
+  // A instrucao da tarefa continua vindo primeiro: a regra e adendo, nao substituicao.
+  assert.ok(instrucoes.indexOf("Leia apenas as fontes congeladas") < instrucoes.indexOf("AGENTS.md 2.10"));
+});

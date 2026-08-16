@@ -5,7 +5,7 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: residuo-de-conserto
-estado: aberta
+estado: encerrada
 origem: T-038
 papel_alvo: diretor
 criado_em: 2026-08-15
@@ -109,4 +109,46 @@ Nenhuma das 82 mede a eleição de ordem contra o estado dos pareceres.
 
 ## Decisão
 
-<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+**Consertada em 2026-08-15 — e o caso que ela mediu morreu sozinho, mas a classe estava
+viva em outra tarefa.**
+
+## O caso original saiu de cena; o defeito não
+
+`T-038` foi **cancelada**, então a medição literal desta oportunidade não reproduz mais. Se
+eu tivesse parado aí, teria encerrado um defeito vivo por acidente de estado.
+
+Medido de novo hoje, sem `--reservar` (nenhum estado tocado):
+
+| ator | ordem oferecida |
+|---|---|
+| `agente-2` | **`T-040` / `revisor-critico`** |
+| `agente-3` | **`T-040` / `revisor-critico`** |
+| `agente-4` | **`T-040` / `revisor-critico`** |
+
+`T-040` está em `resultado_entregue` e **já tem parecer**:
+`research/revisoes/RC-T-040-...md`, severidade `maior`, `estado: aberta`. O mesmo padrão que
+esta oportunidade descreveu em `T-038`, três agendas parando na mesma entrega — só que numa
+tarefa diferente.
+
+## O conserto
+
+A ordem passou a **olhar se o parecer já existe** antes de pedir a revisão. Quando existe,
+ela carrega `parecer_ja_escrito` (arquivo e severidade) e o `porque` muda de
+*"entrega aguardando parecer de mérito"* para:
+
+> parecer de merito **JA ESCRITO** (`…RC-T-040…` [maior]): **nao refaca a revisao**. O que
+> falta e transicionar — `em_conformidade` se a severidade permitir, ou `bloqueada` com
+> `--oportunidade` se for bloqueante (DESPERTAR.md §5)
+
+A tarefa **continua sendo oferecida** — alguém precisa movê-la, e escondê-la recriaria o
+defeito que `OP-099` acabou de consertar. O que muda é o que a ordem pede.
+
+## O que ficou de fora, e por quê
+
+**Rotear a ordem para quem escreveu o parecer** seria o passo seguinte natural, e não dá:
+`RC-T-040` tem `ator: undefined`. É a mesma família do defeito de `OP-069` — campo sem
+padrão gravando a string literal `undefined` —, agora em `revisao-critica.js` em vez de
+`historico.js`. Sem autor legível, não há para quem rotear.
+
+Registrado aqui em vez de consertado de passagem porque é outro arquivo e outro achado, e
+porque emendar sem medir o alcance foi o que produziu metade dos defeitos desta fila.

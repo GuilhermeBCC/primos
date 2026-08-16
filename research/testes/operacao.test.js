@@ -1407,3 +1407,39 @@ test("devolucao por defeito formal: a segunda volta nao deixa o executor se pass
     fs.rmSync(raiz, { recursive: true, force: true });
   }
 });
+
+test("a ordem nao pede revisao que ja foi escrita: nomeia o parecer e manda transicionar", async () => {
+  const raiz = fs.mkdtempSync(path.join(os.tmpdir(), "research-jarevisto-"));
+  const root = path.join(raiz, "tarefas");
+  fs.mkdirSync(root, { recursive: true });
+  try {
+    await entregar(root, "T-980", "Tarefa cujo parecer ja existe", "agente-a");
+
+    // Sem parecer: a ordem pede a revisao, como sempre pediu.
+    const { selecionar } = require("../ferramentas/despertar.js");
+    // `selecionar` procura pareceres na PASTA MAE da raiz de tarefas — a mesma convencao de
+    // `pareceresEm`, que existe para o teste nao depender da fila viva do repositorio.
+    const antes = selecionar(root, "agente-b");
+    assert.equal(antes.ordem.tarefa, "T-980");
+    assert.equal(antes.ordem.papel, "revisor-critico");
+    assert.equal(antes.ordem.parecer_ja_escrito, undefined);
+    assert.match(antes.ordem.porque, /aguardando parecer/);
+
+    // Com parecer JA escrito, a ordem muda de pedido. Medido em 2026-08-15 (OP-083): T-040
+    // estava em `resultado_entregue` com RC-T-040 emitido, e tres atores seguidos recebiam
+    // "entrega aguardando parecer de merito" — a fila oferecia trabalho feito, e as tres
+    // agendas paravam na mesma entrega sem saber que o parecer existia.
+    escreverParecer(raiz, "T-980", { severidade: "maior" });
+    const depois = selecionar(root, "agente-b");
+    assert.equal(depois.ordem.tarefa, "T-980");
+    assert.ok(depois.ordem.parecer_ja_escrito, "a ordem tem de carregar o parecer que ja existe");
+    assert.equal(depois.ordem.parecer_ja_escrito[0].severidade, "maior");
+    assert.match(depois.ordem.porque, /JA ESCRITO/);
+    assert.match(depois.ordem.porque, /nao refaca/);
+    // O ato que falta e transicionar, e a ordem diz quais saidas existem.
+    assert.match(depois.ordem.porque, /em_conformidade/);
+    assert.match(depois.ordem.porque, /bloqueada/);
+  } finally {
+    fs.rmSync(raiz, { recursive: true, force: true });
+  }
+});

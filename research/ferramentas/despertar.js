@@ -21,6 +21,7 @@
 const fs = require("node:fs");
 const path = require("node:path");
 const { PRIORIDADE_PADRAO, listTasks, readTask, transitionTask } = require("./tarefas");
+const { pareceresEm } = require("./revisao-critica");
 const { planejar } = require("./planejar");
 const { ler: lerLabs, semTarefaViva } = require("./labs");
 const { lerOportunidades } = require("./planejar");
@@ -315,6 +316,14 @@ function selecionar(root, ator, options = {}) {
       }
 
       const papel = faixa.papel(tarefa);
+      // Parecer JA ESCRITO muda o que a ordem pede. Medido em 2026-08-15 (OP-083): `T-040`
+      // estava em `resultado_entregue` com `RC-T-040` ja emitido, e o despertar servia
+      // "entrega aguardando parecer de merito" a tres atores seguidos — a fila oferecia
+      // trabalho feito, e as tres agendas paravam na mesma entrega sem que nenhuma soubesse
+      // que o parecer existia. O ato que falta nao e revisar: e FECHAR a revisao.
+      const jaEscritos = papel === "revisor-critico"
+        ? pareceresEm(path.resolve(PROJECT_ROOT, root, ".."), tarefa.id).filter((p) => p.estado === "aberta")
+        : [];
       return {
         ordem: {
           tarefa: tarefa.id,
@@ -324,7 +333,10 @@ function selecionar(root, ator, options = {}) {
           pasta: `${root.split(path.sep).join("/")}/${tarefa.id}`,
           estado_atual: tarefa.status,
           proximo_estado: faixa.proximo,
-          porque: faixa.porque,
+          ...(jaEscritos.length ? { parecer_ja_escrito: jaEscritos.map((p) => ({ arquivo: p.arquivo, severidade: p.severidade })) } : {}),
+          porque: jaEscritos.length
+            ? `parecer de merito JA ESCRITO (${jaEscritos.map((p) => `${p.arquivo} [${p.severidade}]`).join(", ")}): nao refaca a revisao. O que falta e transicionar — 'em_conformidade' se a severidade permitir, ou 'bloqueada' com --oportunidade se for bloqueante (DESPERTAR.md secao 5)`
+            : faixa.porque,
           ator,
           oportunidades: oportunidadesDaOrdem(papel, path.resolve(PROJECT_ROOT, root, tarefa.id)),
         },

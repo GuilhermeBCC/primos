@@ -10,12 +10,12 @@ autoria: Guilherme Farias Lima
 > GERADO AUTOMATICAMENTE. Nao editar; nao e fonte cientifica.
 
 - Claims: 79
-- Confirmados: 72
+- Confirmados: 71
 - Parciais: 4
-- Retratados: 3
+- Retratados: 4
 - Retratacoes registradas: 13
 - **Contestados** (parecer critico bloqueante aberto): 3
-- **Contradicao no REGISTRY** (prosa diz retratado, tabela diz outra coisa): 2
+- **Contradicao no REGISTRY** (prosa diz retratado, tabela diz outra coisa): 1
 - **Com vizinhanca externa registrada**: 3
 
 > Claim marcado `CONTESTADO` tem parecer bloqueante ABERTO contra ele. Isso nao muda
@@ -40,7 +40,7 @@ autoria: Guilherme Farias Lima
 
 - C-010: Lei do Ressonador: (-D/q)=+1 → excesso 1.80 (confirmed)
 - C-011: K_crit(R)=4, K_crit(N)=3, Δ=1 universal (confirmed)
-- C-012: Σa_p/√p é soma correta para M₂ EC (confirmed) **[REGISTRY SE CONTRADIZ: prosa diz retratado, tabela diz confirmed]**
+- C-012: ~~Σa_p/√p é soma correta para M₂ EC~~ (retracted)
 - C-013: θ_EC(Σa_p/√p, detrend linear) = 0.894 (partial) **[REGISTRY SE CONTRADIZ: prosa diz retratado, tabela diz partial]**
 - C-014: Schoof puro O(log⁵p) sem fallback (CM + genéricas) (confirmed)
 - C-015: Sato-Tate: genéricas → semicírculo perfeito (confirmed)
@@ -121,7 +121,7 @@ autoria: Guilherme Farias Lima
 ## F-08 — Extensão Estrutural Kummer-Espectral (Generalização Artigos 1+2)
 
 - C-072: Produto de Euler espectral generaliza para Z[i]: C_spec^{Z[i]} ≈ 0.726241 via ramificação/inércia/decomposição (confirmed)
-- C-073: Densidade squarefree de trinomiais (D=3) converge a zero de forma sub-exponencial rápida $O(N^{-1.5})$: $41.6\% \to 1.5\%$ em 12 escalas monotônicas (confirmed)
+- C-073: Densidade squarefree de trinomiais (D=3) converge a zero de forma sub-exponencial rápida $O(N^{-1.44})$: $41.6\% \to 1.53\%$ em 12 escalas monotônicas (confirmed)
 - C-090: Ressonâncias de Riemann na FFT do resíduo de crivo squarefree normalizado $x^{-1/4}$ (confirmed)
 - C-091: Fatoração Bipartida do Coeficiente Binomial Central $\binom{2n}{n} = A_n B_n$; ruído exato $C = \tfrac12+\eta(\tfrac12) = (1-\sqrt2)\zeta(\tfrac12) = 1.1048986$ (confirmed)
 - C-092: Limites Super-Chebyshev baseados no bloco suave squarefree $B_n$ com menor variância (partial)

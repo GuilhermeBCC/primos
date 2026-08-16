@@ -4,7 +4,7 @@ tipo_documento: investigacao.oportunidade
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: registro
-estado: aberta
+estado: aceita
 origem: relatorio externo Discovery Harness 2026-08-15 trazido pelo dono; regeneracao local pelo arquiteto
 papel_alvo: planejador
 criado_em: 2026-08-15
@@ -101,4 +101,19 @@ um ator só.
 
 ## Decisão
 
-<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+**aceita** — 2026-08-15, decisão direta do dono (Guilherme), em resposta à apresentação da
+medição.
+
+**Critério declarado:** o número registrado não regenera pela evidência que a própria célula
+cita, e a amostra declarada (95 primos) não é a amostra medida (5 primos). Isso é defeito de
+registro, não divergência de mérito — não há o que arbitrar, há o que corrigir. A medição que
+sustenta a correção é regenerável em 2,2 s e passou por três verificações independentes antes
+do uso (§Por que vale).
+
+**Escopo da tarefa derivada:** escrever `R-14` na §3 do `REGISTRY`, substituir a tabela
+empírica pela exata, e registrar como claim vivo `ω(P_p) = O(polylog p)`. O rito de
+`AGENTS.md §2.5` vale integralmente: a nota `⚠️` já posta na fonte é sinalização de `§2.4` e
+**não** é a retratação.
+
+**O que o dono decidiu não fazer:** escrever a `R-14` por assinatura própria, sem parecer de
+mérito. A opção foi oferecida e recusada — o portão vale para ele também.

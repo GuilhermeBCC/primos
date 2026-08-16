@@ -2,15 +2,15 @@
   "meta": {
     "title": "Segundo Cerebro — projecao dos arquivos do projeto",
     "author": "Guilherme Farias Lima",
-    "source_digest": "47e7205db1c04eb18983d8c76a01a9d3fa163185e1852dc0fea89fe582303260",
+    "source_digest": "bd0ae15dc947d9110527336a4989375b560bd028e7ec79f9c664fde21b01b343",
     "stats": {
       "objectives": 6,
       "frontiers": 9,
-      "claims_confirmed": 72,
+      "claims_confirmed": 71,
       "claims_partial": 4,
-      "claims_retracted": 3,
+      "claims_retracted": 4,
       "claims_contested": 3,
-      "claims_registry_contradiction": 2,
+      "claims_registry_contradiction": 1,
       "claims_with_external_neighbours": 3,
       "retractions_total": 13
     },
@@ -97,7 +97,6 @@
       "claims": [
         "C-010",
         "C-011",
-        "C-012",
         "C-013",
         "C-014",
         "C-015",
@@ -109,7 +108,9 @@
         "C-107",
         "C-108"
       ],
-      "retracted": []
+      "retracted": [
+        "C-012"
+      ]
     },
     {
       "id": "F-03",
@@ -311,18 +312,14 @@
     },
     {
       "id": "C-012",
-      "text": "Σa_p/√p é soma correta para M₂ EC",
-      "status": "confirmed",
+      "text": "~~Σa_p/√p é soma correta para M₂ EC~~",
+      "status": "retracted",
       "frontier": "F-02",
       "date": "16/mai",
-      "detail": "3 somas comparadas em C++ (10⁸)",
-      "evidence": "3 somas comparadas em C++ (10⁸)",
-      "retraction": null,
-      "source": "obsidian",
-      "registry_contradiction": {
-        "prosa": "retratado",
-        "tabela": "confirmed"
-      }
+      "detail": "3 somas comparadas em C++ (10⁸); variância trivial O(X/ln X), não sinal GRH",
+      "evidence": "3 somas comparadas em C++ (10⁸); variância trivial O(X/ln X), não sinal GRH",
+      "retraction": "R-09",
+      "source": "obsidian"
     },
     {
       "id": "C-013",
@@ -433,8 +430,8 @@
       "status": "confirmed",
       "frontier": "F-02",
       "date": "20/jul",
-      "detail": "`labs/curvas_elipticas_schoof/verify_r09_wall_resultado.md`: razão $\\sum a_p^2/p \\div (X/\\ln X)\\approx1.09$ **constante em 4 escalas**; invariância à ordem confirmada por shuffle (§27). Verificado (não suposto por analogia) a pedido do Guilherme. **Encerra P-009 Claim 2** (pedia \"C-076\", ID ocupado) como obstrução citável — ⛔ **NÃO é evidência de GRH**. Explica R-09/R-10. Base da §3.1 do paper 10",
-      "evidence": "`labs/curvas_elipticas_schoof/verify_r09_wall_resultado.md`: razão $\\sum a_p^2/p \\div (X/\\ln X)\\approx1.09$ **constante em 4 escalas**; invariância à ordem confirmada por shuffle (§27). Verificado (não suposto por analogia) a pedido do Guilherme. **Encerra P-009 Claim 2** (pedia \"C-076\", ID ocupado) como obstrução citável — ⛔ **NÃO é evidência de GRH**. Explica R-09/R-10. Base da §3.1 do paper 10",
+      "detail": "`labs/curvas_elipticas_schoof/verify_r09_wall_resultado.md`: $E(X)=\\sum a_p^2/p \\to \\pi(X)$ — média de $a_p^2/p \\to 1$, o 2º momento de Sato-Tate: medido $0.9415 \\to 0.9976$ em 9 escalas até $X=10^6$ (78.495 primos). A razão $E/(X/\\ln X)$ **não** é constante (1.084 → 1.107 em $5\\cdot10^4$ → 1.082 em $10^6$): a estabilidade aparente em $[2\\cdot10^3, 2\\cdot10^4]$ é cancelamento de dois drifts opostos, com $\\pi(X)/(X/\\ln X)$ caindo de 1.1515 a 1.0845. Invariância à ordem confirmada por shuffle (§27). Verificado (não suposto por analogia) a pedido do Guilherme. **Encerra P-009 Claim 2** (pedia \"C-076\", ID ocupado) como obstrução citável — ⛔ **NÃO é evidência de GRH**. Explica R-09/R-10. Base da §3.1 do paper 10",
+      "evidence": "`labs/curvas_elipticas_schoof/verify_r09_wall_resultado.md`: $E(X)=\\sum a_p^2/p \\to \\pi(X)$ — média de $a_p^2/p \\to 1$, o 2º momento de Sato-Tate: medido $0.9415 \\to 0.9976$ em 9 escalas até $X=10^6$ (78.495 primos). A razão $E/(X/\\ln X)$ **não** é constante (1.084 → 1.107 em $5\\cdot10^4$ → 1.082 em $10^6$): a estabilidade aparente em $[2\\cdot10^3, 2\\cdot10^4]$ é cancelamento de dois drifts opostos, com $\\pi(X)/(X/\\ln X)$ caindo de 1.1515 a 1.0845. Invariância à ordem confirmada por shuffle (§27). Verificado (não suposto por analogia) a pedido do Guilherme. **Encerra P-009 Claim 2** (pedia \"C-076\", ID ocupado) como obstrução citável — ⛔ **NÃO é evidência de GRH**. Explica R-09/R-10. Base da §3.1 do paper 10",
       "retraction": null,
       "source": "obsidian",
       "external_neighbours": [
@@ -561,8 +558,8 @@
       "status": "confirmed",
       "frontier": "F-09",
       "date": "24/mai",
-      "detail": "`complexity_analysis.js`, consistente com ω=O(log p)",
-      "evidence": "`complexity_analysis.js`, consistente com ω=O(log p)",
+      "detail": "`complexity_analysis.js`, consistente com ω=O(log p). ⚠️ **NÚMERO NÃO REGENERA — retratação pendente de rito por `OP-105`.** O script citado usa 8 primos e mede tempo de swap, não a razão. O 1.17 é a média exata de **5** primos (`pattern_search.js`: 13,17,29,37,41 — evidência de C-078), valor 1.1741, reescrito aqui como se fosse de 95. Medição exata sobre a amostra declarada: média **1.5512**, faixa [1.0589; 1.9263], deriva **1.4123 → 1.6872** entre as metades (corte em p=569, a fronteira da verificação exata de C-076), e **ω(P₁₂₀₁)=13** (não ~8.3). O rótulo *consistente com ω=O(log p)* é **falso por citação**: ω(P_p) ≥ n(p) (segmento inicial é clique, 0 violações em 116 primos) e Graham–Ringrose (1990) dá n(p)=Ω(log p·log log log p) para infinitos p ⟹ ω/log p ilimitado. Sobrevive intacta a conjectura ω = O(polylog p). Fonte: `research/evidencias/externas/MED-C081-omega-exato-ate-1493.md`; regenerável em 2.2s por `research/evidencias/omega-paley-exato.c`",
+      "evidence": "`complexity_analysis.js`, consistente com ω=O(log p). ⚠️ **NÚMERO NÃO REGENERA — retratação pendente de rito por `OP-105`.** O script citado usa 8 primos e mede tempo de swap, não a razão. O 1.17 é a média exata de **5** primos (`pattern_search.js`: 13,17,29,37,41 — evidência de C-078), valor 1.1741, reescrito aqui como se fosse de 95. Medição exata sobre a amostra declarada: média **1.5512**, faixa [1.0589; 1.9263], deriva **1.4123 → 1.6872** entre as metades (corte em p=569, a fronteira da verificação exata de C-076), e **ω(P₁₂₀₁)=13** (não ~8.3). O rótulo *consistente com ω=O(log p)* é **falso por citação**: ω(P_p) ≥ n(p) (segmento inicial é clique, 0 violações em 116 primos) e Graham–Ringrose (1990) dá n(p)=Ω(log p·log log log p) para infinitos p ⟹ ω/log p ilimitado. Sobrevive intacta a conjectura ω = O(polylog p). Fonte: `research/evidencias/externas/MED-C081-omega-exato-ate-1493.md`; regenerável em 2.2s por `research/evidencias/omega-paley-exato.c`",
       "retraction": null,
       "source": "obsidian"
     },
@@ -1077,7 +1074,7 @@
     },
     {
       "id": "C-073",
-      "text": "Densidade squarefree de trinomiais (D=3) converge a zero de forma sub-exponencial rápida $O(N^{-1.5})$: $41.6\\% \\to 1.5\\%$ em 12 escalas monotônicas",
+      "text": "Densidade squarefree de trinomiais (D=3) converge a zero de forma sub-exponencial rápida $O(N^{-1.44})$: $41.6\\% \\to 1.53\\%$ em 12 escalas monotônicas",
       "status": "confirmed",
       "frontier": "F-08",
       "date": "26/mai",
@@ -1246,7 +1243,7 @@
       "reason": "Variância trivial O(X/ln X), não sinal GRH",
       "date": "17/mai",
       "evidence": "C-012, m2_generic_run.cpp",
-      "claimId": null
+      "claimId": "C-012"
     },
     {
       "id": "R-10",
@@ -1294,6 +1291,7 @@
       ]
     }
   ],
+  "external_orphans": [],
   "connections": [],
   "next_steps": [],
   "completed": [],

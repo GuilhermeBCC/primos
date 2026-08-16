@@ -1,0 +1,20 @@
+---
+id: research.historico.oportunidades-op-129-a-celula-de-c-108-credita-ao-shuffle-secao-27-uma-confirmaca
+tipo_documento: operacao.historico_arquivo
+estado_documental: ativo
+autoria: Guilherme Farias Lima
+alvo: research/oportunidades/OP-129-a-celula-de-c-108-credita-ao-shuffle-secao-27-uma-confirmaca.md
+criado_em: 2026-08-16
+atualizado_em: 2026-08-16
+---
+
+# Histórico — OP-129-a-celula-de-c-108-credita-ao-shuffle-secao-27-uma-confirmaca.md
+
+Append-only. Protocolo: `research/governanca/protocolos/historico-de-arquivo.md`.
+
+## Entradas
+
+| # | data | papel | origem | tipo_mudanca | motivo | digest_depois |
+|--:|------|-------|--------|--------------|--------|---------------|
+| 1 | 2026-08-16 | sistema | T-043 proposta do executor (agente-3), confirmada por agente-2 (revisor-critico) | criacao | achado em T-043 proposta do executor (agente-3), confirmada por agente-2 (revisor-critico): a celula de C-108 credita ao shuffle secao 27 uma confirmacao de invariancia que o shuffle nao produz | b6098a1092b8 |
+| 2 | 2026-08-16 | revisor-critico | T-043 (agente-2, revisor-critico) | extensao | corpo preenchido por quem confirmou a proposta: oportunidade falseavel, por que vale, custo, criterio de morte e busca de duplicata | 865bc9cada3d |

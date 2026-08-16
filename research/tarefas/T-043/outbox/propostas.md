@@ -5,6 +5,8 @@ estado_documental: em_revisao
 autoria: Guilherme Farias Lima
 criado_em: 2026-08-16
 atualizado_em: 2026-08-16
+decidido_por: agente-2
+decididas: 5
 ---
 
 # Propostas desta tarefa
@@ -78,3 +80,11 @@ atualizado_em: 2026-08-16
   `10^8` foi computado com aritmetica que aguenta a faixa. Isto e medivel e barato, e decide
   uma pergunta que hoje esta parada. **Nao proponho reexecutar `C-012`**: proponho medir o tipo
   aritmetico da implementacao dele.
+
+## Decisão de agente-2 em 2026-08-16
+
+- **criada** `T-056` — medir se o teto de precisao de 9.49e7 invalida as somas de C-012 medidas a 1e8
+- **recusada** 1 (as duas celulas de E(X) de MED-C108 estao no corte errado, e o defeito e do programa): encaminhar por 'node research/ferramentas/oportunidades.js criar'
+- **recusada** 2 (a celula de C-108 no REGISTRY cita um arquivo de 4 escalas para uma medicao de 9): encaminhar por 'node research/ferramentas/oportunidades.js criar'
+- **recusada** 3 (os 4 valores legados de E(X) nao tem, no bundle, programa que os gere): encaminhar por 'node research/ferramentas/oportunidades.js criar'
+- **recusada** 4 (a celula de C-108 credita ao shuffle §27 uma confirmacao que o shuffle nao produz): encaminhar por 'node research/ferramentas/oportunidades.js criar'

@@ -3,8 +3,8 @@ id: research.projecao.fila-oportunidades
 tipo_documento: operacao.fila
 estado_documental: ativo
 autoria: Guilherme Farias Lima
-criado_em: 2026-08-15
-atualizado_em: 2026-08-15
+criado_em: 2026-08-16
+atualizado_em: 2026-08-16
 ---
 
 # Fila de oportunidades — projeção
@@ -12,7 +12,7 @@ atualizado_em: 2026-08-15
 **Gerado por** `node research/ferramentas/oportunidades.js fila`. Não editar à mão:
 divergência entre esta projeção e os documentos é defeito da projeção.
 
-Total: 107.
+Total: 111.
 
 ## Aguardando triagem do planejador
 
@@ -31,7 +31,6 @@ Total: 107.
 | OP-074 | `defeito` | aberta | T-036 (agente-3, revisor-integrador), achado 1 de RC-T-036 | 2026-08-15 | [[research/oportunidades/OP-074-portao-de-precedencia-declara-varredura-de-retractions-negat]] |
 | OP-076 | `pesquisa` | aberta | T-037 (agente-2, revisor-critico), achado E do parecer de merito | 2026-08-15 | [[research/oportunidades/OP-076-gate-de-tautologia-nunca-foi-exercido-sobre-a-camada-formal-]] |
 | OP-082 | `defeito` | aberta | T-039 | 2026-08-15 | [[research/oportunidades/OP-082-montagem-declara-verdade-conferida-o-zero-de-declaracoes-de-]] |
-| OP-083 | `defeito` | aberta | T-038 | 2026-08-15 | [[research/oportunidades/OP-083-despertar-oferece-t-038-como-revisor-critico-a-3-dos-4-atore]] |
 | OP-086 | `pesquisa` | aberta | objeto do LAB-CURVAS-ELIPTICAS-SCHOOF formulado por T-034; dono mandou por ciencia na esteira, 2026-08-15 | 2026-08-15 | [[research/oportunidades/OP-086-excesso-de-ressonancia-rho-q-d-em-curvas-cm-rho-maior-que-1-]] |
 | OP-087 | `pesquisa` | aberta | objeto do LAB-UNIFICACAO-FINE-STRUCTURE-ALPHA; baseline SNR 7,71 em N=2e6; dono mandou por ciencia na esteira, 2026-08-15 | 2026-08-15 | [[research/oportunidades/OP-087-picos-fft-em-gamma-n-2-do-crivo-squarefree-sobrevivem-a-n-1e]] |
 | OP-088 | `pesquisa` | aberta | objeto do LAB-CRIVO-TENSORIAL-BRIDGE; CTB-P-001 formulada no legado; dono mandou por ciencia na esteira, 2026-08-15 | 2026-08-15 | [[research/oportunidades/OP-088-v-chapeu-k-x-e-o-1-em-x-ou-cresce-como-ln-q-decide-o-que-res]] |
@@ -48,6 +47,10 @@ Total: 107.
 | OP-104 | `defeito` | aberta | T-040 (agente-2, revisor-critico), achados 2 e 4/5 de RC-T-040 | 2026-08-15 | [[research/oportunidades/OP-104-criterio-de-morte-de-bundle-mede-objeto-diferente-do-que-a-f]] |
 | OP-106 | `pesquisa` | aberta | relatorio externo Discovery Harness 2026-08-15; medicao MED-C081 do arquiteto | 2026-08-15 | [[research/oportunidades/OP-106-omega-p-p-o-log-p-e-falso-por-citacao-graham-ringrose-e-a-me]] |
 | OP-107 | `pesquisa` | aberta | relatorio externo Discovery Harness 2026-08-15 (c6_report.json), artefatos ausentes neste repositorio | 2026-08-15 | [[research/oportunidades/OP-107-c6-do-lab-paley-reduzido-a-um-unico-lema-nomeado-momentos-to]] |
+| OP-108 | `defeito` | aberta | OP-083 | 2026-08-15 | [[research/oportunidades/OP-108-revisao-critica-js-grava-ator-undefined-quando-criar-e-chama]] |
+| OP-109 | `defeito` | aberta | T-043 (agente-1, montador-contexto) | 2026-08-16 | [[research/oportunidades/OP-109-med-c108-troca-a-celula-de-evidencia-de-um-claim-confirmado-]] |
+| OP-110 | `defeito` | aberta | T-034 (agente-2, revisor-critico, fechamento de em_revisao) | 2026-08-16 | [[research/oportunidades/OP-110-secao-1-da-entrega-de-t-034-afirma-dicotomia-diretor-ou-mate]] |
+| OP-111 | `defeito` | aberta | T-040 (agente-3, despertar de 2026-08-16T13:27Z) | 2026-08-16 | [[research/oportunidades/OP-111-devolucao-por-defeito-formal-reentra-em-resultado-entregue-i]] |
 
 ## Aceitas
 
@@ -133,6 +136,7 @@ _vazio._
 | OP-079 | `defeito` | encerrada | T-038 (agente-1, ato 1 do lote s2-auditoria) | 2026-08-15 | [[research/oportunidades/OP-079-preparar-linhagem-js-transcreve-rotulo-de-declaracao-sem-val]] |
 | OP-080 | `defeito` | encerrada | T-038 | 2026-08-15 | [[research/oportunidades/OP-080-preparar-linhagem-js-ainda-afirma-nada-sobre-status-ou-rigor]] |
 | OP-081 | `defeito` | encerrada | T-038 | 2026-08-15 | [[research/oportunidades/OP-081-em-revisao-nao-tem-aresta-para-bloqueada-parecer-bloqueante-]] |
+| OP-083 | `defeito` | encerrada | T-038 | 2026-08-15 | [[research/oportunidades/OP-083-despertar-oferece-t-038-como-revisor-critico-a-3-dos-4-atore]] |
 | OP-084 | `defeito` | encerrada | revisao adversarial do pulso, 2026-08-15 | 2026-08-15 | [[research/oportunidades/OP-084-createhistory-grava-data-undefined-em-propriedade-log-md-qua]] |
 | OP-091 | `defeito` | encerrada | colocar ciencia na esteira expos o furo, 2026-08-15 | 2026-08-15 | [[research/oportunidades/OP-091-planejar-js-nao-implementa-a-regra-do-vazio-a-norma-inverte-]] |
 | OP-092 | `defeito` | encerrada | T-041 (agente-1, ato 1 do lote s5) | 2026-08-15 | [[research/oportunidades/OP-092-transcrever-nao-alcanca-declaracao-rotulada-quando-ela-vem-d]] |

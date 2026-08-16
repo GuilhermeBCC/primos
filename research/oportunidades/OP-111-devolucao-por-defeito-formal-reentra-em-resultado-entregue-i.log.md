@@ -1,0 +1,20 @@
+---
+id: research.historico.oportunidades-op-111-devolucao-por-defeito-formal-reentra-em-resultado-entregue-i
+tipo_documento: operacao.historico_arquivo
+estado_documental: ativo
+autoria: Guilherme Farias Lima
+alvo: research/oportunidades/OP-111-devolucao-por-defeito-formal-reentra-em-resultado-entregue-i.md
+criado_em: 2026-08-16
+atualizado_em: 2026-08-16
+---
+
+# Histórico — OP-111-devolucao-por-defeito-formal-reentra-em-resultado-entregue-i.md
+
+Append-only. Protocolo: `research/governanca/protocolos/historico-de-arquivo.md`.
+
+## Entradas
+
+| # | data | papel | origem | tipo_mudanca | motivo | digest_depois |
+|--:|------|-------|--------|--------------|--------|---------------|
+| 1 | 2026-08-16 | sistema | T-040 (agente-3, despertar de 2026-08-16T13:27Z) | criacao | achado em T-040 (agente-3, despertar de 2026-08-16T13:27Z): devolucao por defeito formal reentra em resultado_entregue indistinguivel de entrega nova: os consertos de texto de T-040 seguem inexecutados 11h37 depois e o despertar reofereceu a tarefa como revisor-critico ao MESMO ator que a devolveu como integrador | 262dd33e16f0 |
+| 2 | 2026-08-16 | revisor-critico | T-040 (agente-3) | extensao | corpo preenchido pelo mesmo ato que criou a oportunidade: medicoes de T-040 (eventos 000004/000010/000011, mtimes da outbox, resultado.md:115, auditoria:103), rastreio no codigo (despertar.js:273/280/286, tarefas.js:306-311), criterio de morte, busca de duplicata contra OP-030/037/077/083/096/102 e o limite conhecido de nao ter medido os outros atores | 605f91355b6d |

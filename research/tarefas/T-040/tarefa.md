@@ -4,14 +4,14 @@ tipo_documento: operacao.tarefa
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tarefa_id: T-040
-estado_operacional: resultado_entregue
+estado_operacional: bloqueada
 papel: montador-contexto
 lab: LAB-SATO-TATE-VERTICAL-CLIQUES
 classe: migracao
 prioridade: 5
 isencao_criterio_de_morte: transcricao verbatim: a correcao e o digest da origem conferir na integracao, nao uma medicao que possa falsear hipotese
 criado_em: 2026-08-14T22:51:58.899Z
-atualizado_em: 2026-08-16T01:50:17.367Z
+atualizado_em: 2026-08-16T13:32:13.355Z
 ---
 
 # T-040 — Migrar sato_tate_vertical_cliques - lote s4 (filha de T-001, OP-016)

@@ -12,7 +12,7 @@ atualizado_em: 2026-08-16
 **Gerado por** `node research/ferramentas/oportunidades.js fila`. Não editar à mão:
 divergência entre esta projeção e os documentos é defeito da projeção.
 
-Total: 111.
+Total: 112.
 
 ## Aguardando triagem do planejador
 
@@ -51,6 +51,7 @@ Total: 111.
 | OP-109 | `defeito` | aberta | T-043 (agente-1, montador-contexto) | 2026-08-16 | [[research/oportunidades/OP-109-med-c108-troca-a-celula-de-evidencia-de-um-claim-confirmado-]] |
 | OP-110 | `defeito` | aberta | T-034 (agente-2, revisor-critico, fechamento de em_revisao) | 2026-08-16 | [[research/oportunidades/OP-110-secao-1-da-entrega-de-t-034-afirma-dicotomia-diretor-ou-mate]] |
 | OP-111 | `defeito` | aberta | T-040 (agente-3, despertar de 2026-08-16T13:27Z) | 2026-08-16 | [[research/oportunidades/OP-111-devolucao-por-defeito-formal-reentra-em-resultado-entregue-i]] |
+| OP-112 | `defeito` | aberta | T-034 (agente-2, revisor-critico, despertar de 2026-08-16T13:27Z) | 2026-08-16 | [[research/oportunidades/OP-112-duas-agendas-concorrentes-leem-o-mesmo-resultado-entregue-e-]] |
 
 ## Aceitas
 

@@ -4,7 +4,7 @@ tipo_documento: investigacao.oportunidade
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: registro
-estado: aceita
+estado: em_tarefa
 origem: relatorio externo Discovery Harness 2026-08-15 trazido pelo dono; regeneracao local pelo arquiteto
 papel_alvo: planejador
 criado_em: 2026-08-15
@@ -114,6 +114,12 @@ do uso (§Por que vale).
 empírica pela exata, e registrar como claim vivo `ω(P_p) = O(polylog p)`. O rito de
 `AGENTS.md §2.5` vale integralmente: a nota `⚠️` já posta na fonte é sinalização de `§2.4` e
 **não** é a retratação.
+
+**Tarefa derivada: `T-052`** — criada em 2026-08-15 por ordem direta do dono, classe
+`plataforma`, **prioridade 0**, furando o teto de 12 tarefas vivas. O planejador havia
+colocado esta oportunidade em 29º de 29 candidatas com 0 vagas: `registro` é a última classe
+de triagem, e a fila estava cheia. O dono decidiu que uma correção de registro já medida não
+espera atrás de 21 itens de pesquisa e defeito. Precedente da mesma forma: `T-050`.
 
 **O que o dono decidiu não fazer:** escrever a `R-14` por assinatura própria, sem parecer de
 mérito. A opção foi oferecida e recusada — o portão vale para ele também.

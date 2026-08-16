@@ -57,7 +57,6 @@ Total: 112.
 
 | ID | tipo | estado | origem | criada | documento |
 |:--:|:----:|:------:|--------|:------:|-----------|
-| OP-105 | `registro` | aceita | relatorio externo Discovery Harness 2026-08-15 trazido pelo dono; regeneracao local pelo arquiteto | 2026-08-15 | [[research/oportunidades/OP-105-c-081-registra-1-17-como-medida-de-95-primos-mas-o-valor-vem]] |
 | OP-003 | `registro` | em_tarefa | inventario sato_tate, 05/ago | 2026-08-10 | [[research/oportunidades/OP-003-duas-causas-distintas-para-o-mesmo-sobreajuste-de-w3]] |
 | OP-004 | `defeito` | em_tarefa | inventario sato_tate, 05/ago | 2026-08-10 | [[research/oportunidades/OP-004-detector-de-tautologia-nao-avalia-p-nao-primo]] |
 | OP-007 | `registro` | em_tarefa | auditoria de claims lote 1, 10/ago | 2026-08-10 | [[research/oportunidades/OP-007-c-020-confirmado-no-registro-sem-evidencia-que-sustente-qual]] |
@@ -79,6 +78,7 @@ Total: 112.
 | OP-056 | `defeito` | em_tarefa | revisao do sistema de papeis, 2026-08-14 | 2026-08-14 | [[research/oportunidades/OP-056-labs-js-encerrar-nao-exige-segundo-ator-quem-dirige-o-lab-ap]] |
 | OP-057 | `defeito` | em_tarefa | OP-033, metade que sobreviveu a refutacao de datas (OP-038) | 2026-08-14 | [[research/oportunidades/OP-057-linha-101-do-registry-cita-como-evidencia-o-achado-que-inval]] |
 | OP-085 | `pesquisa` | em_tarefa | estado do lab sato-tate-vertical-cliques; SCHEDULER legado S1-311 READY; dono mandou por ciencia na esteira, 2026-08-15 | 2026-08-15 | [[research/oportunidades/OP-085-escada-de-paley-item-s1-311-graus-e-caudas-de-j-p-com-gate-c]] |
+| OP-105 | `registro` | em_tarefa | relatorio externo Discovery Harness 2026-08-15 trazido pelo dono; regeneracao local pelo arquiteto | 2026-08-15 | [[research/oportunidades/OP-105-c-081-registra-1-17-como-medida-de-95-primos-mas-o-valor-vem]] |
 
 ## Recusadas
 

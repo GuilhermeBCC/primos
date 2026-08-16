@@ -20,3 +20,4 @@ Append-only. Protocolo: `research/governanca/protocolos/historico-de-arquivo.md`
 | 2 | 2026-08-15 | arquiteto | MED-C081-omega-exato-ate-1493 | extensao | corpo preenchido: medicao exata, precedencia verificada, criterio de morte e busca de duplicata | 704ded4bff90 |
 | 3 | 2026-08-15 | arquiteto | preflight | correcao | wikilinks de OP-105/106/107 reescritos em caminho completo, exigencia do validador de links | 16064980b057 |
 | 4 | 2026-08-15 | arquiteto | decisao do dono | reclassificacao | estado aberta -> aceita por decisao direta do dono em 2026-08-15, com criterio declarado; escopo da tarefa derivada e R-14 mais tabela exata | 616807df4a7c |
+| 5 | 2026-08-16 | arquiteto | T-052 | reclassificacao | aceita -> em_tarefa: T-052 criada por ordem direta do dono, prioridade 0, furando o teto de 12 vivas | a862eddf65c5 |

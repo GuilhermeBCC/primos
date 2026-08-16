@@ -23,7 +23,7 @@ from math import comb
 from pathlib import Path
 
 OUTBOX = Path(__file__).resolve().parents[1]
-ARQ = OUTBOX.parent / "arquivos" / "obsidian" / "labs" / "sato_tate_vertical_cliques"
+ARQ = OUTBOX.parent / "bundle" / "arquivos" / "obsidian" / "labs" / "sato_tate_vertical_cliques"
 RES = ARQ / "resultados"
 TAB = OUTBOX / "tabelas"
 

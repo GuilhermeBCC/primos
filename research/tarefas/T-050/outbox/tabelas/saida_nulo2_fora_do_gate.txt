@@ -1,0 +1,35 @@
+[NULO_2_FORA_DO_GATE] candidato T_9 sobre o estrato all-positive (negs=0)
+  T9coef = sum_{d=9..14} C(14,d) = 3473 = 23 * 151  (divisivel por 23: True)
+
+  p     tipo         N_all_positive  S(p)=N*T9coef   mod=p-5   residuo  fecha  massa
+  61    gate         0               0               56        0        SIM    vazia
+  73    gate         0               0               68        0        SIM    vazia
+  89    gate         0               0               84        0        SIM    vazia
+  97    gate         1680            5834640         92        0        SIM    real
+  101   fora-do-gate 0               0               96        0        SIM    vazia
+  109   fora-do-gate 1680            5834640         104       32       nao    real
+  113   fora-do-gate 2520            8751960         108       72       nao    real
+
+  primos fora do gate com massa all-positive real: [109, 113]
+  desses, quantos fecham: 0 -> []
+
+  MECANISMO do fechamento em p=97: mod=92=4*23; T9coef=3473=23*151 e N_all_positive(97)=1680=4*420. O 23 vem do coeficiente (constante em p) e o 4 vem da contagem (especifica de p=97).
+  LEITURA: nao e identidade formal em Z[p] -- e coincidencia aritmetica de um unico primo, refutada por p=109 e p=113, que tem massa real e NAO fecham.
+
+[BRACO_COMPOSTO_E_NEGATIVO] avaliabilidade declarada, nao simulada
+  Para os 11 fechamentos com coeficientes identicamente zero: a soma e 0 para
+  QUALQUER atribuicao de counts e QUALQUER p, inclusive composto e negativo.
+  Isso e o colapso de R-13 na forma mais completa possivel -- identidade em Z[p]
+  que nem depende de p.
+  Para T_9 sobre negs=0: S(p) contem N_all_positive(p), que NAO tem forma fechada
+  no bundle; o candidato nao e expressao polinomial em p, entao o braco composto/
+  negativo nao e formavel. NAO foi avaliado, e nao se afirma nada sobre ele.
+
+[ANOMALIA] N_all_positive por primo (todos == 1 mod 4)
+  p=61   p mod 8=5  p mod 32=29  N=0      heuristico |D4|/2^14 = 666.7
+  p=73   p mod 8=1  p mod 32=9   N=0      heuristico |D4|/2^14 = 1423.3
+  p=89   p mod 8=1  p mod 32=25  N=0      heuristico |D4|/2^14 = 3260.6
+  p=97   p mod 8=1  p mod 32=1   N=1680   heuristico |D4|/2^14 = 4663.4
+  p=101  p mod 8=5  p mod 32=5   N=0      heuristico |D4|/2^14 = 5514.2
+  p=109  p mod 8=5  p mod 32=13  N=1680   heuristico |D4|/2^14 = 7559.5
+  p=113  p mod 8=1  p mod 32=17  N=2520   heuristico |D4|/2^14 = 8773.0

@@ -13,7 +13,7 @@ import csv
 from pathlib import Path
 
 OUTBOX = Path(__file__).resolve().parents[1]
-ARQ = OUTBOX.parent / "arquivos" / "obsidian" / "labs" / "sato_tate_vertical_cliques"
+ARQ = OUTBOX.parent / "bundle" / "arquivos" / "obsidian" / "labs" / "sato_tate_vertical_cliques"
 RES = ARQ / "resultados"
 CTRL = OUTBOX / "tabelas" / "reenumera_counts_controle.csv"
 
@@ -38,6 +38,10 @@ def main() -> int:
             if not line or line.startswith("#") or line.startswith("p,zeros"):
                 continue
             p, z, n, c = (int(x) for x in line.split(","))
+            # o controle tambem enumera 101/109/113 para o nulo 2; a conferencia
+            # contra as tabelas congeladas so cabe nos quatro primos do gate
+            if p not in (61, 73, 89, 97):
+                continue
             controle[(p, z, n)] = c
 
     chaves = sorted(set(congelado) | set(controle))

@@ -236,7 +236,15 @@ oportunidade, não bloqueio:
 `prova-contexto`, `tautolog`, `polinomio puro` e `padrao estrutural` em
 `research/oportunidades/*.md`. Os itens 2 e 4 não viram oportunidade nova: 2 está coberto em
 substância por `OP-095` (que já mediu s5) e a correção da tabela pertence a `OP-016`, encerrada;
-4 é a mesma causa do item 5 e foi dobrado nele. Abri **três**: os itens 1, 3 e 5.
+4 é a mesma causa do item 5 e foi dobrado nele. Abri **três**, com `papel_alvo` declarado para
+que a rota não dependa de alguém colar o achado num prompt (`DESPERTAR` §2):
+
+- **`OP-102`** → `revisor-integrador` — a divisão `sim`/`talvez` de `sato-s4` não segue a
+  assinatura que declara seguir (item 1);
+- **`OP-103`** → `montador-contexto` — a premissa textual do conserto de `OP-095` é falsa quando
+  `propriedade.md` também é fonte resolvida (item 3);
+- **`OP-104`** → `planejador` — contrato e portão medem objetos diferentes por um fator de ~3
+  (itens 4 e 5).
 
 ## Menor conserto
 

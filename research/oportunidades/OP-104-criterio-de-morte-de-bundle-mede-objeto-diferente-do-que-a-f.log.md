@@ -17,3 +17,4 @@ Append-only. Protocolo: `research/governanca/protocolos/historico-de-arquivo.md`
 | # | data | papel | origem | tipo_mudanca | motivo | digest_depois |
 |--:|------|-------|--------|--------------|--------|---------------|
 | 1 | 2026-08-15 | sistema | T-040 (agente-2, revisor-critico), achados 2 e 4/5 de RC-T-040 | criacao | achado em T-040 (agente-2, revisor-critico), achados 2 e 4/5 de RC-T-040: criterio de morte de bundle mede objeto diferente do que a ferramenta compara ao teto: tarefa.md define corpo sim mais lista (247 KB, 25%) e montar-contexto.js compara 707 KB (71%), fator de 3 entre contrato e portao | 094f8f42808f |
+| 2 | 2026-08-15 | revisor-critico | T-040 (agente-2), RC-T-040 | correcao | corpo preenchido no mesmo ato da criacao: oportunidade, por que vale, custo, criterio de morte e busca de duplicata medidos em T-040 | 052d629483f9 |

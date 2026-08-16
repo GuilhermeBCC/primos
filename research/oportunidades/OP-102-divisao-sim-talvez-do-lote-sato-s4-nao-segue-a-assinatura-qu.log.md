@@ -17,3 +17,4 @@ Append-only. Protocolo: `research/governanca/protocolos/historico-de-arquivo.md`
 | # | data | papel | origem | tipo_mudanca | motivo | digest_depois |
 |--:|------|-------|--------|--------------|--------|---------------|
 | 1 | 2026-08-15 | sistema | T-040 (agente-2, revisor-critico), achado 1 de RC-T-040 | criacao | achado em T-040 (agente-2, revisor-critico), achado 1 de RC-T-040: divisao sim/talvez do lote sato-s4 nao segue a assinatura que declara seguir: bloco_quadratico_total fecha em (p-4)(p-5)(234-52p), polinomio puro em p, e foi migrado, enquanto tres irmaos de familia ficaram em talvez pelo mesmo padrao | 54223c7c2e17 |
+| 2 | 2026-08-15 | revisor-critico | T-040 (agente-2), RC-T-040 | correcao | corpo preenchido no mesmo ato da criacao: oportunidade, por que vale, custo, criterio de morte e busca de duplicata medidos em T-040 | 8de22538ebba |

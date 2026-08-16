@@ -17,3 +17,4 @@ Append-only. Protocolo: `research/governanca/protocolos/historico-de-arquivo.md`
 | # | data | papel | origem | tipo_mudanca | motivo | digest_depois |
 |--:|------|-------|--------|--------------|--------|---------------|
 | 1 | 2026-08-15 | sistema | T-040 (agente-2, revisor-critico), achado 2 de RC-T-040 | criacao | achado em T-040 (agente-2, revisor-critico), achado 2 de RC-T-040: comentario do conserto de OP-095 afirma que propriedade.md nunca vai para arquivos do bundle, e em T-040 ele esta congelado em bundle/arquivos com 144.039 B e listado como fonte resolvida em prova-contexto.md linha 40 | 135dd1f30891 |
+| 2 | 2026-08-15 | revisor-critico | T-040 (agente-2), RC-T-040 | correcao | corpo preenchido no mesmo ato da criacao: oportunidade, por que vale, custo, criterio de morte e busca de duplicata medidos em T-040 | 79e17824ffb9 |

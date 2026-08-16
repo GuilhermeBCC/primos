@@ -1,0 +1,19 @@
+---
+id: research.historico.oportunidades-op-104-criterio-de-morte-de-bundle-mede-objeto-diferente-do-que-a-f
+tipo_documento: operacao.historico_arquivo
+estado_documental: ativo
+autoria: Guilherme Farias Lima
+alvo: research/oportunidades/OP-104-criterio-de-morte-de-bundle-mede-objeto-diferente-do-que-a-f.md
+criado_em: 2026-08-15
+atualizado_em: 2026-08-15
+---
+
+# Histórico — OP-104-criterio-de-morte-de-bundle-mede-objeto-diferente-do-que-a-f.md
+
+Append-only. Protocolo: `research/governanca/protocolos/historico-de-arquivo.md`.
+
+## Entradas
+
+| # | data | papel | origem | tipo_mudanca | motivo | digest_depois |
+|--:|------|-------|--------|--------------|--------|---------------|
+| 1 | 2026-08-15 | sistema | T-040 (agente-2, revisor-critico), achados 2 e 4/5 de RC-T-040 | criacao | achado em T-040 (agente-2, revisor-critico), achados 2 e 4/5 de RC-T-040: criterio de morte de bundle mede objeto diferente do que a ferramenta compara ao teto: tarefa.md define corpo sim mais lista (247 KB, 25%) e montar-contexto.js compara 707 KB (71%), fator de 3 entre contrato e portao | 094f8f42808f |

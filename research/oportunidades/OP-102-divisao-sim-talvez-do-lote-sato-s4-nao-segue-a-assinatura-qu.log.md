@@ -1,0 +1,19 @@
+---
+id: research.historico.oportunidades-op-102-divisao-sim-talvez-do-lote-sato-s4-nao-segue-a-assinatura-qu
+tipo_documento: operacao.historico_arquivo
+estado_documental: ativo
+autoria: Guilherme Farias Lima
+alvo: research/oportunidades/OP-102-divisao-sim-talvez-do-lote-sato-s4-nao-segue-a-assinatura-qu.md
+criado_em: 2026-08-15
+atualizado_em: 2026-08-15
+---
+
+# Histórico — OP-102-divisao-sim-talvez-do-lote-sato-s4-nao-segue-a-assinatura-qu.md
+
+Append-only. Protocolo: `research/governanca/protocolos/historico-de-arquivo.md`.
+
+## Entradas
+
+| # | data | papel | origem | tipo_mudanca | motivo | digest_depois |
+|--:|------|-------|--------|--------------|--------|---------------|
+| 1 | 2026-08-15 | sistema | T-040 (agente-2, revisor-critico), achado 1 de RC-T-040 | criacao | achado em T-040 (agente-2, revisor-critico), achado 1 de RC-T-040: divisao sim/talvez do lote sato-s4 nao segue a assinatura que declara seguir: bloco_quadratico_total fecha em (p-4)(p-5)(234-52p), polinomio puro em p, e foi migrado, enquanto tres irmaos de familia ficaram em talvez pelo mesmo padrao | 54223c7c2e17 |

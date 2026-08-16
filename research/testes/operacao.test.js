@@ -1330,3 +1330,45 @@ test("muro: nao esconde a fila servivel, E chega ao diretor quando nao ha o que 
     fs.rmSync(raiz, { recursive: true, force: true });
   }
 });
+
+test("regra do vazio: pesquisa com artefato passa a frente do defeito de rastreabilidade, e o bloqueante nao sai da frente", () => {
+  const { CLASSE, classeDeTriagem, ordemEfetiva } = require("../ferramentas/planejar.js");
+  const { regraDoVazio } = require("../ferramentas/retrospectiva.js");
+
+  // As cinco classes da secao 4 do papel do planejador, com os sinais MECANICOS que as
+  // separam: entidade com parecer bloqueante aberto (classe 1) e caminho que resolve em
+  // disco (classe 3). Antes disto o codigo ordenava por tres baldes de `tipo`, e em
+  // 2026-08-15 a triagem encheu as vagas com defeitos enquanto 5 pesquisas com artefato
+  // pronto ficavam atras de 11 defeitos de rastreabilidade (OP-091).
+  const bloqueados = new Set(["C-020"]);
+  const comBloqueio = { tipo: "defeito", titulo: "algo sobre C-020", oportunidade: "cita C-020" };
+  const semBloqueio = { tipo: "defeito", titulo: "numero sem fonte", oportunidade: "citacao que nao alcanca" };
+  const comArtefato = { tipo: "pesquisa", titulo: "medir", oportunidade: "roda research/ferramentas/planejar.js" };
+  const semArtefato = { tipo: "pesquisa", titulo: "medir", oportunidade: "precisa produzir o dado antes" };
+  const registro = { tipo: "registro", titulo: "anotar" };
+
+  assert.equal(classeDeTriagem(comBloqueio, bloqueados), CLASSE.DEFEITO_BLOQUEIA);
+  assert.equal(classeDeTriagem(semBloqueio, bloqueados), CLASSE.DEFEITO_RASTREABILIDADE);
+  assert.equal(classeDeTriagem(comArtefato, bloqueados), CLASSE.PESQUISA_COM_ARTEFATO);
+  assert.equal(classeDeTriagem(semArtefato, bloqueados), CLASSE.PESQUISA_SEM_ARTEFATO);
+  assert.equal(classeDeTriagem(registro, bloqueados), CLASSE.REGISTRO);
+
+  // Fora de vigor, a ordem e a enumeracao do papel, sem troca.
+  for (const c of Object.values(CLASSE)) assert.equal(ordemEfetiva(c, false), c);
+
+  // Em vigor, 2 e 3 trocam — e SO elas.
+  assert.ok(ordemEfetiva(CLASSE.PESQUISA_COM_ARTEFATO, true) < ordemEfetiva(CLASSE.DEFEITO_RASTREABILIDADE, true));
+  assert.equal(ordemEfetiva(CLASSE.DEFEITO_BLOQUEIA, true), CLASSE.DEFEITO_BLOQUEIA);
+  assert.equal(ordemEfetiva(CLASSE.PESQUISA_SEM_ARTEFATO, true), CLASSE.PESQUISA_SEM_ARTEFATO);
+  assert.equal(ordemEfetiva(CLASSE.REGISTRO, true), CLASSE.REGISTRO);
+  // A classe 1 continua primeiro mesmo em vigor: "pesquisa sobre base contestada nao e
+  // pesquisa valida" e frase do proprio protocolo, nao escolha desta implementacao.
+  assert.ok(ordemEfetiva(CLASSE.DEFEITO_BLOQUEIA, true) < ordemEfetiva(CLASSE.PESQUISA_COM_ARTEFATO, true));
+
+  // Em vigor exige DOIS pulsos medidos e consecutivos com zero: inverter a ordem por falta
+  // de dado seria a mesma falha que a regra existe para acusar.
+  const v = regraDoVazio();
+  assert.equal(typeof v.emVigor, "boolean");
+  assert.ok(Array.isArray(v.pulsos));
+  if (v.pulsos.length < 2) assert.equal(v.emVigor, false);
+});

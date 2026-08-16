@@ -48,6 +48,55 @@ const VIVAS = new Set(["criada", "contexto_pendente", "montando_contexto", "cont
 // papel; mudar aqui sem mudar la deixa a norma mentindo sobre o comportamento.
 const PRIORIDADE_TIPO = { defeito: 0, pesquisa: 1, registro: 2 };
 
+// A secao 4 do papel enumera CINCO classes; este arquivo ordenava por tres, e a aproximacao
+// tinha consequencia medida. Em 2026-08-15, com o pulso em zero, a triagem encheu as vagas
+// com defeitos enquanto 5 oportunidades de pesquisa COM ARTEFATO PRONTO ficavam atras de 11
+// defeitos de rastreabilidade (OP-091). `PRIORIDADE_TIPO` fica exportada por compatibilidade
+// e para o teste que compara norma e codigo, mas quem ordena agora e `classeDeTriagem`.
+const CLASSE = {
+  DEFEITO_BLOQUEIA: 1,
+  DEFEITO_RASTREABILIDADE: 2,
+  PESQUISA_COM_ARTEFATO: 3,
+  PESQUISA_SEM_ARTEFATO: 4,
+  REGISTRO: 5,
+};
+
+// "Defeito que bloqueia" e, nas palavras do papel, "parecer critico aberto contra entidade".
+// Isso e mecanico: a oportunidade nomeia entidade que esta no mapa de bloqueios. Classificar
+// por `classe_defeito` seria adivinhar — aquela taxonomia descreve o TIPO do defeito, nao se
+// ha trabalho a jusante se apoiando no que esta contestado.
+const RX_ENTIDADE = /\b([CTRF]-\d{2,3})\b/g;
+
+// "Artefato pronto" e, no papel, "a pergunta existe e o dado existe". Proxy mecanico: a
+// oportunidade cita caminho que RESOLVE em disco. E proxy declarado, nao definicao — citar
+// script existente nao garante que o dado esteja produzido. Erra para o lado de promover
+// pesquisa, que e o lado certo de errar quando a regra do vazio esta em vigor.
+const RX_CAMINHO = /[a-zA-Z0-9_.-]+(?:\/[a-zA-Z0-9_.-]+)+\.(?:js|md|py|cpp|json|jsonl)/g;
+
+const textoDe = (op) => [op.titulo, op.oportunidade, op.porque, op.custo, op.morte].filter(Boolean).join("\n");
+
+function classeDeTriagem(op, bloqueados) {
+  if (op.tipo === "registro") return CLASSE.REGISTRO;
+  const texto = textoDe(op);
+  if (op.tipo === "pesquisa") {
+    const citados = [...new Set([...texto.matchAll(RX_CAMINHO)].map((m) => m[0]))];
+    return citados.some((c) => fs.existsSync(path.join(PROJECT_ROOT, c)))
+      ? CLASSE.PESQUISA_COM_ARTEFATO
+      : CLASSE.PESQUISA_SEM_ARTEFATO;
+  }
+  const entidades = [...new Set([...texto.matchAll(RX_ENTIDADE)].map((m) => m[1]))];
+  return entidades.some((e) => bloqueados.has(e)) ? CLASSE.DEFEITO_BLOQUEIA : CLASSE.DEFEITO_RASTREABILIDADE;
+}
+
+// A regra do vazio troca 2 e 3, e SO essas duas. A classe 1 continua primeiro, e a frase e do
+// proprio protocolo: "pesquisa sobre base contestada nao e pesquisa valida".
+function ordemEfetiva(classe, vazioEmVigor) {
+  if (!vazioEmVigor) return classe;
+  if (classe === CLASSE.DEFEITO_RASTREABILIDADE) return CLASSE.PESQUISA_COM_ARTEFATO;
+  if (classe === CLASSE.PESQUISA_COM_ARTEFATO) return CLASSE.DEFEITO_RASTREABILIDADE;
+  return classe;
+}
+
 // Traducao da ordem de triagem para a prioridade de ATENDIMENTO da tarefa. Sao escalas
 // diferentes: a de cima decide o que vira tarefa, esta decide quando a tarefa e servida.
 // Espalhadas na faixa 0-9 de proposito, para caber o que o diretor coloca entre elas.
@@ -139,9 +188,18 @@ function planejar(options = {}) {
     if (recusas.length) { recusadas.push({ id: op.id, motivos: recusas }); continue; }
     candidatas.push(op);
   }
-  candidatas.sort((a, b) => (PRIORIDADE_TIPO[a.tipo] ?? 9) - (PRIORIDADE_TIPO[b.tipo] ?? 9) || a.id.localeCompare(b.id));
+  // `require` tardio: `despertar.js` ja importa este modulo, e `retrospectiva.js` importa
+  // aquele — carregar no topo fecharia o ciclo.
+  const { regraDoVazio } = require("./retrospectiva.js");
+  const { bloqueios } = require("./revisao-critica.js");
+  const vazio = regraDoVazio();
+  const bloqueados = new Set(bloqueios(PROJECT_ROOT).keys());
 
-  return { vagas, teto, vivas: vivas.length, cota_migracao: cota, migracao_viva: migracaoViva.length, excedente_migracao: excedenteMigracao, candidatas, recusadas };
+  for (const op of candidatas) op.classe_triagem = classeDeTriagem(op, bloqueados);
+  candidatas.sort((a, b) => ordemEfetiva(a.classe_triagem, vazio.emVigor) - ordemEfetiva(b.classe_triagem, vazio.emVigor)
+    || a.id.localeCompare(b.id));
+
+  return { vagas, teto, vivas: vivas.length, cota_migracao: cota, migracao_viva: migracaoViva.length, excedente_migracao: excedenteMigracao, regra_do_vazio: vazio, candidatas, recusadas };
 }
 
 // A criacao e um ato separado da triagem, e de proposito: `planejar` inspeciona sem mexer,
@@ -236,4 +294,4 @@ if (require.main === module) {
     .catch((e) => { console.error(`[PLANEJAR] ${e.message}`); process.exitCode = 1; });
 }
 
-module.exports = { PRIORIDADE_TAREFA, PRIORIDADE_TIPO, TETO_PADRAO, criar, lerOportunidades, planejar, triar };
+module.exports = { CLASSE, PRIORIDADE_TAREFA, PRIORIDADE_TIPO, TETO_PADRAO, classeDeTriagem, criar, lerOportunidades, ordemEfetiva, planejar, triar };

@@ -157,6 +157,39 @@ function pulsoAnterior(hoje) {
   return { data: datas.at(-1), hipoteses };
 }
 
+// A regra do vazio (`pulso-da-pesquisa.md` §3) tem consequencia AUTOMATICA na ordem de
+// escolha do planejador, entao precisa ser legivel de FORA deste modulo. Mora aqui, e nao em
+// `planejar.js`, porque quem sabe ler um pulso e quem os escreve: um segundo leitor do
+// marcador divergiria deste na primeira mudanca de formato. Foi exatamente o que aconteceu
+// em 2026-08-15 entre `historico.js` e a copia do parser dentro de `validar.js`.
+function ultimosPulsos(limite = 2) {
+  const dir = path.join(PROJECT_ROOT, "research", "projecoes");
+  if (!fs.existsSync(dir)) return [];
+  return fs.readdirSync(dir)
+    .map((n) => n.match(/^retrospectiva-(\d{4}-\d{2}-\d{2})\.md$/))
+    .filter(Boolean).map((x) => x[1]).sort()
+    .map((data) => {
+      let hipoteses = null;
+      try {
+        const marca = fs.readFileSync(path.join(dir, `retrospectiva-${data}.md`), "utf8")
+          .match(/<!-- pulso hipoteses_testadas=(\d+)/);
+        if (marca) hipoteses = Number(marca[1]);
+      } catch { /* projecao ilegivel: validar.js reporta */ }
+      return { data, hipoteses };
+    })
+    .filter((p) => p.hipoteses !== null)
+    .slice(-limite);
+}
+
+// Em vigor exige DOIS pulsos medidos e consecutivos com zero. Um pulso so nao basta, e
+// ausencia de pulso tampouco: a regra inverte a ordem de escolha do planejador, e inverter
+// por falta de dado seria a mesma falha que ela existe para acusar.
+function regraDoVazio() {
+  const pulsos = ultimosPulsos(2);
+  const emVigor = pulsos.length === 2 && pulsos.every((p) => p.hipoteses === 0);
+  return { emVigor, pulsos };
+}
+
 function medirPulso(root, tarefas, oportunidades, agora, hoje, bloqueados = new Set()) {
   const anterior = pulsoAnterior(hoje);
   // A data civil do projeto e -03:00 (metadata.js, FUSO_MINUTOS). Date.parse("YYYY-MM-DD")
@@ -563,4 +596,4 @@ if (require.main === module) {
   catch (e) { console.error(`[RETROSPECTIVA] ${e.message}`); process.exitCode = 1; }
 }
 
-module.exports = { LIMIARES, achados, emitir, medir, medirPulso, medirVazao, renderizar };
+module.exports = { LIMIARES, achados, emitir, medir, medirPulso, medirVazao, regraDoVazio, renderizar, ultimosPulsos };

@@ -3,8 +3,9 @@ id: OP-119
 tipo_documento: investigacao.oportunidade
 estado_documental: ativo
 autoria: Guilherme Farias Lima
-tipo: registro
-estado: aberta
+tipo: defeito
+classe_defeito: divergencia-nao-comparada
+estado: em_tarefa
 origem: adendo externo Discovery Harness 2026-08-16 (claim_c093.py) trazido pelo dono; contradicao interna e regeneracao local pelo arquiteto
 criado_em: 2026-08-16
 atualizado_em: 2026-08-16
@@ -13,6 +14,13 @@ atualizado_em: 2026-08-16
 # OP-119 — Rota 22 prova lim Omega(C(2n,n))/pi(n) = 3/2 mas o item 7 do proprio C-093 diz 2 ln 2, e a medicao confirma 2 ln 2: a metade assintotica da Rota 22 e falsa
 
 ## Oportunidade
+
+> **Reclassificada em 2026-08-16 (`registro` -> `defeito` / `divergencia-nao-comparada`).**
+> Nasceu tipada `registro` por analogia a `OP-105`. Errado: `registro` e, no papel do
+> planejador (secao 4, classe 5), *"anotar o que se sabe"*. Aqui ha dois valores
+> incompativeis para uma quantidade so, em documentos que nunca foram comparados — que e a
+> definicao literal de `divergencia-nao-comparada` no vocabulario de `oportunidades.js`.
+> A tipagem errada colocava a OP na ultima classe da fila.
 
 A Rota 22 (`obsidian/labs_archive/relacao_primo_quadrado_avancado/22_Rota_Teorema_Soma_Valoracoes_Central_Kummer.md`)
 enuncia com `Q.E.D.` que `lim Ω(C(2n,n))/π(n) = 3/2`, enquanto o item 7 do claim que ela
@@ -99,4 +107,4 @@ são deste repositório.
 
 ## Decisão
 
-<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+**Aceita pelo planejador em 2026-08-16.** Encaminhada para `T-054`.

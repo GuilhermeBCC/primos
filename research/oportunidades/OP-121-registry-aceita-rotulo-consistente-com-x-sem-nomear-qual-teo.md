@@ -4,7 +4,7 @@ tipo_documento: investigacao.oportunidade
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: registro
-estado: aberta
+estado: em_tarefa
 origem: secao 3 do relatorio externo Discovery Harness 2026-08-15/16 trazido pelo dono; assinatura confirmada em C-081 (OP-105/106) e C-093 (OP-119)
 criado_em: 2026-08-16
 atualizado_em: 2026-08-16
@@ -101,4 +101,4 @@ lido direto do repositório, então a limitação não se transfere. Se virar OP
 
 ## Decisão
 
-<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+**Aceita pelo planejador em 2026-08-16.** Encaminhada para `T-055`.

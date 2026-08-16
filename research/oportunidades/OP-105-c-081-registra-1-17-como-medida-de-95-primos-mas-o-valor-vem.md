@@ -32,8 +32,11 @@ exato (branch and bound com poda por coloração, não heurística) para todo `p
    aparece no arquivo;
 2. **O número existe, mas em outra amostra.** 1,17 é o padrão **P7** do `RESUMO.md`, isto é
    `C-078`, cuja evidência é `pattern_search.js` linha 147: `const PRIMES = [13,17,29,37,41]`.
-   Média exata desses cinco: **1,1741**. `C-081` reescreveu o valor como se fosse medida de
-   95 primos. Migração de escopo entre claims, sem nada que reconcilie a amostra;
+   **Script executado em 2026-08-16:** a tabela P7 imprime `ω₀/ln(p)` para esses cinco primos,
+   com a linha de `p=13` valendo literalmente **1,170** e a média das cinco valendo **1,1741**
+   — as duas leituras do 1,17 moram na mesma tabela de 5 primos. `C-081` reescreveu o valor
+   como se fosse medida de 95. Migração de escopo entre claims, sem nada que reconcilie a
+   amostra;
 3. **Sobre a amostra declarada o valor é outro, e não é constante:**
 
 | quantidade | registrado | exato |

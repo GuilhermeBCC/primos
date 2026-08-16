@@ -63,11 +63,28 @@ O 1,17 está em `RESUMO.md` §7, padrão **P7**, que é `C-078` — e a evidênc
 
     const PRIMES = [13, 17, 29, 37, 41];
 
-Média exata de `ω/ln p` nesses cinco primos: **1,1741**.
+**Os dois scripts foram executados, não só lidos** (2026-08-16).
 
-| p | 13 | 17 | 29 | 37 | 41 |
-|---|:--:|:--:|:--:|:--:|:--:|
-| `ω/ln p` | 1,1696 | 1,0589 | 1,1879 | 1,1078 | 1,3464 |
+`complexity_analysis.js` roda e nunca imprime 1,17: a única menção a `ω` e `log p` na saída é
+o bloco estático de análise teórica (*"ω ≈ ½·log₂(p) (conjectura…)"*, *"Cenário 2: ω = O(log
+p)"*). Não há tabela de razão.
+
+`pattern_search.js` roda e imprime, no bloco **P7**, exatamente esta tabela:
+
+| p | √p | ω₀ | ω₀/√p | ln(p) | **ω₀/ln(p)** |
+|---:|:--:|:--:|:--:|:--:|:--:|
+| 13 | 3.61 | 3 | 0.832 | 2.56 | **1.170** |
+| 17 | 4.12 | 3 | 0.728 | 2.83 | 1.059 |
+| 29 | 5.39 | 4 | 0.743 | 3.37 | 1.188 |
+| 37 | 6.08 | 4 | 0.658 | 3.61 | 1.108 |
+| 41 | 6.40 | 5 | 0.781 | 3.71 | 1.346 |
+
+Os `ω₀` impressos (3,3,4,4,5) batem com o `ω` exato desta medição nos cinco primos.
+
+**Duas leituras possíveis do 1,17, e ambas moram nesta tabela:** a linha de `p=13` vale
+literalmente **1,170**, e a média das cinco vale **1,1741**. Qual das duas foi copiada para o
+`RESUMO.md` não é determinável pelo artefato — e não precisa ser: as duas são de **5 primos
+`p ≤ 41`**, e `C-081` as declara como 95 primos `p ≤ 1201`.
 
 **O número é reproduzível — sobre a amostra errada.** `C-078` mediu 5 primos (`p ≤ 41`);
 `C-081` reescreveu o mesmo valor como se fosse medida de 95 primos (`p ≤ 1201`) e citou um
@@ -108,6 +125,14 @@ A razão **passa de 2** duas vezes na primeira centena de primos frescos.
 1. `{0, 1, …, n(p)-1}` é clique de `P_p` ⟹ `ω(P_p) ≥ n(p)` — verificado em 116 primos (§2);
 2. Graham–Ringrose (1990): `n(p) = Ω(log p · log log log p)` para infinitos `p`;
 3. logo `ω(P_p)/log p` é **ilimitado**, e `ω = O(log p)` é falso.
+
+**Precedência: a cadeia acima é literatura, não achado desta medição.** A cota
+`ω(P_p) ≥ log p · log log log p` para infinitos `p`, obtida por Graham–Ringrose via menor
+não-resíduo, é o estado da arte publicado para cliques de Paley — aparece como fundo em
+trabalhos recentes de cotas (p.ex. o limite SoS de grau 4 para o número de clique do grafo de
+Paley, CCC 2023). Citação conferida contra a literatura em 2026-08-16. O que esta medição faz
+é **verificar o passo 1 numericamente** (116 primos, 0 violações) e apontar que `C-081`
+contradiz um fato já publicado.
 
 A conjectura que **sobrevive** é `ω(P_p) = O(polylog p)` — intocada por esta refutação, e
 declarada problema aberto no próprio `lab.md` (estado da arte provado: `√(p/2)(1+o(1))`,

@@ -5,6 +5,8 @@ estado_documental: em_revisao
 autoria: Guilherme Farias Lima
 criado_em: 2026-08-16
 atualizado_em: 2026-08-16
+decidido_por: agente-1
+decididas: 3
 ---
 
 # Propostas desta tarefa
@@ -53,3 +55,9 @@ atualizado_em: 2026-08-16
   reconcilia. Um portao de precedencia que erra de quem e o `Status` pode, num caso menos
   benigno, liberar como "ja resolvido" tema que esta aberto. O que se perde ao nao fazer:
   a proxima montagem herda a mesma leitura sem que nada a contradiga.
+
+## Decisão de agente-1 em 2026-08-16
+
+- **recusada** 1 (o Gap 3 do `fronteira3_limite_crt.md` carrega tres status incompativeis no mesmo arquivo): encaminhar por 'node research/ferramentas/oportunidades.js criar'
+- **recusada** 2 (o confronto medido em T-042 vive so dentro da pasta da tarefa, e `OP-024` pedia anotacao que nenhum papel pode fazer): encaminhar por 'node research/ferramentas/oportunidades.js criar'
+- **recusada** 3 (a §6 do `instrucoes.md` de T-042 atribuiu a `obj_6` um `Status` que e da fronteira `F-04`): encaminhar por 'node research/ferramentas/oportunidades.js criar'

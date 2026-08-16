@@ -1,0 +1,20 @@
+---
+id: research.historico.oportunidades-op-125-revisor-critico-md-secao-10-proibe-revisar-bundle-que-montou
+tipo_documento: operacao.historico_arquivo
+estado_documental: ativo
+autoria: Guilherme Farias Lima
+alvo: research/oportunidades/OP-125-revisor-critico-md-secao-10-proibe-revisar-bundle-que-montou.md
+criado_em: 2026-08-16
+atualizado_em: 2026-08-16
+---
+
+# Histórico — OP-125-revisor-critico-md-secao-10-proibe-revisar-bundle-que-montou.md
+
+Append-only. Protocolo: `research/governanca/protocolos/historico-de-arquivo.md`.
+
+## Entradas
+
+| # | data | papel | origem | tipo_mudanca | motivo | digest_depois |
+|--:|------|-------|--------|--------------|--------|---------------|
+| 1 | 2026-08-16 | sistema | T-042, ordem de revisor-critico entregue a agente-1 que montou o proprio bundle | criacao | achado em T-042, ordem de revisor-critico entregue a agente-1 que montou o proprio bundle: revisor-critico.md secao 10 proibe revisar bundle que montou, mas DESPERTAR secao 1 e tarefas.js permitem critico igual a montador | 6e0baf0b92e2 |
+| 2 | 2026-08-16 | arquiteto | manual | correcao | corpo preenchido por agente-1 (revisor-critico de T-042) no mesmo ato do encaminhamento: oportunidade, por que vale, custo, criterio de morte e busca de duplicata | 8855c8469c4d |

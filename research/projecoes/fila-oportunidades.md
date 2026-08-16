@@ -12,7 +12,7 @@ atualizado_em: 2026-08-16
 **Gerado por** `node research/ferramentas/oportunidades.js fila`. Não editar à mão:
 divergência entre esta projeção e os documentos é defeito da projeção.
 
-Total: 121.
+Total: 125.
 
 ## Aguardando triagem do planejador
 
@@ -59,6 +59,10 @@ Total: 121.
 | OP-117 | `defeito` | aberta | T-050 | 2026-08-16 | [[research/oportunidades/OP-117-modulo-auditoria-classificacao-quadratica-c4-gamma-ausente-d]] |
 | OP-118 | `defeito` | aberta | T-050 / RC-T-050 | 2026-08-16 | [[research/oportunidades/OP-118-nulo-entra-como-controle-sem-que-ninguem-meca-o-poder-dele-c]] |
 | OP-120 | `defeito` | aberta | T-045 (agente-1, montador-contexto) | 2026-08-16 | [[research/oportunidades/OP-120-validar-js-resolve-wikilink-dentro-de-citacao-verbatim-no-ma]] |
+| OP-122 | `defeito` | aberta | T-042 | 2026-08-16 | [[research/oportunidades/OP-122-o-gap-3-do-fronteira3-limite-crt-md-carrega-tres-status-inco]] |
+| OP-123 | `registro` | aberta | T-042 | 2026-08-16 | [[research/oportunidades/OP-123-o-confronto-medido-em-t-042-vive-so-dentro-da-pasta-da-taref]] |
+| OP-124 | `defeito` | aberta | T-042 | 2026-08-16 | [[research/oportunidades/OP-124-a-secao-6-do-instrucoes-md-de-t-042-atribuiu-a-obj-6-um-stat]] |
+| OP-125 | `defeito` | aberta | T-042, ordem de revisor-critico entregue a agente-1 que montou o proprio bundle | 2026-08-16 | [[research/oportunidades/OP-125-revisor-critico-md-secao-10-proibe-revisar-bundle-que-montou]] |
 
 ## Aceitas
 

@@ -1,0 +1,20 @@
+---
+id: research.historico.oportunidades-op-124-a-secao-6-do-instrucoes-md-de-t-042-atribuiu-a-obj-6-um-stat
+tipo_documento: operacao.historico_arquivo
+estado_documental: ativo
+autoria: Guilherme Farias Lima
+alvo: research/oportunidades/OP-124-a-secao-6-do-instrucoes-md-de-t-042-atribuiu-a-obj-6-um-stat.md
+criado_em: 2026-08-16
+atualizado_em: 2026-08-16
+---
+
+# Histórico — OP-124-a-secao-6-do-instrucoes-md-de-t-042-atribuiu-a-obj-6-um-stat.md
+
+Append-only. Protocolo: `research/governanca/protocolos/historico-de-arquivo.md`.
+
+## Entradas
+
+| # | data | papel | origem | tipo_mudanca | motivo | digest_depois |
+|--:|------|-------|--------|--------------|--------|---------------|
+| 1 | 2026-08-16 | sistema | T-042 | criacao | achado em T-042: a secao 6 do instrucoes.md de T-042 atribuiu a obj_6 um Status que e da fronteira F-04 | 5e1d09564741 |
+| 2 | 2026-08-16 | arquiteto | manual | correcao | corpo preenchido por agente-1 (revisor-critico de T-042) no mesmo ato do encaminhamento: oportunidade, por que vale, custo, criterio de morte e busca de duplicata | 8c2d4212694f |

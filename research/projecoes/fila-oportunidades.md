@@ -12,7 +12,7 @@ atualizado_em: 2026-08-16
 **Gerado por** `node research/ferramentas/oportunidades.js fila`. Não editar à mão:
 divergência entre esta projeção e os documentos é defeito da projeção.
 
-Total: 112.
+Total: 114.
 
 ## Aguardando triagem do planejador
 
@@ -52,6 +52,8 @@ Total: 112.
 | OP-110 | `defeito` | aberta | T-034 (agente-2, revisor-critico, fechamento de em_revisao) | 2026-08-16 | [[research/oportunidades/OP-110-secao-1-da-entrega-de-t-034-afirma-dicotomia-diretor-ou-mate]] |
 | OP-111 | `defeito` | aberta | T-040 (agente-3, despertar de 2026-08-16T13:27Z) | 2026-08-16 | [[research/oportunidades/OP-111-devolucao-por-defeito-formal-reentra-em-resultado-entregue-i]] |
 | OP-112 | `defeito` | aberta | T-034 (agente-2, revisor-critico, despertar de 2026-08-16T13:27Z) | 2026-08-16 | [[research/oportunidades/OP-112-duas-agendas-concorrentes-leem-o-mesmo-resultado-entregue-e-]] |
+| OP-113 | `defeito` | aberta | T-044 (agente-1, montador-contexto) | 2026-08-16 | [[research/oportunidades/OP-113-fonte-legada-viva-muda-entre-plan-e-build-e-derruba-a-montag]] |
+| OP-114 | `defeito` | aberta | rodada do pulso de 2026-08-16, T-042..T-049 nascidas de OPs defeito com classe pesquisa | 2026-08-16 | [[research/oportunidades/OP-114-planejar-js-carimba-classe-pesquisa-em-toda-tarefa-criada-e-]] |
 
 ## Aceitas
 

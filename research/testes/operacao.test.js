@@ -1372,3 +1372,38 @@ test("regra do vazio: pesquisa com artefato passa a frente do defeito de rastrea
   assert.ok(Array.isArray(v.pulsos));
   if (v.pulsos.length < 2) assert.equal(v.emVigor, false);
 });
+
+test("devolucao por defeito formal: a segunda volta nao deixa o executor se passar por integrador", async () => {
+  const raiz = fs.mkdtempSync(path.join(os.tmpdir(), "research-devolucao-"));
+  const root = path.join(raiz, "tarefas");
+  fs.mkdirSync(root, { recursive: true });
+  try {
+    await entregar(root, "T-970", "Tarefa de teste da devolucao formal", "agente-a");
+    await transitionTask(root, "T-970", "em_revisao", { reason: "revisao", ator: "agente-b" });
+    escreverParecer(raiz, "T-970");
+    await transitionTask(root, "T-970", "em_conformidade", { reason: "merito ok", ator: "agente-b" });
+
+    // OP-077/OP-096: devolver por defeito de FORMA sem falhar uma entrega cujo nucleo esta
+    // intacto. Antes desta aresta o integrador tinha tres saidas e nenhuma servia: aceitar
+    // com o texto errado, falhar, ou editar o artefato do executor.
+    const devolvida = await transitionTask(root, "T-970", "resultado_entregue", { reason: "defeito de forma: a secao 5 diz 7 e sao 8", ator: "agente-c" });
+    assert.equal(devolvida.state.status, "resultado_entregue");
+
+    // E a SEGUNDA volta. `atorDe` varre de tras para frente, entao depois da devolucao a
+    // transicao mais recente para `resultado_entregue` e a do INTEGRADOR — a guarda comparava
+    // o ator contra ele e deixava o executor real passar. Medido: a autodevolucao passava.
+    await transitionTask(root, "T-970", "em_revisao", { reason: "segunda revisao", ator: "agente-b" });
+    await transitionTask(root, "T-970", "em_conformidade", { reason: "merito ok de novo", ator: "agente-b" });
+    await assert.rejects(
+      () => transitionTask(root, "T-970", "resultado_entregue", { reason: "eu mesmo me devolvo", ator: "agente-a" }),
+      (e) => e.code === "SEPARACAO_VIOLADA",
+      "o executor da entrega nao pode devolver a propria tarefa passando-se por integrador",
+    );
+
+    // Ator distinto continua podendo devolver quantas voltas forem precisas.
+    const segunda = await transitionTask(root, "T-970", "resultado_entregue", { reason: "ainda falta declarar as truncagens", ator: "agente-c" });
+    assert.equal(segunda.state.status, "resultado_entregue");
+  } finally {
+    fs.rmSync(raiz, { recursive: true, force: true });
+  }
+});

@@ -304,7 +304,10 @@ function listTasks(root, options = {}) {
       atualizado_em: tarefa.state.updatedAt,
       eventos: tarefa.events.length,
       ator_montagem: atorDe(tarefa.events, "contexto_pronto"),
-      ator_entrega: atorDe(tarefa.events, "resultado_entregue"),
+      // Origem filtrada: depois de uma devolucao (OP-077), a transicao mais recente para
+      // `resultado_entregue` e a do integrador. Sem o filtro, `ator_entrega` vira ele, e o
+      // executor real deixa de ser barrado por "quem entregou nao revisa".
+      ator_entrega: atorDe(tarefa.events, "resultado_entregue", "executando"),
       ator_revisao: atorDe(tarefa.events, "em_revisao"),
       transicoes_historicas: tarefa.state.transicoesHistoricas || [],
       lease: leaseAtiva(taskDirectory(root, nome)),
@@ -330,10 +333,21 @@ function leaseAtiva(directory) {
 // O ator de cada transicao fica no evento. Sem isso nao ha como checar a separacao — e a
 // checagem e o ponto: rodando sozinho, o mesmo agente executa e aprova a propria entrega,
 // que foi exatamente o vicio declarado em research/entregas/REVISAO-T008-T015.md.
-function atorDe(eventos, estadoDestino) {
+// `estadoOrigem` existe porque `resultado_entregue` passou a ter DUAS portas de entrada com
+// OP-077: a entrega normal (`executando ->`) e a devolucao por defeito formal
+// (`em_conformidade ->`). Varrendo so pelo destino, esta funcao devolve a transicao MAIS
+// RECENTE — e depois de uma devolucao essa e a do integrador, nao a do executor.
+//
+// Medido em 2026-08-15, com o roundtrip completo: sem o filtro, o executor que entregou
+// conseguia "devolver" a propria entrega passando-se por integrador, porque a guarda comparava
+// o ator contra o INTEGRADOR da devolucao anterior. Mesmo engano em `ator_entrega`, que e o
+// campo com que `despertar.js` impede "quem entregou revisa".
+function atorDe(eventos, estadoDestino, estadoOrigem = null) {
   for (let i = eventos.length - 1; i >= 0; i -= 1) {
     const e = eventos[i];
-    if (e.type === "tarefa.transicao" && e.payload.estado_destino === estadoDestino) return e.payload.ator || null;
+    if (e.type !== "tarefa.transicao" || e.payload.estado_destino !== estadoDestino) continue;
+    if (estadoOrigem && e.payload.estado_anterior !== estadoOrigem) continue;
+    return e.payload.ator || null;
   }
   return null;
 }
@@ -376,7 +390,7 @@ function exigirSeparacao(eventos, status, ator, previous) {
   // RODADA ANTERIOR e exatamente quem a checagem abaixo tem de barrar: sem isto, o proprio
   // executor poderia "devolver" a propria entrega se passando por integrador.
   if (status === "resultado_entregue" && previous !== "em_conformidade") return;
-  const executor = atorDe(eventos, "resultado_entregue");
+  const executor = atorDe(eventos, "resultado_entregue", "executando");
   const critico = atorDe(eventos, "em_revisao");
   if (executor && executor === ator) {
     throw taskError("SEPARACAO_VIOLADA", `${ator} entregou esta tarefa e nao pode julga-la. Merito e conformidade exigem ator distinto do executor (research/governanca/protocolos/revisao-critica.md secao 5).`);

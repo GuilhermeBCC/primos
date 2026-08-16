@@ -1518,3 +1518,55 @@ test("todo bundle entrega a regra 2.10, porque o papel manda nao ler AGENTS.md",
   // A instrucao da tarefa continua vindo primeiro: a regra e adendo, nao substituicao.
   assert.ok(instrucoes.indexOf("Leia apenas as fontes congeladas") < instrucoes.indexOf("AGENTS.md 2.10"));
 });
+
+test("totalBytes nao conta duas vezes o arquivo que e fonte E manifesto de propriedade", async (t) => {
+  const f = await fixture(t);
+  // O caso real, medido no bundle de T-042 em 2026-08-16: `research.migracao.propriedade.v1`
+  // esta na tabela de Arquivos do manifesto de montagem, o arquivo esta em
+  // `bundle/arquivos/research/migracao/propriedade.md`, e ocupa 181.935 dos 387.742 bytes de
+  // `arquivos/` — 47% do que o bundle entrega. A justificativa original de OP-095 dizia que
+  // esse conteudo "nunca e escrito em arquivo nenhum do bundle", e isso e falso.
+  //
+  // Aqui o proprio `propriedade.md` da fixture entra tambem como FONTE, declarando-se em si
+  // mesmo — que e exatamente a forma do caso real.
+  const propriedade = fs.readFileSync(f.ownership);
+  const linhas = fs.readFileSync(f.ownership, "utf8").split(/\r?\n/);
+  const iLinha = linhas.findIndex((l) => l.startsWith("| entity:migrated |"));
+  assert.ok(iLinha > 0, "a fixture precisa da linha de entity:migrated");
+  linhas.splice(iLinha + 1, 0, `| entity:prop | obsidian | | legado | propriedade.md | ${sha256(propriedade)} | 2026-08-04T00:00:00Z |`);
+  fs.writeFileSync(f.ownership, linhas.join("\n"));
+
+  // O digest da fonte tem de casar o conteudo APOS a edicao acima.
+  const depois = fs.readFileSync(f.ownership);
+  const man = fs.readFileSync(f.manifest, "utf8").split(/\r?\n/);
+  const iMan = man.findIndex((l) => l.startsWith("| entity:migrated |"));
+  man.splice(iMan + 1, 0, `| entity:prop | propriedade.md | ${sha256(depois)} | manifesto de propriedade |`);
+  fs.writeFileSync(f.manifest, man.join("\n"));
+
+  const r = mountContext({ taskDir: f.taskDir, projectRoot: f.root, manifestPath: f.manifest, ownershipPath: f.ownership });
+
+  // 1. o arquivo E entregue quando e fonte — o que a justificativa original negava.
+  assert.ok(fs.existsSync(path.join(f.taskDir, "bundle", "arquivos", "propriedade.md")), "fonte tem de chegar a arquivos/");
+
+  // 2. e entra na conta UMA vez. `totalBytes` mede BYTES DE ORIGEM — tarefa + manifesto de
+  // montagem + instrucoes + fontes resolvidas (`montar-contexto.js:486`) —, e nao os bytes
+  // gravados no disco: papel.md, contexto.md, prova-contexto.md e manifesto.md sao derivados.
+  // Medi a formula antes de asserir sobre ela; a primeira versao deste teste comparava com
+  // `arquivos/` e acusava um defeito que nao existia.
+  const tarefa = fs.statSync(path.join(f.taskDir, "tarefa.md")).size;
+  const manifesto = fs.statSync(f.manifest).size;
+  const fontes = r.sources.reduce((soma, x) => soma + fs.statSync(path.join(f.taskDir, "bundle", "arquivos", x.path)).size, 0);
+  assert.ok(r.totalBytes > fontes, "as fontes tem de entrar na conta");
+  // O ponto: somar `ownershipSource` de novo estouraria a formula. Se ele fosse contado duas
+  // vezes, `totalBytes` seria pelo menos `tarefa + manifesto + fontes + arquivo` — e nao e.
+  assert.ok(
+    r.totalBytes < tarefa + manifesto + fontes + depois.length,
+    `totalBytes contou o manifesto de propriedade duas vezes: ${r.totalBytes} contra teto de ${tarefa + manifesto + fontes + depois.length}`,
+  );
+  // E a fonte aparece UMA vez na lista resolvida, nao duas.
+  assert.equal(r.sources.filter((x) => x.path === "propriedade.md").length, 1);
+
+  // 3. e o hash-pin de proveniencia sobrevive: era a outra metade da garantia.
+  const prova = fs.readFileSync(path.join(f.taskDir, "bundle", "prova-contexto.md"), "utf8");
+  assert.match(prova, new RegExp(`manifesto_propriedade_sha256: ${sha256(depois)}`));
+});

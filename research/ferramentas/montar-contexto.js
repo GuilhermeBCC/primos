@@ -461,13 +461,24 @@ function mountContext(options) {
   const ownership = validateOwnership(parseOwnershipFile(ownershipPath), projectRoot);
   const sources = resolveSources(spec, projectRoot, ownership);
   const manifestSource = textFile(manifestPath, "manifesto de montagem"), ownershipSource = textFile(ownershipPath, "manifesto de propriedade");
-  // `propriedade.md` (`ownershipSource`) entra na conta so pelo sha256 (`manifesto_propriedade_sha256`
-  // em prova-contexto.md, hash-pin de proveniencia) — o CONTEUDO dele nunca e escrito em arquivo
-  // nenhum do bundle: nao vai para `arquivos/`, nao entra em `contexto.md`, e o executor nunca o
-  // le (a instrucao do bundle e "use somente o bundle"). Antes desta linha, `ownershipSource.bytes`
-  // somava ao teto um arquivo append-only e alheio ao lote que a tarefa nunca recebe. Removido da
-  // soma; o hash continua conferindo qual versao foi usada para resolver propriedade, que e a
-  // garantia que este numero de fato precisa dar.
+  // `ownershipSource` sai da soma de `totalBytes` porque ele e lido para VALIDAR, nao para
+  // entregar: nenhuma linha copia `ownershipSource` para o bundle — so `sources.resolved` vai
+  // para `arquivos/`. O que ele produz e o `sha256` do hash-pin em `prova-contexto.md`.
+  //
+  // ATENCAO, e a justificativa original errava exatamente aqui: isso NAO quer dizer que
+  // `propriedade.md` fique fora do bundle. Ele pode ser — e frequentemente e — FONTE
+  // SELECIONADA pelo plano, e ai entra por `sources` como qualquer outra. Medido no bundle real
+  // de T-042 em 2026-08-16: `research.migracao.propriedade.v1` esta na tabela de Arquivos do
+  // manifesto de montagem, o arquivo esta em `bundle/arquivos/research/migracao/propriedade.md`,
+  // e ocupa 181.935 dos 387.742 bytes de `arquivos/` — 47% de tudo que o bundle entrega.
+  //
+  // Logo o que foi removido era CONTAGEM DUPLA, e nao contagem legitima: quando `propriedade.md`
+  // e fonte, ele somava uma vez por `sources` e outra por `ownershipSource`. Quando NAO e fonte,
+  // ele de fato nao e entregue, e nao contar tambem esta certo. Os dois casos fecham — mas pelo
+  // motivo da contagem dupla, nao pelo motivo declarado antes.
+  //
+  // A distincao importa para quem ler isto depois: acreditar que `propriedade.md` nunca chega ao
+  // bundle levaria a concluir que o executor nunca o ve, e ele ve.
   //
   // Medido em 2026-08-15 (OP-095): `propriedade.md` estava em 181.935 B (18,2% do teto de
   // 1.000.000 B) — acima dos 168.024 B que a propria OP-095 tinha medido horas antes, prova de

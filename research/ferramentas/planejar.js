@@ -65,26 +65,50 @@ const CLASSE = {
 // Isso e mecanico: a oportunidade nomeia entidade que esta no mapa de bloqueios. Classificar
 // por `classe_defeito` seria adivinhar — aquela taxonomia descreve o TIPO do defeito, nao se
 // ha trabalho a jusante se apoiando no que esta contestado.
+//
+// A busca cobre TITULO + OPORTUNIDADE, e nao o documento todo. A primeira versao varria
+// tambem `porque`, `custo` e `morte`, e ali entidade aparece como PRECEDENTE, nao como alvo:
+// revisao adversarial de 2026-08-16 mediu `OP-109` e `OP-112` subindo ao topo absoluto da
+// fila porque a secao `Custo estimado` de cada uma cita `T-033` como exemplo de boa pratica
+// ("no formato que T-033 ja usa"). Nenhuma das duas e sobre T-033.
+//
+// Titulo e `## Oportunidade` sao onde mora a afirmacao FALSEAVEL — o que a oportunidade
+// declara ser o defeito. Precedente citado no custo nao torna o defeito bloqueante.
 const RX_ENTIDADE = /\b([CTRF]-\d{2,3})\b/g;
 
-// "Artefato pronto" e, no papel, "a pergunta existe e o dado existe". Proxy mecanico: a
-// oportunidade cita caminho que RESOLVE em disco. E proxy declarado, nao definicao — citar
-// script existente nao garante que o dado esteja produzido. Erra para o lado de promover
-// pesquisa, que e o lado certo de errar quando a regra do vazio esta em vigor.
-const RX_CAMINHO = /[a-zA-Z0-9_.-]+(?:\/[a-zA-Z0-9_.-]+)+\.(?:js|md|py|cpp|json|jsonl)/g;
+// "Artefato pronto" (classe 3) contra "sem artefato" (classe 4) NAO e decidivel por maquina
+// aqui, e a primeira versao fingiu que era. Ela usava "cita caminho que resolve em disco" e
+// declarava, no proprio comentario, que erraria "para o lado de promover pesquisa". A revisao
+// adversarial de 2026-08-16 mediu que erra nos DOIS sentidos, na fila real:
+//
+//   OP-060  promovida a classe 3 citando `research/tarefas/T-034/outbox/propostas.md` — que e
+//           a PROVENIENCIA da oportunidade, de onde a ideia veio, e nao dado para a pergunta;
+//   OP-076  rebaixada a classe 4 tendo os 4 artefatos prontos e existentes, porque os cita
+//           pelo nome (`prova_composicao_j_2u_v1.md`) sem prefixo de diretorio, e o padrao
+//           exigia uma barra.
+//
+// Ajustar o padrao seria afinar um instrumento que mede a coisa errada: presenca de string
+// nao e existencia de dado. A distincao passou a ser DECLARADA — `artefato: pronto|ausente`
+// no front matter, como `papel_alvo` resolveu o roteamento em OP-028 — e, sem declaracao,
+// pesquisa conta como classe 3.
+//
+// Esse default e escolha, e ela esta do lado do que a regra do vazio existe para fazer:
+// quando a ciencia parou, o custo de promover pesquisa que ainda precisa produzir dado e
+// menor que o de deixar pesquisa pronta atras de defeito de rastreabilidade. Quem quiser a
+// classe 4 declara.
+const ARTEFATO = new Set(["pronto", "ausente"]);
 
-const textoDe = (op) => [op.titulo, op.oportunidade, op.porque, op.custo, op.morte].filter(Boolean).join("\n");
+// Entidade se procura onde o defeito e AFIRMADO. Ver o comentario de RX_ENTIDADE.
+const textoDeAfirmacao = (op) => [op.titulo, op.oportunidade].filter(Boolean).join("\n");
 
 function classeDeTriagem(op, bloqueados) {
   if (op.tipo === "registro") return CLASSE.REGISTRO;
-  const texto = textoDe(op);
   if (op.tipo === "pesquisa") {
-    const citados = [...new Set([...texto.matchAll(RX_CAMINHO)].map((m) => m[0]))];
-    return citados.some((c) => fs.existsSync(path.join(PROJECT_ROOT, c)))
-      ? CLASSE.PESQUISA_COM_ARTEFATO
-      : CLASSE.PESQUISA_SEM_ARTEFATO;
+    return ARTEFATO.has(op.artefato) && op.artefato === "ausente"
+      ? CLASSE.PESQUISA_SEM_ARTEFATO
+      : CLASSE.PESQUISA_COM_ARTEFATO;
   }
-  const entidades = [...new Set([...texto.matchAll(RX_ENTIDADE)].map((m) => m[1]))];
+  const entidades = [...new Set([...textoDeAfirmacao(op).matchAll(RX_ENTIDADE)].map((m) => m[1]))];
   return entidades.some((e) => bloqueados.has(e)) ? CLASSE.DEFEITO_BLOQUEIA : CLASSE.DEFEITO_RASTREABILIDADE;
 }
 
@@ -136,6 +160,9 @@ function lerOportunidades() {
       custo: secao(parsed.body, "Custo estimado"),
       morte: secao(parsed.body, "Crit[ée]rio de morte"),
       papel: meta.papel ? String(meta.papel) : null,
+      // `pronto` | `ausente`, opcional. Ausencia nao e erro: significa "nao declarado", e a
+      // triagem trata pesquisa nao declarada como classe 3.
+      artefato: meta.artefato ? String(meta.artefato) : null,
       caminho: path.relative(PROJECT_ROOT, arquivo).split(path.sep).join("/"),
     });
   }

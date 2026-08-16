@@ -1341,16 +1341,33 @@ test("regra do vazio: pesquisa com artefato passa a frente do defeito de rastrea
   // 2026-08-15 a triagem encheu as vagas com defeitos enquanto 5 pesquisas com artefato
   // pronto ficavam atras de 11 defeitos de rastreabilidade (OP-091).
   const bloqueados = new Set(["C-020"]);
-  const comBloqueio = { tipo: "defeito", titulo: "algo sobre C-020", oportunidade: "cita C-020" };
+  const comBloqueio = { tipo: "defeito", titulo: "C-020 confirmado sem evidencia", oportunidade: "o claim C-020 se apoia em artefato inexistente" };
   const semBloqueio = { tipo: "defeito", titulo: "numero sem fonte", oportunidade: "citacao que nao alcanca" };
-  const comArtefato = { tipo: "pesquisa", titulo: "medir", oportunidade: "roda research/ferramentas/planejar.js" };
-  const semArtefato = { tipo: "pesquisa", titulo: "medir", oportunidade: "precisa produzir o dado antes" };
+  // O caso que a revisao adversarial de 2026-08-16 achou: entidade bloqueada citada como
+  // PRECEDENTE no custo, nao como alvo. `OP-109` e `OP-112` subiam ao topo absoluto da fila
+  // por isso. A versao anterior deste teste usava titulo "algo sobre C-020" e nunca
+  // exercitava a distincao — foi escrito para passar, nao para discriminar.
+  const soPrecedente = {
+    tipo: "defeito", titulo: "programa ausente numa medicao",
+    oportunidade: "a medicao nao publica o programa que a produziu",
+    custo: "baixo: publicar o script no formato que C-020 ja usa",
+  };
+  const comArtefato = { tipo: "pesquisa", titulo: "medir", oportunidade: "o dado existe" };
+  const semArtefato = { tipo: "pesquisa", titulo: "medir", oportunidade: "precisa produzir o dado antes", artefato: "ausente" };
   const registro = { tipo: "registro", titulo: "anotar" };
 
   assert.equal(classeDeTriagem(comBloqueio, bloqueados), CLASSE.DEFEITO_BLOQUEIA);
   assert.equal(classeDeTriagem(semBloqueio, bloqueados), CLASSE.DEFEITO_RASTREABILIDADE);
   assert.equal(classeDeTriagem(comArtefato, bloqueados), CLASSE.PESQUISA_COM_ARTEFATO);
   assert.equal(classeDeTriagem(semArtefato, bloqueados), CLASSE.PESQUISA_SEM_ARTEFATO);
+  // Precedente citado no custo NAO torna o defeito bloqueante.
+  assert.equal(classeDeTriagem(soPrecedente, bloqueados), CLASSE.DEFEITO_RASTREABILIDADE);
+  // E 3 contra 4 e DECLARADO, nao adivinhado: o proxy anterior ("cita caminho que existe")
+  // errava nos dois sentidos — promovia pesquisa cuja unica citacao era a propria
+  // proveniencia, e rebaixava pesquisa com artefato pronto citado sem prefixo de diretorio.
+  assert.equal(classeDeTriagem({ tipo: "pesquisa", titulo: "x", artefato: "pronto" }, bloqueados), CLASSE.PESQUISA_COM_ARTEFATO);
+  // Valor invalido nao vira classe 4 por acidente: so `ausente` rebaixa.
+  assert.equal(classeDeTriagem({ tipo: "pesquisa", titulo: "x", artefato: "talvez" }, bloqueados), CLASSE.PESQUISA_COM_ARTEFATO);
   assert.equal(classeDeTriagem(registro, bloqueados), CLASSE.REGISTRO);
 
   // Fora de vigor, a ordem e a enumeracao do papel, sem troca.

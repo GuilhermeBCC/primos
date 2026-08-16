@@ -1443,3 +1443,44 @@ test("a ordem nao pede revisao que ja foi escrita: nomeia o parecer e manda tran
     fs.rmSync(raiz, { recursive: true, force: true });
   }
 });
+
+test("cada formato tem UM parser: copia divergente e a classe de defeito que reaparece", () => {
+  // Em 2026-08-15, `historico.js` ganhou o escape de barra (OP-078) e o defeito continuou
+  // vivo: `validar.js` tinha uma COPIA propria do parser da tabela, sem o escape, dando falso
+  // positivo "mudou fora do protocolo". Antes disso, `lerAllowlist` foi compartilhada entre
+  // `montar-contexto.js` e `tarefas.js` pela mesma razao, e `regraDoVazio` ficou em
+  // `retrospectiva.js` em vez de ser reimplementada em `planejar.js`.
+  //
+  // Consertar as copias nao impede a proxima. Este teste impede: quem escrever um segundo
+  // leitor do mesmo formato falha aqui, com o nome do dono do formato na mensagem.
+  const dir = path.join(PROJECT_ROOT, "research", "ferramentas");
+  const arquivos = fs.readdirSync(dir).filter((f) => f.endsWith(".js"));
+  const fonte = new Map(arquivos.map((f) => [f, fs.readFileSync(path.join(dir, f), "utf8")]));
+
+  const DONOS = [
+    {
+      formato: "tabela de historico (.log.md)",
+      dono: "historico.js",
+      // Partir a linha da tabela em celulas. Quem faz isto fora do dono tem copia do parser.
+      marca: /\.slice\(1,\s*-1\)\s*\.split\(/,
+    },
+    {
+      formato: "documento avaliacao.revisao_critica",
+      dono: "revisao-critica.js",
+      // Filtrar por tipo_documento e ler severidade/estado e a varredura de pareceres.
+      marca: /tipo_documento\s*!==\s*"avaliacao\.revisao_critica"/,
+    },
+  ];
+
+  for (const { formato, dono, marca } of DONOS) {
+    const infratores = [...fonte.entries()]
+      .filter(([nome, texto]) => nome !== dono && marca.test(texto))
+      .map(([nome]) => nome);
+    assert.deepEqual(
+      infratores, [],
+      `${formato}: o dono e ${dono}, e ${infratores.join(", ")} tem leitor proprio. `
+      + "Dois parsers do mesmo formato divergem na primeira mudanca — importe do dono.",
+    );
+    assert.ok(marca.test(fonte.get(dono)), `${dono} deveria conter o parser de ${formato}`);
+  }
+});

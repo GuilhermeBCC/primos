@@ -1,7 +1,7 @@
 {
   "permissions": {
     "defaultMode": "bypassPermissions",
-    "deny": ["Edit(obsidian/labs/_governanca/constituicao.md)", "Write(obsidian/labs/_governanca/constituicao.md)", "Edit(obsidian/labs/mertens_oscilacao_segunda_ordem/pesquisa/constituicao.md)", "Write(obsidian/labs/mertens_oscilacao_segunda_ordem/pesquisa/constituicao.md)"],
+    "deny": ["Edit(obsidian/labs/_governanca/constituicao.md)", "Write(obsidian/labs/_governanca/constituicao.md)", "Edit(obsidian/labs/mertens_oscilacao_segunda_ordem/pesquisa/constituicao.md)", "Write(obsidian/labs/mertens_oscilacao_segunda_ordem/pesquisa/constituicao.md)", "Bash(git stash drop*)", "Bash(git stash clear*)", "Bash(git stash pop*)", "Bash(git reset --hard*)", "Bash(git clean -f*)", "Bash(git clean -d*)", "Bash(git clean -x*)", "Bash(git checkout -- *)", "Bash(git checkout .*)"],
     "ask": ["Edit(obsidian/labs/_governanca/orcamento.md)", "Write(obsidian/labs/_governanca/orcamento.md)", "Edit(obsidian/labs/_governanca/LABS-INSCRITOS.md)", "Write(obsidian/labs/_governanca/LABS-INSCRITOS.md)", "Edit(obsidian/labs/mertens_oscilacao_segunda_ordem/pesquisa/orcamento.md)", "Write(obsidian/labs/mertens_oscilacao_segunda_ordem/pesquisa/orcamento.md)"]
   }
 }

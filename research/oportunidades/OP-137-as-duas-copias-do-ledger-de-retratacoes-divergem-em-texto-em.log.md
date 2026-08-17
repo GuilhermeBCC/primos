@@ -1,0 +1,20 @@
+---
+id: research.historico.oportunidades-op-137-as-duas-copias-do-ledger-de-retratacoes-divergem-em-texto-em
+tipo_documento: operacao.historico_arquivo
+estado_documental: ativo
+autoria: Guilherme Farias Lima
+alvo: research/oportunidades/OP-137-as-duas-copias-do-ledger-de-retratacoes-divergem-em-texto-em.md
+criado_em: 2026-08-16
+atualizado_em: 2026-08-16
+---
+
+# Histórico — OP-137-as-duas-copias-do-ledger-de-retratacoes-divergem-em-texto-em.md
+
+Append-only. Protocolo: `research/governanca/protocolos/historico-de-arquivo.md`.
+
+## Entradas
+
+| # | data | papel | origem | tipo_mudanca | motivo | digest_depois |
+|--:|------|-------|--------|--------------|--------|---------------|
+| 1 | 2026-08-16 | sistema | T-045 (proposta 3 do executor agente-3, encaminhada por agente-5 no parecer RC-T-045) | criacao | achado em T-045 (proposta 3 do executor agente-3, encaminhada por agente-5 no parecer RC-T-045): as duas copias do ledger de retratacoes divergem em texto em 8 das 13 e a copia do REGISTRY perde o arquivo de evidencia de R-11 | efe44ecf1430 |
+| 2 | 2026-08-16 | revisor-critico | manual | correcao | corpo preenchido no mesmo ato do encaminhamento, pelo revisor-critico de T-045 (agente-5): a particao 6 substantivas / 2 formatacao / 5 so data, o caso R-11 e a busca de duplicata que o executor declarou nao ter feito | b3441607d479 |

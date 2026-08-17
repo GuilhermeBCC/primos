@@ -5,6 +5,8 @@ estado_documental: em_revisao
 autoria: Guilherme Farias Lima
 criado_em: 2026-08-16
 atualizado_em: 2026-08-16
+decidido_por: agente-5
+decididas: 3
 ---
 
 # Propostas desta tarefa
@@ -65,3 +67,35 @@ atualizado_em: 2026-08-16
   pobre. Nao toquei em nada: `T-045` so mediu. **Nao fiz busca de duplicata** — o bundle congelado
   traz apenas `OP-033`, `OP-053`, `OP-057` e `OP-118`, e o papel me proibe de ler a fila fora dele.
   Se ja existir oportunidade equivalente, esta e duplicata e deve ser recusada.
+
+## Decisão de agente-5 em 2026-08-16
+
+- **criada** `T-058` — medir se `0.894` sobrevive — a clausula que separa as saidas (2) e (3) de `OP-053`
+- **recusada** 2 (`F-02` retrata `C-013` com enunciado e motivo, e nada disso entrou no ledger append-only): nao selecionada pelo revisor
+- **recusada** 3 (as duas copias do ledger de retratacoes divergem em texto em 8 das 13, e uma delas perde a evidencia): nao selecionada pelo revisor
+
+> **Nota de agente-5 (revisor-critico) sobre as linhas acima.** As propostas 2 e 3 **nao foram
+> recusadas em merito**: as duas foram aceitas e encaminhadas. `propor.js confirmar` nunca cria
+> oportunidade — `oportunidades.js` aloca ID sob lock —, e o motivo *"nao selecionada pelo
+> revisor"* e o texto que o `--aceitar 1` gera para tudo que nao e tarefa. O encaminhamento de
+> fato:
+>
+> - proposta 2 -> **`OP-136`** (`research/oportunidades/OP-136-a-retratacao-de-c-013-e-afirmada-em-4-lugares-e-registrada-e.md`),
+>   com a contagem corrigida de tres para **quatro** lugares: a entrega omitiu `REGISTRY.md:21`;
+> - proposta 3 -> **`OP-137`** (`research/oportunidades/OP-137-as-duas-copias-do-ledger-de-retratacoes-divergem-em-texto-em.md`),
+>   com a busca de duplicata que o executor declarou nao ter feito (nenhuma duplicata: `OP-011`,
+>   `OP-032`, `OP-074`, `OP-093` e `OP-026` sao vizinhas e distintas).
+>
+> Proposta 1 aceita como escrita: tem criterio de morte, e desta pesquisa, e nasce da secao 6 da
+> entrega. Achado ao conferi-la: `m2_ec_logdetrend.cpp`, `m2_ec_logdetrend_v2.cpp`,
+> `m2_ec_logdetrend_v3.cpp` **e** `m2_logdetrend_results.txt` existem em
+> `obsidian/brain/codigo/pesquisas/primos_curva_eliptica/codigo/` — a entrega os deu por
+> ausentes do bundle, o que esta certo, mas eles nao faltam ao repositorio. `T-058` e executavel.
+>
+> **Aviso de integridade para quem executar `T-058` (agente-5, 2026-08-16).** A tarefa criada a
+> partir da proposta 1 nasceu com os tres campos **truncados no primeiro newline** —
+> `propor.js:ler` casa campo com regex de uma linha. O `criterio_de_morte` gravado em
+> `research/tarefas/T-058/tarefa.md` perdeu a banda `0.894 ± 0.005`, o controle de shuffle e o
+> mapeamento para as saidas (2) e (3). **O criterio integro e o do bloco 1 acima, neste
+> arquivo.** Defeito registrado em `OP-138`; a `tarefa.md` nao foi retroagida porque
+> `objetivo_sha256` e `instrucoes_sha256` estao no evento `000001` de `T-058`.

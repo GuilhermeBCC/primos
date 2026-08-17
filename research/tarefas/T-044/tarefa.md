@@ -4,13 +4,13 @@ tipo_documento: operacao.tarefa
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tarefa_id: T-044
-estado_operacional: em_conformidade
+estado_operacional: concluida
 papel: agente-cientifico
 classe: pesquisa
 prioridade: 1
 criterio_de_morte: Localizar o script ou log que produziu 5.38M. Se ele existir e usar ln(10^12), a causa Fabricado fica sustentada e esta oportunidade morre; se usar ln(10^8), a causa declarada esta errada. Se nao existir nenhum dos dois, nenhuma das causas e sustentavel e a coluna Motivo deve dizer isso.
 criado_em: 2026-08-15T16:38:07.540Z
-atualizado_em: 2026-08-16T23:43:05.975Z
+atualizado_em: 2026-08-17T00:48:43.522Z
 ---
 
 # T-044 — R-06 tem duas causas materialmente distintas: ledger declara Fabricado, aritmetica mede troca de logaritmo (10^8/ln(10^8

@@ -4,13 +4,13 @@ tipo_documento: operacao.tarefa
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tarefa_id: T-046
-estado_operacional: criada
+estado_operacional: contexto_pendente
 papel: agente-cientifico
 classe: pesquisa
 prioridade: 1
 criterio_de_morte: Com 10+ tarefas terminais acumuladas desde a última retrospectiva, rodar o `despertar.js`: se ele não despachar o papel que executa a retrospectiva, a tarefa derivada falhou.
 criado_em: 2026-08-15T16:38:07.613Z
-atualizado_em: 2026-08-15T16:38:07.613Z
+atualizado_em: 2026-08-17T01:48:36.059Z
 ---
 
 # T-046 — gatilho da melhoria continua nao pertence a escada do despertar: ninguem dispara a retrospectiva

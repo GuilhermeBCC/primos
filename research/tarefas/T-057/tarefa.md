@@ -4,13 +4,13 @@ tipo_documento: operacao.tarefa
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tarefa_id: T-057
-estado_operacional: criada
+estado_operacional: bloqueada
 papel: diretor
 classe: pesquisa
 prioridade: 1
 criterio_de_morte: Devolver uma tarefa por defeito formal e, na rodada seguinte, medir:  - se `despertar` oferecer essa tarefa como `revisor-critico` ao ator que a devolveu → o conserto (1) falhou; - se `ator_revisao` continuar nomeando quem nunca escreveu parecer depois da reserva → o conserto (2) falhou; - se a `outbox` seguir sem o conserto de texto depois de duas rodadas servidas → o conserto (3) falhou, e o alvo `resultado_entregue` esta errado.  Se as tres medicoes passarem e a tarefa ainda nao andar, esta oportunidade estava errada sobre a causa.
 criado_em: 2026-08-17T00:19:34.417Z
-atualizado_em: 2026-08-17T00:19:34.417Z
+atualizado_em: 2026-08-17T23:31:33.323Z
 ---
 
 # T-057 — devolucao por defeito formal reentra em resultado_entregue indistinguivel de entrega nova: os consertos de texto de T-04

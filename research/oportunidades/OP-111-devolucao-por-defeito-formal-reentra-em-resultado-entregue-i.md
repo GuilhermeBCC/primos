@@ -5,7 +5,7 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: residuo-de-conserto
-estado: aberta
+estado: em_tarefa
 origem: T-040 (agente-3, despertar de 2026-08-16T13:27Z)
 papel_alvo: diretor
 criado_em: 2026-08-16
@@ -116,4 +116,4 @@ Limite conhecido desta medicao, nao resultado negativo.
 
 ## Decisao
 
-<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+**Aceita pelo planejador em 2026-08-16.** Encaminhada para `T-057`.

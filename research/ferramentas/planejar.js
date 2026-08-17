@@ -159,7 +159,10 @@ function lerOportunidades() {
       porque: secao(parsed.body, "Por que vale"),
       custo: secao(parsed.body, "Custo estimado"),
       morte: secao(parsed.body, "Crit[ée]rio de morte"),
-      papel: meta.papel ? String(meta.papel) : null,
+      // `papel_alvo` e a chave que `oportunidades.js` grava. Ate 2026-08-16 esta linha lia
+      // `meta.papel`, que nenhuma oportunidade tem: as 60 declaracoes nunca rotearam e toda
+      // tarefa do planejador nascia `agente-cientifico`. Medido em T-057 (OP-135).
+      papel: meta.papel_alvo ? String(meta.papel_alvo) : meta.papel ? String(meta.papel) : null,
       // `pronto` | `ausente`, opcional. Ausencia nao e erro: significa "nao declarado", e a
       // triagem trata pesquisa nao declarada como classe 3.
       artefato: meta.artefato ? String(meta.artefato) : null,

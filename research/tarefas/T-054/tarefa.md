@@ -4,13 +4,13 @@ tipo_documento: operacao.tarefa
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tarefa_id: T-054
-estado_operacional: criada
+estado_operacional: contexto_pronto
 papel: agente-cientifico
 classe: pesquisa
 prioridade: 1
 criterio_de_morte: A tarefa derivada **falha** se qualquer uma destas se verificar:  1. a medição não regenerar: `omega-central-binomial.c` compilado e rodado der `Ω/π(n)` fora    da faixa 1,29–1,32 em `n = 10⁸`, ou os dois caminhos (Legendre × carries de Kummer)    divergirem; 2. a fração medida `#{p ∈ (√2n, n] : n mod p ≥ p/2}/π(n)` subir na direção de 0,5 ao estender    a escada — o inverso do que a medição atual mostra (0,392 e caindo); 3. aparecer uma leitura da Rota 22 em que o `1/2` da §3.2 região 2 não seja usado — nesse    caso o `3/2` teria outra origem e este documento erra o átomo; 4. a busca de precedência mostrar que o item 7 nunca afirmou `2·ln2` — isto é, que a linha 208    do `REGISTRY` e a `P-012` é que estão erradas, e a Rota 22 é a fonte fiel. (Improvável: a    medição contradiz `3/2` de qualquer modo, mas mudaria quem retrata o quê.)
 criado_em: 2026-08-16T19:32:14.013Z
-atualizado_em: 2026-08-16T19:32:14.013Z
+atualizado_em: 2026-08-17T22:54:50.573Z
 ---
 
 # T-054 — Rota 22 prova lim Omega(C(2n,n))/pi(n) = 3/2 mas o item 7 do proprio C-093 diz 2 ln 2, e a medicao confirma 2 ln 2: a me

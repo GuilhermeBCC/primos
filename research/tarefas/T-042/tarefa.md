@@ -4,13 +4,13 @@ tipo_documento: operacao.tarefa
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tarefa_id: T-042
-estado_operacional: em_conformidade
+estado_operacional: concluida
 papel: agente-cientifico
 classe: pesquisa
 prioridade: 1
 criterio_de_morte: A medicao e **textual e exata**: o quantificador sobre $q$ nas linhas 104-107.  Se a releitura mostrar que o bound alegado **nao** e $V_q$ com $q$ fixo — por exemplo se houver media sobre modulos escondida na notacao, ou se $P_k\#$ ali variar com $N$ de modo a cair no regime legitimo de BDH —, entao nao ha circularidade, a tarefa falha pelo proprio criterio, e o registro fica como leitura errada de quem abriu esta oportunidade.
 criado_em: 2026-08-15T16:38:07.459Z
-atualizado_em: 2026-08-16T21:18:23.365Z
+atualizado_em: 2026-08-17T00:42:12.535Z
 ---
 
 # T-042 — a rota CRT do fronteira3 e circular, e quem a refuta e C-109 do proprio projeto

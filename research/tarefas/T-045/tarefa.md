@@ -4,13 +4,13 @@ tipo_documento: operacao.tarefa
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tarefa_id: T-045
-estado_operacional: resultado_entregue
+estado_operacional: bloqueada
 papel: agente-cientifico
 classe: pesquisa
 prioridade: 1
 criterio_de_morte: Ler a coluna de referência das 13 retrações e o enunciado de cada uma. Se `R-10` mencionar `C-013` em qualquer campo, ou se seu enunciado for o de `C-013` sob outra redação, esta oportunidade morre como erro de leitura minha e o conserto é a saída (1).  Se, além disso, nenhuma das 13 retrações mencionar `θ_EC`, `0.894` ou `detrend linear`, então nenhuma retrata `C-013` e a saída é (2) ou (3) — e a escolha entre elas depende de o 0.894 estar ou não derrubado, que é medição e não bibliografia.
 criado_em: 2026-08-15T16:38:07.582Z
-atualizado_em: 2026-08-17T01:28:13.955Z
+atualizado_em: 2026-08-17T03:07:11.098Z
 ---
 
 # T-045 — resumo do REGISTRY declara C-013 retratado por R-10, mas a R-10 retrata outra frase e nao o cita

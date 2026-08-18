@@ -19,23 +19,23 @@ atualizado_em: 2026-08-18
 > é hipótese **não testada**, nunca hipótese que caiu.
 
 - período: de **2026-08-16** (pulso anterior) até **2026-08-18**
-- **hipóteses testadas: 5** — T-034 (`concluida`), T-042 (`concluida`), T-043 (`concluida`), T-044 (`concluida`), T-054 (`concluida`) — fonte: eventos das tarefas de classe `pesquisa` terminais que responderam à própria pergunta (`falhou` só conta pelo critério de morte; parecer bloqueante aberto não conta)
-- tarefas terminais no período, por classe: `pesquisa` 5, `migracao` 1 — fonte: campo `classe` de `tarefa.md`
+- **hipóteses testadas: 6** — T-034 (`concluida`), T-042 (`concluida`), T-043 (`concluida`), T-044 (`concluida`), T-054 (`concluida`), T-060 (`concluida`) — fonte: eventos das tarefas de classe `pesquisa` terminais que responderam à própria pergunta (`falhou` só conta pelo critério de morte; parecer bloqueante aberto não conta)
+- tarefas terminais no período, por classe: `pesquisa` 6, `migracao` 1 — fonte: campo `classe` de `tarefa.md`
 - movimentos de fase/estado epistemológico: **2** lote(s) no período + **9** com data ilegível no log, contados à parte por não terem período — fonte: `research/migracao/propriedade.log.md`
 - labs com atividade registrada: **0** de 18 — fonte: última entrada datada de cada `lab.log.md`
-- oportunidades de pesquisa: abertas **10** (idade mediana 3 dia(s)), aceitas/em tarefa 1 — fonte: front matter em `research/oportunidades/`
+- oportunidades de pesquisa: abertas **11** (idade mediana 4 dia(s)), aceitas/em tarefa 1 — fonte: front matter em `research/oportunidades/`
 
-<!-- pulso hipoteses_testadas=5 periodo=2026-08-16..2026-08-18 -->
+<!-- pulso hipoteses_testadas=6 periodo=2026-08-16..2026-08-18 -->
 
 ## Tarefas
 
-- total: **61**
+- total: **64**
 - `bloqueada`: 8
 - `cancelada`: 20
-- `concluida`: 24
-- `contexto_pendente`: 5
-- `contexto_pronto`: 1
-- `criada`: 2
+- `concluida`: 25
+- `contexto_pendente`: 6
+- `criada`: 3
+- `em_revisao`: 1
 - `falhou`: 1
 
 ## Falhas — e a distinção que importa
@@ -50,7 +50,7 @@ atualizado_em: 2026-08-18
 ## Labs e fila
 
 - labs: 18, abertos 13, sem objeto **2**
-- oportunidades: 159, abertas 77, marcadas para lab 2
+- oportunidades: 168, abertas 86, marcadas para lab 3
 - pareceres bloqueantes: **5**
 - transições históricas (válidas quando ocorreram, fora do `NEXT` atual): 8
 
@@ -63,10 +63,10 @@ atualizado_em: 2026-08-18
 
 | classe | vivos |
 |---|--:|
-| `divergencia-nao-comparada` | 41 |
+| `divergencia-nao-comparada` | 44 |
 | `residuo-de-conserto` | 13 |
-| `conclusao-alem-da-amostra` | 9 |
-| `passivo-cientifico` | 8 |
+| `passivo-cientifico` | 11 |
+| `conclusao-alem-da-amostra` | 10 |
 | `regressao` | 2 |
 
 ## Vazão — o fluxo está andando?
@@ -75,22 +75,22 @@ atualizado_em: 2026-08-18
 > estado é a diferença entre transições consecutivas. Espera acumulada mede **gargalo**;
 > parada agora mede **o que está preso**. São perguntas diferentes.
 
-- concluídas: **45**, mediana de **25.5h** e **9** transições da criação ao fim
-- gargalo: **`criada`** com 1324.4h somadas em 61 passagens
-- viva parada há mais tempo: **T-040** em `bloqueada` há 44.5h
+- concluídas: **46**, mediana de **25.5h** e **9** transições da criação ao fim
+- gargalo: **`criada`** com 1339.6h somadas em 64 passagens
+- viva parada há mais tempo: **T-040** em `bloqueada` há 49.7h
 
 | estado | espera acumulada | passagens | média |
 |---|--:|--:|--:|
-| `criada` | 1324.4h | 61 | 21.7h |
-| `bloqueada` | 189.9h | 28 | 6.8h |
-| `contexto_pronto` | 121h | 31 | 3.9h |
-| `contexto_pendente` | 68.9h | 60 | 1.1h |
-| `resultado_entregue` | 62.3h | 35 | 1.8h |
-| `em_revisao` | 59.6h | 34 | 1.8h |
-| `em_conformidade` | 33.1h | 21 | 1.6h |
-| `montando_contexto` | 31.8h | 55 | 0.6h |
-| `reivindicada` | 5.9h | 30 | 0.2h |
-| `executando` | 1.9h | 30 | 0.1h |
+| `criada` | 1339.6h | 64 | 20.9h |
+| `bloqueada` | 232h | 28 | 8.3h |
+| `contexto_pronto` | 122.2h | 32 | 3.8h |
+| `contexto_pendente` | 97.4h | 62 | 1.6h |
+| `resultado_entregue` | 62.9h | 38 | 1.7h |
+| `em_revisao` | 59.9h | 37 | 1.6h |
+| `em_conformidade` | 34.4h | 23 | 1.5h |
+| `montando_contexto` | 31.8h | 56 | 0.6h |
+| `reivindicada` | 6.3h | 32 | 0.2h |
+| `executando` | 2h | 32 | 0.1h |
 
 ## Achados
 
@@ -104,4 +104,4 @@ atualizado_em: 2026-08-18
 
 ### baixa — dono: curador
 
-2 oportunidade(s) marcada(s) para virar lab e ainda sem lab.
+3 oportunidade(s) marcada(s) para virar lab e ainda sem lab.

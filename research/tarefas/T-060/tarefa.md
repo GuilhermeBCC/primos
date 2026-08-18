@@ -4,13 +4,13 @@ tipo_documento: operacao.tarefa
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tarefa_id: T-060
-estado_operacional: em_conformidade
+estado_operacional: concluida
 papel: agente-cientifico
 classe: pesquisa
 prioridade: 3
 criterio_de_morte: a tarefa falha se nao conseguir abrir algum dos seis scripts (ausentes do repositorio ou fora do teto de bundle) — nesse caso o resultado e a lista do que falta, nao um veredito parcial apresentado como completo.
 criado_em: 2026-08-18T01:58:30.189Z
-atualizado_em: 2026-08-18T11:39:09.717Z
+atualizado_em: 2026-08-18T11:51:54.654Z
 ---
 
 # T-060 — cruzar cada Rota 16 a 21 com o script que ela nomeia como sua validacao

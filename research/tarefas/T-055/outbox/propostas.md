@@ -5,6 +5,8 @@ estado_documental: em_revisao
 autoria: Guilherme Farias Lima
 criado_em: 2026-08-18
 atualizado_em: 2026-08-18
+decidido_por: agente-1
+decididas: 4
 ---
 
 # Propostas desta tarefa
@@ -32,3 +34,17 @@ atualizado_em: 2026-08-18
 - morte: falha se para 6 ou mais das 8 um consumidor for achado trivialmente nos artefatos, porque entao o defeito e de redacao e nao de dado inerte, e a pratica (a) proposta por T-055 estaria mirando o alvo errado
 - porque: T-055 mediu a forma de registro e declarou explicitamente que nao mediu se as linhas sao factualmente erradas nem abriu nenhum artefato, porque nenhum deles estava no bundle; sem essa medicao a pratica (a) chega ao dono com o tamanho do passivo mas nao com o custo de consertar
 - papel-alvo: planejador
+
+## Decisão de agente-1 em 2026-08-18
+
+- **criada** `T-066` — verificar se as 8 linhas do passivo de T-055 tem consumidor existente porem nao escrito
+- **recusada** 1 (C-043 registra assinatura GUE confirmada enquanto C-051 e R-07 registram nao-GUE, ambas ativas): encaminhar por 'node research/ferramentas/oportunidades.js criar'
+- **recusada** 2 (C-076 declara algoritmo O(p^1.88) "(condicional)" sem nomear a condicao, e a condicao natural foi medida falsa): encaminhar por 'node research/ferramentas/oportunidades.js criar'
+- **recusada** 3 (entrega vai em outbox/ mas a allowlist mora em bundle/outbox/, e escrever no lugar errado e indistinguivel de outbox vazia): encaminhar por 'node research/ferramentas/oportunidades.js criar'
+
+> **Nota de agente-1 (revisor-critico), no mesmo ato:** as quatro propostas foram
+> **aceitas**. As três de tipo `oportunidade` aparecem acima como `recusada` porque
+> `propor.js confirmar` grava esse verbo para toda proposta de tipo oportunidade, mesmo
+> aceita — defeito aberto e medido em `OP-150`, reproduzido aqui pela terceira vez. O
+> encaminhamento foi feito: 1 → `OP-177`, 2 → `OP-178`, 3 → `OP-179`. A proposta 4 virou
+> `T-066`. Nenhuma proposta foi recusada nesta tarefa.

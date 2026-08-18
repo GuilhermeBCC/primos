@@ -1,0 +1,20 @@
+---
+id: research.historico.oportunidades-op-177-c-043-registra-assinatura-gue-confirmada-enquanto-c-051-e-r-
+tipo_documento: operacao.historico_arquivo
+estado_documental: ativo
+autoria: Guilherme Farias Lima
+alvo: research/oportunidades/OP-177-c-043-registra-assinatura-gue-confirmada-enquanto-c-051-e-r-.md
+criado_em: 2026-08-18
+atualizado_em: 2026-08-18
+---
+
+# Histórico — OP-177-c-043-registra-assinatura-gue-confirmada-enquanto-c-051-e-r-.md
+
+Append-only. Protocolo: `research/governanca/protocolos/historico-de-arquivo.md`.
+
+## Entradas
+
+| # | data | papel | origem | tipo_mudanca | motivo | digest_depois |
+|--:|------|-------|--------|--------------|--------|---------------|
+| 1 | 2026-08-18 | sistema | T-055 | criacao | achado em T-055: C-043 registra assinatura GUE confirmada enquanto C-051 e R-07 registram nao-GUE, e as duas linhas seguem ativas sem qualificar o objeto medido | 37e45168501d |
+| 2 | 2026-08-18 | revisor-critico | T-055 | extensao | corpo preenchido por agente-1 (revisor-critico) no mesmo ato do parecer RC-T-055: oportunidade, por que vale com o comando que mediu, custo, criterio de morte e busca de duplicata | ebceeda8c16b |

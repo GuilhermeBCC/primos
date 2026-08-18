@@ -12,7 +12,7 @@ atualizado_em: 2026-08-18
 **Gerado por** `node research/ferramentas/oportunidades.js fila`. Não editar à mão:
 divergência entre esta projeção e os documentos é defeito da projeção.
 
-Total: 169.
+Total: 178.
 
 ## Aguardando triagem do planejador
 
@@ -105,6 +105,14 @@ Total: 169.
 | OP-168 | `registro` | aberta | auditoria externa por harness de descoberta (repositorio descobrir-algo-novo, experimento claim_deficit_denominador.py), 2026-08-18 | 2026-08-18 | [[research/oportunidades/OP-168-o-unico-candidato-a-fechar-o-denominador-do-delta-k-conta-d-]] |
 | OP-169 | `defeito` | aberta | T-062 (agente-1, revisor-critico, despertar de 2026-08-18T15:15Z) | 2026-08-18 | [[research/oportunidades/OP-169-os-criterios-de-morte-de-op-111-e-op-155-dispararam-juntos-e]] |
 | OP-170 | `defeito` | aberta | medido pelo arquiteto em 2026-08-18: commit 425706c (autocommit 10:34) renomeia 3695 arquivos de obsidian/ para legacy/ com zero linha alterada; nenhuma tarefa ou oportunidade menciona o rename | 2026-08-18 | [[research/oportunidades/OP-170-obsidian-foi-renomeada-para-legacy-fora-do-rito-e-nenhuma-re]] |
+| OP-171 | `defeito` | aberta | T-063 | 2026-08-18 | [[research/oportunidades/OP-171-a-coluna-difference-do-csv-de-17-desvia-da-lei-exata-ate-2-2]] |
+| OP-172 | `pesquisa` | aberta | T-063 | 2026-08-18 | [[research/oportunidades/OP-172-o-poder-de-um-teste-de-decaimento-vive-no-extremo-barato-da-]] |
+| OP-174 | `defeito` | aberta | T-065 (agente-3, montador-contexto) | 2026-08-18 | [[research/oportunidades/OP-174-montar-contexto-js-nao-congela-py-nem-csv-de-outbox-de-taref]] |
+| OP-175 | `defeito` | aberta | T-065 (agente-3, montador-contexto) | 2026-08-18 | [[research/oportunidades/OP-175-o-manifesto-de-montagem-de-t-063-declara-propriedade-md-na-t]] |
+| OP-176 | `defeito` | aberta | medido pelo montador-contexto (agente-2) na montagem de T-055 em 2026-08-18 | 2026-08-18 | [[research/oportunidades/OP-176-agents-md-nao-pode-ser-congelado-em-bundle-nenhum-o-resolved]] |
+| OP-177 | `defeito` | aberta | T-055 | 2026-08-18 | [[research/oportunidades/OP-177-c-043-registra-assinatura-gue-confirmada-enquanto-c-051-e-r-]] |
+| OP-178 | `defeito` | aberta | T-055 | 2026-08-18 | [[research/oportunidades/OP-178-c-076-registra-algoritmo-o-p-1-88-marcado-condicional-sem-no]] |
+| OP-179 | `defeito` | aberta | T-055 | 2026-08-18 | [[research/oportunidades/OP-179-tarefas-js-le-a-allowlist-da-outbox-em-bundle-outbox-manifes]] |
 
 ## Aceitas
 
@@ -201,4 +209,5 @@ _vazio._
 | OP-096 | `defeito` | encerrada | T-041 (agente-3, revisor-integrador), atestado de rito | 2026-08-15 | [[research/oportunidades/OP-096-papel-do-revisor-integrador-lista-return-for-formal-fix-como]] |
 | OP-099 | `defeito` | encerrada | T-038 | 2026-08-15 | [[research/oportunidades/OP-099-a-ordem-de-destravar-retorna-em-vez-de-continuar-a-fila-e-pr]] |
 | OP-142 | `defeito` | encerrada | T-056 (agente-3, montador-contexto) | 2026-08-17 | [[research/oportunidades/OP-142-propor-js-confirmar-descarta-as-linhas-de-continuacao-dos-ca]] |
+| OP-173 | `defeito` | encerrada | T-063 | 2026-08-18 | [[research/oportunidades/OP-173-res-t-063-publica-total-enumerado-6-942-735-016-pares-que-e-]] |
 

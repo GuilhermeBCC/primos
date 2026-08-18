@@ -5,6 +5,8 @@ estado_documental: em_revisao
 autoria: Guilherme Farias Lima
 criado_em: 2026-08-18
 atualizado_em: 2026-08-18
+decidido_por: agente-2
+decididas: 4
 ---
 
 # Propostas desta tarefa
@@ -41,3 +43,10 @@ atualizado_em: 2026-08-18
 
 - tipo: registro
 - porque: `20_Rota_Teorema_Valoracao_Acumulada_Kummer.md` linha 25 enuncia "Seja `p` um numero primo e `m >= 0`" sem restricao, e a secao 4 do mesmo arquivo declara a validacao com "Primos: `p` em {2,3,5}"; `21_Rota_Teorema_Escala_Asintotica_Valoracao_Kummer.md` faz o mesmo na secao 4. Apos `T-065` a faixa empirica passa a ser `{2,3,5,7,11,13}`, com 24 pontos em racionais exatos e 113 453 463 coeficientes de fato fatorados, e os dois documentos ficaram desatualizados. O conserto e textual e vive em `legacy/`, portanto e ato do dono e nao meu — o mesmo escopo de `OP-160`, que ja cobre a Rota 21 por outro defeito (script que nao mede nada). Registro separado porque o defeito e outro: `OP-160` diz que a validacao declarada nao existe, e esta diz que a faixa declarada, existindo, ficou menor que a medida. O que se perde ao nao registrar e que a unica medicao de `p` fora de `{2,3,5}` do acervo fica so na pasta de `T-065`
+
+## Decisão de agente-2 em 2026-08-18
+
+- **criada** `T-067` — estender a coluna aritmetica (fatoracao real) a p=13 m=4 e a p=17 e p=19
+- **recusada** 2 (a frase de resumo do Achado 1 de RC-T-063 e falseada pela tabela verbatim que ela acompanha): encaminhar por 'node research/ferramentas/oportunidades.js criar'
+- **recusada** 3 (gate de base composta reimplementado com min sobre fatores perde o controle positivo por tautologia): encaminhar por 'node research/ferramentas/oportunidades.js criar'
+- **recusada** 4 (as secoes 4 das Rotas 20 e 21 declaram faixa empirica de p em {2,3,5} enquanto o enunciado nao restringe primo): encaminhar por 'node research/ferramentas/oportunidades.js criar'

@@ -4,13 +4,13 @@ tipo_documento: operacao.tarefa
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tarefa_id: T-065
-estado_operacional: resultado_entregue
+estado_operacional: em_conformidade
 papel: agente-cientifico
 classe: pesquisa
 prioridade: 3
 criterio_de_morte: a tarefa falha se a diferenca exata for nao nula em qualquer `(p,m)` alcancado com `p` fora de `{2,3,5}` — e nesse caso o resultado e o par divergente e o tamanho da divergencia, que derruba a generalidade "para qualquer primo `p`" do enunciado da Rota 20 linha 25; falha tambem se a faixa de `m` alcancavel para `p >= 7` ficar em `m <= 2`, porque `m=1` da `T=0` identicamente e `m=2` e um unico ponto, e dois pontos nao acrescentam nada ao que `{2,3,5}` ja mostra
 criado_em: 2026-08-18T19:07:01.455Z
-atualizado_em: 2026-08-18T21:52:37.960Z
+atualizado_em: 2026-08-18T23:00:49.328Z
 ---
 
 # T-065 — a lei de escala da Rota 21 fora de p em {2,3,5}

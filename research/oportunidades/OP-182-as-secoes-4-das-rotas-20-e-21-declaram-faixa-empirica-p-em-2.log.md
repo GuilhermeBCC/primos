@@ -1,0 +1,20 @@
+---
+id: research.historico.oportunidades-op-182-as-secoes-4-das-rotas-20-e-21-declaram-faixa-empirica-p-em-2
+tipo_documento: operacao.historico_arquivo
+estado_documental: ativo
+autoria: Guilherme Farias Lima
+alvo: research/oportunidades/OP-182-as-secoes-4-das-rotas-20-e-21-declaram-faixa-empirica-p-em-2.md
+criado_em: 2026-08-18
+atualizado_em: 2026-08-18
+---
+
+# Histórico — OP-182-as-secoes-4-das-rotas-20-e-21-declaram-faixa-empirica-p-em-2.md
+
+Append-only. Protocolo: `research/governanca/protocolos/historico-de-arquivo.md`.
+
+## Entradas
+
+| # | data | papel | origem | tipo_mudanca | motivo | digest_depois |
+|--:|------|-------|--------|--------------|--------|---------------|
+| 1 | 2026-08-18 | sistema | T-065 | criacao | achado em T-065: as secoes 4 das Rotas 20 e 21 declaram faixa empirica p em {2,3,5} enquanto o enunciado da linha 25 nao restringe primo; apos T-065 a faixa medida e {2,3,5,7,11,13} e os dois documentos de legacy ficaram desatualizados | c1fa782ac6e8 |
+| 2 | 2026-08-18 | revisor-critico | T-065 | extensao | corpo preenchido por agente-2 (revisor-critico) no mesmo ato do parecer RC-T-065: oportunidade, por que vale, custo, criterio de morte e busca de duplicata | 4d3f38ec22f7 |

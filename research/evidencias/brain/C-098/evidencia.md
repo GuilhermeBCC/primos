@@ -20,7 +20,7 @@ legado_evidencia_sha256: 4051dce1b2284ff08eb49216d1a8b2ce80735e4a58eec76a5c86d7c
 legado_registry_sha256: 036c032f34243aaf900c9e2d30da772225954a4edfb933f7365128950bf39463
 relacoes:
   cita:
-    - '[[obsidian/brain/REGISTRY.md]]'
+    - '[[legacy/brain/REGISTRY.md]]'
 ---
 
 # Dossiê preparado — C-098
@@ -46,4 +46,4 @@ Equivalente em fase `preparada`: não é autoritativo e não altera o claim lega
 
 ## Proveniência e reprodução
 
-Fonte: [[obsidian/brain/REGISTRY.md]]. SHA-256 do arquivo: `036c032f34243aaf900c9e2d30da772225954a4edfb933f7365128950bf39463`.
+Fonte: [[legacy/brain/REGISTRY.md]]. SHA-256 do arquivo: `036c032f34243aaf900c9e2d30da772225954a4edfb933f7365128950bf39463`.

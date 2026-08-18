@@ -19,7 +19,7 @@ legado_evidencia_sha256: c7d69b332593d30f6ec45085eddf7fdab00c249bbdab933c7c7b60c
 legado_registry_sha256: 036c032f34243aaf900c9e2d30da772225954a4edfb933f7365128950bf39463
 relacoes:
   retrata:
-    - '[[obsidian/brain/REGISTRY.md]] C-034'
+    - '[[legacy/brain/REGISTRY.md]] C-034'
 ---
 
 # Retratação preparada — R-08

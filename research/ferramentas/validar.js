@@ -381,7 +381,12 @@ function validateCodeHeaders(projectRoot, issues) {
 function normalizeWikiTarget(file, rawTarget, projectRoot) {
   const target = rawTarget.trim().replace(/\\/g, "/");
   if (!target) return file;
-  const base = /^(?:research|obsidian)\//.test(target) ? projectRoot : path.dirname(file);
+  // `obsidian` continua na lista de proposito: o rename de 2026-08-18 (commit 425706c) moveu a
+  // fonte legada para `legacy/`, mas os bundles congelados em research/tarefas/*/bundle/arquivos/
+  // guardam copias sob o caminho antigo, e registro historico datado nao se reescreve
+  // (AGENTS.md 2.4). Os tres prefixos sao raizes de projeto; qualquer outro resolve relativo ao
+  // arquivo. Sem `legacy` aqui, 70 wikilinks ja corrigidos continuavam sem resolver. OP-170.
+  const base = /^(?:research|obsidian|legacy)\//.test(target) ? projectRoot : path.dirname(file);
   let resolved = path.resolve(base, target);
   if (!path.extname(resolved)) resolved += ".md";
   const relative = path.relative(projectRoot, resolved);

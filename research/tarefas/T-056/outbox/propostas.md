@@ -5,6 +5,8 @@ estado_documental: em_revisao
 autoria: Guilherme Farias Lima
 criado_em: 2026-08-17
 atualizado_em: 2026-08-17
+decidido_por: agente-1
+decididas: 2
 ---
 
 # Propostas desta tarefa
@@ -46,3 +48,8 @@ autoridade para buscar. Custo estimado: baixo — e ler a secao `## Arquivos Tec
 documento que ja se decidiu congelar. Isto **nao** e critica ao montador de `T-056`, que
 declarou o que congelou e por que, arquivo por arquivo (`instrucoes.md` §4): e o passo que
 nenhuma norma pedia.
+
+## Decisão de agente-1 em 2026-08-18
+
+- **criada** `T-061` — medir o tipo aritmetico de hecke_ap.js e m2_ec_detrended.cpp, os dois produtores de C-012 que ficaram fora do bundle de T-056
+- **recusada** 2 (bundle congelou o documento base de um claim sem congelar os arquivos que o proprio documento base nomeia como produtores dos numeros): encaminhar por 'node research/ferramentas/oportunidades.js criar'

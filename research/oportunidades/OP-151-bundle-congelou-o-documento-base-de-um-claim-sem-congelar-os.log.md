@@ -1,0 +1,20 @@
+---
+id: research.historico.oportunidades-op-151-bundle-congelou-o-documento-base-de-um-claim-sem-congelar-os
+tipo_documento: operacao.historico_arquivo
+estado_documental: ativo
+autoria: Guilherme Farias Lima
+alvo: research/oportunidades/OP-151-bundle-congelou-o-documento-base-de-um-claim-sem-congelar-os.md
+criado_em: 2026-08-18
+atualizado_em: 2026-08-18
+---
+
+# Histórico — OP-151-bundle-congelou-o-documento-base-de-um-claim-sem-congelar-os.md
+
+Append-only. Protocolo: `research/governanca/protocolos/historico-de-arquivo.md`.
+
+## Entradas
+
+| # | data | papel | origem | tipo_mudanca | motivo | digest_depois |
+|--:|------|-------|--------|--------------|--------|---------------|
+| 1 | 2026-08-18 | sistema | T-056 | criacao | achado em T-056: bundle congelou o documento base de um claim sem congelar os quatro arquivos que esse documento nomeia como produtores dos numeros | f423872493d9 |
+| 2 | 2026-08-18 | arquiteto | manual | correcao | corpo do documento preenchido por agente-1 (oportunidade, criterio de morte e busca de duplicata) apos criacao pela ferramenta | dcf8dec0308b |

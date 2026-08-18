@@ -1,0 +1,20 @@
+---
+id: research.historico.oportunidades-op-153-bundle-congela-o-fonte-de-um-produtor-sem-congelar-provenien
+tipo_documento: operacao.historico_arquivo
+estado_documental: ativo
+autoria: Guilherme Farias Lima
+alvo: research/oportunidades/OP-153-bundle-congela-o-fonte-de-um-produtor-sem-congelar-provenien.md
+criado_em: 2026-08-18
+atualizado_em: 2026-08-18
+---
+
+# Histórico — OP-153-bundle-congela-o-fonte-de-um-produtor-sem-congelar-provenien.md
+
+Append-only. Protocolo: `research/governanca/protocolos/historico-de-arquivo.md`.
+
+## Entradas
+
+| # | data | papel | origem | tipo_mudanca | motivo | digest_depois |
+|--:|------|-------|--------|--------------|--------|---------------|
+| 1 | 2026-08-18 | sistema | RC-T-056 | criacao | achado em RC-T-056: bundle congela o fonte de um produtor sem congelar proveniencia: o baseline de versionamento (2026-07-14) e posterior as corridas que produziram os numeros (C-012, 2026-05-16) e nenhum bundle diz de qual versao o numero saiu | f1c249ce3a84 |
+| 2 | 2026-08-18 | arquiteto | manual | correcao | corpo do documento preenchido por agente-1 (oportunidade, criterio de morte e busca de duplicata) apos criacao pela ferramenta | 4e65692d18ee |

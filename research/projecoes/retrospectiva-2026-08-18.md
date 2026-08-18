@@ -20,8 +20,8 @@ atualizado_em: 2026-08-18
 
 - período: de **2026-08-16** (pulso anterior) até **2026-08-18**
 - **hipóteses testadas: 5** — T-034 (`concluida`), T-042 (`concluida`), T-043 (`concluida`), T-044 (`concluida`), T-054 (`concluida`) — fonte: eventos das tarefas de classe `pesquisa` terminais que responderam à própria pergunta (`falhou` só conta pelo critério de morte; parecer bloqueante aberto não conta)
-- tarefas terminais no período, por classe: `pesquisa` 5 — fonte: campo `classe` de `tarefa.md`
-- movimentos de fase/estado epistemológico: **1** lote(s) no período + **9** com data ilegível no log, contados à parte por não terem período — fonte: `research/migracao/propriedade.log.md`
+- tarefas terminais no período, por classe: `pesquisa` 5, `migracao` 1 — fonte: campo `classe` de `tarefa.md`
+- movimentos de fase/estado epistemológico: **2** lote(s) no período + **9** com data ilegível no log, contados à parte por não terem período — fonte: `research/migracao/propriedade.log.md`
 - labs com atividade registrada: **0** de 18 — fonte: última entrada datada de cada `lab.log.md`
 - oportunidades de pesquisa: abertas **10** (idade mediana 3 dia(s)), aceitas/em tarefa 1 — fonte: front matter em `research/oportunidades/`
 
@@ -32,11 +32,11 @@ atualizado_em: 2026-08-18
 - total: **61**
 - `bloqueada`: 8
 - `cancelada`: 20
-- `concluida`: 23
-- `contexto_pendente`: 4
-- `criada`: 4
+- `concluida`: 24
+- `contexto_pendente`: 5
+- `contexto_pronto`: 1
+- `criada`: 2
 - `falhou`: 1
-- `resultado_entregue`: 1
 
 ## Falhas — e a distinção que importa
 
@@ -50,7 +50,7 @@ atualizado_em: 2026-08-18
 ## Labs e fila
 
 - labs: 18, abertos 13, sem objeto **2**
-- oportunidades: 157, abertas 75, marcadas para lab 2
+- oportunidades: 159, abertas 77, marcadas para lab 2
 - pareceres bloqueantes: **5**
 - transições históricas (válidas quando ocorreram, fora do `NEXT` atual): 8
 
@@ -64,7 +64,7 @@ atualizado_em: 2026-08-18
 | classe | vivos |
 |---|--:|
 | `divergencia-nao-comparada` | 41 |
-| `residuo-de-conserto` | 11 |
+| `residuo-de-conserto` | 13 |
 | `conclusao-alem-da-amostra` | 9 |
 | `passivo-cientifico` | 8 |
 | `regressao` | 2 |
@@ -75,20 +75,20 @@ atualizado_em: 2026-08-18
 > estado é a diferença entre transições consecutivas. Espera acumulada mede **gargalo**;
 > parada agora mede **o que está preso**. São perguntas diferentes.
 
-- concluídas: **44**, mediana de **25.5h** e **9** transições da criação ao fim
-- gargalo: **`criada`** com 1316.7h somadas em 61 passagens
-- viva parada há mais tempo: **T-040** em `bloqueada` há 42.4h
+- concluídas: **45**, mediana de **25.5h** e **9** transições da criação ao fim
+- gargalo: **`criada`** com 1324.4h somadas em 61 passagens
+- viva parada há mais tempo: **T-040** em `bloqueada` há 44.5h
 
 | estado | espera acumulada | passagens | média |
 |---|--:|--:|--:|
-| `criada` | 1316.7h | 61 | 21.6h |
-| `bloqueada` | 173.6h | 28 | 6.2h |
-| `contexto_pronto` | 121h | 30 | 4h |
-| `resultado_entregue` | 61.2h | 35 | 1.7h |
-| `contexto_pendente` | 60.3h | 58 | 1h |
-| `em_revisao` | 59.4h | 33 | 1.8h |
-| `em_conformidade` | 32.9h | 20 | 1.6h |
-| `montando_contexto` | 31.8h | 54 | 0.6h |
+| `criada` | 1324.4h | 61 | 21.7h |
+| `bloqueada` | 189.9h | 28 | 6.8h |
+| `contexto_pronto` | 121h | 31 | 3.9h |
+| `contexto_pendente` | 68.9h | 60 | 1.1h |
+| `resultado_entregue` | 62.3h | 35 | 1.8h |
+| `em_revisao` | 59.6h | 34 | 1.8h |
+| `em_conformidade` | 33.1h | 21 | 1.6h |
+| `montando_contexto` | 31.8h | 55 | 0.6h |
 | `reivindicada` | 5.9h | 30 | 0.2h |
 | `executando` | 1.9h | 30 | 0.1h |
 

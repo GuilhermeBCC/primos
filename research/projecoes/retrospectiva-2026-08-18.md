@@ -30,12 +30,13 @@ atualizado_em: 2026-08-18
 ## Tarefas
 
 - total: **61**
-- `bloqueada`: 7
+- `bloqueada`: 8
 - `cancelada`: 20
 - `concluida`: 23
 - `contexto_pendente`: 4
-- `criada`: 6
+- `criada`: 4
 - `falhou`: 1
+- `resultado_entregue`: 1
 
 ## Falhas — e a distinção que importa
 
@@ -49,7 +50,7 @@ atualizado_em: 2026-08-18
 ## Labs e fila
 
 - labs: 18, abertos 13, sem objeto **2**
-- oportunidades: 155, abertas 73, marcadas para lab 2
+- oportunidades: 157, abertas 75, marcadas para lab 2
 - pareceres bloqueantes: **5**
 - transições históricas (válidas quando ocorreram, fora do `NEXT` atual): 8
 
@@ -62,8 +63,8 @@ atualizado_em: 2026-08-18
 
 | classe | vivos |
 |---|--:|
-| `divergencia-nao-comparada` | 40 |
-| `residuo-de-conserto` | 10 |
+| `divergencia-nao-comparada` | 41 |
+| `residuo-de-conserto` | 11 |
 | `conclusao-alem-da-amostra` | 9 |
 | `passivo-cientifico` | 8 |
 | `regressao` | 2 |
@@ -75,21 +76,21 @@ atualizado_em: 2026-08-18
 > parada agora mede **o que está preso**. São perguntas diferentes.
 
 - concluídas: **44**, mediana de **25.5h** e **9** transições da criação ao fim
-- gargalo: **`criada`** com 1305.9h somadas em 61 passagens
-- viva parada há mais tempo: **T-051** em `criada` há 56h
+- gargalo: **`criada`** com 1316.7h somadas em 61 passagens
+- viva parada há mais tempo: **T-040** em `bloqueada` há 42.4h
 
 | estado | espera acumulada | passagens | média |
 |---|--:|--:|--:|
-| `criada` | 1305.9h | 61 | 21.4h |
-| `bloqueada` | 158.6h | 27 | 5.9h |
-| `contexto_pronto` | 120.8h | 29 | 4.2h |
-| `resultado_entregue` | 61.2h | 34 | 1.8h |
+| `criada` | 1316.7h | 61 | 21.6h |
+| `bloqueada` | 173.6h | 28 | 6.2h |
+| `contexto_pronto` | 121h | 30 | 4h |
+| `resultado_entregue` | 61.2h | 35 | 1.7h |
+| `contexto_pendente` | 60.3h | 58 | 1h |
 | `em_revisao` | 59.4h | 33 | 1.8h |
-| `contexto_pendente` | 51.9h | 56 | 0.9h |
 | `em_conformidade` | 32.9h | 20 | 1.6h |
-| `montando_contexto` | 31.7h | 52 | 0.6h |
-| `reivindicada` | 5.9h | 29 | 0.2h |
-| `executando` | 1.8h | 29 | 0.1h |
+| `montando_contexto` | 31.8h | 54 | 0.6h |
+| `reivindicada` | 5.9h | 30 | 0.2h |
+| `executando` | 1.9h | 30 | 0.1h |
 
 ## Achados
 

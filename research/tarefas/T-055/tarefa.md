@@ -4,13 +4,13 @@ tipo_documento: operacao.tarefa
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tarefa_id: T-055
-estado_operacional: reivindicada
+estado_operacional: resultado_entregue
 papel: agente-cientifico
 classe: pesquisa
 prioridade: 6
 criterio_de_morte: A tarefa derivada **falha** se:  1. a varredura textual dos 79 claims achar **zero** entradas com rótulo de suporte sem    consumidor nomeado além de `C-081` e `C-093` — dois casos não sustentam prática nova, e a    correção pontual das duas linhas basta; 2. a regra, aplicada retroativamente a um claim **sadio** conhecido (ex.: `C-109`, teorema    R4), o reprovar — sinal de que o critério mede outra coisa; 3. não existir formulação de (b) que separe *falsificador executado* de *falsificador    imaginável*: se qualquer redução puder alegar "o falsificador é não achar contraexemplo", a    exigência é vazia.
 criado_em: 2026-08-16T19:32:14.045Z
-atualizado_em: 2026-08-18T21:49:04.109Z
+atualizado_em: 2026-08-18T21:59:59.106Z
 ---
 
 # T-055 — REGISTRY aceita rotulo 'consistente com X' sem nomear qual teorema consumiria o dado, e reducao a lema unico sem registr

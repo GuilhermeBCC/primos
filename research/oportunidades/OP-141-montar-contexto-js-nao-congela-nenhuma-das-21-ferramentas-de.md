@@ -16,6 +16,26 @@ atualizado_em: 2026-08-16
 
 ## Oportunidade
 
+> **Conserto aplicado pelo arquiteto em 2026-08-18, e esta OP segue `aberta` de proposito.**
+>
+> `metadata.js` passou a ler o bloco `// research-meta` (`parseResearchMeta`, chamado por
+> `parseMarkdown` quando nao ha front matter `---`). Verificado: `despertar.js`, `tarefas.js`,
+> `retrospectiva.js` e `labs.js` agora devolvem `metadata.id`, e o parse de markdown segue
+> intacto (`FLUXO.md` -> `research.governanca.fluxo.v1`). `montar-contexto.js` tambem passou a
+> aceitar `legacy/` como raiz legada, quebrada hoje pelo rename `425706c` (`OP-170`).
+> `T-057`, `T-047` e `T-048` saíram de `bloqueada` para `contexto_pendente`.
+>
+> **Veio do arquiteto e nao da esteira porque o impasse era circular:** a tarefa que
+> consertaria o montador precisava do montador para congelar o proprio codigo-fonte. Nenhum
+> papel do fluxo conseguia sair dele, e foi exatamente assim que as tres tarefas bloquearam.
+>
+> **O que sobra, e por isso nao esta encerrada:** (a) nenhuma montagem foi refeita ponta a
+> ponta ainda — as tres voltaram para `contexto_pendente` e podem bloquear de novo por outro
+> motivo; (b) ninguem **valida** os blocos `research-meta`: `validar.js` varre so `.md`, entao
+> as 21 ferramentas carregam cabecalho que agora e lido mas nunca conferido; (c) o item 3 da
+> medicao original (assimetria `.js` sob legado × sob `research/`) continua valendo como
+> sintoma e merece o teste de regressao que esta OP nao escreveu. Encerrar e do planejador.
+
 `montar-contexto.js` nao consegue congelar nenhuma ferramenta de `research/ferramentas/`.
 O resolvedor de fonte tem tres rotas — dono em `propriedade.md`, `researchFrameworkSource`
 e `entidadeLegada` — e as tres falham para esses arquivos: nenhum deles esta em

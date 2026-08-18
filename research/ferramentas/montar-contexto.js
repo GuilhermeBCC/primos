@@ -133,8 +133,13 @@ function researchFrameworkSource(projectRoot, entity, requested) {
 // A guarda que a decisao acrescentou, e que nenhuma das duas opcoes originais tinha: ausencia
 // so resolve para `obsidian/`. Caminho fora de la reivindica autoridade do lado `research/`
 // sem registro algum, e ai a irresolucao esta certa.
+// `legacy/` entrou em 2026-08-18: o commit 425706c renomeou obsidian/ -> legacy/ (3695
+// arquivos, rename puro). Os dois prefixos valem — bundles congelados guardam copias sob o
+// caminho antigo e registro historico datado nao se reescreve (AGENTS.md 2.4). OP-170.
+const RAIZES_LEGADAS = ["legacy/", "obsidian/"];
+
 function entidadeLegada(projectRoot, requested) {
-  if (!requested.startsWith("obsidian/")) return null;
+  if (!RAIZES_LEGADAS.some((r) => requested.startsWith(r))) return null;
   const file = resolveWithin(projectRoot, requested, "fonte legada");
   if (!fs.existsSync(file)) return null;
   return { origin: "obsidian", file };
@@ -152,7 +157,7 @@ function resolveSources(spec, projectRoot, ownership) {
     if (!owner && !framework && !legada) {
       // Ausencia do manifesto NAO e mais motivo de irresolucao — ver `entidadeLegada`. O que
       // sobra aqui e ausencia com caminho que reivindica o lado `research/` sem registro.
-      unresolved.push({ referencia: entity, motivo: `entidade ausente do manifesto de propriedade e caminho fora de obsidian/: ${requested}` });
+      unresolved.push({ referencia: entity, motivo: `entidade ausente do manifesto de propriedade e caminho fora de legacy/ ou obsidian/: ${requested}` });
       exclusions.push({ caminho: requested, motivo: "propriedade nao resolvida" });
       continue;
     }

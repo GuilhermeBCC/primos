@@ -125,10 +125,39 @@ function parseYamlSubset(content, source = "front matter") {
   return root;
 }
 
+// Cabecalho de CODIGO. `research/schemas/cabecalho.schema.md` manda todo arquivo carregar
+// cabecalho, e diz que em codigo ele vem como bloco `research-meta` em comentario. Nenhuma
+// ferramenta lia esse bloco: `parseMarkdown` so entendia front matter `---`, entao
+// `parseMarkdownFile` devolvia `metadata: null` para as 21 ferramentas de
+// `research/ferramentas/`. A consequencia nao era cosmetica — `montar-contexto.js` resolve
+// fonte normativa comparando `metadata.id` com a entidade pedida, e com `null` a rota morria:
+// nenhuma ferramenta do fluxo podia ser congelada em bundle, e T-047, T-048 e T-057
+// bloquearam por isso (OP-141). O impasse era circular: a tarefa que consertaria o montador
+// precisava do montador para congelar o proprio codigo-fonte.
+//
+// Aceita shebang antes do bloco, e para na primeira linha que nao e comentario.
+const RX_RESEARCH_META = /^(?:#![^\n]*\r?\n)?\/\/ research-meta\r?\n((?:\/\/[^\n]*\r?\n)*)/;
+
+function parseResearchMeta(normalized, source) {
+  const match = normalized.match(RX_RESEARCH_META);
+  if (!match) return null;
+  const corpo = match[1]
+    .split(/\r?\n/)
+    .filter((l) => l.startsWith("//"))
+    .map((l) => l.replace(/^\/\/ ?/, ""))
+    .join("\n");
+  if (!corpo.trim()) return null;
+  return {
+    metadata: parseYamlSubset(corpo, source),
+    body: normalized.slice(match[0].length),
+    frontMatter: corpo,
+  };
+}
+
 function parseMarkdown(content, source = "documento") {
   const normalized = content.replace(/^\uFEFF/, "");
   if (!normalized.startsWith("---\n") && !normalized.startsWith("---\r\n")) {
-    return { metadata: null, body: normalized, frontMatter: null };
+    return parseResearchMeta(normalized, source) || { metadata: null, body: normalized, frontMatter: null };
   }
   const match = normalized.match(/^---\r?\n([\s\S]*?)\r?\n---(?:\r?\n|$)/);
   if (!match) throw new MetadataError(source, "front matter nao foi fechado");

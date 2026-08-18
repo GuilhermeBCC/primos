@@ -4,13 +4,13 @@ tipo_documento: operacao.tarefa
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tarefa_id: T-058
-estado_operacional: criada
+estado_operacional: bloqueada
 papel: agente-cientifico
 classe: pesquisa
 prioridade: 3
 criterio_de_morte: rodar `m2_ec_fast.cpp` (produtor declarado do `0.894`, `resultados_m2_ec_2026-05-16.md:47`)
 criado_em: 2026-08-17T00:26:15.375Z
-atualizado_em: 2026-08-17T00:26:15.375Z
+atualizado_em: 2026-08-18T07:12:01.918Z
 ---
 
 # T-058 — medir se `0.894` sobrevive — a clausula que separa as saidas (2) e (3) de `OP-053`

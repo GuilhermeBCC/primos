@@ -81,11 +81,11 @@ Buscado em `research/oportunidades/` (rebusca no fechamento, conforme a lição 
 `OP-037`): `Isaev` → 0; `2508.18731` → 0; `denominador` → 0; `assintotica publicada` → 0;
 `delta_k|deficit de clique` → **1**, a `OP-090`.
 
-**`OP-090` não é duplicata e não é coberta por esta.** Ela é `defeito /
-divergencia-nao-comparada` sobre `lab.md` × `estado.md` discordarem se `δ_k` é pergunta
-**viva**; esta é `registro` sobre o **conteúdo do portão** estar apontando para um paper que
-conta outro objeto. Se `OP-090` for aceita e a linha for declarada arquivada, esta perde o
-objeto junto — a dependência fica registrada aqui em vez de virar surpresa na triagem.
+**`OP-090` foi ABSORVIDA por esta oportunidade em 2026-08-18** e removida do diretório;
+o conteúdo íntegro dela está na seção *"OP-090 absorvida"* abaixo. Motivo da absorção: a
+`OP-090` seria triada primeiro e decidiria, sozinha, se a linha `δ_k` está viva — sem o
+achado de que o candidato do portão conta outro objeto. As duas decidem o mesmo destino.
+**A dependência permanece: se a `OP-090` estiver certa, esta oportunidade perde o objeto.**
 
 **Não foi buscado em `obsidian/`**, que é o projeto legado.
 
@@ -93,6 +93,85 @@ objeto junto — a dependência fica registrada aqui em vez de virar surpresa na
 primeira tentativa desta auditoria mediu a hipótese "H4", que vive no `README` **legado** em
 `obsidian/`. O `lab.md` migrado declara que aquela exposição narrativa **não é** o objeto do
 lab, e o resultado foi descartado sem virar oportunidade.
+
+## OP-090 absorvida (2026-08-18)
+
+**Esta seção é a `OP-090` inteira, movida para cá e depois removida do diretório.** A ordem
+de triagem era o motivo: decidida sozinha, a `OP-090` pergunta apenas *"a linha está viva?"*
+— e o curador responderia sem saber que o candidato do portão conta outro objeto. As duas
+perguntas decidem o mesmo destino e agora chegam juntas.
+
+**A dependência é real e está invertida em relação à ordem de leitura: se a `OP-090` estiver
+certa e a linha `δ_k` estiver arquivada, o achado sobre o denominador não tem objeto.** Leia
+esta seção antes do resto deste documento.
+
+Metadados originais, preservados:
+
+```yaml
+id: OP-090
+tipo_documento: investigacao.oportunidade
+estado_documental: ativo
+autoria: Guilherme Farias Lima
+tipo: defeito
+classe_defeito: divergencia-nao-comparada
+estado: aberta
+origem: levantamento de estado dos labs, 2026-08-15
+criado_em: 2026-08-15
+atualizado_em: 2026-08-15
+```
+
+### OP-090 — lab.md da inevitabilidade trata delta_k como pergunta viva mas estado.md arquivou a linha em 2026-08-03 como ganho
+
+#### Oportunidade (da OP-090)
+
+`research/labs/inevitabilidade-estrutural-primos-ramsey/lab.md:20` (objeto formulado por
+T-034 em 14/ago) apresenta `δ_k(n)` como pergunta viva, com fonte em `LOG_HISTORICO.md`;
+mas `obsidian/labs/inevitabilidade_estrutural_primos_ramsey/pesquisa/estado.md:13`
+(2026-08-05) diz que **a linha H5/δ_k foi arquivada em 2026-08-03 como ganho** (negativo
+limpo) e que a próxima ação é "formalizar H1/H2/H4 ou encerrar o lab — não há terceira
+opção". Duas fontes divergem sobre o mesmo fato e nada as compara — e `LOG_HISTORICO.md`
+é o arquivo de estados **superados** que o próprio lab manda não ler no ciclo normal.
+
+#### Por que vale (da OP-090)
+
+Se a divergência ficar, a esteira aceita tarefa sobre pergunta morta — o desperdício exato
+que os 18 cancelamentos de OP-041 já custaram uma vez. E T-034 está em
+`resultado_entregue`: o achado chega a tempo de o revisor da entrega usá-lo.
+
+#### Custo estimado (da OP-090)
+
+Pequeno: reformular o objeto do lab a partir de `estado.md` (H1/H2/H4, ou proposta de
+encerramento), com histórico.
+
+#### Critério de morte (da OP-090)
+
+Comparadas as duas fontes, o objeto reformulado ainda citar `δ_k` como pergunta viva; ou
+existir documento pós-2026-08-03 que reabra `δ_k` — nesse caso o defeito não existe e a OP
+se recusa com esse motivo.
+
+#### Busca de duplicata (da OP-090)
+
+Buscado "delta", "inevitabilidade", "H5" na fila e em `research/oportunidades/`: nenhuma
+OP trata da divergência. `δ_∞(3)≈0,9293` (Exp07) confere em
+`obsidian/labs/inevitabilidade_estrutural_primos_ramsey/validacoes/exp07_beta_model_core_resultado.md:25`
+— o número é real; o que está em disputa é a linha estar viva ou arquivada.
+
+#### Decisão (da OP-090)
+
+Estava **vazia** quando a absorção ocorreu: a `OP-090` **nunca foi triada**. Nada foi
+decidido por quem a absorveu — o autor de uma oportunidade não preenche `## Decisão`, e
+quem escreveu esta linha é o autor da `OP-168`. A decisão sobre as duas continua inteira
+com o planejador.
+
+#### Histórico da OP-090, preservado
+
+O arquivo de histórico da `OP-090` foi removido junto com ela; suas duas entradas ficam aqui,
+porque procedência apagada é indistinguível de procedência que nunca existiu.
+
+| # | data | papel | origem | tipo_mudanca | motivo | digest_depois |
+|--:|------|-------|--------|--------------|--------|---------------|
+| 1 | 2026-08-15 | sistema | levantamento de estado dos labs, 2026-08-15 | criacao | achado em levantamento de estado dos labs, 2026-08-15: lab.md da inevitabilidade trata delta_k como pergunta viva mas estado.md arquivou a linha em 2026-08-03 como ganho | 0c6467f2d2d1 |
+| 2 | 2026-08-15 | arquiteto | dono mandou por ciencia na esteira, 2026-08-15 | extensao | o esqueleto gerado exige corpo preenchido antes da triagem; preenchidos pergunta falseavel, artefato com caminho, custo, criterio de morte e busca de duplicata a partir do levantamento de estado dos labs | e42a3906ec76 |
 
 ## Limitações declaradas
 

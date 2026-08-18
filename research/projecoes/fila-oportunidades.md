@@ -35,7 +35,6 @@ Total: 169.
 | OP-087 | `pesquisa` | aberta | objeto do LAB-UNIFICACAO-FINE-STRUCTURE-ALPHA; baseline SNR 7,71 em N=2e6; dono mandou por ciencia na esteira, 2026-08-15 | 2026-08-15 | [[research/oportunidades/OP-087-picos-fft-em-gamma-n-2-do-crivo-squarefree-sobrevivem-a-n-1e]] |
 | OP-088 | `pesquisa` | aberta | objeto do LAB-CRIVO-TENSORIAL-BRIDGE; CTB-P-001 formulada no legado; dono mandou por ciencia na esteira, 2026-08-15 | 2026-08-15 | [[research/oportunidades/OP-088-v-chapeu-k-x-e-o-1-em-x-ou-cresce-como-ln-q-decide-o-que-res]] |
 | OP-089 | `pesquisa` | aberta | objeto do LAB-MERTENS-OSCILACAO-SEGUNDA-ORDEM; D-005 com 2a e ultima tentativa; dono mandou por ciencia na esteira, 2026-08-15 | 2026-08-15 | [[research/oportunidades/OP-089-estatistica-de-o-p-de-mertens-2a-ordem-com-poder-discriminan]] |
-| OP-090 | `defeito` | aberta | levantamento de estado dos labs, 2026-08-15 | 2026-08-15 | [[research/oportunidades/OP-090-lab-md-da-inevitabilidade-trata-delta-k-como-pergunta-viva-m]] |
 | OP-093 | `defeito` | aberta | T-041 (agente-2, revisor-critico), achado 1 de RC-T-041 | 2026-08-15 | [[research/oportunidades/OP-093-varredura-de-retratacao-cobre-o-simbolo-em-unicode-e-ascii-m]] |
 | OP-094 | `defeito` | aberta | T-041 (agente-2, revisor-critico), achado 2 de RC-T-041 | 2026-08-15 | [[research/oportunidades/OP-094-preparar-linhagem-js-trunca-id-e-nome-de-arquivo-em-54-chars]] |
 | OP-097 | `defeito` | aberta | painel de refutadores da OP-023 | 2026-08-15 | [[research/oportunidades/OP-097-entrega-de-t-012-afirma-na-linha-60-e-nega-na-linha-70-que-3]] |
@@ -105,6 +104,7 @@ Total: 169.
 | OP-167 | `defeito` | aberta | T-062 | 2026-08-18 | [[research/oportunidades/OP-167-criterio-de-morte-de-t-062-afirma-que-a-falha-derrubaria-os-]] |
 | OP-168 | `registro` | aberta | auditoria externa por harness de descoberta (repositorio descobrir-algo-novo, experimento claim_deficit_denominador.py), 2026-08-18 | 2026-08-18 | [[research/oportunidades/OP-168-o-unico-candidato-a-fechar-o-denominador-do-delta-k-conta-d-]] |
 | OP-169 | `defeito` | aberta | T-062 (agente-1, revisor-critico, despertar de 2026-08-18T15:15Z) | 2026-08-18 | [[research/oportunidades/OP-169-os-criterios-de-morte-de-op-111-e-op-155-dispararam-juntos-e]] |
+| OP-170 | `defeito` | aberta | medido pelo arquiteto em 2026-08-18: commit 425706c (autocommit 10:34) renomeia 3695 arquivos de obsidian/ para legacy/ com zero linha alterada; nenhuma tarefa ou oportunidade menciona o rename | 2026-08-18 | [[research/oportunidades/OP-170-obsidian-foi-renomeada-para-legacy-fora-do-rito-e-nenhuma-re]] |
 
 ## Aceitas
 

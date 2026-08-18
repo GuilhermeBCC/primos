@@ -4,13 +4,13 @@ tipo_documento: operacao.tarefa
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tarefa_id: T-067
-estado_operacional: criada
+estado_operacional: contexto_pronto
 papel: agente-cientifico
 classe: pesquisa
 prioridade: 3
 criterio_de_morte: a tarefa falha se a diferenca exata for nao nula em qualquer `(p,m)` alcancado pela coluna de fatoracao real, e nesse caso o resultado e o par divergente, o valor de `T` pelas duas rotas e o tamanho da diferenca — o que derrubaria Kummer no primo em questao, nao a combinatoria de digitos; falha tambem se a faixa aritmetica alcancada nao superar `m=4` em nenhum primo novo, porque `T-065` ja tem `m=4` em `p=7` e `p=11` por fatoracao real e repetir a mesma altura em primo maior nao acrescenta faixa — nesse caso o resultado e a curva de custo medida e o teto que ela impoe
 criado_em: 2026-08-18T22:50:18.243Z
-atualizado_em: 2026-08-18T22:50:18.243Z
+atualizado_em: 2026-08-18T23:39:33.873Z
 ---
 
 # T-067 — estender a coluna aritmetica (fatoracao real) a p=13 m=4 e a p=17 e p=19

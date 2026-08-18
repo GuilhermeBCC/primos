@@ -517,6 +517,68 @@ def anomalia_potencia_de_primo() -> None:
               f"  {'(bate)' if F(tv) == tf else '(NAO bate)'}")
 
 
+def T_por_fatoracao_real(p: int, m: int) -> int:
+    """COLUNA ARITMETICA GENUINA: T = soma de v_p(C(n,k)) fatorando C(n,k) de fato.
+
+    Nao usa Kummer, nao usa Legendre, nao usa carries. Gera cada linha de Pascal
+    por recorrencia exata em inteiros (C(n,k+1) = C(n,k)*(n-k)/(k+1)) e extrai o
+    expoente p-adico por divisao sucessiva. E a unica rotina deste programa em que
+    a primalidade de p carrega peso: se Kummer falhasse em p, esta coluna divergiria
+    da contada.
+
+    Custo: O(p^2m) operacoes sobre inteiros de ate ~p^m/2 digitos. E o teto de
+    faixa mais baixo do programa, e o motivo esta declarado no resultado.
+    """
+    N = p ** m
+    total = 0
+    for n in range(N):
+        c = 1
+        for k in range(n + 1):
+            x = c
+            e = 0
+            while x % p == 0:
+                x //= p
+                e += 1
+            total += e
+            c = c * (n - k) // (k + 1)
+    return total
+
+
+# teto por CUSTO, nao por escolha: p=11 m=4 rodou fora deste default (secao 5.3
+# do resultado) e p=13 m=4 nao foi tentado. Ver "o que eu nao medi".
+TETO_ARITMETICO = {7: 4, 11: 3, 13: 3}
+
+
+def coluna_aritmetica_real() -> list[tuple]:
+    """A coluna com conteudo aritmetico, contra a contada e contra a forma fechada.
+
+    Existe porque o gate 7.1 deste programa NAO e um controle positivo valido em
+    base prima: ali `T_valuacao` computa v_b como min sobre os fatores primos via
+    contagem de carries, entao para b primo as duas colunas sao a MESMA conta e
+    concordar e tautologia. Aqui a fatoracao e real.
+    """
+    print("\n--- coluna aritmetica por fatoracao real de C(n,k) (nao tautologica) ---")
+    print("  p  m | coeficientes | T por fatoracao | T contado | forma fechada | bate")
+    out = []
+    for p in (7, 11, 13):
+        for m in range(1, TETO_ARITMETICO[p] + 1):
+            N = p ** m
+            n_coef = N * (N + 1) // 2
+            t0 = time.perf_counter()
+            t_fat = T_por_fatoracao_real(p, m)
+            dt = time.perf_counter() - t0
+            t_cont = T_enumerado(p, m)
+            t_fech = T_forma_fechada_rota20(p, m)
+            bate = (t_fat == t_cont) and (F(t_fat) == t_fech)
+            out.append((p, m, n_coef, t_fat, t_cont, t_fech, bate, dt))
+            print(f"  {p:2d}  {m} | {n_coef:12,} | {t_fat:15,} | {t_cont:9,} | "
+                  f"{str(t_fech):13} | {'SIM' if bate else 'NAO'}  [{dt:.1f}s]")
+    tot = sum(o[2] for o in out)
+    ruins = [o for o in out if not o[6]]
+    print(f"  total: {tot:,} coeficientes de fato fatorados, {len(ruins)} divergencias")
+    return out
+
+
 def precedencia_script_12() -> None:
     """Criterio de aceitacao 5 — o p=7 do script 12 (Rota 16) e precedente?
 
@@ -625,6 +687,7 @@ def main() -> int:
         print(f"    b={l['base_b']} m={l['m']}: v_b bate em base composta")
 
     anomalia_potencia_de_primo()
+    coluna_aritmetica_real()
 
     return 0
 

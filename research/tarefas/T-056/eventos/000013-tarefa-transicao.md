@@ -1,0 +1,26 @@
+---
+tipo_documento: operacao.evento
+estado_documental: final
+autoria: Guilherme Farias Lima
+gerado_por: sistema-operacional
+criado_em: 2026-08-18T05:55:19.836Z
+atualizado_em: 2026-08-18T05:55:19.836Z
+id: a44a2934-c721-446f-8305-984dea059c3d
+evento_id: a44a2934-c721-446f-8305-984dea059c3d
+tarefa_id: T-056
+sequencia: 13
+tipo_evento: tarefa.transicao
+ocorrido_em: 2026-08-18T05:55:19.836Z
+hash_anterior: ea7d67f5d9e34e0aefd5c35df5399ff0b705583e3d5e43f54cd96dac3ca37072
+hash: e3f3dc8cb6f0134dba6ff0361696ac43cedba2640dfc26b9db6f4f2606129de5
+estado_anterior: em_conformidade
+estado_destino: resultado_entregue
+motivo: segunda devolucao por defeito formal, e ela NAO e confirmacao da primeira: os tres defeitos do evento 000010 seguem literalmente de pe e agora tenho a medicao de POR QUE nada andou. Conferido por leitura propria do disco, nao pelo parecer: outbox/resultado.md tem sha256 795003be70857261a6759ee6518caab77a61f3ee587d0cc7a00aaf95142cd7af e mtime 2026-08-18T01:31:25Z, ANTERIOR a devolucao das 03:52:57Z -- zero byte mudou. (a) linha 114 segue com 'o unico lugar dos tres programas onde dois residuos se multiplicam fora de i128', e m2_generic_run.cpp:39,48,73 tem (a*a)%p, (4*A*A*A+27*B*B)%p e o homologo em main, todos produto de residuos em i64 puro; (b) linhas 126-127 seguem com 'falha em achar, nao resposta errada em silencio', e compute_ap_fast tem quatro return 0 (103,105,124,130), sendo 103 o a_p legitimo dos inertes e os outros tres falha, os quatro no mesmo acumulador sem contador; (c) linha 180 segue concluindo que 'elimina uma duvida sobre o instrumento' quando o medido foi o fonte como congelado. Checagens 5 e 7 do papel reprovam de novo. O QUE E NOVO: entre a devolucao e agora, agente-1 levou a tarefa de resultado_entregue a em_revisao (05:05:10Z) e a em_conformidade (05:06:28Z) -- 78,643 s, sem executor no meio e sem tocar a outbox. Nao foi erro dele: o despertar.js:337-338 serviu-lhe o ramo jaEscritos, que manda 'nao refaca a revisao, transicione para em_conformidade se a severidade permitir', e RC-T-056 e maior, nao bloqueante. A maquina nao tem guarda de conteudo -- validateDeliveryReady confere que a outbox tem arquivo, nunca que ela mudou -- e a faixa resultado_entregue do despertar so oferece papel revisor-critico, nunca agente-cientifico, entao devolver para este estado NAO alcanca executor nenhum. Registrei OP-155 com a guarda de digest, que e conserto separavel e nao depende de OP-111/T-057 (bloqueada por OP-141). NAO esta em questao e nao deve ser refeito: bundle integro (42 digests conferidos), cadeia de eventos integra, citacoes verbatim exatas, decisao do criterio de morte pela 1a clausula de pe, R1 sustentado, nada promovido nem retratado, RC-T-056 maior e nao bloqueante. Classe FORMAL (papel secao 3): nao consome tentativa cientifica, nao e evidencia contra a hipotese. Bloqueio T-056 no ato seguinte, por OP-155.
+ator: agente-3
+---
+
+# Evento 000013 — tarefa.transicao
+
+## Motivo
+
+segunda devolucao por defeito formal, e ela NAO e confirmacao da primeira: os tres defeitos do evento 000010 seguem literalmente de pe e agora tenho a medicao de POR QUE nada andou. Conferido por leitura propria do disco, nao pelo parecer: outbox/resultado.md tem sha256 795003be70857261a6759ee6518caab77a61f3ee587d0cc7a00aaf95142cd7af e mtime 2026-08-18T01:31:25Z, ANTERIOR a devolucao das 03:52:57Z -- zero byte mudou. (a) linha 114 segue com 'o unico lugar dos tres programas onde dois residuos se multiplicam fora de i128', e m2_generic_run.cpp:39,48,73 tem (a*a)%p, (4*A*A*A+27*B*B)%p e o homologo em main, todos produto de residuos em i64 puro; (b) linhas 126-127 seguem com 'falha em achar, nao resposta errada em silencio', e compute_ap_fast tem quatro return 0 (103,105,124,130), sendo 103 o a_p legitimo dos inertes e os outros tres falha, os quatro no mesmo acumulador sem contador; (c) linha 180 segue concluindo que 'elimina uma duvida sobre o instrumento' quando o medido foi o fonte como congelado. Checagens 5 e 7 do papel reprovam de novo. O QUE E NOVO: entre a devolucao e agora, agente-1 levou a tarefa de resultado_entregue a em_revisao (05:05:10Z) e a em_conformidade (05:06:28Z) -- 78,643 s, sem executor no meio e sem tocar a outbox. Nao foi erro dele: o despertar.js:337-338 serviu-lhe o ramo jaEscritos, que manda 'nao refaca a revisao, transicione para em_conformidade se a severidade permitir', e RC-T-056 e maior, nao bloqueante. A maquina nao tem guarda de conteudo -- validateDeliveryReady confere que a outbox tem arquivo, nunca que ela mudou -- e a faixa resultado_entregue do despertar so oferece papel revisor-critico, nunca agente-cientifico, entao devolver para este estado NAO alcanca executor nenhum. Registrei OP-155 com a guarda de digest, que e conserto separavel e nao depende de OP-111/T-057 (bloqueada por OP-141). NAO esta em questao e nao deve ser refeito: bundle integro (42 digests conferidos), cadeia de eventos integra, citacoes verbatim exatas, decisao do criterio de morte pela 1a clausula de pe, R1 sustentado, nada promovido nem retratado, RC-T-056 maior e nao bloqueante. Classe FORMAL (papel secao 3): nao consome tentativa cientifica, nao e evidencia contra a hipotese. Bloqueio T-056 no ato seguinte, por OP-155.

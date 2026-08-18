@@ -4,13 +4,13 @@ tipo_documento: operacao.tarefa
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tarefa_id: T-063
-estado_operacional: contexto_pendente
+estado_operacional: contexto_pronto
 papel: agente-cientifico
 classe: pesquisa
 prioridade: 3
 criterio_de_morte: a tarefa falha se a media contada divergir da media pela forma fechada em qualquer `(p,m)` alcancavel, ou se a faixa de `m` que a contagem alcanca for pequena demais para distinguir `O(p^-m)` de qualquer outro decaimento — nesse caso o resultado e a faixa alcancada e o que ela nao separa, nao um match declarado
 criado_em: 2026-08-18T11:29:35.365Z
-atualizado_em: 2026-08-18T15:25:06.434Z
+atualizado_em: 2026-08-18T15:38:41.976Z
 ---
 
 # T-063 — instrumentar a Rota 21 com a lei de erro analitica e uma media empirica de fato contada

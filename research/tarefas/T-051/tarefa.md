@@ -4,14 +4,14 @@ tipo_documento: operacao.tarefa
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tarefa_id: T-051
-estado_operacional: em_conformidade
+estado_operacional: concluida
 papel: montador-contexto
 lab: LAB-SATO-TATE-VERTICAL-CLIQUES
 classe: migracao
 prioridade: 5
 criterio_de_morte: (a) bundle do lote acima de 1.000.000 bytes textuais na montagem (T-038 mediu 552.918 B); (b) rodado o transcritor corrigido, qualquer um dos 22 preparados ainda afirmar ausencia de status ou rigor sobre origem que declare, reproduzindo o achado 1 de RC-T-038, verificado no minimo contra auditoria_split_irred_selberg_j_v1 (declara R3 na linha 55, PASSOU na 43).
 criado_em: 2026-08-15T21:54:11.831Z
-atualizado_em: 2026-08-18T09:16:20.252Z
+atualizado_em: 2026-08-18T09:29:46.657Z
 ---
 
 # T-051 — Migrar sato_tate_vertical_cliques - lote s2-auditoria com o transcritor corrigido (substitui T-038, fecha RC-T-038)

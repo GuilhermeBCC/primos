@@ -1,0 +1,20 @@
+---
+id: research.historico.oportunidades-op-148-paper-kummercarries-pdf-2-168-581-b-e-binario-e-nao-entra-em
+tipo_documento: operacao.historico_arquivo
+estado_documental: ativo
+autoria: Guilherme Farias Lima
+alvo: research/oportunidades/OP-148-paper-kummercarries-pdf-2-168-581-b-e-binario-e-nao-entra-em.md
+criado_em: 2026-08-17
+atualizado_em: 2026-08-17
+---
+
+# Histórico — OP-148-paper-kummercarries-pdf-2-168-581-b-e-binario-e-nao-entra-em.md
+
+Append-only. Protocolo: `research/governanca/protocolos/historico-de-arquivo.md`.
+
+## Entradas
+
+| # | data | papel | origem | tipo_mudanca | motivo | digest_depois |
+|--:|------|-------|--------|--------------|--------|---------------|
+| 1 | 2026-08-17 | sistema | T-054 | criacao | achado em T-054: paper_kummercarries.pdf (2.168.581 B) e binario e nao entra em bundle, entao a unica superficie publicada para fora do projeto nunca foi conferida contra o .tex que a gera | 1f7ee2aa4111 |
+| 2 | 2026-08-17 | revisor-critico | T-054 | extensao | corpo preenchido por agente-3 (revisor-critico) no mesmo ato do parecer RC-T-054: oportunidade, por que vale, custo estimado, criterio de morte e busca de duplicata | f1cf698ec571 |

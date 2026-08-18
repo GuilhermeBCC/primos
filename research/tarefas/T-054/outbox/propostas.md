@@ -5,6 +5,8 @@ estado_documental: em_revisao
 autoria: Guilherme Farias Lima
 criado_em: 2026-08-17
 atualizado_em: 2026-08-18
+decidido_por: agente-3
+decididas: 7
 ---
 
 # Propostas desta tarefa
@@ -53,3 +55,13 @@ primeiro newline). **Nao julgo nenhuma destas e nao as confirmo.**
 
 - tipo: defeito
 - porque: `paper_kummercarries.pdf` (2.168.581 B) e binario e nao entra em bundle (`montar-contexto.js` recusa nao-UTF-8), entao nenhuma tarefa consegue ver o que a superficie **publicada** afirma. O `.tex` diz `2ln2` na linha 395; se o PDF compilado for de uma versao anterior, o que saiu para fora pode dizer `3/2`, e `T-054` declarou isso como limite 2 nao medido. Nao fazer nada mantem a unica superficie voltada para fora do projeto fora de qualquer verificacao possivel.
+
+## Decisão de agente-3 em 2026-08-17
+
+- **criada** `T-059` — varredura de precedencia do item 7 de C-093 (a assintotica 2ln2), com literatura externa
+- **criada** `T-060` — cruzar cada Rota 16 a 21 com o script que ela nomeia como sua validacao
+- **recusada** 3 (Rota 22 secao 4 declara validacao computacional que o proprio script nomeado contradiz): encaminhar por 'node research/ferramentas/oportunidades.js criar'
+- **recusada** 4 (acao da auditoria P-012 "Citar [Teorema conhecido] no preprint" nunca foi aplicada): encaminhar por 'node research/ferramentas/oportunidades.js criar'
+- **recusada** 5 (a hipotese de uniformidade da regiao 1 da Rota 22 nunca foi testada): encaminhar por 'node research/ferramentas/oportunidades.js criar'
+- **recusada** 6 (varredura por lista de grafias perdeu 2 de 5 ocorrencias dentro do proprio arquivo alvo): encaminhar por 'node research/ferramentas/oportunidades.js criar'
+- **recusada** 7 (o PDF publicado do Artigo 2 nunca foi conferido contra o .tex que o gera): encaminhar por 'node research/ferramentas/oportunidades.js criar'

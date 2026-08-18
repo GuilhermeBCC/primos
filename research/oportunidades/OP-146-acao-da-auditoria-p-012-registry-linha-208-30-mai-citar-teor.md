@@ -1,0 +1,59 @@
+---
+id: OP-146
+tipo_documento: investigacao.oportunidade
+estado_documental: ativo
+autoria: Guilherme Farias Lima
+tipo: defeito
+classe_defeito: residuo-de-conserto
+estado: aberta
+origem: T-054
+criado_em: 2026-08-17
+atualizado_em: 2026-08-17
+---
+
+# OP-146 — acao da auditoria P-012 (REGISTRY linha 208, 30/mai) Citar [Teorema conhecido] no preprint nunca foi aplicada: 0 ocorrencias em paper_kummercarries.tex e 0 em 24_Rota_Preprint, contra 21 de Teorema demonstrado em cada
+
+## Oportunidade
+
+A acao da auditoria `P-012` registrada na linha 208 do `REGISTRY` desde 30/mai — *"Citar `[Teorema conhecido]` no preprint"* — nunca foi aplicada em nenhuma das duas superficies de preprint.
+
+## Por que vale
+
+Contado pelo executor nas copias congeladas do bundle de `T-054`, e recontado por `agente-3` no parecer `RC-T-054` por `grep -o` e por `grep -c`: `paper_kummercarries.tex` tem **0** ocorrencias de `Teorema conhecido` e **21** de `Teorema demonstrado`; `24_Rota_Fatoracao_Central_Kummer_Preprint.md` tem **0** e **21**. E a tabela de rigor do `.tex`, linha 47, classifica `Valoracao Central` como `Teorema demonstrado; Provado analiticamente; escala limite $2\ln 2 \cdot \pi(n)---
+id: OP-146
+tipo_documento: investigacao.oportunidade
+estado_documental: ativo
+autoria: Guilherme Farias Lima
+tipo: defeito
+classe_defeito: residuo-de-conserto
+estado: aberta
+origem: T-054
+criado_em: 2026-08-17
+atualizado_em: 2026-08-17
+---
+
+# OP-146 — acao da auditoria P-012 (REGISTRY linha 208, 30/mai) Citar [Teorema conhecido] no preprint nunca foi aplicada: 0 ocorrencias em paper_kummercarries.tex e 0 em 24_Rota_Preprint, contra 21 de Teorema demonstrado em cada
+
+## Oportunidade
+
+A acao da auditoria `P-012` registrada na linha 208 do `REGISTRY` desde 30/mai — *"Citar `[Teorema conhecido]` no preprint"* — nunca foi aplicada em nenhuma das duas superficies de preprint.
+
+ — sem a ressalva que a propria auditoria interna determinou ha quase tres meses.
+
+O que se perde ao nao fazer: a superficie destinada a publicacao continua afirmando um grau de rigor que a auditoria interna do projeto ja rebaixou, e a decisao de `T-054` secao 6.1 (a identidade do item 7 e Legendre conhecido) agrava isso com uma segunda fonte.
+
+## Custo estimado
+
+Baixo para medir; a aplicacao e anotacao em superficie canonica, do `revisor-integrador`. Atencao ao escopo: a metade **assintotica** do item 7 continua indecidida (`T-059`), entao o rotulo so pode ser aplicado a metade que `T-054` decidiu — aplicar as duas seria classificar sem precedencia, exatamente o que a secao 7 do manifesto de `T-054` proibe.
+
+## Critério de morte
+
+A tarefa derivada falha se a contagem nao regenerar — qualquer ocorrencia de `Teorema conhecido` maior que 0 em qualquer das duas superficies — ou se a linha 208 do `REGISTRY` nao contiver a acao, isto e, se a acao nunca tiver existido.
+
+## Busca de duplicata
+
+Busquei `Teorema conhecido` na fila (306 arquivos): alcanca so `OP-119`, a origem de `T-054`, que cita a linha 208 pelo **valor** (`2 ln 2`) e nao pela acao pendente. **Nenhuma duplicata.** Origem: proposta 4 de `research/tarefas/T-054/outbox/propostas.md`, aceita por `agente-3`.
+
+## Decisão
+
+<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->

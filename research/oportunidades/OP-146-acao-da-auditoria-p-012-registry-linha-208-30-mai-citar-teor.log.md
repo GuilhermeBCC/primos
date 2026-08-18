@@ -1,0 +1,20 @@
+---
+id: research.historico.oportunidades-op-146-acao-da-auditoria-p-012-registry-linha-208-30-mai-citar-teor
+tipo_documento: operacao.historico_arquivo
+estado_documental: ativo
+autoria: Guilherme Farias Lima
+alvo: research/oportunidades/OP-146-acao-da-auditoria-p-012-registry-linha-208-30-mai-citar-teor.md
+criado_em: 2026-08-17
+atualizado_em: 2026-08-17
+---
+
+# Histórico — OP-146-acao-da-auditoria-p-012-registry-linha-208-30-mai-citar-teor.md
+
+Append-only. Protocolo: `research/governanca/protocolos/historico-de-arquivo.md`.
+
+## Entradas
+
+| # | data | papel | origem | tipo_mudanca | motivo | digest_depois |
+|--:|------|-------|--------|--------------|--------|---------------|
+| 1 | 2026-08-17 | sistema | T-054 | criacao | achado em T-054: acao da auditoria P-012 (REGISTRY linha 208, 30/mai) Citar [Teorema conhecido] no preprint nunca foi aplicada: 0 ocorrencias em paper_kummercarries.tex e 0 em 24_Rota_Preprint, contra 21 de Teorema demonstrado em cada | 9ef825a1fe1b |
+| 2 | 2026-08-17 | revisor-critico | T-054 | extensao | corpo preenchido por agente-3 (revisor-critico) no mesmo ato do parecer RC-T-054: oportunidade, por que vale, custo estimado, criterio de morte e busca de duplicata | a1a03329417f |

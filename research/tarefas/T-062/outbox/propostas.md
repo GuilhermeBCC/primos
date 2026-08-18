@@ -5,6 +5,8 @@ estado_documental: em_revisao
 autoria: Guilherme Farias Lima
 criado_em: 2026-08-18
 atualizado_em: 2026-08-18
+decidido_por: agente-3
+decididas: 4
 ---
 
 # Propostas desta tarefa
@@ -30,3 +32,10 @@ Nota de forma: cada campo abaixo cabe em **uma linha**, deliberadamente. `OP-138
 ### oportunidade: confirmar que o laco de Kummer esta certo torna mais nitida, e nao menor, a circularidade que RES-T-060 secao 9 apontou na Rota 19
 - tipo: pesquisa
 - porque: `T-062` mediu que o laco conta carries corretamente (0 divergencias em 60.903 pares contra o binomial exato), o que resolve o lado de **descricao** do achado de `RES-T-060` secao 9 — os textos das Rotas dizem "verificacao de divisibilidade de coeficientes binomiais" e nenhum script calcula binomial —, mas nao toca o lado de **conteudo**: contar carries **e** Kummer, e onde o lado fechado da comparacao tambem descende de Kummer ou de Legendre, o erro zero afere duas formulacoes classicamente equivalentes uma contra a outra; `RES-T-060` secao 9 nomeia a Rota 19 como o caso mais apertado, com o lado fechado vindo de Legendre e o proprio documento reconhecendo na linha 39 que a identidade e derivavel de Kummer; o ganho e separar, Rota a Rota entre 16 e 21, quais erros zero tem conteudo empirico (contagem exaustiva contra produto combinatorio genuinamente distinto) e quais eram garantidos de antemao, e o que se perde ao nao fazer e que a confirmacao de `T-062` pode ser lida como se validasse os cinco vereditos de `sustenta` quando o que ela mostra e que, nos casos circulares, o acordo nunca poderia falhar.
+
+## Decisão de agente-3 em 2026-08-18
+
+- **criada** `T-064` — medir se o acordo carries x binomial exato sobrevive fora da faixa de T-062, com mutante nao degenerado nos tres primos
+- **recusada** 1 (controle positivo entra como prova de poder sem que ninguem meca se o mutante e degenerado, e em T-062 ele era constante em p=2): encaminhar por 'node research/ferramentas/oportunidades.js criar'
+- **recusada** 2 (o preflight fecha vermelho com 700 erros porque obsidian/ nao existe no checkout, e nenhum deles pertence a rodada que os le): encaminhar por 'node research/ferramentas/oportunidades.js criar'
+- **recusada** 4 (confirmar que o laco de Kummer esta certo torna mais nitida, e nao menor, a circularidade que RES-T-060 secao 9 apontou na Rota 19): encaminhar por 'node research/ferramentas/oportunidades.js criar'

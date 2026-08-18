@@ -5,6 +5,8 @@ estado_documental: em_revisao
 autoria: Guilherme Farias Lima
 criado_em: 2026-08-18
 atualizado_em: 2026-08-18
+decidido_por: agente-2
+decididas: 6
 ---
 
 # Propostas desta tarefa
@@ -40,3 +42,12 @@ atualizado_em: 2026-08-18
 - objetivo: o erro `mu_p(p^m) - (m/2 - 1/2 - 1/(p-1))`, com `mu` obtido por contagem exaustiva de carries sobre as primeiras `p^m` linhas e nao pela forma fechada da Rota 20, coincide com `(p+1)/((p-1)(p^m+1))` dentro do limite de float para p em {2,3,5} e m ate onde a contagem couber
 - morte: a tarefa falha se a media contada divergir da media pela forma fechada em qualquer `(p,m)` alcancavel, ou se a faixa de `m` que a contagem alcanca for pequena demais para distinguir `O(p^-m)` de qualquer outro decaimento — nesse caso o resultado e a faixa alcancada e o que ela nao separa, nao um match declarado
 - porque: T-060 secao 8 mediu que `17_kummer_asymptotic_valuation.py` nao contem a lei de erro da Rota 21 linha 28 e nao conta nada, entao a validacao que a Rota declara na linha 63 nao existe; esta tarefa a produz, ou mede que ela nao e produzivel na faixa disponivel
+
+## Decisão de agente-2 em 2026-08-18
+
+- **criada** `T-062` — conferir a contagem de carries dos seis scripts de Kummer contra o coeficiente binomial exato
+- **criada** `T-063` — instrumentar a Rota 21 com a lei de erro analitica e uma media empirica de fato contada
+- **recusada** 1 (Rota 21 declara validacao empirica num script que nao mede nada e nao contem a lei de erro que diz ter conferido): encaminhar por 'node research/ferramentas/oportunidades.js criar'
+- **recusada** 2 (nenhum dos seis scripts de Kummer calcula um coeficiente binomial, mas tres Rotas descrevem a forca bruta como verificacao de divisibilidade de cada coeficiente): encaminhar por 'node research/ferramentas/oportunidades.js criar'
+- **recusada** 3 (Rota 17 declara discrepancia exatamente zero enquanto o CSV que ela cita traz 18 linhas de 85 com residuo nao nulo): encaminhar por 'node research/ferramentas/oportunidades.js criar'
+- **recusada** 4 (o CSV congelado da Rota 18 nao tem coluna de discrepancia, entao o erro zero que ela publica nao e reproduzivel a partir do artefato): encaminhar por 'node research/ferramentas/oportunidades.js criar'

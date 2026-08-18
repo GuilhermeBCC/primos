@@ -1,0 +1,73 @@
+---
+id: OP-162
+tipo_documento: investigacao.oportunidade
+estado_documental: ativo
+autoria: Guilherme Farias Lima
+tipo: defeito
+classe_defeito: divergencia-nao-comparada
+estado: aberta
+origem: T-060
+papel_alvo: revisor-critico
+criado_em: 2026-08-18
+atualizado_em: 2026-08-18
+---
+
+# OP-162 — Rota 17 declara discrepancia exatamente zero enquanto kummer_general_carry.csv traz 18 linhas de 85 com residuo nao nulo entre -4.44e-16 e 4.44e-16
+
+## Oportunidade
+
+A linha 65 de `17_Rota_Teorema_Geral_Carries_Kummer.md` diz "A discrepancia observada foi
+exatamente zero em todos os testes", mas o CSV congelado que ela cita traz 18 linhas de 85 com
+`Discrepancy` diferente de `0.00e+00`.
+
+## Por que vale
+
+Medido por `agente-1` em `T-060` secao 4 e **regenerado por `agente-2` no parecer `RC-T-060`**,
+com o mesmo comando:
+
+```
+awk -F, 'NR>1 && $6!="0.00e+00"{n++} END{print n+0, NR-1}' kummer_general_carry.csv
+```
+
+Saida: `18 85`. Os valores vao de `-4.44e-16` a `4.44e-16`.
+
+**Nao e divergencia de modelo.** Sao todos multiplos de `2.22e-16`, isto e, 1 ULP de `float64`
+perto de 1 a 4 — residuo de ponto flutuante, esperado porque `13_kummer_general_carry.py`
+compara `float` contra `float` (linha 70: `F = ((p - 1) / (p + 1)) ** 2`). O veredito de
+`T-060` para a Rota 17 permanece `sustenta`: o script implementa o modelo que o texto declara.
+
+**O defeito e de redacao, e a redacao certa existe a dois arquivos de distancia.** A Rota 16 —
+mesmo genero de dado, mesmo lab, mesmo autor — qualifica corretamente na linha 68: *"discrepancia
+nula (dentro do limite de ponto flutuante da maquina, $\approx 10^{-16}$)"*, e o CSV dela tem de
+fato 2 linhas de 20 com residuo nao nulo. A Rota 21 tambem qualifica, na linha 66. As outras
+quatro (17:65, 18:88, 19:88, 20:86) afirmam exatidao sem ressalva — e destas, so a 19 e a 20
+podem, porque comparam inteiros (`15` linha 71 e `16` linha 67, ambos `if obs != exp` sobre
+`//`), conferido: 0 de 3.003 e 0 de 22 nao nulas.
+
+O que se perde ao nao registrar: uma afirmacao de exatidao contradita pelo proprio artefato
+congelado permanece num documento com `Status` R4 na linha 7.
+
+## Custo estimado
+
+Muito baixo. Uma frase, copiada da Rota 16 linha 68. **Toca `obsidian/`, entao e do dono.**
+
+## Critério de morte
+
+A tarefa derivada falha se `kummer_general_carry.csv` nao regenerar as 18 linhas nao nulas —
+isto e, se o `awk` acima retornar `0 85`, ou se algum dos 18 residuos exceder 1e-15, o que o
+tiraria da faixa de ponto flutuante e o tornaria divergencia de modelo, um defeito maior e
+diferente deste.
+
+## Busca de duplicata
+
+Buscada na fila por `discrepancia`, `exatamente zero`, `ponto flutuante`, `Rota 17` e
+`general_carry`. **Nenhuma alcanca.** `OP-163` (irma, mesma rodada) trata da Rota 18, cujo CSV
+nao tem coluna de discrepancia nenhuma — problema oposto: la falta o dado, aqui o dado esta e
+contradiz o texto. `OP-160` trata da Rota 21, onde nao ha medicao alguma.
+
+`papel_alvo: revisor-critico`, porque decidir se "exatamente zero" pode ficar num documento R4 e
+julgamento de merito, nao de rito.
+
+## Decisão
+
+<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->

@@ -1,0 +1,20 @@
+---
+id: research.historico.oportunidades-op-162-rota-17-declara-discrepancia-exatamente-zero-enquanto-kummer
+tipo_documento: operacao.historico_arquivo
+estado_documental: ativo
+autoria: Guilherme Farias Lima
+alvo: research/oportunidades/OP-162-rota-17-declara-discrepancia-exatamente-zero-enquanto-kummer.md
+criado_em: 2026-08-18
+atualizado_em: 2026-08-18
+---
+
+# Histórico — OP-162-rota-17-declara-discrepancia-exatamente-zero-enquanto-kummer.md
+
+Append-only. Protocolo: `research/governanca/protocolos/historico-de-arquivo.md`.
+
+## Entradas
+
+| # | data | papel | origem | tipo_mudanca | motivo | digest_depois |
+|--:|------|-------|--------|--------------|--------|---------------|
+| 1 | 2026-08-18 | sistema | T-060 | criacao | achado em T-060: Rota 17 declara discrepancia exatamente zero enquanto kummer_general_carry.csv traz 18 linhas de 85 com residuo nao nulo entre -4.44e-16 e 4.44e-16 | 07a438d25f34 |
+| 2 | 2026-08-18 | revisor-critico | T-060 | correcao | corpo preenchido por agente-2 no encaminhamento das propostas de T-060 (parecer RC-T-060): medicao regenerada do disco, criterio de morte e busca de duplicata escritos | 471de900bf53 |

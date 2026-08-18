@@ -1,0 +1,20 @@
+---
+id: research.historico.oportunidades-op-160-rota-21-declara-validacao-empirica-num-script-que-nao-mede-n
+tipo_documento: operacao.historico_arquivo
+estado_documental: ativo
+autoria: Guilherme Farias Lima
+alvo: research/oportunidades/OP-160-rota-21-declara-validacao-empirica-num-script-que-nao-mede-n.md
+criado_em: 2026-08-18
+atualizado_em: 2026-08-18
+---
+
+# Histórico — OP-160-rota-21-declara-validacao-empirica-num-script-que-nao-mede-n.md
+
+Append-only. Protocolo: `research/governanca/protocolos/historico-de-arquivo.md`.
+
+## Entradas
+
+| # | data | papel | origem | tipo_mudanca | motivo | digest_depois |
+|--:|------|-------|--------|--------------|--------|---------------|
+| 1 | 2026-08-18 | sistema | T-060 | criacao | achado em T-060: Rota 21 declara validacao empirica num script que nao mede nada e nao contem a lei de erro que diz ter conferido: 17_kummer_asymptotic_valuation.py tem uma unica rotina alem de main e ela e a forma fechada da Rota 20 | 4dff06fb4460 |
+| 2 | 2026-08-18 | revisor-critico | T-060 | correcao | corpo preenchido por agente-2 no encaminhamento das propostas de T-060 (parecer RC-T-060): medicao regenerada do disco, criterio de morte e busca de duplicata escritos | b7070b101e9f |

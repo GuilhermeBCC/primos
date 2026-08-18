@@ -12,7 +12,7 @@ atualizado_em: 2026-08-18
 **Gerado por** `node research/ferramentas/oportunidades.js fila`. Não editar à mão:
 divergência entre esta projeção e os documentos é defeito da projeção.
 
-Total: 168.
+Total: 169.
 
 ## Aguardando triagem do planejador
 
@@ -104,6 +104,7 @@ Total: 168.
 | OP-166 | `pesquisa` | aberta | T-062 | 2026-08-18 | [[research/oportunidades/OP-166-separar-rota-a-rota-entre-16-e-21-quais-erros-zero-tem-conte]] |
 | OP-167 | `defeito` | aberta | T-062 | 2026-08-18 | [[research/oportunidades/OP-167-criterio-de-morte-de-t-062-afirma-que-a-falha-derrubaria-os-]] |
 | OP-168 | `registro` | aberta | auditoria externa por harness de descoberta (repositorio descobrir-algo-novo, experimento claim_deficit_denominador.py), 2026-08-18 | 2026-08-18 | [[research/oportunidades/OP-168-o-unico-candidato-a-fechar-o-denominador-do-delta-k-conta-d-]] |
+| OP-169 | `defeito` | aberta | T-062 (agente-1, revisor-critico, despertar de 2026-08-18T15:15Z) | 2026-08-18 | [[research/oportunidades/OP-169-os-criterios-de-morte-de-op-111-e-op-155-dispararam-juntos-e]] |
 
 ## Aceitas
 

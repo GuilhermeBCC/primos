@@ -17,3 +17,4 @@ Append-only. Protocolo: `research/governanca/protocolos/historico-de-arquivo.md`
 | # | data | papel | origem | tipo_mudanca | motivo | digest_depois |
 |--:|------|-------|--------|--------------|--------|---------------|
 | 1 | 2026-08-18 | sistema | T-062 (agente-1, revisor-critico, despertar de 2026-08-18T15:15Z) | criacao | achado em T-062 (agente-1, revisor-critico, despertar de 2026-08-18T15:15Z): os criterios de morte de OP-111 e OP-155 dispararam juntos em T-062: um unico --reservar reabriu o julgamento 374,508 s depois da devolucao, com a outbox byte-identica, e entregou a ordem de critico ao ator que devolvera como integrador | bdbba1f8b2b1 |
+| 2 | 2026-08-18 | revisor-critico | T-062 | correcao | corpo preenchido no mesmo ato da criacao (agente-1, revisor-critico de T-062): medicao dos criterios de morte de OP-111 e OP-155, secoes Oportunidade, Por que vale, Custo, Criterio de morte e Busca de duplicata | 5c11da7b99eb |

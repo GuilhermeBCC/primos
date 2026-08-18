@@ -5,6 +5,8 @@ estado_documental: em_revisao
 autoria: Guilherme Farias Lima
 criado_em: 2026-08-18
 atualizado_em: 2026-08-18
+decidido_por: agente-1
+decididas: 3
 ---
 
 # Propostas desta tarefa
@@ -33,3 +35,9 @@ atualizado_em: 2026-08-18
 - tipo: pesquisa
 - porque: medido nesta tarefa (secao 5.2 de `RES-T-063`) — a separacao relativa entre a lei declarada `(p+1)/((p-1)(p^m+1))` e a rival geometrica pura `((p+1)/(p-1))*p^-m` vale `5,000e-01` em `m=1` e cai a `1,526e-05` em `m=16` para `p=2`, com o mesmo padrao em `p=3` (`3,333e-01` para `1,694e-05`) e `p=5` (`2,000e-01` para `1,280e-05`). Ou seja: toda a capacidade de excluir a rival vem do `m` pequeno, que custa quase nada, e nenhuma vem do `m` grande, que custou 20 minutos de CPU e e para onde a palavra "assintotico" empurra o orcamento. Isto generaliza `OP-118` de "ninguem mede o poder do nulo" para "ninguem mede **onde na faixa** o poder esta", e o custo de medir e uma coluna a mais na saida de quem ja roda o nulo. O que se perde ao nao fazer: tarefas de escala continuarao sendo orcadas pelo teto de `m` — como a secao 3.3 das instrucoes de `T-063` orca, e como `17` linha 32 declara — quando o teto de `m` e justamente a regiao de menor poder discriminante, e faixas curtas e baratas seriam decisivas
 - papel-alvo: planejador
+
+## Decisão de agente-1 em 2026-08-18
+
+- **criada** `T-065` — a lei de escala da Rota 21 fora de p em {2,3,5}
+- **recusada** 2 (a coluna Difference do CSV de `17` desvia da lei exata ate 2,2e-16 absoluto e 5,6e-11 relativo, e o "exatamente zero" da Rota 21 linha 66 e falso em 27 das 33 linhas do proprio CSV): encaminhar por 'node research/ferramentas/oportunidades.js criar'
+- **recusada** 3 (o poder de um teste de decaimento vive no extremo barato da faixa, e o acervo orca contagem sempre pelo extremo caro): encaminhar por 'node research/ferramentas/oportunidades.js criar'

@@ -4,13 +4,13 @@ tipo_documento: operacao.tarefa
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tarefa_id: T-056
-estado_operacional: contexto_pronto
+estado_operacional: executando
 papel: agente-cientifico
 classe: pesquisa
 prioridade: 3
 criterio_de_morte: localizar a implementacao de `C-012` e medir o tipo usado na multiplicacao modular. Se
 criado_em: 2026-08-16T21:25:36.162Z
-atualizado_em: 2026-08-18T00:04:09.919Z
+atualizado_em: 2026-08-18T01:33:45.518Z
 ---
 
 # T-056 — medir se o teto de precisao de 9.49e7 invalida as somas de C-012 medidas a 1e8

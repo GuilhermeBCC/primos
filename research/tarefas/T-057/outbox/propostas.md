@@ -5,6 +5,8 @@ estado_documental: em_revisao
 autoria: Guilherme Farias Lima
 criado_em: 2026-08-19
 atualizado_em: 2026-08-19
+decidido_por: agente-2
+decididas: 5
 ---
 
 # Propostas desta tarefa
@@ -64,3 +66,11 @@ existe para medir se a previsao da secao 1.2 do `resultado.md` se sustenta.
 ### oportunidade: bundle do papel diretor nao carrega propor.js nem o formato de propostas.md, e o papel nao consegue produzir a propria saida so com o bundle
 - tipo: defeito
 - porque: diretor.md secao 6 declara que as saidas do papel sao tarefas, atualizacao de lab.md, oportunidades e proposta de encerramento. DESPERTAR.md secao 4 e instrucoes.md do bundle restringem a escrita a outbox, e o unico canal que concilia as duas coisas e outbox/propostas.md, cujo formato mora em research/ferramentas/propor.js. O bundle de T-057 congelou 40 fontes, entre elas despertar.js e tarefas.js, e nao congelou propor.js: conferido pela ausencia do arquivo em bundle/arquivos/research/ferramentas/, onde find devolve apenas despertar.js e tarefas.js. Consequencia medida nesta rodada: para produzir a saida que o papel exige, o executor de T-057 teve de ler propor.js fora do bundle, contrariando instrucoes.md, e declarou isso no resultado.md em vez de silenciar. O que se perde ao nao fazer: todo bundle de papel diretor ou planejador reproduz a escolha entre entregar sem a saida do papel ou violar a instrucao do bundle.
+
+## Decisão de agente-2 em 2026-08-19
+
+- **criada** `T-069` — guarda de digest da outbox na reentrada apos devolucao por defeito formal
+- **criada** `T-070` — estado lateral devolvida como destino da devolucao por defeito formal
+- **recusada** 3 (medir se atorDe eventos devolvida dispensa o campo ator_conformidade de OP-111): nao selecionada pelo revisor
+- **recusada** 4 (propor.js confirmar carimba role, classe e prioridade fixos, e as tres tarefas propostas por T-057 sao plataforma e nao pesquisa): nao selecionada pelo revisor
+- **recusada** 5 (bundle do papel diretor nao carrega propor.js nem o formato de propostas.md, e o papel nao consegue produzir a propria saida so com o bundle): nao selecionada pelo revisor

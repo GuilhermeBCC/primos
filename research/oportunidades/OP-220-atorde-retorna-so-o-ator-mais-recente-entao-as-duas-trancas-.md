@@ -1,0 +1,136 @@
+---
+id: OP-220
+tipo_documento: investigacao.oportunidade
+estado_documental: ativo
+autoria: Guilherme Farias Lima
+tipo: defeito
+classe_defeito: residuo-de-conserto
+estado: aberta
+origem: T-070 (parecer de merito RC-T-070, agente-1; rota decidida pelo integrador agente-2)
+papel_alvo: diretor
+criado_em: 2026-08-19
+atualizado_em: 2026-08-19
+---
+
+# OP-220 — atorDe retorna so o ator mais recente, entao as duas trancas da excecao devolvida -> reivindicada valem so na volta corrente: da 2a devolucao em diante o critico e o integrador da volta 1 recebem a ordem de conserto e a transicao passa
+
+## Oportunidade
+
+`atorDe` (`research/ferramentas/tarefas.js:406`) varre os eventos de tras para frente e
+**retorna no primeiro acerto** — o ator mais recente daquele estado destino. As duas trancas
+que a excecao de separacao de T-070 instalou em `exigirSeparacao` (`tarefas.js:460` e `:464`)
+leem essa funcao, e a projecao que o despertar consome tambem: `ator_revisao`
+(`tarefas.js:365`) e `ator_devolucao` (`tarefas.js:372`) sao o mesmo `atorDe` singular. Logo,
+a partir da **segunda** devolucao da mesma tarefa, todo juiz de volta anterior sai do escopo
+das duas trancas e pode executar o conserto.
+
+**Correcao de escopo, conferida pelo integrador ao rotear:** `RC-T-070` localiza as duas
+trancas em `:456` e `:461` e conta **quatro** leituras a trocar. Lidas uma a uma no arquivo
+vivo, as trancas estao em `:460` e `:464`, e as leituras singulares sao **seis**, nao quatro.
+As duas que o parecer nao contou estao no mesmo `exigirSeparacao` e tem a mesma cegueira
+entre voltas:
+
+- `:488` e `:489` — `criticoAbriu` e `criticoFechou`, que formam `juizesDeMerito` e sustentam
+  a exigencia de terceiro ator em `concluida` (a tranca que OP-219 instalou). Da volta 2 em
+  diante, os juizes de merito da volta 1 deixam de contar, e um deles pode atestar o rito;
+- `:524` — a guarda de `DESPERTAR.md` §1, que impede quem devolveu de dar o parecer de merito
+  da volta seguinte. Le so a devolucao mais recente, entao o integrador da volta 1 pode ser o
+  critico da volta 3.
+
+O defeito e portanto um so — `atorDe` singular —, mas alcanca as tres garantias de separacao
+que o fluxo declara, e nao so a excecao de T-070.
+
+Medido por `agente-1` em root temporario, ao revisar RES-T-070 — volta 1 com critico `B` e
+integrador `C`, volta 2 com critico `E` e integrador `F`:
+
+```
+ator_revisao lido pela projecao: E   (volta 1 foi B)
+ator_devolucao lido pela projecao: F   (volta 1 foi C)
+
+B: RECEBEU a ordem de conserto (papel agente-cientifico)
+C: RECEBEU a ordem de conserto (papel agente-cientifico)
+E: recusado
+F: recusado
+```
+
+E nao para na selecao: testados um a um em `devolvida -> reivindicada`, `E` e `F` levam
+`SEPARACAO_VIOLADA` e **`B` entra**, deixando a tarefa em `reivindicada`. As duas camadas
+falham juntas porque leem a mesma funcao.
+
+## Por que vale
+
+O vicio que entra e exatamente o que a separacao de papeis existe para impedir: o critico que
+julgou o merito da volta 1 executando o conserto da volta 2 — executar dentro do proprio
+veredito. A segregacao que `AGENTS.md` §2.5 (condicoes 3 e 4) e `PAPEIS.md` estabelecem e
+**por tarefa**, nao por volta, e a volta 2 e conserto da volta 1, nao obra nova. Se a regra
+fosse por volta, a tranca sobre o integrador da volta corrente tambem seria dispensavel, e
+T-070 a escreveu.
+
+O que se perde ao nao fazer: a garantia declarada em `revisor-integrador.md` §7 — *"voce nao
+conserta o que devolveu"* e *"voce nao julga o merito do conserto que exigiu"* — vale so na
+primeira volta, e nada no fluxo avisa quando deixa de valer. E o mesmo modo de falha que
+`DESPERTAR.md` §1 registra para o par critico/integrador: a cadeia reabria sem lembrar quem
+tinha devolvido, e a separacao so se mantinha porque o agente parava a mao. Aqui nem isso: o
+agente nao tem como saber que esta na volta 2.
+
+Nao e regressao de T-070 e nao derruba o criterio de morte dela — os quatro itens sao sobre
+uma volta e passam, reproduzidos 18/18 por harness independente. Derruba o **alcance
+declarado**: `RES-T-070` §2 e §3.1 afirmam sem qualificar que a excecao traz *"duas trancas
+novas"* e que *"quem devolveu e quem deu o parecer continuam barrados"*.
+
+## Custo estimado
+
+Baixo, e a informacao ja esta inteira na cadeia de eventos — nao exige estado novo, campo
+novo nem migracao. Conserto nomeado por `RC-T-070`: um `atoresDe` plural ao lado de `atorDe`
+(mesma varredura, acumulando em vez de retornar no primeiro acerto) e a troca das leituras
+singulares — que sao **seis** e nao quatro, pela contagem conferida acima: `:460`, `:464`,
+`:488`, `:489` em `exigirSeparacao`, e `:365`, `:372` na projecao, estas duas passando a ser
+conjuntos. A de `:524` reusa `:460`.
+
+O que a torna cara e o consumidor da projecao: `ator_revisao` e `ator_devolucao` viram
+conjuntos, e `despertar.js` filtra sobre eles na selecao. Quem fizer tem de mexer nos dois
+arquivos e nos testes de `research/testes/operacao.test.js` que exercem as trancas — a mesma
+lista de autorizacao que T-069 teve e T-070 nao teve, e que ja produziu residuo uma vez.
+
+## Criterio de morte
+
+Roundtrip de **duas** devolucoes na mesma tarefa de teste, root temporario. Falha (isto e, a
+tarefa derivada morre) se qualquer uma ocorrer:
+
+1. na volta 2, `selecionar(root, B)` ou `selecionar(root, C)` ainda devolver ordem para a
+   tarefa em `devolvida`, onde `B` e o critico e `C` o integrador da volta 1;
+2. `devolvida -> reivindicada` com ator `B` ou `C` nao levar `SEPARACAO_VIOLADA`;
+3. o executor original, ou um executor substituto que nunca julgou, passar a ser barrado —
+   o conserto nao pode reintroduzir o livelock que a excecao de T-070 removeu, e que foi
+   medido como item (d) do criterio de morte dela;
+4. `node --test research/testes/operacao.test.js` fechar com mais falhas do que a linha de
+   base do dia do conserto.
+
+Segunda clausula: se `atorDe` em `tarefas.js:406` ja acumular em vez de retornar no primeiro
+acerto quando a tarefa for aberta, a medicao que gerou esta oportunidade nao se reproduz e ela
+morre como formulada.
+
+## Busca de duplicata
+
+Buscado `atorDe`, `atoresDe`, `segunda devolu`, `volta 1` em `research/oportunidades/`.
+Encontrados e descartados, um a um:
+
+- **OP-214** — tambem cita `atorDe`, mas afirma o oposto em escopo: que o integrador que
+  devolveu **ja e derivavel hoje**, sem estado novo. Isso continua verdade para a volta
+  corrente. OP-220 mede que a derivacao e **singular**, e que isso e o defeito. As duas
+  convergem no mesmo conserto, e quem triar deve le-las juntas;
+- **OP-111** / **OP-169** / **OP-211** — a devolucao reentrava em `resultado_entregue` e era
+  desfeita sem conserto. Fechado por T-069 (guarda de digest) e T-070 (estado lateral
+  `devolvida`). Sao a causa de a excecao existir, nao o defeito dela;
+- **OP-219** — os dois degraus de merito, `em_revisao` aberto por um ator e fechado por outro.
+  Mesma familia (quem julgou nao executa), eixo diferente: OP-219 e sobre o par de degraus
+  dentro de uma volta, OP-220 e sobre a memoria entre voltas;
+- **OP-218** — `planejar.js:45` e `labs.js:40` nao conhecem `devolvida`. Outro residuo da
+  mesma tarefa, sem sobreposicao.
+
+Nao encontrada duplicata. `RC-T-070` registra o achado e declara explicitamente que **nao** o
+converteu em oportunidade, deixando a rota para o integrador; esta oportunidade e essa rota.
+
+## Decisão
+
+<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->

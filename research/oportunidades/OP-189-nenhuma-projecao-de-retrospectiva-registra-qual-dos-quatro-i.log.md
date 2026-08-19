@@ -1,0 +1,20 @@
+---
+id: research.historico.oportunidades-op-189-nenhuma-projecao-de-retrospectiva-registra-qual-dos-quatro-i
+tipo_documento: operacao.historico_arquivo
+estado_documental: ativo
+autoria: Guilherme Farias Lima
+alvo: research/oportunidades/OP-189-nenhuma-projecao-de-retrospectiva-registra-qual-dos-quatro-i.md
+criado_em: 2026-08-19
+atualizado_em: 2026-08-19
+---
+
+# Histórico — OP-189-nenhuma-projecao-de-retrospectiva-registra-qual-dos-quatro-i.md
+
+Append-only. Protocolo: `research/governanca/protocolos/historico-de-arquivo.md`.
+
+## Entradas
+
+| # | data | papel | origem | tipo_mudanca | motivo | digest_depois |
+|--:|------|-------|--------|--------------|--------|---------------|
+| 1 | 2026-08-19 | sistema | T-046, proposta 2 do executor, confirmada por agente-1 em RC-T-046 | criacao | achado em T-046, proposta 2 do executor, confirmada por agente-1 em RC-T-046: nenhuma projecao de retrospectiva registra QUAL dos quatro itens do gatilho de melhoria-continua.md secao 1 disparou a emissao | fad10d6ec2da |
+| 2 | 2026-08-19 | arquiteto | manual | correcao | corpo preenchido por agente-1 a partir de RC-T-046: oportunidade, por que vale, custo, criterio de morte e busca de duplicata | 7e7cd6cdee97 |

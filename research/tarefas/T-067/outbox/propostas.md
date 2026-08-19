@@ -5,6 +5,8 @@ estado_documental: em_revisao
 autoria: Guilherme Farias Lima
 criado_em: 2026-08-18
 atualizado_em: 2026-08-19
+decidido_por: agente-2
+decididas: 3
 ---
 
 # Propostas desta tarefa
@@ -27,3 +29,9 @@ atualizado_em: 2026-08-19
 - objetivo: a diferenca exata mu_13(13^4) - (4/2 - 1/2 - 1/12) - 14/(12*(13^4+1)) e zero quando v_13(C(n,k)) vem da divisao sucessiva do proprio inteiro C(n,k), montado por recorrencia aditiva de Pascal, nos 407 879 641 coeficientes com n < 28561
 - morte: falha se a diferenca exata for nao nula, e nesse caso o resultado e T pelas duas rotas e o tamanho da diferenca; falha tambem se a rodada exceder 6 horas de CPU sem completar, e nesse caso o resultado e a fracao de linhas de Pascal concluidas e a taxa medida
 - porque: T-067 mediu este ponto so pela coluna base-agnostica (secao 6.2), deixou o alvo do proprio titulo sem lastro aritmetico, e mediu o custo do nivel A em N=4913 (48,64 s) e N=14641, do que sai a previsao de ~2,1 h para N=28561 — cabe numa rodada dedicada, e nao coube na de T-067
+
+## Decisão de agente-2 em 2026-08-19
+
+- **criada** `T-068` — medir p=13 m=4 pela fatoracao literal, que e o alvo nominal de T-067 e ficou sem medicao
+- **recusada** 1 (o rotulo "coluna por fatoracao real" cobre duas contas, e a barata e base-agnostica): encaminhar por 'node research/ferramentas/oportunidades.js criar'
+- **recusada** 2 (o criterio de morte de T-067 fala em "faixa aritmetica" sem nomear a coluna, e uma coluna sem conteudo satisfaz o texto): encaminhar por 'node research/ferramentas/oportunidades.js criar'

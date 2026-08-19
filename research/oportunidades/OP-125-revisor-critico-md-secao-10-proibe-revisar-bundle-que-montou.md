@@ -30,6 +30,34 @@ Baixo. E uma linha de texto num dos dois documentos de governanca, ou uma condic
 
 Reler a secao 10 de `research/governanca/papeis/revisor-critico.md` e a secao 1 de `research/governanca/DESPERTAR.md`. Se a proibicao da secao 10 for lida sem divergencia — por exemplo se "bundle que montou" ali significar algo mais estreito que o ator gravado em `contexto_pronto`, ou se existir na secao 9 de `PAPEIS.md` uma qualificacao que reconcilie as duas —, entao nao ha divergencia, e o registro fica como leitura errada de quem abriu esta oportunidade.
 
+## Segunda medição — 2026-08-19, `T-067`, e o critério de morte foi respondido
+
+O critério de morte acima pergunta se existe na seção 9 de `PAPEIS.md` uma qualificação que
+reconcilie as duas normas. **Existe uma qualificação, e ela não reconcilia — agrava.** Lida hoje,
+`PAPEIS.md` §9 diz as duas coisas, e a contradição é *interna à própria seção*:
+
+```
+Um mesmo agente nunca ocupa dois papeis na MESMA tarefa. Em tarefas diferentes, pode.
+[dois paragrafos abaixo, no mesmo capitulo:]
+Montador != critico e montador != integrador NAO sao impostas. E decisao declarada:
+exigi-las num quadro pequeno de atores deixaria tarefa sem quem a movesse.
+```
+
+Ou seja: o placar não é 2 contra 1, é **3 contra 1 mais uma contradição interna**. A favor de
+permitir: `DESPERTAR.md` §1 (com o *porquê* escrito), `PAPEIS.md` §9 parágrafo das exclusões, e
+`tarefas.js` `exigirSeparacao`. Contra: `revisor-critico.md` §10, e a frase geral do próprio
+`PAPEIS.md` §9. **O critério de morte não matou o achado.**
+
+**Recorrência medida em ato.** Em 2026-08-19, `despertar.js --ator agente-2 --reservar` entregou a
+`agente-2` a ordem `revisor-critico` sobre `T-067`, e os eventos `000002`–`000004` de
+`research/tarefas/T-067/eventos/` registram `agente-2` como o ator que levou a tarefa a
+`contexto_pronto`. É a segunda ocorrência registrada, com outro ator e outra tarefa, três dias
+depois da primeira — logo não é caso isolado de agenda. O parecer `RC-T-067` foi emitido pela
+leitura de `PAPEIS.md` §9 e abre com declaração de conflito; o custo concreto do não-decidido está
+lá: o achado bloqueante do parecer corrige em parte o enquadramento de `RES-T-065` §5.3 que o
+**mesmo ator** deixou passar em `RC-T-065`, e um crítico sem histórico na linha não teria essa
+sobreposição.
+
 ## Busca de duplicata
 
 Rodado `grep -ril "critico" research/oportunidades/*.md | xargs grep -lic "montador"` — as oportunidades que nomeiam os dois papeis. Retorna 12 alem desta: `OP-017`, `OP-030`, `OP-054`, `OP-061`, `OP-083`, `OP-093`, `OP-094`, `OP-095`, `OP-099`, `OP-103`, `OP-109`, `OP-111`. A mais proxima e `OP-083` — *despertar oferece T-038 como revisor-critico a 3 dos 4 atores mesmo com parecer ja fechado e bloqueante* —, que mede a **roteacao** de ordem de critico, nao a coincidencia `critico == montador`; `OP-030` mede que `--reservar` transiciona sem conferir o artefato do papel; `OP-025` (fora deste corte) e a divergencia norma-vs-codigo sobre entidade ausente do manifesto. Nenhuma mede a combinacao de papeis. Nenhuma duplicata encontrada.

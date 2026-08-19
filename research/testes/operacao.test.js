@@ -1115,6 +1115,12 @@ test("OP-077: em_conformidade devolve por defeito formal, com motivo e sem autod
     await transitionTask(root, "T-977", "resultado_entregue", { reason: "defeito formal: 9/2 na outbox, correto e 11/4", ator: "integrador-977" });
     assert.equal(readTask(root, "T-977").state.status, "resultado_entregue");
 
+    // O executor conserta o defeito formal que foi nomeado na devolucao. Esta linha nao
+    // existia: a fixture reentrava no julgamento com a outbox byte-identica, que era o
+    // caminho que a maquina permitia e que OP-155 mede como defeito. O que este teste afere
+    // e SEPARACAO DE ATORES, e o conserto ausente era acidente da fixture, nao a medicao.
+    fs.writeFileSync(path.join(root, "T-977", "outbox", "resultado.md"), "resultado, com 11/4 no lugar de 9/2");
+
     // Criterio de morte de OP-077: a segunda volta fecha com atores validos, sem
     // QUORUM_INSUFICIENTE nem SEPARACAO_VIOLADA. O parecer 'maior' da primeira volta ainda
     // conta para a porta 4 (PARECER_AUSENTE exige so que exista algum parecer).
@@ -1406,6 +1412,11 @@ test("devolucao por defeito formal: a segunda volta nao deixa o executor se pass
     const devolvida = await transitionTask(root, "T-970", "resultado_entregue", { reason: "defeito de forma: a secao 5 diz 7 e sao 8", ator: "agente-c" });
     assert.equal(devolvida.state.status, "resultado_entregue");
 
+    // O executor conserta a secao 5. Mesma razao da fixture de T-977: sem o conserto a
+    // reentrada e barrada por DEVOLUCAO_SEM_CONSERTO (porta 6), e o que este teste afere e
+    // a separacao de atores na segunda volta, nao a guarda de conteudo.
+    fs.writeFileSync(path.join(root, "T-970", "outbox", "resultado.md"), "resultado, com 8 na secao 5");
+
     // E a SEGUNDA volta. `atorDe` varre de tras para frente, entao depois da devolucao a
     // transicao mais recente para `resultado_entregue` e a do INTEGRADOR — a guarda comparava
     // o ator contra ele e deixava o executor real passar. Medido: a autodevolucao passava.
@@ -1569,4 +1580,68 @@ test("totalBytes nao conta duas vezes o arquivo que e fonte E manifesto de propr
   // 3. e o hash-pin de proveniencia sobrevive: era a outra metade da garantia.
   const prova = fs.readFileSync(path.join(f.taskDir, "bundle", "prova-contexto.md"), "utf8");
   assert.match(prova, new RegExp(`manifesto_propriedade_sha256: ${sha256(depois)}`));
+});
+
+// OP-155 e OP-211, quatro instancias medidas (T-038, T-040, T-056, T-046): o integrador
+// devolve por defeito formal, ninguem toca a outbox, e a cadeia de julgamento roda de novo.
+// A devolucao era desfeita por TRANSICAO em vez de por conserto. Os dois ramos abaixo sao o
+// criterio de morte de T-069, e o segundo nao e opcional: guarda testada so no caso que ela
+// barra nao foi testada.
+test("devolucao por defeito formal so e desfeita por conserto: outbox intocada barra a reentrada, outbox mudada libera", async () => {
+  const raiz = fs.mkdtempSync(path.join(os.tmpdir(), "research-devolucao-"));
+  const root = path.join(raiz, "tarefas");
+  fs.mkdirSync(root, { recursive: true });
+  try {
+    // --- Ramo A: a outbox nao mudou. A reentrada tem de ser RECUSADA. ---
+    await entregar(root, "T-960", "Devolucao sem conserto", "exec-A");
+    await transitionTask(root, "T-960", "em_revisao", { reason: "primeira revisao", ator: "critico-B" });
+    escreverParecer(raiz, "T-960", { severidade: "maior" });
+    await transitionTask(root, "T-960", "em_conformidade", { reason: "merito julgado", ator: "critico-B" });
+    const devolucao = await transitionTask(root, "T-960", "resultado_entregue", { reason: "defeito formal: secao 3 sem fonte", ator: "integrador-C" });
+
+    // O digest da outbox vai gravado no evento da devolucao: sem isso nao ha contra o que
+    // comparar, e a guarda de OP-155 nao teria lastro nenhum.
+    assert.match(devolucao.event.payload.outbox_sha256, /^[0-9a-f]{64}$/);
+
+    // E ele sobrevive ao round-trip pelo disco: campo de payload fora da allowlist de
+    // `eventFromFile` some na releitura e a cadeia passa a falhar como "Hash invalido".
+    const relido = readTask(root, "T-960").events.at(-1);
+    assert.equal(relido.payload.outbox_sha256, devolucao.event.payload.outbox_sha256);
+
+    await assert.rejects(
+      () => transitionTask(root, "T-960", "em_revisao", { reason: "reentrada com a outbox byte-identica", ator: "critico-B" }),
+      (e) => {
+        assert.equal(e.code, "DEVOLUCAO_SEM_CONSERTO");
+        // A mensagem nomeia o evento da devolucao: era o que faltava em T-046, onde a guarda
+        // estava escrita em prosa no motivo e nenhuma linha de codigo a lia.
+        assert.match(e.message, new RegExp(`evento ${String(devolucao.event.seq).padStart(6, "0")}`));
+        assert.ok(e.message.includes(devolucao.event.eventId));
+        return true;
+      },
+    );
+
+    // --- Ramo B: a outbox mudou. A reentrada tem de ser ACEITA. ---
+    fs.writeFileSync(path.join(root, "T-960", "outbox", "resultado.md"), "resultado consertado, com a fonte da secao 3");
+    await transitionTask(root, "T-960", "em_revisao", { reason: "reentrada apos conserto real", ator: "critico-B" });
+    assert.equal(readTask(root, "T-960").state.status, "em_revisao");
+
+    // Conserto em QUALQUER arquivo da outbox libera, nao so no resultado: o discriminante e
+    // o digest da outbox inteira, escolha de OP-155 secao "Risco conhecido".
+    await transitionTask(root, "T-960", "em_conformidade", { reason: "merito rejulgado", ator: "critico-B" });
+    await transitionTask(root, "T-960", "resultado_entregue", { reason: "segundo defeito formal", ator: "integrador-C" });
+    await assert.rejects(
+      () => transitionTask(root, "T-960", "em_revisao", { reason: "segunda reentrada sem conserto", ator: "critico-B" }),
+      (e) => e.code === "DEVOLUCAO_SEM_CONSERTO",
+    );
+    fs.writeFileSync(path.join(root, "T-960", "outbox", "propostas.md"), "---\nid: p\ntipo_documento: operacao.proposta\nestado_documental: ativo\nautoria: Guilherme Farias Lima\n---\n\n# Propostas\n");
+    await transitionTask(root, "T-960", "em_revisao", { reason: "conserto entregue em propostas.md", ator: "critico-B" });
+    assert.equal(readTask(root, "T-960").state.status, "em_revisao");
+
+    // --- A entrega NORMAL nao e devolucao: `executando -> resultado_entregue` nao prende. ---
+    await entregar(root, "T-961", "Entrega normal", "exec-A");
+    await transitionTask(root, "T-961", "em_revisao", { reason: "revisao da entrega original", ator: "critico-B" });
+    assert.equal(readTask(root, "T-961").state.status, "em_revisao");
+  } finally {
+    fs.rmSync(raiz, { recursive: true, force: true });
+  }
 });

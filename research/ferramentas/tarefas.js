@@ -135,6 +135,46 @@ function validateDeliveryReady(directory, id) {
   }
 }
 
+// Digest da outbox INTEIRA: todo arquivo sob `outbox/`, caminho relativo mais sha256 do
+// conteudo, em ordem estavel de caminho. Inteira, e nao `resultado.md`, e a escolha e de
+// OP-155 secao "Risco conhecido": conserto formal legitimo pode viver em `propostas.md` ou
+// em qualquer saida que a allowlist declare opcional, e um digest de arquivo unico barraria
+// essa reentrada. O separador e normalizado para `/` porque o valor vai para o ledger
+// hash-encadeado e nao pode mudar de plataforma.
+//
+// O que este discriminante NAO distingue: conserto que nao toca a outbox (o defeito formal
+// estava no bundle, no manifesto ou na propria tarefa.md). Nesse caso ele barra uma
+// reentrada valida, e a mensagem de recusa diz o que alterar. Symlink e ignorado, mesma
+// postura que `validateDeliveryReady` ja tem para a entrega obrigatoria.
+function digestOutbox(directory) {
+  const base = path.join(directory, "outbox");
+  if (!fs.existsSync(base)) return sha256(Buffer.alloc(0));
+  const entradas = [];
+  const anda = (atual, prefixo) => {
+    for (const nome of fs.readdirSync(atual).sort()) {
+      const alvo = path.join(atual, nome), rel = prefixo ? `${prefixo}/${nome}` : nome;
+      const st = fs.lstatSync(alvo);
+      if (st.isSymbolicLink()) continue;
+      if (st.isDirectory()) anda(alvo, rel);
+      else if (st.isFile()) entradas.push(`${rel}\n${sha256(fs.readFileSync(alvo))}`);
+    }
+  };
+  anda(base, "");
+  return sha256(Buffer.from(entradas.join("\n")));
+}
+
+// A ULTIMA entrada em `resultado_entregue`, e so ela. A tarefa pode ser devolvida mais de
+// uma vez, e o que prende a reentrada e a devolucao corrente: se a entrada mais recente veio
+// de `executando`, o executor entregou de novo e nao ha devolucao pendente.
+function devolucaoPendente(eventos) {
+  for (let i = eventos.length - 1; i >= 0; i -= 1) {
+    const evento = eventos[i];
+    if (evento.type !== "tarefa.transicao" || evento.payload.estado_destino !== "resultado_entregue") continue;
+    return evento.payload.estado_anterior === "em_conformidade" ? evento : null;
+  }
+  return null;
+}
+
 function requireClaimLease(directory, token) {
   const lease = readLease(path.join(directory, "lease"));
   if (!lease || isExpired(lease) || !token || lease.token !== token) throw taskError("CLAIM_LEASE_REQUIRED", "Lease ativa e token do agente sao obrigatorios.");
@@ -202,7 +242,7 @@ function eventFromFile(file) {
   // round-trip, o hash recalculado diverge, e a falha aparece como "Hash invalido" — que se
   // le como adulteracao da cadeia, nao como campo faltando no parser. Foi exatamente o que
   // aconteceu ao introduzir `ator`. Quem acrescentar campo ao payload tem de acrescentar aqui.
-  for (const key of ["estado_anterior", "estado_destino", "titulo", "papel", "objetivo_sha256", "instrucoes_sha256", "ator", "oportunidade", "por_criterio_de_morte", "classe", "prioridade", "criterio_de_morte", "isencao_criterio_de_morte"]) {
+  for (const key of ["estado_anterior", "estado_destino", "titulo", "papel", "objetivo_sha256", "instrucoes_sha256", "ator", "oportunidade", "por_criterio_de_morte", "classe", "prioridade", "criterio_de_morte", "isencao_criterio_de_morte", "outbox_sha256"]) {
     if (metadata[key] !== undefined) payload[key] = String(metadata[key]);
   }
   payload.motivo = motivo;
@@ -521,7 +561,22 @@ async function transitionTask(root, id, status, options = {}) {
 
     // Porta 1 — proposta sem decisao. O executor pode ter proposto tarefa ou oportunidade na
     // outbox; se a revisao passar por cima, o achado some e o canal de proposta vira teatro.
+    // Porta 6 — devolucao desfeita sem conserto. Medido quatro vezes (T-038, T-040, T-056,
+    // T-046; OP-155 e OP-211): o integrador devolve por defeito formal, ninguem toca um byte
+    // da outbox, e a cadeia de julgamento roda de novo — a devolucao e desfeita por
+    // TRANSICAO em vez de por conserto. Em T-046 a guarda estava escrita em prosa no motivo
+    // do proprio evento de devolucao e nao teve efeito nenhum, porque nenhuma linha de
+    // codigo le motivo de evento. Aqui ela e um digest comparado.
+    //
+    // Devolucao gravada ANTES desta guarda nao tem `outbox_sha256` e passa: nao ha contra o
+    // que comparar, e inventar um digest retroativo seria afirmar sobre bytes que ninguem
+    // mediu na hora. Limite conhecido, nao lacuna silenciosa.
     if (status === "em_revisao") {
+      const devolucao = devolucaoPendente(current.events);
+      const gravado = devolucao?.payload?.outbox_sha256;
+      if (gravado && gravado === digestOutbox(directory)) {
+        throw taskError("DEVOLUCAO_SEM_CONSERTO", `${id} foi devolvida por defeito formal no evento ${String(devolucao.seq).padStart(6, "0")} (eventId ${devolucao.eventId}, ator ${devolucao.payload.ator || "nao informado"}, em ${devolucao.at}) e nenhum byte da outbox mudou desde entao: digest ${gravado}. Motivo registrado na devolucao: "${devolucao.payload.motivo}". Reentrar no julgamento agora desfaz a devolucao por transicao em vez de por conserto. Consertar e alterar algum arquivo de outbox/. Se o defeito formal nao vive na outbox, registre ali o que responde a devolucao (propostas.md e uma saida autorizada) ou leve a tarefa a 'bloqueada' com --oportunidade, que devolve o achado a fila.`);
+      }
       const pend = propostasPendentes(directory);
       if (pend) {
         throw taskError("PROPOSTAS_PENDENTES", `${pend.total - pend.decididas} proposta(s) sem decisao em ${pend.arquivo}. Rode 'node research/ferramentas/propor.js confirmar --task-dir ${directory} --ator <voce>' antes de revisar.`);
@@ -580,7 +635,7 @@ async function transitionTask(root, id, status, options = {}) {
         throw taskError("PARECER_BLOQUEANTE_ABERTO", `${id} tem parecer bloqueante aberto: ${travas.map((p) => p.arquivo).join(", ")}. Resolva o parecer (estado: resolvida ou retirada) ou leve a tarefa a 'bloqueada' com --oportunidade; ${status} por cima do bloqueio apagaria a medicao que o parecer registrou.`);
       }
     }
-    const event = { version: 1, taskId: id, seq: current.events.length + 1, eventId: options.eventId || crypto.randomUUID(), at: options.at || new Date().toISOString(), type: "tarefa.transicao", payload: { estado_anterior: previous, estado_destino: status, motivo: options.reason || "Transicao operacional.", ...(options.ator ? { ator: options.ator } : {}), ...(options.oportunidade ? { oportunidade: options.oportunidade } : {}), ...(options.porCriterioDeMorte ? { por_criterio_de_morte: "sim" } : {}) }, prevHash: current.events.at(-1).hash };
+    const event = { version: 1, taskId: id, seq: current.events.length + 1, eventId: options.eventId || crypto.randomUUID(), at: options.at || new Date().toISOString(), type: "tarefa.transicao", payload: { estado_anterior: previous, estado_destino: status, motivo: options.reason || "Transicao operacional.", ...(options.ator ? { ator: options.ator } : {}), ...(options.oportunidade ? { oportunidade: options.oportunidade } : {}), ...(options.porCriterioDeMorte ? { por_criterio_de_morte: "sim" } : {}), ...(status === "resultado_entregue" && previous === "em_conformidade" ? { outbox_sha256: digestOutbox(directory) } : {}) }, prevHash: current.events.at(-1).hash };
     event.hash = eventHash(event); appendEvent(directory, event);
     const meta = current.projection.metadata;
     const { title, objective, instructions } = projectionFields(directory, id);

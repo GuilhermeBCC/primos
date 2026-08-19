@@ -1,0 +1,20 @@
+---
+id: research.historico.oportunidades-op-202-a-convencao-da-coluna-evidencia-do-registry-nunca-foi-escrit
+tipo_documento: operacao.historico_arquivo
+estado_documental: ativo
+autoria: Guilherme Farias Lima
+alvo: research/oportunidades/OP-202-a-convencao-da-coluna-evidencia-do-registry-nunca-foi-escrit.md
+criado_em: 2026-08-19
+atualizado_em: 2026-08-19
+---
+
+# Histórico — OP-202-a-convencao-da-coluna-evidencia-do-registry-nunca-foi-escrit.md
+
+Append-only. Protocolo: `research/governanca/protocolos/historico-de-arquivo.md`.
+
+## Entradas
+
+| # | data | papel | origem | tipo_mudanca | motivo | digest_depois |
+|--:|------|-------|--------|--------------|--------|---------------|
+| 1 | 2026-08-19 | sistema | RC-T-049 (parecer bloqueante de agente-2 sobre RES-T-049) | criacao | achado em RC-T-049 (parecer bloqueante de agente-2 sobre RES-T-049): a convencao da coluna Evidencia do REGISTRY nunca foi escrita: nas quatro linhas nao-aprovadas (C-004, C-012, C-034, C-046) ela carrega a evidencia do status e nao suporte ao claim, e nas aprovadas carrega suporte | e61693e30ace |
+| 2 | 2026-08-19 | revisor-critico | manual | correcao | corpo preenchido por agente-2: causa-raiz do achado bloqueante de RC-T-049 | 19de641bd458 |

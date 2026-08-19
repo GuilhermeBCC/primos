@@ -1,0 +1,187 @@
+#!/usr/bin/env node
+// research-meta
+// id: research.ferramentas.lease
+// tipo_documento: evidencia.codigo
+// estado_documental: ativo
+// autoria: Guilherme Farias Lima
+// criado_em: 2026-08-04
+// atualizado_em: 2026-08-04
+"use strict";
+
+const crypto = require("node:crypto");
+const fs = require("node:fs");
+const path = require("node:path");
+
+function leaseError(code, message) {
+  const error = new Error(message);
+  error.code = code;
+  return error;
+}
+
+function leaseFile(leaseDirectory) {
+  return path.join(path.resolve(leaseDirectory), "lease.md");
+}
+
+function renderLease(value) {
+  return [
+    "---",
+    `id: lease:${value.token}`,
+    "tipo_documento: operacao.lease",
+    "estado_documental: ativo",
+    "autoria: Guilherme Farias Lima",
+    "gerado_por: sistema-operacional",
+    `token: ${value.token}`,
+    `owner: ${value.owner}`,
+    `criada_em: ${value.createdAt}`,
+    `expira_em: ${value.expiresAt}`,
+    "---",
+    "",
+    "# Lease operacional",
+    "",
+    "Criada por aquisicao atomica de `lease.md`. O token e obrigatorio para renovar ou liberar.",
+    "",
+  ].join("\n");
+}
+
+function parseLease(text, source) {
+  const match = text.match(/^---\r?\n([\s\S]*?)\r?\n---/);
+  if (!match) throw leaseError("LEASE_CORRUPT", `Front matter ausente em ${source}.`);
+  const data = {};
+  for (const line of match[1].split(/\r?\n/)) {
+    const field = line.match(/^([a-z_]+):[ \t]*(.*)$/);
+    if (!field || Object.hasOwn(data, field[1])) {
+      throw leaseError("LEASE_CORRUPT", `Front matter invalido em ${source}.`);
+    }
+    data[field[1]] = field[2].trim();
+  }
+  if (
+    data.tipo_documento !== "operacao.lease" ||
+    typeof data.token !== "string" || data.token.length < 16 ||
+    !data.owner ||
+    !Number.isFinite(Date.parse(data.criada_em)) ||
+    !Number.isFinite(Date.parse(data.expira_em))
+  ) throw leaseError("LEASE_CORRUPT", `Metadados invalidos em ${source}.`);
+  return { token: data.token, owner: data.owner, createdAt: data.criada_em, expiresAt: data.expira_em };
+}
+
+function readLease(leaseDirectory) {
+  const file = leaseFile(leaseDirectory);
+  if (!fs.existsSync(file)) return null;
+  return parseLease(fs.readFileSync(file, "utf8"), file);
+}
+
+function isExpired(lease, nowMs = Date.now()) {
+  return Date.parse(lease.expiresAt) <= nowMs;
+}
+
+function positive(value, name) {
+  const number = Number(value);
+  if (!Number.isInteger(number) || number <= 0) {
+    throw leaseError("INVALID_ARGUMENT", `${name} deve ser inteiro positivo.`);
+  }
+  return number;
+}
+
+function createAtomic(file, value) {
+  const fd = fs.openSync(file, "wx", 0o600);
+  try {
+    fs.writeFileSync(fd, renderLease(value), "utf8");
+    fs.fsyncSync(fd);
+  } finally {
+    fs.closeSync(fd);
+  }
+}
+
+function reapExpired(directory, observed, nowMs) {
+  if (!isExpired(observed, nowMs)) return false;
+  const file = leaseFile(directory);
+  const tomb = path.join(directory, `lease-expirada-${observed.token}.md`);
+  try {
+    fs.renameSync(file, tomb);
+  } catch (error) {
+    if (error.code === "ENOENT") return false;
+    throw error;
+  }
+  fs.rmSync(tomb, { force: true });
+  return true;
+}
+
+async function acquireLease(leaseDirectory, options = {}) {
+  const directory = path.resolve(leaseDirectory);
+  const ttlMs = positive(options.ttlMs ?? 30_000, "ttlMs");
+  const waitMs = Number(options.waitMs ?? 0);
+  if (!Number.isFinite(waitMs) || waitMs < 0) throw leaseError("INVALID_ARGUMENT", "waitMs invalido.");
+  const owner = String(options.owner ?? process.pid).trim();
+  if (!owner) throw leaseError("INVALID_ARGUMENT", "owner e obrigatorio.");
+  const now = typeof options.now === "function" ? options.now : Date.now;
+  const deadline = now() + waitMs;
+  fs.mkdirSync(directory, { recursive: true });
+  while (true) {
+    const nowMs = now();
+    const value = {
+      token: crypto.randomUUID(), owner,
+      createdAt: new Date(nowMs).toISOString(),
+      expiresAt: new Date(nowMs + ttlMs).toISOString(),
+    };
+    try {
+      createAtomic(leaseFile(directory), value);
+      return value;
+    } catch (error) {
+      if (error.code !== "EEXIST") throw error;
+    }
+    const observed = readLease(directory);
+    if (observed && reapExpired(directory, observed, nowMs)) continue;
+    if (nowMs >= deadline) throw leaseError("LOCK_BUSY", `Lease ocupada por ${observed?.owner || "outro processo"}.`);
+    await new Promise((resolve) => setTimeout(resolve, Math.min(25, Math.max(1, deadline - nowMs))));
+  }
+}
+
+function renewLease(directory, token, ttlMs = 30_000, options = {}) {
+  const current = readLease(directory);
+  if (!current) throw leaseError("LEASE_MISSING", "Lease ausente.");
+  if (current.token !== token) throw leaseError("TOKEN_MISMATCH", "Token da lease diverge.");
+  const nowMs = (typeof options.now === "function" ? options.now : Date.now)();
+  if (isExpired(current, nowMs)) throw leaseError("LEASE_EXPIRED", "A lease expirou.");
+  const renewed = { ...current, expiresAt: new Date(nowMs + positive(ttlMs, "ttlMs")).toISOString() };
+  const file = leaseFile(directory);
+  const temporary = path.join(path.dirname(file), `lease-renovada-${crypto.randomUUID()}.md`);
+  fs.writeFileSync(temporary, renderLease(renewed), { encoding: "utf8", mode: 0o600, flag: "wx" });
+  if (readLease(directory).token !== token) {
+    fs.rmSync(temporary, { force: true });
+    throw leaseError("TOKEN_MISMATCH", "Lease mudou durante renovacao.");
+  }
+  fs.renameSync(temporary, file);
+  return renewed;
+}
+
+function releaseLease(directory, token) {
+  const current = readLease(directory);
+  if (!current) return false;
+  if (current.token !== token) throw leaseError("TOKEN_MISMATCH", "Token da lease diverge.");
+  fs.rmSync(leaseFile(directory));
+  return true;
+}
+
+function flags(argv) {
+  const [command, ...rest] = argv; const values = {};
+  for (let i = 0; i < rest.length; i += 2) {
+    if (!rest[i]?.startsWith("--") || rest[i + 1] === undefined) throw leaseError("INVALID_ARGUMENT", "Flags invalidas.");
+    values[rest[i].slice(2)] = rest[i + 1];
+  }
+  return { command, values };
+}
+
+async function main(argv = process.argv.slice(2)) {
+  const { command, values } = flags(argv);
+  if (!values.lease) throw leaseError("INVALID_ARGUMENT", "--lease e obrigatorio.");
+  let result;
+  if (command === "acquire") result = await acquireLease(values.lease, { owner: values.owner, ttlMs: values["ttl-ms"], waitMs: values["wait-ms"] });
+  else if (command === "renew") result = renewLease(values.lease, values.token, values["ttl-ms"]);
+  else if (command === "release") result = { released: releaseLease(values.lease, values.token) };
+  else if (command === "inspect") result = readLease(values.lease) || { present: false };
+  else throw leaseError("INVALID_ARGUMENT", "Uso: lease.js acquire|renew|release|inspect --lease <dir>.");
+  process.stdout.write(`${JSON.stringify(result, null, 2)}\n`);
+}
+
+module.exports = { acquireLease, isExpired, readLease, releaseLease, renewLease };
+if (require.main === module) main().catch((error) => { process.stderr.write(`[${error.code || "ERROR"}] ${error.message}\n`); process.exitCode = 1; });

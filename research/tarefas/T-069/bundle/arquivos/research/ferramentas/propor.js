@@ -1,0 +1,215 @@
+#!/usr/bin/env node
+// research-meta
+// id: research.ferramentas.propor
+// tipo_documento: evidencia.codigo
+// estado_documental: ativo
+// autoria: Guilherme Farias Lima
+// criado_em: 2026-08-12
+// atualizado_em: 2026-08-15
+"use strict";
+
+// O canal pelo qual o executor propoe TAREFA e OPORTUNIDADE sem ganhar escrita na fila.
+//
+// O agente cientifico so escreve na propria `outbox/` — e essa restricao nao foi afrouxada
+// para dar-lhe estes dois poderes. Ele escreve a PROPOSTA na outbox; quem cria de fato e o
+// revisor, ao confirmar. Assim o item "os agentes podem criar tarefas" fica verdadeiro sem
+// que ninguem que executa consiga encher a propria fila.
+//
+// A assimetria e de proposito: propor e barato e deve ser, porque a melhor hora de notar o
+// proximo experimento e no meio do atual. Admitir e caro, e por isso e de outro ator.
+
+const fs = require("node:fs");
+const path = require("node:path");
+const { createTask } = require("./tarefas");
+const { dataLocal, parseMarkdownFile } = require("./metadata");
+
+const PROJECT_ROOT = path.resolve(__dirname, "..", "..");
+const ARQUIVO = "propostas.md";
+
+function caminho(taskDir) { return path.join(path.resolve(taskDir), "outbox", ARQUIVO); }
+
+function ler(taskDir) {
+  const arquivo = caminho(taskDir);
+  if (!fs.existsSync(arquivo)) return [];
+  // Comentario HTML sai ANTES do parse. O template ensina por exemplo, e o exemplo tem a
+  // forma exata de uma proposta — sem isto, `iniciar` seguido de `confirmar` criava uma
+  // tarefa fantasma chamada "titulo curto", vinda do proprio template.
+  const { body } = parseMarkdownFile(arquivo);
+  const util = body.replace(/<!--[\s\S]*?-->/g, "");
+  const propostas = [];
+  // Uma proposta por bloco `### <tipo>: <titulo>`, com campos `- chave: valor`.
+  for (const bloco of util.split(/^### /m).slice(1)) {
+    const [cabecalho, ...resto] = bloco.split(/\r?\n/);
+    const m = cabecalho.match(/^(tarefa|oportunidade|lab)\s*:\s*(.+)$/i);
+    if (!m) continue;
+    const campos = {};
+    for (const linha of resto) {
+      const c = linha.match(/^-\s*([a-z_]+)\s*:\s*(.+)$/i);
+      if (c) campos[c[1].toLowerCase()] = c[2].trim();
+    }
+    // O cabecalho do bloco (`### oportunidade:`) e quem decide o CANAL de encaminhamento —
+    // e por isso vence por ultimo no spread. Um campo `- tipo:` dentro de uma oportunidade
+    // (ex. `- tipo: defeito`) e a CLASSE da oportunidade, nao o canal; guarda-lo sob outra
+    // chave evita que `- tipo: tarefa` dentro de um bloco `### oportunidade:` seja lido como
+    // proposta de tarefa e abra a fila ao executor (OP-067).
+    const canal = m[1].toLowerCase();
+    propostas.push({
+      titulo: m[2].trim(),
+      ...campos,
+      ...(campos.tipo !== undefined ? { tipo_oportunidade: campos.tipo } : {}),
+      tipo: canal,
+    });
+  }
+  return propostas;
+}
+
+function iniciar(taskDir, meta = {}) {
+  const arquivo = caminho(taskDir);
+  fs.mkdirSync(path.dirname(arquivo), { recursive: true });
+  if (fs.existsSync(arquivo)) return { arquivo, criado: false };
+  const corpo = [
+    "---",
+    `id: PROP-${path.basename(path.resolve(taskDir))}`,
+    "tipo_documento: investigacao.proposta_trabalho",
+    "estado_documental: em_revisao",
+    "autoria: Guilherme Farias Lima",
+    `criado_em: ${meta.data || dataLocal()}`,
+    `atualizado_em: ${meta.data || dataLocal()}`,
+    "---",
+    "",
+    "# Propostas desta tarefa",
+    "",
+    "> Escrito pelo executor, criado pelo revisor. Nada aqui existe na fila ate ser",
+    "> confirmado — propor e barato de proposito; admitir e de outro ator.",
+    "",
+    "<!-- Um bloco por proposta:",
+    "",
+    "### tarefa: titulo curto",
+    "- objetivo: uma frase falseavel",
+    "- morte: a medicao que faz esta tarefa falhar   (OBRIGATORIO)",
+    "- lab: LAB-XXX                                   (opcional)",
+    "- porque: o que no resultado atual pediu isto",
+    "",
+    "### oportunidade: titulo curto",
+    "- tipo: pesquisa | defeito | registro",
+    "- porque: o ganho concreto, e o que se perde ao nao fazer",
+    "-->",
+    "",
+  ].join("\n");
+  fs.writeFileSync(arquivo, corpo, "utf8");
+  return { arquivo, criado: true };
+}
+
+// Confirmacao. Roda no papel de revisor, e a checagem que importa esta aqui: o executor da
+// tarefa NAO pode confirmar as proprias propostas — seria dar-lhe a fila pela porta lateral,
+// que e exatamente o que este canal existe para evitar.
+async function confirmar(taskDir, options = {}) {
+  const ator = String(options.ator || "").trim();
+  if (!ator) throw new Error("--ator obrigatorio: confirmar proposta e ato de revisor, e o fluxo confere quem foi.");
+  const tarefaMd = path.join(path.resolve(taskDir), "tarefa.md");
+  const meta = fs.existsSync(tarefaMd) ? (parseMarkdownFile(tarefaMd).metadata || {}) : {};
+  const executor = options.executor;
+  if (executor && executor === ator) {
+    throw new Error(`${ator} executou esta tarefa e nao pode confirmar as proprias propostas.`);
+  }
+  const propostas = ler(taskDir);
+  const aceitas = new Set(String(options.aceitar || "").split(",").map((s) => s.trim()).filter(Boolean));
+  const resultado = { criadas: [], recusadas: [] };
+
+  for (const [i, p] of propostas.entries()) {
+    const marca = String(i + 1);
+    if (aceitas.size && !aceitas.has(marca)) { resultado.recusadas.push({ n: marca, titulo: p.titulo, motivo: "nao selecionada pelo revisor" }); continue; }
+    if (p.tipo === "tarefa") {
+      if (!p.morte) { resultado.recusadas.push({ n: marca, titulo: p.titulo, motivo: "sem criterio de morte" }); continue; }
+      const r = await createTask(options.root || path.join("research", "tarefas"), {
+        title: p.titulo.slice(0, 120),
+        role: "agente-cientifico",
+        objective: p.objetivo || p.titulo,
+        instructions: [
+          `Proposta pelo executor de ${meta.tarefa_id || path.basename(path.resolve(taskDir))}, confirmada por ${ator}.`,
+          p.porque ? `Motivo declarado: ${p.porque}` : null,
+          `CRITERIO DE MORTE: ${p.morte}`,
+          "NAO promover claim e nao escrever em obsidian/.",
+        ].filter(Boolean).join(" "),
+        lab: p.lab || meta.lab || null,
+        // O criterio ja era exigido acima e ja ia no texto; agora vai tambem como campo, que
+        // e o que a guarda de createTask e a retrospectiva leem sem parsear prosa.
+        morte: p.morte,
+        classe: "pesquisa",
+        // Proposta do executor nasce na prioridade de pesquisa. Quem propoe no meio da
+        // execucao nao tem visao da fila inteira para arbitrar urgencia — isso e de quem
+        // planeja ou dirige, e os dois podem reordenar depois.
+        prioridade: 3,
+      });
+      resultado.criadas.push({ tipo: "tarefa", id: r.state.id, titulo: p.titulo });
+    } else {
+      // Oportunidade e lab nao sao criados aqui: `oportunidades.js` aloca ID sob lock, e lab
+      // e ato do curador. A confirmacao registra o encaminhamento e para — duplicar a
+      // criacao em dois lugares foi o dual-write que a arquitetura proibe.
+      resultado.recusadas.push({ n: marca, titulo: p.titulo, motivo: `encaminhar por 'node research/ferramentas/${p.tipo === "lab" ? "labs.js criar" : "oportunidades.js criar"}'` });
+    }
+  }
+  registrarDecisao(taskDir, ator, propostas.length, resultado);
+  return resultado;
+}
+
+// A decisao fica NO arquivo, e nao so no console. E o que permite a porta abaixo saber se o
+// revisor de fato olhou: sem carimbo, uma proposta esquecida na outbox e indistinguivel de
+// uma proposta recusada.
+function registrarDecisao(taskDir, ator, total, resultado) {
+  const arquivo = caminho(taskDir);
+  if (!fs.existsSync(arquivo)) return;
+  let texto = fs.readFileSync(arquivo, "utf8");
+  const marca = `decidido_por: ${ator}`;
+  texto = /^decidido_por: /m.test(texto)
+    ? texto.replace(/^decidido_por: .*$/m, marca).replace(/^decididas: .*$/m, `decididas: ${total}`)
+    : texto.replace(/^atualizado_em: (.*)$/m, `atualizado_em: $1\n${marca}\ndecididas: ${total}`);
+  const linhas = [
+    "", `## Decisão de ${ator} em ${dataLocal()}`, "",
+    ...resultado.criadas.map((c) => `- **criada** \`${c.id}\` — ${c.titulo}`),
+    ...resultado.recusadas.map((c) => `- **recusada** ${c.n} (${c.titulo}): ${c.motivo}`),
+    "",
+  ];
+  fs.writeFileSync(arquivo, `${texto.replace(/\s*$/, "")}\n${linhas.join("\n")}`, "utf8");
+}
+
+// A porta. Proposta esquecida na outbox some sem ninguem notar, e o canal inteiro vaza —
+// por isso a tarefa nao passa de `resultado_entregue` enquanto houver proposta sem decisao.
+function propostasPendentes(taskDir) {
+  const arquivo = caminho(taskDir);
+  if (!fs.existsSync(arquivo)) return null;
+  const { metadata } = parseMarkdownFile(arquivo);
+  const total = ler(taskDir).length;
+  if (!total) return null;
+  const decididas = Number(metadata?.decididas ?? -1);
+  if (!metadata?.decidido_por || decididas !== total) {
+    return { total, decididas: decididas < 0 ? 0 : decididas, arquivo: path.relative(PROJECT_ROOT, arquivo).split(path.sep).join("/") };
+  }
+  return null;
+}
+
+async function main(argv) {
+  const [comando, ...resto] = argv;
+  const o = {};
+  for (let i = 0; i < resto.length; i += 1) {
+    if (!resto[i].startsWith("--")) continue;
+    o[resto[i].slice(2)] = resto[i + 1] && !resto[i + 1].startsWith("--") ? resto[(i += 1)] : "true";
+  }
+  if (comando === "iniciar") { const r = iniciar(o["task-dir"], o); console.log(r.criado ? `criado: ${r.arquivo}` : `ja existe: ${r.arquivo}`); return 0; }
+  if (comando === "listar") { for (const [i, p] of ler(o["task-dir"]).entries()) console.log(`${i + 1}. [${p.tipo}] ${p.titulo}${p.morte ? "" : "  (SEM criterio de morte)"}`); return 0; }
+  if (comando === "confirmar") {
+    const r = await confirmar(o["task-dir"], o);
+    r.criadas.forEach((c) => console.log(`criada ${c.id}: ${c.titulo}`));
+    r.recusadas.forEach((c) => console.log(`recusada ${c.n} (${c.titulo}): ${c.motivo}`));
+    return 0;
+  }
+  console.log("uso: propor.js <iniciar|listar|confirmar> --task-dir research/tarefas/T-NNN [--ator A] [--aceitar 1,3]");
+  return 1;
+}
+
+if (require.main === module) {
+  main(process.argv.slice(2)).then((c) => { process.exitCode = c; })
+    .catch((e) => { console.error(`[PROPOR] ${e.message}`); process.exitCode = 1; });
+}
+
+module.exports = { caminho, confirmar, iniciar, ler, propostasPendentes };

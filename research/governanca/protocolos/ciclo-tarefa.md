@@ -17,6 +17,16 @@ executando → resultado_entregue → em_revisao → em_conformidade → conclui
 `em_revisao` também vai direto a `falhou`: mérito reprovado encerra na hora, e não há por que
 conferir o rito de uma entrega cuja conclusão não se sustenta.
 
+**Desvio de defeito formal** (`return_for_formal_fix` do `revisor-integrador`): o núcleo da
+entrega está intacto e falta conserto de forma. A rota é
+
+`em_conformidade → devolvida → reivindicada → executando → resultado_entregue → em_revisao …`
+
+e o ponto dela é que `devolvida` é servida ao **executor**: consertar defeito formal é
+trabalho de quem entrega, não de quem julga. A reentrega compara o digest da `outbox/`
+gravado no evento da devolução e recusa se nenhum byte mudou — a devolução se desfaz por
+conserto, nunca por transição.
+
 **Quatro atores distintos, e cada exclusão tem razão própria.** Quem montou o contexto não
 executa dentro dele — escolher as próprias fontes e depois medir nelas é escolher a prova
 antes de fazer o teste. Quem executou não julga o mérito nem atesta o rito do que produziu; e

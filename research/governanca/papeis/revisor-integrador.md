@@ -128,6 +128,31 @@ Decisões válidas: `accept_delivery`, `reject_formal`, `reject_operational`,
 `record_scientific_failure`, `return_for_formal_fix`. (`escalate_to_owner` deixou de
 existir com `DEC-004` — ver §2.)
 
+**`return_for_formal_fix` na máquina** é a transição `em_conformidade → devolvida`:
+
+```
+node research/ferramentas/tarefas.js transition --root research/tarefas --id <T-NNN> \
+  --status devolvida --ator <voce> --reason "<qual defeito formal, com o caminho e a linha>"
+```
+
+O motivo é **obrigatório** e é a única coisa escrita que diz qual defeito fez a entrega
+voltar — quem for consertar lê esse campo e nada mais. Nomeie arquivo, linha e o texto certo.
+
+Depois disso a tarefa sai da sua mão: `devolvida` é servida ao **executor**, não a um
+revisor, e a rota do conserto é `devolvida → reivindicada → executando → resultado_entregue`.
+Três coisas que a máquina passa a garantir e que você não precisa vigiar:
+
+- **você não conserta o que devolveu.** `devolvida → reivindicada` recusa o seu ator e o do
+  crítico: quem julga o rito não refaz a entrega;
+- **você não julga o mérito do conserto que exigiu.** A volta seguinte recusa o seu ator em
+  `em_revisao` (`DESPERTAR.md` §1);
+- **a devolução não se desfaz por transição.** O digest da `outbox/` vai gravado no evento da
+  devolução, e a reentrega é recusada com `DEVOLUCAO_SEM_CONSERTO` se nenhum byte mudou.
+
+Se o defeito formal **não** vive na `outbox/` — é da tarefa, do bundle ou da ferramenta —,
+devolver não resolve: leve a tarefa a `bloqueada` com `--oportunidade`, que tira o achado da
+pasta.
+
 ## 8. Projeção nunca é fonte
 
 Projeções são reconstruídas **por derivação** do canônico, depois da transição. Não existe

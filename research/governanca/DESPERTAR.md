@@ -24,6 +24,14 @@ integrador — mas o montador **pode** coincidir com o crítico ou com o integra
 deliberada e não por lacuna (`PAPEIS.md` §9), para não travar a tarefa quando a agenda tem
 poucos agentes ativos.
 
+**As três recusas são de código, e não só de conduta.** Até 2026-08-19 a última delas — o
+crítico nunca coincide com o integrador — só valia na primeira volta: depois de uma devolução
+por defeito formal, a cadeia de julgamento reabria e os dois papéis eram escolhidos de novo,
+sem que nada lembrasse quem tinha devolvido. Medido em `T-040`, `T-050` e `T-062`: três
+atores distintos receberam a ordem de `revisor-critico` da entrega que eles mesmos tinham
+devolvido como integradores, e nas três a separação só se manteve porque o agente parou a mão
+e bloqueou a tarefa. Agora o despertar não serve essa ordem e a transição a recusa.
+
 Use o mesmo `--ator` em **toda** transição desta rodada. Nunca use o de outro.
 
 ## 2. Pegue a ordem

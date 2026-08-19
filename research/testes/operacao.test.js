@@ -1099,27 +1099,56 @@ test("OP-077: em_conformidade devolve por defeito formal, com motivo e sem autod
     escreverParecer(raiz, "T-977", { severidade: "maior" }); // nao bloqueante: merito passa
     await transitionTask(root, "T-977", "em_conformidade", { reason: "merito julgado", ator: "integrador-977" });
 
+    // T-070 trocou o destino da devolucao: era `resultado_entregue` (a aresta original de
+    // OP-077), e virou `devolvida`. O motivo da troca esta em `tarefas.js`: reentrar em
+    // `resultado_entregue` punha a tarefa, no instante seguinte a devolucao, no estado que o
+    // despertar serve ao `revisor-critico` — julgamento de uma entrega que ninguem consertou.
+    // A aresta antiga foi REMOVIDA de `NEXT`, entao a asercao abaixo mudou de alvo junto: o
+    // que este teste afere (motivo obrigatorio, sem autodevolucao, segunda volta fecha com
+    // atores validos) continua identico, e so o nome do estado intermediario mudou.
+    await assert.rejects(
+      () => transitionTask(root, "T-977", "resultado_entregue", { reason: "rota velha", ator: "integrador-977" }),
+      (e) => e.code === "INVALID_TRANSITION",
+    );
+
     // Sem a aresta, isto era INVALID_TRANSITION. Com ela, falta o motivo primeiro.
     await assert.rejects(
-      () => transitionTask(root, "T-977", "resultado_entregue", { ator: "integrador-977" }),
+      () => transitionTask(root, "T-977", "devolvida", { ator: "integrador-977" }),
       (e) => e.code === "REASON_REQUIRED",
     );
 
     // O executor original nao pode se passar por integrador e devolver a propria entrega.
     await assert.rejects(
-      () => transitionTask(root, "T-977", "resultado_entregue", { reason: "tentando se autodevolver", ator: "exec-977" }),
+      () => transitionTask(root, "T-977", "devolvida", { reason: "tentando se autodevolver", ator: "exec-977" }),
       (e) => e.code === "SEPARACAO_VIOLADA",
     );
 
     // Devolucao legitima pelo integrador.
-    await transitionTask(root, "T-977", "resultado_entregue", { reason: "defeito formal: 9/2 na outbox, correto e 11/4", ator: "integrador-977" });
-    assert.equal(readTask(root, "T-977").state.status, "resultado_entregue");
+    await transitionTask(root, "T-977", "devolvida", { reason: "defeito formal: 9/2 na outbox, correto e 11/4", ator: "integrador-977" });
+    assert.equal(readTask(root, "T-977").state.status, "devolvida");
 
     // O executor conserta o defeito formal que foi nomeado na devolucao. Esta linha nao
     // existia: a fixture reentrava no julgamento com a outbox byte-identica, que era o
     // caminho que a maquina permitia e que OP-155 mede como defeito. O que este teste afere
     // e SEPARACAO DE ATORES, e o conserto ausente era acidente da fixture, nao a medicao.
     fs.writeFileSync(path.join(root, "T-977", "outbox", "resultado.md"), "resultado, com 11/4 no lugar de 9/2");
+
+    // A volta do conserto e degrau de TRABALHO, e o executor original a percorre inteira:
+    // `devolvida -> reivindicada -> executando -> resultado_entregue`. Consertar o defeito
+    // formal que o integrador nomeou nao e julgar a propria entrega, e a excecao de
+    // separacao em `exigirSeparacao` existe exatamente para isso.
+    const reconserto = await transitionTask(root, "T-977", "reivindicada", { reason: "retomando para consertar o formal", ator: "exec-977", claimTtlMs: 600_000 });
+    await transitionTask(root, "T-977", "executando", { claimToken: reconserto.claimLease.token });
+    await transitionTask(root, "T-977", "resultado_entregue", { reason: "formal corrigido", claimToken: reconserto.claimLease.token, ator: "exec-977" });
+
+    // Peca 1 de OP-111 e OP-169: quem devolveu como INTEGRADOR nao pode ser o CRITICO da
+    // volta seguinte.
+    // `DESPERTAR.md` secao 1 ja dizia isso e nenhuma linha guardava; medido em T-040, T-050 e
+    // T-062, onde os tres atores servidos pararam a mao e bloquearam a tarefa.
+    await assert.rejects(
+      () => transitionTask(root, "T-977", "em_revisao", { reason: "julgando o conserto que eu mesmo exigi", ator: "integrador-977" }),
+      (e) => e.code === "SEPARACAO_VIOLADA",
+    );
 
     // Criterio de morte de OP-077: a segunda volta fecha com atores validos, sem
     // QUORUM_INSUFICIENTE nem SEPARACAO_VIOLADA. O parecer 'maior' da primeira volta ainda
@@ -1128,6 +1157,78 @@ test("OP-077: em_conformidade devolve por defeito formal, com motivo e sem autod
     await transitionTask(root, "T-977", "em_conformidade", { reason: "merito ja julgado, formal ok agora", ator: "integrador-977-b" });
     await transitionTask(root, "T-977", "concluida", { reason: "rito e merito atestados", ator: "fechador-977" });
     assert.equal(readTask(root, "T-977").state.status, "concluida");
+  } finally {
+    fs.rmSync(raiz, { recursive: true, force: true });
+  }
+});
+
+// Peca 1 de OP-111, e criterio de morte de OP-169: depois de uma devolucao consertada, a cadeia de
+// julgamento reabre e a fila escolhe critico e integrador DE NOVO — e nada lembrava quem
+// tinha devolvido. `DESPERTAR.md` secao 1 ("o critico nunca coincide com o integrador")
+// existia so em prosa. Medido em T-040, T-050 e T-062: tres atores distintos receberam a
+// ordem de `revisor-critico` da entrega que eles mesmos tinham devolvido como integradores,
+// e nas tres a separacao so se manteve porque o agente parou a mao e bloqueou a tarefa.
+//
+// A guarda mora em dois lugares pela mesma razao dos filtros vizinhos: `selecionar` recusa
+// para nao gastar a rodada inteira, e `exigirSeparacao` recusa para que a regra nao dependa
+// de quem serviu a ordem.
+test("o integrador que devolveu nao vira o critico da volta seguinte, nem servido nem transicionado", async () => {
+  const raiz = fs.mkdtempSync(path.join(os.tmpdir(), "research-t071-"));
+  const root = path.join(raiz, "tarefas");
+  fs.mkdirSync(root, { recursive: true });
+  try {
+    const { selecionar } = require("../ferramentas/despertar.js");
+
+    await entregar(root, "T-971", "Devolucao e volta seguinte", "exec-971");
+    await transitionTask(root, "T-971", "em_revisao", { reason: "primeira revisao", ator: "critico-971" });
+    escreverParecer(raiz, "T-971", { severidade: "maior", estado: "resolvida" });
+    await transitionTask(root, "T-971", "em_conformidade", { reason: "merito julgado", ator: "critico-971" });
+    await transitionTask(root, "T-971", "devolvida", { reason: "defeito formal: a secao 4 cita fonte que nao existe", ator: "integrador-971" });
+
+    // O conserto, pelo executor original, ate a reentrega. A tarefa volta a `resultado_entregue`,
+    // que e a faixa do `revisor-critico`.
+    const t = await transitionTask(root, "T-971", "reivindicada", { reason: "retomando o conserto", ator: "exec-971", claimTtlMs: 600_000 });
+    await transitionTask(root, "T-971", "executando", { claimToken: t.claimLease.token });
+    fs.writeFileSync(path.join(root, "T-971", "outbox", "resultado.md"), "resultado, agora com a fonte da secao 4");
+    await transitionTask(root, "T-971", "resultado_entregue", { reason: "formal consertado", claimToken: t.claimLease.token, ator: "exec-971" });
+
+    // O campo que faltava a OP-111 nao e novo: `ator_devolucao` (T-070) ja grava quem julgou
+    // o rito, porque `devolvida` e a unica saida VIVA de `em_conformidade` para estado nao
+    // terminal. O que faltava era le-lo.
+    const [projetada] = listTasks(root).filter((x) => x.id === "T-971");
+    assert.equal(projetada.ator_devolucao, "integrador-971");
+
+    // 1. A fila nao serve a ordem a quem devolveu — e diz por que, em vez de silenciar.
+    const paraIntegrador = selecionar(root, "integrador-971");
+    assert.notEqual(paraIntegrador.ordem?.tarefa, "T-971");
+    const recusa = paraIntegrador.recusadas.find((r) => r.id === "T-971");
+    assert.ok(recusa, "T-971 tem de aparecer em recusadas: recusar em silencio esconde a fila");
+    assert.match(recusa.motivo, /devolveu esta tarefa por defeito formal/);
+
+    // 2. E a fila continua servindo a MESMA tarefa a um ator elegivel: a guarda separa
+    // atores, nao congela a tarefa. Sem esta asercao, um filtro que recusasse todo mundo
+    // passaria no item 1.
+    const paraTerceiro = selecionar(root, "critico-971-b");
+    assert.equal(paraTerceiro.ordem.tarefa, "T-971");
+    assert.equal(paraTerceiro.ordem.papel, "revisor-critico");
+
+    // 3. A regra nao depende de quem serviu a ordem: a transicao tambem recusa.
+    await assert.rejects(
+      () => transitionTask(root, "T-971", "em_revisao", { reason: "julgando o conserto que eu mesmo exigi", ator: "integrador-971" }),
+      (e) => {
+        assert.equal(e.code, "SEPARACAO_VIOLADA");
+        assert.match(e.message, /critico nunca coincide com o integrador/);
+        return true;
+      },
+    );
+
+    // 4. O executor continua barrado pelo motivo de sempre, e o terceiro ator passa.
+    await assert.rejects(
+      () => transitionTask(root, "T-971", "em_revisao", { reason: "auto-revisao", ator: "exec-971" }),
+      (e) => e.code === "SEPARACAO_VIOLADA",
+    );
+    await transitionTask(root, "T-971", "em_revisao", { reason: "segunda revisao, por ator distinto", ator: "critico-971-b" });
+    assert.equal(readTask(root, "T-971").state.status, "em_revisao");
   } finally {
     fs.rmSync(raiz, { recursive: true, force: true });
   }
@@ -1409,28 +1510,32 @@ test("devolucao por defeito formal: a segunda volta nao deixa o executor se pass
     // OP-077/OP-096: devolver por defeito de FORMA sem falhar uma entrega cujo nucleo esta
     // intacto. Antes desta aresta o integrador tinha tres saidas e nenhuma servia: aceitar
     // com o texto errado, falhar, ou editar o artefato do executor.
-    const devolvida = await transitionTask(root, "T-970", "resultado_entregue", { reason: "defeito de forma: a secao 5 diz 7 e sao 8", ator: "agente-c" });
-    assert.equal(devolvida.state.status, "resultado_entregue");
+    const devolvida = await transitionTask(root, "T-970", "devolvida", { reason: "defeito de forma: a secao 5 diz 7 e sao 8", ator: "agente-c" });
+    assert.equal(devolvida.state.status, "devolvida");
 
     // O executor conserta a secao 5. Mesma razao da fixture de T-977: sem o conserto a
-    // reentrada e barrada por DEVOLUCAO_SEM_CONSERTO (porta 6), e o que este teste afere e
+    // reentrega e barrada por DEVOLUCAO_SEM_CONSERTO (porta 6), e o que este teste afere e
     // a separacao de atores na segunda volta, nao a guarda de conteudo.
     fs.writeFileSync(path.join(root, "T-970", "outbox", "resultado.md"), "resultado, com 8 na secao 5");
 
-    // E a SEGUNDA volta. `atorDe` varre de tras para frente, entao depois da devolucao a
-    // transicao mais recente para `resultado_entregue` e a do INTEGRADOR — a guarda comparava
-    // o ator contra ele e deixava o executor real passar. Medido: a autodevolucao passava.
+    // E a SEGUNDA volta. `atorDe` varre de tras para frente, e com a rota de T-070 a entrada
+    // mais recente em `resultado_entregue` volta a ser a do EXECUTOR (o integrador agora
+    // grava `devolvida`) — mas o filtro `estadoOrigem: "executando"` de `ator_entrega`, que
+    // OP-077 instalou, continua sendo o que garante isso e por isso segue exercido aqui.
+    const volta = await transitionTask(root, "T-970", "reivindicada", { reason: "retomando o conserto", ator: "agente-a", claimTtlMs: 600_000 });
+    await transitionTask(root, "T-970", "executando", { claimToken: volta.claimLease.token });
+    await transitionTask(root, "T-970", "resultado_entregue", { reason: "conserto entregue", claimToken: volta.claimLease.token, ator: "agente-a" });
     await transitionTask(root, "T-970", "em_revisao", { reason: "segunda revisao", ator: "agente-b" });
     await transitionTask(root, "T-970", "em_conformidade", { reason: "merito ok de novo", ator: "agente-b" });
     await assert.rejects(
-      () => transitionTask(root, "T-970", "resultado_entregue", { reason: "eu mesmo me devolvo", ator: "agente-a" }),
+      () => transitionTask(root, "T-970", "devolvida", { reason: "eu mesmo me devolvo", ator: "agente-a" }),
       (e) => e.code === "SEPARACAO_VIOLADA",
       "o executor da entrega nao pode devolver a propria tarefa passando-se por integrador",
     );
 
     // Ator distinto continua podendo devolver quantas voltas forem precisas.
-    const segunda = await transitionTask(root, "T-970", "resultado_entregue", { reason: "ainda falta declarar as truncagens", ator: "agente-c" });
-    assert.equal(segunda.state.status, "resultado_entregue");
+    const segunda = await transitionTask(root, "T-970", "devolvida", { reason: "ainda falta declarar as truncagens", ator: "agente-c" });
+    assert.equal(segunda.state.status, "devolvida");
   } finally {
     fs.rmSync(raiz, { recursive: true, force: true });
   }
@@ -1597,7 +1702,7 @@ test("devolucao por defeito formal so e desfeita por conserto: outbox intocada b
     await transitionTask(root, "T-960", "em_revisao", { reason: "primeira revisao", ator: "critico-B" });
     escreverParecer(raiz, "T-960", { severidade: "maior" });
     await transitionTask(root, "T-960", "em_conformidade", { reason: "merito julgado", ator: "critico-B" });
-    const devolucao = await transitionTask(root, "T-960", "resultado_entregue", { reason: "defeito formal: secao 3 sem fonte", ator: "integrador-C" });
+    const devolucao = await transitionTask(root, "T-960", "devolvida", { reason: "defeito formal: secao 3 sem fonte", ator: "integrador-C" });
 
     // O digest da outbox vai gravado no evento da devolucao: sem isso nao ha contra o que
     // comparar, e a guarda de OP-155 nao teria lastro nenhum.
@@ -1608,8 +1713,14 @@ test("devolucao por defeito formal so e desfeita por conserto: outbox intocada b
     const relido = readTask(root, "T-960").events.at(-1);
     assert.equal(relido.payload.outbox_sha256, devolucao.event.payload.outbox_sha256);
 
+    // Com a rota de T-070 o degrau em que a devolucao pode ser desfeita por transicao virou a
+    // REENTREGA (`executando -> resultado_entregue`), e nao mais a reentrada no julgamento:
+    // e ali que a guarda tem de morder. Chegar ate ele so custa dois degraus de trabalho, e
+    // nenhum deles compara byte nenhum — a tarefa anda ate a porta e para nela.
+    const t1 = await transitionTask(root, "T-960", "reivindicada", { reason: "retomando", ator: "exec-A", claimTtlMs: 600_000 });
+    await transitionTask(root, "T-960", "executando", { claimToken: t1.claimLease.token });
     await assert.rejects(
-      () => transitionTask(root, "T-960", "em_revisao", { reason: "reentrada com a outbox byte-identica", ator: "critico-B" }),
+      () => transitionTask(root, "T-960", "resultado_entregue", { reason: "reentrega com a outbox byte-identica", claimToken: t1.claimLease.token, ator: "exec-A" }),
       (e) => {
         assert.equal(e.code, "DEVOLUCAO_SEM_CONSERTO");
         // A mensagem nomeia o evento da devolucao: era o que faltava em T-046, onde a guarda
@@ -1620,22 +1731,32 @@ test("devolucao por defeito formal so e desfeita por conserto: outbox intocada b
       },
     );
 
-    // --- Ramo B: a outbox mudou. A reentrada tem de ser ACEITA. ---
+    // --- Ramo B: a outbox mudou. A reentrega tem de ser ACEITA. ---
     fs.writeFileSync(path.join(root, "T-960", "outbox", "resultado.md"), "resultado consertado, com a fonte da secao 3");
+    await transitionTask(root, "T-960", "resultado_entregue", { reason: "reentrega apos conserto real", claimToken: t1.claimLease.token, ator: "exec-A" });
     await transitionTask(root, "T-960", "em_revisao", { reason: "reentrada apos conserto real", ator: "critico-B" });
     assert.equal(readTask(root, "T-960").state.status, "em_revisao");
 
     // Conserto em QUALQUER arquivo da outbox libera, nao so no resultado: o discriminante e
     // o digest da outbox inteira, escolha de OP-155 secao "Risco conhecido".
     await transitionTask(root, "T-960", "em_conformidade", { reason: "merito rejulgado", ator: "critico-B" });
-    await transitionTask(root, "T-960", "resultado_entregue", { reason: "segundo defeito formal", ator: "integrador-C" });
+    await transitionTask(root, "T-960", "devolvida", { reason: "segundo defeito formal", ator: "integrador-C" });
+    const t2 = await transitionTask(root, "T-960", "reivindicada", { reason: "retomando de novo", ator: "exec-A", claimTtlMs: 600_000 });
+    await transitionTask(root, "T-960", "executando", { claimToken: t2.claimLease.token });
     await assert.rejects(
-      () => transitionTask(root, "T-960", "em_revisao", { reason: "segunda reentrada sem conserto", ator: "critico-B" }),
+      () => transitionTask(root, "T-960", "resultado_entregue", { reason: "segunda reentrega sem conserto", claimToken: t2.claimLease.token, ator: "exec-A" }),
       (e) => e.code === "DEVOLUCAO_SEM_CONSERTO",
     );
     fs.writeFileSync(path.join(root, "T-960", "outbox", "propostas.md"), "---\nid: p\ntipo_documento: operacao.proposta\nestado_documental: ativo\nautoria: Guilherme Farias Lima\n---\n\n# Propostas\n");
-    await transitionTask(root, "T-960", "em_revisao", { reason: "conserto entregue em propostas.md", ator: "critico-B" });
+    await transitionTask(root, "T-960", "resultado_entregue", { reason: "conserto entregue em propostas.md", claimToken: t2.claimLease.token, ator: "exec-A" });
+    await transitionTask(root, "T-960", "em_revisao", { reason: "reentrada apos o segundo conserto", ator: "critico-B" });
     assert.equal(readTask(root, "T-960").state.status, "em_revisao");
+
+    // LIMITE DECLARADO: o ramo `em_revisao` da guarda (o que cobre cadeia gravada ANTES de
+    // T-070, em que a devolucao apontava para `resultado_entregue`) nao e exercido aqui e
+    // nao pode ser: a aresta `em_conformidade -> resultado_entregue` saiu de `NEXT`, entao
+    // nenhuma sequencia de transicoes chega mais aquele formato. Exercita-lo exigiria forjar
+    // a cadeia de eventos a mao, e isso testaria a fixture, nao a maquina.
 
     // --- A entrega NORMAL nao e devolucao: `executando -> resultado_entregue` nao prende. ---
     await entregar(root, "T-961", "Entrega normal", "exec-A");

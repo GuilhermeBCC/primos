@@ -363,6 +363,10 @@ function listTasks(root, options = {}) {
       // executor real deixa de ser barrado por "quem entregou nao revisa".
       ator_entrega: atorDe(tarefa.events, "resultado_entregue", "executando"),
       ator_revisao: atorDe(tarefa.events, "em_revisao"),
+      // Quem FECHOU o degrau de merito, que nem sempre e quem o abriu. Sem este campo o
+      // despertar serviria a ordem de integrador a quem acabou de afirmar que o merito esta
+      // julgado — medido em T-069 (OP-219), com agente-3 abrindo e agente-1 fechando.
+      ator_merito: atorDe(tarefa.events, "em_conformidade", "em_revisao"),
       // Quem devolveu por defeito formal. Sem este campo o despertar serviria a ordem de
       // conserto ao proprio integrador que a devolveu, e a recusa so apareceria na transicao.
       ator_devolucao: atorDe(tarefa.events, "devolvida"),
@@ -471,15 +475,27 @@ function exigirSeparacao(eventos, status, ator, previous) {
   // executor poderia "devolver" a propria entrega se passando por integrador.
   if (status === "resultado_entregue" && previous !== "em_conformidade") return;
   const executor = atorDe(eventos, "resultado_entregue", "executando");
-  const critico = atorDe(eventos, "em_revisao");
+  // O merito tem DOIS degraus, e ate OP-219 a exclusao lia so o primeiro. Quem entra em
+  // `em_revisao` abre o parecer; quem fecha `em_revisao -> em_conformidade` AFIRMA que o
+  // merito esta julgado — e essa afirmacao e o ato que a condicao 3 de AGENTS.md 2.5 mede.
+  // Quando os dois nao coincidem, o segundo carimbava o veredito sem que porta nenhuma o
+  // registrasse como critico, e seguia elegivel a receber a ordem de `concluida` da MESMA
+  // tarefa: um ator, os dois eixos, quorum de um.
+  //
+  // Medido em T-069 (OP-219): evento 000008 `resultado_entregue -> em_revisao` por agente-3,
+  // evento 000009 `em_revisao -> em_conformidade` por agente-1, `RC-T-069` com
+  // `ator: agente-3` — e o despertar seguinte oferecendo `revisor-integrador` a agente-1.
+  const criticoAbriu = atorDe(eventos, "em_revisao");
+  const criticoFechou = atorDe(eventos, "em_conformidade", "em_revisao");
+  const juizesDeMerito = [criticoAbriu, criticoFechou].filter(Boolean);
   if (executor && executor === ator) {
     throw taskError("SEPARACAO_VIOLADA", `${ator} entregou esta tarefa e nao pode julga-la. Merito e conformidade exigem ator distinto do executor (research/governanca/protocolos/revisao-critica.md secao 5).`);
   }
   // So `concluida` exige o terceiro ator. `em_conformidade` e o critico FECHANDO o proprio
   // parecer e passando a bola — proibi-lo ali deixaria a tarefa sem ninguem que pudesse
   // move-la, que foi o que a primeira versao desta regra fez.
-  if ((status === "concluida" || status === "devolvida") && critico && critico === ator) {
-    throw taskError("QUORUM_INSUFICIENTE", `${ator} emitiu o parecer de merito e nao pode tambem julgar o rito (atestar a conformidade ou devolver por defeito formal). As condicoes 3 e 4 de AGENTS.md secao 2.5 exigem que merito e rito venham de atores distintos, nenhum deles o executor.`);
+  if ((status === "concluida" || status === "devolvida") && juizesDeMerito.includes(ator)) {
+    throw taskError("QUORUM_INSUFICIENTE", `${ator} julgou o merito desta tarefa (abriu ou fechou o degrau em_revisao) e nao pode tambem julgar o rito (atestar a conformidade ou devolver por defeito formal). As condicoes 3 e 4 de AGENTS.md secao 2.5 exigem que merito e rito venham de atores distintos, nenhum deles o executor.`);
   }
   // A regra acima corre numa direcao so — impede que o CRITICO vire integrador. A direcao
   // inversa nao tinha guarda nenhuma, e e a que a fila percorre depois de uma devolucao:

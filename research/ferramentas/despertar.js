@@ -301,8 +301,12 @@ function selecionar(root, ator, options = {}) {
       }
       // O integrador tambem nao pode ser o critico: entregar-lhe a tarefa e recusar a
       // transicao depois gastaria o ciclo inteiro por nada.
-      if (faixa.estado === "em_conformidade" && tarefa.ator_revisao && tarefa.ator_revisao === ator) {
-        recusadas.push({ id: tarefa.id, motivo: `${ator} deu o parecer de merito e nao pode atestar a conformidade; aguarda terceiro ator` });
+      // Os DOIS degraus de merito contam, nao so o primeiro: quem entra em `em_revisao` abre o
+      // parecer, quem fecha `em_revisao -> em_conformidade` afirma que o merito esta julgado, e
+      // nem sempre sao o mesmo ator. Medido em T-069 (OP-219): agente-3 abriu, agente-1 fechou,
+      // e o despertar seguinte ofereceu `revisor-integrador` a agente-1 — um ator nos dois eixos.
+      if (faixa.estado === "em_conformidade" && ((tarefa.ator_revisao && tarefa.ator_revisao === ator) || (tarefa.ator_merito && tarefa.ator_merito === ator))) {
+        recusadas.push({ id: tarefa.id, motivo: `${ator} julgou o merito desta tarefa (abriu ou fechou o degrau em_revisao) e nao pode atestar a conformidade; aguarda terceiro ator` });
         continue;
       }
       // Mesma economia dos filtros acima: quem devolveu (integrador) e quem deu o parecer

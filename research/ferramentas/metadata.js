@@ -135,8 +135,18 @@ function parseYamlSubset(content, source = "front matter") {
 // bloquearam por isso (OP-141). O impasse era circular: a tarefa que consertaria o montador
 // precisava do montador para congelar o proprio codigo-fonte.
 //
-// Aceita shebang antes do bloco, e para na primeira linha que nao e comentario.
-const RX_RESEARCH_META = /^(?:#![^\n]*\r?\n)?\/\/ research-meta\r?\n((?:\/\/[^\n]*\r?\n)*)/;
+// Aceita shebang antes do bloco, e para na primeira linha `//` que nao e `chave: valor`.
+//
+// A parada era, ate 2026-08-19, "na primeira linha que nao e comentario" — e isso engolia a
+// prosa comentada que vem DEPOIS do cabecalho. Os dois unicos `.c` de `research/evidencias/`
+// documentam o comando de compilacao logo abaixo dos campos, entao essa prosa chegava a
+// `parseYamlSubset`, que LANCA; e `montar-contexto.js` chama `parseMarkdownFile` sem
+// `try/catch`, entao a excecao abortava o build inteiro em vez de virar referencia nao
+// resolvida. T-052 bloqueou por isto (OP-197). Esta e a saida (a) da oportunidade — fechar o
+// bloco no parser, e nao editar os `.c`: editar moveria o `sha256` de dois artefatos
+// `evidencia.codigo` que `MED-C081` e `MED-C093` citam como produtores dos numeros, e o
+// montador nao tem autoridade para editar artefato cientifico (`montador-contexto.md` §6).
+const RX_RESEARCH_META = /^(?:#![^\n]*\r?\n)?\/\/ research-meta\r?\n((?:\/\/[ \t]*[A-Za-z_][\w.-]*[ \t]*:[^\n]*\r?\n)*)/;
 
 function parseResearchMeta(normalized, source) {
   const match = normalized.match(RX_RESEARCH_META);

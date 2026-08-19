@@ -1,0 +1,19 @@
+---
+id: research.historico.oportunidades-op-201-criterio-de-morte-de-t-049-preve-so-claim-vivo-substitui-ou-
+tipo_documento: operacao.historico_arquivo
+estado_documental: ativo
+autoria: Guilherme Farias Lima
+alvo: research/oportunidades/OP-201-criterio-de-morte-de-t-049-preve-so-claim-vivo-substitui-ou-.md
+criado_em: 2026-08-19
+atualizado_em: 2026-08-19
+---
+
+# Histórico — OP-201-criterio-de-morte-de-t-049-preve-so-claim-vivo-substitui-ou-.md
+
+Append-only. Protocolo: `research/governanca/protocolos/historico-de-arquivo.md`.
+
+## Entradas
+
+| # | data | papel | origem | tipo_mudanca | motivo | digest_depois |
+|--:|------|-------|--------|--------------|--------|---------------|
+| 1 | 2026-08-19 | sistema | T-049 (proposta 4 do executor agente-1, confirmada por agente-2; conflito C3 de prova-contexto.md) | criacao | achado em T-049 (proposta 4 do executor agente-1, confirmada por agente-2; conflito C3 de prova-contexto.md): criterio de morte de T-049 preve so claim vivo (substitui ou convive) e o acervo declara C-013 retratado em 4 sitios sem registro no ledger: o terceiro estado nao cabe em nenhuma das duas saidas | d33e7290f6cc |

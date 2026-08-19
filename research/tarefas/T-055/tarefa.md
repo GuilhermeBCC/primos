@@ -4,58 +4,32 @@ tipo_documento: operacao.tarefa
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tarefa_id: T-055
-estado_operacional: bloqueada
+estado_operacional: contexto_pendente
 papel: agente-cientifico
 classe: pesquisa
 prioridade: 6
-criterio_de_morte: A tarefa derivada **falha** se:  1. a varredura textual dos 79 claims achar **zero** entradas com rótulo de suporte sem    consumidor nomeado além de `C-081` e `C-093` — dois casos não sustentam prática nova, e a    correção pontual das duas linhas basta; 2. a regra, aplicada retroativamente a um claim **sadio** conhecido (ex.: `C-109`, teorema    R4), o reprovar — sinal de que o critério mede outra coisa; 3. não existir formulação de (b) que separe *falsificador executado* de *falsificador    imaginável*: se qualquer redução puder alegar "o falsificador é não achar contraexemplo", a    exigência é vazia.
+criterio_de_morte: Reler OP-107 e o corpus: se os artefatos (cdd5790, 5ae771b, claim_c6.py, c6_report.json) forem encontrados no repositorio, ou se aparecer no corpus medido UMA instancia que satisfaca a pratica (b), o achado 1 cai por si e o conserto vira outro — a tarefa registra isso e para, em vez de aplicar a reclassificacao.
 criado_em: 2026-08-16T19:32:14.045Z
-atualizado_em: 2026-08-18T23:08:55.284Z
+atualizado_em: 2026-08-19T12:10:00.265Z
 ---
 
-# T-055 — REGISTRY aceita rotulo 'consistente com X' sem nomear qual teorema consumiria o dado, e reducao a lema unico sem registr
+# T-055 — reclassificar o ansatz de Jacobi como falsificador imaginavel e aplicar as demais reescritas de escopo de RC-T-055
 
 ## Objetivo
 
-Duas lacunas de **forma de registro**, não de conteúdo, que o `REGISTRY` hoje não fecha:  1. **Rótulo sem consumidor.** Uma linha pode dizer *"consistente com `X`"* sem nomear qual    teorema ou passo usaria o dado empírico. Um dado que nada consome é decoração com    aparência de evidência. 2. **Redução a lema único sem falsificador.** Anotar *"falta só um passo"* quantifica a    **forma** da ign
+RC-T-055 tem um achado 1 BLOQUEANTE, e ele e textual: a secao 6.2 da entrega apresenta o ansatz de Jacobi de OP-107 como o unico falsificador EXECUTADO, mas ele produz sucesso nos casos de resposta conhecida (c3, c4) e falha nos desconhecidos (c5, c6) — controle negativo, o inverso da definicao que a propria secao 6.2 escreve — e OP-107 mede seus artefatos (cdd5790, 5ae771b, claim_c6.py, c6_report.json) como AUSENTES do repositorio. O objetivo desta tarefa passa a ser aplicar o 'Menor conserto' de `research/revisoes/RC-T-055-o-unico-exemplo-concreto-de-falsificador-executado-de-t-055-.md`, que derruba o bloqueio sem rodar nada.
 
 ## Instrucoes
 
-Oportunidade de origem: research/oportunidades/OP-121-registry-aceita-rotulo-consistente-com-x-sem-nomear-qual-teo.md (OP-121). Por que vale: **A assinatura (1) já produziu dano medido, duas vezes.** Custo estimado pela oportunidade: Baixo para a regra, médio para a dívida acumulada. NAO promover claim, nao classificar e nao escrever em obsidian/: a barra de promocao e AGENTS.md secao 2.5 e quem a atravessa e o revisor-integrador. CRITERIO DE MORTE: A tarefa derivada **falha** se:  1. a varredura textual dos 79 claims achar **zero** entradas com rótulo de suporte sem    consumidor nomeado além de `C-081` e `C-093` — dois casos não sustentam prática nova, e a    correção pontual das duas linhas basta; 2. a regra, aplicada retroativamente a um claim **sadio** conhecido (ex.: `C-109`, teorema    R4), o reprovar — sinal de que o critério mede outra coisa; 3. não existir formulação de (b) que separe *falsificador executado* de *falsificador    imaginável*: se qualquer redução puder alegar "o falsificador é não achar contraexemplo", a    exigência é vazia. Criterio de aceitacao: a entrega declara o que mediu, o que nao mediu, e o limite do que afirma.
+Origem do reescopo: decisao do arquiteto de 2026-08-19 sobre OP-183 (papel_alvo diretor), fechando o bloqueio registrado no evento 000009 de T-055.
 
-## Contrato do planejador
+O QUE DERRUBA O BLOQUEIO (achado 1), verbatim do 'Menor conserto':
 
-**Proveniencia desta tarefa.** Nao entrou pela ordem automatica da fila. Em 2026-08-16 a
-fila tinha 11 vivas para teto 12 e 1 vaga, e a candidata da vez era `OP-100`. Esta tarefa foi
-criada por **ordem direta do dono**, que e a excecao escrita em
-`research/governanca/papeis/planejador.md` secao 4: *"Tarefa criada pelo dono entra na frente
-de tudo, sem passar pelas cinco perguntas. Ele e fonte, nao candidato."* Junto com a irma, a
-fila passou a **13 vivas para teto 12** — excedente declarado, nao acidente.
+1. na secao 6.2, reclassificar o ansatz de Jacobi como FALSIFICADOR IMAGINAVEL — 'o relatorio externo declara ter executado; OP-107 mede os artefatos como ausentes e nada foi verificado' —, usando-o como o exemplo do que a pratica (b) RECUSA;
+2. declarar que NENHUMA instancia satisfeita de (b) existe no corpus medido, e que o criterio de morte 3 se decide pela formulacao isolada, que continua nao-vazia (o exemplo negativo prova que ela morde).
 
-**NAO faca, nesta tarefa:**
+DEPOIS QUE 1 CAIR, os demais achados do mesmo parecer, todos textuais: achado 2 (`maior`) na secao 4.1, achado 3 (`maior`) na secao 8, achado 4 (`menor`) na secao 7.3, e a lista de grafias na secao 3. Nenhum deles exige reexecucao.
 
-- **nao altere norma.** `AGENTS.md` secao 2.5 reserva mudanca de regra ao dono, e a secao 3 do
-  papel do planejador proibe criar tarefa que promove. Esta tarefa **redige uma proposta** de
-  pratica para o dono decidir; ela nao edita `AGENTS.md`, `research/governanca/` nem o
-  contrato de entrada do `REGISTRY`;
-- **nao exija consumidor para todo numero.** O escopo e **rotulo de suporte a enunciado**
-  (*"consistente com"*, *"compativel com"*, *"sugere"*, *"falta apenas"*). Exigir de toda
-  medicao exploratoria trava registro legitimo, e isso esta escrito na propria `OP-121` como
-  risco;
-- **nao corrija as instancias.** `C-081` e `C-093` ja tem OP e tarefa proprias
-  (`OP-105`/`OP-106`, `OP-119`/`T-054`). Aqui elas entram so como **passivo medido**, para
-  dimensionar a pratica.
+O QUE NAO FAZER: nao rodar nada, nao tentar reproduzir os artefatos ausentes de OP-107, nao reescrever a conclusao da entrega alem do escopo listado, nao alterar severidade ou estado de RC-T-055 (isso e do critico, e e ele quem fecha o bloqueante), nao promover claim e nao escrever em obsidian/.
 
-**Ordem do trabalho:**
-
-1. **varredura textual** dos 79 claims do `REGISTRY` atras de rotulo de suporte sem consumidor
-   nomeado. Esta e a medicao que decide tudo: se o passivo for so `C-081` e `C-093`, a tarefa
-   morre pelo criterio 1 e o conserto e pontual, nao normativo;
-2. **teste retroativo** contra um claim sadio conhecido (`C-109`, teorema R4). Se a regra o
-   reprovar, ela mede outra coisa — criterio de morte 2;
-3. so se 1 e 2 passarem, **redigir a proposta** das duas praticas, com o texto exato e o
-   ponto do fluxo onde cada uma seria exercida.
-
-**Criterio de aceitacao adicional:** a entrega traz o **numero** de claims do passivo e a
-lista deles. Proposta de pratica sem o passivo medido e opiniao com cronograma — o que a
-pergunta 1 do papel do planejador existe para recusar.
+CRITERIO DE ACEITACAO: a entrega mostra, para cada item, o texto antes e o texto depois, e nomeia explicitamente que o criterio de morte 3 continua decidido pela formulacao isolada.

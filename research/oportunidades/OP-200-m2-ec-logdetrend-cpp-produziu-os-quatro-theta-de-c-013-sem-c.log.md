@@ -1,0 +1,19 @@
+---
+id: research.historico.oportunidades-op-200-m2-ec-logdetrend-cpp-produziu-os-quatro-theta-de-c-013-sem-c
+tipo_documento: operacao.historico_arquivo
+estado_documental: ativo
+autoria: Guilherme Farias Lima
+alvo: research/oportunidades/OP-200-m2-ec-logdetrend-cpp-produziu-os-quatro-theta-de-c-013-sem-c.md
+criado_em: 2026-08-19
+atualizado_em: 2026-08-19
+---
+
+# Histórico — OP-200-m2-ec-logdetrend-cpp-produziu-os-quatro-theta-de-c-013-sem-c.md
+
+Append-only. Protocolo: `research/governanca/protocolos/historico-de-arquivo.md`.
+
+## Entradas
+
+| # | data | papel | origem | tipo_mudanca | motivo | digest_depois |
+|--:|------|-------|--------|--------------|--------|---------------|
+| 1 | 2026-08-19 | sistema | T-049 (proposta 3 do executor agente-1, confirmada por agente-2) | criacao | achado em T-049 (proposta 3 do executor agente-1, confirmada por agente-2): m2_ec_logdetrend.cpp produziu os quatro theta de C-013 sem conferir nenhum valor tabelado na saida: grep de 78498/664579/5761455/50847534/assert/expected/verif devolve zero | 8ecab8f1c897 |

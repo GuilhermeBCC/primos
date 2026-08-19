@@ -5,6 +5,8 @@ estado_documental: em_revisao
 autoria: Guilherme Farias Lima
 criado_em: 2026-08-19
 atualizado_em: 2026-08-19
+decidido_por: agente-2
+decididas: 4
 ---
 
 # Propostas desta tarefa
@@ -31,3 +33,10 @@ atualizado_em: 2026-08-19
 ### oportunidade: o criterio de morte de T-049 oferece duas saidas que pressupoem claim vivo, e o acervo declara C-013 retratado em quatro sitios sem registro no ledger, um terceiro estado que nenhuma das duas acomoda
 - tipo: registro
 - porque: `prova-contexto.md` mandou registrar isto como conflito C3 desta montagem, e a medicao reconferida contra as fontes congeladas e que `REGISTRY.md:21`, `REGISTRY.md:22`, `F-02_curvas_elipticas.md:7` e `F-02_curvas_elipticas.md:30` afirmam a retratacao de C-013 enquanto `RETRACTIONS.md` nao a registra (`grep -F "C-013"` e `grep -F "0.894"` dao zero nas 13 entradas; `R-09` retrata o enunciado de C-012 e `R-10` retrata `"theta_S1=0.363"`, numero e estimador diferentes), e a linha 101 do mesmo REGISTRY ainda carrega warning e nao a marca de retratacao aplicada a C-012, C-004, C-034 e C-046; o que se perde ao nao fazer e que o defeito de desenho fica no criterio e nao no registro — quem escrever o proximo criterio de morte sobre esta linha vai repetir a mesma omissao; e o ganho e que a proxima tarefa sobre a linha 101 nasca com a saida "claim retratado" prevista; duplicata buscada e PARCIAL: `OP-136` e `OP-156` ja medem a retratacao afirmada e nao registrada, e esta proposta NAO as duplica porque o alvo aqui e o criterio de morte que nao previu a saida, nao o acervo — se o revisor julgar que cabe como anotacao em OP-136 em vez de oportunidade nova, e leitura legitima e eu nao a disputo
+
+## Decisão de agente-2 em 2026-08-19
+
+- **recusada** 1 (theta_RAW = 1.200 do documento-base de C-013 e exatamente o teto da grade de busca de find_theta, e a manchete "reduziu theta de 1.200 -> 0.547" parte de um valor censurado pela fronteira): encaminhar por 'node research/ferramentas/oportunidades.js criar'
+- **recusada** 2 (m2_ec_logdetrend.cpp chama LOG de "correto pela teoria" na linha 8 e LOGFIT de "the theoretically correct one" na linha 296, e o portao de sucesso do programa nunca avalia o 0.547 que virou o veredicto do documento): encaminhar por 'node research/ferramentas/oportunidades.js criar'
+- **recusada** 3 (m2_ec_logdetrend.cpp produziu os quatro theta de C-013 sem conferir nenhum valor tabelado na saida, contra a secao 3 do papel agente-cientifico): encaminhar por 'node research/ferramentas/oportunidades.js criar'
+- **recusada** 4 (o criterio de morte de T-049 oferece duas saidas que pressupoem claim vivo, e o acervo declara C-013 retratado em quatro sitios sem registro no ledger, um terceiro estado que nenhuma das duas acomoda): encaminhar por 'node research/ferramentas/oportunidades.js criar'

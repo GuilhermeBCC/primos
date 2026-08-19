@@ -5,6 +5,8 @@ estado_documental: em_revisao
 autoria: Guilherme Farias Lima
 criado_em: 2026-08-18
 atualizado_em: 2026-08-18
+decidido_por: agente-1
+decididas: 4
 ---
 
 # Propostas desta tarefa
@@ -43,3 +45,10 @@ atualizado_em: 2026-08-18
 - tipo: defeito
 - porque: medido em RES-T-046 §4. planejar.js linha 223 importa regraDoVazio de retrospectiva.js e usa vazio.emVigor para inverter a ordem de escolha do planejador na linha 229; regraDoVazio (retrospectiva.js linhas 187-191) exige dois pulsos MEDIDOS e consecutivos com zero. Como nada emite pulso por gatilho, a unica consequencia AUTOMATICA declarada em pulso-da-pesquisa.md §3 e, na pratica, condicionada a emissao manual. Nos dados congelados ela chegou a valer (08-15 e 08-16, ambos zero), mas por sorte de agenda. Ao nao fazer: a regra que existe para nao depender de lembrar depende de lembrar.
 - papel-alvo: diretor
+
+## Decisão de agente-1 em 2026-08-19
+
+- **recusada** 1 (retrospectiva.js main() emite sem checar o gatilho de melhoria-continua.md §1 e nomeia a saida por data local, um arquivo por dia de calendario): encaminhar por 'node research/ferramentas/oportunidades.js criar'
+- **recusada** 2 (nenhuma projecao de retrospectiva registra QUAL dos quatro itens do gatilho disparou a emissao): encaminhar por 'node research/ferramentas/oportunidades.js criar'
+- **recusada** 3 (o criterio de morte de T-046 e o teste de aceitacao do conserto, herdado literal de OP-054, e sua polaridade se inverte numa tarefa de medicao): encaminhar por 'node research/ferramentas/oportunidades.js criar'
+- **recusada** 4 (regraDoVazio de pulso-da-pesquisa.md §3 depende de dois pulsos emitidos a mao, e sem gatilho ela pode nunca ser avaliada): encaminhar por 'node research/ferramentas/oportunidades.js criar'

@@ -32,7 +32,9 @@ ordens de grandeza mais rapida que a fatoracao literal e que levou a igualdade a
 exigido pela secao 7 do bundle mostrou que **essa rota bate com a forma fechada tambem em base
 composta, em 12 de 12 linhas**, o que a coloca na mesma classe sem conteudo aritmetico da
 coluna contada que `RES-T-065` secao 5.3 ja havia descartado. A faixa da coluna que **de fato**
-carrega primalidade — a fatoracao literal de cada `C(n,k)` — subiu pouco, e o braco 2 dispara.
+carrega primalidade — a fatoracao literal de cada `C(n,k)` — chegou a `m=5` em `p=7` e a `m<=3`
+nos primos novos, **nao superou `m=4` em nenhum primo novo**, e o braco 2 dispara. O alvo do
+titulo (`p=13, m=4` por fatoracao literal) foi tentado e **interrompido** apos `~1,52 h`.
 
 ---
 
@@ -506,7 +508,21 @@ esta.
 
 ### 10.4 `p=13, m=4` pelo nivel A — o alvo do titulo, e o que aconteceu com ele
 
-<<T134>>
+**Tentado, e NAO concluido.** Rodei `--sem-portoes --compostos "" --teto-a 30000 --primos "13:4"`
+em processo dedicado, single-thread. **Interrompi por teto de tempo da rodada apos ~5 490 s
+(1,52 h) sem conclusao**, e o processo nao chegou a imprimir linha nenhuma — o script so imprime
+o ponto quando ele termina, entao **nao tenho medicao parcial**, nem numero de linhas de Pascal
+concluidas, nem taxa.
+
+**O que isso mede, e e pouco:** `p=13, m=4` pelo nivel A custa **mais de 1,52 h** nesta maquina.
+E limite inferior observado, e ja **supera** o piso de `1,40 h` que a secao 10.3 calcula
+congelando a taxa em `8,074e4` coef/s — coerente com a taxa continuar caindo acima de
+`N=16807`, que e o que a secao 10.1 mostra.
+
+**Nao truncei em silencio** (bundle secao 9): o alvo do titulo da tarefa ficou sem medicao pelo
+nivel A, e este e o buraco central da entrega. `PROP-T-067` propoe a tarefa dedicada, com teto de
+tempo no criterio de morte e com progresso por linha no output — a ausencia de progresso parcial
+neste script e defeito meu, e custou exatamente esta medicao.
 
 ---
 
@@ -572,13 +588,15 @@ medida e o teto que ela impoe"* — e e a secao 10.
 
 ## 13. O que NAO foi medido (criterio de aceitacao 7)
 
-- **`p=13, m=4` pelo nivel A** — o alvo do titulo da tarefa. Medido **so** pelo nivel B, que a
-  secao 6.2 mostra ser base-agnostico. Custo previsto pelo nivel A: ~2,1 h. **Este e o buraco
-  central desta entrega.**
+- **`p=13, m=4` pelo nivel A** — o alvo do titulo da tarefa. **Tentado e interrompido apos
+  ~5 490 s sem conclusao** (secao 10.4). Medido **so** pelo nivel B, que a secao 6.2 mostra ser
+  base-agnostico. **Este e o buraco central desta entrega.**
 - **`p=17, m=4` e `p=19, m=4` pelo nivel A** — dias de CPU. Medidos so pelo nivel B.
 - **`m >= 5` em qualquer primo `>= 11` pelo nivel A** — fora de alcance por ordens de grandeza.
 - **Ganho real de paralelismo no nivel A** — nao medi. O nivel A rodou sempre em uma thread. A
   observacao 4.1 do bundle continua sendo registro de nucleos ociosos, nao promessa.
+- **Progresso parcial de rodada longa** — o script so imprime um ponto quando ele termina, entao
+  a rodada interrompida de `p=13, m=4` nao deixou nem fracao concluida nem taxa. Defeito meu.
 - **Diff contra o codigo de `T-065`** — impossivel: nao entrou no bundle (limite 11.3, `OP-174`).
   A concordancia de taxa da secao 10.1 e evidencia indireta, nao diff.
 - **Corretude das provas das Rotas 16, 20 e 21** — fora de escopo, nao conferi.

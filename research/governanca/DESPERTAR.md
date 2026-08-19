@@ -32,6 +32,13 @@ atores distintos receberam a ordem de `revisor-critico` da entrega que eles mesm
 devolvido como integradores, e nas três a separação só se manteve porque o agente parou a mão
 e bloqueou a tarefa. Agora o despertar não serve essa ordem e a transição a recusa.
 
+**"Quem deu o parecer de mérito" são os dois degraus, não só o primeiro.** Abrir
+`em_revisao` começa o parecer; fechar `em_revisao → em_conformidade` **afirma que o mérito
+está julgado**, e é essa afirmação que a condição 3 de `AGENTS.md` §2.5 mede. Quando os dois
+atos são de atores diferentes, ambos ficam excluídos do rito daquela tarefa. Medido em
+`T-069` (`OP-219`): `agente-3` abriu, `agente-1` fechou, e o despertar seguinte oferecia
+`revisor-integrador` a `agente-1` — um ator carimbando os dois eixos.
+
 Use o mesmo `--ator` em **toda** transição desta rodada. Nunca use o de outro.
 
 ## 2. Pegue a ordem

@@ -111,7 +111,10 @@ Fora da cadeia linear, como saídas laterais de estados de trabalho: `bloqueada`
   sustenta.
 - `em_conformidade` é o parecer de mérito **fechado**, esperando o atestado de **rito**. É o
   estado que materializa a independência dos dois eixos, e é onde o terceiro ator entra:
-  quem deu o parecer não atesta a conformidade.
+  quem deu o parecer não atesta a conformidade. **Dar o parecer são os dois degraus:** abrir
+  `em_revisao` começa, e fechar `em_revisao → em_conformidade` afirma que o mérito está
+  julgado — os dois atos excluem do rito, mesmo quando são de atores diferentes (`OP-219`,
+  medido em `T-069`).
 - `devolvida` é a entrega que o `revisor-integrador` recusou por **defeito formal**: o núcleo
   está intacto, e o que falta é conserto de forma. Sai só de `em_conformidade`, e entrar exige
   motivo — é a única coisa escrita que nomeia **qual** defeito fez a entrega voltar. Sair é

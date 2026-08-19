@@ -1097,7 +1097,11 @@ test("OP-077: em_conformidade devolve por defeito formal, com motivo e sem autod
     await entregar(root, "T-977", "Tarefa de teste da devolucao formal", "exec-977");
     await transitionTask(root, "T-977", "em_revisao", { reason: "revisao", ator: "critico-977" });
     escreverParecer(raiz, "T-977", { severidade: "maior" }); // nao bloqueante: merito passa
-    await transitionTask(root, "T-977", "em_conformidade", { reason: "merito julgado", ator: "integrador-977" });
+    // Quem FECHA o degrau de merito e o critico, nao o integrador. A fixture dizia
+    // `integrador-977` aqui e passava, e essa passagem era o proprio defeito de OP-219: o
+    // ator afirmava "merito julgado" e depois julgava o rito da mesma tarefa — quorum de um
+    // com dois nomes. Corrigida a fixture, o teste volta a medir o que promete.
+    await transitionTask(root, "T-977", "em_conformidade", { reason: "merito julgado", ator: "critico-977" });
 
     // T-070 trocou o destino da devolucao: era `resultado_entregue` (a aresta original de
     // OP-077), e virou `devolvida`. O motivo da troca esta em `tarefas.js`: reentrar em
@@ -1229,6 +1233,68 @@ test("o integrador que devolveu nao vira o critico da volta seguinte, nem servid
     );
     await transitionTask(root, "T-971", "em_revisao", { reason: "segunda revisao, por ator distinto", ator: "critico-971-b" });
     assert.equal(readTask(root, "T-971").state.status, "em_revisao");
+  } finally {
+    fs.rmSync(raiz, { recursive: true, force: true });
+  }
+});
+
+// OP-219 (medido em T-069): o merito tem DOIS degraus e a exclusao lia so o primeiro. Quem
+// entra em `em_revisao` abre o parecer; quem fecha `em_revisao -> em_conformidade` afirma que
+// o merito esta julgado — e quando os dois nao coincidem, o segundo carimbava o veredito sem
+// que porta nenhuma o registrasse como critico, e seguia elegivel a receber a ordem de
+// `concluida` da mesma tarefa. Um ator, os dois eixos, quorum de um.
+test("quem FECHA o degrau de merito tambem e critico: nao integra nem devolve a mesma tarefa", async () => {
+  const raiz = fs.mkdtempSync(path.join(os.tmpdir(), "research-op219-"));
+  const root = path.join(raiz, "tarefas");
+  fs.mkdirSync(root, { recursive: true });
+  try {
+    const { selecionar } = require("../ferramentas/despertar.js");
+
+    await entregar(root, "T-972", "Merito aberto e fechado por atores diferentes", "exec-972");
+    await transitionTask(root, "T-972", "em_revisao", { reason: "abre o parecer", ator: "critico-abre" });
+    escreverParecer(raiz, "T-972", { severidade: "menor" });
+    await transitionTask(root, "T-972", "em_conformidade", { reason: "merito julgado", ator: "critico-fecha" });
+
+    // A projecao grava os dois, porque a exclusao precisa dos dois.
+    const [projetada] = listTasks(root).filter((x) => x.id === "T-972");
+    assert.equal(projetada.ator_revisao, "critico-abre");
+    assert.equal(projetada.ator_merito, "critico-fecha");
+
+    // Quem ABRIU continua barrado, como sempre esteve.
+    await assert.rejects(
+      () => transitionTask(root, "T-972", "concluida", { reason: "rito atestado", ator: "critico-abre" }),
+      (e) => e.code === "QUORUM_INSUFICIENTE",
+    );
+
+    // Quem FECHOU passava. Era o defeito: ele acabou de afirmar que o merito esta julgado.
+    await assert.rejects(
+      () => transitionTask(root, "T-972", "concluida", { reason: "rito atestado por quem fechou o merito", ator: "critico-fecha" }),
+      (e) => {
+        assert.equal(e.code, "QUORUM_INSUFICIENTE");
+        assert.match(e.message, /abriu ou fechou o degrau em_revisao/);
+        return true;
+      },
+    );
+
+    // E a mesma exclusao vale para devolver por defeito formal, que tambem e juizo de rito.
+    await assert.rejects(
+      () => transitionTask(root, "T-972", "devolvida", { reason: "defeito formal visto por quem fechou o merito", ator: "critico-fecha" }),
+      (e) => e.code === "QUORUM_INSUFICIENTE",
+    );
+
+    // A fila nao gasta a rodada para estourar na transicao: recusa antes, e nomeia o motivo.
+    const paraFechador = selecionar(root, "critico-fecha");
+    assert.notEqual(paraFechador.ordem?.tarefa, "T-972");
+    const recusa = paraFechador.recusadas.find((r) => r.id === "T-972");
+    assert.ok(recusa, "T-972 tem de aparecer em recusadas");
+    assert.match(recusa.motivo, /julgou o merito desta tarefa/);
+
+    // E o terceiro ator fecha, que e o ponto: a guarda separa atores, nao congela a tarefa.
+    const paraTerceiro = selecionar(root, "integrador-972");
+    assert.equal(paraTerceiro.ordem.tarefa, "T-972");
+    assert.equal(paraTerceiro.ordem.papel, "revisor-integrador");
+    await transitionTask(root, "T-972", "concluida", { reason: "rito atestado por terceiro ator", ator: "integrador-972" });
+    assert.equal(readTask(root, "T-972").state.status, "concluida");
   } finally {
     fs.rmSync(raiz, { recursive: true, force: true });
   }

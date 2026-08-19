@@ -1,0 +1,20 @@
+---
+id: research.historico.oportunidades-op-207-tentativas-jsonl-so-registra-montagem-que-chegou-a-produzir-
+tipo_documento: operacao.historico_arquivo
+estado_documental: ativo
+autoria: Guilherme Farias Lima
+alvo: research/oportunidades/OP-207-tentativas-jsonl-so-registra-montagem-que-chegou-a-produzir-.md
+criado_em: 2026-08-19
+atualizado_em: 2026-08-19
+---
+
+# Histórico — OP-207-tentativas-jsonl-so-registra-montagem-que-chegou-a-produzir-.md
+
+Append-only. Protocolo: `research/governanca/protocolos/historico-de-arquivo.md`.
+
+## Entradas
+
+| # | data | papel | origem | tipo_mudanca | motivo | digest_depois |
+|--:|------|-------|--------|--------------|--------|---------------|
+| 1 | 2026-08-19 | sistema | T-052, proposta 4 do executor agente-3, confirmada por agente-1 em RC-T-052 | criacao | achado em T-052, proposta 4 do executor agente-3, confirmada por agente-1 em RC-T-052: tentativas.jsonl so registra montagem que chegou a produzir bundle, e o portao de separacao le so ele: a tentativa de agente-3 em T-052 nao aparece e a separacao ficou correta por ausencia de registro | 34dc2927c040 |
+| 2 | 2026-08-19 | arquiteto | manual | correcao | corpo preenchido por agente-1 (revisor-critico de T-052) ao encaminhar a proposta do executor agente-3 | 6b9f7181bf32 |

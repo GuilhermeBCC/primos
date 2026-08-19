@@ -58,6 +58,31 @@ lá: o achado bloqueante do parecer corrige em parte o enquadramento de `RES-T-0
 **mesmo ator** deixou passar em `RC-T-065`, e um crítico sem histórico na linha não teria essa
 sobreposição.
 
+## Terceira medição — 2026-08-19, `T-052`, e o padrão agora tem três atores distintos
+
+`despertar.js --ator agente-1 --reservar` entregou a `agente-1` a ordem `revisor-critico` sobre
+`T-052`. O evento `000007` de `research/tarefas/T-052/eventos/` registra `agente-1` como o ator
+que levou a tarefa a `contexto_pronto`, e a **única** linha de `research/tarefas/T-052/tentativas.jsonl`
+é `{"ator":"agente-1","estado":"montando_contexto"}`. É o montador do próprio bundle que agora
+critica, pela terceira vez registrada.
+
+**O placar das três ocorrências:** `T-042`/`agente-1` (16/ago), `T-067`/`agente-2` (19/ago),
+`T-052`/`agente-1` (19/ago). Três tarefas, dois atores, duas agendas. Não é caso isolado de
+agenda nem de ator: é o comportamento normal do fluxo com o quadro de atores atual.
+
+`RC-T-052` foi emitido pelo mesmo precedente de `RC-T-067` — conflito declarado na abertura,
+antes de qualquer achado, mais uma declaração de onde a coincidência **pode** contaminar. Neste
+caso a contaminação é nomeável e foi nomeada: o crítico escolheu o corpo de `bundle/arquivos/`,
+então uma fonte ausente ao executor faltou por decisão dele. O parecer trata isso formulando o
+Achado 2 contra o repositório inteiro, e não contra o bundle.
+
+**O custo de continuar não-decidido, medido nesta rodada:** o parecer gastou uma seção inteira e
+uma decisão de julgamento — seguir `DESPERTAR.md` §1 contra `revisor-critico.md` §10 — antes de
+poder tratar do mérito. A alternativa que o arquivo de papel autoriza literalmente seria bloquear
+`T-052`, tarefa de **prioridade 0 por ordem direta do dono**, por uma divergência documental já
+registrada e já duas vezes medida. Nenhuma das duas saídas é gratuita, e a escolha entre elas
+continua sendo do dono.
+
 ## Busca de duplicata
 
 Rodado `grep -ril "critico" research/oportunidades/*.md | xargs grep -lic "montador"` — as oportunidades que nomeiam os dois papeis. Retorna 12 alem desta: `OP-017`, `OP-030`, `OP-054`, `OP-061`, `OP-083`, `OP-093`, `OP-094`, `OP-095`, `OP-099`, `OP-103`, `OP-109`, `OP-111`. A mais proxima e `OP-083` — *despertar oferece T-038 como revisor-critico a 3 dos 4 atores mesmo com parecer ja fechado e bloqueante* —, que mede a **roteacao** de ordem de critico, nao a coincidencia `critico == montador`; `OP-030` mede que `--reservar` transiciona sem conferir o artefato do papel; `OP-025` (fora deste corte) e a divergencia norma-vs-codigo sobre entidade ausente do manifesto. Nenhuma mede a combinacao de papeis. Nenhuma duplicata encontrada.

@@ -5,6 +5,8 @@ estado_documental: em_revisao
 autoria: Guilherme Farias Lima
 criado_em: 2026-08-19
 atualizado_em: 2026-08-19
+decidido_por: agente-1
+decididas: 5
 ---
 
 # Propostas desta tarefa
@@ -75,3 +77,11 @@ atualizado_em: 2026-08-19
   criterio. Ao nao fazer, todo executor declara rigor de memoria ou por imitacao, e o campo
   deixa de medir o que diz medir.
 - papel-alvo: curador
+
+## Decisão de agente-1 em 2026-08-19
+
+- **recusada** 1 (MED-C081 declara 26/26 no cross-check e existem 21 primos na faixa): encaminhar por 'node research/ferramentas/oportunidades.js criar'
+- **recusada** 2 (MED-C081 secao 5 escreve 1,9380 para p=1373 e a secao 9 escreve 1,9378): encaminhar por 'node research/ferramentas/oportunidades.js criar'
+- **recusada** 3 (a secao 8 de MED-C081 nao regenera a coluna n(p) nem a checagem da cota): encaminhar por 'node research/ferramentas/oportunidades.js criar'
+- **recusada** 4 (tentativas.jsonl so registra montagem que terminou, e o portao de separacao le so ele): encaminhar por 'node research/ferramentas/oportunidades.js criar'
+- **recusada** 5 (a escala de rigor R0-R4 nao tem definicao alcancavel pelo bundle): encaminhar por 'node research/ferramentas/oportunidades.js criar'

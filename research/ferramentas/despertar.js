@@ -109,6 +109,24 @@ const JULGAMENTO = new Set(["resultado_entregue", "em_revisao", "em_conformidade
 // transiciona com `tarefas.js transition`. A tarefa segue no topo da fila ate isso
 // acontecer, que e onde uma revisao inacabada deve mesmo estar.
 const PRIORIDADE = [
+  // Faixa propria, ACIMA de `resultado_entregue`. Ordem de faixa e ordem de atendimento, e
+  // tarefa devolvida e o estoque mais caro da fila: ja foi executada, ja foi julgada no
+  // merito, e o que falta e um conserto formal nomeado no motivo da devolucao. Servi-la
+  // depois de uma entrega nova seria abrir frente enquanto uma quase pronta espera.
+  //
+  // `papel: (t) => t.papel` e o ponto da mudanca inteira: quem conserta defeito formal e o
+  // EXECUTOR, e enquanto o destino da devolucao era `resultado_entregue` a fila oferecia
+  // `revisor-critico` — julgamento de uma entrega que ninguem tinha consertado.
+  //
+  // `proximo: "reivindicada"` porque este e degrau de TRABALHO, nao de veredito: o estado
+  // destino diz que o conserto comecou, e reservar aqui nao julga nada. A transicao tambem
+  // devolve a claim lease, que `transitionTask` cria ao entrar em `reivindicada`.
+  {
+    estado: "devolvida",
+    papel: (t) => t.papel,
+    proximo: "reivindicada",
+    porque: "devolvida por defeito formal: o conserto e do executor, nao de um revisor. Leia o motivo do evento de devolucao, conserte na outbox/ e reentregue — a reentrega compara o digest da outbox e recusa se nada mudar",
+  },
   {
     estado: "resultado_entregue",
     papel: () => "revisor-critico",
@@ -285,6 +303,14 @@ function selecionar(root, ator, options = {}) {
       // transicao depois gastaria o ciclo inteiro por nada.
       if (faixa.estado === "em_conformidade" && tarefa.ator_revisao && tarefa.ator_revisao === ator) {
         recusadas.push({ id: tarefa.id, motivo: `${ator} deu o parecer de merito e nao pode atestar a conformidade; aguarda terceiro ator` });
+        continue;
+      }
+      // Mesma economia dos filtros acima: quem devolveu (integrador) e quem deu o parecer
+      // (critico) nao consertam o que julgaram, e recusar aqui evita gastar a rodada para
+      // estourar na transicao. O EXECUTOR ORIGINAL nao e recusado — retomar o proprio conserto
+      // e exatamente o que esta faixa existe para permitir.
+      if (faixa.estado === "devolvida" && ((tarefa.ator_devolucao && tarefa.ator_devolucao === ator) || (tarefa.ator_revisao && tarefa.ator_revisao === ator))) {
+        recusadas.push({ id: tarefa.id, motivo: `${ator} julgou esta tarefa (devolucao ou parecer de merito) e nao pode executar o conserto; aguarda o executor ou outro ator` });
         continue;
       }
       // Muro: dois atores distintos ja receberam esta ordem sem que o estado mudasse. Dar a

@@ -81,12 +81,18 @@ NEXT.bloqueada = new Set(["contexto_pendente", "cancelada"]);
 // proprio papel manda nao consumir tentativa cientifica — §3) nao tinha aresta. Aqui o
 // codigo alcanca a norma ja escrita nos dois documentos acima, nao o contrario.
 //
-// O alvo escolhido e `resultado_entregue`, nao um estado `devolvida` novo: reentra no mesmo
-// ponto por onde a cadeia de julgamento (`em_revisao` -> `em_conformidade`) ja sabe correr,
-// entao a segunda volta usa a maquina existente sem estado extra. O custo fica nas duas
-// guardas abaixo (`requireClaimLease` e `exigirSeparacao`), que tratam a REENTRADA como caso
-// distinto da entrega original.
-NEXT.em_conformidade.add("resultado_entregue");
+// O alvo era `resultado_entregue` — reentrar no mesmo ponto por onde a cadeia de julgamento
+// ja sabia correr, sem estado extra. Medido em T-057 e trocado aqui (T-070): reentrar em
+// `resultado_entregue` poe a tarefa, no instante seguinte a devolucao, no estado que o
+// despertar serve ao `revisor-critico` — e a fila volta a oferecer JULGAMENTO de uma entrega
+// que ninguem consertou. O defeito formal e trabalho de EXECUTOR, e o estado tem de dizer isso.
+//
+// `devolvida` e lateral, como `bloqueada`: nao entra na cadeia linear, e sai dela por
+// `reivindicada` (o conserto), `bloqueada` (o defeito nao cabe nesta tarefa) ou `cancelada`.
+// O preco e explicito: a maquina ganha um estado, e `exigirSeparacao` ganha a excecao que
+// deixa o EXECUTOR ORIGINAL retomar — consertar o proprio defeito formal nao e julgar-se.
+NEXT.em_conformidade.add("devolvida");
+NEXT.devolvida = new Set(["reivindicada", "bloqueada", "cancelada"]);
 
 function taskError(code, message) { const error = new Error(message); error.code = code; return error; }
 function stable(value) {
@@ -163,14 +169,22 @@ function digestOutbox(directory) {
   return sha256(Buffer.from(entradas.join("\n")));
 }
 
-// A ULTIMA entrada em `resultado_entregue`, e so ela. A tarefa pode ser devolvida mais de
-// uma vez, e o que prende a reentrada e a devolucao corrente: se a entrada mais recente veio
-// de `executando`, o executor entregou de novo e nao ha devolucao pendente.
+// A devolucao CORRENTE, e so ela. A tarefa pode ser devolvida mais de uma vez, e o que prende
+// a reentrada e a ultima: se depois da devolucao o executor ja reentregou, nao ha nada preso.
+//
+// Duas rotas, porque a historia tem as duas: a ROTA NOVA (T-070) devolve para `devolvida`, e a
+// ROTA LEGADA (OP-077) devolvia para `resultado_entregue` vindo de `em_conformidade`. Varrer
+// de tras para frente e parar na primeira entrada em qualquer um dos dois estados resolve as
+// duas sem precisar saber qual versao da maquina escreveu a cadeia: se a mais recente for
+// `devolvida`, ha devolucao pendente; se for `resultado_entregue` vindo de `executando`, o
+// executor ja reentregou e nao ha.
 function devolucaoPendente(eventos) {
   for (let i = eventos.length - 1; i >= 0; i -= 1) {
     const evento = eventos[i];
-    if (evento.type !== "tarefa.transicao" || evento.payload.estado_destino !== "resultado_entregue") continue;
-    return evento.payload.estado_anterior === "em_conformidade" ? evento : null;
+    if (evento.type !== "tarefa.transicao") continue;
+    const destino = evento.payload.estado_destino;
+    if (destino === "devolvida") return evento;
+    if (destino === "resultado_entregue") return evento.payload.estado_anterior === "em_conformidade" ? evento : null;
   }
   return null;
 }
@@ -349,6 +363,9 @@ function listTasks(root, options = {}) {
       // executor real deixa de ser barrado por "quem entregou nao revisa".
       ator_entrega: atorDe(tarefa.events, "resultado_entregue", "executando"),
       ator_revisao: atorDe(tarefa.events, "em_revisao"),
+      // Quem devolveu por defeito formal. Sem este campo o despertar serviria a ordem de
+      // conserto ao proprio integrador que a devolveu, e a recusa so apareceria na transicao.
+      ator_devolucao: atorDe(tarefa.events, "devolvida"),
       transicoes_historicas: tarefa.state.transicoesHistoricas || [],
       lease: leaseAtiva(taskDirectory(root, nome)),
     });
@@ -397,7 +414,7 @@ function atorDe(eventos, estadoDestino, estadoOrigem = null) {
 // ocupa dois papeis na mesma tarefa" — era inexequivel para montador x executor. Um ator
 // podia selecionar o proprio contexto e depois executar dentro dele, que e escolher a prova
 // antes de fazer o teste.
-const EXIGEM_ATOR = new Set(["contexto_pronto", "reivindicada", "resultado_entregue", "em_revisao", "em_conformidade", "concluida", "falhou"]);
+const EXIGEM_ATOR = new Set(["contexto_pronto", "reivindicada", "resultado_entregue", "em_revisao", "em_conformidade", "devolvida", "concluida", "falhou"]);
 
 // Tres atores distintos, e cada exclusao tem uma razao propria:
 //
@@ -423,6 +440,29 @@ function exigirSeparacao(eventos, status, ator, previous) {
   if (status === "reivindicada" && montador && montador === ator) {
     throw taskError("SEPARACAO_VIOLADA", `${ator} montou o contexto desta tarefa e nao pode executa-la. Quem escolhe as fontes nao executa dentro delas: seria escolher a prova antes de fazer o teste (research/governanca/PAPEIS.md, segregacao minima).`);
   }
+  // Excecao de separacao da devolucao (T-070), medida antes de ser escrita: com `devolvida`
+  // instalada e sem esta excecao, o roundtrip barrou o EXECUTOR ORIGINAL em
+  // `devolvida -> reivindicada` com SEPARACAO_VIOLADA e a mensagem "entregou esta tarefa e
+  // nao pode julga-la" — que e a regra certa aplicada ao ato errado. Consertar o defeito
+  // formal que o integrador nomeou nao e julgar a propria entrega: e refaze-la. Barrar ali
+  // deixaria a tarefa devolvida sem ninguem que pudesse move-la, que e o mesmo livelock que
+  // `bloqueada` existe para evitar.
+  //
+  // O que a excecao NAO afrouxa, e a mesma medicao mostrou que sem estas duas linhas ambos
+  // passavam: quem DEVOLVEU (integrador) e quem deu o PARECER (critico) continuam barrados.
+  // Executar dentro do proprio veredito e o vicio original — o integrador consertaria o
+  // defeito que ele mesmo nomeou, e ninguem conferiria o conserto.
+  if (status === "reivindicada" && previous === "devolvida") {
+    const devolveu = atorDe(eventos, "devolvida");
+    if (devolveu && devolveu === ator) {
+      throw taskError("SEPARACAO_VIOLADA", `${ator} devolveu esta tarefa por defeito formal e nao pode executar o conserto que exigiu. Quem julga o rito nao refaz a entrega: o conserto e do executor, e depois volta a ser conferido (research/governanca/PAPEIS.md, segregacao minima).`);
+    }
+    const criticoDoMerito = atorDe(eventos, "em_revisao");
+    if (criticoDoMerito && criticoDoMerito === ator) {
+      throw taskError("SEPARACAO_VIOLADA", `${ator} emitiu o parecer de merito desta tarefa e nao pode executar o conserto. Quem julga nao executa dentro do proprio julgamento (research/governanca/PAPEIS.md, segregacao minima).`);
+    }
+    return;
+  }
   // A entrada NORMAL em `resultado_entregue` (`executando` -> `resultado_entregue`) e sempre
   // o proprio executor gravando a si mesmo: nao ha quem excluir ainda. Mas OP-077 abriu uma
   // segunda porta de entrada, `em_conformidade` -> `resultado_entregue` (devolucao por
@@ -438,8 +478,8 @@ function exigirSeparacao(eventos, status, ator, previous) {
   // So `concluida` exige o terceiro ator. `em_conformidade` e o critico FECHANDO o proprio
   // parecer e passando a bola — proibi-lo ali deixaria a tarefa sem ninguem que pudesse
   // move-la, que foi o que a primeira versao desta regra fez.
-  if (status === "concluida" && critico && critico === ator) {
-    throw taskError("QUORUM_INSUFICIENTE", `${ator} emitiu o parecer de merito e nao pode tambem atestar a conformidade. As condicoes 3 e 4 de AGENTS.md secao 2.5 exigem que merito e rito venham de atores distintos, nenhum deles o executor.`);
+  if ((status === "concluida" || status === "devolvida") && critico && critico === ator) {
+    throw taskError("QUORUM_INSUFICIENTE", `${ator} emitiu o parecer de merito e nao pode tambem julgar o rito (atestar a conformidade ou devolver por defeito formal). As condicoes 3 e 4 de AGENTS.md secao 2.5 exigem que merito e rito venham de atores distintos, nenhum deles o executor.`);
   }
 }
 
@@ -545,16 +585,16 @@ async function transitionTask(root, id, status, options = {}) {
     if (!NEXT[previous]?.has(status)) throw taskError("INVALID_TRANSITION", `${previous} -> ${status} nao permitido.`);
     if (status === "contexto_pronto") validateBundleReady(directory, id);
     if (status === "reivindicada") claimed = await acquireLease(path.join(directory, "lease"), { owner: options.owner, waitMs: 0, ttlMs: options.claimTtlMs ?? 300_000 });
-    // OP-077: `em_conformidade -> resultado_entregue` (devolucao por defeito formal) tambem
-    // entra em `resultado_entregue`, mas quem devolve e o revisor-integrador, que nunca
-    // segurou a claim lease do executor — ela ja foi liberada na entrega original (abaixo).
-    // Exigi-la aqui bloquearia a UNICA aresta que este conserto abre.
-    if (status === "executando" || (status === "resultado_entregue" && previous !== "em_conformidade")) requireClaimLease(directory, options.claimToken);
+    // `resultado_entregue` voltou a ter UMA porta de entrada, `executando ->`, desde que a
+    // devolucao passou a apontar para `devolvida` (T-070). A excecao de OP-077 — que dispensava
+    // a claim lease quando quem entrava era o integrador devolvendo — deixou de ter o que
+    // excetuar: quem entra aqui e sempre o executor, e ele segura a lease.
+    if (status === "executando" || status === "resultado_entregue") requireClaimLease(directory, options.claimToken);
     if (status === "resultado_entregue") validateDeliveryReady(directory, id);
     if (TERMINAL.has(status) && !String(options.reason || "").trim()) throw taskError("REASON_REQUIRED", `Motivo obrigatorio para ${status}.`);
     // Devolucao tambem exige motivo, embora nao seja terminal: e a unica coisa que fica
     // escrita dizendo QUAL defeito formal a fez voltar (revisor-integrador.md §3).
-    if (status === "resultado_entregue" && previous === "em_conformidade" && !String(options.reason || "").trim()) {
+    if (status === "devolvida" && !String(options.reason || "").trim()) {
       throw taskError("REASON_REQUIRED", `Motivo obrigatorio para devolver ${id} por defeito formal.`);
     }
     exigirSeparacao(current.events, status, options.ator, previous);
@@ -571,6 +611,26 @@ async function transitionTask(root, id, status, options = {}) {
     // Devolucao gravada ANTES desta guarda nao tem `outbox_sha256` e passa: nao ha contra o
     // que comparar, e inventar um digest retroativo seria afirmar sobre bytes que ninguem
     // mediu na hora. Limite conhecido, nao lacuna silenciosa.
+    // A guarda de digest (T-069) nasceu em `em_revisao` porque a rota legada devolvia direto
+    // para `resultado_entregue`: o proximo degrau da tarefa devolvida era o julgamento, e era
+    // ali que a devolucao podia ser desfeita por transicao. Com `devolvida` (T-070) a rota
+    // passou a ser `devolvida -> reivindicada -> executando -> resultado_entregue`, e o degrau
+    // em que a devolucao se desfaz virou a REENTREGA. Sem mover a guarda junto, ela ficaria
+    // orfa na rota nova: em `em_revisao` a devolucao ja nao esta pendente (o executor
+    // reentregou), e nada compararia byte nenhum.
+    //
+    // Ela nao foi MOVIDA e sim DUPLICADA de proposito: o ramo de `em_revisao` continua sendo o
+    // unico que cobre cadeia gravada antes desta mudanca, em que a devolucao aponta para
+    // `resultado_entregue`. Apagar aquele ramo abriria de novo, para as tarefas legadas, o
+    // buraco que T-069 fechou.
+    if (status === "resultado_entregue" && previous === "executando") {
+      const devolucao = devolucaoPendente(current.events);
+      const gravado = devolucao?.payload?.outbox_sha256;
+      if (gravado && gravado === digestOutbox(directory)) {
+        throw taskError("DEVOLUCAO_SEM_CONSERTO", `${id} foi devolvida por defeito formal no evento ${String(devolucao.seq).padStart(6, "0")} (eventId ${devolucao.eventId}, ator ${devolucao.payload.ator || "nao informado"}, em ${devolucao.at}) e nenhum byte da outbox mudou desde entao: digest ${gravado}. Motivo registrado na devolucao: "${devolucao.payload.motivo}". Reentregar agora desfaz a devolucao por transicao em vez de por conserto. Consertar e alterar algum arquivo de outbox/. Se o defeito formal nao vive na outbox, registre ali o que responde a devolucao (propostas.md e uma saida autorizada) ou leve a tarefa a 'bloqueada' com --oportunidade, que devolve o achado a fila.`);
+      }
+    }
+
     if (status === "em_revisao") {
       const devolucao = devolucaoPendente(current.events);
       const gravado = devolucao?.payload?.outbox_sha256;
@@ -635,7 +695,7 @@ async function transitionTask(root, id, status, options = {}) {
         throw taskError("PARECER_BLOQUEANTE_ABERTO", `${id} tem parecer bloqueante aberto: ${travas.map((p) => p.arquivo).join(", ")}. Resolva o parecer (estado: resolvida ou retirada) ou leve a tarefa a 'bloqueada' com --oportunidade; ${status} por cima do bloqueio apagaria a medicao que o parecer registrou.`);
       }
     }
-    const event = { version: 1, taskId: id, seq: current.events.length + 1, eventId: options.eventId || crypto.randomUUID(), at: options.at || new Date().toISOString(), type: "tarefa.transicao", payload: { estado_anterior: previous, estado_destino: status, motivo: options.reason || "Transicao operacional.", ...(options.ator ? { ator: options.ator } : {}), ...(options.oportunidade ? { oportunidade: options.oportunidade } : {}), ...(options.porCriterioDeMorte ? { por_criterio_de_morte: "sim" } : {}), ...(status === "resultado_entregue" && previous === "em_conformidade" ? { outbox_sha256: digestOutbox(directory) } : {}) }, prevHash: current.events.at(-1).hash };
+    const event = { version: 1, taskId: id, seq: current.events.length + 1, eventId: options.eventId || crypto.randomUUID(), at: options.at || new Date().toISOString(), type: "tarefa.transicao", payload: { estado_anterior: previous, estado_destino: status, motivo: options.reason || "Transicao operacional.", ...(options.ator ? { ator: options.ator } : {}), ...(options.oportunidade ? { oportunidade: options.oportunidade } : {}), ...(options.porCriterioDeMorte ? { por_criterio_de_morte: "sim" } : {}), ...(status === "devolvida" ? { outbox_sha256: digestOutbox(directory) } : {}) }, prevHash: current.events.at(-1).hash };
     event.hash = eventHash(event); appendEvent(directory, event);
     const meta = current.projection.metadata;
     const { title, objective, instructions } = projectionFields(directory, id);

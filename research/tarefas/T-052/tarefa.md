@@ -4,13 +4,13 @@ tipo_documento: operacao.tarefa
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tarefa_id: T-052
-estado_operacional: contexto_pendente
+estado_operacional: montando_contexto
 papel: agente-cientifico
 classe: plataforma
 prioridade: 0
 criterio_de_morte: Alguma execucao de complexity_analysis.js produzir omega0/ln p ~ 1,17 sobre 95 primos; OU a media exata de omega/ln p em 13<=p<=1201 cair em [1,10; 1,25] em implementacao exata independente; OU omega(P_1201) != 13 em implementacao exata independente. Qualquer uma mata a tarefa: a celula do REGISTRY estaria certa e a retratacao seria o erro.
 criado_em: 2026-08-16T13:35:58.566Z
-atualizado_em: 2026-08-17T22:39:27.595Z
+atualizado_em: 2026-08-19T11:48:45.195Z
 ---
 
 # T-052 — enactar R-14: retratar o 1,17 de C-081 e substituir pela medicao exata de omega(P_p)

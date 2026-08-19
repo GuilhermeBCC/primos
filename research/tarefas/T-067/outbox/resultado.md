@@ -101,10 +101,14 @@ Escrita antes de rodar codigo. Nao foi alterada depois.
 - **Criterio de morte:** o da `tarefa.md`, nos dois bracos, reproduzido na secao 8.
 - **Rigor pretendido:** R3.
 
-**Predicao de custo registrada antes da medicao.** Do meu proprio nivel A em `p=7, m=4`
-(`N=2401`, `6,401e5` coef/s), e supondo custo por coeficiente proporcional ao numero de bits do
-inteiro (`~N`), previ para `N=14641` a taxa `6,401e5 x 2401/14641 = 1,05e5` coef/s. `T-065`
-publicou `1,23e5` coef/s nesse ponto. A previsao e conferida contra a medicao na secao 7.
+**Predicao de custo registrada antes da medicao, e ela foi REFUTADA.** Do meu nivel A em
+`p=7, m=4` (`N=2401`, `6,401e5` coef/s), supondo custo por coeficiente proporcional ao numero de
+bits do inteiro (`~N`), previ para `N=14641` a taxa `6,401e5 x 2401/14641 = 1,05e5` coef/s. O
+modelo `custo/coef ~ N` esta **errado** na faixa medida: a secao 10.1 mostra a taxa do nivel A
+puro **plana** em `~2,5e5` coef/s de `N=4913` a `N=12167`, quando o modelo previa queda de 2,5x.
+O numero do lockstep (`1,123e5`) parece confirmar a predicao, mas nao confirma — aquela rodada
+faz cerca do dobro do trabalho (secao 7.1). Registro a refutacao porque predicao que acerta pelo
+motivo errado e pior que predicao que erra.
 
 ---
 
@@ -304,8 +308,31 @@ factora cada inteiro por divisao sucessiva e compara com o nivel B **na mesma li
 guardar o triangulo. Saida verbatim:
 
 ```
-<<LOCKSTEP>>
+==============================================================================
+VERIFICACAO LITERAL EM LOCKSTEP - p=11 m=4 N=14641
+==============================================================================
+coeficientes conferidos um a um : 107186761
+divergencias A vs B             : 0
+T pelo nivel A (fatoracao literal): 150070250
+T pelo nivel B (por coeficiente)  : 150070250
+T_A == T_B                       : True
+diferenca_exata (nivel A)        : 0
+segundos                         : 954.2
+taxa do nivel A (coef/s)         : 1.123e+05
 ```
+
+**Tres coisas saem daqui.**
+
+1. **`107 186 761` coeficientes conferidos um a um entre fatoracao literal e nivel B, zero
+   divergencias.** Para `p` primo as duas rotas concordam sempre — o que a secao 1 mostra e que
+   elas deixam de concordar em base composta, e e la que a diferenca de conteudo aparece.
+2. **`T = 150 070 250` por fatoracao literal.** Este e o ponto mais caro de `RES-T-065`
+   (`p=11, m=4`), o mesmo que `RC-T-065` Achado 2 aponta como rodado fora do default e sem saida
+   verbatim no documento. Reproduzido aqui **pela coluna com conteudo**, com saida colada.
+3. **A taxa `1,123e5` coef/s NAO e a taxa do nivel A puro** e nao deve ser comparada de frente
+   com o `1,23e5` de `T-065`: esta rodada calcula A **e** B e compara os dois arrays em cada
+   linha, entao faz cerca do dobro do trabalho. Ela e **teto** de custo do nivel A puro, nao
+   medida dele.
 
 ---
 

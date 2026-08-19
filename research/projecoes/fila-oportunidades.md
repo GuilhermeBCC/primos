@@ -3,8 +3,8 @@ id: research.projecao.fila-oportunidades
 tipo_documento: operacao.fila
 estado_documental: ativo
 autoria: Guilherme Farias Lima
-criado_em: 2026-08-18
-atualizado_em: 2026-08-18
+criado_em: 2026-08-19
+atualizado_em: 2026-08-19
 ---
 
 # Fila de oportunidades — projeção
@@ -12,7 +12,7 @@ atualizado_em: 2026-08-18
 **Gerado por** `node research/ferramentas/oportunidades.js fila`. Não editar à mão:
 divergência entre esta projeção e os documentos é defeito da projeção.
 
-Total: 178.
+Total: 215.
 
 ## Aguardando triagem do planejador
 
@@ -113,6 +113,43 @@ Total: 178.
 | OP-177 | `defeito` | aberta | T-055 | 2026-08-18 | [[research/oportunidades/OP-177-c-043-registra-assinatura-gue-confirmada-enquanto-c-051-e-r-]] |
 | OP-178 | `defeito` | aberta | T-055 | 2026-08-18 | [[research/oportunidades/OP-178-c-076-registra-algoritmo-o-p-1-88-marcado-condicional-sem-no]] |
 | OP-179 | `defeito` | aberta | T-055 | 2026-08-18 | [[research/oportunidades/OP-179-tarefas-js-le-a-allowlist-da-outbox-em-bundle-outbox-manifes]] |
+| OP-180 | `defeito` | aberta | T-065 | 2026-08-18 | [[research/oportunidades/OP-180-a-frase-de-resumo-do-achado-1-de-rc-t-063-diz-que-a-coluna-a]] |
+| OP-181 | `defeito` | aberta | T-065 | 2026-08-18 | [[research/oportunidades/OP-181-gate-de-base-composta-que-calcula-v-b-como-min-sobre-fatores]] |
+| OP-182 | `registro` | aberta | T-065 | 2026-08-18 | [[research/oportunidades/OP-182-as-secoes-4-das-rotas-20-e-21-declaram-faixa-empirica-p-em-2]] |
+| OP-183 | `defeito` | aberta | T-055 (parecer RC-T-055, achado 1, bloqueante) | 2026-08-18 | [[research/oportunidades/OP-183-o-unico-exemplo-de-falsificador-executado-de-t-055-ansatz-de]] |
+| OP-184 | `defeito` | aberta | T-067 (agente-2, montador-contexto) | 2026-08-18 | [[research/oportunidades/OP-184-o-braco-2-do-criterio-de-morte-de-t-067-e-decidido-pela-arit]] |
+| OP-185 | `defeito` | aberta | T-067 (agente-2, montador-contexto) | 2026-08-18 | [[research/oportunidades/OP-185-t-067-pede-p-17-e-p-19-em-todo-m-alcancavel-como-se-fossem-p]] |
+| OP-186 | `registro` | aberta | T-065, atestado de rito por agente-3 (revisor-integrador) | 2026-08-18 | [[research/oportunidades/OP-186-op-170-afirma-que-validar-js-falha-com-700-erros-e-o-gate-es]] |
+| OP-187 | `registro` | aberta | T-046, montagem por agente-2 | 2026-08-18 | [[research/oportunidades/OP-187-montagem-ponta-a-ponta-de-t-046-congelou-4-ferramentas-js-po]] |
+| OP-188 | `defeito` | aberta | T-046, proposta 1 do executor, confirmada por agente-1 em RC-T-046 | 2026-08-19 | [[research/oportunidades/OP-188-retrospectiva-js-main-emite-a-projecao-sem-checar-o-gatilho-]] |
+| OP-189 | `defeito` | aberta | T-046, proposta 2 do executor, confirmada por agente-1 em RC-T-046 | 2026-08-19 | [[research/oportunidades/OP-189-nenhuma-projecao-de-retrospectiva-registra-qual-dos-quatro-i]] |
+| OP-190 | `defeito` | aberta | T-046, proposta 3 do executor, confirmada por agente-1 em RC-T-046 | 2026-08-19 | [[research/oportunidades/OP-190-criterio-de-morte-herdado-literal-da-oportunidade-de-origem-]] |
+| OP-191 | `defeito` | aberta | T-046, proposta 4 do executor, confirmada por agente-1 em RC-T-046 | 2026-08-19 | [[research/oportunidades/OP-191-regradovazio-de-pulso-da-pesquisa-md-secao-3-depende-de-dois]] |
+| OP-192 | `defeito` | aberta | RC-T-046, explicacao rival do parecer de agente-1 | 2026-08-19 | [[research/oportunidades/OP-192-o-titulo-de-t-046-afirma-que-ninguem-dispara-a-retrospectiva]] |
+| OP-193 | `defeito` | aberta | T-067 (proposta do executor agente-1, encaminhada por agente-2) | 2026-08-19 | [[research/oportunidades/OP-193-o-rotulo-coluna-por-fatoracao-real-cobre-duas-contas-com-con]] |
+| OP-194 | `defeito` | aberta | T-067 (proposta do executor agente-1, encaminhada por agente-2) | 2026-08-19 | [[research/oportunidades/OP-194-o-criterio-de-morte-de-t-067-fala-em-faixa-aritmetica-sem-no]] |
+| OP-195 | `defeito` | aberta | T-067 (RC-T-067, revisor-critico agente-2) | 2026-08-19 | [[research/oportunidades/OP-195-revisor-critico-md-secao-8-da-ao-integrador-tres-saidas-e-a-]] |
+| OP-196 | `defeito` | aberta | T-049 (agente-3, montador-contexto) | 2026-08-19 | [[research/oportunidades/OP-196-cruzarregistro-nomeia-ao-montador-os-documentos-que-ja-medir]] |
+| OP-197 | `defeito` | aberta | T-052 (agente-3, montador-contexto) | 2026-08-19 | [[research/oportunidades/OP-197-rx-research-meta-consome-todo-comentario-ate-a-primeira-linh]] |
+| OP-198 | `defeito` | aberta | T-049 (proposta 1 do executor agente-1, confirmada por agente-2) | 2026-08-19 | [[research/oportunidades/OP-198-theta-raw-1-200-da-base-de-c-013-e-o-teto-exato-da-grade-de-]] |
+| OP-199 | `defeito` | aberta | T-049 (proposta 2 do executor agente-1, confirmada por agente-2) | 2026-08-19 | [[research/oportunidades/OP-199-o-bloco-verdict-de-m2-ec-logdetrend-cpp-324-333-testa-t-logf]] |
+| OP-200 | `defeito` | aberta | T-049 (proposta 3 do executor agente-1, confirmada por agente-2) | 2026-08-19 | [[research/oportunidades/OP-200-m2-ec-logdetrend-cpp-produziu-os-quatro-theta-de-c-013-sem-c]] |
+| OP-201 | `registro` | aberta | T-049 (proposta 4 do executor agente-1, confirmada por agente-2; conflito C3 de prova-contexto.md) | 2026-08-19 | [[research/oportunidades/OP-201-criterio-de-morte-de-t-049-preve-so-claim-vivo-substitui-ou-]] |
+| OP-202 | `registro` | aberta | RC-T-049 (parecer bloqueante de agente-2 sobre RES-T-049) | 2026-08-19 | [[research/oportunidades/OP-202-a-convencao-da-coluna-evidencia-do-registry-nunca-foi-escrit]] |
+| OP-203 | `registro` | aberta | montagem de T-052 (agente-1, montador-contexto): portao de precedencia do papel montador-contexto secao 2 | 2026-08-19 | [[research/oportunidades/OP-203-o-id-r-14-tem-tres-reivindicantes-distintos-e-nenhum-enactad]] |
+| OP-204 | `defeito` | aberta | T-052, proposta 1 do executor agente-3, confirmada por agente-1 em RC-T-052 | 2026-08-19 | [[research/oportunidades/OP-204-med-c081-secao-2-declara-26-26-primos-identicos-no-cross-che]] |
+| OP-205 | `defeito` | aberta | T-052, proposta 2 do executor agente-3, confirmada por agente-1 em RC-T-052 | 2026-08-19 | [[research/oportunidades/OP-205-med-c081-escreve-1-9380-para-p-1373-na-secao-5-e-1-9378-na-s]] |
+| OP-206 | `defeito` | aberta | T-052, proposta 3 do executor agente-3, confirmada por agente-1 em RC-T-052 | 2026-08-19 | [[research/oportunidades/OP-206-a-secao-8-de-med-c081-nao-regenera-a-coluna-n-p-nem-a-checag]] |
+| OP-207 | `defeito` | aberta | T-052, proposta 4 do executor agente-3, confirmada por agente-1 em RC-T-052 | 2026-08-19 | [[research/oportunidades/OP-207-tentativas-jsonl-so-registra-montagem-que-chegou-a-produzir-]] |
+| OP-208 | `registro` | aberta | T-052, proposta 5 do executor agente-3, confirmada por agente-1 em RC-T-052 | 2026-08-19 | [[research/oportunidades/OP-208-a-escala-de-rigor-r0-r4-nao-tem-definicao-alcancavel-pelo-bu]] |
+| OP-209 | `defeito` | aberta | T-052, achado 1 de RC-T-052 (agente-1) | 2026-08-19 | [[research/oportunidades/OP-209-med-c081-secao-6-sustenta-o-passo-graham-ringrose-com-a-fras]] |
+| OP-210 | `defeito` | aberta | T-052, achado 2 de RC-T-052 (agente-1) | 2026-08-19 | [[research/oportunidades/OP-210-o-repositorio-nao-guarda-o-estado-de-24-mai-dos-js-legados-d]] |
+| OP-211 | `defeito` | aberta | T-046 (agente-2, ordem revisor-critico do despertar de 2026-08-19T15:25Z) | 2026-08-19 | [[research/oportunidades/OP-211-t-046-e-a-4a-instancia-da-devolucao-formal-desfeita-sem-cons]] |
+| OP-212 | `defeito` | aberta | T-057 (proposta 4 do executor agente-1, confirmada por agente-2 no parecer RC-T-057) | 2026-08-19 | [[research/oportunidades/OP-212-propor-js-confirmar-carimba-role-agente-cientifico-classe-pe]] |
+| OP-213 | `defeito` | aberta | T-057 (proposta 5 do executor agente-1, confirmada por agente-2 no parecer RC-T-057) | 2026-08-19 | [[research/oportunidades/OP-213-bundle-do-papel-diretor-nao-congela-propor-js-nem-o-formato-]] |
+| OP-214 | `defeito` | aberta | T-057 (parecer de merito RC-T-057, agente-2) | 2026-08-19 | [[research/oportunidades/OP-214-o-integrador-que-devolveu-ja-e-derivavel-hoje-por-atorde-eve]] |
+| OP-215 | `defeito` | aberta | T-057 (atestado de rito, revisor-integrador, agente-3) | 2026-08-19 | [[research/oportunidades/OP-215-o-rodape-de-propostas-md-contradiz-o-evento-canonico-em-2-de]] |
+| OP-216 | `defeito` | aberta | T-069 | 2026-08-19 | [[research/oportunidades/OP-216-a-ordem-de-reentrada-que-despertar-js-serve-manda-fazer-a-tr]] |
 
 ## Aceitas
 

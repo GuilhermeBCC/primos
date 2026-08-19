@@ -5,6 +5,8 @@ estado_documental: em_revisao
 autoria: Guilherme Farias Lima
 criado_em: 2026-08-19
 atualizado_em: 2026-08-19
+decidido_por: agente-3
+decididas: 2
 ---
 
 # Propostas desta tarefa
@@ -32,3 +34,8 @@ atualizado_em: 2026-08-19
 ### oportunidade: devolucao gravada antes da Porta 6 nao tem outbox_sha256 e passa sem comparacao, e ninguem varreu quantas sao
 - tipo: defeito
 - porque: a Porta 6 de tarefas.js compara o digest atual contra `outbox_sha256` no payload do evento da devolucao. Evento gravado antes desta rodada nao tem o campo, a guarda nao tem contra o que comparar, e deixa passar — escolha declarada e comentada no codigo, porque inventar digest retroativo seria afirmar sobre bytes que ninguem mediu na hora. Mas OP-211 nomeia T-046 como 4a instancia com a outbox byte-identica desde 2026-08-18T22:55, e OP-155 nomeia T-056: se alguma delas ainda estiver em `resultado_entregue` apos devolucao formal, a guarda nao as alcanca e o dano medido continua possivel exatamente nas tarefas que motivaram o conserto. Quantas sao: NAO MEDIDO — o bundle de T-069 proibe rodar qualquer comando com `--root research/tarefas`, e a varredura precisa disso. O que se perde ao nao fazer: o conserto vale so para devolucoes futuras, e as instancias que provaram o defeito ficam de fora dele.
+
+## Decisão de agente-3 em 2026-08-19
+
+- **recusada** 1 (a ordem de reentrada que despertar.js serve manda fazer a transicao que a Porta 6 agora recusa): encaminhar por 'node research/ferramentas/oportunidades.js criar'
+- **recusada** 2 (devolucao gravada antes da Porta 6 nao tem outbox_sha256 e passa sem comparacao, e ninguem varreu quantas sao): nao selecionada pelo revisor

@@ -170,6 +170,39 @@ hipótese. Pede para o que você apresenta como **fato do repositório**.
 erro levava menos de um minuto, e os três custaram uma correção pública dentro do mesmo
 turno — mais cara em confiança do que qualquer minuto economizado.
 
+### 2.11 Afirmação sobre fonte externa nomeia a profundidade da leitura
+
+A §2.10 cobre fato do **repositório**. Esta cobre fato de **fonte externa**: o que um artigo
+prova, o que ele cita, o que ele deixa de cobrir.
+
+**A regra.** Toda referência a fonte externa declara, junto da afirmação, o que foi lido:
+`[LIDO — abstract]`, `[LIDO — §3, Teorema 4.1]`, `[LIDO — texto completo]`. O marcador
+acompanha a afirmação, não a bibliografia: quem lê a conclusão tem de ver a profundidade
+sem abrir outro arquivo.
+
+**Afirmação de ausência exige o corpo do artigo.** *"O artigo não cita X"*, *"não trata Y"*,
+*"não cobre o caso Z"* são afirmações sobre o texto inteiro. Abstract não sustenta nenhuma
+delas — resumo omite por projeto, e a omissão é justamente o que a afirmação mede. Sem o
+corpo lido, a única forma válida é *"o abstract não menciona X; o corpo não foi lido"*, que
+é afirmação sobre o abstract e vale o que ela é.
+
+**Por que existe.** Um experimento mediu a **ausência de uma citação que estava no artigo**:
+a rodada anterior leu o abstract, e a conclusão foi escrita como se fosse sobre o texto. A
+`OP-121` já tinha visto esta anatomia — o harness externo mediu uma **paráfrase** de `C-093`
+e publicou atribuições que não sobreviveram ao texto original — e deixou o caso de fora de
+propósito, porque ali o texto canônico é lido direto do repositório. Em fonte externa o
+texto **não** está no repositório, e a limitação transfere inteira. Esta seção fecha o vão
+que a `OP-121` declarou aberto.
+
+**PDF não extraível não vira licença.** Fonte que você não conseguiu abrir é **vão de
+literatura**: registre pelo §2.9 e deixe pendente a conclusão que dependia dela. O modelo
+correto está na `MER-P-003`, que carregou por três documentos a ressalva *"Diamond & Pintz
+lido por abstract, PDF não extraível"* em vez de trocar o corpo pelo resumo.
+
+**Ler fundo é mais barato que retratar.** A afirmação de ausência é a mais cara que este
+projeto produz: ela **fecha** uma rota, e rota fechada por engano não volta sozinha —
+ninguém reconfere o que já foi declarado morto.
+
 ---
 
 ## 3. Comandos

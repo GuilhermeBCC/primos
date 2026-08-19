@@ -4,7 +4,7 @@ tipo_documento: governanca.papel
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 criado_em: 2026-08-10
-atualizado_em: 2026-08-15
+atualizado_em: 2026-08-18
 ---
 
 # Papel: revisor-critico
@@ -24,7 +24,7 @@ tal — nunca como endosso.
 Você recebe o bundle e a entrega fechada. Não recebe o histórico de discussão da tarefa:
 julga o que está escrito, não a intenção.
 
-## 2. As oito perguntas
+## 2. As nove perguntas
 
 1. Existe contraexemplo simples?
 2. O resultado pode ser artefato de implementação?
@@ -34,6 +34,19 @@ julga o que está escrito, não a intenção.
 6. Funciona fora do caso onde foi descoberta?
 7. Existe explicação mais simples para o mesmo resultado?
 8. A conclusão está mais forte do que a evidência permite?
+9. Alguma afirmação de **ausência** sobre fonte externa foi feita sem o corpo do artigo lido?
+
+A **9 é bloqueante quando a resposta é sim**, e não vira `menor` por ser plausível.
+*"O artigo não cita X"*, *"não trata Y"*, *"não cobre o caso Z"* são afirmações sobre o
+texto inteiro; abstract não as sustenta, porque resumo omite por projeto e a omissão é
+exatamente o que a afirmação mede. A forma que passa declara a profundidade —
+`[LIDO — abstract]`, `[LIDO — §3, Teorema 4.1]`, `[LIDO — texto completo]` — e, sem o
+corpo, recua para *"o abstract não menciona X; o corpo não foi lido"*.
+
+Confira contra a entrega, não contra a bibliografia: a pergunta é se **cada** afirmação de
+ausência carrega o marcador ao lado dela. Um experimento já mediu a ausência de uma citação
+que estava no artigo, e nenhuma das outras oito perguntas pegava isso — as oito atacam a
+medição, e aqui a medição estava certa sobre o objeto errado. Norma em `AGENTS.md` §2.11.
 
 ## 3. Gate de tautologia — o que erro zero não protege
 

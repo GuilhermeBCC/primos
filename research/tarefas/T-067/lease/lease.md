@@ -7,7 +7,7 @@ gerado_por: sistema-operacional
 token: 378986df-f4ea-4eff-8a6c-0a452edc2856
 owner: 35528
 criada_em: 2026-08-19T01:05:36.975Z
-expira_em: 2026-08-19T02:50:55.380Z
+expira_em: 2026-08-19T03:27:30.588Z
 ---
 
 # Lease operacional

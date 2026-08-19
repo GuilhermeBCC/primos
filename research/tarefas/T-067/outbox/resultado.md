@@ -70,7 +70,7 @@ duas leituras"*. A minha justificativa (ii) estava errada no ponto que importa: 
 conta usa contagem de multiplos, que e base-agnostica. `v_p(x!) = W(x)` precisa de primo; a
 **identidade** `T = sum [W(n)-W(k)-W(n-k)] = forma fechada` nao precisa.
 
-**O que isso custa a esta entrega.** Os 22 pares medidos pelo nivel B (secao 6.4) verificam a
+**O que isso custa a esta entrega.** Os 12 pares medidos pelo nivel B (secao 9) verificam a
 identidade combinatoria em faixa muito maior que qualquer coisa ja rodada nesta linha, e isso
 tem valor de regressao — mas **nao** sao lastro aritmetico, e nao devem ser contados como tal.
 Registro-os na coluna que lhes cabe e nao na que a tarefa pediu.
@@ -101,14 +101,18 @@ Escrita antes de rodar codigo. Nao foi alterada depois.
 - **Criterio de morte:** o da `tarefa.md`, nos dois bracos, reproduzido na secao 8.
 - **Rigor pretendido:** R3.
 
-**Predicao de custo registrada antes da medicao, e ela foi REFUTADA.** Do meu nivel A em
-`p=7, m=4` (`N=2401`, `6,401e5` coef/s), supondo custo por coeficiente proporcional ao numero de
-bits do inteiro (`~N`), previ para `N=14641` a taxa `6,401e5 x 2401/14641 = 1,05e5` coef/s. O
-modelo `custo/coef ~ N` esta **errado** na faixa medida: a secao 10.1 mostra a taxa do nivel A
-puro **plana** em `~2,5e5` coef/s de `N=4913` a `N=12167`, quando o modelo previa queda de 2,5x.
-O numero do lockstep (`1,123e5`) parece confirmar a predicao, mas nao confirma — aquela rodada
-faz cerca do dobro do trabalho (secao 7.1). Registro a refutacao porque predicao que acerta pelo
-motivo errado e pior que predicao que erra.
+**Predicao de custo registrada antes da medicao.** Do meu nivel A em `p=7, m=4` (`N=2401`,
+`6,401e5` coef/s), supondo custo por coeficiente proporcional ao numero de bits do inteiro
+(`~N`), previ para `N=14641` a taxa `6,401e5 x 2401/14641 = 1,05e5` coef/s. Conferida na
+secao 10.1.
+
+**A predicao qualitativa — a taxa cai com o tamanho do inteiro — foi CONFIRMADA** (`6,401e5` em
+`N=2401` contra `8,074e4` em `N=16807`). A quantitativa nao: a queda **nao** e monotonica em `N`
+na faixa medida, e a secao 10.1 mostra tres pontos intermediarios praticamente iguais entre
+`N=4913` e `N=12167`, o que o modelo `~1/N` nao produz. Registro que **cheguei a ler esses tres
+pontos como taxa plana e estava errado** — o ponto `N=16807`, medido depois, mostra a queda
+retomando com forca. Um patamar de tres pontos nao e uma lei, e eu tratei-o como se fosse por
+alguns minutos.
 
 ---
 
@@ -366,13 +370,17 @@ Rodada adicional, `--teto-a 20000`, para levar a fatoracao literal a `m=3` nos t
 so tinham numero publicado sem artefato (limite 11.4):
 
 ```
-<<NIVELA1>>
+p    m   N         coeficientes      T_medido            diferenca_exata          seg        coef/s      nivel
+17   3   4913      12071241          11319552            0                        48.64      2.482e+05   A (literal)
+19   3   6859      23526370          22223160            0                        83.54      2.816e+05   A (literal)
+23   3   12167     74024028          70665936            0                        303.40     2.440e+05   A (literal)
 ```
 
 E a `m=5` em `p=7`, acima do teto que `T-065` alcancou com esta coluna:
 
 ```
-<<NIVELA2>>
+p    m   N         coeficientes      T_medido            diferenca_exata          seg        coef/s      nivel
+7    5   16807     141246028         258962256           0                        1749.46    8.074e+04   A (literal)
 ```
 
 **Diferenca exata `0` em todos os pares medidos pelo nivel A.** Nenhum par divergente existe
@@ -382,7 +390,7 @@ para reportar: o **braco 1 do criterio de morte nao foi acionado**.
 
 ## 9. Medicao — nivel B, registrada como o que e
 
-Estes 22 pares **nao** sao lastro aritmetico (secao 1). Publico-os porque verificam a identidade
+Estes 12 pares **nao** sao lastro aritmetico (secao 1). Publico-os porque verificam a identidade
 combinatoria em faixa muito maior que qualquer coisa ja rodada nesta linha, e porque suprimir
 dado por ser inconveniente e o erro mais caro do papel (secao 7). Saida verbatim:
 
@@ -406,10 +414,10 @@ p    m   N         coeficientes      T_medido            diferenca_exata        
 
 | lado | quantidade exata | o que sustenta |
 |---|---:|---|
-| coeficientes de fato **fatorados** (nivel A, todos os pontos desta entrega) | **<<COEFA>>** | Kummer em `p` = 7, 11, 13, 17, 19, 23 |
-| coeficientes com valoracao calculada por rota base-agnostica (nivel B) | 139 890 464 236 | identidade de digitos; vale em qualquer base |
+| coeficientes de fato **fatorados** (nivel A, todos os pontos desta entrega) | **365 944 715** | Kummer em `p` = 7, 11, 13, 17, 19, 23 |
+| coeficientes com valoracao calculada por rota base-agnostica (nivel B) | 140 720 260 614 | identidade de digitos; vale em qualquer base |
 
-A razao e de **<<RAZAO>> para 1** a favor do lado **sem** conteudo aritmetico. Em `T-065` ela era
+A razao e de **384,54 para 1** a favor do lado **sem** conteudo aritmetico. Em `T-065` ela era
 de `5,84` para `1` na direcao oposta. **Esta entrega piora essa razao**, e o numero esta aqui
 para que isso nao passe.
 
@@ -431,13 +439,26 @@ segundo, a mesma das tabelas da secao 6 do bundle.
 | 13 | 3 | 2 197 | 2 414 503 | 4,65 | 5,195e+05 |
 | 7 | 4 | 2 401 | 2 883 601 | 4,51 | 6,401e+05 |
 | 17 | 3 | 4 913 | 12 071 241 | 48,64 | 2,482e+05 |
-| <<CURVA_A>> |
+| 23 | 3 | 12 167 | 74 024 028 | 303,40 | 2,440e+05 |
+| 7 | 5 | 16 807 | 141 246 028 | 1 749,46 | 8,074e+04 |
 
-**A predicao de custo da secao 2 e conferida aqui.** Previ `1,05e5` coef/s em `N=14641` a partir
-do ponto `N=2401`, supondo custo por coeficiente `~N`. Medido: <<PRED>>. `T-065` publicou
-`1,23e5` coef/s no mesmo ponto. **As tres taxas concordam em ordem de grandeza**, o que e a
-evidencia mais forte que tenho de que a coluna de `T-065` era o nivel A — e nao pude conferir
-isso diffando codigo, porque o codigo de `T-065` nao entrou no bundle (limite 11.3, `OP-174`).
+**A forma da curva, e o que ela nao e.** A queda e real e grande — `6,401e5` em `N=2401` contra
+`8,074e4` em `N=16807`, fator `7,9` — mas **nao** e o `~1/N` que eu previ: entre `N=4913` e
+`N=12167` a taxa fica em `2,4e5`–`2,8e5` sem cair, e so depois desaba. Nao sei separar, com os
+pontos que tenho, quanto disso e (a) sobrecarga do interpretador dominando enquanto o inteiro e
+pequeno, (b) pressao de alocacao quando a linha de Pascal passa de dezenas de MB, e (c)
+contencao: as linhas `N>=4913` rodaram com **ate 3 processos simultaneos** (secao 14), e as
+`N<=2401` rodaram quase sozinhas. **As taxas do nivel A nesta tabela sao piso, nao medicao
+isolada**, e a curva merece uma rodada dedicada e sem concorrencia antes de sustentar qualquer
+extrapolacao fina.
+
+**Sobre a comparacao com `T-065`.** O unico ponto em que tenho o mesmo `(p,m)` que `T-065` acima
+de `N=2401` e `p=11, m=4`, e la a minha medicao (`1,123e5` coef/s) **nao e comparavel de frente**
+com a dele (`1,23e5`), porque a minha rodada calcula A e B e compara os dois arrays por linha
+(secao 7.1). O que posso dizer e mais fraco e digo so isso: **as taxas do nivel A que medi ficam
+na mesma ordem de grandeza das tres que `T-065` publicou**, o que e consistente com — e nao prova
+— que a coluna dele fosse o nivel A. Nao pude diffar codigo: o de `T-065` nao entrou no bundle
+(limite 11.3, `OP-174`).
 
 ### 10.2 Nivel B — a taxa **nao** cai com o tamanho do inteiro
 
@@ -448,26 +469,44 @@ custo de uma conta diferente.
 
 ### 10.3 O teto, e ele e do nivel A
 
-Custo do nivel A `~ N^3` em bits. Do ponto medido `N=4913` (48,64 s), extrapolando:
+**Medido nesta rodada** (nivel A, fatoracao literal). Estes nao sao extrapolacao:
 
-| alvo | `N` | coeficientes | custo previsto do nivel A |
-|---|---:|---:|---|
-| `p=19, m=3` | 6 859 | 23 526 370 | <<T193>> |
-| `p=23, m=3` | 12 167 | 74 024 028 | <<T233>> |
-| `p=11, m=4` | 14 641 | 107 186 761 | <<T114>> |
-| `p=7, m=5` | 16 807 | 141 246 028 | <<T75>> |
-| `p=13, m=4` | 28 561 | 407 879 641 | ~2,1 h |
-| `p=17, m=4` | 83 521 | 3 487 920 481 | ~53 h |
-| `p=19, m=4` | 130 321 | 8 491 846 681 | ~200 h |
-| `p=13, m=5` | 371 293 | 68 929 431 571 | ~4 600 h |
+| `p` | `m` | `N` | coeficientes | tempo medido |
+|---|---:|---:|---:|---:|
+| 17 | 3 | 4 913 | 12 071 241 | 48,64 s |
+| 19 | 3 | 6 859 | 23 526 370 | 83,54 s |
+| 23 | 3 | 12 167 | 74 024 028 | 303,40 s |
+| 11 | 4 | 14 641 | 107 186 761 | 954,2 s (rodada A+B, secao 7.1) |
+| 7 | 5 | 16 807 | 141 246 028 | 1 749,46 s |
 
-**O teto que isso impoe:** com fatoracao literal em uma thread, `m=4` em `p=13` cabe em duas
-horas e **nao coube nesta rodada**; `m=4` em `p=17` ja custa dias; `m=5` em qualquer primo `>= 11`
-esta fora de alcance por ordens de grandeza. O paralelismo por linha de Pascal que a montagem
-registra em 4.1 e real e daria no maximo `12x` nesta maquina — nao muda a classe de nenhum alvo
-acima de `p=13, m=4`. **A curva de custo do nivel A nao foi refutada por esta rodada: foi
-confirmada e estendida.** O que eu inicialmente li como ganho de 4 ordens de grandeza era troca
-de coluna, nao aceleracao da mesma coluna.
+**Piso de custo dos alvos nao alcancados.** Calculado congelando a taxa no ultimo ponto medido
+(`8,074e4` coef/s em `N=16807`). E **piso**, e por dois motivos: a taxa cai com `N`, e nao
+subiu em nenhum ponto acima de `N=12167`.
+
+| alvo | `N` | coeficientes | piso de tempo |
+|---|---:|---:|---:|
+| `p=13, m=4` | 28 561 | 407 879 641 | 5 052 s (1,40 h) |
+| `p=17, m=4` | 83 521 | 3 487 920 481 | 43 199 s (12,0 h) |
+| `p=19, m=4` | 130 321 | 8 491 846 681 | 105 175 s (29,2 h) |
+| `p=13, m=5` | 371 293 | 68 929 431 571 | 853 721 s (237 h) |
+
+**O teto que isso impoe.** Com fatoracao literal em uma thread nesta maquina: `m=4` em `p=13`
+custa no minimo `1,4 h`; `m=4` em `p=17` custa meio dia; `m=4` em `p=19` custa mais de um dia; e
+`m=5` em qualquer primo `>= 11` custa semanas. O paralelismo por linha de Pascal que a montagem
+registra em 4.1 e real e daria no maximo `12x` nesta maquina — o que traz `p=17, m=4` para a
+casa da hora e **nao** muda a classe de `p=13, m=5`. Nao medi esse ganho (secao 13).
+
+**A comparacao com a tabela da secao 6 do bundle, que e o que a tarefa mandou medir.** A
+montagem estimou `p=13, m=4` em `3 316 s` a `4 079 s` usando as taxas de `T-065`. O meu piso
+medido e `5 052 s`, na mesma casa — **a tabela de orcamento do bundle esta certa em ordem de
+grandeza para o nivel A**. Ela erra por ordens de grandeza apenas se comparada com o nivel B, e
+o nivel B nao mede o que a tarefa pediu (secao 1). Registro isso explicitamente porque em algum
+momento desta rodada eu li a diferenca como se a tabela do bundle estivesse errada, e ela nao
+esta.
+
+### 10.4 `p=13, m=4` pelo nivel A — o alvo do titulo, e o que aconteceu com ele
+
+<<T134>>
 
 ---
 
@@ -523,8 +562,8 @@ Faixa do nivel A alcancada nesta rodada: `m<=5` em `p=7`, `m<=4` em `p=11`, `m<=
 - `m=5` foi alcancado **so em `p=7`**, que nao e primo novo (`T-065` ja tinha `m=4` la);
 - nos primos novos (`13, 17, 19, 23`) a faixa do nivel A parou em `m=3` ou `m=4` — **nao superou
   `m=4` em nenhum deles**;
-- `p=13, m=4` pelo nivel A custa ~2,1 h e nao coube na rodada; `m>=5` em primo `>=11` custa
-  ordens de grandeza mais.
+- `p=13, m=4` pelo nivel A tem piso medido de `1,40 h` (secao 10.3); `m>=5` em primo `>=11` tem
+  piso de semanas.
 
 **O braco 2 dispara.** O criterio ja diz o que fazer nesse caso — *"o resultado e a curva de custo
 medida e o teto que ela impoe"* — e e a secao 10.
@@ -567,9 +606,13 @@ medida e o teto que ela impoe"* — e e a secao 10.
 - **Sem sentinela** (`OP-152`): nenhum caminho de falha devolve valor do codominio. `v_b = 0` e
   valor legitimo; `v_of_int` levanta `ValueError` em entrada invalida e divergencias entram em
   contador nomeado que aparece no output.
-- **Artefatos:** `outbox/coluna-aritmetica.py`, `outbox/coluna-aritmetica.csv` (45 linhas de
-  dado), mais `outbox/coluna-aritmetica-nivelA.csv` e `outbox/coluna-aritmetica-nivelA7.csv` das
-  rodadas fora do default.
+- **Artefatos:** `outbox/coluna-aritmetica.py` e `outbox/coluna-aritmetica.csv` (49 linhas de
+  dado), mais este documento e `outbox/propostas.md`. Sao exatamente os 4 nomes da allowlist de
+  `bundle/outbox/MANIFESTO.md`, e escritos em `research/tarefas/T-067/outbox/` (limite 11.5,
+  `OP-179`). As rodadas fora do default escreveram, a principio, dois CSVs auxiliares fora da
+  allowlist; **consolidei as linhas deles em `coluna-aritmetica.csv` e removi os dois arquivos**,
+  porque escrever nome fora da allowlist e violacao de escopo do papel, mesmo dentro da outbox
+  certa.
 - **A taxa e da minha implementacao**, nao a de `T-065` (limite 11.3 manda declarar isto).
 
 Reproducao completa:

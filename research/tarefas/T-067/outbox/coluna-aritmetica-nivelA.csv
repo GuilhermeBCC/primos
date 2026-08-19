@@ -1,4 +1,0 @@
-p,m,N,coeficientes,T_medido,T_fechada,mu_medido,mu_fechada,diferenca_exata,bate,segundos,coef_por_segundo,nivel,conferido_por_nivel_A,controle_positivo
-17,3,4913,12071241,11319552,11319552,256/273,256/273,0,sim,48.645,2.482e+05,A (literal),sim,nao
-19,3,6859,23526370,22223160,22223160,324/343,324/343,0,sim,83.543,2.816e+05,A (literal),sim,nao
-23,3,12167,74024028,70665936,70665936,484/507,484/507,0,sim,303.404,2.440e+05,A (literal),sim,nao

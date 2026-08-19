@@ -481,6 +481,34 @@ function exigirSeparacao(eventos, status, ator, previous) {
   if ((status === "concluida" || status === "devolvida") && critico && critico === ator) {
     throw taskError("QUORUM_INSUFICIENTE", `${ator} emitiu o parecer de merito e nao pode tambem julgar o rito (atestar a conformidade ou devolver por defeito formal). As condicoes 3 e 4 de AGENTS.md secao 2.5 exigem que merito e rito venham de atores distintos, nenhum deles o executor.`);
   }
+  // A regra acima corre numa direcao so — impede que o CRITICO vire integrador. A direcao
+  // inversa nao tinha guarda nenhuma, e e a que a fila percorre depois de uma devolucao:
+  // fechada a volta, os dois papeis sao escolhidos de novo, e nada lembrava quem tinha
+  // devolvido. `DESPERTAR.md` secao 1 ja dizia "o critico nunca coincide com o integrador";
+  // aqui o codigo alcanca a norma escrita, nao o contrario.
+  //
+  // Medido tres vezes antes de ser escrito, em tres pares ator/tarefa distintos: agente-3 em
+  // T-040 (evento 000012), agente-2 em T-050 (evento 000012, 7m41s depois da propria
+  // devolucao) e agente-1 em T-062 (evento 000012, por `despertar --reservar`, que ainda
+  // sobrescreveu `ator_revisao`). Nas tres o despertar ofereceu `revisor-critico` a quem
+  // acabara de devolver como integrador, e nas tres o agente parou e levou a tarefa a
+  // `bloqueada` em vez de carimbar o proprio veredito — a separacao so se manteve porque
+  // quem recebeu a ordem a recusou a mao.
+  //
+  // A peca 1 de `OP-111` pedia um campo `ator_conformidade` para o filtro poder existir.
+  // `ator_devolucao` (T-070) ja e esse campo: a unica saida VIVA de `em_conformidade` para
+  // um estado nao-terminal e `devolvida`, entao quem devolveu e exatamente quem julgou o
+  // rito e continua no jogo. O que faltava era ler o campo.
+  //
+  // Limite conhecido, declarado e nao silenciado: a guarda tranca `em_revisao`, que e o
+  // degrau em que o papel de critico se reivindica e o unico que o `despertar --reservar`
+  // atravessa. Um ator que encontrasse a tarefa JA em `em_revisao` por mao de terceiro ainda
+  // poderia fecha-la em `em_conformidade`; fechar tambem esse degrau exigiria decidir o que
+  // fazer quando o critico da volta anterior e o unico ator restante, e isso nao foi medido.
+  const devolveu = atorDe(eventos, "devolvida");
+  if (status === "em_revisao" && devolveu && devolveu === ator) {
+    throw taskError("SEPARACAO_VIOLADA", `${ator} devolveu esta tarefa por defeito formal (rito) e nao pode dar o parecer de merito da volta seguinte. O critico nunca coincide com o integrador (research/governanca/DESPERTAR.md secao 1): julgar o merito do conserto que voce mesmo exigiu tornaria decorativos o parecer e a propria devolucao. Aguarda ator distinto do executor e de ${ator}.`);
+  }
 }
 
 async function createTask(root, input, options = {}) {

@@ -5,6 +5,8 @@ estado_documental: em_revisao
 autoria: Guilherme Farias Lima
 criado_em: 2026-08-19
 atualizado_em: 2026-08-19
+decidido_por: agente-1
+decididas: 2
 ---
 
 # Propostas desta tarefa
@@ -37,3 +39,8 @@ atualizado_em: 2026-08-19
   leitura, nao medicao). A causa comum e a duplicacao: `planejar.js:45` e `labs.js:40` repetem
   a lista de estados em vez de importa-la de `tarefas.js`, entao todo estado novo nasce
   invisivel para as duas
+
+## Decisão de agente-1 em 2026-08-19
+
+- **criada** `T-071` — reescrever em operacao.test.js os 3 testes que codificam a aresta legada da devolucao
+- **recusada** 2 (planejar.js e labs.js mantem cada um a propria lista de estados vivos, e nenhuma conhece `devolvida`): encaminhar por 'node research/ferramentas/oportunidades.js criar'

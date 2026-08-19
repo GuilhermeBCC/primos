@@ -313,6 +313,18 @@ function selecionar(root, ator, options = {}) {
         recusadas.push({ id: tarefa.id, motivo: `${ator} julgou esta tarefa (devolucao ou parecer de merito) e nao pode executar o conserto; aguarda o executor ou outro ator` });
         continue;
       }
+      // E a volta SEGUINTE a devolucao: consertada e reentregue, a tarefa reabre a cadeia de
+      // julgamento, e quem devolveu como integrador nao pode receber a ordem de critico.
+      // `DESPERTAR.md` secao 1 ja dizia isso; o filtro nao existia, e o efeito foi medido em
+      // T-040, T-050 e T-062 — tres atores, tres tarefas, todos servidos como `revisor-critico`
+      // da entrega que eles mesmos tinham devolvido, todos parando a mao e bloqueando (OP-111
+      // peca 1, OP-169). As duas faixas sao as do papel `revisor-critico`; `em_conformidade`
+      // fica de fora de proposito, porque ali o papel servido e o de INTEGRADOR e continuar
+      // integrando a mesma tarefa e o certo.
+      if ((faixa.estado === "resultado_entregue" || faixa.estado === "em_revisao") && tarefa.ator_devolucao && tarefa.ator_devolucao === ator) {
+        recusadas.push({ id: tarefa.id, motivo: `${ator} devolveu esta tarefa por defeito formal e nao pode dar o parecer de merito da volta seguinte; aguarda ator distinto` });
+        continue;
+      }
       // Muro: dois atores distintos ja receberam esta ordem sem que o estado mudasse. Dar a
       // um terceiro produz a terceira confirmacao do mesmo bloqueio, e nao produz progresso.
       const bateram = atoresQueBateram(path.resolve(PROJECT_ROOT, root, tarefa.id), tarefa.status);

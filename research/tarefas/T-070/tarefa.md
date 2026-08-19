@@ -4,13 +4,13 @@ tipo_documento: operacao.tarefa
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tarefa_id: T-070
-estado_operacional: resultado_entregue
+estado_operacional: em_conformidade
 papel: agente-cientifico
 classe: pesquisa
 prioridade: 3
 criterio_de_morte: roundtrip numa tarefa de teste. Falha se qualquer uma das quatro ocorrer — (a) a aresta em_conformidade -> devolvida for recusada por alguma porta existente; (b) despertar --ator A --reservar devolver ordem com papel revisor-critico para o ator A que devolveu como integrador; (c) a tarefa em devolvida nao for oferecida a ator nenhum, isto e, ficar invisivel por falta de faixa; (d) o executor original for barrado por SEPARACAO_VIOLADA ao transicionar devolvida -> reivindicada. Se as quatro passarem e a tarefa ainda nao andar, a decisao de rota de T-057 estava certa e a causa era outra.
 criado_em: 2026-08-19T17:29:57.787Z
-atualizado_em: 2026-08-19T22:03:10.454Z
+atualizado_em: 2026-08-19T23:09:04.852Z
 ---
 
 # T-070 — estado lateral devolvida como destino da devolucao por defeito formal

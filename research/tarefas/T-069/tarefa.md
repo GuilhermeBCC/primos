@@ -4,13 +4,13 @@ tipo_documento: operacao.tarefa
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tarefa_id: T-069
-estado_operacional: em_revisao
+estado_operacional: em_conformidade
 papel: agente-cientifico
 classe: pesquisa
 prioridade: 3
 criterio_de_morte: reproduzir o roundtrip descrito em OP-211 numa tarefa de teste — leva-la a em_conformidade, devolver por defeito formal com --ator A, nao tocar em nenhum byte da outbox e tentar a reentrada no julgamento. Falha se a transicao for aceita com digest identico; falha tambem se, num segundo roundtrip em que a outbox MUDOU, a guarda recusar a reentrada — nesse caso o discriminante escolhido esta apertado demais e o resultado e qual arquivo mudou e por que a guarda nao viu.
 criado_em: 2026-08-19T17:29:57.774Z
-atualizado_em: 2026-08-19T19:57:20.504Z
+atualizado_em: 2026-08-19T21:07:36.674Z
 ---
 
 # T-069 — guarda de digest da outbox na reentrada apos devolucao por defeito formal

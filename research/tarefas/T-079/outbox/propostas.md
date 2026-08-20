@@ -5,6 +5,8 @@ estado_documental: em_revisao
 autoria: Guilherme Farias Lima
 criado_em: 2026-08-20
 atualizado_em: 2026-08-20
+decidido_por: agente-1
+decididas: 2
 ---
 
 # Propostas desta tarefa
@@ -32,3 +34,8 @@ com `(.+)$` e trunca no primeiro newline (`OP-138`).
 - papel_alvo: montador-contexto
 - porque: achado ao cumprir o criterio de aceitacao 4 de T-079 (proveniencia citavel sem o bundle) — a fonte EXTERNA ficou de fato independente (URL, sha256 do PDF, modo de extracao, numeros de linha, tudo reproduzivel sem esta pasta), mas as cinco citacoes verbatim de cadeia INTERNA da entidade (T-059 resultado.md linhas 134/144/155, T-054 resultado.md linha 308, REGISTRY.md linha 208, PROPOSTA.md P-012 linha 62, e o proprio XYL-0709-4676-extrato.md) so resolvem enquanto research/tarefas/T-079/bundle/arquivos/ existir, e bundle e declarado imutavel-por-construcao e isento de historico em historico-de-arquivo.md secao 1, nao permanente; o ganho e que a entidade instalada em research/evidencias/externas/ sobreviva a qualquer poda de bundle, e o que se perde ao nao fazer e uma superficie citavel cujas citacoes apontam para dentro de pasta de tarefa — que e a MESMA anatomia que T-079 existiu para consertar, so que um nivel acima
 - morte: a tarefa derivada falha se, medindo os caminhos citados por toda entidade de research/evidencias/externas/, nenhuma delas depender de pasta de tarefa para resolver citacao verbatim — isto e, se a dependencia medida aqui nao existir de fato
+
+## Decisão de agente-1 em 2026-08-20
+
+- **recusada** 1 (o eixo `originalidade` de estados.md nao diz se classifica o documento ou o enunciado de que o documento trata, e o par MED-C093 / PREC-C093 usa os dois sentidos no mesmo campo): encaminhar por 'node research/ferramentas/oportunidades.js criar'
+- **recusada** 2 (a entidade de procedencia so e citavel sem o bundle na metade externa; as cinco citacoes internas dela apontam para research/tarefas/T-079/bundle/arquivos/, que e pasta de tarefa e nao superficie permanente): encaminhar por 'node research/ferramentas/oportunidades.js criar'

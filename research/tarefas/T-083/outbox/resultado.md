@@ -40,8 +40,12 @@ principal.
   pelo programa contra `sum_{n=201}^{2000}(n+1) = (202+2001) x 1800/2 = 1.982.700`. `[4]`.
 - **Ambiente:** Python 3.14.7 (`sys.version`, impresso pelo programa), processo único, sem
   dependência externa — só `math`, `os`, `re`, `sys`, `time`, da biblioteca padrão.
-- **Custo de parede: 1.395,9 s** (23,3 min) para o programa inteiro, dos quais **1.372,0 s**
+- **Custo de parede: 1.404,8 s** (23,4 min) para o programa inteiro, dos quais **1.379,5 s**
   são a passada principal. Método: `time.perf_counter()`. Seção 9.
+- **Reprodutibilidade:** o programa foi rodado **duas** vezes, a segunda depois de eu
+  acrescentar a etapa da seção 6.1. As duas tabelas de divergências absolutas, saídas
+  distintas e estouros são **idênticas linha a linha** nos 66 mutantes; só os tempos de
+  parede diferem (1.372,0 s e 1.379,5 s). Os números deste documento são os da segunda.
 
 ## 1. Hipótese pré-registrada
 
@@ -322,6 +326,37 @@ As cinco menores taxas máximas, com uma edição: `if val == p` (0,696592), `va
 a barra. Ele chega a 0,000305 em `p = 11` e a 0,007389 em `p = 5`, mas prende em 0,269842
 em `p = 2`.
 
+### 6.1 Qual metade do critério é que é inalcançável: "uma edição" ou "nos cinco primos"?
+
+O critério pede **duas** coisas ao mesmo tempo. O veredito diz que o conjunto é vazio, mas
+não diz qual das duas exigências o esvazia — e a declaração do ramo de falha precisa nomear
+isso, senão "não é demonstrável" fica maior do que o medido.
+
+Medi, para **cada um dos 31 subconjuntos não vazios** dos cinco primos, se existe mutante de
+**uma edição** com `0 < taxa < 0,01` em todo primo do subconjunto. `[5]`.
+
+| subconjunto | mutante | pior taxa no subconjunto |
+|---|---|--:|
+| `{7, 11}` | `carry = val // (p - 1)` (E10) | 0,006718 |
+| `{7}` | `carry = val // (p - 1)` (E10) | 0,006718 |
+| `{11}` | `carry = val // (p - 1)` (E10) | 0,001861 |
+
+- **28 dos 31 subconjuntos não admitem nenhum;**
+- **o maior que admite tem 2 primos de 5;**
+- **nenhum subconjunto que contenha `p = 2` admite algum — 0 de 16.**
+
+**A leitura, e ela muda a forma da conclusão:** a exigência que esvazia o conjunto é **"nos
+cinco primos"**, não **"uma edição"**. Com uma única edição, `carry = val // (p - 1)` já é um
+erro raro — 13.320 pares em 1.982.700 em `p = 7`, 3.690 em `p = 11` — e o comparador o
+detecta. O que não existe é um mutante que seja raro **simultaneamente** em base 2, onde o
+limite inferior da seção 7.3 impede, e nas bases maiores.
+
+**Consequência para o poder do comparador**, e é mais favorável a ele do que o veredito
+sozinho sugere: contra erro de taxa abaixo de 0,01, o comparador tem poder **demonstrado** em
+`p = 7` e `p = 11`. O que fica sem demonstração é o poder em `p = 2`, `p = 3` e `p = 5` — e
+em `p = 2` a seção 7.3 mostra que a demonstração é impossível ao alcance de uma edição, não
+apenas ausente.
+
 ### A declaração que o critério de morte pede, verbatim do que ele manda declarar
 
 > **A detecção de erro sutil NÃO é demonstrável com mutante de uma edição neste laço.** Entre
@@ -334,10 +369,16 @@ em `p = 2`.
 > cuja taxa por par é de ordem 0,1 a 1,0 —, e o `passou` de `T-064` sustenta *"o laço não tem
 > erro grosseiro nesta faixa"*, não *"o laço não tem erro sutil nesta faixa"*.
 
-**O que esta declaração NÃO diz**, e a distinção é o ponto da tarefa: ela não diz que o
-comparador é fraco, nem que erro sutil existe e passou. Ela diz que **este experimento não
-consegue produzir a evidência** — o laço não admite, ao alcance de uma edição, um erro raro
-contra o qual medir. É um limite do método de aferição, não um defeito medido no comparador.
+**O que esta declaração NÃO diz**, e as distinções são o ponto da tarefa:
+
+- ela **não** diz que o comparador é fraco, nem que erro sutil existe e passou. Ela diz que
+  **este experimento não consegue produzir a evidência** no vínculo dos cinco primos — o laço
+  não admite, ao alcance de uma edição, um erro raro em base 2 contra o qual medir. É um
+  limite do método de aferição, não um defeito medido no comparador;
+- ela **não** diz que o comparador não tem poder contra erro raro em primo nenhum. A seção
+  6.1 mede o contrário: em `p = 7` e `p = 11` o poder contra taxa abaixo de 0,01 está
+  **demonstrado**, por `carry = val // (p - 1)`. O que o critério exige, e não se obtém, é a
+  simultaneidade nos cinco.
 
 ## 7. Anomalias — reportadas antes de interpretar
 
@@ -432,7 +473,7 @@ falhar por **dois** motivos opostos — taxa alta demais (o caso de 51 mutantes,
 prende) e taxa **exatamente zero** (o caso de E8, equivalência dependente do primo). Um
 critério que só olhasse o teto trataria E8 como candidato; ele não é.
 
-### 7.5 O custo real ficou 2,75 vezes acima da estimativa da montagem escalada
+### 7.5 O custo real ficou 2,77 vezes acima da estimativa da montagem escalada
 
 Reportado antes de interpretar, e medido na seção 9. Não invalida número nenhum — é tempo de
 parede, não resultado — mas a estimativa que a montagem entregou para desenhar o programa
@@ -525,13 +566,13 @@ interpretador único, sem threads.
 
 | trecho | medido |
 |---|--:|
-| programa inteiro, início ao fim | **1.395,9 s** (23,3 min) |
-| passada principal (66 mutantes + lado A, 9.913.500 comparações) | **1.372,0 s** |
-| etapas [1] a [3] (âncoras, aferição cruzada, auditoria de estados) | 23,9 s |
+| programa inteiro, início ao fim | **1.404,8 s** (23,4 min) |
+| passada principal (66 mutantes + lado A, 9.913.500 comparações) | **1.379,5 s** |
+| etapas [1] a [3] (âncoras, aferição cruzada, auditoria de estados) | 25,3 s |
 
 **Contra a estimativa da montagem.** Ela estimou 381 s para 49 mutantes mais o lado (A)
-(41,9 + 339). Escalada por mutante para 66: `41,9 + 339 x 66/49 = 498,5 s`. Medido: 1.372,0 s.
-**Razão 2,75.**
+(41,9 + 339). Escalada por mutante para 66: `41,9 + 339 x 66/49 = 498,5 s`. Medido: 1.379,5 s.
+**Razão 2,77.**
 
 **A causa, medida e não suposta** (`python outbox/enumeracao-mutantes.py --custo`, amostra de
 18 linhas `n = 250, 350, ..., 1950`, todos os `k`, cinco primos):
@@ -551,12 +592,12 @@ interpretador único, sem threads.
   3,489 µs por par nos cinco primos, contra 4,840 µs medidos aqui para um mutante que termina.
   Os dois fatores compõem: 1,39 do mutante médio ser mais caro que o original, e o resto de
   57% do trabalho ser feito por mutantes que rodam 64 iterações;
-- projeção total do modelo corrigido: `50,1 + 1.214,2 = 1.264,3 s`, contra 1.372,0 s medidos —
+- projeção total do modelo corrigido: `50,1 + 1.214,2 = 1.264,3 s`, contra 1.379,5 s medidos —
   **8% abaixo**, que é a folga esperada de uma extrapolação por amostragem de 18 linhas.
 
 **A decisão de desenho da montagem continua certa mesmo com o custo maior:** não usei funil.
 `math.comb(n,k)` é calculado **uma vez por par** e compartilhado pelos cinco primos, e o lado
-(A) inteiro custa 50,1 s dos 1.372,0 s — 3,7% do total. Um funil que rodasse a sonda barata
+(A) inteiro custa 50,1 s dos 1.379,5 s — 3,6% do total. Um funil que rodasse a sonda barata
 contra o laço original e só promovesse sobreviventes seria mais rápido e **mais fraco**,
 porque a pergunta é a taxa contra `v_p`, não contra o laço.
 
@@ -590,7 +631,7 @@ precisa saber disso.
 | 4 | tabela com uma linha por mutante: locus, edição, cinco taxas, cinco absolutos, saídas distintas, estouros; contendo os 49 | seções 5 e 5.1 | **OK** — 66 mutantes, os 49 da montagem entre eles (aferidos em `[2]`) |
 | 5 | definição de "apto" declarada, `0 < taxa < 1%` ou mais rigorosa | seção 2 | **OK** — `0 < taxa < 0,01` nos cinco, com as duas leituras lado a lado |
 | 6 | o piso reportado, com o mutante e a métrica de ordenação declarada | seção 6 | **OK** — `if val == p`, máxima 0,696592, métrica = máxima sobre os cinco primos |
-| 7 | custo real medido, com o método, contra as estimativas | seção 9 | **OK** — 1.372,0 s, razão 2,75 contra a estimativa, causa atribuída por medição |
+| 7 | custo real medido, com o método, contra as estimativas | seção 9 | **OK** — 1.379,5 s, razão 2,77 contra a estimativa, causa atribuída por medição |
 | 8 | mutantes que não terminam identificados, teto declarado, estouros contados | seção 8.2, tabela 5.1 | **OK** — teto 64 justificado e conferido por duas vias, 12 mutantes, contagem por primo |
 | 9 | todo número nomeia o script que o gerou | cabeçalho e seção 9 | **OK** — `outbox/enumeracao-mutantes.py`, modo normal e modo `--custo` |
 | 10 | o que a enumeração não cobre; gramática de operadores declarada | seção 8.1 | **OK** — gramática em tabela, e a lista do que fica fora |
@@ -608,3 +649,23 @@ precisa saber disso.
   leitura declarada como leitura;
 - **não varri a literatura de mutation testing** — sem cópia no repositório, e sem autoridade
   de rede (`OP-266`).
+
+## 13. Propostas — `outbox/propostas.md`
+
+Escritas no canal do papel (§9.5). **Eu não as confirmo**: quem cria é o revisor.
+
+1. **oportunidade / defeito / `divergencia-nao-comparada`, alvo `montador-contexto`** —
+   `custo.py` da montagem usa o laço **original** como substituto de todo mutante e por isso
+   subestima o custo em 2,77 vezes. Medição na seção 9;
+2. **oportunidade / defeito / `passivo-cientifico`, alvo `planejador`** — equivalência
+   **dependente do primo** (`val = rx*rx + ry + carry`, taxa 0 só em `p = 2`): o vínculo "nos
+   cinco primos" tem duas formas opostas de falhar, e `OP-282` e `OP-292` só nomearam a do
+   teto. Medição na seção 7.4;
+3. **tarefa** — usar `carry = val // (p - 1)` como controle positivo de **taxa baixa** em
+   `p = 7` e `p = 11` dentro do comparador de `verificacao-kummer-estendida.py`, com critério
+   de morte. É a consequência direta da seção 6.1: o poder contra erro raro **é** demonstrável
+   nesses dois primos, e hoje não está demonstrado em lugar nenhum.
+
+Ambas as oportunidades declaram `classe` no bloco, porque `oportunidades.js` recusa
+`--tipo defeito` sem `--classe` e `propostas.md` não tem esse campo no molde (`OP-291`) — sem
+isso, a classe acabaria escolhida por quem admite, e não por quem mediu.

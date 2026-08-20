@@ -33,11 +33,11 @@ atualizado_em: 2026-08-20
 - `bloqueada`: 3
 - `cancelada`: 21
 - `concluida`: 31
-- `contexto_pendente`: 14
-- `em_conformidade`: 2
-- `em_revisao`: 1
+- `contexto_pendente`: 13
+- `contexto_pronto`: 2
+- `em_conformidade`: 3
 - `falhou`: 1
-- `montando_contexto`: 2
+- `montando_contexto`: 1
 
 ## Falhas — e a distinção que importa
 
@@ -51,7 +51,7 @@ atualizado_em: 2026-08-20
 ## Labs e fila
 
 - labs: 18, abertos 13, sem objeto **2**
-- oportunidades: 237, abertas 154, marcadas para lab 3
+- oportunidades: 240, abertas 157, marcadas para lab 3
 - pareceres bloqueantes: **9**
 - transições históricas (válidas quando ocorreram, fora do `NEXT` atual): 15
 
@@ -64,10 +64,10 @@ atualizado_em: 2026-08-20
 
 | classe | vivos |
 |---|--:|
-| `divergencia-nao-comparada` | 75 |
-| `residuo-de-conserto` | 28 |
+| `divergencia-nao-comparada` | 76 |
+| `residuo-de-conserto` | 29 |
 | `passivo-cientifico` | 18 |
-| `conclusao-alem-da-amostra` | 14 |
+| `conclusao-alem-da-amostra` | 15 |
 | `regressao` | 3 |
 
 ## Vazão — o fluxo está andando?
@@ -78,18 +78,18 @@ atualizado_em: 2026-08-20
 
 - concluídas: **53**, mediana de **25.5h** e **9** transições da criação ao fim
 - gargalo: **`criada`** com 1360.9h somadas em 75 passagens
-- viva parada há mais tempo: **T-059** em `contexto_pendente` há 43.1h
+- viva parada há mais tempo: **T-059** em `contexto_pendente` há 44.1h
 
 | estado | espera acumulada | passagens | média |
 |---|--:|--:|--:|
 | `criada` | 1360.9h | 75 | 18.1h |
-| `contexto_pendente` | 557.9h | 88 | 6.3h |
-| `bloqueada` | 421.6h | 36 | 11.7h |
-| `contexto_pronto` | 136.4h | 46 | 3h |
+| `contexto_pendente` | 571.2h | 88 | 6.5h |
+| `bloqueada` | 424.6h | 36 | 11.8h |
+| `contexto_pronto` | 137.6h | 48 | 2.9h |
 | `resultado_entregue` | 72.5h | 53 | 1.4h |
-| `em_revisao` | 64.2h | 52 | 1.2h |
-| `em_conformidade` | 50.7h | 32 | 1.6h |
-| `montando_contexto` | 38.4h | 74 | 0.5h |
+| `em_revisao` | 64.4h | 52 | 1.2h |
+| `em_conformidade` | 53.5h | 33 | 1.6h |
+| `montando_contexto` | 39.6h | 75 | 0.5h |
 | `reivindicada` | 14.2h | 46 | 0.3h |
 | `executando` | 2h | 46 | 0h |
 

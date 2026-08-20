@@ -1,0 +1,20 @@
+---
+id: research.historico.oportunidades-op-250-a-segunda-metade-do-criterio-de-morte-de-t-076-e-insatisfazi
+tipo_documento: operacao.historico_arquivo
+estado_documental: ativo
+autoria: Guilherme Farias Lima
+alvo: research/oportunidades/OP-250-a-segunda-metade-do-criterio-de-morte-de-t-076-e-insatisfazi.md
+criado_em: 2026-08-20
+atualizado_em: 2026-08-20
+---
+
+# Histórico — OP-250-a-segunda-metade-do-criterio-de-morte-de-t-076-e-insatisfazi.md
+
+Append-only. Protocolo: `research/governanca/protocolos/historico-de-arquivo.md`.
+
+## Entradas
+
+| # | data | papel | origem | tipo_mudanca | motivo | digest_depois |
+|--:|------|-------|--------|--------------|--------|---------------|
+| 1 | 2026-08-20 | sistema | T-076 (montagem, agente-1) | criacao | achado em T-076 (montagem, agente-1): a segunda metade do criterio de morte de T-076 e insatisfazivel por construcao: gate_orbitas_s1_311.js:258 define T_O = soma_{S em O} W_S(p) e o proprio T-053 mediu W constante na orbita com violacoes=0 em 114.688 pares, logo \|O\| divide T_O exatamente em todas as 572 orbitas | 9b88f8b2ae07 |
+| 2 | 2026-08-20 | montador-contexto | T-076 (montagem, agente-1) | correcao | corpo preenchido pelo montador de T-076: medicao, comandos, consequencias, criterio de morte e busca de duplicata; o template so trazia placeholders | 7952627346a8 |

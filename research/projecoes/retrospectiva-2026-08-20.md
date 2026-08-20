@@ -34,8 +34,8 @@ atualizado_em: 2026-08-20
 - `cancelada`: 21
 - `concluida`: 31
 - `contexto_pendente`: 13
-- `contexto_pronto`: 2
-- `em_conformidade`: 3
+- `contexto_pronto`: 1
+- `em_conformidade`: 4
 - `falhou`: 1
 - `montando_contexto`: 1
 
@@ -51,7 +51,7 @@ atualizado_em: 2026-08-20
 ## Labs e fila
 
 - labs: 18, abertos 13, sem objeto **2**
-- oportunidades: 240, abertas 157, marcadas para lab 3
+- oportunidades: 244, abertas 161, marcadas para lab 3
 - pareceres bloqueantes: **9**
 - transições históricas (válidas quando ocorreram, fora do `NEXT` atual): 15
 
@@ -65,10 +65,11 @@ atualizado_em: 2026-08-20
 | classe | vivos |
 |---|--:|
 | `divergencia-nao-comparada` | 76 |
-| `residuo-de-conserto` | 29 |
+| `residuo-de-conserto` | 31 |
 | `passivo-cientifico` | 18 |
 | `conclusao-alem-da-amostra` | 15 |
 | `regressao` | 3 |
+| `nao-classificada` | 2 |
 
 ## Vazão — o fluxo está andando?
 
@@ -78,20 +79,20 @@ atualizado_em: 2026-08-20
 
 - concluídas: **53**, mediana de **25.5h** e **9** transições da criação ao fim
 - gargalo: **`criada`** com 1360.9h somadas em 75 passagens
-- viva parada há mais tempo: **T-059** em `contexto_pendente` há 44.1h
+- viva parada há mais tempo: **T-059** em `contexto_pendente` há 45.2h
 
 | estado | espera acumulada | passagens | média |
 |---|--:|--:|--:|
 | `criada` | 1360.9h | 75 | 18.1h |
-| `contexto_pendente` | 571.2h | 88 | 6.5h |
-| `bloqueada` | 424.6h | 36 | 11.8h |
-| `contexto_pronto` | 137.6h | 48 | 2.9h |
-| `resultado_entregue` | 72.5h | 53 | 1.4h |
-| `em_revisao` | 64.4h | 52 | 1.2h |
-| `em_conformidade` | 53.5h | 33 | 1.6h |
-| `montando_contexto` | 39.6h | 75 | 0.5h |
-| `reivindicada` | 14.2h | 46 | 0.3h |
-| `executando` | 2h | 46 | 0h |
+| `contexto_pendente` | 585.1h | 88 | 6.6h |
+| `bloqueada` | 427.8h | 36 | 11.9h |
+| `contexto_pronto` | 138.9h | 48 | 2.9h |
+| `resultado_entregue` | 72.8h | 54 | 1.3h |
+| `em_revisao` | 64.9h | 53 | 1.2h |
+| `em_conformidade` | 56.7h | 34 | 1.7h |
+| `montando_contexto` | 40.7h | 75 | 0.5h |
+| `reivindicada` | 14.2h | 47 | 0.3h |
+| `executando` | 2h | 47 | 0h |
 
 ## Achados
 

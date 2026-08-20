@@ -1,0 +1,20 @@
+---
+id: research.historico.oportunidades-op-243-o-menor-conserto-de-rc-t-046-foi-subespecificado-e-aplica-lo
+tipo_documento: operacao.historico_arquivo
+estado_documental: ativo
+autoria: Guilherme Farias Lima
+alvo: research/oportunidades/OP-243-o-menor-conserto-de-rc-t-046-foi-subespecificado-e-aplica-lo.md
+criado_em: 2026-08-20
+atualizado_em: 2026-08-20
+---
+
+# Histórico — OP-243-o-menor-conserto-de-rc-t-046-foi-subespecificado-e-aplica-lo.md
+
+Append-only. Protocolo: `research/governanca/protocolos/historico-de-arquivo.md`.
+
+## Entradas
+
+| # | data | papel | origem | tipo_mudanca | motivo | digest_depois |
+|--:|------|-------|--------|--------------|--------|---------------|
+| 1 | 2026-08-20 | sistema | T-046, revisao critica de merito da entrega reescopada (agente-3, 2026-08-20) | criacao | achado em T-046, revisao critica de merito da entrega reescopada (agente-3, 2026-08-20): o 'Menor conserto' de RC-T-046 foi subespecificado e aplica-lo verbatim nao descarrega nenhum dos dois achados: a L226 editada fica contraditoria com a oracao de L227 que ficou intacta, e o mesmo '6 papeis' sobrevive em L239 | ea9480cda3d0 |
+| 2 | 2026-08-20 | revisor-critico | manual | correcao | corpo preenchido pelo revisor-critico (agente-3) na revisao de merito de T-046: medicao, custo, criterio de morte e busca de duplicata | 21a63d6884d3 |

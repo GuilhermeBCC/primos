@@ -4,13 +4,13 @@ tipo_documento: operacao.tarefa
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tarefa_id: T-046
-estado_operacional: em_revisao
+estado_operacional: em_conformidade
 papel: agente-cientifico
 classe: pesquisa
 prioridade: 1
 criterio_de_morte: Reler `outbox/resultado.md` contra RC-T-046: se a linha 226 ja nao disser 'Estado de execucao: passou', ou se a frase da linha 117 nao listar 7 nomes, aquele item nao se faz e a tarefa registra a divergencia em vez de editar.
 criado_em: 2026-08-15T16:38:07.613Z
-atualizado_em: 2026-08-20T06:25:25.762Z
+atualizado_em: 2026-08-20T06:58:30.795Z
 ---
 
 # T-046 — aplicar na outbox as duas edicoes de uma linha do 'Menor conserto' de RC-T-046

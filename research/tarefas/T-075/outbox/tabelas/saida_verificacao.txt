@@ -1,0 +1,126 @@
+== BLOCO 0 - GROUND TRUTH: c4(P_p) formula x forca bruta O(p^4) ==
+p	a	b	u_C	bruta	preprint	via_u_C	tabela_FORMULA_C5
+13	3	2	5	0	0	0	37.375
+17	1	4	-15	0	0	0	-59.5
+29	5	2	21	203	203	203	1547.875
+37	1	6	-35	555	555	555	1651.125
+41	5	4	9	1025	1025	1025	5381.25
+53	7	2	45	3445	3445	3445	19033.625
+61	5	6	-11	6100	6100	6100	26496.875
+73	3	8	-55	13140	13140	13140	50534.25
+89	5	8	-39	31328	31328	31328	127514.74999999999
+97	9	4	65	46560	46560	46560	215243
+101	1	10	-99	53025	53025	53025	201053.125
+OK    | C-074 (preprint) reproduz a forca bruta | 11/11
+NOTA  | grafia de FORMULA_C5_FROBENIUS.md:169 reproduz a forca bruta em 0/11 (CONFLITO 1 da montagem, confirmado; nao e falha desta execucao)
+
+== BLOCO 1 - u_C = 2*u_T^2 - p, contra a tabela congelada ==
+p	a	b	u_legado	2*a^2-p	confere
+5	1	2	-3	-3	true
+41	5	4	9	9	true
+97	9	4	65	65	true
+101	1	10	-99	-99	true
+293	17	2	285	285	true
+997	31	6	925	925	true
+OK    | u_C = 2*u_T^2 - p na amostra congelada de u COM sinal | 6/6
+OK    | u^2 de T-053 == a^2 de C-074 nos 20 primos congelados | 20/20
+
+== BLOCO 2 - as duas familias, fatoradas em u_C, contra os 7 primos medidos ==
+orbita	|O|	base	fam	forma_em_u_C			coef_x_medido	forma_x_medido
+28	6	10	B	2*6*(p-4)*(p-5)*u_C     	7/7	7/7
+37	48	6	A	-2*48*(p-5)*(u_C+2)     	7/7	7/7
+38	24	6	A	-2*24*(p-5)*(u_C+2)     	7/7	7/7
+41	24	6	A	-2*24*(p-5)*(u_C+2)     	7/7	7/7
+45	12	6	A	-2*12*(p-5)*(u_C+2)     	7/7	7/7
+88	48	6	A	-2*48*(p-5)*(u_C+2)     	7/7	7/7
+98	48	6	A	-2*48*(p-5)*(u_C+2)     	7/7	7/7
+100	48	6	A	-2*48*(p-5)*(u_C+2)     	7/7	7/7
+217	24	6	A	-2*24*(p-5)*(u_C+2)     	7/7	7/7
+220	12	6	A	-2*12*(p-5)*(u_C+2)     	7/7	7/7
+221	8	10	B	2*8*(p-4)*(p-5)*u_C     	7/7	7/7
+222	24	6	A	-2*24*(p-5)*(u_C+2)     	7/7	7/7
+223	24	6	A	-2*24*(p-5)*(u_C+2)     	7/7	7/7
+225	24	6	A	-2*24*(p-5)*(u_C+2)     	7/7	7/7
+226	4	10	B	2*4*(p-4)*(p-5)*u_C     	7/7	7/7
+231	24	6	A	-2*24*(p-5)*(u_C+2)     	7/7	7/7
+253	12	6	A	-2*12*(p-5)*(u_C+2)     	7/7	7/7
+306	48	6	A	-2*48*(p-5)*(u_C+2)     	7/7	7/7
+346	24	6	A	-2*24*(p-5)*(u_C+2)     	7/7	7/7
+380	24	6	A	-2*24*(p-5)*(u_C+2)     	7/7	7/7
+411	24	6	A	-2*24*(p-5)*(u_C+2)     	7/7	7/7
+431	24	6	A	-2*24*(p-5)*(u_C+2)     	7/7	7/7
+499	24	6	A	-2*24*(p-5)*(u_C+2)     	7/7	7/7
+503	24	6	A	-2*24*(p-5)*(u_C+2)     	7/7	7/7
+512	24	6	A	-2*24*(p-5)*(u_C+2)     	7/7	7/7
+550	1	10	B	2*1*(p-4)*(p-5)*u_C     	7/7	7/7
+553	12	6	A	-2*12*(p-5)*(u_C+2)     	7/7	7/7
+563	2	10	B	2*2*(p-4)*(p-5)*u_C     	7/7	7/7
+566	6	6	A	-2*6*(p-5)*(u_C+2)      	7/7	7/7
+OK    | os coeficientes congelados reproduzem os 7 T_O medidos | 29/29 orbitas
+OK    | a forma fechada em u_C reproduz os 7 T_O medidos | 29/29 orbitas
+OK    | particao 24 (familia A) + 5 (familia B) = 29 | A=24 B=5 -> 28,221,226,550,563
+OK    | familia A: c = 2*|O| em toda a familia | 24/24
+
+== BLOCO 3 - 4 primos cegos (173,181,193,197), forma fechada em u_C ==
+orbita	fam	p	u_T^2	u_C	medido		forma		confere
+28	B	173	169	165	56216160	56216160	true
+28	B	181	81	-19	-7102656	-7102656	true
+28	B	193	49	-95	-40506480	-40506480	true
+28	B	197	1	-195	-86711040	-86711040	true
+37	A	173	169	165	-2693376	-2693376	true
+37	A	181	81	-19	287232	287232	true
+37	A	193	49	-95	1678464	1678464	true
+37	A	197	1	-195	3557376	3557376	true
+38	A	173	169	165	-1346688	-1346688	true
+38	A	181	81	-19	143616	143616	true
+38	A	193	49	-95	839232	839232	true
+38	A	197	1	-195	1778688	1778688	true
+OK    | a forma fechada acerta os 12 valores nos primos cegos | 12/12
+
+== BLOCO 4 - rho(F) = (parte sem u_C)/(coeficiente de u_C), invariante sob F -> lambda(p)*F ==
+p	rho[c4]		(p^2-20p+81)/2	rho[A]	rho[B]
+61	1291	1291	2	0
+73	1975	1975	2	0
+89	3111	3111	2	0
+97	3775	3775	2	0
+101	4131	4131	2	0
+109	4891	4891	2	0
+113	5295	5295	2	0
+OK    | rho[c4]=(p^2-20p+81)/2, rho[A]=2, rho[B]=0 nos 7 primos | 7/7
+LEITURA| rho[c4] tem grau 2 em p; rho[A]=2 e constante; rho[B]=0. Tres valores distintos em Q(p):
+LEITURA| nao existe lambda(p) != 0 com lambda*c4 = familia A, nem com lambda*c4 = familia B.
+
+== BLOCO 5 - grau em u e dependencia do sinal de u: os dois candidatos NOMEADOS ==
+forma			grau_em_u_C	grau_em_u_T	muda_c/_sinal_u_C	muda_c/_sinal_u_T
+c4(P_p) (C-074)       	1	2	true	false
+familia A (24 orb.)   	1	2	true	false
+familia B (5 orb.)    	1	2	true	false
+LEITURA| grau em u nao separa: 1 em u_C e 2 em u_T nas tres formas.
+LEITURA| sinal de u nao separa: as tres mudam com o sinal de u_C, e nenhuma muda com o
+LEITURA| sinal de u_T -- este segundo "false" e identidade algebrica (u_C e par em u_T),
+LEITURA| nao medicao independente. Nenhum dos dois invariantes NOMEADOS pelo criterio serve.
+
+== BLOCO 6 - T_O = alpha(p)*c4(P_p) + beta(p), familia A com |O|=24 ==
+p	alpha			alpha_inteiro	beta		reconstroi_T_O
+61	-564.039344262	false	3464832	true
+73	-476.931506849	false	6439872	true
+89	-395.374872319	false	12535488	true
+97	-364.206185567	false	16661568	true
+101	-350.390495050	false	19026432	true
+109	-325.675840979	false	24405888	true
+113	-314.579013906	false	27438912	true
+OK    | a relacao afim reconstroi T_O (familia A, |O|=24) | 7/7
+OK    | alpha(p) NAO e inteiro (logo nao e normalizacao polinomial) | inteiro em 0/7 primos
+
+== BLOCO 7 - anomalias medidas ==
+A1 | T_O/|O| assume 2 valor(es) distinto(s) nas 29 orbitas, nos 7 primos.
+OK    | as 29 formas colapsam em exatamente 2 depois de dividir por |O| | distintas=2
+A2 | tamanhos |O| que aparecem nas DUAS familias: 6
+OK    | |O| NAO determina a familia | |O|=6
+A3 | graus que aparecem nas DUAS familias: 5,6,9,10
+OK    | o grau NAO determina a familia | grau=5,6,9,10
+A4 | rho[B] = 0 nos 7 primos: a familia B nao tem parte polinomial em p sem u_C.
+A5 | familia B carrega um fator (p-4) que a familia A nao tem; T-053 secao 7.3 explica
+A5 | o fator (p-5) pelo gate mod (p-5), e nao explica (p-4).
+
+== RESUMO: 0 falha(s) ==

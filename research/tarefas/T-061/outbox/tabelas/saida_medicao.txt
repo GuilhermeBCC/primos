@@ -1,0 +1,241 @@
+T-061 — medicao estatica de tipo aritmetico e escala
+bundle: research/tarefas/T-061/bundle/arquivos/
+instrumento: outbox/codigo/medicao.js (leitura estatica; nao executa os alvos)
+
+=== VERIFICACAO 1: fonte congelada confere com prova-contexto.md ===
+  hecke_ap.js            sha256=6ece5c5fdbe02062... bytes=8626 OK
+  m2_ec_detrended.cpp    sha256=f2c17abe7cdf0489... bytes=12713 OK
+  formula_4p.js          sha256=db7164bebba8b572... bytes=3814 OK
+  gerador_ap.js          sha256=45cc46901460794c... bytes=3346 OK
+  m2_ec_fast.cpp         sha256=4a367ad3ab25bb4b... bytes=13159 OK
+  m2_ec_psiE.cpp         sha256=b8b6ea9a7fea1113... bytes=13023 OK
+  resultado: OK — os 6 arquivos existem e conferem
+
+=== VERIFICACAO 2: teto IEEE-754 de 53 bits (valor tabelado 94906265) ===
+  floor(sqrt(2^53)) esperado=94906265 obtido=94906265 OK
+  p <= teto  p=94906265: 0/820 pares (a,b) proximos de p com a*b inexato em double
+  p  > teto  p=94906297: 185/820 pares (a,b) proximos de p com a*b inexato em double
+      exemplo: 94906295 * 94906295 double=9007204830627024 exato=9007204830627025
+
+=== VERIFICACAO 3: tabela conhecida de pi(x) (papel agente-cientifico §3) ===
+  pi(10^6) esperado=78498 obtido=78498 OK
+
+=== VERIFICACAO 4: o caminho em double de hecke_ap.js, contra referencia exata ===
+  recortado do fonte congelado, L42-L55:
+    L  42| function decompor4p(p) {
+    L  43|     let p4 = Number(4n * p);
+    L  44|     for (let M = 1; ; M++) {
+    L  45|         let rem = p4 - 27 * M * M;
+    L  46|         if (rem <= 0) return null;
+    L  47|         let L = Math.round(Math.sqrt(rem));
+    L  48|         if (L * L === rem) {
+    L  49|             // Normalizar L ≡ 1 (mod 3)
+    L  50|             if (((L % 3) + 3) % 3 === 2) L = -L;
+    L  51|             if (((L % 3) + 3) % 3 !== 1) { L = -L; if (((L % 3) + 3) % 3 !== 1) continue; }
+    L  52|             return { L, M };
+    L  53|         }
+    L  54|     }
+    L  55| }
+
+  maior produto do caminho: L*L e 27*M*M, ambos <= 4p (pois L^2 + 27M^2 = 4p)
+  logo o teto de exatidao NAO e floor(sqrt(2^53))=94906265, e sim 2^53/4 = 2^51 = 2251799813685248
+
+  p             p vs 9,49e7  L,M (double)        L,M (exato)         confere  L^2+27M^2==4p
+  4999          abaixo       139,5               139,5               OK       OK
+  94906249      abaixo       -1943,3731          -1943,3731          OK       OK
+  99999931      ACIMA        19309,1003          19309,1003          OK       OK
+  999999937     ACIMA        -47810,7968         -47810,7968         OK       OK
+
+  resultado: o caminho em double de decompor4p reproduz o exato em todos os p testados,
+             inclusive ACIMA de 9,49e7
+
+=== GROUND TRUTH: PASSOU ===
+
+=== EXTRACAO POR ARQUIVO ===
+Legenda JS : BIGINT = operando ligado a literal \d+n ou BigInt() — exato, sem teto;
+             FLOAT  = operando ligado a Number(), Math.* ou literal sem sufixo n —
+                      IEEE-754 de 53 bits, sujeito ao teto de 94906265;
+             MISTO? / INDEF = a heuristica nao decidiu; leia a linha.
+Legenda C++: I128 = a linha contem cast/typedef __int128 (exato, 128 bits);
+             FLOAT = a linha contem double/sqrt/pow/log/round;
+             INT = nem um nem outro (long long / int).
+A classificacao e por LINHA, nao por operando: a linha verbatim esta impressa ao lado
+justamente para que a leitura possa ser conferida sem confiar no rotulo.
+
+--- hecke_ap.js (js, 234 linhas) ---
+  [escala declarada no fonte]
+    L  57: const LIMIT = 5000n;
+  [ligacoes por escopo — local sombreia global]
+    fn isPrime (L20-L26): BigInt={i} Number/Math={-}
+    fn powerMod (L27-L31): BigInt={r} Number/Math={-}
+    fn modInv (L32-L32): BigInt={-} Number/Math={-}
+    fn calcularAp (L33-L41): BigInt={Np,x} Number/Math={-}
+    fn decompor4p (L42-L55): BigInt={-} Number/Math={L,M,p4}
+    <topo do arquivo>: BigInt={D,L,L9Mm,L9Mm2,L9Mp,L9Mp2,LIMIT,M,Np,ap_minus,ap_minus2,ap_plus,ap_plus2,den,i,num,p,r,ratio2,v1,v2,v3,v4,x} Number/Math={L,M,acertos,acertos2,p4,total,total2}
+  [linhas com operador de multiplicacao, verbatim, com tipo]
+    L  23 [BIGINT] for (let i = 5n; i * i <= n; i += 6n)
+    L  29 [BIGINT] while (e > 0n) { if (e & 1n) r = (r * b) % m; b = (b * b) % m; e >>= 1n; }
+    L  36 [BIGINT] let y2 = (x * x * x + D) % p;
+    L  43 [BIGINT] let p4 = Number(4n * p);
+    L  45 [FLOAT ] let rem = p4 - 27 * M * M;
+    L  48 [FLOAT ] if (L * L === rem) {
+    L  75 [BIGINT] if ((27n * D * D) % p === 0n) continue;
+    L 109 [BIGINT] let L9Mp = ((Lp + 9n * Mp) % p + p) % p;
+    L 110 [BIGINT] let L9Mm = ((Lp - 9n * Mp) % p + p) % p;
+    L 113 [BIGINT] let ratio = (L9Mm * modInv(L9Mp, p)) % p;
+    L 116 [BIGINT] ap_pred = Number((L + 9n * M) / 2n);
+    L 119 [BIGINT] ap_pred = Number((-L - 9n * M) / 2n);
+    L 123 [BIGINT] let L9Mp2 = ((Lp - 9n * Mp) % p + p) % p;
+    L 124 [BIGINT] let L9Mm2 = ((Lp + 9n * Mp) % p + p) % p;
+    L 125 [BIGINT] let ratio2 = L9Mp2 !== 0n ? (L9Mm2 * modInv(L9Mp2, p)) % p : -1n;
+    L 127 [BIGINT] ap_pred = Number((L - 9n * M) / 2n);
+    L 144 [FLOAT ] let pct = total > 0 ? (100 * acertos / total).toFixed(1) : "N/A";
+    L 159 [BIGINT] if ((27n * D * D) % p === 0n) continue;
+    L 183 [BIGINT] let ap_plus = (-L + 9n * M);  // Must divide by 2
+    L 184 [BIGINT] let ap_minus = (-L - 9n * M);
+    L 192 [BIGINT] let ap_plus2 = (L + 9n * M);
+    L 193 [BIGINT] let ap_minus2 = (L - 9n * M);
+    L 202 [BIGINT] let num = ((L + 9n * Ms) % p + p) % p;
+    L 203 [BIGINT] let den = ((L - 9n * Ms) % p + p) % p;
+    L 205 [BIGINT] let ratio = (num * modInv(den, p)) % p;
+    L 211 [BIGINT] let v1 = (L + 9n * Ms);
+    L 212 [BIGINT] let v2 = (-L - 9n * Ms);
+    L 213 [BIGINT] let v3 = (-L + 9n * Ms);
+    L 214 [BIGINT] let v4 = (L - 9n * Ms);
+    L 233 [MISTO?] console.log(`\nResultado D=7: ${acertos2}/${total2} = ${(100*acertos2/total2).toFixed(1)}%`);
+  [linhas por tipo] BIGINT=26 FLOAT=3 MISTO?=1
+
+--- m2_ec_detrended.cpp (cpp, 266 linhas) ---
+  [escala declarada no fonte]
+    L  98: const int MAX_P = 10000000;  // 10M
+  [linhas com operador de multiplicacao, verbatim, com tipo]
+    L  21 [I128  ] long long mulmod(long long a, long long b, long long m) { return (__int128)a * b % m; }
+    L  29 [INT   ] for(int ss=0;(long long)ss*ss<=p;ss++){
+    L  30 [INT   ] long long disc=4LL*p-3LL*ss*ss; if(disc<0)break;
+    L  32 [INT   ] if((long long)sd*sd==disc&&(-ss+sd)%2==0){
+    L  34 [INT   ] if(t>=ss&&(long long)ss*ss+(long long)ss*t+(long long)t*t==p){s=ss;return true;}
+    L  80 [INT   ] if(p==2||p==3)return 0; if(p%3==2)return 0; if((27LL*D*D)%p==0)return 0;
+    L  82 [INT   ] int c[6]={2*s+t,-(2*s+t),s+2*t,-(s+2*t),t-s,-(t-s)};
+    L 102 [INT   ] for(int i=2;(long long)i*i<=MAX_P;i++)if(is_p[i])for(int j=i*i;j<=MAX_P;j+=i)is_p[j]=false;
+    L 136 [FLOAT ] printf("  Drift em X=10M: μ × π(X) = %.1f\n", mu_total * primes.size());
+    L 150 [FLOAT ] double exp_v = log10(500.0) + (log10((double)MAX_P)-log10(500.0))*si/799.0;
+    L 161 [FLOAT ] struct Win{double lo,hi;const char*nm;};
+    L 176 [FLOAT ] for(int i=0;i<NA;i++)M[i]+=s.s2*s.s2/pow(s.X,2*alphas[i]);c++;}
+    L 188 [FLOAT ] for(int i=0;i<NA;i++)M[i]+=s.s2d*s.s2d/pow(s.X,2*alphas[i]);c++;}
+    L 200 [FLOAT ] double alpha=-0.2+0.8*ti/2999.0;
+    L 203 [FLOAT ] double val = detrended ? s.s2d*s.s2d : s.s2*s.s2;
+    L 204 [FLOAT ] val /= pow(s.X,2*alpha);
+    L 212 [FLOAT ] for(int wi=0;wi<NW;wi++)if(cc[wi]>0)dev+=(mv[wi]-mean)*(mv[wi]-mean);
+    L 233 [FLOAT ] if(s.X<px*3.0&&s.X>2000)continue;
+  [linhas por tipo] I128=1 INT=7 FLOAT=10
+
+--- formula_4p.js (js, 124 linhas) ---
+  [escala declarada no fonte]
+    L  56: const LIMIT = 5000n;
+  [ligacoes por escopo — local sombreia global]
+    fn isPrime (L15-L21): BigInt={i} Number/Math={-}
+    fn powerMod (L22-L26): BigInt={r} Number/Math={-}
+    fn gerador (L27-L33): BigInt={g} Number/Math={-}
+    fn calcularAp (L34-L42): BigInt={Np,x} Number/Math={-}
+    fn zmul (L51-L53): BigInt={-} Number/Math={-}
+    <topo do arquivo>: BigInt={D,LIMIT,Np,a,b,g,gn,i,p,r,x} Number/Math={Ja,Jb,acertos,n,ord,total}
+  [linhas com operador de multiplicacao, verbatim, com tipo]
+    L  18 [BIGINT] for (let i = 5n; i * i <= n; i += 6n)
+    L  24 [BIGINT] while (e > 0n) { if (e % 2n === 1n) r = (r * b) % m; b = (b * b) % m; e /= 2n; }
+    L  37 [BIGINT] let y2 = (x * x * x + D) % p;
+    L  52 [INDEF ] return [a*c - b*d, a*d + b*c - b*d];
+    L  64 [BIGINT] if ((27n * D * D) % p === 0n) continue;
+    L  76 [BIGINT] gn = (gn * g) % p;
+    L  96 [FLOAT ] let norm = Ja*Ja - Ja*Jb + Jb*Jb;
+    L 107 [INDEF ] let ap_calc = -(2*prod[0] - prod[1]);
+    L 119 [FLOAT ] console.log(`Acertos: ${acertos}/${total} = ${(100*acertos/total).toFixed(1)}%`);
+  [linhas por tipo] BIGINT=5 INDEF=2 FLOAT=2
+
+--- gerador_ap.js (js, 102 linhas) ---
+  [escala declarada no fonte]
+    L  62: const LIMIT = 1000n; // Analisar para os primeiros primos até 1000
+  [ligacoes por escopo — local sombreia global]
+    fn isPrime (L15-L23): BigInt={i} Number/Math={-}
+    fn calculateAp (L26-L47): BigInt={N_p,x} Number/Math={-}
+    fn powerMod (L50-L59): BigInt={res} Number/Math={-}
+    <topo do arquivo>: BigInt={A,B,LIMIT,N_p,delta,i,p,res,x} Number/Math={hasseLimit,valid}
+  [linhas com operador de multiplicacao, verbatim, com tipo]
+    L  19 [BIGINT] for (let i = 5n; i * i <= num; i += 6n) {
+    L  31 [BIGINT] let rhs = (x * x * x + A * x + B) % p;
+    L  54 [BIGINT] if (exp % 2n === 1n) res = (res * base) % mod;
+    L  55 [INDEF ] base = (base * base) % mod;
+    L  70 [BIGINT] let delta = (4n * A * A * A + 27n * B * B) % p;
+    L  81 [FLOAT ] let hasseLimit = 2 * Math.sqrt(Number(p));
+  [linhas por tipo] BIGINT=4 INDEF=1 FLOAT=1
+
+--- m2_ec_fast.cpp (cpp, 312 linhas) ---
+  [escala declarada no fonte]
+    L 131: const i64 MAX_P=1000000000LL; // 10⁹
+  [linhas com operador de multiplicacao, verbatim, com tipo]
+    L  12 [I128  ] i64 mulmod(i64 a,i64 b,i64 m){return(__int128)a*b%m;}
+    L  25 [INT   ] i64 r=(2*w+1)%p; if(r<0)r+=p;
+    L  33 [FLOAT ] i64 lim=(i64)(sqrt((double)p)*1.16)+1; // slightly above sqrt(p)
+    L  42 [INT   ] i64 u=bb; if(k>=2)u=2*p-bb; if(k%2==1)u=p-bb;
+    L  43 [INT   ] if(u<0||u>2*p)continue;
+    L  44 [INT   ] i64 rem=4*p-u*u;
+    L  48 [FLOAT ] if(v*v!=v2)continue;
+    L  52 [INT   ] if((i64)s_out*s_out+(i64)s_out*t_out+(i64)t_out*t_out==p)return true;
+    L  56 [INT   ] if((i64)s_out*s_out+(i64)s_out*t_out+(i64)t_out*t_out==p)return true;
+    L  61 [INT   ] if((i64)ss*ss+(i64)ss*tt+(i64)tt*tt==p){s_out=min(ss,tt);t_out=max(ss,tt);return true;}
+    L  70 [INT   ] for(int ss=0;(i64)ss*ss<=p;ss++){
+    L  71 [INT   ] i64 disc=4*p-3*(i64)ss*ss;if(disc<0)break;
+    L  73 [INT   ] if((i64)sd*sd==disc&&(-ss+sd)%2==0){
+    L  75 [INT   ] if(t>=ss&&(i64)ss*ss+(i64)ss*t+(i64)t*t==p){s=ss;return true;}
+    L  97 [INT   ] if(p<5||p%3==2||(27*D*D)%p==0)return 0;
+    L 100 [INT   ] int c[6]={2*s+t,-(2*s+t),s+2*t,-(s+2*t),t-s,-(t-s)};
+    L 139 [INT   ] for(i64 i=2;i*i<=sqr;i++)if(small_sieve[i])for(i64 j=i*i;j<=sqr;j+=i)small_sieve[j]=false;
+    L 150 [FLOAT ] double e=log10(500.0)+(log10((double)MAX_P)-log10(500.0))*i/999.0;
+    L 187 [FLOAT ] i64 start=((lo+sp-1)/sp)*sp;
+    L 207 [FLOAT ] double pct=100.0*(double)hi/MAX_P;
+    L 221 [FLOAT ] mu*total_primes,sqrt((double)total_primes));
+    L 225 [FLOAT ] samples[i].s2d=samples[i].s2r - mu*(double)samples[i].pi_x;
+    L 239 [FLOAT ] struct Win{double lo,hi;const char*nm;};
+    L 253 [FLOAT ] for(int i=0;i<NA;i++)M[i]+=s.s2r*s.s2r/pow(s.X,2*alphas[i]);c++;}
+    L 264 [FLOAT ] for(int i=0;i<NA;i++)M[i]+=s.s2d*s.s2d/pow(s.X,2*alphas[i]);c++;}
+    L 274 [FLOAT ] double a=-0.2+0.8*t/2999.0;
+    L 277 [FLOAT ] double v=det?s.s2d*s.s2d:s.s2r*s.s2r;
+    L 278 [FLOAT ] v/=pow(s.X,2*a);
+    L 284 [FLOAT ] double d=0;for(int w=0;w<NW;w++)if(cc[w]>0)d+=(mv[w]-m)*(mv[w]-m);
+  [linhas por tipo] I128=1 INT=14 FLOAT=14
+
+--- m2_ec_psiE.cpp (cpp, 300 linhas) ---
+  [escala declarada no fonte]
+    L 134: i64 MAX_P = 100000000LL; // 10⁸ default
+    L 135: if (argc > 1) MAX_P = atoll(argv[1]);
+  [linhas com operador de multiplicacao, verbatim, com tipo]
+    L  24 [I128  ] i64 mulmod(i64 a, i64 b, i64 m) { return (__int128)a * b % m; }
+    L  39 [INT   ] i64 r = (2 * w + 1) % p; if (r < 0) r += p;
+    L  42 [FLOAT ] i64 lim = (i64)(sqrt((double)p) * 1.16) + 1;
+    L  47 [INT   ] i64 u = bb; if (k >= 2) u = 2 * p - bb; if (k % 2 == 1) u = p - bb;
+    L  48 [INT   ] if (u < 0 || u > 2 * p) continue;
+    L  49 [INT   ] i64 rem = 4 * p - u * u;
+    L  53 [INT   ] if (v * v != v2) continue;
+    L  56 [INT   ] if ((i64)s_out * s_out + (i64)s_out * t_out + (i64)t_out * t_out == p) return true;
+    L  60 [INT   ] if ((i64)s_out * s_out + (i64)s_out * t_out + (i64)t_out * t_out == p) return true;
+    L  64 [INT   ] if ((i64)ss * ss + (i64)ss * tt + (i64)tt * tt == p) {
+    L  74 [INT   ] for (int ss = 0; (i64)ss * ss <= p; ss++) {
+    L  75 [INT   ] i64 disc = 4 * p - 3 * (i64)ss * ss; if (disc < 0) break;
+    L  77 [INT   ] if ((i64)sd * sd == disc && (-ss + sd) % 2 == 0) {
+    L  79 [INT   ] if (t >= ss && (i64)ss * ss + (i64)ss * t + (i64)t * t == p) { s = ss; return true; }
+    L 103 [INT   ] if (p < 5 || p % 3 == 2 || (27 * D * D) % p == 0) return 0;
+    L 106 [INT   ] int c[6] = {2*s+t, -(2*s+t), s+2*t, -(s+2*t), t-s, -(t-s)};
+    L 133 [INT   ] int main(int argc, char** argv) {
+    L 146 [INT   ] for (i64 i = 2; i * i <= sqr; i++) if (small_sieve[i]) for (i64 j = i*i; j <= sqr; j += i) small_sieve[j] = false;
+    L 164 [FLOAT ] if (next < 1e4) next *= 2;
+    L 177 [FLOAT ] psiE += ap * logp;
+    L 195 [INT   ] i64 start = ((lo + sp - 1) / sp) * sp;
+    L 204 [FLOAT ] psiE += ap * logp;
+    L 214 [FLOAT ] double pct = 100.0 * hi / MAX_P;
+    L 245 [FLOAT ] for (auto& [x, y] : pts) { sx += x; sy += y; sxx += x*x; sxy += x*y; }
+    L 246 [FLOAT ] double theta = (n * sxy - sx * sy) / (n * sxx - sx * sx);
+    L 247 [FLOAT ] double b = (sy - theta * sx) / n;
+    L 249 [FLOAT ] for (auto& [x, y] : pts) { ss_tot += (y - my) * (y - my); ss_res += (y - theta*x - b) * (y - theta*x - b); }
+    L 277 [FLOAT ] const char* icon = slope < 0.55 ? "✓" : slope < 0.7 ? "~" : slope < 1.0 ? "!" : "✗";
+  [linhas por tipo] I128=1 INT=17 FLOAT=10
+
+=== FIM ===

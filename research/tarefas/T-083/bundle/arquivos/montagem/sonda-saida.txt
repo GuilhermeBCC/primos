@@ -1,0 +1,93 @@
+# sonda de montagem T-083 - n de 201 a 400, todos os k, primos [2, 3, 5, 7, 11]
+# pares por primo = sum_(n=201)^(400) (n+1) = 60300
+# base de comparacao: laco original de 12_kummer_single_carry.py linhas 12-22
+# teto de iteracoes por par = 200 (mutante nao-terminante conta como divergencia)
+
+# original pre-computado em 0.1 s
+
+mutante                                                             taxa p=2      taxa p=3      taxa p=5      taxa p=7     taxa p=11
+------------------------------------------------------------------------------------------------------------------------------------
+W1  while x>0 or y>0                       (perde termo do carry)      0.000000      0.000000      0.000000      0.000000      0.000000
+W2  while (x>0 and y>0) or carry>0         (or vira and)            0.000000      0.000000      0.000000      0.000000      0.000000
+W3  while x>0 or y>0 or carry>1            (limiar do carry)        0.000000      0.000000      0.000000      0.000000      0.000000
+W4  while x>1 or y>0 or carry>0            (limiar de x)            0.000000      0.000000      0.000000      0.000000      0.000000
+W5  while x>0 or (y>0 and carry>0)         (reagrupamento)          0.000000      0.000000      0.000000      0.000000      0.000000
+V1  val = rx + ry                          (perde carry de entrada)      0.643284      0.373284      0.182587      0.183300      0.050166
+V2  val = rx + carry                       (perde ry)               0.875522      0.836418      0.750000      0.738955      0.671443
+V3  val = ry + carry                       (perde rx)               0.875522      0.836418      0.750000      0.738955      0.671443
+V4  val = rx - ry + carry                  (sinal de ry)            0.875522      0.836418      0.750000      0.738955      0.671443
+V5  val = rx + ry - carry                  (sinal do carry)         0.706252      0.511791      0.255688      0.241609      0.095771
+V6  val = rx * ry + carry                  (operador)               0.875522      0.704561      0.281625      0.374196      0.364146
+V7  val = rx + ry + carry + 1              (off-by-one +)           1.000000      0.807214      0.501658      0.454362      0.186070
+V8  val = rx + ry + carry - 1              (off-by-one -)           0.875522      0.704561      0.455091      0.442106      0.177861
+T1  if val > p                             (mutante de T-062)       0.875522      0.704561      0.455091      0.442106      0.177861
+T2  if val >= p - 1                                                 1.000000      0.782587      0.499171      0.452620      0.186070
+T3  if val >= p + 1                                                 0.875522      0.704561      0.455091      0.442106      0.177861
+T4  if val > p - 1                         (reescrita de >= p)      0.000000      0.000000      0.000000      0.000000      0.000000
+T5  if val <= p                            (sentido invertido)      0.964179      0.921177      0.881493      0.836202      0.883698
+T6  if val >= 2*p                                                   0.875522      0.836418      0.750000      0.738955      0.671443
+T7  if val == p                            (igualdade)              0.403731      0.550448      0.526915      0.531393      0.567297
+C1  carry = 1                              (sugerido em T-064)      0.000000      0.000000      0.000000      0.000000      0.000000
+C2  carry = 0                              (contador morto)         0.643284      0.373284      0.182587      0.183300      0.050166
+C3  carry = val % p                                                 0.643284      0.276302      0.158375      0.208955      0.095041
+C4  carry = val // p + 1                                            0.875522      0.376020      0.168325      0.173085      0.045605
+C5  carry = val                                                     0.875522      0.836418      0.750000      0.738955      0.671443
+C6  carry = p                                                       0.875522      0.836418      0.750000      0.738955      0.671443
+C7  else: carry = 1                        (ramo else)              1.000000      1.000000      1.000000      1.000000      1.000000
+C8  else: carry = val                      (ramo else)              1.000000      1.000000      1.000000      1.000000      1.000000
+S1  x //= p + 1                                                     0.787430      0.664212      0.538955      0.463234      0.197380
+S2  y //= p + 1                                                     0.787430      0.664212      0.538955      0.463234      0.197380
+S3  x //= p * p                                                     0.786036      0.651393      0.495937      0.476882      0.381990
+S4  y //= p * p                                                     0.786036      0.651393      0.495937      0.476882      0.381990
+S5  x //= p - 1  (p=2 vira x//1: nao termina)                       0.996683      0.738955      0.539320      0.498292      0.219818
+
+# detalhe: divergencias absolutas | saidas distintas | pares nao-terminantes
+W1  while x>0 or y>0                       (perde termo do carry) div=0,0,0,0,0 dist=9,6,4,4,3 nterm=0,0,0,0,0
+W2  while (x>0 and y>0) or carry>0         (or vira and)       div=0,0,0,0,0 dist=9,6,4,4,3 nterm=0,0,0,0,0
+W3  while x>0 or y>0 or carry>1            (limiar do carry)   div=0,0,0,0,0 dist=9,6,4,4,3 nterm=0,0,0,0,0
+W4  while x>1 or y>0 or carry>0            (limiar de x)       div=0,0,0,0,0 dist=9,6,4,4,3 nterm=0,0,0,0,0
+W5  while x>0 or (y>0 and carry>0)         (reagrupamento)     div=0,0,0,0,0 dist=9,6,4,4,3 nterm=0,0,0,0,0
+V1  val = rx + ry                          (perde carry de entrada) div=38790,22509,11010,11053,3025 dist=8,6,4,4,3 nterm=0,0,0,0,0
+V2  val = rx + carry                       (perde ry)          div=52794,50436,45225,44559,40488 dist=1,1,1,1,1 nterm=0,0,0,0,0
+V3  val = ry + carry                       (perde rx)          div=52794,50436,45225,44559,40488 dist=1,1,1,1,1 nterm=0,0,0,0,0
+V4  val = rx - ry + carry                  (sinal de ry)       div=52794,50436,45225,44559,40488 dist=1,1,1,1,1 nterm=0,0,0,0,0
+V5  val = rx + ry - carry                  (sinal do carry)    div=42587,30861,15418,14569,5775 dist=5,5,4,3,3 nterm=0,0,0,0,0
+V6  val = rx * ry + carry                  (operador)          div=52794,42485,16982,22564,21958 dist=1,6,4,4,3 nterm=0,0,0,0,0
+V7  val = rx + ry + carry + 1              (off-by-one +)      div=60300,48675,30250,27398,11220 dist=0,7,4,4,3 nterm=60300,0,0,0,0
+V8  val = rx + ry + carry - 1              (off-by-one -)      div=52794,42485,27442,26659,10725 dist=1,6,4,4,3 nterm=0,0,0,0,0
+T1  if val > p                             (mutante de T-062)  div=52794,42485,27442,26659,10725 dist=1,6,4,4,3 nterm=0,0,0,0,0
+T2  if val >= p - 1                                            div=60300,47190,30100,27293,11220 dist=9,6,4,4,3 nterm=0,0,0,0,0
+T3  if val >= p + 1                                            div=52794,42485,27442,26659,10725 dist=1,6,4,4,3 nterm=0,0,0,0,0
+T4  if val > p - 1                         (reescrita de >= p) div=0,0,0,0,0 dist=9,6,4,4,3 nterm=0,0,0,0,0
+T5  if val <= p                            (sentido invertido) div=58140,55547,53154,50423,53287 dist=6,6,5,4,4 nterm=0,0,0,0,0
+T6  if val >= 2*p                                              div=52794,50436,45225,44559,40488 dist=1,1,1,1,1 nterm=0,0,0,0,0
+T7  if val == p                            (igualdade)         div=24345,33192,31773,32043,34208 dist=9,6,4,4,3 nterm=0,0,0,0,0
+C1  carry = 1                              (sugerido em T-064) div=0,0,0,0,0 dist=9,6,4,4,3 nterm=0,0,0,0,0
+C2  carry = 0                              (contador morto)    div=38790,22509,11010,11053,3025 dist=8,6,4,4,3 nterm=0,0,0,0,0
+C3  carry = val % p                                            div=38790,16661,9550,12600,5731 dist=8,6,5,4,4 nterm=0,0,0,0,0
+C4  carry = val // p + 1                                       div=52794,22674,10150,10437,2750 dist=1,7,4,4,3 nterm=52794,0,0,0,0
+C5  carry = val                                                div=52794,50436,45225,44559,40488 dist=1,1,1,1,1 nterm=52794,50436,45225,44559,40488
+C6  carry = p                                                  div=52794,50436,45225,44559,40488 dist=1,1,1,1,1 nterm=52794,50436,45225,44559,40488
+C7  else: carry = 1                        (ramo else)         div=60300,60300,60300,60300,60300 dist=0,0,0,0,0 nterm=60300,60300,60300,60300,60300
+C8  else: carry = val                      (ramo else)         div=60300,60300,60300,60300,60300 dist=0,0,0,0,0 nterm=60300,60300,60300,60300,60300
+S1  x //= p + 1                                                div=47482,40052,32499,27933,11902 dist=9,6,4,4,3 nterm=0,0,0,0,0
+S2  y //= p + 1                                                div=47482,40052,32499,27933,11902 dist=9,6,4,4,3 nterm=0,0,0,0,0
+S3  x //= p * p                                                div=47398,39279,29905,28756,23034 dist=9,6,4,4,3 nterm=0,0,0,0,0
+S4  y //= p * p                                                div=47398,39279,29905,28756,23034 dist=9,6,4,4,3 nterm=0,0,0,0,0
+S5  x //= p - 1  (p=2 vira x//1: nao termina)                  div=60100,44559,32521,30047,13255 dist=1,9,5,4,3 nterm=60100,0,0,0,0
+
+# veredito da sonda contra o criterio de morte de T-083
+# apto-literal    : taxa < 1% nos CINCO primos (letra do criterio; taxa 0 passa)
+# apto-detectavel : 0 < taxa < 1% nos CINCO primos (leitura conservadora)
+apto-literal    (7): W1  while x>0 or y>0                       (perde termo do carry); W2  while (x>0 and y>0) or carry>0         (or vira and); W3  while x>0 or y>0 or carry>1            (limiar do carry); W4  while x>1 or y>0 or carry>0            (limiar de x); W5  while x>0 or (y>0 and carry>0)         (reagrupamento); T4  if val > p - 1                         (reescrita de >= p); C1  carry = 1                              (sugerido em T-064)
+apto-detectavel (0): NENHUM
+
+# piso: menor taxa MAXIMA entre os que acusam nos cinco primos (5 primeiros)
+#   T7  if val == p                            (igualdade)         max=0.567297  taxas=[0.403731, 0.550448, 0.526915, 0.531393, 0.567297]
+#   V1  val = rx + ry                          (perde carry de entrada) max=0.643284  taxas=[0.643284, 0.373284, 0.182587, 0.1833, 0.050166]
+#   C2  carry = 0                              (contador morto)    max=0.643284  taxas=[0.643284, 0.373284, 0.182587, 0.1833, 0.050166]
+#   C3  carry = val % p                                            max=0.643284  taxas=[0.643284, 0.276302, 0.158375, 0.208955, 0.095041]
+#   V5  val = rx + ry - carry                  (sinal do carry)    max=0.706252  taxas=[0.706252, 0.511791, 0.255688, 0.241609, 0.095771]
+# equivalentes (taxa 0 nos cinco primos, 7): W1  while x>0 or y>0                       (perde termo do carry); W2  while (x>0 and y>0) or carry>0         (or vira and); W3  while x>0 or y>0 or carry>1            (limiar do carry); W4  while x>1 or y>0 or carry>0            (limiar de x); W5  while x>0 or (y>0 and carry>0)         (reagrupamento); T4  if val > p - 1                         (reescrita de >= p); C1  carry = 1                              (sugerido em T-064)
+
+# tempo total 61.1 s

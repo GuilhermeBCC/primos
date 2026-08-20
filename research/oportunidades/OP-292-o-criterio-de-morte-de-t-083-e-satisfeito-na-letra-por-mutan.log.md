@@ -1,0 +1,20 @@
+---
+id: research.historico.oportunidades-op-292-o-criterio-de-morte-de-t-083-e-satisfeito-na-letra-por-mutan
+tipo_documento: operacao.historico_arquivo
+estado_documental: ativo
+autoria: Guilherme Farias Lima
+alvo: research/oportunidades/OP-292-o-criterio-de-morte-de-t-083-e-satisfeito-na-letra-por-mutan.md
+criado_em: 2026-08-20
+atualizado_em: 2026-08-20
+---
+
+# Histórico — OP-292-o-criterio-de-morte-de-t-083-e-satisfeito-na-letra-por-mutan.md
+
+Append-only. Protocolo: `research/governanca/protocolos/historico-de-arquivo.md`.
+
+## Entradas
+
+| # | data | papel | origem | tipo_mudanca | motivo | digest_depois |
+|--:|------|-------|--------|--------------|--------|---------------|
+| 1 | 2026-08-20 | sistema | T-083 (montagem) | criacao | achado em T-083 (montagem): o criterio de morte de T-083 e satisfeito na letra por mutante equivalente: dos 49 mutantes de uma edicao medidos na montagem, 10 tem taxa exatamente 0 nos cinco primos e portanto abaixo de 1%, e nenhum com taxa > 0 fica abaixo de 1% nos cinco (piso medido: max 0,404 em p=2 por if val == p) | 05c02b86651c |
+| 2 | 2026-08-20 | montador-contexto | T-083 (montagem) | correcao | corpo preenchido na mesma rodada da criacao: tabela dos 10 mutantes equivalentes com a marca de quais sao triviais, tabela do piso entre os que acusam, causa estrutural em p=2, custo medido, criterio de morte da tarefa derivada, e busca de duplicata refeita com os greps realmente rodados (a primeira versao da secao declarava 9 e 3 arquivos sem ter rodado os comandos; os numeros corretos sao 254 e 21, e a correcao esta declarada no proprio documento) | a2a93017f5d6 |

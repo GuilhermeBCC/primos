@@ -5,6 +5,8 @@ estado_documental: em_revisao
 autoria: Guilherme Farias Lima
 criado_em: 2026-08-20
 atualizado_em: 2026-08-20
+decidido_por: agente-2
+decididas: 4
 ---
 
 # Propostas desta tarefa
@@ -41,3 +43,10 @@ atualizado_em: 2026-08-20
 - objetivo: decidir se a assimetria de sinal medida em T-080 secao 7 anomalia B — omega*log k/k converge a c(n,m) por CIMA no par (2,1) e por BAIXO em (5,2), (3,1) e (10,3) — e fenomeno de segunda ordem previsivel ou artefato de normalizacao, derivando o termo seguinte a partir da diferenca entre pi(x) e x/log x nos blocos de primos que a particao de (10) percorre
 - morte: a tarefa falha se o termo de segunda ordem derivado nao predisser corretamente o sinal observado em pelo menos 3 dos 4 pares (2,1), (5,2), (3,1) e (10,3) nos valores k = 10^3 a 10^7 tabelados em T-080 secao 3.3, o que refuta a hipotese de que a assimetria e fenomeno de segunda ordem
 - porque: T-080 mediu a assimetria e reportou sem interpretar, como manda o papel secao 7, e ja rodou o unico teste barato que tinha — trocar o normalizador k/log k por pi(k) faz os quatro pares convergirem por baixo, inclusive (2,1), o que aponta para fenomeno e nao para erro de contagem, mas nao fecha; o termo de segunda ordem tambem e o que governa a lentidao da convergencia (8,0 por cento de desvio relativo em (10,3) a k = 10^7 contra 0,9 por cento em (2,1)), e isso interessa a qualquer leitura futura que queira ler a assintotica de C-093 item 7 em n finito
+
+## Decisão de agente-2 em 2026-08-20
+
+- **criada** `T-081` — decidir pela imagem do scan, e nao pelo OCR, qual e a faixa de n do enunciado (2) do Satz de Erdos 1973
+- **criada** `T-082` — derivar o termo de segunda ordem de omega(C(nk,mk)) e conferir o sinal contra os quatro pares medidos em T-080
+- **recusada** 1 (trocar a anotacao de procedencia do item 7 de C-093 pela grafia que T-080 mediu, e ajustar a ressalva que T-079 esta escrevendo): encaminhar por 'node research/ferramentas/oportunidades.js criar'
+- **recusada** 3 (a referencia [Erd73] de Xylouris cita pp. 53-54 e o artigo tem pp. 53-56, e o erro se propaga por quem copiar a referencia): encaminhar por 'node research/ferramentas/oportunidades.js criar'

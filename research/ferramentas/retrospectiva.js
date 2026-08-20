@@ -404,12 +404,34 @@ function achados(m) {
   // Gargalo nao e "tarefa demorada": e trabalho parado no MESMO estado, que a fila enxerga e
   // ninguem move. A distincao importa porque tarefa longa pode ser tarefa difícil, e tarefa
   // parada e sempre defeito de fluxo — de formulacao, de autoridade ou de falta de ator.
+  //
+  // Ate T-073 estas eram UMA condicao so: `vazao.gargalo` era lido dentro do `if` de
+  // `presas`, e o unico texto que o citava era o de 'fila-parada'. As duas grandezas, porem,
+  // olham populacoes DISJUNTAS (OP-223): `paradas` ve so tarefa viva, no estado ATUAL, com o
+  // tempo aberto desde o ultimo evento; `espera_por_estado` ve TODA tarefa, em intervalos
+  // fechados. Encadea-las fazia a segunda depender do portao da primeira, e o portao
+  // `horasParadaViva` (72h) nunca foi cruzado de 12 a 19/ago (OP-224): o gargalo ficava
+  // INERTE, nao apenas silencioso. Agora sao dois achados com gatilhos proprios.
   const presas = (m.vazao?.paradas || []).filter((p) => p.horas >= LIMIARES.horasParadaViva);
   if (presas.length >= LIMIARES.tarefasParadas) {
-    const g = m.vazao?.gargalo;
     saida.push({
       chave: "fila-parada", tipo: "defeito", severidade: "alta", dono: "quem cria a tarefa: planejador ou diretor",
-      texto: `${presas.length} tarefa(s) viva(s) paradas ha mais de ${LIMIARES.horasParadaViva}h no mesmo estado: ${presas.slice(0, 6).map((p) => `${p.id} em '${p.estado}' ha ${p.horas}h`).join(", ")}. O estado que mais acumula espera e '${g?.estado}' com ${g?.horas}h somadas em ${g?.passagens} passagens. Tarefa parada nao e tarefa dificil: e fila que nao anda, e a causa esta em quem formulou ou em falta de ator com autoridade.`,
+      texto: `${presas.length} tarefa(s) viva(s) paradas ha mais de ${LIMIARES.horasParadaViva}h no mesmo estado: ${presas.slice(0, 6).map((p) => `${p.id} em '${p.estado}' ha ${p.horas}h`).join(", ")}. Tarefa parada nao e tarefa dificil: e fila que nao anda, e a causa esta em quem formulou ou em falta de ator com autoridade.`,
+    });
+  }
+  // Gargalo por estado, com gatilho proprio. O gatilho e a EXISTENCIA da medida, e nao um
+  // limiar numerico: qual grandeza pesar (soma vitalicia x espera media) e onde cortar e o
+  // objeto declarado de T-072, e escolher aqui seria decidir por ela. Por isso severidade
+  // `baixa`, que fica FORA de EMITEM ({alta, media}): este achado NOMEIA o estado na
+  // projecao e nao abre oportunidade. Os dois numeros vao juntos e rotulados porque medem
+  // coisas diferentes — `horas` e soma vitalicia absoluta sobre todas as passagens, e
+  // `media_horas` e essa soma dividida pelas passagens, cumulativa e amortecida por
+  // construcao, e nao taxa recente (OP-225).
+  const g = m.vazao?.gargalo;
+  if (g && g.passagens > 0) {
+    saida.push({
+      chave: "gargalo-por-estado", tipo: "registro", severidade: "baixa", dono: "quem cria a tarefa: planejador ou diretor",
+      texto: `O estado que mais acumula espera e '${g.estado}': ${g.horas}h somadas em ${g.passagens} passagens, media cumulativa de ${g.media_horas}h por passagem. A soma e vitalicia e cobre toda tarefa que ja passou pelo estado, viva ou terminal, e nao so as que estao paradas agora; a media e amortecida por construcao e nao e taxa recente. Este achado e registro, nao veredito: o limiar que decidiria se '${g.estado}' e defeito ainda nao existe.`,
     });
   }
   if (m.oportunidades.para_lab) {

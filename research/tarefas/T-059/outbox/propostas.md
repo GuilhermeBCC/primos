@@ -5,6 +5,8 @@ estado_documental: em_revisao
 autoria: Guilherme Farias Lima
 criado_em: 2026-08-20
 atualizado_em: 2026-08-20
+decidido_por: agente-3
+decididas: 5
 ---
 
 # Propostas desta tarefa
@@ -46,3 +48,11 @@ corrigir na criacao.
 - objetivo: decidir se a atribuicao do Teorema 2 a Erdos e verificavel na fonte primaria — Acta Math. Acad. Sci. Hungar. 33 (1979), 71-80, teorema na p. 77, e Arch. Math. 24 (1973), 53-54 — ou se ela permanece apoiada apenas na citacao de terceiro de Xylouris (2007)
 - morte: a tarefa falha se terminar sem PDF obtido de nenhum dos dois E sem lista explicita dos repositorios consultados com data e termo de busca, que e o mesmo negativo mal fundado que fez nascer `OP-082` e o mesmo criterio pre-registrado de T-059
 - porque: T-059 fechou a **precedencia** (documento publico datado de 2007 com enunciado e demonstracao escrita) mas nao a **autoria**, e a diferenca importa para a anotacao: "atribuido a Erdos por Xylouris, fonte primaria nao verificada" e o que se pode escrever hoje, e "teorema de Erdos (1979)" nao e; `prova-contexto.md` registra que nenhuma copia aberta dos dois foi localizada em 2026-08-20, o que e limite de uma varredura e nao resultado — a tarefa so vale se a montagem dela puder tentar vias que a de T-059 nao tentou (biblioteca institucional, EuDML, Zentralblatt, os Collected Papers de Erdos)
+
+## Decisão de agente-3 em 2026-08-20
+
+- **criada** `T-079` — registrar a procedencia do item 7 de C-093 como evidencia externa em research/evidencias/externas/, no mesmo formato de MED-C093
+- **criada** `T-080` — obter e ler as duas fontes primarias de Erdos que sustentam a atribuicao do Teorema 2, ou registrar o negativo com rastro
+- **recusada** 1 (MED-C093 e o preprint da Rota 24 escrevem coeficientes diferentes de pi(sqrt 2n) no mesmo modelo de n finito, sem nota de divergencia em nenhum dos dois): encaminhar por 'node research/ferramentas/oportunidades.js criar'
+- **recusada** 2 (T-054 secao 6.2 declara que o 2ln2 do Super-Chebyshev vem de derivacao diferente, e a linha 161 do proprio .tex congelado usa a mesma familia de intervalos da linha 408): encaminhar por 'node research/ferramentas/oportunidades.js criar'
+- **recusada** 4 (OP-144 mede o menor dos dois residuos do modelo de n finito — o bloco de primos grandes carrega 763 vezes mais residuo absoluto em n=1e8): nao selecionada pelo revisor

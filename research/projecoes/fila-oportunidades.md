@@ -12,7 +12,7 @@ atualizado_em: 2026-08-20
 **Gerado por** `node research/ferramentas/oportunidades.js fila`. Não editar à mão:
 divergência entre esta projeção e os documentos é defeito da projeção.
 
-Total: 261.
+Total: 264.
 
 ## Aguardando triagem do planejador
 
@@ -196,6 +196,9 @@ Total: 261.
 | OP-260 | `registro` | aberta | T-077 (revisao critica, agente-3) | 2026-08-20 | [[research/oportunidades/OP-260-31-dos-104-rotulos-de-l-sao-constantes-nas-29-sobreviventes-]] |
 | OP-261 | `defeito` | aberta | T-077 (revisao critica, agente-3) | 2026-08-20 | [[research/oportunidades/OP-261-propor-js-confirmar-resolve-o-root-das-tarefas-contra-o-cwd-]] |
 | OP-262 | `defeito` | aberta | T-077 (revisao critica, agente-3) | 2026-08-20 | [[research/oportunidades/OP-262-projetar-js-le-obsidian-brain-registry-md-e-o-diretorio-obsi]] |
+| OP-263 | `defeito` | aberta | T-059 secao 6.1 (parecer RC-T-059, proposta 1 do executor) | 2026-08-20 | [[research/oportunidades/OP-263-med-c093-secao-3-e-o-preprint-da-rota-24-escrevem-coeficient]] |
+| OP-264 | `defeito` | aberta | T-059 secao 6.3 (parecer RC-T-059, proposta 2 do executor) | 2026-08-20 | [[research/oportunidades/OP-264-t-054-secao-6-2-declara-derivacao-independente-para-o-2ln2-d]] |
+| OP-265 | `defeito` | aberta | T-059 (parecer RC-T-059, achado 2 do revisor-critico) | 2026-08-20 | [[research/oportunidades/OP-265-a-fonte-externa-que-decide-a-precedencia-nao-entra-no-bundle]] |
 
 ## Aceitas
 

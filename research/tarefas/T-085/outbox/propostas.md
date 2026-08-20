@@ -1,0 +1,87 @@
+---
+id: PROP-T-085
+tipo_documento: investigacao.proposta_trabalho
+estado_documental: em_revisao
+autoria: Guilherme Farias Lima
+criado_em: 2026-08-20
+atualizado_em: 2026-08-20
+---
+
+# Propostas desta tarefa
+
+> Escrito pelo executor, criado pelo revisor. Nada aqui existe na fila ate ser
+> confirmado — propor e barato de proposito; admitir e de outro ator.
+
+> Nota ao revisor que for confirmar: `OP-291` mede que `propor.js confirmar` manda encaminhar
+> proposta de oportunidade por `oportunidades.js criar`, mas este arquivo nao tem campo
+> `classe` e a ferramenta recusa `--tipo defeito` sem `--classe`. Por isso a classe que eu
+> mediria vai escrita dentro do `porque` de cada proposta de defeito, para que ela seja
+> escolhida por quem mediu e nao por quem admite. Sugiro tambem `--papel-alvo`, porque sem
+> declaracao a rota so alcanca por nome de artefato.
+
+### oportunidade: o documento base atribui o detrend linear a dois arquivos e o numero a um so
+- tipo: defeito
+- porque: medido em `T-085` com `outbox/codigo/medicao.js` secao 5 sobre
+  `resultados_m2_ec_2026-05-16.md` (`sha256 26ed0e49`): a varredura de `/detrend/i` devolve 7
+  linhas; `:40` escreve "O detrending linear (m2_ec_fast.cpp) subtraiu mu*pi(X)" e a coluna
+  "Detrend usado" de `:47` diz "Linear (mu*pi)" na linha de `m2_ec_fast`, enquanto `:67`
+  descreve `m2_ec_detrended.cpp` como "versao com detrend linear". Duas atribuicoes do mesmo
+  papel a arquivos diferentes, e so a de `m2_ec_fast.cpp` carrega numero (50.8M, theta=0.894).
+  O ganho: quem for reproduzir o 0.894 hoje tem dois candidatos e nenhuma regra para escolher.
+  O que se perde ao nao fazer: o proximo leitor repete o cruzamento que `T-084` e `T-085` ja
+  fizeram, que e exatamente o custo que `OP-027` mediu. Classe que eu mediria:
+  `divergencia-nao-comparada`. Papel-alvo sugerido: `agente-cientifico`.
+
+### oportunidade: o corpus da duas escalas incompativeis para m2_ec_detrended.cpp, 10M e 664K
+- tipo: defeito
+- porque: medido em `T-085`, secao 4 de `outbox/tabelas/saida_medicao.txt`, sobre bytes
+  congelados: `LOG_PESQUISA.md:34` diz "`m2_ec_detrended.cpp` (10M primos)" com theta_EC ~ 0.96,
+  e `resultados_m2_ec_2026-05-14.md:54` diz "`m2_ec_detrended.cpp` (26s, 664K primos)" — fator
+  ~15 entre as duas. Este e o unico dos quatro itens de `:64-68` cujo numero so existe fora do
+  documento base, e as duas fontes externas discordam de qual e o numero. O ganho: fechar a
+  unica atribuicao que a leitura de corpus concede a `:67`. O que se perde ao nao fazer: `:67`
+  fica com proveniencia que depende de qual documento externo se acredita. Classe que eu
+  mediria: `divergencia-nao-comparada`. Papel-alvo sugerido: `agente-cientifico`.
+
+### oportunidade: varredura de vocabulario por token unico produz falso positivo em teste de natureza documental
+- tipo: registro
+- porque: medido dentro de `T-085`, e o achado vale fora dela. A primeira execucao de
+  `outbox/codigo/medicao.js` disparou a clausula de morte 2 porque o padrao `/referencia/i`
+  casou com "resultado de referencia" em `:65` — locucao que predica o resultado de um
+  programa, nao a natureza da lista. A tarefa teria morrido por uma clausula que o documento
+  nao satisfaz. O padrao que funcionou tem duas condicoes: o token nao pode estar dentro de
+  locucao de producao, e a linha tem de predicar a lista ou a secao. O ganho: e o simetrico
+  exato de `OP-074`, `OP-093` e `OP-253`, que mediram tres vezes o negativo falso de lista de
+  grafias — o positivo falso de token solto ainda nao esta enfileirado, e as duas correcoes se
+  cancelam se aplicadas sem a outra. O que se perde ao nao fazer: o proximo teste de natureza
+  documental escolhe entre dois defeitos ja medidos sem saber que sao dois.
+  Papel-alvo sugerido: `montador-contexto`.
+
+### tarefa: decidir se m2_ec_fast.cpp e m2_ec_detrended.cpp implementam o mesmo detrend, por leitura dos dois fontes
+- objetivo: medir, nos dois fontes congelados, se ambos subtraem `mu*pi(X)` e sob que teto de
+  `p`, para decidir se `:40` e `:67` descrevem duas implementacoes reais do mesmo detrend ou se
+  uma das duas linhas erra o nome do programa
+- morte: morre se apenas um dos dois fontes contiver subtracao de drift, o que torna a questao
+  um erro de nome e nao uma duplicacao de papel; morre tambem se os dois tetos `MAX_P` forem
+  iguais, o que remove a hipotese de serem runs de escalas diferentes; morre ainda se qualquer
+  um dos dois fontes nao compilar o suficiente para que a rotina de detrend seja localizavel
+  por leitura, caso em que a pergunta precisa de execucao e nao de leitura
+- porque: e o teste que `T-085` secao 5.1 nomeou e explicitamente **nao** rodou, por ser outra
+  pergunta. `T-085` mediu que o documento atribui o papel a dois arquivos e o numero a um; qual
+  dos dois de fato detrenda e uma pergunta sobre os fontes, nao sobre a lista. Os dois `.cpp`
+  ja estao congelados no bundle de `T-085`, com `MAX_P = 1000000000LL` (`L131`) e
+  `MAX_P = 10000000` (`L98`) segundo o briefing daquela montagem — constantes que esta tarefa
+  deve reconferir por leitura direta, e nao herdar
+
+### tarefa: medir se as demais listas de "Arquivos" do corpus legado tem a mesma mistura de proveniencia e parentesco
+- objetivo: aplicar o cruzamento escala x quantidade de `T-085` a toda lista de arquivos do
+  corpus legado, e medir em quantas delas ao menos um item fica sem numero atribuivel
+- morte: morre se todas as listas do corpus forem homogeneas — todos os itens com numero, ou
+  nenhum —, o que tornaria `:64-68` um caso isolado e nao um padrao; morre tambem se houver
+  menos de tres listas de arquivos no corpus, amostra insuficiente para distinguir padrao de
+  coincidencia
+- porque: `T-085` mediu que `:64-68` mistura dois regimes sem distingui-los, e que a mistura
+  faz um leitor atribuir a `hecke_ap.js` participacao na producao de theta=0.894 que nenhuma
+  fonte afirma. Se o padrao se repetir, a correcao e de forma de documento e nao de um
+  documento; se nao se repetir, `:64-68` e um caso e `OP-151` fecha com ele. As duas saidas sao
+  acionaveis, e hoje nao se sabe qual e

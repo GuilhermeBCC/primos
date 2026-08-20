@@ -1,0 +1,238 @@
+==============================================================================
+T-085 — medicao: a lista de ## Arquivos Tecnicos (:64-68) e proveniencia
+       ou bibliografia?   ator: agente-2
+==============================================================================
+
+## 0. Verificacao de ancoras (papel secao 3) — antes de qualquer resultado
+
+  [OK ] legacy/brain/pesquisas/primos_curva_eliptica/resultados/resultados_m2_ec_2026-05-16.md
+         sha256 esperado 26ed0e49ac92aa1729288bbd3170e08abdc93c188f5ec87a511ca18715a4d2ae
+         sha256 obtido   26ed0e49ac92aa1729288bbd3170e08abdc93c188f5ec87a511ca18715a4d2ae
+         bytes  esperado 3038 / obtido 3038
+         fonte do esperado: bundle/prova-contexto.md, entidade PSQ-RESULTADOS-M2-EC-2026-05-16
+  [OK ] legacy/labs/curvas_elipticas_schoof/resultados/resultados_m2_ec_2026-05-16.md
+         sha256 esperado 18b482a770cd46e2437b86bd7e0e29bc404da3ba1dac13847fd92bc4c7a54797
+         sha256 obtido   18b482a770cd46e2437b86bd7e0e29bc404da3ba1dac13847fd92bc4c7a54797
+         bytes  esperado 3007 / obtido 3007
+         fonte do esperado: recomputado nesta execucao; a copia de labs/ nao tem entidade em propriedade.md
+
+  [OK ] autoritativo :64 e o cabecalho da lista
+         linha lida: "## Arquivos Técnicos"
+  [OK ] autoritativo :65 e item de m2_ec_fast.cpp
+         linha lida: "- [[m2_ec_fast.cpp]] — resultado de referência (50.8M primos, θ=0.894)"
+  [OK ] autoritativo :66 e item de m2_ec_psiE.cpp
+         linha lida: "- [[m2_ec_psiE.cpp]] — experimento com Σa_p·logp (mostra θ=1.5)"
+  [OK ] autoritativo :67 e item de m2_ec_detrended.cpp
+         linha lida: "- [[m2_ec_detrended.cpp]] — versão com detrend linear"
+  [OK ] autoritativo :68 e item de hecke_ap.js
+         linha lida: "- [[hecke_ap.js]] — fórmula algébrica 4p = L² + 27M² (Motor V9)"
+  [OK ] labs :63 e o cabecalho (deslocamento de 1 declarado no briefing)
+         linha lida: "## Arquivos Técnicos"
+
+  VEREDITO DAS ANCORAS: todas conferem
+
+==============================================================================
+## 1. Clausula de morte 2 — o documento declara natureza bibliografica?
+==============================================================================
+
+  varredura AMPLA, vocabulario bibliografico: 1 ocorrencia(s)
+    :65  /refer[eê]ncia/i  ->  "- [[m2_ec_fast.cpp]] — resultado de referência (50.8M primos, θ=0.894)"
+
+  varredura AMPLA, vocabulario de producao: 4 ocorrencia(s)
+    :64  /arquivos?\s+t[eé]cnicos/i  ->  "## Arquivos Técnicos"
+    :65  /resultado\s+de\s+refer[eê]ncia/i  ->  "- [[m2_ec_fast.cpp]] — resultado de referência (50.8M primos, θ=0.894)"
+    :66  /experimento\s+com/i  ->  "- [[m2_ec_psiE.cpp]] — experimento com Σa_p·logp (mostra θ=1.5)"
+    :67  /vers[aã]o\s+com/i  ->  "- [[m2_ec_detrended.cpp]] — versão com detrend linear"
+
+  Teste ESTRITO — cada candidato amplo, contra as duas condicoes:
+    :65  DESCARTADO
+         linha: "- [[m2_ec_fast.cpp]] — resultado de referência (50.8M primos, θ=0.894)"
+         dentro de locucao de producao? SIM  /resultado\s+de\s+refer[eê]ncia/i
+         predica a lista/secao?          NAO
+
+  candidatos amplos: 1   declaracoes que sobrevivem ao estrito: 0
+  clausula de morte 2 dispara? NAO
+  (a clausula manda morrer se o documento DECLARAR que a lista e bibliografica;
+   a varredura ampla sozinha dispararia, e disparar por ela seria falso positivo)
+
+==============================================================================
+## 2. Clausula de morte 3 — os dois arquivos-gatilho seguem citados em :64-68?
+==============================================================================
+
+  hecke_ap.js: PRESENTE no bloco :64-68
+  m2_ec_detrended.cpp: PRESENTE no bloco :64-68
+
+  clausula de morte 3 dispara? NAO
+
+==============================================================================
+## 3. Cruzamento escala x quantidade DENTRO do documento autoritativo
+     (leitura 1 do escopo, a literal do criterio de morte: 'no documento')
+==============================================================================
+
+### :65  m2_ec_fast.cpp
+    item verbatim: "- [[m2_ec_fast.cpp]] — resultado de referência (50.8M primos, θ=0.894)"
+    mencoes ao nome no documento inteiro: 4
+      :40  "O detrending linear (m2_ec_fast.cpp) subtraiu μ·π(X) onde μ = drift médio,"
+             escala:     (nenhuma)
+             quantidade: (nenhuma)
+      :47  "| m2_ec_fast (Σa_p/√p, 50.8M) | 1.10 | **0.894** | Linear (μ·π) |"
+             escala:     50.8M [contagem de primos (M)]
+             quantidade: 1.10 [decimal solto]; 0.894 [decimal solto]
+      :50  "**Veredicto**: O melhor resultado é **θ_detrended = 0.894** do m2_ec_fast.cpp."
+             escala:     (nenhuma)
+             quantidade: θ_detrended = 0.894 [theta]; 0.894 [decimal solto]
+      :65  "- [[m2_ec_fast.cpp]] — resultado de referência (50.8M primos, θ=0.894)"
+             escala:     50.8M [contagem de primos (M)]
+             quantidade: θ=0.894 [theta]; 0.894 [decimal solto]
+    TOTAL escala=2  quantidade=6
+    numero atribuivel (par escala x quantidade na mesma mencao)? SIM
+    numero atribuivel (criterio frouxo: qualquer um dos dois)?   SIM
+
+### :66  m2_ec_psiE.cpp
+    item verbatim: "- [[m2_ec_psiE.cpp]] — experimento com Σa_p·logp (mostra θ=1.5)"
+    mencoes ao nome no documento inteiro: 2
+      :48  "| m2_ec_psiE (Σa_p·logp, 5.7M) | 1.50 | N/A | Nenhum |"
+             escala:     5.7M [contagem de primos (M)]
+             quantidade: 1.50 [decimal solto]
+      :66  "- [[m2_ec_psiE.cpp]] — experimento com Σa_p·logp (mostra θ=1.5)"
+             escala:     (nenhuma)
+             quantidade: θ=1.5 [theta]
+    TOTAL escala=1  quantidade=2
+    numero atribuivel (par escala x quantidade na mesma mencao)? SIM
+    numero atribuivel (criterio frouxo: qualquer um dos dois)?   SIM
+
+### :67  m2_ec_detrended.cpp
+    item verbatim: "- [[m2_ec_detrended.cpp]] — versão com detrend linear"
+    mencoes ao nome no documento inteiro: 1
+      :67  "- [[m2_ec_detrended.cpp]] — versão com detrend linear"
+             escala:     (nenhuma)
+             quantidade: (nenhuma)
+    TOTAL escala=0  quantidade=0
+    numero atribuivel (par escala x quantidade na mesma mencao)? NAO
+    numero atribuivel (criterio frouxo: qualquer um dos dois)?   NAO
+
+### :68  hecke_ap.js
+    item verbatim: "- [[hecke_ap.js]] — fórmula algébrica 4p = L² + 27M² (Motor V9)"
+    mencoes ao nome no documento inteiro: 1
+      :68  "- [[hecke_ap.js]] — fórmula algébrica 4p = L² + 27M² (Motor V9)"
+             escala:     (nenhuma)
+             quantidade: (nenhuma)
+    TOTAL escala=0  quantidade=0
+    numero atribuivel (par escala x quantidade na mesma mencao)? NAO
+    numero atribuivel (criterio frouxo: qualquer um dos dois)?   NAO
+
+==============================================================================
+## 4. Mesmo cruzamento NO CORPUS legado (leitura 2 do escopo — Conflito 3)
+==============================================================================
+
+     documentos varridos: 6
+       - legacy/brain/pesquisas/primos_curva_eliptica/LOG_PESQUISA.md  sha256 f65578820a015a75...
+       - legacy/brain/pesquisas/primos_curva_eliptica/RESUMO.md  sha256 6fef54fa1efe7ceb...
+       - legacy/brain/pesquisas/primos_curva_eliptica/PREPRINT_SCHOOF_M2.md  sha256 1cb0139d06fa6aad...
+       - legacy/brain/pesquisas/primos_curva_eliptica/resultados/resultados_m2_ec_2026-05-14.md  sha256 3bcd27e773f61a61...
+       - legacy/brain/fronteiras/F-02_curvas_elipticas.md  sha256 9dc44baf573f0e3f...
+       - legacy/brain/REGISTRY.md  sha256 6b62cde389b477e9...
+
+### m2_ec_fast.cpp — fora do documento base
+      legacy/brain/pesquisas/primos_curva_eliptica/LOG_PESQUISA.md:35
+        "3. `m2_ec_fast.cpp` (50.8M primos, 37 minutos de run): Usou Cornacchia O(log p) para fatorar $p$ e rastreamento exato de $\\pi(X)$ para detrending preciso."
+        escala: 50.8M; 37 minutos   quantidade: (nenhuma)
+      legacy/brain/pesquisas/primos_curva_eliptica/resultados/resultados_m2_ec_2026-05-14.md:55
+        "- ✅ `m2_ec_fast.cpp` (**37 min, 50.8M primos, Cornacchia + segmented sieve**)"
+        escala: 50.8M; 37 min   quantidade: (nenhuma)
+    TOTAL mencoes=2 escala=4 quantidade=0
+
+### m2_ec_psiE.cpp — fora do documento base
+    TOTAL mencoes=0 escala=0 quantidade=0
+
+### m2_ec_detrended.cpp — fora do documento base
+      legacy/brain/pesquisas/primos_curva_eliptica/LOG_PESQUISA.md:34
+        "2. `m2_ec_detrended.cpp` (10M primos): Subtração linear do drift resultou em $\\theta_{EC} \\approx 0.96$. Escala insuficiente e detrending impreciso ($\\pi(X) \\approx X/\\ln"
+        escala: 10M   quantidade: 0.96
+      legacy/brain/pesquisas/primos_curva_eliptica/resultados/resultados_m2_ec_2026-05-14.md:54
+        "- ✅ `m2_ec_detrended.cpp` (26s, 664K primos)"
+        escala: 664K; 26s   quantidade: (nenhuma)
+    TOTAL mencoes=2 escala=3 quantidade=1
+
+### hecke_ap.js — fora do documento base
+      legacy/brain/pesquisas/primos_curva_eliptica/RESUMO.md:33
+        "**8 arquivos** + artigo/ + schoof.js (460 linhas) + hecke_ap.js + schoof_audit.js"
+        escala: (nenhuma)   quantidade: (nenhuma)
+      legacy/brain/pesquisas/primos_curva_eliptica/RESUMO.md:55
+        "- `hecke_ap.js` — eigenvalues de Hecke"
+        escala: (nenhuma)   quantidade: (nenhuma)
+    TOTAL mencoes=2 escala=0 quantidade=0
+
+==============================================================================
+## 5. Anomalia dirigida — quem o documento diz que fez o detrend linear?
+==============================================================================
+
+  :30  "- Observado: θ ≈ 0.918 (raw), 0.894 (detrended)"
+        arquivos nomeados nesta linha: (nenhum)
+  :40  "O detrending linear (m2_ec_fast.cpp) subtraiu μ·π(X) onde μ = drift médio,"
+        arquivos nomeados nesta linha: m2_ec_fast.cpp
+  :45  "| Método | θ raw | θ detrended | Detrend usado |"
+        arquivos nomeados nesta linha: (nenhum)
+  :50  "**Veredicto**: O melhor resultado é **θ_detrended = 0.894** do m2_ec_fast.cpp."
+        arquivos nomeados nesta linha: m2_ec_fast.cpp
+  :52  "1. Detrending de 2ª ordem: subtrair C·log(X) em vez de μ·π(X)"
+        arquivos nomeados nesta linha: (nenhum)
+  :62  "- Para confirmar GRH: escala 10¹⁰ + detrend logarítmico"
+        arquivos nomeados nesta linha: (nenhum)
+  :67  "- [[m2_ec_detrended.cpp]] — versão com detrend linear"
+        arquivos nomeados nesta linha: m2_ec_detrended.cpp
+
+==============================================================================
+## 6. Clausula de morte 1 — os QUATRO tem numero atribuivel no documento?
+==============================================================================
+
+  arquivo                 | mencoes | escala | quantidade | par? | algum?
+  ------------------------+---------+--------+------------+------+-------
+  m2_ec_fast.cpp          |       4 |      2 |          6 |  SIM |    SIM
+  m2_ec_psiE.cpp          |       2 |      1 |          2 |  SIM |    SIM
+  m2_ec_detrended.cpp     |       1 |      0 |          0 |  NAO |    NAO
+  hecke_ap.js             |       1 |      0 |          0 |  NAO |    NAO
+
+  os quatro tem par escala x quantidade?      NAO
+  os quatro tem ao menos um numero qualquer?  NAO
+  clausula de morte 1 dispara (leitura 'no documento')? NAO
+
+  Mesma conta pela leitura 2 (corpus legado):
+  arquivo                 | mencoes | escala | quantidade | par?
+  ------------------------+---------+--------+------------+-----
+  m2_ec_fast.cpp          |       2 |      4 |          0 |  NAO
+  m2_ec_psiE.cpp          |       0 |      0 |          0 |  NAO
+  m2_ec_detrended.cpp     |       2 |      3 |          1 |  SIM
+  hecke_ap.js             |       2 |      0 |          0 |  NAO
+  clausula de morte 1 dispara (leitura 'no corpus')? NAO
+
+  Uniao das duas leituras — o teste mais generoso possivel para a lista:
+  um arquivo passa se QUALQUER uma das duas leituras lhe da par escala x quantidade.
+  arquivo                 | doc | corpus | uniao
+  ------------------------+-----+--------+------
+  m2_ec_fast.cpp          | SIM |    NAO |   SIM
+  m2_ec_psiE.cpp          | SIM |    NAO |   SIM
+  m2_ec_detrended.cpp     | NAO |    SIM |   SIM
+  hecke_ap.js             | NAO |    NAO |   NAO
+
+  os quatro passam pela uniao? NAO
+  itens sem numero atribuivel sob NENHUMA leitura: hecke_ap.js
+
+  LIMITE DECLARADO desta regra: a atribuicao exige que o numero e o nome do
+  arquivo estejam na MESMA linha. LOG_PESQUISA.md:36 atribui 0.894 ao run de
+  50.8M sem repetir o nome do programa na linha, e por isso nao entra na
+  coluna 'corpus' de m2_ec_fast.cpp. A regra e restritiva de proposito, e a
+  direcao do erro que ela comete e conhecida: subconta atribuicao, nunca
+  sobreconta. Isso importa porque o veredito da tarefa e uma NEGATIVA.
+
+==============================================================================
+## 7. Especie de cada numero produzido por este script
+==============================================================================
+
+  Todos os numeros acima sao CONTAGEM DE OCORRENCIA e SHA256.
+  Nenhum e grandeza estatistica candidata: nao ha theta reajustado,
+  correlacao nem razao estimada. Por isso a dispensa de modelo nulo
+  declarada no briefing continua valendo.
+  Os valores 0.894, 1.10, 1.50, 0.918, 0.96 aparecem CITADOS do corpus
+  congelado, e nao recomputados por este script.
+

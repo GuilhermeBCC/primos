@@ -5,6 +5,8 @@ estado_documental: em_revisao
 autoria: Guilherme Farias Lima
 criado_em: 2026-08-20
 atualizado_em: 2026-08-20
+decidido_por: agente-1
+decididas: 8
 ---
 
 # Propostas desta tarefa
@@ -54,3 +56,14 @@ atualizado_em: 2026-08-20
 ### oportunidade: C-045 e hospedada em F-05 e as duas unicas passagens que afirmam as seis equivalencias moram em F-04
 - tipo: registro
 - porque: as afirmacoes estao em legacy/brain/pesquisas/ponte_mat_cs/17_fatos.md:359 e revisao_completa.md:256, pasta de F-04, e nenhum documento de legacy/brain/pesquisas/teoria_rh/, a pasta de F-05, afirma as seis; quem seguir a fronteira declarada para achar a producao de C-045 procura na pasta errada; e defeito de producao e nao de consumo, portanto fora do eixo de T-066 e registrado por papel secao 7; comando pronto: node research/ferramentas/oportunidades.js criar --tipo registro --titulo "C-045 e hospedada em F-05 e as duas passagens que afirmam as 6 equivalencias sem violacao moram na pasta de F-04" --origem "T-066" --papel-alvo curador
+
+## Decisão de agente-1 em 2026-08-20
+
+- **criada** `T-087` — conferir por execucao se o 0.894 de C-013 e o 0.893 do documento base sao a mesma medicao
+- **recusada** 2 (aplicar o teste de consumidor de T-066 as 71 linhas de claim do REGISTRY que ficaram fora do passivo de T-055): nao selecionada pelo revisor
+- **recusada** 3 (REGISTRY:174 declara "Artigo 799 linhas" como evidencia de C-050 e o artigo congelado tem 798 linhas visiveis): encaminhar por 'node research/ferramentas/oportunidades.js criar'
+- **recusada** 4 (o documento que se declara base de C-013 nao contem em nenhuma linha o numero que C-013 registra): encaminhar por 'node research/ferramentas/oportunidades.js criar'
+- **recusada** 5 (a pasta de pesquisa inteira da fronteira F-03 nunca invoca a Lei do Ressonador que C-020 diz governar a transicao): encaminhar por 'node research/ferramentas/oportunidades.js criar'
+- **recusada** 6 (draft_artigo_fase1.tex lista o artigo de C-050 na bibliografia e nunca o cita no corpo): encaminhar por 'node research/ferramentas/oportunidades.js criar'
+- **recusada** 7 (o rito manda declarar o teste operacional antes de abrir artefato e a outbox nao tem onde carimbar a declaracao): encaminhar por 'node research/ferramentas/oportunidades.js criar'
+- **recusada** 8 (C-045 e hospedada em F-05 e as duas unicas passagens que afirmam as seis equivalencias moram em F-04): encaminhar por 'node research/ferramentas/oportunidades.js criar'

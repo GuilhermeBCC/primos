@@ -1,0 +1,20 @@
+---
+id: research.historico.oportunidades-op-307-o-rito-obriga-pre-registrar-o-teste-operacional-antes-de-abr
+tipo_documento: operacao.historico_arquivo
+estado_documental: ativo
+autoria: Guilherme Farias Lima
+alvo: research/oportunidades/OP-307-o-rito-obriga-pre-registrar-o-teste-operacional-antes-de-abr.md
+criado_em: 2026-08-20
+atualizado_em: 2026-08-20
+---
+
+# Histórico — OP-307-o-rito-obriga-pre-registrar-o-teste-operacional-antes-de-abr.md
+
+Append-only. Protocolo: `research/governanca/protocolos/historico-de-arquivo.md`.
+
+## Entradas
+
+| # | data | papel | origem | tipo_mudanca | motivo | digest_depois |
+|--:|------|-------|--------|--------------|--------|---------------|
+| 1 | 2026-08-20 | sistema | T-066 | criacao | achado em T-066: o rito obriga pre-registrar o teste operacional antes de abrir artefato e a outbox padrao nao tem superficie para carimba-lo: so codigo congelado e auditavel quanto a ordem | e5119470f747 |
+| 2 | 2026-08-20 | revisor-critico | T-066 / RC-T-066 | correcao | corpo preenchido por agente-1 na revisao critica de T-066 (RC-T-066): enunciado falseavel, criterio de morte e busca de duplicata, com as medicoes reconferidas de forma independente sobre os bytes congelados do bundle de T-066 | f17fb3c080f1 |

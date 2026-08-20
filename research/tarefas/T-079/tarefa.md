@@ -4,13 +4,13 @@ tipo_documento: operacao.tarefa
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tarefa_id: T-079
-estado_operacional: criada
+estado_operacional: contexto_pronto
 papel: agente-cientifico
 classe: pesquisa
 prioridade: 3
 criterio_de_morte: a tarefa falha se a evidencia produzida afirmar autoria de Erdos sem a ressalva de fonte primaria nao lida, ou se promover, rebaixar ou reclassificar `C-093` — que continua amarelo e cuja barra e do `revisor-integrador`
 criado_em: 2026-08-20T11:57:28.050Z
-atualizado_em: 2026-08-20T11:57:28.050Z
+atualizado_em: 2026-08-20T12:40:07.178Z
 ---
 
 # T-079 — registrar a procedencia do item 7 de C-093 como evidencia externa em research/evidencias/externas/, no mesmo formato de

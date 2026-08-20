@@ -1,0 +1,71 @@
+[ALVO] orbitas que fecham e nao sao polinomio de grau<=4: 36
+
+[T1_FECHAMENTO_NOS_16_PRIMOS]
+orbitas_que_fecham_nos_16_primos=36 de 36
+distribuicao_de_quantos_primos_fecham={"16":36}
+
+[T2_QUASI_POLINOMIO_POR_CLASSE_p_mod_8]
+classe p=1 mod 8: 17,41,73,89,97,113,137  (7 primos)
+classe p=5 mod 8: 13,29,37,53,61,101,109,149,157  (9 primos)
+quasi_polinomios (predizem fora da amostra nas DUAS classes)=0 de 36
+  orbita_28: p=1mod8 0/2  p=5mod8 0/4  quasi=false
+  orbita_37: p=1mod8 0/2  p=5mod8 0/4  quasi=false
+  orbita_38: p=1mod8 0/2  p=5mod8 0/4  quasi=false
+  orbita_41: p=1mod8 0/2  p=5mod8 0/4  quasi=false
+  orbita_45: p=1mod8 0/2  p=5mod8 0/4  quasi=false
+  orbita_88: p=1mod8 0/2  p=5mod8 0/4  quasi=false
+  orbita_98: p=1mod8 0/2  p=5mod8 0/4  quasi=false
+  orbita_100: p=1mod8 0/2  p=5mod8 0/4  quasi=false
+  orbita_102: p=1mod8 0/2  p=5mod8 0/4  quasi=false
+  orbita_103: p=1mod8 0/2  p=5mod8 0/4  quasi=false
+  orbita_217: p=1mod8 0/2  p=5mod8 0/4  quasi=false
+  orbita_220: p=1mod8 0/2  p=5mod8 0/4  quasi=false
+  orbita_221: p=1mod8 0/2  p=5mod8 0/4  quasi=false
+  orbita_222: p=1mod8 0/2  p=5mod8 0/4  quasi=false
+  orbita_223: p=1mod8 0/2  p=5mod8 0/4  quasi=false
+  orbita_224: p=1mod8 0/2  p=5mod8 0/4  quasi=false
+  orbita_225: p=1mod8 0/2  p=5mod8 0/4  quasi=false
+  orbita_226: p=1mod8 0/2  p=5mod8 0/4  quasi=false
+  orbita_231: p=1mod8 0/2  p=5mod8 0/4  quasi=false
+  orbita_253: p=1mod8 0/2  p=5mod8 0/4  quasi=false
+  orbita_306: p=1mod8 0/2  p=5mod8 0/4  quasi=false
+  orbita_346: p=1mod8 0/2  p=5mod8 0/4  quasi=false
+  orbita_380: p=1mod8 0/2  p=5mod8 0/4  quasi=false
+  orbita_411: p=1mod8 0/2  p=5mod8 0/4  quasi=false
+  orbita_431: p=1mod8 0/2  p=5mod8 0/4  quasi=false
+  orbita_479: p=1mod8 0/2  p=5mod8 0/4  quasi=false
+  orbita_491: p=1mod8 0/2  p=5mod8 0/4  quasi=false
+  orbita_499: p=1mod8 0/2  p=5mod8 0/4  quasi=false
+  orbita_503: p=1mod8 0/2  p=5mod8 0/4  quasi=false
+  orbita_512: p=1mod8 0/2  p=5mod8 0/4  quasi=false
+  orbita_517: p=1mod8 0/2  p=5mod8 0/4  quasi=false
+  orbita_547: p=1mod8 0/2  p=5mod8 0/4  quasi=false
+  orbita_550: p=1mod8 0/2  p=5mod8 0/4  quasi=false
+  orbita_553: p=1mod8 0/2  p=5mod8 0/4  quasi=false
+  orbita_563: p=1mod8 0/2  p=5mod8 0/4  quasi=false
+  orbita_566: p=1mod8 0/2  p=5mod8 0/4  quasi=false
+
+[T3_REAJUSTE_EM_OUTRA_AMOSTRA_DE_5_PRIMOS]
+ajuste em 13,17,29,37,41 -> polinomios entre os 36: 0
+controle: dos 220 classificados como polinomio, seguem polinomio nesta outra amostra: 220
+
+[T4_FORMA_DOS_VALORES]
+orbita_28 grau=5 |O|=6
+  T_O: 13:4320 17:-28080 29:151200 37:-443520 41:143856 53:1270080 61:-421344 73:-3096720 89:-3341520 97:6673680 101:-11062656 109:-11924640 113:-2118960 137:22120560 149:-12778560 157:23721120
+  T_O/(p-5): 13:540 17:-2340 29:6300 37:-13860 41:3996 53:26460 61:-7524 73:-45540 89:-39780 97:72540 101:-115236 109:-114660 113:-19620 137:167580 149:-88740 157:156060
+orbita_37 grau=5 |O|=48
+  T_O: 13:-5376 17:14976 29:-52992 37:101376 41:-38016 53:-216576 61:48384 73:345984 89:298368 97:-591744 101:893952 109:888576 113:134784 137:-1355904 149:677376 157:-1269504
+  T_O/(p-5): 13:-672 17:1248 29:-2208 37:3168 41:-1056 53:-4512 61:864 73:5088 89:3552 97:-6432 101:9312 109:8544 113:1248 137:-10272 149:4704 157:-8352
+orbita_38 grau=6 |O|=24
+  T_O: 13:-2688 17:7488 29:-26496 37:50688 41:-19008 53:-108288 61:24192 73:172992 89:149184 97:-295872 101:446976 109:444288 113:67392 137:-677952 149:338688 157:-634752
+  T_O/(p-5): 13:-336 17:624 29:-1104 37:1584 41:-528 53:-2256 61:432 73:2544 89:1776 97:-3216 101:4656 109:4272 113:624 137:-5136 149:2352 157:-4176
+orbita_41 grau=5 |O|=24
+  T_O: 13:-2688 17:7488 29:-26496 37:50688 41:-19008 53:-108288 61:24192 73:172992 89:149184 97:-295872 101:446976 109:444288 113:67392 137:-677952 149:338688 157:-634752
+  T_O/(p-5): 13:-336 17:624 29:-1104 37:1584 41:-528 53:-2256 61:432 73:2544 89:1776 97:-3216 101:4656 109:4272 113:624 137:-5136 149:2352 157:-4176
+orbita_45 grau=7 |O|=12
+  T_O: 13:-1344 17:3744 29:-13248 37:25344 41:-9504 53:-54144 61:12096 73:86496 89:74592 97:-147936 101:223488 109:222144 113:33696 137:-338976 149:169344 157:-317376
+  T_O/(p-5): 13:-168 17:312 29:-552 37:792 41:-264 53:-1128 61:216 73:1272 89:888 97:-1608 101:2328 109:2136 113:312 137:-2568 149:1176 157:-2088
+orbita_88 grau=5 |O|=48
+  T_O: 13:-5376 17:14976 29:-52992 37:101376 41:-38016 53:-216576 61:48384 73:345984 89:298368 97:-591744 101:893952 109:888576 113:134784 137:-1355904 149:677376 157:-1269504
+  T_O/(p-5): 13:-672 17:1248 29:-2208 37:3168 41:-1056 53:-4512 61:864 73:5088 89:3552 97:-6432 101:9312 109:8544 113:1248 137:-10272 149:4704 157:-8352
+

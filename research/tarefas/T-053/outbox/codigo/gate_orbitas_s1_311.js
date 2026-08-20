@@ -335,19 +335,26 @@ let colapsam = 0, sobrevivem = 0, ramoSubstituto = 0;
 const detalhe = [];
 for (const r of todosFechamentos) {
   const fora = FORA_DO_GATE.map((p, i) => [p, modNorm([r.T_101, r.T_109, r.T_113][i], p - 5)]);
+  // LEITURA LITERAL do criterio pre-registrado (Instrucoes, controles, item 2):
+  // "Se a igualdade persistir ali [fora do gate], o candidato e identidade formal em Z[p]".
+  // Persistir fora do gate e o COLAPSO, nao sobrevivencia. A classificacao decisiva entre
+  // "identidade formal em Z[p]" e "forma fechada num anel maior" vem do teste de
+  // polinomialidade (polinomialidade_anti_r13.js), nao daqui.
   const zeroSempre = r.zero_inteiro_no_gate && [r.T_101, r.T_109, r.T_113].every((v) => v === 0);
   let veredito;
-  if (zeroSempre) { veredito = "IDENTIDADE_FORMAL"; colapsam++; }
-  else if (fora.every(([, x]) => x === 0)) { veredito = "SOBREVIVE_FORA_DO_GATE"; sobrevivem++; ramoSubstituto++; }
+  if (zeroSempre) { veredito = "COLAPSO_TRIVIAL_T_O_IDENTICAMENTE_ZERO"; colapsam++; }
+  else if (fora.every(([, x]) => x === 0)) { veredito = "PERSISTE_FORA_DO_GATE"; sobrevivem++; ramoSubstituto++; }
   else { veredito = "REFUTADO_FORA_DO_GATE"; ramoSubstituto++; }
   detalhe.push({ candidato: r.rotulo, ...(r.grau !== undefined ? { grau: r.grau } : {}),
     residuos_fora_do_gate: fora.map(([p, x]) => `${p}:${x}`).join(";"),
     T_101: r.T_101, T_109: r.T_109, T_113: r.T_113, veredito });
 }
-say(`colapsam_para_identidade_formal (T_O = 0 em todos os 7 primos)=${colapsam}`);
+say(`colapso_trivial (T_O = 0 em todos os 7 primos)=${colapsam}`);
 say(`refutados_pelo_ramo_substituto (avaliacao em 101/109/113)=${ramoSubstituto - sobrevivem}`);
-say(`SOBREVIVEM=${sobrevivem}`);
-for (const d of detalhe.filter((x) => x.veredito !== "IDENTIDADE_FORMAL")) say(`  ${JSON.stringify(d)}`);
+say(`PERSISTEM_FORA_DO_GATE=${sobrevivem}   <- pela leitura LITERAL do criterio, isto e identidade formal`);
+say("   (a separacao entre identidade formal em Z[p] e forma fechada em Z[p,u] esta em saida_polinomialidade.txt)");
+for (const d of detalhe.slice(0, 5)) say(`  ${JSON.stringify(d)}`);
+say(`  [... ${detalhe.length} linhas em anti_r13_orbitas.csv]`);
 fs.writeFileSync(path.join(TAB, "anti_r13_orbitas.csv"), csv(detalhe,
   ["candidato", "residuos_fora_do_gate", "T_101", "T_109", "T_113", "veredito"]));
 say("");

@@ -3,8 +3,8 @@ id: research.projecao.fila-oportunidades
 tipo_documento: operacao.fila
 estado_documental: ativo
 autoria: Guilherme Farias Lima
-criado_em: 2026-08-19
-atualizado_em: 2026-08-19
+criado_em: 2026-08-20
+atualizado_em: 2026-08-20
 ---
 
 # Fila de oportunidades — projeção
@@ -12,7 +12,7 @@ atualizado_em: 2026-08-19
 **Gerado por** `node research/ferramentas/oportunidades.js fila`. Não editar à mão:
 divergência entre esta projeção e os documentos é defeito da projeção.
 
-Total: 229.
+Total: 232.
 
 ## Aguardando triagem do planejador
 
@@ -164,6 +164,9 @@ Total: 229.
 | OP-228 | `defeito` | aberta | T-073 | 2026-08-19 | [[research/oportunidades/OP-228-bundle-de-agente-cientifico-congela-o-alvo-da-edicao-mas-nao]] |
 | OP-229 | `registro` | aberta | T-073 | 2026-08-19 | [[research/oportunidades/OP-229-o-gargalo-por-estado-era-impresso-no-corpo-das-7-projecoes-d]] |
 | OP-230 | `defeito` | aberta | T-073 (parecer de agente-3) | 2026-08-19 | [[research/oportunidades/OP-230-melhoria-continua-md-66-71-define-achados-como-um-item-por-d]] |
+| OP-231 | `defeito` | aberta | T-053 (agente-1, montador-contexto) | 2026-08-20 | [[research/oportunidades/OP-231-tarefas-js-transition-nao-tem-modo-de-conferencia-e-uma-sond]] |
+| OP-232 | `defeito` | aberta | T-053 | 2026-08-20 | [[research/oportunidades/OP-232-despertar-reservar-nao-adquire-lease-quando-proximo-estado-e]] |
+| OP-233 | `defeito` | aberta | T-045, montagem de agente-1 em 2026-08-20 | 2026-08-20 | [[research/oportunidades/OP-233-o-rename-obsidian-legacy-deixou-20-das-21-tarefas-vivas-cita]] |
 
 ## Aceitas
 

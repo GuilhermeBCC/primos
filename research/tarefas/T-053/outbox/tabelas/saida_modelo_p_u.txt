@@ -1,0 +1,55 @@
+[GROUND_TRUTH_DO_AJUSTADOR]
+base grau<=2 REJEITA o alvo de grau 4: true   (esperado true)
+base grau<=3 REJEITA o alvo de grau 4: true   (esperado true)
+base grau<=4 ACEITA: rank=15 livres=0
+predicoes_cegas_exatas=4/4
+coeficientes_de_u2_sao_zero=true  (esperado: true, |D4| nao depende de u)
+status_ground_truth: PASSOU
+
+[MODELO_p_u2_AJUSTADO_EM_16_PRIMOS_PREDIZENDO_4_CEGOS]
+ajuste:  13,17,29,37,41,53,61,73,89,97,101,109,113,137,149,157
+cegos:   173,181,193,197   (destes, 173,181,193,197 foram enumerados DEPOIS da hipotese)
+u^2 por primo: 13:9 17:1 29:25 37:1 41:25 53:49 61:25 73:9 89:25 97:81 101:1 109:9 113:49 137:121 149:49 157:121 173:169 181:81 193:49 197:1
+
+orbitas=571
+modelo (p,u2) exato em 4/4 cegos = 439
+  destes, dependem de u (algum coeficiente de u2 nao nulo) = 219
+
+[AS_36_QUE_SOBREVIVERAM_AO_ANTI_R13]
+total=36
+  modelo (p,u2) exato em 4/4 cegos = 29
+  predizem os 4 primos enumerados DEPOIS da hipotese = 29
+  dependem de u = 29
+
+[TABELA_2x2  fecha_no_gate x modelo_(p,u2)_exato]
+FECHA & modelo exato = 249
+FECHA & modelo falha = 7
+FALHA & modelo exato = 190
+FALHA & modelo falha = 125
+
+[EXEMPLO_LEGIVEL]
+orbita_28 grau=5 |O|=6
+  base usada (tamanho 10, rank 10, livres 0):
+    [1, p, u2, p^2, p*u2, u2^2, p^3, p^2*u2, p*u2^2, u2^3]
+    0 -240 480 108 -216 0 -12 24 0 0
+  T_O medido nos 4 primos enumerados depois: 173:56216160  181:-7102656  193:-40506480  197:-86711040
+  residuo mod (p-5) nesses 4: 173:0  181:0  193:0  197:0
+orbita_37 grau=5 |O|=48
+  base usada (tamanho 6, rank 6, livres 0):
+    [1, p, u2, p^2, p*u2, u2^2]
+    960 -672 960 96 -192 0
+  T_O medido nos 4 primos enumerados depois: 173:-2693376  181:287232  193:1678464  197:3557376
+  residuo mod (p-5) nesses 4: 173:0  181:0  193:0  197:0
+orbita_38 grau=6 |O|=24
+  base usada (tamanho 6, rank 6, livres 0):
+    [1, p, u2, p^2, p*u2, u2^2]
+    480 -336 480 48 -96 0
+  T_O medido nos 4 primos enumerados depois: 173:-1346688  181:143616  193:839232  197:1778688
+  residuo mod (p-5) nesses 4: 173:0  181:0  193:0  197:0
+
+[LIMITE_DECLARADO]
+R-13 sobreviveu a 5 predicoes cegas out-of-sample com erro zero e mesmo assim era erro
+semantico. Predicao exata NAO estabelece conteudo aritmetico. O que estas linhas medem e
+apenas: as 36 nao sao polinomio em p (o modo de falha de R-13 na letra), e tem forma
+fechada em (p,u2). Se isso e conteudo aritmetico ou outra identidade formal num anel
+maior, esta tarefa NAO decide, e quem julga merito e o revisor-critico.

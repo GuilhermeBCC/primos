@@ -1,0 +1,81 @@
+[GROUND_TRUTH_DO_TESTE_DE_POLINOMIALIDADE]
+alvo=|D4|=(p-2)(p-3)(p-4)(p-5)
+grau_medido=4 esperado=4 ok=true
+predicoes_exatas_fora_da_amostra=11/11
+P(5)=0 esperado=0 ok=true
+|D4| em p=5 por enumeracao direta=0 (F_5 tem so 3 valores fora de {0,1}: nao ha 4 distintos)
+status_ground_truth: PASSOU
+
+[POLINOMIALIDADE_POR_ORBITA]
+orbitas_testadas=571
+polinomios_em_p (predizem 11/11 fora da amostra)=220
+nao_polinomiais=351
+
+[FECHA_NO_GATE  x  EH_POLINOMIO]
+FECHA  &  polinomio  = 220
+FECHA  & ~polinomio  = 36   <- unicos candidatos possiveis de conteudo aritmetico
+FALHA  &  polinomio  = 0
+FALHA  & ~polinomio  = 315
+concordancia_fecha<->polinomio = 93.70 por cento das 571 orbitas
+
+[IDENTIDADE_FORMAL_CONFIRMADA_ONDE_A_ARITMETICA_NAO_EXISTE]
+candidatos_que_fecham_e_sao_polinomio=220
+  com P(5)=0 (raiz exata em p=5, onde D4 e vazio)=220
+  identidade (p-5)|P(p) vale em p composto [9,15,21,25,33,49]=220
+  identidade (p-5)|P(p) vale em p negativo [-3,-7,-11]=220
+  identidade (p-5)|P(p) vale em p=0=220
+graus_dos_polinomios={"1":108,"2":103,"3":9}
+
+[SOBREVIVENTES_AO_CONTROLE_DECISIVO]
+sobreviventes=36
+  orbita_28 grau=5 |O|=6 predicoes=0/11
+  orbita_37 grau=5 |O|=48 predicoes=0/11
+  orbita_38 grau=6 |O|=24 predicoes=0/11
+  orbita_41 grau=5 |O|=24 predicoes=0/11
+  orbita_45 grau=7 |O|=12 predicoes=0/11
+  orbita_88 grau=5 |O|=48 predicoes=0/11
+  orbita_98 grau=6 |O|=48 predicoes=0/11
+  orbita_100 grau=7 |O|=48 predicoes=0/11
+  orbita_102 grau=7 |O|=24 predicoes=0/11
+  orbita_103 grau=8 |O|=12 predicoes=0/11
+  orbita_217 grau=5 |O|=24 predicoes=0/11
+  orbita_220 grau=7 |O|=12 predicoes=0/11
+  orbita_221 grau=6 |O|=8 predicoes=0/11
+  orbita_222 grau=6 |O|=24 predicoes=0/11
+  orbita_223 grau=7 |O|=24 predicoes=0/11
+  orbita_224 grau=7 |O|=24 predicoes=0/11
+  orbita_225 grau=8 |O|=24 predicoes=0/11
+  orbita_226 grau=9 |O|=4 predicoes=0/11
+  orbita_231 grau=6 |O|=24 predicoes=0/11
+  orbita_253 grau=9 |O|=12 predicoes=0/11
+  orbita_306 grau=6 |O|=48 predicoes=0/11
+  orbita_346 grau=9 |O|=24 predicoes=0/11
+  orbita_380 grau=6 |O|=24 predicoes=0/11
+  orbita_411 grau=8 |O|=24 predicoes=0/11
+  orbita_431 grau=10 |O|=24 predicoes=0/11
+  orbita_479 grau=8 |O|=6 predicoes=0/11
+  orbita_491 grau=12 |O|=3 predicoes=0/11
+  orbita_499 grau=6 |O|=24 predicoes=0/11
+  orbita_503 grau=8 |O|=24 predicoes=0/11
+  orbita_512 grau=9 |O|=24 predicoes=0/11
+  orbita_517 grau=8 |O|=24 predicoes=0/11
+  orbita_547 grau=11 |O|=12 predicoes=0/11
+  orbita_550 grau=6 |O|=1 predicoes=0/11
+  orbita_553 grau=8 |O|=12 predicoes=0/11
+  orbita_563 grau=10 |O|=2 predicoes=0/11
+  orbita_566 grau=10 |O|=6 predicoes=0/11
+
+[EXEMPLOS]
+orbita_1 (grau=1, |O|=8): grau_do_polinomio=3, P(5)=0
+  T_O medido:  p=13:-5760  p=17:-17472  p=29:-124800  p=37:-287232  p=41:-404928  p=53:-940800  p=61:-1481088  p=73:-2627520
+  P(9)=-960 (9 composto; 9-5=4 divide: true)
+  P(-3)=2688 (p negativo; -3-5=-8 divide: true)
+orbita_2 (grau=2, |O|=4): grau_do_polinomio=3, P(5)=0
+  T_O medido:  p=13:-2880  p=17:-8736  p=29:-62400  p=37:-143616  p=41:-202464  p=53:-470400  p=61:-740544  p=73:-1313760
+  P(9)=-480 (9 composto; 9-5=4 divide: true)
+  P(-3)=1344 (p negativo; -3-5=-8 divide: true)
+orbita_3 (grau=2, |O|=12): grau_do_polinomio=3, P(5)=0
+  T_O medido:  p=13:-8640  p=17:-26208  p=29:-187200  p=37:-430848  p=41:-607392  p=53:-1411200  p=61:-2221632  p=73:-3941280
+  P(9)=-1440 (9 composto; 9-5=4 divide: true)
+  P(-3)=4032 (p negativo; -3-5=-8 divide: true)
+

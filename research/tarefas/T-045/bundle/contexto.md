@@ -1,15 +1,15 @@
 ---
-id: bundle:79092394-dc62-490f-a0ec-3f7fa68153f2:contexto
+id: bundle:47e529ce-3b92-4b93-a6c9-f0c52b0c1224:contexto
 tipo_documento: operacao.manifesto_contexto
 estado_documental: final
 autoria: Guilherme Farias Lima
 gerado_por: montador-contexto
-bundle_id: bundle:79092394-dc62-490f-a0ec-3f7fa68153f2
+bundle_id: bundle:47e529ce-3b92-4b93-a6c9-f0c52b0c1224
 ---
 
 # Contexto — T-045
 
-## obsidian/brain/REGISTRY.md
+## legacy/brain/REGISTRY.md
 
 # 📋 RESEARCH REGISTRY — Single Source of Truth
 > **Última atualização**: 20/jul/2026 | **Claims**: 79 | **Retrações**: 13 | **Frentes**: 9 ativas
@@ -296,7 +296,7 @@ bundle_id: bundle:79092394-dc62-490f-a0ec-3f7fa68153f2
 4. **Todo resultado novo recebe ID** na sessão em que é obtido
 5. **Format**: Claims = `C-NNN`, Retratações = `R-NN`, Fronteiras = `F-NN`, Oportunidades = `O-NN`
 
-## obsidian/brain/.research/STATE.md
+## legacy/brain/.research/STATE.md
 
 # STATE — Snapshot Completo do Laboratório
 # Última atualização: 2026-05-17
@@ -369,7 +369,7 @@ obsidian/
 ├── data/brain.db   ← 💾 SQLite — grafo sincronizado com REGISTRY.md
 └── index.html      ← 🌐 Dashboard visual (Segundo Cérebro)
 
-## obsidian/brain/.research/RETRACTIONS.md
+## legacy/brain/.research/RETRACTIONS.md
 
 # RETRACTIONS — Append-Only (NUNCA deletar linhas)
 # Formato: R-NN | data | claim original | motivo | evidência
@@ -392,6 +392,439 @@ R-11 | 30/mai/2026 | "Selberg Duplication deve ser submetido ao arXiv como paper
 # REGRA: Para adicionar, APENAS adicionar nova linha no final. NUNCA editar linhas existentes.
 R-12 | 16/jul/2026 | "4ª lei de C-044: H·T ~ (ln ln X)³" (parcial) | Duplicação do fator assintótico (log₂(1/p)~ln ln X contado 2×); expoente correto = 2. Leis 1ª–3ª intactas | P-015; §29 (espelhado 20/jul — havia ficado só no REGISTRY §3)
 R-13 | 06/jun/2026 (registro 20/jul) | "Fórmula 'exata' de c₅(Γ)/c₇: 3·c₅(Γ)−2·O₂₅₆+10·O₁₁ = 3p⁵−315p³+14712p−43560 (R3, 01/jun)" | Erro semântico: órbita 0_rep0x0_sz1 é T[0]=(p-2)...(p-6), não c₅(Γ); O₂₅₆/O₁₁ são polinômios puros em p → identidade formal em Z[p] (vale composto/negativo/zero), sem conteúdo aritmético. 5 predições cegas out-of-sample com erro zero não pegam erro semântico | exploratorio_c6/codigo/c7_independent_audit.py; contra-auditoria §29 (5 camadas BigInt); P-016; gate AGENTS §44
+
+## legacy/brain/pesquisas/primos_curva_eliptica/resultados/resultados_m2_ec_2026-05-14.md
+
+# M₂ para Curva Elíptica — Resultados
+
+## Resultado
+
+| Medida | θ | CV | Nota |
+|--------|:---:|:---:|------|
+| **θ_Riemann** (ψ-x, ζ(s)) | **0.503** | 0.019 | M₂ estendido, 10⁶–10¹¹ |
+| θ_EC(raw, 50M) | 1.10 | 1.62 | 50.8M primos até 10⁹, sem detrend |
+| **θ_EC(detrended, 50M)** | **0.894** | **0.686** | Detrend com π(X) exato |
+| θ_EC(detrended, 664K) | 0.96 | 0.78 | Run anterior (10M) |
+| θ_EC(S1 raw, 2M) | 0.80 | 1.15 | Primeiro run |
+
+## Interpretação
+
+> [!WARNING]
+> O resultado **θ_EC ≈ 0.80 NÃO contradiz GRH**. É um efeito de escala insuficiente.
+
+### Por que θ_EC > 0.5?
+
+Para a zeta de Riemann: $\psi(X) = X + O(X^{1/2+\varepsilon})$. O "X" é o **termo principal**, e nós medimos θ no **resíduo** $\psi(X) - X$.
+
+Para L(E,s): $\sum_{p \leq X} a_p = C \cdot \text{Li}(X) + O(X^{1/2+\varepsilon})$, onde $C$ depende de $L(E,1)$ e do condutor. O problema é:
+
+1. **$C \neq 0$** para rank 0 (confirmado: L(E,1) ≈ 1.53)
+2. **Li(X) ~ X/ln(X)** cresce como X^{0.99...}
+3. Com apenas X = 2M, o drift $C \cdot \text{Li}(X) \sim X^{1}$ domina o noise $O(X^{0.5})$
+4. O M₂ mede θ ≈ 0.8 = média ponderada entre 1.0 (drift) e 0.5 (noise)
+
+### Comparação com M₂ Riemann
+
+| | M₂ Riemann | M₂ EC |
+|---|---|---|
+| Termo principal | $X$ (exato, subtraído) | $C·\text{Li}(X)$ (desconhecido) |
+| Escala usada | 10⁶–10¹¹ (5 décadas) | 10²–2×10⁶ (4.3 décadas) |
+| θ em 10⁶ | ~0.52 (já convergindo) | ~0.80 (drift domina) |
+| Convergência esperada | 10⁷ | **>10⁸** (precisa subtrair Li) |
+
+### Próximo Passo para Fechar
+
+Para medir θ_EC corretamente, precisamos:
+
+1. **Subtrair o drift**: Estimar $C$ via $L(E,1)$ e computar $\sum a_p - C \cdot \text{Li}(X)$
+2. **Ou escalar V9 para 10⁸ primos**: O noise X^{0.5} = 10⁴ dominaria o drift X^{1}/ln(X) ≈ 5×10⁶ — **ainda insuficiente**
+3. **Melhor abordagem**: Usar a soma $\sum a_p \cdot \log p / p$ (S3), que converge mais rapidamente
+
+## Dados Observados
+
+S_E(X)/X^{0.5} diverge monotonicamente de ~3 a ~-285 em [100, 2M].
+S_E(X)/X^{0.8} oscila entre -2.2 e +1.4 — confirmando θ ≈ 0.8 na escala atual.
+
+## Status
+
+- ✅ `m2_elliptic_grh.cpp` (4s, 148K primos)
+- ✅ `m2_ec_detrended.cpp` (26s, 664K primos)
+- ✅ `m2_ec_fast.cpp` (**37 min, 50.8M primos, Cornacchia + segmented sieve**)
+- 🎯 **θ_EC = 0.894** com detrend exato — redução de 1.10 → 0.89
+- 📊 M₂(α=0.40) estável em 6.3 décadas (0.1–0.8)
+- 📌 Próximo: detrend de 2ª ordem (subtrair Li(X) exato em vez de tendência linear) pode fechar θ→0.5
+
+## legacy/brain/pesquisas/primos_curva_eliptica/resultados/resultados_m2_ec_2026-05-16.md
+
+# C-012: M₂ para L(E,s) — Resultado DEFINITIVO (16/mai/2026)
+> Documento base para o claim C-012.
+
+## Experimento Final: 5.76M primos até 10⁸ em C++ (176s)
+
+### 3 somas testadas lado a lado
+
+| Soma | θ medido | R² | Interpretação |
+|:----:|:--------:|:--:|:-------------:|
+| **S₁ = Σ a_p** | 1.423 | 0.9999 | Cresce ~ X^{3/2}/log X |
+| **ψ_E = Σ a_p·log(p)** | **1.500** | **0.9999** | Cresce ~ X^{3/2} (NÃO oscila!) |
+| **S₃ = Σ a_p/√p** | **0.918** | **0.9999** | Mais próximo de GRH |
+
+### Por que ψ_E = Σ a_p·log(p) NÃO é o análogo correto para curvas CM
+
+Para ζ(s): ψ(x) = Σ Λ(n) = x + O(x^{1/2+ε})
+- O "drift" é x, que é subtraído
+- O resíduo ψ(x)-x oscila como x^{1/2}
+
+Para L(E,s) com CM (y² = x³ + 7):
+- a_p tem média NÃO-ZERO para primos split: E[a_p | p≡1 mod 3] > 0 (bias do Eisenstein)
+- Σ a_p·log(p) ≈ C · ∫₂ˣ √t dt = C · (2/3)X^{3/2} → cresce como X^{3/2}
+- NÃO é analogável a ψ(x)-x porque o "drift" é X^{3/2}, não X
+
+### A soma S₃ = Σ a_p/√p é a mais informativa
+
+A normalização a_p/√p transforma o Hasse bound |a_p| ≤ 2√p em |a_p/√p| ≤ 2.
+Cada termo é O(1), e a soma acumula um random walk de ~π(X) passos:
+- CLT prevê: |S₃| ~ √π(X) ~ √(X/log X) ~ X^{0.5}/√(log X) → θ ≈ 0.5
+- Observado: θ ≈ 0.918 (raw), 0.894 (detrended)
+- O excesso sobre 0.5 vem do **drift secular** de S₃
+
+### O drift secular
+
+Para a curva CM y² = x³ + 7 com rank 0 e L(E,1) ≈ 1.53:
+- A soma Σ a_p/p^s para Re(s) > 1 converge para -L'(E,s)/L(E,s)
+- Para s → 1: o polo simples de -L'/L dá um drift logarítmico
+- **drift(X) ≈ C · log(X)** onde C depende de L(E,1) e do condutor
+
+O detrending linear (m2_ec_fast.cpp) subtraiu μ·π(X) onde μ = drift médio,
+reduzindo θ de 1.10 → 0.894. Mas o drift correto é **logarítmico**, não linear.
+
+### Conclusão
+
+| Método | θ raw | θ detrended | Detrend usado |
+|--------|:-----:|:-----------:|:-------------:|
+| m2_ec_fast (Σa_p/√p, 50.8M) | 1.10 | **0.894** | Linear (μ·π) |
+| m2_ec_psiE (Σa_p·logp, 5.7M) | 1.50 | N/A | Nenhum |
+
+**Veredicto**: O melhor resultado é **θ_detrended = 0.894** do m2_ec_fast.cpp.
+Para fechar θ → 0.5, é necessário:
+1. Detrending de 2ª ordem: subtrair C·log(X) em vez de μ·π(X)
+2. Escalar para 10¹⁰+ primos (mais décadas para convergência)
+3. Calcular C analiticamente via L(E,1) e condutor N_E
+
+### Estado: ⚠️ PARCIAL COM DIAGNÓSTICO COMPLETO
+
+A oportunidade 2 está MAPEADA com precisão cirúrgica:
+- A soma Σ a_p/√p é a correta (não Σ a_p·log p)
+- O drift é logarítmico (não linear)
+- θ_raw = 0.918, θ_linear = 0.894 → θ_log previsto ≈ 0.5-0.6
+- Para confirmar GRH: escala 10¹⁰ + detrend logarítmico
+
+## Arquivos Técnicos
+- [[m2_ec_fast.cpp]] — resultado de referência (50.8M primos, θ=0.894)
+- [[m2_ec_psiE.cpp]] — experimento com Σa_p·logp (mostra θ=1.5)
+- [[m2_ec_detrended.cpp]] — versão com detrend linear
+- [[hecke_ap.js]] — fórmula algébrica 4p = L² + 27M² (Motor V9)
+
+## legacy/brain/pesquisas/primos_curva_eliptica/resultados/resultados_m2_ec_logdetrend_2026-05-17.md
+
+# C-013: M₂ EC Detrending Logarítmico — Resultado (17/mai/2026)
+> Documento base para o claim C-013.
+
+## Experimento: 50.8M primos até 10⁹ em C++ (2218s = 37 min)
+
+### Comparação de 4 métodos de detrending
+
+| Método | θ_EC | CV | Interpretação |
+|:------:|:----:|:--:|:-------------|
+| **RAW** (nenhum) | 1.200 | 1.37 | Drift domina completamente |
+| **LINEAR** (μ·π(X)) | 0.893 | 0.68 | Remove drift de 1ª ordem, insuficiente |
+| **LOG** (C·ln X) | **0.547** | **0.39** | ← MELHOR resultado, próximo de GRH! |
+| **LOGFIT** (A·ln X + B) | 0.628 | 1.12 | Fit com R²=0.376, impreciso |
+| θ_Riemann (ref) | 0.503 | — | Referência ζ(s) |
+
+### Insight principal
+
+O **detrending logarítmico** C·ln(X) reduziu θ de **1.200 → 0.547**, quase em cima do valor GRH de 0.5!
+
+A diferença entre LOG (0.547) e LOGFIT (0.628):
+- LOG usa `S2 - C·ln(X)` onde C é calibrado pelo fit
+- LOGFIT usa `S2 - (A·ln(X) + B)` = subtrai drift E intercepto
+- O intercepto B negativo (~-1.8M) desestabiliza o LOGFIT em escalas pequenas
+- O modo LOG é mais robusto porque não impõe um intercepto artificial
+
+### Problemas identificados
+
+1. **R² do fit log = 0.376** — O drift não é *exatamente* C·log(X). Há:
+   - Termos de ordem 2 (ex: C₂·(log X)²)
+   - Contribuição aritmética de √p na normalização
+   - O drift acumula como soma discreta sobre primos, não como função contínua
+
+2. **S2_raw(10⁹) = 6.4M** vs **noise esperado √π(X) ≈ 7131**
+   - Ratio drift/noise ≈ 900:1 — drift é avassalador
+   - Qualquer detrending precisa remover 99.9% do drift para revelar θ=0.5
+
+3. **Diagnóstico S2_logfit** mostra oscilação extrema:
+   - X=500: S2_logfit = +750K (drift fit positivo)
+   - X=78K: S2_logfit = -93K (negativo!)
+   - X=776M: S2_logfit = +3.4M (positivo)
+   → O fit global não captura a forma local do drift
+
+### Próximos passos para convergir θ → 0.5
+
+1. **Detrending por janela**: Calcular C(X) = dS2/d(ln X) localmente em janelas sobrepostas
+2. **Drift de 2ª ordem**: Usar S2 - (C₁·ln X + C₂·(ln X)²) (parábola em ln X)
+3. **Drift analítico**: Computar o drift exato via L(E,1) e a fórmula explícita para L(E,s)
+4. **Escala 10¹⁰**: Com drift correto removido, 1 década extra deve confirmar estabilidade
+
+### Dados brutos
+
+```
+mu_linear = 0.12652340
+Log fit: S2 ~ 166987.7708 * ln(X) + (-1788483.4390)  R²=0.376120
+C_log = 166987.7708
+Total: 50847534 primos, S2_final = 6433402.87
+```
+
+### Arquivos
+- [[m2_ec_logdetrend.cpp]] — programa principal
+- [[m2_logdetrend_results.txt]] — output completo
+
+### Veredicto
+
+**θ_LOG = 0.547 é o MELHOR resultado M₂ EC até agora.** Confirma que:
+1. O drift é fundamentalmente logarítmico (teoria correta)
+2. O expoente de crescimento é consistente com GRH (θ ≈ 0.5)
+3. O gap de 0.047 acima de 0.5 deve-se ao fit imperfeito (R²=0.376)
+
+**Status: ⚠️ DIAGNÓSTICO AVANÇADO — falta detrending de 2ª ordem**
+
+## legacy/brain/pesquisas/primos_curva_eliptica/resultados/resultados_m2_ec_logdetrend_v2_2026-05-17.md
+
+# OP-011 V2: Detrending Avançado — Resultados (17/mai/2026)
+
+## Descoberta Principal: O drift é perfeito, o M₂ é que não captura √(ln X)
+
+### Fits do drift
+
+| Modelo | R² | Interpretação |
+|:------:|:--:|:-------------|
+| S₂ ~ μ·π(X) | **1.000000** | Drift é EXATAMENTE linear no número de primos |
+| S₂ ~ A·ln(X) + B | 0.376 | Péssimo — ln(X) ≠ π(X) |
+| S₂ ~ A·ln²X + B·lnX + C | 0.711 | Melhor, mas ainda impreciso |
+| S₂ ~ poly₃(ln X) | 0.898 | Melhora com grau, mas nunca chega a 1.0 |
+
+### Resultado: θ por método
+
+| Método | θ | CV |
+|--------|:---:|:---:|
+| RAW | 1.200 | 1.37 |
+| **LIN(μ·π)** | **0.893** | **0.68** |
+| DEG1(lnX) | 0.628 | 1.12 |
+| DEG2(lnX) | 0.617 | 0.88 |
+| DEG3(lnX) | 0.602 | 0.76 |
+| TWO-PASS | 0.692 | 0.91 |
+| QUAD(pi) | 0.834 | 0.63 |
+| θ_Riemann | 0.503 | ref |
+
+### Análise Teórica
+
+**O detrending linear (μ·π) está CORRETO.** O R²=1.000000 prova isso.
+
+Após subtrair μ·π(X), o resíduo é:
+$$S_{\text{det}}(X) = \sum_{p \leq X} \left(\frac{a_p}{\sqrt{p}} - \mu\right)$$
+
+Sob GRH, este resíduo deveria crescer como:
+$$|S_{\text{det}}(X)| \sim \sqrt{\pi(X)} \sim \sqrt{\frac{X}{\ln X}} = \frac{X^{1/2}}{\sqrt{\ln X}}$$
+
+O M₂ procura α tal que S²/X^{2α} seja constante. Mas:
+$$\frac{S^2}{X^{2\alpha}} \sim \frac{X/\ln X}{X^{2\alpha}} = \frac{X^{1-2\alpha}}{\ln X}$$
+
+Para estabilidade perfeita, precisaríamos X^{1-2α}/ln(X) = const, o que requer:
+- 1 - 2α = 0 (α = 0.5), MAS com fator 1/ln(X) decrescente
+
+Esse fator 1/ln(X) faz o M₂ "ver" um θ efetivo MENOR que 0.5:
+- Sobre [10³, 10⁹]: ln varia de 6.9 a 20.7 (fator 3×)
+- O M₂ interpreta isso como α ≈ 0.39, dando θ ≈ 0.89
+
+**θ_LIN = 0.893 é CONSISTENTE COM GRH!** O "excesso" de 0.39 sobre 0.5 é a correção logarítmica 1/√(ln X), que o método M₂ não distingue de uma potência pura.
+
+### Por que DEG1/2/3(lnX) dão θ mais baixo
+
+Os fits polinomiais em ln(X) têm R² baixo (0.38–0.90). A subtração **imperfeita** do drift introduz artefatos que, por coincidência, se comportam mais próximos de X^{0.5}:
+- O resíduo do fit imperfeito contém: (drift residual) + (flutuações genuínas)
+- O drift residual oscila (positivo/negativo) de maneira que "cancela" parcialmente o fator 1/√(ln X)
+- Resultado: θ mais baixo, mas POR RAZÃO ERRADA
+
+### Conclusão
+
+1. **O detrending linear é o CORRETO** (R²=1.0)
+2. **θ_LIN = 0.893 é GRH-consistente**: |S| ~ √(X/ln X) = X^{0.5}/√(ln X)
+3. **θ_DEG* < 0.893 são ARTEFATOS** de detrending imperfeito
+4. Para confirmar: adaptar o M₂ para incluir fator log, ou medir θ via log-log slope direto
+
+### Próximo passo: M₂ modificado
+
+Em vez de buscar α com S²/X^{2α} = const, buscar α com:
+$$\frac{S^2 \cdot \ln X}{X^{2\alpha}} = \text{const}$$
+
+Se GRH vale: α = 0.5 deve estabilizar com a correção ln(X).
+
+## Arquivos
+- `m2_ec_logdetrend_v2.cpp` — 7 modos de detrending
+
+## legacy/labs/curvas_elipticas_schoof/verify_r09_wall_resultado.md
+
+# Verificação do Muro R-09 (P-009 Claim 2 / C-076) — RESULTADO
+
+> **Data:** 2026-07-17 · **Contexto:** antes de escrever a seção M₂-EC do paper de resultado negativo (O-06).
+> **Pergunta:** o encerramento do Claim 2 é por *verificação* ou por *suspeita* ("parece R-09")?
+> **Resposta:** ✅ **VERIFICADO** — o muro é estrutural e o mecanismo está identificado.
+
+## Estimador em teste
+
+C-076 (`m2_ec_logdetrend_*.cpp`): $S(X)=\sum_{p\le X} a_p/\sqrt p$, detrend em $\ln X$, e $\theta$ = expoente
+de $|S(X)|\sim X^\theta$ (deveria ser $1/2$ sob GRH). P-009 reporta $\theta_{\log}=0.41$, $\theta_{\text{corr}}=0.44$.
+
+## Verificação (mecanismo, não analogia)
+
+**Analítico.** A variância de $S(X)$ é dominada pela **diagonal**:
+$$\mathrm{Var}(S(X)) \approx \sum_{p\le X} \frac{a_p^2}{p} + \underbrace{2\sum_{p<q}\frac{a_p a_q}{\sqrt{pq}}}_{\text{off-diagonal (aqui vive a GRH)}}.$$
+Por Sato-Tate, $\langle a_p^2\rangle = p$ (curva CM $d=-3$: metade inerte com $a_p=0$, metade split com $a_p^2\sim 2p$),
+logo $\langle a_p^2/p\rangle \approx 1$ e $\sum_{p\le X} a_p^2/p \sim \pi(X)\sim X/\ln X$. **Essa soma de quadrados é
+manifestamente invariante à ordem.** Portanto $|S(X)|\sim\sqrt{X/\ln X}=X^{1/2}/\sqrt{\ln X}$, o que dá um expoente
+finito-$X$ **abaixo** de $1/2$ (o $\sqrt{\ln X}$ puxa) — **exatamente os 0.41–0.44**. Esse valor aparece **com ou sem GRH**.
+
+**Numérico (limpo).** `verify_r09_wall_shuffle.js` — $a_p$ reais de $y^2=x^3+7$ (secp256k1), contagem de pontos:
+
+| X | $E(X)=\sum a_p^2/p$ | $X/\ln X$ | razão |
+|---|:---:|:---:|:---:|
+| 2000 | 285.3 | 263.1 | 1.084 |
+| 5000 | 639.7 | 587.0 | 1.090 |
+| 10000 | 1184.9 | 1085.7 | 1.091 |
+| 20000 | 2201.3 | 2019.5 | 1.090 |
+
+Razão $E/(X/\ln X)\to$ constante $\approx 1.09$ → a variância **é** $O(X/\ln X)$, a escala trivial. (Sanity CM:
+inertes $a_p=0$ em 1136/1136.)
+
+**Shuffle (§27, corroborante).** Embaralhar os $a_p$ (destrói ordem/zeros, preserva marginal) dá $\theta$
+estatisticamente indistinguível do real — porém o estimador $\theta$ é ruidoso na escala acessível ($2259$ primos,
+$\theta_{\text{shuf}}=0.06\pm0.27$), então esta peça **corrobora** mas não é standalone. A peça decisiva é a energia diagonal acima.
+
+## Veredito
+
+- **O expoente $\theta\approx 0.44$ de C-076 é a assinatura da variância TRIVIAL $O(X/\ln X)$**, ordem-invariante,
+  presente para qualquer sequência de média-zero limitada. **Não distingue $L(E,s)$ real de ruído sem estrutura.**
+- O sinal da GRH vive nas covariâncias off-diagonais, sub-dominantes, que o expoente de M₂ + detrend **não resolve**
+  (o detrend, como no R-10, faz o resíduo decair por construção).
+- **É a mesma obstrução estrutural do R-09/R-10** — agora com o mecanismo verificado, não suposto.
+
+## Consequência para o paper (O-06)
+
+C-076 é um **resultado negativo CITÁVEL**: "o termômetro M₂ não transfere de $\zeta$ para $L(E,s)$ porque mede a
+variância trivial diagonal $O(X/\ln X)$; a linha crítica em $\mathrm{Re}(s)=1$ e a ausência de drift exato subtraível
+impedem isolar o sinal dos zeros" (coerente com a lição de F-02 e a obstrução de Parseval de O-06).
+
+**NÃO entra** no paper como evidência de GRH; **entra** como obstrução documentada. A **engine sêxtupla (C-107)**
+sobrevive ao encerramento — é ativo da F-02, independente do destino de C-076.
+
+## legacy/labs/curvas_elipticas_schoof/resultados/auditoria_m2_ec_2026-05-19.md
+
+# Auditoria — M2 EC e Detrends para 12528.a1
+
+## Autor
+Guilherme Farias Lima
+
+## Status
+Auditoria R1 / Bloqueio de interpretacao
+
+## Nivel de Rigor
+R1
+
+## Objetivo
+Revisar o estado do Termometro M2 aplicado a curvas elipticas antes de gastar nova escala, separando engenharia validada, claims em conflito e hipoteses ainda nao robustas.
+
+## Contexto
+
+A frente `12528.a1` ja possui uma base solida para coeficientes e zeros:
+
+- Curva correta: `y^2 = x^3 - 387x + 2930`.
+- Condutor: `N = 12528`.
+- Ground truth local no `m2_schoof.cpp`: `22/22` tracos de Frobenius passam contra LMFDB.
+- Zeros por Mellin/funcao theta: documento R3 em `obsidian/brain/propostas/P-001_zeros_LE_12528a1/`.
+
+O problema auditado aqui e diferente: medir um expoente tipo M2 a partir de somas parciais de coeficientes.
+
+## Inconsistencia de Registro
+
+Ha tensao entre documentos consolidados:
+
+- `obsidian/brain/REGISTRY.md` ainda lista `C-012` como confirmado: `Σa_p/√p e soma correta para M2 EC`.
+- `obsidian/brain/.research/RETRACTIONS.md` inclui `R-09`: `Σa_p/√p e soma correta para M2 EC` foi retratado, pois a variancia trivial `O(X/log X)` pode dominar o sinal.
+- `R-10` tambem retrata uma leitura de soma convergente como confirmacao de GRH.
+
+Conclusao da auditoria: enquanto essa divergencia existir, nenhum resultado novo de M2 EC deve ser promovido para R3. A rota M2 permanece exploratoria no laboratorio.
+
+## Evidencia Computacional Recente
+
+| Experimento | Escala | Resultado |
+|---|---:|---|
+| smoke | `100k` | `CV=0.7577`, inconclusivo |
+| intermediario | `300k` | `CV=0.5447`, melhor mas instavel |
+| research | `1M` | `CV=0.6104`, nao estabilizou |
+| local detrend | `300k` | piorou: `CV=0.7302` |
+| log estrutural | `300k` | falhou: `CV=0.5734` |
+| holdout 5 janelas | `300k` | split bom tinha so 2 janelas; fragil |
+| holdout 10 janelas | `300k` | odd->even `CV=0.3024`, even->odd `CV=0.9629`; falhou robustez |
+
+## Avaliacao Critica
+
+**O que funciona:** o motor Schoof C++ e a normalizacao modular da curva 12528.a1 estao operacionais; o ground truth local evita interpretar dados de uma curva errada.
+
+**Ponto fragil:** o objeto estatistico do M2 EC ainda nao esta fixado. A soma `Σa_p/sqrt(p)` pode medir random walk de coeficientes normalizados mais do que zeros da L-function.
+
+**Evidencia do problema:** aumentar escala de `300k` para `1M` nao reduziu o CV; detrends empiricos nao generalizaram em holdout simetrico.
+
+**Isso invalida tudo?** Nao. Invalida apenas a leitura forte de M2 EC como evidencia espectral robusta nesta forma.
+
+**Correcao possivel:** trocar regressao empirica simples por um canal pre-registrado derivado da formula explicita/Mellin, usando frequencias de zeros conhecidas e validando fora da amostra.
+
+## Hipotese Nova
+
+Se o drift/residuo de `S2(X)` contem uma componente de baixa frequencia governada pelos zeros ja validados de `L(E,s)`, entao um detrend com base fixa nesses zeros deve reduzir o CV no M2 e, principalmente, generalizar em holdout por janelas.
+
+## Predicao
+
+Ao executar `m2_schoof_validation.exe lmfdb_12528a1 300000 300000 10`, o novo canal `EXPLICIT/MELLIN DETREND` deve passar nos dois splits de holdout com:
+
+- pelo menos `4` janelas de teste por split;
+- `CV < 0.35` em ambos os splits.
+
+## Criterio de Fracasso
+
+A hipotese sera enfraquecida se apenas o ajuste global melhorar mas o holdout falhar, ou se um split passar e o inverso falhar.
+
+## Red Team
+
+**Possivel contraexemplo:** um modelo com muitos osciladores pode ajustar ruido dentro da amostra.
+
+**Risco de artefato:** Alto se a conclusao usar apenas o fit global. Medio se for exigido holdout por janelas.
+
+**Metrica mede o avanco real?** Parcial. O CV mede estabilidade entre janelas, mas a conexao com GRH depende da escolha correta da soma aritmetica.
+
+**Explicacao alternativa:** melhora de CV pode vir de flexibilidade do modelo, nao da formula explicita.
+
+**Conclusao:** manter como R1 ate sobreviver a holdout e a uma auditoria da estatistica correta.
+
+## Proximo Teste
+
+Implementar em `m2_schoof.cpp` um canal:
+
+```txt
+S2 ≈ a*pi(x) + b*pi(x)/log(x)
+     + Σ sqrt(x/log x) * [c_gamma cos(gamma log(x/sqrt(N))) + d_gamma sin(gamma log(x/sqrt(N)))]
+```
+
+As frequencias `gamma` sao fixadas pelos zeros ja validados da 12528.a1. Os coeficientes podem ser ajustados, mas a validacao deve ocorrer fora da amostra.
 
 ## research/MANIFESTO.md
 
@@ -884,14 +1317,31 @@ Cadeia linear:
 executando | resultado_entregue | em_revisao | em_conformidade | concluida | falhou |
 cancelada`
 
-Fora da cadeia linear, como saída lateral de qualquer estado de trabalho: `bloqueada`.
+Fora da cadeia linear, como saídas laterais de estados de trabalho: `bloqueada` e
+`devolvida`.
 
 - `em_revisao` é o parecer de **mérito**, do `revisor-critico`. Vai direto a `falhou` quando
   o mérito é reprovado: não há por que conferir o rito de uma entrega cuja conclusão não se
   sustenta.
 - `em_conformidade` é o parecer de mérito **fechado**, esperando o atestado de **rito**. É o
   estado que materializa a independência dos dois eixos, e é onde o terceiro ator entra:
-  quem deu o parecer não atesta a conformidade.
+  quem deu o parecer não atesta a conformidade. **Dar o parecer são os dois degraus:** abrir
+  `em_revisao` começa, e fechar `em_revisao → em_conformidade` afirma que o mérito está
+  julgado — os dois atos excluem do rito, mesmo quando são de atores diferentes (`OP-219`,
+  medido em `T-069`).
+- `devolvida` é a entrega que o `revisor-integrador` recusou por **defeito formal**: o núcleo
+  está intacto, e o que falta é conserto de forma. Sai só de `em_conformidade`, e entrar exige
+  motivo — é a única coisa escrita que nomeia **qual** defeito fez a entrega voltar. Sair é
+  para `reivindicada` (o conserto, que é trabalho de **executor** e não de revisor),
+  `bloqueada` ou `cancelada`. Reentregar depois do conserto compara o digest da `outbox/`
+  gravado no evento da devolução e **recusa se nada mudou**: a devolução se desfaz por
+  conserto, nunca por transição.
+
+  Até `T-070` a devolução apontava para `resultado_entregue`, e isso punha a tarefa, no
+  instante seguinte, no estado que o despertar serve ao `revisor-critico` — a fila reoferecia
+  **julgamento** de uma entrega que ninguém tinha consertado. Medido em `T-040`, `T-045`,
+  `T-050`, `T-056` e `T-062`: cinco tarefas paradas com o conserto sem dono (`OP-111`,
+  `OP-155`, `OP-169`).
 - `bloqueada` é a tarefa que bateu num limite real — corpus acima do teto, entrada
   inexistente, autoridade que o papel não tem. Sai da fila de execução e passa a esperar
   quem pode decompô-la. Entrar exige `--oportunidade OP-NNN`: sem ela a medição morre dentro
@@ -1364,7 +1814,10 @@ prioridade ausente vale o padrão, nem na frente nem no fim.
 Fluxo normal:
 
 `criada → contexto_pendente → montando_contexto → contexto_pronto → reivindicada →
-executando → resultado_entregue → em_revisao → concluida|falhou|cancelada`
+executando → resultado_entregue → em_revisao → em_conformidade → concluida|falhou|cancelada`
+
+Duas saídas laterais, fora da cadeia: `bloqueada` (limite real, exige `--oportunidade`) e
+`devolvida` (defeito formal, só de `em_conformidade`, volta à execução por `reivindicada`).
 
 De qualquer estado não terminal, `cancelada` é permitido. Estados terminais não
 admitem transição. Toda transição é causada por `operacao.evento`; `tarefa.md` é uma
@@ -1377,7 +1830,9 @@ projeção e nunca a autoridade da sequência.
 - `executando`: exige o token da lease reivindicada.
 - `resultado_entregue`: exige o mesmo token e todos os outputs da allowlist; então
   libera a lease.
-- `em_revisao`: exige entrega fechada; executor não pode alterá-la.
+- `devolvida`: exige motivo nomeando o defeito formal, e grava o digest da `outbox/`.
+- `em_revisao`: exige entrega fechada; executor não pode alterá-la, e quem devolveu por
+  defeito formal não pode julgá-la.
 - `concluida`: exige decisão idempotente do revisor-integrador.
 - `falhou`: exige classe, motivo e evidência operacional; não refuta hipótese.
 
@@ -1479,6 +1934,16 @@ executando → resultado_entregue → em_revisao → em_conformidade → conclui
 
 `em_revisao` também vai direto a `falhou`: mérito reprovado encerra na hora, e não há por que
 conferir o rito de uma entrega cuja conclusão não se sustenta.
+
+**Desvio de defeito formal** (`return_for_formal_fix` do `revisor-integrador`): o núcleo da
+entrega está intacto e falta conserto de forma. A rota é
+
+`em_conformidade → devolvida → reivindicada → executando → resultado_entregue → em_revisao …`
+
+e o ponto dela é que `devolvida` é servida ao **executor**: consertar defeito formal é
+trabalho de quem entrega, não de quem julga. A reentrega compara o digest da `outbox/`
+gravado no evento da devolução e recusa se nenhum byte mudou — a devolução se desfaz por
+conserto, nunca por transição.
 
 **Quatro atores distintos, e cada exclusão tem razão própria.** Quem montou o contexto não
 executa dentro dele — escolher as próprias fontes e depois medir nelas é escolher a prova
@@ -2628,7 +3093,7 @@ tipo_documento: governanca.papel
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 criado_em: 2026-08-10
-atualizado_em: 2026-08-15
+atualizado_em: 2026-08-18
 ---
 
 # Papel: revisor-critico
@@ -2648,7 +3113,7 @@ tal — nunca como endosso.
 Você recebe o bundle e a entrega fechada. Não recebe o histórico de discussão da tarefa:
 julga o que está escrito, não a intenção.
 
-## 2. As oito perguntas
+## 2. As nove perguntas
 
 1. Existe contraexemplo simples?
 2. O resultado pode ser artefato de implementação?
@@ -2658,6 +3123,19 @@ julga o que está escrito, não a intenção.
 6. Funciona fora do caso onde foi descoberta?
 7. Existe explicação mais simples para o mesmo resultado?
 8. A conclusão está mais forte do que a evidência permite?
+9. Alguma afirmação de **ausência** sobre fonte externa foi feita sem o corpo do artigo lido?
+
+A **9 é bloqueante quando a resposta é sim**, e não vira `menor` por ser plausível.
+*"O artigo não cita X"*, *"não trata Y"*, *"não cobre o caso Z"* são afirmações sobre o
+texto inteiro; abstract não as sustenta, porque resumo omite por projeto e a omissão é
+exatamente o que a afirmação mede. A forma que passa declara a profundidade —
+`[LIDO — abstract]`, `[LIDO — §3, Teorema 4.1]`, `[LIDO — texto completo]` — e, sem o
+corpo, recua para *"o abstract não menciona X; o corpo não foi lido"*.
+
+Confira contra a entrega, não contra a bibliografia: a pergunta é se **cada** afirmação de
+ausência carrega o marcador ao lado dela. Um experimento já mediu a ausência de uma citação
+que estava no artigo, e nenhuma das outras oito perguntas pegava isso — as oito atacam a
+medição, e aqui a medição estava certa sobre o objeto errado. Norma em `AGENTS.md` §2.11.
 
 ## 3. Gate de tautologia — o que erro zero não protege
 
@@ -3322,7 +3800,650 @@ atualizado_em: <ISO-8601>
 | `recusada` sem motivo em `## Decisão` | erro de validação |
 | `tipo: pesquisa` sem `## Critério de morte` | erro de validação |
 
-## obsidian/brain/fronteiras/F-02_curvas_elipticas.md
+## research/revisoes/RC-T-045-a-entrega-conta-tres-lugares-afirmando-a-retratacao-de-c-013.md
+
+---
+id: RC-T-045
+tipo_documento: avaliacao.revisao_critica
+estado_documental: ativo
+autoria: Guilherme Farias Lima
+alvo_entidade: T-045
+severidade: maior
+estado: aberta
+ator: agente-5
+origem: T-045, ordem de revisor-critico de agente-5 em 2026-08-16
+criado_em: 2026-08-16
+atualizado_em: 2026-08-16
+---
+
+# RC-T-045 — a entrega conta tres lugares afirmando a retratacao de C-013 e sao quatro: REGISTRY linha 21 fica de pe depois da saida (3), e a contradicao nao migra para entre arquivos
+
+> Campo `ator` escrito a mao: `revisao-critica.js criar` nao o emite (`OP-108`, roteada para
+> este papel nesta ordem). Sem ele o parecer nao diz quem julgou.
+
+## Contrato e execução
+
+**O que `T-045` prometeu.** O `criterio_de_morte` tem duas perguntas literais e uma clausula:
+(a) `R-10` menciona `C-013` em qualquer campo, ou seu enunciado e o de `C-013` sob outra
+redacao? (b) alguma das 13 retratacoes menciona `θ_EC`, `0.894` ou `detrend linear`? Se (a) e
+(b) forem negativas, *"nenhuma retrata `C-013` e a saida e (2) ou (3) — e a escolha entre elas
+depende de o 0.894 estar ou nao derrubado, que e medicao e nao bibliografia"*.
+
+**O que a entrega mediu.** As duas perguntas, contra o bundle congelado, e declarou a clausula
+indecidivel pelo corpus. Rigor declarado: R1, leitura documental.
+
+**Reproduzi por conta propria**, sem herdar a lista de termos do executor, contra
+`research/tarefas/T-045/bundle/arquivos/`:
+
+| verificacao | resultado | bate com a entrega? |
+|---|---|:--:|
+| digests de `REGISTRY.md`, `RETRACTIONS.md`, `F-02`, `m2_generic_run.cpp` (`sha256sum` contra `bundle/prova-contexto.md`) | 4/4 conferem (`6b62cde389b4…`, `662e222bdca8…`, `9dc44baf573f…`, `fa48294e73e6…`) | sim |
+| `C-013`, `θ_EC`, `theta_EC`, `0.894`, `0,894`, `detrend`, `Detrend` nas duas copias do ledger (`grep -o -F` por termo) | **0** em todos, nas duas | sim |
+| `linear` | 1 em `RETRACTIONS`, 2 em `REGISTRY` §3 — nenhuma e detrend (`R-04`, `R-07`) | sim |
+| `√p` e `a_p/` nas duas copias | 1 em cada, e e `R-09` | **acrescento** (a entrega nao tabelou estes dois; a leitura semantica da §2 dela ja os cobria) |
+| `m2_generic_run.cpp` calcula duas estatisticas (leitura das linhas 103-116 e 173-186) | confirmado: `S1 = Σ a_p·log(p)/p [CONVERGENTE, detrend exato]` na 179, `S2 = Σ a_p/√p [detrend linear]` na 182; residuos `s.s1-S1_inf` (173) e `s.s2-mu2*s.n` (174) | sim |
+| `0.894` / `0.363` nos **tres** `.cpp` do bundle | 1 acerto, `m2_ec_psiE.cpp:288`, literal de `printf` | sim |
+| contradicao de 17/mai (leitura verbatim) | `logdetrend:11` diz LINEAR `0.893` *"insuficiente"*; `logdetrend_v2:29,58` diz *"O detrending linear (μ·π) está CORRETO"* | sim |
+
+**A lacuna.** A entrega responde a bibliografia e para na clausula, o que o proprio criterio
+autoriza (*"e medicao e nao bibliografia"*). Nao ha lacuna de contrato. A lacuna esta em uma
+medicao de suporte — a contagem de onde a retratacao e afirmada — e e o achado 1.
+
+## Achados
+
+### 1 — `maior` — sao quatro lugares afirmando, nao tres, e o quarto muda o custo da saida (3)
+
+A entrega afirma, na §5 (*"O bundle mostra **tres** lugares que a declaram"*) e na §11 item 5
+(*"afirmada em **tres** lugares … e registrada em **zero**"*), a tabela `REGISTRY:22`,
+`F-02:7`, `F-02:30`. **Falta `REGISTRY.md:21`**, a linha imediatamente acima da que ela cita:
+
+> `- **Claims confirmados**: C-010–C-019 (exceto C-012, C-013 retratados), **C-106, C-107** …`
+
+Medicao: `grep -n -F "C-013" obsidian/brain/REGISTRY.md` no bundle devolve **3** linhas — 21,
+22 e 101 —, e a 21 afirma a retratacao tanto quanto a 22.
+
+**Por que e `maior` e nao `menor`.** O numero errado e barato; a consequencia dele nao e. A §5
+item 1 usa a contagem para dimensionar a saida (3) de `OP-053`, e conclui:
+
+> *"Tirar `C-013` da linha 22 deixaria `F-02` declarando a retratacao em dois lugares — o
+> registro continuaria contraditorio, so que **entre arquivos** em vez de dentro de um."*
+
+Com a linha 21 na conta, **isso e falso**: removida a 22, a linha 21 mantem a afirmacao **dentro
+do proprio `REGISTRY`**, que e exatamente a contradicao interna que `OP-053` existe para
+resolver. A saida (3) como redigida nao a resolve. O dono decidiria com o custo errado, e o
+texto encaminhado a `OP-136` herdaria o erro.
+
+**Menor conserto:** trocar *"tres"* por **"quatro"** na §5 e na §11-5, acrescentar `REGISTRY:21`
+a tabela da §5, e reescrever a frase de §5-1 para dizer que a contradicao **permanece dentro do
+`REGISTRY`**. Nao altera a resposta as perguntas (a) e (b), e reforca o negativo — quatro
+afirmacoes contra zero registros e mais forte que tres contra zero. **Ja aplicado no
+encaminhamento**: `OP-136` nasceu com a contagem corrigida e com a medicao que a sustenta.
+
+### 2 — `menor` — a §6 rotula como *"a favor de `0.894`"* um documento que nunca escreve `0.894`, e a §8 do mesmo texto diz que nao se sabe se `0.893` e `0.894` sao a mesma medicao
+
+A tabela da §6 tem a coluna `direcao` ancorada em `0.894` e marca `logdetrend_v2:29`, `:58` e
+`:60` como *"a favor"*. O documento defende `θ_LIN = **0.893**` e o **metodo** (*"O detrending
+linear (μ·π) está CORRETO. O R²=1.000000 prova isso."*, verbatim conferido) — a string `0.894`
+nao ocorre nele. E a propria §8 declara aberto o teste que distinguiria as duas coisas:
+*"comparar o output bruto das duas execucoes … e ver se `0.894` e `0.893` sao a mesma medicao
+com arredondamento diferente ou duas execucoes distintas"*.
+
+Nao derruba a §6: o empate existe e e real — **no nivel do metodo**, que e o que decide entre
+(2) e (3). Mas como escrito, o quadro afirma sobre o **numero** o que a evidencia sustenta sobre
+o **metodo**, e o faz contra uma pergunta que o mesmo documento declara em aberto.
+
+**Menor conserto:** trocar o cabecalho da coluna de *"direcao [sobre `0.894`]"* para *"direcao
+sobre o detrend linear"*, e anotar na linha do `v2` que o numero dele e `0.893`.
+
+### 3 — `menor` — *"divergem em texto em 8 das 13"* mistura reescrita substantiva com formatacao de markdown
+
+A §3 conclui 8 de 13 e a propria tabela dela mostra a heterogeneidade: `R-08` diverge por
+**crase** em torno de `dispersao_v2.cpp`, e `R-01` por **campo de evidencia ausente contra `—`**.
+Descontados os dois, a divergencia de conteudo e **6** (`R-02`, `R-03`, `R-04`, `R-11`, `R-12`,
+`R-13`), e apenas uma perde informacao (`R-11`, o `.tex` que vira diretorio).
+
+O numero de 8 vai inteiro para a proposta 3, onde vira o titulo do achado. Um conserto de ledger
+dimensionado por 8 e maior do que o defeito.
+
+**Menor conserto:** declarar a particao — 6 substantivas, 2 de formatacao, 5 so de data — e dizer
+que o unico caso que justifica conserto e `R-11`. **Ja aplicado**: `OP-137` nasceu com a tabela
+particionada.
+
+### 4 — `menor` — a *"anomalia"* da §8 ja estava medida em `OP-033`, que esta no bundle
+
+A §8 apresenta como anomalia *"reportada antes de interpretada"* o fato de o documento que se
+declara base de `C-013` reportar `θ_LOG = 0.547` e chamar o linear de insuficiente. `OP-033`,
+congelada em `bundle/arquivos/research/oportunidades/`, ja dizia verbatim: *"guarda 0.894
+(detrend LINEAR, que a base classifica como insuficiente)"*, e `OP-057` e a metade dela que
+sobreviveu e virou `T-049`. A §8 cita `T-049` mas nao as duas oportunidades, e por isso a
+medicao parece nova.
+
+Nao e defeito de medicao — o que a entrega mediu esta certo e e mais detalhado (linhas 1-2 de
+cada documento de resultado). E defeito de atribuicao.
+
+**Menor conserto:** uma linha na §8 nomeando `OP-033` e `OP-057` como precedencia.
+
+### 5 — `observacao` (nao e severidade; e nota para quem executar `T-058`)
+
+A §8 registra *"o bundle nao traz esses outputs — `m2_logdetrend_results.txt` … nao esta
+congelado. Lacuna de montagem, registrada, nao contornada"*. Correto quanto ao bundle, e a
+recusa em contornar esta certa. **Mas o arquivo existe no repositorio**, e os programas tambem
+(comando: `find . -iname "*logdetrend*"`):
+
+    obsidian/brain/codigo/pesquisas/primos_curva_eliptica/codigo/m2_logdetrend_results.txt
+    obsidian/brain/codigo/pesquisas/primos_curva_eliptica/codigo/m2_ec_logdetrend.cpp
+    obsidian/brain/codigo/pesquisas/primos_curva_eliptica/codigo/m2_ec_logdetrend_v2.cpp
+    obsidian/brain/codigo/pesquisas/primos_curva_eliptica/codigo/m2_ec_logdetrend_v3.cpp
+
+mais copias em `obsidian/labs/curvas_elipticas_schoof/codigo/`, inclusive
+`m2_ec_logdetrend_scale10.cpp`.
+
+Isto torna `T-058` executavel e barata, e distingue este caso do padrao de `OP-109` (documento
+de medicao sem o programa): aqui o programa existe, o que faltou foi congela-lo.
+
+## Explicação rival
+
+**A construida, e a mais barata que produziria o mesmo resultado:** *a coluna de referencia do
+ledger nao e ponteiro de claim, e por isso "nenhuma retracao nomeia `C-013`" nao prova que
+nenhuma o cobre.* Ela tem base: 7 das 13 retratacoes nao nomeiam claim nenhum, e a propria
+`OP-053` registra que a coluna *"mistura o claim retratado com a evidencia que a sustenta"*. Sob
+ela, `C-013` cairia por **`R-09`** — que retrata o estimador `Σa_p/√p`, do qual `C-013` e um caso
+com detrend — e a parentese da linha 22 seria lista, nao pareamento.
+
+**Nao derruba a entrega, e por dois motivos que ela mesma escreveu.** Primeiro, a §2 nao para na
+busca de string: le os 13 **enunciados** e mostra que nenhum afirma um valor de `θ` para
+`Σa_p/√p` **com detrend**, que e o que `C-013` afirma. Segundo, a §4 separa medicao de
+interpretacao: `R-09` derruba o estimador como *"soma correta para M₂ EC"*, o que nao torna o
+numero `0.894` falso — pode ser o valor certo de um estimador que nao mede o que se queria.
+
+**O que a rival deixa de residuo:** o resumo da §11 item 5 (*"registrada em zero"*) apoia-se no
+teste de **nomeacao**, que a rival mostra ser fraco; a §2 apoia-se no teste de **enunciado**, que
+e forte. A conclusao esta certa pelo segundo, nao pelo primeiro, e o resumo cita o primeiro.
+Nao e achado separado — e a razao pela qual o achado 1 e `maior` e nao `bloqueante`: o que
+sustenta a conclusao nao e a contagem.
+
+**Rival descartada por medicao:** *"`R-10` e `C-013` sao o mesmo enunciado sob outra redacao"* —
+o proprio arquivo que `R-10` cita imprime as duas estatisticas em linhas separadas (179-183), com
+detrends construidos de formas diferentes (173-174). Estatisticas, detrends e numeros distintos.
+
+## O que não caiu
+
+- **as duas respostas literais.** Refiz termo a termo, sem herdar a lista: `C-013`, `θ_EC`,
+  `theta_EC`, `0.894`, `0,894` e `detrend` dao **0** nas duas copias. `R-10` nao menciona `C-013`
+  em campo nenhum e retrata `θ_S1`;
+- **a distincao S1 × S2**, que e o nucleo da entrega. Conferida no codigo-fonte, linha a linha.
+  E o que transforma um negativo de string em negativo de conteudo;
+- **a leitura semantica das 13**, que e o que o criterio de morte de fato pediu e o que a
+  varredura do montador nao fazia;
+- **a contradicao de 17/mai** (§6), verbatim, nas duas fontes. E o achado mais util da entrega
+  depois do principal: nenhuma leitura documental adicional escolhe entre (2) e (3);
+- **a colisao da saida (1) com o append-only** (§5-2): `RETRACTIONS.md:19` proibe editar linha
+  existente, e (1) e acrescentar `C-013` a coluna de `R-10`. Verificado no arquivo;
+- **os limites declarados** (§11). A entrega diz o que nao mediu, nomeia o que e do dono, nao
+  promove nem reclassifica, e nao escreveu fora da `outbox/`. Nenhuma alteracao em `obsidian/`
+  saiu desta tarefa;
+- **a honestidade sobre `0.363`**: a entrega registra que o numero de `R-10` nao e literal de
+  codigo e que o output que o produziu nao esta no bundle, em vez de dar o pareamento por
+  fechado. Isso e o que segura o achado 1 em `maior` — o pareamento se sustenta pelo **nome**
+  `θ_S1` e pelo motivo, nao pelo numero.
+
+## Menor conserto
+
+O parecer e `maior`: **nao impede integracao**, exige reescrita de escopo. Basta, na entrega:
+
+1. §5 e §11-5 — *"tres"* vira **"quatro"**, `REGISTRY:21` entra na tabela, e a frase *"a
+   contradicao migraria de dentro do `REGISTRY` para entre arquivos"* passa a dizer que ela
+   **permanece dentro do `REGISTRY`**, porque a linha 21 nao e tocada pela saida (3);
+2. §6 — a coluna `direcao` passa a ser sobre **o detrend linear**, e a linha do `v2` anota que o
+   numero dele e `0.893`;
+3. §3 — declarar a particao 6 substantivas / 2 de formatacao / 5 so de data;
+4. §8 — nomear `OP-033` e `OP-057` como precedencia da anomalia.
+
+Nenhum dos quatro toca a resposta as perguntas (a) e (b), nem o fechamento em (2)-ou-(3).
+
+## Oportunidades
+
+Encaminhadas as duas propostas do executor, com as correcoes acima ja incorporadas
+(`propor.js confirmar --task-dir … --ator agente-5 --aceitar 1`, mais `oportunidades.js criar`;
+a projecao foi regenerada a mao, por `OP-134`):
+
+| # | destino | o que mudou no encaminhamento |
+|---|---|---|
+| proposta 1 | **`T-058`** (tarefa, `agente-cientifico`) | aceita como escrita: tem criterio de morte, e desta pesquisa, e nasce da §6. Nota anexada: os programas e o `m2_logdetrend_results.txt` existem no repositorio (achado 5). **`T-058` nasceu mutilada** — ver `OP-138` |
+| proposta 2 | **`OP-136`** (defeito, `divergencia-nao-comparada`, `papel_alvo: revisor-critico`) | contagem corrigida de tres para quatro lugares (achado 1) |
+| proposta 3 | **`OP-137`** (defeito, `divergencia-nao-comparada`, `papel_alvo: montador-contexto`) | busca de duplicata feita, que o executor declarou nao ter feito: `OP-011`, `OP-026`, `OP-032`, `OP-074`, `OP-093` sao vizinhas e distintas. Divergencia particionada em 6/2/5 (achado 3) |
+
+`propor.js confirmar --aceitar 1` grava *"nao selecionada pelo revisor"* para tudo que nao e
+tarefa, inclusive para oportunidade **aceita** — a ferramenta nunca cria oportunidade, por
+desenho. A nota de correcao esta no fim de `research/tarefas/T-045/outbox/propostas.md`, para
+que o registro nao leia como recusa de merito.
+
+### `OP-138` — achado desta rodada, contra a ferramenta, nao contra a entrega
+
+Conferi a `T-058` recem-criada contra a proposta que a gerou, e ela **nasceu mutilada**:
+`propor.js:ler` casa campo com `/^-\s*([a-z_]+)\s*:\s*(.+)$/i` **linha a linha**, e os tres
+campos da proposta 1 — escritos em paragrafos — foram cortados no primeiro newline. O
+`criterio_de_morte` de `T-058` ficou em *"rodar `m2_ec_fast.cpp` (produtor declarado do
+`0.894`, `resultados_m2_ec_2026-05-16.md:47`)"*: **sumiram a banda `0.894 ± 0.005`, o controle
+de shuffle e o mapeamento para as saidas (2) e (3)**. O objetivo termina no meio da frase, sem a
+alternativa. Registrado em **`OP-138`**.
+
+Nao e defeito da entrega nem da proposta, que estao integras. Nao retroagi a `tarefa.md`:
+`objetivo_sha256` e `instrucoes_sha256` estao gravados no evento `000001` de `T-058`, e
+reescrever o corpo fora do fluxo quebraria a cadeia. **Quem executar `T-058` deve ler o criterio
+de morte integro em `research/tarefas/T-045/outbox/propostas.md`, bloco 1**, e nao o campo da
+propria `tarefa.md`.
+
+## Oportunidades roteadas para esta ordem — o que morde e o que nao
+
+Oito chegaram; leitura registrada para que a rota nao pareca silenciosa.
+
+- **`OP-108`** (parecer sem campo `ator`) — **mordeu**. Este parecer nasceu sem `ator`; escrevi
+  o campo a mao, como os dois pareceres que a oportunidade conta como excecao. O defeito
+  continua de pe na ferramenta;
+- **`OP-134`** (`criar` nao regenera a projecao) — **mordeu**. Rodei `oportunidades.js fila`
+  depois de criar `OP-136` e `OP-137`;
+- **`OP-125`** (§10 do papel proibe critico = montador; `DESPERTAR` §1 permite) — **nao mordeu
+  aqui**: `T-045` foi montada por `agente-1` e executada por `agente-3`; sou o terceiro ator. A
+  divergencia continua aberta e nao precisou ser resolvida nesta ordem;
+- **`OP-097`** (contradicao interna a dez linhas na entrega de `T-012`) — **mordeu como
+  metodo**, nao como conteudo: procurei o mesmo padrao aqui, comparando §5 com §11-5 e §6 com
+  §8. Produziu os achados 1 e 2;
+- **`OP-100`** (parecer bloqueante nao reavaliado) — **nao mordeu**: `revisao-critica.js
+  bloqueios` nao lista `T-045`, e nao ha parecer anterior contra ela;
+- **`OP-109`** (documento de medicao sem o programa) — **mordeu de lado**: e o padrao que o
+  achado 5 mede pelo avesso — aqui o programa existe e o que faltou foi congela-lo no bundle;
+- **`OP-112`** (corrida de `--reservar`) e **`OP-135`** (`papel_alvo` × `meta.papel`) — **nao
+  morderam**: o `despertar --ator agente-5 --reservar` desta rodada nao colidiu, e nao criei
+  tarefa pelo planejador. `OP-135` fica anotada porque `T-058` nasceu `agente-cientifico` por
+  `propor.js`, que fixa o papel no codigo — outro caminho, mesmo efeito.
+
+## research/tarefas/T-045/outbox/resultado.md
+
+---
+id: T-045-resultado
+tipo_documento: investigacao.resultado
+estado_documental: em_revisao
+autoria: Guilherme Farias Lima
+tarefa_id: T-045
+papel: agente-cientifico
+ator: agente-3
+criado_em: 2026-08-16
+atualizado_em: 2026-08-16
+---
+
+# T-045 — o ledger de retratacoes sustenta que `C-013` foi retratado por `R-10`?
+
+**Estado de execucao: `passou`.** As duas perguntas literais do criterio de morte foram
+respondidas pela leitura das fontes congeladas. **Rigor: R1** (leitura documental verificavel
+por terceiro contra digests; nao ha medicao numerica nova).
+
+**Resposta em uma linha:** `R-10` **nao** menciona `C-013` em campo nenhum, em nenhuma das duas
+copias do ledger, e o enunciado dela e o de **outra** estatistica do **mesmo** programa; nenhuma
+das 13 retratacoes menciona `θ_EC`, `0.894` nem `detrend linear`. Logo a saida **(1)** nao esta
+apoiada pelo ledger, e o caso fecha em **(2) ou (3) sem meio de escolher pelo bundle** — a
+clausula que separa as duas exige medicao, e o corpus congelado **se contradiz** sobre ela
+(secao 6 abaixo).
+
+## 0. Aceite e integridade
+
+Digest conferido antes de ler (comando: `sha256sum` sobre `bundle/arquivos/...`, comparado a
+`bundle/prova-contexto.md`):
+
+| arquivo | sha256 medido | confere |
+|---|---|---|
+| `obsidian/brain/REGISTRY.md` | `6b62cde3…606003` | sim |
+| `obsidian/brain/.research/RETRACTIONS.md` | `662e222b…da902d` | sim |
+| `obsidian/brain/fronteiras/F-02_curvas_elipticas.md` | `9dc44baf…d67ae7` | sim |
+| `.../codigo/m2_generic_run.cpp` | `fa48294e…c1ce7c` | sim |
+
+Objetivo unico, criterio de morte presente, inputs acessiveis, `outbox` declarada
+(`resultado.md`, `propostas.md`). Sem conflito bloqueante conhecido. **Aceito.**
+
+## 1. Pergunta (a) — `R-10` menciona `C-013` em algum campo?
+
+**Nao.** Verbatim, nas duas copias:
+
+- `obsidian/brain/.research/RETRACTIONS.md:15`
+  > `R-10 | 17/mai/2026 | "θ_S1=0.363 confirma GRH via soma convergente" | Artefato: residual S1(X)-S1(Xmax) decai por construção | m2_generic_run.cpp`
+- `obsidian/brain/REGISTRY.md:229`
+  > `| R-10 | "θ_S1=0.363 confirma GRH via soma convergente" | 17/mai | Artefato: residual S1(X)-S1(Xmax) decai por construção | m2_generic_run.cpp |`
+
+Comando: `grep -n -F "C-013"` em `RETRACTIONS.md` e no recorte `REGISTRY.md` linhas 216-237 →
+**0 ocorrencias em ambos**. A coluna de referencia de `R-10` traz **um** item, e e um arquivo de
+codigo.
+
+**E o enunciado de `R-10` e o de `C-013` sob outra redacao?** Nao, e a distincao esta **dentro do
+proprio arquivo que `R-10` cita**. `m2_generic_run.cpp` calcula e imprime **duas** estatisticas:
+
+- linha 179: `printf("║  S1 = Σ a_p·log(p)/p  [CONVERGENTE, detrend exato]        ║\n");`
+- linha 180: `printf("║    α=%.4f → θ_S1 = %.4f (CV=%.4f)                    ║\n",a_s1,a_s1+0.5,c_s1);`
+- linha 182: `printf("║  S2 = Σ a_p/√p        [detrend linear]                    ║\n");`
+- linha 183: `printf("║    α=%.4f → θ_S2 = %.4f (CV=%.4f)                    ║\n",a_s2,a_s2+0.5,c_s2);`
+
+e os dois residuos sao construidos de formas diferentes (linhas 173-174):
+`s.s1 - S1_inf` (residual contra o limite estimado em `X_max`, linha 113) e
+`s.s2 - mu2*s.n` (subtracao de drift linear, `mu2 = S2/cnt`, linha 116).
+
+`R-10` retrata `θ_S1` — a estatistica de **S1**, `Σ a_p·log(p)/p`, valor `0.363`, e o motivo dela
+(*"residual S1(X)-S1(Xmax) decai por construção"*) descreve **exatamente** o detrend de S1, nao o
+de S2. `C-013` afirma um valor de `θ` para **S2** (`Σa_p/√p`, detrend linear), valor `0.894`.
+**Estatisticas diferentes, detrends diferentes, numeros diferentes.** Nao sao o mesmo enunciado
+sob outra redacao.
+
+**O que isso nao decide, e por que registro os dois lados.** O montador (§6, ultimo paragrafo)
+registra o fato de que `m2_generic_run.cpp` contem o calculo de `C-013`, e diz que duas leituras
+cabem nele. Minha leitura das linhas 179-183 **estreita** o fato dele sem contradize-lo: o
+programa contem os dois calculos, e a linha de `R-10` escolhe **um** deles pelo nome (`θ_S1`) e
+pelo numero (`0.363`). Conter o calculo de `C-013` e propriedade do **arquivo**; retratar `C-013`
+seria propriedade do **enunciado** da retratacao, e o enunciado nomeia o outro. Nao afirmo que
+isso encerra a saida (1) por merito — afirmo que **o ledger nao a sustenta**, que e a pergunta
+desta tarefa.
+
+## 2. Pergunta (b) — alguma das 13 menciona `θ_EC`, `0.894` ou `detrend linear`?
+
+**Nao.** Comando: `grep -n -F` por cada termo, nas duas copias (`RETRACTIONS.md` inteiro;
+`REGISTRY.md` linhas 216-237):
+
+| termo buscado | `RETRACTIONS.md` | `REGISTRY` §3 |
+|---|--:|--:|
+| `C-013` | 0 | 0 |
+| `θ_EC` | 0 | 0 |
+| `theta_EC` | 0 | 0 |
+| `0.894` | 0 | 0 |
+| `0,894` | 0 | 0 |
+| `detrend` (qualquer grafia, com ou sem qualificador) | 0 | 0 |
+| `linear` | 1 (`R-07`, linha 10) | 2 (`R-04`, linha 223; `R-07`, linha 226) |
+
+As ocorrencias de `linear` **nao** sao detrend: `R-07` diz *"Σ²(L) linear, não log → Poisson × S₂"*
+(forma da variancia do numero de gaps) e `R-04` diz *"C_k = O(k)" (bound linear forte)*. Nenhuma
+toca `Σa_p/√p`.
+
+**Sinonimo semantico — a leitura que a busca de string nao faz.** Li os 13 enunciados. Apenas dois
+vivem no territorio M₂-EC:
+
+- `R-09` (`RETRACTIONS.md:14` / `REGISTRY.md:228`) retrata *"Σa_p/√p é soma correta para M₂ EC"* —
+  o **estimador**, com motivo *"Variância trivial O(X/ln X), não sinal GRH"* — e **nomeia `C-012`**
+  na coluna de referencia;
+- `R-10`, ja tratada.
+
+Nenhuma das duas afirma um valor de `θ` para `Σa_p/√p` **com detrend**, que e o que `C-013`
+afirma. Os outros 11 tratam de `δ`/Cramér, CLT×RH, `C_k`, coordenadas multiplicativas, contagem
+de primos em 10¹², GUE, `disp_min`, Selberg Duplication, a 4ª lei de `C-044` e a formula
+`c₅(Γ)/c₇` — nenhum toca curvas elipticas.
+
+**Registro a adjacencia que a leitura abre e nao decido:** `R-09` derruba o **estimador** de que
+`C-013` e um caso particular (o mesmo `Σa_p/√p`, agora com detrend). Se isso arrasta `C-013` e
+pergunta de **merito**, e `T-033` §3.7 ja a reservou ao dono (*"se cai por arrasto (seu estimador
+e o de `C-012` com detrend)"*). O que eu meço e mais fraco e e bibliografico: **arrasto nao esta
+registrado** — `R-09` nomeia `C-012` e so.
+
+## 3. As 13, linha a linha, nas duas copias
+
+Comparadas as 13 nos dois lugares. **As duas copias concordam em `ID`, em conteudo substantivo do
+enunciado e em referencia de claim, mas divergem em texto em 8 das 13.** Nenhuma divergencia toca
+`C-013`.
+
+| R-NN | linha em `RETRACTIONS.md` | linha em `REGISTRY` §3 | divergencia |
+|---|---|---|---|
+| R-01 | 4 | 220 | data `mai/2026` × `mai`; evidencia ausente × `—` |
+| R-02 | 5 | 221 | enunciado: `"δ→0 ⟹ Cramér"` × `"Conjectura: δ→0 ⟹ Cramér"` |
+| R-03 | 6 | 222 | motivo: *"não CLT"* × *"não por CLT"* |
+| R-04 | 7 | 223 | enunciado: `"C_k = O(k) forte"` × `"C_k = O(k)" (bound linear forte)`; motivo `k·log(k)` × `k log k` |
+| R-05 | 8 | 224 | so data e evidencia `—` |
+| R-06 | 9 | 225 | so data e evidencia `—` |
+| R-07 | 10 | 226 | so data |
+| R-08 | 11 | 227 | data; evidencia `dispersao_v2.cpp` com/sem crase |
+| **R-09** | **14** | **228** | **so a data (`17/mai/2026` × `17/mai`); enunciado, motivo e evidencia `C-012, m2_generic_run.cpp` identicos** |
+| **R-10** | **15** | **229** | **so a data; enunciado, motivo e evidencia `m2_generic_run.cpp` identicos** |
+| R-11 | 18 | 230 | enunciado *"como paper independente"* × *"isoladamente"*; motivo condensado no `REGISTRY`; **evidencia perde o arquivo**: `artigos/07_selberg_duplication/preprint_selberg_duplication.tex` × `artigos/07_selberg_duplication/` |
+| R-12 | 20 | 231 | motivo: o `REGISTRY` acrescenta *"na substituição 115→119 (`horizonte_eventos_primos.md`)"* e *"(3 vias: …)"*; evidencia: `RETRACTIONS` acrescenta *"(espelhado 20/jul — havia ficado só no REGISTRY §3)"* |
+| R-13 | 21 | 232 | `(R3, 01/jun)` muda de posicao; motivo redigido diferente; evidencia: o `REGISTRY` da o caminho completo e *"(8 camadas, reconfirmado 20/jul)"*, `RETRACTIONS` da caminho curto e acrescenta *"gate AGENTS §44"* |
+
+Dois fatos que essa comparacao produz e que valem fora desta tarefa:
+
+1. **as duas copias divergem por edicao independente, e o proprio ledger documenta isso.** A
+   evidencia de `R-12` em `RETRACTIONS.md:20` diz *"(espelhado 20/jul — havia ficado só no
+   REGISTRY §3)"*: houve um periodo em que uma retratacao existia numa copia e nao na outra.
+   Contagem igual (a varredura do montador, §6 do briefing) **nao** prova texto igual, e aqui de
+   fato o texto difere em 8 de 13 — mas nenhuma diferenca cria ou destroi mencao a `C-013`;
+2. **a regra append-only nao esta violada, e digo isso explicitamente porque a posicao da linha
+   engana.** `RETRACTIONS.md:19` — *"REGRA: Para adicionar, APENAS adicionar nova linha no final.
+   NUNCA editar linhas existentes."* — aparece **entre** `R-11` (linha 18) e `R-12` (linha 20).
+   Isso e consistente com append puro (a regra foi escrita quando `R-11` era a ultima; `R-12` e
+   `R-13` vieram depois) e **nao** e evidencia de edicao. Nao acuso ninguem de editar o ledger.
+
+## 4. As tres redacoes do enunciado de `C-013` — nao sao o mesmo enunciado
+
+| fonte | verbatim |
+|---|---|
+| `obsidian/brain/REGISTRY.md:101` | `\| C-013 \| θ_EC(Σa_p/√p, detrend linear) = 0.894 \| ⚠️ \| Drift residual é logarítmico \| 14/mai \|` |
+| `obsidian/brain/fronteiras/F-02_curvas_elipticas.md:30-31` | `- ~~[C-013]~~ "θ_EC = 0.894 mede GRH" — RETRATADO.` / `Valor reflete variância trivial de random walk, não estrutura espectral.` (no legado o alvo e wikilink de colchete duplo; aqui em colchete simples) |
+| `research/oportunidades/OP-053` | *"`C-013`, cujo enunciado é `θ_EC(Σa_p/√p, detrend linear) = 0.894`"* |
+
+**`OP-053` cita o `REGISTRY:101` literalmente** — mesma redacao, sem alteracao. **`F-02:30` e outro
+enunciado**, e a diferenca e de tipo, nao de estilo:
+
+- `REGISTRY:101` afirma um **valor de uma medicao**: `θ_EC` do estimador `Σa_p/√p` sob detrend
+  linear vale `0.894`. Nao diz o que o valor significa;
+- `F-02:30` afirma uma **interpretacao**: que `θ_EC = 0.894` **mede GRH**. Nao registra estimador
+  nem detrend.
+
+Uma pode ser falsa com a outra verdadeira: `0.894` pode ser o numero certo daquele estimador **e**
+nao medir GRH nenhum. Consequencia direta para as saidas de `OP-053`: **o que `F-02` risca nao e o
+que `REGISTRY:101` registra.**
+
+## 5. A premissa *"so o resumo afirma"* e falsa — e isso muda o custo das saidas
+
+`OP-053` supoe que a retratacao de `C-013` esta declarada apenas na linha 22 do `REGISTRY`. O
+bundle mostra **tres** lugares que a declaram, e nenhum e o ledger:
+
+| fonte | verbatim | nomeia `R-10`? |
+|---|---|---|
+| `REGISTRY.md:22` | `- **Claims retratados**: C-012, C-013 (R-09, R-10) — **mecanismo agora explicado por C-108**` | sim, em par |
+| `F-02:7` (cabecalho) | `retracted: [C-012, C-013]` | nao |
+| `F-02:30` | `~~[C-013]~~ "θ_EC = 0.894 mede GRH" — RETRATADO.` | nao |
+
+E `REGISTRY.md:101` continua com `⚠️`, **sem** a marca `~~…~~ ❌ R-NN` que a convencao aplica em
+`C-004`, `C-034`, `C-046` e, desde 14/ago, `C-012` (`REGISTRY.md:100`).
+
+Tres consequencias que registro como medicao, sem executar nada:
+
+1. **a saida (3) e maior do que `OP-053` a descreve.** Tirar `C-013` da linha 22 deixaria `F-02`
+   declarando a retratacao em dois lugares — o registro continuaria contraditorio, so que entre
+   arquivos em vez de dentro de um. (3) exige tocar `F-02` tambem;
+2. **a saida (1) colide com a regra append-only, e a colisao e literal.** (1) e *"acrescentar
+   `C-013` a coluna de referencia de `R-10`"* — isso e **editar linha existente**, o que
+   `RETRACTIONS.md:19` proibe em letra. A unica forma append-only de fazer `C-013` constar do
+   ledger e **acrescentar uma linha nova** — que e, operacionalmente, a saida (2). Entao (1) ou
+   nao convive com a regra, ou colapsa em (2). Nao escolho; registro que (1) como redigida nao tem
+   caminho limpo;
+3. **`F-02:30-31` ja traz enunciado e motivo** (*"Valor reflete variância trivial de random walk,
+   não estrutura espectral"*). Se o dono for por (2), o material de uma `R-14` **ja existe
+   escrito** — mas escrito contra o enunciado interpretativo de `F-02`, nao contra o de
+   `REGISTRY:101` (secao 4).
+
+## 6. Por qual saida a evidencia congelada fecha — **(2) ou (3), e o bundle nao me da como escolher**
+
+O criterio de morte manda: sem mencao a `C-013` e sem mencao a `θ_EC`/`0.894`/`detrend linear`,
+*"nenhuma retrata `C-013` e a saida e (2) ou (3) — e a escolha entre elas depende de o 0.894 estar
+ou não derrubado, que é medição e não bibliografia"*. As duas condicoes se verificaram (secoes 1 e 2).
+
+**A escolha esta fora do meu escopo (secao 3 do briefing), e alem disso o corpus congelado nao a
+decide** — ele fala nos dois sentidos, na mesma semana e sobre o mesmo numero:
+
+| fonte congelada | verbatim | direcao |
+|---|---|---|
+| `m2_ec_psiE.cpp:288` | `printf("  θ_EC (Σa_p/√p, ANTIGO):     0.894 (era soma ERRADA!)\n\n");` | contra `0.894` |
+| `resultados_m2_ec_logdetrend_2026-05-17.md:11` | `\| **LINEAR** (μ·π(X)) \| 0.893 \| 0.68 \| Remove drift de 1ª ordem, insuficiente \|` | contra |
+| `resultados_m2_ec_logdetrend_2026-05-17.md:12` | `\| **LOG** (C·ln X) \| **0.547** \| **0.39** \| ← MELHOR resultado, próximo de GRH! \|` | contra |
+| `resultados_m2_ec_logdetrend_v2_2026-05-17.md:29` | `**O detrending linear (μ·π) está CORRETO.** O R²=1.000000 prova isso.` | a favor |
+| `resultados_m2_ec_logdetrend_v2_2026-05-17.md:58` | `1. **O detrending linear é o CORRETO** (R²=1.0)` | a favor |
+| `resultados_m2_ec_logdetrend_v2_2026-05-17.md:60` | `3. **θ_DEG* < 0.893 são ARTEFATOS** de detrending imperfeito` | a favor (e inverte o sentido de `0.547`) |
+| `verify_r09_wall_resultado.md:42-43` | *"o detrend, como no R-10, faz o resíduo decair por construção"* … *"É a mesma obstrução estrutural do R-09/R-10"* | contra, por mecanismo |
+
+Os dois documentos de **17/mai** — mesma data, mesma familia — afirmam o oposto um do outro sobre
+o detrend linear. **Isso e mais forte do que "esta fora do escopo": e um negativo sobre o metodo.**
+Nenhuma leitura documental adicional escolhe entre (2) e (3), porque a bibliografia esta empatada
+contra si mesma. So medicao desempata.
+
+**O que faltaria medir, e quem pode medir.** Rodar `m2_ec_fast.cpp` e `m2_ec_logdetrend*.cpp` na
+mesma entrada, mesma maquina e mesma metrica, e responder: sob detrend linear em `Σa_p/√p`, `θ`
+converge a `0.894`, e esse valor sobrevive ao diagnostico de variancia trivial de `C-108`? E
+execucao de codigo, com ground truth e controles (papel `agente-cientifico`, tarefa propria, com
+criterio de morte). **Nao e desta tarefa**, cujo objeto e o registro. Proposta em
+`outbox/propostas.md`; quem cria e o revisor.
+
+**Tentativa unica, conforme secao 9 do briefing.** A leitura decidiu as duas perguntas literais na
+primeira passada e nao decidiu a clausula final. Registro a indecisao como resultado, com o motivo
+acima.
+
+## 7. O que `m2_generic_run.cpp` e `m2_ec_psiE.cpp` calculam e imprimem
+
+`m2_generic_run.cpp` (189 linhas, curva `y²=x³+3x+5`):
+
+- acumula `psiE`, `S1` e `S2` e imprime os tres (linhas 103-105);
+- estima o limite `S1_inf = S1` no `X_max` (linha 113) e o drift `mu2 = S2/cnt` (linha 116);
+- ajusta `α` por janelas para dois residuos (linhas 173-174) e imprime o quadro final com
+  `θ_S1 = α+0.5` (linha 180) e `θ_S2 = α+0.5` (linha 183), rotulando
+  `S1 = Σ a_p·log(p)/p [CONVERGENTE, detrend exato]` (179) e `S2 = Σ a_p/√p [detrend linear]`
+  (182), ao lado de `θ_Riemann (ζ): 0.503 ± 0.019` (185) e `GRH predicts: θ = 0.500` (186).
+
+`m2_ec_psiE.cpp` (299 linhas) imprime o diagnostico final com `θ_EC (ψ_E, CORRETO)` calculado a
+partir de `th_psi` (linha 287) e, **como texto fixo no `printf`**, `θ_EC (Σa_p/√p, ANTIGO): 0.894
+(era soma ERRADA!)` (linha 288). Registro a natureza da linha: `0.894` ali e **literal no
+codigo-fonte**, nao valor recomputado pelo programa — o instrumento **repete** o numero para
+chama-lo de errado, e nao o remede. Isso limita o quanto essa citacao pesa como medicao, e o
+registro pelos dois lados e deliberado.
+
+Nenhum dos dois arquivos contem a string `0.363` (comando: `grep -n "0.894\|0\.363" *.cpp` → um
+unico acerto, `m2_ec_psiE.cpp:288`). O `0.363` de `R-10` e valor de execucao, nao literal de
+codigo: **nao ha, no bundle, o output que o produziu.**
+
+## 8. Qual documento se declara base de qual claim — e a anomalia
+
+Verbatim, as duas primeiras linhas de cada documento de resultado:
+
+| documento | linhas 1-2 | numero de destaque |
+|---|---|---|
+| `resultados_m2_ec_2026-05-14.md` | `# M₂ para Curva Elíptica — Resultados` (nao declara claim) | `θ_EC(detrended, 50M)` = `0.894`, nota *"Detrend com π(X) exato"* (linha 9) |
+| `resultados_m2_ec_2026-05-16.md` | `# C-012: M₂ para L(E,s) — Resultado DEFINITIVO (16/mai/2026)` / `> Documento base para o claim C-012.` | `m2_ec_fast (Σa_p/√p, 50.8M) … **0.894** … Linear (μ·π)` (linha 47) |
+| `resultados_m2_ec_logdetrend_2026-05-17.md` | `# C-013: M₂ EC Detrending Logarítmico — Resultado (17/mai/2026)` / `> Documento base para o claim C-013.` | `θ_LOG = 0.547` (linha 12); LINEAR aparece como `0.893`, *"insuficiente"* (linha 11) |
+| `resultados_m2_ec_logdetrend_v2_2026-05-17.md` | `# OP-011 V2: Detrending Avançado — Resultados (17/mai/2026)` (nao declara claim) | reabilita o linear (linhas 29, 58, 60) |
+
+**Anomalia, reportada antes de interpretada.** Esperado: o documento que se declara *"base para o
+claim `C-013`"* conteria o enunciado de `C-013`. Observado: ele e o documento do detrend
+**logaritmico**, seu numero de destaque e `θ_LOG = 0.547`, e o unico valor linear que ele traz e
+`0.893` — **nao** `0.894` — classificado como *"insuficiente"*. O `0.894` de `REGISTRY:101`
+aparece nos documentos de **14/mai** (linha 9) e **16/mai** (linha 47), este ultimo declarado base
+de **`C-012`**, e a data `14/mai` da linha 101 bate com o primeiro.
+
+Por que e estranho: o enunciado registrado de `C-013` (valor, metodo e data) rastreia para
+documentos que **nao** se declaram base dele, enquanto o que se declara base dele reporta outro
+metodo, outro numero, e classifica o metodo do enunciado como insuficiente.
+
+Teste que distingue erro documental de fenomeno: comparar o output bruto das duas execucoes de
+50.8M primos (14/mai e 17/mai) e ver se `0.894` e `0.893` sao a mesma medicao com arredondamento
+diferente ou duas execucoes distintas. **O bundle nao traz esses outputs** —
+`m2_logdetrend_results.txt` e citado em `resultados_m2_ec_logdetrend_2026-05-17.md:61` e nao esta
+congelado. Lacuna de montagem, registrada, nao contornada.
+
+**Paro aqui, e digo que toquei.** Se *"Drift residual é logarítmico"* (celula de Evidencia da
+linha 101) **substitui** ou **convive** com `0.894` e exatamente a pergunta de `T-049`
+(`criterio_de_morte` dela, no bundle). **Nao a decido.** Registro so o fato bibliografico de qual
+documento se declara base de que, que o criterio de aceitacao 4 pede.
+
+## 9. Avaliacao da varredura do montador (secao 6 do briefing)
+
+**Confirmo os dois negativos que me competem, por leitura propria e independente:** `C-013`,
+`θ_EC`, `0.894` e `detrend` dao **0** nos dois ledgers. Minha busca e a dele coincidem, e a minha
+nao herdou a lista dele — refiz termo a termo.
+
+**O metodo sustenta o negativo? Parcialmente, e o limite que mais pesa nao e o que ele destaca.**
+
+- **limite 1 (grafia nao prevista): pesa pouco aqui.** O universo e 22 + 22 linhas, e eu **li as
+  44 inteiras**, nao so busquei nelas. Grafia alternativa nao escapa de leitura integral. Esse
+  limite seria serio numa varredura de 8.076 arquivos, nao neste recorte;
+- **limite 3 (sinonimo semantico): e o unico que realmente pesava, e esta fechado** — pela leitura
+  dos 13 enunciados (secao 2), nao pela busca. Foi o que o criterio de morte mandou fazer, e e o
+  que transforma o negativo de string em negativo de conteudo;
+- **limite 2 (`brain.db` nao aberto): irrelevante para esta pergunta, e concordo em deixa-lo
+  aberto.** Ele e regenerado do `REGISTRY`; se divergir, o defeito e de regeneracao, nao de
+  retratacao.
+
+**O que ainda faltaria, e que nenhum dos tres limites nomeia:** a varredura cobre os **dois
+ledgers** e o **repositorio por string**, mas a pergunta *"existe retratacao registrada de
+`C-013`?"* tem uma terceira forma — **retratacao declarada fora do ledger**, com enunciado e
+motivo, sem `R-NN`. Ela existe, esta no bundle, e nenhuma das duas varreduras a classificaria como
+retratacao: `F-02:30-31` (secao 5). O negativo *"nenhuma das 13 retrata `C-013`"* continua valido;
+o que ele **nao** cobre e que a afirmacao de retratacao vive em outro lugar, sem numero. Essa e a
+lacuna que eu acrescentaria a secao 6, e e o motivo pelo qual a saida (3) custa mais do que
+`OP-053` estima.
+
+**Onde o briefing subestima o proprio achado, e contradigo:** a secao 6 diz que contagem igual nos
+dois ledgers *"e consistente com serem duas copias do mesmo ledger"*. E consistente, mas o texto
+**difere em 8 das 13** (secao 3), e a evidencia de `R-12` documenta um periodo de dessincronia. As
+duas copias sao mantidas **independentemente**, nao espelhadas. Isso nao muda resposta nenhuma
+desta tarefa e nao reprova a varredura — mas quem citar "o ledger" precisa dizer **qual**.
+
+## 10. Oportunidade roteada — `OP-118`
+
+Chegou por `papel_alvo: agente-cientifico`. Li. **Nao morde esta ordem, e a razao e estrutural:**
+`OP-118` mede poder de modelo nulo, e `T-045` nao propoe estatistica candidata, nao roda nulo e
+nao produz permutacao nenhuma — nao ha fracao de fechamento a reportar. Concordo com a secao 8 do
+briefing: a ausencia de modelo nulo aqui e correta, nao lacuna. Registro a leitura para que a rota
+nao pareca silenciosa.
+
+## 11. O que medi, o que nao medi, e o limite do que afirmo
+
+**Medi** (tudo contra `bundle/arquivos/`, com digest conferido):
+
+1. `R-10` nao menciona `C-013` em campo nenhum, nas duas copias, e retrata `θ_S1` (`0.363`, soma
+   `Σ a_p·log(p)/p`), nao `θ_S2` (`Σa_p/√p`, detrend linear);
+2. nenhuma das 13 menciona `θ_EC`, `0.894` ou `detrend linear`, nem por string nem por enunciado;
+3. as duas copias concordam em substancia e divergem em texto em 8 das 13; `R-09` e `R-10` estao
+   entre as que **nao** divergem (so a data muda de formato);
+4. as tres redacoes do enunciado de `C-013` sao, na verdade, **duas**: a de `REGISTRY:101` (= a de
+   `OP-053`), que e uma medicao, e a de `F-02:30`, que e uma interpretacao;
+5. a retratacao de `C-013` e afirmada em **tres** lugares (`REGISTRY:22`, `F-02:7`, `F-02:30`) e
+   registrada em **zero**;
+6. o que cada `.cpp` calcula e imprime, com linha;
+7. qual documento de resultado se declara base de qual claim, com linha — e a anomalia da secao 8.
+
+**Nao medi, e nao afirmo:**
+
+- se `0.894` esta cientificamente derrubado. **Nao rodei nada.** Ausencia de retratacao registrada
+  **nao** e evidencia de que o valor esta certo, e o inverso tambem nao vale;
+- se `C-108`, verificado ate `X = 10⁶`, autoriza retratar claims medidos a `10⁸`–`10⁹`;
+- a pergunta de `T-049` (a Evidencia da linha 101 substitui ou convive com `0.894`) — toquei na
+  secao 8 e parei;
+- a escolha A/B/C de `T-033` secao 3.8 — e do dono, pendente desde 14/ago;
+- qualquer coisa sobre a duplicata dos `.cpp` em `obsidian/labs/…/codigo/`: o bundle me deu um lado
+  so (secao 11 do briefing);
+- contagem de onde `θ_EC`/`0.894` aparecem no repositorio: **o bundle nao me deu esse universo**.
+  Os numeros da secao 6 do briefing (570/137, 368/113, 184/101) sao medicao do montador, com os
+  limites que ela declara, e eu nao os reproduzi.
+
+**Limites do que afirmo:**
+
+- **e retrato datado.** O `REGISTRY.md` congelado e de 2026-08-16 e o legado tem autocommit
+  (`OP-113`). Nao afirmo nada sobre o estado **atual** do arquivo;
+- **nao promovo, nao retrato, nao reclassifico, nao escrevo em `obsidian/`.** Nenhum estado de
+  `C-012`, `C-013`, `R-10` ou `C-108` foi tocado. As tres saidas de `OP-053` sao edicoes no legado
+  e sao ato do dono;
+- **nao acuso.** O que se conclui e que **o registro falta** — nao que alguem fabricou retratacao.
+  A leitura mais economica e prosaica: `R-09` e `R-10` nasceram no mesmo dia, do mesmo programa, e
+  o resumo da linha 22 emparelhou dois claims com duas retratacoes sem que a segunda ligacao
+  existisse no ledger. Isso e hipotese minha, nao medicao;
+- **`passou` significa so** que a execucao satisfez o criterio pre-registrado. Nao e hipotese
+  provada nem claim confirmado.
+
+## 12. Escritas
+
+`research/tarefas/T-045/outbox/resultado.md` e `research/tarefas/T-045/outbox/propostas.md`.
+Nada fora da `outbox/`.
+
+## legacy/brain/fronteiras/F-02_curvas_elipticas.md
 
 ---
 id: F-02
@@ -3395,7 +4516,376 @@ explícita ou FFT sobre séries de Dirichlet.
 - [ ] Submeter preprint CM Resonance (Lei do Ressonador é sólida)
 - [ ] ~~M₂ com detrend logarítmico~~ → abordagem abandonada
 
-## obsidian/brain/codigo/pesquisas/primos_curva_eliptica/codigo/m2_generic_run.cpp
+## research/oportunidades/OP-053-resumo-do-registry-declara-c-013-retratado-por-r-10-mas-a-r-.md
+
+---
+id: OP-053
+tipo_documento: investigacao.oportunidade
+estado_documental: ativo
+autoria: Guilherme Farias Lima
+tipo: defeito
+classe_defeito: divergencia-nao-comparada
+estado: em_tarefa
+origem: OP-033, ao marcar C-012
+papel_alvo: revisor-critico
+criado_em: 2026-08-14
+atualizado_em: 2026-08-15
+---
+
+# OP-053 — resumo do REGISTRY declara C-013 retratado por R-10, mas a R-10 retrata outra frase e nao o cita
+
+## Oportunidade
+
+A linha 22 do `REGISTRY` declara *"Claims retratados: **C-012, C-013** (R-09, R-10)"*, mas a
+seção 3 não corrobora a metade `C-013`: a linha de `R-10` retrata a frase *"θ_S1=0.363
+confirma GRH via soma convergente"* e cita como referência `m2_generic_run.cpp` — **não**
+`C-013`, cujo enunciado é `θ_EC(Σa_p/√p, detrend linear) = 0.894`.
+
+Falseável: se `R-10` cobre `C-013`, a coluna de referência dela deve citá-lo, como `R-09`
+cita `C-012` e `R-04` cita `C-004`. Não cita.
+
+
+## Por que vale
+
+Medido em 2026-08-14, ao aplicar a convenção de retratação em `C-012` (OP-033). Das 13
+retrações, 6 citam claim na coluna de referência, e o cruzamento dessas 6 com a tabela dá:
+
+| claim | retração que o cita | tem a marca `~~…~~ ❌ R-NN`? |
+|---|---|---|
+| `C-004` | `R-04` | sim |
+| `C-034` | `R-08` | sim |
+| `C-046` | `R-03` | sim |
+| `C-012` | `R-09` | **não** — corrigido em 14/ago |
+| `C-044` | `R-12` | não, e **está certo**: `R-12` é retratação *parcial* da 4ª lei, e a própria linha de `C-044` já a documenta |
+| `C-051` | `R-07` | não, e **está certo**: `R-07` retrata *"Gaps seguem GUE"* e `C-051` diz *"não-GUE"* — `C-051` é a **prova** da retração, não o retratado |
+
+Ou seja: a coluna de referência de uma retração mistura *o claim retratado* com *a evidência
+que a sustenta*, e só a leitura do enunciado distingue os dois. Foi o que quase me fez marcar
+`C-051` como retratado.
+
+`C-013` é o caso que sobra e que nenhuma das duas leituras resolve: o resumo afirma a
+retratação e a seção 3 não a registra. Marcá-lo com base só no resumo seria afirmar mais do
+que a evidência sustenta — o mesmo tipo de salto que `R-09` retratou. O que se perde ao não
+fazer: `C-013` fica com `⚠️` e o resumo continua contradizendo a seção 3, e quem ler o
+resumo acredita numa retração que não existe onde as retrações moram.
+
+
+## Custo estimado
+
+Baixo em execução, e a decisão é científica e não de rito. Três saídas plausíveis:
+
+1. `R-10` de fato cobre `C-013` e a coluna de referência dela está incompleta — conserto:
+   acrescentar `C-013` ali, e então marcar o claim;
+2. `R-10` **não** cobre `C-013`, e falta uma retração própria — conserto: registrar `R-14`
+   com o enunciado de `C-013` e a medição que o derruba;
+3. `C-013` não está retratado, e o resumo é que erra — conserto: tirar `C-013` da linha 22.
+
+Quem decidir precisa ler `m2_generic_run.cpp` e o `m2_ec_psiE.cpp`, que imprime
+*"θ_EC (Σa_p/√p, ANTIGO): 0.894 (era soma ERRADA!)"* — o mesmo 0.894 de `C-013`, chamado
+de errado pelo instrumento. Isso favorece (1) ou (2), mas não decide entre eles.
+
+Qualquer edição no `REGISTRY` custa a recertificação das 84 entidades
+(`research/ferramentas/recertificar.js`, um comando).
+
+
+## Critério de morte
+
+Ler a coluna de referência das 13 retrações e o enunciado de cada uma. Se `R-10` mencionar
+`C-013` em qualquer campo, ou se seu enunciado for o de `C-013` sob outra redação, esta
+oportunidade morre como erro de leitura minha e o conserto é a saída (1).
+
+Se, além disso, nenhuma das 13 retrações mencionar `θ_EC`, `0.894` ou `detrend linear`,
+então nenhuma retrata `C-013` e a saída é (2) ou (3) — e a escolha entre elas depende de o
+0.894 estar ou não derrubado, que é medição e não bibliografia.
+
+
+## Busca de duplicata
+
+Buscado por `C-013`, `R-10`, `0.894` e `retratad` na fila `OP-001..OP-052` e no `REGISTRY`.
+
+- `OP-033` aponta a mesma linha 101 por outro motivo — data e evidência —, e foi encerrada;
+- `OP-038` refuta a premissa de data de `OP-033` e não toca na retratação;
+- `OP-031` trata de `C-108`, e `OP-032` de `R-06`: outras linhas.
+
+Nenhuma registra que o resumo afirma uma retratação que a seção 3 não corrobora.
+
+
+## Decisão
+
+**Aceita pelo planejador em 2026-08-15.** Encaminhada para `T-045`.
+
+## research/oportunidades/OP-033-registry-linha-101-c-013-e-incoerente-com-seu-proprio-docume.md
+
+---
+id: OP-033
+tipo_documento: investigacao.oportunidade
+estado_documental: ativo
+autoria: Guilherme Farias Lima
+tipo: defeito
+classe_defeito: divergencia-nao-comparada
+estado: encerrada
+origem: T-033
+criado_em: 2026-08-14
+atualizado_em: 2026-08-14
+---
+
+# OP-033 — REGISTRY linha 101 (C-013) e incoerente com seu proprio documento-base: datada 14/mai contra base de 17/mai, guarda 0.894 que a base chama insuficiente
+
+## Oportunidade
+
+A linha 101 do REGISTRY (C-013) esta incoerente com o documento que se declara sua base, independentemente da contradicao prosa contra tabela: e datada 14/mai enquanto a base e de 17/mai, guarda 0.894 (detrend LINEAR, que a base classifica como insuficiente) e cita como evidencia Drift residual e logaritmico, que e o achado que substitui esse valor por theta_LOG = 0.547.
+
+## Por que vale
+
+E separavel da decisao de merito sobre C-012/C-013: mesmo que o dono decida manter as duas linhas como confirmadas, a linha continua errada contra a sua propria fonte. Registrar em separado impede que o defeito seja enterrado junto com a decisao de merito, que e o que aconteceu ate agora. Alem disso os dois documentos-base discordam entre si na mesma corrida de 50.8M primos: o de 16/mai reporta theta_raw = 1.10 e detrended = 0.894; o de 17/mai reporta RAW = 1.200 e LINEAR = 0.893.
+
+## Custo estimado
+
+Baixo em execucao, alto em autoridade: uma linha do REGISTRY, que vive em obsidian/. Escolher qual valor vale (0.894, 0.893 ou 0.547) e revisao cientifica do dono, nao conserto de registro.
+
+## Critério de morte
+
+Comparar os dois documentos-base linha a linha para a mesma corrida. Se a diferenca 1.10 contra 1.200 e 0.894 contra 0.893 tiver explicacao declarada em algum dos dois (corridas distintas, arredondamento declarado), a incoerencia e aparente e esta oportunidade morre.
+
+## Busca de duplicata
+
+Buscado por C-013, por 0.894, por 0.893 e por linha 101 nas 47 fontes do bundle de T-033 e na fila OP-001..OP-030. OP-020 cobre a contradicao prosa contra tabela; este defeito e o que sobra depois de ela ser resolvida em qualquer direcao.
+
+## Decisão
+
+**Encerrada em 2026-08-14. A acusação como escrita cai; o defeito ao lado dela é real e foi
+consertado.**
+
+**O que cai.** A oportunidade afirma que a linha 101 é *"datada 14/mai contra base de
+17/mai"*. A premissa é que a coluna `Data` registra quando a linha foi **escrita**, e o
+próprio `REGISTRY` a refuta: `C-014`, três linhas abaixo, tem `13→21/mai`. Uma linha escrita
+uma vez não tem duas datas de escrita; uma **medição** tem. `OP-038` já havia registrado
+isso, e tem razão.
+
+**O que é real, e nenhuma das duas viu.** O mesmo arquivo se contradizia: a linha 22 declara
+*"Claims retratados: C-012, C-013"* enquanto a linha 100 mostrava `C-012` com **✅**. A
+convenção de retratação existe e é aplicada em `C-004`, `C-034` e `C-046` — texto riscado,
+`❌`, e o `R-NN`. `C-012` não a tinha. Agora tem:
+
+> `| C-012 | ~~Σa_p/√p é soma correta para M₂ EC~~ | ❌ R-09 | … |`
+
+O instrumento é mais duro que o registro: `m2_ec_psiE.cpp` imprime *"θ_EC (Σa_p/√p,
+**ANTIGO**): 0.894 (era soma **ERRADA**!)"*. `R-09` retratou exatamente o enunciado de
+`C-012`, em 17/mai.
+
+**A varredura das 13, e dois falso-positivos meus.** Das 13 retrações, 6 citam claim. Três
+estavam marcadas. Das outras três, **só `C-012` era defeito**:
+
+| claim | por que não é defeito |
+|---|---|
+| `C-051` | `R-07` retrata *"Gaps seguem GUE"*; `C-051` diz *"não-GUE"* e *"Refuta GUE"*. É a **prova** da retração, não o retratado |
+| `C-044` | `R-12` é retratação **parcial** da 4ª lei, e a linha de `C-044` já a documenta em texto. Leis 1–3 intactas |
+
+A coluna de referência de uma retração mistura *o claim retratado* com *a evidência que a
+sustenta*, e só ler o enunciado distingue os dois. Quase marquei `C-051` como retratado.
+
+**O que ficou aberto:** `C-013` é declarado retratado **só no resumo** — a linha de `R-10`
+retrata outra frase e cita `m2_generic_run.cpp`, não `C-013`. Marcá-lo com base só no resumo
+seria afirmar mais do que a evidência sustenta. Registrado como `OP-053`, com as três saídas
+possíveis e o critério que decide entre elas.
+
+84 entidades recertificadas (`recertificar.js`).
+
+---
+
+## Verificação posterior — a marcação de `C-012` não escolheu nada, e o `REGISTRY` era o único fora de passo
+
+Registrado em 2026-08-14, depois de a revisão independente de `OP-038` levantar a dúvida de
+se marcar `C-012` teria antecipado uma escolha que a §3.8 da entrega de `T-033` reservava ao
+dono. **Não antecipou**, e a verificação mostra algo mais forte.
+
+**As três opções da §3.8, e o que cada uma faz com `C-012`:**
+
+| opção | `C-012` | `C-013` |
+|---|---|---|
+| **A** | `❌ R-09` | `❌ R-10` |
+| **B** | retira da lista de retratados | idem |
+| **C** | `❌ R-09` | rebaixado por cláusula |
+
+`A` e `C` fazem **a mesma coisa** com `C-012`. Marcá-lo é a interseção das duas, e a escolha
+real entre elas — que segue do dono — é sobre `C-013`, deixado intacto e rastreado por
+`OP-053`.
+
+**A opção `B` está praticamente vedada, e não por opinião minha.** Ela exigiria, cumulativamente:
+
+1. editar `obsidian/brain/.research/RETRACTIONS.md`, cuja linha 19 diz *"REGRA: Para adicionar,
+   APENAS adicionar nova linha no final. **NUNCA editar linhas existentes**"*;
+2. reverter `obsidian/brain/fronteiras/F-02_curvas_elipticas.md:27`, que **já** escreve
+   o claim riscado como wikilink, seguido de *"Σa_p/√p é a soma correta para M₂ EC — RETRATADO"* — a fronteira aplicava a
+   convenção há meses;
+3. retratar `C-108`, que está `✅` e diz *"Explica R-09/R-10"* (`REGISTRY.md:110`).
+
+**Ninguém no acervo defende que `R-09` está errada.** A busca por quem afirme hoje que
+`Σa_p/√p` é a soma correta devolve apenas citações da frase **retratada**. Em sentido oposto,
+`obsidian/brain/propostas_arquivadas/P-009_.../PROPOSTA.md:15` trata `R-09` como vinculante e
+**condiciona a enação** de uma proposta a demonstrar que o estimador remove o termo trivial.
+
+**E o defeito já tinha sido nomeado, há quase três meses.** A auditoria de 19/mai — integrada
+ao canônico hoje mesmo, como `research/linhagens/ces/CES-auditoria-m2-ec-2026-05-19.md:49` —
+registra: *"`obsidian/brain/REGISTRY.md` **ainda lista `C-012` como confirmado**"*, ao lado de
+`R-09` em `RETRACTIONS.md`. É a mesma auditoria cujo bloqueio o cabeçalho da preparação
+apagava (`OP-042`).
+
+Ou seja: `RETRACTIONS.md`, `F-02` e uma auditoria de maio já tratavam `C-012` como retratado.
+**O `REGISTRY` era o único fora de passo**, e a marcação o pôs em linha com os três — não
+resolveu mérito científico nenhum.
+
+**O que continua aberto, e é de mérito:** se a verificação de `C-108` a `X ≤ 20000` autoriza
+retratar claims medidos a `10⁸`–`10⁹` (§3.5-B3). Essa pergunta tem oportunidade própria e
+anterior — `OP-031`, sobre a razão de `C-108` não se manter fora da década testada — e a
+marcação de `C-012` não a decide nem a impede.
+
+**A revisão adversarial que eu havia encomendado para tentar derrubar este raciocínio não
+chegou a concluir** (limite de sessão). A verificação acima foi feita por leitura direta dos
+arquivos citados, e cada afirmação traz o caminho e a linha.
+
+## research/oportunidades/OP-057-linha-101-do-registry-cita-como-evidencia-o-achado-que-inval.md
+
+---
+id: OP-057
+tipo_documento: investigacao.oportunidade
+estado_documental: ativo
+autoria: Guilherme Farias Lima
+tipo: defeito
+classe_defeito: divergencia-nao-comparada
+estado: em_tarefa
+origem: OP-033, metade que sobreviveu a refutacao de datas (OP-038)
+papel_alvo: revisor-critico
+criado_em: 2026-08-14
+atualizado_em: 2026-08-15
+---
+
+# OP-057 — linha 101 do REGISTRY cita como evidencia o achado que invalida o metodo do proprio valor: 0.894 por detrend linear contra Drift residual e logaritmico
+
+## Oportunidade
+
+A linha 101 de `obsidian/brain/REGISTRY.md` é:
+
+> `| C-013 | θ_EC(Σa_p/√p, detrend linear) = 0.894 | ⚠️ | Drift residual é logarítmico | 14/mai |`
+
+O **valor** foi obtido por *detrend **linear***. A célula de **Evidência** afirma que o drift
+residual é ***logarítmico***. A linha cita como evidência exatamente o achado que invalida o
+método que produziu o seu próprio número — e a base substitui `0.894` por `θ_LOG = 0.547`.
+
+Falseável: se o detrend linear e o achado do drift logarítmico forem compatíveis, esta
+oportunidade morre. A célula de Evidência de um claim deve sustentá-lo, não descrevê-lo como
+superado.
+
+
+## Por que vale
+
+**É a metade de `OP-033` que sobreviveu**, e ninguém a separou até agora.
+
+`OP-033` trazia dois argumentos contra a linha 101, e a decisão que a encerrou derrubou só o
+primeiro:
+
+| argumento de `OP-033` | depende da coluna `Data`? | estado |
+|---|---|---|
+| *"datada 14/mai contra base de 17/mai"* | **sim** | **caiu** — `OP-038` mostrou que `Data` registra o fato, e `C-014` (`13→21/mai`) prova no lugar |
+| o valor contradiz a própria célula de Evidência | **não** | **de pé** |
+
+A separação está no documento original, e foi ignorada por três leituras seguidas: em
+`research/tarefas/T-033/outbox/resultado.md:352-358`, §3.6-2 traz o gap de datas e **depois**
+acrescenta, marcado *"Pior:"*, o argumento de conteúdo. Nem o parecer de `agente-1`, nem o de
+`agente-2`, nem a decisão que encerrou `OP-033` distinguem os dois — apurado por dois
+revisores independentes em 2026-08-14 ao fechar `OP-038`.
+
+**O que se perde ao não fazer:** a linha 101 continua declarando um número cuja evidência
+declarada o desmente, e é a mesma linha que `OP-053` disputa por outro eixo (se `C-013` está
+ou não retratado). Quem for decidir `OP-053` lê a linha 101 e encontra dois problemas
+distintos sem saber que são dois.
+
+**Reforço não resolvido, medido por revisão independente:** as duas bases de `C-013`
+discordam **entre si** — `1.10` contra `1.200`, `0.894` contra `0.893`
+(`resultado.md:359-363`, reforço 3 de §3.6). Isso é qualidade de dado e também não depende de
+datas. `OP-053` não o cobre.
+
+
+## Custo estimado
+
+**Baixo em execução; a decisão é científica.** Três saídas, e a escolha entre elas não é de
+rito:
+
+1. a célula de Evidência está errada e deveria citar o que sustenta `0.894` — conserto: trocar
+   a célula;
+2. o **valor** está superado e a célula de Evidência está certa — conserto: a linha passa a
+   declarar `θ_LOG = 0.547`, e `0.894` vira histórico;
+3. as duas coisas convivem porque medem objetos diferentes — conserto: a linha precisa dizer
+   qual, porque hoje não diz.
+
+A saída (2) interage com `OP-053`: se o valor cai por superação, a pergunta *"`C-013` está
+retratado?"* muda de natureza. As duas devem ser decididas juntas, e nesta ordem.
+
+Escrever em `obsidian/` exige decisão do dono. Qualquer edição no `REGISTRY` custa a
+recertificação das 84 entidades — um comando (`research/ferramentas/recertificar.js`).
+
+
+## Critério de morte
+
+Ler a base de `C-013` e responder: o achado *"Drift residual é logarítmico"* **substitui**
+`0.894` ou **convive** com ele?
+
+Se a base tratar `0.894` (detrend linear) e `θ_LOG = 0.547` como duas medições legítimas de
+objetos diferentes, esta oportunidade morre — a célula de Evidência estaria apenas incompleta,
+não contraditória, e isso é `menor`.
+
+Se a base classificar o detrend linear como **insuficiente** e apresentar `θ_LOG` como a
+correção, então a linha 101 declara um valor que a sua própria evidência aposenta, e o defeito
+é real.
+
+
+## Busca de duplicata
+
+Buscado por `0.894`, `θ_LOG`, `0.547`, `detrend` e `linha 101` na fila `OP-001..OP-056`.
+
+- `OP-033` **continha** este argumento, mas foi encerrada resolvendo só a metade das datas —
+  é por isso que esta existe;
+- `OP-053` disputa a mesma linha 101 por outro eixo: se o resumo pode declarar `C-013`
+  retratado sem retração que o cite. Não toca no valor nem na célula de Evidência;
+- `OP-038` comparou a divergência de severidade entre os dois pareceres e **registrou** esta
+  metade como não separada, sem resolvê-la;
+- `OP-031` trata de `C-108`, `OP-032` de `R-06`, `OP-051` de `C-073`: outras linhas.
+
+Nenhuma registra a contradição entre o valor da linha 101 e a sua própria célula de Evidência.
+
+
+## Decisão
+
+**Aceita pelo planejador em 2026-08-15.** Encaminhada para `T-049`.
+
+## research/tarefas/T-049/tarefa.md
+
+---
+id: T-049
+tipo_documento: operacao.tarefa
+estado_documental: ativo
+autoria: Guilherme Farias Lima
+tarefa_id: T-049
+estado_operacional: bloqueada
+papel: agente-cientifico
+classe: pesquisa
+prioridade: 1
+criterio_de_morte: Ler a base de `C-013` e responder: o achado *"Drift residual é logarítmico"* **substitui** `0.894` ou **convive** com ele?  Se a base tratar `0.894` (detrend linear) e `θ_LOG = 0.547` como duas medições legítimas de objetos diferentes, esta oportunidade morre — a célula de Evidência estaria apenas incompleta, não contraditória, e isso é `menor`.  Se a base classificar o detrend linear como **insuficiente** e apresentar `θ_LOG` como a correção, então a linha 101 declara um valor que a sua própria evidência aposenta, e o defeito é real.
+criado_em: 2026-08-15T16:38:07.710Z
+atualizado_em: 2026-08-19T12:13:22.382Z
+---
+
+# T-049 — linha 101 do REGISTRY cita como evidencia o achado que invalida o metodo do proprio valor: 0.894 por detrend linear cont
+
+## Objetivo
+
+A linha 101 de `obsidian/brain/REGISTRY.md` é:  > `| C-013 | θ_EC(Σa_p/√p, detrend linear) = 0.894 | ⚠️ | Drift residual é logarítmico | 14/mai |`  O **valor** foi obtido por *detrend **linear***. A célula de **Evidência** afirma que o drift residual é ***logarítmico***. A linha cita como evidência exatamente o achado que invalida o método que produziu o seu próprio número — e a base substitui `0.
+
+## Instrucoes
+
+Oportunidade de origem: research/oportunidades/OP-057-linha-101-do-registry-cita-como-evidencia-o-achado-que-inval.md (OP-057). Por que vale: **É a metade de `OP-033` que sobreviveu**, e ninguém a separou até agora. Custo estimado pela oportunidade: **Baixo em execução; a decisão é científica.** Três saídas, e a escolha entre elas não é de NAO promover claim, nao classificar e nao escrever em obsidian/: a barra de promocao e AGENTS.md secao 2.5 e quem a atravessa e o revisor-integrador. CRITERIO DE MORTE: Ler a base de `C-013` e responder: o achado *"Drift residual é logarítmico"* **substitui** `0.894` ou **convive** com ele?  Se a base tratar `0.894` (detrend linear) e `θ_LOG = 0.547` como duas medições legítimas de objetos diferentes, esta oportunidade morre — a célula de Evidência estaria apenas incompleta, não contraditória, e isso é `menor`.  Se a base classificar o detrend linear como **insuficiente** e apresentar `θ_LOG` como a correção, então a linha 101 declara um valor que a sua própria evidência aposenta, e o defeito é real. Criterio de aceitacao: a entrega declara o que mediu, o que nao mediu, e o limite do que afirma.
+
+## legacy/brain/codigo/pesquisas/primos_curva_eliptica/codigo/m2_generic_run.cpp
 
 // m2_generic_run.cpp — M₂ para curva GENÉRICA y²=x³+3x+5 (sem CM)
 // g++ -O3 -march=native -std=c++17 -o m2gen m2_generic_run.cpp
@@ -3587,7 +5077,7 @@ int main(){
     return 0;
 }
 
-## obsidian/brain/codigo/pesquisas/primos_curva_eliptica/codigo/m2_ec_psiE.cpp
+## legacy/brain/codigo/pesquisas/primos_curva_eliptica/codigo/m2_ec_psiE.cpp
 
 // m2_ec_psiE.cpp — M₂ Correto: ψ_E(X) = Σ a_p·log(p)
 //
@@ -3889,7 +5379,7 @@ int main(int argc, char** argv) {
     return 0;
 }
 
-## obsidian/brain/codigo/pesquisas/primos_curva_eliptica/codigo/m2_ec_fast.cpp
+## legacy/brain/codigo/pesquisas/primos_curva_eliptica/codigo/m2_ec_fast.cpp
 
 // m2_ec_fast.cpp — V9 otimizado: Cornacchia O(log p) + M₂ até 10⁹
 // g++ -O3 -march=native -std=c++17 -o m2fast m2_ec_fast.cpp -lm
@@ -4202,439 +5692,6 @@ int main(){
     printf("\nTempo total: %.1fs\n",chrono::duration<double>(chrono::high_resolution_clock::now()-T0).count());
     return 0;
 }
-
-## obsidian/brain/pesquisas/primos_curva_eliptica/resultados/resultados_m2_ec_2026-05-14.md
-
-# M₂ para Curva Elíptica — Resultados
-
-## Resultado
-
-| Medida | θ | CV | Nota |
-|--------|:---:|:---:|------|
-| **θ_Riemann** (ψ-x, ζ(s)) | **0.503** | 0.019 | M₂ estendido, 10⁶–10¹¹ |
-| θ_EC(raw, 50M) | 1.10 | 1.62 | 50.8M primos até 10⁹, sem detrend |
-| **θ_EC(detrended, 50M)** | **0.894** | **0.686** | Detrend com π(X) exato |
-| θ_EC(detrended, 664K) | 0.96 | 0.78 | Run anterior (10M) |
-| θ_EC(S1 raw, 2M) | 0.80 | 1.15 | Primeiro run |
-
-## Interpretação
-
-> [!WARNING]
-> O resultado **θ_EC ≈ 0.80 NÃO contradiz GRH**. É um efeito de escala insuficiente.
-
-### Por que θ_EC > 0.5?
-
-Para a zeta de Riemann: $\psi(X) = X + O(X^{1/2+\varepsilon})$. O "X" é o **termo principal**, e nós medimos θ no **resíduo** $\psi(X) - X$.
-
-Para L(E,s): $\sum_{p \leq X} a_p = C \cdot \text{Li}(X) + O(X^{1/2+\varepsilon})$, onde $C$ depende de $L(E,1)$ e do condutor. O problema é:
-
-1. **$C \neq 0$** para rank 0 (confirmado: L(E,1) ≈ 1.53)
-2. **Li(X) ~ X/ln(X)** cresce como X^{0.99...}
-3. Com apenas X = 2M, o drift $C \cdot \text{Li}(X) \sim X^{1}$ domina o noise $O(X^{0.5})$
-4. O M₂ mede θ ≈ 0.8 = média ponderada entre 1.0 (drift) e 0.5 (noise)
-
-### Comparação com M₂ Riemann
-
-| | M₂ Riemann | M₂ EC |
-|---|---|---|
-| Termo principal | $X$ (exato, subtraído) | $C·\text{Li}(X)$ (desconhecido) |
-| Escala usada | 10⁶–10¹¹ (5 décadas) | 10²–2×10⁶ (4.3 décadas) |
-| θ em 10⁶ | ~0.52 (já convergindo) | ~0.80 (drift domina) |
-| Convergência esperada | 10⁷ | **>10⁸** (precisa subtrair Li) |
-
-### Próximo Passo para Fechar
-
-Para medir θ_EC corretamente, precisamos:
-
-1. **Subtrair o drift**: Estimar $C$ via $L(E,1)$ e computar $\sum a_p - C \cdot \text{Li}(X)$
-2. **Ou escalar V9 para 10⁸ primos**: O noise X^{0.5} = 10⁴ dominaria o drift X^{1}/ln(X) ≈ 5×10⁶ — **ainda insuficiente**
-3. **Melhor abordagem**: Usar a soma $\sum a_p \cdot \log p / p$ (S3), que converge mais rapidamente
-
-## Dados Observados
-
-S_E(X)/X^{0.5} diverge monotonicamente de ~3 a ~-285 em [100, 2M].
-S_E(X)/X^{0.8} oscila entre -2.2 e +1.4 — confirmando θ ≈ 0.8 na escala atual.
-
-## Status
-
-- ✅ `m2_elliptic_grh.cpp` (4s, 148K primos)
-- ✅ `m2_ec_detrended.cpp` (26s, 664K primos)
-- ✅ `m2_ec_fast.cpp` (**37 min, 50.8M primos, Cornacchia + segmented sieve**)
-- 🎯 **θ_EC = 0.894** com detrend exato — redução de 1.10 → 0.89
-- 📊 M₂(α=0.40) estável em 6.3 décadas (0.1–0.8)
-- 📌 Próximo: detrend de 2ª ordem (subtrair Li(X) exato em vez de tendência linear) pode fechar θ→0.5
-
-## obsidian/brain/pesquisas/primos_curva_eliptica/resultados/resultados_m2_ec_2026-05-16.md
-
-# C-012: M₂ para L(E,s) — Resultado DEFINITIVO (16/mai/2026)
-> Documento base para o claim C-012.
-
-## Experimento Final: 5.76M primos até 10⁸ em C++ (176s)
-
-### 3 somas testadas lado a lado
-
-| Soma | θ medido | R² | Interpretação |
-|:----:|:--------:|:--:|:-------------:|
-| **S₁ = Σ a_p** | 1.423 | 0.9999 | Cresce ~ X^{3/2}/log X |
-| **ψ_E = Σ a_p·log(p)** | **1.500** | **0.9999** | Cresce ~ X^{3/2} (NÃO oscila!) |
-| **S₃ = Σ a_p/√p** | **0.918** | **0.9999** | Mais próximo de GRH |
-
-### Por que ψ_E = Σ a_p·log(p) NÃO é o análogo correto para curvas CM
-
-Para ζ(s): ψ(x) = Σ Λ(n) = x + O(x^{1/2+ε})
-- O "drift" é x, que é subtraído
-- O resíduo ψ(x)-x oscila como x^{1/2}
-
-Para L(E,s) com CM (y² = x³ + 7):
-- a_p tem média NÃO-ZERO para primos split: E[a_p | p≡1 mod 3] > 0 (bias do Eisenstein)
-- Σ a_p·log(p) ≈ C · ∫₂ˣ √t dt = C · (2/3)X^{3/2} → cresce como X^{3/2}
-- NÃO é analogável a ψ(x)-x porque o "drift" é X^{3/2}, não X
-
-### A soma S₃ = Σ a_p/√p é a mais informativa
-
-A normalização a_p/√p transforma o Hasse bound |a_p| ≤ 2√p em |a_p/√p| ≤ 2.
-Cada termo é O(1), e a soma acumula um random walk de ~π(X) passos:
-- CLT prevê: |S₃| ~ √π(X) ~ √(X/log X) ~ X^{0.5}/√(log X) → θ ≈ 0.5
-- Observado: θ ≈ 0.918 (raw), 0.894 (detrended)
-- O excesso sobre 0.5 vem do **drift secular** de S₃
-
-### O drift secular
-
-Para a curva CM y² = x³ + 7 com rank 0 e L(E,1) ≈ 1.53:
-- A soma Σ a_p/p^s para Re(s) > 1 converge para -L'(E,s)/L(E,s)
-- Para s → 1: o polo simples de -L'/L dá um drift logarítmico
-- **drift(X) ≈ C · log(X)** onde C depende de L(E,1) e do condutor
-
-O detrending linear (m2_ec_fast.cpp) subtraiu μ·π(X) onde μ = drift médio,
-reduzindo θ de 1.10 → 0.894. Mas o drift correto é **logarítmico**, não linear.
-
-### Conclusão
-
-| Método | θ raw | θ detrended | Detrend usado |
-|--------|:-----:|:-----------:|:-------------:|
-| m2_ec_fast (Σa_p/√p, 50.8M) | 1.10 | **0.894** | Linear (μ·π) |
-| m2_ec_psiE (Σa_p·logp, 5.7M) | 1.50 | N/A | Nenhum |
-
-**Veredicto**: O melhor resultado é **θ_detrended = 0.894** do m2_ec_fast.cpp.
-Para fechar θ → 0.5, é necessário:
-1. Detrending de 2ª ordem: subtrair C·log(X) em vez de μ·π(X)
-2. Escalar para 10¹⁰+ primos (mais décadas para convergência)
-3. Calcular C analiticamente via L(E,1) e condutor N_E
-
-### Estado: ⚠️ PARCIAL COM DIAGNÓSTICO COMPLETO
-
-A oportunidade 2 está MAPEADA com precisão cirúrgica:
-- A soma Σ a_p/√p é a correta (não Σ a_p·log p)
-- O drift é logarítmico (não linear)
-- θ_raw = 0.918, θ_linear = 0.894 → θ_log previsto ≈ 0.5-0.6
-- Para confirmar GRH: escala 10¹⁰ + detrend logarítmico
-
-## Arquivos Técnicos
-- [[m2_ec_fast.cpp]] — resultado de referência (50.8M primos, θ=0.894)
-- [[m2_ec_psiE.cpp]] — experimento com Σa_p·logp (mostra θ=1.5)
-- [[m2_ec_detrended.cpp]] — versão com detrend linear
-- [[hecke_ap.js]] — fórmula algébrica 4p = L² + 27M² (Motor V9)
-
-## obsidian/brain/pesquisas/primos_curva_eliptica/resultados/resultados_m2_ec_logdetrend_2026-05-17.md
-
-# C-013: M₂ EC Detrending Logarítmico — Resultado (17/mai/2026)
-> Documento base para o claim C-013.
-
-## Experimento: 50.8M primos até 10⁹ em C++ (2218s = 37 min)
-
-### Comparação de 4 métodos de detrending
-
-| Método | θ_EC | CV | Interpretação |
-|:------:|:----:|:--:|:-------------|
-| **RAW** (nenhum) | 1.200 | 1.37 | Drift domina completamente |
-| **LINEAR** (μ·π(X)) | 0.893 | 0.68 | Remove drift de 1ª ordem, insuficiente |
-| **LOG** (C·ln X) | **0.547** | **0.39** | ← MELHOR resultado, próximo de GRH! |
-| **LOGFIT** (A·ln X + B) | 0.628 | 1.12 | Fit com R²=0.376, impreciso |
-| θ_Riemann (ref) | 0.503 | — | Referência ζ(s) |
-
-### Insight principal
-
-O **detrending logarítmico** C·ln(X) reduziu θ de **1.200 → 0.547**, quase em cima do valor GRH de 0.5!
-
-A diferença entre LOG (0.547) e LOGFIT (0.628):
-- LOG usa `S2 - C·ln(X)` onde C é calibrado pelo fit
-- LOGFIT usa `S2 - (A·ln(X) + B)` = subtrai drift E intercepto
-- O intercepto B negativo (~-1.8M) desestabiliza o LOGFIT em escalas pequenas
-- O modo LOG é mais robusto porque não impõe um intercepto artificial
-
-### Problemas identificados
-
-1. **R² do fit log = 0.376** — O drift não é *exatamente* C·log(X). Há:
-   - Termos de ordem 2 (ex: C₂·(log X)²)
-   - Contribuição aritmética de √p na normalização
-   - O drift acumula como soma discreta sobre primos, não como função contínua
-
-2. **S2_raw(10⁹) = 6.4M** vs **noise esperado √π(X) ≈ 7131**
-   - Ratio drift/noise ≈ 900:1 — drift é avassalador
-   - Qualquer detrending precisa remover 99.9% do drift para revelar θ=0.5
-
-3. **Diagnóstico S2_logfit** mostra oscilação extrema:
-   - X=500: S2_logfit = +750K (drift fit positivo)
-   - X=78K: S2_logfit = -93K (negativo!)
-   - X=776M: S2_logfit = +3.4M (positivo)
-   → O fit global não captura a forma local do drift
-
-### Próximos passos para convergir θ → 0.5
-
-1. **Detrending por janela**: Calcular C(X) = dS2/d(ln X) localmente em janelas sobrepostas
-2. **Drift de 2ª ordem**: Usar S2 - (C₁·ln X + C₂·(ln X)²) (parábola em ln X)
-3. **Drift analítico**: Computar o drift exato via L(E,1) e a fórmula explícita para L(E,s)
-4. **Escala 10¹⁰**: Com drift correto removido, 1 década extra deve confirmar estabilidade
-
-### Dados brutos
-
-```
-mu_linear = 0.12652340
-Log fit: S2 ~ 166987.7708 * ln(X) + (-1788483.4390)  R²=0.376120
-C_log = 166987.7708
-Total: 50847534 primos, S2_final = 6433402.87
-```
-
-### Arquivos
-- [[m2_ec_logdetrend.cpp]] — programa principal
-- [[m2_logdetrend_results.txt]] — output completo
-
-### Veredicto
-
-**θ_LOG = 0.547 é o MELHOR resultado M₂ EC até agora.** Confirma que:
-1. O drift é fundamentalmente logarítmico (teoria correta)
-2. O expoente de crescimento é consistente com GRH (θ ≈ 0.5)
-3. O gap de 0.047 acima de 0.5 deve-se ao fit imperfeito (R²=0.376)
-
-**Status: ⚠️ DIAGNÓSTICO AVANÇADO — falta detrending de 2ª ordem**
-
-## obsidian/brain/pesquisas/primos_curva_eliptica/resultados/resultados_m2_ec_logdetrend_v2_2026-05-17.md
-
-# OP-011 V2: Detrending Avançado — Resultados (17/mai/2026)
-
-## Descoberta Principal: O drift é perfeito, o M₂ é que não captura √(ln X)
-
-### Fits do drift
-
-| Modelo | R² | Interpretação |
-|:------:|:--:|:-------------|
-| S₂ ~ μ·π(X) | **1.000000** | Drift é EXATAMENTE linear no número de primos |
-| S₂ ~ A·ln(X) + B | 0.376 | Péssimo — ln(X) ≠ π(X) |
-| S₂ ~ A·ln²X + B·lnX + C | 0.711 | Melhor, mas ainda impreciso |
-| S₂ ~ poly₃(ln X) | 0.898 | Melhora com grau, mas nunca chega a 1.0 |
-
-### Resultado: θ por método
-
-| Método | θ | CV |
-|--------|:---:|:---:|
-| RAW | 1.200 | 1.37 |
-| **LIN(μ·π)** | **0.893** | **0.68** |
-| DEG1(lnX) | 0.628 | 1.12 |
-| DEG2(lnX) | 0.617 | 0.88 |
-| DEG3(lnX) | 0.602 | 0.76 |
-| TWO-PASS | 0.692 | 0.91 |
-| QUAD(pi) | 0.834 | 0.63 |
-| θ_Riemann | 0.503 | ref |
-
-### Análise Teórica
-
-**O detrending linear (μ·π) está CORRETO.** O R²=1.000000 prova isso.
-
-Após subtrair μ·π(X), o resíduo é:
-$$S_{\text{det}}(X) = \sum_{p \leq X} \left(\frac{a_p}{\sqrt{p}} - \mu\right)$$
-
-Sob GRH, este resíduo deveria crescer como:
-$$|S_{\text{det}}(X)| \sim \sqrt{\pi(X)} \sim \sqrt{\frac{X}{\ln X}} = \frac{X^{1/2}}{\sqrt{\ln X}}$$
-
-O M₂ procura α tal que S²/X^{2α} seja constante. Mas:
-$$\frac{S^2}{X^{2\alpha}} \sim \frac{X/\ln X}{X^{2\alpha}} = \frac{X^{1-2\alpha}}{\ln X}$$
-
-Para estabilidade perfeita, precisaríamos X^{1-2α}/ln(X) = const, o que requer:
-- 1 - 2α = 0 (α = 0.5), MAS com fator 1/ln(X) decrescente
-
-Esse fator 1/ln(X) faz o M₂ "ver" um θ efetivo MENOR que 0.5:
-- Sobre [10³, 10⁹]: ln varia de 6.9 a 20.7 (fator 3×)
-- O M₂ interpreta isso como α ≈ 0.39, dando θ ≈ 0.89
-
-**θ_LIN = 0.893 é CONSISTENTE COM GRH!** O "excesso" de 0.39 sobre 0.5 é a correção logarítmica 1/√(ln X), que o método M₂ não distingue de uma potência pura.
-
-### Por que DEG1/2/3(lnX) dão θ mais baixo
-
-Os fits polinomiais em ln(X) têm R² baixo (0.38–0.90). A subtração **imperfeita** do drift introduz artefatos que, por coincidência, se comportam mais próximos de X^{0.5}:
-- O resíduo do fit imperfeito contém: (drift residual) + (flutuações genuínas)
-- O drift residual oscila (positivo/negativo) de maneira que "cancela" parcialmente o fator 1/√(ln X)
-- Resultado: θ mais baixo, mas POR RAZÃO ERRADA
-
-### Conclusão
-
-1. **O detrending linear é o CORRETO** (R²=1.0)
-2. **θ_LIN = 0.893 é GRH-consistente**: |S| ~ √(X/ln X) = X^{0.5}/√(ln X)
-3. **θ_DEG* < 0.893 são ARTEFATOS** de detrending imperfeito
-4. Para confirmar: adaptar o M₂ para incluir fator log, ou medir θ via log-log slope direto
-
-### Próximo passo: M₂ modificado
-
-Em vez de buscar α com S²/X^{2α} = const, buscar α com:
-$$\frac{S^2 \cdot \ln X}{X^{2\alpha}} = \text{const}$$
-
-Se GRH vale: α = 0.5 deve estabilizar com a correção ln(X).
-
-## Arquivos
-- `m2_ec_logdetrend_v2.cpp` — 7 modos de detrending
-
-## obsidian/labs/curvas_elipticas_schoof/verify_r09_wall_resultado.md
-
-# Verificação do Muro R-09 (P-009 Claim 2 / C-076) — RESULTADO
-
-> **Data:** 2026-07-17 · **Contexto:** antes de escrever a seção M₂-EC do paper de resultado negativo (O-06).
-> **Pergunta:** o encerramento do Claim 2 é por *verificação* ou por *suspeita* ("parece R-09")?
-> **Resposta:** ✅ **VERIFICADO** — o muro é estrutural e o mecanismo está identificado.
-
-## Estimador em teste
-
-C-076 (`m2_ec_logdetrend_*.cpp`): $S(X)=\sum_{p\le X} a_p/\sqrt p$, detrend em $\ln X$, e $\theta$ = expoente
-de $|S(X)|\sim X^\theta$ (deveria ser $1/2$ sob GRH). P-009 reporta $\theta_{\log}=0.41$, $\theta_{\text{corr}}=0.44$.
-
-## Verificação (mecanismo, não analogia)
-
-**Analítico.** A variância de $S(X)$ é dominada pela **diagonal**:
-$$\mathrm{Var}(S(X)) \approx \sum_{p\le X} \frac{a_p^2}{p} + \underbrace{2\sum_{p<q}\frac{a_p a_q}{\sqrt{pq}}}_{\text{off-diagonal (aqui vive a GRH)}}.$$
-Por Sato-Tate, $\langle a_p^2\rangle = p$ (curva CM $d=-3$: metade inerte com $a_p=0$, metade split com $a_p^2\sim 2p$),
-logo $\langle a_p^2/p\rangle \approx 1$ e $\sum_{p\le X} a_p^2/p \sim \pi(X)\sim X/\ln X$. **Essa soma de quadrados é
-manifestamente invariante à ordem.** Portanto $|S(X)|\sim\sqrt{X/\ln X}=X^{1/2}/\sqrt{\ln X}$, o que dá um expoente
-finito-$X$ **abaixo** de $1/2$ (o $\sqrt{\ln X}$ puxa) — **exatamente os 0.41–0.44**. Esse valor aparece **com ou sem GRH**.
-
-**Numérico (limpo).** `verify_r09_wall_shuffle.js` — $a_p$ reais de $y^2=x^3+7$ (secp256k1), contagem de pontos:
-
-| X | $E(X)=\sum a_p^2/p$ | $X/\ln X$ | razão |
-|---|:---:|:---:|:---:|
-| 2000 | 285.3 | 263.1 | 1.084 |
-| 5000 | 639.7 | 587.0 | 1.090 |
-| 10000 | 1184.9 | 1085.7 | 1.091 |
-| 20000 | 2201.3 | 2019.5 | 1.090 |
-
-Razão $E/(X/\ln X)\to$ constante $\approx 1.09$ → a variância **é** $O(X/\ln X)$, a escala trivial. (Sanity CM:
-inertes $a_p=0$ em 1136/1136.)
-
-**Shuffle (§27, corroborante).** Embaralhar os $a_p$ (destrói ordem/zeros, preserva marginal) dá $\theta$
-estatisticamente indistinguível do real — porém o estimador $\theta$ é ruidoso na escala acessível ($2259$ primos,
-$\theta_{\text{shuf}}=0.06\pm0.27$), então esta peça **corrobora** mas não é standalone. A peça decisiva é a energia diagonal acima.
-
-## Veredito
-
-- **O expoente $\theta\approx 0.44$ de C-076 é a assinatura da variância TRIVIAL $O(X/\ln X)$**, ordem-invariante,
-  presente para qualquer sequência de média-zero limitada. **Não distingue $L(E,s)$ real de ruído sem estrutura.**
-- O sinal da GRH vive nas covariâncias off-diagonais, sub-dominantes, que o expoente de M₂ + detrend **não resolve**
-  (o detrend, como no R-10, faz o resíduo decair por construção).
-- **É a mesma obstrução estrutural do R-09/R-10** — agora com o mecanismo verificado, não suposto.
-
-## Consequência para o paper (O-06)
-
-C-076 é um **resultado negativo CITÁVEL**: "o termômetro M₂ não transfere de $\zeta$ para $L(E,s)$ porque mede a
-variância trivial diagonal $O(X/\ln X)$; a linha crítica em $\mathrm{Re}(s)=1$ e a ausência de drift exato subtraível
-impedem isolar o sinal dos zeros" (coerente com a lição de F-02 e a obstrução de Parseval de O-06).
-
-**NÃO entra** no paper como evidência de GRH; **entra** como obstrução documentada. A **engine sêxtupla (C-107)**
-sobrevive ao encerramento — é ativo da F-02, independente do destino de C-076.
-
-## obsidian/labs/curvas_elipticas_schoof/resultados/auditoria_m2_ec_2026-05-19.md
-
-# Auditoria — M2 EC e Detrends para 12528.a1
-
-## Autor
-Guilherme Farias Lima
-
-## Status
-Auditoria R1 / Bloqueio de interpretacao
-
-## Nivel de Rigor
-R1
-
-## Objetivo
-Revisar o estado do Termometro M2 aplicado a curvas elipticas antes de gastar nova escala, separando engenharia validada, claims em conflito e hipoteses ainda nao robustas.
-
-## Contexto
-
-A frente `12528.a1` ja possui uma base solida para coeficientes e zeros:
-
-- Curva correta: `y^2 = x^3 - 387x + 2930`.
-- Condutor: `N = 12528`.
-- Ground truth local no `m2_schoof.cpp`: `22/22` tracos de Frobenius passam contra LMFDB.
-- Zeros por Mellin/funcao theta: documento R3 em `obsidian/brain/propostas/P-001_zeros_LE_12528a1/`.
-
-O problema auditado aqui e diferente: medir um expoente tipo M2 a partir de somas parciais de coeficientes.
-
-## Inconsistencia de Registro
-
-Ha tensao entre documentos consolidados:
-
-- `obsidian/brain/REGISTRY.md` ainda lista `C-012` como confirmado: `Σa_p/√p e soma correta para M2 EC`.
-- `obsidian/brain/.research/RETRACTIONS.md` inclui `R-09`: `Σa_p/√p e soma correta para M2 EC` foi retratado, pois a variancia trivial `O(X/log X)` pode dominar o sinal.
-- `R-10` tambem retrata uma leitura de soma convergente como confirmacao de GRH.
-
-Conclusao da auditoria: enquanto essa divergencia existir, nenhum resultado novo de M2 EC deve ser promovido para R3. A rota M2 permanece exploratoria no laboratorio.
-
-## Evidencia Computacional Recente
-
-| Experimento | Escala | Resultado |
-|---|---:|---|
-| smoke | `100k` | `CV=0.7577`, inconclusivo |
-| intermediario | `300k` | `CV=0.5447`, melhor mas instavel |
-| research | `1M` | `CV=0.6104`, nao estabilizou |
-| local detrend | `300k` | piorou: `CV=0.7302` |
-| log estrutural | `300k` | falhou: `CV=0.5734` |
-| holdout 5 janelas | `300k` | split bom tinha so 2 janelas; fragil |
-| holdout 10 janelas | `300k` | odd->even `CV=0.3024`, even->odd `CV=0.9629`; falhou robustez |
-
-## Avaliacao Critica
-
-**O que funciona:** o motor Schoof C++ e a normalizacao modular da curva 12528.a1 estao operacionais; o ground truth local evita interpretar dados de uma curva errada.
-
-**Ponto fragil:** o objeto estatistico do M2 EC ainda nao esta fixado. A soma `Σa_p/sqrt(p)` pode medir random walk de coeficientes normalizados mais do que zeros da L-function.
-
-**Evidencia do problema:** aumentar escala de `300k` para `1M` nao reduziu o CV; detrends empiricos nao generalizaram em holdout simetrico.
-
-**Isso invalida tudo?** Nao. Invalida apenas a leitura forte de M2 EC como evidencia espectral robusta nesta forma.
-
-**Correcao possivel:** trocar regressao empirica simples por um canal pre-registrado derivado da formula explicita/Mellin, usando frequencias de zeros conhecidas e validando fora da amostra.
-
-## Hipotese Nova
-
-Se o drift/residuo de `S2(X)` contem uma componente de baixa frequencia governada pelos zeros ja validados de `L(E,s)`, entao um detrend com base fixa nesses zeros deve reduzir o CV no M2 e, principalmente, generalizar em holdout por janelas.
-
-## Predicao
-
-Ao executar `m2_schoof_validation.exe lmfdb_12528a1 300000 300000 10`, o novo canal `EXPLICIT/MELLIN DETREND` deve passar nos dois splits de holdout com:
-
-- pelo menos `4` janelas de teste por split;
-- `CV < 0.35` em ambos os splits.
-
-## Criterio de Fracasso
-
-A hipotese sera enfraquecida se apenas o ajuste global melhorar mas o holdout falhar, ou se um split passar e o inverso falhar.
-
-## Red Team
-
-**Possivel contraexemplo:** um modelo com muitos osciladores pode ajustar ruido dentro da amostra.
-
-**Risco de artefato:** Alto se a conclusao usar apenas o fit global. Medio se for exigido holdout por janelas.
-
-**Metrica mede o avanco real?** Parcial. O CV mede estabilidade entre janelas, mas a conexao com GRH depende da escolha correta da soma aritmetica.
-
-**Explicacao alternativa:** melhora de CV pode vir de flexibilidade do modelo, nao da formula explicita.
-
-**Conclusao:** manter como R1 ate sobreviver a holdout e a uma auditoria da estatistica correta.
-
-## Proximo Teste
-
-Implementar em `m2_schoof.cpp` um canal:
-
-```txt
-S2 ≈ a*pi(x) + b*pi(x)/log(x)
-     + Σ sqrt(x/log x) * [c_gamma cos(gamma log(x/sqrt(N))) + d_gamma sin(gamma log(x/sqrt(N)))]
-```
-
-As frequencias `gamma` sao fixadas pelos zeros ja validados da 12528.a1. Os coeficientes podem ser ajustados, mas a validacao deve ocorrer fora da amostra.
 
 ## research/tarefas/T-033/outbox/resultado.md
 
@@ -5520,372 +6577,3 @@ O que medi por conta própria: o programa do apêndice reexecutado do zero, este
 literal das citações listadas na §4. O que **não** medi: o histórico do Git, os
 `retratacao.md` excluídos do bundle, e a matemática de `C-012`/`C-013`/`C-108` como
 resultado científico.
-
-## research/oportunidades/OP-053-resumo-do-registry-declara-c-013-retratado-por-r-10-mas-a-r-.md
-
----
-id: OP-053
-tipo_documento: investigacao.oportunidade
-estado_documental: ativo
-autoria: Guilherme Farias Lima
-tipo: defeito
-classe_defeito: divergencia-nao-comparada
-estado: em_tarefa
-origem: OP-033, ao marcar C-012
-papel_alvo: revisor-critico
-criado_em: 2026-08-14
-atualizado_em: 2026-08-15
----
-
-# OP-053 — resumo do REGISTRY declara C-013 retratado por R-10, mas a R-10 retrata outra frase e nao o cita
-
-## Oportunidade
-
-A linha 22 do `REGISTRY` declara *"Claims retratados: **C-012, C-013** (R-09, R-10)"*, mas a
-seção 3 não corrobora a metade `C-013`: a linha de `R-10` retrata a frase *"θ_S1=0.363
-confirma GRH via soma convergente"* e cita como referência `m2_generic_run.cpp` — **não**
-`C-013`, cujo enunciado é `θ_EC(Σa_p/√p, detrend linear) = 0.894`.
-
-Falseável: se `R-10` cobre `C-013`, a coluna de referência dela deve citá-lo, como `R-09`
-cita `C-012` e `R-04` cita `C-004`. Não cita.
-
-
-## Por que vale
-
-Medido em 2026-08-14, ao aplicar a convenção de retratação em `C-012` (OP-033). Das 13
-retrações, 6 citam claim na coluna de referência, e o cruzamento dessas 6 com a tabela dá:
-
-| claim | retração que o cita | tem a marca `~~…~~ ❌ R-NN`? |
-|---|---|---|
-| `C-004` | `R-04` | sim |
-| `C-034` | `R-08` | sim |
-| `C-046` | `R-03` | sim |
-| `C-012` | `R-09` | **não** — corrigido em 14/ago |
-| `C-044` | `R-12` | não, e **está certo**: `R-12` é retratação *parcial* da 4ª lei, e a própria linha de `C-044` já a documenta |
-| `C-051` | `R-07` | não, e **está certo**: `R-07` retrata *"Gaps seguem GUE"* e `C-051` diz *"não-GUE"* — `C-051` é a **prova** da retração, não o retratado |
-
-Ou seja: a coluna de referência de uma retração mistura *o claim retratado* com *a evidência
-que a sustenta*, e só a leitura do enunciado distingue os dois. Foi o que quase me fez marcar
-`C-051` como retratado.
-
-`C-013` é o caso que sobra e que nenhuma das duas leituras resolve: o resumo afirma a
-retratação e a seção 3 não a registra. Marcá-lo com base só no resumo seria afirmar mais do
-que a evidência sustenta — o mesmo tipo de salto que `R-09` retratou. O que se perde ao não
-fazer: `C-013` fica com `⚠️` e o resumo continua contradizendo a seção 3, e quem ler o
-resumo acredita numa retração que não existe onde as retrações moram.
-
-
-## Custo estimado
-
-Baixo em execução, e a decisão é científica e não de rito. Três saídas plausíveis:
-
-1. `R-10` de fato cobre `C-013` e a coluna de referência dela está incompleta — conserto:
-   acrescentar `C-013` ali, e então marcar o claim;
-2. `R-10` **não** cobre `C-013`, e falta uma retração própria — conserto: registrar `R-14`
-   com o enunciado de `C-013` e a medição que o derruba;
-3. `C-013` não está retratado, e o resumo é que erra — conserto: tirar `C-013` da linha 22.
-
-Quem decidir precisa ler `m2_generic_run.cpp` e o `m2_ec_psiE.cpp`, que imprime
-*"θ_EC (Σa_p/√p, ANTIGO): 0.894 (era soma ERRADA!)"* — o mesmo 0.894 de `C-013`, chamado
-de errado pelo instrumento. Isso favorece (1) ou (2), mas não decide entre eles.
-
-Qualquer edição no `REGISTRY` custa a recertificação das 84 entidades
-(`research/ferramentas/recertificar.js`, um comando).
-
-
-## Critério de morte
-
-Ler a coluna de referência das 13 retrações e o enunciado de cada uma. Se `R-10` mencionar
-`C-013` em qualquer campo, ou se seu enunciado for o de `C-013` sob outra redação, esta
-oportunidade morre como erro de leitura minha e o conserto é a saída (1).
-
-Se, além disso, nenhuma das 13 retrações mencionar `θ_EC`, `0.894` ou `detrend linear`,
-então nenhuma retrata `C-013` e a saída é (2) ou (3) — e a escolha entre elas depende de o
-0.894 estar ou não derrubado, que é medição e não bibliografia.
-
-
-## Busca de duplicata
-
-Buscado por `C-013`, `R-10`, `0.894` e `retratad` na fila `OP-001..OP-052` e no `REGISTRY`.
-
-- `OP-033` aponta a mesma linha 101 por outro motivo — data e evidência —, e foi encerrada;
-- `OP-038` refuta a premissa de data de `OP-033` e não toca na retratação;
-- `OP-031` trata de `C-108`, e `OP-032` de `R-06`: outras linhas.
-
-Nenhuma registra que o resumo afirma uma retratação que a seção 3 não corrobora.
-
-
-## Decisão
-
-**Aceita pelo planejador em 2026-08-15.** Encaminhada para `T-045`.
-
-## research/oportunidades/OP-033-registry-linha-101-c-013-e-incoerente-com-seu-proprio-docume.md
-
----
-id: OP-033
-tipo_documento: investigacao.oportunidade
-estado_documental: ativo
-autoria: Guilherme Farias Lima
-tipo: defeito
-classe_defeito: divergencia-nao-comparada
-estado: encerrada
-origem: T-033
-criado_em: 2026-08-14
-atualizado_em: 2026-08-14
----
-
-# OP-033 — REGISTRY linha 101 (C-013) e incoerente com seu proprio documento-base: datada 14/mai contra base de 17/mai, guarda 0.894 que a base chama insuficiente
-
-## Oportunidade
-
-A linha 101 do REGISTRY (C-013) esta incoerente com o documento que se declara sua base, independentemente da contradicao prosa contra tabela: e datada 14/mai enquanto a base e de 17/mai, guarda 0.894 (detrend LINEAR, que a base classifica como insuficiente) e cita como evidencia Drift residual e logaritmico, que e o achado que substitui esse valor por theta_LOG = 0.547.
-
-## Por que vale
-
-E separavel da decisao de merito sobre C-012/C-013: mesmo que o dono decida manter as duas linhas como confirmadas, a linha continua errada contra a sua propria fonte. Registrar em separado impede que o defeito seja enterrado junto com a decisao de merito, que e o que aconteceu ate agora. Alem disso os dois documentos-base discordam entre si na mesma corrida de 50.8M primos: o de 16/mai reporta theta_raw = 1.10 e detrended = 0.894; o de 17/mai reporta RAW = 1.200 e LINEAR = 0.893.
-
-## Custo estimado
-
-Baixo em execucao, alto em autoridade: uma linha do REGISTRY, que vive em obsidian/. Escolher qual valor vale (0.894, 0.893 ou 0.547) e revisao cientifica do dono, nao conserto de registro.
-
-## Critério de morte
-
-Comparar os dois documentos-base linha a linha para a mesma corrida. Se a diferenca 1.10 contra 1.200 e 0.894 contra 0.893 tiver explicacao declarada em algum dos dois (corridas distintas, arredondamento declarado), a incoerencia e aparente e esta oportunidade morre.
-
-## Busca de duplicata
-
-Buscado por C-013, por 0.894, por 0.893 e por linha 101 nas 47 fontes do bundle de T-033 e na fila OP-001..OP-030. OP-020 cobre a contradicao prosa contra tabela; este defeito e o que sobra depois de ela ser resolvida em qualquer direcao.
-
-## Decisão
-
-**Encerrada em 2026-08-14. A acusação como escrita cai; o defeito ao lado dela é real e foi
-consertado.**
-
-**O que cai.** A oportunidade afirma que a linha 101 é *"datada 14/mai contra base de
-17/mai"*. A premissa é que a coluna `Data` registra quando a linha foi **escrita**, e o
-próprio `REGISTRY` a refuta: `C-014`, três linhas abaixo, tem `13→21/mai`. Uma linha escrita
-uma vez não tem duas datas de escrita; uma **medição** tem. `OP-038` já havia registrado
-isso, e tem razão.
-
-**O que é real, e nenhuma das duas viu.** O mesmo arquivo se contradizia: a linha 22 declara
-*"Claims retratados: C-012, C-013"* enquanto a linha 100 mostrava `C-012` com **✅**. A
-convenção de retratação existe e é aplicada em `C-004`, `C-034` e `C-046` — texto riscado,
-`❌`, e o `R-NN`. `C-012` não a tinha. Agora tem:
-
-> `| C-012 | ~~Σa_p/√p é soma correta para M₂ EC~~ | ❌ R-09 | … |`
-
-O instrumento é mais duro que o registro: `m2_ec_psiE.cpp` imprime *"θ_EC (Σa_p/√p,
-**ANTIGO**): 0.894 (era soma **ERRADA**!)"*. `R-09` retratou exatamente o enunciado de
-`C-012`, em 17/mai.
-
-**A varredura das 13, e dois falso-positivos meus.** Das 13 retrações, 6 citam claim. Três
-estavam marcadas. Das outras três, **só `C-012` era defeito**:
-
-| claim | por que não é defeito |
-|---|---|
-| `C-051` | `R-07` retrata *"Gaps seguem GUE"*; `C-051` diz *"não-GUE"* e *"Refuta GUE"*. É a **prova** da retração, não o retratado |
-| `C-044` | `R-12` é retratação **parcial** da 4ª lei, e a linha de `C-044` já a documenta em texto. Leis 1–3 intactas |
-
-A coluna de referência de uma retração mistura *o claim retratado* com *a evidência que a
-sustenta*, e só ler o enunciado distingue os dois. Quase marquei `C-051` como retratado.
-
-**O que ficou aberto:** `C-013` é declarado retratado **só no resumo** — a linha de `R-10`
-retrata outra frase e cita `m2_generic_run.cpp`, não `C-013`. Marcá-lo com base só no resumo
-seria afirmar mais do que a evidência sustenta. Registrado como `OP-053`, com as três saídas
-possíveis e o critério que decide entre elas.
-
-84 entidades recertificadas (`recertificar.js`).
-
----
-
-## Verificação posterior — a marcação de `C-012` não escolheu nada, e o `REGISTRY` era o único fora de passo
-
-Registrado em 2026-08-14, depois de a revisão independente de `OP-038` levantar a dúvida de
-se marcar `C-012` teria antecipado uma escolha que a §3.8 da entrega de `T-033` reservava ao
-dono. **Não antecipou**, e a verificação mostra algo mais forte.
-
-**As três opções da §3.8, e o que cada uma faz com `C-012`:**
-
-| opção | `C-012` | `C-013` |
-|---|---|---|
-| **A** | `❌ R-09` | `❌ R-10` |
-| **B** | retira da lista de retratados | idem |
-| **C** | `❌ R-09` | rebaixado por cláusula |
-
-`A` e `C` fazem **a mesma coisa** com `C-012`. Marcá-lo é a interseção das duas, e a escolha
-real entre elas — que segue do dono — é sobre `C-013`, deixado intacto e rastreado por
-`OP-053`.
-
-**A opção `B` está praticamente vedada, e não por opinião minha.** Ela exigiria, cumulativamente:
-
-1. editar `obsidian/brain/.research/RETRACTIONS.md`, cuja linha 19 diz *"REGRA: Para adicionar,
-   APENAS adicionar nova linha no final. **NUNCA editar linhas existentes**"*;
-2. reverter `obsidian/brain/fronteiras/F-02_curvas_elipticas.md:27`, que **já** escreve
-   o claim riscado como wikilink, seguido de *"Σa_p/√p é a soma correta para M₂ EC — RETRATADO"* — a fronteira aplicava a
-   convenção há meses;
-3. retratar `C-108`, que está `✅` e diz *"Explica R-09/R-10"* (`REGISTRY.md:110`).
-
-**Ninguém no acervo defende que `R-09` está errada.** A busca por quem afirme hoje que
-`Σa_p/√p` é a soma correta devolve apenas citações da frase **retratada**. Em sentido oposto,
-`obsidian/brain/propostas_arquivadas/P-009_.../PROPOSTA.md:15` trata `R-09` como vinculante e
-**condiciona a enação** de uma proposta a demonstrar que o estimador remove o termo trivial.
-
-**E o defeito já tinha sido nomeado, há quase três meses.** A auditoria de 19/mai — integrada
-ao canônico hoje mesmo, como `research/linhagens/ces/CES-auditoria-m2-ec-2026-05-19.md:49` —
-registra: *"`obsidian/brain/REGISTRY.md` **ainda lista `C-012` como confirmado**"*, ao lado de
-`R-09` em `RETRACTIONS.md`. É a mesma auditoria cujo bloqueio o cabeçalho da preparação
-apagava (`OP-042`).
-
-Ou seja: `RETRACTIONS.md`, `F-02` e uma auditoria de maio já tratavam `C-012` como retratado.
-**O `REGISTRY` era o único fora de passo**, e a marcação o pôs em linha com os três — não
-resolveu mérito científico nenhum.
-
-**O que continua aberto, e é de mérito:** se a verificação de `C-108` a `X ≤ 20000` autoriza
-retratar claims medidos a `10⁸`–`10⁹` (§3.5-B3). Essa pergunta tem oportunidade própria e
-anterior — `OP-031`, sobre a razão de `C-108` não se manter fora da década testada — e a
-marcação de `C-012` não a decide nem a impede.
-
-**A revisão adversarial que eu havia encomendado para tentar derrubar este raciocínio não
-chegou a concluir** (limite de sessão). A verificação acima foi feita por leitura direta dos
-arquivos citados, e cada afirmação traz o caminho e a linha.
-
-## research/oportunidades/OP-057-linha-101-do-registry-cita-como-evidencia-o-achado-que-inval.md
-
----
-id: OP-057
-tipo_documento: investigacao.oportunidade
-estado_documental: ativo
-autoria: Guilherme Farias Lima
-tipo: defeito
-classe_defeito: divergencia-nao-comparada
-estado: em_tarefa
-origem: OP-033, metade que sobreviveu a refutacao de datas (OP-038)
-papel_alvo: revisor-critico
-criado_em: 2026-08-14
-atualizado_em: 2026-08-15
----
-
-# OP-057 — linha 101 do REGISTRY cita como evidencia o achado que invalida o metodo do proprio valor: 0.894 por detrend linear contra Drift residual e logaritmico
-
-## Oportunidade
-
-A linha 101 de `obsidian/brain/REGISTRY.md` é:
-
-> `| C-013 | θ_EC(Σa_p/√p, detrend linear) = 0.894 | ⚠️ | Drift residual é logarítmico | 14/mai |`
-
-O **valor** foi obtido por *detrend **linear***. A célula de **Evidência** afirma que o drift
-residual é ***logarítmico***. A linha cita como evidência exatamente o achado que invalida o
-método que produziu o seu próprio número — e a base substitui `0.894` por `θ_LOG = 0.547`.
-
-Falseável: se o detrend linear e o achado do drift logarítmico forem compatíveis, esta
-oportunidade morre. A célula de Evidência de um claim deve sustentá-lo, não descrevê-lo como
-superado.
-
-
-## Por que vale
-
-**É a metade de `OP-033` que sobreviveu**, e ninguém a separou até agora.
-
-`OP-033` trazia dois argumentos contra a linha 101, e a decisão que a encerrou derrubou só o
-primeiro:
-
-| argumento de `OP-033` | depende da coluna `Data`? | estado |
-|---|---|---|
-| *"datada 14/mai contra base de 17/mai"* | **sim** | **caiu** — `OP-038` mostrou que `Data` registra o fato, e `C-014` (`13→21/mai`) prova no lugar |
-| o valor contradiz a própria célula de Evidência | **não** | **de pé** |
-
-A separação está no documento original, e foi ignorada por três leituras seguidas: em
-`research/tarefas/T-033/outbox/resultado.md:352-358`, §3.6-2 traz o gap de datas e **depois**
-acrescenta, marcado *"Pior:"*, o argumento de conteúdo. Nem o parecer de `agente-1`, nem o de
-`agente-2`, nem a decisão que encerrou `OP-033` distinguem os dois — apurado por dois
-revisores independentes em 2026-08-14 ao fechar `OP-038`.
-
-**O que se perde ao não fazer:** a linha 101 continua declarando um número cuja evidência
-declarada o desmente, e é a mesma linha que `OP-053` disputa por outro eixo (se `C-013` está
-ou não retratado). Quem for decidir `OP-053` lê a linha 101 e encontra dois problemas
-distintos sem saber que são dois.
-
-**Reforço não resolvido, medido por revisão independente:** as duas bases de `C-013`
-discordam **entre si** — `1.10` contra `1.200`, `0.894` contra `0.893`
-(`resultado.md:359-363`, reforço 3 de §3.6). Isso é qualidade de dado e também não depende de
-datas. `OP-053` não o cobre.
-
-
-## Custo estimado
-
-**Baixo em execução; a decisão é científica.** Três saídas, e a escolha entre elas não é de
-rito:
-
-1. a célula de Evidência está errada e deveria citar o que sustenta `0.894` — conserto: trocar
-   a célula;
-2. o **valor** está superado e a célula de Evidência está certa — conserto: a linha passa a
-   declarar `θ_LOG = 0.547`, e `0.894` vira histórico;
-3. as duas coisas convivem porque medem objetos diferentes — conserto: a linha precisa dizer
-   qual, porque hoje não diz.
-
-A saída (2) interage com `OP-053`: se o valor cai por superação, a pergunta *"`C-013` está
-retratado?"* muda de natureza. As duas devem ser decididas juntas, e nesta ordem.
-
-Escrever em `obsidian/` exige decisão do dono. Qualquer edição no `REGISTRY` custa a
-recertificação das 84 entidades — um comando (`research/ferramentas/recertificar.js`).
-
-
-## Critério de morte
-
-Ler a base de `C-013` e responder: o achado *"Drift residual é logarítmico"* **substitui**
-`0.894` ou **convive** com ele?
-
-Se a base tratar `0.894` (detrend linear) e `θ_LOG = 0.547` como duas medições legítimas de
-objetos diferentes, esta oportunidade morre — a célula de Evidência estaria apenas incompleta,
-não contraditória, e isso é `menor`.
-
-Se a base classificar o detrend linear como **insuficiente** e apresentar `θ_LOG` como a
-correção, então a linha 101 declara um valor que a sua própria evidência aposenta, e o defeito
-é real.
-
-
-## Busca de duplicata
-
-Buscado por `0.894`, `θ_LOG`, `0.547`, `detrend` e `linha 101` na fila `OP-001..OP-056`.
-
-- `OP-033` **continha** este argumento, mas foi encerrada resolvendo só a metade das datas —
-  é por isso que esta existe;
-- `OP-053` disputa a mesma linha 101 por outro eixo: se o resumo pode declarar `C-013`
-  retratado sem retração que o cite. Não toca no valor nem na célula de Evidência;
-- `OP-038` comparou a divergência de severidade entre os dois pareceres e **registrou** esta
-  metade como não separada, sem resolvê-la;
-- `OP-031` trata de `C-108`, `OP-032` de `R-06`, `OP-051` de `C-073`: outras linhas.
-
-Nenhuma registra a contradição entre o valor da linha 101 e a sua própria célula de Evidência.
-
-
-## Decisão
-
-**Aceita pelo planejador em 2026-08-15.** Encaminhada para `T-049`.
-
-## research/tarefas/T-049/tarefa.md
-
----
-id: T-049
-tipo_documento: operacao.tarefa
-estado_documental: ativo
-autoria: Guilherme Farias Lima
-tarefa_id: T-049
-estado_operacional: criada
-papel: agente-cientifico
-classe: pesquisa
-prioridade: 1
-criterio_de_morte: Ler a base de `C-013` e responder: o achado *"Drift residual é logarítmico"* **substitui** `0.894` ou **convive** com ele?  Se a base tratar `0.894` (detrend linear) e `θ_LOG = 0.547` como duas medições legítimas de objetos diferentes, esta oportunidade morre — a célula de Evidência estaria apenas incompleta, não contraditória, e isso é `menor`.  Se a base classificar o detrend linear como **insuficiente** e apresentar `θ_LOG` como a correção, então a linha 101 declara um valor que a sua própria evidência aposenta, e o defeito é real.
-criado_em: 2026-08-15T16:38:07.710Z
-atualizado_em: 2026-08-15T16:38:07.710Z
----
-
-# T-049 — linha 101 do REGISTRY cita como evidencia o achado que invalida o metodo do proprio valor: 0.894 por detrend linear cont
-
-## Objetivo
-
-A linha 101 de `obsidian/brain/REGISTRY.md` é:  > `| C-013 | θ_EC(Σa_p/√p, detrend linear) = 0.894 | ⚠️ | Drift residual é logarítmico | 14/mai |`  O **valor** foi obtido por *detrend **linear***. A célula de **Evidência** afirma que o drift residual é ***logarítmico***. A linha cita como evidência exatamente o achado que invalida o método que produziu o seu próprio número — e a base substitui `0.
-
-## Instrucoes
-
-Oportunidade de origem: research/oportunidades/OP-057-linha-101-do-registry-cita-como-evidencia-o-achado-que-inval.md (OP-057). Por que vale: **É a metade de `OP-033` que sobreviveu**, e ninguém a separou até agora. Custo estimado pela oportunidade: **Baixo em execução; a decisão é científica.** Três saídas, e a escolha entre elas não é de NAO promover claim, nao classificar e nao escrever em obsidian/: a barra de promocao e AGENTS.md secao 2.5 e quem a atravessa e o revisor-integrador. CRITERIO DE MORTE: Ler a base de `C-013` e responder: o achado *"Drift residual é logarítmico"* **substitui** `0.894` ou **convive** com ele?  Se a base tratar `0.894` (detrend linear) e `θ_LOG = 0.547` como duas medições legítimas de objetos diferentes, esta oportunidade morre — a célula de Evidência estaria apenas incompleta, não contraditória, e isso é `menor`.  Se a base classificar o detrend linear como **insuficiente** e apresentar `θ_LOG` como a correção, então a linha 101 declara um valor que a sua própria evidência aposenta, e o defeito é real. Criterio de aceitacao: a entrega declara o que mediu, o que nao mediu, e o limite do que afirma.

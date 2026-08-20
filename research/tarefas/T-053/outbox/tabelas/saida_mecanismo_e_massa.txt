@@ -1,0 +1,35 @@
+[A_MECANISMO_DIVISIBILIDADE_POR_(p-5)]
+previsao da explicacao rival: fecha_no_gate <=> (p-5) divide o modelo IDENTICAMENTE
+(anular-se so no ponto (5,1) NAO basta, e e o que a maioria dos que falham deve fazer)
+
+orbitas com modelo (p,u2) exato = 439 de 571
+
+tabela 2x2 sobre as orbitas COM modelo:  fecha_no_gate x (p-5)|modelo identicamente
+  FECHA & divisivel     = 249
+  FECHA & nao divisivel = 0
+  FALHA & divisivel     = 0
+  FALHA & nao divisivel = 190
+  concordancia = 100.00 por cento
+
+modelos que se anulam no ponto (p,u2)=(5,1)  = 439 de 439
+  (esperado: TODOS, porque D4 e vazio em p=5 e la u2=1 — e por isso anular no ponto
+   nao distingue nada, enquanto divisibilidade identica distingue)
+
+[B_MASSA_ALL_POSITIVE_MUDA_O_VEREDITO]
+N_all_positive nos primos do gate: 61:0 73:0 89:0 97:1680
+(zero em 61, 73 e 89: so p=97 tem massa all-positive, como OP-115 congela)
+fecham COM massa all-positive = 256
+fecham SEM massa all-positive = 0
+perdem o fechamento ao remover a massa = 256
+ganham o fechamento ao remover a massa = 0
+=> DEPENDEM da massa all-positive, no sentido de o veredito mudar: 256 de 256
+
+Declaracao que S1-311 exige textualmente: TODOS os 256 fechamentos dependem de massa
+all-positive, e a dependencia muda o veredito — removida a massa, nenhum fecha.
+Mecanismo, e ele torna a dependencia quase automatica em vez de informativa: a mascara
+0 entra em W_S com coeficiente +1 para TODO S, entao remover N_all_positive(97)=1680
+desloca todo T_O por -1680*|O| em p=97. Como 1680 = 18*92 + 24, isto e 1680 = 24 mod 92,
+o deslocamento nao e multiplo do modulo e quebra o residuo zero salvo se 92 | 24*|O|.
+Portanto a dependencia medida NAO distingue candidatos: e consequencia de a massa
+all-positive existir so em p=97 entre os quatro primos do gate. Registro isso como
+limite da medicao, nao como propriedade dos candidatos.

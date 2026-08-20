@@ -4,21 +4,32 @@ tipo_documento: operacao.tarefa
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tarefa_id: T-045
-estado_operacional: contexto_pronto
+estado_operacional: montando_contexto
 papel: agente-cientifico
 classe: pesquisa
 prioridade: 1
-criterio_de_morte: Ler a coluna de referência das 13 retrações e o enunciado de cada uma. Se `R-10` mencionar `C-013` em qualquer campo, ou se seu enunciado for o de `C-013` sob outra redação, esta oportunidade morre como erro de leitura minha e o conserto é a saída (1).  Se, além disso, nenhuma das 13 retrações mencionar `θ_EC`, `0.894` ou `detrend linear`, então nenhuma retrata `C-013` e a saída é (2) ou (3) — e a escolha entre elas depende de o 0.894 estar ou não derrubado, que é medição e não bibliografia.
+criterio_de_morte: Reler `research/revisoes/RC-T-045-...md` contra a outbox: se qualquer uma das quatro edicoes ja estiver aplicada no texto atual, ou se a linha 21 do REGISTRY nao existir como o parecer descreve, aquele item nao se faz e a tarefa registra a divergencia em vez de editar — negativo limpo, nao falha.
 criado_em: 2026-08-15T16:38:07.582Z
-atualizado_em: 2026-08-16T19:11:38.509Z
+atualizado_em: 2026-08-20T03:48:52.596Z
 ---
 
-# T-045 — resumo do REGISTRY declara C-013 retratado por R-10, mas a R-10 retrata outra frase e nao o cita
+# T-045 — aplicar na outbox as quatro edicoes de texto do 'Menor conserto' de RC-T-045
 
 ## Objetivo
 
-A linha 22 do `REGISTRY` declara *"Claims retratados: **C-012, C-013** (R-09, R-10)"*, mas a seção 3 não corrobora a metade `C-013`: a linha de `R-10` retrata a frase *"θ_S1=0.363 confirma GRH via soma convergente"* e cita como referência `m2_generic_run.cpp` — **não** `C-013`, cujo enunciado é `θ_EC(Σa_p/√p, detrend linear) = 0.894`.  Falseável: se `R-10` cobre `C-013`, a coluna de referência del
+A entrega de T-045 respondeu as perguntas (a) e (b) e fechou em (2)-ou-(3) de OP-053; o merito ja foi julgado e RC-T-045 e `maior`, que por escrito "nao impede integracao, exige reescrita de escopo". O que sobrou sao QUATRO edicoes de texto na outbox, listadas verbatim na secao 'Menor conserto' de `research/revisoes/RC-T-045-a-entrega-conta-tres-lugares-afirmando-a-retratacao-de-c-013.md`. O evento 000010 (agente-2, revisor-integrador) devolveu por defeito formal listando as quatro, e o evento 000012 mediu que `outbox/resultado.md` nao mudou desde 2026-08-16T20:57Z, anterior a propria devolucao: a maquina nao tem estado que entregue a devolucao a um executor (OP-111). Este reescopo devolve a tarefa a execucao com as quatro edicoes como objetivo, e nada mais.
 
 ## Instrucoes
 
-Oportunidade de origem: research/oportunidades/OP-053-resumo-do-registry-declara-c-013-retratado-por-r-10-mas-a-r-.md (OP-053). Por que vale: Medido em 2026-08-14, ao aplicar a convenção de retratação em `C-012` (OP-033). Das 13 Custo estimado pela oportunidade: Baixo em execução, e a decisão é científica e não de rito. Três saídas plausíveis: NAO promover claim, nao classificar e nao escrever em obsidian/: a barra de promocao e AGENTS.md secao 2.5 e quem a atravessa e o revisor-integrador. CRITERIO DE MORTE: Ler a coluna de referência das 13 retrações e o enunciado de cada uma. Se `R-10` mencionar `C-013` em qualquer campo, ou se seu enunciado for o de `C-013` sob outra redação, esta oportunidade morre como erro de leitura minha e o conserto é a saída (1).  Se, além disso, nenhuma das 13 retrações mencionar `θ_EC`, `0.894` ou `detrend linear`, então nenhuma retrata `C-013` e a saída é (2) ou (3) — e a escolha entre elas depende de o 0.894 estar ou não derrubado, que é medição e não bibliografia. Criterio de aceitacao: a entrega declara o que mediu, o que nao mediu, e o limite do que afirma.
+Origem do reescopo: decisao do arquiteto de 2026-08-19 sobre OP-111 (papel_alvo diretor), fechando o bloqueio registrado no evento 000012 de T-045.
+
+AS QUATRO EDICOES, verbatim da secao 'Menor conserto' de RC-T-045:
+
+1. secoes 5 e 11-5 — 'tres' vira 'quatro' (hoje nas linhas 177 e 346 de `outbox/resultado.md`), `REGISTRY:21` entra na tabela, e a frase 'a contradicao migraria de dentro do REGISTRY para entre arquivos' passa a dizer que ela PERMANECE dentro do REGISTRY, porque a linha 21 nao e tocada pela saida (3);
+2. secao 6 — a coluna `direcao` passa a ser sobre O DETREND LINEAR, e a linha do `v2` anota que o numero dele e `0.893`;
+3. secao 3 — declarar a particao 6 substantivas / 2 de formatacao / 5 so de data;
+4. secao 8 — nomear `OP-033` e `OP-057` como precedencia da anomalia.
+
+O QUE NAO FAZER: nao rodar nada, nao remedir, nao mexer nas respostas as perguntas (a) e (b) nem no fechamento em (2)-ou-(3) de OP-053 — o proprio parecer diz que nenhuma das quatro os toca. Nao alterar severidade ou estado de RC-T-045, nao promover nem retratar claim, nao editar o REGISTRY, e nao escrever em obsidian/.
+
+CRITERIO DE ACEITACAO: a entrega mostra, para cada uma das quatro, o texto antes e o texto depois, e declara que nenhuma medicao foi refeita.

@@ -4,13 +4,13 @@ tipo_documento: operacao.tarefa
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tarefa_id: T-075
-estado_operacional: montando_contexto
+estado_operacional: contexto_pronto
 papel: agente-cientifico
 classe: pesquisa
 prioridade: 3
 criterio_de_morte: falha se existir transformacao explicita levando uma forma na outra, porque entao a linha de orbitas de c4(Gamma_e) e reducao de resultado ja confirmado e encerra por falta de ineditismo; falha tambem se, para as 29, nenhuma reducao existir e as formas diferirem em invariante independente de normalizacao, como o grau em u ou a dependencia do sinal de u, porque entao sao objetos distintos e a colisao e so de metodo.
 criado_em: 2026-08-20T04:25:48.019Z
-atualizado_em: 2026-08-20T04:52:45.237Z
+atualizado_em: 2026-08-20T05:02:12.985Z
 ---
 
 # T-075 — a forma fechada em (p,u) das orbitas sobreviventes e o mesmo objeto que C-074 publicou por Somas de Jacobi

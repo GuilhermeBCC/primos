@@ -4,13 +4,13 @@ tipo_documento: operacao.tarefa
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tarefa_id: T-047
-estado_operacional: em_conformidade
+estado_operacional: concluida
 papel: agente-cientifico
 classe: pesquisa
 prioridade: 1
 criterio_de_morte: Regenerar a retrospectiva com o histórico atual: se nenhum achado nomear o gargalo `criada` com a série crescente das três medições, a tarefa derivada falhou.
 criado_em: 2026-08-15T16:38:07.648Z
-atualizado_em: 2026-08-20T01:39:44.756Z
+atualizado_em: 2026-08-20T01:52:50.166Z
 ---
 
 # T-047 — recriacao de tarefa zera o relogio de parada e o gargalo criada cresce sem disparar fila-parada

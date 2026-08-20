@@ -4,13 +4,13 @@ tipo_documento: operacao.tarefa
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tarefa_id: T-073
-estado_operacional: em_revisao
+estado_operacional: em_conformidade
 papel: agente-cientifico
 classe: pesquisa
 prioridade: 3
 criterio_de_morte: se, depois da mudanca, uma rodada com `vazao.gargalo.estado == "criada"` e zero paradas acima de 72h ainda nao produzir nenhum achado que contenha a palavra `criada`, a tarefa falhou — e exatamente a condicao medida em RES-T-047 secao 3.
 criado_em: 2026-08-20T01:32:09.458Z
-atualizado_em: 2026-08-20T02:55:46.649Z
+atualizado_em: 2026-08-20T03:07:59.273Z
 ---
 
 # T-073 — fazer o achado nomear a espera acumulada mesmo quando nenhuma tarefa viva cruza 72h

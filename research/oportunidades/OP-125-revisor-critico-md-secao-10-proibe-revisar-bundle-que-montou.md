@@ -9,7 +9,7 @@ estado: aberta
 origem: T-042, ordem de revisor-critico entregue a agente-1 que montou o proprio bundle
 papel_alvo: revisor-critico
 criado_em: 2026-08-16
-atualizado_em: 2026-08-16
+atualizado_em: 2026-08-20
 ---
 
 # OP-125 — revisor-critico.md secao 10 proibe revisar bundle que montou, mas DESPERTAR secao 1 e tarefas.js permitem critico igual a montador
@@ -86,6 +86,41 @@ continua sendo do dono.
 ## Busca de duplicata
 
 Rodado `grep -ril "critico" research/oportunidades/*.md | xargs grep -lic "montador"` — as oportunidades que nomeiam os dois papeis. Retorna 12 alem desta: `OP-017`, `OP-030`, `OP-054`, `OP-061`, `OP-083`, `OP-093`, `OP-094`, `OP-095`, `OP-099`, `OP-103`, `OP-109`, `OP-111`. A mais proxima e `OP-083` — *despertar oferece T-038 como revisor-critico a 3 dos 4 atores mesmo com parecer ja fechado e bloqueante* —, que mede a **roteacao** de ordem de critico, nao a coincidencia `critico == montador`; `OP-030` mede que `--reservar` transiciona sem conferir o artefato do papel; `OP-025` (fora deste corte) e a divergencia norma-vs-codigo sobre entidade ausente do manifesto. Nenhuma mede a combinacao de papeis. Nenhuma duplicata encontrada.
+
+## Quarta medição — 2026-08-20, `T-073`, e desta vez a coincidência cai no degrau de FECHAR, não no de escrever
+
+`despertar.js --ator agente-1 --reservar` entregou a `agente-1` a ordem `revisor-critico` sobre
+`T-073`. Os eventos `000002`–`000004` de `research/tarefas/T-073/eventos/` registram `agente-1`
+como o ator que levou a tarefa a `contexto_pronto` — o evento `000004` é a linha do bundle
+congelado (49 fontes, 310.686 B). Quarta ocorrência, três tarefas em `agente-1` e uma em
+`agente-2`.
+
+**O que esta ocorrência tem de novo, e por que ela não é só um quarto tick.** Nas três anteriores
+(`T-042`, `T-067`, `T-052`) a ordem servida era *escrever o parecer*, e a contaminação temida era
+direta: o montador escolhe o corpo do bundle e depois julga o mérito dentro do recorte que ele
+mesmo fez. Aqui **o parecer já existe e é de outro ator** — `RC-T-073`, severidade `menor`,
+emitido por `agente-3`, que também abriu `resultado_entregue → em_revisao` (evento `000008`) e
+decidiu as duas propostas da outbox. O que sobrou para esta rodada é o segundo degrau:
+`em_revisao → em_conformidade`, que `DESPERTAR.md` §1 define como a afirmação de que **o mérito
+está julgado**.
+
+Logo a coincidência medida aqui é `montador == quem fecha o parecer`, e não
+`montador == quem escreve o parecer`. Isso importa para quem for decidir esta oportunidade,
+porque **um conserto que baste para o primeiro degrau não cobre o segundo**: excluir o montador
+da roteação de `revisor-critico` quando não há parecer escrito deixaria passar exatamente esta
+ordem, em que o gancho de `despertar.js` é `parecer_ja_escrito` e o `porque` servido diz
+literalmente *"não refaça a revisão. O que falta é transicionar"*. A quinta exclusão em
+`exigirSeparacao`, se for esse o caminho escolhido, tem de valer para as duas transições do eixo
+de mérito, e não só para a abertura.
+
+**O custo, medido nesta rodada.** A saída que `revisor-critico.md` §10 autoriza literalmente
+seria bloquear `T-073` — uma tarefa cujo mérito **já foi julgado por ator independente** e julgado
+*não-bloqueante*, com os números reproduzidos na raiz viva. Bloquear mandaria para `diretor` uma
+tarefa saudável que não precisa de decomposição nem de reescopo, e o único defeito em jogo é
+documental, aberto desde 16/ago e agora quatro vezes medido. Seguido o precedente que `RC-T-067` e
+`RC-T-052` fixaram — declarar o conflito e prosseguir —, a rodada fecha o que estava aberto e
+deixa o registro. A escolha entre as duas normas continua sendo do dono; o que esta medição
+acrescenta é que ela agora tem **dois** degraus para cobrir.
 
 ## Decisão
 

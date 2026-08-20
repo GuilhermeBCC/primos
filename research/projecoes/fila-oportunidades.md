@@ -12,7 +12,7 @@ atualizado_em: 2026-08-20
 **Gerado por** `node research/ferramentas/oportunidades.js fila`. Não editar à mão:
 divergência entre esta projeção e os documentos é defeito da projeção.
 
-Total: 237.
+Total: 255.
 
 ## Aguardando triagem do planejador
 
@@ -172,6 +172,24 @@ Total: 237.
 | OP-236 | `defeito` | aberta | T-053 | 2026-08-20 | [[research/oportunidades/OP-236-as-duas-leituras-do-controle-anti-r-13-discordam-em-36-candi]] |
 | OP-237 | `registro` | aberta | T-053 | 2026-08-20 | [[research/oportunidades/OP-237-a-coluna-zeros-das-tabelas-de-estratos-congeladas-e-constant]] |
 | OP-238 | `defeito` | aberta | T-045 (proposta 4 do executor agente-2, confirmada e encaminhada por agente-3 como revisor-critico) | 2026-08-20 | [[research/oportunidades/OP-238-a-particao-6-2-5-da-secao-3-de-t-045-nao-e-recomputavel-da-p]] |
+| OP-239 | `defeito` | aberta | T-075 (montagem, agente-2) | 2026-08-20 | [[research/oportunidades/OP-239-a-tarefa-md-de-t-075-declara-que-as-29-orbitas-sobreviventes]] |
+| OP-240 | `defeito` | aberta | T-075 (montagem, agente-2) | 2026-08-20 | [[research/oportunidades/OP-240-duas-fontes-legadas-enunciam-c4-p-p-e-discordam-a-do-preprin]] |
+| OP-241 | `defeito` | aberta | T-046 (agente-3, despertar --reservar recusado em 2026-08-20T05:48Z) | 2026-08-20 | [[research/oportunidades/OP-241-a-excecao-de-separacao-do-executor-so-cobre-a-reentrada-por-]] |
+| OP-242 | `defeito` | aberta | T-046, rodada de revisao critica de 2026-08-20 (agente-2) | 2026-08-20 | [[research/oportunidades/OP-242-a-guarda-critico-integrador-le-so-atorde-eventos-devolvida-e]] |
+| OP-243 | `defeito` | aberta | T-046, revisao critica de merito da entrega reescopada (agente-3, 2026-08-20) | 2026-08-20 | [[research/oportunidades/OP-243-o-menor-conserto-de-rc-t-046-foi-subespecificado-e-aplica-lo]] |
+| OP-244 | `defeito` | aberta | T-046, revisao critica de merito da entrega reescopada (agente-3, 2026-08-20) | 2026-08-20 | [[research/oportunidades/OP-244-o-despertar-oferece-um-parecer-pre-reescopo-como-o-merito-ja]] |
+| OP-245 | `defeito` | aberta | T-046, revisao critica de merito da entrega reescopada (agente-3, 2026-08-20) | 2026-08-20 | [[research/oportunidades/OP-245-revisao-critica-js-criar-nao-tem-modo-de-conferencia-e-sua-g]] |
+| OP-246 | `defeito` | aberta | T-075 (aceita pelo revisor-critico agente-2; propor.js confirmar a registrou como 'recusada', OP-150) | 2026-08-20 | [[research/oportunidades/OP-246-formula-c5-frobenius-md-169-publica-uma-grafia-de-c4-p-p-que]] |
+| OP-247 | `registro` | aberta | T-075 (aceita pelo revisor-critico agente-2; propor.js confirmar a registrou como 'recusada', OP-150) | 2026-08-20 | [[research/oportunidades/OP-247-o-portao-de-precedencia-da-montagem-mede-simbolo-e-a-colisao]] |
+| OP-248 | `defeito` | aberta | T-075 (medido ao emitir RC-T-075) | 2026-08-20 | [[research/oportunidades/OP-248-revisor-critico-md-secao-9-manda-escrever-o-parecer-na-outbo]] |
+| OP-249 | `defeito` | aberta | T-075 (agente-3, revisor-integrador) | 2026-08-20 | [[research/oportunidades/OP-249-a-allowlist-da-outbox-nega-os-artefatos-que-o-pacote-minimo-]] |
+| OP-250 | `defeito` | aberta | T-076 (montagem, agente-1) | 2026-08-20 | [[research/oportunidades/OP-250-a-segunda-metade-do-criterio-de-morte-de-t-076-e-insatisfazi]] |
+| OP-251 | `defeito` | aberta | T-077 (montagem, agente-2) | 2026-08-20 | [[research/oportunidades/OP-251-o-montador-pode-ampliar-a-allowlist-da-outbox-pelo-front-mat]] |
+| OP-252 | `defeito` | aberta | T-077 (montagem, agente-2) | 2026-08-20 | [[research/oportunidades/OP-252-op-250-atribui-a-utf-16le-a-ilegibilidade-de-gate-orbitas-s1]] |
+| OP-253 | `defeito` | aberta | T-059, portao de precedencia da montagem | 2026-08-20 | [[research/oportunidades/OP-253-varredura-de-precedencia-por-lista-de-grafias-le-0-de-1-na-m]] |
+| OP-254 | `defeito` | aberta | T-076 (revisao critica, agente-3) | 2026-08-20 | [[research/oportunidades/OP-254-o-criterio-de-morte-da-proposta-3-de-t-076-e-insatisfazivel-]] |
+| OP-255 | `defeito` | aberta | T-076 (proposta 1 do executor agente-2, aceite por agente-3) | 2026-08-20 | [[research/oportunidades/OP-255-o-limiar-do-criterio-de-morte-de-t-076-e-cruzado-pela-uniao-]] |
+| OP-256 | `pesquisa` | aberta | T-076 (proposta 2 do executor agente-2, aceite por agente-3) | 2026-08-20 | [[research/oportunidades/OP-256-nenhuma-das-18-assinaturas-de-t-o-o-tem-multiplicidade-1-e-d]] |
 
 ## Aceitas
 

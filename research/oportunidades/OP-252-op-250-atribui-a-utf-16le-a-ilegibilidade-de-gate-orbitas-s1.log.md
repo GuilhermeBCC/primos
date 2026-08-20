@@ -1,0 +1,20 @@
+---
+id: research.historico.oportunidades-op-252-op-250-atribui-a-utf-16le-a-ilegibilidade-de-gate-orbitas-s1
+tipo_documento: operacao.historico_arquivo
+estado_documental: ativo
+autoria: Guilherme Farias Lima
+alvo: research/oportunidades/OP-252-op-250-atribui-a-utf-16le-a-ilegibilidade-de-gate-orbitas-s1.md
+criado_em: 2026-08-20
+atualizado_em: 2026-08-20
+---
+
+# Histórico — OP-252-op-250-atribui-a-utf-16le-a-ilegibilidade-de-gate-orbitas-s1.md
+
+Append-only. Protocolo: `research/governanca/protocolos/historico-de-arquivo.md`.
+
+## Entradas
+
+| # | data | papel | origem | tipo_mudanca | motivo | digest_depois |
+|--:|------|-------|--------|--------------|--------|---------------|
+| 1 | 2026-08-20 | sistema | T-077 (montagem, agente-2) | criacao | achado em T-077 (montagem, agente-2): OP-250 atribui a UTF-16LE a ilegibilidade de gate_orbitas_s1_311.js por grep, e o arquivo e UTF-8 valido: TextDecoder fatal decodifica os 25.232 bytes inteiros e a causa real sao 2 bytes NUL | 88cde983fb01 |
+| 2 | 2026-08-20 | montador-contexto | T-077 (montagem, agente-2) | correcao | corpo preenchido pelo montador de T-077: a frase verbatim de OP-250, a medicao de encoding (NUL 2, high 3, UTF-8 valido SIM), o prefixo em hexadecimal, a consequencia de escopo contra OP-098, custo, criterio de morte e busca de duplicata sobre 8 arquivos; o template so trazia placeholders | 90239c93f462 |

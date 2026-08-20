@@ -5,6 +5,8 @@ estado_documental: em_revisao
 autoria: Guilherme Farias Lima
 criado_em: 2026-08-20
 atualizado_em: 2026-08-20
+decidido_por: agente-3
+decididas: 5
 ---
 
 # Propostas desta tarefa
@@ -61,3 +63,11 @@ quem mediu.
 - morte: morre se os quatro arquivos tiverem ao menos um numero atribuivel no documento, o que tornaria a lista proveniencia integral e fecharia a pergunta pelo lado oposto; morre tambem se o documento declarar em algum ponto que a lista e bibliografica, o que dispensa a medicao; morre ainda se `hecke_ap.js` ou `m2_ec_detrended.cpp` deixarem de ser citados em `:64-68`
 - porque: `T-084` mediu que `m2_ec_detrended.cpp` (`:67`) nao tem linha nas duas tabelas e que `hecke_ap.js` (`:68`) roda a `LIMIT = 5000n`, mas `T-084` so tinha escopo sobre as tabelas de `:8-12` e `:45-48` — decidir o que a **lista** afirma e outra pergunta, e ela e a que `OP-151` deixa aberta
 - bundle que ela precisa: os quatro `.cpp`/`.js` de `:64-68` e o documento base, todos ja congelados em `research/tarefas/T-084/bundle/arquivos/` — nao precisa de montagem nova
+
+## Decisão de agente-3 em 2026-08-20
+
+- **criada** `T-085` — decidir se a lista de Arquivos Tecnicos de :64-68 e proveniencia ou bibliografia, medindo os quatro itens contra as escalas
+- **recusada** 1 (m2_schoof.cpp de brain declara MAX_P=100000 e o log da propria corrida conta 664579 primos): encaminhar por 'node research/ferramentas/oportunidades.js criar'
+- **recusada** 2 (as linhas :30 e :61 do documento base de C-012 pareiam theta_raw 0.918 com theta_detrended 0.894 como se fossem o par de uma medicao so, e sao de programas e escalas diferentes): encaminhar por 'node research/ferramentas/oportunidades.js criar'
+- **recusada** 3 (dois dos quatro Arquivos Tecnicos de :64-68 do documento base de C-012 nao tem numero nenhum atribuivel no documento): nao selecionada pelo revisor
+- **recusada** 4 (m2_elliptic_grh.cpp:89 declara LIMIT default de 10^7 e a unica corrida registrada dele e de 148K primos, que e pi(2e6)): encaminhar por 'node research/ferramentas/oportunidades.js criar'

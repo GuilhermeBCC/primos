@@ -893,6 +893,40 @@ def etapa_veredito(div, saidas, nterm, pares, deltas):
                   % (rotulo(mi), max(taxas[mi]), [round(t, 6) for t in taxas[mi]]))
     print()
 
+    print("    QUAL METADE DO CRITERIO E QUE E INALCANCAVEL: 'uma edicao' ou 'nos cinco'?")
+    print("    O criterio pede DUAS coisas ao mesmo tempo -- uma edicao, e taxa na faixa nos")
+    print("    CINCO primos. O veredito acima diz que o conjunto e vazio, mas nao diz qual")
+    print("    das duas exigencias o esvazia. Isto mede: para cada subconjunto nao vazio dos")
+    print("    cinco primos, existe mutante de UMA edicao com 0 < taxa < 1% em todo primo do")
+    print("    subconjunto? Nao muda o veredito -- o criterio pede os cinco -- mas localiza a")
+    print("    barreira, que e o que a declaracao do ramo de falha precisa nomear.")
+    print()
+    idx = list(range(NP))
+    satisf = []
+    for mascara in range(1, 1 << NP):
+        sub = [pi for pi in idx if mascara >> pi & 1]
+        cand = [mi for mi in range(NM)
+                if CATALOGO[mi][3] == 1 and all(0 < taxas[mi][pi] < 0.01 for pi in sub)]
+        if cand:
+            melhor = min(cand, key=lambda mi: max(taxas[mi][pi] for pi in sub))
+            satisf.append((len(sub), [PRIMOS[pi] for pi in sub], melhor,
+                           max(taxas[melhor][pi] for pi in sub)))
+    if not satisf:
+        print("        NENHUM subconjunto, nem de um unico primo, admite mutante de uma")
+        print("        edicao com 0 < taxa < 1%.")
+    else:
+        maior = max(s[0] for s in satisf)
+        print("        maior subconjunto que admite mutante de UMA edicao: %d primos de %d"
+              % (maior, NP))
+        for tam, primos_sub, mi, pior in sorted(satisf, reverse=True)[:8]:
+            print("            %-16s %-45s pior taxa no subconjunto = %.6f"
+                  % (str(primos_sub), rotulo(mi), pior))
+        print("        subconjuntos que NAO admitem nenhum: %d de %d"
+              % ((1 << NP) - 1 - len(satisf), (1 << NP) - 1))
+        contem2 = [s for s in satisf if 2 in s[1]]
+        print("        subconjuntos que CONTEM p=2 e admitem algum: %d" % len(contem2))
+    print()
+
     print("    A LEITURA ESTRUTURAL ('p = 2 prende'), MEDIDA E NAO HERDADA")
     quem_prende = [0] * NP
     for mi in acusam:
@@ -928,7 +962,75 @@ def etapa_veredito(div, saidas, nterm, pares, deltas):
     return aptos, aptos1, equivalentes, acusam, acusam1, taxas
 
 
+# =====================================================================================
+# MODO --custo : atribuicao do custo, rodavel sozinho (nao repete a passada de 23 min)
+# Pergunta: por que a passada principal custou 2,75x a estimativa da montagem escalada
+# por mutante? A hipotese e que o modelo de custo da montagem (custo.py) usou o LACO
+# ORIGINAL como substituto de todo mutante, e o original nunca estoura o teto -- enquanto
+# 12 dos 66 mutantes estouram, rodando CAP iteracoes no lugar das 4 a 11 do original.
+# Esta etapa mede a diferenca em vez de afirma-la.
+# =====================================================================================
+ESTOURAM = ["V7", "V11", "C4", "C5", "C6", "C7", "C8", "S5", "E5", "E6", "E10", "E17"]
+
+
+def modo_custo():
+    amostra = list(range(250, 2001, 100))
+    pares_faixa = sum(n + 1 for n in range(N_LO, N_HI + 1))
+    todos = [m[4] for m in CATALOGO]
+    sem = [m[4] for m in CATALOGO if m[0] not in ESTOURAM]
+    print("ATRIBUICAO DO CUSTO -- por que a passada principal custou mais que a estimativa")
+    print("amostra: %d linhas (n = %d, %d, ..., %d), todos os k, cinco primos"
+          % (len(amostra), amostra[0], amostra[1], amostra[-1]))
+    print("mutantes que estouram o teto de %d iteracoes: %d de %d -> %s"
+          % (CAP, len(ESTOURAM), len(CATALOGO), ", ".join(ESTOURAM)))
+    print()
+    resultados = {}
+    for etiqueta, fns in (("os %d mutantes" % len(todos), todos),
+                          ("so os %d que TERMINAM" % len(sem), sem),
+                          ("lado (A) sozinho", None)):
+        t = time.perf_counter()
+        pares = 0
+        for n in amostra:
+            for k in range(n + 1):
+                pares += 1
+                if fns is None:
+                    c = math.comb(n, k)
+                    for p in PRIMOS:
+                        val_de_inteiro(c, p)
+                else:
+                    for p in PRIMOS:
+                        for f in fns:
+                            f(n, k, p)
+        dt = time.perf_counter() - t
+        us = dt / pares * 1e6
+        proj = dt / pares * pares_faixa
+        resultados[etiqueta] = (us, proj)
+        print("    %-28s %9.1f us/par   -> %8.1f s na faixa inteira" % (etiqueta, us, proj))
+    print()
+    us_todos, proj_todos = resultados["os %d mutantes" % len(todos)]
+    us_sem, proj_sem = resultados["so os %d que TERMINAM" % len(sem)]
+    us_a, proj_a = resultados["lado (A) sozinho"]
+    print("    LEITURA:")
+    print("    os %d mutantes que estouram o teto respondem por %.1f - %.1f = %.1f s da"
+          % (len(ESTOURAM), proj_todos, proj_sem, proj_todos - proj_sem))
+    print("    faixa inteira, ou %.0f%% do lado (B), sendo %.0f%% dos mutantes."
+          % (100 * (proj_todos - proj_sem) / proj_todos,
+             100 * len(ESTOURAM) / len(CATALOGO)))
+    print("    custo por mutante que TERMINA : %.3f us/par" % (us_sem / len(sem)))
+    print("    custo por mutante que ESTOURA : %.3f us/par"
+          % ((us_todos - us_sem) / len(ESTOURAM)))
+    print("    razao estoura/termina = %.1fx, contra CAP/iteracoes_do_original ~ %d/7 = %.1f"
+          % (((us_todos - us_sem) / len(ESTOURAM)) / (us_sem / len(sem)), CAP, CAP / 7))
+    print("    custo.py da montagem mediu 3,489 us/par para UM contador nos cinco primos,")
+    print("    usando o LACO ORIGINAL como substituto de todo mutante; medido aqui para um")
+    print("    mutante que termina: %.3f us/par." % (us_sem / len(sem)))
+    print("    projecao total (A + B) = %.1f + %.1f = %.1f s" % (proj_a, proj_todos, proj_a + proj_todos))
+    return 0
+
+
 def main():
+    if "--custo" in sys.argv:
+        return modo_custo()
     t_ini = time.perf_counter()
     print("=" * 100)
     print("T-083 -- ENUMERACAO DE MUTANTES DE UMA EDICAO NO LACO DE 12_kummer_single_carry.py")

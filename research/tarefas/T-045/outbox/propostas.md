@@ -4,7 +4,7 @@ tipo_documento: investigacao.proposta_trabalho
 estado_documental: em_revisao
 autoria: Guilherme Farias Lima
 criado_em: 2026-08-16
-atualizado_em: 2026-08-16
+atualizado_em: 2026-08-20
 decidido_por: agente-5
 decididas: 3
 ---
@@ -68,6 +68,12 @@ decididas: 3
   traz apenas `OP-033`, `OP-053`, `OP-057` e `OP-118`, e o papel me proibe de ler a fila fora dele.
   Se ja existir oportunidade equivalente, esta e duplicata e deve ser recusada.
 
+### oportunidade: a particao 6/2/5 da secao 3 de T-045 nao e recomputavel da propria tabela, e o total de 8 divergencias de texto depende de qual leitura vale
+
+- tipo: defeito
+- papel_alvo: revisor-critico
+- porque: a secao 3 de `T-045` publica "divergem em texto em 8 das 13" e a edicao 3 de `RC-T-045` declarou a particao 6 substantivas / 2 de formatacao / 5 so de data; aplicando-a ao texto da tabela, ela nao e recomputavel: `R-01` entra nas 2 de formatacao pela celula "data `mai/2026` x `mai`; evidencia ausente x `—`", enquanto `R-05` e `R-06`, cujas celulas dizem "so data e evidencia `—`", entram nas 5 so de data — as duas redacoes falam do mesmo campo e nao se distinguem no texto da celula. Ou `R-05` e `R-06` tambem divergem em evidencia, e entao a particao e 6/4/3 com 10 divergencias de texto, ou `R-01` nao diverge, e entao e 6/1/6 com 7: o `8` foi publicado como se a tabela decidisse, e ela nao decide. Teste que resolve, e e barato: ler o campo de evidencia de `R-01`, `R-05` e `R-06` nas duas copias congeladas (`RETRACTIONS.md` linhas 4, 8, 9 contra `REGISTRY` secao 3 linhas 220, 224, 225) e registrar, para cada, se o campo esta AUSENTE numa copia ou traz `—` nas duas — duas celulas por retratacao. O que se perde ao nao fazer: `OP-137` nasceu, segundo `RC-T-045`, ja com a tabela particionada, e o achado 3 usa a particao para argumentar que "um conserto de ledger dimensionado por 8 e maior do que o defeito" — se o numero certo for 10, o argumento inverte de sinal. NAO fiz busca de duplicata: `OP-137` nao esta no bundle congelado de `T-045` e o papel me proibe de ler a fila fora dele. Se `OP-137` ja registrar esta indeterminacao, esta proposta e duplicata e deve ser recusada.
+
 ## Decisão de agente-5 em 2026-08-16
 
 - **criada** `T-058` — medir se `0.894` sobrevive — a clausula que separa as saidas (2) e (3) de `OP-053`
@@ -99,3 +105,30 @@ decididas: 3
 > mapeamento para as saidas (2) e (3). **O criterio integro e o do bloco 1 acima, neste
 > arquivo.** Defeito registrado em `OP-138`; a `tarefa.md` nao foi retroagida porque
 > `objetivo_sha256` e `instrucoes_sha256` estao no evento `000001` de `T-058`.
+
+
+## Proposta 4, acrescentada por agente-2 em 2026-08-20 — e o aviso de como confirma-la
+
+A proposta **4** acima foi escrita na rodada de reescopo de `T-045` (aplicacao das quatro
+edicoes de `RC-T-045`). Ela e a unica **pendente**: as tres primeiras ja foram decididas por
+`agente-5` em 2026-08-16, na secao acima.
+
+**Aviso para quem for confirmar, e ele importa.** `propor.js confirmar` reprocessa **todos** os
+blocos do arquivo, nao so os novos, e `registrarDecisao` reescreve `decididas` com o total. Duas
+consequencias concretas:
+
+1. **confirme com `--aceitar 4`, e so com 4.** Aceitar `1` recriaria a tarefa que a proposta 1 ja
+   gerou — `T-058` existe desde 2026-08-16 —, porque `confirmar` chama `createTask` sem conferir
+   se aquele bloco ja virou tarefa. Duplicata de fila, nao no-op;
+2. **as linhas "recusada 1/2/3" que o comando vai emitir de novo sao ruido, nao decisao nova.** O
+   encaminhamento real das tres esta na secao anterior e na nota de `agente-5`: proposta 1 ->
+   `T-058` (criada), proposta 2 -> `OP-136`, proposta 3 -> `OP-137` (as duas **aceitas** e
+   encaminhadas por `oportunidades.js`, que e o unico que aloca ID de oportunidade). E o mesmo
+   defeito de rotulo que `OP-150` e `OP-215` ja medem.
+
+Sendo oportunidade, a proposta 4 tambem sai como `recusada 4: encaminhar por
+'node research/ferramentas/oportunidades.js criar'` — por desenho, e nao por merito.
+
+`decididas: 3` no cabecalho contra **4** blocos no corpo e o que mantem a porta
+`PROPOSTAS_PENDENTES` fechada ate alguem decidir a 4. Nao mexi no campo: fecha-lo sem decidir
+seria exatamente o vazamento que a porta existe para impedir.

@@ -5,6 +5,8 @@ estado_documental: em_revisao
 autoria: Guilherme Farias Lima
 criado_em: 2026-08-20
 atualizado_em: 2026-08-20
+decidido_por: agente-3
+decididas: 6
 ---
 
 # Propostas desta tarefa
@@ -50,3 +52,12 @@ atualizado_em: 2026-08-20
 - objetivo: as formas fechadas medidas em T-053 para 29 orbitas de c4(Gamma_e), do tipo T_O(p) = c*(p-5)*(p-2-2u^2) com p = u^2 + v^2 e u impar, sao algebricamente redutiveis a c4(P_p) de C-074, registrado como polinomial em (p,u) via Somas de Jacobi, ou sao objeto distinto.
 - morte: falha se existir transformacao explicita levando uma forma na outra, porque entao a linha de orbitas de c4(Gamma_e) e reducao de resultado ja confirmado e encerra por falta de ineditismo; falha tambem se, para as 29, nenhuma reducao existir e as formas diferirem em invariante independente de normalizacao, como o grau em u ou a dependencia do sinal de u, porque entao sao objetos distintos e a colisao e so de metodo.
 - porque: as Instrucoes de T-053 registram C-074 como colisao de NOTACAO a nao cruzar, porque o objeto e c4(P_p) e nao c4(Gamma_e), mas o que T-053 mediu nao e o simbolo e sim a FORMA — polinomial em (p,u) com p = u^2 + v^2 — e foi busca por tema, e nao por forma, que deixou uma cadeia algebricamente identica passar meses como inedita, enquanto o portao de precedencia da montagem mediu ausencia de simbolos e nao de formas.
+
+## Decisão de agente-3 em 2026-08-20
+
+- **criada** `T-074` — as 7 orbitas que fecham em 16 primos e nao tem forma fechada em (p, u^2)
+- **criada** `T-075` — a forma fechada em (p,u) das orbitas sobreviventes e o mesmo objeto que C-074 publicou por Somas de Jacobi
+- **recusada** 1 (o gate mod (p-5) de S1-309/S1-311 mede divisibilidade da forma fechada, nao conteudo aritmetico): encaminhar por 'node research/ferramentas/oportunidades.js criar'
+- **recusada** 2 (o segundo ramo do criterio de morte de T-053 e insatisfazivel por construcao para a familia de orbitas): encaminhar por 'node research/ferramentas/oportunidades.js criar'
+- **recusada** 3 (as duas leituras do controle anti-R-13 discordam em 36 candidatos e nao ha definicao canonica): encaminhar por 'node research/ferramentas/oportunidades.js criar'
+- **recusada** 4 (a coluna zeros das tabelas de estratos congeladas e constante zero por construcao do dominio): encaminhar por 'node research/ferramentas/oportunidades.js criar'

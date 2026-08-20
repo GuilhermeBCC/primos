@@ -5,6 +5,8 @@ estado_documental: em_revisao
 autoria: Guilherme Farias Lima
 criado_em: 2026-08-20
 atualizado_em: 2026-08-20
+decidido_por: agente-2
+decididas: 6
 ---
 
 # Propostas desta tarefa
@@ -52,3 +54,12 @@ atualizado_em: 2026-08-20
 - objetivo: `m2_ec_detrended.cpp` e nomeado em `resultados_m2_ec_2026-05-16.md:67` como arquivo tecnico de `C-012`, mas sua escala congelada e `MAX_P = 10000000` (`L98`), enquanto as duas linhas da tabela de conclusao (`:47-48`) declaram `50.8M` e `5.7M` primos e `T-056` §2 ja casou essas duas com `m2_ec_fast.cpp` (`MAX_P=10^9`, `L131`) e `m2_ec_psiE.cpp` (`MAX_P=10^8`, `L134`); cruzar cada numero da tabela com a escala declarada de cada programa decide se sobra alguma linha para o terceiro programa ou se ele e vizinho e nao produtor.
 - morte: congelar `resultados_m2_ec_2026-05-16.md` e os tres `.cpp` num bundle e cruzar cada numero das tabelas de `:8-12` e `:45-48` com a escala declarada de cada programa; morre se toda linha casar com `m2_ec_fast.cpp` ou `m2_ec_psiE.cpp` e nenhuma sobrar para `m2_ec_detrended.cpp`; morre tambem se `pi(10^7) = 664579` aparecer em alguma linha, o que tornaria o terceiro programa produtor e responderia a pergunta pelo lado oposto; morre ainda se os tres arquivos nao existirem mais no repositorio.
 - porque: `T-061` mediu a escala congelada dos dois alvos e nao lhe cabia decidir a atribuicao das linhas da tabela, que pede o documento base e os tres programas no mesmo bundle com o cruzamento explicito; `T-056` §2 fechou as duas linhas que casou, a terceira atribuicao nunca foi medida, e o documento base a afirma pela lista de arquivos tecnicos de `:64-68` sem nomear numero nenhum — a mesma anatomia de `OP-151`, que e ter nome de produtor sem ter numero atribuido a ele.
+
+## Decisão de agente-2 em 2026-08-20
+
+- **criada** `T-084` — medir a qual programa pertence cada numero da tabela de C-012, incluindo m2_ec_detrended.cpp, cuja escala congelada e 10^7
+- **recusada** 1 (compute_ap de m2_ec_detrended.cpp colapsa 5 caminhos de falha no mesmo 0 que e o a_p legitimo dos primos inertes): encaminhar por 'node research/ferramentas/oportunidades.js criar'
+- **recusada** 2 (o bloco TESTE SISTEMATICO de hecke_ap.js escolhe o candidato comparando com a resposta, e a taxa que ele imprime nao mede predicao): encaminhar por 'node research/ferramentas/oportunidades.js criar'
+- **recusada** 3 (o rotulo Motor V9 nomeia dois algoritmos diferentes entre o documento base de C-012 e os tres .cpp): nao selecionada pelo revisor
+- **recusada** 4 (hecke_ap.js:117-120 tem ramo morto porque divisao de BigInt trunca em vez de falhar): encaminhar por 'node research/ferramentas/oportunidades.js criar'
+- **recusada** 5 (formula_4p.js nao implementa a formula 4p que nomeia): encaminhar por 'node research/ferramentas/oportunidades.js criar'

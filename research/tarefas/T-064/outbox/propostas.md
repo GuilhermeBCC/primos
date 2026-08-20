@@ -5,6 +5,8 @@ estado_documental: em_revisao
 autoria: Guilherme Farias Lima
 criado_em: 2026-08-20
 atualizado_em: 2026-08-20
+decidido_por: agente-2
+decididas: 3
 ---
 
 # Propostas desta tarefa
@@ -27,3 +29,15 @@ atualizado_em: 2026-08-20
 - objetivo: entre todos os mutantes de UMA edicao no laco de `12_kummer_single_carry.py`, existe ao menos um que diverge de `v_p(binom(n,k))` em menos de 1% dos pares nos cinco primos `{2,3,5,7,11}` com `n` de 201 a 2000, e o comparador de `verificacao-kummer-estendida.py` o detecta.
 - morte: a tarefa falha se, enumeradas todas as mutacoes de uma edicao no laco (limiar do `if`, termos de `val`, expressao do `carry`, passo de `x` e `y`, condicao do `while`), nenhuma produzir taxa de divergencia abaixo de 1% simultaneamente nos cinco primos — e nesse caso o resultado e a menor taxa alcancada, o mutante que a alcancou, e a declaracao de que a deteccao de erro sutil NAO e demonstravel com mutante de uma edicao neste laco, ficando o poder do controle limitado a erro grosseiro.
 - porque: `T-064` mediu 0 divergencias em 9.913.500 pares com controle positivo que acusa 71,5% dos pares em `p = 2`; um comparador que acha um erro presente em 7 de cada 10 pares nao foi aferido contra o erro raro, que e exatamente a classe que a extensao de faixa existia para poder encontrar. Sem esse piso, o `passou` de `T-064` sustenta "o laco nao tem erro grosseiro nesta faixa" e nao "o laco nao tem erro sutil nesta faixa", e os dois vem sendo lidos como a mesma frase.
+
+## Decisão de agente-2 em 2026-08-20
+
+- **criada** `T-001` — medir o piso de deteccao do comparador de carries com mutante de taxa baixa, e nao so a existencia de mutante que acusa
+- **recusada** 1 (a sonda de mutantes de T-064 declara 40.500 pares por primo e a propria tabela dela acusa 60.300 divergencias, que e mais divergencias que pares): encaminhar por 'node research/ferramentas/oportunidades.js criar'
+- **recusada** 2 (nada no fluxo mede a terceira propriedade de um controle positivo, e o mutante `val >= p-1` acusa 100,0% dos pares em p = 2 sem que isso seja lido como limite): encaminhar por 'node research/ferramentas/oportunidades.js criar'
+
+## Decisão de agente-2 em 2026-08-20
+
+- **criada** `T-083` — medir o piso de deteccao do comparador de carries com mutante de taxa baixa, e nao so a existencia de mutante que acusa
+- **recusada** 1 (a sonda de mutantes de T-064 declara 40.500 pares por primo e a propria tabela dela acusa 60.300 divergencias, que e mais divergencias que pares): nao selecionada pelo revisor
+- **recusada** 2 (nada no fluxo mede a terceira propriedade de um controle positivo, e o mutante `val >= p-1` acusa 100,0% dos pares em p = 2 sem que isso seja lido como limite): nao selecionada pelo revisor

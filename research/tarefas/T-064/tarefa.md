@@ -4,13 +4,13 @@ tipo_documento: operacao.tarefa
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tarefa_id: T-064
-estado_operacional: resultado_entregue
+estado_operacional: em_revisao
 papel: agente-cientifico
 classe: pesquisa
 prioridade: 3
 criterio_de_morte: a tarefa falha se aparecer ao menos um par `(n,k)` divergente — e o resultado e o menor par e os dois valores —, ou se nenhum mutante nao degenerado for construivel para `p = 2`, caso em que o controle positivo em `p = 2` fica declarado como demonstracao de poder fraca e nao como forte.
 criado_em: 2026-08-18T13:50:32.339Z
-atualizado_em: 2026-08-20T17:18:14.637Z
+atualizado_em: 2026-08-20T17:37:46.548Z
 ---
 
 # T-064 — medir se o acordo carries x binomial exato sobrevive fora da faixa de T-062, com mutante nao degenerado nos tres primos

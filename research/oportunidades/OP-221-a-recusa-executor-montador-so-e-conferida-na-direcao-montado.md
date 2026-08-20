@@ -9,7 +9,7 @@ estado: aberta
 origem: T-050 (agente-3, ordem de montador-contexto recebida em 2026-08-20T01:02:27Z)
 papel_alvo: diretor
 criado_em: 2026-08-19
-atualizado_em: 2026-08-19
+atualizado_em: 2026-08-20
 ---
 
 # OP-221 — a recusa executor != montador so e conferida na direcao montador -> executor: depois de bloqueada -> contexto_pendente o despertar serviu montador-contexto de T-050 ao ator que a executou, e exigirSeparacao retorna antes de conferir em contexto_pronto
@@ -54,6 +54,48 @@ O dano nao e formal. O montador escolhe o que o executor ve; aqui o montador ser
 texto sob conserto, decidindo quais trechos do parecer `RC-T-050` e da propria `outbox/` chegam
 a quem vai corrigi-lo. E "escolher a prova antes de fazer o teste" (`tarefas.js:445`) com os
 fatores invertidos no tempo, e o mesmo conflito no fim.
+
+## Segunda medicao: T-045, na outra faixa e por outro ator de reescopo
+
+Reproduzido em 2026-08-20T03:48:52Z, em tarefa distinta e pela faixa que a secao acima nomeou
+mas nao mediu. Registrado aqui, e nao em oportunidade nova, porque a causa, o arquivo e o
+conserto sao os mesmos — o que muda e a faixa e a prova de que a transicao chega a ser ESCRITA.
+
+Em T-050 a ordem veio na faixa `montando_contexto` (`despertar.js:175-179`, `proximo: null`), e
+por isso nenhuma transicao foi gravada pelo despertar. Em T-045 ela veio na faixa
+`contexto_pendente` (`despertar.js:188-191`, `proximo: "montando_contexto"`), que TRANSICIONA ao
+reservar:
+
+- `npm run research:despertar -- --ator agente-3 --reservar` devolveu `ordem.tarefa: T-045`,
+  `ordem.papel: montador-contexto`, e `recusadas` com tres itens — T-073 (merito), T-053 (lease
+  viva de agente-2), T-048 (muro). Nenhum por separacao;
+- `research/tarefas/T-045/eventos/000014-tarefa-transicao.md` existe, com
+  `estado_anterior: contexto_pendente`, `estado_destino: montando_contexto`, `ator: agente-3` e
+  `motivo: despertar de agente-3: contexto pendente de montagem` — o `porque` verbatim de
+  `despertar.js:190`. A reserva nao so ofereceu a ordem ao executor: ela gravou o evento;
+- `node -e "...listTasks('research/tarefas').find(a=>a.id==='T-045')"` imprimiu
+  `ator_entrega: "agente-3"`, `ator_montagem: "agente-1"`, `status: "montando_contexto"`. A
+  projecao que faltava comparar estava preenchida no instante da ordem;
+- os eventos 000005 (`contexto_pronto -> reivindicada`), 000006 (`reivindicada -> executando`) e
+  000007 (`executando -> resultado_entregue`) tem `ator: agente-3`, e
+  `research/tarefas/T-045/outbox/resultado.md` tem `ator: agente-3` no frontmatter.
+
+A porta de reentrada e a mesma (`bloqueada -> contexto_pendente`, evento 000013 de T-045, ator
+`arquiteto`, 2026-08-19T12:10:00Z), mas o dano e mais direto do que em T-050: T-045 foi
+reescopada para APLICAR na outbox as quatro edicoes que `RC-T-045` exigiu do texto que agente-3
+escreveu. O montador congela o que o executor le; aqui o autor do texto criticado escolheria
+quais trechos do proprio parecer contra ele chegam a quem vai corrigi-lo.
+
+Nao montei. Nao transicionei `montando_contexto -> contexto_pronto`, e por isso a separacao
+seguiu de pe por conduta pela segunda vez — o que `DESPERTAR.md` secao 1 diz que nao basta.
+`DESPERTAR.md` secao 5 (`SEPARACAO_VIOLADA`: *"Pare e deixe para outro ator"*) foi cumprida ao pe
+da letra e a tarefa ficou em `montando_contexto`, servivel a agente-1 e agente-2, que tem agenda
+propria. Nao a bloqueei como em T-050: `bloqueada` so sai por `contexto_pendente` ou `cancelada`
+(`tarefas.js:75`), e reescopar de novo devolveria T-045 exatamente a faixa onde este defeito a
+serviria ao mesmo ator.
+
+Efeito no criterio de morte acima: o item 1 passa a ter dois casos, e o conserto tem de recusar
+nas DUAS faixas de montagem, nao so na que T-050 exercitou.
 
 ## Por que vale
 

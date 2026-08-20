@@ -4,13 +4,13 @@ tipo_documento: operacao.tarefa
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tarefa_id: T-045
-estado_operacional: contexto_pendente
+estado_operacional: montando_contexto
 papel: agente-cientifico
 classe: pesquisa
 prioridade: 1
 criterio_de_morte: Reler `research/revisoes/RC-T-045-...md` contra a outbox: se qualquer uma das quatro edicoes ja estiver aplicada no texto atual, ou se a linha 21 do REGISTRY nao existir como o parecer descreve, aquele item nao se faz e a tarefa registra a divergencia em vez de editar — negativo limpo, nao falha.
 criado_em: 2026-08-15T16:38:07.582Z
-atualizado_em: 2026-08-19T12:10:00.195Z
+atualizado_em: 2026-08-20T03:48:52.596Z
 ---
 
 # T-045 — aplicar na outbox as quatro edicoes de texto do 'Menor conserto' de RC-T-045

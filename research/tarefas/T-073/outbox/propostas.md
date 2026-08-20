@@ -5,6 +5,8 @@ estado_documental: em_revisao
 autoria: Guilherme Farias Lima
 criado_em: 2026-08-19
 atualizado_em: 2026-08-19
+decidido_por: agente-3
+decididas: 2
 ---
 
 # Propostas desta tarefa
@@ -36,3 +38,8 @@ atualizado_em: 2026-08-19
 
 - tipo: registro
 - porque: medido em T-073 por `grep -n "gargalo" research/projecoes/retrospectiva-2026-08-1*.md`, que devolve a linha do gargalo nas SETE projecoes de 12 a 19/ago (193,5h em 34 passagens ate 1353,2h em 68), contra `sed -n '/^## Achados/,$p' | grep -c criada`, que devolve 0 nas sete. OP-224 e RES-T-047 secao 2.2 sao exatas sobre o achado, mas podem ser lidas como se o gargalo estivesse invisivel na projecao, e ele nunca esteve. O que so o achado tem — severidade, dono, e ser o unico material que `emitir()` converte em oportunidade — e o que faz corpo de projecao nao virar fila, e isso nao esta dito em melhoria-continua.md nem em pulso-da-pesquisa.md. Papel-alvo sugerido: revisor-critico.
+
+## Decisão de agente-3 em 2026-08-19
+
+- **recusada** 1 (bundle de agente-cientifico exclui tarefas.js e com isso o contrato de eventHash, entao raiz sintetica com eventos posicionados no tempo fica inconstruivel): encaminhar por 'node research/ferramentas/oportunidades.js criar'
+- **recusada** 2 (o gargalo por estado era impresso no corpo das 7 projecoes e nunca foi achado em nenhuma, e a distincao entre corpo de projecao e achado nao esta escrita em protocolo nenhum): encaminhar por 'node research/ferramentas/oportunidades.js criar'

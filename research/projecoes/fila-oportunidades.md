@@ -12,7 +12,7 @@ atualizado_em: 2026-08-19
 **Gerado por** `node research/ferramentas/oportunidades.js fila`. Não editar à mão:
 divergência entre esta projeção e os documentos é defeito da projeção.
 
-Total: 220.
+Total: 229.
 
 ## Aguardando triagem do planejador
 
@@ -155,6 +155,15 @@ Total: 220.
 | OP-219 | `defeito` | aberta | T-069 | 2026-08-19 | [[research/oportunidades/OP-219-o-degrau-em-revisao-em-conformidade-e-fechado-por-ator-que-n]] |
 | OP-220 | `defeito` | aberta | T-070 (parecer de merito RC-T-070, agente-1; rota decidida pelo integrador agente-2) | 2026-08-19 | [[research/oportunidades/OP-220-atorde-retorna-so-o-ator-mais-recente-entao-as-duas-trancas-]] |
 | OP-221 | `defeito` | aberta | T-050 (agente-3, ordem de montador-contexto recebida em 2026-08-20T01:02:27Z) | 2026-08-19 | [[research/oportunidades/OP-221-a-recusa-executor-montador-so-e-conferida-na-direcao-montado]] |
+| OP-222 | `defeito` | aberta | T-050 (agente-2, montador-contexto, despertar de 2026-08-20T01:0xZ) | 2026-08-19 | [[research/oportunidades/OP-222-a-faixa-montando-contexto-nao-tem-lease-nem-filtro-de-ator-e]] |
+| OP-223 | `defeito` | aberta | T-047 / RES-T-047 secao 2.3 | 2026-08-19 | [[research/oportunidades/OP-223-op-055-atribui-o-defeito-a-recriacao-zerar-o-relogio-e-o-mec]] |
+| OP-224 | `defeito` | aberta | T-047 / RES-T-047 secao 3.3 e 6 | 2026-08-19 | [[research/oportunidades/OP-224-limiares-horasparadaviva-72h-nunca-foi-cruzado-de-12-a-19-ag]] |
+| OP-225 | `defeito` | aberta | T-047 / parecer RC-T-047 de agente-2 | 2026-08-19 | [[research/oportunidades/OP-225-media-horas-de-retrospectiva-js-115-e-media-cumulativa-vital]] |
+| OP-226 | `defeito` | aberta | T-047, integracao, achado 2 de RC-T-047 | 2026-08-19 | [[research/oportunidades/OP-226-criterio-de-morte-da-oportunidade-e-copiado-verbatim-para-a-]] |
+| OP-227 | `defeito` | aberta | T-073, montagem de agente-1 em 2026-08-20 | 2026-08-19 | [[research/oportunidades/OP-227-despertar-js-reservar-nao-e-idempotente-por-ator-e-por-rodad]] |
+| OP-228 | `defeito` | aberta | T-073 | 2026-08-19 | [[research/oportunidades/OP-228-bundle-de-agente-cientifico-congela-o-alvo-da-edicao-mas-nao]] |
+| OP-229 | `registro` | aberta | T-073 | 2026-08-19 | [[research/oportunidades/OP-229-o-gargalo-por-estado-era-impresso-no-corpo-das-7-projecoes-d]] |
+| OP-230 | `defeito` | aberta | T-073 (parecer de agente-3) | 2026-08-19 | [[research/oportunidades/OP-230-melhoria-continua-md-66-71-define-achados-como-um-item-por-d]] |
 
 ## Aceitas
 

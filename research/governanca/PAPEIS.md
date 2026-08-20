@@ -4,7 +4,7 @@ tipo_documento: governanca.papel
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 criado_em: 2026-08-04
-atualizado_em: 2026-08-14
+atualizado_em: 2026-08-20
 ---
 
 # Papeis da Nova Arquitetura
@@ -162,7 +162,7 @@ Artefatos classificados na `outbox/` e entrega ao `revisor-integrador`.
 
 - integrar, promover ou anexar transicao canonica;
 - reescrever a entrega ou propor a tese substituta;
-- revisar entrega que produziu ou bundle que montou;
+- revisar entrega que produziu (ter montado o bundle nao impede: ver secao 9);
 - exigir experimento novo como condicao de parecer;
 - reinterpretar criterio depois de ver o resultado.
 
@@ -218,8 +218,11 @@ retratacao passam pela barra de `AGENTS.md` §2.5, que vale inclusive para ele.
 
 Nenhum papel pula uma etapa por conveniencia.
 
-Um mesmo agente nunca ocupa dois papeis na **mesma** tarefa. Em tarefas diferentes, pode.
-A separacao que importa e por entrega, nao por identidade.
+Um mesmo agente nunca ocupa na mesma tarefa dois papeis que o codigo exclua — e a lista
+exata deles esta logo abaixo, em "As exclusoes que o codigo impoe". Montar contexto nao e
+julgar entrega: montador x critico e montador x integrador ficam de fora dessa lista por
+decisao declarada, registrada tres paragrafos adiante. Em tarefas diferentes, qualquer
+combinacao pode. A separacao que importa e por entrega, nao por identidade.
 
 **Os tres primeiros nao entram na cadeia de julgamento, e por isso nao aparecem depois.**
 Curador, diretor e planejador decidem **o que perseguir**; nenhum deles julga, classifica ou

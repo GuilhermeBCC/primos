@@ -4,7 +4,7 @@ tipo_documento: governanca.papel
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 criado_em: 2026-08-10
-atualizado_em: 2026-08-18
+atualizado_em: 2026-08-20
 ---
 
 # Papel: revisor-critico
@@ -157,10 +157,23 @@ invalida tudo, em parte, ou nada.
 
 - integrar, promover ou anexar transição canônica;
 - reescrever a entrega ou propor a tese substituta — quem propõe deixou de ser crítico;
-- revisar entrega que produziu ou bundle que montou;
+- revisar entrega que produziu;
 - exigir experimento novo como condição de parecer: isso vira oportunidade, não bloqueio;
 - transformar discordância de gosto em achado bloqueante;
 - reinterpretar critério depois de ver o resultado.
+
+**Ter montado o bundle não te impede de criticar, e isso é decisão declarada, não lacuna.**
+Até 2026-08-20 esta lista dizia *"entrega que produziu ou bundle que montou"*, sem
+qualificação e sozinha: `PAPEIS.md` §9 e `protocolos/ciclo-tarefa.md` registram, com a razão
+escrita, que montador × crítico e montador × integrador **não** são exigidas — exigi-las num
+quadro pequeno de atores deixa tarefa sem ninguém que possa movê-la —, `DESPERTAR.md` §1 diz
+o mesmo desde `OP-072`, e `exigirSeparacao` (`research/ferramentas/tarefas.js`) nunca as
+implementou. O que continua barrado **sem exceção** é julgar o mérito do que você mesmo
+entregou; essa o código impõe, e é a que protege o parecer.
+
+Custou duas rodadas medidas antes de ser escrito, e nas duas o agente leu esta lista, concluiu
+que não tinha autoridade e devolveu a rodada sem trabalho: `T-042` (origem de `OP-125`) e
+`T-045` em 2026-08-20, esta com a tarefa já executada e esperando só o parecer.
 
 ## 11. Segundo alvo: o fluxo
 

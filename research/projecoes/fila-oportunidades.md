@@ -12,7 +12,7 @@ atualizado_em: 2026-08-20
 **Gerado por** `node research/ferramentas/oportunidades.js fila`. Não editar à mão:
 divergência entre esta projeção e os documentos é defeito da projeção.
 
-Total: 232.
+Total: 237.
 
 ## Aguardando triagem do planejador
 
@@ -167,6 +167,11 @@ Total: 232.
 | OP-231 | `defeito` | aberta | T-053 (agente-1, montador-contexto) | 2026-08-20 | [[research/oportunidades/OP-231-tarefas-js-transition-nao-tem-modo-de-conferencia-e-uma-sond]] |
 | OP-232 | `defeito` | aberta | T-053 | 2026-08-20 | [[research/oportunidades/OP-232-despertar-reservar-nao-adquire-lease-quando-proximo-estado-e]] |
 | OP-233 | `defeito` | aberta | T-045, montagem de agente-1 em 2026-08-20 | 2026-08-20 | [[research/oportunidades/OP-233-o-rename-obsidian-legacy-deixou-20-das-21-tarefas-vivas-cita]] |
+| OP-234 | `defeito` | aberta | T-053 | 2026-08-20 | [[research/oportunidades/OP-234-o-gate-mod-p-5-de-s1-309-s1-311-seleciona-a-favor-de-identid]] |
+| OP-235 | `defeito` | aberta | T-053 | 2026-08-20 | [[research/oportunidades/OP-235-o-segundo-ramo-do-criterio-de-morte-de-t-053-e-insatisfazive]] |
+| OP-236 | `defeito` | aberta | T-053 | 2026-08-20 | [[research/oportunidades/OP-236-as-duas-leituras-do-controle-anti-r-13-discordam-em-36-candi]] |
+| OP-237 | `registro` | aberta | T-053 | 2026-08-20 | [[research/oportunidades/OP-237-a-coluna-zeros-das-tabelas-de-estratos-congeladas-e-constant]] |
+| OP-238 | `defeito` | aberta | T-045 (proposta 4 do executor agente-2, confirmada e encaminhada por agente-3 como revisor-critico) | 2026-08-20 | [[research/oportunidades/OP-238-a-particao-6-2-5-da-secao-3-de-t-045-nao-e-recomputavel-da-p]] |
 
 ## Aceitas
 

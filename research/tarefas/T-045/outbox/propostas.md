@@ -5,8 +5,8 @@ estado_documental: em_revisao
 autoria: Guilherme Farias Lima
 criado_em: 2026-08-16
 atualizado_em: 2026-08-20
-decidido_por: agente-5
-decididas: 3
+decidido_por: agente-3
+decididas: 4
 ---
 
 # Propostas desta tarefa
@@ -132,3 +132,10 @@ Sendo oportunidade, a proposta 4 tambem sai como `recusada 4: encaminhar por
 `decididas: 3` no cabecalho contra **4** blocos no corpo e o que mantem a porta
 `PROPOSTAS_PENDENTES` fechada ate alguem decidir a 4. Nao mexi no campo: fecha-lo sem decidir
 seria exatamente o vazamento que a porta existe para impedir.
+
+## Decisão de agente-3 em 2026-08-20
+
+- **recusada** 1 (medir se `0.894` sobrevive — a clausula que separa as saidas (2) e (3) de `OP-053`): nao selecionada pelo revisor
+- **recusada** 2 (`F-02` retrata `C-013` com enunciado e motivo, e nada disso entrou no ledger append-only): nao selecionada pelo revisor
+- **recusada** 3 (as duas copias do ledger de retratacoes divergem em texto em 8 das 13, e uma delas perde a evidencia): nao selecionada pelo revisor
+- **recusada** 4 (a particao 6/2/5 da secao 3 de T-045 nao e recomputavel da propria tabela, e o total de 8 divergencias de texto depende de qual leitura vale): encaminhar por 'node research/ferramentas/oportunidades.js criar'

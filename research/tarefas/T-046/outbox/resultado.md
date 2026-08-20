@@ -8,7 +8,7 @@ ator: agente-3
 tarefa_id: T-046
 bundle_id: bundle:a352bf0c-ef06-4230-818c-5a367a919f40
 criado_em: 2026-08-18
-atualizado_em: 2026-08-18
+atualizado_em: 2026-08-20
 ---
 
 # RES-T-046 — quem verifica o gatilho da melhoria continua, e quem despacha o ato
@@ -114,7 +114,7 @@ Estrutura, medida com
 - apos o array, 6 ramos de despacho: `diretor` (371, 394, 414, 435), `curador` (457),
   `planejador` (479).
 
-Sao **15 sitios de despacho e 6 papeis distintos** — `revisor-critico`,
+Sao **15 sitios de despacho e 7 papeis distintos** — `revisor-critico`,
 `revisor-integrador`, o papel escrito na tarefa, `montador-contexto`, `diretor`,
 `curador`, `planejador`. Nenhum despacha retrospectiva.
 
@@ -223,7 +223,7 @@ merito para o `revisor-critico`.
 
 ## 7. Classificacao
 
-- **Estado de execucao: `passou`.** Significa apenas que a execucao satisfez o criterio
+- **criterio de morte inaplicavel nesta rodada — antecedente nao estabelecida (§2), polaridade do consequente contestada (§6).** Significa apenas que a execucao satisfez o criterio
   pre-registrado de §1 — nao e hipotese provada nem claim confirmado.
 - **Hipotese de §1: apoiada.** Nenhum ponto do sistema verifica o gatilho de
   `melhoria-continua.md` §1, e nenhum ator e despachado para executar o ato.
@@ -271,3 +271,81 @@ propria.
 despacho de inspecao). Nenhuma delas entrou como entrada de medicao — papel §1 e §10 me
 prendem ao bundle, e os arquivos das oportunidades nao estao nele. Registro isso como
 limite conhecido do roteamento, nao como omissao.
+
+## 9. Registro da edicao de conformidade (rodada 2026-08-20, agente-1)
+
+Esta secao e o unico acrescimo desta rodada. Ela existe porque o criterio de aceitacao de
+`tarefa.md` exige que a entrega mostre as duas linhas antes e depois. As DUAS edicoes vieram
+do 'Menor conserto' de RC-T-046, verbatim.
+
+**Nenhuma medicao foi refeita.** Nao rodei nada, nao reabri a hipotese de §1, nao toquei nas
+8 medicoes de §8, nao alterei severidade ou estado de RC-T-046, e nao reabri as quatro
+propostas ja decididas em `outbox/propostas.md`.
+
+### Edicao 1 — §7, linha 226
+
+Antes:
+
+```
+- **Estado de execucao: `passou`.** Significa apenas que a execucao satisfez o criterio
+```
+
+Depois:
+
+```
+- **criterio de morte inaplicavel nesta rodada — antecedente nao estabelecida (§2), polaridade do consequente contestada (§6).** Significa apenas que a execucao satisfez o criterio
+```
+
+Texto de substituicao verbatim do bloco `## Menor conserto` de RC-T-046 (linhas 169-171),
+inclusive a caixa baixa inicial e os simbolos `§2`/`§6` — `tarefa.md` transcreve os mesmos
+como 'secao 2'/'secao 6' por normalizacao ASCII do proprio campo, e o documento editado usa
+`§` em todas as demais referencias internas.
+
+### Edicao 2 — §3, linha 117
+
+Antes:
+
+```
+Sao **15 sitios de despacho e 6 papeis distintos** — `revisor-critico`,
+```
+
+Depois:
+
+```
+Sao **15 sitios de despacho e 7 papeis distintos** — `revisor-critico`,
+```
+
+A propria frase enumera 7 nomes (`revisor-critico`, `revisor-integrador`, o papel escrito na
+tarefa, `montador-contexto`, `diretor`, `curador`, `planejador`). Correcao por leitura
+direta, sem remedicao.
+
+### Digests
+
+| momento | sha256 de `outbox/resultado.md` | bytes |
+|---|---|---|
+| antes, congelado em `bundle/prova-contexto.md` como RES-T-046 | `6e21c913e29b5b9bf045eb7eb8807b4f7de3d6e49f807371cf33c259b86104f6` | 14649 |
+| apos as duas edicoes de uma linha, antes desta §9 | `88897a04b980dcccfe9ec4a8ae057d6114f0c1cabdbfeb1fea0d0003dbe1e874` | 14746 |
+
+Gerados por `sha256sum outbox/resultado.md` e `wc -c`. O digest final, com esta §9, e
+posterior a este texto e por isso nao se auto-inclui — recomputavel pelo revisor.
+
+### Duas anomalias que a edicao ordenada NAO cobre (papel §7)
+
+Reporto antes de interpretar, e **nao consertei nenhuma das duas**: ambas caem fora das duas
+edicoes que a ordem autoriza, e §10 do papel me proibe de alargar escopo aceito.
+
+1. **A linha 226 ficou internamente contraditoria.** O 'Menor conserto' troca so a frase em
+   negrito, e a oracao seguinte — *"Significa apenas que a execucao satisfez o criterio
+   pre-registrado de §1"* — tinha `passou` como sujeito. Com o criterio agora declarado
+   **inaplicavel**, a oracao afirma o contrario do negrito que a antecede. O conserto
+   coerente exigiria mexer tambem na linha 227, que nem RC-T-046 ("Uma linha. Nada mais no
+   documento muda.") nem `tarefa.md` autorizam. Decisao de merito do `revisor-critico`.
+2. **O '6 papeis' sobrevive em §8, medicao 3, linha 239** — *"15 sitios de despacho e 6
+   papeis em `despertar.js`"*. E o mesmo erro aritmetico da linha 117, no mesmo documento.
+   RC-T-046 so pediu §3, e `tarefa.md` proibe explicitamente tocar nas 8 medicoes de §8.
+   Fica registrado aqui em vez de silenciado.
+
+Nao registrei nenhuma das duas em `outbox/propostas.md`: aquele arquivo esta com
+`decidido_por: agente-1`, `decididas: 4` e um bloco `## Decisão de agente-1` fechado, e
+acrescentar um quinto bloco reabriria a rodada de propostas que `tarefa.md` manda nao
+reabrir. Ambas as anomalias sao internas a este artefato e chegam ao revisor por esta secao.

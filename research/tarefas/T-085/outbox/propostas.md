@@ -5,6 +5,8 @@ estado_documental: em_revisao
 autoria: Guilherme Farias Lima
 criado_em: 2026-08-20
 atualizado_em: 2026-08-20
+decidido_por: agente-3
+decididas: 5
 ---
 
 # Propostas desta tarefa
@@ -85,3 +87,11 @@ atualizado_em: 2026-08-20
   fonte afirma. Se o padrao se repetir, a correcao e de forma de documento e nao de um
   documento; se nao se repetir, `:64-68` e um caso e `OP-151` fecha com ele. As duas saidas sao
   acionaveis, e hoje nao se sabe qual e
+
+## Decisão de agente-3 em 2026-08-20
+
+- **criada** `T-088` — decidir se m2_ec_fast.cpp e m2_ec_detrended.cpp implementam o mesmo detrend, por leitura dos dois fontes
+- **recusada** 1 (o documento base atribui o detrend linear a dois arquivos e o numero a um so): encaminhar por 'node research/ferramentas/oportunidades.js criar'
+- **recusada** 2 (o corpus da duas escalas incompativeis para m2_ec_detrended.cpp, 10M e 664K): encaminhar por 'node research/ferramentas/oportunidades.js criar'
+- **recusada** 3 (varredura de vocabulario por token unico produz falso positivo em teste de natureza documental): encaminhar por 'node research/ferramentas/oportunidades.js criar'
+- **recusada** 5 (medir se as demais listas de "Arquivos" do corpus legado tem a mesma mistura de proveniencia e parentesco): nao selecionada pelo revisor

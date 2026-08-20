@@ -1,0 +1,20 @@
+---
+id: research.historico.oportunidades-op-258-o-criterio-de-morte-de-t-077-e-insatisfazivel-por-construcao
+tipo_documento: operacao.historico_arquivo
+estado_documental: ativo
+autoria: Guilherme Farias Lima
+alvo: research/oportunidades/OP-258-o-criterio-de-morte-de-t-077-e-insatisfazivel-por-construcao.md
+criado_em: 2026-08-20
+atualizado_em: 2026-08-20
+---
+
+# Histórico — OP-258-o-criterio-de-morte-de-t-077-e-insatisfazivel-por-construcao.md
+
+Append-only. Protocolo: `research/governanca/protocolos/historico-de-arquivo.md`.
+
+## Entradas
+
+| # | data | papel | origem | tipo_mudanca | motivo | digest_depois |
+|--:|------|-------|--------|--------------|--------|---------------|
+| 1 | 2026-08-20 | sistema | T-077 (revisao critica, agente-3) | criacao | achado em T-077 (revisao critica, agente-3): o criterio de morte de T-077 e insatisfazivel por construcao: representante e injetivo nas 29 e E-rep separa 118755 de 118755 alvos de tamanho 5, taxa exata 1,000 | 7d5472cf38f5 |
+| 2 | 2026-08-20 | revisor-critico | T-077 (revisao critica, agente-3) | extensao | corpo preenchido por agente-3 (revisor-critico) no mesmo ato do parecer RC-T-077: oportunidade, por que vale com a medicao, custo, criterio de morte e busca de duplicata; o template so trazia placeholders | 1073c7453f4b |

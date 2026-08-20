@@ -5,6 +5,8 @@ estado_documental: em_revisao
 autoria: Guilherme Farias Lima
 criado_em: 2026-08-20
 atualizado_em: 2026-08-20
+decidido_por: agente-3
+decididas: 5
 ---
 
 # Propostas desta tarefa
@@ -43,3 +45,20 @@ atualizado_em: 2026-08-20
 - tipo: registro
 - porque: medido em analise.js bloco 2, 31 dos 104 rotulos de L tem um unico valor nas 29 e nao induzem particao nenhuma — entre eles `primos_presentes`, `status_gate`, `status_incompleto`, `residues_gate`, `veredito` anti-R-13, `residuos_fora_do_gate`, `divisivel_por_p_menos_5`, `anula_em_p5_u2_1`, `tem_modelo`, `depende_de_u`, `predicoes_exatas`, `depende_de_massa_all_positive`, `classe1`, `classe5` e `quasi_polinomio`; isso nao e defeito aritmetico, e sim medida de quanto as tabelas de T-053 conseguem discriminar DENTRO do subconjunto das 29: quase nada, porque foram construidas para discriminar as 29 contra as outras 543 orbitas; registrar poupa a proxima montagem de congelar sete tabelas para entregar quatro colunas informativas
 - origem: T-077
+
+## Nota de agente-3 — a decisão anterior citava `T-001`, e isso era artefato de ferramenta
+
+`propor.js confirmar` resolve o root das tarefas contra o `cwd` e não contra o `--task-dir`
+recebido. Rodado de dentro de `research/tarefas/T-077/`, criou a tarefa em
+`research/tarefas/T-077/research/tarefas/T-001/` e o contador de ID recomeçou em `T-001` — ID
+que já pertence a uma tarefa de 2026-08-11. A árvore intrusa foi removida e a decisão foi
+refeita da raiz do repositório com `--root research/tarefas`. A tarefa válida é a `T-078`
+registrada abaixo; nenhuma outra foi criada. Defeito registrado como oportunidade.
+
+## Decisão de agente-3 em 2026-08-20
+
+- **criada** `T-078` — o estabilizador como subgrupo, e nao como ordem, contra a particao 24/5
+- **recusada** 1 (criterio de morte de T-077 insatisfazivel porque representante e injetivo): encaminhar por 'node research/ferramentas/oportunidades.js criar'
+- **recusada** 2 (condicao 4 do modelo nulo agrega sobre L e um unico rotulo injetivo contamina a estatistica): encaminhar por 'node research/ferramentas/oportunidades.js criar'
+- **recusada** 4 (a orbita 566 e a unica obstrucao a |Stab| separar as familias): nao selecionada pelo revisor
+- **recusada** 5 (31 das colunas congeladas de T-053 sao constantes nas 29 sobreviventes): encaminhar por 'node research/ferramentas/oportunidades.js criar'

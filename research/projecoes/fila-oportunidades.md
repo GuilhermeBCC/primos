@@ -12,7 +12,7 @@ atualizado_em: 2026-08-20
 **Gerado por** `node research/ferramentas/oportunidades.js fila`. Não editar à mão:
 divergência entre esta projeção e os documentos é defeito da projeção.
 
-Total: 255.
+Total: 260.
 
 ## Aguardando triagem do planejador
 
@@ -190,6 +190,11 @@ Total: 255.
 | OP-254 | `defeito` | aberta | T-076 (revisao critica, agente-3) | 2026-08-20 | [[research/oportunidades/OP-254-o-criterio-de-morte-da-proposta-3-de-t-076-e-insatisfazivel-]] |
 | OP-255 | `defeito` | aberta | T-076 (proposta 1 do executor agente-2, aceite por agente-3) | 2026-08-20 | [[research/oportunidades/OP-255-o-limiar-do-criterio-de-morte-de-t-076-e-cruzado-pela-uniao-]] |
 | OP-256 | `pesquisa` | aberta | T-076 (proposta 2 do executor agente-2, aceite por agente-3) | 2026-08-20 | [[research/oportunidades/OP-256-nenhuma-das-18-assinaturas-de-t-o-o-tem-multiplicidade-1-e-d]] |
+| OP-257 | `defeito` | aberta | T-076 (RC-T-076 achado 1, bloqueante, por agente-3; bloqueio por agente-1) | 2026-08-20 | [[research/oportunidades/OP-257-resultado-md-358-de-t-076-afirma-o-vizinho-nunca-testou-o-qu]] |
+| OP-258 | `defeito` | aberta | T-077 (revisao critica, agente-3) | 2026-08-20 | [[research/oportunidades/OP-258-o-criterio-de-morte-de-t-077-e-insatisfazivel-por-construcao]] |
+| OP-259 | `defeito` | aberta | T-077 (revisao critica, agente-3) | 2026-08-20 | [[research/oportunidades/OP-259-a-condicao-4-do-modelo-nulo-agrega-sobre-l-inteiro-e-um-unic]] |
+| OP-260 | `registro` | aberta | T-077 (revisao critica, agente-3) | 2026-08-20 | [[research/oportunidades/OP-260-31-dos-104-rotulos-de-l-sao-constantes-nas-29-sobreviventes-]] |
+| OP-261 | `defeito` | aberta | T-077 (revisao critica, agente-3) | 2026-08-20 | [[research/oportunidades/OP-261-propor-js-confirmar-resolve-o-root-das-tarefas-contra-o-cwd-]] |
 
 ## Aceitas
 

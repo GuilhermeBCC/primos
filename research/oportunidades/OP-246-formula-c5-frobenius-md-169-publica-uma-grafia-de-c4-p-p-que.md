@@ -1,0 +1,43 @@
+---
+id: OP-246
+tipo_documento: investigacao.oportunidade
+estado_documental: ativo
+autoria: Guilherme Farias Lima
+tipo: defeito
+classe_defeito: passivo-cientifico
+estado: aberta
+origem: T-075 (aceita pelo revisor-critico agente-2; propor.js confirmar a registrou como 'recusada', OP-150)
+criado_em: 2026-08-20
+atualizado_em: 2026-08-20
+---
+
+# OP-246 — FORMULA_C5_FROBENIUS.md:169 publica uma grafia de c4(P_p) que reproduz 0 de 11 contagens por forca bruta e devolve nao-inteiro em 10 delas
+
+## Oportunidade
+
+A linha 169 de `legacy/labs_archive/ramsey_paley_clique/docs/FORMULA_C5_FROBENIUS.md` grafa `c_4 = p(p-1)/384*[(p-5)(p-9) + 12u]`, e essa expressao nao e c4(P_p): ela reproduz 0 de 11 contagens diretas de 4-cliques em P_p.
+
+## Por que vale
+
+Medido duas vezes, por atores diferentes, com o mesmo resultado:
+
+- executor de T-075 (`outbox/codigo/verifica.js` bloco 0, saida congelada em `outbox/tabelas/saida_verificacao.txt`): contra contagem por forca bruta `O(p^4)` em `p = 13,17,29,37,41,53,61,73,89,97,101`, a grafia da linha 169 acerta **0/11** e devolve valor **nao inteiro em 10 dos 11** — `37,375` contra `c4 = 0` em `p = 13`;
+- revisor-critico agente-2, aritmetica propria: a grafia autoritativa `c4 = p(p-1)/1536*[(p-9)^2 - 4b^2]` (`preprint_paley_clique_ramsey.tex:351`) acerta **11/11**, e as duas grafias do preprint (em `b` e em `u`) coincidem em **400/400** pares `(a,b)` arbitrarios: sao a mesma expressao, nao duas conferencias.
+
+O que se perde ao nao fazer: a linha continua disponivel como fonte concorrente para quem montar o proximo bundle que toque `c4`. A montagem de T-075 ja gastou um CONFLITO declarado (CONFLITO 1) para congelar as duas grafias de proposito, e o executor gastou o bloco 0 para desempatar. O custo de nao consertar e uma re-medicao por bundle.
+
+## Custo estimado
+
+Baixo para medir (ja medido, duas vezes). O que a torna cara e a autoridade: o arquivo esta em `legacy/`, e `propriedade.md` mantem o legado autoritativo enquanto a evidencia equivalente em `research/evidencias/brain/C-074/` estiver em fase `preparada`. Nem o executor nem o revisor-critico tem autoridade para editar `legacy/`.
+
+## Critério de morte
+
+Falha se a grafia da linha 169 reproduzir a contagem por forca bruta de 4-cliques em `P_p` em pelo menos 1 dos 11 primos ja medidos sob a convencao declarada no proprio arquivo (`p = a^2 + b^2`, `a` impar, `u = a^2 - b^2`), porque entao a divergencia e de convencao e nao de conteudo, e o conserto muda de objeto.
+
+## Busca de duplicata
+
+Buscado `FORMULA_C5_FROBENIUS` na fila de oportunidades e nas 45 oportunidades roteadas para a ordem de T-075: nenhuma cita a linha 169 nem a grafia de `c4`. `OP-240` (divergencia entre as duas grafias legadas de `c4(P_p)`) foi declarada pela montagem de T-075 como CONFLITO 1 e registra a *divergencia*; esta registra qual das duas erra, e por quanto.
+
+## Decisão
+
+<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->

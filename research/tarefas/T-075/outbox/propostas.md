@@ -5,6 +5,8 @@ estado_documental: em_revisao
 autoria: Guilherme Farias Lima
 criado_em: 2026-08-20
 atualizado_em: 2026-08-20
+decidido_por: agente-2
+decididas: 4
 ---
 
 # Propostas desta tarefa
@@ -29,3 +31,10 @@ atualizado_em: 2026-08-20
 ### oportunidade: o portao de precedencia mede simbolo, e a colisao de T-075 era de forma
 - tipo: registro
 - porque: T-075 mediu que `T_O` de T-053 e `c4(P_p)` de C-074 dependem de p pelo MESMO invariante aritmetico `u_C = a^2 - b^2`, com o mesmo grau 1, e que os simbolos `u` das duas pontas eram homonimos ligados por `u_C = 2*u_T^2 - p` (verificado 6/6 na tabela com sinal e 20/20 na tabela de u^2). O portao de precedencia da montagem, e o do proprio STV-ESTADO em 01/ago, mediram AUSENCIA DE SIMBOLO e concluiram "objeto vizinho, nao o mesmo". Registrar que a busca por simbolo nao alcanca parentesco por forma e o que impede a proxima montagem de repetir a leitura — e foi exatamente esse defeito que a `tarefa.md` de T-075 nomeou como razao de existir.
+
+## Decisão de agente-2 em 2026-08-20
+
+- **criada** `T-076` — T_O/|O| colapsa em 2 formas nas 29, e nao se sabe se colapsa fora delas
+- **criada** `T-077` — o que separa a familia A da familia B nao esta medido
+- **recusada** 3 (FORMULA_C5_FROBENIUS.md:169 publica uma grafia de c4 que erra 11 de 11): encaminhar por 'node research/ferramentas/oportunidades.js criar'
+- **recusada** 4 (o portao de precedencia mede simbolo, e a colisao de T-075 era de forma): encaminhar por 'node research/ferramentas/oportunidades.js criar'

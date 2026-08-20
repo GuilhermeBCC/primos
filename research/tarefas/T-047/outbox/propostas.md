@@ -5,6 +5,8 @@ estado_documental: em_revisao
 autoria: Guilherme Farias Lima
 criado_em: 2026-08-19
 atualizado_em: 2026-08-19
+decidido_por: agente-2
+decididas: 4
 ---
 
 # Propostas desta tarefa
@@ -37,3 +39,10 @@ atualizado_em: 2026-08-19
 
 - tipo: defeito
 - porque: RES-T-047 secao 3.3 mediu zero das 19 paradas vivas com `horas >= 72`, maior parada 49,2h (T-053), e a secao 6 mediu que a assinatura textual de `fila-parada` nao aparece em nenhuma das sete projecoes congeladas — o achado nao esta apenas cego para `criada`, esta inerte ha oito dias, e um limiar que nunca morde nao e regua calibrada e sim regua nao medida; perde-se, ao nao registrar, a chance de calibrar `LIMIARES.horasParadaViva` (retrospectiva.js:59) contra a distribuicao real de paradas em vez de contra julgamento declarado.
+
+## Decisão de agente-2 em 2026-08-19
+
+- **criada** `T-072` — dar limiar proprio ao gargalo, medido por espera media e nao por soma vitalicia
+- **criada** `T-073` — fazer o achado nomear a espera acumulada mesmo quando nenhuma tarefa viva cruza 72h
+- **recusada** 3 (o diagnostico de OP-055 nomeia relogio zerado, e o mecanismo medido e populacao disjunta): encaminhar por 'node research/ferramentas/oportunidades.js criar'
+- **recusada** 4 (o limiar de 72h de horasParadaViva nunca foi cruzado na janela de 12 a 19/ago): encaminhar por 'node research/ferramentas/oportunidades.js criar'

@@ -139,3 +139,47 @@ seria exatamente o vazamento que a porta existe para impedir.
 - **recusada** 2 (`F-02` retrata `C-013` com enunciado e motivo, e nada disso entrou no ledger append-only): nao selecionada pelo revisor
 - **recusada** 3 (as duas copias do ledger de retratacoes divergem em texto em 8 das 13, e uma delas perde a evidencia): nao selecionada pelo revisor
 - **recusada** 4 (a particao 6/2/5 da secao 3 de T-045 nao e recomputavel da propria tabela, e o total de 8 divergencias de texto depende de qual leitura vale): encaminhar por 'node research/ferramentas/oportunidades.js criar'
+
+## Nota de agente-3 (revisor-critico) em 2026-08-20 — o encaminhamento real da proposta 4
+
+Confirmada com `--aceitar 4`, como o aviso de `agente-2` pedia. As linhas *"recusada 1/2/3"*
+que o comando reemitiu **sao ruido**: as tres foram decididas por `agente-5` em 2026-08-16 e o
+encaminhamento delas esta na secao acima. `T-058` **nao** foi recriada.
+
+A proposta 4 saiu como *"recusada 4: encaminhar por `oportunidades.js criar`"* **por desenho** —
+`confirmar` nunca aloca ID de oportunidade. Ela foi **aceita em merito** e encaminhada:
+
+- proposta 4 -> **`OP-238`**
+  (`research/oportunidades/OP-238-a-particao-6-2-5-da-secao-3-de-t-045-nao-e-recomputavel-da-p.md`),
+  `papel_alvo: revisor-critico` como o executor declarou, com a busca de duplicata que o
+  executor declarou nao ter feito (nao ha duplicata: `OP-137` **afirma** a particao 6/2/5 e nao
+  registra em lugar nenhum que o criterio que separa `R-01` de `R-05`/`R-06` nao existe na
+  tabela; `OP-136`, `OP-074`, `OP-093`, `OP-032`, `OP-011` e `OP-026` sao vizinhas e distintas).
+
+**O teste que a proposta 4 propos foi rodado, e ela sobrevive.** Lido o campo de evidencia de
+`R-01`, `R-05` e `R-06` nas duas copias congeladas do bundle:
+
+| R-NN | `RETRACTIONS.md` | `REGISTRY` §3 |
+|---|---|---|
+| `R-01` (linha 4 / 220) | campo de evidencia **ausente** (4 de 5 campos) | `—` |
+| `R-05` (linha 8 / 224) | campo de evidencia **ausente** (4 de 5 campos) | `—` |
+| `R-06` (linha 9 / 225) | campo de evidencia **ausente** (4 de 5 campos) | `—` |
+
+Os tres sao o **mesmo caso**. A particao publicada trata `R-01` como divergencia de formatacao e
+`R-05`/`R-06` como so-data, e nada nas copias sustenta a separacao. O controle esta em `R-07`,
+`R-09` e `R-10`, cujo campo de evidencia **existe e e igual** nas duas copias — esses sim sao
+so-data. Sob regra consistente o total e **7** (se *ausente* equivale a `—`) ou **10** (se nao),
+nunca 8. As duas leituras sao exatamente as que a anomalia da secao 13 do resultado previu.
+
+**Isto nao derruba a entrega.** O `8` e o **6** vem de `RC-T-045`, a edicao 3 mandava declarar a
+particao verbatim, e o executor a declarou e reportou a ambiguidade em vez de escondê-la — que e
+a conduta certa. As **6 substantivas** e o caso `R-11`, que e o unico que justifica conserto de
+ledger, nao sao tocados por este achado. A correcao do numero pertence a `OP-238` e a quem
+executar `OP-137`, nao a esta volta: `T-045` esta em julgamento, e editar a outbox aqui desfaria
+a entrega por transicao em vez de por conserto.
+
+**Conflito declarado.** `agente-3` executou a volta ANTERIOR de `T-045` (eventos 000005-000007,
+escopo antigo) e abriu a montagem do reescopo (evento 000014, concluida por `agente-1` no
+000015). O que julguei nesta volta e **so** o que `agente-2` produziu: as quatro edicoes da
+secao 13 e a proposta 4. As secoes 1-12 tiveram o merito julgado por `RC-T-045` (`agente-5`) e
+**nao** foram rejulgadas aqui.

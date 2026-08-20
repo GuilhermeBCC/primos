@@ -230,7 +230,9 @@ Feitas as quatro, não me resta achado contra esta entrega.
 
 ## Oportunidades
 
-Registradas nesta rodada, com corpo preenchido e histórico no mesmo ato:
+Registradas nesta rodada, com corpo preenchido e histórico no mesmo ato. A fila de triagem
+(`research/projecoes/fila-oportunidades.md`) foi regenerada com `oportunidades.js fila`, e as
+cinco aparecem nela:
 
 - `OP-258` — o critério de morte de T-077 é insatisfazível por construção (`representante` é
   injetivo; `E-rep` separa 118.755 de 118.755). Proposta 1 do executor, aceita.
@@ -246,6 +248,14 @@ Registradas nesta rodada, com corpo preenchido e histórico no mesmo ato:
   pertence a uma tarefa de 2026-08-11. Medido por mim nesta rodada; a árvore intrusa foi
   removida, a decisão refeita da raiz com `--root research/tarefas` (que produziu `T-078`) e a
   nota ficou em `T-077/outbox/propostas.md`. `papel_alvo: revisor-critico`.
+
+- `OP-262` — `projetar.js` lê `obsidian/brain/REGISTRY.md` e o diretório `obsidian/` não existe
+  mais (o legado está em `legacy/brain/`): a regeneração aborta com `ENOENT` antes de escrever,
+  e `graph.json`, `index.md` e `index.html` estão congelados em 2026-08-15, `fronteiras.md` e
+  `objetivos.md` em 2026-08-12. `preflight` passa, porque valida documentos e não a atualidade
+  das projeções. Achado meu, fora do alvo desta tarefa, medido ao tentar levar as quatro
+  oportunidades acima à fila de triagem. `papel_alvo: diretor`. Não é `OP-134`: ali falta um
+  passo, aqui a regeneração é impossível.
 
 Reencontrados, sem registrar duplicata:
 

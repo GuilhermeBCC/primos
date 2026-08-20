@@ -12,7 +12,7 @@ atualizado_em: 2026-08-20
 **Gerado por** `node research/ferramentas/oportunidades.js fila`. Não editar à mão:
 divergência entre esta projeção e os documentos é defeito da projeção.
 
-Total: 260.
+Total: 261.
 
 ## Aguardando triagem do planejador
 
@@ -195,6 +195,7 @@ Total: 260.
 | OP-259 | `defeito` | aberta | T-077 (revisao critica, agente-3) | 2026-08-20 | [[research/oportunidades/OP-259-a-condicao-4-do-modelo-nulo-agrega-sobre-l-inteiro-e-um-unic]] |
 | OP-260 | `registro` | aberta | T-077 (revisao critica, agente-3) | 2026-08-20 | [[research/oportunidades/OP-260-31-dos-104-rotulos-de-l-sao-constantes-nas-29-sobreviventes-]] |
 | OP-261 | `defeito` | aberta | T-077 (revisao critica, agente-3) | 2026-08-20 | [[research/oportunidades/OP-261-propor-js-confirmar-resolve-o-root-das-tarefas-contra-o-cwd-]] |
+| OP-262 | `defeito` | aberta | T-077 (revisao critica, agente-3) | 2026-08-20 | [[research/oportunidades/OP-262-projetar-js-le-obsidian-brain-registry-md-e-o-diretorio-obsi]] |
 
 ## Aceitas
 

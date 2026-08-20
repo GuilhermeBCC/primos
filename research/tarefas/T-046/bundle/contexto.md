@@ -1,10 +1,10 @@
 ---
-id: bundle:a352bf0c-ef06-4230-818c-5a367a919f40:contexto
+id: bundle:0bb79c9e-7a06-487e-bc73-9cb212409d30:contexto
 tipo_documento: operacao.manifesto_contexto
 estado_documental: final
 autoria: Guilherme Farias Lima
 gerado_por: montador-contexto
-bundle_id: bundle:a352bf0c-ef06-4230-818c-5a367a919f40
+bundle_id: bundle:0bb79c9e-7a06-487e-bc73-9cb212409d30
 ---
 
 # Contexto — T-046
@@ -884,14 +884,31 @@ Cadeia linear:
 executando | resultado_entregue | em_revisao | em_conformidade | concluida | falhou |
 cancelada`
 
-Fora da cadeia linear, como saída lateral de qualquer estado de trabalho: `bloqueada`.
+Fora da cadeia linear, como saídas laterais de estados de trabalho: `bloqueada` e
+`devolvida`.
 
 - `em_revisao` é o parecer de **mérito**, do `revisor-critico`. Vai direto a `falhou` quando
   o mérito é reprovado: não há por que conferir o rito de uma entrega cuja conclusão não se
   sustenta.
 - `em_conformidade` é o parecer de mérito **fechado**, esperando o atestado de **rito**. É o
   estado que materializa a independência dos dois eixos, e é onde o terceiro ator entra:
-  quem deu o parecer não atesta a conformidade.
+  quem deu o parecer não atesta a conformidade. **Dar o parecer são os dois degraus:** abrir
+  `em_revisao` começa, e fechar `em_revisao → em_conformidade` afirma que o mérito está
+  julgado — os dois atos excluem do rito, mesmo quando são de atores diferentes (`OP-219`,
+  medido em `T-069`).
+- `devolvida` é a entrega que o `revisor-integrador` recusou por **defeito formal**: o núcleo
+  está intacto, e o que falta é conserto de forma. Sai só de `em_conformidade`, e entrar exige
+  motivo — é a única coisa escrita que nomeia **qual** defeito fez a entrega voltar. Sair é
+  para `reivindicada` (o conserto, que é trabalho de **executor** e não de revisor),
+  `bloqueada` ou `cancelada`. Reentregar depois do conserto compara o digest da `outbox/`
+  gravado no evento da devolução e **recusa se nada mudou**: a devolução se desfaz por
+  conserto, nunca por transição.
+
+  Até `T-070` a devolução apontava para `resultado_entregue`, e isso punha a tarefa, no
+  instante seguinte, no estado que o despertar serve ao `revisor-critico` — a fila reoferecia
+  **julgamento** de uma entrega que ninguém tinha consertado. Medido em `T-040`, `T-045`,
+  `T-050`, `T-056` e `T-062`: cinco tarefas paradas com o conserto sem dono (`OP-111`,
+  `OP-155`, `OP-169`).
 - `bloqueada` é a tarefa que bateu num limite real — corpus acima do teto, entrada
   inexistente, autoridade que o papel não tem. Sai da fila de execução e passa a esperar
   quem pode decompô-la. Entrar exige `--oportunidade OP-NNN`: sem ela a medição morre dentro
@@ -1364,7 +1381,10 @@ prioridade ausente vale o padrão, nem na frente nem no fim.
 Fluxo normal:
 
 `criada → contexto_pendente → montando_contexto → contexto_pronto → reivindicada →
-executando → resultado_entregue → em_revisao → concluida|falhou|cancelada`
+executando → resultado_entregue → em_revisao → em_conformidade → concluida|falhou|cancelada`
+
+Duas saídas laterais, fora da cadeia: `bloqueada` (limite real, exige `--oportunidade`) e
+`devolvida` (defeito formal, só de `em_conformidade`, volta à execução por `reivindicada`).
 
 De qualquer estado não terminal, `cancelada` é permitido. Estados terminais não
 admitem transição. Toda transição é causada por `operacao.evento`; `tarefa.md` é uma
@@ -1377,7 +1397,9 @@ projeção e nunca a autoridade da sequência.
 - `executando`: exige o token da lease reivindicada.
 - `resultado_entregue`: exige o mesmo token e todos os outputs da allowlist; então
   libera a lease.
-- `em_revisao`: exige entrega fechada; executor não pode alterá-la.
+- `devolvida`: exige motivo nomeando o defeito formal, e grava o digest da `outbox/`.
+- `em_revisao`: exige entrega fechada; executor não pode alterá-la, e quem devolveu por
+  defeito formal não pode julgá-la.
 - `concluida`: exige decisão idempotente do revisor-integrador.
 - `falhou`: exige classe, motivo e evidência operacional; não refuta hipótese.
 
@@ -1479,6 +1501,16 @@ executando → resultado_entregue → em_revisao → em_conformidade → conclui
 
 `em_revisao` também vai direto a `falhou`: mérito reprovado encerra na hora, e não há por que
 conferir o rito de uma entrega cuja conclusão não se sustenta.
+
+**Desvio de defeito formal** (`return_for_formal_fix` do `revisor-integrador`): o núcleo da
+entrega está intacto e falta conserto de forma. A rota é
+
+`em_conformidade → devolvida → reivindicada → executando → resultado_entregue → em_revisao …`
+
+e o ponto dela é que `devolvida` é servida ao **executor**: consertar defeito formal é
+trabalho de quem entrega, não de quem julga. A reentrega compara o digest da `outbox/`
+gravado no evento da devolução e recusa se nenhum byte mudou — a devolução se desfaz por
+conserto, nunca por transição.
 
 **Quatro atores distintos, e cada exclusão tem razão própria.** Quem montou o contexto não
 executa dentro dele — escolher as próprias fontes e depois medir nelas é escolher a prova
@@ -1727,7 +1759,7 @@ tipo_documento: governanca.papel
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 criado_em: 2026-08-04
-atualizado_em: 2026-08-14
+atualizado_em: 2026-08-20
 ---
 
 # Papeis da Nova Arquitetura
@@ -1885,7 +1917,7 @@ Artefatos classificados na `outbox/` e entrega ao `revisor-integrador`.
 
 - integrar, promover ou anexar transicao canonica;
 - reescrever a entrega ou propor a tese substituta;
-- revisar entrega que produziu ou bundle que montou;
+- revisar entrega que produziu (ter montado o bundle nao impede: ver secao 9);
 - exigir experimento novo como condicao de parecer;
 - reinterpretar criterio depois de ver o resultado.
 
@@ -1941,8 +1973,11 @@ retratacao passam pela barra de `AGENTS.md` §2.5, que vale inclusive para ele.
 
 Nenhum papel pula uma etapa por conveniencia.
 
-Um mesmo agente nunca ocupa dois papeis na **mesma** tarefa. Em tarefas diferentes, pode.
-A separacao que importa e por entrega, nao por identidade.
+Um mesmo agente nunca ocupa na mesma tarefa dois papeis que o codigo exclua — e a lista
+exata deles esta logo abaixo, em "As exclusoes que o codigo impoe". Montar contexto nao e
+julgar entrega: montador x critico e montador x integrador ficam de fora dessa lista por
+decisao declarada, registrada tres paragrafos adiante. Em tarefas diferentes, qualquer
+combinacao pode. A separacao que importa e por entrega, nao por identidade.
 
 **Os tres primeiros nao entram na cadeia de julgamento, e por isso nao aparecem depois.**
 Curador, diretor e planejador decidem **o que perseguir**; nenhum deles julga, classifica ou
@@ -2628,7 +2663,7 @@ tipo_documento: governanca.papel
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 criado_em: 2026-08-10
-atualizado_em: 2026-08-15
+atualizado_em: 2026-08-20
 ---
 
 # Papel: revisor-critico
@@ -2648,7 +2683,7 @@ tal — nunca como endosso.
 Você recebe o bundle e a entrega fechada. Não recebe o histórico de discussão da tarefa:
 julga o que está escrito, não a intenção.
 
-## 2. As oito perguntas
+## 2. As nove perguntas
 
 1. Existe contraexemplo simples?
 2. O resultado pode ser artefato de implementação?
@@ -2658,6 +2693,19 @@ julga o que está escrito, não a intenção.
 6. Funciona fora do caso onde foi descoberta?
 7. Existe explicação mais simples para o mesmo resultado?
 8. A conclusão está mais forte do que a evidência permite?
+9. Alguma afirmação de **ausência** sobre fonte externa foi feita sem o corpo do artigo lido?
+
+A **9 é bloqueante quando a resposta é sim**, e não vira `menor` por ser plausível.
+*"O artigo não cita X"*, *"não trata Y"*, *"não cobre o caso Z"* são afirmações sobre o
+texto inteiro; abstract não as sustenta, porque resumo omite por projeto e a omissão é
+exatamente o que a afirmação mede. A forma que passa declara a profundidade —
+`[LIDO — abstract]`, `[LIDO — §3, Teorema 4.1]`, `[LIDO — texto completo]` — e, sem o
+corpo, recua para *"o abstract não menciona X; o corpo não foi lido"*.
+
+Confira contra a entrega, não contra a bibliografia: a pergunta é se **cada** afirmação de
+ausência carrega o marcador ao lado dela. Um experimento já mediu a ausência de uma citação
+que estava no artigo, e nenhuma das outras oito perguntas pegava isso — as oito atacam a
+medição, e aqui a medição estava certa sobre o objeto errado. Norma em `AGENTS.md` §2.11.
 
 ## 3. Gate de tautologia — o que erro zero não protege
 
@@ -2768,10 +2816,23 @@ invalida tudo, em parte, ou nada.
 
 - integrar, promover ou anexar transição canônica;
 - reescrever a entrega ou propor a tese substituta — quem propõe deixou de ser crítico;
-- revisar entrega que produziu ou bundle que montou;
+- revisar entrega que produziu;
 - exigir experimento novo como condição de parecer: isso vira oportunidade, não bloqueio;
 - transformar discordância de gosto em achado bloqueante;
 - reinterpretar critério depois de ver o resultado.
+
+**Ter montado o bundle não te impede de criticar, e isso é decisão declarada, não lacuna.**
+Até 2026-08-20 esta lista dizia *"entrega que produziu ou bundle que montou"*, sem
+qualificação e sozinha: `PAPEIS.md` §9 e `protocolos/ciclo-tarefa.md` registram, com a razão
+escrita, que montador × crítico e montador × integrador **não** são exigidas — exigi-las num
+quadro pequeno de atores deixa tarefa sem ninguém que possa movê-la —, `DESPERTAR.md` §1 diz
+o mesmo desde `OP-072`, e `exigirSeparacao` (`research/ferramentas/tarefas.js`) nunca as
+implementou. O que continua barrado **sem exceção** é julgar o mérito do que você mesmo
+entregou; essa o código impõe, e é a que protege o parecer.
+
+Custou duas rodadas medidas antes de ser escrito, e nas duas o agente leu esta lista, concluiu
+que não tinha autoridade e devolveu a rodada sem trabalho: `T-042` (origem de `OP-125`) e
+`T-045` em 2026-08-20, esta com a tarefa já executada e esperando só o parecer.
 
 ## 11. Segundo alvo: o fluxo
 
@@ -4016,3080 +4077,508 @@ atualizado_em: <ISO-8601>
 | `recusada` sem motivo em `## Decisão` | erro de validação |
 | `tipo: pesquisa` sem `## Critério de morte` | erro de validação |
 
-## research/governanca/FLUXO.md
+## research/revisoes/RC-T-046-res-t-046-classifica-passou-contra-um-criterio-cuja-premissa.md
 
 ---
-id: research.governanca.fluxo.v1
-tipo_documento: governanca.protocolo
+id: RC-T-046
+tipo_documento: avaliacao.revisao_critica
 estado_documental: ativo
 autoria: Guilherme Farias Lima
-criado_em: 2026-08-04
-atualizado_em: 2026-08-10
+alvo_entidade: T-046
+severidade: maior
+estado: aberta
+origem: T-046, revisao critica de merito
+ator: agente-1
+criado_em: 2026-08-19
+atualizado_em: 2026-08-19
 ---
 
-# Fluxo Documental de Ponta a Ponta
+# RC-T-046 — RES-T-046 classifica passou contra um criterio cuja premissa a propria entrega declara nao medida e cuja leitura literal manda falhou
 
-**Autor intelectual:** Guilherme Farias Lima
+## Contrato e execução
 
-## 0. Origem do trabalho
+**O que a entrega promete afirmar.** Que o gatilho por acumulo de
+`melhoria-continua.md` §1 nao tem, em nenhum ponto do sistema congelado, quem o verifique
+nem quem despache o ato; e, pelo criterio de morte pre-registrado, que rodar
+`despertar.js` nao despacha o papel que executa a retrospectiva.
 
-O passo 1 recebe um objetivo. Esta seção diz de onde ele vem — a ponta que `DEC-004` criou ao
-tirar o dono do gate, e que até 2026-08-12 não estava escrita aqui.
-
-Não há papel de *scheduler*. O agente acorda sem papel e pede uma ordem:
-
-```
-npm run research:despertar -- --ator <ele> --reservar
-```
-
-`research/ferramentas/despertar.js` percorre as condições **nesta ordem** e despacha a
-primeira atendida. A ordem não é arbitrária: fechar o que já foi pago vem antes de abrir
-frente nova, porque entrega parada é estoque em processo.
-
-| # | condição | papel |
-|--:|---|---|
-| 1 | `resultado_entregue` | `revisor-critico` |
-| 2 | `em_conformidade` | `revisor-integrador` |
-| 3 | `em_revisao` | `revisor-critico` |
-| 4 | `contexto_pronto` | o papel escrito na tarefa (`agente-cientifico`) |
-| 5 | `montando_contexto`, `criada`, `contexto_pendente` | `montador-contexto` |
-| 6 | dois atores receberam a mesma ordem e o estado não mudou | `diretor` — decompor ou reescopar |
-| 7 | há tarefa `bloqueada` | `diretor` |
-| 8 | falha que o lab ainda não absorveu | `diretor` — registrar técnica descartada |
-| 9 | lab aberto sem tarefa viva | `diretor` — formular objeto e traçar plano |
-| 10 | oportunidade com `destino: lab` | `curador` |
-| 11 | vaga na fila e oportunidade elegível | `planejador` |
-| — | nada atende | pare: fila vazia é estado legítimo |
-
-Antes de despachar, o seletor descarta candidatas e registra o motivo em `recusadas`: lease
-viva de outro ator, `SEPARACAO_VIOLADA` e `QUORUM_INSUFICIENTE`.
-
-**Uma rodada, uma ordem.** Encadear parece eficiente e destrói a separação de atores, porque
-o mesmo agente acaba sendo os três. O contrato completo está em
-[[research/governanca/DESPERTAR.md]].
-
-O dono não aparece nesta escada de propósito: por `DEC-004` ele é fonte e veto, não gate. O
-que ele cria entra na frente, sem passar pelas cinco perguntas do planejador.
-
-## 1. Montagem
-
-1. receber objetivo e identidade da tarefa;
-2. resolver namespace e estado canonico;
-3. selecionar normas e fontes minimas;
-4. registrar conflitos;
-5. definir allowlists e contrato de output;
-6. congelar digests;
-7. emitir bundle e handoff.
-
-## 2. Aceite cientifico
-
-O agente cientifico verifica:
-
-- bundle integro;
-- tarefa unica e executavel;
-- criterio de morte presente quando aplicavel;
-- inputs acessiveis;
-- outputs permitidos;
-- ausencia de conflito bloqueante.
-
-Se falhar, rejeita antes de tocar dados ou consumir tentativa cientifica.
-
-## 3. Execucao
-
-1. criar run record;
-2. executar ground truth;
-3. executar protocolo sem respecificar;
-4. persistir checkpoints e raw outputs;
-5. produzir evidencia e relatorio;
-6. classificar anomalias e limitacoes;
-7. fechar manifest;
-8. entregar ao revisor.
-
-## 3-ter. Quando a ordem nao pode ser cumprida
-
-Limite real — corpus acima do teto de contexto, entrada inexistente, autoridade que o papel
-nao tem — nao produz artefato parcial. Produz, nesta ordem: **oportunidade registrada** com a
-medicao, e **`bloqueada`** citando-a. Sem a oportunidade a medicao morre dentro da pasta, e
-quem for decompor recomeca do zero — foi o que aconteceu com `T-001`, e e por isso que
-`BLOQUEIO_SEM_ACHADO` e porta e nao aviso.
-
-A tarefa sai da fila de execucao e vira trabalho do `diretor`. Saidas do bloqueio:
-`contexto_pendente` (reescopada) ou `cancelada` (decomposta, as filhas a substituem).
-
-## 3-bis. Revisao critica
-
-Antes da revisao de conformidade, a entrega passa pelo `revisor-critico`, que julga
-**merito**: cadeia enunciado-evidencia-conclusao, existencia e adequacao do nulo,
-confundidores, criterio de morte aplicado como escrito, e se a linguagem cabe no rigor
-declarado. Ele constroi a explicacao rival mais barata e relata o que sobreviveu.
-
-Saida: `avaliacao.revisao_critica` com severidade por achado. Achado `bloqueante` impede
-integracao e nao pode ser rebaixado pelo integrador. Protocolo em
-[[research/governanca/protocolos/revisao-critica.md]].
-
-## 4. Revisao
-
-O revisor verifica, nesta ordem:
-
-1. proveniencia e hashes;
-2. schema;
-3. contrato e escopo;
-4. ground truth;
-5. consistencia entre output e relatorio;
-6. controles/red team;
-7. linguagem epistemica;
-8. originalidade quando pertinente;
-9. autorizacao de integracao.
-
-## 5. Integracao
-
-Decisoes validas:
-
-- `accept_delivery`;
-- `reject_formal`;
-- `reject_operational`;
-- `record_scientific_failure`;
-- `return_for_formal_fix`.
-
-`escalate_to_owner` deixou de existir (`DEC-004`): o que antes escalaria vira `falhou` com
-motivo escrito, mais oportunidade registrada.
-
-Aceite gera exatamente um evento canonico. Projecoes sao atualizadas apenas por
-derivacao posterior.
-
-## 6. Pos-condicao
-
-Deve ser possivel responder sem prosa inferida:
-
-- qual bundle governou a execucao;
-- qual codigo e input produziram cada output;
-- qual evidencia suporta/refuta cada afirmacao;
-- quem revisou;
-- qual transicao foi integrada;
-- quais projecoes derivam dela.
-
-## research/governanca/DESPERTAR.md
-
----
-id: research.governanca.despertar.v1
-tipo_documento: governanca.protocolo
-estado_documental: ativo
-autoria: Guilherme Farias Lima
-criado_em: 2026-08-12
-atualizado_em: 2026-08-15
----
-
-# Contrato de despertar
-
-Você acordou sem papel. O papel vem da tarefa, não de você — é o fluxo que decide o que
-precisa ser feito agora e quem tem de fazê-lo. Este documento é o que você segue do momento
-em que acorda até o momento em que para.
-
-## 1. Sua identidade
-
-Você recebeu um `--ator`. **Ele é seu, e é o que sustenta a separação de papéis:** o fluxo
-recusa que o mesmo ator execute e depois julgue a própria entrega (mérito ou rito), recusa
-que quem deu o parecer de mérito também ateste a conformidade, e recusa que quem montou o
-contexto execute dentro dele. São três recusas, não quatro atores obrigatórios por tarefa: o
-executor nunca coincide com montador, crítico ou integrador, e o crítico nunca coincide com o
-integrador — mas o montador **pode** coincidir com o crítico ou com o integrador, por decisão
-deliberada e não por lacuna (`PAPEIS.md` §9), para não travar a tarefa quando a agenda tem
-poucos agentes ativos.
-
-Use o mesmo `--ator` em **toda** transição desta rodada. Nunca use o de outro.
-
-## 2. Pegue a ordem
+**O que o artefato de fato mede.** Refiz as medicoes centrais de RES-T-046 contra
+`research/tarefas/T-046/bundle/arquivos/`, a mesma fonte congelada, e elas **conferem**:
 
 ```
-npm run research:despertar -- --ator <SEU ATOR> --reservar
+grep -nEi "retrospectiv|melhoria.continua|pulso|acumul|gatilh|terminai|10 tarefas|regraDoVazio" \
+  research/ferramentas/despertar.js
 ```
-
-A saída traz `ordem` com: `tarefa` (ou `lab`), `papel`, `arquivo_do_papel`, `pasta`,
-`proximo_estado`, `porque` e `oportunidades`.
-
-**`oportunidades` são achados abertos que alcançam esta ordem, e você tem de lê-los.** Cada
-um traz `id`, `arquivo`, `titulo` e `porque` — este último dizendo por qual dos dois sinais
-chegou: `papel_alvo declarado` (alguém escreveu que o achado é do seu papel) ou `cita
-ferramenta ou artefato desta ordem` (o achado nomeia um `.js` ou um caminho que a sua
-`tarefa.md` ou o seu papel também nomeiam).
-
-Isso existe porque o ciclo não fechava. `OP-027` — *o bundle de `T-032` omitiu os pareceres
-que já localizavam os artefatos* — só chegou a quem montou `T-033` porque o dono a colou no
-prompt. Um fluxo que só funciona quando o humano transporta o achado à mão não fecha o ciclo
-que `melhoria-continua.md` descreve.
-
-**A rota não adivinha.** Se nada declarou `papel_alvo` e o achado não nomeia nada em comum
-com a sua ordem, ele não chega — e isso é limite conhecido, não bug. Ao registrar uma
-oportunidade sobre o **processo**, declare o destino:
+→ 2 ocorrencias, linhas 38 e 91, **ambas comentario**. Zero condicoes. Confere com §3.
 
 ```
-node research/ferramentas/oportunidades.js criar --tipo defeito --classe <classe> \
-  --titulo "<o que foi medido>" --origem "<onde apareceu>" --papel-alvo <papel>
+grep -nE "papel:|papel =|arquivoDePapel\(" research/ferramentas/despertar.js
 ```
-
-O campo é opcional e ninguém precisou migrar as 27 oportunidades que já existiam: ausência
-significa *"não roteada por declaração"*, e o segundo sinal ainda pode alcançá-la.
-
-**`proximo_estado: null` não é ordem incompleta — é ordem que não transiciona nada.** Nos
-degraus de *trabalho*, reservar avança o estado, porque o estado destino diz que o trabalho
-começou. Nos degraus de *veredito* — `em_revisao → em_conformidade` e
-`em_conformidade → concluida` — o estado destino diz que o julgamento **terminou**, e ali
-reservar viraria julgar. Você recebe a ordem, faz o trabalho, e transiciona você mesmo.
-
-Isso não é zelo abstrato. Em 14/ago três agendas dispararam no mesmo instante e a `T-033`
-foi de `resultado_entregue` a `concluida` em **2,917 segundos**, com três atores distintos
-e nenhum trabalho entre eles: cada `--reservar` avançou um degrau. Quando a tarefa fechou,
-não existia parecer nenhum contra ela — o parecer, *bloqueante*, apareceu 13 minutos depois.
-
-**Se `ordem` for `null`, pare.** Leia `recusadas` para saber por quê e diga isso em uma
-linha. Não invente trabalho: fila vazia é um estado legítimo, e um agente que fabrica tarefa
-para não ficar ocioso é exatamente o defeito que o teto de fila existe para conter.
-
-## 3. Leia o papel — ele é a sua única norma
-
-Abra o `arquivo_do_papel`. Ele é autossuficiente por construção: **não procure norma fora
-dele**, não leia `AGENTS.md`, não reconstrua contexto global.
-
-Faça **somente** o que aquele papel autoriza. Se a ordem disser `revisor-critico`, você é
-crítico nesta rodada, mesmo que a rodada anterior tenha sido outra coisa.
-
-## 4. Trabalhe dentro da pasta
-
-Para tarefa: tudo que você precisa está em `pasta/`. O bundle é o seu mundo; escreva apenas
-na `outbox/`.
-
-Para `diretor` e `curador`, a pasta é o lab ou a fila de oportunidades, e as ferramentas do
-papel estão nomeadas no arquivo dele.
-
-## 5. Feche o que abriu
-
-Transicione com o seu `--ator`, sempre com `--reason` que diga o que aconteceu:
+→ 9 sitios `papel:` no array `PRIORIDADE` (114, 120, 126, 141, 147, 153, 159, 165, 171) +
+6 nos ramos posteriores (370, 393, 413, 434 `diretor`; 456 `curador`; 478 `planejador`) =
+**15 sitios**, confere com §3. Nenhum deles nomeia retrospectiva.
 
 ```
-node research/ferramentas/tarefas.js transition --root research/tarefas \
-  --id <T-NNN> --status <estado> --reason "<o que aconteceu>" --ator <SEU ATOR> [--claim-token <token>]
+for d in 12 13 14 15 16 18; do grep -nEi "periodo|terminais" \
+  research/projecoes/retrospectiva-2026-08-$d.md; done
 ```
-
-O `--claim-token` veio na ordem, ou está em `pasta/lease/lease.md`.
-
-Estas portas vão te barrar, e **todas estão certas**:
-
-- **`PROPOSTAS_PENDENTES`** — o executor propôs algo na outbox e ninguém decidiu. Rode
-  `propor.js confirmar` antes de revisar;
-- **`PARECER_AUSENTE`** — `em_conformidade` afirma que o mérito foi julgado, e sem parecer
-  a afirmação não tem lastro. Escreva-o antes:
-  `node research/ferramentas/revisao-critica.js criar --alvo <T-NNN> --severidade
-  bloqueante|maior|menor --titulo "<o que você mediu>"`;
-- **`PARECER_BLOQUEANTE_ABERTO`** — há parecer *aberto* e *bloqueante* contra a tarefa.
-  Mérito reprovado não é mérito julgado a favor: ou o parecer é resolvido (`estado:
-  resolvida` ou `retirada`), ou a tarefa vai para `bloqueada` com `--oportunidade`, que ao
-  menos devolve o achado à fila. É a mesma regra que `validar.js` já aplica a entidade em
-  `propriedade.md`: levantar o bloqueio é fechá-lo, não contorná-lo;
-- **`SEPARACAO_VIOLADA` / `QUORUM_INSUFICIENTE`** — você já tocou nesta tarefa num papel
-  incompatível. Pare e deixe para outro ator;
-- **`BLOQUEIO_SEM_ACHADO`** — bloquear exige `--oportunidade OP-NNN`. Veja §5.5;
-- **`FALHA_SEM_RASTRO`** — falhar exige `--por-criterio-de-morte` (a tarefa mediu o que
-  prometia e o efeito não estava lá: isso é **resultado**) ou `--oportunidade OP-NNN` (a
-  falha achou algo que volta para a fila).
-
-## 5.5 Quando a ordem não pode ser cumprida
-
-Se você bateu num limite real — corpus acima do teto de contexto, entrada que não existe,
-autoridade que o seu papel não tem — **não escreva um artefato parcial e não confirme o
-bloqueio de quem veio antes**. Já aconteceu: três agentes gastaram três rodadas na mesma
-tarefa, o terceiro registrando *"nada mudou desde a confirmação do segundo"*.
-
-Faça, nesta ordem:
-
-1. **registre o achado**, porque ele vale fora desta pasta —
-   `node research/ferramentas/oportunidades.js criar --titulo "<o que mediu>" --tipo defeito --origem "<T-NNN>"`;
-2. **bloqueie a tarefa**, citando a oportunidade —
-   `node research/ferramentas/tarefas.js transition --root research/tarefas --id <T-NNN> --status bloqueada --oportunidade OP-NNN --ator <SEU ATOR> --reason "<a medição>"`.
-
-A tarefa sai da fila de execução e passa a esperar quem pode decompô-la. **O bloqueio exige
-a oportunidade**: sem ela, a medição que você fez morre dentro da pasta, e quem for
-decompor recomeça do zero.
-
-Se a ordem que você recebeu **já** for de destravar (`papel: diretor`, com `porque` dizendo
-que outros bateram), o trabalho é seu e é outro: decompor em tarefas que caibam, ou reescopar.
-Saídas do bloqueio são `contexto_pendente` (reescopada) ou `cancelada` (decomposta, as filhas
-a substituem).
-
-## 6. Antes de encerrar a rodada
+→ 08-12 e 08-13 sem secao de pulso; 08-14 = 11+2 = **13**; 08-15 = 15+1 = **16**;
+08-16 = **6**; 08-18 = 6+1 = **7**. Confere com a tabela de §2, celula a celula.
 
 ```
-npm run research:preflight
+sed -n '570,582p' research/ferramentas/retrospectiva.js
 ```
-
-Se falhar por algo que **você** escreveu, conserte. Se falhar por outra coisa, registre
-oportunidade e diga na saída — não conserte o que não é seu nesta rodada.
-
-## 7. O que nunca acontece, em nenhum papel
-
-- **escrever em `obsidian/`.** O legado carrega 461 hashes registrados e 374 entidades
-  certificadas contra eles;
-- **promover claim.** A barra é `AGENTS.md` §2.5, e quem a atravessa é o
-  `revisor-integrador`, com as quatro condições;
-- **pegar mais de uma ordem por despertar.** Uma rodada, uma ordem. Encadear parece
-  eficiente e destrói a separação de atores, porque você acaba sendo os três;
-- **silenciar.** Número sem fonte vira suspeito. Nada some por conveniência.
-
-## 8. Uma linha ao final
-
-Diga o que fez, em uma frase: papel, tarefa, e o que mudou de estado. Se não fez nada, diga
-isso e por quê. Rodada silenciosa é indistinguível de agenda quebrada.
-
-## research/oportunidades/OP-054-gatilho-da-melhoria-continua-nao-pertence-a-escada-do-desper.md
-
----
-id: OP-054
-tipo_documento: investigacao.oportunidade
-estado_documental: ativo
-autoria: Guilherme Farias Lima
-tipo: defeito
-classe_defeito: divergencia-nao-comparada
-estado: em_tarefa
-origem: revisao do sistema de papeis, 2026-08-14
-criado_em: 2026-08-14
-atualizado_em: 2026-08-15
----
-
-# OP-054 — gatilho da melhoria continua nao pertence a escada do despertar: ninguem dispara a retrospectiva
-
-## Oportunidade
-
-`melhoria-continua.md` §1 define gatilho por acúmulo (10 tarefas terminais, 3 devoluções,
-1 bloqueante reincidente, 1 trava de norma/ferramenta) e nenhum ponto do sistema o
-verifica: a escada do `despertar.js` (`FLUXO.md`) não tem condição para retrospectiva, e a
-tabela de comandos de `AGENTS.md` §3 não lista o comando — norma exige um ato periódico e
-nada o dispara.
-
-## Por que vale
-
-A retrospectiva e o pulso da pesquisa são o único laço de melhoria e a única medição de
-progresso científico do sistema, e hoje dependem de alguém lembrar — regra que depende de
-lembrar depende de sorte (`melhoria-continua.md` §5). As três retrospectivas existentes
-(2026-08-12/13/14) foram disparadas à mão. Sem gatilho na escada, a regra do vazio
-(`pulso-da-pesquisa.md` §3) pode passar sem nunca ser avaliada.
-
-## Custo estimado
-
-Pequeno: uma condição na escada do `despertar.js` — contar tarefas terminais desde o
-último `avaliacao.retrospectiva` e despachar o `revisor-critico` quando qualquer item do
-gatilho de `melhoria-continua.md` §1 cruzar — mais uma linha na tabela de comandos de
-`AGENTS.md`. O que encarece: decidir a posição na escada (antes ou depois das condições de
-tarefa).
-
-## Critério de morte
-
-Com 10+ tarefas terminais acumuladas desde a última retrospectiva, rodar o `despertar.js`:
-se ele não despachar o papel que executa a retrospectiva, a tarefa derivada falhou.
-
-## Busca de duplicata
-
-Buscado "retrospectiva", "gatilho", "despertar" em `research/oportunidades/`: OP-052
-(encerrada) instrumentou a **emissão** do pulso, não o gatilho; OP-028 trata de despertar ×
-oportunidades abertas para o montador; OP-030/OP-037 tratam de `reservar`. Nenhuma OP viva
-sobre quem dispara a retrospectiva.
-
-## Decisão
-
-**Aceita pelo planejador em 2026-08-15.** Encaminhada para `T-046`.
-
-## research/ferramentas/despertar.js
-
-#!/usr/bin/env node
-// research-meta
-// id: research.ferramentas.despertar
-// tipo_documento: evidencia.codigo
-// estado_documental: ativo
-// autoria: Guilherme Farias Lima
-// criado_em: 2026-08-11
-// atualizado_em: 2026-08-11
-"use strict";
-
-// Ponto de entrada do fluxo. Responde a UMA pergunta: "acordei — o que eu faco agora?"
-//
-// Nao ha papel de scheduler nesta arquitetura. O agente acorda ja sabendo que existe uma
-// ordem de trabalho a buscar, pega a proxima, e trabalha dentro da pasta da tarefa sem
-// conhecer nada fora dela. Este arquivo produz essa ordem.
-//
-// O que ele NAO faz, de proposito: nao executa a tarefa, nao transiciona alem de reservar,
-// e nao decide merito. Ele seleciona e entrega o contrato. Misturar selecao com execucao
-// devolveria o scheduler pela porta dos fundos.
-
-const fs = require("node:fs");
-const path = require("node:path");
-const { PRIORIDADE_PADRAO, listTasks, readTask, transitionTask } = require("./tarefas");
-const { pareceresEm } = require("./revisao-critica");
-const { planejar } = require("./planejar");
-const { ler: lerLabs, semTarefaViva } = require("./labs");
-const { lerOportunidades } = require("./planejar");
-const { dataLocal } = require("./metadata");
-
-const PROJECT_ROOT = path.resolve(__dirname, "..", "..");
-const RAIZ_TAREFAS = path.join("research", "tarefas");
-const PAPEIS = path.join("research", "governanca", "papeis");
-
-// A `ordem` nao tinha nenhum campo citando oportunidade, e por isso uma oportunidade sobre
-// o PROCESSO nao tinha rota ate o papel que poderia aplica-la: `OP-027` — o bundle de
-// T-032 omitiu os pareceres que localizavam os artefatos — so chegou a quem montou T-033
-// porque o dono a colou no prompt. Um fluxo que so funciona quando o humano transporta o
-// achado a mao nao fecha o ciclo que `melhoria-continua.md` descreve.
-//
-// Dois sinais, e nenhum deles adivinha:
-//
-// 1. `papel_alvo` declarado na oportunidade bate com o papel da ordem — preciso, e so
-//    existe se alguem declarou;
-// 2. a oportunidade cita uma FERRAMENTA (`*.js`) ou um caminho que a `tarefa.md` ou o
-//    documento do papel tambem citam. Medido: `OP-039` e `OP-042` descrevem defeitos de
-//    `preparar-linhagem.js`, que a `tarefa.md` de T-022 manda usar, e as duas casam.
-//
-// O sinal 2 NAO pega `OP-027` para o montador de T-033: aquela `tarefa.md` nao nomeia
-// ferramenta nem artefato que `OP-027` nomeie, e nao ha o que intersectar. Esse caso
-// depende do sinal 1, declarado. A rota nao adivinha o que ninguem escreveu.
-const RX_FERRAMENTA = /([a-z0-9-]+\.js)/g;
-const RX_CAMINHO = /[a-zA-Z0-9_.-]+(?:\/[a-zA-Z0-9_.-]+)+\.md/g;
-const chavesDe = (texto) => new Set([
-  ...[...texto.matchAll(RX_FERRAMENTA)].map((m) => m[1]),
-  ...[...texto.matchAll(RX_CAMINHO)].map((m) => m[0]),
-]);
-
-// `raiz` existe para o teste: sem ela a funcao so seria exercitavel contra a fila viva do
-// repositorio, e um teste ancorado numa oportunidade especifica quebra no dia em que ela
-// for encerrada — foi o que aconteceu com a primeira versao deste teste, escrita e
-// quebrada no mesmo turno. Mecanismo se testa com fixture; a fila viva e dado, nao contrato.
-function oportunidadesDaOrdem(papel, tarefaDir, raiz = PROJECT_ROOT) {
-  const base = path.join(raiz, "research", "oportunidades");
-  if (!fs.existsSync(base)) return [];
-  const contexto = new Set();
-  for (const doc of [tarefaDir && path.join(tarefaDir, "tarefa.md"), path.join(raiz, PAPEIS, `${papel}.md`)]) {
-    if (doc && fs.existsSync(doc)) for (const k of chavesDe(fs.readFileSync(doc, "utf8"))) contexto.add(k);
-  }
-  const achadas = [];
-  for (const nome of fs.readdirSync(base).filter((f) => f.endsWith(".md") && !f.endsWith(".log.md"))) {
-    const texto = fs.readFileSync(path.join(base, nome), "utf8");
-    if (!/^estado: aberta$/m.test(texto)) continue;
-    const declarado = (texto.match(/^papel_alvo: (.+)$/m) || [])[1]?.trim();
-    const porDeclaracao = declarado === papel;
-    const porMencao = [...chavesDe(texto)].some((k) => contexto.has(k));
-    if (!porDeclaracao && !porMencao) continue;
-    achadas.push({
-      id: nome.slice(0, 6),
-      arquivo: path.join("research", "oportunidades", nome).split(path.sep).join("/"),
-      titulo: (texto.match(/^# OP-\d+ — (.+)$/m) || [])[1] || "",
-      porque: porDeclaracao ? "papel_alvo declarado" : "cita ferramenta ou artefato desta ordem",
-    });
-  }
-  return achadas;
-}
-
-// Ordem de atendimento. Nao e arbitraria: fila que so cresce na frente nunca fecha nada.
-//
-// Revisao vem primeiro porque tarefa entregue e trabalho ja pago que ainda nao virou
-// resultado — deixa-la esperando enquanto se abre tarefa nova e a forma mais barata de
-// acumular estoque em processo. Execucao vem antes de montagem pela mesma razao: contexto
-// pronto e investimento feito.
-const JULGAMENTO = new Set(["resultado_entregue", "em_revisao", "em_conformidade"]);
-
-// Os dois degraus de VEREDITO — `em_revisao -> em_conformidade` e `em_conformidade ->
-// concluida` — tem `proximo: null` de proposito, ao contrario dos degraus de trabalho.
-//
-// Reservar significa 'peguei isto para fazer'. Nos degraus de trabalho o estado destino
-// diz que o trabalho COMECOU, e transicionar ao reservar esta certo. Nos degraus de
-// veredito o estado destino diz que o julgamento TERMINOU — e ai reservar vira julgar.
-//
-// Foi o que aconteceu com T-033: tres agendas dispararam no mesmo instante, cada
-// `--reservar` avancou um degrau, e a tarefa foi de `resultado_entregue` a `concluida` em
-// 2,917 segundos sem que ninguem lesse nada. A separacao de atores estava satisfeita, os
-// tres eram distintos. O que faltava era exigir o artefato, e isso agora e a porta 4 de
-// `tarefas.js` — que sem esta mudanca faria todo `--reservar` desta faixa estourar.
-//
-// Sem `proximo`, a ordem e entregue e o estado fica onde estava: o agente le, escreve, e
-// transiciona com `tarefas.js transition`. A tarefa segue no topo da fila ate isso
-// acontecer, que e onde uma revisao inacabada deve mesmo estar.
-const PRIORIDADE = [
-  {
-    estado: "resultado_entregue",
-    papel: () => "revisor-critico",
-    proximo: "em_revisao",
-    porque: "entrega aguardando parecer de merito; fechar o que ja foi feito vem antes de comecar o proximo",
-  },
-  {
-    estado: "em_conformidade",
-    papel: () => "revisor-integrador",
-    proximo: null,
-    porque: "merito ja julgado; falta o atestado de rito, e ele e de um terceiro ator (condicao 4 de AGENTS.md 2.5). Reservar nao encerra: confira a entrega e o parecer, e feche com 'tarefas.js transition --status concluida --ator <voce>'",
-  },
-  {
-    estado: "em_revisao",
-    papel: () => "revisor-critico",
-    proximo: null,
-    porque: "parecer de merito em curso; concluir antes de abrir frente nova. Reservar nao aprova: escreva o parecer com 'revisao-critica.js criar --alvo <tarefa>' e so entao 'tarefas.js transition --status em_conformidade --ator <voce>'",
-  },
-  // Execucao ABANDONADA vem antes de execucao nova, e as duas faixas abaixo existem por causa
-  // de uma orfandade real: em 13/ago o executor de T-033 reservou a ordem e morreu por limite
-  // de sessao. A lease expirou, mas o estado continuou `reivindicada` — e como nao havia faixa
-  // para esse estado, o despertar passou a PULAR a tarefa e entregar outra. Trabalho pago,
-  // contexto montado, e invisivel para o fluxo permanentemente.
-  //
-  // A lease viva ja e filtrada acima (vai para `recusadas`), entao chegar aqui significa que
-  // ninguem segura mais: e retomada, nao roubo. `proximo` e null porque o agente precisa
-  // primeiro readquirir a lease — `lease.js acquire` — e so entao seguir com o token.
-  {
-    estado: "executando",
-    papel: (t) => t.papel,
-    proximo: null,
-    porque: "execucao abandonada: a lease expirou e ninguem segura mais a tarefa; readquira com lease.js acquire e retome de onde a outbox parou",
-  },
-  {
-    estado: "reivindicada",
-    papel: (t) => t.papel,
-    proximo: null,
-    porque: "reivindicada e abandonada: a lease expirou antes de a execucao comecar; readquira com lease.js acquire e execute",
-  },
-  {
-    estado: "contexto_pronto",
-    papel: (t) => t.papel,
-    proximo: "reivindicada",
-    porque: "contexto montado e investimento feito; executar antes de montar outro",
-  },
-  {
-    estado: "montando_contexto",
-    papel: () => "montador-contexto",
-    proximo: null,
-    porque: "montagem interrompida no meio; retomar antes de iniciar outra",
-  },
-  {
-    estado: "criada",
-    papel: () => "montador-contexto",
-    proximo: "contexto_pendente",
-    porque: "tarefa nova, sem contexto",
-  },
-  {
-    estado: "contexto_pendente",
-    papel: () => "montador-contexto",
-    proximo: "montando_contexto",
-    porque: "contexto pendente de montagem",
-  },
-];
-
-// Falha absorvida = o `lab.md` nomeia a tarefa em "Tecnicas descartadas". Enquanto nao
-// nomear, a falha nao virou memoria do lab.
-function falhasNaoAbsorvidas(root) {
-  const labs = lerLabs();
-  return listTasks(root)
-    .filter((t) => t.status === "falhou" && t.lab)
-    .filter((t) => {
-      const lab = labs.find((l) => l.id === t.lab);
-      if (!lab) return false;
-      try { return !fs.readFileSync(path.join(PROJECT_ROOT, lab.arquivo), "utf8").includes(t.id); }
-      catch { return false; }
-    });
-}
-
-// Quantos atores DISTINTOS podem receber a mesma ordem sem que o estado mude. Dois: o
-// segundo confirma o que o primeiro achou, e isso tem valor. O terceiro so repete — foi
-// literalmente o que aconteceu, com `agente-3` escrevendo "nada mudou desde a confirmacao de
-// agente-2".
-const ATORES_ANTES_DE_ESCALAR = 2;
-
-const arquivoTentativas = (dir) => path.join(dir, "tentativas.jsonl");
-
-// Tentativa e "recebi esta ordem e o estado nao mudou". Fica no diretorio da tarefa, fora da
-// cadeia de eventos de proposito: evento e ato, e receber ordem sem conseguir agir nao e ato.
-function registrarTentativa(dir, ator, estado) {
-  try {
-    fs.mkdirSync(dir, { recursive: true });
-    fs.appendFileSync(arquivoTentativas(dir), `${JSON.stringify({ ator, estado })}\n`, "utf8");
-  } catch { /* tentativa e telemetria: nunca deve impedir a ordem de sair */ }
-}
-
-// So contam as tentativas no estado ATUAL. Se a tarefa andou, o muro anterior deixou de
-// existir e a contagem recomeca — senao uma tarefa longa acabaria escalada por ter passado
-// por muitas maos legitimamente.
-function atoresQueBateram(dir, estado) {
-  try {
-    const linhas = fs.readFileSync(arquivoTentativas(dir), "utf8").split(/\r?\n/).filter(Boolean);
-    const atores = new Set();
-    for (const l of linhas) {
-      try { const t = JSON.parse(l); if (t.estado === estado) atores.add(t.ator); } catch { /* linha truncada */ }
-    }
-    return atores;
-  } catch { return new Set(); }
-}
-
-function arquivoDePapel(papel) {
-  const alvo = path.join(PROJECT_ROOT, PAPEIS, `${papel}.md`);
-  return fs.existsSync(alvo) ? path.join(PAPEIS, `${papel}.md`).split(path.sep).join("/") : null;
-}
-
-// Quantas horas paradas valem um degrau de prioridade. Sem isto, prioridade nao ordena a
-// fila: ela apenas troca quem passa fome. Com a cota de migracao e prioridade fixa, um lote
-// de linhagem em prioridade alta nunca mais seria atendido enquanto houvesse pesquisa viva —
-// que e exatamente o defeito medido em 12/ago, com o sinal invertido.
-//
-// A tarefa envelhece ate 0, entao toda tarefa parada tempo suficiente chega na frente. E
-// julgamento declarado, nao lei: mudar o numero e um ato visivel.
-const ENVELHECIMENTO_HORAS = 24;
-
-// Menor e antes. Legado sem o campo vale o padrao — nao 0, que o poria na frente de tudo por
-// nao ter sido classificado, nem 9, que o esconderia pela mesma razao.
-function prioridadeEfetiva(tarefa, agora) {
-  const base = Number.isInteger(tarefa.prioridade) ? tarefa.prioridade : PRIORIDADE_PADRAO;
-  const parada = Date.parse(tarefa.atualizado_em);
-  if (!Number.isFinite(parada)) return base;
-  const degraus = Math.floor(Math.max(0, agora - parada) / (ENVELHECIMENTO_HORAS * 3_600_000));
-  return Math.max(0, base - degraus);
-}
-
-// Selecao. Devolve a primeira tarefa atendivel na ordem de prioridade, mais o motivo pelo
-// qual as que ficaram para tras ficaram — silencio aqui viraria "nao ha trabalho" quando na
-// verdade ha trabalho bloqueado, que sao coisas opostas.
-function selecionar(root, ator, options = {}) {
-  const todas = listTasks(root);
-  const recusadas = [];
-  // Tarefas que bateram no muro nesta varredura. O conserto de OP-099 trocou o `return` do
-  // ramo do muro por `push+continue`, o que parou de esconder a fila — mas tirou junto a
-  // unica rota que levava a tarefa emparedada ao diretor, e a mensagem de recusa passou a
-  // prometer "aguarda diretor destravar" sem ninguem para destravar. Medido em 2026-08-15:
-  // com T-800 emparedada por dois atores, tres despertares seguidos serviram um LAB ao
-  // diretor e T-800 nao foi oferecida a ninguem. A faixa abaixo devolve a rota sem devolver
-  // o defeito: o executor segue recebendo trabalho servivel, e o muro vira ordem do diretor.
-  const muradas = [];
-  const agora = options.agora ? Date.parse(options.agora) : Date.now();
-  for (const faixa of PRIORIDADE) {
-    const candidatas = todas
-      .filter((t) => t.status === faixa.estado)
-      .sort((a, b) => prioridadeEfetiva(a, agora) - prioridadeEfetiva(b, agora)
-        || String(a.atualizado_em).localeCompare(String(b.atualizado_em)));
-    for (const tarefa of candidatas) {
-      if (tarefa.lease && !options.ignorarLease) {
-        recusadas.push({ id: tarefa.id, motivo: `lease viva ate ${tarefa.lease.expira_em} (owner ${tarefa.lease.owner})` });
-        continue;
-      }
-      // A separacao e verificada AQUI, na selecao, e nao so na transicao. Entregar a tarefa
-      // ao proprio executor e depois recusar a transicao desperdicaria o ciclo inteiro.
-      if (JULGAMENTO.has(faixa.estado) && tarefa.ator_entrega && tarefa.ator_entrega === ator) {
-        recusadas.push({ id: tarefa.id, motivo: `${ator} entregou esta tarefa e nao pode julga-la; aguarda ator distinto` });
-        continue;
-      }
-      // Mesma economia para a montagem: quem montou o bundle nao executa dentro dele. Sem
-      // esta linha o ator receberia a ordem e a transicao para `reivindicada` estouraria
-      // depois, gastando a rodada.
-      if (faixa.estado === "contexto_pronto" && tarefa.ator_montagem && tarefa.ator_montagem === ator) {
-        recusadas.push({ id: tarefa.id, motivo: `${ator} montou o contexto desta tarefa e nao pode executa-la; aguarda ator distinto` });
-        continue;
-      }
-      // O integrador tambem nao pode ser o critico: entregar-lhe a tarefa e recusar a
-      // transicao depois gastaria o ciclo inteiro por nada.
-      if (faixa.estado === "em_conformidade" && tarefa.ator_revisao && tarefa.ator_revisao === ator) {
-        recusadas.push({ id: tarefa.id, motivo: `${ator} deu o parecer de merito e nao pode atestar a conformidade; aguarda terceiro ator` });
-        continue;
-      }
-      // Muro: dois atores distintos ja receberam esta ordem sem que o estado mudasse. Dar a
-      // um terceiro produz a terceira confirmacao do mesmo bloqueio, e nao produz progresso.
-      const bateram = atoresQueBateram(path.resolve(PROJECT_ROOT, root, tarefa.id), tarefa.status);
-      // Escala independente de quem esta perguntando. A primeira versao pedia tambem que o
-      // ator fosse novo (`!bateram.has(ator)`), e isso era o contrario do certo: quando os
-      // tres ja tinham batido, ninguem escalava e o muro voltava a ser eterno. Quem esta
-      // walled e a TAREFA, nao o ator — e quem ja bateu e justamente quem menos deve
-      // receber a mesma ordem de novo.
-      if (bateram.size >= ATORES_ANTES_DE_ESCALAR) {
-        // OP-099 (medido em 2026-08-15): este ramo fazia `return` e, com isso, ESCONDIA a
-        // fila inteira — os outros quatro filtros vizinhos (lease, ator_entrega,
-        // ator_montagem, ator_revisao) recusam e CONTINUAM, so este devolvia a ordem na hora.
-        // Efeito medido: agente-2/3/4 receberam `T-038 / diretor` tres rodadas seguidas
-        // enquanto T-040 (revisor-critico, zero pareceres), T-050 (contexto_pronto) e 8
-        // tarefas em `criada` ficavam servveis atras dela — e a ordem servida prescrevia
-        // `--status bloqueada` a partir de `em_revisao`, aresta que so passou a existir com
-        // OP-081. Agora o muro se comporta como os vizinhos: recusa, nomeia o motivo em
-        // `recusadas` (o achado nao desaparece — so deixa de ser servido como ordem
-        // impossivel) e a selecao segue para a proxima candidata, na mesma faixa ou nas
-        // seguintes. Fora de escopo aqui, por decisao (nao por esquecimento): reescrever o
-        // `como` da escalada e recalibrar `registrarTentativa` sao os itens 2 e 3 do custo
-        // estimado de OP-099, e o proprio achado registra que o item 1, sozinho, ja resolve
-        // o caso medido.
-        recusadas.push({ id: tarefa.id, motivo: `${[...bateram].join(", ")} bateram em '${tarefa.status}' sem progresso (muro); vai ao diretor depois da fila servivel, e nao esconde a fila` });
-        muradas.push({ tarefa, bateram: [...bateram] });
-        continue;
-      }
-
-      const papel = faixa.papel(tarefa);
-      // Parecer JA ESCRITO muda o que a ordem pede. Medido em 2026-08-15 (OP-083): `T-040`
-      // estava em `resultado_entregue` com `RC-T-040` ja emitido, e o despertar servia
-      // "entrega aguardando parecer de merito" a tres atores seguidos — a fila oferecia
-      // trabalho feito, e as tres agendas paravam na mesma entrega sem que nenhuma soubesse
-      // que o parecer existia. O ato que falta nao e revisar: e FECHAR a revisao.
-      const jaEscritos = papel === "revisor-critico"
-        ? pareceresEm(path.resolve(PROJECT_ROOT, root, ".."), tarefa.id).filter((p) => p.estado === "aberta")
-        : [];
-      return {
-        ordem: {
-          tarefa: tarefa.id,
-          titulo: tarefa.titulo,
-          papel,
-          arquivo_do_papel: arquivoDePapel(papel),
-          pasta: `${root.split(path.sep).join("/")}/${tarefa.id}`,
-          estado_atual: tarefa.status,
-          proximo_estado: faixa.proximo,
-          ...(jaEscritos.length ? { parecer_ja_escrito: jaEscritos.map((p) => ({ arquivo: p.arquivo, severidade: p.severidade })) } : {}),
-          porque: jaEscritos.length
-            ? `parecer de merito JA ESCRITO (${jaEscritos.map((p) => `${p.arquivo} [${p.severidade}]`).join(", ")}): nao refaca a revisao. O que falta e transicionar — 'em_conformidade' se a severidade permitir, ou 'bloqueada' com --oportunidade se for bloqueante (DESPERTAR.md secao 5)`
-            : faixa.porque,
-          ator,
-          oportunidades: oportunidadesDaOrdem(papel, path.resolve(PROJECT_ROOT, root, tarefa.id)),
-        },
-        recusadas,
-      };
-    }
-  }
-  // Nenhuma tarefa pede atencao. Antes de qualquer outra coisa, a pergunta que so passou a
-  // existir quando lab virou entidade: ha PESQUISA ABERTA sem trabalho em curso?
-  //
-  // Isto vem antes do planejador de proposito. Planejador trabalha a partir da fila de
-  // oportunidades — reage ao que ja foi achado. Diretor olha o estado da pesquisa e decide
-  // o que perseguir, inclusive quando nao ha oportunidade nenhuma na fila. Um lab aberto e
-  // parado e o sinal mais forte de que falta direcao, nao de que falta triagem.
-  // Falha que o lab ainda nao absorveu vem ANTES de lab parado: o conhecimento produzido ao
-  // falhar e perecivel — enquanto a tecnica nao entrar em "Tecnicas descartadas", o proximo
-  // diretor pode repetir a tentativa que acabou de custar um ciclo inteiro.
-  // Bloqueada sai da fila de execucao: ela ja esta com quem pode destrava-la, e devolve-la
-  // aos executores recria a livelock que o estado existe para acabar.
-  // Muro antes de `bloqueada`, e a ordem entre os dois nao e arbitraria: a bloqueada JA tem
-  // achado na fila — `BLOQUEIO_SEM_ACHADO` exige `--oportunidade` para chegar la —, enquanto
-  // a emparedada queimou dois ciclos e nao registrou nada. Servir o muro primeiro estanca o
-  // sangramento; servir a bloqueada primeiro deixaria o muro sangrando com o achado ausente.
-  if (muradas.length) {
-    const m = muradas[0];
-    return {
-      ordem: {
-        tarefa: m.tarefa.id,
-        lab: m.tarefa.lab || null,
-        titulo: `decompor, reescopar ou bloquear ${m.tarefa.id}, emparedada em '${m.tarefa.status}'`,
-        papel: "diretor",
-        arquivo_do_papel: arquivoDePapel("diretor"),
-        pasta: `${root.split(path.sep).join("/")}/${m.tarefa.id}`,
-        estado_atual: m.tarefa.status,
-        // Nao transiciona: qual saida cabe — reescopar, decompor ou bloquear com achado — e
-        // julgamento do diretor, e reservar nao pode julgar (mesma regra dos degraus de
-        // veredito, que tambem tem `proximo: null`).
-        proximo_estado: null,
-        porque: `${m.bateram.join(", ")} receberam esta ordem em '${m.tarefa.status}' e o estado nao mudou: um terceiro executor produziria a terceira confirmacao do mesmo bloqueio. Saidas: reescopar, decompor em filhas, ou 'bloqueada' com --oportunidade`,
-        ator,
-      },
-      recusadas,
-    };
-  }
-
-  const bloqueadas = listTasks(root).filter((t) => t.status === "bloqueada");
-  if (bloqueadas.length) {
-    const b = bloqueadas[0];
-    return {
-      ordem: {
-        tarefa: b.id,
-        lab: b.lab || null,
-        titulo: `decompor ou reescopar ${b.id}, bloqueada`,
-        papel: "diretor",
-        arquivo_do_papel: arquivoDePapel("diretor"),
-        pasta: `${root.split(path.sep).join("/")}/${b.id}`,
-        estado_atual: "bloqueada",
-        proximo_estado: null,
-        porque: "tarefa bloqueada espera decomposicao; sair do bloqueio e 'contexto_pendente' (reescopada) ou 'cancelada' (decomposta, filhas a substituem)",
-        ator,
-      },
-      recusadas,
-    };
-  }
-
-  const naoAbsorvidas = falhasNaoAbsorvidas(root);
-  if (naoAbsorvidas.length) {
-    const f = naoAbsorvidas[0];
-    return {
-      ordem: {
-        tarefa: f.id,
-        lab: f.lab,
-        titulo: `absorver a falha de ${f.id} em ${f.lab}`,
-        papel: "diretor",
-        arquivo_do_papel: arquivoDePapel("diretor"),
-        pasta: `${root.split(path.sep).join("/")}/${f.id}`,
-        estado_atual: "falhou",
-        proximo_estado: null,
-        porque: "tarefa falhou e o lab ainda nao registrou a tecnica descartada; o sistema pagou pela informacao e nao guardou",
-        como: `node research/ferramentas/labs.js atualizar --lab <slug> --descartar "<tecnica>, falhou em ${f.id} porque <motivo>"`,
-        ator,
-      },
-      recusadas,
-    };
-  }
-
-  const orfaos = semTarefaViva({ root });
-  if (orfaos.length) {
-    const lab = orfaos[0];
-    return {
-      ordem: {
-        tarefa: null,
-        lab: lab.id,
-        titulo: `dirigir ${lab.id}: pesquisa aberta sem tarefa viva`,
-        papel: "diretor",
-        arquivo_do_papel: arquivoDePapel("diretor"),
-        pasta: path.dirname(lab.arquivo),
-        estado_atual: lab.estado_lab,
-        proximo_estado: null,
-        porque: "lab aberto sem tarefa viva: avaliar o estado da pesquisa, tracar o plano e criar as tarefas dele",
-        labs_parados: orfaos.length,
-        ator,
-      },
-      recusadas,
-    };
-  }
-
-  // Oportunidade marcada `destino: lab` nao e trabalho do planejador — ela nao cabe numa
-  // tarefa, e por isso ele a recusaria em silencio. O curador e quem decide se ela vira
-  // frente propria. Vem depois do diretor: dirigir lab que existe custa menos que abrir um.
-  const paraLab = lerOportunidades().filter((o) => o.destino === "lab" && (o.estado === "aberta" || o.estado === "aceita"));
-  if (paraLab.length) {
-    return {
-      ordem: {
-        tarefa: null,
-        titulo: `curar ${paraLab.length} oportunidade(s) marcada(s) para virar lab`,
-        papel: "curador",
-        arquivo_do_papel: arquivoDePapel("curador"),
-        pasta: "research/oportunidades",
-        estado_atual: null,
-        proximo_estado: null,
-        porque: "oportunidade nao cabe em tarefa e nao tem lab que a receba",
-        candidatas: paraLab.map((o) => ({ id: o.id, titulo: o.titulo })),
-        ator,
-      },
-      recusadas,
-    };
-  }
-
-  // Depois do diretor e do curador: verifica se ha o que planejar
-  // — e essa e a diferenca entre um sistema que para quando a fila esvazia e um que nao.
-  try {
-    const plano = planejar({ root, ator, teto: options.teto });
-    if (plano.vagas > 0 && plano.candidatas.length) {
-      return {
-        ordem: {
-          tarefa: null,
-          titulo: `planejar ${Math.min(plano.vagas, plano.candidatas.length)} tarefa(s) a partir da fila de oportunidades`,
-          papel: "planejador",
-          arquivo_do_papel: arquivoDePapel("planejador"),
-          pasta: "research/oportunidades",
-          estado_atual: null,
-          proximo_estado: null,
-          porque: `fila de tarefas com ${plano.vagas} vaga(s) e ${plano.candidatas.length} oportunidade(s) elegivel(is)`,
-          candidatas: plano.candidatas.map((c) => ({ id: c.id, tipo: c.tipo, titulo: c.titulo })),
-          ator,
-        },
-        recusadas,
-      };
-    }
-    recusadas.push({ id: "planejamento", motivo: plano.vagas <= 0
-      ? `fila cheia: ${plano.vivas}/${plano.teto} tarefas vivas`
-      : `sem oportunidade elegivel: ${plano.recusadas.length} recusada(s) na triagem` });
-  } catch (e) {
-    recusadas.push({ id: "planejamento", motivo: e.message });
-  }
-  return { ordem: null, recusadas };
-}
-
-async function despertar(options = {}) {
-  const root = options.root || RAIZ_TAREFAS;
-  const ator = String(options.ator || "").trim();
-  if (!ator) throw new Error("--ator obrigatorio: sem identidade o fluxo nao consegue separar quem executa de quem revisa.");
-  const { ordem, recusadas } = selecionar(root, ator, options);
-  if (!ordem) return { data: dataLocal(), ator, ordem: null, recusadas, mensagem: recusadas.length ? "nada atendivel agora: ha trabalho, mas bloqueado" : "fila vazia" };
-
-  // Reservar e opcional: um despertar de inspecao nao deve mexer no estado. Com --reservar,
-  // o agente sai do despertar ja dono da tarefa.
-  // Ordem sem proximo estado e ordem que nao transiciona nada — o agente recebe trabalho e o
-  // estado fica onde estava. E exatamente a situacao em que um muro se esconde, entao ela e
-  // registrada como tentativa.
-  if (options.reservar && ordem.tarefa && !ordem.proximo_estado) {
-    registrarTentativa(path.resolve(PROJECT_ROOT, root, ordem.tarefa), ator, ordem.estado_atual);
-  }
-  if (options.reservar && ordem.proximo_estado) {
-    const r = await transitionTask(root, ordem.tarefa, ordem.proximo_estado, {
-      reason: `despertar de ${ator}: ${ordem.porque}`,
-      ator,
-      claimTtlMs: options.ttlMs,
-    });
-    ordem.estado_atual = r.state.status;
-    if (r.claimLease) ordem.lease_token = r.claimLease.token;
-  }
-  return { data: dataLocal(), ator, ordem, recusadas };
-}
-
-async function main(argv) {
-  const flags = {};
-  for (let i = 0; i < argv.length; i += 1) {
-    if (!argv[i].startsWith("--")) continue;
-    flags[argv[i].slice(2)] = argv[i + 1] && !argv[i + 1].startsWith("--") ? argv[(i += 1)] : "true";
-  }
-  const r = await despertar({
-    root: flags.root,
-    ator: flags.ator,
-    reservar: flags.reservar === "true",
-    ignorarLease: flags["ignorar-lease"] === "true",
-    // 5 minutos e o padrao da lease e e curto demais para pesquisa: uma tarefa que passa
-    // disso perde o token no meio da execucao. Aqui o padrao e 1 hora.
-    ttlMs: flags.ttl ? Number(flags.ttl) : 3_600_000,
-  });
-  process.stdout.write(`${JSON.stringify(r, null, 2)}\n`);
-  return r.ordem ? 0 : 0;
-}
-
-if (require.main === module) {
-  main(process.argv.slice(2))
-    .then((c) => { process.exitCode = c; })
-    .catch((e) => { console.error(`[DESPERTAR] ${e.message}`); process.exitCode = 1; });
-}
-
-module.exports = { ENVELHECIMENTO_HORAS, PRIORIDADE, despertar, oportunidadesDaOrdem, prioridadeEfetiva, selecionar };
-
-## research/ferramentas/retrospectiva.js
-
-#!/usr/bin/env node
-// research-meta
-// id: research.ferramentas.retrospectiva
-// tipo_documento: evidencia.codigo
-// estado_documental: ativo
-// autoria: Guilherme Farias Lima
-// criado_em: 2026-08-12
-// atualizado_em: 2026-08-15
-"use strict";
-
-// Mede o proprio fluxo. E a peca que separa um sistema que RODA de um que MELHORA: sem ela,
-// um planejador que formula mal ou um diretor que abre lab sem rota erram indefinidamente, e
-// o erro so aparece como fila que nao anda.
-//
-// A medida central e uma distincao que o resto da arquitetura ja tornou registravel:
-//
-//   morreu PELO CRITERIO      a tarefa mediu o que prometeu e o efeito nao estava la.
-//                             Isso e RESULTADO, e uma taxa saudavel dele e sinal de que os
-//                             criterios de morte tem dente.
-//   morreu SEM criterio       a tarefa nao chegou a testar o que prometia. Defeito de
-//                             formulacao — de quem escreveu a tarefa, nao de quem executou.
-//
-// `DEC-004` ja avisava: se a taxa de morte pelo criterio for zero, o criterio e decorativo.
-// Esta ferramenta e o que torna essa frase verificavel em vez de retorica.
-//
-// Ela NAO conserta nada. Mede, e registra oportunidade quando o padrao passa do limiar —
-// consertar e de quem tem o papel.
-//
-// Desde 2026-08-14 ela tambem emite o PULSO DA PESQUISA (protocolo pulso-da-pesquisa.md):
-// o fluxo e meio, e um sistema pode passar em toda medida de fluxo enquanto zera a ciencia.
-// O pulso mede o fim — hipoteses testadas, movimento epistemologico, labs vivos — e a regra
-// do vazio do protocolo dispara por ele.
-
-const fs = require("node:fs");
-const path = require("node:path");
-const { dataLocal, listMarkdownFiles, parseMarkdownFile } = require("./metadata");
-const { listTasks, readTask } = require("./tarefas");
-const { alvoCobre, bloqueios } = require("./revisao-critica");
-const { ler: lerLabs } = require("./labs");
-const { createOpportunity, listOpportunities } = require("./oportunidades");
-
-const PROJECT_ROOT = path.resolve(__dirname, "..", "..");
-const RAIZ_TAREFAS = path.join("research", "tarefas");
-const TERMINAIS = new Set(["concluida", "falhou", "cancelada"]);
-
-// Limiares. Sao julgamento declarado, nao lei — mas ficam no codigo para que mudar a regua
-// seja um ato visivel em vez de uma leitura generosa do relatorio.
-const LIMIARES = {
-  // Nenhuma morte pelo criterio depois de N falhas: os criterios nao estao mordendo.
-  falhasSemNenhumaPorCriterio: 3,
-  // Maioria das falhas sem chegar a testar: quem formula esta errando.
-  fracaoMaFormulacao: 0.5,
-  // Parecer bloqueante parado: o trabalho a jusante se acumula sobre algo contestado.
-  bloqueiosAbertos: 3,
-  // Lab aberto sem objeto: o diretor foi chamado e nao formulou, ou nunca foi chamado.
-  labsSemObjeto: 5,
-  // Horas paradas no mesmo estado sem transicao. Nao e "tarefa demorada": e tarefa que nao
-  // ANDA, que e diferente e e o unico dos dois que a fila consegue ver.
-  horasParadaViva: 72,
-  // Quantas precisam estar paradas para o padrao deixar de ser azar e virar gargalo.
-  tarefasParadas: 3,
-};
-
-function eventosDe(root, id) {
-  try { return readTask(root, id).events; } catch { return []; }
-}
-
-const HORA = 3_600_000;
-const horas = (ms) => Math.round((ms / HORA) * 10) / 10;
-
-// Vazao. Ate aqui a retrospectiva media se o fluxo estava CORRETO — falha por criterio contra
-// ma formulacao, lab orfao, parecer parado — e nada sobre se ele estava ANDANDO. Sem isto,
-// "o fluxo esta otimizado?" so se respondia lendo codigo, e nao com dado deste repositorio.
-//
-// A cadeia de eventos ja tinha tudo: cada transicao carrega `at`, entao o tempo em cada
-// estado e a diferenca entre transicoes consecutivas. Nao foi preciso instrumentar nada —
-// so parar de jogar fora o que a cadeia ja registrava.
-//
-// Duas medidas distintas, e confundi-las e o erro classico:
-//   ESPERA POR ESTADO   quanto tempo o trabalho passou parado em cada estado. Mede gargalo.
-//   PARADA AGORA        ha quanto tempo a tarefa viva nao transiciona. Mede o que esta preso.
-function medirVazao(root, tarefas, agora) {
-  const porEstado = new Map();
-  const paradas = [];
-  const concluidas = [];
-
-  for (const t of tarefas) {
-    const ev = eventosDe(root, t.id);
-    if (!ev.length) continue;
-    for (let i = 0; i < ev.length - 1; i += 1) {
-      const estado = i === 0 ? "criada" : ev[i].payload?.estado_destino;
-      const dt = Date.parse(ev[i + 1].at) - Date.parse(ev[i].at);
-      if (!estado || !Number.isFinite(dt) || dt < 0) continue;
-      const acc = porEstado.get(estado) || { estado, total_ms: 0, passagens: 0 };
-      acc.total_ms += dt; acc.passagens += 1;
-      porEstado.set(estado, acc);
-    }
-    const ultimo = Date.parse(ev.at(-1).at);
-    if (TERMINAIS.has(t.status)) {
-      const total = ultimo - Date.parse(ev[0].at);
-      if (Number.isFinite(total) && total >= 0) concluidas.push({ id: t.id, horas: horas(total), eventos: ev.length });
-    } else if (Number.isFinite(ultimo)) {
-      // Estado atual conta o tempo aberto: uma tarefa parada ha 5 dias nao aparece na soma
-      // por estado se a gente so contar transicoes fechadas, e ela e justamente a que importa.
-      const aberto = Math.max(0, agora - ultimo);
-      const acc = porEstado.get(t.status) || { estado: t.status, total_ms: 0, passagens: 0 };
-      acc.total_ms += aberto; acc.passagens += 1;
-      porEstado.set(t.status, acc);
-      paradas.push({ id: t.id, estado: t.status, horas: horas(aberto), eventos: ev.length });
-    }
-  }
-
-  paradas.sort((a, b) => b.horas - a.horas);
-  const espera = [...porEstado.values()]
-    .map((x) => ({ estado: x.estado, horas: horas(x.total_ms), passagens: x.passagens, media_horas: horas(x.total_ms / x.passagens) }))
-    .sort((a, b) => b.horas - a.horas);
-
-  return {
-    espera_por_estado: espera,
-    gargalo: espera[0] || null,
-    paradas,
-    parada_mais_antiga: paradas[0] || null,
-    concluidas: {
-      total: concluidas.length,
-      mediana_horas: mediana(concluidas.map((c) => c.horas)),
-      mediana_eventos: mediana(concluidas.map((c) => c.eventos)),
-    },
-  };
-}
-
-function mediana(valores) {
-  if (!valores.length) return null;
-  const v = [...valores].sort((a, b) => a - b), m = Math.floor(v.length / 2);
-  return v.length % 2 ? v[m] : Math.round(((v[m - 1] + v[m]) / 2) * 10) / 10;
-}
-
-const DIA = 24 * HORA;
-
-// Pulso da pesquisa (pulso-da-pesquisa.md). O periodo e "desde o pulso anterior", e o pulso
-// anterior vive na propria projecao: a marca legivel por maquina no rodape da secao. Sem
-// marca no anterior — primeiro pulso, ou retrospectiva pre-pulso — a regra do vazio nao tem
-// como contar dois consecutivos, e nao dispara. Isso e deliberado: a regra exige DOIS zeros
-// MEDIDOS, e zero nao-medido nao e zero.
-function pulsoAnterior(hoje) {
-  const dir = path.join(PROJECT_ROOT, "research", "projecoes");
-  if (!fs.existsSync(dir)) return null;
-  const datas = fs.readdirSync(dir)
-    .map((n) => n.match(/^retrospectiva-(\d{4}-\d{2}-\d{2})\.md$/))
-    .filter(Boolean).map((x) => x[1]).filter((d) => d < hoje).sort();
-  if (!datas.length) return null;
-  let hipoteses = null;
-  try {
-    const marca = fs.readFileSync(path.join(dir, `retrospectiva-${datas.at(-1)}.md`), "utf8")
-      .match(/<!-- pulso hipoteses_testadas=(\d+)/);
-    if (marca) hipoteses = Number(marca[1]);
-  } catch { /* projecao ilegivel: validar.js reporta */ }
-  return { data: datas.at(-1), hipoteses };
-}
-
-// A regra do vazio (`pulso-da-pesquisa.md` §3) tem consequencia AUTOMATICA na ordem de
-// escolha do planejador, entao precisa ser legivel de FORA deste modulo. Mora aqui, e nao em
-// `planejar.js`, porque quem sabe ler um pulso e quem os escreve: um segundo leitor do
-// marcador divergiria deste na primeira mudanca de formato. Foi exatamente o que aconteceu
-// em 2026-08-15 entre `historico.js` e a copia do parser dentro de `validar.js`.
-function ultimosPulsos(limite = 2) {
-  const dir = path.join(PROJECT_ROOT, "research", "projecoes");
-  if (!fs.existsSync(dir)) return [];
-  return fs.readdirSync(dir)
-    .map((n) => n.match(/^retrospectiva-(\d{4}-\d{2}-\d{2})\.md$/))
-    .filter(Boolean).map((x) => x[1]).sort()
-    .map((data) => {
-      let hipoteses = null;
-      try {
-        const marca = fs.readFileSync(path.join(dir, `retrospectiva-${data}.md`), "utf8")
-          .match(/<!-- pulso hipoteses_testadas=(\d+)/);
-        if (marca) hipoteses = Number(marca[1]);
-      } catch { /* projecao ilegivel: validar.js reporta */ }
-      return { data, hipoteses };
-    })
-    .filter((p) => p.hipoteses !== null)
-    .slice(-limite);
-}
-
-// Em vigor exige DOIS pulsos medidos e consecutivos com zero. Um pulso so nao basta, e
-// ausencia de pulso tampouco: a regra inverte a ordem de escolha do planejador, e inverter
-// por falta de dado seria a mesma falha que ela existe para acusar.
-function regraDoVazio() {
-  const pulsos = ultimosPulsos(2);
-  const emVigor = pulsos.length === 2 && pulsos.every((p) => p.hipoteses === 0);
-  return { emVigor, pulsos };
-}
-
-function medirPulso(root, tarefas, oportunidades, agora, hoje, bloqueados = new Set()) {
-  const anterior = pulsoAnterior(hoje);
-  // A data civil do projeto e -03:00 (metadata.js, FUSO_MINUTOS). Date.parse("YYYY-MM-DD")
-  // sozinho daria meia-noite UTC e roubaria 3h da fronteira do periodo.
-  const inicio = anterior ? Date.parse(`${anterior.data}T00:00:00-03:00`) : null;
-
-  const noPeriodo = (t) => {
-    if (inicio === null) return true; // primeiro pulso: o periodo e toda a historia, e a projecao declara
-    const ev = eventosDe(root, t.id);
-    const ultimo = ev.length ? Date.parse(ev.at(-1).at) : NaN;
-    return Number.isFinite(ultimo) && ultimo >= inicio;
-  };
-
-  const terminais = tarefas.filter((t) => TERMINAIS.has(t.status) && noPeriodo(t));
-  const porClasse = {};
-  for (const t of terminais) {
-    const k = t.classe || "sem_classe";
-    porClasse[k] = (porClasse[k] || 0) + 1;
-  }
-
-  // Hipotese testada: tarefa de classe `pesquisa` terminal que respondeu a propria pergunta —
-  // concluida, ou falhou PELO criterio de morte. Resultado negativo e resultado; `cancelada`
-  // e ma formulacao nao respondem nada. E terminal com parecer bloqueante aberto NAO conta:
-  // resposta em disputa nao e resposta — vira `contestada`, visivel mas fora do numero que a
-  // regra do vazio le. A primeira medicao real ja mordeu isto: T-033 contou como testada no
-  // mesmo relatorio que a listava entre os quatro bloqueios abertos.
-  const respondidas = terminais.filter((t) => {
-    if (t.classe !== "pesquisa") return false;
-    if (t.status === "concluida") return true;
-    if (t.status !== "falhou") return false;
-    const ev = eventosDe(root, t.id).filter((e) => e.payload?.estado_destino === "falhou").at(-1);
-    return ev?.payload?.por_criterio_de_morte === "sim";
-  });
-  // Cobertura por alvoCobre, nao por igualdade: parecer em lote (T-008..T-015) e formato
-  // real deste repositorio, e Set.has nao enxerga faixa.
-  const bloqueada = (t) => [...bloqueados].some((alvo) => alvoCobre(alvo, t.id));
-  const hipoteses = respondidas.filter((t) => !bloqueada(t));
-  const contestadas = respondidas.filter(bloqueada);
-
-  // Movimento epistemologico: cada linha de propriedade.log.md e um lote registrado de
-  // mudanca de fase ou estado. Conta-se o registro; intencao sem registro nao conta.
-  const movimentos = [];
-  let movimentosSemData = 0;
-  try {
-    const txt = fs.readFileSync(path.join(PROJECT_ROOT, "research", "migracao", "propriedade.log.md"), "utf8");
-    for (const linha of txt.split("\n")) {
-      const c = linha.split("|").map((x) => x.trim());
-      if (c.length < 9 || !/^\d+$/.test(c[1])) continue; // linha completa: 2 bordas + 7 celulas
-      // Data ilegivel ("undefined", defeito do escritor) nao se descarta em silencio: sem
-      // data nao ha periodo, entao conta a parte, sempre — numero suspeito nunca vira
-      // omissao (AGENTS.md 2.4). A primeira medicao publicou 3 onde o log tinha 9.
-      if (!/^\d{4}-\d{2}-\d{2}$/.test(c[2])) { movimentosSemData += 1; continue; }
-      if (anterior && c[2] < anterior.data) continue; // datas civis comparam como texto
-      movimentos.push({ data: c[2], tipo: c[5] });
-    }
-  } catch { /* sem manifesto de propriedade: nada a contar */ }
-
-  // Atividade de lab: a ultima entrada datada do lab.log.md. Arquivo mexido sem entrada de
-  // historico nao conta — mudanca sem historico ja e defeito por outro protocolo.
-  const labs = lerLabs();
-  const ativos = labs.filter((l) => {
-    try {
-      const txt = fs.readFileSync(path.join(PROJECT_ROOT, l.arquivo.replace(/lab\.md$/, "lab.log.md")), "utf8");
-      const datas = [...txt.matchAll(/^\|\s*\d+\s*\|\s*(\d{4}-\d{2}-\d{2})\s*\|/gm)].map((x) => x[1]);
-      return datas.length > 0 && (!anterior || datas.at(-1) >= anterior.data);
-    } catch { return false; }
-  });
-
-  const pesquisaOPs = oportunidades.filter((o) => o.tipo === "pesquisa");
-  const abertas = pesquisaOPs.filter((o) => o.estado === "aberta");
-  const idades = abertas
-    .map((o) => (o.criado_em ? Math.round((agora - Date.parse(o.criado_em)) / DIA) : null))
-    .filter((x) => Number.isFinite(x));
-
-  return {
-    periodo: { inicio: anterior ? anterior.data : null, fim: hoje },
-    hipoteses_testadas: hipoteses.map((t) => ({ id: t.id, status: t.status })),
-    contestadas: contestadas.map((t) => ({ id: t.id, status: t.status })),
-    terminais_por_classe: Object.entries(porClasse).sort((a, b) => b[1] - a[1]).map(([classe, n]) => ({ classe, n })),
-    movimentos_epistemologicos: movimentos.length,
-    movimentos_sem_data: movimentosSemData,
-    labs_ativos: { n: ativos.length, total: labs.length, ids: ativos.map((l) => l.id) },
-    oportunidades_pesquisa: {
-      abertas: abertas.length,
-      aceitas: pesquisaOPs.filter((o) => o.estado === "aceita" || o.estado === "em_tarefa").length,
-      idade_mediana_dias: mediana(idades),
-    },
-    hipoteses_pulso_anterior: anterior ? anterior.hipoteses : null,
-  };
-}
-
-function medir(options = {}) {
-  const root = options.root || RAIZ_TAREFAS;
-  const agora = options.agora ? Date.parse(options.agora) : Date.now();
-  const tarefas = listTasks(root);
-  const porEstado = {};
-  for (const t of tarefas) porEstado[t.status] = (porEstado[t.status] || 0) + 1;
-
-  const falhas = [];
-  for (const t of tarefas.filter((x) => x.status === "falhou")) {
-    const ev = eventosDe(root, t.id).filter((e) => e.payload?.estado_destino === "falhou").at(-1);
-    falhas.push({
-      id: t.id,
-      lab: t.lab || null,
-      porCriterio: ev?.payload?.por_criterio_de_morte === "sim",
-      oportunidade: ev?.payload?.oportunidade || null,
-      motivo: ev?.payload?.motivo || "",
-    });
-  }
-  const porCriterio = falhas.filter((f) => f.porCriterio);
-  const maFormulacao = falhas.filter((f) => !f.porCriterio);
-
-  const labs = lerLabs();
-  const semObjeto = labs.filter((l) => {
-    try { return /Objeto nao declarado/.test(fs.readFileSync(path.join(PROJECT_ROOT, l.arquivo), "utf8")); }
-    catch { return false; }
-  });
-
-  // Falha absorvida: o lab registrou a tecnica descartada nomeando a tarefa. Falha que nao
-  // foi absorvida e conhecimento que o sistema pagou para obter e nao guardou.
-  const naoAbsorvidas = falhas.filter((f) => {
-    if (!f.lab) return false;
-    const lab = labs.find((l) => l.id === f.lab);
-    if (!lab) return true;
-    try { return !fs.readFileSync(path.join(PROJECT_ROOT, lab.arquivo), "utf8").includes(f.id); }
-    catch { return true; }
-  });
-
-  const oportunidades = [];
-  const dirOP = path.join(PROJECT_ROOT, "research", "oportunidades");
-  if (fs.existsSync(dirOP)) {
-    for (const a of listMarkdownFiles(dirOP)) {
-      if (a.endsWith(".log.md")) continue;
-      try {
-        const m = parseMarkdownFile(a).metadata || {};
-        if (m.tipo_documento === "investigacao.oportunidade") oportunidades.push({ id: String(m.id), estado: String(m.estado), tipo: String(m.tipo || ""), classe: m.classe_defeito ? String(m.classe_defeito) : null, destino: m.destino ? String(m.destino) : "tarefa", criado_em: m.criado_em ? String(m.criado_em) : null });
-      } catch { /* ignorado: validar.js ja reporta arquivo ilegivel */ }
-    }
-  }
-
-  const hoje = dataLocal();
-  const bloqueiosLista = [...bloqueios(PROJECT_ROOT)].map(([alvo, lista]) => ({ alvo, pareceres: lista.length }));
-  return {
-    data: hoje,
-    pulso: medirPulso(root, tarefas, oportunidades, agora, hoje, new Set(bloqueiosLista.map((b) => b.alvo))),
-    tarefas: { total: tarefas.length, porEstado },
-    falhas: {
-      total: falhas.length,
-      por_criterio: porCriterio.length,
-      ma_formulacao: maFormulacao.length,
-      nao_absorvidas_pelo_lab: naoAbsorvidas.map((f) => ({ id: f.id, lab: f.lab })),
-    },
-    // Transicao que era valida quando aconteceu e nao existe mais no `NEXT`. Nao e defeito
-    // da tarefa: e a regua tendo mudado depois. Vale medir porque acumular muitas significa
-    // que a maquina de estados esta girando mais rapido que o trabalho.
-    vazao: medirVazao(root, tarefas, agora),
-    transicoes_historicas: tarefas.reduce((n, t) => n + (t.transicoes_historicas || []).length, 0),
-    bloqueios: bloqueiosLista,
-    labs: { total: labs.length, abertos: labs.filter((l) => l.estado_lab === "aberta" || l.estado_lab === "em_curso").length, sem_objeto: semObjeto.length },
-    oportunidades: {
-      total: oportunidades.length,
-      abertas: oportunidades.filter((o) => o.estado === "aberta").length,
-      para_lab: oportunidades.filter((o) => o.destino === "lab" && o.estado !== "encerrada").length,
-      // Agregacao por CLASSE, e `nao_classificada` aparece explicito em vez de sumir. Fingir
-      // cobertura total sobre defeito encerrado antes do campo existir seria atribuir causa que
-      // ninguem observou.
-      por_classe: (() => {
-        const vivos = oportunidades.filter((o) => o.tipo === "defeito" && !["encerrada", "recusada"].includes(o.estado));
-        const m = {};
-        for (const o of vivos) { const k = o.classe || "nao_classificada"; m[k] = (m[k] || 0) + 1; }
-        return Object.entries(m).sort((a, b) => b[1] - a[1]).map(([classe, n]) => ({ classe, n }));
-      })(),
-    },
-  };
-}
-
-// Achado e o que vira acao. Cada um nomeia o limiar que cruzou e QUEM conserta — retrospectiva
-// que aponta problema sem dono produz relatorio, nao melhoria.
-function achados(m) {
-  const saida = [];
-  const f = m.falhas;
-  if (f.total >= LIMIARES.falhasSemNenhumaPorCriterio && f.por_criterio === 0) {
-    saida.push({
-      chave: "criterio-decorativo", tipo: "defeito", severidade: "alta", dono: "planejador e diretor",
-      texto: `${f.total} tarefas falharam e NENHUMA morreu pelo proprio criterio. O criterio de morte esta decorativo: se ele nunca dispara, nao esta medindo nada. Quem formula tarefa precisa escrever criterio que possa de fato ser atingido.`,
-    });
-  }
-  if (f.total && f.ma_formulacao / f.total >= LIMIARES.fracaoMaFormulacao) {
-    saida.push({
-      chave: "ma-formulacao", tipo: "defeito", severidade: "alta", dono: "quem formula a tarefa",
-      texto: `${f.ma_formulacao} de ${f.total} falhas nao chegaram a testar o que prometiam. Isso e defeito de formulacao, nao de execucao, e cada uma consumiu um ciclo de montagem, execucao e revisao antes de aparecer.`,
-    });
-  }
-  if (f.nao_absorvidas_pelo_lab.length) {
-    saida.push({
-      chave: "falha-nao-absorvida", tipo: "defeito", severidade: "media", dono: "diretor do lab",
-      texto: `${f.nao_absorvidas_pelo_lab.length} falha(s) nao foram absorvidas pelo lab: ${f.nao_absorvidas_pelo_lab.map((x) => `${x.id}->${x.lab}`).join(", ")}. Enquanto a tecnica nao entrar em 'Tecnicas descartadas', o proximo diretor pode repetir a tentativa — o sistema pagou pela informacao e nao guardou.`,
-    });
-  }
-  if (m.bloqueios.length >= LIMIARES.bloqueiosAbertos) {
-    saida.push({
-      chave: "bloqueios-abertos", tipo: "defeito", severidade: "alta", dono: "quem consegue produzir o artefato",
-      texto: `${m.bloqueios.length} entidade(s) com parecer bloqueante aberto: ${m.bloqueios.map((b) => b.alvo).join(", ")}. Trabalho a jusante segue se apoiando no que esta contestado.`,
-    });
-  }
-  if (m.labs.sem_objeto >= LIMIARES.labsSemObjeto) {
-    saida.push({
-      chave: "labs-sem-objeto", tipo: "registro", severidade: "media", dono: "diretor",
-      texto: `${m.labs.sem_objeto} de ${m.labs.total} labs sem objeto declarado. Lab sem objeto nao admite tarefa com escopo conferivel, e o diretor e quem formula na primeira passagem.`,
-    });
-  }
-  // Gargalo nao e "tarefa demorada": e trabalho parado no MESMO estado, que a fila enxerga e
-  // ninguem move. A distincao importa porque tarefa longa pode ser tarefa difícil, e tarefa
-  // parada e sempre defeito de fluxo — de formulacao, de autoridade ou de falta de ator.
-  const presas = (m.vazao?.paradas || []).filter((p) => p.horas >= LIMIARES.horasParadaViva);
-  if (presas.length >= LIMIARES.tarefasParadas) {
-    const g = m.vazao?.gargalo;
-    saida.push({
-      chave: "fila-parada", tipo: "defeito", severidade: "alta", dono: "quem cria a tarefa: planejador ou diretor",
-      texto: `${presas.length} tarefa(s) viva(s) paradas ha mais de ${LIMIARES.horasParadaViva}h no mesmo estado: ${presas.slice(0, 6).map((p) => `${p.id} em '${p.estado}' ha ${p.horas}h`).join(", ")}. O estado que mais acumula espera e '${g?.estado}' com ${g?.horas}h somadas em ${g?.passagens} passagens. Tarefa parada nao e tarefa dificil: e fila que nao anda, e a causa esta em quem formulou ou em falta de ator com autoridade.`,
-    });
-  }
-  if (m.oportunidades.para_lab) {
-    saida.push({
-      chave: "op-para-lab", tipo: "registro", severidade: "baixa", dono: "curador",
-      texto: `${m.oportunidades.para_lab} oportunidade(s) marcada(s) para virar lab e ainda sem lab.`,
-    });
-  }
-  // Regra do vazio (pulso-da-pesquisa.md §3): dois pulsos consecutivos MEDIDOS com zero
-  // hipotese testada tem consequencia automatica na ordem do planejador, e o achado e o que
-  // a declara em vigor. Um zero so, ou zero contra anterior nao-medido, nao dispara.
-  const p = m.pulso;
-  if (p && p.hipoteses_testadas.length === 0 && p.hipoteses_pulso_anterior === 0) {
-    saida.push({
-      chave: "regra-do-vazio", tipo: "defeito", severidade: "alta", dono: "planejador",
-      texto: `Dois pulsos consecutivos com ZERO hipotese testada (ate ${p.periodo.fim}). A regra do vazio esta EM VIGOR: oportunidade de pesquisa com artefato pronto passa a frente de defeito de rastreabilidade na ordem de escolha, ate um pulso registrar ao menos uma hipotese testada (planejador.md secao 4). O rito esta andando e a ciencia nao.`,
-    });
-  }
-  if (p && p.hipoteses_testadas.length === 0 && p.oportunidades_pesquisa.abertas === 0) {
-    saida.push({
-      chave: "funil-de-pesquisa-seco", tipo: "defeito", severidade: "alta", dono: "curador e diretor",
-      texto: `Zero hipoteses testadas no periodo E zero oportunidades de pesquisa abertas na fila. Nao ha o que o planejador aceite para reverter o quadro: o funil de ideias secou, que o protocolo pulso-da-pesquisa.md secao 3 registra como o achado pior que o vazio simples.`,
-    });
-  }
-  return saida;
-}
-
-// A retrospectiva media e escrevia prosa numa projecao — e projecao nao e fila. O achado
-// ficava correto e parado: ninguem o consumia, porque o unico caminho que vira trabalho e a
-// fila de oportunidades. Em 12/ago a fila estava com ZERO abertas enquanto a retrospectiva
-// apontava tres pareceres bloqueantes e 17 labs sem objeto.
-//
-// `--emitir` fecha esse laco. A execucao deixa de ser a unica fonte de oportunidade, que era
-// a fragilidade estrutural: com a execucao parada, o sistema nao gerava mais trabalho.
-//
-// Dedup por CHAVE, nao por titulo: o titulo carrega numeros que mudam a cada rodada, e
-// deduplicar por ele criaria uma OP nova toda vez que o contador mexesse.
-const MARCA = "retrospectiva:";
-const EMITEM = new Set(["alta", "media"]);
-
-function emitir(achadosLista, data) {
-  const vivas = listOpportunities().filter(({ metadata }) => metadata.estado !== "encerrada" && metadata.estado !== "recusada");
-  const jaAberta = new Set(vivas.map(({ metadata }) => {
-    const m = String(metadata.origem || "").match(/retrospectiva:([a-z-]+)/);
-    return m ? m[1] : null;
-  }).filter(Boolean));
-
-  const criadas = [], ignoradas = [];
-  for (const achado of achadosLista) {
-    if (!EMITEM.has(achado.severidade)) { ignoradas.push({ chave: achado.chave, motivo: `severidade ${achado.severidade}` }); continue; }
-    if (jaAberta.has(achado.chave)) { ignoradas.push({ chave: achado.chave, motivo: "ja ha oportunidade viva com esta chave" }); continue; }
-    const titulo = achado.texto.split(".")[0].trim().slice(0, 110);
-    const r = createOpportunity({
-      titulo, tipo: achado.tipo || "defeito", data,
-      origem: `${MARCA}${achado.chave} (${data})`,
-      secoes: {
-        oportunidade: achado.texto,
-        porque: `Limiar cruzado na retrospectiva de ${data}. Dono nomeado pela medicao: ${achado.dono}.`,
-        custo: "Nao estimado pela retrospectiva: ela mede, nao dimensiona. Quem triar estima.",
-        duplicata: `Deduplicado por chave \`${achado.chave}\` contra oportunidades nao encerradas. Nenhuma viva com esta chave no momento da emissao.`,
-      },
-      motivoHistorico: `limiar '${achado.chave}' cruzado na retrospectiva de ${data}: o achado precisava virar fila, e projecao nao e fila`,
-    });
-    criadas.push({ chave: achado.chave, id: r.id });
-  }
-  return { criadas, ignoradas };
-}
-
-function renderizar(m, a) {
-  const l = [
-    "---",
-    `id: RETRO-${m.data}`,
-    "tipo_documento: avaliacao.retrospectiva",
-    "estado_documental: final",
-    "autoria: Guilherme Farias Lima",
-    `criado_em: ${m.data}`,
-    `atualizado_em: ${m.data}`,
-    "---",
-    "",
-    `# Retrospectiva do fluxo — ${m.data}`,
-    "",
-    "> GERADO por `research/ferramentas/retrospectiva.js`. Mede o fluxo e, na seção",
-    "> `## Pulso da pesquisa`, o fim que o fluxo serve.",
-    "",
-    "## Pulso da pesquisa",
-    "",
-    "> Par da retrospectiva (`research/governanca/protocolos/pulso-da-pesquisa.md`): mede a",
-    "> **pesquisa**, não o fluxo. Resultado negativo conta como progresso; o que se acusa aqui",
-    "> é hipótese **não testada**, nunca hipótese que caiu.",
-    "",
-    `- período: ${m.pulso.periodo.inicio ? `de **${m.pulso.periodo.inicio}** (pulso anterior)` : "**toda a história** (primeiro pulso)"} até **${m.pulso.periodo.fim}**`,
-    `- **hipóteses testadas: ${m.pulso.hipoteses_testadas.length}**${m.pulso.hipoteses_testadas.length ? ` — ${m.pulso.hipoteses_testadas.map((h) => `${h.id} (\`${h.status}\`)`).join(", ")}` : ""} — fonte: eventos das tarefas de classe \`pesquisa\` terminais que responderam à própria pergunta (\`falhou\` só conta pelo critério de morte; parecer bloqueante aberto não conta)`,
-    ...(m.pulso.contestadas.length
-      ? [`- contestadas, fora da conta: ${m.pulso.contestadas.map((h) => `${h.id} (\`${h.status}\`, bloqueante aberto)`).join(", ")} — resposta em disputa não é resposta`]
-      : []),
-    `- tarefas terminais no período, por classe: ${m.pulso.terminais_por_classe.map((c) => `\`${c.classe}\` ${c.n}`).join(", ") || "_nenhuma_"} — fonte: campo \`classe\` de \`tarefa.md\``,
-    `- movimentos de fase/estado epistemológico: **${m.pulso.movimentos_epistemologicos}** lote(s) no período${m.pulso.movimentos_sem_data ? ` + **${m.pulso.movimentos_sem_data}** com data ilegível no log, contados à parte por não terem período` : ""} — fonte: \`research/migracao/propriedade.log.md\``,
-    `- labs com atividade registrada: **${m.pulso.labs_ativos.n}** de ${m.pulso.labs_ativos.total}${m.pulso.labs_ativos.n ? ` — ${m.pulso.labs_ativos.ids.join(", ")}` : ""} — fonte: última entrada datada de cada \`lab.log.md\``,
-    `- oportunidades de pesquisa: abertas **${m.pulso.oportunidades_pesquisa.abertas}**${m.pulso.oportunidades_pesquisa.idade_mediana_dias != null ? ` (idade mediana ${m.pulso.oportunidades_pesquisa.idade_mediana_dias} dia(s))` : ""}, aceitas/em tarefa ${m.pulso.oportunidades_pesquisa.aceitas} — fonte: front matter em \`research/oportunidades/\``,
-    "",
-    `<!-- pulso hipoteses_testadas=${m.pulso.hipoteses_testadas.length} periodo=${m.pulso.periodo.inicio || "inicio"}..${m.pulso.periodo.fim} -->`,
-    "",
-    "## Tarefas",
-    "",
-    `- total: **${m.tarefas.total}**`,
-    ...Object.entries(m.tarefas.porEstado).sort().map(([k, v]) => `- \`${k}\`: ${v}`),
-    "",
-    "## Falhas — e a distinção que importa",
-    "",
-    `| | |`, `|---|--:|`,
-    `| falhas totais | ${m.falhas.total} |`,
-    `| **morreram pelo próprio critério** (resultado) | **${m.falhas.por_criterio}** |`,
-    `| morreram sem chegar a testar (formulação) | ${m.falhas.ma_formulacao} |`,
-    `| não absorvidas pelo lab | ${m.falhas.nao_absorvidas_pelo_lab.length} |`,
-    "",
-    "## Labs e fila",
-    "",
-    `- labs: ${m.labs.total}, abertos ${m.labs.abertos}, sem objeto **${m.labs.sem_objeto}**`,
-    `- oportunidades: ${m.oportunidades.total}, abertas ${m.oportunidades.abertas}, marcadas para lab ${m.oportunidades.para_lab}`,
-    `- pareceres bloqueantes: **${m.bloqueios.length}**`,
-    `- transições históricas (válidas quando ocorreram, fora do \`NEXT\` atual): ${m.transicoes_historicas}`,
-    "",
-    ...(m.oportunidades.por_classe && m.oportunidades.por_classe.length
-      ? ["## Defeitos vivos, por classe",
-         "",
-         "> Agrega **causa**, não contagem. Nasceu de uma revisão adversarial que mediu os achados",
-         "> de uma sessão e mostrou que não eram N problemas — eram poucas formas repetidas.",
-         "> Defeito encerrado antes de o campo existir aparece como `nao_classificada`, e não como",
-         "> coberto: classificá-lo hoje seria atribuir causa que ninguém observou.",
-         "",
-         "| classe | vivos |",
-         "|---|--:|",
-         ...m.oportunidades.por_classe.map((c) => `| \`${c.classe}\` | ${c.n} |`),
-         ""]
-      : []),
-    "## Vazão — o fluxo está andando?",
-    "",
-    "> Reconstruída da cadeia de eventos: cada transição carrega `at`, então o tempo em cada",
-    "> estado é a diferença entre transições consecutivas. Espera acumulada mede **gargalo**;",
-    "> parada agora mede **o que está preso**. São perguntas diferentes.",
-    "",
-    `- concluídas: **${m.vazao.concluidas.total}**, mediana de **${m.vazao.concluidas.mediana_horas ?? "—"}h** e **${m.vazao.concluidas.mediana_eventos ?? "—"}** transições da criação ao fim`,
-    `- gargalo: **\`${m.vazao.gargalo?.estado ?? "—"}\`** com ${m.vazao.gargalo?.horas ?? 0}h somadas em ${m.vazao.gargalo?.passagens ?? 0} passagens`,
-    `- viva parada há mais tempo: ${m.vazao.parada_mais_antiga ? `**${m.vazao.parada_mais_antiga.id}** em \`${m.vazao.parada_mais_antiga.estado}\` há ${m.vazao.parada_mais_antiga.horas}h` : "_nenhuma_"}`,
-    "",
-    "| estado | espera acumulada | passagens | média |",
-    "|---|--:|--:|--:|",
-    ...m.vazao.espera_por_estado.map((e) => `| \`${e.estado}\` | ${e.horas}h | ${e.passagens} | ${e.media_horas}h |`),
-    "",
-    "## Achados",
-    "",
-  ];
-  if (!a.length) l.push("Nenhum limiar cruzado nesta rodada. Isso não é atestado de saúde: os limiares cobrem o que se sabia medir.", "");
-  for (const x of a) l.push(`### ${x.severidade} — dono: ${x.dono}`, "", x.texto, "");
-  return l.join("\n");
-}
-
-function main(argv) {
-  const o = {};
-  for (let i = 0; i < argv.length; i += 1) {
-    if (!argv[i].startsWith("--")) continue;
-    o[argv[i].slice(2)] = argv[i + 1] && !argv[i + 1].startsWith("--") ? argv[(i += 1)] : "true";
-  }
-  const m = medir({ root: o.root });
-  const a = achados(m);
-  if (o.json === "true") { process.stdout.write(`${JSON.stringify({ ...m, achados: a }, null, 2)}\n`); return 0; }
-  const destino = path.join(PROJECT_ROOT, "research", "projecoes", `retrospectiva-${m.data}.md`);
-  fs.mkdirSync(path.dirname(destino), { recursive: true });
-  fs.writeFileSync(destino, renderizar(m, a), "utf8");
-  console.log(`gerado: ${path.relative(PROJECT_ROOT, destino).split(path.sep).join("/")}`);
-  a.forEach((x) => console.log(`[${x.severidade}] ${x.dono}: ${x.texto.split(".")[0]}.`));
-  console.log(`${a.length} achado(s)`);
-  if (o.emitir === "true") {
-    const r = emitir(a, m.data);
-    r.criadas.forEach((c) => console.log(`emitida ${c.id} para '${c.chave}'`));
-    r.ignoradas.forEach((c) => console.log(`nao emitida '${c.chave}': ${c.motivo}`));
-    console.log(`${r.criadas.length} oportunidade(s) emitida(s). Rode 'oportunidades.js fila' para regenerar a projecao.`);
-  }
-  return 0;
-}
-
-if (require.main === module) {
-  try { process.exitCode = main(process.argv.slice(2)); }
-  catch (e) { console.error(`[RETROSPECTIVA] ${e.message}`); process.exitCode = 1; }
-}
-
-module.exports = { LIMIARES, achados, emitir, medir, medirPulso, medirVazao, regraDoVazio, renderizar, ultimosPulsos };
-
-## research/ferramentas/planejar.js
-
-#!/usr/bin/env node
-// research-meta
-// id: research.ferramentas.planejar
-// tipo_documento: evidencia.codigo
-// estado_documental: ativo
-// autoria: Guilherme Farias Lima
-// criado_em: 2026-08-12
-// atualizado_em: 2026-08-12
-"use strict";
-
-// Converte oportunidade em tarefa. E a peca que faltava para o ciclo fechar sozinho: antes
-// de DEC-004 quem criava tarefa era o dono, e isso fazia dele dependencia — as 15 tarefas
-// acabariam e o sistema pararia.
-//
-// As tres restricoes abaixo nao sao configuracao. Sao o que separa autonomia de fila
-// entupida, e por isso vivem no codigo e nao na norma:
-//
-//   TETO        so cria quando ha vaga. Fila que so cresce e indistinguivel de sistema
-//               quebrado, e o custo aparece tres etapas depois, ja pago.
-//   MORTE       toda tarefa declara a medicao que a faz falhar. Sem isso o sistema roda
-//               para sempre sem concluir nada — a falha exata do loop legado.
-//   SEM PROMOVER  o planejador cria investigacao e conserto. Promocao passa pela barra de
-//               AGENTS.md secao 2.5, e quem a atravessa e o revisor-integrador.
-
-const fs = require("node:fs");
-const path = require("node:path");
-const { createTask, listTasks } = require("./tarefas");
-const { dataLocal, listMarkdownFiles, parseMarkdownFile } = require("./metadata");
-const { appendHistory } = require("./historico");
-
-const PROJECT_ROOT = path.resolve(__dirname, "..", "..");
-const OPORTUNIDADES = path.join(PROJECT_ROOT, "research", "oportunidades");
-const RAIZ_TAREFAS = path.join("research", "tarefas");
-
-// Teto da fila: tarefas vivas, isto e, nao concluidas nem canceladas nem falhadas.
-const TETO_PADRAO = 12;
-// Cota por classe. O teto sozinho nao bastou: em 12/ago as 10 tarefas vivas eram TODAS de
-// migracao de linhagem — o legado consumiu a fila inteira e o planejador ficou sem vaga, com
-// a fila de oportunidades cheia. Teto compartilhado faz um tipo de trabalho matar o outro
-// por ocupacao, sem ninguem decidir isso.
-//
-// A cota nao limita quem cria migracao; limita quanto da fila a migracao pode ESCONDER do
-// planejador. Migracao acima da cota nao conta como vaga ocupada para efeito de planejamento.
-const COTA_MIGRACAO = 4;
-const VIVAS = new Set(["criada", "contexto_pendente", "montando_contexto", "contexto_pronto", "reivindicada", "executando", "resultado_entregue", "em_revisao"]);
-
-// Ordem de escolha, por custo de deixar parado — nao por interesse. Espelha a secao 4 do
-// papel; mudar aqui sem mudar la deixa a norma mentindo sobre o comportamento.
-const PRIORIDADE_TIPO = { defeito: 0, pesquisa: 1, registro: 2 };
-
-// A secao 4 do papel enumera CINCO classes; este arquivo ordenava por tres, e a aproximacao
-// tinha consequencia medida. Em 2026-08-15, com o pulso em zero, a triagem encheu as vagas
-// com defeitos enquanto 5 oportunidades de pesquisa COM ARTEFATO PRONTO ficavam atras de 11
-// defeitos de rastreabilidade (OP-091). `PRIORIDADE_TIPO` fica exportada por compatibilidade
-// e para o teste que compara norma e codigo, mas quem ordena agora e `classeDeTriagem`.
-const CLASSE = {
-  DEFEITO_BLOQUEIA: 1,
-  DEFEITO_RASTREABILIDADE: 2,
-  PESQUISA_COM_ARTEFATO: 3,
-  PESQUISA_SEM_ARTEFATO: 4,
-  REGISTRO: 5,
-};
-
-// "Defeito que bloqueia" e, nas palavras do papel, "parecer critico aberto contra entidade".
-// Isso e mecanico: a oportunidade nomeia entidade que esta no mapa de bloqueios. Classificar
-// por `classe_defeito` seria adivinhar — aquela taxonomia descreve o TIPO do defeito, nao se
-// ha trabalho a jusante se apoiando no que esta contestado.
-//
-// A busca cobre TITULO + OPORTUNIDADE, e nao o documento todo. A primeira versao varria
-// tambem `porque`, `custo` e `morte`, e ali entidade aparece como PRECEDENTE, nao como alvo:
-// revisao adversarial de 2026-08-16 mediu `OP-109` e `OP-112` subindo ao topo absoluto da
-// fila porque a secao `Custo estimado` de cada uma cita `T-033` como exemplo de boa pratica
-// ("no formato que T-033 ja usa"). Nenhuma das duas e sobre T-033.
-//
-// Titulo e `## Oportunidade` sao onde mora a afirmacao FALSEAVEL — o que a oportunidade
-// declara ser o defeito. Precedente citado no custo nao torna o defeito bloqueante.
-const RX_ENTIDADE = /\b([CTRF]-\d{2,3})\b/g;
-
-// "Artefato pronto" (classe 3) contra "sem artefato" (classe 4) NAO e decidivel por maquina
-// aqui, e a primeira versao fingiu que era. Ela usava "cita caminho que resolve em disco" e
-// declarava, no proprio comentario, que erraria "para o lado de promover pesquisa". A revisao
-// adversarial de 2026-08-16 mediu que erra nos DOIS sentidos, na fila real:
-//
-//   OP-060  promovida a classe 3 citando `research/tarefas/T-034/outbox/propostas.md` — que e
-//           a PROVENIENCIA da oportunidade, de onde a ideia veio, e nao dado para a pergunta;
-//   OP-076  rebaixada a classe 4 tendo os 4 artefatos prontos e existentes, porque os cita
-//           pelo nome (`prova_composicao_j_2u_v1.md`) sem prefixo de diretorio, e o padrao
-//           exigia uma barra.
-//
-// Ajustar o padrao seria afinar um instrumento que mede a coisa errada: presenca de string
-// nao e existencia de dado. A distincao passou a ser DECLARADA — `artefato: pronto|ausente`
-// no front matter, como `papel_alvo` resolveu o roteamento em OP-028 — e, sem declaracao,
-// pesquisa conta como classe 3.
-//
-// Esse default e escolha, e ela esta do lado do que a regra do vazio existe para fazer:
-// quando a ciencia parou, o custo de promover pesquisa que ainda precisa produzir dado e
-// menor que o de deixar pesquisa pronta atras de defeito de rastreabilidade. Quem quiser a
-// classe 4 declara.
-const ARTEFATO = new Set(["pronto", "ausente"]);
-
-// Entidade se procura onde o defeito e AFIRMADO. Ver o comentario de RX_ENTIDADE.
-const textoDeAfirmacao = (op) => [op.titulo, op.oportunidade].filter(Boolean).join("\n");
-
-function classeDeTriagem(op, bloqueados) {
-  if (op.tipo === "registro") return CLASSE.REGISTRO;
-  if (op.tipo === "pesquisa") {
-    return ARTEFATO.has(op.artefato) && op.artefato === "ausente"
-      ? CLASSE.PESQUISA_SEM_ARTEFATO
-      : CLASSE.PESQUISA_COM_ARTEFATO;
-  }
-  const entidades = [...new Set([...textoDeAfirmacao(op).matchAll(RX_ENTIDADE)].map((m) => m[1]))];
-  return entidades.some((e) => bloqueados.has(e)) ? CLASSE.DEFEITO_BLOQUEIA : CLASSE.DEFEITO_RASTREABILIDADE;
-}
-
-// A regra do vazio troca 2 e 3, e SO essas duas. A classe 1 continua primeiro, e a frase e do
-// proprio protocolo: "pesquisa sobre base contestada nao e pesquisa valida".
-function ordemEfetiva(classe, vazioEmVigor) {
-  if (!vazioEmVigor) return classe;
-  if (classe === CLASSE.DEFEITO_RASTREABILIDADE) return CLASSE.PESQUISA_COM_ARTEFATO;
-  if (classe === CLASSE.PESQUISA_COM_ARTEFATO) return CLASSE.DEFEITO_RASTREABILIDADE;
-  return classe;
-}
-
-// Traducao da ordem de triagem para a prioridade de ATENDIMENTO da tarefa. Sao escalas
-// diferentes: a de cima decide o que vira tarefa, esta decide quando a tarefa e servida.
-// Espalhadas na faixa 0-9 de proposito, para caber o que o diretor coloca entre elas.
-const PRIORIDADE_TAREFA = { defeito: 1, pesquisa: 3, registro: 6 };
-
-// Classe da tarefa. Tarefa criada depois da guarda de classe declara a sua; tarefa anterior
-// nao tem o campo, e cai num fallback NOMEADO em vez de virar `pesquisa` por omissao —
-// classificar 10 tarefas de migracao como pesquisa zeraria a cota silenciosamente.
-function classeDe(tarefa) {
-  if (tarefa.classe) return tarefa.classe;
-  return /^migrar\b/i.test(String(tarefa.titulo || "").trim()) ? "migracao" : "pesquisa";
-}
-
-function secao(corpo, titulo) {
-  const re = new RegExp(`^##\\s+${titulo}\\s*$([\\s\\S]*?)(?=^##\\s|\\Z)`, "m");
-  const m = corpo.match(re);
-  return m ? m[1].replace(/<!--[\s\S]*?-->/g, "").trim() : null;
-}
-
-function lerOportunidades() {
-  const saida = [];
-  if (!fs.existsSync(OPORTUNIDADES)) return saida;
-  for (const arquivo of listMarkdownFiles(OPORTUNIDADES)) {
-    if (arquivo.endsWith(".log.md")) continue;
-    let parsed;
-    try { parsed = parseMarkdownFile(arquivo); } catch { continue; }
-    const meta = parsed.metadata || {};
-    if (meta.tipo_documento !== "investigacao.oportunidade") continue;
-    saida.push({
-      id: String(meta.id),
-      tipo: String(meta.tipo),
-      estado: String(meta.estado),
-      destino: meta.destino ? String(meta.destino) : "tarefa",
-      titulo: (parsed.body.match(/^#\s+\S+\s+—\s+(.+)$/m) || [])[1] || String(meta.id),
-      oportunidade: secao(parsed.body, "Oportunidade"),
-      porque: secao(parsed.body, "Por que vale"),
-      custo: secao(parsed.body, "Custo estimado"),
-      morte: secao(parsed.body, "Crit[ée]rio de morte"),
-      // `papel_alvo` e a chave que `oportunidades.js` grava. Ate 2026-08-16 esta linha lia
-      // `meta.papel`, que nenhuma oportunidade tem: as 60 declaracoes nunca rotearam e toda
-      // tarefa do planejador nascia `agente-cientifico`. Medido em T-057 (OP-135).
-      papel: meta.papel_alvo ? String(meta.papel_alvo) : meta.papel ? String(meta.papel) : null,
-      // `pronto` | `ausente`, opcional. Ausencia nao e erro: significa "nao declarado", e a
-      // triagem trata pesquisa nao declarada como classe 3.
-      artefato: meta.artefato ? String(meta.artefato) : null,
-      caminho: path.relative(PROJECT_ROOT, arquivo).split(path.sep).join("/"),
-    });
-  }
-  return saida;
-}
-
-// As cinco perguntas da secao 2 do papel, na parte que da para conferir por maquina. As que
-// exigem juizo — duplicata semantica, cabe num ciclo — ficam para o agente que ocupa o papel;
-// esta funcao so garante que ele nao consiga pular as verificaveis.
-function triar(op, tarefas) {
-  const recusas = [];
-  if (op.estado !== "aberta" && op.estado !== "aceita") recusas.push(`estado '${op.estado}' nao e candidato`);
-  // Marcada para virar lab: nao cabe numa tarefa, entao o planejador a recusaria de qualquer
-  // forma — mas em silencio, e ela ficaria parada. Nomear a recusa e o que a encaminha ao
-  // curador, que e quem decide se ela vira frente propria.
-  if (op.destino === "lab") recusas.push("destino 'lab': cabe ao curador, nao ao planejador");
-  if (!op.oportunidade) recusas.push("sem secao 'Oportunidade' preenchida");
-  // Vale para TODO tipo, e nao so para pesquisa. Enquanto a triagem exigia apenas de
-  // `pesquisa`, uma oportunidade de defeito passava aqui e era recusada logo depois por
-  // `criar`, que exige de todas: a candidata aparecia elegivel e nunca virava tarefa. O lado
-  // certo da discordancia e o de `criar` — o papel do planejador lista "criar tarefa sem
-  // criterio de morte" entre os nunca, sem ressalva por tipo.
-  if (!op.morte) recusas.push("sem criterio de morte declarado (obrigatorio em todo tipo)");
-  const jaTem = tarefas.find((t) => new RegExp(`\\b${op.id}\\b`).test(String(t.titulo || "")));
-  if (jaTem) recusas.push(`ja existe tarefa para ${op.id}: ${jaTem.id}`);
-  return recusas;
-}
-
-function planejar(options = {}) {
-  const root = options.root || RAIZ_TAREFAS;
-  const teto = Number.isFinite(options.teto) ? options.teto : TETO_PADRAO;
-  const ator = String(options.ator || "").trim();
-  if (!ator) throw new Error("--ator obrigatorio: quem planeja nao executa, e o fluxo confere.");
-
-  const tarefas = listTasks(root);
-  const vivas = tarefas.filter((t) => VIVAS.has(t.status));
-  const migracaoViva = vivas.filter((t) => classeDe(t) === "migracao");
-  const cota = Number.isFinite(options.cotaMigracao) ? options.cotaMigracao : COTA_MIGRACAO;
-  // Migracao excedente nao ocupa vaga de planejamento. Ela continua na fila e continua sendo
-  // executada — o que ela deixa de fazer e bloquear a criacao de trabalho de pesquisa.
-  const excedenteMigracao = Math.max(0, migracaoViva.length - cota);
-  const ocupadas = vivas.length - excedenteMigracao;
-  const vagas = teto - ocupadas;
-  const oportunidades = lerOportunidades();
-
-  const candidatas = [];
-  const recusadas = [];
-  for (const op of oportunidades) {
-    const recusas = triar(op, tarefas);
-    if (recusas.length) { recusadas.push({ id: op.id, motivos: recusas }); continue; }
-    candidatas.push(op);
-  }
-  // `require` tardio: `despertar.js` ja importa este modulo, e `retrospectiva.js` importa
-  // aquele — carregar no topo fecharia o ciclo.
-  const { regraDoVazio } = require("./retrospectiva.js");
-  const { bloqueios } = require("./revisao-critica.js");
-  const vazio = regraDoVazio();
-  const bloqueados = new Set(bloqueios(PROJECT_ROOT).keys());
-
-  for (const op of candidatas) op.classe_triagem = classeDeTriagem(op, bloqueados);
-  candidatas.sort((a, b) => ordemEfetiva(a.classe_triagem, vazio.emVigor) - ordemEfetiva(b.classe_triagem, vazio.emVigor)
-    || a.id.localeCompare(b.id));
-
-  return { vagas, teto, vivas: vivas.length, cota_migracao: cota, migracao_viva: migracaoViva.length, excedente_migracao: excedenteMigracao, regra_do_vazio: vazio, candidatas, recusadas };
-}
-
-// A criacao e um ato separado da triagem, e de proposito: `planejar` inspeciona sem mexer,
-// `criar` mexe. Selecionar e agir sao coisas diferentes em todo este fluxo.
-async function criar(op, options) {
-  const root = options.root || RAIZ_TAREFAS;
-  const morte = op.morte || options.morte;
-  if (!String(morte || "").trim()) {
-    throw new Error(`${op.id}: criterio de morte obrigatorio. Sem a medicao que faz a tarefa falhar, ela nunca termina.`);
-  }
-  const instrucoes = [
-    `Oportunidade de origem: ${op.caminho} (${op.id}).`,
-    op.porque ? `Por que vale: ${op.porque.split(/\r?\n/)[0]}` : null,
-    op.custo ? `Custo estimado pela oportunidade: ${op.custo.split(/\r?\n/)[0]}` : null,
-    "NAO promover claim, nao classificar e nao escrever em obsidian/: a barra de promocao e AGENTS.md secao 2.5 e quem a atravessa e o revisor-integrador.",
-    `CRITERIO DE MORTE: ${String(morte).split(/\r?\n/).join(" ")}`,
-    "Criterio de aceitacao: a entrega declara o que mediu, o que nao mediu, e o limite do que afirma.",
-  ].filter(Boolean).join(" ");
-
-  const r = await createTask(root, {
-    title: op.titulo.slice(0, 120),
-    // O papel era fixo em agente-cientifico, e isso produzia tarefa mal-endereçada: uma
-    // oportunidade cujo conserto e "o diretor formula o objeto de 16 labs" nao e trabalho de
-    // executor, e quem a pegasse bloquearia por falta de autoridade — mais uma rodada
-    // queimada pelo mesmo motivo de OP-017. A oportunidade pode declarar `papel:`.
-    role: options.papel || op.papel || "agente-cientifico",
-    objective: (op.oportunidade || op.titulo).split(/\r?\n/).join(" ").slice(0, 400),
-    instructions: instrucoes,
-    // O criterio ja vai no texto das instrucoes; aqui vai tambem como CAMPO, porque e assim
-    // que a guarda de createTask e a retrospectiva o leem sem parsear prosa.
-    morte: String(morte).split(/\r?\n/).join(" "),
-    classe: "pesquisa",
-    prioridade: options.prioridade !== undefined ? options.prioridade : PRIORIDADE_TAREFA[op.tipo],
-  });
-  // Marcar a origem e o que fecha o laco. Sem isto a OP continua `aberta`, volta a ser
-  // candidata na rodada seguinte, e o planejador recria a mesma tarefa indefinidamente — a
-  // guarda de duplicata por titulo so atenua, e depende de o titulo casar.
-  marcarEmTarefa(op, r.state?.id || r.id);
-  return { tarefa: r.state?.id || r.id, oportunidade: op.id };
-}
-
-function marcarEmTarefa(op, tarefaId) {
-  const arquivo = path.join(PROJECT_ROOT, op.caminho);
-  let texto = fs.readFileSync(arquivo, "utf8");
-  texto = texto.replace(/^estado: .*$/m, "estado: em_tarefa");
-  texto = texto.replace(/^atualizado_em: .*$/m, `atualizado_em: ${dataLocal()}`);
-  const i = texto.search(/^## Decis[aã]o\s*$/m);
-  const decisao = `\n**Aceita pelo planejador em ${dataLocal()}.** Encaminhada para \`${tarefaId}\`.\n`;
-  texto = i === -1 ? `${texto.replace(/\s*$/, "")}\n\n## Decisão\n${decisao}` : texto.slice(0, texto.indexOf("\n", i) + 1) + decisao;
-  fs.writeFileSync(arquivo, texto, "utf8");
-  try {
-    appendHistory(arquivo, {
-      motivo: `aceita pelo planejador e encaminhada para ${tarefaId}; sem esta marca a oportunidade voltaria a ser candidata na proxima rodada`,
-      // `tipo` faltava, e `appendHistory` nao tem padrao: gravava `tipo_mudanca: undefined`,
-      // que o validador recusa. So apareceu quando o planejador criou tarefa pela primeira
-      // vez de verdade — ate entao este caminho nunca tinha rodado.
-      tipo: "reclassificacao",
-      papel: "planejador", origem: "planejar.js", data: dataLocal(), root: PROJECT_ROOT,
-    });
-  } catch { /* historico ausente nao deve derrubar a criacao da tarefa */ }
-}
-
-async function main(argv) {
-  const flags = {};
-  for (let i = 0; i < argv.length; i += 1) {
-    if (!argv[i].startsWith("--")) continue;
-    flags[argv[i].slice(2)] = argv[i + 1] && !argv[i + 1].startsWith("--") ? argv[(i += 1)] : "true";
-  }
-  const plano = planejar({ root: flags.root, ator: flags.ator, teto: flags.teto ? Number(flags.teto) : undefined });
-
-  if (flags.criar !== "true") {
-    process.stdout.write(`${JSON.stringify({ data: dataLocal(), ...plano, candidatas: plano.candidatas.map((c) => ({ id: c.id, tipo: c.tipo, titulo: c.titulo })) }, null, 2)}\n`);
-    return 0;
-  }
-  if (plano.vagas <= 0) {
-    console.log(`fila cheia: ${plano.vivas}/${plano.teto} tarefas vivas. Nada criado — teto existe para isso.`);
-    return 0;
-  }
-  const criadas = [];
-  for (const op of plano.candidatas.slice(0, plano.vagas)) {
-    try { criadas.push(await criar(op, { root: flags.root })); }
-    catch (e) { console.log(`[recusada] ${e.message}`); }
-  }
-  console.log(criadas.length ? criadas.map((c) => `${c.tarefa} <- ${c.oportunidade}`).join("\n") : "nenhuma candidata elegivel");
-  console.log(`${plano.vivas} vivas antes, ${plano.vagas} vaga(s), ${plano.recusadas.length} oportunidade(s) recusada(s) na triagem`);
-  return 0;
-}
-
-if (require.main === module) {
-  main(process.argv.slice(2))
-    .then((c) => { process.exitCode = c; })
-    .catch((e) => { console.error(`[PLANEJAR] ${e.message}`); process.exitCode = 1; });
-}
-
-module.exports = { CLASSE, PRIORIDADE_TAREFA, PRIORIDADE_TIPO, TETO_PADRAO, classeDeTriagem, criar, lerOportunidades, ordemEfetiva, planejar, triar };
-
-## research/ferramentas/tarefas.js
-
-#!/usr/bin/env node
-// research-meta
-// id: research.ferramentas.tarefas
-// tipo_documento: evidencia.codigo
-// estado_documental: ativo
-// autoria: Guilherme Farias Lima
-// criado_em: 2026-08-04
-// atualizado_em: 2026-08-04
-"use strict";
-
-const crypto = require("node:crypto");
-const fs = require("node:fs");
-const path = require("node:path");
-const { parseMarkdownFile } = require("./metadata.js");
-const { acquireLease, isExpired, readLease, releaseLease } = require("./lease.js");
-// Carregado sob demanda: `propor.js` requer `tarefas.js`, e o ciclo quebraria no topo.
-const propostasPendentes = (dir) => require("./propor.js").propostasPendentes(dir);
-
-const TASK_ID = /^T-\d{3,}$/;
-// `em_conformidade` separa os dois eixos de julgamento, que sao independentes: o critico
-// julga MERITO (a evidencia sustenta a conclusao?) e o integrador julga RITO (a entrega
-// cumpriu o processo?). Entrega impecavel no rito pode nao sustentar a propria conclusao, e
-// o inverso tambem acontece — colapsar os dois num estado so faz um dos eixos sumir.
-//
-// O estado tambem e o que torna a condicao 4 de AGENTS.md secao 2.5 executavel em vez de
-// declarativa: antes dele, o fluxo ia de `em_revisao` direto a `concluida` e o integrador
-// era papel escrito que nunca era chamado.
-const STATES = [
-  "criada", "contexto_pendente", "montando_contexto", "contexto_pronto",
-  "reivindicada", "executando", "resultado_entregue", "em_revisao", "em_conformidade",
-];
-const TERMINAL = new Set(["concluida", "falhou", "cancelada"]);
-// Classe de trabalho. Nao e taxonomia cientifica: e o eixo pelo qual a fila e cotada, para
-// que um lote de migracao nao consuma sozinho o teto e deixe a pesquisa sem vaga.
-const CLASSES = new Set(["pesquisa", "migracao", "plataforma"]);
-
-// Prioridade de ATENDIMENTO: menor e antes. Existe porque o papel `diretor` manda ordenar o
-// plano por "informacao por ciclo" — primeiro o experimento que mais reduz incerteza — e
-// essa decisao nao tinha onde morar: o despertar servia FIFO por `atualizado_em`, entao a
-// ordem que o diretor escolhia era descartada na hora de servir.
-//
-// Faixa 0-9 e nao um numero livre: escala aberta convida a inflacao, e prioridade em que
-// todo mundo e 0 nao ordena nada. Tarefa sem o campo e legado e vale PRIORIDADE_PADRAO.
-const PRIORIDADE_MIN = 0, PRIORIDADE_MAX = 9, PRIORIDADE_PADRAO = 5;
-const NEXT = Object.fromEntries(STATES.map((state, index) => [state, new Set(index === STATES.length - 1 ? [...TERMINAL] : [STATES[index + 1]])]));
-for (const state of TERMINAL) NEXT[state] = new Set();
-// Merito reprovado encerra na hora: nao ha por que conferir o rito de uma entrega cuja
-// conclusao nao se sustenta.
-NEXT.em_revisao.add("falhou");
-NEXT.em_revisao.add("cancelada");
-
-// `bloqueada` nao esta na cadeia linear: e uma saida LATERAL de qualquer estado de trabalho.
-//
-// Existe por causa de uma livelock real. T-001 ficou em `montando_contexto`, cujo proximo
-// estado e "retomar montagem", e o corpus media 1,34 MB contra um limite de 1 MB — a tarefa
-// era impossivel como escrita. O montador acertou ao recusar e ao parar na borda da propria
-// autoridade (decompor e do diretor). Mas o despertar continuou entregando a MESMA tarefa a
-// cada ator que acordava, e como `montando_contexto` tem prioridade alta, o diretor nunca
-// era chamado. Tres agentes gastaram tres rodadas no mesmo muro.
-//
-// Uma tarefa bloqueada sai da fila de execucao e vira trabalho de quem pode destrava-la.
-//
-// `em_revisao` entrou por OP-081 (medido em T-038, 2026-08-15): um parecer BLOQUEANTE do
-// revisor-critico nao tinha para onde ir — `em_conformidade` e barrada pela porta 5,
-// `falhou` e decisao do integrador — e a tarefa ficava presa no topo da fila do despertar,
-// servida a cada critico que acordasse sem que nenhum pudesse fechar a rodada.
-// `DESPERTAR.md` §5 ja prescrevia esta saida ("a tarefa vai para 'bloqueada' com
-// --oportunidade") antes de a maquina a implementar: aqui o codigo alcanca a norma escrita,
-// nao o contrario. `bloqueada` continua exigindo `--oportunidade` (porta 3), entao o achado
-// do critico sai da pasta da tarefa em vez de morrer nela.
-const BLOQUEAVEIS = new Set(["montando_contexto", "contexto_pronto", "reivindicada", "executando", "resultado_entregue", "em_revisao"]);
-for (const estado of BLOQUEAVEIS) NEXT[estado].add("bloqueada");
-// Sair do bloqueio: `contexto_pendente` remonta do zero apos a tarefa ser reescopada, e
-// `cancelada` e o caso em que ela foi decomposta e as filhas a substituem.
-NEXT.bloqueada = new Set(["contexto_pendente", "cancelada"]);
-
-// OP-077 (medido em T-037, 2026-08-15): o papel `revisor-integrador` declara tres saidas —
-// aceitar, DEVOLVER POR DEFEITO FORMAL, rejeitar — e `revisor-integrador.md` §7 nomeia
-// `return_for_formal_fix` como decisao valida; `FLUXO.md` §5 tambem a lista. Mas `NEXT` so
-// oferecia, de `em_conformidade`, os tres terminais: o defeito formal (a UNICA classe que o
-// proprio papel manda nao consumir tentativa cientifica — §3) nao tinha aresta. Aqui o
-// codigo alcanca a norma ja escrita nos dois documentos acima, nao o contrario.
-//
-// O alvo escolhido e `resultado_entregue`, nao um estado `devolvida` novo: reentra no mesmo
-// ponto por onde a cadeia de julgamento (`em_revisao` -> `em_conformidade`) ja sabe correr,
-// entao a segunda volta usa a maquina existente sem estado extra. O custo fica nas duas
-// guardas abaixo (`requireClaimLease` e `exigirSeparacao`), que tratam a REENTRADA como caso
-// distinto da entrega original.
-NEXT.em_conformidade.add("resultado_entregue");
-
-function taskError(code, message) { const error = new Error(message); error.code = code; return error; }
-function stable(value) {
-  if (Array.isArray(value)) return value.map(stable);
-  if (value && typeof value === "object") return Object.fromEntries(Object.keys(value).sort().map((key) => [key, stable(value[key])]));
-  return value;
-}
-function sha256(value) { return crypto.createHash("sha256").update(value).digest("hex"); }
-function eventHash(event) { const unsigned = { ...event }; delete unsigned.hash; return sha256(JSON.stringify(stable(unsigned))); }
-function ensureId(id) { if (!TASK_ID.test(id)) throw taskError("INVALID_TASK_ID", `ID invalido: ${id}`); return id; }
-function resolveWithin(root, relative, label = "caminho") {
-  if (typeof relative !== "string" || !relative || path.isAbsolute(relative) || relative.includes("\0")) throw taskError("INVALID_PATH", `${label} invalido.`);
-  const base = path.resolve(root); const resolved = path.resolve(base, relative);
-  if (resolved === base || !resolved.startsWith(`${base}${path.sep}`)) throw taskError("INVALID_PATH", `${label} escapa da raiz.`);
-  return resolved;
-}
-function taskDirectory(root, id) { return resolveWithin(root, ensureId(id), "tarefa"); }
-
-function validateBundleReady(directory, id) {
-  const bundle = path.join(directory, "bundle");
-  const manifestPath = path.join(bundle, "manifesto.md"), proofPath = path.join(bundle, "prova-contexto.md"), contextPath = path.join(bundle, "contexto.md");
-  for (const file of [manifestPath, proofPath, contextPath]) {
-    if (!fs.existsSync(file) || !fs.lstatSync(file).isFile() || fs.lstatSync(file).isSymbolicLink()) throw taskError("BUNDLE_NOT_READY", `Bundle incompleto para ${id}: ${path.basename(file)}.`);
-  }
-  const manifest = parseMarkdownFile(manifestPath).metadata, proof = parseMarkdownFile(proofPath).metadata;
-  if (manifest?.tipo_documento !== "operacao.manifesto_contexto" || manifest.tarefa_id !== id || proof?.tipo_documento !== "avaliacao.auditoria") throw taskError("BUNDLE_NOT_READY", `Manifesto/prova de contexto invalidos para ${id}.`);
-  if (proof.tarefa_sha256 !== sha256(fs.readFileSync(path.join(directory, "tarefa.md")))) throw taskError("BUNDLE_NOT_READY", `Hash da tarefa diverge para ${id}.`);
-  if (proof.contexto_sha256 !== sha256(fs.readFileSync(contextPath))) throw taskError("BUNDLE_NOT_READY", `Hash do contexto diverge para ${id}.`);
-}
-
-function validateDeliveryReady(directory, id) {
-  const manifestPath = path.join(directory, "bundle", "outbox", "MANIFESTO.md");
-  if (!fs.existsSync(manifestPath)) throw taskError("DELIVERY_NOT_READY", `Allowlist da outbox ausente para ${id}.`);
-  // A allowlist responde duas perguntas, e esta funcao faz so uma delas: o que TEM de
-  // existir para entregar. `propostas.md` e autorizada pelo papel mas nao obrigatoria —
-  // exigi-la pararia toda tarefa cujo executor nao tem o que propor. O parser vem de
-  // `montar-contexto.js`, que escreve a lista: dois parsers da mesma linha divergem.
-  const { lerAllowlist } = require("./montar-contexto.js");
-  const allowed = lerAllowlist(parseMarkdownFile(manifestPath).body);
-  if (!allowed.length) throw taskError("DELIVERY_NOT_READY", `Outbox sem entregas declaradas para ${id}.`);
-  const obrigatorias = allowed.filter((a) => a.obrigatoria).map((a) => a.nome);
-  if (!obrigatorias.length) throw taskError("DELIVERY_NOT_READY", `Outbox de ${id} so declara saidas opcionais: nao ha o que entregar.`);
-  for (const relative of obrigatorias) {
-    const file = resolveWithin(path.join(directory, "outbox"), relative, "entrega");
-    if (!fs.existsSync(file) || !fs.lstatSync(file).isFile() || fs.lstatSync(file).isSymbolicLink()) throw taskError("DELIVERY_NOT_READY", `Entrega ausente ou invalida: ${relative}.`);
-  }
-}
-
-function requireClaimLease(directory, token) {
-  const lease = readLease(path.join(directory, "lease"));
-  if (!lease || isExpired(lease) || !token || lease.token !== token) throw taskError("CLAIM_LEASE_REQUIRED", "Lease ativa e token do agente sao obrigatorios.");
-  return lease;
-}
-
-function renderTask(state) {
-  return [
-    "---",
-    `id: ${state.id}`,
-    "tipo_documento: operacao.tarefa",
-    "estado_documental: ativo",
-    `autoria: ${state.authorship}`,
-    `tarefa_id: ${state.id}`,
-    `estado_operacional: ${state.status}`,
-    `papel: ${state.role}`,
-    ...(state.lab ? [`lab: ${state.lab}`] : []),
-    // Emitidos SO quando existem, e isso nao e economia de bytes. `tarefa.md` e projecao, e
-    // o bundle congela o hash dela: escrever um campo novo em tarefa legada invalidaria o
-    // bundle ja montado na proxima transicao, com a mensagem BUNDLE_NOT_READY, que se le
-    // como bundle corrompido e nao como "a projecao ganhou um campo". Tarefa criada antes
-    // desta guarda continua sem `classe`; quem consome trata ausencia como legado.
-    ...(state.classe ? [`classe: ${state.classe}`] : []),
-    ...(state.prioridade === undefined || state.prioridade === null ? [] : [`prioridade: ${state.prioridade}`]),
-    ...(state.morte ? [`criterio_de_morte: ${state.morte}`] : []),
-    ...(state.isencaoMorte ? [`isencao_criterio_de_morte: ${state.isencaoMorte}`] : []),
-    `criado_em: ${state.createdAt}`,
-    `atualizado_em: ${state.updatedAt}`,
-    "---", "", `# ${state.id} — ${state.title}`, "", "## Objetivo", "", state.objective,
-    "", "## Instrucoes", "", state.instructions, "",
-  ].join("\n");
-}
-
-function renderEvent(event) {
-  const lines = [
-    "---",
-    "tipo_documento: operacao.evento",
-    "estado_documental: final",
-    "autoria: Guilherme Farias Lima",
-    "gerado_por: sistema-operacional",
-    `criado_em: ${event.at}`,
-    `atualizado_em: ${event.at}`,
-    `id: ${event.eventId}`,
-    `evento_id: ${event.eventId}`,
-    `tarefa_id: ${event.taskId}`,
-    `sequencia: ${event.seq}`,
-    `tipo_evento: ${event.type}`,
-    `ocorrido_em: ${event.at}`,
-    `hash_anterior: ${event.prevHash || "null"}`,
-    `hash: ${event.hash}`,
-  ];
-  for (const [key, value] of Object.entries(event.payload)) {
-    if (value !== null && value !== undefined && typeof value !== "object") lines.push(`${key}: ${String(value).replace(/\r?\n/g, " ")}`);
-  }
-  lines.push("---", "", `# Evento ${String(event.seq).padStart(6, "0")} — ${event.type}`, "", "## Motivo", "", event.payload.motivo || "Nao informado.", "");
-  return lines.join("\n");
-}
-
-function eventFromFile(file) {
-  const { metadata, body } = parseMarkdownFile(file);
-  if (!metadata || metadata.tipo_documento !== "operacao.evento") throw taskError("EVENT_CHAIN_CORRUPT", `Evento sem taxonomia: ${file}`);
-  const motivo = (body.match(/^## Motivo\r?\n\r?\n([\s\S]*?)(?:\r?\n## |$)/m) || [])[1]?.trim() || "Nao informado.";
-  const payload = {};
-  // Allowlist, e ela e uma armadilha: campo de payload que nao estiver aqui some no
-  // round-trip, o hash recalculado diverge, e a falha aparece como "Hash invalido" — que se
-  // le como adulteracao da cadeia, nao como campo faltando no parser. Foi exatamente o que
-  // aconteceu ao introduzir `ator`. Quem acrescentar campo ao payload tem de acrescentar aqui.
-  for (const key of ["estado_anterior", "estado_destino", "titulo", "papel", "objetivo_sha256", "instrucoes_sha256", "ator", "oportunidade", "por_criterio_de_morte", "classe", "prioridade", "criterio_de_morte", "isencao_criterio_de_morte"]) {
-    if (metadata[key] !== undefined) payload[key] = String(metadata[key]);
-  }
-  payload.motivo = motivo;
-  return {
-    version: 1, taskId: String(metadata.tarefa_id), seq: Number(metadata.sequencia),
-    eventId: String(metadata.evento_id), at: String(metadata.ocorrido_em),
-    type: String(metadata.tipo_evento), payload,
-    prevHash: metadata.hash_anterior === null || metadata.hash_anterior === "null" ? null : String(metadata.hash_anterior),
-    hash: String(metadata.hash), file,
-  };
-}
-
-function readEvents(directory) {
-  const eventsDir = path.join(directory, "eventos");
-  if (!fs.existsSync(eventsDir)) return [];
-  const files = fs.readdirSync(eventsDir).filter((name) => /^\d{6}-[a-z0-9_-]+\.md$/.test(name)).sort();
-  return files.map((name) => eventFromFile(path.join(eventsDir, name)));
-}
-
-function verifyEvents(events, expectedId = null) {
-  let previous = null; const ids = new Set();
-  events.forEach((event, index) => {
-    if (event.version !== 1 || event.seq !== index + 1 || !Number.isFinite(Date.parse(event.at)) || !event.eventId || ids.has(event.eventId) || (expectedId && event.taskId !== expectedId)) throw taskError("EVENT_CHAIN_CORRUPT", `Evento ${index + 1} malformado.`);
-    ids.add(event.eventId);
-    const unsigned = { ...event }; delete unsigned.file;
-    if (event.prevHash !== previous || event.hash !== eventHash(unsigned)) throw taskError("EVENT_CHAIN_CORRUPT", `Hash invalido no evento ${index + 1}.`);
-    previous = event.hash;
-  });
-  return { count: events.length, headHash: previous };
-}
-
-// Historia e fato; `NEXT` e politica sobre o FUTURO. Confundir os dois quebrou 8 tarefas ja
-// concluidas no dia em que `em_conformidade` entrou na maquina: elas registravam
-// `em_revisao -> concluida`, valido quando aconteceu e invalido depois, e passaram a ser
-// ilegiveis. Nenhuma delas mudou — a regua mudou.
-//
-// A integridade da historia e garantida pela CADEIA DE HASH, que `verifyEvents` confere e que
-// nenhuma alteracao de politica afeta. A continuidade (`estado_anterior` casa com o estado
-// corrente) tambem e propriedade da propria historia e continua sendo erro duro.
-//
-// O que deixa de ser erro e a transicao que hoje nao existe mais no `NEXT`. Ela fica
-// registrada como historica, para que uma auditoria consiga ve-la sem que a tarefa deixe de
-// ser legivel. Quem decide o que pode acontecer AGORA e `transitionTask`, e la `NEXT` vale
-// integralmente.
-function reduceEvents(events, expectedId = null) {
-  verifyEvents(events, expectedId);
-  if (!events.length || events[0].type !== "tarefa.criada") throw taskError("EVENT_CHAIN_CORRUPT", "Primeiro evento deve ser tarefa.criada.");
-  let status = "criada";
-  const historicas = [];
-  for (let index = 1; index < events.length; index += 1) {
-    const event = events[index];
-    if (event.type !== "tarefa.transicao" || event.payload.estado_anterior !== status) {
-      throw taskError("EVENT_CHAIN_CORRUPT", `Cadeia descontinua no evento ${event.seq}: esperado partir de '${status}'.`);
-    }
-    if (!NEXT[status]?.has(event.payload.estado_destino)) {
-      historicas.push({ seq: event.seq, de: status, para: event.payload.estado_destino });
-    }
-    status = event.payload.estado_destino;
-  }
-  return { status, headHash: events.at(-1).hash, updatedAt: events.at(-1).at, transicoesHistoricas: historicas };
-}
-
-function nextId(root) {
-  const numbers = fs.existsSync(root) ? fs.readdirSync(root, { withFileTypes: true }).filter((entry) => entry.isDirectory() && TASK_ID.test(entry.name)).map((entry) => Number(entry.name.slice(2))) : [];
-  return `T-${String((numbers.length ? Math.max(...numbers) : 0) + 1).padStart(3, "0")}`;
-}
-function writeAtomic(file, text) { const temporary = `${file}.tmp-${crypto.randomUUID()}`; fs.writeFileSync(temporary, text, { encoding: "utf8", flag: "wx", mode: 0o600 }); fs.renameSync(temporary, file); }
-function appendEvent(directory, event) {
-  const slug = event.type.replace(/[^a-z0-9]+/g, "-");
-  const file = path.join(directory, "eventos", `${String(event.seq).padStart(6, "0")}-${slug}.md`);
-  fs.writeFileSync(file, renderEvent(event), { encoding: "utf8", flag: "wx", mode: 0o600 });
-}
-
-
-// Consulta por estado. Nao existia, e a ausencia era o que impedia qualquer despertar
-// automatico: nada no repositorio sabia responder "o que esta esperando trabalho".
-function listTasks(root, options = {}) {
-  const raiz = path.resolve(root);
-  if (!fs.existsSync(raiz)) return [];
-  const filtro = options.status ? new Set([].concat(options.status)) : null;
-  const saida = [];
-  for (const nome of fs.readdirSync(raiz).sort()) {
-    if (!TASK_ID.test(nome)) continue;
-    let tarefa;
-    try { tarefa = readTask(root, nome); }
-    catch (error) { saida.push({ id: nome, status: null, erro: error.message }); continue; }
-    const meta = tarefa.projection.metadata;
-    if (filtro && !filtro.has(tarefa.state.status)) continue;
-    saida.push({
-      id: nome,
-      status: tarefa.state.status,
-      papel: meta.papel,
-      lab: meta.lab || null,
-      classe: meta.classe || null,
-      prioridade: meta.prioridade === undefined ? null : Number(meta.prioridade),
-      criterio_de_morte: meta.criterio_de_morte || null,
-      isencao_criterio_de_morte: meta.isencao_criterio_de_morte || null,
-      titulo: projectionFields(taskDirectory(root, nome), nome).title,
-      atualizado_em: tarefa.state.updatedAt,
-      eventos: tarefa.events.length,
-      ator_montagem: atorDe(tarefa.events, "contexto_pronto"),
-      // Origem filtrada: depois de uma devolucao (OP-077), a transicao mais recente para
-      // `resultado_entregue` e a do integrador. Sem o filtro, `ator_entrega` vira ele, e o
-      // executor real deixa de ser barrado por "quem entregou nao revisa".
-      ator_entrega: atorDe(tarefa.events, "resultado_entregue", "executando"),
-      ator_revisao: atorDe(tarefa.events, "em_revisao"),
-      transicoes_historicas: tarefa.state.transicoesHistoricas || [],
-      lease: leaseAtiva(taskDirectory(root, nome)),
-    });
-  }
-  return saida;
-}
-
-// Lease viva significa que alguem esta com a tarefa agora. O despertar precisa saber disso
-// para nao entregar a mesma tarefa a dois agentes.
-function leaseAtiva(directory) {
-  const arquivo = path.join(directory, "lease", "lease.md");
-  if (!fs.existsSync(arquivo)) return null;
-  const texto = fs.readFileSync(arquivo, "utf8");
-  const expira = (texto.match(/^expira_em:\s*(\S+)/m) || [])[1];
-  const owner = (texto.match(/^owner:\s*(\S+)/m) || [])[1];
-  if (!expira) return null;
-  const viva = Date.parse(expira) > Date.now();
-  return viva ? { owner, expira_em: expira } : null;
-}
-
-// ---------------- item 3: separacao executor x critico ----------------
-// O ator de cada transicao fica no evento. Sem isso nao ha como checar a separacao — e a
-// checagem e o ponto: rodando sozinho, o mesmo agente executa e aprova a propria entrega,
-// que foi exatamente o vicio declarado em research/entregas/REVISAO-T008-T015.md.
-// `estadoOrigem` existe porque `resultado_entregue` passou a ter DUAS portas de entrada com
-// OP-077: a entrega normal (`executando ->`) e a devolucao por defeito formal
-// (`em_conformidade ->`). Varrendo so pelo destino, esta funcao devolve a transicao MAIS
-// RECENTE — e depois de uma devolucao essa e a do integrador, nao a do executor.
-//
-// Medido em 2026-08-15, com o roundtrip completo: sem o filtro, o executor que entregou
-// conseguia "devolver" a propria entrega passando-se por integrador, porque a guarda comparava
-// o ator contra o INTEGRADOR da devolucao anterior. Mesmo engano em `ator_entrega`, que e o
-// campo com que `despertar.js` impede "quem entregou revisa".
-function atorDe(eventos, estadoDestino, estadoOrigem = null) {
-  for (let i = eventos.length - 1; i >= 0; i -= 1) {
-    const e = eventos[i];
-    if (e.type !== "tarefa.transicao" || e.payload.estado_destino !== estadoDestino) continue;
-    if (estadoOrigem && e.payload.estado_anterior !== estadoOrigem) continue;
-    return e.payload.ator || null;
-  }
-  return null;
-}
-
-// `contexto_pronto` e `reivindicada` entraram depois: sem eles a identidade de QUEM MONTOU o
-// bundle nao era gravada em lugar nenhum, e a regra de PAPEIS.md — "um mesmo agente nunca
-// ocupa dois papeis na mesma tarefa" — era inexequivel para montador x executor. Um ator
-// podia selecionar o proprio contexto e depois executar dentro dele, que e escolher a prova
-// antes de fazer o teste.
-const EXIGEM_ATOR = new Set(["contexto_pronto", "reivindicada", "resultado_entregue", "em_revisao", "em_conformidade", "concluida", "falhou"]);
-
-// Tres atores distintos, e cada exclusao tem uma razao propria:
-//
-//   critico     != executor    ninguem julga o merito do que produziu;
-//   integrador  != executor    ninguem atesta o rito do que produziu;
-//   executor    != montador    quem escolhe as fontes nao executa dentro delas;
-//   integrador  != critico     merito e rito sao eixos independentes e nao saem do mesmo
-//                              ator: dois pareceres do mesmo ator sao um parecer escrito
-//                              duas vezes. Condicoes 3 e 4 de AGENTS.md secao 2.5.
-//
-// O que estas tres exclusoes NAO dao: um segundo ataque ao merito. O integrador confere
-// rito, e o papel dele proibe julgar merito. A condicao 3 e um refutador so — decisao
-// registrada em research/governanca/DEC-005-quorum-e-um-refutador-mais-um-auditor.md.
-function exigirSeparacao(eventos, status, ator, previous) {
-  if (!EXIGEM_ATOR.has(status)) return;
-  if (!String(ator || "").trim()) {
-    throw taskError("ATOR_OBRIGATORIO", `Transicao para ${status} exige --ator: sem identidade nao ha como conferir a separacao entre montador, executor, critico e integrador.`);
-  }
-  // Montagem nao tem quem excluir: quando ela fecha, nenhum dos papeis seguintes agiu ainda.
-  // O ator e exigido para ser GRAVADO, e a exclusao acontece um estado depois.
-  if (status === "contexto_pronto") return;
-  const montador = atorDe(eventos, "contexto_pronto");
-  if (status === "reivindicada" && montador && montador === ator) {
-    throw taskError("SEPARACAO_VIOLADA", `${ator} montou o contexto desta tarefa e nao pode executa-la. Quem escolhe as fontes nao executa dentro delas: seria escolher a prova antes de fazer o teste (research/governanca/PAPEIS.md, segregacao minima).`);
-  }
-  // A entrada NORMAL em `resultado_entregue` (`executando` -> `resultado_entregue`) e sempre
-  // o proprio executor gravando a si mesmo: nao ha quem excluir ainda. Mas OP-077 abriu uma
-  // segunda porta de entrada, `em_conformidade` -> `resultado_entregue` (devolucao por
-  // defeito formal), e ali `ator` e o revisor-integrador, nao o executor — e o executor da
-  // RODADA ANTERIOR e exatamente quem a checagem abaixo tem de barrar: sem isto, o proprio
-  // executor poderia "devolver" a propria entrega se passando por integrador.
-  if (status === "resultado_entregue" && previous !== "em_conformidade") return;
-  const executor = atorDe(eventos, "resultado_entregue", "executando");
-  const critico = atorDe(eventos, "em_revisao");
-  if (executor && executor === ator) {
-    throw taskError("SEPARACAO_VIOLADA", `${ator} entregou esta tarefa e nao pode julga-la. Merito e conformidade exigem ator distinto do executor (research/governanca/protocolos/revisao-critica.md secao 5).`);
-  }
-  // So `concluida` exige o terceiro ator. `em_conformidade` e o critico FECHANDO o proprio
-  // parecer e passando a bola — proibi-lo ali deixaria a tarefa sem ninguem que pudesse
-  // move-la, que foi o que a primeira versao desta regra fez.
-  if (status === "concluida" && critico && critico === ator) {
-    throw taskError("QUORUM_INSUFICIENTE", `${ator} emitiu o parecer de merito e nao pode tambem atestar a conformidade. As condicoes 3 e 4 de AGENTS.md secao 2.5 exigem que merito e rito venham de atores distintos, nenhum deles o executor.`);
-  }
-}
-
-async function createTask(root, input, options = {}) {
-  const base = path.resolve(root); fs.mkdirSync(base, { recursive: true });
-  const allocatorDir = path.join(base, ".criacao-lease");
-  const lease = await acquireLease(allocatorDir, { owner: options.owner, waitMs: options.waitMs ?? 5_000, ttlMs: options.ttlMs });
-  try {
-    const id = ensureId(input.id || nextId(base)); const directory = taskDirectory(base, id);
-    const title = String(input.title || "").trim(), role = String(input.role || "").trim();
-    const objective = String(input.objective || input.title || "").trim(), instructions = String(input.instructions || "").trim();
-    const authorship = String(input.authorship || "Guilherme Farias Lima").trim();
-    if (!title || !role || !objective || !instructions || !authorship) throw taskError("INVALID_ARGUMENT", "title, role, objective, instructions e authorship sao obrigatorios.");
-
-    // Criterio de morte na PORTA de criacao, e nao so no planejador. Enquanto a exigencia
-    // viveu apenas em planejar.js, o caminho direto (`tarefas.js create`) criou 7 tarefas sem
-    // criterio nenhum — e os papeis `planejador` e `diretor` afirmavam, por escrito, que "a
-    // ferramenta recusa sem". Duas portas, uma tranca.
-    //
-    // A isencao existe porque trabalho de plataforma as vezes nao tem medicao que o faca
-    // falhar: migrar um arquivo verbatim ou consertar um caminho quebrado ou funciona ou nao.
-    // Mas ela e NOMEADA e vai para o evento de criacao — isento com motivo e auditavel;
-    // isento em silencio e o defeito que esta guarda existe para impedir.
-    const classe = String(input.classe || "pesquisa").trim();
-    if (!CLASSES.has(classe)) throw taskError("INVALID_ARGUMENT", `classe deve ser ${[...CLASSES].join(" | ")}.`);
-    const prioridade = input.prioridade === undefined || input.prioridade === null || input.prioridade === ""
-      ? PRIORIDADE_PADRAO
-      : Number(input.prioridade);
-    if (!Number.isInteger(prioridade) || prioridade < PRIORIDADE_MIN || prioridade > PRIORIDADE_MAX) {
-      throw taskError("INVALID_ARGUMENT", `prioridade deve ser inteiro de ${PRIORIDADE_MIN} a ${PRIORIDADE_MAX} (menor e atendida antes).`);
-    }
-    const morte = String(input.morte || input.deathCriterion || "").trim().split(/\r?\n/).join(" ");
-    const isencaoMorte = String(input.isencaoMorte || "").trim().split(/\r?\n/).join(" ");
-    if (!morte && !isencaoMorte) {
-      throw taskError("SEM_CRITERIO_DE_MORTE", "Toda tarefa declara a medicao que a faz falhar: passe --morte '<medicao>'. Sem isso a tarefa nunca termina, que e a falha do loop legado. Se este trabalho genuinamente nao tem criterio, use --isencao-morte '<por que nao tem>' — a isencao fica no evento de criacao e aparece na retrospectiva.");
-    }
-    if (isencaoMorte && isencaoMorte.length < 20) throw taskError("SEM_CRITERIO_DE_MORTE", "--isencao-morte precisa dizer POR QUE esta tarefa nao tem medicao que a faca falhar, com ao menos 20 caracteres.");
-    fs.mkdirSync(directory);
-    for (const subdir of ["bundle", "outbox", "lease", "eventos"]) fs.mkdirSync(path.join(directory, subdir));
-    try {
-      const at = input.at || new Date().toISOString(); if (!Number.isFinite(Date.parse(at))) throw taskError("INVALID_ARGUMENT", "Timestamp invalido.");
-      // `lab` liga a tarefa a uma pesquisa aberta. Tarefa sem lab e legitima — trabalho
-      // de plataforma nao pertence a lab nenhum — mas so tarefa COM lab conta para decidir
-      // se aquele lab ficou sem trabalho e precisa de diretor.
-      const state = { id, title, role, objective, instructions, authorship, lab: input.lab ? String(input.lab).trim() : null, classe, prioridade, morte, isencaoMorte, status: "criada", createdAt: at, updatedAt: at };
-      writeAtomic(path.join(directory, "tarefa.md"), renderTask(state));
-      const event = { version: 1, taskId: id, seq: 1, eventId: input.eventId || crypto.randomUUID(), at, type: "tarefa.criada", payload: { titulo: title, papel: role, classe, prioridade: String(prioridade), ...(morte ? { criterio_de_morte: morte } : {}), ...(isencaoMorte ? { isencao_criterio_de_morte: isencaoMorte } : {}), objetivo_sha256: sha256(objective), instrucoes_sha256: sha256(instructions), motivo: "Tarefa criada." }, prevHash: null };
-      event.hash = eventHash(event); appendEvent(directory, event);
-      return { directory, event, state };
-    } catch (error) { fs.rmSync(directory, { recursive: true, force: true }); throw error; }
-  } finally { releaseLease(allocatorDir, lease.token); }
-}
-
-function readTask(root, id) {
-  const directory = taskDirectory(root, id); const events = readEvents(directory); const reduced = reduceEvents(events, id);
-  const parsed = parseMarkdownFile(path.join(directory, "tarefa.md"));
-  if (!parsed.metadata || parsed.metadata.tipo_documento !== "operacao.tarefa" || parsed.metadata.tarefa_id !== id || parsed.metadata.estado_operacional !== reduced.status) throw taskError("PROJECTION_MISMATCH", `tarefa.md diverge dos eventos de ${id}.`);
-  return { directory, events, state: { ...parsed.metadata, id, status: reduced.status, updatedAt: reduced.updatedAt, transicoesHistoricas: reduced.transicoesHistoricas }, projection: parsed };
-}
-
-function projectionFields(directory, id) {
-  const projection = parseMarkdownFile(path.join(directory, "tarefa.md"));
-  const meta = projection.metadata;
-  if (!meta || meta.tipo_documento !== "operacao.tarefa" || meta.tarefa_id !== id) throw taskError("PROJECTION_CORRUPT", `tarefa.md invalida para ${id}.`);
-  const title = projection.body.match(/^# .*? — (.*)$/m)?.[1] || id;
-  const objective = projection.body.match(/^## Objetivo\r?\n\r?\n([\s\S]*?)\r?\n## Instrucoes/m)?.[1].trim() || "";
-  const instructions = projection.body.match(/^## Instrucoes\r?\n\r?\n([\s\S]*)$/m)?.[1].trim() || "";
-  if (!objective || !instructions || !meta.papel || !meta.autoria || !meta.criado_em) throw taskError("PROJECTION_CORRUPT", `tarefa.md perdeu campos irrecuperaveis de ${id}.`);
-  return { projection, meta, title, objective, instructions };
-}
-
-function repairTaskProjection(root, id) {
-  const directory = taskDirectory(root, id), events = readEvents(directory), reduced = reduceEvents(events, id);
-  const fields = projectionFields(directory, id);
-  writeAtomic(path.join(directory, "tarefa.md"), renderTask({ id, title: fields.title, role: fields.meta.papel, objective: fields.objective, instructions: fields.instructions, authorship: fields.meta.autoria, lab: fields.meta.lab, classe: fields.meta.classe, prioridade: fields.meta.prioridade, morte: fields.meta.criterio_de_morte, isencaoMorte: fields.meta.isencao_criterio_de_morte, status: reduced.status, createdAt: fields.meta.criado_em, updatedAt: reduced.updatedAt }));
-  return readTask(root, id);
-}
-
-async function recoverTask(root, id, options = {}) {
-  const directory = taskDirectory(root, id), leaseDir = path.join(directory, "lease", "mutacao");
-  const lease = await acquireLease(leaseDir, { owner: options.owner, waitMs: options.waitMs ?? 5_000, ttlMs: options.ttlMs });
-  try { return repairTaskProjection(root, id); }
-  finally { releaseLease(leaseDir, lease.token); }
-}
-
-async function transitionTask(root, id, status, options = {}) {
-  const directory = taskDirectory(root, id); const leaseDir = path.join(directory, "lease", "mutacao");
-  const lease = await acquireLease(leaseDir, { owner: options.owner, waitMs: options.waitMs ?? 5_000, ttlMs: options.ttlMs });
-  let claimed = null;
-  try {
-    let current;
-    try { current = readTask(root, id); }
-    catch (error) {
-      if (error.code !== "PROJECTION_MISMATCH") throw error;
-      current = repairTaskProjection(root, id);
-    }
-    const existing = options.eventId && current.events.find((event) => event.eventId === options.eventId);
-    if (existing) {
-      if (existing.type !== "tarefa.transicao" || existing.payload.estado_destino !== status) throw taskError("EVENT_ID_CONFLICT", `eventId ${options.eventId} ja foi usado para outro evento.`);
-      return { event: existing, state: current.state, duplicate: true };
-    }
-    const previous = current.state.status;
-    if (!NEXT[previous]?.has(status)) throw taskError("INVALID_TRANSITION", `${previous} -> ${status} nao permitido.`);
-    if (status === "contexto_pronto") validateBundleReady(directory, id);
-    if (status === "reivindicada") claimed = await acquireLease(path.join(directory, "lease"), { owner: options.owner, waitMs: 0, ttlMs: options.claimTtlMs ?? 300_000 });
-    // OP-077: `em_conformidade -> resultado_entregue` (devolucao por defeito formal) tambem
-    // entra em `resultado_entregue`, mas quem devolve e o revisor-integrador, que nunca
-    // segurou a claim lease do executor — ela ja foi liberada na entrega original (abaixo).
-    // Exigi-la aqui bloquearia a UNICA aresta que este conserto abre.
-    if (status === "executando" || (status === "resultado_entregue" && previous !== "em_conformidade")) requireClaimLease(directory, options.claimToken);
-    if (status === "resultado_entregue") validateDeliveryReady(directory, id);
-    if (TERMINAL.has(status) && !String(options.reason || "").trim()) throw taskError("REASON_REQUIRED", `Motivo obrigatorio para ${status}.`);
-    // Devolucao tambem exige motivo, embora nao seja terminal: e a unica coisa que fica
-    // escrita dizendo QUAL defeito formal a fez voltar (revisor-integrador.md §3).
-    if (status === "resultado_entregue" && previous === "em_conformidade" && !String(options.reason || "").trim()) {
-      throw taskError("REASON_REQUIRED", `Motivo obrigatorio para devolver ${id} por defeito formal.`);
-    }
-    exigirSeparacao(current.events, status, options.ator, previous);
-
-    // Porta 1 — proposta sem decisao. O executor pode ter proposto tarefa ou oportunidade na
-    // outbox; se a revisao passar por cima, o achado some e o canal de proposta vira teatro.
-    if (status === "em_revisao") {
-      const pend = propostasPendentes(directory);
-      if (pend) {
-        throw taskError("PROPOSTAS_PENDENTES", `${pend.total - pend.decididas} proposta(s) sem decisao em ${pend.arquivo}. Rode 'node research/ferramentas/propor.js confirmar --task-dir ${directory} --ator <voce>' antes de revisar.`);
-      }
-    }
-
-    // Porta 3 — bloqueio sem achado. Tarefa bloqueada E um achado: alguem mediu por que ela
-    // nao anda, e essa medicao vale para quem for decompo-la. Sem oportunidade, o achado
-    // morre dentro da pasta da tarefa, que foi exatamente o que aconteceu com T-001 — o
-    // calculo de 1,34 MB contra 1 MB so existia num arquivo que ninguem fora dali lia.
-    if (status === "bloqueada") {
-      const op = String(options.oportunidade || "").trim();
-      if (!/^OP-\d{3,}$/.test(op)) {
-        throw taskError("BLOQUEIO_SEM_ACHADO", "Bloquear exige --oportunidade OP-NNN: registre o achado com 'node research/ferramentas/oportunidades.js criar' antes, para que o motivo do bloqueio saia da pasta da tarefa e chegue a quem pode decompo-la.");
-      }
-    }
-
-    // Porta 2 — falha que nao realimenta. Tarefa morta pelo PROPRIO criterio e resultado
-    // cientifico legitimo e nao gera nada; qualquer outra falha tem de deixar rastro na fila,
-    // senao o sistema esquece o que descobriu ao falhar.
-    if (status === "falhou") {
-      const porCriterio = options.porCriterioDeMorte === true || options.porCriterioDeMorte === "true";
-      const op = String(options.oportunidade || "").trim();
-      if (!porCriterio && !op) {
-        throw taskError("FALHA_SEM_RASTRO", "Falhar exige --por-criterio-de-morte (a tarefa morreu pela medicao que ela mesma declarou, e isso e resultado) OU --oportunidade OP-NNN (a falha achou algo que volta para a fila).");
-      }
-      if (op && !/^OP-\d{3,}$/.test(op)) throw taskError("FALHA_SEM_RASTRO", `--oportunidade invalida: '${op}'`);
-    }
-
-    // Portas 4 e 5 — reservar nao pode ser julgar. Medido em T-033, eventos 8, 9 e 10:
-    // `resultado_entregue -> em_revisao -> em_conformidade -> concluida` em 2,917 SEGUNDOS,
-    // tres atores distintos, nenhum trabalho entre eles. As tres agendas dispararam no mesmo
-    // instante e cada `despertar --reservar` avancou um degrau. A separacao de atores estava
-    // satisfeita — e ninguem revisou nada. Quando a tarefa fechou nao existia parecer algum
-    // contra ela; o parecer, bloqueante, apareceu 13 minutos DEPOIS do estado terminal.
-    //
-    // A separacao de atores responde 'quem', e respondia bem. Nao respondia 'o que foi feito',
-    // e para os degraus de julgamento a resposta tem de ser um artefato.
-    if (status === "em_conformidade" || status === "concluida") {
-      const { pareceresEm } = require("./revisao-critica.js");
-      const pareceres = pareceresEm(path.resolve(root, ".."), id);
-
-      // Porta 4 — merito aprovado sem parecer. `em_conformidade` AFIRMA que o merito foi
-      // julgado; sem artefato a afirmacao nao tem lastro, e o que nao esta escrito ninguem
-      // contesta. So `em_conformidade` exige: `concluida` vem depois e ja herda a exigencia.
-      if (status === "em_conformidade" && !pareceres.length) {
-        throw taskError("PARECER_AUSENTE", `Nenhum parecer 'avaliacao.revisao_critica' com alvo_entidade ${id}. Passar a em_conformidade sem parecer e declarar merito julgado sem julgar: escreva o parecer com 'node research/ferramentas/revisao-critica.js criar --alvo ${id} --severidade bloqueante|maior|menor --titulo "<o que foi medido>"' antes de transicionar.`);
-      }
-
-      // Porta 5 — encerrar por cima do bloqueio. Mesma regra que `validar.js` ja aplica a
-      // entidade em `propriedade.md`: enquanto houver parecer aberto E bloqueante, nao passa.
-      // Levantar o bloqueio exige resolver o parecer, nao contorna-lo. A saida e `bloqueada`,
-      // que exige --oportunidade e portanto devolve o achado a fila em vez de enterra-lo.
-      const travas = pareceres.filter((p) => p.estado === "aberta" && p.severidade === "bloqueante");
-      if (travas.length) {
-        throw taskError("PARECER_BLOQUEANTE_ABERTO", `${id} tem parecer bloqueante aberto: ${travas.map((p) => p.arquivo).join(", ")}. Resolva o parecer (estado: resolvida ou retirada) ou leve a tarefa a 'bloqueada' com --oportunidade; ${status} por cima do bloqueio apagaria a medicao que o parecer registrou.`);
-      }
-    }
-    const event = { version: 1, taskId: id, seq: current.events.length + 1, eventId: options.eventId || crypto.randomUUID(), at: options.at || new Date().toISOString(), type: "tarefa.transicao", payload: { estado_anterior: previous, estado_destino: status, motivo: options.reason || "Transicao operacional.", ...(options.ator ? { ator: options.ator } : {}), ...(options.oportunidade ? { oportunidade: options.oportunidade } : {}), ...(options.porCriterioDeMorte ? { por_criterio_de_morte: "sim" } : {}) }, prevHash: current.events.at(-1).hash };
-    event.hash = eventHash(event); appendEvent(directory, event);
-    const meta = current.projection.metadata;
-    const { title, objective, instructions } = projectionFields(directory, id);
-    writeAtomic(path.join(directory, "tarefa.md"), renderTask({ id, title, role: meta.papel, objective, instructions, authorship: meta.autoria, lab: meta.lab, classe: meta.classe, prioridade: meta.prioridade, morte: meta.criterio_de_morte, isencaoMorte: meta.isencao_criterio_de_morte, status, createdAt: meta.criado_em, updatedAt: event.at }));
-    const result = { event, state: readTask(root, id).state };
-    if (claimed) result.claimLease = claimed;
-    if (status === "resultado_entregue") releaseLease(path.join(directory, "lease"), options.claimToken);
-    return result;
-  } catch (error) {
-    if (claimed) {
-      try { releaseLease(path.join(directory, "lease"), claimed.token); } catch {}
-    }
-    throw error;
-  } finally { releaseLease(leaseDir, lease.token); }
-}
-
-function parseFlags(argv) { const [command, ...rest] = argv, flags = {}; for (let i = 0; i < rest.length; i += 2) { if (!rest[i]?.startsWith("--") || rest[i + 1] === undefined) throw taskError("INVALID_ARGUMENT", "Flags invalidas."); flags[rest[i].slice(2)] = rest[i + 1]; } return { command, flags }; }
-async function main(argv = process.argv.slice(2)) {
-  const { command, flags } = parseFlags(argv); if (!flags.root) throw taskError("INVALID_ARGUMENT", "--root e obrigatorio."); let result;
-  if (command === "create") result = await createTask(flags.root, { id: flags.id, title: flags.title, role: flags.role, objective: flags.objective, instructions: flags.instructions, lab: flags.lab, classe: flags.classe, prioridade: flags.prioridade, morte: flags.morte, isencaoMorte: flags["isencao-morte"] });
-  else if (command === "transition") result = await transitionTask(flags.root, flags.id, flags.status, { reason: flags.reason, ator: flags.ator, oportunidade: flags.oportunidade, porCriterioDeMorte: flags["por-criterio-de-morte"], eventId: flags["event-id"], owner: flags.owner, claimToken: flags["claim-token"], claimTtlMs: flags["claim-ttl-ms"] ? Number(flags["claim-ttl-ms"]) : undefined });
-  else if (command === "list") result = listTasks(flags.root, { status: flags.status ? flags.status.split(",") : undefined });
-  else if (command === "recover") result = await recoverTask(flags.root, flags.id);
-  else if (command === "show") result = readTask(flags.root, flags.id);
-  else if (command === "verify") { const task = readTask(flags.root, flags.id); result = { ok: true, id: task.state.id, status: task.state.status, events: task.events.length }; }
-  else throw taskError("INVALID_ARGUMENT", "Uso: tarefas.js create|transition|recover|show|verify --root <dir>.");
-  process.stdout.write(`${JSON.stringify(result, null, 2)}\n`);
-}
-
-module.exports = { CLASSES, PRIORIDADE_MAX, PRIORIDADE_MIN, PRIORIDADE_PADRAO, atorDe, createTask, leaseAtiva, listTasks, eventHash, readEvents, readTask, recoverTask, reduceEvents, resolveWithin, transitionTask, verifyEvents };
-if (require.main === module) main().catch((error) => { process.stderr.write(`[${error.code || "ERROR"}] ${error.message}\n`); process.exitCode = 1; });
-
-## research/projecoes/retrospectiva-2026-08-12.md
-
----
-id: RETRO-2026-08-12
-tipo_documento: avaliacao.retrospectiva
-estado_documental: final
-autoria: Guilherme Farias Lima
-criado_em: 2026-08-12
-atualizado_em: 2026-08-12
----
-
-# Retrospectiva do fluxo — 2026-08-12
-
-> GERADO por `research/ferramentas/retrospectiva.js`. Mede o fluxo, não a pesquisa.
-
-## Tarefas
-
-- total: **34**
-- `cancelada`: 12
-- `concluida`: 8
-- `criada`: 14
-
-## Falhas — e a distinção que importa
-
-| | |
-|---|--:|
-| falhas totais | 0 |
-| **morreram pelo próprio critério** (resultado) | **0** |
-| morreram sem chegar a testar (formulação) | 0 |
-| não absorvidas pelo lab | 0 |
-
-## Labs e fila
-
-- labs: 18, abertos 13, sem objeto **16**
-- oportunidades: 21, abertas 1, marcadas para lab 0
-- pareceres bloqueantes: **3**
-- transições históricas (válidas quando ocorreram, fora do `NEXT` atual): 8
-
-## Vazão — o fluxo está andando?
-
-> Reconstruída da cadeia de eventos: cada transição carrega `at`, então o tempo em cada
-> estado é a diferença entre transições consecutivas. Espera acumulada mede **gargalo**;
-> parada agora mede **o que está preso**. São perguntas diferentes.
-
-- concluídas: **20**, mediana de **8.5h** e **5** transições da criação ao fim
-- gargalo: **`criada`** com 193.5h somadas em 34 passagens
-- viva parada há mais tempo: **T-021** em `criada` há 0.1h
-
-| estado | espera acumulada | passagens | média |
-|---|--:|--:|--:|
-| `criada` | 193.5h | 34 | 5.7h |
-| `bloqueada` | 14.3h | 12 | 1.2h |
-| `montando_contexto` | 8.8h | 20 | 0.4h |
-| `resultado_entregue` | 1.3h | 8 | 0.2h |
-| `contexto_pendente` | 0.4h | 20 | 0h |
-| `reivindicada` | 0.1h | 8 | 0h |
-| `contexto_pronto` | 0h | 8 | 0h |
-| `executando` | 0h | 8 | 0h |
-| `em_revisao` | 0h | 8 | 0h |
+→ `main()` na linha 570 chama `medir()` e escreve a projecao em
+`research/projecoes/retrospectiva-<data>.md` sem nenhuma leitura de gatilho antes de
+emitir. Confere com a anomalia de §5.
+
+**A lacuna.** Ela nao esta na medicao — esta na **classificacao**. §7 declara
+`Estado de execucao: passou`. Esse rotulo nao e derivavel do criterio como
+pre-registrado, e a propria entrega diz por que, em dois lugares distintos.
 
 ## Achados
 
-### alta — dono: quem consegue produzir o artefato
+### Achado 1 — `maior` — §7 resolve, contra a evidencia do proprio documento, a polaridade que §6 declara nao resolver
 
-3 entidade(s) com parecer bloqueante aberto: C-020, C-043, C-097. Trabalho a jusante segue se apoiando no que esta contestado.
+O criterio de morte, repetido verbatim em `bundle/instrucoes.md` e em §1 da entrega, e:
+*"com 10+ tarefas terminais acumuladas desde a ultima retrospectiva, rodar o
+`despertar.js`: se ele **nao** despachar o papel que executa a retrospectiva, a tarefa
+derivada **falhou**"*.
 
-### media — dono: diretor
+O que a entrega mediu: `despertar.js --ator agente-3` despachou `montador-contexto` para
+T-049, e a busca no JSON de saida deu `retrospectiv` → false (§5). Ou seja: **nao
+despachou**. A aplicacao literal do criterio pre-registrado leva a `falhou`.
 
-16 de 18 labs sem objeto declarado. Lab sem objeto nao admite tarefa com escopo conferivel, e o diretor e quem formula na primeira passagem.
+A entrega declara `passou`, e as duas premissas que sustentariam esse rotulo estao, no
+mesmo documento, declaradas ausentes:
 
-## research/projecoes/retrospectiva-2026-08-13.md
+1. **§2:** *"Acumulo DESDE o marco (2026-08-18 -> agora): **NAO MEDIDO**"*, e, na mesma
+   secao, *"a premissa '10+ terminais acumuladas' do criterio de morte **nao esta
+   estabelecida neste instante**"*. Um criterio condicional cuja antecedente nao foi
+   estabelecida nao produz veredito — nem `passou` nem `falhou`;
+2. **§6:** *"**Nao promovo conclusao sobre isso e nao altero o criterio**... deixo a
+   decisao de merito para o `revisor-critico`"*. §7, a secao seguinte, promove a conclusao
+   que §6 acabou de reservar ao critico.
+
+Isto e reinterpretacao de criterio depois de ver o resultado. Nao acuso ma-fe: a
+inversao de polaridade herdada de OP-054 e real, foi bem medida em §6, e sob a leitura de
+escopo ("medir se o gatilho tem quem o verifique") `passou` e a leitura *sensata*. Mas
+sensato nao e pre-registrado, e o rotulo entrou sem que a troca de leitura fosse declarada
+como troca.
+
+**Alcance:** invalida **em parte**, e a parte e estreita. Nao toca a hipotese de §1 nem
+nenhuma das 8 medicoes de §8 — todas se sustentam sozinhas, e refiz 4 delas acima. Toca
+exclusivamente o rotulo `Estado de execucao` de §7 e o que ele autoriza a jusante.
+
+**Menor conserto:** trocar, em §7, `Estado de execucao: passou` por *"criterio de morte
+**inaplicavel** nesta rodada: a antecedente '10+ terminais desde o marco' nao foi
+estabelecida (§2) e a polaridade do consequente esta contestada (§6); o veredito de
+execucao fica com o revisor"*. Uma linha. Nada mais no documento muda.
+
+### Achado 2 — `menor` — §3 anuncia 6 papeis distintos e enumera 7
+
+§3 escreve: *"Sao **15 sitios** de despacho e **6 papeis distintos** — `revisor-critico`,
+`revisor-integrador`, o papel escrito na tarefa, `montador-contexto`, `diretor`, `curador`,
+`planejador`"*. A lista tem **7** entradas.
+
+Verificado por `grep -nE "papel:|papel =|arquivoDePapel\(" research/ferramentas/despertar.js`
+na fonte congelada: os 9 sitios do array retornam `revisor-critico` (114, 126),
+`revisor-integrador` (120), `t.papel` (141, 147, 153) e `montador-contexto` (159, 165, 171);
+os 6 ramos posteriores retornam `diretor` (370, 393, 413, 434), `curador` (456) e
+`planejador` (478). **7 papeis distintos**, 15 sitios. O "6" parece arrastado da contagem
+correta de *ramos* posteriores ("6 ramos de despacho"), duas frases acima.
+
+**Alcance:** invalida **nada**. A conclusao de §3 e sobre a *ausencia* de retrospectiva
+entre eles, e ela vale igual com 6 ou com 7 — conferi os 15 sitios um a um.
+
+**Menor conserto:** trocar `6 papeis distintos` por `7 papeis distintos`.
+
+## Explicação rival
+
+A explicacao mais barata que produziria as mesmas observacoes: **a retrospectiva e
+despachada normalmente, so que por fora de `despertar.js`** — um humano ou uma agenda roda
+a ferramenta, e "ninguem dispara a retrospectiva" seria falso, sendo verdade apenas o
+enunciado mais fraco "`despertar.js` nao a dispara". As seis projecoes emitidas em datas
+consecutivas sao evidencia *a favor* dessa rival, nao contra ela.
+
+**Ela nao foi excluida, e a entrega tambem nao finge ter excluido.** §8 fecha com:
+*"Nao afirmo que a retrospectiva nunca roda — as 6 projecoes provam que roda. Afirmo que
+nada dentro do sistema medido a dispara por gatilho: quem a dispara esta fora do que este
+bundle congela"*. Esse e exatamente o enunciado fraco, e e o unico que a evidencia
+sustenta. A rival, portanto, nao derruba a entrega — derruba o **titulo** de T-046
+("ninguem dispara a retrospectiva"), que afirma mais do que o resultado estabelece. Registro
+como desalinhamento entre titulo de tarefa e escopo entregue, nao como achado contra a
+entrega: quem escreveu o titulo foi a derivacao de OP-054, nao o executor.
+
+Uma segunda rival, mais barata ainda, eu **excluo**: *"a condicao existe, e so nao ativou
+porque o acumulo estava abaixo de 10 na hora da execucao"*. Ela morre na varredura
+estatica — os 15 sitios de despacho estao todos no codigo congelado e nenhum menciona
+retrospectiva sob qualquer estado de fila. A ausencia e propriedade da fonte, invariante ao
+acumulo, e a entrega ja constroi esse argumento em §5. E o passo que faz a execucao unica
+ser suficiente, e ele esta correto.
+
+## O que não caiu
+
+1. **A hipotese de §1 se sustenta.** Refiz a varredura de 8 termos e a enumeracao dos 15
+   sitios de despacho na fonte congelada: nenhum ponto de `despertar.js` verifica o gatilho,
+   e nenhum despacha o ato. Apoiada.
+2. **A aritmetica de §2.** Recontei as quatro projecoes que declaram periodo: 13, 16, 6, 7.
+   Todas conferem com as parcelas das proprias projecoes.
+3. **O argumento estatico de §5**, que e o que carrega o peso da conclusao. Uma execucao
+   isolada seria evidencia fraca; a entrega sabe disso, diz isso, e nao apoia a conclusao
+   nela.
+4. **A leitura de `planejar.js` (§4).** `regraDoVazio` le pulso ja escrito e nao o dispara —
+   confere com `sed -n '185,192p' research/ferramentas/retrospectiva.js`. E o elo
+   intermediario que o bundle mandava checar, e checar mudou a resposta na direcao certa
+   (agrava, nao alivia).
+5. **A anomalia de §5 sobre `retrospectiva.js main()`.** Verifiquei a linha 570 e a escrita
+   incondicional: procede.
+6. **A disciplina de ausencia (papel §2, pergunta 9).** Nenhuma afirmacao de ausencia foi
+   feita sem nomear o comando e a lista de termos. A metade `AGENTS.md` do objetivo esta
+   declarada **NAO MEDIDA** em §8 e nao foi substituida por memoria nem por inferencia —
+   que era a tentacao obvia e a armadilha que a pergunta 9 existe para pegar.
+7. **Os quatro criterios de aceitacao do bundle.** (1) declara medido, nao medido e limite;
+   (2) toda afirmacao sobre o repositorio nomeia o comando; (3) o marco aparece com data e
+   contagem; (4) a metade `AGENTS.md` aparece explicitamente como nao medida. Os quatro
+   cumpridos.
+
+Nao encontrei defeito nas medicoes. Isso e resultado, nao endosso: o parecer e `maior`
+porque a classificacao nao acompanha as medicoes, nao porque as medicoes falhem.
+
+## Menor conserto
+
+Uma linha em §7: trocar `Estado de execucao: passou` por *"criterio de morte inaplicavel
+nesta rodada — antecedente nao estabelecida (§2), polaridade do consequente contestada
+(§6)"*. E, opcionalmente, `6 papeis` → `7 papeis` em §3.
+
+Feito isso, o parecer deixa de ser `maior`: nenhuma das 8 medicoes de §8 precisa mudar, e a
+hipotese continua apoiada.
+
+## Oportunidades
+
+As quatro propostas de `outbox/propostas.md` foram decididas por `agente-1` em 2026-08-19
+(`propor.js confirmar --aceitar 1,2,3,4`). Todas sao do tipo `oportunidade`, e a ferramenta
+as encaminha para `oportunidades.js criar` em vez de cria-las — as quatro foram aceitas no
+merito e registradas na fila (ver `## Decisão de agente-1` no proprio `propostas.md`):
+
+- **OP-188** — `retrospectiva.js main()` emite sem checar o gatilho e nomeia por data local
+  (`papel_alvo: revisor-critico`);
+- **OP-189** — nenhuma projecao registra qual dos quatro itens do gatilho disparou
+  (`papel_alvo: revisor-critico`);
+- **OP-190** — criterio de morte herdado literal da origem inverte de polaridade quando a
+  derivada mede em vez de consertar (`papel_alvo: planejador`);
+- **OP-191** — `regraDoVazio` depende de dois pulsos emitidos a mao (`papel_alvo: diretor`).
+
+Nenhuma foi recusada por merito.
+
+Registro ainda, como oportunidade propria deste parecer — **OP-192**,
+`papel_alvo: planejador` —, o desalinhamento entre o **titulo**
+de T-046 ("ninguem dispara a retrospectiva") e o escopo que `bundle/instrucoes.md`
+autorizou medir ("se o gatilho tem quem o verifique **dentro do sistema congelado**"): a
+explicacao rival acima mostra que o titulo afirma mais do que qualquer entrega sob esse
+bundle poderia estabelecer.
+
+## research/tarefas/T-046/outbox/resultado.md
 
 ---
-id: RETRO-2026-08-13
-tipo_documento: avaliacao.retrospectiva
+id: RES-T-046
+tipo_documento: operacao.resultado
 estado_documental: final
 autoria: Guilherme Farias Lima
-criado_em: 2026-08-13
-atualizado_em: 2026-08-13
----
-
-# Retrospectiva do fluxo — 2026-08-13
-
-> GERADO por `research/ferramentas/retrospectiva.js`. Mede o fluxo, não a pesquisa.
-
-## Tarefas
-
-- total: **34**
-- `cancelada`: 12
-- `concluida`: 8
-- `contexto_pronto`: 1
-- `criada`: 12
-- `falhou`: 1
-
-## Falhas — e a distinção que importa
-
-| | |
-|---|--:|
-| falhas totais | 1 |
-| **morreram pelo próprio critério** (resultado) | **0** |
-| morreram sem chegar a testar (formulação) | 1 |
-| não absorvidas pelo lab | 0 |
-
-## Labs e fila
-
-- labs: 18, abertos 13, sem objeto **16**
-- oportunidades: 28, abertas 5, marcadas para lab 0
-- pareceres bloqueantes: **3**
-- transições históricas (válidas quando ocorreram, fora do `NEXT` atual): 8
-
-## Defeitos vivos, por classe
-
-> Agrega **causa**, não contagem. Nasceu de uma revisão adversarial que mediu os achados
-> de uma sessão e mostrou que não eram N problemas — eram poucas formas repetidas.
-> Defeito encerrado antes de o campo existir aparece como `nao_classificada`, e não como
-> coberto: classificá-lo hoje seria atribuir causa que ninguém observou.
-
-| classe | vivos |
-|---|--:|
-| `divergencia-nao-comparada` | 7 |
-| `conclusao-alem-da-amostra` | 1 |
-| `passivo-cientifico` | 1 |
-
-## Vazão — o fluxo está andando?
-
-> Reconstruída da cadeia de eventos: cada transição carrega `at`, então o tempo em cada
-> estado é a diferença entre transições consecutivas. Espera acumulada mede **gargalo**;
-> parada agora mede **o que está preso**. São perguntas diferentes.
-
-- concluídas: **21**, mediana de **8.5h** e **5** transições da criação ao fim
-- gargalo: **`criada`** com 543.9h somadas em 34 passagens
-- viva parada há mais tempo: **T-021** em `criada` há 26.9h
-
-| estado | espera acumulada | passagens | média |
-|---|--:|--:|--:|
-| `criada` | 543.9h | 34 | 16h |
-| `resultado_entregue` | 22.4h | 9 | 2.5h |
-| `bloqueada` | 14.5h | 13 | 1.1h |
-| `montando_contexto` | 8.9h | 23 | 0.4h |
-| `contexto_pronto` | 0.7h | 10 | 0.1h |
-| `contexto_pendente` | 0.5h | 23 | 0h |
-| `reivindicada` | 0.2h | 9 | 0h |
-| `em_revisao` | 0.2h | 9 | 0h |
-| `executando` | 0.1h | 9 | 0h |
-
-## Achados
-
-### alta — dono: quem formula a tarefa
-
-1 de 1 falhas nao chegaram a testar o que prometiam. Isso e defeito de formulacao, nao de execucao, e cada uma consumiu um ciclo de montagem, execucao e revisao antes de aparecer.
-
-### alta — dono: quem consegue produzir o artefato
-
-3 entidade(s) com parecer bloqueante aberto: C-020, C-043, C-097. Trabalho a jusante segue se apoiando no que esta contestado.
-
-### media — dono: diretor
-
-16 de 18 labs sem objeto declarado. Lab sem objeto nao admite tarefa com escopo conferivel, e o diretor e quem formula na primeira passagem.
-
-## research/projecoes/retrospectiva-2026-08-14.md
-
----
-id: RETRO-2026-08-14
-tipo_documento: avaliacao.retrospectiva
-estado_documental: final
-autoria: Guilherme Farias Lima
-criado_em: 2026-08-14
-atualizado_em: 2026-08-14
----
-
-# Retrospectiva do fluxo — 2026-08-14
-
-> GERADO por `research/ferramentas/retrospectiva.js`. Mede o fluxo e, na seção
-> `## Pulso da pesquisa`, o fim que o fluxo serve.
-
-## Pulso da pesquisa
-
-> Par da retrospectiva (`research/governanca/protocolos/pulso-da-pesquisa.md`): mede a
-> **pesquisa**, não o fluxo. Resultado negativo conta como progresso; o que se acusa aqui
-> é hipótese **não testada**, nunca hipótese que caiu.
-
-- período: de **2026-08-13** (pulso anterior) até **2026-08-14**
-- **hipóteses testadas: 1** — T-033 (`concluida`) — fonte: eventos das tarefas de classe `pesquisa` terminais que responderam à própria pergunta (`falhou` só conta pelo critério de morte)
-- tarefas terminais no período, por classe: `migracao` 11, `pesquisa` 2 — fonte: campo `classe` de `tarefa.md`
-- movimentos de fase/estado epistemológico: **3** lote(s) registrado(s) — fonte: `research/migracao/propriedade.log.md`
-- labs com atividade registrada: **0** de 18 — fonte: última entrada datada de cada `lab.log.md`
-- oportunidades de pesquisa: abertas **1** (idade mediana 3 dia(s)), aceitas/em tarefa 0 — fonte: front matter em `research/oportunidades/`
-
-<!-- pulso hipoteses_testadas=1 periodo=2026-08-13..2026-08-14 -->
-
-## Tarefas
-
-- total: **41**
-- `cancelada`: 19
-- `concluida`: 13
-- `contexto_pronto`: 1
-- `criada`: 7
-- `falhou`: 1
-
-## Falhas — e a distinção que importa
-
-| | |
-|---|--:|
-| falhas totais | 1 |
-| **morreram pelo próprio critério** (resultado) | **0** |
-| morreram sem chegar a testar (formulação) | 1 |
-| não absorvidas pelo lab | 0 |
-
-## Labs e fila
-
-- labs: 18, abertos 13, sem objeto **16**
-- oportunidades: 52, abertas 14, marcadas para lab 0
-- pareceres bloqueantes: **4**
-- transições históricas (válidas quando ocorreram, fora do `NEXT` atual): 8
-
-## Defeitos vivos, por classe
-
-> Agrega **causa**, não contagem. Nasceu de uma revisão adversarial que mediu os achados
-> de uma sessão e mostrou que não eram N problemas — eram poucas formas repetidas.
-> Defeito encerrado antes de o campo existir aparece como `nao_classificada`, e não como
-> coberto: classificá-lo hoje seria atribuir causa que ninguém observou.
-
-| classe | vivos |
-|---|--:|
-| `divergencia-nao-comparada` | 14 |
-| `conclusao-alem-da-amostra` | 2 |
-| `passivo-cientifico` | 1 |
-
-## Vazão — o fluxo está andando?
-
-> Reconstruída da cadeia de eventos: cada transição carrega `at`, então o tempo em cada
-> estado é a diferença entre transições consecutivas. Espera acumulada mede **gargalo**;
-> parada agora mede **o que está preso**. São perguntas diferentes.
-
-- concluídas: **33**, mediana de **25.5h** e **5** transições da criação ao fim
-- gargalo: **`criada`** com 785h somadas em 41 passagens
-- viva parada há mais tempo: **T-035** em `criada` há 0.9h
-
-| estado | espera acumulada | passagens | média |
-|---|--:|--:|--:|
-| `criada` | 785h | 41 | 19.1h |
-| `resultado_entregue` | 33.5h | 14 | 2.4h |
-| `bloqueada` | 14.5h | 20 | 0.7h |
-| `montando_contexto` | 9.3h | 35 | 0.3h |
-| `contexto_pronto` | 2.7h | 15 | 0.2h |
-| `em_conformidade` | 2.6h | 5 | 0.5h |
-| `reivindicada` | 2.3h | 14 | 0.2h |
-| `contexto_pendente` | 1h | 35 | 0h |
-| `em_revisao` | 0.9h | 14 | 0.1h |
-| `executando` | 0.4h | 14 | 0h |
-
-## Achados
-
-### alta — dono: quem formula a tarefa
-
-1 de 1 falhas nao chegaram a testar o que prometiam. Isso e defeito de formulacao, nao de execucao, e cada uma consumiu um ciclo de montagem, execucao e revisao antes de aparecer.
-
-### alta — dono: quem consegue produzir o artefato
-
-4 entidade(s) com parecer bloqueante aberto: T-033, C-020, C-043, C-097. Trabalho a jusante segue se apoiando no que esta contestado.
-
-### media — dono: diretor
-
-16 de 18 labs sem objeto declarado. Lab sem objeto nao admite tarefa com escopo conferivel, e o diretor e quem formula na primeira passagem.
-
-## research/projecoes/retrospectiva-2026-08-15.md
-
----
-id: RETRO-2026-08-15
-tipo_documento: avaliacao.retrospectiva
-estado_documental: final
-autoria: Guilherme Farias Lima
-criado_em: 2026-08-15
-atualizado_em: 2026-08-15
----
-
-# Retrospectiva do fluxo — 2026-08-15
-
-> GERADO por `research/ferramentas/retrospectiva.js`. Mede o fluxo e, na seção
-> `## Pulso da pesquisa`, o fim que o fluxo serve.
-
-## Pulso da pesquisa
-
-> Par da retrospectiva (`research/governanca/protocolos/pulso-da-pesquisa.md`): mede a
-> **pesquisa**, não o fluxo. Resultado negativo conta como progresso; o que se acusa aqui
-> é hipótese **não testada**, nunca hipótese que caiu.
-
-- período: de **2026-08-14** (pulso anterior) até **2026-08-15**
-- **hipóteses testadas: 0** — fonte: eventos das tarefas de classe `pesquisa` terminais que responderam à própria pergunta (`falhou` só conta pelo critério de morte; parecer bloqueante aberto não conta)
-- contestadas, fora da conta: T-033 (`concluida`, bloqueante aberto) — resposta em disputa não é resposta
-- tarefas terminais no período, por classe: `migracao` 15, `pesquisa` 1 — fonte: campo `classe` de `tarefa.md`
-- movimentos de fase/estado epistemológico: **3** lote(s) no período + **7** com data ilegível no log, contados à parte por não terem período — fonte: `research/migracao/propriedade.log.md`
-- labs com atividade registrada: **0** de 18 — fonte: última entrada datada de cada `lab.log.md`
-- oportunidades de pesquisa: abertas **3** (idade mediana 1 dia(s)), aceitas/em tarefa 0 — fonte: front matter em `research/oportunidades/`
-
-<!-- pulso hipoteses_testadas=0 periodo=2026-08-14..2026-08-15 -->
-
-## Tarefas
-
-- total: **41**
-- `cancelada`: 19
-- `concluida`: 17
-- `contexto_pronto`: 1
-- `em_revisao`: 3
-- `falhou`: 1
-
-## Falhas — e a distinção que importa
-
-| | |
-|---|--:|
-| falhas totais | 1 |
-| **morreram pelo próprio critério** (resultado) | **0** |
-| morreram sem chegar a testar (formulação) | 1 |
-| não absorvidas pelo lab | 0 |
-
-## Labs e fila
-
-- labs: 18, abertos 13, sem objeto **2**
-- oportunidades: 84, abertas 36, marcadas para lab 0
-- pareceres bloqueantes: **5**
-- transições históricas (válidas quando ocorreram, fora do `NEXT` atual): 8
-
-## Defeitos vivos, por classe
-
-> Agrega **causa**, não contagem. Nasceu de uma revisão adversarial que mediu os achados
-> de uma sessão e mostrou que não eram N problemas — eram poucas formas repetidas.
-> Defeito encerrado antes de o campo existir aparece como `nao_classificada`, e não como
-> coberto: classificá-lo hoje seria atribuir causa que ninguém observou.
-
-| classe | vivos |
-|---|--:|
-| `divergencia-nao-comparada` | 20 |
-| `conclusao-alem-da-amostra` | 4 |
-| `residuo-de-conserto` | 4 |
-| `passivo-cientifico` | 2 |
-| `regressao` | 1 |
-
-## Vazão — o fluxo está andando?
-
-> Reconstruída da cadeia de eventos: cada transição carrega `at`, então o tempo em cada
-> estado é a diferença entre transições consecutivas. Espera acumulada mede **gargalo**;
-> parada agora mede **o que está preso**. São perguntas diferentes.
-
-- concluídas: **37**, mediana de **24.3h** e **5** transições da criação ao fim
-- gargalo: **`criada`** com 808h somadas em 41 passagens
-- viva parada há mais tempo: **T-034** em `em_revisao` há 12.4h
-
-| estado | espera acumulada | passagens | média |
-|---|--:|--:|--:|
-| `criada` | 808h | 41 | 19.7h |
-| `contexto_pronto` | 54.8h | 22 | 2.5h |
-| `resultado_entregue` | 38.4h | 21 | 1.8h |
-| `em_revisao` | 19.6h | 21 | 0.9h |
-| `bloqueada` | 14.5h | 20 | 0.7h |
-| `montando_contexto` | 12.5h | 42 | 0.3h |
-| `em_conformidade` | 5.8h | 9 | 0.6h |
-| `reivindicada` | 2.7h | 21 | 0.1h |
-| `contexto_pendente` | 1.2h | 42 | 0h |
-| `executando` | 1.2h | 21 | 0.1h |
-
-## Achados
-
-### alta — dono: quem formula a tarefa
-
-1 de 1 falhas nao chegaram a testar o que prometiam. Isso e defeito de formulacao, nao de execucao, e cada uma consumiu um ciclo de montagem, execucao e revisao antes de aparecer.
-
-### alta — dono: quem consegue produzir o artefato
-
-5 entidade(s) com parecer bloqueante aberto: T-033, C-020, C-043, C-097, T-038. Trabalho a jusante segue se apoiando no que esta contestado.
-
-## research/projecoes/retrospectiva-2026-08-16.md
-
----
-id: RETRO-2026-08-16
-tipo_documento: avaliacao.retrospectiva
-estado_documental: final
-autoria: Guilherme Farias Lima
-criado_em: 2026-08-16
-atualizado_em: 2026-08-16
----
-
-# Retrospectiva do fluxo — 2026-08-16
-
-> GERADO por `research/ferramentas/retrospectiva.js`. Mede o fluxo e, na seção
-> `## Pulso da pesquisa`, o fim que o fluxo serve.
-
-## Pulso da pesquisa
-
-> Par da retrospectiva (`research/governanca/protocolos/pulso-da-pesquisa.md`): mede a
-> **pesquisa**, não o fluxo. Resultado negativo conta como progresso; o que se acusa aqui
-> é hipótese **não testada**, nunca hipótese que caiu.
-
-- período: de **2026-08-15** (pulso anterior) até **2026-08-16**
-- **hipóteses testadas: 0** — fonte: eventos das tarefas de classe `pesquisa` terminais que responderam à própria pergunta (`falhou` só conta pelo critério de morte; parecer bloqueante aberto não conta)
-- tarefas terminais no período, por classe: `migracao` 6 — fonte: campo `classe` de `tarefa.md`
-- movimentos de fase/estado epistemológico: **2** lote(s) no período + **9** com data ilegível no log, contados à parte por não terem período — fonte: `research/migracao/propriedade.log.md`
-- labs com atividade registrada: **0** de 18 — fonte: última entrada datada de cada `lab.log.md`
-- oportunidades de pesquisa: abertas **8** (idade mediana 2 dia(s)), aceitas/em tarefa 1 — fonte: front matter em `research/oportunidades/`
-
-<!-- pulso hipoteses_testadas=0 periodo=2026-08-15..2026-08-16 -->
-
-## Tarefas
-
-- total: **52**
-- `bloqueada`: 1
-- `cancelada`: 20
-- `concluida`: 18
-- `contexto_pronto`: 3
-- `criada`: 7
-- `em_conformidade`: 1
-- `falhou`: 1
-- `reivindicada`: 1
-
-## Falhas — e a distinção que importa
-
-| | |
-|---|--:|
-| falhas totais | 1 |
-| **morreram pelo próprio critério** (resultado) | **0** |
-| morreram sem chegar a testar (formulação) | 1 |
-| não absorvidas pelo lab | 0 |
-
-## Labs e fila
-
-- labs: 18, abertos 13, sem objeto **2**
-- oportunidades: 113, abertas 35, marcadas para lab 2
-- pareceres bloqueantes: **5**
-- transições históricas (válidas quando ocorreram, fora do `NEXT` atual): 8
-
-## Defeitos vivos, por classe
-
-> Agrega **causa**, não contagem. Nasceu de uma revisão adversarial que mediu os achados
-> de uma sessão e mostrou que não eram N problemas — eram poucas formas repetidas.
-> Defeito encerrado antes de o campo existir aparece como `nao_classificada`, e não como
-> coberto: classificá-lo hoje seria atribuir causa que ninguém observou.
-
-| classe | vivos |
-|---|--:|
-| `divergencia-nao-comparada` | 20 |
-| `conclusao-alem-da-amostra` | 5 |
-| `residuo-de-conserto` | 5 |
-| `passivo-cientifico` | 2 |
-| `regressao` | 1 |
-
-## Vazão — o fluxo está andando?
-
-> Reconstruída da cadeia de eventos: cada transição carrega `at`, então o tempo em cada
-> estado é a diferença entre transições consecutivas. Espera acumulada mede **gargalo**;
-> parada agora mede **o que está preso**. São perguntas diferentes.
-
-- concluídas: **39**, mediana de **23h** e **9** transições da criação ao fim
-- gargalo: **`criada`** com 975h somadas em 52 passagens
-- viva parada há mais tempo: **T-045** em `criada` há 21.3h
-
-| estado | espera acumulada | passagens | média |
-|---|--:|--:|--:|
-| `criada` | 975h | 52 | 18.7h |
-| `contexto_pronto` | 95.5h | 26 | 3.7h |
-| `em_revisao` | 56.2h | 23 | 2.4h |
-| `resultado_entregue` | 50.1h | 23 | 2.2h |
-| `bloqueada` | 14.9h | 21 | 0.7h |
-| `montando_contexto` | 12.8h | 46 | 0.3h |
-| `em_conformidade` | 6.6h | 12 | 0.6h |
-| `reivindicada` | 2.8h | 23 | 0.1h |
-| `contexto_pendente` | 1.9h | 46 | 0h |
-| `executando` | 1.4h | 22 | 0.1h |
-
-## Achados
-
-### alta — dono: quem formula a tarefa
-
-1 de 1 falhas nao chegaram a testar o que prometiam. Isso e defeito de formulacao, nao de execucao, e cada uma consumiu um ciclo de montagem, execucao e revisao antes de aparecer.
-
-### alta — dono: quem consegue produzir o artefato
-
-5 entidade(s) com parecer bloqueante aberto: T-033, C-020, C-043, C-097, T-038. Trabalho a jusante segue se apoiando no que esta contestado.
-
-### baixa — dono: curador
-
-2 oportunidade(s) marcada(s) para virar lab e ainda sem lab.
-
-### alta — dono: planejador
-
-Dois pulsos consecutivos com ZERO hipotese testada (ate 2026-08-16). A regra do vazio esta EM VIGOR: oportunidade de pesquisa com artefato pronto passa a frente de defeito de rastreabilidade na ordem de escolha, ate um pulso registrar ao menos uma hipotese testada (planejador.md secao 4). O rito esta andando e a ciencia nao.
-
-## research/projecoes/retrospectiva-2026-08-18.md
-
----
-id: RETRO-2026-08-18
-tipo_documento: avaliacao.retrospectiva
-estado_documental: final
-autoria: Guilherme Farias Lima
+gerado_por: agente-cientifico
+ator: agente-3
+tarefa_id: T-046
+bundle_id: bundle:a352bf0c-ef06-4230-818c-5a367a919f40
 criado_em: 2026-08-18
 atualizado_em: 2026-08-18
 ---
 
-# Retrospectiva do fluxo — 2026-08-18
+# RES-T-046 — quem verifica o gatilho da melhoria continua, e quem despacha o ato
 
-> GERADO por `research/ferramentas/retrospectiva.js`. Mede o fluxo e, na seção
-> `## Pulso da pesquisa`, o fim que o fluxo serve.
+## 0. Aceite do bundle (papel §1)
 
-## Pulso da pesquisa
+Conferi por `sha256sum`, de `bundle/arquivos/`, as 10 entradas que sustentam esta medicao
+contra `bundle/prova-contexto.md`. **10 de 10 conferem**, byte a byte:
 
-> Par da retrospectiva (`research/governanca/protocolos/pulso-da-pesquisa.md`): mede a
-> **pesquisa**, não o fluxo. Resultado negativo conta como progresso; o que se acusa aqui
-> é hipótese **não testada**, nunca hipótese que caiu.
+```
+cd research/tarefas/T-046/bundle/arquivos && sha256sum \
+  research/ferramentas/despertar.js research/ferramentas/planejar.js \
+  research/ferramentas/retrospectiva.js research/ferramentas/tarefas.js \
+  research/governanca/protocolos/melhoria-continua.md \
+  research/governanca/protocolos/pulso-da-pesquisa.md \
+  research/governanca/FLUXO.md research/governanca/DESPERTAR.md \
+  research/projecoes/retrospectiva-2026-08-18.md \
+  research/oportunidades/OP-054-*.md
+```
 
-- período: de **2026-08-16** (pulso anterior) até **2026-08-18**
-- **hipóteses testadas: 6** — T-034 (`concluida`), T-042 (`concluida`), T-043 (`concluida`), T-044 (`concluida`), T-054 (`concluida`), T-060 (`concluida`) — fonte: eventos das tarefas de classe `pesquisa` terminais que responderam à própria pergunta (`falhou` só conta pelo critério de morte; parecer bloqueante aberto não conta)
-- tarefas terminais no período, por classe: `pesquisa` 6, `migracao` 1 — fonte: campo `classe` de `tarefa.md`
-- movimentos de fase/estado epistemológico: **2** lote(s) no período + **9** com data ilegível no log, contados à parte por não terem período — fonte: `research/migracao/propriedade.log.md`
-- labs com atividade registrada: **0** de 18 — fonte: última entrada datada de cada `lab.log.md`
-- oportunidades de pesquisa: abertas **11** (idade mediana 4 dia(s)), aceitas/em tarefa 1 — fonte: front matter em `research/oportunidades/`
+Objetivo unico, criterio de morte presente, `outbox/MANIFESTO.md` declara `resultado.md` e
+`propostas.md`. Aceito.
 
-<!-- pulso hipoteses_testadas=6 periodo=2026-08-16..2026-08-18 -->
+## 1. Hipotese pre-registrada (papel §2)
 
-## Tarefas
+- **Hipotese:** se o gatilho por acumulo de `melhoria-continua.md` §1 nao esta inscrito em
+  nenhuma condicao de despacho, entao nenhum ponto do sistema o verifica e nenhum ator e
+  despachado para executar a retrospectiva, porque a unica via de despacho do fluxo e a
+  escada de `despertar.js` e ela e indexada por **estado de tarefa**, e "10 terminais desde
+  a ultima retrospectiva" nao e estado de tarefa.
+- **Predicao:** ao varrer as fontes congeladas por termos do gatilho e ao rodar
+  `despertar.js` em modo de inspecao, nao aparece condicao nem papel de retrospectiva.
+- **Criterio de sucesso:** apoiada se a varredura nao achar condicao e a execucao nao
+  despachar o ato.
+- **Criterio de morte (pre-registrado, repetido da tarefa):** com 10+ tarefas terminais
+  acumuladas desde a ultima retrospectiva, rodar o `despertar.js`: se ele nao despachar o
+  papel que executa a retrospectiva, a tarefa derivada falhou. **Ver §6 — a polaridade
+  deste criterio esta invertida em relacao ao escopo de T-046, e isso e achado.**
+- **Rigor pretendido:** R2. Ressalva: a regua R0–R4 **nao esta congelada neste bundle** —
+  nenhum dos 46 arquivos de `arquivos/` a define. Declaro o rotulo sem poder ancora-lo.
 
-- total: **64**
-- `bloqueada`: 8
-- `cancelada`: 20
-- `concluida`: 25
-- `contexto_pendente`: 6
-- `criada`: 3
-- `em_revisao`: 1
-- `falhou`: 1
+## 2. MARCO (passo 1 das instrucoes) — data e contagem
 
-## Falhas — e a distinção que importa
+**Marco = `RETRO-2026-08-18`**, a retrospectiva mais recente congelada
+(`research/projecoes/retrospectiva-2026-08-18.md`, sha256 `2ccf173d...a009f`).
 
-| | |
-|---|--:|
-| falhas totais | 1 |
-| **morreram pelo próprio critério** (resultado) | **0** |
-| morreram sem chegar a testar (formulação) | 1 |
-| não absorvidas pelo lab | 0 |
+Comando:
 
-## Labs e fila
+```
+for d in 12 13 14 15 16 18; do f=research/projecoes/retrospectiva-2026-08-$d.md; \
+  echo "### $f"; grep -nEi "periodo|período|terminais|pulso hipoteses" "$f"; done
+```
 
-- labs: 18, abertos 13, sem objeto **2**
-- oportunidades: 168, abertas 86, marcadas para lab 3
-- pareceres bloqueantes: **5**
-- transições históricas (válidas quando ocorreram, fora do `NEXT` atual): 8
+| retrospectiva | periodo declarado | terminais no periodo (fonte: a propria projecao) | cruzou 10? |
+|---|---|--:|---|
+| 2026-08-12 | — (sem secao de pulso) | nao declarado | nao medivel |
+| 2026-08-13 | — (sem secao de pulso) | nao declarado | nao medivel |
+| 2026-08-14 | 2026-08-13 -> 2026-08-14 | `migracao` 11 + `pesquisa` 2 = **13** | sim |
+| 2026-08-15 | 2026-08-14 -> 2026-08-15 | `migracao` 15 + `pesquisa` 1 = **16** | sim |
+| 2026-08-16 | 2026-08-15 -> 2026-08-16 | `migracao` 6 = **6** | **nao** |
+| 2026-08-18 | 2026-08-16 -> 2026-08-18 | `pesquisa` 6 + `migracao` 1 = **7** | **nao** |
 
-## Defeitos vivos, por classe
+Somas recomputaveis das parcelas da linha "tarefas terminais no periodo, por classe" de
+cada projecao. Contagem, nao densidade.
 
-> Agrega **causa**, não contagem. Nasceu de uma revisão adversarial que mediu os achados
-> de uma sessão e mostrou que não eram N problemas — eram poucas formas repetidas.
-> Defeito encerrado antes de o campo existir aparece como `nao_classificada`, e não como
-> coberto: classificá-lo hoje seria atribuir causa que ninguém observou.
+**Acumulo DESDE o marco (2026-08-18 -> agora): NAO MEDIDO.** Contar tarefas terminais vivas
+exigiria varrer `research/tarefas/` no repositorio, fora de `bundle/arquivos/`, e o bundle
+autoriza exatamente um comando externo (§5). Nao forcei a medicao e nao inventei outro
+marco. **Consequencia declarada:** a premissa "10+ terminais acumuladas" do criterio de
+morte **nao esta estabelecida neste instante**. Ver §5 para por que isso nao derruba o
+resultado.
 
-| classe | vivos |
-|---|--:|
-| `divergencia-nao-comparada` | 44 |
-| `residuo-de-conserto` | 13 |
-| `passivo-cientifico` | 11 |
-| `conclusao-alem-da-amostra` | 10 |
-| `regressao` | 2 |
+## 3. Passo 2 — existe condicao de retrospectiva na escada de `despertar.js`?
 
-## Vazão — o fluxo está andando?
+Varredura (ausencia demonstrada pela varredura rodada e pela lista de termos que ela
+cobriu, nao por impressao):
 
-> Reconstruída da cadeia de eventos: cada transição carrega `at`, então o tempo em cada
-> estado é a diferença entre transições consecutivas. Espera acumulada mede **gargalo**;
-> parada agora mede **o que está preso**. São perguntas diferentes.
+```
+for f in research/ferramentas/despertar.js research/ferramentas/planejar.js \
+         research/ferramentas/retrospectiva.js research/ferramentas/tarefas.js \
+         research/governanca/FLUXO.md research/governanca/DESPERTAR.md; do \
+  echo "### $f"; grep -nEi "retrospectiv|melhoria.continua|pulso|acumul|gatilh|terminai|10 tarefas|regraDoVazio" "$f"; done
+```
 
-- concluídas: **46**, mediana de **25.5h** e **9** transições da criação ao fim
-- gargalo: **`criada`** com 1339.6h somadas em 64 passagens
-- viva parada há mais tempo: **T-040** em `bloqueada` há 49.7h
+Termos cobertos: `retrospectiv`, `melhoria.continua`, `pulso`, `acumul`, `gatilh`,
+`terminai`, `10 tarefas`, `regraDoVazio` (case-insensitive).
 
-| estado | espera acumulada | passagens | média |
-|---|--:|--:|--:|
-| `criada` | 1339.6h | 64 | 20.9h |
-| `bloqueada` | 232h | 28 | 8.3h |
-| `contexto_pronto` | 122.2h | 32 | 3.8h |
-| `contexto_pendente` | 97.4h | 62 | 1.6h |
-| `resultado_entregue` | 62.9h | 38 | 1.7h |
-| `em_revisao` | 59.9h | 37 | 1.6h |
-| `em_conformidade` | 34.4h | 23 | 1.5h |
-| `montando_contexto` | 31.8h | 56 | 0.6h |
-| `reivindicada` | 6.3h | 32 | 0.2h |
-| `executando` | 2h | 32 | 0.1h |
+**`despertar.js` — 2 ocorrencias, ambas comentario, nenhuma condicao:**
 
-## Achados
+- linha 38 — `// achado a mao nao fecha o ciclo que 'melhoria-continua.md' descreve.`
+  (prosa sobre roteamento de oportunidades);
+- linha 91 — `// acumular estoque em processo.` (prosa sobre a ordem da escada).
 
-### alta — dono: quem formula a tarefa
+Nenhuma outra ocorrencia. **Zero condicoes.**
 
-1 de 1 falhas nao chegaram a testar o que prometiam. Isso e defeito de formulacao, nao de execucao, e cada uma consumiu um ciclo de montagem, execucao e revisao antes de aparecer.
+Estrutura, medida com
+`grep -nE "papel:|papel =|arquivoDePapel\(" research/ferramentas/despertar.js`:
 
-### alta — dono: quem consegue produzir o artefato
+- o array `PRIORIDADE` (linha 111) tem 9 faixas, **todas** indexadas pelo campo `estado`
+  de uma tarefa: `resultado_entregue`(114), `em_conformidade`(120), `em_revisao`(126),
+  `executando`(141), `reivindicada`(147), `contexto_pronto`(153),
+  `montando_contexto`(159), `criada`(165), `contexto_pendente`(171);
+- apos o array, 6 ramos de despacho: `diretor` (371, 394, 414, 435), `curador` (457),
+  `planejador` (479).
 
-5 entidade(s) com parecer bloqueante aberto: T-033, C-020, C-043, C-097, T-038. Trabalho a jusante segue se apoiando no que esta contestado.
+Sao **15 sitios de despacho e 6 papeis distintos** — `revisor-critico`,
+`revisor-integrador`, o papel escrito na tarefa, `montador-contexto`, `diretor`,
+`curador`, `planejador`. Nenhum despacha retrospectiva.
 
-### baixa — dono: curador
+Observacao estrutural, nao so contagem: "10 terminais desde a ultima retrospectiva" **nao
+e estado de tarefa**, entao nao cabe no array `PRIORIDADE` sem mudar a forma do array. Os
+6 ramos posteriores tambem sao todos disparados por objeto (tarefa bloqueada, lab sem
+tarefa viva, oportunidade com destino lab, vaga na fila). Nao ha, na forma atual, ponto
+onde uma condicao de sistema-inteiro caiba.
 
-3 oportunidade(s) marcada(s) para virar lab e ainda sem lab.
+**`FLUXO.md` — 0 ocorrencias.** A tabela declarada (linhas 29-42) lista as condicoes 1..11
+e a linha `— | nada atende | pare`. Nenhuma delas e retrospectiva. Codigo e norma
+**concordam**: nao ha divergencia entre a escada declarada e a implementada quanto a este
+ponto — ambas omitem.
+
+## 4. Passo 3 — `planejar.js` e o elo intermediario
+
+`planejar.js` **importa** `retrospectiva.js`, e isso muda a resposta o suficiente para ter
+de aparecer aqui. Linhas 221-225:
+
+```
+// `require` tardio: `despertar.js` ja importa este modulo, e `retrospectiva.js` importa
+// aquele — carregar no topo fecharia o ciclo.
+const { regraDoVazio } = require("./retrospectiva.js");
+...
+const vazio = regraDoVazio();
+```
+
+Medido com `grep -n "require(" research/ferramentas/planejar.js` e
+`sed -n '218,232p'`: o retorno alimenta `ordemEfetiva(..., vazio.emVigor)` na ordenacao
+das candidatas (linha 229).
+
+**Leitura:** `planejar.js` e **consumidor** de pulso, nao gatilho. `regraDoVazio()`
+(retrospectiva.js linhas 187-191) le `research/projecoes/retrospectiva-*.md` ja escritas e
+extrai a marca `<!-- pulso hipoteses_testadas=N -->`. Ele **le** o que a retrospectiva
+deixou; nao a dispara, nao a agenda e nao verifica o gatilho de `melhoria-continua.md` §1.
+
+Corolario medido, e ele agrava OP-054 em vez de aliviar: `regraDoVazio` exige **dois**
+pulsos medidos e consecutivos com zero (linhas 188-189). Como nada emite pulso por gatilho,
+a regra do vazio de `pulso-da-pesquisa.md` §3 so pode entrar em vigor se alguem tiver
+rodado a ferramenta a mao nas datas certas. Nos dados congelados isso de fato ocorreu —
+`08-15` (0) e `08-16` (0) sao dois zeros consecutivos — mas por emissao manual, nao por
+gatilho.
+
+`despertar.js` **nao** importa `retrospectiva.js`
+(`grep -n "require(" research/ferramentas/despertar.js`, 8 requires, nenhum e
+`./retrospectiva`).
+
+## 5. Criterio de morte — a execucao
+
+Comando autorizado pelas instrucoes do bundle, rodado uma vez, sem `--reservar`:
+
+```
+node research/ferramentas/despertar.js --ator agente-3
+```
+
+Saida (12.524 B de JSON, salva integra fora do repositorio):
+
+- `ordem.tarefa`: `T-049`; `ordem.papel`: **`montador-contexto`**;
+  `ordem.estado_atual`: `contexto_pendente`; `ordem.proximo_estado`: `montando_contexto`;
+  `ordem.porque`: "contexto pendente de montagem";
+- `recusadas`: 2 (`T-046` e `T-067`, ambas por lease viva);
+- busca case-insensitive no JSON inteiro:
+  `retrospectiv` -> **false**, `pulso` -> **false**, `melhoria` -> **false**.
+
+**O despertar nao despachou o papel que executa a retrospectiva.** Despachou montagem de
+contexto.
+
+**O limite desta execucao, dito na cara:** ela nao satisfaz a premissa "10+ terminais desde
+a ultima retrospectiva" (§2, nao medido). Uma execucao isolada, so por si, seria evidencia
+fraca — poderia haver condicao que existe mas nao ativou.
+
+O que fecha a lacuna nao e a execucao, e a varredura de §3: **nao existe, no codigo
+congelado, ramo algum que possa despachar retrospectiva**, sob qualquer estado de fila. A
+ausencia e propriedade da fonte, invariante ao acumulo. A execucao e a confirmacao
+empirica de uma ausencia ja demonstrada estaticamente, nao a evidencia principal.
+
+**Anomalia, reportada antes de interpretar (papel §7).** Medido com
+`grep -n "function main|writeFileSync|retrospectiva-" research/ferramentas/retrospectiva.js`
+e `tail -40`: `main()` (linha 570) chama `medir()` e escreve
+`research/projecoes/retrospectiva-${m.data}.md` (linhas 579-581) **incondicionalmente** —
+nao ha, em `main()`, nenhuma leitura do gatilho de `melhoria-continua.md` §1 antes de
+emitir. Esperado: uma ferramenta cujo protocolo diz "roda por acumulo, nao por calendario"
+checaria o acumulo. Observado: ela emite sempre que invocada, e o nome do arquivo de saida
+e a **data local** (`dataLocal()`, linha 333), um arquivo por dia de calendario. Por que e
+estranho: a forma do artefato e de calendario, exatamente o que §1 proibe. Teste que
+distingue bug de fenomeno: as duas emissoes de §2 com terminais **6** e **7** (`08-16` e
+`08-18`) mostram emissao com o limiar de 10 **nao cruzado** — se o gatilho governasse a
+emissao, essas duas nao existiriam nessa forma. Nao consigo excluir que um dos outros tres
+itens do gatilho (3 devolucoes, 1 bloqueante reincidente, 1 trava) tenha cruzado: **nenhuma
+projecao registra qual item disparou**, e por isso essa alternativa fica aberta.
+
+## 6. Anomalia na propria tarefa — polaridade do criterio de morte
+
+Reporto antes de interpretar. **Esperado:** o criterio de morte de uma tarefa e a medicao
+que a faz falhar. **Observado:** o criterio de T-046 diz "se ele nao despachar o papel que
+executa a retrospectiva, **a tarefa derivada falhou**" — texto herdado literalmente de
+OP-054 (secao "Criterio de morte", verificado no arquivo congelado). **Por que e estranho:**
+em OP-054 esse texto e o teste de aceitacao do **conserto** (despachou => consertado). Em
+T-046, cujo escopo declarado em `bundle/instrucoes.md` e "medir se o gatilho tem quem o
+verifique", ele fica com a polaridade invertida: a leitura literal manda marcar `falhou`
+justamente quando a medicao **confirma** o defeito que a tarefa foi criada para medir.
+
+**Nao promovo conclusao sobre isso e nao altero o criterio** (papel §10). Declaro o estado
+de execucao por §7 abaixo, registro a proposta em `propostas.md`, e deixo a decisao de
+merito para o `revisor-critico`.
+
+## 7. Classificacao
+
+- **Estado de execucao: `passou`.** Significa apenas que a execucao satisfez o criterio
+  pre-registrado de §1 — nao e hipotese provada nem claim confirmado.
+- **Hipotese de §1: apoiada.** Nenhum ponto do sistema verifica o gatilho de
+  `melhoria-continua.md` §1, e nenhum ator e despachado para executar o ato.
+- **Rigor: R2**, com a ressalva de §1 (regua nao congelada).
+
+## 8. O que foi medido, o que nao foi, e o limite do que afirmo
+
+**Medido:**
+
+1. integridade de 10 fontes congeladas por `sha256sum` — 10/10 conferem;
+2. ausencia de condicao de retrospectiva em `despertar.js`, por varredura de 8 termos:
+   2 ocorrencias, ambas comentario;
+3. 15 sitios de despacho e 6 papeis em `despertar.js`, nenhum de retrospectiva;
+4. concordancia entre `FLUXO.md` (tabela, 11 condicoes) e o codigo: ambos omitem;
+5. o elo `planejar.js -> retrospectiva.js` e leitura de pulso passado, nao gatilho;
+6. `retrospectiva.js main()` emite sem checar gatilho, com saida nomeada por data local;
+7. periodo e terminais das 4 retrospectivas que declaram pulso: 13, 16, 6, 7;
+8. uma execucao de `despertar.js --ator agente-3`: despachou `montador-contexto` para
+   T-049; zero mencoes a retrospectiva/pulso/melhoria em 12.524 B de saida.
+
+**NAO medido:**
+
+1. **A metade `AGENTS.md` do objetivo de T-046.** O objetivo afirma tambem que "a tabela de
+   comandos de `AGENTS.md` §3 nao lista o comando". `AGENTS.md` **nao pode ser congelado**
+   por nenhuma das tres rotas do resolvedor (sem cabecalho, vive na raiz) e consta na tabela
+   de Referencias nao resolvidas de `prova-contexto.md`, nao omitido. **Declaro esta metade
+   como NAO MEDIDA.** Nao a substitui por leitura de memoria nem por inferencia. OP-176
+   registra o defeito e segue aberta.
+2. **O acumulo de terminais desde o marco 2026-08-18** (§2): exigiria varredura viva de
+   `research/tarefas/`, fora da autorizacao do bundle.
+3. **Qual item do gatilho disparou cada emissao existente**: nenhuma projecao registra isso;
+   a hipotese de que `08-16` e `08-18` cruzaram um dos outros tres itens fica aberta.
+4. `package.json` nao esta congelado. `prova-contexto.md` registra que o script npm
+   `research:retrospectiva` existe, medido na montagem — **eu nao pude confirma-lo pelo
+   bundle** e nao afirmo nada sobre ele.
+
+**Limite do que afirmo.** Afirmo sobre o **codigo e a norma congelados neste bundle** e
+sobre **uma execucao de inspecao** feita em 2026-08-18. Nao afirmo que a retrospectiva
+nunca roda — as 6 projecoes provam que roda. Afirmo que **nada dentro do sistema medido a
+dispara por gatilho**: quem a dispara esta fora do que este bundle congela. Nao investiguei
+o que esta fora, por §9/§10 do papel, e registro a lacuna em vez de pesquisar por conta
+propria.
+
+**Oportunidades roteadas para esta ordem:** li a lista entregue com a ordem (29 itens no
+despacho de inspecao). Nenhuma delas entrou como entrada de medicao — papel §1 e §10 me
+prendem ao bundle, e os arquivos das oportunidades nao estao nele. Registro isso como
+limite conhecido do roteamento, nao como omissao.
+
+## research/tarefas/T-046/eventos/000010-tarefa-transicao.md
+
+---
+tipo_documento: operacao.evento
+estado_documental: final
+autoria: Guilherme Farias Lima
+gerado_por: sistema-operacional
+criado_em: 2026-08-19T13:28:02.747Z
+atualizado_em: 2026-08-19T13:28:02.747Z
+id: 445c9aa6-c5ad-49e2-bcfb-bbaa7405a142
+evento_id: 445c9aa6-c5ad-49e2-bcfb-bbaa7405a142
+tarefa_id: T-046
+sequencia: 10
+tipo_evento: tarefa.transicao
+ocorrido_em: 2026-08-19T13:28:02.747Z
+hash_anterior: ba9c645cc83809f4d59c4b7c1dda211638019dc441ae93c741faab50dbf9cedb
+hash: 3cb240709e4da373836888102409f06f6de278dd9f76ee42fd5adf8a3a9d925d
+estado_anterior: em_conformidade
+estado_destino: resultado_entregue
+motivo: devolucao por defeito formal (revisor-integrador secao 3, classe formal: nao consome tentativa cientifica). Conformidade reprovou em 2 dos 9 itens da ordem de verificacao. Item 1 OK: refiz os 10 sha256 de bundle/arquivos contra prova-contexto.md, 10/10 conferem (despertar 18c861d8, planejar ae72f9cf, retrospectiva a0f8f83f, tarefas 6cad2465, melhoria-continua 2d7584ef, pulso 032aace1, FLUXO be3e246d, DESPERTAR 6b7132fb, RETRO-08-18 2ccf173d, OP-054 8c932574). Item 6 OK: RC-T-046 existe, ator agente-1, distinto do executor agente-3 e de mim; severidade maior, nenhum bloqueante aberto. REPROVA item 5 (consistencia): RES-T-046 secao 3 escreve '15 sitios de despacho e 6 papeis distintos' e enumera 7 na mesma frase; refiz 'grep -nE "papel:|papel =|arquivoDePapel\(" research/ferramentas/despertar.js' na fonte congelada e sao 9 sitios no array PRIORIDADE mais 6 ramos = 15 sitios e 7 papeis distintos (revisor-critico, revisor-integrador, t.papel, montador-contexto, diretor, curador, planejador). REPROVA item 7 (linguagem epistemologica): secao 7 declara 'Estado de execucao: passou' contra um criterio de morte cuja antecedente a propria entrega declara NAO MEDIDO na secao 2 ('a premissa 10+ terminais acumuladas nao esta estabelecida neste instante') e cuja polaridade a secao 6 reserva explicitamente ao revisor-critico ('nao promovo conclusao sobre isso'). Conclusao excede a evidencia do proprio documento. Nao rebaixei nem rejulguei o merito: as 8 medicoes da secao 8 nao estao em causa e RC-T-046 as confirma. Consertos, ambos prescritos pelo critico e ambos de uma linha: (a) secao 7, trocar 'Estado de execucao: passou' por 'criterio de morte inaplicavel nesta rodada: antecedente 10+ terminais desde o marco nao estabelecida (secao 2), polaridade do consequente contestada (secao 6)'; (b) secao 3, trocar '6 papeis distintos' por '7 papeis distintos'. Contra OP-155: reentrada com resultado.md byte-identico nao deve ser aceita, os dois trechos citados tem de mudar no texto.
+ator: agente-2
+---
+
+# Evento 000010 — tarefa.transicao
+
+## Motivo
+
+devolucao por defeito formal (revisor-integrador secao 3, classe formal: nao consome tentativa cientifica). Conformidade reprovou em 2 dos 9 itens da ordem de verificacao. Item 1 OK: refiz os 10 sha256 de bundle/arquivos contra prova-contexto.md, 10/10 conferem (despertar 18c861d8, planejar ae72f9cf, retrospectiva a0f8f83f, tarefas 6cad2465, melhoria-continua 2d7584ef, pulso 032aace1, FLUXO be3e246d, DESPERTAR 6b7132fb, RETRO-08-18 2ccf173d, OP-054 8c932574). Item 6 OK: RC-T-046 existe, ator agente-1, distinto do executor agente-3 e de mim; severidade maior, nenhum bloqueante aberto. REPROVA item 5 (consistencia): RES-T-046 secao 3 escreve '15 sitios de despacho e 6 papeis distintos' e enumera 7 na mesma frase; refiz 'grep -nE "papel:|papel =|arquivoDePapel\(" research/ferramentas/despertar.js' na fonte congelada e sao 9 sitios no array PRIORIDADE mais 6 ramos = 15 sitios e 7 papeis distintos (revisor-critico, revisor-integrador, t.papel, montador-contexto, diretor, curador, planejador). REPROVA item 7 (linguagem epistemologica): secao 7 declara 'Estado de execucao: passou' contra um criterio de morte cuja antecedente a propria entrega declara NAO MEDIDO na secao 2 ('a premissa 10+ terminais acumuladas nao esta estabelecida neste instante') e cuja polaridade a secao 6 reserva explicitamente ao revisor-critico ('nao promovo conclusao sobre isso'). Conclusao excede a evidencia do proprio documento. Nao rebaixei nem rejulguei o merito: as 8 medicoes da secao 8 nao estao em causa e RC-T-046 as confirma. Consertos, ambos prescritos pelo critico e ambos de uma linha: (a) secao 7, trocar 'Estado de execucao: passou' por 'criterio de morte inaplicavel nesta rodada: antecedente 10+ terminais desde o marco nao estabelecida (secao 2), polaridade do consequente contestada (secao 6)'; (b) secao 3, trocar '6 papeis distintos' por '7 papeis distintos'. Contra OP-155: reentrada com resultado.md byte-identico nao deve ser aceita, os dois trechos citados tem de mudar no texto.

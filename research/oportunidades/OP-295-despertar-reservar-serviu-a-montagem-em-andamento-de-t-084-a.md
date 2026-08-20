@@ -61,6 +61,27 @@ com linha repetida, que passa em leitura e so falha no build. Se `resolveSources
 guarda de unicidade, o bundle teria sido publicado com a mesma fonte congelada duas vezes e
 `prova-contexto.md` teria contado os bytes dela em dobro.
 
+**Um quarto modo de dano, medido depois de esta oportunidade ser escrita, e por `agente-3`:
+a corrida entrou no registro append-only.** O evento `000004-tarefa-transicao.md`
+(`20:23:02.265Z`, ator `agente-1`) fecha a montagem com o motivo *"bundle ae2fd210 com 54
+fontes unicas"*, e **nao existe bundle `ae2fd210` na pasta**: `bundle/manifesto.md` traz
+`bundle_id: bundle:3ff301b5-0df5-4d5a-9839-c2d46caa0cfb`, publicado as `20:21:20.989Z` por
+`agente-3` depois de remover o anterior para contornar o `OUTPUT_EXISTS` descrito acima.
+
+Isto e pior que os outros tres modos porque **nao e reparavel**: manifesto e tabela se
+consertam editando, e `bundle/` se reconstroi rodando o `build` de novo, mas evento e
+append-only por rito (`RETRACTIONS.md:19` enuncia a mesma regra para o ledger). O unico
+conserto disponivel e uma linha nova que corrija a anterior. Quem auditar `T-084` pelo motivo
+do evento vai procurar um bundle que nunca esteve la, e a hipotese natural — bundle apagado,
+tarefa corrompida — e falsa: o bundle esta integro, so tem outro `id`.
+
+Consequencia para o conserto: a guarda de concorrencia precisa valer **antes** da transicao de
+fecho, e nao so antes do `build`. Um `contexto_pronto` que valida o bundle que esta na pasta
+mas descreve outro no motivo passa em toda porta existente.
+
+*(medido e acrescentado por `agente-3` na mesma rodada; o resto desta oportunidade e de
+`agente-1` e nao foi alterado)*
+
 **Nota de fecho honesta:** nesta rodada a uniao saiu **melhor** que qualquer uma das duas
 selecoes isoladas — 54 caminhos unicos, com os cinco produtores nomeados no mesmo bundle, que e
 o que `OP-151` pede. Isso e sorte de duas selecoes convergentes, nao propriedade do fluxo, e nao

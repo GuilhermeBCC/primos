@@ -26,7 +26,7 @@
 const fs = require("node:fs");
 const path = require("node:path");
 const { parseRegistryFile } = require("../../lib/registry-parser");
-const { caminhoLegado, raizLegada } = require("./legado");
+const { caminhoLegado, raizLegada } = require("../../lib/legado");
 
 const PROJECT_ROOT = path.resolve(__dirname, "..", "..");
 // A varredura cobre SO a raiz do legado (`legacy/` hoje, `obsidian/` antes de 425706c), e a

@@ -73,7 +73,10 @@ a variante que nao devia ter nenhuma. O mesmo vale para a ancora `fast` (`4a367a
 **Ambiente:** Windows 11 Home 10.0.26200, 12 nucleos (`nproc`), `g++ (MinGW-W64
 x86_64-ucrt-posix-seh) 15.2.0`, `g++ -O3 -march=native -std=c++17 -o <bin> <fonte> -lm`.
 `MAX_P` e constante de compilacao. Programa monothread (comando:
-`grep -nE 'thread|omp|pragma|async'` nos dois fontes — zero acertos), e as cinco corridas de
+`grep -nE 'std::thread|#pragma|<thread>|async|omp_'` nos dois fontes — zero acertos; o
+padrao mais frouxo `'thread|omp|pragma|async'`, usado na versao anterior deste texto, da 8
+acertos — 5 em `m2_ec_fast.cpp` e 3 em `m2_ec_logdetrend.cpp`, todos substring de
+`compute_ap_fast` ou do comentario `comput`), e as cinco corridas de
 10⁹ rodaram simultaneamente em nucleos distintos. Tempo por corrida: `2754.2s` a `2758.0s`,
 sem penalidade de paralelismo aparente (`T-087` mediu `2778.3s` para uma corrida sozinha).
 
@@ -130,7 +133,11 @@ Todos os valores abaixo saem das linhas `LINEAR (mu*pi)` (variantes de
    `[503, 987972329]` — os quatro numeros que `T-087` mediu para `m2_ec_logdetrend` a 10⁹.
 2. **`ambas` reproduz `m2_ec_fast` em toda quantidade impressa**, a 10⁹: `994` amostras em
    `[503, 985581811]`, `mu = 0.12652340`, `S2 = 6433402.87`, `theta = 0.8938`,
-   `CV = 0.6859`. Nao ha nenhum digito impresso em que as duas corridas discordem. Esta e a
+   `CV = 0.6859`. Toda quantidade que os dois programas imprimem em comum concorda digito a
+   digito; os dois diferem em tempo de parede (`Tempo: 2755.0s` em
+   `tabelas/saida_ambas.txt:216` contra `Tempo a_p: 2754.1s` em `:434`), em rotulo de
+   progresso, e nas tabelas que so um deles imprime (`M2 tabela — LOGFIT detrend` em `:234`
+   contra `M₂ RAW` em `:440` e `M₂ DETRENDED` em `:450`). Esta e a
    evidencia de que as duas trocas sao **as** duas trocas, e que nao sobra uma terceira.
 3. **A pre-checagem a 10⁶ reproduz `OP-318`**: `0.9157` (fast) e `0.9149` (logdetrend),
    separacao `8e-4`, com `pi(10⁶) = 78498` nos dois.
@@ -224,9 +231,11 @@ o deslocamento real do minimizador causado pela troca B esta em aproximadamente
 | A — grade de busca em `alpha` | **nada** | funcao objetivo bit-identica a montante; `CV` no minimo identico; sinal do efeito medido inverte com os dados; modulo sempre abaixo de meio passo |
 | B — numero de alvos de amostragem | **toda ela** | muda amostras, intervalo, ajuste log e `CV`; deslocamento de mesmo sinal nas duas grades, inteiro em passos; intervalo estimado `[2.5e-4, 5.3e-4]` contem `4.0e-4` e exclui zero |
 
-A mesma estrutura aparece a 10⁶, onde a troca A move o `theta` LINEAR em **exatamente zero**
-(`0.9149` para `0.9149`) e a troca B move a separacao inteira de `8e-4`
-(`0.9149` para `0.9157`). Duas escalas, mesma conclusao.
+A mesma estrutura aparece a 10⁶. Pelo metodo exato de rede da §5.2, a troca A move o `theta`
+LINEAR em `-5.7e-5` (`0.2 + 2859/3999 = 0.9149287` para `0.3 + 0.8*2305/2999 = 0.9148716`)
+— terceiro sinal medido, e abaixo de meio passo das duas redes (`1.250e-4` e `1.334e-4`); o
+valor impresso nao muda (`0.9149` para `0.9149`). A troca B move a separacao inteira de
+`8e-4` (`0.9149` para `0.9157`). Duas escalas, mesma conclusao.
 
 ## 6. Criterio de morte — nao disparou
 

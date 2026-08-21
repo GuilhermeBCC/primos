@@ -9,10 +9,11 @@ const {
   RegistryValidationError,
   parseRegistryFile,
 } = require("../lib/registry-parser");
+const { caminhoLegado } = require("../lib/legado");
 
 const PROJECT_ROOT = path.resolve(__dirname, "..");
-const REAL_REGISTRY = path.join(PROJECT_ROOT, "obsidian", "brain", "REGISTRY.md");
-const VALIDATOR = path.join(PROJECT_ROOT, "obsidian", "scripts", "validate_registry.js");
+const REAL_REGISTRY = caminhoLegado(PROJECT_ROOT, "brain", "REGISTRY.md");
+const VALIDATOR = caminhoLegado(PROJECT_ROOT, "scripts", "validate_registry.js");
 
 function withRegistry(content, callback) {
   const temporaryDirectory = fs.mkdtempSync(path.join(os.tmpdir(), "registry-parser-"));

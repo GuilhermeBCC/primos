@@ -4,13 +4,13 @@ tipo_documento: operacao.tarefa
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tarefa_id: T-093
-estado_operacional: reivindicada
+estado_operacional: executando
 papel: agente-cientifico
 classe: pesquisa
 prioridade: 3
 criterio_de_morte: morre se os minimizadores refinados de `baseline` e de `grade` — que rodam sobre
 criado_em: 2026-08-21T12:12:33.539Z
-atualizado_em: 2026-08-21T14:05:42.241Z
+atualizado_em: 2026-08-21T16:20:15.959Z
 ---
 
 # T-093 — refinar o minimizador de theta abaixo do passo da grade e medir o efeito da troca B como quantidade continua

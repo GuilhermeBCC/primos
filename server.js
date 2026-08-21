@@ -3,6 +3,7 @@ const fs = require("fs");
 const path = require("path");
 const { DEFAULT_LIMITE, gerarPrimosAte, gerarTabela } = require("./lib/tabela");
 const { api: brainApi } = require("./brain");
+const { caminhoLegado } = require("./lib/legado");
 
 console.log("  🧠 Segundo Cérebro: arquivos do projeto (SQLite removido)");
 
@@ -10,7 +11,10 @@ const initialPort = Number(process.env.PORT) || 3000;
 let currentPort = initialPort;
 const publicDir = path.join(__dirname, "public");
 
-const obsidianDir = path.join(__dirname, "obsidian");
+// Nome mantido (`obsidianDir`) porque as rotas publicas `/brain/` dependem dele e renomear
+// variavel nao e o conserto; o que estava errado era o CAMINHO, congelado em `obsidian/`
+// depois do rename de 425706c. Ver `OP-317`.
+const obsidianDir = caminhoLegado(__dirname);
 const mimeTypes = {
   ".html": "text/html; charset=utf-8",
   ".css": "text/css; charset=utf-8",

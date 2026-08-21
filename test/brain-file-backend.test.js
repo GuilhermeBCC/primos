@@ -8,6 +8,7 @@ const test = require("node:test");
 
 const { api } = require("../brain.js");
 const { parseRegistryFile } = require("../lib/registry-parser.js");
+const { caminhoLegado } = require("../lib/legado.js");
 
 function callApi(method, pathname) {
   const req = new EventEmitter();
@@ -32,7 +33,7 @@ function callApi(method, pathname) {
 }
 
 test("backend inicia sem qualquer artefato brain.db", () => {
-  const dataDir = path.resolve(__dirname, "..", "obsidian", "data");
+  const dataDir = caminhoLegado(path.resolve(__dirname, ".."), "data");
   // O diretorio NAO existir e a forma mais forte da garantia, nao um caso de erro: zero
   // artefato e zero lugar onde pode haver um. `obsidian/data/brain.db*` e gitignorado, entao
   // o diretorio so existia na maquina onde o banco tinha rodado; num clone limpo ele nunca
@@ -63,7 +64,7 @@ test("grafo e projetado do REGISTRY sem banco ou arquivo estatico", () => {
   const { response } = callApi("GET", "/api/brain/graph");
   assert.equal(response.status, 200);
   const body = JSON.parse(response.body);
-  const registry = parseRegistryFile(path.resolve(__dirname, "..", "obsidian", "brain", "REGISTRY.md"));
+  const registry = parseRegistryFile(caminhoLegado(path.resolve(__dirname, ".."), "brain", "REGISTRY.md"));
   assert.equal(body.meta.projection, true);
   assert.equal(body.claims.length, registry.claims.length);
   assert.equal(body.retractions.length, registry.retractions.length);
@@ -105,7 +106,7 @@ test("rotas documentais continuam lendo arquivos do projeto", () => {
 });
 
 test("frontend nao contem escrita nem segunda fonte estatica do grafo", () => {
-  const html = fs.readFileSync(path.resolve(__dirname, "..", "obsidian", "index.html"), "utf8");
+  const html = fs.readFileSync(caminhoLegado(path.resolve(__dirname, ".."), "index.html"), "utf8");
   assert.doesNotMatch(html, /id=["']graph-data["']/);
   assert.doesNotMatch(html, /\/api\/brain\/claims["']/);
   assert.doesNotMatch(html, /data\/graph\.json/);

@@ -14,7 +14,7 @@ const path = require("node:path");
 const { parseRegistryFile } = require("../../lib/registry-parser");
 const { agoraLocal, dataLocal, parseMarkdownFile } = require("./metadata");
 const { parseOwnershipFile, ownershipByEntity, sha256File, validateOwnership } = require("./propriedade");
-const { caminhoLegado, relativoLegado } = require("./legado");
+const { caminhoLegado, relativoLegado } = require("../../lib/legado");
 const { createHistory } = require("./historico");
 const { STATEMENT_TYPES, SUPPORT_MODES } = require("./validar");
 

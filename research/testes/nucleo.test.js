@@ -15,7 +15,7 @@ const test = require("node:test");
 
 const { parseMarkdown, parseYamlSubset } = require("../ferramentas/metadata");
 const { OwnershipError, parseOwnership, validateOwnership } = require("../ferramentas/propriedade");
-const { caminhoLegado } = require("../ferramentas/legado");
+const { caminhoLegado } = require("../../lib/legado");
 const { parseRegistryFile } = require("../../lib/registry-parser");
 const { buildGraph, renderHtml, renderIndex, validateRetractionLedger } = require("../ferramentas/projetar");
 const { validateResearch } = require("../ferramentas/validar");

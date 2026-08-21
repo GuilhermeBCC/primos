@@ -83,7 +83,7 @@ do legado (`OP-010`, `OP-015`, `OP-020`, `OP-177`), nenhum sobre resolucao de ca
 ## Escopo maior, medido em 2026-08-21 depois do conserto
 
 As tres ferramentas de `research/` foram consertadas nesta data: passaram a resolver a raiz
-por `research/ferramentas/legado.js`, `projetar.js` regenerou `index.md` com 80 claims e
+por `lib/legado.js`, `projetar.js` regenerou `index.md` com 80 claims e
 `migrar.js compare-claim` voltou a rodar. **Mas a varredura que o conserto obrigou mostrou que
 o rename atingiu tambem a camada de aplicacao, e ali nada foi tocado:**
 

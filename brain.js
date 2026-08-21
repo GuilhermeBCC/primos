@@ -10,15 +10,20 @@ const fs = require("fs");
 const path = require("path");
 const { buildGraph } = require("./research/ferramentas/projetar");
 const { assertNoRetiredDatabaseArtifacts } = require("./research/ferramentas/artefatos-aposentados");
+const { caminhoLegado, relativoLegado } = require("./lib/legado");
 
-const BRAIN_DIR = path.join(__dirname, "obsidian", "brain");
-const MIGRATION_TASK = "obsidian/engenharia/frontend_brain_files/TAREFA.md";
+// A raiz do legado e resolvida, nao escrita: o commit 425706c renomeou `obsidian/` para
+// `legacy/` em 2026-08-18 e este arquivo nao foi atualizado junto, entao `BRAIN_DIR` apontou
+// para diretorio inexistente por tres dias — o backend lia o grafo de lugar nenhum. Medido e
+// registrado em `OP-317`.
+const BRAIN_DIR = caminhoLegado(__dirname, "brain");
+const MIGRATION_TASK = relativoLegado(__dirname, "engenharia", "frontend_brain_files", "TAREFA.md");
 const RESEARCH_ROOT = path.join(__dirname, "research");
 const AUTHORITATIVE_FILES = [
-  "obsidian/brain/REGISTRY.md",
-  "obsidian/brain/ROADMAP.md",
-  "obsidian/brain/.research/STATE.md",
-  "obsidian/brain/.research/RETRACTIONS.md",
+  relativoLegado(__dirname, "brain", "REGISTRY.md"),
+  relativoLegado(__dirname, "brain", "ROADMAP.md"),
+  relativoLegado(__dirname, "brain", ".research", "STATE.md"),
+  relativoLegado(__dirname, "brain", ".research", "RETRACTIONS.md"),
   "research/migracao/propriedade.md",
   "research/evidencias/**",
 ];

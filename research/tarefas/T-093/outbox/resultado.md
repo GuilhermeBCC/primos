@@ -16,401 +16,439 @@ atualizado_em: 2026-08-21
 
 ## 0. Resposta em uma linha
 
-O refinamento converge: sobre dados bit-identicos, `baseline` e `grade` devolvem o mesmo
-minimizador do `theta` LINEAR a **`1,679e-9`** — tres ordens abaixo do limiar de `1e-6`, logo
-o criterio de morte **nao disparou**. Com ele, as duas leituras da troca B deixam de discordar
-e passam a coincidir a `2,05e-9`: o deslocamento do minimizador causado pela troca de
-amostragem a 10⁹ e **`+4,9899e-4`**, e o intervalo `[2,5e-4, 5,3e-4]` de `T-090` §5.4 e
-substituido por esse numero. O fator ~2 entre as duas leituras de `T-090` era arredondamento
-de rede, e a aritmetica que o explica fecha exata (§5.3).
+O refinamento funciona: sobre dados bit-identicos, as duas grades de busca convergem ao
+**mesmo** minimizador dentro de `1.7e-9` — e com isso o intervalo `[2.5e-4, 5.3e-4]` de
+`T-090` §5.4 e substituido por um numero, **`+4.98989e-4`**, que e quanto a troca B desloca
+o `theta` LINEAR a 10⁹, medido duas vezes em grades diferentes com concordancia de `2.1e-9`.
 
 ## 1. Hipotese pre-registrada
 
-- **Hipotese:** se a diferenca entre as duas leituras quantizadas da troca B (`+5,00125e-4`
-  na rede original, `+2,66756e-4` na de `m2_ec_fast`) e artefato de quantizacao e nao efeito
-  real, entao substituir a busca em grade de `find_theta` por um refinamento local abaixo do
-  passo da rede faz as duas leituras convergirem a um unico valor, porque a rede so amostra
-  uma funcao objetivo que ela nao altera.
-- **Predicao:** ao rodar as quatro variantes com `find_theta` refinado, os minimizadores de
-  `baseline` e `grade` (dados bit-identicos, so a grade difere) coincidem, e
-  `theta_ref(amostras) − theta_ref(baseline)` iguala `theta_ref(ambas) − theta_ref(grade)`.
-- **Criterio de sucesso:** apoiada se as duas leituras da troca B diferirem por menos que a
-  resolucao efetiva do refinador.
-- **Criterio de morte** (verbatim da proposta 3 de `T-090`, congelada em
-  `research/tarefas/T-090/outbox/propostas.md`): *morre se os minimizadores refinados de
-  `baseline` e de `grade` — que rodam sobre dados bit-identicos e diferem apenas na grade — se
-  separarem por mais de `1e-6`, porque entao a grade estaria mudando a funcao objetivo e nao
-  apenas a sua amostragem, e o argumento 1 de `T-090` §5.3 (bit-identidade a montante)
-  estaria errado.*
+- **Hipotese:** se a troca A (grade de busca em `alpha`) so re-amostra a mesma funcao
+  objetivo, entao um minimizador refinado abaixo do passo da grade devolve o mesmo valor
+  partindo das duas grades, porque o minimo da funcao nao depende de onde ela foi avaliada.
+- **Predicao:** ao refinar por secao aurea o bracket aberto nos vizinhos do argmin da
+  varredura, espera-se `theta_ref(baseline)` e `theta_ref(grade)` iguais dentro da resolucao
+  do refinador, e as duas leituras da troca B (`amostras-baseline` e `ambas-grade`)
+  colapsando de `+5.00125e-4` e `+2.66756e-4` para um unico valor.
+- **Criterio de sucesso:** o refinamento e util se as duas leituras da troca B coincidirem
+  dentro da tolerancia do refinador, substituindo o intervalo de `T-090` §5.4 por um numero.
+- **Criterio de morte (do bundle, verbatim da proposta 3 de `T-090`):** *morre se os
+  minimizadores refinados de `baseline` e de `grade` — que rodam sobre dados bit-identicos e
+  diferem apenas na grade — se separarem por mais de `1e-6`, porque entao a grade estaria
+  mudando a funcao objetivo e nao apenas a sua amostragem, e o argumento 1 de `T-090` §5.3
+  (bit-identidade a montante) estaria errado.* Ver §8 — **nao disparou**.
 - **Rigor pretendido:** R2.
+
+`tarefa.md` traz o objetivo e o criterio cortados no meio (*"substituir a busca em grade de
+`find_theta` por um refinamento local (secao"* / *"morre se os minimizadores refinados de
+`baseline` e de `grade` — que rodam sobre"*). E o efeito de `planejar.js` ao criar tarefa a
+partir de proposta, ja visto em `T-090`, e o bundle o declara e transcreve o texto integral.
+Trabalhei sobre o texto integral. **Defeito ja registrado; nao abri duplicata.**
 
 ## 2. O que foi rodado
 
-Fonte congelado `legacy/brain/codigo/pesquisas/primos_curva_eliptica/codigo/m2_ec_logdetrend.cpp`,
-`sha256 bcedb551c99ae61b8448f09fb43429ae470752417c10aae88ae26ecb9ea5547a` — conferido por
-`sha256sum` contra `bundle/prova-contexto.md` no inicio de cada corrida, junto com
-`m2_ec_fast.cpp`, `zeros_LE_v2.cpp`, `T-090:resultado` e `RC-T-090`: os cinco batem.
+Script: `outbox/codigo/refinar-minimizador.sh`, uma invocacao por escala, quatro variantes
+por invocacao. Ordem dos passos, herdada de `decompor-separacao.sh` de `T-090` (transcrita em
+`bundle/instrucoes.md`; o `.sh` original nao pode ser congelado — `montar-contexto.js` so
+resolve fonte com front matter, `OP-174`, ja aberta):
 
-Ambiente: Windows 11 Home 10.0.26200, 12 nucleos, `g++ (MinGW-W64 x86_64-ucrt-posix-seh)
-15.2.0`, Git Bash. Linha de compilacao do cabecalho do fonte (`m2_ec_logdetrend.cpp:11`):
-`g++ -O3 -march=native -std=c++17 -o m2log <fonte> -lm`.
+`sha256` do fonte congelado e **aborta se nao conferir** -> aplica
+`codigo/find_theta_refinado.patch` -> **grep de verificacao de que o patch pegou** (tres
+marcas presentes, e nenhum `printf` de `%.4f` sobrevivente no bloco de `theta`) -> copia por
+variante -> `sed` de cada troca -> **grep de verificacao de cada `sed`, nos dois sentidos**
+(a nova constante presente **e** a antiga ausente) -> `sed` de `MAX_P` -> compilacao com a
+linha do cabecalho do proprio fonte -> execucao, com os tres digests no topo da saida.
 
-| corrida | troca A | troca B | `sha256` do fonte editado (10⁹) | tempo |
-|---|---|---|---|---|
-| `baseline` | nao | nao | `d7547f82e2ddbb9e7df3448aa1339d98c545354d65c2c3e905f3135937d8c8fd` | `3279,8s` |
-| `grade` | **sim** | nao | `2e0cba361f81e628419061d428f437255e7806574e2aef62e544cab64838d7ee` | `3277,9s` |
-| `amostras` | nao | **sim** | `50274bab26c5f395d668bfb0afc700493f7ff691d2622f891d2801e2077a6b34` | `3281,4s` |
-| `ambas` | **sim** | **sim** | `ce21b152455206ad25f23e41cb1cd5058fe6919952cf27f0cf631f09affa8843` | `3269,3s` |
+Os greps de residuo (a constante antiga tem de ter sumido) sao acrescimo meu sobre a receita
+de `T-090`: `sed` que casa parcialmente sai `0` igual a `sed` que casa inteiro, e so a
+ausencia da constante antiga distingue os dois.
 
-Quatro simultaneas em nucleos distintos. As quatro rodaram com o `find_theta` **refinado**;
-nenhuma foi citada de `T-090`. Os tempos ficaram `~19%` acima dos `2754,2s`–`2758,0s` de
-`T-090` §2 (`+523s` a `+527s`); o refinamento acrescenta `120` avaliacoes de `CV` por modo
-sobre `4000` (`~3%`) e a curva densa mais `1201` de um modo so, o que nao explica `19%`. A
-diferenca esta no crivo, nao em `find_theta`: as linhas de progresso mostram `2500s` para
-`83,9%` ja na primeira, antes de `find_theta` rodar. Atribuo a carga da maquina, nao ao
-refinamento — e nao instrumentei para separar, entao registro como nao explicado.
+### 2.1 Digests — o que confere com o que
 
-Pre-checagem a 10⁶ antes de pagar as corridas longas: `9,1s` de relogio para montar,
-verificar, compilar e rodar as quatro (`time bash refinar-minimizador.sh ... 1e6`).
+Fontes congelados (comando: `sha256sum` sobre `bundle/arquivos/`):
 
-## 3. Ground truth — conferido antes de qualquer `theta` ser lido
-
-| quantidade | alvo | `baseline` | `grade` | `amostras` | `ambas` |
-|---|---|---|---|---|---|
-| `pi(10⁹)` | `50847534` | `50847534` | `50847534` | `50847534` | `50847534` |
-| `S2` a 10⁹ | `6433402.87` | `6433402.87` | `6433402.87` | `6433402.87` | `6433402.87` |
-| `mu` a 10⁹ | `0.12652340` | `0.12652340` | `0.12652340` | `0.12652340` | `0.12652340` |
-| amostras | `1188`/`994` | `1188` | `1188` | `994` | `994` |
-| `pi(10⁶)` | `78498` | `78498` | `78498` | `78498` | `78498` |
-| `S2` a 10⁶ | `10089.40` | `10089.40` | `10089.40` | `10089.40` | `10089.40` |
-| amostras 10⁶ | `1130`/`956` | `1130` | `1130` | `956` | `956` |
-
-As quatro passam nas duas escalas, e reproduzem `T-090` §4.1 e §4.2. O `Log fit` tambem:
-`166987.7708 * ln(X) + (-1788483.4390)`, `R2=0.376120` em `baseline` e `grade`;
-`165737.4882 * ln(X) + (-1769211.1781)`, `R2=0.375183` em `amostras` e `ambas`.
-
-**Bit-identidade a montante, conferida por `diff`** (o que `RC-T-090` fez e que o criterio de
-morte pressupoe). Comando: recorte de cada saida ate a linha `RESULTADO: theta_EC`, sem as
-linhas de relogio, e `diff`:
-
-```
-lim(){ sed -n '1,/RESULTADO: theta_EC/p' saida_$1.txt | grep -v '^#' | grep -v 'Tempo' \
-       | sed 's/| [0-9]*s (ETA [0-9]*s)//'; }
-lim baseline > a.txt; lim grade > b.txt; diff a.txt b.txt
-```
-
-Unica diferenca: a linha do `sha256` do fonte editado. Todo o resto — crivo, amostragem,
-intervalo, `mu`, `S2`, `Log fit`, `R2` — e byte a byte identico. O mesmo vale para
-`amostras` × `ambas`. A tabela `M2`, a jusante, tambem sai identica (`diff` vazio).
-
-## 4. As medicoes
-
-### 4.1 A 10⁹ — `theta` LINEAR, o unico eixo da tarefa
-
-Fonte de todos os numeros: `tabelas/saida_<variante>.txt`, bloco `MEDICAO — escala 10^9`,
-linhas `LINEAR (mu*pi)` das secoes `RESULTADO` e `[T-093] find_theta refinado`.
-
-| variante | `theta` da rede | `k` | `theta` refinado | rede − refinado |
-|---|---|---|---|---|
-| `baseline` | `0.8934233558` | `2773` | `0.8934126473` | `+1,070850e-5` |
-| `grade` | `0.8935311771` | `2225` | `0.8934126490` | `+1,185281e-4` |
-| `amostras` | `0.8939234809` | `2775` | `0.8939116372` | `+1,184370e-5` |
-| `ambas` | `0.8937979326` | `2226` | `0.8939116368` | `−1,137042e-4` |
-
-As quatro colunas `theta` da rede e os quatro `k` reproduzem `T-090` §5.2 digito a digito
-(`0.893423356`, `0.893531177`, `0.893923481`, `0.893797933`; `k = 2773, 2225, 2775, 2226`).
-E o controle de regressao: nada a montante de `find_theta` mudou, e nada mudou.
-
-`alpha` refinado com 12 casas, do diagnostico de cada saida (`theta = alpha + 0.5`):
-
-| variante | `alpha` da rede | `alpha` refinado | bracket final | iteracoes |
-|---|---|---|---|---|
-| `baseline` | `0.393423355839` | `0.393412647283` | `1,110223e-16` | `60` |
-| `grade` | `0.393531177059` | `0.393412648962` | `1,110223e-16` | `60` |
-| `amostras` | `0.393923480870` | `0.393911637180` | `1,110223e-16` | `60` |
-| `ambas` | `0.393797932644` | `0.393911636808` | `1,110223e-16` | `60` |
-
-### 4.2 A 10⁶ — a pre-checagem
-
-| variante | `theta` da rede | `theta` refinado |
+| fonte | `sha256` medido | confere com `prova-contexto.md` |
 |---|---|---|
-| `baseline` | `0.9149287322` | `0.9149181655` |
-| `grade` | `0.9148716239` | `0.9149181615` |
-| `amostras` | `0.9156789197` | `0.9155820432` |
-| `ambas` | `0.9156718906` | `0.9155820446` |
+| `m2_ec_logdetrend.cpp` | `bcedb551c99ae61b8448f09fb43429ae470752417c10aae88ae26ecb9ea5547a` | sim |
+| `m2_ec_fast.cpp` | `4a367ad3ab25bb4bfd5e8ddf55ed68ff60121aa396b65d912eac54a692d48e7e` | sim |
+| `zeros_LE_v2.cpp` | `60b0257b9e57799f963a7be8f7201758e99036ef65d60dd7d498e364810e3823` | sim |
+| `F-02_curvas_elipticas.md` | `9dc44baf573f0e3f93f9629ced987ba9234aee10eedcf5d12e99744df9d67ae7` | sim |
 
-Os quatro valores da rede batem com `T-090` §4.2 no valor impresso a 4 casas
-(`0.9149`, `0.9149`, `0.9157`, `0.9157`) e com `RC-T-090` Achado 4 nos pontos exatos
-(`0.914928732` e `0.914871624`).
+O `tarefa_sha256` de `prova-contexto.md` **nao** bate com o `sha256(tarefa.md)` vivo. E o
+defeito conhecido de rito que o bundle declara (`OP-157`, `OP-273`, `OP-328`, todas abertas):
+a transicao `montando_contexto -> contexto_pronto` reescreve `atualizado_em` depois do pin.
+Os digests das **fontes**, que sao o que garante a integridade do bundle, conferem.
+**Nao registrei a 53a ocorrencia.**
 
-## 5. O resultado
+Copias efetivamente compiladas a 10⁹ (linha `# copia editada:` do topo de cada
+`tabelas/saida_*.txt`):
 
-### 5.1 Criterio de morte — nao disparou
-
-O criterio mede se o refinamento funciona: dois seeds de grade diferentes, sobre dados
-bit-identicos (§3), tem de convergir ao mesmo minimo.
-
-| par | separacao a 10⁹ | limiar | veredito |
+| variante | troca A | troca B | `sha256` da copia compilada |
 |---|---|---|---|
-| `ref(baseline) − ref(grade)` | `−1,679e-9` | `1e-6` | **nao dispara** |
-| `ref(amostras) − ref(ambas)` | `+4,0e-10` | `1e-6` | **nao dispara** |
+| `baseline` | nao | nao | `f35f49b14b25c9c9be2bdcc5bce055fdf92dd2d73a3fe2ec6f84be9238a0ac6a` |
+| `grade` | **sim** | nao | `0987b46fec4b6154fedace1a6aaf55ebd998f1dd4c078d6711f76bd79855a8a3` |
+| `amostras` | nao | **sim** | `8eb858e73f1ab1fcfc6b212ca1ad90e950f282304934865303e9618bf53cbde8` |
+| `ambas` | **sim** | **sim** | `67b3bef07e8f451464475c9d7ba59c18328175a87e6c12f903a7401be3ed90eb` |
 
-A 10⁶: `+4,0e-9` e `−1,4e-9`. Os quatro pares ficam entre `250` e `2500` vezes abaixo do
-limiar. O argumento 1 de `T-090` §5.3 — bit-identidade a montante — sobrevive.
+O digest de `baseline` e **identico** ao de `refinado_base.cpp` (o fonte congelado com o
+patch e nada mais): prova de que nenhuma edicao de troca vazou para a variante que nao devia
+ter nenhuma. Mesmo controle que `T-090` usou.
 
-O mesmo vale nos outros dois modos interiores, que a tarefa nao mede mas que rodam pela mesma
-lambda: `LOG` separa `1,5e-9` entre as duas grades a 10⁹ (`0.5464798659` × `0.5464798674`) e
-`LOGFIT` separa `9e-10` (`0.6284591951` × `0.6284591960`). Contexto, sem conclusao.
+O patch reproduz o fonte refinado exatamente (comando: `cp` do congelado, `patch`,
+`sha256sum` — resultado `f35f49b1...`, igual ao arquivo que compilei).
 
-### 5.2 O produto — a troca B como quantidade continua
+**Ambiente:** Windows 11 Home 10.0.26200, 12 nucleos (`nproc`), `g++ (MinGW-W64
+x86_64-ucrt-posix-seh) 15.2.0`, `g++ -O3 -march=native -std=c++17 -o <bin> <fonte> -lm`.
+`MAX_P` e constante de compilacao (`m2_ec_logdetrend.cpp:138`). Oito corridas: quatro
+variantes por duas escalas. As quatro de 10⁹ rodaram simultaneamente em nucleos distintos.
 
-| leitura | seed de grade | valor refinado | valor quantizado em `T-090` |
+## 3. Ground truth — conferido antes de qualquer theta ser lido
+
+Comando: `grep -E 'Total:|amostras em|mu_linear'` sobre `tabelas/saida_*.txt`.
+
+| escala | quantidade | esperado (bundle) | obtido nas 4 variantes | confere |
+|---|---|---|---|---|
+| 10⁹ | contagem de primos | `50847534` | `50847534` | sim |
+| 10⁹ | `S2` | `6433402.87` | `6433402.87` | sim |
+| 10⁹ | `mu` | `0.12652340` | `0.12652340` | sim |
+| 10⁶ | contagem de primos | `78498` | `78498` | sim |
+| 10⁶ | `S2` | `10089.40` | `10089.40` | sim |
+
+`mu` soma sobre todos os primos, nao sobre as amostras (`m2_ec_logdetrend.cpp:229`), e
+nenhuma das trocas o moveu — como o bundle previu.
+
+## 4. Controle de regressao contra `T-090` — nada a montante mudou
+
+O refinamento toca `find_theta` e a impressao, e nada antes disso. Se alguma quantidade a
+montante tivesse mudado, o numero refinado nao seria comparavel com `T-090`. Nenhuma mudou.
+
+### 4.1 Quantidades a montante, a 10⁹
+
+| variante | amostras | intervalo | `mu` | `Log fit` A | `Log fit` B | `R2` |
+|---|---|---|---|---|---|---|
+| `baseline` | `1188` | `[503, 987972329]` | `0.12652340` | `166987.7708` | `-1788483.4390` | `0.376120` |
+| `grade` | `1188` | `[503, 987972329]` | `0.12652340` | `166987.7708` | `-1788483.4390` | `0.376120` |
+| `amostras` | `994` | `[503, 985581811]` | `0.12652340` | `165737.4882` | `-1769211.1781` | `0.375183` |
+| `ambas` | `994` | `[503, 985581811]` | `0.12652340` | `165737.4882` | `-1769211.1781` | `0.375183` |
+
+Os oito valores de `Log fit` e `R2` reproduzem `T-090` §5.4 digito a digito, e a
+bit-identidade `baseline` = `grade` a montante — o argumento 1 de `T-090` §5.3 — reaparece
+inteira nas minhas corridas.
+
+### 4.2 O argmin **da grade** reproduz os quatro pontos de rede de `T-090`
+
+A varredura continua no codigo justamente para permitir esta comparacao. Coluna
+`alpha_grade` das linhas `REFINO LINEAR` de `tabelas/saida_*.txt`, mais `0.5`:
+
+| variante | argmin da grade, esta tarefa | ponto de rede de `T-090` §5.2 | confere |
 |---|---|---|---|
-| 1 | original | **`+4,989899e-4`** | `+5,00125e-4` |
-| 2 | de `m2_ec_fast` | **`+4,989878e-4`** | `+2,66756e-4` |
-| — | `|leitura 1 − leitura 2|` | **`2,051e-9`** | `2,33e-4` |
+| `baseline` | `0.893423355839` | `0.893423356` | sim |
+| `grade` | `0.893531177059` | `0.893531177` | sim |
+| `amostras` | `0.893923480870` | `0.893923481` | sim |
+| `ambas` | `0.893797932644` | `0.893797933` | sim |
 
-**As duas leituras coincidem.** O deslocamento do minimizador do `theta` LINEAR causado pela
-troca B a 10⁹ e `+4,9899e-4`, e substitui o intervalo `[2,5e-4, 5,3e-4]` de `T-090` §5.4.
+**O estagio quantizado desta tarefa e `T-090`.** O que vem a seguir e novo.
 
-Quantas casas desse numero sao digito medido esta em §6: a resolucao efetiva e `~2e-9`, logo
-`+4,98989e-4` tem sentido e `+4,989899e-4` nao — a ultima casa impressa e ruido.
+## 5. O refinamento — o que foi feito, e o que ele mediu
 
-A troca A sozinha, refinada, da `+1,7e-9` (sem troca B) e `−4,0e-10` (com), isto e, nada
-acima do ruido do refinador. E o terceiro sinal que `RC-T-090` Achado 4 pediu: a 10⁶ a
-diferenca quantizada entre `baseline` e `grade` era `−5,71e-5` (e nao "exatamente zero", como
-`T-090` §5.5 escreveu e `RC-T-090` derrubou); refinada, ela e `+4,0e-9`. **Nao e exatamente
-zero**: e zero dentro da resolucao do instrumento, que e coisa diferente e mensuravel.
+`find_theta` (`m2_ec_logdetrend.cpp:258-279`) era varredura pura. O patch faz tres coisas:
 
-### 5.3 Por que as duas leituras quantizadas discordavam — a aritmetica fecha
+1. **extrai a funcao objetivo.** O corpo do laco (linhas `262-276`) vira `cv_at(alpha, mode)`,
+   verbatim. O ramo `vv<4` devolve `1e30`, que reproduz exatamente o `continue` original:
+   com `bc` iniciando em `1e30` e comparacao estrita `d<bc`, o ponto nunca e escolhido;
+2. **mantem a varredura como bracketing** e acrescenta secao aurea sobre
+   `[alpha_{i-1}, alpha_{i+1}]`, 60 iteracoes, `gr=(sqrt(5)-1)/2` — a forma de
+   `zeros_LE_v2.cpp:176-190`, codigo do proprio acervo, congelado no bundle;
+3. **amplia a impressao** de `%.4f` para `%.10f` nos quatro modos, e acrescenta por modo:
+   `alpha` da grade, `alpha` refinado, largura final do bracket, numero de iteracoes e estado
+   (`refinado` ou `SATURADO-NAO-REFINADO`).
 
-O argmin da rede e o ponto de rede mais proximo do minimo verdadeiro, e o arredondamento pode
-mover a leitura ate meio passo em qualquer direcao. Medido, em passos da rede de cada variante:
+Sem o item 3 a tarefa inteira viraria ruido de arredondamento: o efeito medido e `~5e-4` e a
+tolerancia do criterio e `1e-6`, ambos invisiveis em quatro casas. Esta e a instrucao mais
+importante do bundle e foi cumprida; `OP-331` registra o mesmo defeito do lado da publicacao.
 
-| variante | rede − refinado | passo da rede | em passos |
+### 5.1 Argmin de extremo nao e refinado
+
+Se o argmin da varredura cai no primeiro ou no ultimo ponto, nao existe vizinho para fechar o
+bracket, e secao aurea sobre intervalo aberto devolveria numero sem significado. O refinador
+detecta e **recusa-se a refinar**, devolvendo o valor da grade marcado `SATURADO-NAO-REFINADO`.
+Disparou nas quatro corridas, no modo RAW, nas duas escalas (§10). Nenhum digito foi fabricado
+para ele.
+
+### 5.2 O que cada variante mediu, a 10⁹ (modo LINEAR)
+
+| variante | passo da grade | argmin da grade | `theta` refinado | deslocamento | bracket final | iters |
+|---|---|---|---|---|---|---|
+| `baseline` | `2.500625e-4` | `0.893423355839` | **`0.893412647283`** | `-1.0709e-5` | `1.110e-16` | 60 |
+| `grade` | `2.667556e-4` | `0.893531177059` | **`0.893412648962`** | `-1.1853e-4` | `1.110e-16` | 60 |
+| `amostras` | `2.500625e-4` | `0.893923480870` | **`0.893911637180`** | `-1.1844e-5` | `1.110e-16` | 60 |
+| `ambas` | `2.667556e-4` | `0.893797932644` | **`0.893911636808`** | `+1.1370e-4` | `1.110e-16` | 60 |
+
+Todo deslocamento tem modulo abaixo de meio passo da sua grade (`1.2503e-4` e `1.3338e-4`),
+como tem de ser: o minimo verdadeiro esta dentro do bracket que a grade abriu.
+
+`baseline` e `grade` chegam ao mesmo ponto **por lados opostos** (`-1.07e-5` e `-1.19e-4`,
+partindo de pontos de rede separados por `1.078e-4`). Isso e o que distingue *"convergiu no
+mesmo ponto"* de *"nao mexeu em nada"*.
+
+## 6. Unimodalidade — medida, nao suposta
+
+`RC-T-090` Achado 3 (`menor`) diz que o limite de meio passo de `T-090` supoe unimodalidade
+do `CV` que a entrega nao mede, e nomeia esta tarefa como quem a testa. Secao aurea pressupoe
+unimodalidade no bracket; se a bacia tivesse estrutura fina, os dois bracos do criterio de
+morte poderiam se separar sem que a grade tivesse mudado a funcao objetivo. **Sao duas
+leituras diferentes do mesmo criterio, e so olhar a curva as separa.**
+
+`tabelas/curva_cv.txt`: `1201` pontos por variante (argmin da grade `± 3` passos daquela
+grade, `200` pontos por passo), `CV` com 16 algarismos, quatro variantes, escala 10⁹.
+
+| variante | pontos | minimos locais | descida estrita ate o minimo | subida estrita depois | amplitude do `CV` na janela |
+|---|---|---|---|---|---|
+| `baseline` | 1201 | **1** | sim | sim | `3.3944e-5` |
+| `grade` | 1201 | **1** | sim | sim | `4.9469e-5` |
+| `amostras` | 1201 | **1** | sim | sim | `3.3967e-5` |
+| `ambas` | 1201 | **1** | sim | sim | `4.9124e-5` |
+
+Um unico minimo local, e a sequencia e estritamente decrescente ate ele e estritamente
+crescente depois, nas quatro. **Na janela medida a bacia e unimodal**, e a leitura
+alternativa do criterio de morte esta descartada por medicao, nao por suposicao.
+
+Terceira verificacao independente do refinador: o argmin da propria curva densa (uma terceira
+grade, passo `1.25e-6`) cai a `1.8e-7` – `5.9e-7` do valor refinado, sempre dentro de um passo
+dessa grade densa.
+
+**Limite do que isso mede:** unimodalidade **na janela de `±3` passos**, nao no dominio
+inteiro de `alpha`. Fora dela nada foi medido, e o modo RAW e prova de que o dominio inteiro
+nao e unimodal em todos os modos (§10).
+
+## 7. O produto — as duas leituras da troca B, agora continuas
+
+Este e o numero que a tarefa existe para entregar.
+
+| leitura | grade fixada | diferenca | quantizado em `T-090` | **refinado, esta tarefa** |
+|---|---|---|---|---|
+| 1 | original | `theta_ref(amostras) - theta_ref(baseline)` | `+5.00125e-4` | **`+4.9898990e-4`** |
+| 2 | de `m2_ec_fast` | `theta_ref(ambas) - theta_ref(grade)` | `+2.66756e-4` | **`+4.9898785e-4`** |
+
+- **diferenca entre as duas leituras: `2.051e-9`**, contra `2.334e-4` no estado quantizado —
+  uma reducao de cinco ordens de grandeza;
+- **media: `+4.98988872e-4`**.
+
+`T-090` §5.4 nao conseguiu escolher entre `5.001e-4` e `2.668e-4` e entregou o intervalo
+`[2.5e-4, 5.3e-4]`. **O intervalo e substituido por `+4.98989e-4`**, que cai dentro dele.
+
+### 7.1 A aditividade se restaura
+
+`T-090` §5.1 mostrou que a leitura ingenua dos valores impressos dava `1 + 5 = 6 != 4` e
+concluiu, corretamente, que o termo de interacao aparente de `-2e-4` era artefato de
+quantizacao. Com os numeros refinados:
+
+| quantidade | valor |
+|---|---|
+| troca A sozinha (dados do `baseline`) | `+1.679e-9` |
+| troca B sozinha (grade original) | `+4.989899e-4` |
+| soma | `+4.989916e-4` |
+| medido com as duas aplicadas (`ambas - baseline`) | `+4.989895e-4` |
+| **residuo de nao-aditividade** | **`+2.051e-9`** |
+
+O residuo esta na resolucao do instrumento (§9). **Nao ha termo de interacao**, e a
+explicacao que `T-090` deu para o `6 != 4` fica confirmada por medicao direta.
+
+## 8. Criterio de morte — nao disparou
+
+O criterio: *morre se os minimizadores refinados de `baseline` e de `grade` se separarem por
+mais de `1e-6`*.
+
+| quantidade | valor |
+|---|---|
+| `theta_ref(baseline)` | `0.893412647283` |
+| `theta_ref(grade)` | `0.893412648962` |
+| **separacao** | **`1.679e-9`** |
+| limiar | `1e-6` |
+| folga | fator `596` |
+
+**Nao disparou.** O controle-espelho — `amostras` contra `ambas`, o outro par que roda sobre
+dados bit-identicos — da `3.720e-10`, e tambem passa.
+
+A grade **nao** muda a funcao objetivo: so a amostra. O argumento 1 de `T-090` §5.3 esta
+correto, e agora esta medido em vez de inferido de bit-identidade a montante.
+
+**O que este criterio nao mede:** ele nao mede o efeito da troca B. E um controle de nulidade
+— o unico ponto desta tarefa em que a resposta se sabia de antemao — e por isso e ele que
+valida o instrumento cujo produto e §7. O bundle diz isso explicitamente e eu o repito para
+que a leitura nao se perca.
+
+## 9. A barra de erro real e `~2e-9` — e **nao** e a largura do bracket
+
+O bundle manda declarar a largura final do bracket, e ela e `1.110e-16` nas quatro corridas.
+**Esse numero nao e a barra de erro, e ler como se fosse erraria por sete ordens de
+grandeza.** Secao aurea contrai por `0.618` por iteracao; partindo de dois passos (`5.0e-4`),
+60 iteracoes dariam `~1.4e-16`, ou seja, o refinador **bateu no epsilon do `double`** e as
+ultimas iteracoes compararam ruido de arredondamento, nao a funcao.
+
+A resolucao real sai da curvatura da bacia. Ajustando `CV = c*(alpha-alpha_min)^2 + ...` por
+minimos quadrados nos 201 pontos centrais de `tabelas/curva_cv.txt`, e tomando o ruido de
+arredondamento como `delta ~ eps*CV` com `eps = 2.220446049250313e-16`:
+
+| variante | curvatura `c` | `delta` | resolucao esperada `sqrt(delta/c)` |
 |---|---|---|---|
-| `baseline` | `+1,070850e-5` | `2,500625e-4` | `+0,0428` |
-| `grade` | `+1,185281e-4` | `2,667556e-4` | `+0,4443` |
-| `amostras` | `+1,184370e-5` | `2,500625e-4` | `+0,0474` |
-| `ambas` | `−1,137042e-4` | `2,667556e-4` | `−0,4262` |
+| `baseline` | `5.876944e+1` | `1.503e-16` | `1.599e-9` |
+| `grade` | `5.876924e+1` | `1.503e-16` | `1.599e-9` |
+| `amostras` | `5.863840e+1` | `1.523e-16` | `1.612e-9` |
+| `ambas` | `5.863891e+1` | `1.523e-16` | `1.612e-9` |
 
-Os quatro respeitam `|.| < 0,5`, como tem de ser. E dai sai tudo:
+Contra isso, as tres separacoes medidas entre pares que **deveriam** dar zero ou concordar:
 
-- **rede original:** deslocamento verdadeiro `= 4,989899e-4 / 2,500625e-4 = 1,99546` passos.
-  Os dois arredondamentos sao pequenos e quase iguais (`+0,0428` e `+0,0474`), quase se
-  cancelam, e a leitura sai `2,0000` passos. Erro de `+0,0045` passos;
-- **rede de `fast`:** deslocamento verdadeiro `= 4,989878e-4 / 2,667556e-4 = 1,87058` passos.
-  Aqui os dois arredondamentos sao grandes e de **sinais opostos** (`+0,4443` e `−0,4262`),
-  somam `0,8705` passos, e comem quase um passo inteiro do deslocamento:
-  `1,87058 − 0,8705 = 1,00008`. A leitura sai `1,0000` passos.
+| par | separacao medida |
+|---|---|
+| `baseline` vs `grade` | `1.679e-9` |
+| `amostras` vs `ambas` | `3.720e-10` |
+| leitura 1 vs leitura 2 da troca B | `2.051e-9` |
 
-`1,00008` contra `1,0000` lido — a conta fecha em `8e-5` de passo. **O fator ~2 de `T-090`
-§5.4 era inteiramente isso.** Nao havia efeito dependente da grade a explicar: havia duas
-rodagens de arredondamento que por acaso se cancelaram numa rede e se somaram na outra.
+Previsao derivada `1.6e-9`, observado `0.4e-9` a `2.1e-9`. **A resolucao do instrumento e
+`~2e-9`**, e e essa a barra que acompanha `+4.98989e-4`. Todo digito que eu publico alem do
+nono decimal e ruido.
 
-## 6. Unimodalidade e resolucao — o que a curva do `CV` mostra
+A curvatura de `baseline` e de `grade` concorda ate o setimo algarismo
+(`5.876944e+1` contra `5.876924e+1`) — mais uma medicao da bit-identidade a montante, desta
+vez sobre a **forma** da funcao objetivo e nao so sobre o seu argmin.
 
-`RC-T-090` Achado 3 (`menor`) diz que o limite de meio passo supoe unimodalidade do `CV` que
-`T-090` nao mediu, e nomeia esta tarefa como quem a testa. Sem isso, a leitura alternativa do
-criterio de morte fica aberta: os dois bracos poderiam coincidir (ou nao) por estrutura fina
-da bacia, e nao por propriedade da grade.
+## 10. RAW — saturado, marcado, nao refinado
 
-`tabelas/curva_cv.txt` traz oito varreduras densas de `CV(alpha)` no modo LINEAR — quatro
-variantes × duas escalas — cada uma com `1201` pontos sobre o argmin da rede `± 3` passos
-(`200,2` pontos por passo; espacamento `1,25e-6` na rede original, `1,33e-6` na de `fast`),
-com `CV` em 15 casas. Analise por:
+`theta` RAW nao para em minimo interior: satura no teto da grade. Escopo de `T-089` e de
+`OP-318`/`OP-198`, nao desta tarefa. Registro e sigo:
 
-```
-node analisar-curva.js tabelas/curva_cv.txt   # ver §10 para o script, que conta minimos
-                                              # locais e ajusta parabola ao fundo da bacia
-```
-
-**Resultado: uma so bacia.** Minimos locais interiores contados nas oito curvas: `1`, `1`,
-`1`, `1`, `1`, `1`, `1`, `1`. Na janela de `± 3` passos onde o refinamento opera, o `CV` e
-unimodal nas quatro variantes e nas duas escalas. A pressuposicao da secao aurea vale ali, e
-a leitura alternativa do criterio de morte fica fechada **nessa janela** (limitacao em §9).
-
-**A largura do bracket nao e a barra de erro** — e este e o achado metodologico da entrega.
-O bundle instrui a declarar a largura final do bracket como barra de erro do numero
-entregue. Medida, ela e `1,110223e-16` nas quatro variantes. **Ela subestima o erro real por
-sete ordens de magnitude**, e ha tres medicoes independentes que dizem isso:
-
-1. **o controle de efeito nulo.** `baseline` e `grade` minimizam a *mesma* funcao sobre dados
-   identicos; a resposta certa e `0`. O refinador devolve `1,679e-9`. Esse numero e o piso de
-   ruido do instrumento, medido e nao estimado;
-2. **a curvatura.** A parabola ajustada ao fundo da bacia da `k = 58,769` a 10⁹
-   (`d²CV/dalpha² / 2`). Com ruido de `CV` da ordem de `1e-15` — plausivel para uma soma de
-   `1188` termos com `pow()` sobre valores `~0,68` —, a resolucao em `alpha` e
-   `sqrt(1e-15 / 58,769) = 4,1e-9`. Bate com a medicao 1;
-3. **um segundo estimador.** Ajuste parabolico por minimos quadrados sobre os `101` pontos
-   centrais da curva densa — metodo independente da secao aurea — concorda com ela dentro de
-   `2,3e-9` a `4,6e-9` nas quatro variantes.
-
-O mecanismo: a secao aurea decide cada passo por **uma** comparacao `f1 < f2`. Chegando ao
-piso de ruido ela nao converge, passa a caminhar aleatoriamente, e o bracket continua
-contraindo por construcao — `0,618` por iteracao — sem que o ponto medio ganhe informacao. A
-parabola, ao contrario, faz media sobre `101` pontos e derruba o ruido: as suas duas leituras
-da troca B concordam a `1,46e-11` contra `2,05e-9` da secao aurea.
-
-**Resolucao efetiva adotada nesta entrega: `2e-9`**, do controle de efeito nulo — a mais
-conservadora das tres. O limiar `1e-6` do criterio de morte fica `~500` vezes acima dela, e
-portanto e mensuravel por propriedade dos dados e nao do refinador, que era a exigencia que
-`OP-330` deixou.
-
-Pelos dois estimadores, o produto de §5.2:
-
-| estimador | leitura 1 | leitura 2 | `|l1 − l2|` |
+| variante | `theta` RAW | estado | iteracoes de refinamento |
 |---|---|---|---|
-| secao aurea (60 it) | `+4,989899e-4` | `+4,989878e-4` | `2,05e-9` |
-| parabola (`±50` pts) | `+4,989876e-4` | `+4,989876e-4` | `1,46e-11` |
+| `baseline` | `1.2000` | `SATURADO-NAO-REFINADO` | 0 |
+| `grade` | `1.1000` | `SATURADO-NAO-REFINADO` | 0 |
+| `amostras` | `1.2000` | `SATURADO-NAO-REFINADO` | 0 |
+| `ambas` | `1.1000` | `SATURADO-NAO-REFINADO` | 0 |
 
-Os dois concordam em `+4,9899e-4`.
+Identico a 10⁶. A mudanca de `1.2000` para `1.1000` com a troca A e consequencia mecanica do
+teto mudar de `1.2` para `1.1`, ja descrita por `T-090` §7 item 3 — **nao e resultado**, e o
+refinador nao fabricou digito para ela.
 
-## 7. Anomalias e coisas que nao foram silenciadas
+## 11. LOG e LOGFIT — contexto, nenhuma conclusao
 
-1. **O bracket mente sobre a precisao, por sete ordens.** Esperado: bracket de `1,1e-16`
-   significa minimizador bom a `1,1e-16`. Observado: dois pares que deveriam dar `0` dao
-   `1,7e-9` e `4,0e-10`, e um segundo estimador discorda em `~3e-9`. Estranho porque a
-   instrucao do bundle nomeia o bracket como a barra de erro. O teste que distingue bug de
-   fenomeno ja foi rodado e diz **fenomeno**: as tres medicoes independentes de §6 convergem
-   a `~2e-9` a `4e-9`, e o mecanismo (decisao por comparacao unica sob ruido) e generico de
-   secao aurea, nao especifico deste codigo. **Nao corrigi o refinador** — 60 iteracoes e o
-   que o bundle manda e o que `zeros_LE_v2.cpp` usa —, mas nao adotei o bracket como barra de
-   erro. Vai para `propostas.md`;
-2. **`theta` RAW satura nas quatro corridas e o refinador recusou refinar**, como previsto.
-   `ki = 3999` de `NT = 4000` em `baseline`/`amostras` (`theta = 1.2000000000`) e `ki = 2999`
-   de `NT = 3000` em `grade`/`ambas` (`theta = 1.1000000000`); bracket `0`, `0` iteracoes,
-   marca `SATURADO: argmin no extremo da varredura, NAO refinado`. Nenhum digito foi
-   fabricado para o RAW. Escopo de `T-089` (`OP-318`, `OP-198`);
-3. **A troca A move `LOG` e `LOGFIT` na rede, e nao no valor refinado.** `LOG` a 10⁹ le
-   `0.5465866467` (`baseline`) contra `0.5464821607` (`grade`) na rede — `1,04e-4` de
-   diferenca —, e refinado le `0.5464798659` contra `0.5464798674`, `1,5e-9`. Mesma historia
-   de quantizacao de §5.3, em outro eixo. `T-090` §7 item 4 mediu e nao concluiu; idem aqui;
-4. **Os tempos subiram `~19%` sobre `T-090`** (§2), e o aumento aparece antes de `find_theta`
-   rodar. Nao explicado, nao instrumentado, registrado;
-5. **O efeito da troca B e maior a 10⁶ que a 10⁹**, refinado: `+6,638804e-4` contra
-   `+4,989888e-4`. Nao concluo nada — sao dois pontos, e a fronteira 5 do bundle e explicita.
-   Material para `OP-332`, em `propostas.md`.
+`find_theta` e a mesma lambda para os quatro modos, entao os outros dois tambem foram
+refinados. Reporto porque nao se silencia numero; nao concluo nada.
 
-## 8. Gate de tautologia — nao aplicavel, e por que
+| modo | `baseline` | `grade` | `amostras` | `ambas` |
+|---|---|---|---|---|
+| LOG | `0.546479865920` | `0.546479867406` | `0.545969478082` | `0.545969478661` |
+| LOGFIT | `0.628459195130` | `0.628459195965` | `0.629402109832` | `0.629402109215` |
 
-`OP-286` registra entregas que subiram a R2+ sem rodar o gate de tautologia
-(`revisor-critico.md` §3) nem citar que ja fora rodado. Declarando para nao repetir a
-omissao: o gate e obrigatorio antes de qualquer **formula fechada que pretenda descrever
-quantidade aritmetica** subir a R2+. Esta entrega nao propoe formula fechada nenhuma — ela
-mede o deslocamento do minimizador de uma funcao objetivo fixa entre duas configuracoes do
-mesmo programa congelado. Nao ha expressao em `p` para avaliar em `p` nao-primo, negativo ou
-zero. O gate nao tem objeto aqui.
+A mesma estrutura de §8 reaparece nos dois: `baseline`/`grade` concordam em `1.5e-9` e
+`8.4e-10`, e `amostras`/`ambas` em `5.8e-10` e `6.2e-10` — todas na resolucao de §9. Isto e,
+o resultado de §8 nao e propriedade do modo LINEAR: vale para os tres modos que tem minimo
+interior. Nao tiro conclusao dai, e `T-090` §7 item 4 tampouco tirou.
 
-Pelo mesmo motivo o bundle dispensou modelo nulo, e os dois controles que ocupam esse lugar
-foram cumpridos: **ground truth antes de interpretar** (§3, oito corridas) e **o controle de
-efeito nulo, que e o proprio criterio de morte** (§5.1, com a bit-identidade conferida por
-`diff` em §3).
+## 12. A 10⁶ — pre-checagem, e a correcao de um numero de `T-090`
 
-## 9. Limitacoes e o que ficou fora
+Rodada antes de pagar as corridas de 10⁹, com o mesmo binario refinado, mudando so `MAX_P`.
 
-- **Nenhuma conclusao sobre o valor de `theta_EC`.** `R-09` de `RETRACTIONS.md` (17/mai/2026)
-  retratou "Σa_p/√p e soma correta para M₂ EC", e todo `theta` desta entrega e calculado
-  sobre essa soma. **Um `theta` com dez casas continua sendo um `theta` sobre uma soma
-  retratada.** Mais digitos nao promovem nada: nada aqui conclui que a soma e a certa, que
-  `theta_lin` perto de `0,89` mede GRH, ou que `0,503` esta ao alcance;
+| variante | amostras | intervalo | argmin da grade | `theta` refinado |
+|---|---|---|---|---|
+| `baseline` | `1130` | `[503, 993683]` | `0.914928732183` | `0.914918165457` |
+| `grade` | `1130` | `[503, 993683]` | `0.914871623875` | `0.914918161460` |
+| `amostras` | `956` | `[503, 992429]` | `0.915678919730` | `0.915582043206` |
+| `ambas` | `956` | `[503, 992429]` | `0.915671890630` | `0.915582044617` |
+
+As contagens de amostras e os intervalos reproduzem `T-090` §4.2. Os argmins de grade de
+`baseline` e `grade` reproduzem `0.914928732` e `0.914871624`, os dois pontos exatos que
+`RC-T-090` Achado 4 mediu.
+
+**A correcao.** `T-090` §5.5 escreveu que a troca A move o `theta` a 10⁶ em *"exatamente
+zero"*; `RC-T-090` derrubou, medindo `-5.71e-5` entre os pontos exatos de rede. As duas
+leituras eram limitadas pelo instrumento. Refinado, o efeito da troca A a 10⁶ e
+**`-3.997e-9`**: nem `0` exato (que o instrumento nao pode afirmar), nem `-5.71e-5` (que era
+distancia entre pontos de rede, nao efeito). Como em §8, e zero dentro da resolucao.
+
+O criterio de morte tambem nao dispara a 10⁶ (`3.997e-9 < 1e-6`), mas **a pre-checagem nao e
+a medicao**: o criterio e sobre 10⁹, e e §8 que o responde.
+
+## 13. Anomalias — reportadas antes de interpretadas
+
+1. **A largura do bracket bateu no epsilon do `double` e nao e a barra de erro.** Esperado:
+   um bracket que estima a incerteza. Observado: `1.110e-16` nas quatro corridas, sete ordens
+   abaixo da concordancia real entre corridas independentes (`~2e-9`). E estranho porque a
+   instrucao do bundle diz que *"e ela, e nao a contagem de iteracoes, que da a barra de erro
+   do numero que a tarefa entrega"* — e neste regime nao da. O teste que distingue bug de
+   fenomeno esta feito em §9: a resolucao derivada da curvatura mais `eps` prediz `1.6e-9`, e
+   as tres separacoes medidas caem entre `0.4e-9` e `2.1e-9`. **Fenomeno, nao bug:** 60
+   iteracoes contraem alem do que a aritmetica `double` resolve. Encaminhado em
+   `outbox/propostas.md`.
+2. **A separacao total entre `m2_ec_logdetrend` e `m2_ec_fast` a 10⁹ e `4.99e-4`, nao
+   `4e-4`.** Esperado, do corpus: `4e-4`. Observado, refinado: `ambas - baseline =
+   +4.989895e-4`. Nao e discrepancia de dados — as quantidades a montante reproduzem `T-090`
+   exatamente (§4.1) — e sim o mesmo `4e-4` lido sem quantizacao. Isso alcanca `OP-332`, e o
+   bundle manda encaminhar por proposta em vez de abrir oportunidade nova. Feito.
+3. **As corridas de 10⁹ levaram `3322.6s` a `3339.0s`**, contra `2754.2s` a `2758.0s` medidos
+   por `T-090` na mesma maquina e na mesma linha de compilacao — cerca de `1.21x`. Testei se
+   era o refinamento: compilei o fonte congelado e o refinado a 10⁶ e cronometrei tres pares
+   alternados (`1.6s`/`1.6s`, `1.6s`/`1.6s`, `1.6s`/`1.7s`). **O custo marginal do
+   refinamento e no maximo `0.1s`**, e como `find_theta` custa em funcao do numero de
+   amostras (`1188`) e nao de `MAX_P`, esse mesmo custo absoluto vale a 10⁹. A diferenca de
+   `568s` nao e o refinamento. Nao a atribuo: minhas quatro corridas dividiram a maquina com
+   a sessao interativa que as lancou, e `T-090` rodou cinco simultaneas contra as minhas
+   quatro, entao a comparacao nao e controlada em nenhum dos dois sentidos. **Corretude nao
+   esta em questao** — os controles de §3 e §4 passam todos. Encaminhado como proposta.
+4. **A curvatura da bacia dobra de 10⁶ para 10⁹** (`2.76e+1` para `5.88e+1`, comando: ajuste
+   de §9 aplicado as duas escalas). Consequencia: o mesmo ruido de `double` compra o dobro de
+   resolucao em `alpha` a 10⁹. Reporto porque e regularidade nao pedida; com dois pontos nao
+   afirmo tendencia.
+
+## 14. Gate de tautologia — sem objeto, e por que
+
+`OP-286` registra tres entregas seguidas que subiram a R2+ sem rodar o gate de tautologia
+(`revisor-critico.md` §3) nem citar que ja fora rodado. Declaro explicitamente para nao
+repetir a omissao: o gate e obrigatorio antes de **formula fechada que pretenda descrever
+quantidade aritmetica** subir a R2+. **Esta entrega nao propoe formula fechada nenhuma.** Ela
+mede onde fica o minimo de uma funcao objetivo fixa, sobre um programa congelado, em quatro
+configuracoes. Nao ha expressao em `p` para avaliar em `p` nao-primo, negativo ou zero. O
+gate nao tem objeto aqui — mesma leitura que `T-090` §8 fez e que `RC-T-090` nao contestou.
+
+Pelo mesmo motivo o bundle dispensou modelo nulo. Os dois controles que ocupam esse lugar
+foram cumpridos: ground truth antes de interpretar (§3) e o controle de efeito nulo, que e o
+proprio criterio de morte (§8).
+
+## 15. Limitacoes e o que ficou fora
+
+- **Nenhuma conclusao sobre o valor de `theta_EC`.** `R-09` (`RETRACTIONS.md`, 17/mai/2026)
+  retratou *"Σa_p/√p e soma correta para M₂ EC"*, e todo `theta` desta entrega e calculado
+  sobre essa soma. **Dez casas decimais sobre uma soma retratada continuam sendo uma soma
+  retratada:** mais digitos nao promovem nada. Nada aqui conclui que a soma e a certa, que
+  `theta_lin` perto de `0.89` mede GRH, ou que `0.503` esta ao alcance.
 - **`C-013` continua retratado.** `F-02_curvas_elipticas.md:30` retrata a interpretacao
-  ("θ_EC = 0.894 mede GRH"). Esta entrega mede deslocamento de minimizador entre duas
-  configuracoes — pergunta que sobrevive a retratacao e nao a reabre;
-- **A unimodalidade foi medida na janela de `± 3` passos, nao no dominio inteiro.** Fora dela
-  o `CV` pode ter outras bacias, e a varredura em grade continua sendo o que escolhe qual
-  bacia refinar. O que esta medido e que *o refinamento nao inventa minimo dentro do bracket
-  que a grade lhe entrega* — nao que o minimo global esteja ali;
-- **`theta` RAW e escopo de `T-089`**, e o refinador se recusa a produzir digito para ele
-  (§7 item 2);
-- **`LOG` e `LOGFIT` foram reportados como contexto** (§5.1, §7 item 3), sem conclusao;
-- **Duas escalas, nao um varrimento.** 10⁶ e 10⁹. A magnitude `+4,9899e-4` e a medicao a 10⁹;
-- **Sem repeticao com seed.** Os programas sao deterministas — comando
-  `grep -cnE 'rand|srand|mt19937|random'` devolve `0` no fonte congelado e `0` no refinado —,
-  logo o piso de 20 realizacoes do papel §4 nao se aplica: nao ha realizacao a variar. Duas
-  corridas da mesma variante devolvem os mesmos digitos;
-- **A pre-checagem a 10⁶ esta anexada nos mesmos quatro `saida_<variante>.txt`**, em bloco
-  proprio rotulado `PRE-CHECAGEM — escala 10^6`, e nao em arquivos proprios: a allowlist da
-  outbox nao declara `saida_<variante>_1e6.txt`. Idem `curva_cv.txt`, que traz os oito blocos
-  num arquivo so pelo mesmo motivo;
-- **`analisar-curva.js` nao esta na outbox** porque a allowlist nao o declara. O script inteiro
-  esta transcrito em §10 e roda sobre `tabelas/curva_cv.txt` sem mais nada.
+  (*"θ_EC = 0.894 mede GRH"*). Esta tarefa mede deslocamento de minimizador entre duas
+  configuracoes — pergunta que sobrevive a retratacao e nao a reabre.
+- **O numero de §7 e o deslocamento causado pela troca B, nao um `theta` novo.** Ele nao
+  torna nenhum `theta_EC` do corpus mais confiavel; torna comparavel duas leituras que antes
+  nao eram.
+- **Unimodalidade medida so na janela de `±3` passos** (§6), nao no dominio inteiro.
+- **Duas escalas, nao um varrimento.** O deslocamento da troca B foi medido a 10⁶
+  (`+6.638805e-4`) e a 10⁹ (`+4.989889e-4`). **Dois pontos nao decidem se a dependencia de
+  escala decai**, e o bundle proibe concluir sobre isso; ver `outbox/propostas.md`.
+- **Uma maquina, uma linha de compilacao, um compilador.** O piso de resolucao de §9 e do
+  `double` do `x86_64` com `-O3 -march=native`; outra plataforma pode ter outro.
+- **`theta` RAW e escopo de `T-089`** (§10); **LOG e LOGFIT sao contexto** (§11).
+- **Nao promovi claim** e nao escrevi fora da `outbox/`. Nao toquei em `legacy/`.
 
-## 10. Reproducao
+## 16. Anexos e a que cada numero se prende
 
-As quatro corridas, com montagem, verificacao por `grep` de cada `sed`, compilacao e execucao:
+| arquivo | o que e | como confere |
+|---|---|---|
+| `codigo/find_theta_refinado.patch` | diff unificado contra o fonte congelado | `cp` + `patch` + `sha256sum` devolve `f35f49b1...` |
+| `codigo/refinar-minimizador.sh` | script das oito corridas | executavel; aborta se o digest do fonte nao conferir |
+| `tabelas/saida_baseline.txt` | saida bruta de 10⁹, sem troca | topo traz os tres digests |
+| `tabelas/saida_grade.txt` | saida bruta de 10⁹, troca A | idem |
+| `tabelas/saida_amostras.txt` | saida bruta de 10⁹, troca B | idem |
+| `tabelas/saida_ambas.txt` | saida bruta de 10⁹, trocas A e B | idem |
+| `tabelas/curva_cv.txt` | `4804` pontos de `CV(alpha)`, `1201` por variante | extraidos das quatro saidas por `grep -F CURVA_CV` |
 
-```
-./outbox/codigo/refinar-minimizador.sh <fonte_congelado.cpp> <bloco_novo.cpp> <1e6|1e9> <dir_saida>
-```
-
-O `<bloco_novo.cpp>` e o corpo novo de `find_theta`; ele esta embutido em
-`outbox/codigo/find_theta_refinado.patch`, que e o diff unificado contra o fonte congelado.
-Aplicado com `patch`, o diff reconstroi o fonte refinado exato — conferido:
-
-```
-cp m2_ec_logdetrend.cpp verifica.cpp
-patch -s verifica.cpp < outbox/codigo/find_theta_refinado.patch
-sha256sum verifica.cpp     # -> d7547f82e2ddbb9e7df3448aa1339d98c545354d65c2c3e905f3135937d8c8fd
-```
-
-O script mantem o passo de `grep` de verificacao de cada `sed` — o que impede `sed` silencioso
-— e para com `exit 1` se qualquer alvo aparecer um numero de vezes diferente do esperado. Os
-cinco alvos de edicao sao unicos no fonte refinado (conferido por `grep -cF`, um acerto cada):
-`const int NT=4000;`, `return -0.3+1.0*ti/3999.0;` (troca A), `for(int i=0;i<1200;i++){`,
-`*i/1199.0;` (troca B) e `const i64 MAX_P=1000000000LL` (escala).
-
-O que mudou em `m2_ec_logdetrend.cpp`, e so isso:
-
-1. o corpo do laco de `find_theta` (linhas `263-275`) virou `CV(alpha, mode)`, verbatim, sem
-   reordenar operacao — com `bool ok` explicito em vez de sentinela, porque `CV = 0` e valor
-   legitimo do codominio (mesma classe de defeito de `OP-152` e `OP-288`);
-2. a varredura virou estagio de **bracketing** e continua inteira; o seu vencedor e reportado
-   como `theta_grade`;
-3. secao aurea de 60 iteracoes sobre `[alpha(k−1), alpha(k+1)]`, no padrao de
-   `zeros_LE_v2.cpp:176-190`, com `gr = (sqrt(5)−1)/2`;
-4. argmin no extremo da varredura (`k = 0` ou `k = NT−1`) **nao e refinado**: devolve o valor
-   da rede com marca `SATURADO`;
-5. impressao de `theta` e `CV` a `%.10f` no bloco `[T-093]`, com `k`, `alpha` da rede, `alpha`
-   refinado, largura final do bracket e numero de iteracoes por modo. **O bloco de 4 casas
-   original foi mantido intacto**, e tudo a jusante de `find_theta` (tabela `M2`, diagnostico,
-   veredito) continua ligado ao valor **da rede**, para que a reproducao de `T-090` seja
-   verificavel digito a digito;
-6. `int main()` virou `int main(int argc, char** argv)`; com `argv[1]`, grava a curva densa.
-
-Analise da curva (`analisar-curva.js`, citado em §6 — conta minimos locais interiores, ajusta
-parabola ao fundo da bacia e estima a resolucao a partir da curvatura). Roda sobre um bloco de
-`tabelas/curva_cv.txt`:
-
-```js
-const fs=require('fs');
-const pts=fs.readFileSync(process.argv[2],'utf8').split(/\r?\n/)
-  .filter(l=>l&&!l.startsWith('#')&&!l.startsWith('@'))
-  .map(l=>l.trim().split(/\s+/).map(Number))
-  .filter(r=>r.length===4&&r[3]===1).map(r=>({a:r[0],cv:r[2]}));
-let mins=0; for(let i=1;i<pts.length-1;i++)
-  if(pts[i].cv<pts[i-1].cv&&pts[i].cv<pts[i+1].cv)mins++;
-let bi=0; for(let i=1;i<pts.length;i++) if(pts[i].cv<pts[bi].cv) bi=i;
-const w=50, lo=Math.max(0,bi-w), hi=Math.min(pts.length-1,bi+w), a0=pts[bi].a;
-let S=[0,0,0,0,0], T=[0,0,0];
-for(let i=lo;i<=hi;i++){ const x=pts[i].a-a0, y=pts[i].cv; let xp=1;
-  for(let k=0;k<5;k++){S[k]+=xp;xp*=x;} T[0]+=y;T[1]+=y*x;T[2]+=y*x*x; }
-const M=[[S[0],S[1],S[2]],[S[1],S[2],S[3]],[S[2],S[3],S[4]]], v=[T[0],T[1],T[2]];
-for(let c=0;c<3;c++){ let p=c;
-  for(let r=c+1;r<3;r++) if(Math.abs(M[r][c])>Math.abs(M[p][c])) p=r;
-  [M[c],M[p]]=[M[p],M[c]]; [v[c],v[p]]=[v[p],v[c]];
-  for(let r=0;r<3;r++){ if(r===c)continue; const f=M[r][c]/M[c][c];
-    for(let k=c;k<3;k++) M[r][k]-=f*M[c][k]; v[r]-=f*v[c]; } }
-const b=v[1]/M[1][1], a=v[2]/M[2][2], alpha=a0-b/(2*a);
-console.log('minimos_locais_interiores:',mins);
-console.log('alpha_parabola:',alpha.toFixed(15),' theta:',(alpha+0.5).toFixed(15));
-console.log('curvatura_k:',a.toExponential(6),
-            ' resolucao(ruido 1e-15):',Math.sqrt(1e-15/a).toExponential(3));
-```
-
-Saidas brutas verbatim, com `sha256` do fonte editado e a linha do `g++` no topo de cada
-bloco, e os dois blocos de escala em cada arquivo:
-
-- `tabelas/saida_baseline.txt`, `tabelas/saida_grade.txt`, `tabelas/saida_amostras.txt`,
-  `tabelas/saida_ambas.txt` — bloco `MEDICAO — escala 10^9` e bloco `PRE-CHECAGEM — escala 10^6`;
-- `tabelas/curva_cv.txt` — oito blocos, `4` variantes × `2` escalas, `1201` pontos cada.
+Toda linha `REFINO` e `CURVA_CV` foi impressa pelo binario; nenhuma foi escrita a mao. As
+corridas de 10⁶ da §12 estao citadas dos seus proprios `stdout` e **nao** foram anexadas —
+a `outbox` autoriza quatro arquivos de saida e eu os usei para a medicao de 10⁹, que e a que
+o criterio de morte julga. Quem quiser reproduzir a §12 roda o mesmo script com `1e6` no
+lugar de `1e9`, e custa cerca de 22 segundos.

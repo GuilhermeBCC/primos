@@ -14,7 +14,7 @@ const { parseRegistryFile } = require("../../lib/registry-parser");
 const { listMarkdownFiles, parseMarkdownFile } = require("./metadata");
 const { ownershipByEntity, parseOwnershipFile, validateOwnership } = require("./propriedade");
 const { bloqueios } = require("./revisao-critica");
-const { caminhoLegado, relativoLegado } = require("./legado");
+const { caminhoLegado, relativoLegado } = require("../../lib/legado");
 
 const STATUS_MAP = {
   CONFIRMED: "confirmed",

@@ -1,0 +1,289 @@
+================================================================================
+T-095 -- SAIDA BRUTA. Ambiente e comandos no cabecalho de cada bloco.
+Ambiente: Windows 11 (10.0.26200), g++ (MinGW-W64 ucrt-posix-seh) 15.2.0,
+          node v26.7.0, python 3.14.7, 12 threads de hardware.
+Data da corrida: 2026-08-21 (UTC).
+================================================================================
+
+### BLOCO 1 -- g++ -O2 -std=c++17 -pthread -o contagem codigo-contagem.cpp
+###            ./contagem 409 409
+### (M0 = direta, M1 = translacao, M2 = arco; as tres para TODOS os 39 primos)
+
+p,a,b,c3_M0,c4_M0,c5_M0,c6_M0,c3_M1,c4_M1,c5_M1,c6_M1,c3_M2,c4_M2,c5_M2,c6_M2,c3_formula,gate_c3_M0,gate_c3_M1,concord_M0M1,concord_M0M2,concord_M1M2,ms,m0_rodado
+5,1,2,0,0,0,0,0,0,0,0,0,0,0,0,0,OK,OK,OK,OK,OK,0.0,sim
+13,-3,2,26,0,0,0,26,0,0,0,26,0,0,0,26,OK,OK,OK,OK,OK,0.0,sim
+17,1,4,68,0,0,0,68,0,0,0,68,0,0,0,68,OK,OK,OK,OK,OK,0.0,sim
+29,5,2,406,203,0,0,406,203,0,0,406,203,0,0,406,OK,OK,OK,OK,OK,0.0,sim
+37,1,6,888,555,0,0,888,555,0,0,888,555,0,0,888,OK,OK,OK,OK,OK,0.0,sim
+41,5,4,1230,1025,205,0,1230,1025,205,0,1230,1025,205,0,1230,OK,OK,OK,OK,OK,0.1,sim
+53,-7,2,2756,3445,1378,0,2756,3445,1378,0,2756,3445,1378,0,2756,OK,OK,OK,OK,OK,0.2,sim
+61,5,6,4270,6100,1830,0,4270,6100,1830,0,4270,6100,1830,0,4270,OK,OK,OK,OK,OK,0.3,sim
+73,-3,8,7446,13140,5256,0,7446,13140,5256,0,7446,13140,5256,0,7446,OK,OK,OK,OK,OK,2.7,sim
+89,5,8,13706,31328,19580,0,13706,31328,19580,0,13706,31328,19580,0,13706,OK,OK,OK,OK,OK,1.7,sim
+97,9,4,17848,46560,41904,10864,17848,46560,41904,10864,17848,46560,41904,10864,17848,OK,OK,OK,OK,OK,3.0,sim
+101,1,10,20200,53025,36360,0,20200,53025,36360,0,20200,53025,36360,0,20200,OK,OK,OK,OK,OK,4.7,sim
+109,-3,10,25506,73575,64746,13734,25506,73575,64746,13734,25506,73575,64746,13734,25506,OK,OK,OK,OK,OK,12.3,sim
+113,-7,8,28476,87010,87010,22148,28476,87010,87010,22148,28476,87010,87010,22148,28476,OK,OK,OK,OK,OK,7.0,sim
+137,-11,4,51238,197965,272493,130424,51238,197965,272493,130424,51238,197965,272493,130424,51238,OK,OK,OK,OK,OK,22.8,sim
+149,-7,10,66156,275650,385910,154364,66156,275650,385910,154364,66156,275650,385910,154364,66156,OK,OK,OK,OK,OK,26.4,sim
+157,-11,6,77558,346970,551070,285740,77558,346970,551070,285740,77558,346970,551070,285740,77558,OK,OK,OK,OK,OK,29.1,sim
+173,13,2,104146,520730,981948,729022,104146,520730,981948,729022,104146,520730,981948,729022,104146,OK,OK,OK,OK,OK,53.7,sim
+181,9,10,119460,619020,1143558,711330,119460,619020,1143558,711330,119460,619020,1143558,711330,119460,OK,OK,OK,OK,OK,65.4,sim
+193,-7,12,145136,802880,1537824,907872,145136,802880,1537824,907872,145136,802880,1537824,907872,145136,OK,OK,OK,OK,OK,88.7,sim
+197,1,14,154448,868770,1660316,945994,154448,868770,1660316,945994,154448,868770,1660316,945994,154448,OK,OK,OK,OK,OK,102.1,sim
+229,-15,2,243656,1644678,4229172,4263980,243656,1644678,4229172,4263980,243656,1644678,4229172,4263980,243656,OK,OK,OK,OK,OK,243.3,sim
+233,13,8,256766,1756820,4486648,4162312,256766,1756820,4486648,4162312,256766,1756820,4486648,4162312,256766,OK,OK,OK,OK,OK,245.7,sim
+241,-15,4,284380,2024400,5436960,5398400,284380,2024400,5436960,5398400,284380,2024400,5436960,5398400,284380,OK,OK,OK,OK,OK,274.2,sim
+257,1,16,345408,2590560,6899936,5871936,345408,2590560,6899936,5871936,345408,2590560,6899936,5871936,345408,OK,OK,OK,OK,OK,406.3,sim
+269,13,10,396506,3154025,9408006,10597524,396506,3154025,9408006,10597524,396506,3154025,9408006,10597524,396506,OK,OK,OK,OK,OK,753.2,sim
+277,9,14,433228,3535905,10588602,11327638,433228,3535905,10588602,11327638,433228,3535905,10588602,11327638,433228,OK,OK,OK,OK,OK,848.0,sim
+281,5,16,452410,3737300,11133220,11015200,452410,3737300,11133220,11015200,452410,3737300,11133220,11015200,452410,OK,OK,OK,OK,OK,846.5,sim
+293,17,2,513336,4491690,15057856,19635102,513336,4491690,15057856,19635102,513336,4491690,15057856,19635102,513336,OK,OK,OK,OK,OK,798.3,sim
+313,13,12,626626,5839015,20422311,26887952,626626,5839015,20422311,26887952,626626,5839015,20422311,26887952,626626,OK,OK,OK,OK,OK,1041.5,sim
+317,-11,14,651118,6135535,21637152,29099966,651118,6135535,21637152,29099966,651118,6135535,21637152,29099966,651118,OK,OK,OK,OK,OK,1354.5,sim
+337,9,16,783188,7855470,29312934,39697252,783188,7855470,29312934,39697252,783188,7855470,29312934,39697252,783188,OK,OK,OK,OK,OK,1672.6,sim
+349,5,18,870406,9038053,34735272,48317654,870406,9038053,34735272,48317654,870406,9038053,34735272,48317654,870406,OK,OK,OK,OK,OK,2171.9,sim
+353,17,8,900856,9552180,39062980,64147160,900856,9552180,39062980,64147160,900856,9552180,39062980,64147160,900856,OK,OK,OK,OK,OK,2087.6,sim
+373,-7,18,1063796,11852075,49050246,72361254,1063796,11852075,49050246,72361254,1063796,11852075,49050246,72361254,1063796,OK,OK,OK,OK,OK,2540.0,sim
+389,17,10,1207456,14149875,63542372,110935020,1207456,14149875,63542372,110935020,1207456,14149875,63542372,110935020,1207456,OK,OK,OK,OK,OK,4134.6,sim
+397,-19,6,1283898,15393675,71295642,130590768,1283898,15393675,71295642,130590768,1283898,15393675,71295642,130590768,1283898,OK,OK,OK,OK,OK,5108.6,sim
+401,1,20,1323300,15879600,71153440,116771200,1323300,15879600,71153440,116771200,1323300,15879600,71153440,116771200,1323300,OK,OK,OK,OK,OK,5231.6,sim
+409,-3,20,1404506,17208675,78617571,130048912,1404506,17208675,78617571,130048912,1404506,17208675,78617571,130048912,1404506,OK,OK,OK,OK,OK,5836.8,sim
+
+### BLOCO 2 -- node codigo-contagem.js 113 409
+
+(A) CROSS-CHECK: JS independente (criterio de Euler + lacos) x codigo-contagem.cpp
+p,c3,c4,c5,c6,bate_com_cpp
+5,0,0,0,0,SIM
+13,26,0,0,0,SIM
+17,68,0,0,0,SIM
+29,406,203,0,0,SIM
+37,888,555,0,0,SIM
+41,1230,1025,205,0,SIM
+53,2756,3445,1378,0,SIM
+61,4270,6100,1830,0,SIM
+73,7446,13140,5256,0,SIM
+89,13706,31328,19580,0,SIM
+97,17848,46560,41904,10864,SIM
+101,20200,53025,36360,0,SIM
+109,25506,73575,64746,13734,SIM
+113,28476,87010,87010,22148,SIM
+-> 14 primos conferidos, 0 divergencia(s).
+
+(B) INVARIANTE ELIPTICO T_5 (definicao de FORMULA_C5_FROBENIUS.md)
+p,a,u,T5,hasse_ok,max|a_x|,limite_2sqrt(p)
+5,1,-3,-2,OK,2,4.472
+13,-3,5,-26,OK,6,7.211
+17,1,-15,-54,OK,6,8.246
+29,5,21,-202,OK,10,10.770
+37,1,-35,158,OK,10,12.166
+41,5,9,194,OK,10,12.806
+53,-7,45,238,OK,14,14.560
+61,5,-11,-554,OK,14,15.620
+73,-3,-55,-158,OK,14,17.088
+89,5,-39,-718,OK,18,18.868
+97,9,65,474,OK,18,19.698
+101,1,-99,-1570,OK,18,20.100
+109,-3,-91,1990,OK,18,20.881
+113,-7,-15,938,OK,18,21.260
+137,-11,105,-1630,OK,22,23.409
+149,-7,-51,-306,OK,22,24.413
+157,-11,85,-3146,OK,22,25.060
+173,13,165,2822,OK,26,26.306
+181,9,-19,2414,OK,26,26.907
+193,-7,-95,-2886,OK,26,27.785
+197,1,-195,-1090,OK,26,28.071
+229,-15,221,1630,OK,30,30.265
+233,13,105,898,OK,30,30.529
+241,-15,209,-4822,OK,30,31.048
+257,1,-255,-774,OK,30,32.062
+269,13,69,2790,OK,30,32.802
+277,9,-115,1870,OK,30,33.287
+281,5,-231,-3342,OK,30,33.526
+293,17,285,-5218,OK,34,34.234
+313,13,25,-2158,OK,34,35.384
+317,-11,-75,7382,OK,34,35.609
+337,9,-175,3338,OK,34,36.715
+349,5,-299,6518,OK,34,37.363
+353,17,225,11226,OK,34,37.577
+373,-7,-275,-6354,OK,38,38.626
+389,17,189,-8834,OK,38,39.446
+397,-19,325,-9882,OK,38,39.850
+401,1,-399,13130,OK,38,40.050
+409,-3,-391,-910,OK,38,40.447
+-> limite de Hasse: 0 falha(s).
+
+(C) C-075 conferida contra a NOSSA contagem de c_5 e o NOSSO T_5
+-> C-075 reproduz 39/39 primos.
+dados-contagens.json atualizado com T5 e u.
+
+### BLOCO 3 -- node codigo-ajuste.js dados-contagens.json
+
+====================================================================================================
+PARTE 1 (PRE-REGISTRADA) — CONJUNTO: TODOS (39 primos, p<=409)
+====================================================================================================
+k=3  base B_3 (p,a)                colunas= 4  equacoes=39  excesso= 35  SOBREDET.  posto= 4  livres=0  =>  FECHA
+     reproduz exato 39/39; usa 'a'? NAO (polinomio so em p)
+     c_3/(p(p-1)) = (-5/48).1 + (1/48).p
+k=4  base B_4 (p,a)                colunas= 9  equacoes=39  excesso= 30  SOBREDET.  posto= 9  livres=0  =>  FECHA
+     reproduz exato 39/39; usa 'a'? SIM
+     c_4/(p(p-1)) = (27/512).1 + (1/384).a^2 + (-11/768).p + (1/1536).p^2
+k=5  base B_5 (p,a)                colunas=16  equacoes=39  excesso= 23  SOBREDET.  posto=16  livres=0  =>  NAO FECHA
+     morre no 17o primo (ao incluir p=157); 16 primos ainda fechavam
+k=6  base B_6 (p,a)                colunas=25  equacoes=39  excesso= 14  SOBREDET.  posto=25  livres=0  =>  NAO FECHA
+     morre no 26o primo (ao incluir p=269); 25 primos ainda fechavam
+
+====================================================================================================
+PARTE 1 (PRE-REGISTRADA) — CONJUNTO: SEM p=5 (38 primos)
+====================================================================================================
+k=3  base B_3 (p,a)                colunas= 4  equacoes=38  excesso= 34  SOBREDET.  posto= 4  livres=0  =>  FECHA
+     reproduz exato 38/38; usa 'a'? NAO (polinomio so em p)
+     c_3/(p(p-1)) = (-5/48).1 + (1/48).p
+k=4  base B_4 (p,a)                colunas= 9  equacoes=38  excesso= 29  SOBREDET.  posto= 9  livres=0  =>  FECHA
+     reproduz exato 38/38; usa 'a'? SIM
+     c_4/(p(p-1)) = (27/512).1 + (1/384).a^2 + (-11/768).p + (1/1536).p^2
+k=5  base B_5 (p,a)                colunas=16  equacoes=38  excesso= 22  SOBREDET.  posto=16  livres=0  =>  NAO FECHA
+     morre no 17o primo (ao incluir p=173); 16 primos ainda fechavam
+k=6  base B_6 (p,a)                colunas=25  equacoes=38  excesso= 13  SOBREDET.  posto=25  livres=0  =>  NAO FECHA
+     morre no 26o primo (ao incluir p=277); 25 primos ainda fechavam
+
+====================================================================================================
+PARTE 1 (PRE-REGISTRADA) — CONJUNTO: p <= 200 (21 primos, minimo da tarefa)
+====================================================================================================
+k=3  base B_3 (p,a)                colunas= 4  equacoes=21  excesso= 17  SOBREDET.  posto= 4  livres=0  =>  FECHA
+     reproduz exato 21/21; usa 'a'? NAO (polinomio so em p)
+     c_3/(p(p-1)) = (-5/48).1 + (1/48).p
+k=4  base B_4 (p,a)                colunas= 9  equacoes=21  excesso= 12  SOBREDET.  posto= 9  livres=0  =>  FECHA
+     reproduz exato 21/21; usa 'a'? SIM
+     c_4/(p(p-1)) = (27/512).1 + (1/384).a^2 + (-11/768).p + (1/1536).p^2
+k=5  base B_5 (p,a)                colunas=16  equacoes=21  excesso=  5  SOBREDET.  posto=16  livres=0  =>  NAO FECHA
+     morre no 17o primo (ao incluir p=157); 16 primos ainda fechavam
+k=6  base B_6 (p,a)                colunas=25  equacoes=21  excesso= -4  NAO-SOBREDET.  posto=21  livres=4  =>  FECHA
+     reproduz exato 21/21; usa 'a'? SIM
+     21 coeficientes nao-nulos (ver dados-ansatz.json) -- ajuste NAO sobredeterminado, ver secao 6
+
+====================================================================================================
+PARTE 1 (PRE-REGISTRADA) — CONJUNTO: SO c_k > 0 (sem os zeros degenerados)
+====================================================================================================
+k=3  base B_3 (p,a)                colunas= 4  equacoes=38  excesso= 34  SOBREDET.  posto= 4  livres=0  =>  FECHA
+     reproduz exato 38/38; usa 'a'? NAO (polinomio so em p)
+     c_3/(p(p-1)) = (-5/48).1 + (1/48).p
+k=4  base B_4 (p,a)                colunas= 9  equacoes=36  excesso= 27  SOBREDET.  posto= 9  livres=0  =>  FECHA
+     reproduz exato 36/36; usa 'a'? SIM
+     c_4/(p(p-1)) = (27/512).1 + (1/384).a^2 + (-11/768).p + (1/1536).p^2
+k=5  base B_5 (p,a)                colunas=16  equacoes=34  excesso= 18  SOBREDET.  posto=16  livres=0  =>  NAO FECHA
+     morre no 17o primo (ao incluir p=229); 16 primos ainda fechavam
+k=6  base B_6 (p,a)                colunas=25  equacoes=28  excesso=  3  SOBREDET.  posto=25  livres=0  =>  NAO FECHA
+     morre no 26o primo (ao incluir p=397); 25 primos ainda fechavam
+
+====================================================================================================
+PARTE 2 (NAO PRE-REGISTRADA) — CONTROLES DO FALSIFICADOR
+====================================================================================================
+
+2.1 CONTROLE POSITIVO/NEGATIVO PAREADO — base propositalmente EMPOBRECIDA (so p, sem 'a')
+    Resposta ja sabida por fonte independente, ANTES de rodar:
+      c_3 e polinomio em p sozinho (forma fechada classica)  -> tem de FECHAR
+      c_4 depende de como p se decompoe (EPS1981, congelado) -> tem de NAO FECHAR
+  k=3  base SO-p (a removido)      colunas= 2  equacoes=39  excesso= 37  SOBREDET.  posto= 2  livres=0  =>  FECHA  [esperado FECHA]
+  k=4  base SO-p (a removido)      colunas= 3  equacoes=39  excesso= 36  SOBREDET.  posto= 3  livres=0  =>  NAO FECHA  [esperado NAO FECHA]
+  k=5  base SO-p (a removido)      colunas= 4  equacoes=39  excesso= 35  SOBREDET.  posto= 4  livres=0  =>  NAO FECHA
+  k=6  base SO-p (a removido)      colunas= 5  equacoes=39  excesso= 34  SOBREDET.  posto= 5  livres=0  =>  NAO FECHA
+
+2.2 T_5 e polinomio em (p,a)?  [decide se a falha em k=5 e PREVISTA por C-075]
+    C-075: c_5/(p(p-1)) = [poly em (p,u)] + 15.T_5/(40.3072), e u = 2a^2 - p.
+    Logo c_5/(p(p-1)) e polinomio em (p,a) SE E SO SE T_5 tambem for.
+  T_5 ~ monomios peso<=4           colunas= 9  equacoes=39  excesso= 30  SOBREDET.  posto= 9  livres=0  =>  NAO FECHA
+  T_5 ~ monomios peso<=6           colunas=16  equacoes=39  excesso= 23  SOBREDET.  posto=16  livres=0  =>  NAO FECHA
+  T_5 ~ monomios peso<=8           colunas=25  equacoes=39  excesso= 14  SOBREDET.  posto=25  livres=0  =>  NAO FECHA
+
+2.3 BASE ESTENDIDA COM T_5 — a coordenada que C-075 nomeia fecha k=5? e k=6?
+  k=5  B_5 + {T5}                  colunas=17  equacoes=39  excesso= 22  SOBREDET.  posto=17  livres=0  =>  FECHA
+  k=5  B_5 + {T5, p.T5}            colunas=18  equacoes=39  excesso= 21  SOBREDET.  posto=18  livres=0  =>  FECHA
+  k=5  B_5 + {T5, p.T5, a.T5, T5^2} colunas=20  equacoes=39  excesso= 19  SOBREDET.  posto=20  livres=0  =>  FECHA
+  k=6  B_6 + {T5}                  colunas=26  equacoes=39  excesso= 13  SOBREDET.  posto=26  livres=0  =>  NAO FECHA
+  k=6  B_6 + {T5, p.T5}            colunas=27  equacoes=39  excesso= 12  SOBREDET.  posto=27  livres=0  =>  NAO FECHA
+  k=6  B_6 + {T5, p.T5, a.T5, T5^2} colunas=29  equacoes=39  excesso= 10  SOBREDET.  posto=29  livres=0  =>  NAO FECHA
+
+2.4 ROBUSTEZ — a inconsistencia depende de QUAIS primos, ou de quantos?
+    Toda janela contigua de |B_k|+1 primos e um sistema com excesso 1, o menor
+    sobredeterminado possivel. Se a falha fosse de um primo atipico, quase toda
+    janela fecharia; se e do objeto, quase nenhuma fecha.
+  k=3  janela= 5 primos (excesso 1): 35/35 janelas FECHAM
+  k=4  janela=10 primos (excesso 1): 30/30 janelas FECHAM
+  k=5  janela=17 primos (excesso 1): 0/23 janelas FECHAM
+  k=6  janela=26 primos (excesso 1): 0/14 janelas FECHAM
+
+dados-ansatz.json escrito.
+
+### BLOCO 4 -- node codigo-gate-tautologia.js
+
+================================================================================================
+GATE DE TAUTOLOGIA — T-095 passo 5 / ramo (d)
+================================================================================================
+
+A. FERRAMENTA v2 DO REPOSITORIO (research/evidencias/detector-tautologia-v2.js)
+   Rodada sobre o nosso dataset. A saida vai como veio.
+   | Dataset: t095-dataset-gate-28456.json — 39 primos (5..409)
+   | 
+   | regime      | campo        | grau | residuo    | veredito
+   | ------------|--------------|------|------------|--------------------------------
+   | INTERPOLADO | c3           |    3 | 3.12e-15 | suspeito_tautologico
+   | INTERPOLADO | c4           |    6 | 5.24e-3 | conteudo_aritmetico_aparente
+   | INTERPOLADO | c5           |    6 | 3.05e-2 | conteudo_aritmetico_aparente
+   | INTERPOLADO | c6           |    6 | 1.08e-1 | conteudo_aritmetico_aparente
+   | INTERPOLADO | T5           |    2 | 9.63e-1 | conteudo_aritmetico_aparente
+   | INTERPOLADO | a            |    3 | 9.83e-1 | conteudo_aritmetico_aparente
+   | INTERPOLADO | u            |    1 | 9.72e-1 | conteudo_aritmetico_aparente
+   | INTERPOLADO | c3_norm      |    1 | 2.11e-16 | suspeito_tautologico
+   | INTERPOLADO | c4_norm      |    2 | 5.47e-3 | conteudo_aritmetico_aparente
+   | INTERPOLADO | c5_norm      |    6 | 3.20e-2 | conteudo_aritmetico_aparente
+   | INTERPOLADO | c6_norm      |    6 | 1.07e-1 | conteudo_aritmetico_aparente
+   | 
+   | 11 campo(s): 0 com veredito DECISIVO, 11 apenas INTERPOLADO.
+   | Campos INTERPOLADOS nao tiveram o teste direto executado — o dominio deles nao
+   | esta definido fora dos primos. 'suspeito_tautologico' e suspeita, nao veredito.
+   | 
+
+   LEITURA: nenhum campo nosso esta no dicionario FORMULAS_FECHADAS da v2 (linhas 87-91),
+   logo todo veredito acima sai regime INTERPOLADO / decisivo:false. Isso nao e falha da
+   ferramenta nem nossa: e o que ela sabe. O teste do ramo (d) e a parte B.
+
+================================================================================================
+B. TESTE 1 — q NAO-PRIMO com o objeto EXISTINDO: grafo de Paley sobre GF(q), q = r^e, e>=2
+================================================================================================
+   q = 1 mod 4 e nao-primo. c_k(P_q) contado de verdade; candidata avaliada em q.
+
+   q     r^e    representacoes q=a^2+b^2   c_3 contado      c_3 candidata   bate   c_4 contado      c_4 candidata   bate
+   9     3^2   (-3,0)                   6                6               SIM    0                0               SIM
+   25    5^2   (5,0) (-3,4)             250              250             SIM    75               100|75          SIM
+   49    7^2   (-7,0)                   2156             2156            SIM    2450             2450            SIM
+   81    3^4   (9,0)                    10260            10260           SIM    21870            21870           SIM
+   121   11^2   (-11,0)                  35090            35090           SIM    118580           118580          SIM
+   169   13^2   (13,0) (5,12)            97006            97006           SIM    462553           473200|462553   SIM
+   289   17^2   (17,0) (-15,8)           492456           492456          SIM    4234428          4248300|4234428 SIM
+   361   19^2   (-19,0)                  963870           963870          SIM    10483440         10483440        SIM
+
+================================================================================================
+C. TESTE 2 — a candidata e funcao de q sozinho?
+================================================================================================
+   q=25: 2 representacoes a=5,b=0 / a=-3,b=4
+      c_3 candidata da 1 valor(es) distinto(s): 250  -> NAO depende de a
+      c_4 candidata da 2 valor(es) distinto(s): 100 | 75  -> DEPENDE de a
+      contagem verdadeira em GF(25): c_3=250  c_4=75
+   q=169: 2 representacoes a=13,b=0 / a=5,b=12
+      c_3 candidata da 1 valor(es) distinto(s): 97006  -> NAO depende de a
+      c_4 candidata da 2 valor(es) distinto(s): 473200 | 462553  -> DEPENDE de a
+      contagem verdadeira em GF(169): c_3=97006  c_4=462553
+   q=289: 2 representacoes a=17,b=0 / a=-15,b=8
+      c_3 candidata da 1 valor(es) distinto(s): 492456  -> NAO depende de a
+      c_4 candidata da 2 valor(es) distinto(s): 4248300 | 4234428  -> DEPENDE de a
+      contagem verdadeira em GF(289): c_3=492456  c_4=4234428
+
+================================================================================================
+D. VEREDITO DO RAMO (d), POR REGIME
+================================================================================================
+   c_3 : a-livre (polinomio em p sozinho) -> regime DIRETO, avaliavel em qualquer inteiro.
+         Vale nos 8 q nao-primos testados? SIM.
+   c_4 : usa a^2 -> so avaliavel onde q = a^2+b^2 existe. Nos q nao-primos da faixa isso
+         existe, e o regime e DIRETO ali. Vale nos 8 q testados? SIM.
+   Dependencia de a medida em q com representacao multipla: c_4 muda de valor com a representacao (SIM, depende de a).

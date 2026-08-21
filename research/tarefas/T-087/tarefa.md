@@ -4,13 +4,13 @@ tipo_documento: operacao.tarefa
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tarefa_id: T-087
-estado_operacional: em_conformidade
+estado_operacional: concluida
 papel: agente-cientifico
 classe: pesquisa
 prioridade: 3
 criterio_de_morte: falha se os dois programas devolverem theta_EC linear identico ate a terceira casa decimal na mesma entrada, porque entao 0.894 e 0.893 sao a mesma medicao arredondada, a anomalia A7.1 de T-066 e ruido documental e nao ha o que registrar
 criado_em: 2026-08-20T23:10:13.178Z
-atualizado_em: 2026-08-21T04:11:34.922Z
+atualizado_em: 2026-08-21T04:30:37.435Z
 ---
 
 # T-087 — conferir por execucao se o 0.894 de C-013 e o 0.893 do documento base sao a mesma medicao

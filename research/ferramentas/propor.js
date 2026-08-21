@@ -129,7 +129,7 @@ async function confirmar(taskDir, options = {}) {
           `Proposta pelo executor de ${meta.tarefa_id || path.basename(path.resolve(taskDir))}, confirmada por ${ator}.`,
           p.porque ? `Motivo declarado: ${p.porque}` : null,
           `CRITERIO DE MORTE: ${p.morte}`,
-          "NAO promover claim e nao escrever em obsidian/.",
+          "NAO promover claim e nao escrever em legacy/ (a raiz legada, chamada obsidian/ ate 2026-08-18).",
         ].filter(Boolean).join(" "),
         lab: p.lab || meta.lab || null,
         // O criterio ja era exigido acima e ja ia no texto; agora vai tambem como campo, que

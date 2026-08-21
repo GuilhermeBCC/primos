@@ -89,7 +89,7 @@ const server = http.createServer((req, res) => {
     return;
   }
 
-  // API Notas (Expose obsidian/brain directly)
+  // API Notas (expoe o brain/ da raiz legada diretamente)
   if (url.pathname.startsWith('/notas/')) {
     const notasDir = path.join(obsidianDir, 'brain');
     const relativePath = decodeURIComponent(url.pathname.replace('/notas/', ''));

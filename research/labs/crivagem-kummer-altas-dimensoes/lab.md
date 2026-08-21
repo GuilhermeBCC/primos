@@ -4,7 +4,7 @@ tipo_documento: investigacao.lab
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 estado_lab: aberta
-origem_legada: obsidian/labs/crivagem_kummer_altas_dimensoes/
+origem_legada: legacy/labs/crivagem_kummer_altas_dimensoes/
 origem: migracao do conceito de lab, a partir de obsidian/labs
 criado_em: 2026-08-12
 atualizado_em: 2026-08-14
@@ -31,7 +31,7 @@ Medido no legado, e é o ponto de partida (não o objeto): `D=3`, squarefree cai
 
 ## Herança
 
-Lab legado em `obsidian/labs/crivagem_kummer_altas_dimensoes/`. O conteudo permanece la e nao foi migrado; o que migra aqui e a ENTIDADE, para que o fluxo saiba que esta pesquisa existe e esta aberta.
+Lab legado em `legacy/labs/crivagem_kummer_altas_dimensoes/`. O conteudo permanece la e nao foi migrado; o que migra aqui e a ENTIDADE, para que o fluxo saiba que esta pesquisa existe e esta aberta.
 
 ## Critério de encerramento
 

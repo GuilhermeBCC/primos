@@ -244,7 +244,7 @@ async function criar(op, options) {
     `Oportunidade de origem: ${op.caminho} (${op.id}).`,
     op.porque ? `Por que vale: ${op.porque.split(/\r?\n/)[0]}` : null,
     op.custo ? `Custo estimado pela oportunidade: ${op.custo.split(/\r?\n/)[0]}` : null,
-    "NAO promover claim, nao classificar e nao escrever em obsidian/: a barra de promocao e AGENTS.md secao 2.5 e quem a atravessa e o revisor-integrador.",
+    "NAO promover claim, nao classificar e nao escrever em legacy/ (a raiz legada, chamada obsidian/ ate 2026-08-18): a barra de promocao e AGENTS.md secao 2.5 e quem a atravessa e o revisor-integrador.",
     `CRITERIO DE MORTE: ${String(morte).split(/\r?\n/).join(" ")}`,
     "Criterio de aceitacao: a entrega declara o que mediu, o que nao mediu, e o limite do que afirma.",
   ].filter(Boolean).join(" ");

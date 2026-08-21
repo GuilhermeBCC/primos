@@ -182,7 +182,11 @@ function linkedPaths(text) {
   const links = [];
   for (const match of text.matchAll(/\[\[([^\]|#]+)(?:#[^\]|]+)?(?:\|[^\]]+)?\]\]/g)) {
     const target = stripTicks(match[1]);
-    if (/^(?:research|obsidian)\//.test(target)) links.push(path.extname(target) ? target : `${target}.md`);
+    // `legacy` entrou aqui em 2026-08-21: o rename de 425706c passou por `RAIZES_LEGADAS`
+    // (linha acima) e NAO por este extrator, entao link para `legacy/...` dentro de uma fonte
+    // nao era seguido e a referencia sumia do bundle em silencio. Os tres prefixos valem:
+    // `obsidian/` continua porque documento congelado ainda o cita (`AGENTS.md` §2.4).
+    if (/^(?:research|obsidian|legacy)\//.test(target)) links.push(path.extname(target) ? target : `${target}.md`);
   }
   return links;
 }
@@ -380,7 +384,7 @@ function planContext(options) {
   for (const entity of requestedEntities) {
     const record = records.get(entity);
     // Ausencia do manifesto e RESOLUCAO, nao falha: a entidade permanece legada, e para claim
-    // legado o portador autoritativo — `obsidian/brain/REGISTRY.md` — ja entra no bundle como
+    // legado o portador autoritativo — o `brain/REGISTRY.md` da raiz legada — ja entra no bundle como
     // entidade-nucleo. Pedir `--entities C-020` nao acrescenta arquivo nenhum; o enunciado ja
     // esta congelado ali. Antes disto, a ausencia bloqueava a montagem inteira e nenhuma tarefa
     // que tocasse claim fora do manifesto podia ser montada — medido em T-032, decidido em
@@ -394,7 +398,7 @@ function planContext(options) {
         unresolved.push({ referencia: entity, motivo: "entidade ausente do manifesto e nucleo legado excluido da montagem" });
         continue;
       }
-      exclusions.push({ caminho: entity, motivo: "entidade legada nao registrada em propriedade.md; enunciado autoritativo ja incluido via obsidian/brain/REGISTRY.md (entidade-nucleo)" });
+      exclusions.push({ caminho: entity, motivo: "entidade legada nao registrada em propriedade.md; enunciado autoritativo ja incluido via o REGISTRY da raiz legada (entidade-nucleo)" });
       continue;
     }
     const sourcePath = authoritativePath(record);

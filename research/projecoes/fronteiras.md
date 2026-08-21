@@ -9,12 +9,12 @@ autoria: Guilherme Farias Lima
 
 > GERADO AUTOMATICAMENTE por `research/ferramentas/projetar-espinha.js`. Nao editar.
 > Projetado **somente** da espinha em `research/evidencias/brain/`; nada foi lido de
-> `obsidian/`. Nao e fonte cientifica e nao classifica nada: reexpoe o que os dossies
+> `legacy/`. Nao e fonte cientifica e nao classifica nada: reexpoe o que os dossies
 > ja transcrevem do legado.
 
 - escopos `F-` presentes na espinha: **9**
 - claims projetados: **66**
-- digest da fonte: `e4aef79b89cd157dd107918ea1ec6a4d7489d514cecab0ee64c42f5e6ac751f3`
+- digest da fonte: `593181c417ecb06c5f879e97dcd89d8d5ee1905f0cac42164c10131eded5f028`
 
 ## F-01 — 4 claim(s)
 
@@ -123,6 +123,6 @@ autoria: Guilherme Farias Lima
 | `C-089` | CONFIRMED | confirmado_no_escopo | R2 | resultado_computacional | preparada |
 | `C-095` | CONFIRMED | confirmado_no_escopo | R3 | resultado_computacional | preparada |
 | `C-096` | CONFIRMED | confirmado_no_escopo | R2 | resultado_computacional | preparada |
-| `C-097` | CONFIRMED | confirmado_no_escopo | R2 | tese_argumentativa | preparada |
+| `C-097` | CONFIRMED | confirmado_no_escopo | R2 | equivalencia | preparada |
 | `C-098` | CONFIRMED | confirmado_no_escopo | R3 | resultado_computacional | preparada |
 | `C-099` | CONFIRMED | confirmado_no_escopo | R3 | resultado_computacional | preparada |

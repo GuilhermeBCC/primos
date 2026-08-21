@@ -4,7 +4,7 @@ tipo_documento: investigacao.lab
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 estado_lab: aberta
-origem_legada: obsidian/labs/sato_tate_vertical_cliques/
+origem_legada: legacy/labs/sato_tate_vertical_cliques/
 origem: migracao do conceito de lab, a partir de obsidian/labs
 criado_em: 2026-08-12
 atualizado_em: 2026-08-12
@@ -43,7 +43,7 @@ $c_7$ (momentos torcidos) aberta, decomposição incompleta.
 
 ## Herança
 
-Lab legado em `obsidian/labs/sato_tate_vertical_cliques/`. O conteudo permanece la e nao foi migrado; o que migra aqui e a ENTIDADE, para que o fluxo saiba que esta pesquisa existe e esta aberta.
+Lab legado em `legacy/labs/sato_tate_vertical_cliques/`. O conteudo permanece la e nao foi migrado; o que migra aqui e a ENTIDADE, para que o fluxo saiba que esta pesquisa existe e esta aberta.
 
 ## Critério de encerramento
 

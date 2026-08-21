@@ -4,7 +4,7 @@ tipo_documento: investigacao.lab
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 estado_lab: aberta
-origem_legada: obsidian/labs/unificacao_fine_structure_alpha/
+origem_legada: legacy/labs/unificacao_fine_structure_alpha/
 origem: migracao do conceito de lab, a partir de obsidian/labs
 criado_em: 2026-08-12
 atualizado_em: 2026-08-14
@@ -31,7 +31,7 @@ Medido no legado (ponto de partida, `N = 2.10^6`, `2^15` bins): pico em `gamma =
 
 ## Herança
 
-Lab legado em `obsidian/labs/unificacao_fine_structure_alpha/`. O conteudo permanece la e nao foi migrado; o que migra aqui e a ENTIDADE, para que o fluxo saiba que esta pesquisa existe e esta aberta.
+Lab legado em `legacy/labs/unificacao_fine_structure_alpha/`. O conteudo permanece la e nao foi migrado; o que migra aqui e a ENTIDADE, para que o fluxo saiba que esta pesquisa existe e esta aberta.
 
 ## Critério de encerramento
 

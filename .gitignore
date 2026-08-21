@@ -35,11 +35,11 @@ __pycache__/
 dp_pool/
 
 # === SQLite aposentado no Segundo Cerebro ===
-/obsidian/data/brain.db*
+/legacy/data/brain.db*
 
 # === Leases operacionais transientes ===
-/obsidian/labs/**/pesquisa/.locks/
-/obsidian/labs/_governanca/.locks/
+/legacy/labs/**/pesquisa/.locks/
+/legacy/labs/_governanca/.locks/
 
 # === OS / editor ===
 .DS_Store

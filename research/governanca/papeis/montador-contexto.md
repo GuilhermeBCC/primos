@@ -22,22 +22,29 @@ entidade:
 
 | fase | quem é autoritativo |
 |---|---|
-| `legado`, `preparada`, `validada` | `obsidian/` |
+| `legado`, `preparada`, `validada` | `legacy/` |
 | `migrada`, `legado_projetado`, `encerrada` | `research/` |
 
 Entidade ausente do manifesto permanece legada. Incluir a mesma entidade pelos dois lados
 é dual-write — o defeito que esta arquitetura existe para impedir.
 
-**Ausência resolve só para `obsidian/`.** O manifesto é ledger de migração, não lista de
+**Ausência resolve só para a raiz legada.** O manifesto é ledger de migração, não lista de
 permissão: entidade que não aparece nele nunca começou a migrar, e por isso o legado é
 autoritativo com certeza — não há dual-write contra o que proteger. Mas o caminho pedido
-tem de estar em `obsidian/`. Caminho fora de lá, para entidade não registrada, reivindica
+tem de estar na raiz legada. Caminho fora de lá, para entidade não registrada, reivindica
 autoridade do lado `research/` sem registro algum: aí a referência é **não resolvida** e
 bloqueia a montagem. Decidido em `OP-025`, depois de a montagem de `T-032` parar por isto.
 
 Na fase `legado`, o `Hash legado` é marco de quando o snapshot foi tomado, não invariante
 vivo: a entidade ainda muda por rotina no repositório antigo. A integridade do bundle vem
 do digest que **você** registra na montagem.
+
+**Qual é a raiz legada:** `legacy/`, desde o commit 425706c (2026-08-18), que renomeou
+`obsidian/` sem mover conteúdo. `montar-contexto.js` aceita os **dois** prefixos
+(`RAIZES_LEGADAS = ["legacy/", "obsidian/"]`) e é deliberado: bundle congelado guarda cópia
+sob o caminho antigo, e registro histórico datado não se reescreve (`AGENTS.md` §2.4).
+Para caminho novo, use `legacy/`. Quem precisar resolver a raiz em código chama
+`lib/legado.js`, que é onde ela é decidida uma vez só (`OP-317`).
 
 ## 2. Portão de precedência — antes de montar tarefa que afirme novidade
 

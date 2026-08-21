@@ -4,7 +4,7 @@ tipo_documento: investigacao.lab
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 estado_lab: aberta
-origem_legada: obsidian/labs/generalizacao_espectral_algebrica/
+origem_legada: legacy/labs/generalizacao_espectral_algebrica/
 origem: migracao do conceito de lab, a partir de obsidian/labs
 criado_em: 2026-08-12
 atualizado_em: 2026-08-14
@@ -29,7 +29,7 @@ A constante espectral **`C_spec^{Z[i]}`** — limite do autovalor dominante norm
 
 ## Herança
 
-Lab legado em `obsidian/labs/generalizacao_espectral_algebrica/`. O conteudo permanece la e nao foi migrado; o que migra aqui e a ENTIDADE, para que o fluxo saiba que esta pesquisa existe e esta aberta.
+Lab legado em `legacy/labs/generalizacao_espectral_algebrica/`. O conteudo permanece la e nao foi migrado; o que migra aqui e a ENTIDADE, para que o fluxo saiba que esta pesquisa existe e esta aberta.
 
 ## Critério de encerramento
 

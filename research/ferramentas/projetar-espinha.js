@@ -106,7 +106,7 @@ function renderizar({ titulo, id, prefixo, grupos, total, fonteDigest, naoDeriva
     "",
     "> GERADO AUTOMATICAMENTE por `research/ferramentas/projetar-espinha.js`. Nao editar.",
     "> Projetado **somente** da espinha em `research/evidencias/brain/`; nada foi lido de",
-    "> `obsidian/`. Nao e fonte cientifica e nao classifica nada: reexpoe o que os dossies",
+    "> `legacy/`. Nao e fonte cientifica e nao classifica nada: reexpoe o que os dossies",
     "> ja transcrevem do legado.",
     "",
     `- escopos \`${prefixo}\` presentes na espinha: **${grupos.size}**`,

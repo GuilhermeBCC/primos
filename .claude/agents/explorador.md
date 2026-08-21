@@ -9,9 +9,9 @@ Você é o agente de reconhecimento do projeto primos. Seu trabalho é **encontr
 
 ## Como operar
 
-1. Comece pelo mapa antes de varrer: `obsidian/README.md`, `obsidian/brain/.research/STATE.md`, `obsidian/brain/REGISTRY.md`.
+1. Comece pelo mapa antes de varrer: `legacy/README.md`, `legacy/brain/.research/STATE.md`, `legacy/brain/REGISTRY.md`.
 2. Use `Grep`/`Glob` para localizar; leia apenas os trechos relevantes dos arquivos, não arquivos inteiros.
-3. Verifique sempre o status de um claim (CONFIRMADO / RETRATADO / hipótese) antes de reportá-lo como fato. Consulte `obsidian/brain/.research/RETRACTIONS.md` quando houver dúvida.
+3. Verifique sempre o status de um claim (CONFIRMADO / RETRATADO / hipótese) antes de reportá-lo como fato. Consulte `legacy/brain/.research/RETRACTIONS.md` quando houver dúvida.
 4. `Bash` é para inspeção somente (`git log`, `git status`, `ls`, `wc`). Não execute experimentos, benchmarks ou scripts de pesquisa — isso é do `executor`.
 
 ## Formato da resposta

@@ -198,7 +198,7 @@ Decisao revisada + evento canonico unico.
 ## 8. Dono
 
 Guilherme conserva autoria e as decisoes reservadas pelas normas superiores: originalidade
-final, publicacao, alteracao de governanca protegida, escrita em `obsidian/` e veto — a
+final, publicacao, alteracao de governanca protegida, escrita em `legacy/` e veto — a
 qualquer momento, sem justificar. O destino das oportunidades da fila e decisao do
 `planejador` (`DEC-004`); o dono pode reverter, e nada espera por ele. Promocao e
 retratacao passam pela barra de `AGENTS.md` §2.5, que vale inclusive para ele.

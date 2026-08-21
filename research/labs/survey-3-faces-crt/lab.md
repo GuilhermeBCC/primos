@@ -4,7 +4,7 @@ tipo_documento: investigacao.lab
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 estado_lab: aberta
-origem_legada: obsidian/labs/survey_3_faces_crt/
+origem_legada: legacy/labs/survey_3_faces_crt/
 origem: migracao do conceito de lab, a partir de obsidian/labs
 criado_em: 2026-08-12
 atualizado_em: 2026-08-12
@@ -24,7 +24,7 @@ Objeto nao declarado no legado — pendente de formulacao pelo diretor.
 
 ## Herança
 
-Lab legado em `obsidian/labs/survey_3_faces_crt/`. O conteudo permanece la e nao foi migrado; o que migra aqui e a ENTIDADE, para que o fluxo saiba que esta pesquisa existe e esta aberta.
+Lab legado em `legacy/labs/survey_3_faces_crt/`. O conteudo permanece la e nao foi migrado; o que migra aqui e a ENTIDADE, para que o fluxo saiba que esta pesquisa existe e esta aberta.
 
 ## Critério de encerramento
 

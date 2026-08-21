@@ -4,7 +4,7 @@ tipo_documento: investigacao.lab
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 estado_lab: suspensa
-origem_legada: obsidian/labs_archive/caminho_B/
+origem_legada: legacy/labs_archive/caminho_B/
 origem: migracao do conceito de lab, a partir de obsidian/labs_archive
 criado_em: 2026-08-12
 atualizado_em: 2026-08-14
@@ -30,7 +30,7 @@ O legado responde: **não**. 27 projeções, 11 baterias estatísticas em GPU; `
 
 ## Herança
 
-Lab legado em `obsidian/labs_archive/caminho_B/`. O conteudo permanece la e nao foi migrado; o que migra aqui e a ENTIDADE, para que o fluxo saiba que esta pesquisa existe e esta aberta.
+Lab legado em `legacy/labs_archive/caminho_B/`. O conteudo permanece la e nao foi migrado; o que migra aqui e a ENTIDADE, para que o fluxo saiba que esta pesquisa existe e esta aberta.
 
 ## Critério de encerramento
 

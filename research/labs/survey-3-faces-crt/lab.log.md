@@ -17,3 +17,4 @@ Append-only. Protocolo: `research/governanca/protocolos/historico-de-arquivo.md`
 | # | data | papel | origem | tipo_mudanca | motivo | digest_depois |
 |--:|------|-------|--------|--------------|--------|---------------|
 | 1 | 2026-08-12 | arquiteto | migracao do conceito de lab | criacao | registra o lab legado como entidade da camada nova; conteudo permanece no legado e o objeto foi transcrito quando declarado | fd43561055fa |
+| 2 | 2026-08-21 | arquiteto | ordem do dono: ajustar as referencias a obsidian/ em todo o projeto, 2026-08-21 | correcao | origem_legada e o ponteiro que labs.js listar imprime e que diz onde o conteudo do lab realmente esta; apontava para obsidian/, renomeado para legacy/ no commit 425706c (2026-08-18), entao o ponteiro nao resolvia. Alvos conferidos em disco antes da troca. A procedencia datada da secao de formulacao nao foi tocada: ela cita as copias congeladas no bundle de T-034, que estao sob o caminho antigo. | 39ffdc9deda2 |

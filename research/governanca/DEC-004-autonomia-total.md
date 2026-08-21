@@ -71,7 +71,7 @@ cansaço ou pressa; as quatro condições não têm nenhum desses estados.
 
 ## 4. O que a autonomia NÃO autoriza
 
-- **escrever em `obsidian/`.** O legado carrega 461 hashes registrados e 374 entidades
+- **escrever em `legacy/`.** O legado carrega 461 hashes registrados e 374 entidades
   certificadas contra eles. Continua intocável;
 - **o planejador criar tarefa que promove.** Ele cria trabalho de investigação e de conserto.
   Promoção passa pela barra de §3, e quem a atravessa é o integrador, não o planejador;

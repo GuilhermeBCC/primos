@@ -5,7 +5,7 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: regressao
-estado: aberta
+estado: encerrada
 origem: ordem do dono de destravar os pareceres bloqueantes, 2026-08-21; medido ao tentar enactar a divisao de C-097 pedida por RC-C-097
 papel_alvo: diretor
 criado_em: 2026-08-21
@@ -110,6 +110,61 @@ ar — nao o subi — e afirmo que a rota do grafo le de um caminho que nao exis
 `legado.js` mora em `research/ferramentas/`. Ou o helper sobe para `lib/`, ou a aplicacao ganha
 o proprio — decisao de arquitetura, e nao conserto de caminho. Quem pegar isto decide antes de
 editar.
+
+## Encerramento — 2026-08-21
+
+**Artefato que a resolveu:** `lib/legado.js`, mais as edições que passaram a chamá-lo.
+
+O critério de morte foi medido e não disparou:
+
+- `node research/ferramentas/projetar.js` regenera `research/projecoes/index.md` com **80
+  claims**, igual à contagem do `REGISTRY` medida por
+  `grep -o "^| C-[0-9]\+" legacy/brain/REGISTRY.md | sort -u | wc -l`;
+- `node research/ferramentas/migrar.js compare-claim --claim C-097` devolve `ok: true`.
+
+**O que mudou, por camada.** A raiz do legado deixou de ser literal e passa a ser resolvida
+por `lib/legado.js` (`raizLegada`/`caminhoLegado`/`relativoLegado`), que aceita `legacy/` e
+`obsidian/` nessa ordem de preferência:
+
+| camada | arquivos |
+|---|---|
+| ferramentas de pesquisa | `migrar.js`, `projetar.js`, `auditar-escala.js` |
+| aplicação | `brain.js` (`BRAIN_DIR`, `MIGRATION_TASK`, `AUTHORITATIVE_FILES`), `server.js` (`obsidianDir`) |
+| testes | `research/testes/{nucleo,operacao}.test.js`, `test/{brain-file-backend,registry-parser}.test.js` |
+| configuração | `package.json` (13 scripts `legado:*` + a suíte `test`), `.gitignore` (3 padrões), `.claude/settings.json` (4 regras `deny` + 6 `ask`), `.claude/agents/explorador.md` |
+| normas vivas | `AGENTS.md` §2.4, `DEC-001`, `DEC-004`, `DESPERTAR.md`, `PAPEIS.md`, `escalada-ao-dono.md`, `cabecalho.schema.md`, os papéis `curador`/`diretor`/`planejador`/`montador-contexto`, e o `origem_legada` dos 18 `lab.md` |
+
+**Dois defeitos que a varredura encontrou e que não estavam nesta oportunidade:**
+
+1. **`montar-contexto.js` não seguia link para `legacy/`.** O rename de 2026-08-18 alcançou
+   `RAIZES_LEGADAS` mas **não** o extrator de wikilink da mesma ferramenta, que testava
+   `/^(?:research|obsidian)\//`. Link para `legacy/...` dentro de uma fonte não era seguido, e
+   a referência sumia do bundle **em silêncio** — sem exclusão registrada, sem erro. Corrigido
+   com o terceiro prefixo.
+2. **As 4 regras `deny` de `.claude/settings.json` não prendiam nada.** Protegiam
+   `obsidian/labs/_governanca/constituicao.md`; o arquivo está em `legacy/` desde 18/ago, isto
+   é, a constituição dos labs ficou **três dias sem guarda de escrita**. Mesmo para as 6 regras
+   `ask`. Corrigido.
+
+**O que foi deliberadamente NÃO alterado, e por quê.** `obsidian` sobrevive em ~2.700 arquivos,
+e quase todos devem sobreviver:
+
+- **valor de enum, não caminho** — a coluna `Origem atual` de `propriedade.md`, o
+  `origin: "obsidian"` de `montar-contexto.js`, o `source: "obsidian"` de `projetar.js` e o
+  `source: "obsidian-markdown"` da API do brain. Significam *"o lado legado"*; trocar mudaria o
+  vocabulário do ledger e o contrato da API sem que nenhuma leitura pedisse;
+- **registro histórico datado** — bundles congelados, eventos, `.log.md`, outbox, entregas,
+  pareceres, linhagens e as auditorias de `research/migracao/` (que afirmam coisas como
+  *"`git status obsidian/` sai vazio"*, verdadeiras na data em que foram medidas). `AGENTS.md`
+  §2.4 proíbe reescrevê-las, e reescrever faria o registro mentir sobre quando mediu;
+- **compatibilidade deliberada** — `RAIZES_LEGADAS` e `validar.js` aceitam os dois prefixos
+  justamente porque os congelados citam o antigo;
+- **`.claude/settings.local.json`** — entradas de permissão que o usuário aprovou por texto
+  exato. Reescrevê-las mudaria o que foi aprovado; ficam como estão e apenas deixam de casar.
+
+**Verificação final:** `npm test` **111/111**, `validar.js` passa, `npm run legado:registry` e
+`legado:operacao` passam, e o servidor sobe respondendo `/api/brain/graph` com 80 claims e
+`canonical_sources` já em `legacy/`.
 
 ## Decisão
 

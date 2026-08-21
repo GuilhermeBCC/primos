@@ -18,3 +18,4 @@ Append-only. Protocolo: `research/governanca/protocolos/historico-de-arquivo.md`
 |--:|------|-------|--------|--------------|--------|---------------|
 | 1 | 2026-08-12 | arquiteto | decisao do dono: sistema totalmente autonomo | criacao | registra a revogacao do gate de aprovacao do dono e a barra de evidencia que o substitui | 076461d6ac77 |
 | 2 | 2026-08-12 | arquiteto | DEC-005 | correcao | anotacao de substituicao: a condicao 3 descrevia dois refutadores que o fluxo nunca construiu; DEC-005 a substitui e o texto original fica preservado | 1ca216c6b402 |
+| 3 | 2026-08-21 | arquiteto | ordem do dono: ajustar as referencias a obsidian/ em todo o projeto, 2026-08-21 | correcao | o caminho do legado citado na norma era obsidian/, que deixou de existir no commit 425706c (2026-08-18): norma que nomeia diretorio inexistente nao proibe nem autoriza nada, e o montador-contexto.md ainda era a especificacao do que a ferramenta de fato faz | 778e224cf3bc |

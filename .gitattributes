@@ -12,6 +12,10 @@
 # obsidian/brain/concluidas/relacao_quadrado_primo/resultados/prova_p3_p7_2026-05-09.md
 # bate em CRLF (116f86e2...), como propriedade.md linha 399 registra.
 #
+# O diretorio `obsidian/` citado acima virou `legacy/` no commit 425706c, em 2026-08-18.
+# Os caminhos ficam como estao: descrevem uma medicao datada de 12/ago e reescreve-los
+# faria o registro afirmar que a medicao ocorreu num caminho que ainda nao existia.
+#
 # Nao ha politica que reproduza os 45: eles certificam um estado transitorio da arvore
 # de trabalho, anterior ao versionamento. LF e o que o git de fato guarda, entao LF e o
 # maximo de reprodutibilidade alcancavel. Os 45 estao registrados em OP-026.

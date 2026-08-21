@@ -4,7 +4,7 @@ tipo_documento: investigacao.lab
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 estado_lab: suspensa
-origem_legada: obsidian/labs_archive/ramsey_paley_clique/
+origem_legada: legacy/labs_archive/ramsey_paley_clique/
 origem: migracao do conceito de lab, a partir de obsidian/labs_archive
 criado_em: 2026-08-12
 atualizado_em: 2026-08-14
@@ -29,7 +29,7 @@ O **número de clique `omega(P_p)`** do grafo de Paley (`p = 1 mod 4`, adjacênc
 
 ## Herança
 
-Lab legado em `obsidian/labs_archive/ramsey_paley_clique/`. O conteudo permanece la e nao foi migrado; o que migra aqui e a ENTIDADE, para que o fluxo saiba que esta pesquisa existe e esta aberta.
+Lab legado em `legacy/labs_archive/ramsey_paley_clique/`. O conteudo permanece la e nao foi migrado; o que migra aqui e a ENTIDADE, para que o fluxo saiba que esta pesquisa existe e esta aberta.
 
 ## Critério de encerramento
 

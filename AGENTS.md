@@ -240,9 +240,14 @@ Falhou, não integre nada — corrija ou registre o impedimento.
 | convivência com o legado | `research/governanca/PROTOCOLO-DE-CONVIVENCIA.md` |
 | quem é autoritativo por entidade | `research/migracao/propriedade.md` |
 
-O legado em `obsidian/` está em descontinuação. Enquanto uma entidade estiver em fase
-`legado`, `preparada` ou `validada`, `obsidian/` continua autoritativo para ela — consulte
+O legado em `legacy/` está em descontinuação. Enquanto uma entidade estiver em fase
+`legado`, `preparada` ou `validada`, `legacy/` continua autoritativo para ela — consulte
 o manifesto de propriedade antes de ler ou escrever.
+
+A raiz chamava-se `obsidian/` até o commit 425706c (2026-08-18), que a renomeou sem mover
+conteúdo. Documento datado e bundle congelado continuam citando o nome antigo, e isso é
+correto por §2.4 — registro histórico não se reescreve. Para caminho novo, use `legacy/`;
+em código, resolva por `lib/legado.js` em vez de escrever a raiz à mão (`OP-317`).
 
 ---
 

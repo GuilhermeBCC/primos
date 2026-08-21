@@ -4,7 +4,7 @@ tipo_documento: investigacao.lab
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 estado_lab: aberta
-origem_legada: obsidian/labs/generalizacao_ruido_central/
+origem_legada: legacy/labs/generalizacao_ruido_central/
 origem: migracao do conceito de lab, a partir de obsidian/labs
 criado_em: 2026-08-12
 atualizado_em: 2026-08-14
@@ -30,7 +30,7 @@ Os valores empíricos de `N=10.000` (`C_2 ~ 1,21`, `C_3 ~ 2,19`, `C_4 ~ 3,26`, `
 
 ## Herança
 
-Lab legado em `obsidian/labs/generalizacao_ruido_central/`. O conteudo permanece la e nao foi migrado; o que migra aqui e a ENTIDADE, para que o fluxo saiba que esta pesquisa existe e esta aberta.
+Lab legado em `legacy/labs/generalizacao_ruido_central/`. O conteudo permanece la e nao foi migrado; o que migra aqui e a ENTIDADE, para que o fluxo saiba que esta pesquisa existe e esta aberta.
 
 ## Critério de encerramento
 

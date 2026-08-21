@@ -23,7 +23,7 @@ migração exigiam "decisão do dono" sem nenhuma norma que sustentasse a exigê
    *governança protegida*, e o escopo é o de `DEC-004` §5 — *mudar norma continua
    exclusivo*, sem qualificação. Nenhum papel do fluxo edita norma, nem a que descreve o
    próprio papel;
-2. **Escrever em `obsidian/`** — o santuário com hashes registrados e entidades
+2. **Escrever em `legacy/`** — o santuário com hashes registrados e entidades
    certificadas (`DEC-004` §4);
 3. **Originalidade final e publicação** — só decisão humana autorizada registra
    `originalidade_aprovada`;
@@ -55,7 +55,7 @@ o erro que essa autonomia pode cometer.
 
 Tarefas antigas carregam o texto padrão *"não avançar para `migrada`: exige classificação
 canônica por revisor e decisão do dono"*. Leia-o por este protocolo: a decisão só é do
-dono se cair na lista do §1 — na prática, quando o avanço toca `obsidian/` ou depende de
+dono se cair na lista do §1 — na prática, quando o avanço toca `legacy/` ou depende de
 intenção irreconstruível. Fora disso, decide o papel competente, com registro. Tarefa é
 projeção do fluxo de eventos e não se reescreve; esta reinterpretação vale sem editar as
 tarefas.

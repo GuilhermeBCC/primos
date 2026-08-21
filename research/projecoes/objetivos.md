@@ -9,12 +9,12 @@ autoria: Guilherme Farias Lima
 
 > GERADO AUTOMATICAMENTE por `research/ferramentas/projetar-espinha.js`. Nao editar.
 > Projetado **somente** da espinha em `research/evidencias/brain/`; nada foi lido de
-> `obsidian/`. Nao e fonte cientifica e nao classifica nada: reexpoe o que os dossies
+> `legacy/`. Nao e fonte cientifica e nao classifica nada: reexpoe o que os dossies
 > ja transcrevem do legado.
 
 - escopos `O-` presentes na espinha: **1**
 - claims projetados: **4**
-- digest da fonte: `e4aef79b89cd157dd107918ea1ec6a4d7489d514cecab0ee64c42f5e6ac751f3`
+- digest da fonte: `593181c417ecb06c5f879e97dcd89d8d5ee1905f0cac42164c10131eded5f028`
 
 > **Nao derivavel da espinha:** a relacao objetivo -> fronteira. O dossie de claim
 > carrega um unico `Escopo`, entao um objetivo so aparece aqui se algum claim apontar

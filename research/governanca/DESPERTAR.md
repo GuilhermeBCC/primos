@@ -169,7 +169,7 @@ oportunidade e diga na saída — não conserte o que não é seu nesta rodada.
 
 ## 7. O que nunca acontece, em nenhum papel
 
-- **escrever em `obsidian/`.** O legado carrega 461 hashes registrados e 374 entidades
+- **escrever em `legacy/`.** O legado carrega 461 hashes registrados e 374 entidades
   certificadas contra eles;
 - **promover claim.** A barra é `AGENTS.md` §2.5, e quem a atravessa é o
   `revisor-integrador`, com as quatro condições;

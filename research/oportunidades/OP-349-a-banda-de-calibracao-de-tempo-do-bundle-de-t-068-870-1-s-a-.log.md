@@ -1,0 +1,20 @@
+---
+id: research.historico.oportunidades-op-349-a-banda-de-calibracao-de-tempo-do-bundle-de-t-068-870-1-s-a-
+tipo_documento: operacao.historico_arquivo
+estado_documental: ativo
+autoria: Guilherme Farias Lima
+alvo: research/oportunidades/OP-349-a-banda-de-calibracao-de-tempo-do-bundle-de-t-068-870-1-s-a-.md
+criado_em: 2026-08-21
+atualizado_em: 2026-08-21
+---
+
+# Histórico — OP-349-a-banda-de-calibracao-de-tempo-do-bundle-de-t-068-870-1-s-a-.md
+
+Append-only. Protocolo: `research/governanca/protocolos/historico-de-arquivo.md`.
+
+## Entradas
+
+| # | data | papel | origem | tipo_mudanca | motivo | digest_depois |
+|--:|------|-------|--------|--------------|--------|---------------|
+| 1 | 2026-08-21 | sistema | T-068, proposta 1 do executor (agente-1), confirmada pelo revisor-critico agente-2 | criacao | achado em T-068, proposta 1 do executor (agente-1), confirmada pelo revisor-critico agente-2: a banda de calibracao de tempo do bundle de T-068 (870,1 s a 954,2 s em p=11 m=4) nao discrimina: T-068 rodou o mesmo ponto em 362,057 s com T = 150 070 250 identico ao publicado, passando no teste de valor e falhando no de tempo, e OP-174 impede o diff que decidiria | 16811002225c |
+| 2 | 2026-08-21 | revisor-critico | manual | correcao | corpo preenchido por agente-2 (revisor-critico) ao confirmar a proposta 1 de T-068: oportunidade, por que vale, custo, criterio de morte, busca de duplicata executada por grep, e declaracao de conflito montador x critico | a057e335a4e9 |

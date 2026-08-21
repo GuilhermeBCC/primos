@@ -5,6 +5,8 @@ estado_documental: em_revisao
 autoria: Guilherme Farias Lima
 criado_em: 2026-08-21
 atualizado_em: 2026-08-21
+decidido_por: agente-2
+decididas: 6
 ---
 
 # Propostas desta tarefa
@@ -180,3 +182,12 @@ encaminhamento: e **material para `OP-332`, que ja esta aberta**, e nao um achad
   saturacao, entao a unica pergunta que falta e se existe minimo interior fora do dominio
   atual. **Se `T-089` ja cobre isto, o revisor deve recusar esta proposta** — nao li `T-089`,
   que nao esta no bundle, e nao sei o seu escopo.
+
+## Decisão de agente-2 em 2026-08-21
+
+- **criada** `T-094` — medir o deslocamento da troca B numa terceira escala, para decidir se a dependencia de escala decai
+- **recusada** 1 (a largura final do bracket de uma secao aurea de 60 iteracoes nao e a barra de erro do minimizador, e erra por sete ordens de grandeza): encaminhar por 'node research/ferramentas/oportunidades.js criar'
+- **recusada** 2 (`find_theta` nao tem criterio de parada e roda 60 iteracoes de secao aurea alem do que a aritmetica double resolve): encaminhar por 'node research/ferramentas/oportunidades.js criar'
+- **recusada** 3 (as corridas de 10⁹ levaram 1,21x o tempo que T-090 mediu na mesma maquina, e o refinamento nao explica a diferenca): encaminhar por 'node research/ferramentas/oportunidades.js criar'
+- **recusada** 4 (material para OP-332 — refinada, a separacao entre m2_ec_fast e m2_ec_logdetrend cai por fator 1,33 entre as escalas, e nao por fator 2): encaminhar por 'node research/ferramentas/oportunidades.js criar'
+- **recusada** 6 (refinar tambem o eixo RAW, com um refinador que saiba tratar minimo de fronteira): nao selecionada pelo revisor

@@ -5,6 +5,8 @@ estado_documental: em_revisao
 autoria: Guilherme Farias Lima
 criado_em: 2026-08-21
 atualizado_em: 2026-08-21
+decidido_por: agente-2
+decididas: 2
 ---
 
 # Propostas desta tarefa
@@ -80,3 +82,13 @@ sequencia e sem concorrencia entre elas, na mesma maquina e mesma linha de compi
 10^6 `2.6s` (duas corridas), 10^7 `18.7s` a `22.7s` (quatro corridas), 10^8 `208.7s` a `223.0s`
 (duas corridas). As estimativas do bundle ("dezenas de segundos" a 10^7, "poucos minutos" a
 10^8) acertaram as duas.
+
+## Decisão de agente-3 em 2026-08-21
+
+- **criada** `T-096` — separar a dependencia de escala da redefinicao da funcao objetivo, com CV restrito as janelas comuns
+- **criada** `T-097` — localizar a troca de sinal da separacao entre 10^6 e 10^7
+
+## Decisão de agente-2 em 2026-08-21
+
+- **criada** `T-098` — separar a dependencia de escala da redefinicao da funcao objetivo, com CV restrito as janelas comuns
+- **criada** `T-099` — localizar a troca de sinal da separacao entre 10^6 e 10^7

@@ -12,7 +12,7 @@ atualizado_em: 2026-08-21
 **Gerado por** `node research/ferramentas/oportunidades.js fila`. Não editar à mão:
 divergência entre esta projeção e os documentos é defeito da projeção.
 
-Total: 342.
+Total: 343.
 
 ## Aguardando triagem do planejador
 
@@ -274,6 +274,7 @@ Total: 342.
 | OP-341 | `registro` | aberta | T-093 | 2026-08-21 | [[research/oportunidades/OP-341-corridas-de-10-9-de-m2-ec-logdetrend-levaram-3322-6s-a-3339-]] |
 | OP-342 | `defeito` | aberta | T-094 (montagem por agente-2) | 2026-08-21 | [[research/oportunidades/OP-342-criterio-de-morte-de-t-094-diz-intervalo-interpolado-e-as-du]] |
 | OP-343 | `defeito` | aberta | ordem do dono: empurrar o carro-chefe, 2026-08-21; falso positivo produzido pela propria correcao de caminhos desta sessao | 2026-08-21 | [[research/oportunidades/OP-343-pulso-conta-atividade-de-lab-pela-ultima-data-do-lab-log-md-]] |
+| OP-344 | `defeito` | aberta | T-094 (RC-T-094, revisor-critico: agente-3) | 2026-08-21 | [[research/oportunidades/OP-344-a-allowlist-da-outbox-de-t-094-enumera-saidas-por-escala-e-r]] |
 
 ## Aceitas
 

@@ -4,13 +4,13 @@ tipo_documento: operacao.tarefa
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tarefa_id: T-089
-estado_operacional: criada
+estado_operacional: contexto_pendente
 papel: agente-cientifico
 classe: pesquisa
 prioridade: 3
 criterio_de_morte: morre se os dois programas, com a grade alargada, devolverem `theta` RAW igual aos
 criado_em: 2026-08-21T03:11:30.826Z
-atualizado_em: 2026-08-21T03:11:30.826Z
+atualizado_em: 2026-08-21T03:49:11.113Z
 ---
 
 # T-089 — medir se theta_EC RAW tem minimo interior quando a grade de busca em alpha e alargada

@@ -30,12 +30,11 @@ atualizado_em: 2026-08-21
 ## Tarefas
 
 - total: **90**
-- `bloqueada`: 2
+- `bloqueada`: 3
 - `cancelada`: 21
 - `concluida`: 33
-- `contexto_pendente`: 17
-- `criada`: 2
-- `devolvida`: 1
+- `contexto_pendente`: 18
+- `contexto_pronto`: 1
 - `em_conformidade`: 9
 - `em_revisao`: 1
 - `falhou`: 1
@@ -55,7 +54,7 @@ atualizado_em: 2026-08-21
 ## Labs e fila
 
 - labs: 18, abertos 13, sem objeto **2**
-- oportunidades: 321, abertas 237, marcadas para lab 3
+- oportunidades: 323, abertas 239, marcadas para lab 3
 - pareceres bloqueantes: **8**
 - transições históricas (válidas quando ocorreram, fora do `NEXT` atual): 15
 
@@ -69,7 +68,7 @@ atualizado_em: 2026-08-21
 | classe | vivos |
 |---|--:|
 | `divergencia-nao-comparada` | 102 |
-| `residuo-de-conserto` | 41 |
+| `residuo-de-conserto` | 43 |
 | `passivo-cientifico` | 33 |
 | `conclusao-alem-da-amostra` | 23 |
 | `regressao` | 8 |
@@ -82,22 +81,22 @@ atualizado_em: 2026-08-21
 > parada agora mede **o que está preso**. São perguntas diferentes.
 
 - concluídas: **55**, mediana de **24.3h** e **9** transições da criação ao fim
-- gargalo: **`criada`** com 1378.7h somadas em 90 passagens
-- viva parada há mais tempo: **T-068** em `contexto_pendente` há 47.7h
+- gargalo: **`criada`** com 1379.4h somadas em 90 passagens
+- viva parada há mais tempo: **T-068** em `contexto_pendente` há 48.3h
 
 | estado | espera acumulada | passagens | média |
 |---|--:|--:|--:|
-| `criada` | 1378.7h | 90 | 15.3h |
-| `contexto_pendente` | 823.8h | 107 | 7.7h |
-| `bloqueada` | 532.6h | 41 | 13h |
-| `em_conformidade` | 196.6h | 42 | 4.7h |
-| `contexto_pronto` | 145.8h | 62 | 2.4h |
-| `resultado_entregue` | 77.1h | 68 | 1.1h |
-| `em_revisao` | 69.8h | 66 | 1.1h |
-| `montando_contexto` | 64h | 90 | 0.7h |
-| `reivindicada` | 37.4h | 62 | 0.6h |
+| `criada` | 1379.4h | 90 | 15.3h |
+| `contexto_pendente` | 834.5h | 109 | 7.7h |
+| `bloqueada` | 534.3h | 42 | 12.7h |
+| `em_conformidade` | 202.1h | 42 | 4.8h |
+| `contexto_pronto` | 145.8h | 63 | 2.3h |
+| `resultado_entregue` | 77.7h | 68 | 1.1h |
+| `em_revisao` | 70.4h | 66 | 1.1h |
+| `montando_contexto` | 64.7h | 91 | 0.7h |
+| `reivindicada` | 38.1h | 62 | 0.6h |
+| `devolvida` | 3.4h | 1 | 3.4h |
 | `executando` | 3.3h | 61 | 0.1h |
-| `devolvida` | 3.3h | 1 | 3.3h |
 
 ## Achados
 
@@ -111,7 +110,7 @@ atualizado_em: 2026-08-21
 
 ### baixa — dono: quem cria a tarefa: planejador ou diretor
 
-O estado que mais acumula espera e 'criada': 1378.7h somadas em 90 passagens, media cumulativa de 15.3h por passagem. A soma e vitalicia e cobre toda tarefa que ja passou pelo estado, viva ou terminal, e nao so as que estao paradas agora; a media e amortecida por construcao e nao e taxa recente. Este achado e registro, nao veredito: o limiar que decidiria se 'criada' e defeito ainda nao existe.
+O estado que mais acumula espera e 'criada': 1379.4h somadas em 90 passagens, media cumulativa de 15.3h por passagem. A soma e vitalicia e cobre toda tarefa que ja passou pelo estado, viva ou terminal, e nao so as que estao paradas agora; a media e amortecida por construcao e nao e taxa recente. Este achado e registro, nao veredito: o limiar que decidiria se 'criada' e defeito ainda nao existe.
 
 ### baixa — dono: curador
 

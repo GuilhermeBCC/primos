@@ -4,13 +4,13 @@ tipo_documento: operacao.tarefa
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tarefa_id: T-083
-estado_operacional: devolvida
+estado_operacional: bloqueada
 papel: agente-cientifico
 classe: pesquisa
 prioridade: 3
 criterio_de_morte: a tarefa falha se, enumeradas todas as mutacoes de uma edicao no laco (limiar do `if`, termos de `val`, expressao do `carry`, passo de `x` e `y`, condicao do `while`), nenhuma produzir taxa de divergencia abaixo de 1% simultaneamente nos cinco primos — e nesse caso o resultado e a menor taxa alcancada, o mutante que a alcancou, e a declaracao de que a deteccao de erro sutil NAO e demonstravel com mutante de uma edicao neste laco, ficando o poder do controle limitado a erro grosseiro.
 criado_em: 2026-08-20T17:37:25.834Z
-atualizado_em: 2026-08-21T00:08:03.219Z
+atualizado_em: 2026-08-21T03:32:33.030Z
 ---
 
 # T-083 — medir o piso de deteccao do comparador de carries com mutante de taxa baixa, e nao so a existencia de mutante que acusa

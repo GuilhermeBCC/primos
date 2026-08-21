@@ -55,8 +55,11 @@ agente gastar a rodada: pegar a ordem, ver `recusadas: []`, rodar `--reservar` e
 ("Entregar a tarefa ao proprio executor e depois recusar a transicao desperdicaria o ciclo
 inteiro") e exatamente a que falha aqui, porque os dois lados conhecem regras diferentes.
 
-O que se perde ao nao fazer: T-083 fica em `devolvida` indefinidamente, e a proxima tarefa em
-que o montador acabe executando (`OP-323`) reproduz o deadlock sem aviso. Duas listas de
+O que se perde ao nao fazer: T-083 fica em `devolvida` indefinidamente — e a proxima nao e
+hipotetica. A varredura registrada em `OP-323` achou **`T-077`** com a mesma coincidencia
+`montador == executor == agente-2`, hoje em `em_conformidade`: se `T-077` for devolvida por
+defeito formal, ela cai neste mesmo deadlock, com os mesmos tres atores e a mesma
+`recusadas: []`. Duas listas de
 recusa mantidas em arquivos diferentes vao divergir de novo — e ja divergiram: `OP-218` mediu
 o mesmo genero entre `planejar.js:45` e `labs.js:40`.
 

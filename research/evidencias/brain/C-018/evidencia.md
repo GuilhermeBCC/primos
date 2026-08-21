@@ -16,7 +16,7 @@ legado_id: C-018
 legado_status: CONFIRMED
 legado_claim_sha256: 634ad3d013484d1a6fae56d00e03b79ff2719e1f478824a13d8f3947e649f956
 legado_evidencia_sha256: b53215b96822176376be2c04624676d49970792f59e8a14d5ce0702dbd5ec691
-legado_registry_sha256: 036c032f34243aaf900c9e2d30da772225954a4edfb933f7365128950bf39463
+legado_registry_sha256: c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26
 relacoes:
   cita:
     - '[[legacy/brain/REGISTRY.md]]'

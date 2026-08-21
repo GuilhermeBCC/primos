@@ -16,7 +16,7 @@ legado_id: C-087
 legado_status: CONFIRMED
 legado_claim_sha256: 7d872df0146eae6dc83fc2f6b0b731ff5cef288adefdfc9263976a510b54ae7b
 legado_evidencia_sha256: 4b811e5214c9996335189f62aa28fab76d14034a02e688d743af0cc24d6f3592
-legado_registry_sha256: 036c032f34243aaf900c9e2d30da772225954a4edfb933f7365128950bf39463
+legado_registry_sha256: c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26
 relacoes:
   cita:
     - '[[legacy/brain/REGISTRY.md]]'

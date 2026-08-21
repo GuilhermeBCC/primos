@@ -24,6 +24,19 @@
 // O que ela NAO faz, de proposito: nao decide se a edicao estava certa, e nao recertifica
 // entidade cuja origem nao foi tocada. Recertificar e afirmar "olhei o arquivo hoje e e
 // este"; afirmar isso sobre arquivo que ninguem mexeu seria carimbo.
+//
+// SEGUNDA SUPERFICIE, acrescentada em 2026-08-21. O digest do arquivo legado nao vive so em
+// `propriedade.md`: cada dossie preparado grava `legado_registry_sha256` no proprio front
+// matter, e `migrar.js compare-claim` — o shadow read — compara os dois. Ate hoje esta
+// ferramenta regravava so o ledger, entao toda edicao no `REGISTRY` deixava 83 dossies
+// declarando um digest velho.
+//
+// Isso passou despercebido por um motivo simples: `migrar.js` estava quebrado desde o rename
+// de `obsidian/` para `legacy/` (`OP-317`), entao ninguem rodava o shadow read e ninguem via
+// a divergencia. Consertado o caminho, as 83 apareceram de uma vez — todas falsas, e uma
+// verdadeira embaixo delas (`C-108`, cujo `legado_evidencia_sha256` diverge por conta
+// propria). Recertificar as duas superficies no mesmo ato existe para que o shadow read volte
+// a significar "o dossie diverge do legado" em vez de "alguem editou o legado".
 
 const crypto = require("node:crypto");
 const fs = require("node:fs");
@@ -49,8 +62,29 @@ function afetadas(origemRel) {
     digestAgora: agora,
     total: linhas.length,
     divergentes: linhas.filter((r) => String(r.hash_legado || "") !== agora),
+    dossies: dossiesDivergentes(linhas, agora),
     porFase: linhas.reduce((acc, r) => ({ ...acc, [r.fase]: (acc[r.fase] || 0) + 1 }), {}),
   };
+}
+
+// Os dossies destas entidades que ainda carimbam um digest velho do arquivo legado.
+//
+// Le `destino` do ledger em vez de adivinhar o caminho: entidade sem destino (fase `legado`)
+// nao tem dossie, e destino declarado que nao existe em disco e problema de outra guarda — a
+// de `validateOwnership`, que ja falha por isso. Aqui, ausencia so significa "nada a regravar".
+function dossiesDivergentes(linhas, agora) {
+  const achados = [];
+  for (const registro of linhas) {
+    const destino = String(registro.destino || "").replace(/`/g, "").trim();
+    if (!destino) continue;
+    const abs = path.join(PROJECT_ROOT, ...destino.split("/"));
+    if (!fs.existsSync(abs)) continue;
+    const texto = fs.readFileSync(abs, "utf8");
+    const casado = texto.match(/^legado_registry_sha256:\s*([0-9a-f]{64})\s*$/m);
+    if (!casado || casado[1] === agora) continue;
+    achados.push({ entidade: registro.entidade, destino, abs, digestVelho: casado[1] });
+  }
+  return achados;
 }
 
 // A reescrita e por CELULA, na linha exata, e nao por regex global: `hash_legado` e uma
@@ -61,30 +95,47 @@ function recertificar(origemRel, { motivo, ator, seco = false }) {
   if (!motivo) throw new Error("--motivo obrigatorio: diga o que mudou no legado");
   const r = afetadas(origemRel);
   if (!r.total) throw new Error(`nenhuma entidade declara ${origemRel} como origem legada`);
-  if (!r.divergentes.length) {
-    return { ...r, regravadas: 0, mensagem: "nada a fazer: todas as entidades ja declaram o digest de hoje" };
+  if (!r.divergentes.length && !r.dossies.length) {
+    return { ...r, regravadas: 0, dossies_regravados: 0, mensagem: "nada a fazer: ledger e dossies ja declaram o digest de hoje" };
   }
-  if (seco) return { ...r, regravadas: 0, mensagem: "simulacao: nada foi escrito" };
+  if (seco) return { ...r, regravadas: 0, dossies_regravados: 0, mensagem: "simulacao: nada foi escrito" };
 
-  const linhas = fs.readFileSync(OWNERSHIP, "utf8").split(/\r?\n/);
-  for (const registro of r.divergentes) {
-    const i = registro.line - 1;
-    const antes = linhas[i];
-    if (!antes || !antes.includes(registro.hash_legado)) {
-      throw new Error(`linha ${registro.line} (${registro.entidade}) nao contem o hash declarado — nada foi escrito`);
+  if (r.divergentes.length) {
+    const linhas = fs.readFileSync(OWNERSHIP, "utf8").split(/\r?\n/);
+    for (const registro of r.divergentes) {
+      const i = registro.line - 1;
+      const antes = linhas[i];
+      if (!antes || !antes.includes(registro.hash_legado)) {
+        throw new Error(`linha ${registro.line} (${registro.entidade}) nao contem o hash declarado — nada foi escrito`);
+      }
+      linhas[i] = antes.replace(registro.hash_legado, r.digestAgora);
     }
-    linhas[i] = antes.replace(registro.hash_legado, r.digestAgora);
+    fs.writeFileSync(OWNERSHIP, linhas.join("\n"), "utf8");
+
+    appendHistory(OWNERSHIP, {
+      motivo: `recertificacao de ${r.divergentes.length} entidade(s) apos edicao em ${origemRel}: ${motivo}`,
+      tipo: "correcao",
+      papel: ator,
+      origem: `recertificar.js ${origemRel}`,
+    });
   }
-  fs.writeFileSync(OWNERSHIP, linhas.join("\n"), "utf8");
 
-  appendHistory(OWNERSHIP, {
-    motivo: `recertificacao de ${r.divergentes.length} entidade(s) apos edicao em ${origemRel}: ${motivo}`,
-    tipo: "correcao",
-    papel: ator,
-    origem: `recertificar.js ${origemRel}`,
-  });
+  // Cada dossie e documento proprio sob `research/`, entao cada um paga a sua entrada de
+  // historico. Sao muitas de uma vez, e e o preco de a regra de pareamento nao ter excecao
+  // por volume: o `.log.md` responde POR QUE o arquivo mudou, e "o legado foi editado" e
+  // exatamente a resposta que alguem vai procurar daqui a meses.
+  for (const dossie of r.dossies) {
+    const texto = fs.readFileSync(dossie.abs, "utf8");
+    fs.writeFileSync(dossie.abs, texto.replace(dossie.digestVelho, r.digestAgora), "utf8");
+    appendHistory(dossie.abs, {
+      motivo: `legado_registry_sha256 carimbava digest anterior de ${origemRel}; recertificado no mesmo ato do ledger: ${motivo}`,
+      tipo: "correcao",
+      papel: ator,
+      origem: `recertificar.js ${origemRel}`,
+    });
+  }
 
-  return { ...r, regravadas: r.divergentes.length };
+  return { ...r, regravadas: r.divergentes.length, dossies_regravados: r.dossies.length };
 }
 
 function main(argv) {
@@ -97,7 +148,8 @@ function main(argv) {
   const origem = posicional[0];
   if (!origem) {
     console.log("uso: recertificar.js <caminho/da/origem.md> --motivo \"<o que mudou>\" --ator <voce> [--seco]");
-    console.log("  regrava hash_legado das entidades que declaram essa origem e cujo digest divergiu.");
+    console.log("  regrava hash_legado no ledger e legado_registry_sha256 nos dossies das entidades");
+    console.log("  que declaram essa origem e cujo digest divergiu.");
     console.log("  --seco mostra o alcance sem escrever nada.");
     return 1;
   }
@@ -109,8 +161,8 @@ function main(argv) {
   console.log(`${origem}`);
   console.log(`  digest de hoje : ${r.digestAgora.slice(0, 16)}…`);
   console.log(`  entidades      : ${r.total} (${Object.entries(r.porFase).map(([f, n]) => `${f} ${n}`).join(", ")})`);
-  console.log(`  divergentes    : ${r.divergentes.length}`);
-  console.log(`  regravadas     : ${r.regravadas}`);
+  console.log(`  divergentes    : ${r.divergentes.length} no ledger, ${r.dossies.length} dossie(s)`);
+  console.log(`  regravadas     : ${r.regravadas} no ledger, ${r.dossies_regravados} dossie(s)`);
   if (r.mensagem) console.log(`  ${r.mensagem}`);
   return 0;
 }

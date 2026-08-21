@@ -17,6 +17,7 @@ const { acquireLease, readLease, releaseLease, renewLease } = require("../ferram
 const { createTask, listTasks, readTask, recoverTask, transitionTask } = require("../ferramentas/tarefas.js");
 const { despertar, prioridadeEfetiva, selecionar } = require("../ferramentas/despertar.js");
 const { planejar, triar } = require("../ferramentas/planejar.js");
+const { caminhoLegado, raizLegada } = require("../ferramentas/legado.js");
 const { semTarefaViva } = require("../ferramentas/labs.js");
 const { confirmar, iniciar, ler: lerPropostas } = require("../ferramentas/propor.js");
 const { achados: achadosRetro, medirVazao } = require("../ferramentas/retrospectiva.js");
@@ -172,8 +173,12 @@ test("planejador monta automaticamente nucleo, papel, normas e fonte pedida", as
   const planned = planContext({ taskDir, projectRoot: PROJECT_ROOT, entities: ["SRC-BRAIN-ROADMAP"], outbox: ["resultado.md"] });
   assert(planned.files >= 10);
   const manifest = fs.readFileSync(planned.output, "utf8");
-  assert.match(manifest, /SRC-BRAIN-REGISTRY \| obsidian\/brain\/REGISTRY\.md/);
-  assert.match(manifest, /SRC-BRAIN-ROADMAP \| obsidian\/brain\/ROADMAP\.md/);
+  // O caminho vem do ledger vivo, nao de literal: `propriedade.md` declara a origem legada
+  // de cada entidade, e ela virou `legacy/` no commit 425706c. Um literal aqui afirma onde o
+  // legado morava, e o que o teste quer afirmar e que o manifesto cita a origem DECLARADA.
+  const raiz = raizLegada(PROJECT_ROOT);
+  assert.match(manifest, new RegExp(`SRC-BRAIN-REGISTRY \\| ${raiz}/brain/REGISTRY\\.md`));
+  assert.match(manifest, new RegExp(`SRC-BRAIN-ROADMAP \\| ${raiz}/brain/ROADMAP\\.md`));
   assert.match(manifest, /research\.papel\.agente-cientifico\.v1/);
   const bundle = mountContext({ taskDir, projectRoot: PROJECT_ROOT, manifestPath: planned.output });
   assert(bundle.sources.some((source) => source.origin === "obsidian"));
@@ -1455,7 +1460,7 @@ test("OP-079: quando o rotulo casa sem valor na mesma linha, a transcricao busca
   // varredura de rotulos usa, entao o lookahead da cerca precisa da FONTE INTEIRA, nao
   // so das 80 linhas capadas, senao o mesmo defeito reaparece so nesta borda.
   const origem = fs.readFileSync(
-    path.join(PROJECT_ROOT, "obsidian/labs/sato_tate_vertical_cliques/teorias/auditoria_promocao_s512_c3_k5_v1.md"),
+    caminhoLegado(PROJECT_ROOT, "labs", "sato_tate_vertical_cliques", "teorias", "auditoria_promocao_s512_c3_k5_v1.md"),
     "utf8",
   );
   const achados = transcrever(origem);

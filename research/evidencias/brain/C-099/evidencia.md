@@ -16,7 +16,7 @@ legado_id: C-099
 legado_status: CONFIRMED
 legado_claim_sha256: 6691d710c93c9f89c816e0eff64dfe7b7e9bae9f23756b4a7c2b4a70ccbe297b
 legado_evidencia_sha256: a180982ca8e7ceae95a41ebbbe1d51d058114b6074bfc79523cd49d452d0aefa
-legado_registry_sha256: 036c032f34243aaf900c9e2d30da772225954a4edfb933f7365128950bf39463
+legado_registry_sha256: c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26
 relacoes:
   cita:
     - '[[legacy/brain/REGISTRY.md]]'

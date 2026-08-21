@@ -16,7 +16,7 @@ legado_id: C-034
 legado_status: RETRACTED
 legado_claim_sha256: 371cdd5d5836ecdb001da75ddd2cf655635d239eff44a698bdab3d7a97412fd1
 legado_evidencia_sha256: b1f69795277dc2da432725ff71f966ec263c82f9de45f3488dea21afae6db30b
-legado_registry_sha256: 036c032f34243aaf900c9e2d30da772225954a4edfb933f7365128950bf39463
+legado_registry_sha256: c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26
 relacoes:
   cita:
     - '[[legacy/brain/REGISTRY.md]]'

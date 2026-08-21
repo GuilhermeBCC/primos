@@ -3,8 +3,8 @@ id: research.projecao.fila-oportunidades
 tipo_documento: operacao.fila
 estado_documental: ativo
 autoria: Guilherme Farias Lima
-criado_em: 2026-08-20
-atualizado_em: 2026-08-20
+criado_em: 2026-08-21
+atualizado_em: 2026-08-21
 ---
 
 # Fila de oportunidades — projeção
@@ -12,12 +12,13 @@ atualizado_em: 2026-08-20
 **Gerado por** `node research/ferramentas/oportunidades.js fila`. Não editar à mão:
 divergência entre esta projeção e os documentos é defeito da projeção.
 
-Total: 264.
+Total: 321.
 
 ## Aguardando triagem do planejador
 
 | ID | tipo | estado | origem | criada | documento |
 |:--:|:----:|:------:|--------|:------:|-----------|
+| OP-020 | `defeito` | aberta | T-014 (entrega concluida), reaberto na avaliacao do quadro geral | 2026-08-12 | [[research/oportunidades/OP-020-residuo-das-13-retratacoes-2-contradicoes-vigentes-no-regist]] |
 | OP-058 | `registro` | aberta | T-034 proposta do executor (agente-1), confirmada por agente-3 | 2026-08-15 | [[research/oportunidades/OP-058-sobreposicao-de-objeto-entre-lab-generalizacao-ruido-central]] |
 | OP-059 | `registro` | aberta | T-034 proposta do executor (agente-1), confirmada por agente-3 | 2026-08-15 | [[research/oportunidades/OP-059-sobreposicao-entre-lab-ramsey-paley-clique-e-lab-sato-tate-v]] |
 | OP-060 | `pesquisa` | aberta | T-034 proposta do executor (agente-1), confirmada por agente-3 | 2026-08-15 | [[research/oportunidades/OP-060-bacia-de-complexidade-k-0-43-pi-2-nao-tem-lab-dono]] |
@@ -199,6 +200,61 @@ Total: 264.
 | OP-263 | `defeito` | aberta | T-059 secao 6.1 (parecer RC-T-059, proposta 1 do executor) | 2026-08-20 | [[research/oportunidades/OP-263-med-c093-secao-3-e-o-preprint-da-rota-24-escrevem-coeficient]] |
 | OP-264 | `defeito` | aberta | T-059 secao 6.3 (parecer RC-T-059, proposta 2 do executor) | 2026-08-20 | [[research/oportunidades/OP-264-t-054-secao-6-2-declara-derivacao-independente-para-o-2ln2-d]] |
 | OP-265 | `defeito` | aberta | T-059 (parecer RC-T-059, achado 2 do revisor-critico) | 2026-08-20 | [[research/oportunidades/OP-265-a-fonte-externa-que-decide-a-precedencia-nao-entra-no-bundle]] |
+| OP-266 | `defeito` | aberta | T-080 (montagem), medindo o negativo declarado pela montagem de T-059 | 2026-08-20 | [[research/oportunidades/OP-266-a-varredura-externa-da-montagem-nao-tem-lista-canonica-de-re]] |
+| OP-267 | `defeito` | aberta | T-080 (montagem), medido no proprio despertar de agente-3 em 2026-08-20 | 2026-08-20 | [[research/oportunidades/OP-267-despertar-reservar-nao-e-idempotente-por-ator-e-rodada-duas-]] |
+| OP-268 | `defeito` | aberta | T-080 (despertar de agente-1, 2026-08-20T13:05Z); medido em T-045 | 2026-08-20 | [[research/oportunidades/OP-268-o-muro-conta-tentativas-por-nome-de-estado-e-nao-por-visita-]] |
+| OP-269 | `defeito` | aberta | T-079 (agente-2, despertar --reservar em 2026-08-20T13:2xZ) | 2026-08-20 | [[research/oportunidades/OP-269-a-faixa-de-abandono-reivindicada-de-despertar-js-164-nao-con]] |
+| OP-270 | `defeito` | aberta | T-079 | 2026-08-20 | [[research/oportunidades/OP-270-o-eixo-originalidade-de-estados-md-nao-diz-se-classifica-o-d]] |
+| OP-271 | `defeito` | aberta | T-079 | 2026-08-20 | [[research/oportunidades/OP-271-a-entidade-de-procedencia-so-e-citavel-sem-o-bundle-na-metad]] |
+| OP-272 | `defeito` | aberta | T-079 | 2026-08-20 | [[research/oportunidades/OP-272-papel-revisor-critico-secao-9-pede-a-secao-oportunidades-no-]] |
+| OP-273 | `defeito` | aberta | T-061 (agente-3, montador-contexto), montagem do bundle de T-061 | 2026-08-20 | [[research/oportunidades/OP-273-op-157-reproduz-e-cresceu-para-51-de-52-mas-nao-e-incondicio]] |
+| OP-274 | `registro` | aberta | T-080 | 2026-08-20 | [[research/oportunidades/OP-274-trocar-a-anotacao-de-procedencia-do-item-7-de-c-093-pela-gra]] |
+| OP-275 | `registro` | aberta | T-080 | 2026-08-20 | [[research/oportunidades/OP-275-a-referencia-erd73-de-xylouris-cita-pp-53-54-e-o-artigo-tem-]] |
+| OP-276 | `defeito` | aberta | T-080 (medido ao emitir RC-T-080) | 2026-08-20 | [[research/oportunidades/OP-276-o-criterio-de-morte-de-t-082-e-satisfazivel-sem-medir-o-que-]] |
+| OP-277 | `defeito` | aberta | T-080 (medido ao emitir RC-T-080) | 2026-08-20 | [[research/oportunidades/OP-277-o-portao-de-ground-truth-de-t-080-para-em-pi-10-7-e-a-medica]] |
+| OP-278 | `defeito` | aberta | T-080 (RC-T-080 achado 1, bloqueante) | 2026-08-20 | [[research/oportunidades/OP-278-a-secao-5-de-t-080-afirma-a-ausencia-de-omega-sobre-os-tres-]] |
+| OP-279 | `defeito` | aberta | T-081 (montagem) | 2026-08-20 | [[research/oportunidades/OP-279-as-7-normas-vivas-que-roteiam-o-montador-apontam-para-obsidi]] |
+| OP-280 | `defeito` | aberta | T-082 (medido ao montar, ordem de montador-contexto de 2026-08-20) | 2026-08-20 | [[research/oportunidades/OP-280-o-id-da-tarefa-nao-e-sinal-de-roteamento-do-despertar-op-276]] |
+| OP-281 | `defeito` | aberta | T-082 (medido ao montar, ordem de montador-contexto de 2026-08-20) | 2026-08-20 | [[research/oportunidades/OP-281-a-particao-a-i-b-i-que-t-082-manda-usar-nao-esta-definida-em]] |
+| OP-282 | `defeito` | aberta | T-064 (montagem) | 2026-08-20 | [[research/oportunidades/OP-282-o-mutante-que-a-instrucao-de-t-064-manda-usar-e-equivalente-]] |
+| OP-283 | `defeito` | aberta | T-064 / RC-T-064 | 2026-08-20 | [[research/oportunidades/OP-283-bundle-instrucoes-md-de-t-064-linha-117-declara-40-500-pares]] |
+| OP-284 | `pesquisa` | aberta | T-064 / RC-T-064 | 2026-08-20 | [[research/oportunidades/OP-284-a-aptidao-de-um-controle-positivo-e-medida-por-duas-propried]] |
+| OP-285 | `defeito` | aberta | RC-T-064 | 2026-08-20 | [[research/oportunidades/OP-285-propor-js-confirmar-resolve-a-raiz-de-tarefas-contra-process]] |
+| OP-286 | `defeito` | aberta | RC-T-064 | 2026-08-20 | [[research/oportunidades/OP-286-o-gate-de-tautologia-de-revisor-critico-md-secao-3-e-obrigat]] |
+| OP-287 | `registro` | aberta | T-061 | 2026-08-20 | [[research/oportunidades/OP-287-formula-4p-js-implementa-soma-de-jacobi-em-z-omega-l44-l107-]] |
+| OP-288 | `defeito` | aberta | T-061 | 2026-08-20 | [[research/oportunidades/OP-288-compute-ap-de-m2-ec-detrended-cpp-79-89-devolve-0-em-5-camin]] |
+| OP-289 | `defeito` | aberta | T-061 | 2026-08-20 | [[research/oportunidades/OP-289-hecke-ap-js-216-219-escolhe-o-candidato-v1-v4-comparando-com]] |
+| OP-290 | `defeito` | aberta | T-061 | 2026-08-20 | [[research/oportunidades/OP-290-hecke-ap-js-117-testa-number-isinteger-sobre-resultado-de-di]] |
+| OP-291 | `defeito` | aberta | T-061 | 2026-08-20 | [[research/oportunidades/OP-291-propor-js-confirmar-manda-encaminhar-toda-proposta-tipo-opor]] |
+| OP-292 | `defeito` | aberta | T-083 (montagem) | 2026-08-20 | [[research/oportunidades/OP-292-o-criterio-de-morte-de-t-083-e-satisfeito-na-letra-por-mutan]] |
+| OP-293 | `defeito` | aberta | T-084 (montagem) | 2026-08-20 | [[research/oportunidades/OP-293-o-criterio-de-morte-de-t-084-procura-os-numeros-de-m2-ec-det]] |
+| OP-294 | `defeito` | aberta | T-084 (montagem) | 2026-08-20 | [[research/oportunidades/OP-294-registry-md-linhas-21-22-listam-c-013-entre-os-claims-retrat]] |
+| OP-295 | `defeito` | aberta | T-084 (montagem) | 2026-08-20 | [[research/oportunidades/OP-295-despertar-reservar-serviu-a-montagem-em-andamento-de-t-084-a]] |
+| OP-296 | `defeito` | aberta | T-084 (parecer RC de agente-3; proposta 1 do executor agente-2) | 2026-08-20 | [[research/oportunidades/OP-296-m2-schoof-cpp-de-brain-declara-max-p-100000-e-o-log-da-propr]] |
+| OP-297 | `defeito` | aberta | T-084 (parecer RC de agente-3; proposta 2 do executor agente-2) | 2026-08-20 | [[research/oportunidades/OP-297-as-linhas-30-e-61-do-documento-base-de-c-012-pareiam-theta-r]] |
+| OP-298 | `defeito` | aberta | T-084 (parecer RC de agente-3; proposta 4 do executor agente-2) | 2026-08-20 | [[research/oportunidades/OP-298-m2-elliptic-grh-cpp-89-declara-limit-default-de-10-7-e-a-uni]] |
+| OP-299 | `defeito` | aberta | T-066 | 2026-08-20 | [[research/oportunidades/OP-299-as-5-fronteiras-que-hospedam-as-8-linhas-de-t-066-declaram-p]] |
+| OP-300 | `defeito` | aberta | T-083 | 2026-08-20 | [[research/oportunidades/OP-300-custo-py-da-montagem-de-t-083-modela-todo-mutante-pelo-laco-]] |
+| OP-301 | `defeito` | aberta | T-083 | 2026-08-20 | [[research/oportunidades/OP-301-equivalencia-dependente-do-primo-val-rx-rx-ry-carry-tem-taxa]] |
+| OP-302 | `defeito` | aberta | T-083 / RC-T-083 | 2026-08-20 | [[research/oportunidades/OP-302-o-montador-executou-a-propria-montagem-na-primeira-volta-por]] |
+| OP-303 | `defeito` | aberta | T-066 | 2026-08-20 | [[research/oportunidades/OP-303-registry-174-declara-artigo-799-linhas-como-evidencia-de-c-0]] |
+| OP-304 | `defeito` | aberta | T-066 | 2026-08-20 | [[research/oportunidades/OP-304-o-documento-que-se-declara-base-de-c-013-registra-linear-0-8]] |
+| OP-305 | `defeito` | aberta | T-066 | 2026-08-20 | [[research/oportunidades/OP-305-os-6-arquivos-textuais-de-complexidade-np-bacias-crt-tem-0-o]] |
+| OP-306 | `defeito` | aberta | T-066 | 2026-08-20 | [[research/oportunidades/OP-306-draft-artigo-fase1-tex-traz-bibitem-do-artigo-de-c-050-na-li]] |
+| OP-307 | `defeito` | aberta | T-066 | 2026-08-20 | [[research/oportunidades/OP-307-o-rito-obriga-pre-registrar-o-teste-operacional-antes-de-abr]] |
+| OP-308 | `registro` | aberta | T-066 | 2026-08-20 | [[research/oportunidades/OP-308-c-045-e-hospedada-em-f-05-e-as-duas-passagens-que-afirmam-as]] |
+| OP-309 | `defeito` | aberta | T-085 (proposta 1, confirmada por agente-3) | 2026-08-20 | [[research/oportunidades/OP-309-resultados-m2-ec-2026-05-16-md-atribui-o-detrend-linear-a-do]] |
+| OP-310 | `defeito` | aberta | T-085 (proposta 2, confirmada por agente-3) | 2026-08-20 | [[research/oportunidades/OP-310-o-corpus-legado-da-duas-escalas-incompativeis-para-m2-ec-det]] |
+| OP-311 | `registro` | aberta | T-085 (proposta 3, confirmada por agente-3) | 2026-08-20 | [[research/oportunidades/OP-311-varredura-de-vocabulario-por-token-unico-produz-falso-positi]] |
+| OP-312 | `defeito` | aberta | T-083 (agente-2, despertar --reservar em 2026-08-20T20:0xZ) | 2026-08-20 | [[research/oportunidades/OP-312-a-guarda-executor-montador-de-tarefas-js-444-esta-chaveada-n]] |
+| OP-313 | `defeito` | aberta | T-066 / RC-T-066 (parecer bloqueante de agente-1), achados 1 e 2 | 2026-08-20 | [[research/oportunidades/OP-313-o-6-8-de-t-066-nao-sobrevive-as-exclusoes-a-e-c-da-propria-e]] |
+| OP-314 | `defeito` | aberta | T-085, achado 1 bloqueante de RC-T-085 | 2026-08-20 | [[research/oportunidades/OP-314-a-regua-escala-x-quantidade-de-t-085-particiona-os-quatro-it]] |
+| OP-316 | `defeito` | aberta | T-083 (agente-2, despertar --reservar recusado em 2026-08-20) | 2026-08-20 | [[research/oportunidades/OP-316-a-faixa-devolvida-de-despertar-js-317-filtra-ator-devolucao-]] |
+| OP-317 | `defeito` | aberta | ordem do dono de destravar os pareceres bloqueantes, 2026-08-21; medido ao tentar enactar a divisao de C-097 pedida por RC-C-097 | 2026-08-21 | [[research/oportunidades/OP-317-tres-ferramentas-apontam-para-obsidian-que-nao-existe-mais-d]] |
+| OP-318 | `defeito` | aberta | T-087 | 2026-08-21 | [[research/oportunidades/OP-318-theta-ec-raw-de-1-10-e-1-200-e-o-teto-da-grade-de-busca-em-a]] |
+| OP-319 | `defeito` | aberta | T-087 | 2026-08-21 | [[research/oportunidades/OP-319-identico-ate-a-terceira-casa-decimal-nao-diz-se-e-truncament]] |
+| OP-321 | `defeito` | aberta | OP-317 consertado em 2026-08-21; varredura de migrar.js compare-claim sobre as 70 entidades do manifesto | 2026-08-21 | [[research/oportunidades/OP-321-shadow-read-voltou-a-rodar-e-isolou-3-divergencias-reais-ent]] |
+| OP-322 | `defeito` | aberta | T-083 | 2026-08-21 | [[research/oportunidades/OP-322-t-083-esta-em-deadlock-de-tres-atores-tarefas-js-443-cobra-m]] |
 
 ## Aceitas
 
@@ -215,7 +271,6 @@ Total: 264.
 | OP-015 | `defeito` | em_tarefa | parecer RC-C-043, ao reproduzir os dois ajustes fora do C++ | 2026-08-11 | [[research/oportunidades/OP-015-auditoria-conclui-que-ambos-os-ajustes-contradizem-o-claim-m]] |
 | OP-018 | `defeito` | em_tarefa | retrospectiva:bloqueios-abertos (2026-08-12) | 2026-08-12 | [[research/oportunidades/OP-018-3-entidade-s-com-parecer-bloqueante-aberto-c-020-c-043-c-097]] |
 | OP-019 | `registro` | em_tarefa | retrospectiva:labs-sem-objeto (2026-08-12) | 2026-08-12 | [[research/oportunidades/OP-019-16-de-18-labs-sem-objeto-declarado]] |
-| OP-020 | `defeito` | em_tarefa | T-014 (entrega concluida), reaberto na avaliacao do quadro geral | 2026-08-12 | [[research/oportunidades/OP-020-residuo-das-13-retratacoes-2-contradicoes-vigentes-no-regist]] |
 | OP-024 | `defeito` | em_tarefa | AUD-ZETA23 errata 3, achado por revisao adversarial em 12/ago | 2026-08-12 | [[research/oportunidades/OP-024-a-rota-crt-do-fronteira3-e-circular-e-quem-a-refuta-e-c-109-]] |
 | OP-031 | `defeito` | em_tarefa | T-033 | 2026-08-14 | [[research/oportunidades/OP-031-c-108-sustenta-se-em-razao-constante-em-4-escalas-que-nao-se]] |
 | OP-032 | `defeito` | em_tarefa | T-033 | 2026-08-14 | [[research/oportunidades/OP-032-r-06-tem-duas-causas-materialmente-distintas-ledger-declara-]] |
@@ -232,7 +287,9 @@ Total: 264.
 
 ## Recusadas
 
-_vazio._
+| ID | tipo | estado | origem | criada | documento |
+|:--:|:----:|:------:|--------|:------:|-----------|
+| OP-320 | `defeito` | recusada | T-087 (parecer RC-T-087) | 2026-08-21 | [[research/oportunidades/OP-320-resultados-m2-ec-2026-05-16-md-registra-theta-ec-raw-como-0-]] |
 
 ## Encerradas
 
@@ -296,4 +353,5 @@ _vazio._
 | OP-099 | `defeito` | encerrada | T-038 | 2026-08-15 | [[research/oportunidades/OP-099-a-ordem-de-destravar-retorna-em-vez-de-continuar-a-fila-e-pr]] |
 | OP-142 | `defeito` | encerrada | T-056 (agente-3, montador-contexto) | 2026-08-17 | [[research/oportunidades/OP-142-propor-js-confirmar-descarta-as-linhas-de-continuacao-dos-ca]] |
 | OP-173 | `defeito` | encerrada | T-063 | 2026-08-18 | [[research/oportunidades/OP-173-res-t-063-publica-total-enumerado-6-942-735-016-pares-que-e-]] |
+| OP-315 | `defeito` | encerrada | T-087 | 2026-08-20 | [[research/oportunidades/OP-315-c-013-esta-retratado-em-f-02-frontmatter-retracted-c-012-c-0]] |
 

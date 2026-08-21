@@ -16,7 +16,7 @@ legado_classe: pendente
 legado_claim_sha256: a23754a99f886f2c2917a153c454a33d6708aec6f31324406eff3d73817ea1d8
 legado_motivo_sha256: 5dcaa0b4b481506b778413d48f7d34b1dddfd0fb4963104f160aa66a08e6d65a
 legado_evidencia_sha256: 3173bc7a289cf4885058495472c17f012a784fc9479717a8014412f61f6c4905
-legado_registry_sha256: 036c032f34243aaf900c9e2d30da772225954a4edfb933f7365128950bf39463
+legado_registry_sha256: c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26
 relacoes:
   retrata:
     - '[[legacy/brain/REGISTRY.md]] C-046'

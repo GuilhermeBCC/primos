@@ -15,6 +15,8 @@ const test = require("node:test");
 
 const { parseMarkdown, parseYamlSubset } = require("../ferramentas/metadata");
 const { OwnershipError, parseOwnership, validateOwnership } = require("../ferramentas/propriedade");
+const { caminhoLegado } = require("../ferramentas/legado");
+const { parseRegistryFile } = require("../../lib/registry-parser");
 const { buildGraph, renderHtml, renderIndex, validateRetractionLedger } = require("../ferramentas/projetar");
 const { validateResearch } = require("../ferramentas/validar");
 const { assertNoRetiredDatabaseArtifacts, findRetiredDatabaseArtifacts } = require("../ferramentas/artefatos-aposentados");
@@ -68,7 +70,15 @@ test("manifesto impede duas origens e detecta hash legado alterado", () => {
 
 test("projecao viva representa o REGISTRY completo", () => {
   const graph = buildGraph({ projectRoot: PROJECT_ROOT });
-  assert.equal(graph.claims.length, 79);
+  // Contra o REGISTRY, e nao contra um numero escrito aqui. O teste se chama "representa o
+  // REGISTRY completo": o que ele tem de afirmar e que a projecao nao PERDE claim, e um
+  // literal afirma outra coisa — que o REGISTRY nao cresceu. Ele quebrou em 21/ago ao nascer
+  // `C-112` da divisao de `C-097`, que e evento normal de pesquisa e nao regressao. O piso
+  // continua porque parser quebrado devolvendo zero passaria numa igualdade consigo mesmo.
+  const registry = parseRegistryFile(caminhoLegado(PROJECT_ROOT, "brain", "REGISTRY.md"));
+  assert(registry.claims.length >= 79, "REGISTRY nao deveria encolher abaixo do medido em 2026-08-21");
+  assert.equal(graph.claims.length, registry.claims.length);
+  assert.equal(graph.retractions.length, registry.retractions.length);
   assert.equal(graph.retractions.length, 13);
   assert.equal(graph.claims.find((claim) => claim.id === "C-046").status, "retracted");
   assert(graph.frontiers.length >= 9);
@@ -257,7 +267,10 @@ test("preparacao de claim exige classificacao e compara shadow read sem mudar au
   try {
     fs.mkdirSync(path.join(root, "obsidian", "brain"), { recursive: true });
     fs.mkdirSync(path.join(root, "research", "migracao"), { recursive: true });
-    fs.copyFileSync(path.join(PROJECT_ROOT, "obsidian", "brain", "REGISTRY.md"), path.join(root, "obsidian", "brain", "REGISTRY.md"));
+    // A COPIA vem da raiz legada real (`legacy/` hoje); o DESTINO fica em `obsidian/` de
+    // proposito, porque o sandbox existe para exercitar que a ferramenta resolve as duas
+    // raizes. Literal na origem foi o que quebrou este teste entre 18 e 21/ago (`OP-317`).
+    fs.copyFileSync(caminhoLegado(PROJECT_ROOT, "brain", "REGISTRY.md"), path.join(root, "obsidian", "brain", "REGISTRY.md"));
     fs.writeFileSync(path.join(root, "research", "migracao", "propriedade.md"), [
       "---", "id: propriedade:test", "tipo_documento: governanca.protocolo", "estado_documental: ativo", "autoria: Guilherme Farias Lima",
       "criado_em: 2026-08-05", "atualizado_em: 2026-08-05", "---", "",

@@ -80,6 +80,37 @@ renomeacao: a varredura por `obsidian` em `research/oportunidades/` traz itens s
 do legado (`OP-010`, `OP-015`, `OP-020`, `OP-177`), nenhum sobre resolucao de caminho.
 `OP-098` e sobre cobertura de arquivos de lab, outro objeto.
 
+## Escopo maior, medido em 2026-08-21 depois do conserto
+
+As tres ferramentas de `research/` foram consertadas nesta data: passaram a resolver a raiz
+por `research/ferramentas/legado.js`, `projetar.js` regenerou `index.md` com 80 claims e
+`migrar.js compare-claim` voltou a rodar. **Mas a varredura que o conserto obrigou mostrou que
+o rename atingiu tambem a camada de aplicacao, e ali nada foi tocado:**
+
+| arquivo | linha | o que aponta para `obsidian/` |
+|---|--:|---|
+| `brain.js` | 14 | `BRAIN_DIR`, a raiz de onde o backend le tudo |
+| `brain.js` | 15 | `MIGRATION_TASK` |
+| `brain.js` | 18–21 | `REGISTRY.md`, `ROADMAP.md`, `.research/STATE.md`, `.research/RETRACTIONS.md` |
+| `server.js` | 13 | `obsidianDir`, raiz das rotas `/brain/` e da API de notas |
+| `test/brain-file-backend.test.js` | 35, 66, 108 | fixtures que leem o repositorio real |
+| `test/registry-parser.test.js` | 14, 15 | `REAL_REGISTRY` e `VALIDATOR` |
+
+Medido: `npm test` da **111 testes, 105 passam, 6 falham**, e as 6 falham por `ENOENT` em
+`obsidian/brain/REGISTRY.md` e `obsidian/index.html`. As duas suites de `research/testes/`
+estao em **69/69** desde o conserto de hoje; as 6 restantes sao todas da camada de aplicacao.
+O script `test` do `package.json` ja foi corrigido nesta data (apontava para tres suites em
+`obsidian/labs/_governanca/tests/`, que existem em `legacy/`).
+
+**Consequencia que ninguem mediu ainda:** com `BRAIN_DIR` apontando para diretorio inexistente,
+o backend do brain nao le nem o `REGISTRY` nem as notas. Nao afirmo que o servidor esta fora do
+ar — nao o subi — e afirmo que a rota do grafo le de um caminho que nao existe.
+
+**Por que ficou de fora deste conserto:** a camada de aplicacao nao e `research/`, e
+`legado.js` mora em `research/ferramentas/`. Ou o helper sobe para `lib/`, ou a aplicacao ganha
+o proprio — decisao de arquitetura, e nao conserto de caminho. Quem pegar isto decide antes de
+editar.
+
 ## Decisão
 
 <!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->

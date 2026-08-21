@@ -17,3 +17,4 @@ Append-only. Protocolo: `research/governanca/protocolos/historico-de-arquivo.md`
 | # | data | papel | origem | tipo_mudanca | motivo | digest_depois |
 |--:|------|-------|--------|--------------|--------|---------------|
 | 1 | 2026-08-21 | sistema | T-087 | criacao | achado em T-087: theta_EC RAW de 1.10 e 1.200 e o teto da grade de busca em alpha, nao um minimo medido: os dois valores sao bit-identicos em 10^6 e 10^9, escalas cujos dados nao tem nada em comum | 17a142c03a8b |
+| 2 | 2026-08-21 | revisor-critico | T-087 (parecer RC-T-087) | extensao | corpo preenchido apos a criacao pelo revisor critico que admitiu a proposta: enunciado, medicao a 10^9 (da entrega) e a 10^6 (reconferida pelo revisor), passagens do legado afetadas, criterio de morte e busca de duplicata | 69f65d87a620 |

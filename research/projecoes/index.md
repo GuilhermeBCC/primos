@@ -9,18 +9,14 @@ autoria: Guilherme Farias Lima
 
 > GERADO AUTOMATICAMENTE. Nao editar; nao e fonte cientifica.
 
-- Claims: 79
-- Confirmados: 71
+- Claims: 80
+- Confirmados: 72
 - Parciais: 4
 - Retratados: 4
 - Retratacoes registradas: 13
-- **Contestados** (parecer critico bloqueante aberto): 3
+- **Contestados** (parecer critico bloqueante aberto): 0
 - **Contradicao no REGISTRY** (prosa diz retratado, tabela diz outra coisa): 1
 - **Com vizinhanca externa registrada**: 3
-
-> Claim marcado `CONTESTADO` tem parecer bloqueante ABERTO contra ele. Isso nao muda
-> o estado epistemico — muda o que a barra de `AGENTS.md` §2.5 permite: a condicao 2
-> recusa promocao enquanto durar. Nao usar como premissa sem ler o parecer.
 
 > `VIZINHANCA EXTERNA` aponta trabalho publicado FORA deste projeto que incide sobre o
 > mesmo terreno do claim. **Nao e apoio e nao e contestacao**: nao altera enunciado,
@@ -54,7 +50,7 @@ autoria: Guilherme Farias Lima
 
 ## F-03 — Complexidade NP × Bacias CRT
 
-- C-020: Transição NP×CM: Lei Ressonador governa SAT→UNSAT (confirmed) **[CONTESTADO: RC-C-020]**
+- C-020: Transição NP×CM: Lei Ressonador governa SAT→UNSAT (confirmed)
 - C-021: Isomorfismo Crivo-Primos ↔ Crivo-Cliques: mesmo problema, curvatura k(k-1)/((k-2)(k-3)) (confirmed)
 
 ## F-09 — Álgebra Aritmética de Cliques em Grafos de Paley (Ramsey)
@@ -77,7 +73,8 @@ autoria: Guilherme Farias Lima
 - C-089: Weisfeiler-Lehman Fractal (FWL) com Egonet M=8 resolve isomorfismo para M=9 em T=3 passos (confirmed)
 - C-095: Completude de 𝒫₂ para n≤8: verificação exaustiva de 12.346 grafos, 76.208.835 pares, colisões=0 (OEIS A000088 ✓) (confirmed)
 - C-096: FWL supera barreira 1-WL: distingue Rook L₂(4) de Shrikhande SRG(16,6,2,2) com egonet-5 e egonet-8 (confirmed)
-- C-097: Equivalência algébrica 𝒫_k ≡ f(A, A²,…, Aᵏ) + barreira espectral irremovível para SRGs cospectrais (confirmed) **[CONTESTADO: RC-C-097]**
+- C-097: Equivalência algébrica 𝒫_k ≡ f(A, A²,…, Aᵏ) (confirmed)
+- C-112: **Barreira espectral (no_go):** grafos fortemente regulares cospectrais com os mesmos parâmetros (n, r, λ, μ) não são distinguidos por nenhum nível 𝒫_k da hierarquia algébrica (confirmed)
 - C-098: 𝒫₃ completo para n≤10: 12.005.168 grafos (OEIS A000088 ✓), colisões=0, 2.56h (confirmed)
 - C-099: Limiar n*₃=11: 𝒫₃ falha em 16 pares cospectrais (todos resolvidos por 𝒫₄); 1.018.997.864 grafos verificados em 84min (confirmed)
 
@@ -97,7 +94,7 @@ autoria: Guilherme Farias Lima
 - C-040: θ_Riemann(ψ-x) ≈ 0.503 (M₂, 5 décadas) (confirmed)
 - C-041: Nicolas: 0 violações em 50.8M primos (confirmed)
 - C-042: 100K zeros Odlyzko reconstrução espectral (confirmed) **[VIZINHANCA EXTERNA: EXT-ZETA23]**
-- C-043: R_crivo = -0.034 (assinatura GUE) (confirmed) **[CONTESTADO: RC-C-043]**
+- C-043: R_crivo(x) < 0 em todo x medido em [10⁹, 10¹⁸], crescendo monotonicamente em direção a zero; a extrapolação `L + a/ln(x)` sobre os 9 pontos com x ≥ 10¹⁰ dá **L = -0,0289** (RMSE 6,5e-4), **condicionada** à exclusão declarada de x = 10⁹ (assinatura GUE) (confirmed)
 - C-044: 4 Leis Termodinâmicas Primorial (confirmed)
 - C-045: 6 equivalências RH validadas sem violações (confirmed)
 - C-046: ~~CLT → |π-li| bounded → RH~~ (retracted)

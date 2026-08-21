@@ -26,9 +26,11 @@
 const fs = require("node:fs");
 const path = require("node:path");
 const { parseRegistryFile } = require("../../lib/registry-parser");
+const { caminhoLegado, raizLegada } = require("./legado");
 
 const PROJECT_ROOT = path.resolve(__dirname, "..", "..");
-// A varredura cobre SO `obsidian/`, e a mensagem emitida abaixo dizia "nao encontrado no
+// A varredura cobre SO a raiz do legado (`legacy/` hoje, `obsidian/` antes de 425706c), e a
+// mensagem emitida abaixo dizia "nao encontrado no
 // repositorio" — afirmacao sobre o repositorio inteiro tirada de um indice de um diretorio.
 // Ha codigo executavel fora daqui: `lib/`, `bin/`, `brain.js`, `server.js` e 61 `.cpp` em
 // `primesieve_src/`. T-010 herdou a frase e concluiu "artefato citado nao existe no
@@ -36,7 +38,10 @@ const PROJECT_ROOT = path.resolve(__dirname, "..", "..");
 //
 // Mesma classe do defeito da negativa em `preparar-linhagem.js`: relatar a varredura, nao
 // o mundo. Se a lista mudar, a mensagem acompanha sozinha.
-const BUSCA = ["obsidian"];
+// A raiz vem de `legado.js` e nao de literal: a varredura e o denominador da mensagem
+// ("nao encontrado em X"), e uma raiz errada aqui produz negativa verdadeira sobre lugar
+// nenhum. Foi o que aconteceu entre 18 e 21/ago, quando `obsidian/` deixou de existir.
+const BUSCA = [raizLegada(PROJECT_ROOT)];
 
 // --- grandezas afirmadas no enunciado -------------------------------------------------
 // Ordem importa: 10^12 casa antes de 12 solto.
@@ -159,7 +164,7 @@ function artefatosCitados(evidencia, indice) {
 const FOLGA = 1.2;
 
 function auditar(projectRoot = PROJECT_ROOT) {
-  const registry = parseRegistryFile(path.join(projectRoot, "obsidian", "brain", "REGISTRY.md"));
+  const registry = parseRegistryFile(caminhoLegado(projectRoot, "brain", "REGISTRY.md"));
   const indice = indiceDeArquivos();
   const linhas = [];
   for (const claim of registry.claims) {

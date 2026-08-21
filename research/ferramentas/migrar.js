@@ -14,6 +14,7 @@ const path = require("node:path");
 const { parseRegistryFile } = require("../../lib/registry-parser");
 const { agoraLocal, dataLocal, parseMarkdownFile } = require("./metadata");
 const { parseOwnershipFile, ownershipByEntity, sha256File, validateOwnership } = require("./propriedade");
+const { caminhoLegado, relativoLegado } = require("./legado");
 const { createHistory } = require("./historico");
 const { STATEMENT_TYPES, SUPPORT_MODES } = require("./validar");
 
@@ -25,7 +26,11 @@ function migrationError(code, message) { const error = new Error(message); error
 function hashText(text) { return crypto.createHash("sha256").update(text, "utf8").digest("hex"); }
 function atomicWrite(file, content) { const temporary = `${file}.tmp-${crypto.randomUUID()}`; fs.writeFileSync(temporary, content, { encoding: "utf8", flag: "wx", mode: 0o600 }); fs.renameSync(temporary, file); }
 
-function renderDossier(claim, options, registryHash) {
+// `registryRel` entra por parametro, e nao por constante, porque o dossie GRAVA o caminho:
+// ele vira texto no ledger e no wikilink, e um literal aqui congela a raiz do legado dentro
+// de todo dossie preparado depois de um rename. Foi assim que `obsidian/` sobreviveu ao
+// commit 425706c em tres ferramentas (`OP-317`).
+function renderDossier(claim, options, registryHash, registryRel) {
   const assertionId = `A-BRAIN-${claim.id}`;
   const modes = options.supportModes.map((mode) => `  - ${mode}`).join("\n");
   return [
@@ -49,7 +54,7 @@ function renderDossier(claim, options, registryHash) {
     `legado_registry_sha256: ${registryHash}`,
     "relacoes:",
     "  cita:",
-    "    - '[[obsidian/brain/REGISTRY.md]]'",
+    `    - '[[${registryRel}]]'`,
     "---", "", `# Dossiê preparado — ${claim.id}`, "",
     `> [!afirmacao] ${assertionId} — ${options.statementType}`,
     `> ${claim.claim}`,
@@ -58,7 +63,7 @@ function renderDossier(claim, options, registryHash) {
     "## Estado legado", "", `- Status: ${claim.status}`, `- Escopo: ${claim.scope}`, `- Data: ${claim.date}`, "",
     "## Evidência registrada no legado", "", claim.evidence, "",
     "## Limitações", "", "Equivalente em fase `preparada`: não é autoritativo e não altera o claim legado. Classificação e equivalência exigem revisão do revisor-integrador.", "",
-    "## Proveniência e reprodução", "", `Fonte: [[obsidian/brain/REGISTRY.md]]. SHA-256 do arquivo: \`${registryHash}\`.`, "",
+    "## Proveniência e reprodução", "", `Fonte: [[${registryRel}]]. SHA-256 do arquivo: \`${registryHash}\`.`, "",
   ].join("\n");
 }
 
@@ -77,14 +82,15 @@ function prepareClaim(options) {
   if (!RIGOR.has(options.rigor) || !ORIGINALITY.has(options.originality)) throw migrationError("INVALID_CLASSIFICATION", "rigor/originalidade invalidos.");
   const supportModes = Array.isArray(options.supportModes) ? options.supportModes : [];
   if (!supportModes.length || supportModes.some((mode) => !SUPPORT_MODES.has(mode))) throw migrationError("INVALID_CLASSIFICATION", "modo_sustentacao deve usar valores canonicos.");
-  const registryPath = path.join(projectRoot, "obsidian", "brain", "REGISTRY.md"), registry = parseRegistryFile(registryPath);
+  const registryPath = caminhoLegado(projectRoot, "brain", "REGISTRY.md"), registry = parseRegistryFile(registryPath);
+  const registryRel = relativoLegado(projectRoot, "brain", "REGISTRY.md");
   const claim = registry.claims.find((item) => item.id === claimId);
   if (!claim) throw migrationError("CLAIM_NOT_FOUND", `${claimId} nao existe no REGISTRY.`);
   const ownershipPath = path.join(projectRoot, "research", "migracao", "propriedade.md"), manifest = validateOwnership(parseOwnershipFile(ownershipPath), projectRoot);
   if (ownershipByEntity(manifest).has(claimId)) throw migrationError("OWNERSHIP_EXISTS", `${claimId} ja consta no manifesto.`);
   const relative = `research/evidencias/brain/${claimId}/evidencia.md`, destination = path.join(projectRoot, ...relative.split("/"));
   if (fs.existsSync(destination)) throw migrationError("DESTINATION_EXISTS", `${relative} ja existe.`);
-  const registryHash = sha256File(registryPath), dossier = renderDossier(claim, { ...options, supportModes }, registryHash);
+  const registryHash = sha256File(registryPath), dossier = renderDossier(claim, { ...options, supportModes }, registryHash, registryRel);
   fs.mkdirSync(path.dirname(destination), { recursive: true });
   try {
     fs.writeFileSync(destination, dossier, { encoding: "utf8", flag: "wx", mode: 0o600 });
@@ -97,7 +103,7 @@ function prepareClaim(options) {
       data: dataLocal(),
       root: projectRoot,
     });
-    const row = `| ${claimId} | obsidian | ${relative} | preparada | obsidian/brain/REGISTRY.md | ${registryHash} | ${agoraLocal()} |`;
+    const row = `| ${claimId} | obsidian | ${relative} | preparada | ${registryRel} | ${registryHash} | ${agoraLocal()} |`;
     atomicWrite(ownershipPath, insertOwnershipRecord(fs.readFileSync(ownershipPath, "utf8"), row));
   } catch (error) {
     fs.rmSync(destination, { force: true });
@@ -114,10 +120,10 @@ function prepareClaim(options) {
 const RETRACTION_CLASSES = new Set(["confirmada", "pendente"]);
 const RETRACTION_EPISTEMIC = { confirmada: "confirmado_no_escopo", pendente: "apoiado_parcialmente" };
 
-function renderRetraction(retraction, options, alvos, registryHash) {
+function renderRetraction(retraction, options, alvos, registryHash, registryRel) {
   const modes = options.supportModes.map((mode) => `  - ${mode}`).join("\n");
   const relacoes = alvos.length
-    ? ["relacoes:", "  retrata:", ...alvos.map((id) => `    - '[[obsidian/brain/REGISTRY.md]] ${id}'`)]
+    ? ["relacoes:", "  retrata:", ...alvos.map((id) => `    - '[[${registryRel}]] ${id}'`)]
     : [];
   return [
     "---",
@@ -188,7 +194,8 @@ function prepareRetraction(options) {
     throw migrationError("RETRACTION_FLOOR", "classe confirmada exige --artefato: script+comando+saida, prova completa ou fonte publicada.");
   }
 
-  const registryPath = path.join(projectRoot, "obsidian", "brain", "REGISTRY.md");
+  const registryPath = caminhoLegado(projectRoot, "brain", "REGISTRY.md");
+  const registryRel = relativoLegado(projectRoot, "brain", "REGISTRY.md");
   const registry = parseRegistryFile(registryPath);
   const retraction = (registry.retractions || []).find((item) => item.id === retractionId);
   if (!retraction) throw migrationError("RETRACTION_NOT_FOUND", `${retractionId} nao existe no REGISTRY.`);
@@ -205,7 +212,7 @@ function prepareRetraction(options) {
 
   const registryHash = sha256File(registryPath);
   const at = options.at || dataLocal();
-  const conteudo = renderRetraction(retraction, { ...options, supportModes, at }, alvos, registryHash);
+  const conteudo = renderRetraction(retraction, { ...options, supportModes, at }, alvos, registryHash, registryRel);
   fs.mkdirSync(path.dirname(destination), { recursive: true });
   try {
     fs.writeFileSync(destination, conteudo, { encoding: "utf8", flag: "wx", mode: 0o600 });
@@ -216,7 +223,7 @@ function prepareRetraction(options) {
       data: at,
       root: projectRoot,
     });
-    const row = `| ${retractionId} | obsidian | ${relative} | preparada | obsidian/brain/REGISTRY.md | ${registryHash} | ${agoraLocal()} |`;
+    const row = `| ${retractionId} | obsidian | ${relative} | preparada | ${registryRel} | ${registryHash} | ${agoraLocal()} |`;
     atomicWrite(ownershipPath, insertOwnershipRecord(fs.readFileSync(ownershipPath, "utf8"), row));
   } catch (error) {
     fs.rmSync(destination, { force: true });
@@ -228,7 +235,7 @@ function prepareRetraction(options) {
 
 function comparePreparedClaim(options) {
   const projectRoot = path.resolve(options.projectRoot || path.join(__dirname, "..", "..")), claimId = String(options.claimId || "");
-  const registryPath = path.join(projectRoot, "obsidian", "brain", "REGISTRY.md"), registry = parseRegistryFile(registryPath), claim = registry.claims.find((item) => item.id === claimId);
+  const registryPath = caminhoLegado(projectRoot, "brain", "REGISTRY.md"), registry = parseRegistryFile(registryPath), claim = registry.claims.find((item) => item.id === claimId);
   if (!claim) throw migrationError("CLAIM_NOT_FOUND", `${claimId} nao existe no REGISTRY.`);
   const ownershipPath = path.join(projectRoot, "research", "migracao", "propriedade.md"), manifest = parseOwnershipFile(ownershipPath), record = ownershipByEntity(manifest).get(claimId);
   if (!record) throw migrationError("OWNERSHIP_MISSING", `${claimId} nao consta no manifesto.`);

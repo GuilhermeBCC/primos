@@ -14,6 +14,7 @@ const { parseRegistryFile } = require("../../lib/registry-parser");
 const { listMarkdownFiles, parseMarkdownFile } = require("./metadata");
 const { ownershipByEntity, parseOwnershipFile, validateOwnership } = require("./propriedade");
 const { bloqueios } = require("./revisao-critica");
+const { caminhoLegado, relativoLegado } = require("./legado");
 
 const STATUS_MAP = {
   CONFIRMED: "confirmed",
@@ -226,9 +227,12 @@ function validateRetractionLedger(registryRetractions, content, source = "RETRAC
 
 function buildGraph(options = {}) {
   const projectRoot = path.resolve(options.projectRoot || path.join(__dirname, "..", ".."));
-  const registryPath = path.join(projectRoot, "obsidian", "brain", "REGISTRY.md");
-  const statePath = path.join(projectRoot, "obsidian", "brain", ".research", "STATE.md");
-  const retractionsPath = path.join(projectRoot, "obsidian", "brain", ".research", "RETRACTIONS.md");
+  const registryPath = caminhoLegado(projectRoot, "brain", "REGISTRY.md");
+  const statePath = caminhoLegado(projectRoot, "brain", ".research", "STATE.md");
+  const retractionsPath = caminhoLegado(projectRoot, "brain", ".research", "RETRACTIONS.md");
+  const registryRel = relativoLegado(projectRoot, "brain", "REGISTRY.md");
+  const stateRel = relativoLegado(projectRoot, "brain", ".research", "STATE.md");
+  const retractionsRel = relativoLegado(projectRoot, "brain", ".research", "RETRACTIONS.md");
   const ownershipPath = path.join(projectRoot, "research", "migracao", "propriedade.md");
   const registry = parseRegistryFile(registryPath);
   if (fs.existsSync(retractionsPath)) validateRetractionLedger(registry.retractions, fs.readFileSync(retractionsPath, "utf8"), retractionsPath);
@@ -236,9 +240,9 @@ function buildGraph(options = {}) {
     ? validateOwnership(parseOwnershipFile(ownershipPath), projectRoot)
     : { records: [] };
   const fixedSources = [
-    "obsidian/brain/REGISTRY.md",
-    "obsidian/brain/.research/STATE.md",
-    "obsidian/brain/.research/RETRACTIONS.md",
+    registryRel,
+    stateRel,
+    retractionsRel,
     "research/migracao/propriedade.md",
   ].filter((relative) => fs.existsSync(path.resolve(projectRoot, relative)));
 
@@ -290,8 +294,8 @@ function buildGraph(options = {}) {
       },
       projection: true,
       canonical_sources: [
-        "obsidian/brain/REGISTRY.md",
-        "obsidian/brain/.research/STATE.md",
+        registryRel,
+        stateRel,
         "research/migracao/propriedade.md",
         "research/evidencias/**",
       ],

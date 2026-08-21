@@ -19,28 +19,27 @@ atualizado_em: 2026-08-21
 > é hipótese **não testada**, nunca hipótese que caiu.
 
 - período: de **2026-08-20** (pulso anterior) até **2026-08-21**
-- **hipóteses testadas: 2** — T-075 (`concluida`), T-079 (`concluida`) — fonte: eventos das tarefas de classe `pesquisa` terminais que responderam à própria pergunta (`falhou` só conta pelo critério de morte; parecer bloqueante aberto não conta)
-- tarefas terminais no período, por classe: `pesquisa` 2 — fonte: campo `classe` de `tarefa.md`
+- **hipóteses testadas: 3** — T-075 (`concluida`), T-079 (`concluida`), T-087 (`concluida`) — fonte: eventos das tarefas de classe `pesquisa` terminais que responderam à própria pergunta (`falhou` só conta pelo critério de morte; parecer bloqueante aberto não conta)
+- tarefas terminais no período, por classe: `pesquisa` 3 — fonte: campo `classe` de `tarefa.md`
 - movimentos de fase/estado epistemológico: **2** lote(s) no período + **9** com data ilegível no log, contados à parte por não terem período — fonte: `research/migracao/propriedade.log.md`
 - labs com atividade registrada: **0** de 18 — fonte: última entrada datada de cada `lab.log.md`
 - oportunidades de pesquisa: abertas **14** (idade mediana 6 dia(s)), aceitas/em tarefa 1 — fonte: front matter em `research/oportunidades/`
 
-<!-- pulso hipoteses_testadas=2 periodo=2026-08-20..2026-08-21 -->
+<!-- pulso hipoteses_testadas=3 periodo=2026-08-20..2026-08-21 -->
 
 ## Tarefas
 
-- total: **90**
+- total: **91**
 - `bloqueada`: 3
 - `cancelada`: 21
-- `concluida`: 33
+- `concluida`: 34
 - `contexto_pendente`: 18
-- `contexto_pronto`: 1
+- `contexto_pronto`: 2
 - `em_conformidade`: 9
 - `em_revisao`: 1
 - `falhou`: 1
 - `montando_contexto`: 1
 - `reivindicada`: 1
-- `resultado_entregue`: 1
 
 ## Falhas — e a distinção que importa
 
@@ -54,7 +53,7 @@ atualizado_em: 2026-08-21
 ## Labs e fila
 
 - labs: 18, abertos 13, sem objeto **2**
-- oportunidades: 323, abertas 239, marcadas para lab 3
+- oportunidades: 325, abertas 241, marcadas para lab 3
 - pareceres bloqueantes: **8**
 - transições históricas (válidas quando ocorreram, fora do `NEXT` atual): 15
 
@@ -67,7 +66,7 @@ atualizado_em: 2026-08-21
 
 | classe | vivos |
 |---|--:|
-| `divergencia-nao-comparada` | 102 |
+| `divergencia-nao-comparada` | 103 |
 | `residuo-de-conserto` | 43 |
 | `passivo-cientifico` | 33 |
 | `conclusao-alem-da-amostra` | 23 |
@@ -80,21 +79,21 @@ atualizado_em: 2026-08-21
 > estado é a diferença entre transições consecutivas. Espera acumulada mede **gargalo**;
 > parada agora mede **o que está preso**. São perguntas diferentes.
 
-- concluídas: **55**, mediana de **24.3h** e **9** transições da criação ao fim
-- gargalo: **`criada`** com 1379.4h somadas em 90 passagens
-- viva parada há mais tempo: **T-068** em `contexto_pendente` há 48.3h
+- concluídas: **56**, mediana de **23.7h** e **9** transições da criação ao fim
+- gargalo: **`criada`** com 1380.1h somadas em 91 passagens
+- viva parada há mais tempo: **T-068** em `contexto_pendente` há 49.2h
 
 | estado | espera acumulada | passagens | média |
 |---|--:|--:|--:|
-| `criada` | 1379.4h | 90 | 15.3h |
-| `contexto_pendente` | 834.5h | 109 | 7.7h |
-| `bloqueada` | 534.3h | 42 | 12.7h |
-| `em_conformidade` | 202.1h | 42 | 4.8h |
-| `contexto_pronto` | 145.8h | 63 | 2.3h |
+| `criada` | 1380.1h | 91 | 15.2h |
+| `contexto_pendente` | 850.7h | 110 | 7.7h |
+| `bloqueada` | 537h | 42 | 12.8h |
+| `em_conformidade` | 210.5h | 43 | 4.9h |
+| `contexto_pronto` | 146.7h | 64 | 2.3h |
 | `resultado_entregue` | 77.7h | 68 | 1.1h |
-| `em_revisao` | 70.4h | 66 | 1.1h |
-| `montando_contexto` | 64.7h | 91 | 0.7h |
-| `reivindicada` | 38.1h | 62 | 0.6h |
+| `em_revisao` | 71.3h | 67 | 1.1h |
+| `montando_contexto` | 65.7h | 92 | 0.7h |
+| `reivindicada` | 38.9h | 62 | 0.6h |
 | `devolvida` | 3.4h | 1 | 3.4h |
 | `executando` | 3.3h | 61 | 0.1h |
 
@@ -110,7 +109,7 @@ atualizado_em: 2026-08-21
 
 ### baixa — dono: quem cria a tarefa: planejador ou diretor
 
-O estado que mais acumula espera e 'criada': 1379.4h somadas em 90 passagens, media cumulativa de 15.3h por passagem. A soma e vitalicia e cobre toda tarefa que ja passou pelo estado, viva ou terminal, e nao so as que estao paradas agora; a media e amortecida por construcao e nao e taxa recente. Este achado e registro, nao veredito: o limiar que decidiria se 'criada' e defeito ainda nao existe.
+O estado que mais acumula espera e 'criada': 1380.1h somadas em 91 passagens, media cumulativa de 15.2h por passagem. A soma e vitalicia e cobre toda tarefa que ja passou pelo estado, viva ou terminal, e nao so as que estao paradas agora; a media e amortecida por construcao e nao e taxa recente. Este achado e registro, nao veredito: o limiar que decidiria se 'criada' e defeito ainda nao existe.
 
 ### baixa — dono: curador
 

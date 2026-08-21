@@ -4,13 +4,13 @@ tipo_documento: operacao.tarefa
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tarefa_id: T-091
-estado_operacional: criada
+estado_operacional: contexto_pronto
 papel: agente-cientifico
 classe: pesquisa
 prioridade: 3
 criterio_de_morte: morre se a contagem de divergencias for zero em toda a faixa, e nesse caso o resultado e que os dois motores concordam e a comparacao de theta entre os dois runs nao herda esse risco; morre tambem se algum dos dois nao puder ser portado sem alterar a semantica dos cinco caminhos de retorno 0 que OP-288 enumera, e nesse caso o resultado e qual caminho impediu
 criado_em: 2026-08-21T04:07:16.676Z
-atualizado_em: 2026-08-21T04:07:16.676Z
+atualizado_em: 2026-08-21T04:58:37.060Z
 ---
 
 # T-091 — contar em quantos primos os dois motores de a_p de m2_ec_fast.cpp e m2_ec_detrended.cpp divergem, na mesma faixa

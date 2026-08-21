@@ -19,27 +19,27 @@ atualizado_em: 2026-08-21
 > é hipótese **não testada**, nunca hipótese que caiu.
 
 - período: de **2026-08-20** (pulso anterior) até **2026-08-21**
-- **hipóteses testadas: 3** — T-075 (`concluida`), T-079 (`concluida`), T-087 (`concluida`) — fonte: eventos das tarefas de classe `pesquisa` terminais que responderam à própria pergunta (`falhou` só conta pelo critério de morte; parecer bloqueante aberto não conta)
-- tarefas terminais no período, por classe: `pesquisa` 3 — fonte: campo `classe` de `tarefa.md`
+- **hipóteses testadas: 5** — T-075 (`concluida`), T-079 (`concluida`), T-087 (`concluida`), T-088 (`concluida`), T-090 (`concluida`) — fonte: eventos das tarefas de classe `pesquisa` terminais que responderam à própria pergunta (`falhou` só conta pelo critério de morte; parecer bloqueante aberto não conta)
+- tarefas terminais no período, por classe: `pesquisa` 5 — fonte: campo `classe` de `tarefa.md`
 - movimentos de fase/estado epistemológico: **2** lote(s) no período + **9** com data ilegível no log, contados à parte por não terem período — fonte: `research/migracao/propriedade.log.md`
-- labs com atividade registrada: **0** de 18 — fonte: última entrada datada de cada `lab.log.md`
-- oportunidades de pesquisa: abertas **14** (idade mediana 6 dia(s)), aceitas/em tarefa 1 — fonte: front matter em `research/oportunidades/`
+- labs com atividade registrada: **18** de 18 — LAB-CAMINHO-B, LAB-CRIVAGEM-KUMMER-ALTAS-DIMENSOES, LAB-CRIVO-TENSORIAL-BRIDGE, LAB-CURVAS-ELIPTICAS-SCHOOF, LAB-ECDLP-ORBIT-INVESTIGATION, LAB-GENERALIZACAO-ESPECTRAL-ALGEBRICA, LAB-GENERALIZACAO-RUIDO-CENTRAL, LAB-INEVITABILIDADE-ESTRUTURAL-PRIMOS-RAMSEY, LAB-INFORMACAO-CRIVO-GAPS, LAB-LANGLANDS-GEOMETRIC-BRIDGE, LAB-MERTENS-OSCILACAO-SEGUNDA-ORDEM, LAB-P007-LEI-PARABOLICA-R3, LAB-RAMSEY-ISOMORFISMO-5V, LAB-RAMSEY-PALEY-CLIQUE, LAB-RELACAO-PRIMO-QUADRADO-AVANCADO, LAB-SATO-TATE-VERTICAL-CLIQUES, LAB-SURVEY-3-FACES-CRT, LAB-UNIFICACAO-FINE-STRUCTURE-ALPHA — fonte: última entrada datada de cada `lab.log.md`
+- oportunidades de pesquisa: abertas **15** (idade mediana 7 dia(s)), aceitas/em tarefa 1 — fonte: front matter em `research/oportunidades/`
 
-<!-- pulso hipoteses_testadas=3 periodo=2026-08-20..2026-08-21 -->
+<!-- pulso hipoteses_testadas=5 periodo=2026-08-20..2026-08-21 -->
 
 ## Tarefas
 
-- total: **91**
+- total: **95**
 - `bloqueada`: 3
 - `cancelada`: 21
-- `concluida`: 34
+- `concluida`: 36
 - `contexto_pendente`: 18
-- `contexto_pronto`: 2
-- `em_conformidade`: 9
-- `em_revisao`: 1
+- `criada`: 1
+- `em_conformidade`: 11
+- `executando`: 1
 - `falhou`: 1
 - `montando_contexto`: 1
-- `reivindicada`: 1
+- `reivindicada`: 2
 
 ## Falhas — e a distinção que importa
 
@@ -53,7 +53,7 @@ atualizado_em: 2026-08-21
 ## Labs e fila
 
 - labs: 18, abertos 13, sem objeto **2**
-- oportunidades: 325, abertas 241, marcadas para lab 3
+- oportunidades: 341, abertas 255, marcadas para lab 3
 - pareceres bloqueantes: **8**
 - transições históricas (válidas quando ocorreram, fora do `NEXT` atual): 15
 
@@ -66,12 +66,12 @@ atualizado_em: 2026-08-21
 
 | classe | vivos |
 |---|--:|
-| `divergencia-nao-comparada` | 103 |
-| `residuo-de-conserto` | 43 |
-| `passivo-cientifico` | 33 |
-| `conclusao-alem-da-amostra` | 23 |
-| `regressao` | 8 |
-| `nao-classificada` | 4 |
+| `divergencia-nao-comparada` | 105 |
+| `residuo-de-conserto` | 47 |
+| `passivo-cientifico` | 37 |
+| `conclusao-alem-da-amostra` | 25 |
+| `regressao` | 7 |
+| `nao-classificada` | 5 |
 
 ## Vazão — o fluxo está andando?
 
@@ -79,23 +79,23 @@ atualizado_em: 2026-08-21
 > estado é a diferença entre transições consecutivas. Espera acumulada mede **gargalo**;
 > parada agora mede **o que está preso**. São perguntas diferentes.
 
-- concluídas: **56**, mediana de **23.7h** e **9** transições da criação ao fim
-- gargalo: **`criada`** com 1380.1h somadas em 91 passagens
-- viva parada há mais tempo: **T-068** em `contexto_pendente` há 49.2h
+- concluídas: **58**, mediana de **21.1h** e **9.5** transições da criação ao fim
+- gargalo: **`criada`** com 1384.2h somadas em 95 passagens
+- viva parada há mais tempo: **T-040** em `contexto_pendente` há 54.2h
 
 | estado | espera acumulada | passagens | média |
 |---|--:|--:|--:|
-| `criada` | 1380.1h | 91 | 15.2h |
-| `contexto_pendente` | 850.7h | 110 | 7.7h |
-| `bloqueada` | 537h | 42 | 12.8h |
-| `em_conformidade` | 210.5h | 43 | 4.9h |
-| `contexto_pronto` | 146.7h | 64 | 2.3h |
-| `resultado_entregue` | 77.7h | 68 | 1.1h |
-| `em_revisao` | 71.3h | 67 | 1.1h |
-| `montando_contexto` | 65.7h | 92 | 0.7h |
-| `reivindicada` | 38.9h | 62 | 0.6h |
-| `devolvida` | 3.4h | 1 | 3.4h |
-| `executando` | 3.3h | 61 | 0.1h |
+| `criada` | 1384.2h | 95 | 14.6h |
+| `contexto_pendente` | 1084.7h | 114 | 9.5h |
+| `bloqueada` | 582.3h | 43 | 13.5h |
+| `em_conformidade` | 340.3h | 48 | 7.1h |
+| `contexto_pronto` | 163.8h | 68 | 2.4h |
+| `montando_contexto` | 80.3h | 96 | 0.8h |
+| `resultado_entregue` | 79.6h | 73 | 1.1h |
+| `em_revisao` | 73.2h | 72 | 1h |
+| `reivindicada` | 58.2h | 69 | 0.8h |
+| `devolvida` | 4h | 2 | 2h |
+| `executando` | 3.4h | 67 | 0.1h |
 
 ## Achados
 
@@ -109,7 +109,7 @@ atualizado_em: 2026-08-21
 
 ### baixa — dono: quem cria a tarefa: planejador ou diretor
 
-O estado que mais acumula espera e 'criada': 1380.1h somadas em 91 passagens, media cumulativa de 15.2h por passagem. A soma e vitalicia e cobre toda tarefa que ja passou pelo estado, viva ou terminal, e nao so as que estao paradas agora; a media e amortecida por construcao e nao e taxa recente. Este achado e registro, nao veredito: o limiar que decidiria se 'criada' e defeito ainda nao existe.
+O estado que mais acumula espera e 'criada': 1384.2h somadas em 95 passagens, media cumulativa de 14.6h por passagem. A soma e vitalicia e cobre toda tarefa que ja passou pelo estado, viva ou terminal, e nao so as que estao paradas agora; a media e amortecida por construcao e nao e taxa recente. Este achado e registro, nao veredito: o limiar que decidiria se 'criada' e defeito ainda nao existe.
 
 ### baixa — dono: curador
 

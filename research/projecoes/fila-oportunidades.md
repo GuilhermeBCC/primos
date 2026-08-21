@@ -12,7 +12,7 @@ atualizado_em: 2026-08-21
 **Gerado por** `node research/ferramentas/oportunidades.js fila`. Não editar à mão:
 divergência entre esta projeção e os documentos é defeito da projeção.
 
-Total: 337.
+Total: 342.
 
 ## Aguardando triagem do planejador
 
@@ -269,6 +269,11 @@ Total: 337.
 | OP-336 | `defeito` | aberta | T-068 (agente-2, montador-contexto) | 2026-08-21 | [[research/oportunidades/OP-336-montar-contexto-js-congela-md-de-outbox-de-tarefa-nao-conclu]] |
 | OP-337 | `defeito` | aberta | T-068 (agente-2, montador-contexto) | 2026-08-21 | [[research/oportunidades/OP-337-o-braco-2-do-criterio-de-morte-de-t-068-mede-6-horas-de-cpu-]] |
 | OP-338 | `defeito` | aberta | T-090 (agente-1, despertar --reservar em 2026-08-21T16:05Z) | 2026-08-21 | [[research/oportunidades/OP-338-a-guarda-devolvida-de-despertar-js-316-barra-o-critico-de-ex]] |
+| OP-339 | `defeito` | aberta | T-093 | 2026-08-21 | [[research/oportunidades/OP-339-bundle-de-t-093-manda-ler-a-largura-final-do-bracket-como-ba]] |
+| OP-340 | `defeito` | aberta | T-093 | 2026-08-21 | [[research/oportunidades/OP-340-secao-aurea-de-find-theta-e-de-zeros-le-v2-cpp-roda-60-itera]] |
+| OP-341 | `registro` | aberta | T-093 | 2026-08-21 | [[research/oportunidades/OP-341-corridas-de-10-9-de-m2-ec-logdetrend-levaram-3322-6s-a-3339-]] |
+| OP-342 | `defeito` | aberta | T-094 (montagem por agente-2) | 2026-08-21 | [[research/oportunidades/OP-342-criterio-de-morte-de-t-094-diz-intervalo-interpolado-e-as-du]] |
+| OP-343 | `defeito` | aberta | ordem do dono: empurrar o carro-chefe, 2026-08-21; falso positivo produzido pela propria correcao de caminhos desta sessao | 2026-08-21 | [[research/oportunidades/OP-343-pulso-conta-atividade-de-lab-pela-ultima-data-do-lab-log-md-]] |
 
 ## Aceitas
 

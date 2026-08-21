@@ -83,6 +83,33 @@ Buscado em `research/labs/` e `obsidian/labs/` por `c6`, `genero 2`, `genus 2`,
 que é **precedência, não duplicata de oportunidade**: nenhuma `OP` aberta trata da chegada
 de artefato externo sobre `c₆`. Relacionadas do mesmo relatório: [[research/oportunidades/OP-105-c-081-registra-1-17-como-medida-de-95-primos-mas-o-valor-vem.md]], [[research/oportunidades/OP-106-omega-p-p-o-log-p-e-falso-por-citacao-graham-ringrose-e-a-me.md]].
 
+## Perna verificável extraída para `T-095` — 2026-08-21
+
+**A oportunidade continua `aberta`**, e o relógio de 30 dias do critério de morte continua
+correndo: o objeto principal daqui é a chegada do artefato externo (`claim_c6.py`,
+`c6_report.json`, os commits `cdd5790` e `5ae771b`), e nada disso chegou.
+
+**Mas uma perna dela não depende de artefato externo nenhum**, e foi separada por ordem do
+dono: o **ansatz de Jacobi**. Contar clique em grafo de Paley é reimplementável do zero neste
+repositório, e o próprio texto acima nomeia o teste com precisão suficiente para executá-lo —
+`c_k/(p(p−1))` polinomial em `(p, a)` com `p = a²+b²`, fechando para `c₃`/`c₄` e inconsistente
+para `c₅` (22 equações em excesso) e `c₆` (13).
+
+Isso importa porque `RC-T-055` mede exatamente esta lacuna: o ansatz de Jacobi é *"o único
+exemplo concreto de falsificador executado"* da linha, e **ninguém nesta cadeia o executou** —
+o relatório externo declara tê-lo rodado, e os artefatos não existem. Um falsificador que
+ninguém rodou é o que `R-13` mostra faltar aqui.
+
+**`T-095`** (classe `pesquisa`, prioridade 0, `LAB-SATO-TATE-VERTICAL-CLIQUES`) executa essa
+perna, com quatro ramos de morte pré-registrados — inclusive o ramo em que o ansatz **fecha**
+para `c₅`/`c₆`, que refutaria a afirmação de inconsistência feita acima — e com o gate de
+tautologia obrigatório antes de qualquer conclusão.
+
+**O que `T-095` NÃO decide, e continua sendo desta oportunidade:** se a *cadeia citável* do
+relatório (expansão de caracteres → redução afim → traço de Frobenius de gênero 2) acrescenta
+algo à linha 61 de `preparacao_c6_w3_bloqueada.md`. Isso exige o artefato, e sem ele encerra
+por falta de fonte, como já está escrito no critério de morte.
+
 ## Decisão
 
 <!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->

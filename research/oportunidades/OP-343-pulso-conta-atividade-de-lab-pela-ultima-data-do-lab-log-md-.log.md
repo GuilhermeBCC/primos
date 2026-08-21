@@ -1,0 +1,21 @@
+---
+id: research.historico.oportunidades-op-343-pulso-conta-atividade-de-lab-pela-ultima-data-do-lab-log-md-
+tipo_documento: operacao.historico_arquivo
+estado_documental: ativo
+autoria: Guilherme Farias Lima
+alvo: research/oportunidades/OP-343-pulso-conta-atividade-de-lab-pela-ultima-data-do-lab-log-md-.md
+criado_em: 2026-08-21
+atualizado_em: 2026-08-21
+---
+
+# Histórico — OP-343-pulso-conta-atividade-de-lab-pela-ultima-data-do-lab-log-md-.md
+
+Append-only. Protocolo: `research/governanca/protocolos/historico-de-arquivo.md`.
+
+## Entradas
+
+| # | data | papel | origem | tipo_mudanca | motivo | digest_depois |
+|--:|------|-------|--------|--------------|--------|---------------|
+| 1 | 2026-08-21 | sistema | ordem do dono: empurrar o carro-chefe, 2026-08-21; falso positivo produzido pela propria correcao de caminhos desta sessao | criacao | achado em ordem do dono: empurrar o carro-chefe, 2026-08-21; falso positivo produzido pela propria correcao de caminhos desta sessao: pulso conta atividade de lab pela ultima data do lab.log.md e nao distingue pesquisa de conserto: um ajuste de caminho levou a metrica de 0 de 18 para 18 de 18 no mesmo dia | b955ef1631d5 |
+| 2 | 2026-08-21 | arquiteto | ordem do dono: empurrar o carro-chefe, 2026-08-21 | extensao | o template nasce vazio e o criterio de morte precisa proibir a saida errada: reusar o mesmo portador com outro nome faria o numero mudar sem que a metrica passasse a medir pesquisa | b5f58bb10616 |
+| 3 | 2026-08-21 | arquiteto | ordem do dono: empurrar o carro-chefe, 2026-08-21 | extensao | a fonte proposta (campo lab de tarefa.md) tem buraco medido: T-050 e trabalho do carro-chefe e nao declara lab, e o campo so existe na projecao e nao nos eventos — propor a fonte sem registrar o buraco entregaria uma metrica nova com o mesmo tipo de cegueira | 4ed788f08706 |

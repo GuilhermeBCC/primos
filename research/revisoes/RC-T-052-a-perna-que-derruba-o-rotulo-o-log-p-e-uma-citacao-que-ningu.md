@@ -5,10 +5,10 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 alvo_entidade: T-052
 severidade: bloqueante
-estado: aberta
+estado: resolvida
 origem: T-052, revisor-critico agente-1
 criado_em: 2026-08-19
-atualizado_em: 2026-08-19
+atualizado_em: 2026-08-21
 ---
 
 # RC-T-052 — a perna que derruba o rótulo O(log p) é uma citação que ninguém nesta cadeia leu, e o texto append-only não carrega a ressalva que a seção 10 da própria entrega faz; a medição exata, essa, regenera dígito a dígito em execução independente

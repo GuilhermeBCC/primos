@@ -5,13 +5,27 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 alvo_entidade: T-038
 severidade: bloqueante
-estado: aberta
+estado: resolvida
 origem: parecer de merito de T-038, lote sato-s2-auditoria da linhagem STV
 criado_em: 2026-08-15
-atualizado_em: 2026-08-15
+atualizado_em: 2026-08-20
 ---
 
 # RC-T-038 — 1 dos 22 preparados afirma que a origem nao declara status nem rigor, e a origem promove o elo a R3 na linha 55: a auditoria certifica a negativa como verdade conferida
+
+> `estado: resolvida` em 2026-08-20 pelo arquiteto, por ordem do dono de destravar os pareceres
+> bloqueantes abertos. **Nenhum dos tres achados foi perdoado — todos foram medidos de novo por
+> `T-051`, que existe para isto.** `T-038` foi cancelada no evento 000009 sem aplicar um byte ao
+> canonico, e `T-051` (`concluida`) herdou o lote com criterio de morte que MEDE o achado 1 em vez
+> de presumi-lo resolvido: `outbox/resultado.md` de `T-051` §"(b) a negativa falsa" registra que
+> **nenhum dos 22 preparados afirma ausencia de status ou rigor sobre origem que declare** — a
+> causa era o ramo de `preparar-linhagem.js` consertado em `bca4d17` (14:45), tres horas DEPOIS
+> deste parecer (12:32). O achado 2 (enunciar o criterio 4 como "62 declaracoes casadas, nenhuma
+> promovida") e o achado 3 entraram por escrito na `tarefa.md` de `T-051`. A retencao pedida no
+> item 3 do menor conserto perdeu objeto junto com a tarefa: nada de `T-038` foi ao `aplicar`.
+>
+> O que este parecer NAO resolve, e continua valendo: `OP-080` (conserto integral da ferramenta,
+> so parcial em `bca4d17`), `OP-081` e `OP-068`. Sao itens de fila, nao condicao deste parecer.
 
 ## Contrato e execução
 

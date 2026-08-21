@@ -1,0 +1,121 @@
+== PORTAO 0 — sha256 dos dois objetos contra o declarado em instrucoes.md ==
+
+  m2_ec_fast.cpp         13159 B  4a367ad3ab25bb4bfd5e8ddf55ed68ff60121aa396b65d912eac54a692d48e7e  CONFERE
+  m2_ec_detrended.cpp    12713 B  f2c17abe7cdf0489186c98458b391ccde1f970adceb74e0b0ea7d6e8d376f210  CONFERE
+
+  portao 0: PASSOU
+
+== PORTAO 1 — crivo proprio contra a tabela de ground truth do papel (secao 3) ==
+
+  pi(1000000) crivado = 78498   tabelado = 78498   CONFERE
+  pi(10000000) crivado = 664579   tabelado = 664579   CONFERE
+
+  portao 1: PASSOU
+
+== MEDICAO 1 — literal MAX_P em cada fonte (clausula 2 do criterio de morte) ==
+
+  m2_ec_fast.cpp         L131  MAX_P = 1000000000  (10^9)   const i64 MAX_P=1000000000LL; // 10⁹
+  m2_ec_detrended.cpp    L 98  MAX_P = 10000000  (10^7)   const int MAX_P = 10000000;  // 10M
+
+  MAX_P iguais? NAO  (1000000000 vs 10000000, razao 100)
+  clausula 2 dispara? NAO
+
+  -- rival: o literal e so o padrao? (RES-T-061 L322-325 mede isso em m2_ec_psiE.cpp) --
+    m2_ec_fast.cpp         ocorrencias de argc/argv/getenv: 0   assinatura: L129: int main(){
+    m2_ec_detrended.cpp    ocorrencias de argc/argv/getenv: 0   assinatura: L91: int main(){
+    MAX_P sobrescritivel em algum dos dois? NAO
+    logo o literal e a escala da corrida? SIM
+
+== MEDICAO 2 — as tres pecas da subtracao S2 - mu*pi(X), por fonte (clausulas 1 e 3) ==
+
+  --- m2_ec_fast.cpp ---
+   (a) mu = soma / contagem de primos: 1 linha(s)
+      L218: double mu=S2/total_primes;
+   (b) subtracao do mu do acumulado: 1 linha(s)
+      L225: samples[i].s2d=samples[i].s2r - mu*(double)samples[i].pi_x;
+   (c) produto mu * contagem de primos: 2 linha(s)
+      L221: mu*total_primes,sqrt((double)total_primes));
+      L225: samples[i].s2d=samples[i].s2r - mu*(double)samples[i].pi_x;
+   as tres pecas presentes? SIM
+
+  --- m2_ec_detrended.cpp ---
+   (a) mu = soma / contagem de primos: 2 linha(s)
+      L131: double mu_total = sum_apsp / primes.size();  // drift per primo
+      L132: double mu_split = sum_apsp / count_nonzero;  // drift per split primo
+   (b) subtracao do mu do acumulado: 2 linha(s)
+      L141: S2d[0] = ap[0]/sqrt((double)primes[0]) - mu_total;
+      L143: S2d[i] = S2d[i-1] + ap[i]/sqrt((double)primes[i]) - mu_total;
+   (c) produto mu * contagem de primos: 1 linha(s)
+      L136: printf("  Drift em X=10M: μ × π(X) = %.1f\n", mu_total * primes.size());
+   as tres pecas presentes? SIM
+
+  fontes com a rotina completa: 2 de 2
+  clausula 1 (APENAS UM detrenda) dispara? NAO
+
+== MEDICAO 3 — autossuficiencia de leitura (clausula 3) ==
+
+  m2_ec_fast.cpp
+    #include: 6 (#include <cstdio> #include <cstdint> #include <cmath> #include <vector> #include <algorithm> #include <chrono>)
+    include de cabecalho local (aspas): 0
+    tem int main(): SIM
+    le arquivo de dados externo: NAO
+    rotina de detrend localizavel so por leitura deste arquivo? SIM
+
+  m2_ec_detrended.cpp
+    #include: 6 (#include <cstdio> #include <cstdint> #include <cmath> #include <vector> #include <algorithm> #include <chrono>)
+    include de cabecalho local (aspas): 0
+    tem int main(): SIM
+    le arquivo de dados externo: NAO
+    rotina de detrend localizavel so por leitura deste arquivo? SIM
+
+  clausula 3 dispara? NAO
+
+== MEDICAO 4 — o detrend e o MESMO? peca por peca, com a linha de cada fonte ==
+
+  dominio de mu (sobre que faixa a media e tirada)
+    fast      L218: double mu=S2/total_primes;
+    detrended L131: double mu_total = sum_apsp / primes.size();  // drift per primo
+
+  contagem que multiplica mu
+    fast      L225: samples[i].s2d=samples[i].s2r - mu*(double)samples[i].pi_x;
+    detrended L143: S2d[i] = S2d[i-1] + ap[i]/sqrt((double)primes[i]) - mu_total;
+
+  motor de a_p
+    fast      L99: if(!cornacchia(p,s,t)&&!eisenstein_bf(p,s,t))return 0;
+    detrended L81: int s,t; if(!eisenstein(p,s,t))return 0;
+
+  teto da busca de ponto na curva
+    fast      L103: for(i64 x=1;x<200;x++){
+    detrended L68: for(long long x=1;x<p&&x<1000;x++){
+
+  mu alternativo calculado e NAO usado no detrend
+    fast      (nenhuma linha casa)
+    detrended L132: double mu_split = sum_apsp / count_nonzero;  // drift per split primo | L135: printf("  μ_split = %.6f (por split primo)\n", mu_split);
+
+== MEDICAO 5 — pi(MAX_P) de cada fonte contra as contagens citadas nos documentos ==
+
+  m2_ec_detrended.cpp  MAX_P=10000000  -> pi = 664579 (crivado neste programa)
+  m2_ec_fast.cpp       MAX_P=1000000000  -> pi = 50847534 (TABELADO no papel, nao crivado aqui)
+
+  --- resultados_m2_ec_2026-05-16.md (sha256 26ed0e49) — linhas com contagem de primos ---
+    L4: ## Experimento Final: 5.76M primos até 10⁸ em C++ (176s)
+    L47: | m2_ec_fast (Σa_p/√p, 50.8M) | 1.10 | **0.894** | Linear (μ·π) |
+    L65: - [[m2_ec_fast.cpp]] — resultado de referência (50.8M primos, θ=0.894)
+
+  --- resultados_m2_ec_2026-05-14.md (sha256 3bcd27e7) — linhas com contagem de primos ---
+    L8: | θ_EC(raw, 50M) | 1.10 | 1.62 | 50.8M primos até 10⁹, sem detrend |
+    L10: | θ_EC(detrended, 664K) | 0.96 | 0.78 | Run anterior (10M) |
+    L54: - ✅ `m2_ec_detrended.cpp` (26s, 664K primos)
+    L55: - ✅ `m2_ec_fast.cpp` (**37 min, 50.8M primos, Cornacchia + segmented sieve**)
+
+  664579 == pi(10^6)? NAO   (pi(10^6) crivado = 78498)
+  664579 == pi(10^7)? SIM   (pi(10^7) crivado = 664579)
+
+== VEREDITO DAS TRES CLAUSULAS DE MORTE (pre-registradas) ==
+
+  1. apenas um dos dois contem subtracao de drift .............. nao dispara
+  2. os dois MAX_P sao iguais ................................. nao dispara
+  3. rotina nao localizavel por leitura em algum dos dois ...... nao dispara
+
+  alguma clausula disparou? NAO
+

@@ -1,31 +1,17 @@
---- a/legacy/brain/codigo/pesquisas/primos_curva_eliptica/codigo/m2_ec_logdetrend.cpp
-+++ b/m2_ec_logdetrend_T093.cpp
-@@ -133,7 +133,7 @@
-     return {A, B, 1.0-ss_res/(ss_tot+1e-30)};
- }
- 
--int main(){
-+int main(int argc,char**argv){
-     auto T0=chrono::high_resolution_clock::now();
-     const i64 MAX_P=1000000000LL; // 10⁹ — mudar para 10'000'000'000LL para 10¹⁰
-     printf("============================================================\n");
-@@ -254,34 +254,92 @@
+--- m2_ec_logdetrend.cpp	2026-08-21 12:08:18.294912900 -0300
++++ m2_ec_logdetrend_refinado.cpp	2026-08-21 12:09:22.560475100 -0300
+@@ -254,44 +254,122 @@
                  {5e8,1e9,"[500M,1G]"}};
      int NW=7;
  
 -    // Find theta for each method
 -    auto find_theta = [&](int mode) -> pair<double,double> {
-+    // === T-093: find_theta com refinamento local abaixo do passo da grade ===
-+    // A varredura original NAO foi removida: ela continua sendo o estagio de
-+    // bracketing, e o seu vencedor (t_grid) e o que se compara com T-090.
-+    // O corpo do laco original (linhas 263-275 do fonte congelado
-+    // sha256 bcedb551c99ae61b8448f09fb43429ae470752417c10aae88ae26ecb9ea5547a)
-+    // foi extraido verbatim como CV(alpha,mode), sem reordenar operacao alguma.
-+
-+    // 'ok' explicito: CV=0 e valor legitimo do codominio e nao pode virar
-+    // sentinela de falha (mesma classe de defeito de OP-152 e OP-288).
-+    struct CVal { double cv; bool ok; };
-+    auto CV = [&](double alpha, int mode) -> CVal {
++    // === FUNCAO OBJETIVO EXTRAIDA (T-093) ===
++    // Corpo verbatim do laco original de find_theta (linhas 262-276 do fonte
++    // congelado bcedb551...), agora funcao de (alpha, mode). O ramo `vv<4`
++    // devolve 1e30, que reproduz exatamente o `continue` original: com bc
++    // iniciando em 1e30 e comparacao estrita `d<bc`, o ponto nunca e escolhido.
++    auto cv_at = [&](double alpha, int mode) -> double {
 +        double mv[7]={};int cc[7]={};
 +        for(auto&s:ds){
 +            double val;
@@ -36,31 +22,32 @@
 +        }
 +        double m=0;int vv=0;
 +        for(int w=0;w<NW;w++)if(cc[w]>0){mv[w]/=cc[w];m+=mv[w];vv++;}
-+        if(vv<4)return {0.0,false};
++        if(vv<4)return 1e30;
 +        m/=vv;
 +        double d=0;for(int w=0;w<NW;w++)if(cc[w]>0)d+=(mv[w]-m)*(mv[w]-m);
 +        d=sqrt(d/vv)/(m+1e-30);
-+        return {d,true};
++        return d;
 +    };
 +
-+    // --- os dois alvos da troca A (grade de busca em alpha) ---
-+    const int NT=4000;
-+    auto alpha_of=[&](int ti){return -0.3+1.0*ti/3999.0;};
-+
++    // === REFINAMENTO LOCAL (T-093) ===
++    // Estagio 1: a varredura original, intacta, produz o bracket.
++    // Estagio 2: secao aurea sobre [alpha_{i-1}, alpha_{i+1}], padrao de
++    //            legacy/labs/curvas_elipticas_schoof/codigo/zeros_LE_v2.cpp:176-190.
++    // Argmin no extremo da varredura NAO tem bracket: marcado saturado e
++    // devolvido com o valor da grade, sem refinar (OP-318 / OP-198).
 +    struct ThetaRes {
-+        double t_grid, cv_grid;   // vencedor da rede (comparavel digito a digito com T-090)
-+        double t_ref,  cv_ref;    // minimizador refinado
-+        double bracket;           // largura final do bracket = barra de erro do refinado
-+        int    iters;             // iteracoes de secao aurea efetivamente rodadas
-+        bool   saturado;          // argmin caiu no extremo da varredura: NAO refinado
-+        int    ki;                // indice do ponto de rede vencedor
++        double theta, cv;        // valores publicados
++        double a_grid, a_ref;    // alpha vencedor da grade, alpha refinado
++        double bracket, step;    // largura final do bracket, passo da grade
++        int iters; bool saturated;
 +    };
-+
 +    auto find_theta = [&](int mode) -> ThetaRes {
          // mode: 0=raw, 1=lin, 2=log, 3=logfit
 -        double ba=0, bc=1e30;
--        for(int ti=0;ti<4000;ti++){
--            double alpha=-0.3+1.0*ti/3999.0;
++        double ba=0, bc=1e30; int bi=-1;
++        vector<double> ga, gc;
+         for(int ti=0;ti<4000;ti++){
+             double alpha=-0.3+1.0*ti/3999.0;
 -            double mv[7]={};int cc[7]={};
 -            for(auto&s:ds){
 -                double val;
@@ -75,123 +62,92 @@
 -            double d=0;for(int w=0;w<NW;w++)if(cc[w]>0)d+=(mv[w]-m)*(mv[w]-m);
 -            d=sqrt(d/vv)/(m+1e-30);
 -            if(d<bc){bc=d;ba=alpha;}
-+        // Estagio 1 - bracketing: a varredura original, preservada.
-+        double ba=0, bc=1e30; int bi=-1;
-+        for(int ti=0;ti<NT;ti++){
-+            double alpha=alpha_of(ti);
-+            CVal r=CV(alpha,mode);
-+            if(!r.ok)continue;
-+            if(r.cv<bc){bc=r.cv;ba=alpha;bi=ti;}
++            double d=cv_at(alpha,mode);
++            ga.push_back(alpha); gc.push_back(d);
++            if(d<bc){bc=d;ba=alpha;bi=ti;}
++        }
++        int NT=(int)ga.size();
++        double step=(NT>1)?(ga[1]-ga[0]):0.0;
++        if(bi<=0||bi>=NT-1){
++            // saturado: sem ponto a direita (ou a esquerda) para fechar o intervalo
++            return {ba+0.5, bc, ba, ba, step*2.0, step, 0, true};
          }
 -        return {ba+0.5, bc};
-+        ThetaRes R{ba+0.5,bc,ba+0.5,bc,0.0,0,false,bi};
-+        // Caso de fronteira: argmin no extremo da varredura nao tem bracket, e
-+        // secao aurea sobre intervalo aberto devolve numero sem significado.
-+        // Recusa explicita, com marca de saturacao (OP-318/OP-198; escopo de T-089).
-+        if(bi<=0||bi>=NT-1){ R.saturado=true; return R; }
-+        // Estagio 2 - refinamento por secao aurea sobre [alpha(bi-1), alpha(bi+1)].
-+        // Padrao copiado de legacy/labs/curvas_elipticas_schoof/codigo/zeros_LE_v2.cpp:176-190.
-+        double lo=alpha_of(bi-1), hi=alpha_of(bi+1);
++        double lo=ga[bi-1], hi=ga[bi+1];
 +        double gr=(sqrt(5.0)-1)/2;
 +        int iter=0;
 +        for(;iter<60;iter++){
 +            double d=hi-lo;
-+            double t1=hi-gr*d,t2=lo+gr*d;
-+            CVal f1=CV(t1,mode),f2=CV(t2,mode);
-+            if(!f1.ok||!f2.ok)break;
-+            if(f1.cv<f2.cv)hi=t2;else lo=t1;
++            double t1=hi-gr*d, t2=lo+gr*d;
++            double f1=cv_at(t1,mode), f2=cv_at(t2,mode);
++            if(f1<f2)hi=t2;else lo=t1;
 +        }
-+        double ar=(lo+hi)/2;
-+        CVal fr=CV(ar,mode);
-+        R.t_ref=ar+0.5; R.cv_ref=fr.ok?fr.cv:bc;
-+        R.bracket=hi-lo; R.iters=iter;
-+        return R;
++        double aref=(lo+hi)/2;
++        double cref=cv_at(aref,mode);
++        return {aref+0.5, cref, ba, aref, hi-lo, step, iter, false};
      };
  
 -    auto [t_raw,cv_raw] = find_theta(0);
 -    auto [t_lin,cv_lin] = find_theta(1);
 -    auto [t_log,cv_log] = find_theta(2);
 -    auto [t_logfit,cv_logfit] = find_theta(3);
-+    ThetaRes R_raw=find_theta(0), R_lin=find_theta(1);
-+    ThetaRes R_log=find_theta(2), R_logfit=find_theta(3);
-+
-+    // Ligacoes para o restante do programa (tabela M2, diagnostico, veredito):
-+    // deliberadamente presas ao valor DA REDE, para que tudo a jusante de
-+    // find_theta continue reproduzindo T-090 digito a digito. O valor refinado
-+    // e reportado no bloco T-093 abaixo e em lugar nenhum mais.
-+    double t_raw=R_raw.t_grid,       cv_raw=R_raw.cv_grid;
-+    double t_lin=R_lin.t_grid,       cv_lin=R_lin.cv_grid;
-+    double t_log=R_log.t_grid,       cv_log=R_log.cv_grid;
-+    double t_logfit=R_logfit.t_grid, cv_logfit=R_logfit.cv_grid;
++    ThetaRes r_raw    = find_theta(0);
++    ThetaRes r_lin    = find_theta(1);
++    ThetaRes r_log    = find_theta(2);
++    ThetaRes r_logfit = find_theta(3);
++    double t_raw=r_raw.theta,       cv_raw=r_raw.cv;
++    double t_lin=r_lin.theta,       cv_lin=r_lin.cv;
++    double t_log=r_log.theta,       cv_log=r_log.cv;
++    double t_logfit=r_logfit.theta, cv_logfit=r_logfit.cv;
  
      printf("============================================================\n");
      printf("  RESULTADO: theta_EC por metodo de detrending\n");
-@@ -293,6 +351,68 @@
-     printf("  %-18s  %.4f    %.4f\n","LOGFIT (A*lnX+B)",t_logfit,cv_logfit);
-     printf("  %-18s  %.4f    (referencia)\n\n","theta_Riemann",0.503);
- 
-+    // --- bloco T-093: os mesmos quatro modos com 10 casas e com o refinamento ---
-+    printf("============================================================\n");
-+    printf("  [T-093] find_theta refinado (secao aurea, ate 60 iteracoes)\n");
-+    printf("  grade de busca: NT=%d  alpha em [%.10f, %.10f]  passo=%.6e\n",
-+           NT,alpha_of(0),alpha_of(NT-1),alpha_of(1)-alpha_of(0));
-+    printf("============================================================\n");
-+    printf("  %-18s  %-14s  %-14s  %-14s  %-14s\n",
-+           "Metodo","theta_grade","theta_refinado","CV_grade","CV_refinado");
-+    auto show=[&](const char*nm,const ThetaRes&R){
-+        printf("  %-18s  %.10f  %.10f  %.10f  %.10f\n",
-+               nm,R.t_grid,R.t_ref,R.cv_grid,R.cv_ref);
-+    };
-+    show("RAW (nenhum)",R_raw);
-+    show("LINEAR (mu*pi)",R_lin);
-+    show("LOG (C*lnX)",R_log);
-+    show("LOGFIT (A*lnX+B)",R_logfit);
-+    printf("\n  Diagnostico do refinador (por modo):\n");
-+    auto diag=[&](const char*nm,const ThetaRes&R){
-+        printf("  %-18s  ki=%-5d  alpha_grade=%.12f  alpha_refinado=%.12f  bracket=%.6e  iters=%-3d  %s\n",
-+               nm,R.ki,R.t_grid-0.5,R.t_ref-0.5,R.bracket,R.iters,
-+               R.saturado?"SATURADO: argmin no extremo da varredura, NAO refinado":"interior: refinado");
-+    };
-+    diag("RAW (nenhum)",R_raw);
-+    diag("LINEAR (mu*pi)",R_lin);
-+    diag("LOG (C*lnX)",R_log);
-+    diag("LOGFIT (A*lnX+B)",R_logfit);
-+    printf("\n");
+     printf("============================================================\n");
+-    printf("  %-18s  theta     CV\n","Metodo");
+-    printf("  %-18s  %.4f    %.4f\n","RAW (nenhum)",t_raw,cv_raw);
+-    printf("  %-18s  %.4f    %.4f\n","LINEAR (mu*pi)",t_lin,cv_lin);
+-    printf("  %-18s  %.4f    %.4f\n","LOG (C*lnX)",t_log,cv_log);
+-    printf("  %-18s  %.4f    %.4f\n","LOGFIT (A*lnX+B)",t_logfit,cv_logfit);
+-    printf("  %-18s  %.4f    (referencia)\n\n","theta_Riemann",0.503);
++    printf("  %-18s  theta           CV\n","Metodo");
++    printf("  %-18s  %.10f    %.10f\n","RAW (nenhum)",t_raw,cv_raw);
++    printf("  %-18s  %.10f    %.10f\n","LINEAR (mu*pi)",t_lin,cv_lin);
++    printf("  %-18s  %.10f    %.10f\n","LOG (C*lnX)",t_log,cv_log);
++    printf("  %-18s  %.10f    %.10f\n","LOGFIT (A*lnX+B)",t_logfit,cv_logfit);
++    printf("  %-18s  %.10f    (referencia)\n\n","theta_Riemann",0.503);
 +
-+    // --- varredura densa de CV(alpha) na vizinhanca do minimo LINEAR ---
-+    if(argc>1){
-+        FILE*fc=fopen(argv[1],"w");
-+        if(!fc){
-+            printf("  [T-093] AVISO: nao consegui abrir %s para a curva densa\n",argv[1]);
-+        } else {
-+            double step=alpha_of(1)-alpha_of(0);
-+            double ac=R_lin.t_grid-0.5;
-+            double a0=ac-3*step, a1=ac+3*step;
-+            const int NPT=1200;
-+            fprintf(fc,"# T-093 - curva densa de CV(alpha), modo LINEAR (mode=1)\n");
-+            fprintf(fc,"# gerado por m2_ec_logdetrend.cpp com find_theta refinado (T-093)\n");
-+            fprintf(fc,"# MAX_P=%lld  amostras=%d  NT=%d  passo_da_grade=%.12e\n",
-+                    (long long)MAX_P,(int)ds.size(),NT,step);
-+            fprintf(fc,"# argmin da grade : ki=%d  alpha=%.15f  theta=%.15f  CV=%.15e\n",
-+                    R_lin.ki,ac,R_lin.t_grid,R_lin.cv_grid);
-+            fprintf(fc,"# refinado        : alpha=%.15f  theta=%.15f  CV=%.15e  bracket=%.6e  iters=%d\n",
-+                    R_lin.t_ref-0.5,R_lin.t_ref,R_lin.cv_ref,R_lin.bracket,R_lin.iters);
-+            fprintf(fc,"# varredura       : argmin da grade +/- 3 passos, %d pontos (%.1f por passo)\n",
-+                    NPT+1,(NPT+1)/6.0);
-+            fprintf(fc,"# colunas: alpha  theta  CV  ok\n");
-+            for(int i=0;i<=NPT;i++){
-+                double a=a0+(a1-a0)*i/(double)NPT;
-+                CVal r=CV(a,1);
-+                fprintf(fc,"%.15f  %.15f  %.15e  %d\n",a,a+0.5,r.cv,r.ok?1:0);
-+            }
-+            fclose(fc);
-+            printf("  [T-093] curva densa de CV (LINEAR) escrita em %s: %d pontos\n",argv[1],NPT+1);
++    // --- T-093: diagnostico do refinamento, por modo ---
++    // Sem estes quatro numeros nao ha como distinguir "convergiu no mesmo ponto"
++    // de "nao mexeu em nada", nem conferir que o refinamento convergiu.
++    {
++        const char* nm[4]={"RAW","LINEAR","LOG","LOGFIT"};
++        ThetaRes rr[4]={r_raw,r_lin,r_log,r_logfit};
++        printf("  REFINO  passo_da_grade = %.12e\n", r_lin.step);
++        printf("  %-8s %-18s %-18s %-14s %-6s %s\n",
++               "modo","alpha_grade","alpha_refinado","bracket_final","iters","estado");
++        for(int i=0;i<4;i++){
++            printf("  REFINO %-8s %.12f %.12f %.6e %5d %s\n",
++                   nm[i], rr[i].a_grid, rr[i].a_ref, rr[i].bracket, rr[i].iters,
++                   rr[i].saturated ? "SATURADO-NAO-REFINADO" : "refinado");
 +        }
-+    } else {
-+        printf("  [T-093] curva densa nao pedida (sem argv[1])\n");
++        printf("  REFINO  deslocamento LINEAR (refinado - grade) = %.12e\n",
++               r_lin.a_ref - r_lin.a_grid);
++        printf("\n");
 +    }
-+    printf("\n");
 +
++    // --- T-093: varredura densa de CV(alpha) na bacia do theta LINEAR ---
++    // argmin da grade +/- 3 passos, 200 pontos por passo (1201 pontos).
++    // Unica evidencia que separa "a grade mudou a funcao objetivo" de
++    // "a bacia nao e unimodal". Custo: 1201 avaliacoes de um modo so.
++    {
++        printf("  CURVA_CV_HEADER modo=LINEAR argmin_grade=%.12f passo=%.12e pontos=1201 raio=3passos\n",
++               r_lin.a_grid, r_lin.step);
++        for(int j=-600;j<=600;j++){
++            double alpha=r_lin.a_grid + j*(r_lin.step/200.0);
++            printf("  CURVA_CV %+5d %.15f %.15e\n", j, alpha, cv_at(alpha,1));
++        }
++        printf("  CURVA_CV_END\n\n");
++    }
+ 
      // Print M2 table for LOGFIT (the theoretically correct one)
      double alphas[]={0.00,0.10,0.20,0.30,0.40,0.50};
-     int NA=6;

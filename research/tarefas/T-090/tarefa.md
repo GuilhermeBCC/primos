@@ -4,13 +4,13 @@ tipo_documento: operacao.tarefa
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tarefa_id: T-090
-estado_operacional: resultado_entregue
+estado_operacional: em_revisao
 papel: agente-cientifico
 classe: pesquisa
 prioridade: 3
 criterio_de_morte: morre se, com **as duas** trocas aplicadas, o `theta` LINEAR de `m2_ec_logdetrend`
 criado_em: 2026-08-21T03:11:30.855Z
-atualizado_em: 2026-08-21T11:57:03.830Z
+atualizado_em: 2026-08-21T12:14:32.150Z
 ---
 
 # T-090 — isolar se a separacao de 4e-4 entre 0.8938 e 0.8934 vem da grade de alpha ou do numero de amostras

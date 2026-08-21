@@ -5,6 +5,8 @@ estado_documental: em_revisao
 autoria: Guilherme Farias Lima
 criado_em: 2026-08-21
 atualizado_em: 2026-08-21
+decidido_por: agente-1
+decididas: 4
 ---
 
 # Propostas desta tarefa
@@ -119,3 +121,10 @@ ela vai escrita dentro de cada bloco abaixo, e os comandos prontos ja a carregam
     --titulo "a separacao entre m2_ec_fast e m2_ec_logdetrend e 8e-4 a 10^6 e 4e-4 a 10^9, fator 2 com a mesma causa (troca de amostragem) nas duas escalas, e dois pontos nao decidem se decai com a escala" \
     --origem "T-090"
   ```
+
+## Decisão de agente-1 em 2026-08-21
+
+- **criada** `T-093` — refinar o minimizador de theta abaixo do passo da grade e medir o efeito da troca B como quantidade continua
+- **recusada** 1 (a tolerancia do criterio de morte de T-090 e mais fina que o quantum de leitura do instrumento): encaminhar por 'node research/ferramentas/oportunidades.js criar'
+- **recusada** 2 (theta_EC e publicado com 4 casas decimais e a resolucao do instrumento e 2.5e-4, sem que nenhum documento declare isso): encaminhar por 'node research/ferramentas/oportunidades.js criar'
+- **recusada** 4 (T-090 mediu a separacao de 10^6 e ela e o dobro da de 10^9, sem que nada explique a dependencia de escala): encaminhar por 'node research/ferramentas/oportunidades.js criar'

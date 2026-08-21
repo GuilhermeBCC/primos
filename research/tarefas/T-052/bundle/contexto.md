@@ -1,10 +1,10 @@
 ---
-id: bundle:8eab4164-596a-4d39-8844-25187edf9822:contexto
+id: bundle:e0fcf20f-19ba-4c0c-8c4c-402cee2bef1f:contexto
 tipo_documento: operacao.manifesto_contexto
 estado_documental: final
 autoria: Guilherme Farias Lima
 gerado_por: montador-contexto
-bundle_id: bundle:8eab4164-596a-4d39-8844-25187edf9822
+bundle_id: bundle:e0fcf20f-19ba-4c0c-8c4c-402cee2bef1f
 ---
 
 # Contexto — T-052
@@ -126,7 +126,7 @@ bundle_id: bundle:8eab4164-596a-4d39-8844-25187edf9822
 
 | ID | Claim | Status | Evidência | Data |
 |----|-------|:------:|-----------|------|
-| C-020 | Transição NP×CM: Lei Ressonador governa SAT→UNSAT | ✅ | 3 frentes unificadas | 15/mai |
+| C-020 | Transição NP×CM: Lei Ressonador governa SAT→UNSAT | ✅ | `brain/codigo/pesquisas/primos_curva_eliptica/codigo/np_cm_transition.cpp` — comando no cabeçalho do próprio fonte (`g++ -O3 -march=native -std=c++17 -o npcm np_cm_transition.cpp -lm`); saída em `brain/pesquisas/primos_curva_eliptica/resultados/resultados_np_cm_transition_2026-05-15.md`: 664.579 primos até 10⁷ (332K split, 332K inert), 21 primos ressonantes e 23 não-ressonantes com q ≤ 199, 15s de execução. As "3 frentes unificadas" que esta célula abreviava são as declaradas no cabeçalho do fonte: Frente C (K_crit ≈ 0.43·π(B)² no Jacobsthal boundary, SAT→UNSAT) e Frente B (q | N_p com excesso ⟺ (-3/q) = +1). Localizado por `research/entregas/T-009-c-020.md` (11/ago) e medido em disco por `RC-T-032` (13/ago); nomeado aqui em 21/ago para fechar o achado 1 de `RC-C-020`. **O achado 3 de `RC-C-020` continua de pé e não é fechado por esta célula:** o verbo "governa" afirma causalidade que evidência de correlação não autoriza | 15/mai |
 | C-021 | Isomorfismo Crivo-Primos ↔ Crivo-Cliques: mesmo problema, curvatura k(k-1)/((k-2)(k-3)) | ✅ | 4 pilares (espectral, roda, curvatura, Ihara PNT), 8 Paley Ramanujan | 19/mai |
 
 ### Fronteira F-09: Álgebra Aritmética de Cliques (Paley-Ramsey)
@@ -151,7 +151,8 @@ bundle_id: bundle:8eab4164-596a-4d39-8844-25187edf9822
 | C-089 | Weisfeiler-Lehman Fractal (FWL) com Egonet M=8 resolve isomorfismo para M=9 em T=3 passos | ✅ | `fractal_wl_m8.py` | 30/mai |
 | C-095 | Completude de 𝒫₂ para n≤8: verificação exaustiva de 12.346 grafos, 76.208.835 pares, colisões=0 (OEIS A000088 ✓) | ✅ | `proof_phase1_n8.py`, `proof_phase1_exhaustive.py`, `TEOREMA_COMPLETUDE.md` §3 | 30/mai |
 | C-096 | FWL supera barreira 1-WL: distingue Rook L₂(4) de Shrikhande SRG(16,6,2,2) com egonet-5 e egonet-8 | ✅ | `test_srg.py`, `TEOREMA_COMPLETUDE.md` §8 | 30/mai |
-| C-097 | Equivalência algébrica 𝒫_k ≡ f(A, A²,…, Aᵏ) + barreira espectral irremovível para SRGs cospectrais | ✅ | `algebraic_hierarchy.py`, `TEOREMA_COMPLETUDE.md` §6,§8 | 30/mai |
+| C-097 | Equivalência algébrica 𝒫_k ≡ f(A, A²,…, Aᵏ) | ✅ | `TEOREMA_COMPLETUDE.md` §6 (Teorema 2, Equivalência com A²) e §7 (Teorema 3, Hierarquia de Completude). **Dividido em 21/ago pelo achado 1 de `RC-C-097`.** A linha anterior empacotava dois enunciados sob um `+` — esta equivalência e a barreira espectral — e um único status não decide dois enunciados. A barreira saiu para **C-112**. ⚠️ `algebraic_hierarchy.py`, citado aqui desde maio, **não existe neste repositório** (medido por `AUD-REGISTRY-79` §3, reconferido em 21/ago: zero ocorrências fora de arquivos `.md` que o citam) | 30/mai |
+| C-112 | **Barreira espectral (no_go):** grafos fortemente regulares cospectrais com os mesmos parâmetros (n, r, λ, μ) não são distinguidos por nenhum nível 𝒫_k da hierarquia algébrica | ✅ | `TEOREMA_COMPLETUDE.md` §8 (Teorema 4, Limite Fundamental), com prova encerrada em ∎ e verificação Shrikhande vs L(K₄), ambos SRG(16,6,2,2): colisão persistente em 𝒫_k para k=1..8. **Nasce em 21/ago da divisão de `C-097` pedida pelo achado 1 de `RC-C-097`; depende_de C-097.** O passo 1 do menor conserto foi executado nesta rodada e a barreira é **resultado próprio, não corolário**: está rotulada Teorema 4 num documento que reserva "Corolário" para §5 (Corolários 1–3); a prova acrescenta um ingrediente ausente da equivalência — o fechamento em dimensão 3 da álgebra span{I, A, J−I−A} do SRG; e carrega hipótese própria e mais estreita. ⚠️ **Escopo corrigido na divisão:** `C-097` afirmava a barreira para cospectrais **em geral**, e a prova de §8 estabelece só para SRGs cospectrais **de mesmos parâmetros** — medido por `research/entregas/T-011-c-097.md`. Rigor a atribuir por quem migrar: afirmação de impossibilidade só chega a R3+ com prova ou varredura exaustiva do espaço, e o par Shrikhande/L(K₄) é uma amostra. `C-096` registra que o FWL com egonets **supera** esta barreira, e §8 explica por quê (egonets carregam informação não-polinomial em A): não há tensão entre C-096 e C-112 | 30/mai |
 | C-098 | 𝒫₃ completo para n≤10: 12.005.168 grafos (OEIS A000088 ✓), colisões=0, 2.56h | ✅ | `find_cubic_threshold.py`, `verify_fast.py`, `TEOREMA_COMPLETUDE.md` §7 | 30/mai |
 | C-099 | Limiar n*₃=11: 𝒫₃ falha em 16 pares cospectrais (todos resolvidos por 𝒫₄); 1.018.997.864 grafos verificados em 84min | ✅ | geng + `verify_fast.py` (C nativo), `TEOREMA_COMPLETUDE.md` §7 | 30/mai |
 
@@ -175,7 +176,7 @@ bundle_id: bundle:8eab4164-596a-4d39-8844-25187edf9822
 | C-040 | θ_Riemann(ψ-x) ≈ 0.503 (M₂, 5 décadas) | ✅ | `termometro_m2.cpp` | mai |
 | C-041 | Nicolas: 0 violações em 50.8M primos | ✅ | `frente_a_nicolas.cpp` | mai |
 | C-042 | 100K zeros Odlyzko reconstrução espectral | ✅ | `formula_650_zeros.cpp` | mai |
-| C-043 | R_crivo = -0.034 (assinatura GUE) | ✅ | `auditoria_r_crivo.cpp` | mai |
+| C-043 | R_crivo(x) < 0 em todo x medido em [10⁹, 10¹⁸], crescendo monotonicamente em direção a zero; a extrapolação `L + a/ln(x)` sobre os 9 pontos com x ≥ 10¹⁰ dá **L = -0,0289** (RMSE 6,5e-4), **condicionada** à exclusão declarada de x = 10⁹ (assinatura GUE) | ✅ | `auditoria_r_crivo.cpp` (autocontido: sem argumentos, entradas fixas no fonte; compilar e executar é o comando). **Número corrigido em 21/ago por `RC-C-043`, correção parcial: cai o valor, não o sinal.** O `-0.034` anterior era o limite do ajuste de 10 pontos (`+0,034148`, RMSE 0,0195) com o sinal invertido, e nenhum dos 10 pontos medidos vale -0,034 (o mais próximo é -0,048). O ajuste de 9 pontos tem RMSE 30× melhor; o de 8 pontos (controle) dá -0,027486. **Rigor sustentado: R2** — um único conjunto de 10 pontos, uma configuração, sem método independente. `RC-C-043` achado 3 (`maior`) continua aberto e não é fechado aqui: a exclusão de x = 10⁹ decide o sinal e não foi declarada como critério prévio; separar "converge para -0,029" de "cresce devagar sem limite" exige pontos em x ≥ 10¹⁹, que é medição nova. A linha de conclusão do próprio `auditoria_r_crivo.cpp` ("AMBOS contradizem") está errada e é `OP-015` | mai |
 | C-044 | 4 Leis Termodinâmicas Primorial | ✅ | Framework completo; **4ª lei corrigida H·T~(ln ln X)²** (era ³) — retratação parcial R-12 | mai |
 | C-045 | 6 equivalências RH validadas sem violações | ✅ | Compilação de testes | mai |
 | C-046 | ~~CLT → |π-li| bounded → RH~~ | ❌ R-03 | π-li dominado por zeros | mai |
@@ -884,14 +885,31 @@ Cadeia linear:
 executando | resultado_entregue | em_revisao | em_conformidade | concluida | falhou |
 cancelada`
 
-Fora da cadeia linear, como saída lateral de qualquer estado de trabalho: `bloqueada`.
+Fora da cadeia linear, como saídas laterais de estados de trabalho: `bloqueada` e
+`devolvida`.
 
 - `em_revisao` é o parecer de **mérito**, do `revisor-critico`. Vai direto a `falhou` quando
   o mérito é reprovado: não há por que conferir o rito de uma entrega cuja conclusão não se
   sustenta.
 - `em_conformidade` é o parecer de mérito **fechado**, esperando o atestado de **rito**. É o
   estado que materializa a independência dos dois eixos, e é onde o terceiro ator entra:
-  quem deu o parecer não atesta a conformidade.
+  quem deu o parecer não atesta a conformidade. **Dar o parecer são os dois degraus:** abrir
+  `em_revisao` começa, e fechar `em_revisao → em_conformidade` afirma que o mérito está
+  julgado — os dois atos excluem do rito, mesmo quando são de atores diferentes (`OP-219`,
+  medido em `T-069`).
+- `devolvida` é a entrega que o `revisor-integrador` recusou por **defeito formal**: o núcleo
+  está intacto, e o que falta é conserto de forma. Sai só de `em_conformidade`, e entrar exige
+  motivo — é a única coisa escrita que nomeia **qual** defeito fez a entrega voltar. Sair é
+  para `reivindicada` (o conserto, que é trabalho de **executor** e não de revisor),
+  `bloqueada` ou `cancelada`. Reentregar depois do conserto compara o digest da `outbox/`
+  gravado no evento da devolução e **recusa se nada mudou**: a devolução se desfaz por
+  conserto, nunca por transição.
+
+  Até `T-070` a devolução apontava para `resultado_entregue`, e isso punha a tarefa, no
+  instante seguinte, no estado que o despertar serve ao `revisor-critico` — a fila reoferecia
+  **julgamento** de uma entrega que ninguém tinha consertado. Medido em `T-040`, `T-045`,
+  `T-050`, `T-056` e `T-062`: cinco tarefas paradas com o conserto sem dono (`OP-111`,
+  `OP-155`, `OP-169`).
 - `bloqueada` é a tarefa que bateu num limite real — corpus acima do teto, entrada
   inexistente, autoridade que o papel não tem. Sai da fila de execução e passa a esperar
   quem pode decompô-la. Entrar exige `--oportunidade OP-NNN`: sem ela a medição morre dentro
@@ -1364,7 +1382,10 @@ prioridade ausente vale o padrão, nem na frente nem no fim.
 Fluxo normal:
 
 `criada → contexto_pendente → montando_contexto → contexto_pronto → reivindicada →
-executando → resultado_entregue → em_revisao → concluida|falhou|cancelada`
+executando → resultado_entregue → em_revisao → em_conformidade → concluida|falhou|cancelada`
+
+Duas saídas laterais, fora da cadeia: `bloqueada` (limite real, exige `--oportunidade`) e
+`devolvida` (defeito formal, só de `em_conformidade`, volta à execução por `reivindicada`).
 
 De qualquer estado não terminal, `cancelada` é permitido. Estados terminais não
 admitem transição. Toda transição é causada por `operacao.evento`; `tarefa.md` é uma
@@ -1377,7 +1398,9 @@ projeção e nunca a autoridade da sequência.
 - `executando`: exige o token da lease reivindicada.
 - `resultado_entregue`: exige o mesmo token e todos os outputs da allowlist; então
   libera a lease.
-- `em_revisao`: exige entrega fechada; executor não pode alterá-la.
+- `devolvida`: exige motivo nomeando o defeito formal, e grava o digest da `outbox/`.
+- `em_revisao`: exige entrega fechada; executor não pode alterá-la, e quem devolveu por
+  defeito formal não pode julgá-la.
 - `concluida`: exige decisão idempotente do revisor-integrador.
 - `falhou`: exige classe, motivo e evidência operacional; não refuta hipótese.
 
@@ -1479,6 +1502,16 @@ executando → resultado_entregue → em_revisao → em_conformidade → conclui
 
 `em_revisao` também vai direto a `falhou`: mérito reprovado encerra na hora, e não há por que
 conferir o rito de uma entrega cuja conclusão não se sustenta.
+
+**Desvio de defeito formal** (`return_for_formal_fix` do `revisor-integrador`): o núcleo da
+entrega está intacto e falta conserto de forma. A rota é
+
+`em_conformidade → devolvida → reivindicada → executando → resultado_entregue → em_revisao …`
+
+e o ponto dela é que `devolvida` é servida ao **executor**: consertar defeito formal é
+trabalho de quem entrega, não de quem julga. A reentrega compara o digest da `outbox/`
+gravado no evento da devolução e recusa se nenhum byte mudou — a devolução se desfaz por
+conserto, nunca por transição.
 
 **Quatro atores distintos, e cada exclusão tem razão própria.** Quem montou o contexto não
 executa dentro dele — escolher as próprias fontes e depois medir nelas é escolher a prova
@@ -1727,7 +1760,7 @@ tipo_documento: governanca.papel
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 criado_em: 2026-08-04
-atualizado_em: 2026-08-14
+atualizado_em: 2026-08-20
 ---
 
 # Papeis da Nova Arquitetura
@@ -1885,7 +1918,7 @@ Artefatos classificados na `outbox/` e entrega ao `revisor-integrador`.
 
 - integrar, promover ou anexar transicao canonica;
 - reescrever a entrega ou propor a tese substituta;
-- revisar entrega que produziu ou bundle que montou;
+- revisar entrega que produziu (ter montado o bundle nao impede: ver secao 9);
 - exigir experimento novo como condicao de parecer;
 - reinterpretar criterio depois de ver o resultado.
 
@@ -1941,8 +1974,11 @@ retratacao passam pela barra de `AGENTS.md` §2.5, que vale inclusive para ele.
 
 Nenhum papel pula uma etapa por conveniencia.
 
-Um mesmo agente nunca ocupa dois papeis na **mesma** tarefa. Em tarefas diferentes, pode.
-A separacao que importa e por entrega, nao por identidade.
+Um mesmo agente nunca ocupa na mesma tarefa dois papeis que o codigo exclua — e a lista
+exata deles esta logo abaixo, em "As exclusoes que o codigo impoe". Montar contexto nao e
+julgar entrega: montador x critico e montador x integrador ficam de fora dessa lista por
+decisao declarada, registrada tres paragrafos adiante. Em tarefas diferentes, qualquer
+combinacao pode. A separacao que importa e por entrega, nao por identidade.
 
 **Os tres primeiros nao entram na cadeia de julgamento, e por isso nao aparecem depois.**
 Curador, diretor e planejador decidem **o que perseguir**; nenhum deles julga, classifica ou
@@ -2628,7 +2664,7 @@ tipo_documento: governanca.papel
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 criado_em: 2026-08-10
-atualizado_em: 2026-08-18
+atualizado_em: 2026-08-20
 ---
 
 # Papel: revisor-critico
@@ -2781,10 +2817,23 @@ invalida tudo, em parte, ou nada.
 
 - integrar, promover ou anexar transição canônica;
 - reescrever a entrega ou propor a tese substituta — quem propõe deixou de ser crítico;
-- revisar entrega que produziu ou bundle que montou;
+- revisar entrega que produziu;
 - exigir experimento novo como condição de parecer: isso vira oportunidade, não bloqueio;
 - transformar discordância de gosto em achado bloqueante;
 - reinterpretar critério depois de ver o resultado.
+
+**Ter montado o bundle não te impede de criticar, e isso é decisão declarada, não lacuna.**
+Até 2026-08-20 esta lista dizia *"entrega que produziu ou bundle que montou"*, sem
+qualificação e sozinha: `PAPEIS.md` §9 e `protocolos/ciclo-tarefa.md` registram, com a razão
+escrita, que montador × crítico e montador × integrador **não** são exigidas — exigi-las num
+quadro pequeno de atores deixa tarefa sem ninguém que possa movê-la —, `DESPERTAR.md` §1 diz
+o mesmo desde `OP-072`, e `exigirSeparacao` (`research/ferramentas/tarefas.js`) nunca as
+implementou. O que continua barrado **sem exceção** é julgar o mérito do que você mesmo
+entregou; essa o código impõe, e é a que protege o parecer.
+
+Custou duas rodadas medidas antes de ser escrito, e nas duas o agente leu esta lista, concluiu
+que não tinha autoridade e devolveu a rodada sem trabalho: `T-042` (origem de `OP-125`) e
+`T-045` em 2026-08-20, esta com a tarefa já executada e esperando só o parecer.
 
 ## 11. Segundo alvo: o fluxo
 
@@ -3107,7 +3156,7 @@ recuperar o que se perdeu.
 
 | Entidade | Origem atual | Destino | Fase | Origem legada | Hash legado | Atualizado em |
 |---|---|---|---|---|---|---|
-| SRC-BRAIN-REGISTRY | obsidian | | legado | legacy/brain/REGISTRY.md | 6b62cde389b477e9d6bc0cd569b258fadef887d410c8e74287f275d179606003 | 2026-08-04T00:00:00-03:00 |
+| SRC-BRAIN-REGISTRY | obsidian | | legado | legacy/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-04T00:00:00-03:00 |
 | SRC-BRAIN-STATE | obsidian | | legado | legacy/brain/.research/STATE.md | 1abcb23d25b020939d75ddcf6ea497a8451f168bea10069d5873b6b5168127ab | 2026-08-04T00:00:00-03:00 |
 | SRC-BRAIN-RETRACTIONS | obsidian | | legado | legacy/brain/.research/RETRACTIONS.md | 662e222bdca8dd60c6e7493c003e7a18c0b2a4b24e7710212c0568f8ecda902d | 2026-08-04T00:00:00-03:00 |
 | SRC-BRAIN-ROADMAP | obsidian | | legado | legacy/brain/ROADMAP.md | bd7f1a0a6b8a38e0fd5e0fa797930a054febcb3cfee695a7c3edd0987cb8aa52 | 2026-08-04T00:00:00-03:00 |
@@ -3151,89 +3200,89 @@ recuperar o que se perdeu.
 | MER-P-003 | obsidian | research/linhagens/mer/MER-P-003.md | validada | legacy/labs/mertens_oscilacao_segunda_ordem/pesquisa/propostas/P-003-erro-de-contagem-carrega-a-oscilacao.md | 9b123c3c1537fdd76eb8a3597cdb8abbb2f4c3590f735b0a45c80e6e144ea81b | 2026-08-10T00:00:00-03:00 |
 | MER-P-004 | obsidian | research/linhagens/mer/MER-P-004.md | validada | legacy/labs/mertens_oscilacao_segunda_ordem/pesquisa/propostas/P-004-erro-de-contagem-aninhado.md | 196f8c94b070f4748ba209ec9640070b2c040d5da47b552ea010635c14b90500 | 2026-08-10T00:00:00-03:00 |
 | MER-VEREDITO-P-004-2026-07-26T01-12-03-054Z | obsidian | research/linhagens/mer/MER-veredito-p-004-2026-07-26t01-12-03-054z.md | validada | legacy/labs/mertens_oscilacao_segunda_ordem/pesquisa/vereditos/veredito-P-004-2026-07-26T01-12-03-054Z.md | 1db2b43f0688eab7bb3213a9549bca3cd6e042d3146704f24064cd160678f562 | 2026-08-10T00:00:00-03:00 |
-| C-106 | obsidian | research/evidencias/brain/C-106/evidencia.md | preparada | legacy/brain/REGISTRY.md | 6b62cde389b477e9d6bc0cd569b258fadef887d410c8e74287f275d179606003 | 2026-08-11T02:37:16.612Z |
-| C-001 | obsidian | research/evidencias/brain/C-001/evidencia.md | preparada | legacy/brain/REGISTRY.md | 6b62cde389b477e9d6bc0cd569b258fadef887d410c8e74287f275d179606003 | 2026-08-11T02:37:53.032Z |
-| C-002 | obsidian | research/evidencias/brain/C-002/evidencia.md | preparada | legacy/brain/REGISTRY.md | 6b62cde389b477e9d6bc0cd569b258fadef887d410c8e74287f275d179606003 | 2026-08-11T02:37:53.167Z |
-| C-003 | obsidian | research/evidencias/brain/C-003/evidencia.md | preparada | legacy/brain/REGISTRY.md | 6b62cde389b477e9d6bc0cd569b258fadef887d410c8e74287f275d179606003 | 2026-08-11T02:37:53.314Z |
-| C-004 | obsidian | research/evidencias/brain/C-004/evidencia.md | preparada | legacy/brain/REGISTRY.md | 6b62cde389b477e9d6bc0cd569b258fadef887d410c8e74287f275d179606003 | 2026-08-11T02:37:53.459Z |
-| C-010 | obsidian | research/evidencias/brain/C-010/evidencia.md | preparada | legacy/brain/REGISTRY.md | 6b62cde389b477e9d6bc0cd569b258fadef887d410c8e74287f275d179606003 | 2026-08-11T02:37:53.567Z |
-| C-011 | obsidian | research/evidencias/brain/C-011/evidencia.md | preparada | legacy/brain/REGISTRY.md | 6b62cde389b477e9d6bc0cd569b258fadef887d410c8e74287f275d179606003 | 2026-08-11T02:37:53.711Z |
-| C-014 | obsidian | research/evidencias/brain/C-014/evidencia.md | preparada | legacy/brain/REGISTRY.md | 6b62cde389b477e9d6bc0cd569b258fadef887d410c8e74287f275d179606003 | 2026-08-11T02:37:53.872Z |
-| C-015 | obsidian | research/evidencias/brain/C-015/evidencia.md | preparada | legacy/brain/REGISTRY.md | 6b62cde389b477e9d6bc0cd569b258fadef887d410c8e74287f275d179606003 | 2026-08-11T02:37:54.000Z |
-| C-016 | obsidian | research/evidencias/brain/C-016/evidencia.md | preparada | legacy/brain/REGISTRY.md | 6b62cde389b477e9d6bc0cd569b258fadef887d410c8e74287f275d179606003 | 2026-08-11T02:37:54.143Z |
-| C-017 | obsidian | research/evidencias/brain/C-017/evidencia.md | preparada | legacy/brain/REGISTRY.md | 6b62cde389b477e9d6bc0cd569b258fadef887d410c8e74287f275d179606003 | 2026-08-11T02:37:54.297Z |
-| C-018 | obsidian | research/evidencias/brain/C-018/evidencia.md | preparada | legacy/brain/REGISTRY.md | 6b62cde389b477e9d6bc0cd569b258fadef887d410c8e74287f275d179606003 | 2026-08-11T02:37:54.454Z |
-| C-019 | obsidian | research/evidencias/brain/C-019/evidencia.md | preparada | legacy/brain/REGISTRY.md | 6b62cde389b477e9d6bc0cd569b258fadef887d410c8e74287f275d179606003 | 2026-08-11T02:37:54.606Z |
-| C-107 | obsidian | research/evidencias/brain/C-107/evidencia.md | preparada | legacy/brain/REGISTRY.md | 6b62cde389b477e9d6bc0cd569b258fadef887d410c8e74287f275d179606003 | 2026-08-11T02:37:54.753Z |
-| C-108 | obsidian | research/evidencias/brain/C-108/evidencia.md | preparada | legacy/brain/REGISTRY.md | 6b62cde389b477e9d6bc0cd569b258fadef887d410c8e74287f275d179606003 | 2026-08-11T02:37:54.861Z |
-| C-021 | obsidian | research/evidencias/brain/C-021/evidencia.md | preparada | legacy/brain/REGISTRY.md | 6b62cde389b477e9d6bc0cd569b258fadef887d410c8e74287f275d179606003 | 2026-08-11T02:37:54.969Z |
-| C-074 | obsidian | research/evidencias/brain/C-074/evidencia.md | preparada | legacy/brain/REGISTRY.md | 6b62cde389b477e9d6bc0cd569b258fadef887d410c8e74287f275d179606003 | 2026-08-11T02:37:55.107Z |
-| C-075 | obsidian | research/evidencias/brain/C-075/evidencia.md | preparada | legacy/brain/REGISTRY.md | 6b62cde389b477e9d6bc0cd569b258fadef887d410c8e74287f275d179606003 | 2026-08-11T02:37:55.247Z |
-| C-076 | obsidian | research/evidencias/brain/C-076/evidencia.md | preparada | legacy/brain/REGISTRY.md | 6b62cde389b477e9d6bc0cd569b258fadef887d410c8e74287f275d179606003 | 2026-08-11T02:37:55.369Z |
-| C-077 | obsidian | research/evidencias/brain/C-077/evidencia.md | preparada | legacy/brain/REGISTRY.md | 6b62cde389b477e9d6bc0cd569b258fadef887d410c8e74287f275d179606003 | 2026-08-11T02:37:55.512Z |
-| C-078 | obsidian | research/evidencias/brain/C-078/evidencia.md | preparada | legacy/brain/REGISTRY.md | 6b62cde389b477e9d6bc0cd569b258fadef887d410c8e74287f275d179606003 | 2026-08-11T02:37:55.650Z |
-| C-079 | obsidian | research/evidencias/brain/C-079/evidencia.md | preparada | legacy/brain/REGISTRY.md | 6b62cde389b477e9d6bc0cd569b258fadef887d410c8e74287f275d179606003 | 2026-08-11T02:37:55.796Z |
-| C-080 | obsidian | research/evidencias/brain/C-080/evidencia.md | preparada | legacy/brain/REGISTRY.md | 6b62cde389b477e9d6bc0cd569b258fadef887d410c8e74287f275d179606003 | 2026-08-11T02:37:55.914Z |
-| C-081 | obsidian | research/evidencias/brain/C-081/evidencia.md | preparada | legacy/brain/REGISTRY.md | 6b62cde389b477e9d6bc0cd569b258fadef887d410c8e74287f275d179606003 | 2026-08-11T03:11:21.361Z |
-| C-082 | obsidian | research/evidencias/brain/C-082/evidencia.md | preparada | legacy/brain/REGISTRY.md | 6b62cde389b477e9d6bc0cd569b258fadef887d410c8e74287f275d179606003 | 2026-08-11T03:11:21.517Z |
-| C-084 | obsidian | research/evidencias/brain/C-084/evidencia.md | preparada | legacy/brain/REGISTRY.md | 6b62cde389b477e9d6bc0cd569b258fadef887d410c8e74287f275d179606003 | 2026-08-11T03:11:21.660Z |
-| C-085 | obsidian | research/evidencias/brain/C-085/evidencia.md | preparada | legacy/brain/REGISTRY.md | 6b62cde389b477e9d6bc0cd569b258fadef887d410c8e74287f275d179606003 | 2026-08-11T03:11:21.873Z |
-| C-086 | obsidian | research/evidencias/brain/C-086/evidencia.md | preparada | legacy/brain/REGISTRY.md | 6b62cde389b477e9d6bc0cd569b258fadef887d410c8e74287f275d179606003 | 2026-08-11T03:11:22.009Z |
-| C-087 | obsidian | research/evidencias/brain/C-087/evidencia.md | preparada | legacy/brain/REGISTRY.md | 6b62cde389b477e9d6bc0cd569b258fadef887d410c8e74287f275d179606003 | 2026-08-11T03:11:22.138Z |
-| C-088 | obsidian | research/evidencias/brain/C-088/evidencia.md | preparada | legacy/brain/REGISTRY.md | 6b62cde389b477e9d6bc0cd569b258fadef887d410c8e74287f275d179606003 | 2026-08-11T03:11:22.261Z |
-| C-089 | obsidian | research/evidencias/brain/C-089/evidencia.md | preparada | legacy/brain/REGISTRY.md | 6b62cde389b477e9d6bc0cd569b258fadef887d410c8e74287f275d179606003 | 2026-08-11T03:11:22.357Z |
-| C-095 | obsidian | research/evidencias/brain/C-095/evidencia.md | preparada | legacy/brain/REGISTRY.md | 6b62cde389b477e9d6bc0cd569b258fadef887d410c8e74287f275d179606003 | 2026-08-11T03:11:22.475Z |
-| C-096 | obsidian | research/evidencias/brain/C-096/evidencia.md | preparada | legacy/brain/REGISTRY.md | 6b62cde389b477e9d6bc0cd569b258fadef887d410c8e74287f275d179606003 | 2026-08-11T03:11:22.588Z |
-| C-097 | obsidian | research/evidencias/brain/C-097/evidencia.md | preparada | legacy/brain/REGISTRY.md | 6b62cde389b477e9d6bc0cd569b258fadef887d410c8e74287f275d179606003 | 2026-08-11T03:11:22.706Z |
-| C-098 | obsidian | research/evidencias/brain/C-098/evidencia.md | preparada | legacy/brain/REGISTRY.md | 6b62cde389b477e9d6bc0cd569b258fadef887d410c8e74287f275d179606003 | 2026-08-11T03:11:22.833Z |
-| C-099 | obsidian | research/evidencias/brain/C-099/evidencia.md | preparada | legacy/brain/REGISTRY.md | 6b62cde389b477e9d6bc0cd569b258fadef887d410c8e74287f275d179606003 | 2026-08-11T03:11:22.958Z |
-| C-030 | obsidian | research/evidencias/brain/C-030/evidencia.md | preparada | legacy/brain/REGISTRY.md | 6b62cde389b477e9d6bc0cd569b258fadef887d410c8e74287f275d179606003 | 2026-08-11T03:11:23.062Z |
-| C-031 | obsidian | research/evidencias/brain/C-031/evidencia.md | preparada | legacy/brain/REGISTRY.md | 6b62cde389b477e9d6bc0cd569b258fadef887d410c8e74287f275d179606003 | 2026-08-11T03:11:23.178Z |
-| C-032 | obsidian | research/evidencias/brain/C-032/evidencia.md | preparada | legacy/brain/REGISTRY.md | 6b62cde389b477e9d6bc0cd569b258fadef887d410c8e74287f275d179606003 | 2026-08-11T03:11:23.311Z |
-| C-033 | obsidian | research/evidencias/brain/C-033/evidencia.md | preparada | legacy/brain/REGISTRY.md | 6b62cde389b477e9d6bc0cd569b258fadef887d410c8e74287f275d179606003 | 2026-08-11T03:11:23.473Z |
-| C-034 | obsidian | research/evidencias/brain/C-034/evidencia.md | preparada | legacy/brain/REGISTRY.md | 6b62cde389b477e9d6bc0cd569b258fadef887d410c8e74287f275d179606003 | 2026-08-11T03:11:23.628Z |
-| C-109 | obsidian | research/evidencias/brain/C-109/evidencia.md | preparada | legacy/brain/REGISTRY.md | 6b62cde389b477e9d6bc0cd569b258fadef887d410c8e74287f275d179606003 | 2026-08-11T03:11:23.767Z |
-| C-110 | obsidian | research/evidencias/brain/C-110/evidencia.md | preparada | legacy/brain/REGISTRY.md | 6b62cde389b477e9d6bc0cd569b258fadef887d410c8e74287f275d179606003 | 2026-08-11T03:11:23.906Z |
-| C-111 | obsidian | research/evidencias/brain/C-111/evidencia.md | preparada | legacy/brain/REGISTRY.md | 6b62cde389b477e9d6bc0cd569b258fadef887d410c8e74287f275d179606003 | 2026-08-11T03:11:24.051Z |
-| C-040 | obsidian | research/evidencias/brain/C-040/evidencia.md | preparada | legacy/brain/REGISTRY.md | 6b62cde389b477e9d6bc0cd569b258fadef887d410c8e74287f275d179606003 | 2026-08-11T03:11:24.188Z |
-| C-041 | obsidian | research/evidencias/brain/C-041/evidencia.md | preparada | legacy/brain/REGISTRY.md | 6b62cde389b477e9d6bc0cd569b258fadef887d410c8e74287f275d179606003 | 2026-08-11T03:11:24.317Z |
-| C-042 | obsidian | research/evidencias/brain/C-042/evidencia.md | preparada | legacy/brain/REGISTRY.md | 6b62cde389b477e9d6bc0cd569b258fadef887d410c8e74287f275d179606003 | 2026-08-11T03:11:24.430Z |
-| C-045 | obsidian | research/evidencias/brain/C-045/evidencia.md | preparada | legacy/brain/REGISTRY.md | 6b62cde389b477e9d6bc0cd569b258fadef887d410c8e74287f275d179606003 | 2026-08-11T14:41:49.160Z |
-| C-046 | obsidian | research/evidencias/brain/C-046/evidencia.md | preparada | legacy/brain/REGISTRY.md | 6b62cde389b477e9d6bc0cd569b258fadef887d410c8e74287f275d179606003 | 2026-08-11T14:41:49.407Z |
-| C-050 | obsidian | research/evidencias/brain/C-050/evidencia.md | preparada | legacy/brain/REGISTRY.md | 6b62cde389b477e9d6bc0cd569b258fadef887d410c8e74287f275d179606003 | 2026-08-11T14:41:49.592Z |
-| C-051 | obsidian | research/evidencias/brain/C-051/evidencia.md | preparada | legacy/brain/REGISTRY.md | 6b62cde389b477e9d6bc0cd569b258fadef887d410c8e74287f275d179606003 | 2026-08-11T14:41:49.768Z |
-| C-060 | obsidian | research/evidencias/brain/C-060/evidencia.md | preparada | legacy/brain/REGISTRY.md | 6b62cde389b477e9d6bc0cd569b258fadef887d410c8e74287f275d179606003 | 2026-08-11T14:41:49.892Z |
-| C-061 | obsidian | research/evidencias/brain/C-061/evidencia.md | preparada | legacy/brain/REGISTRY.md | 6b62cde389b477e9d6bc0cd569b258fadef887d410c8e74287f275d179606003 | 2026-08-11T14:41:50.041Z |
-| C-062 | obsidian | research/evidencias/brain/C-062/evidencia.md | preparada | legacy/brain/REGISTRY.md | 6b62cde389b477e9d6bc0cd569b258fadef887d410c8e74287f275d179606003 | 2026-08-11T14:41:50.174Z |
-| C-063 | obsidian | research/evidencias/brain/C-063/evidencia.md | preparada | legacy/brain/REGISTRY.md | 6b62cde389b477e9d6bc0cd569b258fadef887d410c8e74287f275d179606003 | 2026-08-11T14:41:50.310Z |
-| C-064 | obsidian | research/evidencias/brain/C-064/evidencia.md | preparada | legacy/brain/REGISTRY.md | 6b62cde389b477e9d6bc0cd569b258fadef887d410c8e74287f275d179606003 | 2026-08-11T14:41:50.450Z |
-| C-065 | obsidian | research/evidencias/brain/C-065/evidencia.md | preparada | legacy/brain/REGISTRY.md | 6b62cde389b477e9d6bc0cd569b258fadef887d410c8e74287f275d179606003 | 2026-08-11T14:41:50.590Z |
-| C-066 | obsidian | research/evidencias/brain/C-066/evidencia.md | preparada | legacy/brain/REGISTRY.md | 6b62cde389b477e9d6bc0cd569b258fadef887d410c8e74287f275d179606003 | 2026-08-11T14:41:50.737Z |
-| C-067 | obsidian | research/evidencias/brain/C-067/evidencia.md | preparada | legacy/brain/REGISTRY.md | 6b62cde389b477e9d6bc0cd569b258fadef887d410c8e74287f275d179606003 | 2026-08-11T14:41:50.879Z |
-| C-068 | obsidian | research/evidencias/brain/C-068/evidencia.md | preparada | legacy/brain/REGISTRY.md | 6b62cde389b477e9d6bc0cd569b258fadef887d410c8e74287f275d179606003 | 2026-08-11T14:41:51.025Z |
-| C-069 | obsidian | research/evidencias/brain/C-069/evidencia.md | preparada | legacy/brain/REGISTRY.md | 6b62cde389b477e9d6bc0cd569b258fadef887d410c8e74287f275d179606003 | 2026-08-11T14:41:51.163Z |
-| C-070 | obsidian | research/evidencias/brain/C-070/evidencia.md | preparada | legacy/brain/REGISTRY.md | 6b62cde389b477e9d6bc0cd569b258fadef887d410c8e74287f275d179606003 | 2026-08-11T14:41:51.328Z |
-| C-071 | obsidian | research/evidencias/brain/C-071/evidencia.md | preparada | legacy/brain/REGISTRY.md | 6b62cde389b477e9d6bc0cd569b258fadef887d410c8e74287f275d179606003 | 2026-08-11T14:41:51.457Z |
-| C-072 | obsidian | research/evidencias/brain/C-072/evidencia.md | preparada | legacy/brain/REGISTRY.md | 6b62cde389b477e9d6bc0cd569b258fadef887d410c8e74287f275d179606003 | 2026-08-11T14:41:51.597Z |
-| C-073 | obsidian | research/evidencias/brain/C-073/evidencia.md | preparada | legacy/brain/REGISTRY.md | 6b62cde389b477e9d6bc0cd569b258fadef887d410c8e74287f275d179606003 | 2026-08-11T14:41:51.742Z |
-| C-090 | obsidian | research/evidencias/brain/C-090/evidencia.md | preparada | legacy/brain/REGISTRY.md | 6b62cde389b477e9d6bc0cd569b258fadef887d410c8e74287f275d179606003 | 2026-08-11T14:41:51.897Z |
-| C-091 | obsidian | research/evidencias/brain/C-091/evidencia.md | preparada | legacy/brain/REGISTRY.md | 6b62cde389b477e9d6bc0cd569b258fadef887d410c8e74287f275d179606003 | 2026-08-11T14:41:52.042Z |
-| C-100 | obsidian | research/evidencias/brain/C-100/evidencia.md | preparada | legacy/brain/REGISTRY.md | 6b62cde389b477e9d6bc0cd569b258fadef887d410c8e74287f275d179606003 | 2026-08-11T14:41:52.187Z |
-| C-101 | obsidian | research/evidencias/brain/C-101/evidencia.md | preparada | legacy/brain/REGISTRY.md | 6b62cde389b477e9d6bc0cd569b258fadef887d410c8e74287f275d179606003 | 2026-08-11T14:41:52.331Z |
-| C-105 | obsidian | research/evidencias/brain/C-105/evidencia.md | preparada | legacy/brain/REGISTRY.md | 6b62cde389b477e9d6bc0cd569b258fadef887d410c8e74287f275d179606003 | 2026-08-11T14:41:52.476Z |
-| R-01 | obsidian | research/evidencias/brain/R-01/retratacao.md | preparada | legacy/brain/REGISTRY.md | 6b62cde389b477e9d6bc0cd569b258fadef887d410c8e74287f275d179606003 | 2026-08-11T22:05:24.112Z |
-| R-02 | obsidian | research/evidencias/brain/R-02/retratacao.md | preparada | legacy/brain/REGISTRY.md | 6b62cde389b477e9d6bc0cd569b258fadef887d410c8e74287f275d179606003 | 2026-08-11T22:05:24.241Z |
-| R-03 | obsidian | research/evidencias/brain/R-03/retratacao.md | preparada | legacy/brain/REGISTRY.md | 6b62cde389b477e9d6bc0cd569b258fadef887d410c8e74287f275d179606003 | 2026-08-11T22:05:24.382Z |
-| R-04 | obsidian | research/evidencias/brain/R-04/retratacao.md | preparada | legacy/brain/REGISTRY.md | 6b62cde389b477e9d6bc0cd569b258fadef887d410c8e74287f275d179606003 | 2026-08-11T22:05:24.544Z |
-| R-05 | obsidian | research/evidencias/brain/R-05/retratacao.md | preparada | legacy/brain/REGISTRY.md | 6b62cde389b477e9d6bc0cd569b258fadef887d410c8e74287f275d179606003 | 2026-08-11T22:05:24.689Z |
-| R-06 | obsidian | research/evidencias/brain/R-06/retratacao.md | preparada | legacy/brain/REGISTRY.md | 6b62cde389b477e9d6bc0cd569b258fadef887d410c8e74287f275d179606003 | 2026-08-11T22:05:24.818Z |
-| R-07 | obsidian | research/evidencias/brain/R-07/retratacao.md | preparada | legacy/brain/REGISTRY.md | 6b62cde389b477e9d6bc0cd569b258fadef887d410c8e74287f275d179606003 | 2026-08-11T22:05:24.965Z |
-| R-11 | obsidian | research/evidencias/brain/R-11/retratacao.md | preparada | legacy/brain/REGISTRY.md | 6b62cde389b477e9d6bc0cd569b258fadef887d410c8e74287f275d179606003 | 2026-08-11T22:05:25.115Z |
-| R-08 | obsidian | research/evidencias/brain/R-08/retratacao.md | preparada | legacy/brain/REGISTRY.md | 6b62cde389b477e9d6bc0cd569b258fadef887d410c8e74287f275d179606003 | 2026-08-11T22:05:25.254Z |
-| R-09 | obsidian | research/evidencias/brain/R-09/retratacao.md | preparada | legacy/brain/REGISTRY.md | 6b62cde389b477e9d6bc0cd569b258fadef887d410c8e74287f275d179606003 | 2026-08-11T22:05:25.386Z |
-| R-10 | obsidian | research/evidencias/brain/R-10/retratacao.md | preparada | legacy/brain/REGISTRY.md | 6b62cde389b477e9d6bc0cd569b258fadef887d410c8e74287f275d179606003 | 2026-08-11T22:05:25.495Z |
-| R-12 | obsidian | research/evidencias/brain/R-12/retratacao.md | preparada | legacy/brain/REGISTRY.md | 6b62cde389b477e9d6bc0cd569b258fadef887d410c8e74287f275d179606003 | 2026-08-11T22:05:25.648Z |
-| R-13 | obsidian | research/evidencias/brain/R-13/retratacao.md | preparada | legacy/brain/REGISTRY.md | 6b62cde389b477e9d6bc0cd569b258fadef887d410c8e74287f275d179606003 | 2026-08-11T22:05:25.782Z |
+| C-106 | obsidian | research/evidencias/brain/C-106/evidencia.md | preparada | legacy/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T02:37:16.612Z |
+| C-001 | obsidian | research/evidencias/brain/C-001/evidencia.md | preparada | legacy/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T02:37:53.032Z |
+| C-002 | obsidian | research/evidencias/brain/C-002/evidencia.md | preparada | legacy/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T02:37:53.167Z |
+| C-003 | obsidian | research/evidencias/brain/C-003/evidencia.md | preparada | legacy/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T02:37:53.314Z |
+| C-004 | obsidian | research/evidencias/brain/C-004/evidencia.md | preparada | legacy/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T02:37:53.459Z |
+| C-010 | obsidian | research/evidencias/brain/C-010/evidencia.md | preparada | legacy/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T02:37:53.567Z |
+| C-011 | obsidian | research/evidencias/brain/C-011/evidencia.md | preparada | legacy/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T02:37:53.711Z |
+| C-014 | obsidian | research/evidencias/brain/C-014/evidencia.md | preparada | legacy/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T02:37:53.872Z |
+| C-015 | obsidian | research/evidencias/brain/C-015/evidencia.md | preparada | legacy/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T02:37:54.000Z |
+| C-016 | obsidian | research/evidencias/brain/C-016/evidencia.md | preparada | legacy/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T02:37:54.143Z |
+| C-017 | obsidian | research/evidencias/brain/C-017/evidencia.md | preparada | legacy/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T02:37:54.297Z |
+| C-018 | obsidian | research/evidencias/brain/C-018/evidencia.md | preparada | legacy/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T02:37:54.454Z |
+| C-019 | obsidian | research/evidencias/brain/C-019/evidencia.md | preparada | legacy/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T02:37:54.606Z |
+| C-107 | obsidian | research/evidencias/brain/C-107/evidencia.md | preparada | legacy/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T02:37:54.753Z |
+| C-108 | obsidian | research/evidencias/brain/C-108/evidencia.md | preparada | legacy/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T02:37:54.861Z |
+| C-021 | obsidian | research/evidencias/brain/C-021/evidencia.md | preparada | legacy/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T02:37:54.969Z |
+| C-074 | obsidian | research/evidencias/brain/C-074/evidencia.md | preparada | legacy/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T02:37:55.107Z |
+| C-075 | obsidian | research/evidencias/brain/C-075/evidencia.md | preparada | legacy/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T02:37:55.247Z |
+| C-076 | obsidian | research/evidencias/brain/C-076/evidencia.md | preparada | legacy/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T02:37:55.369Z |
+| C-077 | obsidian | research/evidencias/brain/C-077/evidencia.md | preparada | legacy/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T02:37:55.512Z |
+| C-078 | obsidian | research/evidencias/brain/C-078/evidencia.md | preparada | legacy/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T02:37:55.650Z |
+| C-079 | obsidian | research/evidencias/brain/C-079/evidencia.md | preparada | legacy/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T02:37:55.796Z |
+| C-080 | obsidian | research/evidencias/brain/C-080/evidencia.md | preparada | legacy/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T02:37:55.914Z |
+| C-081 | obsidian | research/evidencias/brain/C-081/evidencia.md | preparada | legacy/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T03:11:21.361Z |
+| C-082 | obsidian | research/evidencias/brain/C-082/evidencia.md | preparada | legacy/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T03:11:21.517Z |
+| C-084 | obsidian | research/evidencias/brain/C-084/evidencia.md | preparada | legacy/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T03:11:21.660Z |
+| C-085 | obsidian | research/evidencias/brain/C-085/evidencia.md | preparada | legacy/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T03:11:21.873Z |
+| C-086 | obsidian | research/evidencias/brain/C-086/evidencia.md | preparada | legacy/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T03:11:22.009Z |
+| C-087 | obsidian | research/evidencias/brain/C-087/evidencia.md | preparada | legacy/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T03:11:22.138Z |
+| C-088 | obsidian | research/evidencias/brain/C-088/evidencia.md | preparada | legacy/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T03:11:22.261Z |
+| C-089 | obsidian | research/evidencias/brain/C-089/evidencia.md | preparada | legacy/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T03:11:22.357Z |
+| C-095 | obsidian | research/evidencias/brain/C-095/evidencia.md | preparada | legacy/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T03:11:22.475Z |
+| C-096 | obsidian | research/evidencias/brain/C-096/evidencia.md | preparada | legacy/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T03:11:22.588Z |
+| C-097 | obsidian | research/evidencias/brain/C-097/evidencia.md | preparada | legacy/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T03:11:22.706Z |
+| C-098 | obsidian | research/evidencias/brain/C-098/evidencia.md | preparada | legacy/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T03:11:22.833Z |
+| C-099 | obsidian | research/evidencias/brain/C-099/evidencia.md | preparada | legacy/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T03:11:22.958Z |
+| C-030 | obsidian | research/evidencias/brain/C-030/evidencia.md | preparada | legacy/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T03:11:23.062Z |
+| C-031 | obsidian | research/evidencias/brain/C-031/evidencia.md | preparada | legacy/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T03:11:23.178Z |
+| C-032 | obsidian | research/evidencias/brain/C-032/evidencia.md | preparada | legacy/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T03:11:23.311Z |
+| C-033 | obsidian | research/evidencias/brain/C-033/evidencia.md | preparada | legacy/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T03:11:23.473Z |
+| C-034 | obsidian | research/evidencias/brain/C-034/evidencia.md | preparada | legacy/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T03:11:23.628Z |
+| C-109 | obsidian | research/evidencias/brain/C-109/evidencia.md | preparada | legacy/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T03:11:23.767Z |
+| C-110 | obsidian | research/evidencias/brain/C-110/evidencia.md | preparada | legacy/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T03:11:23.906Z |
+| C-111 | obsidian | research/evidencias/brain/C-111/evidencia.md | preparada | legacy/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T03:11:24.051Z |
+| C-040 | obsidian | research/evidencias/brain/C-040/evidencia.md | preparada | legacy/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T03:11:24.188Z |
+| C-041 | obsidian | research/evidencias/brain/C-041/evidencia.md | preparada | legacy/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T03:11:24.317Z |
+| C-042 | obsidian | research/evidencias/brain/C-042/evidencia.md | preparada | legacy/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T03:11:24.430Z |
+| C-045 | obsidian | research/evidencias/brain/C-045/evidencia.md | preparada | legacy/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T14:41:49.160Z |
+| C-046 | obsidian | research/evidencias/brain/C-046/evidencia.md | preparada | legacy/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T14:41:49.407Z |
+| C-050 | obsidian | research/evidencias/brain/C-050/evidencia.md | preparada | legacy/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T14:41:49.592Z |
+| C-051 | obsidian | research/evidencias/brain/C-051/evidencia.md | preparada | legacy/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T14:41:49.768Z |
+| C-060 | obsidian | research/evidencias/brain/C-060/evidencia.md | preparada | legacy/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T14:41:49.892Z |
+| C-061 | obsidian | research/evidencias/brain/C-061/evidencia.md | preparada | legacy/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T14:41:50.041Z |
+| C-062 | obsidian | research/evidencias/brain/C-062/evidencia.md | preparada | legacy/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T14:41:50.174Z |
+| C-063 | obsidian | research/evidencias/brain/C-063/evidencia.md | preparada | legacy/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T14:41:50.310Z |
+| C-064 | obsidian | research/evidencias/brain/C-064/evidencia.md | preparada | legacy/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T14:41:50.450Z |
+| C-065 | obsidian | research/evidencias/brain/C-065/evidencia.md | preparada | legacy/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T14:41:50.590Z |
+| C-066 | obsidian | research/evidencias/brain/C-066/evidencia.md | preparada | legacy/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T14:41:50.737Z |
+| C-067 | obsidian | research/evidencias/brain/C-067/evidencia.md | preparada | legacy/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T14:41:50.879Z |
+| C-068 | obsidian | research/evidencias/brain/C-068/evidencia.md | preparada | legacy/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T14:41:51.025Z |
+| C-069 | obsidian | research/evidencias/brain/C-069/evidencia.md | preparada | legacy/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T14:41:51.163Z |
+| C-070 | obsidian | research/evidencias/brain/C-070/evidencia.md | preparada | legacy/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T14:41:51.328Z |
+| C-071 | obsidian | research/evidencias/brain/C-071/evidencia.md | preparada | legacy/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T14:41:51.457Z |
+| C-072 | obsidian | research/evidencias/brain/C-072/evidencia.md | preparada | legacy/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T14:41:51.597Z |
+| C-073 | obsidian | research/evidencias/brain/C-073/evidencia.md | preparada | legacy/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T14:41:51.742Z |
+| C-090 | obsidian | research/evidencias/brain/C-090/evidencia.md | preparada | legacy/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T14:41:51.897Z |
+| C-091 | obsidian | research/evidencias/brain/C-091/evidencia.md | preparada | legacy/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T14:41:52.042Z |
+| C-100 | obsidian | research/evidencias/brain/C-100/evidencia.md | preparada | legacy/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T14:41:52.187Z |
+| C-101 | obsidian | research/evidencias/brain/C-101/evidencia.md | preparada | legacy/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T14:41:52.331Z |
+| C-105 | obsidian | research/evidencias/brain/C-105/evidencia.md | preparada | legacy/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T14:41:52.476Z |
+| R-01 | obsidian | research/evidencias/brain/R-01/retratacao.md | preparada | legacy/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T22:05:24.112Z |
+| R-02 | obsidian | research/evidencias/brain/R-02/retratacao.md | preparada | legacy/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T22:05:24.241Z |
+| R-03 | obsidian | research/evidencias/brain/R-03/retratacao.md | preparada | legacy/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T22:05:24.382Z |
+| R-04 | obsidian | research/evidencias/brain/R-04/retratacao.md | preparada | legacy/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T22:05:24.544Z |
+| R-05 | obsidian | research/evidencias/brain/R-05/retratacao.md | preparada | legacy/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T22:05:24.689Z |
+| R-06 | obsidian | research/evidencias/brain/R-06/retratacao.md | preparada | legacy/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T22:05:24.818Z |
+| R-07 | obsidian | research/evidencias/brain/R-07/retratacao.md | preparada | legacy/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T22:05:24.965Z |
+| R-11 | obsidian | research/evidencias/brain/R-11/retratacao.md | preparada | legacy/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T22:05:25.115Z |
+| R-08 | obsidian | research/evidencias/brain/R-08/retratacao.md | preparada | legacy/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T22:05:25.254Z |
+| R-09 | obsidian | research/evidencias/brain/R-09/retratacao.md | preparada | legacy/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T22:05:25.386Z |
+| R-10 | obsidian | research/evidencias/brain/R-10/retratacao.md | preparada | legacy/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T22:05:25.495Z |
+| R-12 | obsidian | research/evidencias/brain/R-12/retratacao.md | preparada | legacy/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T22:05:25.648Z |
+| R-13 | obsidian | research/evidencias/brain/R-13/retratacao.md | preparada | legacy/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T22:05:25.782Z |
 | PSQ-C-021-ISOMORFISMO-CRIVO-CLIQUE | obsidian | research/linhagens/psq/PSQ-c-021-isomorfismo-crivo-clique.md | validada | legacy/brain/pesquisas/complexidade_np_bacias_crt/C-021_isomorfismo_crivo_clique.md | db298e8951ea1927490a696db362ae51ba6a8d3b576e8135952c1ad69f58d7cf | 2026-08-11T00:00:00-03:00 |
 | PSQ-COMPLEXIDADE-NP-BACIAS-CRT-RESUMO | obsidian | research/linhagens/psq/PSQ-complexidade-np-bacias-crt-resumo.md | validada | legacy/brain/pesquisas/complexidade_np_bacias_crt/RESUMO.md | fe498dd27f33be3caf4e1e4a2efd6d5576e0209423a290dfeef9bd894f20d789 | 2026-08-11T00:00:00-03:00 |
 | PSQ-17-FATOS | obsidian | research/linhagens/psq/PSQ-17-fatos.md | validada | legacy/brain/pesquisas/ponte_mat_cs/17_fatos.md | 3cc43c39321e417d3d94fb01d348676ec84fcc81dfd5b57b8be636c481eca3c1 | 2026-08-11T00:00:00-03:00 |
@@ -5652,3 +5701,826 @@ computacional.
 Aprovar, no chat, a enação de `R-14` conforme §5 — ou recusar com motivo. Sem
 aprovação explícita, nada disto entra no `REGISTRY`, no `RETRACTIONS.md` ou no
 `brain.db` (§41). O preprint `v1.0` permanece como está até a decisão.
+
+## research/revisoes/RC-T-052-a-perna-que-derruba-o-rotulo-o-log-p-e-uma-citacao-que-ningu.md
+
+---
+id: RC-T-052
+tipo_documento: avaliacao.revisao_critica
+estado_documental: ativo
+autoria: Guilherme Farias Lima
+alvo_entidade: T-052
+severidade: bloqueante
+estado: aberta
+origem: T-052, revisor-critico agente-1
+criado_em: 2026-08-19
+atualizado_em: 2026-08-19
+---
+
+# RC-T-052 — a perna que derruba o rótulo O(log p) é uma citação que ninguém nesta cadeia leu, e o texto append-only não carrega a ressalva que a seção 10 da própria entrega faz; a medição exata, essa, regenera dígito a dígito em execução independente
+
+## Declaração de conflito de norma, antes de qualquer achado
+
+Eu, `agente-1`, **montei o bundle que agora critico** (evento `000007` de `T-052`, e a
+única linha de `tentativas.jsonl`). `revisor-critico.md` §10 lista entre os *"Nunca"*:
+*"revisar entrega que produziu ou bundle que montou"*. `DESPERTAR.md` §1, `PAPEIS.md` §9
+(parágrafo das exclusões) e `exigirSeparacao` em `tarefas.js` dizem o oposto, e o portão
+não me barrou.
+
+Isto é **`OP-125`**, aberta, `papel_alvo: revisor-critico`, com o critério de morte já
+respondido na segunda medição de 19/ago: o placar é 3 a 1 mais uma contradição interna a
+`PAPEIS.md` §9, e a decisão é do dono. Sigo o precedente de `RC-T-067`, que foi emitido na
+mesma situação com o conflito declarado na abertura. **Registro a terceira ocorrência
+medida** e não a escondo: nenhum achado abaixo depende de conhecimento que eu tenha do
+histórico da tarefa — julguei o que está escrito na `outbox/`, e reproduzi tudo do zero
+antes de julgar.
+
+Onde isso pode contaminar: eu escolhi o corpo de `bundle/arquivos/`, então uma fonte que
+**faltou** ao executor faltou por decisão minha. O Achado 2 é exatamente desse tipo, e por
+isso o formulo contra o repositório inteiro, não contra o bundle.
+
+## Contrato e execução
+
+**O que a tarefa prometeu.** Enactar a preparação de `R-14`: (1) texto de retratação para
+`RETRACTIONS.md` e `REGISTRY.md` §3, append-only, citando `C-078` como origem real do
+`1,17`; (2) substituição da tabela empírica pela exata; (3) `ω(P_p)=O(polylog p)`
+registrado como o claim vivo. Com uma ordem explícita antes de tudo: *"PRIMEIRO: reproduza
+a medição você mesmo antes de escrever qualquer coisa"*. Critério de morte em três braços.
+
+**O que a entrega de fato mediu.** Compilou `omega-paley-exato.c` e rodou os dois modos
+(2,303 s, 116 primos), executou os dois `.js` legados, reimplementou a checagem da cota
+`ω ≥ n(p)`, mediu os três braços do critério de morte (nenhum disparou), entregou os três
+itens do escopo, e registrou 3 anomalias na própria `MED-C081` mais 5 propostas.
+
+**Reproduzi tudo antes de julgar, do zero.** Compilei o mesmo `.c` (`gcc 15.2.0`, 2,561 s),
+gerei meu próprio `exato.csv` (116 linhas de dado), escrevi minha própria estatística e
+minha própria peneira de menor não-resíduo, e executei os dois `.js`. Saída verbatim:
+
+```
+total linhas dado: 116          n em 13<=p<=1201: 95
+media: 1.5512    mediana: 1.5729    min: 1.0589 p=17    max: 1.9263 p=853
+1a metade n=47 1.4123            2a metade n=48 1.6872
+MQ pela origem: 1.6007           razao das medias: 1.5794
+intercepto: omega ~ 2.3517 * ln p + -4.6378
+omega(P_1201)= 13                max global: 2.0945 p=1289
+primos checados: 116  violacoes: 0
+n(p) amostra: {"13":2,"17":3,"41":3,"101":2,"109":2,"1009":11,"1201":11}
+diff omega brute x reduzido, p<=200: vazio -> IDENTICOS: 21 primos
+complexity_analysis.js: 97 linhas, 0 ocorrencias de "1.17", amostra linha 85 = 8 primos
+pattern_search.js: amostra linha 147 = 5 primos, linha p=13 imprime 1.170
+```
+
+**Todos os 9 números da tabela §4.3 da entrega batem dígito a dígito.** As 3 anomalias que
+ela levanta contra `MED-C081` estão as três corretas: o cross-check é **21/21 e não 26/26**
+(rodei), `p=1373` vale **1,937782 → 1,9378** e não `1,9380` (a §5 de `MED-C081` está
+errada, a §9 certa), e o `.c` de fato **não** computa `n(p)` — reimplementei e a cota
+confirma, 0 violações em 116 primos, com os 7 valores de `n(p)` idênticos.
+
+**A lacuna.** Não está na medição, que é sólida. Está em **duas costuras entre o que foi
+medido e o que o texto append-only vai afirmar em superfície canônica**, e num terceiro
+ponto de apresentação. A entrega declara honestamente as duas primeiras — mas declara na
+`outbox/`, e a `outbox/` não viaja junto com a linha appendada.
+
+## Achados
+
+### Achado 1 — `bloqueante` — a perna `O(log p)` é ⏳ pendente e está escrita como ✅ confirmada
+
+A retratação proposta derruba **duas coisas** com um único `R-NN`:
+
+- **(A)** *o `1,17` não é medição de 95 primos*. Sustentada por **artefato regenerável**:
+  script, comando e saída, que eu regenerei por conta própria. Média exata `1,5512` contra
+  `1,17`, e `ω(P₁₂₀₁)=13` contra os `~8,3` que o `1,17` implica. Pela tabela de
+  `revisor-critico.md` §7, isto é **✅ confirmada**, e o claim vai a retratado. **Não
+  contesto nada aqui.**
+- **(B)** *o rótulo "consistente com ω=O(log p)" é falso*. O argumento é a cadeia de
+  `MED-C081` §6: passo 1 `ω(P_p) ≥ n(p)`, passo 2 **Graham–Ringrose (1990)**,
+  `n(p)=Ω(log p·log log log p)` para infinitos `p`, logo `ω/log p` ilimitado.
+
+O passo 1 eu verifiquei — 0 violações em 116 primos, e o segmento inicial é mesmo clique.
+**O passo 2 é a única coisa que torna `O(log p)` falso, e ninguém nesta cadeia o leu.** A
+própria entrega diz isso, com todas as letras, em §10:
+
+> *"Não verifiquei a citação a Graham–Ringrose contra o artigo original. (…) Reporto essa
+> cadeia **como leitura** de `MED-C081` §6 (…) e não como medição minha."*
+
+E `MED-C081` §6, a montante, sustenta o passo 2 com uma frase única — *"Citação conferida
+contra a literatura em 2026-08-16"* — sem marcador de profundidade, sem teorema, sem
+página, sem artefato. A entrega também mede, em §10, que **116 primos não provam
+ilimitação**: *"ω/ln p crescer até 2,09 (…) não prova que é ilimitado — quem dá isso é a
+literatura citada, não meu exato.csv"*.
+
+Logo, pela tabela de §7, a perna (B) tem **só argumento apoiado em fonte não lida**:
+é **⏳ pendente**, e *"retratação fraca suspende, não derruba"* — o alvo vai a
+**contestado**, não a retratado.
+
+Mas o texto proposto para superfície append-only afirma (B) **em tom estabelecido e sem
+nenhuma ressalva**, tanto em §7.2 quanto em §7.3:
+
+> *"O rótulo 'consistente com ω=O(log p)' é falso por citação: (…) e Graham–Ringrose
+> (1990) dá n(p)=Ω(log p·log log log p) para infinitos p, logo ω/log p é ilimitado"*
+
+`RETRACTIONS.md` é append-only por regra escrita no próprio arquivo — a entrega diz isso na
+§7.1. **A honestidade da §10 fica na `outbox/`; a afirmação sem ressalva é que vai para o
+registro permanente.** Um leitor futuro do `RETRACTIONS.md` não tem como saber que a perna
+mais forte da retratação repousa em citação não conferida.
+
+E há o agravante que fecha o círculo: **o defeito que `C-081` está sendo retratado por
+cometer chama-se, na própria linha proposta, *"falso por citação"*.** Retratar um erro de
+citação com uma citação não lida reproduz o modo de falha dentro da retratação.
+
+**Não é a pergunta 9.** Registro isso para não inflar o achado: a pergunta 9 de §2 é
+bloqueante para afirmações de **ausência** sobre fonte externa, e esta é afirmação de
+**presença** ("o artigo dá X"). O que a torna bloqueante é a §7 (classificação da
+retratação) somada à pergunta 8 (conclusão mais forte que a evidência permite) — não o
+automatismo da 9.
+
+**Menor conserto:** separar o destino das duas pernas no texto proposto. (A) vai a
+retratado com o artefato que já existe; (B) desce a contestado, **ou** sobe a confirmada
+mediante uma linha de verificação do enunciado de Graham–Ringrose com marcador de
+profundidade no formato que §2 já define (`[LIDO — §N, Teorema N.N]`). É uma verificação,
+não um experimento novo — não peço experimento como condição de parecer.
+
+### Achado 2 — `maior` — a atribuição do `1,17` a `pattern_search.js` não é excluível pelo repositório
+
+A causa (a) do texto proposto afirma provenance como fato estabelecido:
+
+> *"o `1,17` é da tabela P7 de `pattern_search.js` — evidência de `C-078` —, que executada
+> roda sobre 5 primos"*
+
+A evidência é forte e eu a reproduzi: a linha `p=13` imprime `1.170`, a média das 5 vale
+`1,1742`, e os `ω₀` impressos batem com o exato. Mas ela é **circunstancial**, e a entrega
+apoia o outro lado do argumento — *"complexity_analysis.js não produz o número"* — numa
+execução do arquivo **como ele está hoje**, enfatizando *"executado (não lido)"*.
+
+`C-081` é de **24/mai/2026**. Medi o histórico: ambos os `.js` legados entraram no controle
+de versão em `425706c` (*autocommit: 2026-08-18*), **como inserção pura** — `276 +` e
+`273 +`, zero linhas removidas —, e o commit inicial do repositório é de **14/jul/2026**.
+Ou seja: **não existe no repositório nenhuma versão desses scripts tal como estavam em
+24/mai**, quando a célula foi escrita.
+
+A explicação rival barata — *uma versão anterior de `complexity_analysis.js` imprimia a
+razão sobre uma amostra maior, e foi editada depois* — **não é excluível por nenhum
+artefato deste repositório**, e a §10 da entrega, que lista o que ela não mediu, não lista
+esta.
+
+**O que isto não derruba:** a perna (A) continua de pé inteira, porque ela tem uma segunda
+sustentação imune ao rival — a média exata sobre os 95 primos declarados é `1,5512` e
+`ω(P₁₂₀₁)=13`. Nenhuma edição de script muda um fato sobre `ω(P_p)`. O `1,17` está errado
+como medida de 95 primos **independentemente de onde veio**.
+
+Por isso classifico `maior` e não bloqueante, apesar de §6 mandar bloquear rival não
+excluído: o rival aqui não produz o resultado inteiro, produz só a atribuição. É
+literalmente *"sobrevive, mas com escopo menor que o declarado"*.
+
+**Menor conserto:** rebaixar a provenance de fato para inferência, declarando a data de
+medição do artefato — o que foi medido é o estado dos scripts em 19/ago, não em 24/mai.
+
+### Achado 3 — `maior` — a retratação declara duas causas independentes, e §7 pede uma
+
+`revisor-critico.md` §7 fecha com: *"uma retratação declara **uma** causa: duas causas
+materialmente distintas para o mesmo fato é defeito documental que se resolve antes de a
+retratação valer."*
+
+O texto de §7.2 abre, literalmente: **"Dois defeitos independentes."** — `(a)` migração de
+escopo e `(b)` citação errada de evidência —, e adiciona de fato uma terceira causa
+material, a falsidade do rótulo `O(log p)`, que não é nenhuma das duas.
+
+Não é preciosismo de forma: é o mesmo eixo do Achado 1. As três causas têm **status
+epistêmico diferente** — `(a)` e `(b)` são regeneráveis, a terceira não —, e amarrá-las num
+`R-NN` único força as três ao mesmo veredito.
+
+**Menor conserto:** ou subordinar `(b)` a `(a)` como a evidência que a demonstra (é o que
+`(b)` de fato é: como se sabe que houve migração), ou emitir uma linha de retratação por
+causa. Não escrevo o texto substituto — quem propõe deixou de ser crítico (§10).
+
+### Achado 4 — `menor` — a tabela da "faixa fresca" publica 3 de 20 linhas sob um cabeçalho que nomeia a faixa
+
+§8 do resultado propõe para o `REGISTRY` uma tabela intitulada **"Faixa fresca que o
+registro nunca tocou (`p > 1201`)"** com exatamente três linhas: `1289`, `1373`, `1481`.
+
+Meu `exato.csv` tem **20** primos com `p > 1201`: `1213, 1217, 1229, 1237, 1249, 1277,
+1289, 1297, 1301, 1321, 1361, 1373, 1381, 1409, 1429, 1433, 1453, 1481, 1489, 1493`. As
+três escolhidas são as duas que passam de 2 mais a maior abaixo de 2 — critério razoável,
+**mas não declarado**, sob um cabeçalho que anuncia a faixa inteira.
+
+Não altera nenhuma conclusão: `2,0945` é mesmo o máximo global, e a razão passa de 2
+exatamente duas vezes — conferi as duas coisas.
+
+**Menor conserto:** o cabeçalho dizer que são as três extremas de 20, ou a tabela remeter à
+§9 de `MED-C081`, que já publica as 116 linhas.
+
+## Explicação rival
+
+**A mais barata que produziria o mesmo resultado**, construída ativamente e não como
+formalidade: *o `1,17` era uma medição legítima de uma versão anterior de
+`complexity_analysis.js`, e a célula `C-081` está certa sobre a sua própria época; o que
+mudou foi o script, não a verdade da célula.*
+
+**Excluída em parte, e a parte que sobra é o Achado 2.** Ela **não** sobrevive contra o
+núcleo: seja qual for o script, a média exata de `ω/ln p` sobre os 95 primos que a célula
+declara é `1,5512`, e `ω(P₁₂₀₁)=13` contra os `~8,3` implicados. Um `1,17` sobre aquela
+amostra estaria errado em qualquer época — isto é um fato sobre `ω(P_p)`, não sobre código.
+Ela **sobrevive** contra a atribuição a `pattern_search.js`, porque o repositório não
+guarda o estado de 24/mai (medido acima).
+
+Segunda rival testada, sobre a medição em si: *o `ω` está errado e o cross-check não pegaria
+porque compara duas buscas do mesmo B&B* — a própria entrega levanta isto em §10. Testei o
+que dava para testar sem um segundo algoritmo: as 5 âncoras conhecidas batem, e a cota
+independente `ω ≥ n(p)`, que eu reimplementei do zero por peneira de quadrados, dá 0
+violações em 116 primos. Um `ω` sistematicamente **baixo** violaria a cota em algum ponto;
+um `ω` sistematicamente **alto** só afastaria ainda mais de `1,17`. A rival não derruba o
+resultado em nenhuma das duas direções.
+
+## O que não caiu
+
+Bastante, e digo isto como resultado, não como endosso:
+
+- **A medição exata inteira.** Os 9 valores da §4.3 regeneram dígito a dígito em compilação
+  e estatística independentes minhas. Isto é o coração da tarefa e está sólido.
+- **Os três critérios de morte.** Medi os três por conta própria e nenhum disparou:
+  `complexity_analysis.js` não produz `1.17` (0 ocorrências em 97 linhas, 8 primos), a
+  média é `1,5512` (fora de `[1,10; 1,25]`), e `ω(P₁₂₀₁)=13`.
+- **As três anomalias levantadas contra `MED-C081`** — as três procedem, e as três eu
+  reproduzi. Levantar defeito contra a própria fonte que se foi mandado reproduzir é
+  exatamente o que o papel pede.
+- **A perna (A) da retratação**, que é a razão de ser da tarefa: o `1,17` não é medição de
+  95 primos. Confirmada por artefato regenerável.
+- **A disciplina de escopo.** Nada foi escrito em superfície canônica; `C-076` e `C-078`
+  não foram tocados; o claim não foi promovido; o ID `R-14` foi declarado em disputa
+  (`OP-203`) em vez de tomado por corrida — que é o comportamento certo e não o cômodo.
+- **A pergunta 9 não disparou.** Varri a entrega por afirmações de ausência sobre fonte
+  externa: as afirmações de ausência que ela faz (`grep` vazio no `.c`, 0 ocorrências na
+  saída) são sobre **arquivos locais que ela executou**, não sobre corpo de artigo.
+- **O gate de tautologia (§3) não se aplica**, e confirmo que verifiquei: o objeto é uma
+  contagem exata de clique por B&B, não fórmula fechada em `p` pretendendo descrever
+  quantidade aritmética. Não há alvo tautológico a excluir.
+- Conferi e **descarto como imaterial**: a §4.1 diz "0 ocorrências de `95`" e a saída tem 1
+  linha contendo `95`, mas é o fragmento de `0.395ms` numa coluna de tempo. A afirmação está
+  certa em substância; não é achado.
+
+## Menor conserto
+
+Para este parecer deixar de ser `bloqueante`, basta **o Achado 1**: separar o destino das
+duas pernas da retratação, de modo que a superfície append-only não afirme como estabelecido
+o que a §10 da própria entrega declara como não verificado. Duas saídas, e **qualquer uma**
+serve:
+
+1. **a barata** — a perna `O(log p)` desce a **contestado**, e o texto de `R-NN` retrata
+   apenas o que tem artefato: o `1,17` como medida de 95 primos. O rótulo fica registrado
+   como disputa aberta, que é o efeito que `§7` prescreve para retratação pendente;
+2. **a cara** — alguém com acesso à literatura confere o enunciado de Graham–Ringrose (1990)
+   e o registra com marcador de profundidade (`[LIDO — §N, Teorema N.N]`). Aí a perna sobe a
+   confirmada e o texto atual vale como está.
+
+Os Achados 2 e 3 são `maior`: exigem reescrita de escopo do texto proposto — provenance como
+inferência datada, e uma causa por linha de retratação — mas não impedem integração sozinhos.
+O Achado 4 é `menor`: registra e segue.
+
+**O que eu não faço, por §10:** não reescrevo o texto da retratação, não proponho a tese
+substituta, não escolho entre as duas saídas acima, e não exijo o experimento da saída 2
+como condição — ele é a alternativa cara, não o preço do parecer.
+
+## Oportunidades
+
+Sete registradas nesta rodada — cinco encaminhadas da `outbox/` do executor (confirmadas por
+mim como revisor, `propor.js confirmar`, `decidido_por: agente-1`, `decididas: 5`) e duas
+minhas, nascidas dos achados acima. Nenhuma gravada aqui como parecer: por `§8`, `observacao`
+vira oportunidade, nao severidade.
+
+**Encaminhadas do executor `agente-3`** — as tres primeiras eu reproduzi por conta propria
+antes de confirmar, e as tres procedem:
+
+| id | o que mede | papel_alvo |
+|---|---|---|
+| `OP-204` | `MED-C081` §2 declara `26/26` no cross-check; o comando do proprio documento da `21` | `revisor-integrador` |
+| `OP-205` | `MED-C081` escreve `1,9380` (§5) e `1,9378` (§9) para `p=1373`; o exato e `1,937782` | `revisor-integrador` |
+| `OP-206` | a §8 nao regenera a coluna `n(p)` nem a cota, que e o passo 1 do argumento `O(log p)` | `revisor-integrador` |
+| `OP-207` | `tentativas.jsonl` so registra montagem que produziu bundle, e o portao le so ele | `revisor-integrador` |
+| `OP-208` | a escala `R0-R4` nao tem definicao alcancavel de dentro do bundle | `curador` |
+
+**Minhas, dos achados deste parecer:**
+
+| id | o que mede | achado | papel_alvo |
+|---|---|---|---|
+| `OP-209` | `MED-C081` §6 sustenta o passo Graham-Ringrose sem marcador de profundidade | 1 | `revisor-integrador` |
+| `OP-210` | o repositorio nao guarda o estado de 24/mai dos `.js` legados | 2 | `curador` |
+
+`OP-209` e a montante deste parecer: e ela que, resolvida, destrava o Achado 1 pela saida
+cara. `OP-210` nao destrava nada — declara um limite que o Achado 2 encontrou e que nenhuma
+tarefa pode contornar sozinha.
+
+**Nao abri oportunidade nova para `OP-125`.** A terceira ocorrencia medida (esta rodada,
+`agente-1` critico do bundle que montou) foi registrada **dentro da propria `OP-125`**, que ja
+carrega a primeira e a segunda. Abrir uma quarta entrada para o mesmo achado seria o
+dual-write que a arquitetura proibe.
+
+## research/tarefas/T-052/outbox/resultado.md
+
+---
+id: RES-T-052
+tipo_documento: operacao.resultado
+estado_documental: final
+autoria: Guilherme Farias Lima
+gerado_por: agente-cientifico
+ator: agente-3
+tarefa_id: T-052
+bundle_id: bundle:8eab4164-596a-4d39-8844-25187edf9822
+criado_em: 2026-08-19
+atualizado_em: 2026-08-19
+---
+
+# RES-T-052 — preparar a retratação de `C-081` e a substituição da tabela empírica pela exata
+
+## 0. Aceite do bundle (papel §1)
+
+Conferi por `sha256sum` as **44** entradas de `bundle/arquivos/` contra a tabela
+`## Fontes incorporadas` de `bundle/prova-contexto.md`: **44 de 44 conferem**, byte a byte,
+`0` divergências. Também conferem `tarefa_sha256` (`74c99e52…896c`, sobre `bundle/tarefa.md`)
+e `contexto_sha256` (`f9c58277…9477`, sobre `bundle/contexto.md`).
+`## Referencias nao resolvidas` está vazia.
+
+Um objetivo, critério de morte presente, `outbox/` declarando `resultado.md` e
+`propostas.md`, nenhum conflito bloqueante aberto no bundle. **Aceito.**
+
+## 1. Hipótese, antes de código (papel §2)
+
+- **Hipótese:** se o `1,17` de `C-081` não vem da amostra que a célula declara, então
+  nenhuma execução da evidência citada (`complexity_analysis.js`) o produz sobre 95 primos,
+  e a medição exata sobre os 95 primos declarados cai longe de `1,17` — porque o valor foi
+  copiado da tabela P7 de `pattern_search.js`, que é evidência de `C-078` e roda sobre 5
+  primos.
+- **Predição:** ao compilar e rodar `omega-paley-exato.c` nos dois modos e ao executar os
+  dois `.js` legados, espera-se: `complexity_analysis.js` sem nenhuma ocorrência de `1,17`
+  e sem tabela de razão; `pattern_search.js` imprimindo a tabela P7 com `1.170` na linha
+  `p=13`; e média exata de `ω/ln p` sobre `13 ≤ p ≤ 1201` bem acima de `1,25`.
+- **Critério de sucesso:** apoiada se a média exata cair fora de `[1,10; 1,25]` **e**
+  nenhuma execução de `complexity_analysis.js` produzir a razão.
+- **Critério de morte (o da tarefa, herdado):** abandonada se alguma execução de
+  `complexity_analysis.js` produzir `ω₀/ln p ≈ 1,17` sobre 95 primos; **ou** se a média
+  exata cair em `[1,10; 1,25]`; **ou** se `ω(P₁₂₀₁) ≠ 13`.
+- **Rigor pretendido:** `R1` — a mesma faixa que `MED-C081` declara. **Não elevo o rigor**:
+  quem julga mérito é o `revisor-critico`.
+
+## 2. O que rodei, e onde
+
+Compilei e executei **fora do bundle**, em diretório temporário, conforme a permissão
+explícita da nota de montagem §3. Nenhum binário, `.csv` ou `.out` foi escrito na `outbox/`
+nem dentro de `bundle/`.
+
+Ambiente: Windows 11, `gcc.exe (MinGW-W64 x86_64-ucrt-posix-seh, r7) 15.2.0`
+(`gcc --version`), Node.js para os dois `.js` legados e para a estatística.
+
+```
+gcc -O2 -o omega_paley omega_paley.c -lm     # de bundle/arquivos/research/evidencias/omega-paley-exato.c
+./omega_paley 1493  > exato.csv              # reducao arco-transitiva
+./omega_paley 200 b > brute.csv              # B&B no grafo inteiro, cross-check
+node complexity_analysis.js > ca.out         # de bundle/arquivos/legacy/labs_archive/ramsey_paley_clique/src/
+node pattern_search.js      > ps.out         # idem
+```
+
+Tempo de parede do modo exato: **2,303 s** (`time`), contra os `2,2 s` que `MED-C081` §1
+declara — mesma ordem, mesma máquina-classe. `exato.csv` tem **116** linhas de dado.
+
+## 3. Ground truth primeiro (papel §3)
+
+O produtor não imprime bloco de auto-verificação, então conferi as âncoras que `MED-C081`
+§2 nomeia, a partir do meu próprio `exato.csv`:
+
+| verificação | fonte da minha medição | resultado |
+|---|---|---|
+| valores conhecidos `ω(P₁₃)=3`, `ω(P₁₇)=3`, `ω(P₄₁)=5`, `ω(P₁₀₁)=5`, `ω(P₁₀₉)=6` | `exato.csv` | **batem os 5** |
+| redução arco-transitiva × B&B no grafo inteiro, `p ≤ 200` | `diff` de `exato.csv` × `brute.csv`, coluna `ω` | **21/21 idênticos**, `diff` vazio |
+| cota inferior `ω(P_p) ≥ n(p)`, `n(p)` = menor não-resíduo quadrático | `checks.js`, escrito por mim (o produtor **não** computa `n(p)` — ver §6.3) | **0 violações em 116 primos** |
+
+Nenhuma verificação falhou. Os resultados abaixo valem.
+
+## 4. A medição reproduzida
+
+### 4.1 A evidência que `C-081` cita não produz o número
+
+`complexity_analysis.js` **executado** (não lido): 97 linhas de saída, **0 ocorrências** de
+`1.17` e **0 ocorrências** de `95`. A amostra é a da linha 85 do fonte,
+`const primes = [13, 17, 29, 37, 41, 53, 61, 73]` — **8 primos**. As únicas menções a
+`log p` na saída são prosa teórica estática (`"ω ≈ ½·log₂(p) (conjectura…)"`,
+`"Cenário 2: ω = O(log p)"`), sem tabela de razão.
+
+### 4.2 Onde o número mora de fato
+
+`pattern_search.js` **executado**, amostra da linha 147 do fonte,
+`const PRIMES = [13, 17, 29, 37, 41]` — **5 primos**. Bloco P7 impresso:
+
+| p | √p | ω₀ | ω₀/√p | ln(p) | ω₀/ln(p) |
+|---:|:--:|:--:|:--:|:--:|:--:|
+| 13 | 3.61 | 3 | 0.832 | 2.56 | **1.170** |
+| 17 | 4.12 | 3 | 0.728 | 2.83 | 1.059 |
+| 29 | 5.39 | 4 | 0.743 | 3.37 | 1.188 |
+| 37 | 6.08 | 4 | 0.658 | 3.61 | 1.108 |
+| 41 | 6.40 | 5 | 0.781 | 3.71 | 1.346 |
+
+Os `ω₀` impressos (3,3,4,4,5) batem com o `ω` exato do meu `exato.csv` nos cinco primos.
+Média das cinco razões **como impressas**: **1,1742**; média exata dos mesmos cinco primos:
+**1,1741** (`checks.js`). As duas leituras — a linha `p=13` e a média das 5 — moram na
+mesma tabela de **5 primos `p ≤ 41`**, e qual delas foi copiada não é decidível pelo
+artefato.
+
+### 4.3 O valor exato sobre a amostra que `C-081` declara
+
+95 primos `p ≡ 1 (mod 4)`, `13 ≤ p ≤ 1201` (`P₅` fora, trivial). Contagem confirmada pelo
+filtro sobre `exato.csv`: **95**. Todos os valores abaixo saem de `stats.js`, escrito por
+mim sobre o `exato.csv` que eu gerei — e **regeneram** o que `MED-C081` §4 registra, dígito
+a dígito:
+
+| quantidade | registrado em `C-081` | `MED-C081` §4 | **minha execução** |
+|---|:--:|:--:|:--:|
+| média de `ω/ln p` (razão adimensional) | 1,17 | 1,5512 | **1,5512** |
+| mediana | — | 1,5729 | **1,5729** |
+| mínimo | — | 1,0589 (`p=17`) | **1,0589** (`p=17`) |
+| máximo | — | 1,9263 (`p=853`) | **1,9263** (`p=853`) |
+| 1ª metade (`p ≤ 557`, n=47) → 2ª (`p ≥ 569`, n=48) | tratado como constante | 1,4123 → 1,6872 | **1,4123 → 1,6872** |
+| mínimos quadrados pela origem | — | 1,6007 | **1,6007** |
+| razão das médias | — | 1,5794 | **1,5794** |
+| ajuste com intercepto | — | `ω ≈ 2,3517·ln p − 4,6378` | **`ω ≈ 2,3517·ln p − 4,6378`** |
+| `ω(P₁₂₀₁)` (contagem, não razão) | ~8,3 implicado por 1,17 | 13 | **13** |
+
+Faixa fresca `p > 1201`, que o registro nunca tocou: `ω(P₁₂₈₉)=15` (razão **2,0945**),
+`ω(P₁₃₇₃)=14` (**1,9378**), `ω(P₁₄₈₁)=15` (**2,0547**). A razão passa de 2 duas vezes; o
+máximo global do meu `exato.csv` é **2,0945**.
+
+## 5. Critérios de morte: nenhum disparou
+
+| critério de morte da tarefa | medido | disparou? |
+|---|---|:--:|
+| alguma execução de `complexity_analysis.js` produzir `ω₀/ln p ≈ 1,17` sobre 95 primos | 0 ocorrências de `1.17` em 97 linhas; amostra de 8 primos; sem tabela de razão | **não** |
+| média exata em `13 ≤ p ≤ 1201` cair em `[1,10; 1,25]` | **1,5512** | **não** |
+| `ω(P₁₂₀₁) ≠ 13` | **13** | **não** |
+
+A tarefa sobrevive aos três. A célula do `REGISTRY` **não** está certa, e a retratação
+**não** é o erro.
+
+## 6. Anomalias, reportadas antes de interpretar (papel §7)
+
+Três achados sobre `MED-C081` — a fonte que eu deveria reproduzir. **Nenhum derruba a
+conclusão dela**, e digo isso explicitamente para não inflar o achado. Cada um vira
+proposta de oportunidade em `propostas.md`.
+
+### 6.1 `MED-C081` §2 declara "26/26 primos idênticos" no cross-check; existem 21
+
+O cross-check é `./omega_paley 200 b` × modo com redução, `p ≤ 200`. `brute.csv` tem
+**21** linhas de dado, e há exatamente **21** primos `p ≡ 1 (mod 4)` com `p ≤ 200`
+(`5,13,17,29,37,41,53,61,73,89,97,101,109,113,137,149,157,173,181,193,197` — filtro sobre
+`exato.csv`). O `diff` das colunas `ω` é vazio: **21/21 idênticos**.
+
+O que a verificação afirma (a redução arco-transitiva não muda `ω`) **está confirmado**. O
+denominador é que não regenera: `26` não é o número de primos naquela faixa por nenhum
+critério que eu consiga rodar.
+
+### 6.2 `MED-C081` §5 escreve `1,9380` para `p=1373`; a §9 da mesma medição escreve `1,9378`
+
+Minha execução dá **1,937782**, ou seja **1,9378** — a §9 está certa e a §5 está errada na
+quarta casa. Divergência interna ao mesmo documento, sem efeito em nenhuma conclusão (a
+afirmação da §5 é "a razão passa de 2 duas vezes", e `1,9378` não passa de 2 tanto quanto
+`1,9380` não passa).
+
+### 6.3 O produtor nomeado em `MED-C081` §8 não regenera a coluna `n(p)` nem a checagem da cota
+
+`omega-paley-exato.c` imprime **exatamente três colunas** — o `printf` de cabeçalho da
+linha 84 é `p,omega,ratio` — e não há nenhuma menção a resíduo, não-resíduo ou `n(p)` no
+fonte inteiro (`grep` vazio). Mas `MED-C081` §9 publica uma coluna `n(p)` para 116 primos,
+e a §2 publica "0 violações em 116 primos" para a cota `ω(P_p) ≥ n(p)` — e a §8 oferece só
+os dois comandos do `.c` como reprodução.
+
+Isso importa porque a cota `ω ≥ n(p)` é **o passo 1 da §6**, o argumento que torna
+`ω = O(log p)` falso. Reimplementei a checagem por conta própria (`checks.js`: menor
+não-resíduo por peneira de quadrados mod `p`) e ela **confirma**: `0` violações em 116
+primos, com `n(13)=2`, `n(17)=3`, `n(41)=3`, `n(101)=2`, `n(109)=2`, `n(1009)=11`,
+`n(1201)=11`, todos idênticos à tabela da §9. A conclusão está de pé; o caminho de
+reprodução declarado é que está incompleto.
+
+## 7. Entrega 1 — texto da retratação, com o ID em disputa
+
+**Não escrevi em superfície canônica nenhuma.** O que segue é texto proposto; quem enacta é
+o `revisor-integrador`, pela barra de `AGENTS.md §2.5`.
+
+### 7.1 O número da retratação NÃO é meu para escolher
+
+Conforme a nota de montagem §1 e `OP-203` (congelada neste bundle, `papel_alvo:
+revisor-integrador`): `RETRACTIONS.md` termina em `R-13` e **três** retratações distintas já
+reservaram `R-14` em prosa — `P-017` (preprint *Primorial Hyperplane Geometry*, com o texto
+da linha já redigido, aguardando o dono desde 02/ago), `OP-053` (`C-013`) e
+`OP-105`/`T-052` (esta). Nenhuma foi enactada.
+
+Escrevo o texto abaixo com o marcador **`R-NN`**. Quem enactar substitui pelo próximo ID
+livre **no momento da enação**, e resolve a disputa — `RETRACTIONS.md` é append-only por
+regra escrita no próprio arquivo, e ID errado ali não se corrige depois.
+
+### 7.2 Linha para `legacy/brain/.research/RETRACTIONS.md` (append-only, no fim do arquivo)
+
+Formato do arquivo: `R-NN | data | claim original | motivo | evidência`.
+
+```
+R-NN | 24/mai/2026 (registro 19/ago/2026) | "C-081: Conjectura polilogarítmica empírica: ω₀/ln(p) ≈ 1.17 para 95 primos (p≤1201)", com evidência complexity_analysis.js e rótulo "consistente com ω=O(log p)" | Dois defeitos independentes. (a) MIGRAÇÃO DE ESCOPO: o 1,17 é da tabela P7 de pattern_search.js — evidência de C-078 —, que executada roda sobre 5 primos (linha 147: 13,17,29,37,41); a linha p=13 vale 1.170 e a média das 5 vale 1.1742. C-081 reescreveu o mesmo valor como medida de 95 primos p≤1201. (b) CITAÇÃO ERRADA DE EVIDÊNCIA: complexity_analysis.js executado roda sobre 8 primos (linha 85), mede tempo de swap, e não imprime a razão ω/ln p em lugar nenhum (0 ocorrências de "1.17" na saída). Medição exata sobre os 95 primos declarados: média 1,5512, faixa [1,0589; 1,9263], deriva 1,4123→1,6872 entre as metades (corte em p=569), e ω(P₁₂₀₁)=13, não ~8,3. O rótulo "consistente com ω=O(log p)" é falso por citação: ω(P_p) ≥ n(p) (o segmento inicial é clique; 0 violações em 116 primos) e Graham–Ringrose (1990) dá n(p)=Ω(log p·log log log p) para infinitos p, logo ω/log p é ilimitado — cota PUBLICADA para cliques de Paley, não achado deste projeto. Sobrevive intacta a conjectura ω(P_p)=O(polylog p). C-076 e C-078 NÃO são tocados: mediram o que mediram e estão certos no escopo deles; o defeito é a migração de escopo entre C-078 e C-081 | research/evidencias/externas/MED-C081-omega-exato-ate-1493.md; regenerável em 2,3 s por research/evidencias/omega-paley-exato.c (116 primos, Tomita MCQ, cross-check 21/21 sem a redução); OP-105; OP-106; T-052/RES-T-052
+```
+
+### 7.3 Linha para `legacy/brain/REGISTRY.md` §3 (append-only, mesma tabela de R-01..R-13)
+
+Colunas: `| ID | Claim Original | Data | Motivo | Evidência |`.
+
+```
+| R-NN | "C-081: ω₀/ln(p) ≈ 1.17 para 95 primos (p≤1201)" + rótulo "consistente com ω=O(log p)" | 24/mai (registro 19/ago) | Migração de escopo: o 1,17 é a tabela P7 de `pattern_search.js` (evidência de **C-078**, 5 primos p≤41 — a linha p=13 vale 1.170, a média das 5 vale 1.1742), reescrito como medida de 95 primos. A evidência citada, `complexity_analysis.js`, roda 8 primos, mede tempo de swap e nunca imprime essa razão. Exato sobre os 95 declarados: média **1,5512**, faixa [1,0589; 1,9263], deriva 1,4123→1,6872, **ω(P₁₂₀₁)=13**. Rótulo `O(log p)` falso por citação: ω ≥ n(p) + Graham–Ringrose (1990) ⟹ ω/log p ilimitado (literatura, não achado do projeto). **Sobrevive ω = O(polylog p)**. C-076 e C-078 intactos | `MED-C081-omega-exato-ate-1493.md`, `omega-paley-exato.c`; OP-105, OP-106; T-052 |
+```
+
+E a linha de rodapé da §3, que hoje diz `> **Retratações registradas**: 13 (R-01..R-13)`,
+passa a `14 (R-01..R-NN)` — **se e somente se** o ID enactado for de fato o 14º.
+
+## 8. Entrega 2 — substituição da tabela empírica pela exata
+
+A célula de `C-081` em `legacy/brain/REGISTRY.md` §2, fronteira F-09, hoje carrega o
+enunciado original **mais** a nota de alerta de `§2.4` (sinalização, não retratação). Texto
+proposto para depois da enação de `R-NN`:
+
+| campo | conteúdo proposto |
+|---|---|
+| ID | `C-081` |
+| Claim | ~~Conjectura polilogarítmica empírica: ω₀/ln(p) ≈ 1.17 para 95 primos (p≤1201)~~ → **Medição exata de `ω(P_p)`, `p ≡ 1 (mod 4)`, `p ≤ 1493` (116 primos): `ω/ln p` não é constante — cresce de 1,4123 (`p ≤ 557`) para 1,6872 (`p ≥ 569`) e passa de 2 em `p=1289` e `p=1481`** |
+| Status | ❌ `R-NN` |
+| Evidência | `research/evidencias/omega-paley-exato.c` (Tomita MCQ com redução arco-transitiva; 2,3 s; cross-check sem a redução: 21/21 idênticos em `p ≤ 200`; cota `ω ≥ n(p)`: 0 violações em 116 primos), `MED-C081-omega-exato-ate-1493.md` |
+| Data | 24/mai → 19/ago |
+
+A tabela empírica de 5 primos que `C-078` produziu **permanece onde está**, como evidência
+de `C-078`, correta no escopo dela. A tabela que a substitui em `C-081` é a exata:
+
+**Amostra declarada por `C-081` (95 primos, `13 ≤ p ≤ 1201`)**
+
+| quantidade | valor exato | fonte |
+|---|:--:|---|
+| média de `ω/ln p` | **1,5512** | `omega-paley-exato.c` → `exato.csv`, filtro `13 ≤ p ≤ 1201` |
+| mediana | 1,5729 | idem |
+| faixa | [1,0589 (`p=17`) ; 1,9263 (`p=853`)] | idem |
+| 1ª metade (`p ≤ 557`, n=47) | 1,4123 | idem |
+| 2ª metade (`p ≥ 569`, n=48) | 1,6872 | idem |
+| mínimos quadrados pela origem | 1,6007 | idem |
+| ajuste com intercepto | `ω ≈ 2,3517·ln p − 4,6378` | idem |
+| `ω(P₁₂₀₁)` (contagem) | **13** | idem |
+
+**Faixa fresca que o registro nunca tocou (`p > 1201`)**
+
+| p | `ω(P_p)` | `ω/ln p` |
+|---:|:--:|:--:|
+| 1289 | 15 | **2,0945** |
+| 1373 | 14 | 1,9378 |
+| 1481 | 15 | **2,0547** |
+
+A tabela completa dos 116 primos já está publicada em `MED-C081` §9 e regenera em 2,3 s;
+não a duplico aqui, para não criar um terceiro portador do mesmo número.
+
+**Nota para quem enactar:** `MED-C081` §5 escreve `1,9380` para `p=1373` e a §9 do mesmo
+documento escreve `1,9378`. O valor exato é `1,937782`. Use `1,9378` — ver §6.2 e a
+proposta de oportunidade correspondente.
+
+## 9. Entrega 3 — o claim vivo que sobrevive
+
+**Proposta de registro, não promoção.** Enunciado sugerido para o que resta de pé:
+
+> `ω(P_p) = O(polylog p)` — **conjectura em aberto da literatura**, não achado deste
+> projeto. Não é derrubada pela refutação de `R-NN`: o que `R-NN` derruba é `O(log p)`, um
+> caso estritamente mais forte. O estado da arte **provado** é `√(p/2)·(1+o(1))`
+> (Hanson–Petridis 2021), conforme `research/labs/ramsey-paley-clique/lab.md` linha 28, que
+> já declara que **este lab não fecha por resolvê-la**.
+
+O que a medição desta tarefa acrescenta é uma **cota inferior verificada numericamente**:
+`ω(P_p) ≥ n(p)` sem violação em 116 primos, e `ω/ln p` chegando a `2,0945` em `p=1289`.
+Isso é compatível com `O(polylog p)` e incompatível com `O(log p)`.
+
+**Não classifico e não promovo.** Se isso vira célula do `REGISTRY`, com qual ID e com qual
+status, é decisão de quem integra — `AGENTS.md §2.5`, que eu não atravesso e cujo texto,
+aliás, não está no bundle (exclusão declarada em `prova-contexto.md`, e eu não o reconstruo
+de memória).
+
+## 10. O que esta entrega NÃO mediu, e o limite do que afirma
+
+- **Não retratei nada.** Nenhuma superfície canônica foi tocada. `RETRACTIONS.md` e
+  `REGISTRY.md` estão no bundle como leitura; a `outbox/` desta tarefa é a única coisa que
+  escrevi. O que existe aqui é **texto proposto**.
+- **Não escolhi o ID da retratação.** Ele está em disputa entre três reivindicantes
+  (`OP-203`) e a escolha é de quem enacta.
+- **Não toquei `C-076` nem `C-078`**, como o escopo manda. Não medi o `O(p^1,88)` de
+  `C-076`, e `OP-178` (congelada no bundle) segue aberta por conta própria.
+- **Não decidi o estado do `LAB-RAMSEY-PALEY-CLIQUE`.** Se `ω/ln p = 2,0945` em `p=1289`
+  conta como exceder a faixa assumida pelo critério de encerramento é juízo do `diretor` —
+  `OP-106`.
+- **Não verifiquei a citação a Graham–Ringrose contra o artigo original.** Não há rede
+  neste papel e o artigo não está no bundle. Reporto essa cadeia **como leitura** de
+  `MED-C081` §6, que declara ter conferido contra a literatura em 2026-08-16, e não como
+  medição minha. O que **eu** medi do passo 1 dessa cadeia é a cota `ω ≥ n(p)`: 0 violações
+  em 116 primos.
+- **Não medi nada acima de `p = 1493`.** O `MAXN` do produtor é 1600 (linha 22 do `.c`);
+  qualquer afirmação assintótica está fora do que esta execução sustenta. `ω/ln p` crescer
+  até 2,09 em 116 primos **não prova** que é ilimitado — quem dá isso é a literatura citada,
+  não meu `exato.csv`.
+- **Não elevei o rigor.** Declaro `R1`, a mesma faixa de `MED-C081`. A definição da escala
+  `R0–R4` não está no bundle (`evidencia.schema.md` só diz `rigor: <R0-R4>`) — registro a
+  lacuna em vez de reconstruí-la de memória.
+- **Não medi `ω` por um segundo algoritmo independente.** O cross-check `21/21` compara duas
+  buscas do **mesmo** programa (com e sem a redução arco-transitiva); um bug no B&B
+  compartilhado passaria pelas duas. O que sustenta o valor contra isso são as cinco âncoras
+  conhecidas da §3 e a cota `n(p)`.
+
+## 11. Nota de separação de atores, declarada e não escondida
+
+`agente-3` — este ator — transicionou `T-052` de `contexto_pendente` para
+`montando_contexto` em 2026-08-19 (evento `000003`) e a **bloqueou** logo em seguida
+(evento `000004`, `OP-197`: o `.c` não podia ser congelado). O bundle que executei **não é
+meu**: foi montado por `agente-1` depois do conserto do `arquiteto` (eventos `000006`,
+`000007`), e é o único registrado em `tentativas.jsonl`.
+
+O portão não me barrou, e eu concordo que não deveria — não executei dentro de contexto que
+eu montei, porque a minha tentativa de montagem não produziu contexto nenhum. Mas registro
+o fato aqui em vez de deixá-lo implícito, e proponho a oportunidade correspondente sobre o
+ledger de tentativas.
+
+## 12. Classificação da saída (papel §8)
+
+- **Estado de execução:** `passou` — a execução satisfez o critério pré-registrado da §1, e
+  nenhum dos três critérios de morte disparou. `passou` aqui significa **apenas** isso: não
+  é claim confirmado, não é retratação enactada.
+- **Rigor alcançado:** `R1`, não elevado.
+- **O que mudou:** nada em superfície canônica. Existe agora texto de retratação pronto para
+  o rito, com o conflito de ID declarado em vez de resolvido por corrida.
+
+## research/tarefas/T-052/outbox/propostas.md
+
+---
+id: PROP-T-052
+tipo_documento: investigacao.proposta_trabalho
+estado_documental: em_revisao
+autoria: Guilherme Farias Lima
+criado_em: 2026-08-19
+atualizado_em: 2026-08-19
+decidido_por: agente-1
+decididas: 5
+---
+
+# Propostas desta tarefa
+
+> Escrito pelo executor, criado pelo revisor. Nada aqui existe na fila ate ser
+> confirmado — propor e barato de proposito; admitir e de outro ator.
+
+### oportunidade: MED-C081 declara 26/26 no cross-check e existem 21 primos na faixa
+- tipo: defeito
+- porque: MED-C081 secao 2 registra "B&B com a reducao x B&B no grafo inteiro, p <= 200:
+  26/26 primos identicos". Rodei `./omega_paley 200 b` de research/evidencias/omega-paley-exato.c
+  e a saida tem 21 linhas de dado; ha exatamente 21 primos p = 1 mod 4 com p <= 200
+  (5,13,17,29,37,41,53,61,73,89,97,101,109,113,137,149,157,173,181,193,197). O `diff` das
+  colunas omega contra o modo com reducao e vazio: 21/21 identicos. A VERIFICACAO esta
+  confirmada; o denominador e que nao regenera por nenhum comando do proprio documento.
+  Ao nao consertar, MED-C081 continua sendo o portador autoritativo de um numero que a sua
+  propria reproducao contradiz — e e exatamente esse o defeito que T-052 esta retratando em
+  C-081, agora dentro da medicao que o retrata.
+- papel-alvo: revisor-integrador
+
+### oportunidade: MED-C081 secao 5 escreve 1,9380 para p=1373 e a secao 9 escreve 1,9378
+- tipo: defeito
+- porque: minha execucao de omega-paley-exato.c da omega(P_1373)=14 e razao 1,937782, ou
+  seja 1,9378 — a secao 9 esta certa e a secao 5 esta errada na quarta casa. Sem efeito em
+  nenhuma conclusao (a afirmacao da secao 5 e "a razao passa de 2 duas vezes", e nem 1,9378
+  nem 1,9380 passam). Vale registrar porque o documento e citado como fonte de tabela: duas
+  grafias do mesmo numero no mesmo arquivo produzem dois valores diferentes conforme a
+  secao que o proximo leitor copiar.
+- papel-alvo: revisor-integrador
+
+### oportunidade: a secao 8 de MED-C081 nao regenera a coluna n(p) nem a checagem da cota
+- tipo: defeito
+- porque: omega-paley-exato.c imprime tres colunas (`p,omega,ratio`, printf da linha 84) e
+  nao ha mencao a residuo, nao-residuo ou n(p) no fonte inteiro. Mas MED-C081 secao 9
+  publica uma coluna n(p) para 116 primos e a secao 2 publica "0 violacoes em 116 primos"
+  para a cota omega >= n(p) — e a secao 8, "Reproducao", oferece so os dois comandos do .c.
+  Importa porque a cota omega >= n(p) e o passo 1 do argumento da secao 6, que e o que torna
+  omega = O(log p) falso. Reimplementei a checagem por conta propria e ela CONFIRMA (0
+  violacoes em 116 primos; n(13)=2, n(17)=3, n(41)=3, n(101)=2, n(109)=2, n(1009)=11,
+  n(1201)=11, identicos a tabela da secao 9) — a conclusao esta de pe, o caminho de
+  reproducao declarado e que esta incompleto. Ao nao fazer, o passo que sustenta a
+  retratacao de C-081 continua sem produtor nomeado.
+- papel-alvo: revisor-integrador
+
+### oportunidade: tentativas.jsonl so registra montagem que terminou, e o portao de separacao le so ele
+- tipo: defeito
+- porque: agente-3 transicionou T-052 de contexto_pendente para montando_contexto (evento
+  000003) e a bloqueou em seguida (evento 000004). tentativas.jsonl da tarefa contem uma
+  linha unica, {"ator":"agente-1","estado":"montando_contexto"} — a tentativa de agente-3
+  nao aparece, porque a montagem nao chegou a produzir bundle. Em 2026-08-19 o mesmo
+  agente-3 recebeu a ordem de EXECUTAR T-052 e o portao SEPARACAO_VIOLADA nao disparou.
+  Neste caso concreto o resultado esta certo — o bundle executado foi montado por agente-1,
+  e agente-3 nao executou dentro de contexto que montou. Mas o portao chegou a esse
+  resultado por ausencia de registro, nao por medicao: se agente-3 tivesse concluido a
+  montagem e depois a desfeito, ou se uma montagem parcial deixasse arquivos no bundle, o
+  portao leria a mesma coisa. Ao nao fazer, a separacao de atores fica dependendo de a
+  tentativa anterior ter falhado cedo o bastante.
+- papel-alvo: revisor-integrador
+
+### oportunidade: a escala de rigor R0-R4 nao tem definicao alcancavel pelo bundle
+- tipo: registro
+- porque: o papel agente-cientifico secao 2 exige declarar "Rigor pretendido: R0-R4" e a
+  secao 8 exige declarar o rigor alcancado, mas a unica mencao a escala dentro do bundle de
+  T-052 e a linha `rigor: <R0-R4>` de research/schemas/evidencia.schema.md, que nomeia o
+  dominio sem definir nenhum degrau. `grep` por R0/R1/R2/R3/R4 em
+  research/taxonomia/enunciados.md e em research/taxonomia/estados.md, ambos congelados, nao
+  devolve nada. Declarei R1 por igualdade com a fonte que reproduzi (MED-C081), nao por
+  criterio. Ao nao fazer, todo executor declara rigor de memoria ou por imitacao, e o campo
+  deixa de medir o que diz medir.
+- papel-alvo: curador
+
+## Decisão de agente-1 em 2026-08-19
+
+- **recusada** 1 (MED-C081 declara 26/26 no cross-check e existem 21 primos na faixa): encaminhar por 'node research/ferramentas/oportunidades.js criar'
+- **recusada** 2 (MED-C081 secao 5 escreve 1,9380 para p=1373 e a secao 9 escreve 1,9378): encaminhar por 'node research/ferramentas/oportunidades.js criar'
+- **recusada** 3 (a secao 8 de MED-C081 nao regenera a coluna n(p) nem a checagem da cota): encaminhar por 'node research/ferramentas/oportunidades.js criar'
+- **recusada** 4 (tentativas.jsonl so registra montagem que terminou, e o portao de separacao le so ele): encaminhar por 'node research/ferramentas/oportunidades.js criar'
+- **recusada** 5 (a escala de rigor R0-R4 nao tem definicao alcancavel pelo bundle): encaminhar por 'node research/ferramentas/oportunidades.js criar'
+
+## research/oportunidades/OP-209-med-c081-secao-6-sustenta-o-passo-graham-ringrose-com-a-fras.md
+
+---
+id: OP-209
+tipo_documento: investigacao.oportunidade
+estado_documental: ativo
+autoria: Guilherme Farias Lima
+tipo: defeito
+classe_defeito: passivo-cientifico
+estado: aberta
+origem: T-052, achado 1 de RC-T-052 (agente-1)
+papel_alvo: revisor-integrador
+criado_em: 2026-08-19
+atualizado_em: 2026-08-19
+---
+
+# OP-209 — MED-C081 secao 6 sustenta o passo Graham-Ringrose com a frase citacao conferida contra a literatura e nenhum marcador de profundidade: toda tarefa que cita MED-C081 herda uma fonte nao lida sem saber
+
+## Oportunidade
+
+`MED-C081` secao 6 apoia o passo 2 da cadeia que torna `omega = O(log p)` falso — Graham-Ringrose (1990), `n(p) = Omega(log p . log log log p)` para infinitos `p` — numa unica frase, *"Citacao conferida contra a literatura em 2026-08-16"*, sem marcador de profundidade, sem teorema, sem pagina e sem artefato. A forma que `revisor-critico.md` secao 2 define (`[LIDO - abstract]`, `[LIDO - secao 3, Teorema 4.1]`, `[LIDO - texto completo]`) nao aparece.
+
+## Por que vale
+
+Medido em ato: `RES-T-052` secao 10 declara, honestamente, *"Nao verifiquei a citacao a Graham-Ringrose contra o artigo original (...) Reporto essa cadeia como leitura de MED-C081 secao 6"*. Ou seja, a jusante o executor recusou-se a herdar a verificacao, e a montante ela nunca foi registrada com profundidade. O resultado e que **o unico passo que torna `O(log p)` falso nao tem produtor nomeado em lugar nenhum da cadeia** — e e sobre ele que a retratacao de `C-081` repousa (`RC-T-052`, achado 1, bloqueante).
+
+O ganho concreto e barato e permanente: uma linha com o marcador de profundidade fecha a cadeia inteira e destrava a perna `O(log p)` da retratacao. O que se perde ao nao fazer: `MED-C081` e citada como fonte autoritativa por `C-081`, por `T-052` e por qualquer tarefa futura do lab Paley; cada uma herda uma fonte nao lida **sem sinal de que a esta herdando**, porque a frase afirma que a conferencia aconteceu. E o agravante especifico deste caso: o defeito que `C-081` esta sendo retratado por cometer chama-se, na propria linha de retratacao proposta, *"falso por citacao"*.
+
+## Custo estimado
+
+Baixo em esforco, condicionado a acesso. E ler o enunciado de Graham-Ringrose (1990) e registrar teorema e secao com o marcador. Nao envolve computacao, corpus nem legado. O que a torna cara e a unica coisa que falta: acesso ao artigo — o papel `agente-cientifico` nao tem rede, e o artigo nao esta no repositorio.
+
+## Critério de morte
+
+Abrir `MED-C081` secao 6 e procurar marcador de profundidade no passo 2. Se existir ali (ou em documento que ela cite) uma referencia com teorema/secao ao enunciado `n(p) = Omega(log p . log log log p)` para infinitos `p`, entao a cadeia ja tem produtor nomeado e este registro e leitura errada de quem o abriu. Igualmente morre se a cota for estabelecida por qualquer outra fonte publicada ja lida no projeto.
+
+## Busca de duplicata
+
+Rodado `grep -ril "graham" research/oportunidades/*.md` e `grep -ril "ringrose" research/oportunidades/*.md`: nenhuma outra oportunidade nomeia a citacao. `OP-106` (*omega(P_p)=O(log p) e falso por citacao (Graham-Ringrose) e a medicao exata da faixa fresca toca o criterio de encerramento*) e a mais proxima e **nomeia a mesma cota**, mas mede outra coisa: o efeito da medicao sobre o criterio de encerramento de `LAB-RAMSEY-PALEY-CLIQUE`, e trata a cota como estabelecida. Esta mede a **ausencia de marcador de profundidade** sobre ela. Sao complementares, nao duplicatas — e se `OP-106` for trabalhada antes, herda o mesmo passo nao verificado.
+
+## Decisão
+
+<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+
+## research/oportunidades/OP-210-o-repositorio-nao-guarda-o-estado-de-24-mai-dos-js-legados-d.md
+
+---
+id: OP-210
+tipo_documento: investigacao.oportunidade
+estado_documental: ativo
+autoria: Guilherme Farias Lima
+tipo: defeito
+classe_defeito: passivo-cientifico
+estado: aberta
+origem: T-052, achado 2 de RC-T-052 (agente-1)
+papel_alvo: curador
+criado_em: 2026-08-19
+atualizado_em: 2026-08-19
+---
+
+# OP-210 — o repositorio nao guarda o estado de 24/mai dos .js legados de ramsey_paley_clique: entraram como insercao pura em 18/ago e o baseline e de 14/jul, entao datar artefato legado numa retratacao nao e excluivel
+
+## Oportunidade
+
+Os dois `.js` de `legacy/labs_archive/ramsey_paley_clique/src/` (`complexity_analysis.js`, `pattern_search.js`) entraram no controle de versao em `425706c` (*autocommit: 2026-08-18*) **como insercao pura** — `276 +` e `273 +`, zero linhas removidas — e o commit inicial do repositorio e `9110195`, de **14/jul/2026**. Logo nao existe no repositorio nenhuma versao desses scripts tal como estavam em **24/mai/2026**, a data das celulas `C-076`, `C-078` e `C-081` que os citam como evidencia.
+
+## Por que vale
+
+Medido em ato em `RC-T-052` (achado 2, `maior`). A retratacao de `C-081` afirma provenance como fato — *"o 1,17 e da tabela P7 de pattern_search.js"* — e sustenta o outro lado do argumento numa execucao de `complexity_analysis.js` **como ele esta hoje**. A explicacao rival barata (*uma versao anterior imprimia a razao sobre uma amostra maior e foi editada depois*) nao e excluivel por nenhum artefato deste repositorio.
+
+Neste caso concreto a retratacao sobrevive, porque tem uma segunda sustentacao imune ao rival: a media exata sobre os 95 primos declarados e `1,5512` e `omega(P_1201)=13`, fatos sobre `omega(P_p)` que nenhuma edicao de script muda. **Mas a sobrevivencia foi por sorte da tarefa, nao por medicao do repositorio.** O que se perde ao nao fazer: toda retratacao futura que precise datar um artefato legado — e retratar erro de escopo quase sempre precisa — bate no mesmo limite, e a proxima pode nao ter a segunda perna.
+
+## Custo estimado
+
+Medio, e a decisao antes do trabalho. Nao ha o que restaurar: os arquivos entraram sem historico, e o estado de 24/mai pode simplesmente nao existir mais em lugar nenhum. O trabalho barato e **declarar o limite** — registrar em `MAPEAMENTO-LEGADO.md` ou em `propriedade.md` que artefatos de `legacy/labs_archive/` nao tem historico anterior a 18/ago, para que quem os data saiba que esta inferindo. O trabalho caro, e talvez impossivel, e procurar backup ou copia anterior fora do repositorio, que e do dono.
+
+## Critério de morte
+
+Rodar `git log --follow` sobre os dois arquivos e procurar commit anterior a 24/mai/2026, ou qualquer artefato no repositorio que registre o conteudo deles naquela data (hash, copia congelada em bundle antigo, transcricao em documento de evidencia). Se existir, o estado de 24/mai e recuperavel e este registro e leitura errada. Morre igualmente se `MAPEAMENTO-LEGADO.md` ja declarar a ausencia de historico — ai o limite ja esta documentado e so nao foi lido.
+
+## Busca de duplicata
+
+Rodado `grep -ril "legacy" research/oportunidades/*.md | xargs grep -lic "historico\|versao"`. A mais proxima e `OP-197` (o `.c` de `research/evidencias/` nao podia ser congelado por falha de parse), que mede **acesso a artefato legado pelo montador**, nao datacao dele. `OP-178` toca `C-076` mas mede o rotulo condicional do `O(p^1,88)`, nao a proveniencia do script. Nenhuma mede a ausencia de historico anterior ao baseline. Nenhuma duplicata encontrada.
+
+## Decisão
+
+<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->

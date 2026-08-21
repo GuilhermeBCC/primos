@@ -1,14 +1,14 @@
 ---
-id: montagem:T-052:d07780eb-6d58-4833-b2db-a7d63a2d6f88
+id: montagem:T-052:6a74f0c4-ec9e-4f5e-bdef-6ff62cc57a1d
 tipo_documento: operacao.manifesto_contexto
 estado_documental: em_revisao
-criado_em: 2026-08-19
-atualizado_em: 2026-08-19
+criado_em: 2026-08-21
+atualizado_em: 2026-08-21
 autoria: Guilherme Farias Lima
 gerado_por: montador-contexto
 tarefa_id: T-052
 papel: agente-cientifico
-tarefa_sha256: 74c99e524eda35a6ac2e09e65e5af3fc7f7b14bcc71f2286ae0bf4bf9890896c
+tarefa_sha256: 4941301f00e6165d41b54397dff6205d43162a415e8c59d7c9d64710207b6676
 outbox: [resultado.md]
 outbox_opcional: [propostas.md]
 ---
@@ -18,6 +18,63 @@ outbox_opcional: [propostas.md]
 ## Instrucoes
 
 Ordem direta do dono em 2026-08-15, prioridade 0, furando o teto de 12 tarefas vivas (precedente: T-050). Oportunidade de origem: research/oportunidades/OP-105-c-081-registra-1-17-como-medida-de-95-primos-mas-o-valor-vem.md (OP-105, estado aceita, com criterio declarado e escopo gravado). Medicao que sustenta: research/evidencias/externas/MED-C081-omega-exato-ate-1493.md, regeneravel em 2,2s por research/evidencias/omega-paley-exato.c. PRIMEIRO: reproduza a medicao voce mesmo antes de escrever qualquer coisa (compile e rode os dois modos, inclusive o cross-check sem a reducao arco-transitiva); a tarefa nao e transcrever o numero de outro ator. ESCOPO: (1) texto de R-14 para a secao 3 do REGISTRY, append-only, citando C-078 como origem real do 1,17; (2) substituicao da tabela empirica pela exata; (3) omega(P_p)=O(polylog p) registrado como o claim vivo que sobrevive. NAO promover claim, nao classificar e nao escrever em obsidian/: a barra de promocao e AGENTS.md secao 2.5 e quem a atravessa e o revisor-integrador. A nota de alerta ja posta na celula de C-081 e sinalizacao da secao 2.4 e NAO e a retratacao. Nao tocar C-076 nem C-078: eles mediram o que mediram e estao certos no escopo deles; o defeito e a migracao de escopo entre C-078 e C-081. Criterio de aceitacao: a entrega declara o que mediu, o que nao mediu, e o limite do que afirma.
+
+### REESCOPE DE 2026-08-21 — leia isto antes do paragrafo acima
+
+O paragrafo de escopo acima e a ordem original do dono, de 2026-08-15, e continua valendo
+como contrato de fundo. Mas esta tarefa **ja foi executada e ja foi criticada**: a rodada 1
+entregou `RES-T-052` (congelado neste bundle), e o parecer `RC-T-052` (tambem congelado)
+saiu **bloqueante**. O dono reescopou a tarefa em 2026-08-21, e o texto abaixo e a ordem
+dele, verbatim do evento 000013 de `T-052`:
+
+> Reescopada para o achado 1 de RC-T-052, o unico bloqueante: separar o destino das duas
+> pernas da retratacao, de modo que a superficie append-only nao afirme como estabelecido o
+> que a secao 10 da propria entrega declara como nao verificado. O parecer oferece duas
+> saidas e diz que qualquer uma serve, e se recusa a escolher por ser tese substituta.
+> ESCOLHA DO DONO, 2026-08-21, para a tarefa nao voltar a parar na mesma bifurcacao: vale a
+> SAIDA 1, a barata — a perna 'O(log p)' desce a CONTESTADO e o texto de R-NN retrata apenas
+> o que tem artefato, o 1,17 como medida de 95 primos. A saida 2 (conferir Graham-Ringrose
+> 1990 na fonte e registrar com marcador de profundidade) exige acesso a literatura que esta
+> cadeia nao tem, e o parecer e explicito em que ela e a alternativa cara e nao o preco do
+> parecer. Achados 2 e 3 sao maior e o 4 e menor: nao impedem integracao sozinhos.
+> Destravada por ordem do dono. Ao encerrar, resolva o parecer com
+> 'node research/ferramentas/revisao-critica.js resolver', comando que passou a existir hoje.
+
+**O que isso significa em trabalho concreto:**
+
+1. **Nao remeça a medicao.** O parecer diz, na secao "O que nao caiu", que reproduziu os 9
+   numeros da secao 4.3 de `RES-T-052` digito a digito em compilacao independente, e que os
+   tres criterios de morte foram medidos e nenhum disparou. A medicao exata **sobreviveu a
+   critica**. O produtor (`omega-paley-exato.c`) segue congelado neste bundle e voce pode
+   roda-lo se quiser conferir, mas reproduzi-lo do zero nao e mais o trabalho desta rodada:
+   o trabalho e o **texto**;
+2. **Separe as duas pernas** (achado 1, o unico bloqueante). A retratacao proposta na rodada 1
+   derrubava, com uma linha `R-NN` so, duas coisas de status diferente: (a) o `1,17` como
+   medida de 95 primos — que **tem artefato** e cai; e (b) o rotulo "consistente com
+   omega=O(log p)" — que so cai pelo passo Graham-Ringrose (1990) da secao 6 de `MED-C081`,
+   que **ninguem nesta cadeia leu na fonte** (`OP-209`). Pela saida 1: a linha de retratacao
+   retrata **somente** (a); a perna (b) desce a **contestado**, registrada como disputa
+   aberta, e o texto append-only **nao** pode afirma-la como estabelecida;
+3. **Reescreva o provenance como inferencia datada** (achado 2, maior). O parecer mediu que
+   os `.js` legados entraram no git como insercao pura em 18/ago sobre baseline de 14/jul,
+   logo o estado de 24/mai nao existe no repositorio e a atribuicao do `1,17` a
+   `pattern_search.js` **nao e excluivel** — e inferencia, e o texto tem de dize-lo assim
+   (`OP-210`);
+4. **Uma causa por linha de retratacao** (achado 3, maior): o texto da rodada 1 declara duas
+   causas independentes onde a secao 7 do papel `revisor-critico` pede uma;
+5. **Achado 4 e `menor`**: a tabela da "faixa fresca" publica 3 de 20 linhas sob cabecalho
+   que nomeia a faixa inteira. Registre e siga.
+
+**O que NAO mudou:** o ID `R-14` continua em disputa (`OP-203`, tres reivindicantes,
+`RETRACTIONS.md` conferido nesta rodada por `tail -3` e ainda terminando em `R-13`) —
+declare a disputa, nao escolha o numero. Continua proibido promover claim, classificar rigor
+e escrever em `obsidian/`. Continua valendo nao tocar `C-076` nem `C-078`.
+
+**Encerramento:** `RC-T-052` esta com `estado: aberta` e severidade `bloqueante`. Enquanto
+estiver assim, a porta `PARECER_BLOQUEANTE_ABERTO` barra a tarefa. Quem encerra resolve o
+parecer com `node research/ferramentas/revisao-critica.js resolver`. Voce, executor, entrega
+na `outbox/` e declara na entrega se considera o achado 1 sanado e por que — a resolucao em
+si nao e sua.
 
 Use somente o bundle. Nao leia o repositorio nem escreva fora da outbox. Se faltar contexto, registre a lacuna sem pesquisar por conta propria.
 
@@ -100,39 +157,93 @@ Congelados junto, porque a tarefa exige medir contra eles e nao contra a lembran
   **nao** a atravessa, e nao precisa do texto para nao atravessar. Se a sua conclusao
   depender de ler `AGENTS.md`, registre a lacuna em vez de reconstrui-lo de memoria.
 
+### Nota de montagem (montador-contexto, agente-1, rodada 2, 2026-08-21)
+
+Remontagem, nao montagem nova. A nota da rodada 1 acima continua inteira e verdadeira; esta
+diz **so o que mudou** entre 2026-08-19 e hoje.
+
+#### 1. Conflito de norma, declarado antes de tudo
+
+Montei o bundle da rodada 1 **e** emiti `RC-T-052` como `revisor-critico`. Agora remonto o
+bundle do reescope que aquele parecer causou. `PAPEIS.md` secao 9 permite que o montador
+coincida com o critico por decisao deliberada, e a agenda desta rodada nao ofereceu outro
+ator (`T-052` foi a unica ordem servivel para `agente-1`; as outras 13 vieram em
+`recusadas`). Fica declarado: **quem escreveu o parecer escreveu tambem estas instrucoes**.
+Terceira ocorrencia de `OP-125` na mesma tarefa. Nao reescrevi o achado — copiei a ordem do
+dono verbatim e traduzi os quatro achados em itens de trabalho; a tese substituta continua
+nao sendo minha.
+
+#### 2. Sete fontes tinham mudado no repositorio desde a rodada 1
+
+O bundle antigo nao podia mais ser reconstruido: sete dos 44 `sha256` divergiam. Conferidos
+um a um e atualizados, nenhum deles tocando o objeto desta tarefa:
+
+| fonte | o que mudou |
+|---|---|
+| `legacy/brain/REGISTRY.md` | commit `fe76a62` (21/ago) — `git diff 425706c fe76a62` mostra 4 insercoes e 3 remocoes: `C-020`, `C-043`, divisao de `C-097` e nascimento de `C-112`. **A celula de `C-081` nao foi tocada** |
+| `research/migracao/propriedade.md` | `hash_legado` de `C-076`, `C-078` e `C-081` ja aponta para o `REGISTRY.md` novo; a fase dos tres continua `preparada`, entao a exclusao por dual-write da nota da rodada 1 continua valendo |
+| `research/governanca/PAPEIS.md`, `papeis/revisor-critico.md`, `protocolos/ciclo-tarefa.md`, `taxonomia/estados.md`, `schemas/tarefa.schema.md` | norma viva; congelados no estado de hoje |
+
+#### 3. Cinco fontes novas congeladas
+
+`RC-T-052` (o parecer), `RES-T-052` (a entrega da rodada 1), `PROP-T-052` (as 5 propostas
+ja confirmadas), `OP-209` e `OP-210`. As duas primeiras sao o que o reescope corrige — sem
+elas voce estaria reescrevendo as cegas o texto que o parecer criticou.
+
+**Cuidado operacional:** `RES-T-052` e `PROP-T-052` vivem em
+`research/tarefas/T-052/outbox/`, que e onde **voce** vai escrever. Escrever `resultado.md`
+sobrescreve a entrega da rodada 1 no disco. As copias congeladas em `bundle/arquivos/`
+preservam o original, e e por isso que elas estao no bundle.
+
+#### 4. `OP-204` a `OP-208` ficaram de fora, de proposito
+
+Sao as cinco propostas da rodada 1, ja confirmadas e ja na fila. Tres delas (`OP-204`,
+`OP-205`, `OP-206`) sao anomalias medidas dentro de `MED-C081`, e o parecer confirmou as
+tres — mas nenhuma e o achado 1, que e o unico bloqueante e o unico escopo desta rodada.
+Estao nomeadas em `## Exclusoes` e o corpo delas esta resumido em `PROP-T-052`, que **esta**
+congelado. Nao as procure no repositorio: se precisar de uma, registre a lacuna.
+
+#### 5. O que esta montagem nao fez
+
+- nao rodou o portao de precedencia inteiro de novo: conferi so o que podia ter mudado, o
+  ledger `RETRACTIONS.md` (`tail -3`, ainda termina em `R-13`) e as ocorrencias vivas de
+  `R-14` (`grep -rIn -- '\bR-14\b' research legacy`, mesmos tres reivindicantes de `OP-203`);
+- nao decidiu se o achado 1 esta sanado — isso e da entrega e do rito, nao da montagem;
+- nao resolveu `RC-T-052`, que segue `aberta` e `bloqueante` de proposito.
+
 ## Arquivos
 
 | entidade | caminho | sha256 | finalidade |
 |---|---|---|---|
-| SRC-BRAIN-REGISTRY | legacy/brain/REGISTRY.md | 6b62cde389b477e9d6bc0cd569b258fadef887d410c8e74287f275d179606003 | fonte cientifica autoritativa |
+| SRC-BRAIN-REGISTRY | legacy/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | fonte cientifica autoritativa |
 | SRC-BRAIN-STATE | legacy/brain/.research/STATE.md | 1abcb23d25b020939d75ddcf6ea497a8451f168bea10069d5873b6b5168127ab | fonte cientifica autoritativa |
 | SRC-BRAIN-RETRACTIONS | legacy/brain/.research/RETRACTIONS.md | 662e222bdca8dd60c6e7493c003e7a18c0b2a4b24e7710212c0568f8ecda902d | fonte cientifica autoritativa |
 | research.manifesto | research/MANIFESTO.md | bd653976788a6836a9930af55b3a951609d752e89f1e9ecb7dca0391d1c6b653 | perfil normativo e papel |
 | research.taxonomia.documentos.v1 | research/taxonomia/documentos.md | 159494c95a1e0de09d5c7c468a56f044f43bead4f0f3f6bff76cde63f8c451ee | perfil normativo e papel |
 | research.taxonomia.enunciados.v1 | research/taxonomia/enunciados.md | eb92e1a59d4ee065a4e08f24e63271ca8ce96f67a45a2b1a7d3d295a8cd3210c | perfil normativo e papel |
-| research.taxonomia.estados.v1 | research/taxonomia/estados.md | b274433a52faf0287502589110bd62195d53d41f9213a58994ff5616600b31e6 | perfil normativo e papel |
+| research.taxonomia.estados.v1 | research/taxonomia/estados.md | c0eae04d9ac7282f204d5297631b5d9852fe181d8d4326cd82420301aa053ae1 | perfil normativo e papel |
 | research.taxonomia.relacoes.v1 | research/taxonomia/relacoes.md | e97e3c7038b3bac52e6f7b52d653bcfa08c91837ff4c35f91cb02d192a76eed0 | perfil normativo e papel |
 | research.taxonomia.aliases-legado.v1 | research/taxonomia/aliases-legado.md | fa2e0cb893cc49b3bd1b2c8c2f1202a60eb7698bd6fa26a39e4f9e0fa0b95114 | perfil normativo e papel |
 | research.schemas.documento.v1 | research/schemas/documento.schema.md | 6a351f2c87d4677e57329ac098f52cbcfba8f50e31fb9e6243ac3643566ec5db | perfil normativo e papel |
 | research.schemas.evidencia.v1 | research/schemas/evidencia.schema.md | dca455f26d0c59936bca9f323a85f9a82078dc536f747cd3150ee95cc4d7b2df | perfil normativo e papel |
 | research.schemas.estudo.v1 | research/schemas/estudo.schema.md | 6a48d2ff5f1cf73eb07ba4deffa6176d664dc450f84aee7c0ad2821b49546269 | perfil normativo e papel |
-| research.schemas.tarefa.v1 | research/schemas/tarefa.schema.md | 23f69c66722dd48d5975bbafaa75b65d025ebcdee570c502ff45e44519853734 | perfil normativo e papel |
+| research.schemas.tarefa.v1 | research/schemas/tarefa.schema.md | 66a2fc0d49eca0ff1044cb763f7f240fbc4e929ec5138ff223935dcad9562864 | perfil normativo e papel |
 | research.schemas.evento.v1 | research/schemas/evento.schema.md | e25943cc318d37432232b54c1267618fba901361c8872294c8dded4ce8d95732 | perfil normativo e papel |
 | research.protocolo.isolamento-aplicacao.v1 | research/governanca/protocolos/isolamento-aplicacao.md | a268d3d96c19c9f2d8c8f7bf14ccc591f69f98e2ffab45ac672be7cf4f470512 | perfil normativo e papel |
-| research.protocolo.ciclo-tarefa.v1 | research/governanca/protocolos/ciclo-tarefa.md | e4a3bcc33b141fed052591eee9fa92c9c51e83b395a6568c05db92837581d9f4 | perfil normativo e papel |
+| research.protocolo.ciclo-tarefa.v1 | research/governanca/protocolos/ciclo-tarefa.md | 7d48ba5dcc613a7e44342ae89e4d8f56b92d2254e5de90b935cf7866b6f3d4ff | perfil normativo e papel |
 | research.papel.agente-cientifico.v1 | research/governanca/papeis/agente-cientifico.md | 9307acc851c8af6a953d9ee21d039e852db83277c9794731b9420b713bbc3566 | perfil normativo e papel |
-| research.governanca.papeis.v1 | research/governanca/PAPEIS.md | e2d66730edf54ef9185202e6aa46b9d3a3ffc1d22dd5f70ba75e28917caea0f1 | Wikilink normativo de research/MANIFESTO.md |
+| research.governanca.papeis.v1 | research/governanca/PAPEIS.md | efe2bff40086d9312a1d738f4ad499511d849bc53113ee449210d07e53a26aea | Wikilink normativo de research/MANIFESTO.md |
 | research.migracao.mapeamento-legado.v1 | research/migracao/MAPEAMENTO-LEGADO.md | 4e13b60ae68558cfb33ed00454b57d32c3043a1b0bdebc4009afebc5e756d752 | Wikilink normativo de research/taxonomia/aliases-legado.md |
 | research.schemas.cabecalho.v1 | research/schemas/cabecalho.schema.md | 7e364f1de1d13adbb8a73a57644fdd9df9e02a319635e943443ddb3b2813f68b | Wikilink normativo de research/schemas/documento.schema.md |
 | research.schemas.historico.v1 | research/schemas/historico.schema.md | 4dc09a98a34fcaca9bd6d306fa14da0057b45887eb3e7ba76873282daeeda17e | Wikilink normativo de research/schemas/documento.schema.md |
 | research.papel.planejador.v1 | research/governanca/papeis/planejador.md | bda68d6995a32d8af2aef074bed80ca0511d4bb70dbaf75500b43624fa8f1f46 | Wikilink normativo de research/governanca/PAPEIS.md |
 | research.papel.curador.v1 | research/governanca/papeis/curador.md | 8300a069361cbc58cafab342abb04694231f0500090b232aa61a5e51b26cf293 | Wikilink normativo de research/governanca/PAPEIS.md |
 | research.papel.diretor.v1 | research/governanca/papeis/diretor.md | 590023eadeed99f379fc7a74f02ebf7fe3fece9dcdc6c9fb8f92c1ffce2c48e4 | Wikilink normativo de research/governanca/PAPEIS.md |
-| research.papel.revisor-critico.v1 | research/governanca/papeis/revisor-critico.md | d4ce2958c6c5c1a2b1446dfbfaa343c21eb25e7568b19e6cfde4760cdec85589 | Wikilink normativo de research/governanca/PAPEIS.md |
+| research.papel.revisor-critico.v1 | research/governanca/papeis/revisor-critico.md | 6107f18ff7e9f251bfda77aab1bdd6710c756fa4625070c65fc77d3ae940ab92 | Wikilink normativo de research/governanca/PAPEIS.md |
 | research.protocolo.melhoria-continua.v1 | research/governanca/protocolos/melhoria-continua.md | 2d7584ef7c6326e928dc0ef783c33dd8b89ed29597c8b4f4965a4a187a639754 | Wikilink normativo de research/governanca/PAPEIS.md |
 | research.protocolo.pulso-da-pesquisa.v1 | research/governanca/protocolos/pulso-da-pesquisa.md | 032aace14e8c19780a13b265accfb86f6ff6f6dc2d5d640040b458ae3a69c456 | Wikilink normativo de research/governanca/PAPEIS.md |
 | research.governanca.convivencia.v1 | research/governanca/PROTOCOLO-DE-CONVIVENCIA.md | 8a8ef817dc9a4a82af63a6b80cda92f944c39e5eba02f8236f4673393e5f2043 | Wikilink normativo de research/migracao/MAPEAMENTO-LEGADO.md |
-| research.migracao.propriedade.v1 | research/migracao/propriedade.md | 4e115eae6c177ec711ae809634e3706345c22d245834b12510ea4b912a909e1a | Wikilink normativo de research/migracao/MAPEAMENTO-LEGADO.md |
+| research.migracao.propriedade.v1 | research/migracao/propriedade.md | 130ccb3ac16d3025155666d66e90ea13584025ae2aa6de26c5328db6f8c730ce | Wikilink normativo de research/migracao/MAPEAMENTO-LEGADO.md |
 | research.migracao.equivalencias.v1 | research/migracao/equivalencias.md | 600d138d7d3830c0dace000c5d6614c02a750ad0f242611bc05a9b5874b78e35 | Wikilink normativo de research/migracao/MAPEAMENTO-LEGADO.md |
 | research.protocolo.historico-arquivo.v1 | research/governanca/protocolos/historico-de-arquivo.md | 2b74778742f47b73031fd2ca5a3b8669ba4fa77a61ba21bbb3a82fa409c8c3fd | Wikilink normativo de research/schemas/historico.schema.md |
 | research.protocolo.oportunidades.v1 | research/governanca/protocolos/oportunidades.md | 9135522ec8d956e52b2f947d0500f6d2f598752de7ecad85ba17ae57aa4011cd | Wikilink normativo de research/governanca/protocolos/melhoria-continua.md |
@@ -148,6 +259,11 @@ Congelados junto, porque a tarefa exige medir contra eles e nao contra a lembran
 | SRC-LAB-RAMSEY-COMPLEXITY-ANALYSIS | legacy/labs_archive/ramsey_paley_clique/src/complexity_analysis.js | c67c2d725db656044f2f58e9104d20ddf466e7726e5ea81f851e4cd79b37abae | evidencia CITADA por C-081; primeiro criterio de morte da tarefa exige roda-la |
 | SRC-LAB-RAMSEY-PATTERN-SEARCH | legacy/labs_archive/ramsey_paley_clique/src/pattern_search.js | ee3ee0916f4c7a1a9018f0c3b9ea415339458bc20b322b7f2eafc3bf6f1e3a11 | evidencia de C-078, origem real do 1,17 (tabela P7, 5 primos) |
 | SRC-BRAIN-PROPOSTA-P-017 | legacy/brain/propostas/P-017_retratacao_preprint_coordenadas_primoriais/PROPOSTA.md | 5a55516495610475b64d01d4ad5257d167111c508feec13ad9ce8fb6c6b647f0 | terceiro reivindicante de R-14, com o texto da linha ja redigido (OP-203) |
+| RC-T-052 | research/revisoes/RC-T-052-a-perna-que-derruba-o-rotulo-o-log-p-e-uma-citacao-que-ningu.md | b62daf4ada47d1dd0bbe17e5c27353cd70ee00cfa828ad1345ea875c4a26e252 | o parecer bloqueante que reescopou esta tarefa; o achado 1 e o unico trabalho desta rodada |
+| RES-T-052 | research/tarefas/T-052/outbox/resultado.md | 1d138562b3adb3682765b475cb1c4364ce919f3d7323ab6acd94cca518a0651e | entrega da rodada 1, congelada: a medicao NAO caiu e nao se remede; so o texto proposto muda |
+| PROP-T-052 | research/tarefas/T-052/outbox/propostas.md | 9f1e80ad66a55b7ed8ee1317ea3d67ace0bad6a0bd023da6fad89a08a86f706f | as 5 propostas da rodada 1, ja confirmadas (OP-204 a OP-208); nao reproponha o que ja esta na fila |
+| OP-209 | research/oportunidades/OP-209-med-c081-secao-6-sustenta-o-passo-graham-ringrose-com-a-fras.md | de3fc0527290ce63ce1674bdfac7e2183d267de7ded991c204e50ffe6e8a8db5 | aberta pelo achado 1: a perna Graham-Ringrose nao tem leitura de fonte nesta cadeia |
+| OP-210 | research/oportunidades/OP-210-o-repositorio-nao-guarda-o-estado-de-24-mai-dos-js-legados-d.md | 7013603afad6a7bd620ed38c1b356aed4c1889b2e33948a81a2b4196a54e8564 | aberta pelo achado 2: o provenance do 1,17 nao e excluivel pelo repositorio |
 
 ## Exclusoes
 
@@ -157,6 +273,11 @@ Congelados junto, porque a tarefa exige medir contra eles e nao contra a lembran
 | research/evidencias/brain/C-076/evidencia.md | idem C-081: fase preparada, autoritativo e legacy/brain/REGISTRY.md |
 | research/evidencias/brain/C-078/evidencia.md | idem C-081: fase preparada, autoritativo e legacy/brain/REGISTRY.md |
 | AGENTS.md | fora do alcance do resolvedor de fontes (so research/ ou raiz legada); citado pelo escopo como barra de promocao, que esta tarefa nao atravessa (OP-176) |
+| research/oportunidades/OP-204-...md | anomalia da rodada 1 contra MED-C081 (26/26 do cross-check sao 21/21): ja confirmada e na fila; fora do reescope, que e so o achado 1 de RC-T-052 |
+| research/oportunidades/OP-205-...md | idem OP-204 (1,9380 x 1,9378 em p=1373) |
+| research/oportunidades/OP-206-...md | idem OP-204 (a secao 8 de MED-C081 nao regenera a coluna n(p)) |
+| research/oportunidades/OP-207-...md | achado de processo sobre tentativas.jsonl; nao toca o objeto cientifico desta tarefa |
+| research/oportunidades/OP-208-...md | achado sobre a escala R0-R4; na fila, e esta tarefa nao atribui rigor (nao promove claim) |
 
 ## Referencias nao resolvidas
 

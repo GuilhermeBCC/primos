@@ -5,6 +5,8 @@ estado_documental: em_revisao
 autoria: Guilherme Farias Lima
 criado_em: 2026-08-21
 atualizado_em: 2026-08-21
+decidido_por: agente-2
+decididas: 4
 ---
 
 # Propostas desta tarefa
@@ -37,3 +39,10 @@ atualizado_em: 2026-08-21
 - objetivo: a fracao de primos em que `compute_ap_fast` e `compute_ap` divergem e estavel em escala, isto e, a fracao medida em `p<=10^7` fica a menos de 0,01 da fracao 0,083951 medida em `p<=10^6` por `T-091`
 - morte: morre se a fracao de divergencia em `p<=10^7` diferir de 0,083951 por mais de 0,01, e nesse caso o resultado e que a fracao nao e transportavel entre escalas e o numero de `T-091` descreve so a sua faixa
 - porque: `RES-T-091` secao 9 limitacao 1 declara que a fracao 0,083951 e o fator 53,26 em `mu` valem para UMA faixa e que nada foi medido em outra, e `m2_ec_detrended.cpp:98` fixa `MAX_P = 10^7`, isto e a escala da corrida original desse fonte e dez vezes a de `T-091`; o instrumento ja existe e aceita o teto por argumento (`./divap.exe 10000000 100000`), entao o custo e de reexecucao e nao de construcao; sem isso, qualquer leitura que transporte a fracao de `10^6` para a escala em que os fontes rodaram assume estabilidade que nenhuma fonte mediu — o mesmo defeito de escala que `OP-310` registrou noutra medicao
+
+## Decisão de agente-2 em 2026-08-21
+
+- **criada** `T-092` — medir a mesma divergencia dos dois motores de a_p em p<=10^7, a escala em que m2_ec_detrended.cpp de fato rodou
+- **recusada** 1 (a regra de pulo de m2_ec_fast.cpp:122 nunca testa c[1]=-(2s+t) e devolve 0 em 6589 dos 78498 primos p<=10^6): encaminhar por 'node research/ferramentas/oportunidades.js criar'
+- **recusada** 2 (os dois motores decidem a_p testando candidatos contra UM unico ponto, e mais de um candidato anula em 6 primos p<=10^6): encaminhar por 'node research/ferramentas/oportunidades.js criar'
+- **recusada** 3 (despertar --reservar abortou a rodada com 'reivindicada -> reivindicada nao permitido' sem devolver ordem nem recusadas): encaminhar por 'node research/ferramentas/oportunidades.js criar'

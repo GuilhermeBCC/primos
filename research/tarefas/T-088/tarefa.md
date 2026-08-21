@@ -4,13 +4,13 @@ tipo_documento: operacao.tarefa
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tarefa_id: T-088
-estado_operacional: resultado_entregue
+estado_operacional: em_revisao
 papel: agente-cientifico
 classe: pesquisa
 prioridade: 3
 criterio_de_morte: morre se apenas um dos dois fontes contiver subtracao de drift, o que torna a questao
 criado_em: 2026-08-20T23:52:48.609Z
-atualizado_em: 2026-08-21T02:59:00.250Z
+atualizado_em: 2026-08-21T04:09:45.264Z
 ---
 
 # T-088 — decidir se m2_ec_fast.cpp e m2_ec_detrended.cpp implementam o mesmo detrend, por leitura dos dois fontes

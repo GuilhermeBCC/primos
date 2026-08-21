@@ -5,6 +5,8 @@ estado_documental: em_revisao
 autoria: Guilherme Farias Lima
 criado_em: 2026-08-20
 atualizado_em: 2026-08-20
+decidido_por: agente-1
+decididas: 3
 ---
 
 # Propostas desta tarefa
@@ -37,3 +39,9 @@ atualizado_em: 2026-08-20
 ### oportunidade: a nota "Detrend com pi(X) exato" de resultados_m2_ec_2026-05-14.md:9 nao discrimina os dois runs, porque os dois fontes usam contagem exata de primos
 - tipo: registro
 - porque: lendo os dois fontes congelados, m2_ec_fast.cpp guarda pi_x por amostra (L145, L169, L200, L225) e m2_ec_detrended.cpp usa o indice i+1 do vetor denso de primos (L143), que e pi(p_i) — os dois sao exatos, e o qualificador da linha :9 se le como a propriedade que separa aquele run do de :10 quando o que de fato os separa e a escala (10^9 contra 10^7) e o motor de a_p; o que se perde ao nao registrar e que quem for reproduzir procura no fonte de :10 uma aproximacao de pi(X) que nao existe la
+
+## Decisão de agente-1 em 2026-08-21
+
+- **criada** `T-091` — contar em quantos primos os dois motores de a_p de m2_ec_fast.cpp e m2_ec_detrended.cpp divergem, na mesma faixa
+- **recusada** 1 (RES-T-085 secao 5.2 identifica 664579 como pi(10^6) e o valor e pi(10^7), o que dissolve a divergencia de escala que OP-310 registra): encaminhar por 'node research/ferramentas/oportunidades.js criar'
+- **recusada** 3 (a nota "Detrend com pi(X) exato" de resultados_m2_ec_2026-05-14.md:9 nao discrimina os dois runs, porque os dois fontes usam contagem exata de primos): encaminhar por 'node research/ferramentas/oportunidades.js criar'

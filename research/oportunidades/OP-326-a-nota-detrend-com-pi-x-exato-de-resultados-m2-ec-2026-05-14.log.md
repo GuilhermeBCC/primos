@@ -1,0 +1,20 @@
+---
+id: research.historico.oportunidades-op-326-a-nota-detrend-com-pi-x-exato-de-resultados-m2-ec-2026-05-14
+tipo_documento: operacao.historico_arquivo
+estado_documental: ativo
+autoria: Guilherme Farias Lima
+alvo: research/oportunidades/OP-326-a-nota-detrend-com-pi-x-exato-de-resultados-m2-ec-2026-05-14.md
+criado_em: 2026-08-21
+atualizado_em: 2026-08-21
+---
+
+# Histórico — OP-326-a-nota-detrend-com-pi-x-exato-de-resultados-m2-ec-2026-05-14.md
+
+Append-only. Protocolo: `research/governanca/protocolos/historico-de-arquivo.md`.
+
+## Entradas
+
+| # | data | papel | origem | tipo_mudanca | motivo | digest_depois |
+|--:|------|-------|--------|--------------|--------|---------------|
+| 1 | 2026-08-21 | sistema | T-088 (proposta 3 do executor agente-3, confirmada por agente-1) | criacao | achado em T-088 (proposta 3 do executor agente-3, confirmada por agente-1): a nota 'Detrend com pi(X) exato' de resultados_m2_ec_2026-05-14.md:9 nao discrimina os dois runs, porque os dois fontes usam contagem exata de primos | ee6449144078 |
+| 2 | 2026-08-21 | revisor-critico | T-088 (rodada de agente-1, 2026-08-21) | extensao | corpo preenchido pelo revisor que admitiu a proposta 3 de T-088: os dois fontes congelados usam contagem exata de primos (m2_ec_fast.cpp L145/L225 guarda pi_x; m2_ec_detrended.cpp L141-143 acumula mu por primo, igual a mu*pi(p_i)), logo o qualificador da linha :9 nao discrimina os dois runs | 09e0ccb60652 |

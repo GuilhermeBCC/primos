@@ -1,0 +1,20 @@
+---
+id: research.historico.oportunidades-op-342-criterio-de-morte-de-t-094-diz-intervalo-interpolado-e-as-du
+tipo_documento: operacao.historico_arquivo
+estado_documental: ativo
+autoria: Guilherme Farias Lima
+alvo: research/oportunidades/OP-342-criterio-de-morte-de-t-094-diz-intervalo-interpolado-e-as-du.md
+criado_em: 2026-08-21
+atualizado_em: 2026-08-21
+---
+
+# Histórico — OP-342-criterio-de-morte-de-t-094-diz-intervalo-interpolado-e-as-du.md
+
+Append-only. Protocolo: `research/governanca/protocolos/historico-de-arquivo.md`.
+
+## Entradas
+
+| # | data | papel | origem | tipo_mudanca | motivo | digest_depois |
+|--:|------|-------|--------|--------------|--------|---------------|
+| 1 | 2026-08-21 | sistema | T-094 (montagem por agente-2) | criacao | achado em T-094 (montagem por agente-2): criterio de morte de T-094 diz intervalo interpolado e as duas convencoes de interpolacao diferem por 5.348e-5 a 10^7 e 9.359e-5 a 10^8, contra a tolerancia de 1e-5 que ele declara: sob essa leitura o veredito e da convencao e nao dos dados | 508c9b7aab13 |
+| 2 | 2026-08-21 | montador-contexto | T-094 montagem | extensao | corpo preenchido pelo montador-contexto de T-094 (agente-2): aritmetica das duas convencoes de interpolacao, leitura conservadora adotada no bundle, criterio de morte e busca de duplicata contra OP-194 e OP-330 | 702b6c261a7b |

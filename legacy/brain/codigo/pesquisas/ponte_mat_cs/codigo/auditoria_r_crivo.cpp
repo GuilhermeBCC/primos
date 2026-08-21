@@ -104,7 +104,14 @@ int main() {
     printf("3. CONCLUSÃO DA AUDITORIA\n\n");
     printf("  O fit com 10 pontos dá L = %+.4f (POSITIVO)\n", L);
     printf("  O fit sem outlier 10^9 dá L = %+.4f\n", L2);
-    printf("  AMBOS contradizem 'R_crivo -> -0.034'\n");
+    // Corrigido em 2026-08-21 pelo achado 2 de RC-C-043. A linha anterior dizia
+    // "AMBOS contradizem 'R_crivo -> -0.034'", e isso era falso para o fit de 9
+    // pontos: -0.0289 tem o MESMO sinal e a mesma ordem de grandeza de -0.034.
+    // So o fit de 10 pontos contradiz, e ele e o pior dos dois por ~30x em RMSE.
+    printf("  So o fit de 10 pontos contradiz 'R_crivo -> -0.034': da limite POSITIVO,");
+    printf(" e e o pior dos dois por ~30x em RMSE (outlier x=10^9 vale -0.153).\n");
+    printf("  O fit de 9 pontos NAO contradiz o sinal: %+.4f, mesmo sinal do valor", L2);
+    printf(" original, ~15%% de diferenca em magnitude.\n");
     printf("  O relatório original tinha ERRO DE SINAL no limite!\n");
 
     return 0;

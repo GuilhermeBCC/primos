@@ -17,3 +17,4 @@ Append-only. Protocolo: `research/governanca/protocolos/historico-de-arquivo.md`
 | # | data | papel | origem | tipo_mudanca | motivo | digest_depois |
 |--:|------|-------|--------|--------------|--------|---------------|
 | 1 | 2026-08-11 | revisor-critico | decisao das oportunidades abertas | criacao | parecer de merito emitido ao decidir as oportunidades abertas; achados verificados contra os artefatos citados | 536673d48ff9 |
+| 2 | 2026-08-21 | arquiteto | ordem do dono: destravar os pareceres bloqueantes abertos, 2026-08-21 | extensao | os dois achados bloqueantes pediam escrita em superficies legadas (o enunciado no REGISTRY e a linha de conclusao do .cpp) e nenhum papel da pipeline tem essa autoridade, entao o parecer ficou 10 dias aberto sustentando um numero cujo sinal a propria evidencia citada contradizia | 29ad90ca3891 |

@@ -5,13 +5,43 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 alvo_entidade: C-043
 severidade: bloqueante
-estado: aberta
+estado: resolvida
 origem: decisao das oportunidades abertas
 criado_em: 2026-08-11
-atualizado_em: 2026-08-11
+atualizado_em: 2026-08-21
 ---
 
 # RC-C-043 — o numero nao se sustenta, mas a auditoria que o contesta tambem erra a conclusao
+
+> `estado: resolvida` em 2026-08-21 pelo arquiteto, por ordem do dono de destravar os
+> pareceres bloqueantes abertos. **Os dois achados bloqueantes foram enactados, cada um na
+> superficie que o parecer nomeia.**
+>
+> **Achado 1** — o enunciado de `C-043` em `legacy/brain/REGISTRY.md` deixou de ser
+> `R_crivo = -0.034` e passou a ser, na forma que o proprio parecer redigiu:
+> *R_crivo(x) < 0 em todo x medido em [10^9, 10^18], crescendo monotonicamente em direcao a
+> zero; a extrapolacao `L + a/ln(x)` sobre os 9 pontos com x >= 10^10 da L = -0,0289 (RMSE
+> 6,5e-4), condicionada a exclusao declarada de x = 10^9*. Rigor sustentado declarado na
+> celula: **R2**. `C-043` **nao foi retratado**, pelo motivo que o parecer da: cai o numero,
+> nao o sinal.
+>
+> **Achado 2** — a linha de conclusao de `auditoria_r_crivo.cpp` foi corrigida. Ela imprimia
+> *"AMBOS contradizem 'R_crivo -> -0.034'"*, e isso e falso para o ajuste de 9 pontos, cujo
+> -0,0289 tem o mesmo sinal e a mesma ordem de grandeza. Agora imprime que so o ajuste de 10
+> pontos contradiz, e que ele e o pior dos dois por ~30x em RMSE. **Recompilado e reexecutado
+> nesta rodada** (`g++ -O2 -std=c++17`): reproduz +0,0341 em 10 pontos com RMSE 0,019508, e
+> -0,028887 em 9 pontos — os mesmos numeros que a tabela deste parecer registrou. A ultima
+> linha (*"ERRO DE SINAL no limite"*) permanece, porque continua verdadeira.
+>
+> As 84 entidades que fixavam o digest do `REGISTRY` foram recertificadas por
+> `research/ferramentas/recertificar.js`; `validar.js` passa.
+>
+> **O que este parecer NAO resolve, e segue de pe:** o achado 3 (`maior`) — a exclusao de
+> x = 10^9 decide o sinal e nao foi declarada como criterio previo, e separar *"converge para
+> -0,029"* de *"cresce devagar sem limite"* exige pontos em x >= 10^19, que e **medicao
+> nova**. Isso esta agora escrito na celula e continua sendo tarefa, nao conserto de texto.
+> `OP-015` (a linha errada da auditoria) esta enactada aqui e pode ser encerrada por quem
+> cuida da fila; `OP-010` e `OP-177` incidem sobre a mesma linha e nao foram avaliadas.
 
 ## Contrato e execução
 

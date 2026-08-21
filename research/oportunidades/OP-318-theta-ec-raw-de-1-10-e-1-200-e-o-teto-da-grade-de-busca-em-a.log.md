@@ -1,0 +1,19 @@
+---
+id: research.historico.oportunidades-op-318-theta-ec-raw-de-1-10-e-1-200-e-o-teto-da-grade-de-busca-em-a
+tipo_documento: operacao.historico_arquivo
+estado_documental: ativo
+autoria: Guilherme Farias Lima
+alvo: research/oportunidades/OP-318-theta-ec-raw-de-1-10-e-1-200-e-o-teto-da-grade-de-busca-em-a.md
+criado_em: 2026-08-21
+atualizado_em: 2026-08-21
+---
+
+# Histórico — OP-318-theta-ec-raw-de-1-10-e-1-200-e-o-teto-da-grade-de-busca-em-a.md
+
+Append-only. Protocolo: `research/governanca/protocolos/historico-de-arquivo.md`.
+
+## Entradas
+
+| # | data | papel | origem | tipo_mudanca | motivo | digest_depois |
+|--:|------|-------|--------|--------------|--------|---------------|
+| 1 | 2026-08-21 | sistema | T-087 | criacao | achado em T-087: theta_EC RAW de 1.10 e 1.200 e o teto da grade de busca em alpha, nao um minimo medido: os dois valores sao bit-identicos em 10^6 e 10^9, escalas cujos dados nao tem nada em comum | 17a142c03a8b |

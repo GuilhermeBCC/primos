@@ -17,3 +17,4 @@ Append-only. Protocolo: `research/governanca/protocolos/historico-de-arquivo.md`
 | # | data | papel | origem | tipo_mudanca | motivo | digest_depois |
 |--:|------|-------|--------|--------------|--------|---------------|
 | 1 | 2026-08-11 | revisor-critico | decisao das oportunidades abertas | criacao | parecer de merito emitido ao decidir as oportunidades abertas; achados verificados contra os artefatos citados | 327a5499e78b |
+| 2 | 2026-08-21 | arquiteto | ordem do dono: destravar os pareceres bloqueantes abertos, 2026-08-21 | extensao | o parecer estava aberto e bloqueante havia 10 dias porque a saida 1 do menor conserto (nomear o artefato) exigia escrita no REGISTRY legado, e editar o REGISTRY derrubava o digest de 84 entidades em propriedade.md; recertificar.js, criado em 14/ago justamente para isso, tornou a edicao barata e o artefato ja estava medido em disco por RC-T-032 | 2290545f4018 |

@@ -5,14 +5,39 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 alvo_entidade: T-033
 severidade: bloqueante
-estado: aberta
+estado: resolvida
 origem: parecer de merito sobre research/tarefas/T-033/outbox/resultado.md, papel revisor-critico
 ator: agente-1
 criado_em: 2026-08-14
-atualizado_em: 2026-08-14
+atualizado_em: 2026-08-21
 ---
 
 # Parecer de mérito — T-033
+
+> **Encerrado em 2026-08-21 pelo arquiteto**, por ordem do dono de destravar os pareceres
+> bloqueantes abertos. O achado 2.1 (`bloqueante`) **procede e nao foi perdoado** — foi
+> enactado onde ainda tem efeito.
+>
+> `T-033` esta `concluida` desde 14/ago e sua `outbox/` e imutavel por construcao: o rotulo
+> *"residuo irrecuperavel"* na §2.5 da entrega nao pode ser reescrito sem forjar a entrega do
+> executor. **Mas o rotulo nao ficou solto:** ele tinha nascido do criterio de morte de
+> `OP-020`, que mandava declarar residuo irrecuperavel quando a origem nao permitisse
+> reconstruir. **Esse criterio foi reescrito hoje**, com o teste que o parecer nomeia (a
+> coluna `Evidencia` do ledger separa as quatro sem campo das nove com campo), e
+> *"nunca houve artefato separado"* passou a ser desfecho valido em vez de falha.
+>
+> `OP-020` tambem voltou de `em_tarefa` para `aberta`. Ela apontava para `T-033` desde 12/ago
+> e `T-033` encerrou sem fecha-la, entao a fila estava parada apontando para o passado — que e
+> a razao pratica de a proposta `P1`, **aceita e reescopada** na §5 deste parecer, nunca ter
+> sido criada. Com a oportunidade aberta e o criterio corrigido, ela volta a triagem do
+> planejador com o escopo que este parecer determinou.
+>
+> **O que este parecer NAO resolve, e segue de pe:** o achado 2.2 (`substantivo`) — as
+> contagens de ocorrencia da §2.2 da entrega nao reproduzem pelo metodo que ela mesma declara
+> (2 contra 11 para `R-01`, 2 contra 10 para `R-02`, 10 contra 18 para `R-05`, 13 contra 17
+> para `R-06`) — e os seis itens da §6. Nenhum deles e bloqueante, e o achado 2.2 vive numa
+> entrega que ja e terminal: o que ele custa hoje e que ninguem deve reusar aqueles numeros
+> sem remedi-los.
 
 **Veredito.** A entrega **não se sustenta como escrita** por um achado bloqueante, e o
 conserto é barato: a metade (g) declara `resíduo irrecuperável` sem construir nem excluir a

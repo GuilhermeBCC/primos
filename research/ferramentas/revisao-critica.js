@@ -20,7 +20,7 @@
 const fs = require("node:fs");
 const path = require("node:path");
 const { dataLocal, listMarkdownFiles, parseMarkdownFile } = require("./metadata");
-const { createHistory } = require("./historico");
+const { appendHistory, createHistory } = require("./historico");
 
 const PROJECT_ROOT = path.resolve(__dirname, "..", "..");
 const DIRETORIO = path.join(PROJECT_ROOT, "research", "revisoes");
@@ -106,6 +106,40 @@ function bloqueios(projectRoot = PROJECT_ROOT) {
   return abertos;
 }
 
+// Fechar o parecer, que ate 2026-08-21 nao tinha lever nenhuma.
+//
+// Medido nesse dia: 47 pareceres no repositorio, 46 `aberta` e 1 `resolvida` — e o unico
+// resolvido foi editado a mao. A ferramenta sabia ABRIR a porta (`criar`) e sabia DIZER que
+// ela esta fechada (`bloqueios`), e nao sabia fecha-la. O efeito nao era cosmetico: `C-020`,
+// `C-043` e `C-097` passaram dez dias bloqueando promocao, e o diretor que cancelou `T-038`
+// registrou no evento 000009, textualmente, "Nao resolvi nem retirei RC-T-038: nao e
+// autoridade deste papel". Sem comando, resolver parecer virava ato sem dono.
+//
+// O que este comando NAO faz, e de proposito: nao julga se o conserto foi feito. Ele exige
+// `--motivo` e `--ator` e grava a entrada de historico no mesmo ato, porque um parecer que
+// se fecha sem dizer o que mudou e pior do que um parecer que fica aberto.
+function encerrar(options, estadoNovo) {
+  const arquivo = String(options.arquivo || "").trim();
+  if (!arquivo) throw new Error("--arquivo obrigatorio: o caminho do parecer, ex. research/revisoes/RC-C-043-....md");
+  const motivo = String(options.motivo || "").trim();
+  if (motivo.length < 30) throw new Error("--motivo obrigatorio, com no minimo 30 caracteres: diga O QUE mudou no mundo, nao que o parecer foi fechado");
+  const ator = String(options.ator || "").trim();
+  if (!ator) throw new Error("--ator obrigatorio: quem responde por este fechamento");
+  const alvo = path.resolve(PROJECT_ROOT, arquivo);
+  if (!fs.existsSync(alvo)) throw new Error(`parecer nao existe: ${arquivo}`);
+  const parsed = parseMarkdownFile(alvo);
+  const meta = parsed.metadata || {};
+  if (meta.tipo_documento !== "avaliacao.revisao_critica") throw new Error(`${arquivo} nao e avaliacao.revisao_critica`);
+  if (meta.estado !== "aberta") throw new Error(`${arquivo} ja esta '${meta.estado}'; parecer encerrado nao reabre por este comando`);
+  const data = options.data && options.data !== "true" ? options.data : dataLocal();
+  let texto = fs.readFileSync(alvo, "utf8");
+  texto = texto.replace(/^estado: aberta$/m, `estado: ${estadoNovo}`);
+  texto = texto.replace(/^atualizado_em: .*$/m, `atualizado_em: ${data}`);
+  fs.writeFileSync(alvo, texto, "utf8");
+  appendHistory(alvo, { motivo, papel: options.papel && options.papel !== "true" ? options.papel : "revisor-critico", origem: options.origem && options.origem !== "true" ? options.origem : `parecer ${estadoNovo} por ${ator}`, tipo: "extensao", data });
+  return { id: meta.id, alvo_entidade: meta.alvo_entidade, estado: estadoNovo, arquivo, data };
+}
+
 function criar(options) {
   const alvo = String(options.alvo || "").trim();
   if (!alvo) throw new Error("--alvo obrigatorio: a entidade avaliada, ex. C-043");
@@ -172,6 +206,12 @@ function main(argv) {
     console.log(`preencha o parecer e crie o historico: node research/ferramentas/historico.js criar ${r.arquivo} --motivo <causa>`);
     return 0;
   }
+  if (comando === "resolver" || comando === "retirar") {
+    const r = encerrar(opts, comando === "resolver" ? "resolvida" : "retirada");
+    console.log(`${r.id} (${r.alvo_entidade}) -> ${r.estado} em ${r.data}`);
+    console.log(`historico registrado em ${r.arquivo.replace(/\.md$/, ".log.md")}`);
+    return 0;
+  }
   if (comando === "bloqueios") {
     const abertos = bloqueios();
     if (!abertos.size) { console.log("nenhum parecer bloqueante aberto"); return 0; }
@@ -181,7 +221,11 @@ function main(argv) {
     console.log(`${abertos.size} entidade(s) bloqueada(s) para 'migrada'`);
     return 0;
   }
-  console.log("uso: revisao-critica.js <criar|bloqueios> [--alvo C-043] [--severidade bloqueante|maior|menor] [--titulo T]");
+  console.log("uso: revisao-critica.js <criar|resolver|retirar|bloqueios> [opcoes]");
+  console.log("  criar    --alvo C-043 --severidade bloqueante|maior|menor --titulo T [--origem O]");
+  console.log("  resolver --arquivo <caminho do parecer> --ator <voce> --motivo \"<o que mudou no mundo>\"");
+  console.log("  retirar  --arquivo <caminho do parecer> --ator <voce> --motivo \"<por que o achado nao procede>\"");
+  console.log("  bloqueios");
   return 1;
 }
 
@@ -190,4 +234,4 @@ if (require.main === module) {
   catch (error) { console.error(`[REVISAO] ${error.message}`); process.exitCode = 1; }
 }
 
-module.exports = { SEVERIDADES, alvoCobre, bloqueios, criar, pareceresDe, pareceresEm };
+module.exports = { ESTADOS, SEVERIDADES, alvoCobre, bloqueios, criar, encerrar, pareceresDe, pareceresEm };

@@ -5,13 +5,49 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 alvo_entidade: C-097
 severidade: bloqueante
-estado: aberta
+estado: resolvida
 origem: decisao das oportunidades abertas
 criado_em: 2026-08-11
-atualizado_em: 2026-08-11
+atualizado_em: 2026-08-21
 ---
 
 # RC-C-097 — dois enunciados sob um unico status, rigor e retratacao
+
+> `estado: resolvida` em 2026-08-21 pelo arquiteto, por ordem do dono de destravar os
+> pareceres bloqueantes abertos. **O menor conserto foi percorrido na ordem que ele mesmo
+> manda.**
+>
+> **Passo 1 — a verificacao que fechava o parecer sem divisao, se desse corolario.** Deu
+> **resultado proprio**, por tres medicoes em `legacy/labs_archive/ramsey_isomorfismo_5v/TEOREMA_COMPLETUDE.md`:
+> (i) a barreira esta rotulada **Teorema 4** (§8, "Limite Fundamental") num documento que
+> reserva "Corolario" para a §5, onde estao os Corolarios 1, 2 e 3 — o autor distingue os dois
+> e escolheu teorema; (ii) a prova acrescenta um ingrediente ausente da equivalencia, o
+> fechamento em dimensao 3 da algebra `span{I, A, J-I-A}` do SRG; (iii) carrega hipotese
+> propria e mais estreita. Isto tambem **exclui a explicacao rival** que este parecer construiu
+> ("um teorema com sua consequencia imediata") — ela era barata de excluir, e foi.
+>
+> **Passo 2 — a divisao.** Em `legacy/brain/REGISTRY.md`, `C-097` ficou com a equivalencia e a
+> barreira recebeu **`C-112`** (`no_go`), `depende_de: C-097`. `C-097` **nao foi renumerado,
+> nao foi rebaixado e nao foi retratado**, como o parecer exige.
+>
+> **Um achado que o parecer nao tinha, e que a divisao obrigou a registrar:** o enunciado
+> antigo afirmava a barreira para cospectrais **em geral**, e a prova de §8 estabelece so para
+> SRGs cospectrais **de mesmos parametros** — medido em `research/entregas/T-011-c-097.md`.
+> `C-112` nasce ja com o escopo corrigido. E `algebraic_hierarchy.py`, citado como evidencia
+> desde maio, **nao existe neste repositorio** (`AUD-REGISTRY-79` §3, reconferido em 21/ago):
+> saiu da celula, que agora cita as secoes do teorema.
+>
+> O dossie `research/evidencias/brain/C-097/evidencia.md` foi atualizado no mesmo ato (enunciado,
+> tres digests legados e `tipo_enunciado`, que deixou de ser o `tese_argumentativa` que o achado
+> 3 chama de paliativo). As 84 entidades pinadas ao digest do `REGISTRY` foram recertificadas;
+> `validar.js` passa.
+>
+> **O que este parecer NAO resolve, e segue de pe:** o **passo 3** — cada metade receber o
+> rigor que a sua propria evidencia sustenta (achado 2, `maior`). `C-097` continua `R2` e
+> `C-112` ainda **nao tem dossie preparado**, porque `migrar.js prepare-claim` aborta com
+> `ENOENT` desde a renomeacao de `obsidian/` para `legacy/` — defeito registrado em **`OP-317`**
+> nesta mesma rodada. Preparar o dossie a mao seria fabricar artefato de migracao. Atribuir
+> rigor e do revisor-integrador na migracao, e nao deste ato.
 
 ## Contrato e execução
 

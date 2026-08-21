@@ -5,13 +5,34 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 alvo_entidade: C-020
 severidade: bloqueante
-estado: aberta
+estado: resolvida
 origem: decisao das oportunidades abertas
 criado_em: 2026-08-11
-atualizado_em: 2026-08-11
+atualizado_em: 2026-08-21
 ---
 
 # RC-C-020 — evidencia declarada e uma frase, nao um artefato
+
+> `estado: resolvida` em 2026-08-21 pelo arquiteto, por ordem do dono de destravar os
+> pareceres bloqueantes abertos. Fechado pela **saida 1 do menor conserto** — nomear o
+> artefato —, que era a que o proprio parecer manda tentar primeiro. O artefato existia em
+> disco desde maio e ninguem o havia citado na celula: `RC-T-032` (13/ago) mediu script,
+> comando e saida, e `research/entregas/T-009-c-020.md` (11/ago) ja o localizara. A celula
+> `Evidencia` de `C-020` em `legacy/brain/REGISTRY.md` deixou de ser a frase
+> *"3 frentes unificadas"* e passou a nomear `np_cm_transition.cpp` (comando no cabecalho do
+> fonte), a saida `resultados_np_cm_transition_2026-05-15.md` (664.579 primos ate 10^7, 21
+> ressonantes contra 23 nao-ressonantes, q <= 199) e quais sao as tres frentes. As 84
+> entidades que fixavam o digest do `REGISTRY` foram recertificadas por
+> `research/ferramentas/recertificar.js`; `validar.js` passa.
+>
+> **O enunciado nao mudou e nada foi promovido nem rebaixado** — a saida 1 fecha o achado 1
+> sem tocar no enunciado, e e por isso que ela e a preferida.
+>
+> **O que este parecer NAO resolve, e segue de pe:** o achado 3 (`menor`) — *"governa"*
+> afirma causalidade que evidencia de correlacao nao autoriza —, agora registrado em texto na
+> propria celula; e o achado 2 (`maior`), que so se decide quando `C-020` ganhar dossie em
+> `research/evidencias/brain/` (hoje nao tem) e alguem tiver de escolher tipo de enunciado e
+> estado epistemico. Nenhum dos dois e bloqueante, por classificacao do proprio parecer.
 
 ## Contrato e execução
 

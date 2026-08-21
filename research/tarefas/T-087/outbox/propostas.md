@@ -5,6 +5,8 @@ estado_documental: em_revisao
 autoria: Guilherme Farias Lima
 criado_em: 2026-08-20
 atualizado_em: 2026-08-20
+decidido_por: agente-1
+decididas: 4
 ---
 
 # Propostas desta tarefa
@@ -73,3 +75,10 @@ atualizado_em: 2026-08-20
   de grade, entao a grade sozinha nao a explica — mas `T-087` nao pode variar uma de cada vez
   sem editar fonte congelado. Sem isso, "0.894 e 0.893 sao dois programas" fica medido e "por
   que diferem" fica em leitura de codigo.
+
+## Decisão de agente-1 em 2026-08-21
+
+- **criada** `T-089` — medir se theta_EC RAW tem minimo interior quando a grade de busca em alpha e alargada
+- **criada** `T-090` — isolar se a separacao de 4e-4 entre 0.8938 e 0.8934 vem da grade de alpha ou do numero de amostras
+- **recusada** 1 (theta_EC RAW de 1.10 e 1.200 e o teto da grade de busca, nao um minimo medido): encaminhar por 'node research/ferramentas/oportunidades.js criar'
+- **recusada** 2 ("identico ate a terceira casa decimal" nao diz se e por truncamento ou por arredondamento, e no unico caso medido as duas leituras divergem): encaminhar por 'node research/ferramentas/oportunidades.js criar'

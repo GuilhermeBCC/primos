@@ -4,13 +4,13 @@ tipo_documento: operacao.tarefa
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tarefa_id: T-068
-estado_operacional: em_revisao
+estado_operacional: em_conformidade
 papel: agente-cientifico
 classe: pesquisa
 prioridade: 3
 criterio_de_morte: falha se a diferenca exata for nao nula, e nesse caso o resultado e T pelas duas rotas e o tamanho da diferenca; falha tambem se a rodada exceder 6 horas de CPU sem completar, e nesse caso o resultado e a fracao de linhas de Pascal concluidas e a taxa medida
 criado_em: 2026-08-19T03:26:38.600Z
-atualizado_em: 2026-08-21T22:35:42.340Z
+atualizado_em: 2026-08-21T22:49:56.118Z
 ---
 
 # T-068 — medir p=13 m=4 pela fatoracao literal, que e o alvo nominal de T-067 e ficou sem medicao

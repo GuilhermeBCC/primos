@@ -86,6 +86,53 @@ mas descreve outro no motivo passa em toda porta existente.
 selecoes isoladas — 54 caminhos unicos, com os cinco produtores nomeados no mesmo bundle, que e
 o que `OP-151` pede. Isso e sorte de duas selecoes convergentes, nao propriedade do fluxo, e nao
 deve ser lido como argumento a favor da montagem concorrente.
+**Quarta reproducao, medida em 2026-08-21 em `T-068` por `agente-3`, e a mais nitida das
+quatro: aqui o primeiro montador nunca parou.** Horarios em UTC.
+
+| hora | quem | o que aconteceu | fonte |
+|---|---|---|---|
+| **14:25:58.868** | `agente-2` | `despertar --reservar` transiciona `T-068` de `contexto_pendente` para `montando_contexto` | `research/tarefas/T-068/eventos/000003-tarefa-transicao.md` |
+| **14:46:57.490** | `agente-2` | grava `manifesto-montagem.md` completo: 42.670 B, 14 secoes escritas a mao, 53 linhas na tabela de Arquivos | `mtime` |
+| **14:47:02.980** | `agente-2` | publica o bundle `cf579b66-a197-4981-90f1-0e49250709d1`, 53 fontes congeladas | `bundle/manifesto.md`, `assembled_at` |
+| **14:49:20.135** | `agente-3` | `despertar --reservar` serve a **mesma** `T-068`, com `porque: "montagem interrompida no meio; retomar antes de iniciar outra"` e `proximo_estado: null`. Sem recusa, e **sem lease**: `lease/` contem so `mutacao/` vazio, nenhum `lease.md` (`OP-232`) | `tentativas.jsonl`, `lease/` |
+| 14:49-14:51 | `agente-3` | confere antes de escrever: 53/53 fontes congeladas batem com o `sha256` declarado, 53/53 fontes **vivas** ainda batem com o congelado, `tarefa_sha256` e `contexto_sha256` de `prova-contexto.md` batem, `preflight` passa | esta rodada |
+| **14:51:23.789** | `agente-2` | **fecha a montagem** — `montando_contexto` para `contexto_pronto`, motivo de 4.876 B — enquanto `agente-3` esta dentro da mesma pasta lendo os digests | `eventos/000004-tarefa-transicao.md` |
+
+**Dano medido: nenhum**, e nao por desenho. `agente-3` nao escreveu nada no bundle porque
+gastou a rodada conferindo em vez de retomar; se tivesse obedecido o `porque` e rodado
+`montar-contexto plan` para "retomar", as duas passagens teriam escrito o mesmo
+`manifesto-montagem.md` na mesma janela — exatamente `T-084`.
+
+**O que esta instancia acrescenta e o `porque`, e ele nao e uma medicao: e uma etiqueta fixa da
+faixa.** As tres instancias anteriores mediram *como* a corrida danifica. Esta mede *que a
+mensagem que a provoca e falsa*. A string *"montagem interrompida no meio"* e emitida por
+`despertar` sem que nada verifique nem que a montagem esteja incompleta, nem que o montador
+tenha parado. Em `T-068` as duas coisas eram falsas ao mesmo tempo: o bundle ja estava
+publicado com os digests fechados **e** `agente-2` continuava vivo, tanto que transicionou a
+tarefa 2 minutos e 3 segundos depois. O fluxo convidou um segundo ator a "retomar" um trabalho
+que estava em curso, com o dono a dois minutos de assina-lo.
+
+Isso torna o modo de dano mais caro desta faixa nao a corrida entre dois escritores, mas **a
+instrucao errada dada ao segundo**: `plan` regenera a tabela de Arquivos a partir da varredura
+automatica, e as 14 secoes escritas a mao — incluindo os nove limites conhecidos da secao 12 —
+seriam substituidas sem aviso, sem conflito de merge e sem nada no evento que registrasse a
+perda.
+
+Falseavel, e o teste e barato: se o `porque` da faixa `montando_contexto` passar a distinguir
+*bundle ausente* de *bundle publicado com digests fechados* — bastam `bundle/manifesto.md` e a
+conferencia que `agente-3` fez a mao num script de 20 linhas — esta metade do achado morre,
+mesmo que a corrida continue possivel. Se alem disso a faixa recusar ator distinto do que
+entrou nela, a instancia inteira deixa de poder ocorrer.
+
+**Duas notas laterais, medidas na mesma rodada.** (i) `tentativas.jsonl` de `T-068` traz **duas**
+linhas identicas `{"ator":"agente-3","estado":"montando_contexto"}`, de duas chamadas seguidas
+de `despertar --reservar` pelo mesmo ator: e `OP-267` (nao idempotencia por ator e rodada)
+reproduzindo dentro desta instancia. E **nao ha nenhuma linha de `agente-2`** — a faixa nao
+registra o ator que esta dentro dela, que e precisamente o dado que faltaria para recusar.
+(ii) O evento `000004` declara *"Preflight passou: 3.197 documentos"* e o preflight de
+`agente-3`, minutos antes, leu **3.198**: as duas rodadas mediram o mesmo repositorio em
+instantes diferentes e publicaram numeros diferentes do mesmo portao, sem que nenhuma das duas
+pudesse saber da outra.
 
 ## Custo estimado
 

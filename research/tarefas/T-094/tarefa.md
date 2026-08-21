@@ -4,13 +4,13 @@ tipo_documento: operacao.tarefa
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tarefa_id: T-094
-estado_operacional: em_revisao
+estado_operacional: bloqueada
 papel: agente-cientifico
 classe: pesquisa
 prioridade: 3
 criterio_de_morte: morre se o valor refinado da terceira escala cair fora do intervalo interpolado
 criado_em: 2026-08-21T16:35:33.790Z
-atualizado_em: 2026-08-21T18:33:54.385Z
+atualizado_em: 2026-08-21T21:29:18.463Z
 ---
 
 # T-094 — medir o deslocamento da troca B numa terceira escala, para decidir se a dependencia de escala decai

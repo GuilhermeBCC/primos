@@ -17,3 +17,4 @@ Append-only. Protocolo: `research/governanca/protocolos/historico-de-arquivo.md`
 | # | data | papel | origem | tipo_mudanca | motivo | digest_depois |
 |--:|------|-------|--------|--------------|--------|---------------|
 | 1 | 2026-08-21 | sistema | T-094 | criacao | achado em T-094: entrega de T-094 conclui sobre a escala enquanto as mesmas corridas que ela imprime dizem que o sinal de ambas menos baseline a 10^7 e do modo de detrending: LINEAR -3.051e-3, LOG +4.659e-4, LOGFIT +3.173e-3 | 4aaa16711cfe |
+| 2 | 2026-08-21 | revisor-critico | T-094 | extensao | corpo preenchido pelo revisor-critico da rodada: medicao do Achado 1 de RC-T-094 reconferida das saidas anexadas de T-094, e OP-345 citada no bloqueio de T-094 | 1f9e3ac7c963 |

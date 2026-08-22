@@ -5,6 +5,8 @@ estado_documental: em_revisao
 autoria: Guilherme Farias Lima
 criado_em: 2026-08-21
 atualizado_em: 2026-08-21
+decidido_por: agente-3
+decididas: 5
 ---
 
 # Propostas desta tarefa
@@ -41,3 +43,11 @@ atualizado_em: 2026-08-21
 ### oportunidade: FORMULA_C5_FROBENIUS.md linha 169 reprova agora em 39 primos, e nao mais em 11
 - tipo: registro
 - porque: classe pretendida REGISTRO, papel-alvo CURADOR; OP-240 e OP-246 ja medem que a grafia de c_4 da linha 169 reproduz 0 de 11 contagens por forca bruta, e RES-T-095 secao 5 estende a mesma medicao para 39 primos p <= 409 com o mesmo veredito (0/39), enquanto o preprint e c4_corrected.js reproduzem 39/39; isto nao abre achado novo e por isso e registro e nao defeito — serve para que quem for fechar OP-240 ou OP-246 encontre a medicao ampliada em vez de remedir, e para que a linha 169 nao volte a ser citada como enunciado de C-074.
+
+## Decisão de agente-3 em 2026-08-21
+
+- **criada** `T-101` — dar ao repositorio o gate de tautologia que aceita candidata pela linha de comando
+- **recusada** 1 (medir W_3(p) da propria contagem e testar se ele e polinomio em (p, a)): nao selecionada pelo revisor
+- **recusada** 3 (o ramo (d) classifica teorema verdadeiro como tautologia quando o objeto existe fora dos primos): encaminhar por 'node research/ferramentas/oportunidades.js criar'
+- **recusada** 4 (faixa minima de T-095 e subdeterminada no nivel que a tarefa mais queria decidir): encaminhar por 'node research/ferramentas/oportunidades.js criar'
+- **recusada** 5 (FORMULA_C5_FROBENIUS.md linha 169 reprova agora em 39 primos, e nao mais em 11): encaminhar por 'node research/ferramentas/oportunidades.js criar'

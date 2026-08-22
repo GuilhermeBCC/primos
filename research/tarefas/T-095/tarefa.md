@@ -4,14 +4,14 @@ tipo_documento: operacao.tarefa
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tarefa_id: T-095
-estado_operacional: em_revisao
+estado_operacional: em_conformidade
 papel: agente-cientifico
 lab: LAB-SATO-TATE-VERTICAL-CLIQUES
 classe: pesquisa
 prioridade: 0
 criterio_de_morte: Quatro ramos pre-registrados, e tres deles sao RESULTADO, nao fracasso. (a) FALHA DE INSTRUMENTO: se a contagem exata de c_3 divergir de p(p-1)(p-5)/48 em QUALQUER primo medido, a implementacao esta errada e nada mais na entrega vale - a tarefa falha e reporta a divergencia. (b) A ANCORA CAI: se o ansatz NAO fechar para k=3 ou k=4, a cadeia inteira de OP-107 cai junto com ela, e isso e o desfecho a registrar. (c) O FALSIFICADOR E FALSO: se o ansatz FECHAR para k=5 ou k=6, a afirmacao de inconsistencia de OP-107 nao procede. (d) TAUTOLOGIA: se qualquer polinomio candidato continuar valendo avaliado em p NAO-primo, ele e identidade formal vazia e o ajuste correspondente e descartado - foi o erro que matou o lab c7 (R-13/P-016). Falha formal distinta, que NAO e nenhum dos quatro: se a contagem exata de c_6 nao alcancar nem os 21 primos p <= 200, a tarefa devolve por orcamento em vez de ajustar sobre amostra que ela mesma nao declarou suficiente.
 criado_em: 2026-08-21T18:18:19.837Z
-atualizado_em: 2026-08-22T00:02:47.414Z
+atualizado_em: 2026-08-22T00:26:33.907Z
 ---
 
 # T-095 — executar neste repositorio o falsificador do ansatz de Jacobi para c_k(P_p), k=3..6, que OP-107 relata e nao pode verificar

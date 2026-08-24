@@ -1,11 +1,11 @@
 ---
-id: bundle:f4b32b17-b78e-46d1-8957-9a98dce99e06
+id: bundle:a5d3bf0f-0727-411f-b0b3-163592a6f847
 tipo_documento: operacao.manifesto_contexto
 estado_documental: final
 autoria: Guilherme Farias Lima
 gerado_por: montador-contexto
-bundle_id: bundle:f4b32b17-b78e-46d1-8957-9a98dce99e06
-assembled_at: 2026-08-18T23:37:09.109Z
+bundle_id: bundle:a5d3bf0f-0727-411f-b0b3-163592a6f847
+assembled_at: 2026-08-24T20:16:24.559Z
 tarefa_id: T-067
 papel: agente-cientifico
 limite_bytes: 1000000
@@ -27,6 +27,6 @@ limite_bytes: 1000000
 ## Outbox permitida
 
 - resultado.md
-- coluna-aritmetica.py
 - coluna-aritmetica.csv
+- coluna-aritmetica.py (opcional)
 - propostas.md (opcional)

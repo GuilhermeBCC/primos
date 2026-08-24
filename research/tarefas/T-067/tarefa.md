@@ -4,13 +4,13 @@ tipo_documento: operacao.tarefa
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tarefa_id: T-067
-estado_operacional: contexto_pendente
+estado_operacional: bloqueada
 papel: agente-cientifico
 classe: pesquisa
 prioridade: 3
 criterio_de_morte: Reler as secoes 1, 9, 13 e 15.1 contra o portao 4 e a secao 6.3: se a contradicao que RC-T-067 aponta nao estiver la — isto e, se as secoes ja disserem 'pressupoe Legendre' —, o item 1 nao se faz, o bloqueio nao tinha objeto e a tarefa registra isso em vez de reescrever.
 criado_em: 2026-08-18T22:50:18.243Z
-atualizado_em: 2026-08-19T12:10:00.379Z
+atualizado_em: 2026-08-24T20:24:49.036Z
 ---
 
 # T-067 — reescrever as quatro passagens de escopo do 'Menor conserto' de RC-T-067, sem rodar nada

@@ -25,10 +25,11 @@ import math
 import os
 import re
 import sys
+import time
 
 EXPERIMENTS = os.path.join(
     os.path.dirname(os.path.abspath(__file__)),
-    "..", "bundle", "arquivos", "obsidian", "labs_archive",
+    "..", "bundle", "arquivos", "legacy", "labs_archive",
     "relacao_primo_quadrado_avancado", "experiments",
 )
 
@@ -43,6 +44,7 @@ SCRIPTS = {
 
 PRIMOS = [2, 3, 5]
 N_MAX = 200
+VAL_P_DIGEST_ESPERADO = "c57ae019a81ab0326bf8"
 
 
 # ---------------------------------------------------------------- lado (B)
@@ -192,7 +194,25 @@ def etapa_digests():
     else:
         print("    -> ATENCAO: os blocos NAO coincidem. Cada um precisaria de teste proprio.")
     print()
-    return digests, distintos
+
+    bloco_proprio = extrai_bloco(os.path.abspath(__file__))
+    digest_proprio = (hashlib.sha256(normaliza(bloco_proprio).encode("utf-8")).hexdigest()
+                      if bloco_proprio is not None else None)
+    digest_12 = digests.get(12)
+    digest_ok = (digest_proprio is not None
+                 and digest_proprio[:20] == VAL_P_DIGEST_ESPERADO
+                 and digest_12 is not None
+                 and digest_12[:20] == VAL_P_DIGEST_ESPERADO
+                 and digest_proprio == digest_12)
+    print("[2b] ELO DA TRANSCRICAO -- val_p deste artefato x script 12")
+    print("    digest esperado              = %s" % VAL_P_DIGEST_ESPERADO)
+    print("    digest val_p deste artefato  = %s" %
+          (digest_proprio[:20] if digest_proprio is not None else "BLOCO AUSENTE"))
+    print("    digest script 12             = %s" %
+          (digest_12[:20] if digest_12 is not None else "BLOCO AUSENTE"))
+    print("    elo da transcricao: %s" % ("OK" if digest_ok else "FALHOU"))
+    print()
+    return digests, distintos, digest_ok
 
 
 def compara(contador):
@@ -251,7 +271,10 @@ def main():
         print("ESTADO: erro -- ancora de ground truth falhou.")
         return 2
 
-    etapa_digests()
+    _, _, digest_ok = etapa_digests()
+    if not digest_ok:
+        print("ESTADO: erro -- digest de val_p diverge do script 12 ou do esperado.")
+        return 4
 
     print("[3] CONTROLE POSITIVO -- o comparador sabe reprovar?")
     print("    mesmo comparador, contador mutado: 'if val >= p' -> 'if val > p'")
@@ -279,8 +302,12 @@ def main():
     print()
 
     print("[4] COMPARACAO REAL -- val_p verbatim de 12_kummer_single_carry.py")
+    inicio_comparacao = time.perf_counter()
     pares_r, divs_r, menor_r = compara(val_p)
+    tempo_comparacao = time.perf_counter() - inicio_comparacao
     total_pares, total_div = imprime_comparacao("comparacao real", pares_r, divs_r, menor_r)
+    print("    tempo_compara_val_p = %.6f s  [time.perf_counter]" % tempo_comparacao)
+    print()
 
     print("[4b] DISTRIBUICAO DA VALORACAO -- o acordo esta concentrado em v=0?")
     print("     contado sobre o lado (A), divisao inteira de math.comb, mesma faixa")

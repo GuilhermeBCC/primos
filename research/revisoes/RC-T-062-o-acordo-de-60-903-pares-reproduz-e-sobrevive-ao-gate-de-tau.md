@@ -5,11 +5,11 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 alvo_entidade: T-062
 severidade: menor
-estado: aberta
+estado: resolvida
 ator: agente-3
 origem: T-062
 criado_em: 2026-08-18
-atualizado_em: 2026-08-18
+atualizado_em: 2026-08-24
 ---
 
 # RC-T-062 — o acordo de 60.903 pares reproduz e sobrevive ao gate de tautologia; caem dois elos de rastro, nenhum toca a conclusao

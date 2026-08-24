@@ -12,9 +12,10 @@ atualizado_em: 2026-08-18
 
 # T-062 — conferir a contagem de carries dos seis scripts de Kummer contra o coeficiente binomial exato
 
-Todo numero deste documento vem de `outbox/verificacao-kummer.py`, rodado uma vez, de
-`research/tarefas/T-062/` com `python outbox/verificacao-kummer.py` (saida completa
-transcrita na secao 8). Os numeros de secao entre colchetes — `[1]` a `[6]` — sao as
+Todo numero deste documento vem de `outbox/verificacao-kummer.py`, cuja execucao
+instrumentada autorizada nesta correcao foi feita de `research/tarefas/T-062/` com
+`python outbox/verificacao-kummer.py` (saida completa transcrita na secao 9). Os numeros de
+secao entre colchetes — `[1]` a `[6]` — sao as
 etiquetas da propria saida do programa.
 
 ## 0. Estado de execucao e rigor
@@ -31,8 +32,9 @@ etiquetas da propria saida do programa.
   par divergente na faixa. `[5]` da saida.
 - **Ambiente:** Python 3.14.7 (`sys.version`, impresso pelo proprio programa), Windows,
   execucao de processo unico, sem dependencia externa — so `hashlib`, `math`, `os`, `re`,
-  `sys`, todos da biblioteca padrao. O trecho `[4]` (comparacao real, 60.903 pares) roda em
-  **0,092 s** medido com `time.perf_counter()` em volta de `compara(val_p)`.
+  `sys` e `time`, todos da biblioteca padrao. O trecho `[4]` (comparacao real, 60.903 pares)
+  rodou em **0,069925 s**, medido e etiquetado pelo proprio script com
+  `time.perf_counter()` em volta de `compara(val_p)`.
 
 ## 1. Hipotese pre-registrada
 
@@ -65,6 +67,10 @@ alteracao. O arquivo de origem confere: `sha256` medido em `[2]` comeca em
 `89aef4d7998652f2`, identico ao registrado para `LEG-EXP-12-KUMMER-SINGLE-CARRY` em
 `bundle/prova-contexto.md`. Os seis arquivos conferem — medido com
 `sha256sum *.py` na pasta congelada e comparado linha a linha com a tabela da prova de contexto.
+
+O elo da transcricao agora tambem e executavel: `[2b]` extrai e normaliza o `val_p` do
+proprio `__file__`, compara-o ao bloco do script 12 e ao esperado
+`c57ae019a81ab0326bf8`, e aborta antes da comparacao se qualquer digest divergir.
 
 ## 3. Ground truth no output — `[1]`
 
@@ -241,7 +247,7 @@ cinco blocos. Nao a seis.
 
 ## 9. Saida integral do programa
 
-Transcrita verbatim da execucao unica descrita na secao 0. Regenerar com
+Transcrita verbatim da execucao instrumentada autorizada descrita na secao 0. Regenerar com
 `python outbox/verificacao-kummer.py` a partir de `research/tarefas/T-062/`.
 
 ```txt
@@ -269,6 +275,12 @@ pares esperados por primo = (200+1)(200+2)/2 = 20301 ; total = 60903
     -> os 5 blocos sao textualmente o MESMO algoritmo apos normalizacao.
        verificar um verifica os 5, quanto ao texto.
 
+[2b] ELO DA TRANSCRICAO -- val_p deste artefato x script 12
+    digest esperado              = c57ae019a81ab0326bf8
+    digest val_p deste artefato  = c57ae019a81ab0326bf8
+    digest script 12             = c57ae019a81ab0326bf8
+    elo da transcricao: OK
+
 [3] CONTROLE POSITIVO -- o comparador sabe reprovar?
     mesmo comparador, contador mutado: 'if val >= p' -> 'if val > p'
     p = 2: pares comparados = 20301   divergencias = 16540   menor par divergente = (n=2, k=1): divisao = 1, carries = 0
@@ -289,6 +301,8 @@ pares esperados por primo = (200+1)(200+2)/2 = 20301 ; total = 60903
     p = 3: pares comparados = 20301   divergencias =     0   menor par divergente = nenhum
     p = 5: pares comparados = 20301   divergencias =     0   menor par divergente = nenhum
     total: 60903 pares, 0 divergencias  [comparacao real]
+
+    tempo_compara_val_p = 0.069925 s  [time.perf_counter]
 
 [4b] DISTRIBUICAO DA VALORACAO -- o acordo esta concentrado em v=0?
      contado sobre o lado (A), divisao inteira de math.comb, mesma faixa
@@ -330,3 +344,33 @@ pares esperados por primo = (200+1)(200+2)/2 = 20301 ; total = 60903
 - tocar em `obsidian/` — nada foi escrito ali;
 - executar os scripts `13` a `17` (so o bloco de `12` foi transcrito e rodado);
 - conferir as saidas CSV publicadas, excluidas do bundle por decisao da montagem.
+
+## 12. Registro dos dois consertos
+
+### 12.1 Frase de tempo e T-064
+
+- **Escolha:** instrumentar, porque esta opcao fecha o conserto inteiramente nos dois
+  artefatos autorizados da outbox. A alternativa de remover exigiria editar T-064 fora da
+  outbox desta tarefa.
+- **Resultado antes:** «0,092 s medido com `time.perf_counter()`», sem `perf_counter` no
+  artefato; a contagem equivalente disponível no PowerShell,
+  `(Select-String -SimpleMatch 'perf_counter').Count`, devolveu `0` antes da edicao.
+- **Resultado depois:** «0,069925 s», produzido pela unica execucao autorizada, com a
+  etiqueta `tempo_compara_val_p = 0.069925 s [time.perf_counter]` na saida.
+- **T-064 antes:** «o trecho de comparacao de T-062 roda em 0,092 s medido com
+  `time.perf_counter()`».
+- **T-064 depois:** texto preservado, pois a opcao escolhida foi instrumentar. Lendo a
+  tarefa congelada, o numero sustenta apenas a justificativa qualitativa de que estender a
+  faixa e barato; `0,069925 s` e menor que o valor anterior e mantém essa justificativa.
+
+### 12.2 Digest do `val_p`
+
+- **Antes:** `etapa_digests()` comparava somente os seis scripts congelados e o elo com a
+  transcricao própria era prosa.
+- **Depois:** `[2b]` extrai o bloco do próprio `__file__`, compara os digests completos e
+  também exige o prefixo esperado. A execução produziu `c57ae019a81ab0326bf8` para o
+  `val_p` da outbox e para o script 12, com `elo da transcricao: OK`; divergência retorna
+  estado `erro` antes de medir os pares.
+
+Os **60.903 pares** e as **0 divergencias** permanecem inalterados. Nenhuma pesquisa nova,
+promoção, reclassificação de claim ou mudança em RC-T-062 foi feita.

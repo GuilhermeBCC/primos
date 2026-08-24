@@ -4,13 +4,13 @@ tipo_documento: operacao.tarefa
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tarefa_id: T-071
-estado_operacional: contexto_pendente
+estado_operacional: contexto_pronto
 papel: agente-cientifico
 classe: pesquisa
 prioridade: 3
 criterio_de_morte: Rodar `node --test research/testes/operacao.test.js` antes de editar: se a contagem nao for 54 passando / 3 falhando com exatamente esses tres nomes, a medicao que gerou esta tarefa nao se reproduz e ela morre como formulada. Segunda clausula: se `legacy/brain/REGISTRY.md` nao existir, a causa nao e o rename obsidian/ -> legacy/ e o conserto e outro.
 criado_em: 2026-08-19T22:55:14.036Z
-atualizado_em: 2026-08-19T23:21:11.625Z
+atualizado_em: 2026-08-24T20:36:13.514Z
 ---
 
 # T-071 — trocar em operacao.test.js os 3 caminhos obsidian/ que nao existem mais pelos equivalentes em legacy/

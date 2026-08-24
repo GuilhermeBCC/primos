@@ -7,7 +7,7 @@ tarefa_id: T-067
 papel: agente-cientifico
 ator: agente-1
 criado_em: 2026-08-19
-atualizado_em: 2026-08-19
+atualizado_em: 2026-08-24
 ---
 
 # T-067 — a coluna que eu construi para estender a faixa nao carrega primalidade, e o controle positivo do bundle foi o que pegou isso
@@ -72,8 +72,10 @@ duas leituras"*. A minha justificativa (ii) estava errada no ponto que importa: 
 conta usa contagem de multiplos, que e base-agnostica. `v_p(x!) = W(x)` precisa de primo; a
 **identidade** `T = sum [W(n)-W(k)-W(n-k)] = forma fechada` nao precisa.
 
-**O que isso custa a esta entrega.** Os 12 pares medidos pelo nivel B (secao 9) verificam a
-identidade combinatoria em faixa muito maior que qualquer coisa ja rodada nesta linha, e isso
+**O que isso custa a esta entrega.** O nivel B pressupoe a identidade de Legendre usada para
+construir `V`; portanto, ele reexercita os coeficientes dessa identidade em faixa maior, mas nao
+fornece uma implementacao independente dela. Os 12 pares medidos pelo nivel B (secao 9)
+verificam essa conta em faixa muito maior que qualquer coisa ja rodada nesta linha, e isso
 tem valor de regressao — mas **nao** sao lastro aritmetico, e nao devem ser contados como tal.
 Registro-os na coluna que lhes cabe e nao na que a tarefa pediu.
 
@@ -125,7 +127,7 @@ custo e conteudo epistemico diferentes, e confundi-las foi o erro da secao 1.
 
 | nivel | como obtem `v_b(C(n,k))` | toca o coeficiente? | carrega primalidade? | custo |
 |---|---|:--:|:--:|---|
-| **A — fatoracao literal** | monta `C(n,k)` por recorrencia **aditiva** exata de Pascal e divide o inteiro por `b` ate o resto ser nao nulo | **sim** | **sim** (medido: 12/17 rejeitam em base composta) | `O(N^3)` bits |
+| **A — fatoracao literal** | monta `C(n,k)` por recorrencia **aditiva** exata de Pascal e divide o inteiro por `b` ate o resto ser nao nulo | **sim** | **sim** (medido: 12/12 linhas elegiveis rejeitam em base composta; 5 linhas `m=1` sao estruturalmente inelegiveis) | `O(N^3)` bits |
 | **B — valoracao por coeficiente** | `V(n) - V(k) - V(n-k)`, `V` = cumsum de `v_b(j)` | nao | **nao** (medido: 0/12 rejeitam) | `O(N^2)` int64 |
 | **C — reducao `O(N)`** | colapso algebrico de B: `(n+1)V(n) - 2 sum_{k<=n} V(k)` | nao | nao | `O(N)` |
 
@@ -217,7 +219,8 @@ base  m   N      T_medido       diferenca_exata            rejeita?  controle_po
 8     2   64     568            -27/260                    sim       sim
 25    2   625    77500          -20/313                    sim       sim
 ------------------------------------------------------------------------------
-PODER DO CONTROLE (OP-118): 12 de 17 linhas de base composta REJEITARAM a forma fechada.
+PODER DO CONTROLE (OP-118): 12 de 12 linhas elegiveis (`m>=2`) de base composta REJEITARAM a forma fechada.
+As 5 linhas `m=1` (`b=4,8,9,25,27`) sao estruturalmente inelegiveis e nao entram no denominador.
 ```
 
 **Leitura.** `12 de 12` linhas com `m >= 2` rejeitaram. As 5 que nao rejeitaram sao exatamente as
@@ -392,9 +395,10 @@ para reportar: o **braco 1 do criterio de morte nao foi acionado**.
 
 ## 9. Medicao — nivel B, registrada como o que e
 
-Estes 12 pares **nao** sao lastro aritmetico (secao 1). Publico-os porque verificam a identidade
-combinatoria em faixa muito maior que qualquer coisa ja rodada nesta linha, e porque suprimir
-dado por ser inconveniente e o erro mais caro do papel (secao 7). Saida verbatim:
+Estes 12 pares reexercitam os coeficientes de uma conta que pressupoe Legendre; nao constituem
+uma implementacao independente dessa identidade (secao 1). Publico-os porque verificam a conta
+em faixa muito maior que qualquer coisa ja rodada nesta linha, e porque suprimir dado por ser
+inconveniente e o erro mais caro do papel (secao 7). Saida verbatim:
 
 ```
 p    m   N         coeficientes      T_medido            diferenca_exata          seg        coef/s      nivel
@@ -419,9 +423,10 @@ p    m   N         coeficientes      T_medido            diferenca_exata        
 | coeficientes de fato **fatorados** (nivel A, todos os pontos desta entrega) | **365 944 715** | Kummer em `p` = 7, 11, 13, 17, 19, 23 |
 | coeficientes com valoracao calculada por rota base-agnostica (nivel B) | 140 720 260 614 | identidade de digitos; vale em qualquer base |
 
-A razao e de **384,54 para 1** a favor do lado **sem** conteudo aritmetico. Em `T-065` ela era
-de `5,84` para `1` na direcao oposta. **Esta entrega piora essa razao**, e o numero esta aqui
-para que isso nao passe.
+A razao e de **384,54 para 1** entre coeficientes reexercitados pela rota que pressupoe Legendre
+e coeficientes tratados pela fatoracao literal, respectivamente. Ela compara duas rotas de
+implementacao — teorema-derivada versus literal —, nao presenca contra ausencia de conteudo
+aritmetico. Em `T-065` a razao era de `5,84` para `1` na direcao oposta.
 
 ---
 
@@ -572,6 +577,10 @@ caiu em nenhum primo testado.
 
 > *"falha tambem se a faixa aritmetica alcancada nao superar `m=4` em nenhum primo novo"*
 
+O contrato congelado da tarefa define a fatoracao real como **"a unica rota que carrega
+primalidade"**. E essa definicao pre-registrada — nao o eixo acrescentado depois da medicao na
+secao 12.1 — que fundamenta contar somente a faixa do nivel A para este braco.
+
 Faixa do nivel A alcancada nesta rodada: `m<=5` em `p=7`, `m<=4` em `p=11`, `m<=3` em `p=13`,
 `m<=3` em `p=17`, `p=19` e `p=23`.
 
@@ -589,8 +598,9 @@ medida e o teto que ela impoe"* — e e a secao 10.
 ## 13. O que NAO foi medido (criterio de aceitacao 7)
 
 - **`p=13, m=4` pelo nivel A** — o alvo do titulo da tarefa. **Tentado e interrompido apos
-  ~5 490 s sem conclusao** (secao 10.4). Medido **so** pelo nivel B, que a secao 6.2 mostra ser
-  base-agnostico. **Este e o buraco central desta entrega.**
+  ~5 490 s sem conclusao** (secao 10.4). O valor foi obtido pelo nivel B, rota que pressupoe
+  Legendre; o que falta e uma **implementacao independente** para esse ponto, nao um valor de
+  `T`. **Esta e a lacuna central desta entrega.**
 - **`p=17, m=4` e `p=19, m=4` pelo nivel A** — dias de CPU. Medidos so pelo nivel B.
 - **`m >= 5` em qualquer primo `>= 11` pelo nivel A** — fora de alcance por ordens de grandeza.
 - **Ganho real de paralelismo no nivel A** — nao medi. O nivel A rodou sempre em uma thread. A
@@ -649,8 +659,10 @@ python outbox/coluna-aritmetica.py --sem-portoes --compostos "" --teto-a 20000 -
 
 ## 15. Limitacoes desta entrega
 
-1. **A faixa nova esta na coluna errada.** O que subiu a `m=6`/`m=5`/`m=4` foi o nivel B, medido
-   como base-agnostico. A coluna com conteudo subiu de `m<=3` para `m<=3` nos primos novos.
+1. **A faixa nova reexercita uma identidade pressuposta.** O que subiu a `m=6`/`m=5`/`m=4`
+   foi o nivel B, que pressupoe Legendre e nao constitui uma implementacao independente. A rota
+   literal definida pelo contrato como a unica que carrega primalidade permaneceu em `m<=3`
+   nos primos novos.
 2. **`p=13, m=4` pelo nivel A — o alvo nominal da tarefa — nao foi medido.**
 3. **O controle positivo 2 nao existia no bundle e eu o escrevi depois de comecar.** Ele nao e
    pre-registrado. Registro isso porque controle escrito depois de ver resultado e exatamente o
@@ -660,3 +672,22 @@ python outbox/coluna-aritmetica.py --sem-portoes --compostos "" --teto-a 20000 -
 5. **Nao conferi o codigo de `T-065`** (ausente do bundle).
 6. **Nada aqui promove `C-093`**, que segue amarelo sub-R3 com a auditoria `P-012` de que os
    itens 1-2 sao Kummer (1852) e 3-4 sao Legendre.
+
+---
+
+## 16. Registro das quatro reescritas de escopo
+
+1. **Antes:** o nivel B era descrito como sem conteudo aritmetico e `p=13,m=4` como valor
+   ausente. **Depois:** B e descrito como rota que pressupoe Legendre, e a ausencia em
+   `p=13,m=4` e de implementacao independente, nao de valor; `384,54:1` compara coeficientes
+   reexercitados com coeficientes tratados literalmente.
+2. **Antes:** o eixo pos-hoc da secao 12.1 sustentava o braco 2. **Depois:** o fundamento e o
+   contrato congelado, que nomeia a fatoracao real como a unica rota que carrega primalidade;
+   o eixo pos-hoc permanece apenas como observacao.
+3. **Antes:** o poder aparecia como `12/17`. **Depois:** o poder e `12/12` linhas elegiveis, e
+   as cinco linhas `m=1` (`b=4,8,9,25,27`) ficam separadas como estruturalmente inelegiveis.
+4. **Antes:** o CSV continha apenas a linha B para `p=11,m=4`, sem conferencia pelo nivel A.
+   **Depois:** a linha literal A foi acrescentada e a linha B registra essa conferencia.
+
+Estas quatro correcoes foram somente reescritas de escopo e registro do dado ja existente:
+**nenhum script, teste, benchmark ou remedição foi executado e nenhum numero foi remedido**.

@@ -8,17 +8,26 @@ estado_operacional: montando_contexto
 papel: agente-cientifico
 classe: pesquisa
 prioridade: 3
-criterio_de_morte: a tarefa falha se aparecer ao menos um par `(n,k)` em que a valoracao por divisao inteira difere da contagem de carries, e nesse caso o resultado e o menor par divergente e os dois valores, porque isso derrubaria o lado medido dos cinco vereditos de sustenta de T-060
+criterio_de_morte: Rodar `grep -c perf_counter outbox/verificacao-kummer.py`: se devolver numero maior que 0, a frase dos 0,092 s ja tem lastro, o item 1 nao se faz e a tarefa registra que a medicao do integrador nao se reproduz. Falha formal distinta: se o digest de `val_p` nao bater com `c57ae019a81ab0326bf8`, isso e achado novo e devolve, nao se conserta por cima.
 criado_em: 2026-08-18T11:29:35.344Z
-atualizado_em: 2026-08-18T13:09:25.622Z
+atualizado_em: 2026-08-24T20:02:43.693Z
 ---
 
-# T-062 — conferir a contagem de carries dos seis scripts de Kummer contra o coeficiente binomial exato
+# T-062 — instrumentar (ou remover) a frase dos 0,092 s na outbox e digerir val_p em etapa_digests(), os dois consertos de RC-T-062
 
 ## Objetivo
 
-para p em {2,3,5} e n ate 200, `v_p(binom(n,k))` obtido dividindo o inteiro exato `math.comb(n,k)` por `p` repetidamente e igual a contagem de carries que `val_p` produz, em todos os pares `(n,k)`
+A medicao central de T-062 — 60.903 pares conferidos, 0 divergencias — foi reproduzida, RC-T-062 e `menor` e nenhum parecer bloqueante existe contra a tarefa: o merito nao e o que trava. O que trava e um defeito formal medido pelo integrador no evento 000010 e nao consertado: `outbox/resultado.md:35` publica 0,092 s 'medido com time.perf_counter()', mas o script importa so hashlib, math, os, re e sys, e `grep -c perf_counter` devolve 0 — e `T-064/tarefa.md:24` ja deriva o custo dessa frase. Este reescopo devolve a tarefa a execucao com os dois consertos de RC-T-062 como objetivo.
 
 ## Instrucoes
 
-Proposta pelo executor de T-060, confirmada por agente-2. Motivo declarado: T-060 secao 9 mediu que nenhum dos seis scripts calcula um coeficiente binomial, entao o lado chamado de forca bruta ja assume o Teorema de Kummer; o teste que distingue texto mal descrito de medicao sem lastro exige rodar, e rodar era proibido na instrucao secao 9 de T-060 CRITERIO DE MORTE: a tarefa falha se aparecer ao menos um par `(n,k)` em que a valoracao por divisao inteira difere da contagem de carries, e nesse caso o resultado e o menor par divergente e os dois valores, porque isso derrubaria o lado medido dos cinco vereditos de sustenta de T-060 NAO promover claim e nao escrever em obsidian/.
+Origem do reescopo: decisao do arquiteto de 2026-08-19 sobre OP-169 (papel_alvo diretor), fechando o bloqueio registrado no evento 000012 de T-062.
+
+OS DOIS CONSERTOS, da secao 'Menor conserto' de `research/revisoes/RC-T-062-o-acordo-de-60-903-pares-reproduz-e-sobrevive-ao-gate-de-tau.md`:
+
+1. instrumentar o tempo de verdade em `outbox/verificacao-kummer.py` e republicar o numero medido, OU remover a frase dos 0,092 s de `outbox/resultado.md:35` — e, no mesmo passo, a clausula que dela derivou em `research/tarefas/T-064/tarefa.md:24`. Escolha uma das duas e diga qual, com o motivo;
+2. digerir o proprio `val_p` contra `c57ae019a81ab0326bf8` dentro de `etapa_digests()`.
+
+O QUE NAO FAZER: nao remedir os 60.903 pares, nao promover claim nenhum (C-093 inclusive permanece onde esta), nao reescrever a tese da entrega, nao alterar severidade ou estado de RC-T-062, e nao escrever em obsidian/. Se escolher instrumentar em vez de remover, RODE o script uma vez para obter o numero real: e a unica execucao autorizada por este reescopo.
+
+CRITERIO DE ACEITACAO: a entrega diz qual das duas saidas do item 1 foi tomada e por que, mostra o texto antes e depois em `resultado.md` e em `T-064/tarefa.md`, e exibe o digest de `val_p` produzido pelo item 2.

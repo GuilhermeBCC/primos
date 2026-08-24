@@ -5,10 +5,10 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 alvo_entidade: T-067
 severidade: bloqueante
-estado: aberta
+estado: resolvida
 origem: T-067, revisor-critico agente-2
 criado_em: 2026-08-19
-atualizado_em: 2026-08-19
+atualizado_em: 2026-08-24
 ---
 
 # RC-T-067 — as duas colunas dao T identico em todo primo medido (5 pontos coincidentes e 1,07e8 coeficientes em lockstep), entao rotular o nivel B como sem lastro aritmetico contradiz a secao 13 da propria entrega; os 14 numeros que reproduzi em codigo independente batem todos

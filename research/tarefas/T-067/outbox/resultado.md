@@ -76,8 +76,8 @@ conta usa contagem de multiplos, que e base-agnostica. `v_p(x!) = W(x)` precisa 
 construir `V`; portanto, ele reexercita os coeficientes dessa identidade em faixa maior, mas nao
 fornece uma implementacao independente dela. Os 12 pares medidos pelo nivel B (secao 9)
 verificam essa conta em faixa muito maior que qualquer coisa ja rodada nesta linha, e isso
-tem valor de regressao — mas **nao** sao lastro aritmetico, e nao devem ser contados como tal.
-Registro-os na coluna que lhes cabe e nao na que a tarefa pediu.
+tem valor de regressao como reexercicio da identidade pressuposta. Registro-os como resultados
+da rota que pressupoe Legendre, distintos de uma verificacao por implementacao independente.
 
 **O que isso confirma.** Tres coisas que ja estavam medidas no repositorio, e que eu reproduzi
 ao cair nelas: (a) a classificacao de `RES-T-065` secao 5.3 esta certa e e mais escorregadia do
@@ -677,8 +677,9 @@ python outbox/coluna-aritmetica.py --sem-portoes --compostos "" --teto-a 20000 -
 
 ## 16. Registro das quatro reescritas de escopo
 
-1. **Antes:** o nivel B era descrito como sem conteudo aritmetico e `p=13,m=4` como valor
-   ausente. **Depois:** B e descrito como rota que pressupoe Legendre, e a ausencia em
+1. **Antes:** a secao 1 ainda dizia *"mas nao sao lastro aritmetico, e nao devem ser contados
+   como tal"*, alem de descrever `p=13,m=4` como valor ausente. **Depois:** a negacao residual
+   foi substituida pela distincao sustentada: B e a rota que pressupoe Legendre, e a ausencia em
    `p=13,m=4` e de implementacao independente, nao de valor; `384,54:1` compara coeficientes
    reexercitados com coeficientes tratados literalmente.
 2. **Antes:** o eixo pos-hoc da secao 12.1 sustentava o braco 2. **Depois:** o fundamento e o

@@ -143,6 +143,10 @@ function encerrar(options, estadoNovo) {
 function criar(options) {
   const alvo = String(options.alvo || "").trim();
   if (!alvo) throw new Error("--alvo obrigatorio: a entidade avaliada, ex. C-043");
+  const ator = String(options.ator || "").trim();
+  if (!ator || ator === "true") {
+    throw new Error("--ator obrigatorio: quem responde por este parecer");
+  }
   if (!SEVERIDADES.has(options.severidade)) throw new Error(`--severidade deve ser ${[...SEVERIDADES].join("|")}`);
   const titulo = String(options.titulo || "").trim();
   if (titulo.length < 15) throw new Error("--titulo obrigatorio, com no minimo 15 caracteres");
@@ -159,6 +163,7 @@ function criar(options) {
     "estado_documental: ativo",
     "autoria: Guilherme Farias Lima",
     `alvo_entidade: ${alvo}`,
+    `ator: ${ator}`,
     `severidade: ${options.severidade}`,
     "estado: aberta",
     `origem: ${options.origem || "revisao critica avulsa"}`,
@@ -222,7 +227,7 @@ function main(argv) {
     return 0;
   }
   console.log("uso: revisao-critica.js <criar|resolver|retirar|bloqueios> [opcoes]");
-  console.log("  criar    --alvo C-043 --severidade bloqueante|maior|menor --titulo T [--origem O]");
+  console.log("  criar    --alvo C-043 --severidade bloqueante|maior|menor --titulo T --ator <voce> [--origem O]");
   console.log("  resolver --arquivo <caminho do parecer> --ator <voce> --motivo \"<o que mudou no mundo>\"");
   console.log("  retirar  --arquivo <caminho do parecer> --ator <voce> --motivo \"<por que o achado nao procede>\"");
   console.log("  bloqueios");

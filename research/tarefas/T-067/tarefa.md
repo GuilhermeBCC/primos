@@ -4,13 +4,13 @@ tipo_documento: operacao.tarefa
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tarefa_id: T-067
-estado_operacional: contexto_pendente
+estado_operacional: concluida
 papel: agente-cientifico
 classe: pesquisa
 prioridade: 3
 criterio_de_morte: Reler a secao 1 e a declaracao das quatro correcoes na secao 16. Se a frase residual 'nao sao lastro aritmetico' nao estiver na secao 1 ou se a secao 16 nao declarar as quatro correcoes concluidas, o objeto descrito por OP-360 nao existe e nenhuma reescrita deve ser feita.
 criado_em: 2026-08-18T22:50:18.243Z
-atualizado_em: 2026-08-24T20:55:20.236Z
+atualizado_em: 2026-08-24T21:08:54.273Z
 ---
 
 # T-067 — remover a negacao residual de lastro aritmetico e reconciliar a declaracao das quatro correcoes

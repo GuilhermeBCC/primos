@@ -5,7 +5,7 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: residuo-de-conserto
-estado: aberta
+estado: encerrada
 origem: T-103
 criado_em: 2026-08-24
 atualizado_em: 2026-08-24
@@ -47,4 +47,10 @@ do conserto; este registro contem o contraexemplo novo que bloqueia a proposta.
 
 ## Decisão
 
-<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+Encerrada em 2026-08-24 pela integração de `T-103`, evento 18
+(`dff3cbb4-3465-4f7b-9908-9e34d5f86b51`). O conserto canônico em
+`research/ferramentas/revisao-critica.js` rejeita ausência, vazio e a sentinela textual
+`"true"` antes de qualquer escrita. A regressão em `research/testes/operacao.test.js`
+exercita a CLI com `--ator` nu e o round-trip exato de um ator válido. O comando
+`node --test --test-name-pattern="OP-108|OP-357" research/testes/operacao.test.js`
+passou 1 teste, 0 falhas, antes do fechamento; `RC-T-103` está resolvida.

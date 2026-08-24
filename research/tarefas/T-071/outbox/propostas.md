@@ -5,6 +5,8 @@ estado_documental: em_revisao
 autoria: Guilherme Farias Lima
 criado_em: 2026-08-24
 atualizado_em: 2026-08-24
+decidido_por: agente-2
+decididas: 1
 ---
 
 # Propostas desta tarefa
@@ -40,3 +42,7 @@ atualizado_em: 2026-08-24
   prescrevendo transicao que a maquina nao tem, so que ali no papel do integrador e aqui no
   briefing do executor. Se o diretor concluir que sao a mesma peca, vale fundir; se nao, vale
   ao menos que uma cite a outra, porque a busca por uma tem de achar a outra.
+
+## Decisão de agente-2 em 2026-08-24
+
+- **recusada** 1 (o briefing manda o executor fechar por --por-criterio-de-morte, mas `falhou` so e alcancavel de `em_revisao` e o executor nunca esta la): encaminhar por 'node research/ferramentas/oportunidades.js criar'

@@ -1837,3 +1837,56 @@ test("devolucao por defeito formal so e desfeita por conserto: outbox intocada b
     fs.rmSync(raiz, { recursive: true, force: true });
   }
 });
+
+test("OP-108 e OP-357: criar parecer exige ator real e preserva identidade valida", (t) => {
+  const raizTemporaria = temporaryRoot(t);
+  const ferramentas = path.join(raizTemporaria, "research", "ferramentas");
+  fs.cpSync(path.join(PROJECT_ROOT, "research", "ferramentas"), ferramentas, { recursive: true });
+  const revisaoCli = path.join(ferramentas, "revisao-critica.js");
+  const { criar, pareceresEm } = require(revisaoCli);
+
+  assert.throws(
+    () => criar({ alvo: "T-998", severidade: "menor", titulo: "parecer isolado sem identidade" }),
+    /--ator obrigatorio/,
+  );
+  assert.throws(
+    () => criar({
+      alvo: "T-998",
+      severidade: "menor",
+      titulo: "parecer isolado com identidade vazia",
+      ator: "   ",
+    }),
+    /--ator obrigatorio/,
+  );
+  assert.equal(fs.existsSync(path.join(raizTemporaria, "research", "revisoes")), false);
+
+  const nu = spawnSync(process.execPath, [
+    revisaoCli, "criar",
+    "--alvo", "T-997",
+    "--severidade", "menor",
+    "--titulo", "parecer isolado sem valor de ator",
+    "--ator",
+  ], { encoding: "utf8" });
+
+  assert.notEqual(nu.status, 0);
+  assert.match(nu.stderr, /--ator obrigatorio/);
+  assert.equal(
+    fs.existsSync(path.join(raizTemporaria, "research", "revisoes")),
+    false,
+    "--ator nu falha antes de qualquer escrita",
+  );
+
+  const criado = criar({
+    alvo: "T-998",
+    severidade: "menor",
+    titulo: "parecer isolado com identidade verificavel",
+    ator: "critico-roundtrip-108",
+  });
+  const [relido] = pareceresEm(
+    path.join(raizTemporaria, "research"),
+    "T-998",
+    raizTemporaria,
+  );
+  assert.equal(relido.ator, "critico-roundtrip-108");
+  assert.equal(relido.arquivo, criado.arquivo);
+});

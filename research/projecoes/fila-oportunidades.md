@@ -12,7 +12,7 @@ atualizado_em: 2026-08-24
 **Gerado por** `node research/ferramentas/oportunidades.js fila`. Não editar à mão:
 divergência entre esta projeção e os documentos é defeito da projeção.
 
-Total: 358.
+Total: 360.
 
 ## Aguardando triagem do planejador
 
@@ -45,7 +45,6 @@ Total: 358.
 | OP-104 | `defeito` | aberta | T-040 (agente-2, revisor-critico), achados 2 e 4/5 de RC-T-040 | 2026-08-15 | [[research/oportunidades/OP-104-criterio-de-morte-de-bundle-mede-objeto-diferente-do-que-a-f]] |
 | OP-106 | `pesquisa` | aberta | relatorio externo Discovery Harness 2026-08-15; medicao MED-C081 do arquiteto | 2026-08-15 | [[research/oportunidades/OP-106-omega-p-p-o-log-p-e-falso-por-citacao-graham-ringrose-e-a-me]] |
 | OP-107 | `pesquisa` | aberta | relatorio externo Discovery Harness 2026-08-15 (c6_report.json), artefatos ausentes neste repositorio | 2026-08-15 | [[research/oportunidades/OP-107-c6-do-lab-paley-reduzido-a-um-unico-lema-nomeado-momentos-to]] |
-| OP-108 | `defeito` | aberta | OP-083 | 2026-08-15 | [[research/oportunidades/OP-108-revisao-critica-js-grava-ator-undefined-quando-criar-e-chama]] |
 | OP-109 | `defeito` | aberta | T-043 (agente-1, montador-contexto) | 2026-08-16 | [[research/oportunidades/OP-109-med-c108-troca-a-celula-de-evidencia-de-um-claim-confirmado-]] |
 | OP-110 | `defeito` | aberta | T-034 (agente-2, revisor-critico, fechamento de em_revisao) | 2026-08-16 | [[research/oportunidades/OP-110-secao-1-da-entrega-de-t-034-afirma-dicotomia-diretor-ou-mate]] |
 | OP-112 | `defeito` | aberta | T-034 (agente-2, revisor-critico, despertar de 2026-08-16T13:27Z) | 2026-08-16 | [[research/oportunidades/OP-112-duas-agendas-concorrentes-leem-o-mesmo-resultado-entregue-e-]] |
@@ -242,9 +241,9 @@ Total: 358.
 | OP-354 | `defeito` | aberta | T-053, atestado de rito de saneamento-b em 2026-08-24 | 2026-08-24 | [[research/oportunidades/OP-354-revisor-integrador-prescreve-bloquear-defeito-formal-externo]] |
 | OP-355 | `defeito` | aberta | T-101 | 2026-08-24 | [[research/oportunidades/OP-355-gate-cli-usa-nome-livre-como-seletor-silencioso-de-contagem]] |
 | OP-356 | `defeito` | aberta | T-040, montagem de 2026-08-24: tarefa.md papel e objetivo comparados com montador-contexto.md secoes 3, 6 e 7 | 2026-08-24 | [[research/oportunidades/OP-356-reescopo-de-t-040-exige-executor-para-editar-a-outbox-mas-ta]] |
-| OP-357 | `defeito` | aberta | T-103 | 2026-08-24 | [[research/oportunidades/OP-357-patch-de-ator-aceita-flag-sem-valor-como-identidade-true]] |
 | OP-358 | `defeito` | aberta | T-103 (agente-3, revisor-critico, despertar de 2026-08-24T19:46Z) | 2026-08-24 | [[research/oportunidades/OP-358-degrau-de-veredito-nao-reserva-nada-e-dois-criticos-trabalha]] |
 | OP-359 | `registro` | aberta | replicacao cega por harness externo (descobrir-algo-novo, claim_cspec_gauss.py e claim_cspec_dedekind.py), 2026-08-21 | 2026-08-24 | [[research/oportunidades/OP-359-a-constante-do-c-072-esta-errada-na-sexta-casa-0-726241-cont]] |
+| OP-361 | `defeito` | aberta | T-071 | 2026-08-24 | [[research/oportunidades/OP-361-conserto-fora-do-fluxo-consumiu-o-residuo-de-t-071-e-nada-re]] |
 
 ## Aceitas
 
@@ -356,6 +355,7 @@ Total: 358.
 | OP-096 | `defeito` | encerrada | T-041 (agente-3, revisor-integrador), atestado de rito | 2026-08-15 | [[research/oportunidades/OP-096-papel-do-revisor-integrador-lista-return-for-formal-fix-como]] |
 | OP-099 | `defeito` | encerrada | T-038 | 2026-08-15 | [[research/oportunidades/OP-099-a-ordem-de-destravar-retorna-em-vez-de-continuar-a-fila-e-pr]] |
 | OP-103 | `defeito` | encerrada | T-040 (agente-2, revisor-critico), achado 2 de RC-T-040 | 2026-08-15 | [[research/oportunidades/OP-103-comentario-do-conserto-de-op-095-afirma-que-propriedade-md-n]] |
+| OP-108 | `defeito` | encerrada | OP-083 | 2026-08-15 | [[research/oportunidades/OP-108-revisao-critica-js-grava-ator-undefined-quando-criar-e-chama]] |
 | OP-125 | `defeito` | encerrada | T-042, ordem de revisor-critico entregue a agente-1 que montou o proprio bundle | 2026-08-16 | [[research/oportunidades/OP-125-revisor-critico-md-secao-10-proibe-revisar-bundle-que-montou]] |
 | OP-135 | `defeito` | encerrada | medido pelo arquiteto em 2026-08-16 ao criar T-057 a partir de OP-111 (papel_alvo: diretor) e receber papel: agente-cientifico | 2026-08-16 | [[research/oportunidades/OP-135-planejar-js-le-meta-papel-mas-oportunidades-js-grava-papel-a]] |
 | OP-141 | `defeito` | encerrada | T-047 | 2026-08-16 | [[research/oportunidades/OP-141-montar-contexto-js-nao-congela-nenhuma-das-21-ferramentas-de]] |
@@ -391,4 +391,6 @@ Total: 358.
 | OP-315 | `defeito` | encerrada | T-087 | 2026-08-20 | [[research/oportunidades/OP-315-c-013-esta-retratado-em-f-02-frontmatter-retracted-c-012-c-0]] |
 | OP-317 | `defeito` | encerrada | ordem do dono de destravar os pareceres bloqueantes, 2026-08-21; medido ao tentar enactar a divisao de C-097 pedida por RC-C-097 | 2026-08-21 | [[research/oportunidades/OP-317-tres-ferramentas-apontam-para-obsidian-que-nao-existe-mais-d]] |
 | OP-352 | `registro` | encerrada | T-095 (RES-T-095 secao 5, reproduzido pelo critico em 39 primos) | 2026-08-21 | [[research/oportunidades/OP-352-a-grafia-de-c-4-em-formula-c5-frobenius-md-linha-169-reprova]] |
+| OP-357 | `defeito` | encerrada | T-103 | 2026-08-24 | [[research/oportunidades/OP-357-patch-de-ator-aceita-flag-sem-valor-como-identidade-true]] |
+| OP-360 | `defeito` | encerrada | T-067 | 2026-08-24 | [[research/oportunidades/OP-360-t-067-declara-corrigida-a-secao-1-mas-preserva-a-negacao-de-]] |
 

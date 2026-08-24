@@ -19,16 +19,22 @@ canônica e nenhum parecer antigo foi migrado.
 ## Pré-registro
 
 - **Hipótese:** se `varrerPareceres` já transporta `meta.ator`, então basta corrigir a rota
-  produtora `criar`, porque o parser consumidor já preserva o campo.
+  produtora `criar`, rejeitando ausência, vazio e a sentinela `true`, porque o parser
+  consumidor já preserva o campo.
 - **Predição:** a varredura congelada contém `ator: meta.ator`, enquanto `criar` não exige
   `options.ator`, não escreve `ator:` no front matter e não documenta `--ator` no uso.
-- **Critério de sucesso:** localizar o consumo existente e delimitar um patch apenas em
-  `revisao-critica.js`, acompanhado de regressão em `operacao.test.js`.
-- **Critério de morte:** o pre-registrado em T-103: o consumo não existir, ou o conserto
-  exigir migração, schema ou mudança de semântica.
+- **Critério de sucesso:** delimitar a guarda produtiva e uma regressão isolada que recuse
+  ausência/vazio, faça `criar ... --ator` nu terminar sem escrita e preserve o round-trip
+  exato de um ator válido.
+- **Critério de morte:** o reescopado em T-103: aceitar vazio ou sentinela `true`, perder o
+  round-trip válido, tocar parecer preexistente ou exigir migração retroativa.
 - **Rigor pretendido:** R1, inspeção executável de código congelado e proposta não aplicada.
 
-## Proveniência e comandos
+## Proveniência e comandos da execução anterior
+
+Esta subseção é preservada como histórico da primeira entrega, anterior ao reescopo por
+`OP-357`; seus digests descrevem o bundle daquela rodada. A conferência do bundle atual está
+registrada em `Reexecução delimitada por OP-357` abaixo.
 
 O comando abaixo conferiu os quatro digests delimitadores contra `prova-contexto.md`; os
 quatro resultados foram `confere: true`:
@@ -66,12 +72,35 @@ rg -n "revisao-critica|pareceresEm|varrerPareceres" research/tarefas/T-103/bundl
 não localizou regressão para a rota `criar`; localizou apenas usos auxiliares do parser e
 de `alvoCobre`. `node --check` sobre o `revisao-critica.js` congelado terminou com código 0.
 
+## Reexecução delimitada por OP-357
+
+O comando de conferência dos oito SHA-256 listados em `prova-contexto.md` comparou
+`bundle/tarefa.md`, `bundle/contexto.md` e as seis fontes congeladas; os oito campos
+`confere` resultaram `true`. A allowlist foi conferida pelos comandos:
+
+```powershell
+node research/ferramentas/montar-contexto.js validate-outbox --bundle research/tarefas/T-103/bundle --path resultado.md
+node research/ferramentas/montar-contexto.js validate-outbox --bundle research/tarefas/T-103/bundle --path proposta-patch.md
+node research/ferramentas/montar-contexto.js validate-outbox --bundle research/tarefas/T-103/bundle --path teste-regressao.md
+```
+
+Os três devolveram seus caminhos sob `research/tarefas/T-103/outbox/`. Lendo a fonte
+congelada, o parser da CLI atribui `"true"` a uma flag sem valor, enquanto `criar(options)`
+não valida nem persiste `ator`. O menor conserto atualizado rejeita `!ator || ator ===
+"true"` antes de qualquer escrita. A conversão prévia por `String(...).trim()` também
+recusa whitespace e a sentinela booleana `true`.
+
+A regressão agora especifica três ramos numa cópia temporária da ferramenta: ausência/vazio;
+CLI pública com `--ator` nu, código não zero e diretório de revisões inexistente; e
+round-trip exato de `critico-roundtrip-108`. Nenhum ramo requer migração ou leitura corretiva
+de parecer antigo.
+
 ## Resultado
 
-**Passou**, no sentido operacional da tarefa. O consumidor existe e o menor conserto cabe
-em um ciclo: exigir `--ator`, persistir seu valor e documentar a flag, com duas asserções de
-regressão. Não é necessário alterar schema, estados, severidades, roteamento nem pareceres
-anteriores.
+**Passou**, no sentido operacional da tarefa reescopada. O consumidor existe e o menor
+conserto cabe em um ciclo: exigir identidade não vazia e diferente da sentinela `true`,
+persistir o valor válido, documentar a flag e cobrir os três ramos de regressão. Não é
+necessário alterar schema, estados, severidades, roteamento nem pareceres anteriores.
 
 ## Distinção histórica
 
@@ -85,4 +114,5 @@ acervo atual.
 
 O patch e o teste estão apenas especificados nos dois artefatos irmãos. Como a tarefa
 proíbe aplicação canônica, a regressão proposta não foi executada contra uma implementação
-alterada. O rigor permanece R1 até outro ator aplicar e executar o patch.
+alterada. O rigor permanece R1 até outro ator aplicar e executar o patch; `passou` aqui é
+estado da execução documental, não confirmação de que a superfície canônica já foi corrigida.

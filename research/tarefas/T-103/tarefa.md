@@ -4,13 +4,13 @@ tipo_documento: operacao.tarefa
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tarefa_id: T-103
-estado_operacional: contexto_pendente
+estado_operacional: concluida
 papel: agente-cientifico
 classe: plataforma
 prioridade: 0
 criterio_de_morte: se criar aceitar ator vazio ou a sentinela true produzida por --ator sem valor, se um ator valido nao sobreviver ao round-trip exato, ou se o conserto tocar parecer preexistente ou exigir migracao retroativa, a tarefa falha e nao propoe patch
 criado_em: 2026-08-24T19:35:42.194Z
-atualizado_em: 2026-08-24T20:54:46.660Z
+atualizado_em: 2026-08-24T21:14:27.502Z
 ---
 
 # T-103 — exigir e registrar ator ao criar parecer critico

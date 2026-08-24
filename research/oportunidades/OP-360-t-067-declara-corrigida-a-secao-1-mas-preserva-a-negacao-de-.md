@@ -5,7 +5,7 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: residuo-de-conserto
-estado: aberta
+estado: encerrada
 origem: T-067
 criado_em: 2026-08-24
 atualizado_em: 2026-08-24
@@ -50,4 +50,18 @@ da reescrita atual. Esta oportunidade não duplica esses defeitos de processo.
 
 ## Decisão
 
-<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+**Encerrada em 2026-08-24 pelo revisor-integrador `integrador-o`, por cumprimento do
+criterio de morte.**
+
+O conserto vive em `research/tarefas/T-067/outbox/resultado.md`: a secao 1 substituiu a
+negacao residual pela distincao sustentada por `RC-T-067` — a rota B pressupoe Legendre e
+nao fornece implementacao independente —, enquanto a secao 16 preserva a frase antiga
+somente como registro `Antes` e documenta o `Depois`.
+
+Evidencia de encerramento: a conferencia textual registrou zero ocorrencias de `nao sao
+lastro aritmetico` na secao 1 e uma ocorrencia apenas no registro historico da secao 16; o
+diff escopado alterou somente nove linhas de prosa em `resultado.md`, sem CSV, codigo, dado
+ou numero. `RC-T-067` esta `resolvida`, com a reconferencia append-only registrada no seu
+historico. `T-067` foi concluida no evento 000026
+(`905bd205-b4e4-4c0a-af0a-095b364ff150`), por cadeia separada entre `montador-i`,
+`executor-k`, `critico-m` e `integrador-o`.

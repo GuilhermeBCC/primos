@@ -5,7 +5,7 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: regressao
-estado: aberta
+estado: encerrada
 origem: OP-083
 papel_alvo: revisor-critico
 criado_em: 2026-08-15
@@ -84,4 +84,12 @@ Nenhuma oportunidade trata do campo `ator` do parecer.
 
 ## Decisão
 
-<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+Encerrada em 2026-08-24 pela integração de `T-103`, evento 18
+(`dff3cbb4-3465-4f7b-9908-9e34d5f86b51`). O conserto canônico está em
+`research/ferramentas/revisao-critica.js`: `criar` agora exige `ator`, grava o valor no
+front matter e documenta `--ator <voce>` na ajuda. A regressão regenerável está em
+`research/testes/operacao.test.js`; o comando
+`node --test --test-name-pattern="OP-108|OP-357" research/testes/operacao.test.js`
+passou 1 teste, 0 falhas, antes do fechamento.
+
+Pareceres antigos não foram reescritos e nenhuma identidade foi inferida retroativamente.

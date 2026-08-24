@@ -1,29 +1,32 @@
 ---
-id: bundle:f9648acf-fe5c-4280-8903-66a884e922c6:instrucoes
+id: bundle:ecd1c4c2-aba7-4fdf-a83c-e6d34c8caacf:instrucoes
 tipo_documento: operacao.briefing
 estado_documental: final
 autoria: Guilherme Farias Lima
 gerado_por: montador-contexto
-bundle_id: bundle:f9648acf-fe5c-4280-8903-66a884e922c6
+bundle_id: bundle:ecd1c4c2-aba7-4fdf-a83c-e6d34c8caacf
 ---
 
 # Instrucoes
 
-Origem OP-108 e ordem do dono de resolver os consertos mais faceis. Produzir em outbox resultado.md, proposta-patch.md e teste-regressao.md. O patch minimo deve exigir --ator na rota criar, gravar ator no front matter, documentar a flag no uso e acrescentar regressao que recusa ausencia e confirma round-trip do ator. Nao retroagir pareceres antigos, nao editar legacy/, nao alterar severidade ou semantica dos pareceres.
+Esta rodada e exclusivamente o conserto editorial delimitado por `OP-357` e
+`RC-T-103`. Leia integralmente as fontes congeladas e preserve a outbox viva ja existente:
+edite somente `resultado.md`, `proposta-patch.md` e `teste-regressao.md`, sem apagar o
+trabalho anterior.
 
-Use somente o bundle. Nao leia o repositorio nem escreva fora da outbox. Se faltar contexto, registre a lacuna sem pesquisar por conta propria.
+O menor conserto e acrescentar a proposta que rejeita tanto ator ausente ou vazio quanto a
+sentinela textual `"true"` produzida pelo parser quando `--ator` aparece sem valor. Acrescente
+a regressao CLI correspondente: `criar ... --ator` sem argumento deve terminar com codigo
+diferente de zero e sem criar parecer. Preserve o teste direto de ausencia e o round-trip
+exato de um ator valido.
 
-Leia integralmente os tres artefatos congelados que delimitam o conserto: `OP-108`,
-`revisao-critica.js` e `operacao.test.js`, alem do papel e dos contratos normativos ja
-incluidos no nucleo do bundle. Primeiro confirme por comando que `varrerPareceres` expoe
-`meta.ator`; essa e a condicao pre-registrada que impede ampliar a tarefa para roteamento.
+Nao aplique o patch em `research/ferramentas/revisao-critica.js` nem edite
+`research/testes/operacao.test.js`: ambos sao alvos congelados para a proposta. Nao execute
+pesquisa, nao migre nem reescreva parecer preexistente, nao altere schema, severidade,
+estados, roteamento ou semantica fora da validacao de identidade. Nao escreva em `legacy/`,
+na fila ou fora da outbox.
 
-Produza exatamente `resultado.md`, `proposta-patch.md` e `teste-regressao.md`. O primeiro
-registra os comandos e separa o defeito atual da medicao historica de OP-108. O segundo
-propoe, sem aplicar, somente as mudancas localizadas em `revisao-critica.js`: exigir
-`--ator` na rota `criar`, persistir o valor no front matter e documentar a flag no uso. O
-terceiro propoe a regressao localizada em `operacao.test.js`, cobrindo (a) recusa quando o
-ator falta e (b) round-trip exato do ator informado pelo parser existente. Nao migre
-pareceres antigos, nao altere schema, severidade, estados, roteamento ou outro papel.
+Use somente o bundle. Se faltar contexto, devolva a tarefa com o ponto-alvo; nao procure por
+conta propria.
 
 Afirmacao sobre o estado do repositorio nomeia o comando que a produziu (AGENTS.md 2.10): o script que rodou, o grep, o teste que passou. Se veio de LER e nao de RODAR, escreva como leitura ('lendo X, parece que...'). Isso vale para o que voce apresenta como fato — o que um arquivo contem, o que uma ferramenta faz, se algo existe, se um defeito reproduz —, nao para juizo nem para hipotese declarada. Afirmacao sem comando e nao-verificada e nao sustenta conclusao.

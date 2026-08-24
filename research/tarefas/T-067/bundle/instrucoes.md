@@ -1,42 +1,40 @@
 ---
-id: bundle:a5d3bf0f-0727-411f-b0b3-163592a6f847:instrucoes
+id: bundle:70bc8d9c-659d-4b46-b25b-d8073e97d781:instrucoes
 tipo_documento: operacao.briefing
 estado_documental: final
 autoria: Guilherme Farias Lima
 gerado_por: montador-contexto
-bundle_id: bundle:a5d3bf0f-0727-411f-b0b3-163592a6f847
+bundle_id: bundle:70bc8d9c-659d-4b46-b25b-d8073e97d781
 ---
 
 # Instrucoes
 
-Execute somente as quatro reescritas prescritas no `## Menor conserto` de `RC-T-067`.
-Esta e uma rodada editorial: **nao rode comando cientifico, script, teste, benchmark ou
-remedicao**. A ciencia e os numeros existentes permanecem como foram julgados.
+Faça somente o conserto editorial residual delimitado por `OP-360`, preservando a leitura
+de mérito de `RC-T-067`. A outbox existente continua viva e e o alvo da edicao; nao foi
+congelada como fonte.
 
-A outbox atual foi preservada deliberadamente e e o alvo das edicoes; ela nao foi congelada
-como fonte, conforme o risco medido em `OP-336`. Leia e edite somente
-`outbox/resultado.md` e `outbox/coluna-aritmetica.csv`. Nao altere
-`outbox/coluna-aritmetica.py` nem `outbox/propostas.md`.
+Antes de editar, confira textualmente em `outbox/resultado.md` que:
 
-1. Em `resultado.md`, secoes 1, 9, 13 e 15.1, substitua a leitura de que o nivel B nao
-   carrega primalidade ou nao e lastro aritmetico por esta delimitacao: o nivel B pressupoe
-   Legendre em vez de reexercita-lo; em `p=13, m=4` falta caminho de implementacao
-   independente, nao valor. Leia `384,54:1` como razao entre coeficientes reexercitados e
-   coeficientes obtidos por teorema, nao entre com e sem conteudo aritmetico.
-2. Na secao 12.3, sustente o veredito do braco 2 pelo contrato congelado em `tarefa.md`, que
-   nomeia a fatoracao real como a unica rota que carrega primalidade. O eixo pos-hoc de 12.1
-   pode permanecer como observacao, mas nao como fundamento do veredito.
-3. Nas secoes 6.1 e 3, publique o poder como `12/12` linhas elegiveis e liste separadamente
-   as cinco linhas `m=1` estruturalmente inelegiveis.
-4. No CSV, acrescente a linha `A (literal)` de `p=11, m=4` com os valores prescritos no
-   parecer e corrija `conferido_por_nivel_A` para `sim` na linha B existente.
+1. a secao 1 ainda contem a frase residual `nao sao lastro aritmetico` (aceite também a
+   grafia acentuada); e
+2. a secao 16 declara concluidas as quatro correcoes.
 
-Antes de editar, releia as quatro passagens contra o criterio de morte da tarefa. Se elas ja
-disserem que o nivel B pressupoe Legendre, nao reescreva: registre que o bloqueio nao tinha
-objeto. Caso contrario, a entrega deve mostrar o texto antes e depois de cada item e declarar
-expressamente que nenhuma execucao foi feita.
+Se qualquer uma das duas condições faltar, o criterio de morte da tarefa dispara: nao edite
+e registre que o objeto de `OP-360` nao existe. Se ambas estiverem presentes:
 
-Nao altere os valores medidos, a contabilidade, a severidade ou o estado de `RC-T-067`; nao
-amplie escopo, nao promova claim e nao escreva em `legacy/`.
+- na secao 1, remova ou substitua apenas a negacao residual, mantendo somente a distincao
+  sustentada: o nivel B pressupoe Legendre e nao fornece implementacao independente dela;
+- na secao 16, reconcilie a declaracao das quatro correcoes com esse texto final;
+- registre o texto antes e depois e declare expressamente que nenhuma execucao cientifica
+  foi feita.
+
+**Proibido:** executar script, teste, benchmark, comando de medicao ou remedicao; alterar
+CSV, dado, numero, `coluna-aritmetica.py` ou `propostas.md`; reabrir as outras tres
+correcoes; mudar `RC-T-067`, claim ou qualquer outro arquivo cientifico. A edicao autorizada
+vive somente em `outbox/resultado.md` e nao pode mudar nenhum algarismo.
+
+Critérios de aceitação: a busca textual deixa de encontrar a negacao residual na secao 1;
+a secao 16 continua coerente; o diff contem somente prosa, sem alteração de dado ou numero;
+e a entrega declara zero execuções científicas.
 
 Afirmacao sobre o estado do repositorio nomeia o comando que a produziu (AGENTS.md 2.10): o script que rodou, o grep, o teste que passou. Se veio de LER e nao de RODAR, escreva como leitura ('lendo X, parece que...'). Isso vale para o que voce apresenta como fato — o que um arquivo contem, o que uma ferramenta faz, se algo existe, se um defeito reproduz —, nao para juizo nem para hipotese declarada. Afirmacao sem comando e nao-verificada e nao sustenta conclusao.

@@ -4,14 +4,74 @@ tipo_documento: avaliacao.revisao_critica
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 alvo_entidade: T-103
+ator: critico-n
 severidade: bloqueante
-estado: aberta
+estado: resolvida
 origem: T-103
 criado_em: 2026-08-24
 atualizado_em: 2026-08-24
 ---
 
 # RC-T-103 — Flag ator sem valor vira identidade true e atravessa o patch
+
+## Revisão da reentrega por OP-357
+
+### Contrato e execução
+
+**Prometido.** A reentrega deve substituir a guarda anterior por uma que rejeite ator
+ausente, vazio e a sentinela `true` produzida por `--ator` nu; deve preservar exatamente um
+ator válido no round-trip e não pode escrever na superfície canônica nem migrar pareceres.
+
+**Executado pelo crítico.** O patch atualizado foi aplicado somente a
+`.tmp/T-103-critico-n/research/ferramentas/revisao-critica.js`, cópia da fonte congelada.
+O comando
+
+```powershell
+node --check .tmp/T-103-critico-n/research/ferramentas/revisao-critica.js
+node .tmp/T-103-critico-n/harness.js
+```
+
+terminou com código 0. O harness chamou `criar` com propriedade ausente, whitespace,
+booleano `true` e texto `"true"`; todos falharam antes de existir
+`research/revisoes/` na fixture. A invocação pública com `--ator` nu terminou com código 1
+e também não escreveu. `critico-roundtrip-108` voltou exatamente pelo parser, e o caminho
+relido coincidiu com o retornado por `criar`.
+
+**Lacuna.** Não permaneceu lacuna entre o contrato reescopado e o comportamento do patch
+proposto. A revisão valida a proposta; ela não afirma que a superfície canônica já foi
+corrigida, pois o patch continua não aplicado por contrato.
+
+### Achados
+
+Nenhum achado `bloqueante`, `maior` ou `menor` sobre a reentrega. O achado bloqueante da
+primeira rodada foi removido pela condição `ator === "true"` e pela regressão que atravessa
+o parser real da CLI.
+
+### Explicação rival
+
+A rival mais barata era a mesma que refutou a primeira entrega: testar somente a API
+interna poderia ocultar a conversão de flag nua em `"true"`. Ela caiu porque o harness
+invocou a cópia temporária pela CLI pública, verificou código diferente de zero e aferiu a
+ausência de escrita depois da falha.
+
+Uma segunda rival seria aceitar `true` booleano apesar de rejeitar apenas a forma textual.
+Ela caiu porque `String(options.ator || "").trim()` normaliza ambos para `"true"`, e os dois
+casos foram executados separadamente.
+
+### O que não caiu
+
+- ausência, whitespace, `true` booleano, `"true"` textual e `--ator` nu são recusados antes
+  de qualquer escrita na fixture;
+- um ator válido sobrevive exatamente à escrita e à leitura;
+- a mudança continua localizada à criação futura, à ajuda e à regressão;
+- não há migração retroativa, alteração de schema, severidade ou estado;
+- nenhum arquivo canônico foi criado ou alterado pelo ensaio.
+
+### Oportunidades
+
+Nenhuma. O resíduo conhecido já estava formalizado em OP-357 e foi coberto pela reentrega.
+
+## Parecer histórico da primeira rodada
 
 ## Contrato e execução
 

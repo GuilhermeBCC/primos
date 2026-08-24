@@ -1,0 +1,20 @@
+---
+id: research.historico.oportunidades-op-366-vazao-gargalo-trocou-de-criada-para-contexto-pendente-em-22-
+tipo_documento: operacao.historico_arquivo
+estado_documental: ativo
+autoria: Guilherme Farias Lima
+alvo: research/oportunidades/OP-366-vazao-gargalo-trocou-de-criada-para-contexto-pendente-em-22-.md
+criado_em: 2026-08-24
+atualizado_em: 2026-08-24
+---
+
+# Histórico — OP-366-vazao-gargalo-trocou-de-criada-para-contexto-pendente-em-22-.md
+
+Append-only. Protocolo: `research/governanca/protocolos/historico-de-arquivo.md`.
+
+## Entradas
+
+| # | data | papel | origem | tipo_mudanca | motivo | digest_depois |
+|--:|------|-------|--------|--------------|--------|---------------|
+| 1 | 2026-08-24 | sistema | T-072 / RES-T-072 secao 9.1, conferido em parecer de agente-3 | criacao | achado em T-072 / RES-T-072 secao 9.1, conferido em parecer de agente-3: vazao.gargalo trocou de criada para contexto_pendente em 22/ago e todo limiar chaveado nele foi calibrado sobre a serie do estado antigo, sem que nada registre a troca | 661ef88f1308 |
+| 2 | 2026-08-24 | revisor-critico | T-072 / agente-3 | extensao | corpo preenchido no ato da criacao, com os comandos que produziram cada medicao e a busca de duplicata rodada | - |

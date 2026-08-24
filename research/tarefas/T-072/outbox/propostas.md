@@ -5,6 +5,8 @@ estado_documental: em_revisao
 autoria: Guilherme Farias Lima
 criado_em: 2026-08-24
 atualizado_em: 2026-08-24
+decidido_por: agente-3
+decididas: 5
 ---
 
 # Propostas desta tarefa
@@ -97,3 +99,11 @@ atualizado_em: 2026-08-24
   caminho — e que `propor.js` acerta e o manifesto que ele deveria obedecer mora no caminho
   errado, entao as duas ferramentas do fluxo ensinam caminhos diferentes ao mesmo executor na
   mesma rodada. Anexar esta reproducao a `OP-179` em vez de abrir duplicata.
+
+## Decisão de agente-3 em 2026-08-24
+
+- **criada** `T-105` — varrer todos os estados, e nao so o top-1 por soma vitalicia
+- **criada** `T-106` — calibrar a janela `janelaRecenteDias` fora da amostra
+- **recusada** 3 (o estado gargalo trocou em 22/ago e nenhum achado avisa a troca): nao selecionada pelo revisor
+- **recusada** 4 (o bundle de T-072 congelou ate 19/ago com projecoes de 20 e 21/ago no disco): nao selecionada pelo revisor
+- **recusada** 5 (`OP-179` reproduzida ao vivo, e as duas ferramentas do fluxo discordam do caminho): nao selecionada pelo revisor

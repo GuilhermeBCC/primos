@@ -1,0 +1,20 @@
+---
+id: research.historico.oportunidades-op-369-objetivo-de-t-104-manda-ajustar-mu-linear-sobre-as-amostras-
+tipo_documento: operacao.historico_arquivo
+estado_documental: ativo
+autoria: Guilherme Farias Lima
+alvo: research/oportunidades/OP-369-objetivo-de-t-104-manda-ajustar-mu-linear-sobre-as-amostras-.md
+criado_em: 2026-08-24
+atualizado_em: 2026-08-24
+---
+
+# Histórico — OP-369-objetivo-de-t-104-manda-ajustar-mu-linear-sobre-as-amostras-.md
+
+Append-only. Protocolo: `research/governanca/protocolos/historico-de-arquivo.md`.
+
+## Entradas
+
+| # | data | papel | origem | tipo_mudanca | motivo | digest_depois |
+|--:|------|-------|--------|--------------|--------|---------------|
+| 1 | 2026-08-24 | sistema | T-104 (agente-1, montador-contexto) | criacao | achado em T-104 (agente-1, montador-contexto): objetivo de T-104 manda ajustar mu_linear sobre as amostras das 4 janelas comuns e mu nao le amostras: e S2/total_p sobre acumuladores do crivo (m2_ec_logdetrend.cpp:229 contra :236), e propor.js confirmar copiou o enunciado verbatim sem que nada comparasse o texto contra o codigo que ele nomeia | 0e83a6c8c829 |
+| 2 | 2026-08-24 | montador-contexto | T-104 (agente-1, montador-contexto) | extensao | corpo preenchido pelo montador de T-104 no mesmo ato do registro: a medicao (mu em :229 contra o laco de samples em :236-238, as tres leituras, o no-op de 10^6 e o poder de falseamento que muda com a escolha) so existe no ato da montagem, e o esqueleto vazio nao permite triagem; inclui a busca de duplicata sobre OP-138, OP-067, OP-091, OP-114, OP-361, OP-342 e OP-364 | cbf6b5a6d118 |

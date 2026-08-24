@@ -4,13 +4,13 @@ tipo_documento: operacao.tarefa
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tarefa_id: T-072
-estado_operacional: contexto_pendente
+estado_operacional: montando_contexto
 papel: agente-cientifico
 classe: pesquisa
 prioridade: 3
 criterio_de_morte: rodar o alarme proposto contra os oito pontos medidos em RES-T-047 secao 4 (12, 13, 14, 15, 16, 18, 19/ago e a medicao viva); se ele disparar nos oito, ou em nenhum, a tarefa falhou — alarme que sempre dispara e alarme que nunca dispara sao o mesmo defeito com sinais trocados.
 criado_em: 2026-08-20T01:32:09.409Z
-atualizado_em: 2026-08-20T02:05:35.280Z
+atualizado_em: 2026-08-24T21:48:27.242Z
 ---
 
 # T-072 — dar limiar proprio ao gargalo, medido por espera media e nao por soma vitalicia

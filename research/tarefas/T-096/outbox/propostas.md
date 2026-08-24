@@ -67,11 +67,40 @@ corpus trazia. Nada aqui conclui qual modo e o certo: isso e `OP-304` / `T-087`.
 | 4 | 31.1, 16.9, 34.3, 16.2, 23.8, 40.9 | `16.2` | `40.9` | `2.52x` |
 
 A mesma copia compilada (`dac57bd9302e...`) deu `16.6s` e `39.6s`, e o resultado numerico e
-identico a 12 digitos em todas as repeticoes. **Leitura, e ela nao explica `OP-341`:** nesta
-maquina o tempo de parede de uma corrida identica varia por ate `~2,5x`, logo o instrumento de
-que `OP-341` se serve **nao tem resolucao** para a diferenca de `1.21x` que ela registra. Mais
-dois pontos para a mesma comparacao, com concorrencia menor que a de T-090 (5) e T-093 (4): as
-duas corridas de 10^9 desta tarefa, rodadas com 2 concorrentes, em `T-096:resultado` §13.
+identico a 12 digitos em todas as repeticoes.
+
+E o terceiro ponto da propria comparacao que `OP-341` abriu, medido a 10^9 na mesma maquina e
+mesma linha de compilacao:
+
+| tarefa | tempo por corrida a 10^9 | corridas simultaneas |
+|---|---|---|
+| T-090 | `2754.2s` a `2758.0s` | 5 |
+| T-093 | `3322.6s` a `3339.0s` | 4 |
+| **T-096 (esta)** | **`6064.3s` e `6063.4s`** | **2** |
+
+**Leitura, e ela nao explica `OP-341`:** nesta maquina o tempo de parede de uma corrida
+identica varia por ate `~2,5x` a 10^7 com binario bit-identico, e a 10^9 o espalhamento entre
+tarefas chega a `2.20x` **com a concorrencia andando no sentido contrario** — menos corridas
+simultaneas e mais tempo, enquanto restringir `CV` de 7 para 4 janelas so pode reduzir o
+trabalho por avaliacao. Logo o instrumento de que `OP-341` se serve **nao tem resolucao** para a
+diferenca de `1.21x` que ela registra. Nao atribuo causa: nao instrumentei frequencia,
+temperatura nem carga de terceiros, e faze-lo estava fora do escopo desta tarefa.
+
+**Material para `OP-344` (allowlist que enumera saidas e recusa o controle que o executor
+produziu).** De `T-096:resultado` §16.1. Os criterios de aceitacao 7 e 8 deste bundle pedem os
+tres residuos com numero e o `tempo_de_parede_s` de cada corrida; gerei as duas coisas em
+`tabelas/tabela_residuos_tempos.txt` e **a allowlist nao a aceita** — `bundle/outbox/MANIFESTO.md`
+enumera `tabela_por_modo.txt`, `tabela_censo_janelas.txt`, `saida_curvatura.txt`,
+`saida_nulos.txt` e `saida_diffs.txt`, e nenhum nome para residuos ou tempos (comando:
+`grep -n 'tabela_residuos_tempos\|residuos\|tempos' bundle/outbox/MANIFESTO.md`, zero acertos;
+`montar-contexto.js validate-outbox --path tabelas/tabela_residuos_tempos.txt` recusa). **Nao
+renomeei a saida para caber**, por instrucao explicita do bundle. Nada de conteudo se perdeu — as
+duas tabelas estao no corpo de `T-096:resultado` §10 e §13 —, mas o `.txt` conferivel por `diff`
+se perdeu, que era o ganho que `OP-344` pediu. O que torna isto material e nao ruido: esta e a
+montagem que declarou, na secao *A outbox, e por que ela e larga*, ter corrigido `OP-344`
+("**Esta montagem nao repete isso**"), e ainda assim a lacuna reapareceu num artefato que os
+proprios criterios de aceitacao exigem. E defeito da allowlist, nao do executor, e nao bloqueia
+esta entrega.
 
 **Material para `T-089` (o eixo RAW): nada.** `bundle/instrucoes.md`, fronteira 3, mandou
 reportar se a saturacao mudasse de comportamento com `NW_CV = 4`. **Nao mudou** — `REFINO RAW`

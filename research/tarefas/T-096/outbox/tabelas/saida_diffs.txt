@@ -1,0 +1,16 @@
+# T-096 — bit-identidade a montante, com NW_CV=4, a 10^7.
+# Comandos (T-094:resultado §6):
+#   sed -n '/OP-011/,/RESULTADO: theta_EC/p' <saida> | grep -v 'Tempo:'   > montante
+#   sed -n '/M2 tabela/,/\[500M,1G\]/p'      <saida>                     > censo M2
+#   diff -q <a> <b>
+
+par                              montante       censo_M2       esperado
+baseline vs grade                IDENTICO       IDENTICO       IDENTICO  CONFERE
+amostras vs ambas                IDENTICO       IDENTICO       IDENTICO  CONFERE
+baseline vs amostras             DIFERE         DIFERE         DIFERE  CONFERE
+
+# Controle transversal: a tabela M2 (7 janelas) e bit-identica entre NW_CV=7 e NW_CV=4
+# na mesma variante e escala — prova de que a edicao NAO tocou NW nem nada a montante.
+  nwcv7 vs nwcv4  baseline  1e6   censo_M2:IDENTICO   montante:IDENTICO
+  nwcv7 vs nwcv4  ambas     1e6   censo_M2:IDENTICO   montante:IDENTICO
+  nwcv7 vs nwcv4  baseline  1e7   censo_M2:IDENTICO   montante:IDENTICO

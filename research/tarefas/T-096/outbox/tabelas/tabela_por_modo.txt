@@ -1,0 +1,22 @@
+# T-096 — tabela `ambas - baseline` por modo de detrending, duas configuracoes de janela
+# alpha_refinado(ambas) - alpha_refinado(baseline), das linhas REFINO de cada saida.
+# "livre (acervo)" vem de T-093/T-094 via bundle/instrucoes.md; "livre (medido)" e o bloco A.
+
+escala  modo     restrito_NW_CV=4      livre_acervo          livre_medido_aqui
+1e6     LINEAR   +6.638792e-4          +6.638792e-4          +6.638792e-4
+1e6     LOG      +7.628987e-4          nao medido no acervo  +7.628987e-4
+1e6     LOGFIT   +5.134359e-3          nao medido no acervo  +5.134359e-3
+1e7     LINEAR   -3.118020e-3          -3.050803e-3          (nao rodado)
+1e7     LOG      -5.999175e-5          +4.659000e-4          (nao rodado)
+1e7     LOGFIT   +4.733924e-3          +3.173213e-3          (nao rodado)
+1e8     LINEAR   -1.592786e-3          +1.833662e-3          (nao rodado)
+1e8     LOG      +9.000117e-5          -5.635755e-4          (nao rodado)
+1e8     LOGFIT   +1.982132e-3          +1.644192e-3          (nao rodado)
+1e9     LINEAR   +1.326425e-3          +4.989895e-4          (nao rodado)
+1e9     LOG      +1.094915e-4          -5.103873e-4          (nao rodado)
+1e9     LOGFIT   +1.780551e-3          +9.429141e-4          (nao rodado)
+
+# padrao de sinal, modo LINEAR
+restrito (NW_CV=4)          : + - - +   (10^6 10^7 10^8 10^9)
+livre    (acervo, LINEAR)   : + - + +   (10^6 10^7 10^8 10^9)
+parentese do criterio       : + - - +   (10^6 10^7 10^8 10^9)  <- glosa; erra o sinal a 10^8

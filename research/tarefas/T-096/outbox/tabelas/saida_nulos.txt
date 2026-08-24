@@ -1,0 +1,16 @@
+# T-096 — os dois controles de nulidade a 10^7, com a funcao objetivo restrita (NW_CV=4).
+# Par bit-identico a montante: mesma serie ds, so muda a grade de busca em alpha.
+# Limiar herdado de T-093/T-094: 1e-6. Comando: linhas REFINO LINEAR das quatro saidas.
+
+par                                alpha_ref(1)       alpha_ref(2)       |diferenca|    vs limiar 1e-6
+baseline vs grade (troca A)        0.474195881933     0.474195882425     4.920e-10      PASSA
+amostras vs ambas (troca A)        0.471077862094     0.471077861798     2.960e-10      PASSA
+
+# Referencia: com janelas LIVRES a 10^7 os mesmos dois nulos valiam 4.458e-9 e 2.963e-9
+# (T-094:resultado, via bundle/instrucoes.md). Restringir as janelas NAO degradou o
+# minimizador: os nulos cairam ~1 ordem de magnitude.
+
+# Sanidade: baseline vs amostras TEM de diferir (troca B muda a amostragem).
+baseline vs amostras (troca B)     0.474195881933     0.471077862094     difere
+  1162 amostras em [503, 9917759]
+  978 amostras em [503, 9901379]

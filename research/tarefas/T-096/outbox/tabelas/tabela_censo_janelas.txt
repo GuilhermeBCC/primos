@@ -1,0 +1,17 @@
+# T-096 — censo de janelas (tabela M2), todas as corridas. NW continua 7 na impressao.
+# n de cada janela, lido da ultima coluna da tabela M2 de cada saida.
+
+corrida                           [500,5K]    [5K,50K]  [50K,500K]   [500K,5M]    [5M,50M]  [50M,500M]   [500M,1G]   vv_comuns>0  amostras  Total_primos
+nwcv4 baseline 1e6                     295         363         363         109           0           0           0             4      1130         78498
+nwcv4 ambas 1e6                        260         303         302          91           0           0           0             4       956         78498
+nwcv4 baseline 1e7                     242         279         279         279          83           0           0             4      1162        664579
+nwcv4 ambas 1e7                        212         232         232         233          69           0           0             4       978        664579
+nwcv4 baseline 1e8                     208         226         226         226         226          68           0             4      1180       5761455
+nwcv4 ambas 1e8                        179         188         189         188         189          56           0             4       989       5761455
+nwcv4 baseline 1e9                     180         190         190         191         190         190          57             4      1188      50847534
+nwcv4 ambas 1e9                        154         159         158         159         158         159          47             4       994      50847534
+nwcv7 baseline 1e6                     295         363         363         109           0           0           0             4      1130         78498
+nwcv7 ambas 1e6                        260         303         302          91           0           0           0             4       956         78498
+nwcv7 baseline 1e7                     242         279         279         279          83           0           0             4      1162        664579
+nwcv4 grade 1e7                        242         279         279         279          83           0           0             4      1162        664579
+nwcv4 amostras 1e7                     212         232         232         233          69           0           0             4       978        664579

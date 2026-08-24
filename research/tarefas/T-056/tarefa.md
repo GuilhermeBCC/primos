@@ -4,13 +4,13 @@ tipo_documento: operacao.tarefa
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tarefa_id: T-056
-estado_operacional: contexto_pendente
+estado_operacional: contexto_pronto
 papel: agente-cientifico
 classe: pesquisa
 prioridade: 3
 criterio_de_morte: Reler `research/revisoes/RC-T-056-...md` contra a outbox: se qualquer uma das tres ja estiver aplicada, ou se a colisao do sentinela `0` nao se confirmar na leitura do fonte, aquele item nao se faz e a tarefa registra a divergencia em vez de editar.
 criado_em: 2026-08-16T21:25:36.162Z
-atualizado_em: 2026-08-19T12:10:00.299Z
+atualizado_em: 2026-08-24T19:54:23.675Z
 ---
 
 # T-056 — aplicar na outbox as tres reescritas de texto do 'Menor conserto' de RC-T-056 (o negativo do criterio de morte fica de pe)

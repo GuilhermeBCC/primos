@@ -4,13 +4,13 @@ tipo_documento: operacao.tarefa
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tarefa_id: T-103
-estado_operacional: montando_contexto
+estado_operacional: bloqueada
 papel: agente-cientifico
 classe: plataforma
 prioridade: 0
 criterio_de_morte: se varrerPareceres nao consumir meta.ator hoje, ou se o conserto exigir migrar pareceres antigos ou mudar o schema alem de exigir e gravar ator, a tarefa falha e nao propoe patch
 criado_em: 2026-08-24T19:35:42.194Z
-atualizado_em: 2026-08-24T19:36:40.559Z
+atualizado_em: 2026-08-24T19:50:47.103Z
 ---
 
 # T-103 — exigir e registrar ator ao criar parecer critico

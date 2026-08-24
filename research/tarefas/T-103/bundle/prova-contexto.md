@@ -1,13 +1,13 @@
 ---
-id: bundle:2a1663e5-59d6-48f8-8586-0fec5bed9bd1:prova-contexto
+id: bundle:f9648acf-fe5c-4280-8903-66a884e922c6:prova-contexto
 tipo_documento: avaliacao.auditoria
 estado_documental: final
 autoria: Guilherme Farias Lima
 gerado_por: montador-contexto
-bundle_id: bundle:2a1663e5-59d6-48f8-8586-0fec5bed9bd1
+bundle_id: bundle:f9648acf-fe5c-4280-8903-66a884e922c6
 tarefa_sha256: 5dec5e220708efa6ba8c46128ff5249a2c452e7abafce47a96542639a3285a2e
 manifesto_propriedade_sha256: 130ccb3ac16d3025155666d66e90ea13584025ae2aa6de26c5328db6f8c730ce
-contexto_sha256: 0cc6bf1ea934112dafc7eef1524d992c41baaec089917ae406f31b3e53859ce9
+contexto_sha256: f3e434e9a48c14d1c3145e86be1461f5b4deff885753a96281535d1e4f7ed600
 ---
 
 # Prova de contexto
@@ -49,6 +49,9 @@ contexto_sha256: 0cc6bf1ea934112dafc7eef1524d992c41baaec089917ae406f31b3e53859ce
 | research.protocolo.historico-arquivo.v1 | research/governanca/protocolos/historico-de-arquivo.md | research | 2b74778742f47b73031fd2ca5a3b8669ba4fa77a61ba21bbb3a82fa409c8c3fd | 3420 |
 | research.protocolo.oportunidades.v1 | research/governanca/protocolos/oportunidades.md | research | 9135522ec8d956e52b2f947d0500f6d2f598752de7ecad85ba17ae57aa4011cd | 5663 |
 | research.schemas.oportunidade.v1 | research/schemas/oportunidade.schema.md | research | c412fbae2aa2b488a563782fb6af705e2d6c0737a97d6a3b9c6f9a804bd3bd79 | 2186 |
+| OP-108 | research/oportunidades/OP-108-revisao-critica-js-grava-ator-undefined-quando-criar-e-chama.md | research | e98547bb1c10d1c14ef66084afc49eda3056bc8c30efcf5f82c890975481a42f | 3394 |
+| research.ferramentas.revisao-critica | research/ferramentas/revisao-critica.js | research | 9507926805585430ac8566c2db888eea7e6e0e3995bc1fb388910bad124a94fd | 11685 |
+| research.testes.operacao | research/testes/operacao.test.js | research | 97977386848266ca7b9a099c4b5b21f535eb989d286dd77b63f47ad83f1de215 | 119494 |
 
 ## Exclusoes
 
@@ -60,4 +63,4 @@ contexto_sha256: 0cc6bf1ea934112dafc7eef1524d992c41baaec089917ae406f31b3e53859ce
 | referencia | motivo |
 |---|---|
 
-Total de bytes de origem: 367091. Limite: 1000000.
+Total de bytes de origem: 504171. Limite: 1000000.

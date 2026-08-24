@@ -1,0 +1,20 @@
+---
+id: research.historico.oportunidades-op-358-degrau-de-veredito-nao-reserva-nada-e-dois-criticos-trabalha
+tipo_documento: operacao.historico_arquivo
+estado_documental: ativo
+autoria: Guilherme Farias Lima
+alvo: research/oportunidades/OP-358-degrau-de-veredito-nao-reserva-nada-e-dois-criticos-trabalha.md
+criado_em: 2026-08-24
+atualizado_em: 2026-08-24
+---
+
+# Histórico — OP-358-degrau-de-veredito-nao-reserva-nada-e-dois-criticos-trabalha.md
+
+Append-only. Protocolo: `research/governanca/protocolos/historico-de-arquivo.md`.
+
+## Entradas
+
+| # | data | papel | origem | tipo_mudanca | motivo | digest_depois |
+|--:|------|-------|--------|--------------|--------|---------------|
+| 1 | 2026-08-24 | sistema | T-103 (agente-3, revisor-critico, despertar de 2026-08-24T19:46Z) | criacao | achado em T-103 (agente-3, revisor-critico, despertar de 2026-08-24T19:46Z): degrau de veredito nao reserva nada e dois criticos trabalham a mesma tarefa em paralelo: saneamento-d fechou T-103 em bloqueada as 19:50:47 enquanto agente-3 lia o mesmo bundle, e o perdedor so descobriu na transicao, ao custo de uma rodada inteira | 7af379e360cf |
+| 2 | 2026-08-24 | revisor-critico | T-103 (agente-3, despertar de 2026-08-24T19:46Z) | correcao | corpo preenchido no mesmo ato do registro: medicao do par evento 000009 de T-103 (saneamento-d, 19:50:47.103Z) contra a ordem servida a agente-3 as 19:46Z e o erro INVALID_TRANSITION resultante; distincao escrita contra OP-112 e OP-030, que medem a reserva nos degraus de trabalho | e58b5ee7df47 |

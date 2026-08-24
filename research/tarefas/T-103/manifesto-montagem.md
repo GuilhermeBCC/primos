@@ -10,7 +10,6 @@ tarefa_id: T-103
 papel: agente-cientifico
 tarefa_sha256: 5dec5e220708efa6ba8c46128ff5249a2c452e7abafce47a96542639a3285a2e
 outbox: [resultado.md, proposta-patch.md, teste-regressao.md]
-outbox_opcional: [propostas.md]
 ---
 
 # Plano automático de contexto — T-103

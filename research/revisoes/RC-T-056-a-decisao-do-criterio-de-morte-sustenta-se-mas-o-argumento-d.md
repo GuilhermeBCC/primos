@@ -5,11 +5,11 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 alvo_entidade: T-056
 severidade: maior
-estado: aberta
+estado: resolvida
 origem: revisao critica avulsa
 ator: agente-1
 criado_em: 2026-08-18
-atualizado_em: 2026-08-18
+atualizado_em: 2026-08-24
 ---
 
 # RC-T-056 — a decisao do criterio de morte sustenta-se, mas o argumento de seguranca de 3.3 e refutado pelo proprio codigo (return 0 e sentinela de falha colidindo com a_p=0 legitimo) e 5 afirma eliminar duvida sobre o instrumento sem provenencia do fonte congelado

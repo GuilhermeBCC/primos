@@ -4,13 +4,13 @@ tipo_documento: operacao.tarefa
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tarefa_id: T-062
-estado_operacional: contexto_pendente
+estado_operacional: montando_contexto
 papel: agente-cientifico
 classe: pesquisa
 prioridade: 3
 criterio_de_morte: Rodar `grep -c perf_counter outbox/verificacao-kummer.py`: se devolver numero maior que 0, a frase dos 0,092 s ja tem lastro, o item 1 nao se faz e a tarefa registra que a medicao do integrador nao se reproduz. Falha formal distinta: se o digest de `val_p` nao bater com `c57ae019a81ab0326bf8`, isso e achado novo e devolve, nao se conserta por cima.
 criado_em: 2026-08-18T11:29:35.344Z
-atualizado_em: 2026-08-19T12:10:00.335Z
+atualizado_em: 2026-08-24T20:02:43.693Z
 ---
 
 # T-062 — instrumentar (ou remover) a frase dos 0,092 s na outbox e digerir val_p em etapa_digests(), os dois consertos de RC-T-062

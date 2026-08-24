@@ -103,7 +103,7 @@ literalmente em `scale` (29), `mul` (30), `divmod` (32), `crt` (47) e `powmod` (
 `__int128` é aritmética exata de 128 bits: o produto de dois inteiros `< 10^8` cabe com sobra
 de mais de 70 bits. **O teto de `9,49e7` não se aplica a nenhum dos três.**
 
-### 3.2 O único produto de dois resíduos fora de `i128`, e por que também é exato
+### 3.2 O produto de dois resíduos fora de `i128` no caminho quente, e por que também é exato
 
 `m2_generic_run.cpp:79`, dentro do ramo `if(p<200)` aberto na linha 76:
 
@@ -111,8 +111,15 @@ de mais de 70 bits. **O teto de `9,49e7` não se aplica a nenhum dos três.**
 
 É produto de resíduos em `i64` puro, sem `i128`. Com `p < 200`, o maior produto intermediário
 é `199·199 = 39 601`, exato em 64 bits com margem de mais de 14 ordens de magnitude. Registro
-por completude: é o único lugar dos três programas onde dois resíduos se multiplicam fora de
-`i128`, e ele é exato.
+por completude: é o único lugar no caminho quente de cálculo de `a_p` onde dois resíduos se
+multiplicam fora de `i128`, e ele é exato.
+
+Fora desse caminho quente, `m2_generic_run.cpp` contém três sítios de coeficientes da curva
+em `i64` puro: `buildDivPolys` na linha 39 (`a²`, `b²`, `a³` e produtos mistos), o
+discriminante de `schoof` na linha 48 e o discriminante do laço principal na linha 73. Eles
+também são exatos por magnitude: no pior caso do programa, com coeficiente da ordem de
+`p <= 500 000`, o cubo é no máximo `1,25·10^17`, ainda dentro de `i64`; na linha 73 os
+coeficientes são as constantes `A=3`, `B=5` declaradas na linha 53.
 
 ### 3.3 Por que (c) não reabre o risco
 
@@ -123,9 +130,17 @@ o valor é **chute**, e o resultado é aceito somente após igualdade **inteira*
 - linha 76 → linha 77: `int sd = (int)round(sqrt((double)disc));` seguido de `if ((i64)sd * sd == disc …)`
 - linhas 56, 60, 64: cada candidato `(s,t)` só retorna após `(i64)s*s + (i64)s*t + (i64)t*t == p`
 
-Um erro de arredondamento aqui produz **falha em achar**, não resposta errada em silêncio — e
-`m2_ec_psiE.cpp:105` prevê o fallback (`!cornacchia(...) && !eisenstein_bf(...)`). A linha 42
-(`lim = (i64)(sqrt((double)p) * 1.16) + 1`) é limite de laço, mesma leitura.
+Nesta escala, a segurança vem da faixa, não da visibilidade de uma falha: os argumentos
+inteiros de `sqrt` são `v2 = (4p-u²)/3` e `disc = 4p-3s²`, ambos `<= 4·10^8` para
+`p <= 10^8`. Inteiros nessa faixa são exatos em `double`, muito abaixo de `2^53`, e o
+`sqrt` corretamente arredondado seguido de `round` recupera o inteiro quadrado correto.
+Assim, nenhuma das três saídas de falha é alcançada por erro de arredondamento nesta escala.
+
+Isso não torna uma eventual falha visível: `compute_ap_fast` devolve `0` tanto para o caso
+legítimo dos primos inertes (`p % 3 == 2`, linha 103) quanto para três falhas — representação
+não encontrada (linha 105), ponto no infinito (linha 124) e nenhum candidato aceito (linha
+130). O mesmo `0` segue para os acumuladores das linhas 177-179 e 204-206, sem contador que
+distinga sentinela de `a_p = 0` legítimo. A colisão fica registrada também em §6.6.
 
 ## 4. A faixa `9,49e7 < p <= 1e8` é somada, e tem 276 857 primos
 
@@ -177,8 +192,8 @@ ao achado.
 identificado como produtor dos números de `C-012` a `10^8` — reduz em `__int128`. Idem os
 outros dois programas congelados, pelas linhas 12 e 14.
 
-**A tarefa morre, e morrer aqui é o resultado bom:** elimina uma dúvida sobre o instrumento por
-três linhas de código lidas, sem reexecutar nada.
+**A tarefa morre, e morrer aqui é o resultado bom:** elimina a dúvida sobre o fonte como
+versionado no baseline por três linhas de código lidas, sem reexecutar nada.
 
 O que isto responde e o que **não** responde sobre a pergunta aberta `§3.5-B3`
 (`MED-C108-razao-ate-1e6.md`): o teto de `9,49e7` medido em `T-043` §2.4 é real e é dos **dois
@@ -213,6 +228,11 @@ decide.
 Isto **não** muda a decisão de §5: os números `S₁`, `ψ_E` e `S₃` a `10^8` casam com os três
 acumuladores de `m2_ec_psiE.cpp:151-153`, que é `__int128`. Muda o **grau de certeza** da
 identificação, e é por isso que §2 diz "alta, não fechada" em vez de resolver por conveniência.
+
+Há, portanto, dois eixos abertos e distintos: **qual arquivo** produziu cada número e **qual
+versão** desse arquivo estava em uso na execução. O bundle permite comparar os fontes como
+versionados no baseline; não contém proveniência que ligue essa versão à execução que gerou
+os números de `C-012`. A conclusão de §5 fica deliberadamente limitada ao primeiro objeto.
 
 ### 6.2 A contagem de primos do programa não é `π(10^8)`, é `π(10^8) − 2`
 
@@ -260,6 +280,14 @@ falseamento. Conferi objetivo e critério **integrais** contra a proposta congel
 `bundle/arquivos/research/tarefas/T-043/outbox/propostas.md:66-74`, e é esse o texto de §1 e
 §5. Não consertei nada: `OP-138` não é minha, e a instrução §0 do bundle diz isso.
 
+### 6.6 `0` colide entre sentinela de falha e valor legítimo de `a_p`
+
+O fonte congelado declara `a_p = 0` para primos inertes na linha 11 e devolve o mesmo `0`
+nas três falhas das linhas 105, 124 e 130. Como os acumuladores recebem os quatro casos sem
+uma marca separada, uma falha eventual seria resposta errada em silêncio, não apenas
+"falha em achar". O argumento de faixa de §3.3 mostra por que o arredondamento não aciona
+essas falhas até `10^8`; ele não remove a colisão de interface do instrumento.
+
 ## 7. Critérios de aceitação — conferência
 
 1. **afirmação sobre código traz arquivo e linha, citação verbatim** — §2, §3.1, §3.2, §3.3;
@@ -271,3 +299,22 @@ falseamento. Conferi objetivo e critério **integrais** contra a proposta congel
 5. **incerteza declarada em vez de resolvida** — §2 ("alta, não fechada") e §6.1;
 6. **número declarado tem fonte** — §4, tabela de quantidades; programa integral em
    `outbox/contador-primos.md`.
+
+## 8. Registro das três reescritas autorizadas
+
+1. **§3.3**
+   - antes: «falha em achar, não resposta errada em silêncio» e invocação do fallback;
+   - depois: argumento de faixa (`sqrt` sobre inteiros `<= 4·10^8`, exatos em `double`) e
+     registro, em §3.3 e §6.6, da colisão entre sentinela `0` e `a_p = 0` legítimo.
+2. **§5 e §6.1**
+   - antes: «elimina uma dúvida sobre o instrumento», com apenas **qual arquivo** aberto;
+   - depois: «elimina a dúvida sobre o fonte como versionado no baseline», com **qual
+     versão** registrado como segundo eixo aberto.
+3. **§3.2**
+   - antes: «o único lugar dos três programas»;
+   - depois: «o único lugar no caminho quente de cálculo de `a_p`», seguido dos três sítios
+     de coeficientes de curva nas linhas 39, 48 e 73 de `m2_generic_run.cpp`.
+
+Os seis números de §4, suas quantidades e suas fontes **não foram tocados nem remeditos**.
+A decisão negativa do critério de morte em §5 também permanece: a primeira cláusula,
+ramo `__int128`, continua sendo a que dispara; a segunda continua sem disparar.

@@ -4,14 +4,14 @@ tipo_documento: operacao.tarefa
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tarefa_id: T-101
-estado_operacional: criada
+estado_operacional: bloqueada
 papel: agente-cientifico
 lab: LAB-SATO-TATE-VERTICAL-CLIQUES
 classe: pesquisa
 prioridade: 3
 criterio_de_morte: se o instrumento novo nao reproduzir os 8 corpos GF(q) e os 3 casos de representacao multipla (q = 25, 169, 289) que RES-T-095 secao 7.2 e 7.3 publicam, com os mesmos inteiros, ele nao substitui nada e a tarefa falha.
 criado_em: 2026-08-22T00:01:23.801Z
-atualizado_em: 2026-08-22T00:01:23.801Z
+atualizado_em: 2026-08-24T18:23:28.278Z
 ---
 
 # T-101 — dar ao repositorio o gate de tautologia que aceita candidata pela linha de comando

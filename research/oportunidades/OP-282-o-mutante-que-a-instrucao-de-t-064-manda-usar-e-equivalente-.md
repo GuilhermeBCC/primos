@@ -5,11 +5,11 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: passivo-cientifico
-estado: aberta
+estado: encerrada
 origem: T-064 (montagem)
 papel_alvo: planejador
 criado_em: 2026-08-20
-atualizado_em: 2026-08-20
+atualizado_em: 2026-08-24
 ---
 
 # OP-282 — o mutante que a instrucao de T-064 manda usar e equivalente: trocar carry = val // p por carry = 1 acusa 0 divergencias nos cinco primos, porque no ramo val >= p vale sempre p <= val <= 2p-1 e val // p ja e 1; e o criterio de morte define nao degenerado por saidas distintas, teste que o mutante equivalente passa com 9 saidas em p = 2
@@ -75,4 +75,7 @@ falha registrado ate aqui e "acusa muito e prova pouco" (constante), e este e o 
 
 ## Decisão
 
-<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+**Encerrada em 2026-08-24 pelo planejador, absorvida pela entrega terminal de `T-064`.**
+`research/tarefas/T-064/outbox/resultado.md` secoes 4.1, 4.2 e 5 exige as duas propriedades do
+controle, mede `carry = 1` como equivalente em 9.913.500 pares e usa um mutante que acusa e nao
+e constante. O evento `000016-tarefa-transicao.md` conclui a tarefa apos conformidade.

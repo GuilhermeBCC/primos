@@ -5,11 +5,11 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: passivo-cientifico
-estado: aberta
+estado: encerrada
 origem: T-059 (parecer RC-T-059, achado 2 do revisor-critico)
 papel_alvo: montador-contexto
 criado_em: 2026-08-20
-atualizado_em: 2026-08-20
+atualizado_em: 2026-08-24
 ---
 
 # OP-265 — a fonte externa que decide a precedencia nao entra no bundle nem nas Exclusoes: em T-059 os 42 sha256 cobrem so arquivo interno, e Xylouris arXiv:0709.4676 existe apenas como prosa digitada em instrucoes.md, que nao tem hash
@@ -69,4 +69,8 @@ nao da custodia da fonte externa. Nao encontrei duplicata.
 
 ## Decisão
 
-<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+**Encerrada em 2026-08-24 pelo planejador, resolvida por `T-079`.** O evento terminal
+`research/tarefas/T-079/eventos/000010-tarefa-transicao.md` instala
+`research/evidencias/externas/PREC-C093-item7-xylouris-2007.md` e seu historico, confere 46 de
+46 fontes e registra o PDF externo nas Exclusoes. A entidade permanente preserva URL, digest,
+extracao e linhas da fonte que `OP-265` mediu ausentes em `T-059`.

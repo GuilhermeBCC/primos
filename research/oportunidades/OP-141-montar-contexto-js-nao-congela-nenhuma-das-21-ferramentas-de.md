@@ -5,11 +5,11 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: divergencia-nao-comparada
-estado: aberta
+estado: encerrada
 origem: T-047
 papel_alvo: montador-contexto
 criado_em: 2026-08-16
-atualizado_em: 2026-08-16
+atualizado_em: 2026-08-24
 ---
 
 # OP-141 — montar-contexto.js nao congela nenhuma das 21 ferramentas de research/ferramentas/: o metadado delas vive em // research-meta, parseMarkdownFile devolve null, a fonte vira referencia nao resolvida e o build retorna OK assim mesmo
@@ -132,3 +132,5 @@ formato de cabecalho das ferramentas.
 ## Decisão
 
 <!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+
+**Encerrada em 2026-08-24. O parser de blocos `research-meta` foi implementado em `research/ferramentas/metadata.js`, permitindo resolver e congelar ferramentas de código. Artefato resolvente: commit `8787c09`; `T-057` concluiu sob o fluxo corrigido.**

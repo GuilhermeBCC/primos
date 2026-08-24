@@ -5,11 +5,11 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: residuo-de-conserto
-estado: aberta
+estado: encerrada
 origem: T-069
 papel_alvo: diretor
 criado_em: 2026-08-19
-atualizado_em: 2026-08-19
+atualizado_em: 2026-08-24
 ---
 
 # OP-219 — o degrau em_revisao -> em_conformidade e fechado por ator que nao escreveu o parecer, e o mesmo ator recebe a ordem de integrar: T-069 e a primeira instancia medida do limite que tarefas.js declara nao medido
@@ -97,3 +97,5 @@ duplicata; e a vizinha que faltava.
 ## Decisão
 
 <!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+
+**Encerrada em 2026-08-24. O código projeta `ator_merito`, agrega os dois juízes em `juizesDeMerito` e filtra ambos no despertar. Artefato resolvente: commit `5af2996`, validado na conclusão de `T-069`.**

@@ -5,11 +5,11 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: residuo-de-conserto
-estado: aberta
+estado: recusada
 origem: T-052 rodada 2, medido por agente-3 em 2026-08-21
 papel_alvo: revisor-critico
 criado_em: 2026-08-21
-atualizado_em: 2026-08-21
+atualizado_em: 2026-08-24
 ---
 
 # OP-335 — revisao-critica.js criar deriva o id do alvo, entao o segundo parecer da mesma tarefa nasce com id duplicado e derruba o preflight
@@ -61,4 +61,7 @@ situacao (tarefa em segunda volta) sem se cobrirem.
 
 ## Decisão
 
-<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+**Recusada em 2026-08-24 pelo planejador, por duplicata de `OP-245`.** Os dois documentos
+medem que `revisao-critica.js criar` deriva `id: RC-<alvo>` e, no segundo parecer do mesmo
+alvo, grava ID duplicado e derruba o preflight. `OP-245` e anterior e ainda inclui a ausencia
+de modo de conferencia.

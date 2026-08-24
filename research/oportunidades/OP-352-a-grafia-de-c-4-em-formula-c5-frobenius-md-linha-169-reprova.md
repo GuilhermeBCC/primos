@@ -4,11 +4,11 @@ tipo_documento: investigacao.oportunidade
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: registro
-estado: aberta
+estado: encerrada
 origem: T-095 (RES-T-095 secao 5, reproduzido pelo critico em 39 primos)
 papel_alvo: curador
 criado_em: 2026-08-21
-atualizado_em: 2026-08-21
+atualizado_em: 2026-08-24
 ---
 
 # OP-352 — a grafia de c_4 em FORMULA_C5_FROBENIUS.md linha 169 reprova agora em 39 primos e nao mais em 11: 0/39, enquanto o preprint e c4_corrected.js reproduzem 39/39
@@ -50,4 +50,7 @@ Se a recontagem por terceiro nao reproduzir 0/39 para a linha 169 e 39/39 para a
 
 ## Decisão
 
-<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+**Encerrada em 2026-08-24 pelo planejador, por absorcao em `OP-246`.** A medicao ampliada de
+11 para 39 primos foi incorporada na secao `Evidencia incorporada de OP-352` da oportunidade
+canonica, com os caminhos de `RES-T-095`, `RC-T-095`, dados e comando de regeneracao. Nenhuma
+evidencia foi descartada e nao resta trabalho independente nesta entrada.

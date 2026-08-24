@@ -5,11 +5,11 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: residuo-de-conserto
-estado: aberta
+estado: encerrada
 origem: T-081 (montagem)
 papel_alvo: diretor
 criado_em: 2026-08-20
-atualizado_em: 2026-08-20
+atualizado_em: 2026-08-24
 ---
 
 # OP-279 — as 7 normas VIVAS que roteiam o montador apontam para obsidian/, que nao existe, e montar-contexto.js ainda CUNHA o caminho morto: a exclusao gerada hoje no bundle de T-081 diz obsidian/brain/REGISTRY.md enquanto congela legacy/brain/REGISTRY.md
@@ -147,4 +147,9 @@ Nao proponho encerrar `OP-170` nem `OP-233` — nao e deste papel.
 
 ## Decisão
 
-<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+**Encerrada em 2026-08-24 pelo planejador.** A varredura
+`rg -n "obsidian/"` nos sete documentos vivos citados e em `montar-contexto.js` nao encontra
+mais os seis roteamentos mortos nem a mensagem gerada que apontava o executor ao REGISTRY
+inexistente. As ocorrencias restantes ficam somente em `montador-contexto.md` e
+`montar-contexto.js`, onde documentam e implementam a compatibilidade deliberada com bundles
+historicos; caminhos novos usam `legacy/`.

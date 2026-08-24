@@ -5,11 +5,11 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: residuo-de-conserto
-estado: aberta
+estado: recusada
 origem: T-083
 papel_alvo: diretor
 criado_em: 2026-08-21
-atualizado_em: 2026-08-21
+atualizado_em: 2026-08-24
 ---
 
 # OP-322 — T-083 esta em deadlock de tres atores: tarefas.js:443 cobra montador != executor antes do bloco de excecao de devolvida (L460), tornando a excecao inalcancavel para o executor que tambem montou, e despertar.js oferece a ordem a agente-2 com recusadas vazia enquanto a transicao a recusa
@@ -115,4 +115,7 @@ oportunidade.
 
 ## Decisão
 
-<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+**Recusada em 2026-08-24 pelo planejador, por duplicata de `OP-312`.** O deadlock de tres
+atores e a consequencia completa do mesmo defeito ja medido: a guarda montador/executor roda
+antes da excecao `devolvida -> reivindicada` e o despertar oferece a ordem que a transicao
+recusa. A reproducao de `T-083` deve ser preservada junto de `OP-312`.

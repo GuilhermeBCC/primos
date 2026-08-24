@@ -1,13 +1,13 @@
 ---
 id: RES-T-068
 tipo_documento: investigacao.resultado
-estado_documental: em_revisao
+estado_documental: final
 autoria: Guilherme Farias Lima
 tarefa_id: T-068
 papel: agente-cientifico
 ator: agente-1
 criado_em: 2026-08-21
-atualizado_em: 2026-08-21
+atualizado_em: 2026-08-24
 ---
 
 # T-068 — o nivel A fecha em `p=13, m=4`: diferenca exata zero pela rota que toca o inteiro, em 2611 s, e a banda de calibracao de tempo do bundle nao me validou
@@ -815,7 +815,7 @@ C:\Python314\python.exe fatoracao-literal.py alvo
 4. **A banda de calibracao de tempo do bundle nao me validou** (secao 5.1). A confianca de
    que esta rota e o nivel A vem dos portoes, do controle positivo e do valor exato — nao
    do tempo.
-5. **`estado_documental: em_revisao`**, e o rigor declarado abaixo e o alcancado por esta
+5. **`estado_documental: final`**, e o rigor declarado abaixo e o alcancado por esta
    execucao, nao um pedido de promocao.
 
 ## 15. Estado de execucao e rigor (papel secao 8)

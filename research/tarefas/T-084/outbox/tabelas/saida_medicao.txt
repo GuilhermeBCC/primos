@@ -170,8 +170,8 @@ CLAUSULA 2 - "morre tambem se pi(10^7) = 664579 aparecer em alguma linha"
     controle - "664579|664K|10M|0.96" no documento base INTEIRO (68 linhas): 0 linha(s)
 
   LEITURA B - a quantidade pi(10^7), em qualquer grafia ("664579", "664K",
-              "10M primos", "(10M)", "10^7 primos"), em qualquer documento
-              congelado, E atribuida a um programa pela linha ou pelo bloco:
+              "10M primos", "(10M)", "10^7 primos"), nos cinco documentos
+              de DOCS, E atribuida a um programa pela linha ou pelo bloco:
 
   documento                       | linha | grafia   | programa nomeado
   --------------------------------|-------|----------|-----------------
@@ -185,7 +185,7 @@ CLAUSULA 2 - "morre tambem se pi(10^7) = 664579 aparecer em alguma linha"
   m2_schoof_results.utf8.txt (*)  |    89 | 664579   | m2_schoof (log da corrida inteiro)
   m2_schoof_results.utf8.txt (*)  |    91 | 664579   | m2_schoof (log da corrida inteiro)
 
-    ocorrencias da quantidade no corpus congelado ......... 9
+    ocorrencias da quantidade nos cinco documentos de DOCS  9
     delas, atribuidas a m2_ec_detrended.cpp .............. 3
     delas, dentro do documento base de C-012 ............. 0
     ocorrencias do literal "664579" ...................... 3, dono: m2_schoof (banner do bloco); m2_schoof (log da corrida inteiro); m2_schoof (log da corrida inteiro)

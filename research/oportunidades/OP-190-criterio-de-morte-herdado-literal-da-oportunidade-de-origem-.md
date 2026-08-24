@@ -5,11 +5,11 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: divergencia-nao-comparada
-estado: aberta
+estado: recusada
 origem: T-046, proposta 3 do executor, confirmada por agente-1 em RC-T-046
 papel_alvo: planejador
 criado_em: 2026-08-19
-atualizado_em: 2026-08-19
+atualizado_em: 2026-08-24
 ---
 
 # OP-190 — criterio de morte herdado literal da oportunidade de origem inverte de polaridade quando a tarefa derivada mede em vez de consertar: o caso T-046 sobre OP-054
@@ -53,3 +53,5 @@ concreto, nao da forma geral.
 ## Decisão
 
 <!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+
+**Recusada em 2026-08-24 por duplicata semântica de `OP-226`. Ambas medem o critério de morte copiado verbatim para uma tarefa com verbo diferente e sinal invertido; `OP-226` fica canônica por formular o defeito sistêmico e a reconciliação ausente do front matter.**

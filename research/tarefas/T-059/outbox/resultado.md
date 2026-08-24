@@ -9,7 +9,7 @@ ator: agente-2
 estado_execucao: passou
 rigor_alcancado: R2
 criado_em: 2026-08-20
-atualizado_em: 2026-08-20
+atualizado_em: 2026-08-24
 ---
 
 # T-059 — resultado
@@ -19,8 +19,12 @@ satisfez o critério pré-registrado em `tarefa.md`. Não é hipótese provada, 
 confirmado, e **nada abaixo promove, retrata ou reclassifica nada**. `C-093` entra nesta
 tarefa 🟡 e sai 🟡.
 
-**Leitura escolhida: (a) — coberto por teorema publicado.** A justificativa completa está
-na §2 (a citação) e na §3 (a ponte `ω → Ω`, que é o trabalho desta tarefa).
+**Leitura indicada pelo material congelado: (a) — coberto por teorema publicado, sob
+ressalva de proveniência.** A justificativa matemática está na §2 (a transcrição da citação)
+e na §3 (a ponte `ω → Ω`, que é o trabalho desta tarefa). A fonte Xylouris/0709.4676 não
+está em `bundle/arquivos/`: ela chega somente pela transcrição do montador em
+`bundle/instrucoes.md`, sem cópia certificada que permita conferir diretamente o texto.
+Assim, esta entrega apoia a leitura (a), mas não certifica formalmente a procedência.
 
 ---
 
@@ -51,20 +55,25 @@ foi registrado antes de qualquer medição:
 
 ## 1. A decisão, em uma frase
 
-O item 7 de `C-093` tem duas metades, e **as duas são teorema conhecido**:
+O item 7 de `C-093` tem duas metades. A primeira já está registrada como conhecida; para a
+segunda, o material congelado **indica** cobertura por teorema publicado, mas a conclusão
+formal fica condicionada à conferência da fonte transcrita:
 
 | metade do item 7 | estado de procedência | quem decidiu |
 |---|---|---|
 | a identidade exata `Ω(C(2n,n)) = Σ_{p≤2n} (2s_p(n) − s_p(2n))/(p−1)` | **conhecida** — Legendre aplicado duas vezes | `T-054` §6.1, já decidido |
-| a assintótica `lim Ω(C(2n,n))/π(n) = 2ln2` | **conhecida** — Xylouris (2007), Teorema 2, mais a ponte `ω → Ω` da §3 | **esta tarefa** |
+| a assintótica `lim Ω(C(2n,n))/π(n) = 2ln2` | **cobertura indicada, não certificada nesta montagem** — transcrição de Xylouris (2007), Teorema 2, mais a ponte `ω → Ω` da §3 | esta tarefa, sob ressalva de proveniência |
 
 A metade que `T-054` §6.1 deixou explicitamente em aberto (*"(b) a assintótica `lim = 2ln2`.
 **Esta**, e só esta, é o que resta como candidata"*, `arquivos/research/tarefas/T-054/outbox/resultado.md`
-linha 313) fecha aqui, e fecha como **conhecida**.
+linha 313) recebe aqui evidência matemática a favor de **conhecida**, sem fechamento formal:
+Xylouris/0709.4676 está ausente de `bundle/arquivos/` e só chega pela transcrição não
+certificada do montador.
 
-Nenhum dos dois números do item 7 muda. O que muda é o rótulo de procedência: de
-*candidato a originalidade real* para *teorema conhecido*. **A consequência correta é
-anotação, não promoção** — §8.
+Nenhum dos dois números do item 7 muda. O possível rebaixamento do rótulo de procedência,
+de *candidato a originalidade real* para *teorema conhecido*, depende de certificar a fonte
+transcrita. **A consequência correta nesta entrega é preservar o estado e registrar a
+ressalva, não promover nem reclassificar** — §8.
 
 ---
 
@@ -252,8 +261,9 @@ o atinge.
 
 Como `Ω ≥ ω` sempre, e `Ω − ω = o(n/log n)`, os dois enunciados são **equivalentes** nesta
 precisão: quem prova a assintótica para `ω` prova para `Ω`, e vice-versa. Não é o caso de
-`ω` ser o enunciado fraco e `Ω` o forte. Por isso a leitura (a) é a correta e não a (b):
-não sobra lacuna técnica entre a citação e o item 7.
+`ω` ser o enunciado fraco e `Ω` o forte. Por isso, condicionada à autenticidade da
+transcrição congelada, a leitura (a) é sustentada e não a (b): não sobra lacuna técnica
+entre o enunciado transcrito e o item 7.
 
 ---
 
@@ -389,7 +399,7 @@ em `n = 10⁸` (script `decomp.js`):
     Omega_small medido = 1928  ; pi(sqrt 2n) = 1663   -> residuo_small/pi(n) = 0,000046
     Omega_large medido = 7577907 ; modelado = 7542457 -> residuo_large/pi(n) = 0,006153
 
-O resíduo do bloco **grande** (35 450) é **763 vezes maior em valor absoluto** que o do bloco
+O resíduo do bloco **grande** (35 450) é **134 vezes maior em valor absoluto** que o do bloco
 pequeno (265), e é ele — não `Ω_small` — que responde por praticamente todo o `erro 2ln2 =
 0,006` da tabela de `MED-C093`. Isso é consistente com o que `MED-C093` §5 já dizia (*"o
 resíduo é a correção logarítmica de `π(n/c) ~ n/(c·ln(n/c))`, que infla as faixas de `m`
@@ -417,7 +427,8 @@ somar `θ`. E `MED-C093` §5 chega aos mesmos intervalos por uma terceira escrit
 
 **O que muda:** não muda nenhum número, e **reforça** a leitura (a) desta tarefa em vez de
 enfraquecê-la — a decomposição é ferramenta clássica (é a mesma de Chebyshev e da prova de
-Erdős do Postulado de Bertrand), o que é coerente com a assintótica ser teorema conhecido.
+Erdős do Postulado de Bertrand), o que é coerente com a cobertura publicada indicada pela
+transcrição congelada.
 Registro porque contradiz uma leitura explícita de `T-054` §6.2 sobre documento que **agora**
 está no bundle, e `T-054` marcou aquela leitura como não conferida.
 
@@ -455,13 +466,18 @@ Não houve "não achei". O negativo mal fundado que `OP-082` nomeia não ocorre 
 Critério de aceitação 4. **Eu não promovo `C-093`, não proponho promoção, e não escrevo em
 `obsidian/` nem em `legacy/`.** `C-093` sai desta tarefa 🟡, como entrou.
 
-Pela leitura (a), a consequência é de **rebaixamento de rótulo de originalidade**, e ela se
-soma a uma ação de auditoria que `T-054` §6.4 já mediu como nunca aplicada. Verbatim,
+Se a proveniência da transcrição for certificada, a consequência da leitura (a) será o
+**rebaixamento de rótulo de originalidade**; nesta entrega, a consequência é apenas manter
+essa ação pendente. Ela se soma a uma ação de auditoria que `T-054` §6.4 já mediu como nunca
+aplicada. Verbatim,
 `arquivos/legacy/brain/REGISTRY.md` linha 208:
 
 > só 5–7 candidatos a originalidade real (ex.: 7 ~ 2·ln2·π(n)). Citar `[Teorema conhecido]` no preprint
 
-O item 7 deixa de ser candidato. E `paper_kummercarries.tex` linha 47, verbatim, ainda diz:
+O item 7 **não deixa de ser candidato nesta entrega**, porque a fonte Xylouris/0709.4676
+não integra `bundle/arquivos/` e sua transcrição pelo montador não está certificada. Se essa
+proveniência for verificada, haverá base para reclassificá-lo como conhecido.
+`paper_kummercarries.tex` linha 47, verbatim, ainda diz:
 
 > `Valoração Central & Teorema demonstrado & Provado analiticamente; escala limite $2\ln 2 \cdot \pi(n)$ \\`
 

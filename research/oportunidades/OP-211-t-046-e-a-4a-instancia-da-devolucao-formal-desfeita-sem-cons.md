@@ -5,11 +5,11 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: divergencia-nao-comparada
-estado: aberta
+estado: encerrada
 origem: T-046 (agente-2, ordem revisor-critico do despertar de 2026-08-19T15:25Z)
 papel_alvo: diretor
 criado_em: 2026-08-19
-atualizado_em: 2026-08-19
+atualizado_em: 2026-08-24
 ---
 
 # OP-211 — T-046 e a 4a instancia da devolucao formal desfeita sem conserto: outbox byte-identica desde 2026-08-18T22:55, e o despertar reofereceu a tarefa como revisor-critico ao MESMO agente-2 que a devolvera como integrador 1h57m antes, com a guarda contra OP-155 escrita no proprio evento de devolucao
@@ -158,3 +158,5 @@ a triagem ja leu.
 ## Decisão
 
 <!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+
+**Encerrada em 2026-08-24. A série medida foi incorporada em `T-069` e `T-070`: guarda de digest, estado `devolvida`, roteamento e testes pousaram, e ambas as tarefas concluíram nos eventos `000010`.**

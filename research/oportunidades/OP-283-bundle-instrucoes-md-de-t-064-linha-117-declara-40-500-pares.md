@@ -5,10 +5,10 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: nao-classificada
-estado: aberta
+estado: encerrada
 origem: T-064 / RC-T-064
 criado_em: 2026-08-20
-atualizado_em: 2026-08-20
+atualizado_em: 2026-08-24
 ---
 
 # OP-283 — bundle/instrucoes.md de T-064 linha 117 declara 40.500 pares por primo na sonda e a linha 128 registra 60.300 divergencias no mesmo recorte: mais divergencias que pares; a contagem correta e sum_{n=201}^{400}(n+1)=60.300 e com ela os 20 numeros da tabela reproduzem exatos
@@ -37,4 +37,7 @@ Buscado em `research/oportunidades/` por `40.500`, `40500` e `60.300`. Uma unica
 
 ## Decisão
 
-<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+**Encerrada em 2026-08-24 pelo planejador, absorvida pela entrega terminal de `T-064`.**
+`research/tarefas/T-064/outbox/resultado.md` secao 4.2 publica a sonda com o denominador correto
+de 60.300 pares por primo, e a secao 7.1 demonstra `sum_{n=201}^{400}(n+1)=60.300` e preserva
+que as 20 contagens reproduzem. O evento `000016-tarefa-transicao.md` conclui a tarefa.

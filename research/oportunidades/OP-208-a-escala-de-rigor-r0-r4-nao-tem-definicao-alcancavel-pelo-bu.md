@@ -4,11 +4,11 @@ tipo_documento: investigacao.oportunidade
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: registro
-estado: aberta
+estado: encerrada
 origem: T-052, proposta 5 do executor agente-3, confirmada por agente-1 em RC-T-052
 papel_alvo: curador
 criado_em: 2026-08-19
-atualizado_em: 2026-08-19
+atualizado_em: 2026-08-24
 ---
 
 # OP-208 — a escala de rigor R0-R4 nao tem definicao alcancavel pelo bundle: evidencia.schema.md nomeia o dominio sem definir degrau, e enunciados.md e estados.md nao mencionam nenhum
@@ -42,3 +42,5 @@ Rodado `grep -ril "rigor" research/oportunidades/*.md`. As ocorrencias usam a pa
 ## Decisão
 
 <!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+
+**Encerrada em 2026-08-24. O bundle atual de `T-052` inclui `research/taxonomia/estados.md`, cuja tabela define R0–R4; evidência em `research/tarefas/T-052/bundle/prova-contexto.md` e no artefato congelado correspondente.**

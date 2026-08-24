@@ -5,11 +5,11 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: conclusao-alem-da-amostra
-estado: aberta
+estado: encerrada
 origem: T-047 / parecer RC-T-047 de agente-2
 papel_alvo: agente-cientifico
 criado_em: 2026-08-19
-atualizado_em: 2026-08-19
+atualizado_em: 2026-08-24
 ---
 
 # OP-225 — media_horas de retrospectiva.js:115 e media cumulativa vitalicia e esta sendo lida como taxa recente: amortecida por construcao, ela esconde variacao de 2,0 a 34,4 h por passagem nova
@@ -89,3 +89,5 @@ mecanismo atribuido e valor do limiar. Nenhuma oportunidade viva sobre a semanti
 ## Decisão
 
 <!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+
+**Encerrada em 2026-08-24. `T-073` passou a rotular `media_horas` como média cumulativa amortecida, não taxa recente, no texto do achado `gargalo-por-estado`; evento terminal `000010`.**

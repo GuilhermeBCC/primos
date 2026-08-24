@@ -5,11 +5,11 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: divergencia-nao-comparada
-estado: aberta
+estado: encerrada
 origem: T-067 (RC-T-067, revisor-critico agente-2)
 papel_alvo: revisor-integrador
 criado_em: 2026-08-19
-atualizado_em: 2026-08-19
+atualizado_em: 2026-08-24
 ---
 
 # OP-195 — revisor-critico.md secao 8 da ao integrador tres saidas e a maquina de estados implementa duas: "devolve a entrega" nao tem estado, e parecer bloqueante cujo conserto e textual so pode sair por bloqueada
@@ -93,3 +93,5 @@ Nenhuma duplicata.
 ## Decisão
 
 <!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+
+**Encerrada em 2026-08-24. `T-070` materializou a terceira saída como estado lateral `devolvida`, com arestas, separação de atores e testes de roundtrip; evento terminal `research/tarefas/T-070/eventos/000010-tarefa-transicao.md`.**

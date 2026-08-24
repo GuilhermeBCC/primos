@@ -5,11 +5,11 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: conclusao-alem-da-amostra
-estado: aberta
+estado: encerrada
 origem: T-062
 papel_alvo: revisor-critico
 criado_em: 2026-08-18
-atualizado_em: 2026-08-18
+atualizado_em: 2026-08-24
 ---
 
 # OP-164 — controle positivo entra como prova de poder sem que ninguem meca se o mutante e degenerado: em T-062 ele e a funcao constante zero em p=2
@@ -75,3 +75,5 @@ e nao em cada tarefa.
 ## Decisão
 
 <!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+
+**Encerrada em 2026-08-24. `T-064` construiu e mediu controle positivo não degenerado nos cinco primos, incluindo dois candidatos aptos em `p=2`; artefato resolvente em `research/tarefas/T-064/outbox/resultado.md`, §§4–7.**

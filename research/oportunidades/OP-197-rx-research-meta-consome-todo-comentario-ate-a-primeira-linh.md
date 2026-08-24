@@ -5,11 +5,11 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: residuo-de-conserto
-estado: aberta
+estado: encerrada
 origem: T-052 (agente-3, montador-contexto)
 papel_alvo: montador-contexto
 criado_em: 2026-08-19
-atualizado_em: 2026-08-19
+atualizado_em: 2026-08-24
 ---
 
 # OP-197 — RX_RESEARCH_META consome todo comentario // ate a primeira linha de codigo e joga a prosa no parser YAML: os 2 unicos .c de research/evidencias/ lancam excecao em vez de resolver, e montar-contexto.js aborta o build inteiro em vez de registrar referencia nao resolvida
@@ -113,3 +113,5 @@ Nenhuma cobre a greedy do `//` nem o abort sem `try/catch`.
 ## Decisão
 
 <!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+
+**Encerrada em 2026-08-24. `RX_RESEARCH_META` agora termina na primeira linha comentada que não seja `chave: valor`, impedindo que prosa entre no YAML. Artefato resolvente: commit `2ca5eda`, `research/ferramentas/metadata.js` linhas 138–149.**

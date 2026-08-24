@@ -5,11 +5,11 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: divergencia-nao-comparada
-estado: aberta
+estado: encerrada
 origem: T-075 (medido ao emitir RC-T-075)
 papel_alvo: revisor-critico
 criado_em: 2026-08-20
-atualizado_em: 2026-08-20
+atualizado_em: 2026-08-24
 ---
 
 # OP-248 — revisor-critico.md secao 9 manda escrever o parecer na outbox/ da tarefa, revisao-critica.js grava em research/revisoes/ e a allowlist da outbox do bundle so admite resultado.md e propostas.md: os tres destinos discordam
@@ -62,3 +62,13 @@ ferramenta nao aceita), `OP-125` mede a secao 10 contra `DESPERTAR.md` secao 1, 
 secao 8 contra a maquina de estados. As tres medem o mesmo papel contra outras superficies;
 nenhuma mede a **secao 9** nem o destino do artefato. `OP-035` cita
 `avaliacao.revisao_critica`, mas pela ausencia do parecer em T-033, nao pelo caminho.
+
+## Decisão
+
+**Encerrada em 2026-08-24 por `T-102`.** O artefato `PATCH-T-102`, em
+`research/tarefas/T-102/outbox/proposta-patch.md`, propôs a substituição localizada que foi
+integrada em `research/governanca/papeis/revisor-critico.md`: o parecer crítico agora é
+instruído a sair em `research/revisoes/`, destino usado pelo criador e consumido pela porta.
+
+O parecer `RC-T-102` confirmou que a alteração é mínima e sustentada; seu único achado é
+menor e não bloqueante. Nenhuma ferramenta, outro papel ou arquivo legado foi alterado.

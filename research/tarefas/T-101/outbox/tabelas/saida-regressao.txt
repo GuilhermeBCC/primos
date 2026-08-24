@@ -1,0 +1,42 @@
+T-101 gate de tautologia CLI — regressao
+comando_regressao_c3: node codigo/gate-tautologia-cli.js --candidate-json '{"name":"c3","terms":[{"coef":"1/48","q":3},{"coef":"-1/8","q":2},{"coef":"5/48","q":1}]}'
+comando_regressao_c4: node codigo/gate-tautologia-cli.js --candidate-json '{"name":"c4","terms":[{"coef":"1/1536","q":4},{"coef":"-23/1536","q":3},{"coef":"103/1536","q":2},{"coef":"-81/1536","q":1},{"coef":"4/1536","q":2,"a":2},{"coef":"-4/1536","q":1,"a":2}]}'
+ground_truth_GF9: esperado_c3=6 obtido_c3=6 esperado_c4=0 obtido_c4=0 estado=PASSOU
+regressao_contagem q=9 esperado=(6,0) obtido=(6,0) estado=PASSOU
+regressao_contagem q=25 esperado=(250,75) obtido=(250,75) estado=PASSOU
+regressao_contagem q=49 esperado=(2156,2450) obtido=(2156,2450) estado=PASSOU
+regressao_contagem q=81 esperado=(10260,21870) obtido=(10260,21870) estado=PASSOU
+regressao_contagem q=121 esperado=(35090,118580) obtido=(35090,118580) estado=PASSOU
+regressao_contagem q=169 esperado=(97006,462553) obtido=(97006,462553) estado=PASSOU
+regressao_contagem q=289 esperado=(492456,4234428) obtido=(492456,4234428) estado=PASSOU
+regressao_contagem q=361 esperado=(963870,10483440) obtido=(963870,10483440) estado=PASSOU
+
+candidata: c3
+regime: DIRETO (contagem no grafo de Paley sobre GF(q) nao-primo)
+q=9 GF(3^2) c3=6 c4=0 reps=(a=-3,b=0)->6 match=1
+q=25 GF(5^2) c3=250 c4=75 reps=(a=5,b=0)->250;(a=-3,b=4)->250 match=2
+q=49 GF(7^2) c3=2156 c4=2450 reps=(a=-7,b=0)->2156 match=1
+q=81 GF(3^4) c3=10260 c4=21870 reps=(a=9,b=0)->10260 match=1
+q=121 GF(11^2) c3=35090 c4=118580 reps=(a=-11,b=0)->35090 match=1
+q=169 GF(13^2) c3=97006 c4=462553 reps=(a=13,b=0)->97006;(a=5,b=12)->97006 match=2
+q=289 GF(17^2) c3=492456 c4=4234428 reps=(a=17,b=0)->492456;(a=-15,b=8)->492456 match=2
+q=361 GF(19^2) c3=963870 c4=10483440 reps=(a=-19,b=0)->963870 match=1
+veredito: continua_valendo_em_nao_primo
+
+candidata: c4
+regime: DIRETO (contagem no grafo de Paley sobre GF(q) nao-primo)
+q=9 GF(3^2) c3=6 c4=0 reps=(a=-3,b=0)->0 match=1
+q=25 GF(5^2) c3=250 c4=75 reps=(a=5,b=0)->100;(a=-3,b=4)->75 match=1
+q=49 GF(7^2) c3=2156 c4=2450 reps=(a=-7,b=0)->2450 match=1
+q=81 GF(3^4) c3=10260 c4=21870 reps=(a=9,b=0)->21870 match=1
+q=121 GF(11^2) c3=35090 c4=118580 reps=(a=-11,b=0)->118580 match=1
+q=169 GF(13^2) c3=97006 c4=462553 reps=(a=13,b=0)->473200;(a=5,b=12)->462553 match=1
+q=289 GF(17^2) c3=492456 c4=4234428 reps=(a=17,b=0)->4248300;(a=-15,b=8)->4234428 match=1
+q=361 GF(19^2) c3=963870 c4=10483440 reps=(a=-19,b=0)->10483440 match=1
+veredito: continua_valendo_em_nao_primo
+
+controle_argumento_ausente: PASSOU
+controle_variavel_nao_autorizada: PASSOU
+controle_denominador_zero: PASSOU
+estado_execucao: passou
+limite_epistemologico: continuar valendo em GF(q) nao-primo e o veredito literal do gate; nao implica que a formula seja nova nem vazia.

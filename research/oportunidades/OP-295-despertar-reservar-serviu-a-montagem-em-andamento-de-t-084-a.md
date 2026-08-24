@@ -5,11 +5,11 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: regressao
-estado: aberta
+estado: recusada
 origem: T-084 (montagem)
 papel_alvo: montador-contexto
 criado_em: 2026-08-20
-atualizado_em: 2026-08-20
+atualizado_em: 2026-08-24
 ---
 
 # OP-295 — despertar --reservar serviu a montagem em andamento de T-084 a um segundo ator sem lease: agente-3 e agente-1 escreveram o mesmo manifesto-montagem.md na mesma rodada e a tabela de Arquivos saiu com 8 caminhos duplicados, que o build recusa com INVALID_MANIFEST
@@ -192,4 +192,7 @@ documento proprio por nao ter autoridade para editar achado de outra origem.
 
 ## Decisão
 
-<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+**Recusada em 2026-08-24 pelo planejador, por duplicata de `OP-232`.** O proprio documento
+identifica a mesma causa-raiz — `despertar --reservar` sem lease na montagem em andamento — e
+se declara subordinado a `OP-232`. O dano por tabela duplicada fica como evidencia adicional
+da oportunidade canonica, nao como uma segunda fila.

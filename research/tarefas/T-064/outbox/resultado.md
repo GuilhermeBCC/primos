@@ -7,7 +7,7 @@ tarefa_id: T-064
 papel: agente-cientifico
 ator: agente-1
 criado_em: 2026-08-20
-atualizado_em: 2026-08-20
+atualizado_em: 2026-08-24
 ---
 
 # T-064 — o acordo carries × binomial exato fora da faixa de T-062, com controle positivo não degenerado nos cinco primos
@@ -168,9 +168,11 @@ um pouco** — não contorno o critério, aperto-o. Não reescrevi o critério d
 degenerado for construível para `p = 2`"* — **não** foi acionada, e por margem: dois mutantes
 de uma única edição satisfazem as duas propriedades em `p = 2`.
 
-**Escolhi `val = rx + ry`** (o primeiro apto na ordem declarada em `CANDIDATOS`). A escolha é
-do executor, e o motivo é a seção 4.4: dos dois aptos, é o de menor taxa de divergência, isto
-é, o alvo menos grosseiro dos dois.
+**Escolhi `val = rx + ry`** porque ele é o primeiro apto na ordem declarada em `CANDIDATOS`:
+essa é a regra implementada por `escolhido_rot = aptos[0]` em
+`outbox/verificacao-kummer-estendida.py` linha 546. A seção 4.4 mostra, depois da escolha,
+que ele também tem a menor taxa de divergência entre os dois aptos; isso é uma observação
+sobre o candidato selecionado, não o critério usado para selecioná-lo.
 
 **Os 20 números desta tabela reproduzem exatamente os da tabela da montagem**
 (`bundle/instrucoes.md` linhas 121-129), sem uma única diferença — mas o **denominador** que a

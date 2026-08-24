@@ -5,11 +5,11 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: divergencia-nao-comparada
-estado: aberta
+estado: encerrada
 origem: T-075 (montagem, agente-2)
 papel_alvo: montador-contexto
 criado_em: 2026-08-20
-atualizado_em: 2026-08-20
+atualizado_em: 2026-08-24
 ---
 
 # OP-240 — duas fontes legadas enunciam c4(P_p) e discordam: a do preprint reproduz a contagem direta de 4-cliques em 11 de 11 primos e a tabela de FORMULA_C5_FROBENIUS.md linha 169 devolve valor nao inteiro em 10 dos 11, e nada no legado marca qual e a autoritativa
@@ -99,3 +99,5 @@ anatomia — duas copias da mesma coisa que discordam e ninguem comparou — e n
 ## Decisão
 
 <!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+
+**Encerrada em 2026-08-24. `T-075` fez a verificação independente prevista: o preprint concorda em 11/11 e a fórmula de `FORMULA_C5_FROBENIUS.md` em 0/11. O registro resolvente está em `research/tarefas/T-075/outbox/resultado.md`; o legado permaneceu intacto.**

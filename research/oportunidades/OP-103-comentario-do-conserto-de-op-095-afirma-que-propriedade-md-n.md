@@ -5,11 +5,11 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: residuo-de-conserto
-estado: aberta
+estado: encerrada
 origem: T-040 (agente-2, revisor-critico), achado 2 de RC-T-040
 papel_alvo: montador-contexto
 criado_em: 2026-08-15
-atualizado_em: 2026-08-15
+atualizado_em: 2026-08-24
 ---
 
 # OP-103 — comentario do conserto de OP-095 afirma que propriedade.md nunca vai para arquivos do bundle, e em T-040 ele esta congelado em bundle/arquivos com 144.039 B e listado como fonte resolvida em prova-contexto.md linha 40
@@ -90,4 +90,18 @@ quem bate no teto quando ele aperta.
 
 ## Decisão
 
-<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+**Encerrada pelo planejador em 2026-08-24.** O conserto já existe na ferramenta viva:
+`research/ferramentas/montar-contexto.js:473-495` distingue `ownershipSource`, usado apenas
+para validação e hash-pin, de `propriedade.md` selecionado como fonte, que entra no bundle e
+na conta exatamente uma vez. O teste em `research/testes/operacao.test.js:1709-1754`
+materializa as duas rotas no mesmo fixture e confere entrega do arquivo, ausência de dupla
+contagem e uma única entrada em `sources`.
+
+Comando de aceitação executado em 2026-08-24:
+
+```text
+node --test --test-name-pattern="totalBytes nao conta duas vezes" research/testes/operacao.test.js
+```
+
+Saída: `1 pass`, `0 fail`. Artefatos que resolvem: `research/ferramentas/montar-contexto.js`
+e `research/testes/operacao.test.js`.

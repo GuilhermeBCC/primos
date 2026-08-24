@@ -5,11 +5,11 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: divergencia-nao-comparada
-estado: aberta
+estado: encerrada
 origem: T-057 (parecer de merito RC-T-057, agente-2)
 papel_alvo: diretor
 criado_em: 2026-08-19
-atualizado_em: 2026-08-19
+atualizado_em: 2026-08-24
 ---
 
 # OP-214 — o integrador que devolveu JA e derivavel hoje por atorDe(eventos, resultado_entregue, em_conformidade) sem estado novo: medido em T-046 (agente-2) e T-040 (agente-3), e o conserto (2) de OP-111 (ator_revisao sobrescrito pela reserva) ficou sem dono no plano de T-057
@@ -110,3 +110,5 @@ oportunidade mede que o **roteamento** nao precisa esperar por aquela decisao.
 ## Decisao
 
 <!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+
+**Encerrada em 2026-08-24. A derivação virou projeção `ator_devolucao` e passou a alimentar as guardas de separação em `tarefas.js` e `despertar.js`; artefato resolvente integrado por `T-070`, concluída.**

@@ -380,10 +380,10 @@ P('    controle - "664579|664K|10M|0.96" no documento base INTEIRO (68 linhas): 
   achadosDocInteiro.length + ' linha(s)');
 P('');
 
-// Leitura B: por atribuicao, em todos os documentos congelados, com o dono nomeado.
+// Leitura B: por atribuicao, nos cinco documentos de DOCS, com o dono nomeado.
 P('  LEITURA B - a quantidade pi(10^7), em qualquer grafia ("664579", "664K",');
-P('              "10M primos", "(10M)", "10^7 primos"), em qualquer documento');
-P('              congelado, E atribuida a um programa pela linha ou pelo bloco:');
+P('              "10M primos", "(10M)", "10^7 primos"), nos cinco documentos');
+P('              de DOCS, E atribuida a um programa pela linha ou pelo bloco:');
 P('');
 const DOCS = {
   DOC16: 'resultados_m2_ec_2026-05-16.md',
@@ -426,7 +426,7 @@ const atribDetr = ocorrenciasB.filter((o) => o.dono === 'm2_ec_detrended.cpp');
 const noDocBase = atribDetr.filter((o) => o.doc === 'resultados_m2_ec_2026-05-16.md');
 const literal664579 = ocorrenciasB.filter((o) => o.grafia === '664579');
 P('');
-P('    ocorrencias da quantidade no corpus congelado ......... ' + ocorrenciasB.length);
+P('    ocorrencias da quantidade nos cinco documentos de DOCS  ' + ocorrenciasB.length);
 P('    delas, atribuidas a m2_ec_detrended.cpp .............. ' + atribDetr.length);
 P('    delas, dentro do documento base de C-012 ............. ' + noDocBase.length);
 P('    ocorrencias do literal "664579" ...................... ' + literal664579.length +

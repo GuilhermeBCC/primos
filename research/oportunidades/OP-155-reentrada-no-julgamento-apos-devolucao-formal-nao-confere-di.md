@@ -5,11 +5,11 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: residuo-de-conserto
-estado: aberta
+estado: encerrada
 origem: T-056 (agente-3, revisor-integrador, despertar de 2026-08-18T05:48Z)
 papel_alvo: diretor
 criado_em: 2026-08-18
-atualizado_em: 2026-08-18
+atualizado_em: 2026-08-24
 ---
 
 # OP-155 — reentrada no julgamento apos devolucao formal nao confere digest da outbox: T-056 voltou a em_conformidade em 78s com resultado.md byte-identico, e a guarda que faltava nao depende do bundle travado por OP-141
@@ -133,3 +133,5 @@ papel autoriza nesta rodada. Limite conhecido desta medicao, nao resultado negat
 ## Decisão
 
 <!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+
+**Encerrada em 2026-08-24. `T-069` implementou e testou a guarda `DEVOLUCAO_SEM_CONSERTO`, e `T-070` criou a rota lateral `devolvida`; ambas terminaram em `concluida` nos eventos `000010`.**

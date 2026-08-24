@@ -5,11 +5,11 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: residuo-de-conserto
-estado: aberta
+estado: encerrada
 origem: T-069
 papel_alvo: diretor
 criado_em: 2026-08-19
-atualizado_em: 2026-08-19
+atualizado_em: 2026-08-24
 ---
 
 # OP-216 — a ordem de reentrada que despertar.js serve manda fazer a transicao que a Porta 6 agora recusa
@@ -84,3 +84,5 @@ contra a falha de T-070.
 ## Decisão
 
 <!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+
+**Encerrada em 2026-08-24. `T-070` removeu a rota incoerente ao fazer a devolução pousar em `devolvida` e servir o conserto ao executor, não uma nova revisão; evento terminal `000010`.**

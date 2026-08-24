@@ -5,11 +5,11 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: residuo-de-conserto
-estado: aberta
+estado: encerrada
 origem: medido pelo arquiteto em 2026-08-18: commit 425706c (autocommit 10:34) renomeia 3695 arquivos de obsidian/ para legacy/ com zero linha alterada; nenhuma tarefa ou oportunidade menciona o rename
 papel_alvo: diretor
 criado_em: 2026-08-18
-atualizado_em: 2026-08-18
+atualizado_em: 2026-08-24
 ---
 
 # OP-170 — obsidian foi renomeada para legacy fora do rito e nenhuma referencia foi atualizada: 700 erros no validador, e o gate que todo agente roda no fim da rodada esta quebrado
@@ -107,3 +107,5 @@ mudado de lugar.
 ## Decisão
 
 <!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+
+**Encerrada em 2026-08-24 quanto ao defeito aqui enunciado: o preflight passa e `montar-contexto.js` reconhece ambos os prefixos legados. O dano distinto em documentos históricos congelados não foi silenciado e continua em `OP-233`.**

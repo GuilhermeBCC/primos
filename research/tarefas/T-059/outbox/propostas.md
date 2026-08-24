@@ -40,7 +40,7 @@ corrigir na criacao.
 - morte: a tarefa falha se a evidencia produzida afirmar autoria de Erdos sem a ressalva de fonte primaria nao lida, ou se promover, rebaixar ou reclassificar `C-093` — que continua amarelo e cuja barra e do `revisor-integrador`
 - porque: T-059 decidiu a procedencia mas o papel `agente-cientifico` so escreve na `outbox/`, e um resultado de tarefa nao e superficie citavel; `MED-C093` existe exatamente por essa razao para o valor, e falta o par dele para a procedencia; sem isto a proxima varredura que perguntar "o item 7 e original?" recomeca do zero, que e o ciclo que `melhoria-continua.md` descreve como quebrado (classe correta: `plataforma` ou documental, nao `pesquisa` — ver `OP-212`)
 
-### oportunidade: OP-144 mede o menor dos dois residuos do modelo de n finito — o bloco de primos grandes carrega 763 vezes mais residuo absoluto em n=1e8
+### oportunidade: OP-144 mede o menor dos dois residuos do modelo de n finito — o bloco de primos grandes carrega 134 vezes mais residuo absoluto em n=1e8
 - tipo: registro
 - porque: `OP-144` mede que `Omega_small ~ pi(sqrt 2n)` esta baixa em `n=1e8` (1928 medido contra 1663), e T-059 secao 3.3 reproduz os dois numeros exatamente; decompondo o residuo do modelo no mesmo ponto (script `decomp.js`), o bloco pequeno erra por 265 e o bloco grande erra por 35450, isto e `residuo_small/pi(n) = 0,000046` contra `residuo_large/pi(n) = 0,006153`, e e o bloco grande que responde por praticamente todo o `erro 2ln2 = 0,006` da tabela secao 3 de `MED-C093`; isto nao contradiz `OP-144` (a razao 1,1594 esta correta e dentro da cota provada `Omega_small <= (2+o(1))*pi(sqrt 2n)`), refina o alvo dela — quem for testar a hipotese de uniformidade da regiao 1 da Rota 22 deve saber que corrigi-la move 265 de um residuo de 35715, e que a correcao logaritmica de `pi(n/c)` que `MED-C093` secao 5 ja nomeia e o alvo maior
 
@@ -55,4 +55,4 @@ corrigir na criacao.
 - **criada** `T-080` — obter e ler as duas fontes primarias de Erdos que sustentam a atribuicao do Teorema 2, ou registrar o negativo com rastro
 - **recusada** 1 (MED-C093 e o preprint da Rota 24 escrevem coeficientes diferentes de pi(sqrt 2n) no mesmo modelo de n finito, sem nota de divergencia em nenhum dos dois): encaminhar por 'node research/ferramentas/oportunidades.js criar'
 - **recusada** 2 (T-054 secao 6.2 declara que o 2ln2 do Super-Chebyshev vem de derivacao diferente, e a linha 161 do proprio .tex congelado usa a mesma familia de intervalos da linha 408): encaminhar por 'node research/ferramentas/oportunidades.js criar'
-- **recusada** 4 (OP-144 mede o menor dos dois residuos do modelo de n finito — o bloco de primos grandes carrega 763 vezes mais residuo absoluto em n=1e8): nao selecionada pelo revisor
+- **recusada** 4 (OP-144 mede o menor dos dois residuos do modelo de n finito — o bloco de primos grandes carrega 134 vezes mais residuo absoluto em n=1e8): nao selecionada pelo revisor

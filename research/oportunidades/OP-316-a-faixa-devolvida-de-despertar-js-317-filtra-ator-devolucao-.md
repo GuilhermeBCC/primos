@@ -5,11 +5,11 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: divergencia-nao-comparada
-estado: aberta
+estado: recusada
 origem: T-083 (agente-2, despertar --reservar recusado em 2026-08-20)
 papel_alvo: diretor
 criado_em: 2026-08-20
-atualizado_em: 2026-08-20
+atualizado_em: 2026-08-24
 ---
 
 # OP-316 — a faixa devolvida de despertar.js:317 filtra ator_devolucao e ator_revisao mas nao ator_montagem, e as duas faixas levam a reivindicada: T-083 foi servida a agente-2, que a montou, e tarefas.js:445 recusou a reserva com SEPARACAO_VIOLADA
@@ -90,4 +90,7 @@ Nenhuma das tres nomeia a linha 317 nem a faixa `devolvida`.
 
 ## Decisão
 
-<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+**Recusada em 2026-08-24 pelo planejador, por duplicata de `OP-312`.** Ambas medem a faixa
+`devolvida`, a ausencia do filtro por `ator_montagem`, a transicao para `reivindicada` e a
+mesma recusa `SEPARACAO_VIOLADA` em `T-083`. `OP-312` e anterior e nomeia tambem a guarda que
+torna a ordem insatisfazivel.

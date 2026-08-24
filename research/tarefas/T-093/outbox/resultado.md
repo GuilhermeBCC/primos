@@ -9,7 +9,7 @@ ator: agente-1
 estado_execucao: passou
 rigor_alcancado: R2
 criado_em: 2026-08-21
-atualizado_em: 2026-08-21
+atualizado_em: 2026-08-24
 ---
 
 # T-093 — resultado
@@ -251,8 +251,10 @@ quantizacao. Com os numeros refinados:
 | medido com as duas aplicadas (`ambas - baseline`) | `+4.989895e-4` |
 | **residuo de nao-aditividade** | **`+2.051e-9`** |
 
-O residuo esta na resolucao do instrumento (§9). **Nao ha termo de interacao**, e a
-explicacao que `T-090` deu para o `6 != 4` fica confirmada por medicao direta.
+O residuo segue dos dois controles de nulidade de §8:
+`residuo = (grade - baseline) + (amostras - ambas)` por identidade. Com os dois nulos na
+resolucao do instrumento, nao sobra espaco para termo de interacao acima de `~2e-9`; e nesse
+sentido que a explicacao de `T-090` para o `6 != 4` permanece sustentada.
 
 ## 8. Criterio de morte — nao disparou
 
@@ -286,28 +288,37 @@ grandeza.** Secao aurea contrai por `0.618` por iteracao; partindo de dois passo
 60 iteracoes dariam `~1.4e-16`, ou seja, o refinador **bateu no epsilon do `double`** e as
 ultimas iteracoes compararam ruido de arredondamento, nao a funcao.
 
-A resolucao real sai da curvatura da bacia. Ajustando `CV = c*(alpha-alpha_min)^2 + ...` por
-minimos quadrados nos 201 pontos centrais de `tabelas/curva_cv.txt`, e tomando o ruido de
-arredondamento como `delta ~ eps*CV` com `eps = 2.220446049250313e-16`:
+A resolucao real sai da curvatura da bacia. Ajustei
+`CV = c*(alpha-alpha_min)^2 + ...` por minimos quadrados numa janela comum de
+`±1.250312578145e-4` em `alpha`, centrada na amostra de `tabelas/curva_cv.txt` mais proxima
+do minimo refinado. O recorte tem 201 pontos nas variantes de passo `2.500625e-4`
+(`baseline`, `amostras`) e 187 nas de passo `2.667556e-4` (`grade`, `ambas`). Tomei o ruido
+de arredondamento como `delta ~ eps*CV`, com `eps = 2.220446049250313e-16`.
+
+Comando executado na raiz do repositorio; ele imprime, por variante, a contagem do recorte,
+`c`, `delta` e `sqrt(delta/c)` que aparecem na tabela:
+
+    python -c 'import re,pathlib,numpy as np,math; p=pathlib.Path("research/tarefas/T-093/outbox/tabelas/curva_cv.txt"); C={"baseline":.393412647283,"grade":.393412648962,"amostras":.393911637180,"ambas":.393911636808}; D={}; k=None; exec(compile("for l in p.read_text(encoding=\"utf-8\").splitlines():\n m=re.match(r\"^#+ variante: (\\w+)\",l)\n if m: k=m.group(1); D[k]=[]\n m=re.search(r\"CURVA_CV\\s+[+-]?\\d+\\s+(\\S+)\\s+(\\S+)\",l)\n if m and k: D[k].append((float(m.group(1)),float(m.group(2))))","<parse>","exec")); h=1.250312578145e-4; exec(compile("for k,v in D.items():\n q=min(v,key=lambda z:abs(z[0]-C[k]))[0]\n w=[(a,y) for a,y in v if abs(a-q)<=h+1e-15]\n c=np.polyfit([a-C[k] for a,y in w],[y for a,y in w],2)[0]\n delta=np.finfo(float).eps*min(y for a,y in v)\n print(k,len(w),f\"{c:.6e}\",f\"{delta:.3e}\",f\"{math.sqrt(delta/c):.3e}\")","<fit>","exec"))'
 
 | variante | curvatura `c` | `delta` | resolucao esperada `sqrt(delta/c)` |
 |---|---|---|---|
 | `baseline` | `5.876944e+1` | `1.503e-16` | `1.599e-9` |
 | `grade` | `5.876924e+1` | `1.503e-16` | `1.599e-9` |
 | `amostras` | `5.863840e+1` | `1.523e-16` | `1.612e-9` |
-| `ambas` | `5.863891e+1` | `1.523e-16` | `1.612e-9` |
+| `ambas` | `5.863892e+1` | `1.523e-16` | `1.612e-9` |
 
-Contra isso, as tres separacoes medidas entre pares que **deveriam** dar zero ou concordar:
+Contra isso, ha duas separacoes independentes entre pares que **deveriam** dar zero:
 
 | par | separacao medida |
 |---|---|
 | `baseline` vs `grade` | `1.679e-9` |
 | `amostras` vs `ambas` | `3.720e-10` |
-| leitura 1 vs leitura 2 da troca B | `2.051e-9` |
 
-Previsao derivada `1.6e-9`, observado `0.4e-9` a `2.1e-9`. **A resolucao do instrumento e
-`~2e-9`**, e e essa a barra que acompanha `+4.98989e-4`. Todo digito que eu publico alem do
-nono decimal e ruido.
+A discordancia `2.051e-9` entre as leituras 1 e 2 da troca B e a soma dessas duas separacoes,
+nao uma terceira observacao independente. Previsao derivada `1.6e-9`, observado nas duas
+separacoes independentes `0.4e-9` a `1.7e-9`. **A resolucao do instrumento e `~2e-9`**, e e
+essa a barra que acompanha `+4.98989e-4`. Todo digito que eu publico alem do nono decimal e
+ruido.
 
 A curvatura de `baseline` e de `grade` concorda ate o setimo algarismo
 (`5.876944e+1` contra `5.876924e+1`) — mais uma medicao da bit-identidade a montante, desta
@@ -376,7 +387,8 @@ a medicao**: o criterio e sobre 10⁹, e e §8 que o responde.
    instrucao do bundle diz que *"e ela, e nao a contagem de iteracoes, que da a barra de erro
    do numero que a tarefa entrega"* — e neste regime nao da. O teste que distingue bug de
    fenomeno esta feito em §9: a resolucao derivada da curvatura mais `eps` prediz `1.6e-9`, e
-   as tres separacoes medidas caem entre `0.4e-9` e `2.1e-9`. **Fenomeno, nao bug:** 60
+   as duas separacoes independentes medidas caem entre `0.4e-9` e `1.7e-9`; a discordancia
+   `2.051e-9` e a soma delas por identidade. **Fenomeno, nao bug:** 60
    iteracoes contraem alem do que a aritmetica `double` resolve. Encaminhado em
    `outbox/propostas.md`.
 2. **A separacao total entre `m2_ec_logdetrend` e `m2_ec_fast` a 10⁹ e `4.99e-4`, nao

@@ -5,11 +5,11 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: divergencia-nao-comparada
-estado: aberta
+estado: encerrada
 origem: T-055 (parecer RC-T-055, achado 1, bloqueante)
 papel_alvo: diretor
 criado_em: 2026-08-18
-atualizado_em: 2026-08-18
+atualizado_em: 2026-08-24
 ---
 
 # OP-183 — o unico exemplo de falsificador executado de T-055 (ansatz de Jacobi, OP-107) produz sucesso nos casos de resposta conhecida e falha nos desconhecidos, invertendo a definicao de controle positivo da propria entrega, e OP-107 mede seus artefatos como ausentes do repositorio
@@ -107,3 +107,5 @@ e quem fosse decompor recomeçaria do zero.
 ## Decisão
 
 <!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+
+**Encerrada em 2026-08-24. `T-095` executou o falsificador no repositório, conferiu as âncoras `k=3,4`, testou `k=5,6` e acrescentou controle positivo. Artefato resolvente: `research/tarefas/T-095/outbox/resultado.md`; tarefa concluída.**

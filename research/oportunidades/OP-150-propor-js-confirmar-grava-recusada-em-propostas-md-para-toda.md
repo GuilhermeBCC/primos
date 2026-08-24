@@ -5,11 +5,11 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: divergencia-nao-comparada
-estado: aberta
+estado: recusada
 origem: T-054
 papel_alvo: revisor-critico
 criado_em: 2026-08-17
-atualizado_em: 2026-08-17
+atualizado_em: 2026-08-24
 ---
 
 # OP-150 — propor.js confirmar grava 'recusada' em propostas.md para toda proposta do tipo oportunidade, mesmo aceita pelo revisor: em T-054 aceitei as 7 e o registro permanente diz recusada em 5, que um leitor futuro lera como rejeicao
@@ -39,3 +39,5 @@ Busquei `propor.js` na fila. Alcanca `OP-036`, `OP-067` (*"campo tipo de uma pro
 ## Decisão
 
 <!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+
+**Recusada em 2026-08-24 por duplicata semântica de `OP-215`. Ambas medem o mesmo balde `recusadas` e a mesma renderização de `propor.js`; `OP-215` preserva a formulação sistêmica, a instância de `T-057` e o caso histórico desta OP.**

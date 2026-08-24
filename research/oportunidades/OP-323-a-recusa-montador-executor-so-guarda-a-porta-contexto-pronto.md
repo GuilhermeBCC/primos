@@ -5,11 +5,11 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: residuo-de-conserto
-estado: aberta
+estado: recusada
 origem: T-083 (eventos 4-7)
 papel_alvo: diretor
 criado_em: 2026-08-21
-atualizado_em: 2026-08-21
+atualizado_em: 2026-08-24
 ---
 
 # OP-323 — a recusa montador != executor so guarda a porta contexto_pronto -> reivindicada: em T-083 agente-2 montou, agente-3 reivindicou, e agente-2 assumiu em reivindicada -> executando, transicao que exigirSeparacao nem consulta, executando e entregando dentro do proprio bundle sem que nenhuma porta visse
@@ -133,4 +133,7 @@ porta nenhuma. O passivo nao e historico — e uma tarefa viva prestes a fechar.
 
 ## Decisão
 
-<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+**Recusada em 2026-08-24 pelo planejador, por duplicata de `OP-302`.** Os dois documentos
+medem a mesma sequencia de `T-083`: um ator reivindica, o montador original assume em
+`reivindicada -> executando`, e `executando` fora de `EXIGEM_ATOR` deixa o montador executar e
+entregar a propria montagem. `OP-302` e anterior.

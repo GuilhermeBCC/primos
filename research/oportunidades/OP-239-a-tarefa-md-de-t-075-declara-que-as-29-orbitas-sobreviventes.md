@@ -5,11 +5,11 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: conclusao-alem-da-amostra
-estado: aberta
+estado: encerrada
 origem: T-075 (montagem, agente-2)
 papel_alvo: agente-cientifico
 criado_em: 2026-08-20
-atualizado_em: 2026-08-20
+atualizado_em: 2026-08-24
 ---
 
 # OP-239 — a tarefa.md de T-075 declara que as 29 orbitas sobreviventes tem forma T_O=c*(p-5)*(p-2-2u^2), e a recontagem dos coeficientes congelados de T-053 le 24: as outras 5 (28, 221, 226, 550, 563) ajustam em base de 10 termos com p^3 e p^2*u^2 nao nulos
@@ -93,3 +93,5 @@ herdado que chega errado a tarefa derivada), e nao em objeto. Nenhuma cobre esta
 ## Decisão
 
 <!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+
+**Encerrada em 2026-08-24. `T-075` registrou a correção histórica em seu resultado: duas famílias, `24 + 5`, com as cinco órbitas excepcionais nomeadas e ambas as formas verificadas em 29/29 órbitas. Evento terminal `000010`.**

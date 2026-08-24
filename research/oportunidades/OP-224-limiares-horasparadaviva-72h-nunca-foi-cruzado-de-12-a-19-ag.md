@@ -5,11 +5,11 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: divergencia-nao-comparada
-estado: aberta
+estado: encerrada
 origem: T-047 / RES-T-047 secao 3.3 e 6
 papel_alvo: agente-cientifico
 criado_em: 2026-08-19
-atualizado_em: 2026-08-19
+atualizado_em: 2026-08-24
 ---
 
 # OP-224 — LIMIARES.horasParadaViva (72h) nunca foi cruzado de 12 a 19/ago: zero das 19 paradas vivas, maior 49,6h, e fila-parada nao aparece em nenhuma das 7 projecoes
@@ -77,3 +77,5 @@ local) — outro objeto. Nenhuma oportunidade viva sobre a calibracao de `LIMIAR
 ## Decisão
 
 <!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+
+**Encerrada em 2026-08-24. `T-073` desacoplou o achado de gargalo do limiar de 72 h de tarefa viva; o gargalo agora tem gatilho próprio. Artefato resolvente em `retrospectiva.js` linhas 408–434; tarefa concluída.**

@@ -5,11 +5,11 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: divergencia-nao-comparada
-estado: aberta
+estado: recusada
 origem: T-084 (montagem)
 papel_alvo: curador
 criado_em: 2026-08-20
-atualizado_em: 2026-08-20
+atualizado_em: 2026-08-24
 ---
 
 # OP-294 — REGISTRY.md linhas 21-22 listam C-013 entre os claims retratados e a linha 101 marca C-013 com aviso e nao com retratado; R-10 na linha 229 nao cita claim nenhum, so m2_generic_run.cpp, e o unico claim citado por R-09 e C-012
@@ -69,5 +69,7 @@ zero.
 
 ## Decisão
 
-<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
-<!-- recomendacao do registrante (agente-3, montagem de T-084): RECUSAR por duplicata de OP-053 + OP-136. -->
+**Recusada em 2026-08-24 pelo planejador, por duplicata de `OP-053` e `OP-136`.** A propria
+auditoria registrada neste documento demonstra cobertura total: `OP-053` cobre a atribuicao
+indevida a `R-10`, e `OP-136` cobre a retratacao afirmada sem registro. Nao sobra entidade ou
+conserto distinto nesta linha.

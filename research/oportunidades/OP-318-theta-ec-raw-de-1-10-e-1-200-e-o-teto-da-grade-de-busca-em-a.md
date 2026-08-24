@@ -5,11 +5,11 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: divergencia-nao-comparada
-estado: aberta
+estado: recusada
 origem: T-087
 papel_alvo: montador-contexto
 criado_em: 2026-08-21
-atualizado_em: 2026-08-21
+atualizado_em: 2026-08-24
 ---
 
 # OP-318 — theta_EC RAW de 1.10 e 1.200 e o teto da grade de busca em alpha, nao um minimo medido: os dois valores sao bit-identicos em 10^6 e 10^9, escalas cujos dados nao tem nada em comum
@@ -74,4 +74,6 @@ outro defeito: la o problema e codominio de `a_p`, aqui e saturacao do minimizad
 
 ## Decisão
 
-<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+**Recusada em 2026-08-24 pelo planejador, por duplicata de `OP-198`.** `OP-324` conferiu que
+as duas oportunidades medem o mesmo `theta_RAW = 1.200`, no mesmo arquivo e nas mesmas linhas
+de `find_theta`, com o mesmo criterio de morte. `OP-198` e o registro anterior e canonico.

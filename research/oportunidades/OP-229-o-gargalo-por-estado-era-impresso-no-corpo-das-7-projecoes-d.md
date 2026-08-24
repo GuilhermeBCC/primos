@@ -4,11 +4,11 @@ tipo_documento: investigacao.oportunidade
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: registro
-estado: aberta
+estado: encerrada
 origem: T-073
 papel_alvo: revisor-critico
 criado_em: 2026-08-19
-atualizado_em: 2026-08-19
+atualizado_em: 2026-08-24
 ---
 
 # OP-229 — o gargalo por estado era impresso no corpo das 7 projecoes de 12 a 19/ago e nunca foi achado em nenhuma: 0 ocorrencias de 'criada' na secao Achados das sete, contra a linha do gargalo presente nas sete
@@ -59,3 +59,5 @@ achado. Nao encontrada duplicata. Relacionada, aberta no mesmo parecer: OP-230.
 ## Decisão
 
 <!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+
+**Encerrada em 2026-08-24. `T-073` criou o achado `gargalo-por-estado`, que nomeia o estado mesmo sem tarefas vivas acima de 72 h; tarefa concluída no evento `000010`.**

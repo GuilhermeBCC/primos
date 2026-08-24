@@ -5,10 +5,10 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: conclusao-alem-da-amostra
-estado: aberta
+estado: encerrada
 origem: T-047 / RES-T-047 secao 2.3
 criado_em: 2026-08-19
-atualizado_em: 2026-08-19
+atualizado_em: 2026-08-24
 ---
 
 # OP-223 — OP-055 atribui o defeito a recriacao zerar o relogio, e o mecanismo medido e populacao disjunta: 1359,2h somadas em criada com ZERO tarefas vivas em criada
@@ -69,3 +69,5 @@ sobre o mecanismo atribuido em `OP-055`.
 ## Decisão
 
 <!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+
+**Encerrada em 2026-08-24. `T-073` separou as populações de tarefa viva parada e espera histórica por estado; `retrospectiva.js` registra explicitamente que são disjuntas. Evento terminal `T-073/000010`.**

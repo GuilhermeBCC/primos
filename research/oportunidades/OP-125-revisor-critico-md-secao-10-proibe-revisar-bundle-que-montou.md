@@ -5,11 +5,11 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: divergencia-nao-comparada
-estado: aberta
+estado: encerrada
 origem: T-042, ordem de revisor-critico entregue a agente-1 que montou o proprio bundle
 papel_alvo: revisor-critico
 criado_em: 2026-08-16
-atualizado_em: 2026-08-20
+atualizado_em: 2026-08-24
 ---
 
 # OP-125 — revisor-critico.md secao 10 proibe revisar bundle que montou, mas DESPERTAR secao 1 e tarefas.js permitem critico igual a montador
@@ -125,3 +125,5 @@ acrescenta é que ela agora tem **dois** degraus para cobrir.
 ## Decisão
 
 <!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+
+**Encerrada em 2026-08-24. A divergência normativa foi resolvida em `research/governanca/papeis/revisor-critico.md`, que agora declara que montar o bundle não impede a crítica e preserva apenas a separação entre executor e julgadores. Artefato resolvente: commit `7940b1d`, linhas 165–175 do papel.**

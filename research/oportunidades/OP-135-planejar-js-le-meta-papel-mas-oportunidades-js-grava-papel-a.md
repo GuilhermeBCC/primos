@@ -5,11 +5,11 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: regressao
-estado: aberta
+estado: encerrada
 origem: medido pelo arquiteto em 2026-08-16 ao criar T-057 a partir de OP-111 (papel_alvo: diretor) e receber papel: agente-cientifico
 papel_alvo: diretor
 criado_em: 2026-08-16
-atualizado_em: 2026-08-16
+atualizado_em: 2026-08-24
 ---
 
 # OP-135 — planejar.js le meta.papel mas oportunidades.js grava papel_alvo: as 60 oportunidades que declaram papel nunca rotearam, e toda tarefa criada pelo planejador nasce agente-cientifico
@@ -102,3 +102,5 @@ Se as duas virarem tarefa, vale fundir; a decisao e do planejador, nao deste doc
 ## Decisão
 
 <!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+
+**Encerrada em 2026-08-24. `research/ferramentas/planejar.js` lê `meta.papel_alvo` antes do fallback legado `meta.papel`. Artefato resolvente: commit `b1ca3a3`, incorporado na tarefa concluída `T-057`.**

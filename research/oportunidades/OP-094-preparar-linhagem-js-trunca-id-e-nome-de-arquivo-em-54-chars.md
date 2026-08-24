@@ -5,11 +5,11 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: divergencia-nao-comparada
-estado: aberta
+estado: recusada
 origem: T-041 (agente-2, revisor-critico), achado 2 de RC-T-041
 papel_alvo: montador-contexto
 criado_em: 2026-08-15
-atualizado_em: 2026-08-15
+atualizado_em: 2026-08-24
 ---
 
 # OP-094 — preparar-linhagem.js trunca ID e nome de arquivo em 54 chars sem marca de elisao: em T-041 3 de 45 saem cortados e um perde o ultimo digito da data da origem (2026-07-23 vira 2026-07-2)
@@ -87,3 +87,21 @@ Buscado por `trunc`, `slug` e `id` na fila de oportunidades (190 arquivos).
 - **`OP-026`** — hashes do legado. Objeto diferente.
 
 Nenhuma cobre truncamento de identificador. Nao encontrei duplicata.
+
+## Decisão
+
+**Recusada pelo planejador em 2026-08-24.** O próprio critério de morte da oportunidade foi
+exercido sobre o par proposto. `idPara` produz inicialmente os dois IDs truncados iguais,
+mas `idsUnicos` detecta a colisão antes de qualquer escrita e reprocessa os caminhos,
+produzindo IDs distintos e completos em `2026-07-23` e `2026-07-27`. Portanto a afirmação de
+que o par atravessa a ferramenta com dois IDs iguais não se reproduz no comportamento vivo.
+
+Comando executado:
+
+```text
+node -e "const {idPara,idsUnicos}=require('./research/ferramentas/preparar-linhagem.js'); const xs=['x/BUSCA_CAMADA_ESTRUTURAL_REGULARIDADE_SRG_2026-07-23.md','x/BUSCA_CAMADA_ESTRUTURAL_REGULARIDADE_SRG_2026-07-27.md']; console.log(xs.map(x=>idPara('STV',x))); console.log([...idsUnicos('STV',xs)]);"
+```
+
+Resultado relevante: o mapa final contém
+`STV-busca-camada-estrutural-regularidade-srg-2026-07-23` e
+`STV-busca-camada-estrutural-regularidade-srg-2026-07-27`. Nenhum código foi alterado.

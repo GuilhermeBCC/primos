@@ -5,11 +5,11 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: residuo-de-conserto
-estado: aberta
+estado: recusada
 origem: T-090 (montagem, portao de precedencia de agente-3)
 papel_alvo: curador
 criado_em: 2026-08-21
-atualizado_em: 2026-08-21
+atualizado_em: 2026-08-24
 ---
 
 # OP-324 — OP-318 e OP-198 medem o mesmo defeito no mesmo arquivo e nas mesmas linhas e a busca de duplicata de OP-318 declarou 'nenhuma oportunidade aberta mede a grade de busca': as duas estao abertas e T-089 nasceu so da segunda leitura
@@ -90,4 +90,6 @@ Nao ha oportunidade aberta sobre este par.
 
 ## Decisão
 
-<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+**Recusada em 2026-08-24 pelo planejador, por absorcao na oportunidade canonica `OP-198`.**
+Este documento existe apenas para demonstrar que `OP-318` duplicou `OP-198`; aplicada a
+decisao de recusar `OP-318`, nao resta defeito independente em `OP-324`.

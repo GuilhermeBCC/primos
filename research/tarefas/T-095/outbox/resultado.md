@@ -9,7 +9,7 @@ ator: agente-1
 lab: LAB-SATO-TATE-VERTICAL-CLIQUES
 bundle_id: bundle:743a4829-7ee4-4630-89ef-67ba1f31da2a
 criado_em: 2026-08-21
-atualizado_em: 2026-08-21
+atualizado_em: 2026-08-24
 ---
 
 # RES-T-095 — o falsificador do ansatz de Jacobi, executado neste repositório
@@ -27,10 +27,12 @@ código e dos dados nesta outbox. Não R3: não há prova formal aqui, só conta
 ## 1. Uma frase
 
 Contei `c_3..c_6(P_p)` nos **39 primos `p ≡ 1 mod 4` com `p ≤ 409`** por três métodos
-independentes, e o ansatz de Jacobi **fecha em `k=3` e `k=4` e é inconsistente em `k=5` e
-`k=6`** — o que OP-107 relata; a contagem de excesso reproduz **exatamente** os números
-publicados (22 e 13) sobre 38 primos; e os controles mostram que a inconsistência em `k=5`
-**já estava contida em `C-075`**, não é informação nova sobre `c_5`.
+independentes: os sistemas ajustados fecham em `k=3` e `k=4` e são inconsistentes em `k=5`
+e `k=6`, mas o ramo (d) pré-registrado **descarta as duas candidatas que fecharam**, porque
+ambas continuam valendo em `q` não-primo. Assim, esta execução não valida o desfecho de
+OP-107, embora a contagem de excesso reproduza **exatamente** 22 e 13 sobre 38 primos. Os
+controles mostram ainda que a inconsistência em `k=5` já estava contida em `C-075` e não é
+informação nova sobre `c_5`.
 
 ---
 
@@ -317,17 +319,16 @@ porque não teria onde ler a representação. A candidata de `c_4` lê, e lê **
 Sigo o padrão que `T-013` estabeleceu e que as notas da montagem exigem: nenhum veredito sem
 regime.
 
-- **`c_4` — regime DIRETO, veredito DECISIVO: NÃO É TAUTOLOGIA.** O domínio se estende a
-  `GF(q)` não-primo, o teste rodou lá, e a candidata é **medidamente** dependente de `a`
-  (§7.3), com 3 pares de valores distintos em 3 corpos. O ramo (d) **não dispara** para `k=4`.
+- **`c_4` — regime DIRETO: o ramo (d) DISPARA e a candidata é descartada.** O domínio se
+  estende a `GF(q)` não-primo, o teste rodou lá e a candidata continua valendo nos 8 corpos
+  medidos. A dependência medida de `a` (§7.3), com 3 pares de valores distintos em 3 corpos,
+  sugere conteúdo aritmético, mas não altera retroativamente o critério: pela letra
+  pré-registrada, continuar valendo em não-primo basta para o descarte.
 - **`c_3` — regime DIRETO, e a candidata é `a`-livre**: é polinômio em `p` sozinho, logo
   avaliável em qualquer inteiro, e vale nos 8 corpos não-primos. Pela **letra** do ramo (d)
-  isso é "continua valendo em não-primo". Digo os dois lados sem escolher por conveniência:
-  a candidata de `c_3` de fato **não codifica símbolo de Legendre nem traço de Frobenius** —
-  e é exatamente por isso que a tarefa a usa como **portão de instrumento** (passo 2) e não
-  como achado. **Nenhuma afirmação desta entrega repousa sobre `c_3` como resultado**, então
-  não há ajuste a descartar. Se o revisor ler o ramo (d) na letra, o descarte atinge um
-  instrumento, não uma conclusão.
+  isso é "continua valendo em não-primo": o ramo (d) **DISPARA e a candidata é descartada**.
+  A candidata de `c_3` de fato não codifica símbolo de Legendre nem traço de Frobenius, e a
+  tarefa também a usa como portão de instrumento; isso não cria exceção no texto do ramo (d).
 - **`k=5` e `k=6` — sem candidata.** Nada fechou, logo não há polinômio a submeter ao gate.
   O ramo (d) é **vazio** nesses dois níveis, não "passou".
 
@@ -345,8 +346,9 @@ ou erraria as duas; ela dá valores distintos e acerta a não-trivial em 3 de 3 
 
 Leitura, e é leitura: o ramo (d) foi escrito para o modo de falha de `R-13`, em que os dois
 lados eram polinômios puros em `p`. Nesta classe o objeto **existe** fora dos primos, e "vale
-em não-primo" deixa de ser sintoma de vacuidade. Isso é defeito do critério, não da medição, e
-vai proposto como oportunidade em `propostas.md` — não o conserto aqui, porque não é meu papel.
+em não-primo" pode deixar de ser sintoma de vacuidade. Essa objeção está proposta para uma
+mudança futura do critério; nesta tarefa, porém, ela não substitui o pré-registro nem preserva
+as candidatas depois de observado o resultado.
 
 ---
 
@@ -357,11 +359,13 @@ vai proposto como oportunidade em `propostas.md` — não o conserto aqui, porqu
 | **(a) FALHA DE INSTRUMENTO** | `c_3` diverge de `p(p−1)(p−5)/48` em qualquer primo | **NÃO DISPAROU.** 39/39 em M0 e em M1; M0=M1=M2 em `k=3..6`; reimplementação independente 14/14 |
 | **(b) A ÂNCORA CAI** | o ansatz não fecha em `k=3` ou `k=4` | **NÃO DISPAROU.** Fecha nos dois, resíduo exatamente zero em 39/39, e a solução de `k=4` é `C-074` recuperada termo a termo |
 | **(c) O FALSIFICADOR É FALSO** | o ansatz **fecha** em `k=5` ou `k=6` | **NÃO DISPAROU.** Não fecha em nenhum dos dois, em 4 conjuntos de primos, e 0/23 e 0/14 janelas mínimas fecham. **Ressalva registrada:** na faixa mínima da tarefa (`p ≤ 200`) `k=6` "fecha" por subdeterminação — ver §6.4 |
-| **(d) TAUTOLOGIA** | candidata continua valendo em `p` não-primo | **`k=4`: não dispara**, decisivo, por dependência medida da representação. **`k=3`: dispara na letra**, e atinge um instrumento, não uma conclusão (§7.4). **`k=5`/`k=6`: vazio**, não há candidata |
+| **(d) TAUTOLOGIA** | candidata continua valendo em `p` não-primo | **DISPAROU para `k=3` e `k=4`; as duas candidatas são descartadas**, pois ambas continuam valendo nos 8 corpos não-primos medidos. **`k=5`/`k=6`: vazio**, não há candidata |
 | **falha formal por orçamento** | `c_6` não alcançar 21 primos `p ≤ 200` | **NÃO OCORREU.** 39 primos alcançados, `p ≤ 409`, 6,706 s de parede |
 
-**Desfecho: a afirmação de OP-107 sobre o ansatz de Jacobi procede, na faixa medida.** Fecha
-para `c_3`/`c_4`, é inconsistente para `c_5`/`c_6`, e o excesso é 22/13 sobre 38 primos.
+**Desfecho: a execução não valida a afirmação de OP-107 sob o critério pré-registrado.** Os
+sistemas ajustados fecham para `c_3`/`c_4` e são inconsistentes para `c_5`/`c_6`, com excesso
+22/13 sobre 38 primos; porém, o ramo (d) descarta exatamente as duas candidatas que fecharam.
+O possível refinamento do gate fica para trabalho futuro e não altera este veredito.
 
 ---
 
@@ -462,7 +466,9 @@ O contorno do lab é respeitado: nada aqui toca o eixo Sato–Tate horizontal, n
    §6.4, não um resultado.
 3. **`T_5` como coordenada é controle, não teoria.** Mostrei que acrescentá-la fecha `k=5`.
    Não derivei nada; `C-075` já dá a fórmula, e eu a conferi.
-4. **`c_3` sob a letra do ramo (d)** (§7.4) — reportado dos dois lados, não resolvido por mim.
+4. **Ramo (d)** (§7.4) — aplicado literalmente: as candidatas de `c_3` e `c_4` são
+   descartadas. A objeção de que o gate confunde extensão aritmética com identidade vazia é
+   proposta de mudança futura e não altera esta execução.
 5. **A identificação do primo removido** em 38 vs 39 (§6.2) não é decidida pelos dados.
 6. **Fora do escopo por instrução, e não tentado:** os artefatos externos de `OP-107`
    (`claim_c6.py`, `c6_report.json`, commits `cdd5790` e `5ae771b`) — não existem neste

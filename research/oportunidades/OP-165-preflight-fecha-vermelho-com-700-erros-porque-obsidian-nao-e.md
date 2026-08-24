@@ -5,11 +5,11 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: divergencia-nao-comparada
-estado: aberta
+estado: encerrada
 origem: T-062
 papel_alvo: diretor
 criado_em: 2026-08-18
-atualizado_em: 2026-08-18
+atualizado_em: 2026-08-24
 ---
 
 # OP-165 — preflight fecha vermelho com 700 erros porque obsidian/ nao esta no checkout, e nenhum deles pertence a rodada que os le
@@ -74,3 +74,5 @@ se as duas se resolvem juntas.
 ## Decisão
 
 <!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+
+**Encerrada em 2026-08-24. A premissa operacional caducou: `npm run research:preflight` passa no estado atual, e o resolvedor reconhece as raízes legadas `legacy/` e `obsidian/`. O resíduo de caminhos históricos mortos permanece separado em `OP-233`.**

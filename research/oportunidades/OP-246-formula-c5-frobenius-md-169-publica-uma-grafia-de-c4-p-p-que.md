@@ -8,7 +8,7 @@ classe_defeito: passivo-cientifico
 estado: aberta
 origem: T-075 (aceita pelo revisor-critico agente-2; propor.js confirmar a registrou como 'recusada', OP-150)
 criado_em: 2026-08-20
-atualizado_em: 2026-08-20
+atualizado_em: 2026-08-24
 ---
 
 # OP-246 — FORMULA_C5_FROBENIUS.md:169 publica uma grafia de c4(P_p) que reproduz 0 de 11 contagens por forca bruta e devolve nao-inteiro em 10 delas
@@ -37,6 +37,15 @@ Falha se a grafia da linha 169 reproduzir a contagem por forca bruta de 4-clique
 ## Busca de duplicata
 
 Buscado `FORMULA_C5_FROBENIUS` na fila de oportunidades e nas 45 oportunidades roteadas para a ordem de T-075: nenhuma cita a linha 169 nem a grafia de `c4`. `OP-240` (divergencia entre as duas grafias legadas de `c4(P_p)`) foi declarada pela montagem de T-075 como CONFLITO 1 e registra a *divergencia*; esta registra qual das duas erra, e por quanto.
+
+## Evidencia incorporada de OP-352
+
+Em 2026-08-24, `OP-352` foi encerrada por absorcao nesta oportunidade. A medicao ampliada de
+`T-095` aumenta a amostra de 11 para **39 primos**: `RES-T-095` linhas 160-162 registra
+preprint **39/39**, `c4_corrected.js` **39/39** e a grafia de
+`FORMULA_C5_FROBENIUS.md:169` **0/39**. `RC-T-095` linhas 168-169 reproduz as tres contagens
+por implementacao independente. Os artefatos regeneraveis sao
+`research/tarefas/T-095/outbox/resultado.md`, `dados-contagens.csv` e `como-regenerar.md`.
 
 ## Decisão
 

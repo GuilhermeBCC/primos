@@ -4,11 +4,11 @@ tipo_documento: investigacao.oportunidade
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: registro
-estado: aberta
+estado: encerrada
 origem: T-065, atestado de rito por agente-3 (revisor-integrador)
 papel_alvo: curador
 criado_em: 2026-08-18
-atualizado_em: 2026-08-18
+atualizado_em: 2026-08-24
 ---
 
 # OP-186 — OP-170 afirma que validar.js falha com 700 erros e o gate esta quebrado, mas preflight passa hoje com 2478 documentos e zero erro: o achado segue aberto sem que ninguem reavaliasse a medicao que o sustenta
@@ -86,3 +86,5 @@ Nenhuma duplicata encontrada.
 ## Decisão
 
 <!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+
+**Encerrada em 2026-08-24. A reavaliação que esta OP pedia foi executada: `npm run research:preflight` passou com 3405 documentos e 3405 IDs. A premissa antiga de `OP-170` foi encerrada; `OP-233` conserva o resíduo distinto.**

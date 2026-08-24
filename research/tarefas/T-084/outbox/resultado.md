@@ -10,7 +10,7 @@ estado_execucao: falhou
 motivo_estado: criterio de morte pre-registrado, clausula 1, disparou
 nivel_rigor: R2
 criado_em: 2026-08-20
-atualizado_em: 2026-08-20
+atualizado_em: 2026-08-24
 ---
 
 # T-084 — resultado
@@ -55,7 +55,7 @@ Escrita antes de rodar o cruzamento, e antes de abrir `resultados_m2_ec_2026-05-
   das duas tabelas, cujas escalas sao 5.76M e 50.8M.
 - **Predicao:** ao rodar o cruzamento, as 3 linhas de `:10-12` casam com `m2_ec_psiE.cpp`,
   `:47` com `m2_ec_fast.cpp` e `:48` com `m2_ec_psiE.cpp`; `m2_ec_detrended.cpp` casa com 0.
-- **Criterio de sucesso:** apoiada se ao menos uma linha casar **so** com
+- **Criterio de sucesso:** apoiada se nenhuma linha casar **so** com
   `m2_ec_detrended.cpp`.
 - **Criterio de morte** (o pre-registrado em `bundle/tarefa.md`, nao reescrito): morre se toda
   linha casar com `m2_ec_fast.cpp` ou `m2_ec_psiE.cpp` e nenhuma sobrar para o terceiro; morre
@@ -187,9 +187,16 @@ por ausencia no fonte dos outros dois, que e uma medicao e nao uma inferencia.
   a escala 664579 aparece nas tabelas? NAO
 ```
 
-E, pelas quantidades: `m2_ec_detrended.cpp` acumula so `Σ a_p/√p`, logo nunca poderia produzir
-`:10` (`Σ a_p`) nem `:11`/`:48` (`Σ a_p·log p`). Restariam `:12` e `:47`, que sao `Σ a_p/√p` —
-e as duas estao fora da escala dele por uma e duas decadas respectivamente.
+Pelas quantidades, `m2_ec_detrended.cpp` acumula so `Σ a_p/√p`, logo nunca poderia produzir
+`:10` (`Σ a_p`) nem `:11`/`:48` (`Σ a_p·log p`). Das duas linhas restantes, `:12` fica com
+`m2_ec_psiE.cpp` pelo discriminador independente da escala medido em §4.3 (`R²` e o trio de
+somas), e `:47` nomeia o proprio produtor no rotulo: `m2_ec_fast (Σa_p/√p, 50.8M)`.
+
+O documento congelado `resultados_m2_ec_2026-05-14.md` localiza a corrida de
+`m2_ec_detrended.cpp` fora destas tabelas: `:10` registra `θ_EC(detrended, 664K)` e `:54`
+nomeia `m2_ec_detrended.cpp (26s, 664K primos)`. A constante congelada `MAX_P = 10^7` e a
+ausencia de 664 579 nas duas tabelas **corroboram** essa separacao textual; nao a determinam.
+Como §7.4 e §7.5 medem, uma constante no fonte nao prova por si so a escala da corrida.
 
 ## 5. Decisao do criterio de morte
 
@@ -221,7 +228,7 @@ escolhida depois de ver o resultado.** As duas concordam: a clausula nao dispara
 O controle e o que separa "nao ha no recorte" de "nao ha no documento": nao ha em nenhum dos
 dois. Reproduz a medicao (a) de `OP-293`.
 
-**Leitura B — por atribuicao, qualquer grafia, qualquer documento congelado:**
+**Leitura B — por atribuicao, qualquer grafia, nos cinco documentos de `DOCS`:**
 
 ```
   documento                       | linha | grafia   | programa nomeado
@@ -236,7 +243,7 @@ dois. Reproduz a medicao (a) de `OP-293`.
   m2_schoof_results.utf8.txt (*)  |    89 | 664579   | m2_schoof (log da corrida inteiro)
   m2_schoof_results.utf8.txt (*)  |    91 | 664579   | m2_schoof (log da corrida inteiro)
 
-    ocorrencias da quantidade no corpus congelado ......... 9
+    ocorrencias da quantidade nos cinco documentos de DOCS  9
     delas, atribuidas a m2_ec_detrended.cpp .............. 3
     delas, dentro do documento base de C-012 ............. 0
     ocorrencias do literal "664579" ...................... 3, dono: m2_schoof (3x)
@@ -288,8 +295,12 @@ contradicao:
 
 Os dois fazem detrend linear em `π(X)`, e os dois imprimem o par `RAW`/`DETRENDED`
 (`m2_ec_fast.cpp:295-296`, `m2_ec_detrended.cpp:224-225`), como o bundle avisou. Logo "quem
-detrenda linearmente" nao separa os dois — **a escala separa**, e e por isso que `:47`, que
-declara `50.8M`, e de `m2_ec_fast.cpp` e nao do outro.
+detrenda linearmente" nao separa os dois. A atribuicao de `:47` se apoia primeiro no rotulo
+da propria linha, que nomeia `m2_ec_fast`, e no contraste documental com
+`resultados_m2_ec_2026-05-14.md:10,54`, que atribui a corrida de 664K a
+`m2_ec_detrended.cpp`. As escalas congeladas de 50,8M e 664 579 apenas corroboram essa
+atribuicao; nao a estabelecem, porque §7.4 e §7.5 mostram que constante do fonte e escala
+da corrida podem divergir.
 
 O que o documento base faz de errado nao e atribuir o detrend linear a dois programas: e
 parear numeros dos dois. Ver §7.2.

@@ -5,11 +5,11 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: regressao
-estado: aberta
+estado: encerrada
 origem: T-077 (revisao critica, agente-3)
 papel_alvo: diretor
 criado_em: 2026-08-20
-atualizado_em: 2026-08-20
+atualizado_em: 2026-08-24
 ---
 
 # OP-262 — projetar.js le obsidian/brain/REGISTRY.md e o diretorio obsidian/ nao existe mais: graph.json, index.md e index.html estao congelados em 2026-08-15 e fronteiras.md e objetivos.md em 2026-08-12, porque a regeneracao aborta com ENOENT
@@ -86,4 +86,8 @@ duplicata.
 
 ## Decisão
 
-<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+**Encerrada em 2026-08-24 pelo planejador.** O artefato resolvente e
+`research/ferramentas/projetar.js`, que agora importa `caminhoLegado` e `relativoLegado` de
+`lib/legado` em vez de abrir `obsidian/brain/REGISTRY.md`. O comando
+`node research/ferramentas/projetar.js --help` regenerou a projecao e terminou com
+`[PROJECAO] PASSOU: 80 claims, 13 retratacoes`.

@@ -4,11 +4,11 @@ tipo_documento: investigacao.oportunidade
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: registro
-estado: aberta
+estado: encerrada
 origem: T-046, montagem por agente-2
 papel_alvo: planejador
 criado_em: 2026-08-18
-atualizado_em: 2026-08-18
+atualizado_em: 2026-08-24
 ---
 
 # OP-187 — montagem ponta a ponta de T-046 congelou 4 ferramentas .js por sha256, que e o item (a) que OP-141 declara pendente: 46 fontes, 532.751 B, preflight PASSOU com 2484 documentos
@@ -75,3 +75,5 @@ nao invencao desta rodada. Nenhuma oportunidade existente afirma que a montagem 
 ## Decisão
 
 <!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+
+**Encerrada em 2026-08-24. Este registro é evidência corroborante do conserto de `OP-141`: `T-046` congelou quatro ferramentas por SHA-256, e `T-046` e `T-057` estão concluídas.**

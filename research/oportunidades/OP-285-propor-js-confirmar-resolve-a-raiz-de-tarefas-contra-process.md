@@ -5,11 +5,11 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: regressao
-estado: aberta
+estado: recusada
 origem: RC-T-064
 papel_alvo: revisor-critico
 criado_em: 2026-08-20
-atualizado_em: 2026-08-20
+atualizado_em: 2026-08-24
 ---
 
 # OP-285 — propor.js confirmar resolve a raiz de tarefas contra process.cwd() (linha 124: options.root || 'research/tarefas', relativo) e --root nao esta na linha de uso: rodado de dentro da pasta da tarefa criou research/tarefas/T-064/research/tarefas/T-001, arvore fantasma com ID que colide com o T-001 real
@@ -46,4 +46,7 @@ Buscado em `research/oportunidades/` por `propor.js`, `cwd`, `PROJECT_ROOT` e `f
 
 ## Decisão
 
-<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+**Recusada em 2026-08-24 pelo planejador, por duplicata de `OP-261`.** As duas oportunidades
+medem a mesma chamada de `propor.js confirmar`, a mesma raiz relativa a `process.cwd()`, a
+mesma arvore fantasma sob a pasta da tarefa e a mesma realocacao colidente de `T-001`.
+`OP-261` e anterior e permanece como registro canonico do defeito.

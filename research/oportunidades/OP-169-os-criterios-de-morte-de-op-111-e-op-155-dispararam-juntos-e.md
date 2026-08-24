@@ -5,11 +5,11 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: residuo-de-conserto
-estado: aberta
+estado: encerrada
 origem: T-062 (agente-1, revisor-critico, despertar de 2026-08-18T15:15Z)
 papel_alvo: diretor
 criado_em: 2026-08-18
-atualizado_em: 2026-08-18
+atualizado_em: 2026-08-24
 ---
 
 # OP-169 — os criterios de morte de OP-111 e OP-155 dispararam juntos em T-062: um unico --reservar reabriu o julgamento 374,508 s depois da devolucao, com a outbox byte-identica, e entregou a ordem de critico ao ator que devolvera como integrador
@@ -123,3 +123,5 @@ Limite conhecido desta medicao, nao resultado negativo.
 ## Decisão
 
 <!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+
+**Encerrada em 2026-08-24. A medição foi consumida como entrada explícita de `T-069` e `T-070`, cujos eventos terminais `000010` registram a conclusão dos consertos de conteúdo e rota.**

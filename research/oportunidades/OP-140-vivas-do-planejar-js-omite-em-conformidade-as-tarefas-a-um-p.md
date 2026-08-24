@@ -5,11 +5,11 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: residuo-de-conserto
-estado: aberta
+estado: recusada
 origem: medido pelo arquiteto em 2026-08-16 ao concluir T-042: a fila marcava 13/12 antes e 13/12 depois, e concluir nao liberou vaga
 papel_alvo: diretor
 criado_em: 2026-08-16
-atualizado_em: 2026-08-16
+atualizado_em: 2026-08-24
 ---
 
 # OP-140 — VIVAS do planejar.js omite em_conformidade: as tarefas a um passo de concluir sao invisiveis ao teto, e quanto mais empacam no integrador mais tarefa nova o planejador pode criar
@@ -107,3 +107,5 @@ planejador, nao deste documento.
 ## Decisão
 
 <!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+
+**Recusada em 2026-08-24 por duplicata semântica de `OP-218`. As duas medem a enumeração local e divergente de estados vivos em `planejar.js`/`labs.js`; `OP-218` fica canônica e deve absorver também a omissão de `em_conformidade` medida aqui.**

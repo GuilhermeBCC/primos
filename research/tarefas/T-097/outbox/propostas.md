@@ -4,7 +4,9 @@ tipo_documento: investigacao.proposta_trabalho
 estado_documental: em_revisao
 autoria: Guilherme Farias Lima
 criado_em: 2026-08-21
-atualizado_em: 2026-08-21
+atualizado_em: 2026-08-24
+decidido_por: saneamento-a
+decididas: 2
 ---
 
 # Propostas desta tarefa
@@ -143,3 +145,8 @@ nova sobre nenhum dos dois eixos**. Os tres blocos seguintes sao material, e nao
   o registro esta no bundle e nesta entrega para ele reverter;
 - **nenhuma tarefa sobre o eixo RAW** — `T-089` ja esta na fila (`OP-318`, `OP-198`);
 - **nao julgo nada do que propus** (`agente-cientifico.md` §9.5): quem cria e o revisor.
+
+## Decisão de saneamento-a em 2026-08-24
+
+- **recusada** 1 (medir a dispersao de `ambas - baseline` por variacao fina de `MAX_P` a `vv` constante): sem criterio de morte
+- **recusada** 2 (localizar a troca de sinal dentro de `(10^6, 2e6)` com `vv` constante em 4): sem criterio de morte

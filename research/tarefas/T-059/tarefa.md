@@ -10,7 +10,7 @@ classe: pesquisa
 prioridade: 3
 criterio_de_morte: a tarefa falha se a varredura terminar sem citacao nomeada E sem uma lista explicita das fontes consultadas com data e termo de busca — isto e, se produzir "nao achei" sem rastro do que foi procurado, que e o mesmo negativo mal fundado que fez nascer `OP-082`.
 criado_em: 2026-08-18T01:58:30.162Z
-atualizado_em: 2026-08-20T12:06:39.113Z
+atualizado_em: 2026-08-24T16:55:34.361Z
 ---
 
 # T-059 — varredura de precedencia do item 7 de C-093 (a assintotica 2ln2), com literatura externa

@@ -4,13 +4,13 @@ tipo_documento: operacao.tarefa
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tarefa_id: T-099
-estado_operacional: criada
+estado_operacional: bloqueada
 papel: agente-cientifico
 classe: pesquisa
 prioridade: 3
 criterio_de_morte: morre se as tres escalas intermediarias derem separacao de mesmo sinal que 10^6 (positiva) e a troca de sinal ficar confinada ao intervalo `(6e6, 1e7)` sem que `vv` mude nesse intervalo, porque entao a mudanca de `vv` nao e a causa
 criado_em: 2026-08-21T18:37:46.192Z
-atualizado_em: 2026-08-21T18:37:46.192Z
+atualizado_em: 2026-08-24T18:03:46.824Z
 ---
 
 # T-099 — localizar a troca de sinal da separacao entre 10^6 e 10^7

@@ -5,6 +5,8 @@ estado_documental: em_revisao
 autoria: Guilherme Farias Lima
 criado_em: 2026-08-24
 atualizado_em: 2026-08-24
+decidido_por: agente-2
+decididas: 2
 ---
 
 # Propostas desta tarefa
@@ -107,3 +109,8 @@ reportar se a saturacao mudasse de comportamento com `NW_CV = 4`. **Nao mudou** 
 sai `SATURADO-NAO-REFINADO` com `iters = 0` nas 13 corridas, com `alpha_grade` em `0.700000` ou
 `0.600000` conforme a grade, os mesmos tetos que `OP-318` registra. Registro a ausencia de achado
 para que a proxima montagem nao tenha de rerodar para descobrir isso.
+
+## Decisão de agente-2 em 2026-08-24
+
+- **criada** `T-104` — separar o residuo do detrending, ajustando tambem os coeficientes so nas 4 janelas comuns
+- **recusada** 1 (o ponto de 10^6 do criterio de morte de T-096 e T-098 nao pode falhar, porque a 10^6 a restricao a 4 janelas e um no-op): encaminhar por 'node research/ferramentas/oportunidades.js criar'

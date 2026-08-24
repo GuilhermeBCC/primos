@@ -1,0 +1,20 @@
+---
+id: research.historico.oportunidades-op-365-o-contraste-ambas-baseline-e-comparado-entre-configuracoes-c
+tipo_documento: operacao.historico_arquivo
+estado_documental: ativo
+autoria: Guilherme Farias Lima
+alvo: research/oportunidades/OP-365-o-contraste-ambas-baseline-e-comparado-entre-configuracoes-c.md
+criado_em: 2026-08-24
+atualizado_em: 2026-08-24
+---
+
+# Histórico — OP-365-o-contraste-ambas-baseline-e-comparado-entre-configuracoes-c.md
+
+Append-only. Protocolo: `research/governanca/protocolos/historico-de-arquivo.md`.
+
+## Entradas
+
+| # | data | papel | origem | tipo_mudanca | motivo | digest_depois |
+|--:|------|-------|--------|--------------|--------|---------------|
+| 1 | 2026-08-24 | sistema | RC-T-096 | criacao | achado em RC-T-096: o contraste ambas-baseline e comparado entre configuracoes cujos minimizadores estao a ate 0.1193 em theta (10^8): medir o contraste com theta casado para excluir que a mudanca do contraste seja consequencia da relocacao do minimo | d01fd74ce92e |
+| 2 | 2026-08-24 | revisor-critico | RC-T-096 | extensao | corpo preenchido por agente-2 ao abrir a oportunidade a partir da secao Explicacao rival de RC-T-096: tabela nivel x contraste, criterio de morte e busca de duplicata | b04d226498ca |

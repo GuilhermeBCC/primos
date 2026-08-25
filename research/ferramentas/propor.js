@@ -88,6 +88,7 @@ function iniciar(taskDir, meta = {}) {
     "- objetivo: uma frase falseavel",
     "- morte: a medicao que faz esta tarefa falhar   (OBRIGATORIO)",
     "- classe: pesquisa | migracao | plataforma      (OBRIGATORIO durante congelamento)",
+    "- papel: agente-cientifico | diretor | outro papel documentado (opcional)",
     "- lab: LAB-XXX                                   (opcional)",
     "- porque: o que no resultado atual pediu isto",
     "",
@@ -141,7 +142,10 @@ async function confirmar(taskDir, options = {}) {
       }
       const r = await createTask(options.root || path.join("research", "tarefas"), {
         title: p.titulo.slice(0, 120),
-        role: "agente-cientifico",
+        // OP-212: classe e papel descrevem o objeto, nao a ordem da fila. O revisor que
+        // confirma pode preservar a declaracao do executor; ausencia mantem o canal
+        // historico de agente-cientifico. Prioridade continua deliberadamente fixa abaixo.
+        role: p.papel || "agente-cientifico",
         objective: p.objetivo || p.titulo,
         instructions: [
           `Proposta pelo executor de ${meta.tarefa_id || path.basename(path.resolve(taskDir))}, confirmada por ${ator}.`,

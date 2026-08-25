@@ -462,7 +462,7 @@ test("OP-378: congelamento barra proposta de pesquisa na admissao e preserva pla
     fs.appendFileSync(path.join(td, "outbox", "propostas.md"), L([
       "", "### tarefa: pesquisa sem classe", "- morte: nao deve entrar", "",
       "### tarefa: pesquisa explicita", "- classe: pesquisa", "- morte: nao deve entrar", "",
-      "### tarefa: conserto operacional", "- classe: plataforma", "- morte: deve entrar", "",
+      "### tarefa: conserto operacional", "- classe: plataforma", "- papel: diretor", "- morte: deve entrar", "",
     ]));
 
     const r = await confirmar(td, { ator: "critico-b", executor: "agente-a", root });
@@ -470,6 +470,7 @@ test("OP-378: congelamento barra proposta de pesquisa na admissao e preserva pla
     assert.equal(r.recusadas.length, 2);
     assert.ok(r.recusadas.every((x) => /congelada por OP-378/.test(x.motivo)));
     assert.equal(readTask(root, r.criadas[0].id).state.classe, "plataforma");
+    assert.equal(readTask(root, r.criadas[0].id).state.role, "diretor");
   } finally {
     fs.rmSync(raiz, { recursive: true, force: true });
   }

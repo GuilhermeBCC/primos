@@ -1,0 +1,19 @@
+---
+id: research.historico.oportunidades-op-376-t-104-executada-duas-vezes-em-paralelo-a-lease-de-agente-3-e
+tipo_documento: operacao.historico_arquivo
+estado_documental: ativo
+autoria: Guilherme Farias Lima
+alvo: research/oportunidades/OP-376-t-104-executada-duas-vezes-em-paralelo-a-lease-de-agente-3-e.md
+criado_em: 2026-08-25
+atualizado_em: 2026-08-25
+---
+
+# Histórico — OP-376-t-104-executada-duas-vezes-em-paralelo-a-lease-de-agente-3-e.md
+
+Append-only. Protocolo: `research/governanca/protocolos/historico-de-arquivo.md`.
+
+## Entradas
+
+| # | data | papel | origem | tipo_mudanca | motivo | digest_depois |
+|--:|------|-------|--------|--------------|--------|---------------|
+| 1 | 2026-08-25 | sistema | T-104 | criacao | achado em T-104: T-104 executada duas vezes em paralelo: a lease de agente-3 expirou 01:48:25Z e a execucao seguiu ate entregar a outbox inteira, e a reexecucao de agente-2 produziu copia editada com o mesmo sha256 e saida bit-identica em 6 das 10 corridas | 946e0385f1a4 |

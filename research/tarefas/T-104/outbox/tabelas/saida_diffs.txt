@@ -1,0 +1,109 @@
+# T-104 — controles de reproducao. Cada par: primeira corrida x corrida repetida,
+# com a cadeia de 3 patches refeita do zero (copia nova, compilacao nova, binario novo).
+# 'corpo cientifico' = a saida sem o cabecalho '#' e sem qualquer linha com 'tempo'
+# (o programa imprime elapsed proprio, que nao e quantidade publicada).
+
+== baseline_1e6 ==
+   sha da copia editada: 2e8b2147608cc5f1a2be9e391cc2be96c98723e0c7f0824afae62e5b1ceb9ac8  (primeira)
+   sha da copia editada: 2e8b2147608cc5f1a2be9e391cc2be96c98723e0c7f0824afae62e5b1ceb9ac8  (repro)
+   sha do binario:       7882668a89925f32f5cf8644a9d044782e7636ae0f8c458926c85d8e0bf252e9  (primeira)
+   sha do binario:       0cd0d8af02aafc343cd7d54290fd1d13d91b29b1783c1f20fef1f5fd2259aab1  (repro)
+   diff do corpo cientifico: VAZIO — bit-identico
+   diff bruto (inclui cabecalho e linhas de tempo):
+     4c4
+     < # copia_editada            = src_b6.cpp
+     ---
+     > # copia_editada            = src_b6r.cpp
+     6,7c6,7
+     < # binario_sha256           = 7882668a89925f32f5cf8644a9d044782e7636ae0f8c458926c85d8e0bf252e9
+     < # linha_de_compilacao      = g++ -O3 -march=native -std=c++17 -o m2log_b6 src_b6.cpp -lm
+     ---
+     > # binario_sha256           = 0cd0d8af02aafc343cd7d54290fd1d13d91b29b1783c1f20fef1f5fd2259aab1
+     > # linha_de_compilacao      = g++ -O3 -march=native -std=c++17 -o m2log_b6r src_b6r.cpp -lm
+     1433c1433
+     < tempo_de_parede_s = 2.5
+     ---
+     > tempo_de_parede_s = 2.3
+
+== ambas_1e6 ==
+   sha da copia editada: c318aa710f2fe2363d1d7546aff31dc5b40ecbe5fcb0513fa6eeaaa4ac3cc687  (primeira)
+   sha da copia editada: c318aa710f2fe2363d1d7546aff31dc5b40ecbe5fcb0513fa6eeaaa4ac3cc687  (repro)
+   sha do binario:       1129dd27e474f73a3639d26b6c9f491ea70e306999bdd103e27c2bd92eb8fc7e  (primeira)
+   sha do binario:       e4c587fe8e65ad54707981ffc4789be4f4d7e401c5e9859075cb40502f8955e3  (repro)
+   diff do corpo cientifico: VAZIO — bit-identico
+   diff bruto (inclui cabecalho e linhas de tempo):
+     4c4
+     < # copia_editada            = src_a6.cpp
+     ---
+     > # copia_editada            = src_a6r.cpp
+     6,7c6,7
+     < # binario_sha256           = 1129dd27e474f73a3639d26b6c9f491ea70e306999bdd103e27c2bd92eb8fc7e
+     < # linha_de_compilacao      = g++ -O3 -march=native -std=c++17 -o m2log_a6 src_a6.cpp -lm
+     ---
+     > # binario_sha256           = e4c587fe8e65ad54707981ffc4789be4f4d7e401c5e9859075cb40502f8955e3
+     > # linha_de_compilacao      = g++ -O3 -march=native -std=c++17 -o m2log_a6r src_a6r.cpp -lm
+     1419c1419
+     < Tempo total: 1.5s
+     ---
+     > Tempo total: 1.4s
+
+== baseline_1e7 ==
+   sha da copia editada: e0e928235e0a2c3471d3adce905d0f2837d3e64e0f88c67f12c34985ce5f531e  (primeira)
+   sha da copia editada: e0e928235e0a2c3471d3adce905d0f2837d3e64e0f88c67f12c34985ce5f531e  (repro)
+   sha do binario:       4ee20223a30ef43a9d106eacbd369c2278acd5e798e9d97857b14a8e77f976c9  (primeira)
+   sha do binario:       9557cde768041bc2681fc97eb64872743ab80148b538de5b8df99d56808059f8  (repro)
+   diff do corpo cientifico: VAZIO — bit-identico
+   diff bruto (inclui cabecalho e linhas de tempo):
+     4c4
+     < # copia_editada            = src_b7.cpp
+     ---
+     > # copia_editada            = src_b7r.cpp
+     6,7c6,7
+     < # binario_sha256           = 4ee20223a30ef43a9d106eacbd369c2278acd5e798e9d97857b14a8e77f976c9
+     < # linha_de_compilacao      = g++ -O3 -march=native -std=c++17 -o m2log_b7 src_b7.cpp -lm
+     ---
+     > # binario_sha256           = 9557cde768041bc2681fc97eb64872743ab80148b538de5b8df99d56808059f8
+     > # linha_de_compilacao      = g++ -O3 -march=native -std=c++17 -o m2log_b7r src_b7r.cpp -lm
+     21c21
+     <   Tempo: 35.2s
+     ---
+     >   Tempo: 35.6s
+     1413c1413
+     < Tempo total: 36.1s
+     ---
+     > Tempo total: 36.5s
+     1415c1415
+     < tempo_de_parede_s = 36.8
+     ---
+     > tempo_de_parede_s = 37.3
+
+== ambas_1e7 ==
+   sha da copia editada: 5d5a31f84e04cd4cb75b154be3e054c35e81076488c3782abc77d6c871754bf0  (primeira)
+   sha da copia editada: 5d5a31f84e04cd4cb75b154be3e054c35e81076488c3782abc77d6c871754bf0  (repro)
+   sha do binario:       1075ed3c4b3e7766cfbae6c5b44b24068c76972426566c0ce776eba1b5775d0a  (primeira)
+   sha do binario:       676ef4ab000131abc3699afab969357ab47fbba95de299aa7bcb8ead80859109  (repro)
+   diff do corpo cientifico: VAZIO — bit-identico
+   diff bruto (inclui cabecalho e linhas de tempo):
+     4c4
+     < # copia_editada            = src_a7.cpp
+     ---
+     > # copia_editada            = src_a7r.cpp
+     6,7c6,7
+     < # binario_sha256           = 1075ed3c4b3e7766cfbae6c5b44b24068c76972426566c0ce776eba1b5775d0a
+     < # linha_de_compilacao      = g++ -O3 -march=native -std=c++17 -o m2log_a7 src_a7.cpp -lm
+     ---
+     > # binario_sha256           = 676ef4ab000131abc3699afab969357ab47fbba95de299aa7bcb8ead80859109
+     > # linha_de_compilacao      = g++ -O3 -march=native -std=c++17 -o m2log_a7r src_a7r.cpp -lm
+     21c21
+     <   Tempo: 36.8s
+     ---
+     >   Tempo: 37.0s
+     1401c1401
+     < Tempo total: 37.4s
+     ---
+     > Tempo total: 37.6s
+     1403c1403
+     < tempo_de_parede_s = 38.2
+     ---
+     > tempo_de_parede_s = 38.3
+

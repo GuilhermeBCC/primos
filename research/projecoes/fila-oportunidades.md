@@ -12,7 +12,7 @@ atualizado_em: 2026-08-24
 **Gerado por** `node research/ferramentas/oportunidades.js fila`. Não editar à mão:
 divergência entre esta projeção e os documentos é defeito da projeção.
 
-Total: 370.
+Total: 374.
 
 ## Aguardando triagem do planejador
 
@@ -253,6 +253,10 @@ Total: 370.
 | OP-369 | `defeito` | aberta | T-104 (agente-1, montador-contexto) | 2026-08-24 | [[research/oportunidades/OP-369-objetivo-de-t-104-manda-ajustar-mu-linear-sobre-as-amostras-]] |
 | OP-370 | `defeito` | aberta | T-096 | 2026-08-24 | [[research/oportunidades/OP-370-a-pergunta-de-transferencia-entre-frentes-que-revisor-integr]] |
 | OP-371 | `defeito` | aberta | T-072 / RC-T-072 achado 1 (bloqueante) | 2026-08-24 | [[research/oportunidades/OP-371-o-disparo-vivo-de-gargalo-espera-recente-e-um-lote-de-destra]] |
+| OP-372 | `defeito` | aberta | T-074 (montagem, agente-1) | 2026-08-24 | [[research/oportunidades/OP-372-t-074-exige-ajuste-em-16-primos-e-4-cegos-e-so-7-colunas-de-]] |
+| OP-373 | `defeito` | aberta | T-106 | 2026-08-24 | [[research/oportunidades/OP-373-a-escolha-de-janelarecentedias-inverte-sob-a-forma-mediana-d]] |
+| OP-374 | `defeito` | aberta | T-106 | 2026-08-24 | [[research/oportunidades/OP-374-propor-js-confirmar-aceitar-carimba-nao-selecionada-pelo-rev]] |
+| OP-375 | `defeito` | aberta | T-106 / RC-T-106 | 2026-08-24 | [[research/oportunidades/OP-375-t-106-atribui-a-falha-a-falta-de-dado-enquanto-a-grade-secun]] |
 
 ## Aceitas
 

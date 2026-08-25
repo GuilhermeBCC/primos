@@ -1,0 +1,16 @@
+# T-104 — barra de erro pela CURVATURA da bacia, nao pela largura do bracket (OP-339).
+# Ferramenta: curvatura.js de T-096 (transcrita no bundle). Uso: node curvatura.js <saida> <alpha_ref> 5.0e-4
+# Janela FIXA em alpha de 5.0e-4 (RC-T-093 Achado 1). CV = c*u^2 + b*u + a0; resolucao = sqrt(eps*CV_min/c).
+# A contagem n difere entre variantes porque a janela e fixa em alpha e a densidade da curva densa
+# e passo/200, que difere entre baseline e ambas: comportamento pedido pelo bundle, nao descuido.
+
+| corrida | alpha_refinado | n pontos | c (curvatura) | delta | RESOLUCAO (barra de erro) | bracket_final (NAO usar) |
+|---|---|---|---|---|---|---|
+| baseline 1e6 | 0.421589136822 | 799 | 27.422874707271045 | 1.6411710450998886e-16 | 2.4463603736292334e-9 | 1.110223e-16 |
+| ambas 1e6 | 0.420546241113 | 750 | 27.41655666449414 | 1.6721339734399636e-16 | 2.4696140124913534e-9 | 1.110223e-16 |
+| baseline 1e7 | 0.466648459047 | 800 | 25.10941316673868 | 1.4195097723612575e-16 | 2.377666352353627e-9 | 1.110223e-16 |
+| ambas 1e7 | 0.463540331370 | 750 | 25.37125494084966 | 1.4237465569823226e-16 | 2.3688925862959285e-9 | 1.110223e-16 |
+| baseline 1e8 | 0.462246921987 | 799 | 25.39662382741293 | 1.4346150233329524e-16 | 2.376729157492258e-9 | 1.110223e-16 |
+| ambas 1e8 | 0.463060808141 | 750 | 25.928231471666436 | 1.3956328463687923e-16 | 2.3200596097650704e-9 | 1.110223e-16 |
+| baseline 1e9 | 0.462649210549 | 800 | 25.810982112231773 | 1.4036040128251037e-16 | 2.3319543026492342e-9 | 1.110223e-16 |
+| ambas 1e9 | 0.463698927340 | 750 | 25.7767295121415 | 1.4136439787663036e-16 | 2.341834052148459e-9 | 1.110223e-16 |

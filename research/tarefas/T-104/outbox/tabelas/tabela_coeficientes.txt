@@ -1,0 +1,37 @@
+# T-104 — tabela_coeficientes.txt
+# Coeficientes de detrending desta tarefa (ajustados SO nas amostras da uniao das 4 janelas comuns,
+# [5e2, 5e6]) lado a lado com T-096:resultado §10 (ajustados sobre a faixa inteira ate MAX_P).
+# mu rodado = R2 (incremento sobre a faixa das amostras restritas). R1/R3 impressas em toda corrida.
+# Fonte de cada numero: linhas MU_R1_intacta / MU_R2_incremento / MU_R3_media_de_razoes e
+# "Log fit: S2 ~ A * ln(X) + (B)  R2=" de tabelas/saida_dd_<variante>_<escala>.txt.
+
+| corrida | amostras | na uniao | mu_R1 (=mu de T-096) | mu_R2 (RODADO) | mu_R3 | A (T-104) | A (T-096) | B (T-104) | B (T-096) | R2 (T-104) | R2 (T-096) |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| baseline 1e6 | 1130 | 1130 | 0.12853071 | 0.12826263 | 0.13900154 | 884.0233 | 884.0233 | -7464.7859 | -7464.7859 | 0.635000 | 0.635000 |
+| ambas 1e6 | 956 | 956 | 0.12853071 | 0.12833856 | 0.13950539 | 869.034 | 869.034 | -7292.9908 | -7292.9908 | 0.632488 | 0.632488 |
+| baseline 1e7 | 1162 | 1079 | 0.12569862 | 0.12606137 | 0.13726637 | 2717.2145 | 4501.4136 | -24359.722 | -41457.3163 | 0.552650 | 0.523655 |
+| ambas 1e7 | 978 | 909 | 0.12569862 | 0.12606409 | 0.13788167 | 2681.218 | 4438.9403 | -23902.1975 | -40650.6975 | 0.550220 | 0.521346 |
+| baseline 1e8 | 1180 | 886 | 0.12655748 | 0.12613622 | 0.13788732 | 2661.1909 | 26301.5938 | -23691.5787 | -261878.4494 | 0.549894 | 0.436796 |
+| ambas 1e8 | 989 | 744 | 0.12655748 | 0.12600010 | 0.13829440 | 2631.87 | 26054.8506 | -23333.2574 | -258375.9578 | 0.548332 | 0.435429 |
+| baseline 1e9 | 1188 | 751 | 0.12652340 | 0.12603971 | 0.13817276 | 2649.5747 | 166987.7708 | -23506.759 | -1788483.439 | 0.547943 | 0.376120 |
+| ambas 1e9 | 994 | 630 | 0.12652340 | 0.12603961 | 0.13844947 | 2628.0437 | 165737.4882 | -23234.7996 | -1769211.1781 | 0.546517 | 0.375183 |
+
+# Conferencia mu_R1 contra T-096 §10 (mu_R1 deve reproduzir mu_linear da faixa inteira):
+#   baseline 1e6: mu_R1=0.12853071  T-096=0.12853071  delta=2.570e-9
+#   ambas 1e6: mu_R1=0.12853071  T-096=0.12853071  delta=2.570e-9
+#   baseline 1e7: mu_R1=0.12569862  T-096=0.12569862  delta=-5.550e-10
+#   ambas 1e7: mu_R1=0.12569862  T-096=0.12569862  delta=-5.550e-10
+#   baseline 1e8: mu_R1=0.12655748  T-096=0.12655748  delta=-4.300e-9
+#   ambas 1e8: mu_R1=0.12655748  T-096=0.12655748  delta=-4.300e-9
+#   baseline 1e9: mu_R1=0.12652340  T-096=0.12652340  delta=-3.580e-10
+#   ambas 1e9: mu_R1=0.12652340  T-096=0.12652340  delta=-3.580e-10
+
+# Ground truth (papel §3): total_p impresso deve ser pi(MAX_P).
+#   baseline 1e6: total_p=78498  pi(1e6)=78498  CONFERE
+#   ambas 1e6: total_p=78498  pi(1e6)=78498  CONFERE
+#   baseline 1e7: total_p=664579  pi(1e7)=664579  CONFERE
+#   ambas 1e7: total_p=664579  pi(1e7)=664579  CONFERE
+#   baseline 1e8: total_p=5761455  pi(1e8)=5761455  CONFERE
+#   ambas 1e8: total_p=5761455  pi(1e8)=5761455  CONFERE
+#   baseline 1e9: total_p=50847534  pi(1e9)=50847534  CONFERE
+#   ambas 1e9: total_p=50847534  pi(1e9)=50847534  CONFERE

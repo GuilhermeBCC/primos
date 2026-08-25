@@ -1,0 +1,24 @@
+# T-104 — tabela_comparacao_t096.txt
+# NIVEL: alpha_refinado (linha REFINO LINEAR) nos tres eixos. theta = alpha + 0.5.
+# duplamente restrito = ESTA tarefa (CV em 4 janelas + detrending em [5e2,5e6], mu sob R2)
+# restrito            = T-096:resultado §6 (CV em 4 janelas, detrending livre)  [transcrito no bundle]
+# livre               = RC-T-096 tabela de nivel, theta - 0.5 (CV em 7 janelas, detrending livre)
+# Criterio de aceitacao 6 (RC-T-096 Achado 1): REPORTAR, NAO CONCLUIR.
+
+| escala | variante | dupl. restrito | restrito (T-096) | livre (RC-T-096) | dupl-restrito | dupl-livre |
+|---|---|---|---|---|---|---|
+| 1e6 | baseline | 0.421589136822 | 0.414918165457 | 0.414918165 | 6.6710e-3 | 6.6710e-3 |
+| 1e6 | ambas | 0.420546241113 | 0.415582044617 | 0.415582045 | 4.9642e-3 | 4.9642e-3 |
+| 1e7 | baseline | 0.466648459047 | 0.474195881933 | 0.466684837 | -7.5474e-3 | -3.6378e-5 |
+| 1e7 | ambas | 0.463540331370 | 0.471077861798 | 0.463634034 | -7.5375e-3 | -9.3703e-5 |
+| 1e8 | baseline | 0.462246921987 | 0.455760473621 | 0.336419593 | 6.4864e-3 | 1.2583e-1 |
+| 1e8 | ambas | 0.463060808141 | 0.454167687886 | 0.338253255 | 8.8931e-3 | 1.2481e-1 |
+| 1e9 | baseline | 0.462649210549 | 0.454876448575 | 0.393412647 | 7.7728e-3 | 6.9237e-2 |
+| 1e9 | ambas | 0.463698927340 | 0.456202873555 | 0.393911637 | 7.4961e-3 | 6.9787e-2 |
+
+| escala | CONTRASTE dupl.restrito | contraste restrito | contraste livre | |dupl-restrito| | multiplos de 1e-5 | criterio de morte |
+|---|---|---|---|---|---|---|
+| 1e6 | -1.042896e-3 | 6.638792e-4 | 6.638792e-4 | 1.706775e-3 | 170.68x | FORA |
+| 1e7 | -3.108128e-3 | -3.118020e-3 | -3.050803e-3 | 9.892323e-6 | 0.99x | DENTRO |
+| 1e8 | 8.138862e-4 | -1.592786e-3 | 1.833662e-3 | 2.406672e-3 | 240.67x | FORA |
+| 1e9 | 1.049717e-3 | 1.326425e-3 | 4.989895e-4 | 2.767082e-4 | 27.67x | FORA |

@@ -1,0 +1,16 @@
+# T-104 — censo de janelas (coluna n da tabela M2 impressa pelo proprio programa).
+# As 4 primeiras sao as "janelas comuns as quatro escalas": e a elas que CV foi restrito
+# (NW_CV=4, T-096) e a cuja uniao [5e2, 5e6] o detrending foi restrito (esta tarefa).
+# vv = quantas das 4 janelas de CV tem n>0. O ramo if(vv<4) descarta o alpha; vv=4 => nunca disparou.
+# "amostras" = total apos deduplicacao; "na uniao" = as que o detrending restrito de fato usa.
+
+| corrida | [500,5K] | [5K,50K] | [50K,500K] | [500K,5M] | [5M,50M] | [50M,500M] | [500M,1G] | vv (de 4) | amostras | na uniao | uniao/amostras |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| baseline 1e6 | 295 | 363 | 363 | 109 | 0 | 0 | 0 | 4 | 1130 | 1130 | 100.0% |
+| ambas 1e6 | 260 | 303 | 302 | 91 | 0 | 0 | 0 | 4 | 956 | 956 | 100.0% |
+| baseline 1e7 | 242 | 279 | 279 | 279 | 83 | 0 | 0 | 4 | 1162 | 1079 | 92.9% |
+| ambas 1e7 | 212 | 232 | 232 | 233 | 69 | 0 | 0 | 4 | 978 | 909 | 92.9% |
+| baseline 1e8 | 208 | 226 | 226 | 226 | 226 | 68 | 0 | 4 | 1180 | 886 | 75.1% |
+| ambas 1e8 | 179 | 188 | 189 | 188 | 189 | 56 | 0 | 4 | 989 | 744 | 75.2% |
+| baseline 1e9 | 180 | 190 | 190 | 191 | 190 | 190 | 57 | 4 | 1188 | 751 | 63.2% |
+| ambas 1e9 | 154 | 159 | 158 | 159 | 158 | 159 | 47 | 4 | 994 | 630 | 63.4% |

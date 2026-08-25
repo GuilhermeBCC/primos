@@ -146,7 +146,7 @@ rejeita (`falhou`) com motivo escrito — escalar ao dono deixou de ser saída (
 
 ## 9. Saída
 
-`avaliacao.revisao_critica` na `outbox/`, com: `## Contrato e execução` (o que foi
+`avaliacao.revisao_critica` em `research/revisoes/`, com: `## Contrato e execução` (o que foi
 prometido × o que foi medido, e a lacuna), `## Achados` (severidade e **menor conserto**
 por item), `## Explicação rival`, `## O que não caiu`, `## Oportunidades`.
 

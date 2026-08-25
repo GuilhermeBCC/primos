@@ -49,7 +49,7 @@ Duas respostas negativas bastam para recusar.
 - **criar tarefa sem critério de morte.** É a regra que impede o sistema de rodar para sempre
   sem concluir — a falha exata do loop legado;
 - **criar acima do teto da fila.** Fila que só cresce é indistinguível de sistema quebrado;
-- **escrever em `obsidian/`**;
+- **escrever em `legacy/`**;
 - **executar a tarefa que você criou.** Criar e executar são atores distintos, e o fluxo
   confere;
 - **recusar em silêncio.** Recusa exige motivo escrito. Item parado sem decisão trava a fila,

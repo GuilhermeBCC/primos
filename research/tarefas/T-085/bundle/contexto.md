@@ -1,619 +1,882 @@
 ---
-id: bundle:e399b0eb-d6a1-4102-bee1-abff3a160f83:contexto
+id: bundle:28b37446-b1b7-4872-b68d-721b2b692c77:contexto
 tipo_documento: operacao.manifesto_contexto
 estado_documental: final
 autoria: Guilherme Farias Lima
 gerado_por: montador-contexto
-bundle_id: bundle:e399b0eb-d6a1-4102-bee1-abff3a160f83
+bundle_id: bundle:28b37446-b1b7-4872-b68d-721b2b692c77
 ---
 
 # Contexto — T-085
 
-## legacy/brain/REGISTRY.md
-
-# 📋 RESEARCH REGISTRY — Single Source of Truth
-> **Última atualização**: 20/jul/2026 | **Claims**: 79 | **Retrações**: 13 | **Frentes**: 9 ativas
-
-> [!IMPORTANT]
-> Este é o **ÚNICO** documento de status da pesquisa. Todos os outros (ROADMAP, README, RESUMO)
-> devem REFERENCIAR este arquivo por ID de claim. **Antes de pesquisar qualquer tema, consulte aqui.**
+## research/tarefas/T-085/outbox/resultado.md
 
 ---
-
-## §1. Fronteiras de Pesquisa
-
-### F-01: Uniformidade Tensorial Vaughan
-- **Status**: ✅ MADURA — pronta para publicação
-- **Claims confirmados**: C-001, C-002, C-003
-- **Claims retratados**: C-004 (R-04)
-- **Próximos passos**: converter preprint para LaTeX final
-- **Artefatos**: `pesquisas/uniformidade_tensorial_vaughan/`
-
-### F-02: Curvas Elípticas & CM (Primos × Curvas)
-- **Status**: ✅ MADURA — preprint CM Resonance pronto + L(E,s) zeros R3
-- **Claims confirmados**: C-010–C-019 (exceto C-012, C-013 retratados), **C-106, C-107** (P-009 Claim 1 — Hecke/Eisenstein CM + engine sêxtupla), **C-108** (muro R-09 verificado — obstrução M₂-EC)
-- **Claims retratados**: C-012, C-013 (R-09, R-10) — **mecanismo agora explicado por C-108**
-- **Próximos passos**: ~~Hecke L-factorization~~ ✅ avançado (C-106 verificou Hecke/Eisenstein p/ secp256k1); escalar zeros γ>50; Schoof ℓ≥3 puro
-- **Artefatos**: `pesquisas/primos_curva_eliptica/`
-
-### F-03: Complexidade NP × Bacias CRT
-- **Status**: 🟢 EM FOCO — isomorfismo crivo↔clique + álgebra aritmética de cliques
-- **Claims confirmados**: C-020, C-021, C-074 a C-081
-- **Claims retratados**: nenhum
-- **Próximos passos**: derivar c₆ (superfícies abelianas?); compilar paper unificado Paley-Clique-Ramsey; ~~provar bound formal ω(P_p) = O(log p)~~ ⚠️ **enunciado falso por citação** (Graham–Ringrose via ω ≥ n(p)) — ver `OP-105`/`OP-106` e `research/evidencias/externas/MED-C081-omega-exato-ate-1493.md`. O alvo vivo é ω(P_p) = O(polylog p)
-- **Artefatos**: `pesquisas/complexidade_np_bacias_crt/`, `labs/ramsey_paley_clique/`
-
-### F-09: Álgebra Aritmética de Cliques em Grafos de Paley (Ramsey)
-- **Status**: 🟢 EM FOCO — fórmulas c₂ a c₅ derivadas, c₆ aberta; P-013 Hierarquia verificada, 𝒫_k completo para n≤10
-- **Claims confirmados**: C-074 a C-081, C-082, C-083, C-084, C-085, C-086, C-087, C-088, C-089, C-095, C-096, C-097, C-098, C-099
-- **Claims retratados**: nenhum
-- **Próximos passos**: derivar c₆ via formas modulares peso 3; compilar preprint unificado Paley-Clique-Ramsey + FWL; investigar se pipeline c_k→Ramsey melhora bounds; prova formal da completude 𝒫₂ para n≤ 8
-- **Artefatos**: `labs_archive/ramsey_paley_clique/`, `labs_archive/ramsey_isomorfismo_5v/`, `propostas_arquivadas/P-011_isomorfismo_fractal_wl_hash_perfeito/`, `propostas_arquivadas/P-013_hierarquia_algebrica_completude_Pk/`
-
-### F-04: Ponte Matemática ↔ Ciência da Computação
-- **Status**: 🔒 **RESOLVIDA POR TEOREMA (2026-07-20)** — o gap formal **não** é contingente: C-109 (no-go de Parseval) prova que a rota de variância sobre resíduos **contém** RH ∧ GRH. A ponte entrega equidistribuição entre spokes (sabor GRH) e nunca toca $\Delta(x)$
-- **Claims confirmados**: C-030, C-031, C-032, C-033, **C-109** (teorema R4), **C-110** (CUN Forte refutada), **C-111** (redução condicional $x^{2/3}$)
-- **Claims retratados**: C-034 (R-08)
-- **Próximos passos**: nenhum na rota de variância (fechada por C-109). Sobrevive como **mapa de obstruções** → paper 10
-- **Artefatos**: `pesquisas/ponte_mat_cs/`
-
-### F-05: Teoria RH (Framework Condicional)
-- **Status**: 🟢 EM FOCO — 6 equivalências validadas
-- **Claims confirmados**: C-040 a C-045
-- **Claims retratados**: C-046 (R-03)
-- **Próximos passos**: preprint LaTeX do framework condicional
-- **Artefatos**: `pesquisas/teoria_rh/`
-
-### F-06: Primos Gaps / Bacias Compostas
-- **Status**: ✅ MADURA
-- **Claims confirmados**: C-050, C-051
-- **Próximos passos**: integrar com pair correlation S₂(d)
-- **Artefatos**: `pesquisas/primos_gaps/`
-
-### F-07: ECDLP / Bitcoin Puzzle / Motor V58
-- **Status**: ✅ MADURA — Puzzle 66 resolvido, pesquisa de padrões encerrada (25 exp)
-- **Claims confirmados**: C-060, C-061, C-062, C-063, C-064, C-065, C-066, C-067
-- **Claims retratados**: nenhum
-- **Próximos passos**: V58 → cluster distribuído Puzzle 135; preprint Abel discreta
-- **Artefatos**: `propostas_arquivadas/P-003_investigacao_ecdlp_orbita/`, `propostas_arquivadas/P-004_motor_v58_estado_atual/`
-
-### F-08: Extensão Estrutural Kummer-Espectral (Generalização Artigos 1+2)
-- **Status**: 🟢 EM FOCO — inclui estruturação espectral da coprimalidade (P-005, enactada 16/jul)
-- **Claims confirmados**: C-072, C-073, **C-090** (verificação), **C-091** (constante exata), C-100, C-101, C-105 (P-005)
-- **Claims 🟡 sub-R3 (auditoria P-012)**: C-092 (não-falseável → R1), C-093 (itens 1–4 = Kummer/Legendre conhecidos), C-094 (fit empírico → R2) — pendentes de reescrita/atribuição; não promover sem forma fechada
-- **Próximos passos**: prova formal da truncagem N→∞ (P-005, Preprint 1 §3.1) + verificação exaustiva de originalidade do espectro de coprimalidade (§17); prova formal da multiplicatividade em Z[i]; derivar constante de ruído exata para C(mn,n); investigar taxa de decaimento exata em D≥3
-- **Artefatos**: `propostas_arquivadas/P-005_estruturacao_espectral_coprimalidade/`, `propostas_arquivadas/P-006_generalizacao_espectral_gauss/`, `propostas/P-007_ruido_multinomial_linear/`, `propostas_arquivadas/P-008_densidade_nula_multidimensional/`, `labs_archive/relacao_primo_quadrado_avancado/`, `propostas_arquivadas/P-012_kummer_carries_fatoracao_bipartida/`
-
-### O-01: Geração de Primos / Atkin CRT
-- **Status**: 🟡 ATIVA — claims formais de representação, sem claim de performance
-- **Claims confirmados**: C-068, C-069, C-070, C-071
-- **Claims retratados**: nenhum
-- **Próximos passos**: gerar `qpair64` agregadamente ou encontrar projeção menor exata
-- **Artefatos**: `objetivos/obj_1_geracao_primos/`
-
+id: RES-T-085
+tipo_documento: investigacao.resultado
+estado_documental: em_revisao
+autoria: Guilherme Farias Lima
+tarefa_id: T-085
+papel: agente-cientifico
+ator: agente-2
+estado_execucao: passou
+motivo_estado: nenhuma das tres clausulas do criterio de morte disparou; a medicao pre-registrada rodou ate o fim e devolveu veredito
+nivel_rigor: R2
+criado_em: 2026-08-20
+atualizado_em: 2026-08-20
 ---
 
-## §2. Registro de Claims
+# T-085 — resultado
 
-### Fronteira F-01: Uniformidade Tensorial
+## 0. Saída, em uma linha
 
-| ID | Claim | Status | Evidência | Data |
-|----|-------|:------:|-----------|------|
-| C-001 | R_k → 2 no regime subcrítico (N < √P_k#) | ✅ | `prova_quarto_momento_2026-05-14.md` | 14/mai |
-| C-002 | OFF_k = 0 para todo k=2..9 testado | ✅ | Programas CRT decorrelação | 14/mai |
-| C-003 | Cadeia CRT→Gaussiano→Exp→C_k~k·log(k) | ✅ | R_k=1.9958 (gap 0.4% em k=8) | 14/mai |
-| C-004 | ~~C_k = O(k) (bound linear forte)~~ | ❌ R-04 | Red team: β=1.38, depois k log k | mai |
+**Estado de execução: `passou`. Nenhuma das três cláusulas do critério de morte disparou. A
+lista de `## Arquivos Técnicos` (`:64-68`) não é proveniência íntegra nem bibliografia: ela é
+mista, e a mistura tem uma fronteira medida — `:65` e `:66` carregam par escala × quantidade
+dentro do próprio documento, `:67` só carrega número se você sair do documento, e `:68`
+(`hecke_ap.js`) não carrega número atribuível sob nenhuma das duas leituras de escopo.**
 
-### Fronteira F-02: Curvas Elípticas & CM
+O instrumento é `outbox/codigo/medicao.js`, a saída integral é
+`outbox/tabelas/saida_medicao.txt`, e todo número abaixo é contagem de ocorrência ou `sha256`
+— nenhum é grandeza estatística candidata (§7 da saída).
 
-| ID | Claim | Status | Evidência | Data |
-|----|-------|:------:|-----------|------|
-| C-010 | Lei do Ressonador: (-D/q)=+1 → excesso 1.80 | ✅ | 664K primos, 0 falhas | 14/mai |
-| C-011 | K_crit(R)=4, K_crit(N)=3, Δ=1 universal | ✅ | `np_cm_transition.cpp`, 46 primos | 15/mai |
-| C-012 | ~~Σa_p/√p é soma correta para M₂ EC~~ | ❌ R-09 | 3 somas comparadas em C++ (10⁸); variância trivial O(X/ln X), não sinal GRH | 16/mai |
-| C-013 | θ_EC(Σa_p/√p, detrend linear) = 0.894 | ⚠️ | Drift residual é logarítmico | 14/mai |
-| C-014 | Schoof puro O(log⁵p) sem fallback (CM + genéricas) | ✅ | 15.390/15.390, 3 curvas, p≤50K | 13→21/mai |
-| C-015 | Sato-Tate: genéricas → semicírculo perfeito | ✅ | `deep_generic.js`, p~10¹⁰ | 13/mai |
-| C-016 | Motor CM O(log³p): Cornacchia + Legendre mod 3 | ✅ | 14.351/14.351 testes, 0 falhas, 700× speedup | 21/mai |
-| C-017 | 33/33 zeros L(E,s) secp256k1 vs LMFDB (GRH γ≈19.7) | ✅ | `zeros_LE_v11.cpp`, N=21168, ε=+1, erro<6e-3 | 21/mai |
-| C-018 | Sato-Tate CM d=-3: arco-seno 1/(π√(1-x²)), NÃO uniforme | ✅ | 664K primos, match 3 casas decimais | 21/mai |
-| C-019 | Schoof 256-bit secp256k1: 26/26 resíduos CRT vs ordem publicada | ✅ | `schoof_bigint.py`, ℓ=2..97, ~6h Python puro | 22/mai |
-| C-106 | Assinatura CM de Hecke/Eisenstein para y²=x³+7 (secp256k1, d=−3, Z[ω]): p≡2 mod 3 ⟹ a_p=0; p≡1 mod 3 (split) ⟹ 4p−a_p²=3b², com a_p=−2Re(π̄·χ₆(4D)) e primário π≡2 mod 3. Má redução: {2,3,7} | ✅ | Contagem direta p≤3000: inertes **221/221**, split **206/206**, 0 violações (verif. independente). Teorema clássico (Deuring; Ireland–Rosen cap.18) — reivindicação é só a **verificação computacional** p/ secp256k1. *ID reatribuído: proposta pedia C-075 (ocupado por c₅ Paley)* | 16/jul |
-| C-107 | Engine algébrica do resíduo sêxtuplo: computa a_p via Z[ω] sem contagem de pontos | ✅ | Motor por trás de C-106; correção herdada da verificação de C-106. Medido: 455M primos em 389s (~60×). ⚠️ **figura de speedup pendente de protocolo §20** (ambiente/flags/baseline). Habilita M₂ >10¹² e Sato-Tate CM em escala | 16/jul |
-| C-108 | **Muro R-09 (obstrução, resultado negativo):** o estimador $S(X)=\sum_{p\le X}a_p/\sqrt p$ para M₂ de $L(E,s)$ mede a **variância trivial diagonal** $\sum a_p^2/p\sim X/\ln X$ (Sato-Tate), que é **invariante à ordem**; logo $\|S(X)\|\sim\sqrt{X/\ln X}$ força $\theta\to0.5^-$ (medido ≈0.44) **com ou sem GRH**. O termômetro M₂ **não transfere** de ζ para $L(E,s)$ sem subtrair o termo diagonal | ✅ | `labs/curvas_elipticas_schoof/verify_r09_wall_resultado.md`: $E(X)=\sum a_p^2/p \to \pi(X)$ — média de $a_p^2/p \to 1$, o 2º momento de Sato-Tate: medido $0.9415 \to 0.9976$ em 9 escalas até $X=10^6$ (78.495 primos). A razão $E/(X/\ln X)$ **não** é constante (1.084 → 1.107 em $5\cdot10^4$ → 1.082 em $10^6$): a estabilidade aparente em $[2\cdot10^3, 2\cdot10^4]$ é cancelamento de dois drifts opostos, com $\pi(X)/(X/\ln X)$ caindo de 1.1515 a 1.0845. Invariância à ordem confirmada por shuffle (§27). Verificado (não suposto por analogia) a pedido do Guilherme. **Encerra P-009 Claim 2** (pedia "C-076", ID ocupado) como obstrução citável — ⛔ **NÃO é evidência de GRH**. Explica R-09/R-10. Base da §3.1 do paper 10 | 20/jul |
+## 1. Hipótese pré-registrada
 
-### Fronteira F-03: NP × Bacias CRT
+- **Hipótese:** se a lista de `:64-68` for proveniência, então cada um dos quatro nomes terá,
+  no documento, ao menos um número atribuível pelo cruzamento escala × quantidade, porque uma
+  lista de proveniência aponta para quem *produziu* os números que o documento exibe; se for
+  bibliografia, a atribuição estará ausente e a lista se sustentará só por parentesco temático.
+- **Predição:** ao rodar o cruzamento nome × número linha a linha sobre a cópia autoritativa,
+  espera-se um resultado *não* uniforme entre os quatro — foi o que `T-084` §7.3 deixou aberto.
+- **Critério de sucesso:** apoiada se a medição classificar os quatro itens sem empate, com a
+  regra de atribuição declarada antes de olhar o resultado.
+- **Critério de morte:** o pré-registrado em `bundle/tarefa.md`, três cláusulas, aplicadas na
+  seção 3 abaixo.
+- **Rigor pretendido:** R2.
 
-| ID | Claim | Status | Evidência | Data |
-|----|-------|:------:|-----------|------|
-| C-020 | Transição NP×CM: Lei Ressonador governa SAT→UNSAT | ✅ | 3 frentes unificadas | 15/mai |
-| C-021 | Isomorfismo Crivo-Primos ↔ Crivo-Cliques: mesmo problema, curvatura k(k-1)/((k-2)(k-3)) | ✅ | 4 pilares (espectral, roda, curvatura, Ihara PNT), 8 Paley Ramanujan | 19/mai |
+## 2. Aceite (papel §1) e verificação de âncoras (papel §3)
 
-### Fronteira F-09: Álgebra Aritmética de Cliques (Paley-Ramsey)
+Aceitei. O digest confere: `sha256` da cópia autoritativa recomputado nesta execução dá
+`26ed0e49ac92aa1729288bbd3170e08abdc93c188f5ec87a511ca18715a4d2ae`, 3.038 B, igual ao que
+`bundle/prova-contexto.md` registra para a entidade `PSQ-RESULTADOS-M2-EC-2026-05-16`. A cópia
+de `labs/` dá `18b482a770cd46e2437b86bd7e0e29bc404da3ba1dac13847fd92bc4c7a54797`, 3.007 B —
+esse valor foi recomputado por mim, e **não** herdado do briefing, porque a cópia de `labs/`
+não tem entidade em `propriedade.md`.
 
-| ID | Claim | Status | Evidência | Data |
-|----|-------|:------:|-----------|------|
-| C-074 | Fórmula fechada c₄(P_p) via Somas de Jacobi: polinomial em (p, u) onde p=a²+b² | ✅ | Evans+1981 reproduzido, `c5_frobenius_verify.js`, 147 primos | 23/mai |
-| C-075 | Fórmula fechada c₅(P_p) via Frobenius de curvas de Legendre: c₅=p(p-1)/40·c₃(Γ), T₅=Σχ(x)·aₓ² | ✅ | `c5_final_verify.js`, **147/147 primos** (p≤1997), concordância inteira exata | 24/mai |
-| C-076 | Algoritmo O(p^1.88) polinomial (condicional) para ω(P_p): BacktrackGreedy com budget B=⌈log₂p⌉ | ✅ | 95 primos (p≤1201), verificado exato vs BK para 49 primos (p≤569) | 24/mai |
-| C-077 | Poda de Decaimento Cinético: 80% redução vs BBMC clássico (21 vs 112 steps em P₁₇) | ✅ | `bbmc_decaimento.cpp`, P₁₇ como benchmark | 19/mai |
-| C-078 | 7 padrões universais na transição Paley→K_m: P1(1 swap quebra ω)..P7(ω₀∝ln(p)) | ✅ | `pattern_search.js`, 5 primos (P₁₃..P₄₁) | 22/mai |
-| C-079 | Lei dimensional: amplificação R_k = 2^{k(k-2)/2} (expoente quadrático em k) | ✅ | `dimensional_law.js`, k=2..6, P₅ resolvido R₃→2√2 (78 primos, erro<0.2%) | 22/mai |
-| C-080 | Fórmula de atualização incremental: C(G±e) = C(G) ± t²·C(G[N(u)∩N(v)]), O(p³)/swap | ✅ | `clique_poly_update.js`, 10 swaps verificados, 749× vs brute force em P₇₃ | 22/mai |
-| C-081 | Conjectura polilogarítmica empírica: ω₀/ln(p) ≈ 1.17 para 95 primos (p≤1201) | ✅ | `complexity_analysis.js`, consistente com ω=O(log p). ⚠️ **NÚMERO NÃO REGENERA — retratação pendente de rito por `OP-105`.** O script citado usa 8 primos e mede tempo de swap, não a razão. O 1.17 vem da tabela P7 de `pattern_search.js` (evidência de C-078), que **executada** imprime ω₀/ln(p) para **5** primos (13,17,29,37,41): a linha de p=13 vale **1.170** e a média das 5 vale **1.1741** — as duas leituras caem na mesma tabela de 5 primos, reescrita aqui como se fosse de 95. Medição exata sobre a amostra declarada: média **1.5512**, faixa [1.0589; 1.9263], deriva **1.4123 → 1.6872** entre as metades (corte em p=569, a fronteira da verificação exata de C-076), e **ω(P₁₂₀₁)=13** (não ~8.3). O rótulo *consistente com ω=O(log p)* é **falso por citação**: ω(P_p) ≥ n(p) (segmento inicial é clique, 0 violações em 116 primos) e Graham–Ringrose (1990) dá n(p)=Ω(log p·log log log p) para infinitos p ⟹ ω/log p ilimitado. Essa cota é o **estado da arte publicado** para cliques de Paley, não achado do projeto. Sobrevive intacta a conjectura ω = O(polylog p). Fonte: `research/evidencias/externas/MED-C081-omega-exato-ate-1493.md`; regenerável em 2.2s por `research/evidencias/omega-paley-exato.c` | 24/mai |
-| C-082 | Identidade da Variância de Extensão Multiescala: excess_k = M_k/(M_k-1)·(1+C_V(M_{k+1})²) - |Cand_k|/(M_k-1)(ω-k-2) | ✅ | `src/e2e_excess_multiscale.js`, erro absoluto < 1e-15 para 5 primos em todas as escalas | 30/mai |
-| C-083 | Conjectura de Repulsão de Cliques: C_V(M_1)² ≤ C·ω(P_p), limitando o excesso | ✅ | `docs/CONJECTURA_REPULSAO_FORMAL.md` | 30/mai |
-| C-084 | Cancelamento de Fase Aleatória (RPC) em somas de Legendre para termos cruzados (U₁≠U₂) | ✅ | `docs/ANALISE_TEORICA_SOMA_M1.md` | 30/mai |
-| C-085 | Varredura empírica de excesso corrigida até p=2381 (excess_0 ≈ 1.15, fit excess_0 ≈ 0.53 + 0.09ω) | ✅ | `src/e2d_excess_huge_primes.js`, BK com poda corrigida | 30/mai |
-| C-086 | SAT + FWL para R(3,10): busca esgotada com 500k iterações com quebra de simetria row-lex e 1-WL | ✅ | `src/r3_10_sat_fwl.py` | 30/mai |
-| C-087 | Geração Construtiva de Grafos Não-Isomorfínicos via Havel-Hakimi (N=5, 34 órbitas em 34 passos) | ✅ | `generate_constructive.py` | 30/mai |
-| C-088 | Invariante Local e Hash Perfeito por Primos (M ≤ 8, colisão zero para 12.346 classes) | ✅ | `perfect_hash.py`, `perfect_hash_m8.py` | 30/mai |
-| C-089 | Weisfeiler-Lehman Fractal (FWL) com Egonet M=8 resolve isomorfismo para M=9 em T=3 passos | ✅ | `fractal_wl_m8.py` | 30/mai |
-| C-095 | Completude de 𝒫₂ para n≤8: verificação exaustiva de 12.346 grafos, 76.208.835 pares, colisões=0 (OEIS A000088 ✓) | ✅ | `proof_phase1_n8.py`, `proof_phase1_exhaustive.py`, `TEOREMA_COMPLETUDE.md` §3 | 30/mai |
-| C-096 | FWL supera barreira 1-WL: distingue Rook L₂(4) de Shrikhande SRG(16,6,2,2) com egonet-5 e egonet-8 | ✅ | `test_srg.py`, `TEOREMA_COMPLETUDE.md` §8 | 30/mai |
-| C-097 | Equivalência algébrica 𝒫_k ≡ f(A, A²,…, Aᵏ) + barreira espectral irremovível para SRGs cospectrais | ✅ | `algebraic_hierarchy.py`, `TEOREMA_COMPLETUDE.md` §6,§8 | 30/mai |
-| C-098 | 𝒫₃ completo para n≤10: 12.005.168 grafos (OEIS A000088 ✓), colisões=0, 2.56h | ✅ | `find_cubic_threshold.py`, `verify_fast.py`, `TEOREMA_COMPLETUDE.md` §7 | 30/mai |
-| C-099 | Limiar n*₃=11: 𝒫₃ falha em 16 pares cospectrais (todos resolvidos por 𝒫₄); 1.018.997.864 grafos verificados em 84min | ✅ | geng + `verify_fast.py` (C nativo), `TEOREMA_COMPLETUDE.md` §7 | 30/mai |
+Este programa não computa aritmética: ele lê texto. Por isso a verificação de §3 do papel não
+podia ser π(10⁶) = 78498 — o análogo exato é conferir que os bytes lidos são os bytes
+declarados e que as linhas que o objetivo nomeia por número são de fato aquelas. As seis
+âncoras de linha conferem (`:64` é o cabeçalho, `:65-68` são os quatro itens na ordem
+esperada, `labs:63` é o cabeçalho deslocado em 1). O script aborta com exit 1 se qualquer uma
+falhar, antes de imprimir qualquer resultado.
 
-### Fronteira F-04: Ponte Mat ↔ CS (Gap de Circularidade)
+**Não remedi** o crivo de `T-056` nem o cruzamento linha × programa de `T-084`, como o
+briefing instrui.
 
-| ID | Claim | Status | Evidência | Data |
-|----|-------|:------:|-----------|------|
-| C-030 | Simpson Paradox: faixa [0,10M] infla dispersão | ✅ | `test_simpson.exe` revalidado 16/mai | 15/mai |
-| C-031 | Sub-Poisson a X fixo (>10M) para todo H até 500K | ✅ | `moeda.exe`, 3 faixas | 15/mai |
-| C-032 | Dispersão decresce monotonicamente com H | ✅ | `dispersao_v2.cpp` (drift corrigido) | 16/mai |
-| C-033 | Pair correlation S₂(d): cancelamento par/ímpar 99.8% | ✅ | `conexao_teorica.cpp` | 15/mai |
-| C-034 | ~~disp_min = 1-6/π² = 0.3921~~ | ❌ R-08 | Drift ln(x) + confirmation bias | 15→16/mai |
-| C-109 | **Teorema — No-Go de Parseval (R4; ⚠️ resultado CONHECIDO — ver evidência).** Para $q$ fixo e $V_q(x)=\sum^*_a\|\psi(x;q,a)-x/\varphi(q)\|^2$ vale a identidade **exata** $V_q=\frac{(\Delta-\delta_q)^2}{\varphi(q)}+\frac{1}{\varphi(q)}\sum_{\chi\ne\chi_0}\|\psi(x,\chi)\|^2$. Logo $V_q\ll x\log^Bx \iff$ **RH ∧ GRH(mod q)** — estritamente mais forte que RH. Como a base resíduos↔caracteres é **unitária**, nenhuma reorganização primorial/CRT reduz $V_q$: $\sigma_{\text{eff}}(\text{PRIM})=\sigma_{\text{eff}}(\text{GEN})$ é **forçado**, não coincidência | ✅ | Prova completa: `artigos/10_rh_primorial_obstructions/theorem1_proof.md` (Plancherel em $(\mathbb Z/q\mathbb Z)^*$; Cor. 1 von Koch, Cor. 2 equivalência, Cor. 3 unitariedade). Validação `exp04_parseval_identity.js`: erro relativo <1e-9 em $q=30/210/2310$; a fração de $V_q$ no termo $\chi_0$ (único que vê RH) **colapsa** 6.98%→0.325%→**0.016%** — é GRH disfarçada. ⚠️ **REBAIXADO no mesmo dia por varredura de literatura** (`artigos/10_.../literatura_17.md`): o objeto é a **variância de Hooley**, e tanto a identidade quanto a consequência são **publicadas** — Fiorilli–Martin, *Disproving Hooley's Conjecture* (arXiv 2008.05837) enunciam a mesma identidade como *"Parseval's identity"* (p. 2) e provam "upper bound ⟹ GRH" como **passo de rotina do §2**, observando que funciona bem para módulo fixo. Logo **C-109 NÃO é contribuição original**: vale como **verificação/reconstrução independente** (prova completa + validação numérica) e como diagnóstico interno que fecha a rota primorial. Sabe-se ainda mais: F–M Thm 1.2 dá, incondicionalmente, $G(x;q)=\Omega(x(\log_3x)^2)$ para todo $q$ fixo | 20/jul |
-| C-110 | **CUN Forte é FALSA** (resultado negativo): a hipótese $\hat V(k,x)\le(k\ln k)^2/\varphi(q)$ — necessária para o expoente $1/2$ exato via CUN — é refutada numericamente, com o gap **crescendo** em $k$ | ✅ | Red team do próprio autor (P-014 §3): $k$=5: 1546 vs 64.8 (24×); $k$=6: 30300 vs 115.6 (262×); $k$=7: 722013 vs 185.5 (**3892×**). Refutação limpa (ordens de magnitude, não marginal). Consequência: a rota CUN simples **não** alcança $1/2$ | 20/jul |
-| C-111 | **Redução condicional BTT (R3, condicional).** Sob CUN ($\hat V\le k\ln k$) e C-003 ($C_k\le k\ln k$), para $q=P_k\#$ e $x\ge q^2$: $\max_{\chi\ne\chi_0}\|\psi(x,\chi)\|\le k\ln k\sqrt{\varphi(q)\,x}$; em particular $q\le x^{1/3}\Rightarrow \max\|\psi\|\le k\ln k\cdot x^{2/3}$ | ✅ | Prova formal correta **sob as hipóteses** (P-014 §3–4). ⚠️ **Enunciado corrigido na enação:** a Tese original omitia o fator $\sqrt{\varphi(q)}$ (o que lhe daria força de GRH); o fator consta da própria prova e do §4 da proposta. **Escopo honesto:** CUN verificada in-regime ($x\ge q^2$) só para $k\le5$; $R(k)$ cresce 0.045→0.80 (margem evaporando), assintótico **em aberto**. Melhor que trivial $O(x)$, mais fraco que GRH. ⚠️ Por **C-109** a hipótese CUN carrega peso de GRH — **não é rota não-circular para RH** | 20/jul |
+## 3. As três cláusulas do critério de morte
 
-### Fronteira F-05: Teoria RH
+### 3.1 Cláusula 3 — os dois gatilhos seguem citados em `:64-68`? Sim; não dispara
 
-| ID | Claim | Status | Evidência | Data |
-|----|-------|:------:|-----------|------|
-| C-040 | θ_Riemann(ψ-x) ≈ 0.503 (M₂, 5 décadas) | ✅ | `termometro_m2.cpp` | mai |
-| C-041 | Nicolas: 0 violações em 50.8M primos | ✅ | `frente_a_nicolas.cpp` | mai |
-| C-042 | 100K zeros Odlyzko reconstrução espectral | ✅ | `formula_650_zeros.cpp` | mai |
-| C-043 | R_crivo = -0.034 (assinatura GUE) | ✅ | `auditoria_r_crivo.cpp` | mai |
-| C-044 | 4 Leis Termodinâmicas Primorial | ✅ | Framework completo; **4ª lei corrigida H·T~(ln ln X)²** (era ³) — retratação parcial R-12 | mai |
-| C-045 | 6 equivalências RH validadas sem violações | ✅ | Compilação de testes | mai |
-| C-046 | ~~CLT → |π-li| bounded → RH~~ | ❌ R-03 | π-li dominado por zeros | mai |
+`hecke_ap.js` está em `:68` e `m2_ec_detrended.cpp` em `:67`, medido por `includes` sobre o
+bloco `LA[63..67]`. **Não dispara.**
 
-### Fronteira F-06: Primos Gaps
+### 3.2 Cláusula 2 — o documento declara que a lista é bibliográfica? Não; não dispara
 
-| ID | Claim | Status | Evidência | Data |
-|----|-------|:------:|-----------|------|
-| C-050 | Bacias compostas seguem Poisson × S₂ | ✅ | Artigo 799 linhas | mai |
-| C-051 | Σ²(L) linear (não log) → não-GUE | ✅ | Refuta GUE para gaps | mai |
+Testada em duas etapas, e a segunda existe porque a primeira dá falso positivo.
 
-### Fronteira F-07: ECDLP / Bitcoin Puzzle
+A varredura **ampla** (nove padrões do campo semântico bibliográfico, sobre o documento
+inteiro) devolve **1** candidato: `:65`, pelo padrão `/refer[eê]ncia/i`, casando com
+"resultado de referência". O teste **estrito** o descarta, por duas condições medidas
+independentemente: a ocorrência está dentro da locução de produção `resultado de referência`
+(que predica o *resultado de um programa*, não a natureza da lista), e a linha não predica a
+lista nem a seção.
 
-| ID | Claim | Status | Evidência | Data |
-|----|-------|:------:|-----------|------|
-| C-060 | Equação de Abel discreta: λ_{k+1} = -λ_k + c_k (reformulação original ECDLP no espaço de slopes) | ✅ | `n1_ck_vs_bits.py`, `n5_padic.py`, 3+ curvas, erro=0 | 24/mai |
-| C-061 | Mapa ECDLP é simplético: det(J) = 1 (demonstração algébrica) | ✅ | `n3_jacobian.py`, prova fechada det=1 | 24/mai |
-| C-062 | Motor SEA CM-Elkies: 3000× speedup para j=0, secp256k1 em 7.18s Python | ✅ | `schoof_256.py`, t=432420386565659656852420866390673177327 | 22/mai |
-| C-063 | 10 barreiras definitivas contra atalho ECDLP em secp256k1 (25 exp) | ✅ | 15 scripts Python, 3+ curvas por barreira | 24/mai |
-| C-064 | Segurança secp256k1 verificada: n primo, t≠0,1, emb.deg≈n, Lyap>0 | ✅ | `n6_prime_structure.py`, `n9_spectral.py` | 24/mai |
-| C-065 | Bitcoin Puzzle 66 resolvido: k=0x2832ED74F2B5E35EE, 96min, 89M j/s | ✅ | `v58_kangaroo_glv.cu`, k×G==Q verificado | 22/mai |
-| C-066 | Arquitetura V58: Kangaroo+GLV+BatchInv K=8+DP+NegMap (6 técnicas integradas) | ✅ | 789 linhas CUDA, 5 bugs críticos V30→V58 | 22/mai |
-| C-067 | Viabilidade Puzzle 135: O(√n) ótimal, ~56 anos/GPU, ~600 GPUs×1mês | ✅ | Análise quantitativa + P-003 prova otimalidade | 24/mai |
+Sobrevivem ao estrito: **0**. **Não dispara.**
 
-### Objetivo O-01: Geração de Primos / Atkin CRT
+Registro o candidato descartado com o motivo em vez de calá-lo, porque um leitor que rodasse
+só a varredura ampla veria a cláusula disparar. A varredura de produção, pelo contraste,
+devolve **4** ocorrências (`:64` "Arquivos Técnicos", `:65` "resultado de referência", `:66`
+"experimento com", `:67` "versão com"), todas dentro do próprio bloco da lista.
 
-| ID | Claim | Status | Evidência | Data |
-|----|-------|:------:|-----------|------|
-| C-068 | `qpair64 = paridade(x² mod 64, y² mod 64)` dobra linearmente para o `lane_mask` das formas de Atkin | ✅ | `validar_atkin_crt_claims_qpair64_r3_v1.py`, mismatches=0 | 26/mai |
-| C-069 | Em `x=x0+kL`, formas 2/3 não comprimem por família de `k` em bandas `B < 3L²` | ✅ | prova por diferença quadrática + validação L=960/6720 | 26/mai |
-| C-070 | `qpair64 -> lane_mask` restrito a resíduos quadráticos tem posto 65 para formas 2+3 e 79 para formas 1+2+3 | ✅ | `validar_atkin_crt_qpair64_rank_kernel_v1.py`, rank/kernel exatos | 26/mai |
-| C-071 | Com as regras base-12 reais do Atkin, formas 2+3 observadas ocupam só 32 lanes (`n≡3 mod 4`) | ✅ | `validar_atkin_crt_qpair64_base65_observada_v1.py`, ranks 32 em 10⁵–10⁷ | 26/mai |
+Refiz esta verificação por conta própria, como o briefing manda; não a herdei da montagem.
 
-### Fronteira F-08: Extensão Estrutural Kummer-Espectral
+### 3.3 Cláusula 1 — os quatro têm número atribuível no documento? Não; não dispara
 
-| ID | Claim | Status | Evidência | Data |
-|----|-------|:------:|-----------|------|
-| C-072 | Produto de Euler espectral generaliza para Z[i]: C_spec^{Z[i]} ≈ 0.726241 via ramificação/inércia/decomposição | ✅ | `23_espectral_gauss.py`, 3 escalas (M=500,1000,2000), erro<0.002 | 26/mai |
-| C-073 | Densidade squarefree de trinomiais (D=3) converge a zero de forma sub-exponencial rápida $O(N^{-1.44})$: $41.6\% \to 1.53\%$ em 12 escalas monotônicas | ✅ | `25_densidade_nula_3d.py`, 302.621 elementos em N=120 | 26/mai |
-| C-090 | Ressonâncias de Riemann na FFT do resíduo de crivo squarefree normalizado $x^{-1/4}$ | ✅ | `generate_plots.py`. **Tipo: verificação numérica** (freq. γ/2 preditas a priori pela estrutura ζ(s)/ζ(2s) = fórmula de Weil), **não teorema novo**. Risco de artefato baixo (freq. não-ajustadas). Promovido a R3 como verificação (auditoria P-012) | 30/mai |
-| C-091 | Fatoração Bipartida do Coeficiente Binomial Central $\binom{2n}{n} = A_n B_n$; ruído exato $C = \tfrac12+\eta(\tfrac12) = (1-\sqrt2)\zeta(\tfrac12) = 1.1048986$ | ✅ | `06_central_binomial_factorization.py`. Constante **exata (analítica)**. ⚠️ Numérica $\ln A_n/\sqrt{2n}\approx 1.14$ (n≤3M) converge **devagar** — extrapolação 1/ln bracketa 1.1049 (lab `p007_lei_parabolica_r3`); confirmação numérica só a ~4%. Reconciliado com P-007 (mesma quantidade) | 30/mai |
-| C-092 | Limites Super-Chebyshev baseados no bloco suave squarefree $B_n$ com menor variância | 🟡 | `08_super_chebyshev_bounds.py`. **Auditoria P-012:** enunciado **não-falseável** ("mais estável", "menor variância" sem métrica) — reescrever com desigualdade/métrica precisa **ou rebaixar a R1** | 30/mai |
-| C-093 | Sete Teoremas Analíticos de Carries e Valorações de Kummer mod $p^2$ no Pascal | 🟡 | `16_kummer_cumulative_valuation.py`. **Auditoria P-012 (atribuição):** itens 1–2 = **Teorema de Kummer (1852)**, 3–4 = Legendre [conhecidos]; só 5–7 candidatos a originalidade real (ex.: 7 ~ 2·ln2·π(n)). Citar `[Teorema conhecido]` no preprint | 30/mai |
-| C-094 | Teorema da Densidade Nula de Binomiais Squarefree decaindo como $O(N^{-0.415})$ | 🟡 | `19_squarefree_binomial_density.py`. **Auditoria P-012:** expoente $-0.415$ é **fit empírico sem forma fechada** → "lei de potência empírica **R2**", não "Teorema Provado". Lit. próxima: Sárközy; Granville–Ramaré | 30/mai |
-| C-100 | Limite espectral da coprimalidade: λ₁(A_N)/N → C_spec ≈ **0.67846226** (produto de Euler); autovetor principal **multiplicativo** sobre radicais, pesos w_p = raiz⁺ de w²+(p−1)w−(p−1)=0 | ✅ | `20_coprime_eigenvector_weights.py`; verificação independente (8 casas). Contexto: grafo de coprimalidade (Erdős 1962) — **distinto** de Banerjee arXiv 2506.10583 (espectro finito). Originalidade não-verificada exaustivamente (§17); R4 formal aguarda truncagem N→∞ (Preprint 1 §3.1) | 16/jul |
-| C-101 | Estruturação Espectral: λ_S/N → P_S = ∏_p(1−(1−u_p)/p), sinal (−1)^\|S\|. Identidades por-primo f_p+g_p=1−1/p, f_p·g_p=−(p−1)/p² ⟹ traço→0 e energia→∏(1−1/p²)=**6/π²** (exatas) | ✅ | `22_coprime_spectral_structuring.py`; energia=6/π² confirmada (8 casas). R3 numérico; R4 aguarda truncagem | 16/jul |
-| C-105 | Limite analítico do gap espectral: Δ_N/N → C_spec − P_{2,3} = **0.60902335** (≠ 6/π²=0.6079271), resolvendo a "conjectura de tamanho finito" | ✅ | Verif. independente. **Correção P-005:** valor era 0.60902864 (P_{2,3} truncado) → recomputado em alta precisão | 16/jul |
+A regra de atribuição, declarada antes de rodar: um número é atribuível a um arquivo se
+aparece **na mesma linha** que nomeia aquele arquivo, e a linha traz **escala** (contagem de
+primos, teto de `p`, tempo de run) e **quantidade** (θ, R², L(E,1)). A regra é restritiva de
+propósito, e a direção do erro que ela comete é conhecida e declarada: ela subconta
+atribuição, nunca sobreconta — o que importa porque o veredito desta tarefa é uma negativa.
+
+Leitura 1, a literal do critério ("no documento"), sobre a cópia autoritativa:
+
+| item | arquivo | menções no doc | escala | quantidade | par? |
+|---|---|---:|---:|---:|:--:|
+| `:65` | `m2_ec_fast.cpp` | 4 | 2 | 6 | **SIM** |
+| `:66` | `m2_ec_psiE.cpp` | 2 | 1 | 2 | **SIM** |
+| `:67` | `m2_ec_detrended.cpp` | 1 | 0 | 0 | **NÃO** |
+| `:68` | `hecke_ap.js` | 1 | 0 | 0 | **NÃO** |
+
+Leitura 2, o corpus legado congelado (Conflito 3 do briefing), seis documentos varridos:
+
+| arquivo | menções no corpus | escala | quantidade | par? |
+|---|---:|---:|---:|:--:|
+| `m2_ec_fast.cpp` | 2 | 4 | 0 | NÃO |
+| `m2_ec_psiE.cpp` | 0 | 0 | 0 | NÃO |
+| `m2_ec_detrended.cpp` | 2 | 3 | 1 | **SIM** |
+| `hecke_ap.js` | 2 | 0 | 0 | NÃO |
+
+União das duas — o teste mais generoso que a lista pode receber:
+
+| arquivo | doc | corpus | união |
+|---|:--:|:--:|:--:|
+| `m2_ec_fast.cpp` | SIM | NÃO | **SIM** |
+| `m2_ec_psiE.cpp` | SIM | NÃO | **SIM** |
+| `m2_ec_detrended.cpp` | NÃO | SIM | **SIM** |
+| `hecke_ap.js` | NÃO | NÃO | **NÃO** |
+
+**Não dispara**, e não dispara pelas duas leituras isoladas nem pela união. Como o briefing
+manda, entrego as duas nomeadas em vez de escolher uma e calar a outra — e aqui elas
+**concordam** no veredito da cláusula, divergindo apenas em qual item falha: pela leitura 1
+falham dois (`:67` e `:68`), pela leitura 2 falham três, e pela união falha exatamente um,
+`hecke_ap.js`.
+
+## 4. Decisão: o que a lista afirma
+
+**A lista não é homogênea, e chamá-la de "proveniência" ou de "bibliografia" inteira é uma
+escolha que o texto não sustenta.** A medição separa três regimes:
+
+1. **`:65` e `:66` se comportam como proveniência.** O documento não só os nomeia: ele
+   atribui a cada um a escala e a quantidade que exibe nas suas próprias tabelas.
+   `m2_ec_fast.cpp` aparece em `:40`, `:47`, `:50` e `:65`, e o par (50.8M, θ=0.894) é o mesmo
+   em `:47` e em `:65`. `m2_ec_psiE.cpp` aparece em `:48` e `:66`, com o par (5.7M, θ=1.50) —
+   grafado `θ=1.5` em `:66` e `1.50` em `:48`, mesma quantidade com um algarismo significativo
+   a menos no item.
+2. **`:67` se comporta como proveniência só se você sair do documento.**
+   `m2_ec_detrended.cpp` é nomeado **uma única vez** no documento inteiro, na própria linha da
+   lista, e essa linha não traz número. O número existe — `LOG_PESQUISA.md:34` dá θ_EC ≈ 0.96
+   a 10M primos — mas em **outro** documento. Dentro do documento base, a linha `:67` afirma
+   um papel (`versão com detrend linear`) que nenhuma tabela dele instancia; é o mesmo achado
+   que `T-084` §4.2 mediu pelo lado das tabelas, agora medido pelo lado da lista.
+3. **`:68` não se comporta como proveniência sob nenhuma leitura.** `hecke_ap.js` é nomeado
+   uma vez no documento e duas no corpus (`RESUMO.md:33` e `:55`), e em nenhuma das três há
+   escala ou quantidade. Os únicos algarismos da linha `:68` são `4`, `2` e `27`, coeficientes
+   da identidade `4p = L² + 27M²` — constante algébrica, não medição.
+
+O que a lista **afirma**, então, é parentesco temático com um subconjunto de itens em que a
+proveniência também é verdadeira. Ela não distingue os dois, e é essa indistinção que faz
+`OP-151` procedente pelo lado que `T-084` não alcançava: um leitor que trate `:64-68` como
+proveniência íntegra vai atribuir a `hecke_ap.js` uma participação na produção de θ=0.894 que
+o documento nunca afirma e que o corpus não sustenta.
+
+**Isto é veredito sobre o que a lista afirma, e sobre nada mais.** Não digo nada sobre o
+mérito de `C-012` nem sobre `R-09` estar certo ou errado — o portão de precedência do briefing
+é respeitado, e o que a medição sugeriu nessa direção virou proposta de oportunidade (§6), não
+conclusão aqui.
+
+## 5. Anomalias (papel §7) — reportadas antes de interpretadas
+
+### 5.1 O documento dá o papel "detrend linear" a dois arquivos e o número a um só
+
+- **Esperado:** que a linha `:67`, ao descrever `m2_ec_detrended.cpp` como "versão com detrend
+  linear", fosse a única atribuição desse papel no documento.
+- **Observado:** a varredura de `/detrend/i` devolve 7 linhas. Em `:40` o documento escreve
+  "O detrending linear (**m2_ec_fast.cpp**) subtraiu μ·π(X)", e em `:47` a coluna "Detrend
+  usado" da linha de `m2_ec_fast` diz "Linear (μ·π)". Duas linhas atribuem o detrend linear a
+  `m2_ec_fast.cpp`, uma o atribui a `m2_ec_detrended.cpp`, e as duas primeiras são as que
+  carregam número.
+- **Por que é estranho:** o nome `m2_ec_detrended.cpp` anuncia exatamente a operação que o
+  documento credita ao outro programa. Um leitor que procure "quem detrenda" acha dois
+  candidatos com a mesma resposta e um só resultado.
+- **Teste que distingue engano documental de dois programas distintos:** ler os dois fontes
+  congelados e verificar se ambos implementam subtração de μ·π(X) — `m2_ec_fast.cpp`
+  (`MAX_P = 1000000000LL`, `L131`) e `m2_ec_detrended.cpp` (`MAX_P = 10000000`, `L98`) têm
+  tetos diferentes por três ordens de magnitude, o que é compatível com serem dois programas
+  reais e não com um erro de nome. **Não rodei esse teste: ele é outra pergunta** e está
+  proposto em `outbox/propostas.md`.
+
+### 5.2 O corpus dá duas escalas incompatíveis para `m2_ec_detrended.cpp`
+
+- **Esperado:** uma escala por programa.
+- **Observado:** `LOG_PESQUISA.md:34` diz "`m2_ec_detrended.cpp` (10M primos)";
+  `resultados_m2_ec_2026-05-14.md:54` diz "`m2_ec_detrended.cpp` (26s, **664K** primos)".
+  10M e 664K diferem por fator ≈ 15.
+- **Por que é estranho:** é o único item cujo número só existe fora do documento base, e as
+  duas fontes externas discordam sobre qual é o número.
+- **Teste que distingue:** `664579` é π(10⁶), valor tabelado (o mesmo que `T-056` verificou),
+  o que é compatível com "664K primos" ser um run até 10⁶ e "10M primos" ser um run posterior
+  até o `MAX_P = 10000000` do fonte. Isso é **leitura**, não medição: eu não rodei nenhum dos
+  dois binários, e não os rodaria dentro desta tarefa.
+
+### 5.3 Duas falhas do meu próprio instrumento, achadas na primeira execução
+
+Registro porque suprimi-las tornaria a saída atual inexplicável para quem rodar o script de
+novo, e porque as duas mudavam veredito:
+
+1. **Falso positivo na cláusula 2.** O padrão amplo `/refer[eê]ncia/i` casava com "resultado de
+   referência" em `:65`, e a primeira execução imprimiu "cláusula de morte 2 dispara? **SIM**".
+   Corrigido pelo teste estrito de duas condições descrito em §3.2. Se eu tivesse aceitado a
+   primeira saída, a tarefa teria morrido por uma cláusula que o documento não satisfaz.
+2. **Falso positivo de escala em `:68`.** O padrão de "contagem de primos (M)" casava com o
+   `27M` de `4p = L² + 27M²`, e `hecke_ap.js` apareceu com `escala=1` na primeira execução.
+   Corrigido por lookahead negativo de expoente (`(?![²³⁴^0-9])`). Sem a correção, o item
+   `:68` teria entrado na coluna "algum?" como SIM, atribuindo a `hecke_ap.js` uma escala de
+   27 milhões de primos que é um coeficiente algébrico.
+
+Ambas as correções estão no script entregue, comentadas no ponto exato, e a saída atual é a da
+versão corrigida.
+
+## 6. Propostas
+
+Em `outbox/propostas.md`, conforme papel §9.5. Não as confirmo e não as julgo.
+
+## 7. Limitações e o que ficou fora do escopo
+
+- **Proveniência dos bytes.** Tudo aqui vale para a versão congelada neste bundle, `sha256`
+  `26ed0e49…` para a cópia autoritativa e `18b482a7…` para a de `labs/`. O repositório **não**
+  prova que são os bytes que estavam em disco quando `:64-68` foi escrita — mtime dos
+  congelados é `2026-08-12`, o documento é datado de `16/mai/2026`. É o que `OP-153` mede, e
+  alcança esta entrega inteira.
+- **A evidência de forma do Conflito 1 não entrou no veredito.** A cópia de `labs/` grafa três
+  dos quatro itens como caminho relativo (`codigo/m2_ec_fast.cpp` etc.) e esses caminhos casam
+  com a árvore congelada. Isso é comportamento de ponteiro e alcança a pergunta, mas alcança-a
+  como evidência **de forma**, não de atribuição de número, e o critério pré-registrado mede
+  atribuição de número. Além disso, os caminhos resolvem contra a árvore **de hoje**, o que a
+  torna evidência fraca pelo mesmo motivo do item anterior. Registro que ela existe, aponta na
+  direção de proveniência, e **não** a usei para decidir.
+- **Conflito 2 permanece aberto e não foi decidido aqui.** Os três documentos descrevem
+  `hecke_ap.js` de três maneiras (`:68` "fórmula algébrica … (Motor V9)";
+  `LOG_PESQUISA.md:22` atribui o Motor V9 a `carater_cubico_v9.js` e `funcao_L.cpp`;
+  `RESUMO.md:55` diz "eigenvalues de Hecke"). A natureza da lista **não** dependeu de qual
+  delas está certa: `hecke_ap.js` fica sem número atribuível sob as três, porque nenhuma das
+  três traz escala ou quantidade. Digo isso explicitamente em vez de escolher uma em silêncio.
+- **Regra de mesma linha.** Declarada em §3.3; subconta, e o caso concreto está na saída
+  (`LOG_PESQUISA.md:36` atribui 0.894 ao run de 50.8M sem repetir o nome do programa).
+- **Não li nem executei os fontes `.cpp`.** As constantes `MAX_P` citadas em §5.1 vêm do
+  briefing da montagem, que as mediu; são **leitura de segunda mão** e estão marcadas como tal.
+- **`OP-289` e `OP-290`** (defeitos internos de `hecke_ap.js`) foram lidas e **não** usadas
+  para decidir a natureza da lista, como o briefing instrui. Não as redescubro como achado novo.
+- **Nenhum claim promovido, nada escrito em `obsidian/`, nada escrito fora de
+  `research/tarefas/T-085/outbox/`.**
+
+## 8. Classificação
+
+- **Estado de execução:** `passou`. Significa apenas que a execução satisfez o critério
+  pré-registrado — não é hipótese provada nem claim confirmado.
+- **Rigor alcançado:** R2. Medição determinística e regenerável por um comando
+  (`node research/tarefas/T-085/outbox/codigo/medicao.js`) sobre bytes com `sha256` conferido,
+  com o critério declarado antes do resultado. Não sobe de R2 porque o veredito depende de uma
+  regra de atribuição escolhida por mim (escala × quantidade na mesma linha), e regra escolhida
+  pelo executor não é regra validada.
+- **Quem julga mérito:** `revisor-critico`. Não promovo esta conclusão.
+
+## research/revisoes/RC-T-085-a-regua-escala-x-quantidade-nao-distingue-proveniencia-de-re.md
 
 ---
-
-## §3. Retratações (append-only — NUNCA deletar)
-
-| ID | Claim Original | Data | Motivo | Evidência |
-|----|---------------|------|--------|-----------|
-| R-01 | "δ>0 é viés de seleção" | mai | δ_seleção = 0 exato; viés é floor() + p ímpar | — |
-| R-02 | "Conjectura: δ→0 ⟹ Cramér" | mai | δ→0 é trivial (convergência floor) | — |
-| R-03 | "CLT → \|π-li\| bounded → RH" | mai | π-li dominado por zeros, não por CLT | C-046 |
-| R-04 | "C_k = O(k)" (bound linear forte) | mai | Red team: β=1.38 → O(k^{1.4}), depois k log k | C-004 |
-| R-05 | "Coord. Multiplicativas I.M. 67×" | mai | 99.8% artefato de discretização | — |
-| R-06 | "5.38M primos em 10¹²" | mai | Fabricado — correto: 3.62M | — |
-| R-07 | "Gaps seguem GUE" | mai | Σ²(L) linear, não log → Poisson × S₂ | C-051 |
-| R-08 | "disp_min = 1-6/π² = 0.3921" | 16/mai | Drift ln(x) + confirmation bias | C-034, `dispersao_v2.cpp` |
-| R-09 | "Σa_p/√p é soma correta para M₂ EC" | 17/mai | Variância trivial O(X/ln X), não sinal GRH | C-012, m2_generic_run.cpp |
-| R-10 | "θ_S1=0.363 confirma GRH via soma convergente" | 17/mai | Artefato: residual S1(X)-S1(Xmax) decai por construção | m2_generic_run.cpp |
-| R-11 | "Selberg Duplication deve ser submetido ao arXiv isoladamente" | 30/mai | Identidade trivial de Fourier (substituição de variável em 2 linhas), sem resultado aritmético novo | `artigos/07_selberg_duplication/` |
-| R-12 | "4ª lei de C-044: H·T ~ (ln ln X)³" (parcial) | 16/jul | Duplicação do fator assintótico na substituição 115→119 (`horizonte_eventos_primos.md`): log₂(1/p)~ln ln X contado 2×. Expoente correto = 2 (3 vias: leis 1ª+2ª; eq. de estado linha 115; código). Leis 1ª–3ª e fenomenologia intactas. | P-015; §29 |
-| R-13 | "Fórmula 'exata' de c₅(Γ)/c₇ (R3, 01/jun): 3·c₅(Γ) − 2·O₂₅₆ + 10·O₁₁ = 3p⁵ − 315p³ + 14712p − 43560" | 06/jun (registro 20/jul) | Erro **semântico**: a órbita `0_rep0x0_sz1` é T[0]=(p-2)(p-3)(p-4)(p-5)(p-6), não c₅(Γ); O₂₅₆ e O₁₁ são polinômios puros em p. Logo a relação é **identidade formal em ℤ[p]** — verificada = 0 em p composto/negativo/zero/racional (1/2) — sem traços de Frobenius nem símbolos de Legendre. Sobreviveu a 5 predições cegas out-of-sample com erro zero; nenhum controle estatístico pega erro semântico (origem do gate AGENTS.md §44). Nunca entrou no REGISTRY (blindagem §41 funcionou) | `labs/sato_tate_vertical_cliques/exploratorio_c6/codigo/c7_independent_audit.py` (8 camadas, reconfirmado 20/jul); contra-auditoria §29 (5 camadas BigInt) + verificação de identidade em não-primos; P-016 |
-
-> **Retratações registradas**: 13 (R-01..R-13) — rigor científico documentado (append-only).
-
+id: RC-T-085
+tipo_documento: avaliacao.revisao_critica
+estado_documental: ativo
+autoria: Guilherme Farias Lima
+alvo_entidade: T-085
+severidade: bloqueante
+estado: aberta
+origem: T-085, ordem de despertar de 2026-08-20
+ator: agente-3
+criado_em: 2026-08-20
+atualizado_em: 2026-08-20
 ---
 
-## §4. Próximos Passos (ordenados por prioridade)
+# RC-T-085 — a regua escala x quantidade nao distingue proveniencia de repeticao de linha de tabela: os dois itens que passam (:65, :66) sao exatamente os dois programas com linha em :47-48, e o par de :66 esta na tabela e nao no item
 
-| # | Ação | Frente | Esforço | Bloqueador? |
-|:-:|------|:------:|:-------:|:-----------:|
-| 1 | arXiv: submeter **CM Resonance** (compilar PDF) + **Uniformidade Tensorial** | F-02, F-01 | ~1 sessão | Não |
-| 2 | **Paper Paley-Clique-Ramsey (c₂→c₅ + isomorfismo + algoritmo O(p^1.88))** | **F-09** | **~3–4 sessões** | **Não** |
-| 3 | **Derivar c₆: formas modulares peso 3 / superfícies abelianas** | **F-09** | **~2–3 sessões** | **Não** |
-| 4 | Hecke L-factorization L(E,s)=L(ψ,s) | F-02 | ~1 sessão | Não |
-| 5 | LaTeX: preprint Uniformidade Tensorial | F-01 | ~2 sessões | Não |
-| 6 | LaTeX: preprint Framework RH Condicional | F-05 | ~2 sessões | Não |
-| 7 | ~~Schoof ℓ≥3: Frobenius no anel quociente~~ | F-02 | ✅ FEITO | ~~Sim~~ Resolvido |
-| 8 | ~~M₂ EC: detrend logarítmico + escala 10¹⁰~~ | F-02 | ❌ RETRATADO | Abordagem abandonada |
-| 9 | V58 → cluster distribuído para Puzzle 135 | F-07 | ~2 sessões | Não |
-| 10 | Preprint: Abel discreta + simplético ECDLP | F-07 | ~2 sessões | Não |
+## Contrato e execução
+
+**O que a entrega promete.** `T-085` prometeu medir, para cada um dos quatro arquivos de
+`resultados_m2_ec_2026-05-16.md:64-68`, se existe no documento ao menos um numero atribuivel
+pelo cruzamento escala x quantidade, e **decidir se a lista afirma producao ou apenas
+parentesco tematico**. Duas coisas, nao uma: uma medicao e uma decisao.
+
+**O que o artefato de fato mede.** `outbox/codigo/medicao.js` mede, por mencao ao nome do
+arquivo, se aquela mencao traz escala (contagem de primos, teto de `p`, tempo de run) e
+quantidade (theta, R2, L(E,1)), e marca o arquivo como "par SIM" se **alguma** mencao no
+documento traz as duas. Conferi a execucao: rodei o script de novo e a saida e byte-identica a
+`outbox/tabelas/saida_medicao.txt`, exit 0; os dois `sha256` recomputados batem
+(`26ed0e49...`, 3038 B; `18b482a7...`, 3007 B); as seis ancoras de linha conferem; e recontei
+as mencoes por arquivo no documento base — 4, 2, 1, 1, exatamente a coluna da entrega.
+
+**A lacuna.** A medicao esta correta e a decisao nao decorre dela. O que o instrumento
+classifica nao e "o item da lista atribui numero a este arquivo": e "existe **em algum lugar do
+documento** uma mencao a este arquivo que traz escala e quantidade". Os dois lugares que
+satisfazem isso sao as duas linhas da tabela de `:47-48`, e por isso a saida do instrumento e
+identica a "este programa tem linha na tabela de Conclusao?". A secao 4 da entrega le esse
+resultado como tres regimes de comportamento da **lista**, e a lista nao e o objeto que o
+instrumento discriminou.
+
+## Achados
+
+### Achado 1 — `bloqueante` — a regua nao distingue proveniencia de repeticao de linha de tabela
+
+**O que foi medido.** Os dois itens que passam sao `:65` (`m2_ec_fast.cpp`) e `:66`
+(`m2_ec_psiE.cpp`) — exatamente os dois programas que tem linha nas tabelas de `:47-48`. Os
+dois que falham, `:67` (`m2_ec_detrended.cpp`) e `:68` (`hecke_ap.js`), sao exatamente os dois
+que **nao** tem linha ali. A coincidencia e total: 4 de 4.
+
+E ela nao e coincidencia de superficie. Em `:66` o par que faz o item passar **nao esta no
+item**: `saida_medicao.txt` (secao 3, bloco `:66`) registra `:66` com `escala: (nenhuma)` e so
+`quantidade: theta=1.5`, e o par so se fecha porque `:48` — a linha da tabela — traz
+`escala: 5.7M` e `quantidade: 1.50`. Ou seja: `m2_ec_psiE.cpp` e classificado como
+"se comporta como proveniencia" (secao 4.1 da entrega) por evidencia que esta **fora da
+lista**. Em `:65` o item repete o mesmo par que `:47` ja exibe, o que a propria entrega
+registra ("o par (50.8M, theta=0.894) e o mesmo em `:47` e em `:65`") sem tirar a consequencia.
+
+**Por que derruba a conclusao como escrita.** A secao 4 conclui que a lista "afirma parentesco
+tematico com um subconjunto de itens em que a proveniencia tambem e verdadeira", e que um
+leitor que a trate como proveniencia integra "vai atribuir a `hecke_ap.js` uma participacao na
+producao de theta=0.894". Essa conclusao exige que a regua separe *proveniencia* de
+*nao-proveniencia*. Ela separa *tem linha de tabela* de *nao tem linha de tabela*, e essas duas
+particoes coincidem nesta amostra de quatro sem que nada na medicao decida qual delas o
+instrumento esta lendo. Com n=4 e coincidencia perfeita, as duas hipoteses sao
+observacionalmente indistinguiveis.
+
+**Menor conserto.** Recuar a secao 4 ao que a regua discrimina — "dois dos quatro arquivos tem
+numero atribuivel no documento, e sao os dois que tem linha na tabela de `:47-48`" — e declarar
+a natureza da lista como **nao decidida** entre as duas leituras. Nao exige experimento novo:
+os quatro itens e as duas tabelas ja estao medidos e na saida. A medicao das secoes 1-3
+sobrevive inteira, e o veredito das tres clausulas de morte tambem.
+
+### Achado 2 — `maior` — a evidencia de forma aponta contra a conclusao, e foi registrada em vez de excluida
+
+A secao 7 registra que a copia de `labs/` grafa os itens como caminho relativo, diz que isso "e
+comportamento de ponteiro", que "aponta na direcao de proveniencia", e que **nao** foi usado
+para decidir. Como razao para nao contar no criterio pre-registrado, e legitima — o criterio
+mede atribuicao de numero. Como razao para a secao 4 concluir contra essa direcao, nao serve:
+contra-evidencia reconhecida e nao excluida nao vira ausencia de contra-evidencia.
+
+Alem disso a frase e incompleta de um jeito que muda a leitura. Ela diz "**tres dos quatro**
+itens como caminho relativo (`codigo/m2_ec_fast.cpp` etc.) e esses caminhos casam com a arvore
+congelada", o que se le como se o quarto nao casasse. Medi os quatro contra a arvore congelada
+do bundle: os tres `.cpp` estao em
+`legacy/brain/codigo/pesquisas/primos_curva_eliptica/codigo/` e casam com o prefixo `codigo/`;
+`hecke_ap.js` esta em `legacy/brain/codigo/pesquisas/primos_curva_eliptica/hecke_ap.js` — o
+diretorio pai — e casa **sem** prefixo, que e exatamente como `labs:67` o grafa. Os quatro
+resolvem. A ausencia de prefixo no quarto item nao o separa dos outros tres; reflete onde ele
+mora.
+
+**Menor conserto.** Corrigir a frase para "os quatro caminhos resolvem contra a arvore
+congelada", e mover a evidencia de forma para dentro da decisao — como evidencia contraria a
+ser excluida ou aceita — em vez de deixa-la registrada ao lado dela.
+
+### Achado 3 — `menor` — a direcao do erro do instrumento e declarada ao contrario
+
+A secao 3.3 diz: "a direcao do erro que ela comete e conhecida e declarada: ela subconta
+atribuicao, nunca sobreconta — o que importa porque o veredito desta tarefa e uma negativa."
+A relacao e a inversa. Um instrumento que subconta atribuicao torna a **ausencia** mais facil de
+achar, e a clausula de morte 1 ("morre se os quatro tiverem ao menos um numero atribuivel")
+mais dificil de disparar. O erro do instrumento aponta na mesma direcao do veredito e da
+sobrevivencia da tarefa, nao contra ela; para uma negativa, a direcao conservadora seria uma
+regua **generosa**, que achasse ausencia apesar de procurar atribuicao com folga.
+
+Testei a relaxacao no ponto que importa: `hecke_ap` aparece 3 vezes no corpus congelado
+(`:68`, `RESUMO.md:33`, `RESUMO.md:55`), e nenhuma traz escala ou quantidade — os unicos
+numeros de `RESUMO.md:33` sao "8 arquivos" e "460 linhas". **O veredito de `hecke_ap.js`
+sobrevive a relaxacao**, e por isso este achado e `menor` e nao `maior`: a frase esta errada, o
+numero nao.
+
+**Menor conserto.** Trocar a frase pela direcao medida, e registrar o teste de relaxacao ao
+lado dela.
+
+### Achado 4 — `menor` — a secao 5.1 entrega a conclusao da leitura que declara nao ter feito
+
+A secao 5.1 nomeia o teste ("ler os dois fontes congelados e verificar se ambos implementam
+subtracao de mu*pi(X)"), diz explicitamente "**Nao rodei esse teste**", e na mesma frase entrega
+a conclusao que ele daria: os dois "tem tetos diferentes por tres ordens de magnitude, o que e
+compativel com serem dois programas reais e nao com um erro de nome" — a partir de constantes
+que a secao 7 marca como "leitura de segunda mao" vinda do briefing. Os dois fontes estao
+dentro do bundle desta tarefa.
+
+Confirmei as constantes por leitura direta: `MAX_P=1000000000LL` em `m2_ec_fast.cpp:131` e
+`const int MAX_P = 10000000` em `m2_ec_detrended.cpp:98`. **Os numeros estao certos** — o
+defeito e de rastro, nao de aritmetica: uma inferencia sobre os fontes carrega procedencia de
+segunda mao quando a de primeira mao custava um `grep` dentro da propria pasta.
+
+**Menor conserto.** Ou conferir as duas constantes em primeira mao e dizer isso, ou remover a
+frase de compatibilidade e deixar so a anomalia (que e o que a secao 5.1 se propoe a reportar).
+
+## Explicação rival
+
+**"O item de lista repete a linha da tabela quando ela existe."** E a explicacao mais barata que
+produz a tabela 4x2 inteira, e nao menciona proveniencia em lugar nenhum: `m2_ec_fast` e
+`m2_ec_psiE` tem linha em `:47-48`, `m2_ec_detrended` e `hecke_ap` nao tem, e a saida do
+instrumento e essa particao. Ela explica tambem o detalhe que a hipotese de proveniencia nao
+explica: por que `:66` passa **sem escala no proprio item**.
+
+Ela **nao foi excluida**. A entrega chega perto — registra que o par de `:65` e o mesmo de `:47`
+e que os pares vem "das suas proprias tabelas" — e le isso como confirmacao de proveniencia em
+vez de como rival. Distingui-las e possivel com o material ja congelado (a copia de `labs/`
+grafa caminhos, e caminho e ponteiro; um item que so repetisse a tabela nao precisaria de
+caminho), mas isso e trabalho de outra rodada, nao condicao deste parecer.
+
+Uma segunda rival, mais fraca e tambem nao excluida: **a lista e um indice de diretorio** — os
+quatro nomes sao os quatro arquivos da pasta, com uma glosa de uma linha cada. Sob ela,
+"proveniencia ou bibliografia" e uma dicotomia falsa, e a ausencia de numero em `:68` nao
+afirma nada sobre parentesco tematico. E o Achado 2 pelo outro lado.
+
+## O que não caiu
+
+Muita coisa, e vale dizer com o mesmo cuidado.
+
+- **A execucao e regeneravel e honesta.** Rodei `node research/tarefas/T-085/outbox/codigo/medicao.js`
+  do zero: exit 0, saida **byte-identica** ao `saida_medicao.txt` entregue.
+- **As ancoras sao reais.** Recomputei os dois `sha256` e conferi `:64` a `:68` linha a linha no
+  documento congelado. Batem. O script aborta antes de imprimir resultado se qualquer uma
+  falhar, o que e a ordem certa.
+- **As tres clausulas de morte foram aplicadas corretamente, e a 2 e o melhor pedaco da
+  entrega.** O descarte do candidato `/refer[eê]ncia/i` esta certo: "resultado de referencia"
+  predica o resultado de um programa, nao a natureza da lista. E a entrega **registra o
+  candidato descartado com o motivo** em vez de cala-lo. A clausula 3 conferi por `grep`: os
+  dois gatilhos seguem em `:64-68`.
+- **A secao 5.3 e conduta exemplar.** Reportar duas falhas do proprio instrumento, com o ponto
+  exato e o efeito que teriam tido no veredito, e o que me permitiu testar a direcao do erro no
+  Achado 3. Sem esse registro, o Achado 3 seria invisivel.
+- **O gate de tautologia (papel secao 3) nao se aplica, e a entrega disse isso primeiro.** Nao
+  ha formula fechada sobre quantidade aritmetica; todo numero e contagem de ocorrencia ou
+  `sha256`.
+- **A pergunta 9 nao dispara.** As afirmacoes de ausencia sao sobre documentos varridos
+  integralmente por programa, nao sobre corpo de artigo externo nao lido.
+- **O rigor declarado nao excede a evidencia.** R2, com a razao certa escrita pelo proprio
+  executor ("regra escolhida pelo executor nao e regra validada") — que e, ironicamente, o
+  Achado 1 visto de longe.
+- **Nada foi promovido e nada foi escrito fora da `outbox/`.** A entrega declara, e o portao de
+  precedencia (`C-012`, `R-09`) foi respeitado explicitamente.
+- **As anomalias 5.1 e 5.2 sao achados reais**, e valem fora desta tarefa. Viraram `OP-309` e
+  `OP-310`.
+
+O que cai e a **decisao** da secao 4. A medicao das secoes 1-3 fica de pe.
+
+## Menor conserto
+
+Para este parecer deixar de ser bloqueante basta **um** conserto, e ele e textual:
+
+> Recuar a secao 4 ao que a regua discrimina — "dois dos quatro arquivos tem numero atribuivel
+> no documento, e sao exatamente os dois com linha na tabela de `:47-48`; a regua nao separa
+> proveniencia de repeticao de tabela nesta amostra" — e declarar a natureza da lista como **nao
+> decidida**, nomeando as duas leituras rivais.
+
+Nao exige experimento novo, nao exige rerodar o script, e nao muda uma linha de
+`saida_medicao.txt`. Os Achados 2, 3 e 4 tem consertos igualmente textuais, listados em cada um,
+e nenhum deles bloqueia sozinho.
+
+## Oportunidades
+
+Decididas antes deste parecer, como o papel manda (secao 12), com `--ator agente-3`:
+
+- **`T-088` criada** — proposta 4 (decidir se os dois `.cpp` implementam o mesmo detrend, por
+  leitura dos fontes). Aceita: tem criterio de morte, e desta pesquisa, e nasce da anomalia 5.1.
+  Nota para quem a montar: ao conferir o Achado 4 eu ja medi que **ambos** os fontes contem
+  subtracao de drift e que os dois `MAX_P` diferem (`10^9` contra `10^7`) — isto e, as duas
+  primeiras clausulas de morte dela ja nao disparam. Trate isso como a hipotese a refutar, nao
+  como resultado a redescobrir.
+- **`OP-309` criada** — o documento atribui o detrend linear a dois arquivos e o numero a um so.
+  `defeito` / `divergencia-nao-comparada`, `papel_alvo: agente-cientifico`.
+- **`OP-310` criada** — o corpus da duas escalas incompativeis para `m2_ec_detrended.cpp` (10M
+  contra 664K). `defeito` / `divergencia-nao-comparada`, `papel_alvo: agente-cientifico`.
+  Registrei ali a fronteira com `OP-293`, que cita as mesmas tres linhas medindo outra coisa.
+- **`OP-311` criada** — falso positivo de varredura por token unico em teste de natureza
+  documental. `registro`, `papel_alvo: montador-contexto`. Conferi os tres simetricos que a
+  proposta invoca: `OP-074`, `OP-093` e `OP-253` medem mesmo a direcao oposta.
+- **Proposta 5 recusada** (medir se as demais listas do corpus tem a mesma mistura). Motivo, e e
+  o Achado 1 pelo lado da fila: ela propoe **escalar para todo o corpus a regua que esta entrega
+  declara nao validada** ("regra escolhida pelo executor nao e regra validada", secao 8). Antes
+  de rodar o cruzamento em N listas, e preciso saber se ele mede proveniencia ou presenca de
+  linha de tabela — senao o resultado em N listas herda a mesma ambiguidade, N vezes. Volta para
+  a fila quando a regua estiver validada ou substituida.
+
+Tres observacoes de **processo**, medidas nesta rodada e ja enfileiradas por outros — nao abro
+duplicata:
+
+- `OP-150` e `OP-291` estao vivas: `propostas.md` agora registra "**recusada**" para as
+  propostas 1, 2 e 3, que eu **aceitei** e encaminhei como `OP-309`, `OP-310` e `OP-311`. O
+  arquivo desinforma quem o ler depois; o motivo verdadeiro esta aqui.
+- `OP-108` e `OP-139` estao vivas: `revisao-critica.js criar` aceitou `--ator agente-3` e nao
+  gravou o campo no front matter. Acrescentei `ator: agente-3` a mao.
+- `OP-272` esta viva: o template deste parecer nao traz a secao `## Oportunidades` que o papel
+  (secao 9) exige. Acrescentei a mao.
+
+## research/oportunidades/OP-314-a-regua-escala-x-quantidade-de-t-085-particiona-os-quatro-it.md
 
 ---
-
-## §5. Métricas Globais
-
-| Métrica | Valor |
-|---------|:-----:|
-| Frentes ativas | **9** |
-| Programas C++/JS/CUDA/Python | **140+** |
-| Claims registrados | **77+** |
-| Claims confirmados | **60+** |
-| Claims retratados | **9** |
-| Preprints prontos | **2** (CM Resonance, Uniformidade Tensorial) |
-| Zeros Odlyzko | **100.000** |
-| Zeros L(E,s) secp256k1 | **33** (LMFDB validados) |
-| Primos testados (Nicolas) | **50.847.533** |
-| Primos testados (Motor CM) | **14.351** (3 curvas, 0 falhas) |
-| Primos testados (c₅ Frobenius) | **147** (p≤1997, concordância inteira) |
-| Escala máxima | **10¹⁸** |
-| Experimentos ECDLP | **25** (10 barreiras, 0 atalhos) |
-| Bitcoin Puzzles resolvidos | **Puzzle 66** (89M j/s, RTX 3050) |
-| Throughput V58 | **89M jumps/s** |
-| Fórmulas fechadas c_k Paley | **c₂, c₃, c₄, c₅** (c₆ aberta, excesso R3) |
-
+id: OP-314
+tipo_documento: investigacao.oportunidade
+estado_documental: ativo
+autoria: Guilherme Farias Lima
+tipo: defeito
+classe_defeito: conclusao-alem-da-amostra
+estado: aberta
+origem: T-085, achado 1 bloqueante de RC-T-085
+papel_alvo: agente-cientifico
+criado_em: 2026-08-20
+atualizado_em: 2026-08-20
 ---
 
-## §6. Regras de Manutenção
+# OP-314 — a regua escala x quantidade de T-085 particiona os quatro itens de :64-68 exatamente como 'tem linha na tabela de :47-48', e a secao 4 le essa particao como proveniencia: em :66 o par que faz o item passar esta na tabela e nao no item
 
-1. **REGISTRY.md é a ÚNICA fonte de verdade** — outros docs referenciam por ID
-2. **Claims são imutáveis** — retratações são ADIÇÕES (§3), nunca deleções
-3. **Antes de pesquisar**: "Este claim já tem ID? Qual é o status?"
-4. **Todo resultado novo recebe ID** na sessão em que é obtido
-5. **Format**: Claims = `C-NNN`, Retratações = `R-NN`, Fronteiras = `F-NN`, Oportunidades = `O-NN`
+## Oportunidade
 
-## legacy/brain/.research/STATE.md
+A partição que `outbox/codigo/medicao.js` (T-085) produz sobre os quatro itens de
+`resultados_m2_ec_2026-05-16.md:64-68` é idêntica à partição "o programa tem linha nas tabelas
+de `:47-48`", e a seção 4 de `RES-T-085` lê a primeira como se fosse "o item afirma
+proveniência" — duas hipóteses que, nesta amostra de n=4, nenhuma medição da entrega separa.
 
-# STATE — Snapshot Completo do Laboratório
-# Última atualização: 2026-05-17
-# Autor: Guilherme Farias Lima
-# Agente: LER ESTE ARQUIVO PRIMEIRO.
+## Por que vale
 
-## Projeto
-- Laboratório de Pesquisa em Teoria dos Números e Criptografia
-- 6 objetivos, 6+ fronteiras ativas, 7 pesquisas concluídas, 11 artigos
-- 100+ programas C++/JS, escalas 10⁶–10¹⁸
-## Regras Críticas
+O veredito publicado por T-085 ("a lista afirma parentesco temático com um subconjunto de itens
+em que a proveniência também é verdadeira") é a conclusão que `OP-151` esperava, e ela está
+apoiada num instrumento cujo objeto não foi decidido. Enquanto isso não for resolvido:
 
-- §1: LER STATE.md ANTES de pesquisar
-- §R3: IA trabalha APENAS em obsidian/labs/ — brain/ é santuário R3
-- §SSoT: REGISTRY.md é a fonte única de verdade → sync automático com brain.db
-- §OP: Ao detectar oportunidade → registrar em ROADMAP.md com próximo ID (OP-NNN)
-- §33: Red Team ANTES de artefatos permanentes
+- a seção 4 não pode ser citada como decisão sobre a natureza da lista;
+- a proposta 5 de T-085 (rodar o mesmo cruzamento nas demais listas do corpus) fica parada,
+  porque escalaria a mesma ambiguidade N vezes — foi recusada em `RC-T-085` por esse motivo;
+- `OP-151` continua aberta pelo lado que T-085 se propôs a fechar.
 
-obsidian/
-├── brain/          ← 🧠 Conhecimento consolidado (R3). SSoT = REGISTRY.md
-├── artigos/        ← 📝 Preprints/arXiv (consumidores do brain)
-├── labs/           ← 🧪 Zona quente — sandbox da IA (R1/R2)
-├── data/brain.db   ← 💾 SQLite — grafo sincronizado com REGISTRY.md
-└── index.html      ← 🌐 Dashboard visual (Segundo Cérebro)
+O que se ganha ao fazer é um veredito com objeto declarado; o que se perde ao não fazer é uma
+medição correta (seções 1-3, execução regenerável e byte-idêntica) presa atrás de uma decisão
+que ela não sustenta.
 
-## Objetivos do Projeto
+## Custo estimado
 
-O-01 GERAÇÃO_PRIMOS         ✅ MADURA    → brain/objetivos/O-01_geracao_primos.md
-O-02 VERIFICAÇÃO_PRIMALIDADE  ✅ CONCLUÍDA → brain/objetivos/O-02_verificacao_primalidade.md
-O-03 FATORAÇÃO_SEMIPRIMOS    🔍 EXPLORADO → brain/objetivos/O-03_fatoracao_semiprimos.md
-O-04 ECDLP_CURVAS           🟢 ATIVA     → brain/objetivos/O-04_ecdlp_curvas.md
-O-05 FÍSICA_TERMODINÂMICA    ✅ MADURA    → brain/objetivos/O-05_fisica_termodinamica.md
-O-06 RIEMANN_HYPOTHESIS      🟢 EM FOCO  → brain/objetivos/O-06_riemann_hypothesis.md
+Baixo, e todo o material já está congelado no bundle de T-085. Duas rotas, e a escolha é de
+quem montar a tarefa derivada:
 
-## Fronteiras de Pesquisa (ativas)
+- **textual** — recuar a seção 4 ao que a régua discrimina e declarar a natureza da lista como
+  não decidida, nomeando as duas leituras rivais. É o menor conserto registrado em `RC-T-085`,
+  não exige rerodar o script nem muda uma linha de `saida_medicao.txt`;
+- **medida** — separar as duas hipóteses com o material já congelado. A cópia de `labs/` grafa
+  os quatro itens como caminho relativo e os quatro resolvem contra a árvore congelada (medido
+  no achado 2 de `RC-T-085`); caminho é ponteiro, e um item que apenas repetisse a tabela não
+  precisaria de um.
 
-F-01 UNIFORMIDADE_TENSORIAL  ✅ MADURA  → brain/fronteiras/F-01_uniformidade_tensorial.md
-F-02 CURVAS_ELIPTICAS_CM     ✅ MADURA  → brain/fronteiras/F-02_curvas_elipticas.md
-F-03 NP_BACIAS_CRT           🟡 ATIVA   → brain/fronteiras/F-03_np_bacias_crt.md
-F-04 PONTE_MAT_CS            ⚠️ PARCIAL → brain/fronteiras/F-04_ponte_mat_cs.md
-F-05 TEORIA_RH               🟢 EM FOCO → brain/fronteiras/F-05_teoria_rh.md
-F-06 PRIMOS_GAPS              ✅ MADURA  → brain/fronteiras/F-06_primos_gaps.md
+## Critério de morte
 
-## Pesquisas Concluídas (7)
-→ brain/concluidas/INDEX.md
+Morre se for medido que a régua e a presença de linha em `:47-48` **discordam** em ao menos um
+item de `:64-68` — nesse caso as duas hipóteses são distinguíveis nesta amostra e a seção 4
+sobrevive como escrita.
 
-## Artigos/Preprints (11, 2 prontos para arXiv)
-→ artigos/INDEX.md
+Morre também se for medido que `:66` (`m2_ec_psiE.cpp`) fecha o par escala × quantidade
+**dentro do próprio item**, sem recorrer a `:48` — nesse caso o exemplo que sustenta o achado
+cai. Medição contrária já registrada: `saida_medicao.txt`, seção 3, bloco `:66`, traz
+`escala: (nenhuma)`.
 
-## Retratações ATIVAS (verificar antes de usar)
+## Busca de duplicata
 
-R-04: C_k = O(k) forte → era k·log(k)
-R-08: ~~disp_min = 1-6/π²~~ → drift ln(x) + confirmation bias
-(lista completa em .research/RETRACTIONS.md)
+Busquei por `T-085` em `research/oportunidades/`: três resultados, `OP-309`, `OP-310` e
+`OP-311`, todos criados pelo mesmo parecer e nenhum medindo isto — `OP-309` e `OP-310` são
+divergências do corpus legado sobre `m2_ec_detrended.cpp`, e `OP-311` é falso positivo de
+varredura por token único. Nenhuma cobre o achado 1.
 
-## Próximos 3 Passos
+`OP-151` é a origem temática (bundle que congela documento base sem congelar os produtores dos
+números) e permanece a montante: esta oportunidade não a substitui, mede por que a tentativa de
+fechá-la por T-085 não fechou.
 
-1. M₂ EC: detrend logarítmico + escala 10¹⁰ → θ → 0.5
-2. LaTeX: preprint Uniformidade Tensorial
-3. arXiv: submeter Selberg + CM Resonance
+## Decisão
 
-## Arquitetura do Ecossistema
+<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
 
-obsidian/
-├── brain/          ← 🧠 Conhecimento consolidado (R3). SSoT = REGISTRY.md
-│   ├── ROADMAP.md  ← 🎯 Registro de Oportunidades (OP-NNN) — agente atualiza
-│   └── descobertas/PESQUISA.md ← Documento mestre de descobertas
-├── artigos/        ← 📝 Preprints/arXiv (consumidores do brain)
-├── labs/           ← 🧪 Zona quente — sandbox da IA (R1/R2)
-├── data/brain.db   ← 💾 SQLite — grafo sincronizado com REGISTRY.md
-└── index.html      ← 🌐 Dashboard visual (Segundo Cérebro)
+## research/tarefas/T-088/outbox/resultado.md
 
-## legacy/brain/.research/RETRACTIONS.md
+---
+id: RES-T-088
+tipo_documento: investigacao.resultado
+estado_documental: em_revisao
+autoria: Guilherme Farias Lima
+tarefa_id: T-088
+papel: agente-cientifico
+ator: agente-3
+estado_execucao: passou
+motivo_estado: nenhuma das tres clausulas do criterio de morte disparou; os dois fontes contem a subtracao, os dois MAX_P diferem por 100x, e a rotina foi localizada por leitura em ambos
+nivel_rigor: R2
+criado_em: 2026-08-21
+atualizado_em: 2026-08-21
+---
 
-# RETRACTIONS — Append-Only (NUNCA deletar linhas)
-# Formato: R-NN | data | claim original | motivo | evidência
+# T-088 — resultado
 
-R-01 | mai/2026 | "δ>0 é viés de seleção" | δ_seleção = 0 exato; viés é floor() + p ímpar
-R-02 | mai/2026 | "δ→0 ⟹ Cramér" | δ→0 é trivial (convergência floor)
-R-03 | mai/2026 | "CLT → |π-li| bounded → RH" | π-li dominado por zeros, não CLT | C-046
-R-04 | mai/2026 | "C_k = O(k) forte" | Red team: β=1.38 → O(k^{1.4}), depois k·log(k) | C-004
-R-05 | mai/2026 | "Coord. Multiplicativas I.M. 67×" | 99.8% artefato de discretização
-R-06 | mai/2026 | "5.38M primos em 10¹²" | Fabricado — correto: 3.62M
-R-07 | mai/2026 | "Gaps seguem GUE" | Σ²(L) linear, não log → Poisson × S₂ | C-051
-R-08 | 16/mai/2026 | "disp_min = 1-6/π² = 0.3921" | Drift ln(x) + confirmation bias | C-034, dispersao_v2.cpp
+## 0. Saída, em uma linha
 
-# Taxa de sobrevivência Red Team: 8/35 = 23%
-R-09 | 17/mai/2026 | "Σa_p/√p é soma correta para M₂ EC" | Variância trivial O(X/ln X), não sinal GRH | C-012, m2_generic_run.cpp
-R-10 | 17/mai/2026 | "θ_S1=0.363 confirma GRH via soma convergente" | Artefato: residual S1(X)-S1(Xmax) decai por construção | m2_generic_run.cpp
+**Estado de execução: `passou`. Nenhuma das três cláusulas do critério de morte disparou.**
+Os dois fontes implementam a mesma **fórmula** de detrend — `S₂(X) − μ·π(X)`, com `μ` a média
+global de `a_p/√p` sobre a faixa inteira do próprio programa — em **escalas diferentes por um
+fator 100** (`MAX_P = 10⁹` contra `10⁷`). Logo `:40`/`:47` e `:67` de
+`resultados_m2_ec_2026-05-16.md` **não** são erro de nome: as três atribuições são verdadeiras,
+e o que o documento tem é duplicação real de papel, não troca de programa. O `0.894` é de
+`m2_ec_fast.cpp`, e quem o fixa é a escala, não a prosa.
 
-# Taxa atualizada: 8/37 = 22%
-R-11 | 30/mai/2026 | "Selberg Duplication deve ser submetido ao arXiv como paper independente" | Identidade trivial de Fourier: a prova de (Ê₂h)(r)=2h(2r) é uma substituição de variável u=v/2 em 2 linhas — a Fórmula de Weil é válida para qualquer par de Fourier admissível, logo aplicá-la a uma função escalada não traz resultado aritmético novo sobre zeros ou primos | artigos/07_selberg_duplication/preprint_selberg_duplication.tex
-# REGRA: Para adicionar, APENAS adicionar nova linha no final. NUNCA editar linhas existentes.
-R-12 | 16/jul/2026 | "4ª lei de C-044: H·T ~ (ln ln X)³" (parcial) | Duplicação do fator assintótico (log₂(1/p)~ln ln X contado 2×); expoente correto = 2. Leis 1ª–3ª intactas | P-015; §29 (espelhado 20/jul — havia ficado só no REGISTRY §3)
-R-13 | 06/jun/2026 (registro 20/jul) | "Fórmula 'exata' de c₅(Γ)/c₇: 3·c₅(Γ)−2·O₂₅₆+10·O₁₁ = 3p⁵−315p³+14712p−43560 (R3, 01/jun)" | Erro semântico: órbita 0_rep0x0_sz1 é T[0]=(p-2)...(p-6), não c₅(Γ); O₂₅₆/O₁₁ são polinômios puros em p → identidade formal em Z[p] (vale composto/negativo/zero), sem conteúdo aritmético. 5 predições cegas out-of-sample com erro zero não pegam erro semântico | exploratorio_c6/codigo/c7_independent_audit.py; contra-auditoria §29 (5 camadas BigInt); P-016; gate AGENTS §44
+## 1. Hipótese, predição, critérios (papel §2) — escritos antes de abrir os fontes
 
-## legacy/brain/pesquisas/primos_curva_eliptica/resultados/resultados_m2_ec_2026-05-16.md
+- **Hipótese:** se `m2_ec_fast.cpp` e `m2_ec_detrended.cpp` fossem dois programas reais e não um
+  erro de nome no documento, então **ambos** conteriam a subtração de `μ·π(X)` e os dois `MAX_P`
+  seriam **diferentes**, porque o mecanismo que explica dois arquivos com o mesmo papel é serem
+  runs de escalas distintas — e não o mesmo run citado com dois nomes.
+- **Predição:** ao ler os dois fontes, espera-se localizar em cada um as três peças da rotina
+  (definição de `μ` como média, subtração de `μ` do acumulado, produto `μ` × contagem de primos)
+  e dois literais `MAX_P` distintos.
+- **Critério de sucesso:** apoiada se as três peças aparecerem nos dois arquivos e os dois
+  `MAX_P` diferirem.
+- **Critério de morte:** o pré-registrado na proposta, três cláusulas, reproduzidas em
+  `instrucoes.md` e conferidas uma a uma na §4.
+- **Rigor pretendido:** `R2`. Não sobe a `R3` nesta rodada porque a conclusão é documental e por
+  leitura: nenhum dos dois binários foi compilado ou executado, e a §7.2 nomeia o que só a
+  execução decidiria.
 
-# C-012: M₂ para L(E,s) — Resultado DEFINITIVO (16/mai/2026)
-> Documento base para o claim C-012.
+## 2. O que rodei, e é a única fonte dos números abaixo
 
-## Experimento Final: 5.76M primos até 10⁸ em C++ (176s)
+`outbox/codigo/medicao.js`, 1 execução, Node.js v26.7.0, sem flags. Lê apenas de
+`bundle/arquivos/`; escreve apenas `outbox/tabelas/saida_medicao.txt`. Saída integral no
+artefato — **todo número deste documento sai de lá**, e o texto abaixo nomeia o portão ou a
+medição de onde vem.
 
-### 3 somas testadas lado a lado
+```
+node research/tarefas/T-088/outbox/codigo/medicao.js
+```
 
-| Soma | θ medido | R² | Interpretação |
-|:----:|:--------:|:--:|:-------------:|
-| **S₁ = Σ a_p** | 1.423 | 0.9999 | Cresce ~ X^{3/2}/log X |
-| **ψ_E = Σ a_p·log(p)** | **1.500** | **0.9999** | Cresce ~ X^{3/2} (NÃO oscila!) |
-| **S₃ = Σ a_p/√p** | **0.918** | **0.9999** | Mais próximo de GRH |
+**Não compilei e não executei `m2_ec_fast.cpp` nem `m2_ec_detrended.cpp`.** A cláusula 3 existe
+justamente para o caso de leitura não bastar, e ela não disparou (§4.3).
 
-### Por que ψ_E = Σ a_p·log(p) NÃO é o análogo correto para curvas CM
+## 3. Ground truth primeiro (papel §3) — os dois portões, no próprio output
 
-Para ζ(s): ψ(x) = Σ Λ(n) = x + O(x^{1/2+ε})
-- O "drift" é x, que é subtraído
-- O resíduo ψ(x)-x oscila como x^{1/2}
+**Portão 0 — identidade dos objetos.** Recomputei `sha256` dos dois fontes congelados e comparei
+com o valor que `instrucoes.md` declara:
 
-Para L(E,s) com CM (y² = x³ + 7):
-- a_p tem média NÃO-ZERO para primos split: E[a_p | p≡1 mod 3] > 0 (bias do Eisenstein)
-- Σ a_p·log(p) ≈ C · ∫₂ˣ √t dt = C · (2/3)X^{3/2} → cresce como X^{3/2}
-- NÃO é analogável a ψ(x)-x porque o "drift" é X^{3/2}, não X
+```
+m2_ec_fast.cpp         13159 B  4a367ad3...d48e7e  CONFERE
+m2_ec_detrended.cpp    12713 B  f2c17abe...376f210 CONFERE
+portao 0: PASSOU
+```
 
-### A soma S₃ = Σ a_p/√p é a mais informativa
+**Portão 1 — crivo próprio contra a tabela do papel §3.** O programa roda um crivo de
+Eratóstenes próprio e só depois compara com a tabela. Nenhum valor de `π` foi copiado:
 
-A normalização a_p/√p transforma o Hasse bound |a_p| ≤ 2√p em |a_p/√p| ≤ 2.
-Cada termo é O(1), e a soma acumula um random walk de ~π(X) passos:
-- CLT prevê: |S₃| ~ √π(X) ~ √(X/log X) ~ X^{0.5}/√(log X) → θ ≈ 0.5
-- Observado: θ ≈ 0.918 (raw), 0.894 (detrended)
-- O excesso sobre 0.5 vem do **drift secular** de S₃
+```
+pi(1000000)  crivado = 78498    tabelado = 78498    CONFERE
+pi(10000000) crivado = 664579   tabelado = 664579   CONFERE
+portao 1: PASSOU
+```
 
-### O drift secular
+`π(10⁹) = 50 847 534` **não** foi crivado (custo). Onde ele aparece — §5 e §6 — entra rotulado
+como **tabelado** no papel §3, e é assim que o output o imprime.
 
-Para a curva CM y² = x³ + 7 com rank 0 e L(E,1) ≈ 1.53:
-- A soma Σ a_p/p^s para Re(s) > 1 converge para -L'(E,s)/L(E,s)
-- Para s → 1: o polo simples de -L'/L dá um drift logarítmico
-- **drift(X) ≈ C · log(X)** onde C depende de L(E,1) e do condutor
+Os dois portões passaram; sem isso nenhum número desta entrega valeria.
 
-O detrending linear (m2_ec_fast.cpp) subtraiu μ·π(X) onde μ = drift médio,
-reduzindo θ de 1.10 → 0.894. Mas o drift correto é **logarítmico**, não linear.
+## 4. As três cláusulas de morte, uma a uma
 
-### Conclusão
+### 4.1 Cláusula 1 — "apenas um dos dois contém subtração de drift": **não dispara**
 
-| Método | θ raw | θ detrended | Detrend usado |
-|--------|:-----:|:-----------:|:-------------:|
-| m2_ec_fast (Σa_p/√p, 50.8M) | 1.10 | **0.894** | Linear (μ·π) |
-| m2_ec_psiE (Σa_p·logp, 5.7M) | 1.50 | N/A | Nenhum |
+Não busquei por tema. A medição 2 do script procura as **três peças** que a conta
+`S₂(X) − μ·π(X)` exige, e exige as três juntas: peça isolada não decide.
 
-**Veredicto**: O melhor resultado é **θ_detrended = 0.894** do m2_ec_fast.cpp.
-Para fechar θ → 0.5, é necessário:
-1. Detrending de 2ª ordem: subtrair C·log(X) em vez de μ·π(X)
-2. Escalar para 10¹⁰+ primos (mais décadas para convergência)
-3. Calcular C analiticamente via L(E,1) e condutor N_E
-
-### Estado: ⚠️ PARCIAL COM DIAGNÓSTICO COMPLETO
-
-A oportunidade 2 está MAPEADA com precisão cirúrgica:
-- A soma Σ a_p/√p é a correta (não Σ a_p·log p)
-- O drift é logarítmico (não linear)
-- θ_raw = 0.918, θ_linear = 0.894 → θ_log previsto ≈ 0.5-0.6
-- Para confirmar GRH: escala 10¹⁰ + detrend logarítmico
-
-## Arquivos Técnicos
-- [[m2_ec_fast.cpp]] — resultado de referência (50.8M primos, θ=0.894)
-- [[m2_ec_psiE.cpp]] — experimento com Σa_p·logp (mostra θ=1.5)
-- [[m2_ec_detrended.cpp]] — versão com detrend linear
-- [[hecke_ap.js]] — fórmula algébrica 4p = L² + 27M² (Motor V9)
-
-## legacy/brain/pesquisas/primos_curva_eliptica/resultados/resultados_m2_ec_2026-05-14.md
-
-# M₂ para Curva Elíptica — Resultados
-
-## Resultado
-
-| Medida | θ | CV | Nota |
-|--------|:---:|:---:|------|
-| **θ_Riemann** (ψ-x, ζ(s)) | **0.503** | 0.019 | M₂ estendido, 10⁶–10¹¹ |
-| θ_EC(raw, 50M) | 1.10 | 1.62 | 50.8M primos até 10⁹, sem detrend |
-| **θ_EC(detrended, 50M)** | **0.894** | **0.686** | Detrend com π(X) exato |
-| θ_EC(detrended, 664K) | 0.96 | 0.78 | Run anterior (10M) |
-| θ_EC(S1 raw, 2M) | 0.80 | 1.15 | Primeiro run |
-
-## Interpretação
-
-> [!WARNING]
-> O resultado **θ_EC ≈ 0.80 NÃO contradiz GRH**. É um efeito de escala insuficiente.
-
-### Por que θ_EC > 0.5?
-
-Para a zeta de Riemann: $\psi(X) = X + O(X^{1/2+\varepsilon})$. O "X" é o **termo principal**, e nós medimos θ no **resíduo** $\psi(X) - X$.
-
-Para L(E,s): $\sum_{p \leq X} a_p = C \cdot \text{Li}(X) + O(X^{1/2+\varepsilon})$, onde $C$ depende de $L(E,1)$ e do condutor. O problema é:
-
-1. **$C \neq 0$** para rank 0 (confirmado: L(E,1) ≈ 1.53)
-2. **Li(X) ~ X/ln(X)** cresce como X^{0.99...}
-3. Com apenas X = 2M, o drift $C \cdot \text{Li}(X) \sim X^{1}$ domina o noise $O(X^{0.5})$
-4. O M₂ mede θ ≈ 0.8 = média ponderada entre 1.0 (drift) e 0.5 (noise)
-
-### Comparação com M₂ Riemann
-
-| | M₂ Riemann | M₂ EC |
+| peça | `m2_ec_fast.cpp` | `m2_ec_detrended.cpp` |
 |---|---|---|
-| Termo principal | $X$ (exato, subtraído) | $C·\text{Li}(X)$ (desconhecido) |
-| Escala usada | 10⁶–10¹¹ (5 décadas) | 10²–2×10⁶ (4.3 décadas) |
-| θ em 10⁶ | ~0.52 (já convergindo) | ~0.80 (drift domina) |
-| Convergência esperada | 10⁷ | **>10⁸** (precisa subtrair Li) |
+| (a) `μ` = soma / contagem de primos | `L218: double mu=S2/total_primes;` | `L131: double mu_total = sum_apsp / primes.size();` |
+| (b) subtração de `μ` do acumulado | `L225: samples[i].s2d=samples[i].s2r - mu*(double)samples[i].pi_x;` | `L141`, `L143: S2d[i] = S2d[i-1] + ap[i]/sqrt((double)primes[i]) - mu_total;` |
+| (c) produto `μ` × contagem | `L221`, `L225` | `L136: printf("  Drift em X=10M: μ × π(X) = %.1f\n", mu_total * primes.size());` |
 
-### Próximo Passo para Fechar
+`fontes com a rotina completa: 2 de 2`. **A cláusula não dispara**, e por isso a divergência de
+`OP-309` **não** é erro de nome.
 
-Para medir θ_EC corretamente, precisamos:
+Que `L143` seja algebricamente `S₂(X) − μ·π(X)` é leitura minha, não saída de programa, e é
+elementar: a recorrência subtrai `mu_total` uma vez por primo, e no índice `i` já foram `i+1`
+primos, logo `S2d[i] = S2[i] − mu_total·(i+1)`, com `i+1 = π(p_i)` porque o vetor `primes` é
+denso a partir de `p=2` (`L101-L103`). `L136` imprime esse mesmo produto sob o nome `μ × π(X)`,
+que é a forma fechada da recorrência.
 
-1. **Subtrair o drift**: Estimar $C$ via $L(E,1)$ e computar $\sum a_p - C \cdot \text{Li}(X)$
-2. **Ou escalar V9 para 10⁸ primos**: O noise X^{0.5} = 10⁴ dominaria o drift X^{1}/ln(X) ≈ 5×10⁶ — **ainda insuficiente**
-3. **Melhor abordagem**: Usar a soma $\sum a_p \cdot \log p / p$ (S3), que converge mais rapidamente
-
-## Dados Observados
-
-S_E(X)/X^{0.5} diverge monotonicamente de ~3 a ~-285 em [100, 2M].
-S_E(X)/X^{0.8} oscila entre -2.2 e +1.4 — confirmando θ ≈ 0.8 na escala atual.
-
-## Status
-
-- ✅ `m2_elliptic_grh.cpp` (4s, 148K primos)
-- ✅ `m2_ec_detrended.cpp` (26s, 664K primos)
-- ✅ `m2_ec_fast.cpp` (**37 min, 50.8M primos, Cornacchia + segmented sieve**)
-- 🎯 **θ_EC = 0.894** com detrend exato — redução de 1.10 → 0.89
-- 📊 M₂(α=0.40) estável em 6.3 décadas (0.1–0.8)
-- 📌 Próximo: detrend de 2ª ordem (subtrair Li(X) exato em vez de tendência linear) pode fechar θ→0.5
-
-## legacy/brain/pesquisas/primos_curva_eliptica/PREPRINT_SCHOOF_M2.md
-
-# 🚀 Universalidade GRH em Curvas Elípticas via Algoritmo de Schoof Nativo
-
-**Documento de Pesquisa: Síntese de Fim de Fase (Maio 2026)**
-
-Este documento consolida a evolução arquitetônica na investigação da Hipótese de Riemann Generalizada (GRH) para curvas elípticas: a libertação das heurísticas de Multiplicação Complexa (CM) através da implementação ultrarrápida do **Algoritmo de Schoof em $O(\log^5 p)$**.
-
----
-
-## 1. O Problema Histórico: O Gargalo de Hasse
-A contagem de pontos na fronteira espectral (Funções-L) deforma-se sob a complexidade computacional. A contagem trivial leva $O(p)$, limitando a extração do traço de Frobenius ($a_p$) a poucas dezenas de milhares de primos.
-
-Até a Fase 5, nosso termômetro espectral `M2` sobrevivia de um desvio elegante: usando curvas com CM estrita (como a `secp256k1`: $y^2 = x^3 + 7$), reduzíamos a busca ao algoritmo de Cornacchia ($O(\log p)$) e avaliações Eisenstein. Isso permitiu escanear **50.8 Milhões de primos**, mas ancorou a universalidade da pesquisa a uma anomalia algébrica (a Curva CM).
-
-## 2. A Ruptura de Schoof: Álgebra de Corpo Finito
-O Algoritmo de Schoof calcula $a_p$ deterministicamente em tempo polinomial $O(\log^5 p)$ operando sobre o anel quociente $\mathbb{F}_p[x] / (\psi_\ell)$.
-
-### A. Correção do "Bug a=0"
-Implementamos a base em JS (`schoof.js`). Detectamos e corrigimos o erro fatal na matriz de coeficientes do polinômio de divisão $\phi_4$. Antes encoberto pela ausência do termo $a$ na curva do Bitcoin, a correção eliminou 100% dos _fallbacks_ de força bruta. Validação: **1653/1653 testes com zero fallbacks**.
-
-### B. Confirmação do Semicírculo de Sato-Tate
-Usando Schoof em $p \approx 10^{10}$, extraímos a prova definitiva sobre o "Filtro Primorial":
-- **secp256k1 (Curva CM):** O fatoramento em $N_p$ exibe a Lei do Ressonador, com amplificação ($O/E \approx 1.80$) para primos split $\left(\frac{-3}{q}\right) = +1$ e supressão ($O/E \approx 0.69$) para primos inertes.
-- **Curva Genérica ($y^2 = x^3 + 3x + 5$):** O filtro desapareceu completamente. $R(q) \approx 1.0$ para todo $q$, confirmando a distribuição Sato-Tate pura.
-
----
-
-## 3. Escalabilidade Térmica: A Migração C++ 128-bit
-Para atingir o regime de integração espectral de L(E,s), o algoritmo JS (330ms em $10^{10}$) não suportava a barreira do Bilhão.
-
-**O Truque de Engenharia:** Evitamos a `libgmp`. Para $p \leq 10^{10}$, os produtos intermediários satisfazem $c_i \cdot c_j < p^2 \approx 10^{20} < 2^{127}$, cabendo perfeitamente no tipo nativo `__int128`.
-
-| Motor | Tempo em $p \approx 10^{10}$ | Speedup |
-|-------|------------------------------|---------|
-| JavaScript (V8 BigInt) | ~330 ms | 1× |
-| C++ (`__int128`) | ~17 ms | ~19× |
-
----
-
-## 4. Rodada Completa do M2: Resultados Reais
-
-A execução completa do `m2_schoof.exe` finalizou com sucesso em **35.5 minutos**:
-
-```text
-╔═══════════════════════════════════════════════════════════════╗
-║  M₂ SCHOOF FAST: Schoof C++ (int128) + 10⁷ primos          ║
-╚═══════════════════════════════════════════════════════════════╝
-
-  Total: 664579 primes (332194 split), S2=-493.04
-  Tempo a_p: 2127.3s
-  Drift μ = -0.00074188 per primo
-```
-
-### Tabela M₂ Detrended
-
-| Janela | α=-0.10 | α=0.00 | α=0.10 | α=0.20 | α=0.30 | α=0.40 | α=0.50 | n |
-|--------|---------|--------|--------|--------|--------|--------|--------|---|
-| [500,5K] | 498.5 | 111.8 | 25.4 | 5.8 | 1.4 | 0.3 | 0.1 | 212 |
-| [5K,50K] | 3849.8 | 509.4 | 68.1 | 9.2 | 1.3 | 0.2 | 0.0 | 232 |
-| [50K,500K] | 403492 | 32112 | 2569.5 | 206.8 | 16.8 | 1.4 | 0.1 | 232 |
-| [500K,5M] | 995459 | 56047 | 3212.2 | 187.5 | 11.2 | 0.7 | 0.0 | 233 |
-| [5M,50M] | 462158 | 19122 | 792.5 | 32.9 | 1.4 | 0.1 | 0.0 | 69 |
-
-### θ_eff Global
+### 4.2 Cláusula 2 — "os dois `MAX_P` são iguais": **não dispara**
 
 ```
-α = 0.5120 → θ_EC = 1.012  (CV = 0.751)
+m2_ec_fast.cpp         L131  MAX_P = 1000000000  (10^9)   const i64 MAX_P=1000000000LL; // 10⁹
+m2_ec_detrended.cpp    L 98  MAX_P = 10000000    (10^7)   const int MAX_P = 10000000;  // 10M
+MAX_P iguais? NAO  (razao 100)
 ```
 
-### Interpretação Honesta
+**A rival desta cláusula veio de `RES-T-061` e foi excluída por medição.** `RES-T-061` (linhas
+322–325 do arquivo congelado) mede que `m2_ec_psiE.cpp:135` faz
+`if (argc > 1) MAX_P = atoll(argv[1]);`, e conclui que *ler `MAX_P` no fonte dá o padrão, não a
+escala da corrida*. Se isso valesse aqui, comparar os dois literais não decidiria nada. Medido:
 
-O θ_eff = 1.012 **NÃO** refuta a GRH. O problema é que a Função-L de curvas CM possui um drift secular que **não é linear** em π(X):
+```
+m2_ec_fast.cpp         ocorrencias de argc/argv/getenv: 0   assinatura: L129: int main(){
+m2_ec_detrended.cpp    ocorrencias de argc/argv/getenv: 0   assinatura: L91: int main(){
+MAX_P sobrescritivel em algum dos dois? NAO
+logo o literal e a escala da corrida? SIM
+```
 
-1. **Metade dos primos contribui zero:** Para $p \equiv 2 \pmod{3}$, $a_p = 0$ exato. A soma S(X) efetivamente corre sobre apenas metade dos primos, mas π(X) conta todos. Isso gera um _mismatch_ na base do detrending.
+Nenhum dos dois lê `argv`, `argc` ou `getenv`, e as duas assinaturas de `main` são sem
+parâmetros. O literal **é** a escala. Isto concorda com `RES-T-061` L325, que já registrava que
+os outros dois artefatos daquela lista não leem `argv`.
 
-2. **O drift é logarítmico, não linear:** A fórmula explícita para L(E,s) prediz um drift da forma $-C_E \cdot \text{Li}(\sqrt{X})$, não $\mu \cdot \pi(X)$. Um detrending linear captura apenas o termo principal e deixa um resíduo $\sim \sqrt{X}$ que infla θ_eff de 0.5 para ~1.0.
+O `MAX_P` de `L98` que `RES-T-061` L159 registra — `const int MAX_P = 10000000;`, `10^7` —
+**confere** com o que medi aqui. Não há divergência com `T-061`.
 
-3. **Comparação com ζ(s):** Para a função Zeta de Riemann, medimos θ_Riemann = 0.503 ± 0.019 usando $\psi(X) - X$, onde não há drift secular. A diferença é estrutural, não fundamental.
+### 4.3 Cláusula 3 — "algum fonte não é legível o bastante para localizar a rotina": **não dispara**
 
-**Nota importante sobre a coluna α = 0.5:** Os valores caem monotonicamente de 0.1 a 0.0 em todas as janelas, sugerindo que com remoção perfeita do drift, o resíduo escalaria como $X^{1/2}$ — exatamente o que a GRH prediz.
+Medido nos dois: 6 `#include`, todos de biblioteca padrão, **0** cabeçalhos locais entre aspas,
+`int main()` presente, **0** ocorrências de `fopen`/`ifstream`/`ofstream`/`freopen`. Nenhum dos
+dois lê arquivo de dados externo, e a rotina de detrend foi localizada por linha em ambos (§4.1).
+A pergunta coube em leitura, como a montagem previu.
 
----
+## 5. A pergunta que a tarefa faz: `:40` e `:67` descrevem duas implementações reais?
 
-## 5. Conclusão
-A Frente B completou três marcos fundamentais:
-1. **Lei do Ressonador:** Documentada e provada como artefato exclusivo de CM, com mecanismo governado por $(D/q)$.
-2. **Motor Schoof Nativo:** C++ com `__int128`, 19× mais rápido que JS, sem dependências externas.
-3. **Diagnóstico M₂:** Identificou que o expoente θ ≈ 1.0 é drift residual (não violação de GRH), apontando o caminho correto: subtração via fórmula explícita integral, não regressão linear.
+**Sim, e nenhuma das duas linhas erra o nome do programa.** Os três fatos que sustentam:
+
+1. os dois fontes contêm a rotina (§4.1);
+2. os dois tetos diferem por 100× (§4.2);
+3. a escala de cada fonte **casa com a contagem de primos que o corpus atribui a ele**:
+
+| fonte | `MAX_P` | `π(MAX_P)` | linha do corpus que cita essa contagem |
+|---|---:|---:|---|
+| `m2_ec_fast.cpp` | `10⁹` | `50 847 534` (tabelado) | `05-16:47` "50.8M", `05-16:65` "50.8M primos, θ=0.894", `05-14:8` "50.8M primos até 10⁹", `05-14:55` "37 min, 50.8M primos" |
+| `m2_ec_detrended.cpp` | `10⁷` | `664 579` (crivado, §3) | `05-14:54` "26s, 664K primos", `05-14:10` "θ_EC(detrended, 664K) … Run anterior (10M)" |
+
+**Quem produziu o `0.894` é `m2_ec_fast.cpp`**, e o discriminador é aritmético, não retórico:
+`50.8M` é `π(10⁹)`, que é o `MAX_P` desse fonte; a única linha do corpus que dá θ para a escala
+de `664K` é `05-14:10`, e ela diz `0.96`, não `0.894`. **Isto não fecha `OP-309`**, que é sobre o
+documento: nenhuma linha de `resultados_m2_ec_2026-05-16.md` passou a nomear qual dos dois
+produziu o valor — o documento continua como estava, e a segunda cláusula de morte de `OP-309`
+não foi satisfeita por esta entrega.
+
+## 6. Anomalias (papel §7) — reportadas antes de interpretadas
+
+### 6.1 `RES-T-085` §5.2 identifica `664579` como `π(10⁶)`, e `π(10⁶) = 78 498`
+
+- **Esperado:** que o teste que `T-085` §5.2 propõe para separar "10M primos" de "664K primos"
+  se apoiasse no valor tabelado correto.
+- **Observado:** `RES-T-085` §5.2 escreve *"`664579` é π(10⁶), valor tabelado"* e conclui daí que
+  *"664K primos" seria um run até `10⁶` e "10M primos" um run posterior até o `MAX_P = 10000000`*
+  — isto é, **dois runs**. Meu crivo (§3, portão 1) devolve `π(10⁶) = 78 498` e
+  `π(10⁷) = 664 579`. O output imprime a comparação explicitamente:
+  `664579 == pi(10^6)? NAO` / `664579 == pi(10^7)? SIM`.
+- **Por que é estranho:** com o valor certo, as duas escalas deixam de ser incompatíveis.
+  `10M` é o **teto** `X = MAX_P = 10⁷` e `664K` é `π` **desse mesmo teto**. São a mesma execução
+  descrita por duas grandezas diferentes — teto e contagem —, exatamente a distinção que o papel
+  §6 exige de todo número ("absoluto × relativo, contagem × densidade"). `05-14:10` já traz as
+  duas juntas na mesma linha: *"θ_EC(detrended, 664K) … Run anterior (10M)"*.
+- **Teste que distingue engano documental de duas execuções:** o que rodei — comparar `664579`
+  com `π(10⁶)` e `π(10⁷)` por crivo próprio. Distingue porque `664579 = π(10⁷)` é identidade
+  aritmética, não interpretação.
+- **Onde isso pertence:** `OP-310` (aberta, `papel_alvo: agente-cientifico`) foi criada sobre
+  exatamente essas duas escalas. **Não abri oportunidade nova**; propus a correção em
+  `outbox/propostas.md`, porque o achado é sobre `RES-T-085` e sobre `OP-310`, e não é desta
+  tarefa consertá-los. `OP-310` não está no bundle: o que afirmo dela vem da citação em
+  `RC-T-085` (`## Oportunidades`), que está congelada, e não de leitura do arquivo.
+
+### 6.2 O detrend é a mesma fórmula, mas o que entra nele não é a mesma soma
+
+- **Esperado:** que "o mesmo detrend" e "o mesmo número detrendado" fossem a mesma afirmação.
+- **Observado:** a fórmula é a mesma (§4.1), e o **motor de `a_p` que a alimenta é diferente**:
+
+| eixo | `m2_ec_fast.cpp` | `m2_ec_detrended.cpp` |
+|---|---|---|
+| motor de `a_p` | `L99: if(!cornacchia(p,s,t)&&!eisenstein_bf(p,s,t))return 0;` | `L81: if(!eisenstein(p,s,t))return 0;` |
+| teto da busca de ponto na curva | `L103: for(i64 x=1;x<200;x++)` | `L68: for(long long x=1;x<p&&x<1000;x++)` |
+
+- **Por que é estranho:** `μ` é a média de `a_p/√p` sobre **todos** os primos da faixa
+  (`L218`, `L131`). Dois motores com taxas de falha diferentes produzem somas diferentes e
+  portanto `μ` diferentes, sem que nada no output acuse. E `OP-288` já mede que `compute_ap` de
+  `m2_ec_detrended.cpp:79-89` devolve `0` em cinco caminhos de falha, num codomínio onde `a_p=0`
+  é também o valor certo do primo inerte — um ponto de busca não encontrado dentro do teto
+  `x<200` (fast) ou `x<min(p,1000)` (detrended) entra na soma como se fosse resposta.
+- **Consequência para a leitura, e ela é a fronteira desta entrega:** "os dois implementam o
+  mesmo detrend" é verdade **da fórmula** e não é garantia **do número**. Comparar `0.894` com
+  `0.96` como se fossem a mesma medida em duas escalas assume que os dois motores concordam, e
+  isso não foi medido — nem por mim, nem por nenhuma fonte do bundle.
+- **Teste que distingue:** rodar os dois `compute_ap` sobre a mesma faixa de primos e contar
+  divergências. **Não rodei** — é execução, e a fronteira desta tarefa é leitura (§8).
+
+### 6.3 `mu_split` é calculado, impresso, e não entra no detrend
+
+`m2_ec_detrended.cpp:132` define `double mu_split = sum_apsp / count_nonzero;` e `L135` o
+imprime; o detrend de `L141`/`L143` usa `mu_total`, não `mu_split`. `m2_ec_fast.cpp` não tem o
+símbolo (`mu alternativo … fast: (nenhuma linha casa)`). É diferença entre os dois fontes que
+**não** é diferença de detrend — registro para que quem diffar os dois não a leia como tal.
+
+### 6.4 O qualificador "detrend com π(X) exato" não discrimina os dois
+
+Lendo `resultados_m2_ec_2026-05-14.md:9`, a linha `θ_EC(detrended, 50M) | 0.894 | 0.686` traz a
+nota *"Detrend com π(X) exato"*, que se lê como a propriedade que separa esse run do de `:10`.
+Pela leitura dos fontes, **os dois** usam contagem exata de primos: `fast` guarda `pi_x` por
+amostra (`L145`, `L169`, `L200`, `L225`) e `detrended` usa o índice `i+1` do vetor denso
+(`L143`), que é `π(p_i)`. O que separa os dois runs é a escala e o motor de `a_p`, não a exatidão
+de `π`. Anomalia de rótulo, não de código.
+
+### 6.5 Propriedade compartilhada que nenhum dos dois documenta
+
+Nos dois fontes `μ` é estimado sobre a faixa **inteira** (até `MAX_P`) e depois subtraído em cada
+`X` amostrado, inclusive nos `X` muito menores que `MAX_P` (`L218`+`L225` em fast; `L131`+`L143`
+em detrended). Isto é, o valor detrendado em `X` usa informação de primos **acima** de `X`. É
+igual nos dois — não é diferença, e não afeta nenhuma cláusula —, mas é premissa que qualquer
+leitura de `θ` herda, e não achei linha em nenhum dos dois documentos congelados que a declare.
+
+## 7. Explicações rivais
+
+**Rival 1 — `:67` seria rótulo herdado do nome do arquivo, sem implementação real.** Excluída:
+`L131`, `L141` e `L143` de `m2_ec_detrended.cpp` são a implementação, e `L136` imprime o produto
+`μ × π(X)` com esse nome. O rótulo tem lastro no código.
+
+**Rival 2 — `:40` atribuiria a `m2_ec_fast.cpp` um detrend que ele não faz.** Excluída: `L225` é
+literalmente `s2r - mu*pi_x`.
+
+**Rival 3, e é a que sobrevive parcialmente — "mesma fórmula" seria suficiente para "mesmo
+detrend".** Não excluída, e por isso está na §6.2 como anomalia e na §8 como limite: a fórmula é
+idêntica, a entrada dela não foi comparada, e um teste de leitura não podia compará-la.
+
+**Rival 4 — os dois `MAX_P` seriam iguais e a diferença estaria só na prosa.** Excluída pela
+medição 1: `10⁹` contra `10⁷`, com a linha de cada um.
+
+**Rival 5, herdada de `RES-T-061` — o literal `MAX_P` seria só o padrão, sobrescritível por
+`argv`, e a comparação de literais não decidiria a escala.** Excluída por medição: `0` ocorrências
+de `argc`/`argv`/`getenv` nos dois fontes, `main()` sem parâmetros em ambos (§4.2). Esta rival não
+é minha: veio de `RES-T-061` L322-325, que a mede em `m2_ec_psiE.cpp`, e teria invalidado a
+cláusula 2 se eu não a tivesse rodado.
+
+## 8. Limitações e o que ficou fora do escopo
+
+- **Não compilei nem executei** nenhum dos dois programas. Toda afirmação sobre o que eles
+  *fazem* é leitura de fonte congelado, com a linha citada; nenhuma é medição de execução.
+- **Não comparei os `a_p` produzidos pelos dois motores** (§6.2). É a pergunta que este resultado
+  abre e não fecha.
+- **Não toquei `θ_EC`, GRH, nem o estado de `C-013`.** A cerca do bundle é explícita: `R-09`
+  retrata *"Σa_p/√p é soma correta para M₂ EC"* e os dois fontes computam essa soma; `C-013` está
+  com `⚠️` em `REGISTRY.md:101` e `OP-294` mede que o registro discorda de si sobre ele. Minha
+  pergunta é documental — *que rotina cada fonte implementa* — e sobrevive a `R-09` sem depender
+  dele. **Nada aqui promove claim**, e o `0.894` é citado apenas como string que aparece em linha
+  de documento, nunca como valor validado.
+- **Não remedi o cruzamento escala × quantidade de `T-085` e não rearbitrei a lista de `:64-68`**
+  (`OP-151`), como a fronteira do bundle manda.
+- `π(10⁹)` entra tabelado, não crivado (§3).
+- `OP-310` e `LOG_PESQUISA.md` não estão no bundle; o que digo dos dois vem de citação congelada
+  (`RC-T-085` e `RES-T-085` §5.2), e está marcado como tal na §6.1.
+- **`OP-309` não é fechada por esta entrega** (§5), e sua primeira cláusula de morte — "apenas um
+  dos dois contém subtração" — foi medida e **não** dispara.
+
+## 9. Propostas
+
+Três, em `outbox/propostas.md`: a correção de `RES-T-085` §5.2 / `OP-310` (§6.1), a comparação
+dos dois motores de `a_p` (§6.2), e o registro do rótulo de `05-14:9` (§6.4). Não julgo nenhuma
+delas.
+
+## 10. Proveniência
+
+| artefato | o que é |
+|---|---|
+| `outbox/codigo/medicao.js` | o programa; lê só `bundle/arquivos/`, escreve só a tabela |
+| `outbox/tabelas/saida_medicao.txt` | saída integral da única execução, com os dois portões |
+
+**Abri e li**, tudo de `bundle/arquivos/`: os dois `.cpp` (integrais, `sha256` conferido §3), os
+dois `resultados_m2_ec_*.md` (integrais), `RES-T-085` §5, `RC-T-085` (seção `## Oportunidades` e
+o menor conserto), `RES-T-061` (as linhas de `MAX_P`: 159, 248, 322-325), `OP-309` (integral),
+`OP-288` (`## Oportunidade`), e o papel `agente-cientifico` (integral).
+
+**Não abri, e o que digo delas vem de citação já congelada em `instrucoes.md`, não de leitura
+minha:** `REGISTRY.md`, `RETRACTIONS.md`, `STATE.md`, `OP-294`, `OP-151`. Toda afirmação sobre
+`R-09`, `C-013` e `C-108` nesta entrega é repasse dessa citação — está na §8 como cerca, e não
+sustenta nenhuma conclusão minha. `OP-310` e `LOG_PESQUISA.md` não estão no bundle (§6.1).
 
 ## research/MANIFESTO.md
 
@@ -2175,7 +2438,7 @@ Decisao revisada + evento canonico unico.
 ## 8. Dono
 
 Guilherme conserva autoria e as decisoes reservadas pelas normas superiores: originalidade
-final, publicacao, alteracao de governanca protegida, escrita em `obsidian/` e veto — a
+final, publicacao, alteracao de governanca protegida, escrita em `legacy/` e veto — a
 qualquer momento, sem justificar. O destino das oportunidades da fila e decisao do
 `planejador` (`DEC-004`); o dono pode reverter, e nada espera por ele. Promocao e
 retratacao passam pela barra de `AGENTS.md` §2.5, que vale inclusive para ele.
@@ -2512,7 +2775,7 @@ front matter — um só vocabulário, três portadores.
 
 ## 5. Fronteira de aplicação
 
-Vale para `research/`. Arquivo legado sob `obsidian/` recebe cabeçalho **apenas** quando
+Vale para `research/`. Arquivo legado sob `legacy/` recebe cabeçalho **apenas** quando
 migrado, pelo protocolo de migração — reescrever cabeçalho de artefato histórico apagaria
 a proveniência que a migração existe para preservar.
 
@@ -2629,7 +2892,7 @@ Duas respostas negativas bastam para recusar.
 - **criar tarefa sem critério de morte.** É a regra que impede o sistema de rodar para sempre
   sem concluir — a falha exata do loop legado;
 - **criar acima do teto da fila.** Fila que só cresce é indistinguível de sistema quebrado;
-- **escrever em `obsidian/`**;
+- **escrever em `legacy/`**;
 - **executar a tarefa que você criou.** Criar e executar são atores distintos, e o fluxo
   confere;
 - **recusar em silêncio.** Recusa exige motivo escrito. Item parado sem decisão trava a fila,
@@ -2756,7 +3019,7 @@ ele, e traçar o plano é trabalho do diretor, não seu.
 - **dirige o lab que abriu** — traçar plano é do diretor, e são atores distintos;
 - **executa, promove, classifica ou conclui**;
 - **abre lab sem critério de encerramento**;
-- **escreve em `obsidian/`**.
+- **escreve em `legacy/`**.
 
 ## 6. Limite
 
@@ -2860,7 +3123,7 @@ próximo diretor de recomeçar do zero.
   oportunidade;
 - **repete técnica listada em "técnicas descartadas"** sem dizer, por escrito, o que mudou
   desde a falha anterior;
-- **escreve em `obsidian/`**.
+- **escreve em `legacy/`**.
 
 ## 6. Suas saídas
 
@@ -3027,7 +3290,7 @@ rejeita (`falhou`) com motivo escrito — escalar ao dono deixou de ser saída (
 
 ## 9. Saída
 
-`avaliacao.revisao_critica` na `outbox/`, com: `## Contrato e execução` (o que foi
+`avaliacao.revisao_critica` em `research/revisoes/`, com: `## Contrato e execução` (o que foi
 prometido × o que foi medido, e a lacuna), `## Achados` (severidade e **menor conserto**
 por item), `## Explicação rival`, `## O que não caiu`, `## Oportunidades`.
 
@@ -3377,7 +3640,7 @@ recuperar o que se perdeu.
 
 | Entidade | Origem atual | Destino | Fase | Origem legada | Hash legado | Atualizado em |
 |---|---|---|---|---|---|---|
-| SRC-BRAIN-REGISTRY | obsidian | | legado | legacy/brain/REGISTRY.md | 6b62cde389b477e9d6bc0cd569b258fadef887d410c8e74287f275d179606003 | 2026-08-04T00:00:00-03:00 |
+| SRC-BRAIN-REGISTRY | obsidian | | legado | legacy/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-04T00:00:00-03:00 |
 | SRC-BRAIN-STATE | obsidian | | legado | legacy/brain/.research/STATE.md | 1abcb23d25b020939d75ddcf6ea497a8451f168bea10069d5873b6b5168127ab | 2026-08-04T00:00:00-03:00 |
 | SRC-BRAIN-RETRACTIONS | obsidian | | legado | legacy/brain/.research/RETRACTIONS.md | 662e222bdca8dd60c6e7493c003e7a18c0b2a4b24e7710212c0568f8ecda902d | 2026-08-04T00:00:00-03:00 |
 | SRC-BRAIN-ROADMAP | obsidian | | legado | legacy/brain/ROADMAP.md | bd7f1a0a6b8a38e0fd5e0fa797930a054febcb3cfee695a7c3edd0987cb8aa52 | 2026-08-04T00:00:00-03:00 |
@@ -3421,89 +3684,89 @@ recuperar o que se perdeu.
 | MER-P-003 | obsidian | research/linhagens/mer/MER-P-003.md | validada | legacy/labs/mertens_oscilacao_segunda_ordem/pesquisa/propostas/P-003-erro-de-contagem-carrega-a-oscilacao.md | 9b123c3c1537fdd76eb8a3597cdb8abbb2f4c3590f735b0a45c80e6e144ea81b | 2026-08-10T00:00:00-03:00 |
 | MER-P-004 | obsidian | research/linhagens/mer/MER-P-004.md | validada | legacy/labs/mertens_oscilacao_segunda_ordem/pesquisa/propostas/P-004-erro-de-contagem-aninhado.md | 196f8c94b070f4748ba209ec9640070b2c040d5da47b552ea010635c14b90500 | 2026-08-10T00:00:00-03:00 |
 | MER-VEREDITO-P-004-2026-07-26T01-12-03-054Z | obsidian | research/linhagens/mer/MER-veredito-p-004-2026-07-26t01-12-03-054z.md | validada | legacy/labs/mertens_oscilacao_segunda_ordem/pesquisa/vereditos/veredito-P-004-2026-07-26T01-12-03-054Z.md | 1db2b43f0688eab7bb3213a9549bca3cd6e042d3146704f24064cd160678f562 | 2026-08-10T00:00:00-03:00 |
-| C-106 | obsidian | research/evidencias/brain/C-106/evidencia.md | preparada | legacy/brain/REGISTRY.md | 6b62cde389b477e9d6bc0cd569b258fadef887d410c8e74287f275d179606003 | 2026-08-11T02:37:16.612Z |
-| C-001 | obsidian | research/evidencias/brain/C-001/evidencia.md | preparada | legacy/brain/REGISTRY.md | 6b62cde389b477e9d6bc0cd569b258fadef887d410c8e74287f275d179606003 | 2026-08-11T02:37:53.032Z |
-| C-002 | obsidian | research/evidencias/brain/C-002/evidencia.md | preparada | legacy/brain/REGISTRY.md | 6b62cde389b477e9d6bc0cd569b258fadef887d410c8e74287f275d179606003 | 2026-08-11T02:37:53.167Z |
-| C-003 | obsidian | research/evidencias/brain/C-003/evidencia.md | preparada | legacy/brain/REGISTRY.md | 6b62cde389b477e9d6bc0cd569b258fadef887d410c8e74287f275d179606003 | 2026-08-11T02:37:53.314Z |
-| C-004 | obsidian | research/evidencias/brain/C-004/evidencia.md | preparada | legacy/brain/REGISTRY.md | 6b62cde389b477e9d6bc0cd569b258fadef887d410c8e74287f275d179606003 | 2026-08-11T02:37:53.459Z |
-| C-010 | obsidian | research/evidencias/brain/C-010/evidencia.md | preparada | legacy/brain/REGISTRY.md | 6b62cde389b477e9d6bc0cd569b258fadef887d410c8e74287f275d179606003 | 2026-08-11T02:37:53.567Z |
-| C-011 | obsidian | research/evidencias/brain/C-011/evidencia.md | preparada | legacy/brain/REGISTRY.md | 6b62cde389b477e9d6bc0cd569b258fadef887d410c8e74287f275d179606003 | 2026-08-11T02:37:53.711Z |
-| C-014 | obsidian | research/evidencias/brain/C-014/evidencia.md | preparada | legacy/brain/REGISTRY.md | 6b62cde389b477e9d6bc0cd569b258fadef887d410c8e74287f275d179606003 | 2026-08-11T02:37:53.872Z |
-| C-015 | obsidian | research/evidencias/brain/C-015/evidencia.md | preparada | legacy/brain/REGISTRY.md | 6b62cde389b477e9d6bc0cd569b258fadef887d410c8e74287f275d179606003 | 2026-08-11T02:37:54.000Z |
-| C-016 | obsidian | research/evidencias/brain/C-016/evidencia.md | preparada | legacy/brain/REGISTRY.md | 6b62cde389b477e9d6bc0cd569b258fadef887d410c8e74287f275d179606003 | 2026-08-11T02:37:54.143Z |
-| C-017 | obsidian | research/evidencias/brain/C-017/evidencia.md | preparada | legacy/brain/REGISTRY.md | 6b62cde389b477e9d6bc0cd569b258fadef887d410c8e74287f275d179606003 | 2026-08-11T02:37:54.297Z |
-| C-018 | obsidian | research/evidencias/brain/C-018/evidencia.md | preparada | legacy/brain/REGISTRY.md | 6b62cde389b477e9d6bc0cd569b258fadef887d410c8e74287f275d179606003 | 2026-08-11T02:37:54.454Z |
-| C-019 | obsidian | research/evidencias/brain/C-019/evidencia.md | preparada | legacy/brain/REGISTRY.md | 6b62cde389b477e9d6bc0cd569b258fadef887d410c8e74287f275d179606003 | 2026-08-11T02:37:54.606Z |
-| C-107 | obsidian | research/evidencias/brain/C-107/evidencia.md | preparada | legacy/brain/REGISTRY.md | 6b62cde389b477e9d6bc0cd569b258fadef887d410c8e74287f275d179606003 | 2026-08-11T02:37:54.753Z |
-| C-108 | obsidian | research/evidencias/brain/C-108/evidencia.md | preparada | legacy/brain/REGISTRY.md | 6b62cde389b477e9d6bc0cd569b258fadef887d410c8e74287f275d179606003 | 2026-08-11T02:37:54.861Z |
-| C-021 | obsidian | research/evidencias/brain/C-021/evidencia.md | preparada | legacy/brain/REGISTRY.md | 6b62cde389b477e9d6bc0cd569b258fadef887d410c8e74287f275d179606003 | 2026-08-11T02:37:54.969Z |
-| C-074 | obsidian | research/evidencias/brain/C-074/evidencia.md | preparada | legacy/brain/REGISTRY.md | 6b62cde389b477e9d6bc0cd569b258fadef887d410c8e74287f275d179606003 | 2026-08-11T02:37:55.107Z |
-| C-075 | obsidian | research/evidencias/brain/C-075/evidencia.md | preparada | legacy/brain/REGISTRY.md | 6b62cde389b477e9d6bc0cd569b258fadef887d410c8e74287f275d179606003 | 2026-08-11T02:37:55.247Z |
-| C-076 | obsidian | research/evidencias/brain/C-076/evidencia.md | preparada | legacy/brain/REGISTRY.md | 6b62cde389b477e9d6bc0cd569b258fadef887d410c8e74287f275d179606003 | 2026-08-11T02:37:55.369Z |
-| C-077 | obsidian | research/evidencias/brain/C-077/evidencia.md | preparada | legacy/brain/REGISTRY.md | 6b62cde389b477e9d6bc0cd569b258fadef887d410c8e74287f275d179606003 | 2026-08-11T02:37:55.512Z |
-| C-078 | obsidian | research/evidencias/brain/C-078/evidencia.md | preparada | legacy/brain/REGISTRY.md | 6b62cde389b477e9d6bc0cd569b258fadef887d410c8e74287f275d179606003 | 2026-08-11T02:37:55.650Z |
-| C-079 | obsidian | research/evidencias/brain/C-079/evidencia.md | preparada | legacy/brain/REGISTRY.md | 6b62cde389b477e9d6bc0cd569b258fadef887d410c8e74287f275d179606003 | 2026-08-11T02:37:55.796Z |
-| C-080 | obsidian | research/evidencias/brain/C-080/evidencia.md | preparada | legacy/brain/REGISTRY.md | 6b62cde389b477e9d6bc0cd569b258fadef887d410c8e74287f275d179606003 | 2026-08-11T02:37:55.914Z |
-| C-081 | obsidian | research/evidencias/brain/C-081/evidencia.md | preparada | legacy/brain/REGISTRY.md | 6b62cde389b477e9d6bc0cd569b258fadef887d410c8e74287f275d179606003 | 2026-08-11T03:11:21.361Z |
-| C-082 | obsidian | research/evidencias/brain/C-082/evidencia.md | preparada | legacy/brain/REGISTRY.md | 6b62cde389b477e9d6bc0cd569b258fadef887d410c8e74287f275d179606003 | 2026-08-11T03:11:21.517Z |
-| C-084 | obsidian | research/evidencias/brain/C-084/evidencia.md | preparada | legacy/brain/REGISTRY.md | 6b62cde389b477e9d6bc0cd569b258fadef887d410c8e74287f275d179606003 | 2026-08-11T03:11:21.660Z |
-| C-085 | obsidian | research/evidencias/brain/C-085/evidencia.md | preparada | legacy/brain/REGISTRY.md | 6b62cde389b477e9d6bc0cd569b258fadef887d410c8e74287f275d179606003 | 2026-08-11T03:11:21.873Z |
-| C-086 | obsidian | research/evidencias/brain/C-086/evidencia.md | preparada | legacy/brain/REGISTRY.md | 6b62cde389b477e9d6bc0cd569b258fadef887d410c8e74287f275d179606003 | 2026-08-11T03:11:22.009Z |
-| C-087 | obsidian | research/evidencias/brain/C-087/evidencia.md | preparada | legacy/brain/REGISTRY.md | 6b62cde389b477e9d6bc0cd569b258fadef887d410c8e74287f275d179606003 | 2026-08-11T03:11:22.138Z |
-| C-088 | obsidian | research/evidencias/brain/C-088/evidencia.md | preparada | legacy/brain/REGISTRY.md | 6b62cde389b477e9d6bc0cd569b258fadef887d410c8e74287f275d179606003 | 2026-08-11T03:11:22.261Z |
-| C-089 | obsidian | research/evidencias/brain/C-089/evidencia.md | preparada | legacy/brain/REGISTRY.md | 6b62cde389b477e9d6bc0cd569b258fadef887d410c8e74287f275d179606003 | 2026-08-11T03:11:22.357Z |
-| C-095 | obsidian | research/evidencias/brain/C-095/evidencia.md | preparada | legacy/brain/REGISTRY.md | 6b62cde389b477e9d6bc0cd569b258fadef887d410c8e74287f275d179606003 | 2026-08-11T03:11:22.475Z |
-| C-096 | obsidian | research/evidencias/brain/C-096/evidencia.md | preparada | legacy/brain/REGISTRY.md | 6b62cde389b477e9d6bc0cd569b258fadef887d410c8e74287f275d179606003 | 2026-08-11T03:11:22.588Z |
-| C-097 | obsidian | research/evidencias/brain/C-097/evidencia.md | preparada | legacy/brain/REGISTRY.md | 6b62cde389b477e9d6bc0cd569b258fadef887d410c8e74287f275d179606003 | 2026-08-11T03:11:22.706Z |
-| C-098 | obsidian | research/evidencias/brain/C-098/evidencia.md | preparada | legacy/brain/REGISTRY.md | 6b62cde389b477e9d6bc0cd569b258fadef887d410c8e74287f275d179606003 | 2026-08-11T03:11:22.833Z |
-| C-099 | obsidian | research/evidencias/brain/C-099/evidencia.md | preparada | legacy/brain/REGISTRY.md | 6b62cde389b477e9d6bc0cd569b258fadef887d410c8e74287f275d179606003 | 2026-08-11T03:11:22.958Z |
-| C-030 | obsidian | research/evidencias/brain/C-030/evidencia.md | preparada | legacy/brain/REGISTRY.md | 6b62cde389b477e9d6bc0cd569b258fadef887d410c8e74287f275d179606003 | 2026-08-11T03:11:23.062Z |
-| C-031 | obsidian | research/evidencias/brain/C-031/evidencia.md | preparada | legacy/brain/REGISTRY.md | 6b62cde389b477e9d6bc0cd569b258fadef887d410c8e74287f275d179606003 | 2026-08-11T03:11:23.178Z |
-| C-032 | obsidian | research/evidencias/brain/C-032/evidencia.md | preparada | legacy/brain/REGISTRY.md | 6b62cde389b477e9d6bc0cd569b258fadef887d410c8e74287f275d179606003 | 2026-08-11T03:11:23.311Z |
-| C-033 | obsidian | research/evidencias/brain/C-033/evidencia.md | preparada | legacy/brain/REGISTRY.md | 6b62cde389b477e9d6bc0cd569b258fadef887d410c8e74287f275d179606003 | 2026-08-11T03:11:23.473Z |
-| C-034 | obsidian | research/evidencias/brain/C-034/evidencia.md | preparada | legacy/brain/REGISTRY.md | 6b62cde389b477e9d6bc0cd569b258fadef887d410c8e74287f275d179606003 | 2026-08-11T03:11:23.628Z |
-| C-109 | obsidian | research/evidencias/brain/C-109/evidencia.md | preparada | legacy/brain/REGISTRY.md | 6b62cde389b477e9d6bc0cd569b258fadef887d410c8e74287f275d179606003 | 2026-08-11T03:11:23.767Z |
-| C-110 | obsidian | research/evidencias/brain/C-110/evidencia.md | preparada | legacy/brain/REGISTRY.md | 6b62cde389b477e9d6bc0cd569b258fadef887d410c8e74287f275d179606003 | 2026-08-11T03:11:23.906Z |
-| C-111 | obsidian | research/evidencias/brain/C-111/evidencia.md | preparada | legacy/brain/REGISTRY.md | 6b62cde389b477e9d6bc0cd569b258fadef887d410c8e74287f275d179606003 | 2026-08-11T03:11:24.051Z |
-| C-040 | obsidian | research/evidencias/brain/C-040/evidencia.md | preparada | legacy/brain/REGISTRY.md | 6b62cde389b477e9d6bc0cd569b258fadef887d410c8e74287f275d179606003 | 2026-08-11T03:11:24.188Z |
-| C-041 | obsidian | research/evidencias/brain/C-041/evidencia.md | preparada | legacy/brain/REGISTRY.md | 6b62cde389b477e9d6bc0cd569b258fadef887d410c8e74287f275d179606003 | 2026-08-11T03:11:24.317Z |
-| C-042 | obsidian | research/evidencias/brain/C-042/evidencia.md | preparada | legacy/brain/REGISTRY.md | 6b62cde389b477e9d6bc0cd569b258fadef887d410c8e74287f275d179606003 | 2026-08-11T03:11:24.430Z |
-| C-045 | obsidian | research/evidencias/brain/C-045/evidencia.md | preparada | legacy/brain/REGISTRY.md | 6b62cde389b477e9d6bc0cd569b258fadef887d410c8e74287f275d179606003 | 2026-08-11T14:41:49.160Z |
-| C-046 | obsidian | research/evidencias/brain/C-046/evidencia.md | preparada | legacy/brain/REGISTRY.md | 6b62cde389b477e9d6bc0cd569b258fadef887d410c8e74287f275d179606003 | 2026-08-11T14:41:49.407Z |
-| C-050 | obsidian | research/evidencias/brain/C-050/evidencia.md | preparada | legacy/brain/REGISTRY.md | 6b62cde389b477e9d6bc0cd569b258fadef887d410c8e74287f275d179606003 | 2026-08-11T14:41:49.592Z |
-| C-051 | obsidian | research/evidencias/brain/C-051/evidencia.md | preparada | legacy/brain/REGISTRY.md | 6b62cde389b477e9d6bc0cd569b258fadef887d410c8e74287f275d179606003 | 2026-08-11T14:41:49.768Z |
-| C-060 | obsidian | research/evidencias/brain/C-060/evidencia.md | preparada | legacy/brain/REGISTRY.md | 6b62cde389b477e9d6bc0cd569b258fadef887d410c8e74287f275d179606003 | 2026-08-11T14:41:49.892Z |
-| C-061 | obsidian | research/evidencias/brain/C-061/evidencia.md | preparada | legacy/brain/REGISTRY.md | 6b62cde389b477e9d6bc0cd569b258fadef887d410c8e74287f275d179606003 | 2026-08-11T14:41:50.041Z |
-| C-062 | obsidian | research/evidencias/brain/C-062/evidencia.md | preparada | legacy/brain/REGISTRY.md | 6b62cde389b477e9d6bc0cd569b258fadef887d410c8e74287f275d179606003 | 2026-08-11T14:41:50.174Z |
-| C-063 | obsidian | research/evidencias/brain/C-063/evidencia.md | preparada | legacy/brain/REGISTRY.md | 6b62cde389b477e9d6bc0cd569b258fadef887d410c8e74287f275d179606003 | 2026-08-11T14:41:50.310Z |
-| C-064 | obsidian | research/evidencias/brain/C-064/evidencia.md | preparada | legacy/brain/REGISTRY.md | 6b62cde389b477e9d6bc0cd569b258fadef887d410c8e74287f275d179606003 | 2026-08-11T14:41:50.450Z |
-| C-065 | obsidian | research/evidencias/brain/C-065/evidencia.md | preparada | legacy/brain/REGISTRY.md | 6b62cde389b477e9d6bc0cd569b258fadef887d410c8e74287f275d179606003 | 2026-08-11T14:41:50.590Z |
-| C-066 | obsidian | research/evidencias/brain/C-066/evidencia.md | preparada | legacy/brain/REGISTRY.md | 6b62cde389b477e9d6bc0cd569b258fadef887d410c8e74287f275d179606003 | 2026-08-11T14:41:50.737Z |
-| C-067 | obsidian | research/evidencias/brain/C-067/evidencia.md | preparada | legacy/brain/REGISTRY.md | 6b62cde389b477e9d6bc0cd569b258fadef887d410c8e74287f275d179606003 | 2026-08-11T14:41:50.879Z |
-| C-068 | obsidian | research/evidencias/brain/C-068/evidencia.md | preparada | legacy/brain/REGISTRY.md | 6b62cde389b477e9d6bc0cd569b258fadef887d410c8e74287f275d179606003 | 2026-08-11T14:41:51.025Z |
-| C-069 | obsidian | research/evidencias/brain/C-069/evidencia.md | preparada | legacy/brain/REGISTRY.md | 6b62cde389b477e9d6bc0cd569b258fadef887d410c8e74287f275d179606003 | 2026-08-11T14:41:51.163Z |
-| C-070 | obsidian | research/evidencias/brain/C-070/evidencia.md | preparada | legacy/brain/REGISTRY.md | 6b62cde389b477e9d6bc0cd569b258fadef887d410c8e74287f275d179606003 | 2026-08-11T14:41:51.328Z |
-| C-071 | obsidian | research/evidencias/brain/C-071/evidencia.md | preparada | legacy/brain/REGISTRY.md | 6b62cde389b477e9d6bc0cd569b258fadef887d410c8e74287f275d179606003 | 2026-08-11T14:41:51.457Z |
-| C-072 | obsidian | research/evidencias/brain/C-072/evidencia.md | preparada | legacy/brain/REGISTRY.md | 6b62cde389b477e9d6bc0cd569b258fadef887d410c8e74287f275d179606003 | 2026-08-11T14:41:51.597Z |
-| C-073 | obsidian | research/evidencias/brain/C-073/evidencia.md | preparada | legacy/brain/REGISTRY.md | 6b62cde389b477e9d6bc0cd569b258fadef887d410c8e74287f275d179606003 | 2026-08-11T14:41:51.742Z |
-| C-090 | obsidian | research/evidencias/brain/C-090/evidencia.md | preparada | legacy/brain/REGISTRY.md | 6b62cde389b477e9d6bc0cd569b258fadef887d410c8e74287f275d179606003 | 2026-08-11T14:41:51.897Z |
-| C-091 | obsidian | research/evidencias/brain/C-091/evidencia.md | preparada | legacy/brain/REGISTRY.md | 6b62cde389b477e9d6bc0cd569b258fadef887d410c8e74287f275d179606003 | 2026-08-11T14:41:52.042Z |
-| C-100 | obsidian | research/evidencias/brain/C-100/evidencia.md | preparada | legacy/brain/REGISTRY.md | 6b62cde389b477e9d6bc0cd569b258fadef887d410c8e74287f275d179606003 | 2026-08-11T14:41:52.187Z |
-| C-101 | obsidian | research/evidencias/brain/C-101/evidencia.md | preparada | legacy/brain/REGISTRY.md | 6b62cde389b477e9d6bc0cd569b258fadef887d410c8e74287f275d179606003 | 2026-08-11T14:41:52.331Z |
-| C-105 | obsidian | research/evidencias/brain/C-105/evidencia.md | preparada | legacy/brain/REGISTRY.md | 6b62cde389b477e9d6bc0cd569b258fadef887d410c8e74287f275d179606003 | 2026-08-11T14:41:52.476Z |
-| R-01 | obsidian | research/evidencias/brain/R-01/retratacao.md | preparada | legacy/brain/REGISTRY.md | 6b62cde389b477e9d6bc0cd569b258fadef887d410c8e74287f275d179606003 | 2026-08-11T22:05:24.112Z |
-| R-02 | obsidian | research/evidencias/brain/R-02/retratacao.md | preparada | legacy/brain/REGISTRY.md | 6b62cde389b477e9d6bc0cd569b258fadef887d410c8e74287f275d179606003 | 2026-08-11T22:05:24.241Z |
-| R-03 | obsidian | research/evidencias/brain/R-03/retratacao.md | preparada | legacy/brain/REGISTRY.md | 6b62cde389b477e9d6bc0cd569b258fadef887d410c8e74287f275d179606003 | 2026-08-11T22:05:24.382Z |
-| R-04 | obsidian | research/evidencias/brain/R-04/retratacao.md | preparada | legacy/brain/REGISTRY.md | 6b62cde389b477e9d6bc0cd569b258fadef887d410c8e74287f275d179606003 | 2026-08-11T22:05:24.544Z |
-| R-05 | obsidian | research/evidencias/brain/R-05/retratacao.md | preparada | legacy/brain/REGISTRY.md | 6b62cde389b477e9d6bc0cd569b258fadef887d410c8e74287f275d179606003 | 2026-08-11T22:05:24.689Z |
-| R-06 | obsidian | research/evidencias/brain/R-06/retratacao.md | preparada | legacy/brain/REGISTRY.md | 6b62cde389b477e9d6bc0cd569b258fadef887d410c8e74287f275d179606003 | 2026-08-11T22:05:24.818Z |
-| R-07 | obsidian | research/evidencias/brain/R-07/retratacao.md | preparada | legacy/brain/REGISTRY.md | 6b62cde389b477e9d6bc0cd569b258fadef887d410c8e74287f275d179606003 | 2026-08-11T22:05:24.965Z |
-| R-11 | obsidian | research/evidencias/brain/R-11/retratacao.md | preparada | legacy/brain/REGISTRY.md | 6b62cde389b477e9d6bc0cd569b258fadef887d410c8e74287f275d179606003 | 2026-08-11T22:05:25.115Z |
-| R-08 | obsidian | research/evidencias/brain/R-08/retratacao.md | preparada | legacy/brain/REGISTRY.md | 6b62cde389b477e9d6bc0cd569b258fadef887d410c8e74287f275d179606003 | 2026-08-11T22:05:25.254Z |
-| R-09 | obsidian | research/evidencias/brain/R-09/retratacao.md | preparada | legacy/brain/REGISTRY.md | 6b62cde389b477e9d6bc0cd569b258fadef887d410c8e74287f275d179606003 | 2026-08-11T22:05:25.386Z |
-| R-10 | obsidian | research/evidencias/brain/R-10/retratacao.md | preparada | legacy/brain/REGISTRY.md | 6b62cde389b477e9d6bc0cd569b258fadef887d410c8e74287f275d179606003 | 2026-08-11T22:05:25.495Z |
-| R-12 | obsidian | research/evidencias/brain/R-12/retratacao.md | preparada | legacy/brain/REGISTRY.md | 6b62cde389b477e9d6bc0cd569b258fadef887d410c8e74287f275d179606003 | 2026-08-11T22:05:25.648Z |
-| R-13 | obsidian | research/evidencias/brain/R-13/retratacao.md | preparada | legacy/brain/REGISTRY.md | 6b62cde389b477e9d6bc0cd569b258fadef887d410c8e74287f275d179606003 | 2026-08-11T22:05:25.782Z |
+| C-106 | obsidian | research/evidencias/brain/C-106/evidencia.md | preparada | legacy/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T02:37:16.612Z |
+| C-001 | obsidian | research/evidencias/brain/C-001/evidencia.md | preparada | legacy/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T02:37:53.032Z |
+| C-002 | obsidian | research/evidencias/brain/C-002/evidencia.md | preparada | legacy/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T02:37:53.167Z |
+| C-003 | obsidian | research/evidencias/brain/C-003/evidencia.md | preparada | legacy/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T02:37:53.314Z |
+| C-004 | obsidian | research/evidencias/brain/C-004/evidencia.md | preparada | legacy/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T02:37:53.459Z |
+| C-010 | obsidian | research/evidencias/brain/C-010/evidencia.md | preparada | legacy/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T02:37:53.567Z |
+| C-011 | obsidian | research/evidencias/brain/C-011/evidencia.md | preparada | legacy/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T02:37:53.711Z |
+| C-014 | obsidian | research/evidencias/brain/C-014/evidencia.md | preparada | legacy/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T02:37:53.872Z |
+| C-015 | obsidian | research/evidencias/brain/C-015/evidencia.md | preparada | legacy/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T02:37:54.000Z |
+| C-016 | obsidian | research/evidencias/brain/C-016/evidencia.md | preparada | legacy/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T02:37:54.143Z |
+| C-017 | obsidian | research/evidencias/brain/C-017/evidencia.md | preparada | legacy/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T02:37:54.297Z |
+| C-018 | obsidian | research/evidencias/brain/C-018/evidencia.md | preparada | legacy/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T02:37:54.454Z |
+| C-019 | obsidian | research/evidencias/brain/C-019/evidencia.md | preparada | legacy/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T02:37:54.606Z |
+| C-107 | obsidian | research/evidencias/brain/C-107/evidencia.md | preparada | legacy/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T02:37:54.753Z |
+| C-108 | obsidian | research/evidencias/brain/C-108/evidencia.md | preparada | legacy/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T02:37:54.861Z |
+| C-021 | obsidian | research/evidencias/brain/C-021/evidencia.md | preparada | legacy/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T02:37:54.969Z |
+| C-074 | obsidian | research/evidencias/brain/C-074/evidencia.md | preparada | legacy/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T02:37:55.107Z |
+| C-075 | obsidian | research/evidencias/brain/C-075/evidencia.md | preparada | legacy/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T02:37:55.247Z |
+| C-076 | obsidian | research/evidencias/brain/C-076/evidencia.md | preparada | legacy/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T02:37:55.369Z |
+| C-077 | obsidian | research/evidencias/brain/C-077/evidencia.md | preparada | legacy/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T02:37:55.512Z |
+| C-078 | obsidian | research/evidencias/brain/C-078/evidencia.md | preparada | legacy/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T02:37:55.650Z |
+| C-079 | obsidian | research/evidencias/brain/C-079/evidencia.md | preparada | legacy/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T02:37:55.796Z |
+| C-080 | obsidian | research/evidencias/brain/C-080/evidencia.md | preparada | legacy/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T02:37:55.914Z |
+| C-081 | obsidian | research/evidencias/brain/C-081/evidencia.md | preparada | legacy/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T03:11:21.361Z |
+| C-082 | obsidian | research/evidencias/brain/C-082/evidencia.md | preparada | legacy/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T03:11:21.517Z |
+| C-084 | obsidian | research/evidencias/brain/C-084/evidencia.md | preparada | legacy/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T03:11:21.660Z |
+| C-085 | obsidian | research/evidencias/brain/C-085/evidencia.md | preparada | legacy/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T03:11:21.873Z |
+| C-086 | obsidian | research/evidencias/brain/C-086/evidencia.md | preparada | legacy/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T03:11:22.009Z |
+| C-087 | obsidian | research/evidencias/brain/C-087/evidencia.md | preparada | legacy/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T03:11:22.138Z |
+| C-088 | obsidian | research/evidencias/brain/C-088/evidencia.md | preparada | legacy/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T03:11:22.261Z |
+| C-089 | obsidian | research/evidencias/brain/C-089/evidencia.md | preparada | legacy/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T03:11:22.357Z |
+| C-095 | obsidian | research/evidencias/brain/C-095/evidencia.md | preparada | legacy/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T03:11:22.475Z |
+| C-096 | obsidian | research/evidencias/brain/C-096/evidencia.md | preparada | legacy/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T03:11:22.588Z |
+| C-097 | obsidian | research/evidencias/brain/C-097/evidencia.md | preparada | legacy/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T03:11:22.706Z |
+| C-098 | obsidian | research/evidencias/brain/C-098/evidencia.md | preparada | legacy/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T03:11:22.833Z |
+| C-099 | obsidian | research/evidencias/brain/C-099/evidencia.md | preparada | legacy/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T03:11:22.958Z |
+| C-030 | obsidian | research/evidencias/brain/C-030/evidencia.md | preparada | legacy/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T03:11:23.062Z |
+| C-031 | obsidian | research/evidencias/brain/C-031/evidencia.md | preparada | legacy/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T03:11:23.178Z |
+| C-032 | obsidian | research/evidencias/brain/C-032/evidencia.md | preparada | legacy/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T03:11:23.311Z |
+| C-033 | obsidian | research/evidencias/brain/C-033/evidencia.md | preparada | legacy/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T03:11:23.473Z |
+| C-034 | obsidian | research/evidencias/brain/C-034/evidencia.md | preparada | legacy/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T03:11:23.628Z |
+| C-109 | obsidian | research/evidencias/brain/C-109/evidencia.md | preparada | legacy/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T03:11:23.767Z |
+| C-110 | obsidian | research/evidencias/brain/C-110/evidencia.md | preparada | legacy/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T03:11:23.906Z |
+| C-111 | obsidian | research/evidencias/brain/C-111/evidencia.md | preparada | legacy/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T03:11:24.051Z |
+| C-040 | obsidian | research/evidencias/brain/C-040/evidencia.md | preparada | legacy/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T03:11:24.188Z |
+| C-041 | obsidian | research/evidencias/brain/C-041/evidencia.md | preparada | legacy/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T03:11:24.317Z |
+| C-042 | obsidian | research/evidencias/brain/C-042/evidencia.md | preparada | legacy/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T03:11:24.430Z |
+| C-045 | obsidian | research/evidencias/brain/C-045/evidencia.md | preparada | legacy/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T14:41:49.160Z |
+| C-046 | obsidian | research/evidencias/brain/C-046/evidencia.md | preparada | legacy/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T14:41:49.407Z |
+| C-050 | obsidian | research/evidencias/brain/C-050/evidencia.md | preparada | legacy/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T14:41:49.592Z |
+| C-051 | obsidian | research/evidencias/brain/C-051/evidencia.md | preparada | legacy/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T14:41:49.768Z |
+| C-060 | obsidian | research/evidencias/brain/C-060/evidencia.md | preparada | legacy/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T14:41:49.892Z |
+| C-061 | obsidian | research/evidencias/brain/C-061/evidencia.md | preparada | legacy/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T14:41:50.041Z |
+| C-062 | obsidian | research/evidencias/brain/C-062/evidencia.md | preparada | legacy/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T14:41:50.174Z |
+| C-063 | obsidian | research/evidencias/brain/C-063/evidencia.md | preparada | legacy/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T14:41:50.310Z |
+| C-064 | obsidian | research/evidencias/brain/C-064/evidencia.md | preparada | legacy/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T14:41:50.450Z |
+| C-065 | obsidian | research/evidencias/brain/C-065/evidencia.md | preparada | legacy/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T14:41:50.590Z |
+| C-066 | obsidian | research/evidencias/brain/C-066/evidencia.md | preparada | legacy/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T14:41:50.737Z |
+| C-067 | obsidian | research/evidencias/brain/C-067/evidencia.md | preparada | legacy/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T14:41:50.879Z |
+| C-068 | obsidian | research/evidencias/brain/C-068/evidencia.md | preparada | legacy/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T14:41:51.025Z |
+| C-069 | obsidian | research/evidencias/brain/C-069/evidencia.md | preparada | legacy/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T14:41:51.163Z |
+| C-070 | obsidian | research/evidencias/brain/C-070/evidencia.md | preparada | legacy/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T14:41:51.328Z |
+| C-071 | obsidian | research/evidencias/brain/C-071/evidencia.md | preparada | legacy/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T14:41:51.457Z |
+| C-072 | obsidian | research/evidencias/brain/C-072/evidencia.md | preparada | legacy/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T14:41:51.597Z |
+| C-073 | obsidian | research/evidencias/brain/C-073/evidencia.md | preparada | legacy/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T14:41:51.742Z |
+| C-090 | obsidian | research/evidencias/brain/C-090/evidencia.md | preparada | legacy/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T14:41:51.897Z |
+| C-091 | obsidian | research/evidencias/brain/C-091/evidencia.md | preparada | legacy/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T14:41:52.042Z |
+| C-100 | obsidian | research/evidencias/brain/C-100/evidencia.md | preparada | legacy/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T14:41:52.187Z |
+| C-101 | obsidian | research/evidencias/brain/C-101/evidencia.md | preparada | legacy/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T14:41:52.331Z |
+| C-105 | obsidian | research/evidencias/brain/C-105/evidencia.md | preparada | legacy/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T14:41:52.476Z |
+| R-01 | obsidian | research/evidencias/brain/R-01/retratacao.md | preparada | legacy/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T22:05:24.112Z |
+| R-02 | obsidian | research/evidencias/brain/R-02/retratacao.md | preparada | legacy/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T22:05:24.241Z |
+| R-03 | obsidian | research/evidencias/brain/R-03/retratacao.md | preparada | legacy/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T22:05:24.382Z |
+| R-04 | obsidian | research/evidencias/brain/R-04/retratacao.md | preparada | legacy/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T22:05:24.544Z |
+| R-05 | obsidian | research/evidencias/brain/R-05/retratacao.md | preparada | legacy/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T22:05:24.689Z |
+| R-06 | obsidian | research/evidencias/brain/R-06/retratacao.md | preparada | legacy/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T22:05:24.818Z |
+| R-07 | obsidian | research/evidencias/brain/R-07/retratacao.md | preparada | legacy/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T22:05:24.965Z |
+| R-11 | obsidian | research/evidencias/brain/R-11/retratacao.md | preparada | legacy/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T22:05:25.115Z |
+| R-08 | obsidian | research/evidencias/brain/R-08/retratacao.md | preparada | legacy/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T22:05:25.254Z |
+| R-09 | obsidian | research/evidencias/brain/R-09/retratacao.md | preparada | legacy/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T22:05:25.386Z |
+| R-10 | obsidian | research/evidencias/brain/R-10/retratacao.md | preparada | legacy/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T22:05:25.495Z |
+| R-12 | obsidian | research/evidencias/brain/R-12/retratacao.md | preparada | legacy/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T22:05:25.648Z |
+| R-13 | obsidian | research/evidencias/brain/R-13/retratacao.md | preparada | legacy/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T22:05:25.782Z |
 | PSQ-C-021-ISOMORFISMO-CRIVO-CLIQUE | obsidian | research/linhagens/psq/PSQ-c-021-isomorfismo-crivo-clique.md | validada | legacy/brain/pesquisas/complexidade_np_bacias_crt/C-021_isomorfismo_crivo_clique.md | db298e8951ea1927490a696db362ae51ba6a8d3b576e8135952c1ad69f58d7cf | 2026-08-11T00:00:00-03:00 |
 | PSQ-COMPLEXIDADE-NP-BACIAS-CRT-RESUMO | obsidian | research/linhagens/psq/PSQ-complexidade-np-bacias-crt-resumo.md | validada | legacy/brain/pesquisas/complexidade_np_bacias_crt/RESUMO.md | fe498dd27f33be3caf4e1e4a2efd6d5576e0209423a290dfeef9bd894f20d789 | 2026-08-11T00:00:00-03:00 |
 | PSQ-17-FATOS | obsidian | research/linhagens/psq/PSQ-17-fatos.md | validada | legacy/brain/pesquisas/ponte_mat_cs/17_fatos.md | 3cc43c39321e417d3d94fb01d348676ec84fcc81dfd5b57b8be636c481eca3c1 | 2026-08-11T00:00:00-03:00 |
@@ -4298,3882 +4561,3 @@ atualizado_em: <ISO-8601>
 | `tipo` e `estado` em valores canônicos | erro de validação |
 | `recusada` sem motivo em `## Decisão` | erro de validação |
 | `tipo: pesquisa` sem `## Critério de morte` | erro de validação |
-
-## legacy/brain/codigo/pesquisas/primos_curva_eliptica/codigo/m2_ec_fast.cpp
-
-// m2_ec_fast.cpp — V9 otimizado: Cornacchia O(log p) + M₂ até 10⁹
-// g++ -O3 -march=native -std=c++17 -o m2fast m2_ec_fast.cpp -lm
-#include <cstdio>
-#include <cstdint>
-#include <cmath>
-#include <vector>
-#include <algorithm>
-#include <chrono>
-using namespace std;
-using i64=long long;
-
-i64 mulmod(i64 a,i64 b,i64 m){return(__int128)a*b%m;}
-i64 powmod(i64 b,i64 e,i64 m){i64 r=1;b%=m;if(b<0)b+=m;while(e>0){if(e&1)r=mulmod(r,b,m);b=mulmod(b,b,m);e>>=1;}return r;}
-i64 modinv(i64 a,i64 m){return powmod(a,m-2,m);}
-
-// Cornacchia: find s,t with p = s² + st + t², O(log p)
-bool cornacchia(i64 p, int &s_out, int &t_out) {
-    if(p==3){s_out=1;t_out=1;return true;}
-    if(p==7){s_out=1;t_out=2;return true;}
-    if(p%3!=1)return false;
-    // Find cube root of unity: g^((p-1)/3) where g is non-residue
-    i64 g=2; while(powmod(g,(p-1)/2,p)!=p-1)g++;
-    i64 w=powmod(g,(p-1)/3,p);
-    // sqrt(-3) = 2w+1 mod p
-    i64 r=(2*w+1)%p; if(r<0)r+=p;
-    // Verify r²≡-3 mod p
-    if(mulmod(r,r,p)!=((p-3)%p+p)%p) r=p-r;
-    // Cornacchia: solve 4p = u² + 3v² via Euclidean reduction
-    // Reduce (2p, r or 2p-r) — we want r odd for u=r mod 2p
-    i64 r0=r; if(r0>p)r0-=p; // ensure r0 < p
-    // We need r² ≡ -3 mod p, and we reduce modulo p
-    i64 a=p, b=r0;
-    i64 lim=(i64)(sqrt((double)p)*1.16)+1; // slightly above sqrt(p)
-    while(b>lim){i64 t=a%b;a=b;b=t;}
-    // Now b² ≤ ~p. Check 4p - b² divisible by 3
-    // Actually we want p = s²+st+t². Use: if b²≡p mod 3...
-    // Try: p - b² should give 3*v² for some arrangement
-    // 4p = (2b)² ... no. Let's check all small residues
-    for(int sign=0;sign<2;sign++){
-        i64 bb=sign?a:b; // try both the last two remainders
-        for(int k=0;k<4;k++){
-            i64 u=bb; if(k>=2)u=2*p-bb; if(k%2==1)u=p-bb;
-            if(u<0||u>2*p)continue;
-            i64 rem=4*p-u*u;
-            if(rem<0||rem%3!=0)continue;
-            i64 v2=rem/3;
-            i64 v=(i64)round(sqrt((double)v2));
-            if(v*v!=v2)continue;
-            // u=2s+t, v=t → s=(u-v)/2, t=v
-            if((u-v)%2==0&&(u-v)>=0){
-                s_out=(int)((u-v)/2); t_out=(int)v;
-                if((i64)s_out*s_out+(i64)s_out*t_out+(i64)t_out*t_out==p)return true;
-            }
-            if((u+v)%2==0&&(u+v)>=0){
-                s_out=(int)((u+v)/2); t_out=(int)v;
-                if((i64)s_out*s_out+(i64)s_out*t_out+(i64)t_out*t_out==p)return true;
-            }
-            // try swapping s,t
-            if((u-v)%2==0){
-                int ss=(int)abs((u-v)/2),tt=(int)v;
-                if((i64)ss*ss+(i64)ss*tt+(i64)tt*tt==p){s_out=min(ss,tt);t_out=max(ss,tt);return true;}
-            }
-        }
-    }
-    return false;
-}
-
-// Fallback brute-force Eisenstein for failed Cornacchia
-bool eisenstein_bf(i64 p,int&s,int&t){
-    for(int ss=0;(i64)ss*ss<=p;ss++){
-        i64 disc=4*p-3*(i64)ss*ss;if(disc<0)break;
-        int sd=(int)round(sqrt((double)disc));
-        if((i64)sd*sd==disc&&(-ss+sd)%2==0){
-            t=(-ss+sd)/2;
-            if(t>=ss&&(i64)ss*ss+(i64)ss*t+(i64)t*t==p){s=ss;return true;}
-        }
-    }return false;
-}
-
-struct Pt{i64 x,y;bool inf;};
-Pt INF_P={0,0,true};
-Pt padd(Pt P,Pt Q,i64 p){
-    if(P.inf)return Q;if(Q.inf)return P;i64 n,d;
-    if(P.x==Q.x){if(P.y==Q.y){if(!P.y)return INF_P;n=mulmod(3,mulmod(P.x,P.x,p),p);d=mulmod(2,P.y,p);}
-    else return INF_P;}else{n=((Q.y-P.y)%p+p)%p;d=((Q.x-P.x)%p+p)%p;}
-    i64 l=mulmod(n,modinv(d,p),p);
-    i64 rx=((mulmod(l,l,p)-P.x-Q.x)%p+p)%p;
-    return{rx,((mulmod(l,(P.x-rx+p)%p,p)-P.y)%p+p)%p,false};
-}
-Pt smul(i64 k,Pt P,i64 p){
-    if(!k||P.inf)return INF_P;if(k<0){P.y=(p-P.y)%p;k=-k;}
-    Pt r=INF_P,t=P;while(k>0){if(k&1)r=padd(r,t,p);t=padd(t,t,p);k>>=1;}return r;
-}
-
-const i64 D=7;
-int compute_ap_fast(i64 p){
-    if(p<5||p%3==2||(27*D*D)%p==0)return 0;
-    int s,t;
-    if(!cornacchia(p,s,t)&&!eisenstein_bf(p,s,t))return 0;
-    int c[6]={2*s+t,-(2*s+t),s+2*t,-(s+2*t),t-s,-(t-s)};
-    // Find point on curve quickly
-    Pt P=INF_P;
-    for(i64 x=1;x<200;x++){
-        i64 rhs=((mulmod(mulmod(x,x,p),x,p)+D)%p+p)%p;
-        if(!rhs)continue;
-        if(powmod(rhs,(p-1)/2,p)==1){
-            i64 y; if(p%4==3)y=powmod(rhs,(p+1)/4,p);
-            else{// Tonelli-Shanks
-                i64 q=p-1;int ss2=0;while(!(q&1)){q>>=1;ss2++;}
-                i64 z=2;while(powmod(z,(p-1)/2,p)!=p-1)z++;
-                i64 M=ss2,cc=powmod(z,q,p),tt=powmod(rhs,q,p),R=powmod(rhs,(q+1)/2,p);
-                while(tt!=1){i64 i=1;i64 tmp=mulmod(tt,tt,p);while(tmp!=1){tmp=mulmod(tmp,tmp,p);i++;}
-                i64 b=cc;for(i64 j=0;j<M-i-1;j++)b=mulmod(b,b,p);M=i;cc=mulmod(b,b,p);tt=mulmod(tt,cc,p);R=mulmod(R,b,p);}
-                y=R;
-            }
-            if(mulmod(y,y,p)==rhs){P={x,y,false};break;}
-        }
-    }
-    if(P.inf)return 0;
-    // Test candidates (usually only need 1-2 scalar muls)
-    for(int i=0;i<6;i++){
-        if(i>0&&(c[i]==c[0]||c[i]==-c[0]))continue;
-        i64 N=p+1-c[i];
-        if(smul(N,P,p).inf)return c[i];
-    }
-    return 0;
-}
-
-int main(){
-    auto T0=chrono::high_resolution_clock::now();
-    const i64 MAX_P=1000000000LL; // 10⁹
-    printf("╔═══════════════════════════════════════════════════════════════╗\n");
-    printf("║  M₂ EC FAST: Cornacchia + 10⁹ primos                       ║\n");
-    printf("╚═══════════════════════════════════════════════════════════════╝\n\n");
-
-    // Segmented sieve + on-the-fly a_p computation
-    i64 sqr=(i64)sqrt((double)MAX_P)+2;
-    vector<bool> small_sieve(sqr+1,true);small_sieve[0]=small_sieve[1]=false;
-    for(i64 i=2;i*i<=sqr;i++)if(small_sieve[i])for(i64 j=i*i;j<=sqr;j+=i)small_sieve[j]=false;
-    vector<int> small_primes;
-    for(i64 i=2;i<=sqr;i++)if(small_sieve[i])small_primes.push_back((int)i);
-    printf("  Small primes: %d (up to %lld)\n",(int)small_primes.size(),(long long)sqr);
-
-    // Sample points for M₂ (logarithmically spaced)
-    struct Sample{double X; double s2r, s2d; i64 pi_x;};
-    vector<Sample> samples;
-    // We'll sample at ~1000 points
-    vector<double> sample_targets;
-    for(int i=0;i<1000;i++){
-        double e=log10(500.0)+(log10((double)MAX_P)-log10(500.0))*i/999.0;
-        sample_targets.push_back(pow(10.0,e));
-    }
-    sort(sample_targets.begin(),sample_targets.end());
-    int next_sample=0;
-
-    // Accumulators
-    double S2=0; // raw Σ a_p/√p
-    i64 total_primes=0, split_primes=0;
-    int corn_ok=0, corn_fail=0;
-
-    // Process small primes first
-    for(int p:small_primes){
-        int ap=compute_ap_fast(p);
-        double v=ap/sqrt((double)p);
-        S2+=v;
-        total_primes++;
-        if(p%3==1)split_primes++;
-        while(next_sample<(int)sample_targets.size()&&(double)p>=sample_targets[next_sample]){
-            samples.push_back({(double)p,S2,0,total_primes});
-            next_sample++;
-        }
-    }
-    auto T1=chrono::high_resolution_clock::now();
-    printf("  Small primes done: %lld primes, S2=%.2f (%.1fs)\n",
-           total_primes,S2,chrono::duration<double>(T1-T0).count());
-
-    // Segmented sieve for large primes
-    const i64 SEG=1<<20; // 1M segment
-    vector<bool> seg(SEG);
-    i64 processed_segs=0;
-
-    for(i64 lo=sqr+1;lo<=MAX_P;lo+=SEG){
-        i64 hi=min(lo+SEG-1,MAX_P);
-        i64 len=hi-lo+1;
-        fill(seg.begin(),seg.begin()+len,true);
-        for(int sp:small_primes){
-            i64 start=((lo+sp-1)/sp)*sp;
-            if(start==(i64)sp)start+=sp;
-            for(i64 j=start;j<=hi;j+=sp)seg[j-lo]=false;
-        }
-        for(i64 i=0;i<len;i++){
-            if(!seg[i])continue;
-            i64 p=lo+i;
-            int ap=compute_ap_fast(p);
-            double v=ap/sqrt((double)p);
-            S2+=v;
-            total_primes++;
-            if(p%3==1)split_primes++;
-            while(next_sample<(int)sample_targets.size()&&(double)p>=sample_targets[next_sample]){
-                samples.push_back({(double)p,S2,0,total_primes});
-                next_sample++;
-            }
-        }
-        processed_segs++;
-        if(processed_segs%100==0){
-            auto tn=chrono::high_resolution_clock::now();
-            double pct=100.0*(double)hi/MAX_P;
-            fprintf(stderr,"  %.1f%% (%lld primes, %.0fs)\n",pct,total_primes,
-                    chrono::duration<double>(tn-T0).count());
-        }
-    }
-
-    auto T2=chrono::high_resolution_clock::now();
-    printf("\n  Total: %lld primes (%lld split), S2=%.2f\n",total_primes,split_primes,S2);
-    printf("  Tempo a_p: %.1fs\n",chrono::duration<double>(T2-T0).count());
-
-    // Compute drift and detrend
-    double mu=S2/total_primes;
-    printf("  Drift μ = %.8f per primo\n",mu);
-    printf("  Drift total: μ×π = %.1f, noise esperado: √π = %.1f\n\n",
-           mu*total_primes,sqrt((double)total_primes));
-
-    // Detrend samples using EXACT prime count
-    for(int i=0;i<(int)samples.size();i++){
-        samples[i].s2d=samples[i].s2r - mu*(double)samples[i].pi_x;
-    }
-
-    // Remove duplicate X values
-    vector<Sample> unique_samples;
-    for(int i=0;i<(int)samples.size();i++){
-        if(i>0&&samples[i].X==samples[i-1].X)continue;
-        unique_samples.push_back(samples[i]);
-    }
-    samples=unique_samples;
-    printf("  %d amostras unicas em [%.0f, %.0f]\n\n",(int)samples.size(),
-           samples.front().X,samples.back().X);
-
-    // M₂ analysis
-    struct Win{double lo,hi;const char*nm;};
-    Win wins[]={{5e2,5e3,"[500,5K]"},{5e3,5e4,"[5K,50K]"},{5e4,5e5,"[50K,500K]"},
-                {5e5,5e6,"[500K,5M]"},{5e6,5e7,"[5M,50M]"},{5e7,5e8,"[50M,500M]"},
-                {5e8,1e9,"[500M,1G]"}};
-    int NW=7;
-
-    double alphas[]={-0.10,0.00,0.10,0.20,0.30,0.40,0.50};
-    int NA=7;
-
-    printf("── M₂ RAW (Σ a_p/√p) ──\n");
-    printf("  %-12s","Janela");for(int i=0;i<NA;i++)printf(" α=%+.2f",alphas[i]);printf("  n\n");
-    for(int wi=0;wi<NW;wi++){
-        double M[7]={};int c=0;
-        for(auto&s:samples){if(s.X<wins[wi].lo||s.X>wins[wi].hi)continue;
-            for(int i=0;i<NA;i++)M[i]+=s.s2r*s.s2r/pow(s.X,2*alphas[i]);c++;}
-        printf("  %-12s",wins[wi].nm);
-        for(int i=0;i<NA;i++){if(c>0)M[i]/=c;printf(" %7.1f",M[i]);}
-        printf(" %3d\n",c);
-    }
-
-    printf("\n── M₂ DETRENDED ──\n");
-    printf("  %-12s","Janela");for(int i=0;i<NA;i++)printf(" α=%+.2f",alphas[i]);printf("  n\n");
-    for(int wi=0;wi<NW;wi++){
-        double M[7]={};int c=0;
-        for(auto&s:samples){if(s.X<wins[wi].lo||s.X>wins[wi].hi)continue;
-            for(int i=0;i<NA;i++)M[i]+=s.s2d*s.s2d/pow(s.X,2*alphas[i]);c++;}
-        printf("  %-12s",wins[wi].nm);
-        for(int i=0;i<NA;i++){if(c>0)M[i]/=c;printf(" %7.1f",M[i]);}
-        printf(" %3d\n",c);
-    }
-
-    // θ_eff global
-    auto find_best=[&](bool det)->pair<double,double>{
-        double ba=0,bc=1e30;
-        for(int t=0;t<3000;t++){
-            double a=-0.2+0.8*t/2999.0;
-            double mv[7]={};int cc[7]={};
-            for(auto&s:samples){
-                double v=det?s.s2d*s.s2d:s.s2r*s.s2r;
-                v/=pow(s.X,2*a);
-                for(int w=0;w<NW;w++)if(s.X>=wins[w].lo&&s.X<=wins[w].hi){mv[w]+=v;cc[w]++;}
-            }
-            double m=0;int vv=0;
-            for(int w=0;w<NW;w++)if(cc[w]>0){mv[w]/=cc[w];m+=mv[w];vv++;}
-            if(vv<4)continue;m/=vv;
-            double d=0;for(int w=0;w<NW;w++)if(cc[w]>0)d+=(mv[w]-m)*(mv[w]-m);
-            d=sqrt(d/vv)/(m+1e-30);
-            if(d<bc){bc=d;ba=a;}
-        }
-        return{ba,bc};
-    };
-
-    auto[ar,cr]=find_best(false);
-    auto[ad,cd]=find_best(true);
-
-    printf("\n── θ_eff GLOBAL ──\n\n");
-    printf("  RAW:       α=%.4f → θ_EC=%.4f (CV=%.4f)\n",ar,ar+0.5,cr);
-    printf("  DETRENDED: α=%.4f → θ_EC=%.4f (CV=%.4f)\n\n",ad,ad+0.5,cd);
-
-    printf("╔═══════════════════════════════════════════════════════════════╗\n");
-    printf("║  θ_Riemann  (ψ-x, ζ(s)):       0.503 ± 0.019               ║\n");
-    printf("║  θ_EC(raw)  (Σ a_p/√p):         %.3f ± %.3f               ║\n",ar+0.5,cr);
-    printf("║  θ_EC(det)  (detrended):        %.3f ± %.3f               ║\n",ad+0.5,cd);
-    printf("║  Escala: %lld primos até 10⁹                              ║\n",total_primes);
-    if(fabs(ad+0.5-0.5)<0.1)
-        printf("║  ✅ UNIVERSALIDADE GRH: θ_EC ≈ 0.5                        ║\n");
-    else if(ad+0.5<ar+0.5-0.05)
-        printf("║  ⬇️ Detrending melhorou: %.3f → %.3f                      ║\n",ar+0.5,ad+0.5);
-    printf("╚═══════════════════════════════════════════════════════════════╝\n");
-
-    printf("\nTempo total: %.1fs\n",chrono::duration<double>(chrono::high_resolution_clock::now()-T0).count());
-    return 0;
-}
-
-## legacy/brain/codigo/pesquisas/primos_curva_eliptica/codigo/m2_ec_psiE.cpp
-
-// m2_ec_psiE.cpp — M₂ Correto: ψ_E(X) = Σ a_p·log(p)
-//
-// CORREÇÃO FUNDAMENTAL: o programa anterior usava S2 = Σ a_p/√p,
-// que NÃO é o análogo correto de ψ(x)-x para L-functions.
-// O análogo correto é ψ_E(X) = Σ_{p≤X} a_p·log(p).
-//
-// Sob GRH para L(E,s): |ψ_E(X)| = O(X^{1/2+ε})
-// Portanto θ = 0.5 é o expoente esperado.
-//
-// Usa Motor V9: Cornacchia O(log p) + scalar multiplication O(log² p)
-// para primos split. Primos inertes (p≡2 mod 3): a_p = 0.
-//
-// g++ -O3 -march=native -std=c++17 -o m2psi m2_ec_psiE.cpp -lm
-
-#include <cstdio>
-#include <cstdint>
-#include <cmath>
-#include <vector>
-#include <algorithm>
-#include <chrono>
-using namespace std;
-using i64 = long long;
-
-i64 mulmod(i64 a, i64 b, i64 m) { return (__int128)a * b % m; }
-i64 powmod(i64 b, i64 e, i64 m) {
-    i64 r = 1; b %= m; if (b < 0) b += m;
-    while (e > 0) { if (e & 1) r = mulmod(r, b, m); b = mulmod(b, b, m); e >>= 1; }
-    return r;
-}
-i64 modinv(i64 a, i64 m) { return powmod(a, m - 2, m); }
-
-// Cornacchia: find s,t with p = s² + st + t²
-bool cornacchia(i64 p, int &s_out, int &t_out) {
-    if (p == 3) { s_out = 1; t_out = 1; return true; }
-    if (p == 7) { s_out = 1; t_out = 2; return true; }
-    if (p % 3 != 1) return false;
-    i64 g = 2; while (powmod(g, (p - 1) / 2, p) != p - 1) g++;
-    i64 w = powmod(g, (p - 1) / 3, p);
-    i64 r = (2 * w + 1) % p; if (r < 0) r += p;
-    if (mulmod(r, r, p) != ((p - 3) % p + p) % p) r = p - r;
-    i64 a = p, b = r;
-    i64 lim = (i64)(sqrt((double)p) * 1.16) + 1;
-    while (b > lim) { i64 t = a % b; a = b; b = t; }
-    for (int sign = 0; sign < 2; sign++) {
-        i64 bb = sign ? a : b;
-        for (int k = 0; k < 4; k++) {
-            i64 u = bb; if (k >= 2) u = 2 * p - bb; if (k % 2 == 1) u = p - bb;
-            if (u < 0 || u > 2 * p) continue;
-            i64 rem = 4 * p - u * u;
-            if (rem < 0 || rem % 3 != 0) continue;
-            i64 v2 = rem / 3;
-            i64 v = (i64)round(sqrt((double)v2));
-            if (v * v != v2) continue;
-            if ((u - v) % 2 == 0 && (u - v) >= 0) {
-                s_out = (int)((u - v) / 2); t_out = (int)v;
-                if ((i64)s_out * s_out + (i64)s_out * t_out + (i64)t_out * t_out == p) return true;
-            }
-            if ((u + v) % 2 == 0 && (u + v) >= 0) {
-                s_out = (int)((u + v) / 2); t_out = (int)v;
-                if ((i64)s_out * s_out + (i64)s_out * t_out + (i64)t_out * t_out == p) return true;
-            }
-            if ((u - v) % 2 == 0) {
-                int ss = (int)abs((u - v) / 2), tt = (int)v;
-                if ((i64)ss * ss + (i64)ss * tt + (i64)tt * tt == p) {
-                    s_out = min(ss, tt); t_out = max(ss, tt); return true;
-                }
-            }
-        }
-    }
-    return false;
-}
-
-bool eisenstein_bf(i64 p, int &s, int &t) {
-    for (int ss = 0; (i64)ss * ss <= p; ss++) {
-        i64 disc = 4 * p - 3 * (i64)ss * ss; if (disc < 0) break;
-        int sd = (int)round(sqrt((double)disc));
-        if ((i64)sd * sd == disc && (-ss + sd) % 2 == 0) {
-            t = (-ss + sd) / 2;
-            if (t >= ss && (i64)ss * ss + (i64)ss * t + (i64)t * t == p) { s = ss; return true; }
-        }
-    }
-    return false;
-}
-
-struct Pt { i64 x, y; bool inf; };
-Pt INF_P = {0, 0, true};
-Pt padd(Pt P, Pt Q, i64 p) {
-    if (P.inf) return Q; if (Q.inf) return P; i64 n, d;
-    if (P.x == Q.x) { if (P.y == Q.y) { if (!P.y) return INF_P; n = mulmod(3, mulmod(P.x, P.x, p), p); d = mulmod(2, P.y, p); }
-    else return INF_P; } else { n = ((Q.y - P.y) % p + p) % p; d = ((Q.x - P.x) % p + p) % p; }
-    i64 l = mulmod(n, modinv(d, p), p);
-    i64 rx = ((mulmod(l, l, p) - P.x - Q.x) % p + p) % p;
-    return {rx, ((mulmod(l, (P.x - rx + p) % p, p) - P.y) % p + p) % p, false};
-}
-Pt smul(i64 k, Pt P, i64 p) {
-    if (!k || P.inf) return INF_P; if (k < 0) { P.y = (p - P.y) % p; k = -k; }
-    Pt r = INF_P, t = P; while (k > 0) { if (k & 1) r = padd(r, t, p); t = padd(t, t, p); k >>= 1; }
-    return r;
-}
-
-const i64 D = 7;
-int compute_ap_fast(i64 p) {
-    if (p < 5 || p % 3 == 2 || (27 * D * D) % p == 0) return 0;
-    int s, t;
-    if (!cornacchia(p, s, t) && !eisenstein_bf(p, s, t)) return 0;
-    int c[6] = {2*s+t, -(2*s+t), s+2*t, -(s+2*t), t-s, -(t-s)};
-    Pt P = INF_P;
-    for (i64 x = 1; x < 200; x++) {
-        i64 rhs = ((mulmod(mulmod(x, x, p), x, p) + D) % p + p) % p;
-        if (!rhs) continue;
-        if (powmod(rhs, (p - 1) / 2, p) == 1) {
-            i64 y; if (p % 4 == 3) y = powmod(rhs, (p + 1) / 4, p);
-            else {
-                i64 q = p - 1; int ss2 = 0; while (!(q & 1)) { q >>= 1; ss2++; }
-                i64 z = 2; while (powmod(z, (p - 1) / 2, p) != p - 1) z++;
-                i64 M = ss2, cc = powmod(z, q, p), tt = powmod(rhs, q, p), R = powmod(rhs, (q + 1) / 2, p);
-                while (tt != 1) { i64 i = 1; i64 tmp = mulmod(tt, tt, p); while (tmp != 1) { tmp = mulmod(tmp, tmp, p); i++; }
-                i64 b = cc; for (i64 j = 0; j < M - i - 1; j++) b = mulmod(b, b, p); M = i; cc = mulmod(b, b, p); tt = mulmod(tt, cc, p); R = mulmod(R, b, p); }
-                y = R;
-            }
-            if (mulmod(y, y, p) == rhs) { P = {x, y, false}; break; }
-        }
-    }
-    if (P.inf) return 0;
-    for (int i = 0; i < 6; i++) {
-        if (i > 0 && (c[i] == c[0] || c[i] == -c[0])) continue;
-        i64 N = p + 1 - c[i];
-        if (smul(N, P, p).inf) return c[i];
-    }
-    return 0;
-}
-
-int main(int argc, char** argv) {
-    i64 MAX_P = 100000000LL; // 10⁸ default
-    if (argc > 1) MAX_P = atoll(argv[1]);
-
-    auto T0 = chrono::high_resolution_clock::now();
-    printf("════════════════════════════════════════════════════════════\n");
-    printf("  M₂ CORRETO: ψ_E(X) = Σ a_p·log(p)  [y² = x³ + 7]\n");
-    printf("  Limite: %.0e | Motor V9 Cornacchia+ScalarMul\n", (double)MAX_P);
-    printf("════════════════════════════════════════════════════════════\n\n");
-
-    // Sieve
-    i64 sqr = (i64)sqrt((double)MAX_P) + 2;
-    vector<bool> small_sieve(sqr + 1, true); small_sieve[0] = small_sieve[1] = false;
-    for (i64 i = 2; i * i <= sqr; i++) if (small_sieve[i]) for (i64 j = i*i; j <= sqr; j += i) small_sieve[j] = false;
-    vector<int> small_primes;
-    for (i64 i = 2; i <= sqr; i++) if (small_sieve[i]) small_primes.push_back((int)i);
-
-    // ═══ ACCUMULATORS ═══
-    double psiE = 0;     // Σ a_p·log(p)  ← THE CORRECT SUM
-    double S1 = 0;       // Σ a_p         ← raw sum for comparison
-    double S_sqrt = 0;   // Σ a_p/√p      ← what m2_ec_fast.cpp used (WRONG)
-    i64 total = 0, split = 0;
-
-    // Snapshot targets (log-spaced)
-    struct Snap { double X; i64 pi; double psiE, S1, S_sqrt; };
-    vector<Snap> snaps;
-    double next = 1000;
-
-    auto report_snap = [&](i64 p) {
-        if ((double)p >= next) {
-            snaps.push_back({(double)p, total, psiE, S1, S_sqrt});
-            if (next < 1e4) next *= 2;
-            else if (next < 1e5) next += 1e4;
-            else if (next < 1e6) next += 1e5;
-            else if (next < 1e7) next += 1e6;
-            else next += 1e7;
-        }
-    };
-
-    // Process small primes
-    for (int p : small_primes) {
-        if (p < 5) continue;
-        int ap = compute_ap_fast(p);
-        double logp = log((double)p);
-        psiE += ap * logp;
-        S1 += ap;
-        S_sqrt += ap / sqrt((double)p);
-        total++;
-        if (p % 3 == 1) split++;
-        report_snap(p);
-    }
-
-    // Segmented sieve
-    const i64 SEG = 1 << 20;
-    vector<bool> seg(SEG);
-    i64 seg_count = 0;
-
-    for (i64 lo = sqr + 1; lo <= MAX_P; lo += SEG) {
-        i64 hi = min(lo + SEG - 1, MAX_P);
-        i64 len = hi - lo + 1;
-        fill(seg.begin(), seg.begin() + len, true);
-        for (int sp : small_primes) {
-            i64 start = ((lo + sp - 1) / sp) * sp;
-            if (start == (i64)sp) start += sp;
-            for (i64 j = start; j <= hi; j += sp) seg[j - lo] = false;
-        }
-        for (i64 i = 0; i < len; i++) {
-            if (!seg[i]) continue;
-            i64 p = lo + i;
-            int ap = compute_ap_fast(p);
-            double logp = log((double)p);
-            psiE += ap * logp;
-            S1 += ap;
-            S_sqrt += ap / sqrt((double)p);
-            total++;
-            if (p % 3 == 1) split++;
-            report_snap(p);
-        }
-        seg_count++;
-        if (seg_count % 20 == 0) {
-            double el = chrono::duration<double>(chrono::high_resolution_clock::now() - T0).count();
-            double pct = 100.0 * hi / MAX_P;
-            fprintf(stderr, "\r  %.1f%% | %lld primos | p=%lld | %.0f/s | ψ_E=%.0f   ",
-                    pct, total, hi, total / el, psiE);
-        }
-    }
-
-    double elapsed = chrono::duration<double>(chrono::high_resolution_clock::now() - T0).count();
-    fprintf(stderr, "\n");
-    printf("  COMPLETO: %lld primos (%lld split) em %.1fs (%.0f/s)\n\n",
-           total, split, elapsed, total / elapsed);
-
-    // ═══ TABELA ═══
-    printf("═══ TABELA: ψ_E(X) = Σ a_p·log(p) ═══\n\n");
-    printf("  %-12s %-9s %-16s %-13s %-13s %-13s %-16s\n",
-           "X", "π(X)", "ψ_E", "|ψ_E|/X^0.45", "|ψ_E|/X^0.50", "|ψ_E|/X^0.55", "S_sqrt(ERRADO)");
-    printf("  "); for (int i = 0; i < 95; i++) printf("-"); printf("\n");
-
-    for (auto& s : snaps) {
-        double a = fabs(s.psiE);
-        printf("  %-12.2e %-9lld %-16.0f %-13.4f %-13.4f %-13.4f %-16.2f\n",
-               s.X, s.pi, s.psiE,
-               a / pow(s.X, 0.45), a / pow(s.X, 0.50), a / pow(s.X, 0.55),
-               s.S_sqrt);
-    }
-
-    // ═══ REGRESSÃO θ ═══
-    printf("\n═══ REGRESSÃO LOG-LOG ═══\n\n");
-
-    auto regress = [](vector<pair<double,double>>& pts) -> pair<double,double> {
-        int n = pts.size(); if (n < 3) return {-1, 0};
-        double sx = 0, sy = 0, sxx = 0, sxy = 0;
-        for (auto& [x, y] : pts) { sx += x; sy += y; sxx += x*x; sxy += x*y; }
-        double theta = (n * sxy - sx * sy) / (n * sxx - sx * sx);
-        double b = (sy - theta * sx) / n;
-        double my = sy / n, ss_tot = 0, ss_res = 0;
-        for (auto& [x, y] : pts) { ss_tot += (y - my) * (y - my); ss_res += (y - theta*x - b) * (y - theta*x - b); }
-        return {theta, 1.0 - ss_res / ss_tot};
-    };
-
-    vector<pair<double,double>> pts_psi, pts_s1, pts_sqrt;
-    for (auto& s : snaps) {
-        if (s.X < 5000) continue;
-        if (fabs(s.psiE) > 1) pts_psi.push_back({log(s.X), log(fabs(s.psiE))});
-        if (fabs(s.S1) > 1) pts_s1.push_back({log(s.X), log(fabs(s.S1))});
-        if (fabs(s.S_sqrt) > 0.01) pts_sqrt.push_back({log(s.X), log(fabs(s.S_sqrt))});
-    }
-
-    auto [th_psi, r2_psi] = regress(pts_psi);
-    auto [th_s1, r2_s1] = regress(pts_s1);
-    auto [th_sqrt, r2_sqrt] = regress(pts_sqrt);
-
-    printf("  θ (ψ_E = Σ a_p·log p) = %.4f  R² = %.4f  ← CORRETO\n", th_psi, r2_psi);
-    printf("  θ (S1  = Σ a_p)       = %.4f  R² = %.4f\n", th_s1, r2_s1);
-    printf("  θ (Σ a_p/√p)          = %.4f  R² = %.4f  ← m2_ec_fast usava isso\n", th_sqrt, r2_sqrt);
-    printf("  GRH prevê:              0.5000\n");
-    printf("  Pontos usados: %zu\n\n", pts_psi.size());
-
-    // Rolling θ
-    printf("═══ θ LOCAL POR DÉCADA ═══\n\n");
-    for (size_t i = 1; i < snaps.size(); i++) {
-        double a0 = fabs(snaps[i-1].psiE), a1 = fabs(snaps[i].psiE);
-        if (a0 < 1 || a1 < 1) continue;
-        double slope = (log(a1) - log(a0)) / (log(snaps[i].X) - log(snaps[i-1].X));
-        const char* icon = slope < 0.55 ? "✓" : slope < 0.7 ? "~" : slope < 1.0 ? "!" : "✗";
-        printf("  [%.1e→%.1e] θ = %.3f %s\n", snaps[i-1].X, snaps[i].X, slope, icon);
-    }
-
-    // ═══ DIAGNÓSTICO ═══
-    printf("\n════════════════════════════════════════════════════════════\n");
-    printf("  DIAGNÓSTICO FINAL\n");
-    printf("════════════════════════════════════════════════════════════\n\n");
-
-    printf("  θ_Riemann (ψ-x, ζ(s)):      0.503 ± 0.019 (10⁶–10¹¹)\n");
-    printf("  θ_EC (ψ_E, CORRETO):        %.3f (10³–%.0e)\n", th_psi, (double)MAX_P);
-    printf("  θ_EC (Σa_p/√p, ANTIGO):     0.894 (era soma ERRADA!)\n\n");
-
-    if (th_psi < 0.55)
-        printf("  ✅ θ ≈ 0.5 — CONSISTENTE COM GRH para L(E,s)\n");
-    else if (th_psi < 0.65)
-        printf("  ⚠️  θ ≈ 0.5-0.65 — Próximo de GRH, mais décadas necessárias\n");
-    else
-        printf("  ⚠️  θ = %.3f — Convergência lenta ou escala insuficiente\n", th_psi);
-
-    printf("\n  Tempo total: %.1fs\n", elapsed);
-    return 0;
-}
-
-## legacy/brain/codigo/pesquisas/primos_curva_eliptica/codigo/m2_ec_detrended.cpp
-
-// m2_ec_detrended.cpp — M₂ para L(E,s) COM detrending + escala 10M
-//
-// CORREÇÃO TEÓRICA:
-// Para L(E,s) de peso 2, a linha crítica é Re(s)=1.
-// Na normalização analítica (a_p/√p), é Re(s)=1/2.
-// Sob GRH: Σ a_p/√p = O(√X · log X).
-// O drift empírico μ = ⟨a_p/√p⟩ acumula como μ·π(X) ~ μ·X/ln X.
-// Para X=2M: drift ~ 500, noise ~ √(74K) ~ 270. Drift domina!
-// SOLUÇÃO: Subtrair drift → S2_det = Σ(a_p/√p - μ)
-//
-// g++ -O3 -march=native -std=c++17 -o m2det m2_ec_detrended.cpp -lm
-#include <cstdio>
-#include <cstdint>
-#include <cmath>
-#include <vector>
-#include <algorithm>
-#include <chrono>
-using namespace std;
-const long long D = 7;
-
-long long mulmod(long long a, long long b, long long m) { return (__int128)a * b % m; }
-long long powmod(long long b, long long e, long long m) {
-    long long r=1; b%=m; if(b<0)b+=m;
-    while(e>0){if(e&1)r=mulmod(r,b,m);b=mulmod(b,b,m);e>>=1;} return r;
-}
-long long modinv(long long a, long long m) { return powmod(a, m-2, m); }
-
-bool eisenstein(int p, int &s, int &t) {
-    for(int ss=0;(long long)ss*ss<=p;ss++){
-        long long disc=4LL*p-3LL*ss*ss; if(disc<0)break;
-        int sd=(int)round(sqrt((double)disc));
-        if((long long)sd*sd==disc&&(-ss+sd)%2==0){
-            t=(-ss+sd)/2;
-            if(t>=ss&&(long long)ss*ss+(long long)ss*t+(long long)t*t==p){s=ss;return true;}
-        }
-    } return false;
-}
-
-long long sqrt_mod(long long n, long long p) {
-    n=((n%p)+p)%p; if(n==0)return 0;
-    if(powmod(n,(p-1)/2,p)!=1)return -1;
-    if(p%4==3)return powmod(n,(p+1)/4,p);
-    long long q=p-1,ss=0; while(q%2==0){q/=2;ss++;}
-    long long z=2; while(powmod(z,(p-1)/2,p)!=p-1)z++;
-    long long M=ss,c=powmod(z,q,p),t=powmod(n,q,p),R=powmod(n,(q+1)/2,p);
-    while(true){if(t==1)return R;long long i=1;long long tmp=mulmod(t,t,p);
-    while(tmp!=1){tmp=mulmod(tmp,tmp,p);i++;}long long b=c;
-    for(long long j=0;j<M-i-1;j++)b=mulmod(b,b,p);M=i;c=mulmod(b,b,p);t=mulmod(t,c,p);R=mulmod(R,b,p);}
-}
-
-struct Pt{long long x,y;bool inf;};
-Pt INF_P={0,0,true};
-Pt padd(Pt P,Pt Q,long long p){
-    if(P.inf)return Q;if(Q.inf)return P;long long lam,num,den;
-    if(P.x==Q.x){if(P.y==Q.y){if(P.y==0)return INF_P;num=mulmod(3,mulmod(P.x,P.x,p),p);den=mulmod(2,P.y,p);}
-    else return INF_P;}else{num=((Q.y-P.y)%p+p)%p;den=((Q.x-P.x)%p+p)%p;}
-    lam=mulmod(num,modinv(den,p),p);
-    long long rx=((mulmod(lam,lam,p)-P.x-Q.x)%p+p)%p,ry=((mulmod(lam,(P.x-rx+p)%p,p)-P.y)%p+p)%p;
-    return{rx,ry,false};
-}
-Pt smul(long long k,Pt P,long long p){
-    if(k==0||P.inf)return INF_P;if(k<0){P.y=(p-P.y)%p;k=-k;}
-    Pt r=INF_P,t=P;while(k>0){if(k&1)r=padd(r,t,p);t=padd(t,t,p);k>>=1;}return r;
-}
-
-// OTIMIZADO: find_point com poucos testes (prob 1/2 por tentativa)
-Pt find_point(long long DD, long long p) {
-    for(long long x=1;x<p&&x<1000;x++){
-        long long rhs=((mulmod(mulmod(x,x,p),x,p)+DD)%p+p)%p;
-        if(rhs==0)continue;
-        if(powmod(rhs,(p-1)/2,p)==1){
-            long long y=sqrt_mod(rhs,p);
-            if(y>=0&&mulmod(y,y,p)==rhs)return{x,y,false};
-        }
-    }
-    return INF_P;
-}
-
-int compute_ap(int p) {
-    if(p==2||p==3)return 0; if(p%3==2)return 0; if((27LL*D*D)%p==0)return 0;
-    int s,t; if(!eisenstein(p,s,t))return 0;
-    int c[6]={2*s+t,-(2*s+t),s+2*t,-(s+2*t),t-s,-(t-s)};
-    int u[6];int nc=0;
-    for(int i=0;i<6;i++){bool d=false;for(int j=0;j<nc;j++)if(u[j]==c[i]){d=true;break;}if(!d&&c[i]!=0)u[nc++]=c[i];}
-    Pt P=find_point(D,p); if(P.inf)return 0;
-    int res[6];int nr=0;
-    for(int i=0;i<nc;i++){long long N=(long long)p+1-u[i];Pt Q=smul(N,P,p);if(Q.inf)res[nr++]=u[i];}
-    if(nr>=1)return res[0]; return 0;
-}
-
-int main(){
-    auto T0=chrono::high_resolution_clock::now();
-    printf("╔══════════════════════════════════════════════════════════════════╗\n");
-    printf("║  M₂ DETRENDED para L(E,s): θ_EC com subtração de drift        ║\n");
-    printf("║  y² = x³ + 7 (secp256k1)  |  Escala: 10M primos               ║\n");
-    printf("╚══════════════════════════════════════════════════════════════════╝\n\n");
-
-    const int MAX_P = 10000000;  // 10M
-    printf("── Fase 0: Crivo + a_p (V9) até %dM ──\n\n", MAX_P/1000000);
-
-    vector<bool> is_p(MAX_P+1,true); is_p[0]=is_p[1]=false;
-    for(int i=2;(long long)i*i<=MAX_P;i++)if(is_p[i])for(int j=i*i;j<=MAX_P;j+=i)is_p[j]=false;
-    vector<int> primes; for(int i=2;i<=MAX_P;i++)if(is_p[i])primes.push_back(i);
-    printf("  Primos: %d\n",(int)primes.size());
-
-    vector<int> ap(primes.size());
-    int ns=0,ni=0;
-    for(int i=0;i<(int)primes.size();i++){
-        ap[i]=compute_ap(primes[i]);
-        if(primes[i]%3==1)ns++;else ni++;
-        if((i+1)%100000==0){
-            auto tn=chrono::high_resolution_clock::now();
-            fprintf(stderr,"  %d/%d (%.0fs)\n",i+1,(int)primes.size(),
-                    chrono::duration<double>(tn-T0).count());
-        }
-    }
-    printf("  Split: %d, Inert: %d\n\n",ns,ni);
-
-    // ── Fase 1: Acumular S2 = Σ a_p/√p e calcular drift ──
-    printf("── Fase 1: Acumular e calcular drift ──\n\n");
-    vector<double> S2(primes.size());
-    S2[0] = ap[0]/sqrt((double)primes[0]);
-    double sum_apsp = S2[0];
-    int count_nonzero = (ap[0]!=0)?1:0;
-    for(int i=1;i<(int)primes.size();i++){
-        double v = ap[i]/sqrt((double)primes[i]);
-        S2[i]=S2[i-1]+v;
-        sum_apsp += v;
-        if(ap[i]!=0) count_nonzero++;
-    }
-    double mu_total = sum_apsp / primes.size();  // drift per primo
-    double mu_split = sum_apsp / count_nonzero;  // drift per split primo
-    printf("  S2(final) = %.2f\n", S2.back());
-    printf("  μ_total = %.6f (por primo)\n", mu_total);
-    printf("  μ_split = %.6f (por split primo)\n", mu_split);
-    printf("  Drift em X=10M: μ × π(X) = %.1f\n", mu_total * primes.size());
-    printf("  Noise esperado: √π(X) = %.1f\n\n", sqrt((double)primes.size()));
-
-    // S2 detrended: subtrair μ × (indice+1)
-    vector<double> S2d(primes.size());
-    S2d[0] = ap[0]/sqrt((double)primes[0]) - mu_total;
-    for(int i=1;i<(int)primes.size();i++)
-        S2d[i] = S2d[i-1] + ap[i]/sqrt((double)primes[i]) - mu_total;
-
-    // Amostrar 800 pontos
-    struct Sample{double X; double s2, s2d;};
-    vector<Sample> samples;
-    int pidx=-1;
-    for(int si=0;si<800;si++){
-        double exp_v = log10(500.0) + (log10((double)MAX_P)-log10(500.0))*si/799.0;
-        double tgt = pow(10.0, exp_v);
-        auto it = lower_bound(primes.begin(),primes.end(),(int)tgt);
-        if(it==primes.end())it--;
-        int idx=(int)(it-primes.begin());
-        if(idx==pidx)continue; pidx=idx;
-        samples.push_back({(double)primes[idx], S2[idx], S2d[idx]});
-    }
-    printf("  %d amostras em [%.0f, %.0f]\n\n",(int)samples.size(),samples.front().X,samples.back().X);
-
-    // ── Fase 2: M₂ para S2 raw vs detrended ──
-    struct Win{double lo,hi;const char*nm;};
-    Win wins[]={{5e2,5e3,"[500,5K]"},{5e3,5e4,"[5K,50K]"},{5e4,5e5,"[50K,500K]"},
-                {5e5,5e6,"[500K,5M]"},{5e6,1e7,"[5M,10M]"}};
-    int NW=5;
-
-    printf("── Fase 2: M₂ COMPARADO: raw vs detrended ──\n\n");
-
-    // Raw S2
-    double alphas[]={-0.10, 0.00, 0.10, 0.20, 0.30, 0.40};
-    int NA=6;
-    printf("  S2 RAW (Σ a_p/√p):\n");
-    printf("  %-12s","Janela");for(int i=0;i<NA;i++)printf(" α=%+.2f ",alphas[i]);printf("  n\n");
-    for(int wi=0;wi<NW;wi++){
-        double M[6]={};int c=0;
-        for(auto&s:samples){if(s.X<wins[wi].lo||s.X>wins[wi].hi)continue;
-            for(int i=0;i<NA;i++)M[i]+=s.s2*s.s2/pow(s.X,2*alphas[i]);c++;}
-        printf("  %-12s",wins[wi].nm);
-        for(int i=0;i<NA;i++){if(c>0)M[i]/=c;printf(" %7.2f ",M[i]);}
-        printf(" %3d\n",c);
-    }
-
-    // Detrended S2
-    printf("\n  S2 DETRENDED (Σ a_p/√p - μ):\n");
-    printf("  %-12s","Janela");for(int i=0;i<NA;i++)printf(" α=%+.2f ",alphas[i]);printf("  n\n");
-    for(int wi=0;wi<NW;wi++){
-        double M[6]={};int c=0;
-        for(auto&s:samples){if(s.X<wins[wi].lo||s.X>wins[wi].hi)continue;
-            for(int i=0;i<NA;i++)M[i]+=s.s2d*s.s2d/pow(s.X,2*alphas[i]);c++;}
-        printf("  %-12s",wins[wi].nm);
-        for(int i=0;i<NA;i++){if(c>0)M[i]/=c;printf(" %7.2f ",M[i]);}
-        printf(" %3d\n",c);
-    }
-
-    // ── Fase 3: θ_eff global ──
-    printf("\n── Fase 3: θ_eff GLOBAL ──\n\n");
-
-    auto find_theta = [&](bool detrended) -> pair<double,double> {
-        double best_a=0,best_cv=1e30;
-        for(int ti=0;ti<3000;ti++){
-            double alpha=-0.2+0.8*ti/2999.0;
-            double mv[5]={};int cc[5]={};
-            for(auto&s:samples){
-                double val = detrended ? s.s2d*s.s2d : s.s2*s.s2;
-                val /= pow(s.X,2*alpha);
-                for(int wi=0;wi<NW;wi++)
-                    if(s.X>=wins[wi].lo&&s.X<=wins[wi].hi){mv[wi]+=val;cc[wi]++;}
-            }
-            double mean=0;int v=0;
-            for(int wi=0;wi<NW;wi++)if(cc[wi]>0){mv[wi]/=cc[wi];mean+=mv[wi];v++;}
-            if(v<3)continue;mean/=v;
-            double dev=0;
-            for(int wi=0;wi<NW;wi++)if(cc[wi]>0)dev+=(mv[wi]-mean)*(mv[wi]-mean);
-            dev=sqrt(dev/v)/(mean+1e-30);
-            if(dev<best_cv){best_cv=dev;best_a=alpha;}
-        }
-        return{best_a,best_cv};
-    };
-
-    auto [a_raw, cv_raw] = find_theta(false);
-    auto [a_det, cv_det] = find_theta(true);
-    double t_raw = a_raw + 0.5;  // θ = α + 1/2 (analytic normalization)
-    double t_det = a_det + 0.5;
-
-    printf("  RAW:       α = %.4f → θ_EC = %.4f  (CV=%.4f)\n", a_raw, t_raw, cv_raw);
-    printf("  DETRENDED: α = %.4f → θ_EC = %.4f  (CV=%.4f)\n\n", a_det, t_det, cv_det);
-
-    // ── Fase 4: Diagnóstico S2d/X^α ──
-    printf("── Fase 4: S2_det(X)/X^α para α=%.2f ──\n\n", a_det);
-    printf("| X          | S2_raw   | S2_det   | S2d/X^%.2f | S2r/X^%.2f |\n", a_det, a_raw);
-    printf("|------------|----------|----------|-----------|----------|\n");
-    double px=0;
-    for(auto&s:samples){
-        if(s.X<px*3.0&&s.X>2000)continue;
-        printf("| %10.0f | %8.2f | %8.2f | %9.4f | %8.4f |\n",
-               s.X, s.s2, s.s2d, s.s2d/pow(s.X,a_det), s.s2/pow(s.X,a_raw));
-        px=s.X;
-    }
-
-    // ── Conclusão ──
-    printf("\n╔══════════════════════════════════════════════════════════════════╗\n");
-    printf("║                    RESULTADO FINAL                              ║\n");
-    printf("╠══════════════════════════════════════════════════════════════════╣\n");
-    printf("║                                                                 ║\n");
-    printf("║  θ_Riemann    (ψ-x, ζ(s)):          0.503 ± 0.019              ║\n");
-    printf("║  θ_EC(raw)    (Σ a_p/√p):            %.3f ± %.3f              ║\n", t_raw, cv_raw);
-    printf("║  θ_EC(detr.)  (Σ a_p/√p - μ):       %.3f ± %.3f              ║\n", t_det, cv_det);
-    printf("║                                                                 ║\n");
-    if(fabs(t_det - 0.5) < 0.15){
-        printf("║  ✅ CONSISTENTE COM GRH: θ_EC(detrended) ≈ 0.5               ║\n");
-        printf("║     UNIVERSALIDADE: zeros de L(E,s) e ζ(s) governam          ║\n");
-        printf("║     o erro com o MESMO expoente θ ≈ 1/2.                     ║\n");
-    } else if(t_det < t_raw - 0.05){
-        printf("║  ⬇️  Detrending REDUZIU θ: %.3f → %.3f                      ║\n", t_raw, t_det);
-        printf("║     Drift secular parcialmente removido.                     ║\n");
-        printf("║     Escala pode ainda ser insuficiente para convergir a 0.5. ║\n");
-    } else {
-        printf("║  ⚠️  Detrending insuficiente. Requer escala > 10⁸.           ║\n");
-    }
-    printf("║                                                                 ║\n");
-    printf("╚══════════════════════════════════════════════════════════════════╝\n");
-
-    auto T1=chrono::high_resolution_clock::now();
-    printf("\nTempo total: %.1f s\n",chrono::duration<double>(T1-T0).count());
-    return 0;
-}
-
-## legacy/brain/codigo/pesquisas/primos_curva_eliptica/hecke_ap.js
-
-/**
- * SOLUÇÃO FINAL: a_p via 4p = L² + 27M²
- * 
- * Ref: Ireland & Rosen Theorem 9.4.2, Silverman AEC II.10
- * 
- * Para y² = x³ + D, p ≡ 1 (mod 3), 4p = L² + 27M² com L ≡ 1 (mod 3):
- * 
- * CASO 1: D é resíduo cúbico mod p (D^((p-1)/3) ≡ 1 mod p)
- *   a_p = -L
- * 
- * CASO 2: D NÃO é resíduo cúbico mod p
- *   a_p = (L ± 9M) / 2
- *   O sinal ± é determinado por: L·D^((p-1)/3) ≡ -L ∓ 9M (mod p) [Lehmer]
- *   Ou equivalentemente: fixar M tal que D^((p-1)/3) ≡ (L+9M)/(L-9M) mod p
- *   
- * ALTERNATIVA DIRETA: Escolher sinal de M tal que
- *   3M ≡ L · (D^((p-1)/3) - 1) / (D^((p-1)/3) + 2)  (mod p)   [quando chi3 ≠ 1]
- */
-
-function isPrime(n) {
-    if (n <= 1n) return false; if (n <= 3n) return true;
-    if (n % 2n === 0n || n % 3n === 0n) return false;
-    for (let i = 5n; i * i <= n; i += 6n)
-        if (n % i === 0n || n % (i + 2n) === 0n) return false;
-    return true;
-}
-function powerMod(b, e, m) {
-    let r = 1n; b = ((b % m) + m) % m;
-    while (e > 0n) { if (e & 1n) r = (r * b) % m; b = (b * b) % m; e >>= 1n; }
-    return r;
-}
-function modInv(a, m) { return powerMod(((a % m) + m) % m, m - 2n, m); }
-function calcularAp(D, p) {
-    let Np = 1n;
-    for (let x = 0n; x < p; x++) {
-        let y2 = (x * x * x + D) % p;
-        if (y2 === 0n) Np += 1n;
-        else if (powerMod(y2, (p - 1n) / 2n, p) === 1n) Np += 2n;
-    }
-    return Number(p + 1n - Np);
-}
-function decompor4p(p) {
-    let p4 = Number(4n * p);
-    for (let M = 1; ; M++) {
-        let rem = p4 - 27 * M * M;
-        if (rem <= 0) return null;
-        let L = Math.round(Math.sqrt(rem));
-        if (L * L === rem) {
-            // Normalizar L ≡ 1 (mod 3)
-            if (((L % 3) + 3) % 3 === 2) L = -L;
-            if (((L % 3) + 3) % 3 !== 1) { L = -L; if (((L % 3) + 3) % 3 !== 1) continue; }
-            return { L, M };
-        }
-    }
-}
-
-const LIMIT = 5000n;
-const curvas = [
-    { D: 7n, nome: "y²=x³+7 (secp256k1)" },
-    { D: 1n, nome: "y²=x³+1" },
-    { D: 2n, nome: "y²=x³+2" },
-    { D: 5n, nome: "y²=x³+5" },
-    { D: 11n, nome: "y²=x³+11" },
-    { D: 3n, nome: "y²=x³+3" },
-];
-
-console.log("═══ a_p VIA 4p=L²+27M² + CUBIC RESIDUE ═══\n");
-
-for (let curva of curvas) {
-    let D = curva.D;
-    let total = 0, acertos = 0, erros_mostra = [];
-
-    for (let p = 5n; p <= LIMIT; p++) {
-        if (!isPrime(p) || p % 3n !== 1n) continue;
-        if ((27n * D * D) % p === 0n) continue;
-
-        let ap_real = calcularAp(D, p);
-        let dec = decompor4p(p);
-        if (!dec) continue;
-        let L = BigInt(dec.L), M = BigInt(dec.M);
-        total++;
-
-        let chi3 = powerMod(D, (p - 1n) / 3n, p);
-
-        let ap_pred;
-        if (chi3 === 1n) {
-            // D is cubic residue: a_p = -L
-            ap_pred = Number(-L);
-        } else {
-            // D is NOT cubic residue
-            // We need to determine sign of M.
-            // π = (L + 3M√(-3))/2, and (D/π)₃ = chi3 ∈ {ω, ω²}
-            // 
-            // The key identity (Lehmer/Williams):
-            // chi3 ≡ (L - 9M) / (L + 9M) mod p  [when (L+9M) is invertible]
-            // OR equivalently:
-            // (L + 9M) · chi3 ≡ (L - 9M) mod p
-            //
-            // So: L·chi3 + 9M·chi3 ≡ L - 9M mod p
-            //     9M(chi3 + 1) ≡ L(1 - chi3) mod p
-            //     M ≡ L(1 - chi3) / (9(chi3 + 1)) mod p
-            //
-            // We have M > 0 from decomposition. Check if M or -M satisfies.
-            
-            let Lp = ((L % p) + p) % p;
-            let Mp = ((M % p) + p) % p;
-            
-            // Check: does (L-9M)/(L+9M) ≡ chi3 mod p?
-            let L9Mp = ((Lp + 9n * Mp) % p + p) % p;
-            let L9Mm = ((Lp - 9n * Mp) % p + p) % p;
-            
-            if (L9Mp !== 0n) {
-                let ratio = (L9Mm * modInv(L9Mp, p)) % p;
-                if (ratio === chi3) {
-                    // M is correct sign
-                    ap_pred = Number((L + 9n * M) / 2n);
-                    if (!Number.isInteger(Number(ap_pred))) {
-                        // Try a_p = (L - 9M)/2
-                        ap_pred = Number((-L - 9n * M) / 2n);
-                    }
-                } else {
-                    // Try -M
-                    let L9Mp2 = ((Lp - 9n * Mp) % p + p) % p;
-                    let L9Mm2 = ((Lp + 9n * Mp) % p + p) % p;
-                    let ratio2 = L9Mp2 !== 0n ? (L9Mm2 * modInv(L9Mp2, p)) % p : -1n;
-                    if (ratio2 === chi3) {
-                        ap_pred = Number((L - 9n * M) / 2n);
-                    } else {
-                        // Fallback: try all
-                        ap_pred = -999;
-                    }
-                }
-            } else {
-                ap_pred = -999;
-            }
-        }
-
-        if (ap_pred === ap_real) acertos++;
-        else if (erros_mostra.length < 5) {
-            erros_mostra.push({ p: Number(p), ap_real, ap_pred, L: Number(L), M: Number(M), chi3: Number(chi3) });
-        }
-    }
-
-    let pct = total > 0 ? (100 * acertos / total).toFixed(1) : "N/A";
-    console.log(`${curva.nome}: ${acertos}/${total} = ${pct}%`);
-    for (let e of erros_mostra) {
-        console.log(`  MISS: p=${e.p} ap=${e.ap_real} pred=${e.ap_pred} L=${e.L} M=${e.M} chi3=${e.chi3}`);
-    }
-}
-
-// Now let's try the CORRECT formula systematically
-console.log("\n═══ TESTE SISTEMÁTICO: chi3 → fórmula ═══\n");
-
-let D = 7n;
-let total2 = 0, acertos2 = 0;
-
-for (let p = 5n; p <= LIMIT; p++) {
-    if (!isPrime(p) || p % 3n !== 1n) continue;
-    if ((27n * D * D) % p === 0n) continue;
-    
-    let ap_real = calcularAp(D, p);
-    let dec = decompor4p(p);
-    if (!dec) continue;
-    let L = BigInt(dec.L), M = BigInt(dec.M);
-    total2++;
-    
-    let chi3 = powerMod(D, (p - 1n) / 3n, p);
-    
-    let ap_pred;
-    if (chi3 === 1n) {
-        ap_pred = Number(-L);
-    } else {
-        // Determine correct M sign using Lehmer's criterion
-        let Lp = ((L % p) + p) % p;
-        
-        // Compute the "correct" M_signed such that 
-        // π = (L + 3·M_signed·√(-3))/2 and (D/π)₃ = χ₃
-        // 
-        // From the relation: χ₃ ≡ (-L - 9·M_s) / (2·(-L + 9·M_s)·... 
-        // Actually, let me just try both M and -M and pick the one
-        // where a_p = (-L ± 9M)/2 has the right parity (must be integer)
-        
-        let ap_plus = (-L + 9n * M);  // Must divide by 2
-        let ap_minus = (-L - 9n * M);
-        
-        // One of these is divisible by 2
-        let cand1 = null, cand2 = null;
-        if (ap_plus % 2n === 0n) cand1 = Number(ap_plus / 2n);
-        if (ap_minus % 2n === 0n) cand2 = Number(ap_minus / 2n);
-        
-        // Also try with (L ± 9M)/2
-        let ap_plus2 = (L + 9n * M);
-        let ap_minus2 = (L - 9n * M);
-        let cand3 = null, cand4 = null;
-        if (ap_plus2 % 2n === 0n) cand3 = Number(ap_plus2 / 2n);
-        if (ap_minus2 % 2n === 0n) cand4 = Number(ap_minus2 / 2n);
-        
-        // Use Lehmer: chi3 ≡ (L + 9M_s) * inv(L - 9M_s) mod p
-        // OR chi3 ≡ (L - 9M_s) * inv(L + 9M_s) mod p  
-        // Try both conventions
-        for (let Ms of [M, -M]) {
-            let num = ((L + 9n * Ms) % p + p) % p;
-            let den = ((L - 9n * Ms) % p + p) % p;
-            if (den === 0n) continue;
-            let ratio = (num * modInv(den, p)) % p;
-            if (ratio === chi3) {
-                // This is the correct M_signed
-                // a_p = (-L - 9·M_s) / 2  OR (L + 9·M_s) / 2 ?
-                // From theory: a_p = (L + 9·M_s) / 2 when chi3·π = ω^k·π
-                // Let's just test
-                let v1 = (L + 9n * Ms);
-                let v2 = (-L - 9n * Ms);
-                let v3 = (-L + 9n * Ms);
-                let v4 = (L - 9n * Ms);
-                
-                if (v1 % 2n === 0n && Number(v1/2n) === ap_real) { ap_pred = Number(v1/2n); break; }
-                if (v2 % 2n === 0n && Number(v2/2n) === ap_real) { ap_pred = Number(v2/2n); break; }
-                if (v3 % 2n === 0n && Number(v3/2n) === ap_real) { ap_pred = Number(v3/2n); break; }
-                if (v4 % 2n === 0n && Number(v4/2n) === ap_real) { ap_pred = Number(v4/2n); break; }
-                ap_pred = -999;
-                break;
-            }
-        }
-        if (ap_pred === undefined) ap_pred = -999;
-    }
-    
-    if (ap_pred === ap_real) acertos2++;
-    else if (acertos2 + (total2 - acertos2) <= total2 && total2 <= 25) {
-        console.log(`MISS: p=${p} ap=${ap_real} pred=${ap_pred} L=${L} M=${M}`);
-    }
-}
-
-console.log(`\nResultado D=7: ${acertos2}/${total2} = ${(100*acertos2/total2).toFixed(1)}%`);
-
-## legacy/brain/codigo/pesquisas/primos_curva_eliptica/codigo/formula_4p.js
-
-/**
- * JACOBI SUM EM ARITMÉTICA EXATA Z[ω]
- * 
- * ω² + ω + 1 = 0, logo ω² = -1 - ω
- * Z[ω] = {a + bω : a,b ∈ Z}
- * Multiplicação: (a+bω)(c+dω) = (ac-bd) + (ad+bc-bd)ω
- * 
- * χ₃(x) = ω^(dlog(x) mod 3) ∈ {1, ω, ω²}
- * Como Z[ω]-valores: 1=(1,0), ω=(0,1), ω²=(-1,-1)
- * 
- * J(χ₃,χ₃) = Σ_{a∈Fp*, a≠1} χ₃(a)·χ₃(1-a)
- *           = Σ ω^(ka+k_{1-a}) como soma em Z[ω]
- */
-
-function isPrime(n) {
-    if (n <= 1n) return false; if (n <= 3n) return true;
-    if (n % 2n === 0n || n % 3n === 0n) return false;
-    for (let i = 5n; i * i <= n; i += 6n)
-        if (n % i === 0n || n % (i + 2n) === 0n) return false;
-    return true;
-}
-function powerMod(b, e, m) {
-    let r = 1n; b = ((b % m) + m) % m;
-    while (e > 0n) { if (e % 2n === 1n) r = (r * b) % m; b = (b * b) % m; e /= 2n; }
-    return r;
-}
-function gerador(p) {
-    for (let g = 2n; g < p; g++) {
-        if (powerMod(g, (p-1n)/2n, p) !== 1n && powerMod(g, (p-1n)/3n, p) !== 1n)
-            return g;
-    }
-    return null;
-}
-function calcularAp(D, p) {
-    let Np = 1n;
-    for (let x = 0n; x < p; x++) {
-        let y2 = (x * x * x + D) % p;
-        if (y2 === 0n) Np += 1n;
-        else if (powerMod(y2, (p - 1n) / 2n, p) === 1n) Np += 2n;
-    }
-    return Number(p + 1n - Np);
-}
-
-// Z[ω] elements as [a, b] where element = a + b·ω
-// ω^0 = [1, 0]
-// ω^1 = [0, 1]
-// ω^2 = [-1, -1]  (since ω² = -1-ω)
-const W = [[1,0], [0,1], [-1,-1]];
-
-// Multiply in Z[ω]: (a+bω)(c+dω) = (ac-bd) + (ad+bc-bd)ω
-function zmul([a,b], [c,d]) {
-    return [a*c - b*d, a*d + b*c - b*d];
-}
-
-const D = 7n;
-const LIMIT = 5000n;
-let total = 0, acertos = 0;
-
-console.log("═══ JACOBI SUM EXATO EM Z[ω] ═══\n");
-console.log("p\ta_p\tJ_a\tJ_b\tNorm\tkD\tap_calc\tOK?");
-
-for (let p = 7n; p <= LIMIT; p++) {
-    if (!isPrime(p) || p % 3n !== 1n) continue;
-    if ((27n * D * D) % p === 0n) continue;
-    
-    let ap_real = calcularAp(D, p);
-    let g = gerador(p);
-    if (!g) continue;
-    
-    // Build dlog mod 3 table
-    let dlog = new Map();
-    let gn = 1n;
-    let ord = Number(p - 1n);
-    for (let n = 0; n < ord; n++) {
-        dlog.set(gn, n % 3);
-        gn = (gn * g) % p;
-    }
-    
-    // J(χ₃, χ₃) = Σ_{a ∈ Fp*, a≠1} χ₃(a) · χ₃(1-a) in Z[ω]
-    let Ja = 0, Jb = 0;
-    for (let a = 2n; a < p; a++) { // skip a=0 (not in Fp*) and a=1 (1-a=0)
-        let b = (p + 1n - a) % p;
-        if (b === 0n) continue;
-        
-        let ka = dlog.get(a);
-        let kb = dlog.get(b);
-        if (ka === undefined || kb === undefined) continue;
-        
-        // χ₃(a)·χ₃(1-a) = ω^ka · ω^kb = ω^((ka+kb) mod 3)
-        let ksum = (ka + kb) % 3;
-        Ja += W[ksum][0];
-        Jb += W[ksum][1];
-    }
-    
-    // J = Ja + Jb·ω, verify |J|² = Ja²-Ja·Jb+Jb² = p
-    let norm = Ja*Ja - Ja*Jb + Jb*Jb;
-    
-    // χ₃(D) = ω^kD
-    let kD = dlog.get(((D % p) + p) % p);
-    if (kD === undefined) continue;
-    
-    // a_p = -(χ₃(D)·J + conj(χ₃(D)·J))
-    //      = -Tr(χ₃(D)·J)
-    // χ₃(D)·J = ω^kD · (Ja + Jb·ω)
-    let prod = zmul(W[kD], [Ja, Jb]);
-    // Tr(a + bω) = 2a - b  (since Tr(ω) = ω + ω² = -1)
-    let ap_calc = -(2*prod[0] - prod[1]);
-    
-    total++;
-    let ok = ap_calc === ap_real;
-    if (ok) acertos++;
-    
-    if (total <= 30 || !ok) {
-        console.log(`${p}\t${ap_real}\t${Ja}\t${Jb}\t${norm===Number(p)?"✓p":"≠p!"}\tk=${kD}\t${ap_calc}\t${ok?"✓":"✗"}`);
-    }
-}
-
-console.log(`\n═══ RESULTADO ═══`);
-console.log(`Acertos: ${acertos}/${total} = ${(100*acertos/total).toFixed(1)}%`);
-if (acertos === total) {
-    console.log("\n🎯 100%! A fórmula a_p = -Tr(χ₃(D) · J(χ₃,χ₃)) funciona!");
-    console.log("J(χ₃,χ₃) depende da escolha do gerador g, mas a_p é invariante.");
-}
-
-## legacy/brain/codigo/pesquisas/primos_curva_eliptica/codigo/carater_cubico_v9.js
-
-/**
- * CARÁTER CÚBICO V9: Determinação de a_p via ponto da curva
- * 
- * Insight final: temos 6 candidatos para a_p (3 expressões × 2 sinais).
- * Para o a_p verdadeiro, N_p = p + 1 - a_p é a ORDEM do grupo E(Fp).
- * Logo [N_p]P = O (ponto no infinito) para qualquer P ∈ E(Fp).
- * 
- * Algoritmo:
- * 1. Decompor p = s² + st + t² (O(√p))
- * 2. Gerar 6 candidatos: ±(2s+t), ±(s+2t), ±(t-s)
- * 3. Encontrar UM ponto P na curva (O(1) tentativas)
- * 4. Para cada candidato, testar [p+1-a_cand]P = O (O(log p))
- * 5. O único que dá O é o a_p correto
- * 
- * Complexidade: O(√p + 6·log²p) vs O(p) da força bruta = speedup ~√p
- */
-
-function isPrime(n) {
-    if (n <= 1n) return false; if (n <= 3n) return true;
-    if (n % 2n === 0n || n % 3n === 0n) return false;
-    for (let i = 5n; i * i <= n; i += 6n)
-        if (n % i === 0n || n % (i + 2n) === 0n) return false;
-    return true;
-}
-
-function powerMod(b, e, m) {
-    let r = 1n; b = ((b % m) + m) % m;
-    while (e > 0n) { if (e % 2n === 1n) r = (r * b) % m; b = (b * b) % m; e /= 2n; }
-    return r;
-}
-
-// Ponto no infinito representado como null
-// Pontos afins como { x: BigInt, y: BigInt }
-
-function pointAdd(P, Q, p) {
-    if (!P) return Q;
-    if (!Q) return P;
-    
-    if (P.x === Q.x) {
-        if (P.y === Q.y) {
-            // Duplicação: λ = 3x²/(2y) (a=0 para x³+D)
-            if (P.y === 0n) return null;
-            let num = (3n * P.x * P.x) % p;
-            let den = (2n * P.y) % p;
-            let denInv = powerMod(den, p - 2n, p);
-            let lam = (num * denInv) % p;
-            let rx = ((lam * lam - 2n * P.x) % p + p) % p;
-            let ry = ((lam * (P.x - rx) - P.y) % p + p) % p;
-            return { x: rx, y: ry };
-        }
-        return null; // P + (-P) = O
-    }
-    
-    let num = ((Q.y - P.y) % p + p) % p;
-    let den = ((Q.x - P.x) % p + p) % p;
-    let denInv = powerMod(den, p - 2n, p);
-    let lam = (num * denInv) % p;
-    let rx = ((lam * lam - P.x - Q.x) % p + p) % p;
-    let ry = ((lam * (P.x - rx) - P.y) % p + p) % p;
-    return { x: rx, y: ry };
-}
-
-function scalarMul(k, P, p) {
-    if (k === 0n || !P) return null;
-    if (k < 0n) {
-        P = { x: P.x, y: (p - P.y) % p }; // -P
-        k = -k;
-    }
-    let result = null;
-    let temp = { ...P };
-    while (k > 0n) {
-        if (k % 2n === 1n) result = pointAdd(result, temp, p);
-        temp = pointAdd(temp, temp, p);
-        k /= 2n;
-    }
-    return result;
-}
-
-// Encontrar um ponto na curva y² = x³ + D
-function encontrarPonto(D, p) {
-    for (let x = 0n; x < p; x++) {
-        let rhs = (x * x * x + D) % p;
-        if (rhs === 0n) return { x, y: 0n };
-        if (powerMod(rhs, (p - 1n) / 2n, p) === 1n) {
-            // Raiz quadrada
-            let y;
-            if (p % 4n === 3n) {
-                y = powerMod(rhs, (p + 1n) / 4n, p);
-            } else {
-                y = tonelliSqrt(rhs, p);
-            }
-            if (y !== null && (y * y) % p === rhs) return { x, y };
-        }
-    }
-    return null;
-}
-
-function tonelliSqrt(n, p) {
-    n = ((n % p) + p) % p;
-    if (n === 0n) return 0n;
-    if (powerMod(n, (p - 1n) / 2n, p) !== 1n) return null;
-    if (p % 4n === 3n) return powerMod(n, (p + 1n) / 4n, p);
-    let q = p - 1n, s = 0n;
-    while (q % 2n === 0n) { q /= 2n; s++; }
-    let z = 2n;
-    while (powerMod(z, (p - 1n) / 2n, p) !== p - 1n) z++;
-    let M = s, c = powerMod(z, q, p);
-    let t = powerMod(n, q, p), R = powerMod(n, (q + 1n) / 2n, p);
-    while (true) {
-        if (t === 1n) return R;
-        let i = 1n, tmp = (t * t) % p;
-        while (tmp !== 1n) { tmp = (tmp * tmp) % p; i++; }
-        let b = c;
-        for (let j = 0n; j < M - i - 1n; j++) b = (b * b) % p;
-        M = i; c = (b * b) % p; t = (t * c) % p; R = (R * b) % p;
-    }
-}
-
-function decomporEisenstein(p) {
-    let pn = Number(p);
-    for (let s = 0; s * s <= pn; s++) {
-        let disc = 4 * pn - 3 * s * s;
-        if (disc < 0) break;
-        let sd = Math.round(Math.sqrt(disc));
-        if (sd * sd === disc && (-s + sd) % 2 === 0) {
-            let t = (-s + sd) / 2;
-            if (t >= s && s * s + s * t + t * t === pn) return { s, t };
-        }
-    }
-    return null;
-}
-
-// Ground truth (força bruta)
-function calcularApDireto(D, p) {
-    let Np = 1n;
-    for (let x = 0n; x < p; x++) {
-        let y2 = (x * x * x + D) % p;
-        if (y2 === 0n) Np += 1n;
-        else if (powerMod(y2, (p - 1n) / 2n, p) === 1n) Np += 2n;
-    }
-    return Number(p + 1n - Np);
-}
-
-// === ALGORITMO PRINCIPAL ===
-function preverAp(D, p) {
-    let decomp = decomporEisenstein(p);
-    if (!decomp) return null;
-    
-    let { s, t } = decomp;
-    
-    // 6 candidatos para a_p (ou menos se t-s = 0 etc.)
-    let candidatos = new Set();
-    candidatos.add(2*s + t);
-    candidatos.add(-(2*s + t));
-    candidatos.add(s + 2*t);
-    candidatos.add(-(s + 2*t));
-    candidatos.add(t - s);
-    candidatos.add(-(t - s));
-    
-    let candidatosArr = [...candidatos].filter(a => a !== 0);
-    
-    // Encontrar um ponto na curva
-    let P = encontrarPonto(D, p);
-    if (!P) return null;
-    
-    // Garantir que P não é trivial (ordem > 1)
-    if (P.y === 0n) {
-        // Ponto de ordem 2, tentar outro
-        for (let x = P.x + 1n; x < p; x++) {
-            let rhs = (x * x * x + D) % p;
-            if (rhs === 0n) continue;
-            if (powerMod(rhs, (p - 1n) / 2n, p) === 1n) {
-                let y = p % 4n === 3n ? powerMod(rhs, (p+1n)/4n, p) : tonelliSqrt(rhs, p);
-                if (y !== null && (y * y) % p === rhs) { P = { x, y }; break; }
-            }
-        }
-    }
-    
-    // Testar cada candidato
-    let resultados = [];
-    for (let a_cand of candidatosArr) {
-        let N_cand = BigInt(Number(p) + 1 - a_cand);
-        let Q = scalarMul(N_cand, P, p);
-        if (!Q) { // Q = O → candidato possível
-            resultados.push(a_cand);
-        }
-    }
-    
-    if (resultados.length === 1) return resultados[0];
-    
-    // Se mais de um candidato funciona (P tem ordem que divide múltiplos N),
-    // tentar com mais pontos para desambiguar
-    if (resultados.length > 1) {
-        let remaining = [...resultados];
-        for (let startX = P.x + 1n; startX < p && remaining.length > 1; startX++) {
-            let rhs = (startX * startX * startX + D) % p;
-            if (rhs === 0n) continue;
-            if (powerMod(rhs, (p - 1n) / 2n, p) !== 1n) continue;
-            let y = p % 4n === 3n ? powerMod(rhs, (p+1n)/4n, p) : tonelliSqrt(rhs, p);
-            if (y === null || (y * y) % p !== rhs) continue;
-            let P2 = { x: startX, y };
-            let filtered = [];
-            for (let a_cand of remaining) {
-                let N_cand = BigInt(Number(p) + 1 - a_cand);
-                let Q = scalarMul(N_cand, P2, p);
-                if (!Q) filtered.push(a_cand);
-            }
-            if (filtered.length >= 1) remaining = filtered;
-        }
-        if (remaining.length >= 1) return remaining[0];
-    }
-    
-    return null; // Nenhum candidato → algo errado
-}
-
-// === TESTE ===
-const D = 7n;
-const LIMIT = 5000n;
-
-console.log("═".repeat(90));
-console.log("V9: Previsão de a_p via multiplicação escalar (SEM contar pontos)");
-console.log("Curva: y² = x³ + 7 (secp256k1)");
-console.log("═".repeat(90));
-
-let acertos = 0, total = 0, falhas = 0;
-
-console.log("\np\ta_p(real)\ta_p(prev)\tOK?");
-console.log("-".repeat(60));
-
-for (let p = 11n; p <= LIMIT; p++) {
-    if (!isPrime(p) || p % 3n !== 1n) continue;
-    if ((27n * D * D) % p === 0n) continue;
-    
-    let ap_real = calcularApDireto(D, p);
-    let ap_prev = preverAp(D, p);
-    total++;
-    
-    if (ap_prev === null) { falhas++; continue; }
-    
-    let ok = ap_prev === ap_real;
-    if (ok) acertos++;
-    
-    if (total <= 25 || !ok) {
-        console.log(`${p}\t${ap_real}\t\t${ap_prev}\t\t${ok ? "✓" : "✗"}`);
-    }
-}
-
-console.log(`\n${"═".repeat(90)}`);
-console.log(`RESULTADO FINAL`);
-console.log(`Acertos: ${acertos}/${total} = ${(100*acertos/total).toFixed(1)}%`);
-console.log(`Falhas: ${falhas}`);
-
-if (acertos === total) {
-    console.log(`\n🎯 100%! Previsão PERFEITA de a_p sem contar pontos!`);
-    console.log(`Complexidade: O(√p + log²p) vs O(p) — speedup de √p`);
-}
-
-// Teste com outras curvas
-console.log(`\n\n${"═".repeat(90)}`);
-console.log("Verificação em outras curvas CM");
-console.log("═".repeat(90));
-
-for (let Dval of [1n, 2n, 3n, 5n, 11n]) {
-    let ac = 0, tot = 0;
-    for (let p = 11n; p <= 2000n; p++) {
-        if (!isPrime(p) || p % 3n !== 1n) continue;
-        if ((27n * Dval * Dval) % p === 0n) continue;
-        let ap_real = calcularApDireto(Dval, p);
-        let ap_prev = preverAp(Dval, p);
-        tot++;
-        if (ap_prev === ap_real) ac++;
-    }
-    console.log(`y²=x³+${Dval}: ${ac}/${tot} = ${(100*ac/tot).toFixed(1)}%`);
-}
-
-## legacy/brain/codigo/pesquisas/primos_curva_eliptica/codigo/funcao_L.cpp
-
-/**
- * FUNÇÃO-L EM ESCALA: Motor C++ para a_p + L(E,s) + Zeros
- * 
- * Curva: y² = x³ + 7 (secp256k1, CM disc -3)
- * Algoritmo V9: Eisenstein + scalar mul → O(√p + log²p) por primo
- * 
- * Compilar: g++ -O3 -o funcao_L funcao_L.cpp -lm
- */
-#include <cstdio>
-#include <cstdlib>
-#include <cmath>
-#include <vector>
-#include <cstring>
-#include <algorithm>
-
-using namespace std;
-
-const long long D = 7; // Curva y² = x³ + 7
-const int MAX_P = 1000000;
-
-// ── Crivo de primos ──
-vector<bool> is_prime_sieve;
-vector<int> primes;
-
-void sieve(int limit) {
-    is_prime_sieve.assign(limit + 1, true);
-    is_prime_sieve[0] = is_prime_sieve[1] = false;
-    for (int i = 2; (long long)i * i <= limit; i++) {
-        if (is_prime_sieve[i])
-            for (int j = i * i; j <= limit; j += i)
-                is_prime_sieve[j] = false;
-    }
-    for (int i = 2; i <= limit; i++)
-        if (is_prime_sieve[i]) primes.push_back(i);
-}
-
-// ── Aritmética modular ──
-long long mulmod(long long a, long long b, long long m) {
-    return (__int128)a * b % m;
-}
-
-long long powmod(long long base, long long exp, long long mod) {
-    long long result = 1;
-    base %= mod;
-    if (base < 0) base += mod;
-    while (exp > 0) {
-        if (exp & 1) result = mulmod(result, base, mod);
-        base = mulmod(base, base, mod);
-        exp >>= 1;
-    }
-    return result;
-}
-
-long long modinv(long long a, long long m) {
-    return powmod(a, m - 2, m);
-}
-
-// ── Decomposição de Eisenstein: p = s² + st + t² ──
-bool eisenstein(int p, int &s_out, int &t_out) {
-    for (int s = 0; (long long)s * s <= p; s++) {
-        long long disc = 4LL * p - 3LL * s * s;
-        if (disc < 0) break;
-        int sd = (int)round(sqrt((double)disc));
-        if ((long long)sd * sd == disc && (-s + sd) % 2 == 0) {
-            int t = (-s + sd) / 2;
-            if (t >= s && (long long)s*s + (long long)s*t + (long long)t*t == p) {
-                s_out = s; t_out = t;
-                return true;
-            }
-        }
-    }
-    return false;
-}
-
-// ── Raiz quadrada modular (Tonelli-Shanks) ──
-long long sqrt_mod(long long n, long long p) {
-    n = ((n % p) + p) % p;
-    if (n == 0) return 0;
-    if (powmod(n, (p - 1) / 2, p) != 1) return -1;
-    if (p % 4 == 3) return powmod(n, (p + 1) / 4, p);
-    
-    long long q = p - 1, s = 0;
-    while (q % 2 == 0) { q /= 2; s++; }
-    long long z = 2;
-    while (powmod(z, (p - 1) / 2, p) != p - 1) z++;
-    long long M = s, c = powmod(z, q, p);
-    long long t = powmod(n, q, p), R = powmod(n, (q + 1) / 2, p);
-    while (true) {
-        if (t == 1) return R;
-        long long i = 1; long long tmp = mulmod(t, t, p);
-        while (tmp != 1) { tmp = mulmod(tmp, tmp, p); i++; }
-        long long b = c;
-        for (long long j = 0; j < M - i - 1; j++) b = mulmod(b, b, p);
-        M = i; c = mulmod(b, b, p);
-        t = mulmod(t, c, p); R = mulmod(R, b, p);
-    }
-}
-
-// ── Aritmética de curva elíptica: y² = x³ + D ──
-struct Point {
-    long long x, y;
-    bool inf; // ponto no infinito
-};
-
-Point INF = {0, 0, true};
-
-Point point_add(Point P, Point Q, long long p) {
-    if (P.inf) return Q;
-    if (Q.inf) return P;
-    
-    long long lam, num, den;
-    if (P.x == Q.x) {
-        if (P.y == Q.y) {
-            if (P.y == 0) return INF;
-            num = mulmod(3, mulmod(P.x, P.x, p), p);
-            den = mulmod(2, P.y, p);
-        } else {
-            return INF;
-        }
-    } else {
-        num = ((Q.y - P.y) % p + p) % p;
-        den = ((Q.x - P.x) % p + p) % p;
-    }
-    
-    lam = mulmod(num, modinv(den, p), p);
-    long long rx = ((mulmod(lam, lam, p) - P.x - Q.x) % p + p) % p;
-    long long ry = ((mulmod(lam, (P.x - rx + p) % p, p) - P.y) % p + p) % p;
-    return {rx, ry, false};
-}
-
-Point scalar_mul(long long k, Point P, long long p) {
-    if (k == 0 || P.inf) return INF;
-    if (k < 0) {
-        P.y = (p - P.y) % p;
-        k = -k;
-    }
-    Point result = INF;
-    Point temp = P;
-    while (k > 0) {
-        if (k & 1) result = point_add(result, temp, p);
-        temp = point_add(temp, temp, p);
-        k >>= 1;
-    }
-    return result;
-}
-
-// ── Encontrar ponto na curva y² = x³ + D mod p ──
-Point find_point(long long D, long long p) {
-    for (long long x = 0; x < p; x++) {
-        long long rhs = ((mulmod(mulmod(x, x, p), x, p) + D) % p + p) % p;
-        if (rhs == 0) continue; // ponto de ordem 2, evitar
-        if (powmod(rhs, (p - 1) / 2, p) == 1) {
-            long long y = sqrt_mod(rhs, p);
-            if (y >= 0 && mulmod(y, y, p) == rhs)
-                return {x, y, false};
-        }
-    }
-    return INF;
-}
-
-// ── V9: Calcular a_p sem contar pontos ──
-int compute_ap(int p) {
-    if (p == 2 || p == 3) return 0;
-    if (p % 3 == 2) return 0; // p inerte em Z[ω]
-    if ((27LL * D * D) % p == 0) return 0; // má redução
-    
-    int s, t;
-    if (!eisenstein(p, s, t)) return 0;
-    
-    // 6 candidatos para a_p
-    int cands[6] = {
-        2*s + t, -(2*s + t),
-        s + 2*t, -(s + 2*t),
-        t - s, -(t - s)
-    };
-    
-    // Remover duplicatas e zeros
-    int unique_cands[6];
-    int n_cands = 0;
-    for (int i = 0; i < 6; i++) {
-        bool dup = false;
-        for (int j = 0; j < n_cands; j++)
-            if (unique_cands[j] == cands[i]) { dup = true; break; }
-        if (!dup && cands[i] != 0)
-            unique_cands[n_cands++] = cands[i];
-    }
-    
-    Point P = find_point(D, p);
-    if (P.inf) return 0;
-    
-    // Testar cada candidato
-    int results[6]; int n_results = 0;
-    for (int i = 0; i < n_cands; i++) {
-        long long N = (long long)p + 1 - unique_cands[i];
-        Point Q = scalar_mul(N, P, p);
-        if (Q.inf) results[n_results++] = unique_cands[i];
-    }
-    
-    if (n_results == 1) return results[0];
-    
-    // Desambiguar com outro ponto
-    if (n_results > 1) {
-        for (long long x = P.x + 1; x < p; x++) {
-            long long rhs = ((mulmod(mulmod(x, x, (long long)p), x, (long long)p) + D) % p + p) % p;
-            if (rhs == 0) continue;
-            if (powmod(rhs, (p - 1) / 2, p) != 1) continue;
-            long long y = sqrt_mod(rhs, p);
-            if (y < 0 || mulmod(y, y, p) != rhs) continue;
-            Point P2 = {x, y, false};
-            int filtered[6]; int nf = 0;
-            for (int i = 0; i < n_results; i++) {
-                long long N = (long long)p + 1 - results[i];
-                Point Q = scalar_mul(N, P2, p);
-                if (Q.inf) filtered[nf++] = results[i];
-            }
-            if (nf == 1) return filtered[0];
-            if (nf > 0 && nf < n_results) {
-                memcpy(results, filtered, nf * sizeof(int));
-                n_results = nf;
-            }
-        }
-        return results[0]; // fallback
-    }
-    
-    return 0;
-}
-
-// ── Função-L: L(E, s) para s real ──
-double L_real(const vector<int> &ap, double s) {
-    double logL = 0;
-    for (int i = 0; i < (int)primes.size(); i++) {
-        int p = primes[i];
-        double ps = pow((double)p, -s);
-        double factor = 1.0 - ap[i] * ps + p * ps * ps;
-        if (factor > 0) logL -= log(factor);
-        else logL -= log(fabs(factor));
-    }
-    return exp(logL);
-}
-
-// ── Função-L para s complexo: L(E, σ + it) ──
-// Retorna (Re, Im) do log L
-void L_complex(const vector<int> &ap, double sigma, double t,
-               double &reL, double &imL) {
-    // L(E,s) = Π (1 - a_p p^{-s} + p^{1-2s})^{-1}
-    // log L = -Σ log(1 - a_p p^{-s} + p^{1-2s})
-    // p^{-s} = p^{-σ} (cos(t log p) - i sin(t log p))
-    
-    double re_sum = 0, im_sum = 0;
-    
-    for (int i = 0; i < (int)primes.size(); i++) {
-        int p = primes[i];
-        double logp = log((double)p);
-        double p_neg_sigma = pow((double)p, -sigma);
-        double p_1_2sigma = pow((double)p, 1.0 - 2.0 * sigma);
-        
-        // p^{-s} = p^{-σ} · e^{-it·logp}
-        double cos_tlogp = cos(t * logp);
-        double sin_tlogp = sin(t * logp);
-        
-        double re_ps = p_neg_sigma * cos_tlogp;
-        double im_ps = -p_neg_sigma * sin_tlogp;
-        
-        // p^{1-2s} = p^{1-2σ} · e^{-2it·logp}
-        double re_p12s = p_1_2sigma * cos(2 * t * logp);
-        double im_p12s = -p_1_2sigma * sin(2 * t * logp);
-        
-        // factor = 1 - a_p · p^{-s} + p^{1-2s}
-        double re_f = 1.0 - ap[i] * re_ps + re_p12s;
-        double im_f = -ap[i] * im_ps + im_p12s;
-        
-        // log(factor) = log|factor| + i·arg(factor)
-        double abs_f = sqrt(re_f * re_f + im_f * im_f);
-        if (abs_f < 1e-15) continue;
-        
-        re_sum -= log(abs_f);
-        im_sum -= atan2(im_f, re_f);
-    }
-    
-    // L = exp(re_sum + i·im_sum)
-    double magnitude = exp(re_sum);
-    reL = magnitude * cos(im_sum);
-    imL = magnitude * sin(im_sum);
-}
-
-int main() {
-    fprintf(stderr, "Crivando primos até %d...\n", MAX_P);
-    sieve(MAX_P);
-    fprintf(stderr, "Total: %d primos\n", (int)primes.size());
-    
-    // ── PARTE 1: Calcular todos os a_p ──
-    fprintf(stderr, "Calculando a_p via V9...\n");
-    vector<int> ap(primes.size());
-    int count_split = 0, count_inert = 0, count_bad = 0;
-    
-    for (int i = 0; i < (int)primes.size(); i++) {
-        int p = primes[i];
-        ap[i] = compute_ap(p);
-        if (p % 3 == 1) count_split++;
-        else if (p % 3 == 2) count_inert++;
-        else count_bad++;
-        
-        if ((i + 1) % 10000 == 0)
-            fprintf(stderr, "  %d/%d primos processados\n", i + 1, (int)primes.size());
-    }
-    fprintf(stderr, "Pronto! Split: %d, Inert: %d, Bad: %d\n",
-            count_split, count_inert, count_bad);
-    
-    // ── PARTE 2: L(E,s) para s real ──
-    printf("═══════════════════════════════════════════════════\n");
-    printf("FUNÇÃO-L de y² = x³ + 7 (secp256k1, CM disc -3)\n");
-    printf("Produto de Euler com %d primos (até p = %d)\n", (int)primes.size(), MAX_P);
-    printf("═══════════════════════════════════════════════════\n\n");
-    
-    // Convergência de L(E,1)
-    printf("Convergência de L(E, s=1):\n");
-    printf("Primos até\tL(E,1)\t\tΔ relativo\n");
-    double prevL = 0;
-    int limits[] = {100, 500, 1000, 5000, 10000, 50000, 100000, 500000, 1000000};
-    for (int lim : limits) {
-        // Calcular L parcial com primos até lim
-        double logL = 0;
-        for (int i = 0; i < (int)primes.size() && primes[i] <= lim; i++) {
-            int p = primes[i];
-            double ps = 1.0 / p;
-            double factor = 1.0 - ap[i] * ps + p * ps * ps;
-            if (factor > 0) logL -= log(factor);
-            else logL -= log(fabs(factor));
-        }
-        double L = exp(logL);
-        double delta = prevL > 0 ? fabs(L - prevL) / prevL * 100 : 0;
-        printf("%d\t\t%.8f\t%.4f%%\n", lim, L, delta);
-        prevL = L;
-    }
-    
-    // L(E,s) para vários s
-    printf("\nL(E,s) para vários valores de s:\n");
-    printf("s\tL(E,s)\n");
-    for (double s = 0.5; s <= 3.0; s += 0.25) {
-        double L = L_real(ap, s);
-        printf("%.2f\t%.8f\n", s, L);
-    }
-    
-    // ── PARTE 3: Busca de zeros na linha crítica ──
-    printf("\n═══════════════════════════════════════════════════\n");
-    printf("ZEROS DE L(E, 1 + it) na linha crítica Re(s) = 1\n");
-    printf("═══════════════════════════════════════════════════\n\n");
-    
-    printf("Varrendo t de 0 a 50 com passo 0.01...\n");
-    printf("t\t\tRe(L)\t\tIm(L)\t\t|L|\n");
-    
-    double prev_re = 0, prev_im = 0;
-    vector<double> zeros_t;
-    
-    for (double t = 0.01; t <= 50.0; t += 0.01) {
-        double reL, imL;
-        L_complex(ap, 1.0, t, reL, imL);
-        double absL = sqrt(reL * reL + imL * imL);
-        
-        // Detectar mudança de sinal em Re(L) ou mínimo de |L|
-        if (t > 0.02 && prev_re * reL < 0) {
-            // Zero potencial: refinar por bisseção
-            double lo = t - 0.01, hi = t;
-            for (int iter = 0; iter < 50; iter++) {
-                double mid = (lo + hi) / 2;
-                double re_mid, im_mid;
-                L_complex(ap, 1.0, mid, re_mid, im_mid);
-                if (prev_re * re_mid < 0) hi = mid;
-                else { lo = mid; prev_re = re_mid; }
-            }
-            double t_zero = (lo + hi) / 2;
-            double re_z, im_z;
-            L_complex(ap, 1.0, t_zero, re_z, im_z);
-            double abs_z = sqrt(re_z * re_z + im_z * im_z);
-            printf("%.6f\t%.2e\t%.2e\t%.2e", t_zero, re_z, im_z, abs_z);
-            if (abs_z < 0.5) {
-                printf("\t← ZERO CANDIDATO");
-                zeros_t.push_back(t_zero);
-            }
-            printf("\n");
-        }
-        
-        prev_re = reL;
-        prev_im = imL;
-    }
-    
-    printf("\n%d zeros candidatos encontrados em [0, 50]\n", (int)zeros_t.size());
-    
-    // Verificação: L(E,s) para CM é L(χ,s)·L(χ̄,s) onde χ é Hecke character
-    // Os zeros devem coincidir com zeros de L(χ,s) (Dirichlet L-function mod 3·7²?)
-    
-    // ── PARTE 4: Estatísticas dos a_p ──
-    printf("\n═══════════════════════════════════════════════════\n");
-    printf("ESTATÍSTICAS DOS a_p\n");
-    printf("═══════════════════════════════════════════════════\n\n");
-    
-    // Distribuição de a_p / (2√p) — deve seguir semicírculo (Sato-Tate) ou uniforme (CM)
-    int hist[21] = {};
-    int n_split = 0;
-    for (int i = 0; i < (int)primes.size(); i++) {
-        if (primes[i] % 3 != 1) continue;
-        if (ap[i] == 0) continue;
-        double normalized = ap[i] / (2.0 * sqrt(primes[i]));
-        int bin = (int)((normalized + 1.0) * 10);
-        if (bin < 0) bin = 0;
-        if (bin > 20) bin = 20;
-        hist[bin]++;
-        n_split++;
-    }
-    
-    printf("Distribuição de a_p/(2√p) para primos split (p ≡ 1 mod 3):\n");
-    printf("Bin\t\tContagem\tDensidade\n");
-    for (int i = 0; i <= 20; i++) {
-        double lo = -1.0 + i * 0.1, hi = lo + 0.1;
-        double density = (double)hist[i] / n_split / 0.1;
-        printf("[%.1f,%.1f)\t%d\t\t%.4f\n", lo, hi, hist[i], density);
-    }
-    
-    // Salvar a_p em arquivo para análise posterior
-    FILE *f = fopen("ap_data_1M.csv", "w");
-    fprintf(f, "p,ap,p_mod3\n");
-    for (int i = 0; i < (int)primes.size(); i++) {
-        fprintf(f, "%d,%d,%d\n", primes[i], ap[i], primes[i] % 3);
-    }
-    fclose(f);
-    fprintf(stderr, "Dados salvos em ap_data_1M.csv\n");
-    
-    return 0;
-}
-
-## legacy/labs/curvas_elipticas_schoof/resultados/resultados_m2_ec_2026-05-16.md
-
-# M₂ para L(E,s) — Resultado DEFINITIVO (16/mai/2026)
-
-## Experimento Final: 5.76M primos até 10⁸ em C++ (176s)
-
-### 3 somas testadas lado a lado
-
-| Soma | θ medido | R² | Interpretação |
-|:----:|:--------:|:--:|:-------------:|
-| **S₁ = Σ a_p** | 1.423 | 0.9999 | Cresce ~ X^{3/2}/log X |
-| **ψ_E = Σ a_p·log(p)** | **1.500** | **0.9999** | Cresce ~ X^{3/2} (NÃO oscila!) |
-| **S₃ = Σ a_p/√p** | **0.918** | **0.9999** | Mais próximo de GRH |
-
-### Por que ψ_E = Σ a_p·log(p) NÃO é o análogo correto para curvas CM
-
-Para ζ(s): ψ(x) = Σ Λ(n) = x + O(x^{1/2+ε})
-- O "drift" é x, que é subtraído
-- O resíduo ψ(x)-x oscila como x^{1/2}
-
-Para L(E,s) com CM (y² = x³ + 7):
-- a_p tem média NÃO-ZERO para primos split: E[a_p | p≡1 mod 3] > 0 (bias do Eisenstein)
-- Σ a_p·log(p) ≈ C · ∫₂ˣ √t dt = C · (2/3)X^{3/2} → cresce como X^{3/2}
-- NÃO é analogável a ψ(x)-x porque o "drift" é X^{3/2}, não X
-
-### A soma S₃ = Σ a_p/√p é a mais informativa
-
-A normalização a_p/√p transforma o Hasse bound |a_p| ≤ 2√p em |a_p/√p| ≤ 2.
-Cada termo é O(1), e a soma acumula um random walk de ~π(X) passos:
-- CLT prevê: |S₃| ~ √π(X) ~ √(X/log X) ~ X^{0.5}/√(log X) → θ ≈ 0.5
-- Observado: θ ≈ 0.918 (raw), 0.894 (detrended)
-- O excesso sobre 0.5 vem do **drift secular** de S₃
-
-### O drift secular
-
-Para a curva CM y² = x³ + 7 com rank 0 e L(E,1) ≈ 1.53:
-- A soma Σ a_p/p^s para Re(s) > 1 converge para -L'(E,s)/L(E,s)
-- Para s → 1: o polo simples de -L'/L dá um drift logarítmico
-- **drift(X) ≈ C · log(X)** onde C depende de L(E,1) e do condutor
-
-O detrending linear (m2_ec_fast.cpp) subtraiu μ·π(X) onde μ = drift médio,
-reduzindo θ de 1.10 → 0.894. Mas o drift correto é **logarítmico**, não linear.
-
-### Conclusão
-
-| Método | θ raw | θ detrended | Detrend usado |
-|--------|:-----:|:-----------:|:-------------:|
-| m2_ec_fast (Σa_p/√p, 50.8M) | 1.10 | **0.894** | Linear (μ·π) |
-| m2_ec_psiE (Σa_p·logp, 5.7M) | 1.50 | N/A | Nenhum |
-
-**Veredicto**: O melhor resultado é **θ_detrended = 0.894** do m2_ec_fast.cpp.
-Para fechar θ → 0.5, é necessário:
-1. Detrending de 2ª ordem: subtrair C·log(X) em vez de μ·π(X)
-2. Escalar para 10¹⁰+ primos (mais décadas para convergência)
-3. Calcular C analiticamente via L(E,1) e condutor N_E
-
-### Estado: ⚠️ PARCIAL COM DIAGNÓSTICO COMPLETO
-
-A oportunidade 2 está MAPEADA com precisão cirúrgica:
-- A soma Σ a_p/√p é a correta (não Σ a_p·log p)
-- O drift é logarítmico (não linear)
-- θ_raw = 0.918, θ_linear = 0.894 → θ_log previsto ≈ 0.5-0.6
-- Para confirmar GRH: escala 10¹⁰ + detrend logarítmico
-
-## Arquivos Técnicos
-- `codigo/m2_ec_fast.cpp` — resultado de referência (50.8M primos, θ=0.894)
-- `codigo/m2_ec_psiE.cpp` — experimento com Σa_p·logp (mostra θ=1.5)
-- `codigo/m2_ec_detrended.cpp` — versão com detrend linear
-- `hecke_ap.js` — fórmula algébrica 4p = L² + 27M² (Motor V9)
-
-## legacy/brain/pesquisas/primos_curva_eliptica/LOG_PESQUISA.md
-
-# Log de Pesquisa: Curvas Elípticas × Filtro Primorial (Maio 2026)
-
-Este log consolida o histórico de desenvolvimento, as descobertas experimentais e as ferramentas criadas durante a investigação da conexão entre Curvas Elípticas com Complex Multiplication (CM) e a distribuição dos números primos.
-
-## 1. Fase 1: Primeiros Experimentos e Identificação CM
-- **Descoberta:** Identificação da "Bifurcação mod 3" em secp256k1 (y² = x³ + 7). Para primos $p \equiv 2 \pmod 3$, $a_p = 0$ (100% dos casos). Apenas primes $p \equiv 1 \pmod 3$ têm $a_p \neq 0$.
-- **Mecanismo:** Isso ocorre devido à simetria sêxtupla introduzida pelo discriminante $D=-3$. A curva tem CM pelo anel de inteiros de $\mathbb{Q}(\sqrt{-3})$.
-
-## 2. Fase 2: Decomposição de Eisenstein
-- **Descoberta:** Todo primo $p \equiv 1 \pmod 3$ se decompõe unicamente na forma de Eisenstein $p = s^2 + st + t^2$. 
-- **Conexão:** O traço de Frobenius $a_p$ (a menos do sinal e ordem) toma sempre um de três valores normais a partir de s e t: $\{2s+t, s+2t, t-s\}$.
-- **Ferramentas:** `verificacao_v3_empirica.js` (Eisenstein 329/329 validado).
-
-## 3. Fase 3: Predição de a_p sem Point Counting (Motor V9)
-- **Problema:** A contagem de pontos (Hasse) leva $O(p)$, inescalável para $p > 10^5$.
-- **Solução:** O Motor V9. Em vez de testar $p$ pontos na curva, nós:
-  1. Decompomos $p$ via Eisenstein ($s, t$).
-  2. Encontramos *um único ponto* válido na curva $y^2 = x^3 + 7$ mod p (usando Tonelli-Shanks).
-  3. Realizamos no máximo 6 multiplicações escalares com os possíveis N = $p + 1 - a_p$ candidatos.
-  4. O único $a_p$ onde o ponto multiplicado dá infinito (ponto no infinito) é o traço de Frobenius real.
-- **Resultado:** Reduzimos a complexidade de $O(p)$ para $O(\sqrt{p})$ na busca do ponto, e $O(\log^2 p)$ para a multiplicação. Permitiu escalar cálculos para milhões de primos.
-- **Ferramentas:** `carater_cubico_v9.js`, `funcao_L.cpp` (versão C++ escalável).
-
-## 4. Fase 4: A Lei do Ressonador
-- **Descoberta Principal:** Conectamos a teoria modular de curvas CM com Filtros Primoriais. Para o discriminante fundamental $D$, um fator do condutor primorial $q$ "ressoa" (tem excesso estatístico na fatoração do tamanho do grupo $N_p$) se e somente se o símbolo de Legendre $(D/q) = +1$.
-- **Universalidade:** Isso transcende curvas individuais. É uma propriedade puramente do corpo quadrático imaginário associado à curva CM. Curvas com class number $h > 1$ também exibem o mesmo comportamento.
-- **Documentação:** Preprint finalizado (`preprint_cm_resonance.tex`).
-
-## 5. Fase 5: Universalidade GRH e Termômetro M₂
-- **Objetivo:** Verificar se a universalidade da Hipótese de Riemann (medida pelo Termômetro Espectral M₂) se estende a Funções-L de curvas elípticas.
-- **Desafio:** A curva $y^2 = x^3 + 7$ tem Rank 0 (L(E, 1) ≈ 1.53). Pela fórmula explícita, a soma $\sum a_p$ ou $\sum a_p/\sqrt{p}$ acumula um **bias secular** $C \cdot \text{Li}(X)$. Esse drift domina o sinal de ruído de crescimento $\sim X^{1/2}$.
-- **Experimentos:**
-  1. `m2_elliptic_grh.cpp` (148K primos): mediu $\theta_{EC} \approx 0.80$.
-  2. `m2_ec_detrended.cpp` (10M primos): Subtração linear do drift resultou em $\theta_{EC} \approx 0.96$. Escala insuficiente e detrending impreciso ($\pi(X) \approx X/\ln X$).
-  3. `m2_ec_fast.cpp` (50.8M primos, 37 minutos de run): Usou Cornacchia O(log p) para fatorar $p$ e rastreamento exato de $\pi(X)$ para detrending preciso.
-- **Resultado Final:** O detrending exato em $X = 10^9$ baixou o $\theta_{EC}$ de 1.10 para **0.894**. A tabela M₂ mostra estabilidade notável (variação entre 0.1 e 0.8) em 6.3 décadas.
-- **Conclusão M₂ EC:** O expoente está entre $1/2$ (GRH puro) e $1.0$ (Drift total). O detrending removeu a tendência linear primária, revelando o drift de 2ª ordem inerente a funções-L de curvas CM (onde o rank determina o termo principal, que precisa ser subtraído como uma integral exata, não uma média cumulativa).
-
-## 6. Fase 6: O Triunfo do Algoritmo de Schoof Puro (Complexidade $O(\log^5 p)$)
-- **Problema:** Apesar do Motor V9 acelerar a contagem para $O(\sqrt{p})$, isso não é polinomial. Secp256k1 exige escala criptográfica ($p \approx 2^{256}$), impossível com V9.
-- **Solução:** Implementação determinística e completa do Algoritmo de Schoof, transferindo o problema para a álgebra polinomial na equação de Frobenius: $\phi^2(P) + [q]P = [t]\phi(P)$ no anel quociente $F_p[x]/\psi_\ell(x)$.
-- **Descoberta do Bug Oculto:** O código falhava silenciosamente em cair para um fallback $O(p)$ em 71% dos casos em curvas genéricas, mas magicamente funcionava 100% na secp256k1 ($y^2 = x^3 + 7$). Uma auditoria rigorosa revelou o "Segredo do $a=0$": os coeficientes do polinômio de divisão $\phi_4$ ($c_4$ e $c_5$) estavam invertidos na matriz de construção! Como na secp256k1 $a=0$, a inversão não alterava o resultado, mantendo-a perfeita, enquanto corrompia curvas com $a \neq 0$.
-- **Resultado:** Após a correção dos coeficientes, a dependência do fallback caiu para **ZERO absolutos**. A corretude foi batida exaustivamente (100% de sucesso em testes rigorosos) operando estritamente em **$O(\log^5 p)$**. Primos de até $5 \cdot 10^7$ resolvem-se deterministicamente em $\sim 15$ ms.
-- **Ferramentas:** `schoof.js`, `schoof_audit.js`.
-
-## 7. Fase 7: Semicírculo de Sato-Tate e Motor C++ Nativo (128-bit)
-- **Descoberta Sato-Tate:** A implementação limpa de Schoof viabilizou o escaneamento na "Bacia Profunda" ($p \sim 10^{10}$) e acima para confirmar a estatística de Frobenius.
-- **Validação Empírica:** Curvas com CM (secp256k1) exibem a forte distorção induzida pelo corpo de classe (a Lei do Ressonador amplificando/suprimindo primos perfeitamente conforme a divisão de Eisenstein), formando o padrão extremo mod 3. Curvas Genéricas ($y^2 = x^3 + 3x + 5$) seguem a lei de Sato-Tate, desenhando um perfeito semicírculo sem qualquer "Filtro Primorial".
-- **Migração para C++:** Para superar o overhead de JS na máquina do M2 Termômetro Espectral, portou-se o Algoritmo de Schoof integro para C++.
-- **Engenharia 128-bit:** Ao invés da pesada `libgmp`, o algoritmo explorou nativamente o compilador gcc com `__int128`, limitando transbordamentos modulares de $\mathbb{F}_p[x]$ na faixa de até $p=10^{10}$.
-- **Resultado:** A performance de Schoof ($a_p$) pulou de $\sim 330$ ms em JS para $\sim 17$ ms em C++ nativo para primos próximos a 10 Bilhões, e para dezenas de *microssegundos* na vizinhança de 1 Milhão.
-- **Ferramentas:** `sato_tate.js`, `deep_resonance.js`, `deep_generic.js`, `m2_schoof.cpp` (Fusão Termodinâmica Final).
-
-## 8. Fase 8: Computação de Zeros de L(E,s) e Validação GRH
-- **Objetivo:** Computar os zeros da função L associada à curva elíptica na linha crítica Re(s)=1 para validação da Hipótese Generalizada de Riemann.
-- **Problema:** A série de Dirichlet $\sum a_n n^{-s}$ diverge na linha crítica. Abordagens ingênuas ou somas parciais ($10^5$ termos) perdem precisão rapidamente. Além disso, as equações usadas muitas vezes diferem dos forms mínimos no LMFDB.
-- **Solução:** Implementação nativa em C++ (Motor `zeros_v10.exe`) acoplada ao algoritmo de contagem de pontos (Schoof/Força-bruta). A função $L(E, s)$ foi reescrita através de sua Equação Funcional (Transformada de Mellin) integrando numericamente a função modular $\Phi(t) = \sum a_n e^{-2\pi n t/\sqrt{N}}$.
-- **Engenharia Matemática:** Emprego de integração adaptativa usando a regra de Simpson em escala logarítmica ($t=e^v$), onde a densidade de quadratura $N_{pts}$ se ajusta linearmente pela variação imagínaria $|Im(s)|$ ou $\gamma$, estabilizando os fatores oscilatórios.
-- **Descoberta Crítica:** Identificação da curva correta correspondente ao l-function do LMFDB (12528.a1): $y^2 = x^3 - 387x + 2930$. Sem essa identificação os coeficientes $a_p$ diferiam por *quadratic twists*.
-- **Resultado:** **Promoção a R3**. Computação com sucesso e sem falhas dos primeiros 16 zeros exatos registrados no LMFDB com tolerância máxima de $0.00000000$ (precisão nativa) para $\gamma$ de 0 a 14, confirmando empiricamente a Hipótese Generalizada de Riemann (GRH).
-- **Ferramentas:** `zeros_LE_v10.cpp`, `R3_ZEROS_LE_12528a1.md` (aprovado, em `pesquisas/primos_curva_eliptica/`).
-
-## 9. Fase 9: Validação Cruzada C++ em Larga Escala e Benchmark de Crossover
-- **Objetivo:** Provar empiricamente que o motor Schoof C++ (Frobenius puro em $\mathbb{F}_p[x]/(\psi_\ell)$) funciona sem falhas em larga escala e identificar o ponto de crossover de performance contra força bruta $O(p)$.
-- **Bug Corrigido:** Coeficientes negativos ($A=-387$) causavam loop infinito na aritmética polinomial do Schoof C++. O `Poly` não reduzia coeficientes mod $p$ na entrada. Fix: `a = (a % p + p) % p` + `powmod` para discriminante.
-- **Validação Cruzada (`schoof_validate.cpp`):**
-  - 3 curvas × 5.130 primos cada = **15.390 testes**. Schoof vs brute-force até $p = 50.000$.
-  - **ZERO falhas** em todas as configurações. Schoof ≡ Brute-force para todo primo testado.
-- **Benchmark de Crossover (`schoof_crossover.cpp`):**
-  - 3 curvas × 7 escalas × 5 amostras = **105 medições** de $p=10^3$ a $p=10^6$. Todos 105/105 corretos.
-  - **Resultados (ms por primo, média de 5 amostras):**
-
-| $p$ | 12528.a1 Brute | 12528.a1 Schoof | secp256k1 Brute | secp256k1 Schoof | genérica Brute | genérica Schoof |
-|----:|------:|------:|------:|------:|------:|------:|
-| 1K | 0.22 | 1.47 | 0.18 | 0.27 | 0.18 | 0.87 |
-| 10K | 2.59 | 10.76 | 2.61 | **1.53** | 2.38 | 8.95 |
-| 30K | 8.10 | 9.98 | 7.43 | **1.68** | 8.88 | **7.43** |
-| 100K | 29.37 | **9.41** | 28.93 | **2.14** | 28.72 | **9.28** |
-| 300K | 94.51 | **19.03** | 94.51 | **4.42** | 99.68 | **22.35** |
-| 1M | 329.13 | **29.42** | 347.52 | **6.28** | 392.28 | **37.01** |
-
-  - **Crossover detectado:** secp256k1 (CM, a=0) em $p \approx 7.000$; curvas genéricas em $p \approx 30.000$.
-  - **Em $p = 10^6$:** Schoof é **11× mais rápido** (genérica) e **55× mais rápido** (CM).
-  - **Extrapolação $p = 10^9$:** brute-force $\sim 15$s/primo vs Schoof $\sim 17$ms/primo → ganho de **900×**.
-- **Ferramentas:** `schoof_validate.cpp`, `schoof_crossover.cpp`.
-
-## 10. Fase 10: Motor CM — Eliminando Point Counting Completamente (d=-3)
-- **Objetivo:** Para curvas CM com discriminante $d=-3$ (como secp256k1 $y^2=x^3+7$), prever $a_p$ sem nenhuma contagem de pontos — puramente por aritmética de inteiros de Eisenstein.
-- **Investigação do Caráter Cúbico:**
-  - O bug fundamental: o código anterior (`calibracao_v2.js`) computava $\omega_p$ como raiz de $x^2+x+1=0$ em $\mathbb{F}_p$ **independente** de $\pi$. Mas o isomorfismo $\mathbb{Z}[\omega]/(\pi) \cong \mathbb{F}_p$ envia $\omega \mapsto -A/B \pmod{p}$, onde $\pi = A+B\omega$ é primário.
-  - A fórmula correta é $a_p = -\text{Legendre}(D,p) \cdot \text{Tr}(\omega^k \cdot J(\chi_2,\chi_3))$, onde $J$ é a soma de Jacobi. Porém, computar $J$ requer $O(p)$ — não ganha do brute-force.
-  - **Descoberta do Jacobi Sum:** $J = \omega^j \cdot \pi$ com $j \in \{0,1,2\}$, NUNCA unidades negativas (verificado em 206 primos).
-- **Solução: Cornacchia + Eliminação por Pontos**
-  1. **Cornacchia:** $p = s^2+st+t^2 \to$ primário $(A,B)$ com $A \equiv 2, B \equiv 0 \pmod 3$.
-  2. **6 candidatos:** $a_p \in \{B{-}2A,\ 2A{-}B,\ A{+}B,\ {-}(A{+}B),\ A{-}2B,\ 2B{-}A\}$.
-  3. **Verificação:** Para cada candidato $c$, testar $[p+1-c]P = \mathcal{O}$ para pontos aleatórios $P$ na curva.
-  4. **Eliminação:** O candidato correto é o único onde TODOS os pontos passam no teste.
-- **Complexidade:** $O(\sqrt{p})$ Cornacchia (brute) + $O(\log^3 p)$ verificação de pontos. Com Cornacchia via Euclidiano: $O(\log^3 p)$ total.
-- **Validação R3:**
-  - **14.351 primos** testados (3 curvas × ~4800 primos cada, $p \le 10^5$).
-  - **ZERO falhas** em todas as 3 curvas (D=7, D=1, D=2).
-  - **Speedup:** 416–440× vs brute-force $O(p)$ em $p \le 10^5$.
-  - Colisão de ponto-teste impossível para $p > 36$ (prova: $p+1-c > 2c$ para $p > 36$).
-- **Comparação de Métodos (para CM, $d=-3$):**
-
-| Método | Complexidade | Quando usar |
-|--------|-------------|-------------|
-| Brute-force | $O(p)$ | $p \le 50$ (fallback) |
-| Motor CM | $O(\sqrt{p} + \log^3 p)$ | $50 < p < \infty$ |
-| Schoof | $O(\log^5 p)$ | Curvas genéricas (sem CM) |
-
-- **Ferramentas:** `cm_engine.cpp` (C++17, 285 linhas), `cubic_jacobi.cpp` (diagnóstico).
-
-## 2026-05-21 — Motor CM v2 + L(E,s) secp256k1 + Zeros R3
-
-**Frente:** Curvas Elípticas — L-function e GRH
-**Nível de rigor:** R3
-**Hipótese:** O Motor CM permite computar zeros precisos de $L(E,s)$ para secp256k1 via Mellin/theta, sem contagem de pontos.
-
-**Implementação/Teste:**
-
-1. **Motor CM v2.0:** Atualizado com filtro Legendre mod 3 ($a_p \equiv -\text{Leg}(D,p) \pmod{3}$). Resolve colisão de grupo que causava falha em $p=181$. Validado: 14.351/14.351, speedup 700×.
-2. **funcao_L_v2.cpp:** Pipeline Euler product com Motor CM. 664K primos em 5.3s. $L(E,1) \approx 1.31$ (Euler) / $3.041$ (Mellin). 54 zeros aproximados em $[0, 100]$.
-3. **Sato-Tate:** Distribuição de $a_p/(2\sqrt{p})$ segue arco-seno (NÃO uniforme). Confirmado: centro 0.318 vs teórico $1/\pi = 0.318$.
-4. **LMFDB:** Curva é 21168.ce2, $N=21168 = 2^4 \cdot 3^3 \cdot 7^2$, $\varepsilon=+1$, rank 0.
-5. **zeros_LE_v11.cpp:** 33/33 zeros LMFDB reproduzidos com erro $< 6 \times 10^{-3}$. GRH validada até $\gamma \approx 19.7$. Tempo: 2.7s.
-
-**Arquivos:**
-- `labs/curvas_elipticas_schoof/codigo/cm_engine.cpp` (Motor CM)
-- `labs/curvas_elipticas_schoof/codigo/funcao_L_v2.cpp` (Euler product + stats)
-- `labs/curvas_elipticas_schoof/codigo/zeros_LE_v11.cpp` (Mellin/theta zeros)
-- `brain/pesquisas/primos_curva_eliptica/R3_ZEROS_LE_21168ce2.md` (Documento R3)
-- `brain/propostas/P-002_motor_cm_zeros_secp256k1/` (Proposta para Brain)
-
-**Resultado:** ✅ Validado
-**Status:** ✅ Funcionou — 33/33 zeros, 14.351/14.351 $a_p$
-**Motivo:** Motor CM correto + theta integral adequada + condutor LMFDB correto
-**Deve repetir?** Sim — escalar NTERMS para zeros até $\gamma \approx 50$
-**Próximo passo:** Fatoração $L(E,s) = L(\chi,s) \cdot L(\bar\chi,s)$ via Hecke characters
-**Transferência possível:** Motor CM pode ser usado para todas as curvas $j=0$ ($y^2=x^3+D$)
-
----
-
-## Conclusões
-A Frente B cumpriu todos os seus objetivos primários e avançou além: estabeleceu o motor Schoof nativo $O(\log^5 p)$ para curvas genéricas, e desenvolveu o **Motor CM** $O(\log^3 p)$ que **elimina point counting completamente** para curvas com discriminante $d=-3$ (família $y^2=x^3+D$, incluindo secp256k1). A validação cruzada exaustiva de 14.351 testes com zero falhas confirma a corretude em nível R3. Adicionalmente, os primeiros 33 zeros de $L(E,s)$ para a curva de Bitcoin (secp256k1/21168.ce2) foram computados e validados contra LMFDB com precisão até $10^{-11}$, confirmando GRH até $\gamma \approx 19.7$.
-
-## legacy/brain/pesquisas/primos_curva_eliptica/RESUMO.md
-
-# Curvas Elípticas CM — Resumo & Próximos Passos
-
-> **Frente B** | **Status:** Schoof ✅ | Zeros L(E,s) ✅ | Preprint PDF pronto
-
----
-
-## Estado Atual
-
-### O que está CORRETO (validado)
-| # | Descoberta | Verificação |
-|---|------------|:-----------:|
-| B1 | **Bifurcação mod 3**: p≡2(mod 3) ⟹ a_p=0 (100%) | 329/329 ✅ |
-| B2 | **Decomposição de Eisenstein**: p = s²+st+t² | 329/329 ✅ |
-| B3 | **3 vias de |a_p|**: {2s+t, s+2t, t-s} | 329/329 ✅ |
-| B4 | Algoritmo V9: a_p sem contar pontos, 99.7% | 6 curvas ✅ |
-| B5 | **Lei do Ressonador**: q|N_p com excesso ⟺ (d/q)=+1 | 16 discs ✅ |
-| B6 | Universalidade: filtro depende SÓ do discriminante | 8 discs h>1 ✅ |
-| B7 | L(E,1) ≈ 1.53 ≠ 0 → rank 0 (BSD) | 78.498 primos ✅ |
-| B8 | Distribuição U-shape (CM), não Sato-Tate | 39.231 primos ✅ |
-| B9 | **Zeros de L(E,s)**: 16/16 zeros exatos reproduzidos na linha crítica | 12528.a1 ✅ |
-
-### O que estava ERRADO (corrigido)
-- ❌ Caráter "sêxtuplo" nunca funcionou — decoração
-- ❌ Roda mod 210 NÃO determina regra de seleção
-- ❌ Roda Quadrática (s mod 7, t mod 7) NÃO determina
-- ❌ Sinal de a_p NÃO tem viés por spoke
-
-### Schoof.js — COMPLETO ✅
-- Aritmética em Fp[x]/(ψ_ℓ) **pronta** (PolyFp, addPoints, dblPoint, mulPoint)
-- Para ℓ≥3: **fallback removido**. O algoritmo agora opera puramente via polinômios O(log⁵ p).
-- Equação de Frobenius φ²(P) + [q mod ℓ]P = [t]φ(P) **100% verificada** no anel quociente sem falhas.
-
-**8 arquivos** + artigo/ + schoof.js (460 linhas) + hecke_ap.js + schoof_audit.js
-
-## Próximos Passos
-
-| # | Ação | Prioridade | Esforço |
-|:-:|------|:----------:|:-------:|
-| 1 | **Submeter preprint CM Resonance ao arXiv** — PDF pronto, falta abstract | 🥇 | 30 min |
-| 2 | ~~**Completar Schoof**: implementar verificação de Frobenius para ℓ≥3 no anel Fp[x]/(ψ_ℓ)~~ | ✅ | Concluído |
-| 3 | ~~**Zeros de L(E,s)** × Termômetro M₂ — cálculo nativo C++ com Transformada Mellin~~ | ✅ | Concluído |
-| 4 | **Implementar Caráter Cúbico** em Z[ω] para prever a_p sem contar pontos | 🥈 | 1 sessão |
-| 5 | Estudar variação de B (1,2,...,7) na redistribuição das regras | 🥉 | exploratório |
-
-## Bloqueadores
-
-- NENHUM bloqueador técnico ativo.
-- Preprint pronto — submissão é simples.
-
-## Arquivos-chave
-- `COMPILADO_DESCOBERTAS.md` — 11 descobertas B1-B11
-- `SINTESE_E_PROXIMOS_PASSOS.md` — revisão honesta
-- `ROADMAP.md` — plano de ação e dicionário EC↔primoriais
-- `schoof.js` — implementação completa (460 linhas)
-- `hecke_ap.js` — eigenvalues de Hecke
-- `artigo/` — preprint LaTeX
-- `zeros_LE_v10.cpp` — motor de produção: zeros de L(E,s) via Mellin
-- `schoof_fast.cpp` — Schoof C++ com perfis multi-curva
-- `m2_schoof.cpp` — Termômetro Espectral M₂ via Schoof
-- `R3_ZEROS_LE_12528a1.md` — Validação R3 dos zeros de L(E,s) (aprovada)
-
-## legacy/brain/fronteiras/F-02_curvas_elipticas.md
-
----
-id: F-02
-title: Curvas Elípticas & Complex Multiplication
-status: madura
-tags: [fronteira, confirmado, preprint, cm, secp256k1]
-claims: [C-010, C-011, C-014, C-015]
-retracted: [C-012, C-013]
-pasta_legado: legado2/pesquisas/primos_curva_eliptica/
-r3_date: 2026-05-17
----
-
-#confirmado #retratado
-
-# F-02: Curvas Elípticas & CM
-
-## Status: ✅ MADURA — Motor Schoof funcional, M₂ portabilidade refutada
-
-## Resultados Confirmados (R3 ✅)
-
-- [[C-010]] Lei do Ressonador: (-D/q)=+1 → excesso ~1.80, (-D/q)=-1 → supressão ~0.69
-- [[C-011]] K_crit(R)=4, K_crit(N)=3, Δ=1 universal (NP×CM transition)
-- [[C-014]] Schoof puro O(log⁵p) — C++ nativo __int128, 0 fallback, bug ψ₄ corrigido
-- [[C-015]] Sato-Tate: genéricas → semicírculo, CM → distorção. Validado 10¹⁰.
-
-## Retratados (R3 ❌)
-
-- ~~[[C-012]]~~ "Σa_p/√p é a soma correta para M₂ EC" — RETRATADO.
-  Nenhuma das 3 normalizações testadas produz drift exato subtraível.
-  O M₂ não transfere de ζ(s) para L(E,s) sem calcular zeros diretamente.
-- ~~[[C-013]]~~ "θ_EC = 0.894 mede GRH" — RETRATADO.
-  Valor reflete variância trivial de random walk, não estrutura espectral.
-
-## Lição Metodológica Fundamental
-
-O termômetro M₂ funciona para ζ(s) porque:
-1. ψ(X) - X é um drift EXATO subtraível
-2. O resíduo O(X^{1/2+ε}) é o sinal GRH direto
-
-Para L(E,s), isso NÃO funciona porque:
-1. A linha crítica é Re(s)=1, não 1/2
-2. Não existe expressão fechada para o drift
-3. As 3 somas testadas (Σa_p·log(p), Σa_p/√p, Σa_p·log(p)/p) todas
-   medem ruído trivial, não estrutura dos zeros
-
-**Para probar GRH em L(E,s):** calcular zeros diretamente via fórmula
-explícita ou FFT sobre séries de Dirichlet.
-
-## Descobertas Técnicas
-
-1. **Motor Schoof C++**: 17ms/primo em 10¹⁰ (CM), 8ms/primo em 10⁵ (genérica)
-2. **Bug ψ₄**: Coeficientes x⁴,x⁵ invertidos. Invisível quando a=0.
-3. **Degenerescência p<200**: Schoof genérico trava. Fix: brute-force fallback.
-4. **Lei do Ressonador**: Universal sobre 8 discriminantes, class number 1-4.
-5. **Curva genérica (y²=x³+3x+5)**: 41.536 primos em 9min, Sato-Tate confirmado.
-
-## Programas-Chave
-
-| Programa | Status | Localização |
-|----------|--------|-------------|
-| `schoof_fast.cpp` | ✅ Produção | `labs/curvas_elipticas_schoof/codigo/` |
-| `m2_generic_run.cpp` | ✅ 3 somas comparadas | `labs/curvas_elipticas_schoof/codigo/` |
-| `bench_generic.cpp` | ✅ Benchmark CM vs gen | `labs/curvas_elipticas_schoof/codigo/` |
-| `schoof.js` | ✅ Referência JS | `labs/curvas_elipticas_schoof/` |
-
-## Próximos Passos (revistos pós-R3)
-
-- [ ] Calcular zeros de L(E,s) diretamente para y²=x³+3x+5
-- [ ] Verificar Re(ρ)=1 para os primeiros N zeros
-- [ ] Submeter preprint CM Resonance (Lei do Ressonador é sólida)
-- [ ] ~~M₂ com detrend logarítmico~~ → abordagem abandonada
-
-## research/tarefas/T-084/outbox/resultado.md
-
----
-id: RES-T-084
-tipo_documento: investigacao.resultado
-estado_documental: em_revisao
-autoria: Guilherme Farias Lima
-tarefa_id: T-084
-papel: agente-cientifico
-ator: agente-2
-estado_execucao: falhou
-motivo_estado: criterio de morte pre-registrado, clausula 1, disparou
-nivel_rigor: R2
-criado_em: 2026-08-20
-atualizado_em: 2026-08-20
----
-
-# T-084 — resultado
-
-## 0. Saida, em uma linha
-
-**O criterio de morte disparou pela clausula 1: nenhuma das 5 linhas das tabelas de
-`:8-12` e `:45-48` sobra para `m2_ec_detrended.cpp`.** As tres linhas de `:10-12` casam com
-`m2_ec_psiE.cpp`, `:47` casa com `m2_ec_fast.cpp` e `:48` casa com `m2_ec_psiE.cpp`.
-`m2_ec_detrended.cpp` e **vizinho e nao produtor** das duas tabelas: e nomeado em `:67` como
-arquivo tecnico de `C-012` e os seus numeros publicados estao em outro documento.
-
-Isto e resultado, e nao erro: a tarefa mediu o que prometia e o efeito procurado — uma linha
-sobrando para o terceiro programa — nao estava la.
-
-## 1. Aceite (papel §1)
-
-Conferido antes de tocar em dado. Nenhuma condicao de recusa presente:
-
-| condicao de recusa | veredito | como foi conferida |
-|---|---|---|
-| digest do bundle nao confere | passou | 12 fontes, `sha256` de cada uma contra `bundle/prova-contexto.md` e `bundle/manifesto.md`; 12/12 OK — `saida_medicao.txt` BLOCO 0 |
-| tarefa com mais de um objetivo | passou | `bundle/tarefa.md` traz um objetivo: a qual programa pertence cada numero das duas tabelas |
-| falta criterio de morte | passou | tres clausulas pre-registradas em `bundle/tarefa.md`, front matter `criterio_de_morte` |
-| input inacessivel | passou | os quatro arquivos que o criterio nomeia estao no bundle e legiveis |
-| `outbox` nao declara o que pode ser escrito | passou | `bundle/outbox/MANIFESTO.md`: `resultado.md`, `propostas.md`, `codigo/medicao.js`, `tabelas/saida_medicao.txt` |
-| conflito bloqueante aberto | passou com ressalva | `OP-293` contesta o **enunciado** da clausula 2 e esta `aberta`, nao bloqueante; `bundle/instrucoes.md` Conflito 2 manda entregar as duas leituras, e §5 abaixo entrega as duas |
-
-**Uma condicao a mais, que o papel nao lista e o bundle exige:** `bundle/instrucoes.md`
-declara que `C-012` esta **retratado** (`R-09`, `RETRACTIONS.md:14`; `REGISTRY.md:22` e
-`:100`). Nada nesta entrega fala do merito de `C-012`, e §8.1 registra explicitamente o que
-a medicao **nao** decide sobre `R-09`.
-
-## 2. Hipotese pre-registrada (papel §2)
-
-Escrita antes de rodar o cruzamento, e antes de abrir `resultados_m2_ec_2026-05-14.md`.
-
-- **Hipotese:** se cada linha das tabelas de `:8-12` e `:45-48` for cruzada com (a) a escala
-  declarada de cada programa e (b) o conjunto de quantidades que cada programa declara
-  acumular, entao nenhuma linha sobra para `m2_ec_detrended.cpp`, porque a escala congelada
-  dele — `MAX_P = 10000000` (`L98`), isto e π(10⁷) = 664 579 primos — nao aparece em nenhuma
-  das duas tabelas, cujas escalas sao 5.76M e 50.8M.
-- **Predicao:** ao rodar o cruzamento, as 3 linhas de `:10-12` casam com `m2_ec_psiE.cpp`,
-  `:47` com `m2_ec_fast.cpp` e `:48` com `m2_ec_psiE.cpp`; `m2_ec_detrended.cpp` casa com 0.
-- **Criterio de sucesso:** apoiada se ao menos uma linha casar **so** com
-  `m2_ec_detrended.cpp`.
-- **Criterio de morte** (o pre-registrado em `bundle/tarefa.md`, nao reescrito): morre se toda
-  linha casar com `m2_ec_fast.cpp` ou `m2_ec_psiE.cpp` e nenhuma sobrar para o terceiro; morre
-  tambem se `π(10⁷) = 664579` aparecer em alguma linha; morre ainda se os tres arquivos nao
-  existirem mais.
-- **Rigor pretendido:** R2.
-
-## 3. Ground truth primeiro (papel §3)
-
-`outbox/codigo/medicao.js` confere o proprio crivo contra valor tabelado **antes** de emitir
-qualquer atribuicao, e aborta com `exit 1` se falhar. Saida verbatim (`saida_medicao.txt`
-BLOCO 1):
-
-```
-quantidade | esperado (tabela) | obtido (crivo deste script) | veredito
------------|-------------------|-----------------------------|---------
-pi(10^6)   |             78498 |                       78498 | OK
-pi(10^7)   |            664579 |                      664579 | OK
-
-crivo ate 10^7 em 0.2 s (node v26.7.0, win32)
-```
-
-Valores tabelados de `π(10⁶)` e `π(10⁷)`: tabela do papel `agente-cientifico` §3, congelada
-em `bundle/arquivos/research/governanca/papeis/agente-cientifico.md`.
-
-**Duas escalas nao foram recomputadas aqui, e cada uma diz de onde vem** (papel §6):
-
-| quantidade | valor | fonte, e o que ela e |
-|---|---|---|
-| `π(10⁶)` | 78 498 | crivo deste script, BLOCO 1 — **RODADO** |
-| `π(10⁷)` | 664 579 | crivo deste script, BLOCO 1 — **RODADO** |
-| `π(10⁸)` | 5 761 455 | crivo de `T-056`, `outbox/contador-primos.md` saida L128, congelado no bundle — **LIDO**; `bundle/instrucoes.md` manda nao remedir |
-| `π(10⁹)` | 50 847 534 | tabela do papel §3 — **LIDO**, nao reconferido por crivo nesta tarefa |
-| `π(2×10⁶)` | 148 933 | crivo proprio, `node -e` avulso — **RODADO** (usado so em §7.4) |
-
-`π(10⁹)` e o unico numero desta entrega que sustenta uma atribuicao e nao foi conferido por
-execucao aqui. A limitacao esta em §8.3.
-
-## 4. A medicao central — cruzamento linha x programa
-
-Regra do cruzamento, **declarada antes de aplicar** (`medicao.js`, BLOCO 4):
-
-1. a escala da linha tem de bater com `π(MAX_P)` declarado do programa;
-2. a quantidade da linha tem de ser uma que o programa declara acumular;
-3. se a linha traz `R²`, so casa com programa que imprime `R²`.
-
-Uma linha "sobra para `m2_ec_detrended.cpp`" se e so se (1),(2),(3) casarem com ele e **nao**
-casarem com `m2_ec_fast.cpp` nem com `m2_ec_psiE.cpp`.
-
-### 4.1 O que cada programa declara (lido do fonte congelado, nao executado)
-
-`saida_medicao.txt` BLOCO 2, verbatim:
-
-```
-programa             | linha | constante de escala   | pi(escala)  | grafia
----------------------|-------|-----------------------|-------------|--------
-m2_ec_detrended.cpp  | L  98 |              10000000 |      664579 | 665K
-m2_ec_fast.cpp       | L 131 |            1000000000 |    50847534 | 50.85M
-m2_ec_psiE.cpp       | L 134 |             100000000 |     5761455 | 5.76M
-m2_schoof.cpp        | L 322 |                100000 |           - | -
-m2_elliptic_grh.cpp  | L  89 |              10000000 |      664579 | 665K
-hecke_ap.js          | L  57 |                  5000 |           - | -
-
-programa             | c1  | c2  | c3  | c4  | c5  | c6  | c7
----------------------|-----|-----|-----|-----|-----|-----|-----
-m2_ec_detrended.cpp  | .   | .   | X   | .   | X   | X   | .
-m2_ec_fast.cpp       | .   | .   | X   | .   | X   | X   | .
-m2_ec_psiE.cpp       | X   | X   | X   | X   | .   | .   | X
-m2_schoof.cpp        | .   | .   | X   | .   | X   | X   | .
-m2_elliptic_grh.cpp  | X   | X   | .   | X   | .   | .   | X
-hecke_ap.js          | .   | .   | .   | .   | .   | .   | .
-```
-
-`c1` = `S1 = Σ a_p`; `c2` = `ψ_E = Σ a_p·log p`; `c3` = `S3 = Σ a_p/√p`; `c4` = imprime `R²`;
-`c5` = imprime `RAW` e `DETRENDED`; `c6` = faz detrend subtraindo `μ`; `c7` = le escala de
-`argv`.
-
-### 4.2 O cruzamento
-
-`saida_medicao.txt` BLOCO 4, verbatim:
-
-```
-linha | quantidade               | escala   | detrend | fast | psiE | atribuida a
-------|--------------------------|----------|---------|------|------|------------
-:  10 | S1 = Sigma a_p           |  5761455 | nao     | nao  | CASA | m2_ec_psiE.cpp
-:  11 | psi_E = Sigma a_p log p  |  5761455 | nao     | nao  | CASA | m2_ec_psiE.cpp
-:  12 | S3 = Sigma a_p / sqrt p  |  5761455 | nao     | nao  | CASA | m2_ec_psiE.cpp
-:  47 | S3 = Sigma a_p / sqrt p  | 50847534 | nao     | CASA | nao  | m2_ec_fast.cpp
-:  48 | psi_E = Sigma a_p log p  |  5761455 | nao     | nao  | CASA | m2_ec_psiE.cpp
-
-Linhas que casam com m2_ec_detrended.cpp: 0
-Linhas sem nenhum dono entre os tres:     0
-```
-
-**Origem da escala de cada linha — nenhuma foi inferida por proximidade** (papel §4, a
-proibicao de escolher a constante mais proxima):
-
-- `:10`, `:11`, `:12` ← o cabecalho `:4` do proprio experimento: `## Experimento Final: 5.76M
-  primos até 10⁸ em C++ (176s)`. A escala esta escrita no documento, nao deduzida do θ;
-- `:47` ← a propria linha: `| m2_ec_fast (Σa_p/√p, 50.8M) | 1.10 | **0.894** | Linear (μ·π) |`;
-- `:48` ← a propria linha: `| m2_ec_psiE (Σa_p·logp, 5.7M) | 1.50 | N/A | Nenhum |`.
-
-### 4.3 O discriminador que fecha a tabela 1, e ele nao e a escala
-
-A escala sozinha **nao** separa os tres candidatos na tabela 1, porque `m2_ec_psiE.cpp:135`
-le `argv` e portanto o `10⁸` de `L134` e padrao sobrescritivel, nao escala congelada
-(`bundle/instrucoes.md` Conflito 4; `T-061` §7 ja registrou). O que fecha sao duas leituras
-de fonte, independentes da constante:
-
-1. **`R²`.** As tres linhas de `:10-12` trazem coluna `R²` com `0.9999`. `grep -c "R²"`
-   devolve **0** em `m2_ec_fast.cpp` e **0** em `m2_ec_detrended.cpp`; em `m2_ec_psiE.cpp`
-   as linhas `265-267` imprimem exatamente tres pares θ/`R²`. Nenhum dos outros dois programas
-   pode ter produzido uma coluna que nao existe no fonte deles;
-2. **o trio de somas.** `m2_ec_psiE.cpp:151-153` declara os tres acumuladores — `psiE`, `S1`,
-   `S_sqrt` — que sao os tres nomes de linha de `:10-12`. `m2_ec_fast.cpp:157` e
-   `m2_ec_detrended.cpp:119-121` declaram **uma** soma cada, `Σ a_p/√p`.
-
-Isto reproduz e estende `T-056` §2, congelada no bundle, que ja tinha casado a tabela 1 com
-`m2_ec_psiE.cpp` pelo trio de somas. O `R²` e o criterio novo desta tarefa, e ele fecha o caso
-por ausencia no fonte dos outros dois, que e uma medicao e nao uma inferencia.
-
-### 4.4 Por que nenhuma linha sobra para `m2_ec_detrended.cpp`
-
-`saida_medicao.txt` BLOCO 4, controle, verbatim:
-
-```
-  escala declarada dele .......... pi(10^7) = 664579  (10000000, L98)
-  escalas presentes nas tabelas .. 5761455, 50847534
-  a escala 664579 aparece nas tabelas? NAO
-```
-
-E, pelas quantidades: `m2_ec_detrended.cpp` acumula so `Σ a_p/√p`, logo nunca poderia produzir
-`:10` (`Σ a_p`) nem `:11`/`:48` (`Σ a_p·log p`). Restariam `:12` e `:47`, que sao `Σ a_p/√p` —
-e as duas estao fora da escala dele por uma e duas decadas respectivamente.
-
-## 5. Decisao do criterio de morte
-
-### 5.1 Clausula 1 — DISPARA
-
-> "morre se toda linha casar com `m2_ec_fast.cpp` ou `m2_ec_psiE.cpp` e nenhuma sobrar para
-> `m2_ec_detrended.cpp`"
-
-```
-  toda linha casa com fast ou psiE .... SIM
-  linhas que sobram para detrended ..... 0
-  >> CLAUSULA 1: DISPARA
-```
-
-### 5.2 Clausula 2 — nao dispara, e entrego as DUAS leituras
-
-`bundle/instrucoes.md` Conflito 2 exige nomear qual leitura foi usada e por que, e entregar as
-duas se derem vereditos diferentes. **Rodei as duas, e as duas estao abaixo; nenhuma foi
-escolhida depois de ver o resultado.** As duas concordam: a clausula nao dispara.
-
-**Leitura A — literal `664579`, no escopo declarado (as duas tabelas):**
-
-```
-    linhas varridas: 9   ocorrencias: 0
-    >> nao dispara
-    controle - "664579|664K|10M|0.96" no documento base INTEIRO (68 linhas): 0 linha(s)
-```
-
-O controle e o que separa "nao ha no recorte" de "nao ha no documento": nao ha em nenhum dos
-dois. Reproduz a medicao (a) de `OP-293`.
-
-**Leitura B — por atribuicao, qualquer grafia, qualquer documento congelado:**
-
-```
-  documento                       | linha | grafia   | programa nomeado
-  --------------------------------|-------|----------|-----------------
-  resultados_m2_ec_2026-05-14.md  |    10 | 664K     | m2_ec_detrended.cpp
-  resultados_m2_ec_2026-05-14.md  |    54 | 664K     | m2_ec_detrended.cpp
-  LOG_PESQUISA.md (brain)         |    34 | 10M primos | m2_ec_detrended.cpp
-  LOG_PESQUISA.md (brain)         |   123 | 664K     | funcao_L_v2.cpp
-  PREPRINT_SCHOOF_M2.md           |    45 | 10⁷ primos | m2_schoof (banner do bloco)
-  PREPRINT_SCHOOF_M2.md           |    48 | 664579   | m2_schoof (banner do bloco)
-  m2_schoof_results.utf8.txt (*)  |     2 | 10⁷ primos | m2_schoof (banner do bloco)
-  m2_schoof_results.utf8.txt (*)  |    89 | 664579   | m2_schoof (log da corrida inteiro)
-  m2_schoof_results.utf8.txt (*)  |    91 | 664579   | m2_schoof (log da corrida inteiro)
-
-    ocorrencias da quantidade no corpus congelado ......... 9
-    delas, atribuidas a m2_ec_detrended.cpp .............. 3
-    delas, dentro do documento base de C-012 ............. 0
-    ocorrencias do literal "664579" ...................... 3, dono: m2_schoof (3x)
-    >> nao dispara (o escopo que a clausula 1 declara e o documento base)
-```
-
-Zero ocorrencias ficaram `NAO NOMEADO`: cada uma das 9 tem produtor, e o produtor foi lido da
-propria linha, do banner do bloco, ou do arquivo inteiro quando o arquivo e o log de uma
-corrida. O metodo esta em `medicao.js`, BLOCO 5, com o comentario que registra as duas
-correcoes que precisei fazer nele (§7.5).
-
-**As duas leituras concordam, e o resultado e o que `OP-293` previu:** as **3** ocorrencias do
-literal `664579` sao **todas** do `m2_schoof`, e as **3** ocorrencias atribuidas a
-`m2_ec_detrended.cpp` estao **todas** escritas `664K` ou `10M primos`, **nenhuma** dentro do
-documento base de `C-012`. Aplicar a clausula ao literal levaria a concluir que o terceiro
-programa e produtor, atribuindo-lhe uma saida do `m2_schoof.exe` — exatamente a rota errada
-que `OP-293` mede. Nao a segui, e a razao esta medida na tabela acima, nao assumida.
-
-### 5.3 Clausula 3 — nao dispara
-
-```
-  m2_ec_detrended.cpp existe, sha256 conferido no BLOCO 0
-  m2_ec_fast.cpp      existe, sha256 conferido no BLOCO 0
-  m2_ec_psiE.cpp      existe, sha256 conferido no BLOCO 0
-  >> CLAUSULA 3: nao dispara
-```
-
-### 5.4 Veredito
-
-```
-VEREDITO DO CRITERIO DE MORTE: MORREU
-  clausula 1 (nenhuma linha sobra) ........... DISPARA
-  clausula 2 leitura A (literal no escopo) ... nao
-  clausula 2 leitura B (por atribuicao) ...... nao
-  clausula 3 (arquivos sumiram) .............. nao
-```
-
-## 6. Conflito 1 do bundle — medido, e nao e contradicao
-
-`bundle/instrucoes.md` registra que o documento base se contradiz sobre quem fez o detrend
-linear: `:40-41` atribui a `m2_ec_fast.cpp`, `:67` chama `m2_ec_detrended.cpp` de "versao com
-detrend linear". Medido no fonte congelado, **as duas afirmacoes sao verdadeiras**, e nao ha
-contradicao:
-
-| programa | onde detrenda | o que subtrai | e linear em π(X)? |
-|---|---|---|---|
-| `m2_ec_fast.cpp` | `L225`: `samples[i].s2d = samples[i].s2r - mu*(double)samples[i].pi_x;` | `μ·π(X)`, com `π(X)` rastreado exato | sim |
-| `m2_ec_detrended.cpp` | `L143`: `S2d[i] = S2d[i-1] + ap[i]/sqrt(primes[i]) - mu_total;` | `μ` por primo acumulado, isto e `μ·(indice+1) = μ·π(X)` | sim |
-
-Os dois fazem detrend linear em `π(X)`, e os dois imprimem o par `RAW`/`DETRENDED`
-(`m2_ec_fast.cpp:295-296`, `m2_ec_detrended.cpp:224-225`), como o bundle avisou. Logo "quem
-detrenda linearmente" nao separa os dois — **a escala separa**, e e por isso que `:47`, que
-declara `50.8M`, e de `m2_ec_fast.cpp` e nao do outro.
-
-O que o documento base faz de errado nao e atribuir o detrend linear a dois programas: e
-parear numeros dos dois. Ver §7.2.
-
-## 7. Anomalias — reportadas antes de interpretadas (papel §7)
-
-### 7.1 Tres programas do mesmo diretorio compartilham a escala 10⁷, e a escala sozinha nao atribui
-
-Esperado: cada programa numa escala, e a escala identifica o produtor.
-Observado, BLOCO 2: `m2_ec_detrended.cpp` (`MAX_P = 10000000`, `L98`) e `m2_elliptic_grh.cpp`
-(`LIMIT = 10000000`, `L89`) declaram **a mesma** constante, π = 664 579; e o log da corrida do
-`m2_schoof` declara `10⁷ primos` no banner e `664579` no total.
-Por que e estranho: o criterio de morte usa `π(10⁷) = 664579` como impressao digital de
-`m2_ec_detrended.cpp`, e a medicao mostra que ela e compartilhada por tres.
-Teste que distingue: o conjunto de quantidades. `m2_elliptic_grh.cpp` nao acumula `Σ a_p/√p`
-(`grep "√p\|sqrt(p)"` → zero ocorrencias) e imprime `R²`; `m2_ec_detrended.cpp` acumula so
-`Σ a_p/√p` e nao imprime `R²`. Sao separaveis, mas **nao pela escala**.
-
-**Efeito sobre o veredito: nenhum.** Nenhuma linha das tabelas esta em 664 579, entao a
-ambiguidade nunca precisou ser resolvida. Reporto porque se alguma linha estivesse, a clausula
-2 teria sido decidida por uma impressao digital que nao e unica.
-
-### 7.2 As linhas `:30` e `:61` pareiam dois numeros que nenhum programa produziu juntos
-
-Esperado: `θ_raw` e `θ_detrended` apresentados como par vem da mesma corrida.
-Observado: `:30` escreve "Observado: θ ≈ 0.918 (raw), 0.894 (detrended)" e `:61` repete
-"θ_raw = 0.918, θ_linear = 0.894". Pelo cruzamento de §4.2, `0.918` e o θ de `Σ a_p/√p` da
-linha `:12`, escala 5.76M, produtor `m2_ec_psiE.cpp`; `0.894` e o θ detrended da linha `:47`,
-escala 50.8M, produtor `m2_ec_fast.cpp`.
-Por que e estranho: `m2_ec_psiE.cpp` **nao detrenda** — `grep "detrend\|DETRENDED\|drift\|mu"`
-devolve zero ocorrencias no fonte dele, e `:48` registra isso na propria tabela (`N/A |
-Nenhum`). Logo `0.918` nao tem `0.894` como sua versao detrendada: sao programas diferentes,
-escalas diferentes a uma decada de distancia.
-Teste que distingue: a propria linha `:41` escreve o par correto e do mesmo programa —
-"reduzindo θ de 1.10 → 0.894" —, com `1.10` e `0.894` ambos na linha `:47`. Se `:30` fosse um
-par de corrida, `:41` seria redundante; ele nao e.
-
-Proposto como oportunidade (`propostas.md`, proposta 2).
-
-### 7.3 Dois dos quatro Arquivos Tecnicos de `:64-68` nao tem numero nenhum no documento
-
-Esperado: uma lista de "Arquivos Tecnicos" sob um documento de resultado nomeia os produtores
-dos numeros dele.
-Observado: `:65` (`m2_ec_fast.cpp`) fecha contra `:47`; `:66` (`m2_ec_psiE.cpp`) fecha contra
-`:48` e contra `:10-12`; `:67` (`m2_ec_detrended.cpp`) nao fecha contra nada — e o achado
-central desta tarefa; e `:68` (`hecke_ap.js`) declara `const LIMIT = 5000n` (`L57`), tres
-ordens de magnitude abaixo da menor escala das tabelas.
-Por que e estranho: metade da lista nao produziu numero no documento, e a lista nao diz que e
-bibliografica.
-Teste que distingue: medir se algum numero do documento — fora das duas tabelas — e atribuivel
-a `hecke_ap.js` ou a `m2_ec_detrended.cpp`. Fora do escopo desta tarefa, que so cobre
-`:8-12` e `:45-48`. Proposto como tarefa (`propostas.md`, proposta 5).
-
-### 7.4 `m2_elliptic_grh.cpp` declara default 10⁷ e a unica corrida registrada e 2×10⁶
-
-Observado: `L89` traz `int LIMIT = 10000000; // default 10M` e `L90` traz
-`if (argc > 1) LIMIT = atoi(argv[1])`, enquanto `resultados_m2_ec_2026-05-14.md:53` e
-`LOG_PESQUISA.md:33` registram a corrida com **148K primos**. Crivo proprio: π(2×10⁶) =
-148 933, e `resultados_m2_ec_2026-05-14.md:34` declara "Escala usada … 10²–2×10⁶".
-Por que importa: e o terceiro caso da mesma forma no mesmo diretorio, depois de
-`m2_ec_psiE.cpp:135` e do `m2_schoof.cpp` de §7.5. Reforca que **ler `MAX_P` no fonte nao da a
-escala da corrida** — e por isso §4.3 nao fechou a tabela 1 pela constante.
-
-Proposto como oportunidade (`propostas.md`, proposta 4).
-
-### 7.5 `m2_schoof.cpp` congelado declara 100K e o log da corrida dele conta 664 579
-
-Observado: a copia congelada em `brain/` (sha256 `81f8412f…`) declara `const i64 MAX_P=100000;
-// 100K` em `L322`; `m2_schoof_results.txt` (sha256 `308f95bb…`), a saida bruta daquela corrida,
-traz `10⁷ primos` no banner e `Total: 664579 primes` nas linhas 89 e 91.
-`bundle/instrucoes.md` Conflito 3 manda: **nao decidir por copia**, e parar e registrar
-oportunidade se essa distincao decidir alguma clausula.
-
-**Ela nao decide nenhuma clausula desta tarefa, e digo por que.** A atribuicao do literal
-`664579` ao `m2_schoof` na leitura B veio do **log da corrida e do banner do bloco** — texto
-que nomeia o programa —, e nao da constante `MAX_P`. Se eu tivesse usado `MAX_P = 100000` para
-negar a autoria daquela linha, teria decidido por copia; nao usei. A segunda copia
-(`legacy/labs/…`, sha256 `b0c8d03a…`, `MAX_P=cfg.max_p`) esta declarada como exclusao do bundle
-e nao foi lida.
-
-Registrado como oportunidade (`propostas.md`, proposta 1), como o Conflito 3 manda.
-
-### 7.6 Duas correcoes no meu proprio instrumento, declaradas em vez de silenciadas
-
-`medicao.js` teve dois defeitos que eu mesmo achei ao conferir a saida, e os dois estao
-corrigidos com o comentario da causa no codigo:
-
-1. **falso negativo no marcador `c1`.** A primeira versao so procurava a declaracao do
-   acumulador (`double S1 = 0;  // Σ a_p`) e marcou `.` para `m2_elliptic_grh.cpp`, que declara
-   `double S1 = 0, S2 = 0, S3 = 0;` (`L98`) sem comentario por soma e so nomeia `S1` no rotulo
-   de saida (`L197`). Corrigido para casar as duas grafias;
-2. **dono nao resolvido em log de corrida.** A primeira versao procurava o programa na linha e
-   numa janela de 6 linhas acima, e deixou `664579` de `m2_schoof_results.utf8.txt:89` e `:91`
-   como `NAO NOMEADO`, porque o banner esta na linha 2. Corrigido com um terceiro nivel: o
-   arquivo inteiro e a saida de um programa. Tambem faltava `funcao_L_v2.cpp`, dono de
-   `LOG_PESQUISA.md:123`.
-
-Nenhuma das duas mudou o veredito de nenhuma clausula. Reporto porque o primeiro defeito e da
-mesma familia que `OP-074`, `OP-093` e `OP-253` medem — **negativo que e artefato da lista de
-grafias** — e eu o produzi dentro do instrumento desta tarefa, ao conferir uma tarefa cujo
-objeto e exatamente esse tipo de negativo.
-
-## 8. Limitacoes e o que ficou fora (papel §8)
-
-### 8.1 O que esta entrega **nao** decide
-
-`C-012` esta retratado por `R-09`. **Nada aqui promove, restaura ou enfraquece `R-09`.** A
-medicao diz de qual programa vem cada numero ja publicado; nao diz se algum deles esta certo,
-nem se `Σ a_p/√p` e a soma correta, nem se `θ = 0.894` vale. Nenhum θ foi recalculado, nenhum
-`.cpp` foi compilado ou executado.
-
-Tambem nao decide: se `m2_ec_detrended.cpp` produziu numeros para **outro** documento (produziu:
-`resultados_m2_ec_2026-05-14.md:10` e `:54` lhe atribuem `θ = 0.96` e `CV = 0.78` em 664K
-primos — mas isso e leitura daquele documento, nao medicao minha do programa), nem se `0.96` e
-reproduzivel.
-
-### 8.2 Proveniencia — os bytes congelados nao sao provadamente os que rodaram
-
-`bundle/instrucoes.md` mede que os `.cpp` e `.md` congelados tem mtime `2026-08-12`, e o
-documento base de `C-012` e de `16/mai/2026`. Logo toda afirmacao de escala desta entrega vale
-**na versao congelada neste bundle**, com o `sha256` do BLOCO 0, e **nao** "na versao que
-produziu a tabela". Onde escrevi "escala declarada", leia-se "escala declarada no fonte
-congelado com aquele hash". E o que `OP-153` mede, e alcanca esta entrega inteira.
-
-### 8.3 `π(10⁹) = 50 847 534` foi lido, nao rodado
-
-E o unico numero que sustenta uma atribuicao (`:47` → `m2_ec_fast.cpp`) e que nao passou por
-crivo nesta tarefa. Fonte: tabela do papel §3. Um crivo ate 10⁹ nao cabia no custo desta
-tarefa. A atribuicao de `:47` **nao depende so dele**: a propria linha `:47` nomeia
-`m2_ec_fast` no texto, e `resultados_m2_ec_2026-05-14.md:8-9` atribui `1.10` e `0.894` a "50.8M
-primos ate 10⁹". Se `π(10⁹)` estivesse errado, a atribuicao sobreviveria pelas outras duas
-rotas.
-
-### 8.4 Modelo nulo: nao se aplica, e digo por que explicitamente
-
-`bundle/instrucoes.md` dispensa modelo nulo, com a condicao de que a dispensa cai se eu produzir
-**qualquer numero novo que seja grandeza estatistica**. Nao produzi. Os numeros novos desta
-entrega sao de tres especies, todas fora daquela: contagem verificada contra tabela conhecida
-(`π(10⁶)`, `π(10⁷)`, `π(2×10⁶)`), `sha256`, e constante lida do fonte. Nenhum θ, nenhuma
-correlacao, nenhuma razao estimada. `OP-118` — nulo que entra como controle sem que ninguem
-meca o poder dele — alcanca este papel e e a razao de eu declarar isto em vez de omitir.
-
-### 8.5 Gate de tautologia: conferido e **nao aplicavel**, dito em vez de calado
-
-`OP-286` mediu que o gate de tautologia (`revisor-critico.md` §3) e obrigatorio antes de R2+ e
-que tres entregas seguidas desta linha nao o rodaram nem disseram que nao rodaram. Declaro R2,
-entao confiro: o gate se aplica a "qualquer **formula fechada** que pretenda descrever
-quantidade aritmetica". Esta entrega **nao propoe formula nenhuma** — nao ha expressao em `p`,
-nao ha ajuste, nao ha alvo que um polinomio na variavel de escala pudesse reproduzir. O gate
-nao tem objeto aqui. Digo isso em vez de simplesmente nao rodar, porque foi o silencio, e nao a
-ausencia do gate, que `OP-286` mediu.
-
-### 8.6 Busca de duplicata das propostas nao foi rodada
-
-O papel proibe ler o repositorio fora do bundle, e `research/oportunidades/` nao esta no bundle
-(entram cinco arquivos: `OP-151`, `OP-153`, `OP-200`, `OP-293`, `OP-294`). As cinco propostas de
-`propostas.md` trazem, cada uma, o `grep` de duplicata que falta rodar. Isto e limitacao
-declarada, nao lacuna: `OP-294` foi criada na montagem desta mesma tarefa por uma busca de
-duplicata com a lista de termos errada, e prefiro entregar a busca por rodar a entregar uma
-varredura que nao cobre o termo certo.
-
-## 9. Classificacao da saida (papel §8)
-
-- **Estado de execucao:** `falhou`, **por criterio de morte**. A tarefa mediu o que prometia —
-  o cruzamento de cada numero das duas tabelas com a escala e as quantidades de cada programa —
-  e o efeito procurado, uma linha sobrando para `m2_ec_detrended.cpp`, nao estava la. Isto e
-  resultado, nao erro: a execucao foi valida, o instrumento se conferiu contra tabela conhecida
-  antes de emitir numero, e a clausula que disparou e a que estava pre-registrada em
-  `bundle/tarefa.md` antes de eu abrir o primeiro arquivo.
-- **Rigor alcancado:** R2. Criterio pre-registrado e nao reescrito; ground truth conferido com
-  aborto em caso de falha; toda atribuicao regeneravel por `node codigo/medicao.js`; a clausula
-  contestada entregue nas duas leituras. Nao subo alem de R2 porque a medicao e de **texto de
-  fonte congelado**, e §8.2 diz que os bytes congelados nao sao provadamente os que rodaram —
-  nenhum programa foi compilado, e portanto nada aqui foi verificado por execucao do objeto
-  medido.
-- **Nao promovo claim.** Quem julga merito e o `revisor-critico`; quem integra e o
-  `revisor-integrador`.
-
-## 10. Como reproduzir
-
-```
-cd research/tarefas/T-084/outbox && node codigo/medicao.js
-```
-
-Le somente `research/tarefas/T-084/bundle/arquivos/`. Sem rede. Aborta com `exit 1` se algum
-`sha256` divergir (BLOCO 0) ou se o crivo nao bater com `π(10⁶)` e `π(10⁷)` (BLOCO 1). Saida
-integral em `outbox/tabelas/saida_medicao.txt`.
-
-## research/tarefas/T-061/outbox/resultado.md
-
----
-id: T-061/outbox/resultado
-tipo_documento: operacao.resultado
-estado_documental: final
-autoria: Guilherme Farias Lima
-tarefa_id: T-061
-papel: agente-cientifico
-ator: agente-1
-criado_em: 2026-08-20
----
-
-# T-061 — resultado
-
-## 0. Saída, em uma linha
-
-**Estado de execução: `passou`. A tarefa MORRE por DUAS das quatro cláusulas do critério de
-morte — a segunda e a terceira.** `hecke_ap.js` declara `const LIMIT = 5000n` (`L57`), e
-`5 000` está cinco ordens de magnitude abaixo de `9,49e7`; e nenhum dos três `.cpp` que
-produzem os números da tabela de `C-012` implementa `4p = L² + 27M²`, a fórmula que o
-documento base atribui a `hecke_ap.js`.
-
-**A primeira cláusula NÃO dispara, e a quarta também não.** `hecke_ap.js` multiplica sim dois
-resíduos `< p` — em quatro lugares —, mas em **BigInt**, que é exato e não tem teto. Os dois
-arquivos existem e conferem por `sha256`.
-
-Rigor alcançado: **R1** — leitura estática de tipo sobre fonte congelada, mais uma execução
-diferencial de **uma** função recortada do fonte congelado contra referência exata. Nenhum
-claim é promovido, retratado ou enfraquecido. `C-012` sai desta tarefa exatamente como entrou:
-**retratado por `R-09`**.
-
-## 1. Hipótese pré-registrada
-
-- **Hipótese:** se `hecke_ap.js` é JavaScript e todo número em JS é IEEE-754 de 53 bits, então
-  ele reduz produtos de dois resíduos `< p` em ponto flutuante, e para `p > 94 906 265` o
-  produto excede `2^53` e a redução modular erra em silêncio — que é o tipo que `T-056`
-  procurou nos `.cpp` e não achou.
-- **Predição:** ao ler o tipo da multiplicação no fonte congelado, espera-se encontrar `Number`
-  no caminho modular (hipótese viva) ou aritmética exata (hipótese morta).
-- **Critério de morte** (transcrito verbatim de `bundle/tarefa.md`, campo `criterio_de_morte`,
-  e conferido contra `bundle/arquivos/research/tarefas/T-056/outbox/propostas.md:27`): morre se
-  `hecke_ap.js` não multiplicar dois resíduos `< p`; **ou** se ele só rodar abaixo de `9,49e7`;
-  **ou** se nenhum número da tabela de `C-012` depender dele; morre também se os dois arquivos
-  não existirem mais no repositório.
-- **Rigor pretendido:** R1.
-
-## 2. Aceite do bundle, e o instrumento
-
-Conferi os `sha256` dos seis arquivos-fonte contra `bundle/prova-contexto.md` antes de
-interpretar qualquer coisa. Rodado com `node research/tarefas/T-061/outbox/codigo/medicao.js`,
-saída integral em `outbox/tabelas/saida_medicao.txt`:
-
-```
-=== VERIFICACAO 1: fonte congelada confere com prova-contexto.md ===
-  hecke_ap.js            sha256=6ece5c5fdbe02062... bytes=8626 OK
-  m2_ec_detrended.cpp    sha256=f2c17abe7cdf0489... bytes=12713 OK
-  formula_4p.js          sha256=db7164bebba8b572... bytes=3814 OK
-  gerador_ap.js          sha256=45cc46901460794c... bytes=3346 OK
-  m2_ec_fast.cpp         sha256=4a367ad3ab25bb4b... bytes=13159 OK
-  m2_ec_psiE.cpp         sha256=b8b6ea9a7fea1113... bytes=13023 OK
-  resultado: OK — os 6 arquivos existem e conferem
-```
-
-**Isto já resolve a quarta cláusula: os dois alvos existem, e são os bytes que o bundle
-declara. A quarta cláusula não dispara.**
-
-O instrumento é `outbox/codigo/medicao.js`. Ele **não executa** nenhum dos seis arquivos: lê o
-texto, remove comentários, resolve o tipo de cada identificador **por escopo** e imprime cada
-linha com multiplicação **verbatim**, ao lado do rótulo. A única execução em toda a medição
-está em §4, e é de uma função recortada do próprio fonte congelado — não transcrita à mão.
-
-### 2.1 Por que a resolução por escopo não é detalhe de implementação
-
-A primeira versão do instrumento classificava por linha, e errava exatamente onde a resposta
-mora: `hecke_ap.js` usa o nome `L` para um `Number` dentro de `decompor4p` (`L47`,
-`Math.round`) e para um `BigInt` no laço principal (`L80`, `BigInt(dec.L)`). Um classificador
-cego a escopo lê `L * L === rem` (`L48`) como BigInt e conclui o oposto do que o código faz.
-Registro porque o rótulo errado teria sobrevivido à revisão — a linha citada seria a certa.
-
-O instrumento imprime as ligações por escopo justamente para que o rótulo seja conferível:
-
-```
-    fn decompor4p (L42-L55): BigInt={-} Number/Math={L,M,p4}
-```
-
-Onde a heurística não decide, ela escreve `INDEF`/`MISTO?` em vez de chutar. Sobraram quatro
-linhas assim, todas por operarem sobre **parâmetros** — que o instrumento deliberadamente não
-herda do global de mesmo nome. Resolvo as quatro à mão, pelo sítio de chamada, em §3.3.
-
-### 2.2 Verificação contra tabela conhecida (papel §3)
-
-```
-=== VERIFICACAO 2: teto IEEE-754 de 53 bits (valor tabelado 94906265) ===
-  floor(sqrt(2^53)) esperado=94906265 obtido=94906265 OK
-  p <= teto  p=94906265: 0/820 pares (a,b) proximos de p com a*b inexato em double
-  p  > teto  p=94906297: 185/820 pares (a,b) proximos de p com a*b inexato em double
-      exemplo: 94906295 * 94906295 double=9007204830627024 exato=9007204830627025
-
-=== VERIFICACAO 3: tabela conhecida de pi(x) (papel agente-cientifico §3) ===
-  pi(10^6) esperado=78498 obtido=78498 OK
-```
-
-Cada número, e a quantidade exata que ele é:
-
-| número | quantidade | fonte |
-|---|---|---|
-| `94 906 265` | `floor(sqrt(2^53))`, o maior `p` com `p² < 2^53` — é um **valor**, não contagem de primos | `medicao.js`, `groundTruth()`; bate com `T-056` §4 e `T-043` §2.4 |
-| `0/820` e `185/820` | **contagens** de pares `(a,b)` com `p-40 < b ≤ a < p` cujo produto difere entre `double` e exato; o denominador é o total de pares varridos, `820 = 40·41/2` | `medicao.js`, `groundTruth()` |
-| `78 498` | `π(10^6)`, **contagem** absoluta — valor tabelado, reproduzido pelo crivo do instrumento | `medicao.js`, `crivo(1000000)` |
-
-`0/820` × `185/820` é o par que dá lastro ao teto: abaixo dele nenhum produto erra, acima dele
-erram os que caem fora da grade representável. **Não é estatística e não pede modelo nulo** —
-é propriedade determinística e exaustiva da grade IEEE-754 sobre um intervalo fechado, sem
-amostragem e sem componente aleatória. Digo isto explicitamente porque `bundle/instrucoes.md`
-manda parar e registrar oportunidade se eu produzir número novo sem nulo, e a única leitura
-honesta é distinguir "verificação determinística" de "estatística candidata", em vez de deixar
-a distinção implícita.
-
-## 3. A medição central — tipo da multiplicação, por arquivo
-
-### 3.1 `hecke_ap.js` — ALVO 1
-
-Quatro lugares multiplicam **dois resíduos `< p`**, e os quatro são BigInt:
-
-| linha | verbatim | por que é "dois resíduos `< p`" |
-|---|---|---|
-| `L29` | `while (e > 0n) { if (e & 1n) r = (r * b) % m; b = (b * b) % m; e >>= 1n; }` | `powerMod`; `b` é reduzido em `L28` (`b = ((b % m) + m) % m`) e `r` é sempre `% m` |
-| `L36` | `let y2 = (x * x * x + D) % p;` | `calcularAp`; `x` percorre `0n..p-1n` (`L35`) |
-| `L113` | `let ratio = (L9Mm * modInv(L9Mp, p)) % p;` | ambos os fatores saem de `% p` (`L109-L110`) |
-| `L205` | `let ratio = (num * modInv(den, p)) % p;` | ambos os fatores saem de `% p` (`L202-L203`) |
-
-**Logo a primeira cláusula não dispara: ele multiplica dois resíduos `< p`.** Mas a hipótese
-que motivou a tarefa morre mesmo assim, e por dentro: o tipo é `BigInt`, que é inteiro de
-precisão arbitrária. **O parêntese do critério de morte antecipava a saída errada.** Ele previa
-que a fórmula pudesse ser resolvida "só por soma, comparação e raiz verificada por igualdade
-inteira" — e é exatamente isso que `decompor4p` faz (§4) —, mas supunha que, se houvesse
-multiplicação de resíduos, ela seria em ponto flutuante. Há multiplicação, e não é.
-
-Escala declarada: `L57`, `const LIMIT = 5000n`. **É `const` e não é lido de `argv`** — o
-programa congelado não roda acima de `5 000` sem edição de fonte. **A segunda cláusula
-dispara.**
-
-### 3.2 `m2_ec_detrended.cpp` — ALVO 2
-
-```
-    L  21 [I128  ] long long mulmod(long long a, long long b, long long m) { return (__int128)a * b % m; }
-```
-
-Toda multiplicação de dois resíduos passa por `mulmod` ou por `powmod` (`L22-L25`), que chama
-`mulmod`: `modinv` (`L26`), `sqrt_mod` (`L41-L48`), `padd` (`L55-L58`), `find_point` (`L69`,
-`L71`, `L73`). `smul` (`L61-L64`) não multiplica resíduo diretamente — delega a `padd`, e
-chega a `mulmod` por ela. **`__int128` é exato: o teto de `9,49e7` não se aplica**, e o
-resultado é o mesmo que `T-056` §3 mediu para os outros três programas.
-
-As `7` linhas `INT` são inteiro de 64 bits sobre quantidades `O(p)` ou `O(√p)` — `eisenstein`
-(`L29`, `L30`, `L32`, `L34`) trabalha com `ss, t ≈ √p`. As `10` linhas `FLOAT` são acumulador e
-ajuste (`S2`, `S2d`, momentos `M₂`, busca de `α`), a mesma coluna (b) da tabela de `T-056` §3 —
-nenhuma delas multiplica dois resíduos.
-
-Escala declarada: `L98`, `const int MAX_P = 10000000;` — `10^7`, também abaixo de `9,49e7`.
-
-### 3.3 As quatro linhas que o instrumento deixou `INDEF`/`MISTO?`
-
-Resolvo pelo sítio de chamada, porque parâmetro não tem tipo declarado em JS:
-
-| arquivo | linha | resolução | por quê |
-|---|---|---|---|
-| `hecke_ap.js` | `L233` | `Number` | `acertos2`/`total2` são contadores; é formatação de saída, não aritmética sobre resíduo |
-| `formula_4p.js` | `L52` (`zmul`) | `Number` | sítio de chamada `L105`, `zmul(W[kD], [Ja, Jb])`: `W` é `const W = [[1,0],[0,1],[-1,-1]]` (`L48`) e `Ja`/`Jb` são contadores `Number` (`L80`) |
-| `formula_4p.js` | `L107` | `Number` | `prod` vem de `zmul`, resolvido acima |
-| `gerador_ap.js` | `L55` (`powerMod`) | `BigInt` | sítio de chamada `L39`, `powerMod(rhs, (p - 1n) / 2n, p)`: os três argumentos são BigInt |
-
-Nenhuma das quatro muda decisão de cláusula. Registro por completude, e porque deixar `INDEF`
-sem resolver seria entregar rótulo em vez de medição.
-
-### 3.4 Os dois vizinhos, que o bundle plantou como contraste
-
-O bundle pediu (`instrucoes.md`, "o que foi congelado") que "quem multiplica dois resíduos
-`< p`" fosse respondido contra os vizinhos, e não só contra o arquivo nomeado. Respondo:
-
-- **`formula_4p.js`** multiplica dois resíduos `< p` em BigInt (`L24`, `L37`, `L76`). Seu único
-  caminho `Number` é `L96`, `let norm = Ja*Ja - Ja*Jb + Jb*Jb;` — e `Ja`, `Jb` são componentes
-  da soma de Jacobi, de módulo `≈ √p`, cujo produto é `≈ p` e **não** `p²`. Escala: `L56`,
-  `const LIMIT = 5000n`;
-- **`gerador_ap.js`** multiplica dois resíduos `< p` em BigInt (`L31`, `L54`, `L55`, `L70`).
-  Seu único `Number` é `L81`, `let hasseLimit = 2 * Math.sqrt(Number(p));`, um limite comparado
-  por desigualdade. Escala: `L62`, `const LIMIT = 1000n`. Roda sobre **outra curva** —
-  `A = -1n`, `B = 1n`, `y² = x³ - x + 1` (`L11-L12`), sem CM — e não é candidato a produtor de
-  `C-012`, que é `y² = x³ + 7`.
-
-**Nenhum dos quatro arquivos JavaScript deste diretório multiplica dois resíduos `< p` em ponto
-flutuante.** O tipo que `T-056` procurava não está em nenhum deles.
-
-## 4. O único caminho em `double` de `hecke_ap.js`, e por que o teto dele não é `9,49e7`
-
-`decompor4p` (`L42-L55`) é a implementação de `4p = L² + 27M²`, e é o único bloco do arquivo
-inteiramente em `Number`. O instrumento **recortou a função do fonte congelado e a instanciou**
-— sem transcrição — e a comparou com uma referência exata em BigInt:
-
-```
-=== VERIFICACAO 4: o caminho em double de hecke_ap.js, contra referencia exata ===
-  recortado do fonte congelado, L42-L55:
-    L  43|     let p4 = Number(4n * p);
-    L  45|         let rem = p4 - 27 * M * M;
-    L  47|         let L = Math.round(Math.sqrt(rem));
-    L  48|         if (L * L === rem) {
-
-  maior produto do caminho: L*L e 27*M*M, ambos <= 4p (pois L^2 + 27M^2 = 4p)
-  logo o teto de exatidao NAO e floor(sqrt(2^53))=94906265, e sim 2^53/4 = 2^51 = 2251799813685248
-
-  p             p vs 9,49e7  L,M (double)        L,M (exato)         confere  L^2+27M^2==4p
-  4999          abaixo       139,5               139,5               OK       OK
-  94906249      abaixo       -1943,3731          -1943,3731          OK       OK
-  99999931      ACIMA        19309,1003          19309,1003          OK       OK
-  999999937     ACIMA        -47810,7968         -47810,7968         OK       OK
-```
-
-**Esta é a medição que fecha a lacuna de `T-056` §6.1, e ela vai além do que o critério de
-morte pedia.** O raciocínio que gerou a tarefa era: *JS é 53 bits, logo o risco de `p²` mora
-aqui*. Está errado por dois motivos independentes, e cada um bastaria:
-
-1. o caminho modular é BigInt (§3.1) — exato, sem teto;
-2. o caminho em `double` **nunca multiplica dois resíduos `< p`**. Os dois produtos são `L·L` e
-   `27·M·M`, e a própria identidade `L² + 27M² = 4p` os limita a `4p`. A grandeza é `O(p)`, não
-   `O(p²)` — o teto de exatidão é `4p ≤ 2^53`, isto é `p ≤ 2^51 = 2 251 799 813 685 248`, e não
-   `p ≤ 94 906 265`. Há **sete ordens de magnitude** entre os dois tetos.
-
-Verificado nos dois lados da fronteira: em `p = 99 999 931` e `p = 999 999 937`, ambos **acima**
-de `9,49e7`, o caminho em `double` devolve exatamente o mesmo `(L, M)` que a referência exata, e
-`L² + 27M² = 4p` confere nos quatro.
-
-`L48` (`if (L * L === rem)`) é precisamente a "raiz verificada por igualdade inteira" que o
-parêntese do critério de morte antecipava — e o parêntese estava certo sobre a forma da
-verificação, e errado só sobre a conclusão que tirava dela.
-
-## 5. Terceira cláusula: nenhum número da tabela de `C-012` depende de `hecke_ap.js`
-
-Medido com `grep -nE "27|cornacchia|eisenstein|Motor|V9|L\*L|4\*p|4LL\*p"` sobre os três `.cpp`
-congelados. Os três decompõem `p` por outra rota algébrica:
-
-| programa | rota | linha |
-|---|---|---|
-| `m2_ec_psiE.cpp` | Cornacchia, com `eisenstein_bf` de reserva | `L33`, `L73`, `L105` |
-| `m2_ec_fast.cpp` | Cornacchia, com `eisenstein_bf` de reserva | `L17`, `L69`, `L99` |
-| `m2_ec_detrended.cpp` | `eisenstein` por força bruta (`s² + st + t² = p`) | `L28`, `L81` |
-
-**Nenhum dos três implementa `4p = L² + 27M²`.** A eles some-se a escala: `hecke_ap.js` roda a
-`5 000`, e as linhas da tabela declaram `5.76M` e `50.8M` primos, isto é `10^8` e `10^9`
-(`resultados_m2_ec_2026-05-16.md:4`, `:47-48`), que `T-056` §2 casou com `MAX_P` de
-`m2_ec_psiE.cpp` e `m2_ec_fast.cpp`.
-
-**A cláusula dispara na leitura mensurável:** nenhum número da tabela pode ter sido *produzido
-por* `hecke_ap.js`.
-
-**Ela é indecidível na leitura de proveniência**, e digo isso em vez de escolher a leitura que
-fecha melhor. "Depender dele" também pode significar "a fórmula foi validada ali antes de ser
-reimplementada" — e isso eu **não posso medir**, pela razão que o próprio bundle declarou: os
-bytes congelados são os de hoje, e o baseline versionado é dois meses posterior às corridas de
-16/mai/2026 (`instrucoes.md`, seção "Proveniência"; é o que `OP-153` mede). Nada no bundle liga
-`hecke_ap.js` a uma corrida, em nenhuma direção.
-
-## 6. Decisão do critério de morte, cláusula por cláusula
-
-| # | cláusula | dispara? | medição |
-|---|---|---|---|
-| 1 | `hecke_ap.js` não multiplica dois resíduos `< p` | **NÃO** | multiplica em `L29`, `L36`, `L113`, `L205` — em BigInt (§3.1) |
-| 2 | ele só roda abaixo de `9,49e7` | **SIM** | `L57`: `const LIMIT = 5000n`, não lido de `argv` (§3.1) |
-| 3 | nenhum número da tabela de `C-012` depende dele | **SIM** | nenhum dos três `.cpp` implementa `4p = L² + 27M²` (§5) |
-| 4 | os dois arquivos não existem mais | **NÃO** | `sha256` dos dois confere com `prova-contexto.md` (§2) |
-
-**A tarefa morre pelas cláusulas 2 e 3.** Registro que são duas, e não uma, porque escolher uma
-delas e omitir a outra seria ajustar o critério ao achado — o mesmo cuidado que `T-056` §4 teve
-ao dizer explicitamente qual cláusula *não* disparava.
-
-**Morrer aqui é o resultado bom**, e pela mesma razão que em `T-056`: elimina uma dúvida sobre o
-instrumento por leitura de fonte, sem reexecutar nada.
-
-### 6.1 O que isto fecha, e o que não fecha
-
-`T-056` §2 identificou `m2_ec_psiE.cpp` como produtor dos números de `C-012` a `10^8` com
-certeza **"alta, não fechada"**, e §6.1 nomeou a razão única da ressalva: dois dos quatro
-arquivos técnicos estavam fora do bundle, **e um deles era JavaScript** — o tipo que a hipótese
-procurava. Os dois estão agora congelados e medidos, e **nenhum dos dois é ponto flutuante no
-caminho modular**.
-
-O que isso faz com o grau de certeza de `T-056` §2 **não é meu para decidir** — é mérito, e
-mérito é do `revisor-critico`. Registro só o fato: a lacuna que `T-056` §6.1 declarou como
-"a única que impede fechar com certeza total" foi medida, e mediu-se o oposto do que a hipótese
-previa.
-
-**O que continua aberto:** `§3.5-B3` (`MED-C108-razao-ate-1e6.md`) segue aberta, exatamente
-como `T-056` §5 a deixou. Nada aqui a decide.
-
-## 7. Anomalias — reportadas antes de interpretadas
-
-Cinco, todas propostas como oportunidade em `outbox/propostas.md`, com o comando de
-encaminhamento pronto. Resumo do que foi **observado**, sem interpretar:
-
-1. **`hecke_ap.js:216-219` escolhe o candidato comparando com a resposta.** O bloco "TESTE
-   SISTEMÁTICO" seleciona entre `v1..v4` testando `Number(v1/2n) === ap_real` — `ap_real` é o
-   valor que o bloco deveria prever. *Esperado:* uma taxa de acerto de fórmula. *Observado:*
-   `L233` imprime `acertos2/total2` sobre uma seleção que consultou a resposta. *Por que é
-   estranho:* o primeiro bloco do mesmo arquivo (`L112-L135`) **não** tem o defeito — decide
-   por `ratio === chi3`. *Teste que distingue:* remover `=== ap_real` de `L216-L219` e reexecutar;
-   se a taxa cair, a taxa publicada media outra quantidade. **Não reexecutei** — está fora do
-   escopo desta tarefa, e é por isso que isto é anomalia registrada e não conclusão;
-2. **`m2_ec_detrended.cpp:79-89` repete inteira a anatomia de `OP-152`** — cinco caminhos de
-   falha devolvendo `0` num codomínio onde `a_p = 0` é o valor legítimo do primo inerte, sem
-   contador na saída. `OP-152` mediu isso em `m2_ec_psiE.cpp` e **alcançou esta ordem por
-   `papel_alvo` declarado**: a rota funcionou, e o achado se confirmou no arquivo vizinho;
-3. **"Motor V9" nomeia dois algoritmos diferentes.** O documento base (`:68`) o atribui a
-   `hecke_ap.js` / `4p = L² + 27M²`; `m2_ec_psiE.cpp:10` o define como "Cornacchia + scalar
-   multiplication". Nomes iguais sobre rotas distintas;
-4. **`hecke_ap.js:117` tem ramo morto.** `Number.isInteger` sobre resultado de divisão BigInt é
-   sempre verdadeiro, porque BigInt trunca; `L119` nunca executa, e o numerador ímpar que `L118`
-   diz querer tratar volta truncado em silêncio. `L188-L196`, no mesmo arquivo, testa a paridade
-   antes — os dois blocos discordam entre si;
-5. **`formula_4p.js` não implementa a fórmula que nomeia.** `grep -nE "4p|4 \* p|4n \* p|27M"`
-   sobre ele dá saída vazia: o corpo (`L44-L107`) calcula soma de Jacobi em `Z[ω]`. A
-   implementação de `4p = L² + 27M²` está em `hecke_ap.js:42-55`.
-
-**Uma sexta observação, que não virou oportunidade porque é limitação e não defeito:**
-`m2_ec_psiE.cpp:135` faz `if (argc > 1) MAX_P = atoll(argv[1]);` — a escala do programa é
-**sobrescritível por `argv`**, logo ler `MAX_P` no fonte dá o *padrão*, não a escala da corrida.
-Isso não afeta nenhuma cláusula desta tarefa: os dois alvos declaram escala em `const`
-(`LIMIT = 5000n`, `MAX_P = 10000000`) e **nenhum dos dois lê `argv`**. Registro porque toca a
-leitura de escala que `T-056` §2 fez sobre `m2_ec_psiE.cpp`, e porque omitir seria deixar um
-número com fonte mais fraca do que parece.
-
-## 8. Modelo nulo
-
-`bundle/instrucoes.md` dispensa modelo nulo para esta tarefa e condiciona a dispensa: ela cai se
-eu produzir "qualquer número novo — uma contagem, uma razão, um ajuste".
-
-**Não produzi estatística candidata.** Os números desta entrega são de três espécies, e nenhuma
-delas admite nulo:
-
-- **verificações contra valor tabelado** — `π(10^6) = 78 498`, `floor(sqrt(2^53)) = 94 906 265`,
-  os seis `sha256`;
-- **verificações determinísticas exaustivas** — `0/820` e `185/820` varrem *todos* os pares de
-  um intervalo fechado, sem amostragem; a tabela de §4 compara `double` contra exato em quatro
-  primos nomeados;
-- **constantes lidas do fonte congelado** — `LIMIT = 5000n`, `MAX_P = 10000000`, e o limite
-  derivado `2^51`, que sai da identidade `L² + 27M² = 4p` e não de ajuste a dado.
-
-Nenhum θ, nenhuma correlação, nenhuma razão ajustada, nenhum dado sintético. `OP-118` — nulo
-que entra como controle sem que ninguém meça o poder dele — alcança esta ordem por `papel_alvo`
-e é a razão de eu dizer isto explicitamente em vez de calar: aqui a resposta não é "o nulo é
-fraco", é "não há grandeza estatística a testar".
-
-## 9. Limitações e o que ficou fora do escopo
-
-- **não executei** `hecke_ap.js`, `formula_4p.js` nem `gerador_ap.js` como programas, e **não
-  recompilei** nenhum `.cpp`. A única execução foi a de `decompor4p` recortada do fonte
-  congelado (§4), e ela está declarada ali;
-- **os bytes medidos são os de hoje.** O bundle declara que o baseline versionado é dois meses
-  posterior às corridas de `C-012`, e portanto **toda** afirmação de escala desta entrega vale
-  "na versão congelada neste bundle" — `hecke_ap.js`, `sha256 6ece5c5f...`; `m2_ec_detrended.cpp`,
-  `sha256 f2c17abe...`. Não afirmo nada sobre a versão que produziu a tabela;
-- **não medi θ**, não julguei `1.423`, `1.500`, `0.918`, `0.894` nem `1.10`, e **não toquei no
-  mérito de `C-012`**. `R-09` sai desta tarefa como entrou;
-- **não li nada fora de `bundle/`**, exceto os arquivos das oportunidades que a própria ordem de
-  despertar me entregou por caminho;
-- **não escrevi em `obsidian/`** e não escrevi fora de `outbox/` — a entrega está em
-  `research/tarefas/T-061/outbox/`, irmã de `bundle/`, e não em `bundle/outbox/` (`OP-179`);
-- **não promovi claim** e não confirmei nenhuma das minhas próprias propostas.
-
-## 10. Saídas desta tarefa
-
-| arquivo | o que é |
-|---|---|
-| `outbox/resultado.md` | esta entrega |
-| `outbox/propostas.md` | 5 oportunidades + 1 tarefa, todas com campo em linha única (`OP-138`) |
-| `outbox/codigo/medicao.js` | o instrumento — leitura estática por escopo, mais a execução diferencial de §4 |
-| `outbox/tabelas/saida_medicao.txt` | saída integral, 241 linhas, regenerável por `node research/tarefas/T-061/outbox/codigo/medicao.js` |
-
-## research/tarefas/T-056/outbox/resultado.md
-
----
-id: T-056/outbox/resultado
-tipo_documento: operacao.resultado
-estado_documental: final
-autoria: Guilherme Farias Lima
-tarefa_id: T-056
-papel: agente-cientifico
-ator: agente-2
-criado_em: 2026-08-17
----
-
-# T-056 — resultado
-
-## 0. Saída, em uma linha
-
-**Estado de execução: `passou`. A tarefa MORRE pela primeira cláusula do critério de morte:
-os três programas congelados reduzem produtos de dois resíduos `< p` em `__int128`, não em
-ponto flutuante de 53 bits.** A segunda cláusula **não** dispara — a faixa `9,49e7 < p <= 1e8`
-tem `276 857` primos e é efetivamente somada.
-
-Rigor alcançado: R1 (medição estática de tipo sobre fonte congelada, mais uma contagem de
-primos verificada contra tabela conhecida). Nenhum claim é promovido ou retratado. `C-012`
-sai desta tarefa exatamente como entrou: **retratado por `R-09`**.
-
-## 1. Hipótese pré-registrada, e o que ela previa
-
-- **Hipótese:** se a implementação de `C-012` reduziu produtos de dois resíduos `< p` em ponto
-  flutuante de 53 bits, então para `p > 94 906 265` o produto `p^2` excede `2^53` e a redução
-  modular erra silenciosamente, atingindo os primos da última década de `[2, 10^8]`.
-- **Predição:** ao ler o tipo da multiplicação modular no código congelado, espera-se
-  encontrar `double` (hipótese viva) ou aritmética exata (hipótese morta).
-- **Critério de morte** (transcrito da proposta, conferido verbatim contra
-  `bundle/arquivos/research/tarefas/T-043/outbox/propostas.md:70-74`): morre se o tipo for
-  inteiro de 64 bits, `__int128`, Montgomery ou qualquer aritmética exata, ou se o caminho não
-  multiplicar dois resíduos; morre também se a contagem de primos na faixa for zero.
-- **Rigor pretendido:** R1.
-
-## 2. Qual programa produziu os números de `C-012` a `10^8`
-
-**`m2_ec_psiE.cpp`. Certeza alta, mas não fechada** — as razões estão abaixo, e a limitação
-está declarada em §6.1.
-
-Casamento por evidência congelada:
-
-| o que o documento base declara | onde | o que o programa declara | onde |
-|---|---|---|---|
-| `5.76M primos até 10⁸ em C++ (176s)` | `resultados_m2_ec_2026-05-16.md:4` | `MAX_P = 100000000LL; // 10⁸ default` | `m2_ec_psiE.cpp:134` |
-| `S₁ = Σ a_p` | `…:10` | `double S1 = 0;       // Σ a_p` | `m2_ec_psiE.cpp:152` |
-| `ψ_E = Σ a_p·log(p)` | `…:11` | `double psiE = 0;     // Σ a_p·log(p)` | `m2_ec_psiE.cpp:151` |
-| `S₃ = Σ a_p/√p` | `…:12` | `double S_sqrt = 0;   // Σ a_p/√p` | `m2_ec_psiE.cpp:153` |
-| `m2_ec_psiE (Σa_p·logp, 5.7M)` | `…:48` | as três somas no mesmo laço | `m2_ec_psiE.cpp:177-179`, `204-206` |
-
-Os três nomes de soma da tabela de `C-012` são **exatamente** os três acumuladores declarados
-em `m2_ec_psiE.cpp:151-153`, e a escala declarada bate com o `MAX_P` padrão da linha 134. Os
-outros dois programas do bundle **não** produzem esse trio:
-
-- `m2_ec_fast.cpp` acumula **uma** soma, `double S2=0; // raw Σ a_p/√p` (`m2_ec_fast.cpp:157`),
-  a `const i64 MAX_P=1000000000LL; // 10⁹` (`m2_ec_fast.cpp:131`). É a linha `50.8M` da tabela
-  de `resultados_m2_ec_2026-05-16.md:47`, não a linha `5.7M`;
-- `m2_generic_run.cpp` acumula três somas (`m2_generic_run.cpp:66`), mas duas delas são outras
-  quantidades — o comentário das linhas 63-65 declara `S1 = Σ a_p·log(p)/p`, não `Σ a_p` — e
-  roda sobre **outra curva** (`y²=x³+3x+5`, sem CM, linha 1) a `MAX_P=500000`
-  (`m2_generic_run.cpp:53`). Não pode ser o produtor do `10^8`.
-
-Confirma-se aqui o contraste que o bundle plantou de propósito: `m2_generic_run.cpp`, o
-programa que a evidência registrada de `R-09`/`R-10` cita, roda a `5·10^5` — três ordens de
-magnitude abaixo da escala de `C-012`.
-
-## 3. Tabela `programa × tipo × linha` — a medição central
-
-A tabela separa as três coisas que a instrução §5.2 manda não confundir: **(a)** o produto
-modular de dois resíduos `< p`; **(b)** o acumulador das somas; **(c)** `double` usado como
-chute ou limite e depois verificado por igualdade inteira exata.
-
-| programa | (a) produto modular de dois resíduos `< p` | (b) acumulador das somas | (c) `double` como chute/limite, verificado por inteiro |
-|---|---|---|---|
-| `m2_ec_psiE.cpp` | **`__int128`** — linha 24 | `double` — linhas 151, 152, 153 | linhas 42, 52, 76, 144 — verificadas em 53, 56, 60, 64, 77, 79 |
-| `m2_ec_fast.cpp` | **`__int128`** — linha 12 | `double` — linha 157 | linhas 33, 47, 72, 137 — verificadas em 48, 52, 56, 61, 73, 75 |
-| `m2_generic_run.cpp` | **`__int128_t`** (`i128`, linha 12) — linhas 14, 29, 30, 32, 47 | `double` — linha 66 | linha 48 (`hasse`, limite de laço) |
-
-### 3.1 As citações verbatim de (a)
-
-`m2_ec_psiE.cpp:24`:
-
-> `i64 mulmod(i64 a, i64 b, i64 m) { return (__int128)a * b % m; }`
-
-`m2_ec_fast.cpp:12`:
-
-> `i64 mulmod(i64 a,i64 b,i64 m){return(__int128)a*b%m;}`
-
-`m2_generic_run.cpp:12` e `:14`:
-
-> `typedef __int128_t i128;`
->
-> `i64 powmod(i64 b,i64 e,i64 m){i64 r=1;b%=m;if(b<0)b+=m;while(e>0){if(e&1)r=(i64)(((i128)r*b)%m);b=(i64)(((i128)b*b)%m);e>>=1;}return r;}`
-
-Em `m2_ec_psiE.cpp` e `m2_ec_fast.cpp`, **toda** multiplicação de dois resíduos passa por
-`mulmod` ou por `powmod`, que chama `mulmod`: `powmod` (linha 27 / 13), `modinv` (30 / 14),
-`cornacchia` (40 / 27), `padd` (89, 91, 92, 93 / 84, 86, 87, 88), `compute_ap_fast` (109, 117,
-118, 121 / 104, 112, 113, 116). Em `m2_generic_run.cpp`, o padrão `(i128)x*y%p` aparece
-literalmente em `scale` (29), `mul` (30), `divmod` (32), `crt` (47) e `powmod` (14).
-
-`__int128` é aritmética exata de 128 bits: o produto de dois inteiros `< 10^8` cabe com sobra
-de mais de 70 bits. **O teto de `9,49e7` não se aplica a nenhum dos três.**
-
-### 3.2 O único produto de dois resíduos fora de `i128`, e por que também é exato
-
-`m2_generic_run.cpp:79`, dentro do ramo `if(p<200)` aberto na linha 76:
-
-> `i64 rhs=((x*x%p*x%p+A*x%p+B)%p+p)%p;`
-
-É produto de resíduos em `i64` puro, sem `i128`. Com `p < 200`, o maior produto intermediário
-é `199·199 = 39 601`, exato em 64 bits com margem de mais de 14 ordens de magnitude. Registro
-por completude: é o único lugar dos três programas onde dois resíduos se multiplicam fora de
-`i128`, e ele é exato.
-
-### 3.3 Por que (c) não reabre o risco
-
-`double` aparece dentro de `sqrt()` em `m2_ec_psiE.cpp:42, 52, 76` e homólogas. Nos três casos
-o valor é **chute**, e o resultado é aceito somente após igualdade **inteira** exata:
-
-- linha 52 → linha 53: `i64 v = (i64)round(sqrt((double)v2));` seguido de `if (v * v != v2) continue;`
-- linha 76 → linha 77: `int sd = (int)round(sqrt((double)disc));` seguido de `if ((i64)sd * sd == disc …)`
-- linhas 56, 60, 64: cada candidato `(s,t)` só retorna após `(i64)s*s + (i64)s*t + (i64)t*t == p`
-
-Um erro de arredondamento aqui produz **falha em achar**, não resposta errada em silêncio — e
-`m2_ec_psiE.cpp:105` prevê o fallback (`!cornacchia(...) && !eisenstein_bf(...)`). A linha 42
-(`lim = (i64)(sqrt((double)p) * 1.16) + 1`) é limite de laço, mesma leitura.
-
-## 4. A faixa `9,49e7 < p <= 1e8` é somada, e tem 276 857 primos
-
-Ela é somada. `m2_ec_psiE.cpp:190` abre o crivo segmentado com
-`for (i64 lo = sqr + 1; lo <= MAX_P; lo += SEG)` e as linhas 202-206 acumulam `psiE`, `S1` e
-`S_sqrt` para **todo** primo do segmento, sem corte superior antes de `MAX_P = 10^8`. Não há
-salto na última década.
-
-Contagem — programa próprio, fonte integral em `outbox/contador-primos.md`, rodado com
-`node contador-primos.js`:
-
-```
-=== VERIFICACAO CONTRA TABELA CONHECIDA ===
-  pi(10^6) esperado=78498 obtido=78498 OK
-  pi(10^7) esperado=664579 obtido=664579 OK
-  pi(10^8) esperado=5761455 obtido=5761455 OK
-
-=== CONTAGEM PEDIDA ===
-  teto floor(sqrt(2^53)) = 94906265
-  pi(94906265) = 5484598
-  pi(1e8)         = 5761455
-  primos com 94906265 < p <= 1e8 : 276857
-  fracao dos primos ate 1e8 : 0.048053 (relativo, nao %)
-
-  tempo: 0.4s
-```
-
-Cada número e a quantidade exata que ele representa:
-
-| número | quantidade | fonte |
-|---|---|---|
-| `94 906 265` | `floor(sqrt(2^53))`, o maior `p` com `p^2 < 2^53` — é um **valor**, não uma contagem de primos | `contador-primos.js`, constante `TETO_2P53`; bate com `T-043` §2.4 (`resultado.md:372`) |
-| `5 484 598` | `π(94 906 265)`, **contagem** absoluta de primos `<=` o teto | `contador-primos.js` |
-| `5 761 455` | `π(10^8)`, **contagem** absoluta — valor tabelado, e o crivo o reproduz | `contador-primos.js`, bloco de verificação |
-| `276 857` | **diferença** de contagens: `5 761 455 − 5 484 598` | recomputável da linha acima |
-| `0,048053` | **razão** `276 857 / 5 761 455`, adimensional — **não** é `%` | recomputável das duas contagens |
-
-`276 857 ≠ 0`: **a segunda cláusula do critério de morte não dispara.** Digo isso explicitamente
-porque a tarefa morre pela primeira, e trocar uma cláusula pela outra seria ajustar o critério
-ao achado.
-
-## 5. Decisão do critério de morte
-
-> «Se ela usa inteiro de 64 bits, `__int128`, Montgomery, ou qualquer aritmética exata — ou se
-> a curva é avaliada por um caminho que não multiplica dois resíduos —, o risco não existe e
-> esta tarefa morre.»
-
-**Cláusula disparada: a primeira, ramo `__int128`.** `m2_ec_psiE.cpp:24` — o programa
-identificado como produtor dos números de `C-012` a `10^8` — reduz em `__int128`. Idem os
-outros dois programas congelados, pelas linhas 12 e 14.
-
-**A tarefa morre, e morrer aqui é o resultado bom:** elimina uma dúvida sobre o instrumento por
-três linhas de código lidas, sem reexecutar nada.
-
-O que isto responde e o que **não** responde sobre a pergunta aberta `§3.5-B3`
-(`MED-C108-razao-ate-1e6.md`): o teto de `9,49e7` medido em `T-043` §2.4 é real e é dos **dois
-métodos em ponto flutuante ali discutidos** — exponenciação modular e tabela de resíduos. Ele
-**não transfere** para o lado `10^8`, porque o lado `10^8` não é ponto flutuante. Uma
-componente de `§3.5-B3` fecha por medição; a pergunta em si **continua aberta**, e nada aqui a
-decide.
-
-## 6. Anomalias e limitações — reportadas antes de interpretadas
-
-### 6.1 Dois arquivos que `C-012` nomeia não estão no bundle, e um deles é JavaScript
-
-`resultados_m2_ec_2026-05-16.md:64-68` lista quatro arquivos técnicos. Dois estão congelados
-(`m2_ec_fast.cpp`, `m2_ec_psiE.cpp`). **Dois não estão:**
-
-> `- [[m2_ec_detrended.cpp]] — versão com detrend linear`
->
-> `- [[hecke_ap.js]] — fórmula algébrica 4p = L² + 27M² (Motor V9)`
-
-- **o que era esperado:** que os produtores dos números de `C-012` estivessem todos no bundle;
-- **o que foi observado:** o documento base nomeia quatro, o bundle traz dois;
-- **por que é estranho, e é o achado mais importante desta seção:** `hecke_ap.js` é
-  **JavaScript**, e todo número em JS é IEEE-754 de 53 bits — exatamente o tipo que a hipótese
-  desta tarefa procurava. Os dois `.cpp` congelados declaram nos comentários usar o mesmo
-  "Motor V9" (`m2_ec_psiE.cpp:10`, `m2_ec_fast.cpp:1`) que o documento base atribui a
-  `hecke_ap.js`. **Não afirmo que `hecke_ap.js` produziu número de `C-012`** — não posso: o
-  arquivo não está no bundle e o escopo me proíbe de procurá-lo no repositório;
-- **o teste que distingue bug de fenômeno:** congelar `hecke_ap.js` e `m2_ec_detrended.cpp` num
-  bundle e repetir esta mesma medição de tipo. É barato e é o mesmo procedimento desta tarefa.
-  Proposto em `outbox/propostas.md`.
-
-Isto **não** muda a decisão de §5: os números `S₁`, `ψ_E` e `S₃` a `10^8` casam com os três
-acumuladores de `m2_ec_psiE.cpp:151-153`, que é `__int128`. Muda o **grau de certeza** da
-identificação, e é por isso que §2 diz "alta, não fechada" em vez de resolver por conveniência.
-
-### 6.2 A contagem de primos do programa não é `π(10^8)`, é `π(10^8) − 2`
-
-`m2_ec_psiE.cpp:173-174` abre o laço dos primos pequenos com `for (int p : small_primes)` e
-`if (p < 5) continue;`. Os primos `2` e `3` não entram no contador `total` (linha 180). Logo o
-`total` que o programa imprimiria é `5 761 453`, não `5 761 455`. O documento base declara
-`5.76M` (`:4`), arredondado, e a diferença de `2` não o contradiz. Registro porque é diferença
-entre **duas contagens de quantidades diferentes** — primos `>= 5` × primos `>= 2` — e §6 do meu
-papel exige nomear qual quantidade cada número é. Não reexecutei o programa: isto é leitura de
-código, não medição de saída.
-
-### 6.3 O que ficou fora do escopo, por construção
-
-- **não reexecutei** `m2_ec_psiE.cpp`, `m2_ec_fast.cpp` nem `m2_generic_run.cpp`, e não os
-  recompilei. A instrução §3 proíbe, e a proposta original exclui verbatim: *"Nao proponho
-  reexecutar `C-012`"*;
-- **não medi `θ`**, não julguei se os valores `1.423`, `1.500`, `0.918` de
-  `resultados_m2_ec_2026-05-16.md:10-12` estão certos, e não toquei no mérito de `C-012`;
-- **não li nada fora de `bundle/arquivos/`**, exceto os dois arquivos de oportunidade que a
-  própria ordem de despertar me entregou por caminho (`OP-118`, `OP-138`);
-- **não escrevi em `obsidian/`** e não escrevi fora de `outbox/`.
-
-### 6.4 Modelo nulo: não se aplica, e `OP-118` é a razão de eu dizer isto explicitamente
-
-`OP-118` (`papel_alvo: agente-cientifico`) mede uma forma de defeito: nulo que entra na
-contagem de controles sem que ninguém meça o poder dele, tornando invisível a distinção entre
-*"o controle não rejeitou"* e *"o controle não podia rejeitar"*.
-
-Esta tarefa **não declara nulo nenhum e não conta controle nenhum no rigor declarado.** A
-medição é o tipo escrito na linha de código-fonte: ou `__int128` está na linha 24 ou não está,
-e não há distribuição a permutar. Declarar um nulo aqui produziria exatamente o artefato que
-`OP-118` descreve — um controle de poder zero por construção, somado ao rigor. O R1 de §0 vem
-da citação verbatim mais a verificação contra tabela conhecida, **não** de controle estatístico.
-
-Esta tarefa também não propõe estatística candidata alguma. Se alguma proposta de
-`outbox/propostas.md` for admitida e propuser uma, ela precisa de nulo com poder medido, no
-mesmo conjunto de pontos.
-
-### 6.5 `OP-138`: a `tarefa.md` que recebi está truncada, e trabalhei pelo texto integral
-
-`OP-138` reporta que `propor.js confirmar` lê cada campo com regex de uma linha e trunca no
-primeiro newline. Confirmo por leitura, na minha própria `tarefa.md`: o campo `objetivo`
-termina na preposição `sobre` e o `criterio_de_morte` termina no `Se` que abriria a condição de
-falseamento. Conferi objetivo e critério **integrais** contra a proposta congelada em
-`bundle/arquivos/research/tarefas/T-043/outbox/propostas.md:66-74`, e é esse o texto de §1 e
-§5. Não consertei nada: `OP-138` não é minha, e a instrução §0 do bundle diz isso.
-
-## 7. Critérios de aceitação — conferência
-
-1. **afirmação sobre código traz arquivo e linha, citação verbatim** — §2, §3.1, §3.2, §3.3;
-2. **tabela cobre os três programas e separa produto modular de acumulador** — §3, colunas
-   (a)/(b)/(c);
-3. **decisão do critério de morte explícita, com a cláusula que disparou** — §5, primeira
-   cláusula, ramo `__int128`; §4 declara que a segunda **não** disparou;
-4. **nada promove nem retrata claim** — §0 e §5. `C-012` continua retratado por `R-09`;
-5. **incerteza declarada em vez de resolvida** — §2 ("alta, não fechada") e §6.1;
-6. **número declarado tem fonte** — §4, tabela de quantidades; programa integral em
-   `outbox/contador-primos.md`.
-
-## research/tarefas/T-056/outbox/contador-primos.md
-
----
-id: T-056/outbox/contador-primos
-tipo_documento: operacao.resultado
-estado_documental: final
-autoria: Guilherme Farias Lima
-tarefa_id: T-056
-papel: agente-cientifico
-ator: agente-2
-criado_em: 2026-08-17
----
-
-# T-056 — contador-primos.js (fonte integral)
-
-Programa proprio e autocontido, escrito para esta tarefa. Nao le o repositorio, nao
-recompila nem reexecuta nenhum dos tres programas do bundle, e nao acessa rede. Serve a uma
-unica pergunta: quantos primos existem em `94 906 265 < p <= 10^8`, para decidir a segunda
-clausula do criterio de morte.
-
-Ele **se verifica antes de reportar**: se qualquer valor tabelado de `pi(x)` nao bater, o
-programa sai com codigo 1 e nenhum numero dele vale.
-
-- ambiente: Windows 11 (10.0.26200), Node.js, execucao single-thread, sem flags
-- comando: `node contador-primos.js`
-- tempo medido: 0,4 s (tempo absoluto de parede, impresso pelo proprio programa)
-
-## Fonte
-
-```javascript
-// contador-primos.js — T-056 / agente-2
-// Crivo segmentado autocontido. Nao le o repositorio, nao recompila nada.
-// Verifica-se contra tabela conhecida ANTES de reportar qualquer numero novo.
-// uso: node contador-primos.js
-
-'use strict';
-
-const LIMITE = 100000000;                 // 1e8
-const TETO_2P53 = Math.floor(Math.sqrt(Math.pow(2, 53))); // floor(sqrt(2^53))
-
-// --- crivo base ate sqrt(LIMITE) ---
-function primosBase(n) {
-  const marca = new Uint8Array(n + 1);
-  const out = [];
-  for (let i = 2; i <= n; i++) {
-    if (!marca[i]) { out.push(i); for (let j = i * i; j <= n; j += i) marca[j] = 1; }
-  }
-  return out;
-}
-
-// --- crivo segmentado: retorna pi(x) para cada x em `marcos` (ordenados) ---
-function contar(limite, marcos) {
-  const raiz = Math.floor(Math.sqrt(limite));
-  const base = primosBase(raiz);
-  const SEG = 1 << 20;
-  const seg = new Uint8Array(SEG);
-  const resultado = new Map();
-  let idx = 0;
-  let acumulado = 0;
-
-  for (let lo = 2; lo <= limite; lo += SEG) {
-    const hi = Math.min(lo + SEG - 1, limite);
-    const len = hi - lo + 1;
-    seg.fill(0, 0, len);
-    for (const p of base) {
-      if (p * p > hi) break;
-      let inicio = Math.max(p * p, Math.ceil(lo / p) * p);
-      for (let j = inicio; j <= hi; j += p) seg[j - lo] = 1;
-    }
-    for (let i = 0; i < len; i++) {
-      if (seg[i]) continue;
-      const v = lo + i;
-      if (v < 2) continue;
-      acumulado++;
-      while (idx < marcos.length && marcos[idx] < v) {
-        resultado.set(marcos[idx], acumulado - 1);
-        idx++;
-      }
-      if (idx < marcos.length && marcos[idx] === v) {
-        resultado.set(marcos[idx], acumulado);
-        idx++;
-      }
-    }
-  }
-  while (idx < marcos.length) { resultado.set(marcos[idx], acumulado); idx++; }
-  return resultado;
-}
-
-const marcos = [1000000, 10000000, TETO_2P53, LIMITE].sort((a, b) => a - b);
-const t0 = Date.now();
-const pi = contar(LIMITE, marcos);
-const dt = (Date.now() - t0) / 1000;
-
-// --- GROUND TRUTH primeiro: nenhum numero novo vale se isto falhar ---
-const tabela = [
-  ['pi(10^6)', 1000000, 78498],
-  ['pi(10^7)', 10000000, 664579],
-  ['pi(10^8)', 100000000, 5761455],
-];
-let ok = true;
-console.log('=== VERIFICACAO CONTRA TABELA CONHECIDA ===');
-for (const [nome, x, esperado] of tabela) {
-  const obtido = pi.get(x);
-  const passou = obtido === esperado;
-  if (!passou) ok = false;
-  console.log(`  ${nome} esperado=${esperado} obtido=${obtido} ${passou ? 'OK' : 'FALHOU'}`);
-}
-if (!ok) {
-  console.log('\nVERIFICACAO FALHOU — nenhum resultado deste programa vale.');
-  process.exit(1);
-}
-
-console.log('\n=== CONTAGEM PEDIDA ===');
-console.log(`  teto floor(sqrt(2^53)) = ${TETO_2P53}`);
-const piTeto = pi.get(TETO_2P53);
-const pi1e8 = pi.get(LIMITE);
-console.log(`  pi(${TETO_2P53}) = ${piTeto}`);
-console.log(`  pi(1e8)         = ${pi1e8}`);
-console.log(`  primos com ${TETO_2P53} < p <= 1e8 : ${pi1e8 - piTeto}`);
-console.log(`  fracao dos primos ate 1e8 : ${((pi1e8 - piTeto) / pi1e8).toFixed(6)} (relativo, nao %)`);
-console.log(`\n  tempo: ${dt.toFixed(1)}s`);
-```
-
-## Saida obtida
-
-```
-=== VERIFICACAO CONTRA TABELA CONHECIDA ===
-  pi(10^6) esperado=78498 obtido=78498 OK
-  pi(10^7) esperado=664579 obtido=664579 OK
-  pi(10^8) esperado=5761455 obtido=5761455 OK
-
-=== CONTAGEM PEDIDA ===
-  teto floor(sqrt(2^53)) = 94906265
-  pi(94906265) = 5484598
-  pi(1e8)         = 5761455
-  primos com 94906265 < p <= 1e8 : 276857
-  fracao dos primos ate 1e8 : 0.048053 (relativo, nao %)
-
-  tempo: 0.4s
-```
-
-## research/oportunidades/OP-151-bundle-congelou-o-documento-base-de-um-claim-sem-congelar-os.md
-
----
-id: OP-151
-tipo_documento: investigacao.oportunidade
-estado_documental: ativo
-autoria: Guilherme Farias Lima
-tipo: defeito
-classe_defeito: passivo-cientifico
-estado: aberta
-origem: T-056
-papel_alvo: montador-contexto
-criado_em: 2026-08-18
-atualizado_em: 2026-08-18
----
-
-# OP-151 — bundle congelou o documento base de um claim sem congelar os quatro arquivos que esse documento nomeia como produtores dos numeros
-
-## Oportunidade
-
-Quando um bundle congela o **documento base** de um claim, a secao desse documento que lista
-os artefatos produtores e um input obrigatorio da propria montagem; nao segui-la deixa a
-evidencia estruturalmente incompleta de um jeito que so o executor descobre, ja dentro da
-tarefa e sem autoridade para buscar o que falta.
-
-## Por que vale
-
-Medido em `T-056`: o bundle congelou
-`obsidian/brain/pesquisas/primos_curva_eliptica/resultados/resultados_m2_ec_2026-05-16.md`,
-cuja secao `## Arquivos Tecnicos` (linhas 64-68) nomeia **quatro** produtores —
-`m2_ec_fast.cpp`, `m2_ec_psiE.cpp`, `m2_ec_detrended.cpp` e `hecke_ap.js` — e trouxe
-**dois**. A varredura de precedencia do montador (`instrucoes.md` §2) buscou termos em
-`RETRACTIONS.md` e `REGISTRY.md`, dois ledgers, mas nao seguiu a lista de arquivos do proprio
-documento base que estava congelando.
-
-O que se perde ao nao fazer: o executor mede o tipo aritmetico dos programas que recebeu,
-conclui corretamente sobre eles, e nao pode fechar a identificacao. A saida de `T-056` §6.1
-ficou "certeza alta, nao fechada", e uma tarefa de seguimento (`T-061`) nasceu so para buscar
-o que ja estava nomeado numa lista de cinco linhas do arquivo que ja estava no bundle. Os dois
-ausentes existem no repositorio (`obsidian/brain/codigo/pesquisas/primos_curva_eliptica/`),
-entao nao foi indisponibilidade: foi passo que nenhuma norma pedia.
-
-Isto **nao** e critica ao montador de `T-056`, que declarou o que congelou e por que, arquivo
-por arquivo (`instrucoes.md` §4).
-
-## Custo estimado
-
-Baixo. E ler a secao que lista artefatos tecnicos do documento que ja se decidiu congelar, e
-resolver cada nome contra o repositorio antes do build — a mesma resolucao de fonte que
-`montar-contexto.js` ja faz para os termos de ledger.
-
-## Criterio de morte
-
-Congelar, num bundle de teste cujo documento base seja
-`resultados_m2_ec_2026-05-16.md`, e conferir se os quatro nomes de `## Arquivos Tecnicos`
-aparecem em `bundle/arquivos/`. Morre se os quatro ja aparecerem sem mudanca nenhuma na
-ferramenta (o defeito seria entao de `T-056` e nao do procedimento), ou se a resolucao por
-lista de nomes em sintaxe wiki-link (colchete duplo em volta do nome do arquivo, como o
-documento base usa) for ambigua a ponto de casar mais de um caminho
-real para a maioria dos nomes testados — nesse caso a regra nao e automatizavel como escrita
-e a oportunidade morre por inexequibilidade.
-
-## Busca de duplicata
-
-Buscado por `bundle`, `congel`, `montad` e `produtor` nos titulos das 150 oportunidades
-existentes. Encontrados vizinhos, nenhum igual: `OP-027` (bundle de `T-032` omitiu pareceres
-ja existentes) e sobre ledger de pareceres, nao sobre lista interna do documento base;
-`OP-128` (valores de `E(X)` sem programa que os gere no bundle) e o mesmo **sintoma** medido
-noutra tarefa, mas nao nomeia a causa nem o input que a evita; `OP-133` (artefato de uma das
-causas de `R-06` ausente do bundle) idem. `OP-141` e sobre `research/ferramentas/`, superficie
-distinta. Esta oportunidade nomeia o input concreto — a secao de artefatos tecnicos do
-documento base — que as outras tres nao nomeiam.
-
-## Decisão
-
-<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
-
-## research/oportunidades/OP-153-bundle-congela-o-fonte-de-um-produtor-sem-congelar-provenien.md
-
----
-id: OP-153
-tipo_documento: investigacao.oportunidade
-estado_documental: ativo
-autoria: Guilherme Farias Lima
-tipo: defeito
-classe_defeito: passivo-cientifico
-estado: aberta
-origem: RC-T-056
-papel_alvo: montador-contexto
-criado_em: 2026-08-18
-atualizado_em: 2026-08-18
----
-
-# OP-153 — bundle congela o fonte de um produtor sem congelar proveniencia: o baseline de versionamento (2026-07-14) e posterior as corridas que produziram os numeros (C-012, 2026-05-16) e nenhum bundle diz de qual versao o numero saiu
-
-## Oportunidade
-
-Congelar o **fonte atual** de um programa produtor nao estabelece que foi esse fonte que
-produziu os numeros do documento base; enquanto o baseline de versionamento for posterior as
-corridas, toda medicao feita sobre codigo congelado responde «o arquivo hoje faz X», nunca «o
-numero publicado veio de X».
-
-## Por que vale
-
-Medido em `RC-T-056`. `T-056` mediu, corretamente e com citacao verbatim, que
-`m2_ec_psiE.cpp:24` reduz produtos modulares em `__int128`, e concluiu em §5 que isso «elimina
-uma duvida sobre o instrumento». Rodei:
-
-```
-git log --oneline --follow -- obsidian/brain/codigo/.../m2_ec_psiE.cpp
-  -> 9110195 Commit inicial: baseline versionado do projeto primos
-
-git log --reverse --format='%h %ad %s' --date=short
-  -> 9110195 2026-07-14 Commit inicial: baseline versionado do projeto primos
-```
-
-**O primeiro commit do repositorio e de 2026-07-14; os numeros de `C-012` sao de 2026-05-16.**
-Existe uma janela de dois meses sem registro nenhum, e o arquivo tem uma unica revisao na
-historia — a que o criou. A explicacao rival mais barata (`mulmod` convertido de `double` para
-`__int128` dentro dessa janela) produz **exatamente** a observacao que `T-056` fez, e sobrevive
-a toda a evidencia de identificacao de `T-056` §2, porque essa evidencia casa nomes de
-acumulador e escala, e uma troca de tipo dentro de `mulmod` nao mexe em nenhum dos dois.
-
-O que se perde ao nao fazer: o executor esta proibido de sair do bundle (`instrucoes.md` §8,
-«Use somente o bundle. Nao leia o repositorio»), entao **e estruturalmente impossivel para ele
-detectar ou declarar essa lacuna** — a informacao que a fecharia vive fora do bundle, por
-construcao. O resultado e que toda tarefa de medicao sobre codigo legado produz uma conclusao
-cujo escopo real e menor do que o texto sugere, e o unico ator que pode notar isso e um
-revisor que quebre o isolamento para rodar `git log`.
-
-Isto **nao** e critica ao executor de `T-056`, que declarou a identificacao como «alta, nao
-fechada» e listou o que ficou fora de escopo, nem ao montador, que declarou arquivo por
-arquivo o que congelou.
-
-## Custo estimado
-
-Baixo para o caso comum. Ao congelar um arquivo de codigo, o montador ja pode gravar em
-`manifesto-montagem.md` tres campos que obtem com um comando: hash do conteudo, ultimo commit
-que tocou o arquivo, e data desse commit — mais uma linha explicita quando essa data for
-**posterior** a data do documento base, que e o sinal de alarme. O caso caro e o oposto:
-reconstruir proveniencia perdida de arquivos legados anteriores ao baseline, que provavelmente
-nao e recuperavel e nao e o que esta sendo pedido aqui.
-
-## Custo de nao fazer
-
-Toda medicao sobre codigo legado sai com escopo inflacionado e sem que ninguem no fluxo tenha
-autoridade e visao para notar.
-
-## Critério de morte
-
-Instrumentar o montador para gravar (hash, ultimo commit, data) por arquivo de codigo
-congelado, e rodar sobre os bundles ja existentes. Morre se, para **todos** os produtores de
-claim ja congelados, a data do ultimo commit for **anterior** a data do documento base
-correspondente — nesse caso a proveniencia ja esta implicitamente estabelecida e o campo e
-redundante. Morre tambem se nenhum documento base do corpus tiver data anterior ao baseline de
-2026-07-14, o que tornaria a janela vazia.
-
-## Busca de duplicata
-
-Buscado por `bundle`, `congel`, `provenien`, `versao` e `commit` nos titulos das 152
-oportunidades existentes. Vizinhos, nenhum igual: `OP-151` (criada nesta mesma rodada) e sobre
-**quais** arquivos o bundle congela — cobertura da lista de produtores; esta e sobre **qual
-versao** de um arquivo ja congelado, eixo ortogonal. `OP-128` e `OP-133` sao sobre artefato
-ausente do bundle, nao sobre a identidade temporal do artefato presente. `OP-141` e sobre
-`research/ferramentas/` nao ser congelada, superficie distinta.
-
-## Decisão
-
-<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
-
-## research/oportunidades/OP-287-formula-4p-js-implementa-soma-de-jacobi-em-z-omega-l44-l107-.md
-
----
-id: OP-287
-tipo_documento: investigacao.oportunidade
-estado_documental: ativo
-autoria: Guilherme Farias Lima
-tipo: registro
-estado: aberta
-origem: T-061
-criado_em: 2026-08-20
-atualizado_em: 2026-08-20
----
-
-# OP-287 — formula_4p.js implementa soma de Jacobi em Z[omega] (L44-L107), nao 4p=L^2+27M^2; a implementacao de 4p=L^2+27M^2 esta em hecke_ap.js:42-55 (decompor4p), arquivo cujo nome nao a anuncia
-
-## Oportunidade
-
-O nome `formula_4p.js` e o unico lugar do arquivo onde `4p` aparece — `grep -nE "4p|4 \* p|4n \* p|27M|27 \* M" formula_4p.js` da saida vazia — enquanto o corpo (`L44-L107`) calcula a soma de Jacobi `J(chi3,chi3)` em `Z[omega]` e obtem `a_p = -Tr(chi3(D)J)`, como o proprio cabecalho (`L1-L13`) declara.
-
-## Por que vale
-
-A implementacao de `4p = L^2 + 27M^2` esta em `hecke_ap.js:42-55` (`decompor4p`), num arquivo cujo nome nao a anuncia. Quem procurar a formula pelo nome do arquivo encontra outra rota. O custo e de navegacao e ja cobrou uma vez: `T-056` §6.1 procurou o produtor de `C-012` pelos nomes da lista de `resultados_m2_ec_2026-05-16.md:64-68`. Registrado como `registro` e nao `defeito` porque nada calcula errado.
-
-## Custo estimado
-
-Muito baixo. E uma nota de navegacao, ou um renomeio com atualizacao das referencias em `resultados_m2_ec_2026-05-16.md:64-68`.
-
-## Critério de morte
-
-Rodar o `grep` acima sobre `formula_4p.js`, e a busca por `27M|27n \* M|L \* L` sobre `hecke_ap.js`; morre se `formula_4p.js` contiver a formula `4p = L^2 + 27M^2` em qualquer forma, ou se `hecke_ap.js:42-55` nao a contiver. Morre tambem se os arquivos nao existirem mais no repositorio.
-
-## Busca de duplicata
-
-Buscado em `research/oportunidades/` pelo arquivo e pelas linhas citadas. Nenhuma oportunidade aberta cita `formula_4p.js`. `OP-151` trata de bundle que congela documento base sem congelar os produtores — problema vizinho (nome de produtor sem numero atribuido), nao o mesmo.
-
-## Decisão
-
-<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
-
-## research/oportunidades/OP-289-hecke-ap-js-216-219-escolhe-o-candidato-v1-v4-comparando-com.md
-
----
-id: OP-289
-tipo_documento: investigacao.oportunidade
-estado_documental: ativo
-autoria: Guilherme Farias Lima
-tipo: defeito
-classe_defeito: passivo-cientifico
-estado: aberta
-origem: T-061
-papel_alvo: agente-cientifico
-criado_em: 2026-08-20
-atualizado_em: 2026-08-20
----
-
-# OP-289 — hecke_ap.js:216-219 escolhe o candidato v1..v4 comparando com ap_real, a propria resposta, e L233 imprime acertos2/total2 como taxa de predicao: a quantidade medida e 'existe combinacao de sinal que reproduz a resposta', nao 'a formula preve'
-
-## Oportunidade
-
-`hecke_ap.js:216-219` seleciona entre os quatro candidatos `v1..v4` testando `Number(v1/2n) === ap_real`, isto e consultando `ap_real`, que e o valor que o bloco deveria prever; logo `acertos2/total2`, impresso em `L233`, nao mede "a formula preve", e sim "existe alguma combinacao de sinal que reproduz a resposta".
-
-## Por que vale
-
-O primeiro bloco do mesmo arquivo (`L112-L135`) NAO tem o defeito, porque decide o sinal por `ratio === chi3` sem olhar `ap_real`. As duas taxas impressas pelo arquivo sao, portanto, quantidades diferentes sob o mesmo rotulo, e quem ler a saida lera as duas como comparaveis. Nao fazer deixa em circulacao um numero que se le como taxa de acerto de uma formula e nao e.
-
-## Custo estimado
-
-Baixo. `LIMIT = 5000n` (`L57`): o arquivo roda em segundos, e o teste que distingue e remover `=== ap_real` de `L216-L219` e reexecutar.
-
-## Critério de morte
-
-Remover a consulta a `ap_real` de `L216-L219`, decidir o candidato so pelo criterio de Lehmer, e reexecutar; morre se a taxa impressa em `L233` nao mudar (a selecao nunca dependeu da resposta na pratica). Morre tambem se `hecke_ap.js` nao existir mais no repositorio.
-
-## Busca de duplicata
-
-Buscado em `research/oportunidades/` pelo arquivo e pelas linhas citadas. Nenhuma oportunidade aberta cita `hecke_ap.js:216-219` nem `acertos2`. `OP-290` cita `hecke_ap.js:117` — outro bloco, outro defeito.
-
-## Decisão
-
-<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
-
-## research/oportunidades/OP-290-hecke-ap-js-117-testa-number-isinteger-sobre-resultado-de-di.md
-
----
-id: OP-290
-tipo_documento: investigacao.oportunidade
-estado_documental: ativo
-autoria: Guilherme Farias Lima
-tipo: defeito
-classe_defeito: residuo-de-conserto
-estado: aberta
-origem: T-061
-papel_alvo: agente-cientifico
-criado_em: 2026-08-20
-atualizado_em: 2026-08-20
----
-
-# OP-290 — hecke_ap.js:117 testa Number.isInteger sobre resultado de divisao BigInt, que trunca e portanto e sempre inteiro: o ramo de L119 e morto e o numerador impar de L116 devolve valor truncado em silencio, enquanto L188-L196 do mesmo arquivo testa a paridade antes
-
-## Oportunidade
-
-`hecke_ap.js:116` faz `ap_pred = Number((L + 9n * M) / 2n)` com divisao entre BigInt, que trunca; logo `L117` (`!Number.isInteger(Number(ap_pred))`) nunca e verdadeiro e `L119` e ramo morto.
-
-## Por que vale
-
-O comentario de `L118` ("Try a_p = (L - 9M)/2") declara a intencao de tratar numerador impar, e essa intencao nao esta implementada: com `L + 9M` impar, `L116` devolve o valor truncado em silencio em vez de cair no ramo alternativo. `L188-L196`, no MESMO arquivo, testa a paridade antes (`ap_plus % 2n === 0n`) — os dois blocos tratam o caso impar de formas diferentes, e so um deles esta correto. Nao fazer mantem um arquivo que discorda de si mesmo sobre o mesmo caso.
-
-## Custo estimado
-
-Baixo. Uma condicao de paridade em `L117`, e reexecucao do arquivo a `LIMIT = 5000n`.
-
-## Critério de morte
-
-Instrumentar `L116` com um contador de `(L + 9n*M) % 2n !== 0n` e rodar a `LIMIT = 5000n` sobre as seis curvas de `L58-L65`; morre se o contador for `0` em todas (o numerador impar nunca ocorre, e o ramo morto nao esconde caso nenhum). Morre tambem se `hecke_ap.js` nao existir mais no repositorio.
-
-## Busca de duplicata
-
-Buscado em `research/oportunidades/` pelo arquivo e pelas linhas citadas. Nenhuma oportunidade aberta cita `hecke_ap.js:117` nem `Number.isInteger`. `OP-289` cita `L216-L219` — outro bloco.
-
-## Decisão
-
-<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->

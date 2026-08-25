@@ -1,11 +1,11 @@
 ---
-id: bundle:17ddf123-992e-4b83-b4e0-a30fb214f7ac
+id: bundle:93adb93a-3389-47b1-b95e-02579c251c63
 tipo_documento: operacao.manifesto_contexto
 estado_documental: final
 autoria: Guilherme Farias Lima
 gerado_por: montador-contexto
-bundle_id: bundle:17ddf123-992e-4b83-b4e0-a30fb214f7ac
-assembled_at: 2026-08-20T22:28:52.129Z
+bundle_id: bundle:93adb93a-3389-47b1-b95e-02579c251c63
+assembled_at: 2026-08-25T03:36:14.089Z
 tarefa_id: T-066
 papel: agente-cientifico
 limite_bytes: 1000000
@@ -28,5 +28,3 @@ limite_bytes: 1000000
 
 - resultado.md
 - propostas.md (opcional)
-- codigo/varredura.js (opcional)
-- tabelas/saida_varredura.txt (opcional)

@@ -10,7 +10,7 @@ classe: pesquisa
 prioridade: 3
 criterio_de_morte: morre se os quatro arquivos tiverem ao menos um numero atribuivel no documento, o que tornaria a lista proveniencia integral e fecharia a pergunta pelo lado oposto; morre tambem se o documento declarar em algum ponto que a lista e bibliografica, o que dispensa a medicao; morre ainda se `hecke_ap.js` ou `m2_ec_detrended.cpp` deixarem de ser citados em `:64-68`
 criado_em: 2026-08-20T20:55:34.020Z
-atualizado_em: 2026-08-20T21:50:42.437Z
+atualizado_em: 2026-08-25T03:33:38.036Z
 ---
 
 # T-085 — decidir se a lista de Arquivos Tecnicos de :64-68 e proveniencia ou bibliografia, medindo os quatro itens contra as esca

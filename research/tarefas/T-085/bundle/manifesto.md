@@ -1,11 +1,11 @@
 ---
-id: bundle:e399b0eb-d6a1-4102-bee1-abff3a160f83
+id: bundle:28b37446-b1b7-4872-b68d-721b2b692c77
 tipo_documento: operacao.manifesto_contexto
 estado_documental: final
 autoria: Guilherme Farias Lima
 gerado_por: montador-contexto
-bundle_id: bundle:e399b0eb-d6a1-4102-bee1-abff3a160f83
-assembled_at: 2026-08-20T22:00:55.632Z
+bundle_id: bundle:28b37446-b1b7-4872-b68d-721b2b692c77
+assembled_at: 2026-08-25T03:34:46.827Z
 tarefa_id: T-085
 papel: agente-cientifico
 limite_bytes: 1000000
@@ -28,5 +28,3 @@ limite_bytes: 1000000
 
 - resultado.md
 - propostas.md (opcional)
-- codigo/medicao.js (opcional)
-- tabelas/saida_medicao.txt (opcional)

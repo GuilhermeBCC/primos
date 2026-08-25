@@ -1,10 +1,10 @@
 ---
-id: bundle:002f1c58-a6d9-41f2-a59a-0d6512a090c5:contexto
+id: bundle:cd422db8-df53-4f79-ba17-6ab30315442e:contexto
 tipo_documento: operacao.manifesto_contexto
 estado_documental: final
 autoria: Guilherme Farias Lima
 gerado_por: montador-contexto
-bundle_id: bundle:002f1c58-a6d9-41f2-a59a-0d6512a090c5
+bundle_id: bundle:cd422db8-df53-4f79-ba17-6ab30315442e
 ---
 
 # Contexto — T-049
@@ -126,7 +126,7 @@ bundle_id: bundle:002f1c58-a6d9-41f2-a59a-0d6512a090c5
 
 | ID | Claim | Status | Evidência | Data |
 |----|-------|:------:|-----------|------|
-| C-020 | Transição NP×CM: Lei Ressonador governa SAT→UNSAT | ✅ | 3 frentes unificadas | 15/mai |
+| C-020 | Transição NP×CM: Lei Ressonador governa SAT→UNSAT | ✅ | `brain/codigo/pesquisas/primos_curva_eliptica/codigo/np_cm_transition.cpp` — comando no cabeçalho do próprio fonte (`g++ -O3 -march=native -std=c++17 -o npcm np_cm_transition.cpp -lm`); saída em `brain/pesquisas/primos_curva_eliptica/resultados/resultados_np_cm_transition_2026-05-15.md`: 664.579 primos até 10⁷ (332K split, 332K inert), 21 primos ressonantes e 23 não-ressonantes com q ≤ 199, 15s de execução. As "3 frentes unificadas" que esta célula abreviava são as declaradas no cabeçalho do fonte: Frente C (K_crit ≈ 0.43·π(B)² no Jacobsthal boundary, SAT→UNSAT) e Frente B (q | N_p com excesso ⟺ (-3/q) = +1). Localizado por `research/entregas/T-009-c-020.md` (11/ago) e medido em disco por `RC-T-032` (13/ago); nomeado aqui em 21/ago para fechar o achado 1 de `RC-C-020`. **O achado 3 de `RC-C-020` continua de pé e não é fechado por esta célula:** o verbo "governa" afirma causalidade que evidência de correlação não autoriza | 15/mai |
 | C-021 | Isomorfismo Crivo-Primos ↔ Crivo-Cliques: mesmo problema, curvatura k(k-1)/((k-2)(k-3)) | ✅ | 4 pilares (espectral, roda, curvatura, Ihara PNT), 8 Paley Ramanujan | 19/mai |
 
 ### Fronteira F-09: Álgebra Aritmética de Cliques (Paley-Ramsey)
@@ -151,7 +151,8 @@ bundle_id: bundle:002f1c58-a6d9-41f2-a59a-0d6512a090c5
 | C-089 | Weisfeiler-Lehman Fractal (FWL) com Egonet M=8 resolve isomorfismo para M=9 em T=3 passos | ✅ | `fractal_wl_m8.py` | 30/mai |
 | C-095 | Completude de 𝒫₂ para n≤8: verificação exaustiva de 12.346 grafos, 76.208.835 pares, colisões=0 (OEIS A000088 ✓) | ✅ | `proof_phase1_n8.py`, `proof_phase1_exhaustive.py`, `TEOREMA_COMPLETUDE.md` §3 | 30/mai |
 | C-096 | FWL supera barreira 1-WL: distingue Rook L₂(4) de Shrikhande SRG(16,6,2,2) com egonet-5 e egonet-8 | ✅ | `test_srg.py`, `TEOREMA_COMPLETUDE.md` §8 | 30/mai |
-| C-097 | Equivalência algébrica 𝒫_k ≡ f(A, A²,…, Aᵏ) + barreira espectral irremovível para SRGs cospectrais | ✅ | `algebraic_hierarchy.py`, `TEOREMA_COMPLETUDE.md` §6,§8 | 30/mai |
+| C-097 | Equivalência algébrica 𝒫_k ≡ f(A, A²,…, Aᵏ) | ✅ | `TEOREMA_COMPLETUDE.md` §6 (Teorema 2, Equivalência com A²) e §7 (Teorema 3, Hierarquia de Completude). **Dividido em 21/ago pelo achado 1 de `RC-C-097`.** A linha anterior empacotava dois enunciados sob um `+` — esta equivalência e a barreira espectral — e um único status não decide dois enunciados. A barreira saiu para **C-112**. ⚠️ `algebraic_hierarchy.py`, citado aqui desde maio, **não existe neste repositório** (medido por `AUD-REGISTRY-79` §3, reconferido em 21/ago: zero ocorrências fora de arquivos `.md` que o citam) | 30/mai |
+| C-112 | **Barreira espectral (no_go):** grafos fortemente regulares cospectrais com os mesmos parâmetros (n, r, λ, μ) não são distinguidos por nenhum nível 𝒫_k da hierarquia algébrica | ✅ | `TEOREMA_COMPLETUDE.md` §8 (Teorema 4, Limite Fundamental), com prova encerrada em ∎ e verificação Shrikhande vs L(K₄), ambos SRG(16,6,2,2): colisão persistente em 𝒫_k para k=1..8. **Nasce em 21/ago da divisão de `C-097` pedida pelo achado 1 de `RC-C-097`; depende_de C-097.** O passo 1 do menor conserto foi executado nesta rodada e a barreira é **resultado próprio, não corolário**: está rotulada Teorema 4 num documento que reserva "Corolário" para §5 (Corolários 1–3); a prova acrescenta um ingrediente ausente da equivalência — o fechamento em dimensão 3 da álgebra span{I, A, J−I−A} do SRG; e carrega hipótese própria e mais estreita. ⚠️ **Escopo corrigido na divisão:** `C-097` afirmava a barreira para cospectrais **em geral**, e a prova de §8 estabelece só para SRGs cospectrais **de mesmos parâmetros** — medido por `research/entregas/T-011-c-097.md`. Rigor a atribuir por quem migrar: afirmação de impossibilidade só chega a R3+ com prova ou varredura exaustiva do espaço, e o par Shrikhande/L(K₄) é uma amostra. `C-096` registra que o FWL com egonets **supera** esta barreira, e §8 explica por quê (egonets carregam informação não-polinomial em A): não há tensão entre C-096 e C-112 | 30/mai |
 | C-098 | 𝒫₃ completo para n≤10: 12.005.168 grafos (OEIS A000088 ✓), colisões=0, 2.56h | ✅ | `find_cubic_threshold.py`, `verify_fast.py`, `TEOREMA_COMPLETUDE.md` §7 | 30/mai |
 | C-099 | Limiar n*₃=11: 𝒫₃ falha em 16 pares cospectrais (todos resolvidos por 𝒫₄); 1.018.997.864 grafos verificados em 84min | ✅ | geng + `verify_fast.py` (C nativo), `TEOREMA_COMPLETUDE.md` §7 | 30/mai |
 
@@ -175,7 +176,7 @@ bundle_id: bundle:002f1c58-a6d9-41f2-a59a-0d6512a090c5
 | C-040 | θ_Riemann(ψ-x) ≈ 0.503 (M₂, 5 décadas) | ✅ | `termometro_m2.cpp` | mai |
 | C-041 | Nicolas: 0 violações em 50.8M primos | ✅ | `frente_a_nicolas.cpp` | mai |
 | C-042 | 100K zeros Odlyzko reconstrução espectral | ✅ | `formula_650_zeros.cpp` | mai |
-| C-043 | R_crivo = -0.034 (assinatura GUE) | ✅ | `auditoria_r_crivo.cpp` | mai |
+| C-043 | R_crivo(x) < 0 em todo x medido em [10⁹, 10¹⁸], crescendo monotonicamente em direção a zero; a extrapolação `L + a/ln(x)` sobre os 9 pontos com x ≥ 10¹⁰ dá **L = -0,0289** (RMSE 6,5e-4), **condicionada** à exclusão declarada de x = 10⁹ (assinatura GUE) | ✅ | `auditoria_r_crivo.cpp` (autocontido: sem argumentos, entradas fixas no fonte; compilar e executar é o comando). **Número corrigido em 21/ago por `RC-C-043`, correção parcial: cai o valor, não o sinal.** O `-0.034` anterior era o limite do ajuste de 10 pontos (`+0,034148`, RMSE 0,0195) com o sinal invertido, e nenhum dos 10 pontos medidos vale -0,034 (o mais próximo é -0,048). O ajuste de 9 pontos tem RMSE 30× melhor; o de 8 pontos (controle) dá -0,027486. **Rigor sustentado: R2** — um único conjunto de 10 pontos, uma configuração, sem método independente. `RC-C-043` achado 3 (`maior`) continua aberto e não é fechado aqui: a exclusão de x = 10⁹ decide o sinal e não foi declarada como critério prévio; separar "converge para -0,029" de "cresce devagar sem limite" exige pontos em x ≥ 10¹⁹, que é medição nova. A linha de conclusão do próprio `auditoria_r_crivo.cpp` ("AMBOS contradizem") está errada e é `OP-015` | mai |
 | C-044 | 4 Leis Termodinâmicas Primorial | ✅ | Framework completo; **4ª lei corrigida H·T~(ln ln X)²** (era ³) — retratação parcial R-12 | mai |
 | C-045 | 6 equivalências RH validadas sem violações | ✅ | Compilação de testes | mai |
 | C-046 | ~~CLT → |π-li| bounded → RH~~ | ❌ R-03 | π-li dominado por zeros | mai |
@@ -392,285 +393,6 @@ R-11 | 30/mai/2026 | "Selberg Duplication deve ser submetido ao arXiv como paper
 # REGRA: Para adicionar, APENAS adicionar nova linha no final. NUNCA editar linhas existentes.
 R-12 | 16/jul/2026 | "4ª lei de C-044: H·T ~ (ln ln X)³" (parcial) | Duplicação do fator assintótico (log₂(1/p)~ln ln X contado 2×); expoente correto = 2. Leis 1ª–3ª intactas | P-015; §29 (espelhado 20/jul — havia ficado só no REGISTRY §3)
 R-13 | 06/jun/2026 (registro 20/jul) | "Fórmula 'exata' de c₅(Γ)/c₇: 3·c₅(Γ)−2·O₂₅₆+10·O₁₁ = 3p⁵−315p³+14712p−43560 (R3, 01/jun)" | Erro semântico: órbita 0_rep0x0_sz1 é T[0]=(p-2)...(p-6), não c₅(Γ); O₂₅₆/O₁₁ são polinômios puros em p → identidade formal em Z[p] (vale composto/negativo/zero), sem conteúdo aritmético. 5 predições cegas out-of-sample com erro zero não pegam erro semântico | exploratorio_c6/codigo/c7_independent_audit.py; contra-auditoria §29 (5 camadas BigInt); P-016; gate AGENTS §44
-
-## legacy/brain/pesquisas/primos_curva_eliptica/resultados/resultados_m2_ec_logdetrend_2026-05-17.md
-
-# C-013: M₂ EC Detrending Logarítmico — Resultado (17/mai/2026)
-> Documento base para o claim C-013.
-
-## Experimento: 50.8M primos até 10⁹ em C++ (2218s = 37 min)
-
-### Comparação de 4 métodos de detrending
-
-| Método | θ_EC | CV | Interpretação |
-|:------:|:----:|:--:|:-------------|
-| **RAW** (nenhum) | 1.200 | 1.37 | Drift domina completamente |
-| **LINEAR** (μ·π(X)) | 0.893 | 0.68 | Remove drift de 1ª ordem, insuficiente |
-| **LOG** (C·ln X) | **0.547** | **0.39** | ← MELHOR resultado, próximo de GRH! |
-| **LOGFIT** (A·ln X + B) | 0.628 | 1.12 | Fit com R²=0.376, impreciso |
-| θ_Riemann (ref) | 0.503 | — | Referência ζ(s) |
-
-### Insight principal
-
-O **detrending logarítmico** C·ln(X) reduziu θ de **1.200 → 0.547**, quase em cima do valor GRH de 0.5!
-
-A diferença entre LOG (0.547) e LOGFIT (0.628):
-- LOG usa `S2 - C·ln(X)` onde C é calibrado pelo fit
-- LOGFIT usa `S2 - (A·ln(X) + B)` = subtrai drift E intercepto
-- O intercepto B negativo (~-1.8M) desestabiliza o LOGFIT em escalas pequenas
-- O modo LOG é mais robusto porque não impõe um intercepto artificial
-
-### Problemas identificados
-
-1. **R² do fit log = 0.376** — O drift não é *exatamente* C·log(X). Há:
-   - Termos de ordem 2 (ex: C₂·(log X)²)
-   - Contribuição aritmética de √p na normalização
-   - O drift acumula como soma discreta sobre primos, não como função contínua
-
-2. **S2_raw(10⁹) = 6.4M** vs **noise esperado √π(X) ≈ 7131**
-   - Ratio drift/noise ≈ 900:1 — drift é avassalador
-   - Qualquer detrending precisa remover 99.9% do drift para revelar θ=0.5
-
-3. **Diagnóstico S2_logfit** mostra oscilação extrema:
-   - X=500: S2_logfit = +750K (drift fit positivo)
-   - X=78K: S2_logfit = -93K (negativo!)
-   - X=776M: S2_logfit = +3.4M (positivo)
-   → O fit global não captura a forma local do drift
-
-### Próximos passos para convergir θ → 0.5
-
-1. **Detrending por janela**: Calcular C(X) = dS2/d(ln X) localmente em janelas sobrepostas
-2. **Drift de 2ª ordem**: Usar S2 - (C₁·ln X + C₂·(ln X)²) (parábola em ln X)
-3. **Drift analítico**: Computar o drift exato via L(E,1) e a fórmula explícita para L(E,s)
-4. **Escala 10¹⁰**: Com drift correto removido, 1 década extra deve confirmar estabilidade
-
-### Dados brutos
-
-```
-mu_linear = 0.12652340
-Log fit: S2 ~ 166987.7708 * ln(X) + (-1788483.4390)  R²=0.376120
-C_log = 166987.7708
-Total: 50847534 primos, S2_final = 6433402.87
-```
-
-### Arquivos
-- [[m2_ec_logdetrend.cpp]] — programa principal
-- [[m2_logdetrend_results.txt]] — output completo
-
-### Veredicto
-
-**θ_LOG = 0.547 é o MELHOR resultado M₂ EC até agora.** Confirma que:
-1. O drift é fundamentalmente logarítmico (teoria correta)
-2. O expoente de crescimento é consistente com GRH (θ ≈ 0.5)
-3. O gap de 0.047 acima de 0.5 deve-se ao fit imperfeito (R²=0.376)
-
-**Status: ⚠️ DIAGNÓSTICO AVANÇADO — falta detrending de 2ª ordem**
-
-## legacy/brain/pesquisas/primos_curva_eliptica/resultados/resultados_m2_ec_logdetrend_v2_2026-05-17.md
-
-# OP-011 V2: Detrending Avançado — Resultados (17/mai/2026)
-
-## Descoberta Principal: O drift é perfeito, o M₂ é que não captura √(ln X)
-
-### Fits do drift
-
-| Modelo | R² | Interpretação |
-|:------:|:--:|:-------------|
-| S₂ ~ μ·π(X) | **1.000000** | Drift é EXATAMENTE linear no número de primos |
-| S₂ ~ A·ln(X) + B | 0.376 | Péssimo — ln(X) ≠ π(X) |
-| S₂ ~ A·ln²X + B·lnX + C | 0.711 | Melhor, mas ainda impreciso |
-| S₂ ~ poly₃(ln X) | 0.898 | Melhora com grau, mas nunca chega a 1.0 |
-
-### Resultado: θ por método
-
-| Método | θ | CV |
-|--------|:---:|:---:|
-| RAW | 1.200 | 1.37 |
-| **LIN(μ·π)** | **0.893** | **0.68** |
-| DEG1(lnX) | 0.628 | 1.12 |
-| DEG2(lnX) | 0.617 | 0.88 |
-| DEG3(lnX) | 0.602 | 0.76 |
-| TWO-PASS | 0.692 | 0.91 |
-| QUAD(pi) | 0.834 | 0.63 |
-| θ_Riemann | 0.503 | ref |
-
-### Análise Teórica
-
-**O detrending linear (μ·π) está CORRETO.** O R²=1.000000 prova isso.
-
-Após subtrair μ·π(X), o resíduo é:
-$$S_{\text{det}}(X) = \sum_{p \leq X} \left(\frac{a_p}{\sqrt{p}} - \mu\right)$$
-
-Sob GRH, este resíduo deveria crescer como:
-$$|S_{\text{det}}(X)| \sim \sqrt{\pi(X)} \sim \sqrt{\frac{X}{\ln X}} = \frac{X^{1/2}}{\sqrt{\ln X}}$$
-
-O M₂ procura α tal que S²/X^{2α} seja constante. Mas:
-$$\frac{S^2}{X^{2\alpha}} \sim \frac{X/\ln X}{X^{2\alpha}} = \frac{X^{1-2\alpha}}{\ln X}$$
-
-Para estabilidade perfeita, precisaríamos X^{1-2α}/ln(X) = const, o que requer:
-- 1 - 2α = 0 (α = 0.5), MAS com fator 1/ln(X) decrescente
-
-Esse fator 1/ln(X) faz o M₂ "ver" um θ efetivo MENOR que 0.5:
-- Sobre [10³, 10⁹]: ln varia de 6.9 a 20.7 (fator 3×)
-- O M₂ interpreta isso como α ≈ 0.39, dando θ ≈ 0.89
-
-**θ_LIN = 0.893 é CONSISTENTE COM GRH!** O "excesso" de 0.39 sobre 0.5 é a correção logarítmica 1/√(ln X), que o método M₂ não distingue de uma potência pura.
-
-### Por que DEG1/2/3(lnX) dão θ mais baixo
-
-Os fits polinomiais em ln(X) têm R² baixo (0.38–0.90). A subtração **imperfeita** do drift introduz artefatos que, por coincidência, se comportam mais próximos de X^{0.5}:
-- O resíduo do fit imperfeito contém: (drift residual) + (flutuações genuínas)
-- O drift residual oscila (positivo/negativo) de maneira que "cancela" parcialmente o fator 1/√(ln X)
-- Resultado: θ mais baixo, mas POR RAZÃO ERRADA
-
-### Conclusão
-
-1. **O detrending linear é o CORRETO** (R²=1.0)
-2. **θ_LIN = 0.893 é GRH-consistente**: |S| ~ √(X/ln X) = X^{0.5}/√(ln X)
-3. **θ_DEG* < 0.893 são ARTEFATOS** de detrending imperfeito
-4. Para confirmar: adaptar o M₂ para incluir fator log, ou medir θ via log-log slope direto
-
-### Próximo passo: M₂ modificado
-
-Em vez de buscar α com S²/X^{2α} = const, buscar α com:
-$$\frac{S^2 \cdot \ln X}{X^{2\alpha}} = \text{const}$$
-
-Se GRH vale: α = 0.5 deve estabilizar com a correção ln(X).
-
-## Arquivos
-- `m2_ec_logdetrend_v2.cpp` — 7 modos de detrending
-
-## legacy/brain/pesquisas/primos_curva_eliptica/resultados/resultados_m2_ec_2026-05-14.md
-
-# M₂ para Curva Elíptica — Resultados
-
-## Resultado
-
-| Medida | θ | CV | Nota |
-|--------|:---:|:---:|------|
-| **θ_Riemann** (ψ-x, ζ(s)) | **0.503** | 0.019 | M₂ estendido, 10⁶–10¹¹ |
-| θ_EC(raw, 50M) | 1.10 | 1.62 | 50.8M primos até 10⁹, sem detrend |
-| **θ_EC(detrended, 50M)** | **0.894** | **0.686** | Detrend com π(X) exato |
-| θ_EC(detrended, 664K) | 0.96 | 0.78 | Run anterior (10M) |
-| θ_EC(S1 raw, 2M) | 0.80 | 1.15 | Primeiro run |
-
-## Interpretação
-
-> [!WARNING]
-> O resultado **θ_EC ≈ 0.80 NÃO contradiz GRH**. É um efeito de escala insuficiente.
-
-### Por que θ_EC > 0.5?
-
-Para a zeta de Riemann: $\psi(X) = X + O(X^{1/2+\varepsilon})$. O "X" é o **termo principal**, e nós medimos θ no **resíduo** $\psi(X) - X$.
-
-Para L(E,s): $\sum_{p \leq X} a_p = C \cdot \text{Li}(X) + O(X^{1/2+\varepsilon})$, onde $C$ depende de $L(E,1)$ e do condutor. O problema é:
-
-1. **$C \neq 0$** para rank 0 (confirmado: L(E,1) ≈ 1.53)
-2. **Li(X) ~ X/ln(X)** cresce como X^{0.99...}
-3. Com apenas X = 2M, o drift $C \cdot \text{Li}(X) \sim X^{1}$ domina o noise $O(X^{0.5})$
-4. O M₂ mede θ ≈ 0.8 = média ponderada entre 1.0 (drift) e 0.5 (noise)
-
-### Comparação com M₂ Riemann
-
-| | M₂ Riemann | M₂ EC |
-|---|---|---|
-| Termo principal | $X$ (exato, subtraído) | $C·\text{Li}(X)$ (desconhecido) |
-| Escala usada | 10⁶–10¹¹ (5 décadas) | 10²–2×10⁶ (4.3 décadas) |
-| θ em 10⁶ | ~0.52 (já convergindo) | ~0.80 (drift domina) |
-| Convergência esperada | 10⁷ | **>10⁸** (precisa subtrair Li) |
-
-### Próximo Passo para Fechar
-
-Para medir θ_EC corretamente, precisamos:
-
-1. **Subtrair o drift**: Estimar $C$ via $L(E,1)$ e computar $\sum a_p - C \cdot \text{Li}(X)$
-2. **Ou escalar V9 para 10⁸ primos**: O noise X^{0.5} = 10⁴ dominaria o drift X^{1}/ln(X) ≈ 5×10⁶ — **ainda insuficiente**
-3. **Melhor abordagem**: Usar a soma $\sum a_p \cdot \log p / p$ (S3), que converge mais rapidamente
-
-## Dados Observados
-
-S_E(X)/X^{0.5} diverge monotonicamente de ~3 a ~-285 em [100, 2M].
-S_E(X)/X^{0.8} oscila entre -2.2 e +1.4 — confirmando θ ≈ 0.8 na escala atual.
-
-## Status
-
-- ✅ `m2_elliptic_grh.cpp` (4s, 148K primos)
-- ✅ `m2_ec_detrended.cpp` (26s, 664K primos)
-- ✅ `m2_ec_fast.cpp` (**37 min, 50.8M primos, Cornacchia + segmented sieve**)
-- 🎯 **θ_EC = 0.894** com detrend exato — redução de 1.10 → 0.89
-- 📊 M₂(α=0.40) estável em 6.3 décadas (0.1–0.8)
-- 📌 Próximo: detrend de 2ª ordem (subtrair Li(X) exato em vez de tendência linear) pode fechar θ→0.5
-
-## legacy/brain/pesquisas/primos_curva_eliptica/resultados/resultados_m2_ec_2026-05-16.md
-
-# C-012: M₂ para L(E,s) — Resultado DEFINITIVO (16/mai/2026)
-> Documento base para o claim C-012.
-
-## Experimento Final: 5.76M primos até 10⁸ em C++ (176s)
-
-### 3 somas testadas lado a lado
-
-| Soma | θ medido | R² | Interpretação |
-|:----:|:--------:|:--:|:-------------:|
-| **S₁ = Σ a_p** | 1.423 | 0.9999 | Cresce ~ X^{3/2}/log X |
-| **ψ_E = Σ a_p·log(p)** | **1.500** | **0.9999** | Cresce ~ X^{3/2} (NÃO oscila!) |
-| **S₃ = Σ a_p/√p** | **0.918** | **0.9999** | Mais próximo de GRH |
-
-### Por que ψ_E = Σ a_p·log(p) NÃO é o análogo correto para curvas CM
-
-Para ζ(s): ψ(x) = Σ Λ(n) = x + O(x^{1/2+ε})
-- O "drift" é x, que é subtraído
-- O resíduo ψ(x)-x oscila como x^{1/2}
-
-Para L(E,s) com CM (y² = x³ + 7):
-- a_p tem média NÃO-ZERO para primos split: E[a_p | p≡1 mod 3] > 0 (bias do Eisenstein)
-- Σ a_p·log(p) ≈ C · ∫₂ˣ √t dt = C · (2/3)X^{3/2} → cresce como X^{3/2}
-- NÃO é analogável a ψ(x)-x porque o "drift" é X^{3/2}, não X
-
-### A soma S₃ = Σ a_p/√p é a mais informativa
-
-A normalização a_p/√p transforma o Hasse bound |a_p| ≤ 2√p em |a_p/√p| ≤ 2.
-Cada termo é O(1), e a soma acumula um random walk de ~π(X) passos:
-- CLT prevê: |S₃| ~ √π(X) ~ √(X/log X) ~ X^{0.5}/√(log X) → θ ≈ 0.5
-- Observado: θ ≈ 0.918 (raw), 0.894 (detrended)
-- O excesso sobre 0.5 vem do **drift secular** de S₃
-
-### O drift secular
-
-Para a curva CM y² = x³ + 7 com rank 0 e L(E,1) ≈ 1.53:
-- A soma Σ a_p/p^s para Re(s) > 1 converge para -L'(E,s)/L(E,s)
-- Para s → 1: o polo simples de -L'/L dá um drift logarítmico
-- **drift(X) ≈ C · log(X)** onde C depende de L(E,1) e do condutor
-
-O detrending linear (m2_ec_fast.cpp) subtraiu μ·π(X) onde μ = drift médio,
-reduzindo θ de 1.10 → 0.894. Mas o drift correto é **logarítmico**, não linear.
-
-### Conclusão
-
-| Método | θ raw | θ detrended | Detrend usado |
-|--------|:-----:|:-----------:|:-------------:|
-| m2_ec_fast (Σa_p/√p, 50.8M) | 1.10 | **0.894** | Linear (μ·π) |
-| m2_ec_psiE (Σa_p·logp, 5.7M) | 1.50 | N/A | Nenhum |
-
-**Veredicto**: O melhor resultado é **θ_detrended = 0.894** do m2_ec_fast.cpp.
-Para fechar θ → 0.5, é necessário:
-1. Detrending de 2ª ordem: subtrair C·log(X) em vez de μ·π(X)
-2. Escalar para 10¹⁰+ primos (mais décadas para convergência)
-3. Calcular C analiticamente via L(E,1) e condutor N_E
-
-### Estado: ⚠️ PARCIAL COM DIAGNÓSTICO COMPLETO
-
-A oportunidade 2 está MAPEADA com precisão cirúrgica:
-- A soma Σ a_p/√p é a correta (não Σ a_p·log p)
-- O drift é logarítmico (não linear)
-- θ_raw = 0.918, θ_linear = 0.894 → θ_log previsto ≈ 0.5-0.6
-- Para confirmar GRH: escala 10¹⁰ + detrend logarítmico
-
-## Arquivos Técnicos
-- [[m2_ec_fast.cpp]] — resultado de referência (50.8M primos, θ=0.894)
-- [[m2_ec_psiE.cpp]] — experimento com Σa_p·logp (mostra θ=1.5)
-- [[m2_ec_detrended.cpp]] — versão com detrend linear
-- [[hecke_ap.js]] — fórmula algébrica 4p = L² + 27M² (Motor V9)
 
 ## research/MANIFESTO.md
 
@@ -1163,14 +885,31 @@ Cadeia linear:
 executando | resultado_entregue | em_revisao | em_conformidade | concluida | falhou |
 cancelada`
 
-Fora da cadeia linear, como saída lateral de qualquer estado de trabalho: `bloqueada`.
+Fora da cadeia linear, como saídas laterais de estados de trabalho: `bloqueada` e
+`devolvida`.
 
 - `em_revisao` é o parecer de **mérito**, do `revisor-critico`. Vai direto a `falhou` quando
   o mérito é reprovado: não há por que conferir o rito de uma entrega cuja conclusão não se
   sustenta.
 - `em_conformidade` é o parecer de mérito **fechado**, esperando o atestado de **rito**. É o
   estado que materializa a independência dos dois eixos, e é onde o terceiro ator entra:
-  quem deu o parecer não atesta a conformidade.
+  quem deu o parecer não atesta a conformidade. **Dar o parecer são os dois degraus:** abrir
+  `em_revisao` começa, e fechar `em_revisao → em_conformidade` afirma que o mérito está
+  julgado — os dois atos excluem do rito, mesmo quando são de atores diferentes (`OP-219`,
+  medido em `T-069`).
+- `devolvida` é a entrega que o `revisor-integrador` recusou por **defeito formal**: o núcleo
+  está intacto, e o que falta é conserto de forma. Sai só de `em_conformidade`, e entrar exige
+  motivo — é a única coisa escrita que nomeia **qual** defeito fez a entrega voltar. Sair é
+  para `reivindicada` (o conserto, que é trabalho de **executor** e não de revisor),
+  `bloqueada` ou `cancelada`. Reentregar depois do conserto compara o digest da `outbox/`
+  gravado no evento da devolução e **recusa se nada mudou**: a devolução se desfaz por
+  conserto, nunca por transição.
+
+  Até `T-070` a devolução apontava para `resultado_entregue`, e isso punha a tarefa, no
+  instante seguinte, no estado que o despertar serve ao `revisor-critico` — a fila reoferecia
+  **julgamento** de uma entrega que ninguém tinha consertado. Medido em `T-040`, `T-045`,
+  `T-050`, `T-056` e `T-062`: cinco tarefas paradas com o conserto sem dono (`OP-111`,
+  `OP-155`, `OP-169`).
 - `bloqueada` é a tarefa que bateu num limite real — corpus acima do teto, entrada
   inexistente, autoridade que o papel não tem. Sai da fila de execução e passa a esperar
   quem pode decompô-la. Entrar exige `--oportunidade OP-NNN`: sem ela a medição morre dentro
@@ -1643,7 +1382,10 @@ prioridade ausente vale o padrão, nem na frente nem no fim.
 Fluxo normal:
 
 `criada → contexto_pendente → montando_contexto → contexto_pronto → reivindicada →
-executando → resultado_entregue → em_revisao → concluida|falhou|cancelada`
+executando → resultado_entregue → em_revisao → em_conformidade → concluida|falhou|cancelada`
+
+Duas saídas laterais, fora da cadeia: `bloqueada` (limite real, exige `--oportunidade`) e
+`devolvida` (defeito formal, só de `em_conformidade`, volta à execução por `reivindicada`).
 
 De qualquer estado não terminal, `cancelada` é permitido. Estados terminais não
 admitem transição. Toda transição é causada por `operacao.evento`; `tarefa.md` é uma
@@ -1656,7 +1398,9 @@ projeção e nunca a autoridade da sequência.
 - `executando`: exige o token da lease reivindicada.
 - `resultado_entregue`: exige o mesmo token e todos os outputs da allowlist; então
   libera a lease.
-- `em_revisao`: exige entrega fechada; executor não pode alterá-la.
+- `devolvida`: exige motivo nomeando o defeito formal, e grava o digest da `outbox/`.
+- `em_revisao`: exige entrega fechada; executor não pode alterá-la, e quem devolveu por
+  defeito formal não pode julgá-la.
 - `concluida`: exige decisão idempotente do revisor-integrador.
 - `falhou`: exige classe, motivo e evidência operacional; não refuta hipótese.
 
@@ -1758,6 +1502,16 @@ executando → resultado_entregue → em_revisao → em_conformidade → conclui
 
 `em_revisao` também vai direto a `falhou`: mérito reprovado encerra na hora, e não há por que
 conferir o rito de uma entrega cuja conclusão não se sustenta.
+
+**Desvio de defeito formal** (`return_for_formal_fix` do `revisor-integrador`): o núcleo da
+entrega está intacto e falta conserto de forma. A rota é
+
+`em_conformidade → devolvida → reivindicada → executando → resultado_entregue → em_revisao …`
+
+e o ponto dela é que `devolvida` é servida ao **executor**: consertar defeito formal é
+trabalho de quem entrega, não de quem julga. A reentrega compara o digest da `outbox/`
+gravado no evento da devolução e recusa se nenhum byte mudou — a devolução se desfaz por
+conserto, nunca por transição.
 
 **Quatro atores distintos, e cada exclusão tem razão própria.** Quem montou o contexto não
 executa dentro dele — escolher as próprias fontes e depois medir nelas é escolher a prova
@@ -2006,7 +1760,7 @@ tipo_documento: governanca.papel
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 criado_em: 2026-08-04
-atualizado_em: 2026-08-14
+atualizado_em: 2026-08-20
 ---
 
 # Papeis da Nova Arquitetura
@@ -2164,7 +1918,7 @@ Artefatos classificados na `outbox/` e entrega ao `revisor-integrador`.
 
 - integrar, promover ou anexar transicao canonica;
 - reescrever a entrega ou propor a tese substituta;
-- revisar entrega que produziu ou bundle que montou;
+- revisar entrega que produziu (ter montado o bundle nao impede: ver secao 9);
 - exigir experimento novo como condicao de parecer;
 - reinterpretar criterio depois de ver o resultado.
 
@@ -2200,7 +1954,7 @@ Decisao revisada + evento canonico unico.
 ## 8. Dono
 
 Guilherme conserva autoria e as decisoes reservadas pelas normas superiores: originalidade
-final, publicacao, alteracao de governanca protegida, escrita em `obsidian/` e veto — a
+final, publicacao, alteracao de governanca protegida, escrita em `legacy/` e veto — a
 qualquer momento, sem justificar. O destino das oportunidades da fila e decisao do
 `planejador` (`DEC-004`); o dono pode reverter, e nada espera por ele. Promocao e
 retratacao passam pela barra de `AGENTS.md` §2.5, que vale inclusive para ele.
@@ -2220,8 +1974,11 @@ retratacao passam pela barra de `AGENTS.md` §2.5, que vale inclusive para ele.
 
 Nenhum papel pula uma etapa por conveniencia.
 
-Um mesmo agente nunca ocupa dois papeis na **mesma** tarefa. Em tarefas diferentes, pode.
-A separacao que importa e por entrega, nao por identidade.
+Um mesmo agente nunca ocupa na mesma tarefa dois papeis que o codigo exclua — e a lista
+exata deles esta logo abaixo, em "As exclusoes que o codigo impoe". Montar contexto nao e
+julgar entrega: montador x critico e montador x integrador ficam de fora dessa lista por
+decisao declarada, registrada tres paragrafos adiante. Em tarefas diferentes, qualquer
+combinacao pode. A separacao que importa e por entrega, nao por identidade.
 
 **Os tres primeiros nao entram na cadeia de julgamento, e por isso nao aparecem depois.**
 Curador, diretor e planejador decidem **o que perseguir**; nenhum deles julga, classifica ou
@@ -2534,7 +2291,7 @@ front matter — um só vocabulário, três portadores.
 
 ## 5. Fronteira de aplicação
 
-Vale para `research/`. Arquivo legado sob `obsidian/` recebe cabeçalho **apenas** quando
+Vale para `research/`. Arquivo legado sob `legacy/` recebe cabeçalho **apenas** quando
 migrado, pelo protocolo de migração — reescrever cabeçalho de artefato histórico apagaria
 a proveniência que a migração existe para preservar.
 
@@ -2651,7 +2408,7 @@ Duas respostas negativas bastam para recusar.
 - **criar tarefa sem critério de morte.** É a regra que impede o sistema de rodar para sempre
   sem concluir — a falha exata do loop legado;
 - **criar acima do teto da fila.** Fila que só cresce é indistinguível de sistema quebrado;
-- **escrever em `obsidian/`**;
+- **escrever em `legacy/`**;
 - **executar a tarefa que você criou.** Criar e executar são atores distintos, e o fluxo
   confere;
 - **recusar em silêncio.** Recusa exige motivo escrito. Item parado sem decisão trava a fila,
@@ -2778,7 +2535,7 @@ ele, e traçar o plano é trabalho do diretor, não seu.
 - **dirige o lab que abriu** — traçar plano é do diretor, e são atores distintos;
 - **executa, promove, classifica ou conclui**;
 - **abre lab sem critério de encerramento**;
-- **escreve em `obsidian/`**.
+- **escreve em `legacy/`**.
 
 ## 6. Limite
 
@@ -2882,7 +2639,7 @@ próximo diretor de recomeçar do zero.
   oportunidade;
 - **repete técnica listada em "técnicas descartadas"** sem dizer, por escrito, o que mudou
   desde a falha anterior;
-- **escreve em `obsidian/`**.
+- **escreve em `legacy/`**.
 
 ## 6. Suas saídas
 
@@ -2907,7 +2664,7 @@ tipo_documento: governanca.papel
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 criado_em: 2026-08-10
-atualizado_em: 2026-08-18
+atualizado_em: 2026-08-20
 ---
 
 # Papel: revisor-critico
@@ -3049,7 +2806,7 @@ rejeita (`falhou`) com motivo escrito — escalar ao dono deixou de ser saída (
 
 ## 9. Saída
 
-`avaliacao.revisao_critica` na `outbox/`, com: `## Contrato e execução` (o que foi
+`avaliacao.revisao_critica` em `research/revisoes/`, com: `## Contrato e execução` (o que foi
 prometido × o que foi medido, e a lacuna), `## Achados` (severidade e **menor conserto**
 por item), `## Explicação rival`, `## O que não caiu`, `## Oportunidades`.
 
@@ -3060,10 +2817,23 @@ invalida tudo, em parte, ou nada.
 
 - integrar, promover ou anexar transição canônica;
 - reescrever a entrega ou propor a tese substituta — quem propõe deixou de ser crítico;
-- revisar entrega que produziu ou bundle que montou;
+- revisar entrega que produziu;
 - exigir experimento novo como condição de parecer: isso vira oportunidade, não bloqueio;
 - transformar discordância de gosto em achado bloqueante;
 - reinterpretar critério depois de ver o resultado.
+
+**Ter montado o bundle não te impede de criticar, e isso é decisão declarada, não lacuna.**
+Até 2026-08-20 esta lista dizia *"entrega que produziu ou bundle que montou"*, sem
+qualificação e sozinha: `PAPEIS.md` §9 e `protocolos/ciclo-tarefa.md` registram, com a razão
+escrita, que montador × crítico e montador × integrador **não** são exigidas — exigi-las num
+quadro pequeno de atores deixa tarefa sem ninguém que possa movê-la —, `DESPERTAR.md` §1 diz
+o mesmo desde `OP-072`, e `exigirSeparacao` (`research/ferramentas/tarefas.js`) nunca as
+implementou. O que continua barrado **sem exceção** é julgar o mérito do que você mesmo
+entregou; essa o código impõe, e é a que protege o parecer.
+
+Custou duas rodadas medidas antes de ser escrito, e nas duas o agente leu esta lista, concluiu
+que não tinha autoridade e devolveu a rodada sem trabalho: `T-042` (origem de `OP-125`) e
+`T-045` em 2026-08-20, esta com a tarefa já executada e esperando só o parecer.
 
 ## 11. Segundo alvo: o fluxo
 
@@ -3386,7 +3156,7 @@ recuperar o que se perdeu.
 
 | Entidade | Origem atual | Destino | Fase | Origem legada | Hash legado | Atualizado em |
 |---|---|---|---|---|---|---|
-| SRC-BRAIN-REGISTRY | obsidian | | legado | legacy/brain/REGISTRY.md | 6b62cde389b477e9d6bc0cd569b258fadef887d410c8e74287f275d179606003 | 2026-08-04T00:00:00-03:00 |
+| SRC-BRAIN-REGISTRY | obsidian | | legado | legacy/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-04T00:00:00-03:00 |
 | SRC-BRAIN-STATE | obsidian | | legado | legacy/brain/.research/STATE.md | 1abcb23d25b020939d75ddcf6ea497a8451f168bea10069d5873b6b5168127ab | 2026-08-04T00:00:00-03:00 |
 | SRC-BRAIN-RETRACTIONS | obsidian | | legado | legacy/brain/.research/RETRACTIONS.md | 662e222bdca8dd60c6e7493c003e7a18c0b2a4b24e7710212c0568f8ecda902d | 2026-08-04T00:00:00-03:00 |
 | SRC-BRAIN-ROADMAP | obsidian | | legado | legacy/brain/ROADMAP.md | bd7f1a0a6b8a38e0fd5e0fa797930a054febcb3cfee695a7c3edd0987cb8aa52 | 2026-08-04T00:00:00-03:00 |
@@ -3430,89 +3200,89 @@ recuperar o que se perdeu.
 | MER-P-003 | obsidian | research/linhagens/mer/MER-P-003.md | validada | legacy/labs/mertens_oscilacao_segunda_ordem/pesquisa/propostas/P-003-erro-de-contagem-carrega-a-oscilacao.md | 9b123c3c1537fdd76eb8a3597cdb8abbb2f4c3590f735b0a45c80e6e144ea81b | 2026-08-10T00:00:00-03:00 |
 | MER-P-004 | obsidian | research/linhagens/mer/MER-P-004.md | validada | legacy/labs/mertens_oscilacao_segunda_ordem/pesquisa/propostas/P-004-erro-de-contagem-aninhado.md | 196f8c94b070f4748ba209ec9640070b2c040d5da47b552ea010635c14b90500 | 2026-08-10T00:00:00-03:00 |
 | MER-VEREDITO-P-004-2026-07-26T01-12-03-054Z | obsidian | research/linhagens/mer/MER-veredito-p-004-2026-07-26t01-12-03-054z.md | validada | legacy/labs/mertens_oscilacao_segunda_ordem/pesquisa/vereditos/veredito-P-004-2026-07-26T01-12-03-054Z.md | 1db2b43f0688eab7bb3213a9549bca3cd6e042d3146704f24064cd160678f562 | 2026-08-10T00:00:00-03:00 |
-| C-106 | obsidian | research/evidencias/brain/C-106/evidencia.md | preparada | legacy/brain/REGISTRY.md | 6b62cde389b477e9d6bc0cd569b258fadef887d410c8e74287f275d179606003 | 2026-08-11T02:37:16.612Z |
-| C-001 | obsidian | research/evidencias/brain/C-001/evidencia.md | preparada | legacy/brain/REGISTRY.md | 6b62cde389b477e9d6bc0cd569b258fadef887d410c8e74287f275d179606003 | 2026-08-11T02:37:53.032Z |
-| C-002 | obsidian | research/evidencias/brain/C-002/evidencia.md | preparada | legacy/brain/REGISTRY.md | 6b62cde389b477e9d6bc0cd569b258fadef887d410c8e74287f275d179606003 | 2026-08-11T02:37:53.167Z |
-| C-003 | obsidian | research/evidencias/brain/C-003/evidencia.md | preparada | legacy/brain/REGISTRY.md | 6b62cde389b477e9d6bc0cd569b258fadef887d410c8e74287f275d179606003 | 2026-08-11T02:37:53.314Z |
-| C-004 | obsidian | research/evidencias/brain/C-004/evidencia.md | preparada | legacy/brain/REGISTRY.md | 6b62cde389b477e9d6bc0cd569b258fadef887d410c8e74287f275d179606003 | 2026-08-11T02:37:53.459Z |
-| C-010 | obsidian | research/evidencias/brain/C-010/evidencia.md | preparada | legacy/brain/REGISTRY.md | 6b62cde389b477e9d6bc0cd569b258fadef887d410c8e74287f275d179606003 | 2026-08-11T02:37:53.567Z |
-| C-011 | obsidian | research/evidencias/brain/C-011/evidencia.md | preparada | legacy/brain/REGISTRY.md | 6b62cde389b477e9d6bc0cd569b258fadef887d410c8e74287f275d179606003 | 2026-08-11T02:37:53.711Z |
-| C-014 | obsidian | research/evidencias/brain/C-014/evidencia.md | preparada | legacy/brain/REGISTRY.md | 6b62cde389b477e9d6bc0cd569b258fadef887d410c8e74287f275d179606003 | 2026-08-11T02:37:53.872Z |
-| C-015 | obsidian | research/evidencias/brain/C-015/evidencia.md | preparada | legacy/brain/REGISTRY.md | 6b62cde389b477e9d6bc0cd569b258fadef887d410c8e74287f275d179606003 | 2026-08-11T02:37:54.000Z |
-| C-016 | obsidian | research/evidencias/brain/C-016/evidencia.md | preparada | legacy/brain/REGISTRY.md | 6b62cde389b477e9d6bc0cd569b258fadef887d410c8e74287f275d179606003 | 2026-08-11T02:37:54.143Z |
-| C-017 | obsidian | research/evidencias/brain/C-017/evidencia.md | preparada | legacy/brain/REGISTRY.md | 6b62cde389b477e9d6bc0cd569b258fadef887d410c8e74287f275d179606003 | 2026-08-11T02:37:54.297Z |
-| C-018 | obsidian | research/evidencias/brain/C-018/evidencia.md | preparada | legacy/brain/REGISTRY.md | 6b62cde389b477e9d6bc0cd569b258fadef887d410c8e74287f275d179606003 | 2026-08-11T02:37:54.454Z |
-| C-019 | obsidian | research/evidencias/brain/C-019/evidencia.md | preparada | legacy/brain/REGISTRY.md | 6b62cde389b477e9d6bc0cd569b258fadef887d410c8e74287f275d179606003 | 2026-08-11T02:37:54.606Z |
-| C-107 | obsidian | research/evidencias/brain/C-107/evidencia.md | preparada | legacy/brain/REGISTRY.md | 6b62cde389b477e9d6bc0cd569b258fadef887d410c8e74287f275d179606003 | 2026-08-11T02:37:54.753Z |
-| C-108 | obsidian | research/evidencias/brain/C-108/evidencia.md | preparada | legacy/brain/REGISTRY.md | 6b62cde389b477e9d6bc0cd569b258fadef887d410c8e74287f275d179606003 | 2026-08-11T02:37:54.861Z |
-| C-021 | obsidian | research/evidencias/brain/C-021/evidencia.md | preparada | legacy/brain/REGISTRY.md | 6b62cde389b477e9d6bc0cd569b258fadef887d410c8e74287f275d179606003 | 2026-08-11T02:37:54.969Z |
-| C-074 | obsidian | research/evidencias/brain/C-074/evidencia.md | preparada | legacy/brain/REGISTRY.md | 6b62cde389b477e9d6bc0cd569b258fadef887d410c8e74287f275d179606003 | 2026-08-11T02:37:55.107Z |
-| C-075 | obsidian | research/evidencias/brain/C-075/evidencia.md | preparada | legacy/brain/REGISTRY.md | 6b62cde389b477e9d6bc0cd569b258fadef887d410c8e74287f275d179606003 | 2026-08-11T02:37:55.247Z |
-| C-076 | obsidian | research/evidencias/brain/C-076/evidencia.md | preparada | legacy/brain/REGISTRY.md | 6b62cde389b477e9d6bc0cd569b258fadef887d410c8e74287f275d179606003 | 2026-08-11T02:37:55.369Z |
-| C-077 | obsidian | research/evidencias/brain/C-077/evidencia.md | preparada | legacy/brain/REGISTRY.md | 6b62cde389b477e9d6bc0cd569b258fadef887d410c8e74287f275d179606003 | 2026-08-11T02:37:55.512Z |
-| C-078 | obsidian | research/evidencias/brain/C-078/evidencia.md | preparada | legacy/brain/REGISTRY.md | 6b62cde389b477e9d6bc0cd569b258fadef887d410c8e74287f275d179606003 | 2026-08-11T02:37:55.650Z |
-| C-079 | obsidian | research/evidencias/brain/C-079/evidencia.md | preparada | legacy/brain/REGISTRY.md | 6b62cde389b477e9d6bc0cd569b258fadef887d410c8e74287f275d179606003 | 2026-08-11T02:37:55.796Z |
-| C-080 | obsidian | research/evidencias/brain/C-080/evidencia.md | preparada | legacy/brain/REGISTRY.md | 6b62cde389b477e9d6bc0cd569b258fadef887d410c8e74287f275d179606003 | 2026-08-11T02:37:55.914Z |
-| C-081 | obsidian | research/evidencias/brain/C-081/evidencia.md | preparada | legacy/brain/REGISTRY.md | 6b62cde389b477e9d6bc0cd569b258fadef887d410c8e74287f275d179606003 | 2026-08-11T03:11:21.361Z |
-| C-082 | obsidian | research/evidencias/brain/C-082/evidencia.md | preparada | legacy/brain/REGISTRY.md | 6b62cde389b477e9d6bc0cd569b258fadef887d410c8e74287f275d179606003 | 2026-08-11T03:11:21.517Z |
-| C-084 | obsidian | research/evidencias/brain/C-084/evidencia.md | preparada | legacy/brain/REGISTRY.md | 6b62cde389b477e9d6bc0cd569b258fadef887d410c8e74287f275d179606003 | 2026-08-11T03:11:21.660Z |
-| C-085 | obsidian | research/evidencias/brain/C-085/evidencia.md | preparada | legacy/brain/REGISTRY.md | 6b62cde389b477e9d6bc0cd569b258fadef887d410c8e74287f275d179606003 | 2026-08-11T03:11:21.873Z |
-| C-086 | obsidian | research/evidencias/brain/C-086/evidencia.md | preparada | legacy/brain/REGISTRY.md | 6b62cde389b477e9d6bc0cd569b258fadef887d410c8e74287f275d179606003 | 2026-08-11T03:11:22.009Z |
-| C-087 | obsidian | research/evidencias/brain/C-087/evidencia.md | preparada | legacy/brain/REGISTRY.md | 6b62cde389b477e9d6bc0cd569b258fadef887d410c8e74287f275d179606003 | 2026-08-11T03:11:22.138Z |
-| C-088 | obsidian | research/evidencias/brain/C-088/evidencia.md | preparada | legacy/brain/REGISTRY.md | 6b62cde389b477e9d6bc0cd569b258fadef887d410c8e74287f275d179606003 | 2026-08-11T03:11:22.261Z |
-| C-089 | obsidian | research/evidencias/brain/C-089/evidencia.md | preparada | legacy/brain/REGISTRY.md | 6b62cde389b477e9d6bc0cd569b258fadef887d410c8e74287f275d179606003 | 2026-08-11T03:11:22.357Z |
-| C-095 | obsidian | research/evidencias/brain/C-095/evidencia.md | preparada | legacy/brain/REGISTRY.md | 6b62cde389b477e9d6bc0cd569b258fadef887d410c8e74287f275d179606003 | 2026-08-11T03:11:22.475Z |
-| C-096 | obsidian | research/evidencias/brain/C-096/evidencia.md | preparada | legacy/brain/REGISTRY.md | 6b62cde389b477e9d6bc0cd569b258fadef887d410c8e74287f275d179606003 | 2026-08-11T03:11:22.588Z |
-| C-097 | obsidian | research/evidencias/brain/C-097/evidencia.md | preparada | legacy/brain/REGISTRY.md | 6b62cde389b477e9d6bc0cd569b258fadef887d410c8e74287f275d179606003 | 2026-08-11T03:11:22.706Z |
-| C-098 | obsidian | research/evidencias/brain/C-098/evidencia.md | preparada | legacy/brain/REGISTRY.md | 6b62cde389b477e9d6bc0cd569b258fadef887d410c8e74287f275d179606003 | 2026-08-11T03:11:22.833Z |
-| C-099 | obsidian | research/evidencias/brain/C-099/evidencia.md | preparada | legacy/brain/REGISTRY.md | 6b62cde389b477e9d6bc0cd569b258fadef887d410c8e74287f275d179606003 | 2026-08-11T03:11:22.958Z |
-| C-030 | obsidian | research/evidencias/brain/C-030/evidencia.md | preparada | legacy/brain/REGISTRY.md | 6b62cde389b477e9d6bc0cd569b258fadef887d410c8e74287f275d179606003 | 2026-08-11T03:11:23.062Z |
-| C-031 | obsidian | research/evidencias/brain/C-031/evidencia.md | preparada | legacy/brain/REGISTRY.md | 6b62cde389b477e9d6bc0cd569b258fadef887d410c8e74287f275d179606003 | 2026-08-11T03:11:23.178Z |
-| C-032 | obsidian | research/evidencias/brain/C-032/evidencia.md | preparada | legacy/brain/REGISTRY.md | 6b62cde389b477e9d6bc0cd569b258fadef887d410c8e74287f275d179606003 | 2026-08-11T03:11:23.311Z |
-| C-033 | obsidian | research/evidencias/brain/C-033/evidencia.md | preparada | legacy/brain/REGISTRY.md | 6b62cde389b477e9d6bc0cd569b258fadef887d410c8e74287f275d179606003 | 2026-08-11T03:11:23.473Z |
-| C-034 | obsidian | research/evidencias/brain/C-034/evidencia.md | preparada | legacy/brain/REGISTRY.md | 6b62cde389b477e9d6bc0cd569b258fadef887d410c8e74287f275d179606003 | 2026-08-11T03:11:23.628Z |
-| C-109 | obsidian | research/evidencias/brain/C-109/evidencia.md | preparada | legacy/brain/REGISTRY.md | 6b62cde389b477e9d6bc0cd569b258fadef887d410c8e74287f275d179606003 | 2026-08-11T03:11:23.767Z |
-| C-110 | obsidian | research/evidencias/brain/C-110/evidencia.md | preparada | legacy/brain/REGISTRY.md | 6b62cde389b477e9d6bc0cd569b258fadef887d410c8e74287f275d179606003 | 2026-08-11T03:11:23.906Z |
-| C-111 | obsidian | research/evidencias/brain/C-111/evidencia.md | preparada | legacy/brain/REGISTRY.md | 6b62cde389b477e9d6bc0cd569b258fadef887d410c8e74287f275d179606003 | 2026-08-11T03:11:24.051Z |
-| C-040 | obsidian | research/evidencias/brain/C-040/evidencia.md | preparada | legacy/brain/REGISTRY.md | 6b62cde389b477e9d6bc0cd569b258fadef887d410c8e74287f275d179606003 | 2026-08-11T03:11:24.188Z |
-| C-041 | obsidian | research/evidencias/brain/C-041/evidencia.md | preparada | legacy/brain/REGISTRY.md | 6b62cde389b477e9d6bc0cd569b258fadef887d410c8e74287f275d179606003 | 2026-08-11T03:11:24.317Z |
-| C-042 | obsidian | research/evidencias/brain/C-042/evidencia.md | preparada | legacy/brain/REGISTRY.md | 6b62cde389b477e9d6bc0cd569b258fadef887d410c8e74287f275d179606003 | 2026-08-11T03:11:24.430Z |
-| C-045 | obsidian | research/evidencias/brain/C-045/evidencia.md | preparada | legacy/brain/REGISTRY.md | 6b62cde389b477e9d6bc0cd569b258fadef887d410c8e74287f275d179606003 | 2026-08-11T14:41:49.160Z |
-| C-046 | obsidian | research/evidencias/brain/C-046/evidencia.md | preparada | legacy/brain/REGISTRY.md | 6b62cde389b477e9d6bc0cd569b258fadef887d410c8e74287f275d179606003 | 2026-08-11T14:41:49.407Z |
-| C-050 | obsidian | research/evidencias/brain/C-050/evidencia.md | preparada | legacy/brain/REGISTRY.md | 6b62cde389b477e9d6bc0cd569b258fadef887d410c8e74287f275d179606003 | 2026-08-11T14:41:49.592Z |
-| C-051 | obsidian | research/evidencias/brain/C-051/evidencia.md | preparada | legacy/brain/REGISTRY.md | 6b62cde389b477e9d6bc0cd569b258fadef887d410c8e74287f275d179606003 | 2026-08-11T14:41:49.768Z |
-| C-060 | obsidian | research/evidencias/brain/C-060/evidencia.md | preparada | legacy/brain/REGISTRY.md | 6b62cde389b477e9d6bc0cd569b258fadef887d410c8e74287f275d179606003 | 2026-08-11T14:41:49.892Z |
-| C-061 | obsidian | research/evidencias/brain/C-061/evidencia.md | preparada | legacy/brain/REGISTRY.md | 6b62cde389b477e9d6bc0cd569b258fadef887d410c8e74287f275d179606003 | 2026-08-11T14:41:50.041Z |
-| C-062 | obsidian | research/evidencias/brain/C-062/evidencia.md | preparada | legacy/brain/REGISTRY.md | 6b62cde389b477e9d6bc0cd569b258fadef887d410c8e74287f275d179606003 | 2026-08-11T14:41:50.174Z |
-| C-063 | obsidian | research/evidencias/brain/C-063/evidencia.md | preparada | legacy/brain/REGISTRY.md | 6b62cde389b477e9d6bc0cd569b258fadef887d410c8e74287f275d179606003 | 2026-08-11T14:41:50.310Z |
-| C-064 | obsidian | research/evidencias/brain/C-064/evidencia.md | preparada | legacy/brain/REGISTRY.md | 6b62cde389b477e9d6bc0cd569b258fadef887d410c8e74287f275d179606003 | 2026-08-11T14:41:50.450Z |
-| C-065 | obsidian | research/evidencias/brain/C-065/evidencia.md | preparada | legacy/brain/REGISTRY.md | 6b62cde389b477e9d6bc0cd569b258fadef887d410c8e74287f275d179606003 | 2026-08-11T14:41:50.590Z |
-| C-066 | obsidian | research/evidencias/brain/C-066/evidencia.md | preparada | legacy/brain/REGISTRY.md | 6b62cde389b477e9d6bc0cd569b258fadef887d410c8e74287f275d179606003 | 2026-08-11T14:41:50.737Z |
-| C-067 | obsidian | research/evidencias/brain/C-067/evidencia.md | preparada | legacy/brain/REGISTRY.md | 6b62cde389b477e9d6bc0cd569b258fadef887d410c8e74287f275d179606003 | 2026-08-11T14:41:50.879Z |
-| C-068 | obsidian | research/evidencias/brain/C-068/evidencia.md | preparada | legacy/brain/REGISTRY.md | 6b62cde389b477e9d6bc0cd569b258fadef887d410c8e74287f275d179606003 | 2026-08-11T14:41:51.025Z |
-| C-069 | obsidian | research/evidencias/brain/C-069/evidencia.md | preparada | legacy/brain/REGISTRY.md | 6b62cde389b477e9d6bc0cd569b258fadef887d410c8e74287f275d179606003 | 2026-08-11T14:41:51.163Z |
-| C-070 | obsidian | research/evidencias/brain/C-070/evidencia.md | preparada | legacy/brain/REGISTRY.md | 6b62cde389b477e9d6bc0cd569b258fadef887d410c8e74287f275d179606003 | 2026-08-11T14:41:51.328Z |
-| C-071 | obsidian | research/evidencias/brain/C-071/evidencia.md | preparada | legacy/brain/REGISTRY.md | 6b62cde389b477e9d6bc0cd569b258fadef887d410c8e74287f275d179606003 | 2026-08-11T14:41:51.457Z |
-| C-072 | obsidian | research/evidencias/brain/C-072/evidencia.md | preparada | legacy/brain/REGISTRY.md | 6b62cde389b477e9d6bc0cd569b258fadef887d410c8e74287f275d179606003 | 2026-08-11T14:41:51.597Z |
-| C-073 | obsidian | research/evidencias/brain/C-073/evidencia.md | preparada | legacy/brain/REGISTRY.md | 6b62cde389b477e9d6bc0cd569b258fadef887d410c8e74287f275d179606003 | 2026-08-11T14:41:51.742Z |
-| C-090 | obsidian | research/evidencias/brain/C-090/evidencia.md | preparada | legacy/brain/REGISTRY.md | 6b62cde389b477e9d6bc0cd569b258fadef887d410c8e74287f275d179606003 | 2026-08-11T14:41:51.897Z |
-| C-091 | obsidian | research/evidencias/brain/C-091/evidencia.md | preparada | legacy/brain/REGISTRY.md | 6b62cde389b477e9d6bc0cd569b258fadef887d410c8e74287f275d179606003 | 2026-08-11T14:41:52.042Z |
-| C-100 | obsidian | research/evidencias/brain/C-100/evidencia.md | preparada | legacy/brain/REGISTRY.md | 6b62cde389b477e9d6bc0cd569b258fadef887d410c8e74287f275d179606003 | 2026-08-11T14:41:52.187Z |
-| C-101 | obsidian | research/evidencias/brain/C-101/evidencia.md | preparada | legacy/brain/REGISTRY.md | 6b62cde389b477e9d6bc0cd569b258fadef887d410c8e74287f275d179606003 | 2026-08-11T14:41:52.331Z |
-| C-105 | obsidian | research/evidencias/brain/C-105/evidencia.md | preparada | legacy/brain/REGISTRY.md | 6b62cde389b477e9d6bc0cd569b258fadef887d410c8e74287f275d179606003 | 2026-08-11T14:41:52.476Z |
-| R-01 | obsidian | research/evidencias/brain/R-01/retratacao.md | preparada | legacy/brain/REGISTRY.md | 6b62cde389b477e9d6bc0cd569b258fadef887d410c8e74287f275d179606003 | 2026-08-11T22:05:24.112Z |
-| R-02 | obsidian | research/evidencias/brain/R-02/retratacao.md | preparada | legacy/brain/REGISTRY.md | 6b62cde389b477e9d6bc0cd569b258fadef887d410c8e74287f275d179606003 | 2026-08-11T22:05:24.241Z |
-| R-03 | obsidian | research/evidencias/brain/R-03/retratacao.md | preparada | legacy/brain/REGISTRY.md | 6b62cde389b477e9d6bc0cd569b258fadef887d410c8e74287f275d179606003 | 2026-08-11T22:05:24.382Z |
-| R-04 | obsidian | research/evidencias/brain/R-04/retratacao.md | preparada | legacy/brain/REGISTRY.md | 6b62cde389b477e9d6bc0cd569b258fadef887d410c8e74287f275d179606003 | 2026-08-11T22:05:24.544Z |
-| R-05 | obsidian | research/evidencias/brain/R-05/retratacao.md | preparada | legacy/brain/REGISTRY.md | 6b62cde389b477e9d6bc0cd569b258fadef887d410c8e74287f275d179606003 | 2026-08-11T22:05:24.689Z |
-| R-06 | obsidian | research/evidencias/brain/R-06/retratacao.md | preparada | legacy/brain/REGISTRY.md | 6b62cde389b477e9d6bc0cd569b258fadef887d410c8e74287f275d179606003 | 2026-08-11T22:05:24.818Z |
-| R-07 | obsidian | research/evidencias/brain/R-07/retratacao.md | preparada | legacy/brain/REGISTRY.md | 6b62cde389b477e9d6bc0cd569b258fadef887d410c8e74287f275d179606003 | 2026-08-11T22:05:24.965Z |
-| R-11 | obsidian | research/evidencias/brain/R-11/retratacao.md | preparada | legacy/brain/REGISTRY.md | 6b62cde389b477e9d6bc0cd569b258fadef887d410c8e74287f275d179606003 | 2026-08-11T22:05:25.115Z |
-| R-08 | obsidian | research/evidencias/brain/R-08/retratacao.md | preparada | legacy/brain/REGISTRY.md | 6b62cde389b477e9d6bc0cd569b258fadef887d410c8e74287f275d179606003 | 2026-08-11T22:05:25.254Z |
-| R-09 | obsidian | research/evidencias/brain/R-09/retratacao.md | preparada | legacy/brain/REGISTRY.md | 6b62cde389b477e9d6bc0cd569b258fadef887d410c8e74287f275d179606003 | 2026-08-11T22:05:25.386Z |
-| R-10 | obsidian | research/evidencias/brain/R-10/retratacao.md | preparada | legacy/brain/REGISTRY.md | 6b62cde389b477e9d6bc0cd569b258fadef887d410c8e74287f275d179606003 | 2026-08-11T22:05:25.495Z |
-| R-12 | obsidian | research/evidencias/brain/R-12/retratacao.md | preparada | legacy/brain/REGISTRY.md | 6b62cde389b477e9d6bc0cd569b258fadef887d410c8e74287f275d179606003 | 2026-08-11T22:05:25.648Z |
-| R-13 | obsidian | research/evidencias/brain/R-13/retratacao.md | preparada | legacy/brain/REGISTRY.md | 6b62cde389b477e9d6bc0cd569b258fadef887d410c8e74287f275d179606003 | 2026-08-11T22:05:25.782Z |
+| C-106 | obsidian | research/evidencias/brain/C-106/evidencia.md | preparada | legacy/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T02:37:16.612Z |
+| C-001 | obsidian | research/evidencias/brain/C-001/evidencia.md | preparada | legacy/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T02:37:53.032Z |
+| C-002 | obsidian | research/evidencias/brain/C-002/evidencia.md | preparada | legacy/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T02:37:53.167Z |
+| C-003 | obsidian | research/evidencias/brain/C-003/evidencia.md | preparada | legacy/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T02:37:53.314Z |
+| C-004 | obsidian | research/evidencias/brain/C-004/evidencia.md | preparada | legacy/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T02:37:53.459Z |
+| C-010 | obsidian | research/evidencias/brain/C-010/evidencia.md | preparada | legacy/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T02:37:53.567Z |
+| C-011 | obsidian | research/evidencias/brain/C-011/evidencia.md | preparada | legacy/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T02:37:53.711Z |
+| C-014 | obsidian | research/evidencias/brain/C-014/evidencia.md | preparada | legacy/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T02:37:53.872Z |
+| C-015 | obsidian | research/evidencias/brain/C-015/evidencia.md | preparada | legacy/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T02:37:54.000Z |
+| C-016 | obsidian | research/evidencias/brain/C-016/evidencia.md | preparada | legacy/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T02:37:54.143Z |
+| C-017 | obsidian | research/evidencias/brain/C-017/evidencia.md | preparada | legacy/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T02:37:54.297Z |
+| C-018 | obsidian | research/evidencias/brain/C-018/evidencia.md | preparada | legacy/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T02:37:54.454Z |
+| C-019 | obsidian | research/evidencias/brain/C-019/evidencia.md | preparada | legacy/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T02:37:54.606Z |
+| C-107 | obsidian | research/evidencias/brain/C-107/evidencia.md | preparada | legacy/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T02:37:54.753Z |
+| C-108 | obsidian | research/evidencias/brain/C-108/evidencia.md | preparada | legacy/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T02:37:54.861Z |
+| C-021 | obsidian | research/evidencias/brain/C-021/evidencia.md | preparada | legacy/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T02:37:54.969Z |
+| C-074 | obsidian | research/evidencias/brain/C-074/evidencia.md | preparada | legacy/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T02:37:55.107Z |
+| C-075 | obsidian | research/evidencias/brain/C-075/evidencia.md | preparada | legacy/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T02:37:55.247Z |
+| C-076 | obsidian | research/evidencias/brain/C-076/evidencia.md | preparada | legacy/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T02:37:55.369Z |
+| C-077 | obsidian | research/evidencias/brain/C-077/evidencia.md | preparada | legacy/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T02:37:55.512Z |
+| C-078 | obsidian | research/evidencias/brain/C-078/evidencia.md | preparada | legacy/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T02:37:55.650Z |
+| C-079 | obsidian | research/evidencias/brain/C-079/evidencia.md | preparada | legacy/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T02:37:55.796Z |
+| C-080 | obsidian | research/evidencias/brain/C-080/evidencia.md | preparada | legacy/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T02:37:55.914Z |
+| C-081 | obsidian | research/evidencias/brain/C-081/evidencia.md | preparada | legacy/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T03:11:21.361Z |
+| C-082 | obsidian | research/evidencias/brain/C-082/evidencia.md | preparada | legacy/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T03:11:21.517Z |
+| C-084 | obsidian | research/evidencias/brain/C-084/evidencia.md | preparada | legacy/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T03:11:21.660Z |
+| C-085 | obsidian | research/evidencias/brain/C-085/evidencia.md | preparada | legacy/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T03:11:21.873Z |
+| C-086 | obsidian | research/evidencias/brain/C-086/evidencia.md | preparada | legacy/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T03:11:22.009Z |
+| C-087 | obsidian | research/evidencias/brain/C-087/evidencia.md | preparada | legacy/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T03:11:22.138Z |
+| C-088 | obsidian | research/evidencias/brain/C-088/evidencia.md | preparada | legacy/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T03:11:22.261Z |
+| C-089 | obsidian | research/evidencias/brain/C-089/evidencia.md | preparada | legacy/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T03:11:22.357Z |
+| C-095 | obsidian | research/evidencias/brain/C-095/evidencia.md | preparada | legacy/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T03:11:22.475Z |
+| C-096 | obsidian | research/evidencias/brain/C-096/evidencia.md | preparada | legacy/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T03:11:22.588Z |
+| C-097 | obsidian | research/evidencias/brain/C-097/evidencia.md | preparada | legacy/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T03:11:22.706Z |
+| C-098 | obsidian | research/evidencias/brain/C-098/evidencia.md | preparada | legacy/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T03:11:22.833Z |
+| C-099 | obsidian | research/evidencias/brain/C-099/evidencia.md | preparada | legacy/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T03:11:22.958Z |
+| C-030 | obsidian | research/evidencias/brain/C-030/evidencia.md | preparada | legacy/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T03:11:23.062Z |
+| C-031 | obsidian | research/evidencias/brain/C-031/evidencia.md | preparada | legacy/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T03:11:23.178Z |
+| C-032 | obsidian | research/evidencias/brain/C-032/evidencia.md | preparada | legacy/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T03:11:23.311Z |
+| C-033 | obsidian | research/evidencias/brain/C-033/evidencia.md | preparada | legacy/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T03:11:23.473Z |
+| C-034 | obsidian | research/evidencias/brain/C-034/evidencia.md | preparada | legacy/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T03:11:23.628Z |
+| C-109 | obsidian | research/evidencias/brain/C-109/evidencia.md | preparada | legacy/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T03:11:23.767Z |
+| C-110 | obsidian | research/evidencias/brain/C-110/evidencia.md | preparada | legacy/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T03:11:23.906Z |
+| C-111 | obsidian | research/evidencias/brain/C-111/evidencia.md | preparada | legacy/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T03:11:24.051Z |
+| C-040 | obsidian | research/evidencias/brain/C-040/evidencia.md | preparada | legacy/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T03:11:24.188Z |
+| C-041 | obsidian | research/evidencias/brain/C-041/evidencia.md | preparada | legacy/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T03:11:24.317Z |
+| C-042 | obsidian | research/evidencias/brain/C-042/evidencia.md | preparada | legacy/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T03:11:24.430Z |
+| C-045 | obsidian | research/evidencias/brain/C-045/evidencia.md | preparada | legacy/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T14:41:49.160Z |
+| C-046 | obsidian | research/evidencias/brain/C-046/evidencia.md | preparada | legacy/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T14:41:49.407Z |
+| C-050 | obsidian | research/evidencias/brain/C-050/evidencia.md | preparada | legacy/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T14:41:49.592Z |
+| C-051 | obsidian | research/evidencias/brain/C-051/evidencia.md | preparada | legacy/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T14:41:49.768Z |
+| C-060 | obsidian | research/evidencias/brain/C-060/evidencia.md | preparada | legacy/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T14:41:49.892Z |
+| C-061 | obsidian | research/evidencias/brain/C-061/evidencia.md | preparada | legacy/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T14:41:50.041Z |
+| C-062 | obsidian | research/evidencias/brain/C-062/evidencia.md | preparada | legacy/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T14:41:50.174Z |
+| C-063 | obsidian | research/evidencias/brain/C-063/evidencia.md | preparada | legacy/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T14:41:50.310Z |
+| C-064 | obsidian | research/evidencias/brain/C-064/evidencia.md | preparada | legacy/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T14:41:50.450Z |
+| C-065 | obsidian | research/evidencias/brain/C-065/evidencia.md | preparada | legacy/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T14:41:50.590Z |
+| C-066 | obsidian | research/evidencias/brain/C-066/evidencia.md | preparada | legacy/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T14:41:50.737Z |
+| C-067 | obsidian | research/evidencias/brain/C-067/evidencia.md | preparada | legacy/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T14:41:50.879Z |
+| C-068 | obsidian | research/evidencias/brain/C-068/evidencia.md | preparada | legacy/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T14:41:51.025Z |
+| C-069 | obsidian | research/evidencias/brain/C-069/evidencia.md | preparada | legacy/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T14:41:51.163Z |
+| C-070 | obsidian | research/evidencias/brain/C-070/evidencia.md | preparada | legacy/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T14:41:51.328Z |
+| C-071 | obsidian | research/evidencias/brain/C-071/evidencia.md | preparada | legacy/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T14:41:51.457Z |
+| C-072 | obsidian | research/evidencias/brain/C-072/evidencia.md | preparada | legacy/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T14:41:51.597Z |
+| C-073 | obsidian | research/evidencias/brain/C-073/evidencia.md | preparada | legacy/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T14:41:51.742Z |
+| C-090 | obsidian | research/evidencias/brain/C-090/evidencia.md | preparada | legacy/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T14:41:51.897Z |
+| C-091 | obsidian | research/evidencias/brain/C-091/evidencia.md | preparada | legacy/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T14:41:52.042Z |
+| C-100 | obsidian | research/evidencias/brain/C-100/evidencia.md | preparada | legacy/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T14:41:52.187Z |
+| C-101 | obsidian | research/evidencias/brain/C-101/evidencia.md | preparada | legacy/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T14:41:52.331Z |
+| C-105 | obsidian | research/evidencias/brain/C-105/evidencia.md | preparada | legacy/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T14:41:52.476Z |
+| R-01 | obsidian | research/evidencias/brain/R-01/retratacao.md | preparada | legacy/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T22:05:24.112Z |
+| R-02 | obsidian | research/evidencias/brain/R-02/retratacao.md | preparada | legacy/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T22:05:24.241Z |
+| R-03 | obsidian | research/evidencias/brain/R-03/retratacao.md | preparada | legacy/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T22:05:24.382Z |
+| R-04 | obsidian | research/evidencias/brain/R-04/retratacao.md | preparada | legacy/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T22:05:24.544Z |
+| R-05 | obsidian | research/evidencias/brain/R-05/retratacao.md | preparada | legacy/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T22:05:24.689Z |
+| R-06 | obsidian | research/evidencias/brain/R-06/retratacao.md | preparada | legacy/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T22:05:24.818Z |
+| R-07 | obsidian | research/evidencias/brain/R-07/retratacao.md | preparada | legacy/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T22:05:24.965Z |
+| R-11 | obsidian | research/evidencias/brain/R-11/retratacao.md | preparada | legacy/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T22:05:25.115Z |
+| R-08 | obsidian | research/evidencias/brain/R-08/retratacao.md | preparada | legacy/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T22:05:25.254Z |
+| R-09 | obsidian | research/evidencias/brain/R-09/retratacao.md | preparada | legacy/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T22:05:25.386Z |
+| R-10 | obsidian | research/evidencias/brain/R-10/retratacao.md | preparada | legacy/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T22:05:25.495Z |
+| R-12 | obsidian | research/evidencias/brain/R-12/retratacao.md | preparada | legacy/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T22:05:25.648Z |
+| R-13 | obsidian | research/evidencias/brain/R-13/retratacao.md | preparada | legacy/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T22:05:25.782Z |
 | PSQ-C-021-ISOMORFISMO-CRIVO-CLIQUE | obsidian | research/linhagens/psq/PSQ-c-021-isomorfismo-crivo-clique.md | validada | legacy/brain/pesquisas/complexidade_np_bacias_crt/C-021_isomorfismo_crivo_clique.md | db298e8951ea1927490a696db362ae51ba6a8d3b576e8135952c1ad69f58d7cf | 2026-08-11T00:00:00-03:00 |
 | PSQ-COMPLEXIDADE-NP-BACIAS-CRT-RESUMO | obsidian | research/linhagens/psq/PSQ-complexidade-np-bacias-crt-resumo.md | validada | legacy/brain/pesquisas/complexidade_np_bacias_crt/RESUMO.md | fe498dd27f33be3caf4e1e4a2efd6d5576e0209423a290dfeef9bd894f20d789 | 2026-08-11T00:00:00-03:00 |
 | PSQ-17-FATOS | obsidian | research/linhagens/psq/PSQ-17-fatos.md | validada | legacy/brain/pesquisas/ponte_mat_cs/17_fatos.md | 3cc43c39321e417d3d94fb01d348676ec84fcc81dfd5b57b8be636c481eca3c1 | 2026-08-11T00:00:00-03:00 |
@@ -4308,1030 +4078,587 @@ atualizado_em: <ISO-8601>
 | `recusada` sem motivo em `## Decisão` | erro de validação |
 | `tipo: pesquisa` sem `## Critério de morte` | erro de validação |
 
-## legacy/brain/fronteiras/F-02_curvas_elipticas.md
+## research/tarefas/T-049/outbox/resultado.md
 
 ---
-id: F-02
-title: Curvas Elípticas & Complex Multiplication
-status: madura
-tags: [fronteira, confirmado, preprint, cm, secp256k1]
-claims: [C-010, C-011, C-014, C-015]
-retracted: [C-012, C-013]
-pasta_legado: legado2/pesquisas/primos_curva_eliptica/
-r3_date: 2026-05-17
----
-
-#confirmado #retratado
-
-# F-02: Curvas Elípticas & CM
-
-## Status: ✅ MADURA — Motor Schoof funcional, M₂ portabilidade refutada
-
-## Resultados Confirmados (R3 ✅)
-
-- [[C-010]] Lei do Ressonador: (-D/q)=+1 → excesso ~1.80, (-D/q)=-1 → supressão ~0.69
-- [[C-011]] K_crit(R)=4, K_crit(N)=3, Δ=1 universal (NP×CM transition)
-- [[C-014]] Schoof puro O(log⁵p) — C++ nativo __int128, 0 fallback, bug ψ₄ corrigido
-- [[C-015]] Sato-Tate: genéricas → semicírculo, CM → distorção. Validado 10¹⁰.
-
-## Retratados (R3 ❌)
-
-- ~~[[C-012]]~~ "Σa_p/√p é a soma correta para M₂ EC" — RETRATADO.
-  Nenhuma das 3 normalizações testadas produz drift exato subtraível.
-  O M₂ não transfere de ζ(s) para L(E,s) sem calcular zeros diretamente.
-- ~~[[C-013]]~~ "θ_EC = 0.894 mede GRH" — RETRATADO.
-  Valor reflete variância trivial de random walk, não estrutura espectral.
-
-## Lição Metodológica Fundamental
-
-O termômetro M₂ funciona para ζ(s) porque:
-1. ψ(X) - X é um drift EXATO subtraível
-2. O resíduo O(X^{1/2+ε}) é o sinal GRH direto
-
-Para L(E,s), isso NÃO funciona porque:
-1. A linha crítica é Re(s)=1, não 1/2
-2. Não existe expressão fechada para o drift
-3. As 3 somas testadas (Σa_p·log(p), Σa_p/√p, Σa_p·log(p)/p) todas
-   medem ruído trivial, não estrutura dos zeros
-
-**Para probar GRH em L(E,s):** calcular zeros diretamente via fórmula
-explícita ou FFT sobre séries de Dirichlet.
-
-## Descobertas Técnicas
-
-1. **Motor Schoof C++**: 17ms/primo em 10¹⁰ (CM), 8ms/primo em 10⁵ (genérica)
-2. **Bug ψ₄**: Coeficientes x⁴,x⁵ invertidos. Invisível quando a=0.
-3. **Degenerescência p<200**: Schoof genérico trava. Fix: brute-force fallback.
-4. **Lei do Ressonador**: Universal sobre 8 discriminantes, class number 1-4.
-5. **Curva genérica (y²=x³+3x+5)**: 41.536 primos em 9min, Sato-Tate confirmado.
-
-## Programas-Chave
-
-| Programa | Status | Localização |
-|----------|--------|-------------|
-| `schoof_fast.cpp` | ✅ Produção | `labs/curvas_elipticas_schoof/codigo/` |
-| `m2_generic_run.cpp` | ✅ 3 somas comparadas | `labs/curvas_elipticas_schoof/codigo/` |
-| `bench_generic.cpp` | ✅ Benchmark CM vs gen | `labs/curvas_elipticas_schoof/codigo/` |
-| `schoof.js` | ✅ Referência JS | `labs/curvas_elipticas_schoof/` |
-
-## Próximos Passos (revistos pós-R3)
-
-- [ ] Calcular zeros de L(E,s) diretamente para y²=x³+3x+5
-- [ ] Verificar Re(ρ)=1 para os primeiros N zeros
-- [ ] Submeter preprint CM Resonance (Lei do Ressonador é sólida)
-- [ ] ~~M₂ com detrend logarítmico~~ → abordagem abandonada
-
-## legacy/brain/codigo/pesquisas/primos_curva_eliptica/codigo/m2_ec_logdetrend.cpp
-
-// m2_ec_logdetrend.cpp — OP-011: Detrending Logarítmico M₂ EC
-// Insight: drift de Σa_p/√p é C·log(X), NÃO μ·π(X)
-// Para L(E,s) rank 0: -L'/L tem polo → drift ~ C·log(X)
-// 
-// 3 modos de detrend:
-//   RAW:  S = Σ a_p/√p
-//   LIN:  S - μ·π(X)                    (antigo, impreciso)
-//   LOG:  S - C·log(X)                  (correto pela teoria)
-//   LOGFIT: S - (A·log(X) + B)          (fit adaptativo)
-//
-// g++ -O3 -march=native -std=c++17 -o m2log m2_ec_logdetrend.cpp -lm
-#include <cstdio>
-#include <cstdint>
-#include <cmath>
-#include <vector>
-#include <algorithm>
-#include <chrono>
-using namespace std;
-using i64 = long long;
-
-i64 mulmod(i64 a,i64 b,i64 m){return(__int128)a*b%m;}
-i64 powmod(i64 b,i64 e,i64 m){i64 r=1;b%=m;if(b<0)b+=m;while(e>0){if(e&1)r=mulmod(r,b,m);b=mulmod(b,b,m);e>>=1;}return r;}
-i64 modinv(i64 a,i64 m){return powmod(a,m-2,m);}
-
-// Cornacchia: p = s² + st + t², O(log p)
-bool cornacchia(i64 p, int &s_out, int &t_out) {
-    if(p==3){s_out=1;t_out=1;return true;}
-    if(p==7){s_out=1;t_out=2;return true;}
-    if(p%3!=1)return false;
-    i64 g=2; while(powmod(g,(p-1)/2,p)!=p-1)g++;
-    i64 w=powmod(g,(p-1)/3,p);
-    i64 r=(2*w+1)%p; if(r<0)r+=p;
-    if(mulmod(r,r,p)!=((p-3)%p+p)%p) r=p-r;
-    i64 r0=r; if(r0>p)r0-=p;
-    i64 a=p, b=r0;
-    i64 lim=(i64)(sqrt((double)p)*1.16)+1;
-    while(b>lim){i64 t=a%b;a=b;b=t;}
-    for(int sign=0;sign<2;sign++){
-        i64 bb=sign?a:b;
-        for(int k=0;k<4;k++){
-            i64 u=bb; if(k>=2)u=2*p-bb; if(k%2==1)u=p-bb;
-            if(u<0||u>2*p)continue;
-            i64 rem=4*p-u*u;
-            if(rem<0||rem%3!=0)continue;
-            i64 v2=rem/3;
-            i64 v=(i64)round(sqrt((double)v2));
-            if(v*v!=v2)continue;
-            if((u-v)%2==0&&(u-v)>=0){
-                s_out=(int)((u-v)/2); t_out=(int)v;
-                if((i64)s_out*s_out+(i64)s_out*t_out+(i64)t_out*t_out==p)return true;
-            }
-            if((u+v)%2==0&&(u+v)>=0){
-                s_out=(int)((u+v)/2); t_out=(int)v;
-                if((i64)s_out*s_out+(i64)s_out*t_out+(i64)t_out*t_out==p)return true;
-            }
-            if((u-v)%2==0){
-                int ss=(int)abs((u-v)/2),tt=(int)v;
-                if((i64)ss*ss+(i64)ss*tt+(i64)tt*tt==p){s_out=min(ss,tt);t_out=max(ss,tt);return true;}
-            }
-        }
-    }
-    return false;
-}
-
-bool eisenstein_bf(i64 p,int&s,int&t){
-    for(int ss=0;(i64)ss*ss<=p;ss++){
-        i64 disc=4*p-3*(i64)ss*ss;if(disc<0)break;
-        int sd=(int)round(sqrt((double)disc));
-        if((i64)sd*sd==disc&&(-ss+sd)%2==0){
-            t=(-ss+sd)/2;
-            if(t>=ss&&(i64)ss*ss+(i64)ss*t+(i64)t*t==p){s=ss;return true;}
-        }
-    }return false;
-}
-
-struct Pt{i64 x,y;bool inf;};
-Pt INF_P={0,0,true};
-Pt padd(Pt P,Pt Q,i64 p){
-    if(P.inf)return Q;if(Q.inf)return P;i64 n,d;
-    if(P.x==Q.x){if(P.y==Q.y){if(!P.y)return INF_P;n=mulmod(3,mulmod(P.x,P.x,p),p);d=mulmod(2,P.y,p);}
-    else return INF_P;}else{n=((Q.y-P.y)%p+p)%p;d=((Q.x-P.x)%p+p)%p;}
-    i64 l=mulmod(n,modinv(d,p),p);
-    i64 rx=((mulmod(l,l,p)-P.x-Q.x)%p+p)%p;
-    return{rx,((mulmod(l,(P.x-rx+p)%p,p)-P.y)%p+p)%p,false};
-}
-Pt smul(i64 k,Pt P,i64 p){
-    if(!k||P.inf)return INF_P;if(k<0){P.y=(p-P.y)%p;k=-k;}
-    Pt r=INF_P,t=P;while(k>0){if(k&1)r=padd(r,t,p);t=padd(t,t,p);k>>=1;}return r;
-}
-
-const i64 D=7;
-int compute_ap_fast(i64 p){
-    if(p<5||p%3==2||(27*D*D)%p==0)return 0;
-    int s,t;
-    if(!cornacchia(p,s,t)&&!eisenstein_bf(p,s,t))return 0;
-    int c[6]={2*s+t,-(2*s+t),s+2*t,-(s+2*t),t-s,-(t-s)};
-    Pt P=INF_P;
-    for(i64 x=1;x<200;x++){
-        i64 rhs=((mulmod(mulmod(x,x,p),x,p)+D)%p+p)%p;
-        if(!rhs)continue;
-        if(powmod(rhs,(p-1)/2,p)==1){
-            i64 y; if(p%4==3)y=powmod(rhs,(p+1)/4,p);
-            else{
-                i64 q=p-1;int ss2=0;while(!(q&1)){q>>=1;ss2++;}
-                i64 z=2;while(powmod(z,(p-1)/2,p)!=p-1)z++;
-                i64 M=ss2,cc=powmod(z,q,p),tt=powmod(rhs,q,p),R=powmod(rhs,(q+1)/2,p);
-                while(tt!=1){i64 i=1;i64 tmp=mulmod(tt,tt,p);while(tmp!=1){tmp=mulmod(tmp,tmp,p);i++;}
-                i64 b=cc;for(i64 j=0;j<M-i-1;j++)b=mulmod(b,b,p);M=i;cc=mulmod(b,b,p);tt=mulmod(tt,cc,p);R=mulmod(R,b,p);}
-                y=R;
-            }
-            if(mulmod(y,y,p)==rhs){P={x,y,false};break;}
-        }
-    }
-    if(P.inf)return 0;
-    for(int i=0;i<6;i++){
-        if(i>0&&(c[i]==c[0]||c[i]==-c[0]))continue;
-        i64 N=p+1-c[i];
-        if(smul(N,P,p).inf)return c[i];
-    }
-    return 0;
-}
-
-// Least-squares fit: y = A·x + B (x=log(X), y=S2)
-struct LinFit { double A, B, R2; };
-LinFit lsq_fit(const vector<double>& xs, const vector<double>& ys) {
-    int n = xs.size();
-    double sx=0,sy=0,sxx=0,sxy=0,syy=0;
-    for(int i=0;i<n;i++){sx+=xs[i];sy+=ys[i];sxx+=xs[i]*xs[i];sxy+=xs[i]*ys[i];syy+=ys[i]*ys[i];}
-    double d=n*sxx-sx*sx;
-    double A=(n*sxy-sx*sy)/d, B=(sy*sxx-sx*sxy)/d;
-    double ss_res=0,ss_tot=0; double ym=sy/n;
-    for(int i=0;i<n;i++){double r=ys[i]-(A*xs[i]+B);ss_res+=r*r;ss_tot+=(ys[i]-ym)*(ys[i]-ym);}
-    return {A, B, 1.0-ss_res/(ss_tot+1e-30)};
-}
-
-int main(){
-    auto T0=chrono::high_resolution_clock::now();
-    const i64 MAX_P=1000000000LL; // 10⁹ — mudar para 10'000'000'000LL para 10¹⁰
-    printf("============================================================\n");
-    printf("  OP-011: M2 EC DETRENDING LOGARITMICO\n");
-    printf("  y^2 = x^3 + 7 (secp256k1) | Escala: %.0e\n", (double)MAX_P);
-    printf("  Drift correto: C*log(X), NAO mu*pi(X)\n");
-    printf("============================================================\n\n");
-
-    // Segmented sieve setup
-    i64 sqr=(i64)sqrt((double)MAX_P)+2;
-    vector<bool> small_sieve(sqr+1,true);small_sieve[0]=small_sieve[1]=false;
-    for(i64 i=2;i*i<=sqr;i++)if(small_sieve[i])for(i64 j=i*i;j<=sqr;j+=i)small_sieve[j]=false;
-    vector<int> small_primes;
-    for(i64 i=2;i<=sqr;i++)if(small_sieve[i])small_primes.push_back((int)i);
-    printf("  Small primes: %d (up to %lld)\n",(int)small_primes.size(),(long long)sqr);
-
-    // Sample targets (log-spaced)
-    struct Sample { double X; double s2r; i64 pi_x; };
-    vector<Sample> samples;
-    vector<double> targets;
-    for(int i=0;i<1200;i++){
-        double e=log10(500.0)+(log10((double)MAX_P)-log10(500.0))*i/1199.0;
-        targets.push_back(pow(10.0,e));
-    }
-    sort(targets.begin(),targets.end());
-    int next_s=0;
-
-    double S2=0;
-    i64 total_p=0;
-
-    // Small primes
-    for(int p:small_primes){
-        int ap=compute_ap_fast(p);
-        S2+=ap/sqrt((double)p);
-        total_p++;
-        while(next_s<(int)targets.size()&&(double)p>=targets[next_s]){
-            samples.push_back({(double)p, S2, total_p});
-            next_s++;
-        }
-    }
-    auto T1=chrono::high_resolution_clock::now();
-    printf("  Small primes done: %lld, S2=%.2f (%.1fs)\n",total_p,S2,
-           chrono::duration<double>(T1-T0).count());
-
-    // Segmented sieve
-    const i64 SEG=1<<20;
-    vector<bool> seg(SEG);
-    i64 seg_cnt=0;
-    for(i64 lo=sqr+1;lo<=MAX_P;lo+=SEG){
-        i64 hi=min(lo+SEG-1,MAX_P);
-        i64 len=hi-lo+1;
-        fill(seg.begin(),seg.begin()+len,true);
-        for(int sp:small_primes){
-            i64 start=((lo+sp-1)/sp)*sp;
-            if(start==(i64)sp)start+=sp;
-            for(i64 j=start;j<=hi;j+=sp)seg[j-lo]=false;
-        }
-        for(i64 i=0;i<len;i++){
-            if(!seg[i])continue;
-            i64 p=lo+i;
-            int ap=compute_ap_fast(p);
-            S2+=ap/sqrt((double)p);
-            total_p++;
-            while(next_s<(int)targets.size()&&(double)p>=targets[next_s]){
-                samples.push_back({(double)p, S2, total_p});
-                next_s++;
-            }
-        }
-        seg_cnt++;
-        if(seg_cnt%200==0){
-            auto tn=chrono::high_resolution_clock::now();
-            double pct=100.0*(double)hi/MAX_P;
-            double elapsed=chrono::duration<double>(tn-T0).count();
-            double eta=elapsed/pct*100.0-elapsed;
-            fprintf(stderr,"  %.1f%% | %lld primos | S2=%.1f | %.0fs (ETA %.0fs)\n",
-                    pct,total_p,S2,elapsed,eta);
-        }
-    }
-    auto T2=chrono::high_resolution_clock::now();
-    printf("\n  Total: %lld primos, S2=%.2f\n",total_p,S2);
-    printf("  Tempo: %.1fs\n\n",chrono::duration<double>(T2-T0).count());
-
-    // Deduplicate samples
-    vector<Sample> us;
-    for(int i=0;i<(int)samples.size();i++){
-        if(i>0&&samples[i].X==samples[i-1].X)continue;
-        us.push_back(samples[i]);
-    }
-    samples=us;
-    printf("  %d amostras em [%.0f, %.0f]\n\n",(int)samples.size(),samples.front().X,samples.back().X);
-
-    // === DETRENDING ===
-    double mu = S2 / total_p;  // linear drift per prime
-    printf("  mu_linear = %.8f\n", mu);
-
-    // Fit S2 ~ A*log(X) + B via least squares
-    vector<double> lxs, sys;
-    for(auto&s:samples){lxs.push_back(log(s.X)); sys.push_back(s.s2r);}
-    LinFit fit = lsq_fit(lxs, sys);
-    printf("  Log fit: S2 ~ %.4f * ln(X) + (%.4f)  R2=%.6f\n", fit.A, fit.B, fit.R2);
-    printf("  => C_log = %.4f\n\n", fit.A);
-
-    // Build detrended series
-    struct DSample { double X; double raw, lin, logg, logfit; };
-    vector<DSample> ds;
-    for(auto&s:samples){
-        double raw = s.s2r;
-        double lin = s.s2r - mu*(double)s.pi_x;
-        double logg = s.s2r - fit.A*log(s.X);  // subtract C*ln(X) only
-        double logfit = s.s2r - (fit.A*log(s.X) + fit.B);  // full fit
-        ds.push_back({s.X, raw, lin, logg, logfit});
-    }
-
-    // === M₂ ANALYSIS ===
-    struct Win{double lo,hi;const char*nm;};
-    Win wins[]={{5e2,5e3,"[500,5K]"},{5e3,5e4,"[5K,50K]"},{5e4,5e5,"[50K,500K]"},
-                {5e5,5e6,"[500K,5M]"},{5e6,5e7,"[5M,50M]"},{5e7,5e8,"[50M,500M]"},
-                {5e8,1e9,"[500M,1G]"}};
-    int NW=7;
-
-    // Find theta for each method
-    auto find_theta = [&](int mode) -> pair<double,double> {
-        // mode: 0=raw, 1=lin, 2=log, 3=logfit
-        double ba=0, bc=1e30;
-        for(int ti=0;ti<4000;ti++){
-            double alpha=-0.3+1.0*ti/3999.0;
-            double mv[7]={};int cc[7]={};
-            for(auto&s:ds){
-                double val;
-                switch(mode){case 0:val=s.raw;break;case 1:val=s.lin;break;
-                             case 2:val=s.logg;break;default:val=s.logfit;}
-                val=val*val/pow(s.X,2*alpha);
-                for(int w=0;w<NW;w++)if(s.X>=wins[w].lo&&s.X<=wins[w].hi){mv[w]+=val;cc[w]++;}
-            }
-            double m=0;int vv=0;
-            for(int w=0;w<NW;w++)if(cc[w]>0){mv[w]/=cc[w];m+=mv[w];vv++;}
-            if(vv<4)continue;m/=vv;
-            double d=0;for(int w=0;w<NW;w++)if(cc[w]>0)d+=(mv[w]-m)*(mv[w]-m);
-            d=sqrt(d/vv)/(m+1e-30);
-            if(d<bc){bc=d;ba=alpha;}
-        }
-        return {ba+0.5, bc};
-    };
-
-    auto [t_raw,cv_raw] = find_theta(0);
-    auto [t_lin,cv_lin] = find_theta(1);
-    auto [t_log,cv_log] = find_theta(2);
-    auto [t_logfit,cv_logfit] = find_theta(3);
-
-    printf("============================================================\n");
-    printf("  RESULTADO: theta_EC por metodo de detrending\n");
-    printf("============================================================\n");
-    printf("  %-18s  theta     CV\n","Metodo");
-    printf("  %-18s  %.4f    %.4f\n","RAW (nenhum)",t_raw,cv_raw);
-    printf("  %-18s  %.4f    %.4f\n","LINEAR (mu*pi)",t_lin,cv_lin);
-    printf("  %-18s  %.4f    %.4f\n","LOG (C*lnX)",t_log,cv_log);
-    printf("  %-18s  %.4f    %.4f\n","LOGFIT (A*lnX+B)",t_logfit,cv_logfit);
-    printf("  %-18s  %.4f    (referencia)\n\n","theta_Riemann",0.503);
-
-    // Print M2 table for LOGFIT (the theoretically correct one)
-    double alphas[]={0.00,0.10,0.20,0.30,0.40,0.50};
-    int NA=6;
-    printf("  M2 tabela — LOGFIT detrend:\n");
-    printf("  %-12s","Janela");for(int i=0;i<NA;i++)printf(" a=%+.2f",alphas[i]);printf("  n\n");
-    for(int wi=0;wi<NW;wi++){
-        double M[6]={};int c=0;
-        for(auto&s:ds){if(s.X<wins[wi].lo||s.X>wins[wi].hi)continue;
-            for(int i=0;i<NA;i++)M[i]+=s.logfit*s.logfit/pow(s.X,2*alphas[i]);c++;}
-        printf("  %-12s",wins[wi].nm);
-        for(int i=0;i<NA;i++){if(c>0)M[i]/=c;printf(" %7.2f",M[i]);}
-        printf(" %3d\n",c);
-    }
-
-    // Diagnostic: S2_logfit / X^alpha at sparse points
-    double a_opt = t_logfit - 0.5;
-    printf("\n  Diagnostico: S2_logfit / X^%.3f\n", a_opt);
-    printf("  %-12s  %-10s  %-10s  %-10s  ratio\n","X","S2_raw","S2_logfit","S2lf/X^a");
-    double px=0;
-    for(auto&s:ds){
-        if(s.X<px*2.5&&s.X>2000)continue;
-        printf("  %12.0f  %10.2f  %10.2f  %10.4f\n",
-               s.X, s.raw, s.logfit, s.logfit/pow(s.X,a_opt));
-        px=s.X;
-    }
-
-    // Verdict
-    printf("\n============================================================\n");
-    if(fabs(t_logfit-0.5)<0.08){
-        printf("  UNIVERSALIDADE GRH CONFIRMADA: theta_EC(logfit) ~ 0.5\n");
-        printf("  Zeros de L(E,s) governam com mesmo expoente que zeta(s)\n");
-    } else if(t_logfit<t_raw-0.1){
-        printf("  PROGRESSO: logfit reduziu theta de %.3f -> %.3f\n",t_raw,t_logfit);
-        printf("  Delta vs 0.5: %.3f (escalar para 10^10 pode fechar)\n",fabs(t_logfit-0.5));
-    } else {
-        printf("  DRIFT RESIDUAL: theta_logfit=%.3f ainda alto\n",t_logfit);
-        printf("  Investigar drift de ordem superior\n");
-    }
-    printf("============================================================\n");
-    printf("\nTempo total: %.1fs\n",chrono::duration<double>(chrono::high_resolution_clock::now()-T0).count());
-    return 0;
-}
-
-## research/oportunidades/OP-033-registry-linha-101-c-013-e-incoerente-com-seu-proprio-docume.md
-
----
-id: OP-033
-tipo_documento: investigacao.oportunidade
-estado_documental: ativo
+id: RES-T-049
+tipo_documento: operacao.resultado
+estado_documental: final
 autoria: Guilherme Farias Lima
-tipo: defeito
-classe_defeito: divergencia-nao-comparada
-estado: encerrada
-origem: T-033
-criado_em: 2026-08-14
-atualizado_em: 2026-08-14
+tarefa_id: T-049
+papel: agente-cientifico
+ator: agente-1
+bundle_id: bundle:002f1c58-a6d9-41f2-a59a-0d6512a090c5
+estado_execucao: passou
+rigor: R2
+criado_em: 2026-08-19
 ---
 
-# OP-033 — REGISTRY linha 101 (C-013) e incoerente com seu proprio documento-base: datada 14/mai contra base de 17/mai, guarda 0.894 que a base chama insuficiente
+# RES-T-049 — a base de C-013 classifica o detrend linear como insuficiente e apresenta theta_LOG como a correcao: o criterio de morte resolve na saida "substitui"
 
-## Oportunidade
+## 0. Aceite (papel secao 1)
 
-A linha 101 do REGISTRY (C-013) esta incoerente com o documento que se declara sua base, independentemente da contradicao prosa contra tabela: e datada 14/mai enquanto a base e de 17/mai, guarda 0.894 (detrend LINEAR, que a base classifica como insuficiente) e cita como evidencia Drift residual e logaritmico, que e o achado que substitui esse valor por theta_LOG = 0.547.
+Conferido antes de tocar em dado. Os **9 arquivos legados congelados** batem sha256 contra
+`prova-contexto.md`, um a um: `SRC-BRAIN-REGISTRY`, `SRC-BRAIN-RETRACTIONS`, `SRC-BRAIN-STATE`,
+`SRC-BRAIN-F-02`, `PSQ-RESULTADOS-M2-EC-2026-05-14`, `PSQ-RESULTADOS-M2-EC-2026-05-16`,
+`PSQ-RESULTADOS-M2-EC-LOGDETREND-2026-05-17`, `PSQ-RESULTADOS-M2-EC-LOGDETREND-V2-2026-05-17`
+e `SRC-M2-EC-LOGDETREND-CPP` — **9/9 conferem**.
 
-## Por que vale
+Um objetivo, criterio de morte presente, outbox declarada (`resultado.md`, `propostas.md`).
+**Aceito.** As duas objecoes que eu teria — o texto do campo `Instrucoes` esta truncado no
+meio da frase (*"a escolha entre elas nao e de NAO promover claim..."*), e `papel.md` e um
+ponteiro de 312 B — estao ambas ja medidas e abertas (`OP-138`, `OP-143`), e nenhuma das duas
+impede executar: o criterio de morte chegou integro e o texto integral do papel esta em
+`arquivos/research/governanca/papeis/agente-cientifico.md`.
 
-E separavel da decisao de merito sobre C-012/C-013: mesmo que o dono decida manter as duas linhas como confirmadas, a linha continua errada contra a sua propria fonte. Registrar em separado impede que o defeito seja enterrado junto com a decisao de merito, que e o que aconteceu ate agora. Alem disso os dois documentos-base discordam entre si na mesma corrida de 50.8M primos: o de 16/mai reporta theta_raw = 1.10 e detrended = 0.894; o de 17/mai reporta RAW = 1.200 e LINEAR = 0.893.
+## 1. Hipotese (papel secao 2)
 
-## Custo estimado
+- **Hipotese:** se a documentacao-base de `C-013` classificar o detrend linear como metodo
+  **inferior** e apresentar `theta_LOG` como **correcao** do mesmo objeto, entao a celula de
+  Evidencia da linha 101 do `REGISTRY` cita como suporte um achado que aposenta o metodo que
+  produziu o numero da propria linha — porque "corrigir X" e "sustentar X" sao relacoes
+  opostas sobre o mesmo alvo;
+- **Predicao:** ao ler os documentos-base verbatim, espera-se encontrar (a) uma classificacao
+  explicita do LINEAR e (b) uma relacao declarada entre LINEAR e LOG — sucessao ou coexistencia;
+- **Criterio de sucesso:** apoiada se a base declarar o LINEAR insuficiente **e** apresentar
+  `theta_LOG` como o melhor/correto, em citacao verbatim localizavel;
+- **Criterio de morte** (o da tarefa): abandonada se a base tratar `0.894` e `theta_LOG = 0.547`
+  como **duas medicoes legitimas de objetos diferentes**;
+- **Rigor pretendido:** R2 — medicao documental verbatim contra fontes de digest conferido,
+  reproduzivel por `grep`, sem experimento novo. AVISO: a escada `R0-R4` **nao** esta definida
+  no bundle (`MANIFESTO.md:39` so define `R4`); este rotulo e a minha leitura declarada, nao um
+  valor conferido contra a definicao.
 
-Baixo em execucao, alto em autoridade: uma linha do REGISTRY, que vive em obsidian/. Escolher qual valor vale (0.894, 0.893 ou 0.547) e revisao cientifica do dono, nao conserto de registro.
+## 2. O objeto sob auditoria
 
-## Critério de morte
+`obsidian/brain/REGISTRY.md:101`, verbatim:
 
-Comparar os dois documentos-base linha a linha para a mesma corrida. Se a diferenca 1.10 contra 1.200 e 0.894 contra 0.893 tiver explicacao declarada em algum dos dois (corridas distintas, arredondamento declarado), a incoerencia e aparente e esta oportunidade morre.
+> `| C-013 | θ_EC(Σa_p/√p, detrend linear) = 0.894 | ⚠️ | Drift residual é logarítmico | 14/mai |`
 
-## Busca de duplicata
+Quatro celulas relevantes: **Claim** (`= 0.894`, metodo `detrend linear`), **Status** (warning),
+**Evidencia** (`Drift residual é logarítmico`), **Data** (`14/mai`).
 
-Buscado por C-013, por 0.894, por 0.893 e por linha 101 nas 47 fontes do bundle de T-033 e na fila OP-001..OP-030. OP-020 cobre a contradicao prosa contra tabela; este defeito e o que sobra depois de ela ser resolvida em qualquer direcao.
+## 3. O que eu medi
 
-## Decisão
+### 3.1 — Qual documento e "a base de C-013"
 
-**Encerrada em 2026-08-14. A acusação como escrita cai; o defeito ao lado dela é real e foi
-consertado.**
+O criterio de morte diz "a base". Medido: **um unico documento do acervo congelado se declara
+base de `C-013`**, na sua segunda linha.
 
-**O que cai.** A oportunidade afirma que a linha 101 é *"datada 14/mai contra base de
-17/mai"*. A premissa é que a coluna `Data` registra quando a linha foi **escrita**, e o
-próprio `REGISTRY` a refuta: `C-014`, três linhas abaixo, tem `13→21/mai`. Uma linha escrita
-uma vez não tem duas datas de escrita; uma **medição** tem. `OP-038` já havia registrado
-isso, e tem razão.
+| documento | linha 1-2 | auto-declara base de C-013? |
+|---|---|:--:|
+| `resultados_m2_ec_logdetrend_2026-05-17.md` | `# C-013: M₂ EC Detrending Logarítmico` / `> Documento base para o claim C-013.` | **sim** |
+| `resultados_m2_ec_logdetrend_v2_2026-05-17.md` | `# OP-011 V2: Detrending Avançado — Resultados (17/mai/2026)` | nao |
+| `resultados_m2_ec_2026-05-16.md` | `# C-012: M₂ para L(E,s)` / `> Documento base para o claim C-012.` | nao (e base de `C-012`) |
+| `resultados_m2_ec_2026-05-14.md` | `# M₂ para Curva Elíptica — Resultados` | nao |
 
-**O que é real, e nenhuma das duas viu.** O mesmo arquivo se contradizia: a linha 22 declara
-*"Claims retratados: C-012, C-013"* enquanto a linha 100 mostrava `C-012` com **✅**. A
-convenção de retratação existe e é aplicada em `C-004`, `C-034` e `C-046` — texto riscado,
-`❌`, e o `R-NN`. `C-012` não a tinha. Agora tem:
+Isto **nao** dissolve o conflito `C1` declarado em `prova-contexto.md` — o `v2` existe, esta
+`validada` em `propriedade.md`, e contradiz. Ele apenas identifica de quem e a voz que o
+criterio de morte manda ler. Trato os quatro abaixo.
 
-> `| C-012 | ~~Σa_p/√p é soma correta para M₂ EC~~ | ❌ R-09 | … |`
+### 3.2 — O que a base declarada diz do detrend LINEAR
 
-O instrumento é mais duro que o registro: `m2_ec_psiE.cpp` imprime *"θ_EC (Σa_p/√p,
-**ANTIGO**): 0.894 (era soma **ERRADA**!)"*. `R-09` retratou exatamente o enunciado de
-`C-012`, em 17/mai.
+`resultados_m2_ec_logdetrend_2026-05-17.md`, tabela de comparacao de 4 metodos
+(linhas 8-14), verbatim:
 
-**A varredura das 13, e dois falso-positivos meus.** Das 13 retrações, 6 citam claim. Três
-estavam marcadas. Das outras três, **só `C-012` era defeito**:
+| linha | celula, verbatim |
+|--:|---|
+| 10 | `\| **RAW** (nenhum) \| 1.200 \| 1.37 \| Drift domina completamente \|` |
+| 11 | `\| **LINEAR** (μ·π(X)) \| 0.893 \| 0.68 \| Remove drift de 1ª ordem, insuficiente \|` |
+| 12 | `\| **LOG** (C·ln X) \| **0.547** \| **0.39** \| ← MELHOR resultado, próximo de GRH! \|` |
+| 13 | `\| **LOGFIT** (A·ln X + B) \| 0.628 \| 1.12 \| Fit com R²=0.376, impreciso \|` |
 
-| claim | por que não é defeito |
-|---|---|
-| `C-051` | `R-07` retrata *"Gaps seguem GUE"*; `C-051` diz *"não-GUE"* e *"Refuta GUE"*. É a **prova** da retração, não o retratado |
-| `C-044` | `R-12` é retratação **parcial** da 4ª lei, e a linha de `C-044` já a documenta em texto. Leis 1–3 intactas |
+E o Veredicto do mesmo documento, linha 65:
 
-A coluna de referência de uma retração mistura *o claim retratado* com *a evidência que a
-sustenta*, e só ler o enunciado distingue os dois. Quase marquei `C-051` como retratado.
+> `**θ_LOG = 0.547 é o MELHOR resultado M₂ EC até agora.**`
 
-**O que ficou aberto:** `C-013` é declarado retratado **só no resumo** — a linha de `R-10`
-retrata outra frase e cita `m2_generic_run.cpp`, não `C-013`. Marcá-lo com base só no resumo
-seria afirmar mais do que a evidência sustenta. Registrado como `OP-053`, com as três saídas
-possíveis e o critério que decide entre elas.
+seguido, linha 66, de `1. O drift é fundamentalmente logarítmico (teoria correta)`.
 
-84 entidades recertificadas (`recertificar.js`).
+**As duas condicoes da segunda saida do criterio de morte estao satisfeitas, literalmente e
+na mesma tabela:** a palavra que a base usa para o LINEAR e `insuficiente` (linha 11), e a
+que usa para o LOG e `MELHOR` (linhas 12 e 65). A celula de Evidencia da linha 101 — `Drift
+residual é logarítmico` — e a linha 66 desse Veredicto, isto e, **a premissa da substituicao**.
+
+### 3.3 — LINEAR e LOG medem o mesmo objeto, nao objetos diferentes
+
+Esta e a condicao que a **primeira** saida do criterio ("convive") exigiria, e ela e falsa —
+medida no produtor, nao inferida da prosa. Em `m2_ec_logdetrend.cpp`:
+
+- linhas 239-247: uma unica serie `ds` e construida a partir das **mesmas** `samples`, com
+  quatro colunas que diferem so na subtracao — `raw = s.s2r`; `lin = s.s2r - mu*pi_x`;
+  `logg = s.s2r - fit.A*log(X)`; `logfit = s.s2r - (fit.A*log(X) + fit.B)`;
+- linhas 281-284: `find_theta(0..3)` e **a mesma lambda**, sobre **a mesma** `ds`, nas
+  **mesmas** 7 janelas (linhas 249-255), variando apenas qual coluna le (`switch(mode)`,
+  linhas 264-266).
+
+Uma corrida, uma serie, um estimador; quatro detrends. Isso e **comparacao de metodos com
+vencedor declarado**, nao duas medicoes de objetos diferentes. A saida "convive" cai pelo
+codigo, independentemente de como se leia a prosa.
+
+### 3.4 — O produtor declara o mesmo, no proprio cabecalho e no banner de execucao
+
+`m2_ec_logdetrend.cpp`, verbatim:
+
+| linha | texto |
+|--:|---|
+| 2 | `// Insight: drift de Σa_p/√p é C·log(X), NÃO μ·π(X)` |
+| 7 | `//   LIN:  S - μ·π(X)                    (antigo, impreciso)` |
+| 8 | `//   LOG:  S - C·log(X)                  (correto pela teoria)` |
+| 142 | `printf("  Drift correto: C*log(X), NAO mu*pi(X)\n");` |
+
+O programa que gerou os quatro numeros imprime, **em toda execucao**, que o drift do metodo
+linear e o errado. `antigo, impreciso` contra `correto pela teoria` e relacao de sucessao.
+
+### 3.5 — A mesma frase, na sua ocorrencia mais antiga, ja era dita *sobre* o 0.894
+
+`resultados_m2_ec_2026-05-16.md` (base de `C-012`, dois dias depois da data que a linha 101
+carrega), linhas 40-41, verbatim:
+
+> `O detrending linear (m2_ec_fast.cpp) subtraiu μ·π(X) onde μ = drift médio,`
+> `reduzindo θ de 1.10 → 0.894. Mas o drift correto é **logarítmico**, não linear.`
+
+e linha 61:
+
+> `- θ_raw = 0.918, θ_linear = 0.894 → θ_log previsto ≈ 0.5-0.6`
+
+Este e o achado literal da celula de Evidencia, e no documento em que ele aparece pela
+primeira vez ele e enunciado **como oracao adversativa contra o 0.894** (`Mas o drift correto
+é logarítmico`), com o 0.894 explicitamente posicionado como estacao intermediaria de uma
+previsao que o substitui. Nao ha leitura desta passagem em que ela sustente o numero.
+
+### 3.6 — O documento que discorda (conflito C1) e o que ele **nao** faz
+
+`resultados_m2_ec_logdetrend_v2_2026-05-17.md` diz o oposto sobre o metodo:
+
+| linha | verbatim |
+|--:|---|
+| 9 | `\| S₂ ~ μ·π(X) \| **1.000000** \| Drift é EXATAMENTE linear no número de primos \|` |
+| 29 | `**O detrending linear (μ·π) está CORRETO.** O R²=1.000000 prova isso.` |
+| 59 | `2. **θ_LIN = 0.893 é GRH-consistente**: \|S\| ~ √(X/ln X) = X^{0.5}/√(ln X)` |
+| 60 | `3. **θ_DEG* < 0.893 são ARTEFATOS** de detrending imperfeito` |
+
+**Medicao propria, e e o ponto:** a string `0.547` ocorre **0 vezes** no `v2`
+(`grep -c "0\.547"` devolve `0`), e o modo `LOG (C·ln X)` **nao aparece na tabela dele**. A
+tabela do `v2` (linhas 16-25) traz RAW, LIN, DEG1(lnX)=0.628, DEG2=0.617, DEG3=0.602,
+TWO-PASS=0.692, QUAD(pi)=0.834 — sete modos, nenhum deles o 0.547. O `DEG1(lnX) = 0.628` e
+numericamente o `LOGFIT` do documento-base, nao o `LOG`.
+
+Consequencia para o criterio de morte: **o `v2` nao reabilita o `0.894`/`0.893` contra o
+`0.547`; ele nunca mede o `0.547`.** A clausula `θ_DEG* < 0.893 são ARTEFATOS` (linha 60)
+alcanca o `0.547` apenas por extensao de familia, e a extensao nao e medida em lugar nenhum.
+Portanto o conflito `C1` e real sobre **o metodo**, e mesmo assim nao produz a leitura
+"convive": nenhum dos dois documentos trata `0.894` e `0.547` como objetos distintos — um diz
+que o log corrige o linear, o outro diz que o linear esta certo e os concorrentes sao
+artefatos. **Discordancia sobre o mesmo objeto, nao divisao de objetos.**
+
+### 3.7 — A frase da Evidencia e a que a fronteira usa para abandonar a abordagem
+
+| onde | linha | verbatim |
+|---|--:|---|
+| `REGISTRY.md` | 249 | `\| 8 \| ~~M₂ EC: detrend logarítmico + escala 10¹⁰~~ \| F-02 \| ❌ RETRATADO \| Abordagem abandonada \|` |
+| `F-02_curvas_elipticas.md` | 70 | `- [ ] ~~M₂ com detrend logarítmico~~ → abordagem abandonada` |
+| `F-02_curvas_elipticas.md` | 30-31 | `~~C-013~~ "θ_EC = 0.894 mede GRH" — RETRATADO. / Valor reflete variância trivial de random walk, não estrutura espectral.` |
+
+(No original de `F-02:30` o `C-013` esta entre colchetes duplos de wikilink; removidos aqui e
+declarados, pela mesma razao que `prova-contexto.md` declara — `OP-120`.)
+
+## 4. Veredicto contra o criterio de morte
+
+**A base de `C-013` classifica o detrend linear como insuficiente e apresenta `theta_LOG` como
+a correcao. A saida e `substitui`, nao `convive`. A oportunidade nao morre.**
+
+O que sustenta, em ordem de forca:
+
+1. o codigo: LINEAR e LOG sao a mesma corrida, a mesma serie e o mesmo estimador (3.3) —
+   isto sozinho elimina a saida "convive", que exige objetos diferentes;
+2. a base auto-declarada: `insuficiente` (linha 11) contra `MELHOR` (linhas 12, 65) (3.2);
+3. o produtor: `antigo, impreciso` contra `correto pela teoria` (3.4);
+4. a ocorrencia mais antiga da frase da Evidencia, dita como adversativa contra o 0.894 (3.5);
+5. o documento dissidente nao oferece a saida "convive" — ele nem mede o 0.547 (3.6).
+
+Em consequencia, e **limitado ao que o criterio pergunta**: a celula de Evidencia da linha 101
+nao e *incompleta*; ela cita, como suporte do valor, o achado que a base usa para aposentar o
+metodo do valor. Isso e o antecedente da segunda saida do criterio.
+
+**Nao classifico severidade.** O criterio de morte associa a segunda saida a "defeito real" e
+a primeira a `menor`; escolher a severidade e merito, e merito e do `revisor-critico`
+(papel secoes 8 e 10). Nao escrevo em `obsidian/` e nao promovo claim.
+
+## 5. Anomalias (papel secao 7) — reportadas antes de interpretar
+
+### A1 — `theta_RAW = 1.200` e exatamente o teto da grade de busca, nao uma medicao
+
+- **Esperado:** que os quatro theta da tabela fossem estimativas interiores ao espaco de busca;
+- **Observado:** `find_theta` varre `alpha = -0.3 + 1.0*ti/3999.0` com `ti` em `[0,3999]`
+  (`m2_ec_logdetrend.cpp:261`), logo `alpha` em `[-0.3, 0.7]`, e retorna `ba+0.5` (linha 279),
+  logo **theta em `[0.2, 1.2]`**. O valor publicado para RAW e `1.200`
+  (`resultados_m2_ec_logdetrend_2026-05-17.md:10`) — **o maximo exato atingivel**;
+- **Por que e estranho:** um estimador que devolve o extremo da grade nao mediu o extremo, ele
+  foi censurado por ele. O verdadeiro theta_RAW pode ser qualquer valor maior ou igual a 1.2.
+  E o titular do documento-base e `reduziu θ de **1.200 → 0.547**` (linha 18): o ponto de
+  partida da reducao anunciada e um artefato de fronteira. Reforco independente: o programa
+  **anterior** (`m2_ec_fast.cpp`) reportou `θ_EC(raw, 50M) = 1.10`
+  (`resultados_m2_ec_2026-05-14.md:8`), interior a grade — a subida 1.10 para 1.200 e do
+  tamanho da distancia ate o teto;
+- **Teste que distingue bug de fenomeno:** rodar `find_theta(0)` com `alpha` em `[-0.3, 1.5]`.
+  Se theta_RAW subir acima de 1.2, era clamp; se ficar em 1.200, e otimo genuino. Nao
+  executavel neste bundle.
+
+### A2 — o programa contradiz a si mesmo sobre qual modo e "o teoricamente correto", e nunca julga o 0.547
+
+- **Esperado:** que o veredito impresso avaliasse o modo que o documento-base chama de MELHOR;
+- **Observado:** a linha 8 do cabecalho chama **LOG** de `(correto pela teoria)`, mas a linha
+  296 chama **LOGFIT** de `the theoretically correct one`, a tabela M2 impressa e a do
+  `logfit` (linhas 299-309), o diagnostico usa `a_opt = t_logfit - 0.5` (linha 311) e **as
+  tres ramificacoes do bloco Verdict (linhas 324-333) testam `t_logfit`, nunca `t_log`**;
+- **Por que e estranho:** o numero que virou o Veredicto do documento (`theta_LOG = 0.547`) e o
+  unico dos quatro que o portao de sucesso do proprio programa nao avalia. O gate
+  `fabs(t_logfit-0.5)<0.08` teria disparado com `t_log=0.547` (`|0.547-0.5| = 0.047`) e nao
+  dispara com `t_logfit=0.628` (`0.128`);
+- **Teste:** trocar `t_logfit` por `t_log` no bloco Verdict e reexecutar. Nao executavel aqui.
+
+### A3 — o `C` do modo "correto pela teoria" vem do fit que o mesmo documento chama impreciso
+
+`logg = s.s2r - fit.A*log(s.X)` (linha 243) usa `fit.A` do mesmo minimos-quadrados cujo
+`R²=0.376` o documento-base chama `impreciso` (linha 13) e o `v2` chama `Péssimo` (linha 10).
+O `C·ln X` nao e derivado de teoria; e calibrado por um ajuste declarado ruim. Nao altera a
+resposta ao criterio de morte — que e sobre o que a base **declara** —, mas limita o quanto o
+`0.547` pode carregar.
+
+### A4 — o produtor nao confere nenhum valor tabelado (papel secao 3)
+
+`grep -iE "78498|664579|5761455|50847534|assert|expected|verif"` em `m2_ec_logdetrend.cpp`
+devolve **0 ocorrencias**. O programa imprime `Total: 50847534 primos`
+(`resultados_m2_ec_logdetrend_2026-05-17.md:56`), que coincide com pi(10^9) = 50.847.534
+tabelado — mas coincidir na saida nao e o mesmo que **conferir na saida**: nenhuma linha do
+fonte compara contra valor conhecido nem aborta em divergencia. Registro como limite dos
+quatro numeros, nao como refutacao deles.
+
+## 6. O que eu NAO medi
+
+- **nao reexecutei nada.** Nenhum dos theta (`1.200`, `0.894`, `0.893`, `0.547`, `0.628`) foi
+  recomputado. Toda a entrega e leitura verbatim de fontes de digest conferido;
+- **nao decidi se `0.894` e `0.893` sao a mesma medicao.** Sao programas diferentes
+  (`m2_ec_fast.cpp` em 14/mai contra `m2_ec_logdetrend.cpp` em 17/mai) com CV quase igual
+  (0.686 contra 0.68). O output bruto que decidiria — `m2_logdetrend_results.txt` — esta
+  **fora do bundle** por estar em UTF-16LE (`OP-098`, aberta). Continua aberto, e e o criterio
+  de morte de `OP-033`, nao o meu;
+- **nao decidi qual valor vale** (`0.894`, `0.893` ou `0.547`). Isso e revisao cientifica do
+  dono, como `OP-033` ja dizia;
+- **nao julguei o merito de `C-108`** (`REGISTRY:108`), que declara que o estimador `Σa_p/√p`
+  mede a variancia trivial diagonal e forca `theta` para 0.5 com ou sem GRH — o que, se de pe,
+  aposenta `0.894` **e** `0.547` juntos. Ele esta no bundle e eu o li; medir se `X <= 20000`
+  autoriza retratar medicoes a 10^8-10^9 tem oportunidade propria e anterior (`OP-031`, citada
+  por `OP-033`), e nao e desta tarefa;
+- **nao verifiquei** a citacao de `m2_ec_psiE.cpp` (`θ_EC (Σa_p/√p, ANTIGO): 0.894 (era soma
+  ERRADA!)`) que `OP-033` e `OP-156` reportam: esse `.cpp` **nao esta no bundle**. Entra como
+  medicao alheia nao reconferida, e nao sustenta nada acima;
+- **nao li** a segunda copia do documento-base
+  (`legacy/labs/curvas_elipticas_schoof/resultados/resultados_m2_ec_logdetrend_2026-05-17.md`),
+  excluida da montagem por nao ser autoritativa;
+- **nao toquei** em `obsidian/`, nao promovi claim, nao classifiquei severidade.
+
+## 7. Limite do que eu afirmo
+
+1. Afirmo **o que os documentos declaram**, nao que a declaracao esteja cientificamente certa.
+   "A base chama o LINEAR de insuficiente" e um fato documental verificavel por `grep`; "o
+   LINEAR e insuficiente" nao e afirmado aqui;
+2. o conflito `C1` **permanece aberto**. A secao 3.6 mostra que ele nao gera a saida "convive",
+   nao que ele esteja resolvido. Qual dos dois documentos de 17/mai esta certo sobre o metodo
+   e merito, e nao e desta tarefa;
+3. **o terceiro estado (`C3`) nao e acomodado pelo criterio.** As duas saidas pressupoem claim
+   vivo; o acervo declara `C-013` retratado em quatro sitios (`REGISTRY:21`, `REGISTRY:22`,
+   `F-02:7`, `F-02:30`) e o ledger `RETRACTIONS.md` **nao o registra** — `grep -F "C-013"` e
+   `grep -F "0.894"` dao **0** nas 13 entradas; `R-09` retrata o enunciado de `C-012` e `R-10`
+   retrata `"θ_S1=0.363"`, numero e estimador diferentes. Isso esta medido e aberto em `OP-136`
+   e `OP-156`, que eu reconferi contra as fontes congeladas e **confirmo nesta leitura**, sem
+   herda-las. Minha resposta e ao criterio como escrito; a existencia do terceiro estado e
+   declarada, nao decidida;
+4. o rotulo `R2` e minha leitura declarada: a escada `R0-R4` nao esta definida no bundle;
+5. `A1` e `A2` sao leituras de fonte, nao execucoes. O `.txt` de saida que as confirmaria ou
+   derrubaria esta excluido do bundle (`OP-098`).
+
+## 8. Classificacao (papel secao 8)
+
+- **Estado de execucao:** `passou` — a execucao satisfez o criterio pre-registrado da secao 1.
+  Isto **nao** significa hipotese provada nem claim confirmado;
+- **Rigor alcancado:** R2, com a ressalva da secao 7.4;
+- **O criterio de morte nao matou a oportunidade:** ele resolve na segunda saida.
+
+## 9. Propostas
+
+Quatro oportunidades em `outbox/propostas.md` (`A1`, `A2`, `A4`, e o `C3` que
+`prova-contexto.md` mandou registrar). Nao as julgo nem as confirmo (papel secoes 9.5 e 10).
+
+## research/revisoes/RC-T-049-a-entrega-le-a-celula-evidencia-da-linha-101-como-suporte-do.md
 
 ---
-
-## Verificação posterior — a marcação de `C-012` não escolheu nada, e o `REGISTRY` era o único fora de passo
-
-Registrado em 2026-08-14, depois de a revisão independente de `OP-038` levantar a dúvida de
-se marcar `C-012` teria antecipado uma escolha que a §3.8 da entrega de `T-033` reservava ao
-dono. **Não antecipou**, e a verificação mostra algo mais forte.
-
-**As três opções da §3.8, e o que cada uma faz com `C-012`:**
-
-| opção | `C-012` | `C-013` |
-|---|---|---|
-| **A** | `❌ R-09` | `❌ R-10` |
-| **B** | retira da lista de retratados | idem |
-| **C** | `❌ R-09` | rebaixado por cláusula |
-
-`A` e `C` fazem **a mesma coisa** com `C-012`. Marcá-lo é a interseção das duas, e a escolha
-real entre elas — que segue do dono — é sobre `C-013`, deixado intacto e rastreado por
-`OP-053`.
-
-**A opção `B` está praticamente vedada, e não por opinião minha.** Ela exigiria, cumulativamente:
-
-1. editar `obsidian/brain/.research/RETRACTIONS.md`, cuja linha 19 diz *"REGRA: Para adicionar,
-   APENAS adicionar nova linha no final. **NUNCA editar linhas existentes**"*;
-2. reverter `obsidian/brain/fronteiras/F-02_curvas_elipticas.md:27`, que **já** escreve
-   o claim riscado como wikilink, seguido de *"Σa_p/√p é a soma correta para M₂ EC — RETRATADO"* — a fronteira aplicava a
-   convenção há meses;
-3. retratar `C-108`, que está `✅` e diz *"Explica R-09/R-10"* (`REGISTRY.md:110`).
-
-**Ninguém no acervo defende que `R-09` está errada.** A busca por quem afirme hoje que
-`Σa_p/√p` é a soma correta devolve apenas citações da frase **retratada**. Em sentido oposto,
-`obsidian/brain/propostas_arquivadas/P-009_.../PROPOSTA.md:15` trata `R-09` como vinculante e
-**condiciona a enação** de uma proposta a demonstrar que o estimador remove o termo trivial.
-
-**E o defeito já tinha sido nomeado, há quase três meses.** A auditoria de 19/mai — integrada
-ao canônico hoje mesmo, como `research/linhagens/ces/CES-auditoria-m2-ec-2026-05-19.md:49` —
-registra: *"`obsidian/brain/REGISTRY.md` **ainda lista `C-012` como confirmado**"*, ao lado de
-`R-09` em `RETRACTIONS.md`. É a mesma auditoria cujo bloqueio o cabeçalho da preparação
-apagava (`OP-042`).
-
-Ou seja: `RETRACTIONS.md`, `F-02` e uma auditoria de maio já tratavam `C-012` como retratado.
-**O `REGISTRY` era o único fora de passo**, e a marcação o pôs em linha com os três — não
-resolveu mérito científico nenhum.
-
-**O que continua aberto, e é de mérito:** se a verificação de `C-108` a `X ≤ 20000` autoriza
-retratar claims medidos a `10⁸`–`10⁹` (§3.5-B3). Essa pergunta tem oportunidade própria e
-anterior — `OP-031`, sobre a razão de `C-108` não se manter fora da década testada — e a
-marcação de `C-012` não a decide nem a impede.
-
-**A revisão adversarial que eu havia encomendado para tentar derrubar este raciocínio não
-chegou a concluir** (limite de sessão). A verificação acima foi feita por leitura direta dos
-arquivos citados, e cada afirmação traz o caminho e a linha.
-
-## research/oportunidades/OP-136-a-retratacao-de-c-013-e-afirmada-em-4-lugares-e-registrada-e.md
-
----
-id: OP-136
-tipo_documento: investigacao.oportunidade
-estado_documental: ativo
-autoria: Guilherme Farias Lima
-tipo: defeito
-classe_defeito: divergencia-nao-comparada
-estado: aberta
-origem: T-045 (proposta 2 do executor agente-3, encaminhada por agente-5 no parecer RC-T-045)
-papel_alvo: revisor-critico
-criado_em: 2026-08-16
-atualizado_em: 2026-08-16
----
-
-# OP-136 — a retratacao de C-013 e afirmada em 4 lugares e registrada em 0: F-02 traz enunciado e motivo sem R-NN, e a linha 21 do REGISTRY afirma junto com a 22
-
-## Oportunidade
-
-Existe no acervo uma retratacao **completa em conteudo** — enunciado retratado, motivo e marca
-de riscado — que **nunca recebeu `R-NN`** e nao existe em nenhuma das duas copias do ledger de
-retratacoes. Falseavel: se `grep -F "C-013"` devolver linha em `obsidian/brain/.research/RETRACTIONS.md`
-ou em `obsidian/brain/REGISTRY.md` §3, este achado morre.
-
-## Por que vale
-
-**Medido em 2026-08-16 contra o bundle congelado de `T-045`** (digests conferidos em
-`research/tarefas/T-045/bundle/prova-contexto.md`; `REGISTRY.md` = `6b62cde3…606003`,
-`RETRACTIONS.md` = `662e222b…da902d`, `F-02` = `9dc44baf…d67ae7`).
-
-Comando: `grep -n -F "C-013"` sobre os quatro arquivos do legado no bundle.
-
-| onde | linha | o que diz | e ledger? |
-|---|--:|---|:--:|
-| `obsidian/brain/REGISTRY.md` | 21 | `- **Claims confirmados**: C-010–C-019 (exceto C-012, C-013 retratados), …` | nao |
-| `obsidian/brain/REGISTRY.md` | 22 | `- **Claims retratados**: C-012, C-013 (R-09, R-10) — …` | nao |
-| `obsidian/brain/fronteiras/F-02_curvas_elipticas.md` | 7 | `retracted: [C-012, C-013]` | nao |
-| `obsidian/brain/fronteiras/F-02_curvas_elipticas.md` | 30-31 | `~~[C-013]~~ "θ_EC = 0.894 mede GRH" — RETRATADO.` (no legado o alvo e wikilink de colchete duplo; aqui em colchete simples, por `validar.js`) / `Valor reflete variância trivial de random walk, não estrutura espectral.` | nao |
-| `obsidian/brain/.research/RETRACTIONS.md` | — | **0 ocorrencias** | **sim** |
-| `obsidian/brain/REGISTRY.md` §3 (216-232) | — | **0 ocorrencias** | **sim** |
-
-**Quatro afirmacoes, zero registros.** E a linha 101 do mesmo `REGISTRY` continua com `⚠️`,
-sem a marca `~~…~~ ❌ R-NN` que a convencao aplica em `C-004`, `C-034`, `C-046` e, desde
-14/ago, `C-012` (`REGISTRY.md:100`).
-
-**O enunciado que `F-02:30` risca nao e o que `REGISTRY:101` registra**, e a diferenca e de
-tipo:
-
-- `REGISTRY:101` — `θ_EC(Σa_p/√p, detrend linear) = 0.894` — afirma o **valor de uma medicao**;
-- `F-02:30` — `"θ_EC = 0.894 mede GRH"` — afirma uma **interpretacao**, sem estimador nem detrend.
-
-Uma pode ser falsa com a outra de pe: `0.894` pode ser o numero certo daquele estimador **e**
-nao medir GRH nenhum.
-
-**Por que `OP-053` nao alcanca isto.** `OP-053` supoe que so o resumo da linha 22 afirma a
-retratacao, e por isso descreve a saida (3) como *"tirar `C-013` da linha 22"*. A medicao acima
-mostra a premissa falsa: executada como escrita, a saida (3) deixaria **tres** afirmacoes de pe,
-e uma delas (`REGISTRY:21`) **dentro do proprio arquivo** que a saida pretende consertar. A
-contradicao nao migraria para entre arquivos — ela ficaria onde esta.
-
-**A forma que vale fora deste caso:** o acervo admite retratacao sem numero, e nenhuma varredura
-de ledger a enxerga. `OP-011` mede o lado oposto (retracao sem claim que se declare retratado);
-aqui e claim que se declara retratado sem retracao que o registre.
-
-## Custo estimado
-
-Baixo em execucao, alto em autoridade. As quatro linhas vivem em `obsidian/`, que e do dono, e
-qualquer edicao no `REGISTRY` custa a recertificacao das entidades
-(`research/ferramentas/recertificar.js`, um comando). O que a encarece nao e a escrita: e
-**decidir se `0.894` esta derrubado**, que e medicao e nao bibliografia, e que e o objeto de
-`T-058`. Ate `T-058` responder, o conserto honesto e de forma, nao de merito: fazer as quatro
-afirmacoes concordarem entre si e com o ledger, na direcao que a medicao indicar.
-
-## Critério de morte
-
-Rodar `grep -n -F "C-013"` em `obsidian/brain/.research/RETRACTIONS.md` e no recorte §3 de
-`obsidian/brain/REGISTRY.md`. Se qualquer das duas devolver linha, existe registro e este
-achado morre. Falha tambem, por motivo oposto, se a contagem de afirmacoes nao for 4: recontar
-antes de qualquer conserto — a medicao anterior, na entrega de `T-045`, disse **tres** e omitiu
-`REGISTRY:21`.
-
-Falha ainda se `F-02:30` for lido como registro de retratacao pela convencao do projeto (isto e,
-se `~~[C-NNN]~~ … — RETRATADO` bastar sem `R-NN`): nesse caso nao ha retratacao sem numero, e
-o defeito e so a ausencia da marca na linha 101.
-
-## Busca de duplicata
-
-Buscado em `research/oportunidades/*.md` (nao-log) por `C-013`, `RETRACTIONS`, `F-02`, `ledger`
-e `retratac`.
-
-- **`OP-053`** — e a origem de `T-045` e trata da **metade `R-10`** do resumo da linha 22. Sua
-  premissa declarada (*"o resumo afirma e a secao 3 nao registra"*) e o que esta oportunidade
-  corrige em extensao: sao quatro afirmacoes, nao uma. Nao e duplicata — e o que sobra depois de
-  `OP-053` ser respondida, e muda o dimensionamento da saida (3) dela;
-- **`OP-033`** (encerrada) e **`OP-057`** (`em_tarefa`, virou `T-049`) — tratam da **linha 101**:
-  o valor contra a propria celula de Evidencia. Objeto distinto: la a linha existe e se
-  contradiz; aqui a retratacao e afirmada e nao existe onde as retratacoes moram;
-- **`OP-011`** (`em_tarefa`) — 10 das 13 retratacoes sem claim que se declare retratado. **Eixo
-  oposto**, e por isso vizinha e nao duplicata: la falta o claim do lado da retracao, aqui falta
-  a retracao do lado do claim. `R-09` e `R-10` aparecem na lista de orfas dela;
-- **`OP-032`** — duas causas para `R-06`. Mesma familia de ledger, outro registro;
-- **`OP-074`**, **`OP-093`** — varredura de `RETRACTIONS` por lista de termos. Sao sobre o
-  **metodo** da varredura; esta e sobre o que a varredura, mesmo correta, nao classifica como
-  retratacao.
-
-Nenhuma oportunidade cobre "retratacao afirmada fora do ledger, com enunciado e motivo, sem
-`R-NN`". Nova.
-
-## Decisão
-
-<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
-
-## research/oportunidades/OP-156-o-objetivo-de-t-058-e-o-enunciado-verbatim-de-c-013-claim-re.md
-
----
-id: OP-156
-tipo_documento: investigacao.oportunidade
-estado_documental: ativo
-autoria: Guilherme Farias Lima
-tipo: defeito
-classe_defeito: divergencia-nao-comparada
-estado: aberta
-origem: T-058
-papel_alvo: diretor
-criado_em: 2026-08-18
-atualizado_em: 2026-08-18
----
-
-# OP-156 — o objetivo de T-058 e o enunciado verbatim de C-013, claim RETRATADO: REGISTRY linha 22 e F-02 frontmatter listam C-013 em retratados, a linha 101 do mesmo REGISTRY ainda a marca com warning, e nada comparou o objetivo da tarefa contra o registro de retratacao antes de ela entrar na fila
-
-## Oportunidade
-
-O objetivo de `T-058` — *"sob detrend linear (`μ·π(X)`) em `Σa_p/√p`, o expoente `θ` medido
-converge a `0.894`"* — é o enunciado **verbatim** de `C-013`, e `C-013` é claim **retratado**;
-o portão de precedência (`montador-contexto.md` §2) só existe em prosa de papel, e nenhuma
-ferramenta compara o objetivo de uma tarefa contra o registro de retratação antes de ela
-entrar na fila.
-
-## Por que vale
-
-O que foi medido, por fonte:
-
-| fonte | linha | o que diz |
-|---|---|---|
-| `obsidian/brain/REGISTRY.md` | 101 | `C-013 \| θ_EC(Σa_p/√p, detrend linear) = 0.894 \| ⚠️ \| Drift residual é logarítmico \| 14/mai` |
-| `obsidian/brain/REGISTRY.md` | 22 | "**Claims retratados**: C-012, C-013 (R-09, R-10)" |
-| `obsidian/brain/REGISTRY.md` | 21 | "Claims confirmados: C-010–C-019 (**exceto C-012, C-013 retratados**)" |
-| `obsidian/brain/fronteiras/F-02_curvas_elipticas.md` | 7 | `retracted: [C-012, C-013]` |
-| `obsidian/brain/fronteiras/F-02_curvas_elipticas.md` | 30 | `~~C-013~~ "θ_EC = 0.894 mede GRH" — RETRATADO.` — **no original o `C-013` vem entre colchetes duplos de wikilink**; removidos aqui, e declarados, porque `validar.js` resolve wikilink dentro de citacao verbatim e reprova o preflight (`OP-120`). Adulterar a citacao em silencio e o defeito que `OP-120` mede; declarar a elisao nao e |
-| `obsidian/brain/.research/RETRACTIONS.md` | — | **não contém** `C-013` nem `0.894`; o `R-10` do ledger fala de `"θ_S1=0.363"`, número e estimador diferentes |
-
-A comparação entre o objetivo da tarefa e a linha 101 do `REGISTRY` é literal: os dois dizem
-`Σa_p/√p`, `detrend linear` e `0.894`. Não é proximidade temática — é o mesmo enunciado.
-
-O estimador também está retratado por conta própria: `C-012` (*"Σa_p/√p é soma correta para
-M₂ EC"*) caiu por `R-09`, e o próprio produtor declarado no critério de morte imprime a
-retratação na tela — `obsidian/brain/codigo/pesquisas/primos_curva_eliptica/codigo/m2_ec_psiE.cpp:288`
-escreve `θ_EC (Σa_p/√p, ANTIGO): 0.894 (era soma ERRADA!)`.
-
-E o mecanismo já foi medido e **confirmado** contra a linha: `C-108` (`REGISTRY.md:110`)
-mostra que `S(X)=Σa_p/√p` mede a variância trivial diagonal `Σa_p²/p ~ X/ln X`, invariante à
-ordem, o que força `θ→0.5⁻` **com ou sem GRH**. Ou seja: a resposta que `T-058` iria medir
-não distingue as saídas (2) e (3) de `OP-053`, porque o estimador não carrega o sinal que a
-escolha exige.
-
-Há ainda divergência numérica não comparada dentro do próprio lado retratado: o documento
-base de `C-013` (`resultados_m2_ec_logdetrend_2026-05-17.md`) mede **`0.893`** para LINEAR e
-chama o método de *"insuficiente"*, enquanto `resultados_m2_ec_2026-05-16.md:47` e a linha 101
-do `REGISTRY` guardam **`0.894`**. O mesmo documento base já dá `θ_LOG = 0.547` como melhor
-resultado — isto é, a base citada como evidência de `C-013` é a que a substitui.
-
-Aplicando `montador-contexto.md` §2, a leitura conservadora prevalece na divergência entre a
-linha 22 (retratado) e a linha 101 (⚠️): **retratado**. Logo *"a linha está morta antes de
-nascer; registre e não monte"* — e `T-058` foi bloqueada por isto.
-
-O que se perde ao não fazer: a tarefa volta à fila na próxima reescopagem e outro montador
-refaz a mesma varredura à mão. O portão que a barrou é prosa de papel, não código: `T-058`
-atravessou proposta (executor de `T-045`), confirmação (`agente-5`) e criação sem que nada
-comparasse o objetivo contra `RETRACTIONS.md`/`REGISTRY.md`.
-
-## Custo estimado
-
-Baixo para o conserto de fila (decidir o destino de `T-058`: reescopar para o estimador que
-`C-108` indica, ou cancelar por já respondida).
-
-Médio para o conserto estrutural — dar ao portão de precedência um instrumento: uma checagem
-que, na criação da tarefa, case constantes e termos técnicos exatos do objetivo contra
-`REGISTRY.md` e `RETRACTIONS.md`. Fica caro por dois motivos já medidos: as duas cópias do
-ledger divergem (`OP-137`) e a varredura por lista de grafias perde ocorrências quando não
-cobre unicode, ASCII e LaTeX (`OP-074`, `OP-093`, `OP-147`) — foi por isso que aqui a busca
-foi por constante (`0.894`) e por ID (`C-013`), e não por tema.
-
-## Critério de morte
-
-A tarefa derivada falha se, com o objetivo de `T-058` como entrada, a checagem automática
-**não** apontar `C-013` — ou se apontar `C-013` para objetivos que não citam nem `0.894`
-(também nas grafias `0,894` e `0.893`), nem `Σa_p/√p` (também `\sum a_p/\sqrt p`,
-`Sigma a_p/sqrt p`), nem `C-013`/`C-012`/`R-09`.
-
-## Busca de duplicata
-
-Buscado por constante e por ID, não por tema:
-
-- `grep -rn "0\.894"` no repositório: 30 ocorrências fora de `research/tarefas/`, das quais as
-  de `obsidian/brain/` e `obsidian/labs/` fixam o valor em `C-013`/`m2_ec_fast.cpp`;
-- `grep -rn "C-013"`: 20 ocorrências fora de `research/tarefas/`;
-- `RETRACTIONS.md` inteiro lido (2.593 B, 13 entradas) — sem `C-013`, sem `0.894`, sem `θ_EC`.
-
-Encontrado como **precedente parcial, não duplicata**:
-
-- `research/entregas/T-014-retratacoes.md` §Achado 2 — mede a mesma contradição interna do
-  `REGISTRY` (linha 21/22 contra linha 101) e a classifica em *"(c) contradição vigente —
-  **não tocar**, revisão científica"*. Mede o `REGISTRY`; **não** toca em tarefa da fila;
-- `research/entregas/T-033-revisao-critica.md` — registra que a escolha `C-012`/`C-013`
-  continua sendo do dono e que a entrega deliberadamente **não** escolheu; anota a linha 101
-  como incoerente com o próprio documento base. Também não alcança a fila.
-
-Nenhum dos dois cobre o que esta oportunidade mede: que uma tarefa **nova** entrou na fila
-com o enunciado retratado como objetivo, e que o portão que deveria barrá-la não tem
-instrumento. Por isso `papel_alvo: diretor` — `T-058` está bloqueada e a saída (reescopar ou
-cancelar/decompor) é dele.
-
-## Decisão
-
-<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
-
-## research/revisoes/RC-T-045-a-entrega-conta-tres-lugares-afirmando-a-retratacao-de-c-013.md
-
----
-id: RC-T-045
+id: RC-T-049
 tipo_documento: avaliacao.revisao_critica
 estado_documental: ativo
 autoria: Guilherme Farias Lima
-alvo_entidade: T-045
-severidade: maior
+alvo_entidade: T-049
+severidade: bloqueante
 estado: aberta
-ator: agente-5
-origem: T-045, ordem de revisor-critico de agente-5 em 2026-08-16
-criado_em: 2026-08-16
-atualizado_em: 2026-08-16
+origem: revisao critica de RES-T-049 por agente-2
+criado_em: 2026-08-19
+atualizado_em: 2026-08-19
 ---
 
-# RC-T-045 — a entrega conta tres lugares afirmando a retratacao de C-013 e sao quatro: REGISTRY linha 21 fica de pe depois da saida (3), e a contradicao nao migra para entre arquivos
-
-> Campo `ator` escrito a mao: `revisao-critica.js criar` nao o emite (`OP-108`, roteada para
-> este papel nesta ordem). Sem ele o parecer nao diz quem julgou.
+# RC-T-049 — a entrega le a celula Evidencia da linha 101 como suporte do valor sem medir a funcao da coluna, e nas quatro linhas nao-aprovadas do mesmo REGISTRY essa coluna carrega a evidencia do status, nao do claim
 
 ## Contrato e execução
 
-**O que `T-045` prometeu.** O `criterio_de_morte` tem duas perguntas literais e uma clausula:
-(a) `R-10` menciona `C-013` em qualquer campo, ou seu enunciado e o de `C-013` sob outra
-redacao? (b) alguma das 13 retratacoes menciona `θ_EC`, `0.894` ou `detrend linear`? Se (a) e
-(b) forem negativas, *"nenhuma retrata `C-013` e a saida e (2) ou (3) — e a escolha entre elas
-depende de o 0.894 estar ou nao derrubado, que e medicao e nao bibliografia"*.
+**O que a entrega promete.** `RES-T-049` responde ao critério de morte de `T-049`: lendo a
+base de `C-013`, o achado *"Drift residual é logarítmico"* **substitui** `0.894` ou
+**convive** com ele? A entrega conclui `substitui`, declara `estado_execucao: passou` e
+`rigor: R2`, e não classifica severidade (deixa para este papel).
 
-**O que a entrega mediu.** As duas perguntas, contra o bundle congelado, e declarou a clausula
-indecidivel pelo corpus. Rigor declarado: R1, leitura documental.
+**O que o artefato de fato mede.** Leitura verbatim de 9 fontes legadas congeladas, com
+digest conferido. Reconferi cada medição citada contra as mesmas fontes congeladas do bundle:
 
-**Reproduzi por conta propria**, sem herdar a lista de termos do executor, contra
-`research/tarefas/T-045/bundle/arquivos/`:
-
-| verificacao | resultado | bate com a entrega? |
+| §  | afirmação da entrega | reconferência do revisor |
 |---|---|:--:|
-| digests de `REGISTRY.md`, `RETRACTIONS.md`, `F-02`, `m2_generic_run.cpp` (`sha256sum` contra `bundle/prova-contexto.md`) | 4/4 conferem (`6b62cde389b4…`, `662e222bdca8…`, `9dc44baf573f…`, `fa48294e73e6…`) | sim |
-| `C-013`, `θ_EC`, `theta_EC`, `0.894`, `0,894`, `detrend`, `Detrend` nas duas copias do ledger (`grep -o -F` por termo) | **0** em todos, nas duas | sim |
-| `linear` | 1 em `RETRACTIONS`, 2 em `REGISTRY` §3 — nenhuma e detrend (`R-04`, `R-07`) | sim |
-| `√p` e `a_p/` nas duas copias | 1 em cada, e e `R-09` | **acrescento** (a entrega nao tabelou estes dois; a leitura semantica da §2 dela ja os cobria) |
-| `m2_generic_run.cpp` calcula duas estatisticas (leitura das linhas 103-116 e 173-186) | confirmado: `S1 = Σ a_p·log(p)/p [CONVERGENTE, detrend exato]` na 179, `S2 = Σ a_p/√p [detrend linear]` na 182; residuos `s.s1-S1_inf` (173) e `s.s2-mu2*s.n` (174) | sim |
-| `0.894` / `0.363` nos **tres** `.cpp` do bundle | 1 acerto, `m2_ec_psiE.cpp:288`, literal de `printf` | sim |
-| contradicao de 17/mai (leitura verbatim) | `logdetrend:11` diz LINEAR `0.893` *"insuficiente"*; `logdetrend_v2:29,58` diz *"O detrending linear (μ·π) está CORRETO"* | sim |
+| 3.2 | `LINEAR` = `insuficiente` (linha 11), `LOG` = `MELHOR` (linhas 12, 65) | **confere**, verbatim |
+| 3.3 | LIN e LOG são a mesma corrida, mesma série, mesmo estimador, `switch(mode)` | **confere** (`m2_ec_logdetrend.cpp:239-247, 256-284`) |
+| 3.4 | `LIN (antigo, impreciso)` × `LOG (correto pela teoria)`, linhas 7-8 | **confere** |
+| 3.6 | `0.547` ocorre **0** vezes no `v2`; o modo LOG não está na tabela dele | **confere** (`grep -c` = 0; tabela do `v2` traz RAW/LIN/DEG1/DEG2/DEG3/TWO-PASS/QUAD) |
+| 7.3 | `grep -F "C-013"` e `grep -F "0.894"` = 0 nas **13** entradas de `RETRACTIONS.md` | **confere** (13 entradas, 0 acertos) |
+| 7.4 | a escada `R0-R4` não está definida no bundle; `MANIFESTO.md:39` só define `R4` | **confere** |
+| A1 | grade `alpha ∈ [-0.3, 0.7]`, retorno `ba+0.5`, logo `theta ∈ [0.2, 1.2]`; RAW publicado = `1.200` | **confere** |
+| A2 | as três ramificações do `Verdict` (`:324-333`) testam `t_logfit`, nunca `t_log` | **confere** |
+| A4 | `grep -iE "78498\|664579\|5761455\|50847534\|assert\|expected\|verif"` = **0** no fonte | **confere** |
 
-**A lacuna.** A entrega responde a bibliografia e para na clausula, o que o proprio criterio
-autoriza (*"e medicao e nao bibliografia"*). Nao ha lacuna de contrato. A lacuna esta em uma
-medicao de suporte — a contagem de onde a retratacao e afirmada — e e o achado 1.
+Nenhuma medição da entrega foi encontrada falsa. **A lacuna não está nas medições; está no
+passo entre a última medição e a conclusão do §4.**
 
 ## Achados
 
-### 1 — `maior` — sao quatro lugares afirmando, nao tres, e o quarto muda o custo da saida (3)
+### Achado 1 — `bloqueante` — a função da coluna *Evidência* nunca foi medida, e o próprio REGISTRY a contradiz
 
-A entrega afirma, na §5 (*"O bundle mostra **tres** lugares que a declaram"*) e na §11 item 5
-(*"afirmada em **tres** lugares … e registrada em **zero**"*), a tabela `REGISTRY:22`,
-`F-02:7`, `F-02:30`. **Falta `REGISTRY.md:21`**, a linha imediatamente acima da que ela cita:
+A entrega afirma, em §2 e no penúltimo parágrafo do §4:
 
-> `- **Claims confirmados**: C-010–C-019 (exceto C-012, C-013 retratados), **C-106, C-107** …`
+> *"a celula de Evidencia da linha 101 nao e incompleta; ela cita, **como suporte do valor**,
+> o achado que a base usa para aposentar o metodo do valor."*
 
-Medicao: `grep -n -F "C-013" obsidian/brain/REGISTRY.md` no bundle devolve **3** linhas — 21,
-22 e 101 —, e a 21 afirma a retratacao tanto quanto a 22.
+Essa frase é a conclusão que dá conteúdo ao veredito, e ela **pressupõe** que a coluna
+`Evidência` de uma linha do REGISTRY registra suporte ao texto da coluna `Claim`. Isso não é
+medido em lugar nenhum da entrega — é lido como óbvio.
 
-**Por que e `maior` e nao `menor`.** O numero errado e barato; a consequencia dele nao e. A §5
-item 1 usa a contagem para dimensionar a saida (3) de `OP-053`, e conclui:
+Medição própria, nas mesmas fontes congeladas. As linhas **não-aprovadas** do mesmo REGISTRY,
+com o mesmo cabeçalho de coluna (`REGISTRY.md:96-97`, `| ID | Claim | Status | Evidência | Data |`):
 
-> *"Tirar `C-013` da linha 22 deixaria `F-02` declarando a retratacao em dois lugares — o
-> registro continuaria contraditorio, so que **entre arquivos** em vez de dentro de um."*
+| linha | Status | célula `Evidência`, verbatim |
+|--:|:--:|---|
+| 92 (`C-004`) | `❌ R-04` | `Red team: β=1.38, depois k log k` |
+| 100 (`C-012`) | `❌ R-09` | `3 somas comparadas em C++ (10⁸); variância trivial O(X/ln X), não sinal GRH` |
+| 153 (`C-034`) | `❌ R-08` | `Drift ln(x) + confirmation bias` |
+| 168 (`C-046`) | `❌ R-03` | `π-li dominado por zeros` |
+| **101** (`C-013`) | `⚠️` | `Drift residual é logarítmico` |
 
-Com a linha 21 na conta, **isso e falso**: removida a 22, a linha 21 mantem a afirmacao **dentro
-do proprio `REGISTRY`**, que e exatamente a contradicao interna que `OP-053` existe para
-resolver. A saida (3) como redigida nao a resolve. O dono decidiria com o custo errado, e o
-texto encaminhado a `OP-136` herdaria o erro.
+Nas quatro linhas não-aprovadas, a célula `Evidência` carrega **a evidência do status** — o
+que justifica o `❌` —, nunca suporte ao claim. `C-012` (`❌`) é o caso mais próximo: está
+uma linha acima de `C-013`, no mesmo bloco, e sua célula é a razão da retratação. A linha 101
+tem exatamente essa forma: status não-aprovado (`⚠️`) e uma frase curta que **nomeia o
+defeito**.
 
-**Menor conserto:** trocar *"tres"* por **"quatro"** na §5 e na §11-5, acrescentar `REGISTRY:21`
-a tabela da §5, e reescrever a frase de §5-1 para dizer que a contradicao **permanece dentro do
-`REGISTRY`**. Nao altera a resposta as perguntas (a) e (b), e reforca o negativo — quatro
-afirmacoes contra zero registros e mais forte que tres contra zero. **Ja aplicado no
-encaminhamento**: `OP-136` nasceu com a contagem corrigida e com a medicao que a sustenta.
+Sob essa leitura — que é a mais barata e a que o próprio documento pratica quatro vezes — a
+linha 101 **não é incoerente**: ela declara `0.894` por detrend linear, marca `⚠️`, e diz
+*por que* está marcada. Não há citação de suporte que se autoinvalide; há um flag com o motivo
+do flag.
 
-### 2 — `menor` — a §6 rotula como *"a favor de `0.894`"* um documento que nunca escreve `0.894`, e a §8 do mesmo texto diz que nao se sabe se `0.893` e `0.894` sao a mesma medicao
+**Reforço independente, não usado pela entrega:** a coluna `Data` da linha 101 é `14/mai`.
+A frase da célula `Evidência` aparece pela primeira vez no acervo em `16/mai`
+(`resultados_m2_ec_2026-05-16.md:40-41`, citado pela própria entrega em §3.5) e o documento-base
+é de `17/mai`. Uma célula cujo conteúdo é dois a três dias **posterior** à data da própria
+linha é muito mais naturalmente uma **anotação de status acrescentada depois** do que uma
+citação de suporte original — o que fortalece a explicação rival em vez da leitura da entrega.
 
-A tabela da §6 tem a coluna `direcao` ancorada em `0.894` e marca `logdetrend_v2:29`, `:58` e
-`:60` como *"a favor"*. O documento defende `θ_LIN = **0.893**` e o **metodo** (*"O detrending
-linear (μ·π) está CORRETO. O R²=1.000000 prova isso."*, verbatim conferido) — a string `0.894`
-nao ocorre nele. E a propria §8 declara aberto o teste que distinguiria as duas coisas:
-*"comparar o output bruto das duas execucoes … e ver se `0.894` e `0.893` sao a mesma medicao
-com arredondamento diferente ou duas execucoes distintas"*.
+**Menor conserto:** não é refazer a pesquisa. Basta (a) medir a função da coluna `Evidência`
+nas linhas não-aprovadas do REGISTRY — as cinco linhas acima bastam — e (b) reescrever o
+penúltimo parágrafo do §4 para separar o que foi medido do que foi interpretado, por exemplo:
+*"a base substitui o método; se a célula `Evidência` da linha 101 registra suporte ao valor,
+a linha é incoerente; se registra a razão do `⚠️` — como nas quatro linhas `❌` do mesmo
+REGISTRY —, a linha é coerente e o defeito de `OP-057` não existe. Medir a convenção da coluna
+é tarefa própria."* Com isso o parecer deixa de ser bloqueante.
 
-Nao derruba a §6: o empate existe e e real — **no nivel do metodo**, que e o que decide entre
-(2) e (3). Mas como escrito, o quadro afirma sobre o **numero** o que a evidencia sustenta sobre
-o **metodo**, e o faz contra uma pergunta que o mesmo documento declara em aberto.
+### Achado 2 — `menor` — o suporte declarado mais forte do §4 mede `0.893`, e o critério pergunta sobre `0.894`
 
-**Menor conserto:** trocar o cabecalho da coluna de *"direcao [sobre `0.894`]"* para *"direcao
-sobre o detrend linear"*, e anotar na linha do `v2` que o numero dele e `0.893`.
+O §4 ordena os suportes "em ordem de força" e coloca em primeiro:
 
-### 3 — `menor` — *"divergem em texto em 8 das 13"* mistura reescrita substantiva com formatacao de markdown
+> *"o codigo: LINEAR e LOG sao a mesma corrida, a mesma serie e o mesmo estimador (3.3) —
+> **isto sozinho elimina a saida "convive"**, que exige objetos diferentes"*
 
-A §3 conclui 8 de 13 e a propria tabela dela mostra a heterogeneidade: `R-08` diverge por
-**crase** em torno de `dispersao_v2.cpp`, e `R-01` por **campo de evidencia ausente contra `—`**.
-Descontados os dois, a divergencia de conteudo e **6** (`R-02`, `R-03`, `R-04`, `R-11`, `R-12`,
-`R-13`), e apenas uma perde informacao (`R-11`, o `.tex` que vira diretorio).
+Mas a corrida de `m2_ec_logdetrend.cpp` produz `LINEAR = 0.893`, não `0.894`. Medição própria:
+a string `0.894` ocorre **0 vezes** no documento auto-declarado base de `C-013`, e `0.893`
+ocorre 1 vez; o `0.894` vem de `m2_ec_fast.cpp` (14/mai), programa que **não está no bundle**.
+A própria entrega declara, em §6: *"nao decidi se `0.894` e `0.893` sao a mesma medicao. Sao
+programas diferentes"*.
 
-O numero de 8 vai inteiro para a proposta 3, onde vira o titulo do achado. Um conserto de ledger
-dimensionado por 8 e maior do que o defeito.
+Logo o suporte #1, tomado sozinho, elimina "convive" para o par `0.893 × 0.547`, não para o par
+que o critério nomeia. O suporte que de fato alcança `0.894` é o #4 (§3.5), o único trecho do
+acervo que enuncia a frase da Evidência **sobre** o número `0.894`
+(`resultados_m2_ec_2026-05-16.md:40-41`) — e ele vem de um documento que a própria §3.1 da
+entrega classificou como **não sendo a base**.
 
-**Menor conserto:** declarar a particao — 6 substantivas, 2 de formatacao, 5 so de data — e dizer
-que o unico caso que justifica conserto e `R-11`. **Ja aplicado**: `OP-137` nasceu com a tabela
-particionada.
+Não altera o veredito `substitui`: o critério de morte está redigido sobre o **método**
+(*"classificar o detrend linear como insuficiente"*), e a linha 101 declara que seu valor veio
+desse método. Por isso é `menor`, não `maior`.
 
-### 4 — `menor` — a *"anomalia"* da §8 ja estava medida em `OP-033`, que esta no bundle
+**Menor conserto:** trocar a ordem — promover §3.5 a suporte #1 e rebaixar §3.3 a
+*"elimina 'convive' para o par 0.893 × 0.547 medido pelo mesmo programa"* —, e remover o
+advérbio `sozinho`.
 
-A §8 apresenta como anomalia *"reportada antes de interpretada"* o fato de o documento que se
-declara base de `C-013` reportar `θ_LOG = 0.547` e chamar o linear de insuficiente. `OP-033`,
-congelada em `bundle/arquivos/research/oportunidades/`, ja dizia verbatim: *"guarda 0.894
-(detrend LINEAR, que a base classifica como insuficiente)"*, e `OP-057` e a metade dela que
-sobreviveu e virou `T-049`. A §8 cita `T-049` mas nao as duas oportunidades, e por isso a
-medicao parece nova.
+### Achado 3 — `menor` — `rigor: R2` no frontmatter é rótulo sem lastro conferível, e o frontmatter não carrega a ressalva
 
-Nao e defeito de medicao — o que a entrega mediu esta certo e e mais detalhado (linhas 1-2 de
-cada documento de resultado). E defeito de atribuicao.
+A entrega grava `rigor: R2` no frontmatter de `RES-T-049` e só no corpo (§1 e §7.4) declara que
+a escada `R0-R4` não está definida no bundle e que o rótulo é leitura própria. Reconferi:
+`MANIFESTO.md:39` de fato define apenas `R4`. Quem ler o frontmatter — que é o que ferramenta
+lê — recebe um valor conferido; quem ler o §7.4 recebe uma declaração. São coisas diferentes
+no mesmo documento.
 
-**Menor conserto:** uma linha na §8 nomeando `OP-033` e `OP-057` como precedencia.
-
-### 5 — `observacao` (nao e severidade; e nota para quem executar `T-058`)
-
-A §8 registra *"o bundle nao traz esses outputs — `m2_logdetrend_results.txt` … nao esta
-congelado. Lacuna de montagem, registrada, nao contornada"*. Correto quanto ao bundle, e a
-recusa em contornar esta certa. **Mas o arquivo existe no repositorio**, e os programas tambem
-(comando: `find . -iname "*logdetrend*"`):
-
-    obsidian/brain/codigo/pesquisas/primos_curva_eliptica/codigo/m2_logdetrend_results.txt
-    obsidian/brain/codigo/pesquisas/primos_curva_eliptica/codigo/m2_ec_logdetrend.cpp
-    obsidian/brain/codigo/pesquisas/primos_curva_eliptica/codigo/m2_ec_logdetrend_v2.cpp
-    obsidian/brain/codigo/pesquisas/primos_curva_eliptica/codigo/m2_ec_logdetrend_v3.cpp
-
-mais copias em `obsidian/labs/curvas_elipticas_schoof/codigo/`, inclusive
-`m2_ec_logdetrend_scale10.cpp`.
-
-Isto torna `T-058` executavel e barata, e distingue este caso do padrao de `OP-109` (documento
-de medicao sem o programa): aqui o programa existe, o que faltou foi congela-lo.
+**Menor conserto:** o rótulo não precisa sair; a ressalva precisa entrar onde o rótulo está.
 
 ## Explicação rival
 
-**A construida, e a mais barata que produziria o mesmo resultado:** *a coluna de referencia do
-ledger nao e ponteiro de claim, e por isso "nenhuma retracao nomeia `C-013`" nao prova que
-nenhuma o cobre.* Ela tem base: 7 das 13 retratacoes nao nomeiam claim nenhum, e a propria
-`OP-053` registra que a coluna *"mistura o claim retratado com a evidencia que a sustenta"*. Sob
-ela, `C-013` cairia por **`R-09`** — que retrata o estimador `Σa_p/√p`, do qual `C-013` e um caso
-com detrend — e a parentese da linha 22 seria lista, nao pareamento.
+**Construída e não excluída pela entrega — é o Achado 1.**
 
-**Nao derruba a entrega, e por dois motivos que ela mesma escreveu.** Primeiro, a §2 nao para na
-busca de string: le os 13 **enunciados** e mostra que nenhum afirma um valor de `θ` para
-`Σa_p/√p` **com detrend**, que e o que `C-013` afirma. Segundo, a §4 separa medicao de
-interpretacao: `R-09` derruba o estimador como *"soma correta para M₂ EC"*, o que nao torna o
-numero `0.894` falso — pode ser o valor certo de um estimador que nao mede o que se queria.
+A alternativa mais barata que produz exatamente o mesmo conjunto de fatos medidos é: *a coluna
+`Evidência` do REGISTRY, em linha de status não-aprovado, registra a evidência do status e não
+suporte ao claim.* Ela explica tudo o que a entrega mediu — a base **realmente** chama o LINEAR
+de insuficiente, o LOG **realmente** é apresentado como correção, a frase da célula **realmente**
+é a premissa dessa substituição — e mesmo assim dissolve o defeito que `OP-057` alegou, porque
+sob ela a linha 101 é uma linha marcada com o motivo da marca.
 
-**O que a rival deixa de residuo:** o resumo da §11 item 5 (*"registrada em zero"*) apoia-se no
-teste de **nomeacao**, que a rival mostra ser fraco; a §2 apoia-se no teste de **enunciado**, que
-e forte. A conclusao esta certa pelo segundo, nao pelo primeiro, e o resumo cita o primeiro.
-Nao e achado separado — e a razao pela qual o achado 1 e `maior` e nao `bloqueante`: o que
-sustenta a conclusao nao e a contagem.
+Quatro linhas do mesmo arquivo praticam essa convenção; nenhuma linha praticando a convenção
+oposta foi exibida. A rival é, portanto, mais barata e mais bem sustentada pelo documento do que
+a leitura adotada.
 
-**Rival descartada por medicao:** *"`R-10` e `C-013` sao o mesmo enunciado sob outra redacao"* —
-o proprio arquivo que `R-10` cita imprime as duas estatisticas em linhas separadas (179-183), com
-detrends construidos de formas diferentes (173-174). Estatisticas, detrends e numeros distintos.
+Duas coisas que a rival **não** faz, e que preciso declarar para não a superestimar:
+
+1. ela não refuta a resposta ao critério de morte. `substitui` continua de pé — está medido
+   quatro vezes de forma independente;
+2. ela não prova que a linha 101 é coerente. Prova que a entrega **não mediu** o que precisaria
+   medir para afirmar o contrário. Qual das duas leituras da coluna vale é medição por fazer,
+   e é barata.
 
 ## O que não caiu
 
-- **as duas respostas literais.** Refiz termo a termo, sem herdar a lista: `C-013`, `θ_EC`,
-  `theta_EC`, `0.894`, `0,894` e `detrend` dao **0** nas duas copias. `R-10` nao menciona `C-013`
-  em campo nenhum e retrata `θ_S1`;
-- **a distincao S1 × S2**, que e o nucleo da entrega. Conferida no codigo-fonte, linha a linha.
-  E o que transforma um negativo de string em negativo de conteudo;
-- **a leitura semantica das 13**, que e o que o criterio de morte de fato pediu e o que a
-  varredura do montador nao fazia;
-- **a contradicao de 17/mai** (§6), verbatim, nas duas fontes. E o achado mais util da entrega
-  depois do principal: nenhuma leitura documental adicional escolhe entre (2) e (3);
-- **a colisao da saida (1) com o append-only** (§5-2): `RETRACTIONS.md:19` proibe editar linha
-  existente, e (1) e acrescentar `C-013` a coluna de `R-10`. Verificado no arquivo;
-- **os limites declarados** (§11). A entrega diz o que nao mediu, nomeia o que e do dono, nao
-  promove nem reclassifica, e nao escreveu fora da `outbox/`. Nenhuma alteracao em `obsidian/`
-  saiu desta tarefa;
-- **a honestidade sobre `0.363`**: a entrega registra que o numero de `R-10` nao e literal de
-  codigo e que o output que o produziu nao esta no bundle, em vez de dar o pareamento por
-  fechado. Isso e o que segura o achado 1 em `maior` — o pareamento se sustenta pelo **nome**
-  `θ_S1` e pelo motivo, nao pelo numero.
+Muito, e é preciso dizê-lo com a mesma clareza dos achados:
 
-## Menor conserto
-
-O parecer e `maior`: **nao impede integracao**, exige reescrita de escopo. Basta, na entrega:
-
-1. §5 e §11-5 — *"tres"* vira **"quatro"**, `REGISTRY:21` entra na tabela, e a frase *"a
-   contradicao migraria de dentro do `REGISTRY` para entre arquivos"* passa a dizer que ela
-   **permanece dentro do `REGISTRY`**, porque a linha 21 nao e tocada pela saida (3);
-2. §6 — a coluna `direcao` passa a ser sobre **o detrend linear**, e a linha do `v2` anota que o
-   numero dele e `0.893`;
-3. §3 — declarar a particao 6 substantivas / 2 de formatacao / 5 so de data;
-4. §8 — nomear `OP-033` e `OP-057` como precedencia da anomalia.
-
-Nenhum dos quatro toca a resposta as perguntas (a) e (b), nem o fechamento em (2)-ou-(3).
+- **as nove medições da tabela do topo conferem, uma a uma**, contra as mesmas fontes
+  congeladas. Nenhuma citação verbatim foi encontrada errada, nenhum número de linha errado,
+  nenhuma afirmação de ausência falsa. Reconferi `0.547` no `v2` (0 ocorrências), as 13
+  entradas de `RETRACTIONS.md` (0 acertos para `C-013` e `0.894`), o grep de ground truth no
+  `.cpp` (0 ocorrências) e a aritmética da grade de `find_theta`;
+- **a resposta `substitui` está de pé.** O critério de morte pergunta se a base classifica o
+  LINEAR como insuficiente e apresenta `θ_LOG` como correção. A base faz as duas coisas, na
+  mesma tabela, com as palavras `insuficiente` (linha 11) e `MELHOR` (linhas 12 e 65). A saída
+  `convive` exigiria objetos diferentes, e §3.3 mostra pelo código que, dentro do produtor, são
+  o mesmo objeto;
+- **§3.6 é o trecho mais forte da entrega e sobrevive inteiro.** O documento dissidente (`v2`)
+  poderia ter sido usado para reabilitar o `0.893`; a entrega mediu que ele **nunca mede o
+  `0.547`** e concluiu que discordância sobre o mesmo objeto não é divisão de objetos. Isso é
+  refutação de uma saída fácil, feita contra o próprio interesse da conclusão;
+- **A1 e A2 são achados reais e valiosos**, e nenhuma das quatro peças de research congeladas no
+  bundle os continha. `theta_RAW = 1.200` ser o teto exato da grade é um defeito que ninguém
+  tinha visto em três tarefas sobre esta linha;
+- **os limites do §6 e do §7 são honestos e específicos**, não boilerplate. A entrega declara o
+  que não mediu com nome e razão — inclusive o item que este parecer usou contra ela
+  (`0.894 ≠ 0.893`, §6);
+- **o gate de tautologia (§3 do papel) não se aplica**: a entrega não propõe fórmula fechada
+  para quantidade aritmética. Nada aqui sobe a R2+ por identidade polinomial;
+- **a pergunta 9 não dispara.** As afirmações de ausência da entrega são todas sobre arquivos
+  do bundle que ela leu integralmente, não sobre corpo de artigo externo lido por abstract. As
+  duas medições alheias que ela cita sem reconferir (`m2_ec_psiE.cpp`, via `OP-033`/`OP-156`)
+  estão explicitamente marcadas como não reconferidas em §6, que é a forma correta;
+- **a entrega não promoveu claim, não classificou severidade e não escreveu em `obsidian/`.**
 
 ## Oportunidades
 
-Encaminhadas as duas propostas do executor, com as correcoes acima ja incorporadas
-(`propor.js confirmar --task-dir … --ator agente-5 --aceitar 1`, mais `oportunidades.js criar`;
-a projecao foi regenerada a mao, por `OP-134`):
+Quatro propostas do executor, confirmadas por `agente-2` em `outbox/propostas.md` e encaminhadas
+como oportunidades próprias (`propor.js` não cria oportunidade — `OP-150`):
 
-| # | destino | o que mudou no encaminhamento |
-|---|---|---|
-| proposta 1 | **`T-058`** (tarefa, `agente-cientifico`) | aceita como escrita: tem criterio de morte, e desta pesquisa, e nasce da §6. Nota anexada: os programas e o `m2_logdetrend_results.txt` existem no repositorio (achado 5). **`T-058` nasceu mutilada** — ver `OP-138` |
-| proposta 2 | **`OP-136`** (defeito, `divergencia-nao-comparada`, `papel_alvo: revisor-critico`) | contagem corrigida de tres para quatro lugares (achado 1) |
-| proposta 3 | **`OP-137`** (defeito, `divergencia-nao-comparada`, `papel_alvo: montador-contexto`) | busca de duplicata feita, que o executor declarou nao ter feito: `OP-011`, `OP-026`, `OP-032`, `OP-074`, `OP-093` sao vizinhas e distintas. Divergencia particionada em 6/2/5 (achado 3) |
+| id | do quê |
+|---|---|
+| `OP-198` | `theta_RAW = 1.200` é o teto exato da grade de `find_theta` (A1) |
+| `OP-199` | o bloco `Verdict` testa `t_logfit` e nunca `t_log`; o `0.547` nunca é julgado pelo produtor (A2) |
+| `OP-200` | o produtor não confere nenhum valor tabelado na saída (A4) |
+| `OP-201` | o critério de morte de `T-049` só prevê claim vivo; o terceiro estado não cabe (C3) |
 
-`propor.js confirmar --aceitar 1` grava *"nao selecionada pelo revisor"* para tudo que nao e
-tarefa, inclusive para oportunidade **aceita** — a ferramenta nunca cria oportunidade, por
-desenho. A nota de correcao esta no fim de `research/tarefas/T-045/outbox/propostas.md`, para
-que o registro nao leia como recusa de merito.
+Duas oportunidades **novas**, deste parecer:
 
-### `OP-138` — achado desta rodada, contra a ferramenta, nao contra a entrega
+1. `OP-202` — **a convenção da coluna `Evidência` do REGISTRY nunca foi escrita em lugar
+   nenhum**, e as linhas não-aprovadas a usam com sentido oposto ao das aprovadas. É a
+   causa-raiz do Achado 1, alcança todo leitor futuro do REGISTRY e não só `C-013`, e é a
+   oportunidade que acompanha o bloqueio desta tarefa;
+2. **`revisao-critica.js criar` não aceita `--ator`**, e este parecer não registra quem o
+   escreveu — já medido e aberto em `OP-108` e `OP-139`. Reconfirmo aqui: gravei `RC-T-049`
+   como `agente-2` e essa informação só existe no campo `origem`, que escrevi à mão.
 
-Conferi a `T-058` recem-criada contra a proposta que a gerou, e ela **nasceu mutilada**:
-`propor.js:ler` casa campo com `/^-\s*([a-z_]+)\s*:\s*(.+)$/i` **linha a linha**, e os tres
-campos da proposta 1 — escritos em paragrafos — foram cortados no primeiro newline. O
-`criterio_de_morte` de `T-058` ficou em *"rodar `m2_ec_fast.cpp` (produtor declarado do
-`0.894`, `resultados_m2_ec_2026-05-16.md:47`)"*: **sumiram a banda `0.894 ± 0.005`, o controle
-de shuffle e o mapeamento para as saidas (2) e (3)**. O objetivo termina no meio da frase, sem a
-alternativa. Registrado em **`OP-138`**.
+## Menor conserto
 
-Nao e defeito da entrega nem da proposta, que estao integras. Nao retroagi a `tarefa.md`:
-`objetivo_sha256` e `instrucoes_sha256` estao gravados no evento `000001` de `T-058`, e
-reescrever o corpo fora do fluxo quebraria a cadeia. **Quem executar `T-058` deve ler o criterio
-de morte integro em `research/tarefas/T-045/outbox/propostas.md`, bloco 1**, e nao o campo da
-propria `tarefa.md`.
+**Um parágrafo, e o bloqueio cai.** Este parecer não pede experimento novo, não pede reexecução
+e não disputa nenhuma medição da entrega.
 
-## Oportunidades roteadas para esta ordem — o que morde e o que nao
+Reescrever o penúltimo parágrafo do §4 de `RES-T-049` para separar medição de interpretação:
+onde hoje se afirma que a célula `Evidência` da linha 101 *"cita, como suporte do valor"*, a
+entrega deve declarar as duas leituras possíveis da coluna, exibir que as quatro linhas `❌` do
+mesmo REGISTRY praticam a segunda, e registrar que qual delas vale é medição por fazer. Os
+Achados 2 e 3 são `menor` e não bloqueiam — corrigi-los é reordenar uma lista e mover uma
+ressalva.
 
-Oito chegaram; leitura registrada para que a rota nao pareca silenciosa.
+O veredito `substitui` **permanece**. O que cai é a consequência que a entrega extraiu dele
+sobre a linha 101.
 
-- **`OP-108`** (parecer sem campo `ator`) — **mordeu**. Este parecer nasceu sem `ator`; escrevi
-  o campo a mao, como os dois pareceres que a oportunidade conta como excecao. O defeito
-  continua de pe na ferramenta;
-- **`OP-134`** (`criar` nao regenera a projecao) — **mordeu**. Rodei `oportunidades.js fila`
-  depois de criar `OP-136` e `OP-137`;
-- **`OP-125`** (§10 do papel proibe critico = montador; `DESPERTAR` §1 permite) — **nao mordeu
-  aqui**: `T-045` foi montada por `agente-1` e executada por `agente-3`; sou o terceiro ator. A
-  divergencia continua aberta e nao precisou ser resolvida nesta ordem;
-- **`OP-097`** (contradicao interna a dez linhas na entrega de `T-012`) — **mordeu como
-  metodo**, nao como conteudo: procurei o mesmo padrao aqui, comparando §5 com §11-5 e §6 com
-  §8. Produziu os achados 1 e 2;
-- **`OP-100`** (parecer bloqueante nao reavaliado) — **nao mordeu**: `revisao-critica.js
-  bloqueios` nao lista `T-045`, e nao ha parecer anterior contra ela;
-- **`OP-109`** (documento de medicao sem o programa) — **mordeu de lado**: e o padrao que o
-  achado 5 mede pelo avesso — aqui o programa existe e o que faltou foi congela-lo no bundle;
-- **`OP-112`** (corrida de `--reservar`) e **`OP-135`** (`papel_alvo` × `meta.papel`) — **nao
-  morderam**: o `despertar --ator agente-5 --reservar` desta rodada nao colidiu, e nao criei
-  tarefa pelo planejador. `OP-135` fica anotada porque `T-058` nasceu `agente-cientifico` por
-  `propor.js`, que fixa o papel no codigo — outro caminho, mesmo efeito.
+## research/oportunidades/OP-202-a-convencao-da-coluna-evidencia-do-registry-nunca-foi-escrit.md
+
+---
+id: OP-202
+tipo_documento: investigacao.oportunidade
+estado_documental: ativo
+autoria: Guilherme Farias Lima
+tipo: registro
+estado: aberta
+origem: RC-T-049 (parecer bloqueante de agente-2 sobre RES-T-049)
+papel_alvo: curador
+criado_em: 2026-08-19
+atualizado_em: 2026-08-19
+---
+
+# OP-202 — a convencao da coluna Evidencia do REGISTRY nunca foi escrita: nas quatro linhas nao-aprovadas (C-004, C-012, C-034, C-046) ela carrega a evidencia do status e nao suporte ao claim, e nas aprovadas carrega suporte
+
+## Oportunidade
+
+A coluna `Evidência` do `REGISTRY.md` é usada com dois sentidos opostos e a convenção não está escrita em lugar nenhum: nas linhas aprovadas (`✅`) ela carrega suporte ao texto da coluna `Claim`; nas linhas não-aprovadas (`❌`, `⚠️`) ela carrega a evidência **do status** — o que justifica a marca.
+
+## Por que vale
+
+Medido sobre o `REGISTRY.md` congelado no bundle de `T-049`, cabeçalho `REGISTRY.md:96-97` (`| ID | Claim | Status | Evidência | Data |`). As quatro linhas com status `❌` do arquivo:
+
+| linha | id | status | célula `Evidência`, verbatim |
+|--:|---|:--:|---|
+| 92 | `C-004` | `❌ R-04` | `Red team: β=1.38, depois k log k` |
+| 100 | `C-012` | `❌ R-09` | `3 somas comparadas em C++ (10⁸); variância trivial O(X/ln X), não sinal GRH` |
+| 153 | `C-034` | `❌ R-08` | `Drift ln(x) + confirmation bias` |
+| 168 | `C-046` | `❌ R-03` | `π-li dominado por zeros` |
+
+Nas quatro, a célula é a razão da retratação, não suporte ao claim. Nas linhas `✅` do mesmo bloco (`C-010`, `C-011`, `C-015`, `C-016`, `C-017`, `C-018`) ela é suporte: contagens, nomes de programa, número de testes.
+
+O que se perde ao não fazer: **todo leitor futuro do REGISTRY escolhe a leitura sozinho, e a escolha muda o veredito.** Foi o que aconteceu com a linha 101 (`C-013`, status `⚠️`, célula `Drift residual é logarítmico`): `OP-057` e `T-049` a leram como *citação de suporte que se autoinvalida*; sob a convenção que as quatro linhas `❌` praticam, ela é apenas *o motivo do `⚠️`*, e a linha é coerente. Três tarefas já passaram por essa linha sem que ninguém medisse a convenção da coluna.
+
+## Custo estimado
+
+Baixo. É leitura do arquivo que já está no repositório mais uma linha de convenção escrita onde ela possa ser encontrada. O que a torna cara: decidir a convenção é ato de curadoria sobre o acervo legado, e `obsidian/` não é escrivível pelo fluxo de pesquisa — a convenção tem de ser registrada do lado de `research/` (taxonomia ou mapeamento de legado) e não no próprio REGISTRY.
+
+## Critério de morte
+
+Classificar as células `Evidência` de **todas** as linhas do `REGISTRY.md` por status. Se as linhas não-aprovadas usarem a coluna com o mesmo sentido das aprovadas — suporte ao claim — a ambiguidade não existe e esta oportunidade morre. Se a separação `✅` = suporte × `❌`/`⚠️` = razão do status se mantiver, a convenção é real e não escrita, e o defeito é real.
+
+## Busca de duplicata
+
+Buscado por `Evidência`, `coluna`, `convencao` e `REGISTRY` nas peças de research congeladas no bundle de `T-049` (`OP-033`, `OP-136`, `OP-156`, `RC-T-045`): zero acertos. `OP-033` e `OP-057` operam **dentro** da leitura "suporte ao claim" sem a questionar; `OP-136` e `OP-156` medem a retratação de `C-013` afirmada e não registrada, que é o eixo do ledger, não o da coluna. Nenhuma duplicata.
+
+## Decisão
+
+<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->

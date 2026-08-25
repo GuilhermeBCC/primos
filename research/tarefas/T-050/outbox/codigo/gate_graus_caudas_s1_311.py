@@ -451,7 +451,13 @@ def main():
     print("  rota=forma_fechada (elementary_coeff), sem reenumerar D4")
     print(f"  candidatos_ao_gate={testados}")
     print(f"  fecham_nos_quatro_primos={len(fecham4)}")
-    print(f"  veredito_do_gate: {'REPROVOU_GRAUS_E_CAUDAS' if not fecham4 else 'HA_CANDIDATO'}")
+    veredito_estagio = (
+        "REPROVOU_GRAUS_E_CAUDAS" if not fecham4 else "HA_CANDIDATO(%d)" % len(fecham4)
+    )
+    print("  estagio: graus_e_caudas (gate congelado, antes dos controles)")
+    print(f"  veredito_do_estagio_graus_e_caudas: {veredito_estagio}")
+    print("  veredito_final_pos_anti_R13: NENHUM_SOBREVIVENTE"
+          " -- fora deste estagio; ver nulo2_fora_do_gate.py e resultado.md secao 6.2")
     return 0
 
 

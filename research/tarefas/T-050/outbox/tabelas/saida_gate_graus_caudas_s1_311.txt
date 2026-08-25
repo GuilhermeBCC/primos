@@ -91,4 +91,6 @@
   rota=forma_fechada (elementary_coeff), sem reenumerar D4
   candidatos_ao_gate=464
   fecham_nos_quatro_primos=11
-  veredito_do_gate: HA_CANDIDATO
+  estagio: graus_e_caudas (gate congelado, antes dos controles)
+  veredito_do_estagio_graus_e_caudas: HA_CANDIDATO(11)
+  veredito_final_pos_anti_R13: NENHUM_SOBREVIVENTE -- fora deste estagio; ver nulo2_fora_do_gate.py e resultado.md secao 6.2

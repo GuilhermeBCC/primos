@@ -8,7 +8,7 @@ tarefa_id: T-050
 papel: agente-cientifico
 prefixo: STV
 criado_em: 2026-08-16
-atualizado_em: 2026-08-16
+atualizado_em: 2026-08-25
 ---
 
 # T-050 — S1-311: graus individuais 7..14 e caudas no gate completo
@@ -17,8 +17,14 @@ atualizado_em: 2026-08-16
 
 - **execucao:** `falhou --por-criterio-de-morte` — a metade **cientifica** do criterio
   de morte disparou. Nenhum candidato sobreviveu.
-- **rigor alcancado:** R2 (computacional local, reprodutivel, com dois controles
-  pre-registrados medidos).
+- **rigor alcancado:** R2 (computacional local, reprodutivel). O R2 se apoia na
+  **reprodutibilidade** — quatro primos no gate mais tres fora, por duas rotas —, nao na
+  contagem de controles. Dos dois controles pre-registrados, so o teste de identidade formal
+  (secao 6.2) tem poder de refutacao: o nulo de emparelhamento teve **poder nulo** contra os
+  13 fechamentos realizados, porque `57/57 counts sao congruentes a 0 mod 4` (medida de
+  `RC-T-050`, achado 1, sobre a coluna `count` das quatro tabelas do gate) e portanto os 13
+  fechariam em toda permutacao. Ele **nao** e contado aqui como um dos controles que
+  sustentam o rigor; detalhe em 6.1.
 - **metade formal do criterio de morte:** **nao** disparou. Todos os artefatos do gate
   reproduziram; nada foi devolvido.
 
@@ -42,6 +48,14 @@ Isto **nao** e claim promovido, nem classificacao. Quem julga merito e o
 
 **Resultado: criterio de morte atingido pelo segundo ramo.** Fecharam 11 — e os 11 sao
 identidade formal. Detalhe em §5 e §6.
+
+**Nota sobre o criterio de sucesso, registrada apos `RC-T-050` (achado 1).** A terceira
+conjuncao — "fecha com frequencia baixa sob o nulo de emparelhamento" — era
+**insatisfazivel para o conjunto de candidatos realizado**: os 13 que fecharam fechariam em
+toda permutacao (os 11 por coeficiente identicamente zero; os 2 restantes porque `57/57`
+counts sao congruentes a 0 mod 4 e o fechamento de `T_9` em `p=97` reduz a `N ≡ 0 mod 4`).
+Nenhum resultado possivel deste experimento poderia te-la satisfeito. Isso nao afeta o
+**criterio de morte**, que e o ramo que de fato disparou.
 
 ## 2. Rota escolhida (criterio de aceitacao 5)
 
@@ -102,7 +116,7 @@ nao e spec inventada. Tabela por candidato: `outbox/tabelas/gate_graus_caudas_s1
 (464 linhas).
 
 **Leitura da multiplicidade:** 11 fechamentos em 464 testes e ~2,4 %. Sob a hipotese ingenua de
-residuos uniformes e independentes, o esperado seria `464 × Π_p (1/(p-5))` ≈ 464 / 29.399.424 —
+residuos uniformes e independentes, o esperado seria `464 × Π_p (1/(p-5))` ≈ 464 / 29.428.224 —
 ou seja, ~0. Observar 11 ja diz, antes de qualquer nulo, que os fechamentos **nao** vem de
 sorte aritmetica. Vem de estrutura — e a estrutura, medida abaixo, e trivial.
 
@@ -137,7 +151,13 @@ O mecanismo e visivel na funcao geradora dos coeficientes elementares de um mult
 
 Para `n = 7` o segundo fator e `1`, sobra `(1-x²)^7`, que so tem potencias pares: **todo grau
 impar zera**, o que da `E_7`, `E_9`, `E_11`, `E_13` em `n=7` de uma vez. Para os demais `n`
-impares, `E_7` zera pela antissimetria `c(n,d) = (-1)^d · c(14-n,d)` no grau central `d = 7`.
+impares, `E_7` zera por **pareamento**: em `(1-x²)^n (1+x)^(14-2n)` com `n` impar **≤ 7**, os
+termos `j` e `n-j` tem binomios iguais (`C(14-2n, 7-2j) = C(14-2n, 7-2n+2j)`) e sinais opostos,
+e cancelam aos pares; para `n` impar **> 7**, a antissimetria `c(n,d) = (-1)^d · c(14-n,d)`
+reduz a `n' = 14-n < 7`, que ja e zero — a antissimetria entra como **segundo** passo, nao
+como o passo. Sozinha ela daria apenas `c(n,7) = -c(14-n,7)`, o que nao forca nenhum dos dois
+a zero (em `n=2`, `c(2,7) = -264 ≠ 0`). A avaliacao numerica do script confirma os 11 zeros
+independentemente deste argumento.
 `paridade::negs_impar` fecha porque e a soma dos sete `n` impares, cada um ja zero.
 
 **Isto e literalmente o colapso que `S1-311` manda pivotar** — "se falhar ou colapsar para
@@ -164,7 +184,9 @@ e a forma fechada dos coeficientes — e reapliquei o gate as 464 combinacoes.
 **Leitura:** o valor real (11) e igual a media do nulo (11,02) e igual ao **minimo** observado
 em 200 permutacoes. O fechamento nao carrega **nenhuma** informacao sobre o emparelhamento
 estrato↔contagem. Isso e o esperado dado §5: se os coeficientes sao identicamente zero, embaralhar
-counts nao muda coisa alguma — o nulo confirma o diagnostico por via independente.
+counts nao muda coisa alguma. Mas o nulo nao e via independente: e consequencia deterministica da secao 5, e o
+mesmo vale para os 2 fechamentos restantes, porque 57/57 counts sao congruentes a 0 mod 4.
+Poder de refutacao contra os 13 fechamentos realizados: nulo.
 
 ### 6.2 Teste de identidade formal (anti-`R-13`)
 
@@ -231,8 +253,12 @@ gravando **fora** de `obsidian/`):
 - **57 estratos comparados contra as tres CSVs congeladas, 0 divergencias**
   (`outbox/tabelas/saida_controle_counts.txt`), incluindo a ausencia de `negs=0` em 61/73/89.
 
-**Portanto e fenomeno, nao bug de implementacao.** As duas implementacoes independentes
-concordam, contagem por contagem. Nao interpreto o fenomeno — esta fora do escopo desta tarefa e
+**Portanto e fenomeno, nao bug de implementacao** — com a independencia qualificada. Dos 57
+estratos comparados, a independencia e **real nos 42** de `p=61/73/89` (modulo Python ausente
+× definicoes do `.cpp`) e **definicional nos 15** de `p=97`, porque `FACTORS`, `chi` e
+`factor_value` do controle sao copia verbatim de `granular_p97_estratos_sinais.cpp`, o mesmo
+programa que produziu a tabela congelada de `p=97`. Os zeros que constituem a anomalia estao
+em 61/73/89, exatamente os estratos onde a comparacao e genuinamente cruzada. Nao interpreto o fenomeno — esta fora do escopo desta tarefa e
 vai como oportunidade em `propostas.md`.
 
 ## 8. Achado sobre o proprio gate — reportado antes de interpretar
@@ -260,8 +286,14 @@ com `T_9` os dois passam a `FECHA` com um unico residuo.
 Na variante materializada os 2 extras fecham em `p=61,73,89` por **soma vazia** — `0 = 0` porque
 nao ha massa —, com cancelamento real so em `p=97`. Reportei as duas porque nenhuma e obviamente
 a certa, e **nao adotei uma como criterio**: o resultado principal (§0) usa o gate congelado,
-como as Instrucoes mandam. Sob qualquer das duas leituras o veredito nao muda, porque §6.2
-refuta os dois extras fora do gate.
+como as Instrucoes mandam. Sob as duas leituras o **veredito** e o mesmo, mas o
+**criterio que o sustenta** nao e. Sob o gate **congelado**, fecha o ramo pre-registrado do
+criterio de morte de §1: todo candidato que fecha nos quatro primos colapsa para identidade.
+Sob a variante **materializada**, esse ramo **nao** dispara — os 2 extras fecham nos quatro
+primos e nao sao identidade (`coeficientes_todos_zero=False` na saida do proprio script), e
+para `T_9` o anti-`R-13` de §6.2 nem e formavel, porque o candidato nao e polinomio em `p`. O
+que os refuta e a avaliacao em `p=109` e `p=113` — primos **fora do gate declarado**, isto e,
+um **teste substituto**, nao pre-registrado.
 
 ## 9. O que medi, o que nao medi, e o limite do que afirmo (criterio 1)
 
@@ -332,3 +364,163 @@ Toda tabela desta entrega sai de:
 Entradas: as tres CSVs congeladas em
 `bundle/arquivos/obsidian/labs/sato_tate_vertical_cliques/resultados/`, com os sha256 de
 `bundle/prova-contexto.md` conferidos no inicio da rodada.
+
+## 12. Conserto de texto aplicado a partir de `RC-T-050` (T-050, reescopo de 2026-08-25)
+
+**Nenhuma medicao foi refeita e o gate nao foi reexecutado.** Nada aqui altera numero,
+veredito, rigor, retratacao ou escopo: sao as sete edicoes de texto da secao `Menor conserto`
+de `RC-T-050`, mais a reconciliacao do rotulo da saida que a devolucao nomeou. O negativo
+cientifico de `S1-311` fica de pe e o rigor segue **R2**.
+
+**Verificacao previa (comandos rodados nesta rodada, so leitura e aritmetica):**
+
+- `sha256sum outbox/resultado.md outbox/codigo/gate_graus_caudas_s1_311.py
+  outbox/tabelas/saida_gate_graus_caudas_s1_311.txt` — os tres bateram com os hashes
+  congelados em `bundle/instrucoes.md` (`1662eb1f…`, `73cc6549…`, `4826e253…`) antes da
+  edicao;
+- `python -c "print(56*68*84*92)"` -> `29428224`, confirmando o produto do item 6;
+- `grep -c` por `via independente`, `insatisfaz`, `poder nulo`, `29.399.424`, `29.428.224`,
+  `pareamento`, `definicional`, `veredito_pos_anti_R13`, `estagio` em `outbox/resultado.md`:
+  **nenhuma** das sete edicoes estava aplicada, entao o ramo do criterio de morte que manda
+  registrar divergencia em vez de editar nao disparou para nenhum item;
+- `python -m py_compile outbox/codigo/gate_graus_caudas_s1_311.py` — apenas checagem de
+  sintaxe da edicao; **o gate nao foi executado**.
+
+### Item 1 — secoes 0 e 6.1: o nulo de emparelhamento teve poder nulo
+
+**Antes (secao 0):**
+
+```
+- **rigor alcancado:** R2 (computacional local, reprodutivel, com dois controles
+  pre-registrados medidos).
+```
+
+**Depois (secao 0):** o R2 e mantido, agora apoiado explicitamente na reprodutibilidade
+(quatro primos no gate mais tres fora, por duas rotas); declara que o nulo teve **poder
+nulo** contra os 13 fechamentos realizados, com `57/57 counts congruentes a 0 mod 4` como
+razao (medida de `RC-T-050`, achado 1), e que ele **nao** e contado como um dos controles que
+sustentam o rigor. Texto integral no inicio da secao 0.
+
+**Antes (secao 6.1, ultima frase):**
+
+```
+o nulo confirma o diagnostico por via independente.
+```
+
+**Depois (secao 6.1, ultima frase):**
+
+```
+Mas o nulo nao e via independente: e consequencia deterministica da secao 5, e o
+mesmo vale para os 2 fechamentos restantes, porque 57/57 counts sao congruentes a 0 mod 4.
+Poder de refutacao contra os 13 fechamentos realizados: nulo.
+```
+
+### Item 2 — secao 1: a terceira conjuncao do criterio de sucesso era insatisfazivel
+
+**Antes:** a secao 1 encerrava em *"Fecharam 11 — e os 11 sao identidade formal. Detalhe em
+§5 e §6."*, sem nenhuma nota sobre a satisfatibilidade do criterio de sucesso.
+
+**Depois:** paragrafo novo, imediatamente apos, registrando que a terceira conjuncao —
+"fecha com frequencia baixa sob o nulo de emparelhamento" — era **insatisfazivel para o
+conjunto de candidatos realizado**, com a razao (os 13 fechariam em toda permutacao), e que
+isso **nao** afeta o criterio de morte, que foi o ramo que disparou.
+
+### Item 3 — secao 8: veredito separado do criterio
+
+**Antes:**
+
+```
+Sob qualquer das duas leituras o veredito nao muda, porque §6.2
+refuta os dois extras fora do gate.
+```
+
+**Depois:** o veredito e o mesmo nas duas leituras, mas o **criterio que o sustenta** nao e:
+sob o gate congelado fecha o ramo pre-registrado do criterio de morte; sob a variante
+materializada esse ramo **nao** dispara (os 2 extras fecham e nao sao identidade,
+`coeficientes_todos_zero=False`; para `T_9` o anti-`R-13` nem e formavel), e o que os refuta e
+a avaliacao em `p=109` e `p=113`, primos **fora do gate declarado** — teste substituto, nao
+pre-registrado.
+
+### Item 4 — secao 5: argumento de pareamento no lugar da antissimetria
+
+**Antes:**
+
+```
+Para os demais `n`
+impares, `E_7` zera pela antissimetria `c(n,d) = (-1)^d · c(14-n,d)` no grau central `d = 7`.
+```
+
+**Depois:** pareamento como argumento principal — para `n` impar `<= 7` os termos `j` e `n-j`
+tem binomios iguais e sinais opostos e cancelam aos pares; para `n` impar `> 7` a antissimetria
+reduz a `n' = 14-n < 7`, ja zero. A frase registra que a antissimetria sozinha daria apenas
+`c(n,7) = -c(14-n,7)` (contraexemplo `c(2,7) = -264`), e que a avaliacao numerica do script
+confirma os 11 zeros independentemente.
+
+### Item 5 — secao 7: independencia qualificada
+
+**Antes:**
+
+```
+**Portanto e fenomeno, nao bug de implementacao.** As duas implementacoes independentes
+concordam, contagem por contagem.
+```
+
+**Depois:** mesma conclusao, com a independencia qualificada — **real nos 42** estratos de
+`p=61/73/89`, **definicional nos 15** de `p=97`, porque `FACTORS`, `chi` e `factor_value` do
+controle sao copia verbatim de `granular_p97_estratos_sinais.cpp`; e a nota de que os zeros da
+anomalia estao em 61/73/89, onde a comparacao e genuinamente cruzada.
+
+### Item 6 — secao 4: o produto `(p-5)`
+
+**Antes:** `464 / 29.399.424`
+
+**Depois:** `464 / 29.428.224`
+
+Conferido por `56*68*84*92 = 29428224`. A leitura da secao 4 era de ordem de grandeza e nao
+muda; o valor nao e usado em nenhuma outra conta do documento.
+
+### Item 7 — artefato: o estagio nomeado na linha final
+
+**Antes** (`outbox/codigo/gate_graus_caudas_s1_311.py:454`):
+
+```
+    print(f"  veredito_do_gate: {'REPROVOU_GRAUS_E_CAUDAS' if not fecham4 else 'HA_CANDIDATO'}")
+```
+
+**Depois:**
+
+```
+    veredito_estagio = (
+        "REPROVOU_GRAUS_E_CAUDAS" if not fecham4 else "HA_CANDIDATO(%d)" % len(fecham4)
+    )
+    print("  estagio: graus_e_caudas (gate congelado, antes dos controles)")
+    print(f"  veredito_do_estagio_graus_e_caudas: {veredito_estagio}")
+    print("  veredito_final_pos_anti_R13: NENHUM_SOBREVIVENTE"
+          " -- fora deste estagio; ver nulo2_fora_do_gate.py e resultado.md secao 6.2")
+```
+
+### Reconciliacao adicional — `tabelas/saida_gate_graus_caudas_s1_311.txt:94`
+
+**Antes:**
+
+```
+  veredito_do_gate: HA_CANDIDATO
+```
+
+**Depois:**
+
+```
+  estagio: graus_e_caudas (gate congelado, antes dos controles)
+  veredito_do_estagio_graus_e_caudas: HA_CANDIDATO(11)
+  veredito_final_pos_anti_R13: NENHUM_SOBREVIVENTE -- fora deste estagio; ver nulo2_fora_do_gate.py e resultado.md secao 6.2
+```
+
+`HA_CANDIDATO` foi **preservado** como veredito daquele estagio, agora nomeado, e distinguido
+do veredito final apos os controles — que e o "nenhum candidato sobreviveu" da secao 0. A saida
+foi reconciliada **a mao**, sem reexecutar o programa, como as Instrucoes mandam; ela reproduz
+literalmente o que o `print` editado emitiria com `len(fecham4) = 11`, o valor que a propria
+linha `fecham_nos_quatro_primos=11` da saida ja publica. Terminacao de linha CRLF preservada.
+
+**Fora de escopo, nao tocado:** `RC-T-050` (severidade e estado sao do revisor), o negativo
+cientifico, o rigor R2, as propostas, e qualquer superficie canonica. Nada foi escrito fora de
+`outbox/`.

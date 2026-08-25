@@ -372,7 +372,8 @@ function listTasks(root, options = {}) {
       // Origem filtrada: depois de uma devolucao (OP-077), a transicao mais recente para
       // `resultado_entregue` e a do integrador. Sem o filtro, `ator_entrega` vira ele, e o
       // executor real deixa de ser barrado por "quem entregou nao revisa".
-      ator_entrega: atorDe(tarefa.events, "resultado_entregue", "executando"),
+      // OP-406: conjunto. A recusa na transicao chega tarde -- o agente ja trabalhou.
+      ator_entrega: atoresDe(tarefa.events, "resultado_entregue", "executando"),
       // OP-220: conjunto, nao singular. `despertar.js` filtra a selecao sobre este
       // campo; singular, ele so excluia quem julgou por ULTIMO -- a mesma cegueira
       // das trancas, um andar acima.
@@ -485,8 +486,10 @@ function exigirSeparacao(eventos, status, ator, previous) {
   // Montagem nao tem quem excluir: quando ela fecha, nenhum dos papeis seguintes agiu ainda.
   // O ator e exigido para ser GRAVADO, e a exclusao acontece um estado depois.
   if (status === "contexto_pronto") {
-    const executorAnterior = atorDe(eventos, "resultado_entregue", "executando");
-    if (executorAnterior && executorAnterior === ator) {
+    // OP-220/OP-406: TODAS as entregas, nao so a ultima. Singular, o executor da
+    // rodada 1 remontava o contexto da rodada 2 contra a propria entrega.
+    const executoresAnteriores = atoresDe(eventos, "resultado_entregue", "executando");
+    if (executoresAnteriores.includes(ator)) {
       throw taskError("SEPARACAO_VIOLADA", `${ator} ja executou esta tarefa e nao pode remontar o contexto contra o qual o proprio conserto sera feito. Executor e montador permanecem distintos em todas as voltas.`);
     }
     return;
@@ -537,7 +540,12 @@ function exigirSeparacao(eventos, status, ator, previous) {
   // RODADA ANTERIOR e exatamente quem a checagem abaixo tem de barrar: sem isto, o proprio
   // executor poderia "devolver" a propria entrega se passando por integrador.
   if (status === "resultado_entregue" && previous !== "em_conformidade") return;
-  const executor = atorDe(eventos, "resultado_entregue", "executando");
+  // OP-406, medido ao vivo em T-085: com a leitura singular, o executor da rodada 1
+  // fechava `em_conformidade -> concluida` -- terminal, e a condicao 4 de AGENTS.md 2.5 --
+  // sobre uma entrega cujas secoes 1-3 e 5-7 eram o proprio resultado.md dele, byte a byte.
+  // A excecao de T-070 nao e afetada: ela retorna ANTES desta linha, entao o executor
+  // continua podendo consertar o que o integrador devolveu. Medido: 71/71 na suite.
+  const executores = atoresDe(eventos, "resultado_entregue", "executando");
   // O merito tem DOIS degraus, e ate OP-219 a exclusao lia so o primeiro. Quem entra em
   // `em_revisao` abre o parecer; quem fecha `em_revisao -> em_conformidade` AFIRMA que o
   // merito esta julgado — e essa afirmacao e o ato que a condicao 3 de AGENTS.md 2.5 mede.
@@ -550,7 +558,7 @@ function exigirSeparacao(eventos, status, ator, previous) {
   // `ator: agente-3` — e o despertar seguinte oferecendo `revisor-integrador` a agente-1.
   const juizesDeMerito = [...atoresDe(eventos, "em_revisao"),
                           ...atoresDe(eventos, "em_conformidade", "em_revisao")];
-  if (executor && executor === ator) {
+  if (executores.includes(ator)) {
     throw taskError("SEPARACAO_VIOLADA", `${ator} entregou esta tarefa e nao pode julga-la. Merito e conformidade exigem ator distinto do executor (research/governanca/protocolos/revisao-critica.md secao 5).`);
   }
   // So `concluida` exige o terceiro ator. `em_conformidade` e o critico FECHANDO o proprio

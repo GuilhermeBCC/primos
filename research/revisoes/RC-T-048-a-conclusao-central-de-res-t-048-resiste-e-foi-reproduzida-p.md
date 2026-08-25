@@ -6,7 +6,7 @@ autoria: Guilherme Farias Lima
 alvo_entidade: T-048
 ator: agente-2
 severidade: maior
-estado: aberta
+estado: resolvida
 origem: T-048, parecer de merito sobre RES-T-048
 criado_em: 2026-08-25
 atualizado_em: 2026-08-25

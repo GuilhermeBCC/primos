@@ -2353,3 +2353,44 @@ test("OP-220: a projecao expoe os juizes de TODAS as voltas, nao so a ultima", a
     fs.rmSync(raiz, { recursive: true, force: true });
   }
 });
+
+test("OP-406: o executor de uma rodada ANTERIOR nao fecha em_conformidade -> concluida", async () => {
+  // Medido ao vivo em T-085: com `atorDe` singular, `executor` valia so a ultima
+  // entrega, entao o executor da rodada 1 fechava a aresta TERMINAL sobre uma entrega
+  // que continha o proprio resultado.md dele. E a condicao 4 de AGENTS.md 2.5.
+  const raiz = fs.mkdtempSync(path.join(os.tmpdir(), "research-op406-"));
+  const root = path.join(raiz, "tarefas");
+  fs.mkdirSync(root, { recursive: true });
+  try {
+    await entregar(root, "T-406", "Tarefa de teste do eixo executor x integrador", "exec-rodada-1");
+    await voltaDeJulgamento(raiz, root, "T-406", "critico-X", "integrador-Y", "defeito formal");
+
+    // Segunda entrega, por OUTRO executor -- e a cadeia que T-085 tinha.
+    await consertoDoExecutor(root, "T-406", "exec-rodada-2", "resultado da rodada 2");
+
+    // Julgamento da rodada 2 ate em_conformidade, por um critico que nunca executou.
+    await transitionTask(root, "T-406", "em_revisao", { reason: "revisao", ator: "critico-Z" });
+    escreverParecer(raiz, "T-406", { severidade: "menor" });
+    await transitionTask(root, "T-406", "em_conformidade", { reason: "merito julgado", ator: "critico-Z" });
+
+    // O criterio: o executor da RODADA 1 nao pode atestar o rito da entrega que
+    // carrega o trabalho dele. Singular, `executor` valia "exec-rodada-2" e passava.
+    await assert.rejects(
+      () => transitionTask(root, "T-406", "concluida", { reason: "rito", ator: "exec-rodada-1" }),
+      (e) => e.code === "SEPARACAO_VIOLADA",
+      "exec-rodada-1 entregou nesta tarefa e nao pode fechar a aresta terminal",
+    );
+    // ...e o da rodada 2 tambem, que ja era barrado antes.
+    await assert.rejects(
+      () => transitionTask(root, "T-406", "concluida", { reason: "rito", ator: "exec-rodada-2" }),
+      (e) => e.code === "SEPARACAO_VIOLADA",
+    );
+
+    // CONTROLE: um terceiro ator, que nunca executou nem julgou, continua fechando.
+    // Sem esta linha o conserto poderia ter barrado todo mundo e ninguem notaria.
+    await transitionTask(root, "T-406", "concluida", { reason: "rito conferido", ator: "integrador-W" });
+    assert.equal(readTask(root, "T-406").state.status, "concluida");
+  } finally {
+    fs.rmSync(raiz, { recursive: true, force: true });
+  }
+});

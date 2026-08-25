@@ -213,6 +213,50 @@ Não foi tocada a **OP-214**, que esta OP aponta como convergente no mesmo
 conserto. Quem triar deve relê-la: a derivação que ela chama de suficiente agora é
 plural, e o que ela pede pode já estar entregue.
 
+## Correção de 2026-08-22 — o eixo EXECUTOR também foi fechado
+
+A primeira versão deste conserto deixou as duas leituras do executor singulares,
+com a justificativa de que torná-las plurais reintroduziria o livelock que a
+exceção de T-070 removeu. **A justificativa era falsa, e a `OP-406` a derruba** —
+ela registra que a sua evidência *"foi incorporada a `OP-220`"*, e o eixo dela é
+exatamente executor × integrador.
+
+Conferido no código vivo: nenhum dos dois sítios é a exceção de T-070. A exceção
+retorna **antes** deles. O que eles fazem é outra coisa:
+
+- remontar contexto contra a própria entrega (`status === "contexto_pronto"`);
+- fechar `em_conformidade -> concluida`, que é **terminal** e é a condição 4 de
+  `AGENTS.md` §2.5 — a aresta que a `OP-406` mediu ao vivo em `T-085`.
+
+Ambos passaram a `atoresDe`, e `ator_entrega` na projeção também — a `OP-406`
+nomeia `despertar.js` lendo a mesma chamada singular, e sem isso a recusa só
+apareceria na transição, depois de o agente ter trabalhado. Os dois consumidores
+de `ator_entrega` no despertar passaram a usar `envolve()`.
+
+**Medido, não suposto:** com o eixo executor plural a suíte fica em **72/72**
+(era 69/69 antes de qualquer conserto), e o controle do item 3 do critério de
+morte continua verde — o executor original percorre a volta 2 inteira, porque a
+exceção de T-070 retorna antes da guarda.
+
+### O que isso custa, medido nas cinco tarefas vivas em `em_conformidade`
+
+| tarefa | podiam concluir antes | depois |
+|---|---|---|
+| T-050 | — | — |
+| T-053 | — | — |
+| T-059 | — | — |
+| **T-085** | `agente-2` | **—** |
+| T-086 | `agente-3` | `agente-3` |
+
+**Três já estavam travadas antes do conserto** — o deadlock que a `OP-404` mede
+não é consequência dele. A quarta é a `T-085`, e a saída que ela tinha era o
+próprio vício: `agente-2` é o executor da rodada 1, cujo `resultado.md` sobrevive
+na entrega que ele atestaria.
+
+Fica aberto, e é decisão do dono: as quatro precisam de um ator que nunca
+executou nem julgou, ou de uma saída de `em_conformidade` para `bloqueada`, que
+hoje não existe — é o que a `OP-404` pede.
+
 ## Decisão
 
 <!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->

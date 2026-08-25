@@ -12,7 +12,7 @@ atualizado_em: 2026-08-25
 **Gerado por** `node research/ferramentas/oportunidades.js fila`. Não editar à mão:
 divergência entre esta projeção e os documentos é defeito da projeção.
 
-Total: 407.
+Total: 408.
 
 ## Aguardando triagem do planejador
 
@@ -259,6 +259,7 @@ Total: 407.
 | OP-400 | `defeito` | aberta | T-085 rodada 2, resolucao de RC-T-085 por agente-3 | 2026-08-25 | [[research/oportunidades/OP-400-achados-2-maior-e-3-menor-de-rc-t-085-seguem-de-pe-no-texto-]] |
 | OP-407 | `registro` | aberta | auditoria da familia espectral por harness externo (descobrir-algo-novo, claim_cspec_familia.py), 2026-08-22 | 2026-08-25 | [[research/oportunidades/OP-407-as-identidades-por-primo-do-c-101-sao-viete-disfarcado-decla]] |
 | OP-408 | `defeito` | aberta | T-072 | 2026-08-25 | [[research/oportunidades/OP-408-a-guarda-de-sha256-do-bundle-congela-o-fonte-compartilhado-i]] |
+| OP-409 | `defeito` | aberta | T-048, revisao critica de merito da reentrega (agente-2, 2026-08-25), secao 8 declarada e nao roteada pelo executor | 2026-08-25 | [[research/oportunidades/OP-409-a-ordem-de-verificacao-do-revisor-integrador-roda-contra-o-f]] |
 
 ## Aceitas
 

@@ -311,7 +311,7 @@ function selecionar(root, ator, options = {}) {
       }
       // A separacao e verificada AQUI, na selecao, e nao so na transicao. Entregar a tarefa
       // ao proprio executor e depois recusar a transicao desperdicaria o ciclo inteiro.
-      if (JULGAMENTO.has(faixa.estado) && tarefa.ator_entrega && tarefa.ator_entrega === ator) {
+      if (JULGAMENTO.has(faixa.estado) && envolve(tarefa.ator_entrega, ator)) {
         recusadas.push({ id: tarefa.id, motivo: `${ator} entregou esta tarefa e nao pode julga-la; aguarda ator distinto` });
         continue;
       }
@@ -322,7 +322,7 @@ function selecionar(root, ator, options = {}) {
         recusadas.push({ id: tarefa.id, motivo: `${ator} montou o contexto desta tarefa e nao pode executa-la; aguarda ator distinto` });
         continue;
       }
-      if ((faixa.estado === "contexto_pendente" || faixa.estado === "montando_contexto") && tarefa.ator_entrega && tarefa.ator_entrega === ator) {
+      if ((faixa.estado === "contexto_pendente" || faixa.estado === "montando_contexto") && envolve(tarefa.ator_entrega, ator)) {
         recusadas.push({ id: tarefa.id, motivo: `${ator} ja executou esta tarefa e nao pode remontar o contexto do proprio conserto; colisao em ator_entrega; aguarda montador distinto` });
         continue;
       }

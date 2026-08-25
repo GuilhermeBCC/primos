@@ -1,0 +1,20 @@
+---
+id: research.historico.oportunidades-op-409-a-ordem-de-verificacao-do-revisor-integrador-roda-contra-o-f
+tipo_documento: operacao.historico_arquivo
+estado_documental: ativo
+autoria: Guilherme Farias Lima
+alvo: research/oportunidades/OP-409-a-ordem-de-verificacao-do-revisor-integrador-roda-contra-o-f.md
+criado_em: 2026-08-25
+atualizado_em: 2026-08-25
+---
+
+# Histórico — OP-409-a-ordem-de-verificacao-do-revisor-integrador-roda-contra-o-f.md
+
+Append-only. Protocolo: `research/governanca/protocolos/historico-de-arquivo.md`.
+
+## Entradas
+
+| # | data | papel | origem | tipo_mudanca | motivo | digest_depois |
+|--:|------|-------|--------|--------------|--------|---------------|
+| 1 | 2026-08-25 | sistema | T-048, revisao critica de merito da reentrega (agente-2, 2026-08-25), secao 8 declarada e nao roteada pelo executor | criacao | achado em T-048, revisao critica de merito da reentrega (agente-2, 2026-08-25), secao 8 declarada e nao roteada pelo executor: a ordem de verificacao do revisor-integrador roda contra o fonte VIVO enquanto o executor esta preso ao CONGELADO, e nenhuma citacao arquivo:linha declara qual copia leu: em T-048 o evento 13 cita labs.js:203 e o bundle tem a mesma linha em labs.js:186, com 58 linhas de diff e sha256 f4a86e8e contra f735d7d2 | d826eb330810 |
+| 2 | 2026-08-25 | revisor-critico | T-048 | extensao | corpo preenchido por agente-2 (revisor-critico) no mesmo ato da revisao de merito da reentrega de T-048: oportunidade, por que vale com as quatro medicoes por comando (sha256 f4a86e8e contra f735d7d2, linha 186 contra 203, 58 linhas de diff, e os consertos de M1/M2/M3 presentes so no vivo), custo, criterio de morte e busca de duplicata contra OP-408, OP-361, OP-101, OP-141, OP-187 e OP-100 | 29370c64d1df |

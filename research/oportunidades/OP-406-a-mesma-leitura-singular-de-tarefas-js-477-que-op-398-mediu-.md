@@ -200,6 +200,24 @@ leitura direta dos vizinhos de familia. Encontrados e descartados, um a um:
 Nao encontrada duplicata que cubra o degrau `em_conformidade -> concluida` no eixo
 executor x integrador.
 
+## Nota de 2026-08-22 — o conserto saiu
+
+O eixo executor × integrador que esta OP mediu em `T-085` foi fechado no mesmo
+ato que a `OP-220`, como o encerramento por absorção previa. `exigirSeparacao`
+passou a ler `atoresDe` nos dois sítios do executor, e `ator_entrega` virou
+conjunto na projeção — o filtro de `despertar.js` que esta OP nomeia foi
+convertido junto, nos dois pontos onde lia a chamada singular.
+
+Aferido por teste próprio em `research/testes/operacao.test.js`
+(*"OP-406: o executor de uma rodada ANTERIOR nao fecha em_conformidade ->
+concluida"*), com a cadeia que esta OP descreve: duas entregas por executores
+distintos, julgamento por um terceiro, e a tentativa de fechar a aresta terminal
+pelo executor da rodada 1. **Reintroduzido o defeito, o teste reprova** — medido,
+não suposto.
+
+Consequência operacional em `T-085`, a tarefa desta medição: `agente-2` deixa de
+poder fechá-la, e nenhum dos três atores da agenda a alcança. É o risco que a
+`OP-404` preserva, e ele continua aberto.
 ## Decisão
 
 **Encerrada por absorcao em 2026-08-25.** O corpo completo acrescenta a ocorrencia

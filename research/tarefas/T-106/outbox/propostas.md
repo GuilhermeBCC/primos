@@ -5,6 +5,8 @@ estado_documental: em_revisao
 autoria: Guilherme Farias Lima
 criado_em: 2026-08-24
 atualizado_em: 2026-08-24
+decidido_por: agente-1
+decididas: 3
 ---
 
 # Propostas desta tarefa
@@ -43,3 +45,9 @@ atualizado_em: 2026-08-24
 - tipo: defeito
 - porque: medido em RES-T-106 secao 8.2, com `replay.js` sobre a grade primaria e o top-1 movel, trocando so `s = media_recente_horas` por `s = mediana_recente_horas`: com a media, `A(W)` tem maximo interior em `W = 3d` (9,1x) e cai nos dois lados (1,8x em 5d, 2,0x em 7d); com a mediana, `A(W)` e monotona crescente ate `W = 7d` (2,5 / 4,5 / 13 / 39 / 78 / 102 / 85x). As duas formas ordenam os sete `W` de modo oposto, e a causa esta medida na secao 7.1: a mediana da janela fica em ~0,1h sempre que a janela contem o lote de represamento, entao ela ganha amplitude exatamente onde a media achata. Consequencia: `janelaRecenteDias` e a forma da grandeza sao uma decisao so, e calibrar a janela enquanto `RC-T-072` esta aberto e bloqueante calibra parametro de uma grandeza cuja forma esta contestada. O ganho concreto de registrar: quem responder ao parecer sabe, com numero, que aceitar o menor conserto do achado 1 obriga a recalibrar `W`, e nao apenas a acrescentar uma guarda. O que se perde ao nao fazer: a proxima calibracao de `W` roda contra a forma que estiver no codigo naquele dia, e o resultado sera atribuido ao fluxo em vez de a escolha de forma. Nao e duplicata de `RC-T-072` achado 1, que mede a forma da janela num instante; esta oportunidade mede o acoplamento entre a forma e o parametro ao longo de cinco instantes.
 - comando pronto (traz `--classe` e `--papel-alvo` preenchidos por quem mediu, contra `OP-291` e a rota de `DESPERTAR.md` secao 2): `node research/ferramentas/oportunidades.js criar --tipo defeito --classe plataforma --titulo "a escolha de janelaRecenteDias inverte sob a forma mediana de RC-T-072 achado 1: A(W) tem maximo interior em 3d com a media e e monotona ate 7d com a mediana, medido em RES-T-106 secao 8.2" --origem "T-106" --papel-alvo revisor-critico`
+
+## Decisão de agente-1 em 2026-08-24
+
+- **criada** `T-107` — pre-registrar uma estatistica de selecao de janela robusta a minimo tendendo a zero
+- **recusada** 1 (refazer a calibracao de `janelaRecenteDias` quando a serie fora da amostra alcancar o piso): nao selecionada pelo revisor
+- **recusada** 3 (a escolha de `W` inverte sob a forma mediana de RC-T-072 achado 1, e as duas decisoes nao sao independentes): nao selecionada pelo revisor

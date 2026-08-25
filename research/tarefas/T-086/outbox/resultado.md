@@ -19,7 +19,7 @@ Todo número deste documento vem de `outbox/codigo/verificacao-kummer-estendida.
 python verificacao-kummer-estendida.py
 ```
 
-A saída integral está em `outbox/tabelas/saida-verificacao.txt` (213 linhas). Os rótulos
+A saída integral está em `outbox/tabelas/saida-verificacao.txt` (219 linhas). Os rótulos
 entre colchetes — `[0]` a `[7]` — são as etiquetas da própria saída, e cada número abaixo
 cita a linha em que aparece lá.
 
@@ -95,7 +95,7 @@ p = 7  carry maximo do laco mutado converge para 2 (finito) -> termina
 p = 11 carry maximo do laco mutado converge para 2 (finito) -> termina
 ```
 
-(`saida-verificacao.txt:121-122`.)
+(`saida-verificacao.txt:126-127`.)
 
 ---
 
@@ -124,15 +124,15 @@ Preservado inteiro de `T-064` e **rodado nesta máquina**:
 |---|---|---|---|
 | pares comparados, cinco primos | 9.913.500 | **9.913.500** | `:159` |
 | divergências do laço original `val_p` contra o lado (A) | 0 | **0** | `:159` |
-| candidatos aptos na sonda `n` 201-400 | 2 | **2** | `:27` |
-| controle positivo escolhido | `val = rx + ry` | **`val = rx + ry`** | `:29` |
+| candidatos aptos na sonda `n` 201-400 | 2 | **2** | `:78` |
+| controle positivo escolhido | `val = rx + ry` | **`val = rx + ry`** | `:80` |
 | âncoras | 14, todas OK | **14, todas OK** | `:50` |
 
 Nenhuma das cinco edições deslocou um número do baseline.
 
 ### 5.2 O controle de taxa baixa — contagem, denominador e taxa separados
 
-Todos de `[3c]`, `saida-verificacao.txt:124-126`. A taxa é a **razão** `divergências ÷ pares`;
+Todos de `[3c]`, `saida-verificacao.txt:129-131`. A taxa é a **razão** `divergências ÷ pares`;
 a divergência é **contagem absoluta**; o denominador é o número de pares `(n,k)` daquele primo.
 
 | `p` | divergências (contagem) | pares (denominador) | taxa (razão) | em `(0; 0,01)` |
@@ -144,7 +144,7 @@ As taxas são recomputáveis das duas colunas anteriores com os mesmos algarismo
 `13320 / 1982700 = 0,006718111…` → `0,006718`; `3690 / 1982700 = 0,001861098…` → `0,001861`.
 
 **Não degenerado**, pelas duas propriedades que `T-064` exige de um controle
-(`saida-verificacao.txt:128-133`):
+(`saida-verificacao.txt:133-138`):
 
 | `p` | saídas distintas | distribuição do mutante | menor par divergente |
 |---|---|---|---|
@@ -165,7 +165,7 @@ Reprodução exata, contagem e denominador, em programa diferente e máquina dif
 ### 5.4 Contraste com o controle de erro grosseiro, nos mesmos dois primos
 
 Os dois controles convivem no mesmo programa e na mesma faixa, o que permite a comparação
-justa que a seção 7.2 de `T-064` não tinha (`[3]` em `:100-105`, `[3c]` em `:124-126`):
+justa que a seção 7.2 de `T-064` não tinha (`[3]` em `:100` e `:103`, `[3c]` em `:129-131`):
 
 | `p` | grosseiro `val = rx + ry` | baixo `carry = val // (p-1)` | razão |
 |---|---|---|---|
@@ -178,7 +178,7 @@ As quatro taxas são recomputáveis das contagens: `227143/1982700 = 0,1145626�
 
 ### 5.5 Veredito do critério de morte, aplicado literalmente
 
-`[5b]`, `saida-verificacao.txt:180-187`:
+`[5b]`, `saida-verificacao.txt:181-187`:
 
 | condição do enunciado | disparou? |
 |---|---|
@@ -207,7 +207,7 @@ rodada terminaria em traceback e estado `erro`.
 **Não bloqueei a tarefa** porque o input ausente não alimenta nenhum número de `[0b]` a
 `[5b]`: `[6]` é uma auditoria de procedência dos scripts legados, e o objeto desta tarefa é o
 comparador, que veio inteiro no bundle. Bloquear aqui gastaria uma rodada sem destravar nada
-mensurável. O que se perde está declarado no próprio output (`saida-verificacao.txt:196-208`):
+mensurável. O que se perde está declarado no próprio output (`saida-verificacao.txt:193-208`):
 **6 de 6 fontes ausentes, etapa `[6]` não remedida nesta rodada.** A proposta de oportunidade
 correspondente está em `outbox/propostas.md`.
 
@@ -225,7 +225,7 @@ fonte mais o caminho impresso pelo programa, não um teste do caso contrafactual
 divergir nos dois sentidos e ocasionalmente discordar do lado (A) sobre o predicado grosseiro
 "algum carry disparou" (`v > 0`).
 
-**O que foi observado** (`[3c]`, `saida-verificacao.txt:141-145`):
+**O que foi observado** (`[3c]`, `saida-verificacao.txt:143-145`):
 
 | `p` | mutante sobe | mutante desce | discordam em `v > 0` |
 |---|---|---|---|
@@ -286,12 +286,12 @@ programa diferente (`:150-151`).
 | seed | não há — enumeração exaustiva determinística | — |
 | programa inteiro | **157,54 s** (2,63 min) | `:213` |
 | passada principal | **156,46 s** | `:88` |
-| sonda dos 4 candidatos (`n` 201-400) | 0,987 s | `:26` |
-| método | `time.perf_counter()` em volta dos trechos | `:216` |
+| sonda dos 4 candidatos (`n` 201-400) | 1,006 s | `:77` |
+| método | `time.perf_counter()` em volta dos trechos | `:215` |
 
 **O tempo não é comparável ao de `T-064` (71,32 s).** Três diferenças ao mesmo tempo: outra
 máquina, outro interpretador, e um contador a mais na mesma passada (o de `[3c]`, ativo em 2
-dos 5 primos). O próprio programa imprime esse aviso (`:214-215`). Nenhuma conclusão de
+dos 5 primos). O próprio programa imprime esse aviso (`:218-219`). Nenhuma conclusão de
 desempenho é extraída daqui.
 
 ---

@@ -8,17 +8,33 @@ estado_operacional: montando_contexto
 papel: agente-cientifico
 classe: pesquisa
 prioridade: 0
-criterio_de_morte: O gate completo reprovar graus ou caudas na faixa declarada por `S1-311` — negativo limpo que encerra a subcamada e se registra como resultado. Falha formal distinta: os artefatos do gate não reproduzirem (devolve, não conta como ciência).
+criterio_de_morte: Reler `research/revisoes/RC-T-050-...md` e a outbox: se qualquer um dos sete ja estiver aplicado, ou se `29.428.224` nao for o produto correto na conferencia direta, aquele item nao se faz e a tarefa registra a divergencia em vez de editar. Falha formal distinta: se a edicao exigir reexecutar o gate, devolve — este reescopo nao autoriza medicao nova.
 criado_em: 2026-08-15T16:40:11.655Z
-atualizado_em: 2026-08-15T21:22:28.934Z
+atualizado_em: 2026-08-25T03:37:39.456Z
 ---
 
-# T-050 — escada de Paley, item S1-311: graus e caudas de J(p) com gate completo, o proximo passo declarado do lab
+# T-050 — aplicar na outbox as sete edicoes de texto do 'Menor conserto' de RC-T-050 (o negativo cientifico de S1-311 fica de pe)
 
 ## Objetivo
 
-As distribuições de graus e caudas previstas pela camada `J(p)=2u` (R3 interno) da escada de Paley sobrevivem ao **gate completo** na faixa que o item `S1-311` do lab declara? É o próximo passo escrito pelo próprio lab (`obsidian/labs/sato_tate_vertical_cliques/LOG_PESQUISA.md:208-215`, item 1, `READY`).
+O gate de `S1-311` ja rodou, o negativo ja foi medido e RC-T-050 e `maior`: por escrito, "nao ha nada a refazer e nenhum numero a remedir". O que sobrou sao SETE edicoes de texto na outbox, listadas verbatim na secao 'Menor conserto' de `research/revisoes/RC-T-050-gate-de-s1-311-mede-o-que-promete-e-o-negativo-se-sustenta-m.md`. O evento 000010 (agente-2, revisor-integrador, 2026-08-16T19:17:01.955Z) devolveu por defeito formal; o evento 000012 mediu que `outbox/resultado.md` tinha mtime 2026-08-16T14:01:19Z, ANTERIOR a devolucao, e que os quatro defeitos conferiveis por leitura direta seguiam identicos. A causa e a maquina, nao a ciencia (OP-111). Este reescopo devolve a tarefa a execucao com as sete edicoes como objetivo, e nada mais.
 
 ## Instrucoes
 
-Oportunidade de origem: research/oportunidades/OP-085-escada-de-paley-item-s1-311-graus-e-caudas-de-j-p-com-gate-c.md (OP-085). Por que vale: É o carro-chefe do dono, e o item está órfão: a fila do SCHEDULER legado não tem mais quem Custo estimado pela oportunidade: Médio: os scripts do lab existem no legado (`obsidian/labs/sato_tate_vertical_cliques/`); NAO promover claim, nao classificar e nao escrever em obsidian/: a barra de promocao e AGENTS.md secao 2.5 e quem a atravessa e o revisor-integrador. CRITERIO DE MORTE: O gate completo reprovar graus ou caudas na faixa declarada por `S1-311` — negativo limpo que encerra a subcamada e se registra como resultado. Falha formal distinta: os artefatos do gate não reproduzirem (devolve, não conta como ciência). Criterio de aceitacao: a entrega declara o que mediu, o que nao mediu, e o limite do que afirma.
+Origem do reescopo: decisao do arquiteto de 2026-08-19 sobre OP-111 (papel_alvo diretor), fechando o bloqueio registrado no evento 000012 de T-050.
+
+AS SETE EDICOES, verbatim da secao 'Menor conserto' de RC-T-050 (as tres primeiras sao o que faz o parecer ser `maior`; as quatro ultimas sao `menor`):
+
+1. secoes 0 e 6.1 — declarar que o nulo de emparelhamento teve PODER NULO contra os 13 fechamentos realizados (57/57 counts congruentes a 0 mod 4), remover 'via independente' (hoje em `outbox/resultado.md:167`) e parar de conta-lo como um dos dois controles que sustentam o rigor. MANTER R2, que se apoia na reprodutibilidade (hoje `resultado.md:20` diz 'R2 ... com dois controles');
+2. secao 1 — registrar que a terceira conjuncao do criterio de sucesso era INSATISFAZIVEL para o conjunto de candidatos realizado;
+3. secao 8 — separar veredito de criterio: congelada fecha pelo ramo pre-registrado; materializada chega ao mesmo veredito por teste substituto fora do gate;
+4. secao 5 — trocar a justificativa da antissimetria pelo argumento de pareamento, ou apoiar-se na avaliacao numerica;
+5. secao 7 — qualificar a independencia: real nos 42 estratos de 61/73/89, definicional nos 15 de p=97;
+6. secao 4 — `29.399.424` vira `29.428.224` (hoje `resultado.md:105` publica '464 / 29.399.424');
+7. artefato — nomear o estagio na linha final de `gate_graus_caudas_s1_311.py`.
+
+Defeito adicional que a devolucao nomeou e que entra junto: `tabelas/saida_gate_graus_caudas_s1_311.txt:94` publica `veredito_do_gate: HA_CANDIDATO` contra o 'nenhum candidato sobreviveu' da secao 0 — reconciliar o rotulo com o veredito escrito, sem rodar o gate de novo.
+
+O QUE NAO FAZER: nao reexecutar o gate, nao remedir, nao mexer no negativo cientifico (ele fica de pe) nem em R2, nao alterar severidade ou estado de RC-T-050, nao promover nem classificar claim, e nao escrever em obsidian/.
+
+CRITERIO DE ACEITACAO: a entrega mostra, para cada item, o texto antes e o texto depois, e declara que o gate nao foi reexecutado.

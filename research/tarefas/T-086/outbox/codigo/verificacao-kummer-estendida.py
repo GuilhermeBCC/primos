@@ -34,7 +34,8 @@ Saida do proprio programa, nesta ordem:
   [4]  comparacao real na faixa inteira, por primo, com contagem de pares;
   [4b] distribuicao da valoracao, contada sobre o lado (A);
   [5]  veredito do criterio de morte;
-  [6]  17_kummer_asymptotic_valuation.py, remedido como nao comparavel.
+  [6]  17_kummer_asymptotic_valuation.py -- em T-086 a etapa foi TENTADA e NAO
+       remedida: as 6 fontes de legacy/labs_archive/ estao ausentes do bundle.
 
 Uso:  python outbox/verificacao-kummer-estendida.py   (de research/tarefas/T-064/)
       ou  python verificacao-kummer-estendida.py      (de dentro da outbox)
@@ -46,7 +47,7 @@ Os caminhos dos seis scripts sao resolvidos a partir de __file__.
 
 -------------------------------------------------------------------------------
 EDICOES DE T-086 sobre a copia congelada de T-064 (sha256 do original:
-e326f0f99bf7d15b1dc9a79b2d7518f84305ead8dcfc52ae261087fb81dec847). Sao quatro,
+e326f0f99bf7d15b1dc9a79b2d7518f84305ead8dcfc52ae261087fb81dec847). Sao CINCO,
 e nenhuma toca val_p, val_p_por_divisao, val_de_inteiro, as ancoras ou a sonda:
 
   (T-086/a) acrescenta mut_carry_pm1 -- o laco com a UNICA edicao
@@ -65,6 +66,9 @@ e nenhuma toca val_p, val_p_por_divisao, val_de_inteiro, as ancoras ou a sonda:
             montados no bundle de T-086; sem esta edicao o programa aborta na
             etapa [6], depois de ja ter impresso todas as medicoes. A etapa nao
             alimenta nenhum numero desta entrega.
+  (T-086/e) mede o SENTIDO de cada divergencia do controle de taxa baixa (sobe /
+            desce) e a concordancia de suporte com o lado (A) sobre v > 0. Nao
+            altera nenhum contador de T-064 nem de (T-086/b).
 
 Por que p=7 e p=11 e nao os cinco: em p=2 vale val // (p - 1) = val // 1 = val,
 e o carry cresce sem cota superior -- o laco nao termina. O programa confere a
@@ -106,9 +110,10 @@ SONDA_FIM = 400
 # terminacao no cabecalho: p = 2 esta fora porque o laco mutado nao termina la.
 PRIMOS_CONTROLE_BAIXO = [7, 11]
 
-# (T-086/c) contagens que o parecer RC-T-083 reproduziu executando
-# enumeracao-mutantes.py, e que o criterio de morte de T-086 manda conferir.
-# Sao HERDADAS: entram aqui como alvo a bater, nao como medicao desta rodada.
+# (T-086/c) contagens medidas por RES-T-083 e conferidas aritmeticamente por
+# RC-T-083 contra o denominador, e que o criterio de morte de T-086 manda
+# conferir. RC-T-083 NAO executou enumeracao-mutantes.py: recomputou do proprio
+# documento. Sao HERDADAS: alvo a bater, nao medicao desta rodada.
 T083_ESPERADO = {7: 13320, 11: 3690}
 T083_DENOMINADOR = 1982700
 LIMITE_TAXA_BAIXA = 0.01
@@ -585,7 +590,15 @@ def passada_principal(n_fim, mutante_rot, mutante_fn):
 
 
 def etapa_nao_comparavel():
-    print("[6] NAO COMPARADO -- remedido neste programa, nao herdado de T-062")
+    # (T-086/d) o rotulo e apurado ANTES de imprimir, para nao contradizer as
+    # linhas seguintes quando as fontes do bundle estao ausentes.
+    ausentes = [SCRIPTS[n] for n in sorted(SCRIPTS)
+                if not os.path.exists(os.path.join(EXPERIMENTS, SCRIPTS[n]))]
+    if ausentes:
+        print("[6] ETAPA TENTADA; %d FONTES AUSENTES; NAO REMEDIDA NESTA RODADA"
+              % len(ausentes))
+    else:
+        print("[6] NAO COMPARADO -- remedido neste programa, nao herdado de T-062")
     print("    criterio: existe o laco '%s' no arquivo?" % BLOCO_ABRE)
     for num in sorted(SCRIPTS):
         nome = SCRIPTS[num]
@@ -607,8 +620,6 @@ def etapa_nao_comparavel():
             d = hashlib.sha256(normaliza(bloco).encode("utf-8")).hexdigest()
             print("    %-38s sha256 = %s  'carries' = %2d  bloco norm = %s"
                   % (nome, sha[:16], n_carries, d[:20]))
-    ausentes = [SCRIPTS[n] for n in sorted(SCRIPTS)
-                if not os.path.exists(os.path.join(EXPERIMENTS, SCRIPTS[n]))]
     if ausentes:                                        # (T-086/d)
         print("    %d de %d fontes ausentes do bundle de T-086: a etapa [6] NAO foi"
               % (len(ausentes), len(SCRIPTS)))
@@ -744,8 +755,8 @@ def main():
     print("     leitura: sobe + desce tem de reproduzir a coluna 'divergencias' acima.")
     print()
 
-    print("     CONFRONTO com as contagens que RC-T-083 reproduziu executando")
-    print("     enumeracao-mutantes.py (herdadas; nao sao medicao desta rodada):")
+    print("     CONFRONTO com as contagens medidas por RES-T-083 e conferidas")
+    print("     aritmeticamente por RC-T-083 (herdadas; nao medidas nesta rodada):")
     conferem = True
     for p in PRIMOS_CONTROLE_BAIXO:
         esp = T083_ESPERADO[p]

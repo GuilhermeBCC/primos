@@ -4,13 +4,13 @@ tipo_documento: operacao.tarefa
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tarefa_id: T-086
-estado_operacional: reivindicada
+estado_operacional: resultado_entregue
 papel: agente-cientifico
 classe: pesquisa
 prioridade: 3
 criterio_de_morte: a tarefa falha se, rodado o comparador de `verificacao-kummer-estendida.py` com `carry = val // (p - 1)` no lugar do mutante atual, a taxa medida em p=7 ou p=11 nao ficar no intervalo aberto (0, 0,01), ou se o comparador nao acusar divergencia alguma em algum dos dois primos, ou se as contagens absolutas diferirem das 13.320 e 3.690 divergencias em 1.982.700 pares que T-083 mediu; nesse caso o resultado e a taxa obtida, a contagem, e a declaracao de que o controle de taxa baixa nao reproduz fora do programa de T-083.
 criado_em: 2026-08-20T22:54:23.669Z
-atualizado_em: 2026-08-25T06:25:01.357Z
+atualizado_em: 2026-08-25T08:36:48.393Z
 ---
 
 # T-086 — usar carry = val // (p - 1) como controle positivo de taxa BAIXA em p=7 e p=11 no comparador de verificacao-kummer-esten

@@ -13,7 +13,7 @@ atualizado_em: 2026-08-25
 # T-086 — `carry = val // (p - 1)` como controle positivo de taxa BAIXA em p=7 e p=11, dentro do comparador de `verificacao-kummer-estendida.py`
 
 Todo número deste documento vem de `outbox/codigo/verificacao-kummer-estendida.py`, rodado
-**uma vez na faixa de entrega**, de `research/tarefas/T-086/outbox/codigo/` com:
+na faixa de entrega, de `research/tarefas/T-086/outbox/codigo/` com:
 
 ```
 python verificacao-kummer-estendida.py
@@ -22,6 +22,17 @@ python verificacao-kummer-estendida.py
 A saída integral está em `outbox/tabelas/saida-verificacao.txt` (219 linhas). Os rótulos
 entre colchetes — `[0]` a `[7]` — são as etiquetas da própria saída, e cada número abaixo
 cita a linha em que aparece lá.
+
+**Duas execuções, e a persistida é a segunda.** A primeira entrega rodou o programa em
+2026-08-25 03:41. A devolução por defeito formal (evento `000010`) mandou consertar seis
+pontos de **texto**, dois deles dentro do próprio programa — o `print` do confronto (`:148-149`)
+e o rótulo da etapa `[6]` (`:193`) —, e texto que o programa imprime só se conserta
+reexecutando. A segunda execução é de 2026-08-25 08:28. **Toda contagem saiu bit a bit
+idêntica**; o que mudou foram as duas linhas de texto consertadas e os tempos de parede.
+Diferença integral das duas saídas, por `diff`: 6 blocos, sendo 4 de tempo (`:12-14`, `:77`,
+`:88`, `:213-214`) e 2 de texto (`:148-149`, `:193`). Nenhuma linha de contagem, denominador,
+taxa, âncora ou veredito difere. A seção 9 traz os tempos da execução persistida e a seção
+9.1 registra a divergência entre as duas.
 
 ---
 
@@ -35,8 +46,8 @@ cita a linha em que aparece lá.
   contagem no passo seguinte.
 - **Predição:** ao rodar o comparador modificado na faixa `n` de 201 a 2000, todos os `k`,
   espera-se `13.320` divergências em `1.982.700` pares para `p=7` e `3.690` em `1.982.700`
-  para `p=11` — as duas contagens que `RC-T-083` reproduziu executando
-  `enumeracao-mutantes.py`.
+  para `p=11` — as duas contagens que `RES-T-083` mediu e que `RC-T-083` conferiu
+  aritmeticamente contra o denominador.
 - **Critério de sucesso:** apoiada se as duas taxas caírem no intervalo aberto `(0; 0,01)`,
   o controle acusar divergência nos dois primos, e as contagens absolutas baterem com as duas
   herdadas sobre o mesmo denominador.
@@ -128,7 +139,12 @@ Preservado inteiro de `T-064` e **rodado nesta máquina**:
 | controle positivo escolhido | `val = rx + ry` | **`val = rx + ry`** | `:80` |
 | âncoras | 14, todas OK | **14, todas OK** | `:50` |
 
-Nenhuma das cinco edições deslocou um número do baseline.
+Nenhuma das cinco edições deslocou um número do baseline **de `[0b]` a `[5]`**.
+
+Ressalva: a edição `T-086/d` deslocou sim a etapa `[6]`, que é o certificado de que `val_p`
+transcreve `12_kummer_single_carry.py`. Como as seis fontes de `legacy/labs_archive/` não
+estão no bundle, a linha `val_p` desta tabela vale contra a **cópia congelada no bundle** de
+`T-064`, e **não** contra o arquivo legado. Ver a seção 6.
 
 ### 5.2 O controle de taxa baixa — contagem, denominador e taxa separados
 
@@ -155,12 +171,15 @@ As taxas são recomputáveis das duas colunas anteriores com os mesmos algarismo
 
 `saida-verificacao.txt:150-151`:
 
-| `p` | `RC-T-083` reproduziu | `T-086` mediu | |
+| `p` | `RES-T-083` mediu (única execução anterior) | `T-086` mediu | |
 |---|---|---|---|
 | 7 | 13.320 de 1.982.700 | 13.320 de 1.982.700 | **CONFERE** |
 | 11 | 3.690 de 1.982.700 | 3.690 de 1.982.700 | **CONFERE** |
 
-Reprodução exata, contagem e denominador, em programa diferente e máquina diferente.
+Primeira reprodução independente da contagem e do denominador, em programa diferente.
+O bundle desta tarefa carrega de `T-083` apenas `outbox/enumeracao-mutantes.py`
+(`bundle/manifesto.md:43`), sem o `resultado.md` daquela tarefa: plataforma e ambiente da
+execução anterior não estão registrados aqui, então nada se afirma sobre a máquina.
 
 ### 5.4 Contraste com o controle de erro grosseiro, nos mesmos dois primos
 
@@ -270,9 +289,10 @@ por primo, sem amostragem e sem seed. Rodar duas vezes dá o mesmo inteiro por c
 variabilidade que aqueles controles medem não existe aqui.
 
 O que **substitui** o controle, e foi feito: ground truth independente (14 âncoras contra
-fatoração declarada, `:50`), denominador recomputado pelo programa (`:6-7`, `:160`), duas vias
-independentes do lado (A) com soma de controle idêntica (`:14`), e reprodução exata contra um
-programa diferente (`:150-151`).
+fatoração declarada, `:50`), denominador recomputado pelo programa (`:6-7`, `:160`),
+conferência de que partilhar `math.comb` entre os cinco primos não altera o valor (`:14`) — é
+controle de cache, e não segunda via —, e reprodução exata contra um programa diferente
+(`:150-151`).
 
 ---
 
@@ -284,35 +304,115 @@ programa diferente (`:150-151`).
 | plataforma | `win32` | `:4` |
 | entrada | `p ∈ {2,3,5,7,11}`, `n` de 201 a 2000, todos os `k` | `:5` |
 | seed | não há — enumeração exaustiva determinística | — |
-| programa inteiro | **157,54 s** (2,63 min) | `:213` |
-| passada principal | **156,46 s** | `:88` |
-| sonda dos 4 candidatos (`n` 201-400) | 1,006 s | `:77` |
+| programa inteiro | **72,04 s** (1,20 min) | `:213` |
+| passada principal | **71,05 s** | `:88` |
+| sonda dos 4 candidatos (`n` 201-400) | 0,919 s | `:77` |
 | método | `time.perf_counter()` em volta dos trechos | `:215` |
 
-**O tempo não é comparável ao de `T-064` (71,32 s).** Três diferenças ao mesmo tempo: outra
-máquina, outro interpretador, e um contador a mais na mesma passada (o de `[3c]`, ativo em 2
-dos 5 primos). O próprio programa imprime esse aviso (`:218-219`). Nenhuma conclusão de
-desempenho é extraída daqui.
+Nenhuma conclusão de desempenho é extraída daqui. O próprio programa imprime, em `:218-219`,
+o aviso de que a comparação com `T-064` não é justa: outra máquina, outro interpretador, e um
+contador a mais na mesma passada (o de `[3c]`, ativo em 2 dos 5 primos).
+
+### 9.1 Anomalia de tempo entre as duas execuções — reportada antes de interpretada
+
+**Esperado:** o mesmo programa, na mesma máquina, sobre uma enumeração determinística e
+exaustiva, com as únicas edições sendo duas cadeias de texto em `print`, deveria levar
+aproximadamente o mesmo tempo.
+
+**Observado:** a passada principal caiu de **156,46 s** (execução 1, 03:41) para **71,05 s**
+(execução 2, 08:28) — fator **2,20×** — sem que uma única contagem mudasse. O custo relativo
+de `[0b]` também se moveu, de `2,94×` para `3,67×`, sobre tempos absolutos de ordem `1e-2 s`.
+
+**Por que é estranho:** a seção 9 da primeira entrega atribuía a lentidão a três causas
+simultâneas — outra máquina, outro interpretador, um contador a mais. **Duas dessas três não
+mudaram entre as execuções 1 e 2**, e a terceira também não: o contador de `[3c]` está ativo
+nas duas. Logo nenhuma das três explica o fator 2,20×, e a explicação que a primeira entrega
+deu para a distância até os `71,32 s` de `T-064` **não se sustenta**: a execução 2 chegou a
+`71,05 s`, a `0,4 %` de `T-064`, com o contador extra ligado.
+
+**O teste que distingue artefato de fenômeno:** rodar o mesmo binário `N ≥ 5` vezes, com e sem
+carga concorrente declarada na máquina, registrando `⟨t⟩ ± σ` mais mín. e máx. A hipótese mais
+simples é **contenção de CPU na execução 1** (outras agendas do fluxo rodando ao mesmo
+tempo), e não propriedade do programa. **Esta rodada não fez esse teste** — está fora do
+escopo de uma devolução por defeito formal, que proíbe medição nova. Fica proposto em
+`outbox/propostas.md`.
+
+**O que a anomalia não toca:** nenhum número de `[0b]` a `[5b]`. As contagens, os
+denominadores, as taxas, as 14 âncoras e os três vereditos do critério de morte são
+idênticos nas duas execuções.
 
 ---
 
 ## 10. Limitações e o que ficou fora do escopo
 
-1. **Dois primos, uma faixa.** O poder de taxa baixa está medido em `p=7` e `p=11`, em
-   `n ∈ [201, 2000]`. Nada aqui vale para `p=2`, `p=3`, `p=5`, nem para outra faixa.
+1. **Dois primos, uma faixa.** A existência de um alvo de taxa baixa que o comparador acusa
+   está medida em `p=7` e `p=11`, em `n ∈ [201, 2000]`. Nada aqui vale para `p=2`, `p=3`,
+   `p=5`, nem para outra faixa. A distinção importa: o comparador é igualdade exata inteiro
+   contra inteiro sobre enumeração exaustiva, menor taxa detectável `1/1.982.700 = 5,044e-7`,
+   sem faixa cega — logo `0,006718` mede a **raridade do mutante**, e não a sensibilidade do
+   instrumento.
 2. **`p=2` está fora por terminação, não por escolha.** O laço mutado não termina lá. Isso é
    uma propriedade **deste** mutante, e não evidência sobre a existência de controle de taxa
    baixa em `p=2` — questão que `T-083` mediu e cujo resultado permanece bloqueado.
 3. **A escolha do mutante é herdada.** `E10` veio do catálogo de `T-083` por leitura, via a
-   contagem que `RC-T-083` reproduziu. Esta rodada **não** remediu o catálogo dos 66 mutantes
-   e não roda `enumeracao-mutantes.py`.
+   contagem que `RES-T-083` mediu e que `RC-T-083` conferiu aritmeticamente contra o
+   denominador. Esta rodada **não** remediu o catálogo dos 66 mutantes e não roda
+   `enumeracao-mutantes.py`.
 4. **A etapa `[6]` não foi remedida** — seção 6.
 5. **O controle escolhido em `[3]` continua sendo o de erro grosseiro.** `T-086` acrescenta o
    de taxa baixa em paralelo; não substitui a lógica de escolha de `T-064`, que segue pedindo
    as duas propriedades **nos cinco primos** e por isso nunca elegeria `E10`.
 6. **Nada foi escrito em `legacy/`.** Os quatro caminhos escritos são exatamente os quatro da
-   allowlist de `bundle/outbox/MANIFESTO.md`.
+   allowlist de `bundle/outbox/MANIFESTO.md`. Medido nesta reentrega por
+   `find outbox -type f | sort`, que devolve exatamente esses quatro. Na versão devolvida
+   havia um quinto arquivo, `outbox/codigo/__pycache__/verificacao-kummer-estendida.cpython-314.pyc`
+   (49.929 B, `2026-08-25 00:44`), bytecode gerado pelo interpretador e **fora** da allowlist,
+   que contradizia esta mesma afirmação. Foi removido nesta passada; é artefato regenerável e
+   nenhum número depende dele.
 7. **Nenhum claim promovido, nenhum documento de linguagem definitiva criado.** O julgamento
    de mérito é do `revisor-critico`.
 8. **`T-064` seção 7.2 não foi editada.** Esta entrega mede o que permite reescrevê-la; quem
    decide se e como reescrever não é este papel.
+
+---
+
+## 11. Reentrega após a devolução por defeito formal (evento `000010`)
+
+A devolução de `agente-3` parou no item 5 (consistência) e no item 7 (linguagem
+epistemológica) do rito, **sem reabrir o mérito**, e listou seis defeitos de texto. Nenhuma
+medição nova foi feita. O que mudou, um por um:
+
+Os números de linha da coluna «onde estava» são os da versão **devolvida** (os que o evento
+`000010` cita); os da coluna seguinte, quando aparecem, são os do arquivo **entregue agora**.
+
+| # | onde estava | o que dizia | o que passa a dizer |
+|---|---|---|---|
+| 1 | `resultado.md` §1 (predição), §5.3 (cabeçalho da coluna), §10 item 3; `codigo/…py:109` (comentário) e `:747` (`print`), que gera `saida-verificacao.txt:148-149` | «as duas contagens que `RC-T-083` **reproduziu executando** `enumeracao-mutantes.py`» | «medidas por `RES-T-083` e **conferidas aritmeticamente** por `RC-T-083`». `RC-T-083:31` abre a tabela com «Recomputei, do próprio documento, e bate» — não executou |
+| 2 | `resultado.md` §5.3 | «em programa diferente **e máquina diferente**» | «Primeira reprodução independente da contagem e do denominador, em programa diferente», mais a razão: o bundle traz de `T-083` só `enumeracao-mutantes.py` (`bundle/manifesto.md:43`), sem plataforma nem ambiente registrados |
+| 3 | `resultado.md` §10 item 1 | «**O poder** de taxa baixa está medido em `p=7` e `p=11`» | «**A existência de um alvo** de taxa baixa que o comparador acusa está medida…», com a razão: menor taxa detectável `1/1.982.700 = 5,044e-7`, sem faixa cega, logo `0,006718` mede a raridade do mutante e não a sensibilidade do instrumento |
+| 4 | `resultado.md` §8 | «duas vias **independentes** do lado (A) com soma de controle idêntica» | «conferência de que partilhar `math.comb` entre os cinco primos não altera o valor (`:14`) — é controle de cache, e não segunda via», que é o que `saida-verificacao.txt:14` e o §4 desta entrega já diziam |
+| 5 | `resultado.md` §5.1 | «Nenhuma das cinco edições deslocou um número do baseline» | a mesma frase restrita a «de `[0b]` a `[5]`», mais a ressalva de que `T-086/d` deslocou `[6]`, e de que a linha `val_p` vale contra a cópia congelada no bundle e **não** contra o arquivo legado |
+| 6 | `codigo/…py:588`, que gera `saida-verificacao.txt:193` | cabeçalho «`[6] NAO COMPARADO -- remedido neste programa`» contra as 6 linhas seguintes dizendo «6 de 6 fontes ausentes» | «`[6] ETAPA TENTADA; 6 FONTES AUSENTES; NAO REMEDIDA NESTA RODADA`». O rótulo passou a ser **apurado antes** de imprimir, contando as fontes ausentes, em vez de ser literal — assim não volta a contradizer as linhas seguintes se o bundle mudar |
+
+### 11.1 Um sétimo defeito, achado ao consertar os seis e não pedido pela devolução
+
+O cabeçalho do programa declarava «EDICOES DE T-086 … **Sao quatro**» e listava `T-086/a` a
+`T-086/d`, enquanto o código traz também `T-086/e` — a medição de sentido da divergência,
+que é a seção 7 desta entrega — e a tabela do §3 aqui sempre disse **cinco**. Medido por
+`grep -n "T-086/e" outbox/codigo/verificacao-kummer-estendida.py` sobre o arquivo entregue,
+que devolve quatro linhas: `:69` (a entrada nova do cabeçalho), `:530`, `:568` e `:748`.
+Corrigido para «Sao CINCO» (`:50`) com a entrada `(T-086/e)` acrescentada à lista do
+cabeçalho (`:69-71`). É a
+mesma classe de inconsistência que motivou a devolução, e por isso entrou nesta passada.
+
+### 11.2 O que a reexecução custou, e o que ela não mexeu
+
+Dois dos seis defeitos vivem em `print` do programa, e texto impresso só se conserta
+reexecutando — `saida-verificacao.txt` é stdout persistido, não documento editável. O
+programa rodou uma segunda vez (2026-08-25 08:28). **Nenhuma contagem mudou.** A comparação
+integral das duas saídas está na seção 9.1, junto com a anomalia de tempo de parede que ela
+revelou e que esta rodada reporta sem investigar.
+
+Nada foi escrito fora da allowlist de `bundle/outbox/MANIFESTO.md`, nada foi escrito em
+`legacy/`, nenhum claim foi promovido, e o mérito continua sendo do `revisor-critico`.
+

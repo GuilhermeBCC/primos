@@ -9,9 +9,9 @@
 [0b] CUSTO DO COMPARTILHAMENTO DE math.comb -- a alternativa, medida
      amostra: a linha n = 1000 inteira (1.001 pares), os cinco primos,
      so o lado (A). Cronometro: time.perf_counter().
-     math.comb uma vez por par, dividido pelos 5 primos : 0.0190 s
-     math.comb uma vez por (par, primo) -- 5x construcoes: 0.0559 s
-     razao = 2.94x ; soma de controle identica nos dois: SIM (12163)
+     math.comb uma vez por par, dividido pelos 5 primos : 0.0148 s
+     math.comb uma vez por (par, primo) -- 5x construcoes: 0.0542 s
+     razao = 3.67x ; soma de controle identica nos dois: SIM (12163)
      -> as duas vias dao o MESMO valor. A escolha e de custo, nao de metodo.
 
 [1] GROUND TRUTH -- ancoras conferidas pelo proprio programa
@@ -74,7 +74,7 @@
                                                          saidas distintas       9          6          4          4          3        
                                                          veredito               acusa nos 5 = SIM    nao-constante nos 5 = SIM    APTO = SIM
 
-    tempo da sonda: 1.006 s (time.perf_counter())
+    tempo da sonda: 0.919 s (time.perf_counter())
     candidatos aptos (as duas propriedades, nos cinco primos): val = rx + ry          (perde carry de entrada), if val >= p - 1        (limiar deslocado)
 
     CONTROLE ESCOLHIDO: val = rx + ry          (perde carry de entrada)
@@ -85,7 +85,7 @@
     Na mesma passada: comparacao real, controle positivo, mutacao sugerida
     pela instrucao, e distribuicao de v_p. Aguarde.
 
-    tempo da passada principal: 156.46 s (time.perf_counter())
+    tempo da passada principal: 71.05 s (time.perf_counter())
 
 [3] CONTROLE POSITIVO na faixa inteira -- mutante: val = rx + ry          (perde carry de entrada)
     p = 2  pares = 1982700  divergencias acusadas = 1417526
@@ -145,8 +145,8 @@
      11   3690           0              0                         
      leitura: sobe + desce tem de reproduzir a coluna 'divergencias' acima.
 
-     CONFRONTO com as contagens que RC-T-083 reproduziu executando
-     enumeracao-mutantes.py (herdadas; nao sao medicao desta rodada):
+     CONFRONTO com as contagens medidas por RES-T-083 e conferidas
+     aritmeticamente por RC-T-083 (herdadas; nao medidas nesta rodada):
        p = 7  T-083: 13320 de 1982700   |   T-086: 13320 de 1982700   -> CONFERE
        p = 11 T-083: 3690 de 1982700   |   T-086: 3690 de 1982700   -> CONFERE
 
@@ -190,7 +190,7 @@
      Nao se conclui nada sobre p=2, p=3, p=5, sobre outras faixas, nem sobre
      a hipotese de Kummer.
 
-[6] NAO COMPARADO -- remedido neste programa, nao herdado de T-062
+[6] ETAPA TENTADA; 6 FONTES AUSENTES; NAO REMEDIDA NESTA RODADA
     criterio: existe o laco 'while x > 0 or y > 0 or carry > 0:' no arquivo?
     12_kummer_single_carry.py              FONTE AUSENTE DO BUNDLE DE T-086 -- nao remedido nesta rodada
         caminho procurado: C:\Users\guilh\projects\javascript\primos\research\tarefas\T-086\outbox\bundle\arquivos\legacy\labs_archive\relacao_primo_quadrado_avancado\experiments\12_kummer_single_carry.py
@@ -210,8 +210,8 @@
     e NAO entra como sexto acordo. Ele avalia so a forma fechada.
 
 [7] CUSTO REAL DE PAREDE
-    programa inteiro, do inicio ao fim: 157.54 s (2.63 min)
-    passada principal (faixa inteira, 3 contadores x 5 primos): 156.46 s
+    programa inteiro, do inicio ao fim: 72.04 s (1.20 min)
+    passada principal (faixa inteira, 3 contadores x 5 primos): 71.05 s
     metodo: time.perf_counter() em volta dos trechos.
     contraste declarado na instrucao da tarefa: 0,092 s, que sao de T-062
     (n <= 200, tres primos, 60.903 pares) e nao desta faixa.

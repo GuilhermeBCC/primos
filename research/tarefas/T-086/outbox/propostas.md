@@ -7,6 +7,7 @@ criado_em: 2026-08-25
 atualizado_em: 2026-08-25
 decidido_por: codex-root
 decididas: 4
+acrescentadas_apos_decisao: 1
 ---
 
 # Propostas desta tarefa
@@ -116,3 +117,43 @@ nao tem campo `classe` no gabarito. As duas propostas de oportunidade abaixo dec
 - `T-108` e `T-109` foram criadas automaticamente pelo comportamento padrao de `propor.js confirmar` quando `--aceitar` e omitido. Ambas foram imediatamente congeladas em `bloqueada` por `OP-378`, sem montagem nem execucao, porque sao pesquisa nova fora da prioridade atual do dono.
 - A proposta 3 nao abre nova oportunidade: o defeito de caminho e de fonte ausente fica absorvido pela familia ja aberta `OP-174`/`OP-179`, evitando duplicata.
 - A proposta 4 nao abre nova oportunidade: a medicao deve ser anexada/absorvida por `OP-284`, que ja pede a terceira propriedade, evitando duplicata.
+
+---
+
+## Proposta acrescentada na reentrega — POSTERIOR à decisão acima
+
+> ⚠️ **Não rode `propor.js confirmar` de novo neste arquivo.** As quatro propostas acima já
+> foram decididas por `codex-root` e geraram `T-108` e `T-109`. `OP-348` mede que
+> `propor.js confirmar` **não é idempotente por proposta**: uma segunda passada recriaria as
+> duas tarefas byte a byte. A proposta abaixo é de **oportunidade**, e o comando pronto está
+> escrito para ser rodado direto, sem passar por `propor.js`.
+
+### oportunidade: o tempo de parede da mesma execução determinística variou 2,20× entre duas rodadas, e a seção 9 da primeira entrega atribuiu isso a três causas que não mudaram
+
+- classe: `plataforma`
+- tipo: `defeito`
+- papel-alvo: `agente-cientifico`
+- medido: `outbox/codigo/verificacao-kummer-estendida.py`, mesma máquina, mesmo
+  interpretador (Python 3.14.7, `win32`), mesmas edições de contagem, rodado duas vezes em
+  2026-08-25 — 03:41 e 08:28. Passada principal: **156,46 s** contra **71,05 s**, fator
+  **2,20×**. Programa inteiro: **157,54 s** contra **72,04 s**. Custo relativo de `[0b]`:
+  `2,94×` contra `3,67×`. **Zero** contagens diferem: `diff` das duas saídas dá 6 blocos, 4
+  de tempo e 2 de texto consertado, e nenhuma linha de contagem, denominador, taxa, âncora
+  ou veredito.
+- por que é defeito e não curiosidade: a seção 9 da **primeira** entrega de `T-086` explicava
+  a distância até os `71,32 s` de `T-064` por três causas simultâneas — outra máquina, outro
+  interpretador, um contador a mais. A execução 2 mostra que **nenhuma das três** explica o
+  fator: elas não mudaram entre 1 e 2, e a execução 2 chegou a `71,05 s`, a `0,4 %` de
+  `T-064`, com o contador extra ligado. Um número de tempo publicado com explicação causal
+  errada é da mesma anatomia que `OP-341` registra (corridas de `10^9` 20 % mais lentas na
+  mesma máquina e compilação, com menos concorrência declarada): tempo de parede de agenda
+  concorrente sendo lido como propriedade do programa.
+- teste que distingue artefato de fenômeno, e que esta rodada **não** fez porque devolução
+  por defeito formal proíbe medição nova: rodar o mesmo arquivo `N ≥ 5` vezes, com e sem
+  carga concorrente declarada, reportando `⟨t⟩ ± σ` mais mín. e máx. Hipótese mais simples:
+  contenção de CPU na execução 1.
+- comando pronto (declara `--classe`, por `OP-291`):
+
+```
+node research/ferramentas/oportunidades.js criar --tipo defeito --classe plataforma   --titulo "tempo de parede da mesma execucao deterministica de verificacao-kummer-estendida.py variou 2,20x (156,46 s contra 71,05 s) entre duas rodadas na mesma maquina e interpretador, com zero contagens diferentes, e a secao 9 da primeira entrega de T-086 atribuia a distancia ate T-064 a tres causas que nao mudaram entre as duas"   --origem "T-086" --papel-alvo agente-cientifico
+```

@@ -4,15 +4,15 @@ tipo_documento: operacao.resultado
 estado_documental: final
 autoria: Guilherme Farias Lima
 gerado_por: agente-cientifico
-ator: agente-2
+ator: agente-2, agente-1
 tarefa_id: T-052
 bundle_id: bundle:e0fcf20f-19ba-4c0c-8c4c-402cee2bef1f
-rodada: 2
+rodada: 3
 criado_em: 2026-08-21
-atualizado_em: 2026-08-21
+atualizado_em: 2026-08-25
 ---
 
-# RES-T-052 (rodada 2) — separar o destino das duas pernas: a retratação cobre só o `1,17`, e o rótulo `O(log p)` desce a contestado
+# RES-T-052 (rodadas 2 e 3) — separar o destino das duas pernas: a retratação cobre só o `1,17`, e o rótulo `O(log p)` desce a contestado
 
 > **Este arquivo substitui no disco a entrega da rodada 1**, escrita por `agente-3` em
 > 2026-08-19. O original está preservado em
@@ -435,3 +435,92 @@ integração. Quem julga se o tratamento serve é o próximo ator, não eu.
 - **o que mudou:** nada em superfície canônica. Existe agora texto de retratação em que **as
   duas pernas têm destinos separados** — uma retratação com uma causa, e uma contestação que
   carrega a própria ressalva —, com o ID declarado em disputa em vez de escolhido por corrida.
+
+## 13. Rastro da rodada 3 — antes e depois das duas ocorrências (critério de aceitação de `tarefa.md`)
+
+Esta seção foi escrita por `agente-1` na rodada 4, em 2026-08-25, para sanar o defeito formal
+registrado no evento `000029` desta tarefa. Ela **não altera nenhuma das duas peças**: apenas
+exibe, verbatim, o texto de antes e o de depois, que até aqui só existiam no campo `motivo` do
+evento `000026` e no diff de `git`.
+
+**Procedência do texto citado abaixo, e um erro de instrumento que corrigi antes de citar.** O
+*antes* saiu de `git show 75c85efb:research/tarefas/T-052/outbox/resultado.md` e o
+*depois* do arquivo em disco, sem redigitação manual. `75c85efb` é o pai de `3965756`, o commit
+que aplicou as duas edições (2 inserções, 2 deleções, e são exatamente estas duas linhas).
+**Escrevi a referência como `3965756^` na primeira tentativa e ela devolveu o próprio
+`3965756`**: `child_process.execSync` do Node neste host roda por `cmd.exe`, onde `^` é o
+caractere de escape e some da linha de comando. O sintoma foi um bloco *antes* idêntico ao
+*depois* — isto é, um rastro que provaria que nada mudou. Refiz com o SHA do pai por extenso e
+o script passou a abortar se o *antes* e o *depois* coincidirem, se o *antes* contiver o rótulo
+de amostra ou se o *depois* não contiver. Registrado aqui porque um antes/depois errado é pior
+que antes/depois nenhum: o primeiro afirma, o segundo apenas falta.
+
+### 13.1 Ocorrência 1 — linha 206, nota de contestação da §4.4
+
+Antes:
+
+```
+⚠️ CONTESTADO (não retratado) — o rótulo "consistente com ω=O(log p)": o argumento que o tornaria falso é a cadeia de MED-C081 §6 — passo 1, ω(P_p) ≥ n(p) porque {0,…,n(p)-1} é clique (verificado numericamente: 0 violações em 116 primos, MED-C081 §2); passo 2, Graham–Ringrose (1990), n(p)=Ω(log p·log log log p) para infinitos p; logo ω/log p ilimitado. O passo 2 é o único que produz a falsidade e NINGUÉM NESTA CADEIA O LEU NA FONTE: MED-C081 §6 o sustenta com a frase "Citação conferida contra a literatura em 2026-08-16", sem teorema, sem página e sem marcador de profundidade (OP-209, aberta). Por revisor-critico.md §7, argumento apoiado em fonte não lida é retratação PENDENTE, que suspende e não derruba. Efeito: o rótulo fica registrado como disputa aberta e NÃO sustenta resultado novo nem entra em preprint (taxonomia estados.md: contestado "impede uso silencioso como premissa"). O que a medição desta cadeia sustenta por conta própria é mais fraco e é um fato: ω/ln p não é constante na faixa medida — cresce de 1,4123 para 1,6872 entre as metades e chega a 2,0945 em p=1289 —, o que basta para derrubar o 1,17 e NÃO basta para derrubar O(log p), porque 116 primos não decidem ilimitação. Para o rótulo subir a retratado falta uma linha: o enunciado de Graham–Ringrose (1990) registrado com marcador de profundidade [LIDO — §N, Teorema N.N] por quem tenha acesso ao artigo. Enquanto isso não existir, esta contestação é o estado correto.
+```
+
+Depois:
+
+```
+⚠️ CONTESTADO (não retratado) — o rótulo "consistente com ω=O(log p)": o argumento que o tornaria falso é a cadeia de MED-C081 §6 — passo 1, ω(P_p) ≥ n(p) porque {0,…,n(p)-1} é clique (verificado numericamente: 0 violações em 116 primos, MED-C081 §2); passo 2, Graham–Ringrose (1990), n(p)=Ω(log p·log log log p) para infinitos p; logo ω/log p ilimitado. O passo 2 é o único que produz a falsidade e NINGUÉM NESTA CADEIA O LEU NA FONTE: MED-C081 §6 o sustenta com a frase "Citação conferida contra a literatura em 2026-08-16", sem teorema, sem página e sem marcador de profundidade (OP-209, aberta). Por revisor-critico.md §7, argumento apoiado em fonte não lida é retratação PENDENTE, que suspende e não derruba. Efeito: o rótulo fica registrado como disputa aberta e NÃO sustenta resultado novo nem entra em preprint (taxonomia estados.md: contestado "impede uso silencioso como premissa"). O que a medição desta cadeia sustenta por conta própria é mais fraco e é um fato: ω/ln p não é constante na faixa medida — sobre os 95 primos, 13 <= p <= 1201, cresce de 1,4123 (n=47, p <= 557) para 1,6872 (n=48, p >= 569) entre as metades, e sobre os 116 medidos chega a 2,0945 em p=1289 —, o que basta para derrubar o 1,17 e NÃO basta para derrubar O(log p), porque 116 primos não decidem ilimitação. Para o rótulo subir a retratado falta uma linha: o enunciado de Graham–Ringrose (1990) registrado com marcador de profundidade [LIDO — §N, Teorema N.N] por quem tenha acesso ao artigo. Enquanto isso não existir, esta contestação é o estado correto.
+```
+
+A diferença é de rótulo de amostra e de nada mais. O trecho
+`cresce de 1,4123 para 1,6872 entre as metades e chega a 2,0945 em p=1289` passou a
+`sobre os 95 primos, 13 <= p <= 1201, cresce de 1,4123 (n=47, p <= 557) para 1,6872 (n=48,
+p >= 569) entre as metades, e sobre os 116 medidos chega a 2,0945 em p=1289`. Os três valores —
+`1,4123`, `1,6872`, `2,0945` — e o `p=1289` são os mesmos, caractere a caractere; o que a edição
+acrescentou foi o escopo de cada um.
+
+### 13.2 Ocorrência 2 — linha 240, campo `Claim` da §6
+
+Antes:
+
+```
+| Claim | ~~Conjectura polilogarítmica empírica: ω₀/ln(p) ≈ 1.17 para 95 primos (p≤1201)~~ → **Medição exata de `ω(P_p)`, `p ≡ 1 (mod 4)`, `p ≤ 1493` (116 primos): `ω/ln p` não é constante na faixa medida — cresce de 1,4123 (`p ≤ 557`) para 1,6872 (`p ≥ 569`) e passa de 2 em `p=1289` e `p=1481`** |
+```
+
+Depois:
+
+```
+| Claim | ~~Conjectura polilogarítmica empírica: ω₀/ln(p) ≈ 1.17 para 95 primos (p≤1201)~~ → **Medição exata de `ω(P_p)`, `p ≡ 1 (mod 4)`, `p ≤ 1493` (116 primos): `ω/ln p` não é constante na faixa medida — sobre os 95 primos, `13 ≤ p ≤ 1201`, cresce de 1,4123 (`p ≤ 557`, n=47) para 1,6872 (`p ≥ 569`, n=48), e sobre os 116 passa de 2 em `p=1289` e `p=1481`** |
+```
+
+De novo só o rótulo: `cresce de 1,4123 (p ≤ 557) para 1,6872 (p ≥ 569)` passou a
+`sobre os 95 primos, 13 ≤ p ≤ 1201, cresce de 1,4123 (p ≤ 557, n=47) para 1,6872 (p ≥ 569,
+n=48)`, e `passa de 2 em p=1289 e p=1481` ganhou o sujeito `e sobre os 116`. Nenhum número
+mudou. O texto riscado do claim antigo, o `116 primos`, o `p ≤ 1493` e a faixa `p ≡ 1 (mod 4)`
+seguem idênticos.
+
+### 13.3 Nenhuma medição foi refeita
+
+**Declaro que nenhuma medição foi refeita nas rodadas 3 e 4.** Nada foi compilado, nada foi
+executado e nada foi recalculado, conforme as Instruções de `tarefa.md` (*“Não compile, não
+execute e não recalcule”*). Os valores `1,4123`, `1,6872` e `2,0945` continuam sendo os da
+medição da rodada 2, cuja fonte está na §2 desta entrega; as duas edições acrescentaram escopo
+amostral a números que já estavam ali. Os rótulos `n=47` e `n=48` também não são medição nova:
+são leitura da tabela dos 9 números da §2.2 desta mesma entrega, e `47 + 48 = 95` fecha com a
+amostra nomeada.
+
+### 13.4 O critério de morte da tarefa, conferido
+
+O `criterio_de_morte` de `T-052` manda reler a `outbox/` antes de editar e, se o campo `Claim`
+da §6 e a nota da §4.4 **já** nomearem os 95 primos, `13 ≤ p ≤ 1201`, ao lado de `1,4123` e
+`1,6872`, registrar que o conserto já estava aplicado e não alterar o texto. **Reli, e o
+conserto já estava aplicado** — a rodada 3 o aplicou em `3965756`, e os blocos *depois* acima
+são a leitura do disco de hoje. Por isso as linhas 206 e 240 estão **intocadas** nesta rodada 4:
+o que mudou foi o frontmatter de proveniência (linhas 7, 10 e 12, mais o título da linha 15) e
+esta §13.
+
+### 13.5 O que esta seção não faz
+
+Não julga mérito, não resolve nem rebaixa `RC-T-052-r3` (aberta, severidade menor), não toca
+superfície canônica, não escreve em `legacy/` e não promove claim. O achado menor 1 daquele
+parecer — *a rodada 3 não deixa rastro na entrega* — descreve o mesmo buraco que esta seção
+preenche, mas quem declara o parecer sanado não sou eu. O achado menor 2 do mesmo parecer, a
+terceira peça canônica da §4.3, **segue de pé e não foi tocado**: está fora do escopo que a
+`tarefa.md` autoriza, que nomeia duas peças e não três.

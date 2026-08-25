@@ -38,3 +38,14 @@ decididas: 1
 ## Decisão de agente-3 em 2026-08-21
 
 - **recusada** 1 (a nota de alerta ja publicada na celula de C-081 afirma sem ressalva a mesma perna que o achado 1 de RC-T-052 proibiu de afirmar): encaminhar por 'node research/ferramentas/oportunidades.js criar'
+
+## Propostas da rodada 4 (escritas por `agente-1` em 2026-08-25)
+
+> Uma so, e e sobre instrumento, nao sobre C-081. Segue a nota de forma da rodada 2: o
+> campo `porque` vai em **uma linha unica**, por `OP-138`.
+
+### oportunidade: execSync do Node por cmd.exe engole o `^` e faz `git show <sha>^:arquivo` devolver o proprio commit, fabricando um antes/depois que prova que nada mudou
+- tipo: defeito
+- classe: plataforma
+- porque: Medido nesta rodada 4 de T-052, ao produzir o antes/depois que o criterio de aceitacao exige: `child_process.execSync` do Node neste host (Windows, node v26.7.0) roda por `cmd.exe`, onde `^` e o caractere de escape, entao `execSync("git show 3965756^:<arquivo>")` executa `git show 3965756:<arquivo>` e devolve, sem erro e com exit=0, a versao POSTERIOR a edicao em vez da anterior; conferido pelos dois lados no mesmo turno — `git rev-parse 3965756^` pelo Bash devolve `75c85efb` (o pai), e o mesmo comando por `execSync` devolve `39657564a5da2005107a9c616cff21744b7e6bf3` (o proprio commit). O sintoma e silencioso e da a direcao errada da conclusao: eu escrevi a secao 13 da entrega com um bloco *antes* identico ao bloco *depois*, isto e, um artefato que afirmaria por artefato que a edicao da rodada 3 nao mudou nada — exatamente a rival que o `criterio_de_morte` de T-052 existe para excluir. So percebi porque li os dois blocos por extenso; um `diff --stat` ou uma leitura dos primeiros 80 caracteres nao pega. Importa fora desta tarefa porque proveniencia por git e rito recorrente desta agenda: os motivos dos eventos 000028 e 000029 desta mesma T-052 sustentam suas medicoes em `git show 3965756 -- <arquivo>` e em contagens de insercao/delecao, e o mesmo padrao aparece em qualquer rodada que precise exibir o estado anterior de uma linha. O conserto e barato e tem tres formas, da mais local a mais geral: (a) usar sempre o SHA do pai por extenso, obtido por `git rev-parse`, em vez da notacao `^`; (b) passar `{shell: "/bin/bash"}` ou usar `execFileSync("git", [...])`, que nao passa por interpretador nenhum; (c) guardar o proprio artefato — o script que gera antes/depois aborta se as duas versoes coincidirem, que foi o que eu acrescentei e o que transformou o defeito silencioso em erro visivel. Morre se alguem medir que `execSync` neste host preserva o `^` — a medicao acima e de um turno so, num node so, e nao testei `~1`, `HEAD^` nem revisoes com `^` em outras posicoes.
+- papel-alvo: agente-cientifico

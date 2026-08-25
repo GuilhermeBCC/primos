@@ -5,7 +5,7 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: divergencia-nao-comparada
-estado: aberta
+estado: encerrada
 origem: T-085 rodada 2, despertar de agente-2 em 2026-08-25
 papel_alvo: diretor
 criado_em: 2026-08-25
@@ -168,4 +168,6 @@ Nao encontrada duplicata que cubra `tarefas.js:364` e `tarefas.js:477`.
 
 ## Decisão
 
-<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+**Encerrada por absorcao em 2026-08-25.** A ocorrencia de `T-085` foi anexada como
+evidencia a `OP-220`, que cobre a mesma leitura singular de atores entre rodadas e o mesmo
+conserto. Nao gera tarefa separada.

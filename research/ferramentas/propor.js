@@ -5,7 +5,7 @@
 // estado_documental: ativo
 // autoria: Guilherme Farias Lima
 // criado_em: 2026-08-12
-// atualizado_em: 2026-08-15
+// atualizado_em: 2026-08-25
 "use strict";
 
 // O canal pelo qual o executor propoe TAREFA e OPORTUNIDADE sem ganhar escrita na fila.
@@ -87,6 +87,7 @@ function iniciar(taskDir, meta = {}) {
     "### tarefa: titulo curto",
     "- objetivo: uma frase falseavel",
     "- morte: a medicao que faz esta tarefa falhar   (OBRIGATORIO)",
+    "- classe: pesquisa | migracao | plataforma      (OBRIGATORIO durante congelamento)",
     "- lab: LAB-XXX                                   (opcional)",
     "- porque: o que no resultado atual pediu isto",
     "",
@@ -98,6 +99,18 @@ function iniciar(taskDir, meta = {}) {
   ].join("\n");
   fs.writeFileSync(arquivo, corpo, "utf8");
   return { arquivo, criado: true };
+}
+
+// OP-378 congelou pesquisa nova, mas a primeira implementacao so filtrava o despacho:
+// `confirmar` ainda criava a tarefa e fazia o estoque crescer para depois deixa-la parada.
+// A porta precisa existir no ponto de admissao. Proposta antiga sem `classe` conserva o
+// default historico `pesquisa`; durante o congelamento, portanto, ela tambem nao entra.
+function congelamentoPesquisaAtivo(tarefasRoot) {
+  const base = path.join(path.dirname(path.resolve(tarefasRoot)), "oportunidades");
+  if (!fs.existsSync(base)) return false;
+  const arquivo = fs.readdirSync(base).find((nome) => /^OP-378-.*\.md$/.test(nome) && !nome.endsWith(".log.md"));
+  if (!arquivo) return false;
+  return /^estado: aberta$/m.test(fs.readFileSync(path.join(base, arquivo), "utf8"));
 }
 
 // Confirmacao. Roda no papel de revisor, e a checagem que importa esta aqui: o executor da
@@ -121,6 +134,11 @@ async function confirmar(taskDir, options = {}) {
     if (aceitas.size && !aceitas.has(marca)) { resultado.recusadas.push({ n: marca, titulo: p.titulo, motivo: "nao selecionada pelo revisor" }); continue; }
     if (p.tipo === "tarefa") {
       if (!p.morte) { resultado.recusadas.push({ n: marca, titulo: p.titulo, motivo: "sem criterio de morte" }); continue; }
+      const classe = String(p.classe || "pesquisa").trim();
+      if (congelamentoPesquisaAtivo(options.root || path.join("research", "tarefas")) && classe === "pesquisa") {
+        resultado.recusadas.push({ n: marca, titulo: p.titulo, motivo: "pesquisa nova congelada por OP-378; proposta nao admitida na fila" });
+        continue;
+      }
       const r = await createTask(options.root || path.join("research", "tarefas"), {
         title: p.titulo.slice(0, 120),
         role: "agente-cientifico",
@@ -135,7 +153,7 @@ async function confirmar(taskDir, options = {}) {
         // O criterio ja era exigido acima e ja ia no texto; agora vai tambem como campo, que
         // e o que a guarda de createTask e a retrospectiva leem sem parsear prosa.
         morte: p.morte,
-        classe: "pesquisa",
+        classe,
         // Proposta do executor nasce na prioridade de pesquisa. Quem propoe no meio da
         // execucao nao tem visao da fila inteira para arbitrar urgencia — isso e de quem
         // planeja ou dirige, e os dois podem reordenar depois.
@@ -212,4 +230,4 @@ if (require.main === module) {
     .catch((e) => { console.error(`[PROPOR] ${e.message}`); process.exitCode = 1; });
 }
 
-module.exports = { caminho, confirmar, iniciar, ler, propostasPendentes };
+module.exports = { caminho, confirmar, congelamentoPesquisaAtivo, iniciar, ler, propostasPendentes };

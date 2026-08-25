@@ -5,7 +5,7 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: residuo-de-conserto
-estado: aberta
+estado: encerrada
 origem: T-052 rodada 3
 papel_alvo: revisor-critico
 criado_em: 2026-08-25
@@ -73,4 +73,6 @@ vizinho e nao este.
 
 ## Decisão
 
-<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+**Encerrada por absorcao em 2026-08-25.** A ocorrencia de `T-052` foi incorporada a
+`OP-220`, causa-raiz anterior que ja exige substituir a leitura singular de `atorDe` pela
+memoria plural entre rodadas. Nao gera tarefa nem linha de triagem separada.

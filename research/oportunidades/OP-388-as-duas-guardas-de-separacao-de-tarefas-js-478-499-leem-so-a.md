@@ -5,7 +5,7 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: residuo-de-conserto
-estado: aberta
+estado: encerrada
 origem: T-052, ordem de revisor-integrador servida a agente-3 em 2026-08-25
 papel_alvo: revisor-integrador
 criado_em: 2026-08-25
@@ -136,4 +136,6 @@ mesmo achado.
 
 ## Decisão
 
-<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+**Encerrada por absorcao em 2026-08-25.** A cegueira entre rodadas foi consolidada em
+`OP-220`. A parte nao absorvida — o risco de esgotar todos os atores ao corrigir a guarda —
+permanece explicitamente aberta em `OP-404`, que deve acompanhar o conserto.

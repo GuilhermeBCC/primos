@@ -5,7 +5,7 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: divergencia-nao-comparada
-estado: aberta
+estado: encerrada
 origem: T-066 rodada 2, despertar --reservar de agente-2 em 2026-08-25
 papel_alvo: diretor
 criado_em: 2026-08-25
@@ -191,4 +191,7 @@ Nao encontrada duplicata que meca a **indisponibilidade da recusa a mao** na are
 
 ## Decisão
 
-<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+**Encerrada por absorcao em 2026-08-25.** A transicao canonica de `T-066` e a observacao
+de que `--reservar` escreve antes da leitura foram incorporadas a `OP-220` como evidencia
+de severidade. O conserto de memoria plural e unico; `OP-404` permanece como condicionante
+contra deadlock.

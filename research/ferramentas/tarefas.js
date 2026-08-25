@@ -44,6 +44,10 @@ const CLASSES = new Set(["pesquisa", "migracao", "plataforma"]);
 const PRIORIDADE_MIN = 0, PRIORIDADE_MAX = 9, PRIORIDADE_PADRAO = 5;
 const NEXT = Object.fromEntries(STATES.map((state, index) => [state, new Set(index === STATES.length - 1 ? [...TERMINAL] : [STATES[index + 1]])]));
 for (const state of TERMINAL) NEXT[state] = new Set();
+// Uma admissao invalida precisa poder ser anulada antes de gastar montagem e execucao.
+// Sem esta aresta, tarefa criada automaticamente durante um congelamento so poderia ser
+// cancelada depois de fabricar estados intermediarios que nunca aconteceram de verdade.
+NEXT.criada.add("cancelada");
 // Merito reprovado encerra na hora: nao ha por que conferir o rito de uma entrega cuja
 // conclusao nao se sustenta.
 NEXT.em_revisao.add("falhou");

@@ -131,6 +131,27 @@ Encontrados e descartados, um a um:
 Nao encontrada duplicata. `RC-T-070` registra o achado e declara explicitamente que **nao** o
 converteu em oportunidade, deixando a rota para o integrador; esta oportunidade e essa rota.
 
+## Evidencia consolidada em 2026-08-25
+
+Lidos integralmente `OP-385`, `OP-386`, `OP-388`, `OP-398` e `OP-405`; `OP-406` chegou
+depois como registro ainda nao preenchido e ja se declara outra ocorrencia da mesma leitura.
+As seis medem
+novas ocorrencias da causa que esta oportunidade ja isolava: consumidores de `atorDe`
+tratam uma tarefa com varias rodadas como se apenas a rodada mais recente existisse.
+
+- `OP-385`, `OP-398` e `OP-405` acrescentam tres ocorrencias no par executor x critico,
+  em `T-052`, `T-085` e `T-066`; a ultima confirma que `--reservar` grava a transicao antes
+  de o agente poder recusar a ordem;
+- `OP-386` e `OP-388` acrescentam a ocorrencia de `T-052` no par critico x integrador;
+- `OP-406` acrescenta o par executor x integrador em `T-085`, novamente no consumidor de
+  `tarefas.js:477` ja nomeado por `OP-398`;
+- `OP-404` permanece separada e aberta: ela mede que corrigir a memoria entre rodadas sem
+  uma saida lateral para `em_conformidade` pode esgotar todos os atores elegiveis.
+
+Essas ocorrencias passam a ser evidencias desta linha, e nao cinco itens independentes de
+triagem. O conserto continua sendo pluralizar a memoria de atores e cobrir todos os seus
+consumidores, preservando a regressao de ator elegivel e tratando `OP-404` na mesma mudanca.
+
 ## Decisão
 
 <!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->

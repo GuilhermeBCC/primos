@@ -445,6 +445,53 @@ test("OP-067: campo '- tipo:' dentro de um bloco oportunidade nao abre a fila ao
   }
 });
 
+test("OP-378: congelamento barra proposta de pesquisa na admissao e preserva plataforma", async () => {
+  const raiz = fs.mkdtempSync(path.join(os.tmpdir(), "research-propor-freeze-"));
+  const root = path.join(raiz, "tarefas");
+  const td = path.join(root, "T-502");
+  const oportunidades = path.join(raiz, "oportunidades");
+  fs.mkdirSync(path.join(td, "outbox"), { recursive: true });
+  fs.mkdirSync(oportunidades, { recursive: true });
+  const L = (a) => a.join(String.fromCharCode(10));
+  try {
+    fs.writeFileSync(path.join(oportunidades, "OP-378-congelamento.md"), L([
+      "---", "id: OP-378", "tipo_documento: investigacao.oportunidade",
+      "estado: aberta", "---", "",
+    ]));
+    iniciar(td);
+    fs.appendFileSync(path.join(td, "outbox", "propostas.md"), L([
+      "", "### tarefa: pesquisa sem classe", "- morte: nao deve entrar", "",
+      "### tarefa: pesquisa explicita", "- classe: pesquisa", "- morte: nao deve entrar", "",
+      "### tarefa: conserto operacional", "- classe: plataforma", "- morte: deve entrar", "",
+    ]));
+
+    const r = await confirmar(td, { ator: "critico-b", executor: "agente-a", root });
+    assert.deepEqual(r.criadas.map((x) => x.titulo), ["conserto operacional"]);
+    assert.equal(r.recusadas.length, 2);
+    assert.ok(r.recusadas.every((x) => /congelada por OP-378/.test(x.motivo)));
+    assert.equal(readTask(root, r.criadas[0].id).state.classe, "plataforma");
+  } finally {
+    fs.rmSync(raiz, { recursive: true, force: true });
+  }
+});
+
+test("tarefa criada por admissao invalida pode ser cancelada sem estados ficticios", async () => {
+  const raiz = fs.mkdtempSync(path.join(os.tmpdir(), "research-cancel-created-"));
+  try {
+    await createTask(raiz, {
+      id: "T-503", title: "admissao invalida", role: "agente-cientifico",
+      objective: "nao executar", instructions: "cancelar na origem",
+      classe: "pesquisa", morte: "nao se aplica: admissao invalida",
+    });
+    await transitionTask(raiz, "T-503", "cancelada", {
+      ator: "diretor-a", reason: "criada durante congelamento; objeto continua na oportunidade de origem",
+    });
+    assert.equal(readTask(raiz, "T-503").state.status, "cancelada");
+  } finally {
+    fs.rmSync(raiz, { recursive: true, force: true });
+  }
+});
+
 test("proposta sem decisao barra a revisao, e falha sem rastro barra o encerramento", async () => {
   const raiz = fs.mkdtempSync(path.join(os.tmpdir(), "research-portas-"));
   const root = path.join(raiz, "tarefas");

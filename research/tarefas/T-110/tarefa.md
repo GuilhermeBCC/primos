@@ -4,13 +4,13 @@ tipo_documento: operacao.tarefa
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tarefa_id: T-110
-estado_operacional: criada
+estado_operacional: cancelada
 papel: agente-cientifico
 classe: pesquisa
 prioridade: 3
 criterio_de_morte: rodar `labs.js atualizar --lab X --ator agente-9` e reler `lab.md`: se nenhum campo do front matter nomear `agente-9`, a tarefa falhou.
 criado_em: 2026-08-25T10:30:47.413Z
-atualizado_em: 2026-08-25T10:30:47.413Z
+atualizado_em: 2026-08-25T16:25:09.780Z
 ---
 
 # T-110 — gravar em lab.md quem dirige o lab

@@ -5,7 +5,7 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: residuo-de-conserto
-estado: aberta
+estado: encerrada
 origem: T-052
 papel_alvo: revisor-integrador
 criado_em: 2026-08-25
@@ -87,4 +87,6 @@ nova.
 
 ## Decisão
 
-<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+**Encerrada por absorcao em 2026-08-25.** A ocorrencia de `T-052` nos consumidores
+`juizesDeMerito` foi incorporada a `OP-220`, que ja nomeia as leituras de
+`tarefas.js:488-489` e o mesmo conserto plural. Nao gera tarefa separada.

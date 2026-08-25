@@ -4,7 +4,7 @@ tipo_documento: investigacao.oportunidade
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: registro
-estado: aberta
+estado: encerrada
 origem: T-085 rodada 2, encerramento por agente-3
 papel_alvo: montador-contexto
 criado_em: 2026-08-25
@@ -90,4 +90,7 @@ perda de saída por redirecionamento.
 
 ## Decisão
 
-<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+**Encerrada em 2026-08-25.** O objeto desta OP era registrar a correcao sem reescrever o
+evento append-only, e o proprio documento agora e esse registro. O defeito operacional de
+duas reservas permanece nas linhas anteriores `OP-227`/`OP-267`; nenhuma tarefa nova nasce
+desta correcao.

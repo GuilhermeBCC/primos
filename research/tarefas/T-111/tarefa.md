@@ -4,13 +4,13 @@ tipo_documento: operacao.tarefa
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tarefa_id: T-111
-estado_operacional: criada
+estado_operacional: cancelada
 papel: agente-cientifico
 classe: pesquisa
 prioridade: 3
 criterio_de_morte: rodar `node --test research/tarefas/T-048/outbox/codigo/labs-separacao.test.js`: se qualquer um dos dois blocos "criterio de morte" seguir vermelho, ou se o bloco "segundo ator distinto encerra" virar vermelho, a tarefa falhou.
 criado_em: 2026-08-25T10:30:47.440Z
-atualizado_em: 2026-08-25T10:30:47.440Z
+atualizado_em: 2026-08-25T16:25:08.776Z
 ---
 
 # T-111 — encerrar lab exige segundo ator, distinto do diretor

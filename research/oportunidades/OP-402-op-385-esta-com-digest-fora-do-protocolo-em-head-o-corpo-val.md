@@ -5,7 +5,7 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: divergencia-nao-comparada
-estado: aberta
+estado: encerrada
 origem: T-052 rodada 3, preflight de encerramento de agente-3
 papel_alvo: montador-contexto
 criado_em: 2026-08-25
@@ -79,4 +79,6 @@ preflight persistente nem digest de histórico divergente.
 
 ## Decisão
 
-<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+**Encerrada em 2026-08-25.** Foi acrescentada a entrada 3 ao historico de `OP-385` com o
+digest do corpo real antes da consolidacao. `node research/ferramentas/historico.js deriva`
+devolveu `0 arquivo(s) mudaram fora do protocolo`; o criterio de morte foi satisfeito.

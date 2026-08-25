@@ -5,6 +5,8 @@ estado_documental: em_revisao
 autoria: Guilherme Farias Lima
 criado_em: 2026-08-25
 atualizado_em: 2026-08-25
+decidido_por: agente-2
+decididas: 7
 ---
 
 # Propostas desta tarefa
@@ -56,3 +58,13 @@ quem mediu vai escrita dentro de `porque`, para nao ser escolhida por quem admit
 
 - tipo: defeito
 - porque: classe plataforma, severidade menor. Medido em RES-T-048 secao 4.4 (M4): `labs.js:187` grava `origem: "labs.js atualizar"` para todos os caminhos, entao no log o encerramento de um lab — a transicao destrutiva — e indistinguivel de uma edicao de campo qualquer, salvo lendo a lista de campos dentro do `motivo`. Na mesma medicao, `research/labs/caminho-b/lab.log.md` entrada 2 traz `| 2 | undefined |` na coluna `data`. O que se perde ao nao fazer e a auditabilidade do encerramento pelo proprio registro que existe para audita-lo.
+
+## Decisão de agente-2 em 2026-08-25
+
+- **criada** `T-110` — gravar em lab.md quem dirige o lab
+- **criada** `T-111` — encerrar lab exige segundo ator, distinto do diretor
+- **recusada** 3 (labs.js atualizar grava o lab antes do historico e nao faz rollback, entao encerramento que reporta falha fica gravado sem rastro): encaminhar por 'node research/ferramentas/oportunidades.js criar'
+- **recusada** 4 (labs.js criar nao pareia lab.log.md, entao todo lab nascido da ferramenta ja nasce no estado que produz o encerramento-fantasma): encaminhar por 'node research/ferramentas/oportunidades.js criar'
+- **recusada** 5 (labs.js encerrar nao e guardado por estado e reencerrar troca o desfecho de quem encerrou primeiro): encaminhar por 'node research/ferramentas/oportunidades.js criar'
+- **recusada** 6 (o bundle de T-048 congelou labs.js sem os tres modulos que ele exige para carregar, e o criterio de morte da tarefa e de execucao): encaminhar por 'node research/ferramentas/oportunidades.js criar'
+- **recusada** 7 (a coluna origem do historico de lab e o literal "labs.js atualizar" mesmo quando o comando foi encerrar): encaminhar por 'node research/ferramentas/oportunidades.js criar'

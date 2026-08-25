@@ -5,10 +5,10 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 alvo_entidade: T-094
 severidade: bloqueante
-estado: aberta
+estado: resolvida
 origem: T-094 (revisor-critico: agente-3)
 criado_em: 2026-08-21
-atualizado_em: 2026-08-21
+atualizado_em: 2026-08-25
 ---
 
 # RC-T-094 — o sinal de ambas menos baseline a 10^7 depende do modo de detrending e nao so da escala: LOG da +4.659e-4 e LOGFIT +3.173e-3 nas mesmas quatro corridas em que LINEAR da -3.051e-3, e esse teste nao esta na tabela da secao 12

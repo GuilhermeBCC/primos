@@ -4,13 +4,13 @@ tipo_documento: operacao.tarefa
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tarefa_id: T-048
-estado_operacional: contexto_pronto
+estado_operacional: resultado_entregue
 papel: agente-cientifico
 classe: pesquisa
 prioridade: 1
 criterio_de_morte: Rodar `labs.js encerrar` com o mesmo ator registrado como diretor do lab: se a transição for aceita, a tarefa derivada falhou.
 criado_em: 2026-08-15T16:38:07.678Z
-atualizado_em: 2026-08-25T03:59:53.035Z
+atualizado_em: 2026-08-25T10:15:57.682Z
 ---
 
 # T-048 — labs.js encerrar nao exige segundo ator: quem dirige o lab aprova o proprio encerramento

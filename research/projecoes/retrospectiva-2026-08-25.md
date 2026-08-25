@@ -36,7 +36,7 @@ atualizado_em: 2026-08-25
 - `contexto_pronto`: 11
 - `em_conformidade`: 4
 - `falhou`: 3
-- `reivindicada`: 1
+- `resultado_entregue`: 1
 
 ## Falhas — e a distinção que importa
 
@@ -50,7 +50,7 @@ atualizado_em: 2026-08-25
 ## Labs e fila
 
 - labs: 18, abertos 13, sem objeto **2**
-- oportunidades: 385, abertas 249, marcadas para lab 4
+- oportunidades: 387, abertas 251, marcadas para lab 4
 - pareceres bloqueantes: **10**
 - transições históricas (válidas quando ocorreram, fora do `NEXT` atual): 15
 
@@ -64,7 +64,7 @@ atualizado_em: 2026-08-25
 | classe | vivos |
 |---|--:|
 | `divergencia-nao-comparada` | 102 |
-| `residuo-de-conserto` | 42 |
+| `residuo-de-conserto` | 44 |
 | `passivo-cientifico` | 37 |
 | `conclusao-alem-da-amostra` | 29 |
 | `nao-classificada` | 7 |
@@ -78,7 +78,7 @@ atualizado_em: 2026-08-25
 
 - concluídas: **78**, mediana de **28.8h** e **10** transições da criação ao fim
 - gargalo: **`contexto_pendente`** com 2504.2h somadas em 142 passagens
-- viva parada há mais tempo: **T-106** em `bloqueada` há 5.4h
+- viva parada há mais tempo: **T-106** em `bloqueada` há 6.5h
 
 > `média` é cumulativa e vitalícia — soma dividida por todas as passagens, amortecida por
 > construção (OP-225). `recente` é a média das passagens que **fecharam** na janela de
@@ -88,15 +88,15 @@ atualizado_em: 2026-08-25
 |---|--:|--:|--:|--:|--:|
 | `contexto_pendente` | 2504.2h | 142 | 17.6h | 45.4h | 43 |
 | `criada` | 1676.5h | 109 | 15.4h | 23.4h | 12 |
-| `em_conformidade` | 1334.8h | 73 | 18.3h | 39.9h | 32 |
-| `bloqueada` | 1026.3h | 70 | 14.7h | 28.6h | 15 |
-| `reivindicada` | 222.9h | 102 | 2.2h | 5.9h | 31 |
-| `contexto_pronto` | 216.9h | 99 | 2.2h | 0.5h | 17 |
+| `em_conformidade` | 1338.9h | 73 | 18.3h | 39.9h | 32 |
+| `bloqueada` | 1041.8h | 70 | 14.9h | 28.6h | 15 |
+| `contexto_pronto` | 228.3h | 99 | 2.3h | 0.5h | 17 |
+| `reivindicada` | 223.4h | 102 | 2.2h | 5.8h | 32 |
 | `montando_contexto` | 164.7h | 142 | 1.2h | 2.8h | 44 |
-| `resultado_entregue` | 148.5h | 105 | 1.4h | 2.3h | 29 |
+| `resultado_entregue` | 148.8h | 106 | 1.4h | 2.3h | 29 |
 | `em_revisao` | 81h | 104 | 0.8h | 0.1h | 29 |
 | `devolvida` | 7.2h | 17 | 0.4h | 0.2h | 15 |
-| `executando` | 4h | 98 | 0h | 0h | 28 |
+| `executando` | 4.2h | 99 | 0h | 0h | 29 |
 
 ## Achados
 

@@ -85,10 +85,15 @@ Fonte, verbatim de `bundle/instrucoes.md` §1.2 (varredura congelada pelo montad
 > Fonte: Triantafyllos Xylouris, *Binomial Coefficients and the Distribution of the Primes*,
 > arXiv:0709.4676 [math.NT], submetido em 28/set/2007, 15 páginas, MSC 11A41;11B65.
 
-O enunciado, verbatim da mesma seção, no caso que interessa:
+O enunciado, verbatim da mesma seção, no caso que interessa — transcrito no inglês em
+que a §1.2 do bundle o congela:
 
-> muito mais fácil mostrar e.g. omega((2n)!/(n!n!)) = 2 log 2 n/log n + o(n/log n)
-> (Theorem 2).
+> Before we proceed with the proof, note the interesting fact that it is comparatively difficult
+> to show that omega((2n)!) = 2n/log 2n + o(n/log n) (Prime Number Theorem), but much easier to
+> show e.g. omega((2n)!/(n!n!)) = 2 log 2 n/log n + o(n/log n) (Theorem 2).
+
+**Tradução** (minha, não verbatim, do trecho que interessa): *muito mais fácil mostrar
+e.g. omega((2n)!/(n!n!)) = 2 log 2 n/log n + o(n/log n) (Teorema 2)*.
 
 E o enunciado geral do Teorema 2, verbatim:
 
@@ -286,8 +291,8 @@ congelada.**
 | 6 | WebSearch | `math.stackexchange asymptotic number of prime factors with multiplicity of binomial(2n,n) "2 log 2" pi(n) Kummer carries` | nenhum resultado direto | metadados |
 | 7 | WebSearch | `Erdos "Uber die Anzahl der Primfaktoren von" Archiv der Mathematik 1973 binomial coefficient omega Omega multiplicity difference` | confirmou a referência [Erd73] | metadados |
 | 8 | WebSearch | `"with multiplicity" prime factorization "central binomial coefficient" asymptotic "n/log n" Omega equals omega plus O(sqrt n)` | reapontou arXiv:0709.4676 | metadados |
-| 9 | WebFetch | `https://math.dartmouth.edu/~carlp/catalan5.pdf` (Pomerance, *Divisors of the middle binomial coefficient*) | baixado, 231 581 B; `pdftotext -layout` + `grep -n -i "log 2\|Omega\|multiplicity"` devolve 7 linhas, nenhuma com assintótica de `Ω` ou `ω` | **lido por grep dirigido, não integralmente** |
-| 10 | WebFetch | `https://arxiv.org/pdf/2006.15439` (Du e Lagarias, *Partial Factorizations of Products of Binomial Coefficients*) | baixado, 604 820 B; trata de `log G(n,x)` e de `f_BC(alpha)`, não de `Ω`/`ω` | **lido por grep dirigido, não integralmente** |
+| 9 | WebFetch | `https://math.dartmouth.edu/~carlp/catalan5.pdf` (Pomerance, *Divisors of the middle binomial coefficient*) | baixado, 231 581 B; `pdftotext -layout` + `grep -n -i "log 2\|Omega\|multiplicity"` devolve 7 linhas, e nessas 7 linhas o grep dirigido não retornou assintótica de `Ω` nem de `ω`; o corpo não foi lido | **lido por grep dirigido, não integralmente** |
+| 10 | WebFetch | `https://arxiv.org/pdf/2006.15439` (Du e Lagarias, *Partial Factorizations of Products of Binomial Coefficients*) | baixado, 604 820 B; o grep dirigido retornou `log G(n,x)` e `f_BC(alpha)` e não retornou `Ω` nem `ω`; o corpo não foi lido | **lido por grep dirigido, não integralmente** |
 | 11 | curl | `https://oeis.org/search?q=1,2,3,3,5,5,6,6,6,6,8,7,9,11,11,9&fmt=text` | 1 resultado: A023816 | **lido integralmente** (20 linhas) |
 | 12 | curl | `https://oeis.org/search?q=id:A022559&fmt=text` | A022559, com a assintótica clássica de `Ω(n!)` | **lido integralmente** |
 | 13 | curl | `https://arxiv.org/abs/0709.4676` e `.../pdf/0709.4676` | 15 páginas; **é a fonte da citação da §2** | **lido pelo montador; trechos transcritos verbatim. Não lido por mim** |

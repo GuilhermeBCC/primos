@@ -59,6 +59,29 @@ const LIMIARES = {
   horasParadaViva: 72,
   // Quantas precisam estar paradas para o padrao deixar de ser azar e virar gargalo.
   tarefasParadas: 3,
+  // Janela da espera RECENTE, em dias. `media_horas` e cumulativa vitalicia (OP-225) e nao
+  // serve de gatilho: o denominador so cresce, entao ela amortece por construcao. A janela
+  // conta so as passagens que FECHARAM nela, e por isso o denominador nao herda a historia.
+  // 2d e escolha POS-HOC, e nao calibracao validada. Ela saiu de varrer 0,5/1/2/3/5/7/10d
+  // contra os oito pontos de RES-T-047 secao 4 DEPOIS de ver a varredura, sobre os mesmos oito
+  // pontos que a validam: W>=5d cobre 40 a 61 das 71 passagens e a serie recai na faixa da
+  // cumulativa (amplitude 2,4x contra 3,7x); W=1d cai a n=1 num dos pontos, pequeno demais
+  // para media; W=2d mantem n entre 14 e 22 e amplitude 4,4x. A propria entrega que a produziu
+  // declara isso como sua limitacao principal (RES-T-072 secao 12 item 1).
+  // T-106 tentou refazer a escolha FORA da amostra e NAO conseguiu: nos cinco instantes de
+  // 12:00Z de 20 a 24/ago, W=0,5d tem mediana de n = 0 e W=1d mediana 6, ambos abaixo do piso
+  // de 10 fechamentos por janela que o criterio de morte pre-registrado exigia, e a tarefa
+  // falhou por FALTA DE DADO (medianas 3 e 6 numa grade de 6 em 6h com 21 instantes: o
+  // veredito nao e do passo da grade). O valor 2 permanece por ausencia de razao medida para
+  // troca-lo, e nao por ter passado em validacao fora da amostra.
+  // Medido em T-072 (dentro da amostra) e em T-106 (tentativa fora da amostra, RES-T-106).
+  janelaRecenteDias: 2,
+  // Gatilho por RAZAO, e nao por hora absoluta: quantas vezes a espera recente supera a
+  // cumulativa do mesmo estado. Razao e livre de escala, entao nao precisa ser reajustada
+  // quando o repositorio envelhece — que e exatamente o defeito de um corte em horas.
+  razaoEsperaRecente: 1.5,
+  // Piso de amostra: media sobre menos de 5 fechamentos nao e taxa, e ruido de uma tarefa so.
+  passagensRecentesMin: 5,
 };
 
 function eventosDe(root, id) {
@@ -67,6 +90,7 @@ function eventosDe(root, id) {
 
 const HORA = 3_600_000;
 const horas = (ms) => Math.round((ms / HORA) * 10) / 10;
+const JANELA_RECENTE_MS = LIMIARES.janelaRecenteDias * 24 * HORA;
 
 // Vazao. Ate aqui a retrospectiva media se o fluxo estava CORRETO — falha por criterio contra
 // ma formulacao, lab orfao, parecer parado — e nada sobre se ele estava ANDANDO. Sem isto,
@@ -91,8 +115,15 @@ function medirVazao(root, tarefas, agora) {
       const estado = i === 0 ? "criada" : ev[i].payload?.estado_destino;
       const dt = Date.parse(ev[i + 1].at) - Date.parse(ev[i].at);
       if (!estado || !Number.isFinite(dt) || dt < 0) continue;
-      const acc = porEstado.get(estado) || { estado, total_ms: 0, passagens: 0 };
+      const acc = porEstado.get(estado) || { estado, total_ms: 0, passagens: 0, recente_ms: 0, recentes: 0 };
       acc.total_ms += dt; acc.passagens += 1;
+      // Janela por instante de FECHAMENTO: a passagem entra na taxa recente quando terminou
+      // de esperar, nao quando comecou. Intervalo aberto de tarefa viva fica de fora de
+      // proposito — ele nunca fechou, e incluir acrescimo de intervalo ainda aberto e o
+      // defeito que OP-225 mede na serie dhoras/dpassagens. Quem ve tarefa viva presa e o
+      // achado 'fila-parada', sobre a populacao disjunta de `paradas` (OP-223).
+      const fim = Date.parse(ev[i + 1].at);
+      if (fim > agora - JANELA_RECENTE_MS && fim <= agora) { acc.recente_ms += dt; acc.recentes += 1; }
       porEstado.set(estado, acc);
     }
     const ultimo = Date.parse(ev.at(-1).at);
@@ -103,7 +134,7 @@ function medirVazao(root, tarefas, agora) {
       // Estado atual conta o tempo aberto: uma tarefa parada ha 5 dias nao aparece na soma
       // por estado se a gente so contar transicoes fechadas, e ela e justamente a que importa.
       const aberto = Math.max(0, agora - ultimo);
-      const acc = porEstado.get(t.status) || { estado: t.status, total_ms: 0, passagens: 0 };
+      const acc = porEstado.get(t.status) || { estado: t.status, total_ms: 0, passagens: 0, recente_ms: 0, recentes: 0 };
       acc.total_ms += aberto; acc.passagens += 1;
       porEstado.set(t.status, acc);
       paradas.push({ id: t.id, estado: t.status, horas: horas(aberto), eventos: ev.length });
@@ -112,7 +143,16 @@ function medirVazao(root, tarefas, agora) {
 
   paradas.sort((a, b) => b.horas - a.horas);
   const espera = [...porEstado.values()]
-    .map((x) => ({ estado: x.estado, horas: horas(x.total_ms), passagens: x.passagens, media_horas: horas(x.total_ms / x.passagens) }))
+    .map((x) => ({
+      estado: x.estado,
+      horas: horas(x.total_ms),
+      passagens: x.passagens,
+      media_horas: horas(x.total_ms / x.passagens),
+      // Espera media das passagens fechadas na janela. `null` quando nada fechou nela: e
+      // ausencia de medida, e nao zero — zero diria "esperou 0h", que e outra afirmacao.
+      media_recente_horas: x.recentes ? horas(x.recente_ms / x.recentes) : null,
+      passagens_recentes: x.recentes,
+    }))
     .sort((a, b) => b.horas - a.horas);
 
   return {
@@ -434,6 +474,35 @@ function achados(m) {
       texto: `O estado que mais acumula espera e '${g.estado}': ${g.horas}h somadas em ${g.passagens} passagens, media cumulativa de ${g.media_horas}h por passagem. A soma e vitalicia e cobre toda tarefa que ja passou pelo estado, viva ou terminal, e nao so as que estao paradas agora; a media e amortecida por construcao e nao e taxa recente. Este achado e registro, nao veredito: o limiar que decidiria se '${g.estado}' e defeito ainda nao existe.`,
     });
   }
+  // Gargalo com LIMIAR proprio — o que T-073 deixou explicitamente em aberto. O registro
+  // acima nomeia o estado; este decide se ele e defeito, e a decisao nao pode ser tomada
+  // sobre `horas` nem sobre `media_horas`:
+  //   `horas`        e soma vitalicia monotona (`:95` e `:107` nunca decrementam). Qualquer
+  //                  corte nela dispara em toda rodada a partir do dia em que for cruzado.
+  //   `media_horas`  e essa soma dividida pelas passagens, cumulativa e amortecida (OP-225).
+  //                  Medida nos oito pontos de RES-T-047 secao 4, ela vale 5,7 / 16 / 19,1 /
+  //                  19,7 / 18,7 / 20,9 / 19,9 / 19,1: de 14/ago em diante a faixa e
+  //                  18,7-20,9, amplitude 1,12x, enquanto a espera por passagem nova variava
+  //                  de 2,0 a 34,4 no mesmo periodo. Um corte em ~18h ali dispara em 6 dos 8
+  //                  e detecta apenas o degrau unico de 12/ago — passa no criterio e nao mede
+  //                  nada. OP-225 previu esse desfecho por escrito, e T-072 o reproduziu.
+  // A grandeza deste gatilho e `media_recente_horas`: media das passagens que FECHARAM na
+  // janela, contra a cumulativa do mesmo estado. Medida nos mesmos oito pontos, com W=2d ela
+  // vale 9,6 / 10,1 / 41,8 / 32 / 26,9 / 27,4 / 20,7 / 14,8 — amplitude 4,4x, e a razao
+  // dispara em 3 dos 8 (12, 14 e 15/ago). Controle shuffle com 30 seeds, embaralhando qual
+  // dt pertence a cada instante de fechamento: <k> = 1,13 +/- 0,34, max 2. O 3 real fica
+  // acima das 30 realizacoes embaralhadas, entao o padrao e dependencia temporal e nao
+  // estrutura da marginal.
+  const gr = m.vazao?.gargalo;
+  if (gr && gr.passagens_recentes >= LIMIARES.passagensRecentesMin
+        && gr.media_recente_horas != null && gr.media_horas > 0
+        && gr.media_recente_horas / gr.media_horas >= LIMIARES.razaoEsperaRecente) {
+    const r = Math.round((gr.media_recente_horas / gr.media_horas) * 100) / 100;
+    saida.push({
+      chave: "gargalo-espera-recente", tipo: "defeito", severidade: "media", dono: "quem cria a tarefa: planejador ou diretor",
+      texto: `A espera recente em '${gr.estado}' esta ${r}x acima da propria media historica: ${gr.media_recente_horas}h por passagem fechada nos ultimos ${LIMIARES.janelaRecenteDias} dia(s) (${gr.passagens_recentes} fechamentos) contra ${gr.media_horas}h de media cumulativa em ${gr.passagens} passagens. As duas grandezas correm sobre o MESMO estado, entao a razao nao depende de escala nem da idade do repositorio; o que ela mede e que quem passou por '${gr.estado}' nesta janela esperou mais do que quem passou por ele na historia inteira. A soma \`horas\` nao serve de gatilho porque so cresce, e a media cumulativa nao serve porque amortece (OP-225): esta e a unica das tres que pode cair.`,
+    });
+  }
   if (m.oportunidades.para_lab) {
     saida.push({
       chave: "op-para-lab", tipo: "registro", severidade: "baixa", dono: "curador",
@@ -577,9 +646,13 @@ function renderizar(m, a) {
     `- gargalo: **\`${m.vazao.gargalo?.estado ?? "—"}\`** com ${m.vazao.gargalo?.horas ?? 0}h somadas em ${m.vazao.gargalo?.passagens ?? 0} passagens`,
     `- viva parada há mais tempo: ${m.vazao.parada_mais_antiga ? `**${m.vazao.parada_mais_antiga.id}** em \`${m.vazao.parada_mais_antiga.estado}\` há ${m.vazao.parada_mais_antiga.horas}h` : "_nenhuma_"}`,
     "",
-    "| estado | espera acumulada | passagens | média |",
-    "|---|--:|--:|--:|",
-    ...m.vazao.espera_por_estado.map((e) => `| \`${e.estado}\` | ${e.horas}h | ${e.passagens} | ${e.media_horas}h |`),
+    "> `média` é cumulativa e vitalícia — soma dividida por todas as passagens, amortecida por",
+    "> construção (OP-225). `recente` é a média das passagens que **fecharam** na janela de",
+    `> ${LIMIARES.janelaRecenteDias} dia(s), e é a única das duas que pode cair. \`—\` é nada fechou na janela, não zero.`,
+    "",
+    `| estado | espera acumulada | passagens | média | recente (${LIMIARES.janelaRecenteDias}d) | fechamentos |`,
+    "|---|--:|--:|--:|--:|--:|",
+    ...m.vazao.espera_por_estado.map((e) => `| \`${e.estado}\` | ${e.horas}h | ${e.passagens} | ${e.media_horas}h | ${e.media_recente_horas == null ? "—" : `${e.media_recente_horas}h`} | ${e.passagens_recentes} |`),
     "",
     "## Achados",
     "",

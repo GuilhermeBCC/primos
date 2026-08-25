@@ -5,7 +5,7 @@
 // estado_documental: ativo
 // autoria: Guilherme Farias Lima
 // criado_em: 2026-08-11
-// atualizado_em: 2026-08-11
+// atualizado_em: 2026-08-25
 "use strict";
 
 // Ponto de entrada do fluxo. Responde a UMA pergunta: "acordei — o que eu faco agora?"
@@ -261,6 +261,20 @@ function prioridadeEfetiva(tarefa, agora) {
   return Math.max(0, base - degraus);
 }
 
+function ultimoBloqueio(tarefasRoot, tarefaId) {
+  const eventos = readTask(tarefasRoot, tarefaId).events;
+  return [...eventos].reverse().find((evento) => evento.type === "tarefa.transicao"
+    && evento.payload?.estado_destino === "bloqueada") || null;
+}
+
+function congelamentoPesquisaAtivo(tarefasRoot) {
+  const base = path.join(path.dirname(path.resolve(PROJECT_ROOT, tarefasRoot)), "oportunidades");
+  if (!fs.existsSync(base)) return false;
+  const arquivo = fs.readdirSync(base).find((nome) => /^OP-378-.*\.md$/.test(nome) && !nome.endsWith(".log.md"));
+  if (!arquivo) return false;
+  return /^estado: aberta$/m.test(fs.readFileSync(path.join(base, arquivo), "utf8"));
+}
+
 // Selecao. Devolve a primeira tarefa atendivel na ordem de prioridade, mais o motivo pelo
 // qual as que ficaram para tras ficaram — silencio aqui viraria "nao ha trabalho" quando na
 // verdade ha trabalho bloqueado, que sao coisas opostas.
@@ -424,7 +438,21 @@ function selecionar(root, ator, options = {}) {
     };
   }
 
-  const bloqueadas = listTasks(root).filter((t) => t.status === "bloqueada");
+  // OP-378 e uma restricao de despacho, nao um pedido para o diretor reconsiderar a mesma
+  // pesquisa a cada rodada. O evento guarda a causa do bloqueio; enquanto ela for OP-378,
+  // a tarefa congelada fica nomeada em `recusadas` e a fila segue para bloqueios operacionais.
+  // Quando o diretor a reescopar, a nova transicao substitui naturalmente este marcador.
+  const bloqueadas = listTasks(root).filter((t) => {
+    if (t.status !== "bloqueada") return false;
+    const bloqueio = ultimoBloqueio(root, t.id);
+    if (bloqueio?.payload?.ator === ator) {
+      recusadas.push({ id: t.id, motivo: `${ator} produziu o bloqueio vigente e nao pode decidir o proprio reescopo como diretor; aguarda ator distinto` });
+      return false;
+    }
+    if (bloqueio?.payload?.oportunidade !== "OP-378") return true;
+    recusadas.push({ id: t.id, motivo: "pesquisa nova congelada por OP-378; nao reconsiderar enquanto o passivo operacional estiver priorizado" });
+    return false;
+  });
   if (bloqueadas.length) {
     const b = bloqueadas[0];
     return {
@@ -465,8 +493,9 @@ function selecionar(root, ator, options = {}) {
     };
   }
 
+  const pesquisaCongelada = congelamentoPesquisaAtivo(root);
   const orfaos = semTarefaViva({ root });
-  if (orfaos.length) {
+  if (orfaos.length && !pesquisaCongelada) {
     const lab = orfaos[0];
     return {
       ordem: {
@@ -485,12 +514,15 @@ function selecionar(root, ator, options = {}) {
       recusadas,
     };
   }
+  if (orfaos.length && pesquisaCongelada) {
+    recusadas.push({ id: "labs-parados", motivo: `${orfaos.length} lab(s) sem tarefa viva nao geram pesquisa nova enquanto OP-378 estiver aberta` });
+  }
 
   // Oportunidade marcada `destino: lab` nao e trabalho do planejador — ela nao cabe numa
   // tarefa, e por isso ele a recusaria em silencio. O curador e quem decide se ela vira
   // frente propria. Vem depois do diretor: dirigir lab que existe custa menos que abrir um.
   const paraLab = lerOportunidades().filter((o) => o.destino === "lab" && (o.estado === "aberta" || o.estado === "aceita"));
-  if (paraLab.length) {
+  if (paraLab.length && !pesquisaCongelada) {
     return {
       ordem: {
         tarefa: null,
@@ -506,6 +538,9 @@ function selecionar(root, ator, options = {}) {
       },
       recusadas,
     };
+  }
+  if (paraLab.length && pesquisaCongelada) {
+    recusadas.push({ id: "curadoria-lab", motivo: `${paraLab.length} oportunidade(s) para novo lab congelada(s) por OP-378` });
   }
 
   // Depois do diretor e do curador: verifica se ha o que planejar
@@ -590,4 +625,4 @@ if (require.main === module) {
     .catch((e) => { console.error(`[DESPERTAR] ${e.message}`); process.exitCode = 1; });
 }
 
-module.exports = { ENVELHECIMENTO_HORAS, PRIORIDADE, despertar, oportunidadesDaOrdem, prioridadeEfetiva, selecionar };
+module.exports = { ENVELHECIMENTO_HORAS, PRIORIDADE, congelamentoPesquisaAtivo, despertar, oportunidadesDaOrdem, prioridadeEfetiva, selecionar };

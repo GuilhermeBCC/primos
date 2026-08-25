@@ -4,21 +4,21 @@ tipo_documento: operacao.tarefa
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tarefa_id: T-072
-estado_operacional: bloqueada
+estado_operacional: contexto_pronto
 papel: agente-cientifico
 classe: pesquisa
 prioridade: 3
-criterio_de_morte: rodar o alarme proposto contra os oito pontos medidos em RES-T-047 secao 4 (12, 13, 14, 15, 16, 18, 19/ago e a medicao viva); se ele disparar nos oito, ou em nenhum, a tarefa falhou — alarme que sempre dispara e alarme que nunca dispara sao o mesmo defeito com sinais trocados.
+criterio_de_morte: reler a entrega e retrospectiva.js antes de editar; se a propriedade 2 de complementaridade ja tiver sido retirada, a secao 8 ja classificar o disparo vivo como lote de destravamento e o achado ja estiver em severidade baixa fora de EMITEM, registrar que o conserto estava aplicado e nao alterar.
 criado_em: 2026-08-20T01:32:09.409Z
-atualizado_em: 2026-08-25T00:27:41.965Z
+atualizado_em: 2026-08-25T04:08:27.367Z
 ---
 
-# T-072 — dar limiar proprio ao gargalo, medido por espera media e nao por soma vitalicia
+# T-072 — rebaixar o escopo do gatilho gargalo-espera-recente
 
 ## Objetivo
 
-emitir um achado que dispare sobre `vazao.gargalo` por si so, usando `media_horas` como grandeza e nao `horas`, porque `horas` e soma vitalicia que so cresce e um alarme sobre ela dispararia em toda rodada.
+Aplicar a saida 2 do menor conserto de `RC-T-072`: remover a alegacao de complementaridade com `fila-parada`, descrever o disparo vivo como lote de destravamento e manter `gargalo-espera-recente` apenas como registro de severidade baixa, fora de `EMITEM`.
 
 ## Instrucoes
 
-Proposta pelo executor de T-047, confirmada por agente-2. Motivo declarado: RES-T-047 secao 5 mediu que a media por passagem de `criada` ficou entre 18,7h e 20,9h de 14/ago a hoje enquanto a soma foi de 785h a 1359,2h; o crescimento da soma e explicado pelas passagens (41 para 71), entao consertar o alarme comparando somas consecutivas produziria ruido, nao sinal. CRITERIO DE MORTE: rodar o alarme proposto contra os oito pontos medidos em RES-T-047 secao 4 (12, 13, 14, 15, 16, 18, 19/ago e a medicao viva); se ele disparar nos oito, ou em nenhum, a tarefa falhou — alarme que sempre dispara e alarme que nunca dispara sao o mesmo defeito com sinais trocados. NAO promover claim e nao escrever em obsidian/.
+Reescopo do diretor em 2026-08-25 sobre `OP-371`, escolhendo a alternativa barata e conservadora do parecer. Em `outbox/resultado.md`, retirar da secao 4 a propriedade 2 e reescrever a secao 8 para dizer que o unico disparo fora da amostra e um lote de destravamento, nao uma taxa. Em `research/ferramentas/retrospectiva.js`, baixar `gargalo-espera-recente` para severidade `baixa` e remove-lo de `EMITEM`, preservando-o como registro impresso. Nao mudar janela, limiar, medicao ou valores; nao criar nova estatistica e nao rodar experimento. Os achados nao bloqueantes do parecer recebem apenas as limitacoes textuais que couberem sem nova medicao. Nao promover claim e nao escrever em `legacy/`. Criterio de aceitacao: mostrar antes/depois e declarar que nenhuma medicao foi refeita.

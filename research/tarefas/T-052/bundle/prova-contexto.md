@@ -1,13 +1,13 @@
 ---
-id: bundle:d2eecffb-c531-479d-af46-035a2f790abe:prova-contexto
+id: bundle:3dbba77e-c5aa-44c4-804a-b403f2a23eae:prova-contexto
 tipo_documento: avaliacao.auditoria
 estado_documental: final
 autoria: Guilherme Farias Lima
 gerado_por: montador-contexto
-bundle_id: bundle:d2eecffb-c531-479d-af46-035a2f790abe
+bundle_id: bundle:3dbba77e-c5aa-44c4-804a-b403f2a23eae
 tarefa_sha256: ecf5d3640e8657e60bb445590f5ac88ee9f94011bfb5f1b65d6e95108655b00f
 manifesto_propriedade_sha256: 130ccb3ac16d3025155666d66e90ea13584025ae2aa6de26c5328db6f8c730ce
-contexto_sha256: 1b2588956ed030c55a6413907ae5124ff14bd75fd85ff1925c432f2eb286a57e
+contexto_sha256: 5450c1df6693d8e0a0b43be314bc25f38e59b8fc77591ec3aaf4917898ca4686
 ---
 
 # Prova de contexto
@@ -19,6 +19,8 @@ contexto_sha256: 1b2588956ed030c55a6413907ae5124ff14bd75fd85ff1925c432f2eb286a57
 | SRC-BRAIN-REGISTRY | legacy/brain/REGISTRY.md | obsidian | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 35690 |
 | SRC-BRAIN-STATE | legacy/brain/.research/STATE.md | obsidian | 1abcb23d25b020939d75ddcf6ea497a8451f168bea10069d5873b6b5168127ab | 3326 |
 | SRC-BRAIN-RETRACTIONS | legacy/brain/.research/RETRACTIONS.md | obsidian | 662e222bdca8dd60c6e7493c003e7a18c0b2a4b24e7710212c0568f8ecda902d | 2593 |
+| RC-T-052-r2 | research/revisoes/RC-T-052-o-texto-proposto-para-a-celula-de-c-081-declara-a-amostra-de.md | research | f2c1c13d84df90436f85787ad623146c97d58f563a136a7f575033987d7ccb85 | 7950 |
+| OP-334 | research/oportunidades/OP-334-o-texto-que-substitui-a-celula-de-c-081-declara-amostra-de-1.md | research | d61f924aee1b4447a1306cefc7192c8471d0f18c971e604bc21753fd3594f7ef | 3370 |
 | research.manifesto | research/MANIFESTO.md | research | bd653976788a6836a9930af55b3a951609d752e89f1e9ecb7dca0391d1c6b653 | 6101 |
 | research.taxonomia.documentos.v1 | research/taxonomia/documentos.md | research | 159494c95a1e0de09d5c7c468a56f044f43bead4f0f3f6bff76cde63f8c451ee | 6430 |
 | research.taxonomia.enunciados.v1 | research/taxonomia/enunciados.md | research | eb92e1a59d4ee065a4e08f24e63271ca8ce96f67a45a2b1a7d3d295a8cd3210c | 3882 |
@@ -60,4 +62,4 @@ contexto_sha256: 1b2588956ed030c55a6413907ae5124ff14bd75fd85ff1925c432f2eb286a57
 | referencia | motivo |
 |---|---|
 
-Total de bytes de origem: 367857. Limite: 1000000.
+Total de bytes de origem: 380125. Limite: 1000000.

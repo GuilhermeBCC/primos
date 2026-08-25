@@ -10,7 +10,7 @@ classe: pesquisa
 prioridade: 3
 criterio_de_morte: a tarefa falha se o termo de segunda ordem derivado nao predisser corretamente o sinal observado em pelo menos 3 dos 4 pares (2,1), (5,2), (3,1) e (10,3) nos valores k = 10^3 a 10^7 tabelados em T-080 secao 3.3, o que refuta a hipotese de que a assimetria e fenomeno de segunda ordem
 criado_em: 2026-08-20T15:27:01.683Z
-atualizado_em: 2026-08-20T16:35:45.422Z
+atualizado_em: 2026-08-25T04:10:47.590Z
 ---
 
 # T-082 — derivar o termo de segunda ordem de omega(C(nk,mk)) e conferir o sinal contra os quatro pares medidos em T-080

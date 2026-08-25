@@ -5,11 +5,11 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: residuo-de-conserto
-estado: aberta
+estado: encerrada
 origem: T-083 (agente-2, despertar --reservar em 2026-08-20T20:0xZ)
 papel_alvo: diretor
 criado_em: 2026-08-20
-atualizado_em: 2026-08-20
+atualizado_em: 2026-08-25
 ---
 
 # OP-312 — a guarda executor != montador de tarefas.js:444 esta chaveada no ESTADO reivindicada e nao no degrau contexto_pronto -> reivindicada, e alcanca tambem devolvida -> reivindicada: o despertar serve a ordem de conserto ao executor original de T-083 e o --reservar estoura, gastando a rodada inteira
@@ -120,4 +120,10 @@ resultados), e lidas as tres vizinhas:
 
 ## Decisão
 
-<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+**Encerrada em 2026-08-25.** A guarda de `tarefas.js` passou a valer somente no degrau
+`contexto_pronto -> reivindicada`; a retomada `devolvida -> reivindicada` pelo executor que
+tambem montou deixa de cair antes da excecao formal. A regressao `OP-312` cobre as duas
+direcoes: a retomada passa e a primeira reivindicacao pelo montador continua recusada.
+
+Verificacao: `node --test --test-name-pattern "OP-312" research/testes/operacao.test.js` e
+`node --test research/testes/operacao.test.js` passaram em 2026-08-25.

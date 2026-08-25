@@ -5,7 +5,7 @@
 // estado_documental: ativo
 // autoria: Guilherme Farias Lima
 // criado_em: 2026-08-04
-// atualizado_em: 2026-08-04
+// atualizado_em: 2026-08-25
 "use strict";
 
 const crypto = require("node:crypto");
@@ -441,7 +441,7 @@ function exigirSeparacao(eventos, status, ator, previous) {
   // O ator e exigido para ser GRAVADO, e a exclusao acontece um estado depois.
   if (status === "contexto_pronto") return;
   const montador = atorDe(eventos, "contexto_pronto");
-  if (status === "reivindicada" && montador && montador === ator) {
+  if (status === "reivindicada" && previous === "contexto_pronto" && montador && montador === ator) {
     throw taskError("SEPARACAO_VIOLADA", `${ator} montou o contexto desta tarefa e nao pode executa-la. Quem escolhe as fontes nao executa dentro delas: seria escolher a prova antes de fazer o teste (research/governanca/PAPEIS.md, segregacao minima).`);
   }
   // Excecao de separacao da devolucao (T-070), medida antes de ser escrita: com `devolvida`

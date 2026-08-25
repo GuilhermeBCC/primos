@@ -1,11 +1,11 @@
 ---
-id: bundle:c1a17c5d-f767-443c-851f-f46131f1ea9e
+id: bundle:9aff507f-8a98-4f6a-9d58-eee6375e1024
 tipo_documento: operacao.manifesto_contexto
 estado_documental: final
 autoria: Guilherme Farias Lima
 gerado_por: montador-contexto
-bundle_id: bundle:c1a17c5d-f767-443c-851f-f46131f1ea9e
-assembled_at: 2026-08-24T21:55:06.022Z
+bundle_id: bundle:9aff507f-8a98-4f6a-9d58-eee6375e1024
+assembled_at: 2026-08-25T04:08:20.390Z
 tarefa_id: T-072
 papel: agente-cientifico
 limite_bytes: 1000000
@@ -27,4 +27,3 @@ limite_bytes: 1000000
 ## Outbox permitida
 
 - resultado.md
-- propostas.md (opcional)

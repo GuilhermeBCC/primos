@@ -1,632 +1,13 @@
 ---
-id: bundle:c1a17c5d-f767-443c-851f-f46131f1ea9e:contexto
+id: bundle:9aff507f-8a98-4f6a-9d58-eee6375e1024:contexto
 tipo_documento: operacao.manifesto_contexto
 estado_documental: final
 autoria: Guilherme Farias Lima
 gerado_por: montador-contexto
-bundle_id: bundle:c1a17c5d-f767-443c-851f-f46131f1ea9e
+bundle_id: bundle:9aff507f-8a98-4f6a-9d58-eee6375e1024
 ---
 
 # Contexto — T-072
-
-## research/tarefas/T-047/outbox/resultado.md
-
----
-id: RES-T-047
-tipo_documento: investigacao.resultado
-estado_documental: em_revisao
-autoria: Guilherme Farias Lima
-tarefa_id: T-047
-papel_executor: agente-cientifico
-ator: agente-1
-criado_em: 2026-08-19
-atualizado_em: 2026-08-19
-estado_execucao: passou
-rigor_alcancado: R2
----
-
-# RES-T-047 — o alarme `fila-parada` nao enxerga o gargalo `criada`
-
-## 0. Aceite do bundle
-
-Conferi por `sha256sum` as 10 fontes de que este resultado depende, contra
-`bundle/prova-contexto.md`: `retrospectiva.js`, `tarefas.js`, as sete projecoes
-`retrospectiva-2026-08-12..19.md` e `OP-055`. **As 10 batem.** Comando, rodado dentro de
-`bundle/arquivos/`:
-
-    sha256sum research/ferramentas/retrospectiva.js research/ferramentas/tarefas.js \
-      research/projecoes/retrospectiva-2026-08-1*.md research/oportunidades/OP-055-*.md
-
-**Defeito formal registrado no aceite, nao bloqueante.** O campo `## Objetivo` de
-`research/tarefas/T-047/tarefa.md` termina em "nada compara a tend" — cortado no meio da
-palavra. Nao devolvi a tarefa porque `bundle/instrucoes.md` traz o escopo inteiro e nao
-depende do trecho perdido. O corte e a assinatura de **OP-138**, ja aberta, e por isso nao
-registro achado novo.
-
-## 1. Hipotese (pre-registrada em OP-055, criterio de morte)
-
-- **Hipotese:** se o achado `fila-parada` so dispara sobre o relogio da tarefa VIVA parada
-  no estado atual, entao a espera acumulada no estado `criada` pode crescer sem limite sem
-  jamais aparecer em achado nenhum, porque as duas grandezas sao calculadas sobre
-  populacoes diferentes de tarefas.
-- **Predicao:** ao rodar `retrospectiva.js --json true` com o historico atual,
-  `vazao.gargalo.estado` sera `criada` com o maior valor ja medido, e `achados[].chave`
-  **nao** contera `fila-parada`.
-- **Criterio de sucesso:** apoiada se `vazao.gargalo.estado == "criada"` e nenhum achado
-  emitido nomear `criada`.
-- **Criterio de morte:** abandonada se algum achado nomear o gargalo `criada` com a serie
-  crescente.
-- **Rigor pretendido:** R2 (medicao unica sobre estado vivo, nao replicavel por seeds).
-
-## 2. O que o codigo faz — leitura, com arquivo e linha
-
-Todas as afirmacoes desta secao vem de **ler** os arquivos congelados em
-`bundle/arquivos/`, com os numeros de linha conferidos por `awk` e `grep -n`.
-
-### 2.1 O gatilho de `fila-parada`
-
-`research/ferramentas/retrospectiva.js:407` filtra **`m.vazao.paradas`** pelo campo
-**`p.horas`**, com o limiar **`LIMIARES.horasParadaViva`**, declarado em
-`retrospectiva.js:59` com o valor **72**:
-
-    407:  const presas = (m.vazao?.paradas || []).filter((p) => p.horas >= LIMIARES.horasParadaViva);
-    408:  if (presas.length >= LIMIARES.tarefasParadas) {
-
-`LIMIARES.tarefasParadas` vale **3** (`retrospectiva.js:61`). Sao portanto **dois** portoes
-em serie, e ambos sobre `paradas` — nenhum sobre a espera acumulada.
-
-### 2.2 O gargalo nunca e gatilho: e so narrativa dentro do achado alheio
-
-`retrospectiva.js:409` le `m.vazao.gargalo` **depois** do `if` da linha 408, e o unico uso
-dele em texto de achado esta em `retrospectiva.js:412`. Varri o arquivo inteiro:
-
-    grep -n 'gargalo\|espera_por_estado' retrospectiva.js
-
-As unicas ocorrencias sao `:60` e `:80` (comentarios), `:119` e `:120` (construcao do
-retorno), `:409` e `:412` (dentro do `if`) e `:551`, `:555`, `:560` (renderizacao da
-projecao). **Nenhuma linha de `achados()` testa `gargalo` ou `espera_por_estado` contra
-limiar nenhum.** O gargalo so chega ao leitor como oracao subordinada de um achado que
-dispara por outra medida.
-
-### 2.3 Por que as duas medidas sao de populacoes disjuntas
-
-Em `medirVazao` (`retrospectiva.js:82`):
-
-- `retrospectiva.js:90-97` — para **toda** tarefa, incluindo as terminais, soma os
-  intervalos FECHADOS em `porEstado`. `retrospectiva.js:91` rotula o primeiro intervalo de
-  toda tarefa como `"criada"`, sempre;
-- `retrospectiva.js:105-109` — so para tarefa **nao terminal**, calcula
-  `aberto = agora - ultimo` a partir do ULTIMO evento, soma em `porEstado` **e** empurra a
-  entrada em `paradas` com o estado ATUAL da tarefa.
-
-Logo: uma tarefa so entra em `paradas` no estado `criada` se estiver **sentada em `criada`
-agora**. Toda a espera de tarefas que ja sairam de `criada` vive exclusivamente em
-`espera_por_estado`, e `paradas` nunca a ve. Nao e um relogio que "zera": sao dois
-contadores que nunca olharam para o mesmo conjunto.
-
-### 2.4 O que a recriacao faz ao relogio
-
-`research/ferramentas/tarefas.js:573` monta o evento de criacao com
-`at = new Date().toISOString()` (`tarefas.js:567`), `seq: 1` e **`prevHash: null`** — cadeia
-de eventos nova, sem ligacao com a tarefa cancelada que a originou.
-`retrospectiva.js:98` toma `ev.at(-1).at`, entao para a tarefa recriada o `aberto` da linha
-105 comeca em zero. **Isto e leitura de codigo, nao reproducao:** nao recriei tarefa nenhuma
-nesta rodada, e o log de eventos de T-036..T-041 nao esta no bundle (secao 8).
-
-### 2.5 Nada compara retrospectivas consecutivas — a varredura
-
-Rodei tres varreduras. A primeira, sobre `retrospectiva.js`:
-
-    grep -n 'projecoes' retrospectiva.js
-    grep -n 'readFileSync\|readdirSync\|match(' retrospectiva.js
-
-O diretorio `research/projecoes` e tocado em exatamente tres pontos: `:145`
-(`pulsoAnterior`), `:166` (`ultimosPulsos`) e `:579` (destino da escrita). Os dois leitores
-aplicam **um unico regex**, identico nos dois — `<!-- pulso hipoteses_testadas=(\d+)` —
-em `:154` e `:175`.
-
-A segunda, sobre todo o bundle:
-
-    grep -rn 'retrospectiva-' --include=*.js --include=*.md .
-    grep -rn 'gargalo\|espera_por_estado' --include=*.js --include=*.md .
-
-Fora das proprias projecoes, nenhum arquivo do bundle le uma projecao de retrospectiva alem
-de `retrospectiva.js`, e nenhum consumidor de `gargalo` ou `espera_por_estado` existe fora
-dele. As unicas mencoes sao em `OP-055` e `OP-188`, que sao achados, nao consumidores.
-
-A terceira, por termo, sobre `retrospectiva.js`, cobrindo 14 termos:
-
-    grep -nEi 'tend[eê]ncia|anterior|delta|crescimento|cresce|s[eé]rie|comparar|compara|varia[cç][aã]o|hist[oó]ric|previous|trend|diff' retrospectiva.js
-
-Toda ocorrencia de `anterior` (`:139`, `:140`, `:141`, `:144`, `:194`, `:197`, `:245`,
-`:257`, `:268`, `:280`, `:423`) esta no circuito do **pulso**; `transicoes_historicas`
-(`:349`, `:533`) e contagem de um instante, nao comparacao entre instantes. **Nenhum termo
-caiu em `vazao`.**
-
-Conclusao da varredura: o unico valor que atravessa de uma retrospectiva para a seguinte e
-`hipoteses_testadas`. Nenhum numero de vazao e lido de volta.
-
-## 3. Medicao do estado vivo
-
-**Comando** (a forma autorizada, e so ela), do diretorio do projeto:
-
-    node research/ferramentas/retrospectiva.js --json true
-
-**Prova de que nao escreveu.** O `sha256` de `research/projecoes/retrospectiva-2026-08-19.md`
-antes e depois deu `06dca6eb90b255d3f5002e24163c303d858178836fe33cf1a645a5f418f2597f` nos
-dois, e a contagem de arquivos `retrospectiva-*` em `research/projecoes/` permaneceu **7**.
-Bate com a leitura de `retrospectiva.js:578`, onde o ramo `if (o.json === "true")` da
-`return 0` antes do `fs.writeFileSync` de `:581`.
-
-### 3.1 `vazao.gargalo`
-
-    {"estado":"criada","horas":1359.2,"passagens":71,"media_horas":19.1}
-
-### 3.2 `vazao.espera_por_estado` (lista completa, 10 entradas, na ordem do JSON)
-
-| estado | horas somadas | passagens | media_horas |
-|---|---|---|---|
-| `criada` | 1359.2h | 71 | 19.1h |
-| `contexto_pendente` | 503.2h | 84 | 6h |
-| `bloqueada` | 410.1h | 35 | 11.7h |
-| `contexto_pronto` | 136.2h | 43 | 3.2h |
-| `resultado_entregue` | 71.4h | 49 | 1.5h |
-| `em_revisao` | 63.4h | 48 | 1.3h |
-| `em_conformidade` | 48.7h | 29 | 1.7h |
-| `montando_contexto` | 33.4h | 70 | 0.5h |
-| `reivindicada` | 13h | 43 | 0.3h |
-| `executando` | 2h | 42 | 0h |
-
-`criada` e o maior, e e **2,7 vezes** o segundo colocado (1359,2 / 503,2 = 2,70).
-
-### 3.3 `vazao.paradas` contra o limiar
-
-- entradas em `paradas`: **19**;
-- entradas com `horas >= 72`: **0**. Nao "menos de 3": **zero**;
-- maior parada viva: **49,2h**, `T-053` em `contexto_pendente`, que e tambem
-  `parada_mais_antiga`;
-- distribuicao por estado das 19: `contexto_pendente` 14, `bloqueada` 2,
-  `montando_contexto` 2, `reivindicada` 1. **`criada`: 0.**
-
-O portao de `retrospectiva.js:407` corta tudo, e `:408` nunca e avaliado com lista nao
-vazia.
-
-### 3.4 `achados[].chave`
-
-    ["ma-formulacao", "bloqueios-abertos", "op-para-lab"]
-
-**`fila-parada` nao esta entre eles.**
-
-### 3.5 Contexto do denominador
-
-`tarefas.total` = **71**; `vazao.concluidas.total` = **52**. As 71 passagens de `criada`
-igualam exatamente o total de tarefas — coerente com `retrospectiva.js:91`, que da a toda
-tarefa exatamente uma passagem por `criada`.
-
-## 4. A serie do gargalo `criada`
-
-Um valor por projecao, com a fonte de cada um. As sete primeiras linhas vem dos arquivos
-congelados em `bundle/arquivos/research/projecoes/`, lidos por `grep -n 'gargalo:'` e pela
-linha da tabela de espera por estado; a oitava vem do comando da secao 3, campo
-`vazao.gargalo`.
-
-| data | horas somadas | passagens | media_horas | fonte |
-|---|---|---|---|---|
-| 2026-08-12 | 193.5h | 34 | 5.7h | `retrospectiva-2026-08-12.md:44` e `:49` |
-| 2026-08-13 | 543.9h | 34 | 16h | `retrospectiva-2026-08-13.md:59` e `:64` |
-| 2026-08-14 | 785h | 41 | 19.1h | `retrospectiva-2026-08-14.md:75` e `:80` |
-| 2026-08-15 | 808h | 41 | 19.7h | `retrospectiva-2026-08-15.md:78` e `:83` |
-| 2026-08-16 | 975h | 52 | 18.7h | `retrospectiva-2026-08-16.md:80` e `:85` |
-| 2026-08-18 | 1339.6h | 64 | 20.9h | `retrospectiva-2026-08-18.md:79` e `:84` |
-| 2026-08-19 | 1353.2h | 68 | 19.9h | `retrospectiva-2026-08-19.md:79` e `:84` |
-| 2026-08-19 (vivo) | 1359.2h | 71 | 19.1h | comando da secao 3, `vazao.gargalo` |
-
-**A serie cresce, e cresce em todos os oito pontos, sem uma unica queda.** As tres primeiras
-linhas sao exatamente as que `OP-055` cita (193,5h, 543,9h, 785h) e conferem com a fonte
-congelada.
-
-Nao ha projecao de 17/ago no bundle nem em `research/projecoes/` (contagem: 7 arquivos), e
-`OP-188` ja registra que a saida e nomeada por data local — nao registro isso de novo.
-
-**Recomputacao (papel, secao 6).** `media_horas` e recomputavel de `horas / passagens`
-dentro do arredondamento de ambos: 1359,2/71 = 19,14 contra 19,1 publicado; 785/41 = 19,15
-contra 19,1; 193,5/34 = 5,69 contra 5,7; 1339,6/64 = 20,93 contra 20,9. As duas grandezas
-sao arredondadas de forma independente a partir de milissegundos (`retrospectiva.js:69` e
-`:115`), entao a concordancia esperada e no ultimo algarismo, e e o que se observa.
-
-## 5. Anomalia — reportada antes de interpretar
-
-**O que era esperado:** que a serie crescente de `criada` fosse evidencia de um gargalo
-piorando, e que comparar dois valores consecutivos fosse o conserto natural.
-
-**O que foi observado:** duas coisas que nao encaixam nisso.
-
-1. `espera_por_estado` **so pode crescer**. A soma de `retrospectiva.js:95` e `:107` nunca
-   decrementa, e tarefas terminais permanecem no laco de `:87` — `vazao.concluidas.total` =
-   52 confirma que 52 tarefas terminais continuam contribuindo. E soma vitalicia sobre um
-   conjunto que so aumenta, nao taxa. Crescer nao e sinal: e a unica coisa que ela sabe
-   fazer.
-2. A **media** por passagem esta parada. De 14/ago em diante: 19,1 / 19,7 / 18,7 / 20,9 /
-   19,9 / 19,1. Enquanto o total foi de 785h a 1359,2h, a espera media por passagem nao
-   saiu da faixa de 18,7h a 20,9h. O crescimento do total de 14/ago em diante e explicado
-   pelas passagens (41 para 71), isto e, por terem sido criadas mais tarefas — nao por cada
-   tarefa esperar mais.
-
-**Por que e estranho:** o mesmo instante em que a soma de `criada` esta no seu maximo
-historico (1359,2h) e o instante em que ha **zero** tarefas vivas em `criada` (secao 3.3).
-As duas afirmacoes sao verdadeiras juntas, e essa e a demonstracao mais forte de que
-`espera_por_estado` e `paradas` nao medem o mesmo objeto.
-
-**Teste que distingue bug de fenomeno:** se for fenomeno (backlog de `criada` drenado, e a
-soma so guardando historia), entao a media por passagem fica estavel enquanto as passagens
-crescem — foi o observado. Se fosse gargalo piorando, a media subiria. O teste discriminante
-que **nao** pude rodar: a serie de `paradas` filtrada por `estado == "criada"` em cada uma
-das sete datas, que exigiria o log de eventos historico e nao esta no bundle.
-
-**Interpretacao, so agora e limitada ao que foi medido:** o defeito que `OP-055` enuncia
-esta confirmado — o alarme nao ve `criada`. Mas a leitura de que "o gargalo esta crescendo"
-nao se sustenta nesta serie sozinha, porque a serie e monotona por construcao. Quem
-consertar o alarme comparando totais consecutivos vai construir um alarme que dispara
-sempre, o que e tao inutil quanto um que nunca dispara. Isso vai como proposta, nao como
-conserto: nao edito ferramenta do fluxo.
-
-## 6. Resposta ao criterio de morte, na forma pre-registrada
-
-**Pergunta:** com o historico atual, ALGUM achado nomeia o gargalo `criada` com a serie
-crescente?
-
-**Resposta: nenhum.** Duas medicoes independentes:
-
-- na rodada viva, `achados[].chave` = `["ma-formulacao","bloqueios-abertos","op-para-lab"]`
-  (secao 3.4);
-- nas sete projecoes congeladas, a contagem de ocorrencias da palavra `criada` na secao
-  `## Achados` e **0 em todas as sete**. Comando:
-  `awk '/^## Achados/,0' <arquivo> | grep -c "criada"`. E a assinatura textual de
-  `fila-parada` (`retrospectiva.js:412`, o trecho "paradas ha mais de") nao aparece em
-  nenhuma das sete: `grep -n 'paradas ha mais de' retrospectiva-2026-08-1*.md` devolve
-  vazio. **`fila-parada` nunca disparou na janela inteira de 12 a 19/ago.**
-
-**A distincao que nao resolvo por conta propria.** O criterio como escrito em `OP-055` diz
-que, se nenhum achado nomear o gargalo `criada`, a **tarefa derivada** falhou. A tarefa
-derivada e a do conserto, e ela **nao existe**. Aplicado a T-047, "nenhum achado nomeia" e o
-**resultado esperado sob a hipotese**, nao a morte dela: T-047 mede o defeito, nao o
-conserta. Declaro a distincao e deixo a decisao para o `revisor-critico`; nao reescrevi o
-criterio.
-
-## 7. Classificacao
-
-- **estado de execucao:** `passou`. A execucao satisfez o criterio pre-registrado da secao
-  1: `vazao.gargalo.estado == "criada"` com o maior valor da serie, e nenhum achado nomeando
-  `criada`. `passou` aqui significa **apenas** isso — nao e hipotese provada nem claim
-  confirmado;
-- **rigor alcancado:** **R2**. Medicao unica sobre estado vivo, com fontes conferidas por
-  hash e comando declarado, mas nao replicavel: rodar de novo amanha da outros numeros, e
-  nao ha seeds nem repeticao. As sete projecoes congeladas dao a serie, nao replicas;
-- **nao promovo claim, nao classifico entidade, e nao escrevi em `obsidian/` nem em
-  `legacy/`.** Escrevi apenas `outbox/resultado.md` e `outbox/propostas.md`.
-
-## 8. O que NAO foi medido — declarado
-
-1. **`research/tarefas/T-036..T-041/eventos/` nao esta congelado no bundle.** A afirmacao de
-   `OP-055` de que essas tarefas "estao em `criada` com um unico evento cada" **nao foi
-   verificada** e nao sustenta nada aqui. O comando autorizado devolve agregados de
-   `medirVazao`, nao o log por tarefa. Observo apenas, dos agregados, que hoje ha zero
-   tarefas vivas em `criada` (secao 3.3) — o que e consistente com aquelas tarefas ja terem
-   saido de `criada`, e nao prova nada sobre o que elas eram em 14/ago;
-2. **`AGENTS.md` nao entra em bundle nenhum** (sem cabecalho, na raiz; nenhuma das tres
-   rotas de `resolveSources` o alcanca — `OP-176`, aberta). Nao li o texto dele. A instrucao
-   herdada dele e cumprida nao promovendo claim, e nada em T-047 depende de le-lo;
-3. **`package.json` nao foi congelado** (fora de `research/` e de `legacy/`). O script
-   `npm run research:retrospectiva` **nao foi conferido pelo bundle** e nao o usei — a
-   medicao da secao 3 invocou `node research/ferramentas/retrospectiva.js` diretamente;
-4. **Nao reproduzi a recriacao de tarefa.** A secao 2.4 e leitura de `tarefas.js`, nao
-   execucao;
-5. **Nao medi a serie de `paradas` por estado ao longo das sete datas**, que e o teste
-   discriminante da secao 5 — exigiria o log historico, ausente do bundle;
-6. **`fila-oportunidades.md` foi excluido do bundle por escopo**; nada aqui afirma coisa
-   alguma sobre a fila de oportunidades alem das chaves de achado devolvidas pelo comando.
-
-## 9. Limite do que este resultado afirma
-
-Afirma que, no repositorio em 2026-08-19, o achado `fila-parada` de `retrospectiva.js` esta
-condicionado a `paradas` e ao limiar de 72h (`:407` e `:59`), que zero das 19 paradas vivas
-cruza esse limiar, que o gargalo medido e `criada` com 1359,2h, que nenhum achado o nomeia,
-e que nada no bundle compara valores de vazao entre retrospectivas consecutivas.
-
-**Nao afirma** que o fluxo esta com um gargalo piorando em `criada` — a secao 5 mostra que a
-serie e monotona por construcao e que a media esta estavel. **Nao afirma** o que fazer:
-`retrospectiva.js` nao foi tocado, e o conserto esta em `propostas.md` como proposta.
-
-## research/tarefas/T-073/outbox/resultado.md
-
----
-id: RES-T-073
-tipo_documento: investigacao.resultado
-estado_documental: em_revisao
-autoria: Guilherme Farias Lima
-tarefa_id: T-073
-papel_executor: agente-cientifico
-ator: agente-2
-criado_em: 2026-08-20
-atualizado_em: 2026-08-20
-estado_execucao: passou
-rigor_alcancado: R2
----
-
-# RES-T-073 — o gargalo por estado passa a ter gatilho proprio, separado do portao de `paradas`
-
-## 0. Aceite do bundle
-
-Conferi por `sha256sum` a fonte que esta tarefa edita, contra `bundle/prova-contexto.md`
-linha 51, e conferi tambem que o congelado e o vivo sao o mesmo arquivo:
-
-    sha256sum research/tarefas/T-073/bundle/arquivos/research/ferramentas/retrospectiva.js \
-      research/ferramentas/retrospectiva.js
-
-Os dois devolveram `a0f8f83fa3dd06c4c8d58d85b7b6356dc80095df283698317649d85e511e588f`,
-32.884 B, que e o valor declarado em `bundle/prova-contexto.md`. **Bate.** A tarefa tem um
-objetivo so, o criterio de morte esta no front matter, `bundle/outbox/MANIFESTO.md` declara
-`resultado.md` e `propostas.md`, e nao ha conflito bloqueante aberto contra T-073. Aceito.
-
-Registro no aceite, nao bloqueante: `bundle/papel.md` e um ponteiro e nao o papel — executei
-a partir de `arquivos/research/governanca/papeis/agente-cientifico.md`, como
-`bundle/instrucoes.md` manda. E a assinatura de `OP-143`, ja aberta, e por isso nao proponho
-oportunidade nova.
-
-## 1. Hipotese pre-registrada
-
-- **Hipotese:** se `vazao.gargalo` receber um gatilho proprio, fora do `if` de `presas`,
-  entao uma rodada com `gargalo.estado == "criada"` e zero paradas vivas acima de 72h
-  passara a produzir achado que nomeia `criada`, porque as duas grandezas medem populacoes
-  disjuntas (`OP-223`) e encadea-las fazia a segunda depender do portao da primeira.
-- **Predicao:** ao rodar `retrospectiva.js --json true` contra a raiz real e contra uma raiz
-  sintetica, ambas na condicao pre-registrada, ao menos um elemento de `achados` contera a
-  palavra `criada`.
-- **Criterio de sucesso:** apoiada se a contagem de achados contendo `criada` for `>= 1`
-  nessa condicao.
-- **Criterio de morte:** abandonada se a contagem permanecer `0`. E o criterio do front
-  matter de `tarefa.md`, sem reescrita.
-- **Rigor pretendido:** R2.
-
-## 2. A condicao pre-registrada e o estado NORMAL do repositorio hoje
-
-Nao precisei fabricar a condicao: ela estava valendo. Comando, rodado antes de qualquer
-edicao, com a saida guardada em `base-real.json`:
-
-    node research/ferramentas/retrospectiva.js --json true
-
-| grandeza | valor medido | fonte |
-|---|---|---|
-| `vazao.gargalo.estado` | `criada` | `base-real.json` |
-| `vazao.gargalo.horas` (soma vitalicia absoluta) | 1360,3 h | idem |
-| `vazao.gargalo.passagens` (contagem) | 73 | idem |
-| `vazao.gargalo.media_horas` (soma / passagens) | 18,6 h | idem |
-| paradas vivas (contagem) | 20 | idem |
-| maior parada viva (absoluto) | 50,6 h, `T-053` em `contexto_pendente` | idem |
-| paradas vivas `>= 72 h` (contagem) | **0** | idem |
-| achados contendo a palavra `criada` (contagem) | **0** | idem |
-
-As duas condicoes do criterio de morte — gargalo em `criada`, zero paradas acima de 72h —
-estavam ambas satisfeitas, e o achado era zero. Isso reproduz `OP-224` na medicao viva: o
-portao `LIMIARES.horasParadaViva` (72 h) nao foi cruzado, e a maior parada esta 21,4 h
-abaixo dele (50,6 h contra 72 h; diferenca absoluta, nao razao).
-
-Anoto um numero que ficou identico entre as duas rodadas e que **nao** e erro de copia:
-`gargalo.horas` deu 1360,3 h antes e depois da edicao. A explicacao esta na propria
-medicao — ha **zero** tarefas vivas em `criada` (`base-real.json`,
-`paradas.filter(estado == "criada").length == 0`), entao `criada` nao recebe tempo aberto e
-sua soma so muda quando uma tarefa nova transiciona para fora de `criada`. E o mesmo fato
-que `OP-223` mediu por outro caminho: 1359,2 h somadas em `criada` com ZERO tarefas vivas
-em `criada`. Populacoes disjuntas, e nao relogio que zera.
-
-## 3. A mudanca
-
-Editei **somente** `research/ferramentas/retrospectiva.js`, que e a unica edicao autorizada
-por `bundle/instrucoes.md` item 2. As linhas 404-414 do fonte congelado viraram dois blocos
-independentes (o arquivo passou de 600 para 622 linhas):
-
-1. **`fila-parada`** manteve o gatilho que ja tinha —
-   `presas.length >= LIMIARES.tarefasParadas` — e **perdeu** do texto a frase sobre o
-   gargalo. Ele agora fala so das tarefas presas.
-2. **`gargalo-por-estado`**, novo, com gatilho proprio: `g && g.passagens > 0`. Nao le
-   `vazao.paradas` em ponto nenhum.
-
-**O gatilho novo e a existencia da medida, e nao um limiar numerico. Isso e deliberado e e o
-limite de escopo desta tarefa.** Escolher a grandeza (soma vitalicia x espera media) e o
-ponto de corte e o objeto declarado de `T-072`, e decidir aqui seria decidir por ela. Por
-isso o achado nasce com `severidade: "baixa"` e `tipo: "registro"`: `EMITEM` e
-`new Set(["alta", "media"])` (linha 451 do fonte congelado, inalterada), entao este achado
-**nomeia** o estado na projecao e **nao** abre oportunidade em `emitir()`. T-073 responde
-como o gargalo vira achado proprio; T-072 responde qual grandeza e qual limiar o tornam
-veredito.
-
-O texto do achado leva as duas grandezas juntas e rotuladas, porque medem coisas diferentes:
-`horas` e soma vitalicia absoluta sobre todas as passagens, e `media_horas` e essa soma
-dividida pelas passagens — cumulativa e amortecida por construcao, e **nao** taxa recente.
-O rotulo esta no proprio texto emitido para que `OP-225` nao possa ser relida por engano
-como se `media_horas` fosse taxa.
-
-## 4. O teste pre-registrado, na raiz real
-
-Comando, identico ao da secao 2, com a saida em `pos-real.json`:
-
-    node research/ferramentas/retrospectiva.js --json true
-
-| medida | antes (`base-real.json`) | depois (`pos-real.json`) |
-|---|---|---|
-| chaves de `achados` | `ma-formulacao`, `bloqueios-abertos`, `op-para-lab` | `ma-formulacao`, `bloqueios-abertos`, **`gargalo-por-estado`**, `op-para-lab` |
-| achados contendo `criada` (contagem) | 0 | **1** |
-| `vazao.gargalo` | `criada` / 1360,3 h / 73 / 18,6 h | identico |
-| paradas vivas `>= 72 h` (contagem) | 0 | 0 |
-
-Texto emitido, integral:
-
-> O estado que mais acumula espera e 'criada': 1360.3h somadas em 73 passagens, media
-> cumulativa de 18.6h por passagem. A soma e vitalicia e cobre toda tarefa que ja passou
-> pelo estado, viva ou terminal, e nao so as que estao paradas agora; a media e amortecida
-> por construcao e nao e taxa recente. Este achado e registro, nao veredito: o limiar que
-> decidiria se 'criada' e defeito ainda nao existe.
-
-Os tres numeros do texto sao recomputaveis da tabela da secao 2 com os mesmos algarismos:
-1360,3 / 73 = 18,63, que arredonda para os 18,6 h que `medirVazao` grava em `media_horas`.
-
-**Criterio de morte NAO acionado.** A condicao que o faria falhar — zero achados com a
-palavra `criada` nessa configuracao — nao ocorreu.
-
-## 5. Execucao sem efeito colateral, conferida
-
-`bundle/instrucoes.md` item 3 manda rodar so com `--json true` e reproduzir a conferencia de
-sha256 da projecao de 19/ago. Feito, antes e depois de cada rodada:
-
-    sha256sum research/projecoes/retrospectiva-2026-08-19.md
-
-Devolveu `06dca6eb90b255d3f5002e24163c303d858178836fe33cf1a645a5f418f2597f` nas quatro
-conferencias (antes da rodada base, depois dela, antes da rodada pos, depois dela).
-**Nao mudou.** `ls research/projecoes/` continua com as mesmas sete projecoes e nenhuma de
-20/ago foi criada. As sete somas conferidas ao final:
-
-| projecao | sha256 (12 primeiros) |
-|---|---|
-| 2026-08-12 | `b4e6bec0c672` |
-| 2026-08-13 | `51efbaf3a9bc` |
-| 2026-08-14 | `df9ccbf5a092` |
-| 2026-08-15 | `9ac13587c283` |
-| 2026-08-16 | `3f31ee732028` |
-| 2026-08-18 | `2ccf173d33c2` |
-| 2026-08-19 | `06dca6eb90b2` |
-
-`git status --porcelain` na raiz do projeto lista como modificado apenas
-`research/ferramentas/retrospectiva.js`, mais o estado da propria T-073 (`tarefa.md`, o
-evento 000005 e a `lease/`), que sao da transicao do despertar. Nenhuma tarefa da fila real
-foi criada ou transicionada por mim.
-
-## 6. Controles
-
-### 6.1 Matriz de decisao sobre `achados()`
-
-`achados` e exportado e e funcao pura de `m`. Rodei seis casos construidos, por
-`node scratchpad/controles.js`, que a chama diretamente:
-
-| caso | entrada | `gargalo-por-estado` | `fila-parada` | nomeia o estado |
-|---|---|---|---|---|
-| C1 | gargalo `criada`, paradas 50,6 h e 12,0 h | SIM (baixa/registro) | nao | SIM (`criada`) |
-| C2 | gargalo `criada`, paradas 99,9 h, 80,1 h, 73,0 h | SIM (baixa/registro) | SIM (alta) | SIM (`criada`) |
-| C3 | `gargalo: null` | nao | nao | n/a |
-| C4 | gargalo com `passagens: 0` | nao | nao | n/a |
-| C5 | `vazao` ausente | nao | nao | n/a |
-| C6 | gargalo `bloqueada`, zero paradas | SIM (baixa/registro) | nao | SIM (`bloqueada`) |
-
-C1 e a condicao pre-registrada, e o achado aparece sozinho. **C2 e o controle da separacao**:
-com os dois gatilhos abertos os dois achados saem, e o texto de `fila-parada` **nao** contem
-mais a frase "mais acumula espera" — as grandezas nao ficaram duplicadas, ficaram separadas.
-C3, C4 e C5 sao controles de ausencia: nenhum emite e nenhum lanca excecao, o que cobre a
-raiz vazia e a raiz sem evento. C6 mostra que o achado nao esta preso a `criada`.
-
-### 6.2 Ponta a ponta numa raiz sintetica
-
-`bundle/instrucoes.md` item 4 pede a condicao reproduzida fora de `research/tarefas/`.
-Montei 12 tarefas numa raiz sintetica **pela CLI da propria ferramenta**
-(`tarefas.js create --root <raiz sintetica>`), e nao escrevendo evento a mao — a cadeia de
-eventos e verificada por hash, e evento forjado e recusado com `Hash invalido no evento 1`,
-que foi exatamente o que a primeira tentativa recebeu. Sete tarefas receberam transicoes,
-cinco ficaram em `criada`. O relogio foi movido por `medir({ root, agora })`, que aceita
-`agora` (linha 286 do fonte congelado), em vez de reancorar os eventos:
-
-    node -e "R.medir({ root: <raiz sintetica>, agora: <agora + 40h> })"
-
-| grandeza | valor |
-|---|---|
-| `gargalo` | `criada` / 200,1 h / 12 passagens / 16,7 h |
-| 2o colocado | `montando_contexto` / 160,1 h / 4 passagens |
-| paradas (contagem) | 12, todas a 40,0 h |
-| paradas `>= 72 h` (contagem) | **0** |
-| achados contendo `criada` (contagem) | **1** (`gargalo-por-estado`) |
-
-A condicao pre-registrada se reproduz numa populacao inteiramente diferente da real, com
-soma 6,8 vezes menor (200,1 h contra 1360,3 h). Os 16,7 h conferem: 200,1 / 12 = 16,68.
-
-Limitacao honesta deste controle: `PROJECT_ROOT` e fixo (linha 42) e continua servindo
-oportunidades, revisoes e labs do repositorio real, entao `bloqueios-abertos` e `op-para-lab`
-aparecem na saida sintetica vindos da raiz real. Isso e comportamento declarado em
-`bundle/instrucoes.md` item 4, nao contamina o achado medido aqui, e nao foi alterado.
-
-## 7. Anomalia: o gargalo nunca esteve invisivel na projecao — estava ausente dos ACHADOS
-
-Reporto antes de interpretar, porque muda o tamanho do defeito.
-
-**Esperado**, lendo `RES-T-047` secao 2.2 e `OP-224`: que `criada` nao aparecesse na
-projecao enquanto o portao de 72 h nao fosse cruzado.
-
-**Observado**, por
-`grep -n "gargalo\|acumula espera" research/projecoes/retrospectiva-2026-08-1*.md`: as
-**sete** projecoes de 12 a 19/ago trazem a linha `- gargalo: criada com <N>h somadas em <M>
-passagens`, numa serie crescente:
-
-| projecao | soma em `criada` | passagens |
-|---|---|---|
-| 12/ago | 193,5 h | 34 |
-| 13/ago | 543,9 h | 34 |
-| 14/ago | 785,0 h | 41 |
-| 15/ago | 808,0 h | 41 |
-| 16/ago | 975,0 h | 52 |
-| 18/ago | 1339,6 h | 64 |
-| 19/ago | 1353,2 h | 68 |
-
-**Por que e estranho:** `renderizar()` ja imprimia o gargalo no corpo da secao de vazao, e
-tambem na tabela de espera por estado. A leitura "o gargalo estava cego" seria falsa.
-
-**O teste que distingue** as duas leituras e olhar so a secao `## Achados`. Comando:
-
-    for f in research/projecoes/retrospectiva-2026-08-1*.md; do
-      sed -n '/^## Achados/,$p' "$f" | grep -c "criada"; done
-
-Devolveu **0 para as sete**. E a medicao que separa: o gargalo era **impresso** todo dia e
-**nunca foi achado** nenhum dia. A diferenca nao e cosmetica — achado carrega `severidade` e
-`dono`, entra na lista que `main()` ecoa, e e o unico material que `emitir()` consegue
-transformar em oportunidade. Corpo de projecao nao vira fila.
-
-Consequencia para a leitura desta entrega: o defeito consertado e **mais estreito** do que
-"o gargalo nao aparece". E "o gargalo nunca teve dono nem severidade, porque nunca foi
-achado". O criterio de morte da tarefa mede exatamente isso — ele fala de achado, nao de
-projecao — e continua valendo com o sinal certo. Nao promovo nenhuma releitura de `OP-224`
-nem de `RES-T-047` a partir daqui: quem julga merito e o `revisor-critico`.
-
-## 8. Preflight
-
-    npm run research:preflight
-
-`[RESEARCH] PASSOU: 2684 documentos, 2684 IDs`. Nada a consertar.
-
-## 9. Colisao com T-072
-
-`bundle/instrucoes.md` manda dizer se a mudanca tornou `T-072` sem objeto. **Nao tornou, e
-por construcao.** T-072 pede limiar proprio para o gargalo medido por espera media; esta
-entrega deu ao gargalo um **gatilho** proprio, e deliberadamente **nenhum limiar** — o
-achado sai como `registro` de severidade `baixa`, que fica fora de `EMITEM`. O que T-072
-tem a fazer continua inteiro: escolher a grandeza, fixar o corte, e decidir se o achado sobe
-de `registro` para `defeito`. Editei a mesma `achados()` que ela vai editar, entao ha
-conflito textual a resolver quando ela for montada — os dois blocos agora sao vizinhos, e o
-dela cabe dentro do `if (g && g.passagens > 0)` que este deixou pronto. Nao a cancelei e nao
-alterei nada nela: nao e minha autoridade.
-
-## 10. Estado de execucao, rigor e limitacoes
-
-- **Estado:** `passou`. Significa apenas que a execucao satisfez o criterio pre-registrado:
-  nao e hipotese provada nem claim confirmado.
-- **Rigor:** R2. Ha condicao pre-registrada, medicao antes e depois na raiz real, seis
-  controles de decisao e uma reproducao ponta a ponta em populacao sintetica independente.
-  Nao chega a R3 porque a serie temporal e uma so — o achado novo ainda nao foi observado ao
-  longo de varias rodadas reais, so na de hoje.
-- **Fora de escopo, nao feito:** escolher grandeza ou limiar para o gargalo (e T-072); mexer
-  em `LIMIARES.horasParadaViva`; alterar `emitir()`, `renderizar()` ou `medirVazao()`;
-  qualquer edicao fora de `retrospectiva.js`.
-- **Limitacao de metodo:** nao consegui montar a raiz sintetica reancorando os eventos no
-  tempo, porque reencadear a cadeia de hashes exige o contrato de `eventHash`, e `tarefas.js`
-  foi excluido do bundle por decisao do montador. Contornei movendo o relogio por
-  `medir({ agora })`, que e mais limpo e nao falsifica cadeia — mas o contorno so existe
-  porque `medir` expoe `agora`, e uma tarefa futura que precise posicionar eventos no tempo
-  vai bater no mesmo limite. Registrado como proposta de oportunidade em `propostas.md`.
-- **Nao promovi claim** e nao escrevi em `obsidian/` nem em `legacy/`.
 
 ## research/ferramentas/retrospectiva.js
 
@@ -691,6 +72,29 @@ const LIMIARES = {
   horasParadaViva: 72,
   // Quantas precisam estar paradas para o padrao deixar de ser azar e virar gargalo.
   tarefasParadas: 3,
+  // Janela da espera RECENTE, em dias. `media_horas` e cumulativa vitalicia (OP-225) e nao
+  // serve de gatilho: o denominador so cresce, entao ela amortece por construcao. A janela
+  // conta so as passagens que FECHARAM nela, e por isso o denominador nao herda a historia.
+  // 2d e escolha POS-HOC, e nao calibracao validada. Ela saiu de varrer 0,5/1/2/3/5/7/10d
+  // contra os oito pontos de RES-T-047 secao 4 DEPOIS de ver a varredura, sobre os mesmos oito
+  // pontos que a validam: W>=5d cobre 40 a 61 das 71 passagens e a serie recai na faixa da
+  // cumulativa (amplitude 2,4x contra 3,7x); W=1d cai a n=1 num dos pontos, pequeno demais
+  // para media; W=2d mantem n entre 14 e 22 e amplitude 4,4x. A propria entrega que a produziu
+  // declara isso como sua limitacao principal (RES-T-072 secao 12 item 1).
+  // T-106 tentou refazer a escolha FORA da amostra e NAO conseguiu: nos cinco instantes de
+  // 12:00Z de 20 a 24/ago, W=0,5d tem mediana de n = 0 e W=1d mediana 6, ambos abaixo do piso
+  // de 10 fechamentos por janela que o criterio de morte pre-registrado exigia, e a tarefa
+  // falhou por FALTA DE DADO (medianas 3 e 6 numa grade de 6 em 6h com 21 instantes: o
+  // veredito nao e do passo da grade). O valor 2 permanece por ausencia de razao medida para
+  // troca-lo, e nao por ter passado em validacao fora da amostra.
+  // Medido em T-072 (dentro da amostra) e em T-106 (tentativa fora da amostra, RES-T-106).
+  janelaRecenteDias: 2,
+  // Gatilho por RAZAO, e nao por hora absoluta: quantas vezes a espera recente supera a
+  // cumulativa do mesmo estado. Razao e livre de escala, entao nao precisa ser reajustada
+  // quando o repositorio envelhece — que e exatamente o defeito de um corte em horas.
+  razaoEsperaRecente: 1.5,
+  // Piso de amostra: media sobre menos de 5 fechamentos nao e taxa, e ruido de uma tarefa so.
+  passagensRecentesMin: 5,
 };
 
 function eventosDe(root, id) {
@@ -699,6 +103,7 @@ function eventosDe(root, id) {
 
 const HORA = 3_600_000;
 const horas = (ms) => Math.round((ms / HORA) * 10) / 10;
+const JANELA_RECENTE_MS = LIMIARES.janelaRecenteDias * 24 * HORA;
 
 // Vazao. Ate aqui a retrospectiva media se o fluxo estava CORRETO — falha por criterio contra
 // ma formulacao, lab orfao, parecer parado — e nada sobre se ele estava ANDANDO. Sem isto,
@@ -723,8 +128,15 @@ function medirVazao(root, tarefas, agora) {
       const estado = i === 0 ? "criada" : ev[i].payload?.estado_destino;
       const dt = Date.parse(ev[i + 1].at) - Date.parse(ev[i].at);
       if (!estado || !Number.isFinite(dt) || dt < 0) continue;
-      const acc = porEstado.get(estado) || { estado, total_ms: 0, passagens: 0 };
+      const acc = porEstado.get(estado) || { estado, total_ms: 0, passagens: 0, recente_ms: 0, recentes: 0 };
       acc.total_ms += dt; acc.passagens += 1;
+      // Janela por instante de FECHAMENTO: a passagem entra na taxa recente quando terminou
+      // de esperar, nao quando comecou. Intervalo aberto de tarefa viva fica de fora de
+      // proposito — ele nunca fechou, e incluir acrescimo de intervalo ainda aberto e o
+      // defeito que OP-225 mede na serie dhoras/dpassagens. Quem ve tarefa viva presa e o
+      // achado 'fila-parada', sobre a populacao disjunta de `paradas` (OP-223).
+      const fim = Date.parse(ev[i + 1].at);
+      if (fim > agora - JANELA_RECENTE_MS && fim <= agora) { acc.recente_ms += dt; acc.recentes += 1; }
       porEstado.set(estado, acc);
     }
     const ultimo = Date.parse(ev.at(-1).at);
@@ -735,7 +147,7 @@ function medirVazao(root, tarefas, agora) {
       // Estado atual conta o tempo aberto: uma tarefa parada ha 5 dias nao aparece na soma
       // por estado se a gente so contar transicoes fechadas, e ela e justamente a que importa.
       const aberto = Math.max(0, agora - ultimo);
-      const acc = porEstado.get(t.status) || { estado: t.status, total_ms: 0, passagens: 0 };
+      const acc = porEstado.get(t.status) || { estado: t.status, total_ms: 0, passagens: 0, recente_ms: 0, recentes: 0 };
       acc.total_ms += aberto; acc.passagens += 1;
       porEstado.set(t.status, acc);
       paradas.push({ id: t.id, estado: t.status, horas: horas(aberto), eventos: ev.length });
@@ -744,7 +156,16 @@ function medirVazao(root, tarefas, agora) {
 
   paradas.sort((a, b) => b.horas - a.horas);
   const espera = [...porEstado.values()]
-    .map((x) => ({ estado: x.estado, horas: horas(x.total_ms), passagens: x.passagens, media_horas: horas(x.total_ms / x.passagens) }))
+    .map((x) => ({
+      estado: x.estado,
+      horas: horas(x.total_ms),
+      passagens: x.passagens,
+      media_horas: horas(x.total_ms / x.passagens),
+      // Espera media das passagens fechadas na janela. `null` quando nada fechou nela: e
+      // ausencia de medida, e nao zero — zero diria "esperou 0h", que e outra afirmacao.
+      media_recente_horas: x.recentes ? horas(x.recente_ms / x.recentes) : null,
+      passagens_recentes: x.recentes,
+    }))
     .sort((a, b) => b.horas - a.horas);
 
   return {
@@ -1066,6 +487,35 @@ function achados(m) {
       texto: `O estado que mais acumula espera e '${g.estado}': ${g.horas}h somadas em ${g.passagens} passagens, media cumulativa de ${g.media_horas}h por passagem. A soma e vitalicia e cobre toda tarefa que ja passou pelo estado, viva ou terminal, e nao so as que estao paradas agora; a media e amortecida por construcao e nao e taxa recente. Este achado e registro, nao veredito: o limiar que decidiria se '${g.estado}' e defeito ainda nao existe.`,
     });
   }
+  // Gargalo com LIMIAR proprio — o que T-073 deixou explicitamente em aberto. O registro
+  // acima nomeia o estado; este decide se ele e defeito, e a decisao nao pode ser tomada
+  // sobre `horas` nem sobre `media_horas`:
+  //   `horas`        e soma vitalicia monotona (`:95` e `:107` nunca decrementam). Qualquer
+  //                  corte nela dispara em toda rodada a partir do dia em que for cruzado.
+  //   `media_horas`  e essa soma dividida pelas passagens, cumulativa e amortecida (OP-225).
+  //                  Medida nos oito pontos de RES-T-047 secao 4, ela vale 5,7 / 16 / 19,1 /
+  //                  19,7 / 18,7 / 20,9 / 19,9 / 19,1: de 14/ago em diante a faixa e
+  //                  18,7-20,9, amplitude 1,12x, enquanto a espera por passagem nova variava
+  //                  de 2,0 a 34,4 no mesmo periodo. Um corte em ~18h ali dispara em 6 dos 8
+  //                  e detecta apenas o degrau unico de 12/ago — passa no criterio e nao mede
+  //                  nada. OP-225 previu esse desfecho por escrito, e T-072 o reproduziu.
+  // A grandeza deste gatilho e `media_recente_horas`: media das passagens que FECHARAM na
+  // janela, contra a cumulativa do mesmo estado. Medida nos mesmos oito pontos, com W=2d ela
+  // vale 9,6 / 10,1 / 41,8 / 32 / 26,9 / 27,4 / 20,7 / 14,8 — amplitude 4,4x, e a razao
+  // dispara em 3 dos 8 (12, 14 e 15/ago). Controle shuffle com 30 seeds, embaralhando qual
+  // dt pertence a cada instante de fechamento: <k> = 1,13 +/- 0,34, max 2. O 3 real fica
+  // acima das 30 realizacoes embaralhadas, entao o padrao e dependencia temporal e nao
+  // estrutura da marginal.
+  const gr = m.vazao?.gargalo;
+  if (gr && gr.passagens_recentes >= LIMIARES.passagensRecentesMin
+        && gr.media_recente_horas != null && gr.media_horas > 0
+        && gr.media_recente_horas / gr.media_horas >= LIMIARES.razaoEsperaRecente) {
+    const r = Math.round((gr.media_recente_horas / gr.media_horas) * 100) / 100;
+    saida.push({
+      chave: "gargalo-espera-recente", tipo: "defeito", severidade: "media", dono: "quem cria a tarefa: planejador ou diretor",
+      texto: `A espera recente em '${gr.estado}' esta ${r}x acima da propria media historica: ${gr.media_recente_horas}h por passagem fechada nos ultimos ${LIMIARES.janelaRecenteDias} dia(s) (${gr.passagens_recentes} fechamentos) contra ${gr.media_horas}h de media cumulativa em ${gr.passagens} passagens. As duas grandezas correm sobre o MESMO estado, entao a razao nao depende de escala nem da idade do repositorio; o que ela mede e que quem passou por '${gr.estado}' nesta janela esperou mais do que quem passou por ele na historia inteira. A soma \`horas\` nao serve de gatilho porque so cresce, e a media cumulativa nao serve porque amortece (OP-225): esta e a unica das tres que pode cair.`,
+    });
+  }
   if (m.oportunidades.para_lab) {
     saida.push({
       chave: "op-para-lab", tipo: "registro", severidade: "baixa", dono: "curador",
@@ -1209,9 +659,13 @@ function renderizar(m, a) {
     `- gargalo: **\`${m.vazao.gargalo?.estado ?? "—"}\`** com ${m.vazao.gargalo?.horas ?? 0}h somadas em ${m.vazao.gargalo?.passagens ?? 0} passagens`,
     `- viva parada há mais tempo: ${m.vazao.parada_mais_antiga ? `**${m.vazao.parada_mais_antiga.id}** em \`${m.vazao.parada_mais_antiga.estado}\` há ${m.vazao.parada_mais_antiga.horas}h` : "_nenhuma_"}`,
     "",
-    "| estado | espera acumulada | passagens | média |",
-    "|---|--:|--:|--:|",
-    ...m.vazao.espera_por_estado.map((e) => `| \`${e.estado}\` | ${e.horas}h | ${e.passagens} | ${e.media_horas}h |`),
+    "> `média` é cumulativa e vitalícia — soma dividida por todas as passagens, amortecida por",
+    "> construção (OP-225). `recente` é a média das passagens que **fecharam** na janela de",
+    `> ${LIMIARES.janelaRecenteDias} dia(s), e é a única das duas que pode cair. \`—\` é nada fechou na janela, não zero.`,
+    "",
+    `| estado | espera acumulada | passagens | média | recente (${LIMIARES.janelaRecenteDias}d) | fechamentos |`,
+    "|---|--:|--:|--:|--:|--:|",
+    ...m.vazao.espera_por_estado.map((e) => `| \`${e.estado}\` | ${e.horas}h | ${e.passagens} | ${e.media_horas}h | ${e.media_recente_horas == null ? "—" : `${e.media_recente_horas}h`} | ${e.passagens_recentes} |`),
     "",
     "## Achados",
     "",
@@ -1252,1032 +706,424 @@ if (require.main === module) {
 
 module.exports = { LIMIARES, achados, emitir, medir, medirPulso, medirVazao, regraDoVazio, renderizar, ultimosPulsos };
 
-## research/oportunidades/OP-225-media-horas-de-retrospectiva-js-115-e-media-cumulativa-vital.md
+## research/revisoes/RC-T-072-os-14-fechamentos-que-acendem-o-alarme-ao-vivo-tem-mediana-0.md
 
 ---
-id: OP-225
+id: RC-T-072
+tipo_documento: avaliacao.revisao_critica
+estado_documental: ativo
+autoria: Guilherme Farias Lima
+alvo_entidade: T-072
+ator: agente-3
+severidade: bloqueante
+estado: aberta
+origem: T-072 / RES-T-072, revisao de merito
+criado_em: 2026-08-24
+atualizado_em: 2026-08-24
+---
+
+# RC-T-072 — os 14 fechamentos que acendem o alarme ao vivo tem mediana 0,05h contra media 53h: 6 sao tarefas represadas 115-128h soltas em lote, e a complementaridade com fila-parada declarada na secao 4 nao vale
+
+Parecer de **merito** sobre `RES-T-072`. Conformidade e do `revisor-integrador` e nao esta
+julgada aqui.
+
+## Contrato e execução
+
+**O que a entrega promete.** Que `media_recente_horas` (media dos `dt` das passagens que
+FECHARAM numa janela de 2 dias pelo estado `vazao.gargalo`), comparada por razao contra
+`media_horas` do mesmo estado, e um gatilho que mede a espera recente e nao a soma vitalicia;
+que ela dispara em 3 dos 8 pontos pre-registrados, logo o criterio de morte nao disparou; e
+que ela e complementar — nao sobreposta — ao achado `fila-parada` porque **exclui intervalo
+aberto de tarefa viva** (secao 4, propriedade 2).
+
+**O que o artefato de fato mede.** Reimplementei o replay as-of por conta propria, em
+~40 linhas sobre `listTasks`/`readTask` de `research/ferramentas/tarefas.js`, e rodei nos oito
+`T` que a secao 2 publica:
+
+| ponto | `media_rec` reproduzida | `media_rec` de RES-T-072 §6 | `n` reproduzido | `n` de §6 |
+|---|--:|--:|--:|--:|
+| 12/ago | 9,6 | 9,6 | 20 | 20 |
+| 13/ago | 10,1 | 10,1 | 22 | 22 |
+| 14/ago | 41,8 | 41,8 | 14 | 14 |
+| 15/ago | 32,0 | 32 | 19 | 19 |
+| 16/ago | 26,9 | 26,9 | 22 | 22 |
+| 18/ago | 27,4 | 27,4 | 16 | 16 |
+| 19/ago | 20,7 | 20,7 | 18 | 18 |
+| 19/ago (vivo) | 14,8 | 14,8 | 18 | 18 |
+
+**Os 16 valores batem, casa a casa.** A secao 9.1 tambem reproduz: rodei o replay as-of em
+passo horario de 12/ago a 24/ago 22:00Z sobre a soma vitalicia por estado (intervalo fechado
+mais intervalo aberto, como `medirVazao`) e ha exatamente **duas** trocas de `vazao.gargalo`
+em toda a serie — `criada` na inicializacao e `contexto_pendente` em **`2026-08-22T16:00Z`**,
+o mesmo instante ao minuto. O instrumento do executor esta certo, e o digo antes de qualquer
+achado.
+
+**A lacuna.** A entrega mede a **media** da janela e nunca mede a **forma** da distribuicao
+dentro dela. Nos oito pontos de calibracao isso nao custa nada — reproduzi a mediana de cada
+janela e ela acompanha a media (8,5 / 8,5 / 48,4 / 43,3 / 30,9 / 28,9 / 16,5 / 6,9 contra
+9,6 / 10,1 / 41,8 / 32 / 26,9 / 27,4 / 20,7 / 14,8), e a maior passagem de cada janela vale
+entre 8,1% e 21,6% da soma dela. Na **unica** medicao fora da amostra em que o alarme acende
+— a viva da secao 8, que a secao 12 item 1 nomeia como a unica evidencia fora da amostra — a
+forma e outra, e a entrega nao a mediu.
+
+## Achados
+
+### 1. `bloqueante` — a media de 53h que acende o alarme ao vivo e um lote de represamento, e a propriedade de complementaridade declarada na secao 4 nao vale
+
+A secao 8 apresenta o disparo vivo (`contexto_pendente`, 53h em 14 fechamentos, `r = 2,72`)
+como a evidencia de que o alarme mede o fenomeno e de que *"a grandeza cumulativa nao teria
+acendido"*. Listei as 14 passagens que compoem esses 53h, com o mesmo criterio de janela do
+codigo (`fim > agora - 2d && fim <= agora`), e elas nao sao uma taxa:
+
+| # | tarefa | entrou | saiu | horas |
+|--:|---|---|---|--:|
+| 1 | T-098 | 24/ago 17:59:40 | 24/ago 18:00:08 | 0,0 |
+| 2 | T-099 | 24/ago 18:02:34 | 24/ago 18:03:46 | 0,0 |
+| 3 | T-100 | 24/ago 18:04:18 | 24/ago 18:05:12 | 0,0 |
+| 4 | T-101 | 24/ago 18:07:49 | 24/ago 18:09:01 | 0,0 |
+| 5 | **T-040** | **19/ago 12:10:00** | 24/ago 18:24:06 | **126,2** |
+| 6 | T-102 | 24/ago 19:19:09 | 24/ago 19:20:05 | 0,0 |
+| 7 | T-103 | 24/ago 19:35:59 | 24/ago 19:36:40 | 0,0 |
+| 8 | **T-056** | **19/ago 12:10:00** | 24/ago 19:40:48 | **127,5** |
+| 9 | **T-062** | **19/ago 12:10:00** | 24/ago 20:02:43 | **127,9** |
+| 10 | **T-067** | **19/ago 12:10:00** | 24/ago 20:14:52 | **128,1** |
+| 11 | **T-071** | 19/ago 23:21:11 | 24/ago 20:24:59 | **117,1** |
+| 12 | T-067 | 24/ago 20:55:20 | 24/ago 20:56:22 | 0,0 |
+| 13 | T-103 | 24/ago 20:54:46 | 24/ago 20:58:43 | 0,1 |
+| 14 | **T-072** | 20/ago 02:05:35 | 24/ago 21:48:27 | **115,7** |
+
+- **media 53,0h, mediana 0,05h.** Oito das 14 esperaram `<= 0,1h`; seis esperaram
+  `>= 115,7h`. Nao ha nenhuma passagem entre 0,1h e 115,7h;
+- **quatro das seis longas entraram no estado no mesmo segundo** — `2026-08-19T12:10:00`,
+  com milissegundos `.155`, `.299`, `.335`, `.379`. E carimbo de lote, nao de fluxo;
+- as seis saem em **3h24 do dia 24/ago**, entre 18:24 e 21:48.
+
+**Explicacao mais barata, e nao excluida:** um lote de seis tarefas represadas desde 19/ago
+foi solto em uma tarde. O alarme nao mediu que *"quem passou por `contexto_pendente` nesta
+janela esperou mais do que quem passou por ele na historia inteira"* — que e o texto que ele
+proprio emite (`retrospectiva.js:494`). A mediana diz que **quem passou nesta janela esperou
+0,05h**; a media diz 53h porque seis represadas foram liberadas juntas.
+
+Isso derruba, por medicao, a propriedade 2 da secao 4 — a que justifica a escolha de grandeza:
+
+> *"exclui intervalo **aberto** de tarefa viva. Essa exclusao e deliberada [...] as duas
+> medidas ficam complementares em vez de sobrepostas."*
+
+Nao ficam. O intervalo aberto de uma tarefa represada **vira** intervalo fechado no instante
+em que ela e destravada, e entra inteiro na janela recente naquele momento. `fila-parada` ve a
+tarefa **enquanto** ela esta presa; `gargalo-espera-recente` a ve **quando** ela e solta. As
+duas medidas nao sao complementares: a segunda e um eco atrasado e concentrado da primeira. E
+como `gargalo-espera-recente` esta em `EMITEM` (`severidade: media`), esse eco **abre
+oportunidade** na proxima execucao com `--emitir`.
+
+Agrava, e registro sem interpretar alem do medido: **a passagem #14 e a propria T-072**, cujas
+115,7h entram nos 53h que a entrega usa como sua unica evidencia fora da amostra. Sem ela a
+media cai a 48,2h e `r = 2,46`, entao o disparo sobrevive — a autoinclusao nao e o que
+sustenta este achado, e nao a uso como tal.
+
+**Menor conserto:** medir a forma da janela junto com a media e nao emitir quando ela e
+degenerada. O mais barato que fecha isto: exigir, alem de `passagens_recentes >= 5`, que a
+**mediana** da janela tambem cruze o limiar (hoje: 0,05h contra 19,6h → `r_mediana = 0,003`,
+mudo), e levar `n`, mediana e maximo ao texto do achado. Nao pede experimento novo: os `dt`
+ja estao no laco de `medirVazao` que acumula `recente_ms`, e a mediana sai de guardar o vetor
+em vez da soma.
+
+### 2. `maior` — o numerador exclui intervalo aberto e o denominador o inclui: no gargalo, 47,1% da soma cumulativa e intervalo aberto, e a razao publicada (2,71) e 1,7x menor que a simetrica (4,63)
+
+`media_recente_horas` conta **so passagens fechadas** (`retrospectiva.js:113-116`).
+`media_horas` e `total_ms / passagens`, e o bloco de `medirVazao` que trata tarefa viva
+(`acc.total_ms += aberto; acc.passagens += 1`) **soma o intervalo aberto ao numerador e ao
+denominador da cumulativa**. A razao `r` compara, portanto, duas populacoes diferentes, e a
+entrega nao declara isso em lugar nenhum — a secao 4 declara a exclusao so do lado do
+numerador.
+
+Medido hoje, com a mesma cadeia de eventos, separando as duas parcelas:
+
+| estado | soma | passagens | abertas | % da soma que e intervalo aberto | `r` publicada | `r` simetrica (so fechadas no denominador) |
+|---|--:|--:|--:|--:|--:|--:|
+| `contexto_pendente` (gargalo) | 2446,0h | 125 | 12 | **47,1%** | 2,71 | **4,63** |
+| `criada` | 1672,9h | 104 | 1 | 0,0% | 2,86 | 2,84 |
+| `em_conformidade` | 1290,8h | 67 | 7 | 27,6% | 1,99 | 2,46 |
+| `bloqueada` | 910,0h | 51 | 9 | 40,9% | 0,04 | 0,06 |
+| `reivindicada` | 211,4h | 93 | 1 | 48,4% | **1,42** | **2,73** |
+| `montando_contexto` | 158,5h | 113 | 1 | 74,3% | 0,05 | 0,18 |
+
+O vies tem sinal fixo e direcao ruim: quanto mais tarefa viva presa no estado, mais inflado o
+denominador e **menos sensivel** o alarme — exatamente onde ele deveria ser mais sensivel. O
+efeito nao e teorico: `reivindicada` fica **mudo** com a razao publicada (1,42 < 1,50) e
+**dispararia** com a simetrica (2,73). Isso alcanca a secao 9.2 e o criterio de morte da
+tarefa `T-105` que confirmei nesta rodada, cujo enunciado depende de qual conjunto de estados
+cruza o limiar: com a razao simetrica o conjunto de hoje tem **cinco** estados, e nao quatro.
+
+Nao invalida a resposta ao criterio de morte: nos oito pontos o gargalo e `criada`, cuja soma
+tem 0,0% de intervalo aberto, entao as duas razoes coincidem ali e o 3/8 nao muda.
+
+**Menor conserto:** uma linha — usar no denominador a media das passagens **fechadas**
+(`(total_ms - aberto_ms) / (passagens - abertas)`), ou declarar a assimetria na secao 4 e nas
+limitacoes. Qualquer das duas resolve o achado; a primeira tambem conserta o vies.
+
+### 3. `menor` — o replay que produz as secoes 4 a 9 nao esta no repositorio nem na entrega, e a `outbox` podia te-lo recebido
+
+A secao 2 declara que o replay foi *"escrito **fora** do repositorio, em diretorio de trabalho
+temporario"*. Conferido: `ls research/tarefas/T-072/outbox/` devolve `propostas.md` e
+`resultado.md`, e `grep -rln "as-of|as_of|replay" research/ferramentas/` nao devolve nada.
+Todo numero novo da entrega — as sete series de `W`, o shuffle de 30 seeds, a varredura de
+estados, o replay horario — vem de um programa que nao existe mais.
+
+Registro como `menor` e nao mais, por dois motivos medidos: **(a)** reimplementei o metodo a
+partir da prosa da secao 4 em ~40 linhas e reproduzi os 16 valores da tabela acima casa a
+casa, entao a barreira e real mas baixa; **(b)** `instrucoes.md` item 6 proibiu o executor de
+escrever qualquer arquivo do repositorio alem do `.js`, e ele obedeceu. O defeito e da
+montagem, nao da execucao — e `OP-251` mede que o montador **pode** ampliar a allowlist da
+outbox pelo front matter do manifesto, com precedente em `T-077`, que passou em
+`validate-outbox` com `codigo/analise.js` e `tabelas/saida_analise.txt`.
+
+**Menor conserto:** colar o fonte do replay num apendice de `outbox/resultado.md`, que a
+`MANIFESTO.md` do bundle ja autoriza (`- resultado.md`). Nao exige experimento novo nem
+alteracao de allowlist.
+
+### 4. `menor` — o texto que o achado emite afirma sobre "quem passou pelo estado" o que a media nao sustenta
+
+`retrospectiva.js:494` emite *"o que ela mede e que quem passou por '<estado>' nesta janela
+esperou mais do que quem passou por ele na historia inteira"*. Com a janela de hoje, oito dos
+14 que passaram esperaram `<= 0,1h`. A frase generaliza para a populacao uma media que a
+populacao nao tem, e e a frase que o planejador ou o diretor vao ler ao decidir. Mesma familia
+do achado 1, e por isso `menor` e nao bloqueante: o conserto do 1 conserta este.
+
+**Menor conserto:** trocar a frase por uma que nomeie a estatistica — *"a media dos N
+fechamentos desta janela e X h (mediana Y h, maior Z h)"*.
+
+## Explicação rival
+
+**Construida e nao excluida — e por isso o achado 1 e bloqueante.** A alternativa mais barata
+que produz o disparo vivo de `r = 2,72` sem que a espera do fluxo tenha piorado: **seis
+tarefas represadas desde 19/ago foram destravadas em lote na tarde de 24/ago**, quatro delas
+tendo entrado no estado no mesmo segundo (`2026-08-19T12:10:00.155/.299/.335/.379`). Sob essa
+explicacao a media de 53h nao mede espera recente: mede o **tamanho do represamento que
+acabou de ser liberado**, e o alarme acende depois que o problema foi resolvido, nao enquanto
+ele existe.
+
+Ela e mais barata que a explicacao da entrega porque nao precisa de nenhuma degradacao de
+fluxo — so de um evento de destravamento, que e observavel na propria cadeia — e porque
+explica tambem por que os cinco instantes diarios de 20 a 23/ago ficaram **em silencio**: nao
+houve destravamento em lote neles.
+
+O que a distinguiria da explicacao da entrega: a distribuicao dentro da janela. Unimodal com
+mediana proxima da media ⟹ espera piorou para quem passou. Bimodal com mediana em zero e uma
+cauda de represadas ⟹ lote liberado. **Medida: mediana 0,05h contra media 53,0h, sem nenhum
+valor entre 0,1h e 115,7h.** A explicacao rival vence nesta janela, e a entrega nao a mediu.
+
+Nao afirmo que ela vence nos oito pontos de calibracao: la medi a mediana e ela acompanha a
+media, entao ali a serie e taxa. O defeito e que o gatilho nao distingue os dois regimes.
+
+## O que não caiu
+
+1. **O instrumento.** Os 16 valores de `media_rec`/`n` da secao 6 e o instante de troca do
+   gargalo da secao 9.1 (`2026-08-22T16:00Z`) reproduzem exatamente numa reimplementacao
+   independente. O ground truth da secao 2 estava certo sobre o objeto certo.
+2. **A recusa de `media_horas`.** A secao 3 mede, com numero, que a grandeza nomeada no
+   objetivo dispara 6/8 detectando so o degrau de 12/ago, e recusa adota-la mesmo passando no
+   criterio de morte. E o oposto de escolher a grandeza que faz a tarefa passar.
+3. **A resposta ao criterio de morte.** 3 de 8 no alarme que foi ao ar, e o gargalo dos oito
+   pontos e `criada`, cujo denominador tem 0,0% de intervalo aberto — o achado 2 nao a
+   alcanca. Nem oito nem nenhum: **o criterio de morte nao disparou**, e o achado 1 nao muda
+   isso, porque ataca a secao 8 e a propriedade da secao 4, nao a contagem dos oito.
+4. **O pre-registro derrubado em publico.** A secao 5 declara que `W = 7d` estava errado, diz
+   por que (cobre 50 a 61 das 71 passagens, e a cumulativa com outro nome), e declara `W = 2d`
+   como **pos-hoc** em vez de apresenta-lo como previsto. A secao 11 recusa tratar o 1/8 do
+   alarme pre-registrado como apoio a hipotese.
+5. **O limite do controle.** A secao 7 declara sozinha que 30 realizacoes resolvem no maximo
+   `p96,7` e que isso nao sustenta afirmacao a `p99`. Nao inflei nem desconto isso.
+6. **As afirmacoes sobre o codigo.** Conferidas uma a uma: `sha256sum
+   research/ferramentas/retrospectiva.js` → `b16cfaea1f...18bfa`, 40.150 B, identico ao
+   declarado na secao 10; `git show --stat 44a50d7` → **70 insercoes, 6 delecoes**;
+   `LIMIARES` tem `janelaRecenteDias: 2` (l. 69), `razaoEsperaRecente: 1.5` (l. 73),
+   `passagensRecentesMin: 5` (l. 75); o achado novo esta em `severidade: "media"` (l. 493) e
+   `EMITEM = new Set(["alta", "media"])` (l. 533), entao a consequencia que a secao 10 declara
+   — a proxima `--emitir` abre oportunidade — e real e esta declarada.
+7. **Pergunta 9 (afirmacao de ausencia sobre fonte externa).** Nao se aplica: a entrega nao
+   faz afirmacao de ausencia sobre nenhum artigo ou fonte externa.
+8. **Gate de tautologia (papel §3).** Nao se aplica: `media_recente_horas` nao e formula
+   fechada sobre quantidade aritmetica, e nao ha variavel de escala em que testar polinomio.
+
+## Menor conserto
+
+Para o parecer deixar de ser `bloqueante`, **um** dos dois, e nenhum exige experimento novo:
+
+1. **fechar o vao no gatilho** — acrescentar a condicao de forma ao `if` de
+   `gargalo-espera-recente` (mediana da janela tambem acima do limiar, ou exclusao das
+   passagens cuja entrada precede a janela em mais de `k·W`), e levar `n`, mediana e maximo ao
+   texto emitido. Os `dt` ja passam pelo laco que acumula `recente_ms`; e guardar o vetor em
+   vez da soma; **ou**
+2. **rebaixar o escopo declarado** — retirar da secao 4 a propriedade 2 (complementaridade com
+   `fila-parada`), reescrever a secao 8 como *"um disparo fora da amostra, cuja janela e um
+   lote de destravamento e nao uma taxa"*, e baixar a severidade do achado para `baixa`, fora
+   de `EMITEM`, ate que a condicao de forma exista. Isso mantem `gargalo-espera-recente` como
+   registro impresso, como `gargalo-por-estado` de T-073, sem que ele abra oportunidade sobre
+   um eco.
+
+Os achados 2, 3 e 4 nao bloqueiam e seguem como estao: o 2 pede uma linha ou uma frase de
+limitacao, o 3 pede um apendice, o 4 e absorvido pelo conserto do 1.
+
+## Oportunidades
+
+Abertas nesta rodada, a partir das secoes 9.1 e 9.4 da entrega, reconferidas por mim:
+
+- **`OP-366`** (defeito, `conclusao-alem-da-amostra`, `papel_alvo: agente-cientifico`) —
+  `vazao.gargalo` trocou de `criada` para `contexto_pendente` em `2026-08-22T16:00Z` e todo
+  limiar chaveado nele foi calibrado sobre a serie do estado antigo, sem que nada registre a
+  troca. Reproduzido por replay horario proprio;
+- **`OP-367`** (registro, `papel_alvo: montador-contexto`) — o bundle, montado em 24/ago
+  18:55 -0300, congela as projecoes de 12 a 19/ago e omite `retrospectiva-2026-08-20.md` e
+  `-21.md`, que existiam no disco, sem nenhuma linha em Exclusoes nem em Referencias nao
+  resolvidas.
+
+Nao abertas, e por que:
+
+- **`OP-368`** foi aberta por mim e **recusada por mim no mesmo turno**, por duplicata
+  semantica de **`OP-215`**, que ja mede — com a mesma causa na mesma linha de `propor.js` —
+  que `--aceitar` corta antes do despacho por canal e grava `nao selecionada pelo revisor` no
+  que o critico aceitou e encaminhou. Erro meu: criei antes de buscar. A reproducao de hoje
+  fica registrada no corpo de `OP-368` como terceiro caso medido, e o achado vivo e `OP-215`;
+- a proposta 5 de `PROP-T-072` (reproducao de `OP-179`) **nao virou oportunidade nova**, por
+  pedido explicito da propria proposta: ela e anexo a `OP-179`, que esta aberta.
+
+## Decisão sobre as propostas do executor (papel §12)
+
+`node research/ferramentas/propor.js confirmar --task-dir research/tarefas/T-072 --ator agente-3 --aceitar 1,2`:
+
+| # | canal | decisao | motivo |
+|--:|---|---|---|
+| 1 | tarefa | **aceita** → `T-105` | tem morte falseavel; nasce da secao 9.2, que mede quatro estados cruzando o limiar e um reportado |
+| 2 | tarefa | **aceita** → `T-106` | tem morte falseavel, inclusive a saida "amostra pequena demais"; nasce da secao 12 item 1, que a propria entrega nomeia como sua limitacao principal |
+| 3 | oportunidade | **aceita**, encaminhada → `OP-366` | achado de processo, fora da fila de tarefas |
+| 4 | oportunidade | **aceita**, encaminhada → `OP-367` | achado de montagem, fora da fila de tarefas |
+| 5 | oportunidade | **aceita**, encaminhada → anexo a `OP-179` | a propria proposta pede anexo em vez de duplicata |
+
+**O rodape de `propostas.md` contradiz esta tabela** e diz `nao selecionada pelo revisor` nas
+tres ultimas. Nao foi recusa de merito: e o defeito que `OP-215` mede, reproduzido aqui pela
+terceira vez. Esta tabela e o registro correto da decisao.
+
+Registro tambem, sem abrir duplicata, que `OP-212` ja mede o carimbo de
+`classe: pesquisa` / `prioridade: 3` em toda tarefa criada por `confirmar`: `T-105` e `T-106`
+declaram **classe pretendida `plataforma`** no corpo da proposta e nasceram com `pesquisa`.
+Quem reordenar a fila tem a classe pretendida escrita em
+`research/tarefas/T-072/outbox/propostas.md`.
+
+## research/oportunidades/OP-371-o-disparo-vivo-de-gargalo-espera-recente-e-um-lote-de-destra.md
+
+---
+id: OP-371
 tipo_documento: investigacao.oportunidade
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: conclusao-alem-da-amostra
-estado: encerrada
-origem: T-047 / parecer RC-T-047 de agente-2
+estado: aberta
+origem: T-072 / RC-T-072 achado 1 (bloqueante)
 papel_alvo: agente-cientifico
-criado_em: 2026-08-19
+criado_em: 2026-08-24
 atualizado_em: 2026-08-24
 ---
 
-# OP-225 — media_horas de retrospectiva.js:115 e media cumulativa vitalicia e esta sendo lida como taxa recente: amortecida por construcao, ela esconde variacao de 2,0 a 34,4 h por passagem nova
+# OP-371 — o disparo vivo de gargalo-espera-recente e um lote de destravamento e nao uma taxa: as 14 passagens da janela tem mediana 0,05h contra media 53,0h, seis represadas 115,7-128,1h saem em 3h24, e a complementaridade com fila-parada declarada na secao 4 de RES-T-072 nao vale
+
+**Procedencia.** Esta oportunidade nao mede nada de novo: ela transporta para fora da pasta de
+`T-072` o achado 1 (`bloqueante`) de
+[[research/revisoes/RC-T-072-os-14-fechamentos-que-acendem-o-alarme-ao-vivo-tem-mediana-0.md]],
+escrito por `agente-3` em 2026-08-24 e que segue `aberta`. A medicao e dele; o transporte e o
+que a porta `BLOQUEIO_SEM_ACHADO` exige para que `T-072` saia da fila de execucao sem que o
+achado morra dentro dela (`DESPERTAR.md` secao 5.5). Nao refiz a revisao — a ordem desta
+rodada mandava nao refazer.
 
 ## Oportunidade
 
-`retrospectiva.js:115` calcula `media_horas` como `total_ms / passagens`, e `total_ms` e a
-soma **vitalicia** de `retrospectiva.js:95` e `:107` sobre toda a historia do repositorio,
-incluindo as 52 tarefas terminais. Logo `media_horas` e uma media cumulativa, nao uma taxa
-por periodo, e e amortecida por construcao: cada rodada nova entra dividida por um
-denominador que so cresce.
+`gargalo-espera-recente` (`research/ferramentas/retrospectiva.js`, `severidade: media`, dentro
+de `EMITEM`) dispara sobre a **media** dos `dt` fechados na janela de 2 dias e nunca mede a
+**forma** da distribuicao dentro dela. Isso o torna incapaz de distinguir dois regimes que
+pedem decisoes opostas: espera que piorou para quem passou (unimodal, mediana perto da media)
+e lote represado que acabou de ser liberado (bimodal, mediana em zero mais cauda de longas).
+No unico disparo fora da amostra que a entrega apresenta — secao 8 de `RES-T-072`,
+`contexto_pendente`, `r = 2,72` — RC-T-072 mediu o segundo regime: **mediana 0,05h contra
+media 53,0h, com nenhuma passagem entre 0,1h e 115,7h**, oito das 14 em `<= 0,1h`, seis em
+`>= 115,7h`, quatro delas entradas no mesmo segundo (`2026-08-19T12:10:00.155/.299/.335/.379`)
+e todas as seis saindo entre 18:24 e 21:48 de 24/ago.
 
-`RES-T-047` secao 5 usa a estabilidade dessa media (18,7h a 20,9h de 14/ago em diante) como
-evidencia de que "cada tarefa esperar mais" nao explica o crescimento do total. A grandeza
-nao sustenta essa leitura. Medido por `agente-2` a partir da propria tabela de `RES-T-047`
-secao 4, a media incremental entre projecoes consecutivas — `Δhoras / Δpassagens` — e:
+Duas consequencias medidas, e nao uma:
 
-| janela | Δhoras | Δpassagens | h por passagem nova |
-|---|---:|---:|---:|
-| 12→13/ago | 350,4 | 0 | n/d |
-| 13→14/ago | 241,1 | 7 | **34,4** |
-| 14→15/ago | 23,0 | 0 | n/d |
-| 15→16/ago | 167,0 | 11 | **15,2** |
-| 16→18/ago | 364,6 | 12 | **30,4** |
-| 18→19/ago | 13,6 | 4 | **3,4** |
-| 19/ago→vivo | 6,0 | 3 | **2,0** |
-
-Faixa de 2,0 a 34,4 — espalhamento de 17x — no mesmo periodo em que a media cumulativa nao
-saiu de 18,7–20,9. A media cumulativa esta estavel porque e cumulativa, nao porque a espera
-recente esteja estavel.
-
-**O que esta oportunidade NAO afirma.** `Δhoras/Δpassagens` tambem nao e uma taxa limpa: o
-numerador inclui acrescimo em intervalos ja abertos de tarefas vivas em `criada`, nao so
-espera de passagens novas. Ela nao e proposta como a grandeza certa. O que esta medido e
-que **nenhuma das duas grandezas hoje disponiveis isola a taxa recente**, e que a conclusao
-de `RES-T-047` secao 5 item 2 se apoia na que menos a isola.
+1. **o texto emitido afirma o que a media nao sustenta.** `retrospectiva.js:494` emite *"quem
+   passou por '<estado>' nesta janela esperou mais do que quem passou por ele na historia
+   inteira"*; oito dos 14 que passaram esperaram `<= 0,1h`;
+2. **a propriedade 2 da secao 4 de `RES-T-072` — complementaridade com `fila-parada` por
+   exclusao do intervalo aberto — nao vale.** O intervalo aberto de uma tarefa represada
+   **vira** fechado no instante do destravamento e entra inteiro na janela recente ali.
+   `fila-parada` ve a tarefa *enquanto* esta presa; `gargalo-espera-recente` a ve *quando* e
+   solta. Nao sao complementares: a segunda e eco atrasado e concentrado da primeira — e, por
+   estar em `EMITEM`, esse eco **abre oportunidade** na proxima execucao com `--emitir`.
 
 ## Por que vale
 
-`T-072` foi criada por esta mesma revisao e seu objetivo declarado e "emitir um achado que
-dispare sobre `vazao.gargalo` por si so, usando `media_horas` como grandeza e nao `horas`".
-Se `media_horas` for adotada sem esta correcao, o alarme novo herda o defeito que pretende
-consertar: `horas` e monotona e dispararia sempre; `media_horas` e amortecida e ficaria
-quase parada. Perde-se, ao nao registrar, um segundo alarme nao calibrado — e o criterio de
-morte de `T-072` **nao protege contra isso**: nos oito pontos medidos, `media_horas` vale
-5,7 / 16 / 19,1 / 19,7 / 18,7 / 20,9 / 19,9 / 19,1, e um limiar em torno de 18 dispara em
-seis dos oito, satisfazendo "nem todos, nem nenhum" enquanto detecta apenas o degrau unico
-de 12/ago.
+O alarme esta no ar e e o unico gatilho proprio do `vazao.gargalo`. Como esta, ele acende
+**depois** que o represamento foi resolvido, e nao enquanto ele existe — o sinal chega no
+momento em que a acao ja nao e possivel, e abre oportunidade automatica sobre um eco. Quem
+ler o achado (planejador ou diretor) decide sobre uma populacao que a estatistica emitida nao
+descreve.
 
-A conclusao geral de `RES-T-047` **nao cai** por isto: a perna independente do argumento —
-`espera_por_estado` nunca decrementa (`:95` e `:107`), logo crescer nao e sinal — foi
-conferida e sobrevive sozinha.
+O que se perde ao nao fazer: cada destravamento em lote futuro gera um achado `media` falso, e
+a fila de oportunidades passa a conter ruido com a mesma aparencia de sinal. O custo composto
+e pior que o de um alarme mudo, porque um alarme que erra com confianca gasta a rodada de quem
+o atende.
 
 ## Custo estimado
 
-Pequeno-medio. Duas partes separaveis: (a) corrigir a leitura em `RES-T-047` secao 5 item 2
-e em secao 9, que e texto; (b) decidir a grandeza de taxa que `retrospectiva.js` deveria
-expor — janela movel, ou espera por passagem fechada no periodo —, que e projeto e nao
-conserto. A parte (b) e o que a encarece: exige definir a janela antes de definir o limiar,
-e a serie disponivel tem oito pontos em oito dias.
+**Baixo — uma linha de codigo e uma frase, nenhum experimento novo.** RC-T-072 registra as
+duas saidas suficientes, e basta **uma**:
+
+1. **fechar o vao no gatilho** — exigir, alem de `passagens_recentes >= 5`, que a **mediana**
+   da janela tambem cruze o limiar (hoje `0,05h` contra `19,6h`, `r_mediana = 0,003`, mudo),
+   ou excluir as passagens cuja entrada precede a janela em mais de `k*W`; e levar `n`,
+   mediana e maximo ao texto do achado. Os `dt` ja passam pelo laco de `medirVazao` que
+   acumula `recente_ms` — e guardar o vetor em vez da soma;
+2. **rebaixar o escopo declarado** — retirar a propriedade 2 da secao 4, reescrever a secao 8
+   como *"um disparo fora da amostra, cuja janela e um lote de destravamento e nao uma taxa"*,
+   e baixar a severidade para `baixa` (fora de `EMITEM`) ate a condicao de forma existir,
+   deixando o achado como registro impresso, como `gargalo-por-estado` de `T-073`.
+
+O caro nao e o conserto: e decidir qual dos dois, porque a saida 2 desiste do alarme como
+gatilho e a 1 o mantem.
 
 ## Critério de morte
 
-Rodar a grandeza escolhida contra os oito pontos de `RES-T-047` secao 4 **e** contra a
-tabela incremental acima. Se ela reproduzir a mesma faixa estreita da media cumulativa
-(18,7–20,9h) em vez de acompanhar a variacao medida de 2,0 a 34,4, a tarefa derivada falhou:
-seria a media cumulativa com outro nome.
+Reproduzir o replay as-of de `RES-T-072` sobre a janela viva de 24/ago e medir a **mediana**
+das passagens fechadas de `contexto_pendente` junto com a media. **Se a mediana acompanhar a
+media** — isto e, se `r_mediana` tambem cruzar `razaoEsperaRecente` (1,5) naquela janela —
+entao a janela e taxa e nao lote, a explicacao rival de RC-T-072 cai, e esta oportunidade
+falhou: nao ha vao de forma a fechar. Numero que a derruba: `r_mediana >= 1,5` no ponto vivo
+de 24/ago (RC-T-072 mediu `0,003`).
+
+Segundo ponto, para a consequencia 2: se, apos o conserto, uma janela contendo destravamento
+em lote **continuar** emitindo `gargalo-espera-recente`, o conserto nao fechou o vao.
 
 ## Busca de duplicata
 
-Buscado em `research/oportunidades/`: `grep -rln 'media_horas|media cumulativa|soma
-vitalicia'` devolveu **zero** arquivos. `OP-055`, `OP-188`, `OP-191`, `OP-223` e `OP-224`
-tocam `retrospectiva.js` por outros objetos — gargalo invisivel, emissao da projecao, pulso,
-mecanismo atribuido e valor do limiar. Nenhuma oportunidade viva sobre a semantica de
-`media_horas`.
+Buscado em `research/oportunidades/` por nome de arquivo (`gargalo`, `espera`, `represa`,
+`lote`, `t-072`) e por conteudo (`grep -rln "gargalo-espera-recente"`). Encontradas e
+descartadas como duplicata:
+
+- **`OP-366`** — mede que `vazao.gargalo` trocou de `criada` para `contexto_pendente` em
+  `2026-08-22T16:00Z` sem que nada registre a troca. Mesma tarefa de origem, objeto diferente:
+  ela mede **qual estado** o alarme vigia, esta mede **o que a estatistica do alarme sustenta**
+  sobre o estado vigiado. Uma nao conserta a outra;
+- **`OP-229`** — `gargalo-por-estado` impresso no corpo das projecoes; e sobre o achado
+  anterior, sem janela recente e sem media;
+- **`OP-055`** / **`OP-223`** — recriacao de tarefa zera o relogio de parada; toca `fila-parada`,
+  nao o gatilho de espera recente.
+
+Nao ha oportunidade aberta que meca a forma da distribuicao dentro da janela.
 
 ## Decisão
 
 <!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
-
-**Encerrada em 2026-08-24. `T-073` passou a rotular `media_horas` como média cumulativa amortecida, não taxa recente, no texto do achado `gargalo-por-estado`; evento terminal `000010`.**
-
-## research/oportunidades/OP-224-limiares-horasparadaviva-72h-nunca-foi-cruzado-de-12-a-19-ag.md
-
----
-id: OP-224
-tipo_documento: investigacao.oportunidade
-estado_documental: ativo
-autoria: Guilherme Farias Lima
-tipo: defeito
-classe_defeito: divergencia-nao-comparada
-estado: encerrada
-origem: T-047 / RES-T-047 secao 3.3 e 6
-papel_alvo: agente-cientifico
-criado_em: 2026-08-19
-atualizado_em: 2026-08-24
----
-
-# OP-224 — LIMIARES.horasParadaViva (72h) nunca foi cruzado de 12 a 19/ago: zero das 19 paradas vivas, maior 49,6h, e fila-parada nao aparece em nenhuma das 7 projecoes
-
-## Oportunidade
-
-`LIMIARES.horasParadaViva` vale 72 (`retrospectiva.js:59`) e e o primeiro dos dois portoes em
-serie do achado `fila-parada` (`retrospectiva.js:407-408`). O limiar nunca foi cruzado na
-janela medida, entao ele nunca foi calibrado contra a distribuicao real de paradas — foi
-declarado.
-
-Tres medicoes, todas reproduzidas por `agente-2` no parecer `RC-T-047`:
-
-- na rodada viva (`node research/ferramentas/retrospectiva.js --json true`, read-only,
-  sha256 da projecao de 19/ago identico antes e depois): **19 entradas em `vazao.paradas`,
-  ZERO com `horas >= 72`**; maior parada **49,6h** (`T-053` em `contexto_pendente`);
-- nas sete projecoes congeladas em `research/projecoes/retrospectiva-2026-08-12..19.md`:
-  `grep -l 'paradas ha mais de'` — a assinatura textual de `retrospectiva.js:412` — devolve
-  **vazio nas sete**;
-- `awk '/^## Achados/,0' | grep -c criada` devolve **0 nas sete**.
-
-`fila-parada` nao esta apenas cego para `criada` (que e o que `T-073` ataca): ele esta
-**inerte** ha oito dias. Um limiar que nunca morde nao e regua calibrada, e uma regua nao
-medida.
-
-Proposta pelo executor de `T-047` (`outbox/propostas.md`, bloco 4), encaminhada por
-`agente-2` no papel de `revisor-critico`.
-
-## Por que vale
-
-Ganha-se um limiar derivado da distribuicao observada em vez de escolhido. Com a maior
-parada viva em 49,6h e o limiar em 72h, o alarme so acordaria depois de a fila estar
-**50% mais parada** do que o pior caso ja registrado — e o segundo portao
-(`LIMIARES.tarefasParadas = 3`, `retrospectiva.js:61`) exige que isso valha para tres
-tarefas ao mesmo tempo. Perde-se, ao nao registrar, a chance de calibrar contra dado; e
-perde-se tambem a leitura oposta, que so a medicao decide: 72h pode estar certo e o fluxo
-simplesmente nao ter tido fila parada nesta janela.
-
-Esta oportunidade **nao afirma** que 72h esteja errado. Afirma que o numero nunca foi
-confrontado com a distribuicao, e que oito dias sem disparo nao distinguem "limiar alto
-demais" de "fluxo saudavel".
-
-## Custo estimado
-
-Pequeno. A distribuicao de `p.horas` por rodada ja sai do comando read-only autorizado; o
-que falta e a serie historica dela, que exigiria varrer `research/tarefas/*/eventos/` — o
-que `medirVazao` ja faz e o JSON nao expoe por tarefa ao longo do tempo. O que a encarece: o
-teste discriminante honesto precisa de mais de uma janela de oito dias, e o repositorio so
-tem essa.
-
-## Critério de morte
-
-Levantar a distribuicao de `vazao.paradas[].horas` e propor um limiar derivado dela. Se o
-limiar proposto disparar em TODAS as sete projecoes congeladas, ou em NENHUMA, a tarefa
-derivada falhou — alarme que sempre dispara e alarme que nunca dispara sao o mesmo defeito
-com sinais trocados.
-
-## Busca de duplicata
-
-Buscado em `research/oportunidades/`: `grep -rln 'horasParadaViva|72h'` devolveu apenas
-`OP-055`, que trata do gargalo `criada` ser invisivel ao alarme e nao do valor do limiar.
-`OP-188` trata do mesmo `main()` (emissao de projecao sem checar gatilho, nome por data
-local) — outro objeto. Nenhuma oportunidade viva sobre a calibracao de `LIMIARES`.
-
-## Decisão
-
-<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
-
-**Encerrada em 2026-08-24. `T-073` desacoplou o achado de gargalo do limiar de 72 h de tarefa viva; o gargalo agora tem gatilho próprio. Artefato resolvente em `retrospectiva.js` linhas 408–434; tarefa concluída.**
-
-## research/oportunidades/OP-223-op-055-atribui-o-defeito-a-recriacao-zerar-o-relogio-e-o-mec.md
-
----
-id: OP-223
-tipo_documento: investigacao.oportunidade
-estado_documental: ativo
-autoria: Guilherme Farias Lima
-tipo: defeito
-classe_defeito: conclusao-alem-da-amostra
-estado: encerrada
-origem: T-047 / RES-T-047 secao 2.3
-criado_em: 2026-08-19
-atualizado_em: 2026-08-24
----
-
-# OP-223 — OP-055 atribui o defeito a recriacao zerar o relogio, e o mecanismo medido e populacao disjunta: 1359,2h somadas em criada com ZERO tarefas vivas em criada
-
-## Oportunidade
-
-O diagnostico de `OP-055` e que cancelar e recriar tarefa zera o relogio de `fila-parada`, e
-que por isso o gargalo `criada` cresce sem disparar. `RES-T-047` secao 2.3 mediu outro
-mecanismo: `vazao.paradas` (`retrospectiva.js:105-109`, so tarefa NAO terminal, estado
-ATUAL, tempo aberto desde o ultimo evento) e `vazao.espera_por_estado`
-(`retrospectiva.js:90-97`, TODA tarefa, intervalos fechados) nunca olharam o mesmo conjunto.
-Uma tarefa so entra em `paradas` sob `criada` se estiver sentada em `criada` agora. Nao e um
-relogio que zera: sao dois contadores de populacoes disjuntas.
-
-A medicao que separa as duas hipoteses foi feita e esta reproduzida por `agente-2` no
-parecer `RC-T-047`, com `node research/ferramentas/retrospectiva.js --json true`
-(read-only): **1359,2h somadas em `criada` em 71 passagens** e **ZERO tarefas vivas em
-`criada`** no mesmo instante. A hipotese do relogio zerado nao explica as duas afirmacoes
-juntas; a de populacoes disjuntas explica.
-
-Proposta pelo executor de `T-047` (`outbox/propostas.md`, bloco 3), encaminhada por
-`agente-2` no papel de `revisor-critico`.
-
-## Por que vale
-
-`OP-055` esta `em_tarefa` e e a origem declarada de `T-047`, `T-072` e `T-073`. Enquanto o
-enunciado dela nomear a recriacao como causa, o conserto barato e mirado no evento de
-criacao — preservar cadeia de eventos entre tarefa cancelada e tarefa recriada —, e esse
-conserto nao move nenhuma das duas grandezas medidas. Perde-se, ao nao corrigir, trabalho
-gasto num mecanismo que a medicao ja excluiu.
-
-Nao afirma que a recriacao seja irrelevante: `RES-T-047` secao 8.1 declara que os eventos de
-`T-036..T-041` nao foram congelados no bundle e que a afirmacao de `OP-055` sobre eles NAO
-foi verificada. O que esta medido e que a recriacao nao e necessaria para produzir o efeito
-observado.
-
-## Custo estimado
-
-Pequeno. E reescrita do enunciado de `OP-055` — secoes `## Oportunidade` e `## Por que vale`
-— citando a medicao de `RES-T-047` secao 2.3, mais uma linha no historico do arquivo. Nao
-toca codigo. O que a encarece: `OP-055` ja foi triada e aceita, e mexer no enunciado de
-oportunidade aceita exige decidir se e correcao na mesma linha (protocolo de oportunidades
-§7, como a evidencia nova de 16/ago que ja esta la) ou oportunidade separada.
-
-## Critério de morte
-
-Reler `OP-055` depois da correcao: se a secao `## Oportunidade` ainda atribuir o efeito ao
-relogio zerado pela recriacao sem citar a disjuncao de populacoes medida em `RES-T-047`
-secao 2.3, a tarefa derivada falhou.
-
-## Busca de duplicata
-
-Buscado em `research/oportunidades/`: `grep -rlin 'disjunt|espera_por_estado'` devolveu
-`OP-072` (atores disjuntos por tarefa) e `OP-175` (exclusoes disjuntas por caminho) — outros
-objetos. `grep -rln 'horasParadaViva|72h'` devolveu so `OP-055`. Nenhuma oportunidade viva
-sobre o mecanismo atribuido em `OP-055`.
-
-## Decisão
-
-<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
-
-**Encerrada em 2026-08-24. `T-073` separou as populações de tarefa viva parada e espera histórica por estado; `retrospectiva.js` registra explicitamente que são disjuntas. Evento terminal `T-073/000010`.**
-
-## research/oportunidades/OP-229-o-gargalo-por-estado-era-impresso-no-corpo-das-7-projecoes-d.md
-
----
-id: OP-229
-tipo_documento: investigacao.oportunidade
-estado_documental: ativo
-autoria: Guilherme Farias Lima
-tipo: registro
-estado: encerrada
-origem: T-073
-papel_alvo: revisor-critico
-criado_em: 2026-08-19
-atualizado_em: 2026-08-24
----
-
-# OP-229 — o gargalo por estado era impresso no corpo das 7 projecoes de 12 a 19/ago e nunca foi achado em nenhuma: 0 ocorrencias de 'criada' na secao Achados das sete, contra a linha do gargalo presente nas sete
-
-## Oportunidade
-
-O gargalo por estado nunca esteve invisivel na projecao — estava ausente dos ACHADOS — e a
-diferenca entre estar impresso no corpo e ser achado nao esta escrita em protocolo nenhum.
-
-## Por que vale
-
-Medido em T-073 e reproduzido no parecer RC-T-073 por dois comandos:
-
-    grep -h "gargalo" research/projecoes/retrospectiva-2026-08-1*.md
-    for f in research/projecoes/retrospectiva-2026-08-1*.md; do sed -n '/^## Achados/,$p' "$f" | grep -c "criada"; done
-
-O primeiro devolve a linha `- gargalo: **criada** com <N>h somadas em <M> passagens` nas
-SETE projecoes de 12 a 19/ago, em serie crescente de 193,5h/34 ate 1353,2h/68. O segundo
-devolve **0 nas sete**. O gargalo era impresso todo dia e nunca foi achado nenhum dia.
-
-OP-224 e RES-T-047 secao 2.2 sao exatas sobre o achado, mas podem ser lidas como se o
-gargalo estivesse invisivel na projecao, e ele nunca esteve. Registrar a distincao evita
-que a proxima leitura dessas duas fontes superestime o defeito: o que so o achado tem —
-`severidade`, `dono`, o eco em `main()`, e ser o material que `emitir()` converte em
-oportunidade — e o que faz corpo de projecao nao virar fila. Isso nao esta dito em
-`melhoria-continua.md` nem em `pulso-da-pesquisa.md`. O que se perde ao nao fazer: prosa de
-projecao continua sendo confundida com sinal acionavel, e a proxima tarefa mede o defeito
-errado.
-
-## Custo estimado
-
-Baixo. Um paragrafo em `melhoria-continua.md` secao 4 dizendo o que `## Achados` carrega
-que o corpo nao carrega. Nao exige mudanca de codigo.
-
-## Critério de morte
-
-Se, depois do registro, `melhoria-continua.md` ainda nao disser o que um item de
-`## Achados` carrega que uma linha do corpo da projecao nao carrega, a tarefa derivada
-falhou.
-
-## Busca de duplicata
-
-Buscado por termo exato `gargalo`, `corpo da projecao` e `achado` em
-`research/oportunidades/`. OP-224 mede o portao de 72h nunca cruzado e OP-055/OP-223 medem
-a atribuicao de causa da espera acumulada; nenhuma das tres mede a diferenca entre corpo e
-achado. Nao encontrada duplicata. Relacionada, aberta no mesmo parecer: OP-230.
-
-## Decisão
-
-<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
-
-**Encerrada em 2026-08-24. `T-073` criou o achado `gargalo-por-estado`, que nomeia o estado mesmo sem tarefas vivas acima de 72 h; tarefa concluída no evento `000010`.**
-
-## research/projecoes/retrospectiva-2026-08-12.md
-
----
-id: RETRO-2026-08-12
-tipo_documento: avaliacao.retrospectiva
-estado_documental: final
-autoria: Guilherme Farias Lima
-criado_em: 2026-08-12
-atualizado_em: 2026-08-12
----
-
-# Retrospectiva do fluxo — 2026-08-12
-
-> GERADO por `research/ferramentas/retrospectiva.js`. Mede o fluxo, não a pesquisa.
-
-## Tarefas
-
-- total: **34**
-- `cancelada`: 12
-- `concluida`: 8
-- `criada`: 14
-
-## Falhas — e a distinção que importa
-
-| | |
-|---|--:|
-| falhas totais | 0 |
-| **morreram pelo próprio critério** (resultado) | **0** |
-| morreram sem chegar a testar (formulação) | 0 |
-| não absorvidas pelo lab | 0 |
-
-## Labs e fila
-
-- labs: 18, abertos 13, sem objeto **16**
-- oportunidades: 21, abertas 1, marcadas para lab 0
-- pareceres bloqueantes: **3**
-- transições históricas (válidas quando ocorreram, fora do `NEXT` atual): 8
-
-## Vazão — o fluxo está andando?
-
-> Reconstruída da cadeia de eventos: cada transição carrega `at`, então o tempo em cada
-> estado é a diferença entre transições consecutivas. Espera acumulada mede **gargalo**;
-> parada agora mede **o que está preso**. São perguntas diferentes.
-
-- concluídas: **20**, mediana de **8.5h** e **5** transições da criação ao fim
-- gargalo: **`criada`** com 193.5h somadas em 34 passagens
-- viva parada há mais tempo: **T-021** em `criada` há 0.1h
-
-| estado | espera acumulada | passagens | média |
-|---|--:|--:|--:|
-| `criada` | 193.5h | 34 | 5.7h |
-| `bloqueada` | 14.3h | 12 | 1.2h |
-| `montando_contexto` | 8.8h | 20 | 0.4h |
-| `resultado_entregue` | 1.3h | 8 | 0.2h |
-| `contexto_pendente` | 0.4h | 20 | 0h |
-| `reivindicada` | 0.1h | 8 | 0h |
-| `contexto_pronto` | 0h | 8 | 0h |
-| `executando` | 0h | 8 | 0h |
-| `em_revisao` | 0h | 8 | 0h |
-
-## Achados
-
-### alta — dono: quem consegue produzir o artefato
-
-3 entidade(s) com parecer bloqueante aberto: C-020, C-043, C-097. Trabalho a jusante segue se apoiando no que esta contestado.
-
-### media — dono: diretor
-
-16 de 18 labs sem objeto declarado. Lab sem objeto nao admite tarefa com escopo conferivel, e o diretor e quem formula na primeira passagem.
-
-## research/projecoes/retrospectiva-2026-08-13.md
-
----
-id: RETRO-2026-08-13
-tipo_documento: avaliacao.retrospectiva
-estado_documental: final
-autoria: Guilherme Farias Lima
-criado_em: 2026-08-13
-atualizado_em: 2026-08-13
----
-
-# Retrospectiva do fluxo — 2026-08-13
-
-> GERADO por `research/ferramentas/retrospectiva.js`. Mede o fluxo, não a pesquisa.
-
-## Tarefas
-
-- total: **34**
-- `cancelada`: 12
-- `concluida`: 8
-- `contexto_pronto`: 1
-- `criada`: 12
-- `falhou`: 1
-
-## Falhas — e a distinção que importa
-
-| | |
-|---|--:|
-| falhas totais | 1 |
-| **morreram pelo próprio critério** (resultado) | **0** |
-| morreram sem chegar a testar (formulação) | 1 |
-| não absorvidas pelo lab | 0 |
-
-## Labs e fila
-
-- labs: 18, abertos 13, sem objeto **16**
-- oportunidades: 28, abertas 5, marcadas para lab 0
-- pareceres bloqueantes: **3**
-- transições históricas (válidas quando ocorreram, fora do `NEXT` atual): 8
-
-## Defeitos vivos, por classe
-
-> Agrega **causa**, não contagem. Nasceu de uma revisão adversarial que mediu os achados
-> de uma sessão e mostrou que não eram N problemas — eram poucas formas repetidas.
-> Defeito encerrado antes de o campo existir aparece como `nao_classificada`, e não como
-> coberto: classificá-lo hoje seria atribuir causa que ninguém observou.
-
-| classe | vivos |
-|---|--:|
-| `divergencia-nao-comparada` | 7 |
-| `conclusao-alem-da-amostra` | 1 |
-| `passivo-cientifico` | 1 |
-
-## Vazão — o fluxo está andando?
-
-> Reconstruída da cadeia de eventos: cada transição carrega `at`, então o tempo em cada
-> estado é a diferença entre transições consecutivas. Espera acumulada mede **gargalo**;
-> parada agora mede **o que está preso**. São perguntas diferentes.
-
-- concluídas: **21**, mediana de **8.5h** e **5** transições da criação ao fim
-- gargalo: **`criada`** com 543.9h somadas em 34 passagens
-- viva parada há mais tempo: **T-021** em `criada` há 26.9h
-
-| estado | espera acumulada | passagens | média |
-|---|--:|--:|--:|
-| `criada` | 543.9h | 34 | 16h |
-| `resultado_entregue` | 22.4h | 9 | 2.5h |
-| `bloqueada` | 14.5h | 13 | 1.1h |
-| `montando_contexto` | 8.9h | 23 | 0.4h |
-| `contexto_pronto` | 0.7h | 10 | 0.1h |
-| `contexto_pendente` | 0.5h | 23 | 0h |
-| `reivindicada` | 0.2h | 9 | 0h |
-| `em_revisao` | 0.2h | 9 | 0h |
-| `executando` | 0.1h | 9 | 0h |
-
-## Achados
-
-### alta — dono: quem formula a tarefa
-
-1 de 1 falhas nao chegaram a testar o que prometiam. Isso e defeito de formulacao, nao de execucao, e cada uma consumiu um ciclo de montagem, execucao e revisao antes de aparecer.
-
-### alta — dono: quem consegue produzir o artefato
-
-3 entidade(s) com parecer bloqueante aberto: C-020, C-043, C-097. Trabalho a jusante segue se apoiando no que esta contestado.
-
-### media — dono: diretor
-
-16 de 18 labs sem objeto declarado. Lab sem objeto nao admite tarefa com escopo conferivel, e o diretor e quem formula na primeira passagem.
-
-## research/projecoes/retrospectiva-2026-08-14.md
-
----
-id: RETRO-2026-08-14
-tipo_documento: avaliacao.retrospectiva
-estado_documental: final
-autoria: Guilherme Farias Lima
-criado_em: 2026-08-14
-atualizado_em: 2026-08-14
----
-
-# Retrospectiva do fluxo — 2026-08-14
-
-> GERADO por `research/ferramentas/retrospectiva.js`. Mede o fluxo e, na seção
-> `## Pulso da pesquisa`, o fim que o fluxo serve.
-
-## Pulso da pesquisa
-
-> Par da retrospectiva (`research/governanca/protocolos/pulso-da-pesquisa.md`): mede a
-> **pesquisa**, não o fluxo. Resultado negativo conta como progresso; o que se acusa aqui
-> é hipótese **não testada**, nunca hipótese que caiu.
-
-- período: de **2026-08-13** (pulso anterior) até **2026-08-14**
-- **hipóteses testadas: 1** — T-033 (`concluida`) — fonte: eventos das tarefas de classe `pesquisa` terminais que responderam à própria pergunta (`falhou` só conta pelo critério de morte)
-- tarefas terminais no período, por classe: `migracao` 11, `pesquisa` 2 — fonte: campo `classe` de `tarefa.md`
-- movimentos de fase/estado epistemológico: **3** lote(s) registrado(s) — fonte: `research/migracao/propriedade.log.md`
-- labs com atividade registrada: **0** de 18 — fonte: última entrada datada de cada `lab.log.md`
-- oportunidades de pesquisa: abertas **1** (idade mediana 3 dia(s)), aceitas/em tarefa 0 — fonte: front matter em `research/oportunidades/`
-
-<!-- pulso hipoteses_testadas=1 periodo=2026-08-13..2026-08-14 -->
-
-## Tarefas
-
-- total: **41**
-- `cancelada`: 19
-- `concluida`: 13
-- `contexto_pronto`: 1
-- `criada`: 7
-- `falhou`: 1
-
-## Falhas — e a distinção que importa
-
-| | |
-|---|--:|
-| falhas totais | 1 |
-| **morreram pelo próprio critério** (resultado) | **0** |
-| morreram sem chegar a testar (formulação) | 1 |
-| não absorvidas pelo lab | 0 |
-
-## Labs e fila
-
-- labs: 18, abertos 13, sem objeto **16**
-- oportunidades: 52, abertas 14, marcadas para lab 0
-- pareceres bloqueantes: **4**
-- transições históricas (válidas quando ocorreram, fora do `NEXT` atual): 8
-
-## Defeitos vivos, por classe
-
-> Agrega **causa**, não contagem. Nasceu de uma revisão adversarial que mediu os achados
-> de uma sessão e mostrou que não eram N problemas — eram poucas formas repetidas.
-> Defeito encerrado antes de o campo existir aparece como `nao_classificada`, e não como
-> coberto: classificá-lo hoje seria atribuir causa que ninguém observou.
-
-| classe | vivos |
-|---|--:|
-| `divergencia-nao-comparada` | 14 |
-| `conclusao-alem-da-amostra` | 2 |
-| `passivo-cientifico` | 1 |
-
-## Vazão — o fluxo está andando?
-
-> Reconstruída da cadeia de eventos: cada transição carrega `at`, então o tempo em cada
-> estado é a diferença entre transições consecutivas. Espera acumulada mede **gargalo**;
-> parada agora mede **o que está preso**. São perguntas diferentes.
-
-- concluídas: **33**, mediana de **25.5h** e **5** transições da criação ao fim
-- gargalo: **`criada`** com 785h somadas em 41 passagens
-- viva parada há mais tempo: **T-035** em `criada` há 0.9h
-
-| estado | espera acumulada | passagens | média |
-|---|--:|--:|--:|
-| `criada` | 785h | 41 | 19.1h |
-| `resultado_entregue` | 33.5h | 14 | 2.4h |
-| `bloqueada` | 14.5h | 20 | 0.7h |
-| `montando_contexto` | 9.3h | 35 | 0.3h |
-| `contexto_pronto` | 2.7h | 15 | 0.2h |
-| `em_conformidade` | 2.6h | 5 | 0.5h |
-| `reivindicada` | 2.3h | 14 | 0.2h |
-| `contexto_pendente` | 1h | 35 | 0h |
-| `em_revisao` | 0.9h | 14 | 0.1h |
-| `executando` | 0.4h | 14 | 0h |
-
-## Achados
-
-### alta — dono: quem formula a tarefa
-
-1 de 1 falhas nao chegaram a testar o que prometiam. Isso e defeito de formulacao, nao de execucao, e cada uma consumiu um ciclo de montagem, execucao e revisao antes de aparecer.
-
-### alta — dono: quem consegue produzir o artefato
-
-4 entidade(s) com parecer bloqueante aberto: T-033, C-020, C-043, C-097. Trabalho a jusante segue se apoiando no que esta contestado.
-
-### media — dono: diretor
-
-16 de 18 labs sem objeto declarado. Lab sem objeto nao admite tarefa com escopo conferivel, e o diretor e quem formula na primeira passagem.
-
-## research/projecoes/retrospectiva-2026-08-15.md
-
----
-id: RETRO-2026-08-15
-tipo_documento: avaliacao.retrospectiva
-estado_documental: final
-autoria: Guilherme Farias Lima
-criado_em: 2026-08-15
-atualizado_em: 2026-08-15
----
-
-# Retrospectiva do fluxo — 2026-08-15
-
-> GERADO por `research/ferramentas/retrospectiva.js`. Mede o fluxo e, na seção
-> `## Pulso da pesquisa`, o fim que o fluxo serve.
-
-## Pulso da pesquisa
-
-> Par da retrospectiva (`research/governanca/protocolos/pulso-da-pesquisa.md`): mede a
-> **pesquisa**, não o fluxo. Resultado negativo conta como progresso; o que se acusa aqui
-> é hipótese **não testada**, nunca hipótese que caiu.
-
-- período: de **2026-08-14** (pulso anterior) até **2026-08-15**
-- **hipóteses testadas: 0** — fonte: eventos das tarefas de classe `pesquisa` terminais que responderam à própria pergunta (`falhou` só conta pelo critério de morte; parecer bloqueante aberto não conta)
-- contestadas, fora da conta: T-033 (`concluida`, bloqueante aberto) — resposta em disputa não é resposta
-- tarefas terminais no período, por classe: `migracao` 15, `pesquisa` 1 — fonte: campo `classe` de `tarefa.md`
-- movimentos de fase/estado epistemológico: **3** lote(s) no período + **7** com data ilegível no log, contados à parte por não terem período — fonte: `research/migracao/propriedade.log.md`
-- labs com atividade registrada: **0** de 18 — fonte: última entrada datada de cada `lab.log.md`
-- oportunidades de pesquisa: abertas **3** (idade mediana 1 dia(s)), aceitas/em tarefa 0 — fonte: front matter em `research/oportunidades/`
-
-<!-- pulso hipoteses_testadas=0 periodo=2026-08-14..2026-08-15 -->
-
-## Tarefas
-
-- total: **41**
-- `cancelada`: 19
-- `concluida`: 17
-- `contexto_pronto`: 1
-- `em_revisao`: 3
-- `falhou`: 1
-
-## Falhas — e a distinção que importa
-
-| | |
-|---|--:|
-| falhas totais | 1 |
-| **morreram pelo próprio critério** (resultado) | **0** |
-| morreram sem chegar a testar (formulação) | 1 |
-| não absorvidas pelo lab | 0 |
-
-## Labs e fila
-
-- labs: 18, abertos 13, sem objeto **2**
-- oportunidades: 84, abertas 36, marcadas para lab 0
-- pareceres bloqueantes: **5**
-- transições históricas (válidas quando ocorreram, fora do `NEXT` atual): 8
-
-## Defeitos vivos, por classe
-
-> Agrega **causa**, não contagem. Nasceu de uma revisão adversarial que mediu os achados
-> de uma sessão e mostrou que não eram N problemas — eram poucas formas repetidas.
-> Defeito encerrado antes de o campo existir aparece como `nao_classificada`, e não como
-> coberto: classificá-lo hoje seria atribuir causa que ninguém observou.
-
-| classe | vivos |
-|---|--:|
-| `divergencia-nao-comparada` | 20 |
-| `conclusao-alem-da-amostra` | 4 |
-| `residuo-de-conserto` | 4 |
-| `passivo-cientifico` | 2 |
-| `regressao` | 1 |
-
-## Vazão — o fluxo está andando?
-
-> Reconstruída da cadeia de eventos: cada transição carrega `at`, então o tempo em cada
-> estado é a diferença entre transições consecutivas. Espera acumulada mede **gargalo**;
-> parada agora mede **o que está preso**. São perguntas diferentes.
-
-- concluídas: **37**, mediana de **24.3h** e **5** transições da criação ao fim
-- gargalo: **`criada`** com 808h somadas em 41 passagens
-- viva parada há mais tempo: **T-034** em `em_revisao` há 12.4h
-
-| estado | espera acumulada | passagens | média |
-|---|--:|--:|--:|
-| `criada` | 808h | 41 | 19.7h |
-| `contexto_pronto` | 54.8h | 22 | 2.5h |
-| `resultado_entregue` | 38.4h | 21 | 1.8h |
-| `em_revisao` | 19.6h | 21 | 0.9h |
-| `bloqueada` | 14.5h | 20 | 0.7h |
-| `montando_contexto` | 12.5h | 42 | 0.3h |
-| `em_conformidade` | 5.8h | 9 | 0.6h |
-| `reivindicada` | 2.7h | 21 | 0.1h |
-| `contexto_pendente` | 1.2h | 42 | 0h |
-| `executando` | 1.2h | 21 | 0.1h |
-
-## Achados
-
-### alta — dono: quem formula a tarefa
-
-1 de 1 falhas nao chegaram a testar o que prometiam. Isso e defeito de formulacao, nao de execucao, e cada uma consumiu um ciclo de montagem, execucao e revisao antes de aparecer.
-
-### alta — dono: quem consegue produzir o artefato
-
-5 entidade(s) com parecer bloqueante aberto: T-033, C-020, C-043, C-097, T-038. Trabalho a jusante segue se apoiando no que esta contestado.
-
-## research/projecoes/retrospectiva-2026-08-16.md
-
----
-id: RETRO-2026-08-16
-tipo_documento: avaliacao.retrospectiva
-estado_documental: final
-autoria: Guilherme Farias Lima
-criado_em: 2026-08-16
-atualizado_em: 2026-08-16
----
-
-# Retrospectiva do fluxo — 2026-08-16
-
-> GERADO por `research/ferramentas/retrospectiva.js`. Mede o fluxo e, na seção
-> `## Pulso da pesquisa`, o fim que o fluxo serve.
-
-## Pulso da pesquisa
-
-> Par da retrospectiva (`research/governanca/protocolos/pulso-da-pesquisa.md`): mede a
-> **pesquisa**, não o fluxo. Resultado negativo conta como progresso; o que se acusa aqui
-> é hipótese **não testada**, nunca hipótese que caiu.
-
-- período: de **2026-08-15** (pulso anterior) até **2026-08-16**
-- **hipóteses testadas: 0** — fonte: eventos das tarefas de classe `pesquisa` terminais que responderam à própria pergunta (`falhou` só conta pelo critério de morte; parecer bloqueante aberto não conta)
-- tarefas terminais no período, por classe: `migracao` 6 — fonte: campo `classe` de `tarefa.md`
-- movimentos de fase/estado epistemológico: **2** lote(s) no período + **9** com data ilegível no log, contados à parte por não terem período — fonte: `research/migracao/propriedade.log.md`
-- labs com atividade registrada: **0** de 18 — fonte: última entrada datada de cada `lab.log.md`
-- oportunidades de pesquisa: abertas **8** (idade mediana 2 dia(s)), aceitas/em tarefa 1 — fonte: front matter em `research/oportunidades/`
-
-<!-- pulso hipoteses_testadas=0 periodo=2026-08-15..2026-08-16 -->
-
-## Tarefas
-
-- total: **52**
-- `bloqueada`: 1
-- `cancelada`: 20
-- `concluida`: 18
-- `contexto_pronto`: 3
-- `criada`: 7
-- `em_conformidade`: 1
-- `falhou`: 1
-- `reivindicada`: 1
-
-## Falhas — e a distinção que importa
-
-| | |
-|---|--:|
-| falhas totais | 1 |
-| **morreram pelo próprio critério** (resultado) | **0** |
-| morreram sem chegar a testar (formulação) | 1 |
-| não absorvidas pelo lab | 0 |
-
-## Labs e fila
-
-- labs: 18, abertos 13, sem objeto **2**
-- oportunidades: 113, abertas 35, marcadas para lab 2
-- pareceres bloqueantes: **5**
-- transições históricas (válidas quando ocorreram, fora do `NEXT` atual): 8
-
-## Defeitos vivos, por classe
-
-> Agrega **causa**, não contagem. Nasceu de uma revisão adversarial que mediu os achados
-> de uma sessão e mostrou que não eram N problemas — eram poucas formas repetidas.
-> Defeito encerrado antes de o campo existir aparece como `nao_classificada`, e não como
-> coberto: classificá-lo hoje seria atribuir causa que ninguém observou.
-
-| classe | vivos |
-|---|--:|
-| `divergencia-nao-comparada` | 20 |
-| `conclusao-alem-da-amostra` | 5 |
-| `residuo-de-conserto` | 5 |
-| `passivo-cientifico` | 2 |
-| `regressao` | 1 |
-
-## Vazão — o fluxo está andando?
-
-> Reconstruída da cadeia de eventos: cada transição carrega `at`, então o tempo em cada
-> estado é a diferença entre transições consecutivas. Espera acumulada mede **gargalo**;
-> parada agora mede **o que está preso**. São perguntas diferentes.
-
-- concluídas: **39**, mediana de **23h** e **9** transições da criação ao fim
-- gargalo: **`criada`** com 975h somadas em 52 passagens
-- viva parada há mais tempo: **T-045** em `criada` há 21.3h
-
-| estado | espera acumulada | passagens | média |
-|---|--:|--:|--:|
-| `criada` | 975h | 52 | 18.7h |
-| `contexto_pronto` | 95.5h | 26 | 3.7h |
-| `em_revisao` | 56.2h | 23 | 2.4h |
-| `resultado_entregue` | 50.1h | 23 | 2.2h |
-| `bloqueada` | 14.9h | 21 | 0.7h |
-| `montando_contexto` | 12.8h | 46 | 0.3h |
-| `em_conformidade` | 6.6h | 12 | 0.6h |
-| `reivindicada` | 2.8h | 23 | 0.1h |
-| `contexto_pendente` | 1.9h | 46 | 0h |
-| `executando` | 1.4h | 22 | 0.1h |
-
-## Achados
-
-### alta — dono: quem formula a tarefa
-
-1 de 1 falhas nao chegaram a testar o que prometiam. Isso e defeito de formulacao, nao de execucao, e cada uma consumiu um ciclo de montagem, execucao e revisao antes de aparecer.
-
-### alta — dono: quem consegue produzir o artefato
-
-5 entidade(s) com parecer bloqueante aberto: T-033, C-020, C-043, C-097, T-038. Trabalho a jusante segue se apoiando no que esta contestado.
-
-### baixa — dono: curador
-
-2 oportunidade(s) marcada(s) para virar lab e ainda sem lab.
-
-### alta — dono: planejador
-
-Dois pulsos consecutivos com ZERO hipotese testada (ate 2026-08-16). A regra do vazio esta EM VIGOR: oportunidade de pesquisa com artefato pronto passa a frente de defeito de rastreabilidade na ordem de escolha, ate um pulso registrar ao menos uma hipotese testada (planejador.md secao 4). O rito esta andando e a ciencia nao.
-
-## research/projecoes/retrospectiva-2026-08-18.md
-
----
-id: RETRO-2026-08-18
-tipo_documento: avaliacao.retrospectiva
-estado_documental: final
-autoria: Guilherme Farias Lima
-criado_em: 2026-08-18
-atualizado_em: 2026-08-18
----
-
-# Retrospectiva do fluxo — 2026-08-18
-
-> GERADO por `research/ferramentas/retrospectiva.js`. Mede o fluxo e, na seção
-> `## Pulso da pesquisa`, o fim que o fluxo serve.
-
-## Pulso da pesquisa
-
-> Par da retrospectiva (`research/governanca/protocolos/pulso-da-pesquisa.md`): mede a
-> **pesquisa**, não o fluxo. Resultado negativo conta como progresso; o que se acusa aqui
-> é hipótese **não testada**, nunca hipótese que caiu.
-
-- período: de **2026-08-16** (pulso anterior) até **2026-08-18**
-- **hipóteses testadas: 6** — T-034 (`concluida`), T-042 (`concluida`), T-043 (`concluida`), T-044 (`concluida`), T-054 (`concluida`), T-060 (`concluida`) — fonte: eventos das tarefas de classe `pesquisa` terminais que responderam à própria pergunta (`falhou` só conta pelo critério de morte; parecer bloqueante aberto não conta)
-- tarefas terminais no período, por classe: `pesquisa` 6, `migracao` 1 — fonte: campo `classe` de `tarefa.md`
-- movimentos de fase/estado epistemológico: **2** lote(s) no período + **9** com data ilegível no log, contados à parte por não terem período — fonte: `research/migracao/propriedade.log.md`
-- labs com atividade registrada: **0** de 18 — fonte: última entrada datada de cada `lab.log.md`
-- oportunidades de pesquisa: abertas **11** (idade mediana 4 dia(s)), aceitas/em tarefa 1 — fonte: front matter em `research/oportunidades/`
-
-<!-- pulso hipoteses_testadas=6 periodo=2026-08-16..2026-08-18 -->
-
-## Tarefas
-
-- total: **64**
-- `bloqueada`: 8
-- `cancelada`: 20
-- `concluida`: 25
-- `contexto_pendente`: 6
-- `criada`: 3
-- `em_revisao`: 1
-- `falhou`: 1
-
-## Falhas — e a distinção que importa
-
-| | |
-|---|--:|
-| falhas totais | 1 |
-| **morreram pelo próprio critério** (resultado) | **0** |
-| morreram sem chegar a testar (formulação) | 1 |
-| não absorvidas pelo lab | 0 |
-
-## Labs e fila
-
-- labs: 18, abertos 13, sem objeto **2**
-- oportunidades: 168, abertas 86, marcadas para lab 3
-- pareceres bloqueantes: **5**
-- transições históricas (válidas quando ocorreram, fora do `NEXT` atual): 8
-
-## Defeitos vivos, por classe
-
-> Agrega **causa**, não contagem. Nasceu de uma revisão adversarial que mediu os achados
-> de uma sessão e mostrou que não eram N problemas — eram poucas formas repetidas.
-> Defeito encerrado antes de o campo existir aparece como `nao_classificada`, e não como
-> coberto: classificá-lo hoje seria atribuir causa que ninguém observou.
-
-| classe | vivos |
-|---|--:|
-| `divergencia-nao-comparada` | 44 |
-| `residuo-de-conserto` | 13 |
-| `passivo-cientifico` | 11 |
-| `conclusao-alem-da-amostra` | 10 |
-| `regressao` | 2 |
-
-## Vazão — o fluxo está andando?
-
-> Reconstruída da cadeia de eventos: cada transição carrega `at`, então o tempo em cada
-> estado é a diferença entre transições consecutivas. Espera acumulada mede **gargalo**;
-> parada agora mede **o que está preso**. São perguntas diferentes.
-
-- concluídas: **46**, mediana de **25.5h** e **9** transições da criação ao fim
-- gargalo: **`criada`** com 1339.6h somadas em 64 passagens
-- viva parada há mais tempo: **T-040** em `bloqueada` há 49.7h
-
-| estado | espera acumulada | passagens | média |
-|---|--:|--:|--:|
-| `criada` | 1339.6h | 64 | 20.9h |
-| `bloqueada` | 232h | 28 | 8.3h |
-| `contexto_pronto` | 122.2h | 32 | 3.8h |
-| `contexto_pendente` | 97.4h | 62 | 1.6h |
-| `resultado_entregue` | 62.9h | 38 | 1.7h |
-| `em_revisao` | 59.9h | 37 | 1.6h |
-| `em_conformidade` | 34.4h | 23 | 1.5h |
-| `montando_contexto` | 31.8h | 56 | 0.6h |
-| `reivindicada` | 6.3h | 32 | 0.2h |
-| `executando` | 2h | 32 | 0.1h |
-
-## Achados
-
-### alta — dono: quem formula a tarefa
-
-1 de 1 falhas nao chegaram a testar o que prometiam. Isso e defeito de formulacao, nao de execucao, e cada uma consumiu um ciclo de montagem, execucao e revisao antes de aparecer.
-
-### alta — dono: quem consegue produzir o artefato
-
-5 entidade(s) com parecer bloqueante aberto: T-033, C-020, C-043, C-097, T-038. Trabalho a jusante segue se apoiando no que esta contestado.
-
-### baixa — dono: curador
-
-3 oportunidade(s) marcada(s) para virar lab e ainda sem lab.
-
-## research/projecoes/retrospectiva-2026-08-19.md
-
----
-id: RETRO-2026-08-19
-tipo_documento: avaliacao.retrospectiva
-estado_documental: final
-autoria: Guilherme Farias Lima
-criado_em: 2026-08-19
-atualizado_em: 2026-08-19
----
-
-# Retrospectiva do fluxo — 2026-08-19
-
-> GERADO por `research/ferramentas/retrospectiva.js`. Mede o fluxo e, na seção
-> `## Pulso da pesquisa`, o fim que o fluxo serve.
-
-## Pulso da pesquisa
-
-> Par da retrospectiva (`research/governanca/protocolos/pulso-da-pesquisa.md`): mede a
-> **pesquisa**, não o fluxo. Resultado negativo conta como progresso; o que se acusa aqui
-> é hipótese **não testada**, nunca hipótese que caiu.
-
-- período: de **2026-08-18** (pulso anterior) até **2026-08-19**
-- **hipóteses testadas: 4** — T-054 (`concluida`), T-060 (`concluida`), T-063 (`concluida`), T-065 (`concluida`) — fonte: eventos das tarefas de classe `pesquisa` terminais que responderam à própria pergunta (`falhou` só conta pelo critério de morte; parecer bloqueante aberto não conta)
-- tarefas terminais no período, por classe: `pesquisa` 4, `migracao` 1 — fonte: campo `classe` de `tarefa.md`
-- movimentos de fase/estado epistemológico: **2** lote(s) no período + **9** com data ilegível no log, contados à parte por não terem período — fonte: `research/migracao/propriedade.log.md`
-- labs com atividade registrada: **0** de 18 — fonte: última entrada datada de cada `lab.log.md`
-- oportunidades de pesquisa: abertas **12** (idade mediana 4 dia(s)), aceitas/em tarefa 1 — fonte: front matter em `research/oportunidades/`
-
-<!-- pulso hipoteses_testadas=4 periodo=2026-08-18..2026-08-19 -->
-
-## Tarefas
-
-- total: **68**
-- `bloqueada`: 8
-- `cancelada`: 20
-- `concluida`: 27
-- `contexto_pendente`: 10
-- `contexto_pronto`: 1
-- `em_conformidade`: 1
-- `falhou`: 1
-
-## Falhas — e a distinção que importa
-
-| | |
-|---|--:|
-| falhas totais | 1 |
-| **morreram pelo próprio critério** (resultado) | **0** |
-| morreram sem chegar a testar (formulação) | 1 |
-| não absorvidas pelo lab | 0 |
-
-## Labs e fila
-
-- labs: 18, abertos 13, sem objeto **2**
-- oportunidades: 195, abertas 112, marcadas para lab 3
-- pareceres bloqueantes: **7**
-- transições históricas (válidas quando ocorreram, fora do `NEXT` atual): 8
-
-## Defeitos vivos, por classe
-
-> Agrega **causa**, não contagem. Nasceu de uma revisão adversarial que mediu os achados
-> de uma sessão e mostrou que não eram N problemas — eram poucas formas repetidas.
-> Defeito encerrado antes de o campo existir aparece como `nao_classificada`, e não como
-> coberto: classificá-lo hoje seria atribuir causa que ninguém observou.
-
-| classe | vivos |
-|---|--:|
-| `divergencia-nao-comparada` | 59 |
-| `residuo-de-conserto` | 17 |
-| `conclusao-alem-da-amostra` | 12 |
-| `passivo-cientifico` | 12 |
-| `regressao` | 2 |
-
-## Vazão — o fluxo está andando?
-
-> Reconstruída da cadeia de eventos: cada transição carrega `at`, então o tempo em cada
-> estado é a diferença entre transições consecutivas. Espera acumulada mede **gargalo**;
-> parada agora mede **o que está preso**. São perguntas diferentes.
-
-- concluídas: **48**, mediana de **24.9h** e **9** transições da criação ao fim
-- gargalo: **`criada`** com 1353.2h somadas em 68 passagens
-- viva parada há mais tempo: **T-040** em `bloqueada` há 62.5h
-
-| estado | espera acumulada | passagens | média |
-|---|--:|--:|--:|
-| `criada` | 1353.2h | 68 | 19.9h |
-| `bloqueada` | 314.6h | 31 | 10.1h |
-| `contexto_pendente` | 222.4h | 72 | 3.1h |
-| `contexto_pronto` | 125.3h | 38 | 3.3h |
-| `resultado_entregue` | 66.6h | 43 | 1.5h |
-| `em_revisao` | 61.4h | 42 | 1.5h |
-| `em_conformidade` | 36.5h | 26 | 1.4h |
-| `montando_contexto` | 32.8h | 62 | 0.5h |
-| `reivindicada` | 12h | 37 | 0.3h |
-| `executando` | 2h | 37 | 0.1h |
-
-## Achados
-
-### alta — dono: quem formula a tarefa
-
-1 de 1 falhas nao chegaram a testar o que prometiam. Isso e defeito de formulacao, nao de execucao, e cada uma consumiu um ciclo de montagem, execucao e revisao antes de aparecer.
-
-### alta — dono: quem consegue produzir o artefato
-
-7 entidade(s) com parecer bloqueante aberto: T-033, C-020, C-043, C-097, T-038, T-055, T-067. Trabalho a jusante segue se apoiando no que esta contestado.
-
-### baixa — dono: curador
-
-3 oportunidade(s) marcada(s) para virar lab e ainda sem lab.
 
 ## research/governanca/papeis/agente-cientifico.md
 

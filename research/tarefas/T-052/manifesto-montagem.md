@@ -19,7 +19,7 @@ outbox_opcional: [propostas.md]
 
 Reescopo do diretor em 2026-08-25 sobre `OP-334`, preservando a escolha barata do dono registrada no evento 000013. Nao compile, nao execute e nao recalcule: o parecer diz que a medicao esta correta e pede somente uma edicao de rotulo em duas pecas. Use a forma ja validada na secao 4.2: `os 95 primos, 13 <= p <= 1201`, com `n=47` e `n=48` se o contexto da frase pedir. Nao alterar os valores, a retratacao, a contestacao, as propostas, o rigor ou qualquer superficie canonica. Nao escrever em `legacy/`. Criterio de aceitacao: mostrar o antes e o depois das duas ocorrencias e declarar que nenhuma medicao foi refeita.
 
-Use somente o bundle. Nao leia o repositorio nem escreva fora da outbox. Se faltar contexto, registre a lacuna sem pesquisar por conta propria.
+Use somente o bundle para fontes. A unica excecao de leitura e o proprio alvo vivo `outbox/resultado.md`, que deve ser preservado e editado no lugar; seu digest antes da montagem foi `c6d40d123182969fde0158f7d9669332ec02af445fbf742a60619b9b5da65c4f`. Nao leia o restante do repositorio nem escreva fora da outbox. Se faltar contexto, registre a lacuna sem pesquisar por conta propria.
 
 ## Arquivos
 
@@ -28,6 +28,8 @@ Use somente o bundle. Nao leia o repositorio nem escreva fora da outbox. Se falt
 | SRC-BRAIN-REGISTRY | legacy/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | fonte cientifica autoritativa |
 | SRC-BRAIN-STATE | legacy/brain/.research/STATE.md | 1abcb23d25b020939d75ddcf6ea497a8451f168bea10069d5873b6b5168127ab | fonte cientifica autoritativa |
 | SRC-BRAIN-RETRACTIONS | legacy/brain/.research/RETRACTIONS.md | 662e222bdca8dd60c6e7493c003e7a18c0b2a4b24e7710212c0568f8ecda902d | fonte cientifica autoritativa |
+| RC-T-052-r2 | research/revisoes/RC-T-052-o-texto-proposto-para-a-celula-de-c-081-declara-a-amostra-de.md | f2c1c13d84df90436f85787ad623146c97d58f563a136a7f575033987d7ccb85 | parecer bloqueante que especifica as duas edicoes de rotulo |
+| OP-334 | research/oportunidades/OP-334-o-texto-que-substitui-a-celula-de-c-081-declara-amostra-de-1.md | d61f924aee1b4447a1306cefc7192c8471d0f18c971e604bc21753fd3594f7ef | achado roteado que preserva a medicao do bloqueante |
 | research.manifesto | research/MANIFESTO.md | bd653976788a6836a9930af55b3a951609d752e89f1e9ecb7dca0391d1c6b653 | perfil normativo e papel |
 | research.taxonomia.documentos.v1 | research/taxonomia/documentos.md | 159494c95a1e0de09d5c7c468a56f044f43bead4f0f3f6bff76cde63f8c451ee | perfil normativo e papel |
 | research.taxonomia.enunciados.v1 | research/taxonomia/enunciados.md | eb92e1a59d4ee065a4e08f24e63271ca8ce96f67a45a2b1a7d3d295a8cd3210c | perfil normativo e papel |

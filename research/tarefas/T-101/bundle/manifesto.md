@@ -1,11 +1,11 @@
 ---
-id: bundle:e15fae39-0b1f-4d60-abd8-a1410c628e8a
+id: bundle:41c2bf81-92d8-4cea-9aca-ea24f5936446
 tipo_documento: operacao.manifesto_contexto
 estado_documental: final
 autoria: Guilherme Farias Lima
 gerado_por: montador-contexto
-bundle_id: bundle:e15fae39-0b1f-4d60-abd8-a1410c628e8a
-assembled_at: 2026-08-24T18:11:37.559Z
+bundle_id: bundle:41c2bf81-92d8-4cea-9aca-ea24f5936446
+assembled_at: 2026-08-25T04:18:24.851Z
 tarefa_id: T-101
 papel: agente-cientifico
 limite_bytes: 1000000
@@ -28,6 +28,3 @@ limite_bytes: 1000000
 
 - resultado.md
 - codigo/gate-tautologia-cli.js
-- tabelas/saida-regressao.txt
-- como-regenerar.md
-- propostas.md (opcional)

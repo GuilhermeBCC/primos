@@ -4,7 +4,7 @@
 // estado_documental: ativo
 // autoria: Guilherme Farias Lima
 // criado_em: 2026-08-04
-// atualizado_em: 2026-08-04
+// atualizado_em: 2026-08-25
 "use strict";
 
 const assert = require("node:assert/strict");
@@ -206,7 +206,7 @@ test("CLIs sao invocaveis e persistem somente Markdown", (t) => {
 // Leva uma tarefa ate `resultado_entregue` com bundle que passa nas portas do fluxo.
 // Extraido porque dois testes precisam do mesmo caminho, e reproduzi-lo a mao foi o que
 // fez a primeira versao deles falhar em BUNDLE_NOT_READY.
-async function entregar(root, id, titulo, ator) {
+async function entregar(root, id, titulo, ator, options = {}) {
   await createTask(root, { morte: "criterio de teste: a asercao seguinte nao se sustenta", id, title: titulo, role: "agente-cientifico", objective: "medir", instructions: "medir e entregar" });
   const dir = path.join(root, id), bundle = path.join(dir, "bundle");
   await transitionTask(root, id, "contexto_pendente");
@@ -218,8 +218,8 @@ async function entregar(root, id, titulo, ator) {
   fs.mkdirSync(path.join(bundle, "outbox"), { recursive: true });
   fs.writeFileSync(path.join(bundle, "outbox", "MANIFESTO.md"), "---\nid: b:out\ntipo_documento: operacao.manifesto_contexto\nestado_documental: ativo\nautoria: Guilherme Farias Lima\n---\n\n# Outbox\n\n- resultado.md\n");
   fs.writeFileSync(path.join(dir, "outbox", "resultado.md"), "resultado");
-  await transitionTask(root, id, "contexto_pronto", { ator: `montador-${id}` });
-  const c = await transitionTask(root, id, "reivindicada", { claimTtlMs: 600_000, ator });
+  await transitionTask(root, id, "contexto_pronto", { ator: options.montador || `montador-${id}` });
+  const c = await transitionTask(root, id, "reivindicada", { claimTtlMs: 600_000, ator: options.reivindicador || ator });
   await transitionTask(root, id, "executando", { claimToken: c.claimLease.token });
   await transitionTask(root, id, "resultado_entregue", { claimToken: c.claimLease.token, ator });
   return c.claimLease.token;
@@ -1336,6 +1336,88 @@ test("OP-081: em_revisao bloqueia com --oportunidade, e o despertar para de ofer
   } finally {
     fs.rmSync(raiz, { recursive: true, force: true });
   }
+});
+
+test("OP-378: bloqueio de pesquisa congelada nao esconde bloqueio operacional seguinte", async (t) => {
+  const raiz = temporaryRoot(t), root = path.join(raiz, "tarefas");
+  for (const [id, oportunidade] of [["T-983", "OP-378"], ["T-984", "OP-101"]]) {
+    await createTask(root, {
+      id,
+      title: id === "T-983" ? "Pesquisa nova congelada" : "Defeito operacional",
+      role: "agente-cientifico",
+      objective: "objeto de teste",
+      instructions: "instrucoes de teste",
+      morte: "falha se o despacho nao respeitar a causa do bloqueio",
+    });
+    await transitionTask(root, id, "contexto_pendente", { reason: "teste" });
+    await transitionTask(root, id, "montando_contexto", { reason: "teste" });
+    await transitionTask(root, id, "bloqueada", { reason: "causa medida no teste", ator: "montador-teste", oportunidade });
+  }
+
+  const r = await despertar({ root, ator: "diretor-teste" });
+  assert.equal(r.ordem.tarefa, "T-984");
+  assert.equal(r.ordem.papel, "diretor");
+  assert.ok(r.recusadas.some((x) => x.id === "T-983" && /OP-378/.test(x.motivo)));
+});
+
+test("OP-312: executor que tambem montou pode retomar devolvida sem afrouxar a primeira reivindicacao", async (t) => {
+  const raiz = temporaryRoot(t), root = path.join(raiz, "tarefas");
+  await entregar(root, "T-985", "Retomada depois da devolucao", "agente-a", {
+    montador: "agente-a",
+    reivindicador: "agente-b",
+  });
+  await transitionTask(root, "T-985", "em_revisao", { reason: "merito", ator: "critico" });
+  escreverParecer(raiz, "T-985", { severidade: "maior" });
+  await transitionTask(root, "T-985", "em_conformidade", { reason: "merito julgado", ator: "critico" });
+  await transitionTask(root, "T-985", "devolvida", { reason: "defeito formal", ator: "integrador" });
+
+  const volta = await transitionTask(root, "T-985", "reivindicada", {
+    reason: "executor original retoma o conserto",
+    ator: "agente-a",
+    claimTtlMs: 600_000,
+  });
+  assert.equal(volta.state.status, "reivindicada");
+
+  await createTask(root, { id: "T-986", title: "Separacao inicial", role: "agente-cientifico", objective: "teste", instructions: "teste", morte: "falha se a separacao inicial cair" });
+  await transitionTask(root, "T-986", "contexto_pendente", { reason: "teste" });
+  await transitionTask(root, "T-986", "montando_contexto", { reason: "teste" });
+  const dir = path.join(root, "T-986"), bundle = path.join(dir, "bundle");
+  const contexto = "---\nid: b:ctx-986\ntipo_documento: operacao.manifesto_contexto\nestado_documental: final\nautoria: Guilherme Farias Lima\n---\n";
+  fs.writeFileSync(path.join(bundle, "contexto.md"), contexto);
+  fs.writeFileSync(path.join(bundle, "manifesto.md"), "---\nid: b:man-986\ntipo_documento: operacao.manifesto_contexto\nestado_documental: final\nautoria: Guilherme Farias Lima\ntarefa_id: T-986\n---\n");
+  fs.writeFileSync(path.join(bundle, "prova-contexto.md"), `---\nid: b:prova-986\ntipo_documento: avaliacao.auditoria\nestado_documental: final\nautoria: Guilherme Farias Lima\ntarefa_sha256: ${sha256(fs.readFileSync(path.join(dir, "tarefa.md")))}\ncontexto_sha256: ${sha256(Buffer.from(contexto))}\n---\n`);
+  fs.mkdirSync(path.join(bundle, "outbox"), { recursive: true });
+  fs.writeFileSync(path.join(bundle, "outbox", "MANIFESTO.md"), "---\nid: b:out-986\ntipo_documento: operacao.manifesto_contexto\nestado_documental: ativo\nautoria: Guilherme Farias Lima\n---\n\n# Outbox\n\n- resultado.md\n");
+  await transitionTask(root, "T-986", "contexto_pronto", { ator: "agente-a" });
+  await assert.rejects(
+    transitionTask(root, "T-986", "reivindicada", { ator: "agente-a", claimTtlMs: 600_000 }),
+    (e) => e.code === "SEPARACAO_VIOLADA",
+  );
+});
+
+test("diretor nao recebe o bloqueio vigente que ele proprio produziu", async (t) => {
+  const raiz = temporaryRoot(t), root = path.join(raiz, "tarefas");
+  for (const [id, ator] of [["T-987", "ator-a"], ["T-988", "ator-b"]]) {
+    await createTask(root, { id, title: `Bloqueio ${id}`, role: "agente-cientifico", objective: "teste", instructions: "teste", morte: "falha se o conflito de papel for servido" });
+    await transitionTask(root, id, "contexto_pendente", { reason: "teste" });
+    await transitionTask(root, id, "montando_contexto", { reason: "teste" });
+    await transitionTask(root, id, "bloqueada", { reason: "bloqueio de teste", ator, oportunidade: "OP-101" });
+  }
+  const r = await despertar({ root, ator: "ator-a" });
+  assert.equal(r.ordem.tarefa, "T-988");
+  assert.ok(r.recusadas.some((x) => x.id === "T-987" && /proprio reescopo/.test(x.motivo)));
+});
+
+test("OP-378 aberta ativa a restricao de despacho de pesquisa", (t) => {
+  const raiz = temporaryRoot(t), tarefas = path.join(raiz, "research", "tarefas"), oportunidades = path.join(raiz, "research", "oportunidades");
+  fs.mkdirSync(tarefas, { recursive: true });
+  fs.mkdirSync(oportunidades, { recursive: true });
+  const arquivo = path.join(oportunidades, "OP-378-congelamento.md");
+  fs.writeFileSync(arquivo, "---\nid: OP-378\nestado: aberta\n---\n");
+  const { congelamentoPesquisaAtivo } = require("../ferramentas/despertar.js");
+  assert.equal(congelamentoPesquisaAtivo(tarefas), true);
+  fs.writeFileSync(arquivo, "---\nid: OP-378\nestado: encerrada\n---\n");
+  assert.equal(congelamentoPesquisaAtivo(tarefas), false);
 });
 
 // OP-099 (medido em 2026-08-15, T-038): o ramo do muro em `selecionar()` fazia `return` em vez

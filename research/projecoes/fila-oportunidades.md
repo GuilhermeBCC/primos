@@ -12,7 +12,7 @@ atualizado_em: 2026-08-24
 **Gerado por** `node research/ferramentas/oportunidades.js fila`. Não editar à mão:
 divergência entre esta projeção e os documentos é defeito da projeção.
 
-Total: 360.
+Total: 370.
 
 ## Aguardando triagem do planejador
 
@@ -244,6 +244,15 @@ Total: 360.
 | OP-358 | `defeito` | aberta | T-103 (agente-3, revisor-critico, despertar de 2026-08-24T19:46Z) | 2026-08-24 | [[research/oportunidades/OP-358-degrau-de-veredito-nao-reserva-nada-e-dois-criticos-trabalha]] |
 | OP-359 | `registro` | aberta | replicacao cega por harness externo (descobrir-algo-novo, claim_cspec_gauss.py e claim_cspec_dedekind.py), 2026-08-21 | 2026-08-24 | [[research/oportunidades/OP-359-a-constante-do-c-072-esta-errada-na-sexta-casa-0-726241-cont]] |
 | OP-361 | `defeito` | aberta | T-071 | 2026-08-24 | [[research/oportunidades/OP-361-conserto-fora-do-fluxo-consumiu-o-residuo-de-t-071-e-nada-re]] |
+| OP-362 | `defeito` | aberta | T-071 | 2026-08-24 | [[research/oportunidades/OP-362-briefing-do-executor-manda-fechar-por-por-criterio-de-morte-]] |
+| OP-363 | `defeito` | aberta | T-071 | 2026-08-24 | [[research/oportunidades/OP-363-raizlegada-cai-em-raizes-0-quando-nenhuma-raiz-existe-e-a-as]] |
+| OP-364 | `defeito` | aberta | T-096 | 2026-08-24 | [[research/oportunidades/OP-364-o-ponto-de-10-6-do-criterio-de-morte-de-t-096-e-t-098-nao-po]] |
+| OP-365 | `pesquisa` | aberta | RC-T-096 | 2026-08-24 | [[research/oportunidades/OP-365-o-contraste-ambas-baseline-e-comparado-entre-configuracoes-c]] |
+| OP-366 | `defeito` | aberta | T-072 / RES-T-072 secao 9.1, conferido em parecer de agente-3 | 2026-08-24 | [[research/oportunidades/OP-366-vazao-gargalo-trocou-de-criada-para-contexto-pendente-em-22-]] |
+| OP-367 | `registro` | aberta | T-072 / RES-T-072 secao 9.4, conferido em parecer de agente-3 | 2026-08-24 | [[research/oportunidades/OP-367-bundle-de-t-072-montado-em-24-ago-congela-projecoes-de-12-a-]] |
+| OP-369 | `defeito` | aberta | T-104 (agente-1, montador-contexto) | 2026-08-24 | [[research/oportunidades/OP-369-objetivo-de-t-104-manda-ajustar-mu-linear-sobre-as-amostras-]] |
+| OP-370 | `defeito` | aberta | T-096 | 2026-08-24 | [[research/oportunidades/OP-370-a-pergunta-de-transferencia-entre-frentes-que-revisor-integr]] |
+| OP-371 | `defeito` | aberta | T-072 / RC-T-072 achado 1 (bloqueante) | 2026-08-24 | [[research/oportunidades/OP-371-o-disparo-vivo-de-gargalo-espera-recente-e-um-lote-de-destra]] |
 
 ## Aceitas
 
@@ -293,6 +302,7 @@ Total: 360.
 | OP-324 | `defeito` | recusada | T-090 (montagem, portao de precedencia de agente-3) | 2026-08-21 | [[research/oportunidades/OP-324-op-318-e-op-198-medem-o-mesmo-defeito-no-mesmo-arquivo-e-nas]] |
 | OP-328 | `defeito` | recusada | T-052, montagem rodada 2 (agente-1, montador-contexto), 2026-08-21 | 2026-08-21 | [[research/oportunidades/OP-328-a-transicao-para-contexto-pronto-invalida-o-bundle-que-ela-a]] |
 | OP-335 | `defeito` | recusada | T-052 rodada 2, medido por agente-3 em 2026-08-21 | 2026-08-21 | [[research/oportunidades/OP-335-revisao-critica-js-criar-deriva-o-id-do-alvo-entao-o-segundo]] |
+| OP-368 | `defeito` | recusada | T-072 / medido por agente-3 ao confirmar PROP-T-072 | 2026-08-24 | [[research/oportunidades/OP-368-propor-js-confirmar-aceitar-carimba-nao-selecionada-pelo-rev]] |
 
 ## Encerradas
 

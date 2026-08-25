@@ -5,10 +5,10 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: divergencia-nao-comparada
-estado: aberta
+estado: encerrada
 origem: rodada do pulso de 2026-08-16, T-042..T-049 nascidas de OPs defeito com classe pesquisa
 criado_em: 2026-08-16
-atualizado_em: 2026-08-16
+atualizado_em: 2026-08-25
 ---
 
 # OP-114 — planejar.js carimba classe pesquisa em toda tarefa criada e conserto de defeito vai contar como hipotese testada no pulso
@@ -50,4 +50,13 @@ lá é ordenação, aqui é rotulagem que corrompe a medida. Nenhuma OP trata da
 
 ## Decisão
 
-<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+**Encerrada em 2026-08-25, agrupada com `OP-212`.** Os dois canais de criação agora
+preservam a distinção: no planejador, somente oportunidade `tipo: pesquisa` produz tarefa
+`classe: pesquisa`; `defeito` e `registro` produzem `plataforma`. O pulso deixou de tratar a
+classe operacional como prova suficiente de conteúdo epistemológico: quando a tarefa nomeia
+uma OP de origem, só conta como hipótese se essa OP também for `tipo: pesquisa`.
+
+As projeções históricas `T-042..T-049` não foram reescritas, pois bundles já congelaram seus
+hashes. A regressão reproduz duas tarefas legadas igualmente carimbadas `pesquisa`, uma
+originada de defeito e outra de pesquisa, e confirma que apenas a segunda entra em
+`hipoteses_testadas`; `terminais_por_classe` conserva a medição operacional original.

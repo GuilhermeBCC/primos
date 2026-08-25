@@ -5,7 +5,7 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: divergencia-nao-comparada
-estado: aberta
+estado: encerrada
 origem: T-071
 papel_alvo: diretor
 criado_em: 2026-08-24
@@ -14,7 +14,7 @@ medido_em:
   - research/tarefas/T-071/bundle/arquivos/research/testes/operacao.test.js@979773868482
   - research/tarefas/T-071/bundle/instrucoes.md@6c84ba5a92b7
   - research/tarefas/T-071/outbox/resultado.md@0280c72ddc32
-atualizado_em: 2026-08-24
+atualizado_em: 2026-08-25
 ---
 
 # OP-362 — briefing do executor manda fechar por --por-criterio-de-morte, mas falhou so e alcancavel de em_revisao
@@ -79,4 +79,12 @@ duplicata, e parente declarado; a fusao e decisao do diretor.
 
 ## Decisão
 
-<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+**Encerrada em 2026-08-25; tratada junto da família de `OP-354`.** A aresta não foi aberta
+ao executor: resultado negativo continua sujeito a revisão. Todo briefing novo agora diz
+explicitamente que, ao disparar o critério de morte, o executor entrega o resultado em
+`resultado_entregue` e o revisor-crítico pratica `falhou --por-criterio-de-morte`.
+
+A segunda divergência também foi removida: o parser da CLI aceita bandeiras booleanas sem o
+valor artificial `true`, preservando flags que recebem valor. A regressão confere a forma
+documentada e a regra incorporada ao gerador de briefing. Bundles históricos permanecem
+congelados.

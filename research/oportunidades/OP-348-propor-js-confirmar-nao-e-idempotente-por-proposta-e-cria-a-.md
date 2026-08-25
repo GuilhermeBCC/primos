@@ -5,14 +5,14 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: residuo-de-conserto
-estado: aberta
+estado: encerrada
 origem: T-096 (montagem por agente-1)
 papel_alvo: revisor-critico
 criado_em: 2026-08-21
 medido_em:
   - research/ferramentas/propor.js@abdb4b3dcb6e
   - research/tarefas/T-094/outbox/propostas.md@e88d968428d1
-atualizado_em: 2026-08-21
+atualizado_em: 2026-08-25
 ---
 
 # OP-348 — propor.js confirmar nao e idempotente por proposta e cria a tarefa de novo: as propostas de T-094 foram confirmadas por agente-3 e por agente-2 com 4m28s de intervalo, e T-098 e T-099 nasceram byte a byte iguais a T-096 e T-097
@@ -139,4 +139,12 @@ duplicacao **de codigo**, nao de tarefa.
 
 ## Decisão
 
-<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+**Encerrada em 2026-08-25.** `confirmar` agora mantém uma lease por tarefa cobrindo leitura,
+criação das filhas e gravação de `decidido_por`. Dentro da seção crítica, uma decisão já
+registrada é recusada antes de qualquer nova criação. A lease fecha também a corrida em que
+dois revisores liam simultaneamente o arquivo ainda sem marca.
+
+A regressão confirma uma vez, tenta novamente com outro revisor e verifica que permanece uma
+única filha. O passivo histórico já estava absorvido: lendo `tarefa.md` por comando nesta
+rodada, `T-096` e `T-097` estão `concluida`, enquanto as duplicatas `T-098` e `T-099` estão
+`cancelada`; nenhuma transição retroativa foi necessária.

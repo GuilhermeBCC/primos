@@ -22,6 +22,7 @@ const fs = require("node:fs");
 const path = require("node:path");
 const { createTask } = require("./tarefas");
 const { dataLocal, parseMarkdownFile } = require("./metadata");
+const { acquireLease, releaseLease } = require("./lease");
 
 const PROJECT_ROOT = path.resolve(__dirname, "..", "..");
 
@@ -141,7 +142,7 @@ function congelamentoPesquisaAtivo(tarefasRoot) {
 // Confirmacao. Roda no papel de revisor, e a checagem que importa esta aqui: o executor da
 // tarefa NAO pode confirmar as proprias propostas — seria dar-lhe a fila pela porta lateral,
 // que e exatamente o que este canal existe para evitar.
-async function confirmar(taskDir, options = {}) {
+async function confirmarUmaVez(taskDir, options = {}) {
   const ator = String(options.ator || "").trim();
   if (!ator) throw new Error("--ator obrigatorio: confirmar proposta e ato de revisor, e o fluxo confere quem foi.");
   const tarefaMd = path.join(path.resolve(taskDir), "tarefa.md");
@@ -149,6 +150,10 @@ async function confirmar(taskDir, options = {}) {
   const executor = options.executor;
   if (executor && executor === ator) {
     throw new Error(`${ator} executou esta tarefa e nao pode confirmar as proprias propostas.`);
+  }
+  const propostasMd = caminho(taskDir);
+  if (fs.existsSync(propostasMd) && parseMarkdownFile(propostasMd).metadata?.decidido_por) {
+    throw new Error(`propostas ja decididas por ${parseMarkdownFile(propostasMd).metadata.decidido_por}; confirmar novamente nao cria tarefas`);
   }
   const propostas = ler(taskDir);
   const aceitas = new Set(String(options.aceitar || "").split(",").map((s) => s.trim()).filter(Boolean));
@@ -210,6 +215,16 @@ async function confirmar(taskDir, options = {}) {
   }
   registrarDecisao(taskDir, ator, propostas.length, resultado);
   return resultado;
+}
+
+// A marca de decisao so e idempotencia se leitura, criacao das filhas e escrita da marca
+// forem uma secao critica unica. Sem lease, dois revisores podem ler "nao decidida" juntos e
+// criar o mesmo lote antes de qualquer um publicar `decidido_por` (OP-348).
+async function confirmar(taskDir, options = {}) {
+  const leaseDir = path.join(path.resolve(taskDir), "lease", "confirmacao-propostas");
+  const lease = await acquireLease(leaseDir, { owner: options.ator, waitMs: options.waitMs ?? 5_000 });
+  try { return await confirmarUmaVez(taskDir, options); }
+  finally { releaseLease(leaseDir, lease.token); }
 }
 
 // A decisao fica NO arquivo, e nao so no console. E o que permite a porta abaixo saber se o

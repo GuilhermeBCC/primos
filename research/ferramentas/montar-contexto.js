@@ -214,6 +214,7 @@ function linkedPaths(text) {
 // bundle: ali a secao `## Instrucoes` e copiada verbatim, e a regra nao entraria. Este e o
 // unico ponto por onde `instrucoes.md` e escrita.
 const REGRA_AFIRMACAO = "Afirmacao sobre o estado do repositorio nomeia o comando que a produziu (AGENTS.md 2.10): o script que rodou, o grep, o teste que passou. Se veio de LER e nao de RODAR, escreva como leitura ('lendo X, parece que...'). Isso vale para o que voce apresenta como fato — o que um arquivo contem, o que uma ferramenta faz, se algo existe, se um defeito reproduz —, nao para juizo nem para hipotese declarada. Afirmacao sem comando e nao-verificada e nao sustenta conclusao.";
+const REGRA_CRITERIO_MORTE = "Se o criterio de morte disparar durante a execucao, o executor NAO tenta levar a tarefa diretamente a falhou: entregue o resultado em resultado_entregue, declare que a medicao disparou e deixe o revisor-critico praticar a transicao terminal com --por-criterio-de-morte. Resultado negativo tambem passa por revisao.";
 
 const MARCA_OPCIONAL = " (opcional)";
 
@@ -505,7 +506,7 @@ function mountContext(options) {
   ].join("\n");
   const proofMd = mdFront({ id: `${bundleId}:prova-contexto`, tipo_documento: "avaliacao.auditoria", estado_documental: "final", autoria: "Guilherme Farias Lima", gerado_por: "montador-contexto", bundle_id: bundleId, tarefa_sha256: task.sha256, manifesto_propriedade_sha256: ownershipSource.sha256, contexto_sha256: sha256(contextMd) }, "Prova de contexto", proofBody);
   const roleMd = mdFront({ id: `${bundleId}:papel`, tipo_documento: "governanca.papel", estado_documental: "final", autoria: "Guilherme Farias Lima", gerado_por: "montador-contexto", bundle_id: bundleId, papel: spec.meta.papel }, "Papel", `Papel autorizado: **${spec.meta.papel}**.`);
-  const instructionsMd = mdFront({ id: `${bundleId}:instrucoes`, tipo_documento: "operacao.briefing", estado_documental: "final", autoria: "Guilherme Farias Lima", gerado_por: "montador-contexto", bundle_id: bundleId }, "Instrucoes", `${spec.instructions}\n\n${REGRA_AFIRMACAO}`);
+  const instructionsMd = mdFront({ id: `${bundleId}:instrucoes`, tipo_documento: "operacao.briefing", estado_documental: "final", autoria: "Guilherme Farias Lima", gerado_por: "montador-contexto", bundle_id: bundleId }, "Instrucoes", `${spec.instructions}\n\n${REGRA_AFIRMACAO}\n\n${REGRA_CRITERIO_MORTE}`);
   const manifestMd = mdFront({ id: bundleId, tipo_documento: "operacao.manifesto_contexto", estado_documental: "final", autoria: "Guilherme Farias Lima", gerado_por: "montador-contexto", bundle_id: bundleId, assembled_at: assembledAt, tarefa_id: taskMeta.tarefa_id, papel: spec.meta.papel, limite_bytes: maxBytes }, "Manifesto do bundle", `## Componentes\n\n- tarefa.md\n- papel.md\n- instrucoes.md\n- contexto.md\n- prova-contexto.md\n- manifesto.md\n- arquivos/\n- outbox/\n\n## Outbox permitida\n\n${marcar(spec.outbox, spec.outboxOpcional || [])}`);
   const outboxManifest = mdFront({ id: `${bundleId}:outbox`, tipo_documento: "operacao.manifesto_contexto", estado_documental: "ativo", autoria: "Guilherme Farias Lima", gerado_por: "montador-contexto", bundle_id: bundleId }, "Outbox permitida", marcar(spec.outbox, spec.outboxOpcional || []));
   const temporary = `${output}.tmp-${crypto.randomUUID()}`; fs.mkdirSync(temporary);

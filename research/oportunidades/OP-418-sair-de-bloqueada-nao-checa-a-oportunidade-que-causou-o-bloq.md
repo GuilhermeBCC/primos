@@ -5,7 +5,7 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: divergencia-nao-comparada
-estado: aberta
+estado: encerrada
 origem: T-074 (montagem, agente-1)
 papel_alvo: diretor
 criado_em: 2026-08-25
@@ -108,4 +108,11 @@ de saida que existe e nao confere nada.
 
 ## Decisão
 
-<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+Encerrada em 2026-08-25 pelo portão forte com escape explícito. Ao sair de `bloqueada` para
+`contexto_pendente`, `tarefas.js` localiza a oportunidade do último bloqueio e recusa com
+`BLOQUEIO_AINDA_ABERTO` se ela permanece aberta. O diretor pode deliberadamente reescopar por
+cima com `--superar-bloqueio true`, mas somente com ator e motivo; o evento grava também
+`superou_bloqueio: OP-NNN`. A regressão `OP-418: oportunidade aberta prende a saida de
+bloqueada salvo superacao explicita` passou pelo comando
+`node --test --test-name-pattern "OP-418" research/testes/operacao.test.js` (1 teste, 0
+falhas). `OP-100` permanece aberta porque mede a direção oposta, relativa a parecer.

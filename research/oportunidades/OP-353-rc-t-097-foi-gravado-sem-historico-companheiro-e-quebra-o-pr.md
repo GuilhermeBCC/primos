@@ -5,13 +5,13 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: residuo-de-conserto
-estado: aberta
+estado: encerrada
 origem: T-073, preflight final de saneamento-b em 2026-08-24
 papel_alvo: revisor-critico
 criado_em: 2026-08-24
 medido_em:
   - research/revisoes/RC-T-097-a-entrega-sustenta-o-cruzamento-medido-antes-da-mudanca-de-v.md@01a3981cfb62
-atualizado_em: 2026-08-24
+atualizado_em: 2026-08-25
 ---
 
 # OP-353 — RC-T-097 foi gravado sem historico companheiro e quebra o preflight
@@ -55,4 +55,11 @@ somente este documento e seu historico. Nenhuma duplicata encontrada.
 
 ## Decisão
 
-<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+**Encerrada em 2026-08-25, absorvida no conserto de `OP-380`.** A criação de parecer já
+publica o histórico no mesmo comando e desfaz o parecer se essa criação falhar. Para a janela
+inevitável entre os dois nomes no sistema de arquivos, o preflight agora relê por até 100 ms
+somente o companheiro ausente; ausência persistente continua sendo erro.
+
+A regressão inicia um segundo processo que publica o `.log.md` 30 ms depois da listagem e
+confirma que a releitura o encontra. Em seguida remove o arquivo e confirma que a espera
+limitada não mascara uma ausência real.

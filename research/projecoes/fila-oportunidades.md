@@ -12,7 +12,7 @@ atualizado_em: 2026-08-25
 **Gerado por** `node research/ferramentas/oportunidades.js fila`. Não editar à mão:
 divergência entre esta projeção e os documentos é defeito da projeção.
 
-Total: 417.
+Total: 418.
 
 A coluna **evidência** compara os digests de `medido_em` com os arquivos no disco de
 hoje: `ok` = intacta, `movida` = o que a oportunidade mediu mudou depois de ela ser
@@ -55,7 +55,6 @@ não aferível por declaração. `movida` bloqueia a triagem até alguém reler 
 | OP-110 | `defeito` | aberta | ok | T-034 (agente-2, revisor-critico, fechamento de em_revisao) | 2026-08-16 | [[research/oportunidades/OP-110-secao-1-da-entrega-de-t-034-afirma-dicotomia-diretor-ou-mate]] |
 | OP-112 | `defeito` | aberta | **movida** | T-034 (agente-2, revisor-critico, despertar de 2026-08-16T13:27Z) | 2026-08-16 | [[research/oportunidades/OP-112-duas-agendas-concorrentes-leem-o-mesmo-resultado-entregue-e-]] |
 | OP-113 | `defeito` | aberta | ok | T-044 (agente-1, montador-contexto) | 2026-08-16 | [[research/oportunidades/OP-113-fonte-legada-viva-muda-entre-plan-e-build-e-derruba-a-montag]] |
-| OP-114 | `defeito` | aberta | — | rodada do pulso de 2026-08-16, T-042..T-049 nascidas de OPs defeito com classe pesquisa | 2026-08-16 | [[research/oportunidades/OP-114-planejar-js-carimba-classe-pesquisa-em-toda-tarefa-criada-e-]] |
 | OP-115 | `pesquisa` | aberta | — | T-050 | 2026-08-16 | [[research/oportunidades/OP-115-n-all-positive-de-c4-gamma-e-zera-em-4-dos-7-primos-medidos]] |
 | OP-116 | `defeito` | aberta | — | T-050 | 2026-08-16 | [[research/oportunidades/OP-116-gate-de-s1-309-julga-grupo-presente-em-um-primo-so-como-se-f]] |
 | OP-117 | `defeito` | aberta | **movida** | T-050 | 2026-08-16 | [[research/oportunidades/OP-117-modulo-auditoria-classificacao-quadratica-c4-gamma-ausente-d]] |
@@ -221,17 +220,14 @@ não aferível por declaração. `movida` bloqueia a triagem até alguém reler 
 | OP-345 | `defeito` | aberta | — | T-094 | 2026-08-21 | [[research/oportunidades/OP-345-entrega-de-t-094-conclui-sobre-a-escala-enquanto-as-mesmas-c]] |
 | OP-346 | `defeito` | aberta | **movida** | T-095 (montagem, agente-3) | 2026-08-21 | [[research/oportunidades/OP-346-o-detector-de-tautologia-que-t-095-nomeia-mede-polinomialida]] |
 | OP-347 | `defeito` | aberta | ok | T-096 (montagem por agente-1) | 2026-08-21 | [[research/oportunidades/OP-347-o-parentese-do-criterio-de-morte-de-t-096-e-t-098-da-o-sinal]] |
-| OP-348 | `defeito` | aberta | **movida** | T-096 (montagem por agente-1) | 2026-08-21 | [[research/oportunidades/OP-348-propor-js-confirmar-nao-e-idempotente-por-proposta-e-cria-a-]] |
 | OP-349 | `defeito` | aberta | ok | T-068, proposta 1 do executor (agente-1), confirmada pelo revisor-critico agente-2 | 2026-08-21 | [[research/oportunidades/OP-349-a-banda-de-calibracao-de-tempo-do-bundle-de-t-068-870-1-s-a-]] |
 | OP-350 | `defeito` | aberta | ok | T-095 (RES-T-095 secao 7.5, confirmado por recontagem independente do critico) | 2026-08-21 | [[research/oportunidades/OP-350-o-ramo-d-do-criterio-de-morte-classifica-teorema-verdadeiro-]] |
 | OP-351 | `defeito` | aberta | ok | T-095 (RES-T-095 secao 6.4, reproduzido pelo critico) | 2026-08-21 | [[research/oportunidades/OP-351-tarefa-que-exige-ajuste-nao-declara-faixa-minima-maior-que-o]] |
-| OP-353 | `defeito` | aberta | ok | T-073, preflight final de saneamento-b em 2026-08-24 | 2026-08-24 | [[research/oportunidades/OP-353-rc-t-097-foi-gravado-sem-historico-companheiro-e-quebra-o-pr]] |
 | OP-355 | `defeito` | aberta | — | T-101 | 2026-08-24 | [[research/oportunidades/OP-355-gate-cli-usa-nome-livre-como-seletor-silencioso-de-contagem]] |
 | OP-356 | `defeito` | aberta | — | T-040, montagem de 2026-08-24: tarefa.md papel e objetivo comparados com montador-contexto.md secoes 3, 6 e 7 | 2026-08-24 | [[research/oportunidades/OP-356-reescopo-de-t-040-exige-executor-para-editar-a-outbox-mas-ta]] |
 | OP-358 | `defeito` | aberta | ok | T-103 (agente-3, revisor-critico, despertar de 2026-08-24T19:46Z) | 2026-08-24 | [[research/oportunidades/OP-358-degrau-de-veredito-nao-reserva-nada-e-dois-criticos-trabalha]] |
 | OP-359 | `registro` | aberta | — | replicacao cega por harness externo (descobrir-algo-novo, claim_cspec_gauss.py e claim_cspec_dedekind.py), 2026-08-21 | 2026-08-24 | [[research/oportunidades/OP-359-a-constante-do-c-072-esta-errada-na-sexta-casa-0-726241-cont]] |
 | OP-361 | `defeito` | aberta | **movida** | T-071 | 2026-08-24 | [[research/oportunidades/OP-361-conserto-fora-do-fluxo-consumiu-o-residuo-de-t-071-e-nada-re]] |
-| OP-362 | `defeito` | aberta | **movida** | T-071 | 2026-08-24 | [[research/oportunidades/OP-362-briefing-do-executor-manda-fechar-por-por-criterio-de-morte-]] |
 | OP-364 | `defeito` | aberta | — | T-096 | 2026-08-24 | [[research/oportunidades/OP-364-o-ponto-de-10-6-do-criterio-de-morte-de-t-096-e-t-098-nao-po]] |
 | OP-365 | `pesquisa` | aberta | ok | RC-T-096 | 2026-08-24 | [[research/oportunidades/OP-365-o-contraste-ambas-baseline-e-comparado-entre-configuracoes-c]] |
 | OP-366 | `defeito` | aberta | **movida** | T-072 / RES-T-072 secao 9.1, conferido em parecer de agente-3 | 2026-08-24 | [[research/oportunidades/OP-366-vazao-gargalo-trocou-de-criada-para-contexto-pendente-em-22-]] |
@@ -260,7 +256,7 @@ não aferível por declaração. `movida` bloqueia a triagem até alguém reler 
 | OP-415 | `defeito` | aberta | ok | T-101 (RC-T-101-r2, secao "Explicação rival") | 2026-08-25 | [[research/oportunidades/OP-415-o-veredito-do-gate-de-t-101-e-matching-length-0-basta-uma-da]] |
 | OP-416 | `defeito` | aberta | ok | T-101 (RC-T-101-r2, secao "O que não caiu") | 2026-08-25 | [[research/oportunidades/OP-416-rc-t-101-nomeia-q-25-49-121-como-os-tres-casos-de-representa]] |
 | OP-417 | `defeito` | aberta | — | investigacao do criterio de morte 2 da OP-414, 2026-08-25 | 2026-08-25 | [[research/oportunidades/OP-417-a-fase-legado-projetado-transfere-autoridade-para-research-e]] |
-| OP-418 | `defeito` | aberta | — | T-074 (montagem, agente-1) | 2026-08-25 | [[research/oportunidades/OP-418-sair-de-bloqueada-nao-checa-a-oportunidade-que-causou-o-bloq]] |
+| OP-419 | `defeito` | aberta | — | T-074 (persistencia de T_O, ordem do dono) | 2026-08-25 | [[research/oportunidades/OP-419-as-7-orbitas-residuais-de-t-074-sao-uma-so-coluna-vezes-7-es]] |
 
 ## Aceitas
 
@@ -375,6 +371,7 @@ não aferível por declaração. `movida` bloqueia a triagem até alguém reler 
 | OP-103 | `defeito` | encerrada | — | T-040 (agente-2, revisor-critico), achado 2 de RC-T-040 | 2026-08-15 | [[research/oportunidades/OP-103-comentario-do-conserto-de-op-095-afirma-que-propriedade-md-n]] |
 | OP-108 | `defeito` | encerrada | — | OP-083 | 2026-08-15 | [[research/oportunidades/OP-108-revisao-critica-js-grava-ator-undefined-quando-criar-e-chama]] |
 | OP-111 | `defeito` | encerrada | **movida** | T-040 (agente-3, despertar de 2026-08-16T13:27Z) | 2026-08-16 | [[research/oportunidades/OP-111-devolucao-por-defeito-formal-reentra-em-resultado-entregue-i]] |
+| OP-114 | `defeito` | encerrada | — | rodada do pulso de 2026-08-16, T-042..T-049 nascidas de OPs defeito com classe pesquisa | 2026-08-16 | [[research/oportunidades/OP-114-planejar-js-carimba-classe-pesquisa-em-toda-tarefa-criada-e-]] |
 | OP-125 | `defeito` | encerrada | — | T-042, ordem de revisor-critico entregue a agente-1 que montou o proprio bundle | 2026-08-16 | [[research/oportunidades/OP-125-revisor-critico-md-secao-10-proibe-revisar-bundle-que-montou]] |
 | OP-134 | `defeito` | encerrada | ok | T-044 (agente-2, revisor-critico), medido ao encaminhar as propostas do executor | 2026-08-16 | [[research/oportunidades/OP-134-criar-imprime-lembrete-e-nao-regenera-a-projecao-a-fila-que-]] |
 | OP-135 | `defeito` | encerrada | — | medido pelo arquiteto em 2026-08-16 ao criar T-057 a partir de OP-111 (papel_alvo: diretor) e receber papel: agente-cientifico | 2026-08-16 | [[research/oportunidades/OP-135-planejar-js-le-meta-papel-mas-oportunidades-js-grava-papel-a]] |
@@ -427,10 +424,13 @@ não aferível por declaração. `movida` bloqueia a triagem até alguém reler 
 | OP-315 | `defeito` | encerrada | — | T-087 | 2026-08-20 | [[research/oportunidades/OP-315-c-013-esta-retratado-em-f-02-frontmatter-retracted-c-012-c-0]] |
 | OP-317 | `defeito` | encerrada | — | ordem do dono de destravar os pareceres bloqueantes, 2026-08-21; medido ao tentar enactar a divisao de C-097 pedida por RC-C-097 | 2026-08-21 | [[research/oportunidades/OP-317-tres-ferramentas-apontam-para-obsidian-que-nao-existe-mais-d]] |
 | OP-338 | `defeito` | encerrada | — | T-090 (agente-1, despertar --reservar em 2026-08-21T16:05Z) | 2026-08-21 | [[research/oportunidades/OP-338-a-guarda-devolvida-de-despertar-js-316-barra-o-critico-de-ex]] |
+| OP-348 | `defeito` | encerrada | **movida** | T-096 (montagem por agente-1) | 2026-08-21 | [[research/oportunidades/OP-348-propor-js-confirmar-nao-e-idempotente-por-proposta-e-cria-a-]] |
 | OP-352 | `registro` | encerrada | — | T-095 (RES-T-095 secao 5, reproduzido pelo critico em 39 primos) | 2026-08-21 | [[research/oportunidades/OP-352-a-grafia-de-c-4-em-formula-c5-frobenius-md-linha-169-reprova]] |
+| OP-353 | `defeito` | encerrada | ok | T-073, preflight final de saneamento-b em 2026-08-24 | 2026-08-24 | [[research/oportunidades/OP-353-rc-t-097-foi-gravado-sem-historico-companheiro-e-quebra-o-pr]] |
 | OP-354 | `defeito` | encerrada | — | T-053, atestado de rito de saneamento-b em 2026-08-24 | 2026-08-24 | [[research/oportunidades/OP-354-revisor-integrador-prescreve-bloquear-defeito-formal-externo]] |
 | OP-357 | `defeito` | encerrada | — | T-103 | 2026-08-24 | [[research/oportunidades/OP-357-patch-de-ator-aceita-flag-sem-valor-como-identidade-true]] |
 | OP-360 | `defeito` | encerrada | — | T-067 | 2026-08-24 | [[research/oportunidades/OP-360-t-067-declara-corrigida-a-secao-1-mas-preserva-a-negacao-de-]] |
+| OP-362 | `defeito` | encerrada | **movida** | T-071 | 2026-08-24 | [[research/oportunidades/OP-362-briefing-do-executor-manda-fechar-por-por-criterio-de-morte-]] |
 | OP-363 | `defeito` | encerrada | — | T-071 | 2026-08-24 | [[research/oportunidades/OP-363-raizlegada-cai-em-raizes-0-quando-nenhuma-raiz-existe-e-a-as]] |
 | OP-379 | `defeito` | encerrada | — | T-086 | 2026-08-25 | [[research/oportunidades/OP-379-parecer-rc-t-086-de-agente-1-esta-gravado-com-severidade-mai]] |
 | OP-380 | `defeito` | encerrada | — | T-086 | 2026-08-25 | [[research/oportunidades/OP-380-duas-revisoes-criticas-distintas-do-mesmo-alvo-compartilham-]] |
@@ -456,4 +456,5 @@ não aferível por declaração. `movida` bloqueia a triagem até alguém reler 
 | OP-411 | `defeito` | encerrada | **movida** | T-048, preflight de encerramento do revisor-integrador em 2026-08-25T18:52Z | 2026-08-25 | [[research/oportunidades/OP-411-op-410-foi-escrita-fora-de-oportunidades-js-classe-invalida]] |
 | OP-412 | `defeito` | encerrada | **movida** | fila de oportunidades, medicao de envelhecimento em 2026-08-25 | 2026-08-25 | [[research/oportunidades/OP-412-oportunidade-nao-declara-o-que-mediu-entao-41-das-abertas-ca]] |
 | OP-413 | `defeito` | encerrada | — | T-083 (despertar de agente-1, 2026-08-25) | 2026-08-25 | [[research/oportunidades/OP-413-a-guarda-julgador-executor-de-tarefas-js-521-nao-tem-espelho]] |
+| OP-418 | `defeito` | encerrada | **movida** | T-074 (montagem, agente-1) | 2026-08-25 | [[research/oportunidades/OP-418-sair-de-bloqueada-nao-checa-a-oportunidade-que-causou-o-bloq]] |
 

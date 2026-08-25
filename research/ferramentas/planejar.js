@@ -127,6 +127,14 @@ function ordemEfetiva(classe, vazioEmVigor) {
 // Espalhadas na faixa 0-9 de proposito, para caber o que o diretor coloca entre elas.
 const PRIORIDADE_TAREFA = { defeito: 1, pesquisa: 3, registro: 6 };
 
+// `classe` e cota operacional, mas tambem e a primeira barreira que impede manutencao de
+// fluxo de aparecer no pulso como ciencia. O canal do planejador conhece a origem: somente
+// oportunidade de pesquisa abre uma tarefa de pesquisa; defeito e registro sao manutencao
+// da plataforma de conhecimento. `migracao` continua sendo criada pelo canal proprio.
+function classeDaOportunidade(op) {
+  return op.tipo === "pesquisa" ? "pesquisa" : "plataforma";
+}
+
 // Classe da tarefa. Tarefa criada depois da guarda de classe declara a sua; tarefa anterior
 // nao tem o campo, e cai num fallback NOMEADO em vez de virar `pesquisa` por omissao —
 // classificar 10 tarefas de migracao como pesquisa zeraria a cota silenciosamente.
@@ -282,7 +290,7 @@ async function criar(op, options) {
     // O criterio ja vai no texto das instrucoes; aqui vai tambem como CAMPO, porque e assim
     // que a guarda de createTask e a retrospectiva o leem sem parsear prosa.
     morte: String(morte).split(/\r?\n/).join(" "),
-    classe: "pesquisa",
+    classe: classeDaOportunidade(op),
     prioridade: options.prioridade !== undefined ? options.prioridade : PRIORIDADE_TAREFA[op.tipo],
   });
   // Marcar a origem e o que fecha o laco. Sem isto a OP continua `aberta`, volta a ser
@@ -345,4 +353,4 @@ if (require.main === module) {
     .catch((e) => { console.error(`[PLANEJAR] ${e.message}`); process.exitCode = 1; });
 }
 
-module.exports = { CLASSE, PRIORIDADE_TAREFA, PRIORIDADE_TIPO, TETO_PADRAO, classeDeTriagem, criar, lerOportunidades, ordemEfetiva, planejar, triar };
+module.exports = { CLASSE, PRIORIDADE_TAREFA, PRIORIDADE_TIPO, TETO_PADRAO, classeDaOportunidade, classeDeTriagem, criar, lerOportunidades, ordemEfetiva, planejar, triar };

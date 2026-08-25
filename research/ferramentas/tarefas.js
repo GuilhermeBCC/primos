@@ -200,6 +200,21 @@ function devolucaoPendente(eventos) {
   return null;
 }
 
+function oportunidadeDoUltimoBloqueio(root, eventos) {
+  const bloqueio = [...eventos].reverse().find((evento) => evento.type === "tarefa.transicao"
+    && evento.payload.estado_destino === "bloqueada"
+    && /^OP-\d{3,}$/.test(String(evento.payload.oportunidade || "")));
+  if (!bloqueio) return null;
+  const id = String(bloqueio.payload.oportunidade);
+  const base = path.join(path.resolve(root), "..", "oportunidades");
+  if (!fs.existsSync(base)) return { id, estado: null, bloqueio };
+  const nome = fs.readdirSync(base).find((arquivo) => arquivo.startsWith(`${id}-`)
+    && arquivo.endsWith(".md") && !arquivo.endsWith(".log.md"));
+  if (!nome) return { id, estado: null, bloqueio };
+  const metadata = parseMarkdownFile(path.join(base, nome)).metadata || {};
+  return { id, estado: metadata.estado || null, arquivo: path.join(base, nome), bloqueio };
+}
+
 function requireClaimLease(directory, token) {
   const lease = readLease(path.join(directory, "lease"));
   if (!lease || isExpired(lease) || !token || lease.token !== token) throw taskError("CLAIM_LEASE_REQUIRED", "Lease ativa e token do agente sao obrigatorios.");
@@ -267,7 +282,7 @@ function eventFromFile(file) {
   // round-trip, o hash recalculado diverge, e a falha aparece como "Hash invalido" — que se
   // le como adulteracao da cadeia, nao como campo faltando no parser. Foi exatamente o que
   // aconteceu ao introduzir `ator`. Quem acrescentar campo ao payload tem de acrescentar aqui.
-  for (const key of ["estado_anterior", "estado_destino", "titulo", "papel", "objetivo_sha256", "instrucoes_sha256", "ator", "oportunidade", "por_criterio_de_morte", "classe", "prioridade", "criterio_de_morte", "isencao_criterio_de_morte", "outbox_sha256"]) {
+  for (const key of ["estado_anterior", "estado_destino", "titulo", "papel", "objetivo_sha256", "instrucoes_sha256", "ator", "oportunidade", "superou_bloqueio", "por_criterio_de_morte", "classe", "prioridade", "criterio_de_morte", "isencao_criterio_de_morte", "outbox_sha256"]) {
     if (metadata[key] !== undefined) payload[key] = String(metadata[key]);
   }
   payload.motivo = motivo;
@@ -709,7 +724,25 @@ async function transitionTask(root, id, status, options = {}) {
       return { event: existing, state: current.state, duplicate: true };
     }
     const previous = current.state.status;
+    let bloqueioSuperado = null;
     if (!NEXT[previous]?.has(status)) throw taskError("INVALID_TRANSITION", `${previous} -> ${status} nao permitido.`);
+    // OP-418: entrar em `bloqueada` exige uma oportunidade; sair por cima da mesma OP ainda
+    // aberta apagava a medicao e devolvia a tarefa ao mesmo obstaculo. A excecao existe para
+    // reescopo que deliberadamente contorna uma OP cara, mas precisa ficar explicita no
+    // evento com ator e motivo -- nao e uma saida silenciosa.
+    if (previous === "bloqueada" && status === "contexto_pendente") {
+      const causa = oportunidadeDoUltimoBloqueio(root, current.events);
+      if (causa?.estado === "aberta") {
+        const superar = options.superarBloqueio === true || options.superarBloqueio === "true";
+        if (!superar) {
+          throw taskError("BLOQUEIO_AINDA_ABERTO", `${id} foi bloqueada por ${causa.id}, que continua aberta. Resolva ou retire a oportunidade antes de reescopar; para sair deliberadamente por cima, use --superar-bloqueio true com --ator e --reason, deixando a excecao no evento.`);
+        }
+        if (!String(options.ator || "").trim() || !String(options.reason || "").trim()) {
+          throw taskError("SUPERACAO_SEM_RASTRO", `Superar o bloqueio aberto ${causa.id} exige --ator e --reason: a excecao precisa dizer quem decidiu e por que a causa aberta nao impede o reescopo.`);
+        }
+        bloqueioSuperado = causa.id;
+      }
+    }
     if (status === "contexto_pronto") validateBundleReady(directory, id);
     if (status === "reivindicada") claimed = await acquireLease(path.join(directory, "lease"), { owner: options.owner || options.ator, waitMs: 0, ttlMs: options.claimTtlMs ?? 300_000 });
     // `resultado_entregue` voltou a ter UMA porta de entrada, `executando ->`, desde que a
@@ -825,7 +858,7 @@ async function transitionTask(root, id, status, options = {}) {
         throw taskError("PARECER_BLOQUEANTE_ABERTO", `${id} tem parecer bloqueante aberto: ${travas.map((p) => p.arquivo).join(", ")}. Resolva o parecer com 'node research/ferramentas/revisao-critica.js resolver --arquivo <parecer> --ator <voce> --motivo \"<o que mudou no mundo>\"' (ou 'retirar', se o achado nao procede) depois de enactar o menor conserto, ou leve a tarefa a 'bloqueada' com --oportunidade; ${status} por cima do bloqueio apagaria a medicao que o parecer registrou.`);
       }
     }
-    const event = { version: 1, taskId: id, seq: current.events.length + 1, eventId: options.eventId || crypto.randomUUID(), at: options.at || new Date().toISOString(), type: "tarefa.transicao", payload: { estado_anterior: previous, estado_destino: status, motivo: options.reason || "Transicao operacional.", ...(atorEfetivo ? { ator: atorEfetivo } : {}), ...(options.oportunidade ? { oportunidade: options.oportunidade } : {}), ...(options.porCriterioDeMorte ? { por_criterio_de_morte: "sim" } : {}), ...(status === "devolvida" ? { outbox_sha256: digestOutbox(directory) } : {}) }, prevHash: current.events.at(-1).hash };
+    const event = { version: 1, taskId: id, seq: current.events.length + 1, eventId: options.eventId || crypto.randomUUID(), at: options.at || new Date().toISOString(), type: "tarefa.transicao", payload: { estado_anterior: previous, estado_destino: status, motivo: options.reason || "Transicao operacional.", ...(atorEfetivo ? { ator: atorEfetivo } : {}), ...(options.oportunidade ? { oportunidade: options.oportunidade } : {}), ...(bloqueioSuperado ? { superou_bloqueio: bloqueioSuperado } : {}), ...(options.porCriterioDeMorte ? { por_criterio_de_morte: "sim" } : {}), ...(status === "devolvida" ? { outbox_sha256: digestOutbox(directory) } : {}) }, prevHash: current.events.at(-1).hash };
     event.hash = eventHash(event); appendEvent(directory, event);
     const meta = current.projection.metadata;
     const { title, objective, instructions } = projectionFields(directory, id);
@@ -842,11 +875,20 @@ async function transitionTask(root, id, status, options = {}) {
   } finally { releaseLease(leaseDir, lease.token); }
 }
 
-function parseFlags(argv) { const [command, ...rest] = argv, flags = {}; for (let i = 0; i < rest.length; i += 2) { if (!rest[i]?.startsWith("--") || rest[i + 1] === undefined) throw taskError("INVALID_ARGUMENT", "Flags invalidas."); flags[rest[i].slice(2)] = rest[i + 1]; } return { command, flags }; }
+function parseFlags(argv) {
+  const [command, ...rest] = argv, flags = {};
+  for (let i = 0; i < rest.length; i += 1) {
+    if (!rest[i]?.startsWith("--")) throw taskError("INVALID_ARGUMENT", "Flags invalidas.");
+    const key = rest[i].slice(2), next = rest[i + 1];
+    if (next !== undefined && !next.startsWith("--")) { flags[key] = next; i += 1; }
+    else flags[key] = true;
+  }
+  return { command, flags };
+}
 async function main(argv = process.argv.slice(2)) {
   const { command, flags } = parseFlags(argv); if (!flags.root) throw taskError("INVALID_ARGUMENT", "--root e obrigatorio."); let result;
   if (command === "create") result = await createTask(flags.root, { id: flags.id, title: flags.title, role: flags.role, objective: flags.objective, instructions: flags.instructions, lab: flags.lab, classe: flags.classe, prioridade: flags.prioridade, morte: flags.morte, isencaoMorte: flags["isencao-morte"] });
-  else if (command === "transition") result = await transitionTask(flags.root, flags.id, flags.status, { reason: flags.reason, ator: flags.ator, oportunidade: flags.oportunidade, porCriterioDeMorte: flags["por-criterio-de-morte"], eventId: flags["event-id"], owner: flags.owner, claimToken: flags["claim-token"], claimTtlMs: flags["claim-ttl-ms"] ? Number(flags["claim-ttl-ms"]) : undefined });
+  else if (command === "transition") result = await transitionTask(flags.root, flags.id, flags.status, { reason: flags.reason, ator: flags.ator, oportunidade: flags.oportunidade, superarBloqueio: flags["superar-bloqueio"], porCriterioDeMorte: flags["por-criterio-de-morte"], eventId: flags["event-id"], owner: flags.owner, claimToken: flags["claim-token"], claimTtlMs: flags["claim-ttl-ms"] ? Number(flags["claim-ttl-ms"]) : undefined });
   else if (command === "list") result = listTasks(flags.root, { status: flags.status ? flags.status.split(",") : undefined });
   else if (command === "recover") result = await recoverTask(flags.root, flags.id);
   else if (command === "show") result = readTask(flags.root, flags.id);
@@ -855,5 +897,5 @@ async function main(argv = process.argv.slice(2)) {
   process.stdout.write(`${JSON.stringify(result, null, 2)}\n`);
 }
 
-module.exports = { CLASSES, PRIORIDADE_MAX, PRIORIDADE_MIN, PRIORIDADE_PADRAO, atorDe, atoresDe, createTask, leaseAtiva, listTasks, eventHash, readEvents, readTask, recoverTask, reduceEvents, resolveWithin, transitionTask, verifyEvents };
+module.exports = { CLASSES, PRIORIDADE_MAX, PRIORIDADE_MIN, PRIORIDADE_PADRAO, atorDe, atoresDe, createTask, leaseAtiva, listTasks, eventHash, oportunidadeDoUltimoBloqueio, parseFlags, readEvents, readTask, recoverTask, reduceEvents, resolveWithin, transitionTask, verifyEvents };
 if (require.main === module) main().catch((error) => { process.stderr.write(`[${error.code || "ERROR"}] ${error.message}\n`); process.exitCode = 1; });

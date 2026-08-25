@@ -8,23 +8,24 @@
 "use strict";
 
 const assert = require("node:assert/strict");
-const { spawnSync } = require("node:child_process");
+const { spawn, spawnSync } = require("node:child_process");
 const fs = require("node:fs");
 const os = require("node:os");
 const path = require("node:path");
 const test = require("node:test");
 const { acquireLease, readLease, releaseLease, renewLease } = require("../ferramentas/lease.js");
-const { atoresDe, createTask, listTasks, readTask, recoverTask, transitionTask } = require("../ferramentas/tarefas.js");
+const { atoresDe, createTask, listTasks, parseFlags, readTask, recoverTask, transitionTask } = require("../ferramentas/tarefas.js");
 const { despertar, prioridadeEfetiva, selecionar } = require("../ferramentas/despertar.js");
-const { planejar, triar } = require("../ferramentas/planejar.js");
+const { classeDaOportunidade, planejar, triar } = require("../ferramentas/planejar.js");
 const { aferir, digestDe, formatarDeclaracao, resumo } = require("../ferramentas/evidencia.js");
 const { caminhoLegado, raizLegada } = require("../../lib/legado.js");
 const { createHistory } = require("../ferramentas/historico.js");
 const { semTarefaViva } = require("../ferramentas/labs.js");
 const { confirmar, iniciar, ler: lerPropostas, raizDeTarefas } = require("../ferramentas/propor.js");
-const { achados: achadosRetro, medirVazao } = require("../ferramentas/retrospectiva.js");
+const { achados: achadosRetro, medirPulso, medirVazao } = require("../ferramentas/retrospectiva.js");
 const { mountContext, planContext, sha256, validateOutboxWrite } = require("../ferramentas/montar-contexto.js");
 const { PENDENTE, aplicar, escreverPendente, lerPendente } = require("../ferramentas/preparar-linhagem.js");
+const { historyExistsAfterBriefRetry } = require("../ferramentas/validar.js");
 
 const PROJECT_ROOT = path.resolve(__dirname, "..", "..");
 
@@ -369,6 +370,63 @@ test("triagem do planejador recusa oportunidade sem criterio de morte e duplicat
   assert(triar({ ...base, morte: "x", estado: "em_tarefa" }, []).some((m) => /nao e candidato/.test(m)));
 });
 
+test("OP-114: planejador nao classifica conserto como pesquisa e pulso corrige o legado pela origem", () => {
+  assert.equal(classeDaOportunidade({ tipo: "pesquisa" }), "pesquisa");
+  assert.equal(classeDaOportunidade({ tipo: "defeito" }), "plataforma");
+  assert.equal(classeDaOportunidade({ tipo: "registro" }), "plataforma");
+
+  const raiz = fs.mkdtempSync(path.join(os.tmpdir(), "research-op114-"));
+  try {
+    for (const [id, origem] of [["T-901", "OP-901"], ["T-902", "OP-902"]]) {
+      const dir = path.join(raiz, id);
+      fs.mkdirSync(dir, { recursive: true });
+      fs.writeFileSync(path.join(dir, "tarefa.md"), `---\nid: ${id}\n---\n\n# ${id}\n\n## Instrucoes\n\nOportunidade de origem: research/oportunidades/x.md (${origem}).\n`);
+    }
+    const tarefas = [
+      { id: "T-901", classe: "pesquisa", status: "concluida" },
+      { id: "T-902", classe: "pesquisa", status: "concluida" },
+    ];
+    const oportunidades = [
+      { id: "OP-901", tipo: "defeito", estado: "encerrada" },
+      { id: "OP-902", tipo: "pesquisa", estado: "encerrada" },
+    ];
+    const pulso = medirPulso(raiz, tarefas, oportunidades, Date.parse("1900-01-01T12:00:00Z"), "1900-01-01");
+    assert.deepEqual(pulso.hipoteses_testadas, [{ id: "T-902", status: "concluida" }]);
+    assert.deepEqual(pulso.terminais_por_classe, [{ classe: "pesquisa", n: 2 }], "classe operacional historica continua visivel, sem ser confundida com hipotese");
+  } finally {
+    fs.rmSync(raiz, { recursive: true, force: true });
+  }
+});
+
+test("OP-353: preflight tolera somente a janela curta de publicacao do historico", async () => {
+  const raiz = fs.mkdtempSync(path.join(os.tmpdir(), "research-op353-"));
+  const alvo = path.join(raiz, "parecer.md");
+  const historico = path.join(raiz, "parecer.log.md");
+  fs.writeFileSync(alvo, "# parecer\n");
+  const filho = spawn(process.execPath, ["-e", "setTimeout(() => require('fs').writeFileSync(process.argv[1], '# historico\\n'), 30)", historico]);
+  try {
+    assert.equal(historyExistsAfterBriefRetry(alvo), true, "o companheiro publicado logo depois da listagem deve ser relido");
+    await new Promise((resolve, reject) => {
+      filho.once("exit", (code) => code === 0 ? resolve() : reject(new Error(`filho saiu ${code}`)));
+      filho.once("error", reject);
+    });
+    fs.rmSync(historico, { force: true });
+    assert.equal(historyExistsAfterBriefRetry(alvo, 1, 1), false, "ausencia persistente continua sendo defeito");
+  } finally {
+    if (!filho.killed) filho.kill();
+    fs.rmSync(raiz, { recursive: true, force: true });
+  }
+});
+
+test("OP-362: briefing entrega morte ao critico e CLI aceita a bandeira documentada", () => {
+  assert.deepEqual(parseFlags(["transition", "--root", "x", "--por-criterio-de-morte"]), {
+    command: "transition", flags: { root: "x", "por-criterio-de-morte": true },
+  });
+  const fonte = fs.readFileSync(path.join(PROJECT_ROOT, "research", "ferramentas", "montar-contexto.js"), "utf8");
+  assert.match(fonte, /executor NAO tenta levar a tarefa diretamente a falhou/);
+  assert.match(fonte, /revisor-critico praticar a transicao terminal/);
+});
+
 test("lab aberto sem tarefa viva chama o diretor, e o diretor vem antes do planejador", async () => {
   const raiz = fs.mkdtempSync(path.join(os.tmpdir(), "research-lab-"));
   const root = path.join(raiz, "tarefas");
@@ -393,7 +451,7 @@ test("lab aberto sem tarefa viva chama o diretor, e o diretor vem antes do plane
   }
 });
 
-test("executor propoe na outbox, revisor confirma, e o executor nao confirma a si mesmo", async () => {
+test("OP-348: executor propoe na outbox, confirmacao e unica e executor nao confirma a si mesmo", async () => {
   const raiz = fs.mkdtempSync(path.join(os.tmpdir(), "research-propor-"));
   const td = path.join(raiz, "tarefas", "T-500");
   fs.mkdirSync(path.join(td, "outbox"), { recursive: true });
@@ -424,6 +482,13 @@ test("executor propoe na outbox, revisor confirma, e o executor nao confirma a s
     // Oportunidade nao e criada aqui: `oportunidades.js` aloca ID sob lock, e duplicar a
     // criacao em dois lugares seria o dual-write que a arquitetura proibe.
     assert.match(r.encaminhadas.find((x) => x.n === "3").motivo, /oportunidades\.js criar/);
+
+    await assert.rejects(
+      () => confirmar(td, { ator: "critico-c", executor: "agente-a", root: path.join(raiz, "tarefas") }),
+      /ja decididas por critico-b/,
+      "uma segunda confirmacao nao pode recriar o lote",
+    );
+    assert.equal(fs.readdirSync(path.join(raiz, "tarefas")).filter((n) => /^T-\d+/.test(n)).length, 2, "so existem a tarefa-mae e a unica filha criada na primeira decisao");
 
     // O canal existe justamente para que quem executa nao encha a propria fila.
     await assert.rejects(
@@ -557,6 +622,33 @@ test("OP-272: secoes do template de parecer coincidem com a saida normativa", ()
     "Contrato e execução", "Achados", "Explicação rival", "O que não caiu", "Oportunidades",
   ]);
   assert.equal(SECOES_PARECER.includes("Menor conserto"), false);
+});
+
+test("OP-418: oportunidade aberta prende a saida de bloqueada salvo superacao explicita", async (t) => {
+  const raiz = temporaryRoot(t), root = path.join(raiz, "research", "tarefas");
+  const oportunidades = path.join(raiz, "research", "oportunidades");
+  fs.mkdirSync(oportunidades, { recursive: true });
+  fs.writeFileSync(path.join(oportunidades, "OP-418-causa.md"), "---\nid: OP-418\ntipo_documento: investigacao.oportunidade\nestado: aberta\n---\n");
+  await createTask(root, { id: "T-418", title: "Bloqueio rastreado", role: "agente-cientifico", objective: "teste", instructions: "teste", morte: "falha se a causa aberta for ignorada" });
+  await transitionTask(root, "T-418", "contexto_pendente");
+  await transitionTask(root, "T-418", "montando_contexto", { ator: "montador-418" });
+  await transitionTask(root, "T-418", "bloqueada", { ator: "montador-418", reason: "causa medida", oportunidade: "OP-418" });
+
+  await assert.rejects(
+    () => transitionTask(root, "T-418", "contexto_pendente", { ator: "diretor-418", reason: "reescopo" }),
+    (e) => e.code === "BLOQUEIO_AINDA_ABERTO",
+  );
+  await assert.rejects(
+    () => transitionTask(root, "T-418", "contexto_pendente", { superarBloqueio: true }),
+    (e) => e.code === "SUPERACAO_SEM_RASTRO",
+  );
+  const superada = await transitionTask(root, "T-418", "contexto_pendente", {
+    superarBloqueio: true, ator: "diretor-418", reason: "reescopo elimina a dependencia sem encerrar a OP geral",
+  });
+  assert.equal(superada.state.status, "contexto_pendente");
+  assert.equal(superada.event.payload.ator, "diretor-418");
+  assert.equal(superada.event.payload.superou_bloqueio, "OP-418");
+  assert.match(superada.event.payload.motivo, /elimina a dependencia/);
 });
 
 test("OP-378: congelamento barra proposta de pesquisa na admissao e preserva plataforma", async () => {

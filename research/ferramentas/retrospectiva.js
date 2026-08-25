@@ -256,8 +256,23 @@ function medirPulso(root, tarefas, oportunidades, agora, hoje, bloqueados = new 
   // resposta em disputa nao e resposta — vira `contestada`, visivel mas fora do numero que a
   // regra do vazio le. A primeira medicao real ja mordeu isto: T-033 contou como testada no
   // mesmo relatorio que a listava entre os quatro bloqueios abertos.
+  // OP-114: `classe` e cota operacional (schema de tarefa), nao tipo epistemologico. O
+  // planejador antigo carimbou `pesquisa` inclusive nas tarefas vindas de OPs de defeito.
+  // Sem reescrever projecoes e bundles historicos, a proveniencia explicita nas instrucoes
+  // permite excluir esses consertos. Tarefa de pesquisa criada diretamente, sem OP, conserva
+  // o comportamento historico; so uma origem conhecida e nao-cientifica a exclui.
+  const tipoPorOp = new Map(oportunidades.map((o) => [o.id, o.tipo]));
+  const origemDaTarefa = (t) => {
+    try {
+      const arquivo = path.join(path.resolve(root), t.id, "tarefa.md");
+      const texto = fs.readFileSync(arquivo, "utf8");
+      return texto.match(/Oportunidade de origem:[^\n]*\((OP-\d+)\)/)?.[1] || null;
+    } catch { return null; }
+  };
   const respondidas = terminais.filter((t) => {
     if (t.classe !== "pesquisa") return false;
+    const origem = origemDaTarefa(t);
+    if (origem && tipoPorOp.has(origem) && tipoPorOp.get(origem) !== "pesquisa") return false;
     if (t.status === "concluida") return true;
     if (t.status !== "falhou") return false;
     const ev = eventosDe(root, t.id).filter((e) => e.payload?.estado_destino === "falhou").at(-1);

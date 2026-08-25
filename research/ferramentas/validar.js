@@ -284,6 +284,19 @@ function exemptFromHistory(file) {
   return /\/eventos\//.test(normalized) || ["tarefa.md", "manifesto-montagem.md"].includes(path.basename(normalized));
 }
 
+// Um escritor publica `X.md` e `X.log.md` em duas operacoes sincronas, mas nenhum sistema de
+// arquivos oferece rename atomico de DOIS nomes. Um preflight concorrente pode listar entre
+// as duas escritas (OP-353). A espera e curta, limitada e exclusiva para essa ausencia
+// transitoria; qualquer companheiro que nao apareca em 100 ms continua sendo erro real.
+function historyExistsAfterBriefRetry(target, attempts = 5, intervalMs = 20) {
+  const history = `${target.slice(0, -3)}${HISTORY_SUFFIX}`;
+  for (let attempt = 0; attempt <= attempts; attempt += 1) {
+    if (fs.existsSync(history)) return true;
+    if (attempt < attempts) Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, intervalMs);
+  }
+  return false;
+}
+
 function validateHistories(files, projectRoot, issues, warnings) {
   const documented = new Set();
   const label = (file) => path.relative(projectRoot, file).replace(/\\/g, "/");
@@ -330,7 +343,7 @@ function validateHistories(files, projectRoot, issues, warnings) {
 
   for (const file of files.filter((candidate) => !candidate.endsWith(HISTORY_SUFFIX))) {
     if (exemptFromHistory(file)) continue;
-    if (!documented.has(path.resolve(file))) {
+    if (!documented.has(path.resolve(file)) && !historyExistsAfterBriefRetry(file)) {
       issues.push(`${label(file)}: sem historico companheiro '${path.basename(file, ".md")}${HISTORY_SUFFIX}'`);
     }
   }
@@ -677,4 +690,4 @@ if (require.main === module) {
   }
 }
 
-module.exports = { ALLOWED, validateNormVsCode, validateOpportunityReservations, DOCUMENT_TYPES, RELATIONS, STATEMENT_TYPES, SUPPORT_MODES, validateResearch };
+module.exports = { ALLOWED, validateNormVsCode, validateOpportunityReservations, DOCUMENT_TYPES, RELATIONS, STATEMENT_TYPES, SUPPORT_MODES, historyExistsAfterBriefRetry, validateResearch };

@@ -5,10 +5,10 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 alvo_entidade: T-052
 severidade: bloqueante
-estado: aberta
+estado: resolvida
 origem: T-052 rodada 2, revisor-critico agente-3
 criado_em: 2026-08-21
-atualizado_em: 2026-08-21
+atualizado_em: 2026-08-25
 ---
 
 # RC-T-052 — o texto proposto para a celula de C-081 declara a amostra de 116 primos e reporta sobre ela dois numeros que sao da amostra de 95: a substituicao reintroduz em superficie canonica a migracao de escopo que a propria retratacao declara como causa unica

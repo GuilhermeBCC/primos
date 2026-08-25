@@ -4,7 +4,7 @@ tipo_documento: investigacao.proposta_trabalho
 estado_documental: em_revisao
 autoria: Guilherme Farias Lima
 criado_em: 2026-08-20
-atualizado_em: 2026-08-20
+atualizado_em: 2026-08-25
 decidido_por: agente-3
 decididas: 5
 ---
@@ -95,3 +95,40 @@ decididas: 5
 - **recusada** 2 (o corpus da duas escalas incompativeis para m2_ec_detrended.cpp, 10M e 664K): encaminhar por 'node research/ferramentas/oportunidades.js criar'
 - **recusada** 3 (varredura de vocabulario por token unico produz falso positivo em teste de natureza documental): encaminhar por 'node research/ferramentas/oportunidades.js criar'
 - **recusada** 5 (medir se as demais listas de "Arquivos" do corpus legado tem a mesma mistura de proveniencia e parentesco): nao selecionada pelo revisor
+
+## Rodada 2 — 2026-08-25 — 1 proposta PENDENTE, de `agente-1`
+
+> **Ao revisor que for confirmar: NÃO rode `propor.js confirmar` sobre este arquivo.** As cinco
+> propostas acima já foram decididas por `agente-3` em 2026-08-20 (`T-088` criada, `OP-309`,
+> `OP-310` e `OP-311` criadas, proposta 5 recusada), e `OP-348` mede que `propor.js confirmar`
+> **não é idempotente por proposta**: re-rodar recriaria `T-088` byte a byte. A proposta desta
+> rodada 2 é uma só, é de oportunidade, e o comando pronto para encaminhá-la direto está
+> escrito abaixo.
+
+### oportunidade: RES-T-085 §5.1 declara "três ordens de magnitude" entre os dois `MAX_P`, e a razão medida é 100 — duas ordens
+
+- tipo: defeito
+- classe que eu mediria: `divergencia-nao-comparada`
+- papel-alvo sugerido: `agente-cientifico`
+- porque: `RES-T-085` §5.1 escreve que `m2_ec_fast.cpp` (`MAX_P = 1000000000LL`, `L131`) e
+  `m2_ec_detrended.cpp` (`MAX_P = 10000000`, `L98`) "têm tetos diferentes por **três** ordens
+  de magnitude". `10⁹ / 10⁷ = 100`: são **duas** ordens. `RES-T-088` §4.2 mede a mesma razão e
+  a escreve certa (`MAX_P iguais? NAO  (razao 100)`), e o `bundle/instrucoes.md` desta
+  remontagem fixa `10⁹` e `10⁷`, razão 100, como trava contra contradizer fato já medido — ou
+  seja, o número certo já circula em dois documentos e o errado seguiu de pé no terceiro sem
+  que nada comparasse os três. O ganho: a frase é a única quantificação que §5.1 dá à
+  diferença entre os dois fontes, e é dela que sai a inferência de "dois programas reais e não
+  um erro de nome"; com o expoente errado, o leitor superestima a separação por um fator 10.
+  O que se perde ao não fazer: `RES-T-088` e `RES-T-085` ficam com dois valores para a mesma
+  razão e nada registra qual vale. Busca de duplicata que eu rodei:
+  `grep -ril "ordens de magnitude" research/oportunidades/` devolve só `OP-296`, que mede
+  `m2_schoof.cpp` e outra coisa; `OP-310` e `OP-325` tocam os mesmos fontes mas medem escala de
+  run, não a razão entre os tetos. Não achei duplicata.
+- **por que não consertei eu mesmo:** o reescopo vinculante do evento 000010 cobre só o achado
+  1, bloqueante, de `RC-T-085`, e a §5.1 está fora dele. Segurei a caneta sobre a linha e não a
+  toquei; registro em `resultado.md` §9.5 item 3.
+- comando pronto, para quem admitir (proponho, não crio):
+
+```
+node research/ferramentas/oportunidades.js criar --tipo defeito   --classe divergencia-nao-comparada --papel-alvo agente-cientifico   --titulo "RES-T-085 5.1 declara tres ordens de magnitude entre os dois MAX_P e a razao medida e 100, duas ordens; RES-T-088 4.2 mede a razao certa"   --origem "T-085 rodada 2"
+```

@@ -5,6 +5,8 @@ estado_documental: em_revisao
 autoria: Guilherme Farias Lima
 criado_em: 2026-08-25
 atualizado_em: 2026-08-25
+decidido_por: codex-root
+decididas: 4
 ---
 
 # Propostas desta tarefa
@@ -101,3 +103,16 @@ nao tem campo `classe` no gabarito. As duas propostas de oportunidade abaixo dec
   ja foi medido, e a secao 7.2 de `T-064` continua sustentando uma limitacao mais larga do
   que a medicao permite, que e exatamente a anatomia que `OP-185` registra — a medicao do
   parecer nao chegando ao texto.
+
+## Decisão de codex-root em 2026-08-25
+
+- **criada** `T-108` — procurar o controle de taxa BAIXA em p=3 e p=5, do mesmo jeito que T-086 fez em p=7 e p=11
+- **criada** `T-109` — medir quantos mutantes do catalogo de T-083 sao invisiveis a um comparador de suporte
+- **recusada** 3 (o bundle de T-086 nao traz legacy/labs_archive/, e a etapa [6] do comparador de T-064 aborta com FileNotFoundError depois de ja ter impresso todas as medicoes): encaminhar por 'node research/ferramentas/oportunidades.js criar'
+- **recusada** 4 (T-064 secao 7.2 continua declarando a limitacao inteira, e T-086 mediu a terceira propriedade que OP-284 pede sem que nada reconcilie os dois textos): encaminhar por 'node research/ferramentas/oportunidades.js criar'
+
+### Nota operacional da decisao
+
+- `T-108` e `T-109` foram criadas automaticamente pelo comportamento padrao de `propor.js confirmar` quando `--aceitar` e omitido. Ambas foram imediatamente congeladas em `bloqueada` por `OP-378`, sem montagem nem execucao, porque sao pesquisa nova fora da prioridade atual do dono.
+- A proposta 3 nao abre nova oportunidade: o defeito de caminho e de fonte ausente fica absorvido pela familia ja aberta `OP-174`/`OP-179`, evitando duplicata.
+- A proposta 4 nao abre nova oportunidade: a medicao deve ser anexada/absorvida por `OP-284`, que ja pede a terceira propriedade, evitando duplicata.

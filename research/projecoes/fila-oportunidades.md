@@ -3,8 +3,8 @@ id: research.projecao.fila-oportunidades
 tipo_documento: operacao.fila
 estado_documental: ativo
 autoria: Guilherme Farias Lima
-criado_em: 2026-08-24
-atualizado_em: 2026-08-24
+criado_em: 2026-08-25
+atualizado_em: 2026-08-25
 ---
 
 # Fila de oportunidades — projeção
@@ -12,7 +12,7 @@ atualizado_em: 2026-08-24
 **Gerado por** `node research/ferramentas/oportunidades.js fila`. Não editar à mão:
 divergência entre esta projeção e os documentos é defeito da projeção.
 
-Total: 374.
+Total: 381.
 
 ## Aguardando triagem do planejador
 
@@ -257,6 +257,13 @@ Total: 374.
 | OP-373 | `defeito` | aberta | T-106 | 2026-08-24 | [[research/oportunidades/OP-373-a-escolha-de-janelarecentedias-inverte-sob-a-forma-mediana-d]] |
 | OP-374 | `defeito` | aberta | T-106 | 2026-08-24 | [[research/oportunidades/OP-374-propor-js-confirmar-aceitar-carimba-nao-selecionada-pelo-rev]] |
 | OP-375 | `defeito` | aberta | T-106 / RC-T-106 | 2026-08-24 | [[research/oportunidades/OP-375-t-106-atribui-a-falha-a-falta-de-dado-enquanto-a-grade-secun]] |
+| OP-376 | `defeito` | aberta | T-104 | 2026-08-25 | [[research/oportunidades/OP-376-t-104-executada-duas-vezes-em-paralelo-a-lease-de-agente-3-e]] |
+| OP-377 | `defeito` | aberta | T-078 (montagem, agente-3) | 2026-08-25 | [[research/oportunidades/OP-377-o-portao-de-precedencia-da-montagem-nao-tem-lista-canonica-d]] |
+| OP-378 | `registro` | aberta | diretriz do dono em 2026-08-24 e 2026-08-25; primeira aplicacao T-078 | 2026-08-25 | [[research/oportunidades/OP-378-tarefas-de-pesquisa-nova-ficam-congeladas-enquanto-o-passivo]] |
+| OP-379 | `defeito` | aberta | T-086 | 2026-08-25 | [[research/oportunidades/OP-379-parecer-rc-t-086-de-agente-1-esta-gravado-com-severidade-mai]] |
+| OP-380 | `defeito` | aberta | T-086 | 2026-08-25 | [[research/oportunidades/OP-380-duas-revisoes-criticas-distintas-do-mesmo-alvo-compartilham-]] |
+| OP-381 | `defeito` | aberta | T-086 | 2026-08-25 | [[research/oportunidades/OP-381-despertar-reservou-t-086-grau-revisor-critico-para-agente-3-]] |
+| OP-382 | `defeito` | aberta | T-086 / RC-T-086 achado 2 | 2026-08-25 | [[research/oportunidades/OP-382-o-comparador-de-verificacao-kummer-estendida-py-e-igualdade-]] |
 
 ## Aceitas
 

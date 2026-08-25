@@ -4,13 +4,13 @@ tipo_documento: operacao.tarefa
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tarefa_id: T-105
-estado_operacional: contexto_pendente
+estado_operacional: bloqueada
 papel: agente-cientifico
 classe: pesquisa
 prioridade: 3
 criterio_de_morte: rodar a varredura de todos os estados contra os oito pontos de RES-T-047 secao 4. Se
 criado_em: 2026-08-24T22:53:08.604Z
-atualizado_em: 2026-08-25T00:05:06.958Z
+atualizado_em: 2026-08-25T03:52:59.816Z
 ---
 
 # T-105 — varrer todos os estados, e nao so o top-1 por soma vitalicia

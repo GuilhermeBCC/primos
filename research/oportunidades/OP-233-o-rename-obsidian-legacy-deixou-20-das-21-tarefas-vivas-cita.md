@@ -13,7 +13,7 @@ medido_em:
   - AGENTS.md@8981c1de132b
   - research/ferramentas/validar.js@a38042ddbfe2
   - research/tarefas/T-045/bundle/instrucoes.md@cdfbda630350
-atualizado_em: 2026-08-20
+atualizado_em: 2026-08-25
 ---
 
 # OP-233 — o rename obsidian/ -> legacy/ deixou 20 das 21 tarefas vivas citando um prefixo que nao existe, e em T-045 o caminho morto cai dentro do criterio de morte: procurar REGISTRY:21 em obsidian/ e nao achar o arquivo e indistinguivel do negativo limpo que o criterio manda registrar
@@ -51,6 +51,69 @@ identico ao digest que o proprio parecer conferiu sob o nome antigo.
 Nesta rodada isso foi neutralizado A MAO, dentro do bundle de `T-045` (nota B de
 `bundle/instrucoes.md`, que fixa a equivalencia pelo digest). A mao nao escala: o proximo
 montador que nao souber do rename entrega o mesmo alcapao.
+
+## Medição de 2026-08-25 — a fila de oportunidades, que a medição de 20/ago não cobriu
+
+A medicao acima cobriu tarefas, pareceres, entregas e outbox. Ficou de fora a propria fila de
+oportunidades — e ela e o maior grupo exposto, alem de ser o unico feito de documento **vivo**,
+nao congelado. Medido em 2026-08-25 sobre os `OP-*.md` da raiz de `research/oportunidades/`
+(os quatro `agrupamentos/*.md` ficaram fora do corte):
+
+| medicao | valor |
+|---|--:|
+| universo de oportunidades | 411 (242 `aberta`, 24 `em_tarefa`, 128 `encerrada`, 17 `recusada`) |
+| citam `obsidian/` | 90 |
+| delas, **vivas** (`aberta` + `em_tarefa`) | **64** (55 + 9) |
+| delas, `encerrada` | 26 |
+
+Reproduzivel por, da raiz do projeto:
+
+```
+node -e "const fs=require('fs'),d='research/oportunidades',c={};for(const f of fs.readdirSync(d)){if(f.indexOf('OP-')!==0||f.endsWith('.log.md')||!f.endsWith('.md'))continue;const t=fs.readFileSync(d+'/'+f,'utf8');if(!/obsidian[\\/]/.test(t))continue;const l=t.split(/\r?\n/).find(x=>x.startsWith('estado:'))||'estado: ?';const e=l.slice(7).trim();c[e]=(c[e]||0)+1}console.log(JSON.stringify(c))"
+```
+
+**As 64 nao sao so prosa.** 48 delas citam caminho de arquivo com extensao, e sao 48 caminhos
+distintos. Conferindo cada caminho contra o disco de hoje:
+
+| onde o arquivo citado esta | caminhos |
+|---|--:|
+| copia viva sob `research/` | **0** |
+| so congelado dentro de `bundle/` de alguma tarefa | 42 |
+| so em `legacy/` | 5 |
+| nao existe nem em `legacy/` | 1 |
+
+Os 5 que so existem em `legacy/`:
+
+- `obsidian/brain/codigo/pesquisas/ponte_mat_cs/codigo/auditoria_r_crivo.cpp`
+- `obsidian/labs/unificacao_fine_structure_alpha/validar_acoplamento_alpha_beta.py`
+- `obsidian/labs/sato_tate_vertical_cliques/resultados/mapa_estratos_nao_globais_s1_309.txt`
+- `obsidian/labs/sato_tate_vertical_cliques/teorias/bloco_quadratico_total_c4_gamma_v1.md`
+- `obsidian/labs/inevitabilidade_estrutural_primos_ramsey/validacoes/exp07_beta_model_core_resultado.md`
+
+O unico "nao existe nem em `legacy/`" e artefato de escrita, nao achado:
+`obsidian/brain/codigo/.../m2_ec_psiE.cpp`, em `OP-153`, e abreviacao com reticencias.
+
+**Limite do metodo.** A conferencia casa por NOME de arquivo, que e um teste generoso: qualquer
+homonimo em `research/` teria contado como cobertura. Mesmo assim o resultado e zero. Ela nao
+alcanca arquivo que tenha sido migrado sob outro nome — quem quiser fechar essa lacuna precisa
+comparar por digest contra `research/migracao/propriedade.md`.
+
+**E o residuo cresce.** A mesma varredura, mesmo metodo, rodada cerca de uma hora antes no mesmo
+dia devolvia 47 `aberta` contra as 55 de agora, com o total de `aberta` parado em 242: oito
+oportunidades **ja abertas** ganharam citacao a `obsidian/` no corpo dentro de uma hora. Isto nao
+e passivo fechado esperando conserto — o prefixo morto esta sendo reescrito a cada rodada que
+registra achado sobre o legado.
+
+**O que isto muda nas duas direcoes do custo abaixo.** A direcao (1), no montador, nao alcanca
+este grupo: oportunidade nao e lida de dentro de bundle. A direcao (2), aviso do `validar.js`
+sobre documento de estado vivo que cita `obsidian/`, alcanca — e o alvo dela deixa de ser
+indefinido e passa a ser 64 arquivos nomeaveis.
+
+**O que isto poe diante do criterio de morte.** A metade do criterio que mataria o achado exige
+que os caminhos `obsidian/` aparecam so em prosa historica e nunca num ponto de medicao. Nestas
+48, o caminho aparece como **evidencia citada de achado aberto** — o endereco que o proximo
+executor abre para conferir se o defeito existe. Nao proponho reescrever o criterio: quem o
+reavaliar decide o que este grupo faz com ele.
 
 ## Por que vale
 

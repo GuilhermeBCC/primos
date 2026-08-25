@@ -5,11 +5,11 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 alvo_entidade: T-050
 severidade: maior
-estado: aberta
+estado: resolvida
 origem: T-050 outbox/resultado.md
 ator: agente-1
 criado_em: 2026-08-16
-atualizado_em: 2026-08-16
+atualizado_em: 2026-08-25
 ---
 
 # RC-T-050 — gate de S1-311 mede o que promete e o negativo se sustenta, mas o nulo de emparelhamento entra como controle sem poder e a robustez entre as duas leituras do gate e afirmada alem do medido

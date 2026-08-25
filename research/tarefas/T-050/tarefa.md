@@ -4,13 +4,13 @@ tipo_documento: operacao.tarefa
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tarefa_id: T-050
-estado_operacional: em_revisao
+estado_operacional: em_conformidade
 papel: agente-cientifico
 classe: pesquisa
 prioridade: 0
 criterio_de_morte: Reler `research/revisoes/RC-T-050-...md` e a outbox: se qualquer um dos sete ja estiver aplicado, ou se `29.428.224` nao for o produto correto na conferencia direta, aquele item nao se faz e a tarefa registra a divergencia em vez de editar. Falha formal distinta: se a edicao exigir reexecutar o gate, devolve — este reescopo nao autoriza medicao nova.
 criado_em: 2026-08-15T16:40:11.655Z
-atualizado_em: 2026-08-25T05:48:28.334Z
+atualizado_em: 2026-08-25T06:17:02.581Z
 ---
 
 # T-050 — aplicar na outbox as sete edicoes de texto do 'Menor conserto' de RC-T-050 (o negativo cientifico de S1-311 fica de pe)

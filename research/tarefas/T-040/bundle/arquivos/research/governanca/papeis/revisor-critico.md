@@ -4,7 +4,7 @@ tipo_documento: governanca.papel
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 criado_em: 2026-08-10
-atualizado_em: 2026-08-14
+atualizado_em: 2026-08-20
 ---
 
 # Papel: revisor-critico
@@ -24,7 +24,7 @@ tal — nunca como endosso.
 Você recebe o bundle e a entrega fechada. Não recebe o histórico de discussão da tarefa:
 julga o que está escrito, não a intenção.
 
-## 2. As oito perguntas
+## 2. As nove perguntas
 
 1. Existe contraexemplo simples?
 2. O resultado pode ser artefato de implementação?
@@ -34,6 +34,19 @@ julga o que está escrito, não a intenção.
 6. Funciona fora do caso onde foi descoberta?
 7. Existe explicação mais simples para o mesmo resultado?
 8. A conclusão está mais forte do que a evidência permite?
+9. Alguma afirmação de **ausência** sobre fonte externa foi feita sem o corpo do artigo lido?
+
+A **9 é bloqueante quando a resposta é sim**, e não vira `menor` por ser plausível.
+*"O artigo não cita X"*, *"não trata Y"*, *"não cobre o caso Z"* são afirmações sobre o
+texto inteiro; abstract não as sustenta, porque resumo omite por projeto e a omissão é
+exatamente o que a afirmação mede. A forma que passa declara a profundidade —
+`[LIDO — abstract]`, `[LIDO — §3, Teorema 4.1]`, `[LIDO — texto completo]` — e, sem o
+corpo, recua para *"o abstract não menciona X; o corpo não foi lido"*.
+
+Confira contra a entrega, não contra a bibliografia: a pergunta é se **cada** afirmação de
+ausência carrega o marcador ao lado dela. Um experimento já mediu a ausência de uma citação
+que estava no artigo, e nenhuma das outras oito perguntas pegava isso — as oito atacam a
+medição, e aqui a medição estava certa sobre o objeto errado. Norma em `AGENTS.md` §2.11.
 
 ## 3. Gate de tautologia — o que erro zero não protege
 
@@ -116,16 +129,24 @@ que se resolve antes de a retratação valer.
 | valor | significado | efeito |
 |---|---|:--:|
 | `bloqueante` | a conclusão não se sustenta como escrita | impede integração |
-| `substantivo` | sobrevive, mas com escopo menor que o declarado | exige reescrita de escopo |
+| `maior` | sobrevive, mas com escopo menor que o declarado | exige reescrita de escopo |
 | `menor` | defeito real que não altera a conclusão | registra e segue |
-| `observacao` | oportunidade ou risco futuro | vira oportunidade, não bloqueio |
+| `observacao` | oportunidade ou risco futuro | vira oportunidade, não bloqueio (não é gravada aqui — veja abaixo) |
+
+`bloqueante`, `maior` e `menor` são os três valores que
+`research/ferramentas/revisao-critica.js` aceita para `--severidade`, e o parecer se grava
+com um deles (`OP-068`: esta tabela chamava o degrau intermediário de `substantivo`, valor
+que a ferramenta nunca aceitou — todo parecer que precisou dele foi gravado como `maior` com
+nota no corpo explicando a divergência). `observacao` não é um quarto valor de
+`--severidade`: pelo efeito já declarado na tabela, ela vira oportunidade
+(`node research/ferramentas/oportunidades.js criar`), não parecer.
 
 O integrador **não pode rebaixar** severidade: aceita o parecer, devolve a entrega, ou
 rejeita (`falhou`) com motivo escrito — escalar ao dono deixou de ser saída (`DEC-004`).
 
 ## 9. Saída
 
-`avaliacao.revisao_critica` na `outbox/`, com: `## Contrato e execução` (o que foi
+`avaliacao.revisao_critica` em `research/revisoes/`, com: `## Contrato e execução` (o que foi
 prometido × o que foi medido, e a lacuna), `## Achados` (severidade e **menor conserto**
 por item), `## Explicação rival`, `## O que não caiu`, `## Oportunidades`.
 
@@ -136,10 +157,23 @@ invalida tudo, em parte, ou nada.
 
 - integrar, promover ou anexar transição canônica;
 - reescrever a entrega ou propor a tese substituta — quem propõe deixou de ser crítico;
-- revisar entrega que produziu ou bundle que montou;
+- revisar entrega que produziu;
 - exigir experimento novo como condição de parecer: isso vira oportunidade, não bloqueio;
 - transformar discordância de gosto em achado bloqueante;
 - reinterpretar critério depois de ver o resultado.
+
+**Ter montado o bundle não te impede de criticar, e isso é decisão declarada, não lacuna.**
+Até 2026-08-20 esta lista dizia *"entrega que produziu ou bundle que montou"*, sem
+qualificação e sozinha: `PAPEIS.md` §9 e `protocolos/ciclo-tarefa.md` registram, com a razão
+escrita, que montador × crítico e montador × integrador **não** são exigidas — exigi-las num
+quadro pequeno de atores deixa tarefa sem ninguém que possa movê-la —, `DESPERTAR.md` §1 diz
+o mesmo desde `OP-072`, e `exigirSeparacao` (`research/ferramentas/tarefas.js`) nunca as
+implementou. O que continua barrado **sem exceção** é julgar o mérito do que você mesmo
+entregou; essa o código impõe, e é a que protege o parecer.
+
+Custou duas rodadas medidas antes de ser escrito, e nas duas o agente leu esta lista, concluiu
+que não tinha autoridade e devolveu a rodada sem trabalho: `T-042` (origem de `OP-125`) e
+`T-045` em 2026-08-20, esta com a tarefa já executada e esperando só o parecer.
 
 ## 11. Segundo alvo: o fluxo
 

@@ -49,7 +49,7 @@ Duas respostas negativas bastam para recusar.
 - **criar tarefa sem critério de morte.** É a regra que impede o sistema de rodar para sempre
   sem concluir — a falha exata do loop legado;
 - **criar acima do teto da fila.** Fila que só cresce é indistinguível de sistema quebrado;
-- **escrever em `obsidian/`**;
+- **escrever em `legacy/`**;
 - **executar a tarefa que você criou.** Criar e executar são atores distintos, e o fluxo
   confere;
 - **recusar em silêncio.** Recusa exige motivo escrito. Item parado sem decisão trava a fila,
@@ -70,7 +70,7 @@ de deixar parado:
 5. **registro** — anotar o que se sabe. Último, e legítimo.
 
 **A regra do vazio** ([[research/governanca/protocolos/pulso-da-pesquisa.md]]): se o pulso
-registrar dois períodos consecutivos com **zero hipótese testada**, a classe 3 passa à
+registrar dois pulsos consecutivos com **zero hipótese testada**, a classe 3 passa à
 frente da classe 2 até o pulso seguinte registrar ao menos uma. A classe 1 continua
 primeiro — pesquisa sobre base contestada não é pesquisa válida. Fluxo é meio; se só o
 rito anda, a ordem acima está produzindo a falha que ela existia para evitar.

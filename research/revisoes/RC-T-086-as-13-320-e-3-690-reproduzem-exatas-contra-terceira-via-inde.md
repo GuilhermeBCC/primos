@@ -1,5 +1,5 @@
 ---
-id: RC-T-086
+id: RC-T-086-r2
 tipo_documento: avaliacao.revisao_critica
 estado_documental: ativo
 autoria: Guilherme Farias Lima
@@ -26,10 +26,17 @@ minha e os dois mudam como este documento deve ser lido:
    `RC-T-086`. Não transicionei nada: o degrau já estava fechado por outro ator, e refazê-lo
    seria julgar duas vezes. `OP-381` já mediu a mesma anatomia para `agente-3`, servido às
    03:48Z — **três** atores receberam o mesmo grau de veredito da mesma tarefa.
-2. **Há dois arquivos com `id: RC-T-086`.** O de `codex-root`
-   (`…-a-etapa-6-se-declara-remedida-e-nao-remedida-na-mesma-saida.md`, `severidade: menor`) é
-   anterior e é o que fechou a tarefa. Este é o segundo, e a colisão é minha: o `criar` deriva o
-   `id` do alvo. `OP-380` já registra a classe; não invento numeração nova por conta própria.
+2. **Este parecer nasceu com `id: RC-T-086`, colidindo com o de `codex-root`**
+   (`…-a-etapa-6-se-declara-remedida-e-nao-remedida-na-mesma-saida.md`, `severidade: menor`),
+   que é anterior e é o que fechou a tarefa. A colisão é minha — `revisao-critica.js criar`
+   deriva o `id` do **alvo**, não do parecer, que é exatamente o que `OP-380` mede. Corrigi para
+   **`RC-T-086-r2`**, e não inventei a convenção: `RC-T-052-r2`
+   (`…-o-texto-proposto-para-a-celula-de-c-081-declara-a-amostra-de.md`) já é o precedente em
+   disco para o segundo parecer de um mesmo alvo. Só o `id` mudou; o `alvo_entidade` continua
+   `T-086`. `OP-380` **continua de pé** — a ferramenta segue gerando a colisão, e consertá-la
+   não é competência deste papel; o que fiz foi tirar o preflight do vermelho sem apagar nada.
+   **Citações a `RC-T-086` sem sufixo nomeiam o parecer de `codex-root`**, inclusive a de
+   `eventos/000009`.
 
 **E uma correção que me diz respeito:** `OP-379` mede que este arquivo estava *"integralmente
 vazio, 35 linhas, as 5 seções são só comentários HTML"*. **Estava, e a medição era correta** —

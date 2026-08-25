@@ -1298,7 +1298,8 @@ test("o integrador que devolveu nao vira o critico da volta seguinte, nem servid
     // o rito, porque `devolvida` e a unica saida VIVA de `em_conformidade` para estado nao
     // terminal. O que faltava era le-lo.
     const [projetada] = listTasks(root).filter((x) => x.id === "T-971");
-    assert.equal(projetada.ator_devolucao, "integrador-971");
+    // OP-220: conjunto, nao singular -- o campo lembra de TODAS as voltas.
+    assert.deepEqual(projetada.ator_devolucao, ["integrador-971"]);
 
     // 1. A fila nao serve a ordem a quem devolveu — e diz por que, em vez de silenciar.
     const paraIntegrador = selecionar(root, "integrador-971");
@@ -1355,7 +1356,7 @@ test("quem FECHA o degrau de merito tambem e critico: nao integra nem devolve a 
 
     // A projecao grava os dois, porque a exclusao precisa dos dois.
     const [projetada] = listTasks(root).filter((x) => x.id === "T-972");
-    assert.equal(projetada.ator_revisao, "critico-abre");
+    assert.deepEqual(projetada.ator_revisao, ["critico-abre"]);  // OP-220: conjunto
     assert.equal(projetada.ator_merito, "critico-fecha");
 
     // Quem ABRIU continua barrado, como sempre esteve.
@@ -2246,4 +2247,109 @@ test("OP-391, OP-392, OP-393 e OP-395: lab nasce pareado e encerra atomicamente 
     /ja esta encerrado como 'resolvida'/,
   );
   assert.equal(fs.readFileSync(arquivo, "utf8"), encerrado, "segundo encerramento nao sobrescreve o primeiro");
+});
+
+// ---------------------------------------------------------------------------
+// OP-220: `atorDe` devolvia so o ator MAIS RECENTE, entao as trancas de separacao
+// valiam so na volta corrente. Da 2a devolucao em diante, o critico e o integrador
+// da volta 1 saiam do escopo e podiam executar o conserto que eles proprios exigiram.
+//
+// A separacao que AGENTS.md 2.5 e PAPEIS.md estabelecem e POR TAREFA, nao por volta:
+// a volta 2 e conserto da volta 1, nao obra nova.
+// ---------------------------------------------------------------------------
+
+async function voltaDeJulgamento(raiz, root, id, critico, integrador, motivo) {
+  await transitionTask(root, id, "em_revisao", { reason: "revisao", ator: critico });
+  escreverParecer(raiz, id, { severidade: "maior" });
+  await transitionTask(root, id, "em_conformidade", { reason: "merito julgado", ator: critico });
+  await transitionTask(root, id, "devolvida", { reason: motivo, ator: integrador });
+  assert.equal(readTask(root, id).state.status, "devolvida");
+}
+
+async function consertoDoExecutor(root, id, executor, texto) {
+  fs.writeFileSync(path.join(root, id, "outbox", "resultado.md"), texto);
+  const lease = await transitionTask(root, id, "reivindicada",
+    { reason: "retomando para consertar o formal", ator: executor, claimTtlMs: 600_000 });
+  await transitionTask(root, id, "executando", { claimToken: lease.claimLease.token });
+  await transitionTask(root, id, "resultado_entregue",
+    { reason: "formal corrigido", claimToken: lease.claimLease.token, ator: executor });
+}
+
+test("OP-220: as trancas de separacao lembram das voltas anteriores, nao so da corrente", async () => {
+  const raiz = fs.mkdtempSync(path.join(os.tmpdir(), "research-op220-"));
+  const root = path.join(raiz, "tarefas");
+  fs.mkdirSync(root, { recursive: true });
+  try {
+    await entregar(root, "T-220", "Tarefa de teste da memoria entre voltas", "exec-220");
+
+    await voltaDeJulgamento(raiz, root, "T-220", "critico-B", "integrador-C", "defeito formal da volta 1");
+    await consertoDoExecutor(root, "T-220", "exec-220", "resultado da volta 1");
+
+    // Volta 2: com `atorDe` singular, depois desta so E e F ficam visiveis.
+    await voltaDeJulgamento(raiz, root, "T-220", "critico-E", "integrador-F", "defeito formal da volta 2");
+
+    // O criterio central: os juizes da VOLTA 1 continuam barrados.
+    for (const juiz of ["critico-B", "integrador-C"]) {
+      await assert.rejects(
+        () => transitionTask(root, "T-220", "reivindicada",
+          { reason: "conserto", ator: juiz, claimTtlMs: 600_000 }),
+        (e) => e.code === "SEPARACAO_VIOLADA",
+        `${juiz} julgou na volta 1 e nao pode consertar na volta 2`,
+      );
+    }
+
+    // ...e os da volta corrente tambem, que e a garantia que ja existia.
+    for (const juiz of ["critico-E", "integrador-F"]) {
+      await assert.rejects(
+        () => transitionTask(root, "T-220", "reivindicada",
+          { reason: "conserto", ator: juiz, claimTtlMs: 600_000 }),
+        (e) => e.code === "SEPARACAO_VIOLADA",
+        `${juiz} julgou na volta corrente e nao pode consertar`,
+      );
+    }
+
+    // Criterio 1 da OP-220: a SELECAO tambem tem de lembrar. Sem isto, a tranca so
+    // aparece na transicao -- o agente recebe a ordem, trabalha, e leva o erro no fim.
+    for (const juiz of ["critico-B", "integrador-C"]) {
+      const servida = selecionar(root, juiz);
+      assert.notEqual(servida.ordem?.tarefa, "T-220",
+        `${juiz} julgou na volta 1 e nao pode receber a ordem de conserto`);
+      assert.ok(servida.recusadas.some((r) => r.id === "T-220"),
+        `T-220 tem de aparecer em recusadas para ${juiz}: recusar em silencio esconde a fila`);
+    }
+
+    // CONTROLE, e ele e o que impede o conserto de virar livelock: o executor original
+    // continua podendo consertar. Se esta linha quebrar, a correcao foi longe demais e
+    // devolveu a tarefa ao estado que a excecao de T-070 removeu.
+    await consertoDoExecutor(root, "T-220", "exec-220", "resultado da volta 2");
+    assert.equal(readTask(root, "T-220").state.status, "resultado_entregue");
+  } finally {
+    fs.rmSync(raiz, { recursive: true, force: true });
+  }
+});
+
+test("OP-220: a projecao expoe os juizes de TODAS as voltas, nao so a ultima", async () => {
+  const raiz = fs.mkdtempSync(path.join(os.tmpdir(), "research-op220-proj-"));
+  const root = path.join(raiz, "tarefas");
+  fs.mkdirSync(root, { recursive: true });
+  try {
+    await entregar(root, "T-221", "Tarefa de teste da projecao", "exec-221");
+    await voltaDeJulgamento(raiz, root, "T-221", "critico-B", "integrador-C", "volta 1");
+    await consertoDoExecutor(root, "T-221", "exec-221", "resultado da volta 1");
+    await voltaDeJulgamento(raiz, root, "T-221", "critico-E", "integrador-F", "volta 2");
+
+    // `despertar.js` filtra a selecao sobre estes campos. Singulares, ele so exclui quem
+    // julgou por ultimo -- a mesma cegueira, um andar acima.
+    const tarefa = listTasks(root).find((t) => t.id === "T-221");
+    const revisao = [].concat(tarefa.ator_revisao ?? []);
+    const devolucao = [].concat(tarefa.ator_devolucao ?? []);
+    assert.ok(revisao.includes("critico-B"),
+      `ator_revisao devia lembrar da volta 1; veio ${JSON.stringify(tarefa.ator_revisao)}`);
+    assert.ok(revisao.includes("critico-E"), "ator_revisao devia conter a volta corrente");
+    assert.ok(devolucao.includes("integrador-C"),
+      `ator_devolucao devia lembrar da volta 1; veio ${JSON.stringify(tarefa.ator_devolucao)}`);
+    assert.ok(devolucao.includes("integrador-F"), "ator_devolucao devia conter a volta corrente");
+  } finally {
+    fs.rmSync(raiz, { recursive: true, force: true });
+  }
 });

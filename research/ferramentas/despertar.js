@@ -226,6 +226,15 @@ function registrarTentativa(dir, ator, estado) {
 // So contam as tentativas no estado ATUAL. Se a tarefa andou, o muro anterior deixou de
 // existir e a contagem recomeca — senao uma tarefa longa acabaria escalada por ter passado
 // por muitas maos legitimamente.
+// OP-220: `ator_revisao` e `ator_devolucao` viraram CONJUNTOS -- eles lembram de
+// TODAS as voltas, nao so da corrente. Comparar com === contra um array e sempre
+// falso, e o filtro desapareceria em silencio. Aceita ambos os formatos porque
+// `ator_merito` e `ator_montagem` continuam singulares de proposito.
+function envolve(campo, ator) {
+  if (!campo || !ator) return false;
+  return Array.isArray(campo) ? campo.includes(ator) : campo === ator;
+}
+
 function atoresQueBateram(dir, estado) {
   try {
     const linhas = fs.readFileSync(arquivoTentativas(dir), "utf8").split(/\r?\n/).filter(Boolean);
@@ -323,7 +332,7 @@ function selecionar(root, ator, options = {}) {
           ["ator_revisao", tarefa.ator_revisao],
           ["ator_merito", tarefa.ator_merito],
           ["ator_devolucao", tarefa.ator_devolucao],
-        ].filter(([, valor]) => valor && valor === ator).map(([campo]) => campo);
+        ].filter(([, valor]) => envolve(valor, ator)).map(([campo]) => campo);
         if (colisoes.length) {
           recusadas.push({ id: tarefa.id, motivo: `${ator} julgou esta tarefa e nao pode executar o proprio veredito; colisao em ${colisoes.join(", ")}; aguarda executor ou outro ator` });
           continue;
@@ -340,7 +349,7 @@ function selecionar(root, ator, options = {}) {
       // parecer, quem fecha `em_revisao -> em_conformidade` afirma que o merito esta julgado, e
       // nem sempre sao o mesmo ator. Medido em T-069 (OP-219): agente-3 abriu, agente-1 fechou,
       // e o despertar seguinte ofereceu `revisor-integrador` a agente-1 — um ator nos dois eixos.
-      if (faixa.estado === "em_conformidade" && ((tarefa.ator_revisao && tarefa.ator_revisao === ator) || (tarefa.ator_merito && tarefa.ator_merito === ator))) {
+      if (faixa.estado === "em_conformidade" && (envolve(tarefa.ator_revisao, ator) || (tarefa.ator_merito && tarefa.ator_merito === ator))) {
         recusadas.push({ id: tarefa.id, motivo: `${ator} julgou o merito desta tarefa (abriu ou fechou o degrau em_revisao) e nao pode atestar a conformidade; aguarda terceiro ator` });
         continue;
       }
@@ -356,7 +365,7 @@ function selecionar(root, ator, options = {}) {
       // peca 1, OP-169). As duas faixas sao as do papel `revisor-critico`; `em_conformidade`
       // fica de fora de proposito, porque ali o papel servido e o de INTEGRADOR e continuar
       // integrando a mesma tarefa e o certo.
-      if ((faixa.estado === "resultado_entregue" || faixa.estado === "em_revisao") && tarefa.ator_devolucao && tarefa.ator_devolucao === ator) {
+      if ((faixa.estado === "resultado_entregue" || faixa.estado === "em_revisao") && envolve(tarefa.ator_devolucao, ator)) {
         recusadas.push({ id: tarefa.id, motivo: `${ator} devolveu esta tarefa por defeito formal e nao pode dar o parecer de merito da volta seguinte; aguarda ator distinto` });
         continue;
       }

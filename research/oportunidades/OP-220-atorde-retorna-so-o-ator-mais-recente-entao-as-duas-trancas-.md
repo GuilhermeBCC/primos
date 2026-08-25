@@ -153,6 +153,66 @@ triagem. O conserto continua sendo pluralizar a memoria de atores e cobrir todos
 consumidores e preservando a regressao de ator elegivel. `OP-354` foi resolvida em
 2026-08-25, portanto a saida lateral necessaria contra deadlock ja existe na maquina.
 
+## Conserto aplicado em 2026-08-22
+
+`atoresDe(eventos, estadoDestino, estadoOrigem)` entrou ao lado de `atorDe` em
+`research/ferramentas/tarefas.js`: mesma varredura, acumulando em ordem de evento
+e sem duplicatas, em vez de retornar no primeiro acerto. As **seis** leituras que
+esta OP contou passaram a plural, e a sétima (`juizesDeMerito`) reusa duas delas:
+
+- `exigirSeparacao` — `devolvedores`, `criticoAbriu`, `criticoFechou` (que formam
+  `julgadoresDaEntrega`), e `devolveram` na guarda de `DESPERTAR.md` §1;
+- projeção de `listTasks` — `ator_revisao` e `ator_devolucao`, agora **conjuntos**.
+
+**As duas leituras do EXECUTOR ficaram singulares, de propósito**:
+`executorAnterior` e `executor`. Torná-las plurais barraria o executor original e
+reintroduziria o livelock que a exceção de T-070 removeu — o item 3 do critério de
+morte desta OP existe exatamente para impedir esse excesso, e o teste o afere.
+
+**O consumidor que esta OP previu como caro** era mesmo o caro:
+`research/ferramentas/despertar.js` comparava os dois campos com `===`, o que
+passa a ser sempre falso contra um array — o filtro sumiria em silêncio. Entrou um
+`envolve(campo, ator)` que aceita ambos os formatos, porque `ator_merito` e
+`ator_montagem` continuam singulares, e os três sítios passaram a usá-lo.
+
+### Os quatro itens do critério de morte
+
+1. **selecionar** — aferido: na volta 2, `selecionar(root, "critico-B")` e
+   `selecionar(root, "integrador-C")` não servem `T-220`, e a tarefa aparece em
+   `recusadas` com motivo, em vez de sumir em silêncio;
+2. **transição** — aferido: `devolvida -> reivindicada` com `critico-B` ou
+   `integrador-C` levanta `SEPARACAO_VIOLADA`, e o mesmo vale para os juízes da
+   volta corrente;
+3. **sem livelock** — aferido como controle: o executor original percorre
+   `devolvida -> reivindicada -> executando -> resultado_entregue` na volta 2 e a
+   tarefa fecha em `resultado_entregue`;
+4. **suíte** — linha de base do dia: `operacao.test.js` **69/69**. Depois do
+   conserto: **71/71**, com os dois testes novos desta OP. `nucleo.test.js` segue
+   **12/12**. Zero regressões.
+
+### Que os testes têm dente, medido
+
+Reintroduzido o defeito (`atoresDe` voltando a guardar só o último ator), **os
+dois** testes da OP-220 reprovam. Sem isso, eles seriam decoração.
+
+### Duas asserções existentes mudaram de forma, não de conteúdo
+
+`projetada.ator_devolucao` e `projetada.ator_revisao` eram comparadas com
+`assert.equal` contra string; passaram a `assert.deepEqual` contra lista de um
+elemento. O que elas afirmam é o mesmo.
+
+### O que NÃO foi feito
+
+A segunda cláusula do critério de morte — *"se `atorDe` já acumular quando a
+tarefa for aberta, a medição não se reproduz"* — foi verificada ao contrário:
+`atorDe` **retornava no primeiro acerto** quando esta tarefa foi aberta, e a
+medição se reproduziu. `atorDe` continua existindo e singular, porque as leituras
+do executor precisam dele.
+
+Não foi tocada a **OP-214**, que esta OP aponta como convergente no mesmo
+conserto. Quem triar deve relê-la: a derivação que ela chama de suficiente agora é
+plural, e o que ela pede pode já estar entregue.
+
 ## Decisão
 
 <!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->

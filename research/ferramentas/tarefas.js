@@ -373,14 +373,17 @@ function listTasks(root, options = {}) {
       // `resultado_entregue` e a do integrador. Sem o filtro, `ator_entrega` vira ele, e o
       // executor real deixa de ser barrado por "quem entregou nao revisa".
       ator_entrega: atorDe(tarefa.events, "resultado_entregue", "executando"),
-      ator_revisao: atorDe(tarefa.events, "em_revisao"),
+      // OP-220: conjunto, nao singular. `despertar.js` filtra a selecao sobre este
+      // campo; singular, ele so excluia quem julgou por ULTIMO -- a mesma cegueira
+      // das trancas, um andar acima.
+      ator_revisao: atoresDe(tarefa.events, "em_revisao"),
       // Quem FECHOU o degrau de merito, que nem sempre e quem o abriu. Sem este campo o
       // despertar serviria a ordem de integrador a quem acabou de afirmar que o merito esta
       // julgado — medido em T-069 (OP-219), com agente-3 abrindo e agente-1 fechando.
       ator_merito: atorDe(tarefa.events, "em_conformidade", "em_revisao"),
       // Quem devolveu por defeito formal. Sem este campo o despertar serviria a ordem de
       // conserto ao proprio integrador que a devolveu, e a recusa so apareceria na transicao.
-      ator_devolucao: atorDe(tarefa.events, "devolvida"),
+      ator_devolucao: atoresDe(tarefa.events, "devolvida"),
       origem_reivindicacao: ultimaTransicaoPara(tarefa.events, "reivindicada")?.payload?.estado_anterior || null,
       transicoes_historicas: tarefa.state.transicoesHistoricas || [],
       lease: leaseAtiva(taskDirectory(root, nome)),
@@ -425,6 +428,28 @@ function atorDe(eventos, estadoDestino, estadoOrigem = null) {
   return null;
 }
 
+// OP-220: `atorDe` devolve o ator MAIS RECENTE, e isso e o certo para o EXECUTOR --
+// quem entregou por ultimo e quem responde pela entrega viva. Mas e cego para as
+// trancas de separacao, que sao POR TAREFA e nao por volta: a partir da segunda
+// devolucao, o critico e o integrador da volta 1 saem do escopo e passam a poder
+// executar o conserto que eles proprios exigiram. Medido em root temporario: com
+// critico B / integrador C na volta 1 e E / F na volta 2, `B` entrava em
+// `devolvida -> reivindicada` e a tarefa saia de devolvida.
+//
+// Mesma varredura, acumulando em vez de retornar no primeiro acerto. A ordem e a
+// dos eventos (mais antigo primeiro), e duplicatas somem -- o mesmo ator julgando
+// duas voltas conta uma vez.
+function atoresDe(eventos, estadoDestino, estadoOrigem = null) {
+  const vistos = [];
+  for (const e of eventos) {
+    if (e.type !== "tarefa.transicao" || e.payload.estado_destino !== estadoDestino) continue;
+    if (estadoOrigem && e.payload.estado_anterior !== estadoOrigem) continue;
+    const ator = e.payload.ator || null;
+    if (ator && !vistos.includes(ator)) vistos.push(ator);
+  }
+  return vistos;
+}
+
 function ultimaTransicaoPara(eventos, estadoDestino) {
   for (let i = eventos.length - 1; i >= 0; i -= 1) {
     const evento = eventos[i];
@@ -467,10 +492,12 @@ function exigirSeparacao(eventos, status, ator, previous) {
     return;
   }
   const montador = atorDe(eventos, "contexto_pronto");
-  const ultimoDevolvedor = atorDe(eventos, "devolvida");
-  const criticoAbriu = atorDe(eventos, "em_revisao");
-  const criticoFechou = atorDe(eventos, "em_conformidade", "em_revisao");
-  const julgadoresDaEntrega = [ultimoDevolvedor, criticoAbriu, criticoFechou].filter(Boolean);
+  // OP-220: TODAS as voltas, nao so a corrente. A separacao de AGENTS.md 2.5 e de
+  // PAPEIS.md e por TAREFA -- a volta 2 e conserto da volta 1, nao obra nova.
+  const devolvedores = atoresDe(eventos, "devolvida");
+  const criticoAbriu = atoresDe(eventos, "em_revisao");
+  const criticoFechou = atoresDe(eventos, "em_conformidade", "em_revisao");
+  const julgadoresDaEntrega = [...devolvedores, ...criticoAbriu, ...criticoFechou];
   // Excecao de separacao da devolucao (T-070), medida antes de ser escrita: com `devolvida`
   // instalada e sem esta excecao, o roundtrip barrou o EXECUTOR ORIGINAL em
   // `devolvida -> reivindicada` com SEPARACAO_VIOLADA e a mensagem "entregou esta tarefa e
@@ -521,7 +548,8 @@ function exigirSeparacao(eventos, status, ator, previous) {
   // Medido em T-069 (OP-219): evento 000008 `resultado_entregue -> em_revisao` por agente-3,
   // evento 000009 `em_revisao -> em_conformidade` por agente-1, `RC-T-069` com
   // `ator: agente-3` — e o despertar seguinte oferecendo `revisor-integrador` a agente-1.
-  const juizesDeMerito = [criticoAbriu, criticoFechou].filter(Boolean);
+  const juizesDeMerito = [...atoresDe(eventos, "em_revisao"),
+                          ...atoresDe(eventos, "em_conformidade", "em_revisao")];
   if (executor && executor === ator) {
     throw taskError("SEPARACAO_VIOLADA", `${ator} entregou esta tarefa e nao pode julga-la. Merito e conformidade exigem ator distinto do executor (research/governanca/protocolos/revisao-critica.md secao 5).`);
   }
@@ -555,8 +583,10 @@ function exigirSeparacao(eventos, status, ator, previous) {
   // atravessa. Um ator que encontrasse a tarefa JA em `em_revisao` por mao de terceiro ainda
   // poderia fecha-la em `em_conformidade`; fechar tambem esse degrau exigiria decidir o que
   // fazer quando o critico da volta anterior e o unico ator restante, e isso nao foi medido.
-  const devolveu = atorDe(eventos, "devolvida");
-  if (status === "em_revisao" && devolveu && devolveu === ator) {
+  // OP-220: quem devolveu em QUALQUER volta nao da o parecer de merito da seguinte.
+  // Singular, o integrador da volta 1 podia ser o critico da volta 3.
+  const devolveram = atoresDe(eventos, "devolvida");
+  if (status === "em_revisao" && devolveram.includes(ator)) {
     throw taskError("SEPARACAO_VIOLADA", `${ator} devolveu esta tarefa por defeito formal (rito) e nao pode dar o parecer de merito da volta seguinte. O critico nunca coincide com o integrador (research/governanca/DESPERTAR.md secao 1): julgar o merito do conserto que voce mesmo exigiu tornaria decorativos o parecer e a propria devolucao. Aguarda ator distinto do executor e de ${ator}.`);
   }
 }
@@ -806,5 +836,5 @@ async function main(argv = process.argv.slice(2)) {
   process.stdout.write(`${JSON.stringify(result, null, 2)}\n`);
 }
 
-module.exports = { CLASSES, PRIORIDADE_MAX, PRIORIDADE_MIN, PRIORIDADE_PADRAO, atorDe, createTask, leaseAtiva, listTasks, eventHash, readEvents, readTask, recoverTask, reduceEvents, resolveWithin, transitionTask, verifyEvents };
+module.exports = { CLASSES, PRIORIDADE_MAX, PRIORIDADE_MIN, PRIORIDADE_PADRAO, atorDe, atoresDe, createTask, leaseAtiva, listTasks, eventHash, readEvents, readTask, recoverTask, reduceEvents, resolveWithin, transitionTask, verifyEvents };
 if (require.main === module) main().catch((error) => { process.stderr.write(`[${error.code || "ERROR"}] ${error.message}\n`); process.exitCode = 1; });

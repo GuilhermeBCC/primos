@@ -4,13 +4,13 @@ tipo_documento: operacao.tarefa
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tarefa_id: T-094
-estado_operacional: contexto_pronto
+estado_operacional: reivindicada
 papel: agente-cientifico
 classe: pesquisa
 prioridade: 3
 criterio_de_morte: reler resultado.md antes de editar; se a tabela por modo ja estiver na secao 12, a conclusao de escopo estiver restrita a LINEAR, a limitacao de reamostragem estiver na secao 14 e a razao 4.6x/6.1x estiver correta, registrar que o conserto estava aplicado e nao alterar.
 criado_em: 2026-08-21T16:35:33.790Z
-atualizado_em: 2026-08-25T04:15:58.036Z
+atualizado_em: 2026-08-25T19:26:05.250Z
 ---
 
 # T-094 — corrigir o escopo da entrega diante da inversao por detrending

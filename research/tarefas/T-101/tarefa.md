@@ -4,14 +4,14 @@ tipo_documento: operacao.tarefa
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tarefa_id: T-101
-estado_operacional: contexto_pronto
+estado_operacional: resultado_entregue
 papel: agente-cientifico
 lab: LAB-SATO-TATE-VERTICAL-CLIQUES
 classe: pesquisa
 prioridade: 3
 criterio_de_morte: reler o gate antes de editar; se target c3|c4 ja estiver separado de name, alvo ausente ou invalido for rejeitado, a regressao de renomeacao mantiver o veredito e countOk tautologico nao existir, registrar que o conserto estava aplicado e nao alterar.
 criado_em: 2026-08-22T00:01:23.801Z
-atualizado_em: 2026-08-25T04:18:24.969Z
+atualizado_em: 2026-08-25T19:33:42.152Z
 ---
 
 # T-101 — separar rotulo e alvo no gate parametrizavel

@@ -5,11 +5,20 @@
 // estado_documental: em_revisao
 // autoria: Guilherme Farias Lima
 // criado_em: 2026-08-24
-// atualizado_em: 2026-08-24
+// atualizado_em: 2026-08-25
 "use strict";
 
 // Gate direto para candidatas em q e a. A candidata entra como JSON de
 // monomios racionais; nenhum texto fornecido pelo usuario vira codigo.
+//
+// Contrato do JSON da candidata (conserto de RC-T-101 / OP-355):
+//   name   string  rotulo livre [A-Za-z0-9_.-]+, SEM efeito semantico;
+//   target string  obrigatorio, exatamente "c3" ou "c4"; e o UNICO campo que
+//                  escolhe a coluna de contagem confrontada. Ausente ou
+//                  desconhecido e rejeitado com erro (codigo de saida 1);
+//   terms  lista   monomios {coef, q, a}, nao vazia.
+// Trocar somente `name` nao pode alterar o veredito; a regressao
+// `controle_renomeacao` fixa isso.
 
 function gcd(a, b) {
   a = a < 0n ? -a : a;
@@ -32,6 +41,8 @@ class Rational {
   toString() { return this.d === 1n ? String(this.n) : `${this.n}/${this.d}`; }
 }
 
+const TARGETS = new Set(["c3", "c4"]);
+
 function parseCoefficient(text) {
   if (typeof text !== "string" || !/^[+-]?\d+(?:\/[1-9]\d*)?$/.test(text)) {
     throw new Error(`coeficiente racional invalido: ${JSON.stringify(text)}`);
@@ -44,9 +55,12 @@ function parseCandidate(text) {
   let value;
   try { value = JSON.parse(text); } catch (error) { throw new Error(`JSON de candidata invalido: ${error.message}`); }
   if (!value || typeof value !== "object" || Array.isArray(value)) throw new Error("candidata deve ser objeto JSON");
-  const allowedTop = new Set(["name", "terms"]);
+  const allowedTop = new Set(["name", "target", "terms"]);
   for (const key of Object.keys(value)) if (!allowedTop.has(key)) throw new Error(`campo nao autorizado na candidata: ${key}`);
   if (typeof value.name !== "string" || !/^[A-Za-z0-9_.-]+$/.test(value.name)) throw new Error("name ausente ou invalido");
+  if (typeof value.target !== "string" || !TARGETS.has(value.target)) {
+    throw new Error(`target ausente ou desconhecido: use ${[...TARGETS].map((t) => JSON.stringify(t)).join(" ou ")}`);
+  }
   if (!Array.isArray(value.terms) || value.terms.length === 0) throw new Error("terms deve ser lista nao vazia");
   const terms = value.terms.map((term, index) => {
     if (!term || typeof term !== "object" || Array.isArray(term)) throw new Error(`termo ${index} invalido`);
@@ -58,7 +72,7 @@ function parseCandidate(text) {
     if (!Number.isInteger(aPower) || aPower < 0 || aPower > 16) throw new Error(`expoente a invalido no termo ${index}`);
     return { coefficient: parseCoefficient(term.coef), qPower, aPower };
   });
-  return { name: value.name, terms };
+  return { name: value.name, target: value.target, terms };
 }
 
 function powBigInt(base, exponent) {
@@ -210,10 +224,10 @@ const CASES = [
   { q: 361, r: 19, e: 2, c3: 963870n, c4: 10483440n },
 ];
 
-const C3_JSON = JSON.stringify({ name: "c3", terms: [
+const C3_JSON = JSON.stringify({ name: "c3", target: "c3", terms: [
   { coef: "1/48", q: 3 }, { coef: "-1/8", q: 2 }, { coef: "5/48", q: 1 },
 ] });
-const C4_JSON = JSON.stringify({ name: "c4", terms: [
+const C4_JSON = JSON.stringify({ name: "c4", target: "c4", terms: [
   { coef: "1/1536", q: 4 }, { coef: "-23/1536", q: 3 },
   { coef: "103/1536", q: 2 }, { coef: "-81/1536", q: 1 },
   { coef: "4/1536", q: 2, a: 2 }, { coef: "-4/1536", q: 1, a: 2 },
@@ -226,21 +240,25 @@ function computeCases() {
   });
 }
 
-function runCandidate(candidate, measured) {
-  console.log(`\ncandidata: ${candidate.name}`);
-  console.log("regime: DIRETO (contagem no grafo de Paley sobre GF(q) nao-primo)");
-  let allCounts = true, allQHaveMatch = true;
+function runCandidate(candidate, measured, options = {}) {
+  const quiet = options.quiet === true;
+  if (!quiet) {
+    console.log(`\ncandidata: ${candidate.name} (rotulo livre, sem efeito semantico)`);
+    console.log(`alvo: ${candidate.target} (unico seletor da coluna confrontada)`);
+    console.log("regime: DIRETO (contagem no grafo de Paley sobre GF(q) nao-primo)");
+  }
+  let allQHaveMatch = true;
   for (const row of measured) {
-    const expected = candidate.name === "c3" ? row.c3 : row.c4;
-    const countOk = (candidate.name === "c3" ? row.c3 : row.c4) === expected;
-    allCounts = allCounts && countOk;
+    const expected = candidate.target === "c3" ? row.c3 : row.c4;
     const values = row.reps.map(({ a, b }) => ({ a, b, value: evaluateCandidate(candidate, row.q, a) }));
     const matching = values.filter((item) => item.value.equalsInt(expected));
     allQHaveMatch = allQHaveMatch && matching.length > 0;
-    console.log(`q=${row.q} GF(${row.r}^${row.e}) c3=${row.c3} c4=${row.c4} reps=${values.map((v) => `(a=${v.a},b=${v.b})->${v.value}`).join(";")} match=${matching.length}`);
+    if (!quiet) {
+      console.log(`q=${row.q} GF(${row.r}^${row.e}) c3=${row.c3} c4=${row.c4} esperado(${candidate.target})=${expected} reps=${values.map((v) => `(a=${v.a},b=${v.b})->${v.value}`).join(";")} match=${matching.length}`);
+    }
   }
-  const passed = allCounts && allQHaveMatch;
-  console.log(`veredito: ${passed ? "continua_valendo_em_nao_primo" : "nao_reproduz_contagem"}`);
+  const passed = allQHaveMatch;
+  if (!quiet) console.log(`veredito: ${passed ? "continua_valendo_em_nao_primo" : "nao_reproduz_contagem"}`);
   return passed;
 }
 
@@ -263,12 +281,31 @@ function regression() {
   const c4Ok = runCandidate(parseCandidate(C4_JSON), measured);
   let missingOk = false, invalidOk = false, zeroOk = false;
   try { parseCandidate(undefined); } catch (error) { missingOk = /JSON/.test(error.message); }
-  try { parseCandidate('{"name":"x","terms":[{"coef":"1","p":1}]}'); } catch (error) { invalidOk = /nao autorizada/.test(error.message); }
-  try { parseCandidate('{"name":"x","terms":[{"coef":"1/0","q":1}]}'); } catch (error) { zeroOk = /coeficiente racional invalido|denominador zero/.test(error.message); }
+  try { parseCandidate('{"name":"x","target":"c3","terms":[{"coef":"1","p":1}]}'); } catch (error) { invalidOk = /nao autorizada/.test(error.message); }
+  try { parseCandidate('{"name":"x","target":"c3","terms":[{"coef":"1/0","q":1}]}'); } catch (error) { zeroOk = /coeficiente racional invalido|denominador zero/.test(error.message); }
+  let targetMissingOk = false, targetUnknownOk = false;
+  try { parseCandidate('{"name":"c3","terms":[{"coef":"1","q":1}]}'); } catch (error) { targetMissingOk = /target ausente ou desconhecido/.test(error.message); }
+  try { parseCandidate('{"name":"c3","target":"c5","terms":[{"coef":"1","q":1}]}'); } catch (error) { targetUnknownOk = /target ausente ou desconhecido/.test(error.message); }
   console.log(`\ncontrole_argumento_ausente: ${missingOk ? "PASSOU" : "FALHOU"}`);
   console.log(`controle_variavel_nao_autorizada: ${invalidOk ? "PASSOU" : "FALHOU"}`);
   console.log(`controle_denominador_zero: ${zeroOk ? "PASSOU" : "FALHOU"}`);
-  const passed = countsOk && c3Ok && c4Ok && missingOk && invalidOk && zeroOk;
+  console.log(`controle_target_ausente: ${targetMissingOk ? "PASSOU" : "FALHOU"}`);
+  console.log(`controle_target_desconhecido: ${targetUnknownOk ? "PASSOU" : "FALHOU"}`);
+  // Renomeacao: monomios e target fixos, so o rotulo muda. Os rotulos incluem
+  // "c3" e "c4" de proposito, porque eram exatamente eles que a versao anterior
+  // usava como seletor oculto (RC-T-101, achado 1).
+  const LABELS = ["c3", "c4", "renamed", "rotulo.qualquer-1"];
+  const TERMS_BY_TARGET = { c3: JSON.parse(C3_JSON).terms, c4: JSON.parse(C4_JSON).terms };
+  let renameOk = true;
+  for (const target of ["c3", "c4"]) {
+    const verdicts = LABELS.map((name) => runCandidate(
+      parseCandidate(JSON.stringify({ name, target, terms: TERMS_BY_TARGET[target] })), measured, { quiet: true }));
+    const stable = verdicts.every((v) => v === verdicts[0]);
+    renameOk = renameOk && stable;
+    console.log(`controle_renomeacao target=${target} rotulos=${LABELS.join(",")} vereditos=${verdicts.map((v) => (v ? "continua_valendo_em_nao_primo" : "nao_reproduz_contagem")).join(",")} estado=${stable ? "PASSOU" : "FALHOU"}`);
+  }
+  const passed = countsOk && c3Ok && c4Ok && missingOk && invalidOk && zeroOk
+    && targetMissingOk && targetUnknownOk && renameOk;
   console.log(`estado_execucao: ${passed ? "passou" : "falhou"}`);
   console.log("limite_epistemologico: continuar valendo em GF(q) nao-primo e o veredito literal do gate; nao implica que a formula seja nova nem vazia.");
   return passed ? 0 : 2;
@@ -278,7 +315,7 @@ function main(argv) {
   if (argv.length === 1 && argv[0] === "--regression") return regression();
   const index = argv.indexOf("--candidate-json");
   if (index < 0 || !argv[index + 1]) {
-    console.error("uso: gate-tautologia-cli.js --candidate-json '<json>' | --regression");
+    console.error("uso: gate-tautologia-cli.js --candidate-json '{\"name\":\"<rotulo>\",\"target\":\"c3|c4\",\"terms\":[{\"coef\":\"1/48\",\"q\":3}]}' | --regression");
     return 1;
   }
   try {

@@ -12,7 +12,7 @@ atualizado_em: 2026-08-25
 **Gerado por** `node research/ferramentas/oportunidades.js fila`. Não editar à mão:
 divergência entre esta projeção e os documentos é defeito da projeção.
 
-Total: 411.
+Total: 413.
 
 A coluna **evidência** compara os digests de `medido_em` com os arquivos no disco de
 hoje: `ok` = intacta, `movida` = o que a oportunidade mediu mudou depois de ela ser
@@ -266,6 +266,8 @@ não aferível por declaração. `movida` bloqueia a triagem até alguém reler 
 | OP-408 | `defeito` | aberta | ok | T-072 | 2026-08-25 | [[research/oportunidades/OP-408-a-guarda-de-sha256-do-bundle-congela-o-fonte-compartilhado-i]] |
 | OP-409 | `defeito` | aberta | ok | T-048, revisao critica de merito da reentrega (agente-2, 2026-08-25), secao 8 declarada e nao roteada pelo executor | 2026-08-25 | [[research/oportunidades/OP-409-a-ordem-de-verificacao-do-revisor-integrador-roda-contra-o-f]] |
 | OP-411 | `defeito` | aberta | **movida** | T-048, preflight de encerramento do revisor-integrador em 2026-08-25T18:52Z | 2026-08-25 | [[research/oportunidades/OP-411-op-410-foi-escrita-fora-de-oportunidades-js-classe-invalida]] |
+| OP-413 | `defeito` | aberta | — | T-083 (despertar de agente-1, 2026-08-25) | 2026-08-25 | [[research/oportunidades/OP-413-a-guarda-julgador-executor-de-tarefas-js-521-nao-tem-espelho]] |
+| OP-414 | `registro` | aberta | — | decisao do dono, 2026-08-25: o alvo e excluir legacy/, nao remendar as referencias | 2026-08-25 | [[research/oportunidades/OP-414-o-alvo-declarado-passa-a-ser-excluir-legacy-e-a-distancia-me]] |
 
 ## Aceitas
 

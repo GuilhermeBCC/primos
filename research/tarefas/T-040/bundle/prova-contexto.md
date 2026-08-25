@@ -1,13 +1,13 @@
 ---
-id: bundle:ceb5e9eb-c735-4984-bf39-84b328deb8c8:prova-contexto
+id: bundle:564012bd-bfe2-426b-bed4-838f101a93b0:prova-contexto
 tipo_documento: avaliacao.auditoria
 estado_documental: final
 autoria: Guilherme Farias Lima
 gerado_por: montador-contexto
-bundle_id: bundle:ceb5e9eb-c735-4984-bf39-84b328deb8c8
+bundle_id: bundle:564012bd-bfe2-426b-bed4-838f101a93b0
 tarefa_sha256: 78224eb95e3e41b5f87e1d83d60caeed1fc55577881e4b36e3374f15ed1d20b2
 manifesto_propriedade_sha256: 130ccb3ac16d3025155666d66e90ea13584025ae2aa6de26c5328db6f8c730ce
-contexto_sha256: f64fb48e720e4f622b8a4a5f7344109004b156fd0c0e1d2e972af95e5edb7972
+contexto_sha256: 911ddfa04a8710f7ce70281065f4fbde79ef2116b13ef38a907f8df2f5742881
 ---
 
 # Prova de contexto
@@ -19,6 +19,9 @@ contexto_sha256: f64fb48e720e4f622b8a4a5f7344109004b156fd0c0e1d2e972af95e5edb797
 | SRC-BRAIN-REGISTRY | legacy/brain/REGISTRY.md | obsidian | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 35690 |
 | SRC-BRAIN-STATE | legacy/brain/.research/STATE.md | obsidian | 1abcb23d25b020939d75ddcf6ea497a8451f168bea10069d5873b6b5168127ab | 3326 |
 | SRC-BRAIN-RETRACTIONS | legacy/brain/.research/RETRACTIONS.md | obsidian | 662e222bdca8dd60c6e7493c003e7a18c0b2a4b24e7710212c0568f8ecda902d | 2593 |
+| RC-T-040 | research/revisoes/RC-T-040-fidelidade-65-65-confirmada-mas-a-concentracao-do-risco-r-13.md | research | 64aeb2bfeee1b95293cb95515090fc0bf11e899f2bf8bb563479dce082852686 | 16436 |
+| OP-102 | research/oportunidades/OP-102-divisao-sim-talvez-do-lote-sato-s4-nao-segue-a-assinatura-qu.md | research | 8de22538ebbac01d1299f312795ba3b99732cc64f959be25e9bcad948826c0a2 | 6276 |
+| OP-094 | research/oportunidades/OP-094-preparar-linhagem-js-trunca-id-e-nome-de-arquivo-em-54-chars.md | research | 9d5c0f75b6d5c6423cb0944e3a02954008fc735fad48b9c05cc10c8342445ecc | 5240 |
 | research.manifesto | research/MANIFESTO.md | research | bd653976788a6836a9930af55b3a951609d752e89f1e9ecb7dca0391d1c6b653 | 6101 |
 | research.taxonomia.documentos.v1 | research/taxonomia/documentos.md | research | 159494c95a1e0de09d5c7c468a56f044f43bead4f0f3f6bff76cde63f8c451ee | 6430 |
 | research.taxonomia.enunciados.v1 | research/taxonomia/enunciados.md | research | eb92e1a59d4ee065a4e08f24e63271ca8ce96f67a45a2b1a7d3d295a8cd3210c | 3882 |
@@ -60,4 +63,4 @@ contexto_sha256: f64fb48e720e4f622b8a4a5f7344109004b156fd0c0e1d2e972af95e5edb797
 | referencia | motivo |
 |---|---|
 
-Total de bytes de origem: 370645. Limite: 1000000.
+Total de bytes de origem: 400080. Limite: 1000000.

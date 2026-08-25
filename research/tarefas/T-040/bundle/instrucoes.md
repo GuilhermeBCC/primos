@@ -1,10 +1,10 @@
 ---
-id: bundle:ceb5e9eb-c735-4984-bf39-84b328deb8c8:instrucoes
+id: bundle:564012bd-bfe2-426b-bed4-838f101a93b0:instrucoes
 tipo_documento: operacao.briefing
 estado_documental: final
 autoria: Guilherme Farias Lima
 gerado_por: montador-contexto
-bundle_id: bundle:ceb5e9eb-c735-4984-bf39-84b328deb8c8
+bundle_id: bundle:564012bd-bfe2-426b-bed4-838f101a93b0
 ---
 
 # Instrucoes
@@ -21,6 +21,6 @@ O QUE NAO FAZER: nao remedir nada, nao rodar script nenhum, nao reabrir a migrac
 
 CRITERIO DE ACEITACAO: a entrega mostra, para cada uma das tres, o texto antes e o texto depois, e declara explicitamente que nenhuma medicao foi refeita.
 
-Use somente o bundle. Nao leia o repositorio nem escreva fora da outbox. Se faltar contexto, registre a lacuna sem pesquisar por conta propria.
+Use somente o bundle para fontes. A unica excecao de leitura sao os dois proprios alvos vivos da allowlist (`outbox/resultado.md` e `outbox/auditoria-fidelidade-stv-s4.md`), que precisam ser preservados e editados no lugar; seus digests antes da montagem foram, respectivamente, `2396f59151386c6e048c2c689dc8a4aafcc42c74e22214cd1b478c471a59ce9f` e `c2ab02d5582f73c232e23ff58449b6e2c809f86083138a403e0b2a104f8818c9`. Nao leia o restante do repositorio nem escreva fora da outbox. Se faltar contexto, registre a lacuna sem pesquisar por conta propria.
 
 Afirmacao sobre o estado do repositorio nomeia o comando que a produziu (AGENTS.md 2.10): o script que rodou, o grep, o teste que passou. Se veio de LER e nao de RODAR, escreva como leitura ('lendo X, parece que...'). Isso vale para o que voce apresenta como fato — o que um arquivo contem, o que uma ferramenta faz, se algo existe, se um defeito reproduz —, nao para juizo nem para hipotese declarada. Afirmacao sem comando e nao-verificada e nao sustenta conclusao.

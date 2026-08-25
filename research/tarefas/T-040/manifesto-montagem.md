@@ -29,7 +29,7 @@ O QUE NAO FAZER: nao remedir nada, nao rodar script nenhum, nao reabrir a migrac
 
 CRITERIO DE ACEITACAO: a entrega mostra, para cada uma das tres, o texto antes e o texto depois, e declara explicitamente que nenhuma medicao foi refeita.
 
-Use somente o bundle. Nao leia o repositorio nem escreva fora da outbox. Se faltar contexto, registre a lacuna sem pesquisar por conta propria.
+Use somente o bundle para fontes. A unica excecao de leitura sao os dois proprios alvos vivos da allowlist (`outbox/resultado.md` e `outbox/auditoria-fidelidade-stv-s4.md`), que precisam ser preservados e editados no lugar; seus digests antes da montagem foram, respectivamente, `2396f59151386c6e048c2c689dc8a4aafcc42c74e22214cd1b478c471a59ce9f` e `c2ab02d5582f73c232e23ff58449b6e2c809f86083138a403e0b2a104f8818c9`. Nao leia o restante do repositorio nem escreva fora da outbox. Se faltar contexto, registre a lacuna sem pesquisar por conta propria.
 
 ## Arquivos
 
@@ -38,6 +38,9 @@ Use somente o bundle. Nao leia o repositorio nem escreva fora da outbox. Se falt
 | SRC-BRAIN-REGISTRY | legacy/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | fonte cientifica autoritativa |
 | SRC-BRAIN-STATE | legacy/brain/.research/STATE.md | 1abcb23d25b020939d75ddcf6ea497a8451f168bea10069d5873b6b5168127ab | fonte cientifica autoritativa |
 | SRC-BRAIN-RETRACTIONS | legacy/brain/.research/RETRACTIONS.md | 662e222bdca8dd60c6e7493c003e7a18c0b2a4b24e7710212c0568f8ecda902d | fonte cientifica autoritativa |
+| RC-T-040 | research/revisoes/RC-T-040-fidelidade-65-65-confirmada-mas-a-concentracao-do-risco-r-13.md | 64aeb2bfeee1b95293cb95515090fc0bf11e899f2bf8bb563479dce082852686 | parecer que especifica verbatim os tres consertos |
+| OP-102 | research/oportunidades/OP-102-divisao-sim-talvez-do-lote-sato-s4-nao-segue-a-assinatura-qu.md | 8de22538ebbac01d1299f312795ba3b99732cc64f959be25e9bcad948826c0a2 | medicao que substitui a afirmacao de concentracao de R-13 |
+| OP-094 | research/oportunidades/OP-094-preparar-linhagem-js-trunca-id-e-nome-de-arquivo-em-54-chars.md | 9d5c0f75b6d5c6423cb0944e3a02954008fc735fad48b9c05cc10c8342445ecc | quarta divergencia e exposicao 2/65 |
 | research.manifesto | research/MANIFESTO.md | bd653976788a6836a9930af55b3a951609d752e89f1e9ecb7dca0391d1c6b653 | perfil normativo e papel |
 | research.taxonomia.documentos.v1 | research/taxonomia/documentos.md | 159494c95a1e0de09d5c7c468a56f044f43bead4f0f3f6bff76cde63f8c451ee | perfil normativo e papel |
 | research.taxonomia.enunciados.v1 | research/taxonomia/enunciados.md | eb92e1a59d4ee065a4e08f24e63271ca8ce96f67a45a2b1a7d3d295a8cd3210c | perfil normativo e papel |

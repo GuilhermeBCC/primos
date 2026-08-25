@@ -4,14 +4,14 @@ tipo_documento: operacao.tarefa
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tarefa_id: T-040
-estado_operacional: montando_contexto
+estado_operacional: contexto_pronto
 papel: agente-cientifico
 lab: LAB-SATO-TATE-VERTICAL-CLIQUES
 classe: migracao
 prioridade: 5
 isencao_criterio_de_morte: transcricao verbatim: a correcao e o digest da origem conferir na integracao, nao uma medicao que possa falsear hipotese
 criado_em: 2026-08-14T22:51:58.899Z
-atualizado_em: 2026-08-25T04:00:44.463Z
+atualizado_em: 2026-08-25T04:02:40.775Z
 ---
 
 # T-040 — aplicar na outbox as tres edicoes de texto do 'Menor conserto' de RC-T-040 (reescopo de conserto, filha logica de T-001/OP-016)

@@ -62,10 +62,19 @@ const LIMIARES = {
   // Janela da espera RECENTE, em dias. `media_horas` e cumulativa vitalicia (OP-225) e nao
   // serve de gatilho: o denominador so cresce, entao ela amortece por construcao. A janela
   // conta so as passagens que FECHARAM nela, e por isso o denominador nao herda a historia.
-  // 2d e escolha medida, nao arbitraria: varrendo 0,5/1/2/3/5/7/10d contra os oito pontos de
-  // RES-T-047 secao 4, W>=5d cobre 40 a 61 das 71 passagens e a serie recai na faixa da
+  // 2d e escolha POS-HOC, e nao calibracao validada. Ela saiu de varrer 0,5/1/2/3/5/7/10d
+  // contra os oito pontos de RES-T-047 secao 4 DEPOIS de ver a varredura, sobre os mesmos oito
+  // pontos que a validam: W>=5d cobre 40 a 61 das 71 passagens e a serie recai na faixa da
   // cumulativa (amplitude 2,4x contra 3,7x); W=1d cai a n=1 num dos pontos, pequeno demais
-  // para media. W=2d mantem n entre 14 e 22 e amplitude 4,4x. Medido em T-072.
+  // para media; W=2d mantem n entre 14 e 22 e amplitude 4,4x. A propria entrega que a produziu
+  // declara isso como sua limitacao principal (RES-T-072 secao 12 item 1).
+  // T-106 tentou refazer a escolha FORA da amostra e NAO conseguiu: nos cinco instantes de
+  // 12:00Z de 20 a 24/ago, W=0,5d tem mediana de n = 0 e W=1d mediana 6, ambos abaixo do piso
+  // de 10 fechamentos por janela que o criterio de morte pre-registrado exigia, e a tarefa
+  // falhou por FALTA DE DADO (medianas 3 e 6 numa grade de 6 em 6h com 21 instantes: o
+  // veredito nao e do passo da grade). O valor 2 permanece por ausencia de razao medida para
+  // troca-lo, e nao por ter passado em validacao fora da amostra.
+  // Medido em T-072 (dentro da amostra) e em T-106 (tentativa fora da amostra, RES-T-106).
   janelaRecenteDias: 2,
   // Gatilho por RAZAO, e nao por hora absoluta: quantas vezes a espera recente supera a
   // cumulativa do mesmo estado. Razao e livre de escala, entao nao precisa ser reajustada

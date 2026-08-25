@@ -4,13 +4,13 @@ tipo_documento: operacao.tarefa
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tarefa_id: T-106
-estado_operacional: contexto_pronto
+estado_operacional: resultado_entregue
 papel: agente-cientifico
 classe: pesquisa
 prioridade: 3
 criterio_de_morte: usar 20/ago em diante como amostra de validacao independente e escolher `W` por
 criado_em: 2026-08-24T22:53:08.629Z
-atualizado_em: 2026-08-25T00:18:21.370Z
+atualizado_em: 2026-08-25T01:40:09.105Z
 ---
 
 # T-106 — calibrar a janela `janelaRecenteDias` fora da amostra

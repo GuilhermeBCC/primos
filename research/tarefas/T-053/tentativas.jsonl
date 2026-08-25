@@ -3,3 +3,4 @@
 {"ator":"saneamento-a","estado":"em_conformidade"}
 {"ator":"saneamento-b","estado":"em_conformidade"}
 {"ator":"agente-2","estado":"em_conformidade","recusa":true}
+{"ator":"agente-3","estado":"em_conformidade","recusa":true}

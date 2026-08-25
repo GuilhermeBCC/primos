@@ -5,10 +5,10 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 alvo_entidade: T-101
 severidade: bloqueante
-estado: aberta
+estado: resolvida
 origem: T-101
 criado_em: 2026-08-24
-atualizado_em: 2026-08-24
+atualizado_em: 2026-08-25
 ---
 
 # RC-T-101 — Nome livre seleciona silenciosamente a contagem-alvo

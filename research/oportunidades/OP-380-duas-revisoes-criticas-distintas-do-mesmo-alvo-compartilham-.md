@@ -5,7 +5,7 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: nao-classificada
-estado: aberta
+estado: encerrada
 origem: T-086
 papel_alvo: revisor-critico
 criado_em: 2026-08-25
@@ -100,3 +100,11 @@ Buscado por `id` repetido em `research/revisoes/` e pelas oportunidades abertas 
 distinta — la o defeito e severidade sem corpo, aqui e identificador sem unicidade, e
 consertar uma nao conserta a outra. `OP-134` (`criar` imprime lembrete e nao regenera a
 projecao) e do mesmo grupo de ferramentas mas mede a projecao da fila, nao o `id`.
+
+## Decisão
+
+Encerrada em 2026-08-25. `revisao-critica.js criar` preserva o ID historico da primeira
+rodada (`RC-<alvo>`) e numera os pareceres seguintes como `-r2`, `-r3` etc. O mesmo ato
+agora cria o historico companheiro; se essa segunda escrita falha, o parecer parcial e
+desfeito. A regressao cria dois pareceres do mesmo alvo, confere IDs distintos e os dois
+ledgers.

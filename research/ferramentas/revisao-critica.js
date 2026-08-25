@@ -5,7 +5,7 @@
 // estado_documental: ativo
 // autoria: Guilherme Farias Lima
 // criado_em: 2026-08-11
-// atualizado_em: 2026-08-11
+// atualizado_em: 2026-08-25
 "use strict";
 
 // Emite e indexa pareceres de merito conforme
@@ -151,7 +151,20 @@ function criar(options) {
   const titulo = String(options.titulo || "").trim();
   if (titulo.length < 15) throw new Error("--titulo obrigatorio, com no minimo 15 caracteres");
   const data = options.data && options.data !== "true" ? options.data : dataLocal();
-  const id = `RC-${alvo}`;
+  const idBase = `RC-${alvo}`;
+  const idsExistentes = new Set(
+    fs.existsSync(DIRETORIO)
+      ? varrerPareceres(DIRETORIO, PROJECT_ROOT)
+        .filter((parecer) => parecer.alvo === alvo)
+        .map((parecer) => String(parecer.id || ""))
+      : [],
+  );
+  let id = idBase;
+  if (idsExistentes.has(idBase)) {
+    let rodada = 2;
+    while (idsExistentes.has(`${idBase}-r${rodada}`)) rodada += 1;
+    id = `${idBase}-r${rodada}`;
+  }
   const destino = path.join(DIRETORIO, `${id}-${slug(titulo)}.md`);
   if (fs.existsSync(destino)) throw new Error(`parecer ja existe: ${path.relative(PROJECT_ROOT, destino)}`);
   fs.mkdirSync(DIRETORIO, { recursive: true });
@@ -195,6 +208,18 @@ function criar(options) {
     "",
   ].join("\n");
   fs.writeFileSync(destino, corpo, "utf8");
+  try {
+    createHistory(destino, {
+      motivo: `parecer ${id} criado para ${alvo} por ${ator}`,
+      papel: "revisor-critico",
+      origem: options.origem && options.origem !== "true" ? options.origem : "revisao critica avulsa",
+      data,
+      root: PROJECT_ROOT,
+    });
+  } catch (error) {
+    fs.rmSync(destino, { force: true });
+    throw error;
+  }
   return { id, arquivo: path.relative(PROJECT_ROOT, destino).split(path.sep).join("/"), data };
 }
 
@@ -208,7 +233,7 @@ function main(argv) {
   if (comando === "criar") {
     const r = criar(opts);
     console.log(`${r.id} -> ${r.arquivo}`);
-    console.log(`preencha o parecer e crie o historico: node research/ferramentas/historico.js criar ${r.arquivo} --motivo <causa>`);
+    console.log(`historico criado no mesmo ato: ${r.arquivo.replace(/\.md$/, ".log.md")}`);
     return 0;
   }
   if (comando === "resolver" || comando === "retirar") {

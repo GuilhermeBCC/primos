@@ -5,7 +5,7 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: nao-classificada
-estado: aberta
+estado: encerrada
 origem: T-052 rodada 4 (proposta do executor agente-1, confirmada por agente-2 como revisor-critico); medida em outbox/resultado.md secao 13
 papel_alvo: agente-cientifico
 criado_em: 2026-08-25
@@ -88,4 +88,8 @@ esta OP decide se a divergencia merece fila propria.
 
 ## Decisão
 
-<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+Encerrada em 2026-08-25. A regra foi incorporada ao papel
+`agente-cientifico`: comandos Git que carregam revisoes com `^` passam por argv
+(`execFileSync` ou `spawnSync`), sem shell, e geradores de artefato antes/depois abortam
+quando os dois estados coincidem, salvo igualdade pre-registrada. A regressao automatizada
+`OP-403: papel exige Git sem shell e guarda antes/depois distinto` verifica as duas guardas.

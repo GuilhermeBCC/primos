@@ -5,7 +5,7 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: residuo-de-conserto
-estado: aberta
+estado: encerrada
 origem: T-057 (proposta 4 do executor agente-1, confirmada por agente-2 no parecer RC-T-057)
 papel_alvo: planejador
 criado_em: 2026-08-19
@@ -90,4 +90,9 @@ Buscado em `research/oportunidades/` por `carimb`, `agente-cientifico`, `classe`
 
 ## Decisao
 
-<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+**Encerrada em 2026-08-25.** `propor.js confirmar` agora preserva `classe:` e `papel:`
+opcionais declarados no bloco; sem declaracao, mantem os padroes historicos
+`pesquisa`/`agente-cientifico`. A prioridade permanece 3 deliberadamente, pois ordenar a
+fila nao pertence ao executor. A regressao confirmou uma proposta
+`plataforma`/`diretor`, e a suite completa passou com 66/66 testes. `T-069` e `T-070` nao
+sao reescritas retroativamente.

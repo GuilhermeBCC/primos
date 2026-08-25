@@ -4,13 +4,13 @@ tipo_documento: operacao.tarefa
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tarefa_id: T-052
-estado_operacional: em_conformidade
+estado_operacional: concluida
 papel: agente-cientifico
 classe: plataforma
 prioridade: 0
 criterio_de_morte: reler a outbox antes de editar; se o campo Claim da secao 6 e a nota da secao 4.4 ja nomearem os 95 primos, 13 <= p <= 1201, ao lado de 1,4123 e 1,6872, registrar que o conserto ja estava aplicado e nao alterar o texto.
 criado_em: 2026-08-16T13:35:58.566Z
-atualizado_em: 2026-08-25T14:31:01.498Z
+atualizado_em: 2026-08-25T16:52:30.522Z
 ---
 
 # T-052 — corrigir o rotulo de amostra nas duas pecas propostas para C-081

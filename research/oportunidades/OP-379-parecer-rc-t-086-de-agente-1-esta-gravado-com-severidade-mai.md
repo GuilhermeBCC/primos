@@ -5,7 +5,7 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: conclusao-alem-da-amostra
-estado: aberta
+estado: encerrada
 origem: T-086
 papel_alvo: revisor-critico
 criado_em: 2026-08-25
@@ -73,3 +73,10 @@ sem registro — mas as duas medem o **texto de uma entrega**, e nenhuma mede a 
 um parecer gravada sem corpo**, que e o objeto aqui. `OP-380` (id duplicado entre os dois
 `RC-T-086`) foi aberta na mesma rodada e e causa distinta: aquela e de identificacao, esta e
 de lastro.
+
+## Decisão
+
+Encerrada em 2026-08-25 pelo criterio de morte. A varredura dos pareceres encontrou 42
+documentos com severidade `maior` ou `bloqueante` e zero com as cinco secoes obrigatorias
+vazias. O parecer transitorio de `T-086` foi preenchido e resolvido; sem segunda ocorrencia,
+nao se adiciona uma porta geral ao criador.

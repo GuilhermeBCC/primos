@@ -5,7 +5,7 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: residuo-de-conserto
-estado: aberta
+estado: encerrada
 origem: T-071
 papel_alvo: agente-cientifico
 criado_em: 2026-08-24
@@ -68,4 +68,7 @@ texto da tarefa com o repositorio, nao a forca da asercao. `OP-317`, citada no c
 
 ## Decisão
 
-<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+**Encerrada em 2026-08-25.** O fallback de `raizLegada` foi preservado para consumidores
+que leem arquivos. A regressao que apenas comparava texto agora afirma primeiro que a raiz
+resolvida existe em disco; assim, checkout sem `legacy/` nem `obsidian/` falha no teste que
+declara proteger essa origem. O teste focal passou.

@@ -177,6 +177,9 @@ test("planejador monta automaticamente nucleo, papel, normas e fonte pedida", as
   // de cada entidade, e ela virou `legacy/` no commit 425706c. Um literal aqui afirma onde o
   // legado morava, e o que o teste quer afirmar e que o manifesto cita a origem DECLARADA.
   const raiz = raizLegada(PROJECT_ROOT);
+  // OP-363: o fallback de raizLegada e util para consumidores que vao ler e falhar no
+  // caminho esperado. Este teste so comparava texto e aceitaria o fallback sem raiz alguma.
+  assert.equal(fs.existsSync(path.join(PROJECT_ROOT, raiz)), true, `raiz legada resolvida nao existe: ${raiz}`);
   assert.match(manifest, new RegExp(`SRC-BRAIN-REGISTRY \\| ${raiz}/brain/REGISTRY\\.md`));
   assert.match(manifest, new RegExp(`SRC-BRAIN-ROADMAP \\| ${raiz}/brain/ROADMAP\\.md`));
   assert.match(manifest, /research\.papel\.agente-cientifico\.v1/);
@@ -470,7 +473,7 @@ test("OP-378: congelamento barra proposta de pesquisa na admissao e preserva pla
     assert.equal(r.recusadas.length, 2);
     assert.ok(r.recusadas.every((x) => /congelada por OP-378/.test(x.motivo)));
     assert.equal(readTask(root, r.criadas[0].id).state.classe, "plataforma");
-    assert.equal(readTask(root, r.criadas[0].id).state.role, "diretor");
+    assert.equal(readTask(root, r.criadas[0].id).state.papel, "diretor");
   } finally {
     fs.rmSync(raiz, { recursive: true, force: true });
   }
@@ -1905,6 +1908,13 @@ test("todo bundle entrega a regra 2.10, porque o papel manda nao ler AGENTS.md",
   assert.ok(instrucoes.indexOf("Leia apenas as fontes congeladas") < instrucoes.indexOf("AGENTS.md 2.10"));
 });
 
+test("OP-403: papel exige Git sem shell e guarda antes/depois distinto", () => {
+  const papel = fs.readFileSync(path.join(PROJECT_ROOT, "research", "governanca", "papeis", "agente-cientifico.md"), "utf8");
+  assert.match(papel, /execFileSync\("git", \[argumentos\.\.\.\]\)/);
+  assert.match(papel, /Nao use `execSync\("git \.\.\."\)`/);
+  assert.match(papel, /aborta quando as duas versoes sao identicas/);
+});
+
 test("totalBytes nao conta duas vezes o arquivo que e fonte E manifesto de propriedade", async (t) => {
   const f = await fixture(t);
   // O caso real, medido no bundle de T-042 em 2026-08-16: `research.migracao.propriedade.v1`
@@ -2088,4 +2098,22 @@ test("OP-108 e OP-357: criar parecer exige ator real e preserva identidade valid
   );
   assert.equal(relido.ator, "critico-roundtrip-108");
   assert.equal(relido.arquivo, criado.arquivo);
+  assert.equal(
+    fs.existsSync(path.join(raizTemporaria, criado.arquivo.replace(/\.md$/, ".log.md"))),
+    true,
+    "o parecer nasce com historico companheiro",
+  );
+
+  const segundaRodada = criar({
+    alvo: "T-998",
+    severidade: "maior",
+    titulo: "segundo parecer do mesmo alvo com id proprio",
+    ator: "critico-roundtrip-380",
+  });
+  assert.equal(criado.id, "RC-T-998");
+  assert.equal(segundaRodada.id, "RC-T-998-r2");
+  assert.equal(
+    fs.existsSync(path.join(raizTemporaria, segundaRodada.arquivo.replace(/\.md$/, ".log.md"))),
+    true,
+  );
 });

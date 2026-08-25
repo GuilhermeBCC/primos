@@ -4,7 +4,7 @@ tipo_documento: governanca.papel
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 criado_em: 2026-08-04
-atualizado_em: 2026-08-10
+atualizado_em: 2026-08-25
 ---
 
 # Papel: agente-cientifico
@@ -92,6 +92,19 @@ algarismos significativos. Nunca escreva valor absoluto com o símbolo `%`.
 
 Número sem fonte regenerável é **não-verificado** e não sustenta nada. Cinco erros
 documentais reais tinham a mesma anatomia: código certo, documentação errada.
+
+## 6.5 Comando de proveniencia nao passa por shell
+
+Ao automatizar Git por Node, passe programa e argumentos separadamente com
+`execFileSync("git", [argumentos...])` ou `spawnSync`. Nao use `execSync("git ...")` para
+revisoes que contenham `^`: no Windows, `cmd.exe` consome o acento circunflexo como escape,
+e `git show SHA^:arquivo` pode virar `git show SHA:arquivo` com `exit=0`, fabricando um
+"antes" identico ao "depois".
+
+Gerador de antes/depois tambem aborta quando as duas versoes sao identicas, salvo quando a
+igualdade e o objeto explicitamente pre-registrado. Obter o SHA do pai por extenso antes da
+leitura e uma alternativa valida. A regra vale para evidencia de proveniencia; nao muda o
+objeto cientifico nem autoriza leitura fora do bundle.
 
 ## 7. Anomalia não se silencia
 

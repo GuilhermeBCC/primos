@@ -5,10 +5,10 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 alvo_entidade: T-053
 severidade: maior
-estado: aberta
+estado: resolvida
 origem: revisao critica avulsa
 criado_em: 2026-08-20
-atualizado_em: 2026-08-20
+atualizado_em: 2026-08-25
 ---
 
 # RC-T-053 — o veredito inconclusivo repousa numa ambiguidade que a propria hipotese pre-registrada resolve: sob as duas leituras a entrega tinha resposta determinada, e nenhuma foi dada

@@ -4,13 +4,13 @@ tipo_documento: operacao.tarefa
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tarefa_id: T-074
-estado_operacional: contexto_pendente
+estado_operacional: bloqueada
 papel: agente-cientifico
 classe: pesquisa
 prioridade: 3
 criterio_de_morte: falha se toda uma das 7 couber exatamente numa base com potencia impar de u, ajustada em 16 primos e predizendo 4 primos cegos enumerados depois do ajuste, porque entao sao forma fechada em Z[p,u] como as outras 29 e o residuo desta linha e zero; falha tambem se, estendida a base ate grau total 6 em (p,u), nenhuma das 7 for predita corretamente em nenhum primo cego, porque ai o que falhou foi o metodo de ajuste e nao ha achado sobre as orbitas.
 criado_em: 2026-08-20T04:25:47.996Z
-atualizado_em: 2026-08-25T16:34:17.676Z
+atualizado_em: 2026-08-25T22:10:03.883Z
 ---
 
 # T-074 — as 7 orbitas que fecham em 16 primos e nao tem forma fechada em (p, u^2)

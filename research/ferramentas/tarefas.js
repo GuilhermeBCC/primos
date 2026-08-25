@@ -369,6 +369,12 @@ function listTasks(root, options = {}) {
       atualizado_em: tarefa.state.updatedAt,
       eventos: tarefa.events.length,
       ator_montagem: atorDe(tarefa.events, "contexto_pronto"),
+      // OP-222: enquanto a montagem ainda nao chegou a `contexto_pronto`, o evento de
+      // entrada e a unica identidade disponivel. Projeta-la impede que dois montadores
+      // recebam a mesma pasta e disputem um bundle que, por contrato, precisa nascer vazio.
+      ator_montagem_em_curso: tarefa.state.status === "montando_contexto"
+        ? atorDe(tarefa.events, "montando_contexto")
+        : null,
       // Origem filtrada: depois de uma devolucao (OP-077), a transicao mais recente para
       // `resultado_entregue` e a do integrador. Sem o filtro, `ator_entrega` vira ele, e o
       // executor real deixa de ser barrado por "quem entregou nao revisa".

@@ -5,7 +5,7 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: divergencia-nao-comparada
-estado: aberta
+estado: encerrada
 origem: T-079
 papel_alvo: revisor-critico
 criado_em: 2026-08-20
@@ -70,4 +70,10 @@ ela mede a tabela de severidades, campo diferente. Nenhuma duplicata encontrada.
 
 ## Decisão
 
-<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+Encerrada em 2026-08-25 em favor da lista normativa do papel. O template agora usa a
+constante testável `SECOES_PARECER` com as cinco seções de §9; `Menor conserto` permanece
+dentro de cada item de `Achados`, como a própria norma prescreve, e a quinta seção voltou a
+ser `Oportunidades`. A regressão `OP-272: secoes do template de parecer coincidem com a saida
+normativa` passou pelo comando
+`node --test --test-name-pattern "OP-272" research/testes/operacao.test.js` (1 teste, 0
+falhas).

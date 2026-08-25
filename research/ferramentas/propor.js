@@ -24,6 +24,14 @@ const { createTask } = require("./tarefas");
 const { dataLocal, parseMarkdownFile } = require("./metadata");
 
 const PROJECT_ROOT = path.resolve(__dirname, "..", "..");
+
+// OP-261: o root implicito pertence ao projeto, nao ao cwd de quem chamou o CLI. `--root`
+// continua injetavel para testes e worktrees; relativo tambem e resolvido contra o projeto.
+function raizDeTarefas(options = {}) {
+  return options.root
+    ? path.resolve(PROJECT_ROOT, String(options.root))
+    : path.join(PROJECT_ROOT, "research", "tarefas");
+}
 const ARQUIVO = "propostas.md";
 
 function caminho(taskDir) { return path.join(path.resolve(taskDir), "outbox", ARQUIVO); }
@@ -109,6 +117,7 @@ function iniciar(taskDir, meta = {}) {
     "",
     "### oportunidade: titulo curto",
     "- tipo: pesquisa | defeito | registro",
+    "- classe: divergencia-nao-comparada | conclusao-alem-da-amostra | regressao | residuo-de-conserto | passivo-cientifico | nao-classificada (OBRIGATORIO para defeito)",
     "- porque: o ganho concreto, e o que se perde ao nao fazer",
     "-->",
     "",
@@ -143,19 +152,32 @@ async function confirmar(taskDir, options = {}) {
   }
   const propostas = ler(taskDir);
   const aceitas = new Set(String(options.aceitar || "").split(",").map((s) => s.trim()).filter(Boolean));
-  const resultado = { criadas: [], recusadas: [] };
+  const resultado = { criadas: [], encaminhadas: [], recusadas: [] };
 
   for (const [i, p] of propostas.entries()) {
     const marca = String(i + 1);
+    // OP-215: oportunidade se REGISTRA, nao se decide. Ela usa o alocador canonico em outro
+    // comando, mas isso e encaminhamento aceito -- nunca "recusada" nem dependente da lista
+    // de tarefas escolhidas em `--aceitar`.
+    if (p.tipo === "oportunidade") {
+      if (p.tipo_oportunidade === "defeito" && !p.classe) {
+        resultado.recusadas.push({ n: marca, titulo: p.titulo, motivo: "proposta de defeito sem '- classe:'; quem mediu precisa declarar a classe antes do encaminhamento" });
+        continue;
+      }
+      const flags = ` --tipo ${p.tipo_oportunidade || "registro"}${p.classe ? ` --classe ${p.classe}` : ""}`;
+      resultado.encaminhadas.push({ n: marca, titulo: p.titulo, motivo: `encaminhar por 'node research/ferramentas/oportunidades.js criar${flags}'` });
+      continue;
+    }
     if (aceitas.size && !aceitas.has(marca)) { resultado.recusadas.push({ n: marca, titulo: p.titulo, motivo: "nao selecionada pelo revisor" }); continue; }
     if (p.tipo === "tarefa") {
       if (!p.morte) { resultado.recusadas.push({ n: marca, titulo: p.titulo, motivo: "sem criterio de morte" }); continue; }
       const classe = String(p.classe || "pesquisa").trim();
-      if (congelamentoPesquisaAtivo(options.root || path.join("research", "tarefas")) && classe === "pesquisa") {
+      const tarefasRoot = raizDeTarefas(options);
+      if (congelamentoPesquisaAtivo(tarefasRoot) && classe === "pesquisa") {
         resultado.recusadas.push({ n: marca, titulo: p.titulo, motivo: "pesquisa nova congelada por OP-378; proposta nao admitida na fila" });
         continue;
       }
-      const r = await createTask(options.root || path.join("research", "tarefas"), {
+      const r = await createTask(tarefasRoot, {
         title: p.titulo.slice(0, 120),
         // OP-212: classe e papel descrevem o objeto, nao a ordem da fila. O revisor que
         // confirma pode preservar a declaracao do executor; ausencia mantem o canal
@@ -183,7 +205,7 @@ async function confirmar(taskDir, options = {}) {
       // Oportunidade e lab nao sao criados aqui: `oportunidades.js` aloca ID sob lock, e lab
       // e ato do curador. A confirmacao registra o encaminhamento e para — duplicar a
       // criacao em dois lugares foi o dual-write que a arquitetura proibe.
-      resultado.recusadas.push({ n: marca, titulo: p.titulo, motivo: `encaminhar por 'node research/ferramentas/${p.tipo === "lab" ? "labs.js criar" : "oportunidades.js criar"}'` });
+      resultado.encaminhadas.push({ n: marca, titulo: p.titulo, motivo: "encaminhar por 'node research/ferramentas/labs.js criar'" });
     }
   }
   registrarDecisao(taskDir, ator, propostas.length, resultado);
@@ -204,6 +226,7 @@ function registrarDecisao(taskDir, ator, total, resultado) {
   const linhas = [
     "", `## Decisão de ${ator} em ${dataLocal()}`, "",
     ...resultado.criadas.map((c) => `- **criada** \`${c.id}\` — ${c.titulo}`),
+    ...resultado.encaminhadas.map((c) => `- **encaminhada** ${c.n} (${c.titulo}): ${c.motivo}`),
     ...resultado.recusadas.map((c) => `- **recusada** ${c.n} (${c.titulo}): ${c.motivo}`),
     "",
   ];
@@ -237,6 +260,7 @@ async function main(argv) {
   if (comando === "confirmar") {
     const r = await confirmar(o["task-dir"], o);
     r.criadas.forEach((c) => console.log(`criada ${c.id}: ${c.titulo}`));
+    r.encaminhadas.forEach((c) => console.log(`encaminhada ${c.n} (${c.titulo}): ${c.motivo}`));
     r.recusadas.forEach((c) => console.log(`recusada ${c.n} (${c.titulo}): ${c.motivo}`));
     return 0;
   }
@@ -249,4 +273,4 @@ if (require.main === module) {
     .catch((e) => { console.error(`[PROPOR] ${e.message}`); process.exitCode = 1; });
 }
 
-module.exports = { caminho, confirmar, congelamentoPesquisaAtivo, iniciar, ler, propostasPendentes };
+module.exports = { caminho, confirmar, congelamentoPesquisaAtivo, iniciar, ler, propostasPendentes, raizDeTarefas };

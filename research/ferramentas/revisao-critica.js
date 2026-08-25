@@ -26,6 +26,7 @@ const PROJECT_ROOT = path.resolve(__dirname, "..", "..");
 const DIRETORIO = path.join(PROJECT_ROOT, "research", "revisoes");
 const SEVERIDADES = new Set(["bloqueante", "maior", "menor"]);
 const ESTADOS = new Set(["aberta", "resolvida", "retirada"]);
+const SECOES_PARECER = ["Contrato e execução", "Achados", "Explicação rival", "O que não caiu", "Oportunidades"];
 
 const slug = (texto, tamanho = 60) => texto.normalize("NFD").replace(/[̀-ͯ]/g, "")
   .toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, tamanho);
@@ -186,25 +187,25 @@ function criar(options) {
     "",
     `# ${id} — ${titulo}`,
     "",
-    "## Contrato e execução",
+    `## ${SECOES_PARECER[0]}`,
     "",
     "<!-- o que a entidade promete afirmar, o que o artefato de fato mede, e a lacuna -->",
     "",
-    "## Achados",
+    `## ${SECOES_PARECER[1]}`,
     "",
     "<!-- um item por achado, com severidade e MENOR conserto -->",
     "",
-    "## Explicação rival",
+    `## ${SECOES_PARECER[2]}`,
     "",
     "<!-- a alternativa mais barata que produziria o mesmo resultado, e se foi excluída -->",
     "",
-    "## O que não caiu",
+    `## ${SECOES_PARECER[3]}`,
     "",
     "<!-- o que sobreviveu à tentativa de refutação; obrigatório, mesmo que seja pouco -->",
     "",
-    "## Menor conserto",
+    `## ${SECOES_PARECER[4]}`,
     "",
-    "<!-- o que basta fazer para o parecer deixar de ser bloqueante -->",
+    "<!-- efeitos laterais, defeitos, registros ou perguntas reveladas pela crítica; encaminhe pelo protocolo de oportunidades -->",
     "",
   ].join("\n");
   fs.writeFileSync(destino, corpo, "utf8");
@@ -264,4 +265,4 @@ if (require.main === module) {
   catch (error) { console.error(`[REVISAO] ${error.message}`); process.exitCode = 1; }
 }
 
-module.exports = { ESTADOS, SEVERIDADES, alvoCobre, bloqueios, criar, encerrar, pareceresDe, pareceresEm };
+module.exports = { ESTADOS, SECOES_PARECER, SEVERIDADES, alvoCobre, bloqueios, criar, encerrar, pareceresDe, pareceresEm };

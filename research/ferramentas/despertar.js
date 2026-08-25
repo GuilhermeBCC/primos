@@ -353,6 +353,13 @@ function selecionar(root, ator, options = {}) {
         recusadas.push({ id: tarefa.id, motivo: `lease viva ate ${tarefa.lease.expira_em} (owner ${tarefa.lease.owner})` });
         continue;
       }
+      // OP-222: `montando_contexto` nao usa claim lease, mas a entrada na faixa ja grava o
+      // ator. Um segundo montador nao pode receber a mesma pasta; o ator original continua
+      // elegivel para retomar depois de uma interrupcao.
+      if (faixa.estado === "montando_contexto" && tarefa.ator_montagem_em_curso && tarefa.ator_montagem_em_curso !== ator) {
+        recusadas.push({ id: tarefa.id, motivo: `montagem em curso por ${tarefa.ator_montagem_em_curso}; ${ator} nao pode montar concorrentemente a mesma tarefa` });
+        continue;
+      }
       // A separacao e verificada AQUI, na selecao, e nao so na transicao. Entregar a tarefa
       // ao proprio executor e depois recusar a transicao desperdicaria o ciclo inteiro.
       if (JULGAMENTO.has(faixa.estado) && envolve(tarefa.ator_entrega, ator)) {

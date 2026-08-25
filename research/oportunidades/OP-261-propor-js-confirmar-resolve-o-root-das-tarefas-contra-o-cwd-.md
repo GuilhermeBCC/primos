@@ -5,7 +5,7 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: divergencia-nao-comparada
-estado: aberta
+estado: encerrada
 origem: T-077 (revisao critica, agente-3)
 papel_alvo: revisor-critico
 criado_em: 2026-08-20
@@ -65,4 +65,10 @@ trata da resolução da raiz nem da colisão de ID. Não é duplicata.
 
 ## Decisão
 
-<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+Encerrada em 2026-08-25. `propor.js` centralizou a raiz em `raizDeTarefas`: sem `--root`, usa
+sempre `<raiz-do-projeto>/research/tarefas`; com `--root` relativo, resolve contra a raiz do
+projeto; caminho absoluto injetado continua intacto. A mesma raiz alimenta o congelamento e
+`createTask`. A regressão `OP-261: root implicito de propostas independe do cwd` mudou o cwd
+para uma pasta temporária e passou pelo comando
+`node --test --test-name-pattern "OP-261" research/testes/operacao.test.js` (1 teste, 0
+falhas).

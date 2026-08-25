@@ -5,7 +5,7 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: divergencia-nao-comparada
-estado: aberta
+estado: encerrada
 origem: T-057 (atestado de rito, revisor-integrador, agente-3)
 papel_alvo: revisor-critico
 criado_em: 2026-08-19
@@ -105,4 +105,12 @@ nao suposto.)
 
 ## Decisão
 
-<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+Encerrada em 2026-08-25. `confirmar` agora separa `encaminhadas` de `recusadas`; oportunidade
+é encaminhada antes do filtro de tarefas, e o rodapé/CLI usam o rótulo `encaminhada`. Tarefa
+malformada e tarefa não selecionada continuam recusadas com motivos distintos. O rodapé
+histórico de `T-057` não foi reescrito: é registro datado e append-only; esta decisão declara
+explicitamente que a correção vale para novas decisões e que o evento canônico de `T-057`
+continua arbitrando o passado. A regressão `OP-215: oportunidade encaminhada nao vira recusa
+nem depende do filtro de tarefas` passou, junto das vizinhas, pelo comando
+`node --test --test-name-pattern "executor propoe|OP-067|OP-291|OP-215"
+research/testes/operacao.test.js` (4 testes, 0 falhas).

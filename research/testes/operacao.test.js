@@ -21,7 +21,7 @@ const { aferir, digestDe, formatarDeclaracao, resumo } = require("../ferramentas
 const { caminhoLegado, raizLegada } = require("../../lib/legado.js");
 const { createHistory } = require("../ferramentas/historico.js");
 const { semTarefaViva } = require("../ferramentas/labs.js");
-const { confirmar, iniciar, ler: lerPropostas } = require("../ferramentas/propor.js");
+const { confirmar, iniciar, ler: lerPropostas, raizDeTarefas } = require("../ferramentas/propor.js");
 const { achados: achadosRetro, medirVazao } = require("../ferramentas/retrospectiva.js");
 const { mountContext, planContext, sha256, validateOutboxWrite } = require("../ferramentas/montar-contexto.js");
 const { PENDENTE, aplicar, escreverPendente, lerPendente } = require("../ferramentas/preparar-linhagem.js");
@@ -414,7 +414,7 @@ test("executor propoe na outbox, revisor confirma, e o executor nao confirma a s
       "- objetivo: o desvio persiste?",
       "- morte: se o desvio cair abaixo do nulo em 10^9", "",
       "### tarefa: ideia sem criterio", "- objetivo: investigar melhor", "",
-      "### oportunidade: numero sem fonte no dossie vizinho", "- tipo: defeito", "",
+      "### oportunidade: numero sem fonte no dossie vizinho", "- tipo: defeito", "- classe: divergencia-nao-comparada", "",
     ]));
     assert.equal(lerPropostas(td).length, 3);
 
@@ -423,7 +423,7 @@ test("executor propoe na outbox, revisor confirma, e o executor nao confirma a s
     assert.match(r.recusadas.find((x) => x.n === "2").motivo, /sem criterio de morte/);
     // Oportunidade nao e criada aqui: `oportunidades.js` aloca ID sob lock, e duplicar a
     // criacao em dois lugares seria o dual-write que a arquitetura proibe.
-    assert.match(r.recusadas.find((x) => x.n === "3").motivo, /oportunidades\.js criar/);
+    assert.match(r.encaminhadas.find((x) => x.n === "3").motivo, /oportunidades\.js criar/);
 
     // O canal existe justamente para que quem executa nao encha a propria fila.
     await assert.rejects(
@@ -460,7 +460,7 @@ test("OP-067: campo '- tipo:' dentro de um bloco oportunidade nao abre a fila ao
 
     const r = await confirmar(td, { ator: "critico-b", executor: "agente-a", root: path.join(raiz, "tarefas") });
     assert.equal(r.criadas.length, 0, "nenhuma tarefa e criada por um bloco oportunidade");
-    assert.match(r.recusadas.find((x) => x.n === "1").motivo, /oportunidades\.js criar/);
+    assert.match(r.encaminhadas.find((x) => x.n === "1").motivo, /oportunidades\.js criar/);
   } finally {
     fs.rmSync(raiz, { recursive: true, force: true });
   }
@@ -481,6 +481,82 @@ test("OP-138: campos de proposta acumulam continuacao sem engolir o campo seguin
   assert.equal(p.objetivo, "medir a mesma entrada na mesma maquina e com as mesmas flags");
   assert.equal(p.morte, "falha se o valor nao reproduzir ou se o controle preservar o efeito");
   assert.equal(p.porque, "o resultado deixou duas explicacoes rivais");
+});
+
+test("OP-222: montagem em curso fica com o ator que entrou na faixa", async (t) => {
+  const raiz = temporaryRoot(t), root = path.join(raiz, "tarefas");
+  await createTask(root, {
+    id: "T-222", title: "Montagem exclusiva", role: "agente-cientifico",
+    objective: "montar sem concorrencia", instructions: "monte o bundle",
+    morte: "falha se dois montadores receberem a mesma pasta",
+  });
+  await transitionTask(root, "T-222", "contexto_pendente");
+  await transitionTask(root, "T-222", "montando_contexto", { ator: "montador-a" });
+
+  const [projetada] = listTasks(root);
+  assert.equal(projetada.ator_montagem_em_curso, "montador-a");
+
+  const segundo = selecionar(root, "montador-b");
+  assert.notEqual(segundo.ordem?.papel, "montador-contexto");
+  assert.match(segundo.recusadas.find((r) => r.id === "T-222").motivo, /montagem em curso por montador-a/);
+
+  const original = selecionar(root, "montador-a");
+  assert.equal(original.ordem.tarefa, "T-222");
+  assert.equal(original.ordem.papel, "montador-contexto");
+});
+
+test("OP-291: classe do defeito viaja da proposta ao comando de encaminhamento", async (t) => {
+  const raiz = temporaryRoot(t), td = path.join(raiz, "tarefas", "T-291");
+  iniciar(td, { data: "2026-08-25" });
+  fs.appendFileSync(path.join(td, "outbox", "propostas.md"), [
+    "", "### oportunidade: parser perde a continuacao",
+    "- tipo: defeito", "- classe: regressao", "- porque: o teste reproduziu", "",
+    "### oportunidade: defeito sem classificacao",
+    "- tipo: defeito", "- porque: faltou decidir a classe", "",
+  ].join(String.fromCharCode(10)));
+
+  const r = await confirmar(td, { ator: "critico-291", executor: "executor-291", root: path.join(raiz, "tarefas") });
+  assert.match(r.encaminhadas.find((x) => x.n === "1").motivo, /oportunidades\.js criar --tipo defeito --classe regressao/);
+  assert.match(r.recusadas.find((x) => x.n === "2").motivo, /sem '- classe:'/);
+});
+
+test("OP-215: oportunidade encaminhada nao vira recusa nem depende do filtro de tarefas", async (t) => {
+  const raiz = temporaryRoot(t), td = path.join(raiz, "tarefas", "T-215");
+  iniciar(td, { data: "2026-08-25" });
+  fs.appendFileSync(path.join(td, "outbox", "propostas.md"), [
+    "", "### tarefa: tarefa selecionada", "- morte: falha se nao rodar", "",
+    "### tarefa: tarefa descartada", "- morte: falha se entrar", "",
+    "### oportunidade: achado que precisa de registro", "- tipo: registro", "- porque: nao perder o achado", "",
+  ].join(String.fromCharCode(10)));
+
+  const r = await confirmar(td, { ator: "critico-215", executor: "executor-215", aceitar: "1", root: path.join(raiz, "tarefas") });
+  assert.equal(r.encaminhadas.length, 1);
+  assert.equal(r.encaminhadas[0].n, "3");
+  assert.equal(r.recusadas.some((x) => x.n === "3"), false);
+  const rodape = fs.readFileSync(path.join(td, "outbox", "propostas.md"), "utf8");
+  assert.match(rodape, /\*\*encaminhada\*\* 3/);
+  assert.doesNotMatch(rodape, /\*\*recusada\*\* 3/);
+  assert.match(rodape, /\*\*recusada\*\* 2 .*nao selecionada pelo revisor/);
+});
+
+test("OP-261: root implicito de propostas independe do cwd", (t) => {
+  const cwdOriginal = process.cwd(), outroCwd = temporaryRoot(t);
+  try {
+    process.chdir(outroCwd);
+    assert.equal(raizDeTarefas(), path.join(PROJECT_ROOT, "research", "tarefas"));
+    assert.equal(raizDeTarefas({ root: "research/tarefas" }), path.join(PROJECT_ROOT, "research", "tarefas"));
+    assert.equal(raizDeTarefas({ root: path.join(outroCwd, "tarefas") }), path.join(outroCwd, "tarefas"));
+  } finally {
+    process.chdir(cwdOriginal);
+  }
+});
+
+test("OP-272: secoes do template de parecer coincidem com a saida normativa", () => {
+  const { SECOES_PARECER } = require("../ferramentas/revisao-critica.js");
+  assert.deepEqual(SECOES_PARECER, [
+    "Contrato e execução", "Achados", "Explicação rival", "O que não caiu", "Oportunidades",
+  ]);
+  assert.equal(SECOES_PARECER.includes("Menor conserto"), false);
 });
 
 test("OP-378: congelamento barra proposta de pesquisa na admissao e preserva plataforma", async () => {

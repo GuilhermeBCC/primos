@@ -5,7 +5,7 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: divergencia-nao-comparada
-estado: aberta
+estado: encerrada
 origem: T-050 (agente-2, montador-contexto, despertar de 2026-08-20T01:0xZ)
 papel_alvo: diretor
 criado_em: 2026-08-19
@@ -133,4 +133,10 @@ vizinha mais proxima e esta explicitamente distinguida acima.
 
 ## Decisão
 
-<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+Encerrada em 2026-08-25 pela saída intermediária prevista no custo. `listTasks` projeta como
+`ator_montagem_em_curso` o ator do evento que levou a tarefa a `montando_contexto`;
+`selecionar` recusa um ator diferente e continua servindo a tarefa ao montador original, sem
+introduzir lease nem regra de expiração nova. A regressão `OP-222: montagem em curso fica com
+o ator que entrou na faixa` passou pelo comando
+`node --test --test-name-pattern "OP-222" research/testes/operacao.test.js` (1 teste, 0
+falhas).

@@ -5,7 +5,7 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: residuo-de-conserto
-estado: aberta
+estado: encerrada
 origem: T-061
 papel_alvo: revisor-critico
 criado_em: 2026-08-20
@@ -36,4 +36,10 @@ Buscado em `research/oportunidades/` pelo arquivo e pelas linhas citadas. `OP-15
 
 ## Decisão
 
-<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+Encerrada em 2026-08-25. O template de `propostas.md` passou a declarar `- classe:` nas
+oportunidades e a marcar o campo como obrigatório para defeito. `confirmar` transporta
+`--tipo` e `--classe` para o comando de encaminhamento; se o defeito não declara classe, a
+decisão registra a ausência em vez de deixar o revisor inventar o valor. A regressão
+`OP-291: classe do defeito viaja da proposta ao comando de encaminhamento` passou pelo
+comando `node --test --test-name-pattern "OP-291" research/testes/operacao.test.js` (1 teste,
+0 falhas).

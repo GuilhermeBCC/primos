@@ -1,0 +1,773 @@
+#!/usr/bin/env node
+// research-meta
+// id: research.ferramentas.tarefas
+// tipo_documento: evidencia.codigo
+// estado_documental: ativo
+// autoria: Guilherme Farias Lima
+// criado_em: 2026-08-04
+// atualizado_em: 2026-08-04
+"use strict";
+
+const crypto = require("node:crypto");
+const fs = require("node:fs");
+const path = require("node:path");
+const { parseMarkdownFile } = require("./metadata.js");
+const { acquireLease, isExpired, readLease, releaseLease } = require("./lease.js");
+// Carregado sob demanda: `propor.js` requer `tarefas.js`, e o ciclo quebraria no topo.
+const propostasPendentes = (dir) => require("./propor.js").propostasPendentes(dir);
+
+const TASK_ID = /^T-\d{3,}$/;
+// `em_conformidade` separa os dois eixos de julgamento, que sao independentes: o critico
+// julga MERITO (a evidencia sustenta a conclusao?) e o integrador julga RITO (a entrega
+// cumpriu o processo?). Entrega impecavel no rito pode nao sustentar a propria conclusao, e
+// o inverso tambem acontece — colapsar os dois num estado so faz um dos eixos sumir.
+//
+// O estado tambem e o que torna a condicao 4 de AGENTS.md secao 2.5 executavel em vez de
+// declarativa: antes dele, o fluxo ia de `em_revisao` direto a `concluida` e o integrador
+// era papel escrito que nunca era chamado.
+const STATES = [
+  "criada", "contexto_pendente", "montando_contexto", "contexto_pronto",
+  "reivindicada", "executando", "resultado_entregue", "em_revisao", "em_conformidade",
+];
+const TERMINAL = new Set(["concluida", "falhou", "cancelada"]);
+// Classe de trabalho. Nao e taxonomia cientifica: e o eixo pelo qual a fila e cotada, para
+// que um lote de migracao nao consuma sozinho o teto e deixe a pesquisa sem vaga.
+const CLASSES = new Set(["pesquisa", "migracao", "plataforma"]);
+
+// Prioridade de ATENDIMENTO: menor e antes. Existe porque o papel `diretor` manda ordenar o
+// plano por "informacao por ciclo" — primeiro o experimento que mais reduz incerteza — e
+// essa decisao nao tinha onde morar: o despertar servia FIFO por `atualizado_em`, entao a
+// ordem que o diretor escolhia era descartada na hora de servir.
+//
+// Faixa 0-9 e nao um numero livre: escala aberta convida a inflacao, e prioridade em que
+// todo mundo e 0 nao ordena nada. Tarefa sem o campo e legado e vale PRIORIDADE_PADRAO.
+const PRIORIDADE_MIN = 0, PRIORIDADE_MAX = 9, PRIORIDADE_PADRAO = 5;
+const NEXT = Object.fromEntries(STATES.map((state, index) => [state, new Set(index === STATES.length - 1 ? [...TERMINAL] : [STATES[index + 1]])]));
+for (const state of TERMINAL) NEXT[state] = new Set();
+// Merito reprovado encerra na hora: nao ha por que conferir o rito de uma entrega cuja
+// conclusao nao se sustenta.
+NEXT.em_revisao.add("falhou");
+NEXT.em_revisao.add("cancelada");
+
+// `bloqueada` nao esta na cadeia linear: e uma saida LATERAL de qualquer estado de trabalho.
+//
+// Existe por causa de uma livelock real. T-001 ficou em `montando_contexto`, cujo proximo
+// estado e "retomar montagem", e o corpus media 1,34 MB contra um limite de 1 MB — a tarefa
+// era impossivel como escrita. O montador acertou ao recusar e ao parar na borda da propria
+// autoridade (decompor e do diretor). Mas o despertar continuou entregando a MESMA tarefa a
+// cada ator que acordava, e como `montando_contexto` tem prioridade alta, o diretor nunca
+// era chamado. Tres agentes gastaram tres rodadas no mesmo muro.
+//
+// Uma tarefa bloqueada sai da fila de execucao e vira trabalho de quem pode destrava-la.
+//
+// `em_revisao` entrou por OP-081 (medido em T-038, 2026-08-15): um parecer BLOQUEANTE do
+// revisor-critico nao tinha para onde ir — `em_conformidade` e barrada pela porta 5,
+// `falhou` e decisao do integrador — e a tarefa ficava presa no topo da fila do despertar,
+// servida a cada critico que acordasse sem que nenhum pudesse fechar a rodada.
+// `DESPERTAR.md` §5 ja prescrevia esta saida ("a tarefa vai para 'bloqueada' com
+// --oportunidade") antes de a maquina a implementar: aqui o codigo alcanca a norma escrita,
+// nao o contrario. `bloqueada` continua exigindo `--oportunidade` (porta 3), entao o achado
+// do critico sai da pasta da tarefa em vez de morrer nela.
+const BLOQUEAVEIS = new Set(["montando_contexto", "contexto_pronto", "reivindicada", "executando", "resultado_entregue", "em_revisao"]);
+for (const estado of BLOQUEAVEIS) NEXT[estado].add("bloqueada");
+// Sair do bloqueio: `contexto_pendente` remonta do zero apos a tarefa ser reescopada, e
+// `cancelada` e o caso em que ela foi decomposta e as filhas a substituem.
+NEXT.bloqueada = new Set(["contexto_pendente", "cancelada"]);
+
+// OP-077 (medido em T-037, 2026-08-15): o papel `revisor-integrador` declara tres saidas —
+// aceitar, DEVOLVER POR DEFEITO FORMAL, rejeitar — e `revisor-integrador.md` §7 nomeia
+// `return_for_formal_fix` como decisao valida; `FLUXO.md` §5 tambem a lista. Mas `NEXT` so
+// oferecia, de `em_conformidade`, os tres terminais: o defeito formal (a UNICA classe que o
+// proprio papel manda nao consumir tentativa cientifica — §3) nao tinha aresta. Aqui o
+// codigo alcanca a norma ja escrita nos dois documentos acima, nao o contrario.
+//
+// O alvo era `resultado_entregue` — reentrar no mesmo ponto por onde a cadeia de julgamento
+// ja sabia correr, sem estado extra. Medido em T-057 e trocado aqui (T-070): reentrar em
+// `resultado_entregue` poe a tarefa, no instante seguinte a devolucao, no estado que o
+// despertar serve ao `revisor-critico` — e a fila volta a oferecer JULGAMENTO de uma entrega
+// que ninguem consertou. O defeito formal e trabalho de EXECUTOR, e o estado tem de dizer isso.
+//
+// `devolvida` e lateral, como `bloqueada`: nao entra na cadeia linear, e sai dela por
+// `reivindicada` (o conserto), `bloqueada` (o defeito nao cabe nesta tarefa) ou `cancelada`.
+// O preco e explicito: a maquina ganha um estado, e `exigirSeparacao` ganha a excecao que
+// deixa o EXECUTOR ORIGINAL retomar — consertar o proprio defeito formal nao e julgar-se.
+NEXT.em_conformidade.add("devolvida");
+NEXT.devolvida = new Set(["reivindicada", "bloqueada", "cancelada"]);
+
+function taskError(code, message) { const error = new Error(message); error.code = code; return error; }
+function stable(value) {
+  if (Array.isArray(value)) return value.map(stable);
+  if (value && typeof value === "object") return Object.fromEntries(Object.keys(value).sort().map((key) => [key, stable(value[key])]));
+  return value;
+}
+function sha256(value) { return crypto.createHash("sha256").update(value).digest("hex"); }
+function eventHash(event) { const unsigned = { ...event }; delete unsigned.hash; return sha256(JSON.stringify(stable(unsigned))); }
+function ensureId(id) { if (!TASK_ID.test(id)) throw taskError("INVALID_TASK_ID", `ID invalido: ${id}`); return id; }
+function resolveWithin(root, relative, label = "caminho") {
+  if (typeof relative !== "string" || !relative || path.isAbsolute(relative) || relative.includes("\0")) throw taskError("INVALID_PATH", `${label} invalido.`);
+  const base = path.resolve(root); const resolved = path.resolve(base, relative);
+  if (resolved === base || !resolved.startsWith(`${base}${path.sep}`)) throw taskError("INVALID_PATH", `${label} escapa da raiz.`);
+  return resolved;
+}
+function taskDirectory(root, id) { return resolveWithin(root, ensureId(id), "tarefa"); }
+
+function validateBundleReady(directory, id) {
+  const bundle = path.join(directory, "bundle");
+  const manifestPath = path.join(bundle, "manifesto.md"), proofPath = path.join(bundle, "prova-contexto.md"), contextPath = path.join(bundle, "contexto.md");
+  for (const file of [manifestPath, proofPath, contextPath]) {
+    if (!fs.existsSync(file) || !fs.lstatSync(file).isFile() || fs.lstatSync(file).isSymbolicLink()) throw taskError("BUNDLE_NOT_READY", `Bundle incompleto para ${id}: ${path.basename(file)}.`);
+  }
+  const manifest = parseMarkdownFile(manifestPath).metadata, proof = parseMarkdownFile(proofPath).metadata;
+  if (manifest?.tipo_documento !== "operacao.manifesto_contexto" || manifest.tarefa_id !== id || proof?.tipo_documento !== "avaliacao.auditoria") throw taskError("BUNDLE_NOT_READY", `Manifesto/prova de contexto invalidos para ${id}.`);
+  if (proof.tarefa_sha256 !== sha256(fs.readFileSync(path.join(directory, "tarefa.md")))) throw taskError("BUNDLE_NOT_READY", `Hash da tarefa diverge para ${id}.`);
+  if (proof.contexto_sha256 !== sha256(fs.readFileSync(contextPath))) throw taskError("BUNDLE_NOT_READY", `Hash do contexto diverge para ${id}.`);
+}
+
+function validateDeliveryReady(directory, id) {
+  const manifestPath = path.join(directory, "bundle", "outbox", "MANIFESTO.md");
+  if (!fs.existsSync(manifestPath)) throw taskError("DELIVERY_NOT_READY", `Allowlist da outbox ausente para ${id}.`);
+  // A allowlist responde duas perguntas, e esta funcao faz so uma delas: o que TEM de
+  // existir para entregar. `propostas.md` e autorizada pelo papel mas nao obrigatoria —
+  // exigi-la pararia toda tarefa cujo executor nao tem o que propor. O parser vem de
+  // `montar-contexto.js`, que escreve a lista: dois parsers da mesma linha divergem.
+  const { lerAllowlist } = require("./montar-contexto.js");
+  const allowed = lerAllowlist(parseMarkdownFile(manifestPath).body);
+  if (!allowed.length) throw taskError("DELIVERY_NOT_READY", `Outbox sem entregas declaradas para ${id}.`);
+  const obrigatorias = allowed.filter((a) => a.obrigatoria).map((a) => a.nome);
+  if (!obrigatorias.length) throw taskError("DELIVERY_NOT_READY", `Outbox de ${id} so declara saidas opcionais: nao ha o que entregar.`);
+  for (const relative of obrigatorias) {
+    const file = resolveWithin(path.join(directory, "outbox"), relative, "entrega");
+    if (!fs.existsSync(file) || !fs.lstatSync(file).isFile() || fs.lstatSync(file).isSymbolicLink()) throw taskError("DELIVERY_NOT_READY", `Entrega ausente ou invalida: ${relative}.`);
+  }
+}
+
+// Digest da outbox INTEIRA: todo arquivo sob `outbox/`, caminho relativo mais sha256 do
+// conteudo, em ordem estavel de caminho. Inteira, e nao `resultado.md`, e a escolha e de
+// OP-155 secao "Risco conhecido": conserto formal legitimo pode viver em `propostas.md` ou
+// em qualquer saida que a allowlist declare opcional, e um digest de arquivo unico barraria
+// essa reentrada. O separador e normalizado para `/` porque o valor vai para o ledger
+// hash-encadeado e nao pode mudar de plataforma.
+//
+// O que este discriminante NAO distingue: conserto que nao toca a outbox (o defeito formal
+// estava no bundle, no manifesto ou na propria tarefa.md). Nesse caso ele barra uma
+// reentrada valida, e a mensagem de recusa diz o que alterar. Symlink e ignorado, mesma
+// postura que `validateDeliveryReady` ja tem para a entrega obrigatoria.
+function digestOutbox(directory) {
+  const base = path.join(directory, "outbox");
+  if (!fs.existsSync(base)) return sha256(Buffer.alloc(0));
+  const entradas = [];
+  const anda = (atual, prefixo) => {
+    for (const nome of fs.readdirSync(atual).sort()) {
+      const alvo = path.join(atual, nome), rel = prefixo ? `${prefixo}/${nome}` : nome;
+      const st = fs.lstatSync(alvo);
+      if (st.isSymbolicLink()) continue;
+      if (st.isDirectory()) anda(alvo, rel);
+      else if (st.isFile()) entradas.push(`${rel}\n${sha256(fs.readFileSync(alvo))}`);
+    }
+  };
+  anda(base, "");
+  return sha256(Buffer.from(entradas.join("\n")));
+}
+
+// A devolucao CORRENTE, e so ela. A tarefa pode ser devolvida mais de uma vez, e o que prende
+// a reentrada e a ultima: se depois da devolucao o executor ja reentregou, nao ha nada preso.
+//
+// Duas rotas, porque a historia tem as duas: a ROTA NOVA (T-070) devolve para `devolvida`, e a
+// ROTA LEGADA (OP-077) devolvia para `resultado_entregue` vindo de `em_conformidade`. Varrer
+// de tras para frente e parar na primeira entrada em qualquer um dos dois estados resolve as
+// duas sem precisar saber qual versao da maquina escreveu a cadeia: se a mais recente for
+// `devolvida`, ha devolucao pendente; se for `resultado_entregue` vindo de `executando`, o
+// executor ja reentregou e nao ha.
+function devolucaoPendente(eventos) {
+  for (let i = eventos.length - 1; i >= 0; i -= 1) {
+    const evento = eventos[i];
+    if (evento.type !== "tarefa.transicao") continue;
+    const destino = evento.payload.estado_destino;
+    if (destino === "devolvida") return evento;
+    if (destino === "resultado_entregue") return evento.payload.estado_anterior === "em_conformidade" ? evento : null;
+  }
+  return null;
+}
+
+function requireClaimLease(directory, token) {
+  const lease = readLease(path.join(directory, "lease"));
+  if (!lease || isExpired(lease) || !token || lease.token !== token) throw taskError("CLAIM_LEASE_REQUIRED", "Lease ativa e token do agente sao obrigatorios.");
+  return lease;
+}
+
+function renderTask(state) {
+  return [
+    "---",
+    `id: ${state.id}`,
+    "tipo_documento: operacao.tarefa",
+    "estado_documental: ativo",
+    `autoria: ${state.authorship}`,
+    `tarefa_id: ${state.id}`,
+    `estado_operacional: ${state.status}`,
+    `papel: ${state.role}`,
+    ...(state.lab ? [`lab: ${state.lab}`] : []),
+    // Emitidos SO quando existem, e isso nao e economia de bytes. `tarefa.md` e projecao, e
+    // o bundle congela o hash dela: escrever um campo novo em tarefa legada invalidaria o
+    // bundle ja montado na proxima transicao, com a mensagem BUNDLE_NOT_READY, que se le
+    // como bundle corrompido e nao como "a projecao ganhou um campo". Tarefa criada antes
+    // desta guarda continua sem `classe`; quem consome trata ausencia como legado.
+    ...(state.classe ? [`classe: ${state.classe}`] : []),
+    ...(state.prioridade === undefined || state.prioridade === null ? [] : [`prioridade: ${state.prioridade}`]),
+    ...(state.morte ? [`criterio_de_morte: ${state.morte}`] : []),
+    ...(state.isencaoMorte ? [`isencao_criterio_de_morte: ${state.isencaoMorte}`] : []),
+    `criado_em: ${state.createdAt}`,
+    `atualizado_em: ${state.updatedAt}`,
+    "---", "", `# ${state.id} — ${state.title}`, "", "## Objetivo", "", state.objective,
+    "", "## Instrucoes", "", state.instructions, "",
+  ].join("\n");
+}
+
+function renderEvent(event) {
+  const lines = [
+    "---",
+    "tipo_documento: operacao.evento",
+    "estado_documental: final",
+    "autoria: Guilherme Farias Lima",
+    "gerado_por: sistema-operacional",
+    `criado_em: ${event.at}`,
+    `atualizado_em: ${event.at}`,
+    `id: ${event.eventId}`,
+    `evento_id: ${event.eventId}`,
+    `tarefa_id: ${event.taskId}`,
+    `sequencia: ${event.seq}`,
+    `tipo_evento: ${event.type}`,
+    `ocorrido_em: ${event.at}`,
+    `hash_anterior: ${event.prevHash || "null"}`,
+    `hash: ${event.hash}`,
+  ];
+  for (const [key, value] of Object.entries(event.payload)) {
+    if (value !== null && value !== undefined && typeof value !== "object") lines.push(`${key}: ${String(value).replace(/\r?\n/g, " ")}`);
+  }
+  lines.push("---", "", `# Evento ${String(event.seq).padStart(6, "0")} — ${event.type}`, "", "## Motivo", "", event.payload.motivo || "Nao informado.", "");
+  return lines.join("\n");
+}
+
+function eventFromFile(file) {
+  const { metadata, body } = parseMarkdownFile(file);
+  if (!metadata || metadata.tipo_documento !== "operacao.evento") throw taskError("EVENT_CHAIN_CORRUPT", `Evento sem taxonomia: ${file}`);
+  const motivo = (body.match(/^## Motivo\r?\n\r?\n([\s\S]*?)(?:\r?\n## |$)/m) || [])[1]?.trim() || "Nao informado.";
+  const payload = {};
+  // Allowlist, e ela e uma armadilha: campo de payload que nao estiver aqui some no
+  // round-trip, o hash recalculado diverge, e a falha aparece como "Hash invalido" — que se
+  // le como adulteracao da cadeia, nao como campo faltando no parser. Foi exatamente o que
+  // aconteceu ao introduzir `ator`. Quem acrescentar campo ao payload tem de acrescentar aqui.
+  for (const key of ["estado_anterior", "estado_destino", "titulo", "papel", "objetivo_sha256", "instrucoes_sha256", "ator", "oportunidade", "por_criterio_de_morte", "classe", "prioridade", "criterio_de_morte", "isencao_criterio_de_morte", "outbox_sha256"]) {
+    if (metadata[key] !== undefined) payload[key] = String(metadata[key]);
+  }
+  payload.motivo = motivo;
+  return {
+    version: 1, taskId: String(metadata.tarefa_id), seq: Number(metadata.sequencia),
+    eventId: String(metadata.evento_id), at: String(metadata.ocorrido_em),
+    type: String(metadata.tipo_evento), payload,
+    prevHash: metadata.hash_anterior === null || metadata.hash_anterior === "null" ? null : String(metadata.hash_anterior),
+    hash: String(metadata.hash), file,
+  };
+}
+
+function readEvents(directory) {
+  const eventsDir = path.join(directory, "eventos");
+  if (!fs.existsSync(eventsDir)) return [];
+  const files = fs.readdirSync(eventsDir).filter((name) => /^\d{6}-[a-z0-9_-]+\.md$/.test(name)).sort();
+  return files.map((name) => eventFromFile(path.join(eventsDir, name)));
+}
+
+function verifyEvents(events, expectedId = null) {
+  let previous = null; const ids = new Set();
+  events.forEach((event, index) => {
+    if (event.version !== 1 || event.seq !== index + 1 || !Number.isFinite(Date.parse(event.at)) || !event.eventId || ids.has(event.eventId) || (expectedId && event.taskId !== expectedId)) throw taskError("EVENT_CHAIN_CORRUPT", `Evento ${index + 1} malformado.`);
+    ids.add(event.eventId);
+    const unsigned = { ...event }; delete unsigned.file;
+    if (event.prevHash !== previous || event.hash !== eventHash(unsigned)) throw taskError("EVENT_CHAIN_CORRUPT", `Hash invalido no evento ${index + 1}.`);
+    previous = event.hash;
+  });
+  return { count: events.length, headHash: previous };
+}
+
+// Historia e fato; `NEXT` e politica sobre o FUTURO. Confundir os dois quebrou 8 tarefas ja
+// concluidas no dia em que `em_conformidade` entrou na maquina: elas registravam
+// `em_revisao -> concluida`, valido quando aconteceu e invalido depois, e passaram a ser
+// ilegiveis. Nenhuma delas mudou — a regua mudou.
+//
+// A integridade da historia e garantida pela CADEIA DE HASH, que `verifyEvents` confere e que
+// nenhuma alteracao de politica afeta. A continuidade (`estado_anterior` casa com o estado
+// corrente) tambem e propriedade da propria historia e continua sendo erro duro.
+//
+// O que deixa de ser erro e a transicao que hoje nao existe mais no `NEXT`. Ela fica
+// registrada como historica, para que uma auditoria consiga ve-la sem que a tarefa deixe de
+// ser legivel. Quem decide o que pode acontecer AGORA e `transitionTask`, e la `NEXT` vale
+// integralmente.
+function reduceEvents(events, expectedId = null) {
+  verifyEvents(events, expectedId);
+  if (!events.length || events[0].type !== "tarefa.criada") throw taskError("EVENT_CHAIN_CORRUPT", "Primeiro evento deve ser tarefa.criada.");
+  let status = "criada";
+  const historicas = [];
+  for (let index = 1; index < events.length; index += 1) {
+    const event = events[index];
+    if (event.type !== "tarefa.transicao" || event.payload.estado_anterior !== status) {
+      throw taskError("EVENT_CHAIN_CORRUPT", `Cadeia descontinua no evento ${event.seq}: esperado partir de '${status}'.`);
+    }
+    if (!NEXT[status]?.has(event.payload.estado_destino)) {
+      historicas.push({ seq: event.seq, de: status, para: event.payload.estado_destino });
+    }
+    status = event.payload.estado_destino;
+  }
+  return { status, headHash: events.at(-1).hash, updatedAt: events.at(-1).at, transicoesHistoricas: historicas };
+}
+
+function nextId(root) {
+  const numbers = fs.existsSync(root) ? fs.readdirSync(root, { withFileTypes: true }).filter((entry) => entry.isDirectory() && TASK_ID.test(entry.name)).map((entry) => Number(entry.name.slice(2))) : [];
+  return `T-${String((numbers.length ? Math.max(...numbers) : 0) + 1).padStart(3, "0")}`;
+}
+function writeAtomic(file, text) { const temporary = `${file}.tmp-${crypto.randomUUID()}`; fs.writeFileSync(temporary, text, { encoding: "utf8", flag: "wx", mode: 0o600 }); fs.renameSync(temporary, file); }
+function appendEvent(directory, event) {
+  const slug = event.type.replace(/[^a-z0-9]+/g, "-");
+  const file = path.join(directory, "eventos", `${String(event.seq).padStart(6, "0")}-${slug}.md`);
+  fs.writeFileSync(file, renderEvent(event), { encoding: "utf8", flag: "wx", mode: 0o600 });
+}
+
+
+// Consulta por estado. Nao existia, e a ausencia era o que impedia qualquer despertar
+// automatico: nada no repositorio sabia responder "o que esta esperando trabalho".
+function listTasks(root, options = {}) {
+  const raiz = path.resolve(root);
+  if (!fs.existsSync(raiz)) return [];
+  const filtro = options.status ? new Set([].concat(options.status)) : null;
+  const saida = [];
+  for (const nome of fs.readdirSync(raiz).sort()) {
+    if (!TASK_ID.test(nome)) continue;
+    let tarefa;
+    try { tarefa = readTask(root, nome); }
+    catch (error) { saida.push({ id: nome, status: null, erro: error.message }); continue; }
+    const meta = tarefa.projection.metadata;
+    if (filtro && !filtro.has(tarefa.state.status)) continue;
+    saida.push({
+      id: nome,
+      status: tarefa.state.status,
+      papel: meta.papel,
+      lab: meta.lab || null,
+      classe: meta.classe || null,
+      prioridade: meta.prioridade === undefined ? null : Number(meta.prioridade),
+      criterio_de_morte: meta.criterio_de_morte || null,
+      isencao_criterio_de_morte: meta.isencao_criterio_de_morte || null,
+      titulo: projectionFields(taskDirectory(root, nome), nome).title,
+      atualizado_em: tarefa.state.updatedAt,
+      eventos: tarefa.events.length,
+      ator_montagem: atorDe(tarefa.events, "contexto_pronto"),
+      // Origem filtrada: depois de uma devolucao (OP-077), a transicao mais recente para
+      // `resultado_entregue` e a do integrador. Sem o filtro, `ator_entrega` vira ele, e o
+      // executor real deixa de ser barrado por "quem entregou nao revisa".
+      ator_entrega: atorDe(tarefa.events, "resultado_entregue", "executando"),
+      ator_revisao: atorDe(tarefa.events, "em_revisao"),
+      // Quem FECHOU o degrau de merito, que nem sempre e quem o abriu. Sem este campo o
+      // despertar serviria a ordem de integrador a quem acabou de afirmar que o merito esta
+      // julgado — medido em T-069 (OP-219), com agente-3 abrindo e agente-1 fechando.
+      ator_merito: atorDe(tarefa.events, "em_conformidade", "em_revisao"),
+      // Quem devolveu por defeito formal. Sem este campo o despertar serviria a ordem de
+      // conserto ao proprio integrador que a devolveu, e a recusa so apareceria na transicao.
+      ator_devolucao: atorDe(tarefa.events, "devolvida"),
+      transicoes_historicas: tarefa.state.transicoesHistoricas || [],
+      lease: leaseAtiva(taskDirectory(root, nome)),
+    });
+  }
+  return saida;
+}
+
+// Lease viva significa que alguem esta com a tarefa agora. O despertar precisa saber disso
+// para nao entregar a mesma tarefa a dois agentes.
+function leaseAtiva(directory) {
+  const arquivo = path.join(directory, "lease", "lease.md");
+  if (!fs.existsSync(arquivo)) return null;
+  const texto = fs.readFileSync(arquivo, "utf8");
+  const expira = (texto.match(/^expira_em:\s*(\S+)/m) || [])[1];
+  const owner = (texto.match(/^owner:\s*(\S+)/m) || [])[1];
+  if (!expira) return null;
+  const viva = Date.parse(expira) > Date.now();
+  return viva ? { owner, expira_em: expira } : null;
+}
+
+// ---------------- item 3: separacao executor x critico ----------------
+// O ator de cada transicao fica no evento. Sem isso nao ha como checar a separacao — e a
+// checagem e o ponto: rodando sozinho, o mesmo agente executa e aprova a propria entrega,
+// que foi exatamente o vicio declarado em research/entregas/REVISAO-T008-T015.md.
+// `estadoOrigem` existe porque `resultado_entregue` passou a ter DUAS portas de entrada com
+// OP-077: a entrega normal (`executando ->`) e a devolucao por defeito formal
+// (`em_conformidade ->`). Varrendo so pelo destino, esta funcao devolve a transicao MAIS
+// RECENTE — e depois de uma devolucao essa e a do integrador, nao a do executor.
+//
+// Medido em 2026-08-15, com o roundtrip completo: sem o filtro, o executor que entregou
+// conseguia "devolver" a propria entrega passando-se por integrador, porque a guarda comparava
+// o ator contra o INTEGRADOR da devolucao anterior. Mesmo engano em `ator_entrega`, que e o
+// campo com que `despertar.js` impede "quem entregou revisa".
+function atorDe(eventos, estadoDestino, estadoOrigem = null) {
+  for (let i = eventos.length - 1; i >= 0; i -= 1) {
+    const e = eventos[i];
+    if (e.type !== "tarefa.transicao" || e.payload.estado_destino !== estadoDestino) continue;
+    if (estadoOrigem && e.payload.estado_anterior !== estadoOrigem) continue;
+    return e.payload.ator || null;
+  }
+  return null;
+}
+
+// `contexto_pronto` e `reivindicada` entraram depois: sem eles a identidade de QUEM MONTOU o
+// bundle nao era gravada em lugar nenhum, e a regra de PAPEIS.md — "um mesmo agente nunca
+// ocupa dois papeis na mesma tarefa" — era inexequivel para montador x executor. Um ator
+// podia selecionar o proprio contexto e depois executar dentro dele, que e escolher a prova
+// antes de fazer o teste.
+const EXIGEM_ATOR = new Set(["contexto_pronto", "reivindicada", "resultado_entregue", "em_revisao", "em_conformidade", "devolvida", "concluida", "falhou"]);
+
+// Tres atores distintos, e cada exclusao tem uma razao propria:
+//
+//   critico     != executor    ninguem julga o merito do que produziu;
+//   integrador  != executor    ninguem atesta o rito do que produziu;
+//   executor    != montador    quem escolhe as fontes nao executa dentro delas;
+//   integrador  != critico     merito e rito sao eixos independentes e nao saem do mesmo
+//                              ator: dois pareceres do mesmo ator sao um parecer escrito
+//                              duas vezes. Condicoes 3 e 4 de AGENTS.md secao 2.5.
+//
+// O que estas tres exclusoes NAO dao: um segundo ataque ao merito. O integrador confere
+// rito, e o papel dele proibe julgar merito. A condicao 3 e um refutador so — decisao
+// registrada em research/governanca/DEC-005-quorum-e-um-refutador-mais-um-auditor.md.
+function exigirSeparacao(eventos, status, ator, previous) {
+  if (!EXIGEM_ATOR.has(status)) return;
+  if (!String(ator || "").trim()) {
+    throw taskError("ATOR_OBRIGATORIO", `Transicao para ${status} exige --ator: sem identidade nao ha como conferir a separacao entre montador, executor, critico e integrador.`);
+  }
+  // Montagem nao tem quem excluir: quando ela fecha, nenhum dos papeis seguintes agiu ainda.
+  // O ator e exigido para ser GRAVADO, e a exclusao acontece um estado depois.
+  if (status === "contexto_pronto") return;
+  const montador = atorDe(eventos, "contexto_pronto");
+  if (status === "reivindicada" && montador && montador === ator) {
+    throw taskError("SEPARACAO_VIOLADA", `${ator} montou o contexto desta tarefa e nao pode executa-la. Quem escolhe as fontes nao executa dentro delas: seria escolher a prova antes de fazer o teste (research/governanca/PAPEIS.md, segregacao minima).`);
+  }
+  // Excecao de separacao da devolucao (T-070), medida antes de ser escrita: com `devolvida`
+  // instalada e sem esta excecao, o roundtrip barrou o EXECUTOR ORIGINAL em
+  // `devolvida -> reivindicada` com SEPARACAO_VIOLADA e a mensagem "entregou esta tarefa e
+  // nao pode julga-la" — que e a regra certa aplicada ao ato errado. Consertar o defeito
+  // formal que o integrador nomeou nao e julgar a propria entrega: e refaze-la. Barrar ali
+  // deixaria a tarefa devolvida sem ninguem que pudesse move-la, que e o mesmo livelock que
+  // `bloqueada` existe para evitar.
+  //
+  // O que a excecao NAO afrouxa, e a mesma medicao mostrou que sem estas duas linhas ambos
+  // passavam: quem DEVOLVEU (integrador) e quem deu o PARECER (critico) continuam barrados.
+  // Executar dentro do proprio veredito e o vicio original — o integrador consertaria o
+  // defeito que ele mesmo nomeou, e ninguem conferiria o conserto.
+  if (status === "reivindicada" && previous === "devolvida") {
+    const devolveu = atorDe(eventos, "devolvida");
+    if (devolveu && devolveu === ator) {
+      throw taskError("SEPARACAO_VIOLADA", `${ator} devolveu esta tarefa por defeito formal e nao pode executar o conserto que exigiu. Quem julga o rito nao refaz a entrega: o conserto e do executor, e depois volta a ser conferido (research/governanca/PAPEIS.md, segregacao minima).`);
+    }
+    const criticoDoMerito = atorDe(eventos, "em_revisao");
+    if (criticoDoMerito && criticoDoMerito === ator) {
+      throw taskError("SEPARACAO_VIOLADA", `${ator} emitiu o parecer de merito desta tarefa e nao pode executar o conserto. Quem julga nao executa dentro do proprio julgamento (research/governanca/PAPEIS.md, segregacao minima).`);
+    }
+    return;
+  }
+  // A entrada NORMAL em `resultado_entregue` (`executando` -> `resultado_entregue`) e sempre
+  // o proprio executor gravando a si mesmo: nao ha quem excluir ainda. Mas OP-077 abriu uma
+  // segunda porta de entrada, `em_conformidade` -> `resultado_entregue` (devolucao por
+  // defeito formal), e ali `ator` e o revisor-integrador, nao o executor — e o executor da
+  // RODADA ANTERIOR e exatamente quem a checagem abaixo tem de barrar: sem isto, o proprio
+  // executor poderia "devolver" a propria entrega se passando por integrador.
+  if (status === "resultado_entregue" && previous !== "em_conformidade") return;
+  const executor = atorDe(eventos, "resultado_entregue", "executando");
+  // O merito tem DOIS degraus, e ate OP-219 a exclusao lia so o primeiro. Quem entra em
+  // `em_revisao` abre o parecer; quem fecha `em_revisao -> em_conformidade` AFIRMA que o
+  // merito esta julgado — e essa afirmacao e o ato que a condicao 3 de AGENTS.md 2.5 mede.
+  // Quando os dois nao coincidem, o segundo carimbava o veredito sem que porta nenhuma o
+  // registrasse como critico, e seguia elegivel a receber a ordem de `concluida` da MESMA
+  // tarefa: um ator, os dois eixos, quorum de um.
+  //
+  // Medido em T-069 (OP-219): evento 000008 `resultado_entregue -> em_revisao` por agente-3,
+  // evento 000009 `em_revisao -> em_conformidade` por agente-1, `RC-T-069` com
+  // `ator: agente-3` — e o despertar seguinte oferecendo `revisor-integrador` a agente-1.
+  const criticoAbriu = atorDe(eventos, "em_revisao");
+  const criticoFechou = atorDe(eventos, "em_conformidade", "em_revisao");
+  const juizesDeMerito = [criticoAbriu, criticoFechou].filter(Boolean);
+  if (executor && executor === ator) {
+    throw taskError("SEPARACAO_VIOLADA", `${ator} entregou esta tarefa e nao pode julga-la. Merito e conformidade exigem ator distinto do executor (research/governanca/protocolos/revisao-critica.md secao 5).`);
+  }
+  // So `concluida` exige o terceiro ator. `em_conformidade` e o critico FECHANDO o proprio
+  // parecer e passando a bola — proibi-lo ali deixaria a tarefa sem ninguem que pudesse
+  // move-la, que foi o que a primeira versao desta regra fez.
+  if ((status === "concluida" || status === "devolvida") && juizesDeMerito.includes(ator)) {
+    throw taskError("QUORUM_INSUFICIENTE", `${ator} julgou o merito desta tarefa (abriu ou fechou o degrau em_revisao) e nao pode tambem julgar o rito (atestar a conformidade ou devolver por defeito formal). As condicoes 3 e 4 de AGENTS.md secao 2.5 exigem que merito e rito venham de atores distintos, nenhum deles o executor.`);
+  }
+  // A regra acima corre numa direcao so — impede que o CRITICO vire integrador. A direcao
+  // inversa nao tinha guarda nenhuma, e e a que a fila percorre depois de uma devolucao:
+  // fechada a volta, os dois papeis sao escolhidos de novo, e nada lembrava quem tinha
+  // devolvido. `DESPERTAR.md` secao 1 ja dizia "o critico nunca coincide com o integrador";
+  // aqui o codigo alcanca a norma escrita, nao o contrario.
+  //
+  // Medido tres vezes antes de ser escrito, em tres pares ator/tarefa distintos: agente-3 em
+  // T-040 (evento 000012), agente-2 em T-050 (evento 000012, 7m41s depois da propria
+  // devolucao) e agente-1 em T-062 (evento 000012, por `despertar --reservar`, que ainda
+  // sobrescreveu `ator_revisao`). Nas tres o despertar ofereceu `revisor-critico` a quem
+  // acabara de devolver como integrador, e nas tres o agente parou e levou a tarefa a
+  // `bloqueada` em vez de carimbar o proprio veredito — a separacao so se manteve porque
+  // quem recebeu a ordem a recusou a mao.
+  //
+  // A peca 1 de `OP-111` pedia um campo `ator_conformidade` para o filtro poder existir.
+  // `ator_devolucao` (T-070) ja e esse campo: a unica saida VIVA de `em_conformidade` para
+  // um estado nao-terminal e `devolvida`, entao quem devolveu e exatamente quem julgou o
+  // rito e continua no jogo. O que faltava era ler o campo.
+  //
+  // Limite conhecido, declarado e nao silenciado: a guarda tranca `em_revisao`, que e o
+  // degrau em que o papel de critico se reivindica e o unico que o `despertar --reservar`
+  // atravessa. Um ator que encontrasse a tarefa JA em `em_revisao` por mao de terceiro ainda
+  // poderia fecha-la em `em_conformidade`; fechar tambem esse degrau exigiria decidir o que
+  // fazer quando o critico da volta anterior e o unico ator restante, e isso nao foi medido.
+  const devolveu = atorDe(eventos, "devolvida");
+  if (status === "em_revisao" && devolveu && devolveu === ator) {
+    throw taskError("SEPARACAO_VIOLADA", `${ator} devolveu esta tarefa por defeito formal (rito) e nao pode dar o parecer de merito da volta seguinte. O critico nunca coincide com o integrador (research/governanca/DESPERTAR.md secao 1): julgar o merito do conserto que voce mesmo exigiu tornaria decorativos o parecer e a propria devolucao. Aguarda ator distinto do executor e de ${ator}.`);
+  }
+}
+
+async function createTask(root, input, options = {}) {
+  const base = path.resolve(root); fs.mkdirSync(base, { recursive: true });
+  const allocatorDir = path.join(base, ".criacao-lease");
+  const lease = await acquireLease(allocatorDir, { owner: options.owner, waitMs: options.waitMs ?? 5_000, ttlMs: options.ttlMs });
+  try {
+    const id = ensureId(input.id || nextId(base)); const directory = taskDirectory(base, id);
+    const title = String(input.title || "").trim(), role = String(input.role || "").trim();
+    const objective = String(input.objective || input.title || "").trim(), instructions = String(input.instructions || "").trim();
+    const authorship = String(input.authorship || "Guilherme Farias Lima").trim();
+    if (!title || !role || !objective || !instructions || !authorship) throw taskError("INVALID_ARGUMENT", "title, role, objective, instructions e authorship sao obrigatorios.");
+
+    // Criterio de morte na PORTA de criacao, e nao so no planejador. Enquanto a exigencia
+    // viveu apenas em planejar.js, o caminho direto (`tarefas.js create`) criou 7 tarefas sem
+    // criterio nenhum — e os papeis `planejador` e `diretor` afirmavam, por escrito, que "a
+    // ferramenta recusa sem". Duas portas, uma tranca.
+    //
+    // A isencao existe porque trabalho de plataforma as vezes nao tem medicao que o faca
+    // falhar: migrar um arquivo verbatim ou consertar um caminho quebrado ou funciona ou nao.
+    // Mas ela e NOMEADA e vai para o evento de criacao — isento com motivo e auditavel;
+    // isento em silencio e o defeito que esta guarda existe para impedir.
+    const classe = String(input.classe || "pesquisa").trim();
+    if (!CLASSES.has(classe)) throw taskError("INVALID_ARGUMENT", `classe deve ser ${[...CLASSES].join(" | ")}.`);
+    const prioridade = input.prioridade === undefined || input.prioridade === null || input.prioridade === ""
+      ? PRIORIDADE_PADRAO
+      : Number(input.prioridade);
+    if (!Number.isInteger(prioridade) || prioridade < PRIORIDADE_MIN || prioridade > PRIORIDADE_MAX) {
+      throw taskError("INVALID_ARGUMENT", `prioridade deve ser inteiro de ${PRIORIDADE_MIN} a ${PRIORIDADE_MAX} (menor e atendida antes).`);
+    }
+    const morte = String(input.morte || input.deathCriterion || "").trim().split(/\r?\n/).join(" ");
+    const isencaoMorte = String(input.isencaoMorte || "").trim().split(/\r?\n/).join(" ");
+    if (!morte && !isencaoMorte) {
+      throw taskError("SEM_CRITERIO_DE_MORTE", "Toda tarefa declara a medicao que a faz falhar: passe --morte '<medicao>'. Sem isso a tarefa nunca termina, que e a falha do loop legado. Se este trabalho genuinamente nao tem criterio, use --isencao-morte '<por que nao tem>' — a isencao fica no evento de criacao e aparece na retrospectiva.");
+    }
+    if (isencaoMorte && isencaoMorte.length < 20) throw taskError("SEM_CRITERIO_DE_MORTE", "--isencao-morte precisa dizer POR QUE esta tarefa nao tem medicao que a faca falhar, com ao menos 20 caracteres.");
+    fs.mkdirSync(directory);
+    for (const subdir of ["bundle", "outbox", "lease", "eventos"]) fs.mkdirSync(path.join(directory, subdir));
+    try {
+      const at = input.at || new Date().toISOString(); if (!Number.isFinite(Date.parse(at))) throw taskError("INVALID_ARGUMENT", "Timestamp invalido.");
+      // `lab` liga a tarefa a uma pesquisa aberta. Tarefa sem lab e legitima — trabalho
+      // de plataforma nao pertence a lab nenhum — mas so tarefa COM lab conta para decidir
+      // se aquele lab ficou sem trabalho e precisa de diretor.
+      const state = { id, title, role, objective, instructions, authorship, lab: input.lab ? String(input.lab).trim() : null, classe, prioridade, morte, isencaoMorte, status: "criada", createdAt: at, updatedAt: at };
+      writeAtomic(path.join(directory, "tarefa.md"), renderTask(state));
+      const event = { version: 1, taskId: id, seq: 1, eventId: input.eventId || crypto.randomUUID(), at, type: "tarefa.criada", payload: { titulo: title, papel: role, classe, prioridade: String(prioridade), ...(morte ? { criterio_de_morte: morte } : {}), ...(isencaoMorte ? { isencao_criterio_de_morte: isencaoMorte } : {}), objetivo_sha256: sha256(objective), instrucoes_sha256: sha256(instructions), motivo: "Tarefa criada." }, prevHash: null };
+      event.hash = eventHash(event); appendEvent(directory, event);
+      return { directory, event, state };
+    } catch (error) { fs.rmSync(directory, { recursive: true, force: true }); throw error; }
+  } finally { releaseLease(allocatorDir, lease.token); }
+}
+
+function readTask(root, id) {
+  const directory = taskDirectory(root, id); const events = readEvents(directory); const reduced = reduceEvents(events, id);
+  const parsed = parseMarkdownFile(path.join(directory, "tarefa.md"));
+  if (!parsed.metadata || parsed.metadata.tipo_documento !== "operacao.tarefa" || parsed.metadata.tarefa_id !== id || parsed.metadata.estado_operacional !== reduced.status) throw taskError("PROJECTION_MISMATCH", `tarefa.md diverge dos eventos de ${id}.`);
+  return { directory, events, state: { ...parsed.metadata, id, status: reduced.status, updatedAt: reduced.updatedAt, transicoesHistoricas: reduced.transicoesHistoricas }, projection: parsed };
+}
+
+function projectionFields(directory, id) {
+  const projection = parseMarkdownFile(path.join(directory, "tarefa.md"));
+  const meta = projection.metadata;
+  if (!meta || meta.tipo_documento !== "operacao.tarefa" || meta.tarefa_id !== id) throw taskError("PROJECTION_CORRUPT", `tarefa.md invalida para ${id}.`);
+  const title = projection.body.match(/^# .*? — (.*)$/m)?.[1] || id;
+  const objective = projection.body.match(/^## Objetivo\r?\n\r?\n([\s\S]*?)\r?\n## Instrucoes/m)?.[1].trim() || "";
+  const instructions = projection.body.match(/^## Instrucoes\r?\n\r?\n([\s\S]*)$/m)?.[1].trim() || "";
+  if (!objective || !instructions || !meta.papel || !meta.autoria || !meta.criado_em) throw taskError("PROJECTION_CORRUPT", `tarefa.md perdeu campos irrecuperaveis de ${id}.`);
+  return { projection, meta, title, objective, instructions };
+}
+
+function repairTaskProjection(root, id) {
+  const directory = taskDirectory(root, id), events = readEvents(directory), reduced = reduceEvents(events, id);
+  const fields = projectionFields(directory, id);
+  writeAtomic(path.join(directory, "tarefa.md"), renderTask({ id, title: fields.title, role: fields.meta.papel, objective: fields.objective, instructions: fields.instructions, authorship: fields.meta.autoria, lab: fields.meta.lab, classe: fields.meta.classe, prioridade: fields.meta.prioridade, morte: fields.meta.criterio_de_morte, isencaoMorte: fields.meta.isencao_criterio_de_morte, status: reduced.status, createdAt: fields.meta.criado_em, updatedAt: reduced.updatedAt }));
+  return readTask(root, id);
+}
+
+async function recoverTask(root, id, options = {}) {
+  const directory = taskDirectory(root, id), leaseDir = path.join(directory, "lease", "mutacao");
+  const lease = await acquireLease(leaseDir, { owner: options.owner, waitMs: options.waitMs ?? 5_000, ttlMs: options.ttlMs });
+  try { return repairTaskProjection(root, id); }
+  finally { releaseLease(leaseDir, lease.token); }
+}
+
+async function transitionTask(root, id, status, options = {}) {
+  const directory = taskDirectory(root, id); const leaseDir = path.join(directory, "lease", "mutacao");
+  const lease = await acquireLease(leaseDir, { owner: options.owner, waitMs: options.waitMs ?? 5_000, ttlMs: options.ttlMs });
+  let claimed = null;
+  try {
+    let current;
+    try { current = readTask(root, id); }
+    catch (error) {
+      if (error.code !== "PROJECTION_MISMATCH") throw error;
+      current = repairTaskProjection(root, id);
+    }
+    const existing = options.eventId && current.events.find((event) => event.eventId === options.eventId);
+    if (existing) {
+      if (existing.type !== "tarefa.transicao" || existing.payload.estado_destino !== status) throw taskError("EVENT_ID_CONFLICT", `eventId ${options.eventId} ja foi usado para outro evento.`);
+      return { event: existing, state: current.state, duplicate: true };
+    }
+    const previous = current.state.status;
+    if (!NEXT[previous]?.has(status)) throw taskError("INVALID_TRANSITION", `${previous} -> ${status} nao permitido.`);
+    if (status === "contexto_pronto") validateBundleReady(directory, id);
+    if (status === "reivindicada") claimed = await acquireLease(path.join(directory, "lease"), { owner: options.owner, waitMs: 0, ttlMs: options.claimTtlMs ?? 300_000 });
+    // `resultado_entregue` voltou a ter UMA porta de entrada, `executando ->`, desde que a
+    // devolucao passou a apontar para `devolvida` (T-070). A excecao de OP-077 — que dispensava
+    // a claim lease quando quem entrava era o integrador devolvendo — deixou de ter o que
+    // excetuar: quem entra aqui e sempre o executor, e ele segura a lease.
+    if (status === "executando" || status === "resultado_entregue") requireClaimLease(directory, options.claimToken);
+    if (status === "resultado_entregue") validateDeliveryReady(directory, id);
+    if (TERMINAL.has(status) && !String(options.reason || "").trim()) throw taskError("REASON_REQUIRED", `Motivo obrigatorio para ${status}.`);
+    // Devolucao tambem exige motivo, embora nao seja terminal: e a unica coisa que fica
+    // escrita dizendo QUAL defeito formal a fez voltar (revisor-integrador.md §3).
+    if (status === "devolvida" && !String(options.reason || "").trim()) {
+      throw taskError("REASON_REQUIRED", `Motivo obrigatorio para devolver ${id} por defeito formal.`);
+    }
+    exigirSeparacao(current.events, status, options.ator, previous);
+
+    // Porta 1 — proposta sem decisao. O executor pode ter proposto tarefa ou oportunidade na
+    // outbox; se a revisao passar por cima, o achado some e o canal de proposta vira teatro.
+    // Porta 6 — devolucao desfeita sem conserto. Medido quatro vezes (T-038, T-040, T-056,
+    // T-046; OP-155 e OP-211): o integrador devolve por defeito formal, ninguem toca um byte
+    // da outbox, e a cadeia de julgamento roda de novo — a devolucao e desfeita por
+    // TRANSICAO em vez de por conserto. Em T-046 a guarda estava escrita em prosa no motivo
+    // do proprio evento de devolucao e nao teve efeito nenhum, porque nenhuma linha de
+    // codigo le motivo de evento. Aqui ela e um digest comparado.
+    //
+    // Devolucao gravada ANTES desta guarda nao tem `outbox_sha256` e passa: nao ha contra o
+    // que comparar, e inventar um digest retroativo seria afirmar sobre bytes que ninguem
+    // mediu na hora. Limite conhecido, nao lacuna silenciosa.
+    // A guarda de digest (T-069) nasceu em `em_revisao` porque a rota legada devolvia direto
+    // para `resultado_entregue`: o proximo degrau da tarefa devolvida era o julgamento, e era
+    // ali que a devolucao podia ser desfeita por transicao. Com `devolvida` (T-070) a rota
+    // passou a ser `devolvida -> reivindicada -> executando -> resultado_entregue`, e o degrau
+    // em que a devolucao se desfaz virou a REENTREGA. Sem mover a guarda junto, ela ficaria
+    // orfa na rota nova: em `em_revisao` a devolucao ja nao esta pendente (o executor
+    // reentregou), e nada compararia byte nenhum.
+    //
+    // Ela nao foi MOVIDA e sim DUPLICADA de proposito: o ramo de `em_revisao` continua sendo o
+    // unico que cobre cadeia gravada antes desta mudanca, em que a devolucao aponta para
+    // `resultado_entregue`. Apagar aquele ramo abriria de novo, para as tarefas legadas, o
+    // buraco que T-069 fechou.
+    if (status === "resultado_entregue" && previous === "executando") {
+      const devolucao = devolucaoPendente(current.events);
+      const gravado = devolucao?.payload?.outbox_sha256;
+      if (gravado && gravado === digestOutbox(directory)) {
+        throw taskError("DEVOLUCAO_SEM_CONSERTO", `${id} foi devolvida por defeito formal no evento ${String(devolucao.seq).padStart(6, "0")} (eventId ${devolucao.eventId}, ator ${devolucao.payload.ator || "nao informado"}, em ${devolucao.at}) e nenhum byte da outbox mudou desde entao: digest ${gravado}. Motivo registrado na devolucao: "${devolucao.payload.motivo}". Reentregar agora desfaz a devolucao por transicao em vez de por conserto. Consertar e alterar algum arquivo de outbox/. Se o defeito formal nao vive na outbox, registre ali o que responde a devolucao (propostas.md e uma saida autorizada) ou leve a tarefa a 'bloqueada' com --oportunidade, que devolve o achado a fila.`);
+      }
+    }
+
+    if (status === "em_revisao") {
+      const devolucao = devolucaoPendente(current.events);
+      const gravado = devolucao?.payload?.outbox_sha256;
+      if (gravado && gravado === digestOutbox(directory)) {
+        throw taskError("DEVOLUCAO_SEM_CONSERTO", `${id} foi devolvida por defeito formal no evento ${String(devolucao.seq).padStart(6, "0")} (eventId ${devolucao.eventId}, ator ${devolucao.payload.ator || "nao informado"}, em ${devolucao.at}) e nenhum byte da outbox mudou desde entao: digest ${gravado}. Motivo registrado na devolucao: "${devolucao.payload.motivo}". Reentrar no julgamento agora desfaz a devolucao por transicao em vez de por conserto. Consertar e alterar algum arquivo de outbox/. Se o defeito formal nao vive na outbox, registre ali o que responde a devolucao (propostas.md e uma saida autorizada) ou leve a tarefa a 'bloqueada' com --oportunidade, que devolve o achado a fila.`);
+      }
+      const pend = propostasPendentes(directory);
+      if (pend) {
+        throw taskError("PROPOSTAS_PENDENTES", `${pend.total - pend.decididas} proposta(s) sem decisao em ${pend.arquivo}. Rode 'node research/ferramentas/propor.js confirmar --task-dir ${directory} --ator <voce>' antes de revisar.`);
+      }
+    }
+
+    // Porta 3 — bloqueio sem achado. Tarefa bloqueada E um achado: alguem mediu por que ela
+    // nao anda, e essa medicao vale para quem for decompo-la. Sem oportunidade, o achado
+    // morre dentro da pasta da tarefa, que foi exatamente o que aconteceu com T-001 — o
+    // calculo de 1,34 MB contra 1 MB so existia num arquivo que ninguem fora dali lia.
+    if (status === "bloqueada") {
+      const op = String(options.oportunidade || "").trim();
+      if (!/^OP-\d{3,}$/.test(op)) {
+        throw taskError("BLOQUEIO_SEM_ACHADO", "Bloquear exige --oportunidade OP-NNN: registre o achado com 'node research/ferramentas/oportunidades.js criar' antes, para que o motivo do bloqueio saia da pasta da tarefa e chegue a quem pode decompo-la.");
+      }
+    }
+
+    // Porta 2 — falha que nao realimenta. Tarefa morta pelo PROPRIO criterio e resultado
+    // cientifico legitimo e nao gera nada; qualquer outra falha tem de deixar rastro na fila,
+    // senao o sistema esquece o que descobriu ao falhar.
+    if (status === "falhou") {
+      const porCriterio = options.porCriterioDeMorte === true || options.porCriterioDeMorte === "true";
+      const op = String(options.oportunidade || "").trim();
+      if (!porCriterio && !op) {
+        throw taskError("FALHA_SEM_RASTRO", "Falhar exige --por-criterio-de-morte (a tarefa morreu pela medicao que ela mesma declarou, e isso e resultado) OU --oportunidade OP-NNN (a falha achou algo que volta para a fila).");
+      }
+      if (op && !/^OP-\d{3,}$/.test(op)) throw taskError("FALHA_SEM_RASTRO", `--oportunidade invalida: '${op}'`);
+    }
+
+    // Portas 4 e 5 — reservar nao pode ser julgar. Medido em T-033, eventos 8, 9 e 10:
+    // `resultado_entregue -> em_revisao -> em_conformidade -> concluida` em 2,917 SEGUNDOS,
+    // tres atores distintos, nenhum trabalho entre eles. As tres agendas dispararam no mesmo
+    // instante e cada `despertar --reservar` avancou um degrau. A separacao de atores estava
+    // satisfeita — e ninguem revisou nada. Quando a tarefa fechou nao existia parecer algum
+    // contra ela; o parecer, bloqueante, apareceu 13 minutos DEPOIS do estado terminal.
+    //
+    // A separacao de atores responde 'quem', e respondia bem. Nao respondia 'o que foi feito',
+    // e para os degraus de julgamento a resposta tem de ser um artefato.
+    if (status === "em_conformidade" || status === "concluida") {
+      const { pareceresEm } = require("./revisao-critica.js");
+      const pareceres = pareceresEm(path.resolve(root, ".."), id);
+
+      // Porta 4 — merito aprovado sem parecer. `em_conformidade` AFIRMA que o merito foi
+      // julgado; sem artefato a afirmacao nao tem lastro, e o que nao esta escrito ninguem
+      // contesta. So `em_conformidade` exige: `concluida` vem depois e ja herda a exigencia.
+      if (status === "em_conformidade" && !pareceres.length) {
+        throw taskError("PARECER_AUSENTE", `Nenhum parecer 'avaliacao.revisao_critica' com alvo_entidade ${id}. Passar a em_conformidade sem parecer e declarar merito julgado sem julgar: escreva o parecer com 'node research/ferramentas/revisao-critica.js criar --alvo ${id} --severidade bloqueante|maior|menor --titulo "<o que foi medido>"' antes de transicionar.`);
+      }
+
+      // Porta 5 — encerrar por cima do bloqueio. Mesma regra que `validar.js` ja aplica a
+      // entidade em `propriedade.md`: enquanto houver parecer aberto E bloqueante, nao passa.
+      // Levantar o bloqueio exige resolver o parecer, nao contorna-lo. A saida e `bloqueada`,
+      // que exige --oportunidade e portanto devolve o achado a fila em vez de enterra-lo.
+      const travas = pareceres.filter((p) => p.estado === "aberta" && p.severidade === "bloqueante");
+      if (travas.length) {
+        throw taskError("PARECER_BLOQUEANTE_ABERTO", `${id} tem parecer bloqueante aberto: ${travas.map((p) => p.arquivo).join(", ")}. Resolva o parecer com 'node research/ferramentas/revisao-critica.js resolver --arquivo <parecer> --ator <voce> --motivo \"<o que mudou no mundo>\"' (ou 'retirar', se o achado nao procede) depois de enactar o menor conserto, ou leve a tarefa a 'bloqueada' com --oportunidade; ${status} por cima do bloqueio apagaria a medicao que o parecer registrou.`);
+      }
+    }
+    const event = { version: 1, taskId: id, seq: current.events.length + 1, eventId: options.eventId || crypto.randomUUID(), at: options.at || new Date().toISOString(), type: "tarefa.transicao", payload: { estado_anterior: previous, estado_destino: status, motivo: options.reason || "Transicao operacional.", ...(options.ator ? { ator: options.ator } : {}), ...(options.oportunidade ? { oportunidade: options.oportunidade } : {}), ...(options.porCriterioDeMorte ? { por_criterio_de_morte: "sim" } : {}), ...(status === "devolvida" ? { outbox_sha256: digestOutbox(directory) } : {}) }, prevHash: current.events.at(-1).hash };
+    event.hash = eventHash(event); appendEvent(directory, event);
+    const meta = current.projection.metadata;
+    const { title, objective, instructions } = projectionFields(directory, id);
+    writeAtomic(path.join(directory, "tarefa.md"), renderTask({ id, title, role: meta.papel, objective, instructions, authorship: meta.autoria, lab: meta.lab, classe: meta.classe, prioridade: meta.prioridade, morte: meta.criterio_de_morte, isencaoMorte: meta.isencao_criterio_de_morte, status, createdAt: meta.criado_em, updatedAt: event.at }));
+    const result = { event, state: readTask(root, id).state };
+    if (claimed) result.claimLease = claimed;
+    if (status === "resultado_entregue") releaseLease(path.join(directory, "lease"), options.claimToken);
+    return result;
+  } catch (error) {
+    if (claimed) {
+      try { releaseLease(path.join(directory, "lease"), claimed.token); } catch {}
+    }
+    throw error;
+  } finally { releaseLease(leaseDir, lease.token); }
+}
+
+function parseFlags(argv) { const [command, ...rest] = argv, flags = {}; for (let i = 0; i < rest.length; i += 2) { if (!rest[i]?.startsWith("--") || rest[i + 1] === undefined) throw taskError("INVALID_ARGUMENT", "Flags invalidas."); flags[rest[i].slice(2)] = rest[i + 1]; } return { command, flags }; }
+async function main(argv = process.argv.slice(2)) {
+  const { command, flags } = parseFlags(argv); if (!flags.root) throw taskError("INVALID_ARGUMENT", "--root e obrigatorio."); let result;
+  if (command === "create") result = await createTask(flags.root, { id: flags.id, title: flags.title, role: flags.role, objective: flags.objective, instructions: flags.instructions, lab: flags.lab, classe: flags.classe, prioridade: flags.prioridade, morte: flags.morte, isencaoMorte: flags["isencao-morte"] });
+  else if (command === "transition") result = await transitionTask(flags.root, flags.id, flags.status, { reason: flags.reason, ator: flags.ator, oportunidade: flags.oportunidade, porCriterioDeMorte: flags["por-criterio-de-morte"], eventId: flags["event-id"], owner: flags.owner, claimToken: flags["claim-token"], claimTtlMs: flags["claim-ttl-ms"] ? Number(flags["claim-ttl-ms"]) : undefined });
+  else if (command === "list") result = listTasks(flags.root, { status: flags.status ? flags.status.split(",") : undefined });
+  else if (command === "recover") result = await recoverTask(flags.root, flags.id);
+  else if (command === "show") result = readTask(flags.root, flags.id);
+  else if (command === "verify") { const task = readTask(flags.root, flags.id); result = { ok: true, id: task.state.id, status: task.state.status, events: task.events.length }; }
+  else throw taskError("INVALID_ARGUMENT", "Uso: tarefas.js create|transition|recover|show|verify --root <dir>.");
+  process.stdout.write(`${JSON.stringify(result, null, 2)}\n`);
+}
+
+module.exports = { CLASSES, PRIORIDADE_MAX, PRIORIDADE_MIN, PRIORIDADE_PADRAO, atorDe, createTask, leaseAtiva, listTasks, eventHash, readEvents, readTask, recoverTask, reduceEvents, resolveWithin, transitionTask, verifyEvents };
+if (require.main === module) main().catch((error) => { process.stderr.write(`[${error.code || "ERROR"}] ${error.message}\n`); process.exitCode = 1; });

@@ -33,8 +33,8 @@ atualizado_em: 2026-08-25
 - `bloqueada`: 15
 - `cancelada`: 23
 - `concluida`: 52
-- `contexto_pronto`: 12
-- `em_conformidade`: 3
+- `contexto_pronto`: 11
+- `em_conformidade`: 4
 - `falhou`: 3
 - `reivindicada`: 1
 
@@ -50,8 +50,8 @@ atualizado_em: 2026-08-25
 ## Labs e fila
 
 - labs: 18, abertos 13, sem objeto **2**
-- oportunidades: 383, abertas 247, marcadas para lab 4
-- pareceres bloqueantes: **11**
+- oportunidades: 385, abertas 249, marcadas para lab 4
+- pareceres bloqueantes: **10**
 - transições históricas (válidas quando ocorreram, fora do `NEXT` atual): 15
 
 ## Defeitos vivos, por classe
@@ -64,7 +64,7 @@ atualizado_em: 2026-08-25
 | classe | vivos |
 |---|--:|
 | `divergencia-nao-comparada` | 102 |
-| `residuo-de-conserto` | 40 |
+| `residuo-de-conserto` | 42 |
 | `passivo-cientifico` | 37 |
 | `conclusao-alem-da-amostra` | 29 |
 | `nao-classificada` | 7 |
@@ -78,7 +78,7 @@ atualizado_em: 2026-08-25
 
 - concluídas: **78**, mediana de **28.8h** e **10** transições da criação ao fim
 - gargalo: **`contexto_pendente`** com 2504.2h somadas em 142 passagens
-- viva parada há mais tempo: **T-106** em `bloqueada` há 4.4h
+- viva parada há mais tempo: **T-106** em `bloqueada` há 5.4h
 
 > `média` é cumulativa e vitalícia — soma dividida por todas as passagens, amortecida por
 > construção (OP-225). `recente` é a média das passagens que **fecharam** na janela de
@@ -88,21 +88,21 @@ atualizado_em: 2026-08-25
 |---|--:|--:|--:|--:|--:|
 | `contexto_pendente` | 2504.2h | 142 | 17.6h | 45.4h | 43 |
 | `criada` | 1676.5h | 109 | 15.4h | 23.4h | 12 |
-| `em_conformidade` | 1331.5h | 72 | 18.5h | 39.9h | 32 |
-| `bloqueada` | 1011.1h | 70 | 14.4h | 28.6h | 15 |
-| `reivindicada` | 221.8h | 101 | 2.2h | 6.1h | 30 |
-| `contexto_pronto` | 205.5h | 99 | 2.1h | 0.3h | 16 |
+| `em_conformidade` | 1334.8h | 73 | 18.3h | 39.9h | 32 |
+| `bloqueada` | 1026.3h | 70 | 14.7h | 28.6h | 15 |
+| `reivindicada` | 222.9h | 102 | 2.2h | 5.9h | 31 |
+| `contexto_pronto` | 216.9h | 99 | 2.2h | 0.5h | 17 |
 | `montando_contexto` | 164.7h | 142 | 1.2h | 2.8h | 44 |
-| `resultado_entregue` | 148.2h | 104 | 1.4h | 2.4h | 28 |
-| `em_revisao` | 80.9h | 103 | 0.8h | 0.1h | 28 |
+| `resultado_entregue` | 148.5h | 105 | 1.4h | 2.3h | 29 |
+| `em_revisao` | 81h | 104 | 0.8h | 0.1h | 29 |
 | `devolvida` | 7.2h | 17 | 0.4h | 0.2h | 15 |
-| `executando` | 4h | 97 | 0h | 0h | 27 |
+| `executando` | 4h | 98 | 0h | 0h | 28 |
 
 ## Achados
 
 ### alta — dono: quem consegue produzir o artefato
 
-11 entidade(s) com parecer bloqueante aberto: T-049, T-052, T-055, T-066, T-072, T-076, T-080, T-085, T-094, T-101, T-106. Trabalho a jusante segue se apoiando no que esta contestado.
+10 entidade(s) com parecer bloqueante aberto: T-049, T-055, T-066, T-072, T-076, T-080, T-085, T-094, T-101, T-106. Trabalho a jusante segue se apoiando no que esta contestado.
 
 ### baixa — dono: quem cria a tarefa: planejador ou diretor
 

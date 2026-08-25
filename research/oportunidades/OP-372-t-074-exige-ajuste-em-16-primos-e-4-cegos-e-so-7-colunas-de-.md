@@ -5,13 +5,13 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: divergencia-nao-comparada
-estado: aberta
+estado: encerrada
 origem: T-074 (montagem, agente-1)
 papel_alvo: diretor
 criado_em: 2026-08-24
 medido_em:
   - research/tarefas/T-053/outbox/codigo/modelo_p_u_blind.js@1d068573a6ad
-atualizado_em: 2026-08-24
+atualizado_em: 2026-08-25
 ---
 
 # OP-372 — T-074 exige ajuste em 16 primos e 4 cegos, e so 7 colunas de T_O foram persistidas em texto: as 13 restantes so saem de 5.185.649 B de hist_sinais, 5,19x o teto de bundle, que montar-contexto.js exclui em silencio como propriedade nao resolvida
@@ -91,4 +91,33 @@ por 5x. `OP-250` toca as mesmas orbitas pelo lado de `T_O = |O| · W`, nao pelo 
 
 ## Decisão
 
-<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+**Encerrada em 2026-08-25 pelo proprio criterio de morte dela**, por ordem do dono.
+
+O criterio dizia: *"Falha se as 13 colunas ausentes existirem em algum artefato de texto do
+repositorio que a montagem possa congelar"*. Elas existem agora, e a montagem congela:
+[[research/evidencias/dados/TO-7-orbitas-residuais]] carrega as 7 orbitas x 20 primos em
+**10.858 B** — 1,1% do teto de 1.000.000 B, contra os 5.185.649 B de `hist_sinais` que a
+oportunidade mediu.
+
+Das duas formas que a oportunidade propos, o dono escolheu a **persistencia**, nao a
+decomposicao de `T-074`.
+
+Conferido, e nao so afirmado:
+
+- **as 7 colunas antigas reproduzem.** O gerador recomputou `T_61..T_113` das 7 orbitas e
+  comparou com `gate_orbitas_s1_311.csv` celula a celula: 49 comparacoes, 49 iguais, mais os
+  7 tamanhos de orbita. As 13 colunas novas saem do mesmo codigo;
+- **o portao resolve.** Sonda `montar-contexto.js build` sobre manifesto de uma linha pedindo
+  o documento novo devolve `sources` com ele (`origin: research`), `exclusions: []` e
+  `unresolvedReferences: []` — contra a sonda registrada acima, que devolvia `sources: []` e
+  a entrada como linha de exclusao.
+
+O que esta oportunidade mediu sobre `montar-contexto.js` **nao** foi consertado e continua de
+pe: `.csv` e `.js` de outbox seguem irresolviveis, e o `build` segue **excluindo em silencio**
+em vez de falhar. O contorno aqui foi persistir o dado num `.md` com front matter, que
+`researchFrameworkSource` resolve. A superficie continua em `OP-174`.
+
+Achado colateral que esta oportunidade registrou — `T_O/|O|` constante — foi **medido de
+novo com as 20 colunas e a redacao estava errada**: a invariancia e entre orbitas a primo
+fixo, nao entre primos. Ver `OP-419`, que tambem mede a consequencia para o criterio de morte
+de `T-074`.

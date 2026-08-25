@@ -4,13 +4,13 @@ tipo_documento: operacao.tarefa
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tarefa_id: T-082
-estado_operacional: bloqueada
+estado_operacional: contexto_pendente
 papel: agente-cientifico
 classe: pesquisa
 prioridade: 3
 criterio_de_morte: a tarefa falha se o termo de segunda ordem derivado nao predisser corretamente o sinal observado em pelo menos 3 dos 4 pares (2,1), (5,2), (3,1) e (10,3) nos valores k = 10^3 a 10^7 tabelados em T-080 secao 3.3, o que refuta a hipotese de que a assimetria e fenomeno de segunda ordem
 criado_em: 2026-08-20T15:27:01.683Z
-atualizado_em: 2026-08-25T04:10:47.590Z
+atualizado_em: 2026-08-25T16:34:18.400Z
 ---
 
 # T-082 — derivar o termo de segunda ordem de omega(C(nk,mk)) e conferir o sinal contra os quatro pares medidos em T-080

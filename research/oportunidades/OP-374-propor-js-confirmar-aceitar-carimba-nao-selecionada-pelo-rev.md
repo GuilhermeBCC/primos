@@ -5,7 +5,7 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: residuo-de-conserto
-estado: aberta
+estado: recusada
 origem: T-106
 papel_alvo: revisor-critico
 criado_em: 2026-08-24
@@ -46,4 +46,7 @@ Buscado na fila por `propor.js`, `confirmar`, `--aceitar` e `propostas.md`. Enco
 
 ## Decisão
 
-<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+**Recusada em 2026-08-25 por duplicata semantica de `OP-215`.** `OP-150` e `OP-368` ja
+haviam sido recusadas pela mesma identidade: o filtro `--aceitar` corre antes do despacho
+por canal e grava oportunidade encaminhada como `nao selecionada`. A ocorrencia de `T-106`
+acrescenta evidencia, mas nao pede outra tarefa nem outro conserto.

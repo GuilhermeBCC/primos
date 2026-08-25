@@ -84,6 +84,14 @@ Busquei por `parecer`, `reescopo`, `vigencia`, `despertar` e `porque` na fila:
 
 Nenhuma cobre vigencia de parecer apos reescopo.
 
+## Evidencia consolidada em 2026-08-25
+
+`OP-384` reproduziu o mesmo defeito em `T-050`: `RC-T-050`, anterior ao blob `4f435bd`, foi
+servido com a instrucao `nao refaca a revisao` contra a entrega que continha justamente os
+sete consertos prescritos por ele. Os eventos de `T-052` e `T-059` registraram ocorrencias
+adicionais da mesma ordem antiga contra entrega reexecutada. O objeto continua unico:
+vincular o parecer a rodada/blob que ele julgou, em vez de casar apenas por alvo e estado.
+
 ## Decisão
 
 <!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->

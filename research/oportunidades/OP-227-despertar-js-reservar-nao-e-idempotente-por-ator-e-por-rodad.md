@@ -99,6 +99,14 @@ esta em vigor e nao alcanca este caso, porque `criada -> contexto_pendente` e de
 e a primeira reserva estava certa. `OP-101` e sobre ordem entre montar e transicionar, e `OP-072`
 sobre quantos atores distintos uma tarefa exige — nenhuma das duas e esta. Nao encontrei duplicata.
 
+## Evidencia consolidada em 2026-08-25
+
+`OP-267` mediu a mesma causa e o mesmo efeito em uma segunda ocorrencia: duas chamadas de
+`--reservar` por `agente-3` serviram `T-079` e `T-080`, deixando a primeira tarefa
+`reivindicada` sem execucao correspondente. Seu criterio de morte e o mesmo deste documento:
+a segunda reserva consecutiva do mesmo ator nao pode avancar outra tarefa. A ocorrencia fica
+preservada aqui e `OP-267` deixa de ocupar uma linha independente.
+
 ## Decisão
 
 <!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->

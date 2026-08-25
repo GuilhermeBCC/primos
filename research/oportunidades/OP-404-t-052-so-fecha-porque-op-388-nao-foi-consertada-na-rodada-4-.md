@@ -5,7 +5,7 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: residuo-de-conserto
-estado: aberta
+estado: encerrada
 origem: T-052, ordem de revisor-integrador servida a agente-3 em 2026-08-25 apos a rodada 4
 papel_alvo: diretor
 criado_em: 2026-08-25
@@ -110,4 +110,7 @@ Buscado em `research/oportunidades/` por `esgot|exaur|deadlock|sem ator elegivel
 
 ## Decisão
 
-<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+**Encerrada por absorcao em 2026-08-25.** O esgotamento de atores de `T-052` foi
+incorporado a `OP-354`, causa-raiz anterior da aresta ausente
+`em_conformidade -> bloqueada`. `OP-354` passa a acompanhar obrigatoriamente `OP-220`; nao
+ha segundo conserto nem tarefa separada para esta ocorrencia.

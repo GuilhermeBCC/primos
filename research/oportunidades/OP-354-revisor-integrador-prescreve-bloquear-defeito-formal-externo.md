@@ -5,7 +5,7 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: divergencia-nao-comparada
-estado: aberta
+estado: encerrada
 origem: T-053, atestado de rito de saneamento-b em 2026-08-24
 papel_alvo: diretor
 criado_em: 2026-08-24
@@ -64,6 +64,23 @@ Busca por `em_conformidade`, `bloqueada`, `INVALID_TRANSITION` e `defeito formal
 
 Nenhuma cobre a saida prescrita ao integrador para defeito externo a outbox.
 
+## Evidencia consolidada em 2026-08-25
+
+`OP-404` mediu a segunda razao para a mesma aresta: ao corrigir a memoria singular de atores
+de `OP-220`, `T-052` passa a recusar os tres atores da agenda em
+`em_conformidade -> concluida`. Sem `em_conformidade -> bloqueada`, o conserto de separacao
+troca uma violacao por uma tarefa sem ator elegivel. Assim, esta OP e condicionante do patch
+de `OP-220`: a memoria plural nao deve entrar sem a saida lateral ja prescrita ao integrador.
+
+A ocorrencia de `T-053` mede defeito formal externo a outbox; a de `T-052` mede esgotamento
+de atores. Os gatilhos diferem, mas a lacuna e o conserto sao unicos: permitir a aresta sob
+a porta existente que exige `--oportunidade`, sem transformar bloqueio em conclusao, falha
+cientifica ou devolucao ao executor.
+
 ## Decisão
 
-<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+**Encerrada em 2026-08-25.** `tarefas.js` agora permite
+`em_conformidade -> bloqueada` pela mesma porta que exige `--oportunidade`; sem a OP a
+transicao continua falhando com `BLOQUEIO_SEM_ACHADO`. A regressao `OP-354` confirmou ainda
+que a tarefa bloqueada deixa de voltar como `revisor-integrador` e passa a ordem de
+destrave ao `diretor`. A suite completa passou com 66/66 testes.

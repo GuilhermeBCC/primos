@@ -365,7 +365,7 @@ function medir(options = {}) {
       if (a.endsWith(".log.md")) continue;
       try {
         const m = parseMarkdownFile(a).metadata || {};
-        if (m.tipo_documento === "investigacao.oportunidade") oportunidades.push({ id: String(m.id), estado: String(m.estado), tipo: String(m.tipo || ""), classe: m.classe_defeito ? String(m.classe_defeito) : null, destino: m.destino ? String(m.destino) : "tarefa", criado_em: m.criado_em ? String(m.criado_em) : null });
+        if (m.tipo_documento === "investigacao.oportunidade") oportunidades.push({ id: String(m.id), estado: String(m.estado), tipo: String(m.tipo || ""), classe: m.classe_defeito ? String(m.classe_defeito) : null, destino: m.destino ? String(m.destino) : "tarefa", criado_em: m.criado_em ? String(m.criado_em) : null, origem: m.origem ? String(m.origem) : "" });
       } catch { /* ignorado: validar.js ja reporta arquivo ilegivel */ }
     }
   }
@@ -386,6 +386,7 @@ function medir(options = {}) {
     // da tarefa: e a regua tendo mudado depois. Vale medir porque acumular muitas significa
     // que a maquina de estados esta girando mais rapido que o trabalho.
     vazao: medirVazao(root, tarefas, agora),
+    nao_aplicado: medirNaoAplicado(oportunidades, root, tarefas, agora),
     transicoes_historicas: tarefas.reduce((n, t) => n + (t.transicoes_historicas || []).length, 0),
     bloqueios: bloqueiosLista,
     labs: { total: labs.length, abertos: labs.filter((l) => l.estado_lab === "aberta" || l.estado_lab === "em_curso").length, sem_objeto: semObjeto.length },
@@ -569,6 +570,62 @@ function emitir(achadosLista, data) {
   return { criadas, ignoradas };
 }
 
+// `## Nao aplicado`, exigido por `melhoria-continua.md` §4 e ausente desde que esta
+// ferramenta existe.
+//
+// O protocolo nomeia este item, textualmente, como "o sintoma mais grave: o loop de melhoria
+// nao fecha" — e era o unico dos cinco que a retrospectiva nao sabia medir. Ou seja: a falha
+// principal dela era invisivel para ela mesma. Medido em 2026-08-25 sobre 404 oportunidades:
+// duas nasceram de retrospectiva (`OP-018`, `OP-019`), as duas seguem `em_tarefa` treze dias
+// depois, e a tarefa de `OP-018` (`T-032`) FALHOU — a fila aponta para o passado e ninguem e
+// dono. Nenhuma projecao dizia isso.
+//
+// O que ela NAO mede, e e limite declarado: so alcanca item que virou oportunidade com a
+// marca `retrospectiva:`. Achado que a retrospectiva emitiu antes de a marca existir, ou que
+// alguem transcreveu a mao para outra fila, nao aparece aqui. Ausencia nesta secao significa
+// "nada marcado esta parado", nunca "tudo foi aplicado".
+function medirNaoAplicado(oportunidades, root, tarefas, agora) {
+  const TERMINAIS_OP = new Set(["encerrada", "recusada"]);
+  const TERMINAIS_T = new Set(["concluida", "cancelada", "falhou"]);
+  const nascidas = oportunidades.filter((o) => String(o.origem || "").startsWith(MARCA));
+  const paradas = nascidas.filter((o) => !TERMINAIS_OP.has(o.estado));
+  if (!paradas.length) return { total_marcadas: nascidas.length, itens: [] };
+
+  // O vinculo oportunidade -> tarefa nao existe em campo: a tarefa cita a OP no corpo. Le uma
+  // vez so, e so quando ha item `em_tarefa` para resolver — varrer 100+ tarefas para nada
+  // seria custo que a secao nao paga.
+  const porOP = new Map();
+  if (paradas.some((o) => o.estado === "em_tarefa")) {
+    for (const t of tarefas) {
+      let corpo = "";
+      // `resolve` e nao `join`: em teste o root e um diretorio temporario ABSOLUTO, e
+      // `join(PROJECT_ROOT, "/tmp/x")` concatena em vez de respeitar. `resolve` devolve o
+      // absoluto quando ele ja e absoluto, e resolve contra a raiz quando e relativo.
+      try { corpo = fs.readFileSync(path.resolve(PROJECT_ROOT, root, t.id, "tarefa.md"), "utf8"); } catch { continue; }
+      for (const o of paradas) if (corpo.includes(o.id)) porOP.set(o.id, { tarefa: t.id, status: t.status });
+    }
+  }
+
+  const itens = paradas.map((o) => {
+    const marcado = String(o.origem).slice(MARCA.length);
+    const corte = marcado.lastIndexOf(" (");
+    const chave = corte > 0 ? marcado.slice(0, corte) : marcado;
+    const nascida = corte > 0 ? marcado.slice(corte + 2).replace(")", "") : (o.criado_em || "");
+    const t = porOP.get(o.id) || null;
+    let situacao = "aguarda triagem do planejador";
+    if (o.estado === "em_tarefa" && t && TERMINAIS_T.has(t.status)) {
+      situacao = `**${t.tarefa} ja e \`${t.status}\` e a oportunidade nao fechou** — a fila aponta para o passado`;
+    } else if (o.estado === "em_tarefa" && t) {
+      situacao = `${t.tarefa} viva em \`${t.status}\``;
+    } else if (o.estado === "em_tarefa") {
+      situacao = "declara `em_tarefa` e nenhuma tarefa a cita";
+    }
+    return { id: o.id, chave, nascida, idade_dias: nascida ? Math.round((agora - Date.parse(nascida)) / DIA) : null, estado: o.estado, situacao };
+  });
+  itens.sort((x, y) => (y.idade_dias ?? -1) - (x.idade_dias ?? -1));
+  return { total_marcadas: nascidas.length, itens };
+}
+
 function renderizar(m, a) {
   const l = [
     "---",
@@ -654,6 +711,26 @@ function renderizar(m, a) {
     "|---|--:|--:|--:|--:|--:|",
     ...m.vazao.espera_por_estado.map((e) => `| \`${e.estado}\` | ${e.horas}h | ${e.passagens} | ${e.media_horas}h | ${e.media_recente_horas == null ? "—" : `${e.media_recente_horas}h`} | ${e.passagens_recentes} |`),
     "",
+    "## Não aplicado",
+    "",
+    "> Exigido por `melhoria-continua.md` §4, que chama este item de **\"o sintoma mais grave:",
+    "> o loop de melhoria não fecha\"**. Era o único dos cinco que esta ferramenta não media —",
+    "> a falha principal dela era invisível para ela mesma.",
+    "",
+    "> Mede: oportunidade nascida de retrospectiva anterior (`origem: retrospectiva:<chave>`)",
+    "> que ainda não chegou a `encerrada` nem `recusada`. **Limite declarado:** só alcança o que",
+    "> carrega essa marca. Seção vazia significa *nada marcado está parado*, nunca *tudo foi",
+    "> aplicado*.",
+    "",
+    ...(m.nao_aplicado.itens.length
+      ? [`- **${m.nao_aplicado.itens.length}** de ${m.nao_aplicado.total_marcadas} oportunidade(s) nascida(s) de retrospectiva seguem sem fechar`,
+         "",
+         "| OP | chave do achado | nascida em | idade | estado | situação |",
+         "|---|---|---|--:|---|---|",
+         ...m.nao_aplicado.itens.map((i) => `| ${i.id} | \`${i.chave}\` | ${i.nascida || "—"} | ${i.idade_dias == null ? "—" : `${i.idade_dias}d`} | \`${i.estado}\` | ${i.situacao} |`),
+         ""]
+      : [`Nenhuma das ${m.nao_aplicado.total_marcadas} oportunidade(s) marcada(s) como nascida de retrospectiva está parada.`,
+         ""]),
     "## Achados",
     "",
   ];
@@ -691,4 +768,4 @@ if (require.main === module) {
   catch (e) { console.error(`[RETROSPECTIVA] ${e.message}`); process.exitCode = 1; }
 }
 
-module.exports = { LIMIARES, achados, emitir, medir, medirPulso, medirVazao, regraDoVazio, renderizar, ultimosPulsos };
+module.exports = { LIMIARES, achados, emitir, medir, medirNaoAplicado, medirPulso, medirVazao, regraDoVazio, renderizar, ultimosPulsos };

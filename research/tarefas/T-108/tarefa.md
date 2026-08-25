@@ -4,13 +4,13 @@ tipo_documento: operacao.tarefa
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tarefa_id: T-108
-estado_operacional: bloqueada
+estado_operacional: contexto_pendente
 papel: agente-cientifico
 classe: pesquisa
 prioridade: 3
 criterio_de_morte: falha se, para `p=3` **ou** para `p=5`, nenhum mutante de uma edicao do catalogo
 criado_em: 2026-08-25T03:44:38.501Z
-atualizado_em: 2026-08-25T03:44:54.652Z
+atualizado_em: 2026-08-25T16:34:19.626Z
 ---
 
 # T-108 — procurar o controle de taxa BAIXA em p=3 e p=5, do mesmo jeito que T-086 fez em p=7 e p=11

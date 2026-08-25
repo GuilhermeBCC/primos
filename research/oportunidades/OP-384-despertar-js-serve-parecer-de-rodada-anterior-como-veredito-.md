@@ -5,7 +5,7 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: divergencia-nao-comparada
-estado: aberta
+estado: encerrada
 origem: T-050 (rodada de 2026-08-25, agente-1 revisor-critico)
 papel_alvo: diretor
 criado_em: 2026-08-25
@@ -120,4 +120,6 @@ parecer × revisao-da-entrega.
 
 ## Decisão
 
-<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+**Encerrada por absorcao em 2026-08-25.** A ocorrencia de `T-050` foi incorporada a
+`OP-244`, que ja mede o mesmo casamento de parecer anterior contra entrega posterior e pede
+o mesmo vinculo por data/hash. Nao gera tarefa separada.

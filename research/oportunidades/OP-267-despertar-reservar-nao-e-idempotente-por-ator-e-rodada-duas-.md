@@ -5,7 +5,7 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: residuo-de-conserto
-estado: aberta
+estado: encerrada
 origem: T-080 (montagem), medido no proprio despertar de agente-3 em 2026-08-20
 papel_alvo: montador-contexto
 criado_em: 2026-08-20
@@ -102,4 +102,6 @@ Nao encontrei duplicata.
 
 ## Decisão
 
-<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+**Encerrada por absorcao em 2026-08-25.** `OP-227` e anterior e cobre a mesma causa,
+consequencia, conserto e criterio de morte. A ocorrencia de `T-079`/`T-080` foi consolidada
+na OP canonica; nao gera tarefa separada.

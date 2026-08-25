@@ -96,6 +96,13 @@ NEXT.bloqueada = new Set(["contexto_pendente", "cancelada"]);
 // O preco e explicito: a maquina ganha um estado, e `exigirSeparacao` ganha a excecao que
 // deixa o EXECUTOR ORIGINAL retomar — consertar o proprio defeito formal nao e julgar-se.
 NEXT.em_conformidade.add("devolvida");
+// OP-354: o integrador tambem encontra defeitos fora da outbox (bundle, tarefa ou
+// ferramenta). Nesses casos `devolvida` manda o problema ao executor errado, `falhou`
+// falsifica um resultado cientifico e `concluida` o enterra. A saida lateral usa a mesma
+// porta global de `bloqueada`, portanto continua exigindo uma OP que leve o achado ao
+// diretor. OP-404 acrescentou o segundo caso: sem esta aresta, tornar a memoria de atores
+// estrita pode deixar `em_conformidade` sem nenhum ator elegivel.
+NEXT.em_conformidade.add("bloqueada");
 NEXT.devolvida = new Set(["reivindicada", "bloqueada", "cancelada"]);
 
 function taskError(code, message) { const error = new Error(message); error.code = code; return error; }

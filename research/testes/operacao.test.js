@@ -540,6 +540,47 @@ test("historia e fato, NEXT e politica: mudar a maquina nao pode invalidar taref
   assert.deepEqual(t.state.transicoesHistoricas, [{ seq: 9, de: "em_revisao", para: "concluida" }]);
 });
 
+test("retrospectiva: 'nao aplicado' acha achado antigo cuja tarefa ja morreu", (t) => {
+  // A secao existe porque `melhoria-continua.md` §4 a exige e a ferramenta nao a escrevia —
+  // e ela e justamente a que o protocolo chama de "o sintoma mais grave: o loop de melhoria
+  // nao fecha". O caso que importa nao e "oportunidade aberta": e oportunidade `em_tarefa`
+  // cuja tarefa JA e terminal. Ali ninguem e dono, nada esta parado por falta de vaga, e
+  // nenhuma outra medicao do repositorio aponta para isso.
+  const { medirNaoAplicado } = require("../ferramentas/retrospectiva.js");
+  const root = temporaryRoot(t);
+  const criar = (id, corpo) => {
+    fs.mkdirSync(path.join(root, id), { recursive: true });
+    fs.writeFileSync(path.join(root, id, "tarefa.md"), corpo, "utf8");
+  };
+  criar("T-100", "# T-100\n\nOportunidade de origem: OP-001.\n");
+  criar("T-200", "# T-200\n\nOportunidade de origem: OP-002.\n");
+  const tarefas = [{ id: "T-100", status: "falhou" }, { id: "T-200", status: "executando" }];
+  const agora = Date.parse("2026-08-25T00:00:00Z");
+  const ops = [
+    { id: "OP-001", estado: "em_tarefa", origem: "retrospectiva:bloqueios-abertos (2026-08-12)" },
+    { id: "OP-002", estado: "em_tarefa", origem: "retrospectiva:labs-sem-objeto (2026-08-20)" },
+    { id: "OP-003", estado: "aberta", origem: "retrospectiva:fila-parada (2026-08-24)" },
+    { id: "OP-004", estado: "encerrada", origem: "retrospectiva:ja-resolvida (2026-08-12)" },
+    { id: "OP-005", estado: "aberta", origem: "T-034 proposta do executor" },
+  ];
+
+  const r = medirNaoAplicado(ops, root, tarefas, agora);
+
+  assert.equal(r.total_marcadas, 4, "conta as 4 com marca de retrospectiva, e nao a do executor");
+  assert.deepEqual(r.itens.map((i) => i.id), ["OP-001", "OP-002", "OP-003"], "encerrada sai; ordem e da mais velha para a mais nova");
+  assert.equal(r.itens[0].idade_dias, 13);
+  assert.equal(r.itens[0].chave, "bloqueios-abertos", "a chave vem da marca, nao do titulo");
+  assert.match(r.itens[0].situacao, /T-100 ja e `falhou`/, "tarefa terminal com oportunidade aberta e o caso pior e tem de aparecer nomeado");
+  assert.match(r.itens[1].situacao, /T-200 viva/, "tarefa viva nao e o mesmo defeito e nao pode ser reportada como tal");
+  assert.match(r.itens[2].situacao, /triagem/, "aberta sem tarefa espera o planejador");
+
+  // Nada marcado parado devolve lista vazia — e quem renderiza tem de dizer que isso NAO e
+  // atestado de que tudo foi aplicado, so de que nada MARCADO ficou.
+  const limpo = medirNaoAplicado([ops[3], ops[4]], root, tarefas, agora);
+  assert.deepEqual(limpo.itens, []);
+  assert.equal(limpo.total_marcadas, 1);
+});
+
 test("retrospectiva separa morte pelo criterio de ma formulacao", () => {
   // A distincao que o resto da arquitetura tornou registravel: morrer pelo proprio criterio
   // e RESULTADO; nao chegar a testar e defeito de quem formulou.
@@ -1380,6 +1421,34 @@ test("OP-081: em_revisao bloqueia com --oportunidade, e o despertar para de ofer
     assert.notEqual(r.ordem && r.ordem.papel, "revisor-critico");
     assert.equal(r.ordem.tarefa, "T-982");
     assert.equal(r.ordem.papel, "diretor");
+  } finally {
+    fs.rmSync(raiz, { recursive: true, force: true });
+  }
+});
+
+test("OP-354: em_conformidade bloqueia defeito externo somente com oportunidade", async () => {
+  const raiz = fs.mkdtempSync(path.join(os.tmpdir(), "research-op354-"));
+  const root = path.join(raiz, "tarefas");
+  fs.mkdirSync(root, { recursive: true });
+  try {
+    await entregar(root, "T-984", "Defeito formal externo a outbox", "exec-984");
+    await transitionTask(root, "T-984", "em_revisao", { reason: "abre parecer", ator: "critico-984" });
+    escreverParecer(raiz, "T-984", { severidade: "menor" });
+    await transitionTask(root, "T-984", "em_conformidade", { reason: "merito julgado", ator: "critico-984" });
+
+    await assert.rejects(
+      () => transitionTask(root, "T-984", "bloqueada", { reason: "bundle invalido", ator: "integrador-984" }),
+      (e) => e.code === "BLOQUEIO_SEM_ACHADO",
+    );
+
+    await transitionTask(root, "T-984", "bloqueada", {
+      reason: "defeito formal vive no bundle, fora da escrita do executor",
+      ator: "integrador-984", oportunidade: "OP-354",
+    });
+    assert.equal(readTask(root, "T-984").state.status, "bloqueada");
+    const depois = selecionar(root, "outro-integrador").ordem;
+    assert.equal(depois?.tarefa, "T-984", "o bloqueio continua visivel para destrave");
+    assert.equal(depois?.papel, "diretor", "nao volta a consumir outra rodada de integrador");
   } finally {
     fs.rmSync(raiz, { recursive: true, force: true });
   }

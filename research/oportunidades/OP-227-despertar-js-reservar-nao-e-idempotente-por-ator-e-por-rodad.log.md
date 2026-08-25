@@ -18,3 +18,4 @@ Append-only. Protocolo: `research/governanca/protocolos/historico-de-arquivo.md`
 |--:|------|-------|--------|--------------|--------|---------------|
 | 1 | 2026-08-19 | sistema | T-073, montagem de agente-1 em 2026-08-20 | criacao | achado em T-073, montagem de agente-1 em 2026-08-20: despertar.js --reservar nao e idempotente por ator e por rodada: duas chamadas do mesmo agente-1 no intervalo de 37s reservaram T-072 e T-073, e a proibicao de encadear ordem so existe como prosa em DESPERTAR.md secao 7 | 077276eb359f |
 | 2 | 2026-08-19 | montador-contexto | manual | correcao | corpo preenchido pelo montador de T-073 no mesmo ato do registro: a medicao dos dois eventos 000002 de T-072 e T-073, a distincao de eixo contra OP-030/OP-037 e o criterio de morte | a7755a217523 |
+| 3 | 2026-08-25 | arquiteto | OP-267 | consolidacao | OP-267 mediu uma segunda ocorrencia da mesma reserva nao idempotente e foi consolidada nesta causa-raiz anterior. | 7c62b0353d69 |

@@ -1,0 +1,91 @@
+---
+id: OP-250
+tipo_documento: investigacao.oportunidade
+estado_documental: ativo
+autoria: Guilherme Farias Lima
+tipo: defeito
+classe_defeito: passivo-cientifico
+estado: aberta
+origem: T-076 (montagem, agente-1)
+papel_alvo: montador-contexto
+criado_em: 2026-08-20
+atualizado_em: 2026-08-20
+---
+
+# OP-250 — a segunda metade do criterio de morte de T-076 e insatisfazivel por construcao: gate_orbitas_s1_311.js:258 define T_O = soma_{S em O} W_S(p) e o proprio T-053 mediu W constante na orbita com violacoes=0 em 114.688 pares, logo |O| divide T_O exatamente em todas as 572 orbitas
+
+## Oportunidade
+
+O segundo ramo do criterio de morte de T-076 — *"falha tambem se `|O|` nao dividir `T_O`
+exatamente em alguma orbita fora das 29, porque entao a divisao nao esta definida e a
+pergunta nao se sustenta"* — nao pode disparar, porque a definicao congelada de `T_O` ja o
+satisfaz identicamente.
+
+## Por que vale
+
+Duas medicoes, ambas sobre fonte congelada da `outbox/` de T-053, e ambas com o comando que
+as produziu:
+
+1. **A definicao.** `research/tarefas/T-053/outbox/codigo/gate_orbitas_s1_311.js` linha 258,
+   verbatim: `// T_O(p) = soma sobre D4 de soma_{S em O} prod_{f em S} chi(f) = soma_{S em O} W_S(p)`.
+   `T_O` e **soma sobre os membros da orbita** de `W_S(p)` — nao uma quantidade aritmetica
+   independente que por acaso e divisivel por `|O|`.
+   (Lido com `node -e` decodificando o arquivo, que esta em UTF-16LE e por isso `grep` o
+   reporta como `Binary file ... matches` — ver `OP-098`.)
+2. **A constancia na orbita, medida pelo proprio T-053.**
+   `research/tarefas/T-053/outbox/tabelas/saida_gate_orbitas_s1_311.txt` linhas 22-23,
+   verbatim:
+   `[PREDICAO_2_W_CONSTANTE_NA_ORBITA]` / `orbitas=572 pares_(orbita,primo)_checados=114688 violacoes=0 desvio_max=0`.
+
+Das duas juntas: `T_O(p) = |O| * W(p)` exatamente, em **todas** as 572 orbitas e em todos os
+primos checados, onde `W(p)` e o valor de `W_S(p)` em qualquer representante. Logo `|O|`
+divide `T_O` sempre, e `T_O/|O| = W(p)`.
+
+Consequencias que a montagem de T-076 nao pode omitir:
+
+- o ramo 2 do criterio de morte e **insatisfazivel por construcao**, exatamente a classe que
+  `OP-235` mediu no criterio de morte de T-053. Um criterio que nao pode disparar nao e
+  criterio: `criterio_de_morte` que so tem um ramo vivo deve dizer isso na `tarefa.md`;
+- a anomalia **A1** de T-075 (`outbox/resultado.md` secao 5), que registra como estranho que
+  *"o tamanho da orbita nao e quantidade aritmetica e mesmo assim divide exatamente"*, tem
+  explicacao na fonte congelada que T-075 nao tinha no bundle: `gate_orbitas_s1_311.js` nao
+  estava la, e nao podia estar (`OP-141`, `OP-174`). A estranheza e artefato de bundle
+  incompleto, nao da matematica;
+- o que **permanece** aberto e mensuravel e so o ramo 1 (quantas assinaturas distintas
+  `T_O/|O|` assume fora das 29). Esse nao e vazio: contar valores distintos de `W(p)` nos 7
+  primos do gate entre as 542 orbitas restantes e medicao real com resultado desconhecido.
+
+**Ao nao fazer:** toda tarefa derivada desta linha herda um criterio de morte de dois ramos
+em que um e decorativo, e o executor gasta rodada medindo divisibilidade que a definicao ja
+garante — que foi o custo que `OP-235` registrou uma vez e que se repete aqui.
+
+## Custo estimado
+
+Baixo. Duas linhas: uma no protocolo de montagem obrigando o montador a congelar, ou citar
+verbatim, a **definicao** do observavel quando a tarefa afirma surpresa sobre uma propriedade
+dele; e a reescrita do `criterio_de_morte` de T-076 para um ramo so. A montagem desta rodada
+ja cita a definicao verbatim nas `instrucoes.md`, entao a tarefa nao fica bloqueada por isto.
+
+## Critério de morte
+
+A tarefa derivada falha se, relida a fonte primaria, `W_S(p)` **nao** for constante na orbita
+em alguma orbita fora das 572 checadas, ou se existir orbita em que `T_O` seja calculado por
+via diferente da soma sobre membros — porque entao a divisibilidade volta a ser fato empirico
+e o ramo 2 volta a poder disparar. Falha tambem se, aplicada a mesma leitura as tarefas ja
+fechadas que usaram `T_O`, nenhum veredito mudar, porque entao a distincao nao tem
+consequencia operacional.
+
+## Busca de duplicata
+
+Buscado `grep -rIn -e 'T_O' -e 'T_{O}'` sobre `legacy/` e `research/`: o simbolo nao aparece
+em `legacy/brain/REGISTRY.md`, `legacy/brain/.research/RETRACTIONS.md` nem
+`legacy/brain/.research/STATE.md` (0 linhas nos tres). No lado `research/`, encontrados
+`OP-235` (insatisfazibilidade do ramo 2 do criterio de morte de **T-053**, sobre `T_O = 0`,
+objeto diferente), `OP-239` (a forma fechada das 29 vale para 24), `OP-247` (o portao mede
+simbolo e nao forma) e `RC-T-053`. **Nenhum** deles mede a divisibilidade por `|O|` nem cita
+a linha 258 de `gate_orbitas_s1_311.js`. Nao e duplicata de `OP-235`: aquela e sobre o
+criterio de T-053 e o valor zero; esta e sobre o criterio de T-076 e a divisao por `|O|`.
+
+## Decisão
+
+<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->

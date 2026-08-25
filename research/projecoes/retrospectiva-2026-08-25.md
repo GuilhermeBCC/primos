@@ -30,15 +30,15 @@ atualizado_em: 2026-08-25
 ## Tarefas
 
 - total: **107**
-- `bloqueada`: 12
+- `bloqueada`: 13
 - `cancelada`: 21
 - `concluida`: 48
-- `contexto_pendente`: 12
-- `criada`: 1
+- `contexto_pendente`: 11
+- `contexto_pronto`: 2
 - `em_conformidade`: 7
 - `falhou`: 3
 - `montando_contexto`: 1
-- `reivindicada`: 2
+- `reivindicada`: 1
 
 ## Falhas — e a distinção que importa
 
@@ -52,7 +52,7 @@ atualizado_em: 2026-08-25
 ## Labs e fila
 
 - labs: 18, abertos 13, sem objeto **2**
-- oportunidades: 375, abertas 240, marcadas para lab 4
+- oportunidades: 376, abertas 241, marcadas para lab 4
 - pareceres bloqueantes: **11**
 - transições históricas (válidas quando ocorreram, fora do `NEXT` atual): 15
 
@@ -67,7 +67,7 @@ atualizado_em: 2026-08-25
 |---|--:|
 | `divergencia-nao-comparada` | 101 |
 | `residuo-de-conserto` | 40 |
-| `passivo-cientifico` | 36 |
+| `passivo-cientifico` | 37 |
 | `conclusao-alem-da-amostra` | 27 |
 | `nao-classificada` | 5 |
 | `regressao` | 3 |
@@ -79,8 +79,8 @@ atualizado_em: 2026-08-25
 > parada agora mede **o que está preso**. São perguntas diferentes.
 
 - concluídas: **72**, mediana de **25.5h** e **10** transições da criação ao fim
-- gargalo: **`contexto_pendente`** com 2497.9h somadas em 128 passagens
-- viva parada há mais tempo: **T-055** em `contexto_pendente` há 134.9h
+- gargalo: **`contexto_pendente`** com 2501.5h somadas em 129 passagens
+- viva parada há mais tempo: **T-055** em `contexto_pendente` há 135.2h
 
 > `média` é cumulativa e vitalícia — soma dividida por todas as passagens, amortecida por
 > construção (OP-225). `recente` é a média das passagens que **fecharam** na janela de
@@ -88,13 +88,13 @@ atualizado_em: 2026-08-25
 
 | estado | espera acumulada | passagens | média | recente (2d) | fechamentos |
 |---|--:|--:|--:|--:|--:|
-| `contexto_pendente` | 2497.9h | 128 | 19.5h | 50.5h | 17 |
-| `criada` | 1676.5h | 107 | 15.7h | 31.1h | 9 |
-| `em_conformidade` | 1320.9h | 68 | 19.4h | 36.8h | 24 |
-| `bloqueada` | 953.2h | 54 | 17.7h | 0.8h | 2 |
-| `reivindicada` | 218.1h | 95 | 2.3h | 3.1h | 23 |
-| `contexto_pronto` | 168.1h | 83 | 2h | 0.3h | 12 |
-| `montando_contexto` | 163.2h | 116 | 1.4h | 0.1h | 17 |
+| `contexto_pendente` | 2501.5h | 129 | 19.4h | 56.2h | 19 |
+| `criada` | 1676.5h | 107 | 15.7h | 28h | 10 |
+| `em_conformidade` | 1323.1h | 68 | 19.5h | 36.8h | 24 |
+| `bloqueada` | 957.2h | 55 | 17.4h | 0.8h | 2 |
+| `reivindicada` | 218.5h | 95 | 2.3h | 3.1h | 24 |
+| `contexto_pronto` | 168.3h | 85 | 2h | 0.3h | 12 |
+| `montando_contexto` | 163.8h | 118 | 1.4h | 0.1h | 19 |
 | `resultado_entregue` | 147.3h | 100 | 1.5h | 2.8h | 24 |
 | `em_revisao` | 80.2h | 99 | 0.8h | 0.1h | 24 |
 | `devolvida` | 4.1h | 13 | 0.3h | 0h | 11 |
@@ -108,15 +108,15 @@ atualizado_em: 2026-08-25
 
 ### alta — dono: quem cria a tarefa: planejador ou diretor
 
-20 tarefa(s) viva(s) paradas ha mais de 72h no mesmo estado: T-055 em 'contexto_pendente' ha 134.9h, T-048 em 'montando_contexto' ha 122h, T-045 em 'em_conformidade' ha 118.2h, T-053 em 'em_conformidade' ha 118h, T-077 em 'em_conformidade' ha 112h, T-078 em 'contexto_pendente' ha 110.7h. Tarefa parada nao e tarefa dificil: e fila que nao anda, e a causa esta em quem formulou ou em falta de ator com autoridade.
+18 tarefa(s) viva(s) paradas ha mais de 72h no mesmo estado: T-055 em 'contexto_pendente' ha 135.2h, T-048 em 'montando_contexto' ha 122.4h, T-045 em 'em_conformidade' ha 118.5h, T-053 em 'em_conformidade' ha 118.3h, T-077 em 'em_conformidade' ha 112.3h, T-081 em 'reivindicada' ha 107h. Tarefa parada nao e tarefa dificil: e fila que nao anda, e a causa esta em quem formulou ou em falta de ator com autoridade.
 
 ### baixa — dono: quem cria a tarefa: planejador ou diretor
 
-O estado que mais acumula espera e 'contexto_pendente': 2497.9h somadas em 128 passagens, media cumulativa de 19.5h por passagem. A soma e vitalicia e cobre toda tarefa que ja passou pelo estado, viva ou terminal, e nao so as que estao paradas agora; a media e amortecida por construcao e nao e taxa recente. Este achado e registro, nao veredito: o limiar que decidiria se 'contexto_pendente' e defeito ainda nao existe.
+O estado que mais acumula espera e 'contexto_pendente': 2501.5h somadas em 129 passagens, media cumulativa de 19.4h por passagem. A soma e vitalicia e cobre toda tarefa que ja passou pelo estado, viva ou terminal, e nao so as que estao paradas agora; a media e amortecida por construcao e nao e taxa recente. Este achado e registro, nao veredito: o limiar que decidiria se 'contexto_pendente' e defeito ainda nao existe.
 
 ### media — dono: quem cria a tarefa: planejador ou diretor
 
-A espera recente em 'contexto_pendente' esta 2.59x acima da propria media historica: 50.5h por passagem fechada nos ultimos 2 dia(s) (17 fechamentos) contra 19.5h de media cumulativa em 128 passagens. As duas grandezas correm sobre o MESMO estado, entao a razao nao depende de escala nem da idade do repositorio; o que ela mede e que quem passou por 'contexto_pendente' nesta janela esperou mais do que quem passou por ele na historia inteira. A soma `horas` nao serve de gatilho porque so cresce, e a media cumulativa nao serve porque amortece (OP-225): esta e a unica das tres que pode cair.
+A espera recente em 'contexto_pendente' esta 2.9x acima da propria media historica: 56.2h por passagem fechada nos ultimos 2 dia(s) (19 fechamentos) contra 19.4h de media cumulativa em 129 passagens. As duas grandezas correm sobre o MESMO estado, entao a razao nao depende de escala nem da idade do repositorio; o que ela mede e que quem passou por 'contexto_pendente' nesta janela esperou mais do que quem passou por ele na historia inteira. A soma `horas` nao serve de gatilho porque so cresce, e a media cumulativa nao serve porque amortece (OP-225): esta e a unica das tres que pode cair.
 
 ### baixa — dono: curador
 

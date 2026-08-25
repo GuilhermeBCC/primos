@@ -235,12 +235,41 @@ function envolve(campo, ator) {
   return Array.isArray(campo) ? campo.includes(ator) : campo === ator;
 }
 
+// OP-404: `registrarTentativa` so e chamada quando a ordem SAI (linha ~617). Uma tarefa
+// recusada na SELECAO -- porque o ator e o executor, ou ja julgou o merito -- nunca grava
+// nada, entao `bateram` fica vazio para sempre, o muro nunca dispara e a tarefa some em
+// silencio. Medido nas cinco vivas em `em_conformidade` (T-050, T-053, T-059, T-085,
+// T-086): zero linhas de tentativa, zero escalada, zero visibilidade para o diretor.
+//
+// A recusa vai para o MESMO arquivo com marca propria, porque as duas contagens medem
+// coisas diferentes e nao podem se somar: `bateram` e "recebeu e nao andou"; `barrados` e
+// "nem chegou a receber". O `porque` da escalada precisa dizer qual das duas aconteceu.
+function registrarRecusa(dir, ator, estado) {
+  try {
+    fs.mkdirSync(dir, { recursive: true });
+    const anteriores = atoresBarrados(dir, estado);
+    if (anteriores.has(ator)) return;  // idempotente: um ator barrado N vezes conta 1
+    fs.appendFileSync(arquivoTentativas(dir), `${JSON.stringify({ ator, estado, recusa: true })}\n`, "utf8");
+  } catch { /* telemetria: nunca deve impedir a varredura */ }
+}
+
+function atoresBarrados(dir, estado) {
+  try {
+    const linhas = fs.readFileSync(arquivoTentativas(dir), "utf8").split(/\r?\n/).filter(Boolean);
+    const atores = new Set();
+    for (const l of linhas) {
+      try { const t = JSON.parse(l); if (t.recusa && t.estado === estado) atores.add(t.ator); } catch { /* linha truncada */ }
+    }
+    return atores;
+  } catch { return new Set(); }
+}
+
 function atoresQueBateram(dir, estado) {
   try {
     const linhas = fs.readFileSync(arquivoTentativas(dir), "utf8").split(/\r?\n/).filter(Boolean);
     const atores = new Set();
     for (const l of linhas) {
-      try { const t = JSON.parse(l); if (t.estado === estado) atores.add(t.ator); } catch { /* linha truncada */ }
+      try { const t = JSON.parse(l); if (!t.recusa && t.estado === estado) atores.add(t.ator); } catch { /* linha truncada */ }
     }
     return atores;
   } catch { return new Set(); }
@@ -305,6 +334,21 @@ function selecionar(root, ator, options = {}) {
       .sort((a, b) => prioridadeEfetiva(a, agora) - prioridadeEfetiva(b, agora)
         || String(a.atualizado_em).localeCompare(String(b.atualizado_em)));
     for (const tarefa of candidatas) {
+      const dirTarefa = path.resolve(PROJECT_ROOT, root, tarefa.id);
+      // OP-404: esgotamento e diferente de muro. O muro e reativo -- custa
+      // ATORES_ANTES_DE_ESCALAR ciclos servidos em vao. O esgotamento e provavel na hora:
+      // quando N atores distintos ja foram BARRADOS por separacao neste mesmo estado, a
+      // tarefa nao esta lenta, esta sem quem a mova, e esperar mais rodadas espera por algo
+      // que nao vai chegar (os barrados nem chegam a gastar ciclo, entao `bateram` nao cresce).
+      // A saida existe e ja e legal: `em_conformidade -> bloqueada` esta em NEXT, e
+      // `bloqueada` fica fora de EXIGEM_ATOR, entao a separacao nao a barra. O que faltava
+      // era alguem SABER que ela precisa ser usada.
+      const barrados = atoresBarrados(dirTarefa, tarefa.status);
+      if (barrados.size >= ATORES_ANTES_DE_ESCALAR) {
+        recusadas.push({ id: tarefa.id, motivo: `${[...barrados].join(", ")} foram barrados por separacao em '${tarefa.status}': sem ator elegivel (esgotamento)` });
+        muradas.push({ tarefa, bateram: [...barrados], esgotada: true });
+        continue;
+      }
       if (tarefa.lease && !options.ignorarLease) {
         recusadas.push({ id: tarefa.id, motivo: `lease viva ate ${tarefa.lease.expira_em} (owner ${tarefa.lease.owner})` });
         continue;
@@ -313,6 +357,7 @@ function selecionar(root, ator, options = {}) {
       // ao proprio executor e depois recusar a transicao desperdicaria o ciclo inteiro.
       if (JULGAMENTO.has(faixa.estado) && envolve(tarefa.ator_entrega, ator)) {
         recusadas.push({ id: tarefa.id, motivo: `${ator} entregou esta tarefa e nao pode julga-la; aguarda ator distinto` });
+        registrarRecusa(dirTarefa, ator, tarefa.status);
         continue;
       }
       // Mesma economia para a montagem: quem montou o bundle nao executa dentro dele. Sem
@@ -320,10 +365,12 @@ function selecionar(root, ator, options = {}) {
       // depois, gastando a rodada.
       if (faixa.estado === "contexto_pronto" && tarefa.ator_montagem && tarefa.ator_montagem === ator) {
         recusadas.push({ id: tarefa.id, motivo: `${ator} montou o contexto desta tarefa e nao pode executa-la; aguarda ator distinto` });
+        registrarRecusa(dirTarefa, ator, tarefa.status);
         continue;
       }
       if ((faixa.estado === "contexto_pendente" || faixa.estado === "montando_contexto") && envolve(tarefa.ator_entrega, ator)) {
         recusadas.push({ id: tarefa.id, motivo: `${ator} ja executou esta tarefa e nao pode remontar o contexto do proprio conserto; colisao em ator_entrega; aguarda montador distinto` });
+        registrarRecusa(dirTarefa, ator, tarefa.status);
         continue;
       }
       const faixasDeExecucao = faixa.estado === "devolvida" || faixa.estado === "reivindicada" || faixa.estado === "executando";
@@ -335,11 +382,13 @@ function selecionar(root, ator, options = {}) {
         ].filter(([, valor]) => envolve(valor, ator)).map(([campo]) => campo);
         if (colisoes.length) {
           recusadas.push({ id: tarefa.id, motivo: `${ator} julgou esta tarefa e nao pode executar o proprio veredito; colisao em ${colisoes.join(", ")}; aguarda executor ou outro ator` });
+          registrarRecusa(dirTarefa, ator, tarefa.status);
           continue;
         }
         const retomadaDireta = tarefa.origem_reivindicacao === "devolvida";
         if ((faixa.estado === "reivindicada" || faixa.estado === "executando") && !retomadaDireta && tarefa.ator_montagem && tarefa.ator_montagem === ator) {
           recusadas.push({ id: tarefa.id, motivo: `${ator} montou o contexto desta tarefa e nao pode executar dentro dele; colisao em ator_montagem; aguarda ator distinto` });
+          registrarRecusa(dirTarefa, ator, tarefa.status);
           continue;
         }
       }
@@ -351,6 +400,7 @@ function selecionar(root, ator, options = {}) {
       // e o despertar seguinte ofereceu `revisor-integrador` a agente-1 — um ator nos dois eixos.
       if (faixa.estado === "em_conformidade" && (envolve(tarefa.ator_revisao, ator) || (tarefa.ator_merito && tarefa.ator_merito === ator))) {
         recusadas.push({ id: tarefa.id, motivo: `${ator} julgou o merito desta tarefa (abriu ou fechou o degrau em_revisao) e nao pode atestar a conformidade; aguarda terceiro ator` });
+        registrarRecusa(dirTarefa, ator, tarefa.status);
         continue;
       }
       // Mesma economia dos filtros acima: quem devolveu (integrador) e quem deu o parecer
@@ -367,11 +417,12 @@ function selecionar(root, ator, options = {}) {
       // integrando a mesma tarefa e o certo.
       if ((faixa.estado === "resultado_entregue" || faixa.estado === "em_revisao") && envolve(tarefa.ator_devolucao, ator)) {
         recusadas.push({ id: tarefa.id, motivo: `${ator} devolveu esta tarefa por defeito formal e nao pode dar o parecer de merito da volta seguinte; aguarda ator distinto` });
+        registrarRecusa(dirTarefa, ator, tarefa.status);
         continue;
       }
       // Muro: dois atores distintos ja receberam esta ordem sem que o estado mudasse. Dar a
       // um terceiro produz a terceira confirmacao do mesmo bloqueio, e nao produz progresso.
-      const bateram = atoresQueBateram(path.resolve(PROJECT_ROOT, root, tarefa.id), tarefa.status);
+      const bateram = atoresQueBateram(dirTarefa, tarefa.status);
       // Escala independente de quem esta perguntando. A primeira versao pedia tambem que o
       // ator fosse novo (`!bateram.has(ator)`), e isso era o contrario do certo: quando os
       // tres ja tinham batido, ninguem escalava e o muro voltava a ser eterno. Quem esta
@@ -450,7 +501,9 @@ function selecionar(root, ator, options = {}) {
       ordem: {
         tarefa: m.tarefa.id,
         lab: m.tarefa.lab || null,
-        titulo: `decompor, reescopar ou bloquear ${m.tarefa.id}, emparedada em '${m.tarefa.status}'`,
+        titulo: m.esgotada
+          ? `bloquear, reescopar ou trazer ator novo para ${m.tarefa.id}, sem ator elegivel em '${m.tarefa.status}'`
+          : `decompor, reescopar ou bloquear ${m.tarefa.id}, emparedada em '${m.tarefa.status}'`,
         papel: "diretor",
         arquivo_do_papel: arquivoDePapel("diretor"),
         pasta: `${root.split(path.sep).join("/")}/${m.tarefa.id}`,

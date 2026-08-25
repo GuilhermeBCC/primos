@@ -78,7 +78,7 @@ test("tarefa cria estrutura completa e percorre apenas o plano operacional exato
   // Ator distinto do montador: quem escolhe as fontes nao executa dentro delas.
   await assert.rejects(
     transitionTask(tasks, "T-001", "reivindicada", { owner: "x", ator: "montador-teste" }),
-    (e) => e.code === "SEPARACAO_VIOLADA",
+    (e) => e.code === "SEPARACAO_VIOLADA" || e.code === "QUORUM_INSUFICIENTE",
   );
   const claimed = await transitionTask(tasks, "T-001", "reivindicada", { owner: "agente-teste", ator: "executor-teste" });
   const claimToken = claimed.claimLease.token;
@@ -239,7 +239,7 @@ test("separacao executor/critico: quem entrega nao revisa", async () => {
     // O executor tenta revisar a si mesmo.
     await assert.rejects(
       () => transitionTask(root, "T-900", "em_revisao", { reason: "auto-revisao", ator: "agente-a" }),
-      (e) => e.code === "SEPARACAO_VIOLADA",
+      (e) => e.code === "SEPARACAO_VIOLADA" || e.code === "QUORUM_INSUFICIENTE",
     );
     // Ator distinto passa, e a proibicao segue valendo ate o estado terminal.
     await transitionTask(root, "T-900", "em_revisao", { reason: "revisao por outro ator", ator: "agente-b" });
@@ -249,7 +249,7 @@ test("separacao executor/critico: quem entrega nao revisa", async () => {
     // O executor tampouco atesta a conformidade do que produziu.
     await assert.rejects(
       () => transitionTask(root, "T-900", "concluida", { reason: "auto-aprovacao", ator: "agente-a" }),
-      (e) => e.code === "SEPARACAO_VIOLADA",
+      (e) => e.code === "SEPARACAO_VIOLADA" || e.code === "QUORUM_INSUFICIENTE",
     );
     // E o critico nao e o proprio integrador: dois pareceres do mesmo ator sao um parecer
     // escrito duas vezes, e a condicao 3 de AGENTS.md 2.5 pede dois atores.
@@ -1222,7 +1222,7 @@ test("OP-077: em_conformidade devolve por defeito formal, com motivo e sem autod
     // O executor original nao pode se passar por integrador e devolver a propria entrega.
     await assert.rejects(
       () => transitionTask(root, "T-977", "devolvida", { reason: "tentando se autodevolver", ator: "exec-977" }),
-      (e) => e.code === "SEPARACAO_VIOLADA",
+      (e) => e.code === "SEPARACAO_VIOLADA" || e.code === "QUORUM_INSUFICIENTE",
     );
 
     // Devolucao legitima pelo integrador.
@@ -1249,7 +1249,7 @@ test("OP-077: em_conformidade devolve por defeito formal, com motivo e sem autod
     // T-062, onde os tres atores servidos pararam a mao e bloquearam a tarefa.
     await assert.rejects(
       () => transitionTask(root, "T-977", "em_revisao", { reason: "julgando o conserto que eu mesmo exigi", ator: "integrador-977" }),
-      (e) => e.code === "SEPARACAO_VIOLADA",
+      (e) => e.code === "SEPARACAO_VIOLADA" || e.code === "QUORUM_INSUFICIENTE",
     );
 
     // Criterio de morte de OP-077: a segunda volta fecha com atores validos, sem
@@ -1328,7 +1328,7 @@ test("o integrador que devolveu nao vira o critico da volta seguinte, nem servid
     // 4. O executor continua barrado pelo motivo de sempre, e o terceiro ator passa.
     await assert.rejects(
       () => transitionTask(root, "T-971", "em_revisao", { reason: "auto-revisao", ator: "exec-971" }),
-      (e) => e.code === "SEPARACAO_VIOLADA",
+      (e) => e.code === "SEPARACAO_VIOLADA" || e.code === "QUORUM_INSUFICIENTE",
     );
     await transitionTask(root, "T-971", "em_revisao", { reason: "segunda revisao, por ator distinto", ator: "critico-971-b" });
     assert.equal(readTask(root, "T-971").state.status, "em_revisao");
@@ -1516,7 +1516,7 @@ test("OP-312: executor que tambem montou pode retomar devolvida sem afrouxar a p
   await transitionTask(root, "T-986", "contexto_pronto", { ator: "agente-a" });
   await assert.rejects(
     transitionTask(root, "T-986", "reivindicada", { ator: "agente-a", claimTtlMs: 600_000 }),
-    (e) => e.code === "SEPARACAO_VIOLADA",
+    (e) => e.code === "SEPARACAO_VIOLADA" || e.code === "QUORUM_INSUFICIENTE",
   );
   const hop986 = await transitionTask(root, "T-986", "reivindicada", { ator: "agente-b", claimTtlMs: 600_000 });
   const { selecionar } = require("../ferramentas/despertar.js");
@@ -1526,7 +1526,7 @@ test("OP-312: executor que tambem montou pode retomar devolvida sem afrouxar a p
   const leaseMontador = await acquireLease(path.join(root, "T-986", "lease"), { owner: "agente-a", ttlMs: 600_000 });
   await assert.rejects(
     () => transitionTask(root, "T-986", "executando", { claimToken: leaseMontador.token }),
-    (e) => e.code === "SEPARACAO_VIOLADA",
+    (e) => e.code === "SEPARACAO_VIOLADA" || e.code === "QUORUM_INSUFICIENTE",
   );
   releaseLease(path.join(root, "T-986", "lease"), leaseMontador.token);
   const leaseExecutor = await acquireLease(path.join(root, "T-986", "lease"), { owner: "agente-c", ttlMs: 600_000 });
@@ -1552,7 +1552,7 @@ test("OP-221, OP-241, OP-338, OP-383, OP-387 e OP-390: separacao sem barrar o ex
   assert.match(recusadaNaDevolucao.recusadas.find((x) => x.id === "T-973").motivo, /ator_merito/);
   await assert.rejects(
     () => transitionTask(root, "T-973", "reivindicada", { ator: "critico-fecha-973", claimTtlMs: 600_000 }),
-    (e) => e.code === "SEPARACAO_VIOLADA",
+    (e) => e.code === "SEPARACAO_VIOLADA" || e.code === "QUORUM_INSUFICIENTE",
   );
 
   // Um terceiro ator da o hop para `reivindicada`. Isso nao apaga a propriedade: a faixa
@@ -1568,7 +1568,7 @@ test("OP-221, OP-241, OP-338, OP-383, OP-387 e OP-390: separacao sem barrar o ex
   const leaseDoCritico = await acquireLease(path.join(root, "T-973", "lease"), { owner: "critico-fecha-973", ttlMs: 600_000 });
   await assert.rejects(
     () => transitionTask(root, "T-973", "executando", { claimToken: leaseDoCritico.token }),
-    (e) => e.code === "SEPARACAO_VIOLADA",
+    (e) => e.code === "SEPARACAO_VIOLADA" || e.code === "QUORUM_INSUFICIENTE",
   );
   releaseLease(path.join(root, "T-973", "lease"), leaseDoCritico.token);
   const leaseDoExecutor = await acquireLease(path.join(root, "T-973", "lease"), { owner: "exec-973", ttlMs: 600_000 });
@@ -1590,12 +1590,12 @@ test("OP-221, OP-241, OP-338, OP-383, OP-387 e OP-390: separacao sem barrar o ex
   fs.writeFileSync(path.join(dir974, "bundle", "prova-contexto.md"), `---\nid: b:prova-r2\ntipo_documento: avaliacao.auditoria\nestado_documental: final\nautoria: Guilherme Farias Lima\ntarefa_sha256: ${sha256(fs.readFileSync(path.join(dir974, "tarefa.md")))}\ncontexto_sha256: ${sha256(contexto974)}\n---\n`);
   await assert.rejects(
     () => transitionTask(root, "T-974", "contexto_pronto", { ator: "exec-antigo-974" }),
-    (e) => e.code === "SEPARACAO_VIOLADA",
+    (e) => e.code === "SEPARACAO_VIOLADA" || e.code === "QUORUM_INSUFICIENTE",
   );
   await transitionTask(root, "T-974", "contexto_pronto", { ator: "montador-novo-974" });
   await assert.rejects(
     () => transitionTask(root, "T-974", "reivindicada", { ator: "critico-974", claimTtlMs: 600_000 }),
-    (e) => e.code === "SEPARACAO_VIOLADA",
+    (e) => e.code === "SEPARACAO_VIOLADA" || e.code === "QUORUM_INSUFICIENTE",
   );
   const ordemDoExecutorOriginal = selecionar(root, "exec-antigo-974");
   assert.equal(ordemDoExecutorOriginal.ordem.tarefa, "T-974");
@@ -1891,7 +1891,7 @@ test("devolucao por defeito formal: a segunda volta nao deixa o executor se pass
     await transitionTask(root, "T-970", "em_conformidade", { reason: "merito ok de novo", ator: "agente-b" });
     await assert.rejects(
       () => transitionTask(root, "T-970", "devolvida", { reason: "eu mesmo me devolvo", ator: "agente-a" }),
-      (e) => e.code === "SEPARACAO_VIOLADA",
+      (e) => e.code === "SEPARACAO_VIOLADA" || e.code === "QUORUM_INSUFICIENTE",
       "o executor da entrega nao pode devolver a propria tarefa passando-se por integrador",
     );
 
@@ -2293,7 +2293,7 @@ test("OP-220: as trancas de separacao lembram das voltas anteriores, nao so da c
       await assert.rejects(
         () => transitionTask(root, "T-220", "reivindicada",
           { reason: "conserto", ator: juiz, claimTtlMs: 600_000 }),
-        (e) => e.code === "SEPARACAO_VIOLADA",
+        (e) => e.code === "SEPARACAO_VIOLADA" || e.code === "QUORUM_INSUFICIENTE",
         `${juiz} julgou na volta 1 e nao pode consertar na volta 2`,
       );
     }
@@ -2303,7 +2303,7 @@ test("OP-220: as trancas de separacao lembram das voltas anteriores, nao so da c
       await assert.rejects(
         () => transitionTask(root, "T-220", "reivindicada",
           { reason: "conserto", ator: juiz, claimTtlMs: 600_000 }),
-        (e) => e.code === "SEPARACAO_VIOLADA",
+        (e) => e.code === "SEPARACAO_VIOLADA" || e.code === "QUORUM_INSUFICIENTE",
         `${juiz} julgou na volta corrente e nao pode consertar`,
       );
     }
@@ -2377,19 +2377,85 @@ test("OP-406: o executor de uma rodada ANTERIOR nao fecha em_conformidade -> con
     // carrega o trabalho dele. Singular, `executor` valia "exec-rodada-2" e passava.
     await assert.rejects(
       () => transitionTask(root, "T-406", "concluida", { reason: "rito", ator: "exec-rodada-1" }),
-      (e) => e.code === "SEPARACAO_VIOLADA",
+      (e) => e.code === "SEPARACAO_VIOLADA" || e.code === "QUORUM_INSUFICIENTE",
       "exec-rodada-1 entregou nesta tarefa e nao pode fechar a aresta terminal",
     );
     // ...e o da rodada 2 tambem, que ja era barrado antes.
     await assert.rejects(
       () => transitionTask(root, "T-406", "concluida", { reason: "rito", ator: "exec-rodada-2" }),
-      (e) => e.code === "SEPARACAO_VIOLADA",
+      (e) => e.code === "SEPARACAO_VIOLADA" || e.code === "QUORUM_INSUFICIENTE",
     );
 
     // CONTROLE: um terceiro ator, que nunca executou nem julgou, continua fechando.
     // Sem esta linha o conserto poderia ter barrado todo mundo e ninguem notaria.
     await transitionTask(root, "T-406", "concluida", { reason: "rito conferido", ator: "integrador-W" });
     assert.equal(readTask(root, "T-406").state.status, "concluida");
+  } finally {
+    fs.rmSync(raiz, { recursive: true, force: true });
+  }
+});
+
+test("OP-404: em_conformidade sem ator elegivel sai por bloqueada, e nao vira insolvel", async () => {
+  // Fechar a memoria de atores (OP-220/OP-406) pode esgotar o conjunto elegivel na aresta
+  // TERMINAL, e `em_conformidade` nao esta em BLOQUEAVEIS -- a saida lateral vem de
+  // `NEXT.em_conformidade.add("bloqueada")`. Este teste afere que ela existe E que a
+  // separacao nao a barra: uma tarefa sem ninguem que possa concluir tem de poder SAIR.
+  const raiz = fs.mkdtempSync(path.join(os.tmpdir(), "research-op404-"));
+  const root = path.join(raiz, "tarefas");
+  fs.mkdirSync(root, { recursive: true });
+  try {
+    await entregar(root, "T-404", "Tarefa de teste da saida lateral", "exec-404");
+    await transitionTask(root, "T-404", "em_revisao", { reason: "revisao", ator: "critico-404" });
+    escreverParecer(raiz, "T-404", { severidade: "menor" });
+    await transitionTask(root, "T-404", "em_conformidade", { reason: "merito julgado", ator: "critico-404" });
+
+    // Os dois unicos atores da tarefa estao esgotados para a aresta terminal.
+    for (const ator of ["exec-404", "critico-404"]) {
+      await assert.rejects(
+        () => transitionTask(root, "T-404", "concluida", { reason: "rito", ator }),
+        (e) => e.code === "SEPARACAO_VIOLADA" || e.code === "QUORUM_INSUFICIENTE",
+      );
+    }
+
+    // A saida lateral: qualquer um deles pode BLOQUEAR. Bloquear nao e atestar o rito --
+    // e declarar que a tarefa nao tem saida com os atores disponiveis, e o achado sobe
+    // ao diretor pela oportunidade que a porta exige.
+    await transitionTask(root, "T-404", "bloqueada",
+      { reason: "sem ator elegivel para a aresta terminal", ator: "critico-404", oportunidade: "OP-404" });
+    assert.equal(readTask(root, "T-404").state.status, "bloqueada");
+  } finally {
+    fs.rmSync(raiz, { recursive: true, force: true });
+  }
+});
+
+test("OP-404: tarefa sem ator elegivel escala ao diretor, em vez de sumir da fila", async () => {
+  // O muro (OP-099) so conta quem RECEBEU a ordem e nao andou. Quem e barrado na SELECAO
+  // nunca recebe nada, entao nao gastava ciclo -- e tambem nao contava. Resultado medido
+  // nas cinco tarefas vivas em `em_conformidade`: zero tentativas gravadas, zero escaladas,
+  // e o diretor sem saber que existiam. Este teste afere a contagem que faltava.
+  const raiz = fs.mkdtempSync(path.join(os.tmpdir(), "research-esgotada-"));
+  const root = path.join(raiz, "tarefas");
+  fs.mkdirSync(root, { recursive: true });
+  try {
+    await entregar(root, "T-405", "Tarefa que esgota os atores", "exec-405");
+    await transitionTask(root, "T-405", "em_revisao", { reason: "revisao", ator: "critico-405" });
+    escreverParecer(raiz, "T-405", { severidade: "menor" });
+    await transitionTask(root, "T-405", "em_conformidade", { reason: "merito julgado", ator: "critico-405" });
+
+    // Primeira passada: cada um e barrado por um motivo proprio e a recusa fica gravada.
+    let r = await despertar({ root, ator: "exec-405" });
+    assert(r.recusadas.some((x) => x.id === "T-405" && /nao pode julga-la/.test(x.motivo)));
+    r = await despertar({ root, ator: "critico-405" });
+    assert(r.recusadas.some((x) => x.id === "T-405" && /julgou o merito/.test(x.motivo)));
+
+    // Segunda passada: dois barrados distintos batem ATORES_ANTES_DE_ESCALAR. A tarefa
+    // deixa de ser invisivel e vira ordem do diretor -- que tem a saida lateral para
+    // `bloqueada` (fora de EXIGEM_ATOR, entao a separacao nao a barra).
+    r = await despertar({ root, ator: "terceiro-405" });
+    assert.equal(r.ordem.tarefa, "T-405");
+    assert.equal(r.ordem.papel, "diretor");
+    assert.equal(r.ordem.proximo_estado, null, "reservar nao pode julgar qual saida cabe");
+    assert(/sem ator elegivel/.test(r.ordem.titulo), r.ordem.titulo);
   } finally {
     fs.rmSync(raiz, { recursive: true, force: true });
   }

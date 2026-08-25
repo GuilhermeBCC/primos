@@ -5,10 +5,10 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 alvo_entidade: T-059
 severidade: maior
-estado: aberta
+estado: resolvida
 origem: T-059, ordem de despertar de agente-3 em 2026-08-20
 criado_em: 2026-08-20
-atualizado_em: 2026-08-20
+atualizado_em: 2026-08-25
 ---
 
 # RC-T-059 — a precedencia do item 7 sobrevive, mas repousa em fonte ausente do bundle e nao auditavel por ninguem a jusante, e a razao da secao 6.2 e 134 e nao 763

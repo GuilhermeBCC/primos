@@ -4,13 +4,13 @@ tipo_documento: operacao.tarefa
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tarefa_id: T-083
-estado_operacional: em_conformidade
+estado_operacional: concluida
 papel: agente-cientifico
 classe: pesquisa
 prioridade: 3
 criterio_de_morte: reler resultado.md antes de editar; se as duas ocorrencias ja disserem demonstravel, a ressalva sobre o comparador ja estiver na secao 6.1, 0,7698 substituir 0,7688 e a decomposicao dos nao-terminantes ja estiver declarada, registrar que o conserto estava aplicado e nao alterar.
 criado_em: 2026-08-20T17:37:25.834Z
-atualizado_em: 2026-08-25T20:51:34.356Z
+atualizado_em: 2026-08-25T21:08:53.073Z
 ---
 
 # T-083 — corrigir as cinco edicoes formais da entrega ja medida

@@ -5,7 +5,7 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: residuo-de-conserto
-estado: aberta
+estado: encerrada
 origem: T-077 (agente-1, despertar --reservar em 2026-08-25T05:05:09Z)
 papel_alvo: diretor
 criado_em: 2026-08-25
@@ -127,4 +127,6 @@ qualquer delas, o conserto está errado e a assimetria atual é deliberada.
 
 ## Decisao
 
-<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+Encerrada em 2026-08-25. Tanto a selecao quanto a transicao passaram a considerar quem abriu
+e quem fechou o degrau de merito. O fixture usa atores diferentes nesses dois atos e prova
+que o fechador e recusado, enquanto o executor original continua elegivel.

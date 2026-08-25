@@ -1,0 +1,21 @@
+---
+id: research.historico.oportunidades-op-408-a-guarda-de-sha256-do-bundle-congela-o-fonte-compartilhado-i
+tipo_documento: operacao.historico_arquivo
+estado_documental: ativo
+autoria: Guilherme Farias Lima
+alvo: research/oportunidades/OP-408-a-guarda-de-sha256-do-bundle-congela-o-fonte-compartilhado-i.md
+criado_em: 2026-08-25
+atualizado_em: 2026-08-25
+---
+
+# Histórico — OP-408-a-guarda-de-sha256-do-bundle-congela-o-fonte-compartilhado-i.md
+
+Append-only. Protocolo: `research/governanca/protocolos/historico-de-arquivo.md`.
+
+## Entradas
+
+| # | data | papel | origem | tipo_mudanca | motivo | digest_depois |
+|--:|------|-------|--------|--------------|--------|---------------|
+| 1 | 2026-08-25 | sistema | T-072 | criacao | achado em T-072: a guarda de sha256 do bundle congela o fonte compartilhado inteiro: retrospectiva.js divergiu f565a7a6 -> 22639b1c por uma edicao alheia (secao '## Nao aplicado', +60 linhas) enquanto T-072 esperava na fila, e a tarefa trava embora as duas regioes que ela pode editar (severidade em :503 e EMITEM em :543) sejam byte-identicas ao congelado | 799a750dcacb |
+| 2 | 2026-08-25 | arquiteto | preflight | correcao | O wikilink curto OP-361 nao resolvia no validador; foi substituido pelo caminho canonico sem alterar a substancia do achado concorrente. | 9c4569951ccd |
+| 3 | 2026-08-25 | agente-cientifico | T-072 | extensao | corpo preenchido pelo executor de T-072 no ato do bloqueio: medicao do sha256 divergente, regioes autorizadas byte-identicas, saida barata de remontagem e delimitacao contra OP-361 | 9c4569951ccd |

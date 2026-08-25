@@ -5,7 +5,7 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: residuo-de-conserto
-estado: aberta
+estado: encerrada
 origem: T-086 (agente-1, despertar --reservar em 2026-08-25, barrado no portao de aceite)
 papel_alvo: diretor
 criado_em: 2026-08-25
@@ -172,4 +172,6 @@ Delimitacao contra as demais que o grep e a rota trouxeram:
 
 ## Decisão
 
-<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+Encerrada em 2026-08-25. `executando` passou a exigir identidade, derivada da lease ativa,
+e a conferir montador, criticos e integrador. Assim, um hop dado por terceiro nao apaga a
+separacao: a selecao recusa cedo e a maquina volta a recusar na entrada da execucao.

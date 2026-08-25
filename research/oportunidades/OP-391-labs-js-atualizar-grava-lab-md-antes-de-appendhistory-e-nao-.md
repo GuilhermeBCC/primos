@@ -5,7 +5,7 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: regressao
-estado: aberta
+estado: encerrada
 origem: T-048 (RES-T-048 4.4 M1), reproduzido por agente-2 no parecer RC-T-048
 papel_alvo: agente-cientifico
 criado_em: 2026-08-25
@@ -64,4 +64,6 @@ vermelho hoje.
 
 ## Decisão
 
-<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+Encerrada em 2026-08-25. `atualizar` verifica o historico antes de escrever e restaura o
+conteudo anterior se o append falhar. A regressao remove o ledger num fixture, tenta encerrar
+e confere que `lab.md` permanece byte a byte igual.

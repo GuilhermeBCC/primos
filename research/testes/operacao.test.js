@@ -18,6 +18,7 @@ const { createTask, listTasks, readTask, recoverTask, transitionTask } = require
 const { despertar, prioridadeEfetiva, selecionar } = require("../ferramentas/despertar.js");
 const { planejar, triar } = require("../ferramentas/planejar.js");
 const { caminhoLegado, raizLegada } = require("../../lib/legado.js");
+const { createHistory } = require("../ferramentas/historico.js");
 const { semTarefaViva } = require("../ferramentas/labs.js");
 const { confirmar, iniciar, ler: lerPropostas } = require("../ferramentas/propor.js");
 const { achados: achadosRetro, medirVazao } = require("../ferramentas/retrospectiva.js");
@@ -1497,6 +1498,9 @@ test("OP-312: executor que tambem montou pode retomar devolvida sem afrouxar a p
     claimTtlMs: 600_000,
   });
   assert.equal(volta.state.status, "reivindicada");
+  await transitionTask(root, "T-985", "executando", { claimToken: volta.claimLease.token });
+  fs.writeFileSync(path.join(root, "T-985", "outbox", "resultado.md"), "conserto formal aplicado pelo executor original");
+  await transitionTask(root, "T-985", "resultado_entregue", { claimToken: volta.claimLease.token, ator: "agente-a" });
 
   await createTask(root, { id: "T-986", title: "Separacao inicial", role: "agente-cientifico", objective: "teste", instructions: "teste", morte: "falha se a separacao inicial cair" });
   await transitionTask(root, "T-986", "contexto_pendente", { reason: "teste" });
@@ -1513,6 +1517,79 @@ test("OP-312: executor que tambem montou pode retomar devolvida sem afrouxar a p
     transitionTask(root, "T-986", "reivindicada", { ator: "agente-a", claimTtlMs: 600_000 }),
     (e) => e.code === "SEPARACAO_VIOLADA",
   );
+  const hop986 = await transitionTask(root, "T-986", "reivindicada", { ator: "agente-b", claimTtlMs: 600_000 });
+  const { selecionar } = require("../ferramentas/despertar.js");
+  const paraMontador = selecionar(root, "agente-a", { ignorarLease: true });
+  assert.match(paraMontador.recusadas.find((x) => x.id === "T-986").motivo, /ator_montagem/);
+  releaseLease(path.join(root, "T-986", "lease"), hop986.claimLease.token);
+  const leaseMontador = await acquireLease(path.join(root, "T-986", "lease"), { owner: "agente-a", ttlMs: 600_000 });
+  await assert.rejects(
+    () => transitionTask(root, "T-986", "executando", { claimToken: leaseMontador.token }),
+    (e) => e.code === "SEPARACAO_VIOLADA",
+  );
+  releaseLease(path.join(root, "T-986", "lease"), leaseMontador.token);
+  const leaseExecutor = await acquireLease(path.join(root, "T-986", "lease"), { owner: "agente-c", ttlMs: 600_000 });
+  await transitionTask(root, "T-986", "executando", { claimToken: leaseExecutor.token });
+  assert.equal(readTask(root, "T-986").state.status, "executando");
+});
+
+test("OP-338, OP-383, OP-387 e OP-390: julgador nao recebe nem executa o proprio conserto", async (t) => {
+  const raiz = temporaryRoot(t);
+  const root = path.join(raiz, "tarefas");
+  fs.mkdirSync(root, { recursive: true });
+  const { selecionar } = require("../ferramentas/despertar.js");
+
+  // Dois criticos diferentes ocupam os dois degraus de merito. Quem FECHOU o degrau era o
+  // termo ausente de OP-383, tanto no roteador quanto na transicao.
+  await entregar(root, "T-973", "Separacao persistente depois da devolucao", "exec-973");
+  await transitionTask(root, "T-973", "em_revisao", { reason: "abre merito", ator: "critico-abre-973" });
+  escreverParecer(raiz, "T-973", { severidade: "menor" });
+  await transitionTask(root, "T-973", "em_conformidade", { reason: "fecha merito", ator: "critico-fecha-973" });
+  await transitionTask(root, "T-973", "devolvida", { reason: "defeito formal a consertar", ator: "integrador-973" });
+
+  const recusadaNaDevolucao = selecionar(root, "critico-fecha-973");
+  assert.match(recusadaNaDevolucao.recusadas.find((x) => x.id === "T-973").motivo, /ator_merito/);
+  await assert.rejects(
+    () => transitionTask(root, "T-973", "reivindicada", { ator: "critico-fecha-973", claimTtlMs: 600_000 }),
+    (e) => e.code === "SEPARACAO_VIOLADA",
+  );
+
+  // Um terceiro ator da o hop para `reivindicada`. Isso nao apaga a propriedade: a faixa
+  // abandonada recusa o julgador, e a maquina recusa tambem se ele adquirir uma nova lease.
+  const hop = await transitionTask(root, "T-973", "reivindicada", { ator: "hop-973", claimTtlMs: 600_000 });
+  const recusadaAposHop = selecionar(root, "critico-fecha-973", { ignorarLease: true });
+  assert.match(recusadaAposHop.recusadas.find((x) => x.id === "T-973").motivo, /ator_merito/);
+  const ordemElegivel = selecionar(root, "exec-973", { ignorarLease: true });
+  assert.equal(ordemElegivel.ordem.tarefa, "T-973");
+  assert.match(ordemElegivel.ordem.porque, /conserto formal ja reivindicado/);
+
+  releaseLease(path.join(root, "T-973", "lease"), hop.claimLease.token);
+  const leaseDoCritico = await acquireLease(path.join(root, "T-973", "lease"), { owner: "critico-fecha-973", ttlMs: 600_000 });
+  await assert.rejects(
+    () => transitionTask(root, "T-973", "executando", { claimToken: leaseDoCritico.token }),
+    (e) => e.code === "SEPARACAO_VIOLADA",
+  );
+  releaseLease(path.join(root, "T-973", "lease"), leaseDoCritico.token);
+  const leaseDoExecutor = await acquireLease(path.join(root, "T-973", "lease"), { owner: "exec-973", ttlMs: 600_000 });
+  await transitionTask(root, "T-973", "executando", { claimToken: leaseDoExecutor.token });
+  assert.equal(readTask(root, "T-973").state.status, "executando");
+
+  // OP-390: bloquear e remontar leva a tarefa outra vez por `contexto_pronto`. O critico
+  // continua excluido mesmo que a aresta corrente ja nao seja `devolvida -> reivindicada`.
+  await entregar(root, "T-974", "Separacao depois de bloqueio e remontagem", "exec-antigo-974");
+  await transitionTask(root, "T-974", "em_revisao", { reason: "parecer bloqueante", ator: "critico-974" });
+  await transitionTask(root, "T-974", "bloqueada", { reason: "defeito externo", ator: "critico-974", oportunidade: "OP-390" });
+  await transitionTask(root, "T-974", "contexto_pendente", { reason: "reescopo pelo diretor", ator: "diretor-974" });
+  await transitionTask(root, "T-974", "montando_contexto", { ator: "montador-novo-974" });
+  const dir974 = path.join(root, "T-974"), contexto974 = fs.readFileSync(path.join(dir974, "bundle", "contexto.md"));
+  fs.writeFileSync(path.join(dir974, "bundle", "prova-contexto.md"), `---\nid: b:prova-r2\ntipo_documento: avaliacao.auditoria\nestado_documental: final\nautoria: Guilherme Farias Lima\ntarefa_sha256: ${sha256(fs.readFileSync(path.join(dir974, "tarefa.md")))}\ncontexto_sha256: ${sha256(contexto974)}\n---\n`);
+  await transitionTask(root, "T-974", "contexto_pronto", { ator: "montador-novo-974" });
+  await assert.rejects(
+    () => transitionTask(root, "T-974", "reivindicada", { ator: "critico-974", claimTtlMs: 600_000 }),
+    (e) => e.code === "SEPARACAO_VIOLADA",
+  );
+  const novaExecucao = await transitionTask(root, "T-974", "reivindicada", { ator: "exec-novo-974", claimTtlMs: 600_000 });
+  assert.equal(novaExecucao.state.status, "reivindicada");
 });
 
 test("diretor nao recebe o bloqueio vigente que ele proprio produziu", async (t) => {
@@ -2116,4 +2193,46 @@ test("OP-108 e OP-357: criar parecer exige ator real e preserva identidade valid
     fs.existsSync(path.join(raizTemporaria, segundaRodada.arquivo.replace(/\.md$/, ".log.md"))),
     true,
   );
+});
+
+test("OP-391, OP-392, OP-393 e OP-395: lab nasce pareado e encerra atomicamente uma vez", (t) => {
+  const raizTemporaria = temporaryRoot(t);
+  const ferramentas = path.join(raizTemporaria, "research", "ferramentas");
+  fs.cpSync(path.join(PROJECT_ROOT, "research", "ferramentas"), ferramentas, { recursive: true });
+  const { atualizar, criar, encerrar } = require(path.join(ferramentas, "labs.js"));
+
+  const criado = criar({
+    nome: "laboratorio atomico",
+    objeto: "Medir uma quantidade operacional unica e regeneravel.",
+    encerramento: "Encerrar quando a quantidade estiver registrada com fonte.",
+    ator: "diretor-A",
+  });
+  const arquivo = path.join(raizTemporaria, criado.arquivo);
+  const historico = arquivo.replace(/\.md$/, ".log.md");
+  assert.equal(fs.existsSync(historico), true, "criar pareia lab.md e lab.log.md");
+
+  const antesDaFalha = fs.readFileSync(arquivo, "utf8");
+  fs.rmSync(historico, { force: true });
+  assert.throws(
+    () => atualizar("laboratorio-atomico", { estado: "encerrada", desfecho: "abandonada", ator: "diretor-B" }),
+    /historico ausente/,
+  );
+  assert.equal(fs.readFileSync(arquivo, "utf8"), antesDaFalha, "falha de historico nao altera lab.md");
+
+  createHistory(arquivo, {
+    motivo: "historico recriado no fixture para exercitar o encerramento terminal",
+    papel: "diretor",
+    origem: "fixture OP-391",
+    root: raizTemporaria,
+  });
+  encerrar("laboratorio-atomico", { desfecho: "resolvida", ator: "diretor-A" });
+  const encerrado = fs.readFileSync(arquivo, "utf8");
+  assert.match(encerrado, /^estado_lab: encerrada$/m);
+  assert.match(encerrado, /^desfecho: resolvida$/m);
+  assert.match(fs.readFileSync(historico, "utf8"), /\| labs\.js encerrar \|/);
+  assert.throws(
+    () => encerrar("laboratorio-atomico", { desfecho: "abandonada", ator: "diretor-B" }),
+    /ja esta encerrado como 'resolvida'/,
+  );
+  assert.equal(fs.readFileSync(arquivo, "utf8"), encerrado, "segundo encerramento nao sobrescreve o primeiro");
 });

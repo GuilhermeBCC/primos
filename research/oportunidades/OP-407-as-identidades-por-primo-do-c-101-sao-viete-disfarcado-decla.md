@@ -146,6 +146,51 @@ numa fila é o que o protocolo §2 diz que gasta o decisor no tipo errado.
    janela vazia sustentam; não houve espectro completo em `N` grande;
 7. **As citações em texto integral** — usadas por enunciado.
 
+## Correção de 2026-08-22 — a fonte primária foi conferida
+
+A limitação nº 1 desta OP dizia que a fidelidade das três linhas à fonte
+primária não havia sido conferida. **Foi conferida agora**, contra
+`P-005_estruturacao_espectral_coprimalidade/R3_ESTRUTURACAO_ESPECTRAL.md`.
+Dois dos três achados mudam de dono, e um terceiro fica mais forte.
+
+**A fonte É melhor que a linha do registro. Dois achados são de compressão com
+perda, não de conteúdo:**
+
+1. **O `S` não está faltando na fonte.** A linha 43 do `R3` declara literalmente:
+   *"onde `u_p = w_p'` se `p ∈ S`, e `u_p = w_p` se `p ∉ S`"*, e a linha 37 define
+   `w_p'` como a raiz negativa. A linha 46 **deriva** o sinal `(−1)^|S|` de
+   `sgn(1 − (1−u_p)/p)`, observando que a raiz positiva dá fator `> 0` e a
+   negativa `< 0` — exatamente a redundância apontada, e a fonte a trata como
+   consequência, não como fator extra. **O defeito é da linha do registro**, que
+   escreve `u_p` sem a dependência de `S` e enuncia o sinal como se fosse
+   independente.
+
+2. **As identidades, na fonte, são passos e não fatos verificados.** O `R3` usa
+   `Σ_S λ_S/N → ∏_p[(1−(1−w_p)/p) + (1−(1−w_p')/p)] = ∏(1−1/p) = 0` para o traço,
+   e a **soma dos quadrados** `∏_p[f² + g²] = ∏(1−1/p²) = 6/π²` para a energia.
+   Foi a linha do registro que comprimiu "soma e soma-de-quadrados" em "soma e
+   produto" e as chamou de *"identidades por-primo (exatas)"*. A observação de
+   que soma e produto de um par não-ordenado são Viète continua verdadeira e
+   continua valendo como crítica **à linha**, não ao trabalho.
+
+**O terceiro achado fica de pé e ganha causa.** `C-100` e `C-105` são mutuamente
+inconsistentes, e agora se sabe por quê: truncar o produto de `C_spec` em `10⁷`
+sem correção de cauda dá `0,6784622564`, **exatamente o valor que a `P-005`
+imprime** — o verdadeiro é `0,6784622524346557`, estável sob cauda em série em
+`X = 10⁵, 10⁶, 10⁷`. A linha `C-100` arredondou fielmente um número truncado.
+
+**E a ironia que decide a prioridade:** a linha `C-105` do registro diz
+*"Correção P-005: o valor era 0,60902864 (`P_{2,3}` **truncado**) → recomputado em
+alta precisão"*. **O projeto encontrou este exato bug e o corrigiu apenas na
+quantidade derivada.** Nunca voltou à base. É por isso que os dois claims
+divergem hoje: um foi recomputado, o outro não.
+
+**Nota de método, registrada porque custou caro.** O coordenador que escreveu a
+versão original desta OP também truncou em `10⁷` e reproduziu o bug da `P-005`
+sem perceber, e chegou a publicar que "conferiu" o valor. Bateu oito dígitos e
+seguiu. A conferência que vale foi a que somou a cauda em série e mostrou o valor
+estável sob três cortes.
+
 ## Decisão
 
 <!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->

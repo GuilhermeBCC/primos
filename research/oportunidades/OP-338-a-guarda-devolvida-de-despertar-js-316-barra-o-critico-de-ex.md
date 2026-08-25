@@ -5,7 +5,7 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: residuo-de-conserto
-estado: aberta
+estado: encerrada
 origem: T-090 (agente-1, despertar --reservar em 2026-08-21T16:05Z)
 papel_alvo: diretor
 criado_em: 2026-08-21
@@ -165,4 +165,7 @@ e `OP-241` (origem `T-046`), todas registradas por atores barrados no portao.
 
 ## Decisão
 
-<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+Encerrada em 2026-08-25. As faixas abandonadas `reivindicada` e `executando` agora recusam
+colisoes em `ator_revisao`, `ator_merito` e `ator_devolucao`, nomeando os campos na recusa.
+Quando ha devolucao anterior, o texto da ordem manda retomar o conserto e ler seu evento, em
+vez de afirmar que a execucao nunca comecou. A regressao cobre selecao antes e depois do hop.

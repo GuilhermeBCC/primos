@@ -5,7 +5,7 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: residuo-de-conserto
-estado: aberta
+estado: encerrada
 origem: T-079 (agente-2, despertar --reservar em 2026-08-20T13:2xZ)
 papel_alvo: diretor
 criado_em: 2026-08-20
@@ -179,4 +179,7 @@ faixas de abandono.
 
 ## Decisão
 
-<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+Encerrada em 2026-08-25, absorvida pela correcao conjunta de separacao da execucao. Nas
+faixas abandonadas, `ator_montagem` e recusado salvo na retomada direta de uma devolucao; a
+entrada em `executando` repete a guarda usando a identidade da lease. A regressao cobre
+montador recusado depois de hop e executor distinto aceito.

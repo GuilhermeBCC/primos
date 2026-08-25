@@ -5,7 +5,7 @@
 // estado_documental: ativo
 // autoria: Guilherme Farias Lima
 // criado_em: 2026-08-12
-// atualizado_em: 2026-08-12
+// atualizado_em: 2026-08-25
 "use strict";
 
 // Lab como entidade de primeira classe: uma pesquisa EM ABERTO, com dados a conferir.
@@ -22,7 +22,7 @@
 
 const fs = require("node:fs");
 const path = require("node:path");
-const { appendHistory } = require("./historico.js");
+const { appendHistory, createHistory, historyPathFor } = require("./historico.js");
 const { dataLocal, listMarkdownFiles, parseMarkdownFile } = require("./metadata");
 const { listTasks } = require("./tarefas");
 
@@ -102,6 +102,18 @@ function criar(options) {
   ].filter((l) => l !== null).join("\n");
 
   fs.writeFileSync(arquivo, corpo, "utf8");
+  try {
+    createHistory(arquivo, {
+      motivo: `lab ${id} criado com objeto e criterio de encerramento declarados`,
+      papel: options.ator && options.ator !== "true" ? options.ator : "diretor",
+      origem: options.origem && options.origem !== "true" ? options.origem : "labs.js criar",
+      data,
+      root: PROJECT_ROOT,
+    });
+  } catch (error) {
+    fs.rmSync(arquivo, { force: true });
+    throw error;
+  }
   return { id, arquivo: path.relative(PROJECT_ROOT, arquivo).split(path.sep).join("/") };
 }
 
@@ -148,7 +160,11 @@ function semTarefaViva(options = {}) {
 function atualizar(slugLab, campos) {
   const arquivo = path.join(LABS, slugLab, "lab.md");
   if (!fs.existsSync(arquivo)) throw new Error(`lab nao encontrado: ${slugLab}`);
-  let texto = fs.readFileSync(arquivo, "utf8");
+  const textoAnterior = fs.readFileSync(arquivo, "utf8");
+  if (!fs.existsSync(historyPathFor(arquivo))) {
+    throw new Error(`historico ausente: ${path.relative(PROJECT_ROOT, historyPathFor(arquivo))} — use 'criar'`);
+  }
+  let texto = textoAnterior;
   const secoes = { objeto: "Objeto", encerramento: "Critério de encerramento", dados: "Dados a conferir", nao_e: "O que este lab NÃO é", heranca: "Herança" };
   for (const [chave, titulo] of Object.entries(secoes)) {
     if (!campos[chave]) continue;
@@ -180,14 +196,33 @@ function atualizar(slugLab, campos) {
   // objeto pelo diretor deixava o aviso *"mudou fora do protocolo"* para tras — 14 labs de
   // uma vez, na rodada de 14/ago. Quem escreve registra; foi o mesmo conserto que
   // `preparar-linhagem.js aplicar` recebeu no mesmo dia, pela mesma causa.
-  appendHistory(arquivo, {
-    motivo: `campos atualizados: ${Object.keys(campos).filter((k) => campos[k]).join(", ")}`,
-    tipo: "correcao",
-    papel: campos.ator || "diretor",
-    origem: "labs.js atualizar",
-  });
+  try {
+    appendHistory(arquivo, {
+      motivo: `campos atualizados: ${Object.keys(campos).filter((k) => campos[k] && !["ator", "data", "origem_historico"].includes(k)).join(", ")}`,
+      tipo: "correcao",
+      papel: campos.ator || "diretor",
+      origem: campos.origem_historico || "labs.js atualizar",
+      data: campos.data || dataLocal(),
+    });
+  } catch (error) {
+    fs.writeFileSync(arquivo, textoAnterior, "utf8");
+    throw error;
+  }
 
   return path.relative(PROJECT_ROOT, arquivo).split(path.sep).join("/");
+}
+
+function encerrar(slugLab, campos) {
+  const arquivo = path.join(LABS, slugLab, "lab.md");
+  if (!fs.existsSync(arquivo)) throw new Error(`lab nao encontrado: ${slugLab}`);
+  const atual = parseMarkdownFile(arquivo).metadata || {};
+  if (atual.estado_lab === "encerrada") {
+    throw new Error(`lab '${slugLab}' ja esta encerrado como '${atual.desfecho || "sem desfecho"}'`);
+  }
+  if (!campos.desfecho) {
+    throw new Error("--desfecho obrigatorio: 'resolvida' e 'abandonada' contam a mesma coisa no indice e significam coisas opostas para quem for reabrir");
+  }
+  return atualizar(slugLab, { ...campos, estado: "encerrada", origem_historico: "labs.js encerrar" });
 }
 
 function main(argv) {
@@ -206,8 +241,7 @@ function main(argv) {
   }
   if (comando === "atualizar") { console.log(`atualizado: ${atualizar(o.lab, o)}`); return 0; }
   if (comando === "encerrar") {
-    if (!o.desfecho) throw new Error("--desfecho obrigatorio: 'resolvida' e 'abandonada' contam a mesma coisa no indice e significam coisas opostas para quem for reabrir");
-    console.log(`encerrado: ${atualizar(o.lab, { ...o, estado: "encerrada" })}`);
+    console.log(`encerrado: ${encerrar(o.lab, o)}`);
     return 0;
   }
   if (comando === "sem-tarefa") {
@@ -225,4 +259,4 @@ if (require.main === module) {
   catch (e) { console.error(`[LABS] ${e.message}`); process.exitCode = 1; }
 }
 
-module.exports = { DESFECHOS, ESTADOS, atualizar, criar, ler, semTarefaViva };
+module.exports = { DESFECHOS, ESTADOS, atualizar, criar, encerrar, ler, semTarefaViva };

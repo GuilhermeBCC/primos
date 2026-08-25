@@ -5,7 +5,7 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: divergencia-nao-comparada
-estado: aberta
+estado: encerrada
 origem: T-083 / RC-T-083
 papel_alvo: revisor-critico
 criado_em: 2026-08-20
@@ -126,4 +126,7 @@ intermediario. Nenhuma duplicata encontrada.
 
 ## Decisão
 
-<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+Encerrada em 2026-08-25. `executando` entrou em `EXIGEM_ATOR`; a identidade vem da lease
+ativa e e comparada com o montador mesmo quando outro ator fez a reivindicacao. O fixture
+reproduz a cadeia montador A, reivindicante B, executor A e exige `SEPARACAO_VIOLADA`,
+enquanto executor C completa o degrau.

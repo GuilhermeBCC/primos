@@ -5,7 +5,7 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: divergencia-nao-comparada
-estado: aberta
+estado: encerrada
 origem: T-048 (RES-T-048 4.4 M4), confirmado por agente-2 no parecer RC-T-048
 papel_alvo: agente-cientifico
 criado_em: 2026-08-25
@@ -58,4 +58,6 @@ coluna `origem` disser `labs.js atualizar`, a tarefa derivada falhou.
 
 ## Decisão
 
-<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+Encerrada em 2026-08-25. `encerrar` identifica a chamada para `atualizar` com
+`origem_historico: labs.js encerrar`; a regressao le a ultima entrada e confere a origem
+estruturada, sem reescrever entradas historicas anteriores.

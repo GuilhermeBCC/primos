@@ -313,6 +313,23 @@ function selecionar(root, ator, options = {}) {
         recusadas.push({ id: tarefa.id, motivo: `${ator} montou o contexto desta tarefa e nao pode executa-la; aguarda ator distinto` });
         continue;
       }
+      const faixasDeExecucao = faixa.estado === "devolvida" || faixa.estado === "reivindicada" || faixa.estado === "executando";
+      if (faixasDeExecucao) {
+        const colisoes = [
+          ["ator_revisao", tarefa.ator_revisao],
+          ["ator_merito", tarefa.ator_merito],
+          ["ator_devolucao", tarefa.ator_devolucao],
+        ].filter(([, valor]) => valor && valor === ator).map(([campo]) => campo);
+        if (colisoes.length) {
+          recusadas.push({ id: tarefa.id, motivo: `${ator} julgou esta tarefa e nao pode executar o proprio veredito; colisao em ${colisoes.join(", ")}; aguarda executor ou outro ator` });
+          continue;
+        }
+        const retomadaDireta = tarefa.origem_reivindicacao === "devolvida";
+        if ((faixa.estado === "reivindicada" || faixa.estado === "executando") && !retomadaDireta && tarefa.ator_montagem && tarefa.ator_montagem === ator) {
+          recusadas.push({ id: tarefa.id, motivo: `${ator} montou o contexto desta tarefa e nao pode executar dentro dele; colisao em ator_montagem; aguarda ator distinto` });
+          continue;
+        }
+      }
       // O integrador tambem nao pode ser o critico: entregar-lhe a tarefa e recusar a
       // transicao depois gastaria o ciclo inteiro por nada.
       // Os DOIS degraus de merito contam, nao so o primeiro: quem entra em `em_revisao` abre o
@@ -327,10 +344,6 @@ function selecionar(root, ator, options = {}) {
       // (critico) nao consertam o que julgaram, e recusar aqui evita gastar a rodada para
       // estourar na transicao. O EXECUTOR ORIGINAL nao e recusado — retomar o proprio conserto
       // e exatamente o que esta faixa existe para permitir.
-      if (faixa.estado === "devolvida" && ((tarefa.ator_devolucao && tarefa.ator_devolucao === ator) || (tarefa.ator_revisao && tarefa.ator_revisao === ator))) {
-        recusadas.push({ id: tarefa.id, motivo: `${ator} julgou esta tarefa (devolucao ou parecer de merito) e nao pode executar o conserto; aguarda o executor ou outro ator` });
-        continue;
-      }
       // E a volta SEGUINTE a devolucao: consertada e reentregue, a tarefa reabre a cadeia de
       // julgamento, e quem devolveu como integrador nao pode receber a ordem de critico.
       // `DESPERTAR.md` secao 1 ja dizia isso; o filtro nao existia, e o efeito foi medido em
@@ -392,7 +405,9 @@ function selecionar(root, ator, options = {}) {
           ...(jaEscritos.length ? { parecer_ja_escrito: jaEscritos.map((p) => ({ arquivo: p.arquivo, severidade: p.severidade })) } : {}),
           porque: jaEscritos.length
             ? `parecer de merito JA ESCRITO (${jaEscritos.map((p) => `${p.arquivo} [${p.severidade}]`).join(", ")}): nao refaca a revisao. O que falta e transicionar — 'em_conformidade' se a severidade permitir, ou 'bloqueada' com --oportunidade se for bloqueante (DESPERTAR.md secao 5)`
-            : faixa.porque,
+            : tarefa.status === "reivindicada" && tarefa.ator_devolucao
+              ? "conserto formal ja reivindicado e abandonado depois de uma devolucao: leia o evento de devolucao, readquira a lease e retome a outbox existente; nao refaca a tarefa do zero"
+              : faixa.porque,
           ator,
           oportunidades: oportunidadesDaOrdem(papel, path.resolve(PROJECT_ROOT, root, tarefa.id)),
         },

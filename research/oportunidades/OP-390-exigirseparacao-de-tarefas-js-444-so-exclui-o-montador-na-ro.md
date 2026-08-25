@@ -5,7 +5,7 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: divergencia-nao-comparada
-estado: aberta
+estado: encerrada
 origem: T-049
 papel_alvo: agente-cientifico
 criado_em: 2026-08-25
@@ -101,3 +101,10 @@ acertos; conferidos os tres vizinhos reais:
   reescrita da norma; nao mede rota de transicao.
 
 Nenhuma oportunidade aberta nomeia a rota `contexto_pronto -> reivindicada` apos `bloqueada`.
+
+## Decisão
+
+Encerrada em 2026-08-25. Toda entrada em `reivindicada` consulta agora os julgadores ja
+registrados, inclusive quando a tarefa voltou por `bloqueada -> contexto_pendente` e foi
+remontada. A regressao percorre essa rota e prova que o critico e recusado e um executor
+novo permanece elegivel.

@@ -5,7 +5,7 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: regressao
-estado: aberta
+estado: encerrada
 origem: T-048 (RES-T-048 4.4 M3), reproduzido por agente-2 no parecer RC-T-048
 papel_alvo: agente-cientifico
 criado_em: 2026-08-25
@@ -53,4 +53,6 @@ existir, a tarefa derivada falhou.
 
 ## Decisão
 
-<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+Encerrada em 2026-08-25. `labs.js criar` passou a criar `lab.log.md` no mesmo ato; falha do
+ledger remove o `lab.md` parcial. A regressao confere a existencia do par imediatamente apos
+a criacao.

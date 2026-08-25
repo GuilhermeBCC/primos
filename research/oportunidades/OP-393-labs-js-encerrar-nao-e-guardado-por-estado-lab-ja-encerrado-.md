@@ -5,7 +5,7 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: divergencia-nao-comparada
-estado: aberta
+estado: encerrada
 origem: T-048 (RES-T-048 4.4 M2), reproduzido por agente-2 no parecer RC-T-048
 papel_alvo: agente-cientifico
 criado_em: 2026-08-25
@@ -52,4 +52,7 @@ derivada falhou.
 
 ## Decisão
 
-<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+Encerrada em 2026-08-25. O comando agora le o estado corrente e recusa novo encerramento de
+um lab terminal, preservando o primeiro desfecho. `suspensa -> encerrada` continua permitida
+quando ha desfecho explicito: nao foi encontrada norma que proiba abandonar ou superar um lab
+suspenso. A regressao prova que `resolvida` nao pode ser sobrescrita por `abandonada`.

@@ -131,6 +131,39 @@ a **convenção de coprimalidade** move `0,2279`, com separação provada exata.
 escolha que decide o número não aparece no enunciado — o que sugere que o
 adjetivo "Dedekind" não é o eixo da afirmação.
 
+## Correção de 2026-08-22 — a fonte primária foi conferida
+
+A limitação nº 1 desta OP dizia que a fidelidade das linhas do registro à fonte
+primária não havia sido conferida. **Foi conferida agora**, contra
+`P-005_estruturacao_espectral_coprimalidade/R3_ESTRUTURACAO_ESPECTRAL.md`. O
+achado central desta OP **permanece**; a atribuição muda, e um número meu cai.
+
+**O que permanece.** `C-072` publica `0,726241`; o valor correto do produto que
+ele enuncia é `0,7262344107`, com erro de 6,6e-6. Duas implementações
+independentes, por rotas distintas (soma direta da cauda; `L` de Dirichlet mod 4
+com inversão de Möbius), concordam nos 22 dígitos. A medição empírica concorda
+com o valor correto e não com o publicado.
+
+**O que muda: um "conferido por mim" desta OP era falso.** O texto original dizia
+que o coordenador havia confirmado o valor em código independente. Ele truncou o
+produto em `10⁷` sem correção de cauda e obteve `0,7262344149` — que difere do
+correto no **nono** dígito. Os oito primeiros batiam, e foi isso que ele leu.
+**Não houve terceira confirmação independente**; houve correspondência de
+prefixo. As duas confirmações que valem são as dos dois agentes isolados.
+
+Isso não move o veredito — 6,6e-6 é três ordens de grandeza acima da
+discrepância de 4e-9 entre as implementações —, mas o registro de quem conferiu
+o quê fica corrigido.
+
+**E a mesma armadilha explica o `C-100`, o que é achado novo.** Truncar o produto
+em `10⁷` sem cauda dá `0,6784622564` — que é **exatamente** o valor que a `P-005`
+imprime. O valor verdadeiro, com cauda em série e estável em `X = 10⁵, 10⁶, 10⁷`,
+é `0,6784622524346557`. Ou seja: **a linha `C-100` do registro é fiel à fonte; o
+erro está na fonte, e é truncamento de produto.**
+
+Ver `OP-407` para o desdobramento, incluindo o fato de que a própria `P-005`
+identificou este bug — mas só na quantidade derivada.
+
 ## Decisão
 
 <!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->

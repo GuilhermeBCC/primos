@@ -1,0 +1,102 @@
+---
+id: OP-408
+tipo_documento: investigacao.oportunidade
+estado_documental: ativo
+autoria: Guilherme Farias Lima
+tipo: defeito
+classe_defeito: divergencia-nao-comparada
+estado: aberta
+origem: T-072
+papel_alvo: montador-contexto
+criado_em: 2026-08-25
+atualizado_em: 2026-08-25
+---
+
+# OP-408 — a guarda de sha256 do bundle congela o fonte compartilhado inteiro: retrospectiva.js divergiu f565a7a6 -> 22639b1c por uma edicao alheia (secao '## Nao aplicado', +60 linhas) enquanto T-072 esperava na fila, e a tarefa trava embora as duas regioes que ela pode editar (severidade em :503 e EMITEM em :543) sejam byte-identicas ao congelado
+
+## Oportunidade
+
+A guarda de proveniencia do bundle compara o **arquivo inteiro** por sha256, entao qualquer
+edicao alheia a um fonte de plataforma compartilhado invalida todo bundle pendente que o
+congelou — mesmo quando as regioes que a tarefa esta autorizada a editar nao mudaram um byte.
+
+## Por que vale
+
+Medido nesta rodada, em `T-072`, por comando e nao por leitura:
+
+- `sha256sum research/tarefas/T-072/outbox/resultado.md research/ferramentas/retrospectiva.js
+  research/tarefas/T-072/bundle/arquivos/research/ferramentas/retrospectiva.js` devolve
+  `3b992aa8...` para a outbox (**bate** com o valor que `bundle/instrucoes.md` item 2 declara),
+  `22639b1c...` para o alvo vivo e `f565a7a6...` para o congelado do bundle — o item 3 declara
+  `f565a7a6...`, entao o alvo vivo **diverge**.
+- `diff -u` entre o congelado e o vivo exibe hunks somente em `@@365`, `@@386`, `@@569`,
+  `@@654` e `@@691`: a insercao da secao `## Nao aplicado` (`medirNaoAplicado`, cerca de 60
+  linhas), que e trabalho de **outra** tarefa e nao toca o objeto de `T-072`.
+- As duas regioes que `bundle/instrucoes.md` item 3 autoriza sao byte-identicas ao congelado.
+  `diff <(sed -n '495,510p' <congelado>) <(sed -n '496,511p' <vivo>)` sai vazio, e
+  `diff <(sed -n '538,548p' <congelado>) <(sed -n '539,549p' <vivo>)` sai vazio — sao a
+  definicao do achado (`chave: "gargalo-espera-recente"`, `severidade: "media"`) e
+  `const EMITEM = new Set(["alta", "media"])`, deslocadas de exatamente 1 linha pela insercao
+  alheia anterior.
+
+O que se perde ao nao fazer: a tarefa fica presa num impasse que nenhum dos dois lados resolve
+sozinho. Cumprir o item 3 exige sobrescrever um alvo divergente, que o item 4 proibe; cumprir o
+item 4 exige devolver, e `devolvida` so e alcancavel de `em_conformidade`
+(`tarefas.js:106`, `NEXT.devolvida`), de modo que o executor em `reivindicada` so tem
+`bloqueada`. Lido o log de eventos de `T-072` (`eventos/000001` a `000013`): criada em
+20/ago, entregue na rodada 1 (`000007`), bloqueada em `em_revisao` por `agente-2`
+(`000009`), reescopada por `codex-root` (`000010`-`000012`) e reivindicada de novo hoje
+(`000013`) — de modo que este seria o **segundo** bloqueio da mesma tarefa, agora por um
+defeito de montagem e nao de merito.
+
+E o custo se repete por construcao, nao por acaso: `retrospectiva.js`, `tarefas.js` e
+`propor.js` sao alvo recorrente de tarefas de plataforma, entao quanto mais tempo um bundle
+espera na fila, maior a chance de o fonte que ele congelou ter sido tocado por outra tarefa.
+Sem conserto, a fila pune a espera com bloqueio, e nao com trabalho.
+
+Relacionada a [[research/oportunidades/OP-361-conserto-fora-do-fluxo-consumiu-o-residuo-de-t-071-e-nada-re]] (`divergencia-nao-comparada`, `papel_alvo: montador-contexto`), que
+mede a mesma familia um passo antes: la o residuo foi consumido **antes** de a montagem servir
+o bundle; aqui o bundle nasceu correto e o fonte divergiu **depois**, com a tarefa ja na fila.
+
+## Custo estimado
+
+Duas saidas, de ordens de grandeza diferentes.
+
+**Barata (minutos), e resolve `T-072` hoje:** remontar o bundle de `T-072` sobre o
+`retrospectiva.js` atual. Nada no objeto da tarefa muda, porque a insercao alheia nao toca o
+achado nem `EMITEM`; so o sha congelado e o arquivo em `bundle/arquivos/` precisam ser
+atualizados. Isso e ato de `montador-contexto` ou de `diretor`, nao de executor — por isso
+esta oportunidade e o bloqueio, e nao uma edicao minha.
+
+**Cara (uma tarefa de plataforma):** dar a guarda uma granularidade menor que o arquivo — por
+exemplo congelar o sha das **regioes autorizadas** alem do sha do arquivo, e deixar o executor
+prosseguir quando o arquivo diverge mas as regioes nao. Cara porque exige decidir como uma
+regiao e enderecada de forma estavel sob insercao (numero de linha nao serve: as duas regioes
+desta medicao andaram 1 linha), e porque afrouxar a guarda errado reintroduz exatamente o
+clobber que ela existe para impedir.
+
+## Critério de morte
+
+Abandonada se, remontado o bundle de `T-072` sobre o `retrospectiva.js` vivo, o `diff` entre o
+congelado novo e o congelado antigo tocar a definicao do achado `gargalo-espera-recente` ou
+`EMITEM` — isto e, se a divergencia **nao** for alheia ao objeto da tarefa. Nesse caso o
+bloqueio nao foi a guarda sendo grossa demais, foi a guarda funcionando, e nao ha o que
+consertar.
+
+## Busca de duplicata
+
+`grep -ril "sha256\|digest" research/oportunidades/*.md` (excluindo `.log.md`) devolve 20+
+arquivos, e `grep -h "^titulo:" research/oportunidades/*.md | grep -i "bundle|congel|divergen|sha"`
+nao devolve linha nenhuma — as OPs existentes citam sha no corpo (hashes do legado, proveniencia),
+nao a guarda de montagem.
+
+Encontrada uma vizinha, e declarada acima em vez de silenciada: `OP-361` compartilha
+`classe_defeito` e `papel_alvo`, mas mede a divergencia **antes** da montagem (o montador
+serviu bundle sobre residuo ja consumido, achado por `grep`). Esta mede a divergencia **depois**
+da montagem, com o bundle correto na origem. Nao e a mesma medicao e o conserto de uma nao
+fecha a outra: comparar o texto da tarefa contra o repositorio na hora de montar nao impede o
+fonte de mudar nos 5 dias seguintes.
+
+## Decisão
+
+<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->

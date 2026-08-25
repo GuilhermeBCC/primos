@@ -17,3 +17,4 @@ Append-only. Protocolo: `research/governanca/protocolos/historico-de-arquivo.md`
 | # | data | papel | origem | tipo_mudanca | motivo | digest_depois |
 |--:|------|-------|--------|--------------|--------|---------------|
 | 1 | 2026-08-25 | sistema | T-104 | criacao | achado em T-104: T-104 executada duas vezes em paralelo: a lease de agente-3 expirou 01:48:25Z e a execucao seguiu ate entregar a outbox inteira, e a reexecucao de agente-2 produziu copia editada com o mesmo sha256 e saida bit-identica em 6 das 10 corridas | 946e0385f1a4 |
+| 2 | 2026-08-25 | arquiteto | manual | correcao | corpo preenchido pelo executor de T-104 (agente-2): medicoes com comando, correcao da busca de duplicata que estava errada, e relacao com OP-029 como precursora | c26ed1a7de6e |

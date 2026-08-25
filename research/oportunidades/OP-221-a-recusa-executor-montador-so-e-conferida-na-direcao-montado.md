@@ -5,7 +5,7 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: divergencia-nao-comparada
-estado: aberta
+estado: encerrada
 origem: T-050 (agente-3, ordem de montador-contexto recebida em 2026-08-20T01:02:27Z)
 papel_alvo: diretor
 criado_em: 2026-08-19
@@ -190,4 +190,7 @@ Nao ha duplicata: nenhuma oportunidade aberta compara `ator_entrega` com o ator 
 
 ## Decisão
 
-<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+Encerrada em 2026-08-25. As faixas `contexto_pendente` e `montando_contexto` recusam agora
+quem aparece em `ator_entrega`, e `montando_contexto -> contexto_pronto` repete a guarda na
+maquina. A regressao percorre bloqueio, reescopo e remontagem: o executor anterior e recusado
+nas duas faixas e no fechamento, enquanto um montador novo passa.

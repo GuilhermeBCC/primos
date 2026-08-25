@@ -1533,7 +1533,7 @@ test("OP-312: executor que tambem montou pode retomar devolvida sem afrouxar a p
   assert.equal(readTask(root, "T-986").state.status, "executando");
 });
 
-test("OP-338, OP-383, OP-387 e OP-390: julgador nao recebe nem executa o proprio conserto", async (t) => {
+test("OP-221, OP-241, OP-338, OP-383, OP-387 e OP-390: separacao sem barrar o executor original", async (t) => {
   const raiz = temporaryRoot(t);
   const root = path.join(raiz, "tarefas");
   fs.mkdirSync(root, { recursive: true });
@@ -1580,15 +1580,26 @@ test("OP-338, OP-383, OP-387 e OP-390: julgador nao recebe nem executa o proprio
   await transitionTask(root, "T-974", "em_revisao", { reason: "parecer bloqueante", ator: "critico-974" });
   await transitionTask(root, "T-974", "bloqueada", { reason: "defeito externo", ator: "critico-974", oportunidade: "OP-390" });
   await transitionTask(root, "T-974", "contexto_pendente", { reason: "reescopo pelo diretor", ator: "diretor-974" });
-  await transitionTask(root, "T-974", "montando_contexto", { ator: "montador-novo-974" });
+  const montagemAoExecutor = selecionar(root, "exec-antigo-974");
+  assert.match(montagemAoExecutor.recusadas.find((x) => x.id === "T-974").motivo, /ator_entrega/);
+  await transitionTask(root, "T-974", "montando_contexto", { ator: "exec-antigo-974" });
+  const montagemInterrompidaAoExecutor = selecionar(root, "exec-antigo-974");
+  assert.match(montagemInterrompidaAoExecutor.recusadas.find((x) => x.id === "T-974").motivo, /ator_entrega/);
   const dir974 = path.join(root, "T-974"), contexto974 = fs.readFileSync(path.join(dir974, "bundle", "contexto.md"));
   fs.writeFileSync(path.join(dir974, "bundle", "prova-contexto.md"), `---\nid: b:prova-r2\ntipo_documento: avaliacao.auditoria\nestado_documental: final\nautoria: Guilherme Farias Lima\ntarefa_sha256: ${sha256(fs.readFileSync(path.join(dir974, "tarefa.md")))}\ncontexto_sha256: ${sha256(contexto974)}\n---\n`);
+  await assert.rejects(
+    () => transitionTask(root, "T-974", "contexto_pronto", { ator: "exec-antigo-974" }),
+    (e) => e.code === "SEPARACAO_VIOLADA",
+  );
   await transitionTask(root, "T-974", "contexto_pronto", { ator: "montador-novo-974" });
   await assert.rejects(
     () => transitionTask(root, "T-974", "reivindicada", { ator: "critico-974", claimTtlMs: 600_000 }),
     (e) => e.code === "SEPARACAO_VIOLADA",
   );
-  const novaExecucao = await transitionTask(root, "T-974", "reivindicada", { ator: "exec-novo-974", claimTtlMs: 600_000 });
+  const ordemDoExecutorOriginal = selecionar(root, "exec-antigo-974");
+  assert.equal(ordemDoExecutorOriginal.ordem.tarefa, "T-974");
+  assert.equal(ordemDoExecutorOriginal.ordem.papel, "agente-cientifico");
+  const novaExecucao = await transitionTask(root, "T-974", "reivindicada", { ator: "exec-antigo-974", claimTtlMs: 600_000 });
   assert.equal(novaExecucao.state.status, "reivindicada");
 });
 

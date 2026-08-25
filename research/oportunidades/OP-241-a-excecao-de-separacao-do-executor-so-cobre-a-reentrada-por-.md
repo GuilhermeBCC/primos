@@ -5,7 +5,7 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: residuo-de-conserto
-estado: aberta
+estado: encerrada
 origem: T-046 (agente-3, despertar --reservar recusado em 2026-08-20T05:48Z)
 papel_alvo: diretor
 criado_em: 2026-08-20
@@ -129,4 +129,7 @@ Nenhuma nomeia `contexto_pronto -> reivindicada` barrada para o executor.
 
 ## Decisão
 
-<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+Encerrada em 2026-08-25 pela mesma refatoracao que fechou `OP-221` e `OP-390`. Na reentrada
+por `contexto_pronto`, a maquina recusa montador e julgadores, mas nao usa `ator_entrega`
+como exclusao de execucao. A regressao prova que o executor original recebe a ordem e
+atravessa `contexto_pronto -> reivindicada` depois de bloqueio e remontagem por terceiro.

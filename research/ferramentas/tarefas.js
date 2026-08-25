@@ -459,7 +459,13 @@ function exigirSeparacao(eventos, status, ator, previous) {
   }
   // Montagem nao tem quem excluir: quando ela fecha, nenhum dos papeis seguintes agiu ainda.
   // O ator e exigido para ser GRAVADO, e a exclusao acontece um estado depois.
-  if (status === "contexto_pronto") return;
+  if (status === "contexto_pronto") {
+    const executorAnterior = atorDe(eventos, "resultado_entregue", "executando");
+    if (executorAnterior && executorAnterior === ator) {
+      throw taskError("SEPARACAO_VIOLADA", `${ator} ja executou esta tarefa e nao pode remontar o contexto contra o qual o proprio conserto sera feito. Executor e montador permanecem distintos em todas as voltas.`);
+    }
+    return;
+  }
   const montador = atorDe(eventos, "contexto_pronto");
   const ultimoDevolvedor = atorDe(eventos, "devolvida");
   const criticoAbriu = atorDe(eventos, "em_revisao");

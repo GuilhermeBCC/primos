@@ -313,6 +313,10 @@ function selecionar(root, ator, options = {}) {
         recusadas.push({ id: tarefa.id, motivo: `${ator} montou o contexto desta tarefa e nao pode executa-la; aguarda ator distinto` });
         continue;
       }
+      if ((faixa.estado === "contexto_pendente" || faixa.estado === "montando_contexto") && tarefa.ator_entrega && tarefa.ator_entrega === ator) {
+        recusadas.push({ id: tarefa.id, motivo: `${ator} ja executou esta tarefa e nao pode remontar o contexto do proprio conserto; colisao em ator_entrega; aguarda montador distinto` });
+        continue;
+      }
       const faixasDeExecucao = faixa.estado === "devolvida" || faixa.estado === "reivindicada" || faixa.estado === "executando";
       if (faixasDeExecucao) {
         const colisoes = [

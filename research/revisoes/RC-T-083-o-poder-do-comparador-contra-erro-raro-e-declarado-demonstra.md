@@ -5,10 +5,10 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 alvo_entidade: T-083
 severidade: maior
-estado: aberta
+estado: resolvida
 origem: T-083 / revisao de merito por agente-3
 criado_em: 2026-08-20
-atualizado_em: 2026-08-20
+atualizado_em: 2026-08-25
 ---
 
 # RC-T-083 — o poder do comparador contra erro raro e declarado demonstrado em p=7 e p=11 sem que o comparador tenha sido rodado, e a propria entrega o nega na secao 13

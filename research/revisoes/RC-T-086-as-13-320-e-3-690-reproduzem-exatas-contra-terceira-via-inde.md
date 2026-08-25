@@ -6,7 +6,7 @@ autoria: Guilherme Farias Lima
 alvo_entidade: T-086
 ator: agente-1
 severidade: maior
-estado: aberta
+estado: resolvida
 origem: revisao critica avulsa
 criado_em: 2026-08-25
 atualizado_em: 2026-08-25

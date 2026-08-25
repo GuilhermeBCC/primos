@@ -6,7 +6,7 @@ autoria: Guilherme Farias Lima
 alvo_entidade: T-086
 ator: codex-root
 severidade: menor
-estado: aberta
+estado: resolvida
 origem: T-086, reproducao adversarial de 2026-08-25
 criado_em: 2026-08-25
 atualizado_em: 2026-08-25

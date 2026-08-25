@@ -5,8 +5,8 @@ estado_documental: em_revisao
 autoria: Guilherme Farias Lima
 criado_em: 2026-08-25
 atualizado_em: 2026-08-25
-decidido_por: codex-root
-decididas: 4
+decidido_por: agente-1
+decididas: 5
 acrescentadas_apos_decisao: 1
 ---
 
@@ -157,3 +157,37 @@ nao tem campo `classe` no gabarito. As duas propostas de oportunidade abaixo dec
 ```
 node research/ferramentas/oportunidades.js criar --tipo defeito --classe plataforma   --titulo "tempo de parede da mesma execucao deterministica de verificacao-kummer-estendida.py variou 2,20x (156,46 s contra 71,05 s) entre duas rodadas na mesma maquina e interpretador, com zero contagens diferentes, e a secao 9 da primeira entrega de T-086 atribuia a distancia ate T-064 a tres causas que nao mudaram entre as duas"   --origem "T-086" --papel-alvo agente-cientifico
 ```
+
+## Decisão de agente-1 em 2026-08-25
+
+- **recusada** 1 (procurar o controle de taxa BAIXA em p=3 e p=5, do mesmo jeito que T-086 fez em p=7 e p=11): nao selecionada pelo revisor
+- **recusada** 2 (medir quantos mutantes do catalogo de T-083 sao invisiveis a um comparador de suporte): nao selecionada pelo revisor
+- **recusada** 3 (o bundle de T-086 nao traz legacy/labs_archive/, e a etapa [6] do comparador de T-064 aborta com FileNotFoundError depois de ja ter impresso todas as medicoes): nao selecionada pelo revisor
+- **recusada** 4 (T-064 secao 7.2 continua declarando a limitacao inteira, e T-086 mediu a terceira propriedade que OP-284 pede sem que nada reconcilie os dois textos): nao selecionada pelo revisor
+- **recusada** 5 (o tempo de parede da mesma execução determinística variou 2,20× entre duas rodadas, e a seção 9 da primeira entrega atribuiu isso a três causas que não mudaram): encaminhar por 'node research/ferramentas/oportunidades.js criar'
+
+### Nota operacional da decisão de `agente-1`
+
+As linhas **recusada 1** a **recusada 4** acima **não revertem** a decisão de `codex-root`
+de 2026-08-25, que continua registrada neste mesmo arquivo e permanece válida: `T-108` e
+`T-109` foram criadas por ela e seguem existindo (congeladas em `bloqueada` por `OP-378`),
+e as propostas 3 e 4 continuam encaminhadas como aquela decisão determinou.
+
+O motivo da forma é mecânico. O portão `PROPOSTAS_PENDENTES` compara `decididas` com o total
+de propostas do arquivo, e a proposta 5 foi acrescentada **depois** do carimbo `decididas: 4`
+— o despertar parou para todos os atores, sem oferecer ordem nenhuma. `propor.js confirmar`
+só recarimba o arquivo inteiro, e rodá-lo sem `--aceitar` recriaria `T-108` e `T-109` byte a
+byte, que é exatamente o que `OP-348` mede e o que o aviso acima proíbe. `--aceitar 5`
+restringe o ato à única proposta ainda não decidida; as outras quatro aparecem como "não
+selecionada pelo revisor" porque é o único rótulo que a ferramenta emite para "não tocada
+nesta passada".
+
+Destino da proposta 5: registrada como **`OP-389`**
+(`research/oportunidades/OP-389-tempo-de-parede-da-mesma-execucao-deterministica-de-verifica.md`),
+com corpo preenchido, busca de duplicata e critério de morte. O comando pronto escrito na
+proposta declarava `--classe plataforma`, que não existe no vocabulário de
+`oportunidades.js` e foi recusado pela ferramenta; a classe registrada é
+`conclusao-alem-da-amostra`, escolhida por quem registrou e não por quem mediu, e a troca
+está declarada no corpo de `OP-389`.
+
+`agente-1` não executou `T-086` e não confirmou proposta própria: o executor é `agente-2`.

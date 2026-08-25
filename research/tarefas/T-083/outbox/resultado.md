@@ -7,7 +7,7 @@ tarefa_id: T-083
 papel: agente-cientifico
 ator: agente-2
 criado_em: 2026-08-20
-atualizado_em: 2026-08-20
+atualizado_em: 2026-08-25
 ---
 
 # T-083 — o piso de detecção do comparador de carries: nenhum mutante de uma edição no laço fica abaixo de 1% nos cinco primos, e o piso medido está 70 vezes acima da barra
@@ -223,6 +223,11 @@ está na tabela abaixo. ‡ são **duas** edições e estão fora do veredito es
 
 As cinco taxas de cada linha acima são estes inteiros divididos por 1.982.700.
 
+**A divergência soma resposta errada e não-terminação**, e é por isso que a coluna de
+estouros está aqui: a taxa publicada na seção 5 é `(resposta errada + não terminou) / pares`,
+e subtrair os estouros da coluna de divergências decompõe as duas populações. O veredito foi
+conferido também sob essa exclusão, sem mudança (`RC-T-083`, achado 2). Ver seção 8.2.
+
 | id | divergências (p=2,3,5,7,11) | saídas distintas | estouros do teto |
 |---|---|---|---|
 | W1 | 0,0,0,0,0 | 11,7,5,4,4 | 0,0,0,0,0 |
@@ -352,10 +357,14 @@ detecta. O que não existe é um mutante que seja raro **simultaneamente** em ba
 limite inferior da seção 7.3 impede, e nas bases maiores.
 
 **Consequência para o poder do comparador**, e é mais favorável a ele do que o veredito
-sozinho sugere: contra erro de taxa abaixo de 0,01, o comparador tem poder **demonstrado** em
+sozinho sugere: contra erro de taxa abaixo de 0,01, o comparador tem poder **demonstrável** em
 `p = 7` e `p = 11`. O que fica sem demonstração é o poder em `p = 2`, `p = 3` e `p = 5` — e
 em `p = 2` a seção 7.3 mostra que a demonstração é impossível ao alcance de uma edição, não
 apenas ausente.
+
+O comparador de `verificacao-kummer-estendida.py` não foi executado nesta tarefa; E10 foi
+medido por `outbox/enumeracao-mutantes.py`. O que está demonstrado é a existência de um alvo
+de taxa rara em `p = 7` e `p = 11`, e é `T-086` que converte isso em poder medido.
 
 ### A declaração que o critério de morte pede, verbatim do que ele manda declarar
 
@@ -377,7 +386,7 @@ apenas ausente.
   limite do método de aferição, não um defeito medido no comparador;
 - ela **não** diz que o comparador não tem poder contra erro raro em primo nenhum. A seção
   6.1 mede o contrário: em `p = 7` e `p = 11` o poder contra taxa abaixo de 0,01 está
-  **demonstrado**, por `carry = val // (p - 1)`. O que o critério exige, e não se obtém, é a
+  **demonstrável**, por `carry = val // (p - 1)`. O que o critério exige, e não se obtém, é a
   simultaneidade nos cinco.
 
 ## 7. Anomalias — reportadas antes de interpretar
@@ -444,9 +453,9 @@ laço e não a função de transição do dígito; esses estão fora desta conta
 
 **Da taxa por dígito à taxa por par:** um par `(n,k)` com `n <= 2000` tem `~log_2(n) = 11,0`
 posições de dígito em base 2, e diverge se qualquer uma disparar. Se as posições fossem
-independentes, a taxa por par seria `1 - (1 - 0,125)^11 = 0,7688`. **As posições não são
+independentes, a taxa por par seria `1 - (1 - 0,125)^11 = 0,7698`. **As posições não são
 independentes** — o `carry` acopla dígitos vizinhos — e o valor medido no piso é 0,525861,
-não 0,7688. A conta entra como **ordem de grandeza que explica por que 0,01 não está ao
+não 0,7698. A conta entra como **ordem de grandeza que explica por que 0,01 não está ao
 alcance**, e não como predição ajustada.
 
 ### 7.4 Três mutantes equivalentes que a montagem não tinha, e um equivalente só em `p = 2`
@@ -527,6 +536,13 @@ ele cobre o espaço inteiro do locus do corpo — mas também não cobre L1, L5 
 
 **Critério de aceitação 8.** Mutantes que não terminam não são mutantes de taxa 1,000, e a
 diferença aparece na tabela 5.1 em coluna própria.
+
+**Composição da taxa publicada, e a tabela 5.1 permite decompô-la:** a taxa publicada é
+`(resposta errada + não terminou) / pares` — as duas populações entram no mesmo numerador. A
+coluna de estouros da tabela 5.1 permite decompô-la, e o veredito foi conferido também sob
+exclusão dos não-terminantes, sem mudança: essa reconferência está em `RC-T-083`, achado 2,
+que recomputou os 12 mutantes que estouram com `div - estouros` sobre o mesmo denominador e
+não encontrou nenhum apto. Leitura do parecer, não execução desta tarefa.
 
 **Teto declarado: 64 iterações por par.** A escolha é minha e a justificativa é esta: o laço
 original termina em no máximo `ceil(log_p(n)) + 1` iterações, e o passo mais lento ao alcance
@@ -669,3 +685,51 @@ Escritas no canal do papel (§9.5). **Eu não as confirmo**: quem cria é o revi
 Ambas as oportunidades declaram `classe` no bloco, porque `oportunidades.js` recusa
 `--tipo defeito` sem `--classe` e `propostas.md` não tem esse campo no molde (`OP-291`) — sem
 isso, a classe acabaria escolhida por quem admite, e não por quem mediu.
+
+## 14. Conserto formal aplicado — antes/depois
+
+Rodada de conserto de 2026-08-25, `agente-2`, sob o reescopo de `tarefa.md` e o evento
+`000010`. **Nenhuma medição nova, nenhuma reexecução, nenhum programa desta tarefa foi
+rodado.** O veredito `falhou`, o piso `0,696592` e os 9.913.500 pares não foram tocados. As
+cinco edições são de texto, e as duas asserções de reconferência que elas introduzem (seções
+5.1 e 8.2) são declaradas como **leitura de `RC-T-083`**, não como execução desta tarefa.
+
+O alvo foi conferido antes de editar: `sha256sum outbox/resultado.md` devolveu
+`fd72ee4b259d565ed402de7d25c4beaa1a9b2fdf5d4c7d7ecd8a85ed6b2acba6`, igual ao digest que
+`bundle/instrucoes.md` registrou na montagem.
+
+| # | edição | antes | depois |
+|---|---|---|---|
+| 1 | seção 6.1, primeira troca da palavra | linha 355 | linha 360 |
+| 2 | seção 6.1, segunda troca da palavra | linha 380 | linha 389 |
+| 3 | seção 6.1, ressalva sobre qual programa rodou | ausente | linhas 365-367 |
+| 4 | seção 7.3, a fração, nas duas grafias | linhas 447 e 449 | linhas 456 e 458 |
+| 5 | composição da taxa publicada | ausente | seção 8.2 (540-545) e seção 5.1 (226-229) |
+
+A edição 4 é recomputação da aritmética que o próprio documento já traz, e não medição nova:
+`node -e "console.log((1-Math.pow(1-0.125,11)).toFixed(16))"` devolve `0.7698088708566502`,
+que arredonda a `0,7698`. É a mesma conta de `RC-T-083`, achado 3.
+
+**Comandos textuais de verificação, rodados neste diretório depois das edições.** Todos
+recortam o corpo do documento — `sed -n '1,687p'`, isto é, tudo até antes desta seção 14 —
+porque esta seção cita as próprias palavras procuradas, e um `grep` sobre o arquivo inteiro
+casaria com o registro em vez de com o texto registrado. O recorte começa na linha 1, logo os
+números que o `grep -n` imprime são os números de linha do arquivo.
+
+- `sed -n '1,687p' outbox/resultado.md | grep -n "demonstrado"` — `exit=0`, três linhas: 366
+  (a ressalva nova, onde `demonstrado` é o termo correto, porque o que está demonstrado é a
+  **existência do alvo**), 376 (dentro do bloco citado verbatim da declaração que o critério
+  de morte pede, que o reescopo não autoriza alterar) e 683 (seção 13, que já dizia o certo
+  antes desta rodada). As duas passagens que o evento `000010` nomeia — 355 e 380 na
+  numeração anterior — não aparecem mais;
+- `sed -n '1,687p' outbox/resultado.md | grep -n "demonstrável"` — `exit=0`, seis linhas: 64,
+  338, 360, 371, 389 e 682. As duas consertadas são 360 e 389; as outras quatro já existiam;
+- `sed -n '1,687p' outbox/resultado.md | grep -n "0,7688"` — nenhuma linha, `exit=1`;
+- `sed -n '1,687p' outbox/resultado.md | grep -n "0,7698"` — `exit=0`, linhas 456 e 458.
+
+**O que a contradição era, e por que ela deixa de existir:** a seção 6.1 afirmava que o poder
+do comparador estava demonstrado, e a seção 13 afirmava que ele não estava demonstrado em
+lugar nenhum. Ambas falavam do mesmo objeto. Com a palavra corrigida na 6.1 e a ressalva
+nomeando qual programa foi de fato executado, as duas passam a dizer a mesma coisa: existe um
+alvo de taxa rara medido em `p = 7` e `p = 11`, e o poder do instrumento contra ele é o que
+`T-086` mede.

@@ -24,8 +24,19 @@ const { comparePreparedClaim, prepareClaim } = require("../ferramentas/migrar");
 const { createHistory } = require("../ferramentas/historico");
 const { escopoDe } = require("../ferramentas/projetar-espinha");
 const { dataLocal } = require("../ferramentas/metadata");
+const { writeQueue } = require("../ferramentas/oportunidades");
 
 const PROJECT_ROOT = path.resolve(__dirname, "..", "..");
+
+test("OP-134: a escrita da fila materializa a projecao no mesmo caminho reutilizavel pela criacao", (t) => {
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), "research-op134-"));
+  t.after(() => fs.rmSync(root, { recursive: true, force: true }));
+  const output = path.join(root, "fila-oportunidades.md");
+  assert.equal(writeQueue(output), output);
+  const fila = fs.readFileSync(output, "utf8");
+  assert.match(fila, /# Fila de oportunidades/);
+  assert.match(fila, /Total: \d+\./);
+});
 
 test("parser de front matter separa eixos e listas", () => {
   const parsed = parseMarkdown([

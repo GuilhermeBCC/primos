@@ -196,6 +196,14 @@ function createOpportunity({ titulo, tipo, origem, data, destino, classe, papelA
     // OP sem log e o preflight avisa, que e melhor que perder o achado.
     console.error(`[OPORTUNIDADES] historico nao criado para ${record.id}: ${error.message}`);
   }
+  // OP-134: a projecao e consumida como fila, portanto criar no disco sem projeta-la no
+  // mesmo ato escondia os IDs novos ate uma rodada manual de `fila`. Como no historico, uma
+  // falha da projecao nao apaga o documento canonico que acabou de nascer.
+  try {
+    writeQueue();
+  } catch (error) {
+    console.error(`[OPORTUNIDADES] fila nao regenerada depois de ${record.id}: ${error.message}`);
+  }
   return { id: record.id, file };
 }
 
@@ -246,6 +254,12 @@ function renderQueue() {
     ...section("Recusadas", byState("recusada")),
     ...section("Encerradas", byState("encerrada")),
   ].join("\n");
+}
+
+function writeQueue(output = path.join(projectRoot(), "research", "projecoes", "fila-oportunidades.md")) {
+  fs.mkdirSync(path.dirname(output), { recursive: true });
+  fs.writeFileSync(output, `${renderQueue()}\n`, "utf8");
+  return output;
 }
 
 // A fila envelhece porque a OP e uma MEDICAO e nada ligava a medicao ao que foi medido.
@@ -320,9 +334,7 @@ function main(argv) {
   }
 
   if (command === "fila") {
-    const output = path.join(projectRoot(), "research", "projecoes", "fila-oportunidades.md");
-    fs.mkdirSync(path.dirname(output), { recursive: true });
-    fs.writeFileSync(output, `${renderQueue()}\n`, "utf8");
+    const output = writeQueue();
     console.log(`projecao regenerada: ${path.relative(projectRoot(), output).replace(/\\/g, "/")}`);
     return 0;
   }
@@ -374,4 +386,4 @@ if (require.main === module) {
   }
 }
 
-module.exports = { CLASSES_DEFEITO, STATES, TYPES, aferirFila, createOpportunity, gravarMedicao, listOpportunities, renderQueue, reserveId };
+module.exports = { CLASSES_DEFEITO, STATES, TYPES, aferirFila, createOpportunity, gravarMedicao, listOpportunities, renderQueue, reserveId, writeQueue };

@@ -5,7 +5,7 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: residuo-de-conserto
-estado: aberta
+estado: encerrada
 origem: T-046, rodada de revisao critica de 2026-08-20 (agente-2)
 papel_alvo: planejador
 criado_em: 2026-08-20
@@ -124,4 +124,11 @@ nova, nao como quinta instancia da serie.
 
 ## Decisão
 
-<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+Encerrada em 2026-08-25. A causa foi absorvida na leitura comum de atores: quando o chamador
+pede os atores de `devolvida`, `atoresDe` inclui tanto a rota atual
+`em_conformidade -> devolvida` quanto a rota legada
+`em_conformidade -> resultado_entregue`, sem confundir a entrega normal
+`executando -> resultado_entregue`. A projeção `ator_devolucao`, a seleção do despertar e a
+guarda de transição passam a consumir o mesmo conjunto. A regressão `OP-242: devolvedores
+inclui a rota legada sem confundir entrega normal` passou pelo comando
+`node --test --test-name-pattern "OP-242" research/testes/operacao.test.js`.

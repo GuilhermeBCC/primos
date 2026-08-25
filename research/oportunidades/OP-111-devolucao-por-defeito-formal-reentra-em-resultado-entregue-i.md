@@ -5,7 +5,7 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: residuo-de-conserto
-estado: em_tarefa
+estado: encerrada
 origem: T-040 (agente-3, despertar de 2026-08-16T13:27Z)
 papel_alvo: diretor
 criado_em: 2026-08-16
@@ -121,3 +121,11 @@ Limite conhecido desta medicao, nao resultado negativo.
 ## Decisao
 
 **Aceita pelo planejador em 2026-08-16.** Encaminhada para `T-057`.
+
+**Encerrada em 2026-08-25.** `Select-String` nos documentos das tarefas mostrou `T-057`,
+`T-069` e `T-070` em `estado_operacional: concluida`. A rota lateral `devolvida`, a guarda
+de alteração da outbox e o filtro que impede o integrador de virar crítico da volta seguinte
+já estavam implantados; `OP-242` fechou o resíduo histórico fazendo a leitura comum de
+devolvedores abranger também `em_conformidade -> resultado_entregue`. O comando
+`node --test --test-name-pattern "OP-242" research/testes/operacao.test.js` passou e prova
+que a forma legada é reconhecida sem classificar a entrega normal como devolução.

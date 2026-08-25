@@ -5,7 +5,7 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: divergencia-nao-comparada
-estado: aberta
+estado: encerrada
 origem: T-044 (agente-2, revisor-critico), medido ao encaminhar as propostas do executor
 papel_alvo: curador
 criado_em: 2026-08-16
@@ -80,4 +80,9 @@ impresso no lugar do ato. Nenhuma duplicata encontrada.
 
 ## Decisão
 
-<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+Encerrada em 2026-08-25. `createOpportunity` agora chama a mesma operação `writeQueue` usada
+pelo comando `fila`, depois de gravar o documento e seu histórico. Se a projeção falhar, o
+erro é exposto sem apagar a oportunidade canônica. A regressão `OP-134: a escrita da fila
+materializa a projecao no mesmo caminho reutilizavel pela criacao` passou pelo comando
+`node --test --test-name-pattern "OP-134" research/testes/nucleo.test.js` (1 teste, 0
+falhas).

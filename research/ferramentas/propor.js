@@ -43,9 +43,24 @@ function ler(taskDir) {
     const m = cabecalho.match(/^(tarefa|oportunidade|lab)\s*:\s*(.+)$/i);
     if (!m) continue;
     const campos = {};
+    let campoAberto = null;
     for (const linha of resto) {
       const c = linha.match(/^-\s*([a-z_]+)\s*:\s*(.+)$/i);
-      if (c) campos[c[1].toLowerCase()] = c[2].trim();
+      if (c) {
+        campoAberto = c[1].toLowerCase();
+        campos[campoAberto] = c[2].trim();
+        continue;
+      }
+      const continuacao = linha.trim();
+      if (!continuacao) { campoAberto = null; continue; }
+      // OP-138: texto quebrado fisicamente continua o campo anterior. Uma nova lista ou
+      // cabecalho NAO e continuacao: absorve-la inventaria conteudo e poderia engolir um
+      // campo malformado em vez de deixa-lo visivel para a revisao.
+      if (campoAberto && !/^[-#]/.test(continuacao)) {
+        campos[campoAberto] = `${campos[campoAberto]} ${continuacao}`;
+      } else {
+        campoAberto = null;
+      }
     }
     // O cabecalho do bloco (`### oportunidade:`) e quem decide o CANAL de encaminhamento —
     // e por isso vence por ultimo no spread. Um campo `- tipo:` dentro de uma oportunidade

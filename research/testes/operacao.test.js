@@ -14,7 +14,7 @@ const os = require("node:os");
 const path = require("node:path");
 const test = require("node:test");
 const { acquireLease, readLease, releaseLease, renewLease } = require("../ferramentas/lease.js");
-const { createTask, listTasks, readTask, recoverTask, transitionTask } = require("../ferramentas/tarefas.js");
+const { atoresDe, createTask, listTasks, readTask, recoverTask, transitionTask } = require("../ferramentas/tarefas.js");
 const { despertar, prioridadeEfetiva, selecionar } = require("../ferramentas/despertar.js");
 const { planejar, triar } = require("../ferramentas/planejar.js");
 const { aferir, digestDe, formatarDeclaracao, resumo } = require("../ferramentas/evidencia.js");
@@ -31,11 +31,11 @@ const PROJECT_ROOT = path.resolve(__dirname, "..", "..");
 // Um parecer minimo, no formato que `revisao-critica.js` grava. As portas 4 e 5 de
 // `transitionTask` leem `alvo_entidade`, `estado` e `severidade`; o resto e cerimonia.
 // Escrito na pasta VARRIDA — a mae da raiz das tarefas —, que e onde a porta procura.
-function escreverParecer(raizVarrida, alvo, { severidade = "menor", estado = "aberta" } = {}) {
+function escreverParecer(raizVarrida, alvo, { severidade = "menor", estado = "aberta", ator = null } = {}) {
   const destino = path.join(raizVarrida, "revisoes");
   fs.mkdirSync(destino, { recursive: true });
   const arquivo = path.join(destino, `RC-${alvo}-${severidade}.md`);
-  fs.writeFileSync(arquivo, `---\nid: RC-${alvo}\ntipo_documento: avaliacao.revisao_critica\nestado_documental: ativo\nautoria: Guilherme Farias Lima\nalvo_entidade: ${alvo}\nseveridade: ${severidade}\nestado: ${estado}\n---\n\n# Parecer de teste\n`);
+  fs.writeFileSync(arquivo, `---\nid: RC-${alvo}\ntipo_documento: avaliacao.revisao_critica\nestado_documental: ativo\nautoria: Guilherme Farias Lima\nalvo_entidade: ${alvo}\nseveridade: ${severidade}\nestado: ${estado}\n${ator ? `ator: ${ator}\n` : ""}---\n\n# Parecer de teste\n`);
   return arquivo;
 }
 
@@ -45,6 +45,22 @@ function temporaryRoot(t) {
   return root;
 }
 function hashFile(file) { return sha256(fs.readFileSync(file)); }
+
+test("OP-242: devolvedores inclui a rota legada sem confundir entrega normal", () => {
+  const transicao = (origem, destino, ator) => ({
+    type: "tarefa.transicao",
+    payload: { estado_anterior: origem, estado_destino: destino, ator },
+  });
+  const eventos = [
+    transicao("executando", "resultado_entregue", "executor-a"),
+    transicao("em_conformidade", "resultado_entregue", "integrador-legado"),
+    transicao("executando", "resultado_entregue", "executor-b"),
+    transicao("em_conformidade", "devolvida", "integrador-novo"),
+  ];
+
+  assert.deepEqual(atoresDe(eventos, "devolvida"), ["integrador-legado", "integrador-novo"]);
+  assert.deepEqual(atoresDe(eventos, "resultado_entregue", "executando"), ["executor-a", "executor-b"]);
+});
 
 test("lease documental usa lease/lease.md, token, renovacao e expiracao", async (t) => {
   const root = temporaryRoot(t), directory = path.join(root, "lease"); let clock = Date.parse("2026-08-04T12:00:00Z"); const now = () => clock;
@@ -448,6 +464,23 @@ test("OP-067: campo '- tipo:' dentro de um bloco oportunidade nao abre a fila ao
   } finally {
     fs.rmSync(raiz, { recursive: true, force: true });
   }
+});
+
+test("OP-138: campos de proposta acumulam continuacao sem engolir o campo seguinte nem listas", (t) => {
+  const raiz = temporaryRoot(t), td = path.join(raiz, "T-138");
+  iniciar(td, { data: "2026-08-25" });
+  fs.appendFileSync(path.join(td, "outbox", "propostas.md"), [
+    "", "### tarefa: preservar criterio multilinha",
+    "- objetivo: medir a mesma entrada", "na mesma maquina e com as mesmas flags",
+    "- morte: falha se o valor nao reproduzir", "ou se o controle preservar o efeito",
+    "- porque: o resultado deixou duas explicacoes rivais",
+    "  - este item nao pertence ao campo porque", "",
+  ].join(String.fromCharCode(10)));
+
+  const [p] = lerPropostas(td);
+  assert.equal(p.objetivo, "medir a mesma entrada na mesma maquina e com as mesmas flags");
+  assert.equal(p.morte, "falha se o valor nao reproduzir ou se o controle preservar o efeito");
+  assert.equal(p.porque, "o resultado deixou duas explicacoes rivais");
 });
 
 test("OP-378: congelamento barra proposta de pesquisa na admissao e preserva plataforma", async () => {
@@ -1908,7 +1941,7 @@ test("devolucao por defeito formal: a segunda volta nao deixa o executor se pass
   }
 });
 
-test("a ordem nao pede revisao que ja foi escrita: nomeia o parecer e manda transicionar", async () => {
+test("OP-139: a ordem nomeia parecer ja escrito, autor e transicao pendente", async () => {
   const raiz = fs.mkdtempSync(path.join(os.tmpdir(), "research-jarevisto-"));
   const root = path.join(raiz, "tarefas");
   fs.mkdirSync(root, { recursive: true });
@@ -1929,12 +1962,14 @@ test("a ordem nao pede revisao que ja foi escrita: nomeia o parecer e manda tran
     // estava em `resultado_entregue` com RC-T-040 emitido, e tres atores seguidos recebiam
     // "entrega aguardando parecer de merito" — a fila oferecia trabalho feito, e as tres
     // agendas paravam na mesma entrega sem saber que o parecer existia.
-    escreverParecer(raiz, "T-980", { severidade: "maior" });
+    escreverParecer(raiz, "T-980", { severidade: "maior", ator: "agente-autor" });
     const depois = selecionar(root, "agente-b");
     assert.equal(depois.ordem.tarefa, "T-980");
     assert.ok(depois.ordem.parecer_ja_escrito, "a ordem tem de carregar o parecer que ja existe");
     assert.equal(depois.ordem.parecer_ja_escrito[0].severidade, "maior");
+    assert.equal(depois.ordem.parecer_ja_escrito[0].ator, "agente-autor");
     assert.match(depois.ordem.porque, /JA ESCRITO/);
+    assert.match(depois.ordem.porque, /escrito por agente-autor/);
     assert.match(depois.ordem.porque, /nao refaca/);
     // O ato que falta e transicionar, e a ordem diz quais saidas existem.
     assert.match(depois.ordem.porque, /em_conformidade/);

@@ -443,8 +443,13 @@ function atorDe(eventos, estadoDestino, estadoOrigem = null) {
 function atoresDe(eventos, estadoDestino, estadoOrigem = null) {
   const vistos = [];
   for (const e of eventos) {
-    if (e.type !== "tarefa.transicao" || e.payload.estado_destino !== estadoDestino) continue;
-    if (estadoOrigem && e.payload.estado_anterior !== estadoOrigem) continue;
+    if (e.type !== "tarefa.transicao") continue;
+    const devolucaoLegada = estadoDestino === "devolvida"
+      && !estadoOrigem
+      && e.payload.estado_anterior === "em_conformidade"
+      && e.payload.estado_destino === "resultado_entregue";
+    if (!devolucaoLegada && e.payload.estado_destino !== estadoDestino) continue;
+    if (!devolucaoLegada && estadoOrigem && e.payload.estado_anterior !== estadoOrigem) continue;
     const ator = e.payload.ator || null;
     if (ator && !vistos.includes(ator)) vistos.push(ator);
   }

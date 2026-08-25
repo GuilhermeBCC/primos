@@ -5,7 +5,7 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: divergencia-nao-comparada
-estado: aberta
+estado: encerrada
 origem: T-045 (agente-5, revisor-critico), medido ao conferir a tarefa T-058 que a confirmacao acabara de criar
 papel_alvo: revisor-critico
 criado_em: 2026-08-16
@@ -108,4 +108,9 @@ Nenhuma oportunidade trata de campo de proposta truncado no primeiro newline. No
 
 ## Decisão
 
-<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+Encerrada em 2026-08-25. O parser de `propor.js` passou a acumular linhas textuais contíguas
+no último campo aberto, separadas por espaço. Linha vazia encerra a continuação; novo campo é
+parseado separadamente; cabeçalho ou item de lista não é absorvido. A regressão `OP-138:
+campos de proposta acumulam continuacao sem engolir o campo seguinte nem listas` passou pelo
+comando `node --test --test-name-pattern "OP-138" research/testes/operacao.test.js` (1 teste,
+0 falhas).

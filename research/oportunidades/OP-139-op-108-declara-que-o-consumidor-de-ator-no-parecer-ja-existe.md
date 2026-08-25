@@ -5,7 +5,7 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: residuo-de-conserto
-estado: aberta
+estado: encerrada
 origem: T-045, ordem de revisor-critico entregue a agente-6 com RC-T-045 ja escrito por agente-5
 papel_alvo: revisor-critico
 criado_em: 2026-08-16
@@ -149,4 +149,11 @@ Nenhuma oportunidade mede o **consumidor** do campo `ator` do parecer. Nova.
 
 ## Decisão
 
-<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+Encerrada em 2026-08-25 pela saída barata e não exclusiva prevista nesta oportunidade.
+`despertar.js` agora preserva `ator` em `parecer_ja_escrito` e escreve `escrito por <ator>`
+no motivo da ordem quando o parecer declara autoria; parecer legado sem o campo mantém o
+fallback anterior. A seleção continua oferecendo a ordem ao segundo ator, portanto o aviso
+não virou muro. A regressão `OP-139: a ordem nomeia parecer ja escrito, autor e transicao
+pendente` passou, junto com `OP-242`, pelo comando
+`node --test --test-name-pattern "OP-139|OP-242" research/testes/operacao.test.js` (2 testes,
+0 falhas).

@@ -10,7 +10,7 @@ lote: sato-s4
 prefixo: STV
 destino_canonico: research/migracao/auditorias/stv-s4-preparada-2026-08-15.md
 criado_em: 2026-08-15
-atualizado_em: 2026-08-15
+atualizado_em: 2026-08-25
 ---
 
 # Auditoria de fidelidade — lote s4 da linhagem STV (T-040, ato 1)
@@ -100,8 +100,8 @@ da lista da montagem:
   para 82 primos; formulas de `W_3` por `3F2` e newforms de peso 3 como sobreajuste).
   Nenhuma delas e `R-13`; todas seguem no corpo, verbatim.
 
-**Onde o padrao de `R-13` de fato aparece neste lote: nos 3 `talvez`, e por isso eles estao
-fora.** O classificador marcou os tres pelo **mesmo padrao estrutural** que motivou `R-13` —
+**Onde o classificador declarou ver o padrao de `R-13` neste lote: nos 3 `talvez`, e por isso
+eles estao fora.** Ele marcou os tres pelo **mesmo padrao estrutural** que motivou `R-13` —
 familia orbital que fecha em polinomio puro na variavel de escala `p`:
 
 | origem (`talvez`, NAO preparada) | motivo declarado na lista |
@@ -110,9 +110,17 @@ familia orbital que fecha em polinomio puro na variavel de escala `p`:
 | `teorias/orbitas_finais_e_bloco_cubico_total_c4_gamma_v1.md` | `C3_04=3(p-3)(p-5)`, `C3_16=C3_17=-6(p-5)`, polinomios puros em `p` |
 | `teorias/orbitas_pequenas_e_bloco_quintico_total_c4_gamma_v1.md` | familia de 3 orbitas `-6(p-5)`, polinomio puro em `p` |
 
-Isto **nao** e veredito sobre eles — nao e ato deste papel. E o registro de que o risco que
-`R-13` nomeia esta concentrado exatamente na parte do lote que ficou **de fora**, e que a
-decisao do dono sobre os tres e decisao sobre esse risco, nao sobre volume.
+Isto **nao** e veredito sobre eles — nao e ato deste papel. E **nao** sustenta que o risco
+esteja concentrado ali. `RC-T-040` achado 1 mediu o contrario: `bloco_quadratico_total_c4_gamma_v1`
+(`migrar=sim`, preparado como `STV-bloco-quadratico-total-c4-gamma-v1`) fecha em
+`B2 = (p-4)(p-5)(234-52p)` — polinomio puro na mesma variavel de escala `p` — e entrou como
+`sim` por **salvaguarda explicita** contra `W_3`/`3F2`/orbitas `X_k`, cujo motivo declarado
+afirma pertencimento a `familia relacionada ao resultado retratado`, nao ausencia da
+assinatura. O discriminante existe e foi aplicado a irmaos da mesma familia — `bloco_sextico_total_c4_gamma_v1`
+e `sim` com o motivo *"formula depende de u_p, nao e polinomio puro em p"* —, mas nao ao
+quadratico. Portanto o padrao aparece tambem em ao menos **1 dos 65 preparados**, e decidir os
+tres `talvez` **nao** delimita o risco `R-13` deste lote. Registrado em `OP-102`
+(`papel_alvo: revisor-integrador`); a triagem dos demais preparados nao e ato desta auditoria.
 
 ## 5. Divergencias medidas — todas ja registradas e abertas
 

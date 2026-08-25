@@ -83,7 +83,9 @@ Duas medicoes, e qualquer uma derruba este registro na forma em que ele esta esc
 2. **A frente 1 nao e por entidade.** Se o `revisor-integrador` estabelecer que a autoridade
    pode ser transferida em **bloco** — um congelamento unico do legado por digest mais
    projecao — em vez de entidade a entidade pela fase `migrada`, entao as 630 entidades deixam
-   de ser caminho critico e o custo cai de anos para semanas.
+   de ser caminho critico e o custo cai de anos para semanas. **Investigado em 2026-08-25** —
+   ver secao propria: o bloco esta proibido pela §4 do `PROTOCOLO-DE-CONVIVENCIA`, e a
+   pergunta que sobrou nao e essa.
 
 **O que este registro NAO pode virar:** tarefa que apague qualquer coisa. Nenhuma tarefa
 derivada daqui exclui arquivo antes de as quatro frentes fecharem, e a exclusao em si e ato do
@@ -125,8 +127,80 @@ que invoca `legacy/scripts/validate_registry.js` como subprocesso. Ha ainda 13 s
 
 **Veredito: o criterio de morte 1 NAO foi atingido.** As frentes 3 e 4 sao bloqueio real de
 exclusao, e nao leitura sob demanda. O programa nao encolhe por aqui. O criterio de morte 2
-— transferencia de autoridade em bloco em vez de entidade a entidade — segue sem medicao, e
-agora e o unico caminho conhecido de encolhimento.
+foi investigado logo em seguida, na secao abaixo.
+
+## Investigação do critério de morte 2 — 2026-08-25
+
+O criterio 2 foi escrito como *"transferencia em bloco: um congelamento unico do legado por
+digest"*. Levantadas as normas, ele **nao pode existir nessa forma** — e existe uma forma
+vizinha que a norma ja autoriza.
+
+**1. O bloco esta proibido, e por texto explicito.**
+[[research/governanca/PROTOCOLO-DE-CONVIVENCIA.md]] §4: *"A unidade de corte e uma
+linhagem/tarefa fechada, **nunca o repositorio inteiro**."* Nao e questao aberta; e norma
+vigente. O criterio 2, como escrito, esta morto.
+
+**2. Mas a unidade que a norma nomeia nao e a entidade — e a linhagem.** As 630 entidades de
+`research/migracao/propriedade.md` ja estao distribuidas em 14 linhagens mais 87 registros
+fora de qualquer linhagem:
+
+| linhagem | entidades | fase |
+|---|--:|---|
+| `ccl` | 197 | `validada` |
+| `stv` | 141 | `preparada` |
+| `psq` | 90 | `validada` |
+| (fora de linhagem) | 87 | 83 `preparada`, 4 `legado` |
+| `shd` | 35 | `validada` |
+| `ipr` | 28 | `validada` |
+| `ces` | 13 | `preparada` |
+| `prp` | 12 | `validada` |
+| `icg` | 8 | `preparada` |
+| `mer` | 7 | `validada` |
+| `ctb` | 5 | `validada` |
+| `lgb` | 3 | `preparada` |
+| `kum` | 2 | `preparada` |
+| `gea`, `grc` | 1 cada | `preparada` |
+
+**3. Nenhuma linhagem mistura fase.** Cada uma das 14 esta inteiramente numa unica fase. Isso
+nao foi declarado em lugar nenhum — e o que a tabela mostra quando se agrupa por destino. Sete
+linhagens concentram **as 374 `validada`**: `ccl` 197, `psq` 90, `shd` 35, `ipr` 28, `prp` 12,
+`mer` 7, `ctb` 5. Na pratica, a linhagem **ja e** a unidade de trabalho.
+
+**4. A contradicao que ninguem reconciliou.**
+[[research/governanca/protocolos/migracao-entidade.md]] chama-se "Migracao de uma entidade" e
+manda no passo 6 *"mudar em uma unica alteracao para `migrada`"*; `DEC-004` §3 fala em parecer
+bloqueante *"contra a entidade"*. Os dois escrevem a barra **por entidade**.
+`PROTOCOLO-DE-CONVIVENCIA` §4 fixa a unidade de corte **por linhagem**. Nenhum documento
+reconcilia os dois, e a diferenca entre as duas leituras e o tamanho da frente 1: **630 atos
+ou 15**.
+
+**5. A fase orfa.** `legado_projetado` aparece na enumeracao em
+`PROTOCOLO-DE-CONVIVENCIA.md:36`, `propriedade.md:16` e `:683`, e
+`papeis/montador-contexto.md:26`, e **quatro ferramentas** ja a tratam como
+`research/`-autoritativa — `projetar.js:77` e `:200`, `propriedade.js:107`, `validar.js:457`.
+A tabela "O que cada fase exige" de `migracao-entidade.md` tem tres linhas — `preparada`,
+`validada`, `migrada` — e `legado_projetado` **nao esta nela**. Nenhuma norma diz o que ela
+exige nem quem a concede, e **zero entidades** estao nela. E uma porta construida, ligada aos
+consumidores, e sem fechadura escrita. O passo 7 do mesmo protocolo — *"gerar o legado somente
+como projecao, entao encerrar consumidores antigos"* — descreve o que ela provavelmente
+deveria significar, mas descrever nao e definir barra.
+
+**As tres perguntas para o `revisor-integrador`**, nesta ordem:
+
+1. A barra de `DEC-004` §3 com a emenda de `DEC-005` aplica-se **por entidade** ou **por
+   linhagem fechada**? Se por linhagem, a frente 1 cai de 630 atos para 15.
+2. O que a fase `legado_projetado` exige, e quem a concede? Ela ja transfere autoridade em
+   quatro ferramentas sem barra escrita em norma nenhuma. **Esta pergunta saiu daqui e virou
+   `OP-417`**, com objeto proprio e criterio de morte proprio — quem responder, responde la;
+   este registro so consome a resposta.
+3. Quais das sete linhagens `validada` (`ccl`, `psq`, `shd`, `ipr`, `prp`, `mer`, `ctb` — 374
+   entidades) satisfazem os sete requisitos de `PROTOCOLO-DE-CONVIVENCIA` §4 como linhagem
+   fechada, e quais podem cortar hoje?
+
+**O que esta investigacao NAO estabelece.** Nenhuma das tres respostas. Levantar norma nao e
+decidir, e a decisao nao e deste papel. O que mudou e que a pergunta deixou de ser *"da para
+fazer em bloco?"* — que a §4 ja respondeu com nao — e passou a ser *"a unidade e a entidade ou
+a linhagem?"*, que ninguem tinha perguntado e que vale um fator de 42 no custo da frente 1.
 
 ## Busca de duplicata
 

@@ -1,0 +1,20 @@
+---
+id: research.historico.oportunidades-op-417-a-fase-legado-projetado-transfere-autoridade-para-research-e
+tipo_documento: operacao.historico_arquivo
+estado_documental: ativo
+autoria: Guilherme Farias Lima
+alvo: research/oportunidades/OP-417-a-fase-legado-projetado-transfere-autoridade-para-research-e.md
+criado_em: 2026-08-25
+atualizado_em: 2026-08-25
+---
+
+# Histórico — OP-417-a-fase-legado-projetado-transfere-autoridade-para-research-e.md
+
+Append-only. Protocolo: `research/governanca/protocolos/historico-de-arquivo.md`.
+
+## Entradas
+
+| # | data | papel | origem | tipo_mudanca | motivo | digest_depois |
+|--:|------|-------|--------|--------------|--------|---------------|
+| 1 | 2026-08-25 | sistema | investigacao do criterio de morte 2 da OP-414, 2026-08-25 | criacao | achado em investigacao do criterio de morte 2 da OP-414, 2026-08-25: a fase legado_projetado transfere autoridade para research/ em quatro ferramentas e nenhuma norma escreve a barra dela: a tabela O que cada fase exige tem tres linhas para seis valores de fase, zero entidades usam a porta, e a OP-176 ja propoe usa-la | 681d4dedd3c0 |
+| 2 | 2026-08-25 | arquiteto | investigacao do criterio de morte 2 da OP-414, 2026-08-25 | extensao | o esqueleto nasce vazio e a fila so pode ser triada com o corpo escrito: preenchido com os quatro lugares que declaram a fase, os quatro pontos de codigo que a honram como research-autoritativa, a ausencia dela na tabela O que cada fase exige que tem tres linhas para seis valores, a contagem de zero entidades na fase, o caso concreto da saida A da OP-176 que ja propoe usa-la, as duas saidas possiveis e o criterio de morte com a previsao declarada | 301048082326 |

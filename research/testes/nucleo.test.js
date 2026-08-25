@@ -18,7 +18,7 @@ const { OwnershipError, parseOwnership, validateOwnership } = require("../ferram
 const { caminhoLegado } = require("../../lib/legado");
 const { parseRegistryFile } = require("../../lib/registry-parser");
 const { buildGraph, renderHtml, renderIndex, validateRetractionLedger } = require("../ferramentas/projetar");
-const { validateResearch } = require("../ferramentas/validar");
+const { validateOpportunityReservations, validateResearch } = require("../ferramentas/validar");
 const { assertNoRetiredDatabaseArtifacts, findRetiredDatabaseArtifacts } = require("../ferramentas/artefatos-aposentados");
 const { comparePreparedClaim, prepareClaim } = require("../ferramentas/migrar");
 const { createHistory } = require("../ferramentas/historico");
@@ -247,6 +247,23 @@ test("parecer bloqueante aberto impede a entidade de chegar a migrada", () => {
 
 test("parser YAML recusa chaves duplicadas", () => {
   assert.throws(() => parseYamlSubset("id: A\nid: B", "fixture"), /chave duplicada/);
+});
+
+test("OP-411: oportunidade escrita a mao sem reserva falha no preflight", () => {
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), "research-op411-"));
+  try {
+    const dir = path.join(root, "research", "oportunidades");
+    fs.mkdirSync(dir, { recursive: true });
+    fs.writeFileSync(path.join(dir, "RESERVAS.jsonl"), `${JSON.stringify({ numero: 1, id: "OP-001", reservado_em: "2026-08-25T00:00:00Z" })}\n`);
+    fs.writeFileSync(path.join(dir, "OP-001-reservada.md"), "---\nid: OP-001\ntipo_documento: investigacao.oportunidade\n---\n");
+    fs.writeFileSync(path.join(dir, "OP-002-manual.md"), "---\nid: OP-002\ntipo_documento: investigacao.oportunidade\n---\n");
+    const issues = [];
+    validateOpportunityReservations(root, issues);
+    assert.equal(issues.some((issue) => issue.includes("OP-001")), false);
+    assert.equal(issues.filter((issue) => issue.includes("OP-002 ausente de RESERVAS.jsonl")).length, 1);
+  } finally {
+    fs.rmSync(root, { recursive: true, force: true });
+  }
 });
 
 test("brain.db e arquivos auxiliares bloqueiam startup e preflight", () => {

@@ -373,7 +373,7 @@ function selecionar(root, ator, options = {}) {
         registrarRecusa(dirTarefa, ator, tarefa.status);
         continue;
       }
-      const faixasDeExecucao = faixa.estado === "devolvida" || faixa.estado === "reivindicada" || faixa.estado === "executando";
+      const faixasDeExecucao = faixa.estado === "contexto_pronto" || faixa.estado === "devolvida" || faixa.estado === "reivindicada" || faixa.estado === "executando";
       if (faixasDeExecucao) {
         const colisoes = [
           ["ator_revisao", tarefa.ator_revisao],

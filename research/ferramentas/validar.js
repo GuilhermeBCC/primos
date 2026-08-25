@@ -500,6 +500,34 @@ function validateDefectClass(projectRoot, issues) {
   }
 }
 
+function validateOpportunityReservations(projectRoot, issues) {
+  const dir = path.join(projectRoot, "research", "oportunidades");
+  if (!fs.existsSync(dir)) return;
+  const ledger = path.join(dir, "RESERVAS.jsonl");
+  const reservados = new Set();
+  if (fs.existsSync(ledger)) {
+    const linhas = fs.readFileSync(ledger, "utf8").split(/\r?\n/).filter(Boolean);
+    for (let i = 0; i < linhas.length; i += 1) {
+      try {
+        const entrada = JSON.parse(linhas[i]);
+        if (entrada.id) reservados.add(String(entrada.id));
+      } catch {
+        issues.push(`research/oportunidades/RESERVAS.jsonl:${i + 1}: reserva JSON invalida`);
+      }
+    }
+  }
+  for (const nome of fs.readdirSync(dir)) {
+    if (!nome.endsWith(".md") || nome.endsWith(".log.md")) continue;
+    let meta;
+    try { meta = parseMarkdownFile(path.join(dir, nome)).metadata || {}; } catch { continue; }
+    if (meta.tipo_documento !== "investigacao.oportunidade") continue;
+    const id = String(meta.id || "");
+    if (/^OP-\d+$/.test(id) && !reservados.has(id)) {
+      issues.push(`research/oportunidades/${nome}: ${id} ausente de RESERVAS.jsonl; oportunidade escrita fora da reserva canonica`);
+    }
+  }
+}
+
 function validateNormVsCode(projectRoot, issues) {
   const ler = (rel) => {
     const p = path.join(projectRoot, rel);
@@ -616,6 +644,7 @@ function validateResearch(projectRoot) {
   validateCriticalReviews(projectRoot, issues);
   validateNormVsCode(projectRoot, issues);
   validateDefectClass(projectRoot, issues);
+  validateOpportunityReservations(projectRoot, issues);
   const ownershipPath = path.join(root, "migracao", "propriedade.md");
   if (!fs.existsSync(ownershipPath)) issues.push("research/migracao/propriedade.md: ausente");
   else {
@@ -648,4 +677,4 @@ if (require.main === module) {
   }
 }
 
-module.exports = { ALLOWED, validateNormVsCode, DOCUMENT_TYPES, RELATIONS, STATEMENT_TYPES, SUPPORT_MODES, validateResearch };
+module.exports = { ALLOWED, validateNormVsCode, validateOpportunityReservations, DOCUMENT_TYPES, RELATIONS, STATEMENT_TYPES, SUPPORT_MODES, validateResearch };

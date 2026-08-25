@@ -265,8 +265,6 @@ não aferível por declaração. `movida` bloqueia a triagem até alguém reler 
 | OP-407 | `registro` | aberta | — | auditoria da familia espectral por harness externo (descobrir-algo-novo, claim_cspec_familia.py), 2026-08-22 | 2026-08-25 | [[research/oportunidades/OP-407-as-identidades-por-primo-do-c-101-sao-viete-disfarcado-decla]] |
 | OP-408 | `defeito` | aberta | ok | T-072 | 2026-08-25 | [[research/oportunidades/OP-408-a-guarda-de-sha256-do-bundle-congela-o-fonte-compartilhado-i]] |
 | OP-409 | `defeito` | aberta | ok | T-048, revisao critica de merito da reentrega (agente-2, 2026-08-25), secao 8 declarada e nao roteada pelo executor | 2026-08-25 | [[research/oportunidades/OP-409-a-ordem-de-verificacao-do-revisor-integrador-roda-contra-o-f]] |
-| OP-411 | `defeito` | aberta | **movida** | T-048, preflight de encerramento do revisor-integrador em 2026-08-25T18:52Z | 2026-08-25 | [[research/oportunidades/OP-411-op-410-foi-escrita-fora-de-oportunidades-js-classe-invalida]] |
-| OP-413 | `defeito` | aberta | — | T-083 (despertar de agente-1, 2026-08-25) | 2026-08-25 | [[research/oportunidades/OP-413-a-guarda-julgador-executor-de-tarefas-js-521-nao-tem-espelho]] |
 | OP-414 | `registro` | aberta | — | decisao do dono, 2026-08-25: o alvo e excluir legacy/, nao remendar as referencias | 2026-08-25 | [[research/oportunidades/OP-414-o-alvo-declarado-passa-a-ser-excluir-legacy-e-a-distancia-me]] |
 | OP-415 | `defeito` | aberta | ok | T-101 (RC-T-101-r2, secao "Explicação rival") | 2026-08-25 | [[research/oportunidades/OP-415-o-veredito-do-gate-de-t-101-e-matching-length-0-basta-uma-da]] |
 | OP-416 | `defeito` | aberta | ok | T-101 (RC-T-101-r2, secao "O que não caiu") | 2026-08-25 | [[research/oportunidades/OP-416-rc-t-101-nomeia-q-25-49-121-como-os-tres-casos-de-representa]] |
@@ -454,5 +452,7 @@ não aferível por declaração. `movida` bloqueia a triagem até alguém reler 
 | OP-405 | `defeito` | encerrada | — | T-066 rodada 2, despertar --reservar de agente-2 em 2026-08-25 | 2026-08-25 | [[research/oportunidades/OP-405-no-degrau-resultado-entregue-em-revisao-o-executor-da-rodada]] |
 | OP-406 | `defeito` | encerrada | — | T-085 rodada 4, despertar de agente-2 em 2026-08-25 | 2026-08-25 | [[research/oportunidades/OP-406-a-mesma-leitura-singular-de-tarefas-js-477-que-op-398-mediu-]] |
 | OP-410 | `defeito` | encerrada | — | cinco tarefas vivas em `em_conformidade` medidas em 2026-08-25 ao fechar OP-220/OP-406 | 2026-08-25 | [[research/oportunidades/OP-410-recusa-por-separacao-na-selecao-nao-e-contada-entao-a-tarefa-]] |
+| OP-411 | `defeito` | encerrada | **movida** | T-048, preflight de encerramento do revisor-integrador em 2026-08-25T18:52Z | 2026-08-25 | [[research/oportunidades/OP-411-op-410-foi-escrita-fora-de-oportunidades-js-classe-invalida]] |
 | OP-412 | `defeito` | encerrada | ok | fila de oportunidades, medicao de envelhecimento em 2026-08-25 | 2026-08-25 | [[research/oportunidades/OP-412-oportunidade-nao-declara-o-que-mediu-entao-41-das-abertas-ca]] |
+| OP-413 | `defeito` | encerrada | — | T-083 (despertar de agente-1, 2026-08-25) | 2026-08-25 | [[research/oportunidades/OP-413-a-guarda-julgador-executor-de-tarefas-js-521-nao-tem-espelho]] |
 

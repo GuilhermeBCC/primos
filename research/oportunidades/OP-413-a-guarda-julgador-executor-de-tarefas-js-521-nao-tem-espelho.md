@@ -5,7 +5,7 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: residuo-de-conserto
-estado: aberta
+estado: encerrada
 origem: T-083 (despertar de agente-1, 2026-08-25)
 papel_alvo: diretor
 criado_em: 2026-08-25
@@ -114,4 +114,7 @@ Nenhuma oportunidade aberta cobre a faixa `contexto_pronto` no eixo julgador.
 
 ## Decisão
 
-<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+Encerrada em 2026-08-25. `contexto_pronto` passou a integrar o filtro de execucao que compara
+`ator_revisao`, `ator_merito` e `ator_devolucao`; a recusa chama `registrarRecusa` antes de
+qualquer transicao. A regressao prova que o critico aparece em `recusadas`, deixa telemetria
+de esgotamento e nao impede o executor original de receber e reivindicar a tarefa.

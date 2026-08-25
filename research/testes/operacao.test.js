@@ -1535,7 +1535,7 @@ test("OP-312: executor que tambem montou pode retomar devolvida sem afrouxar a p
   assert.equal(readTask(root, "T-986").state.status, "executando");
 });
 
-test("OP-221, OP-241, OP-338, OP-383, OP-387 e OP-390: separacao sem barrar o executor original", async (t) => {
+test("OP-221, OP-241, OP-338, OP-383, OP-387, OP-390 e OP-413: separacao sem barrar o executor original", async (t) => {
   const raiz = temporaryRoot(t);
   const root = path.join(raiz, "tarefas");
   fs.mkdirSync(root, { recursive: true });
@@ -1594,6 +1594,10 @@ test("OP-221, OP-241, OP-338, OP-383, OP-387 e OP-390: separacao sem barrar o ex
     (e) => e.code === "SEPARACAO_VIOLADA" || e.code === "QUORUM_INSUFICIENTE",
   );
   await transitionTask(root, "T-974", "contexto_pronto", { ator: "montador-novo-974" });
+  const contextoAoCritico = selecionar(root, "critico-974");
+  assert.match(contextoAoCritico.recusadas.find((x) => x.id === "T-974").motivo, /ator_revisao/);
+  const tentativas974 = fs.readFileSync(path.join(root, "T-974", "tentativas.jsonl"), "utf8");
+  assert.match(tentativas974, /"ator":"critico-974".*"estado":"contexto_pronto".*"recusa":true/);
   await assert.rejects(
     () => transitionTask(root, "T-974", "reivindicada", { ator: "critico-974", claimTtlMs: 600_000 }),
     (e) => e.code === "SEPARACAO_VIOLADA" || e.code === "QUORUM_INSUFICIENTE",

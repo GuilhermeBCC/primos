@@ -202,6 +202,66 @@ decidir, e a decisao nao e deste papel. O que mudou e que a pergunta deixou de s
 fazer em bloco?"* — que a §4 ja respondeu com nao — e passou a ser *"a unidade e a entidade ou
 a linhagem?"*, que ninguem tinha perguntado e que vale um fator de 42 no custo da frente 1.
 
+> **Esta secao esta ERRADA no ponto central, e a correcao esta na secao seguinte.** Nao ha
+> contradicao entre as duas normas: elas falam de eixos diferentes. O "fator de 42" nao
+> existe. O texto fica como foi escrito, e a correcao vem como registro novo.
+
+## Correção de 2026-08-25 — o erro de categoria da seção anterior
+
+A secao acima afirma que `migracao-entidade.md`/`DEC-004` e `PROTOCOLO-DE-CONVIVENCIA` §4 se
+contradizem sobre a unidade da barra, e que reconcilia-los valeria um fator de 42 no custo.
+**As duas afirmacoes sao falsas**, e a segunda so existia por causa da primeira.
+
+**As normas nao se contradizem: falam de eixos diferentes.**
+
+- `PROTOCOLO-DE-CONVIVENCIA.md:26` abre a secao **"2. Um fluxo por entidade"**, e a linha 28
+  diz: *"Uma entidade migra integralmente para o fluxo novo ou permanece no legado."* O
+  proprio protocolo ja nomeia a unidade de **autoridade**, e ela e a entidade.
+- `PROTOCOLO-DE-CONVIVENCIA.md:52` diz que *"a unidade de **corte** e uma linhagem/tarefa
+  fechada"*, e os sete requisitos das linhas 54-60 sao **todos operacionais**: nenhuma tarefa
+  em execucao, legado congelado, bundle gerado, aliases resolvidos, escritor canonico nomeado,
+  rollback definido, projecoes marcadas. Nenhum deles menciona `tipo_enunciado`, `rigor`,
+  parecer de merito ou artefato regenerivel — o vocabulario inteiro da barra de promocao esta
+  ausente da secao.
+
+Corte responde *"o encanamento desta fatia pode parar de depender do legado?"*. A barra
+responde *"este documento pode ser fonte de autoridade?"*. A secao anterior tratou as duas
+como a mesma variavel. Isso e erro de categoria, e a "contradicao que ninguem reconciliou" nao
+existia — nao ha dois textos sobre o mesmo objeto discordando.
+
+**A leitura corrigida.** A unidade de **julgamento** e a entidade, sempre: `migracao-entidade.md:49`
+exige *"classificacao canonica atribuida por revisor, com a evidencia de **cada** atribuicao"*, e
+"cada" nao sobrevive a leitura coletiva. A unidade de **artefato** — quantos documentos de
+parecer se escreve — pode ser a linhagem, porque o sistema ja aceita essa forma: `alvoCobre` e
+`partirId` em `revisao-critica.js:60-78` fazem um parecer de faixa (`T-008..T-015`) contar para
+todas as tarefas que ele nomeia. **Mas a faixa so casa IDs terminados em digito com prefixo
+comum**, e boa parte dos IDs de linhagem nao e assim — `IPR-COMPILADO-LITERATURA`,
+`CTB-ANALISE-CUN`, `CCL-ONDE-ESTA-O-PADRAO`. Para esses, o mecanismo de lote nao alcanca hoje.
+
+**Lote no documento, nunca lote no julgamento.** `AUDITORIA-FASE-2.md` e o precedente exato, e
+prova o lado certo: um documento, um ator, 334 entidades — e a verificacao contada **linha a
+linha** na tabela das linhas 22-29. Um artefato, 334 julgamentos. Nao um julgamento cobrindo
+334.
+
+**O custo real da frente 1**, entao: **374 julgamentos**, possivelmente empacotados em 7
+documentos de parecer mais 7 atos de conformidade. Nao 14. O ganho do lote e de escrita e de
+rito, nao de leitura.
+
+**Achado colateral, e ele reforca a `OP-417`.** `validar.js:445-462` (`validateCriticalReviews`)
+so barra `migrada` quando ha **parecer bloqueante aberto** — a condicao 2. Ele nao confere que
+o parecer de merito exista, nem que a conformidade exista, nem o artefato regenerivel. Ou seja:
+uma promocao a `migrada` sem C1, C3 e C4 **passaria no portao hoje**. Era exatamente a previsao
+declarada no criterio de morte de `OP-417`, e aqui ela ganha uma segunda confirmacao por outro
+caminho.
+
+**Procedencia desta correcao, e o limite dela.** A leitura acima foi produzida a pedido do dono
+em 2026-08-25, por dois leitores independentes postos em oposicao — um no papel de
+`revisor-integrador` e um instruido a refutar —, e os dois convergiram no ponto central. Mas
+**nenhum dos dois e ator registrado deste fluxo**: nao tem lease, nao consta de evento, e o que
+produziram nao esta em `research/revisoes/`. Portanto esta correcao **nao e** a condicao 3 nem
+a condicao 4 de `DEC-004` §3, e nao conta como parecer para entidade nenhuma. Ela corrige um
+erro de leitura desta oportunidade, e nada mais. Quem for enactar refaz o ato dentro do fluxo.
+
 ## Busca de duplicata
 
 Buscado na fila por `excluir legacy`, `apagar legacy`, `remover legacy`, `deletar legacy`,

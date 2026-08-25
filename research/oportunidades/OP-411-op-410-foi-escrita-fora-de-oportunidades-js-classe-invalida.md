@@ -5,7 +5,7 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: divergencia-nao-comparada
-estado: aberta
+estado: encerrada
 origem: T-048, preflight de encerramento do revisor-integrador em 2026-08-25T18:52Z
 papel_alvo: diretor
 criado_em: 2026-08-25
@@ -89,4 +89,7 @@ de lista de simbolos de retratacao, de `tarefa_sha256` e de lista de precedencia
 
 ## Decisão
 
-<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+Encerrada em 2026-08-25. O preflight agora cruza todo documento
+`investigacao.oportunidade` com `RESERVAS.jsonl` e falha nomeando qualquer `OP-NNN` ausente;
+linhas JSON invalidas do ledger tambem falham com numero de linha. A regressao distingue uma
+OP reservada de outra escrita manualmente sem reserva.

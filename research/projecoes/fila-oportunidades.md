@@ -12,7 +12,7 @@ atualizado_em: 2026-08-25
 **Gerado por** `node research/ferramentas/oportunidades.js fila`. Não editar à mão:
 divergência entre esta projeção e os documentos é defeito da projeção.
 
-Total: 381.
+Total: 385.
 
 ## Aguardando triagem do planejador
 
@@ -207,7 +207,6 @@ Total: 381.
 | OP-309 | `defeito` | aberta | T-085 (proposta 1, confirmada por agente-3) | 2026-08-20 | [[research/oportunidades/OP-309-resultados-m2-ec-2026-05-16-md-atribui-o-detrend-linear-a-do]] |
 | OP-310 | `defeito` | aberta | T-085 (proposta 2, confirmada por agente-3) | 2026-08-20 | [[research/oportunidades/OP-310-o-corpus-legado-da-duas-escalas-incompativeis-para-m2-ec-det]] |
 | OP-311 | `registro` | aberta | T-085 (proposta 3, confirmada por agente-3) | 2026-08-20 | [[research/oportunidades/OP-311-varredura-de-vocabulario-por-token-unico-produz-falso-positi]] |
-| OP-312 | `defeito` | aberta | T-083 (agente-2, despertar --reservar em 2026-08-20T20:0xZ) | 2026-08-20 | [[research/oportunidades/OP-312-a-guarda-executor-montador-de-tarefas-js-444-esta-chaveada-n]] |
 | OP-313 | `defeito` | aberta | T-066 / RC-T-066 (parecer bloqueante de agente-1), achados 1 e 2 | 2026-08-20 | [[research/oportunidades/OP-313-o-6-8-de-t-066-nao-sobrevive-as-exclusoes-a-e-c-da-propria-e]] |
 | OP-314 | `defeito` | aberta | T-085, achado 1 bloqueante de RC-T-085 | 2026-08-20 | [[research/oportunidades/OP-314-a-regua-escala-x-quantidade-de-t-085-particiona-os-quatro-it]] |
 | OP-319 | `defeito` | aberta | T-087 | 2026-08-21 | [[research/oportunidades/OP-319-identico-ate-a-terceira-casa-decimal-nao-diz-se-e-truncament]] |
@@ -264,6 +263,10 @@ Total: 381.
 | OP-380 | `defeito` | aberta | T-086 | 2026-08-25 | [[research/oportunidades/OP-380-duas-revisoes-criticas-distintas-do-mesmo-alvo-compartilham-]] |
 | OP-381 | `defeito` | aberta | T-086 | 2026-08-25 | [[research/oportunidades/OP-381-despertar-reservou-t-086-grau-revisor-critico-para-agente-3-]] |
 | OP-382 | `defeito` | aberta | T-086 / RC-T-086 achado 2 | 2026-08-25 | [[research/oportunidades/OP-382-o-comparador-de-verificacao-kummer-estendida-py-e-igualdade-]] |
+| OP-383 | `defeito` | aberta | T-077 (agente-1, despertar --reservar em 2026-08-25T05:05:09Z) | 2026-08-25 | [[research/oportunidades/OP-383-a-recusa-quem-julgou-nao-conserta-le-so-o-primeiro-degrau-de]] |
+| OP-384 | `defeito` | aberta | T-050 (rodada de 2026-08-25, agente-1 revisor-critico) | 2026-08-25 | [[research/oportunidades/OP-384-despertar-js-serve-parecer-de-rodada-anterior-como-veredito-]] |
+| OP-385 | `defeito` | aberta | T-052 rodada 3 | 2026-08-25 | [[research/oportunidades/OP-385-atorde-retorna-so-o-executor-mais-recente-entao-numa-tarefa-]] |
+| OP-386 | `defeito` | aberta | T-052 | 2026-08-25 | [[research/oportunidades/OP-386-juizesdemerito-de-tarefas-js-488-489-le-so-a-rodada-mais-rec]] |
 
 ## Aceitas
 
@@ -409,6 +412,7 @@ Total: 381.
 | OP-279 | `defeito` | encerrada | T-081 (montagem) | 2026-08-20 | [[research/oportunidades/OP-279-as-7-normas-vivas-que-roteiam-o-montador-apontam-para-obsidi]] |
 | OP-282 | `defeito` | encerrada | T-064 (montagem) | 2026-08-20 | [[research/oportunidades/OP-282-o-mutante-que-a-instrucao-de-t-064-manda-usar-e-equivalente-]] |
 | OP-283 | `defeito` | encerrada | T-064 / RC-T-064 | 2026-08-20 | [[research/oportunidades/OP-283-bundle-instrucoes-md-de-t-064-linha-117-declara-40-500-pares]] |
+| OP-312 | `defeito` | encerrada | T-083 (agente-2, despertar --reservar em 2026-08-20T20:0xZ) | 2026-08-20 | [[research/oportunidades/OP-312-a-guarda-executor-montador-de-tarefas-js-444-esta-chaveada-n]] |
 | OP-315 | `defeito` | encerrada | T-087 | 2026-08-20 | [[research/oportunidades/OP-315-c-013-esta-retratado-em-f-02-frontmatter-retracted-c-012-c-0]] |
 | OP-317 | `defeito` | encerrada | ordem do dono de destravar os pareceres bloqueantes, 2026-08-21; medido ao tentar enactar a divisao de C-097 pedida por RC-C-097 | 2026-08-21 | [[research/oportunidades/OP-317-tres-ferramentas-apontam-para-obsidian-que-nao-existe-mais-d]] |
 | OP-352 | `registro` | encerrada | T-095 (RES-T-095 secao 5, reproduzido pelo critico em 39 primos) | 2026-08-21 | [[research/oportunidades/OP-352-a-grafia-de-c-4-em-formula-c5-frobenius-md-linha-169-reprova]] |

@@ -20,7 +20,7 @@ legado_evidencia_sha256: c7306d9513f6ee97f4ae9dbe757c56697eb0d660b7c9d9d52b82b65
 legado_registry_sha256: c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26
 relacoes:
   cita:
-    - '[[legacy/brain/REGISTRY.md]]'
+    - '[[research/linhagens/src/SRC-BRAIN-REGISTRY-036C032F.md]]'
 ---
 
 # Dossiê preparado — C-017
@@ -46,4 +46,4 @@ Equivalente em fase `preparada`: não é autoritativo e não altera o claim lega
 
 ## Proveniência e reprodução
 
-Fonte: [[legacy/brain/REGISTRY.md]]. SHA-256 do arquivo: `036c032f34243aaf900c9e2d30da772225954a4edfb933f7365128950bf39463`.
+Fonte: [[research/linhagens/src/SRC-BRAIN-REGISTRY-036C032F.md]]. SHA-256 do arquivo: `036c032f34243aaf900c9e2d30da772225954a4edfb933f7365128950bf39463`.

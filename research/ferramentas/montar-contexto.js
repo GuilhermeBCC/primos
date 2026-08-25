@@ -70,7 +70,7 @@ function table(body, heading) {
 // Medido em T-033: 1760 bytes entregues contra 5336 corretos — o executor recebeu 33% do
 // briefing e ninguem percebeu, porque tarefa criada pelo planejador tem instrucao de UMA linha
 // (`planejar.criar` faz `.join(" ")`) e nela o truncamento e invisivel. So aparece quando o
-// montador escreve manifesto estendido a mao, que foi o que a rodada 4 fez.
+// manifesto estendido e escrito a mao, que foi o que a rodada 4 fez.
 //
 // Sem `m`, `$` volta a significar fim de texto; o `^` inicial vira `(?:^|\n)` para continuar
 // ancorando no comeco de linha.
@@ -121,7 +121,7 @@ function researchFrameworkSource(projectRoot, entity, requested) {
 }
 
 // Entidade ausente de `propriedade.md` permanece LEGADA — e isso e resolucao, nao falha.
-// `research/governanca/papeis/montador-contexto.md` §1 sempre disse isso; o codigo e que
+// `research/governanca/papeis/agente-cientifico.md` §0.1 sempre disse isso; o codigo e que
 // tratava a ausencia como referencia irresoluvel e bloqueava a montagem inteira. Medido em
 // T-032, decidido pelo dono em OP-025 a favor da norma.
 //
@@ -236,7 +236,7 @@ function saidasDoPapel(projectRoot, rolePath) {
 // sem consultar `validateOutboxWrite`. A allowlist enumerava so o primeiro; `validate-outbox`
 // negava o segundo, e nada barrava a escrita real porque ela nunca passa por esta funcao
 // (OP-070, medido em T-035: `validate-outbox` aceitava `GEA-01-...md` e negava
-// `GEA-01-....log.md` do mesmo documento). Derivado aqui, e nao exigido do montador: e
+// `GEA-01-....log.md` do mesmo documento). Derivado aqui, e nao exigido de quem monta: e
 // efeito colateral automatico da ferramenta, nao escolha humana — por isso opcional
 // (`outbox_opcional`), e nao obrigatoria, exatamente como `outbox_opcional` foi desenhada em
 // OP-036 para o que "pode existir" sem barrar a entrega de quem nao o produziu.
@@ -273,7 +273,7 @@ function renderAssemblyManifest({ taskId, role, taskHash, outbox, outboxOpcional
     `criado_em: ${dataLocal()}`,
     `atualizado_em: ${dataLocal()}`,
     "autoria: Guilherme Farias Lima",
-    "gerado_por: montador-contexto",
+    `gerado_por: ${role}`,
     `tarefa_id: ${taskId}`,
     `papel: ${role}`,
     `tarefa_sha256: ${taskHash}`,
@@ -286,7 +286,7 @@ function renderAssemblyManifest({ taskId, role, taskHash, outbox, outboxOpcional
     "## Arquivos", "", tableMd(["entidade", "caminho", "sha256", "finalidade"], files), "",
     "## Exclusoes", "", tableMd(["caminho", "motivo"], exclusions), "",
     "## Referencias nao resolvidas", "", tableMd(["referencia", "motivo"], unresolved), "",
-    // Listado, NAO incluido: o montador decide o que entra. Incluir automaticamente custaria
+    // Listado, NAO incluido: quem monta decide o que entra. Incluir automaticamente custaria
     // um terco do teto de bundle; listar custa bytes desprezveis. Omitir custou OP-027.
     ...(cruzamento.length ? [
       "## Registro que ja mediu estas entidades", "",
@@ -299,7 +299,7 @@ function renderAssemblyManifest({ taskId, role, taskHash, outbox, outboxOpcional
 }
 
 
-// Cruzamento do registro consigo mesmo. Quando a tarefa nomeia uma entidade, o montador precisa
+// Cruzamento do registro consigo mesmo. Quando a tarefa nomeia uma entidade, quem monta precisa
 // saber que documentos JA a mediram — senao o executor remede pior, e foi o que aconteceu em
 // T-032: o bundle omitiu `research/entregas/T-009-c-020.md`, cujo titulo e "o artefato de C-020
 // existe, e o claim nao o cita", e o executor concluiu que o artefato nao existia (OP-027).
@@ -389,7 +389,7 @@ function planContext(options) {
     // entidade-nucleo. Pedir `--entities C-020` nao acrescenta arquivo nenhum; o enunciado ja
     // esta congelado ali. Antes disto, a ausencia bloqueava a montagem inteira e nenhuma tarefa
     // que tocasse claim fora do manifesto podia ser montada — medido em T-032, decidido em
-    // OP-025 a favor do §1 do papel `montador-contexto`.
+    // OP-025 a favor do §0.1 do papel `agente-cientifico`.
     //
     // Fica registrado em `exclusions`, e nao em silencio: o executor precisa saber que aquela
     // entidade veio pelo nucleo e nao por arquivo proprio, senao le a ausencia de linha na
@@ -406,7 +406,7 @@ function planContext(options) {
     if (!sourcePath) { unresolved.push({ referencia: entity, motivo: "entidade sem caminho autoritativo" }); continue; }
     queue.push({ entity, path: sourcePath, purpose: "fonte cientifica autoritativa" });
   }
-  // Cruzamento antes de montar a lista: o montador precisa ver o que ja mediu estas entidades
+  // Cruzamento antes de montar a lista: quem monta precisa ver o que ja mediu estas entidades
   // enquanto ainda pode decidir o que incluir.
   const cruzamento = cruzarRegistro(projectRoot, options.entities || []);
 
@@ -497,18 +497,18 @@ function mountContext(options) {
   if (totalBytes > maxBytes) throw bundleError("CONTEXT_TOO_LARGE", `Contexto exige ${totalBytes} bytes, acima de ${maxBytes}; nenhum conteudo foi truncado.`);
   const bundleId = `bundle:${crypto.randomUUID()}`, assembledAt = new Date().toISOString();
   const contextBody = sources.resolved.map((item) => `## ${item.path}\n\n${item.text.trimEnd()}`).join("\n\n");
-  const contextMd = mdFront({ id: `${bundleId}:contexto`, tipo_documento: "operacao.manifesto_contexto", estado_documental: "final", autoria: "Guilherme Farias Lima", gerado_por: "montador-contexto", bundle_id: bundleId }, `Contexto — ${taskMeta.tarefa_id}`, contextBody || "Nenhuma fonte resolvida foi incorporada.");
+  const contextMd = mdFront({ id: `${bundleId}:contexto`, tipo_documento: "operacao.manifesto_contexto", estado_documental: "final", autoria: "Guilherme Farias Lima", gerado_por: spec.meta.papel, bundle_id: bundleId }, `Contexto — ${taskMeta.tarefa_id}`, contextBody || "Nenhuma fonte resolvida foi incorporada.");
   const proofBody = [
     "## Fontes incorporadas", "", tableMd(["entidade", "path", "origin", "sha256", "bytes"], sources.resolved.map((item) => ({ entidade: item.entity, path: item.path, origin: item.origin, sha256: item.sha256, bytes: item.bytes }))), "",
     "## Exclusoes", "", tableMd(["caminho", "motivo"], sources.exclusions), "",
     "## Referencias nao resolvidas", "", tableMd(["referencia", "motivo"], sources.unresolved), "",
     `Total de bytes de origem: ${totalBytes}. Limite: ${maxBytes}.`,
   ].join("\n");
-  const proofMd = mdFront({ id: `${bundleId}:prova-contexto`, tipo_documento: "avaliacao.auditoria", estado_documental: "final", autoria: "Guilherme Farias Lima", gerado_por: "montador-contexto", bundle_id: bundleId, tarefa_sha256: task.sha256, manifesto_propriedade_sha256: ownershipSource.sha256, contexto_sha256: sha256(contextMd) }, "Prova de contexto", proofBody);
-  const roleMd = mdFront({ id: `${bundleId}:papel`, tipo_documento: "governanca.papel", estado_documental: "final", autoria: "Guilherme Farias Lima", gerado_por: "montador-contexto", bundle_id: bundleId, papel: spec.meta.papel }, "Papel", `Papel autorizado: **${spec.meta.papel}**.`);
-  const instructionsMd = mdFront({ id: `${bundleId}:instrucoes`, tipo_documento: "operacao.briefing", estado_documental: "final", autoria: "Guilherme Farias Lima", gerado_por: "montador-contexto", bundle_id: bundleId }, "Instrucoes", `${spec.instructions}\n\n${REGRA_AFIRMACAO}\n\n${REGRA_CRITERIO_MORTE}`);
-  const manifestMd = mdFront({ id: bundleId, tipo_documento: "operacao.manifesto_contexto", estado_documental: "final", autoria: "Guilherme Farias Lima", gerado_por: "montador-contexto", bundle_id: bundleId, assembled_at: assembledAt, tarefa_id: taskMeta.tarefa_id, papel: spec.meta.papel, limite_bytes: maxBytes }, "Manifesto do bundle", `## Componentes\n\n- tarefa.md\n- papel.md\n- instrucoes.md\n- contexto.md\n- prova-contexto.md\n- manifesto.md\n- arquivos/\n- outbox/\n\n## Outbox permitida\n\n${marcar(spec.outbox, spec.outboxOpcional || [])}`);
-  const outboxManifest = mdFront({ id: `${bundleId}:outbox`, tipo_documento: "operacao.manifesto_contexto", estado_documental: "ativo", autoria: "Guilherme Farias Lima", gerado_por: "montador-contexto", bundle_id: bundleId }, "Outbox permitida", marcar(spec.outbox, spec.outboxOpcional || []));
+  const proofMd = mdFront({ id: `${bundleId}:prova-contexto`, tipo_documento: "avaliacao.auditoria", estado_documental: "final", autoria: "Guilherme Farias Lima", gerado_por: spec.meta.papel, bundle_id: bundleId, tarefa_sha256: task.sha256, manifesto_propriedade_sha256: ownershipSource.sha256, contexto_sha256: sha256(contextMd) }, "Prova de contexto", proofBody);
+  const roleMd = mdFront({ id: `${bundleId}:papel`, tipo_documento: "governanca.papel", estado_documental: "final", autoria: "Guilherme Farias Lima", gerado_por: spec.meta.papel, bundle_id: bundleId, papel: spec.meta.papel }, "Papel", `Papel autorizado: **${spec.meta.papel}**.`);
+  const instructionsMd = mdFront({ id: `${bundleId}:instrucoes`, tipo_documento: "operacao.briefing", estado_documental: "final", autoria: "Guilherme Farias Lima", gerado_por: spec.meta.papel, bundle_id: bundleId }, "Instrucoes", `${spec.instructions}\n\n${REGRA_AFIRMACAO}\n\n${REGRA_CRITERIO_MORTE}`);
+  const manifestMd = mdFront({ id: bundleId, tipo_documento: "operacao.manifesto_contexto", estado_documental: "final", autoria: "Guilherme Farias Lima", gerado_por: spec.meta.papel, bundle_id: bundleId, assembled_at: assembledAt, tarefa_id: taskMeta.tarefa_id, papel: spec.meta.papel, limite_bytes: maxBytes }, "Manifesto do bundle", `## Componentes\n\n- tarefa.md\n- papel.md\n- instrucoes.md\n- contexto.md\n- prova-contexto.md\n- manifesto.md\n- arquivos/\n- outbox/\n\n## Outbox permitida\n\n${marcar(spec.outbox, spec.outboxOpcional || [])}`);
+  const outboxManifest = mdFront({ id: `${bundleId}:outbox`, tipo_documento: "operacao.manifesto_contexto", estado_documental: "ativo", autoria: "Guilherme Farias Lima", gerado_por: spec.meta.papel, bundle_id: bundleId }, "Outbox permitida", marcar(spec.outbox, spec.outboxOpcional || []));
   const temporary = `${output}.tmp-${crypto.randomUUID()}`; fs.mkdirSync(temporary);
   try {
     write(path.join(temporary, "tarefa.md"), task.content); write(path.join(temporary, "papel.md"), roleMd); write(path.join(temporary, "instrucoes.md"), instructionsMd); write(path.join(temporary, "contexto.md"), contextMd); write(path.join(temporary, "prova-contexto.md"), proofMd); write(path.join(temporary, "manifesto.md"), manifestMd);

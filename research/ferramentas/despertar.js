@@ -45,7 +45,7 @@ const PAPEIS = path.join("research", "governanca", "papeis");
 //    documento do papel tambem citam. Medido: `OP-039` e `OP-042` descrevem defeitos de
 //    `preparar-linhagem.js`, que a `tarefa.md` de T-022 manda usar, e as duas casam.
 //
-// O sinal 2 NAO pega `OP-027` para o montador de T-033: aquela `tarefa.md` nao nomeia
+// O sinal 2 NAO pegava `OP-027` para a montagem de T-033: aquela `tarefa.md` nao nomeia
 // ferramenta nem artefato que `OP-027` nomeie, e nao ha o que intersectar. Esse caso
 // depende do sinal 1, declarado. A rota nao adivinha o que ninguem escreveu.
 const RX_FERRAMENTA = /([a-z0-9-]+\.js)/g;
@@ -172,25 +172,34 @@ const PRIORIDADE = [
     proximo: "reivindicada",
     porque: "contexto montado e investimento feito; executar antes de montar outro",
   },
+  // As tres faixas de montagem despacham `t.papel`, e nao um papel proprio: desde
+  // 2026-08-25 montar o bundle e o passo 0 do papel que executa, e o papel
+  // `montador-contexto` foi aposentado. Uma so rodada leva a tarefa de `criada` a executada,
+  // em vez de duas ordens para dois atores — e eram 12 tarefas paradas em
+  // `contexto_pendente` esperando o handoff quando a medicao foi feita.
   {
     estado: "montando_contexto",
-    papel: () => "montador-contexto",
+    papel: (t) => t.papel,
     proximo: null,
     porque: "montagem interrompida no meio; retomar antes de iniciar outra",
   },
   {
     estado: "criada",
-    papel: () => "montador-contexto",
+    papel: (t) => t.papel,
     proximo: "contexto_pendente",
-    porque: "tarefa nova, sem contexto",
+    porque: "tarefa nova, sem contexto: monte o proprio bundle antes de executar",
   },
   {
     estado: "contexto_pendente",
-    papel: () => "montador-contexto",
+    papel: (t) => t.papel,
     proximo: "montando_contexto",
-    porque: "contexto pendente de montagem",
+    porque: "contexto pendente de montagem: monte o proprio bundle antes de executar",
   },
 ];
+
+// Montar virou passo 0 de executar, entao as faixas de montagem herdam as exclusoes da
+// execucao: sao servidas com as mesmas checagens de julgamento que `contexto_pronto`.
+const FAIXAS_DE_EXECUCAO = new Set(["criada", "contexto_pendente", "montando_contexto", "contexto_pronto", "devolvida", "reivindicada", "executando"]);
 
 // Falha absorvida = o `lab.md` nomeia a tarefa em "Tecnicas descartadas". Enquanto nao
 // nomear, a falha nao virou memoria do lab.
@@ -354,8 +363,8 @@ function selecionar(root, ator, options = {}) {
         continue;
       }
       // OP-222: `montando_contexto` nao usa claim lease, mas a entrada na faixa ja grava o
-      // ator. Um segundo montador nao pode receber a mesma pasta; o ator original continua
-      // elegivel para retomar depois de uma interrupcao.
+      // ator. Um segundo ator nao pode receber a mesma pasta em montagem; o ator original
+      // continua elegivel para retomar depois de uma interrupcao.
       if (faixa.estado === "montando_contexto" && tarefa.ator_montagem_em_curso && tarefa.ator_montagem_em_curso !== ator) {
         recusadas.push({ id: tarefa.id, motivo: `montagem em curso por ${tarefa.ator_montagem_em_curso}; ${ator} nao pode montar concorrentemente a mesma tarefa` });
         continue;
@@ -367,21 +376,11 @@ function selecionar(root, ator, options = {}) {
         registrarRecusa(dirTarefa, ator, tarefa.status);
         continue;
       }
-      // Mesma economia para a montagem: quem montou o bundle nao executa dentro dele. Sem
-      // esta linha o ator receberia a ordem e a transicao para `reivindicada` estouraria
-      // depois, gastando a rodada.
-      if (faixa.estado === "contexto_pronto" && tarefa.ator_montagem && tarefa.ator_montagem === ator) {
-        recusadas.push({ id: tarefa.id, motivo: `${ator} montou o contexto desta tarefa e nao pode executa-la; aguarda ator distinto` });
-        registrarRecusa(dirTarefa, ator, tarefa.status);
-        continue;
-      }
-      if ((faixa.estado === "contexto_pendente" || faixa.estado === "montando_contexto") && envolve(tarefa.ator_entrega, ator)) {
-        recusadas.push({ id: tarefa.id, motivo: `${ator} ja executou esta tarefa e nao pode remontar o contexto do proprio conserto; colisao em ator_entrega; aguarda montador distinto` });
-        registrarRecusa(dirTarefa, ator, tarefa.status);
-        continue;
-      }
-      const faixasDeExecucao = faixa.estado === "contexto_pronto" || faixa.estado === "devolvida" || faixa.estado === "reivindicada" || faixa.estado === "executando";
-      if (faixasDeExecucao) {
+      // A montagem entrou nesta lista quando deixou de ser papel: quem esta barrado de
+      // executar tambem esta barrado de escolher as fontes com que a execucao sera feita.
+      // A colisao com `ator_montagem` saiu junto — montar e executar sao agora o mesmo ator
+      // por desenho, e barrar isso deixaria toda tarefa sem quem a movesse.
+      if (FAIXAS_DE_EXECUCAO.has(faixa.estado)) {
         const colisoes = [
           ["ator_revisao", tarefa.ator_revisao],
           ["ator_merito", tarefa.ator_merito],
@@ -389,12 +388,6 @@ function selecionar(root, ator, options = {}) {
         ].filter(([, valor]) => envolve(valor, ator)).map(([campo]) => campo);
         if (colisoes.length) {
           recusadas.push({ id: tarefa.id, motivo: `${ator} julgou esta tarefa e nao pode executar o proprio veredito; colisao em ${colisoes.join(", ")}; aguarda executor ou outro ator` });
-          registrarRecusa(dirTarefa, ator, tarefa.status);
-          continue;
-        }
-        const retomadaDireta = tarefa.origem_reivindicacao === "devolvida";
-        if ((faixa.estado === "reivindicada" || faixa.estado === "executando") && !retomadaDireta && tarefa.ator_montagem && tarefa.ator_montagem === ator) {
-          recusadas.push({ id: tarefa.id, motivo: `${ator} montou o contexto desta tarefa e nao pode executar dentro dele; colisao em ator_montagem; aguarda ator distinto` });
           registrarRecusa(dirTarefa, ator, tarefa.status);
           continue;
         }

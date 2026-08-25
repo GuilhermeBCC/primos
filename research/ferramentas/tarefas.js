@@ -57,7 +57,7 @@ NEXT.em_revisao.add("cancelada");
 //
 // Existe por causa de uma livelock real. T-001 ficou em `montando_contexto`, cujo proximo
 // estado e "retomar montagem", e o corpus media 1,34 MB contra um limite de 1 MB — a tarefa
-// era impossivel como escrita. O montador acertou ao recusar e ao parar na borda da propria
+// era impossivel como escrita. Quem montava acertou ao recusar e ao parar na borda da propria
 // autoridade (decompor e do diretor). Mas o despertar continuou entregando a MESMA tarefa a
 // cada ator que acordava, e como `montando_contexto` tem prioridade alta, o diretor nunca
 // era chamado. Tres agentes gastaram tres rodadas no mesmo muro.
@@ -385,7 +385,7 @@ function listTasks(root, options = {}) {
       eventos: tarefa.events.length,
       ator_montagem: atorDe(tarefa.events, "contexto_pronto"),
       // OP-222: enquanto a montagem ainda nao chegou a `contexto_pronto`, o evento de
-      // entrada e a unica identidade disponivel. Projeta-la impede que dois montadores
+      // entrada e a unica identidade disponivel. Projeta-la impede que dois atores
       // recebam a mesma pasta e disputem um bundle que, por contrato, precisa nascer vazio.
       ator_montagem_em_curso: tarefa.state.status === "montando_contexto"
         ? atorDe(tarefa.events, "montando_contexto")
@@ -485,48 +485,49 @@ function ultimaTransicaoPara(eventos, estadoDestino) {
   return null;
 }
 
-// `contexto_pronto` e `reivindicada` entraram depois: sem eles a identidade de QUEM MONTOU o
-// bundle nao era gravada em lugar nenhum, e a regra de PAPEIS.md — "um mesmo agente nunca
-// ocupa dois papeis na mesma tarefa" — era inexequivel para montador x executor. Um ator
-// podia selecionar o proprio contexto e depois executar dentro dele, que e escolher a prova
-// antes de fazer o teste.
+// `contexto_pronto` e `reivindicada` gravam QUEM MONTOU o bundle. Desde a aposentadoria do
+// papel `montador-contexto` (2026-08-25) montar deixou de ser papel e virou o passo 0 do
+// papel que executa, entao esse ator e, na rota normal, o proprio executor. O registro
+// continua: proveniencia nao depende de haver exclusao para defender.
 const EXIGEM_ATOR = new Set(["contexto_pronto", "reivindicada", "executando", "resultado_entregue", "em_revisao", "em_conformidade", "devolvida", "concluida", "falhou"]);
 
-// Tres atores distintos, e cada exclusao tem uma razao propria:
+// Tres exclusoes, e cada uma tem uma razao propria:
 //
 //   critico     != executor    ninguem julga o merito do que produziu;
 //   integrador  != executor    ninguem atesta o rito do que produziu;
-//   executor    != montador    quem escolhe as fontes nao executa dentro delas;
 //   integrador  != critico     merito e rito sao eixos independentes e nao saem do mesmo
 //                              ator: dois pareceres do mesmo ator sao um parecer escrito
 //                              duas vezes. Condicoes 3 e 4 de AGENTS.md secao 2.5.
 //
-// O que estas tres exclusoes NAO dao: um segundo ataque ao merito. O integrador confere
-// rito, e o papel dele proibe julgar merito. A condicao 3 e um refutador so — decisao
-// registrada em research/governanca/DEC-005-quorum-e-um-refutador-mais-um-auditor.md.
+// `executor != montador` foi APOSENTADA junto com o papel, e o que entrou no lugar e a
+// regra inversa: **a montagem herda as exclusoes da execucao**. Quem nao pode executar a
+// tarefa tambem nao pode montar o bundle dela. Sem esta linha um julgador escolheria as
+// fontes do conserto do proprio veredito e so seria barrado um estado depois, com o bundle
+// ja congelado — o mesmo vicio de antes, mudado de porta.
+//
+// O que estas exclusoes NAO dao: um segundo ataque ao merito. O integrador confere rito, e
+// o papel dele proibe julgar merito. A condicao 3 e um refutador so — decisao registrada em
+// research/governanca/DEC-005-quorum-e-um-refutador-mais-um-auditor.md.
 function exigirSeparacao(eventos, status, ator, previous) {
   if (!EXIGEM_ATOR.has(status)) return;
   if (!String(ator || "").trim()) {
-    throw taskError("ATOR_OBRIGATORIO", `Transicao para ${status} exige --ator: sem identidade nao ha como conferir a separacao entre montador, executor, critico e integrador.`);
+    throw taskError("ATOR_OBRIGATORIO", `Transicao para ${status} exige --ator: sem identidade nao ha como conferir a separacao entre executor, critico e integrador.`);
   }
-  // Montagem nao tem quem excluir: quando ela fecha, nenhum dos papeis seguintes agiu ainda.
-  // O ator e exigido para ser GRAVADO, e a exclusao acontece um estado depois.
-  if (status === "contexto_pronto") {
-    // OP-220/OP-406: TODAS as entregas, nao so a ultima. Singular, o executor da
-    // rodada 1 remontava o contexto da rodada 2 contra a propria entrega.
-    const executoresAnteriores = atoresDe(eventos, "resultado_entregue", "executando");
-    if (executoresAnteriores.includes(ator)) {
-      throw taskError("SEPARACAO_VIOLADA", `${ator} ja executou esta tarefa e nao pode remontar o contexto contra o qual o proprio conserto sera feito. Executor e montador permanecem distintos em todas as voltas.`);
-    }
-    return;
-  }
-  const montador = atorDe(eventos, "contexto_pronto");
   // OP-220: TODAS as voltas, nao so a corrente. A separacao de AGENTS.md 2.5 e de
   // PAPEIS.md e por TAREFA -- a volta 2 e conserto da volta 1, nao obra nova.
   const devolvedores = atoresDe(eventos, "devolvida");
   const criticoAbriu = atoresDe(eventos, "em_revisao");
   const criticoFechou = atoresDe(eventos, "em_conformidade", "em_revisao");
   const julgadoresDaEntrega = [...devolvedores, ...criticoAbriu, ...criticoFechou];
+  // Montar e o passo 0 de executar: quem esta barrado de executar ja e barrado aqui, antes
+  // de gastar a montagem. O executor de voltas anteriores NAO e barrado — remontar o
+  // contexto do proprio conserto passou a ser exatamente o trabalho dele.
+  if (status === "contexto_pronto") {
+    if (julgadoresDaEntrega.includes(ator)) {
+      throw taskError("SEPARACAO_VIOLADA", `${ator} julgou esta tarefa (abriu ou fechou o merito, ou devolveu pelo rito) e nao pode montar o contexto do conserto: montar e o passo 0 de executar, e quem julga nao executa dentro do proprio veredito (research/governanca/PAPEIS.md, segregacao minima).`);
+    }
+    return;
+  }
   // Excecao de separacao da devolucao (T-070), medida antes de ser escrita: com `devolvida`
   // instalada e sem esta excecao, o roundtrip barrou o EXECUTOR ORIGINAL em
   // `devolvida -> reivindicada` com SEPARACAO_VIOLADA e a mensagem "entregou esta tarefa e
@@ -540,20 +541,12 @@ function exigirSeparacao(eventos, status, ator, previous) {
   // Executar dentro do proprio veredito e o vicio original — o integrador consertaria o
   // defeito que ele mesmo nomeou, e ninguem conferiria o conserto.
   if (status === "reivindicada") {
-    if (previous === "contexto_pronto" && montador && montador === ator) {
-      throw taskError("SEPARACAO_VIOLADA", `${ator} montou o contexto desta tarefa e nao pode executa-la. Quem escolhe as fontes nao executa dentro delas: seria escolher a prova antes de fazer o teste (research/governanca/PAPEIS.md, segregacao minima).`);
-    }
     if (julgadoresDaEntrega.includes(ator)) {
       throw taskError("SEPARACAO_VIOLADA", `${ator} julgou esta tarefa (abriu ou fechou o merito, ou devolveu pelo rito) e nao pode reivindicar o conserto. Quem julga nao executa dentro do proprio veredito (research/governanca/PAPEIS.md, segregacao minima).`);
     }
     return;
   }
   if (status === "executando") {
-    const reivindicacao = ultimaTransicaoPara(eventos, "reivindicada");
-    const retomadaDireta = reivindicacao?.payload?.estado_anterior === "devolvida";
-    if (!retomadaDireta && montador && montador === ator) {
-      throw taskError("SEPARACAO_VIOLADA", `${ator} montou o contexto desta tarefa e nao pode executa-la; a excecao vale somente para o executor original que retoma diretamente uma devolucao.`);
-    }
     if (julgadoresDaEntrega.includes(ator)) {
       throw taskError("SEPARACAO_VIOLADA", `${ator} julgou esta tarefa (abriu ou fechou o merito, ou devolveu pelo rito) e nao pode executa-la. A separacao vale tambem depois que outro ator deu o degrau de reivindicacao.`);
     }

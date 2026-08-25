@@ -1,13 +1,26 @@
 ---
 id: research.papel.montador-contexto.v1
 tipo_documento: governanca.papel
-estado_documental: ativo
+estado_documental: arquivado
 autoria: Guilherme Farias Lima
 criado_em: 2026-08-04
-atualizado_em: 2026-08-10
+atualizado_em: 2026-08-25
 ---
 
-# Papel: montador-contexto
+# Papel: montador-contexto — APOSENTADO em 2026-08-25
+
+> **Este papel nao existe mais.** A montagem de contexto virou a **etapa 0 do papel
+> `agente-cientifico`**: quem executa a tarefa monta o proprio bundle. O conteudo normativo
+> abaixo continua valendo palavra por palavra — mudou quem o executa, nao o que ele exige.
+>
+> Norma viva: [[research/governanca/papeis/agente-cientifico.md]] §0.
+> Motivo da aposentadoria: [[research/governanca/PAPEIS.md]] §8, "A exclusao aposentada".
+> Medicao que a motivou: 12 tarefas paradas em `contexto_pendente` esperando um segundo
+> ator, contra zero em `contexto_pronto`. O handoff era o gargalo.
+>
+> O arquivo fica aqui, e nao apagado, porque 30 tarefas terminais gravaram
+> `papel: montador-contexto` na propria `tarefa.md`, e registro historico datado nao se
+> reescreve (`AGENTS.md` §2.4).
 
 Único papel autorizado a percorrer o projeto completo. Seleciona, resolve e **congela** o
 contexto de uma tarefa, para que o executor não precise procurar nada. Não pesquisa, não

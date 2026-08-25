@@ -19,7 +19,7 @@ legado_evidencia_sha256: c7d69b332593d30f6ec45085eddf7fdab00c249bbdab933c7c7b60c
 legado_registry_sha256: c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26
 relacoes:
   retrata:
-    - '[[legacy/brain/REGISTRY.md]] C-034'
+    - '[[research/linhagens/src/SRC-BRAIN-REGISTRY.md]] C-034'
 ---
 
 # Retratação preparada — R-08

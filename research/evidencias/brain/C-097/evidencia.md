@@ -20,7 +20,7 @@ legado_evidencia_sha256: fb4e42560506bae5213887bfbbd22c856bd48fafb24c3463251c5b6
 legado_registry_sha256: c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26
 relacoes:
   cita:
-    - '[[legacy/brain/REGISTRY.md]]'
+    - '[[research/linhagens/src/SRC-BRAIN-REGISTRY.md]]'
 ---
 
 # Dossiê preparado — C-097
@@ -46,7 +46,7 @@ Equivalente em fase `preparada`: não é autoritativo e não altera o claim lega
 
 ## Proveniência e reprodução
 
-Fonte: [[legacy/brain/REGISTRY.md]]. SHA-256 do arquivo: `c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26`.
+Fonte: [[research/linhagens/src/SRC-BRAIN-REGISTRY.md]]. SHA-256 do arquivo: `c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26`.
 
 ## Divisão de 2026-08-21 — a barreira espectral saiu para C-112
 

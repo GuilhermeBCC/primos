@@ -132,8 +132,8 @@ function parseYamlSubset(content, source = "front matter") {
 // `research/ferramentas/`. A consequencia nao era cosmetica — `montar-contexto.js` resolve
 // fonte normativa comparando `metadata.id` com a entidade pedida, e com `null` a rota morria:
 // nenhuma ferramenta do fluxo podia ser congelada em bundle, e T-047, T-048 e T-057
-// bloquearam por isso (OP-141). O impasse era circular: a tarefa que consertaria o montador
-// precisava do montador para congelar o proprio codigo-fonte.
+// bloquearam por isso (OP-141). O impasse era circular: a tarefa que consertaria a montagem
+// precisava da montagem para congelar o proprio codigo-fonte.
 //
 // Aceita shebang antes do bloco, e para na primeira linha `//` que nao e `chave: valor`.
 //
@@ -145,7 +145,7 @@ function parseYamlSubset(content, source = "front matter") {
 // resolvida. T-052 bloqueou por isto (OP-197). Esta e a saida (a) da oportunidade — fechar o
 // bloco no parser, e nao editar os `.c`: editar moveria o `sha256` de dois artefatos
 // `evidencia.codigo` que `MED-C081` e `MED-C093` citam como produtores dos numeros, e o
-// montador nao tem autoridade para editar artefato cientifico (`montador-contexto.md` §6).
+// passo de montagem nao tem autoridade para editar artefato cientifico (`agente-cientifico.md` §0.6).
 const RX_RESEARCH_META = /^(?:#![^\n]*\r?\n)?\/\/ research-meta\r?\n((?:\/\/[ \t]*[A-Za-z_][\w.-]*[ \t]*:[^\n]*\r?\n)*)/;
 
 function parseResearchMeta(normalized, source) {

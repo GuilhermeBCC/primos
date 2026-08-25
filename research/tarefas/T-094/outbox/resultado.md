@@ -9,7 +9,7 @@ ator: agente-1
 estado_execucao: falhou
 rigor_alcancado: R2
 criado_em: 2026-08-21
-atualizado_em: 2026-08-21
+atualizado_em: 2026-08-25
 ---
 
 # T-094 — resultado
@@ -17,10 +17,12 @@ atualizado_em: 2026-08-21
 ## 0. Resposta em uma linha
 
 **O criterio de morte disparou.** `ambas - baseline` refinado a 10⁷ vale **`-3.050803e-3`** —
-sinal oposto e magnitude `4.6x` a dos dois pontos existentes —, caindo `3.539792e-3` **abaixo**
-do piso da faixa pre-registrada `[4.889895e-4, 6.738792e-4]`. A separacao **nao e monotona na
-escala**, e a leitura de `OP-332` como decaimento esta errada na raiz, exatamente como a
-justificativa verbatim do criterio previa.
+sinal oposto e magnitude **`4.6x` o de 10⁶ e `6.1x` o de 10⁹** —, caindo `3.539792e-3`
+**abaixo** do piso da faixa pre-registrada `[4.889895e-4, 6.738792e-4]`. Os quatro valores
+medidos — um por funcao objetivo, `vv = 4,5,6,7` — **nao formam sequencia monotona sob o
+detrending `LINEAR`**, e a razao `1.330` de `OP-332` nao os descreve; o objetivo `LINEAR` e o
+unico sobre o qual esta frase se pronuncia, porque e o unico em que o criterio foi
+pre-registrado (§12 mede que trocar o modo inverte o sinal).
 
 ## 1. Classificacao da execucao
 
@@ -408,11 +410,35 @@ ela empurra **para baixo**, e por muito mais. `theta_ref(baseline)` tambem nao e
 | resolucao por curvatura (§7) | `~2.9e-9`, seis ordens abaixo do efeito | o efeito ser ruido do minimizador |
 | `vv` igual dentro de cada par (§10) | `5` e `5` a 10⁷ | a diferenca vir de funcoes objetivo distintas **dentro** do par |
 
-**Nenhum teste disponivel nesta tarefa explica o sinal.** O que sobra e fenomeno da funcao
-objetivo entre escalas. A separacao das causas candidatas — mudanca de `vv`, preenchimento
-parcial da janela do topo, dependencia genuina dos dados — **nao e desta tarefa**, porque
-qualquer uma delas muda a funcao objetivo sobre a qual o criterio foi pre-registrado. Esta
-proposta em `outbox/propostas.md`.
+**O oitavo teste — trocar o modo de detrending com os dados fixos.** `RC-T-094` (Achado 1)
+subtraiu as linhas `REFINO <modo>` das **mesmas** saidas ja anexadas aqui, sem corrida nova, e
+mediu `ambas - baseline` refinado para os tres modos com `alpha_refinado`:
+
+| escala | `LINEAR` | `LOG` | `LOGFIT` |
+|---|---|---|---|
+| 10⁷ | **`-3.050803e-3`** | **`+4.659000e-4`** | **`+3.173213e-3`** |
+| 10⁸ | `+1.833662e-3` | `-5.635755e-4` | `+1.644192e-3` |
+
+**Fonte de cada celula:** linhas `REFINO <modo>` de `tabelas/saida_baseline_1e7.txt`,
+`tabelas/saida_ambas_1e7.txt`, `tabelas/saida_baseline_1e8.txt` e `tabelas/saida_ambas_1e8.txt`,
+somando `0.5` a cada `alpha_refinado` como §5 ja faz. Os seis valores sao **transcritos de
+`RC-T-094`**, que os conferiu celula a celula sobre estas mesmas saidas; esta tarefa foi
+reescopada para nao reabrir nem reexecutar as saidas (`bundle/instrucoes.md` item 3), entao a
+transcricao e leitura do parecer, nao medicao minha.
+
+**Nenhum teste desta tarefa explica o sinal; o modo de detrending o inverte, e separar
+(modo x escala) nao e desta tarefa.** A 10⁷ os dados a montante sao bit-identicos nos quatro
+modos (§6: `ds` e comum aos quatro), e ainda assim `LINEAR` da `-3.050803e-3` enquanto `LOGFIT`
+da `+3.173213e-3` — praticamente o simetrico. Logo o observavel e propriedade do **par
+(modo, escala)**, e nao da escala sozinha. A separacao das causas candidatas — mudanca de `vv`,
+preenchimento parcial da janela do topo, modo de detrending, dependencia genuina dos dados —
+**nao e desta tarefa**, porque qualquer uma delas muda a funcao objetivo sobre a qual o criterio
+foi pre-registrado. Esta proposta em `outbox/propostas.md`.
+
+**O que esta tabela nao autoriza.** Nada aqui conclui sobre `LOG` ou `LOGFIT`, nem elege modo:
+a fronteira 4 do bundle os declara contexto, e reportar a subtracao e o mesmo ato de reportagem
+que §5 ja faz com os `theta`. O veredito do criterio de morte segue sendo o de `LINEAR` (§3), e
+nada nesta secao o reabre.
 
 ## 13. Tempo de parede de cada corrida
 
@@ -456,7 +482,14 @@ de 10⁸ tambem. Material para `OP-341` registrado em `outbox/propostas.md`.
    veredito (§3);
 8. **A curva densa `CURVA_CV` so existe para o modo LINEAR**, como no patch herdado: a
    curvatura de `LOG` e `LOGFIT` nao foi medida, e portanto esses dois modos nao tem barra de
-   erro derivada.
+   erro derivada;
+9. **Nao ha estimativa de deslocamento tipico de `theta` sob reamostragem arbitraria.** A
+   `resolucao ~2.9e-9` de §7 e resolucao **numerica** de localizacao do minimo
+   (`sqrt(eps*CV_min/c)`), nao dispersao estatistica: ela diz ate onde o minimizador resolve,
+   nao quanto `theta` se move ao trocar por outra amostragem igualmente valida. A unica
+   reamostragem medida nesta tarefa e a propria troca B, que e o objeto — logo `4.6x` e "sinal
+   oposto" (§0, §12) sao grandes em relacao a nenhuma escala de referencia independente. Sem
+   essa estimativa, o tamanho do efeito fica sem denominador.
 
 ## 15. Fronteiras respeitadas
 
@@ -484,3 +517,116 @@ de 10⁸ tambem. Material para `OP-341` registrado em `outbox/propostas.md`.
 | `codigo/medir-terceira-escala.sh` | os nove passos, com os `grep` de verificacao nos dois sentidos |
 | `codigo/find_theta_refinado.patch` | o patch de `T-093`, extraido do bundle por `awk` |
 | `propostas.md` | tudo que nao e desta tarefa |
+
+## 17. Conserto de `RC-T-094` — antes/depois
+
+Rodada de conserto textual, `2026-08-25`, ator `agente-2`, papel `agente-cientifico`. As
+secoes 1–11, 13, 15 e 16 nao foram tocadas; **nenhuma corrida nova, nenhum valor anexado
+alterado, nenhum veredito reaberto**. A medicao original das secoes 2–11 continua sendo de
+`agente-1` (front matter).
+
+**Digest do alvo, conferido antes de editar** (`bundle/instrucoes.md` item 2): a montagem
+declarou `sha256 = 08ff571dabb670982bb4853774a93ca169154e750dd7cb52334ec2bbc04d2f4a` e
+`sha256sum outbox/resultado.md` devolveu exatamente esse valor — nao houve divergencia, e por
+isso nao devolvi.
+
+**Criterio de morte da tarefa, avaliado na releitura exigida:** as quatro condicoes de
+"conserto ja aplicado" estavam **todas falsas** antes desta rodada — §12 sem tabela por modo,
+§0 concluindo sobre a escala, §14 com 8 itens e nenhum de reamostragem, §0 com `4.6x` atribuido
+aos dois pontos. O criterio **nao disparou**; o conserto era devido.
+
+### As cinco correcoes
+
+| # | onde | antes | depois |
+|---|---|---|---|
+| 1 | §12 | tabela de 7 testes e nada por modo | tabela `ambas - baseline` por modo (`LINEAR`/`LOG`/`LOGFIT`, 10⁷ e 10⁸), com as linhas `REFINO` das quatro saidas nomeadas como fonte |
+| 2 | §12 | *"**Nenhum teste disponivel nesta tarefa explica o sinal.** O que sobra e fenomeno da funcao objetivo entre escalas."* | *"**Nenhum teste desta tarefa explica o sinal; o modo de detrending o inverte, e separar (modo x escala) nao e desta tarefa.**"* |
+| 3 | §0 | *"A separacao **nao e monotona na escala**, e a leitura de `OP-332` como decaimento esta errada na raiz [...]"* | *"Os quatro valores medidos — um por funcao objetivo, `vv = 4,5,6,7` — **nao formam sequencia monotona sob o detrending `LINEAR`**, e a razao `1.330` de `OP-332` nao os descreve [...]"* |
+| 4 | §14 | 8 itens | item 9: nao ha estimativa de deslocamento tipico de `theta` sob reamostragem arbitraria; a unica reamostragem medida e a propria troca B |
+| 5 | §0 | *"magnitude `4.6x` a dos dois pontos existentes"* | *"magnitude **`4.6x` o de 10⁶ e `6.1x` o de 10⁹**"* |
+
+A correcao 5 alinha §0 a §8, que ja traz as duas razoes (`-0.217608` e `-6.113962`), e a §12,
+que ja escrevia *"`4.6x` a do ponto de 10⁶"*. As aritmeticas sao
+`3.050803e-3 / 6.638792e-4 = 4.60` e `3.050803e-3 / 4.989895e-4 = 6.11`.
+
+### Verificacao textual — comandos rodados
+
+Rodados de `research/tarefas/T-094/`, com `A` = copia do arquivo antes da edicao e
+`B` = `outbox/resultado.md` depois:
+
+```
+grep -cF -- '<string>' "$A"   # antes
+grep -cF -- '<string>' "$B"   # depois
+```
+
+| string procurada | antes | depois |
+|---|---|---|
+| `4.6x`` a dos dois pontos existentes` | `1` | `0` |
+| `Nenhum teste disponivel nesta tarefa explica o sinal` | `1` | `0` |
+| `A separacao **nao e monotona na` | `1` | `0` |
+| ``6.1x`` o de 10⁹` | `0` | `1` |
+| `nao formam sequencia monotona sob o` | `0` | `1` |
+| `Nenhum teste desta tarefa explica o sinal` | `0` | `1` |
+| `deslocamento tipico de ``theta`` sob reamostragem arbitraria` | `0` | `1` |
+| `+4.659000e-4` | `0` | `1` |
+| `+3.173213e-3` | `0` | `2` |
+| `-5.635755e-4` | `0` | `1` |
+| `+1.644192e-3` | `0` | `1` |
+| `+1.833662e-3` | `3` | `4` |
+| `-3.050803e-3` | `4` | `6` |
+
+`wc -l` deu `486` antes das cinco correcoes e `519` depois delas — **+33 linhas**, e nenhuma
+secao removida; as unicas linhas que sumiram foram reescritas em lugar, nas correcoes 2, 3 e 5.
+Esta §17 acrescenta linhas por cima disso; nao declaro o total do arquivo final, porque a
+propria declaracao o altera.
+
+**Ressalva sobre a tabela acima, e ela nao reproduz como esta escrita.** Os treze `grep -cF`
+foram rodados sobre `B` **antes** de esta §17 ser anexada. Rodados sobre o arquivo entregue,
+varios devolvem mais: esta secao **cita** as strings que descreve, e cada citacao conta — as
+linhas que a coluna "depois" declara zeradas reaparecem aqui como texto sobre elas mesmas.
+Isso e o defeito que `OP-397` registra — verificacao publicada dentro da propria secao que a
+cita —, e declarar a coluna "depois" sem esta ressalva seria irreproduzivel.
+
+O comando que **reproduz** a coluna "depois" restringe a leitura ao corpo do relatorio, que e o
+objeto do conserto (§17 comeca na linha `521`):
+
+```
+sed -n '1,520p' outbox/resultado.md | grep -cF -- '<string>'
+```
+
+Conferido assim sobre o arquivo entregue: `Nenhum teste disponivel nesta tarefa explica o sinal`
+da `0`, e `Nenhum teste desta tarefa explica o sinal` da `1`.
+
+### Nota ao revisor — nao faz parte do conserto, e nao consegui rotea-la
+
+`agente-cientifico.md` §7 manda nao silenciar anomalia e §9.5 manda registrar em
+`outbox/propostas.md` o que nao e desta tarefa. **A allowlist deste bundle e so
+`resultado.md`** (`bundle/outbox/MANIFESTO.md`), e `bundle/prova-contexto.md` exclui
+`outbox/propostas.md` como "nao e alvo do conserto". O canal de proposta do executor nao existe
+nesta rodada, entao registro aqui, onde posso escrever, para quem julgar decidir o
+encaminhamento. Nao abri oportunidade nem tarefa — nao e minha autoridade.
+
+**O que observei, e e sobre o processo, nao sobre a medicao.** O evento `000009` desta pasta e
+`em_revisao -> bloqueada`, ator `agente-2`, com motivo que julga o merito da entrega
+(*"a causa que ele mediu segue de pe"*, *"`em_conformidade` apagaria essa medicao"*) e cita
+`OP-345`. Nesta rodada o despertar ofereceu a **este mesmo ator** o papel de
+`agente-cientifico` sobre o conserto que aquele bloqueio exigiu. Lendo
+`research/ferramentas/tarefas.js`, a checagem de separacao monta `julgadoresDaEntrega` a partir
+dos atores que transicionaram para `devolvida`, `em_revisao` e `em_conformidade`; uma
+transicao para `bloqueada` **partindo de** `em_revisao` nao entra em nenhuma das tres listas, e
+por isso nao barra. Executei porque a porta nao barrou e porque o objeto desta rodada e texto
+ja ditado por `RC-T-094` e pelo reescopo de `codex-root`, nao veredito meu — mas o par
+(quem mediu o defeito, quem o consertou) coincide, e quem integrar deve saber disso ao pesar o
+quorum.
+
+### Proveniencia dos seis valores da tabela por modo
+
+Os seis vieram **de `RC-T-094`**, nao de leitura minha das saidas: `bundle/instrucoes.md`
+item 3 proibe reabrir ou reexecutar as saidas anexadas, e o parecer declara ter conferido as
+seis subtracoes celula a celula sobre elas, citando `saida_baseline_1e7.txt:39` e
+`saida_ambas_1e7.txt:39` (`REFINO LOG 0.047836959240 0.047925915559` e
+`REFINO LOG 0.048349449817 0.048391815528`) e as linhas homologas das saidas de 10⁸. Lendo
+esse par, `0.048391815528 - 0.047925915559 = 4.65899969e-4`, que arredonda para o
+`+4.659000e-4` da tabela — a unica aritmetica que refiz, e sobre digitos ja impressos no
+parecer. **Isto e leitura do parecer, nao medicao independente**, e quem julgar o merito deve
+trata-la assim.

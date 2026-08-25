@@ -15,8 +15,9 @@ decididas: 7
 > confirmado — propor e barato de proposito; admitir e de outro ator.
 
 Ordem importa: a tarefa 1 e pre-requisito da tarefa 2, e RES-T-048 secao 4.1 mede por que.
-Nao ha onde ler "o diretor do lab" hoje, entao exigir `--ator` distinto dele e exigir
-comparacao contra dado inexistente.
+Nao ha onde ler *corretamente* "o diretor do lab" hoje: `--ator` e gravado, mas na coluna
+`papel` (`labs.js:186`), que e o defeito que M4 mede. Exigir `--ator` distinto do diretor
+antes da tarefa 1 seria construir a separacao sobre essa coluna errada.
 
 Nota para quem for encaminhar as oportunidades: `propostas.md` nao tem campo `classe` e
 `oportunidades.js criar --tipo defeito` recusa sem `--classe` (OP-291). A classe medida por

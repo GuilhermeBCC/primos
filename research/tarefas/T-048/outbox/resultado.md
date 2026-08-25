@@ -35,14 +35,25 @@ descartável em `os.tmpdir()` — e não reconstrói contexto nem muda escopo. F
 como defeito de montagem em `propostas.md` (proposta 1). Nenhum outro arquivo do repositório
 foi lido para compor conclusão além dos medidos por comando nas seções 3 e 4.
 
-**A allowlist não pôde ser conferida pela ferramenta, e isso já é achado conhecido.** Rodar
-`validateOutboxWrite("research/tarefas/T-048", "resultado.md")` devolve
-`ENOENT: … open '…/T-048/outbox/MANIFESTO.md'` para os quatro nomes testados, inclusive um
-nome propositalmente proibido — o validador procura o manifesto em `outbox/` e ele está em
-`bundle/outbox/MANIFESTO.md`. É **OP-179**, já aberta e já roteada, e apareceu na lista de
-oportunidades desta ordem; não abro duplicata. Conferi então à mão: `ls -R outbox/` devolve
-exatamente `resultado.md`, `propostas.md` e `codigo/labs-separacao.test.js`, que são os três
-nomes que `bundle/outbox/MANIFESTO.md` declara. Nada além disso foi escrito.
+**A allowlist foi conferida pela ferramenta, e ela aceita.** Rodando
+`node research/ferramentas/montar-contexto.js validate-outbox --bundle research/tarefas/T-048/bundle --path <nome>`,
+os três nomes declarados passam — `resultado.md`, `propostas.md` e
+`codigo/labs-separacao.test.js` devolvem o caminho absoluto resolvido dentro de
+`T-048/outbox/`; `PROIBIDO.md` é negado com `[OUTBOX_DENIED]` e `../../../AGENTS.md` é
+barrado com `[INVALID_PATH]`. O validador distingue autorizado de proibido e de caminho
+inválido.
+
+**Retifico o que a primeira entrega afirmou aqui.** Ela dizia que a allowlist "não pôde ser
+conferida pela ferramenta" e atribuía o `ENOENT: … open '…/T-048/outbox/MANIFESTO.md'` a um
+defeito do validador. O `ENOENT` veio de eu passar a **pasta da tarefa** onde
+`montar-contexto.js:522` espera o **bundle**: era erro de chamada meu, não defeito medido da
+ferramenta. **OP-179** segue de pé como causa **remota** e não como causa medida — o bundle
+não diz ao executor qual caminho passar, e foi essa lacuna que produziu a chamada errada.
+Não abro duplicata: ela já está aberta e apareceu na lista de oportunidades desta ordem.
+
+Conferi também à mão, como segundo método: `ls -R outbox/` devolve exatamente
+`resultado.md`, `propostas.md` e `codigo/labs-separacao.test.js`, que são os três nomes que
+`bundle/outbox/MANIFESTO.md` declara. Nada além disso foi escrito.
 
 `npm run research:preflight` → `[RESEARCH] PASSOU: 3732 documentos, 3732 IDs`.
 
@@ -119,8 +130,18 @@ coluna `papel` diz `diretor` enquanto o `motivo` da mesma linha diz, em prosa li
 *"formulados pelo diretor (agente-1)"* — o ator existiu, agiu, e não entrou em campo nenhum.
 
 **Consequência.** `labs.js encerrar` não pode comparar `--ator` com "o diretor do lab"
-porque **o diretor do lab não é um dado do sistema**. O conserto que OP-056 estima como
-"Pequeno na ferramenta" pressupõe um campo que nenhum dos 18 labs tem.
+porque **não existe lugar *correto* para lê-lo**. A identidade passada em `--ator` não se
+perde: `labs.js:186` a grava, mas a grava na coluna `papel` (`papel: campos.ator || "diretor"`),
+que é a coluna errada — e essa troca de coluna é exatamente o defeito que M4 (§4.4) mede.
+Ler a separação dali seria construí-la sobre o defeito. As 51 entradas dos 18 labs reais
+estão vazias de identidade porque `--ator` nunca foi passado, **não** porque não haja onde
+gravar. O conserto que OP-056 estima como "Pequeno na ferramenta" pressupõe um campo
+*próprio* que nenhum dos 18 labs tem, e por isso a proposta 1 vem antes da 2.
+
+*(Esta é a redação corrigida. A primeira entrega afirmava "o diretor do lab não é um dado
+do sistema", ausência mais forte do que o que foi medido; RC-T-048 achado 2 reproduziu o
+contrário e a correção vale também para `outbox/propostas.md` e para `T-110`, que nasceu com
+a frase antiga colada nas instruções.)*
 
 ### 4.2 O critério de morte, rodado
 
@@ -254,10 +275,19 @@ mede nada".
 - **Estado de execução:** `passou`. O pré-registrado era rodar `labs.js encerrar` com o ator
   que dirigiu o lab e observar se a transição é aceita. Foi rodado; foi aceita.
   `passou` aqui significa **apenas** que a execução satisfez o critério pré-registrado.
+- **`passou` e "o critério dispara" (§2) não se contradizem, e a reconciliação é esta:** o
+  critério pré-registrado julga a **tarefa derivada** — hoje `T-111`, o conserto — e não
+  `T-048`. `T-048` foi criada **sem critério de morte próprio**: nenhum resultado que ela
+  pudesse medir a mataria, porque o que `tarefa.md` registra como critério é o teste de
+  aceitação de um conserto futuro. `passou` refere-se **só à execução da medição**, e não a
+  hipótese provada nem a claim confirmado.
 - **Rigor alcançado:** R3 no escopo do comportamento observável de `labs.js`
-  `f4a86e8e5cba9f04…` — determinístico, reproduzido em duas bancadas independentes (bateria
-  manual da seção 4 e a sonda `node:test` da seção 5), com controles que separam aceite de
-  recusa.
+  `f4a86e8e5cba9f04…` — determinístico, reproduzido em duas bancadas: **leitura do fonte
+  congelado (seção 3) e execução (seções 4 e 5)**, que são métodos independentes entre si. As
+  duas execuções — a bateria manual da seção 4 e a sonda `node:test` da seção 5 — **não**
+  são independentes: montam a mesma raiz descartável, copiam os mesmos módulos e invocam o
+  mesmo CLI, diferindo só no *fixture*; uma peculiaridade do parser de flags de `labs.js`
+  seria herdada pelas duas. Os controles que separam aceite de recusa continuam valendo.
 - Não promovo claim, não classifico entidade, e não escrevi fora da `outbox/`. Mérito é do
   `revisor-critico`; conformidade é do `revisor-integrador`.
 
@@ -266,10 +296,11 @@ mede nada".
 1. **Não consertei `labs.js`.** O papel `agente-cientifico` escreve só na `outbox/`, e a
    outbox autorizada é `resultado.md`, `propostas.md`, `codigo/labs-separacao.test.js`. O
    conserto é tarefa derivada — e é dela que o critério de morte fala.
-2. **Não afirmo que a separação seja implementável como OP-056 a descreve.** Afirmo o
-   contrário como medição (§4.1): não existe diretor registrado para comparar. Qualquer
-   conserto precisa **primeiro** decidir onde o diretor passa a ser gravado. Isso é decisão
-   de escopo, não é minha.
+2. **Não afirmo que a separação seja implementável como OP-056 a descreve.** Afirmo, como
+   medição (§4.1), que não existe **campo próprio** de diretor contra o qual comparar: a
+   identidade de `--ator` é gravada, mas na coluna `papel`, que M4 mede como defeito.
+   Qualquer conserto precisa **primeiro** decidir onde o diretor passa a ser gravado. Isso é
+   decisão de escopo, não é minha.
 3. **Não medi ambiente além de um.** Node v26.7.0, Windows 11, uma máquina, um digest de
    `labs.js`. O caminho não tem concorrência, aleatoriedade nem I/O de rede, então não
    reporto ⟨θ⟩ ± σ — não há realização a variar. Mas "determinístico nesta máquina" não é
@@ -284,3 +315,48 @@ mede nada".
    nem que não aconteceu.
 6. **M1, M2, M3 e M4 não são o objeto de T-048.** Foram medidos ao reproduzir o critério e
    estão aqui porque §7 do papel proíbe silenciá-los. Estão encaminhados em `propostas.md`.
+
+## 8. Anomalia da rodada de conserto formal, declarada e não roteada
+
+O motivo da devolução localiza `papel: campos.ator || "diretor"` em **`labs.js:203`**. No
+fonte **congelado** deste bundle a mesma linha está em **`labs.js:186`** — o digest
+`f4a86e8e5cba9f04…`, conferido de novo agora. Os dois números medem o mesmo fato e nenhuma
+conclusão desta entrega muda; o que diverge é o **arquivo lido**. `diff` entre o `labs.js`
+congelado e o `labs.js` do repositório devolve **58 linhas alteradas** — entre elas
+`createHistory` no `criar` e o `try/rollback` no `atualizar`, que são os consertos de M3 e
+M1 medidos por esta própria tarefa.
+
+**Por que é estranho:** o executor está preso ao fonte congelado (§10 do papel), e a ordem
+de verificação do `revisor-integrador` foi rodada contra o fonte vivo. As duas leituras usam
+sistemas de coordenadas diferentes, e nada no bundle nem no evento reconcilia os dois. Aqui
+o desacordo foi inofensivo — o fato é o mesmo. Não é garantido que seja sempre.
+
+**Teste que distingue:** conferir se o `sha256` citado em `prova-contexto.md` ainda casa com
+o arquivo vivo no momento da verificação; se não casar, toda citação `arquivo:linha` do
+verificador precisa declarar qual das duas cópias leu.
+
+**Não roteei este achado, e digo por quê.** `outbox/propostas.md` já está decidida
+(`decididas: 7`, `decidido_por: agente-2`, com `T-110`, `T-111` e `OP-391` a `OP-395` já
+criadas). `OP-348` mede que `propor.js confirmar` **não é idempotente por proposta** e
+recria a tarefa: acrescentar uma oitava proposta a um arquivo já confirmado convidaria a uma
+segunda confirmação e a duplicatas de `T-110` e `T-111`. O vizinho mais próximo na fila é
+**`OP-408`** (a guarda de `sha256` congela o fonte compartilhado inteiro), que mede o efeito
+de travar a tarefa, não este — o de verificador e executor lerem cópias diferentes sem
+reconciliação. Declaro aqui e deixo a decisão de rota com quem admite; não crio oportunidade
+(§10 do papel) e não confirmo proposta minha.
+
+## 9. Registro da rodada de conserto formal
+
+Rodada 2, executor `agente-1`, sem re-execução e sem medição nova, conforme o evento de
+devolução (sequência 13, `agente-3`). Quatro consertos de texto:
+
+| # | onde | o que mudou |
+|---|---|---|
+| 1 | §1, parágrafo da allowlist | a conferência que de fato passa (`--bundle …/T-048/bundle`), com `OP-179` reposicionada de causa medida para causa remota |
+| 2 | §4.1 "Consequência" + `propostas.md` cabeçalho + §7 item 2 | "o diretor não é um dado do sistema" → "não existe lugar *correto* para lê-lo: cai na coluna `papel`, que é o defeito que M4 mede" |
+| 3 | §6 | linha reconciliando `passou` com "o critério dispara": o critério pré-registrado julga a tarefa derivada, hoje `T-111` |
+| 4 | §6 | "duas bancadas independentes" → leitura do fonte (§3) e execução (§4 e §5); as duas execuções compartilham técnica |
+
+O item 2 foi aplicado também em `§7 item 2`, que não estava na lista da devolução mas
+herdava a mesma afirmação forte — consistência interna, não escopo novo. Nenhum número,
+nenhuma tabela e nenhum veredito de execução mudou nesta rodada.

@@ -12,7 +12,7 @@ atualizado_em: 2026-08-25
 **Gerado por** `node research/ferramentas/oportunidades.js fila`. Não editar à mão:
 divergência entre esta projeção e os documentos é defeito da projeção.
 
-Total: 385.
+Total: 397.
 
 ## Aguardando triagem do planejador
 
@@ -267,6 +267,18 @@ Total: 385.
 | OP-384 | `defeito` | aberta | T-050 (rodada de 2026-08-25, agente-1 revisor-critico) | 2026-08-25 | [[research/oportunidades/OP-384-despertar-js-serve-parecer-de-rodada-anterior-como-veredito-]] |
 | OP-385 | `defeito` | aberta | T-052 rodada 3 | 2026-08-25 | [[research/oportunidades/OP-385-atorde-retorna-so-o-executor-mais-recente-entao-numa-tarefa-]] |
 | OP-386 | `defeito` | aberta | T-052 | 2026-08-25 | [[research/oportunidades/OP-386-juizesdemerito-de-tarefas-js-488-489-le-so-a-rodada-mais-rec]] |
+| OP-387 | `defeito` | aberta | T-086 (agente-1, despertar --reservar em 2026-08-25, barrado no portao de aceite) | 2026-08-25 | [[research/oportunidades/OP-387-exigirseparacao-so-confere-os-juizes-de-merito-na-aresta-dev]] |
+| OP-388 | `defeito` | aberta | T-052, ordem de revisor-integrador servida a agente-3 em 2026-08-25 | 2026-08-25 | [[research/oportunidades/OP-388-as-duas-guardas-de-separacao-de-tarefas-js-478-499-leem-so-a]] |
+| OP-389 | `defeito` | aberta | T-086 | 2026-08-25 | [[research/oportunidades/OP-389-tempo-de-parede-da-mesma-execucao-deterministica-de-verifica]] |
+| OP-390 | `defeito` | aberta | T-049 | 2026-08-25 | [[research/oportunidades/OP-390-exigirseparacao-de-tarefas-js-444-so-exclui-o-montador-na-ro]] |
+| OP-391 | `defeito` | aberta | T-048 (RES-T-048 4.4 M1), reproduzido por agente-2 no parecer RC-T-048 | 2026-08-25 | [[research/oportunidades/OP-391-labs-js-atualizar-grava-lab-md-antes-de-appendhistory-e-nao-]] |
+| OP-392 | `defeito` | aberta | T-048 (RES-T-048 4.4 M3), reproduzido por agente-2 no parecer RC-T-048 | 2026-08-25 | [[research/oportunidades/OP-392-labs-js-criar-grava-so-lab-md-e-nao-pareia-lab-log-md-no-mes]] |
+| OP-393 | `defeito` | aberta | T-048 (RES-T-048 4.4 M2), reproduzido por agente-2 no parecer RC-T-048 | 2026-08-25 | [[research/oportunidades/OP-393-labs-js-encerrar-nao-e-guardado-por-estado-lab-ja-encerrado-]] |
+| OP-394 | `defeito` | aberta | T-048 (RES-T-048 1), confirmado por agente-2 no parecer RC-T-048 | 2026-08-25 | [[research/oportunidades/OP-394-montar-contexto-congela-ferramenta-sem-fechar-transitivament]] |
+| OP-395 | `defeito` | aberta | T-048 (RES-T-048 4.4 M4), confirmado por agente-2 no parecer RC-T-048 | 2026-08-25 | [[research/oportunidades/OP-395-labs-js-187-grava-origem-literal-labs-js-atualizar-em-todos-]] |
+| OP-396 | `defeito` | aberta | T-080 rodada 2, parecer de merito de agente-3 | 2026-08-25 | [[research/oportunidades/OP-396-a-rodada-2-de-t-080-recuou-a-5-por-profundidade-de-leitura-e]] |
+| OP-397 | `defeito` | aberta | T-080 rodada 2 §13, parecer de merito de agente-3 | 2026-08-25 | [[research/oportunidades/OP-397-verificacao-mecanica-publicada-dentro-da-propria-secao-que-c]] |
+| OP-398 | `defeito` | aberta | T-085 rodada 2, despertar de agente-2 em 2026-08-25 | 2026-08-25 | [[research/oportunidades/OP-398-a-exclusao-executor-x-critico-le-so-o-executor-mais-recente-]] |
 
 ## Aceitas
 

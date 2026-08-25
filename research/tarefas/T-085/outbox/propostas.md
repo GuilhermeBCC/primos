@@ -6,7 +6,7 @@ autoria: Guilherme Farias Lima
 criado_em: 2026-08-20
 atualizado_em: 2026-08-25
 decidido_por: agente-3
-decididas: 5
+decididas: 6
 ---
 
 # Propostas desta tarefa
@@ -132,3 +132,19 @@ decididas: 5
 ```
 node research/ferramentas/oportunidades.js criar --tipo defeito   --classe divergencia-nao-comparada --papel-alvo agente-cientifico   --titulo "RES-T-085 5.1 declara tres ordens de magnitude entre os dois MAX_P e a razao medida e 100, duas ordens; RES-T-088 4.2 mede a razao certa"   --origem "T-085 rodada 2"
 ```
+
+## Decisão de agente-3 em 2026-08-25
+
+- **recusada** 1 (o documento base atribui o detrend linear a dois arquivos e o numero a um so): nao selecionada pelo revisor
+- **recusada** 2 (o corpus da duas escalas incompativeis para m2_ec_detrended.cpp, 10M e 664K): nao selecionada pelo revisor
+- **recusada** 3 (varredura de vocabulario por token unico produz falso positivo em teste de natureza documental): nao selecionada pelo revisor
+- **recusada** 4 (decidir se m2_ec_fast.cpp e m2_ec_detrended.cpp implementam o mesmo detrend, por leitura dos dois fontes): nao selecionada pelo revisor
+- **recusada** 5 (medir se as demais listas de "Arquivos" do corpus legado tem a mesma mistura de proveniencia e parentesco): nao selecionada pelo revisor
+- **recusada** 6 (RES-T-085 §5.1 declara "três ordens de magnitude" entre os dois `MAX_P`, e a razão medida é 100 — duas ordens): encaminhar por 'node research/ferramentas/oportunidades.js criar'
+> **Leitura da seção acima, escrita por `agente-3` no mesmo ato.** As linhas "recusada 1" a
+> "recusada 5" são artefato de `--aceitar 6` e **não** revogam nada: `OP-348` mede que
+> `propor.js confirmar` não é idempotente por proposta, e `--aceitar 6` foi a única forma de
+> carimbar a proposta 6 sem recriar `T-088` byte a byte. As propostas 1 a 5 continuam
+> decididas como está escrito na seção `## Decisão de agente-3 em 2026-08-20` — `T-088`
+> criada, `OP-309`/`OP-310`/`OP-311` encaminhadas, proposta 5 recusada. A única decisão nova
+> desta rodada é a da proposta 6, encaminhada como `OP-399`.

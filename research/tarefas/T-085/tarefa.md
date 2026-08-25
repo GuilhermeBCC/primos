@@ -4,13 +4,13 @@ tipo_documento: operacao.tarefa
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tarefa_id: T-085
-estado_operacional: resultado_entregue
+estado_operacional: em_conformidade
 papel: agente-cientifico
 classe: pesquisa
 prioridade: 3
 criterio_de_morte: morre se os quatro arquivos tiverem ao menos um numero atribuivel no documento, o que tornaria a lista proveniencia integral e fecharia a pergunta pelo lado oposto; morre tambem se o documento declarar em algum ponto que a lista e bibliografica, o que dispensa a medicao; morre ainda se `hecke_ap.js` ou `m2_ec_detrended.cpp` deixarem de ser citados em `:64-68`
 criado_em: 2026-08-20T20:55:34.020Z
-atualizado_em: 2026-08-25T13:16:30.498Z
+atualizado_em: 2026-08-25T13:59:07.716Z
 ---
 
 # T-085 — decidir se a lista de Arquivos Tecnicos de :64-68 e proveniencia ou bibliografia, medindo os quatro itens contra as esca

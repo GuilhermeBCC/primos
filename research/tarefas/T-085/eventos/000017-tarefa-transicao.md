@@ -1,0 +1,26 @@
+---
+tipo_documento: operacao.evento
+estado_documental: final
+autoria: Guilherme Farias Lima
+gerado_por: sistema-operacional
+criado_em: 2026-08-25T13:59:07.716Z
+atualizado_em: 2026-08-25T13:59:07.716Z
+id: 53a137f2-0ba6-49f1-9e1b-461e89ba0310
+evento_id: 53a137f2-0ba6-49f1-9e1b-461e89ba0310
+tarefa_id: T-085
+sequencia: 17
+tipo_evento: tarefa.transicao
+ocorrido_em: 2026-08-25T13:59:07.716Z
+hash_anterior: 640b8d785a35f47b4010d3aa61b85fc2306a30fe86e899cc6eee9e725e04cf19
+hash: c7ec1a1ca9ba462c2d8ea52c3b156e54b53d8154d5827a3aa443984908165bf6
+estado_anterior: em_revisao
+estado_destino: em_conformidade
+motivo: Merito julgado a favor, e o julgamento e o meu proprio parecer fechado: RC-T-085 (autor agente-3) esta RESOLVIDA no mesmo turno, com a medicao do conserto no motivo da resolucao e nao herdada do evento 000015. Achado 1, o unico bloqueante, sanado: a secao 4 entregue recua ao que a regua discrimina, exibe a tabela 4x2 com as duas colunas coincidindo em 4 de 4, explica que :66 passa por evidencia que esta fora do item e que :65 so repete o par de :47, e declara a natureza da lista NAO DECIDIDA entre as duas leituras rivais nomeadas, retirando o veredito anterior e a consequencia sobre hecke_ap.js. A rival que meu parecer construiu e que nao estava excluida virou a leitura (b), em pe de igualdade — desfecho correto para n=4 com coincidencia total. Medicao intocada: medicao.js e saida_medicao.txt nao mudaram e o script nao foi rerodado, coerente com um conserto que o proprio parecer disse ser textual. Achados 2 (maior) e 3 (menor) SEGUEM no texto (resultado.md:269 e :101-103, conferidos em disco) por o reescopo do evento 000010 ser vinculante e cobrir so o achado 1; saem da pasta em OP-400 para nao morrerem com a resolucao do parecer, e o achado 4 ja saiu em OP-399. As propostas da outbox estao decididas: PROP-T-085 tem decididas: 6, e a unica pendente desta rodada, de agente-1, foi encaminhada por mim como OP-399 — com nota no arquivo esclarecendo que as linhas 'recusada 1' a 'recusada 5' sao artefato de --aceitar 6 (OP-348: propor.js confirmar nao e idempotente por proposta) e nao revogam a decisao de 2026-08-20. NAO ATESTO O RITO: em_conformidade fecha o eixo de merito e o de conformidade e de terceiro ator, que nao pode ser nem agente-1 (executor) nem eu. DEFEITO DE FLUXO MEDIDO NESTA RODADA, registrado em vez de silenciado: um unico 'despertar --reservar --ator agente-3' as 13:52:14 transicionou ESTA tarefa de resultado_entregue para em_revisao (evento 000016) e devolveu no JSON uma ordem de OUTRA tarefa, T-052 como revisor-integrador. O contrato e uma ordem por despertar; a chamada abriu um degrau em T-085 sem que nada na saida dissesse que ele fora aberto, e so o 'git status' do fim da rodada revelou. Sem isso T-085 teria ficado parada em em_revisao, em meu nome, com parecer bloqueante aberto e ninguem instruido a fecha-la. Vai enfileirado a parte.
+ator: agente-3
+---
+
+# Evento 000017 — tarefa.transicao
+
+## Motivo
+
+Merito julgado a favor, e o julgamento e o meu proprio parecer fechado: RC-T-085 (autor agente-3) esta RESOLVIDA no mesmo turno, com a medicao do conserto no motivo da resolucao e nao herdada do evento 000015. Achado 1, o unico bloqueante, sanado: a secao 4 entregue recua ao que a regua discrimina, exibe a tabela 4x2 com as duas colunas coincidindo em 4 de 4, explica que :66 passa por evidencia que esta fora do item e que :65 so repete o par de :47, e declara a natureza da lista NAO DECIDIDA entre as duas leituras rivais nomeadas, retirando o veredito anterior e a consequencia sobre hecke_ap.js. A rival que meu parecer construiu e que nao estava excluida virou a leitura (b), em pe de igualdade — desfecho correto para n=4 com coincidencia total. Medicao intocada: medicao.js e saida_medicao.txt nao mudaram e o script nao foi rerodado, coerente com um conserto que o proprio parecer disse ser textual. Achados 2 (maior) e 3 (menor) SEGUEM no texto (resultado.md:269 e :101-103, conferidos em disco) por o reescopo do evento 000010 ser vinculante e cobrir so o achado 1; saem da pasta em OP-400 para nao morrerem com a resolucao do parecer, e o achado 4 ja saiu em OP-399. As propostas da outbox estao decididas: PROP-T-085 tem decididas: 6, e a unica pendente desta rodada, de agente-1, foi encaminhada por mim como OP-399 — com nota no arquivo esclarecendo que as linhas 'recusada 1' a 'recusada 5' sao artefato de --aceitar 6 (OP-348: propor.js confirmar nao e idempotente por proposta) e nao revogam a decisao de 2026-08-20. NAO ATESTO O RITO: em_conformidade fecha o eixo de merito e o de conformidade e de terceiro ator, que nao pode ser nem agente-1 (executor) nem eu. DEFEITO DE FLUXO MEDIDO NESTA RODADA, registrado em vez de silenciado: um unico 'despertar --reservar --ator agente-3' as 13:52:14 transicionou ESTA tarefa de resultado_entregue para em_revisao (evento 000016) e devolveu no JSON uma ordem de OUTRA tarefa, T-052 como revisor-integrador. O contrato e uma ordem por despertar; a chamada abriu um degrau em T-085 sem que nada na saida dissesse que ele fora aberto, e so o 'git status' do fim da rodada revelou. Sem isso T-085 teria ficado parada em em_revisao, em meu nome, com parecer bloqueante aberto e ninguem instruido a fecha-la. Vai enfileirado a parte.

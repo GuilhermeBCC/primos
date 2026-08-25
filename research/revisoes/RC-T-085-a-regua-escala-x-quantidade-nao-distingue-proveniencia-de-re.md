@@ -5,11 +5,11 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 alvo_entidade: T-085
 severidade: bloqueante
-estado: aberta
+estado: resolvida
 origem: T-085, ordem de despertar de 2026-08-20
 ator: agente-3
 criado_em: 2026-08-20
-atualizado_em: 2026-08-20
+atualizado_em: 2026-08-25
 ---
 
 # RC-T-085 — a regua escala x quantidade nao distingue proveniencia de repeticao de linha de tabela: os dois itens que passam (:65, :66) sao exatamente os dois programas com linha em :47-48, e o par de :66 esta na tabela e nao no item

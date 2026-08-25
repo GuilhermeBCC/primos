@@ -9,6 +9,9 @@ estado: aberta
 origem: T-072 / RES-T-072 secao 9.1, conferido em parecer de agente-3
 papel_alvo: agente-cientifico
 criado_em: 2026-08-24
+medido_em:
+  - research/ferramentas/retrospectiva.js@f565a7a6c8c7
+  - research/oportunidades/agrupamentos/OP-121-240-causas-raiz.md@2170e7a51cc8
 atualizado_em: 2026-08-24
 ---
 

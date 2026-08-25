@@ -8,6 +8,9 @@ classe_defeito: residuo-de-conserto
 estado: aberta
 origem: T-054
 criado_em: 2026-08-17
+medido_em:
+  - research/tarefas/T-054/bundle/arquivos/obsidian/labs_archive/relacao_primo_quadrado_avancado/24_Rota_Fatoracao_Central_Kummer_Preprint.md@00d9e54b204f
+  - research/tarefas/T-054/outbox/propostas.md@ba6c1c4c9862
 atualizado_em: 2026-08-17
 ---
 

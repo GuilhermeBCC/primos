@@ -18,3 +18,4 @@ Append-only. Protocolo: `research/governanca/protocolos/historico-de-arquivo.md`
 |--:|------|-------|--------|--------------|--------|---------------|
 | 1 | 2026-08-18 | sistema | T-067 (agente-2, montador-contexto) | criacao | achado em T-067 (agente-2, montador-contexto): T-067 pede p=17 e p=19 em todo m alcancavel como se fossem primos intocados, e RC-T-065 ja publicou m=2 e m=3 nos dois por fatoracao real; a medicao do parecer nao chegou ao texto da tarefa | 36d69ee77ddf |
 | 2 | 2026-08-18 | montador-contexto | T-067 | extensao | corpo preenchido na mesma rodada da criacao: a medicao que sustenta o achado so existe no ato da montagem, e esqueleto vazio nao permite triagem | 249750259133 |
+| 3 | 2026-08-25 | diretor | OP-412, aferição de evidência | extensao | OP-412: `medido_em` retro-preenchido com o digest do arquivo NA DATA DA OP, lido do git — gravar o de hoje zeraria o relogio e esconderia as ja movidas | 874a4895a63c |

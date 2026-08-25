@@ -9,6 +9,11 @@ estado: aberta
 origem: T-044 (agente-1, montador-contexto)
 papel_alvo: montador-contexto
 criado_em: 2026-08-16
+medido_em:
+  - research/tarefas/T-044/bundle/arquivos/obsidian/brain/.research/RETRACTIONS.md@662e222bdca8
+  - research/tarefas/T-044/bundle/arquivos/obsidian/brain/.research/STATE.md@1abcb23d25b0
+  - research/tarefas/T-044/bundle/arquivos/obsidian/brain/REGISTRY.md@6b62cde389b4
+  - research/tarefas/T-044/manifesto-montagem.md@ffb5458b3b5a
 atualizado_em: 2026-08-16
 ---
 

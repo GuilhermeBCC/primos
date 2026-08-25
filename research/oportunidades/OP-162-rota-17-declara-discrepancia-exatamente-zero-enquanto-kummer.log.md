@@ -18,3 +18,4 @@ Append-only. Protocolo: `research/governanca/protocolos/historico-de-arquivo.md`
 |--:|------|-------|--------|--------------|--------|---------------|
 | 1 | 2026-08-18 | sistema | T-060 | criacao | achado em T-060: Rota 17 declara discrepancia exatamente zero enquanto kummer_general_carry.csv traz 18 linhas de 85 com residuo nao nulo entre -4.44e-16 e 4.44e-16 | 07a438d25f34 |
 | 2 | 2026-08-18 | revisor-critico | T-060 | correcao | corpo preenchido por agente-2 no encaminhamento das propostas de T-060 (parecer RC-T-060): medicao regenerada do disco, criterio de morte e busca de duplicata escritos | 471de900bf53 |
+| 3 | 2026-08-25 | diretor | OP-412, aferição de evidência | extensao | OP-412: `medido_em` retro-preenchido com o digest do arquivo NA DATA DA OP, lido do git — gravar o de hoje zeraria o relogio e esconderia as ja movidas | ce59f17e6a8e |

@@ -7,6 +7,10 @@ tipo: registro
 estado: aberta
 origem: T-042
 criado_em: 2026-08-16
+medido_em:
+  - AGENTS.md@73823f83c34b
+  - research/tarefas/T-042/bundle/arquivos/obsidian/brain/objetivos/obj_6_riemann_hypothesis/analises/fronteira3_limite_crt.md@cb622f7ad200
+  - research/tarefas/T-042/outbox/resultado.md@e085d1a333bc
 atualizado_em: 2026-08-16
 ---
 

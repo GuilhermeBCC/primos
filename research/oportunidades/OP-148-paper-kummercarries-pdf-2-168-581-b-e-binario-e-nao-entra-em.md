@@ -8,6 +8,8 @@ classe_defeito: passivo-cientifico
 estado: aberta
 origem: T-054
 criado_em: 2026-08-17
+medido_em:
+  - research/tarefas/T-054/outbox/propostas.md@ba6c1c4c9862
 atualizado_em: 2026-08-17
 ---
 

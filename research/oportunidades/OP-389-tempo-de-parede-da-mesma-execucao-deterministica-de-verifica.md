@@ -9,6 +9,10 @@ estado: aberta
 origem: T-086
 papel_alvo: agente-cientifico
 criado_em: 2026-08-25
+medido_em:
+  - research/ferramentas/oportunidades.js@35f60ed1c457
+  - research/tarefas/T-086/outbox/codigo/verificacao-kummer-estendida.py@3c6bb05e050f
+  - research/tarefas/T-086/outbox/propostas.md@f4bfaccb312f
 atualizado_em: 2026-08-25
 ---
 

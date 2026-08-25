@@ -9,6 +9,8 @@ estado: aberta
 origem: T-036
 papel_alvo: diretor
 criado_em: 2026-08-15
+medido_em:
+  - research/tarefas/T-036/bundle/arquivos/obsidian/labs/generalizacao_ruido_central/01_modelo_ruido_k_central.md@adcffbf20938
 atualizado_em: 2026-08-15
 ---
 

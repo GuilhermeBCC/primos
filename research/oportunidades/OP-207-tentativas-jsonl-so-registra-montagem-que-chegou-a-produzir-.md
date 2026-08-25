@@ -9,6 +9,8 @@ estado: aberta
 origem: T-052, proposta 4 do executor agente-3, confirmada por agente-1 em RC-T-052
 papel_alvo: revisor-integrador
 criado_em: 2026-08-19
+medido_em:
+  - research/ferramentas/tarefas.js@6b169d230933
 atualizado_em: 2026-08-19
 ---
 

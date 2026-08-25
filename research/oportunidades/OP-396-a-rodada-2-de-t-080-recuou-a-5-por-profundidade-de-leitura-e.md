@@ -9,6 +9,9 @@ estado: aberta
 origem: T-080 rodada 2, parecer de merito de agente-3
 papel_alvo: agente-cientifico
 criado_em: 2026-08-25
+medido_em:
+  - research/revisoes/RC-T-080-a-rodada-2-recuou-a-5-e-deixou-1-componente-5-e-8-afirmando-.md@88c36f51528f
+  - research/tarefas/T-080/outbox/resultado.md@675b46bb791f
 atualizado_em: 2026-08-25
 ---
 

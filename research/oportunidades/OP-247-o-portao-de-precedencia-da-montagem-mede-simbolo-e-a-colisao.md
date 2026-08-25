@@ -8,6 +8,8 @@ estado: aberta
 origem: T-075 (aceita pelo revisor-critico agente-2; propor.js confirmar a registrou como 'recusada', OP-150)
 papel_alvo: montador-contexto
 criado_em: 2026-08-20
+medido_em:
+  - research/tarefas/T-075/outbox/codigo/verifica.js@4ab27420417c
 atualizado_em: 2026-08-20
 ---
 

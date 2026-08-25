@@ -9,6 +9,9 @@ estado: aberta
 origem: T-046, rodada de revisao critica de 2026-08-20 (agente-2)
 papel_alvo: planejador
 criado_em: 2026-08-20
+medido_em:
+  - research/ferramentas/tarefas.js@6b169d230933
+  - research/testes/operacao.test.js@e006f61257e8
 atualizado_em: 2026-08-20
 ---
 

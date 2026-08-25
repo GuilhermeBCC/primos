@@ -11,6 +11,7 @@ const fs = require("node:fs");
 const path = require("node:path");
 const { dataLocal, listMarkdownFiles, parseMarkdownFile } = require("./metadata");
 const { createHistory } = require("./historico");
+const { aferir, digestDe, formatarDeclaracao, resumo } = require("./evidencia");
 
 const TYPES = new Set(["pesquisa", "defeito", "registro"]);
 
@@ -204,12 +205,17 @@ function renderQueue() {
   const row = (item) => {
     const meta = item.metadata;
     const name = path.basename(item.file, ".md");
-    return `| ${meta.id} | \`${meta.tipo}\` | ${meta.estado} | ${meta.origem} | ${meta.criado_em} | [[research/oportunidades/${name}]] |`;
+    // OP-412: a coluna existe para a fila se denunciar sozinha. Sem ela, a unica forma de
+    // saber que uma linha envelheceu era abrir o documento e reconferir a mao — que e
+    // precisamente o que ninguem faz em 267 linhas.
+    const v = aferir(meta);
+    const idade = v.desatualizada ? "**movida**" : v.declarou ? "ok" : "—";
+    return `| ${meta.id} | \`${meta.tipo}\` | ${meta.estado} | ${idade} | ${meta.origem} | ${meta.criado_em} | [[research/oportunidades/${name}]] |`;
   };
   const section = (title, rows) => [
     `## ${title}`, "",
-    rows.length ? "| ID | tipo | estado | origem | criada | documento |" : "_vazio._",
-    ...(rows.length ? ["|:--:|:----:|:------:|--------|:------:|-----------|", ...rows.map(row)] : []),
+    rows.length ? "| ID | tipo | estado | evidência | origem | criada | documento |" : "_vazio._",
+    ...(rows.length ? ["|:--:|:----:|:------:|:---------:|--------|:------:|-----------|", ...rows.map(row)] : []),
     "",
   ];
   return [
@@ -229,11 +235,59 @@ function renderQueue() {
     "",
     `Total: ${items.length}.`,
     "",
+    "A coluna **evidência** compara os digests de `medido_em` com os arquivos no disco de",
+    "hoje: `ok` = intacta, `movida` = o que a oportunidade mediu mudou depois de ela ser",
+    "escrita e a afirmação **não foi conferida** contra o estado atual, `—` = sem `medido_em`,",
+    "não aferível por declaração. `movida` bloqueia a triagem até alguém reler e rodar",
+    "`node research/ferramentas/oportunidades.js gravar-medicao --id OP-NNN`.",
+    "",
     ...section("Aguardando triagem do planejador", byState("aberta")),
     ...section("Aceitas", [...byState("aceita"), ...byState("em_tarefa")]),
     ...section("Recusadas", byState("recusada")),
     ...section("Encerradas", byState("encerrada")),
   ].join("\n");
+}
+
+// A fila envelhece porque a OP e uma MEDICAO e nada ligava a medicao ao que foi medido.
+// `aferir` recalcula na hora, contra o disco: nao guarda veredito, porque veredito guardado
+// envelhece igual ao conteudo que ele pretende vigiar.
+//
+// `--gravar` e a recertificacao, e o verbo importa: gravar e afirmar "reli o arquivo hoje e
+// e este". Quem grava sem reler carimba, e o carimbo custa mais caro que a OP velha — a OP
+// velha ao menos se denuncia pela data.
+function aferirFila({ estados, somenteMovidas } = {}) {
+  const alvos = new Set(estados || ["aberta", "aceita", "em_tarefa"]);
+  const linhas = [];
+  for (const item of listOpportunities()) {
+    const meta = item.metadata;
+    if (!alvos.has(String(meta.estado))) continue;
+    const veredito = aferir(meta);
+    if (somenteMovidas && !veredito.desatualizada) continue;
+    linhas.push({ id: meta.id, estado: meta.estado, criado: meta.criado_em, file: item.file, veredito });
+  }
+  return linhas;
+}
+
+function gravarMedicao(id, caminhos) {
+  const alvo = listOpportunities().find((x) => String(x.metadata.id) === id);
+  if (!alvo) throw new Error(`oportunidade '${id}' nao encontrada`);
+  const declarar = caminhos && caminhos.length
+    ? caminhos
+    : aferir(alvo.metadata).movidos.concat(aferir(alvo.metadata).intactos).map((x) => x.caminho);
+  if (!declarar.length) throw new Error(`${id}: nada a gravar — passe os caminhos com --arquivos a,b,c`);
+  const linhas = [...new Set(declarar)].sort().map((c) => {
+    const d = digestDe(c);
+    if (d === null) throw new Error(`${id}: '${c}' nao existe ou esta fora do projeto`);
+    return `  - ${formatarDeclaracao(c, d)}`;
+  });
+  const bruto = fs.readFileSync(alvo.file, "utf8");
+  const bloco = `medido_em:\n${linhas.join("\n")}`;
+  const novo = /^medido_em:(?:\n[ ]+- .*)*$/m.test(bruto)
+    ? bruto.replace(/^medido_em:(?:\n[ ]+- .*)*$/m, bloco)
+    : bruto.replace(/^(atualizado_em: .*)$/m, `${bloco}\n$1`);
+  if (novo === bruto) throw new Error(`${id}: nao consegui ancorar 'medido_em' no front matter`);
+  fs.writeFileSync(alvo.file, novo, "utf8");
+  return linhas.length;
 }
 
 function parseArgs(argv) {
@@ -273,6 +327,33 @@ function main(argv) {
     return 0;
   }
 
+  if (command === "aferir") {
+    const somenteMovidas = Boolean(options.movidas);
+    const linhas = aferirFila({ somenteMovidas });
+    for (const l of linhas) {
+      const marca = l.veredito.desatualizada ? "MOVIDA " : l.veredito.declarou ? "ok     " : "-      ";
+      console.log(`${marca} ${l.id} [${l.estado}] criada ${l.criado} — ${resumo(l.veredito)}`);
+    }
+    const todas = aferirFila({});
+    const movidas = todas.filter((l) => l.veredito.desatualizada).length;
+    const semDecl = todas.filter((l) => !l.veredito.declarou).length;
+    console.log("");
+    console.log(`${todas.length} na fila | ${movidas} com evidencia movida | ${semDecl} sem 'medido_em'`);
+    // Sai 0 de proposito: envelhecer nao e erro de build, e um portao vermelho por 83 OPs
+    // velhas viraria portao ignorado. O numero e o sinal.
+    return 0;
+  }
+
+  if (command === "gravar-medicao") {
+    const id = options.id !== "true" ? options.id : null;
+    if (!id) throw new Error("uso: gravar-medicao --id OP-NNN [--arquivos a,b,c]");
+    const arquivos = options.arquivos && options.arquivos !== "true"
+      ? String(options.arquivos).split(",").map((x) => x.trim()).filter(Boolean) : null;
+    const n = gravarMedicao(id, arquivos);
+    console.log(`${id}: ${n} arquivo(s) recertificados contra o disco de hoje`);
+    return 0;
+  }
+
   if (command === "listar") {
     const items = listOpportunities();
     items.forEach(({ metadata }) => console.log(`${metadata.id} [${metadata.tipo}/${metadata.estado}] ${metadata.origem}`));
@@ -280,7 +361,7 @@ function main(argv) {
     return 0;
   }
 
-  console.log("uso: oportunidades.js <criar|fila|listar> [--titulo T] [--tipo pesquisa|defeito|registro] [--origem O] [--destino tarefa|lab]");
+  console.log("uso: oportunidades.js <criar|fila|listar|aferir|gravar-medicao> [--titulo T] [--tipo pesquisa|defeito|registro] [--origem O] [--destino tarefa|lab]");
   return 1;
 }
 
@@ -293,4 +374,4 @@ if (require.main === module) {
   }
 }
 
-module.exports = { CLASSES_DEFEITO, STATES, TYPES, createOpportunity, listOpportunities, renderQueue, reserveId };
+module.exports = { CLASSES_DEFEITO, STATES, TYPES, aferirFila, createOpportunity, gravarMedicao, listOpportunities, renderQueue, reserveId };

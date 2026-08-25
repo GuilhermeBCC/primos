@@ -9,6 +9,8 @@ estado: aberta
 origem: T-075 (agente-3, revisor-integrador)
 papel_alvo: montador-contexto
 criado_em: 2026-08-20
+medido_em:
+  - research/tarefas/T-075/outbox/codigo/verifica.js@4ab27420417c
 atualizado_em: 2026-08-20
 ---
 

@@ -9,6 +9,10 @@ estado: aberta
 origem: T-045 (proposta 2 do executor agente-3, encaminhada por agente-5 no parecer RC-T-045)
 papel_alvo: revisor-critico
 criado_em: 2026-08-16
+medido_em:
+  - research/ferramentas/recertificar.js@7b12863d2e22
+  - research/ferramentas/validar.js@10ba7aabd0c3
+  - research/tarefas/T-045/bundle/prova-contexto.md@bda91ec4cc0a
 atualizado_em: 2026-08-16
 ---
 

@@ -9,6 +9,8 @@ estado: aberta
 origem: T-053
 papel_alvo: diretor
 criado_em: 2026-08-20
+medido_em:
+  - research/tarefas/T-053/bundle/arquivos/legacy/brain/.research/RETRACTIONS.md@662e222bdca8
 atualizado_em: 2026-08-20
 ---
 

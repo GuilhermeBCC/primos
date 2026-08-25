@@ -9,6 +9,8 @@ estado: aberta
 origem: T-104 (agente-1, montador-contexto)
 papel_alvo: revisor-critico
 criado_em: 2026-08-24
+medido_em:
+  - research/tarefas/T-096/outbox/propostas.md@385c591f64c6
 atualizado_em: 2026-08-24
 ---
 

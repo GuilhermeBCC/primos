@@ -9,6 +9,8 @@ estado: aberta
 origem: T-077 (revisao critica, agente-3)
 papel_alvo: revisor-critico
 criado_em: 2026-08-20
+medido_em:
+  - research/ferramentas/propor.js@25abc223ec08
 atualizado_em: 2026-08-20
 ---
 

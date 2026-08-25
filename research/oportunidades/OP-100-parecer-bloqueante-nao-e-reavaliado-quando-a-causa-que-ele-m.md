@@ -9,6 +9,8 @@ estado: aberta
 origem: T-038 (agente-3, diretor, ordem de destravar)
 papel_alvo: revisor-critico
 criado_em: 2026-08-15
+medido_em:
+  - research/tarefas/T-038/bundle/arquivos/research/governanca/papeis/revisor-critico.md@f4b636bb73c0
 atualizado_em: 2026-08-15
 ---
 

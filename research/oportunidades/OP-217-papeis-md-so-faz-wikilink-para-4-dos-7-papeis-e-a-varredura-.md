@@ -9,6 +9,18 @@ estado: aberta
 origem: T-070 (agente-2, montador-contexto)
 papel_alvo: montador-contexto
 criado_em: 2026-08-19
+medido_em:
+  - AGENTS.md@8981c1de132b
+  - research/MANIFESTO.md@bd653976788a
+  - research/governanca/PAPEIS.md@e2d66730edf5
+  - research/tarefas/T-070/bundle/arquivos/research/governanca/PAPEIS.md@e2d66730edf5
+  - research/tarefas/T-070/bundle/arquivos/research/governanca/papeis/agente-cientifico.md@9307acc851c8
+  - research/tarefas/T-070/bundle/arquivos/research/governanca/papeis/curador.md@8300a069361c
+  - research/tarefas/T-070/bundle/arquivos/research/governanca/papeis/diretor.md@590023eadeed
+  - research/tarefas/T-070/bundle/arquivos/research/governanca/papeis/planejador.md@bda68d6995a3
+  - research/tarefas/T-070/bundle/arquivos/research/governanca/papeis/revisor-critico.md@d4ce2958c6c5
+  - research/tarefas/T-070/bundle/arquivos/research/governanca/papeis/revisor-integrador.md@6d1db5e8a034
+  - research/tarefas/T-070/bundle/papel.md@c73665c8b2c3
 atualizado_em: 2026-08-19
 ---
 

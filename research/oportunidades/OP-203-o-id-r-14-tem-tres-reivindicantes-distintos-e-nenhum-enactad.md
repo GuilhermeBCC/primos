@@ -8,6 +8,13 @@ estado: aberta
 origem: montagem de T-052 (agente-1, montador-contexto): portao de precedencia do papel montador-contexto secao 2
 papel_alvo: revisor-integrador
 criado_em: 2026-08-19
+medido_em:
+  - legacy/brain/propostas/P-017_retratacao_preprint_coordenadas_primoriais/PROPOSTA.md@5a5551649561
+  - legacy/labs/informacao_crivo_gaps/pesquisa/estado.md@06e619a301d9
+  - research/evidencias/externas/MED-C081-omega-exato-ate-1493.md@d180c4cf9838
+  - research/linhagens/prp/PRP-propostas-p-017-retratacao-preprint-coordenadas-primoriais-proposta.md@57155665e6bc
+  - research/migracao/inventario-bruto/brain-objetivos-2.jsonl@f20d15b66114
+  - research/tarefas/T-052/bundle/arquivos/legacy/brain/.research/RETRACTIONS.md@662e222bdca8
 atualizado_em: 2026-08-19
 ---
 

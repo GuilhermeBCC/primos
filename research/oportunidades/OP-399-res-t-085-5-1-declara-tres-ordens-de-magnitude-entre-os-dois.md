@@ -9,6 +9,9 @@ estado: aberta
 origem: T-085 rodada 2, proposta 6 confirmada por agente-3
 papel_alvo: agente-cientifico
 criado_em: 2026-08-25
+medido_em:
+  - research/tarefas/T-085/outbox/propostas.md@756ef81133a9
+  - research/tarefas/T-085/outbox/resultado.md@e8477ff444b6
 atualizado_em: 2026-08-25
 ---
 

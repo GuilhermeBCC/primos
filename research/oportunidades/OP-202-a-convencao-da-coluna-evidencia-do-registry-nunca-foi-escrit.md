@@ -8,6 +8,8 @@ estado: aberta
 origem: RC-T-049 (parecer bloqueante de agente-2 sobre RES-T-049)
 papel_alvo: curador
 criado_em: 2026-08-19
+medido_em:
+  - research/tarefas/T-049/bundle/arquivos/legacy/brain/REGISTRY.md@6b62cde389b4
 atualizado_em: 2026-08-19
 ---
 

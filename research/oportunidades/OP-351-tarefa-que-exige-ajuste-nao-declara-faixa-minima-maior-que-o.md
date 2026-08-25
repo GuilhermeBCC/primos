@@ -9,6 +9,8 @@ estado: aberta
 origem: T-095 (RES-T-095 secao 6.4, reproduzido pelo critico)
 papel_alvo: planejador
 criado_em: 2026-08-21
+medido_em:
+  - research/tarefas/T-095/bundle/arquivos/legacy/labs/sato_tate_vertical_cliques/DOSSIE_C6.md@6700f1b4bd94
 atualizado_em: 2026-08-21
 ---
 

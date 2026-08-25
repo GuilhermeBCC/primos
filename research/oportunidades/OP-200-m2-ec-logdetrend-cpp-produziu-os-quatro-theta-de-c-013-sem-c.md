@@ -8,6 +8,8 @@ classe_defeito: passivo-cientifico
 estado: aberta
 origem: T-049 (proposta 3 do executor agente-1, confirmada por agente-2)
 criado_em: 2026-08-19
+medido_em:
+  - research/tarefas/T-049/bundle/arquivos/research/governanca/papeis/agente-cientifico.md@9307acc851c8
 atualizado_em: 2026-08-19
 ---
 

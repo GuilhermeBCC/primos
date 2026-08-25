@@ -8,6 +8,10 @@ classe_defeito: divergencia-nao-comparada
 estado: aberta
 origem: T-054
 criado_em: 2026-08-17
+medido_em:
+  - research/tarefas/T-054/bundle/arquivos/obsidian/labs_archive/relacao_primo_quadrado_avancado/experiments/18_kummer_central_valuation_sum.py@4341d046db95
+  - research/tarefas/T-054/outbox/propostas.md@ba6c1c4c9862
+  - research/tarefas/T-054/outbox/resultado.md@76c217b93140
 atualizado_em: 2026-08-17
 ---
 

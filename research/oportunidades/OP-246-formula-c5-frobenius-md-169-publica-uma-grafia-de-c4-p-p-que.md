@@ -8,6 +8,12 @@ classe_defeito: passivo-cientifico
 estado: aberta
 origem: T-075 (aceita pelo revisor-critico agente-2; propor.js confirmar a registrou como 'recusada', OP-150)
 criado_em: 2026-08-20
+medido_em:
+  - legacy/labs_archive/ramsey_paley_clique/docs/FORMULA_C5_FROBENIUS.md@45f7962a8510
+  - research/tarefas/T-075/bundle/arquivos/legacy/labs_archive/ramsey_paley_clique/docs/FORMULA_C5_FROBENIUS.md@45f7962a8510
+  - research/tarefas/T-075/bundle/arquivos/legacy/labs_archive/ramsey_paley_clique/src/c4_corrected.js@082cf42670f9
+  - research/tarefas/T-075/outbox/codigo/verifica.js@4ab27420417c
+  - research/tarefas/T-095/outbox/resultado.md@ausente
 atualizado_em: 2026-08-24
 ---
 

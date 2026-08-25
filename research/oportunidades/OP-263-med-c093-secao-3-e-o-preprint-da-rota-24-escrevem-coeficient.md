@@ -8,6 +8,9 @@ classe_defeito: divergencia-nao-comparada
 estado: aberta
 origem: T-059 secao 6.1 (parecer RC-T-059, proposta 1 do executor)
 criado_em: 2026-08-20
+medido_em:
+  - AGENTS.md@8981c1de132b
+  - research/evidencias/externas/MED-C093-omega-central-2ln2.md@410aa05a5bf8
 atualizado_em: 2026-08-20
 ---
 

@@ -9,6 +9,10 @@ estado: aberta
 origem: T-040 (agente-2, revisor-critico), achado 1 de RC-T-040
 papel_alvo: revisor-integrador
 criado_em: 2026-08-15
+medido_em:
+  - research/migracao/inventario-bruto/sato-s4.jsonl@65057901543d
+  - research/tarefas/T-040/outbox/linhagens/stv/STV-bloco-quadratico-total-c4-gamma-v1.md@7b80fb65c466
+  - research/tarefas/T-040/outbox/resultado.md@2396f5915138
 atualizado_em: 2026-08-15
 ---
 

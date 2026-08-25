@@ -9,6 +9,10 @@ estado: em_tarefa
 origem: T-040 (agente-3, despertar de 2026-08-16T13:27Z)
 papel_alvo: diretor
 criado_em: 2026-08-16
+medido_em:
+  - research/tarefas/T-040/bundle/prova-contexto.md@30767d929dba
+  - research/tarefas/T-040/outbox/auditoria-fidelidade-stv-s4.md@c2ab02d5582f
+  - research/tarefas/T-040/outbox/resultado.md@2396f5915138
 atualizado_em: 2026-08-16
 ---
 

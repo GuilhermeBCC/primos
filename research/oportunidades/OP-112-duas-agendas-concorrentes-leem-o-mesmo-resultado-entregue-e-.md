@@ -9,6 +9,8 @@ estado: aberta
 origem: T-034 (agente-2, revisor-critico, despertar de 2026-08-16T13:27Z)
 papel_alvo: planejador
 criado_em: 2026-08-16
+medido_em:
+  - research/ferramentas/oportunidades.js@35f60ed1c457
 atualizado_em: 2026-08-16
 ---
 

@@ -9,6 +9,8 @@ estado: aberta
 origem: T-046, proposta 2 do executor, confirmada por agente-1 em RC-T-046
 papel_alvo: revisor-critico
 criado_em: 2026-08-19
+medido_em:
+  - research/tarefas/T-046/bundle/arquivos/research/governanca/protocolos/melhoria-continua.md@2d7584ef7c63
 atualizado_em: 2026-08-19
 ---
 

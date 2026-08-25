@@ -9,6 +9,8 @@ estado: aberta
 origem: T-077 (montagem, agente-2)
 papel_alvo: montador-contexto
 criado_em: 2026-08-20
+medido_em:
+  - research/tarefas/T-053/outbox/codigo/gate_orbitas_s1_311.js@57d84e662331
 atualizado_em: 2026-08-20
 ---
 

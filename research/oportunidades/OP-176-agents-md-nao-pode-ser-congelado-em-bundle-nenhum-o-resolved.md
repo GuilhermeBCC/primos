@@ -9,6 +9,13 @@ estado: aberta
 origem: medido pelo montador-contexto (agente-2) na montagem de T-055 em 2026-08-18
 papel_alvo: montador-contexto
 criado_em: 2026-08-18
+medido_em:
+  - AGENTS.md@8981c1de132b
+  - research/ferramentas/montar-contexto.js@24db3a25633a
+  - research/migracao/propriedade.md@32448c02b7c2
+  - research/tarefas/T-055/bundle/arquivos/research/migracao/propriedade.md@32448c02b7c2
+  - research/tarefas/T-055/bundle/instrucoes.md@7a7dd4cefdb5
+  - research/tarefas/T-055/bundle/papel.md@56c239b981bd
 atualizado_em: 2026-08-18
 ---
 

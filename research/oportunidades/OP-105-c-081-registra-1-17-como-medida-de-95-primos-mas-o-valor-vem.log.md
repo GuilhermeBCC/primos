@@ -22,3 +22,4 @@ Append-only. Protocolo: `research/governanca/protocolos/historico-de-arquivo.md`
 | 4 | 2026-08-15 | arquiteto | decisao do dono | reclassificacao | estado aberta -> aceita por decisao direta do dono em 2026-08-15, com criterio declarado; escopo da tarefa derivada e R-14 mais tabela exata | 616807df4a7c |
 | 5 | 2026-08-16 | arquiteto | T-052 | reclassificacao | aceita -> em_tarefa: T-052 criada por ordem direta do dono, prioridade 0, furando o teto de 12 vivas | a862eddf65c5 |
 | 6 | 2026-08-16 | arquiteto | pergunta de validacao do dono | extensao | proveniencia do 1,17 passa de inferida para executada: tabela P7 impressa pelo pattern_search.js | f0dc865d5671 |
+| 7 | 2026-08-25 | diretor | OP-412, aferição de evidência | extensao | OP-412: `medido_em` retro-preenchido com o digest do arquivo NA DATA DA OP, lido do git — gravar o de hoje zeraria o relogio e esconderia as ja movidas | 8736cea7daae |

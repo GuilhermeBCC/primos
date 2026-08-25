@@ -9,6 +9,12 @@ estado: aberta
 origem: T-040 (agente-2, revisor-critico), achados 2 e 4/5 de RC-T-040
 papel_alvo: planejador
 criado_em: 2026-08-15
+medido_em:
+  - research/tarefas/T-040/bundle/arquivos/research/migracao/propriedade.md@b079eb2df8ba
+  - research/tarefas/T-040/bundle/contexto.md@992dd2117e60
+  - research/tarefas/T-040/bundle/instrucoes.md@8aa270767baa
+  - research/tarefas/T-040/bundle/prova-contexto.md@30767d929dba
+  - research/tarefas/T-040/outbox/resultado.md@2396f5915138
 atualizado_em: 2026-08-15
 ---
 

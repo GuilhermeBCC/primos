@@ -8,6 +8,8 @@ classe_defeito: divergencia-nao-comparada
 estado: aberta
 origem: T-043 proposta do executor (agente-3), confirmada por agente-2 (revisor-critico)
 criado_em: 2026-08-16
+medido_em:
+  - research/tarefas/T-043/bundle/arquivos/research/evidencias/externas/MED-C108-razao-ate-1e6.md@354f2cfda811
 atualizado_em: 2026-08-16
 ---
 

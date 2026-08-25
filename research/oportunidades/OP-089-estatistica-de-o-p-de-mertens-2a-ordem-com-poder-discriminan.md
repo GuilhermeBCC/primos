@@ -7,6 +7,8 @@ tipo: pesquisa
 estado: aberta
 origem: objeto do LAB-MERTENS-OSCILACAO-SEGUNDA-ORDEM; D-005 com 2a e ultima tentativa; dono mandou por ciencia na esteira, 2026-08-15
 criado_em: 2026-08-15
+medido_em:
+  - research/labs/mertens-oscilacao-segunda-ordem/lab.md@41b9b35a23cc
 atualizado_em: 2026-08-15
 ---
 

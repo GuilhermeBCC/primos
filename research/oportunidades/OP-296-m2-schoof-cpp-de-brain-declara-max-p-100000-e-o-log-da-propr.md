@@ -8,6 +8,11 @@ classe_defeito: divergencia-nao-comparada
 estado: aberta
 origem: T-084 (parecer RC de agente-3; proposta 1 do executor agente-2)
 criado_em: 2026-08-20
+medido_em:
+  - research/ferramentas/propriedade.js@ace5f3fa1ad1
+  - research/tarefas/T-084/bundle/arquivos/legacy/brain/pesquisas/primos_curva_eliptica/PREPRINT_SCHOOF_M2.md@1cb0139d06fa
+  - research/tarefas/T-084/bundle/arquivos/research/migracao/propriedade.md@32448c02b7c2
+  - research/tarefas/T-084/bundle/instrucoes.md@fb67eb894593
 atualizado_em: 2026-08-20
 ---
 

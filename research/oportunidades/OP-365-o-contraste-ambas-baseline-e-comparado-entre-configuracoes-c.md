@@ -9,6 +9,8 @@ estado: aberta
 origem: RC-T-096
 papel_alvo: planejador
 criado_em: 2026-08-24
+medido_em:
+  - research/tarefas/T-096/bundle/instrucoes.md@7f1b99fd7a43
 atualizado_em: 2026-08-24
 ---
 

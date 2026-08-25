@@ -9,6 +9,8 @@ estado: aberta
 origem: T-073, preflight final de saneamento-b em 2026-08-24
 papel_alvo: revisor-critico
 criado_em: 2026-08-24
+medido_em:
+  - research/revisoes/RC-T-097-a-entrega-sustenta-o-cruzamento-medido-antes-da-mudanca-de-v.md@01a3981cfb62
 atualizado_em: 2026-08-24
 ---
 

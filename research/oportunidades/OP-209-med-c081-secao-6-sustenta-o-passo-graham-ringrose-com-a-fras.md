@@ -9,6 +9,8 @@ estado: aberta
 origem: T-052, achado 1 de RC-T-052 (agente-1)
 papel_alvo: revisor-integrador
 criado_em: 2026-08-19
+medido_em:
+  - research/tarefas/T-052/bundle/arquivos/research/governanca/papeis/revisor-critico.md@d4ce2958c6c5
 atualizado_em: 2026-08-19
 ---
 

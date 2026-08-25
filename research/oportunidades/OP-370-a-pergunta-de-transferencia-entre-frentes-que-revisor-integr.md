@@ -9,6 +9,11 @@ estado: aberta
 origem: T-096
 papel_alvo: montador-contexto
 criado_em: 2026-08-24
+medido_em:
+  - AGENTS.md@e6ae2d1e532e
+  - research/tarefas/T-096/bundle/arquivos/research/governanca/papeis/agente-cientifico.md@9307acc851c8
+  - research/tarefas/T-096/bundle/instrucoes.md@7f1b99fd7a43
+  - research/tarefas/T-096/bundle/papel.md@0ac97eba949a
 atualizado_em: 2026-08-24
 ---
 

@@ -9,6 +9,8 @@ estado: aberta
 origem: T-066
 papel_alvo: montador-contexto
 criado_em: 2026-08-20
+medido_em:
+  - research/ferramentas/validar.js@a38042ddbfe2
 atualizado_em: 2026-08-20
 ---
 

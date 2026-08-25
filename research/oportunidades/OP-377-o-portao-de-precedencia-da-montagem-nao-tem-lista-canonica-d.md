@@ -9,6 +9,12 @@ estado: aberta
 origem: T-078 (montagem, agente-3)
 papel_alvo: montador-contexto
 criado_em: 2026-08-25
+medido_em:
+  - research/tarefas/T-078/bundle/arquivos/legacy/labs/sato_tate_vertical_cliques/teorias/classificacao_cubica_c4_gamma_v1.md@bc5391459757
+  - research/tarefas/T-078/bundle/arquivos/legacy/labs/sato_tate_vertical_cliques/teorias/classificacao_quartica_c4_gamma_v1.md@4bba288f484a
+  - research/tarefas/T-078/bundle/arquivos/legacy/labs/sato_tate_vertical_cliques/teorias/classificacao_quintica_c4_gamma_v1.md@a5216999b1d7
+  - research/tarefas/T-078/bundle/prova-contexto.md@a2c4ac85ab90
+  - research/tarefas/T-078/manifesto-montagem.md@ee01fa1197fe
 atualizado_em: 2026-08-25
 ---
 

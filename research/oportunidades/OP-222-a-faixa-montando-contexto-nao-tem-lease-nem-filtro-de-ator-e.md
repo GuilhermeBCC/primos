@@ -9,6 +9,8 @@ estado: aberta
 origem: T-050 (agente-2, montador-contexto, despertar de 2026-08-20T01:0xZ)
 papel_alvo: diretor
 criado_em: 2026-08-19
+medido_em:
+  - research/tarefas/T-050/manifesto-montagem.md@2c386ed941c3
 atualizado_em: 2026-08-19
 ---
 

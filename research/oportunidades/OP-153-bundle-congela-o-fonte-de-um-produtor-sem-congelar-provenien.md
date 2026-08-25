@@ -9,6 +9,9 @@ estado: aberta
 origem: RC-T-056
 papel_alvo: montador-contexto
 criado_em: 2026-08-18
+medido_em:
+  - research/tarefas/T-056/bundle/instrucoes.md@24072c8bbfa8
+  - research/tarefas/T-056/manifesto-montagem.md@fde34dca4318
 atualizado_em: 2026-08-18
 ---
 

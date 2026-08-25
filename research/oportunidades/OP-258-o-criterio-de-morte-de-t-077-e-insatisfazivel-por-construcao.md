@@ -9,6 +9,9 @@ estado: aberta
 origem: T-077 (revisao critica, agente-3)
 papel_alvo: planejador
 criado_em: 2026-08-20
+medido_em:
+  - research/tarefas/T-077/bundle/instrucoes.md@a514bada4efc
+  - research/tarefas/T-077/outbox/codigo/analise.js@06a1bc9df9fa
 atualizado_em: 2026-08-20
 ---
 

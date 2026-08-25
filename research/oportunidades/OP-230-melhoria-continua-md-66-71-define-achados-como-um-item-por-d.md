@@ -9,6 +9,10 @@ estado: aberta
 origem: T-073 (parecer de agente-3)
 papel_alvo: revisor-critico
 criado_em: 2026-08-19
+medido_em:
+  - research/ferramentas/retrospectiva.js@9df35661cbb0
+  - research/tarefas/T-073/bundle/arquivos/research/ferramentas/retrospectiva.js@a0f8f83fa3dd
+  - research/tarefas/T-073/bundle/arquivos/research/governanca/protocolos/melhoria-continua.md@2d7584ef7c63
 atualizado_em: 2026-08-19
 ---
 

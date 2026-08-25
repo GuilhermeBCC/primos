@@ -8,6 +8,9 @@ estado: aberta
 origem: T-065
 papel_alvo: diretor
 criado_em: 2026-08-18
+medido_em:
+  - research/tarefas/T-065/bundle/arquivos/legacy/labs_archive/relacao_primo_quadrado_avancado/20_Rota_Teorema_Valoracao_Acumulada_Kummer.md@d5fa7cc47d12
+  - research/tarefas/T-065/bundle/arquivos/legacy/labs_archive/relacao_primo_quadrado_avancado/21_Rota_Teorema_Escala_Asintotica_Valoracao_Kummer.md@a47dc92d2317
 atualizado_em: 2026-08-18
 ---
 

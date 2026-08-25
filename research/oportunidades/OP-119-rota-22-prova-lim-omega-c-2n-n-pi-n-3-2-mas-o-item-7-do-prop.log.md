@@ -20,3 +20,4 @@ Append-only. Protocolo: `research/governanca/protocolos/historico-de-arquivo.md`
 | 2 | 2026-08-16 | arquiteto | manual | extensao | corpo preenchido pelo arquiteto: oportunidade, por que vale, custo, criterio de morte e busca de duplicata | 0feec2290025 |
 | 3 | 2026-08-16 | planejador | manual | reclassificacao | tipo registro trocado por defeito/divergencia-nao-comparada: dois valores incompativeis para uma quantidade so, em documentos nunca comparados; a tipagem errada jogava a OP para a classe 5 da fila | 984950332bbc |
 | 4 | 2026-08-16 | planejador | planejar.js | reclassificacao | aceita pelo planejador e encaminhada para T-054; sem esta marca a oportunidade voltaria a ser candidata na proxima rodada | 0f8c7750d9d4 |
+| 5 | 2026-08-25 | diretor | OP-412, aferição de evidência | extensao | OP-412: `medido_em` retro-preenchido com o digest do arquivo NA DATA DA OP, lido do git — gravar o de hoje zeraria o relogio e esconderia as ja movidas | 94c3891e13a1 |

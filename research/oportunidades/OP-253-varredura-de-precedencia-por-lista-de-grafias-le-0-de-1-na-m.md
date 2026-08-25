@@ -9,6 +9,13 @@ estado: aberta
 origem: T-059, portao de precedencia da montagem
 papel_alvo: montador-contexto
 criado_em: 2026-08-20
+medido_em:
+  - legacy/brain/.research/RETRACTIONS.md@662e222bdca8
+  - legacy/brain/.research/STATE.md@1abcb23d25b0
+  - legacy/brain/REGISTRY.md@6b62cde389b4
+  - legacy/labs_archive/ramsey_paley_clique/docs/MARTINGALE_POTENCIAL.md@dad6e882bf3f
+  - research/ferramentas/validar.js@a38042ddbfe2
+  - research/tarefas/T-059/bundle/arquivos/legacy/brain/.research/RETRACTIONS.md@662e222bdca8
 atualizado_em: 2026-08-20
 ---
 

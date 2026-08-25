@@ -9,6 +9,9 @@ estado: aberta
 origem: T-094 (montagem por agente-2)
 papel_alvo: planejador
 criado_em: 2026-08-21
+medido_em:
+  - research/governanca/papeis/planejador.md@e6b7c219f8fe
+  - research/tarefas/T-093/outbox/propostas.md@7c55c512da5b
 atualizado_em: 2026-08-21
 ---
 

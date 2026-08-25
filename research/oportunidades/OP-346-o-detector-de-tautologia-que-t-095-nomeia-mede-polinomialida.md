@@ -9,6 +9,13 @@ estado: aberta
 origem: T-095 (montagem, agente-3)
 papel_alvo: planejador
 criado_em: 2026-08-21
+medido_em:
+  - research/evidencias/detector-tautologia-v2.js@9f3377710c1d
+  - research/tarefas/T-053/outbox/codigo/gate_orbitas_s1_311.js@57d84e662331
+  - research/tarefas/T-095/bundle/arquivos/legacy/labs/sato_tate_vertical_cliques/DOSSIE_C6.md@6700f1b4bd94
+  - research/tarefas/T-095/bundle/arquivos/research/evidencias/detector-tautologia-v2.js@9f3377710c1d
+  - research/tarefas/T-095/bundle/arquivos/research/governanca/papeis/revisor-critico.md@6107f18ff7e9
+  - research/tarefas/T-095/bundle/instrucoes.md@67febf92565c
 atualizado_em: 2026-08-21
 ---
 

@@ -7,6 +7,8 @@ tipo: registro
 estado: em_tarefa
 origem: auditoria de claims lote 1, 10/ago
 criado_em: 2026-08-10
+medido_em:
+  - research/migracao/auditorias/claims-lote1-2026-08-10.md@7aa72e192549
 atualizado_em: 2026-08-11
 ---
 

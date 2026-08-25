@@ -9,6 +9,11 @@ estado: aberta
 origem: T-052 rodada 2, proposta do executor agente-2 confirmada pelo revisor-critico agente-3 em 2026-08-21
 papel_alvo: revisor-integrador
 criado_em: 2026-08-21
+medido_em:
+  - AGENTS.md@e6ae2d1e532e
+  - legacy/brain/REGISTRY.md@c11f467aa6b2
+  - research/tarefas/T-052/bundle/arquivos/legacy/brain/REGISTRY.md@c11f467aa6b2
+  - research/tarefas/T-052/bundle/arquivos/research/governanca/papeis/revisor-critico.md@6107f18ff7e9
 atualizado_em: 2026-08-21
 ---
 

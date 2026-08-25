@@ -8,6 +8,8 @@ estado: aberta
 origem: T-072 / RES-T-072 secao 9.4, conferido em parecer de agente-3
 papel_alvo: montador-contexto
 criado_em: 2026-08-24
+medido_em:
+  - research/tarefas/T-072/bundle/prova-contexto.md@71a7f704bf3c
 atualizado_em: 2026-08-24
 ---
 

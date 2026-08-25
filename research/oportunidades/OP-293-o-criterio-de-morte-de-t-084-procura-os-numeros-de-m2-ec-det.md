@@ -9,6 +9,11 @@ estado: aberta
 origem: T-084 (montagem)
 papel_alvo: planejador
 criado_em: 2026-08-20
+medido_em:
+  - legacy/brain/pesquisas/primos_curva_eliptica/PREPRINT_SCHOOF_M2.md@1cb0139d06fa
+  - research/tarefas/T-084/bundle/arquivos/legacy/brain/REGISTRY.md@6b62cde389b4
+  - research/tarefas/T-084/bundle/arquivos/legacy/brain/pesquisas/primos_curva_eliptica/PREPRINT_SCHOOF_M2.md@1cb0139d06fa
+  - research/tarefas/T-084/bundle/arquivos/legacy/brain/pesquisas/primos_curva_eliptica/resultados/resultados_m2_ec_2026-05-14.md@3bcd27e773f6
 atualizado_em: 2026-08-20
 ---
 

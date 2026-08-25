@@ -8,6 +8,8 @@ estado: aberta
 origem: T-062
 papel_alvo: revisor-critico
 criado_em: 2026-08-18
+medido_em:
+  - research/tarefas/T-062/outbox/propostas.md@cf16faa781b5
 atualizado_em: 2026-08-18
 ---
 

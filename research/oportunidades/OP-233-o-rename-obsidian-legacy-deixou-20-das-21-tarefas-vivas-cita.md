@@ -9,6 +9,10 @@ estado: aberta
 origem: T-045, montagem de agente-1 em 2026-08-20
 papel_alvo: montador-contexto
 criado_em: 2026-08-20
+medido_em:
+  - AGENTS.md@8981c1de132b
+  - research/ferramentas/validar.js@a38042ddbfe2
+  - research/tarefas/T-045/bundle/instrucoes.md@cdfbda630350
 atualizado_em: 2026-08-20
 ---
 

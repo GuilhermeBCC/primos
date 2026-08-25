@@ -8,6 +8,8 @@ classe_defeito: divergencia-nao-comparada
 estado: em_tarefa
 origem: inventario sato_tate, 05/ago
 criado_em: 2026-08-10
+medido_em:
+  - research/governanca/papeis/revisor-critico.md@0e7987980755
 atualizado_em: 2026-08-11
 ---
 

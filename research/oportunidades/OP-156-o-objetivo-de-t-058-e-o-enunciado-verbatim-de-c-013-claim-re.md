@@ -9,6 +9,10 @@ estado: aberta
 origem: T-058
 papel_alvo: diretor
 criado_em: 2026-08-18
+medido_em:
+  - research/entregas/T-014-retratacoes.md@9f9120ced893
+  - research/entregas/T-033-revisao-critica.md@3ab7a20cf930
+  - research/ferramentas/validar.js@a38042ddbfe2
 atualizado_em: 2026-08-18
 ---
 

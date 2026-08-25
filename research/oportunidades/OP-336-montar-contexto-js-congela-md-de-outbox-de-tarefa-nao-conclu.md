@@ -9,6 +9,8 @@ estado: aberta
 origem: T-068 (agente-2, montador-contexto)
 papel_alvo: montador-contexto
 criado_em: 2026-08-21
+medido_em:
+  - research/tarefas/T-067/outbox/resultado.md@e69655b96988
 atualizado_em: 2026-08-21
 ---
 

@@ -9,6 +9,10 @@ estado: aberta
 origem: T-042
 papel_alvo: montador-contexto
 criado_em: 2026-08-16
+medido_em:
+  - research/tarefas/T-042/bundle/arquivos/obsidian/brain/REGISTRY.md@ee1c03ccab36
+  - research/tarefas/T-042/bundle/instrucoes.md@3cb8ec580e6b
+  - research/tarefas/T-042/outbox/resultado.md@e085d1a333bc
 atualizado_em: 2026-08-16
 ---
 

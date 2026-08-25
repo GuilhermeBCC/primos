@@ -9,6 +9,8 @@ origem: relatorio externo Discovery Harness 2026-08-15 (c6_report.json), artefat
 destino: lab
 papel_alvo: planejador
 criado_em: 2026-08-15
+medido_em:
+  - research/labs/sato-tate-vertical-cliques/lab.md@344041a8907d
 atualizado_em: 2026-08-15
 ---
 

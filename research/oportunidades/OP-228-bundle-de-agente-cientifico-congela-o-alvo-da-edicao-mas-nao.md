@@ -9,6 +9,10 @@ estado: aberta
 origem: T-073
 papel_alvo: montador-contexto
 criado_em: 2026-08-19
+medido_em:
+  - research/tarefas/T-073/bundle/arquivos/research/ferramentas/retrospectiva.js@a0f8f83fa3dd
+  - research/tarefas/T-073/bundle/instrucoes.md@403988ab550a
+  - research/tarefas/T-073/bundle/papel.md@e0939989d830
 atualizado_em: 2026-08-19
 ---
 

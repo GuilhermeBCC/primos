@@ -8,6 +8,8 @@ estado: aberta
 origem: T-085 (proposta 3, confirmada por agente-3)
 papel_alvo: montador-contexto
 criado_em: 2026-08-20
+medido_em:
+  - research/tarefas/T-085/outbox/codigo/medicao.js@68f473c7b925
 atualizado_em: 2026-08-20
 ---
 

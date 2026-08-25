@@ -9,6 +9,9 @@ estado: aberta
 origem: T-045 (proposta 3 do executor agente-3, encaminhada por agente-5 no parecer RC-T-045)
 papel_alvo: montador-contexto
 criado_em: 2026-08-16
+medido_em:
+  - research/tarefas/T-045/bundle/prova-contexto.md@bda91ec4cc0a
+  - research/tarefas/T-045/outbox/resultado.md@6449378762d6
 atualizado_em: 2026-08-16
 ---
 

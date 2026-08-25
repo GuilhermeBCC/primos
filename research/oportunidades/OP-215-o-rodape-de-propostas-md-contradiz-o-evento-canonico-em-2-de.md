@@ -9,6 +9,9 @@ estado: aberta
 origem: T-057 (atestado de rito, revisor-integrador, agente-3)
 papel_alvo: revisor-critico
 criado_em: 2026-08-19
+medido_em:
+  - research/ferramentas/oportunidades.js@35f60ed1c457
+  - research/ferramentas/propor.js@25abc223ec08
 atualizado_em: 2026-08-19
 ---
 

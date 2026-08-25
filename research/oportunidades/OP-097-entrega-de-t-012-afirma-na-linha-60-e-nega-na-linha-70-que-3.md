@@ -9,6 +9,8 @@ estado: aberta
 origem: painel de refutadores da OP-023
 papel_alvo: revisor-critico
 criado_em: 2026-08-15
+medido_em:
+  - research/entregas/T-012-w3.md@38c77dafbd6b
 atualizado_em: 2026-08-15
 ---
 

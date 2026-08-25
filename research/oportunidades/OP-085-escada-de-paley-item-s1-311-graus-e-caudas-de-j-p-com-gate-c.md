@@ -7,6 +7,8 @@ tipo: pesquisa
 estado: em_tarefa
 origem: estado do lab sato-tate-vertical-cliques; SCHEDULER legado S1-311 READY; dono mandou por ciencia na esteira, 2026-08-15
 criado_em: 2026-08-15
+medido_em:
+  - research/labs/sato-tate-vertical-cliques/lab.md@344041a8907d
 atualizado_em: 2026-08-15
 ---
 

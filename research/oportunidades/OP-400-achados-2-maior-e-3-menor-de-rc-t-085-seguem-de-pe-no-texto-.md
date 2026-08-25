@@ -9,6 +9,9 @@ estado: aberta
 origem: T-085 rodada 2, resolucao de RC-T-085 por agente-3
 papel_alvo: agente-cientifico
 criado_em: 2026-08-25
+medido_em:
+  - legacy/brain/codigo/pesquisas/primos_curva_eliptica/hecke_ap.js@6ece5c5fdbe0
+  - research/tarefas/T-085/outbox/resultado.md@e8477ff444b6
 atualizado_em: 2026-08-25
 ---
 

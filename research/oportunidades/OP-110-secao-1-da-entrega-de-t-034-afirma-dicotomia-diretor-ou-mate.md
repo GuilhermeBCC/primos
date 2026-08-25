@@ -9,6 +9,8 @@ estado: aberta
 origem: T-034 (agente-2, revisor-critico, fechamento de em_revisao)
 papel_alvo: diretor
 criado_em: 2026-08-16
+medido_em:
+  - research/tarefas/T-034/outbox/resultado.md@b81906b25804
 atualizado_em: 2026-08-16
 ---
 

@@ -8,6 +8,8 @@ estado: aberta
 origem: T-034 proposta do executor (agente-1), confirmada por agente-3
 papel_alvo: curador
 criado_em: 2026-08-15
+medido_em:
+  - research/tarefas/T-034/outbox/propostas.md@90f688b31545
 atualizado_em: 2026-08-15
 ---
 

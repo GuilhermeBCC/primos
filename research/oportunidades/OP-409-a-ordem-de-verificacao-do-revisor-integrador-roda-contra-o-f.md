@@ -9,6 +9,11 @@ estado: aberta
 origem: T-048, revisao critica de merito da reentrega (agente-2, 2026-08-25), secao 8 declarada e nao roteada pelo executor
 papel_alvo: revisor-integrador
 criado_em: 2026-08-25
+medido_em:
+  - research/tarefas/T-048/bundle/arquivos/research/ferramentas/labs.js@f4a86e8e5cba
+  - research/tarefas/T-048/bundle/prova-contexto.md@9073f971dfed
+  - research/tarefas/T-048/outbox/propostas.md@7aa2bfee9f68
+  - research/tarefas/T-048/outbox/resultado.md@ebb9b978d994
 atualizado_em: 2026-08-25
 ---
 

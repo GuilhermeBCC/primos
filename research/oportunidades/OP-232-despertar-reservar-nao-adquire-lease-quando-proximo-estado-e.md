@@ -9,6 +9,9 @@ estado: aberta
 origem: T-053
 papel_alvo: montador-contexto
 criado_em: 2026-08-20
+medido_em:
+  - research/tarefas/T-053/bundle/prova-contexto.md@a914831d6032
+  - research/tarefas/T-053/manifesto-montagem.md@8498a54f6145
 atualizado_em: 2026-08-20
 ---
 

@@ -9,6 +9,9 @@ estado: aberta
 origem: T-079
 papel_alvo: revisor-critico
 criado_em: 2026-08-20
+medido_em:
+  - research/governanca/papeis/revisor-critico.md@6107f18ff7e9
+  - research/tarefas/T-079/bundle/arquivos/research/governanca/protocolos/melhoria-continua.md@2d7584ef7c63
 atualizado_em: 2026-08-20
 ---
 

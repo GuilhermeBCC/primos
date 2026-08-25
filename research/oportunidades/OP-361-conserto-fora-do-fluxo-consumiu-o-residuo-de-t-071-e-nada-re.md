@@ -9,6 +9,10 @@ estado: aberta
 origem: T-071
 papel_alvo: montador-contexto
 criado_em: 2026-08-24
+medido_em:
+  - lib/legado.js@8958f343c784
+  - research/tarefas/T-071/bundle/prova-contexto.md@a6fa7b66ebd2
+  - research/testes/operacao.test.js@049956260ed3
 atualizado_em: 2026-08-24
 ---
 

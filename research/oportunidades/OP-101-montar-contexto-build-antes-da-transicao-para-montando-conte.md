@@ -9,6 +9,11 @@ estado: aberta
 origem: T-042 (agente-1, montador-contexto)
 papel_alvo: montador-contexto
 criado_em: 2026-08-15
+medido_em:
+  - research/governanca/papeis/montador-contexto.md@36a94ab552cb
+  - research/tarefas/T-042/bundle/instrucoes.md@3cb8ec580e6b
+  - research/tarefas/T-042/bundle/prova-contexto.md@4dca09f527fa
+  - research/tarefas/T-042/manifesto-montagem.md@8d3748324bc2
 atualizado_em: 2026-08-15
 ---
 

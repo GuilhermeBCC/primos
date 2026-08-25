@@ -9,6 +9,8 @@ estado: aberta
 origem: T-103 (agente-3, revisor-critico, despertar de 2026-08-24T19:46Z)
 papel_alvo: planejador
 criado_em: 2026-08-24
+medido_em:
+  - research/tarefas/T-103/bundle/prova-contexto.md@01ddd7a1dbfa
 atualizado_em: 2026-08-24
 ---
 

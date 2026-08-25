@@ -8,6 +8,8 @@ papel_alvo: revisor-integrador
 estado: aberta
 origem: T-043 (agente-2, revisor-critico), secao 'O que nao caiu' de RC-T-043
 criado_em: 2026-08-16
+medido_em:
+  - research/tarefas/T-043/bundle/arquivos/research/governanca/papeis/revisor-critico.md@4f9f9dfd6a6d
 atualizado_em: 2026-08-16
 ---
 

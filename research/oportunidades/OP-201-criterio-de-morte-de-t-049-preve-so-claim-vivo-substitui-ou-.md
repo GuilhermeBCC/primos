@@ -8,6 +8,9 @@ estado: aberta
 origem: T-049 (proposta 4 do executor agente-1, confirmada por agente-2; conflito C3 de prova-contexto.md)
 papel_alvo: planejador
 criado_em: 2026-08-19
+medido_em:
+  - research/tarefas/T-049/bundle/arquivos/legacy/brain/.research/RETRACTIONS.md@662e222bdca8
+  - research/tarefas/T-049/bundle/arquivos/legacy/brain/REGISTRY.md@6b62cde389b4
 atualizado_em: 2026-08-19
 ---
 

@@ -9,6 +9,11 @@ estado: aberta
 origem: T-048, preflight de encerramento do revisor-integrador em 2026-08-25T18:52Z
 papel_alvo: diretor
 criado_em: 2026-08-25
+medido_em:
+  - research/ferramentas/oportunidades.js@35f60ed1c457
+  - research/ferramentas/validar.js@a38042ddbfe2
+  - research/oportunidades/OP-410-recusa-por-separacao-na-selecao-nao-e-contada-entao-a-tarefa-.md@d654eae6baf8
+  - research/tarefas/T-048/outbox/propostas.md@7aa2bfee9f68
 atualizado_em: 2026-08-25
 ---
 

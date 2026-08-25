@@ -17,6 +17,7 @@ const { acquireLease, readLease, releaseLease, renewLease } = require("../ferram
 const { createTask, listTasks, readTask, recoverTask, transitionTask } = require("../ferramentas/tarefas.js");
 const { despertar, prioridadeEfetiva, selecionar } = require("../ferramentas/despertar.js");
 const { planejar, triar } = require("../ferramentas/planejar.js");
+const { aferir, digestDe, formatarDeclaracao, resumo } = require("../ferramentas/evidencia.js");
 const { caminhoLegado, raizLegada } = require("../../lib/legado.js");
 const { createHistory } = require("../ferramentas/historico.js");
 const { semTarefaViva } = require("../ferramentas/labs.js");
@@ -2456,6 +2457,67 @@ test("OP-404: tarefa sem ator elegivel escala ao diretor, em vez de sumir da fil
     assert.equal(r.ordem.papel, "diretor");
     assert.equal(r.ordem.proximo_estado, null, "reservar nao pode julgar qual saida cabe");
     assert(/sem ator elegivel/.test(r.ordem.titulo), r.ordem.titulo);
+  } finally {
+    fs.rmSync(raiz, { recursive: true, force: true });
+  }
+});
+
+test("OP-412: evidencia movida barra a triagem, e recertificar destrava", () => {
+  // O envelhecimento medido em 2026-08-25 sobre as 243 abertas: 90 de 219 (41%) tinham um
+  // arquivo citado alterado DEPOIS de a OP nascer, e a proporcao subia com a idade --
+  // 23% (0-2 dias), 42% (3-7), 47% (8-14). Nada ligava a afirmacao ao que ela mediu, entao
+  // o documento continuava `aberta` carregando premissa que ja nao era verdade.
+  const raiz = fs.mkdtempSync(path.join(os.tmpdir(), "research-evidencia-"));
+  try {
+    const alvo = path.join(raiz, "medido.js");
+    fs.writeFileSync(alvo, "const x = 1;\n");
+    const rel = path.relative(process.cwd(), alvo).split(path.sep).join("/");
+
+    // Fora do projeto nao e evidencia deste repositorio.
+    assert.equal(digestDe(rel), null, "arquivo fora do raiz do projeto nao deve ser digerido");
+
+    // Dentro do projeto: intacta enquanto ninguem mexe.
+    const dentro = "research/ferramentas/evidencia.js";
+    const d = digestDe(dentro);
+    assert.match(d, /^[0-9a-f]{12}$/);
+    let v = aferir({ medido_em: [formatarDeclaracao(dentro, d)] });
+    assert.equal(v.desatualizada, false);
+    assert.equal(v.intactos.length, 1);
+    assert.match(resumo(v), /intacta/);
+
+    // Digest velho = evidencia movida.
+    v = aferir({ medido_em: [`${dentro}@000000000000`] });
+    assert.equal(v.desatualizada, true);
+    assert.equal(v.movidos.length, 1);
+
+    // Arquivo que sumiu e caso proprio: o conserto e reapontar, nao reler.
+    v = aferir({ medido_em: ["research/ferramentas/nao-existe.js@abcabcabcabc"] });
+    assert.equal(v.sumidos.length, 1);
+    assert.equal(v.desatualizada, true);
+
+    // Declarado sem digest nao conta como conferido -- seria o carimbo que o modulo evita.
+    v = aferir({ medido_em: [dentro] });
+    assert.equal(v.semBase.length, 1);
+    assert.equal(v.intactos.length, 0);
+    assert.equal(v.desatualizada, false, "sem base nao afirmamos que envelheceu");
+
+    // Ausencia de `medido_em` NAO recusa: retroativo obrigatorio ja mordeu o repo duas vezes.
+    v = aferir({});
+    assert.equal(v.declarou, false);
+    assert.equal(v.desatualizada, false);
+
+    // A triagem: a mesma OP passa ou e recusada so pelo veredito da evidencia.
+    const base = {
+      id: "OP-999", tipo: "defeito", estado: "aberta", destino: "tarefa",
+      titulo: "t", oportunidade: "corpo preenchido", morte: "criterio declarado",
+    };
+    assert.deepEqual(triar({ ...base, evidencia: aferir({ medido_em: [formatarDeclaracao(dentro, d)] }) }, []), []);
+    const recusas = triar({ ...base, evidencia: aferir({ medido_em: [`${dentro}@000000000000`] }) }, []);
+    assert.equal(recusas.length, 1);
+    assert.match(recusas[0], /MOVIDA/);
+    assert.match(recusas[0], /gravar-medicao --id OP-999/);
+    // Sem declaracao continua triavel.
+    assert.deepEqual(triar({ ...base, evidencia: aferir({}) }, []), []);
   } finally {
     fs.rmSync(raiz, { recursive: true, force: true });
   }

@@ -9,6 +9,9 @@ estado: aberta
 origem: T-093
 papel_alvo: agente-cientifico
 criado_em: 2026-08-21
+medido_em:
+  - research/tarefas/T-093/bundle/arquivos/legacy/brain/pesquisas/primos_curva_eliptica/R3_ZEROS_LE_12528a1.md@fe29a7802258
+  - research/tarefas/T-093/bundle/instrucoes.md@0cad7a50c606
 atualizado_em: 2026-08-21
 ---
 

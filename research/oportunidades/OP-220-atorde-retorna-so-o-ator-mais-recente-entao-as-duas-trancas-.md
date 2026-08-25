@@ -5,10 +5,20 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: residuo-de-conserto
-estado: aberta
+estado: encerrada
 origem: T-070 (parecer de merito RC-T-070, agente-1; rota decidida pelo integrador agente-2)
 papel_alvo: diretor
 criado_em: 2026-08-19
+medido_em:
+  - AGENTS.md@8981c1de132b
+  - research/ferramentas/despertar.js@daca7054afff
+  - research/ferramentas/tarefas.js@6b169d230933
+  - research/tarefas/T-070/bundle/arquivos/research/ferramentas/despertar.js@18c861d849a7
+  - research/tarefas/T-070/bundle/arquivos/research/ferramentas/tarefas.js@d8c0a7002701
+  - research/tarefas/T-070/bundle/arquivos/research/governanca/PAPEIS.md@e2d66730edf5
+  - research/tarefas/T-070/bundle/arquivos/research/governanca/papeis/revisor-integrador.md@6d1db5e8a034
+  - research/testes/nucleo.test.js@98af3e7117a1
+  - research/testes/operacao.test.js@e006f61257e8
 atualizado_em: 2026-08-19
 ---
 
@@ -259,4 +269,26 @@ hoje não existe — é o que a `OP-404` pede.
 
 ## Decisão
 
-<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+**Encerrada em 2026-08-25.** `atorDe` ganhou o par `atoresDe(eventos, destino, origem?)`, que
+devolve TODOS os atores de uma transicao em vez do mais recente, e as trancas de separacao
+passaram a ler o conjunto: `devolvedores`, `criticoAbriu`, `criticoFechou`, `devolveram`,
+`juizesDeMerito`, `executoresAnteriores`, `executores`, mais os campos de projecao
+`ator_revisao`, `ator_devolucao` e `ator_entrega`. `ator_montagem` e `ator_merito` seguem
+singulares de proposito. `despertar.js` ganhou `envolve(campo, ator)`, que aceita conjunto ou
+escalar, porque comparar array com `===` seria sempre falso e o filtro sumiria em silencio.
+
+`OP-406` mediu ao vivo em `T-085` o caso que faltava: com a leitura singular, o executor da
+rodada 1 fechava `em_conformidade -> concluida` sobre uma entrega cujas secoes 1-3 e 5-7 eram
+o proprio `resultado.md` dele, byte a byte. A justificativa que eu havia escrito para deixar
+as leituras do executor singulares — que mudar reintroduziria a livelock de `T-070` — **era
+falsa**: a excecao de `T-070` retorna ANTES dessas linhas.
+
+Fechar a memoria abriu um buraco proprio, consertado junto e registrado em `OP-410`: com o
+conjunto elegivel esgotado, cinco tarefas vivas em `em_conformidade` deixavam de ter ator, e
+a recusa na SELECAO nao era contada — entao o muro nunca disparava e elas sumiam da fila.
+
+Suite: 128/128, com tres testes novos para `OP-220`/`OP-406` e dois para `OP-410`.
+
+Esta OP ficou `aberta` seis dias depois de consertada, e so foi fechada quando a medicao de
+`OP-412` a mostrou entre as dez piores — 30 mudancas na propria evidencia desde 2026-08-19.
+E o mesmo envelhecimento, visto de dentro.

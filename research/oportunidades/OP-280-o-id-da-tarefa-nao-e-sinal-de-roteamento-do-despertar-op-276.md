@@ -9,6 +9,9 @@ estado: aberta
 origem: T-082 (medido ao montar, ordem de montador-contexto de 2026-08-20)
 papel_alvo: diretor
 criado_em: 2026-08-20
+medido_em:
+  - research/ferramentas/oportunidades.js@35f60ed1c457
+  - research/migracao/propriedade.md@32448c02b7c2
 atualizado_em: 2026-08-20
 ---
 

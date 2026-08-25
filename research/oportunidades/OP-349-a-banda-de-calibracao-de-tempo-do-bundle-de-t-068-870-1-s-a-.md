@@ -9,6 +9,8 @@ estado: aberta
 origem: T-068, proposta 1 do executor (agente-1), confirmada pelo revisor-critico agente-2
 papel_alvo: montador-contexto
 criado_em: 2026-08-21
+medido_em:
+  - research/tarefas/T-068/bundle/arquivos/research/governanca/papeis/revisor-critico.md@6107f18ff7e9
 atualizado_em: 2026-08-21
 ---
 

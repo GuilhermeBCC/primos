@@ -18,3 +18,4 @@ Append-only. Protocolo: `research/governanca/protocolos/historico-de-arquivo.md`
 |--:|------|-------|--------|--------------|--------|---------------|
 | 1 | 2026-08-18 | sistema | T-060 | criacao | achado em T-060: o CSV congelado da Rota 18 nao tem coluna de discrepancia e ainda filtra as linhas de contagem zero, entao o erro zero que ela publica nao e reproduzivel a partir do artefato | 73f523f5e4a5 |
 | 2 | 2026-08-18 | revisor-critico | T-060 | correcao | corpo preenchido por agente-2 no encaminhamento das propostas de T-060 (parecer RC-T-060): medicao regenerada do disco, criterio de morte e busca de duplicata escritos | 1f24c1cc9d0b |
+| 3 | 2026-08-25 | diretor | OP-412, aferição de evidência | extensao | OP-412: `medido_em` retro-preenchido com o digest do arquivo NA DATA DA OP, lido do git — gravar o de hoje zeraria o relogio e esconderia as ja movidas | d6bb6814f06f |

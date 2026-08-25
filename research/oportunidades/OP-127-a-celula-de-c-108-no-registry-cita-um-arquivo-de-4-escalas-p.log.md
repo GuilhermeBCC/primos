@@ -18,3 +18,4 @@ Append-only. Protocolo: `research/governanca/protocolos/historico-de-arquivo.md`
 |--:|------|-------|--------|--------------|--------|---------------|
 | 1 | 2026-08-16 | sistema | T-043 proposta do executor (agente-3), confirmada por agente-2 (revisor-critico) | criacao | achado em T-043 proposta do executor (agente-3), confirmada por agente-2 (revisor-critico): a celula de C-108 no REGISTRY cita um arquivo de 4 escalas para uma medicao de 9 escalas que ele nao contem | f7e7759591e2 |
 | 2 | 2026-08-16 | revisor-critico | T-043 (agente-2, revisor-critico) | extensao | corpo preenchido por quem confirmou a proposta: oportunidade falseavel, por que vale, custo, criterio de morte e busca de duplicata | c0257c1529f2 |
+| 3 | 2026-08-25 | diretor | OP-412, aferição de evidência | extensao | OP-412: `medido_em` retro-preenchido com o digest do arquivo NA DATA DA OP, lido do git — gravar o de hoje zeraria o relogio e esconderia as ja movidas | 87acd067761c |

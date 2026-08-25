@@ -9,6 +9,8 @@ estado: aberta
 origem: T-095 (RES-T-095 secao 7.5, confirmado por recontagem independente do critico)
 papel_alvo: planejador
 criado_em: 2026-08-21
+medido_em:
+  - research/tarefas/T-095/outbox/codigo-gate-tautologia.js@76ed092c8efe
 atualizado_em: 2026-08-21
 ---
 

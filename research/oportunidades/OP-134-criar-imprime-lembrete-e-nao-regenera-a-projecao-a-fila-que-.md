@@ -9,6 +9,8 @@ estado: aberta
 origem: T-044 (agente-2, revisor-critico), medido ao encaminhar as propostas do executor
 papel_alvo: curador
 criado_em: 2026-08-16
+medido_em:
+  - research/governanca/protocolos/oportunidades.md@9135522ec8d9
 atualizado_em: 2026-08-16
 ---
 

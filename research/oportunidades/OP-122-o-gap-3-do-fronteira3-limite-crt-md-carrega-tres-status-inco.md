@@ -9,6 +9,9 @@ estado: aberta
 origem: T-042
 papel_alvo: revisor-integrador
 criado_em: 2026-08-16
+medido_em:
+  - AGENTS.md@73823f83c34b
+  - research/tarefas/T-042/outbox/resultado.md@e085d1a333bc
 atualizado_em: 2026-08-16
 ---
 

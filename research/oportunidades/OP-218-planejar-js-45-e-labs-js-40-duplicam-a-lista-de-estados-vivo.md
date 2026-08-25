@@ -9,6 +9,8 @@ estado: aberta
 origem: T-070
 papel_alvo: planejador
 criado_em: 2026-08-19
+medido_em:
+  - research/tarefas/T-070/bundle/arquivos/research/ferramentas/tarefas.js@d8c0a7002701
 atualizado_em: 2026-08-19
 ---
 

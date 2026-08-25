@@ -9,6 +9,8 @@ estado: aberta
 origem: T-074 (montagem, agente-1)
 papel_alvo: diretor
 criado_em: 2026-08-24
+medido_em:
+  - research/tarefas/T-053/outbox/codigo/modelo_p_u_blind.js@1d068573a6ad
 atualizado_em: 2026-08-24
 ---
 

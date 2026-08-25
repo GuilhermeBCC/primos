@@ -9,6 +9,10 @@ estado: aberta
 origem: T-049 (agente-3, montador-contexto)
 papel_alvo: montador-contexto
 criado_em: 2026-08-19
+medido_em:
+  - AGENTS.md@8981c1de132b
+  - research/tarefas/T-049/bundle/contexto.md@3e77d58cbc21
+  - research/tarefas/T-049/manifesto-montagem.md@2f5edd45a227
 atualizado_em: 2026-08-19
 ---
 

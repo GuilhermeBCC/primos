@@ -8,6 +8,8 @@ classe_defeito: passivo-cientifico
 estado: aberta
 origem: RC-T-091 (parecer de merito de T-091), medido por grep no fonte congelado do bundle
 criado_em: 2026-08-21
+medido_em:
+  - research/tarefas/T-091/bundle/prova-contexto.md@4018baef3254
 atualizado_em: 2026-08-21
 ---
 

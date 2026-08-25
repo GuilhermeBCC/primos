@@ -8,6 +8,11 @@ estado: aberta
 origem: T-037 (agente-2, revisor-critico), achado E do parecer de merito
 papel_alvo: revisor-integrador
 criado_em: 2026-08-15
+medido_em:
+  - research/migracao/inventario-bruto/sato-s1-provas.jsonl@ec3ca1800a4d
+  - research/tarefas/T-037/bundle/arquivos/obsidian/brain/.research/RETRACTIONS.md@662e222bdca8
+  - research/tarefas/T-037/bundle/arquivos/obsidian/labs/sato_tate_vertical_cliques/teorias/prova_composicao_j_2u_v1.md@97d33199d6d6
+  - research/tarefas/T-037/bundle/arquivos/obsidian/labs/sato_tate_vertical_cliques/teorias/prova_monomios_t5_g1_g2_v1.md@1c6b36cfa91d
 atualizado_em: 2026-08-15
 ---
 

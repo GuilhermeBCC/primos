@@ -18,3 +18,4 @@ Append-only. Protocolo: `research/governanca/protocolos/historico-de-arquivo.md`
 |--:|------|-------|--------|--------------|--------|---------------|
 | 1 | 2026-08-19 | sistema | RC-T-049 (parecer bloqueante de agente-2 sobre RES-T-049) | criacao | achado em RC-T-049 (parecer bloqueante de agente-2 sobre RES-T-049): a convencao da coluna Evidencia do REGISTRY nunca foi escrita: nas quatro linhas nao-aprovadas (C-004, C-012, C-034, C-046) ela carrega a evidencia do status e nao suporte ao claim, e nas aprovadas carrega suporte | e61693e30ace |
 | 2 | 2026-08-19 | revisor-critico | manual | correcao | corpo preenchido por agente-2: causa-raiz do achado bloqueante de RC-T-049 | 19de641bd458 |
+| 3 | 2026-08-25 | diretor | OP-412, aferição de evidência | extensao | OP-412: `medido_em` retro-preenchido com o digest do arquivo NA DATA DA OP, lido do git — gravar o de hoje zeraria o relogio e esconderia as ja movidas | 90491acbdc1c |

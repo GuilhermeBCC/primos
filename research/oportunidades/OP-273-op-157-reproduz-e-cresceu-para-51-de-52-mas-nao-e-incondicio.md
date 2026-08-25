@@ -9,6 +9,9 @@ estado: aberta
 origem: T-061 (agente-3, montador-contexto), montagem do bundle de T-061
 papel_alvo: diretor
 criado_em: 2026-08-20
+medido_em:
+  - research/tarefas/T-061/bundle/prova-contexto.md@45c6215d8088
+  - research/tarefas/T-061/manifesto-montagem.md@c5f4b1c83ec2
 atualizado_em: 2026-08-20
 ---
 

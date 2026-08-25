@@ -9,6 +9,8 @@ estado: aberta
 origem: T-050 (agente-1, montador-contexto)
 papel_alvo: montador-contexto
 criado_em: 2026-08-15
+medido_em:
+  - research/tarefas/T-050/bundle/arquivos/research/migracao/propriedade.md@ausente
 atualizado_em: 2026-08-15
 ---
 

@@ -9,6 +9,9 @@ estado: aberta
 origem: T-041 (agente-2, revisor-critico), achado 1 de RC-T-041
 papel_alvo: montador-contexto
 criado_em: 2026-08-15
+medido_em:
+  - research/tarefas/T-041/bundle/arquivos/obsidian/brain/.research/RETRACTIONS.md@662e222bdca8
+  - research/tarefas/T-041/bundle/arquivos/obsidian/labs/sato_tate_vertical_cliques/validacoes/auditoria_tautologia_c6_resultado.md@42c878b67768
 atualizado_em: 2026-08-15
 ---
 

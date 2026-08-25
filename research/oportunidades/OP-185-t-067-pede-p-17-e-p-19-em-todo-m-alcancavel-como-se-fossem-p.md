@@ -9,6 +9,8 @@ estado: aberta
 origem: T-067 (agente-2, montador-contexto)
 papel_alvo: planejador
 criado_em: 2026-08-18
+medido_em:
+  - research/tarefas/T-067/outbox/propostas.md@8771b3347d00
 atualizado_em: 2026-08-18
 ---
 

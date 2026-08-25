@@ -8,6 +8,8 @@ classe_defeito: conclusao-alem-da-amostra
 estado: em_tarefa
 origem: T-033
 criado_em: 2026-08-14
+medido_em:
+  - research/evidencias/externas/MED-C108-razao-ate-1e6.md@ausente
 atualizado_em: 2026-08-15
 ---
 

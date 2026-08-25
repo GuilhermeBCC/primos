@@ -7,6 +7,8 @@ tipo: pesquisa
 estado: aberta
 origem: objeto do LAB-CURVAS-ELIPTICAS-SCHOOF formulado por T-034; dono mandou por ciencia na esteira, 2026-08-15
 criado_em: 2026-08-15
+medido_em:
+  - research/labs/curvas-elipticas-schoof/lab.md@fdaaea490780
 atualizado_em: 2026-08-15
 ---
 

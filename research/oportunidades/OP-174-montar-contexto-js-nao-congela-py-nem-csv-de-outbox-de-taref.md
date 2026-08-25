@@ -9,6 +9,10 @@ estado: aberta
 origem: T-065 (agente-3, montador-contexto)
 papel_alvo: montador-contexto
 criado_em: 2026-08-18
+medido_em:
+  - research/tarefas/T-063/outbox/contagem-carries.py@f1d7dc1717a5
+  - research/tarefas/T-063/outbox/resultado.md@bc986b5992d5
+  - research/tarefas/T-065/outbox/contagem-carries.py@2f2188731941
 atualizado_em: 2026-08-18
 ---
 

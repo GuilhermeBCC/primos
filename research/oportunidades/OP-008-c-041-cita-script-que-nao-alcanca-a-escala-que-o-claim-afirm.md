@@ -7,6 +7,8 @@ tipo: registro
 estado: em_tarefa
 origem: revisao adversarial do lote 2 de claims, 11/ago
 criado_em: 2026-08-11
+medido_em:
+  - research/evidencias/brain/C-041/evidencia.md@59fc02dc3da4
 atualizado_em: 2026-08-11
 ---
 

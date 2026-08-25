@@ -9,6 +9,9 @@ estado: aberta
 origem: T-072 / RC-T-072 achado 1 (bloqueante)
 papel_alvo: agente-cientifico
 criado_em: 2026-08-24
+medido_em:
+  - research/ferramentas/retrospectiva.js@f565a7a6c8c7
+  - research/tarefas/T-072/bundle/arquivos/research/ferramentas/retrospectiva.js@9df35661cbb0
 atualizado_em: 2026-08-24
 ---
 

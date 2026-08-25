@@ -9,6 +9,8 @@ estado: aberta
 origem: T-083
 papel_alvo: montador-contexto
 criado_em: 2026-08-20
+medido_em:
+  - research/tarefas/T-083/outbox/enumeracao-mutantes.py@55a17bc41f74
 atualizado_em: 2026-08-20
 ---
 

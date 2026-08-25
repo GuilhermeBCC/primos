@@ -9,6 +9,14 @@ estado: aberta
 origem: T-057 (proposta 5 do executor agente-1, confirmada por agente-2 no parecer RC-T-057)
 papel_alvo: montador-contexto
 criado_em: 2026-08-19
+medido_em:
+  - research/ferramentas/oportunidades.js@35f60ed1c457
+  - research/ferramentas/planejar.js@ae72f9cfbfd5
+  - research/tarefas/T-057/bundle/arquivos/research/ferramentas/despertar.js@18c861d849a7
+  - research/tarefas/T-057/bundle/arquivos/research/ferramentas/tarefas.js@6cad24652671
+  - research/tarefas/T-057/bundle/arquivos/research/governanca/papeis/diretor.md@590023eadeed
+  - research/tarefas/T-057/bundle/instrucoes.md@704a5710d11d
+  - research/tarefas/T-057/bundle/papel.md@3f9c179db8ff
 atualizado_em: 2026-08-19
 ---
 

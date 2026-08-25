@@ -9,6 +9,8 @@ origem: relatorio externo Discovery Harness 2026-08-15; medicao MED-C081 do arqu
 destino: lab
 papel_alvo: planejador
 criado_em: 2026-08-15
+medido_em:
+  - research/labs/ramsey-paley-clique/lab.md@2ed0c39a8483
 atualizado_em: 2026-08-15
 ---
 

@@ -9,6 +9,10 @@ estado: aberta
 origem: T-094 (RC-T-094, revisor-critico: agente-3)
 papel_alvo: montador-contexto
 criado_em: 2026-08-21
+medido_em:
+  - research/tarefas/T-094/bundle/arquivos/research/governanca/papeis/agente-cientifico.md@9307acc851c8
+  - research/tarefas/T-094/bundle/outbox/MANIFESTO.md@3ff56601bb73
+  - research/tarefas/T-094/outbox/resultado.md@08ff571dabb6
 atualizado_em: 2026-08-21
 ---
 

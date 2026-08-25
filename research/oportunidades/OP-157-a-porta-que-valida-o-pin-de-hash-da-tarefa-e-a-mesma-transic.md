@@ -9,6 +9,11 @@ estado: aberta
 origem: T-051 (agente-2, montador-contexto), montagem do lote sato-s2-auditoria
 papel_alvo: diretor
 criado_em: 2026-08-18
+medido_em:
+  - research/ferramentas/tarefas.js@6cad24652671
+  - research/tarefas/T-051/bundle/arquivos/research/migracao/propriedade.md@8fc260d3ab68
+  - research/tarefas/T-051/bundle/papel.md@116b30b78080
+  - research/tarefas/T-051/bundle/prova-contexto.md@368cb5f00042
 atualizado_em: 2026-08-18
 ---
 

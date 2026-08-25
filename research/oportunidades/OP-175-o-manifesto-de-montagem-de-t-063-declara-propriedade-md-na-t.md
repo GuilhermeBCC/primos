@@ -9,6 +9,12 @@ estado: aberta
 origem: T-065 (agente-3, montador-contexto)
 papel_alvo: montador-contexto
 criado_em: 2026-08-18
+medido_em:
+  - AGENTS.md@8981c1de132b
+  - research/migracao/propriedade.md@32448c02b7c2
+  - research/tarefas/T-063/bundle/arquivos/research/migracao/propriedade.md@32448c02b7c2
+  - research/tarefas/T-063/manifesto-montagem.md@e96dd7d3d321
+  - research/tarefas/T-065/bundle/prova-contexto.md@ec69857bec4b
 atualizado_em: 2026-08-18
 ---
 

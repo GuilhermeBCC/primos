@@ -9,6 +9,9 @@ estado: aberta
 origem: T-076 (revisao critica, agente-3)
 papel_alvo: planejador
 criado_em: 2026-08-20
+medido_em:
+  - research/tarefas/T-076/bundle/arquivos/research/governanca/papeis/revisor-critico.md@6107f18ff7e9
+  - research/tarefas/T-076/outbox/propostas.md@7d9c462ce020
 atualizado_em: 2026-08-20
 ---
 

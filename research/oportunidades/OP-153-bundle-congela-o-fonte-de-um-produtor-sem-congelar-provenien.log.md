@@ -18,3 +18,4 @@ Append-only. Protocolo: `research/governanca/protocolos/historico-de-arquivo.md`
 |--:|------|-------|--------|--------------|--------|---------------|
 | 1 | 2026-08-18 | sistema | RC-T-056 | criacao | achado em RC-T-056: bundle congela o fonte de um produtor sem congelar proveniencia: o baseline de versionamento (2026-07-14) e posterior as corridas que produziram os numeros (C-012, 2026-05-16) e nenhum bundle diz de qual versao o numero saiu | f1c249ce3a84 |
 | 2 | 2026-08-18 | arquiteto | manual | correcao | corpo do documento preenchido por agente-1 (oportunidade, criterio de morte e busca de duplicata) apos criacao pela ferramenta | 4e65692d18ee |
+| 3 | 2026-08-25 | diretor | OP-412, aferição de evidência | extensao | OP-412: `medido_em` retro-preenchido com o digest do arquivo NA DATA DA OP, lido do git — gravar o de hoje zeraria o relogio e esconderia as ja movidas | 8a8a8a388963 |

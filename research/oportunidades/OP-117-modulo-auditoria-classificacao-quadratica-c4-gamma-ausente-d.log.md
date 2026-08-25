@@ -18,3 +18,4 @@ Append-only. Protocolo: `research/governanca/protocolos/historico-de-arquivo.md`
 |--:|------|-------|--------|--------------|--------|---------------|
 | 1 | 2026-08-16 | sistema | T-050 | criacao | achado em T-050: modulo auditoria_classificacao_quadratica_c4_gamma ausente do bundle e das exclusoes | 4b0a1e5e69aa |
 | 2 | 2026-08-16 | arquiteto | manual | correcao | corpo preenchido por agente-1 (revisor-critico de T-050): defeito encaminhado de outbox/propostas.md; classe divergencia-nao-comparada e rota para montador-contexto declaradas na criacao | 7052bc91cdb8 |
+| 3 | 2026-08-25 | diretor | OP-412, aferição de evidência | extensao | OP-412: `medido_em` retro-preenchido com o digest do arquivo NA DATA DA OP, lido do git — gravar o de hoje zeraria o relogio e esconderia as ja movidas | 57974ae3e1af |

@@ -9,6 +9,10 @@ estado: aberta
 origem: T-045 (agente-5, revisor-critico), medido ao conferir a tarefa T-058 que a confirmacao acabara de criar
 papel_alvo: revisor-critico
 criado_em: 2026-08-16
+medido_em:
+  - research/ferramentas/propor.js@25abc223ec08
+  - research/tarefas/T-045/bundle/instrucoes.md@6e28b0fd241d
+  - research/tarefas/T-045/outbox/propostas.md@88d72646a263
 atualizado_em: 2026-08-16
 ---
 

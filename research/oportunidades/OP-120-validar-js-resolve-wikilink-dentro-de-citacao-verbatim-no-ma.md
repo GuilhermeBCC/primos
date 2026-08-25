@@ -9,6 +9,9 @@ estado: aberta
 origem: T-045 (agente-1, montador-contexto)
 papel_alvo: montador-contexto
 criado_em: 2026-08-16
+medido_em:
+  - research/ferramentas/validar.js@10ba7aabd0c3
+  - research/tarefas/T-045/manifesto-montagem.md@a8b8e5569570
 atualizado_em: 2026-08-16
 ---
 

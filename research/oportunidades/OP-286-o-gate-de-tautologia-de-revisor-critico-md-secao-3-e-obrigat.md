@@ -9,6 +9,9 @@ estado: aberta
 origem: RC-T-064
 papel_alvo: agente-cientifico
 criado_em: 2026-08-20
+medido_em:
+  - research/tarefas/T-064/bundle/arquivos/legacy/labs_archive/relacao_primo_quadrado_avancado/experiments/12_kummer_single_carry.py@89aef4d79986
+  - research/tarefas/T-064/bundle/arquivos/research/governanca/papeis/revisor-critico.md@6107f18ff7e9
 atualizado_em: 2026-08-20
 ---
 

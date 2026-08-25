@@ -7,6 +7,8 @@ tipo: pesquisa
 estado: aberta
 origem: objeto do LAB-CRIVO-TENSORIAL-BRIDGE; CTB-P-001 formulada no legado; dono mandou por ciencia na esteira, 2026-08-15
 criado_em: 2026-08-15
+medido_em:
+  - research/labs/crivo-tensorial-bridge/lab.md@4cac51dc7aa7
 atualizado_em: 2026-08-15
 ---
 

@@ -9,6 +9,12 @@ estado: aberta
 origem: T-034 proposta do executor (agente-1), confirmada por agente-3
 papel_alvo: curador
 criado_em: 2026-08-15
+medido_em:
+  - research/labs/mertens-oscilacao-segunda-ordem/lab.md@41b9b35a23cc
+  - research/tarefas/T-034/bundle/arquivos/obsidian/labs/mertens_oscilacao_segunda_ordem/README.md@da0e198f1dc6
+  - research/tarefas/T-034/bundle/arquivos/research/migracao/MAPEAMENTO-LEGADO.md@4e13b60ae685
+  - research/tarefas/T-034/bundle/arquivos/research/migracao/propriedade.md@e29371097107
+  - research/tarefas/T-034/outbox/propostas.md@90f688b31545
 atualizado_em: 2026-08-15
 ---
 

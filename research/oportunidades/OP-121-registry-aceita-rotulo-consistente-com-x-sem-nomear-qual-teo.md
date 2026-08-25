@@ -7,6 +7,8 @@ tipo: registro
 estado: em_tarefa
 origem: secao 3 do relatorio externo Discovery Harness 2026-08-15/16 trazido pelo dono; assinatura confirmada em C-081 (OP-105/106) e C-093 (OP-119)
 criado_em: 2026-08-16
+medido_em:
+  - AGENTS.md@73823f83c34b
 atualizado_em: 2026-08-16
 ---
 

@@ -7,6 +7,9 @@ tipo: pesquisa
 estado: aberta
 origem: T-076 (proposta 2 do executor agente-2, aceite por agente-3)
 criado_em: 2026-08-20
+medido_em:
+  - research/tarefas/T-076/outbox/propostas.md@7d9c462ce020
+  - research/tarefas/T-077/outbox/codigo/analise.js@06a1bc9df9fa
 atualizado_em: 2026-08-20
 ---
 

@@ -9,6 +9,9 @@ estado: aberta
 origem: T-051
 papel_alvo: revisor-critico
 criado_em: 2026-08-18
+medido_em:
+  - research/tarefas/T-051/bundle/arquivos/research/governanca/protocolos/melhoria-continua.md@2d7584ef7c63
+  - research/tarefas/T-051/outbox/auditoria-fidelidade-stv-s2.md@b9b434f03663
 atualizado_em: 2026-08-18
 ---
 

@@ -9,6 +9,8 @@ estado: aberta
 origem: T-050
 papel_alvo: montador-contexto
 criado_em: 2026-08-16
+medido_em:
+  - research/tarefas/T-050/bundle/prova-contexto.md@b6d25bed2a45
 atualizado_em: 2026-08-16
 ---
 

@@ -9,6 +9,9 @@ estado: aberta
 origem: T-106
 papel_alvo: revisor-critico
 criado_em: 2026-08-24
+medido_em:
+  - research/ferramentas/oportunidades.js@35f60ed1c457
+  - research/tarefas/T-106/outbox/codigo/replay.js@dd7b0433fbea
 atualizado_em: 2026-08-24
 ---
 

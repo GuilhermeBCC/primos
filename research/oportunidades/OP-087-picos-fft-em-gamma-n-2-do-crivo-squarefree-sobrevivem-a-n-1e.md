@@ -7,6 +7,8 @@ tipo: pesquisa
 estado: aberta
 origem: objeto do LAB-UNIFICACAO-FINE-STRUCTURE-ALPHA; baseline SNR 7,71 em N=2e6; dono mandou por ciencia na esteira, 2026-08-15
 criado_em: 2026-08-15
+medido_em:
+  - research/labs/unificacao-fine-structure-alpha/lab.md@685151970ee0
 atualizado_em: 2026-08-15
 ---
 

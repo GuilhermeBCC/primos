@@ -9,6 +9,13 @@ estado: aberta
 origem: T-076 (montagem, agente-1)
 papel_alvo: montador-contexto
 criado_em: 2026-08-20
+medido_em:
+  - legacy/brain/.research/RETRACTIONS.md@662e222bdca8
+  - legacy/brain/.research/STATE.md@1abcb23d25b0
+  - legacy/brain/REGISTRY.md@6b62cde389b4
+  - research/tarefas/T-053/outbox/codigo/gate_orbitas_s1_311.js@57d84e662331
+  - research/tarefas/T-076/bundle/instrucoes.md@0e40b2a11380
+  - research/tarefas/T-076/outbox/resultado.md@4db970cf0e77
 atualizado_em: 2026-08-20
 ---
 

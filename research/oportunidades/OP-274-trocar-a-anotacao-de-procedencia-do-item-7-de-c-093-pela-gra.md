@@ -8,6 +8,9 @@ estado: aberta
 origem: T-080
 papel_alvo: revisor-integrador
 criado_em: 2026-08-20
+medido_em:
+  - AGENTS.md@8981c1de132b
+  - research/tarefas/T-080/outbox/resultado.md@66694800baf9
 atualizado_em: 2026-08-20
 ---
 

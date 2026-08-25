@@ -8,6 +8,8 @@ classe_defeito: divergencia-nao-comparada
 estado: em_tarefa
 origem: revisao do sistema de papeis, 2026-08-14
 criado_em: 2026-08-14
+medido_em:
+  - AGENTS.md@2b6788c401b1
 atualizado_em: 2026-08-15
 ---
 

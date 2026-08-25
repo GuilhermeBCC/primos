@@ -9,6 +9,8 @@ estado: aberta
 origem: T-046, revisao critica de merito da entrega reescopada (agente-3, 2026-08-20)
 papel_alvo: planejador
 criado_em: 2026-08-20
+medido_em:
+  - research/tarefas/T-046/outbox/resultado.md@5a50830b4e03
 atualizado_em: 2026-08-20
 ---
 

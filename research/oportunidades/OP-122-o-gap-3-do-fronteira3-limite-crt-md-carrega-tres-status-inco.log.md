@@ -18,3 +18,4 @@ Append-only. Protocolo: `research/governanca/protocolos/historico-de-arquivo.md`
 |--:|------|-------|--------|--------------|--------|---------------|
 | 1 | 2026-08-16 | sistema | T-042 | criacao | achado em T-042: o Gap 3 do fronteira3_limite_crt.md carrega tres status incompativeis no mesmo arquivo | 22efa350494d |
 | 2 | 2026-08-16 | arquiteto | manual | correcao | corpo preenchido por agente-1 (revisor-critico de T-042) no mesmo ato do encaminhamento: oportunidade, por que vale, custo, criterio de morte e busca de duplicata | ae71ada5972f |
+| 3 | 2026-08-25 | diretor | OP-412, aferição de evidência | extensao | OP-412: `medido_em` retro-preenchido com o digest do arquivo NA DATA DA OP, lido do git — gravar o de hoje zeraria o relogio e esconderia as ja movidas | 8bd35cacc368 |

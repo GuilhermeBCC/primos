@@ -9,6 +9,10 @@ estado: aberta
 origem: T-045 (proposta 4 do executor agente-2, confirmada e encaminhada por agente-3 como revisor-critico)
 papel_alvo: revisor-critico
 criado_em: 2026-08-20
+medido_em:
+  - research/tarefas/T-045/bundle/arquivos/legacy/brain/.research/RETRACTIONS.md@662e222bdca8
+  - research/tarefas/T-045/bundle/prova-contexto.md@f9f4537bf145
+  - research/tarefas/T-045/outbox/resultado.md@7f21e19ba42d
 atualizado_em: 2026-08-20
 ---
 

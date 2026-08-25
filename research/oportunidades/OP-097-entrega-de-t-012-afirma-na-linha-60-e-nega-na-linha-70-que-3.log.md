@@ -18,3 +18,4 @@ Append-only. Protocolo: `research/governanca/protocolos/historico-de-arquivo.md`
 |--:|------|-------|--------|--------------|--------|---------------|
 | 1 | 2026-08-15 | sistema | painel de refutadores da OP-023 | criacao | achado em painel de refutadores da OP-023: entrega de T-012 afirma na linha 60 e nega na linha 70 que 34 features foram medidas, e rotula como outro conjunto um conjunto identico | c172af0a8af9 |
 | 2 | 2026-08-15 | arquiteto | OP-023 | correcao | corpo preenchido com os quatro achados do painel sobre a entrega de T-012, com as saidas e o criterio de morte | 23744cf1b313 |
+| 3 | 2026-08-25 | diretor | OP-412, aferição de evidência | extensao | OP-412: `medido_em` retro-preenchido com o digest do arquivo NA DATA DA OP, lido do git — gravar o de hoje zeraria o relogio e esconderia as ja movidas | 0c94e5f13943 |

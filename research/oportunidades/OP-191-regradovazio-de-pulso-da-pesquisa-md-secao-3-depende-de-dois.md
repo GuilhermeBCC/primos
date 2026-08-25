@@ -9,6 +9,8 @@ estado: aberta
 origem: T-046, proposta 4 do executor, confirmada por agente-1 em RC-T-046
 papel_alvo: diretor
 criado_em: 2026-08-19
+medido_em:
+  - research/tarefas/T-046/bundle/arquivos/research/governanca/protocolos/pulso-da-pesquisa.md@032aace14e8c
 atualizado_em: 2026-08-19
 ---
 

@@ -9,6 +9,8 @@ estado: aberta
 origem: T-104
 papel_alvo: diretor
 criado_em: 2026-08-25
+medido_em:
+  - research/tarefas/T-104/bundle/arquivos/research/governanca/papeis/agente-cientifico.md@9307acc851c8
 atualizado_em: 2026-08-25
 ---
 

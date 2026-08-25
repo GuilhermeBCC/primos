@@ -9,6 +9,13 @@ estado: aberta
 origem: T-077 (montagem, agente-2)
 papel_alvo: montador-contexto
 criado_em: 2026-08-20
+medido_em:
+  - research/ferramentas/montar-contexto.js@24db3a25633a
+  - research/tarefas/T-075/outbox/codigo/verifica.js@4ab27420417c
+  - research/tarefas/T-076/bundle/instrucoes.md@0e40b2a11380
+  - research/tarefas/T-077/bundle/instrucoes.md@a514bada4efc
+  - research/tarefas/T-077/manifesto-montagem.md@bddd178dadad
+  - research/tarefas/T-077/outbox/codigo/analise.js@06a1bc9df9fa
 atualizado_em: 2026-08-20
 ---
 

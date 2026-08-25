@@ -9,6 +9,9 @@ estado: aberta
 origem: T-060
 papel_alvo: revisor-critico
 criado_em: 2026-08-18
+medido_em:
+  - research/tarefas/T-060/bundle/arquivos/obsidian/labs_archive/relacao_primo_quadrado_avancado/17_Rota_Teorema_Geral_Carries_Kummer.md@f4f63f5651fe
+  - research/tarefas/T-060/bundle/arquivos/obsidian/labs_archive/relacao_primo_quadrado_avancado/experiments/13_kummer_general_carry.py@ec3afd1923df
 atualizado_em: 2026-08-18
 ---
 

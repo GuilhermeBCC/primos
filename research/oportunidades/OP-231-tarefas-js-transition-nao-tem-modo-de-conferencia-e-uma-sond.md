@@ -9,6 +9,8 @@ estado: aberta
 origem: T-053 (agente-1, montador-contexto)
 papel_alvo: diretor
 criado_em: 2026-08-20
+medido_em:
+  - AGENTS.md@8981c1de132b
 atualizado_em: 2026-08-20
 ---
 

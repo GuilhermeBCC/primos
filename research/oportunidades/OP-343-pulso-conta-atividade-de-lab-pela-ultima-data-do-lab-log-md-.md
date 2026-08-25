@@ -9,6 +9,8 @@ estado: aberta
 origem: ordem do dono: empurrar o carro-chefe, 2026-08-21; falso positivo produzido pela propria correcao de caminhos desta sessao
 papel_alvo: diretor
 criado_em: 2026-08-21
+medido_em:
+  - research/governanca/protocolos/pulso-da-pesquisa.md@032aace14e8c
 atualizado_em: 2026-08-21
 ---
 

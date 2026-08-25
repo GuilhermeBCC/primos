@@ -9,6 +9,9 @@ estado: aberta
 origem: T-052, achado 2 de RC-T-052 (agente-1)
 papel_alvo: curador
 criado_em: 2026-08-19
+medido_em:
+  - research/tarefas/T-052/bundle/arquivos/research/migracao/MAPEAMENTO-LEGADO.md@4e13b60ae685
+  - research/tarefas/T-052/bundle/arquivos/research/migracao/propriedade.md@32448c02b7c2
 atualizado_em: 2026-08-19
 ---
 

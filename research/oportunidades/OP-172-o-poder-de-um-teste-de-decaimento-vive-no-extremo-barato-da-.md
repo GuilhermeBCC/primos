@@ -8,6 +8,8 @@ estado: aberta
 origem: T-063
 papel_alvo: planejador
 criado_em: 2026-08-18
+medido_em:
+  - research/tarefas/T-063/bundle/arquivos/legacy/labs_archive/relacao_primo_quadrado_avancado/experiments/17_kummer_asymptotic_valuation.py@3ffa442a03b9
 atualizado_em: 2026-08-18
 ---
 

@@ -9,6 +9,8 @@ estado: em_tarefa
 origem: OP-033, metade que sobreviveu a refutacao de datas (OP-038)
 papel_alvo: revisor-critico
 criado_em: 2026-08-14
+medido_em:
+  - research/ferramentas/recertificar.js@7b12863d2e22
 atualizado_em: 2026-08-15
 ---
 

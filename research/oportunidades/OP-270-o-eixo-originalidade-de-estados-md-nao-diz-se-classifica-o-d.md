@@ -9,6 +9,12 @@ estado: aberta
 origem: T-079
 papel_alvo: curador
 criado_em: 2026-08-20
+medido_em:
+  - research/ferramentas/validar.js@a38042ddbfe2
+  - research/tarefas/T-079/bundle/arquivos/research/evidencias/externas/MED-C093-omega-central-2ln2.md@410aa05a5bf8
+  - research/tarefas/T-079/bundle/arquivos/research/taxonomia/estados.md@c0eae04d9ac7
+  - research/tarefas/T-079/outbox/PREC-C093-item7-xylouris-2007.md@dfa0abb753dd
+  - research/taxonomia/estados.md@c0eae04d9ac7
 atualizado_em: 2026-08-20
 ---
 

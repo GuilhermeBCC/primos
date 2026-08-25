@@ -7,6 +7,9 @@ tipo: registro
 estado: aberta
 origem: T-061
 criado_em: 2026-08-20
+medido_em:
+  - research/tarefas/T-061/bundle/arquivos/legacy/brain/codigo/pesquisas/primos_curva_eliptica/codigo/formula_4p.js@db7164bebba8
+  - research/tarefas/T-061/bundle/arquivos/legacy/brain/codigo/pesquisas/primos_curva_eliptica/hecke_ap.js@6ece5c5fdbe0
 atualizado_em: 2026-08-20
 ---
 

@@ -9,6 +9,9 @@ estado: aberta
 origem: T-051
 papel_alvo: agente-cientifico
 criado_em: 2026-08-18
+medido_em:
+  - research/tarefas/T-051/bundle/arquivos/obsidian/labs/sato_tate_vertical_cliques/teorias/auditoria_promocao_s512_c3_k5_v1.md@4dbdcf90c8de
+  - research/tarefas/T-051/outbox/linhagens/stv/STV-auditoria-promocao-s512-c3-k5-v1.md@3fde5566de78
 atualizado_em: 2026-08-18
 ---
 

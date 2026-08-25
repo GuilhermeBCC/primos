@@ -9,6 +9,9 @@ estado: aberta
 origem: T-096 (montagem por agente-1)
 papel_alvo: revisor-critico
 criado_em: 2026-08-21
+medido_em:
+  - research/ferramentas/propor.js@abdb4b3dcb6e
+  - research/tarefas/T-094/outbox/propostas.md@e88d968428d1
 atualizado_em: 2026-08-21
 ---
 

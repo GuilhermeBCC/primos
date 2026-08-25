@@ -9,6 +9,9 @@ estado: aberta
 origem: T-088 (proposta 1 do executor agente-3, confirmada por agente-1)
 papel_alvo: agente-cientifico
 criado_em: 2026-08-21
+medido_em:
+  - research/tarefas/T-085/outbox/resultado.md@015153ab50b4
+  - research/tarefas/T-088/bundle/arquivos/legacy/brain/pesquisas/primos_curva_eliptica/resultados/resultados_m2_ec_2026-05-14.md@3bcd27e773f6
 atualizado_em: 2026-08-21
 ---
 

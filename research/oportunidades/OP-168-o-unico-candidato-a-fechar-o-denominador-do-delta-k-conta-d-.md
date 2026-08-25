@@ -8,6 +8,8 @@ estado: aberta
 origem: auditoria externa por harness de descoberta (repositorio descobrir-algo-novo, experimento claim_deficit_denominador.py), 2026-08-18
 destino: lab
 criado_em: 2026-08-18
+medido_em:
+  - research/labs/inevitabilidade-estrutural-primos-ramsey/lab.md@e9b791a7ef11
 atualizado_em: 2026-08-18
 ---
 

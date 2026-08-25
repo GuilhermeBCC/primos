@@ -9,6 +9,8 @@ estado: aberta
 origem: T-086 / RC-T-086 achado 2
 papel_alvo: diretor
 criado_em: 2026-08-25
+medido_em:
+  - research/tarefas/T-086/bundle/arquivos/research/tarefas/T-083/outbox/enumeracao-mutantes.py@55a17bc41f74
 atualizado_em: 2026-08-25
 ---
 

@@ -8,6 +8,11 @@ estado: aberta
 origem: T-034 proposta do executor (agente-1), confirmada por agente-3
 papel_alvo: curador
 criado_em: 2026-08-15
+medido_em:
+  - research/tarefas/T-034/bundle/arquivos/obsidian/labs_archive/ecdlp_orbit_investigation/exp19_alternative_paths_report.md@95ff4be608bf
+  - research/tarefas/T-034/bundle/arquivos/obsidian/labs_archive/ecdlp_orbit_investigation/status_2026_05_22.md@f3d951e3b64c
+  - research/tarefas/T-034/bundle/arquivos/research/governanca/papeis/revisor-critico.md@0203c88dbd59
+  - research/tarefas/T-034/outbox/propostas.md@90f688b31545
 atualizado_em: 2026-08-15
 ---
 

@@ -18,3 +18,4 @@ Append-only. Protocolo: `research/governanca/protocolos/historico-de-arquivo.md`
 |--:|------|-------|--------|--------------|--------|---------------|
 | 1 | 2026-08-20 | sistema | T-066 | criacao | achado em T-066: REGISTRY:174 declara Artigo 799 linhas como evidencia de C-050 e o artigo congelado tem 798 linhas visiveis com o ultimo byte em LF | f8a40e4d3383 |
 | 2 | 2026-08-20 | revisor-critico | T-066 / RC-T-066 | correcao | corpo preenchido por agente-1 na revisao critica de T-066 (RC-T-066): enunciado falseavel, criterio de morte e busca de duplicata, com as medicoes reconferidas de forma independente sobre os bytes congelados do bundle de T-066 | 973c0717826f |
+| 3 | 2026-08-25 | diretor | OP-412, aferição de evidência | extensao | OP-412: `medido_em` retro-preenchido com o digest do arquivo NA DATA DA OP, lido do git — gravar o de hoje zeraria o relogio e esconderia as ja movidas | ef4bbcd25c13 |

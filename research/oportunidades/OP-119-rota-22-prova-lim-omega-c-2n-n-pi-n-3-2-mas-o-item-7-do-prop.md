@@ -8,6 +8,9 @@ classe_defeito: divergencia-nao-comparada
 estado: em_tarefa
 origem: adendo externo Discovery Harness 2026-08-16 (claim_c093.py) trazido pelo dono; contradicao interna e regeneracao local pelo arquiteto
 criado_em: 2026-08-16
+medido_em:
+  - research/evidencias/externas/MED-C093-omega-central-2ln2.md@410aa05a5bf8
+  - research/ferramentas/oportunidades.js@35f60ed1c457
 atualizado_em: 2026-08-16
 ---
 

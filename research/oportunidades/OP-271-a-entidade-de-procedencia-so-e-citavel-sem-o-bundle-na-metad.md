@@ -9,6 +9,11 @@ estado: aberta
 origem: T-079
 papel_alvo: montador-contexto
 criado_em: 2026-08-20
+medido_em:
+  - research/tarefas/T-079/bundle/arquivos/legacy/brain/REGISTRY.md@6b62cde389b4
+  - research/tarefas/T-079/bundle/arquivos/legacy/brain/propostas_arquivadas/P-012_kummer_carries_fatoracao_bipartida/PROPOSTA.md@3c27edfa8cd1
+  - research/tarefas/T-079/bundle/arquivos/research/governanca/protocolos/historico-de-arquivo.md@2b74778742f4
+  - research/tarefas/T-079/outbox/PREC-C093-item7-xylouris-2007.md@dfa0abb753dd
 atualizado_em: 2026-08-20
 ---
 

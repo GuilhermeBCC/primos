@@ -9,6 +9,8 @@ estado: aberta
 origem: T-093
 papel_alvo: montador-contexto
 criado_em: 2026-08-21
+medido_em:
+  - research/tarefas/T-093/bundle/instrucoes.md@0cad7a50c606
 atualizado_em: 2026-08-21
 ---
 

@@ -9,6 +9,9 @@ estado: aberta
 origem: T-044 (proposta do executor agente-3, confirmada por agente-2 em revisao critica)
 papel_alvo: montador-contexto
 criado_em: 2026-08-16
+medido_em:
+  - research/tarefas/T-044/bundle/arquivos/obsidian/brain/README.md@1d12a42a41eb
+  - research/tarefas/T-044/bundle/instrucoes.md@05b15f25d19d
 atualizado_em: 2026-08-16
 ---
 

@@ -8,6 +8,12 @@ classe_defeito: divergencia-nao-comparada
 estado: aberta
 origem: T-014 (entrega concluida), reaberto na avaliacao do quadro geral
 criado_em: 2026-08-12
+medido_em:
+  - research/entregas/T-033-revisao-critica.md@ausente
+  - research/ferramentas/recertificar.js@ausente
+  - research/tarefas/T-014/bundle/arquivos/obsidian/brain/.research/RETRACTIONS.md@662e222bdca8
+  - research/tarefas/T-014/bundle/arquivos/obsidian/brain/REGISTRY.md@036c032f3424
+  - research/tarefas/T-014/bundle/arquivos/research/migracao/propriedade.md@31eef0040d1a
 atualizado_em: 2026-08-21
 ---
 

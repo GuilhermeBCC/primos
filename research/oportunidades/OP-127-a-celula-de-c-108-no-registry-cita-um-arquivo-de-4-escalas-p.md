@@ -8,6 +8,10 @@ classe_defeito: passivo-cientifico
 estado: aberta
 origem: T-043 proposta do executor (agente-3), confirmada por agente-2 (revisor-critico)
 criado_em: 2026-08-16
+medido_em:
+  - research/evidencias/externas/MED-C081-omega-exato-ate-1493.md@d180c4cf9838
+  - research/evidencias/externas/MED-C108-razao-ate-1e6.md@354f2cfda811
+  - research/tarefas/T-043/bundle/arquivos/obsidian/labs/curvas_elipticas_schoof/verify_r09_wall_resultado.md@62a1e2b20345
 atualizado_em: 2026-08-16
 ---
 

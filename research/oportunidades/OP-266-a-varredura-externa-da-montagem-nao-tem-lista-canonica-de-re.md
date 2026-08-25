@@ -9,6 +9,8 @@ estado: aberta
 origem: T-080 (montagem), medindo o negativo declarado pela montagem de T-059
 papel_alvo: montador-contexto
 criado_em: 2026-08-20
+medido_em:
+  - research/tarefas/T-059/manifesto-montagem.md@6cdad9c16e58
 atualizado_em: 2026-08-20
 ---
 

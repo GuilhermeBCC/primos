@@ -9,6 +9,8 @@ estado: aberta
 origem: T-046, revisao critica de merito da entrega reescopada (agente-3, 2026-08-20)
 papel_alvo: diretor
 criado_em: 2026-08-20
+medido_em:
+  - research/revisoes/RC-T-046-res-t-046-classifica-passou-contra-um-criterio-cuja-premissa.md@dc393eb542b4
 atualizado_em: 2026-08-20
 ---
 

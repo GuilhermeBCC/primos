@@ -9,6 +9,11 @@ estado: aberta
 origem: T-045, ordem de revisor-critico entregue a agente-6 com RC-T-045 ja escrito por agente-5
 papel_alvo: revisor-critico
 criado_em: 2026-08-16
+medido_em:
+  - research/ferramentas/despertar.js@18c861d849a7
+  - research/ferramentas/historico.js@c0d8247080b4
+  - research/ferramentas/revisao-critica.js@b26950c17d8d
+  - research/revisoes/RC-T-045-a-entrega-conta-tres-lugares-afirmando-a-retratacao-de-c-013.md@7361d9ad7bcb
 atualizado_em: 2026-08-16
 ---
 

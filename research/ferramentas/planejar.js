@@ -26,6 +26,7 @@ const fs = require("node:fs");
 const path = require("node:path");
 const { createTask, listTasks } = require("./tarefas");
 const { dataLocal, listMarkdownFiles, parseMarkdownFile } = require("./metadata");
+const { aferir, resumo } = require("./evidencia");
 const { appendHistory } = require("./historico");
 
 const PROJECT_ROOT = path.resolve(__dirname, "..", "..");
@@ -167,6 +168,10 @@ function lerOportunidades() {
       // triagem trata pesquisa nao declarada como classe 3.
       artefato: meta.artefato ? String(meta.artefato) : null,
       caminho: path.relative(PROJECT_ROOT, arquivo).split(path.sep).join("/"),
+      // OP-412: a oportunidade e uma MEDICAO, e medicao so vale enquanto o medido nao se
+      // mexeu. O veredito e calculado aqui, contra o disco, e nao lido de um campo — campo
+      // guardado envelheceria junto com o conteudo que ele deveria vigiar.
+      evidencia: aferir(meta),
     });
   }
   return saida;
@@ -189,6 +194,22 @@ function triar(op, tarefas) {
   // certo da discordancia e o de `criar` — o papel do planejador lista "criar tarefa sem
   // criterio de morte" entre os nunca, sem ressalva por tipo.
   if (!op.morte) recusas.push("sem criterio de morte declarado (obrigatorio em todo tipo)");
+  // OP-412: evidencia movida NAO quer dizer afirmacao falsa — quer dizer afirmacao NAO
+  // CONFERIDA. Quem conferiu foi quem escreveu, e o arquivo que ele leu ja e outro. Virar
+  // tarefa assim gasta um ciclo inteiro de execucao para descobrir no fim que a premissa
+  // mudou, que e exatamente o que custou a rodada da `OP-404`: ela afirmava que a aresta
+  // `em_conformidade -> bloqueada` nao existia, e `OP-354` a criara no dia anterior.
+  //
+  // A recusa e reversivel de proposito e por UM comando:
+  // `oportunidades.js gravar-medicao --id OP-NNN`, depois de reler. A saida barata e reler;
+  // a saida cara e executar contra premissa velha.
+  //
+  // Sem `medido_em` nao ha recusa. Nao sabemos que envelheceu, e recusar 74 documentos por
+  // ausencia de campo novo seria o retroativo obrigatorio que ja mordeu este repositorio
+  // duas vezes (`OP-019`, `OP-028`).
+  if (op.evidencia && op.evidencia.desatualizada) {
+    recusas.push(`${resumo(op.evidencia)} — releia e recertifique com 'oportunidades.js gravar-medicao --id ${op.id}'`);
+  }
   const jaTem = tarefas.find((t) => new RegExp(`\\b${op.id}\\b`).test(String(t.titulo || "")));
   if (jaTem) recusas.push(`ja existe tarefa para ${op.id}: ${jaTem.id}`);
   return recusas;

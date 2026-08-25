@@ -9,6 +9,8 @@ estado: aberta
 origem: T-066
 papel_alvo: montador-contexto
 criado_em: 2026-08-20
+medido_em:
+  - research/tarefas/T-066/outbox/codigo/varredura.js@c5fd49babeb5
 atualizado_em: 2026-08-20
 ---
 

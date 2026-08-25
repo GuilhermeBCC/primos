@@ -9,6 +9,10 @@ estado: aberta
 origem: T-047, integracao, achado 2 de RC-T-047
 papel_alvo: planejador
 criado_em: 2026-08-19
+medido_em:
+  - research/tarefas/T-047/bundle/arquivos/research/ferramentas/retrospectiva.js@a0f8f83fa3dd
+  - research/tarefas/T-047/bundle/arquivos/research/ferramentas/tarefas.js@6b169d230933
+  - research/tarefas/T-047/bundle/instrucoes.md@11ee3b184fca
 atualizado_em: 2026-08-19
 ---
 

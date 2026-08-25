@@ -8,6 +8,8 @@ estado: aberta
 origem: T-064 / RC-T-064
 papel_alvo: revisor-critico
 criado_em: 2026-08-20
+medido_em:
+  - research/tarefas/T-064/bundle/arquivos/research/governanca/papeis/revisor-critico.md@6107f18ff7e9
 atualizado_em: 2026-08-20
 ---
 

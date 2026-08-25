@@ -9,6 +9,8 @@ estado: aberta
 origem: T-055
 papel_alvo: montador-contexto
 criado_em: 2026-08-18
+medido_em:
+  - research/ferramentas/tarefas.js@6cad24652671
 atualizado_em: 2026-08-18
 ---
 

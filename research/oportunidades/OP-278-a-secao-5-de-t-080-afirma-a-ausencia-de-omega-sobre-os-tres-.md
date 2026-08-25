@@ -9,6 +9,8 @@ estado: aberta
 origem: T-080 (RC-T-080 achado 1, bloqueante)
 papel_alvo: diretor
 criado_em: 2026-08-20
+medido_em:
+  - research/tarefas/T-080/outbox/resultado.md@66694800baf9
 atualizado_em: 2026-08-20
 ---
 

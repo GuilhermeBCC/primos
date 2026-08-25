@@ -9,6 +9,9 @@ estado: aberta
 origem: OP-317 consertado em 2026-08-21; varredura de migrar.js compare-claim sobre as 70 entidades do manifesto
 papel_alvo: revisor-integrador
 criado_em: 2026-08-21
+medido_em:
+  - research/ferramentas/migrar.js@5eb5c612aa06
+  - research/ferramentas/recertificar.js@e7456e128df6
 atualizado_em: 2026-08-21
 ---
 

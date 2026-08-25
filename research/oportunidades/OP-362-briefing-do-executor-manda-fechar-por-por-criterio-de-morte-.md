@@ -9,6 +9,11 @@ estado: aberta
 origem: T-071
 papel_alvo: diretor
 criado_em: 2026-08-24
+medido_em:
+  - research/ferramentas/tarefas.js@35a338624c98
+  - research/tarefas/T-071/bundle/arquivos/research/testes/operacao.test.js@979773868482
+  - research/tarefas/T-071/bundle/instrucoes.md@6c84ba5a92b7
+  - research/tarefas/T-071/outbox/resultado.md@0280c72ddc32
 atualizado_em: 2026-08-24
 ---
 

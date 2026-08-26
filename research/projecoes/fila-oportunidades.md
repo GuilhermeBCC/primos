@@ -12,7 +12,7 @@ atualizado_em: 2026-08-26
 **Gerado por** `node research/ferramentas/oportunidades.js fila`. Não editar à mão:
 divergência entre esta projeção e os documentos é defeito da projeção.
 
-Total: 468.
+Total: 469.
 
 A coluna **evidência** compara os digests de `medido_em` com os arquivos no disco de
 hoje: `ok` = intacta, `movida` = o que a oportunidade mediu mudou depois de ela ser
@@ -264,6 +264,7 @@ não aferível por declaração. `movida` bloqueia a triagem até alguém reler 
 | OP-466 | `defeito` | aberta | — | T-094 (atestado de rito de sub-agente-1-c, 2026-08-26) | 2026-08-26 | [[research/oportunidades/OP-466-julgadoresdaentrega-de-tarefas-js-608-conta-bloqueio-partind]] |
 | OP-468 | `defeito` | aberta | — | T-107 | 2026-08-26 | [[research/oportunidades/OP-468-devolucao-por-defeito-formal-pediu-edicao-dentro-da-faixa-de]] |
 | OP-469 | `defeito` | aberta | — | T-113 | 2026-08-26 | [[research/oportunidades/OP-469-a-ordem-de-revisor-integrador-em-em-conformidade-manda-fecha]] |
+| OP-470 | `defeito` | aberta | — | T-074, rito de revisor-integrador | 2026-08-26 | [[research/oportunidades/OP-470-proposta-recusada-por-portao-que-foi-levantado-37-minutos-de]] |
 
 ## Aceitas
 

@@ -10,20 +10,31 @@ const fs = require("fs");
 const path = require("path");
 const { buildGraph } = require("./research/ferramentas/projetar");
 const { assertNoRetiredDatabaseArtifacts } = require("./research/ferramentas/artefatos-aposentados");
-const { caminhoLegado, relativoLegado } = require("./lib/legado");
+const { caminhoLegado } = require("./lib/legado");
 
 // A raiz do legado e resolvida, nao escrita: o commit 425706c renomeou `obsidian/` para
 // `legacy/` em 2026-08-18 e este arquivo nao foi atualizado junto, entao `BRAIN_DIR` apontou
 // para diretorio inexistente por tres dias — o backend lia o grafo de lugar nenhum. Medido e
 // registrado em `OP-317`.
+//
+// `BRAIN_DIR` sobrevive de proposito a liberacao de `OP-414`: `scanMarkdown` ja guarda com
+// `existsSync`, entao com a pasta ausente o backend devolve lista vazia em vez de quebrar.
+// Quando `legacy/` for excluida, esta constante e a ultima linha a sair daqui.
 const BRAIN_DIR = caminhoLegado(__dirname, "brain");
-const MIGRATION_TASK = relativoLegado(__dirname, "engenharia", "frontend_brain_files", "TAREFA.md");
+const MIGRATION_TASK = "research/oportunidades/OP-414-o-alvo-declarado-passa-a-ser-excluir-legacy-e-a-distancia-me.md";
 const RESEARCH_ROOT = path.join(__dirname, "research");
+
+// Estas quatro fontes eram anunciadas pelo caminho legado (`legacy/brain/...`). Em 2026-08-25,
+// na liberacao das dependencias de `legacy/` (`OP-414`), foram transcritas VERBATIM para
+// `research/linhagens/src/`, com o digest da origem no cabecalho de cada uma, conferido byte a
+// byte contra o manifesto. A lista passa a apontar para a copia preservada, porque e ela que
+// sobrevive a exclusao da pasta: anunciar ao cliente um caminho que vai deixar de existir seria
+// entregar uma referencia morta.
 const AUTHORITATIVE_FILES = [
-  relativoLegado(__dirname, "brain", "REGISTRY.md"),
-  relativoLegado(__dirname, "brain", "ROADMAP.md"),
-  relativoLegado(__dirname, "brain", ".research", "STATE.md"),
-  relativoLegado(__dirname, "brain", ".research", "RETRACTIONS.md"),
+  "research/linhagens/src/SRC-BRAIN-REGISTRY.md",
+  "research/linhagens/src/SRC-BRAIN-ROADMAP.md",
+  "research/linhagens/src/SRC-BRAIN-STATE.md",
+  "research/linhagens/src/SRC-BRAIN-RETRACTIONS.md",
   "research/migracao/propriedade.md",
   "research/evidencias/**",
 ];

@@ -24,7 +24,7 @@ const fs = require("node:fs");
 const path = require("node:path");
 const { appendHistory, createHistory, historyPathFor } = require("./historico.js");
 const { dataLocal, listMarkdownFiles, parseMarkdownFile } = require("./metadata");
-const { listTasks } = require("./tarefas");
+const { ESTADOS_VIVOS, listTasks } = require("./tarefas");
 
 const PROJECT_ROOT = path.resolve(__dirname, "..", "..");
 const LABS = path.join(PROJECT_ROOT, "research", "labs");
@@ -34,10 +34,6 @@ const ESTADOS = new Set(["aberta", "em_curso", "suspensa", "encerrada"]);
 // Encerrar exige dizer COMO. "Resolvida" e "abandonada" contam a mesma coisa no indice e
 // significam coisas opostas para quem for reabrir.
 const DESFECHOS = new Set(["resolvida", "refutada", "abandonada", "superada", "absorvida"]);
-
-// Tarefa viva: a que ainda consome ou espera trabalho. E o que decide se o lab precisa de
-// diretor.
-const VIVAS = new Set(["criada", "contexto_pendente", "montando_contexto", "contexto_pronto", "reivindicada", "executando", "resultado_entregue", "em_revisao", "em_conformidade"]);
 
 const slug = (t) => t.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase()
   .replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 60);
@@ -142,7 +138,7 @@ function ler() {
 // nao ha o que executar ali, e alguem precisa decidir o que vem em seguida.
 function semTarefaViva(options = {}) {
   const root = options.root || RAIZ_TAREFAS;
-  const tarefas = listTasks(root).filter((t) => VIVAS.has(t.status));
+  const tarefas = listTasks(root).filter((t) => ESTADOS_VIVOS.has(t.status));
   const porLab = new Map();
   for (const t of tarefas) {
     const lab = t.lab || null;

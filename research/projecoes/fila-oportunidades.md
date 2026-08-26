@@ -242,7 +242,6 @@ não aferível por declaração. `movida` bloqueia a triagem até alguém reler 
 | OP-381 | `defeito` | aberta | — | T-086 | 2026-08-25 | [[research/oportunidades/OP-381-despertar-reservou-t-086-grau-revisor-critico-para-agente-3-]] |
 | OP-382 | `defeito` | aberta | ok | T-086 / RC-T-086 achado 2 | 2026-08-25 | [[research/oportunidades/OP-382-o-comparador-de-verificacao-kummer-estendida-py-e-igualdade-]] |
 | OP-389 | `defeito` | aberta | **movida** | T-086 | 2026-08-25 | [[research/oportunidades/OP-389-tempo-de-parede-da-mesma-execucao-deterministica-de-verifica]] |
-| OP-394 | `defeito` | aberta | — | T-048 (RES-T-048 1), confirmado por agente-2 no parecer RC-T-048 | 2026-08-25 | [[research/oportunidades/OP-394-montar-contexto-congela-ferramenta-sem-fechar-transitivament]] |
 | OP-396 | `defeito` | aberta | ok | T-080 rodada 2, parecer de merito de agente-3 | 2026-08-25 | [[research/oportunidades/OP-396-a-rodada-2-de-t-080-recuou-a-5-por-profundidade-de-leitura-e]] |
 | OP-397 | `defeito` | aberta | ok | T-080 rodada 2 §13, parecer de merito de agente-3 | 2026-08-25 | [[research/oportunidades/OP-397-verificacao-mecanica-publicada-dentro-da-propria-secao-que-c]] |
 | OP-399 | `defeito` | aberta | ok | T-085 rodada 2, proposta 6 confirmada por agente-3 | 2026-08-25 | [[research/oportunidades/OP-399-res-t-085-5-1-declara-tres-ordens-de-magnitude-entre-os-dois]] |
@@ -446,6 +445,7 @@ não aferível por declaração. `movida` bloqueia a triagem até alguém reler 
 | OP-391 | `defeito` | encerrada | — | T-048 (RES-T-048 4.4 M1), reproduzido por agente-2 no parecer RC-T-048 | 2026-08-25 | [[research/oportunidades/OP-391-labs-js-atualizar-grava-lab-md-antes-de-appendhistory-e-nao-]] |
 | OP-392 | `defeito` | encerrada | — | T-048 (RES-T-048 4.4 M3), reproduzido por agente-2 no parecer RC-T-048 | 2026-08-25 | [[research/oportunidades/OP-392-labs-js-criar-grava-so-lab-md-e-nao-pareia-lab-log-md-no-mes]] |
 | OP-393 | `defeito` | encerrada | — | T-048 (RES-T-048 4.4 M2), reproduzido por agente-2 no parecer RC-T-048 | 2026-08-25 | [[research/oportunidades/OP-393-labs-js-encerrar-nao-e-guardado-por-estado-lab-ja-encerrado-]] |
+| OP-394 | `defeito` | encerrada | — | T-048 (RES-T-048 1), confirmado por agente-2 no parecer RC-T-048 | 2026-08-25 | [[research/oportunidades/OP-394-montar-contexto-congela-ferramenta-sem-fechar-transitivament]] |
 | OP-395 | `defeito` | encerrada | — | T-048 (RES-T-048 4.4 M4), confirmado por agente-2 no parecer RC-T-048 | 2026-08-25 | [[research/oportunidades/OP-395-labs-js-187-grava-origem-literal-labs-js-atualizar-em-todos-]] |
 | OP-398 | `defeito` | encerrada | — | T-085 rodada 2, despertar de agente-2 em 2026-08-25 | 2026-08-25 | [[research/oportunidades/OP-398-a-exclusao-executor-x-critico-le-so-o-executor-mais-recente-]] |
 | OP-401 | `registro` | encerrada | — | T-085 rodada 2, encerramento por agente-3 | 2026-08-25 | [[research/oportunidades/OP-401-correcao-o-evento-000017-de-t-085-atribui-ao-despertar-um-de]] |

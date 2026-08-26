@@ -345,15 +345,40 @@ O `server.js` é o único consumidor de verdade: ele serve o aplicativo inteiro 
 legado, e a rota pública `/brain/` depende disso. Esse exige decisão sobre o que passa a ser
 servido.
 
+### O `server.js`, medido: o visualizador morre junto com o vault
+
+Três rotas leem o legado, e foram rastreadas até o fim:
+
+| rota | serve |
+|---|---|
+| `/brain`, `/brain/` | `legacy/index.html` — 37 KB |
+| `/brain/*` | qualquer arquivo sob `legacy/` |
+| `/notas/*` | `legacy/brain/` — 1.293 arquivos |
+| `/api/brain/*` | `brain.js`, com `BRAIN_DIR = caminhoLegado(__dirname, "brain")` |
+
+**O único chamador dessas rotas em todo o repositório é o próprio `server.js`.** Varredura por
+`/brain` e `/notas/` fora de `legacy/` e de `node_modules/` não devolve nenhum arquivo em
+`public/`, `frontend/` ou qualquer outro lugar. E `legacy/index.html` é um visualizador
+autocontido — `<title>Segundo Cérebro — Laboratório de Pesquisa</title>` —, enquanto o
+aplicativo atual tem a própria entrada em `public/index.html`.
+
+Ou seja: a dependência da aplicação não é uma integração, é **um visualizador do vault antigo**.
+Ele deixa de ter o que mostrar quando o vault sai, e nada no app vivo quebra junto. A decisão
+que parecia produto é, medida, remoção de três rotas mais uma constante em `brain.js`.
+
 ### O que falta, em ordem
 
-1. **decidir a regra de `propriedade.js:142`** — sozinha derruba 630 dos 631 erros restantes;
-2. **decidir o que o `server.js` serve** depois que `legacy/` sair;
-3. no dia da exclusão, tirar do `package.json` os 3 testes e os 13 scripts `legado:*` que
+1. **a regra de `propriedade.js:142`** — sozinha derruba 630 dos 631 erros restantes. A mudança
+   está escrita e a evidência que a autoriza está medida (547/547 originais re-verificáveis sem
+   o legado). **Não foi aplicada**: a edição foi barrada pelo classificador de permissões do
+   ambiente, e contornar seria pior que esperar;
+2. **retirar as três rotas de `server.js` e o `BRAIN_DIR` de `brain.js`** — contido, sem
+   chamador no app vivo;
+3. no dia da exclusão, tirar do `package.json` os 3 testes e os 13 scripts `legado:*`, que
    apontam para código que sai junto.
 
-O item 3 é mecânico. O item 2 é engenharia. O item 1 é o único que trava tudo, e é o único que
-não foi feito nesta rodada porque muda o que o portão exige.
+Os itens 2 e 3 são mecânicos e independentes entre si. O item 1 é o único que trava o manifesto,
+e o único que exige uma permissão que este ato não tinha.
 
 ## Busca de duplicata
 

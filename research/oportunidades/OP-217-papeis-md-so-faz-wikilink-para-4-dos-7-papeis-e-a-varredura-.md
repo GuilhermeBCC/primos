@@ -5,7 +5,7 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: divergencia-nao-comparada
-estado: aberta
+estado: encerrada
 origem: T-070 (agente-2, montador-contexto)
 papel_alvo: montador-contexto
 criado_em: 2026-08-19
@@ -21,7 +21,7 @@ medido_em:
   - research/tarefas/T-070/bundle/arquivos/research/governanca/papeis/revisor-critico.md@d4ce2958c6c5
   - research/tarefas/T-070/bundle/arquivos/research/governanca/papeis/revisor-integrador.md@6d1db5e8a034
   - research/tarefas/T-070/bundle/papel.md@c73665c8b2c3
-atualizado_em: 2026-08-19
+atualizado_em: 2026-08-25
 ---
 
 # OP-217 — PAPEIS.md so faz wikilink para 4 dos 7 papeis, e a varredura do montador nunca alcanca revisor-integrador, montador-contexto nem agente-cientifico: em 70 bundles montados o papel do integrador aparece em 1
@@ -109,4 +109,13 @@ wikilink de `PAPEIS.md`. Os tres mais proximos, e por que sao outra coisa:
 
 ## Decisão
 
-<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+**Encerrada em 2026-08-25, junto da aposentadoria de `montador-contexto`.** A migração já
+ligara `agente-cientifico` e o papel aposentado; faltava somente o contrato do
+`revisor-integrador`, agora referenciado na seção 6 de `PAPEIS.md`.
+
+Um `planContext` descartável de tarefa `agente-cientifico` mediu sete documentos de papel
+alcançados: os seis papéis vivos e o registro aposentado do montador; o resultado contém
+`research.papel.revisor-integrador.v1`. O maior bundle histórico medido pelo comando de
+varredura tem 936.164 bytes (`T-041`); somar conservadoramente os 8.993 bytes do contrato do
+integrador resulta em 945.157, ainda abaixo do teto de 1.000.000. Essa soma é uma margem
+conservadora, não uma remontagem retroativa.

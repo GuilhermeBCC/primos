@@ -185,7 +185,8 @@ Detalhe em [[research/governanca/papeis/revisor-critico.md]].
 
 ### Saida
 
-Decisao revisada + evento canonico unico.
+Decisao revisada + evento canonico unico. Detalhe em
+[[research/governanca/papeis/revisor-integrador.md]].
 
 ## 7. Dono
 

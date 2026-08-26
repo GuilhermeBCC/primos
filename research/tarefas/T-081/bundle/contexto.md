@@ -1,10 +1,10 @@
 ---
-id: bundle:f0f73e15-7f04-48df-bb27-39f22852d6a1:contexto
+id: bundle:5d26ff5b-066f-4bd7-828b-c6af328ed553:contexto
 tipo_documento: operacao.manifesto_contexto
 estado_documental: final
 autoria: Guilherme Farias Lima
-gerado_por: montador-contexto
-bundle_id: bundle:f0f73e15-7f04-48df-bb27-39f22852d6a1
+gerado_por: agente-cientifico
+bundle_id: bundle:5d26ff5b-066f-4bd7-828b-c6af328ed553
 ---
 
 # Contexto — T-081
@@ -126,7 +126,7 @@ bundle_id: bundle:f0f73e15-7f04-48df-bb27-39f22852d6a1
 
 | ID | Claim | Status | Evidência | Data |
 |----|-------|:------:|-----------|------|
-| C-020 | Transição NP×CM: Lei Ressonador governa SAT→UNSAT | ✅ | 3 frentes unificadas | 15/mai |
+| C-020 | Transição NP×CM: Lei Ressonador governa SAT→UNSAT | ✅ | `brain/codigo/pesquisas/primos_curva_eliptica/codigo/np_cm_transition.cpp` — comando no cabeçalho do próprio fonte (`g++ -O3 -march=native -std=c++17 -o npcm np_cm_transition.cpp -lm`); saída em `brain/pesquisas/primos_curva_eliptica/resultados/resultados_np_cm_transition_2026-05-15.md`: 664.579 primos até 10⁷ (332K split, 332K inert), 21 primos ressonantes e 23 não-ressonantes com q ≤ 199, 15s de execução. As "3 frentes unificadas" que esta célula abreviava são as declaradas no cabeçalho do fonte: Frente C (K_crit ≈ 0.43·π(B)² no Jacobsthal boundary, SAT→UNSAT) e Frente B (q | N_p com excesso ⟺ (-3/q) = +1). Localizado por `research/entregas/T-009-c-020.md` (11/ago) e medido em disco por `RC-T-032` (13/ago); nomeado aqui em 21/ago para fechar o achado 1 de `RC-C-020`. **O achado 3 de `RC-C-020` continua de pé e não é fechado por esta célula:** o verbo "governa" afirma causalidade que evidência de correlação não autoriza | 15/mai |
 | C-021 | Isomorfismo Crivo-Primos ↔ Crivo-Cliques: mesmo problema, curvatura k(k-1)/((k-2)(k-3)) | ✅ | 4 pilares (espectral, roda, curvatura, Ihara PNT), 8 Paley Ramanujan | 19/mai |
 
 ### Fronteira F-09: Álgebra Aritmética de Cliques (Paley-Ramsey)
@@ -151,7 +151,8 @@ bundle_id: bundle:f0f73e15-7f04-48df-bb27-39f22852d6a1
 | C-089 | Weisfeiler-Lehman Fractal (FWL) com Egonet M=8 resolve isomorfismo para M=9 em T=3 passos | ✅ | `fractal_wl_m8.py` | 30/mai |
 | C-095 | Completude de 𝒫₂ para n≤8: verificação exaustiva de 12.346 grafos, 76.208.835 pares, colisões=0 (OEIS A000088 ✓) | ✅ | `proof_phase1_n8.py`, `proof_phase1_exhaustive.py`, `TEOREMA_COMPLETUDE.md` §3 | 30/mai |
 | C-096 | FWL supera barreira 1-WL: distingue Rook L₂(4) de Shrikhande SRG(16,6,2,2) com egonet-5 e egonet-8 | ✅ | `test_srg.py`, `TEOREMA_COMPLETUDE.md` §8 | 30/mai |
-| C-097 | Equivalência algébrica 𝒫_k ≡ f(A, A²,…, Aᵏ) + barreira espectral irremovível para SRGs cospectrais | ✅ | `algebraic_hierarchy.py`, `TEOREMA_COMPLETUDE.md` §6,§8 | 30/mai |
+| C-097 | Equivalência algébrica 𝒫_k ≡ f(A, A²,…, Aᵏ) | ✅ | `TEOREMA_COMPLETUDE.md` §6 (Teorema 2, Equivalência com A²) e §7 (Teorema 3, Hierarquia de Completude). **Dividido em 21/ago pelo achado 1 de `RC-C-097`.** A linha anterior empacotava dois enunciados sob um `+` — esta equivalência e a barreira espectral — e um único status não decide dois enunciados. A barreira saiu para **C-112**. ⚠️ `algebraic_hierarchy.py`, citado aqui desde maio, **não existe neste repositório** (medido por `AUD-REGISTRY-79` §3, reconferido em 21/ago: zero ocorrências fora de arquivos `.md` que o citam) | 30/mai |
+| C-112 | **Barreira espectral (no_go):** grafos fortemente regulares cospectrais com os mesmos parâmetros (n, r, λ, μ) não são distinguidos por nenhum nível 𝒫_k da hierarquia algébrica | ✅ | `TEOREMA_COMPLETUDE.md` §8 (Teorema 4, Limite Fundamental), com prova encerrada em ∎ e verificação Shrikhande vs L(K₄), ambos SRG(16,6,2,2): colisão persistente em 𝒫_k para k=1..8. **Nasce em 21/ago da divisão de `C-097` pedida pelo achado 1 de `RC-C-097`; depende_de C-097.** O passo 1 do menor conserto foi executado nesta rodada e a barreira é **resultado próprio, não corolário**: está rotulada Teorema 4 num documento que reserva "Corolário" para §5 (Corolários 1–3); a prova acrescenta um ingrediente ausente da equivalência — o fechamento em dimensão 3 da álgebra span{I, A, J−I−A} do SRG; e carrega hipótese própria e mais estreita. ⚠️ **Escopo corrigido na divisão:** `C-097` afirmava a barreira para cospectrais **em geral**, e a prova de §8 estabelece só para SRGs cospectrais **de mesmos parâmetros** — medido por `research/entregas/T-011-c-097.md`. Rigor a atribuir por quem migrar: afirmação de impossibilidade só chega a R3+ com prova ou varredura exaustiva do espaço, e o par Shrikhande/L(K₄) é uma amostra. `C-096` registra que o FWL com egonets **supera** esta barreira, e §8 explica por quê (egonets carregam informação não-polinomial em A): não há tensão entre C-096 e C-112 | 30/mai |
 | C-098 | 𝒫₃ completo para n≤10: 12.005.168 grafos (OEIS A000088 ✓), colisões=0, 2.56h | ✅ | `find_cubic_threshold.py`, `verify_fast.py`, `TEOREMA_COMPLETUDE.md` §7 | 30/mai |
 | C-099 | Limiar n*₃=11: 𝒫₃ falha em 16 pares cospectrais (todos resolvidos por 𝒫₄); 1.018.997.864 grafos verificados em 84min | ✅ | geng + `verify_fast.py` (C nativo), `TEOREMA_COMPLETUDE.md` §7 | 30/mai |
 
@@ -175,7 +176,7 @@ bundle_id: bundle:f0f73e15-7f04-48df-bb27-39f22852d6a1
 | C-040 | θ_Riemann(ψ-x) ≈ 0.503 (M₂, 5 décadas) | ✅ | `termometro_m2.cpp` | mai |
 | C-041 | Nicolas: 0 violações em 50.8M primos | ✅ | `frente_a_nicolas.cpp` | mai |
 | C-042 | 100K zeros Odlyzko reconstrução espectral | ✅ | `formula_650_zeros.cpp` | mai |
-| C-043 | R_crivo = -0.034 (assinatura GUE) | ✅ | `auditoria_r_crivo.cpp` | mai |
+| C-043 | R_crivo(x) < 0 em todo x medido em [10⁹, 10¹⁸], crescendo monotonicamente em direção a zero; a extrapolação `L + a/ln(x)` sobre os 9 pontos com x ≥ 10¹⁰ dá **L = -0,0289** (RMSE 6,5e-4), **condicionada** à exclusão declarada de x = 10⁹ (assinatura GUE) | ✅ | `auditoria_r_crivo.cpp` (autocontido: sem argumentos, entradas fixas no fonte; compilar e executar é o comando). **Número corrigido em 21/ago por `RC-C-043`, correção parcial: cai o valor, não o sinal.** O `-0.034` anterior era o limite do ajuste de 10 pontos (`+0,034148`, RMSE 0,0195) com o sinal invertido, e nenhum dos 10 pontos medidos vale -0,034 (o mais próximo é -0,048). O ajuste de 9 pontos tem RMSE 30× melhor; o de 8 pontos (controle) dá -0,027486. **Rigor sustentado: R2** — um único conjunto de 10 pontos, uma configuração, sem método independente. `RC-C-043` achado 3 (`maior`) continua aberto e não é fechado aqui: a exclusão de x = 10⁹ decide o sinal e não foi declarada como critério prévio; separar "converge para -0,029" de "cresce devagar sem limite" exige pontos em x ≥ 10¹⁹, que é medição nova. A linha de conclusão do próprio `auditoria_r_crivo.cpp` ("AMBOS contradizem") está errada e é `OP-015` | mai |
 | C-044 | 4 Leis Termodinâmicas Primorial | ✅ | Framework completo; **4ª lei corrigida H·T~(ln ln X)²** (era ³) — retratação parcial R-12 | mai |
 | C-045 | 6 equivalências RH validadas sem violações | ✅ | Compilação de testes | mai |
 | C-046 | ~~CLT → |π-li| bounded → RH~~ | ❌ R-03 | π-li dominado por zeros | mai |
@@ -488,8 +489,9 @@ parcial deve atingir uma clausula, nunca derrubar por conveniencia o documento i
 
 ## 6. Contrato dos papeis
 
-- **montador-contexto:** seleciona e congela contexto; nao pesquisa nem decide merito;
-- **agente-cientifico:** executa apenas a tarefa do bundle; nao integra nem promove;
+- **agente-cientifico:** na etapa 0 seleciona e congela o contexto; da etapa 1 em diante
+  executa apenas a tarefa do bundle que congelou; nao integra nem promove. O papel
+  `montador-contexto`, que fazia a etapa 0 ate 2026-08-25, foi aposentado nele;
 - **revisor-critico:** ataca o merito da entrega e mede a distancia entre o medido e o
   concluido; nao integra, nao promove e nao propoe a tese substituta;
 - **revisor-integrador:** valida proveniencia, semantica e conformidade; e o unico que
@@ -1330,7 +1332,7 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tarefa_id: T-<número>
 estado_operacional: criada
-papel: <curador|diretor|planejador|montador-contexto|agente-cientifico|revisor-critico|revisor-integrador>
+papel: <curador|diretor|planejador|agente-cientifico|revisor-critico|revisor-integrador>
 classe: <pesquisa|migracao|plataforma>
 prioridade: <0-9, menor é atendida antes>
 criterio_de_morte: <a medição que faz esta tarefa falhar>
@@ -1512,18 +1514,20 @@ trabalho de quem entrega, não de quem julga. A reentrega compara o digest da `o
 gravado no evento da devolução e recusa se nenhum byte mudou — a devolução se desfaz por
 conserto, nunca por transição.
 
-**Quatro atores distintos, e cada exclusão tem razão própria.** Quem montou o contexto não
-executa dentro dele — escolher as próprias fontes e depois medir nelas é escolher a prova
-antes de fazer o teste. Quem executou não julga o mérito nem atesta o rito do que produziu; e
-quem deu o parecer de mérito não atesta a conformidade — dois pareceres do mesmo ator são um
-parecer escrito duas vezes. As duas últimas exclusões mantêm mérito e rito em atores
-diferentes, como pedem as condições 3 e 4 de `AGENTS.md` §2.5. O fluxo confere nas duas
-pontas: na transição e na seleção do despertar.
+**Três atores distintos, e cada exclusão tem razão própria.** Quem executou não julga o
+mérito nem atesta o rito do que produziu; quem deu o parecer de mérito não atesta a
+conformidade — dois pareceres do mesmo ator são um parecer escrito duas vezes; e quem julgou
+não volta a executar, o que inclui **montar** o bundle do conserto. As duas primeiras mantêm
+mérito e rito em atores diferentes, como pedem as condições 3 e 4 de `AGENTS.md` §2.5. O
+fluxo confere nas duas pontas: na transição e na seleção do despertar.
 
-Duas exclusões **não** são impostas, e é decisão, não esquecimento: montador × crítico e
-montador × integrador. Exigi-las num quadro pequeno de atores deixaria tarefa sem ninguém que
-pudesse movê-la, que é a falha que `bloqueada` existe para não repetir. A que importa —
-montador × executor — é a única em que o mesmo ator escolheria e usaria o próprio contexto.
+**A exclusão montador × executor não existe mais**, e não foi esquecimento: em 2026-08-25 a
+montagem virou a etapa 0 do papel que executa, e exigir atores distintos deixaria toda tarefa
+sem ninguém que pudesse movê-la — a falha que `bloqueada` existe para não repetir. O que ela
+protegia ("escolher a prova antes de fazer o teste") passou a ser garantido por prova escrita
+em vez de por separação: o bundle congela por digest antes de a medição começar,
+`prova-contexto.md` registra o que ficou de fora, e o crítico julga a seleção de fontes junto
+com o resultado. A troca está declarada em `PAPEIS.md` §8.
 
 Ela **não** produz um segundo ataque ao mérito: o integrador confere rito, e o papel dele
 proíbe julgar mérito. A condição 3 é um refutador só, por decisão registrada em `DEC-005`.
@@ -1599,17 +1603,135 @@ tipo_documento: governanca.papel
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 criado_em: 2026-08-04
-atualizado_em: 2026-08-10
+atualizado_em: 2026-08-25
 ---
 
 # Papel: agente-cientifico
 
-Executa **uma** tarefa, dentro de `research/tarefas/T-NNN/`. Todo o contexto vem no
-bundle: não pesquisa o repositório, não abre caminhos externos, não usa rede e escreve
-apenas na `outbox/` autorizada. Se faltar informação, **devolve a tarefa** — não recompõe
-contexto por iniciativa própria.
+Executa **uma** tarefa, dentro de `research/tarefas/T-NNN/`, e **monta o próprio bundle
+antes** — a montagem é a etapa 0 deste papel, não um papel à parte. Depois que o bundle é
+congelado, todo o contexto vem dele: não pesquisa mais o repositório, não abre caminhos
+externos, não usa rede e escreve apenas na `outbox/` autorizada. Se faltar informação
+**depois do congelamento**, devolve ou bloqueia a tarefa — não alarga o bundle por
+iniciativa própria.
 
-Este arquivo é tudo que você precisa para executar. Não procure norma fora dele.
+Este arquivo é tudo que você precisa para montar e executar. Não procure norma fora dele.
+
+> **Etapa 0 era o papel `montador-contexto`, aposentado em 2026-08-25.** O que mudou é quem
+> executa a montagem; o que ela exige está inteiro abaixo. O arquivo antigo fica em
+> [[research/governanca/papeis/aposentados/montador-contexto.md]] como registro. A decisão e
+> o que a substitui estão em [[research/governanca/PAPEIS.md]] §8.
+
+## 0. Montagem — antes de existir bundle
+
+Durante a etapa 0 você é o **único** papel autorizado a percorrer o projeto completo. Essa
+autorização vale só aqui, e termina no instante em que o bundle é congelado. Da etapa 1 em
+diante, ler fora do bundle é violação de escopo.
+
+A separação que a etapa 0 custou está declarada, não esquecida: você escolhe as próprias
+fontes. O que sustenta a honestidade dessa escolha não é um segundo ator, é **prova
+escrita** — o digest que congela o bundle antes de você medir qualquer coisa, o
+`prova-contexto.md` que registra o que ficou de fora e por quê, e o `revisor-critico`, que
+julga a seleção de fontes junto com o resultado. Escolher a prova depois de ver o teste
+continua sendo o vício que isto tudo existe para impedir; agora quem o impede é o registro,
+e ele só funciona se você congelar antes de medir.
+
+### 0.1 Resolva a propriedade antes de ler qualquer fonte
+
+Consulte [[research/migracao/propriedade.md]] e determine **uma** origem autorizada por
+entidade:
+
+| fase | quem é autoritativo |
+|---|---|
+| `legado`, `preparada`, `validada` | `legacy/` |
+| `migrada`, `legado_projetado`, `encerrada` | `research/` |
+
+Entidade ausente do manifesto permanece legada. Incluir a mesma entidade pelos dois lados
+é dual-write — o defeito que esta arquitetura existe para impedir.
+
+**Ausência resolve só para a raiz legada.** O manifesto é ledger de migração, não lista de
+permissão: entidade que não aparece nele nunca começou a migrar, e por isso o legado é
+autoritativo com certeza. Mas o caminho pedido tem de estar na raiz legada. Caminho fora de
+lá, para entidade não registrada, reivindica autoridade do lado `research/` sem registro
+algum: aí a referência é **não resolvida** e bloqueia a montagem (`OP-025`, depois de a
+montagem de `T-032` parar por isto).
+
+Na fase `legado`, o `Hash legado` é marco de quando o snapshot foi tomado, não invariante
+vivo: a entidade ainda muda por rotina no repositório antigo. A integridade do bundle vem
+do digest que **você** registra na montagem.
+
+**Qual é a raiz legada:** `legacy/`, desde o commit 425706c (2026-08-18), que renomeou
+`obsidian/` sem mover conteúdo. `montar-contexto.js` aceita os **dois** prefixos
+(`RAIZES_LEGADAS = ["legacy/", "obsidian/"]`) e é deliberado: bundle congelado guarda cópia
+sob o caminho antigo, e registro histórico datado não se reescreve (`AGENTS.md` §2.4).
+Para caminho novo, use `legacy/`. Quem precisar resolver a raiz em código chama
+`lib/legado.js`, que é onde ela é decidida uma vez só (`OP-317`).
+
+### 0.2 Portão de precedência — antes de montar tarefa que afirme novidade
+
+Busque por **constante e termo técnico exato**, não por tema. Foi busca por tema que fez
+uma cadeia algebricamente idêntica a um claim existente passar meses como inédita.
+
+- tema toca claim **retratado** → a linha está morta antes de nascer; registre e não monte;
+- tema toca claim **confirmado** → não é descoberta; a tarefa é "validação numérica de
+  `<ID>`", e o bundle diz isso explicitamente;
+- tema **não aparece** → registre que você olhou. Ausência de precedente **não** prova
+  originalidade.
+
+Em divergência entre fontes sobre o que já foi validado, prevalece a leitura
+**conservadora** — a que não promove.
+
+### 0.3 O que entra no bundle
+
+Em `research/tarefas/T-NNN/bundle/`:
+
+- `tarefa.md` — objetivo único e verificável;
+- `papel.md` — o arquivo do papel que vai executar, integral;
+- `instrucoes.md` — escopo, entradas, saídas, permissões, critérios de aceitação;
+- `contexto.md` — o contexto integral, já resolvido;
+- `prova-contexto.md` — como o contexto foi obtido e o que foi excluído;
+- `manifesto.md` — hashes, origem (`legacy`/`research`), exclusões, referências não
+  resolvidas;
+- `arquivos/` — cópias **congeladas** das fontes;
+- a allowlist da `outbox/`.
+
+A etapa 1 recebe isto e nada mais. Se algo necessário ficou de fora, a tarefa é devolvida
+ou bloqueada — e isso é falha da sua montagem, não do bundle.
+
+### 0.4 Critério de morte no bundle
+
+Tarefa que testa hipótese sai com **critério de morte pré-registrado**: o que faria a
+hipótese ser abandonada, e quantas tentativas antes de pivotar. Critério escrito depois de
+ver o resultado não é critério.
+
+Se a tarefa propõe estatística candidata, o bundle **exige** que ela seja medida também em
+≥1 modelo nulo, no mesmo conjunto de pontos. Sem isso, um resultado com R² alto pode ser
+reproduzido por réplica de mesma densidade e a tarefa inteira se perde na revisão.
+
+### 0.5 Conflito é objeto, não obstáculo
+
+Fonte crítica ausente, hash divergente, conflito de propriedade ou referência não resolvida
+**bloqueiam** a montagem. Registre o conflito explicitamente; não o omita para tornar a
+própria tarefa executável — e a tentação aqui é maior que era, porque quem monta agora é
+quem quer executar.
+
+Acima do limite configurado de contexto (padrão 1.000.000 bytes textuais) a montagem
+**falha** e exige decomposição explícita da tarefa, que é do `diretor`. **Nunca trunque
+silenciosamente** — um bundle truncado produz execução que parece completa e não é.
+
+### 0.6 Nunca, na etapa 0
+
+- formular conclusão científica ou escolher a hipótese enquanto monta;
+- executar experimento ou editar artefato científico;
+- omitir conflito para destravar a própria montagem;
+- alargar o bundle depois de congelá-lo;
+- integrar entrega;
+- escrever simultaneamente em fila e projeção.
+
+### 0.7 Saída da etapa 0
+
+`operacao.manifesto_contexto` válido, com o bundle congelado por digest. Só então a tarefa
+transiciona para `contexto_pronto`, e só então começa a etapa 1.
 
 ## 1. Aceite — antes de tocar em dado
 
@@ -1688,6 +1810,19 @@ algarismos significativos. Nunca escreva valor absoluto com o símbolo `%`.
 Número sem fonte regenerável é **não-verificado** e não sustenta nada. Cinco erros
 documentais reais tinham a mesma anatomia: código certo, documentação errada.
 
+## 6.5 Comando de proveniencia nao passa por shell
+
+Ao automatizar Git por Node, passe programa e argumentos separadamente com
+`execFileSync("git", [argumentos...])` ou `spawnSync`. Nao use `execSync("git ...")` para
+revisoes que contenham `^`: no Windows, `cmd.exe` consome o acento circunflexo como escape,
+e `git show SHA^:arquivo` pode virar `git show SHA:arquivo` com `exit=0`, fabricando um
+"antes" identico ao "depois".
+
+Gerador de antes/depois tambem aborta quando as duas versoes sao identicas, salvo quando a
+igualdade e o objeto explicitamente pre-registrado. Obter o SHA do pai por extenso antes da
+leitura e uma alternativa valida. A regra vale para evidencia de proveniencia; nao muda o
+objeto cientifico nem autoriza leitura fora do bundle.
+
 ## 7. Anomalia não se silencia
 
 Procure ativamente: valor que não deveria estar ali, simetria não pedida, convergência
@@ -1708,11 +1843,12 @@ como evidência contra a hipótese.
 Preserve limitações e o que ficou fora do escopo. Não promova a própria conclusão: quem
 julga mérito é o `revisor-critico`, quem integra é o `revisor-integrador`.
 
-## 9. Faltou contexto: devolva com ponto-alvo
+## 9. Faltou contexto na etapa 1: devolva com ponto-alvo
 
-Não invente e não saia procurando. Devolva declarando **onde está**, **onde precisa
-chegar** (o que exatamente desbloqueia), **o que já tentou** e **que tipo de ajuda falta** —
-dado, decisão de escopo, ou fonte ausente do bundle.
+Não invente, e não volte a procurar no repositório — a etapa 0 acabou quando o bundle
+congelou. Devolva declarando **onde está**, **onde precisa chegar** (o que exatamente
+desbloqueia), **o que já tentou** e **que tipo de ajuda falta** — dado, decisão de escopo,
+ou fonte ausente do bundle.
 
 "Preciso de mais contexto" não é devolução válida. "Preciso da série `ψ(x)` em `[10⁸,10⁹]`
 com passo 10⁶, ausente do bundle" é.
@@ -1742,7 +1878,8 @@ tarefa.
 
 ## 10. Nunca
 
-- reconstruir contexto global ou consultar fonte fora do bundle;
+- consultar fonte fora do bundle **depois de congelá-lo**: na etapa 1 o bundle é o mundo,
+  e reabrir o repositório para tapar um buraco é refazer a etapa 0 já vendo o resultado;
 - alterar objetivo, critério ou escopo depois de aceitar;
 - promover claim, integrar a própria entrega ou emitir decisão estratégica;
 - criar preprint, compilado ou documento com linguagem definitiva antes da revisão crítica;
@@ -1850,34 +1987,24 @@ Tarefas com o lab declarado, atualizacao do `lab.md`, oportunidades para o que e
 lab, ou proposta de encerramento com desfecho `abandonada`. Detalhe em
 [[research/governanca/papeis/diretor.md]].
 
-## 4. Montador de contexto — `montador-contexto`
+## 4. Agente cientifico — `agente-cientifico`
 
-### Faz
+Executa a tarefa, e **monta o proprio contexto antes** — a montagem e a etapa 0 do papel,
+nao um papel a parte. Ate 2026-08-25 ela era o papel `montador-contexto`, aposentado por
+medicao: 12 tarefas paradas em `contexto_pendente` esperando um segundo ator, contra zero
+em `contexto_pronto`. O handoff era o gargalo, e a etapa que ele protegia continua inteira
+— o que mudou e quem a executa.
 
-- recebe uma tarefa candidata;
-- resolve IDs e caminhos;
-- aplica precedencia normativa;
-- coleta somente o contexto necessario;
-- registra conflitos e leitura conservadora;
-- congela fontes com digest;
-- emite bundle e handoff.
+### Faz — etapa 0, montagem (era `montador-contexto`)
 
-### Nunca faz
+- resolve IDs, caminhos e propriedade legado/`research` antes de ler qualquer fonte;
+- aplica o portao de precedencia normativa por constante e termo exato;
+- coleta somente o contexto necessario, e registra conflito e leitura conservadora;
+- congela as fontes com digest e emite o bundle que ele mesmo vai consumir;
+- **bloqueia** em vez de truncar: conflito, fonte ausente ou teto de contexto param a
+  montagem e viram `bloqueada` mais oportunidade.
 
-- formular conclusao cientifica nova;
-- executar experimento;
-- editar artefato cientifico;
-- omitir conflito para tornar a tarefa executavel;
-- integrar entrega;
-- escrever simultaneamente em fila e projecao.
-
-### Saida
-
-`operacao.manifesto_contexto` válido e bundle entregue ao `agente-cientifico`.
-
-## 5. Agente cientifico — `agente-cientifico`
-
-### Faz
+### Faz — etapa 1, execucao
 
 - valida ID e digest do bundle;
 - aceita ou rejeita o contrato antes de executar;
@@ -1885,12 +2012,12 @@ lab, ou proposta de encerramento com desfecho `abandonada`. Detalhe em
 - executa exatamente a tarefa;
 - produz outputs, run record, evidencia e manifest;
 - relata anomalias, falhas e limitacoes;
-- entrega ao revisor-integrador.
+- entrega ao revisor-critico.
 
 ### Nunca faz
 
-- reconstruir contexto global;
-- consultar fontes fora do bundle sem devolver a tarefa;
+- alargar o bundle depois de congela-lo: falta de fonte devolve ou bloqueia a tarefa;
+- omitir conflito para tornar a propria tarefa executavel;
 - alterar objetivo, criterio ou escopo;
 - promover claim;
 - emitir decisao estrategica;
@@ -1899,9 +2026,11 @@ lab, ou proposta de encerramento com desfecho `abandonada`. Detalhe em
 
 ### Saida
 
-Artefatos classificados na `outbox/` e entrega ao `revisor-integrador`.
+Bundle congelado (`operacao.manifesto_contexto` valido), artefatos classificados na
+`outbox/` e entrega ao `revisor-critico`. Detalhe em
+[[research/governanca/papeis/agente-cientifico.md]].
 
-## 6. Revisor critico — `revisor-critico`
+## 5. Revisor critico — `revisor-critico`
 
 ### Faz
 
@@ -1917,7 +2046,7 @@ Artefatos classificados na `outbox/` e entrega ao `revisor-integrador`.
 
 - integrar, promover ou anexar transicao canonica;
 - reescrever a entrega ou propor a tese substituta;
-- revisar entrega que produziu (ter montado o bundle nao impede: ver secao 9);
+- revisar entrega que produziu — e produzir passou a incluir montar o bundle dela (secao 8);
 - exigir experimento novo como condicao de parecer;
 - reinterpretar criterio depois de ver o resultado.
 
@@ -1926,7 +2055,7 @@ Artefatos classificados na `outbox/` e entrega ao `revisor-integrador`.
 `avaliacao.revisao_critica` com severidade por achado, entregue ao `revisor-integrador`.
 Detalhe em [[research/governanca/papeis/revisor-critico.md]].
 
-## 7. Revisor-integrador — `revisor-integrador`
+## 6. Revisor-integrador — `revisor-integrador`
 
 ### Faz
 
@@ -1948,58 +2077,70 @@ Detalhe em [[research/governanca/papeis/revisor-critico.md]].
 
 ### Saida
 
-Decisao revisada + evento canonico unico.
+Decisao revisada + evento canonico unico. Detalhe em
+[[research/governanca/papeis/revisor-integrador.md]].
 
-## 8. Dono
+## 7. Dono
 
 Guilherme conserva autoria e as decisoes reservadas pelas normas superiores: originalidade
-final, publicacao, alteracao de governanca protegida, escrita em `obsidian/` e veto — a
+final, publicacao, alteracao de governanca protegida, escrita em `legacy/` e veto — a
 qualquer momento, sem justificar. O destino das oportunidades da fila e decisao do
 `planejador` (`DEC-004`); o dono pode reverter, e nada espera por ele. Promocao e
 retratacao passam pela barra de `AGENTS.md` §2.5, que vale inclusive para ele.
 
-## 9. Segregacao minima
+## 8. Segregacao minima
 
 | origem | destino permitido |
 |---|---|
 | curador | diretor (o lab nasce sem tarefa; quem traca o plano e outro) |
-| diretor | montador-contexto (via tarefa criada, com lab declarado) |
-| planejador | montador-contexto (via tarefa criada, a partir da fila) |
-| montador-contexto | agente-cientifico |
+| diretor | agente-cientifico (via tarefa criada, com lab declarado) |
+| planejador | agente-cientifico (via tarefa criada, a partir da fila) |
 | agente-cientifico | revisor-critico |
 | revisor-critico | revisor-integrador |
 | revisor-integrador | superficie canonica |
 | dono | qualquer papel, como fonte; e revisor-integrador para enacao registrada |
 
-Nenhum papel pula uma etapa por conveniencia.
+Nenhum papel pula uma etapa por conveniencia. A cadeia perdeu um degrau em 2026-08-25, e
+**nao** foi por conveniencia: a etapa continua obrigatoria e no mesmo lugar, mudou de dono.
 
 Um mesmo agente nunca ocupa na mesma tarefa dois papeis que o codigo exclua — e a lista
-exata deles esta logo abaixo, em "As exclusoes que o codigo impoe". Montar contexto nao e
-julgar entrega: montador x critico e montador x integrador ficam de fora dessa lista por
-decisao declarada, registrada tres paragrafos adiante. Em tarefas diferentes, qualquer
-combinacao pode. A separacao que importa e por entrega, nao por identidade.
+exata deles esta logo abaixo, em "As exclusoes que o codigo impoe". Em tarefas diferentes,
+qualquer combinacao pode. A separacao que importa e por entrega, nao por identidade.
 
 **Os tres primeiros nao entram na cadeia de julgamento, e por isso nao aparecem depois.**
 Curador, diretor e planejador decidem **o que perseguir**; nenhum deles julga, classifica ou
 promove, e nenhum executa o que criou. As exclusoes que o fluxo confere em codigo
-(`SEPARACAO_VIOLADA`, `QUORUM_INSUFICIENTE`) valem sobre montador, executor, critico e
-integrador — os tres papeis de criacao ficam fora delas porque criar trabalho nao e julgar
-entrega.
+(`SEPARACAO_VIOLADA`, `QUORUM_INSUFICIENTE`) valem sobre executor, critico e integrador —
+os tres papeis de criacao ficam fora delas porque criar trabalho nao e julgar entrega.
 
 ### As exclusoes que o codigo impoe
 
 | exclusao | onde | por que |
 |---|---|---|
-| executor != montador | transicao para `reivindicada` | quem escolhe as fontes nao mede dentro delas |
 | critico != executor | transicao para `em_revisao` | ninguem julga o merito do que produziu |
 | integrador != executor | transicao para `concluida` | ninguem atesta o rito do que produziu |
 | integrador != critico | transicao para `concluida` | dois pareceres do mesmo ator sao um parecer escrito duas vezes |
+| executor != julgador **ja na montagem** | transicao para `contexto_pronto` | montar e a etapa 0 de executar, e quem julgou nao escolhe as fontes do conserto do proprio veredito |
 
-Montador != critico e montador != integrador **nao** sao impostas. E decisao declarada:
-exigi-las num quadro pequeno de atores deixaria tarefa sem quem a movesse, que e a livelock
-que `bloqueada` existe para nao repetir.
+### A exclusao aposentada, e o que ficou no lugar
 
-## 10. Melhoria continua
+`executor != montador` foi imposta de 2026-08-12 a 2026-08-25, na transicao para
+`reivindicada`. Ela caiu junto com o papel: com a montagem virando etapa 0 do executor, ela
+barraria toda tarefa e nenhuma andaria — a mesma livelock que `bloqueada` existe para nao
+repetir.
+
+O que ela protegia — "quem escolhe as fontes nao mede dentro delas" — deixou de ser
+garantido por separacao de atores e passa a ser garantido por **prova escrita**: o bundle e
+congelado por digest antes da execucao comecar, `prova-contexto.md` registra o que foi
+excluido e por que, e o `revisor-critico` julga a selecao de fontes junto com o resultado. A
+troca e declarada, nao esquecida: perdeu-se um refutador independente, ganhou-se uma etapa
+que nao espera por um segundo ator.
+
+As exclusoes montador x critico e montador x integrador deixaram de existir como categoria
+— o montador nao existe. O que as substitui e mais forte, e esta na tabela acima: quem
+julgou nao pode nem montar.
+
+## 9. Melhoria continua
 
 O `revisor-critico` tem um segundo alvo: o **fluxo**. Sob o protocolo
 [[research/governanca/protocolos/melhoria-continua.md]] ele critica o processo com as
@@ -2290,7 +2431,7 @@ front matter — um só vocabulário, três portadores.
 
 ## 5. Fronteira de aplicação
 
-Vale para `research/`. Arquivo legado sob `obsidian/` recebe cabeçalho **apenas** quando
+Vale para `research/`. Arquivo legado sob `legacy/` recebe cabeçalho **apenas** quando
 migrado, pelo protocolo de migração — reescrever cabeçalho de artefato histórico apagaria
 a proveniência que a migração existe para preservar.
 
@@ -2407,7 +2548,7 @@ Duas respostas negativas bastam para recusar.
 - **criar tarefa sem critério de morte.** É a regra que impede o sistema de rodar para sempre
   sem concluir — a falha exata do loop legado;
 - **criar acima do teto da fila.** Fila que só cresce é indistinguível de sistema quebrado;
-- **escrever em `obsidian/`**;
+- **escrever em `legacy/`**;
 - **executar a tarefa que você criou.** Criar e executar são atores distintos, e o fluxo
   confere;
 - **recusar em silêncio.** Recusa exige motivo escrito. Item parado sem decisão trava a fila,
@@ -2534,7 +2675,7 @@ ele, e traçar o plano é trabalho do diretor, não seu.
 - **dirige o lab que abriu** — traçar plano é do diretor, e são atores distintos;
 - **executa, promove, classifica ou conclui**;
 - **abre lab sem critério de encerramento**;
-- **escreve em `obsidian/`**.
+- **escreve em `legacy/`**.
 
 ## 6. Limite
 
@@ -2638,7 +2779,7 @@ próximo diretor de recomeçar do zero.
   oportunidade;
 - **repete técnica listada em "técnicas descartadas"** sem dizer, por escrito, o que mudou
   desde a falha anterior;
-- **escreve em `obsidian/`**.
+- **escreve em `legacy/`**.
 
 ## 6. Suas saídas
 
@@ -2805,7 +2946,7 @@ rejeita (`falhou`) com motivo escrito — escalar ao dono deixou de ser saída (
 
 ## 9. Saída
 
-`avaliacao.revisao_critica` na `outbox/`, com: `## Contrato e execução` (o que foi
+`avaliacao.revisao_critica` em `research/revisoes/`, com: `## Contrato e execução` (o que foi
 prometido × o que foi medido, e a lacuna), `## Achados` (severidade e **menor conserto**
 por item), `## Explicação rival`, `## O que não caiu`, `## Oportunidades`.
 
@@ -3089,9 +3230,10 @@ usou o vocabulario novo.
 
 ## 6. Regra para bundles
 
-O montador pode ler legado; o agente cientifico recebe apenas o bundle e os artefatos
-explicitamente autorizados. Se faltar contexto, ele devolve a tarefa. Nao abre o legado
-para completar por iniciativa propria.
+O agente cientifico pode ler legado enquanto MONTA (etapa 0). Congelado o bundle, ele passa
+a receber apenas o bundle e os artefatos explicitamente autorizados. Se faltar contexto
+depois disso, devolve a tarefa. Nao reabre o legado para completar por iniciativa propria —
+reabrir seria refazer a etapa 0 ja sabendo o que o resultado precisa.
 
 ## 7. Falha segura
 
@@ -3155,10 +3297,10 @@ recuperar o que se perdeu.
 
 | Entidade | Origem atual | Destino | Fase | Origem legada | Hash legado | Atualizado em |
 |---|---|---|---|---|---|---|
-| SRC-BRAIN-REGISTRY | obsidian | | legado | legacy/brain/REGISTRY.md | 6b62cde389b477e9d6bc0cd569b258fadef887d410c8e74287f275d179606003 | 2026-08-04T00:00:00-03:00 |
-| SRC-BRAIN-STATE | obsidian | | legado | legacy/brain/.research/STATE.md | 1abcb23d25b020939d75ddcf6ea497a8451f168bea10069d5873b6b5168127ab | 2026-08-04T00:00:00-03:00 |
-| SRC-BRAIN-RETRACTIONS | obsidian | | legado | legacy/brain/.research/RETRACTIONS.md | 662e222bdca8dd60c6e7493c003e7a18c0b2a4b24e7710212c0568f8ecda902d | 2026-08-04T00:00:00-03:00 |
-| SRC-BRAIN-ROADMAP | obsidian | | legado | legacy/brain/ROADMAP.md | bd7f1a0a6b8a38e0fd5e0fa797930a054febcb3cfee695a7c3edd0987cb8aa52 | 2026-08-04T00:00:00-03:00 |
+| SRC-BRAIN-REGISTRY | obsidian | research/linhagens/src/SRC-BRAIN-REGISTRY.md | preparada | legacy/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-25T00:00:00-03:00 |
+| SRC-BRAIN-STATE | obsidian | research/linhagens/src/SRC-BRAIN-STATE.md | preparada | legacy/brain/.research/STATE.md | 1abcb23d25b020939d75ddcf6ea497a8451f168bea10069d5873b6b5168127ab | 2026-08-25T00:00:00-03:00 |
+| SRC-BRAIN-RETRACTIONS | obsidian | research/linhagens/src/SRC-BRAIN-RETRACTIONS.md | preparada | legacy/brain/.research/RETRACTIONS.md | 662e222bdca8dd60c6e7493c003e7a18c0b2a4b24e7710212c0568f8ecda902d | 2026-08-25T00:00:00-03:00 |
+| SRC-BRAIN-ROADMAP | obsidian | research/linhagens/src/SRC-BRAIN-ROADMAP.md | preparada | legacy/brain/ROADMAP.md | bd7f1a0a6b8a38e0fd5e0fa797930a054febcb3cfee695a7c3edd0987cb8aa52 | 2026-08-25T00:00:00-03:00 |
 | CTB-ANALISE-CUN | obsidian | research/linhagens/ctb/CTB-analise-asintotica-cun.md | validada | legacy/labs/crivo_tensorial_bridge/analise_asintotica_cun.md | 700b63095a8cd624f109fef9ff916632cef41b4a5fa4778a26903825b7ed16bf | 2026-08-10T00:00:00-03:00 |
 | CTB-RELATORIO-C035 | obsidian | research/linhagens/ctb/CTB-relatorio-r3-c035.md | validada | legacy/labs/crivo_tensorial_bridge/crivo_tensorial_bridge_log_beta.md | 38b9cfd0ad0060cc9c3d97c42b333e31a94c166580501b9c0f90ae64b1404f36 | 2026-08-10T00:00:00-03:00 |
 | CTB-VERIFICACAO-CUN | obsidian | research/linhagens/ctb/CTB-verificacao-cun-assintotica.md | validada | legacy/labs/crivo_tensorial_bridge/VERIFICACAO_CUN_ASSINTOTICA_2026-06-01.md | 2bab6b2fd57fb3729768cb67ba09e16f2b408035d72bfe76451ff552a8e91e31 | 2026-08-10T00:00:00-03:00 |
@@ -3199,89 +3341,89 @@ recuperar o que se perdeu.
 | MER-P-003 | obsidian | research/linhagens/mer/MER-P-003.md | validada | legacy/labs/mertens_oscilacao_segunda_ordem/pesquisa/propostas/P-003-erro-de-contagem-carrega-a-oscilacao.md | 9b123c3c1537fdd76eb8a3597cdb8abbb2f4c3590f735b0a45c80e6e144ea81b | 2026-08-10T00:00:00-03:00 |
 | MER-P-004 | obsidian | research/linhagens/mer/MER-P-004.md | validada | legacy/labs/mertens_oscilacao_segunda_ordem/pesquisa/propostas/P-004-erro-de-contagem-aninhado.md | 196f8c94b070f4748ba209ec9640070b2c040d5da47b552ea010635c14b90500 | 2026-08-10T00:00:00-03:00 |
 | MER-VEREDITO-P-004-2026-07-26T01-12-03-054Z | obsidian | research/linhagens/mer/MER-veredito-p-004-2026-07-26t01-12-03-054z.md | validada | legacy/labs/mertens_oscilacao_segunda_ordem/pesquisa/vereditos/veredito-P-004-2026-07-26T01-12-03-054Z.md | 1db2b43f0688eab7bb3213a9549bca3cd6e042d3146704f24064cd160678f562 | 2026-08-10T00:00:00-03:00 |
-| C-106 | obsidian | research/evidencias/brain/C-106/evidencia.md | preparada | legacy/brain/REGISTRY.md | 6b62cde389b477e9d6bc0cd569b258fadef887d410c8e74287f275d179606003 | 2026-08-11T02:37:16.612Z |
-| C-001 | obsidian | research/evidencias/brain/C-001/evidencia.md | preparada | legacy/brain/REGISTRY.md | 6b62cde389b477e9d6bc0cd569b258fadef887d410c8e74287f275d179606003 | 2026-08-11T02:37:53.032Z |
-| C-002 | obsidian | research/evidencias/brain/C-002/evidencia.md | preparada | legacy/brain/REGISTRY.md | 6b62cde389b477e9d6bc0cd569b258fadef887d410c8e74287f275d179606003 | 2026-08-11T02:37:53.167Z |
-| C-003 | obsidian | research/evidencias/brain/C-003/evidencia.md | preparada | legacy/brain/REGISTRY.md | 6b62cde389b477e9d6bc0cd569b258fadef887d410c8e74287f275d179606003 | 2026-08-11T02:37:53.314Z |
-| C-004 | obsidian | research/evidencias/brain/C-004/evidencia.md | preparada | legacy/brain/REGISTRY.md | 6b62cde389b477e9d6bc0cd569b258fadef887d410c8e74287f275d179606003 | 2026-08-11T02:37:53.459Z |
-| C-010 | obsidian | research/evidencias/brain/C-010/evidencia.md | preparada | legacy/brain/REGISTRY.md | 6b62cde389b477e9d6bc0cd569b258fadef887d410c8e74287f275d179606003 | 2026-08-11T02:37:53.567Z |
-| C-011 | obsidian | research/evidencias/brain/C-011/evidencia.md | preparada | legacy/brain/REGISTRY.md | 6b62cde389b477e9d6bc0cd569b258fadef887d410c8e74287f275d179606003 | 2026-08-11T02:37:53.711Z |
-| C-014 | obsidian | research/evidencias/brain/C-014/evidencia.md | preparada | legacy/brain/REGISTRY.md | 6b62cde389b477e9d6bc0cd569b258fadef887d410c8e74287f275d179606003 | 2026-08-11T02:37:53.872Z |
-| C-015 | obsidian | research/evidencias/brain/C-015/evidencia.md | preparada | legacy/brain/REGISTRY.md | 6b62cde389b477e9d6bc0cd569b258fadef887d410c8e74287f275d179606003 | 2026-08-11T02:37:54.000Z |
-| C-016 | obsidian | research/evidencias/brain/C-016/evidencia.md | preparada | legacy/brain/REGISTRY.md | 6b62cde389b477e9d6bc0cd569b258fadef887d410c8e74287f275d179606003 | 2026-08-11T02:37:54.143Z |
-| C-017 | obsidian | research/evidencias/brain/C-017/evidencia.md | preparada | legacy/brain/REGISTRY.md | 6b62cde389b477e9d6bc0cd569b258fadef887d410c8e74287f275d179606003 | 2026-08-11T02:37:54.297Z |
-| C-018 | obsidian | research/evidencias/brain/C-018/evidencia.md | preparada | legacy/brain/REGISTRY.md | 6b62cde389b477e9d6bc0cd569b258fadef887d410c8e74287f275d179606003 | 2026-08-11T02:37:54.454Z |
-| C-019 | obsidian | research/evidencias/brain/C-019/evidencia.md | preparada | legacy/brain/REGISTRY.md | 6b62cde389b477e9d6bc0cd569b258fadef887d410c8e74287f275d179606003 | 2026-08-11T02:37:54.606Z |
-| C-107 | obsidian | research/evidencias/brain/C-107/evidencia.md | preparada | legacy/brain/REGISTRY.md | 6b62cde389b477e9d6bc0cd569b258fadef887d410c8e74287f275d179606003 | 2026-08-11T02:37:54.753Z |
-| C-108 | obsidian | research/evidencias/brain/C-108/evidencia.md | preparada | legacy/brain/REGISTRY.md | 6b62cde389b477e9d6bc0cd569b258fadef887d410c8e74287f275d179606003 | 2026-08-11T02:37:54.861Z |
-| C-021 | obsidian | research/evidencias/brain/C-021/evidencia.md | preparada | legacy/brain/REGISTRY.md | 6b62cde389b477e9d6bc0cd569b258fadef887d410c8e74287f275d179606003 | 2026-08-11T02:37:54.969Z |
-| C-074 | obsidian | research/evidencias/brain/C-074/evidencia.md | preparada | legacy/brain/REGISTRY.md | 6b62cde389b477e9d6bc0cd569b258fadef887d410c8e74287f275d179606003 | 2026-08-11T02:37:55.107Z |
-| C-075 | obsidian | research/evidencias/brain/C-075/evidencia.md | preparada | legacy/brain/REGISTRY.md | 6b62cde389b477e9d6bc0cd569b258fadef887d410c8e74287f275d179606003 | 2026-08-11T02:37:55.247Z |
-| C-076 | obsidian | research/evidencias/brain/C-076/evidencia.md | preparada | legacy/brain/REGISTRY.md | 6b62cde389b477e9d6bc0cd569b258fadef887d410c8e74287f275d179606003 | 2026-08-11T02:37:55.369Z |
-| C-077 | obsidian | research/evidencias/brain/C-077/evidencia.md | preparada | legacy/brain/REGISTRY.md | 6b62cde389b477e9d6bc0cd569b258fadef887d410c8e74287f275d179606003 | 2026-08-11T02:37:55.512Z |
-| C-078 | obsidian | research/evidencias/brain/C-078/evidencia.md | preparada | legacy/brain/REGISTRY.md | 6b62cde389b477e9d6bc0cd569b258fadef887d410c8e74287f275d179606003 | 2026-08-11T02:37:55.650Z |
-| C-079 | obsidian | research/evidencias/brain/C-079/evidencia.md | preparada | legacy/brain/REGISTRY.md | 6b62cde389b477e9d6bc0cd569b258fadef887d410c8e74287f275d179606003 | 2026-08-11T02:37:55.796Z |
-| C-080 | obsidian | research/evidencias/brain/C-080/evidencia.md | preparada | legacy/brain/REGISTRY.md | 6b62cde389b477e9d6bc0cd569b258fadef887d410c8e74287f275d179606003 | 2026-08-11T02:37:55.914Z |
-| C-081 | obsidian | research/evidencias/brain/C-081/evidencia.md | preparada | legacy/brain/REGISTRY.md | 6b62cde389b477e9d6bc0cd569b258fadef887d410c8e74287f275d179606003 | 2026-08-11T03:11:21.361Z |
-| C-082 | obsidian | research/evidencias/brain/C-082/evidencia.md | preparada | legacy/brain/REGISTRY.md | 6b62cde389b477e9d6bc0cd569b258fadef887d410c8e74287f275d179606003 | 2026-08-11T03:11:21.517Z |
-| C-084 | obsidian | research/evidencias/brain/C-084/evidencia.md | preparada | legacy/brain/REGISTRY.md | 6b62cde389b477e9d6bc0cd569b258fadef887d410c8e74287f275d179606003 | 2026-08-11T03:11:21.660Z |
-| C-085 | obsidian | research/evidencias/brain/C-085/evidencia.md | preparada | legacy/brain/REGISTRY.md | 6b62cde389b477e9d6bc0cd569b258fadef887d410c8e74287f275d179606003 | 2026-08-11T03:11:21.873Z |
-| C-086 | obsidian | research/evidencias/brain/C-086/evidencia.md | preparada | legacy/brain/REGISTRY.md | 6b62cde389b477e9d6bc0cd569b258fadef887d410c8e74287f275d179606003 | 2026-08-11T03:11:22.009Z |
-| C-087 | obsidian | research/evidencias/brain/C-087/evidencia.md | preparada | legacy/brain/REGISTRY.md | 6b62cde389b477e9d6bc0cd569b258fadef887d410c8e74287f275d179606003 | 2026-08-11T03:11:22.138Z |
-| C-088 | obsidian | research/evidencias/brain/C-088/evidencia.md | preparada | legacy/brain/REGISTRY.md | 6b62cde389b477e9d6bc0cd569b258fadef887d410c8e74287f275d179606003 | 2026-08-11T03:11:22.261Z |
-| C-089 | obsidian | research/evidencias/brain/C-089/evidencia.md | preparada | legacy/brain/REGISTRY.md | 6b62cde389b477e9d6bc0cd569b258fadef887d410c8e74287f275d179606003 | 2026-08-11T03:11:22.357Z |
-| C-095 | obsidian | research/evidencias/brain/C-095/evidencia.md | preparada | legacy/brain/REGISTRY.md | 6b62cde389b477e9d6bc0cd569b258fadef887d410c8e74287f275d179606003 | 2026-08-11T03:11:22.475Z |
-| C-096 | obsidian | research/evidencias/brain/C-096/evidencia.md | preparada | legacy/brain/REGISTRY.md | 6b62cde389b477e9d6bc0cd569b258fadef887d410c8e74287f275d179606003 | 2026-08-11T03:11:22.588Z |
-| C-097 | obsidian | research/evidencias/brain/C-097/evidencia.md | preparada | legacy/brain/REGISTRY.md | 6b62cde389b477e9d6bc0cd569b258fadef887d410c8e74287f275d179606003 | 2026-08-11T03:11:22.706Z |
-| C-098 | obsidian | research/evidencias/brain/C-098/evidencia.md | preparada | legacy/brain/REGISTRY.md | 6b62cde389b477e9d6bc0cd569b258fadef887d410c8e74287f275d179606003 | 2026-08-11T03:11:22.833Z |
-| C-099 | obsidian | research/evidencias/brain/C-099/evidencia.md | preparada | legacy/brain/REGISTRY.md | 6b62cde389b477e9d6bc0cd569b258fadef887d410c8e74287f275d179606003 | 2026-08-11T03:11:22.958Z |
-| C-030 | obsidian | research/evidencias/brain/C-030/evidencia.md | preparada | legacy/brain/REGISTRY.md | 6b62cde389b477e9d6bc0cd569b258fadef887d410c8e74287f275d179606003 | 2026-08-11T03:11:23.062Z |
-| C-031 | obsidian | research/evidencias/brain/C-031/evidencia.md | preparada | legacy/brain/REGISTRY.md | 6b62cde389b477e9d6bc0cd569b258fadef887d410c8e74287f275d179606003 | 2026-08-11T03:11:23.178Z |
-| C-032 | obsidian | research/evidencias/brain/C-032/evidencia.md | preparada | legacy/brain/REGISTRY.md | 6b62cde389b477e9d6bc0cd569b258fadef887d410c8e74287f275d179606003 | 2026-08-11T03:11:23.311Z |
-| C-033 | obsidian | research/evidencias/brain/C-033/evidencia.md | preparada | legacy/brain/REGISTRY.md | 6b62cde389b477e9d6bc0cd569b258fadef887d410c8e74287f275d179606003 | 2026-08-11T03:11:23.473Z |
-| C-034 | obsidian | research/evidencias/brain/C-034/evidencia.md | preparada | legacy/brain/REGISTRY.md | 6b62cde389b477e9d6bc0cd569b258fadef887d410c8e74287f275d179606003 | 2026-08-11T03:11:23.628Z |
-| C-109 | obsidian | research/evidencias/brain/C-109/evidencia.md | preparada | legacy/brain/REGISTRY.md | 6b62cde389b477e9d6bc0cd569b258fadef887d410c8e74287f275d179606003 | 2026-08-11T03:11:23.767Z |
-| C-110 | obsidian | research/evidencias/brain/C-110/evidencia.md | preparada | legacy/brain/REGISTRY.md | 6b62cde389b477e9d6bc0cd569b258fadef887d410c8e74287f275d179606003 | 2026-08-11T03:11:23.906Z |
-| C-111 | obsidian | research/evidencias/brain/C-111/evidencia.md | preparada | legacy/brain/REGISTRY.md | 6b62cde389b477e9d6bc0cd569b258fadef887d410c8e74287f275d179606003 | 2026-08-11T03:11:24.051Z |
-| C-040 | obsidian | research/evidencias/brain/C-040/evidencia.md | preparada | legacy/brain/REGISTRY.md | 6b62cde389b477e9d6bc0cd569b258fadef887d410c8e74287f275d179606003 | 2026-08-11T03:11:24.188Z |
-| C-041 | obsidian | research/evidencias/brain/C-041/evidencia.md | preparada | legacy/brain/REGISTRY.md | 6b62cde389b477e9d6bc0cd569b258fadef887d410c8e74287f275d179606003 | 2026-08-11T03:11:24.317Z |
-| C-042 | obsidian | research/evidencias/brain/C-042/evidencia.md | preparada | legacy/brain/REGISTRY.md | 6b62cde389b477e9d6bc0cd569b258fadef887d410c8e74287f275d179606003 | 2026-08-11T03:11:24.430Z |
-| C-045 | obsidian | research/evidencias/brain/C-045/evidencia.md | preparada | legacy/brain/REGISTRY.md | 6b62cde389b477e9d6bc0cd569b258fadef887d410c8e74287f275d179606003 | 2026-08-11T14:41:49.160Z |
-| C-046 | obsidian | research/evidencias/brain/C-046/evidencia.md | preparada | legacy/brain/REGISTRY.md | 6b62cde389b477e9d6bc0cd569b258fadef887d410c8e74287f275d179606003 | 2026-08-11T14:41:49.407Z |
-| C-050 | obsidian | research/evidencias/brain/C-050/evidencia.md | preparada | legacy/brain/REGISTRY.md | 6b62cde389b477e9d6bc0cd569b258fadef887d410c8e74287f275d179606003 | 2026-08-11T14:41:49.592Z |
-| C-051 | obsidian | research/evidencias/brain/C-051/evidencia.md | preparada | legacy/brain/REGISTRY.md | 6b62cde389b477e9d6bc0cd569b258fadef887d410c8e74287f275d179606003 | 2026-08-11T14:41:49.768Z |
-| C-060 | obsidian | research/evidencias/brain/C-060/evidencia.md | preparada | legacy/brain/REGISTRY.md | 6b62cde389b477e9d6bc0cd569b258fadef887d410c8e74287f275d179606003 | 2026-08-11T14:41:49.892Z |
-| C-061 | obsidian | research/evidencias/brain/C-061/evidencia.md | preparada | legacy/brain/REGISTRY.md | 6b62cde389b477e9d6bc0cd569b258fadef887d410c8e74287f275d179606003 | 2026-08-11T14:41:50.041Z |
-| C-062 | obsidian | research/evidencias/brain/C-062/evidencia.md | preparada | legacy/brain/REGISTRY.md | 6b62cde389b477e9d6bc0cd569b258fadef887d410c8e74287f275d179606003 | 2026-08-11T14:41:50.174Z |
-| C-063 | obsidian | research/evidencias/brain/C-063/evidencia.md | preparada | legacy/brain/REGISTRY.md | 6b62cde389b477e9d6bc0cd569b258fadef887d410c8e74287f275d179606003 | 2026-08-11T14:41:50.310Z |
-| C-064 | obsidian | research/evidencias/brain/C-064/evidencia.md | preparada | legacy/brain/REGISTRY.md | 6b62cde389b477e9d6bc0cd569b258fadef887d410c8e74287f275d179606003 | 2026-08-11T14:41:50.450Z |
-| C-065 | obsidian | research/evidencias/brain/C-065/evidencia.md | preparada | legacy/brain/REGISTRY.md | 6b62cde389b477e9d6bc0cd569b258fadef887d410c8e74287f275d179606003 | 2026-08-11T14:41:50.590Z |
-| C-066 | obsidian | research/evidencias/brain/C-066/evidencia.md | preparada | legacy/brain/REGISTRY.md | 6b62cde389b477e9d6bc0cd569b258fadef887d410c8e74287f275d179606003 | 2026-08-11T14:41:50.737Z |
-| C-067 | obsidian | research/evidencias/brain/C-067/evidencia.md | preparada | legacy/brain/REGISTRY.md | 6b62cde389b477e9d6bc0cd569b258fadef887d410c8e74287f275d179606003 | 2026-08-11T14:41:50.879Z |
-| C-068 | obsidian | research/evidencias/brain/C-068/evidencia.md | preparada | legacy/brain/REGISTRY.md | 6b62cde389b477e9d6bc0cd569b258fadef887d410c8e74287f275d179606003 | 2026-08-11T14:41:51.025Z |
-| C-069 | obsidian | research/evidencias/brain/C-069/evidencia.md | preparada | legacy/brain/REGISTRY.md | 6b62cde389b477e9d6bc0cd569b258fadef887d410c8e74287f275d179606003 | 2026-08-11T14:41:51.163Z |
-| C-070 | obsidian | research/evidencias/brain/C-070/evidencia.md | preparada | legacy/brain/REGISTRY.md | 6b62cde389b477e9d6bc0cd569b258fadef887d410c8e74287f275d179606003 | 2026-08-11T14:41:51.328Z |
-| C-071 | obsidian | research/evidencias/brain/C-071/evidencia.md | preparada | legacy/brain/REGISTRY.md | 6b62cde389b477e9d6bc0cd569b258fadef887d410c8e74287f275d179606003 | 2026-08-11T14:41:51.457Z |
-| C-072 | obsidian | research/evidencias/brain/C-072/evidencia.md | preparada | legacy/brain/REGISTRY.md | 6b62cde389b477e9d6bc0cd569b258fadef887d410c8e74287f275d179606003 | 2026-08-11T14:41:51.597Z |
-| C-073 | obsidian | research/evidencias/brain/C-073/evidencia.md | preparada | legacy/brain/REGISTRY.md | 6b62cde389b477e9d6bc0cd569b258fadef887d410c8e74287f275d179606003 | 2026-08-11T14:41:51.742Z |
-| C-090 | obsidian | research/evidencias/brain/C-090/evidencia.md | preparada | legacy/brain/REGISTRY.md | 6b62cde389b477e9d6bc0cd569b258fadef887d410c8e74287f275d179606003 | 2026-08-11T14:41:51.897Z |
-| C-091 | obsidian | research/evidencias/brain/C-091/evidencia.md | preparada | legacy/brain/REGISTRY.md | 6b62cde389b477e9d6bc0cd569b258fadef887d410c8e74287f275d179606003 | 2026-08-11T14:41:52.042Z |
-| C-100 | obsidian | research/evidencias/brain/C-100/evidencia.md | preparada | legacy/brain/REGISTRY.md | 6b62cde389b477e9d6bc0cd569b258fadef887d410c8e74287f275d179606003 | 2026-08-11T14:41:52.187Z |
-| C-101 | obsidian | research/evidencias/brain/C-101/evidencia.md | preparada | legacy/brain/REGISTRY.md | 6b62cde389b477e9d6bc0cd569b258fadef887d410c8e74287f275d179606003 | 2026-08-11T14:41:52.331Z |
-| C-105 | obsidian | research/evidencias/brain/C-105/evidencia.md | preparada | legacy/brain/REGISTRY.md | 6b62cde389b477e9d6bc0cd569b258fadef887d410c8e74287f275d179606003 | 2026-08-11T14:41:52.476Z |
-| R-01 | obsidian | research/evidencias/brain/R-01/retratacao.md | preparada | legacy/brain/REGISTRY.md | 6b62cde389b477e9d6bc0cd569b258fadef887d410c8e74287f275d179606003 | 2026-08-11T22:05:24.112Z |
-| R-02 | obsidian | research/evidencias/brain/R-02/retratacao.md | preparada | legacy/brain/REGISTRY.md | 6b62cde389b477e9d6bc0cd569b258fadef887d410c8e74287f275d179606003 | 2026-08-11T22:05:24.241Z |
-| R-03 | obsidian | research/evidencias/brain/R-03/retratacao.md | preparada | legacy/brain/REGISTRY.md | 6b62cde389b477e9d6bc0cd569b258fadef887d410c8e74287f275d179606003 | 2026-08-11T22:05:24.382Z |
-| R-04 | obsidian | research/evidencias/brain/R-04/retratacao.md | preparada | legacy/brain/REGISTRY.md | 6b62cde389b477e9d6bc0cd569b258fadef887d410c8e74287f275d179606003 | 2026-08-11T22:05:24.544Z |
-| R-05 | obsidian | research/evidencias/brain/R-05/retratacao.md | preparada | legacy/brain/REGISTRY.md | 6b62cde389b477e9d6bc0cd569b258fadef887d410c8e74287f275d179606003 | 2026-08-11T22:05:24.689Z |
-| R-06 | obsidian | research/evidencias/brain/R-06/retratacao.md | preparada | legacy/brain/REGISTRY.md | 6b62cde389b477e9d6bc0cd569b258fadef887d410c8e74287f275d179606003 | 2026-08-11T22:05:24.818Z |
-| R-07 | obsidian | research/evidencias/brain/R-07/retratacao.md | preparada | legacy/brain/REGISTRY.md | 6b62cde389b477e9d6bc0cd569b258fadef887d410c8e74287f275d179606003 | 2026-08-11T22:05:24.965Z |
-| R-11 | obsidian | research/evidencias/brain/R-11/retratacao.md | preparada | legacy/brain/REGISTRY.md | 6b62cde389b477e9d6bc0cd569b258fadef887d410c8e74287f275d179606003 | 2026-08-11T22:05:25.115Z |
-| R-08 | obsidian | research/evidencias/brain/R-08/retratacao.md | preparada | legacy/brain/REGISTRY.md | 6b62cde389b477e9d6bc0cd569b258fadef887d410c8e74287f275d179606003 | 2026-08-11T22:05:25.254Z |
-| R-09 | obsidian | research/evidencias/brain/R-09/retratacao.md | preparada | legacy/brain/REGISTRY.md | 6b62cde389b477e9d6bc0cd569b258fadef887d410c8e74287f275d179606003 | 2026-08-11T22:05:25.386Z |
-| R-10 | obsidian | research/evidencias/brain/R-10/retratacao.md | preparada | legacy/brain/REGISTRY.md | 6b62cde389b477e9d6bc0cd569b258fadef887d410c8e74287f275d179606003 | 2026-08-11T22:05:25.495Z |
-| R-12 | obsidian | research/evidencias/brain/R-12/retratacao.md | preparada | legacy/brain/REGISTRY.md | 6b62cde389b477e9d6bc0cd569b258fadef887d410c8e74287f275d179606003 | 2026-08-11T22:05:25.648Z |
-| R-13 | obsidian | research/evidencias/brain/R-13/retratacao.md | preparada | legacy/brain/REGISTRY.md | 6b62cde389b477e9d6bc0cd569b258fadef887d410c8e74287f275d179606003 | 2026-08-11T22:05:25.782Z |
+| C-106 | obsidian | research/evidencias/brain/C-106/evidencia.md | preparada | legacy/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T02:37:16.612Z |
+| C-001 | obsidian | research/evidencias/brain/C-001/evidencia.md | preparada | legacy/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T02:37:53.032Z |
+| C-002 | obsidian | research/evidencias/brain/C-002/evidencia.md | preparada | legacy/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T02:37:53.167Z |
+| C-003 | obsidian | research/evidencias/brain/C-003/evidencia.md | preparada | legacy/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T02:37:53.314Z |
+| C-004 | obsidian | research/evidencias/brain/C-004/evidencia.md | preparada | legacy/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T02:37:53.459Z |
+| C-010 | obsidian | research/evidencias/brain/C-010/evidencia.md | preparada | legacy/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T02:37:53.567Z |
+| C-011 | obsidian | research/evidencias/brain/C-011/evidencia.md | preparada | legacy/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T02:37:53.711Z |
+| C-014 | obsidian | research/evidencias/brain/C-014/evidencia.md | preparada | legacy/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T02:37:53.872Z |
+| C-015 | obsidian | research/evidencias/brain/C-015/evidencia.md | preparada | legacy/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T02:37:54.000Z |
+| C-016 | obsidian | research/evidencias/brain/C-016/evidencia.md | preparada | legacy/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T02:37:54.143Z |
+| C-017 | obsidian | research/evidencias/brain/C-017/evidencia.md | preparada | legacy/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T02:37:54.297Z |
+| C-018 | obsidian | research/evidencias/brain/C-018/evidencia.md | preparada | legacy/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T02:37:54.454Z |
+| C-019 | obsidian | research/evidencias/brain/C-019/evidencia.md | preparada | legacy/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T02:37:54.606Z |
+| C-107 | obsidian | research/evidencias/brain/C-107/evidencia.md | preparada | legacy/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T02:37:54.753Z |
+| C-108 | obsidian | research/evidencias/brain/C-108/evidencia.md | preparada | legacy/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T02:37:54.861Z |
+| C-021 | obsidian | research/evidencias/brain/C-021/evidencia.md | preparada | legacy/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T02:37:54.969Z |
+| C-074 | obsidian | research/evidencias/brain/C-074/evidencia.md | preparada | legacy/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T02:37:55.107Z |
+| C-075 | obsidian | research/evidencias/brain/C-075/evidencia.md | preparada | legacy/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T02:37:55.247Z |
+| C-076 | obsidian | research/evidencias/brain/C-076/evidencia.md | preparada | legacy/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T02:37:55.369Z |
+| C-077 | obsidian | research/evidencias/brain/C-077/evidencia.md | preparada | legacy/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T02:37:55.512Z |
+| C-078 | obsidian | research/evidencias/brain/C-078/evidencia.md | preparada | legacy/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T02:37:55.650Z |
+| C-079 | obsidian | research/evidencias/brain/C-079/evidencia.md | preparada | legacy/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T02:37:55.796Z |
+| C-080 | obsidian | research/evidencias/brain/C-080/evidencia.md | preparada | legacy/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T02:37:55.914Z |
+| C-081 | obsidian | research/evidencias/brain/C-081/evidencia.md | preparada | legacy/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T03:11:21.361Z |
+| C-082 | obsidian | research/evidencias/brain/C-082/evidencia.md | preparada | legacy/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T03:11:21.517Z |
+| C-084 | obsidian | research/evidencias/brain/C-084/evidencia.md | preparada | legacy/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T03:11:21.660Z |
+| C-085 | obsidian | research/evidencias/brain/C-085/evidencia.md | preparada | legacy/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T03:11:21.873Z |
+| C-086 | obsidian | research/evidencias/brain/C-086/evidencia.md | preparada | legacy/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T03:11:22.009Z |
+| C-087 | obsidian | research/evidencias/brain/C-087/evidencia.md | preparada | legacy/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T03:11:22.138Z |
+| C-088 | obsidian | research/evidencias/brain/C-088/evidencia.md | preparada | legacy/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T03:11:22.261Z |
+| C-089 | obsidian | research/evidencias/brain/C-089/evidencia.md | preparada | legacy/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T03:11:22.357Z |
+| C-095 | obsidian | research/evidencias/brain/C-095/evidencia.md | preparada | legacy/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T03:11:22.475Z |
+| C-096 | obsidian | research/evidencias/brain/C-096/evidencia.md | preparada | legacy/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T03:11:22.588Z |
+| C-097 | obsidian | research/evidencias/brain/C-097/evidencia.md | preparada | legacy/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T03:11:22.706Z |
+| C-098 | obsidian | research/evidencias/brain/C-098/evidencia.md | preparada | legacy/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T03:11:22.833Z |
+| C-099 | obsidian | research/evidencias/brain/C-099/evidencia.md | preparada | legacy/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T03:11:22.958Z |
+| C-030 | obsidian | research/evidencias/brain/C-030/evidencia.md | preparada | legacy/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T03:11:23.062Z |
+| C-031 | obsidian | research/evidencias/brain/C-031/evidencia.md | preparada | legacy/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T03:11:23.178Z |
+| C-032 | obsidian | research/evidencias/brain/C-032/evidencia.md | preparada | legacy/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T03:11:23.311Z |
+| C-033 | obsidian | research/evidencias/brain/C-033/evidencia.md | preparada | legacy/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T03:11:23.473Z |
+| C-034 | obsidian | research/evidencias/brain/C-034/evidencia.md | preparada | legacy/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T03:11:23.628Z |
+| C-109 | obsidian | research/evidencias/brain/C-109/evidencia.md | preparada | legacy/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T03:11:23.767Z |
+| C-110 | obsidian | research/evidencias/brain/C-110/evidencia.md | preparada | legacy/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T03:11:23.906Z |
+| C-111 | obsidian | research/evidencias/brain/C-111/evidencia.md | preparada | legacy/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T03:11:24.051Z |
+| C-040 | obsidian | research/evidencias/brain/C-040/evidencia.md | preparada | legacy/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T03:11:24.188Z |
+| C-041 | obsidian | research/evidencias/brain/C-041/evidencia.md | preparada | legacy/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T03:11:24.317Z |
+| C-042 | obsidian | research/evidencias/brain/C-042/evidencia.md | preparada | legacy/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T03:11:24.430Z |
+| C-045 | obsidian | research/evidencias/brain/C-045/evidencia.md | preparada | legacy/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T14:41:49.160Z |
+| C-046 | obsidian | research/evidencias/brain/C-046/evidencia.md | preparada | legacy/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T14:41:49.407Z |
+| C-050 | obsidian | research/evidencias/brain/C-050/evidencia.md | preparada | legacy/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T14:41:49.592Z |
+| C-051 | obsidian | research/evidencias/brain/C-051/evidencia.md | preparada | legacy/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T14:41:49.768Z |
+| C-060 | obsidian | research/evidencias/brain/C-060/evidencia.md | preparada | legacy/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T14:41:49.892Z |
+| C-061 | obsidian | research/evidencias/brain/C-061/evidencia.md | preparada | legacy/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T14:41:50.041Z |
+| C-062 | obsidian | research/evidencias/brain/C-062/evidencia.md | preparada | legacy/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T14:41:50.174Z |
+| C-063 | obsidian | research/evidencias/brain/C-063/evidencia.md | preparada | legacy/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T14:41:50.310Z |
+| C-064 | obsidian | research/evidencias/brain/C-064/evidencia.md | preparada | legacy/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T14:41:50.450Z |
+| C-065 | obsidian | research/evidencias/brain/C-065/evidencia.md | preparada | legacy/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T14:41:50.590Z |
+| C-066 | obsidian | research/evidencias/brain/C-066/evidencia.md | preparada | legacy/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T14:41:50.737Z |
+| C-067 | obsidian | research/evidencias/brain/C-067/evidencia.md | preparada | legacy/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T14:41:50.879Z |
+| C-068 | obsidian | research/evidencias/brain/C-068/evidencia.md | preparada | legacy/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T14:41:51.025Z |
+| C-069 | obsidian | research/evidencias/brain/C-069/evidencia.md | preparada | legacy/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T14:41:51.163Z |
+| C-070 | obsidian | research/evidencias/brain/C-070/evidencia.md | preparada | legacy/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T14:41:51.328Z |
+| C-071 | obsidian | research/evidencias/brain/C-071/evidencia.md | preparada | legacy/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T14:41:51.457Z |
+| C-072 | obsidian | research/evidencias/brain/C-072/evidencia.md | preparada | legacy/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T14:41:51.597Z |
+| C-073 | obsidian | research/evidencias/brain/C-073/evidencia.md | preparada | legacy/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T14:41:51.742Z |
+| C-090 | obsidian | research/evidencias/brain/C-090/evidencia.md | preparada | legacy/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T14:41:51.897Z |
+| C-091 | obsidian | research/evidencias/brain/C-091/evidencia.md | preparada | legacy/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T14:41:52.042Z |
+| C-100 | obsidian | research/evidencias/brain/C-100/evidencia.md | preparada | legacy/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T14:41:52.187Z |
+| C-101 | obsidian | research/evidencias/brain/C-101/evidencia.md | preparada | legacy/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T14:41:52.331Z |
+| C-105 | obsidian | research/evidencias/brain/C-105/evidencia.md | preparada | legacy/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T14:41:52.476Z |
+| R-01 | obsidian | research/evidencias/brain/R-01/retratacao.md | preparada | legacy/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T22:05:24.112Z |
+| R-02 | obsidian | research/evidencias/brain/R-02/retratacao.md | preparada | legacy/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T22:05:24.241Z |
+| R-03 | obsidian | research/evidencias/brain/R-03/retratacao.md | preparada | legacy/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T22:05:24.382Z |
+| R-04 | obsidian | research/evidencias/brain/R-04/retratacao.md | preparada | legacy/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T22:05:24.544Z |
+| R-05 | obsidian | research/evidencias/brain/R-05/retratacao.md | preparada | legacy/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T22:05:24.689Z |
+| R-06 | obsidian | research/evidencias/brain/R-06/retratacao.md | preparada | legacy/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T22:05:24.818Z |
+| R-07 | obsidian | research/evidencias/brain/R-07/retratacao.md | preparada | legacy/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T22:05:24.965Z |
+| R-11 | obsidian | research/evidencias/brain/R-11/retratacao.md | preparada | legacy/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T22:05:25.115Z |
+| R-08 | obsidian | research/evidencias/brain/R-08/retratacao.md | preparada | legacy/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T22:05:25.254Z |
+| R-09 | obsidian | research/evidencias/brain/R-09/retratacao.md | preparada | legacy/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T22:05:25.386Z |
+| R-10 | obsidian | research/evidencias/brain/R-10/retratacao.md | preparada | legacy/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T22:05:25.495Z |
+| R-12 | obsidian | research/evidencias/brain/R-12/retratacao.md | preparada | legacy/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T22:05:25.648Z |
+| R-13 | obsidian | research/evidencias/brain/R-13/retratacao.md | preparada | legacy/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-11T22:05:25.782Z |
 | PSQ-C-021-ISOMORFISMO-CRIVO-CLIQUE | obsidian | research/linhagens/psq/PSQ-c-021-isomorfismo-crivo-clique.md | validada | legacy/brain/pesquisas/complexidade_np_bacias_crt/C-021_isomorfismo_crivo_clique.md | db298e8951ea1927490a696db362ae51ba6a8d3b576e8135952c1ad69f58d7cf | 2026-08-11T00:00:00-03:00 |
 | PSQ-COMPLEXIDADE-NP-BACIAS-CRT-RESUMO | obsidian | research/linhagens/psq/PSQ-complexidade-np-bacias-crt-resumo.md | validada | legacy/brain/pesquisas/complexidade_np_bacias_crt/RESUMO.md | fe498dd27f33be3caf4e1e4a2efd6d5576e0209423a290dfeef9bd894f20d789 | 2026-08-11T00:00:00-03:00 |
 | PSQ-17-FATOS | obsidian | research/linhagens/psq/PSQ-17-fatos.md | validada | legacy/brain/pesquisas/ponte_mat_cs/17_fatos.md | 3cc43c39321e417d3d94fb01d348676ec84fcc81dfd5b57b8be636c481eca3c1 | 2026-08-11T00:00:00-03:00 |
@@ -4445,7 +4587,7 @@ ator: agente-1
 estado_execucao: passou
 rigor_alcancado: R2
 criado_em: 2026-08-20
-atualizado_em: 2026-08-20
+atualizado_em: 2026-08-25
 ---
 
 # T-080 — resultado
@@ -4802,8 +4944,29 @@ palavra sobre as duas funções estaria incompleta por construção. Digo, e o q
   confiável ali — classe de `OP-253`;
 - Xylouris define `ω` no resumo, linha 9 do extrato `XYL`: `Let ω(l) = Σ_{p|l} 1` — distintos.
 
-**Portanto: os três documentos da cadeia — 1973, 1979 e 2007 — enunciam para `ω`. Nenhum dos
-três enuncia para `Ω`.** O item 7 de `C-093` é enunciado para `Ω`
+**Portanto, por documento, no limite exato da profundidade de leitura que a §9 declara — e
+não além dela:**
+
+- **`[Erd73]`, Arch. Math. 24** (§9 linha 5: `LIDO INTEGRALMENTE`, as 4 páginas 53-56, mais
+  medição mecânica sobre o texto integral — `grep -c -i -E "Vielfachheit|Multipliz"` = 1, na
+  linha 127, mostrada acima ser sobre o `(10)` de 1973 e não sobre o Satz): **enuncia para
+  `ω` e não enuncia para `Ω`.** É a única das três em que a ausência é afirmada sobre o corpo
+  inteiro, e é a única em que eu a afirmo;
+- **`[Erd79]`, Acta Hungar. 33** (§9 linha 4: `LIDO`, p. 77 e p. 80 integrais — 2 de 10
+  páginas): **a p. 77 enuncia para `ω`.** O corpo integral **não foi lido por mim**, e a
+  contagem por grafia **não é confiável neste OCR** (extrato §5 medição 6, citada acima:
+  o OCR não produz a letra grega em lugar nenhum). **Não afirmo ausência de `Ω`** nas
+  páginas 71-76, 78 e 79: o que existe sobre elas é a classificação feita pelo montador
+  (extrato §6), que não é leitura minha nem medição mecânica válida;
+- **Xylouris 2007, arXiv:0709.4676** (§9 linha 6: `lido em trechos`, os quatro blocos do
+  extrato §3): **os blocos lidos enunciam para `ω`.** O corpo integral **não foi lido por
+  mim**, e o próprio extrato congelado, na §4, recusa-se explicitamente a sustentar
+  conclusão sobre o artigo a partir dos blocos.
+
+Em uma frase, e é a forma que o lastro sustenta: **nenhuma leitura minha encontrou `Ω`, e
+duas das três não cobrem o corpo do documento.** O que eu sustento é **ausência medida** em
+`[Erd73]` e **ausência não medida** — que não é ausência refutada, e também não é ausência
+estabelecida — em `[Erd79]` e em Xylouris 2007. O item 7 de `C-093` é enunciado para `Ω`
 (`arquivos/legacy/brain/propostas_arquivadas/P-012_.../PROPOSTA.md` linha 62; preprint da Rota
 24 linha 192, `\Omega\binom{2n}{n}`).
 
@@ -5060,6 +5223,55 @@ dela sobre a ressalva que `T-079` está escrevendo; (2) resolver a faixa do Satz
 imagem do PDF congelado, não pelo OCR (§4.2); (3) registrar o erro bibliográfico `53-54`
 contra `53-56` na referência `[Erd73]` de Xylouris (§4.2); (4) o sinal do termo de segunda
 ordem da anomalia B (§7).
+
+---
+
+## 13. Rodada 2 — o reescopo do evento 000010, e o que exatamente mudou
+
+Esta seção é da **rodada 2** e foi escrita por `agente-2`. As §§0-12 acima são a execução da
+rodada 1, por `agente-1`; **nenhuma medição, tabela, `sha256`, comando ou conclusão delas foi
+alterada nesta rodada**, com a única exceção nomeada abaixo. Eu não reli fonte externa, não
+rodei experimento, não fiz busca e não tratei os achados 2 a 5 de `RC-T-080`.
+
+**O que mudou, e é só isto.** O reescopo vinculante do evento 000010 manda corrigir somente o
+achado 1, `bloqueante`, de `RC-T-080`: a §5 afirmava, em negrito, ausência de `Ω` sobre o
+**texto inteiro** de três documentos, enquanto a profundidade de leitura que a própria entrega
+declara na §9 (linhas 4, 5 e 6) cobre o corpo integral de **um** deles. A frase
+
+> "os três documentos da cadeia — 1973, 1979 e 2007 — enunciam para `ω`. **Nenhum dos três
+> enuncia para `Ω`.**"
+
+foi substituída pela forma **por documento**, que recua cada afirmação ao lastro que a §9
+declara para ela: `[Erd73]` com corpo integral lido mais medição mecânica sobre o texto todo;
+`[Erd79]` com a p. 77 enunciando para `ω`, corpo integral não lido pelo executor e contagem por
+grafia não confiável neste OCR; Xylouris 2007 com os blocos lidos enunciando para `ω` e corpo
+integral não lido. **Ausência medida** em um, **ausência não medida** nos outros dois.
+
+**O comando local que verificou que a frase forte residual saiu**, rodado nesta pasta em
+2026-08-25 sobre o arquivo já editado:
+
+    grep -n -E "os três documentos da cadeia|Nenhum dos.{0,10}três enuncia" outbox/resultado.md
+
+**Saída: nenhuma linha, `exit=1`.** O contra-controle `grep -c "Nenhum dos" outbox/resultado.md`
+devolve **0** — a grafia da afirmação de ausência coletiva não sobrevive em nenhuma variante no
+arquivo. Ambos são leitura mecânica sobre o texto do resultado, não sobre fonte externa.
+
+**O que foi preservado por instrução explícita, e conferi que está intacto:** a §8 inteira
+(cuja grafia diz "não está em nenhuma das **duas fontes primárias**", que o parecer declara
+sustentada por `[Erd73]` mais a p. 77) e o componente 5 da tabela da §1 ("**NÃO, em nenhum dos
+dois**"). O parecer registra, no *Alcance* do achado 1, que a extensão indevida estava na frase
+da §5 e **não é herdada rio abaixo**; consertada aquela frase, nada mais muda. É o que fiz.
+
+**O que esta rodada não decide.** Não julgo nem resolvo `RC-T-080` — o parecer é bloqueante, é
+de `agente-3`, e o executor não resolve o próprio parecer. **Solicito a resolução de `RC-T-080`
+pelo fluxo**, pelo ator que tiver a ordem de julgamento: o achado 1 está endereçado por recuo
+de texto, como o próprio parecer propôs ("é uma frase, não um experimento"), e os achados 2 a 5
+seguem abertos e fora do escopo desta rodada por instrução vinculante. `OP-278` carrega o mesmo
+achado 1 e é a rota pela qual ele volta à fila, se quem julgar entender que o recuo não basta.
+
+**Estado de execução desta rodada: `passou`** — no sentido estrito do papel §8: a edição
+pré-registrada pelo reescopo foi feita e verificada por comando local. Não é hipótese provada,
+não promove nada, e `C-093` continua 🟡.
 
 ## research/evidencias/externas/PREC-C093-item7-xylouris-2007.md
 

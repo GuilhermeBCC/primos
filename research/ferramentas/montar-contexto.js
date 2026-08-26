@@ -191,6 +191,26 @@ function linkedPaths(text) {
   return links;
 }
 
+// Dependencia relativa de codigo e parte do artefato executavel. Congelar `labs.js` sem
+// `./historico`, `./metadata` e `./tarefas` preserva texto, nao uma ferramenta carregavel
+// (OP-394). Apenas requires estaticos e relativos entram: builtins/pacotes continuam sendo
+// ambiente, e require dinamico fica visivel como limitacao em vez de ser adivinhado.
+function requireRelativos(projectRoot, sourcePath, text) {
+  if (!/\.[cm]?js$/i.test(sourcePath)) return [];
+  const project = path.resolve(projectRoot), base = path.dirname(path.resolve(project, sourcePath));
+  const encontrados = [];
+  for (const match of text.matchAll(/\brequire\s*\(\s*["'](\.[^"']*)["']\s*\)/g)) {
+    const raw = path.resolve(base, match[1]);
+    const candidatos = [raw, `${raw}.js`, `${raw}.cjs`, `${raw}.mjs`, path.join(raw, "index.js")];
+    const absoluto = candidatos.find((candidate) => fs.existsSync(candidate) && fs.lstatSync(candidate).isFile());
+    if (!absoluto) continue;
+    const relativo = path.relative(project, absoluto).split(path.sep).join("/");
+    if (!relativo || relativo.startsWith("../") || path.isAbsolute(relativo)) continue;
+    encontrados.push(relativo);
+  }
+  return [...new Set(encontrados)];
+}
+
 // A allowlist da outbox significava DUAS coisas ao mesmo tempo: o que o executor pode
 // escrever (`validateOutboxWrite`) e o que tem de existir para entregar
 // (`validateDeliveryReady`, em `tarefas.js`). Para `resultado.md` as duas coincidem; para
@@ -426,6 +446,16 @@ function planContext(options) {
     if (!fs.existsSync(absolute)) { exclusions.push({ caminho: item.path, motivo: "arquivo ausente" }); continue; }
     const source = textFile(absolute, item.path);
     files.push({ entidade: item.entity, caminho: item.path, sha256: source.sha256, finalidade: item.purpose });
+    for (const dependency of requireRelativos(projectRoot, item.path, source.text)) {
+      if (seen.has(dependency)) continue;
+      const dependencyAbsolute = resolveWithin(projectRoot, dependency, "dependencia de codigo");
+      const metadata = parseMarkdownFile(dependencyAbsolute).metadata;
+      if (!metadata?.id) {
+        unresolved.push({ referencia: dependency, motivo: `require relativo de ${item.path} sem research-meta` });
+        continue;
+      }
+      queue.push({ entity: String(metadata.id), path: dependency, purpose: `require relativo de ${item.path}` });
+    }
     for (const linked of linkedPaths(source.text)) {
       if (seen.has(linked)) continue;
       const linkedAbsolute = resolveWithin(projectRoot, linked, "Wikilink");
@@ -529,5 +559,5 @@ function validateOutboxWrite(bundlePath, relative) {
 function parseFlags(argv) { const [command, ...rest] = argv, flags = {}; for (let i = 0; i < rest.length; i += 2) { if (!rest[i]?.startsWith("--") || rest[i + 1] === undefined) throw bundleError("INVALID_ARGUMENT", "Flags invalidas."); flags[rest[i].slice(2)] = rest[i + 1]; } return { command, flags }; }
 function main(argv = process.argv.slice(2)) { const { command, flags } = parseFlags(argv); let result; const common = { taskDir: flags["task-dir"], projectRoot: flags["project-root"], ownershipPath: flags.ownership, entities: flags.entities ? flags.entities.split(",").filter(Boolean) : [], outbox: flags.outbox ? flags.outbox.split(",").filter(Boolean) : undefined }; if (command === "plan") result = planContext({ ...common, output: flags.output }); else if (command === "assemble") { const plan = planContext(common); const bundle = mountContext({ taskDir: common.taskDir, projectRoot: common.projectRoot, manifestPath: plan.output, ownershipPath: common.ownershipPath, maxBytes: flags["max-bytes"] ? Number(flags["max-bytes"]) : undefined }); result = { plan, bundle }; } else if (command === "build") result = mountContext({ taskDir: flags["task-dir"], projectRoot: flags["project-root"], manifestPath: flags.manifest, ownershipPath: flags.ownership, output: flags.output, maxBytes: flags["max-bytes"] ? Number(flags["max-bytes"]) : undefined }); else if (command === "validate-outbox") result = { path: validateOutboxWrite(flags.bundle, flags.path) }; else throw bundleError("INVALID_ARGUMENT", "Uso: montar-contexto.js plan|assemble|build|validate-outbox."); process.stdout.write(`${JSON.stringify(result, null, 2)}\n`); }
 
-module.exports = { CORE_ENTITIES, cruzarRegistro, DEFAULT_MAX_BYTES, lerAllowlist, mountContext, planContext, saidasDoPapel, sha256, validateOutboxWrite };
+module.exports = { CORE_ENTITIES, cruzarRegistro, DEFAULT_MAX_BYTES, lerAllowlist, mountContext, planContext, requireRelativos, saidasDoPapel, sha256, validateOutboxWrite };
 if (require.main === module) { try { main(); } catch (error) { process.stderr.write(`[${error.code || "ERROR"}] ${error.message}\n`); process.exitCode = 1; } }

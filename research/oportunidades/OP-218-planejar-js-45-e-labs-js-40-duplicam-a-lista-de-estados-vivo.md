@@ -5,7 +5,7 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: residuo-de-conserto
-estado: aberta
+estado: encerrada
 origem: T-070
 papel_alvo: planejador
 criado_em: 2026-08-19
@@ -40,4 +40,13 @@ Proposta 2 da outbox de T-070, encaminhada por agente-1 no papel de revisor ao c
 
 ## Decisão
 
-<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+**Encerrada em 2026-08-25 por correção da causa-raiz, absorvendo o átomo técnico de
+`OP-140`.** `research/ferramentas/tarefas.js` passou a exportar a fonte única
+`ESTADOS_VIVOS`; `planejar.js` e `labs.js` removem suas cópias e importam esse conjunto.
+`em_conformidade` e `devolvida` estão dentro porque ainda esperam trabalho; `bloqueada`
+fica explicitamente fora porque sai da execução e vira decisão do diretor.
+
+O comando `node --test --test-name-pattern "OP-218" research/testes/operacao.test.js`
+passou **1/1**. A regressão levou a mesma tarefa por `resultado_entregue`,
+`em_conformidade` e `devolvida`; `planejar(...).vivas` permaneceu **1** nos três estados e
+os dois consumidores foram conferidos sem definição local `const VIVAS`.

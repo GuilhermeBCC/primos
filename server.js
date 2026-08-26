@@ -3,7 +3,6 @@ const fs = require("fs");
 const path = require("path");
 const { DEFAULT_LIMITE, gerarPrimosAte, gerarTabela } = require("./lib/tabela");
 const { api: brainApi } = require("./brain");
-const { caminhoLegado } = require("./lib/legado");
 
 console.log("  🧠 Segundo Cérebro: arquivos do projeto (SQLite removido)");
 
@@ -11,10 +10,10 @@ const initialPort = Number(process.env.PORT) || 3000;
 let currentPort = initialPort;
 const publicDir = path.join(__dirname, "public");
 
-// Nome mantido (`obsidianDir`) porque as rotas publicas `/brain/` dependem dele e renomear
-// variavel nao e o conserto; o que estava errado era o CAMINHO, congelado em `obsidian/`
-// depois do rename de 425706c. Ver `OP-317`.
-const obsidianDir = caminhoLegado(__dirname);
+// `obsidianDir` existia aqui para as rotas publicas `/brain/` e `/notas/`. As rotas sairam em
+// 2026-08-25 com a liberacao das dependencias de `legacy/` (`OP-414`), e a variavel saiu junto
+// — este arquivo nao le mais nada da arvore legada. O historico do nome e do caminho congelado
+// em `obsidian/` depois do rename de 425706c esta em `OP-317`.
 const mimeTypes = {
   ".html": "text/html; charset=utf-8",
   ".css": "text/css; charset=utf-8",
@@ -74,33 +73,19 @@ const server = http.createServer((req, res) => {
     return;
   }
 
-  // Obsidian/Brain viewer
-  if (url.pathname === '/brain' || url.pathname === '/brain/') {
-    enviarArquivo(res, path.join(obsidianDir, 'index.html'));
-    return;
-  }
-  if (url.pathname.startsWith('/brain/')) {
-    const filePath = path.join(obsidianDir, url.pathname.replace('/brain/', ''));
-    if (!filePath.startsWith(obsidianDir)) {
-      enviarJson(res, 403, { error: "Acesso negado" });
-      return;
-    }
-    enviarArquivo(res, filePath);
-    return;
-  }
-
-  // API Notas (expoe o brain/ da raiz legada diretamente)
-  if (url.pathname.startsWith('/notas/')) {
-    const notasDir = path.join(obsidianDir, 'brain');
-    const relativePath = decodeURIComponent(url.pathname.replace('/notas/', ''));
-    const filePath = path.join(notasDir, relativePath);
-    if (!filePath.startsWith(notasDir)) {
-      enviarJson(res, 403, { error: "Acesso negado" });
-      return;
-    }
-    enviarArquivo(res, filePath);
-    return;
-  }
+  // As rotas `/brain`, `/brain/*` e `/notas/*` serviam o visualizador do vault legado
+  // (`legacy/index.html` mais os 1.293 arquivos de `legacy/brain/`). Foram retiradas em
+  // 2026-08-25 na liberacao das dependencias de `legacy/`, registrada em `OP-414`.
+  //
+  // O que a medicao mostrou antes de remover: uma varredura por `/brain` e `/notas/` em todo
+  // o repositorio, fora de `legacy/` e `node_modules/`, nao devolveu NENHUM chamador alem
+  // deste proprio arquivo. `legacy/index.html` era um visualizador autocontido do vault
+  // antigo (`<title>Segundo Cerebro — Laboratorio de Pesquisa</title>`), e a aplicacao viva
+  // entra por `public/index.html`. O visualizador nao integrava o app: ele mostrava o vault,
+  // e sai junto com ele.
+  //
+  // O conteudo que o manifesto de migracao exige nao se perde com isso: as quatro fontes-nucleo
+  // do brain estao preservadas verbatim em `research/linhagens/src/`, com digest conferido.
 
   const requestedPath = url.pathname === "/" ? "/index.html" : url.pathname;
   const filePath = path.join(publicDir, requestedPath);

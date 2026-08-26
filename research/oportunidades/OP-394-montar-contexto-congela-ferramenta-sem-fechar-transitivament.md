@@ -5,7 +5,7 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: divergencia-nao-comparada
-estado: aberta
+estado: encerrada
 origem: T-048 (RES-T-048 1), confirmado por agente-2 no parecer RC-T-048
 papel_alvo: montador-contexto
 criado_em: 2026-08-25
@@ -58,8 +58,19 @@ o require lancar `MODULE_NOT_FOUND`, a tarefa derivada falhou.
 
 ## Busca de duplicata
 
-<!-- o que foi buscado, e o que foi encontrado -->
+Buscadas as OPs que citam congelamento de ferramentas e `research-meta`. `OP-141` e
+`OP-187`, ambas encerradas, cobrem a capacidade de congelar o arquivo raiz; esta OP era a
+continuação direta, referente ao fecho executável dos `require` relativos.
 
 ## Decisão
 
-<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+**Encerrada em 2026-08-25, como continuação do grupo `OP-141`/`OP-187`.** O planejador de
+contexto agora extrai `require("./...")` estático de cada fonte JavaScript, resolve como o
+Node (`arquivo`, extensões JavaScript ou `index.js`), exige `research-meta` e acrescenta a
+dependência à mesma fila. Como a fila já elimina caminhos vistos, o processo fecha
+transitivamente sem repetir ciclos.
+
+O comando de regressão partiu de `labs.js`, encontrou dez arquivos no fecho — incluindo
+`historico.js`, `metadata.js` e `tarefas.js` —, mediu zero dependências sem ID e carregou a
+cópia isolada com `require(...)` sem `MODULE_NOT_FOUND`. Builtins, pacotes externos e require
+dinâmico permanecem fora deliberadamente: são ambiente ou limitação não inferível.

@@ -31,6 +31,16 @@ const STATES = [
   "reivindicada", "executando", "resultado_entregue", "em_revisao", "em_conformidade",
 ];
 const TERMINAL = new Set(["concluida", "falhou", "cancelada"]);
+// Fonte unica para os consumidores que perguntam se uma tarefa ainda ocupa a fila. Uma
+// devolucao e uma conformidade pendente continuam esperando trabalho e portanto sao vivas.
+// `bloqueada` fica deliberadamente fora: ela sai da fila de execucao e vira decisao do
+// diretor (comentario da aresta lateral abaixo). Duplicar esta lista em planejar.js e
+// labs.js fez ambos esquecerem `devolvida` e ainda divergirem sobre `em_conformidade`
+// (OP-218; o segundo atomo ja aparecia em OP-140).
+const ESTADOS_VIVOS = new Set([
+  "criada", "contexto_pendente", "montando_contexto", "contexto_pronto", "reivindicada",
+  "executando", "resultado_entregue", "em_revisao", "em_conformidade", "devolvida",
+]);
 // Classe de trabalho. Nao e taxonomia cientifica: e o eixo pelo qual a fila e cotada, para
 // que um lote de migracao nao consuma sozinho o teto e deixe a pesquisa sem vaga.
 const CLASSES = new Set(["pesquisa", "migracao", "plataforma"]);
@@ -896,5 +906,5 @@ async function main(argv = process.argv.slice(2)) {
   process.stdout.write(`${JSON.stringify(result, null, 2)}\n`);
 }
 
-module.exports = { CLASSES, PRIORIDADE_MAX, PRIORIDADE_MIN, PRIORIDADE_PADRAO, atorDe, atoresDe, createTask, leaseAtiva, listTasks, eventHash, oportunidadeDoUltimoBloqueio, parseFlags, readEvents, readTask, recoverTask, reduceEvents, resolveWithin, transitionTask, verifyEvents };
+module.exports = { CLASSES, ESTADOS_VIVOS, PRIORIDADE_MAX, PRIORIDADE_MIN, PRIORIDADE_PADRAO, atorDe, atoresDe, createTask, leaseAtiva, listTasks, eventHash, oportunidadeDoUltimoBloqueio, parseFlags, readEvents, readTask, recoverTask, reduceEvents, resolveWithin, transitionTask, verifyEvents };
 if (require.main === module) main().catch((error) => { process.stderr.write(`[${error.code || "ERROR"}] ${error.message}\n`); process.exitCode = 1; });

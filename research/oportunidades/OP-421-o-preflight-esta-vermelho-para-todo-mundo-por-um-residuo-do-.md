@@ -5,7 +5,7 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: residuo-de-conserto
-estado: aberta
+estado: encerrada
 origem: T-076 (preflight da rodada, agente-cientifico, agente-2)
 papel_alvo: diretor
 criado_em: 2026-08-25
@@ -128,4 +128,9 @@ Nenhuma oportunidade aberta menciona o preflight vermelho. Sem duplicata.
 
 ## Decisão
 
-<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+**Encerrada em 2026-08-25 por correção direta.** O ponteiro `alvo:` foi atualizado para
+`research/governanca/papeis/aposentados/montador-contexto.md`, preservando as entradas
+datadas do ledger. `rg -n "^alvo:" research/governanca/papeis/aposentados/montador-contexto.log.md`
+devolveu o caminho vivo na linha 6, e `npm run research:preflight` passou com **3.942 de
+3.942 documentos/IDs**, sem avisos. O critério de morte da OP foi portanto satisfeito: o
+resíduo isolado não mantém mais o portão global vermelho.

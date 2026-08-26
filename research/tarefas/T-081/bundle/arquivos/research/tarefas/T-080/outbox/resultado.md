@@ -9,7 +9,7 @@ ator: agente-1
 estado_execucao: passou
 rigor_alcancado: R2
 criado_em: 2026-08-20
-atualizado_em: 2026-08-20
+atualizado_em: 2026-08-25
 ---
 
 # T-080 — resultado
@@ -366,8 +366,29 @@ palavra sobre as duas funções estaria incompleta por construção. Digo, e o q
   confiável ali — classe de `OP-253`;
 - Xylouris define `ω` no resumo, linha 9 do extrato `XYL`: `Let ω(l) = Σ_{p|l} 1` — distintos.
 
-**Portanto: os três documentos da cadeia — 1973, 1979 e 2007 — enunciam para `ω`. Nenhum dos
-três enuncia para `Ω`.** O item 7 de `C-093` é enunciado para `Ω`
+**Portanto, por documento, no limite exato da profundidade de leitura que a §9 declara — e
+não além dela:**
+
+- **`[Erd73]`, Arch. Math. 24** (§9 linha 5: `LIDO INTEGRALMENTE`, as 4 páginas 53-56, mais
+  medição mecânica sobre o texto integral — `grep -c -i -E "Vielfachheit|Multipliz"` = 1, na
+  linha 127, mostrada acima ser sobre o `(10)` de 1973 e não sobre o Satz): **enuncia para
+  `ω` e não enuncia para `Ω`.** É a única das três em que a ausência é afirmada sobre o corpo
+  inteiro, e é a única em que eu a afirmo;
+- **`[Erd79]`, Acta Hungar. 33** (§9 linha 4: `LIDO`, p. 77 e p. 80 integrais — 2 de 10
+  páginas): **a p. 77 enuncia para `ω`.** O corpo integral **não foi lido por mim**, e a
+  contagem por grafia **não é confiável neste OCR** (extrato §5 medição 6, citada acima:
+  o OCR não produz a letra grega em lugar nenhum). **Não afirmo ausência de `Ω`** nas
+  páginas 71-76, 78 e 79: o que existe sobre elas é a classificação feita pelo montador
+  (extrato §6), que não é leitura minha nem medição mecânica válida;
+- **Xylouris 2007, arXiv:0709.4676** (§9 linha 6: `lido em trechos`, os quatro blocos do
+  extrato §3): **os blocos lidos enunciam para `ω`.** O corpo integral **não foi lido por
+  mim**, e o próprio extrato congelado, na §4, recusa-se explicitamente a sustentar
+  conclusão sobre o artigo a partir dos blocos.
+
+Em uma frase, e é a forma que o lastro sustenta: **nenhuma leitura minha encontrou `Ω`, e
+duas das três não cobrem o corpo do documento.** O que eu sustento é **ausência medida** em
+`[Erd73]` e **ausência não medida** — que não é ausência refutada, e também não é ausência
+estabelecida — em `[Erd79]` e em Xylouris 2007. O item 7 de `C-093` é enunciado para `Ω`
 (`arquivos/legacy/brain/propostas_arquivadas/P-012_.../PROPOSTA.md` linha 62; preprint da Rota
 24 linha 192, `\Omega\binom{2n}{n}`).
 
@@ -624,3 +645,52 @@ dela sobre a ressalva que `T-079` está escrevendo; (2) resolver a faixa do Satz
 imagem do PDF congelado, não pelo OCR (§4.2); (3) registrar o erro bibliográfico `53-54`
 contra `53-56` na referência `[Erd73]` de Xylouris (§4.2); (4) o sinal do termo de segunda
 ordem da anomalia B (§7).
+
+---
+
+## 13. Rodada 2 — o reescopo do evento 000010, e o que exatamente mudou
+
+Esta seção é da **rodada 2** e foi escrita por `agente-2`. As §§0-12 acima são a execução da
+rodada 1, por `agente-1`; **nenhuma medição, tabela, `sha256`, comando ou conclusão delas foi
+alterada nesta rodada**, com a única exceção nomeada abaixo. Eu não reli fonte externa, não
+rodei experimento, não fiz busca e não tratei os achados 2 a 5 de `RC-T-080`.
+
+**O que mudou, e é só isto.** O reescopo vinculante do evento 000010 manda corrigir somente o
+achado 1, `bloqueante`, de `RC-T-080`: a §5 afirmava, em negrito, ausência de `Ω` sobre o
+**texto inteiro** de três documentos, enquanto a profundidade de leitura que a própria entrega
+declara na §9 (linhas 4, 5 e 6) cobre o corpo integral de **um** deles. A frase
+
+> "os três documentos da cadeia — 1973, 1979 e 2007 — enunciam para `ω`. **Nenhum dos três
+> enuncia para `Ω`.**"
+
+foi substituída pela forma **por documento**, que recua cada afirmação ao lastro que a §9
+declara para ela: `[Erd73]` com corpo integral lido mais medição mecânica sobre o texto todo;
+`[Erd79]` com a p. 77 enunciando para `ω`, corpo integral não lido pelo executor e contagem por
+grafia não confiável neste OCR; Xylouris 2007 com os blocos lidos enunciando para `ω` e corpo
+integral não lido. **Ausência medida** em um, **ausência não medida** nos outros dois.
+
+**O comando local que verificou que a frase forte residual saiu**, rodado nesta pasta em
+2026-08-25 sobre o arquivo já editado:
+
+    grep -n -E "os três documentos da cadeia|Nenhum dos.{0,10}três enuncia" outbox/resultado.md
+
+**Saída: nenhuma linha, `exit=1`.** O contra-controle `grep -c "Nenhum dos" outbox/resultado.md`
+devolve **0** — a grafia da afirmação de ausência coletiva não sobrevive em nenhuma variante no
+arquivo. Ambos são leitura mecânica sobre o texto do resultado, não sobre fonte externa.
+
+**O que foi preservado por instrução explícita, e conferi que está intacto:** a §8 inteira
+(cuja grafia diz "não está em nenhuma das **duas fontes primárias**", que o parecer declara
+sustentada por `[Erd73]` mais a p. 77) e o componente 5 da tabela da §1 ("**NÃO, em nenhum dos
+dois**"). O parecer registra, no *Alcance* do achado 1, que a extensão indevida estava na frase
+da §5 e **não é herdada rio abaixo**; consertada aquela frase, nada mais muda. É o que fiz.
+
+**O que esta rodada não decide.** Não julgo nem resolvo `RC-T-080` — o parecer é bloqueante, é
+de `agente-3`, e o executor não resolve o próprio parecer. **Solicito a resolução de `RC-T-080`
+pelo fluxo**, pelo ator que tiver a ordem de julgamento: o achado 1 está endereçado por recuo
+de texto, como o próprio parecer propôs ("é uma frase, não um experimento"), e os achados 2 a 5
+seguem abertos e fora do escopo desta rodada por instrução vinculante. `OP-278` carrega o mesmo
+achado 1 e é a rota pela qual ele volta à fila, se quem julgar entender que o recuo não basta.
+
+**Estado de execução desta rodada: `passou`** — no sentido estrito do papel §8: a edição
+pré-registrada pelo reescopo foi feita e verificada por comando local. Não é hipótese provada,
+não promove nada, e `C-093` continua 🟡.

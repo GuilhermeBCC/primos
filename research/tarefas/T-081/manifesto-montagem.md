@@ -3,12 +3,12 @@ id: montagem:T-081:e6c54ad2-1460-4cf1-8f46-010dc95b7bf6
 tipo_documento: operacao.manifesto_contexto
 estado_documental: em_revisao
 criado_em: 2026-08-20
-atualizado_em: 2026-08-20
+atualizado_em: 2026-08-26
 autoria: Guilherme Farias Lima
-gerado_por: montador-contexto
+gerado_por: agente-cientifico
 tarefa_id: T-081
 papel: agente-cientifico
-tarefa_sha256: 1ba2a16cfd1b467dfad07aa462cbf1a2f181065d48b4bf9df2841919f797f71c
+tarefa_sha256: 1ddc30bdc7f05283b96dbfa3aa227a6e0232f0cbd40b02a2110a77022d814faa
 outbox: [resultado.md]
 outbox_opcional: [propostas.md, imagens/p53-integral.png, imagens/p54-integral.png, imagens/p53-recorte-satz.png, imagens/p54-recorte-prova.png]
 ---
@@ -22,6 +22,64 @@ inferior para n >= 2k e que (2) e a cota superior casada no caso central n = 2k,
 indicios internos, mas NAO sustentou essa leitura como medicao e nao pos carga nenhuma da decisao
 sobre ela. Se a faixa for n = 2k, entao Erdos 1973 demonstra o caso central do item 7 de C-093 na
 grafia omega, o que e mais forte do que o que T-080 pode afirmar hoje.
+
+### 0. Remontagem de 2026-08-26 — o que foi refeito, e o conflito que ela absorveu
+
+Este plano foi escrito em 2026-08-20 por `agente-1`, no papel `montador-contexto`. Esse papel foi
+aposentado em 2026-08-25 e a montagem virou a etapa 0 de quem executa. **A montagem foi refeita em
+2026-08-26 por `agente-3`, que e tambem quem vai executar** — a secao existe porque §0.5 do papel
+manda registrar o conflito explicitamente, e nao absorve-lo em silencio para destravar a propria
+montagem. O corpo cientifico das secoes 1 a 8 e de `agente-1` e **nao foi alterado**: o que mudou
+foram hashes e esta secao.
+
+**Conflito 1 — `tarefa_sha256` divergiu sem que a tarefa mudasse.** O plano congelava
+`1ba2a16c`; a `tarefa.md` viva vale `1ddc30bd`. O `diff` das duas copias tem **uma linha**, e e o
+campo `atualizado_em` (`2026-08-20T16:09:05.313Z` -> `2026-08-26T02:48:45.445Z`), que as proprias
+transicoes de estado escreveram enquanto a tarefa esperava na fila. Objetivo, criterio de morte e
+instrucoes sao byte-identicos. E o defeito que `OP-420` mede.
+
+**Conflito 2 — 14 das 38 fontes do plano divergiram em 6 dias de fila.** `build` para na primeira
+(`HASH_MISMATCH` em `legacy/brain/REGISTRY.md`); a varredura completa foi feita antes de tocar em
+qualquer hash, para medir a extensao e nao iterar as cegas. Doze das quatorze sao normativas
+(`PAPEIS.md`, os quatro arquivos de papel, `MANIFESTO.md`, `propriedade.md`, schemas, protocolos) e
+mudaram pela **propria aposentadoria do montador** — congelar a versao de 20/ago entregaria ao
+executor um papel que ja nao vigora. As duas que carregam peso cientifico foram conferidas uma a
+uma, e so por isso a divergencia foi absorvida:
+
+- `legacy/brain/REGISTRY.md` (`6b62cde3` -> `c11f467a`): 13 linhas de `diff`, todas em **C-020**,
+  **C-097/C-112** e **C-043**. A linha de **C-093**, que e a unica razao de esta fonte estar no
+  bundle, e **byte-identica**; so mudou de numero, da linha 208 para a **linha 209**, porque a
+  divisao de C-097 inseriu C-112 acima dela. C-093 segue amarelo;
+- `research/tarefas/T-080/outbox/resultado.md` (`66694800` -> `675b46bb`): 81 linhas de `diff`, em
+  tres lugares — `atualizado_em`, a §5 e uma §13 nova. A §13 e a rodada 2 de `agente-2`, que
+  atendeu o achado 1 (`bloqueante`) de `RC-T-080` **recuando** a §5 da forma coletiva ("nenhum dos
+  tres enuncia para Omega") para a forma por documento (ausencia **medida** em `[Erd73]`, ausencia
+  **nao medida** em `[Erd79]` e em Xylouris). O recuo e conservador: a fonte afirma menos do que
+  afirmava. **As duas secoes das quais esta tarefa depende — a §2.2 e a §4.2 — sao byte-identicas**,
+  conferidas por hash de secao (§2.2 `7c5ccc7d4843`, §4.2 `62d4d5bae72f`, iguais nas duas copias).
+
+**O que isso muda para quem executa: nada no objeto, e uma coisa no rastro.** A reconstrucao a ser
+testada continua sendo a §4.2 tal como `agente-1` a leu. Ao citar C-093 no `REGISTRY.md` congelado,
+cite **linha 209**, nao 208.
+
+**Portao de precedencia, refeito nesta remontagem (§0.2 do papel).** `OP-074` e `OP-093` medem que
+uma varredura de retratacao so vale se a lista de termos cobrir as tres grafias do simbolo, e as
+duas estao roteadas a este papel — entao a varredura foi refeita, e nao herdada. Rodada sobre
+`legacy/brain/.research/RETRACTIONS.md` (21 linhas, `sha256` `662e222b`), por termo exato e nao por
+tema, com a lista `C-093`, `Erd73`, `Erdos 1973`, `Erdős 1973`, `ω`, `Ω`, `omega`, `Omega`,
+`\omega`, `\Omega` — unicode, ASCII e LaTeX, maiuscula e minuscula, ambas as letras. **Resultado:
+zero ocorrencias em todas as grafias.** Nao ha claim retratado nesta linha.
+
+C-093 segue **🟡 amarelo** no `REGISTRY.md` (linha 209, conferida acima) — nao e claim confirmado
+nem retratado. Pelo §0.2, portanto: o tema **nao aparece** entre os retratados, e ausencia de
+precedente **nao prova originalidade**. Isto fica registrado como "eu olhei", e nao como licenca.
+Alem disso esta tarefa nao afirma novidade: ela le uma fonte de 1973 para decidir a faixa de um
+enunciado ja publicado, e a secao 8 proibe promover.
+
+**Divulgacao de ator.** `RC-T-080`, o parecer bloqueante citado na §13 da fonte acima, e de
+`agente-3` — o mesmo ator desta montagem. Ele nao e objeto desta tarefa e nao esta em julgamento
+aqui; T-081 le uma imagem e nao resolve parecer nenhum. Fica declarado para que o `revisor-critico`
+julgue a selecao de fontes sabendo disso.
 
 ### 1. O que esta tarefa decide, e o que ela nao decide
 
@@ -67,7 +125,7 @@ O restante das entradas esta congelado no bundle:
   Xylouris congelada, de onde vem aquele bloco verbatim;
 - `arquivos/research/evidencias/externas/MED-C093-omega-central-2ln2.md` — o valor do item 7, aqui
   para voce saber o que NAO esta em jogo;
-- `arquivos/legacy/brain/REGISTRY.md` — o enunciado autoritativo de C-093 (linha 208), entidade
+- `arquivos/legacy/brain/REGISTRY.md` — o enunciado autoritativo de C-093 (linha 209; era 208 no congelamento de 20/ago, ver secao 0), entidade
   legada nao registrada em `propriedade.md` e por isso entregue pelo portador de nucleo.
 
 **O seu papel integral esta em `arquivos/research/governanca/papeis/agente-cientifico.md`**, e nao
@@ -209,10 +267,10 @@ extrato de OCR congelado — se ele estiver errado, isso e oportunidade, nao edi
 
 | entidade | caminho | sha256 | finalidade |
 |---|---|---|---|
-| SRC-BRAIN-REGISTRY | legacy/brain/REGISTRY.md | 6b62cde389b477e9d6bc0cd569b258fadef887d410c8e74287f275d179606003 | fonte cientifica autoritativa |
+| SRC-BRAIN-REGISTRY | legacy/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | fonte cientifica autoritativa |
 | SRC-BRAIN-STATE | legacy/brain/.research/STATE.md | 1abcb23d25b020939d75ddcf6ea497a8451f168bea10069d5873b6b5168127ab | fonte cientifica autoritativa |
 | SRC-BRAIN-RETRACTIONS | legacy/brain/.research/RETRACTIONS.md | 662e222bdca8dd60c6e7493c003e7a18c0b2a4b24e7710212c0568f8ecda902d | fonte cientifica autoritativa |
-| research.manifesto | research/MANIFESTO.md | bd653976788a6836a9930af55b3a951609d752e89f1e9ecb7dca0391d1c6b653 | perfil normativo e papel |
+| research.manifesto | research/MANIFESTO.md | 45b5f4f51f1cecf59a789a4a31e14cda3b03e9d0b485d1ad322bbdc706189f6b | perfil normativo e papel |
 | research.taxonomia.documentos.v1 | research/taxonomia/documentos.md | 159494c95a1e0de09d5c7c468a56f044f43bead4f0f3f6bff76cde63f8c451ee | perfil normativo e papel |
 | research.taxonomia.enunciados.v1 | research/taxonomia/enunciados.md | eb92e1a59d4ee065a4e08f24e63271ca8ce96f67a45a2b1a7d3d295a8cd3210c | perfil normativo e papel |
 | research.taxonomia.estados.v1 | research/taxonomia/estados.md | c0eae04d9ac7282f204d5297631b5d9852fe181d8d4326cd82420301aa053ae1 | perfil normativo e papel |
@@ -221,29 +279,29 @@ extrato de OCR congelado — se ele estiver errado, isso e oportunidade, nao edi
 | research.schemas.documento.v1 | research/schemas/documento.schema.md | 6a351f2c87d4677e57329ac098f52cbcfba8f50e31fb9e6243ac3643566ec5db | perfil normativo e papel |
 | research.schemas.evidencia.v1 | research/schemas/evidencia.schema.md | dca455f26d0c59936bca9f323a85f9a82078dc536f747cd3150ee95cc4d7b2df | perfil normativo e papel |
 | research.schemas.estudo.v1 | research/schemas/estudo.schema.md | 6a48d2ff5f1cf73eb07ba4deffa6176d664dc450f84aee7c0ad2821b49546269 | perfil normativo e papel |
-| research.schemas.tarefa.v1 | research/schemas/tarefa.schema.md | 66a2fc0d49eca0ff1044cb763f7f240fbc4e929ec5138ff223935dcad9562864 | perfil normativo e papel |
+| research.schemas.tarefa.v1 | research/schemas/tarefa.schema.md | 64831088e0cab14b8370e3e10d30ff176b390d16353eab48aa0cb31574dbc68b | perfil normativo e papel |
 | research.schemas.evento.v1 | research/schemas/evento.schema.md | e25943cc318d37432232b54c1267618fba901361c8872294c8dded4ce8d95732 | perfil normativo e papel |
 | research.protocolo.isolamento-aplicacao.v1 | research/governanca/protocolos/isolamento-aplicacao.md | a268d3d96c19c9f2d8c8f7bf14ccc591f69f98e2ffab45ac672be7cf4f470512 | perfil normativo e papel |
-| research.protocolo.ciclo-tarefa.v1 | research/governanca/protocolos/ciclo-tarefa.md | 7d48ba5dcc613a7e44342ae89e4d8f56b92d2254e5de90b935cf7866b6f3d4ff | perfil normativo e papel |
-| research.papel.agente-cientifico.v1 | research/governanca/papeis/agente-cientifico.md | 9307acc851c8af6a953d9ee21d039e852db83277c9794731b9420b713bbc3566 | perfil normativo e papel |
-| research.governanca.papeis.v1 | research/governanca/PAPEIS.md | efe2bff40086d9312a1d738f4ad499511d849bc53113ee449210d07e53a26aea | Wikilink normativo de research/MANIFESTO.md |
+| research.protocolo.ciclo-tarefa.v1 | research/governanca/protocolos/ciclo-tarefa.md | 6cabd3c9bcd893e537e024c925a405c4ab002e3547c73fb886c13ce20c1ae057 | perfil normativo e papel |
+| research.papel.agente-cientifico.v1 | research/governanca/papeis/agente-cientifico.md | 2f8329a3431e0c5eb213586e90870f3b978a0b608a4832b06d741875f3498f04 | perfil normativo e papel |
+| research.governanca.papeis.v1 | research/governanca/PAPEIS.md | 1a821a779e772d984b6e55ec7e129c41a1a72fb4f5432860ae4b5a73ea4f3fa0 | Wikilink normativo de research/MANIFESTO.md |
 | research.migracao.mapeamento-legado.v1 | research/migracao/MAPEAMENTO-LEGADO.md | 4e13b60ae68558cfb33ed00454b57d32c3043a1b0bdebc4009afebc5e756d752 | Wikilink normativo de research/taxonomia/aliases-legado.md |
-| research.schemas.cabecalho.v1 | research/schemas/cabecalho.schema.md | 7e364f1de1d13adbb8a73a57644fdd9df9e02a319635e943443ddb3b2813f68b | Wikilink normativo de research/schemas/documento.schema.md |
+| research.schemas.cabecalho.v1 | research/schemas/cabecalho.schema.md | f4e630890d712030ce7eb4b884cd37664283f1fd76d288ccb8b13fddfffca08f | Wikilink normativo de research/schemas/documento.schema.md |
 | research.schemas.historico.v1 | research/schemas/historico.schema.md | 4dc09a98a34fcaca9bd6d306fa14da0057b45887eb3e7ba76873282daeeda17e | Wikilink normativo de research/schemas/documento.schema.md |
-| research.papel.planejador.v1 | research/governanca/papeis/planejador.md | bda68d6995a32d8af2aef074bed80ca0511d4bb70dbaf75500b43624fa8f1f46 | Wikilink normativo de research/governanca/PAPEIS.md |
-| research.papel.curador.v1 | research/governanca/papeis/curador.md | 8300a069361cbc58cafab342abb04694231f0500090b232aa61a5e51b26cf293 | Wikilink normativo de research/governanca/PAPEIS.md |
-| research.papel.diretor.v1 | research/governanca/papeis/diretor.md | 590023eadeed99f379fc7a74f02ebf7fe3fece9dcdc6c9fb8f92c1ffce2c48e4 | Wikilink normativo de research/governanca/PAPEIS.md |
-| research.papel.revisor-critico.v1 | research/governanca/papeis/revisor-critico.md | 6107f18ff7e9f251bfda77aab1bdd6710c756fa4625070c65fc77d3ae940ab92 | Wikilink normativo de research/governanca/PAPEIS.md |
+| research.papel.planejador.v1 | research/governanca/papeis/planejador.md | e6b7c219f8fe63518706e3c2a08d814f11d41e3f36edf808346758da50e260c0 | Wikilink normativo de research/governanca/PAPEIS.md |
+| research.papel.curador.v1 | research/governanca/papeis/curador.md | 827d9bb2cf592a38cdf112dcd6cd6db8c253a1ed02a20b6004b0cc8bfbb33041 | Wikilink normativo de research/governanca/PAPEIS.md |
+| research.papel.diretor.v1 | research/governanca/papeis/diretor.md | 7fcd35698fcbd69100190abe21508e97d8cab19254d9bd5f69c38a0c9ab13e80 | Wikilink normativo de research/governanca/PAPEIS.md |
+| research.papel.revisor-critico.v1 | research/governanca/papeis/revisor-critico.md | c05e2537a0bc681649bd3388eb36df2d206ab246576975c03e093f7b8ff93e38 | Wikilink normativo de research/governanca/PAPEIS.md |
 | research.protocolo.melhoria-continua.v1 | research/governanca/protocolos/melhoria-continua.md | 2d7584ef7c6326e928dc0ef783c33dd8b89ed29597c8b4f4965a4a187a639754 | Wikilink normativo de research/governanca/PAPEIS.md |
 | research.protocolo.pulso-da-pesquisa.v1 | research/governanca/protocolos/pulso-da-pesquisa.md | 032aace14e8c19780a13b265accfb86f6ff6f6dc2d5d640040b458ae3a69c456 | Wikilink normativo de research/governanca/PAPEIS.md |
-| research.governanca.convivencia.v1 | research/governanca/PROTOCOLO-DE-CONVIVENCIA.md | 8a8ef817dc9a4a82af63a6b80cda92f944c39e5eba02f8236f4673393e5f2043 | Wikilink normativo de research/migracao/MAPEAMENTO-LEGADO.md |
-| research.migracao.propriedade.v1 | research/migracao/propriedade.md | 4e115eae6c177ec711ae809634e3706345c22d245834b12510ea4b912a909e1a | Wikilink normativo de research/migracao/MAPEAMENTO-LEGADO.md |
+| research.governanca.convivencia.v1 | research/governanca/PROTOCOLO-DE-CONVIVENCIA.md | 52326b918cb425b82c25dfb718dfc921e061e62f2a263aae8bba399a470f8b7f | Wikilink normativo de research/migracao/MAPEAMENTO-LEGADO.md |
+| research.migracao.propriedade.v1 | research/migracao/propriedade.md | 76dd26b050dff683eaf42d1a8ab928292586c645da24dddc62ca8433b0f66cfd | Wikilink normativo de research/migracao/MAPEAMENTO-LEGADO.md |
 | research.migracao.equivalencias.v1 | research/migracao/equivalencias.md | 600d138d7d3830c0dace000c5d6614c02a750ad0f242611bc05a9b5874b78e35 | Wikilink normativo de research/migracao/MAPEAMENTO-LEGADO.md |
 | research.protocolo.historico-arquivo.v1 | research/governanca/protocolos/historico-de-arquivo.md | 2b74778742f47b73031fd2ca5a3b8669ba4fa77a61ba21bbb3a82fa409c8c3fd | Wikilink normativo de research/schemas/historico.schema.md |
 | research.protocolo.oportunidades.v1 | research/governanca/protocolos/oportunidades.md | 9135522ec8d956e52b2f947d0500f6d2f598752de7ecad85ba17ae57aa4011cd | Wikilink normativo de research/governanca/protocolos/melhoria-continua.md |
 | research.schemas.oportunidade.v1 | research/schemas/oportunidade.schema.md | c412fbae2aa2b488a563782fb6af705e2d6c0737a97d6a3b9c6f9a804bd3bd79 | Wikilink normativo de research/governanca/protocolos/oportunidades.md |
 | ERD-1973-29-arch-math-24-extrato | research/tarefas/T-080/fontes-externas/ERD-1973-29-arch-math-24-extrato.md | 0ff4b557622c8a4d59ee1cd64f738a3156bfc0b357ee01ee84ee35551f005f94 | fonte primaria: OCR integral das 4 folhas, com o (2) corrompido que esta tarefa vai ler na imagem, e a cadeia de custodia do PDF |
-| T-080-resultado | research/tarefas/T-080/outbox/resultado.md | 66694800baf9d3f6893edc2ad0a44acf650714f2272eabc4e9abe349107da7da | a reconstrucao a ser testada (secao 4.2) e a prosa alema que T-080 sustenta (secao 2.2) |
+| T-080-resultado | research/tarefas/T-080/outbox/resultado.md | 675b46bb791f7bb426cdbb884a1f73a6413e1731256fc568598caddf5d2f2dac | a reconstrucao a ser testada (secao 4.2) e a prosa alema que T-080 sustenta (secao 2.2) |
 | PREC-C093-item7-xylouris-2007 | research/evidencias/externas/PREC-C093-item7-xylouris-2007.md | dfa0abb753ddf595cd025e25b122c2ba4b1446e0700f9044b5f3992fbd25077d | leitura de terceiro sobre [Erd73, p. 53]: weaker statement, com os blocos verbatim de Xylouris |
 | XYL-0709-4676-extrato | research/tarefas/T-079/fontes-externas/XYL-0709-4676-extrato.md | 3bf5f8b8587a6732998b04342b5b41c9e7ab382515bf950b4acd7be8b1f7bde3 | a fonte externa de Xylouris congelada, de onde vem aquele bloco verbatim |
 | MED-C093-omega-central-2ln2 | research/evidencias/externas/MED-C093-omega-central-2ln2.md | 410aa05a5bf83503032eaa080e4abf0ae4b959fcbabad54df0ea2704f81e5013 | o valor do item 7, congelado para delimitar o que NAO esta em jogo nesta tarefa |

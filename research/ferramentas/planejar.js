@@ -24,7 +24,7 @@
 
 const fs = require("node:fs");
 const path = require("node:path");
-const { createTask, listTasks } = require("./tarefas");
+const { createTask, ESTADOS_VIVOS, listTasks } = require("./tarefas");
 const { dataLocal, listMarkdownFiles, parseMarkdownFile } = require("./metadata");
 const { aferir, resumo } = require("./evidencia");
 const { appendHistory } = require("./historico");
@@ -44,8 +44,6 @@ const TETO_PADRAO = 12;
 // A cota nao limita quem cria migracao; limita quanto da fila a migracao pode ESCONDER do
 // planejador. Migracao acima da cota nao conta como vaga ocupada para efeito de planejamento.
 const COTA_MIGRACAO = 4;
-const VIVAS = new Set(["criada", "contexto_pendente", "montando_contexto", "contexto_pronto", "reivindicada", "executando", "resultado_entregue", "em_revisao"]);
-
 // Ordem de escolha, por custo de deixar parado — nao por interesse. Espelha a secao 4 do
 // papel; mudar aqui sem mudar la deixa a norma mentindo sobre o comportamento.
 const PRIORIDADE_TIPO = { defeito: 0, pesquisa: 1, registro: 2 };
@@ -234,7 +232,7 @@ function planejar(options = {}) {
   if (!ator) throw new Error("--ator obrigatorio: quem planeja nao executa, e o fluxo confere.");
 
   const tarefas = listTasks(root);
-  const vivas = tarefas.filter((t) => VIVAS.has(t.status));
+  const vivas = tarefas.filter((t) => ESTADOS_VIVOS.has(t.status));
   const migracaoViva = vivas.filter((t) => classeDe(t) === "migracao");
   const cota = Number.isFinite(options.cotaMigracao) ? options.cotaMigracao : COTA_MIGRACAO;
   // Migracao excedente nao ocupa vaga de planejamento. Ela continua na fila e continua sendo

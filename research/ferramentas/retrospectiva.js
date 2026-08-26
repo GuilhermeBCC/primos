@@ -641,7 +641,7 @@ function medirNaoAplicado(oportunidades, root, tarefas, agora) {
   return { total_marcadas: nascidas.length, itens };
 }
 
-function renderizar(m, a) {
+function renderizar(m, a, g = null) {
   const l = [
     "---",
     `id: RETRO-${m.data}`,
@@ -654,6 +654,23 @@ function renderizar(m, a) {
     "",
     `# Retrospectiva do fluxo — ${m.data}`,
     "",
+    // Z-005: a projecao passa a declarar QUAL item do gatilho a produziu e com que numero.
+    // Sem isso, seis projecoes congeladas ficaram sem nomear item nenhum, e nao foi possivel
+    // excluir que as emissoes de 08-16 e 08-18 tivessem cruzado outro item que nao os
+    // terminais.
+    ...(g ? [
+      "## Gatilho",
+      "",
+      "> Item da secao 1 de `melhoria-continua.md` que produziu esta emissao. Periodo medido:",
+      `> desde **${g.desde || "o início da história"}**.`,
+      "",
+      ...(g.disparou
+        ? g.cruzados.map((c) => `- **${c.chave}** = ${c.numero} (limiar ${c.limiar}) — ${c.texto}${c.declarado ? " — **declarado** por quem emitiu, não inferido dos eventos" : ""}`)
+        : ["- **nenhum** — emitida com `--forcar`, fora do gatilho. Não conta como retrospectiva por acúmulo."]),
+      "",
+      `<!-- gatilho ${g.disparou ? g.cruzados.map((c) => `${c.chave}=${c.numero}`).join(" ") : "nenhum forcada=1"} -->`,
+      "",
+    ] : []),
     "> GERADO por `research/ferramentas/retrospectiva.js`. Mede o fluxo e, na seção",
     "> `## Pulso da pesquisa`, o fim que o fluxo serve.",
     "",
@@ -754,6 +771,60 @@ function renderizar(m, a) {
   return l.join("\n");
 }
 
+// Z-005 (migrado de OP-188). `main()` escrevia a projecao incondicionalmente: o gatilho da
+// secao 1 de `melhoria-continua.md` nunca era consultado, entao emissao por gatilho e emissao
+// por chamada avulsa eram indistinguiveis depois do fato — e a projecao nunca dizia QUAL dos
+// quatro itens disparou.
+//
+// Dois dos quatro itens sao mecanicos e a ferramenta os mede sozinha. Os outros dois
+// (bloqueante reincidente, defeito de norma/ferramenta que travou o fluxo) dependem de
+// julgamento e NAO sao inferiveis dos eventos; quem os observou nomeia com `--gatilho`.
+//
+// A escolha de recusar em vez de emitir mesmo assim e deliberada: retrospectiva emitida sem
+// gatilho e exatamente a "retrospectiva vazia em semana parada" que a secao 1 existe para
+// evitar. `--forcar` continua disponivel e fica gravado na projecao.
+const ITENS_GATILHO = {
+  terminais: { limiar: 10, texto: "tarefas terminais desde a ultima retrospectiva" },
+  devolucoes: { limiar: 3, texto: "devolucoes ou rejeicoes desde a ultima retrospectiva" },
+  bloqueante_reincidente: { limiar: 1, texto: "achado bloqueante que ja tinha aparecido antes", manual: true },
+  defeito_de_fluxo: { limiar: 1, texto: "defeito de norma ou ferramenta que travou o fluxo", manual: true },
+};
+
+function contarDevolucoes(root, inicio) {
+  let n = 0;
+  for (const tarefa of listTasks(root)) {
+    for (const evento of eventosDe(root, tarefa.id)) {
+      if (evento.payload?.estado_destino !== "devolvida") continue;
+      if (inicio === null) { n += 1; continue; }
+      const quando = Date.parse(evento.at);
+      if (Number.isFinite(quando) && quando >= inicio) n += 1;
+    }
+  }
+  return n;
+}
+
+function gatilho(m, options = {}) {
+  const root = options.root || RAIZ_TAREFAS;
+  const desde = m.pulso.periodo.inicio;
+  const inicio = desde ? Date.parse(desde + "T00:00:00-03:00") : null;
+  const terminais = m.pulso.terminais_por_classe.reduce((s, c) => s + c.n, 0);
+  const devolucoes = contarDevolucoes(root, inicio);
+  const medido = { terminais, devolucoes };
+  const cruzados = [];
+  for (const [chave, item] of Object.entries(ITENS_GATILHO)) {
+    if (item.manual) continue;
+    if (medido[chave] >= item.limiar) cruzados.push({ chave, numero: medido[chave], limiar: item.limiar, texto: item.texto, declarado: false });
+  }
+  const declarado = String(options.gatilho || "").trim();
+  if (declarado && ITENS_GATILHO[declarado]) {
+    const item = ITENS_GATILHO[declarado];
+    if (!cruzados.some((c) => c.chave === declarado)) {
+      cruzados.push({ chave: declarado, numero: medido[declarado] ?? item.limiar, limiar: item.limiar, texto: item.texto, declarado: true });
+    }
+  }
+  return { desde, medido, cruzados, disparou: cruzados.length > 0 };
+}
+
 function main(argv) {
   const o = {};
   for (let i = 0; i < argv.length; i += 1) {
@@ -762,11 +833,27 @@ function main(argv) {
   }
   const m = medir({ root: o.root });
   const a = achados(m);
-  if (o.json === "true") { process.stdout.write(`${JSON.stringify({ ...m, achados: a }, null, 2)}\n`); return 0; }
-  const destino = path.join(PROJECT_ROOT, "research", "projecoes", `retrospectiva-${m.data}.md`);
+  const g = gatilho(m, { root: o.root, gatilho: o.gatilho !== "true" ? o.gatilho : null });
+  if (o.json === "true") { process.stdout.write(`${JSON.stringify({ ...m, achados: a, gatilho: g }, null, 2)}
+`); return 0; }
+  const forcado = o.forcar === "true";
+  if (!g.disparou && !forcado) {
+    console.log(`[RETROSPECTIVA] nenhum item do gatilho cruzou desde ${g.desde || "o inicio"}: ${g.medido.terminais}/10 terminais, ${g.medido.devolucoes}/3 devolucoes.`);
+    console.log("Os outros dois itens dependem de julgamento e nao sao inferiveis dos eventos.");
+    console.log("Se um deles ocorreu, nomeie: --gatilho bloqueante_reincidente | --gatilho defeito_de_fluxo.");
+    console.log("Para emitir sem gatilho (fica gravado na projecao): --forcar true.");
+    return 0;
+  }
+  // O nome colidia por dia: duas emissoes na mesma data sobrescreviam a primeira em silencio.
+  let destino = path.join(PROJECT_ROOT, "research", "projecoes", `retrospectiva-${m.data}.md`);
   fs.mkdirSync(path.dirname(destino), { recursive: true });
-  fs.writeFileSync(destino, renderizar(m, a), "utf8");
+  for (let n = 2; fs.existsSync(destino); n += 1) {
+    destino = path.join(PROJECT_ROOT, "research", "projecoes", `retrospectiva-${m.data}-${n}.md`);
+  }
+  fs.writeFileSync(destino, renderizar(m, a, g), "utf8");
   console.log(`gerado: ${path.relative(PROJECT_ROOT, destino).split(path.sep).join("/")}`);
+  if (g.disparou) g.cruzados.forEach((c) => console.log(`gatilho: ${c.chave} = ${c.numero} (limiar ${c.limiar})${c.declarado ? " [declarado]" : ""}`));
+  else console.log("gatilho: NENHUM — emitida com --forcar");
   a.forEach((x) => console.log(`[${x.severidade}] ${x.dono}: ${x.texto.split(".")[0]}.`));
   console.log(`${a.length} achado(s)`);
   if (o.emitir === "true") {
@@ -783,4 +870,4 @@ if (require.main === module) {
   catch (e) { console.error(`[RETROSPECTIVA] ${e.message}`); process.exitCode = 1; }
 }
 
-module.exports = { LIMIARES, achados, emitir, medir, medirNaoAplicado, medirPulso, medirVazao, regraDoVazio, renderizar, ultimosPulsos };
+module.exports = { ITENS_GATILHO, LIMIARES, achados, gatilho, emitir, medir, medirNaoAplicado, medirPulso, medirVazao, regraDoVazio, renderizar, ultimosPulsos };

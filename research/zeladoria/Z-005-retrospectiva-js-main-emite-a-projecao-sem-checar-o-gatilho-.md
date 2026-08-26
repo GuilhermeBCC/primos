@@ -3,9 +3,10 @@ id: Z-005
 tipo_documento: operacao.fila
 estado_documental: ativo
 autoria: Guilherme Farias Lima
-estado: aberta
+estado: resolvida
 alvo: research/ferramentas/retrospectiva.js
 origem: OP-188
+ator_fechamento: zelador
 criado_em: 2026-08-26
 atualizado_em: 2026-08-26
 ---

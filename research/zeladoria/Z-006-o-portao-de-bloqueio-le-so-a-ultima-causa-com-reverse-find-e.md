@@ -3,9 +3,10 @@ id: Z-006
 tipo_documento: operacao.fila
 estado_documental: ativo
 autoria: Guilherme Farias Lima
-estado: aberta
+estado: resolvida
 alvo: research/ferramentas/tarefas.js
 origem: OP-422
+ator_fechamento: zelador
 criado_em: 2026-08-26
 atualizado_em: 2026-08-26
 ---

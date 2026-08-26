@@ -4,3 +4,5 @@
 {"numero":4,"id":"Z-004","evento":"reserva","em":"2026-08-26T16:36:13.462Z"}
 {"numero":5,"id":"Z-005","evento":"reserva","em":"2026-08-26T16:36:13.492Z"}
 {"numero":6,"id":"Z-006","evento":"reserva","em":"2026-08-26T16:36:13.515Z"}
+{"numero":null,"id":"Z-006","evento":"resolvida","de":"aberta","ator":"zelador","motivo":"o portao passa a varrer todas as causas de bloqueio ainda abertas em vez de so a ultima; com duas ou mais, --superar-bloqueio precisa nomear cada uma, e o evento grava todas. Dois testes novos em operacao.test.js, 109/109","op":null,"em":"2026-08-26T16:44:49.545Z"}
+{"numero":null,"id":"Z-005","evento":"resolvida","de":"aberta","ator":"zelador","motivo":"main() passa a consultar o gatilho da secao 1 antes de escrever: os dois itens mecanicos (10 terminais, 3 devolucoes) sao medidos, os dois que dependem de julgamento entram por --gatilho, e --forcar fica gravado na projecao. Nome do arquivo deixou de colidir por dia. A projecao passa a declarar QUAL item disparou e com que numero, que e o criterio de morte da OP-189","op":null,"em":"2026-08-26T16:50:39.477Z"}

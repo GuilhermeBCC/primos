@@ -3371,3 +3371,131 @@ test("OP-412: evidencia movida barra a triagem, e recertificar destrava", () => 
     fs.rmSync(raiz, { recursive: true, force: true });
   }
 });
+
+// Z-006 (migrado de OP-422). O portao lia so o ultimo bloqueio com `.reverse().find`, entao uma
+// tarefa bloqueada por DUAS oportunidades diferentes passava depois de superar so a mais
+// recente — a anterior continuava aberta e nunca aparecia em lugar nenhum.
+test("Z-006: bloqueio anterior ainda aberto nao passa escondido atras do mais recente", async (t) => {
+  const raiz = temporaryRoot(t), root = path.join(raiz, "research", "tarefas");
+  const oportunidades = path.join(raiz, "research", "oportunidades");
+  fs.mkdirSync(oportunidades, { recursive: true });
+  for (const id of ["OP-901", "OP-902"]) {
+    fs.writeFileSync(path.join(oportunidades, `${id}-causa.md`),
+      `---\nid: ${id}\ntipo_documento: investigacao.oportunidade\nestado: aberta\n---\n`);
+  }
+  await createTask(root, { id: "T-906", title: "Dois bloqueios", role: "agente-cientifico", objective: "teste", instructions: "teste", morte: "falha se a causa anterior for ignorada" });
+  await transitionTask(root, "T-906", "contexto_pendente");
+  await transitionTask(root, "T-906", "montando_contexto", { ator: "montador-906" });
+  await transitionTask(root, "T-906", "bloqueada", { ator: "montador-906", reason: "primeira causa", oportunidade: "OP-901" });
+  await transitionTask(root, "T-906", "contexto_pendente", { superarBloqueio: "OP-901", ator: "diretor-906", reason: "reescopo contorna a primeira causa sem encerra-la" });
+  await transitionTask(root, "T-906", "montando_contexto", { ator: "montador-906" });
+  await transitionTask(root, "T-906", "bloqueada", { ator: "montador-906", reason: "segunda causa", oportunidade: "OP-902" });
+
+  // as duas continuam abertas: a mensagem tem de nomear as duas, e nao so a ultima
+  await assert.rejects(
+    () => transitionTask(root, "T-906", "contexto_pendente", { ator: "diretor-906", reason: "reescopo" }),
+    (e) => e.code === "BLOQUEIO_AINDA_ABERTO" && /OP-901/.test(e.message) && /OP-902/.test(e.message),
+  );
+  // com duas causas abertas, superar em bloco esconderia a que ninguem viu
+  await assert.rejects(
+    () => transitionTask(root, "T-906", "contexto_pendente", { superarBloqueio: true, ator: "diretor-906", reason: "reescopo por cima das duas causas abertas" }),
+    (e) => e.code === "SUPERACAO_INCOMPLETA",
+  );
+  // nomear so uma tambem nao passa, e o erro diz qual falta
+  await assert.rejects(
+    () => transitionTask(root, "T-906", "contexto_pendente", { superarBloqueio: "OP-902", ator: "diretor-906", reason: "reescopo nomeando apenas a causa recente" }),
+    (e) => e.code === "SUPERACAO_INCOMPLETA" && /OP-901/.test(e.message),
+  );
+  const superada = await transitionTask(root, "T-906", "contexto_pendente", {
+    superarBloqueio: "OP-901,OP-902", ator: "diretor-906", reason: "reescopo contorna as duas causas abertas, ambas nomeadas",
+  });
+  assert.equal(superada.state.status, "contexto_pendente");
+  assert.equal(superada.event.payload.superou_bloqueio, "OP-901,OP-902");
+});
+
+// Z-006: causa ja encerrada nao prende mais ninguem, e uma causa aberta sozinha continua
+// aceitando `true` — nomear nao acrescentaria informacao nenhuma nesse caso.
+test("Z-006: uma causa aberta sozinha ainda passa por --superar-bloqueio true", async (t) => {
+  const raiz = temporaryRoot(t), root = path.join(raiz, "research", "tarefas");
+  const oportunidades = path.join(raiz, "research", "oportunidades");
+  fs.mkdirSync(oportunidades, { recursive: true });
+  fs.writeFileSync(path.join(oportunidades, "OP-903-causa.md"), "---\nid: OP-903\ntipo_documento: investigacao.oportunidade\nestado: encerrada\n---\n");
+  fs.writeFileSync(path.join(oportunidades, "OP-904-causa.md"), "---\nid: OP-904\ntipo_documento: investigacao.oportunidade\nestado: aberta\n---\n");
+  await createTask(root, { id: "T-907", title: "Uma encerrada, uma aberta", role: "agente-cientifico", objective: "teste", instructions: "teste", morte: "falha se a encerrada prender" });
+  await transitionTask(root, "T-907", "contexto_pendente");
+  await transitionTask(root, "T-907", "montando_contexto", { ator: "montador-907" });
+  await transitionTask(root, "T-907", "bloqueada", { ator: "montador-907", reason: "causa ja resolvida", oportunidade: "OP-903" });
+  await transitionTask(root, "T-907", "contexto_pendente", { ator: "diretor-907", reason: "a causa foi encerrada" });
+  await transitionTask(root, "T-907", "montando_contexto", { ator: "montador-907" });
+  await transitionTask(root, "T-907", "bloqueada", { ator: "montador-907", reason: "causa viva", oportunidade: "OP-904" });
+  const superada = await transitionTask(root, "T-907", "contexto_pendente", {
+    superarBloqueio: true, ator: "diretor-907", reason: "uma unica causa aberta, superada deliberadamente",
+  });
+  assert.equal(superada.event.payload.superou_bloqueio, "OP-904");
+});
+
+// Z-005 (migrado de OP-188). `main()` escrevia a projecao incondicionalmente: o gatilho da secao
+// 1 de `melhoria-continua.md` nunca era consultado, e a projecao nunca dizia qual item disparou.
+test("Z-005: o gatilho da retrospectiva e medido, e os itens manuais nao se inferem sozinhos", (t) => {
+  const { ITENS_GATILHO, gatilho } = require("../ferramentas/retrospectiva.js");
+
+  // os quatro itens da secao 1, e so dois sao mecanicos
+  assert.deepEqual(Object.keys(ITENS_GATILHO).sort(),
+    ["bloqueante_reincidente", "defeito_de_fluxo", "devolucoes", "terminais"]);
+  assert.equal(ITENS_GATILHO.terminais.limiar, 10);
+  assert.equal(ITENS_GATILHO.devolucoes.limiar, 3);
+  assert.equal(ITENS_GATILHO.bloqueante_reincidente.manual, true);
+  assert.equal(ITENS_GATILHO.defeito_de_fluxo.manual, true);
+
+  const raiz = temporaryRoot(t), root = path.join(raiz, "research", "tarefas");
+  fs.mkdirSync(root, { recursive: true });
+  const medida = (n) => ({ data: "2026-08-26", pulso: { periodo: { inicio: "2026-08-20", fim: "2026-08-26" }, terminais_por_classe: n ? [{ classe: "pesquisa", n }] : [] } });
+
+  // fila parada: nenhum item cruza, e a ferramenta nao inventa gatilho
+  const parado = gatilho(medida(0), { root });
+  assert.equal(parado.disparou, false);
+  assert.deepEqual(parado.cruzados, []);
+  assert.equal(parado.medido.terminais, 0);
+
+  // dez terminais cruzam o item mecanico, e o numero fica registrado
+  const cheio = gatilho(medida(10), { root });
+  assert.equal(cheio.disparou, true);
+  assert.equal(cheio.cruzados[0].chave, "terminais");
+  assert.equal(cheio.cruzados[0].numero, 10);
+  assert.equal(cheio.cruzados[0].declarado, false);
+
+  // nove nao cruzam: o limiar e >= 10, e nove ficaria a um passo de emitir sozinho
+  assert.equal(gatilho(medida(9), { root }).disparou, false);
+
+  // item manual so entra quando alguem o declara, e fica marcado como declarado
+  const declarado = gatilho(medida(0), { root, gatilho: "defeito_de_fluxo" });
+  assert.equal(declarado.disparou, true);
+  assert.equal(declarado.cruzados[0].chave, "defeito_de_fluxo");
+  assert.equal(declarado.cruzados[0].declarado, true);
+
+  // chave inventada nao vira gatilho
+  assert.equal(gatilho(medida(0), { root, gatilho: "porque-sim" }).disparou, false);
+});
+
+test("Z-005: a projecao declara qual item do gatilho a produziu", () => {
+  const { medir, renderizar } = require("../ferramentas/retrospectiva.js");
+  // a forma de `m` vem de `medir()` de proposito: montar o objeto a mao amarraria o teste a
+  // trinta campos que nao sao o que ele mede. O que se afirma aqui e so a secao `## Gatilho`.
+  const m = medir();
+  const g = {
+    desde: "2026-08-20", medido: { terminais: 12, devolucoes: 1 }, disparou: true,
+    cruzados: [{ chave: "terminais", numero: 12, limiar: 10, texto: "tarefas terminais desde a ultima retrospectiva", declarado: false }],
+  };
+  const texto = renderizar(m, [], g);
+  assert.ok(texto.includes("## Gatilho"));
+  assert.ok(texto.includes("**terminais** = 12 (limiar 10)"));
+  assert.ok(texto.includes("<!-- gatilho terminais=12 -->"));
+
+  // emitida por --forcar tem de dizer que nao houve gatilho, e nao ficar calada
+  const forcada = renderizar(m, [], { desde: "2026-08-20", medido: { terminais: 1, devolucoes: 0 }, disparou: false, cruzados: [] });
+  assert.ok(forcada.includes("**nenhum** — emitida com `--forcar`"));
+  assert.ok(forcada.includes("forcada=1"));
+
+  // sem `g`, a secao nao aparece: projecao antiga continua renderizavel
+  assert.equal(renderizar(m, []).includes("## Gatilho"), false);
+});

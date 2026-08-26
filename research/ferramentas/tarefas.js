@@ -230,6 +230,38 @@ function devolucaoPendente(eventos) {
   return null;
 }
 
+function estadoDaOportunidade(root, id) {
+  const base = path.join(path.resolve(root), "..", "oportunidades");
+  if (!fs.existsSync(base)) return { id, estado: null };
+  const nome = fs.readdirSync(base).find((arquivo) => arquivo.startsWith(id + "-")
+    && arquivo.endsWith(".md") && !arquivo.endsWith(".log.md"));
+  if (!nome) return { id, estado: null };
+  const metadata = parseMarkdownFile(path.join(base, nome)).metadata || {};
+  return { id, estado: metadata.estado || null, arquivo: path.join(base, nome) };
+}
+
+// TODAS as causas de bloqueio ainda abertas, e nao so a ultima. `oportunidadeDoUltimoBloqueio`
+// usa `.reverse().find`, entao uma tarefa bloqueada duas vezes por oportunidades diferentes
+// passava pelo portao depois de superar so a mais recente — a anterior seguia aberta e
+// invisivel. Foi o caso que `OP-418` mediu e que `Z-006` trouxe para a zeladoria.
+//
+// A ordem e a das primeiras aparicoes, para a mensagem de erro nomear as causas na ordem em
+// que a tarefa esbarrou nelas.
+function bloqueiosAbertos(root, eventos) {
+  const vistos = new Set();
+  const abertas = [];
+  for (const evento of eventos) {
+    if (evento.type !== "tarefa.transicao") continue;
+    if (evento.payload.estado_destino !== "bloqueada") continue;
+    const id = String(evento.payload.oportunidade || "");
+    if (!/^OP-[0-9]{3,}$/.test(id) || vistos.has(id)) continue;
+    vistos.add(id);
+    const causa = estadoDaOportunidade(root, id);
+    if (causa.estado === "aberta") abertas.push(Object.assign({}, causa, { bloqueio: evento }));
+  }
+  return abertas;
+}
+
 function oportunidadeDoUltimoBloqueio(root, eventos) {
   const bloqueio = [...eventos].reverse().find((evento) => evento.type === "tarefa.transicao"
     && evento.payload.estado_destino === "bloqueada"
@@ -805,16 +837,30 @@ async function transitionTask(root, id, status, options = {}) {
     // reescopo que deliberadamente contorna uma OP cara, mas precisa ficar explicita no
     // evento com ator e motivo -- nao e uma saida silenciosa.
     if (previous === "bloqueada" && status === "contexto_pendente") {
-      const causa = oportunidadeDoUltimoBloqueio(root, current.events);
-      if (causa?.estado === "aberta") {
-        const superar = options.superarBloqueio === true || options.superarBloqueio === "true";
-        if (!superar) {
-          throw taskError("BLOQUEIO_AINDA_ABERTO", `${id} foi bloqueada por ${causa.id}, que continua aberta. Resolva ou retire a oportunidade antes de reescopar; para sair deliberadamente por cima, use --superar-bloqueio true com --ator e --reason, deixando a excecao no evento.`);
+      const abertas = bloqueiosAbertos(root, current.events);
+      if (abertas.length) {
+        const nomes = abertas.map((c) => c.id);
+        const bruto = String(options.superarBloqueio === true ? "true" : (options.superarBloqueio || "")).trim();
+        const nomeados = bruto.split(/[,s]+/).filter((v) => /^OP-[0-9]{3,}$/.test(v));
+        if (bruto !== "true" && !nomeados.length) {
+          throw taskError("BLOQUEIO_AINDA_ABERTO", id + " foi bloqueada por " + nomes.join(", ") + ", que continua(m) aberta(s). Resolva ou retire a(s) oportunidade(s) antes de reescopar; para sair deliberadamente por cima, use --superar-bloqueio com --ator e --reason, deixando a excecao no evento.");
+        }
+        // Com UMA causa aberta, `true` basta: nomear nao acrescenta informacao. Com duas ou
+        // mais, nomear e obrigatorio — e exatamente onde o defeito mordia, porque quem
+        // escrevia `true` estava superando tambem a causa que nem sabia existir.
+        if (!nomeados.length && nomes.length > 1) {
+          throw taskError("SUPERACAO_INCOMPLETA", id + " tem " + nomes.length + " causas de bloqueio abertas (" + nomes.join(", ") + "). Com mais de uma, --superar-bloqueio precisa nomear cada uma: superar em bloco esconderia justamente a causa que voce nao viu.");
+        }
+        if (nomeados.length) {
+          const faltando = nomes.filter((n) => !nomeados.includes(n));
+          if (faltando.length) {
+            throw taskError("SUPERACAO_INCOMPLETA", "--superar-bloqueio nao cobre " + faltando.join(", ") + ", que continua(m) aberta(s) contra " + id + ". Nomeie todas as causas abertas ou resolva as que faltam.");
+          }
         }
         if (!String(options.ator || "").trim() || !String(options.reason || "").trim()) {
-          throw taskError("SUPERACAO_SEM_RASTRO", `Superar o bloqueio aberto ${causa.id} exige --ator e --reason: a excecao precisa dizer quem decidiu e por que a causa aberta nao impede o reescopo.`);
+          throw taskError("SUPERACAO_SEM_RASTRO", "Superar o(s) bloqueio(s) aberto(s) " + nomes.join(", ") + " exige --ator e --reason: a excecao precisa dizer quem decidiu e por que a(s) causa(s) aberta(s) nao impede(m) o reescopo.");
         }
-        bloqueioSuperado = causa.id;
+        bloqueioSuperado = nomes.join(",");
       }
     }
     if (status === "contexto_pronto") validateBundleReady(directory, id);
@@ -983,5 +1029,5 @@ async function main(argv = process.argv.slice(2)) {
   process.stdout.write(`${JSON.stringify(result, null, 2)}\n`);
 }
 
-module.exports = { CLAIM_TTL_MS, CLASSES, ESTADOS_VIVOS, EXECUCAO_CLAIM_TTL_MS, PRIORIDADE_MAX, PRIORIDADE_MIN, PRIORIDADE_PADRAO, atorDe, atoresDe, createTask, leaseAtiva, listTasks, eventHash, oportunidadeDoUltimoBloqueio, parseFlags, readEvents, readTask, recoverTask, reduceEvents, resolveWithin, taskContractDigest, transitionTask, verifyEvents };
+module.exports = { CLAIM_TTL_MS, CLASSES, ESTADOS_VIVOS, EXECUCAO_CLAIM_TTL_MS, PRIORIDADE_MAX, PRIORIDADE_MIN, PRIORIDADE_PADRAO, atorDe, atoresDe, createTask, leaseAtiva, listTasks, bloqueiosAbertos, eventHash, oportunidadeDoUltimoBloqueio, parseFlags, readEvents, readTask, recoverTask, reduceEvents, resolveWithin, taskContractDigest, transitionTask, verifyEvents };
 if (require.main === module) main().catch((error) => { process.stderr.write(`[${error.code || "ERROR"}] ${error.message}\n`); process.exitCode = 1; });

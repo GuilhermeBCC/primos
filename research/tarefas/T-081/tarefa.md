@@ -4,13 +4,13 @@ tipo_documento: operacao.tarefa
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tarefa_id: T-081
-estado_operacional: reivindicada
+estado_operacional: resultado_entregue
 papel: agente-cientifico
 classe: pesquisa
 prioridade: 3
 criterio_de_morte: a tarefa falha se a imagem renderizada das folhas 1-2 nao permitir ler o argumento do binomial em (2) com confianca declarada, caso em que o negativo tem de vir com o comando de renderizacao, o DPI usado e o recorte exibido — negativo sem rastro e OP-082
 criado_em: 2026-08-20T15:27:01.654Z
-atualizado_em: 2026-08-26T02:57:45.950Z
+atualizado_em: 2026-08-26T03:06:56.966Z
 ---
 
 # T-081 — decidir pela imagem do scan, e nao pelo OCR, qual e a faixa de n do enunciado (2) do Satz de Erdos 1973

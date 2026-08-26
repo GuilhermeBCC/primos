@@ -1,0 +1,72 @@
+# Formulas quarticas das orbitas de tamanho 24 em `M4`
+
+## Autor
+
+Guilherme Farias Lima
+
+## Status
+
+Resultado experimental/formal local.
+
+## Nivel de Rigor
+
+R2 computacional local.
+
+## Resumo
+
+Esta nota fecha as 17 orbitas quarticas de tamanho `24` da classificacao S1-255.
+Elas cobrem 408 dos 1001 termos de grau 4 em `M4 = 24*2^14*c_4(Gamma_e)`.
+
+## Hipotese
+
+Se as orbitas de tamanho `24` ainda sao majoritariamente termos de borda, entao
+seus representantes devem repetir formulas polinomiais simples. A excecao
+esperada e uma familia cubica de borda, ainda sem `X_k` ou `W_3`.
+
+## Predicao
+
+As 17 orbitas se separam em quatro familias:
+
+```txt
+7 orbitas: (p-5)(p-7)
+6 orbitas: 2(p-4)(p-5)
+3 orbitas: -6(p-5)
+1 orbita : -(p-3)(p-4)(p-5)
+```
+
+O subtotal das 17 orbitas, incluindo multiplicidade `24`, e:
+
+```txt
+S4_24 = -24(p-5)(p^2 - 26p + 127).
+```
+
+## Validacao Computacional
+
+- Arquivo: `validacoes/auditoria_formulas_quarticas_tamanho24_c4_gamma.py`
+- Comando: `python validacoes/auditoria_formulas_quarticas_tamanho24_c4_gamma.py`
+- Resultado: `resultados/auditoria_formulas_quarticas_tamanho24_c4_gamma.txt`
+- Status: `PASSOU`.
+- Cobertura: 17 orbitas, 408 membros; constancia orbital em `p=5,13,17`;
+  formulas dos representantes e subtotal em `p=5,13,17,29,37,41,53`.
+
+## Red Team
+
+- Contraexemplo simples: qualquer representante que falhe a formula em
+  `p=5,13,17,29,37,41,53`.
+- Risco de artefato: as formulas foram inferidas por valores de representantes;
+  a auditoria tambem testa constancia orbital em `p=5,13,17`.
+- Explicacao alternativa: a orbita cubica isolada pode ser apenas borda com mais
+  diagonais, nao evidencia modular.
+- Conclusao: manter como fechamento parcial de grau 4; nao usar para `W_3`.
+
+## Limitacoes
+
+Esta nota fecha apenas as orbitas de tamanho `24`. Somadas as orbitas de tamanho
+`48`, ficam fechados `888` dos `1001` termos quarticos. Ainda restam 13 orbitas
+de tamanhos menores.
+
+## Proximos Testes
+
+1. Consolidar o subtotal `S4_48 + S4_24`.
+2. Derivar as orbitas de tamanho `12`.
+3. Auditar separadamente as orbitas pequenas `8`, `6`, `3` e `2`.

@@ -5,13 +5,13 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: nao-classificada
-estado: aberta
+estado: encerrada
 origem: T-046, revisao critica de merito da entrega reescopada (agente-3, 2026-08-20)
 papel_alvo: diretor
 criado_em: 2026-08-20
 medido_em:
   - research/revisoes/RC-T-046-res-t-046-classifica-passou-contra-um-criterio-cuja-premissa.md@dc393eb542b4
-atualizado_em: 2026-08-20
+atualizado_em: 2026-08-26
 ---
 
 # OP-245 — revisao-critica.js criar nao tem modo de conferencia e sua guarda de colisao usa o slug do titulo e nao o --alvo: um segundo parecer do MESMO alvo e gravado na hora e cunha um 'id:' duplicado
@@ -91,4 +91,15 @@ parecer: se ele criar qualquer arquivo, tambem falhou.
 
 ## Decisão
 
-<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+**Encerrada em 2026-08-26 junto da causa-raiz de `OP-380`.** A decisão que este documento
+deixava fora de escopo foi tomada: mais de uma rodada de parecer por alvo é válida, com IDs
+`RC-<alvo>`, `RC-<alvo>-r2`, `-r3` etc.; portanto o critério antigo “a segunda não grava”
+foi substituído pelo contrato mais preciso “a segunda grava sem colidir”. A regressão cria
+duas rodadas e confere IDs e históricos distintos.
+
+O átomo restante desta OP também foi fechado: `revisao-critica.js conferir` executa as
+mesmas validações e imprime o próximo ID/destino com o marcador `SEM ESCREVER`, sem criar o
+parecer nem o histórico. O comando
+`node --test --test-name-pattern "OP-108, OP-245" research/testes/operacao.test.js`
+passou **1/1**, incluindo a chamada real ao CLI e a conferência de ausência dos dois
+arquivos.

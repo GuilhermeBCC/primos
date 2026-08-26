@@ -1,0 +1,67 @@
+# Auditoria Independente - Passagem Split/Irredutivel da Selberg Quadratica
+
+## Autor
+
+Guilherme Farias Lima
+
+## Alvo
+
+O elo R2-beta de `teorias/prova_beta_split_selberg_j_v1.md`:
+
+```txt
+J_ordered = 2 Se_split = 2 Re(Se_full),
+```
+
+incluindo a correspondencia 2:1 entre pares ordenados de raizes distintas e
+quadraticos split, e a imaginaridade pura da contribuicao irredutivel.
+
+## Protocolo de independencia
+
+O auditor `validacoes/auditoria_split_irred_selberg_j.py`:
+
+1. nao importa nenhum modulo ou rotina anterior do lab;
+2. classifica cada quadratico monico como split/raiz dupla/irredutivel por
+   **busca bruta de raizes** em `F_p`, sem usar `chi(D)`;
+3. deriva `mu(c)` da fatoracao explicita, nao da formula `mu = chi(D)`;
+4. usa aritmetica gaussiana exata (tuplas de inteiros), sem tolerancia
+   numerica.
+
+## Checks executados por primo
+
+| Check | Conteudo | Tipo |
+| --- | --- | --- |
+| A | Consistencia da classificacao por raizes vs `chi(D)`; contagens `p(p-1)/2`, `p`, `p(p-1)/2` | por polinomio |
+| B | Cobertura exatamente 2:1 do locus split; nenhum nao-split atingido; igualdade termo ordenado vs termo polinomial; simetria do par trocado; diagonal nula | por par ordenado e por fibra |
+| C | Cada termo irredutivel puramente imaginario, nao nulo, com `c(0),c(1) != 0` | por polinomio |
+| D | Termos com `D=0` contribuem exatamente zero | por polinomio |
+| E | `Se_split` real; `J_ordered = 2 Se_split`; `Se_irred` imaginaria pura; `Re(Se_full) = Se_split` | global |
+| F | `Se_full = conj(Jrho^2)` (consistencia com a cadeia R3); troca `rho -> rho^-1` conjuga `Se_full` e fixa `Se_split` | global |
+| G | `J_ordered = 2u` com `p=a^2+b^2`, `a` impar, `u=a^2-b^2`; paridade `Re(Jrho)` impar, `Im(Jrho)` par, `Re(Jrho) == -1 mod 4` | global |
+
+## Resultado
+
+`PASSOU` em 21/21 primos:
+
+```txt
+p = 5, 13, 17, 29, 37, 41, 53, 61, 73, 89, 97, 101, 109, 113,
+    137, 149, 157, 173, 181, 193, 197
+```
+
+Zero falhas em todos os checks, em todos os primos. Saida completa em
+`resultados/auditoria_split_irred_selberg_j.txt`.
+
+## Decisao
+
+O elo split/irredutivel e promovido a **R3** (prova formal em
+`teorias/prova_split_irred_selberg_j_v1.md` + auditoria independente ponto a
+ponto em multiplas escalas).
+
+## Observacoes do red team
+
+- O check F confirma que `Se_split` nao depende da escolha entre os dois
+  caracteres quarticos, eliminando ambiguidade de convencao.
+- O check G validou tambem a normalizacao `Re(Jrho) == -1 mod 4` em todos os
+  21 primos; esse fato e classico, mas a citacao primaria conferida segue
+  pendente (limitacao herdada de S1-44).
+- Fora de `p == 1 mod 4` o enunciado nao se aplica: `4 | p-1` e condicao de
+  existencia de `rho`, nao uma hipotese removivel.

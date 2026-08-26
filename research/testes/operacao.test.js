@@ -209,15 +209,29 @@ test("planejador monta automaticamente nucleo, papel, normas e fonte pedida", as
   const planned = planContext({ taskDir, projectRoot: PROJECT_ROOT, entities: ["SRC-BRAIN-ROADMAP"], outbox: ["resultado.md"] });
   assert(planned.files >= 10);
   const manifest = fs.readFileSync(planned.output, "utf8");
-  // O caminho vem do ledger vivo, nao de literal: `propriedade.md` declara a origem legada
-  // de cada entidade, e ela virou `legacy/` no commit 425706c. Um literal aqui afirma onde o
-  // legado morava, e o que o teste quer afirmar e que o manifesto cita a origem DECLARADA.
-  const raiz = raizLegada(PROJECT_ROOT);
-  // OP-363: o fallback de raizLegada e util para consumidores que vao ler e falhar no
-  // caminho esperado. Este teste so comparava texto e aceitaria o fallback sem raiz alguma.
-  assert.equal(fs.existsSync(path.join(PROJECT_ROOT, raiz)), true, `raiz legada resolvida nao existe: ${raiz}`);
-  assert.match(manifest, new RegExp(`SRC-BRAIN-REGISTRY \\| ${raiz}/brain/REGISTRY\\.md`));
-  assert.match(manifest, new RegExp(`SRC-BRAIN-ROADMAP \\| ${raiz}/brain/ROADMAP\\.md`));
+  // O caminho vem do ledger vivo, nao de literal: `propriedade.md` declara a origem de cada
+  // entidade, e o que este teste quer afirmar e que o manifesto cita a origem DECLARADA.
+  //
+  // Ate 2026-08-25 isso era resolvido por `raizLegada`, que devolve a raiz do legado. Isso
+  // funcionava enquanto as origens moravam dentro dela, e amarrava o teste a esse fato. Com a
+  // liberacao de `OP-414` as 547 origens foram copiadas byte a byte para `fontes-legadas/`,
+  // fora do legado, e o ledger passou a apontar para la — entao o teste voltou a ler o ledger,
+  // que e o que o comentario acima sempre disse que ele queria.
+  //
+  // OP-363 continua coberto pela checagem de existencia logo abaixo: comparar texto sem
+  // conferir o disco aceitaria um caminho que nao existe.
+  const ledger = fs.readFileSync(path.join(PROJECT_ROOT, "research/migracao/propriedade.md"), "utf8").split("\n");
+  const origemDeclarada = (entidade) => {
+    const linha = ledger.find((l) => l.startsWith(`| ${entidade} |`));
+    assert(linha, `entidade ausente do ledger: ${entidade}`);
+    return linha.split("|")[5].trim();
+  };
+  const escapar = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  for (const entidade of ["SRC-BRAIN-REGISTRY", "SRC-BRAIN-ROADMAP"]) {
+    const origem = origemDeclarada(entidade);
+    assert.equal(fs.existsSync(path.join(PROJECT_ROOT, origem)), true, `origem declarada nao existe: ${origem}`);
+    assert.match(manifest, new RegExp(`${entidade} \\| ${escapar(origem)}`));
+  }
   assert.match(manifest, /research\.papel\.agente-cientifico\.v1/);
   const bundle = mountContext({ taskDir, projectRoot: PROJECT_ROOT, manifestPath: planned.output });
   assert(bundle.sources.some((source) => source.origin === "obsidian"));
@@ -2430,12 +2444,32 @@ test("devolucao por defeito formal so e desfeita por conserto: outbox intocada b
   }
 });
 
-test("OP-108 e OP-357: criar parecer exige ator real e preserva identidade valida", (t) => {
+test("OP-108, OP-245, OP-357 e OP-380: parecer tem ator, conferencia sem escrita e IDs por rodada", (t) => {
   const raizTemporaria = temporaryRoot(t);
   const ferramentas = path.join(raizTemporaria, "research", "ferramentas");
   fs.cpSync(path.join(PROJECT_ROOT, "research", "ferramentas"), ferramentas, { recursive: true });
   const revisaoCli = path.join(ferramentas, "revisao-critica.js");
-  const { criar, pareceresEm } = require(revisaoCli);
+  const { conferirCriacao, criar, pareceresEm } = require(revisaoCli);
+
+  const conferencia = conferirCriacao({
+    alvo: "T-997",
+    severidade: "menor",
+    titulo: "parecer conferido sem escrita",
+    ator: "critico-conferencia-245",
+  });
+  assert.equal(conferencia.id, "RC-T-997");
+  assert.equal(fs.existsSync(path.join(raizTemporaria, conferencia.arquivo)), false, "conferir nao publica o parecer");
+  assert.equal(fs.existsSync(path.join(raizTemporaria, conferencia.arquivo.replace(/\.md$/, ".log.md"))), false, "conferir nao publica historico");
+  const conferenciaCli = spawnSync(process.execPath, [
+    revisaoCli, "conferir",
+    "--alvo", "T-997",
+    "--severidade", "menor",
+    "--titulo", "parecer conferido sem escrita",
+    "--ator", "critico-conferencia-245",
+  ], { encoding: "utf8" });
+  assert.equal(conferenciaCli.status, 0, conferenciaCli.stderr);
+  assert.match(conferenciaCli.stdout, /SEM ESCREVER: RC-T-997/);
+  assert.equal(fs.existsSync(path.join(raizTemporaria, conferencia.arquivo)), false, "CLI conferir tambem e somente leitura");
 
   assert.throws(
     () => criar({ alvo: "T-998", severidade: "menor", titulo: "parecer isolado sem identidade" }),

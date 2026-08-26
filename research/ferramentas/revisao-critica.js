@@ -141,7 +141,7 @@ function encerrar(options, estadoNovo) {
   return { id: meta.id, alvo_entidade: meta.alvo_entidade, estado: estadoNovo, arquivo, data };
 }
 
-function criar(options) {
+function conferirCriacao(options) {
   const alvo = String(options.alvo || "").trim();
   if (!alvo) throw new Error("--alvo obrigatorio: a entidade avaliada, ex. C-043");
   const ator = String(options.ator || "").trim();
@@ -168,6 +168,20 @@ function criar(options) {
   }
   const destino = path.join(DIRETORIO, `${id}-${slug(titulo)}.md`);
   if (fs.existsSync(destino)) throw new Error(`parecer ja existe: ${path.relative(PROJECT_ROOT, destino)}`);
+  return {
+    alvo,
+    ator,
+    titulo,
+    data,
+    id,
+    destino,
+    arquivo: path.relative(PROJECT_ROOT, destino).split(path.sep).join("/"),
+  };
+}
+
+function criar(options) {
+  const plano = conferirCriacao(options);
+  const { alvo, ator, titulo, data, id, destino } = plano;
   fs.mkdirSync(DIRETORIO, { recursive: true });
 
   const corpo = [
@@ -221,7 +235,7 @@ function criar(options) {
     fs.rmSync(destino, { force: true });
     throw error;
   }
-  return { id, arquivo: path.relative(PROJECT_ROOT, destino).split(path.sep).join("/"), data };
+  return { id, arquivo: plano.arquivo, data };
 }
 
 function main(argv) {
@@ -235,6 +249,11 @@ function main(argv) {
     const r = criar(opts);
     console.log(`${r.id} -> ${r.arquivo}`);
     console.log(`historico criado no mesmo ato: ${r.arquivo.replace(/\.md$/, ".log.md")}`);
+    return 0;
+  }
+  if (comando === "conferir") {
+    const r = conferirCriacao(opts);
+    console.log(`SEM ESCREVER: ${r.id} -> ${r.arquivo}`);
     return 0;
   }
   if (comando === "resolver" || comando === "retirar") {
@@ -252,8 +271,9 @@ function main(argv) {
     console.log(`${abertos.size} entidade(s) bloqueada(s) para 'migrada'`);
     return 0;
   }
-  console.log("uso: revisao-critica.js <criar|resolver|retirar|bloqueios> [opcoes]");
+  console.log("uso: revisao-critica.js <criar|conferir|resolver|retirar|bloqueios> [opcoes]");
   console.log("  criar    --alvo C-043 --severidade bloqueante|maior|menor --titulo T --ator <voce> [--origem O]");
+  console.log("  conferir usa as mesmas opcoes de criar e imprime id/destino sem escrever");
   console.log("  resolver --arquivo <caminho do parecer> --ator <voce> --motivo \"<o que mudou no mundo>\"");
   console.log("  retirar  --arquivo <caminho do parecer> --ator <voce> --motivo \"<por que o achado nao procede>\"");
   console.log("  bloqueios");
@@ -265,4 +285,4 @@ if (require.main === module) {
   catch (error) { console.error(`[REVISAO] ${error.message}`); process.exitCode = 1; }
 }
 
-module.exports = { ESTADOS, SECOES_PARECER, SEVERIDADES, alvoCobre, bloqueios, criar, encerrar, pareceresDe, pareceresEm };
+module.exports = { ESTADOS, SECOES_PARECER, SEVERIDADES, alvoCobre, bloqueios, conferirCriacao, criar, encerrar, pareceresDe, pareceresEm };

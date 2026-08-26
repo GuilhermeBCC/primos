@@ -179,6 +179,10 @@ que é **exatamente** o sha256 que a montagem pinou na tabela de Exclusões para
 `divergencias.csv` de `T-091`. As 6.590 linhas por primo, e não só os agregados, são as
 mesmas. A base de comparação está verificada e não assumida.
 
+Os dois valores comparados aqui são `CRLF` — o meu arquivo recém-produzido na árvore de
+trabalho contra o pino de `T-091`, que também foi tomado em `CRLF`. A comparação é legítima
+por isso, e §11 explica por que ela **não** se reproduz a partir de um checkout.
+
 ### 5.2 O gate `ORA_MAX` não altera nada quando ausente
 
 `./divap.exe 300000 100000` contra `./divap_escala.exe 300000 100000`
@@ -467,20 +471,40 @@ primo para uma tarefa que compara agregados. O sha256 fica pinado aqui, o passo 
 regenera em `213,9 s`, e todos os agregados desta entrega estão em `tabelas/saida_10e7.txt`.
 Se a revisão precisar dela primo a primo, isso é lacuna desta decisão e eu a assumo.
 
-Todos os artefatos da outbox, com sha256:
+Todos os artefatos da outbox, com sha256. **Duas colunas, e a distinção não é cosmética.**
+Os binários C++ escrevem `.txt` com `CRLF` no Windows; `.gitattributes` deste repositório
+declara `* text=auto eol=lf` e diz, no próprio comentário, que «LF é o que o git de fato
+guarda, então LF é o máximo de reprodutibilidade alcançável». **A coluna que vale para
+conferência é a `LF`** — é o que qualquer checkout entrega, em qualquer plataforma. A coluna
+`CRLF` é o byte que o programa produziu aqui, e existe só para quem reexecutar na mesma
+plataforma e quiser conferir contra a própria saída antes de commitar.
 
-| arquivo | sha256 |
-|---|---|
-| `codigo/divergencia_ap_escala.cpp` | `c1301f7d53310f3bbac215da6368ce8c2a4f970d71b85308462a8578a1129996` |
-| `codigo/fracao_por_escala.js` | `c74b8dc3a5443659d61cae08c8c468ce3e4b16d07402de233b79127e80cb2d08` |
-| `codigo/patch_divergencia_ap.js` | `146ea243d2957187b873bf5b1c17cf3e82b53301740c7e9338e806f0debbc4e3` |
-| `tabelas/fracao_por_escala_10e7.txt` | `080725dad0b9439ac454081bfa66f2484b68c6bed4e8e2acf4a67fa1f142c124` |
-| `tabelas/saida_10e6_controle_congelado.txt` | `4a7f14059433ab132078145ab2de0a2b3490b73fc04cb48d15f82edb8ebcc134` |
-| `tabelas/saida_10e6_sem_oraculo.txt` | `15eb92c9a1d8c27324fe7fe21cd1020bd4a6626c6adcb37eefaf18ec64c7acf8` |
-| `tabelas/saida_10e6_sem_oraculo_sem_fase1.txt` | `096dbe89334d0ef07f779d4ba38f0a3db5f8ffd3cd4cc2dc927327df7d80077b` |
-| `tabelas/saida_10e7.txt` | `1a3b7b3affcedb52eb4e2a52162a574622ca477b5c78936068eaa0f32e203408` |
-| `tabelas/saida_3e5_congelado.txt` | `1985766d30f1c65aa16f85cc577fc636f7619113fb2b00e95d05ab1cb02f6bee` |
-| `tabelas/saida_3e5_escala.txt` | `a1b425965e1aa75768ecf640f7580bcff414e2be8accfb7f506da2eaa5a86ebc` |
+| arquivo | sha256 (LF, o que o git guarda) | sha256 (CRLF, como saiu aqui) |
+|---|---|---|
+| `codigo/divergencia_ap_escala.cpp` | `c1301f7d53310f3bbac215da6368ce8c2a4f970d71b85308462a8578a1129996` | (igual) |
+| `codigo/fracao_por_escala.js` | `c74b8dc3a5443659d61cae08c8c468ce3e4b16d07402de233b79127e80cb2d08` | (igual) |
+| `codigo/patch_divergencia_ap.js` | `146ea243d2957187b873bf5b1c17cf3e82b53301740c7e9338e806f0debbc4e3` | (igual) |
+| `tabelas/fracao_por_escala_10e7.txt` | `080725dad0b9439ac454081bfa66f2484b68c6bed4e8e2acf4a67fa1f142c124` | (igual) |
+| `tabelas/saida_10e6_controle_congelado.txt` | `f12ea82354d62aad7eb8f2edf8d7b9437f31cb3ccf05f21f2f9e3351c976d05b` | `4a7f14059433ab132078145ab2de0a2b3490b73fc04cb48d15f82edb8ebcc134` |
+| `tabelas/saida_10e6_sem_oraculo.txt` | `27c56b9e0610d16775e066da6b5889f286ac0eb4e800eeb88c2a0bd9dc04b6d1` | `15eb92c9a1d8c27324fe7fe21cd1020bd4a6626c6adcb37eefaf18ec64c7acf8` |
+| `tabelas/saida_10e6_sem_oraculo_sem_fase1.txt` | `4ba6e8b7d4986dd016644c66e79b5a1d32f02de192bbad52afc197c839e6d2b9` | `096dbe89334d0ef07f779d4ba38f0a3db5f8ffd3cd4cc2dc927327df7d80077b` |
+| `tabelas/saida_10e7.txt` | `b2a2f356854f84f028f4aecade7513659578f0de4aeb3bff7af7ada94f27126d` | `1a3b7b3affcedb52eb4e2a52162a574622ca477b5c78936068eaa0f32e203408` |
+| `tabelas/saida_3e5_congelado.txt` | `91447bd7aecf7e249f9890c3ca70035ce31d76810c95713c9f29b6d2d15d49cd` | `1985766d30f1c65aa16f85cc577fc636f7619113fb2b00e95d05ab1cb02f6bee` |
+| `tabelas/saida_3e5_escala.txt` | `8000add44b2399cdb5815128aef7426243b8ba8dbeca0a885cd5ac60841b7f2a` | `a1b425965e1aa75768ecf640f7580bcff414e2be8accfb7f506da2eaa5a86ebc` |
+
+Os três arquivos de `codigo/` coincidem porque foram escritos por Node, em LF, e nunca
+passaram pela normalização. Os sete `.txt` divergem porque saíram de `printf` em Windows.
+
+⚠️ **O mesmo vale para os dois sha256 que esta entrega cita de `T-091`**, e é preciso dizer
+qual é qual: `d28c145fee3aa158...` (a `divergencias.csv` pinada na tabela de Exclusões do
+`manifesto.md`) e `cfa51617149d2209...` (a `saida_divergencia.txt` pinada em
+`prova-contexto.md`) são valores **`CRLF`**. Conferi: os mesmos arquivos, no que o git
+guarda, dão `f2355522a4a4d34d...` e `4eb6f048317d71c5...`. O controle de §5.1 é válido
+porque comparei `CRLF` contra `CRLF` — a `divergencias.csv` que o meu run produziu, ainda na
+árvore de trabalho, contra o valor pinado. Mas quem tentar conferir `d28c145f...` a partir de
+um checkout **não vai bater**, e isso não é erro do conferidor. Registrado como oportunidade
+em `outbox/propostas.md`; é a mesma anatomia que `OP-026` já registra para os 45 hashes
+legados, agora medida em artefato **novo**, produzido depois da política existir.
 
 ## 12. Transferência (papel §8)
 

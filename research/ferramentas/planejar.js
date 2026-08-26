@@ -5,7 +5,7 @@
 // estado_documental: ativo
 // autoria: Guilherme Farias Lima
 // criado_em: 2026-08-12
-// atualizado_em: 2026-08-12
+// atualizado_em: 2026-08-26
 "use strict";
 
 // Converte oportunidade em tarefa. E a peca que faltava para o ciclo fechar sozinho: antes
@@ -142,8 +142,17 @@ function classeDe(tarefa) {
   return /^migrar\b/i.test(String(tarefa.titulo || "").trim()) ? "migracao" : "pesquisa";
 }
 
+// A ancora de fim-de-texto era `\Z`, que NAO EXISTE em JavaScript — e o caractere literal
+// `Z` (o habito vem de Python, Ruby e PCRE). Com ela o lookahead so fecha quando vem OUTRA
+// secao `## `, entao a ULTIMA secao do arquivo nunca casa, e este e um caminho de LEITURA:
+// devolve `null` em SILENCIO. Medido em 2026-08-26 nas 475 oportunidades do repositorio:
+// hoje nao perde nenhum campo, porque nenhuma das cinco secoes lidas aqui e a ultima de
+// algum arquivo — a armadilha esta dormente, nao consertada, e quem move `## Orçamento`
+// para o fim do template a acorda sem aviso. `labs.js` carregava o mesmo defeito em duas
+// ancoras, e la ele ja estava ATIVO. Aqui `match` sem `replace` deixa `$(?![\s\S])` seguro;
+// em `labs.js` nao dava, e por isso la o corte e por linha.
 function secao(corpo, titulo) {
-  const re = new RegExp(`^##\\s+${titulo}\\s*$([\\s\\S]*?)(?=^##\\s|\\Z)`, "m");
+  const re = new RegExp(`^##\\s+${titulo}\\s*$([\\s\\S]*?)(?=^##\\s|$(?![\\s\\S]))`, "m");
   const m = corpo.match(re);
   return m ? m[1].replace(/<!--[\s\S]*?-->/g, "").trim() : null;
 }

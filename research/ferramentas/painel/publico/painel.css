@@ -1,0 +1,326 @@
+/* Painel de leitura. Sem fonte externa, sem framework, sem build: `package.json` nao tem
+   dependencia e a primeira nao vai ser uma folha de estilo. Pilha de fontes do sistema.
+
+   Tema por `prefers-color-scheme`: um acervo de teoria dos numeros e lido em sessao longa,
+   e trocar tema a mao e o tipo de estado que este painel nao guarda — ele nao escreve nada. */
+
+:root {
+  --tinta: #1b1d20;
+  --tinta-fraca: #5c6169;
+  --papel: #fbfaf7;
+  --papel-2: #f1efe9;
+  --papel-3: #e6e3da;
+  --borda: #d7d3c8;
+  --link: #1a4f8a;
+  --quebrado: #a03030;
+  --recusado: #8a5a00;
+  --realce: #2f6f4f;
+  --medida: 68ch;
+  --mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+  --texto: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --tinta: #e4e2dd;
+    --tinta-fraca: #9aa0a8;
+    --papel: #16181b;
+    --papel-2: #1e2125;
+    --papel-3: #272b30;
+    --borda: #343a40;
+    --link: #86b6ee;
+    --quebrado: #e58f8f;
+    --recusado: #d8ac5e;
+    --realce: #7fc3a1;
+  }
+}
+
+* { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background: var(--papel);
+  color: var(--tinta);
+  font-family: var(--texto);
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+a { color: var(--link); }
+a:hover { text-decoration: none; }
+
+/* ---------------------------------------------------------------- cabecalho */
+
+.cabecalho {
+  border-bottom: 1px solid var(--borda);
+  background: var(--papel-2);
+  padding: 0.6rem 1rem 0.5rem;
+}
+
+.cabecalho-linha {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.75rem;
+  justify-content: space-between;
+}
+
+.cabecalho h1 { font-size: 1rem; font-weight: 600; margin: 0; letter-spacing: 0.01em; }
+.cabecalho h1 a { color: inherit; text-decoration: none; }
+
+.cabecalho-stats {
+  margin: 0;
+  color: var(--tinta-fraca);
+  font-family: var(--mono);
+  font-size: 0.75rem;
+}
+
+/* O aviso de projecao e permanente e nao tem botao de fechar. `projetar.js:327` estampa a
+   mesma frase em toda projecao do projeto; o painel e uma projecao e se declara igual. */
+.aviso-projecao {
+  margin: 0.5rem 0 0;
+  padding: 0.35rem 0.6rem;
+  border-left: 3px solid var(--recusado);
+  background: var(--papel-3);
+  color: var(--tinta-fraca);
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.02em;
+}
+
+/* `completo:false` do servidor vira TEXTO aqui, e nao um detalhe escondido em JSON. A licao
+   medida em `brain.js:20-40`: lista parcial servida como 200 e pior que lista vazia. */
+.aviso-parcial {
+  margin: 0.35rem 0 0;
+  color: var(--tinta-fraca);
+  font-family: var(--mono);
+  font-size: 0.7rem;
+}
+.aviso-parcial:empty { display: none; }
+
+/* -------------------------------------------------------------------- corpo */
+
+.corpo {
+  display: grid;
+  grid-template-columns: minmax(15rem, 22rem) 1fr;
+  align-items: start;
+  min-height: calc(100vh - 6rem);
+}
+
+@media (max-width: 52rem) {
+  .corpo { grid-template-columns: 1fr; }
+  .lateral { position: static; max-height: none; border-right: 0; border-bottom: 1px solid var(--borda); }
+}
+
+/* ------------------------------------------------------------------ lateral */
+
+.lateral {
+  position: sticky;
+  top: 0;
+  max-height: 100vh;
+  overflow-y: auto;
+  border-right: 1px solid var(--borda);
+  background: var(--papel-2);
+  padding: 0.75rem;
+}
+
+.filtros { display: grid; gap: 0.5rem; }
+
+.campo { display: grid; gap: 0.2rem; }
+.campo > span { font-size: 0.72rem; color: var(--tinta-fraca); text-transform: uppercase; letter-spacing: 0.06em; }
+
+.campo input, .campo select {
+  width: 100%;
+  padding: 0.35rem 0.45rem;
+  border: 1px solid var(--borda);
+  border-radius: 3px;
+  background: var(--papel);
+  color: var(--tinta);
+  font: inherit;
+  font-size: 0.85rem;
+}
+
+.lista-resumo { margin: 0.75rem 0 0.35rem; font-family: var(--mono); font-size: 0.72rem; color: var(--tinta-fraca); }
+
+.lista { list-style: none; margin: 0; padding: 0; }
+
+.lista li { border-top: 1px solid var(--borda); }
+
+.lista a {
+  display: block;
+  padding: 0.4rem 0.3rem;
+  color: inherit;
+  text-decoration: none;
+}
+.lista a:hover, .lista a:focus-visible { background: var(--papel-3); }
+.lista a[aria-current="true"] { background: var(--papel-3); box-shadow: inset 3px 0 0 var(--realce); }
+
+.item-titulo { display: block; font-size: 0.86rem; line-height: 1.35; }
+.item-meta { display: block; font-family: var(--mono); font-size: 0.68rem; color: var(--tinta-fraca); word-break: break-all; }
+.item-degradado { color: var(--quebrado); }
+
+.paginacao { display: flex; gap: 0.4rem; margin-top: 0.6rem; }
+.paginacao button {
+  flex: 1;
+  padding: 0.3rem;
+  border: 1px solid var(--borda);
+  border-radius: 3px;
+  background: var(--papel);
+  color: var(--tinta);
+  font: inherit;
+  font-size: 0.75rem;
+  cursor: pointer;
+}
+.paginacao button[disabled] { opacity: 0.45; cursor: default; }
+
+/* ------------------------------------------------------------------ leitura */
+
+.leitura { padding: 1.25rem 1.5rem 5rem; min-width: 0; }
+.leitura:focus { outline: none; }
+
+.vazio, .erro { color: var(--tinta-fraca); font-style: italic; }
+.erro { color: var(--quebrado); font-style: normal; font-family: var(--mono); font-size: 0.85rem; }
+
+.doc-cabecalho { max-width: var(--medida); border-bottom: 1px solid var(--borda); padding-bottom: 0.6rem; }
+.doc-caminho { margin: 0; font-family: var(--mono); font-size: 0.8rem; word-break: break-all; }
+.doc-acoes { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0.5rem 0 0; }
+
+.doc-acoes button, .doc-acoes a {
+  padding: 0.25rem 0.6rem;
+  border: 1px solid var(--borda);
+  border-radius: 3px;
+  background: var(--papel-2);
+  color: var(--tinta);
+  font: inherit;
+  font-size: 0.75rem;
+  text-decoration: none;
+  cursor: pointer;
+}
+.doc-acoes button[aria-pressed="true"] { background: var(--realce); border-color: var(--realce); color: var(--papel); }
+
+/* A coluna de leitura tem medida: 68ch. Documento de teoria dos numeros vem com paragrafo
+   longo, e linha de 200 caracteres perde o retorno de carro a cada quebra. */
+.doc-corpo, .doc-secao { max-width: var(--medida); }
+
+.doc-secao { margin-top: 2rem; }
+.doc-secao > h2 {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--tinta-fraca);
+  border-bottom: 1px solid var(--borda);
+  padding-bottom: 0.25rem;
+}
+
+.doc-secao--largo { max-width: none; }
+
+/* O `.log.md` companheiro fica AO LADO do corpo enquanto couber, e abaixo quando nao couber.
+   Ler a mudanca junto do texto mudado e o ponto: o historico e um ledger append-only com
+   motivo por entrada, e `validar.js:352` exige que o motivo descreva a causa e nao o ato —
+   comparar os dois em duas abas perde exatamente essa leitura. */
+.doc-lado-a-lado {
+  display: grid;
+  grid-template-columns: minmax(0, var(--medida)) minmax(0, 1fr);
+  gap: 2rem;
+  align-items: start;
+}
+.doc-lado-a-lado--sozinho { grid-template-columns: minmax(0, var(--medida)); }
+
+.doc-historico {
+  border-left: 1px solid var(--borda);
+  padding-left: 1.25rem;
+  font-size: 0.9rem;
+}
+.doc-historico .doc-secao { margin-top: 0; }
+.doc-historico[hidden] { display: none; }
+
+@media (max-width: 78rem) {
+  .doc-lado-a-lado { grid-template-columns: minmax(0, 1fr); }
+  .doc-historico { border-left: 0; padding-left: 0; border-top: 1px solid var(--borda); padding-top: 1rem; }
+}
+
+/* Frontmatter em tabela. 123 valores de frontmatter deste acervo contem `<` ou `>` e nunca
+   passam pelo renderizador de markdown — por isso `visao-documento.js` escapa cada um antes de
+   chegar aqui, e por isso este seletor renderiza texto e nao marcacao. */
+.frontmatter { width: 100%; border-collapse: collapse; font-size: 0.82rem; }
+.frontmatter th, .frontmatter td { border-bottom: 1px solid var(--borda); padding: 0.25rem 0.5rem; text-align: left; vertical-align: top; }
+.frontmatter th { width: 30%; font-family: var(--mono); font-weight: 500; color: var(--tinta-fraca); white-space: nowrap; }
+.frontmatter td { font-family: var(--mono); word-break: break-word; }
+.frontmatter .nivel-1 { padding-left: 1.4rem; }
+.frontmatter .nivel-2 { padding-left: 2.6rem; }
+
+.fonte-crua {
+  max-width: none;
+  overflow-x: auto;
+  background: var(--papel-2);
+  border: 1px solid var(--borda);
+  border-radius: 3px;
+  padding: 0.75rem;
+  font-family: var(--mono);
+  font-size: 0.78rem;
+  line-height: 1.5;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.avisos { margin: 0.75rem 0; padding: 0.4rem 0.6rem; border-left: 3px solid var(--recusado); background: var(--papel-2); font-size: 0.8rem; }
+.avisos ul { margin: 0.2rem 0 0; padding-left: 1.2rem; }
+
+/* --------------------------------------------- saidas do renderizador markdown */
+
+.doc-corpo h2, .doc-corpo h3, .doc-corpo h4, .doc-corpo h5, .doc-corpo h6 { line-height: 1.25; margin: 1.6rem 0 0.5rem; }
+.doc-corpo h2 { font-size: 1.3rem; }
+.doc-corpo h3 { font-size: 1.1rem; }
+.doc-corpo h4, .doc-corpo h5, .doc-corpo h6 { font-size: 0.95rem; }
+.doc-corpo p { margin: 0.7rem 0; }
+.doc-corpo hr { border: 0; border-top: 1px solid var(--borda); margin: 1.5rem 0; }
+.doc-corpo li { margin: 0.2rem 0; }
+
+.doc-corpo code, .doc-secao code {
+  font-family: var(--mono);
+  font-size: 0.85em;
+  background: var(--papel-3);
+  padding: 0.05em 0.3em;
+  border-radius: 3px;
+}
+
+.doc-corpo pre, .doc-secao pre {
+  overflow-x: auto;
+  background: var(--papel-2);
+  border: 1px solid var(--borda);
+  border-radius: 3px;
+  padding: 0.65rem 0.8rem;
+  font-size: 0.8rem;
+  line-height: 1.45;
+}
+.doc-corpo pre code, .doc-secao pre code { background: none; padding: 0; }
+
+/* Math sai VERBATIM do renderizador (334 ocorrencias de LaTeX de verdade; compor exigiria
+   KaTeX, que e dependencia). Marcar como fonte a vista e honesto; meia formula seria mentira. */
+code.math { background: none; border-bottom: 1px dotted var(--tinta-fraca); border-radius: 0; }
+
+/* Tabela e a construcao mais frequente depois de heading: 52% dos documentos. Rola dentro do
+   proprio container em vez de esticar a pagina. */
+.tabela { overflow-x: auto; margin: 1rem 0; max-width: 100%; }
+.tabela table { border-collapse: collapse; font-size: 0.82rem; min-width: 100%; }
+.tabela th, .tabela td { border: 1px solid var(--borda); padding: 0.3rem 0.5rem; text-align: left; vertical-align: top; }
+.tabela th { background: var(--papel-2); font-weight: 600; }
+
+blockquote { margin: 1rem 0; padding: 0.3rem 0 0.3rem 0.9rem; border-left: 3px solid var(--borda); color: var(--tinta-fraca); }
+blockquote.callout { border-left-color: var(--realce); }
+.callout-tipo { font-family: var(--mono); font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--realce); }
+
+.comentario { margin: 0.75rem 0; font-size: 0.8rem; color: var(--tinta-fraca); }
+.comentario summary { cursor: pointer; }
+.comentario pre { white-space: pre-wrap; }
+
+a.ancora { display: block; height: 0; scroll-margin-top: 1rem; }
+
+/* Link que NAO resolve nunca sai como `<a>` que funciona — o renderizador ja garante isso.
+   O estilo existe para que a diferenca seja visivel sem passar o mouse: sublinhado ondulado
+   com o motivo no `title`. */
+.link-quebrado { color: var(--quebrado); text-decoration: underline wavy; cursor: help; }
+.link-recusado { color: var(--recusado); text-decoration: line-through; cursor: not-allowed; }
+a.wiki { text-decoration-style: dotted; }

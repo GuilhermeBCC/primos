@@ -3108,6 +3108,102 @@ test("OP-391, OP-392, OP-393 e OP-395: lab nasce pareado e encerra atomicamente 
 });
 
 // ---------------------------------------------------------------------------
+// `\Z` NAO EXISTE em JavaScript: e o caractere literal `Z` (o habito vem de Python, Ruby e
+// PCRE). `labs.js` fechava as duas ancoras de secao com `(?=^## |\Z)`, entao o lookahead so
+// fechava quando vinha OUTRA secao `## ` e a ULTIMA secao do arquivo nunca casava. Medido em
+// 2026-08-26 nos 18 `lab.md` do repositorio: `## Dados a conferir` e a ultima em TODOS, e
+// falhava em TODOS — `atualizar --dados` morria em "secao 'Dados a conferir' ausente".
+//
+// O caminho `--descartar` casava so por acidente de posicao, e e o pior dos dois: ele usa
+// `replace`, que quando nao casa e no-op SILENCIOSO. `despertar.js` prescreve exatamente
+// esse comando na ordem 13 ("falha que o lab ainda nao absorveu") e `retrospectiva.js` mede
+// a absorcao procurando o id da tarefa dentro do `lab.md` — mover `## Técnicas descartadas`
+// para o fim do arquivo bastava para a licao do diretor sumir sem aviso.
+//
+// Este teste ancora as duas metades: TODA secao do template e trocavel, inclusive a ultima,
+// e trocar uma nao mexe nas outras.
+test("as cinco secoes do lab sao trocaveis, inclusive a ultima do arquivo, sem tocar nas vizinhas", (t) => {
+  const raizTemporaria = temporaryRoot(t);
+  const ferramentas = path.join(raizTemporaria, "research", "ferramentas");
+  fs.cpSync(path.join(PROJECT_ROOT, "research", "ferramentas"), ferramentas, { recursive: true });
+  const { atualizar, criar } = require(path.join(ferramentas, "labs.js"));
+  const DATA = "2026-08-26";
+
+  const criado = criar({
+    nome: "secoes por linha",
+    objeto: "Medir se toda secao do template continua trocavel apos o conserto do fim-de-texto.",
+    encerramento: "Encerrar quando as cinco secoes trocarem e as vizinhas sairem intactas.",
+    ator: "diretor",
+    data: DATA,
+  });
+  const slugLab = "secoes-por-linha";
+  const arquivo = path.join(raizTemporaria, criado.arquivo);
+  const historico = arquivo.replace(/\.md$/, ".log.md");
+
+  const cabecalhos = (texto) => texto.split("\n").filter((l) => l.startsWith("## "));
+  const corpoDe = (texto, titulo) => {
+    const linhas = texto.split("\n");
+    const i = linhas.findIndex((l) => l.trim() === `## ${titulo}`);
+    assert.notEqual(i, -1, `secao '${titulo}' sumiu do arquivo`);
+    let j = i + 1;
+    while (j < linhas.length && !linhas[j].startsWith("## ")) j += 1;
+    return linhas.slice(i + 1, j).join("\n");
+  };
+
+  // A premissa do teste: a secao que o `\Z` nunca alcancava e a ultima, e ela esta na lista.
+  assert.equal(cabecalhos(fs.readFileSync(arquivo, "utf8")).at(-1), "## Dados a conferir");
+
+  const SECOES = {
+    objeto: "Objeto",
+    nao_e: "O que este lab NÃO é",
+    heranca: "Herança",
+    encerramento: "Critério de encerramento",
+    dados: "Dados a conferir",
+  };
+
+  for (const [chave, titulo] of Object.entries(SECOES)) {
+    const antes = fs.readFileSync(arquivo, "utf8");
+    const novo = `corpo novo da secao '${titulo}', escrito por --${chave}.`;
+    atualizar(slugLab, { [chave]: novo, ator: "diretor", data: DATA });
+    const depois = fs.readFileSync(arquivo, "utf8");
+    assert.equal(corpoDe(depois, titulo).trim(), novo, `--${chave} nao trocou '${titulo}'`);
+    assert.deepEqual(cabecalhos(depois), cabecalhos(antes), `--${chave} mexeu na lista de secoes`);
+    for (const vizinha of Object.values(SECOES)) {
+      if (vizinha === titulo) continue;
+      assert.equal(
+        corpoDe(depois, vizinha),
+        corpoDe(antes, vizinha),
+        `trocar '${titulo}' alterou '${vizinha}' byte a byte`,
+      );
+    }
+  }
+
+  // Chamada que nao muda um byte nao e um evento: sem a guarda, cada re-execucao da mesma
+  // atualizacao empilhava uma entrada de historico descrevendo uma mudanca que nao houve.
+  const arquivoAntes = fs.readFileSync(arquivo, "utf8");
+  const historicoAntes = fs.readFileSync(historico, "utf8");
+  atualizar(slugLab, { dados: corpoDe(arquivoAntes, "Dados a conferir").trim(), ator: "diretor", data: DATA });
+  assert.equal(fs.readFileSync(arquivo, "utf8"), arquivoAntes, "repetir a mesma atualizacao mudou o lab.md");
+  assert.equal(fs.readFileSync(historico, "utf8"), historicoAntes, "repetir a mesma atualizacao gerou 2a entrada de historico");
+
+  // Agora o caso que morria em silencio: `## Técnicas descartadas` como ULTIMA secao.
+  const linhas = arquivoAntes.split("\n");
+  const i = linhas.findIndex((l) => l.trim() === "## Técnicas descartadas");
+  let j = i + 1;
+  while (j < linhas.length && !linhas[j].startsWith("## ")) j += 1;
+  const reordenado = [...linhas.slice(0, i), ...linhas.slice(j), ...linhas.slice(i, j)];
+  fs.writeFileSync(arquivo, `${reordenado.join("\n").replace(/\s*$/, "")}\n`, "utf8");
+  assert.equal(cabecalhos(fs.readFileSync(arquivo, "utf8")).at(-1), "## Técnicas descartadas");
+
+  atualizar(slugLab, { descartar: "tecnica X: divergiu em N=10^6, evidencia em EVD-X-001", ator: "diretor", data: DATA });
+  atualizar(slugLab, { descartar: "tecnica Y: custo cubico, evidencia em EVD-Y-001", ator: "diretor", data: DATA });
+  const descartadas = corpoDe(fs.readFileSync(arquivo, "utf8"), "Técnicas descartadas");
+  assert.match(descartadas, /^- tecnica X: divergiu em N=10\^6, evidencia em EVD-X-001$/m, "--descartar virou no-op na ultima secao");
+  assert.match(descartadas, /^- tecnica Y: custo cubico, evidencia em EVD-Y-001$/m, "append-only perdeu a segunda licao");
+  assert.match(descartadas, /Append-only/, "append-only apagou o corpo anterior da secao");
+});
+
+// ---------------------------------------------------------------------------
 // OP-220: `atorDe` devolvia so o ator MAIS RECENTE, entao as trancas de separacao
 // valiam so na volta corrente. Da 2a devolucao em diante, o critico e o integrador
 // da volta 1 saiam do escopo e podiam executar o conserto que eles proprios exigiram.

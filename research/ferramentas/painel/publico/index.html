@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Painel de leitura — acervo research/</title>
+<link rel="stylesheet" href="/app/painel.css">
+</head>
+<body>
+
+<header class="cabecalho">
+  <div class="cabecalho-linha">
+    <h1><a href="#/">Painel de leitura</a></h1>
+    <p class="cabecalho-stats" id="stats" aria-live="polite">carregando indice…</p>
+  </div>
+  <p class="aviso-projecao" id="aviso-projecao" role="note">
+    GERADO AUTOMATICAMENTE. Nao editar; nao e fonte cientifica.
+  </p>
+  <p class="aviso-parcial" id="aviso-parcial" role="note"></p>
+</header>
+
+<div class="corpo">
+
+  <nav class="lateral" aria-label="Entidades do acervo">
+    <form class="filtros" id="filtros" autocomplete="off">
+      <label class="campo">
+        <span>Busca</span>
+        <input type="search" id="q" placeholder="caminho, id ou titulo" spellcheck="false">
+      </label>
+      <label class="campo">
+        <span>Tipo</span>
+        <select id="tipo"><option value="">(todos)</option></select>
+      </label>
+    </form>
+    <p class="lista-resumo" id="lista-resumo" aria-live="polite"></p>
+    <ul class="lista" id="lista"></ul>
+    <div class="paginacao">
+      <button type="button" id="anterior" disabled>&larr; anteriores</button>
+      <button type="button" id="proximo" disabled>proximos &rarr;</button>
+    </div>
+  </nav>
+
+  <main class="leitura" id="leitura" tabindex="-1">
+    <p class="vazio">Escolha um documento na lista.</p>
+  </main>
+
+</div>
+
+<script src="/app/visao-documento.js"></script>
+<script src="/app/app.js"></script>
+</body>
+</html>

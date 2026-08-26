@@ -735,4 +735,10 @@ if (require.main === module) {
   }
 }
 
-module.exports = { ALLOWED, validateNormVsCode, validateOpportunityReservations, DOCUMENT_TYPES, RELATIONS, STATEMENT_TYPES, SUPPORT_MODES, historyExistsAfterBriefRetry, validateResearch };
+// `normalizeWikiTarget` foi exportada em 2026-08-26 para o painel de leitura. O comportamento
+// nao muda; o que muda e que a lista de raizes de projeto (`research|obsidian|legacy|
+// fontes-legadas`) passa a ter UM dono. Copia-la para `painel/servidor.js` repetiria o defeito
+// que `lib/legado.js:13-15` documenta — raiz do legado escrita a mao em dois lugares, o rename
+// de 425706c mudou um so, e `brain.js` leu o grafo de diretorio inexistente por tres dias
+// (OP-317). Wikilink que resolve no portao e nao resolve no painel seria a mesma divergencia.
+module.exports = { ALLOWED, validateNormVsCode, validateOpportunityReservations, DOCUMENT_TYPES, RELATIONS, STATEMENT_TYPES, SUPPORT_MODES, historyExistsAfterBriefRetry, normalizeWikiTarget, validateResearch };

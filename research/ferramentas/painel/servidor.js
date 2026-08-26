@@ -1,0 +1,487 @@
+#!/usr/bin/env node
+// research-meta
+// id: research.ferramentas.painel.servidor
+// tipo_documento: evidencia.codigo
+// estado_documental: ativo
+// autoria: Guilherme Farias Lima
+// criado_em: 2026-08-26
+// atualizado_em: 2026-08-26
+//
+// Servidor do painel de leitura. `node:http` puro, zero dependencia: `package.json` nao tem
+// `dependencies` nem `devDependencies`, e a primeira dependencia do projeto nao vai ser para
+// servir arquivo estatico.
+//
+// SO LEITURA, e isso e regra e nao configuracao: nao existe rota de escrita, nao existe
+// `writeFileSync` neste arquivo. Escrita canonica tem ator, rito e ferramenta propria, e um
+// segundo caminho de escrita seria o dual-write que o principio 7 de `research/MANIFESTO.md`
+// proibe.
+//
+// Porta 3100 porque a 3000 e do app (`server.js:9`), com a mesma queda de `EADDRINUSE` de
+// `server.js:113-125`. E padrao copiado e nao importado: `server.js` NAO tem `module.exports`.
+//
+// --- tres regras que vieram de defeito medido em outro lugar deste repositorio -------------
+//
+// A. TODA resposta JSON carrega `geracao`, e toda LISTA carrega `completo:false` mais as raizes
+//    excluidas — permanentemente, nao so quando algo quebra. `brain.js:20-40` registra a
+//    medicao que forcou isto: com `legacy/` ausente, `caminhoLegado` cai para
+//    `fontes-legadas/brain`, que EXISTE, entao o `existsSync` de guarda nunca dispara e as
+//    rotas respondem 200 com lista PARCIAL — `/api/brain/claims/C-001/doc` devolvia 9 dos 11
+//    documentos. A frase de la e a regra daqui: "Lista parcial servida como 200 e pior que
+//    lista vazia: quem consome nao tem como saber que falta algo." O painel exclui de
+//    proposito 4 raizes, os `.log.md` e dois diretorios orfaos; portanto ele SEMPRE serve lista
+//    parcial, e portanto sempre diz isso.
+//
+// B. TODA visao carrega o aviso de projecao. `projetar.js:327` estampa
+//    `GERADO AUTOMATICAMENTE. Nao editar; nao e fonte cientifica.` em toda projecao do
+//    projeto. O painel e uma projecao do acervo — logo se declara, no campo `aviso` do JSON e
+//    no cabecalho da pagina. Projecao que nao se declara e a que alguem edita achando que e
+//    fonte, e projecao divergente e DEFEITO pelo `MANIFESTO.md` §4.
+//
+// C. A guarda de caminho e `path.relative` mais teste de `..`/absoluto, como
+//    `validar.js:441-442`. NAO e a guarda de `server.js:93`, que faz
+//    `filePath.startsWith(publicDir)` e por isso aceita `publicX/` como se fosse `public/`:
+//    prefixo de STRING nao e prefixo de CAMINHO. Alem da guarda, o que sai por `/raw/` passa
+//    por uma lista fechada de raizes servivies — `node_modules/` e `.git/` estao dentro da raiz
+//    do projeto e nao tem nada que ser lidos por aqui.
+"use strict";
+
+const fs = require("node:fs");
+const http = require("node:http");
+const path = require("node:path");
+
+const indice = require("./indice");
+const { renderizar } = require("./markdown");
+const { parseMarkdown } = require("../metadata");
+const { normalizeWikiTarget } = require("../validar");
+
+const RAIZ_PADRAO = path.resolve(__dirname, "..", "..", "..");
+const PUBLICO = path.join(__dirname, "publico");
+const PORTA_PADRAO = Number(process.env.PORTA_PAINEL) || 3100;
+const AVISO = "GERADO AUTOMATICAMENTE. Nao editar; nao e fonte cientifica.";
+
+// Lista FECHADA. `research/` e o acervo; `fontes-legadas/` entra porque a queda de wikilink
+// legado resolve para la (ver `resolverLinkDe`), e servir o alvo de um link que o proprio
+// painel declarou resolvido e o minimo. Qualquer outra raiz do projeto — `node_modules/`,
+// `.git/`, `primesieve_src/` — fica fora por omissao, que e o default certo.
+const RAIZES_SERVIVEIS = ["research", "fontes-legadas"];
+
+const LIMITE_PADRAO = 50;
+const LIMITE_MAX = 500;
+
+const MIME = {
+  ".html": "text/html; charset=utf-8",
+  ".css": "text/css; charset=utf-8",
+  ".js": "application/javascript; charset=utf-8",
+  ".json": "application/json; charset=utf-8",
+  ".md": "text/markdown; charset=utf-8",
+  ".svg": "image/svg+xml",
+  ".txt": "text/plain; charset=utf-8",
+  ".csv": "text/csv; charset=utf-8",
+  ".tex": "text/plain; charset=utf-8",
+  ".py": "text/plain; charset=utf-8",
+  ".c": "text/plain; charset=utf-8",
+};
+
+// A lista de exclusoes e DERIVADA das constantes do indice, nunca reescrita. Duas listas com o
+// mesmo proposito e o defeito de `lib/legado.js:13-15`: a raiz do legado estava escrita a mao
+// em dois lugares, o rename de 425706c mudou um so, e `brain.js` leu o grafo de diretorio
+// inexistente por tres dias (OP-317). Aqui o preco de divergir seria o painel anunciar como
+// excluido algo que ele indexa, ou o contrario.
+const EXCLUIDOS_DECLARADOS = [
+  ...indice.EXCLUIDOS.map((dir) => `research/**/${dir}/`),
+  ...indice.ORFAOS.map((dir) => `${dir}/`),
+  `**/*${indice.SUFIXO_LOG}`,
+  "**/*.tmp-*",
+];
+
+function posix(valor) {
+  return String(valor).replace(/\\/g, "/");
+}
+
+function sob(raizBase, bruto) {
+  const pedido = String(bruto == null ? "" : bruto);
+  if (!pedido.trim()) return null;
+  const absoluto = path.resolve(raizBase, pedido);
+  const rel = path.relative(raizBase, absoluto);
+  if (!rel || rel.startsWith("..") || path.isAbsolute(rel)) return null;
+  return { absoluto, rel: posix(rel) };
+}
+
+function noAcervo(rel) {
+  return RAIZES_SERVIVEIS.some((raiz) => rel === raiz || rel.startsWith(`${raiz}/`));
+}
+
+function arquivoExiste(absoluto) {
+  try { return fs.statSync(absoluto).isFile(); } catch { return false; }
+}
+
+function enviarJson(req, res, status, payload, etag) {
+  const cabecalho = { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-cache" };
+  if (etag && status === 200) {
+    cabecalho.ETag = etag;
+    // 304 SEM CORPO. Um 304 com corpo e pior que nenhum cache: o cliente descarta o corpo e o
+    // servidor pagou a serializacao inteira do JSON a toa.
+    if (req.headers["if-none-match"] === etag) {
+      res.writeHead(304, cabecalho);
+      res.end();
+      return;
+    }
+  }
+  const corpo = Buffer.from(JSON.stringify(payload), "utf8");
+  cabecalho["Content-Length"] = corpo.length;
+  res.writeHead(status, cabecalho);
+  res.end(req.method === "HEAD" ? undefined : corpo);
+}
+
+function enviarArquivo(req, res, absoluto, opcoes = {}) {
+  let st;
+  try { st = fs.statSync(absoluto); } catch { st = null; }
+  if (!st || !st.isFile()) {
+    enviarJson(req, res, 404, { erro: "ARQUIVO_INEXISTENTE", caminho: opcoes.rotulo || null, aviso: AVISO, geracao: indice.geracao() });
+    return;
+  }
+  const etag = `W/"${st.mtimeMs}-${st.size}"`;
+  const cabecalho = {
+    "Content-Type": MIME[path.extname(absoluto).toLowerCase()] || "application/octet-stream",
+    "Cache-Control": "no-cache",
+    ETag: etag,
+  };
+  if (req.headers["if-none-match"] === etag) {
+    res.writeHead(304, cabecalho);
+    res.end();
+    return;
+  }
+  const corpo = fs.readFileSync(absoluto);
+  cabecalho["Content-Length"] = corpo.length;
+  res.writeHead(200, cabecalho);
+  res.end(req.method === "HEAD" ? undefined : corpo);
+}
+
+// O resolvedor injetado no renderizador. A resolucao de wikilink e a de `normalizeWikiTarget`
+// (`validar.js:422`) e nao uma copia: o portao e o painel tem de concordar sobre o que resolve,
+// senao o painel pinta de quebrado um link que `npm run research:validate` aceita.
+//
+// UM passo a mais que o validador nao da: se o alvo cai em `legacy/` e nao existe, tenta
+// `fontes-legadas/`. Medido em 2026-08-26 sobre os 18 labs — `legacy/` nao existe mais nesta
+// arvore, e os 18 `origem_legada` apontam para la; a queda recupera 10 deles em
+// `fontes-legadas/`, e os 8 restantes (`labs_archive/caminho_B/`,
+// `labs_archive/ecdlp_orbit_investigation/`, `labs/p007_lei_parabolica_r3/`,
+// `labs_archive/ramsey_isomorfismo_5v/`, `labs_archive/ramsey_paley_clique/`,
+// `labs_archive/relacao_primo_quadrado_avancado/`, `labs/survey_3_faces_crt/`,
+// `labs/unificacao_fine_structure_alpha/`) nao tem copia e recebem o motivo
+// `RAIZ_LEGADA_EXCLUIDA` — que diz POR QUE nao resolve, em vez de mentir "inexistente".
+function resolverLinkDe(raiz, arquivoAbsoluto) {
+  return (alvoBruto, ancora) => {
+    const bruto = String(alvoBruto == null ? "" : alvoBruto).trim();
+    const destino = bruto ? normalizeWikiTarget(arquivoAbsoluto, bruto, raiz) : arquivoAbsoluto;
+    if (!destino) return { resolvido: false, motivo: "FORA_DA_RAIZ" };
+    const dentro = sob(raiz, path.relative(raiz, destino));
+    if (!dentro) return { resolvido: false, motivo: "FORA_DA_RAIZ" };
+
+    let rel = dentro.rel;
+    let existe = arquivoExiste(dentro.absoluto);
+    if (!existe && rel.startsWith("legacy/")) {
+      const alternativo = rel.replace(/^legacy\//, "fontes-legadas/");
+      if (arquivoExiste(path.join(raiz, alternativo))) {
+        rel = alternativo;
+        existe = true;
+      } else {
+        return { resolvido: false, motivo: "RAIZ_LEGADA_EXCLUIDA" };
+      }
+    }
+    if (!existe) return { resolvido: false, motivo: "ARQUIVO_INEXISTENTE" };
+    if (!noAcervo(rel)) return { resolvido: false, motivo: "FORA_DA_RAIZ" };
+
+    const fragmento = ancora ? `#${encodeURIComponent(String(ancora).replace(/^\^/, ""))}` : "";
+    return { resolvido: true, href: `/raw/${rel.split("/").map(encodeURIComponent).join("/")}${fragmento}` };
+  };
+}
+
+function lerDocumento(raiz, rel) {
+  const absoluto = path.join(raiz, rel);
+  const st = fs.statSync(absoluto);
+  const bruto = fs.readFileSync(absoluto, "utf8");
+  let metadata = null;
+  let corpo = bruto;
+  const avisos = [];
+  try {
+    const lido = parseMarkdown(bruto, rel);
+    metadata = lido.metadata;
+    corpo = lido.body;
+  } catch (falha) {
+    // Documento com YAML invalido continua LEGIVEL, degradado e com o motivo a vista. Lancar
+    // aqui repetiria OP-197, onde uma excecao de `parseMarkdownFile` abortou o build inteiro
+    // em vez de virar uma referencia nao resolvida.
+    avisos.push(`frontmatter nao pode ser lido: ${falha && falha.message ? falha.message : falha}`);
+  }
+  const render = renderizar(corpo, {
+    caminhoDoArquivo: absoluto,
+    resolverLink: resolverLinkDe(raiz, absoluto),
+    nivelBaseHeading: 2,
+  });
+  return { st, metadata, avisos: [...avisos, ...render.avisos], html: render.html, ancoras: render.ancoras };
+}
+
+function rotaIndice(ctx, req, res) {
+  const est = indice.estatisticas();
+  enviarJson(req, res, 200, {
+    geracao: est.geracao,
+    total: est.total,
+    porTipo: est.porTipo,
+    degradados: est.degradados,
+    ms: est.ms,
+    heapBytes: est.heapBytes,
+    completo: false,
+    excluidos: EXCLUIDOS_DECLARADOS,
+    aviso: AVISO,
+  }, `W/"idx-${est.geracao}"`);
+}
+
+function rotaEntidades(ctx, req, res, url) {
+  const tipo = (url.searchParams.get("tipo") || "").trim();
+  const q = (url.searchParams.get("q") || "").trim().toLowerCase();
+  const limiteBruto = Number(url.searchParams.get("limite"));
+  const offsetBruto = Number(url.searchParams.get("offset"));
+  const limite = Number.isFinite(limiteBruto) && limiteBruto > 0 ? Math.min(Math.floor(limiteBruto), LIMITE_MAX) : LIMITE_PADRAO;
+  const offset = Number.isFinite(offsetBruto) && offsetBruto > 0 ? Math.floor(offsetBruto) : 0;
+
+  let itens = tipo ? indice.porTipo(tipo) : indice.todas();
+  if (q) {
+    itens = itens.filter((e) => `${e.caminho} ${e.id || ""} ${e.titulo || ""}`.toLowerCase().includes(q));
+  }
+  itens = itens.slice().sort((a, b) => a.caminho.localeCompare(b.caminho));
+  const total = itens.length;
+  const pagina = itens.slice(offset, offset + limite).map((e) => ({
+    caminho: e.caminho,
+    id: e.id,
+    tipo: e.tipo,
+    titulo: e.titulo,
+    estado_documental: e.estado_documental,
+    mtimeMs: e.mtimeMs,
+    size: e.size,
+    erro: e.erro,
+  }));
+
+  // O ETag desta rota leva a consulta ALEM da geracao. `W/"idx-<geracao>"` sozinho seria o
+  // mesmo validador para `?tipo=operacao.tarefa` e `?tipo=investigacao.lab`, e a representacao
+  // e outra — validador que nao muda quando a representacao muda e cache errado, nao cache.
+  const chave = `${tipo}|${q}|${limite}|${offset}`;
+  const etag = `W/"idx-${indice.geracao()}-${Buffer.from(chave, "utf8").toString("base64url")}"`;
+
+  enviarJson(req, res, 200, {
+    itens: pagina,
+    total,
+    offset,
+    limite,
+    geracao: indice.geracao(),
+    completo: false,
+    excluidos: EXCLUIDOS_DECLARADOS,
+    aviso: AVISO,
+  }, etag);
+}
+
+function rotaDocumento(ctx, req, res, url) {
+  const pedido = url.searchParams.get("caminho");
+  const alvo = sob(ctx.raiz, pedido);
+  if (!alvo || !noAcervo(alvo.rel)) {
+    enviarJson(req, res, 403, {
+      erro: alvo ? "FORA_DO_ACERVO" : "FORA_DA_RAIZ",
+      caminho: pedido,
+      raizes: RAIZES_SERVIVEIS,
+      geracao: indice.geracao(),
+      aviso: AVISO,
+    });
+    return;
+  }
+  if (!alvo.rel.endsWith(".md")) {
+    enviarJson(req, res, 415, { erro: "NAO_E_MARKDOWN", caminho: alvo.rel, geracao: indice.geracao(), aviso: AVISO });
+    return;
+  }
+  if (!arquivoExiste(alvo.absoluto)) {
+    enviarJson(req, res, 404, { erro: "ARQUIVO_INEXISTENTE", caminho: alvo.rel, geracao: indice.geracao(), aviso: AVISO });
+    return;
+  }
+
+  const doc = lerDocumento(ctx.raiz, alvo.rel);
+  const etag = `W/"${doc.st.mtimeMs}-${doc.st.size}"`;
+  if (req.headers["if-none-match"] === etag) {
+    res.writeHead(304, { ETag: etag, "Cache-Control": "no-cache" });
+    res.end();
+    return;
+  }
+
+  const companheiro = indice.logDe(alvo.rel);
+  let historico = null;
+  if (companheiro) {
+    const abs = path.join(ctx.raiz, companheiro.caminho);
+    const render = renderizar(companheiro.corpo, {
+      caminhoDoArquivo: abs,
+      resolverLink: resolverLinkDe(ctx.raiz, abs),
+      nivelBaseHeading: 3,
+    });
+    historico = {
+      caminho: companheiro.caminho,
+      metadata: companheiro.metadata,
+      html: render.html,
+      avisos: render.avisos,
+      mtimeMs: companheiro.mtimeMs,
+      size: companheiro.size,
+      erro: companheiro.erro,
+    };
+  }
+
+  enviarJson(req, res, 200, {
+    caminho: alvo.rel,
+    metadata: doc.metadata,
+    html: doc.html,
+    avisos: doc.avisos,
+    ancoras: doc.ancoras,
+    historico,
+    geracao: indice.geracao(),
+    mtimeMs: doc.st.mtimeMs,
+    size: doc.st.size,
+    bruto: `/raw/${alvo.rel.split("/").map(encodeURIComponent).join("/")}`,
+    // `indexado:false` num arquivo que existe nao e erro: e um `.log.md`, um `bundle/` ou um
+    // orfao — exatamente o que `excluidos` declara. Sem este campo a tela nao teria como
+    // distinguir "nao existe" de "existe e esta fora do recorte".
+    indexado: Boolean(indice.entradaDe(alvo.rel)),
+    aviso: AVISO,
+  }, etag);
+}
+
+function rotaRaw(ctx, req, res, url) {
+  let pedido;
+  try { pedido = decodeURIComponent(url.pathname.slice("/raw/".length)); } catch { pedido = ""; }
+  const alvo = sob(ctx.raiz, pedido);
+  if (!alvo || !noAcervo(alvo.rel)) {
+    enviarJson(req, res, 403, {
+      erro: alvo ? "FORA_DO_ACERVO" : "FORA_DA_RAIZ",
+      caminho: pedido,
+      raizes: RAIZES_SERVIVEIS,
+      geracao: indice.geracao(),
+      aviso: AVISO,
+    });
+    return;
+  }
+  enviarArquivo(req, res, alvo.absoluto, { rotulo: alvo.rel });
+}
+
+function rotaEstatica(ctx, req, res, url) {
+  let pedido;
+  try { pedido = decodeURIComponent(url.pathname); } catch { pedido = "/"; }
+  if (pedido === "/" || pedido === "/app" || pedido === "/app/") pedido = "index.html";
+  else pedido = pedido.replace(/^\/app\//, "").replace(/^\//, "");
+  const alvo = sob(PUBLICO, pedido);
+  if (!alvo) {
+    enviarJson(req, res, 403, { erro: "FORA_DA_RAIZ", caminho: pedido, geracao: indice.geracao(), aviso: AVISO });
+    return;
+  }
+  enviarArquivo(req, res, alvo.absoluto, { rotulo: alvo.rel });
+}
+
+function criarServidor(opcoes = {}) {
+  const ctx = { raiz: path.resolve(opcoes.raiz || RAIZ_PADRAO) };
+  indice.construir({ raiz: ctx.raiz, silencioso: Boolean(opcoes.silencioso) });
+
+  return http.createServer((req, res) => {
+    if (req.method !== "GET" && req.method !== "HEAD") {
+      // Nao ha verbo de escrita porque nao ha escrita. A recusa e explicita para que um POST
+      // acidental de cliente falhe alto, em vez de cair no roteador estatico e virar 404.
+      enviarJson(req, res, 405, { erro: "SOMENTE_LEITURA", metodo: req.method, geracao: indice.geracao(), aviso: AVISO });
+      return;
+    }
+    let url;
+    try { url = new URL(req.url, `http://${req.headers.host || "localhost"}`); } catch {
+      enviarJson(req, res, 400, { erro: "URL_INVALIDA", aviso: AVISO, geracao: indice.geracao() });
+      return;
+    }
+    try {
+      if (url.pathname === "/api/indice") return rotaIndice(ctx, req, res, url);
+      if (url.pathname === "/api/entidades") return rotaEntidades(ctx, req, res, url);
+      if (url.pathname === "/api/documento") return rotaDocumento(ctx, req, res, url);
+      if (url.pathname.startsWith("/raw/")) return rotaRaw(ctx, req, res, url);
+      return rotaEstatica(ctx, req, res, url);
+    } catch (falha) {
+      // Erro de rota vira 500 COM motivo. `brain.js:20-40` mede o preco de degradar em
+      // silencio; aqui o silencio seria uma conexao pendurada ate o timeout do cliente.
+      enviarJson(req, res, 500, {
+        erro: "FALHA_INTERNA",
+        motivo: String(falha && falha.message ? falha.message : falha),
+        geracao: indice.geracao(),
+        aviso: AVISO,
+      });
+    }
+  });
+}
+
+// Observador de arquivo. Existe porque `geracao` esta em TODA resposta e no ETag: sem alguem
+// chamando `invalidar`, a geracao ficaria congelada na vida do processo e o ETag passaria a
+// afirmar "nada mudou" sobre um acervo que mudou — cache que mente e pior que cache ausente.
+// O lote e debounced em 250 ms porque uma escrita canonica toca `X.md`, `X.log.md` e um evento
+// de tarefa em rajada, e `invalidar` ja descarta o que nao mudou por `mtimeMs`/`size`.
+function observar(ctx) {
+  const pendentes = new Set();
+  let agendado = null;
+  const drenar = () => {
+    agendado = null;
+    const lote = [...pendentes];
+    pendentes.clear();
+    if (!lote.length) return;
+    const r = indice.invalidar(lote);
+    if (r.refeitos || r.removidos) {
+      process.stderr.write(`[painel] indice: +${r.refeitos} ~${r.removidos} -> geracao ${r.geracao}\n`);
+    }
+  };
+  try {
+    const observador = fs.watch(path.join(ctx.raiz, "research"), { recursive: true }, (_evento, nome) => {
+      if (!nome) return;
+      pendentes.add(path.join(ctx.raiz, "research", String(nome)));
+      if (!agendado) agendado = setTimeout(drenar, 250);
+    });
+    observador.on("error", (erro) => {
+      process.stderr.write(`[painel] observador parou: ${erro.message}. A geracao congela; reinicie o painel apos mudancas.\n`);
+    });
+  } catch (erro) {
+    // Falha do observador NAO derruba o painel — mas tem de FALAR, porque a partir daqui a
+    // geracao para de subir e o ETag vira uma afirmacao falsa sobre frescor.
+    process.stderr.write(`[painel] sem observador de arquivos: ${erro.message}. A geracao congela.\n`);
+  }
+}
+
+function iniciar(porta, servidor, ctx) {
+  servidor.listen(porta);
+  servidor.once("error", (erro) => {
+    if (erro.code === "EADDRINUSE") {
+      const proxima = Number(porta) + 1;
+      console.warn(`Porta ${porta} ocupada. Tentando ${proxima}...`);
+      setTimeout(() => iniciar(proxima, servidor, ctx), 100);
+      return;
+    }
+    throw erro;
+  });
+}
+
+if (require.main === module) {
+  const ctx = { raiz: RAIZ_PADRAO };
+  const servidor = criarServidor(ctx);
+  servidor.on("listening", () => {
+    const endereco = servidor.address();
+    const porta = typeof endereco === "object" && endereco ? endereco.port : PORTA_PADRAO;
+    console.log(`[painel] ${AVISO}`);
+    console.log(`[painel] leitura em http://localhost:${porta}/`);
+  });
+  observar(ctx);
+  iniciar(PORTA_PADRAO, servidor, ctx);
+}
+
+module.exports = {
+  AVISO,
+  EXCLUIDOS_DECLARADOS,
+  PORTA_PADRAO,
+  RAIZES_SERVIVEIS,
+  criarServidor,
+  noAcervo,
+  observar,
+  resolverLinkDe,
+  sob,
+};

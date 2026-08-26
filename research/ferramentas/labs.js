@@ -5,7 +5,7 @@
 // estado_documental: ativo
 // autoria: Guilherme Farias Lima
 // criado_em: 2026-08-12
-// atualizado_em: 2026-08-25
+// atualizado_em: 2026-08-26
 "use strict";
 
 // Lab como entidade de primeira classe: uma pesquisa EM ABERTO, com dados a conferir.
@@ -151,6 +151,40 @@ function semTarefaViva(options = {}) {
     .filter((l) => l.tarefas_vivas === 0);
 }
 
+// Fatiar por LINHA, nao por regex. Ate 2026-08-26 as duas ancoras de secao desta funcao
+// fechavam com `(?=^## |\Z)`, e `\Z` NAO EXISTE em JavaScript: e o caractere literal `Z`
+// (o habito vem de Python, Ruby e PCRE, onde ele e ancora de fim-de-texto). Com ele o
+// lookahead so fecha quando vem OUTRA secao `## `, entao a ULTIMA secao do arquivo nunca
+// casa. Medido nos 18 `lab.md` do repositorio: `## Dados a conferir` e a ultima em TODOS, e
+// falhava em todos — `atualizar --dados` morria em "secao 'Dados a conferir' ausente".
+// `--descartar` casava so porque `## Técnicas descartadas` nao e a ultima; e como aquele
+// caminho usa `replace`, o dia em que ela virasse a ultima o registro do diretor seria
+// descartado EM SILENCIO.
+//
+// Trocar `\Z` por `$(?![\s\S])` conserta o casamento e abre outra armadilha: com a flag `m`
+// o grupo do corpo casa VAZIO, e a substituicao empilha o corpo novo dentro do cabecalho
+// antigo em vez de trocar (tres chamadas, tres copias). Achar o cabecalho e andar ate o
+// proximo `## ` nao tem sutileza nenhuma. `execucoes.js` chegou nesta mesma saida pelo mesmo
+// caminho (`fatiarSecao`/`comSecao`); a copia e deliberada, porque `execucoes.js` ja requer
+// ESTE arquivo e a volta fecharia um ciclo de require.
+function fatiarSecao(linhas, titulo) {
+  const inicio = linhas.findIndex((l) => l.trim() === `## ${titulo}`);
+  if (inicio === -1) return null;
+  let fim = inicio + 1;
+  while (fim < linhas.length && !linhas[fim].startsWith("## ")) fim += 1;
+  return { inicio, fim, corpo: linhas.slice(inicio + 1, fim) };
+}
+
+// Troca o corpo da secao e devolve o texto inteiro. Idempotente por construcao: o cabecalho
+// fica onde estava, o corpo novo entra com uma linha em branco de cada lado, e todo o resto
+// do arquivo passa byte a byte — inclusive quando a secao e a ultima do arquivo.
+function comCorpoDeSecao(texto, titulo, corpo, slugLab) {
+  const linhas = texto.split("\n");
+  const fatia = fatiarSecao(linhas, titulo);
+  if (!fatia) throw new Error(`secao '${titulo}' ausente em ${slugLab}`);
+  return [...linhas.slice(0, fatia.inicio + 1), "", ...corpo, "", ...linhas.slice(fatia.fim)].join("\n");
+}
+
 // O diretor precisa poder ESCREVER o objeto e o criterio que o papel dele manda formular.
 // Sem isto ele acordava, lia que a primeira entrega era formular o objeto, e nao tinha onde.
 function atualizar(slugLab, campos) {
@@ -164,15 +198,20 @@ function atualizar(slugLab, campos) {
   const secoes = { objeto: "Objeto", encerramento: "Critério de encerramento", dados: "Dados a conferir", nao_e: "O que este lab NÃO é", heranca: "Herança" };
   for (const [chave, titulo] of Object.entries(secoes)) {
     if (!campos[chave]) continue;
-    const re = new RegExp(`(^## ${titulo}\\s*$)([\\s\\S]*?)(?=^## |\\Z)`, "m");
-    if (!re.test(texto)) throw new Error(`secao '${titulo}' ausente em ${slugLab}`);
-    texto = texto.replace(re, `$1\n\n${campos[chave]}\n\n`);
+    texto = comCorpoDeSecao(texto, titulo, String(campos[chave]).split("\n"), slugLab);
   }
   // Tecnica descartada e append-only: e o registro que impede o proximo diretor de repetir
-  // tentativa ja marcada como falha, e sobrescreve-lo apagaria exatamente isso.
+  // tentativa ja marcada como falha, e sobrescreve-lo apagaria exatamente isso. Secao ausente
+  // agora REPROVA em vez de virar no-op: perder a licao em silencio e o modo de falha que
+  // este caminho existe para impedir.
   if (campos.descartar) {
-    const re = /(^## Técnicas descartadas\s*$)([\s\S]*?)(?=^## |\Z)/m;
-    texto = texto.replace(re, (m, cab, corpo) => `${cab}${corpo.replace(/\s*$/, "")}\n\n- ${campos.descartar}\n\n`);
+    const titulo = "Técnicas descartadas";
+    const fatia = fatiarSecao(texto.split("\n"), titulo);
+    if (!fatia) throw new Error(`secao '${titulo}' ausente em ${slugLab}`);
+    const anterior = fatia.corpo.slice();
+    while (anterior.length && anterior[0].trim() === "") anterior.shift();
+    while (anterior.length && anterior[anterior.length - 1].trim() === "") anterior.pop();
+    texto = comCorpoDeSecao(texto, titulo, [...anterior, "", `- ${campos.descartar}`], slugLab);
   }
   if (campos.estado) {
     if (!ESTADOS.has(campos.estado)) throw new Error(`estado_lab invalido '${campos.estado}'`);
@@ -185,6 +224,13 @@ function atualizar(slugLab, campos) {
       : texto.replace(/^estado_lab: (.*)$/m, `estado_lab: $1\ndesfecho: ${campos.desfecho}`);
   }
   texto = texto.replace(/^atualizado_em: .*$/m, `atualizado_em: ${campos.data || dataLocal()}`);
+
+  // Chamada que nao muda um byte nao e um evento. Sem esta guarda, repetir a mesma
+  // atualizacao empilhava uma entrada de historico por chamada, descrevendo uma mudanca que
+  // nao houve — e historico que registra nao-mudanca deixa de servir para achar a mudanca.
+  // Mesma guarda de `execucoes.js indexarLab`, pela mesma razao.
+  if (texto === textoAnterior) return path.relative(PROJECT_ROOT, arquivo).split(path.sep).join("/");
+
   fs.writeFileSync(arquivo, texto, "utf8");
 
   // `lab.md` tem historico proprio, e `validar.js` compara o digest do arquivo com a ultima

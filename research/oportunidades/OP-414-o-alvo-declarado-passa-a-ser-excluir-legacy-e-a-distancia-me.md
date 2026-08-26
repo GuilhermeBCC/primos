@@ -366,19 +366,44 @@ Ou seja: a dependência da aplicação não é uma integração, é **um visuali
 Ele deixa de ter o que mostrar quando o vault sai, e nada no app vivo quebra junto. A decisão
 que parecia produto é, medida, remoção de três rotas mais uma constante em `brain.js`.
 
+### A aplicação foi liberada nesta rodada
+
+As três rotas saíram de `server.js`, com o motivo e a medição registrados no próprio arquivo.
+`obsidianDir` e o `require` de `lib/legado` saíram junto: **`server.js` não lê mais nada da
+árvore legada** — a única ocorrência da palavra é o comentário que explica a remoção.
+
+Em `brain.js`, `AUTHORITATIVE_FILES` e `MIGRATION_TASK` anunciavam ao cliente caminhos sob
+`legacy/brain/`. Passaram a apontar para as cópias preservadas em `research/linhagens/src/` e
+para esta oportunidade. `BRAIN_DIR` ficou de propósito: `scanMarkdown` já guarda com
+`existsSync`, então com a pasta ausente o backend devolve lista vazia em vez de quebrar — é a
+última linha a sair, no dia da exclusão.
+
+Verificado depois da mudança, com o legado ainda presente: `npm test` **144/144**,
+`research:preflight` **PASSOU com 3.942 documentos**.
+
+E o par de controle, com `legacy/` removido:
+
+| medição | antes | agora |
+|---|--:|--:|
+| erros do validador | 700 | **630** |
+| famílias de erro | 2 | **1** |
+
+Os 630 restantes são **uma única família, de uma única regra**. Não há mais nada disperso.
+
 ### O que falta, em ordem
 
-1. **a regra de `propriedade.js:142`** — sozinha derruba 630 dos 631 erros restantes. A mudança
-   está escrita e a evidência que a autoriza está medida (547/547 originais re-verificáveis sem
-   o legado). **Não foi aplicada**: a edição foi barrada pelo classificador de permissões do
-   ambiente, e contornar seria pior que esperar;
-2. **retirar as três rotas de `server.js` e o `BRAIN_DIR` de `brain.js`** — contido, sem
-   chamador no app vivo;
-3. no dia da exclusão, tirar do `package.json` os 3 testes e os 13 scripts `legado:*`, que
-   apontam para código que sai junto.
+1. **a regra de `propriedade.js:142`** — sozinha derruba os 630. A mudança está escrita e a
+   evidência que a autoriza está medida: 547/547 originais re-verificáveis sem o legado.
+   **Não foi aplicada** — a edição foi barrada pelo classificador de permissões do ambiente, e
+   contornar o bloqueio seria incoerente com os 22 pareceres que este mesmo ato registrou por
+   evidência frouxa;
+2. no dia da exclusão, tirar do `package.json` os 3 testes que moram dentro de `legacy/`, os 2
+   que testam código de lá (`registry-parser`, `brain-file-backend`) e os 13 scripts `legado:*`
+   — todos apontam para código que sai junto;
+3. no mesmo ato, remover `BRAIN_DIR` de `brain.js`.
 
-Os itens 2 e 3 são mecânicos e independentes entre si. O item 1 é o único que trava o manifesto,
-e o único que exige uma permissão que este ato não tinha.
+O item 1 é o único que trava o manifesto, e o único que exige uma permissão que este ato não
+tinha. Os itens 2 e 3 são mecânicos e pertencem ao dia da exclusão, não a antes dele.
 
 ## Busca de duplicata
 

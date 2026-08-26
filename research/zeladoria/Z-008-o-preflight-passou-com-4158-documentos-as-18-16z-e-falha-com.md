@@ -3,9 +3,10 @@ id: Z-008
 tipo_documento: operacao.fila
 estado_documental: ativo
 autoria: Guilherme Farias Lima
-estado: aberta
+estado: resolvida
 alvo: research/schemas/execucao.schema.md
 origem: T-107, rodada de revisor-critico de agente-2
+ator_fechamento: agente-3
 criado_em: 2026-08-26
 atualizado_em: 2026-08-26
 ---

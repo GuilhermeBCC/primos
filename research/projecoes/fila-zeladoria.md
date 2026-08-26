@@ -11,14 +11,14 @@ atualizado_em: 2026-08-26
 
 > Projecao regeneravel por `node research/ferramentas/zeladoria.js fila`. Nao edite.
 
-**Abertas: 1.** Esta fila termina toda rodada em zero — ver
+**Abertas: 0.** Esta fila termina toda rodada em zero — ver
 [[research/governanca/papeis/zelador.md]].
 
 | item | alvo do conserto | titulo |
 |---|---|---|
-| Z-008 | `research/schemas/execucao.schema.md` | o preflight passou com 4158 documentos as 18:16Z e falha com 10 erros as 18:37Z: research/ferramentas/harness/ e research/schemas/execucao.schema.md entraram sem research-meta, sem historico companheiro e com tipo_documento que validar.js nao conhece |
+| — | — | *fila zerada* |
 
-## Fechadas: 7
+## Fechadas: 8
 
 Ficam listadas para que `promovida` sem oportunidade seja visivel — ver `F6`.
 
@@ -31,3 +31,4 @@ Ficam listadas para que `promovida` sem oportunidade seja visivel — ver `F6`.
 | Z-005 | resolvida | — |
 | Z-006 | resolvida | — |
 | Z-007 | resolvida | — |
+| Z-008 | resolvida | — |

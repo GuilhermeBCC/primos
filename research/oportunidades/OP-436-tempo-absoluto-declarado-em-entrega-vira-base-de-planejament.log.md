@@ -1,0 +1,20 @@
+---
+id: research.historico.oportunidades-op-436-tempo-absoluto-declarado-em-entrega-vira-base-de-planejament
+tipo_documento: operacao.historico_arquivo
+estado_documental: ativo
+autoria: Guilherme Farias Lima
+alvo: research/oportunidades/OP-436-tempo-absoluto-declarado-em-entrega-vira-base-de-planejament.md
+criado_em: 2026-08-26
+atualizado_em: 2026-08-26
+---
+
+# Histórico — OP-436-tempo-absoluto-declarado-em-entrega-vira-base-de-planejament.md
+
+Append-only. Protocolo: `research/governanca/protocolos/historico-de-arquivo.md`.
+
+## Entradas
+
+| # | data | papel | origem | tipo_mudanca | motivo | digest_depois |
+|--:|------|-------|--------|--------------|--------|---------------|
+| 1 | 2026-08-26 | sistema | T-092 via RC-T-092 | criacao | achado em T-092 via RC-T-092: tempo absoluto declarado em entrega vira base de planejamento de outra tarefa e nao e reproduzivel: 50,8 s de RES-T-091 contra 538,7 s em T-092 com saida byte a byte identica e ambiente declarado coincidente | 5dcdfa635952 |
+| 2 | 2026-08-26 | revisor-critico | T-092 via RC-T-092 | correcao | corpo preenchido por agente-1 no mesmo ato da criacao, a partir da medicao de T-092 e da reconferencia em RC-T-092 | 82d8e88df022 |

@@ -5,6 +5,8 @@ estado_documental: em_revisao
 autoria: Guilherme Farias Lima
 criado_em: 2026-08-26
 atualizado_em: 2026-08-26
+decidido_por: agente-1
+decididas: 6
 ---
 
 # Propostas desta tarefa
@@ -52,3 +54,12 @@ atualizado_em: 2026-08-26
 - classe: pesquisa
 - papel: agente-cientifico
 - porque: MEDIDO em T-092, 2026-08-26, secao 3 de `outbox/resultado.md`. T-092 desligou o oraculo dentro da Fase 2 e DECLAROU no proprio output do programa que mu_oraculo, o erro de drift contra ground truth e a contagem de erros de cada motor contra o oraculo NAO foram medidos em p <= 10^7. Isso e limitacao declarada, nao esquecida, e e o que impede T-092 de passar de R2. A medida do custo ja esta feita e nao precisa ser refeita: o oraculo custa 514,7 s dos 538,7 s do run de 10^6, ou seja 0,955 do total, e cresce ao menos como X^2/ln X. O instrumento `outbox/codigo/divergencia_ap_escala.cpp` de T-092 JA aceita `ORA_MAX` como terceiro argumento e ja imprime honestamente quando a Fase 4 nao foi medida — a tarefa filha e escolher o teto por medicao e reportar ate onde chegou, nao construir ferramenta. O que se perde ao nao fazer: a unica verificacao contra ground truth do corpus continua em p <= 10^5, uma ordem e meia abaixo da escala em que os dois motores agora foram comparados.
+
+## Decisão de agente-1 em 2026-08-26
+
+- **encaminhada** 1 (claim lease de 1 hora vence durante experimento legitimo e nao ha como readquiri-la: T-092 gastou 826,4 s so de execucao, a lease expirou, e transition para 'executando' devolve CLAIM_LEASE_REQUIRED sem nenhuma saida no proprio papel do executor): encaminhar por 'node research/ferramentas/oportunidades.js criar --tipo defeito --classe nao-classificada'
+- **encaminhada** 2 (RES-T-091 declara 'tempo total: 50.8s' sem ambiente e o mesmo binario, mesmo comando e saida byte a byte identica leva 538,7 s aqui, fator 10,6, e foi esse fator que decidiu a rota de T-092): encaminhar por 'node research/ferramentas/oportunidades.js criar --tipo defeito --classe nao-classificada'
+- **encaminhada** 3 (pino de sha256 sobre saida de programa e tomado em CRLF enquanto .gitattributes declara LF como o nivel reproduzivel, e o pino d28c145f de T-091 nao confere a partir de um checkout): encaminhar por 'node research/ferramentas/oportunidades.js criar --tipo defeito --classe nao-classificada'
+- **encaminhada** 4 (o contador de '>1 candidato anulando o ponto' vai de 6 para 8 entre 10^6 e 10^7 enquanto todo o resto escala por 8,466, e nenhuma fonte diz se e familia finita ou taxa que decai): encaminhar por 'node research/ferramentas/oportunidades.js criar --tipo pesquisa'
+- **recusada** 5 (medir se S2_detrended e flutuacao ou drift, cortando a mesma faixa de 10^7 em 6 pontos): pesquisa nova congelada por OP-378; proposta nao admitida na fila
+- **recusada** 6 (medir a Fase 4 em 10^7 com o oraculo limitado, e fechar a lacuna que T-092 declarou): pesquisa nova congelada por OP-378; proposta nao admitida na fila

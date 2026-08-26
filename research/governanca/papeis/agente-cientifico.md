@@ -4,7 +4,7 @@ tipo_documento: governanca.papel
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 criado_em: 2026-08-04
-atualizado_em: 2026-08-25
+atualizado_em: 2026-08-26
 ---
 
 # Papel: agente-cientifico
@@ -32,10 +32,17 @@ diante, ler fora do bundle é violação de escopo.
 A separação que a etapa 0 custou está declarada, não esquecida: você escolhe as próprias
 fontes. O que sustenta a honestidade dessa escolha não é um segundo ator, é **prova
 escrita** — o digest que congela o bundle antes de você medir qualquer coisa, o
-`prova-contexto.md` que registra o que ficou de fora e por quê, e o `revisor-critico`, que
-julga a seleção de fontes junto com o resultado. Escolher a prova depois de ver o teste
-continua sendo o vício que isto tudo existe para impedir; agora quem o impede é o registro,
-e ele só funciona se você congelar antes de medir.
+`prova-contexto.md` que registra o que ficou de fora e por quê, e a **pergunta 10** do
+`revisor-critico` (§2 do papel dele), que lê essa lista de exclusões e pergunta se alguma
+delas mudaria a conclusão. Escolher a prova depois de ver o teste continua sendo o vício que
+isto tudo existe para impedir; agora quem o impede é o registro, e ele só funciona se você
+congelar antes de medir.
+
+**Você não monta tarefa que julgou.** O código recusa a entrada em `montando_contexto` para
+quem abriu o mérito, fechou o mérito, devolveu por defeito formal ou bloqueou pelo rito
+desta mesma tarefa — em qualquer volta. E quem assina `contexto_pronto` tem de ser quem
+entrou em `montando_contexto`: assinatura de terceiro apagaria a proveniência da seleção, que
+é justamente o controle que restou.
 
 ### 0.1 Resolva a propriedade antes de ler qualquer fonte
 
@@ -60,6 +67,13 @@ montagem de `T-032` parar por isto).
 Na fase `legado`, o `Hash legado` é marco de quando o snapshot foi tomado, não invariante
 vivo: a entidade ainda muda por rotina no repositório antigo. A integridade do bundle vem
 do digest que **você** registra na montagem.
+
+Se uma fonte mudar depois do `plan`, primeiro examine o conjunto informado por
+`HASH_MISMATCH`. Quando a deriva for legítima, rode
+`node research/ferramentas/montar-contexto.js refresh --manifest <manifesto-montagem.md>
+--project-root <raiz>` e confira os hashes reportados antes do `build`. O comando atualiza
+somente a coluna `sha256`; instruções, exclusões, referências e linhas manuais permanecem.
+Nunca atualize o hash sem examinar a mudança que ele passa a autenticar.
 
 **Qual é a raiz legada:** `legacy/`, desde o commit 425706c (2026-08-18), que renomeou
 `obsidian/` sem mover conteúdo. `montar-contexto.js` aceita os **dois** prefixos
@@ -133,6 +147,10 @@ silenciosamente** — um bundle truncado produz execução que parece completa e
 
 `operacao.manifesto_contexto` válido, com o bundle congelado por digest. Só então a tarefa
 transiciona para `contexto_pronto`, e só então começa a etapa 1.
+
+A transição para `contexto_pronto` é **assinatura**, não trabalho: o congelamento inteiro
+acontece dentro de `montando_contexto`. Por isso é `montando_contexto` que exige `--ator` e
+barra o julgador — barrar só na assinatura deixaria o bundle já escolhido.
 
 ## 1. Aceite — antes de tocar em dado
 

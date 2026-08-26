@@ -4,7 +4,7 @@ tipo_documento: governanca.papel
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 criado_em: 2026-08-04
-atualizado_em: 2026-08-20
+atualizado_em: 2026-08-26
 ---
 
 # Papeis da Nova Arquitetura
@@ -99,9 +99,22 @@ lab, ou proposta de encerramento com desfecho `abandonada`. Detalhe em
 
 Executa a tarefa, e **monta o proprio contexto antes** — a montagem e a etapa 0 do papel,
 nao um papel a parte. Ate 2026-08-25 ela era o papel `montador-contexto`, aposentado por
-medicao: 12 tarefas paradas em `contexto_pendente` esperando um segundo ator, contra zero
-em `contexto_pronto`. O handoff era o gargalo, e a etapa que ele protegia continua inteira
-— o que mudou e quem a executa.
+decisao do dono. A etapa continua inteira; o que mudou e quem a executa, e o ganho e uma
+rodada de despertar por tarefa em vez de duas.
+
+**A medicao que foi citada na hora da decisao nao a sustentava, e isso esta registrado aqui
+de proposito.** Alegou-se "12 tarefas paradas em `contexto_pendente` contra zero em
+`contexto_pronto`". As 12 tinham sido despejadas ali por um ato administrativo unico, em 2,2
+segundos, duas horas antes da leitura — saida em bloco do congelamento de `OP-378`, nao
+espera por montador. E o ledger completo diz o contrario do que se concluiu:
+`contexto_pronto`, que E o estado de handoff, tem 100 passagens com **mediana de 24
+minutos**; `contexto_pendente` tem mediana de 4 minutos com cauda longa alimentada por
+criacao em lote. O zero em `contexto_pronto` e o que uma fila de prioridade estrita produz
+por construcao — aquela faixa e drenada antes de qualquer montagem nova comecar.
+
+A decisao fica de pe pelo motivo que sobra: **uma ordem por tarefa em vez de duas**, com
+quadro de 4 a 5 atores por dia. O que nao fica de pe e a afirmacao de que o handoff era o
+gargalo medido.
 
 ### Faz — etapa 0, montagem (era `montador-contexto`)
 
@@ -228,7 +241,8 @@ os tres papeis de criacao ficam fora delas porque criar trabalho nao e julgar en
 | critico != executor | transicao para `em_revisao` | ninguem julga o merito do que produziu |
 | integrador != executor | transicao para `concluida` | ninguem atesta o rito do que produziu |
 | integrador != critico | transicao para `concluida` | dois pareceres do mesmo ator sao um parecer escrito duas vezes |
-| executor != julgador **ja na montagem** | transicao para `contexto_pronto` | montar e a etapa 0 de executar, e quem julgou nao escolhe as fontes do conserto do proprio veredito |
+| executor != julgador **ja na montagem** | transicao para `montando_contexto` | montar e a etapa 0 de executar, e quem julgou nao escolhe as fontes do conserto do proprio veredito. Quatro julgadores contam: quem abriu o merito, quem o fechou, quem devolveu e quem bloqueou pelo rito |
+| quem assina == quem montou | transicao para `contexto_pronto` | sem isto o julgador montava o bundle inteiro em `montando_contexto` e pedia a um terceiro que carimbasse — e `ator_montagem` gravava o carimbador |
 
 ### A exclusao aposentada, e o que ficou no lugar
 
@@ -240,8 +254,15 @@ repetir.
 O que ela protegia — "quem escolhe as fontes nao mede dentro delas" — deixou de ser
 garantido por separacao de atores e passa a ser garantido por **prova escrita**: o bundle e
 congelado por digest antes da execucao comecar, `prova-contexto.md` registra o que foi
-excluido e por que, e o `revisor-critico` julga a selecao de fontes junto com o resultado. A
-troca e declarada, nao esquecida: perdeu-se um refutador independente, ganhou-se uma etapa
+excluido e por que, e o `revisor-critico` julga a selecao de fontes junto com o resultado.
+
+Esse terceiro item e o unico que exige alguem fazer alguma coisa, e por um dia ele foi
+ficcao: a norma o afirmava aqui e o documento do `revisor-critico` nao pedia nada disso. Ele
+existe desde 2026-08-26 como a **pergunta 10** de `revisor-critico.md` §2, conferivel contra
+a lista de exclusoes de `prova-contexto.md`. Se essa pergunta sair de la, a troca deixa de
+existir e esta secao volta a mentir.
+
+A troca e declarada, nao esquecida: perdeu-se um refutador independente, ganhou-se uma etapa
 que nao espera por um segundo ator.
 
 As exclusoes montador x critico e montador x integrador deixaram de existir como categoria

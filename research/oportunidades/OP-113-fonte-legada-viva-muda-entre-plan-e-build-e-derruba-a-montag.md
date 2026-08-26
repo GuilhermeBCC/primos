@@ -5,7 +5,7 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: divergencia-nao-comparada
-estado: aberta
+estado: encerrada
 origem: T-044 (agente-1, montador-contexto)
 papel_alvo: montador-contexto
 criado_em: 2026-08-16
@@ -14,7 +14,7 @@ medido_em:
   - research/tarefas/T-044/bundle/arquivos/obsidian/brain/.research/STATE.md@1abcb23d25b0
   - research/tarefas/T-044/bundle/arquivos/obsidian/brain/REGISTRY.md@6b62cde389b4
   - research/tarefas/T-044/manifesto-montagem.md@ffb5458b3b5a
-atualizado_em: 2026-08-16
+atualizado_em: 2026-08-26
 ---
 
 # OP-113 — fonte legada viva muda entre plan e build e derruba a montagem inteira com HASH_MISMATCH: em T-044 um autocommit reescreveu REGISTRY.md 2 min depois do plan e o plano de 41 fontes teve de ser refeito
@@ -131,4 +131,17 @@ Nenhuma cobre "a fonte legada mudou entre `plan` e `build`". Nova.
 
 ## Decisão
 
-<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+**Encerrada em 2026-08-26.** `montar-contexto.js refresh` recalcula os hashes das fontes do
+manifesto existente e reporta cada mudança, sem regenerar o documento. A recuperação preserva
+instruções, exclusões, referências e linhas de arquivo acrescentadas manualmente; uma segunda
+execução sem nova deriva é idempotente. `HASH_MISMATCH` também aponta explicitamente essa rota,
+mas continua bloqueando o `build` até o montador examinar e aceitar a mudança.
+
+O comando `node --test --test-name-pattern "OP-113|OP-427"
+research/testes/operacao.test.js` passou **2/2**. A regressão altera duas fontes depois do
+plano, preserva uma instrução e uma exclusão manuais, atualiza apenas os hashes, monta o bundle
+e confirma zero mudanças na segunda atualização.
+
+`OP-408` permanece aberta: `refresh` oferece a remontagem conservadora, mas não autoriza o
+executor a ignorar divergências fora da região editável nem define endereçamento regional
+estável.

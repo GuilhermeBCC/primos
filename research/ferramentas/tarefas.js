@@ -574,7 +574,7 @@ function exigirSeparacao(eventos, status, ator, previous) {
   // assinatura, e ali a exigencia extra e de CONTINUIDADE — quem assina e quem montou. Sem
   // a segunda, o julgador montava e pedia a um terceiro que carimbasse.
   if (status === "montando_contexto" || status === "contexto_pronto") {
-    if (criticoAbriu.includes(ator)) {
+    if (julgadoresDaEntrega.includes(ator)) {
       throw taskError("SEPARACAO_VIOLADA", `${ator} julgou esta tarefa (abriu ou fechou o merito, devolveu ou bloqueou pelo rito) e nao pode montar o contexto do conserto: montar e o passo 0 de executar, e quem julga nao executa dentro do proprio veredito (research/governanca/PAPEIS.md, segregacao minima).`);
     }
     if (status === "contexto_pronto") {

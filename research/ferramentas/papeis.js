@@ -34,15 +34,24 @@ const APOSENTADOS = Object.freeze({
   "montador-contexto": "agente-cientifico",
 });
 
+// Nome de papel reduzido a forma canonica ANTES de qualquer comparacao. Sem isto o portao
+// `PAPEL_APOSENTADO` era igualdade de string crua, e tres grafias passavam por ele:
+// `Montador-Contexto` (caixa), `aposentados/montador-contexto` (o diretorio-cemiterio virou
+// caminho valido para `fs.existsSync` em `oportunidades.js`) e `montador-contexto ` (espaco).
+// Qualquer uma cunhava tarefa VIVA com papel morto.
+function normalizarPapel(papel) {
+  return String(papel || "").trim().toLowerCase().replace(/^.*[/\\]/, "");
+}
+
 // O papel vivo que responde por um nome, seja ele vivo ou aposentado. Nome desconhecido volta
 // como veio: quem chamar decide se isso e erro — este modulo nao valida, so traduz.
 function resolverPapel(papel) {
   const nome = String(papel || "").trim();
-  return APOSENTADOS[nome] || nome;
+  return APOSENTADOS[normalizarPapel(nome)] || nome;
 }
 
 function papelAposentado(papel) {
-  return Object.prototype.hasOwnProperty.call(APOSENTADOS, String(papel || "").trim());
+  return Object.prototype.hasOwnProperty.call(APOSENTADOS, normalizarPapel(papel));
 }
 
-module.exports = { APOSENTADOS, papelAposentado, resolverPapel };
+module.exports = { APOSENTADOS, normalizarPapel, papelAposentado, resolverPapel };

@@ -4,7 +4,7 @@ tipo_documento: governanca.papel
 estado_documental: arquivado
 autoria: Guilherme Farias Lima
 criado_em: 2026-08-04
-atualizado_em: 2026-08-25
+atualizado_em: 2026-08-26
 ---
 
 # Papel: montador-contexto — APOSENTADO em 2026-08-25

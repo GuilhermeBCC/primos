@@ -12,6 +12,7 @@ const path = require("node:path");
 const { dataLocal, listMarkdownFiles, parseMarkdownFile } = require("./metadata");
 const { createHistory } = require("./historico");
 const { aferir, digestDe, formatarDeclaracao, resumo } = require("./evidencia");
+const { papelAposentado } = require("./papeis");
 
 const TYPES = new Set(["pesquisa", "defeito", "registro"]);
 
@@ -146,6 +147,12 @@ function createOpportunity({ titulo, tipo, origem, data, destino, classe, papelA
   if (!titulo) throw new Error("--titulo e obrigatorio");
   if (!origem) throw new Error("--origem e obrigatorio: nomeie a tarefa ou artefato onde apareceu");
   if (papelAlvo) {
+    // Separador de caminho e recusado ANTES do `existsSync`, e nao e paranoia: desde que
+    // `papeis/aposentados/` existe, `--papel-alvo aposentados/montador-contexto` encontraria
+    // arquivo e a OP nasceria apontando para um papel morto, que `resolverPapel` nao traduz
+    // e `planejar` cunharia numa tarefa viva. Papel e nome, nao caminho.
+    if (/[\\/]/.test(papelAlvo)) throw new Error(`--papel-alvo '${papelAlvo}' e caminho, nao nome de papel: use o nome simples, sem barra`);
+    if (papelAposentado(papelAlvo)) throw new Error(`--papel-alvo '${papelAlvo}' foi aposentado e nao recebe rota nova. Veja research/ferramentas/papeis.js para o papel que absorveu o trabalho.`);
     const doc = path.join(projectRoot(), "research", "governanca", "papeis", `${papelAlvo}.md`);
     if (!fs.existsSync(doc)) throw new Error(`--papel-alvo '${papelAlvo}' nao tem documento em research/governanca/papeis/: papel que nao existe nao recebe rota`);
   }

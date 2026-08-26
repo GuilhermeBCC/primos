@@ -4,7 +4,7 @@ tipo_documento: governanca.protocolo
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 criado_em: 2026-08-04
-atualizado_em: 2026-08-10
+atualizado_em: 2026-08-26
 ---
 
 # Fluxo Documental de Ponta a Ponta
@@ -26,19 +26,29 @@ npm run research:despertar -- --ator <ele> --reservar
 primeira atendida. A ordem não é arbitrária: fechar o que já foi pago vem antes de abrir
 frente nova, porque entrega parada é estoque em processo.
 
+As dez primeiras linhas são o array `PRIORIDADE` de `despertar.js`, na ordem exata. Ela
+estava incompleta até 2026-08-26: faltavam `devolvida` — que é a **primeira** —,
+`executando` e `reivindicada`, e a norma punha `contexto_pronto` em #4 quando no código ele
+é #7. Norma que erra a ordem de atendimento não descreve a fila, descreve outra.
+
 | # | condição | papel |
 |--:|---|---|
-| 1 | `resultado_entregue` | `revisor-critico` |
-| 2 | `em_conformidade` | `revisor-integrador` |
-| 3 | `em_revisao` | `revisor-critico` |
-| 4 | `contexto_pronto` | o papel escrito na tarefa (`agente-cientifico`) |
-| 5 | `montando_contexto`, `criada`, `contexto_pendente` | o mesmo papel escrito na tarefa: montar e a etapa 0 dele |
-| 6 | dois atores receberam a mesma ordem e o estado não mudou | `diretor` — decompor ou reescopar |
-| 7 | há tarefa `bloqueada` | `diretor` |
-| 8 | falha que o lab ainda não absorveu | `diretor` — registrar técnica descartada |
-| 9 | lab aberto sem tarefa viva | `diretor` — formular objeto e traçar plano |
-| 10 | oportunidade com `destino: lab` | `curador` |
-| 11 | vaga na fila e oportunidade elegível | `planejador` |
+| 1 | `devolvida` | o papel escrito na tarefa: consertar defeito formal é do executor |
+| 2 | `resultado_entregue` | `revisor-critico` |
+| 3 | `em_conformidade` | `revisor-integrador` |
+| 4 | `em_revisao` | `revisor-critico` |
+| 5 | `executando` | o papel escrito na tarefa — execução abandonada, lease expirada; readquira e retome |
+| 6 | `reivindicada` | o papel escrito na tarefa — reivindicada e abandonada; readquira e execute |
+| 7 | `contexto_pronto` | o papel escrito na tarefa (`agente-cientifico`) |
+| 8 | `montando_contexto` | o mesmo papel, e **só o ator que entrou na faixa**: a montagem pertence a quem a começou |
+| 9 | `criada` | o mesmo papel escrito na tarefa: montar é a etapa 0 dele |
+| 10 | `contexto_pendente` | idem |
+| 11 | dois atores receberam a mesma ordem e o estado não mudou | `diretor` — decompor ou reescopar |
+| 12 | há tarefa `bloqueada` | `diretor` |
+| 13 | falha que o lab ainda não absorveu | `diretor` — registrar técnica descartada |
+| 14 | lab aberto sem tarefa viva | `diretor` — formular objeto e traçar plano |
+| 15 | oportunidade com `destino: lab` | `curador` |
+| 16 | vaga na fila e oportunidade elegível | `planejador` |
 | — | nada atende | pare: fila vazia é estado legítimo |
 
 Antes de despachar, o seletor descarta candidatas e registra o motivo em `recusadas`: lease

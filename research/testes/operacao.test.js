@@ -2025,6 +2025,24 @@ test("nenhum dos quatro julgadores monta: quem abre, quem fecha, quem devolve, q
   assert.equal(readTask(root, "T-988").state.status, "contexto_pronto");
 });
 
+// O portao de papel aposentado era igualdade de string crua, e tres grafias passavam por
+// ele. `aposentados/montador-contexto` era a pior: desde que o cemiterio virou diretorio de
+// verdade, `oportunidades.js` encontrava o arquivo com `existsSync`, a OP nascia apontando
+// para um papel morto, e `planejar` cunhava uma tarefa VIVA com ele.
+test("papel aposentado nao entra por variacao de grafia nem por caminho", async (t) => {
+  const root = path.join(temporaryRoot(t), "tarefas");
+  for (const grafia of ["montador-contexto", "Montador-Contexto", "aposentados/montador-contexto", " montador-contexto "]) {
+    await assert.rejects(
+      createTask(root, { id: "T-300", title: "t", role: grafia, objective: "o", instructions: "i", morte: "falha se o papel morto entrar" }),
+      (e) => e.code === "PAPEL_APOSENTADO",
+      `grafia recusada: ${JSON.stringify(grafia)}`,
+    );
+  }
+  const { resolverPapel } = require("../ferramentas/papeis.js");
+  assert.equal(resolverPapel("aposentados/montador-contexto"), "agente-cientifico");
+  assert.equal(resolverPapel("agente-cientifico"), "agente-cientifico", "papel vivo passa intacto");
+});
+
 // OP-354: quem sai por `em_conformidade -> bloqueada` julgou o rito e nomeou o defeito. Ate
 // 2026-08-26 ele nao era registrado como julgador em lugar nenhum, e o fluxo lhe oferecia
 // montar e executar o conserto do defeito que ele mesmo apontou.

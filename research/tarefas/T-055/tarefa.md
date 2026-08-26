@@ -4,13 +4,13 @@ tipo_documento: operacao.tarefa
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tarefa_id: T-055
-estado_operacional: resultado_entregue
+estado_operacional: em_revisao
 papel: agente-cientifico
 classe: pesquisa
 prioridade: 6
 criterio_de_morte: Reler OP-107 e o corpus: se os artefatos (cdd5790, 5ae771b, claim_c6.py, c6_report.json) forem encontrados no repositorio, ou se aparecer no corpus medido UMA instancia que satisfaca a pratica (b), o achado 1 cai por si e o conserto vira outro — a tarefa registra isso e para, em vez de aplicar a reclassificacao.
 criado_em: 2026-08-16T19:32:14.045Z
-atualizado_em: 2026-08-25T22:41:19.070Z
+atualizado_em: 2026-08-26T04:05:27.130Z
 ---
 
 # T-055 — reclassificar o ansatz de Jacobi como falsificador imaginavel e aplicar as demais reescritas de escopo de RC-T-055

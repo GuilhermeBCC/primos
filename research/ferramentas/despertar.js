@@ -241,8 +241,9 @@ function registrarTentativa(dir, ator, estado) {
 // por muitas maos legitimamente.
 // OP-220: `ator_revisao` e `ator_devolucao` viraram CONJUNTOS -- eles lembram de
 // TODAS as voltas, nao so da corrente. Comparar com === contra um array e sempre
-// falso, e o filtro desapareceria em silencio. Aceita ambos os formatos porque
-// `ator_merito` e `ator_montagem` continuam singulares de proposito.
+// falso, e o filtro desapareceria em silencio. `ator_merito` virou conjunto em 2026-08-26
+// pela mesma razao; `ator_montagem` continua singular de proposito, porque so ha um
+// montador por volta e a transicao agora exige que ele seja quem assina.
 function envolve(campo, ator) {
   if (!campo || !ator) return false;
   return Array.isArray(campo) ? campo.includes(ator) : campo === ator;
@@ -356,8 +357,16 @@ function selecionar(root, ator, options = {}) {
       // A saida existe e ja e legal: `em_conformidade -> bloqueada` esta em NEXT, e
       // `bloqueada` fica fora de EXIGEM_ATOR, entao a separacao nao a barra. O que faltava
       // era alguem SABER que ela precisa ser usada.
+      // O esgotamento so vale contra QUEM ESTA PEDINDO. Enquanto este teste ficou no topo do
+      // laco, dois julgadores apenas ACORDANDO e sendo barrados tiravam a tarefa da fila de
+      // todo mundo — inclusive do executor elegivel, que recebia "sem ator elegivel" sendo
+      // ele proprio o ator elegivel. Antes da aposentadoria do montador isso era inalcancavel
+      // nas faixas de montagem, que nao gravavam recusa; agora esta armado exatamente sobre o
+      // passivo. O ator corrente tem de estar entre os barrados para a tarefa ser declarada
+      // esgotada, e por isso a decisao desce para depois dos filtros de elegibilidade.
       const barrados = atoresBarrados(dirTarefa, tarefa.status);
-      if (barrados.size >= ATORES_ANTES_DE_ESCALAR) {
+      const esgotada = barrados.size >= ATORES_ANTES_DE_ESCALAR && barrados.has(ator);
+      if (esgotada) {
         recusadas.push({ id: tarefa.id, motivo: `${[...barrados].join(", ")} foram barrados por separacao em '${tarefa.status}': sem ator elegivel (esgotamento)` });
         muradas.push({ tarefa, bateram: [...barrados], esgotada: true });
         continue;
@@ -371,6 +380,13 @@ function selecionar(root, ator, options = {}) {
       // continua elegivel para retomar depois de uma interrupcao.
       if (faixa.estado === "montando_contexto" && tarefa.ator_montagem_em_curso && tarefa.ator_montagem_em_curso !== ator) {
         recusadas.push({ id: tarefa.id, motivo: `montagem em curso por ${tarefa.ator_montagem_em_curso}; ${ator} nao pode montar concorrentemente a mesma tarefa` });
+        // `registrarRecusa` faltava aqui, e era a UNICA das cinco recusas vizinhas sem ele.
+        // A consequencia media: `montando_contexto` nao usa claim lease, entao nao ha
+        // expiracao que devolva a tarefa; sem recusa gravada, `atoresBarrados` fica em zero e
+        // o esgotamento nunca dispara; e a tarefa nao e servida a ninguem, para sempre. T-078
+        // ficou orfa assim em 2026-08-25, que e a livelock de `montando_contexto` que T-001
+        // produziu e `bloqueada` existe para impedir, reentrando por outra porta.
+        registrarRecusa(dirTarefa, ator, tarefa.status);
         continue;
       }
       // A separacao e verificada AQUI, na selecao, e nao so na transicao. Entregar a tarefa
@@ -402,7 +418,7 @@ function selecionar(root, ator, options = {}) {
       // parecer, quem fecha `em_revisao -> em_conformidade` afirma que o merito esta julgado, e
       // nem sempre sao o mesmo ator. Medido em T-069 (OP-219): agente-3 abriu, agente-1 fechou,
       // e o despertar seguinte ofereceu `revisor-integrador` a agente-1 — um ator nos dois eixos.
-      if (faixa.estado === "em_conformidade" && (envolve(tarefa.ator_revisao, ator) || (tarefa.ator_merito && tarefa.ator_merito === ator))) {
+      if (faixa.estado === "em_conformidade" && (envolve(tarefa.ator_revisao, ator) || envolve(tarefa.ator_merito, ator))) {
         recusadas.push({ id: tarefa.id, motivo: `${ator} julgou o merito desta tarefa (abriu ou fechou o degrau em_revisao) e nao pode atestar a conformidade; aguarda terceiro ator` });
         registrarRecusa(dirTarefa, ator, tarefa.status);
         continue;

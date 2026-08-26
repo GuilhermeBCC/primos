@@ -277,6 +277,20 @@ seguir investigando seria.
 Não julgue o que propôs. Proposta recusada pelo revisor não volta para discussão nesta
 tarefa.
 
+## 9.6 Artefatos reprodutíveis opcionais
+
+Quando a execução produzir código ou tabelas necessários para regenerar a evidência, grave-os
+na outbox. O papel autoriza, como saídas opcionais, somente estes padrões tipados:
+
+- `outbox/codigo/*.js`, `outbox/codigo/*.py`, `outbox/codigo/*.cpp` e
+  `outbox/codigo/*.sh`;
+- `outbox/tabelas/*.txt`, `outbox/tabelas/*.csv`, `outbox/tabelas/*.tsv` e
+  `outbox/tabelas/*.json`.
+
+O `*` substitui um único nome de arquivo, nunca um diretório. A tarefa também pode ampliar
+`outbox_opcional` com caminhos concretos previstos na montagem. Saída opcional é autorizada,
+mas não é cobrada para entregar quando o experimento legitimamente não a produz.
+
 ## 10. Nunca
 
 - consultar fonte fora do bundle **depois de congelá-lo**: na etapa 1 o bundle é o mundo,

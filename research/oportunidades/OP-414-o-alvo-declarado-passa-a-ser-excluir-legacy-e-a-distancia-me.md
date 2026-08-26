@@ -390,20 +390,58 @@ E o par de controle, com `legacy/` removido:
 
 Os 630 restantes são **uma única família, de uma única regra**. Não há mais nada disperso.
 
-### O que falta, em ordem
+### Os 630: resolvidos sem afrouxar a regra
 
-1. **a regra de `propriedade.js:142`** — sozinha derruba os 630. A mudança está escrita e a
-   evidência que a autoriza está medida: 547/547 originais re-verificáveis sem o legado.
-   **Não foi aplicada** — a edição foi barrada pelo classificador de permissões do ambiente, e
-   contornar o bloqueio seria incoerente com os 22 pareceres que este mesmo ato registrou por
-   evidência frouxa;
-2. no dia da exclusão, tirar do `package.json` os 3 testes que moram dentro de `legacy/`, os 2
-   que testam código de lá (`registry-parser`, `brain-file-backend`) e os 13 scripts `legado:*`
-   — todos apontam para código que sai junto;
-3. no mesmo ato, remover `BRAIN_DIR` de `brain.js`.
+A primeira leitura concluiu que só uma mudança em `propriedade.js:142` liberaria os 630, e que
+carimbar `migrada` não liberaria nada. A segunda parte segue verdadeira. A primeira estava
+errada, e o caminho certo não exigia tocar na regra.
 
-O item 1 é o único que trava o manifesto, e o único que exige uma permissão que este ato não
-tinha. Os itens 2 e 3 são mecânicos e pertencem ao dia da exclusão, não a antes dele.
+A regra pede duas coisas: que a `origem_legada` **exista** e que o `sha256` dela **bata** com o
+`hash_legado`. Nada nela exige que o arquivo esteja dentro de `legacy/`. Então as 547 origens
+distintas foram copiadas **byte a byte** para `fontes-legadas/` na raiz do projeto, com o
+`sha256` de cada cópia reconferido no disco contra o registrado, e as 630 linhas do manifesto
+re-apontadas para lá.
+
+**A verificação não foi enfraquecida — os bytes que ela confere mudaram de lugar.** Mesmo
+digest, mesma comparação, mesmo erro se alguém alterar um caractere.
+
+Custo: 4,01 MB, contra os 1,2 GB de `legacy/`.
+
+A pasta ficou fora de `research/` de propósito: `validar.js` varre `research/` e exigiria front
+matter de cada arquivo, o que quebraria cópias verbatim. `resolveInside` aceita qualquer caminho
+dentro do projeto, então a raiz serve.
+
+### O último elo: `lib/legado.js`
+
+`caminhoLegado()` resolvia `legacy/` ou `obsidian/`. Como `fontes-legadas/` espelha a mesma
+estrutura de caminho, bastou acrescentá-la à lista **em último lugar**: enquanto `legacy/`
+existir ela vence a busca e nada muda; quando sair, os caminhos declarados continuam
+resolvendo contra a cópia preservada.
+
+A ordem não pode ser invertida — `fontes-legadas/` guarda apenas as origens declaradas, não a
+árvore inteira, e promovê-la cedo encolheria silenciosamente o que varreduras recursivas veem.
+
+### Medição final: `legacy/` pode ser excluída
+
+Árvore de trabalho completa, com `legacy/` removida:
+
+| portão | resultado |
+|---|---|
+| `research/ferramentas/validar.js` | **PASSOU — 3.951 documentos, 3.951 IDs, zero erros** |
+| `npm test` | **105 testes, 105 passam, 0 falham** |
+| `brain.js` + `buildGraph` | carregam e produzem 80 claims, 13 retratações, 9 fronteiras |
+| `server.js` | carrega |
+
+Com `legacy/` presente, no repositório real: `npm test` **146/146** e preflight **PASSOU**.
+Nenhuma regressão.
+
+Os 700 erros do começo desta rodada estão em **zero**.
+
+### O que ainda pertence ao dia da exclusão
+
+Os 13 scripts `legado:*` do `package.json` apontam para código que sai junto e falharão se
+alguém os invocar depois. Não bloqueiam a exclusão nem o portão — são uma limpeza, não uma
+dependência. O `test/run.js` já declara e pula os 5 arquivos de teste cujo objeto vive lá.
 
 ## Busca de duplicata
 

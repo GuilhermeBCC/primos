@@ -16,18 +16,37 @@ const { spawnSync } = require("node:child_process");
 const RAIZ = path.resolve(__dirname, "..");
 
 const ARQUIVOS = [
-  "test/brain-file-backend.test.js",
-  "test/registry-parser.test.js",
   "research/testes/nucleo.test.js",
   "research/testes/operacao.test.js",
-  // Estes tres testam ferramentas que existem apenas dentro de `legacy/`. Saem junto com ela.
+];
+
+// Arquivos cujo OBJETO de teste vive dentro de `legacy/`. Enquanto a pasta existir eles rodam
+// normalmente e reprovam como qualquer outro; quando ela sair, saem junto, porque nao sobra o
+// que exercitar. A lista e explicita para que a dependencia fique declarada em vez de virar
+// falha misteriosa no dia da exclusao.
+//
+// - os tres de `_governanca/tests` moram dentro da pasta e testam `lease-lock.js` e
+//   `ledger-operacional.js`, que so existem la;
+// - `registry-parser` executa `legacy/scripts/validate_registry.js` como subprocesso;
+// - `brain-file-backend` exercita o backend contra o conteudo de `legacy/brain/`.
+const DEPENDEM_DO_LEGADO = [
+  "test/brain-file-backend.test.js",
+  "test/registry-parser.test.js",
   "legacy/labs/_governanca/tests/lease-lock.test.js",
   "legacy/labs/_governanca/tests/ledger-operacional.test.js",
   "legacy/labs/_governanca/tests/template_contract.test.js",
 ];
 
-const presentes = ARQUIVOS.filter((rel) => fs.existsSync(path.join(RAIZ, rel)));
-const ausentes = ARQUIVOS.filter((rel) => !presentes.includes(rel));
+const legadoPresente = fs.existsSync(path.join(RAIZ, "legacy"));
+const candidatos = legadoPresente ? [...ARQUIVOS, ...DEPENDEM_DO_LEGADO] : ARQUIVOS;
+
+const presentes = candidatos.filter((rel) => fs.existsSync(path.join(RAIZ, rel)));
+const ausentes = candidatos.filter((rel) => !presentes.includes(rel));
+
+if (!legadoPresente) {
+  console.log(`[suite] \`legacy/\` ausente: ${DEPENDEM_DO_LEGADO.length} arquivo(s) cujo objeto de teste vive la nao foram executados:`);
+  for (const rel of DEPENDEM_DO_LEGADO) console.log(`  - ${rel}`);
+}
 
 if (ausentes.length) {
   console.log(`[suite] ${ausentes.length} arquivo(s) de teste ausente(s), pulados:`);

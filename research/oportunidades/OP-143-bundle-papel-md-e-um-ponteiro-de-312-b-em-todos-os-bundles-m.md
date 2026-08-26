@@ -5,7 +5,7 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: divergencia-nao-comparada
-estado: aberta
+estado: encerrada
 origem: T-056 (agente-3, montador-contexto)
 papel_alvo: montador-contexto
 criado_em: 2026-08-17
@@ -14,7 +14,7 @@ medido_em:
   - research/tarefas/T-056/bundle/instrucoes.md@24072c8bbfa8
   - research/tarefas/T-056/bundle/papel.md@87891b384a02
   - research/tarefas/T-056/manifesto-montagem.md@fde34dca4318
-atualizado_em: 2026-08-17
+atualizado_em: 2026-08-26
 ---
 
 # OP-143 — bundle/papel.md e um ponteiro de 312 B em todos os bundles, mas o papel do montador promete o arquivo do papel integral: em T-056 o papel real tem 7.484 B e so chega por arquivos/
@@ -101,4 +101,12 @@ Nenhuma cobre este eixo.
 
 ## Decisão
 
-<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+**Encerrada em 2026-08-26 pelo conserto integral.** `mountContext` resolve o papel vivo
+(inclusive o sucessor de nome aposentado), autentica sua origem e grava o texto completo em
+`bundle/papel.md`, com `fonte_papel` e `fonte_papel_sha256`. Isso independe de o manifesto
+ter incluído manualmente o caminho normativo, fechando também o caso de `T-050` para bundles
+novos.
+
+A regressão comparou o papel fonte com `bundle/papel.md` e encontrou o texto integral. Na
+medição descartável do papel diretor, o componente passou a **6.177 bytes** e o bundle inteiro
+ficou em **530.709 de 1.000.000 bytes**.

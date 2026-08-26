@@ -5,7 +5,7 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 alvo: research/governanca/papeis/agente-cientifico.md
 criado_em: 2026-08-04
-atualizado_em: 2026-08-04
+atualizado_em: 2026-08-26
 ---
 
 # Histórico — agente-cientifico.md
@@ -22,3 +22,4 @@ Append-only. Protocolo: `research/governanca/protocolos/historico-de-arquivo.md`
 | 4 | 2026-08-12 | arquiteto | fluxo descrito pelo dono | correcao | executor passa a propor tarefa e oportunidade pela outbox; confirmar e dever do revisor | 9307acc851c8 |
 | 5 | 2026-08-25 | arquiteto | OP-403 | correcao | OP-403 mostrou que cmd.exe consome o acento circunflexo em execSync e pode fabricar proveniencia; o papel agora exige Git por argv e guarda antes/depois distinto. | 49fd6e399b5d |
 | 6 | 2026-08-25 | arquiteto | aposentadoria de montador-contexto, 2026-08-25 | consolidacao | aposentadoria do papel montador-contexto em 2026-08-25: montagem virou etapa 0 do agente-cientifico e este documento foi alinhado ao fluxo sem remover o registro historico do papel anterior | 2f8329a3431e |
+| 7 | 2026-08-26 | arquiteto | OP-249, OP-251 e OP-344 | correcao | o papel passou a declarar padroes tipados opcionais para codigo e tabelas reprodutiveis e esclareceu que a montagem pode acrescentar caminhos concretos | 437bbea2e4ca |

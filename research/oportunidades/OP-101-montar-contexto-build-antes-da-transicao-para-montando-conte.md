@@ -5,7 +5,7 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: divergencia-nao-comparada
-estado: aberta
+estado: encerrada
 origem: T-042 (agente-1, montador-contexto)
 papel_alvo: montador-contexto
 criado_em: 2026-08-15
@@ -14,7 +14,7 @@ medido_em:
   - research/tarefas/T-042/bundle/instrucoes.md@3cb8ec580e6b
   - research/tarefas/T-042/bundle/prova-contexto.md@4dca09f527fa
   - research/tarefas/T-042/manifesto-montagem.md@8d3748324bc2
-atualizado_em: 2026-08-15
+atualizado_em: 2026-08-26
 ---
 
 # OP-101 — montar-contexto build antes da transicao para montando_contexto produz bundle que a porta BUNDLE_NOT_READY recusa, e a mensagem 'Hash da tarefa diverge' se le como corrupcao e nao como ordem errada
@@ -115,4 +115,14 @@ Nenhuma cobre "montar antes de transicionar invalida o bundle". Nova.
 
 ## Decisão
 
-<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+**Encerrada em 2026-08-26, absorvida pelo agrupamento `OP-157` + `OP-273` + `OP-420`.** A
+saída estrutural prevista no item 3 foi aplicada: estado e relógio operacional não integram
+mais o digest do contrato. Portanto uma transição intermediária não converte uma fotografia
+íntegra em falso `BUNDLE_NOT_READY`.
+
+A ordem normativa continua sendo
+`contexto_pendente -> montando_contexto -> montar -> contexto_pronto`, agora documentada em
+`research/governanca/protocolos/ciclo-tarefa.md`. A porta também deixou de emitir a mensagem
+ambígua única: distingue hash da fotografia adulterada, digest declarado incompatível com a
+fotografia e contrato vivo substantivamente diferente. A suíte completa após essa mudança
+passou **90/90**.

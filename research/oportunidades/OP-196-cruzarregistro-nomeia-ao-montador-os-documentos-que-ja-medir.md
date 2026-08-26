@@ -5,7 +5,7 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: residuo-de-conserto
-estado: aberta
+estado: encerrada
 origem: T-049 (agente-3, montador-contexto)
 papel_alvo: montador-contexto
 criado_em: 2026-08-19
@@ -13,7 +13,7 @@ medido_em:
   - AGENTS.md@8981c1de132b
   - research/tarefas/T-049/bundle/contexto.md@3e77d58cbc21
   - research/tarefas/T-049/manifesto-montagem.md@2f5edd45a227
-atualizado_em: 2026-08-19
+atualizado_em: 2026-08-26
 ---
 
 # OP-196 — cruzarRegistro nomeia ao montador os documentos que ja mediram a entidade e nao congela nenhum, e a tabela vive em manifesto-montagem.md, fora do bundle: OP-027 foi encerrada com um conserto que informa o montador e nao o executor
@@ -113,4 +113,11 @@ Nova.
 
 ## Decisão
 
-<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+**Encerrada em 2026-08-26 pela saída 1, com semântica explícita de aviso.** A tabela
+`Registro que ja mediu estas entidades` do plano agora é copiada para
+`bundle/prova-contexto.md`. O executor vê caminho, entidade, sinal e título, sem que parecer
+ou oportunidade anterior seja promovido automaticamente a fonte ou veredito.
+
+A regressão montou um bundle com cruzamento não vazio para `C-020` e confirmou a seção e a
+entidade dentro da prova, sem intervenção manual. Isso satisfaz o critério de morte mantendo
+neutro o selo de precedente.

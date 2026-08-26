@@ -5,7 +5,7 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: divergencia-nao-comparada
-estado: aberta
+estado: encerrada
 origem: T-065 (agente-3, montador-contexto)
 papel_alvo: montador-contexto
 criado_em: 2026-08-18
@@ -13,7 +13,7 @@ medido_em:
   - research/tarefas/T-063/outbox/contagem-carries.py@f1d7dc1717a5
   - research/tarefas/T-063/outbox/resultado.md@bc986b5992d5
   - research/tarefas/T-065/outbox/contagem-carries.py@2f2188731941
-atualizado_em: 2026-08-18
+atualizado_em: 2026-08-26
 ---
 
 # OP-174 — montar-contexto.js nao congela .py nem .csv de outbox de tarefa concluida: o bundle de T-065 nao pode carregar o contador que T-063 escreveu, e o executor filho reescreve do zero
@@ -101,4 +101,16 @@ A tarefa derivada **falha** se:
 
 ## Decisão
 
-<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+**Encerrada em 2026-08-26.** `montar-contexto.js` agora reconhece por caminho artefatos sob
+`research/tarefas/T-NNN/outbox/` quando — e somente quando — a tarefa produtora está
+`concluida`. Assim `.py` e `.csv` não precisam fingir identidade documental em front matter,
+mas uma outbox ainda mutável continua fora do bundle.
+
+O comando `node --test --test-name-pattern "OP-174|OP-249 OP-251 OP-344"
+research/testes/operacao.test.js` passou **2/2**. A regressão monta um bundle com código e
+dados de uma tarefa concluída e depois troca a produtora para `executando`, quando a mesma
+rota volta a responder `null`.
+
+`OP-151` e `OP-153` permanecem abertas: esta correção torna os produtores congeláveis, mas
+não infere automaticamente referências escritas em prosa nem reconstrói a versão histórica
+que produziu um número antigo.

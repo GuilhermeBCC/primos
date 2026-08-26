@@ -5,7 +5,7 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: residuo-de-conserto
-estado: aberta
+estado: encerrada
 origem: T-057 (proposta 5 do executor agente-1, confirmada por agente-2 no parecer RC-T-057)
 papel_alvo: montador-contexto
 criado_em: 2026-08-19
@@ -17,7 +17,7 @@ medido_em:
   - research/tarefas/T-057/bundle/arquivos/research/governanca/papeis/diretor.md@590023eadeed
   - research/tarefas/T-057/bundle/instrucoes.md@704a5710d11d
   - research/tarefas/T-057/bundle/papel.md@3f9c179db8ff
-atualizado_em: 2026-08-19
+atualizado_em: 2026-08-26
 ---
 
 # OP-213 — bundle do papel diretor nao congela propor.js nem o formato de propostas.md, e o papel nao consegue produzir a saida que diretor.md secao 6 exige so com o bundle
@@ -98,4 +98,13 @@ Buscado em `research/oportunidades/` por `bundle`, `montar-contexto`, `ferrament
 
 ## Decisao
 
-<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+**Encerrada em 2026-08-26 junto de `OP-143` e `OP-196`.** O papel diretor passou a declarar
+uma única rota compatível com isolamento: escreve tarefas, oportunidades, atualizações e
+encerramentos em `outbox/propostas.md`, no formato de `research/ferramentas/propor.js`; outro
+ator confirma e as ferramentas canônicas fazem a escrita global.
+
+O planejador de contexto extrai do próprio papel os caminhos `research/ferramentas/*.js`,
+congela-os e fecha seus `require()` relativos. A medição descartável produziu **41 fontes**,
+incluindo `propor.js`, `tarefas.js` e `metadata.js`, em **530.709 bytes**; portanto não
+estourou o teto. A allowlist marcou `propostas.md` como opcional e a regressão passou sem
+leitura fora do bundle.

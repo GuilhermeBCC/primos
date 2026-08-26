@@ -13,6 +13,7 @@ const fs = require("node:fs");
 const path = require("node:path");
 const { TextDecoder } = require("node:util");
 const { dataLocal, parseMarkdownFile } = require("./metadata.js");
+const { resolverPapel } = require("./papeis.js");
 const { ownershipByEntity, parseOwnershipFile, validateOwnership } = require("./propriedade.js");
 const { resolveWithin, taskContractDigest } = require("./tarefas.js");
 
@@ -41,6 +42,19 @@ function validRelative(value, label) {
   const relative = stripTicks(value);
   if (!relative || path.isAbsolute(relative) || relative.includes("\0") || relative.split("/").some((part) => !part || part === "..") || /[*?\[\]]/.test(relative)) throw bundleError("INVALID_PATH", `${label} invalido: ${value}`);
   return relative;
+}
+function validOutboxPolicy(value, label) {
+  const policy = stripTicks(value);
+  if (!policy.includes("*")) return validRelative(policy, label);
+  // Padrao e uma capacidade maior que caminho concreto. Aceitamos somente um basename
+  // tipado (`diretorio/*.ext`): nao ha `**`, wildcard de diretorio, extensao livre nem
+  // subarvore implicita. O caminho efetivo ainda passa por `validRelative` antes do match.
+  if (path.isAbsolute(policy) || policy.includes("\0") || /[?\[\]]/.test(policy)
+    || policy.split("/").some((part) => !part || part === "..")
+    || !/^(?:[a-z0-9][a-z0-9_-]*\/)+\*\.[a-z0-9][a-z0-9_-]*$/i.test(policy)) {
+    throw bundleError("INVALID_PATH", `${label} invalido: ${value}`);
+  }
+  return policy;
 }
 function splitRow(line) {
   const cells = []; let current = "";
@@ -95,6 +109,7 @@ function parseAssemblyManifest(file) {
   const files = table(parsed.body, "Arquivos");
   const exclusions = table(parsed.body, "Exclusoes");
   const unresolved = table(parsed.body, "Referencias nao resolvidas");
+  const crossReferences = table(parsed.body, "Registro que ja mediu estas entidades");
   const instructions = section(parsed.body, "Instrucoes");
   if (!instructions) throw bundleError("INVALID_MANIFEST", "Secao Instrucoes vazia.");
   const outbox = Array.isArray(meta.outbox) ? meta.outbox.map((item, index) => validRelative(item, `outbox[${index}]`)) : [];
@@ -102,9 +117,9 @@ function parseAssemblyManifest(file) {
   // Ausente em manifesto antigo, e ausencia vira lista vazia: bundle montado antes desta
   // chave continua legivel, com a allowlist toda obrigatoria como era.
   const outboxOpcional = Array.isArray(meta.outbox_opcional)
-    ? meta.outbox_opcional.map((item, index) => validRelative(item, `outbox_opcional[${index}]`))
+    ? meta.outbox_opcional.map((item, index) => validOutboxPolicy(item, `outbox_opcional[${index}]`))
     : [];
-  return { parsed, meta, files, exclusions, unresolved, instructions, outbox, outboxOpcional };
+  return { parsed, meta, files, exclusions, unresolved, crossReferences, instructions, outbox, outboxOpcional };
 }
 
 function authoritativePath(record) {
@@ -117,6 +132,20 @@ function researchFrameworkSource(projectRoot, entity, requested) {
   if (!fs.existsSync(file)) return null;
   const metadata = parseMarkdownFile(file).metadata;
   if (!metadata?.id || String(metadata.id) !== String(entity)) return null;
+  return { origin: "research", file };
+}
+
+// Artefato de uma outbox concluida tem identidade pelo caminho e imutabilidade pelo estado
+// terminal da tarefa que o produziu. Exigir front matter em `.py`/`.csv` apagava justamente
+// a parte regeneravel de uma entrega; aceitar tarefa viva congelaria material ainda mutavel.
+function artefatoOutboxConcluida(projectRoot, requested) {
+  const match = requested.match(/^research\/tarefas\/(T-\d{3})\/outbox\/(.+)$/);
+  if (!match) return null;
+  const file = resolveWithin(projectRoot, requested, "artefato de outbox");
+  const taskPath = resolveWithin(projectRoot, `research/tarefas/${match[1]}/tarefa.md`, "tarefa produtora");
+  if (!fs.existsSync(file) || !fs.existsSync(taskPath)) return null;
+  const task = parseMarkdownFile(taskPath).metadata;
+  if (task?.tarefa_id !== match[1] || task?.estado_operacional !== "concluida") return null;
   return { origin: "research", file };
 }
 
@@ -153,16 +182,17 @@ function resolveSources(spec, projectRoot, ownership) {
     if (!entity || !/^[0-9a-f]{64}$/.test(item.sha256 || "") || seen.has(requested)) throw bundleError("INVALID_MANIFEST", `Linha de arquivo invalida: ${requested}`);
     seen.add(requested); const owner = records.get(entity);
     const framework = owner ? null : researchFrameworkSource(projectRoot, entity, requested);
-    const legada = owner || framework ? null : entidadeLegada(projectRoot, requested);
-    if (!owner && !framework && !legada) {
+    const outboxArtifact = owner || framework ? null : artefatoOutboxConcluida(projectRoot, requested);
+    const legada = owner || framework || outboxArtifact ? null : entidadeLegada(projectRoot, requested);
+    if (!owner && !framework && !outboxArtifact && !legada) {
       // Ausencia do manifesto NAO e mais motivo de irresolucao — ver `entidadeLegada`. O que
       // sobra aqui e ausencia com caminho que reivindica o lado `research/` sem registro.
       unresolved.push({ referencia: entity, motivo: `entidade ausente do manifesto de propriedade e caminho fora de legacy/ ou obsidian/: ${requested}` });
       exclusions.push({ caminho: requested, motivo: "propriedade nao resolvida" });
       continue;
     }
-    const origin = framework?.origin || legada?.origin || owner.origem_atual;
-    const authoritative = framework || legada ? requested : authoritativePath(owner);
+    const origin = framework?.origin || outboxArtifact?.origin || legada?.origin || owner.origem_atual;
+    const authoritative = framework || outboxArtifact || legada ? requested : authoritativePath(owner);
     if (!authoritative) { unresolved.push({ referencia: entity, motivo: `origem ${origin} sem caminho autoritativo` }); exclusions.push({ caminho: requested, motivo: "caminho autoritativo ausente" }); continue; }
     if (requested !== authoritative) throw bundleError("OWNERSHIP_MISMATCH", `${entity}: solicitado ${requested}, mas ${origin} possui ${authoritative}.`);
     const file = resolveWithin(projectRoot, requested, "fonte");
@@ -246,9 +276,21 @@ function saidasDoPapel(projectRoot, rolePath) {
   const abs = path.join(projectRoot, rolePath);
   if (!fs.existsSync(abs)) return [];
   const achadas = new Set();
-  for (const m of fs.readFileSync(abs, "utf8").matchAll(/`outbox\/([a-z0-9-]+\.md)`/g)) achadas.add(m[1]);
+  for (const m of fs.readFileSync(abs, "utf8").matchAll(/`outbox\/([^`\r\n]+)`/g)) {
+    try { achadas.add(validOutboxPolicy(m[1], "saida declarada pelo papel")); } catch { /* mencao em prosa, nao politica */ }
+  }
   achadas.delete("resultado.md");
   return [...achadas].sort();
+}
+
+// Ferramenta nomeada pelo proprio papel faz parte do mundo necessario para cumpri-lo. A
+// lista nasce do documento normativo, nao de uma tabela paralela por papel; o fechamento de
+// `require()` abaixo traz as dependencias. OP-213 mediu o diretor obrigado a produzir
+// propostas sem receber `propor.js`, que define o formato autorizado.
+function ferramentasDoPapel(projectRoot, rolePath) {
+  const abs = path.join(projectRoot, rolePath);
+  if (!fs.existsSync(abs)) return [];
+  return [...new Set([...fs.readFileSync(abs, "utf8").matchAll(/`(research\/ferramentas\/[a-z0-9-]+\.js)`/g)].map((m) => m[1]))].sort();
 }
 
 // `preparar-linhagem.js` grava, por documento preparado em `linhagens/<pfx>/<ID>.md`, um
@@ -431,8 +473,9 @@ function planContext(options) {
   // enquanto ainda pode decidir o que incluir.
   const cruzamento = cruzarRegistro(projectRoot, options.entities || []);
 
-  const rolePath = `research/governanca/papeis/${role}.md`;
-  for (const sourcePath of [...NORMATIVE_PATHS, rolePath]) {
+  const liveRole = resolverPapel(role);
+  const rolePath = `research/governanca/papeis/${liveRole}.md`;
+  for (const sourcePath of [...NORMATIVE_PATHS, rolePath, ...ferramentasDoPapel(projectRoot, rolePath)]) {
     const absolute = resolveWithin(projectRoot, sourcePath, "norma");
     if (!fs.existsSync(absolute)) { exclusions.push({ caminho: sourcePath, motivo: "norma ou papel ausente" }); continue; }
     const metadata = parseMarkdownFile(absolute).metadata;
@@ -503,6 +546,8 @@ function mountContext(options) {
   const ownership = validateOwnership(parseOwnershipFile(ownershipPath), projectRoot);
   const sources = resolveSources(spec, projectRoot, ownership);
   const manifestSource = textFile(manifestPath, "manifesto de montagem"), ownershipSource = textFile(ownershipPath, "manifesto de propriedade");
+  const liveRole = resolverPapel(spec.meta.papel), rolePath = `research/governanca/papeis/${liveRole}.md`;
+  const roleSource = textFile(resolveWithin(projectRoot, rolePath, "papel integral"), rolePath);
   // `ownershipSource` sai da soma de `totalBytes` porque ele e lido para VALIDAR, nao para
   // entregar: nenhuma linha copia `ownershipSource` para o bundle — so `sources.resolved` vai
   // para `arquivos/`. O que ele produz e o `sha256` do hash-pin em `prova-contexto.md`.
@@ -525,7 +570,7 @@ function mountContext(options) {
   // Medido em 2026-08-15 (OP-095): `propriedade.md` estava em 181.935 B (18,2% do teto de
   // 1.000.000 B) — acima dos 168.024 B que a propria OP-095 tinha medido horas antes, prova de
   // que o arquivo cresce por rotina e nao pelo lote de nenhuma tarefa especifica.
-  const totalBytes = task.bytes + manifestSource.bytes + Buffer.byteLength(spec.instructions) + sources.resolved.reduce((sum, item) => sum + item.bytes, 0);
+  const totalBytes = task.bytes + roleSource.bytes + manifestSource.bytes + Buffer.byteLength(spec.instructions) + sources.resolved.reduce((sum, item) => sum + item.bytes, 0);
   if (totalBytes > maxBytes) throw bundleError("CONTEXT_TOO_LARGE", `Contexto exige ${totalBytes} bytes, acima de ${maxBytes}; nenhum conteudo foi truncado.`);
   const bundleId = `bundle:${crypto.randomUUID()}`, assembledAt = new Date().toISOString();
   const contextBody = sources.resolved.map((item) => `## ${item.path}\n\n${item.text.trimEnd()}`).join("\n\n");
@@ -534,10 +579,15 @@ function mountContext(options) {
     "## Fontes incorporadas", "", tableMd(["entidade", "path", "origin", "sha256", "bytes"], sources.resolved.map((item) => ({ entidade: item.entity, path: item.path, origin: item.origin, sha256: item.sha256, bytes: item.bytes }))), "",
     "## Exclusoes", "", tableMd(["caminho", "motivo"], sources.exclusions), "",
     "## Referencias nao resolvidas", "", tableMd(["referencia", "motivo"], sources.unresolved), "",
+    ...(spec.crossReferences.length ? [
+      "## Registro que ja mediu estas entidades", "",
+      "> Aviso de precedentes localizados pelo cruzamento do registro; presença aqui não é apoio nem veredito.", "",
+      tableMd(["caminho", "entidades", "via", "titulo"], spec.crossReferences), "",
+    ] : []),
     `Total de bytes de origem: ${totalBytes}. Limite: ${maxBytes}.`,
   ].join("\n");
   const proofMd = mdFront({ id: `${bundleId}:prova-contexto`, tipo_documento: "avaliacao.auditoria", estado_documental: "final", autoria: "Guilherme Farias Lima", gerado_por: spec.meta.papel, bundle_id: bundleId, tarefa_sha256: task.sha256, tarefa_contrato_sha256: taskContractDigest(task.content), manifesto_propriedade_sha256: ownershipSource.sha256, contexto_sha256: sha256(contextMd) }, "Prova de contexto", proofBody);
-  const roleMd = mdFront({ id: `${bundleId}:papel`, tipo_documento: "governanca.papel", estado_documental: "final", autoria: "Guilherme Farias Lima", gerado_por: spec.meta.papel, bundle_id: bundleId, papel: spec.meta.papel }, "Papel", `Papel autorizado: **${spec.meta.papel}**.`);
+  const roleMd = mdFront({ id: `${bundleId}:papel`, tipo_documento: "governanca.papel", estado_documental: "final", autoria: "Guilherme Farias Lima", gerado_por: spec.meta.papel, bundle_id: bundleId, papel: spec.meta.papel, fonte_papel: rolePath, fonte_papel_sha256: roleSource.sha256 }, "Papel", `Papel autorizado: **${spec.meta.papel}**.\n\nFonte congelada integralmente de \`${rolePath}\`:\n\n${roleSource.text.trimEnd()}`);
   const instructionsMd = mdFront({ id: `${bundleId}:instrucoes`, tipo_documento: "operacao.briefing", estado_documental: "final", autoria: "Guilherme Farias Lima", gerado_por: spec.meta.papel, bundle_id: bundleId }, "Instrucoes", `${spec.instructions}\n\n${REGRA_AFIRMACAO}\n\n${REGRA_CRITERIO_MORTE}`);
   const manifestMd = mdFront({ id: bundleId, tipo_documento: "operacao.manifesto_contexto", estado_documental: "final", autoria: "Guilherme Farias Lima", gerado_por: spec.meta.papel, bundle_id: bundleId, assembled_at: assembledAt, tarefa_id: taskMeta.tarefa_id, papel: spec.meta.papel, limite_bytes: maxBytes }, "Manifesto do bundle", `## Componentes\n\n- tarefa.md\n- papel.md\n- instrucoes.md\n- contexto.md\n- prova-contexto.md\n- manifesto.md\n- arquivos/\n- outbox/\n\n## Outbox permitida\n\n${marcar(spec.outbox, spec.outboxOpcional || [])}`);
   const outboxManifest = mdFront({ id: `${bundleId}:outbox`, tipo_documento: "operacao.manifesto_contexto", estado_documental: "ativo", autoria: "Guilherme Farias Lima", gerado_por: spec.meta.papel, bundle_id: bundleId }, "Outbox permitida", marcar(spec.outbox, spec.outboxOpcional || []));
@@ -555,11 +605,16 @@ function mountContext(options) {
 function validateOutboxWrite(bundlePath, relative) {
   const allowed = lerAllowlist(parseMarkdownFile(path.join(path.resolve(bundlePath), "outbox", "MANIFESTO.md")).body);
   const normalized = validRelative(relative, "saida");
-  if (!allowed.some((a) => a.nome === normalized)) throw bundleError("OUTBOX_DENIED", `Saida nao autorizada: ${normalized}`);
+  const matches = (policy) => {
+    if (!policy.includes("*")) return policy === normalized;
+    const escaped = policy.replace(/[.+^${}()|[\]\\]/g, "\\$&").replace("*", "[^/]+");
+    return new RegExp(`^${escaped}$`, "i").test(normalized);
+  };
+  if (!allowed.some((a) => matches(a.nome))) throw bundleError("OUTBOX_DENIED", `Saida nao autorizada: ${normalized}`);
   return resolveWithin(path.join(path.dirname(path.resolve(bundlePath)), "outbox"), normalized, "saida");
 }
 function parseFlags(argv) { const [command, ...rest] = argv, flags = {}; for (let i = 0; i < rest.length; i += 2) { if (!rest[i]?.startsWith("--") || rest[i + 1] === undefined) throw bundleError("INVALID_ARGUMENT", "Flags invalidas."); flags[rest[i].slice(2)] = rest[i + 1]; } return { command, flags }; }
 function main(argv = process.argv.slice(2)) { const { command, flags } = parseFlags(argv); let result; const common = { taskDir: flags["task-dir"], projectRoot: flags["project-root"], ownershipPath: flags.ownership, entities: flags.entities ? flags.entities.split(",").filter(Boolean) : [], outbox: flags.outbox ? flags.outbox.split(",").filter(Boolean) : undefined }; if (command === "plan") result = planContext({ ...common, output: flags.output }); else if (command === "assemble") { const plan = planContext(common); const bundle = mountContext({ taskDir: common.taskDir, projectRoot: common.projectRoot, manifestPath: plan.output, ownershipPath: common.ownershipPath, maxBytes: flags["max-bytes"] ? Number(flags["max-bytes"]) : undefined }); result = { plan, bundle }; } else if (command === "build") result = mountContext({ taskDir: flags["task-dir"], projectRoot: flags["project-root"], manifestPath: flags.manifest, ownershipPath: flags.ownership, output: flags.output, maxBytes: flags["max-bytes"] ? Number(flags["max-bytes"]) : undefined }); else if (command === "validate-outbox") result = { path: validateOutboxWrite(flags.bundle, flags.path) }; else throw bundleError("INVALID_ARGUMENT", "Uso: montar-contexto.js plan|assemble|build|validate-outbox."); process.stdout.write(`${JSON.stringify(result, null, 2)}\n`); }
 
-module.exports = { CORE_ENTITIES, cruzarRegistro, DEFAULT_MAX_BYTES, lerAllowlist, mountContext, planContext, requireRelativos, saidasDoPapel, sha256, validateOutboxWrite };
+module.exports = { artefatoOutboxConcluida, CORE_ENTITIES, cruzarRegistro, DEFAULT_MAX_BYTES, ferramentasDoPapel, lerAllowlist, mountContext, planContext, requireRelativos, saidasDoPapel, sha256, validateOutboxWrite };
 if (require.main === module) { try { main(); } catch (error) { process.stderr.write(`[${error.code || "ERROR"}] ${error.message}\n`); process.exitCode = 1; } }

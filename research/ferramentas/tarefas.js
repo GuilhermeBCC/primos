@@ -430,7 +430,13 @@ function listTasks(root, options = {}) {
       // Quem FECHOU o degrau de merito, que nem sempre e quem o abriu. Sem este campo o
       // despertar serviria a ordem de integrador a quem acabou de afirmar que o merito esta
       // julgado — medido em T-069 (OP-219), com agente-3 abrindo e agente-1 fechando.
-      ator_merito: atorDe(tarefa.events, "em_conformidade", "em_revisao"),
+      //
+      // CONJUNTO desde 2026-08-26, pela mesma razao de `ator_revisao` duas linhas acima e
+      // com o mesmo defeito medido: singular, o campo so lembrava de quem fechou por ULTIMO,
+      // enquanto `exigirSeparacao` compara contra o conjunto de TODAS as voltas. A seleção
+      // oferecia a tarefa a quem fechou a volta 1 e a transicao estourava depois — barato
+      // antes, caro agora, porque a faixa oferecida ja inclui a montagem inteira.
+      ator_merito: atoresDe(tarefa.events, "em_conformidade", "em_revisao"),
       // Quem devolveu por defeito formal. Sem este campo o despertar serviria a ordem de
       // conserto ao proprio integrador que a devolveu, e a recusa so apareceria na transicao.
       ator_devolucao: atoresDe(tarefa.events, "devolvida"),
@@ -517,7 +523,14 @@ function ultimaTransicaoPara(eventos, estadoDestino) {
 // papel `montador-contexto` (2026-08-25) montar deixou de ser papel e virou o passo 0 do
 // papel que executa, entao esse ator e, na rota normal, o proprio executor. O registro
 // continua: proveniencia nao depende de haver exclusao para defender.
-const EXIGEM_ATOR = new Set(["contexto_pronto", "reivindicada", "executando", "resultado_entregue", "em_revisao", "em_conformidade", "devolvida", "concluida", "falhou"]);
+//
+// `montando_contexto` entrou na lista no mesmo dia, ao ser medido que sem ele a guarda nova
+// era teatro: o congelamento do bundle acontece INTEIRO dentro de `montando_contexto`
+// (`agente-cientifico.md` §0.7 -- "so entao a tarefa transiciona"), e barrar so em
+// `contexto_pronto` deixava o julgador escolher todas as fontes e um terceiro ator assinar
+// por ele. Pior, `ator_montagem` passava a projetar o assinante, e o ledger gravava o
+// montador errado.
+const EXIGEM_ATOR = new Set(["montando_contexto", "contexto_pronto", "reivindicada", "executando", "resultado_entregue", "em_revisao", "em_conformidade", "devolvida", "concluida", "falhou"]);
 
 // Tres exclusoes, e cada uma tem uma razao propria:
 //
@@ -546,13 +559,29 @@ function exigirSeparacao(eventos, status, ator, previous) {
   const devolvedores = atoresDe(eventos, "devolvida");
   const criticoAbriu = atoresDe(eventos, "em_revisao");
   const criticoFechou = atoresDe(eventos, "em_conformidade", "em_revisao");
-  const julgadoresDaEntrega = [...devolvedores, ...criticoAbriu, ...criticoFechou];
+  // Quem saiu por `em_conformidade -> bloqueada` (a aresta de OP-354) julgou o rito, achou o
+  // defeito e o nomeou. Ate esta linha ele nao era registrado como julgador em lugar nenhum:
+  // o fluxo lhe oferecia montar e executar o conserto do defeito que ele mesmo apontou, e
+  // com a montagem virando etapa 0 isso deixou de ter um segundo ator no meio.
+  const bloquearamNoRito = atoresDe(eventos, "bloqueada", "em_conformidade");
+  const julgadoresDaEntrega = [...devolvedores, ...criticoAbriu, ...criticoFechou, ...bloquearamNoRito];
   // Montar e o passo 0 de executar: quem esta barrado de executar ja e barrado aqui, antes
   // de gastar a montagem. O executor de voltas anteriores NAO e barrado — remontar o
   // contexto do proprio conserto passou a ser exatamente o trabalho dele.
-  if (status === "contexto_pronto") {
+  //
+  // As DUAS portas da montagem, e a ordem entre elas e o ponto: `montando_contexto` e onde o
+  // trabalho acontece, e e ali que o julgador tem de parar. `contexto_pronto` e so a
+  // assinatura, e ali a exigencia extra e de CONTINUIDADE — quem assina e quem montou. Sem
+  // a segunda, o julgador montava e pedia a um terceiro que carimbasse.
+  if (status === "montando_contexto" || status === "contexto_pronto") {
     if (julgadoresDaEntrega.includes(ator)) {
-      throw taskError("SEPARACAO_VIOLADA", `${ator} julgou esta tarefa (abriu ou fechou o merito, ou devolveu pelo rito) e nao pode montar o contexto do conserto: montar e o passo 0 de executar, e quem julga nao executa dentro do proprio veredito (research/governanca/PAPEIS.md, segregacao minima).`);
+      throw taskError("SEPARACAO_VIOLADA", `${ator} julgou esta tarefa (abriu ou fechou o merito, devolveu ou bloqueou pelo rito) e nao pode montar o contexto do conserto: montar e o passo 0 de executar, e quem julga nao executa dentro do proprio veredito (research/governanca/PAPEIS.md, segregacao minima).`);
+    }
+    if (status === "contexto_pronto") {
+      const montou = atorDe(eventos, "montando_contexto");
+      if (montou && montou !== ator) {
+        throw taskError("SEPARACAO_VIOLADA", `${montou} montou este bundle e ${ator} esta assinando por ele. Quem assina 'contexto_pronto' e quem montou: assinatura de terceiro apagaria a proveniencia da selecao de fontes, que e o unico controle que sobrou no lugar de 'executor != montador'.`);
+      }
     }
     return;
   }

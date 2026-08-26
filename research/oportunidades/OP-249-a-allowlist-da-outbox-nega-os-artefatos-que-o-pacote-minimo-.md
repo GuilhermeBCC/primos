@@ -5,13 +5,13 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: divergencia-nao-comparada
-estado: aberta
+estado: encerrada
 origem: T-075 (agente-3, revisor-integrador)
 papel_alvo: montador-contexto
 criado_em: 2026-08-20
 medido_em:
   - research/tarefas/T-075/outbox/codigo/verifica.js@4ab27420417c
-atualizado_em: 2026-08-20
+atualizado_em: 2026-08-26
 ---
 
 # OP-249 — a allowlist da outbox nega os artefatos que o pacote minimo do revisor-integrador exige: em T-075 validate-outbox recusa codigo/verifica.js e tabelas/saida_verificacao.txt, as duas unicas fontes executaveis da entrega
@@ -105,4 +105,12 @@ caso de pe.
 
 ## Decisão
 
-<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+**Encerrada em 2026-08-26, pela causa-raiz compartilhada com `OP-251` e `OP-344`.** O papel
+`agente-cientifico` passou a declarar padrões opcionais tipados para código e tabelas, e a
+montagem os deriva da norma. `validateOutboxWrite` aceita, por exemplo,
+`codigo/verifica.js` e `tabelas/saida_verificacao.txt`, sem aceitar outra extensão ou uma
+subárvore não declarada.
+
+O comando `node --test --test-name-pattern "OP-249 OP-251 OP-344|as saidas opcionais|allowlist
+da outbox separa" research/testes/operacao.test.js` passou **3/3**. A regressão também nega
+`codigo/hack.exe`, `codigo/sub/hack.js`, extensão de tabela não autorizada e travessia `../`.

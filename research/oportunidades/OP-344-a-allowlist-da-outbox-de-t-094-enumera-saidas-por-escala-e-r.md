@@ -5,7 +5,7 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: divergencia-nao-comparada
-estado: aberta
+estado: encerrada
 origem: T-094 (RC-T-094, revisor-critico: agente-3)
 papel_alvo: montador-contexto
 criado_em: 2026-08-21
@@ -13,7 +13,7 @@ medido_em:
   - research/tarefas/T-094/bundle/arquivos/research/governanca/papeis/agente-cientifico.md@9307acc851c8
   - research/tarefas/T-094/bundle/outbox/MANIFESTO.md@3ff56601bb73
   - research/tarefas/T-094/outbox/resultado.md@08ff571dabb6
-atualizado_em: 2026-08-21
+atualizado_em: 2026-08-26
 ---
 
 # OP-344 — a allowlist da outbox de T-094 enumera saidas por escala e recusa o controle de reproducao a 10^6 que agente-cientifico secao 5 manda fazer: o passo que a entrega chama de controle mais forte ficou sem stdout conferivel
@@ -109,4 +109,11 @@ julgar que e a mesma medicao, feche esta e anote a diferenca em `OP-249`.
 
 ## Decisão
 
-<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+**Encerrada em 2026-08-26, pela mesma causa-raiz de `OP-249`.** Saídas reprodutíveis deixaram
+de depender da enumeração prévia de cada escala: o padrão tipado `tabelas/*.txt` autoriza
+um controle novo como `tabelas/saida_1e6.txt`, enquanto `codigo/*.js` autoriza scripts novos
+sem liberar executáveis ou diretórios descendentes.
+
+O comando `node --test --test-name-pattern "OP-249 OP-251 OP-344|as saidas opcionais|allowlist
+da outbox separa" research/testes/operacao.test.js` passou **3/3**, incluindo os casos de
+aceite e as negações de fronteira.

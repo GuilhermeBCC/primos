@@ -5,7 +5,7 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: divergencia-nao-comparada
-estado: aberta
+estado: encerrada
 origem: T-077 (montagem, agente-2)
 papel_alvo: montador-contexto
 criado_em: 2026-08-20
@@ -16,7 +16,7 @@ medido_em:
   - research/tarefas/T-077/bundle/instrucoes.md@a514bada4efc
   - research/tarefas/T-077/manifesto-montagem.md@bddd178dadad
   - research/tarefas/T-077/outbox/codigo/analise.js@06a1bc9df9fa
-atualizado_em: 2026-08-20
+atualizado_em: 2026-08-26
 ---
 
 # OP-251 — o montador PODE ampliar a allowlist da outbox pelo front matter do manifesto e as instrucoes de T-076 dizem ao executor que nao pode: em T-077 outbox_opcional com codigo/analise.js e tabelas/saida_analise.txt passou em validate-outbox sem tocar em ferramenta nenhuma
@@ -108,4 +108,11 @@ fora de um bundle, esta mede uma afirmação falsa congelada dentro de outro.
 
 ## Decisão
 
-<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+**Encerrada em 2026-08-26, absorvida no conserto conjunto de `OP-249` e `OP-344`.** A norma
+agora diz explicitamente que `outbox_opcional` pode ser ampliada na montagem com caminhos
+concretos. A regressão monta um bundle com `controles/resumo.dat`, confirma que esse caminho
+é aceito e que `controles/outro.dat` permanece negado.
+
+O bundle congelado de `T-076` permanece como registro histórico; ele não foi reescrito. O
+comando `node --test --test-name-pattern "OP-249 OP-251 OP-344|as saidas opcionais|allowlist
+da outbox separa" research/testes/operacao.test.js` passou **3/3**.

@@ -84,7 +84,7 @@ test("tarefa cria estrutura completa e percorre apenas o plano operacional exato
   const taskText = fs.readFileSync(path.join(tasks, "T-001", "tarefa.md"), "utf8");
   assert.match(taskText, /tipo_documento: operacao\.tarefa/); assert.match(taskText, /estado_documental: ativo/); assert.match(taskText, /autoria: Guilherme Farias Lima/);
   await transitionTask(tasks, "T-001", "contexto_pendente");
-  await transitionTask(tasks, "T-001", "montando_contexto");
+  await transitionTask(tasks, "T-001", "montando_contexto", { ator: "executor-teste" });
   const bundle = path.join(tasks, "T-001", "bundle"), contextText = "---\nid: bundle:test:contexto\ntipo_documento: operacao.manifesto_contexto\nestado_documental: final\nautoria: Guilherme Farias Lima\n---\n\n# Contexto\n";
   fs.writeFileSync(path.join(bundle, "contexto.md"), contextText);
   fs.writeFileSync(path.join(bundle, "manifesto.md"), "---\nid: bundle:test\ntipo_documento: operacao.manifesto_contexto\nestado_documental: final\nautoria: Guilherme Farias Lima\ntarefa_id: T-001\n---\n");
@@ -141,6 +141,8 @@ test("retomada repara projecao apos crash e entrega evento idempotente", async (
 async function fixture(t) {
   const root = temporaryRoot(t), tasks = path.join(root, "tarefas");
   await createTask(tasks, { morte: "criterio de teste: a asercao seguinte nao se sustenta", id: "T-007", title: "Executar", objective: "Executar validacao.", role: "agente-cientifico", instructions: "Siga o bundle." });
+  const roleDir = path.join(root, "research", "governanca", "papeis"); fs.mkdirSync(roleDir, { recursive: true });
+  fs.writeFileSync(path.join(roleDir, "agente-cientifico.md"), "---\nid: research.papel.agente-cientifico.fixture\ntipo_documento: governanca.papel\nestado_documental: ativo\nautoria: Guilherme Farias Lima\n---\n\n# Papel fixture\n\nINSTRUCAO INTEGRAL DA FIXTURE.\n");
   const sources = path.join(root, "fontes"); fs.mkdirSync(sources);
   const legacy = path.join(sources, "legado.md"), migrated = path.join(sources, "migrado.md"), old = path.join(sources, "antigo.md");
   fs.writeFileSync(legacy, "# Legado\n\nFonte historica.\n"); fs.writeFileSync(migrated, "# Migrado\n\nFonte nova.\n"); fs.writeFileSync(old, "# Antigo\n");
@@ -170,6 +172,7 @@ test("montagem publica bundle Markdown completo e registra origem, hashes, exclu
   assert.match(proof, /^tarefa_contrato_sha256: [0-9a-f]{64}$/m);
   assert.match(proof, /fontes\/legado\.md \| obsidian/); assert.match(proof, /fontes\/migrado\.md \| research/); assert.match(proof, /fontes\/ignorada\.md/); assert.match(proof, /claim:C-999/);
   assert.equal(validateOutboxWrite(bundle, "resultado.md"), path.join(f.taskDir, "outbox", "resultado.md"));
+  assert.match(fs.readFileSync(path.join(bundle, "papel.md"), "utf8"), /INSTRUCAO INTEGRAL DA FIXTURE/);
   assert.throws(() => validateOutboxWrite(bundle, "../escape.md"), /invalido/); assert.throws(() => validateOutboxWrite(bundle, "extra.md"), /nao autorizada/);
   const persisted = fs.readdirSync(bundle, { recursive: true }).filter((name) => String(name).endsWith(".json")); assert.deepEqual(persisted, []);
 });
@@ -208,7 +211,7 @@ test("planejador monta automaticamente nucleo, papel, normas e fonte pedida", as
   const root = temporaryRoot(t), tasks = path.join(root, "tarefas");
   const created = await createTask(tasks, { morte: "criterio de teste: a asercao seguinte nao se sustenta", id: "T-031", title: "Contexto automatico", objective: "Revisar o roadmap.", role: "agente-cientifico", instructions: "Classifique a evidencia sem pesquisar arquivos." });
   const taskDir = created.directory;
-  const planned = planContext({ taskDir, projectRoot: PROJECT_ROOT, entities: ["SRC-BRAIN-ROADMAP"], outbox: ["resultado.md"] });
+  const planned = planContext({ taskDir, projectRoot: PROJECT_ROOT, entities: ["SRC-BRAIN-ROADMAP", "C-020"], outbox: ["resultado.md"] });
   assert(planned.files >= 10);
   const manifest = fs.readFileSync(planned.output, "utf8");
   // O caminho vem do ledger vivo, nao de literal: `propriedade.md` declara a origem de cada
@@ -239,6 +242,26 @@ test("planejador monta automaticamente nucleo, papel, normas e fonte pedida", as
   assert(bundle.sources.some((source) => source.origin === "obsidian"));
   assert(bundle.sources.some((source) => source.origin === "research"));
   assert.match(fs.readFileSync(path.join(taskDir, "bundle", "contexto.md"), "utf8"), /RESEARCH REGISTRY/i);
+  const papelIntegral = fs.readFileSync(path.join(PROJECT_ROOT, "research", "governanca", "papeis", "agente-cientifico.md"), "utf8").trim();
+  assert.ok(fs.readFileSync(path.join(taskDir, "bundle", "papel.md"), "utf8").includes(papelIntegral), "papel.md carrega a norma integral, nao um ponteiro");
+  const prova = fs.readFileSync(path.join(taskDir, "bundle", "prova-contexto.md"), "utf8");
+  assert.match(prova, /## Registro que ja mediu estas entidades/);
+  assert.match(prova, /C-020/);
+});
+
+test("OP-143, OP-196 e OP-213: bundle entrega papel, precedentes e ferramenta da saida", async (t) => {
+  const root = temporaryRoot(t), tasks = path.join(root, "tarefas");
+  const created = await createTask(tasks, { morte: "criterio de teste: o bundle nao permite formular a proposta", id: "T-030", title: "Direcao empacotada", objective: "Formular o proximo trabalho.", role: "diretor", instructions: "Produza somente propostas confirmaveis." });
+  const planned = planContext({ taskDir: created.directory, projectRoot: PROJECT_ROOT, includeCore: false, entities: [], outbox: ["resultado.md"] });
+  const manifest = fs.readFileSync(planned.output, "utf8");
+  assert.match(manifest, /research\/ferramentas\/propor\.js/);
+  assert.match(manifest, /^outbox_opcional: \[propostas\.md\]$/m);
+  const bundle = mountContext({ taskDir: created.directory, projectRoot: PROJECT_ROOT, manifestPath: planned.output });
+  assert.ok(fs.existsSync(path.join(bundle.output, "arquivos", "research", "ferramentas", "propor.js")));
+  const papel = fs.readFileSync(path.join(bundle.output, "papel.md"), "utf8");
+  assert.match(papel, /Papel: diretor/);
+  assert.match(papel, /outbox\/propostas\.md/);
+  assert.match(fs.readFileSync(path.join(bundle.output, "outbox", "MANIFESTO.md"), "utf8"), /^- propostas\.md \(opcional\)$/m);
 });
 
 test("CLIs sao invocaveis e persistem somente Markdown", (t) => {
@@ -265,7 +288,7 @@ async function entregar(root, id, titulo, ator, options = {}) {
   await createTask(root, { morte: "criterio de teste: a asercao seguinte nao se sustenta", id, title: titulo, role: "agente-cientifico", objective: "medir", instructions: "medir e entregar", ...(options.lab ? { lab: options.lab } : {}) });
   const dir = path.join(root, id), bundle = path.join(dir, "bundle");
   await transitionTask(root, id, "contexto_pendente");
-  await transitionTask(root, id, "montando_contexto");
+  await transitionTask(root, id, "montando_contexto", { ator: options.montador || `montador-${id}` });
   const contexto = "---\nid: b:ctx\ntipo_documento: operacao.manifesto_contexto\nestado_documental: final\nautoria: Guilherme Farias Lima\n---\n\n# Contexto\n";
   fs.writeFileSync(path.join(bundle, "contexto.md"), contexto);
   fs.writeFileSync(path.join(bundle, "manifesto.md"), `---\nid: b:man\ntipo_documento: operacao.manifesto_contexto\nestado_documental: final\nautoria: Guilherme Farias Lima\ntarefa_id: ${id}\n---\n`);
@@ -941,7 +964,7 @@ test("livelock: dois atores no mesmo muro NAO recebem uma ordem impossivel, e bl
   try {
     await createTask(root, { morte: "criterio de teste: a asercao seguinte nao se sustenta", id: "T-800", title: "Tarefa impossivel como escrita", role: "agente-cientifico", objective: "o", instructions: "i" });
     await transitionTask(root, "T-800", "contexto_pendente", { reason: "f" });
-    await transitionTask(root, "T-800", "montando_contexto", { reason: "f" });
+    await transitionTask(root, "T-800", "montando_contexto", { reason: "f", ator: "agente-1" });
     // Segunda candidata na MESMA faixa (`montando_contexto`), so para o teste ficar isolado
     // do repositorio real: sem ela, a rodada em que T-800 e recusada cairia nos degraus
     // finais de `selecionar()` (labs orfaos, oportunidades para lab, planejamento), que leem
@@ -949,16 +972,21 @@ test("livelock: dois atores no mesmo muro NAO recebem uma ordem impossivel, e bl
     // tornariam o teste dependente do estado vivo do repositorio no dia em que rodar.
     await createTask(root, { morte: "criterio de teste: a asercao seguinte nao se sustenta", id: "T-801", title: "Tarefa nova, servivel depois do muro", role: "agente-cientifico", objective: "o", instructions: "i" });
     await transitionTask(root, "T-801", "contexto_pendente", { reason: "f" });
-    await transitionTask(root, "T-801", "montando_contexto", { reason: "f" });
 
     // `montando_contexto` nao transiciona nada: e "retomar montagem". Foi essa ordem que
     // T-001 devolveu a tres atores seguidos, cada um confirmando o muro do anterior.
+    //
+    // Desde 2026-08-26 a faixa PERTENCE a quem entrou nela (`montando_contexto` passou a
+    // exigir ator), entao o muro nao se forma mais por dois atores recebendo a mesma ordem:
+    // so o dono a recebe. Quem forma o muro agora sao os BARRADOS, e por isso a recusa de
+    // concorrencia passou a gravar tentativa — sem isso a tarefa nao chegava a ninguem,
+    // nunca, e T-078 ficou orfa exatamente assim.
     let r = await despertar({ root, ator: "agente-1", reservar: true });
     assert.equal(r.ordem.tarefa, "T-800");
     assert.equal(r.ordem.papel, "agente-cientifico");
     r = await despertar({ root, ator: "agente-2", reservar: true });
-    assert.equal(r.ordem.tarefa, "T-800");
-    assert.equal(r.ordem.papel, "agente-cientifico");
+    assert.equal(r.ordem.tarefa, "T-801", "barrado em T-800, o ator recebe a proxima servivel");
+    assert.ok(r.recusadas.some((x) => x.id === "T-800" && /montagem em curso por agente-1/.test(x.motivo)));
 
     // OP-099 (medido em 2026-08-15, T-038): o terceiro NAO recebe mais `T-800 / diretor` —
     // esse ramo fazia `return` e ESCONDIA a fila inteira atras de uma ordem que, no caso
@@ -969,15 +997,22 @@ test("livelock: dois atores no mesmo muro NAO recebem uma ordem impossivel, e bl
     assert.equal(r.ordem.tarefa, "T-801");
     assert.equal(r.ordem.papel, "agente-cientifico");
     assert.ok(
-      r.recusadas.some((x) => x.id === "T-800" && /agente-1, agente-2 bateram/.test(x.motivo)),
+      r.recusadas.some((x) => x.id === "T-800"),
       "o muro em T-800 continua nomeado em recusadas, so nao vira mais a ordem servida",
     );
 
-    // E continua recusando tambem para quem JA bateu. Exigir ator novo fazia o muro voltar a
-    // ser eterno assim que os tres tivessem tentado — quem esta walled e a tarefa, nao o ator.
+    // Dois barrados distintos: T-800 deixa de ser invisivel PARA ELES e vira ordem do
+    // diretor, que tem a saida lateral para `bloqueada`.
+    r = await despertar({ root, ator: "agente-2" });
+    assert.equal(r.ordem.tarefa, "T-800");
+    assert.equal(r.ordem.papel, "diretor");
+
+    // Mas o DONO da montagem continua recebendo a propria montagem. O esgotamento e por
+    // ator: enquanto a leitura era global, dois julgadores apenas acordando anunciavam "sem
+    // ator elegivel" ao ator que era, ele proprio, o elegivel.
     r = await despertar({ root, ator: "agente-1" });
-    assert.equal(r.ordem.tarefa, "T-801");
-    assert.ok(r.recusadas.some((x) => x.id === "T-800"));
+    assert.equal(r.ordem.tarefa, "T-800");
+    assert.equal(r.ordem.papel, "agente-cientifico");
 
     // Bloquear sem achado e recusado: a medicao morreria dentro da pasta.
     await assert.rejects(
@@ -987,8 +1022,9 @@ test("livelock: dois atores no mesmo muro NAO recebem uma ordem impossivel, e bl
     await transitionTask(root, "T-800", "bloqueada", { reason: "corpus 1,34 MB contra teto de 1 MB", ator: "agente-3", oportunidade: "OP-042" });
     // T-801 tambem sai da fila de trabalho aqui — nao pelo achado, so para o passo seguinte
     // (o degrau final de `selecionar()` que le `bloqueada` via `listTasks(root)`, isolado do
-    // fixture) ficar deterministico: enquanto T-801 seguisse em `montando_contexto`, ela
-    // continuaria sendo servida ANTES de a selecao alcancar aquele degrau.
+    // fixture) ficar deterministico: enquanto T-801 seguisse servivel, ela continuaria sendo
+    // entregue ANTES de a selecao alcancar aquele degrau.
+    await transitionTask(root, "T-801", "montando_contexto", { reason: "so para chegar a uma faixa bloqueavel", ator: "agente-3" });
     await transitionTask(root, "T-801", "bloqueada", { reason: "mesmo motivo de teste, so para liberar a asserção seguinte", ator: "agente-3", oportunidade: "OP-042" });
 
     // Bloqueada sai da fila de execucao e vira trabalho de quem destrava. `listTasks` ordena
@@ -1327,11 +1363,57 @@ test("as saidas opcionais do bundle saem do documento do papel, e nao de uma lis
   // O elo norma-codigo: `agente-cientifico.md` manda propor em `outbox/propostas.md`. Se a
   // frase sair do papel, esta asercao cai — que e o ponto. Uma tabela paralela no codigo
   // divergiria do papel em silencio.
-  assert.deepEqual(saidasDoPapel(PROJECT_ROOT, "research/governanca/papeis/agente-cientifico.md"), ["propostas.md"]);
+  assert.deepEqual(saidasDoPapel(PROJECT_ROOT, "research/governanca/papeis/agente-cientifico.md"), [
+    "codigo/*.cpp", "codigo/*.js", "codigo/*.py", "codigo/*.sh", "propostas.md",
+    "tabelas/*.csv", "tabelas/*.json", "tabelas/*.tsv", "tabelas/*.txt",
+  ]);
   // Papel que nao autoriza saida extra nao ganha nenhuma.
   assert.deepEqual(saidasDoPapel(PROJECT_ROOT, "research/governanca/papeis/curador.md"), []);
   // Papel inexistente nao explode: a montagem segue com a allowlist minima.
   assert.deepEqual(saidasDoPapel(PROJECT_ROOT, "research/governanca/papeis/nao-existe.md"), []);
+});
+
+test("OP-249 OP-251 OP-344: allowlist aceita artefatos tipados e extensao concreta sem abrir subarvores", async (t) => {
+  const f = await fixture(t);
+  fs.writeFileSync(f.manifest, fs.readFileSync(f.manifest, "utf8").replace(
+    "outbox: [resultado.md, dados/metricas.md]",
+    "outbox: [resultado.md]\noutbox_opcional: [codigo/*.js, tabelas/*.txt, controles/resumo.dat]",
+  ));
+  mountContext({ taskDir: f.taskDir, projectRoot: f.root, manifestPath: f.manifest, ownershipPath: f.ownership });
+  const bundle = path.join(f.taskDir, "bundle");
+
+  for (const relative of ["codigo/verifica.js", "codigo/curvatura.js", "tabelas/saida_1e6.txt", "controles/resumo.dat"]) {
+    assert.equal(validateOutboxWrite(bundle, relative), path.join(f.taskDir, "outbox", ...relative.split("/")));
+  }
+  for (const relative of ["codigo/hack.exe", "codigo/sub/hack.js", "tabelas/segredo.md", "controles/outro.dat"]) {
+    assert.throws(() => validateOutboxWrite(bundle, relative), /nao autorizada/);
+  }
+  assert.throws(() => validateOutboxWrite(bundle, "../escape.js"), /invalido/);
+});
+
+test("OP-174: bundle congela codigo e dados somente de outbox concluida", async (t) => {
+  const f = await fixture(t);
+  const parent = path.join(f.root, "research", "tarefas", "T-900");
+  fs.mkdirSync(path.join(parent, "outbox"), { recursive: true });
+  fs.writeFileSync(path.join(parent, "tarefa.md"), "---\ntarefa_id: T-900\nestado_operacional: concluida\n---\n\n# Produtora\n");
+  const script = path.join(parent, "outbox", "contagem.py");
+  const data = path.join(parent, "outbox", "contagem.csv");
+  fs.writeFileSync(script, "print(3)\n"); fs.writeFileSync(data, "n,total\n1,3\n");
+  const rows = [
+    `| artefato:T-900:contagem.py | research/tarefas/T-900/outbox/contagem.py | ${hashFile(script)} | codigo regeneravel |`,
+    `| artefato:T-900:contagem.csv | research/tarefas/T-900/outbox/contagem.csv | ${hashFile(data)} | saida regeneravel |`,
+  ].join("\n");
+  fs.writeFileSync(f.manifest, fs.readFileSync(f.manifest, "utf8").replace(
+    "| entity:migrated | fontes/migrado.md",
+    `${rows}\n| entity:migrated | fontes/migrado.md`,
+  ));
+  const mounted = mountContext({ taskDir: f.taskDir, projectRoot: f.root, manifestPath: f.manifest, ownershipPath: f.ownership });
+  assert.ok(mounted.sources.some((source) => source.path.endsWith("contagem.py")));
+  assert.ok(mounted.sources.some((source) => source.path.endsWith("contagem.csv")));
+
+  fs.writeFileSync(path.join(parent, "tarefa.md"), "---\ntarefa_id: T-900\nestado_operacional: executando\n---\n\n# Produtora\n");
+  const { artefatoOutboxConcluida } = require("../ferramentas/montar-contexto.js");
+  assert.equal(artefatoOutboxConcluida(f.root, "research/tarefas/T-900/outbox/contagem.py"), null);
 });
 
 test("a ordem entrega ao papel as oportunidades abertas que o alcancam, por declaracao ou por mencao", () => {
@@ -1668,7 +1750,7 @@ test("quem FECHA o degrau de merito tambem e critico: nao integra nem devolve a 
     // A projecao grava os dois, porque a exclusao precisa dos dois.
     const [projetada] = listTasks(root).filter((x) => x.id === "T-972");
     assert.deepEqual(projetada.ator_revisao, ["critico-abre"]);  // OP-220: conjunto
-    assert.equal(projetada.ator_merito, "critico-fecha");
+    assert.deepEqual(projetada.ator_merito, ["critico-fecha"]);
 
     // Quem ABRIU continua barrado, como sempre esteve.
     await assert.rejects(
@@ -1783,7 +1865,7 @@ test("OP-378: bloqueio de pesquisa congelada nao esconde bloqueio operacional se
       morte: "falha se o despacho nao respeitar a causa do bloqueio",
     });
     await transitionTask(root, id, "contexto_pendente", { reason: "teste" });
-    await transitionTask(root, id, "montando_contexto", { reason: "teste" });
+    await transitionTask(root, id, "montando_contexto", { reason: "teste", ator: `montador-${id}` });
     await transitionTask(root, id, "bloqueada", { reason: "causa medida no teste", ator: "montador-teste", oportunidade });
   }
 
@@ -1840,7 +1922,7 @@ test("quem julgou a entrega nao monta o contexto do conserto", async (t) => {
   escreverParecer(raiz, "T-987", { severidade: "bloqueante" });
   await transitionTask(root, "T-987", "bloqueada", { reason: "achado bloqueante", ator: "critico-987", oportunidade: "OP-987" });
   await transitionTask(root, "T-987", "contexto_pendente", { reason: "reescopada pelo diretor" });
-  await transitionTask(root, "T-987", "montando_contexto", { reason: "remontar" });
+  await transitionTask(root, "T-987", "montando_contexto", { reason: "remontar", ator: "executor-987" });
   // Recongela a prova: `tarefa.md` e projecao da cadeia, e cada transicao a reescreve --
   // sem isto a porta do bundle dispara antes da porta de separacao, e o teste mede a errada.
   recongelarProva(root, "T-987");
@@ -1941,7 +2023,7 @@ test("diretor nao recebe o bloqueio vigente que ele proprio produziu", async (t)
   for (const [id, ator] of [["T-987", "ator-a"], ["T-988", "ator-b"]]) {
     await createTask(root, { id, title: `Bloqueio ${id}`, role: "agente-cientifico", objective: "teste", instructions: "teste", morte: "falha se o conflito de papel for servido" });
     await transitionTask(root, id, "contexto_pendente", { reason: "teste" });
-    await transitionTask(root, id, "montando_contexto", { reason: "teste" });
+    await transitionTask(root, id, "montando_contexto", { reason: "teste", ator });
     await transitionTask(root, id, "bloqueada", { reason: "bloqueio de teste", ator, oportunidade: "OP-101" });
   }
   const r = await despertar({ root, ator: "ator-a" });
@@ -2106,9 +2188,14 @@ test("muro: nao esconde a fila servivel, E chega ao diretor quando nao ha o que 
     for (const id of ["T-800", "T-801"]) {
       await createTask(root, { morte, id, title: `tarefa ${id}`, role: "agente-cientifico", objective: "o", instructions: "i" });
       await transitionTask(root, id, "contexto_pendente", { reason: "f" });
-      await transitionTask(root, id, "montando_contexto", { reason: "f" });
     }
-    // Dois atores recebem a MESMA ordem e o estado nao muda: e a definicao do muro.
+    // T-800 entra em montagem e passa a PERTENCER a `dono-da-montagem`: desde 2026-08-26 a
+    // faixa exige ator, e so o dono a recebe de volta. T-801 fica em `contexto_pendente`,
+    // servivel a qualquer um — e o teste mede que ela continua alcancavel.
+    await transitionTask(root, "T-800", "montando_contexto", { reason: "f", ator: "dono-da-montagem" });
+    // Dois atores distintos batem no mesmo muro e sao barrados: e a definicao do muro depois
+    // que a faixa ganhou dono. A recusa grava tentativa — sem isso a contagem nunca sobe e a
+    // tarefa nao chega a ninguem.
     for (const ator of ["agente-1", "agente-2"]) await despertar({ root, ator, reservar: true });
 
     // Propriedade 1 (OP-099): o muro nao pode esconder a fila. Antes do conserto, este ramo
@@ -2124,7 +2211,9 @@ test("muro: nao esconde a fila servivel, E chega ao diretor quando nao ha o que 
     // mensagem de recusa prometia "aguarda diretor destravar" sem ninguem para destravar.
     // As duas propriedades so foram medidas juntas depois de a interacao criar o buraco.
     fs.rmSync(path.join(root, "T-801"), { recursive: true, force: true });
-    const quarto = await despertar({ root, ator: "agente-4", reservar: true });
+    // O ator tem de estar ENTRE os barrados para a tarefa ser declarada esgotada para ele:
+    // anunciar "sem ator elegivel" a quem e elegivel foi o defeito de 26/ago.
+    const quarto = await despertar({ root, ator: "agente-1", reservar: true });
     assert.equal(quarto.ordem.tarefa, "T-800");
     assert.equal(quarto.ordem.papel, "diretor");
     assert.equal(quarto.ordem.proximo_estado, null, "reservar nao pode julgar qual saida cabe");

@@ -1,3 +1,0 @@
-p,mod,d4_count,expected_d4,d4_ok,pattern_count,e7_res,e8_res,e7_plus_e8_res,e7_plus_e8_div,all_positive_res,all_positive_div,nonzero_degree_residues,tail_8_14_res,tail_9_14_res,tail_10_14_res,tail_11_14_res,tail_12_14_res,tail_13_14_res,tail_14_14_res,e7_plus_tail_8_14_res,e7_plus_tail_9_14_res,e7_plus_tail_10_14_res,e7_plus_tail_11_14_res,e7_plus_tail_12_14_res,e7_plus_tail_13_14_res,e7_plus_tail_14_14_res
-73,68,23319240,23319240,True,14,44,64,40,False,0,True,"[(5, 8), (6, 12), (7, 44), (8, 64), (9, 56), (10, 28), (11, 64), (12, 16), (13, 4), (14, 44)]",4,8,20,60,64,48,44,48,52,64,36,40,24,20
-89,84,53421480,53421480,True,14,60,0,60,False,0,True,"[(5, 24), (6, 36), (7, 60), (9, 24), (10, 12), (11, 24), (12, 48), (14, 24)]",48,48,24,12,72,24,24,24,24,0,72,48,0,0

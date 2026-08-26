@@ -1,8 +1,17 @@
 {
   "permissions": {
     "defaultMode": "bypassPermissions",
-    "deny": ["Edit(legacy/labs/_governanca/constituicao.md)", "Write(legacy/labs/_governanca/constituicao.md)", "Edit(legacy/labs/mertens_oscilacao_segunda_ordem/pesquisa/constituicao.md)", "Write(legacy/labs/mertens_oscilacao_segunda_ordem/pesquisa/constituicao.md)", "Bash(git stash drop*)", "Bash(git stash clear*)", "Bash(git stash pop*)", "Bash(git reset --hard*)", "Bash(git clean -f*)", "Bash(git clean -d*)", "Bash(git clean -x*)", "Bash(git checkout -- *)", "Bash(git checkout .*)"],
-    "ask": ["Edit(legacy/labs/_governanca/orcamento.md)", "Write(legacy/labs/_governanca/orcamento.md)", "Edit(legacy/labs/_governanca/LABS-INSCRITOS.md)", "Write(legacy/labs/_governanca/LABS-INSCRITOS.md)", "Edit(legacy/labs/mertens_oscilacao_segunda_ordem/pesquisa/orcamento.md)", "Write(legacy/labs/mertens_oscilacao_segunda_ordem/pesquisa/orcamento.md)"]
+    "deny": [
+      "Bash(git stash drop*)",
+      "Bash(git stash clear*)",
+      "Bash(git stash pop*)",
+      "Bash(git reset --hard*)",
+      "Bash(git clean -f*)",
+      "Bash(git clean -d*)",
+      "Bash(git clean -x*)",
+      "Bash(git checkout -- *)",
+      "Bash(git checkout .*)"
+    ],
+    "ask": []
   }
 }
-

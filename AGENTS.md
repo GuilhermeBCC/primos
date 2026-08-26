@@ -225,12 +225,13 @@ Falhou, não integre nada — corrija ou registre o impedimento.
 | `npm run research:zeladoria` | fila de ferramenta do fluxo, norma, processo e texto |
 | `npm run research:project` | regenera projeções |
 | `npm run research:migrate` | prepara entidade legada para migração |
-| `npm run legado:*` | ferramentas que vivem **dentro** de `legacy/` e saem junto com ela |
+| `npm run legado:*` | **mortos** — viviam dentro de `legacy/`, saíram com ela; explicam-se e saem com `2` |
 
-Os `legado:*` passam por `lib/legado-cmd.js`. Enquanto `legacy/` existir, executam o alvo e
-devolvem o código de saída dele sem interferir. Depois que ela sair, explicam a própria
-ausência e terminam com `2` — não com um stack trace de módulo não encontrado. Isso é
-esperado: o que eles operavam sai do repositório junto com a pasta.
+Os `legado:*` passam por `lib/legado-cmd.js` e hoje **todos saem com `2`**, explicando a
+própria ausência em vez de estourar um stack trace de módulo não encontrado. Isso é esperado:
+o que eles operavam saiu do repositório com a pasta, em 2026-08-26. Continuam listados de
+propósito — apagá-los faria `npm run legado:registry` virar "script não encontrado", que não
+diz nada a quem tentar.
 
 ---
 
@@ -247,27 +248,48 @@ esperado: o que eles operavam sai do repositório junto com a pasta.
 | convivência com o legado | `research/governanca/PROTOCOLO-DE-CONVIVENCIA.md` |
 | quem é autoritativo por entidade | `research/migracao/propriedade.md` |
 
-O legado em `legacy/` está em descontinuação. Enquanto uma entidade estiver em fase
-`legado`, `preparada` ou `validada`, o **conteúdo legado** dela continua autoritativo —
-consulte o manifesto de propriedade antes de ler ou escrever. As 630 entidades do manifesto
-estão nessas três fases; nenhuma chegou a `migrada`.
+**`legacy/` foi excluída em 2026-08-26** (`OP-414`), depois de dupla revisão adversarial. O
+conteúdo legado que o manifesto declara continua autoritativo enquanto a entidade estiver em
+fase `legado`, `preparada` ou `validada` — as 630 estão nessas três fases, nenhuma chegou a
+`migrada` —, e é em `fontes-legadas/` que ele vive agora. Consulte o manifesto antes de ler ou
+escrever.
 
-**Onde esse conteúdo está.** Desde 2026-08-25 as 547 origens que o manifesto declara vivem
-em `fontes-legadas/`, na raiz, em cópia **byte a byte** — mesmo `sha256`, conferido pelo
-mesmo portão. A coluna `Origem legada` aponta para lá. `legacy/` continua no repositório com
-a árvore completa, e é ela que varreduras recursivas precisam; `fontes-legadas/` guarda só as
-origens declaradas, não o acervo inteiro. A liberação está registrada em `OP-414`.
+O que saiu junto, e não volta por `git checkout`: 349 arquivos, 955 MB, **nenhum deles de
+conhecimento** — binários compilados, instâncias SAT regeneráveis, pools de busca, artefatos
+de LaTeX e o clone `CUDACyclone`. Este último está preservado como bundle git verificado em
+`../primos-backups/`, junto com um bundle `--all` do repositório inteiro. Os outros 3.694
+arquivos rastreados voltam por git, e foi medido que o blob de `HEAD` bate byte a byte com o
+disco nos 3.694.
+
+**Onde esse conteúdo está.** As 547 origens que o manifesto declara vivem em
+`fontes-legadas/`, na raiz, em cópia **byte a byte** — mesmo `sha256`, conferido pelo mesmo
+portão. As 630 linhas da coluna `Origem legada` apontam para lá; **nenhuma** aponta para
+`legacy/`.
+
+O limite continua valendo e agora não tem mais rede de segurança: `fontes-legadas/` guarda só
+as origens **declaradas**, não o acervo inteiro. Varredura recursiva que precisava da árvore
+completa não tem mais onde correr — `auditar-escala.js` recusa e sai com `2` em vez de
+reportar um resultado parcial como se fosse completo, e `brain.js` avisa que as rotas
+`/api/brain/*` respondem com lista incompleta. Documento ausente de `fontes-legadas/` não
+significa documento inexistente: significa **não declarado**.
 
 A raiz chamava-se `obsidian/` até o commit 425706c (2026-08-18), que a renomeou sem mover
 conteúdo. Documento datado e bundle congelado continuam citando o nome antigo, e isso é
 correto por §2.4 — registro histórico não se reescreve.
 
-**Em código, nunca escreva a raiz à mão** (`OP-317`): resolva por `lib/legado.js`, que hoje
-tenta `legacy/`, depois `obsidian/`, e por último `fontes-legadas/`. A ordem é deliberada —
-enquanto o acervo completo existir ele vence, e a cópia preservada só entra quando ele sair.
+**Em código, nunca escreva a raiz à mão** (`OP-317`): resolva por `lib/legado.js`, que tenta
+`legacy/`, depois `obsidian/`, e por último `fontes-legadas/`. Com as duas primeiras
+excluídas, hoje resolve sempre para a terceira — a ordem fica registrada porque bundle
+congelado e documento datado ainda citam os nomes antigos.
+
+Para **gravar** caminho que fica no disco — `origem_legada` no manifesto, dossiê, ledger — use
+`relativoLegado`, que devolve a raiz **durável**: `fontes-legadas/` quando aquele arquivo tem
+cópia declarada. Para **ler** agora, use `caminhoLegado`. A distinção existe porque
+`relativoLegado` devolvia `legacy/...` enquanto a pasta existia, e uma linha gravada na véspera
+da exclusão reprovaria no portão no dia seguinte.
 
 **Para caminho novo em documento**, use `fontes-legadas/` quando a fonte for uma origem
-declarada no manifesto, e `legacy/` para qualquer outra coisa do acervo. **Wikilink para a
+declarada no manifesto. Não há mais "qualquer outra coisa do acervo". **Wikilink para a
 nova raiz resolve** — por exemplo [[fontes-legadas/brain/REGISTRY.md]]. A ressalva medida em
 2026-08-26, de que `validar.js` e `montar-contexto.js` conheciam só `research/`, `obsidian/`
 e `legacy/`, foi consertada no mesmo dia: as duas ferramentas passaram a reconhecer a quarta

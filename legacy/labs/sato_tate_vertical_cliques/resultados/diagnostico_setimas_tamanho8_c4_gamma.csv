@@ -1,7 +1,0 @@
-classe,representante,tamanho,familia_baseline,holdout_p53_ok,div_p_minus_5_all,valor_p13,valor_p17,valor_p29,valor_p37,valor_p41,valor_p53,valor_p13_over_p_minus_5,valor_p17_over_p_minus_5,valor_p29_over_p_minus_5,valor_p37_over_p_minus_5,valor_p41_over_p_minus_5,valor_p53_over_p_minus_5
-C7_001,A10*A11*A20*A21*A30*A31*A40,8,-6(p-5),True,True,-48,-72,-144,-192,-216,-288,-6,-6,-6,-6,-6,-6
-C7_075,A10*A20*A30*A40*E12*E13*E14,8,-6(p-5),True,True,-48,-72,-144,-192,-216,-288,-6,-6,-6,-6,-6,-6
-C7_076,A10*A20*A30*A40*E12*E13*E23,8,SEM_AJUSTE_BASELINE,,False,-48,312,-912,2112,-600,-4128,-6,26,-38,66,,-86
-C7_079,A10*A20*A30*A41*E12*E13*E23,8,SEM_AJUSTE_BASELINE,,False,-48,312,-912,2112,-600,-4128,-6,26,-38,66,,-86
-C7_083,A10*A20*A30*A41*E14*E24*E34,8,3(p-3)(p-5),True,True,240,504,1872,3264,4104,7200,30,42,78,102,114,150
-C7_108,A10*E12*E13*E14*E23*E24*E34,8,SEM_AJUSTE_BASELINE,,False,-48,312,-912,2112,-600,-4128,-6,26,-38,66,,-86

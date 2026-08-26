@@ -1,4 +1,0 @@
-model,features,rows_c4_zero,exact_fit_all_c4_zero,loo_pass_count,loo_total,first_failures
-constant,1,10,False,0,10,p=13: inconsistent_train; p=17: inconsistent_train; p=29: inconsistent_train; p=37: inconsistent_train
-linear_pu,1+p+u,10,False,0,10,p=13: inconsistent_train; p=17: inconsistent_train; p=29: inconsistent_train; p=37: inconsistent_train
-quadratic_pu,1+p+u+p2+pu+u2,10,False,0,10,p=13: inconsistent_train; p=17: inconsistent_train; p=29: inconsistent_train; p=37: inconsistent_train

@@ -183,8 +183,48 @@ Nada acima desta linha foi alterado depois de eu ver o primeiro valor de `Q`.
 
 **Como verificar este congelamento.** O `sha256` acima e do arquivo com a linha do proprio hash
 ainda escrita como `PLACEHOLDER_SHA256_SECAO_1`, que era o estado literal do arquivo quando o
-tomei. Para conferir: recorte as secoes 0 e 1 deste documento, troque a linha do hash de volta
-por `PLACEHOLDER_SHA256_SECAO_1`, e recompute. Sao 10.942 B.
+tomei.
+
+A receita publicada na entrega devolvida — *"recorte as secoes 0 e 1 deste documento"* — **nao
+reproduz o hash que ela mesma publica**, e eu reconferi o defeito nesta rodada: do titulo
+`# RES-T-107` ate antes de `## 2` da **11.077 B**; de `## 0. Aceite` ate antes de `## 2` da
+**10.976 B**; nenhuma das duas da 10.942 B nem o `sha256` acima. O congelamento e **verdadeiro** —
+o que estava errado era a receita, e mitigacao que o leitor nao consegue refazer nao mitiga.
+
+**Receita correta, executada e conferida.** O corte que reproduz exatamente 10.942 B e
+`015874c5...` e:
+
+1. tome o arquivo do **byte 0** — front matter YAML **incluido** —, ate o **fim da linha** que
+   comeca com `Nada acima desta linha foi alterado`, essa linha **inclusive** e com a quebra de
+   linha que a termina;
+2. normalize as quebras de linha para **LF**;
+3. troque a linha do hash de volta por `PLACEHOLDER_SHA256_SECAO_1`;
+4. recompute o `sha256`.
+
+Sao **10.942 B** e
+`015874c52ca7da73ba4eb40f4fdbedc6002abc2f2d5cf1ed64a77c375310e12d`. O que a receita antiga perdia
+e que a faixa comeca no **byte 0** e nao no titulo: o front matter esta **dentro** do
+congelamento.
+
+### 1.9 Errata ao pre-registro — escrita DEPOIS da medicao e deliberadamente FORA do congelamento
+
+Esta entrega foi devolvida por defeito formal (evento 000013), e um dos consertos pedidos era
+corrigir a afirmacao da secao 1.6, linha 148 — *"Nos oito pontos a guarda nao reprova ninguem"* —,
+verdadeira na letra da guarda e incompleta contra `RES-T-072` secao 5 linha 196.
+
+**Nao corrigi aquela linha, e a razao e o proprio congelamento.** A linha 148 esta no **byte
+9.010** do arquivo, dentro da faixa `0..10.942` que o `sha256` de 1.8 autentica. Reescreve-la
+agora, depois de eu ter visto todos os valores de `Q`, destruiria o unico controle que a secao
+1.7 oferece contra o pre-registro nao ter sido cego — e destruiria-o para consertar uma frase
+cuja incompletude **nao move nenhum numero**: a secao 3.1 mede que retirar o instante em disputa
+leva `Q(1d)` de `2,59` a `2,83` e nao muda posto, argmax nem o veredito de `P1`.
+
+Editar um pre-registro depois de ver o resultado e o vicio que este documento existe para
+impedir, e nao deixa de ser esse vicio por a edicao ter sido pedida. Registro a correcao **aqui**,
+fora da faixa congelada e posterior a ela: **a afirmacao da secao 1.6 sobre os oito pontos deve
+ser lida com a ressalva medida na secao 3.1.** O leitor fica com as duas coisas separadas e
+datadas — o que eu declarei antes de olhar, intacto e verificavel pela receita acima, e o que a
+medicao corrigiu, marcado como posterior.
 
 ## 2. Instrumento e ground truth (papel, secao 3)
 
@@ -211,9 +251,18 @@ recomputados com duas casas mostram que o arredondamento da entrega-mae confere:
 16,57 contra `16,6` publicado; 44,9/1,5 = 29,93 contra `29,9`; 9,8/1,2 = 8,17 contra `8,2`;
 13,7/1,5 = 9,13 contra `9,1`; 20,8/10,2 = 2,04 contra `2`.
 
-Isso e o unico ancoramento disponivel, e declaro o seu limite: ele confere que eu li as series
-certas e que entendi `A` como a entrega-mae a definiu — **nao** confere as series contra o
-fluxo real, porque nenhum instante novo foi medido nesta tarefa. Quem conferiu as series contra
+Isso e o unico ancoramento disponivel, e declaro o seu limite — que e **mais estreito** do que a
+entrega devolvida dizia. `A = max/min` e funcao de **duas** das `m` observacoes, e as duas sao os
+extremos. Logo o ancoramento confere que eu li corretamente **o maximo e o minimo** de cada serie,
+e que entendi `A` como a entrega-mae a definiu; ele **nao confere nenhum valor interior**, que e
+exatamente o que `Q` le.
+
+Medi o tamanho desse buraco em vez de afirma-lo: trocando **um unico** valor interior da serie
+primaria de `3d`, de `3,2` para `2,66`, `A(3d)` continua `9,13`, o arredondamento continua `9,1`
+e o ancoramento continua **21 de 21** — enquanto `Q(3d)` vai de `3,13` a `3,76` e o **argmax da
+grade primaria se move de `2d` para `3d`**. Um instrumento que passa 21 de 21 e ainda assim
+inverte a selecao de `Q` nao ancora `Q`. Alem disso, e por outra razao, o ancoramento **nao**
+confere as series contra o fluxo real, porque nenhum instante novo foi medido nesta tarefa. Quem conferiu as series contra
 o fluxo foi `RC-T-106`, reproduzindo `replay.js` por conta propria e declarando as nove tabelas
 identicas.
 
@@ -235,6 +284,21 @@ instantes validos.
 | 10 | 8 | 9,6 | 16,70 | 20,45 | 22,9 | 2,39 | 1,22 | 7 | 7 |
 
 A guarda de `RES-T-106` secao 1.4 nao reprova ninguem: os oito pontos tem `n >= 1` nos sete `W`.
+Isso e verdade **na letra da guarda, e e incompleto** — a entrega devolvida parava aqui.
+`RES-T-072` secao 5, congelada neste bundle, escreve na sua linha 196: *"`W = 1d` tem amplitude
+maior (29,9x) mas cai a `n = 1` em 13/ago — media sobre um fechamento nao e taxa."* Esse instante
+e o **segundo** valor da serie de `1d` (`26`, em 13/ago), e ele entra **diretamente** em
+`P75(1d) = 27,58` — o valor que sustenta o argmax de `Q` nesta grade e a declaracao de que `P1`
+saiu errada. A guarda herdada admite `n = 1`; a entrega-avo diz que `n = 1` nao e taxa. As duas
+nao concordam.
+
+Uso a serie com o instante **dentro**, porque foi assim que a guarda foi pre-registrada na secao
+1.6, e trocar a regra agora seria escolher depois de ver. Mas medi o efeito de retira-lo, para que
+a conclusao desta grade nao dependa da discordancia: `m` cai de 8 para 7, `P25` vai de `10,65` a
+`10,30`, `P75` de `27,58` a `29,10`, `Q(1d)` de `2,59` a `2,83` — e **nada mais se move**. Postos
+`[3,1,2,5,4,6,7]` e argmax `1d` nos dois casos, e `P1` continua errada nos dois. **A conclusao
+desta grade e insensivel a essa escolha**, e e por isso que a secao 1.9 registra a ressalva como
+errata em vez de reabrir o pre-registro congelado.
 
 - **O1 — permutacao completa:** `A` = `[2,1,3,4,4,6,7]`; `Q` = `[3,1,2,5,4,6,7]`. **DIFERENTE.**
   Duas trocas: `0,5d` e `2d` trocam de lugar, e `3d` cai abaixo de `5d`, desempatando o empate
@@ -253,6 +317,29 @@ A guarda de `RES-T-106` secao 1.4 nao reprova ninguem: os oito pontos tem `n >= 
 | 5 | 5 | ok | 8,7 | 11,70 | 12,50 | 15,4 | 1,77 | 1,07 | 7 | 7 |
 | 7 | 5 | ok | 10,2 | 10,50 | 16,80 | 20,8 | 2,04 | 1,60 | 6 | 6 |
 | 10 | 5 | ok | 7,2 | 7,30 | 15,70 | 17,7 | 2,46 | 2,15 | 5 | **3** |
+
+**Restrita a `m >= 5`, esta grade NAO separa `A` de `Q`.** A secao 4 mede que a invariancia exata
+de `Q` ao minimo so existe com `m >= 5`. Sobre exatamente esses `W` — os quatro com cinco
+instantes validos — as duas estatisticas dao o **mesmo vetor de postos** e o **mesmo argmax**:
+
+| `W` (d) | `m` | `A(W)` | `Q(W)` | posto `A` | posto `Q` |
+|--:|--:|--:|--:|--:|--:|
+| 3 | 5 | 9,13 | 3,13 | **1** | **1** |
+| 5 | 5 | 1,77 | 1,07 | 4 | 4 |
+| 7 | 5 | 2,04 | 1,60 | 3 | 3 |
+| 10 | 5 | 2,46 | 2,15 | 2 | 2 |
+
+Postos `[1,4,3,2]` nas duas colunas, argmax `3d` nas duas. Isto e **aritmetica sobre a tabela
+acima** — nenhuma medicao nova, nenhum instante novo, nenhuma serie que ja nao estivesse
+publicada.
+
+**A consequencia e sobre o alcance da conclusao, e nao sobre o veredito.** Na grade primaria, a
+diferenca de ordenacao reportada logo abaixo e produzida **inteira** pela entrada de `0,5d`, `1d`
+e `2d` — os `W` de `m <= 4`, que sao exatamente o regime em que a secao 4 mede que `Q` **nao** e
+invariante ao minimo. O criterio de morte continua sem disparar, porque foi escrito sobre os sete
+`W` e a secao 1.6 congelou essa leitura antes de olhar; o que **nao** se pode ler nesta entrega e
+"duas grades corroboram independentemente". A limitacao 2 da secao 10 foi reescrita por causa
+disto.
 
 `W = 0,5d` esta marcado em toda linha em que aparece, como a secao 1.6 se obrigou: a guarda de
 `RES-T-106` secao 1.4 o reprova com 2 instantes validos, e `RC-T-106` achado 3 mede que a
@@ -418,8 +505,12 @@ sao uma decisao so — e nao a resolve. Proponho a medicao em `outbox/propostas.
 ## 9. Classificacao (papel, secao 8)
 
 - **Estado de execucao: `passou`.** O criterio de morte pre-registrado **nao** disparou sob
-  nenhuma das tres leituras declaradas antes de olhar, e a diferenca de ordenacao esta atribuida
-  a um mecanismo medido (secao 4) e nao a acaso. `passou` significa aqui **exatamente** que a
+  nenhuma das tres leituras declaradas antes de olhar. A atribuicao da diferenca de ordenacao ao
+  mecanismo medido na secao 4 vale **nos oito pontos**, onde `m = 8` e constante nos sete `W` e
+  portanto a variacao de `m` esta excluida por medicao como explicacao rival. **Na grade primaria
+  ela nao vale como estava escrita:** restrita a `m >= 5` — o unico regime que a secao 4 mede como
+  robusto — as duas estatisticas dao postos identicos `[1,4,3,2]` e o mesmo argmax `3d` (secao
+  3.2), e a diferenca daquela grade vem **inteira** da entrada dos `W` de `m <= 4`. `passou` significa aqui **exatamente** que a
   execucao satisfez o criterio pre-registrado: nao e hipotese provada, nao e claim, e nao e
   recomendacao de trocar `C3` — a secao 7.1 mede um limite de uso que impede essa leitura;
 - **Rigor alcancado: R2.** Ha hipotese falseavel pre-registrada e congelada por `sha256` antes da
@@ -442,9 +533,15 @@ sao uma decisao so — e nao a resolve. Proponho a medicao em `outbox/propostas.
 1. **O pre-registro nao foi cego** (secao 1.7). Eu montei o bundle e transcrevi as series antes
    de escrever a secao 1. A mitigacao e derivacao-de-principio, estatistica canonica e `sha256`,
    e nao substitui cegamento;
-2. **Duas grades, e as duas ja conhecidas.** `Q` nunca foi aplicada a instante que nao tivesse
-   participado da definicao de `A`. Uma validacao fora da amostra de `Q` exige replay, que esta
-   fora deste bundle;
+2. **Duas grades, as duas ja conhecidas, e elas NAO sao duas corroboracoes independentes.** `Q`
+   nunca foi aplicada a instante que nao tivesse participado da definicao de `A`, e uma validacao
+   fora da amostra exige replay, que esta fora deste bundle. Acresce a assimetria que a entrega
+   devolvida nao registrava: no regime `m >= 5`, em que a secao 4 mede a invariancia exata, a
+   grade primaria da postos identicos sob `A` e sob `Q` (secao 3.2) — entao ela **nao** corrobora
+   a separacao das duas estatisticas, e sobra **uma** grade sustentando a conclusao, os oito
+   pontos, e nao duas. O que a grade primaria mostra e mais fraco e continua verdadeiro: `Q`
+   separa `W` que `A` empata ou mal-ordena **quando `m <= 4` entra na grade**, que e o regime em
+   que a propria candidata e declaradamente menos robusta;
 3. **`Q` nao foi medida sob a forma mediana de `RC-T-072`** (secao 8). A serie por instante nao
    esta no bundle;
 4. **`Q` sozinha nao seleciona `W`** (secao 7.1): sem `C2`, ela promove a janela cumulativa. Nao

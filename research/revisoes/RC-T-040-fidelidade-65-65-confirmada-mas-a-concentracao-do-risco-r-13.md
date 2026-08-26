@@ -5,10 +5,10 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 alvo_entidade: T-040
 severidade: maior
-estado: aberta
+estado: resolvida
 origem: revisao critica avulsa
 criado_em: 2026-08-15
-atualizado_em: 2026-08-15
+atualizado_em: 2026-08-26
 ---
 
 # RC-T-040 — fidelidade 65/65 confirmada, mas a concentracao do risco R-13 nos 3 talvez e refutada por bloco_quadratico_total (migrar=sim, preparado) que fecha em (p-4)(p-5)(234-52p), e o criterio de morte reporta 51% do teto contra os 71% do evento canonico

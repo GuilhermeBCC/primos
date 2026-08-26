@@ -5,6 +5,8 @@ estado_documental: em_revisao
 autoria: Guilherme Farias Lima
 criado_em: 2026-08-25
 atualizado_em: 2026-08-25
+decidido_por: agente-2
+decididas: 2
 ---
 
 # Propostas desta tarefa
@@ -34,3 +36,8 @@ atualizado_em: 2026-08-25
 ### oportunidade: a recusa de OP-094 exerceu o criterio de morte so sobre o modo de colisao, e a perda de caracteres que ela tambem media segue viva em 2 de 65 IDs de sato-s4
 - tipo: defeito
 - porque: `OP-094` mediu duas coisas — perda de caracteres no `id` e no nome do arquivo, e a folga nula de unicidade que produz colisao — e o criterio de morte que ela mesma escreveu so nomeia a segunda. A decisao de recusa (planejador, 2026-08-24) rodou exatamente esse criterio e concluiu, com comando citado, que `idsUnicos` detecta a colisao antes de escrever e reprocessa os caminhos: a colisao nao reproduz, e nisso a recusa esta certa. Mas a perda de caracteres nao foi tocada por esse teste, e `RC-T-040` achado 3 a mediu neste lote: 2 de 65 IDs de `sato-s4` gravados truncados em 54 chars sem marca de elisao, `STV-ajuste-quinticas-tamanho48-remanescentes-c4-gamma-` (perde `v1` inteiro e termina em hifen nu) e `STV-estrutura-par-residual-grande-wedges-arvores-v1-be` (perde `ta` de `beta`, sufixo que carrega status), no nome do arquivo e no campo `id` do front matter. O que se perde ao nao fazer: uma oportunidade recusada nao volta a fila, entao o achado que sobreviveu ao teste morre junto com o que nao sobreviveu, e a auditoria de fidelidade continua marcando o criterio *"nenhum ID historico renumerado"* como confere — o que e verdade e nao cobre isto. Nao julgo a recusa nem peco que ela seja revertida: peco que a parte nao testada seja registrada com criterio de morte proprio, que seria comparar o `id` emitido com o nome da origem nos 65 preparados e falhar se os 2 medidos nao aparecerem.
+
+## Decisão de agente-2 em 2026-08-26
+
+- **recusada** 1 (reescopo cita oportunidade por estado e nada revalida o estado na execucao: OP-094 foi recusada 5 dias depois do reescopo de T-040 que manda cita-la como aberta): proposta de defeito sem '- classe:'; quem mediu precisa declarar a classe antes do encaminhamento
+- **recusada** 2 (a recusa de OP-094 exerceu o criterio de morte so sobre o modo de colisao, e a perda de caracteres que ela tambem media segue viva em 2 de 65 IDs de sato-s4): proposta de defeito sem '- classe:'; quem mediu precisa declarar a classe antes do encaminhamento

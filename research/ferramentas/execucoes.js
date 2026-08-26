@@ -31,7 +31,7 @@
 const fs = require("node:fs");
 const path = require("node:path");
 const { spawnSync } = require("node:child_process");
-const { createHistory } = require("./historico.js");
+const { appendHistory, createHistory } = require("./historico.js");
 const { dataLocal, parseMarkdownFile } = require("./metadata");
 const { aferir: aferirEvidencia, digestDe, formatarDeclaracao, resumo: resumoEvidencia } = require("./evidencia.js");
 const labs = require("./labs.js");
@@ -41,6 +41,8 @@ const HARNESS = path.join(__dirname, "harness");
 const MOTOR = path.join(HARNESS, "motor.py");
 const RAIZ_PADRAO = path.join(PROJECT_ROOT, "research", "execucoes");
 const PROJECAO = path.join(PROJECT_ROOT, "research", "projecoes", "execucoes.md");
+const PROJECAO_LAB = path.join(PROJECT_ROOT, "research", "projecoes", "execucoes-por-lab.md");
+const SECAO_EXEC = "Execuções";
 
 // O driver do motor e Python e continua sendo o unico executor da busca — esta ferramenta
 // nao reimplementa nada dele. `PYTHON` e sobrescrivivel porque o nome do interpretador nao e
@@ -480,6 +482,146 @@ function projetar(opcoes = {}) {
   return { total: itens.length, saida: relativo(alvo) };
 }
 
+
+// ---------------------------------------------------------------------------
+// indice por lab
+// ---------------------------------------------------------------------------
+
+const CAB_TABELA = "| id | gatilho | resultado | exaustiva | conjectural |";
+const SEP_TABELA = "|---|---|---|---|---|";
+
+function linhaDe(it) {
+  const exaustiva = it.search_exhaustive === true
+    ? `sim (\`${celula(it.termination_reason)}\`)` : `nao (\`${celula(it.termination_reason)}\`)`;
+  return `| \`${it.id}\` | ${celula(it.gatilho)} | ${rotuloResultado(it)} | ${exaustiva} | ${it.toca_conjectural === true ? "**⚠ sim**" : "nao"} |`;
+}
+
+// As linhas que a secao `## Execuções` de um lab deve conter, na ordem canonica. Uma funcao
+// so, usada tanto para ESCREVER a secao quanto para AFERIR se ela divergiu: duas
+// implementacoes divergiriam entre si, que e o defeito que esta checagem existe para achar.
+function linhasDoLab(labId, itens) {
+  const meus = itens.filter((it) => String(it.lab) === labId);
+  if (!meus.length) return ["*Nenhuma execucao registrada para este lab.*"];
+  return [CAB_TABELA, SEP_TABELA, ...meus.map(linhaDe)];
+}
+
+// Projecao agrupada. Lista TODOS os labs, inclusive os sem execucao: um indice que esconde os
+// vazios nao responde "este lab ja foi ao motor?", que e a pergunta que ele existe para
+// responder. Hoje sao 18 labs e zero execucoes — o indice todo e feito de vazios.
+function projetarPorLab(opcoes = {}) {
+  const { raiz } = dirs(opcoes.raiz);
+  const saida = texto(opcoes.saidaLab);
+  if (raiz !== RAIZ_PADRAO && !saida) {
+    throw new Error(`--raiz '${relativo(raiz)}' nao e a raiz canonica: projetar sem --saida-lab gravaria execucao de teste em ${relativo(PROJECAO_LAB)}`);
+  }
+  const alvo = saida ? path.resolve(saida) : PROJECAO_LAB;
+  const itens = ler(opcoes);
+  const data = texto(opcoes.data) || dataLocal();
+  const todos = labs.ler();
+  const linhas = ["---", "id: research.projecao.execucoes-por-lab", "tipo_documento: operacao.fila",
+    "estado_documental: ativo", "autoria: Guilherme Farias Lima",
+    `criado_em: ${data}`, `atualizado_em: ${data}`, "---", "",
+    "# Execucoes por lab", "",
+    "> Projecao regeneravel por `node research/ferramentas/execucoes.js projetar`. Nao edite.", "",
+    `**${itens.length} execucao(oes) em ${todos.length} lab(s).** A tabela plana, com a coluna`,
+    "de lab e as afericoes, esta em [[research/projecoes/execucoes.md]].", "",
+    "`plan_found ⚠` chegou ao destino por passo **conjectural**: o motor exige evidencia",
+    "nao-vazia, nunca evidencia boa. Nunca leia essa linha como `plan_found` limpo.", "",
+    "`exaustiva: sim` com `frontier_exhausted` e \"nao ha caminho pelo corpus declarado\". **Nao**",
+    "nomeia o que falta: este motor nunca gera obstaculo.", ""];
+  for (const lab of todos) {
+    linhas.push(`### ${lab.id}`, "");
+    linhas.push(`estado: \`${lab.estado_lab}\`${lab.desfecho ? ` · desfecho: \`${lab.desfecho}\`` : ""} · [[${lab.arquivo}|abrir o lab]]`, "");
+    linhas.push(...linhasDoLab(lab.id, itens), "");
+  }
+  fs.mkdirSync(path.dirname(alvo), { recursive: true });
+  fs.writeFileSync(alvo, `${linhas.join("\n")}\n`, "utf8");
+  return { total: itens.length, labs: todos.length, saida: relativo(alvo) };
+}
+
+// Fatiar por LINHA, nao por regex. Duas tentativas de regex falharam aqui em 2026-08-26:
+// `\Z` nao existe em JavaScript (e o caractere literal Z — labs.js:167 e :174 carregam o
+// mesmo defeito), e trocar por `$(?![\s\S])` com a flag `m` fez o grupo do corpo casar
+// VAZIO, entao cada rodada empilhava outra copia do corpo dentro do mesmo cabecalho.
+// Achar o cabecalho e andar ate o proximo `## ` nao tem sutileza nenhuma.
+function fatiarSecao(texto, titulo) {
+  const linhas = texto.split("\n");
+  const i = linhas.findIndex((l) => l.trim() === `## ${titulo}`);
+  if (i === -1) return null;
+  let j = i + 1;
+  while (j < linhas.length && !linhas[j].startsWith("## ")) j += 1;
+  return { inicio: i, fim: j, corpo: linhas.slice(i + 1, j) };
+}
+
+// Cria a secao se faltar, substitui se existir, e os dois caminhos terminam no MESMO byte —
+// e o que torna `indexar-lab` idempotente e impede uma entrada de historico por chamada.
+function comSecao(texto, titulo, corpo) {
+  const linhas = texto.split("\n");
+  const fatia = fatiarSecao(texto, titulo);
+  const novo = ["", ...corpo.split("\n"), ""];
+  const partes = fatia
+    ? [...linhas.slice(0, fatia.inicio + 1), ...novo, ...linhas.slice(fatia.fim)]
+    : [...texto.replace(/\s*$/, "").split("\n"), "", `## ${titulo}`, ...novo];
+  return `${partes.join("\n").replace(/\s*$/, "")}\n`;
+}
+
+const AVISO_SECAO = [
+  "<!-- Regenerada por `node research/ferramentas/execucoes.js indexar-lab --lab <ID>`.",
+  "     NAO edite a mao: e dado DERIVADO de research/execucoes/, e o MANIFESTO §4 chama",
+  "     projecao divergente de defeito. `execucoes.js aferir` compara esta secao com a",
+  "     projecao e acusa a divergencia. A visao completa, com todos os labs, esta em",
+  "     research/projecoes/execucoes-por-lab.md. -->",
+];
+
+// Escreve a secao `## Execuções` no lab.md. NAO e chamada por `projetar`: escrever em
+// documento canonico do lab e ato deliberado, com historico proprio — o mesmo motivo pelo
+// qual `propor.js` encaminha para `labs.js` em vez de criar lab sozinho.
+function indexarLab(opcoes = {}) {
+  const labId = texto(opcoes.lab);
+  if (!labId) throw new Error("--lab obrigatorio");
+  const lab = labs.ler().find((l) => l.id === labId);
+  if (!lab) throw new Error(`lab desconhecido '${labId}' — nao ha arquivo em research/labs/ com esse id`);
+  const arquivo = path.join(PROJECT_ROOT, lab.arquivo);
+  const anterior = fs.readFileSync(arquivo, "utf8");
+
+  const corpo = [...AVISO_SECAO, "", ...linhasDoLab(labId, ler(opcoes))].join("\n");
+  const texto_novo = comSecao(anterior, SECAO_EXEC, corpo);
+
+  if (texto_novo === anterior) return { arquivo: lab.arquivo, mudou: false };
+  fs.writeFileSync(arquivo, texto_novo, "utf8");
+  try {
+    appendHistory(arquivo, {
+      motivo: "indice de execucoes do motor regenerado: a secao e derivada de research/execucoes/ e sem ela o lab nao mostra se ja foi ao motor",
+      tipo: "correcao",
+      papel: texto(opcoes.ator) || "agente-cientifico",
+      origem: "execucoes.js indexar-lab",
+      data: texto(opcoes.data) || dataLocal(),
+    });
+  } catch (error) {
+    fs.writeFileSync(arquivo, anterior, "utf8");
+    throw error;
+  }
+  return { arquivo: lab.arquivo, mudou: true };
+}
+
+// A secao do lab e copia; a projecao e a fonte. Divergiu, alguem editou a mao ou esqueceu de
+// regenerar — nos dois casos e defeito, nunca segunda verdade.
+function divergencias(opcoes = {}) {
+  const itens = ler(opcoes);
+  const fora = [];
+  for (const lab of labs.ler()) {
+    const arquivo = path.join(PROJECT_ROOT, lab.arquivo);
+    if (!fs.existsSync(arquivo)) continue;
+    const fatia = fatiarSecao(fs.readFileSync(arquivo, "utf8"), SECAO_EXEC);
+    if (!fatia) continue;
+    const naSecao = fatia.corpo.map((l) => l.trim())
+      .filter((l) => l.startsWith("|") || l.startsWith("*Nenhuma"));
+    const esperado = linhasDoLab(lab.id, itens).map((l) => l.trim());
+    if (naSecao.join("\n") !== esperado.join("\n")) fora.push(lab.id);
+  }
+  return fora;
+}
+
 // Duas afericoes, e elas respondem perguntas diferentes: `arquivo` pergunta se os artefatos
 // da corrida continuam os que foram medidos; `motor` pergunta se o veredito ainda foi
 // produzido pelo motor que esta no disco. Digest de motor diferente NAO diz que o resultado
@@ -499,7 +641,7 @@ function aferir(opcoes = {}) {
       problema: arquivo.problema || (motorHoje !== null && !motorOk),
     });
   }
-  return { motorHoje, itens: saida };
+  return { motorHoje, itens: saida, divergentes: divergencias(opcoes) };
 }
 
 function main(argv) {
@@ -519,7 +661,11 @@ function main(argv) {
     }
     // A projecao e projecao da superficie CANONICA. Regenera-la a partir de uma raiz de teste
     // gravaria execucao de teste no arquivo que o repositorio le como verdade.
-    if (r.canonica) { const p = projetar(); console.log(`projecao: ${p.saida} (${p.total})`); }
+    if (r.canonica) {
+      const p = projetar(); console.log(`projecao: ${p.saida} (${p.total})`);
+      const l = projetarPorLab(); console.log(`projecao: ${l.saida} (${l.labs} labs)`);
+      console.log(`o lab.md so muda por ato deliberado: node research/ferramentas/execucoes.js indexar-lab --lab ${r.lab || "<ID>"}`);
+    }
     else console.log("raiz nao-canonica: projecao NAO regenerada");
     return 0;
   }
@@ -536,6 +682,15 @@ function main(argv) {
   if (comando === "projetar") {
     const r = projetar(o);
     console.log(`${r.total} execucao(oes) | ${r.saida}`);
+    // Uma chamada gera as duas: plana e por lab. Regenerar so uma deixa a outra mentindo.
+    const l = projetarPorLab({ ...o, saidaLab: o["saida-lab"] });
+    console.log(`${l.total} execucao(oes) em ${l.labs} lab(s) | ${l.saida}`);
+    return 0;
+  }
+
+  if (comando === "indexar-lab") {
+    const r = indexarLab(o);
+    console.log(r.mudou ? `secao '## ${SECAO_EXEC}' regenerada em ${r.arquivo}` : `${r.arquivo}: ja estava em dia`);
     return 0;
   }
 
@@ -544,11 +699,14 @@ function main(argv) {
     console.log(`motor hoje: ${r.motorHoje ? r.motorHoje.slice(0, 12) : "indisponivel"}`);
     for (const it of r.itens) console.log(`${it.id.padEnd(8)} arquivo=${it.arquivo.padEnd(13)} motor=${it.motor.padEnd(12)} ${it.detalhe}`);
     const problemas = r.itens.filter((it) => it.problema).length;
-    console.log(`${r.itens.length} execucao(oes), ${problemas} com veredito suspenso`);
-    return problemas ? 1 : 0;
+    for (const id of r.divergentes) {
+      console.log(`DIVERGENTE ${id}: a secao '## ${SECAO_EXEC}' do lab.md nao bate com as execucoes — rode 'indexar-lab --lab ${id}'`);
+    }
+    console.log(`${r.itens.length} execucao(oes), ${problemas} com veredito suspenso, ${r.divergentes.length} lab(s) divergente(s)`);
+    return problemas || r.divergentes.length ? 1 : 0;
   }
 
-  console.log("uso: execucoes.js <nova|listar|projetar|aferir> [--lab LAB-X] [--gatilho encerrar|auditar_cadeia|antes_de_gastar|controle] [--entrada arquivo.json] [--autor A] [--revisor R] [--par HX-NNNN] [--raiz dir] [--saida arquivo.md]");
+  console.log("uso: execucoes.js <nova|listar|projetar|indexar-lab|aferir> [--lab LAB-X] [--gatilho encerrar|auditar_cadeia|antes_de_gastar|controle] [--entrada arquivo.json] [--autor A] [--revisor R] [--par HX-NNNN] [--raiz dir] [--saida arquivo.md] [--saida-lab arquivo.md] [--ator A]");
   return 1;
 }
 
@@ -557,4 +715,4 @@ if (require.main === module) {
   catch (e) { console.error(`[EXECUCOES] ${e.message}`); process.exitCode = 1; }
 }
 
-module.exports = { GATILHOS, GRAUS_DE_LEITURA, PAR_PENDENTE, STATUS, aferir, ler, nova, projetar };
+module.exports = { GATILHOS, GRAUS_DE_LEITURA, PAR_PENDENTE, SECAO_EXEC, STATUS, aferir, divergencias, indexarLab, ler, nova, projetar, projetarPorLab };

@@ -5,13 +5,13 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: divergencia-nao-comparada
-estado: aberta
+estado: encerrada
 origem: T-053 (agente-1, montador-contexto)
 papel_alvo: diretor
 criado_em: 2026-08-20
 medido_em:
   - AGENTS.md@8981c1de132b
-atualizado_em: 2026-08-20
+atualizado_em: 2026-08-26
 ---
 
 # OP-231 — tarefas.js transition nao tem modo de conferencia e uma sondagem de porta consome o degrau: em T-053 uma chamada feita para testar se BUNDLE_NOT_READY dispararia moveu contexto_pronto para reivindicada e gravou um ator inexistente no evento 000005
@@ -122,4 +122,15 @@ Nenhuma trata de guarda que so pode ser medida atravessando-a. Sem duplicata.
 
 ## Decisão
 
-<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+**Encerrada em 2026-08-26.** `tarefas.js transition --conferir` — com `--dry-run` como alias
+— percorre a mesma `transitionTask` e todas as suas guardas, mas retorna `SEM ESCREVER`
+imediatamente antes da criação do evento. A conferência não adquire lease de mutação nem claim
+lease, não repara projeção divergente e não altera `tarefa.md`.
+
+O comando `node --test --test-name-pattern "OP-231"
+research/testes/operacao.test.js` passou **1/1**. A regressão confere por função e pelo CLI a
+porta `contexto_pronto → reivindicada`, mede evento/projeção/lease inalterados, testa também
+uma transição recusada e então pratica a transição real, que cria exatamente um evento.
+
+A validação de nomes de ator contra uma agenda permanece fora deste fechamento: é uma guarda
+independente e não é necessária para que a sondagem deixe de fabricar eventos.

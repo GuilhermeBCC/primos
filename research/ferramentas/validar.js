@@ -4,7 +4,7 @@
 // estado_documental: ativo
 // autoria: Guilherme Farias Lima
 // criado_em: 2026-08-04
-// atualizado_em: 2026-08-15
+// atualizado_em: 2026-08-26
 "use strict";
 
 const crypto = require("node:crypto");
@@ -19,7 +19,7 @@ const { readEntries: readHistoryEntries } = require("./historico");
 const DOCUMENT_TYPES = new Set([
   ...["norma", "constituicao", "protocolo", "papel", "template", "decisao"].map((v) => `governanca.${v}`),
   ...["tarefa", "briefing", "fila", "estado", "roadmap", "log", "diario", "manifesto_contexto", "evento", "lease", "historico_arquivo"].map((v) => `operacao.${v}`),
-  ...["pergunta", "objetivo", "hipoteses", "conjectura", "tese_argumentativa", "proposta", "pre_registro", "plano_estudo", "oportunidade", "lab", "proposta_trabalho"].map((v) => `investigacao.${v}`),
+  ...["pergunta", "objetivo", "hipoteses", "conjectura", "tese_argumentativa", "proposta", "pre_registro", "plano_estudo", "oportunidade", "lab", "proposta_trabalho", "execucao"].map((v) => `investigacao.${v}`),
   ...["definicoes", "modelo_teorico", "derivacao", "rascunho_demonstracao", "prova", "contraexemplo", "obstrucao_no_go"].map((v) => `formal.${v}`),
   ...["protocolo", "relatorio", "registro_execucao"].map((v) => `estudo.${v}`),
   ...["dossie", "dataset", "dados_entrada", "codigo", "workflow", "ambiente", "saida_bruta", "resultado_processado", "figura_tabela", "fonte_primaria", "fonte_secundaria"].map((v) => `evidencia.${v}`),
@@ -207,6 +207,26 @@ function validateMetadata(metadata, file, issues, isentos) {
     }
     if (metadata.estado_lab === "encerrada" && !new Set(["resolvida", "refutada", "abandonada", "superada", "absorvida"]).has(String(metadata.desfecho))) {
       issues.push(`${label}: lab encerrado exige desfecho (resolvida|refutada|abandonada|superada|absorvida)`);
+    }
+  }
+  // Execucao do motor de grafo de solucao. As duas guardas medem o que o motor NAO mede.
+  //
+  // `gatilho` fechado, e o vocabulario tem quatro valores porque o quinto candidato —
+  // "nomear a fronteira" — nao existe: o proponente e deterministico e so oferece passo que
+  // um metodo declarado sustenta, entao nunca gera obstaculo. Medido em 2026-08-26: duas
+  // corridas terminaram em `frontier_exhausted` com ZERO obstaculos. Aceitar o gatilho aqui
+  // seria deixar um documento prometer `blocking_frontier` que nunca vem.
+  //
+  // `par_de_controle` obrigatorio porque a MODELAGEM decide o veredito e o auditor
+  // independente nao pega: trocar uma string da entrada virou `no_verified_path` em
+  // `plan_found` com 4 passos citados, e o auditor aprovou as duas. A guarda e piso — obriga
+  // a RESPONDER sobre o controle (`HX-NNNN` ou `pendente`), nao prova que ele exista.
+  if (metadata.tipo_documento === "investigacao.execucao" && !migradoVerbatim(file, isentos)) {
+    if (!new Set(["encerrar", "auditar_cadeia", "antes_de_gastar", "controle"]).has(String(metadata.gatilho))) {
+      issues.push(`${label}: gatilho invalido '${metadata.gatilho}' (encerrar|auditar_cadeia|antes_de_gastar|controle)`);
+    }
+    if (metadata.par_de_controle === undefined || String(metadata.par_de_controle).trim() === "") {
+      issues.push(`${label}: execucao sem par_de_controle; uma redacao so nao separa o veredito da modelagem`);
     }
   }
   // Dossie canonico exige os eixos completos; copia em fase preparada/validada nao os tem

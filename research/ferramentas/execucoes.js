@@ -1,0 +1,544 @@
+#!/usr/bin/env node
+// research-meta
+// id: research.ferramentas.execucoes
+// tipo_documento: evidencia.codigo
+// estado_documental: ativo
+// autoria: Guilherme Farias Lima
+// criado_em: 2026-08-26
+// atualizado_em: 2026-08-26
+"use strict";
+
+// Execucao como entidade de primeira classe: UMA pergunta levada ao motor de grafo de
+// solucao, com o veredito e o selo do motor gravados no mesmo ato.
+//
+// O motor esta congelado em `research/ferramentas/harness/` e decide se um destino SEGUE de
+// um corpus declarado por metodos citados. O que ele responde nao cabe num numero: alem do
+// `status`, ele separa "provei que nao ha caminho" (`search_exhaustive: true` com
+// `termination_reason: frontier_exhausted`) de "desisti", e diz se o caminho encostou em
+// passo conjectural. Registrar so o status perderia as tres distincoes de uma vez.
+//
+// A ferramenta existe para que ninguem transcreva digest a mao. `run_id`, `input_sha256`,
+// `contract_sha256`, `motor_sha256` e `verdict_epoch` saem do `saida/resumo.json` da propria
+// corrida; digest copiado por humano e digest que ninguem confere.
+//
+// --- as tres correcoes MEDIDAS no piloto de 2026-08-26 -------------------------------------
+//
+// 1. O gatilho "nomear a fronteira" NAO EXISTE, e a ausencia foi medida. Ver `GATILHOS`.
+// 2. `plan_found` sozinho engana. Ver `toca_conjectural` e a coluna propria da projecao.
+// 3. A modelagem decide o veredito e o auditor independente nao pega. Ver `MSG_SEM_REVISOR`
+//    e a secao `## Decisoes de modelagem` do documento gerado.
+
+const fs = require("node:fs");
+const path = require("node:path");
+const { spawnSync } = require("node:child_process");
+const { createHistory } = require("./historico.js");
+const { dataLocal, parseMarkdownFile } = require("./metadata");
+const { aferir: aferirEvidencia, digestDe, formatarDeclaracao, resumo: resumoEvidencia } = require("./evidencia.js");
+const labs = require("./labs.js");
+
+const PROJECT_ROOT = path.resolve(__dirname, "..", "..");
+const HARNESS = path.join(__dirname, "harness");
+const MOTOR = path.join(HARNESS, "motor.py");
+const RAIZ_PADRAO = path.join(PROJECT_ROOT, "research", "execucoes");
+const PROJECAO = path.join(PROJECT_ROOT, "research", "projecoes", "execucoes.md");
+
+// O driver do motor e Python e continua sendo o unico executor da busca — esta ferramenta
+// nao reimplementa nada dele. `PYTHON` e sobrescrivivel porque o nome do interpretador nao e
+// o mesmo em toda maquina, e errar nisso nao pode virar "o motor falhou".
+const PYTHON = process.env.PYTHON || "python";
+
+// Por que a busca foi paga. Quatro valores, e o quinto que NAO existe:
+//
+// `nomear_fronteira` esta fora de proposito. O proponente do motor e deterministico e so
+// oferece passo que um metodo declarado sustenta — logo nunca propoe passo que falhe, e
+// portanto NUNCA gera obstaculo. Medido em 2026-08-26: duas corridas terminaram em
+// `frontier_exhausted` com ZERO obstaculos. `blocking_frontier` vazio quer dizer "nenhuma
+// rota declarada", nunca "achei o que falta". Nomear o que falta exige um proponente que
+// TENTE, e isso hoje quer dizer modelo de linguagem, com custo e com o corpus inteiro
+// exposto. Criar o gatilho seria prometer a saida que este motor nao produz.
+const GATILHOS = new Map([
+  ["encerrar", "decidir se o corpus declarado ja estabelece o objeto do lab"],
+  ["auditar_cadeia", "conferir se uma cadeia ja escrita se sustenta sobre as citacoes que alega"],
+  ["antes_de_gastar", "perguntar, antes de comprar computacao, se o destino ja segue do publicado"],
+  ["controle", "o par deliberado de outra execucao, com uma escolha de modelagem trocada de proposito"],
+]);
+
+const STATUS = new Set(["plan_found", "no_verified_path"]);
+
+// O grau de leitura de cada item do corpus. `a_declarar` e recusa de registro, nao
+// neutralidade: quem nao diz o grau esta declarando corpus sem dizer o que leu.
+const GRAUS_DE_LEITURA = ["integral", "trecho_citado", "abstract", "nao_lido"];
+const GRAU_A_DECLARAR = "a_declarar";
+
+// `par_de_controle` nunca fica vazio, porque vazio nao se distingue de esquecido. `pendente`
+// e uma resposta: a corrida de controle ainda nao foi feita, e alguem tem de fazer.
+const PAR_PENDENTE = "pendente";
+
+// A recusa mais importante desta ferramenta, e ela nao e opiniao. Medido em 2026-08-26:
+// trocar UMA string da entrada virou `no_verified_path`/`frontier_exhausted` em `plan_found`
+// com 4 passos, todos com `citation:` — e o auditor independente aprovou as DUAS. Ele confere
+// consistencia interna, nao fidelidade da modelagem a fonte. O unico controle disponivel e
+// humano, e por isso e obrigatorio.
+const MSG_SEM_REVISOR = "--revisor obrigatorio: a modelagem decide o veredito e o auditor independente nao pega isso — medido em 2026-08-26, trocar UMA string da entrada virou no_verified_path em plan_found com 4 passos citados, e o auditor aprovou as duas";
+const MSG_SEM_AUTOR = "--autor obrigatorio: sem saber quem escreveu a entrada nao ha como recusar revisor igual ao autor, e a recusa e o controle";
+
+const slug = (t) => String(t).normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase()
+  .replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 60);
+
+// Celula de tabela markdown: `historico.js:escapeCell` resolveu o mesmo problema para o
+// ledger (OP-078), e corpus cientifico carrega barra vertical com a mesma facilidade.
+const celula = (v) => String(v).replace(/\|/g, "\\|").replace(/\r?\n/g, " ").trim();
+
+const texto = (v) => (v && v !== "true" ? String(v).trim() : null);
+const relativo = (p) => path.relative(PROJECT_ROOT, p).split(path.sep).join("/");
+
+function dirs(raiz) {
+  return { raiz: raiz && raiz !== "true" ? path.resolve(raiz) : RAIZ_PADRAO };
+}
+
+function ler(opcoes = {}) {
+  const { raiz } = dirs(opcoes.raiz);
+  const saida = [];
+  if (!fs.existsSync(raiz)) return saida;
+  for (const entrada of fs.readdirSync(raiz, { withFileTypes: true })) {
+    if (!entrada.isDirectory()) continue;
+    const arquivo = path.join(raiz, entrada.name, "execucao.md");
+    if (!fs.existsSync(arquivo)) continue;
+    let parsed;
+    try { parsed = parseMarkdownFile(arquivo); } catch { continue; }
+    const meta = parsed.metadata || {};
+    if (meta.tipo_documento !== "investigacao.execucao") continue;
+    saida.push({ ...meta, meta, dir: path.join(raiz, entrada.name), arquivo: relativo(arquivo) });
+  }
+  return saida.sort((a, b) => String(a.id).localeCompare(String(b.id)));
+}
+
+// O proximo `HX-NNNN` e o maximo entre a raiz pedida E a raiz canonica. Um teste isolado por
+// `--raiz` nao pode emitir um id que ja vive em `research/execucoes/`: `validar.js` recusa id
+// duplicado, e o choque so apareceria quando alguem movesse o diretorio para o lugar certo.
+function proximoId(raiz) {
+  let maior = 0;
+  for (const base of new Set([raiz, RAIZ_PADRAO])) {
+    if (!fs.existsSync(base)) continue;
+    for (const nome of fs.readdirSync(base)) {
+      const m = nome.match(/^HX-(\d{4})/);
+      if (m) maior = Math.max(maior, Number(m[1]));
+    }
+  }
+  return `HX-${String(maior + 1).padStart(4, "0")}`;
+}
+
+// O comando de conferencia e o que `PROVENIENCIA.md` publica, palavra por palavra. Rodar
+// outra coisa aqui seria aferir contra um numero que o documento nao promete.
+function digestMotor() {
+  const corrida = spawnSync(PYTHON, ["-c", "import sys; sys.path.insert(0,'.'); from src import solution_graph as p; print(p.engine_sha256())"],
+    { cwd: HARNESS, encoding: "utf8" });
+  if (corrida.error || corrida.status !== 0) return null;
+  const linha = String(corrida.stdout || "").trim().split(/\r?\n/).pop();
+  return /^[0-9a-f]{64}$/.test(linha) ? linha : null;
+}
+
+// ---------------------------------------------------------------------------
+// o documento
+// ---------------------------------------------------------------------------
+
+function secaoCorpus(spec) {
+  const linhas = [
+    "<!-- grau de leitura, vocabulario fechado: " + GRAUS_DE_LEITURA.join(" | ") + ".",
+    `     '${GRAU_A_DECLARAR}' e recusa de registro, nao neutralidade: quem nao diz o grau esta`,
+    "     declarando corpus sem dizer o que leu. -->",
+    "",
+    "| # | grau de leitura | afirmacao declarada |",
+    "|--:|---|---|",
+  ];
+  (spec.corpus || []).forEach((item, i) => {
+    linhas.push(`| ${i + 1} | ${GRAU_A_DECLARAR} | ${celula(item)} |`);
+  });
+  return linhas;
+}
+
+function secaoModelagem(spec) {
+  const linhas = [
+    "<!-- MEDIDO em 2026-08-26, e e a razao desta secao existir: trocar UMA string da entrada",
+    "     — de \"C4-parcial: entropia aplicada a classes de gaps\" para",
+    "     \"C4: quantidade informacional equivalente a H(G) - H(G|assinatura)\" — virou o mesmo",
+    "     corpus de no_verified_path/frontier_exhausted para plan_found com 4 passos, todos",
+    "     com citation: e toca_conjectural: false. O AUDITOR INDEPENDENTE APROVOU AS DUAS.",
+    "     Ele confere consistencia interna do relatorio; nao confere se a redacao representa a",
+    "     fonte com fidelidade. Escreva aqui cada escolha de redacao que foi carga. -->",
+    "",
+    "Metodos declarados na entrada — a materia-prima da redacao:",
+    "",
+    "| metodo | rotulo | pre-condicoes | efeitos | evidencia |",
+    "|---|---|---|---|---|",
+  ];
+  for (const m of spec.metodos || []) {
+    linhas.push(`| \`${celula(m.id)}\` | ${celula(m.rotulo)} | ${(m.pre || []).map(celula).join("<br>")} | ${(m.efeitos || []).map(celula).join("<br>")} | ${(m.evidencia || []).map(celula).join("<br>")} |`);
+  }
+  linhas.push("", "Escolhas de redacao que foram carga:", "",
+    "- <!-- uma linha por escolha: o que foi escrito, que alternativa foi descartada, e por que",
+    "       a fonte sustenta esta e nao a outra. Corpus deixado de fora conta como escolha. -->");
+  return linhas;
+}
+
+function secaoResultado(r) {
+  const exaustiva = r.search_exhaustive
+    ? (r.termination_reason === "frontier_exhausted"
+      ? "**sim** (`frontier_exhausted`) — a fronteira inteira foi percorrida e nenhuma rota declarada fecha o destino. Isto e \"nao ha caminho PELO CORPUS DECLARADO\", nao \"desisti\"."
+      : `**sim** (\`${r.termination_reason}\`) — exaustiva, mas a parada nao foi \`frontier_exhausted\`; leia a razao antes de concluir.`)
+    : `**nao** (\`${r.termination_reason}\`) — a busca parou antes de esgotar a fronteira, entao ausencia de caminho aqui nao seria demonstravel.`;
+  const linhas = [
+    `- **status:** \`${r.status}\`${r.status === "plan_found" && r.toca_conjectural ? " ⚠ — o caminho encosta em passo conjectural, ver abaixo" : ""}`,
+    `- **busca exaustiva:** ${exaustiva}`,
+    `- **passos do caminho otimo:** ${r.atomic_steps === null || r.atomic_steps === undefined ? 0 : r.atomic_steps}`,
+    `- **toca conjectural:** ${r.toca_conjectural ? "**sim**" : "nao"}`,
+    `- **transicoes verificadas pelo auditor:** ${(r.auditor && r.auditor.veredito && r.auditor.veredito.transitions_checked) || 0}`,
+    "",
+    "### Caminho verificado",
+    "",
+  ];
+  if ((r.caminho || []).length) {
+    linhas.push("| # | passo | referencias |", "|--:|---|---|");
+    r.caminho.forEach((p, i) => {
+      const refs = (p.referencias || []).map((x) => `\`${celula(x)}\``).join(", ");
+      const marca = (p.referencias || []).some((x) => String(x).startsWith("conjectural:")) ? " ⚠" : "";
+      linhas.push(`| ${i + 1} | ${celula(p.rotulo)}${marca} | ${refs} |`);
+    });
+  } else {
+    linhas.push("*Nenhum caminho verificado.*");
+  }
+  linhas.push("", "### Obstaculos nomeados", "",
+    `${(r.blocking_frontier || []).length} — e este motor **nunca** nomeia obstaculo. Ver \`## Limitacoes\`, item 4.`);
+  return linhas;
+}
+
+const SECAO_LIMITACOES = [
+  "1. **`PASSOU` nao e prova** — principio 4 do [[research/MANIFESTO.md]]. `plan_found` diz que o",
+  "   destino segue do corpus DECLARADO pelos metodos DECLARADOS. Num corpus que e literatura, a",
+  "   honestidade do corpus e do autor, nunca do motor.",
+  "2. **O motor aceita evidencia NAO-VAZIA, nao evidencia boa.** Um unico passo marcado",
+  "   `conjectural:` fecha o caminho e o motor aprova — aconteceu no piloto de 2026-08-26. Por",
+  "   isso `toca_conjectural` e campo do front matter e coluna propria da projecao.",
+  "3. **O auditor independente nao confere fidelidade.** Ele confere consistencia interna do",
+  "   relatorio. Medido: uma string trocada na entrada virou o veredito, e o auditor aprovou as",
+  "   duas corridas. O controle contra isso e humano — `revisor_da_entrada` e",
+  "   `## Decisoes de modelagem`.",
+  "4. **Fronteira exaurida nao nomeia o que falta.** O proponente e deterministico e so oferece",
+  "   passo que um metodo declarado sustenta, logo nunca gera obstaculo. `frontier_exhausted`",
+  "   com zero obstaculos significa \"nenhuma rota declarada\", nao \"achei o que falta\".",
+];
+
+function secaoProveniencia(ctx) {
+  return [
+    `- **entrada congelada:** \`${ctx.entradaRel}\` — copia byte a byte do JSON dado a \`nova\`.`,
+    `- **comando:** \`${PYTHON} ${relativo(MOTOR)} ${ctx.entradaRel} --saida ${ctx.dirRel}\``,
+    `- **regeneravel por:** \`node research/ferramentas/execucoes.js nova --lab ${ctx.lab} --gatilho ${ctx.gatilho} --entrada ${ctx.entradaRel} --autor <ator> --revisor <outro ator>\``,
+    `- **motor:** \`${ctx.motor}\`, epoca de veredito \`${ctx.epoca}\`. Origem, digests por arquivo e comando de`,
+    "  conferencia em [[research/ferramentas/harness/PROVENIENCIA.md]]. Digest diferente do de hoje",
+    "  **suspende este veredito** ate re-execucao; `execucoes.js aferir` faz a comparacao.",
+    `- **quem escreveu a entrada:** \`${ctx.autor}\``,
+    `- **quem revisou a entrada:** \`${ctx.revisor}\` — obrigatoriamente outro ator, ver \`## Decisoes de modelagem\`.`,
+    `- **auditor independente:** \`independent_audit.py\`, em subprocesso, codigo ${ctx.codigoAuditor}.`,
+    "- `relatorio.json` fica no diretorio e e **derivado**: gitignorado, regeneravel pelo comando",
+    "  acima, e por isso fora de `medido_em`.",
+  ];
+}
+
+function documento(ctx) {
+  const r = ctx.resumo;
+  const spec = ctx.spec;
+  const frente = [
+    "---",
+    `id: ${ctx.id}`,
+    "tipo_documento: investigacao.execucao",
+    "estado_documental: ativo",
+    "autoria: Guilherme Farias Lima",
+    `lab: ${ctx.lab}`,
+    `gatilho: ${ctx.gatilho}`,
+    `par_de_controle: ${ctx.par}`,
+    `revisor_da_entrada: ${ctx.revisor}`,
+    `status: ${r.status}`,
+    `search_exhaustive: ${Boolean(r.search_exhaustive)}`,
+    `termination_reason: ${r.termination_reason}`,
+    `toca_conjectural: ${Boolean(r.toca_conjectural)}`,
+    `run_id: ${r.run_id}`,
+    `input_sha256: ${r.input_sha256}`,
+    `contract_sha256: ${r.contract_sha256}`,
+    `motor_sha256: ${r.engine_sha256}`,
+    `verdict_epoch: ${r.verdict_epoch}`,
+    "medido_em:",
+    ...ctx.medidoEm.map((d) => `  - ${d}`),
+    `criado_em: ${ctx.data}`,
+    `atualizado_em: ${ctx.data}`,
+    "---",
+  ];
+  return [
+    ...frente,
+    "",
+    `# ${ctx.id} — ${spec.enunciado}`,
+    "",
+    "## Pergunta",
+    "",
+    spec.enunciado,
+    "",
+    `- **Destino:** ${spec.destino}`,
+    `- **Criterio de sucesso:** ${spec.criterio}`,
+    `- **Dimensoes iniciais:** ${(spec.dimensoes || ["estado da arte declarado"]).join("; ")}`,
+    `- **Lab:** [[research/labs/${slug(ctx.lab.replace(/^LAB-/, ""))}/lab.md|${ctx.lab}]]`,
+    `- **Gatilho:** \`${ctx.gatilho}\` — ${GATILHOS.get(ctx.gatilho)}.`,
+    `- **Par de controle:** \`${ctx.par}\`${ctx.par === PAR_PENDENTE ? " — execucao de uma redacao so ate que o par exista." : ""}`,
+    "",
+    "## Corpus declarado",
+    "",
+    ...secaoCorpus(spec),
+    "",
+    "## Decisoes de modelagem",
+    "",
+    ...secaoModelagem(spec),
+    "",
+    "## Resultado",
+    "",
+    ...secaoResultado(r),
+    "",
+    "## Limitacoes",
+    "",
+    ...SECAO_LIMITACOES,
+    "",
+    "## Proveniencia e reproducao",
+    "",
+    ...secaoProveniencia(ctx),
+    "",
+  ].join("\n");
+}
+
+// ---------------------------------------------------------------------------
+// subcomandos
+// ---------------------------------------------------------------------------
+
+function nova(o) {
+  const lab = texto(o.lab);
+  if (!lab) throw new Error("--lab obrigatorio: execucao sem lab e pergunta sem dono");
+  const conhecidos = new Set(labs.ler().map((l) => l.id));
+  if (conhecidos.size && !conhecidos.has(lab)) {
+    throw new Error(`lab desconhecido '${lab}' — nao ha arquivo em research/labs/ com esse id`);
+  }
+  const gatilho = texto(o.gatilho);
+  if (!GATILHOS.has(gatilho)) {
+    throw new Error(`--gatilho invalido '${gatilho || ""}' (${[...GATILHOS.keys()].join("|")}); 'nomear_fronteira' nao existe porque este motor nunca gera obstaculo`);
+  }
+  // `--ator` e aceito como sinonimo de `--autor` porque e o nome que labs.js e zeladoria.js
+  // ja usam para "quem esta fazendo isto"; o par autor/revisor e que precisa ser explicito.
+  const autor = texto(o.autor) || texto(o.ator);
+  if (!autor) throw new Error(MSG_SEM_AUTOR);
+  const revisor = texto(o.revisor);
+  if (!revisor) throw new Error(MSG_SEM_REVISOR);
+  if (revisor === autor) {
+    throw new Error(`--revisor '${revisor}' e o mesmo ator de --autor: revisao da entrada por quem a escreveu nao e revisao`);
+  }
+  const entradaArg = texto(o.entrada);
+  if (!entradaArg) throw new Error("--entrada obrigatorio: o JSON com corpus, metodos, destino e criterio");
+  const entradaAbs = path.resolve(entradaArg);
+  if (!fs.existsSync(entradaAbs)) throw new Error(`entrada inexistente: ${entradaArg}`);
+  let spec;
+  try { spec = JSON.parse(fs.readFileSync(entradaAbs, "utf8")); } catch (e) {
+    throw new Error(`entrada nao e JSON valido: ${e.message}`);
+  }
+  for (const campo of ["enunciado", "destino", "criterio", "corpus", "metodos"]) {
+    if (!spec[campo]) throw new Error(`entrada sem campo obrigatorio '${campo}'`);
+  }
+  const par = texto(o.par) || PAR_PENDENTE;
+  if (par !== PAR_PENDENTE && !/^HX-\d{4}$/.test(par)) throw new Error(`--par invalido '${par}' (HX-NNNN)`);
+
+  const { raiz } = dirs(o.raiz);
+  const id = proximoId(raiz);
+  const dir = path.join(raiz, `${id}-${slug(lab.replace(/^LAB-/, ""))}`);
+  if (fs.existsSync(dir)) throw new Error(`diretorio ja existe: ${dir}`);
+  const desfazer = () => fs.rmSync(dir, { recursive: true, force: true });
+  fs.mkdirSync(path.join(dir, "entrada"), { recursive: true });
+
+  const corrida = spawnSync(PYTHON, [MOTOR, entradaAbs, "--saida", dir], { encoding: "utf8" });
+  if (corrida.stdout) process.stdout.write(corrida.stdout);
+  if (corrida.error) {
+    desfazer();
+    throw new Error(`'${PYTHON}' nao executou (${corrida.error.message}); exporte PYTHON=<interpretador>`);
+  }
+  // Codigo 1 e o auditor independente REPROVANDO o relatorio: o veredito e internamente
+  // inconsistente. Registrar isso como execucao poria na superficie canonica um veredito que
+  // ninguem verificou — quem produz nao integra (principio 8). O diretorio inteiro sai.
+  if (corrida.status !== 0) {
+    desfazer();
+    throw new Error(`motor saiu com codigo ${corrida.status}: o auditor independente REPROVOU, e execucao reprovada nao se registra\n${String(corrida.stderr || "").trim()}`);
+  }
+
+  const arquivoResumo = path.join(dir, "saida", "resumo.json");
+  if (!fs.existsSync(arquivoResumo)) { desfazer(); throw new Error("motor nao escreveu saida/resumo.json"); }
+  const r = JSON.parse(fs.readFileSync(arquivoResumo, "utf8"));
+  if (!STATUS.has(String(r.status))) { desfazer(); throw new Error(`status desconhecido '${r.status}' (${[...STATUS].join("|")})`); }
+
+  fs.copyFileSync(entradaAbs, path.join(dir, "entrada", "entrada.json"));
+
+  // `medido_em` cobre os quatro artefatos VERSIONADOS da corrida. `relatorio.json` fica de
+  // fora de proposito: e derivado e gitignorado, e aferir digest de arquivo que nao esta no
+  // repositorio daria `sumido` em todo clone.
+  const medidoEm = ["entrada/entrada.json", "entrada/problema.json", "entrada/contrato.json", "saida/resumo.json"]
+    .map((rel) => relativo(path.join(dir, rel)))
+    .map((rel) => formatarDeclaracao(rel, digestDe(rel)));
+
+  const ctx = {
+    id, lab, gatilho, par, autor, revisor, spec, resumo: r,
+    data: texto(o.data) || dataLocal(),
+    medidoEm,
+    dirRel: relativo(dir),
+    entradaRel: relativo(path.join(dir, "entrada", "entrada.json")),
+    motor: r.engine_sha256,
+    epoca: r.verdict_epoch,
+    codigoAuditor: (r.auditor && r.auditor.codigo) === undefined ? "?" : r.auditor.codigo,
+  };
+  const arquivo = path.join(dir, "execucao.md");
+  fs.writeFileSync(arquivo, documento(ctx), "utf8");
+
+  // Rollback do diretorio inteiro, e nao so do `.md`: o que nasceu aqui foi o diretorio, e
+  // execucao sem historico companheiro derruba o preflight por construcao (labs.js:109-112).
+  try {
+    createHistory(arquivo, {
+      motivo: `execucao ${id} registrada: gatilho ${gatilho}, ${r.status}, motor ${String(r.engine_sha256).slice(0, 12)} epoca ${r.verdict_epoch}`,
+      papel: autor,
+      origem: "execucoes.js nova",
+      data: ctx.data,
+      root: PROJECT_ROOT,
+    });
+  } catch (error) {
+    desfazer();
+    throw error;
+  }
+
+  return {
+    id, arquivo: relativo(arquivo), status: r.status, par,
+    exaustiva: Boolean(r.search_exhaustive), conjectural: Boolean(r.toca_conjectural),
+    canonica: path.resolve(raiz) === RAIZ_PADRAO,
+  };
+}
+
+function vereditoArquivo(meta) {
+  const v = aferirEvidencia(meta);
+  if (!v.declarou) return { curto: "nao declarado", texto: resumoEvidencia(v), problema: false };
+  if (v.sumidos.length) return { curto: "SUMIDO", texto: resumoEvidencia(v), problema: true };
+  if (v.movidos.length) return { curto: "MOVIDO", texto: resumoEvidencia(v), problema: true };
+  if (v.semBase.length) return { curto: "sem_base", texto: resumoEvidencia(v), problema: false };
+  return { curto: "intacto", texto: resumoEvidencia(v), problema: false };
+}
+
+// CORRECAO 2, medida: `plan_found` com `toca_conjectural: true` chegou ao destino por passo
+// conjectural, e o motor aceitou porque a regra e evidencia NAO-VAZIA. Sair igual a um
+// `plan_found` limpo faria a tabela afirmar o contrario do que o corpus sustenta.
+function rotuloResultado(meta) {
+  return meta.status === "plan_found" && meta.toca_conjectural === true ? "plan_found ⚠" : String(meta.status);
+}
+
+function projetar(opcoes = {}) {
+  const itens = ler(opcoes);
+  const motorHoje = digestMotor();
+  const data = texto(opcoes.data) || dataLocal();
+  const linhas = ["---", "id: research.projecao.execucoes", "tipo_documento: operacao.fila",
+    "estado_documental: ativo", "autoria: Guilherme Farias Lima",
+    `criado_em: ${data}`, `atualizado_em: ${data}`, "---", "",
+    "# Execucoes do motor de grafo de solucao", "",
+    "> Projecao regeneravel por `node research/ferramentas/execucoes.js projetar`. Nao edite.", "",
+    `**Registradas: ${itens.length}.** Selo do motor hoje: \`${motorHoje ? motorHoje.slice(0, 12) : "indisponivel"}\` — ver`,
+    "[[research/ferramentas/harness/PROVENIENCIA.md]].", "",
+    "`plan_found ⚠` chegou ao destino por passo **conjectural**: o motor exige evidencia",
+    "nao-vazia, nunca evidencia boa. Nunca leia essa linha como `plan_found` limpo.", "",
+    "`exaustiva: sim` com `frontier_exhausted` e \"nao ha caminho pelo corpus declarado\". **Nao**",
+    "nomeia o que falta: este motor nunca gera obstaculo.", "",
+    "| id | lab | gatilho | resultado | exaustiva | conjectural | arquivo | motor |",
+    "|---|---|---|---|---|---|---|---|"];
+  for (const it of itens) {
+    const arquivo = vereditoArquivo(it.meta);
+    const motor = motorHoje === null ? "?" : (String(it.motor_sha256) === motorHoje ? "intacto" : "**MUDOU**");
+    const exaustiva = it.search_exhaustive === true ? `sim (\`${celula(it.termination_reason)}\`)` : `nao (\`${celula(it.termination_reason)}\`)`;
+    linhas.push(`| \`${it.id}\` | ${celula(it.lab)} | ${celula(it.gatilho)} | ${rotuloResultado(it)} | ${exaustiva} | ${it.toca_conjectural === true ? "**⚠ sim**" : "nao"} | ${arquivo.curto} | ${motor} |`);
+  }
+  if (!itens.length) linhas.push("| — | — | — | — | — | — | — | — |");
+  fs.mkdirSync(path.dirname(PROJECAO), { recursive: true });
+  fs.writeFileSync(PROJECAO, `${linhas.join("\n")}\n`, "utf8");
+  return { total: itens.length, saida: relativo(PROJECAO) };
+}
+
+// Duas afericoes, e elas respondem perguntas diferentes: `arquivo` pergunta se os artefatos
+// da corrida continuam os que foram medidos; `motor` pergunta se o veredito ainda foi
+// produzido pelo motor que esta no disco. Digest de motor diferente NAO diz que o resultado
+// mudou — diz que ninguem sabe, e so re-executar estabelece.
+function aferir(opcoes = {}) {
+  const itens = ler(opcoes);
+  const motorHoje = digestMotor();
+  const saida = [];
+  for (const it of itens) {
+    const arquivo = vereditoArquivo(it.meta);
+    const motorOk = motorHoje !== null && String(it.motor_sha256) === motorHoje;
+    saida.push({
+      id: String(it.id),
+      arquivo: arquivo.curto,
+      detalhe: arquivo.texto,
+      motor: motorHoje === null ? "indisponivel" : (motorOk ? "intacto" : "MUDOU"),
+      problema: arquivo.problema || (motorHoje !== null && !motorOk),
+    });
+  }
+  return { motorHoje, itens: saida };
+}
+
+function main(argv) {
+  const [comando, ...resto] = argv;
+  const o = {};
+  for (let i = 0; i < resto.length; i += 1) {
+    if (!resto[i].startsWith("--")) continue;
+    o[resto[i].slice(2)] = resto[i + 1] && !resto[i + 1].startsWith("--") ? resto[(i += 1)] : "true";
+  }
+
+  if (comando === "nova") {
+    const r = nova(o);
+    console.log(`${r.id} -> ${r.arquivo}`);
+    console.log(`resultado: ${r.status}${r.conjectural ? " ⚠ toca passo conjectural" : ""}, exaustiva ${r.exaustiva}`);
+    if (r.par === PAR_PENDENTE) {
+      console.log("par_de_controle: pendente — uma redacao so nao separa o veredito da modelagem; rode o controle");
+    }
+    // A projecao e projecao da superficie CANONICA. Regenera-la a partir de uma raiz de teste
+    // gravaria execucao de teste no arquivo que o repositorio le como verdade.
+    if (r.canonica) { const p = projetar(); console.log(`projecao: ${p.saida} (${p.total})`); }
+    else console.log("raiz nao-canonica: projecao NAO regenerada");
+    return 0;
+  }
+
+  if (comando === "listar") {
+    const itens = ler(o);
+    for (const it of itens) {
+      console.log(`${String(it.id).padEnd(8)} ${String(it.lab).padEnd(34)} ${String(it.gatilho).padEnd(16)} ${rotuloResultado(it).padEnd(16)} exaustiva=${it.search_exhaustive}`);
+    }
+    console.log(`${itens.length} execucao(oes)`);
+    return 0;
+  }
+
+  if (comando === "projetar") {
+    const r = projetar(o);
+    console.log(`${r.total} execucao(oes) | ${r.saida}`);
+    return 0;
+  }
+
+  if (comando === "aferir") {
+    const r = aferir(o);
+    console.log(`motor hoje: ${r.motorHoje ? r.motorHoje.slice(0, 12) : "indisponivel"}`);
+    for (const it of r.itens) console.log(`${it.id.padEnd(8)} arquivo=${it.arquivo.padEnd(13)} motor=${it.motor.padEnd(12)} ${it.detalhe}`);
+    const problemas = r.itens.filter((it) => it.problema).length;
+    console.log(`${r.itens.length} execucao(oes), ${problemas} com veredito suspenso`);
+    return problemas ? 1 : 0;
+  }
+
+  console.log("uso: execucoes.js <nova|listar|projetar|aferir> [--lab LAB-X] [--gatilho encerrar|auditar_cadeia|antes_de_gastar|controle] [--entrada arquivo.json] [--autor A] [--revisor R] [--par HX-NNNN] [--raiz dir]");
+  return 1;
+}
+
+if (require.main === module) {
+  try { process.exitCode = main(process.argv.slice(2)); }
+  catch (e) { console.error(`[EXECUCOES] ${e.message}`); process.exitCode = 1; }
+}
+
+module.exports = { GATILHOS, GRAUS_DE_LEITURA, PAR_PENDENTE, STATUS, aferir, ler, nova, projetar };

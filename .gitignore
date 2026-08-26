@@ -50,3 +50,7 @@ dp_pool/
 Thumbs.db
 *.swp
 *~
+
+# relatorio bruto de execucao do harness: derivado, regeneravel por
+# research/ferramentas/harness/motor.py; entrada e resumo ficam versionados
+research/execucoes/**/relatorio.json

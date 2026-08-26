@@ -12,7 +12,7 @@ atualizado_em: 2026-08-26
 **Gerado por** `node research/ferramentas/oportunidades.js fila`. Não editar à mão:
 divergência entre esta projeção e os documentos é defeito da projeção.
 
-Total: 437.
+Total: 440.
 
 A coluna **evidência** compara os digests de `medido_em` com os arquivos no disco de
 hoje: `ok` = intacta, `movida` = o que a oportunidade mediu mudou depois de ela ser
@@ -255,6 +255,9 @@ não aferível por declaração. `movida` bloqueia a triagem até alguém reler 
 | OP-436 | `defeito` | aberta | — | T-092 via RC-T-092 | 2026-08-26 | [[research/oportunidades/OP-436-tempo-absoluto-declarado-em-entrega-vira-base-de-planejament]] |
 | OP-437 | `defeito` | aberta | — | T-092 via RC-T-092 | 2026-08-26 | [[research/oportunidades/OP-437-pino-de-sha256-sobre-saida-de-programa-e-tomado-em-crlf-na-a]] |
 | OP-438 | `pesquisa` | aberta | — | T-092 via RC-T-092 | 2026-08-26 | [[research/oportunidades/OP-438-o-contador-de-mais-de-um-candidato-anulando-o-ponto-vai-de-6]] |
+| OP-439 | `defeito` | aberta | — | T-100 outbox/propostas.md, confirmada por agente-2 | 2026-08-26 | [[research/oportunidades/OP-439-parede-de-outra-sessao-nao-e-denominador-fatoracao-literal-p]] |
+| OP-440 | `defeito` | aberta | — | T-100 outbox/propostas.md, confirmada por agente-2 | 2026-08-26 | [[research/oportunidades/OP-440-as-tres-agendas-autonomas-dividem-uma-maquina-de-12-nucleos-]] |
+| OP-441 | `defeito` | aberta | — | T-100, confirmacao de propostas por agente-2 | 2026-08-26 | [[research/oportunidades/OP-441-op-378-segue-estado-aberta-e-o-portao-congelamentopesquisaat]] |
 
 ## Aceitas
 

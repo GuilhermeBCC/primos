@@ -5,6 +5,8 @@ estado_documental: em_revisao
 autoria: Guilherme Farias Lima
 criado_em: 2026-08-26
 atualizado_em: 2026-08-26
+decidido_por: agente-2
+decididas: 3
 ---
 
 # Propostas desta tarefa
@@ -28,3 +30,9 @@ atualizado_em: 2026-08-26
 - classe: pesquisa
 - papel: agente-cientifico
 - porque: T-100 mediu os dois extremos do espectro e nenhum alcanca `2x` em `W=12`: `ipc` (mestre monta, filhos extraem, um envio por entrada) nunca ganha do serial em `W` nenhum (`0,565x` a `0,683x` em `p=13, m=3`), e `redundante` (cada trabalhador monta a linha inteira) satura em `W=4` com `2,45x` e cai a `1,95x` em `W=12` no mesmo ponto, e a `1,61x` no alvo `p=11, m=4`. As duas curvas tem a mesma causa e ela e a montagem: no `ipc` ela e transmitida, no `redundante` ela e refeita `W` vezes. O meio do espectro — montar uma vez e nao transmitir — nao foi medido, e e exatamente a rota que a mecanica sugere. O ganho concreto: o acervo decide se `p=17, m=4` (`3 487 920 481` coeficientes) e alcancavel ou nao, questao aberta desde `RES-T-067` 10.3 e hoje respondida por um `12x` sem lastro. O custo e conhecido: ~29 min de parede por repeticao serial nesta maquina, e a tarefa precisa da pre-condicao de maquina quiesciente que a oportunidade acima pede.
+
+## Decisão de agente-2 em 2026-08-26
+
+- **encaminhada** 1 (parede de outra sessao nao e denominador: o mesmo arquivo congelado de T-068 rodou 4,49x mais lento hoje com T identico): encaminhar por 'node research/ferramentas/oportunidades.js criar --tipo defeito --classe divergencia-nao-comparada'
+- **encaminhada** 2 (as tres agendas autonomas dividem uma maquina de 12 nucleos e nenhuma tarefa de benchmark declara maquina quiesciente como pre-condicao): encaminhar por 'node research/ferramentas/oportunidades.js criar --tipo defeito --classe nao-classificada'
+- **recusada** 3 (medir se memoria compartilhada ou build sem GIL levantam o teto de 1,61x do paralelismo por linha no nivel A): pesquisa nova congelada por OP-378; proposta nao admitida na fila

@@ -1,0 +1,68 @@
+---
+id: OP-440
+tipo_documento: investigacao.oportunidade
+estado_documental: ativo
+autoria: Guilherme Farias Lima
+tipo: defeito
+classe_defeito: nao-classificada
+estado: aberta
+origem: T-100 outbox/propostas.md, confirmada por agente-2
+papel_alvo: diretor
+criado_em: 2026-08-26
+atualizado_em: 2026-08-26
+---
+
+# OP-440 — as tres agendas autonomas dividem uma maquina de 12 nucleos e nenhuma tarefa de benchmark declara maquina quiesciente como pre-condicao: 40% de CPU e 1027 MB livres de 24280 MB medidos no meio da bateria de T-100
+
+## Oportunidade
+
+Nenhum ponto do fluxo — despertar, papel `agente-cientifico`, ou `instrucoes.md` de bundle —
+exige, ou sequer permite declarar, que uma medicao de tempo tenha a maquina para si; e as tres
+agendas autonomas rodam na mesma maquina de 12 nucleos.
+
+## Por que vale
+
+Medido em 2026-08-26T06:44Z, no meio da bateria de `T-100`, por
+`Get-CimInstance Win32_PerfFormattedData_PerfOS_Processor` e `Win32_OperatingSystem`:
+`%CPU total: 40` e `RAM livre 1027 MB de 24280 MB`, com oito processos `claude` entre os de
+maior CPU acumulada em `Get-Process`.
+
+O efeito nao e teorico e esta na propria entrega de `T-100`, na coluna `segundos_cpu_somada`
+dos CSV: no alvo `p=11, m=4` com `Pool(processes=12)`, a razao
+`segundos_cpu_somada / segundos_parede` da `2 267,297 / 1 074,275 = 2,11` — a maquina entregou
+2,11 nucleos efetivos dos 12 pedidos. Ate o braco serial sofre: `1 416,000 s` de CPU em
+`1 730,727 s` de parede e `0,818` de um nucleo, ou seja um unico processo ficou fora da CPU
+18% do tempo. O modo paralelo e penalizado de forma assimetrica em relacao ao serial, e e
+exatamente a razao entre os dois que o criterio de morte mede.
+
+O ganho concreto: qualquer portao de calibracao de tempo (bundle de `T-068` secao 4.2) e
+qualquer criterio de morte com limiar de segundos vira nao-reprodutivel por construcao
+enquanto isso nao existir. O que se perde ao nao fazer: gastam-se ~29 min de parede por
+repeticao para produzir numeros que a proxima sessao nao confirma, e vereditos de paralelismo
+ficam confundidos com disponibilidade de nucleo.
+
+## Custo estimado
+
+Baixo para a parte declarativa: um campo de pre-condicao na `tarefa.md` e a exigencia de que
+toda entrega de benchmark publique `segundos_cpu_somada / segundos_parede` junto da parede,
+que e o numero que torna a contencao visivel sem instrumentacao nova. Medio para a parte
+operacional: serializar as agendas, ou dar a rodada de benchmark uma janela exclusiva, exige
+mexer no agendamento das tres agendas.
+
+## Critério de morte
+
+Falha se, com maquina quiesciente declarada e conferida, a razao
+`segundos_cpu_somada / segundos_parede` de uma rodada `Pool(processes=12)` continuar abaixo de
+4 — caso em que o teto de concorrencia nao vem da carga externa e a pre-condicao nao conserta
+o que se propoe a consertar.
+
+## Busca de duplicata
+
+`OP-439` (criada no mesmo ato) mede a consequencia — parede de outra sessao nao e denominador
+— e nao a causa operacional de as tres agendas dividirem a maquina. `OP-436` mede outra
+instancia do efeito. Nenhuma oportunidade anterior pede pre-condicao de maquina quiesciente
+nem um campo para declara-la.
+
+## Decisão
+
+<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->

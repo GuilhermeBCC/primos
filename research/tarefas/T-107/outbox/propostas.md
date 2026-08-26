@@ -5,6 +5,8 @@ estado_documental: em_revisao
 autoria: Guilherme Farias Lima
 criado_em: 2026-08-26
 atualizado_em: 2026-08-26
+decidido_por: agente-2
+decididas: 4
 ---
 
 # Propostas desta tarefa
@@ -57,3 +59,10 @@ atualizado_em: 2026-08-26
 - tipo: defeito
 - classe: divergencia-nao-comparada
 - porque: medido por mim nesta rodada, em 2026-08-26, executando T-107. `research/ferramentas/tarefas.js`, funcao `transitionTask`, adquire a claim lease em UM unico ponto — `if (status === "reivindicada") claimed = await acquireLease(path.join(directory, "lease"), { ttlMs: options.claimTtlMs ?? 300_000 })` — e depois exige o token dessa mesma lease em DOIS pontos, `const claimLease = status === "executando" || status === "resultado_entregue" ? requireClaimLease(directory, options.claimToken) : null`, sendo que `requireClaimLease` recusa lease expirada (`if (!lease || isExpired(lease) || !token || lease.token !== token) throw taskError("CLAIM_LEASE_REQUIRED", ...)`). O CLI de `tarefas.js` expoe `create|transition|recover|show|verify` e **nenhum** subcomando de renovacao; `NEXT` e linear, entao nao ha volta de `executando` para `reivindicada` para readquirir. Reproduzido: minha lease de T-107 foi criada em `2026-08-26T10:03:24.979Z` com `expira_em: 2026-08-26T10:08:24.979Z`, a execucao levou mais que isso, e `transition --status resultado_entregue --claim-token <token>` respondeu `[CLAIM_LEASE_REQUIRED]`. A saida existe e esta fora do fluxo documentado: `node research/ferramentas/lease.js acquire --lease research/tarefas/T-NNN/lease --owner <ator> --ttl-ms N`, que reaproveita a expirada via `reapExpired` e devolve token novo — foi o que eu fiz, e esta declarado aqui em vez de escondido. O ganho concreto de registrar: `DESPERTAR.md` secao 5 diz "o `--claim-token` veio na ordem, ou esta em `pasta/lease/lease.md`" e nao menciona expiracao; `research/governanca/papeis/agente-cientifico.md` nao menciona lease em nenhum ponto. Um executor que siga o papel a letra e cuja tarefa demore mais de 5 minutos bate num erro cuja saida nao esta escrita em lugar nenhum, e as saidas plausiveis que ele inventaria — reabrir a tarefa, editar `lease.md` a mao, entregar sem transicionar — sao todas piores que a certa. O que se perde ao nao fazer: o TTL de 300 s e adequado a uma transicao e inadequado a uma execucao cientifica, e o descompasso vai continuar produzindo agente parado na porta com a entrega pronta na outbox. Nao e duplicata de nada que eu tenha visto nas oportunidades citadas nesta linhagem (`OP-138`, `OP-174`, `OP-179`, `OP-212`, `OP-251`, `OP-336`, `OP-373`, `OP-394`, `OP-443`), que sao sobre montagem, allowlist e truncamento de proposta. Comando pronto: `node research/ferramentas/oportunidades.js criar --tipo defeito --classe divergencia-nao-comparada --titulo "claim lease de 300 s adquirida so na entrada de reivindicada e exigida em resultado_entregue: execucao mais longa que 5 minutos so entrega readquirindo por lease.js, saida que nem DESPERTAR.md nem o papel documentam" --origem "T-107" --papel-alvo agente-cientifico`
+
+## Decisão de agente-2 em 2026-08-26
+
+- **criada** `T-112` — medir se Q(W) e invariante a troca de forma que RC-T-072 propoe, que e a unica pergunta de acoplamento que T-107 nao pode responder
+- **criada** `T-113` — reconciliar Q(W) com o criterio C2 de cobertura, porque Q sozinha promove a janela cumulativa
+- **encaminhada** 1 (artefato de outbox de tarefa BLOQUEADA e incongelavel, e o buraco pegou exatamente o instrumento que OP-251 ampliou a allowlist para preservar): encaminhar por 'node research/ferramentas/oportunidades.js criar --tipo defeito --classe residuo-de-conserto'
+- **encaminhada** 4 (a claim lease do executor vive 300 s, so e adquirida na entrada de reivindicada, e resultado_entregue exige o mesmo token — logo execucao que passe de 5 minutos nao entrega sem sair do fluxo): encaminhar por 'node research/ferramentas/oportunidades.js criar --tipo defeito --classe divergencia-nao-comparada'

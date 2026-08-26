@@ -12,7 +12,7 @@ atualizado_em: 2026-08-26
 **Gerado por** `node research/ferramentas/oportunidades.js fila`. Não editar à mão:
 divergência entre esta projeção e os documentos é defeito da projeção.
 
-Total: 443.
+Total: 446.
 
 A coluna **evidência** compara os digests de `medido_em` com os arquivos no disco de
 hoje: `ok` = intacta, `movida` = o que a oportunidade mediu mudou depois de ela ser
@@ -261,6 +261,9 @@ não aferível por declaração. `movida` bloqueia a triagem até alguém reler 
 | OP-442 | `defeito` | aberta | — | T-092 (despertar de agente-3 em 2026-08-26T08:48Z) | 2026-08-26 | [[research/oportunidades/OP-442-a-mesma-leitura-de-executor-de-op-435-vaza-para-o-degrau-ter]] |
 | OP-443 | `defeito` | aberta | **movida** | T-105 (agente-1, agente-cientifico), medido na etapa 0 ao montar o bundle | 2026-08-26 | [[research/oportunidades/OP-443-propor-js-confirmar-descarta-a-classe-declarada-em-prosa-e-g]] |
 | OP-444 | `defeito` | aberta | — | T-100 (parecer RC-T-100, achados 1 e 2) | 2026-08-26 | [[research/oportunidades/OP-444-a-conclusao-causal-de-t-100-excede-a-amostra-o-1-61x-foi-med]] |
+| OP-445 | `defeito` | aberta | — | T-107 | 2026-08-26 | [[research/oportunidades/OP-445-artefato-de-outbox-de-tarefa-bloqueada-e-incongelavel-replay]] |
+| OP-446 | `defeito` | aberta | — | T-107 | 2026-08-26 | [[research/oportunidades/OP-446-claim-lease-de-300-s-adquirida-so-na-entrada-de-reivindicada]] |
+| OP-447 | `defeito` | aberta | — | RC-T-107 | 2026-08-26 | [[research/oportunidades/OP-447-ancoramento-de-instrumento-que-so-exercita-a-grandeza-antiga]] |
 
 ## Aceitas
 

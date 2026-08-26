@@ -1,0 +1,20 @@
+---
+id: research.historico.oportunidades-op-447-ancoramento-de-instrumento-que-so-exercita-a-grandeza-antiga
+tipo_documento: operacao.historico_arquivo
+estado_documental: ativo
+autoria: Guilherme Farias Lima
+alvo: research/oportunidades/OP-447-ancoramento-de-instrumento-que-so-exercita-a-grandeza-antiga.md
+criado_em: 2026-08-26
+atualizado_em: 2026-08-26
+---
+
+# Histórico — OP-447-ancoramento-de-instrumento-que-so-exercita-a-grandeza-antiga.md
+
+Append-only. Protocolo: `research/governanca/protocolos/historico-de-arquivo.md`.
+
+## Entradas
+
+| # | data | papel | origem | tipo_mudanca | motivo | digest_depois |
+|--:|------|-------|--------|--------------|--------|---------------|
+| 1 | 2026-08-26 | sistema | RC-T-107 | criacao | achado em RC-T-107: ancoramento de instrumento que so exercita a grandeza ANTIGA quando a entrega introduz uma NOVA: em T-107 os 21 de 21 recomputam A=max/min, que le 2 das m observacoes, enquanto Q=P75/P25 le o interior, e existe perturbacao que move Q e deixa o ancoramento intacto | a374ad973c64 |
+| 2 | 2026-08-26 | revisor-critico | RC-T-107 | correcao | corpo do documento preenchido no mesmo ato de criacao, como a saida de oportunidades.js criar exige antes da triagem | d7bd8890a3bf |

@@ -11,14 +11,14 @@ atualizado_em: 2026-08-26
 
 > Projecao regeneravel por `node research/ferramentas/zeladoria.js fila`. Nao edite.
 
-**Abertas: 1.** Esta fila termina toda rodada em zero — ver
+**Abertas: 0.** Esta fila termina toda rodada em zero — ver
 [[research/governanca/papeis/zelador.md]].
 
 | item | alvo do conserto | titulo |
 |---|---|---|
-| Z-012 | `research/ferramentas/despertar.js` | a faixa de zeladoria em despertar.js nao tem lease nem lock de rodada: tres zeladores concorrentes drenaram a mesma fila em 2026-08-26 e a promocao duplicada de Z-011 gerou OP-475 e OP-476 com o mesmo achado |
+| — | — | *fila zerada* |
 
-## Fechadas: 11
+## Fechadas: 12
 
 Ficam listadas para que `promovida` sem oportunidade seja visivel — ver `F6`.
 
@@ -35,3 +35,4 @@ Ficam listadas para que `promovida` sem oportunidade seja visivel — ver `F6`.
 | Z-009 | resolvida | — |
 | Z-010 | resolvida | — |
 | Z-011 | promovida | `OP-475` |
+| Z-012 | promovida | `OP-477` |

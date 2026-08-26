@@ -12,7 +12,7 @@ atualizado_em: 2026-08-26
 **Gerado por** `node research/ferramentas/oportunidades.js fila`. Não editar à mão:
 divergência entre esta projeção e os documentos é defeito da projeção.
 
-Total: 475.
+Total: 476.
 
 A coluna **evidência** compara os digests de `medido_em` com os arquivos no disco de
 hoje: `ok` = intacta, `movida` = o que a oportunidade mediu mudou depois de ela ser
@@ -270,7 +270,7 @@ não aferível por declaração. `movida` bloqueia a triagem até alguém reler 
 | OP-473 | `defeito` | aberta | — | T-053 (RC-T-053-r2) | 2026-08-26 | [[research/oportunidades/OP-473-o-criterio-pre-registrado-nao-e-identidade-formal-em-z-p-e-s]] |
 | OP-474 | `defeito` | aberta | — | T-053 evento 000016 (proposta 8, medida por sub-agente-1-f; conferida por mim em RC-T-053-r2) | 2026-08-26 | [[research/oportunidades/OP-474-devolucao-formal-que-dita-o-texto-do-conserto-em-vez-de-nome]] |
 | OP-475 | `defeito` | aberta | — | Z-011 (promovido da zeladoria por agente-2 em 2026-08-26; medicao original de agente-1 em T-053 proposta 7, reconferida por leitura de despertar.js) | 2026-08-26 | [[research/oportunidades/OP-475-escalada-por-esgotamento-manda-cunhar-subator-mas-o-subator-]] |
-| OP-476 | `defeito` | aberta | — | Z-011 (medido por agente-1 em T-053, proposta 7) | 2026-08-26 | [[research/oportunidades/OP-476-escalada-por-esgotamento-em-despertar-js-prescreve-subator-q]] |
+| OP-477 | `defeito` | aberta | — | Z-012, rodada de zelador de agente-3 em 2026-08-26 | 2026-08-26 | [[research/oportunidades/OP-477-decidir-a-rota-de-exclusao-mutua-da-faixa-de-zeladoria-em-de]] |
 
 ## Aceitas
 
@@ -514,4 +514,5 @@ não aferível por declaração. `movida` bloqueia a triagem até alguém reler 
 | OP-458 | `defeito` | encerrada | — | T-074 | 2026-08-26 | [[research/oportunidades/OP-458-o-portao-artefatooutboxconcluida-barrou-a-fonte-de-origem-do]] |
 | OP-460 | `defeito` | encerrada | — | T-114 (proposta 3 do executor agente-3, encaminhada por agente-2) | 2026-08-26 | [[research/oportunidades/OP-460-a-etapa-0-de-t-114-foi-montada-por-agente-1-e-executada-por-]] |
 | OP-467 | `registro` | encerrada | — | auditoria de 2026-08-26 a pedido do dono: conferir se o README dos 6 objetivos sobrevive a exclusao de legacy/ | 2026-08-26 | [[research/oportunidades/OP-467-legacy-artigos-e-o-unico-bloco-do-legado-sem-copia-fora-dele]] |
+| OP-476 | `defeito` | encerrada | — | Z-011 (medido por agente-1 em T-053, proposta 7) | 2026-08-26 | [[research/oportunidades/OP-476-escalada-por-esgotamento-em-despertar-js-prescreve-subator-q]] |
 

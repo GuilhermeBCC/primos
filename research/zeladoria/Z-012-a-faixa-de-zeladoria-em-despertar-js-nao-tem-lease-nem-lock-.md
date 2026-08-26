@@ -3,9 +3,11 @@ id: Z-012
 tipo_documento: operacao.fila
 estado_documental: ativo
 autoria: Guilherme Farias Lima
-estado: aberta
+estado: promovida
 alvo: research/ferramentas/despertar.js
 origem: rodada de zelador de agente-1 em 2026-08-26
+ator_fechamento: agente-3
+op: OP-477
 criado_em: 2026-08-26
 atualizado_em: 2026-08-26
 ---

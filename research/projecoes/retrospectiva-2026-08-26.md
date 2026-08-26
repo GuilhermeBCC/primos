@@ -30,15 +30,14 @@ atualizado_em: 2026-08-26
 ## Tarefas
 
 - total: **111**
-- `bloqueada`: 9
+- `bloqueada`: 10
 - `cancelada`: 25
 - `concluida`: 58
-- `contexto_pendente`: 6
-- `contexto_pronto`: 1
+- `contexto_pendente`: 5
 - `em_conformidade`: 7
 - `falhou`: 3
 - `montando_contexto`: 1
-- `reivindicada`: 1
+- `reivindicada`: 2
 
 ## Falhas — e a distinção que importa
 
@@ -52,7 +51,7 @@ atualizado_em: 2026-08-26
 ## Labs e fila
 
 - labs: 18, abertos 13, sem objeto **2**
-- oportunidades: 432, abertas 226, marcadas para lab 5
+- oportunidades: 433, abertas 227, marcadas para lab 5
 - pareceres bloqueantes: **28**
 - transições históricas (válidas quando ocorreram, fora do `NEXT` atual): 15
 
@@ -65,7 +64,7 @@ atualizado_em: 2026-08-26
 
 | classe | vivos |
 |---|--:|
-| `divergencia-nao-comparada` | 90 |
+| `divergencia-nao-comparada` | 91 |
 | `passivo-cientifico` | 37 |
 | `conclusao-alem-da-amostra` | 31 |
 | `residuo-de-conserto` | 23 |
@@ -80,8 +79,8 @@ atualizado_em: 2026-08-26
 > parada agora mede **o que está preso**. São perguntas diferentes.
 
 - concluídas: **86**, mediana de **32.2h** e **10** transições da criação ao fim
-- gargalo: **`contexto_pendente`** com 2659h somadas em 156 passagens
-- viva parada há mais tempo: **T-106** em `bloqueada` há 27.5h
+- gargalo: **`contexto_pendente`** com 2666.6h somadas em 156 passagens
+- viva parada há mais tempo: **T-106** em `bloqueada` há 28.9h
 
 > `média` é cumulativa e vitalícia — soma dividida por todas as passagens, amortecida por
 > construção (OP-225). `recente` é a média das passagens que **fecharam** na janela de
@@ -89,13 +88,13 @@ atualizado_em: 2026-08-26
 
 | estado | espera acumulada | passagens | média | recente (2d) | fechamentos |
 |---|--:|--:|--:|--:|--:|
-| `contexto_pendente` | 2659h | 156 | 17h | 39.9h | 51 |
+| `contexto_pendente` | 2666.6h | 156 | 17.1h | 39.4h | 52 |
 | `criada` | 1688.3h | 111 | 15.2h | 20.9h | 14 |
-| `em_conformidade` | 1461.6h | 84 | 17.4h | 32.8h | 40 |
-| `bloqueada` | 1255.2h | 78 | 16.1h | 20.5h | 29 |
-| `contexto_pronto` | 310h | 102 | 3h | 4.8h | 30 |
-| `reivindicada` | 228.1h | 117 | 1.9h | 4.1h | 46 |
-| `montando_contexto` | 172.7h | 150 | 1.2h | 2.5h | 51 |
+| `em_conformidade` | 1471.6h | 84 | 17.5h | 32.8h | 40 |
+| `bloqueada` | 1268.8h | 79 | 16.1h | 20.5h | 29 |
+| `contexto_pronto` | 310.2h | 102 | 3h | 4.7h | 31 |
+| `reivindicada` | 230.8h | 118 | 2h | 4.1h | 46 |
+| `montando_contexto` | 174.2h | 151 | 1.2h | 2.4h | 52 |
 | `resultado_entregue` | 164.2h | 118 | 1.4h | 2h | 42 |
 | `em_revisao` | 84.2h | 117 | 0.7h | 0.2h | 42 |
 | `devolvida` | 7.6h | 19 | 0.4h | 0.2h | 17 |
@@ -127,11 +126,11 @@ atualizado_em: 2026-08-26
 
 ### baixa — dono: quem cria a tarefa: planejador ou diretor
 
-O estado que mais acumula espera e 'contexto_pendente': 2659h somadas em 156 passagens, media cumulativa de 17h por passagem. A soma e vitalicia e cobre toda tarefa que ja passou pelo estado, viva ou terminal, e nao so as que estao paradas agora; a media e amortecida por construcao e nao e taxa recente. Este achado e registro, nao veredito: o limiar que decidiria se 'contexto_pendente' e defeito ainda nao existe.
+O estado que mais acumula espera e 'contexto_pendente': 2666.6h somadas em 156 passagens, media cumulativa de 17.1h por passagem. A soma e vitalicia e cobre toda tarefa que ja passou pelo estado, viva ou terminal, e nao so as que estao paradas agora; a media e amortecida por construcao e nao e taxa recente. Este achado e registro, nao veredito: o limiar que decidiria se 'contexto_pendente' e defeito ainda nao existe.
 
 ### media — dono: quem cria a tarefa: planejador ou diretor
 
-A espera recente em 'contexto_pendente' esta 2.35x acima da propria media historica: 39.9h por passagem fechada nos ultimos 2 dia(s) (51 fechamentos) contra 17h de media cumulativa em 156 passagens. As duas grandezas correm sobre o MESMO estado, entao a razao nao depende de escala nem da idade do repositorio; o que ela mede e que quem passou por 'contexto_pendente' nesta janela esperou mais do que quem passou por ele na historia inteira. A soma `horas` nao serve de gatilho porque so cresce, e a media cumulativa nao serve porque amortece (OP-225): esta e a unica das tres que pode cair.
+A espera recente em 'contexto_pendente' esta 2.3x acima da propria media historica: 39.4h por passagem fechada nos ultimos 2 dia(s) (52 fechamentos) contra 17.1h de media cumulativa em 156 passagens. As duas grandezas correm sobre o MESMO estado, entao a razao nao depende de escala nem da idade do repositorio; o que ela mede e que quem passou por 'contexto_pendente' nesta janela esperou mais do que quem passou por ele na historia inteira. A soma `horas` nao serve de gatilho porque so cresce, e a media cumulativa nao serve porque amortece (OP-225): esta e a unica das tres que pode cair.
 
 ### baixa — dono: curador
 

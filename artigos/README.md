@@ -61,16 +61,14 @@ Saída vazia significa 53 de 53 idênticos — foi o resultado em 2026-08-26. Os
 
 ## O que NÃO está aqui
 
-**As 110 referências externas de `legacy/labs/sato_tate_vertical_cliques/referencias/`**
-(26 MB de PDFs de terceiros: Greene 1987, Carlitz 1956, Katre–Rajwade, e ~24 arXiv recentes).
-São literatura de terceiros, não texto autoral — fora do escopo desta cópia. **110 de 110
-estão rastreadas no git** (`git -c core.quotepath=false ls-files`), então voltam por
-`git show`.
+**A biblioteca de referências do lab `sato_tate_vertical_cliques`** — 110 arquivos, 26 MB —
+não está aqui porque não é texto autoral de publicação. Ela **foi preservada**, no mesmo dia e
+pela mesma decisão, em `fontes-legadas/labs/sato_tate_vertical_cliques/referencias/`; o porquê
+está em [`fontes-legadas/README.md`](../fontes-legadas/README.md) §5.
 
-**Limite honesto:** o lab `sato_tate_vertical_cliques` é carro-chefe ativo, e essa é a
-biblioteca de trabalho dele. Recuperável não é o mesmo que à mão. Se a exclusão de `legacy/`
-for acontecer com esse lab ainda em uso, copiar essas 110 referências é uma decisão separada,
-e é do dono.
+Fora isso, nada. Depois destas duas cópias não sobra bloco de conhecimento do legado sem cópia
+fora dele — só código validado e dado regenerável, que a §4.2 e a §2 daquele README já tratam
+como arqueologia recuperável por `git show`, não como perda.
 
 ## Status de cada preprint
 

@@ -389,6 +389,15 @@ function encerrarOportunidade(id, { motivo, papel, mesmoComParecer, raiz = proje
 //   - algum alvo de ciencia   -> oportunidade (dois alvos, vence o mais alto);
 //   - TODOS de fluxo ou norma -> zeladoria.
 // Assim o desvio so acontece quando o titulo e inequivoco.
+//
+// LIMITE DECLARADO: o desvio vive na CLI, nao em `createOpportunity`. Quem cria por codigo —
+// hoje so `retrospectiva.js emitir` — continua produzindo oportunidade. E deliberado:
+// `emitir` deduplica procurando por chave em `research/oportunidades/`, entao um achado
+// roteado para a zeladoria sumiria da busca e seria recriado a CADA retrospectiva. Trocar a
+// fila sem trocar a deduplicacao junto compraria um defeito pior que o que resolve.
+//
+// Tamanho do residuo, medido em 2026-08-26: das 3 oportunidades ja nascidas por essa via, 1
+// seria desviada. Os agentes usam a CLI, que e o caminho que vazava de verdade.
 const ARQUIVO_NO_TITULO = /(?:^|[\s`(\[,])((?:[A-Za-z0-9_.-]+\/)*[A-Za-z0-9_.-]+\.(?:js|mjs|cjs|md|json|py|c|h|cpp|cu|sh|tex))(?::\d+)?/g;
 
 function rotaDoTitulo(titulo) {

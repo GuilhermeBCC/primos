@@ -222,6 +222,7 @@ Falhou, não integre nada — corrija ou registre o impedimento.
 | `npm run research:context` | monta e congela bundle |
 | `npm run research:historico` | cria e acrescenta entrada de histórico |
 | `npm run research:oportunidade` | registra oportunidade e regenera a fila |
+| `npm run research:zeladoria` | fila de ferramenta do fluxo, norma, processo e texto |
 | `npm run research:project` | regenera projeções |
 | `npm run research:migrate` | prepara entidade legada para migração |
 | `npm run legado:*` | ferramentas que vivem **dentro** de `legacy/` e saem junto com ela |

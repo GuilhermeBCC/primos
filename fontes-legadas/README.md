@@ -211,10 +211,8 @@ do Objetivo 6 que este README cita nominalmente, e as quatro cópias de `preprin
 que o `INDEX.md` marca como *pronto para submissão*. Todos conferidos com `cmp`: 72 de 72
 idênticos.
 
-**O que ainda sai na exclusão:** as 110 referências externas de
-`legacy/labs/sato_tate_vertical_cliques/referencias/` (26 MB de PDFs de terceiros). 110 de 110
-rastreadas no git, e são literatura, não texto autoral — mas é a biblioteca de trabalho de um
-lab carro-chefe. Copiá-las é decisão separada, e é do dono.
+**A biblioteca do `sato_tate` também foi copiada**, no mesmo dia e pela mesma decisão do dono —
+ver §5. Com isso não sobra nenhum bloco de conhecimento do legado sem cópia fora dele.
 
 ## 4.5 O que a exclusão realmente perde (fecha §1–§3)
 
@@ -243,3 +241,50 @@ node -e "...validateOwnership..."  →  manifesto valido | 630 registros | warni
 
 Rodado em 2026-08-26 com `legacy/` ainda presente: o portão confere os 630 registros contra
 `fontes-legadas/` e passa. A dependência que `OP-414` mediu como bloqueante está liberada.
+
+
+---
+
+# 5. A biblioteca de referências do `sato_tate_vertical_cliques`
+
+Acrescentada em 2026-08-26, por decisão do dono, logo depois da cópia dos artigos.
+
+`legacy/labs/sato_tate_vertical_cliques/referencias/` — **110 arquivos, 26 MB** — foi copiada
+byte a byte para `fontes-legadas/labs/sato_tate_vertical_cliques/referencias/`, ao lado dos 141
+arquivos daquele lab que já vinham do manifesto. Conferência: `cmp` arquivo a arquivo, **110 de
+110 idênticos**, nenhum caindo em `.gitignore`.
+
+## Por que valeu, e por que a primeira leitura estava errada
+
+A §4.4 tinha classificado esse bloco como "literatura de terceiros, recuperável por `git show`".
+A contagem por extensão mostrou que isso descrevia mal o conteúdo:
+
+| tipo | n | o que é |
+|---|--:|---|
+| `.png` | 42 | páginas escaneadas de artigos antigos (Carlitz 1956, Katre–Rajwade 1985 e 1987, Parnami–Agrawal–Rajwade 1982) |
+| `.md` | 27 | **auditorias de precedência autorais**, não transcrições — ex.: `AUDITORIA_EVANS_PULHAM_SHEEHAN_1981.md`, `AUDITORIA_PRECEDENCIA_FINAL_K5_C3_T5_PLANO.md` |
+| `.pdf` | 23 | os artigos de terceiros propriamente ditos, ~24 deles do arXiv |
+| `.txt` | 16 | apoio |
+| `.html` | 2 | apoio |
+
+Os 27 `.md` são trabalho do projeto, não de terceiros: cada um registra o que já existia na
+literatura antes de um claim ser reivindicado. Perder isso não é perder um PDF baixável — é
+perder a checagem de precedência que sustenta o claim. Os 42 `.png` de escaneamento são de
+artigos de 1956 a 1987, os menos triviais de reobter.
+
+`sato_tate_vertical_cliques` é o lab carro-chefe da linha de Paley. Esta era a biblioteca de
+trabalho dele.
+
+## O que isto muda no contrato desta pasta
+
+O topo deste README diz que `fontes-legadas/` guarda as **547 origens** que
+`research/migracao/propriedade.md` declara. Continua verdade, e o portão continua conferindo só
+essas. Mas a pasta agora guarda **duas** coisas:
+
+1. as 547 origens do manifesto — conferidas por `sha256` contra `hash_legado`;
+2. estes 110 arquivos de referência, que **não** estão no manifesto, não são conferidos pelo
+   portão e não mudaram a fase de entidade nenhuma. Estão aqui por preservação, não por
+   proveniência.
+
+Quem for auditar o manifesto não deve esperar encontrar estes 110 nele. Quem for procurar a
+biblioteca do lab deve procurar aqui.

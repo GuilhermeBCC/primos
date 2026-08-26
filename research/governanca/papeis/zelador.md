@@ -57,6 +57,25 @@ Dois alvos, vence o mais alto: se um dos alvos é ciência, o achado é da oport
 Sem alvo declarado não é achado, é suspeita — e suspeita não entra em fila nenhuma.
 `zeladoria.js criar` recusa os três casos sozinho; você não precisa policiar a entrada.
 
+### A regra é conferida nas duas pontas
+
+Até 2026-08-26 ela existia só aqui: `zeladoria.js criar` recusava o que não era desta fila, e
+`oportunidades.js criar` aceitava qualquer coisa. Resultado medido no mesmo dia: `OP-466`
+nasceu na fila de oportunidades sobre `tarefas.js`, ferramenta do fluxo. A regra vazava a cada
+rodada dos agentes.
+
+`oportunidades.js criar` agora **roteia, não recusa**: título que nomeia só ferramenta do
+fluxo ou norma vira item desta fila, já preenchido, e a saída diz onde foi parar. Recusar
+faria o agente perder o achado no meio da rodada — e achado perdido é pior que achado na fila
+errada.
+
+O julgamento lê só o **título**, então é conservador: sem arquivo nomeado, ou com algum alvo
+de ciência junto, fica na oportunidade. `--forcar-op true` desfaz o desvio quando ele erra.
+
+Um resíduo continua de pé, e está declarado no código: quem cria oportunidade **por código**
+(hoje só `retrospectiva.js emitir`) não é roteado, porque a deduplicação dela procura por
+chave em `research/oportunidades/` e o achado roteado seria recriado a cada retrospectiva.
+
 ## 2-bis. Só entra o que pode fechar nesta rodada
 
 Descoberto usando a fila, no primeiro item que entrou nela. `Z-001` dizia que as regras

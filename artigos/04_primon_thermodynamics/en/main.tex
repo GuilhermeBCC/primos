@@ -1,0 +1,96 @@
+\documentclass[runningheads]{llncs}
+
+% ============================================================
+% Pacotes
+% ============================================================
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{graphicx}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[ruled,lined,linesnumbered]{algorithm2e}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{hyperref}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{subcaption}
+
+% Configuração do algorithm2e
+\SetAlgoLined
+\SetKwInput{KwInput}{Input}
+\SetKwInput{KwOutput}{Output}
+\SetKwInput{KwPre}{Pre-computation}
+
+% Teoremas
+\newtheorem{law}{Law}
+\newtheorem{prop}{Property}
+
+\begin{document}
+
+% ============================================================
+% Título e Autoria
+% ============================================================
+\title{Thermodynamic Expansion of Primes: Empirical Validation of the Primon Gas Cooling Process}
+\titlerunning{Thermodynamic Expansion of Primes}
+
+\author{Guilherme Henrique}
+\authorrunning{G. Henrique}
+\institute{Independent Researcher, Brazil\\
+\email{guilherme@primosui.dev}}
+
+\maketitle
+
+% ============================================================
+% Abstract
+% ============================================================
+\begin{abstract}
+We model the distribution of prime numbers as a thermodynamic cooling process, drawing on the Primon gas framework of Julia (1990) and Spector (1990). The Primorial Cascade architecture \cite{henrique2026spokebit} provides a natural computational laboratory: as the primorial base $P_k\#$ grows, the fraction of surviving prime candidates $\phi(P_k\#)/P_k\# = \prod(1-1/p_i)$ decreases monotonically, analogous to cooling. We define the ``arithmetic temperature'' $T_k = \phi(P_k\#)/P_k\#$ and the ``Spoke entropy'' $S_k = \log(\phi(P_k\#))$, and empirically validate the thermodynamic equation of state linking the Euler product, Mertens' theorem, and the asymptotic density of primes. The phase transition at $s_c = 2$ (Quadratic Elevation) is identified as the crystallization point where the sieve achieves deterministic classification.
+\end{abstract}
+
+% ============================================================
+% Main Body
+% ============================================================
+\section{Introduction}
+
+The distribution of prime numbers has deep connections to statistical physics. The ``Primon gas'' (Julia, 1990; Spector, 1990) models primes as quantum oscillators whose partition function is $\zeta(s)$. In our previous work \cite{henrique2026primality, henrique2026spokebit}, we established that the Primorial Cascade provides a deterministic, high-performance sieve that naturally decomposes via the CRT. This paper formalizes the thermodynamic analogy.
+
+\textbf{Status:} This paper is in preparation. The framework below outlines the intended structure; full empirical validation is pending.
+
+\section{The Arithmetic Temperature}
+
+% TODO: Define T_k = phi(P_k#)/P_k#, show monotone cooling via Mertens' theorem
+% T_k ~ e^{-gamma} / ln(p_k)
+
+\section{Spoke Entropy and the Equation of State}
+
+% TODO: S_k = log(phi(P_k#)), relate to Euler product
+% PV = nRT analogue: phi * P_k# = T_k * P_k#^2
+
+\section{The Phase Transition at s = 2}
+
+% TODO: Quadratic Elevation X -> X^2 as crystallization
+% Below s=2: ''liquid phase'' (probabilistic sieve), above: ''solid'' (deterministic)
+
+\section{Empirical Validation}
+
+% TODO: Computational measurements of T_k, S_k for k = 3..8
+% Compare with Mertens' constant and Euler-Mascheroni gamma
+
+\section{Connection to Cryptanalysis}
+
+The thermodynamic framework explains why the Primorial Hybrid Factorization \cite{henrique2026crypto} achieves sub-exponential keyspace reduction: the effective entropy of the RSA keyspace is bounded by the Spoke entropy $S_k$, which is strictly less than the na\"ive $\log_2(N/2)$ assumed by classical security estimates.
+
+\section{Conclusion}
+
+% TODO: Synthesize thermodynamic framework with the full primorial research program
+
+% ============================================================
+% References
+% ============================================================
+\begin{thebibliography}{5}
+\bibitem{henrique2026primality} G.~Henrique, \emph{Primorial Coordinate Segmentation: Deterministic $\mathcal{O}(1)$ Primality Verification via CRT Geometry}, Preprint, 2026.
+\bibitem{henrique2026spokebit} G.~Henrique, \emph{SpokeBit and The Primorial Cascade: Deterministic Prime Generation Exceeding Classical Sieve Benchmarks}, Preprint, 2026.
+\bibitem{henrique2026crypto} G.~Henrique, \emph{Primorial Hybrid Factorization: Sub-Exponential Reduction of ECDLP and RSA Keyspaces}, Preprint, 2026.
+\end{thebibliography}
+
+\end{document}

@@ -1,0 +1,166 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{mathtools}
+\usepackage{hyperref}
+\usepackage{booktabs}
+\usepackage{geometry}
+\geometry{margin=2.5cm}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\title{The Quantum Primorial Sieve:\\CRT Decomposition as a Natural Quantum Circuit}
+\author{Guilherme Henrique}
+\date{May 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We show that the Sieve of Eratosthenes over primorial moduli $P_k\# = \prod_{i=1}^k p_i$ admits a natural formulation as a quantum circuit on qudits. The Chinese Remainder Theorem provides the tensor product decomposition of the Hilbert space $\mathcal{H}_{P_k\#} = \bigotimes_{i=1}^k \mathcal{H}_{p_i}$, where each prime $p_i$ defines a qudit of dimension $p_i$. The sieve is a factorizable projector $\Pi = \bigotimes(I - |0\rangle\langle 0|)$, the Quantum Fourier Transform factorizes as $\mathrm{QFT} = \bigotimes \mathrm{QFT}_{p_i}$ with exponential speedup, and the Quadratic Elevation $n \mapsto n^2$ corresponds to a diagonal squaring gate that implements Selberg's spectral doubling. We verify numerically that the post-sieve state has maximal entanglement entropy, providing heuristic motivation for the Tensorial Uniformity Conjecture \cite{henrique2026uniformity} ($C_k = O(k)$) via the Maassen--Uffink relation. However, since the uniformity applies to the \emph{uniform} distribution on coprimes rather than to the von Mangoldt function $\Lambda$, the connection remains heuristic (see \cite{henrique2026uniformity} for the full analysis).
+\end{abstract}
+
+\section{Introduction}
+
+The Sieve of Eratosthenes is one of the oldest algorithms in mathematics, yet its algebraic structure has not been fully exploited from a quantum computing perspective. We observe that the Chinese Remainder Theorem (CRT) provides a \emph{natural} tensor product decomposition of the state space that maps directly onto a multi-qudit quantum register.
+
+The key insight is that primorial moduli $P_k\# = 2 \cdot 3 \cdot 5 \cdots p_k$ are uniquely suited for this purpose: the CRT decomposition $\mathbb{Z}/P_k\#\mathbb{Z} \cong \prod \mathbb{Z}/p_i\mathbb{Z}$ uses factors of \emph{distinct} dimensions $(2, 3, 5, 7, \ldots)$, each naturally defining a qudit.
+
+\section{The Hilbert Space}
+
+\begin{definition}
+The \emph{primorial Hilbert space} is
+$$\mathcal{H}_{P_k\#} = \bigotimes_{i=1}^k \mathcal{H}_{p_i} = \bigotimes_{i=1}^k \mathbb{C}^{p_i}$$
+with computational basis $|n\rangle = |n \bmod p_1\rangle \otimes \cdots \otimes |n \bmod p_k\rangle$ for $0 \le n < P_k\#$.
+\end{definition}
+
+\begin{remark}[Exponential Compression]
+The primorial $P_k\#$ grows super-exponentially in $k$ (by the Prime Number Theorem, $\ln P_k\# \sim p_k \sim k\ln k$), while the number of qudits is $k$. A register of $k$ qudits encodes $P_k\#$ states:
+
+\begin{center}
+\begin{tabular}{cccc}
+\toprule
+$k$ & $P_k\#$ & Qudits & Equiv. qubits \\
+\midrule
+5 & 2310 & 5 & 13 \\
+7 & 510510 & 7 & 22 \\
+8 & 9699690 & 8 & 27 \\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{remark}
+
+\section{The Sieve as a Quantum Projector}
+
+\begin{theorem}
+The Sieve of Eratosthenes by the primes $p_1, \ldots, p_k$ is implemented by the projector:
+$$\Pi_{\mathrm{sieve}} = \bigotimes_{i=1}^k \left(I_{p_i} - |0\rangle\langle 0|_i\right)$$
+
+Applied to the uniform superposition $|\psi_0\rangle = P_k\#^{-1/2}\sum_{n=0}^{P_k\#-1}|n\rangle$, the survival probability is:
+$$\langle\psi_0|\Pi|\psi_0\rangle = \frac{\phi(P_k\#)}{P_k\#} = \prod_{i=1}^k\left(1 - \frac{1}{p_i}\right)$$
+which is exactly Euler's product formula.
+\end{theorem}
+
+\begin{proof}
+In the CRT basis, $|n\rangle = \bigotimes|n_i\rangle$ with $n_i = n \bmod p_i$. The projector $(I - |0\rangle\langle 0|)_i$ annihilates $|n\rangle$ iff $n_i = 0$, i.e., $p_i | n$. Since the factors act independently:
+$$\Pi|n\rangle = \begin{cases} |n\rangle & \text{if } \gcd(n, P_k\#) = 1 \\ 0 & \text{otherwise}\end{cases}$$
+
+The survival probability from the uniform state is $\phi(P_k\#)/P_k\#$ by counting.
+\end{proof}
+
+\section{Factorized QFT}
+
+\begin{theorem}
+The Quantum Fourier Transform on $\mathcal{H}_{P_k\#}$ factorizes:
+$$\mathrm{QFT}_{P_k\#} = \bigotimes_{i=1}^k \mathrm{QFT}_{p_i}$$
+
+The gate complexity is $O\!\left(\sum_{i=1}^k p_i^2\right)$ instead of $O(P_k\#^2)$.
+\end{theorem}
+
+\begin{proof}
+The QFT over $\mathbb{Z}/N\mathbb{Z}$ maps $|j\rangle \mapsto N^{-1/2}\sum_m \omega_N^{jm}|m\rangle$. When $N = \prod p_i$ with $\gcd(p_i, p_j) = 1$, the roots of unity factorize: $\omega_N^{jm} = \prod \omega_{p_i}^{j_i m_i}$ under the CRT isomorphism. Each factor is an independent QFT on $\mathbb{C}^{p_i}$.
+\end{proof}
+
+The Fourier basis states correspond exactly to the \textbf{Dirichlet characters} $\chi \bmod P_k\#$:
+$$|j_1, \ldots, j_k\rangle_{\mathrm{Fourier}} \;\longleftrightarrow\; \chi_{j_1} \otimes \cdots \otimes \chi_{j_k}$$
+
+\section{The Quadratic Elevation as a Quantum Gate}
+
+\begin{definition}
+The \emph{squaring gate} on qudit $i$ is $\mathrm{SQ}_{p_i}: |j\rangle \mapsto |j^2 \bmod p_i\rangle$. The \emph{Elevation gate} is:
+$$E_2 = \bigotimes_{i=1}^k \mathrm{SQ}_{p_i}$$
+\end{definition}
+
+\begin{proposition}
+In the Fourier domain, the Elevation gate implements the spectral doubling:
+$$\mathrm{QFT} \circ E_2 \circ \mathrm{QFT}^{-1}: |\chi_{j_1} \otimes \cdots \otimes \chi_{j_k}\rangle \mapsto |\chi_{2j_1} \otimes \cdots \otimes \chi_{2j_k}\rangle$$
+
+This is Selberg's trace formula doubling $h(\gamma) \to 2h(2\gamma)$ realized as a quantum gate.
+\end{proposition}
+
+\begin{remark}
+Each $\mathrm{SQ}_p$ is a $2$-to-$1$ map on $(\mathbb{Z}/p\mathbb{Z})^*$ (by quadratic reciprocity), collapsing the qudit from dimension $(p-1)$ to $(p-1)/2$. The total Hilbert space dimension reduces by factor $2^{k-1}$ per Elevation step.
+\end{remark}
+
+\section{Maximal Entanglement and Uniformity}
+
+\begin{theorem}
+The post-sieve state $|\psi_{\mathrm{sieve}}\rangle = \Pi|\psi_0\rangle / \|\Pi|\psi_0\rangle\|$ has maximal von Neumann entanglement entropy for each qudit subsystem $i \ge 2$:
+$$S(\rho_i) = \log_2(p_i - 1) = S_{\max}$$
+\end{theorem}
+
+\begin{proof}
+The post-sieve state is the uniform superposition over all $n$ coprime to $P_k\#$. In the CRT basis, the reduced density matrix of qudit $i$ is obtained by tracing over all other qudits. For each value $j_i \in \{1, \ldots, p_i-1\}$, the number of $n$ with $n \bmod p_i = j_i$ and $\gcd(n, P_k\#/p_i) = 1$ is exactly $\prod_{m \neq i}(p_m - 1)$, independent of $j_i$. Hence $\rho_i = \frac{1}{p_i-1}\sum_{j=1}^{p_i-1}|j\rangle\langle j|$, which is the maximally mixed state on $(p_i-1)$ levels.
+\end{proof}
+
+\begin{corollary}[Quantum Uniformity Principle --- Heuristic]
+Since the post-sieve state is maximally entangled, the Maassen--Uffink entropic uncertainty relation \cite{MU88} implies that the energy distribution in any basis (including the Fourier/character basis) is necessarily close to uniform \emph{for the uniform distribution on coprimes}. This provides heuristic motivation for the Tensorial Uniformity Conjecture ($C_k = O(k)$) of \cite{henrique2026uniformity}. However, the conjecture concerns the von Mangoldt function $\Lambda$, not the uniform distribution; as shown in \cite{henrique2026uniformity}, counterexamples exist for non-arithmetic functions on the same group, so the MU argument alone is insufficient.
+\end{corollary}
+
+\section{The Complete Circuit}
+
+The quantum primorial sieve circuit consists of:
+
+\begin{enumerate}
+\item \textbf{Initialization:} Prepare $|\psi_0\rangle = P_k\#^{-1/2}\sum|n\rangle$ via generalized Hadamard gates on each qudit.
+\item \textbf{Sieve:} Apply $\Pi = \bigotimes(I - |0\rangle\langle 0|)$. Post-select on non-zero measurement.
+\item \textbf{Analysis:} Apply $\mathrm{QFT} = \bigotimes\mathrm{QFT}_{p_i}$.
+\item \textbf{Measurement:} Collapse to a specific character $\chi$ and extract spectral information.
+\end{enumerate}
+
+Total gate complexity: $O\!\left(k + \sum p_i^2\right)$. For the natural primorial $p_k \sim \ln N$, this is $O((\ln N)^2 / \ln\ln N)$ --- polylogarithmic in $N$.
+
+\section{Comparison with Shor's Algorithm}
+
+\begin{center}
+\begin{tabular}{lcc}
+\toprule
+& Shor & Primorial Sieve \\
+\midrule
+Goal & Factor specific $N$ & Classify all $n \le P_k\#$ \\
+QFT & Monolithic $\mathbb{Z}/N$ & Factorized $\prod\mathbb{Z}/p_i$ \\
+Structure & Oracle $f(x) = a^x$ & Projector $\Pi$ \\
+Output & Period $\to$ factors & Spectrum $\to$ prime distribution \\
+Complexity & $O((\ln N)^3)$ & $O((\ln N)^2)$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The primorial sieve does not replace Shor (it solves a different problem), but exploits the same period--spectrum duality more efficiently for the problem of prime \emph{counting and distribution}.
+
+\begin{thebibliography}{10}
+\bibitem{Shor94} P.~W.~Shor, \emph{Algorithms for quantum computation}, Proc.\ 35th FOCS, 1994, 124--134.
+\bibitem{NC00} M.~A.~Nielsen and I.~L.~Chuang, \emph{Quantum Computation and Quantum Information}, Cambridge Univ.\ Press, 2000.
+\bibitem{MU88} H.~Maassen and J.~B.~M.~Uffink, \emph{Generalized entropic uncertainty relations}, Phys.\ Rev.\ Lett.\ \textbf{60} (1988), 1103.
+\bibitem{Julia90} B.~Julia, \emph{Statistical theory of numbers}, Number Theory and Physics, Springer, 1990.
+\bibitem{henrique2026primality} G.~Henrique, \emph{Primorial Coordinate Segmentation: Deterministic $\mathcal{O}(1)$ Primality Verification via CRT Geometry}, Preprint, 2026.
+\bibitem{henrique2026uniformity} G.~Henrique, \emph{Tensorial Uniformity of Character Sums over Primorial Moduli}, Preprint, 2026.
+\end{thebibliography}
+
+\end{document}

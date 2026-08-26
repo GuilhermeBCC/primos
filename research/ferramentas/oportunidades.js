@@ -374,13 +374,56 @@ function encerrarOportunidade(id, { motivo, papel, mesmoComParecer, raiz = proje
   return { id, arquivo: path.relative(raiz, arquivo).split(path.sep).join("/"), alvo, pareceres: pareceres.map((p) => p.id) };
 }
 
+// A fila de oportunidades e SO CIENCIA (regra do dono, 2026-08-26). Ferramenta do proprio
+// fluxo, norma, processo e texto sao da zeladoria. A regra existia so dentro de
+// `zeladoria.js criar` — que recusa o que nao e dela — e nada nesta ponta. Resultado medido no
+// mesmo dia: `OP-466` nasceu aqui sobre `tarefas.js`, ferramenta do fluxo. A regra vazava a
+// cada rodada dos agentes.
+//
+// ROTEIA, NAO RECUSA. Recusar faria o agente perder o achado no meio da rodada, e achado
+// perdido e pior que achado na fila errada. O item nasce na zeladoria ja preenchido e a saida
+// diz onde foi parar.
+//
+// O julgamento e conservador de proposito, porque so ha o TITULO para ler:
+//   - nenhum arquivo nomeado  -> oportunidade (nao da para julgar, e o padrao e nao mexer);
+//   - algum alvo de ciencia   -> oportunidade (dois alvos, vence o mais alto);
+//   - TODOS de fluxo ou norma -> zeladoria.
+// Assim o desvio so acontece quando o titulo e inequivoco.
+const ARQUIVO_NO_TITULO = /(?:^|[\s`(\[,])((?:[A-Za-z0-9_.-]+\/)*[A-Za-z0-9_.-]+\.(?:js|mjs|cjs|md|json|py|c|h|cpp|cu|sh|tex))(?::\d+)?/g;
+
+function rotaDoTitulo(titulo) {
+  const { filaDoAlvo } = require("./zeladoria");
+  const alvos = [];
+  let m;
+  ARQUIVO_NO_TITULO.lastIndex = 0;
+  while ((m = ARQUIVO_NO_TITULO.exec(String(titulo || "")))) alvos.push(m[1]);
+  if (!alvos.length) return null;
+  const rotas = alvos.map((a) => filaDoAlvo(a)).filter((r) => r !== "SEM_ALVO");
+  if (!rotas.length || rotas.some((r) => r === "OP-ciencia")) return null;
+  return { fila: "zeladoria", alvo: alvos[0] };
+}
+
 function main(argv) {
   const [command, ...rest] = argv;
   const options = parseArgs(rest);
 
   if (command === "criar") {
+    const titulo = options.titulo !== "true" ? options.titulo : null;
+    const rota = options["forcar-op"] === "true" ? null : rotaDoTitulo(titulo);
+    if (rota) {
+      const { criar: criarZeladoria } = require("./zeladoria");
+      const z = criarZeladoria({
+        titulo, alvo: rota.alvo,
+        origem: options.origem !== "true" ? options.origem : "roteado de oportunidades.js",
+      });
+      console.log(`${z.id} -> ${z.arquivo}`);
+      console.log(`ROTEADO: o titulo nomeia so \`${rota.alvo}\`, que e ferramenta do fluxo ou norma.`);
+      console.log("A fila de oportunidades e so ciencia; este achado nasceu na zeladoria, que termina toda rodada em zero.");
+      console.log("Se o roteamento estiver errado, refaca com --forcar-op true e diga no corpo por que e ciencia.");
+      return 0;
+    }
     const created = createOpportunity({
-      titulo: options.titulo !== "true" ? options.titulo : null,
+      titulo,
       tipo: options.tipo,
       classe: options.classe !== "true" ? options.classe : undefined,
       origem: options.origem !== "true" ? options.origem : null,
@@ -462,4 +505,4 @@ if (require.main === module) {
   }
 }
 
-module.exports = { encerrarOportunidade, pareceresBloqueantesDaOrigem, CLASSES_DEFEITO, STATES, TYPES, aferirFila, createOpportunity, gravarMedicao, listOpportunities, main, renderQueue, reserveId, writeQueue };
+module.exports = { rotaDoTitulo, encerrarOportunidade, pareceresBloqueantesDaOrigem, CLASSES_DEFEITO, STATES, TYPES, aferirFila, createOpportunity, gravarMedicao, listOpportunities, main, renderQueue, reserveId, writeQueue };

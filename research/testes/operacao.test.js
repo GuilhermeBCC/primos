@@ -3582,3 +3582,39 @@ test("Z-004: criterio de morte que nomeia faixa exige orcamento declarado com nu
   assert.equal(conferirOrcamento({ id: "OP-923", morte: "faixa" }, { orcamento: conta }), conta);
   assert.equal(conferirOrcamento({ id: "OP-924", morte: "faixa", orcamento: conta }, {}), conta);
 });
+
+// A regra "a fila de oportunidades e so ciencia" existia so dentro de `zeladoria.js criar`, que
+// recusa o que nao e dela, e nada na ponta de `oportunidades.js`. Medido em 2026-08-26: `OP-466`
+// nasceu ali sobre `tarefas.js`, ferramenta do fluxo. A regra vazava a cada rodada dos agentes.
+test("o titulo que nomeia so ferramenta do fluxo ou norma e roteado para a zeladoria", () => {
+  const { rotaDoTitulo } = require("../ferramentas/oportunidades.js");
+
+  // o caso real que vazou
+  const vazou = rotaDoTitulo("julgadoresDaEntrega de tarefas.js:608 conta bloqueio partindo de em_conformidade");
+  assert.equal(vazou.fila, "zeladoria");
+  assert.equal(vazou.alvo, "tarefas.js");
+
+  for (const titulo of [
+    "retrospectiva.js main() emite a projecao sem checar melhoria-continua.md secao 1",
+    "AGENTS.md secao 3 nao lista a ferramenta de zeladoria",
+    "despertar.js serve ordem sem lease quando proximo_estado e null",
+  ]) assert.ok(rotaDoTitulo(titulo), titulo);
+});
+
+// O julgamento le so o TITULO, entao e conservador de proposito: o desvio so acontece quando o
+// titulo e inequivoco. Errar para o lado da oportunidade mantem o achado na fila que ja existe.
+test("o roteamento nao desvia ciencia, nem titulo ambiguo, nem titulo sem arquivo", () => {
+  const { rotaDoTitulo } = require("../ferramentas/oportunidades.js");
+
+  // codigo de EXPERIMENTO e instrumento cientifico, e nao ferramenta do fluxo
+  assert.equal(rotaDoTitulo("hecke_ap.js:117 testa Number.isInteger sobre divisao BigInt"), null);
+  assert.equal(rotaDoTitulo("m2_ec_logdetrend.c:324 testa t_logfit nas tres ramificacoes"), null);
+
+  // dois alvos, vence o mais alto: se um deles e ciencia, fica na oportunidade
+  assert.equal(rotaDoTitulo("propor.js grava classe errada e REGISTRY.md fica inconsistente"), null);
+
+  // sem arquivo nomeado nao ha o que julgar, e o padrao e nao mexer
+  assert.equal(rotaDoTitulo("o criterio de morte de T-053 e insatisfazivel por construcao"), null);
+  assert.equal(rotaDoTitulo(""), null);
+  assert.equal(rotaDoTitulo(null), null);
+});

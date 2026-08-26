@@ -199,12 +199,22 @@ camada nova; não depende do legado.
 | `REGISTRY.md` (SSoT, claims e retratações) | `fontes-legadas/brain/REGISTRY.md` |
 | `ROADMAP.md` | `fontes-legadas/brain/ROADMAP.md` |
 | Bober · Lamzouri · Harper · Kowalski–Sawin · Julia–Spector | citados em `research/` (`git grep -lI`: 3, 10, 6, 6, 8/4 arquivos) |
-| `artigos/INDEX.md` e os 10 diretórios de preprint | **só em `legacy/artigos/`**, todos rastreados no git |
+| `artigos/INDEX.md` e os 10 diretórios de preprint | `artigos/` na raiz do repositório — cópia byte a byte feita em 2026-08-26 |
 
-**Limite honesto sobre os artigos:** `legacy/artigos/` não tem cópia em `fontes-legadas/` —
-os preprints são consumidores do brain, não origens declaradas no manifesto. Saem da árvore de
-trabalho na exclusão e voltam por `git show`. Se algum deles ainda estiver em redação ativa,
-isso precisa virar decisão explícita antes de apagar, não descoberta depois.
+**Atualizado em 2026-08-26 — a lacuna dos artigos foi fechada.** Quando esta seção foi escrita,
+`legacy/artigos/` era o único bloco citado pelo README sem cópia fora do legado: preprints são
+consumidores do brain, não origens declaradas no manifesto, e por isso não entram em
+`fontes-legadas/`. O dono decidiu copiá-los em vez de aceitar a perda. O acervo agora vive em
+[`artigos/`](../artigos/README.md) na raiz — 53 arquivos de `legacy/artigos/` mais 19 de texto
+autoral que moravam **fora** daquela pasta, entre eles `paper_primorial_dilation.md`, o preprint
+do Objetivo 6 que este README cita nominalmente, e as quatro cópias de `preprint_cm_resonance`,
+que o `INDEX.md` marca como *pronto para submissão*. Todos conferidos com `cmp`: 72 de 72
+idênticos.
+
+**O que ainda sai na exclusão:** as 110 referências externas de
+`legacy/labs/sato_tate_vertical_cliques/referencias/` (26 MB de PDFs de terceiros). 110 de 110
+rastreadas no git, e são literatura, não texto autoral — mas é a biblioteca de trabalho de um
+lab carro-chefe. Copiá-las é decisão separada, e é do dono.
 
 ## 4.5 O que a exclusão realmente perde (fecha §1–§3)
 

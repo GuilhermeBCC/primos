@@ -26,6 +26,7 @@ const { planejar } = require("./planejar");
 const { ler: lerLabs, semTarefaViva } = require("./labs");
 const { lerOportunidades } = require("./planejar");
 const { dataLocal } = require("./metadata");
+const { resolverPapel } = require("./papeis");
 
 const PROJECT_ROOT = path.resolve(__dirname, "..", "..");
 const RAIZ_TAREFAS = path.join("research", "tarefas");
@@ -70,8 +71,11 @@ function oportunidadesDaOrdem(papel, tarefaDir, raiz = PROJECT_ROOT) {
   for (const nome of fs.readdirSync(base).filter((f) => f.endsWith(".md") && !f.endsWith(".log.md"))) {
     const texto = fs.readFileSync(path.join(base, nome), "utf8");
     if (!/^estado: aberta$/m.test(texto)) continue;
-    const declarado = (texto.match(/^papel_alvo: (.+)$/m) || [])[1]?.trim();
-    const porDeclaracao = declarado === papel;
+    // `resolverPapel` porque 56 oportunidades ABERTAS declaram `papel_alvo:
+    // montador-contexto`, papel aposentado em 2026-08-25. Sem a traducao elas parariam de
+    // rotear para sempre, e reescreve-las falsificaria 56 registros datados (`research/ferramentas/papeis.js`).
+    const declarado = resolverPapel((texto.match(/^papel_alvo: (.+)$/m) || [])[1]);
+    const porDeclaracao = declarado === resolverPapel(papel);
     const porMencao = [...chavesDe(texto)].some((k) => contexto.has(k));
     if (!porDeclaracao && !porMencao) continue;
     achadas.push({

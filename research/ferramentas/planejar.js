@@ -28,6 +28,7 @@ const { createTask, listTasks } = require("./tarefas");
 const { dataLocal, listMarkdownFiles, parseMarkdownFile } = require("./metadata");
 const { aferir, resumo } = require("./evidencia");
 const { appendHistory } = require("./historico");
+const { resolverPapel } = require("./papeis");
 
 const PROJECT_ROOT = path.resolve(__dirname, "..", "..");
 const OPORTUNIDADES = path.join(PROJECT_ROOT, "research", "oportunidades");
@@ -171,7 +172,10 @@ function lerOportunidades() {
       // `papel_alvo` e a chave que `oportunidades.js` grava. Ate 2026-08-16 esta linha lia
       // `meta.papel`, que nenhuma oportunidade tem: as 60 declaracoes nunca rotearam e toda
       // tarefa do planejador nascia `agente-cientifico`. Medido em T-057 (OP-135).
-      papel: meta.papel_alvo ? String(meta.papel_alvo) : meta.papel ? String(meta.papel) : null,
+      // `resolverPapel` traduz papel aposentado para o vivo que o absorveu, e sem ele
+      // 56 oportunidades abertas criariam tarefa com `papel: montador-contexto` — papel que
+      // nao existe mais desde 2026-08-25 (`research/ferramentas/papeis.js`).
+      papel: meta.papel_alvo ? resolverPapel(meta.papel_alvo) : meta.papel ? resolverPapel(meta.papel) : null,
       // `pronto` | `ausente`, opcional. Ausencia nao e erro: significa "nao declarado", e a
       // triagem trata pesquisa nao declarada como classe 3.
       artefato: meta.artefato ? String(meta.artefato) : null,

@@ -92,12 +92,9 @@ test("tarefa cria estrutura completa e percorre apenas o plano operacional exato
   fs.writeFileSync(path.join(bundle, "prova-contexto.md"), `---\nid: bundle:test:prova\ntipo_documento: avaliacao.auditoria\nestado_documental: final\nautoria: Guilherme Farias Lima\ntarefa_sha256: ${taskHashAtAssembly}\ncontexto_sha256: ${sha256(Buffer.from(contextText))}\n---\n`);
   fs.mkdirSync(path.join(bundle, "outbox"));
   fs.writeFileSync(path.join(bundle, "outbox", "MANIFESTO.md"), "---\nid: bundle:test:outbox\ntipo_documento: operacao.manifesto_contexto\nestado_documental: ativo\nautoria: Guilherme Farias Lima\n---\n\n# Outbox\n\n- resultado.md\n");
-  await transitionTask(tasks, "T-001", "contexto_pronto", { ator: "montador-teste" });
-  // Ator distinto do montador: quem escolhe as fontes nao executa dentro delas.
-  await assert.rejects(
-    transitionTask(tasks, "T-001", "reivindicada", { owner: "x", ator: "montador-teste" }),
-    (e) => e.code === "SEPARACAO_VIOLADA" || e.code === "QUORUM_INSUFICIENTE",
-  );
+  await transitionTask(tasks, "T-001", "contexto_pronto", { ator: "executor-teste" });
+  // O MESMO ator monta e executa: montar virou a etapa 0 do papel que executa, e a exclusao
+  // executor != montador foi aposentada junto com o papel `montador-contexto` (2026-08-25).
   const claimed = await transitionTask(tasks, "T-001", "reivindicada", { owner: "agente-teste", ator: "executor-teste" });
   const claimToken = claimed.claimLease.token;
   await transitionTask(tasks, "T-001", "executando", { claimToken });

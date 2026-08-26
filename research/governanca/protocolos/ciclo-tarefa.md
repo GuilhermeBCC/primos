@@ -27,18 +27,20 @@ trabalho de quem entrega, não de quem julga. A reentrega compara o digest da `o
 gravado no evento da devolução e recusa se nenhum byte mudou — a devolução se desfaz por
 conserto, nunca por transição.
 
-**Quatro atores distintos, e cada exclusão tem razão própria.** Quem montou o contexto não
-executa dentro dele — escolher as próprias fontes e depois medir nelas é escolher a prova
-antes de fazer o teste. Quem executou não julga o mérito nem atesta o rito do que produziu; e
-quem deu o parecer de mérito não atesta a conformidade — dois pareceres do mesmo ator são um
-parecer escrito duas vezes. As duas últimas exclusões mantêm mérito e rito em atores
-diferentes, como pedem as condições 3 e 4 de `AGENTS.md` §2.5. O fluxo confere nas duas
-pontas: na transição e na seleção do despertar.
+**Três atores distintos, e cada exclusão tem razão própria.** Quem executou não julga o
+mérito nem atesta o rito do que produziu; quem deu o parecer de mérito não atesta a
+conformidade — dois pareceres do mesmo ator são um parecer escrito duas vezes; e quem julgou
+não volta a executar, o que inclui **montar** o bundle do conserto. As duas primeiras mantêm
+mérito e rito em atores diferentes, como pedem as condições 3 e 4 de `AGENTS.md` §2.5. O
+fluxo confere nas duas pontas: na transição e na seleção do despertar.
 
-Duas exclusões **não** são impostas, e é decisão, não esquecimento: montador × crítico e
-montador × integrador. Exigi-las num quadro pequeno de atores deixaria tarefa sem ninguém que
-pudesse movê-la, que é a falha que `bloqueada` existe para não repetir. A que importa —
-montador × executor — é a única em que o mesmo ator escolheria e usaria o próprio contexto.
+**A exclusão montador × executor não existe mais**, e não foi esquecimento: em 2026-08-25 a
+montagem virou a etapa 0 do papel que executa, e exigir atores distintos deixaria toda tarefa
+sem ninguém que pudesse movê-la — a falha que `bloqueada` existe para não repetir. O que ela
+protegia ("escolher a prova antes de fazer o teste") passou a ser garantido por prova escrita
+em vez de por separação: o bundle congela por digest antes de a medição começar,
+`prova-contexto.md` registra o que ficou de fora, e o crítico julga a seleção de fontes junto
+com o resultado. A troca está declarada em `PAPEIS.md` §8.
 
 Ela **não** produz um segundo ataque ao mérito: o integrador confere rito, e o papel dele
 proíbe julgar mérito. A condição 3 é um refutador só, por decisão registrada em `DEC-005`.

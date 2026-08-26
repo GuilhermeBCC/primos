@@ -32,7 +32,7 @@ frente nova, porque entrega parada é estoque em processo.
 | 2 | `em_conformidade` | `revisor-integrador` |
 | 3 | `em_revisao` | `revisor-critico` |
 | 4 | `contexto_pronto` | o papel escrito na tarefa (`agente-cientifico`) |
-| 5 | `montando_contexto`, `criada`, `contexto_pendente` | `montador-contexto` |
+| 5 | `montando_contexto`, `criada`, `contexto_pendente` | o mesmo papel escrito na tarefa: montar e a etapa 0 dele |
 | 6 | dois atores receberam a mesma ordem e o estado não mudou | `diretor` — decompor ou reescopar |
 | 7 | há tarefa `bloqueada` | `diretor` |
 | 8 | falha que o lab ainda não absorveu | `diretor` — registrar técnica descartada |
@@ -52,6 +52,9 @@ O dono não aparece nesta escada de propósito: por `DEC-004` ele é fonte e vet
 que ele cria entra na frente, sem passar pelas cinco perguntas do planejador.
 
 ## 1. Montagem
+
+Etapa 0 do papel que vai executar, desde 2026-08-25 — era o papel `montador-contexto`, e a
+sequencia nao perdeu passo, so perdeu um handoff (`PAPEIS.md` §8).
 
 1. receber objetivo e identidade da tarefa;
 2. resolver namespace e estado canonico;

@@ -106,7 +106,7 @@ Os 700 erros, por familia:
 | familia | quantos | onde |
 |---|--:|---|
 | `origem legada nao existe` | 630 | `research/migracao/propriedade.md` — uma por entidade |
-| `Wikilink nao resolvido '[[legacy/brain/REGISTRY.md]]'` | 70 | `research/evidencias/brain/C-*/evidencia.md` |
+| `Wikilink nao resolvido` apontando para `legacy/brain/REGISTRY.md` | 70 | `research/evidencias/brain/C-*/evidencia.md` |
 
 **E o mesmo 700 de `OP-170`.** Aquela oportunidade mediu, quando o rename `obsidian/` ->
 `legacy/` entrou fora do rito, exatamente as mesmas duas familias com os mesmos numeros — 630
@@ -261,6 +261,99 @@ em 2026-08-25, por dois leitores independentes postos em oposicao — um no pape
 produziram nao esta em `research/revisoes/`. Portanto esta correcao **nao e** a condicao 3 nem
 a condicao 4 de `DEC-004` §3, e nao conta como parecer para entidade nenhuma. Ela corrige um
 erro de leitura desta oportunidade, e nada mais. Quem for enactar refaz o ato dentro do fluxo.
+
+## Execução de 2026-08-25 — o que foi liberado, o que foi preservado, e a única parede que restou
+
+A pedido do dono, a frente de liberação foi executada. Medição por par de controle em clone
+descartável, com `legacy/` removido: **700 erros antes, 631 depois**.
+
+### O que foi preservado (o conteúdo que a exclusão perderia)
+
+Quatro entidades do manifesto estavam em fase `legado` **com a coluna `Destino` vazia** — isto
+é, o conteúdo existia apenas dentro de `legacy/` e apagar a pasta o perderia. Transcritas
+verbatim para `research/linhagens/src/`, com digest no cabeçalho, e movidas para `preparada`
+(passo 2 do protocolo; nenhum campo epistemológico atribuído):
+
+| entidade | origem | bytes |
+|---|---|--:|
+| `SRC-BRAIN-REGISTRY` | `legacy/brain/REGISTRY.md` | 35.690 |
+| `SRC-BRAIN-RETRACTIONS` | `legacy/brain/.research/RETRACTIONS.md` | 2.593 |
+| `SRC-BRAIN-ROADMAP` | `legacy/brain/ROADMAP.md` | 119.992 |
+| `SRC-BRAIN-STATE` | `legacy/brain/.research/STATE.md` | 3.326 |
+
+**Mais um instantâneo que não estava em lugar nenhum.** 69 dos 70 dossiês de
+`research/evidencias/brain/` declaram como fonte da sua evidência o `REGISTRY.md` no digest
+`036c032f…`. Essa versão **não existe na árvore de trabalho** — o arquivo vivo tem digest
+`c11f467a…`. Ela sobrevivia apenas como blob do commit `01301a2` (2026-07-20). Recuperada e
+preservada como `SRC-BRAIN-REGISTRY-036C032F`, com o digest reconferido byte a byte.
+
+Ou seja: **69 pinos de evidência já estavam quebrados com o `legacy/` presente**, e ninguém
+tinha medido isso.
+
+### O que foi liberado
+
+Os 73 dossiês de evidência foram re-apontados, cada um para a versão que ele próprio fixa pelo
+digest — 69 para o instantâneo `036c032f`, 1 para a versão atual, 3 sem digest declarado para a
+atual. Histórico registrado em cada um. **Os 70 erros de wikilink caíram para zero.**
+
+### A parede: `propriedade.js:139-142`
+
+```js
+if (record.origem_legada && record.hash_legado) {
+  const legacy = resolveInside(projectRoot, record.origem_legada);
+  if (!fs.existsSync(legacy)) issues.push(`${prefix}: origem legada nao existe`);
+```
+
+**A regra não olha a fase.** Ela dispara sempre que `origem_legada` está declarada, e as 630
+linhas do manifesto a declaram. Consequência que ninguém tinha escrito: **carimbar as entidades
+como `migrada` não libera nada** — os 630 erros apareceriam do mesmo jeito. Não existe caminho
+por fase que torne `legacy/` apagável.
+
+E isso é uma divergência entre norma e código, não uma decisão de projeto:
+
+- `PROTOCOLO-DE-CONVIVENCIA` §2 e `migracao-entidade.md` passos 6 e 7 dizem que a partir de
+  `migrada` o legado deixa de ser autoritativo e passa a ser **projeção**, com os consumidores
+  antigos encerrados;
+- `propriedade.md` §"Regras da tabela" diz que o `Hash legado` existe para governar a migração e
+  detectar deriva **durante** ela;
+- o código exige o arquivo em **toda** fase, inclusive depois que a norma já o declarou não
+  autoritativo.
+
+**O conserto é de uma linha**, e a evidência para autorizá-lo já está medida: as 630 origens
+foram conferidas nesta rodada e **630/630 hashes batem** contra o registrado — o corpus legado
+está íntegro e integralmente representado em `research/` (543 dossiês contêm o original verbatim,
+83 são dossiês de evidência derivados, e as 4 fontes-núcleo acima foram preservadas agora).
+
+Mexer em `propriedade.js` muda o que o portão exige, e por isso não foi feito nesta rodada.
+
+### Resíduo do lado da aplicação, medido
+
+| item | situação |
+|---|---|
+| `npm test` | 3 dos 7 arquivos de teste **moram dentro** de `legacy/labs/_governanca/tests/` |
+| `package.json` | 13 scripts `legado:*` apontam para dentro de `legacy/` |
+| `server.js` | serve o app inteiro de `legacy/` via `caminhoLegado()` de `lib/legado.js`; a rota pública `/brain/` depende disso |
+
+**Dois desses três itens não são bloqueio, e vale registrar por quê.** Os 3 testes exercitam
+`lease-lock.js` e `ledger-operacional.js`, que foram procurados na árvore inteira e existem
+**apenas** dentro de `legacy/labs/_governanca/ferramentas/`. Os 13 scripts `legado:*` invocam
+código na mesma condição. Ou seja: código e teste morrem juntos, e não há nada a migrar — o
+custo é uma edição de `package.json` no dia da exclusão, não um trabalho de portabilidade.
+Retirá-los agora seria reduzir a cobertura de código que ainda existe.
+
+O `server.js` é o único consumidor de verdade: ele serve o aplicativo inteiro de dentro do
+legado, e a rota pública `/brain/` depende disso. Esse exige decisão sobre o que passa a ser
+servido.
+
+### O que falta, em ordem
+
+1. **decidir a regra de `propriedade.js:142`** — sozinha derruba 630 dos 631 erros restantes;
+2. **decidir o que o `server.js` serve** depois que `legacy/` sair;
+3. no dia da exclusão, tirar do `package.json` os 3 testes e os 13 scripts `legado:*` que
+   apontam para código que sai junto.
+
+O item 3 é mecânico. O item 2 é engenharia. O item 1 é o único que trava tudo, e é o único que
+não foi feito nesta rodada porque muda o que o portão exige.
 
 ## Busca de duplicata
 

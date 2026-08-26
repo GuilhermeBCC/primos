@@ -5,11 +5,11 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: residuo-de-conserto
-estado: aberta
+estado: encerrada
 origem: T-040, montagem de 2026-08-24: tarefa.md papel e objetivo comparados com montador-contexto.md secoes 3, 6 e 7
 papel_alvo: diretor
 criado_em: 2026-08-24
-atualizado_em: 2026-08-24
+atualizado_em: 2026-08-25
 ---
 
 # OP-356 — reescopo de T-040 exige executor para editar a outbox, mas tarefa.md conserva papel montador-contexto, que proibe executar e editar artefato cientifico
@@ -63,4 +63,12 @@ como `revisor-critico`. Ela motivou o reescopo, mas nao mede o defeito novo do m
 
 ## Decisão
 
-<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+**Encerrada em 2026-08-25 por absorção no reescopo de `T-040`.** O comando
+`Get-Content research/tarefas/T-040/tarefa.md` mediu `papel: agente-cientifico`. A leitura
+dos eventos `000019` a `000021` registra, respectivamente, a reivindicação por `agente-1`,
+a execução das três edições e a entrega do resultado. Portanto, a incompatibilidade de
+autoridade que esta OP media não sobrevive: o despertar alcançou o executor autorizado e o
+objeto foi executado.
+
+Nenhum evento, bundle ou artefato da tarefa foi reescrito nesta decisão; apenas o estado da
+oportunidade foi reconciliado com o resultado operacional já registrado.

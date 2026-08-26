@@ -13,6 +13,7 @@ const fs = require("node:fs");
 const path = require("node:path");
 const { parseMarkdownFile } = require("./metadata.js");
 const { acquireLease, isExpired, readLease, releaseLease } = require("./lease.js");
+const { papelAposentado } = require("./papeis.js");
 // Carregado sob demanda: `propor.js` requer `tarefas.js`, e o ciclo quebraria no topo.
 const propostasPendentes = (dir) => require("./propor.js").propostasPendentes(dir);
 
@@ -628,6 +629,11 @@ async function createTask(root, input, options = {}) {
     const objective = String(input.objective || input.title || "").trim(), instructions = String(input.instructions || "").trim();
     const authorship = String(input.authorship || "Guilherme Farias Lima").trim();
     if (!title || !role || !objective || !instructions || !authorship) throw taskError("INVALID_ARGUMENT", "title, role, objective, instructions e authorship sao obrigatorios.");
+    // O de-para de `research/ferramentas/papeis.js` existe para LER historia, nao para escrever mais dela: as
+    // 30 tarefas que gravaram `papel: montador-contexto` sao registro datado e ficam como
+    // estao, mas tarefa NOVA nasce com papel vivo. Sem esta porta o validador nao pega —
+    // ele passou a aceitar papel aposentado justamente por causa daquelas 30.
+    if (papelAposentado(role)) throw taskError("PAPEL_APOSENTADO", `Papel '${role}' foi aposentado e nao recebe tarefa nova. Veja research/ferramentas/papeis.js e research/governanca/PAPEIS.md para o papel que absorveu o trabalho.`);
 
     // Criterio de morte na PORTA de criacao, e nao so no planejador. Enquanto a exigencia
     // viveu apenas em planejar.js, o caminho direto (`tarefas.js create`) criou 7 tarefas sem

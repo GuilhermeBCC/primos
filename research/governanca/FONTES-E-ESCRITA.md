@@ -26,7 +26,7 @@ autorizado a integra-la. A arquitetura proibe:
 | superficie | natureza | escrita |
 |---|---|---|
 | registro canonico | identidade, afirmacao e eventos | revisor-integrador, sob autorizacao aplicavel |
-| bundle | snapshot imutavel de contexto | montador-contexto |
+| bundle | snapshot imutavel de contexto | agente-cientifico, na etapa 0 |
 | workspace de tarefa | outputs e manifests | agente-cientifico |
 | decisao de integracao | parecer e transicao | revisor-integrador |
 | projecao | vista regeneravel | projetor deterministico futuro, nunca papel cientifico |

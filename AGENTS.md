@@ -20,15 +20,16 @@ autossuficiente:
 
 | papel | arquivo | julga / faz |
 |---|---|---|
-| `montador-contexto` | `research/governanca/papeis/montador-contexto.md` | seleciona e **congela** o contexto |
-| `agente-cientifico` | `research/governanca/papeis/agente-cientifico.md` | **executa** uma tarefa, dentro do bundle |
+| `agente-cientifico` | `research/governanca/papeis/agente-cientifico.md` | **monta e congela** o contexto (etapa 0), depois **executa** dentro dele |
 | `revisor-critico` | `research/governanca/papeis/revisor-critico.md` | julga **mérito**: a evidência sustenta? |
 | `revisor-integrador` | `research/governanca/papeis/revisor-integrador.md` | julga **conformidade** e integra |
 | `arquiteto` | este arquivo + `research/MANIFESTO.md` | desenha o fluxo; não faz pesquisa |
 
 Mérito e conformidade são eixos independentes — por isso são dois revisores. A sequência é
-`montador → cientifico → critico → integrador → canônico`, e ninguém pula etapa por
-conveniência. Um mesmo agente nunca ocupa dois papéis **na mesma tarefa**; em tarefas
+`cientifico → critico → integrador → canônico`, e ninguém pula etapa por conveniência. O
+papel `montador-contexto` existiu até 2026-08-25 e virou a etapa 0 do `agente-cientifico`:
+a montagem continua obrigatória e no mesmo lugar, mudou de dono
+(`research/governanca/PAPEIS.md` §8). Um mesmo agente nunca ocupa dois papéis **na mesma tarefa**; em tarefas
 diferentes, pode.
 
 **Fluxo completo:** `research/governanca/FLUXO.md`. **Contrato dos papéis:**

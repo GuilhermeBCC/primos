@@ -568,9 +568,18 @@ function validateNormVsCode(projectRoot, issues) {
 
   // Papeis: a listagem de arquivos e a fonte. PAPEIS.md e o schema sao projecoes dela.
   const dirPapeis = path.join(projectRoot, "research", "governanca", "papeis");
-  const papeisReais = fs.existsSync(dirPapeis)
-    ? new Set(fs.readdirSync(dirPapeis).filter((f) => f.endsWith(".md") && !f.endsWith(".log.md")).map((f) => f.slice(0, -3)))
-    : new Set();
+  const listarPapeis = (dir) => (fs.existsSync(dir)
+    ? new Set(fs.readdirSync(dir).filter((f) => f.endsWith(".md") && !f.endsWith(".log.md")).map((f) => f.slice(0, -3)))
+    : new Set());
+  const papeisReais = listarPapeis(dirPapeis);
+  // `papeis/aposentados/` e o cemiterio, e existe por causa de `montador-contexto`: o papel
+  // foi absorvido pela etapa 0 de `agente-cientifico` em 2026-08-25, mas 30 tarefas
+  // TERMINAIS ja tinham gravado `papel: montador-contexto` na propria `tarefa.md`. Reescrever
+  // esses arquivos falsificaria registro datado (`AGENTS.md` §2.4); apagar o papel faria o
+  // Par 5 gritar 30 vezes por historia que esta certa. Papel aposentado nao entra nos pares
+  // 2 e 3 -- nao pode ser declarado em PAPEIS.md nem no enum do schema, e nenhuma tarefa
+  // NOVA pode nascer com ele --, mas continua reconhecido pelo Par 5.
+  const papeisAposentados = listarPapeis(path.join(dirPapeis, "aposentados"));
 
   // Par 2 — PAPEIS.md contra os arquivos de papel.
   const papeisMd = ler("research/governanca/PAPEIS.md");
@@ -616,7 +625,7 @@ function validateNormVsCode(projectRoot, issues) {
       const arquivo = path.join(raizTarefas, dir, "tarefa.md");
       if (!fs.existsSync(arquivo)) continue;
       const papel = (fs.readFileSync(arquivo, "utf8").match(/^papel: (.+)$/m) || [])[1];
-      if (papel && !papeisReais.has(papel.trim())) issues.push(`research/tarefas/${dir}/tarefa.md: papel '${papel.trim()}' nao tem arquivo em governanca/papeis/`);
+      if (papel && !papeisReais.has(papel.trim()) && !papeisAposentados.has(papel.trim())) issues.push(`research/tarefas/${dir}/tarefa.md: papel '${papel.trim()}' nao tem arquivo em governanca/papeis/`);
     }
   }
 }

@@ -17,12 +17,15 @@ em que acorda até o momento em que para.
 
 Você recebeu um `--ator`. **Ele é seu, e é o que sustenta a separação de papéis:** o fluxo
 recusa que o mesmo ator execute e depois julgue a própria entrega (mérito ou rito), recusa
-que quem deu o parecer de mérito também ateste a conformidade, e recusa que quem montou o
-contexto execute dentro dele. São três recusas, não quatro atores obrigatórios por tarefa: o
-executor nunca coincide com montador, crítico ou integrador, e o crítico nunca coincide com o
-integrador — mas o montador **pode** coincidir com o crítico ou com o integrador, por decisão
-deliberada e não por lacuna (`PAPEIS.md` §9), para não travar a tarefa quando a agenda tem
-poucos agentes ativos.
+que quem deu o parecer de mérito também ateste a conformidade, e recusa que quem julgou volte
+a mexer na tarefa — inclusive **montando** o bundle do conserto. São três recusas, não quatro
+atores obrigatórios por tarefa: bastam **três**, porque montar deixou de ser papel próprio em
+2026-08-25 e virou a etapa 0 de quem executa (`PAPEIS.md` §8).
+
+A recusa que existia entre montador e executor **caiu junto com o papel**: hoje eles são o
+mesmo ator por desenho. O que a substitui é a terceira recusa acima, e ela é mais cedo — em
+`contexto_pronto`, não em `reivindicada`: quem julgou não escolhe as fontes contra as quais o
+próprio veredito será consertado.
 
 **As três recusas são de código, e não só de conduta.** Até 2026-08-19 a última delas — o
 crítico nunca coincide com o integrador — só valia na primeira volta: depois de uma devolução

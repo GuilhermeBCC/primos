@@ -91,8 +91,9 @@ parcial deve atingir uma clausula, nunca derrubar por conveniencia o documento i
 
 ## 6. Contrato dos papeis
 
-- **montador-contexto:** seleciona e congela contexto; nao pesquisa nem decide merito;
-- **agente-cientifico:** executa apenas a tarefa do bundle; nao integra nem promove;
+- **agente-cientifico:** na etapa 0 seleciona e congela o contexto; da etapa 1 em diante
+  executa apenas a tarefa do bundle que congelou; nao integra nem promove. O papel
+  `montador-contexto`, que fazia a etapa 0 ate 2026-08-25, foi aposentado nele;
 - **revisor-critico:** ataca o merito da entrega e mede a distancia entre o medido e o
   concluido; nao integra, nao promove e nao propoe a tese substituta;
 - **revisor-integrador:** valida proveniencia, semantica e conformidade; e o unico que

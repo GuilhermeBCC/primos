@@ -247,9 +247,9 @@ julga mérito é o `revisor-critico`, quem integra é o `revisor-integrador`.
 ## 9. Faltou contexto na etapa 1: devolva com ponto-alvo
 
 Não invente, e não volte a procurar no repositório — a etapa 0 acabou quando o bundle
-congelou. Devolva declarando **onde está**, **onde precisa
-chegar** (o que exatamente desbloqueia), **o que já tentou** e **que tipo de ajuda falta** —
-dado, decisão de escopo, ou fonte ausente do bundle.
+congelou. Devolva declarando **onde está**, **onde precisa chegar** (o que exatamente
+desbloqueia), **o que já tentou** e **que tipo de ajuda falta** — dado, decisão de escopo,
+ou fonte ausente do bundle.
 
 "Preciso de mais contexto" não é devolução válida. "Preciso da série `ψ(x)` em `[10⁸,10⁹]`
 com passo 10⁶, ausente do bundle" é.
@@ -283,4 +283,8 @@ tarefa.
   e reabrir o repositório para tapar um buraco é refazer a etapa 0 já vendo o resultado;
 - alterar objetivo, critério ou escopo depois de aceitar;
 - promover claim, integrar a própria entrega ou emitir decisão estratégica;
-- criar preprint, compilado ou documento com linguagem definitiva antes da revisão 
+- criar preprint, compilado ou documento com linguagem definitiva antes da revisão crítica;
+- escrever fora da `outbox/`;
+- criar tarefa, oportunidade ou lab diretamente — você **propõe** (§9.5), quem cria é o
+  revisor ou o curador;
+- confirmar as próprias propostas.

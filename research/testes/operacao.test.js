@@ -2119,6 +2119,118 @@ test("nenhum dos quatro julgadores monta: quem abre, quem fecha, quem devolve, q
   assert.equal(readTask(root, "T-988").state.status, "contexto_pronto");
 });
 
+// `montando_contexto` era a unica faixa de trabalho sem NENHUMA expiracao: a lease de
+// mutacao nao cobre o intervalo entre transicoes e a claim lease so nasce em `reivindicada`.
+// Dono morto = pasta presa para sempre. T-078 ficou assim desde 2026-08-25.
+test("montagem abandonada expira e volta a ser oferecida, sem apagar trabalho", async (t) => {
+  const root = path.join(temporaryRoot(t), "tarefas");
+  const { MONTAGEM_TTL_MS, selecionar } = require("../ferramentas/despertar.js");
+  await createTask(root, { id: "T-310", title: "Montagem abandonada", role: "agente-cientifico", objective: "o", instructions: "i", morte: "falha se a pasta ficar presa" });
+  await transitionTask(root, "T-310", "contexto_pendente", { reason: "f" });
+  const entrada = await transitionTask(root, "T-310", "montando_contexto", { ator: "dono-morto" });
+  const inicio = Date.parse(entrada.event.at);
+
+  // Dentro do TTL a posse vale: um segundo ator nao rouba a pasta de quem talvez esteja nela.
+  const cedo = selecionar(root, "outro", { agora: new Date(inicio + MONTAGEM_TTL_MS - 60_000).toISOString() });
+  assert.match(cedo.recusadas.find((x) => x.id === "T-310").motivo, /montagem em curso por dono-morto/);
+
+  // Passado o TTL, a tarefa volta a ser oferecida — e o dono original continua elegivel.
+  const tarde = new Date(inicio + MONTAGEM_TTL_MS + 60_000).toISOString();
+  const depois = selecionar(root, "outro", { agora: tarde });
+  assert.equal(depois.ordem.tarefa, "T-310");
+  assert.equal(depois.ordem.papel, "agente-cientifico");
+  assert.equal(selecionar(root, "dono-morto", { agora: tarde }).ordem.tarefa, "T-310", "expirar nao expulsa o dono");
+
+  // Expirar nao apaga nada: o estado e o bundle parcial ficam onde estavam.
+  assert.equal(readTask(root, "T-310").state.status, "montando_contexto");
+});
+
+// Sem teto, `agente-cientifico` recebia 109 oportunidades coladas em toda ordem. Lista que
+// ninguem le nao roteia nada — mas truncar em silencio e proibido pela mesma razao que um
+// bundle truncado: produz trabalho que parece completo e nao e.
+test("a ordem cabe 12 oportunidades e DIZ quantas ficaram de fora", (t) => {
+  const raiz = temporaryRoot(t);
+  const { TETO_OPORTUNIDADES_NA_ORDEM, oportunidadesDaOrdemComTeto } = require("../ferramentas/despertar.js");
+  const ops = path.join(raiz, "research", "oportunidades");
+  fs.mkdirSync(ops, { recursive: true });
+  const escrever = (n, papelAlvo) => fs.writeFileSync(
+    path.join(ops, `OP-${String(n).padStart(3, "0")}-x.md`),
+    `---
+id: OP-${String(n).padStart(3, "0")}
+tipo_documento: investigacao.oportunidade
+estado: aberta
+papel_alvo: ${papelAlvo}
+---
+
+# OP-${String(n).padStart(3, "0")} — titulo
+
+corpo.
+`,
+  );
+  // 20 declaradas para o papel, e 5 declaradas para outro: as 5 nao entram de jeito nenhum.
+  for (let i = 1; i <= 20; i += 1) escrever(i, "agente-cientifico");
+  for (let i = 90; i <= 94; i += 1) escrever(i, "revisor-critico");
+
+  const r = oportunidadesDaOrdemComTeto("agente-cientifico", null, raiz);
+  assert.equal(r.oportunidades.length, TETO_OPORTUNIDADES_NA_ORDEM);
+  assert.equal(r.oportunidades_omitidas.quantas, 20 - TETO_OPORTUNIDADES_NA_ORDEM);
+  assert.equal(r.oportunidades_omitidas.de, 20, "o total nao pode sumir junto com as omitidas");
+  assert.match(r.oportunidades_omitidas.como_ver_todas, /oportunidades\.js listar --papel-alvo agente-cientifico --estado aberta/);
+  // Ordem estavel e com o sinal declarado na frente.
+  assert.deepEqual(r.oportunidades.map((o) => o.id), Array.from({ length: 12 }, (_, i) => `OP-${String(i + 1).padStart(3, "0")}`));
+
+  // Abaixo do teto nao existe campo de omissao: ausencia de ruido e parte do contrato.
+  assert.equal(oportunidadesDaOrdemComTeto("revisor-critico", null, raiz).oportunidades_omitidas, undefined);
+});
+
+// O comando que a ordem indica tem de existir e de mostrar O RESTO daquela ordem, nao o
+// arquivo inteiro com as encerradas junto. Roda o CLI de verdade, copiado para uma raiz
+// temporaria: `projectRoot()` e fixo em `__dirname/../..`, entao a copia E o jeito de
+// apontar a ferramenta para outro parque.
+test("listar filtra por papel-alvo e estado, e traduz papel aposentado", (t) => {
+  const raiz = temporaryRoot(t);
+  const ferramentas = path.join(raiz, "research", "ferramentas");
+  fs.cpSync(path.join(PROJECT_ROOT, "research", "ferramentas"), ferramentas, { recursive: true });
+  const ops = path.join(raiz, "research", "oportunidades");
+  fs.mkdirSync(ops, { recursive: true });
+  const escrever = (id, estado, papelAlvo) => fs.writeFileSync(
+    path.join(ops, `${id}-x.md`),
+    `---
+id: ${id}
+tipo_documento: investigacao.oportunidade
+tipo: defeito
+estado: ${estado}
+origem: teste
+autoria: Guilherme Farias Lima
+criado_em: 2026-08-26
+atualizado_em: 2026-08-26
+estado_documental: ativo
+papel_alvo: ${papelAlvo}
+---
+
+# ${id} — titulo
+
+corpo.
+`,
+  );
+  escrever("OP-801", "aberta", "agente-cientifico");
+  escrever("OP-802", "encerrada", "agente-cientifico");
+  escrever("OP-803", "aberta", "montador-contexto");
+  escrever("OP-804", "aberta", "diretor");
+
+  const r = spawnSync(process.execPath, [path.join(ferramentas, "oportunidades.js"), "listar", "--papel-alvo", "agente-cientifico", "--estado", "aberta"], { encoding: "utf8" });
+  assert.equal(r.status, 0, r.stderr);
+  const ids = r.stdout.split(/?
+/).filter((l) => l.startsWith("OP-")).map((l) => l.slice(0, 6)).sort();
+  assert.deepEqual(ids, ["OP-801", "OP-803"], "a aposentada traduz para o papel que a absorveu; a encerrada e a de outro papel ficam fora");
+  assert.match(r.stdout, /2 oportunidade\(s\) \(papel-alvo=agente-cientifico, estado=aberta\)/);
+
+  // Sem filtro, o comando continua listando tudo — o filtro e opcional, nao um novo padrao.
+  const todas = spawnSync(process.execPath, [path.join(ferramentas, "oportunidades.js"), "listar"], { encoding: "utf8" });
+  assert.equal(todas.stdout.split(/?
+/).filter((l) => l.startsWith("OP-")).length, 4);
+});
+
 // O portao de papel aposentado era igualdade de string crua, e tres grafias passavam por
 // ele. `aposentados/montador-contexto` era a pior: desde que o cemiterio virou diretorio de
 // verdade, `oportunidades.js` encontrava o arquivo com `existsSync`, a OP nascia apontando
@@ -2266,6 +2378,24 @@ test("OP-378 aberta ativa a restricao de despacho de pesquisa", (t) => {
   assert.equal(congelamentoPesquisaAtivo(tarefas), true);
   fs.writeFileSync(arquivo, "---\nid: OP-378\nestado: encerrada\n---\n");
   assert.equal(congelamentoPesquisaAtivo(tarefas), false);
+});
+
+test("OP-434: congelamento barra estoque de pesquisa e preserva plataforma", async (t) => {
+  const raiz = temporaryRoot(t), tarefas = path.join(raiz, "research", "tarefas"), oportunidades = path.join(raiz, "research", "oportunidades");
+  fs.mkdirSync(oportunidades, { recursive: true });
+  const sentinela = path.join(oportunidades, "OP-378-congelamento.md");
+  fs.writeFileSync(sentinela, "---\nid: OP-378\nestado: aberta\n---\n");
+  await createTask(tarefas, { id: "T-434", title: "pesquisa preexistente", role: "agente-cientifico", objective: "pesquisar", instructions: "pesquisar", classe: "pesquisa", morte: "nao deve ser despachada durante o congelamento" });
+  await createTask(tarefas, { id: "T-435", title: "conserto operacional", role: "agente-cientifico", objective: "consertar", instructions: "consertar", classe: "plataforma", morte: "falha se o conserto nao for servido" });
+  for (const id of ["T-434", "T-435"]) await transitionTask(tarefas, id, "contexto_pendente");
+
+  const congelada = selecionar(tarefas, "agente-operacional");
+  assert.equal(congelada.ordem.tarefa, "T-435");
+  assert.match(congelada.recusadas.find((x) => x.id === "T-434").motivo, /pesquisa congelada por OP-378/);
+
+  fs.writeFileSync(sentinela, "---\nid: OP-378\nestado: encerrada\n---\n");
+  const liberada = selecionar(tarefas, "agente-operacional");
+  assert.equal(liberada.ordem.tarefa, "T-434", "encerrar a sentinela volta a liberar o estoque");
 });
 
 // OP-099 (medido em 2026-08-15, T-038): o ramo do muro em `selecionar()` fazia `return` em vez

@@ -5,7 +5,7 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: divergencia-nao-comparada
-estado: aberta
+estado: encerrada
 origem: T-104 (montagem, agente-2)
 papel_alvo: diretor
 criado_em: 2026-08-26
@@ -131,4 +131,13 @@ sem que a outra feche.
 
 ## Decisão
 
-<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+**Encerrada em 2026-08-26.** O mesmo estado de `OP-378` que fecha a admissão agora é
+calculado antes da seleção de tarefas. Enquanto estiver aberto, tarefas `classe: pesquisa`
+— inclusive legado sem classe explícita — entram em `recusadas`; `plataforma` e `migracao`
+continuam servíveis. O portão vale também para tarefa já reivindicada: congelar o despacho
+sem essa faixa deixaria exatamente a saída lateral medida nesta oportunidade.
+
+Verificação: `node --test --test-name-pattern "OP-378 aberta|OP-434|OP-378: congelamento
+barra proposta|OP-378: bloqueio" research/testes/operacao.test.js` passou com 4 testes e 0
+falhas. A regressão cria pesquisa e plataforma simultâneas, serve apenas a plataforma com a
+sentinela aberta e volta a servir a pesquisa quando a sentinela é encerrada.

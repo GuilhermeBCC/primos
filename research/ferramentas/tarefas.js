@@ -418,6 +418,14 @@ function listTasks(root, options = {}) {
       ator_montagem_em_curso: tarefa.state.status === "montando_contexto"
         ? atorDe(tarefa.events, "montando_contexto")
         : null,
+      // QUANDO a montagem em curso comecou. `montando_contexto` e a unica faixa de trabalho
+      // sem lease — a de mutacao nao vale aqui, e a claim lease so nasce em `reivindicada` —,
+      // entao nao ha expiracao que devolva a pasta se o dono morrer no meio. Sem este campo
+      // o despertar nao tinha como distinguir "montagem viva" de "montagem abandonada em
+      // agosto", e T-078 ficou parada desde 2026-08-25 sem que nada a reclamasse.
+      inicio_montagem_em_curso: tarefa.state.status === "montando_contexto"
+        ? ultimaTransicaoPara(tarefa.events, "montando_contexto")?.at || null
+        : null,
       // Origem filtrada: depois de uma devolucao (OP-077), a transicao mais recente para
       // `resultado_entregue` e a do integrador. Sem o filtro, `ator_entrega` vira ele, e o
       // executor real deixa de ser barrado por "quem entregou nao revisa".

@@ -12,7 +12,7 @@ const path = require("node:path");
 const { dataLocal, listMarkdownFiles, parseMarkdownFile } = require("./metadata");
 const { createHistory } = require("./historico");
 const { aferir, digestDe, formatarDeclaracao, resumo } = require("./evidencia");
-const { papelAposentado } = require("./papeis");
+const { papelAposentado, resolverPapel } = require("./papeis");
 
 const TYPES = new Set(["pesquisa", "defeito", "registro"]);
 
@@ -374,13 +374,24 @@ function main(argv) {
   }
 
   if (command === "listar") {
-    const items = listOpportunities();
+    // Os dois filtros existem porque a ordem do despertar passou a citar este comando: ela
+    // cabe 12 oportunidades e diz quantas ficaram de fora, e "veja o resto" so vale se o
+    // comando indicado mostrar O RESTO daquela ordem — nao as 460 do arquivo inteiro,
+    // encerradas junto. `--papel-alvo` traduz papel aposentado, como o roteador faz.
+    const alvo = options["papel-alvo"] ? resolverPapel(options["papel-alvo"]) : null;
+    const estado = options.estado ? String(options.estado).trim() : null;
+    const items = listOpportunities().filter(({ metadata }) => {
+      if (estado && metadata.estado !== estado) return false;
+      if (alvo && resolverPapel(metadata.papel_alvo) !== alvo) return false;
+      return true;
+    });
     items.forEach(({ metadata }) => console.log(`${metadata.id} [${metadata.tipo}/${metadata.estado}] ${metadata.origem}`));
-    console.log(`${items.length} oportunidade(s)`);
+    const filtro = [alvo && `papel-alvo=${alvo}`, estado && `estado=${estado}`].filter(Boolean).join(", ");
+    console.log(`${items.length} oportunidade(s)${filtro ? ` (${filtro})` : ""}`);
     return 0;
   }
 
-  console.log("uso: oportunidades.js <criar|fila|listar|aferir|gravar-medicao> [--titulo T] [--tipo pesquisa|defeito|registro] [--origem O] [--destino tarefa|lab]");
+  console.log("uso: oportunidades.js <criar|fila|listar|aferir|gravar-medicao> [--titulo T] [--tipo pesquisa|defeito|registro] [--origem O] [--destino tarefa|lab] [--papel-alvo P] [--estado aberta|em_tarefa|encerrada]");
   return 1;
 }
 
@@ -393,4 +404,4 @@ if (require.main === module) {
   }
 }
 
-module.exports = { CLASSES_DEFEITO, STATES, TYPES, aferirFila, createOpportunity, gravarMedicao, listOpportunities, renderQueue, reserveId, writeQueue };
+module.exports = { CLASSES_DEFEITO, STATES, TYPES, aferirFila, createOpportunity, gravarMedicao, listOpportunities, main, renderQueue, reserveId, writeQueue };

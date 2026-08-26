@@ -224,7 +224,12 @@ Falhou, não integre nada — corrija ou registre o impedimento.
 | `npm run research:oportunidade` | registra oportunidade e regenera a fila |
 | `npm run research:project` | regenera projeções |
 | `npm run research:migrate` | prepara entidade legada para migração |
-| `npm run legado:*` | ferramentas do repositório antigo, em descontinuação |
+| `npm run legado:*` | ferramentas que vivem **dentro** de `legacy/` e saem junto com ela |
+
+Os `legado:*` passam por `lib/legado-cmd.js`. Enquanto `legacy/` existir, executam o alvo e
+devolvem o código de saída dele sem interferir. Depois que ela sair, explicam a própria
+ausência e terminam com `2` — não com um stack trace de módulo não encontrado. Isso é
+esperado: o que eles operavam sai do repositório junto com a pasta.
 
 ---
 
@@ -242,13 +247,30 @@ Falhou, não integre nada — corrija ou registre o impedimento.
 | quem é autoritativo por entidade | `research/migracao/propriedade.md` |
 
 O legado em `legacy/` está em descontinuação. Enquanto uma entidade estiver em fase
-`legado`, `preparada` ou `validada`, `legacy/` continua autoritativo para ela — consulte
-o manifesto de propriedade antes de ler ou escrever.
+`legado`, `preparada` ou `validada`, o **conteúdo legado** dela continua autoritativo —
+consulte o manifesto de propriedade antes de ler ou escrever. As 630 entidades do manifesto
+estão nessas três fases; nenhuma chegou a `migrada`.
+
+**Onde esse conteúdo está.** Desde 2026-08-25 as 547 origens que o manifesto declara vivem
+em `fontes-legadas/`, na raiz, em cópia **byte a byte** — mesmo `sha256`, conferido pelo
+mesmo portão. A coluna `Origem legada` aponta para lá. `legacy/` continua no repositório com
+a árvore completa, e é ela que varreduras recursivas precisam; `fontes-legadas/` guarda só as
+origens declaradas, não o acervo inteiro. A liberação está registrada em `OP-414`.
 
 A raiz chamava-se `obsidian/` até o commit 425706c (2026-08-18), que a renomeou sem mover
 conteúdo. Documento datado e bundle congelado continuam citando o nome antigo, e isso é
-correto por §2.4 — registro histórico não se reescreve. Para caminho novo, use `legacy/`;
-em código, resolva por `lib/legado.js` em vez de escrever a raiz à mão (`OP-317`).
+correto por §2.4 — registro histórico não se reescreve.
+
+**Em código, nunca escreva a raiz à mão** (`OP-317`): resolva por `lib/legado.js`, que hoje
+tenta `legacy/`, depois `obsidian/`, e por último `fontes-legadas/`. A ordem é deliberada —
+enquanto o acervo completo existir ele vence, e a cópia preservada só entra quando ele sair.
+
+**Para caminho novo em documento**, use `fontes-legadas/` quando a fonte for uma origem
+declarada no manifesto, e `legacy/` para qualquer outra coisa do acervo. Ressalva medida em
+2026-08-26 e ainda não consertada: `validar.js` e `montar-contexto.js` reconhecem apenas os
+prefixos `research/`, `obsidian/` e `legacy/`, então **um wikilink para `fontes-legadas/`
+reprova no portão hoje**. Até isso ser corrigido, cite `fontes-legadas/` em código ou em
+prosa comum, não em wikilink.
 
 ---
 

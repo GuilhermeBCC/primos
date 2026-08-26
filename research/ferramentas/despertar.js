@@ -85,7 +85,38 @@ function oportunidadesDaOrdem(papel, tarefaDir, raiz = PROJECT_ROOT) {
       porque: porDeclaracao ? "papel_alvo declarado" : "cita ferramenta ou artefato desta ordem",
     });
   }
+  // Ordem estavel e com sinal na frente: `papel_alvo` foi DECLARADO por alguem, enquanto a
+  // mencao e heuristica de intersecao de chaves. Dentro de cada grupo, ID crescente — a
+  // oportunidade aberta ha mais tempo e a que corre mais risco de morrer na fila.
+  achadas.sort((a, b) => (a.porque === b.porque ? a.id.localeCompare(b.id) : a.porque === "papel_alvo declarado" ? -1 : 1));
   return achadas;
+}
+
+// Quantas oportunidades cabem numa ordem antes de a lista parar de ser lida.
+//
+// Sem teto, `agente-cientifico` recebia 109 (medido em 2026-08-26; `revisor-critico` 87,
+// `diretor` 73). Uma lista desse tamanho colada em toda ordem nao roteia nada: e a mesma
+// falha de "instrumentar tudo e nao olhar nada", so que dentro do JSON que o agente le
+// antes de trabalhar. 48 das 109 vieram do de-para de `montador-contexto`, que dobrou a
+// lista de um papel so.
+//
+// O teto NAO trunca em silencio — isso e proibido, e pela mesma razao que um bundle
+// truncado e proibido: produz trabalho que parece completo e nao e. O que exceder vira
+// contagem explicita mais o comando que lista o resto.
+const TETO_OPORTUNIDADES_NA_ORDEM = 12;
+
+function oportunidadesDaOrdemComTeto(papel, tarefaDir, raiz = PROJECT_ROOT) {
+  const todas = oportunidadesDaOrdem(papel, tarefaDir, raiz);
+  if (todas.length <= TETO_OPORTUNIDADES_NA_ORDEM) return { oportunidades: todas };
+  return {
+    oportunidades: todas.slice(0, TETO_OPORTUNIDADES_NA_ORDEM),
+    oportunidades_omitidas: {
+      quantas: todas.length - TETO_OPORTUNIDADES_NA_ORDEM,
+      de: todas.length,
+      criterio: `declaradas em 'papel_alvo' primeiro, depois as por mencao; ID crescente dentro de cada grupo. Teto de ${TETO_OPORTUNIDADES_NA_ORDEM}`,
+      como_ver_todas: `node research/ferramentas/oportunidades.js listar --papel-alvo ${papel} --estado aberta`,
+    },
+  };
 }
 
 // Ordem de atendimento. Nao e arbitraria: fila que so cresce na frente nunca fecha nada.
@@ -204,6 +235,32 @@ const PRIORIDADE = [
 // Montar virou passo 0 de executar, entao as faixas de montagem herdam as exclusoes da
 // execucao: sao servidas com as mesmas checagens de julgamento que `contexto_pronto`.
 const FAIXAS_DE_EXECUCAO = new Set(["criada", "contexto_pendente", "montando_contexto", "contexto_pronto", "devolvida", "reivindicada", "executando"]);
+
+// Quanto tempo uma montagem em curso continua PERTENCENDO a quem a comecou.
+//
+// `montando_contexto` e a unica faixa de trabalho sem lease: a de mutacao nao cobre o
+// intervalo entre transicoes, e a claim lease so nasce em `reivindicada`. As outras duas
+// faixas de trabalho abandonado (`executando`, `reivindicada`) sao retomaveis porque a lease
+// expira; esta nao tinha nada, e o dono morto segurava a pasta para sempre. Medido em T-078,
+// parada desde 2026-08-25 com dono `agente-3` e nenhuma lease.
+//
+// 4 horas sai do ledger, nao do gosto: das 158 passagens completas por `montando_contexto`,
+// a mediana e 3,6 min, o p95 e 25 min, e apenas TRES passaram de 4h — T-001 (8,7h) e T-048
+// (18,4h e 123,0h), que sao exatamente os casos travados que esta regra existe para
+// reclamar. O teto cobre 98,1% das montagens legitimas com folga de uma ordem de grandeza.
+//
+// Expirar NAO rouba: a tarefa volta a ser oferecida, o dono original continua elegivel, e
+// nenhum trabalho e apagado — o bundle parcial fica onde esta.
+const MONTAGEM_TTL_MS = 4 * 60 * 60 * 1000;
+
+function montagemViva(tarefa, agora) {
+  if (!tarefa.ator_montagem_em_curso) return false;
+  const inicio = Date.parse(tarefa.inicio_montagem_em_curso || "");
+  // Sem carimbo de inicio (tarefa legada, anterior ao campo) a montagem conta como viva: na
+  // duvida, nao reclamar a pasta de quem talvez esteja trabalhando nela.
+  if (!Number.isFinite(inicio)) return true;
+  return agora - inicio < MONTAGEM_TTL_MS;
+}
 
 // Falha absorvida = o `lab.md` nomeia a tarefa em "Tecnicas descartadas". Enquanto nao
 // nomear, a falha nao virou memoria do lab.
@@ -353,6 +410,7 @@ function servirEscalada(root, ator, recusadas, m) {
 function selecionar(root, ator, options = {}) {
   const todas = listTasks(root);
   const recusadas = [];
+  const pesquisaCongelada = congelamentoPesquisaAtivo(root);
   // Tarefas que bateram no muro nesta varredura. O conserto de OP-099 trocou o `return` do
   // ramo do muro por `push+continue`, o que parou de esconder a fila — mas tirou junto a
   // unica rota que levava a tarefa emparedada ao diretor, e a mensagem de recusa passou a
@@ -369,6 +427,13 @@ function selecionar(root, ator, options = {}) {
         || String(a.atualizado_em).localeCompare(String(b.atualizado_em)));
     for (const tarefa of candidatas) {
       const dirTarefa = path.resolve(PROJECT_ROOT, root, tarefa.id);
+      // OP-434: o congelamento vale tambem para o estoque que ja existia. Ausencia de
+      // `classe` e o formato legado de pesquisa, igual ao default de `createTask` e ao
+      // portao de admissao em `propor.js`. Plataforma e migracao continuam serviveis.
+      if (pesquisaCongelada && String(tarefa.classe || "pesquisa") === "pesquisa") {
+        recusadas.push({ id: tarefa.id, motivo: "tarefa de pesquisa congelada por OP-378; despacho preservado para plataforma, migracao e consertos operacionais" });
+        continue;
+      }
       // OP-404: esgotamento e diferente de muro. O muro e reativo -- custa
       // ATORES_ANTES_DE_ESCALAR ciclos servidos em vao. O esgotamento e provavel na hora:
       // quando N atores distintos ja foram BARRADOS por separacao neste mesmo estado, a
@@ -400,8 +465,8 @@ function selecionar(root, ator, options = {}) {
       // OP-222: `montando_contexto` nao usa claim lease, mas a entrada na faixa ja grava o
       // ator. Um segundo ator nao pode receber a mesma pasta em montagem; o ator original
       // continua elegivel para retomar depois de uma interrupcao.
-      if (faixa.estado === "montando_contexto" && tarefa.ator_montagem_em_curso && tarefa.ator_montagem_em_curso !== ator) {
-        recusadas.push({ id: tarefa.id, motivo: `montagem em curso por ${tarefa.ator_montagem_em_curso}; ${ator} nao pode montar concorrentemente a mesma tarefa` });
+      if (faixa.estado === "montando_contexto" && montagemViva(tarefa, agora) && tarefa.ator_montagem_em_curso !== ator) {
+        recusadas.push({ id: tarefa.id, motivo: `montagem em curso por ${tarefa.ator_montagem_em_curso} desde ${tarefa.inicio_montagem_em_curso || "data desconhecida"}; ${ator} nao pode montar concorrentemente a mesma tarefa. A posse expira em ${MONTAGEM_TTL_MS / 3600000}h e a pasta volta a ser oferecida` });
         // `registrarRecusa` faltava aqui, e era a UNICA das cinco recusas vizinhas sem ele.
         // A consequencia media: `montando_contexto` nao usa claim lease, entao nao ha
         // expiracao que devolva a tarefa; sem recusa gravada, `atoresBarrados` fica em zero e
@@ -515,7 +580,7 @@ function selecionar(root, ator, options = {}) {
               ? "conserto formal ja reivindicado e abandonado depois de uma devolucao: leia o evento de devolucao, readquira a lease e retome a outbox existente; nao refaca a tarefa do zero"
               : faixa.porque,
           ator,
-          oportunidades: oportunidadesDaOrdem(papel, path.resolve(PROJECT_ROOT, root, tarefa.id)),
+          ...oportunidadesDaOrdemComTeto(papel, path.resolve(PROJECT_ROOT, root, tarefa.id)),
         },
         recusadas,
       };
@@ -596,7 +661,6 @@ function selecionar(root, ator, options = {}) {
     };
   }
 
-  const pesquisaCongelada = congelamentoPesquisaAtivo(root);
   const orfaos = semTarefaViva({ root });
   if (orfaos.length && !pesquisaCongelada) {
     const lab = orfaos[0];
@@ -728,4 +792,4 @@ if (require.main === module) {
     .catch((e) => { console.error(`[DESPERTAR] ${e.message}`); process.exitCode = 1; });
 }
 
-module.exports = { ENVELHECIMENTO_HORAS, PRIORIDADE, congelamentoPesquisaAtivo, despertar, oportunidadesDaOrdem, prioridadeEfetiva, selecionar };
+module.exports = { ENVELHECIMENTO_HORAS, MONTAGEM_TTL_MS, PRIORIDADE, TETO_OPORTUNIDADES_NA_ORDEM, congelamentoPesquisaAtivo, despertar, oportunidadesDaOrdem, oportunidadesDaOrdemComTeto, prioridadeEfetiva, selecionar };

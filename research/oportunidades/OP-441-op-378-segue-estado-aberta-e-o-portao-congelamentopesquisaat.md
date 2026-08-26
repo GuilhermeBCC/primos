@@ -5,7 +5,7 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: residuo-de-conserto
-estado: aberta
+estado: recusada
 origem: T-100, confirmacao de propostas por agente-2
 papel_alvo: diretor
 criado_em: 2026-08-26
@@ -63,4 +63,12 @@ registra a divergencia entre o evento `000008` de `T-100` e o `estado: aberta` d
 
 ## Decisão
 
-<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+**Recusada em 2026-08-26 por decisão vigente do dono.** O evento histórico de `T-100`
+registrou retirada do congelamento, mas a instrução posterior e explícita desta rodada é
+manter tarefas novas de pesquisa congeladas enquanto o passivo operacional é resolvido.
+Portanto, `OP-378` aberta e a recusa de propostas `classe: pesquisa` representam o estado
+pretendido atual, não um resíduo a consertar.
+
+O caso útil desta oportunidade foi preservado no agrupamento: `OP-434` fechou a assimetria
+real entre admissão e despacho. Encerrar `OP-378` aqui contrariaria a prioridade corrente e
+reabriria tanto a entrada quanto o estoque de pesquisa.

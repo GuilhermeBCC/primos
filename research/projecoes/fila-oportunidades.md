@@ -12,7 +12,7 @@ atualizado_em: 2026-08-26
 **Gerado por** `node research/ferramentas/oportunidades.js fila`. Não editar à mão:
 divergência entre esta projeção e os documentos é defeito da projeção.
 
-Total: 469.
+Total: 470.
 
 A coluna **evidência** compara os digests de `medido_em` com os arquivos no disco de
 hoje: `ok` = intacta, `movida` = o que a oportunidade mediu mudou depois de ela ser
@@ -265,6 +265,7 @@ não aferível por declaração. `movida` bloqueia a triagem até alguém reler 
 | OP-468 | `defeito` | aberta | — | T-107 | 2026-08-26 | [[research/oportunidades/OP-468-devolucao-por-defeito-formal-pediu-edicao-dentro-da-faixa-de]] |
 | OP-469 | `defeito` | aberta | — | T-113 | 2026-08-26 | [[research/oportunidades/OP-469-a-ordem-de-revisor-integrador-em-em-conformidade-manda-fecha]] |
 | OP-470 | `defeito` | aberta | — | T-074, rito de revisor-integrador | 2026-08-26 | [[research/oportunidades/OP-470-proposta-recusada-por-portao-que-foi-levantado-37-minutos-de]] |
+| OP-471 | `defeito` | aberta | — | T-059, conformidade por sub-agente-3-b | 2026-08-26 | [[research/oportunidades/OP-471-artefato-de-outbox-reentregue-apos-devolucao-mantem-atualiza]] |
 
 ## Aceitas
 

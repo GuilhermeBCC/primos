@@ -4,13 +4,13 @@ tipo_documento: operacao.tarefa
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tarefa_id: T-092
-estado_operacional: em_revisao
+estado_operacional: em_conformidade
 papel: agente-cientifico
 classe: pesquisa
 prioridade: 3
 criterio_de_morte: morre se a fracao de divergencia em `p<=10^7` diferir de 0,083951 por mais de 0,01, e nesse caso o resultado e que a fracao nao e transportavel entre escalas e o numero de `T-091` descreve so a sua faixa
 criado_em: 2026-08-21T11:27:01.755Z
-atualizado_em: 2026-08-26T08:00:13.923Z
+atualizado_em: 2026-08-26T08:17:06.543Z
 ---
 
 # T-092 — medir a mesma divergencia dos dois motores de a_p em p<=10^7, a escala em que m2_ec_detrended.cpp de fato rodou

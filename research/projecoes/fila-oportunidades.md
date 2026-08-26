@@ -12,7 +12,7 @@ atualizado_em: 2026-08-26
 **Gerado por** `node research/ferramentas/oportunidades.js fila`. Não editar à mão:
 divergência entre esta projeção e os documentos é defeito da projeção.
 
-Total: 446.
+Total: 447.
 
 A coluna **evidência** compara os digests de `medido_em` com os arquivos no disco de
 hoje: `ok` = intacta, `movida` = o que a oportunidade mediu mudou depois de ela ser
@@ -264,6 +264,7 @@ não aferível por declaração. `movida` bloqueia a triagem até alguém reler 
 | OP-445 | `defeito` | aberta | — | T-107 | 2026-08-26 | [[research/oportunidades/OP-445-artefato-de-outbox-de-tarefa-bloqueada-e-incongelavel-replay]] |
 | OP-446 | `defeito` | aberta | — | T-107 | 2026-08-26 | [[research/oportunidades/OP-446-claim-lease-de-300-s-adquirida-so-na-entrada-de-reivindicada]] |
 | OP-447 | `defeito` | aberta | — | RC-T-107 | 2026-08-26 | [[research/oportunidades/OP-447-ancoramento-de-instrumento-que-so-exercita-a-grandeza-antiga]] |
+| OP-448 | `defeito` | aberta | — | T-112 | 2026-08-26 | [[research/oportunidades/OP-448-o-portao-artefatooutboxconcluida-recusa-tambem-em-revisao-na]] |
 
 ## Aceitas
 

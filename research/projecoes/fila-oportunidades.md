@@ -12,7 +12,7 @@ atualizado_em: 2026-08-26
 **Gerado por** `node research/ferramentas/oportunidades.js fila`. Não editar à mão:
 divergência entre esta projeção e os documentos é defeito da projeção.
 
-Total: 447.
+Total: 450.
 
 A coluna **evidência** compara os digests de `medido_em` com os arquivos no disco de
 hoje: `ok` = intacta, `movida` = o que a oportunidade mediu mudou depois de ela ser
@@ -265,6 +265,9 @@ não aferível por declaração. `movida` bloqueia a triagem até alguém reler 
 | OP-446 | `defeito` | aberta | — | T-107 | 2026-08-26 | [[research/oportunidades/OP-446-claim-lease-de-300-s-adquirida-so-na-entrada-de-reivindicada]] |
 | OP-447 | `defeito` | aberta | — | RC-T-107 | 2026-08-26 | [[research/oportunidades/OP-447-ancoramento-de-instrumento-que-so-exercita-a-grandeza-antiga]] |
 | OP-448 | `defeito` | aberta | — | T-112 | 2026-08-26 | [[research/oportunidades/OP-448-o-portao-artefatooutboxconcluida-recusa-tambem-em-revisao-na]] |
+| OP-449 | `defeito` | aberta | — | T-113 | 2026-08-26 | [[research/oportunidades/OP-449-criterio-de-morte-enunciado-sobre-objeto-invariante-por-cons]] |
+| OP-450 | `defeito` | aberta | — | T-113 | 2026-08-26 | [[research/oportunidades/OP-450-c2-da-nota-maxima-a-janela-vazia-cobertura-mediana-0-000-em-]] |
+| OP-451 | `defeito` | aberta | — | T-113 | 2026-08-26 | [[research/oportunidades/OP-451-prova-contexto-de-t-113-declara-a-cobertura-da-grade-secunda]] |
 
 ## Aceitas
 

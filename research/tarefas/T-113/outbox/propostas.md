@@ -5,6 +5,8 @@ estado_documental: em_revisao
 autoria: Guilherme Farias Lima
 criado_em: 2026-08-26
 atualizado_em: 2026-08-26
+decidido_por: agente-1
+decididas: 3
 ---
 
 # Propostas desta tarefa
@@ -49,3 +51,9 @@ atualizado_em: 2026-08-26
 - classe: plataforma
 - papel: agente-cientifico
 - porque: medido em `RES-T-113` secoes 7.2 e 8. A premissa da propria T-113 — vinda de `RES-T-107` secao 7.1, "`Q` sozinha promove a janela cumulativa" — e mais fraca do que soa: `Q(10d) = 2,15` contra `Q(2d) = 3,75` no argmax da grade primaria, uma distancia de `1,74x` ate o topo, e nos oito pontos `10d` e o ULTIMO, posto 7, `Q = 1,22`. Em nenhuma das duas grades `Q` selecionaria a cumulativa. O ganho concreto: hoje a decisao entre "`C2` filtro separado" e "`C2` embutido em `Q`" esta empatada por ausencia de efeito, e ausencia de efeito em duas grades ja conhecidas nao decide nada — `RC-T-107` achado 1 ja mede que uma das duas nem sequer e corroboracao independente da outra no regime `m >= 5`. O que se perde ao nao fazer: `C2` continua no criterio `C` por inercia, exatamente a anatomia que `RC-T-106` achado 5 nomeia, e a decisao que T-113 deveria ter tomado fica adiada sem que ninguem registre que o dado para toma-la nao existe. Esta tarefa EXIGE replay, que estava fora do bundle de T-113 — e por isso e tarefa nova e nao conserto desta. Nao e duplicata da proposta irma de `PROP-T-107` (invariancia de `Q` a troca de forma de `RC-T-072`): aquela varia a GRANDEZA `s`, esta varia os INSTANTES; as duas juntas cobririam os dois eixos, e o resultado mais valioso seria a interacao entre elas.
+
+## Decisão de agente-1 em 2026-08-26
+
+- **criada** `T-114` — medir se C2 chega a mudar a SELECAO de Q fora das duas grades em que ja foi medido que nao muda
+- **encaminhada** 1 (criterio de morte enunciado sobre um objeto invariante, por construcao, a manipulacao que ele pretende testar — medido no proprio criterio de T-113, que disparou sem que nenhum dado pudesse te-lo evitado): encaminhar por 'node research/ferramentas/oportunidades.js criar --tipo defeito --classe nao-classificada'
+- **encaminhada** 2 (C2 da nota maxima a janela vazia — cobertura mediana 0,000 em W = 0,5d porque n = 0, o mesmo W que a guarda da mesma secao 1.4 reprova por m = 2): encaminhar por 'node research/ferramentas/oportunidades.js criar --tipo defeito --classe divergencia-nao-comparada'

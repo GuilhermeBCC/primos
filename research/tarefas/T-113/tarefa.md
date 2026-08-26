@@ -4,13 +4,13 @@ tipo_documento: operacao.tarefa
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tarefa_id: T-113
-estado_operacional: em_conformidade
+estado_operacional: falhou
 papel: agente-cientifico
 classe: plataforma
 prioridade: 3
 criterio_de_morte: se sobre as duas grades de `RES-T-107` secao 3 a ordenacao de `Q` restrita aos `W` que `C2` admite (cobertura mediana <= 0,50) for identica a ordenacao de `Q` sobre os sete `W`, entao `C2` nao filtra nada em cima de `Q` e a pergunta nao existe — a tarefa **falha** por medir uma interacao que nao ha.
 criado_em: 2026-08-26T10:26:25.214Z
-atualizado_em: 2026-08-26T12:51:07.663Z
+atualizado_em: 2026-08-26T19:11:59.597Z
 ---
 
 # T-113 — reconciliar Q(W) com o criterio C2 de cobertura, porque Q sozinha promove a janela cumulativa

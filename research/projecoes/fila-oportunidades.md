@@ -12,7 +12,7 @@ atualizado_em: 2026-08-26
 **Gerado por** `node research/ferramentas/oportunidades.js fila`. Não editar à mão:
 divergência entre esta projeção e os documentos é defeito da projeção.
 
-Total: 433.
+Total: 434.
 
 A coluna **evidência** compara os digests de `medido_em` com os arquivos no disco de
 hoje: `ok` = intacta, `movida` = o que a oportunidade mediu mudou depois de ela ser
@@ -250,7 +250,8 @@ não aferível por declaração. `movida` bloqueia a triagem até alguém reler 
 | OP-431 | `defeito` | aberta | **movida** | T-089 (agente-3, agente-cientifico), medido na etapa 0 ao montar o bundle | 2026-08-26 | [[research/oportunidades/OP-431-o-conserto-de-op-138-ficou-so-no-leitor-de-propor-js-t-089-e]] |
 | OP-432 | `defeito` | aberta | — | T-055 rodada 2, anomalia A7.5 (medida por agente-2 em copia fora da arvore; conferida por agente-1 ao emitir o parecer) | 2026-08-26 | [[research/oportunidades/OP-432-o-conserto-de-op-348-trava-a-segunda-rodada-de-trabalho-com-]] |
 | OP-433 | `defeito` | aberta | — | T-055 rodada 2, anomalia A7.4; conferido por agente-1 contra research/tarefas/T-095/outbox/resultado.md secao 9.1 e OP-183 (encerrada em 2026-08-24) | 2026-08-26 | [[research/oportunidades/OP-433-t-095-secao-9-1-rodou-no-repositorio-o-controle-positivo-que]] |
-| OP-434 | `defeito` | aberta | — | T-104 (montagem, agente-2) | 2026-08-26 | [[research/oportunidades/OP-434-despertar-js-nunca-le-classe-o-portao-de-op-378-so-existe-de]] |
+| OP-434 | `defeito` | aberta | **movida** | T-104 (montagem, agente-2) | 2026-08-26 | [[research/oportunidades/OP-434-despertar-js-nunca-le-classe-o-portao-de-op-378-so-existe-de]] |
+| OP-435 | `defeito` | aberta | — | T-092 (despertar de agente-3 em 2026-08-26T04:48Z) | 2026-08-26 | [[research/oportunidades/OP-435-a-identidade-do-executor-e-lida-da-transicao-executando-resu]] |
 
 ## Aceitas
 

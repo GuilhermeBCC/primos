@@ -37,7 +37,8 @@ atualizado_em: 2026-08-26
 - `em_conformidade`: 7
 - `falhou`: 3
 - `montando_contexto`: 1
-- `reivindicada`: 2
+- `reivindicada`: 1
+- `resultado_entregue`: 1
 
 ## Falhas — e a distinção que importa
 
@@ -79,8 +80,8 @@ atualizado_em: 2026-08-26
 > parada agora mede **o que está preso**. São perguntas diferentes.
 
 - concluídas: **86**, mediana de **32.2h** e **10** transições da criação ao fim
-- gargalo: **`contexto_pendente`** com 2666.6h somadas em 156 passagens
-- viva parada há mais tempo: **T-106** em `bloqueada` há 28.9h
+- gargalo: **`contexto_pendente`** com 2669.3h somadas em 156 passagens
+- viva parada há mais tempo: **T-106** em `bloqueada` há 29.4h
 
 > `média` é cumulativa e vitalícia — soma dividida por todas as passagens, amortecida por
 > construção (OP-225). `recente` é a média das passagens que **fecharam** na janela de
@@ -88,17 +89,17 @@ atualizado_em: 2026-08-26
 
 | estado | espera acumulada | passagens | média | recente (2d) | fechamentos |
 |---|--:|--:|--:|--:|--:|
-| `contexto_pendente` | 2666.6h | 156 | 17.1h | 39.4h | 52 |
+| `contexto_pendente` | 2669.3h | 156 | 17.1h | 39.4h | 52 |
 | `criada` | 1688.3h | 111 | 15.2h | 20.9h | 14 |
-| `em_conformidade` | 1471.6h | 84 | 17.5h | 32.8h | 40 |
-| `bloqueada` | 1268.8h | 79 | 16.1h | 20.5h | 29 |
+| `em_conformidade` | 1475.3h | 84 | 17.6h | 32.8h | 40 |
+| `bloqueada` | 1274.1h | 79 | 16.1h | 20.5h | 29 |
 | `contexto_pronto` | 310.2h | 102 | 3h | 4.7h | 31 |
-| `reivindicada` | 230.8h | 118 | 2h | 4.1h | 46 |
-| `montando_contexto` | 174.2h | 151 | 1.2h | 2.4h | 52 |
-| `resultado_entregue` | 164.2h | 118 | 1.4h | 2h | 42 |
+| `reivindicada` | 231.5h | 118 | 2h | 4.1h | 47 |
+| `montando_contexto` | 174.8h | 151 | 1.2h | 2.4h | 52 |
+| `resultado_entregue` | 164.6h | 119 | 1.4h | 2h | 42 |
 | `em_revisao` | 84.2h | 117 | 0.7h | 0.2h | 42 |
 | `devolvida` | 7.6h | 19 | 0.4h | 0.2h | 17 |
-| `executando` | 4.4h | 111 | 0h | 0h | 41 |
+| `executando` | 4.4h | 112 | 0h | 0h | 42 |
 
 ## Não aplicado
 
@@ -126,7 +127,7 @@ atualizado_em: 2026-08-26
 
 ### baixa — dono: quem cria a tarefa: planejador ou diretor
 
-O estado que mais acumula espera e 'contexto_pendente': 2666.6h somadas em 156 passagens, media cumulativa de 17.1h por passagem. A soma e vitalicia e cobre toda tarefa que ja passou pelo estado, viva ou terminal, e nao so as que estao paradas agora; a media e amortecida por construcao e nao e taxa recente. Este achado e registro, nao veredito: o limiar que decidiria se 'contexto_pendente' e defeito ainda nao existe.
+O estado que mais acumula espera e 'contexto_pendente': 2669.3h somadas em 156 passagens, media cumulativa de 17.1h por passagem. A soma e vitalicia e cobre toda tarefa que ja passou pelo estado, viva ou terminal, e nao so as que estao paradas agora; a media e amortecida por construcao e nao e taxa recente. Este achado e registro, nao veredito: o limiar que decidiria se 'contexto_pendente' e defeito ainda nao existe.
 
 ### media — dono: quem cria a tarefa: planejador ou diretor
 

@@ -1,0 +1,23 @@
+-- Fase 0: verificacao contra tabela conhecida --
+   pi(10^4)   obtido 1229      tabelado 1229      OK
+   pi(10^5)   obtido 9592      tabelado 9592      OK
+   pi(10^6)   obtido 78498     tabelado 78498     OK
+   pi(10^7)   obtido 664579    tabelado 664579    OK
+   crivo conferido. 664579 primos em [2,10000000]
+
+-- fracao de divergencia por corte, sobre 56109 linhas de C:/Users/guilh/AppData/Local/Temp/claude/C--Users-guilh/9e00e0eb-2db2-4d5c-8141-147e77c4df25/scratchpad/run7/divergencias.csv --
+   (a fracao e DIVERGEM / primos processados, a MESMA grandeza do criterio de morte)
+
+   corte         pi(corte)  DIVERGEM    fracao    dif p/ 0,083951
+   100000             9592       809  0.084341   +       0.000390
+   200000            17984      1499  0.083352         -0.000599
+   500000            41538      3456  0.083201         -0.000750
+   1000000           78498      6590  0.083951   +       0.000000
+   2000000          148933     12568  0.084387   +       0.000436
+   3000000          216816     18338  0.084579   +       0.000627
+   5000000          348513     29460  0.084531   +       0.000579
+   7000000          476648     40251  0.084446   +       0.000495
+   10000000         664579     56109  0.084428   +       0.000477
+
+   base de T-091 (p <= 10^6): 6590/78498 = 0.083951
+   tolerancia do criterio de morte: 0.010000

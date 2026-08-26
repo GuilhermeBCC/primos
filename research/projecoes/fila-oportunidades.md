@@ -12,7 +12,7 @@ atualizado_em: 2026-08-26
 **Gerado por** `node research/ferramentas/oportunidades.js fila`. Não editar à mão:
 divergência entre esta projeção e os documentos é defeito da projeção.
 
-Total: 471.
+Total: 473.
 
 A coluna **evidência** compara os digests de `medido_em` com os arquivos no disco de
 hoje: `ok` = intacta, `movida` = o que a oportunidade mediu mudou depois de ela ser
@@ -267,6 +267,8 @@ não aferível por declaração. `movida` bloqueia a triagem até alguém reler 
 | OP-470 | `defeito` | aberta | — | T-074, rito de revisor-integrador | 2026-08-26 | [[research/oportunidades/OP-470-proposta-recusada-por-portao-que-foi-levantado-37-minutos-de]] |
 | OP-471 | `defeito` | aberta | — | T-059, conformidade por sub-agente-3-b | 2026-08-26 | [[research/oportunidades/OP-471-artefato-de-outbox-reentregue-apos-devolucao-mantem-atualiza]] |
 | OP-472 | `defeito` | aberta | — | T-055 rodada de conformidade, medido por sub-agente-2-a no ledger | 2026-08-26 | [[research/oportunidades/OP-472-o-nome-de-subator-sub-agente-2-a-foi-reaproveitado-em-quatro]] |
+| OP-473 | `defeito` | aberta | — | T-053 (RC-T-053-r2) | 2026-08-26 | [[research/oportunidades/OP-473-o-criterio-pre-registrado-nao-e-identidade-formal-em-z-p-e-s]] |
+| OP-474 | `defeito` | aberta | — | T-053 evento 000016 (proposta 8, medida por sub-agente-1-f; conferida por mim em RC-T-053-r2) | 2026-08-26 | [[research/oportunidades/OP-474-devolucao-formal-que-dita-o-texto-do-conserto-em-vez-de-nome]] |
 
 ## Aceitas
 

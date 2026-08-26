@@ -12,7 +12,7 @@ atualizado_em: 2026-08-26
 **Gerado por** `node research/ferramentas/oportunidades.js fila`. Não editar à mão:
 divergência entre esta projeção e os documentos é defeito da projeção.
 
-Total: 420.
+Total: 421.
 
 A coluna **evidência** compara os digests de `medido_em` com os arquivos no disco de
 hoje: `ok` = intacta, `movida` = o que a oportunidade mediu mudou depois de ela ser
@@ -252,6 +252,7 @@ não aferível por declaração. `movida` bloqueia a triagem até alguém reler 
 | OP-417 | `defeito` | aberta | — | investigacao do criterio de morte 2 da OP-414, 2026-08-25 | 2026-08-25 | [[research/oportunidades/OP-417-a-fase-legado-projetado-transfere-autoridade-para-research-e]] |
 | OP-419 | `defeito` | aberta | — | T-074 (persistencia de T_O, ordem do dono) | 2026-08-25 | [[research/oportunidades/OP-419-as-7-orbitas-residuais-de-t-074-sao-uma-so-coluna-vezes-7-es]] |
 | OP-420 | `defeito` | aberta | — | T-076 (montagem etapa 0, agente-cientifico, agente-2) | 2026-08-25 | [[research/oportunidades/OP-420-a-divergencia-de-tarefa-sha256-que-op-157-mede-como-silencio]] |
+| OP-422 | `defeito` | aberta | — | T-082 (montagem, agente-1) | 2026-08-26 | [[research/oportunidades/OP-422-o-portao-que-encerrou-op-418-le-so-o-ultimo-bloqueio-e-nao-c]] |
 
 ## Aceitas
 

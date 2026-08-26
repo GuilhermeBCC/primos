@@ -12,12 +12,14 @@ const crypto = require("node:crypto");
 const fs = require("node:fs");
 const path = require("node:path");
 const { parseMarkdownFile } = require("./metadata.js");
-const { acquireLease, isExpired, readLease, releaseLease } = require("./lease.js");
+const { acquireLease, isExpired, readLease, releaseLease, renewLease } = require("./lease.js");
 const { papelAposentado } = require("./papeis.js");
 // Carregado sob demanda: `propor.js` requer `tarefas.js`, e o ciclo quebraria no topo.
 const propostasPendentes = (dir) => require("./propor.js").propostasPendentes(dir);
 
 const TASK_ID = /^T-\d{3,}$/;
+const CLAIM_TTL_MS = 5 * 60 * 1000;
+const EXECUCAO_CLAIM_TTL_MS = 4 * 60 * 60 * 1000;
 // `em_conformidade` separa os dois eixos de julgamento, que sao independentes: o critico
 // julga MERITO (a evidencia sustenta a conclusao?) e o integrador julga RITO (a entrega
 // cumpriu o processo?). Entrega impecavel no rito pode nao sustentar a propria conclusao, e
@@ -814,13 +816,13 @@ async function transitionTask(root, id, status, options = {}) {
       if (options.dryRun) {
         const ativa = leaseAtiva(directory);
         if (ativa) throw taskError("LEASE_BUSY", `Lease viva de ${ativa.owner || "ator desconhecido"} ate ${ativa.expira_em}.`);
-      } else claimed = await acquireLease(path.join(directory, "lease"), { owner: options.owner || options.ator, waitMs: 0, ttlMs: options.claimTtlMs ?? 300_000 });
+      } else claimed = await acquireLease(path.join(directory, "lease"), { owner: options.owner || options.ator, waitMs: 0, ttlMs: options.claimTtlMs ?? CLAIM_TTL_MS });
     }
     // `resultado_entregue` voltou a ter UMA porta de entrada, `executando ->`, desde que a
     // devolucao passou a apontar para `devolvida` (T-070). A excecao de OP-077 — que dispensava
     // a claim lease quando quem entrava era o integrador devolvendo — deixou de ter o que
     // excetuar: quem entra aqui e sempre o executor, e ele segura a lease.
-    const claimLease = status === "executando" || status === "resultado_entregue"
+    let claimLease = status === "executando" || status === "resultado_entregue"
       ? requireClaimLease(directory, options.claimToken)
       : null;
     if (status === "resultado_entregue") validateDeliveryReady(directory, id);
@@ -930,6 +932,12 @@ async function transitionTask(root, id, status, options = {}) {
       }
     }
     if (options.dryRun) return { ok: true, modo: "SEM ESCREVER", id, estado_anterior: previous, estado_destino: status, ator: atorEfetivo || null };
+    // OP-426/OP-446: cinco minutos protegem a reivindicacao que ainda nao comecou, mas nao
+    // sao o orcamento da execucao. A entrada efetiva renova o MESMO token por quatro horas;
+    // tarefa mais longa ainda pode usar `lease.js renew`, sem readquirir identidade.
+    if (status === "executando") {
+      claimLease = renewLease(path.join(directory, "lease"), options.claimToken, EXECUCAO_CLAIM_TTL_MS);
+    }
     const event = { version: 1, taskId: id, seq: current.events.length + 1, eventId: options.eventId || crypto.randomUUID(), at: options.at || new Date().toISOString(), type: "tarefa.transicao", payload: { estado_anterior: previous, estado_destino: status, motivo: options.reason || "Transicao operacional.", ...(atorEfetivo ? { ator: atorEfetivo } : {}), ...(options.oportunidade ? { oportunidade: options.oportunidade } : {}), ...(bloqueioSuperado ? { superou_bloqueio: bloqueioSuperado } : {}), ...(options.porCriterioDeMorte ? { por_criterio_de_morte: "sim" } : {}), ...(status === "devolvida" ? { outbox_sha256: digestOutbox(directory) } : {}) }, prevHash: current.events.at(-1).hash };
     event.hash = eventHash(event); appendEvent(directory, event);
     const meta = current.projection.metadata;
@@ -969,5 +977,5 @@ async function main(argv = process.argv.slice(2)) {
   process.stdout.write(`${JSON.stringify(result, null, 2)}\n`);
 }
 
-module.exports = { CLASSES, ESTADOS_VIVOS, PRIORIDADE_MAX, PRIORIDADE_MIN, PRIORIDADE_PADRAO, atorDe, atoresDe, createTask, leaseAtiva, listTasks, eventHash, oportunidadeDoUltimoBloqueio, parseFlags, readEvents, readTask, recoverTask, reduceEvents, resolveWithin, taskContractDigest, transitionTask, verifyEvents };
+module.exports = { CLAIM_TTL_MS, CLASSES, ESTADOS_VIVOS, EXECUCAO_CLAIM_TTL_MS, PRIORIDADE_MAX, PRIORIDADE_MIN, PRIORIDADE_PADRAO, atorDe, atoresDe, createTask, leaseAtiva, listTasks, eventHash, oportunidadeDoUltimoBloqueio, parseFlags, readEvents, readTask, recoverTask, reduceEvents, resolveWithin, taskContractDigest, transitionTask, verifyEvents };
 if (require.main === module) main().catch((error) => { process.stderr.write(`[${error.code || "ERROR"}] ${error.message}\n`); process.exitCode = 1; });

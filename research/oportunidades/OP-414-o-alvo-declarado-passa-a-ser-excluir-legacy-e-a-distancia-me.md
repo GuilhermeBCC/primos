@@ -496,17 +496,32 @@ do upstream continuar no ar.
 | `npm run legado:registry` | executa, saída normal | mensagem explicativa, exit 2 |
 | `auditar-escala.js` | exit 0, veredito inalterado | **exit 2**, recusa dar veredito |
 
-### O que continua aberto, e é do dono
+### `AGENTS.md` — atualizado com autorização explícita do dono
 
-`AGENTS.md` está na lista exclusiva de `escalada-ao-dono.md` §1 e não foi tocado. Duas
-passagens ficam desatualizadas no dia da exclusão:
+`AGENTS.md` está na lista exclusiva de `escalada-ao-dono.md` §1. A mudança foi feita em
+2026-08-26 **com autorização explícita do dono**, pedida e concedida em conversa; sem ela, o
+arquivo teria ficado intocado.
 
-- **linha 227** — *"`npm run legado:*` | ferramentas do repositório antigo, em descontinuação"*
-  segue correta hoje; depois da exclusão, passa a descrever comandos que só explicam a própria
-  ausência;
-- **linhas 244-250** — declaram `legacy/` autoritativo para as entidades em `legado`,
-  `preparada` e `validada`, que são as 630, e orientam *"para caminho novo, use `legacy/`"*.
-  Depois da exclusão a raiz autoritativa dessas 630 passa a ser `fontes-legadas/`.
+Três passagens mudaram, e nenhuma inventa norma nova — todas passam a descrever o que já é
+verdade no disco:
+
+- **a linha dos comandos `legado:*`** deixou de dizer apenas "em descontinuação" e passa a
+  dizer que as ferramentas vivem **dentro** de `legacy/` e saem junto, mais o comportamento
+  novo: executam normal enquanto a pasta existe, explicam a própria ausência e saem com `2`
+  depois;
+- **a passagem sobre autoridade** deixou de dizer que `legacy/` é autoritativo e passa a dizer
+  que o **conteúdo legado** é, registrando onde ele está: as 547 origens declaradas em
+  `fontes-legadas/`, byte a byte, conferidas pelo mesmo portão. Também registra o número que
+  faltava — as 630 entidades estão em `legado`, `preparada` ou `validada`, e **nenhuma chegou a
+  `migrada`**;
+- **a orientação de caminho** passou a explicar a ordem de `lib/legado.js` (`legacy/`,
+  `obsidian/`, `fontes-legadas/`) e por que ela é deliberada, e a distinguir origem declarada
+  de acervo geral.
+
+E carrega a ressalva medida, em vez de escondê-la: **um wikilink para `fontes-legadas/`
+reprova no portão hoje**, porque `validar.js` e `montar-contexto.js` só conhecem três prefixos.
+Até isso ser consertado, a norma manda citar a pasta em código ou prosa, nunca em wikilink.
+Sem esse aviso, a própria norma mandaria o agente fazer o que o portão barra.
 
 ### Não bloqueantes que a revisão levantou e seguem abertos
 

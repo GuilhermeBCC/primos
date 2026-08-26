@@ -1,0 +1,212 @@
+== BLOCO 0 - GROUND TRUTH (secao 3 do papel): nada abaixo vale se algo aqui falhar ==
+[OK   ] a tabela do bundle traz 7 orbitas  -> 102,103,224,479,491,517,547
+[OK   ] a tabela do bundle traz 20 primos  -> 13,17,29,37,41,53,61,73,89,97,101,109,113,137,149,157,173,181,193,197
+[OK   ] os 20 primos da tabela sao os 16 de ajuste mais os 4 cegos, nesta ordem  -> 13,17,29,37,41,53,61,73,89,97,101,109,113,137,149,157,173,181,193,197
+[OK   ] u^2 recomputado == lista congelada de T-075 nos 20 primos  -> 20/20
+[OK   ] p = u^2 + v^2 com v par e u = 1 mod 4 nos 20 primos  -> 20/20
+[OK   ] u_C = 2u^2 - p reproduz a amostra congelada de C-074  -> 3/3
+[OK   ] formas fechadas das 29 irmas reproduzem os 12 valores cegos congelados de T-075  -> 12/12
+[OK   ] todas as celulas de T_O sao inteiro seguro  -> 140/140
+
+== BLOCO 1 - OP-419 recomputada (achado ABERTO no bundle; nao assumido, medido) ==
+[OK   ] T_O = tamanho_da_orbita * f(p) exato, em 20 de 20 primos (140 celulas)  -> 20/20
+f(p) nos 20 primos: 13:-208 17:-648 29:-4848 37:5056 41:6984 53:11424 61:-31024 73:-10744 89:-60312 97:43608 101:-150720 109:206960 113:101304 137:-215160 149:-44064 157:-478192 173:474096 181:424864 193:-542568 197:-209280
+CONSEQUENCIA MEDIDA: as 7 orbitas nao sao 7 casos de teste independentes. Um veredito
+sobre f(p) e o veredito sobre as 7. As 7 continuam sendo avaliadas uma a uma abaixo.
+
+== BLOCO 2 - bases e graus de liberdade (criterio de aceitacao 2 das instrucoes) ==
+base	termos	tem u impar	graus de liberdade vs 16 pontos
+W4-par (base de T-053/T-075, sem u impar)	6	nao	10 (o ajuste TESTA)
+W4-impar-so	3	sim	13 (o ajuste TESTA)
+W4-todos (2i+j<=4)	9	sim	7 (o ajuste TESTA)
+W5-todos (2i+j<=5)	12	sim	4 (o ajuste TESTA)
+W6-par (2i+j<=6, j par)	10	nao	6 (o ajuste TESTA)
+W6-todos (2i+j<=6) = 'grau total 6 em (p,u)'	16	sim	0 (exatamente determinado: ajuste nao testa)
+W8-par (2i+j<=8, j par)	15	nao	1 (o ajuste TESTA)
+TD6-todos (i+j<=6, leitura alternativa)	28	sim	12 a menos (subdeterminado: ajuste nao testa)
+Termos de W6-todos: 1, u, u^2, p, u^3, p*u, u^4, p*u^2, p^2, u^5, p*u^3, p^2*u, u^6, p*u^4, p^2*u^2, p^3
+
+== BLOCO 2B - CONTROLE POSITIVO: colunas de forma fechada conhecida, mesmo pipeline ==
+controle	base	termos	ajusta 16/16	cegos certos
+familia A de T-075 (|O|=24), j par, grau 4	W4-par (base de T-053/T-075, sem u impar)	6	sim	4/4
+familia A de T-075 (|O|=24), j par, grau 4	W4-impar-so	3	NAO	-
+familia A de T-075 (|O|=24), j par, grau 4	W4-todos (2i+j<=4)	9	sim	4/4
+familia A de T-075 (|O|=24), j par, grau 4	W5-todos (2i+j<=5)	12	sim	4/4
+familia A de T-075 (|O|=24), j par, grau 4	W6-par (2i+j<=6, j par)	10	sim	4/4
+familia A de T-075 (|O|=24), j par, grau 4	W6-todos (2i+j<=6) = 'grau total 6 em (p,u)'	16	sim	4/4
+familia A de T-075 (|O|=24), j par, grau 4	W8-par (2i+j<=8, j par)	15	sim	4/4
+familia A de T-075 (|O|=24), j par, grau 4	TD6-todos (i+j<=6, leitura alternativa)	28	sim	4/4
+[OK   ] CONTROLE POSITIVO: familia A de T-075 (|O|=24), j par, grau 4 ajusta e prediz 4/4 na base W4-par (base de T-053/T-075, sem u impar)  -> consistente, 4/4
+familia B de T-075 (|O|=6), j par, grau 6	W4-par (base de T-053/T-075, sem u impar)	6	NAO	-
+familia B de T-075 (|O|=6), j par, grau 6	W4-impar-so	3	NAO	-
+familia B de T-075 (|O|=6), j par, grau 6	W4-todos (2i+j<=4)	9	NAO	-
+familia B de T-075 (|O|=6), j par, grau 6	W5-todos (2i+j<=5)	12	NAO	-
+familia B de T-075 (|O|=6), j par, grau 6	W6-par (2i+j<=6, j par)	10	sim	4/4
+familia B de T-075 (|O|=6), j par, grau 6	W6-todos (2i+j<=6) = 'grau total 6 em (p,u)'	16	sim	4/4
+familia B de T-075 (|O|=6), j par, grau 6	W8-par (2i+j<=8, j par)	15	sim	4/4
+familia B de T-075 (|O|=6), j par, grau 6	TD6-todos (i+j<=6, leitura alternativa)	28	sim	4/4
+[OK   ] CONTROLE POSITIVO: familia B de T-075 (|O|=6), j par, grau 6 ajusta e prediz 4/4 na base W6-par (2i+j<=6, j par)  -> consistente, 4/4
+sonda IMPAR (p-5)*u, grau 3	W4-par (base de T-053/T-075, sem u impar)	6	NAO	-
+sonda IMPAR (p-5)*u, grau 3	W4-impar-so	3	sim	4/4
+sonda IMPAR (p-5)*u, grau 3	W4-todos (2i+j<=4)	9	sim	4/4
+sonda IMPAR (p-5)*u, grau 3	W5-todos (2i+j<=5)	12	sim	4/4
+sonda IMPAR (p-5)*u, grau 3	W6-par (2i+j<=6, j par)	10	NAO	-
+sonda IMPAR (p-5)*u, grau 3	W6-todos (2i+j<=6) = 'grau total 6 em (p,u)'	16	sim	4/4
+sonda IMPAR (p-5)*u, grau 3	W8-par (2i+j<=8, j par)	15	NAO	-
+sonda IMPAR (p-5)*u, grau 3	TD6-todos (i+j<=6, leitura alternativa)	28	sim	4/4
+[OK   ] CONTROLE POSITIVO: sonda IMPAR (p-5)*u, grau 3 ajusta e prediz 4/4 na base W4-todos (2i+j<=4)  -> consistente, 4/4
+
+== BLOCO 3 - ajuste em 16 primos, predicao nos 4 cegos, por orbita e por base ==
+orbita	base	termos	ajusta 16/16	cegos certos
+102	W4-par (base de T-053/T-075, sem u impar)	6	NAO	-	posto=6
+103	W4-par (base de T-053/T-075, sem u impar)	6	NAO	-	posto=6
+224	W4-par (base de T-053/T-075, sem u impar)	6	NAO	-	posto=6
+479	W4-par (base de T-053/T-075, sem u impar)	6	NAO	-	posto=6
+491	W4-par (base de T-053/T-075, sem u impar)	6	NAO	-	posto=6
+517	W4-par (base de T-053/T-075, sem u impar)	6	NAO	-	posto=6
+547	W4-par (base de T-053/T-075, sem u impar)	6	NAO	-	posto=6
+102	W4-impar-so	3	NAO	-	posto=3
+103	W4-impar-so	3	NAO	-	posto=3
+224	W4-impar-so	3	NAO	-	posto=3
+479	W4-impar-so	3	NAO	-	posto=3
+491	W4-impar-so	3	NAO	-	posto=3
+517	W4-impar-so	3	NAO	-	posto=3
+547	W4-impar-so	3	NAO	-	posto=3
+102	W4-todos (2i+j<=4)	9	NAO	-	posto=9
+103	W4-todos (2i+j<=4)	9	NAO	-	posto=9
+224	W4-todos (2i+j<=4)	9	NAO	-	posto=9
+479	W4-todos (2i+j<=4)	9	NAO	-	posto=9
+491	W4-todos (2i+j<=4)	9	NAO	-	posto=9
+517	W4-todos (2i+j<=4)	9	NAO	-	posto=9
+547	W4-todos (2i+j<=4)	9	NAO	-	posto=9
+102	W5-todos (2i+j<=5)	12	NAO	-	posto=12
+103	W5-todos (2i+j<=5)	12	NAO	-	posto=12
+224	W5-todos (2i+j<=5)	12	NAO	-	posto=12
+479	W5-todos (2i+j<=5)	12	NAO	-	posto=12
+491	W5-todos (2i+j<=5)	12	NAO	-	posto=12
+517	W5-todos (2i+j<=5)	12	NAO	-	posto=12
+547	W5-todos (2i+j<=5)	12	NAO	-	posto=12
+102	W6-par (2i+j<=6, j par)	10	NAO	-	posto=10
+103	W6-par (2i+j<=6, j par)	10	NAO	-	posto=10
+224	W6-par (2i+j<=6, j par)	10	NAO	-	posto=10
+479	W6-par (2i+j<=6, j par)	10	NAO	-	posto=10
+491	W6-par (2i+j<=6, j par)	10	NAO	-	posto=10
+517	W6-par (2i+j<=6, j par)	10	NAO	-	posto=10
+547	W6-par (2i+j<=6, j par)	10	NAO	-	posto=10
+102	W6-todos (2i+j<=6) = 'grau total 6 em (p,u)'	16	NAO	-	posto=15
+103	W6-todos (2i+j<=6) = 'grau total 6 em (p,u)'	16	NAO	-	posto=15
+224	W6-todos (2i+j<=6) = 'grau total 6 em (p,u)'	16	NAO	-	posto=15
+479	W6-todos (2i+j<=6) = 'grau total 6 em (p,u)'	16	NAO	-	posto=15
+491	W6-todos (2i+j<=6) = 'grau total 6 em (p,u)'	16	NAO	-	posto=15
+517	W6-todos (2i+j<=6) = 'grau total 6 em (p,u)'	16	NAO	-	posto=15
+547	W6-todos (2i+j<=6) = 'grau total 6 em (p,u)'	16	NAO	-	posto=15
+102	W8-par (2i+j<=8, j par)	15	NAO	-	posto=15
+103	W8-par (2i+j<=8, j par)	15	NAO	-	posto=15
+224	W8-par (2i+j<=8, j par)	15	NAO	-	posto=15
+479	W8-par (2i+j<=8, j par)	15	NAO	-	posto=15
+491	W8-par (2i+j<=8, j par)	15	NAO	-	posto=15
+517	W8-par (2i+j<=8, j par)	15	NAO	-	posto=15
+547	W8-par (2i+j<=8, j par)	15	NAO	-	posto=15
+102	TD6-todos (i+j<=6, leitura alternativa)	28	sim	0/4	posto=16
+103	TD6-todos (i+j<=6, leitura alternativa)	28	sim	0/4	posto=16
+224	TD6-todos (i+j<=6, leitura alternativa)	28	sim	0/4	posto=16
+479	TD6-todos (i+j<=6, leitura alternativa)	28	sim	0/4	posto=16
+491	TD6-todos (i+j<=6, leitura alternativa)	28	sim	0/4	posto=16
+517	TD6-todos (i+j<=6, leitura alternativa)	28	sim	0/4	posto=16
+547	TD6-todos (i+j<=6, leitura alternativa)	28	sim	0/4	posto=16
+
+== BLOCO 4 - MODELO NULO (secao 4 do papel; 20 seeds, mesma base, mesmos 16 pontos) ==
+base	nulo	media acertos cegos	desvio	min	max	consistentes 16/16
+W4-impar-so	permuta	0.000	0.000	0	0	0/20
+W4-impar-so	sorteio	0.000	0.000	0	0	0/20
+W4-todos (2i+j<=4)	permuta	0.000	0.000	0	0	0/20
+W4-todos (2i+j<=4)	sorteio	0.000	0.000	0	0	0/20
+W5-todos (2i+j<=5)	permuta	0.000	0.000	0	0	0/20
+W5-todos (2i+j<=5)	sorteio	0.000	0.000	0	0	0/20
+W6-todos (2i+j<=6) = 'grau total 6 em (p,u)'	permuta	0.000	0.000	0	0	0/20
+W6-todos (2i+j<=6) = 'grau total 6 em (p,u)'	sorteio	0.000	0.000	0	0	0/20
+TD6-todos (i+j<=6, leitura alternativa)	permuta	0.000	0.000	0	0	20/20
+TD6-todos (i+j<=6, leitura alternativa)	sorteio	0.000	0.000	0	0	20/20
+
+== BLOCO 5 - guarda de R-13: a forma ajustada depende de u de verdade? ==
+
+== BLOCO 6 - detalhe primo a primo nos 4 cegos, para as bases com u impar ==
+orbita	base	p	medido	previsto	confere
+102	TD6-todos (i+j<=6, leitura alternativa)	173	11378304	-104496010368/35	false
+102	TD6-todos (i+j<=6, leitura alternativa)	181	10196736	-10753879296/5	false
+102	TD6-todos (i+j<=6, leitura alternativa)	193	-13021632	-356471232	false
+102	TD6-todos (i+j<=6, leitura alternativa)	197	-5022720	-7802551296/7	false
+103	TD6-todos (i+j<=6, leitura alternativa)	173	5689152	-52248005184/35	false
+103	TD6-todos (i+j<=6, leitura alternativa)	181	5098368	-5376939648/5	false
+103	TD6-todos (i+j<=6, leitura alternativa)	193	-6510816	-178235616	false
+103	TD6-todos (i+j<=6, leitura alternativa)	197	-2511360	-3901275648/7	false
+224	TD6-todos (i+j<=6, leitura alternativa)	173	11378304	-104496010368/35	false
+224	TD6-todos (i+j<=6, leitura alternativa)	181	10196736	-10753879296/5	false
+224	TD6-todos (i+j<=6, leitura alternativa)	193	-13021632	-356471232	false
+224	TD6-todos (i+j<=6, leitura alternativa)	197	-5022720	-7802551296/7	false
+479	TD6-todos (i+j<=6, leitura alternativa)	173	2844576	-26124002592/35	false
+479	TD6-todos (i+j<=6, leitura alternativa)	181	2549184	-2688469824/5	false
+479	TD6-todos (i+j<=6, leitura alternativa)	193	-3255408	-89117808	false
+479	TD6-todos (i+j<=6, leitura alternativa)	197	-1255680	-1950637824/7	false
+491	TD6-todos (i+j<=6, leitura alternativa)	173	1422288	-13062001296/35	false
+491	TD6-todos (i+j<=6, leitura alternativa)	181	1274592	-1344234912/5	false
+491	TD6-todos (i+j<=6, leitura alternativa)	193	-1627704	-44558904	false
+491	TD6-todos (i+j<=6, leitura alternativa)	197	-627840	-975318912/7	false
+517	TD6-todos (i+j<=6, leitura alternativa)	173	11378304	-104496010368/35	false
+517	TD6-todos (i+j<=6, leitura alternativa)	181	10196736	-10753879296/5	false
+517	TD6-todos (i+j<=6, leitura alternativa)	193	-13021632	-356471232	false
+517	TD6-todos (i+j<=6, leitura alternativa)	197	-5022720	-7802551296/7	false
+547	TD6-todos (i+j<=6, leitura alternativa)	173	5689152	-52248005184/35	false
+547	TD6-todos (i+j<=6, leitura alternativa)	181	5098368	-5376939648/5	false
+547	TD6-todos (i+j<=6, leitura alternativa)	193	-6510816	-178235616	false
+547	TD6-todos (i+j<=6, leitura alternativa)	197	-2511360	-3901275648/7	false
+
+== BLOCO 7 - leitura mecanica do criterio de morte ==
+primeira metade (toda uma das 7 cabe numa base com potencia impar de u, ajustada em 16 e
+predizendo os 4 cegos): bases que satisfazem = NENHUMA
+segunda metade (com a base ate grau total 6 em (p,u), nenhuma das 7 predita corretamente
+em nenhum primo cego): acertos totais em W6-todos = 0/28 -> a metade DISPARA
+mesma metade na leitura alternativa TD6 (i+j<=6): acertos totais = 0/28 -> DISPARA
+
+== BLOCO 8 - anomalias medidas, reportadas antes de interpretadas ==
+base	termos	posto em 16 pontos	condicoes que a consistencia testa
+W4-par (base de T-053/T-075, sem u impar)	6	6	10
+W4-impar-so	3	3	13
+W4-todos (2i+j<=4)	9	9	7
+W5-todos (2i+j<=5)	12	12	4
+W6-par (2i+j<=6, j par)	10	10	6
+W6-todos (2i+j<=6) = 'grau total 6 em (p,u)'	16	15	1
+W8-par (2i+j<=8, j par)	15	15	1
+TD6-todos (i+j<=6, leitura alternativa)	28	16	0
+
+divisibilidade exata de f(p) nos 20 primos (contagem de primos em que divide):
+  f(p) divisivel por p: 1/20
+  f(p) divisivel por p-2: 1/20
+  f(p) divisivel por p-3: 0/20
+  f(p) divisivel por p-4: 0/20
+  f(p) divisivel por p-5: 20/20
+  f(p) divisivel por p-6: 0/20
+  f(p) divisivel por u: 8/20
+  f(p) divisivel por u^2: 5/20
+  f(p) divisivel por 8: 20/20
+  f(p) divisivel por 16: 12/20
+  f(p) divisivel por 24: 13/20
+  f(p) divisivel por 48: 6/20
+
+sign(f(p)) == sign(u normalizado por u = 1 mod 4): 11/20
+u normalizado nos 20 primos: 13:-3 17:1 29:5 37:1 41:5 53:-7 61:5 73:-3 89:5 97:9 101:1 109:-3 113:-7 137:-11 149:-7 157:-11 173:13 181:9 193:-7 197:1
+
+== BLOCO 9 - o mesmo teste sobre g(p) = f(p)/(p-5), que a divisibilidade 20/20 autoriza ==
+[OK   ] g(p) = f(p)/(p-5) e inteiro nos 20 primos  -> 20/20
+g(p): 13:-26 17:-54 29:-202 37:158 41:194 53:238 61:-554 73:-158 89:-718 97:474 101:-1570 109:1990 113:938 137:-1630 149:-306 157:-3146 173:2822 181:2414 193:-2886 197:-1090
+base para g	termos	grau equivalente para f	ajusta 16/16	cegos certos	posto
+W4-par (base de T-053/T-075, sem u impar)	6	2i+j<=6	NAO	-	6
+W4-impar-so	3	2i+j<=6	NAO	-	3
+W4-todos (2i+j<=4)	9	2i+j<=6	NAO	-	9
+W5-todos (2i+j<=5)	12	2i+j<=7	NAO	-	12
+W6-par (2i+j<=6, j par)	10	2i+j<=8	NAO	-	10
+W6-todos (2i+j<=6) = 'grau total 6 em (p,u)'	16	2i+j<=8	NAO	-	15
+W8-par (2i+j<=8, j par)	15	2i+j<=10	NAO	-	15
+TD6-todos (i+j<=6, leitura alternativa)	28	i+j<=6 mais (p-5)	sim	0/4	16
+
+falhas de verificacao: 0

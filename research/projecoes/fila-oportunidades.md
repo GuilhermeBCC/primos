@@ -12,7 +12,7 @@ atualizado_em: 2026-08-26
 **Gerado por** `node research/ferramentas/oportunidades.js fila`. Não editar à mão:
 divergência entre esta projeção e os documentos é defeito da projeção.
 
-Total: 429.
+Total: 430.
 
 A coluna **evidência** compara os digests de `medido_em` com os arquivos no disco de
 hoje: `ok` = intacta, `movida` = o que a oportunidade mediu mudou depois de ela ser
@@ -247,6 +247,7 @@ não aferível por declaração. `movida` bloqueia a triagem até alguém reler 
 | OP-428 | `defeito` | aberta | — | T-040 (agente-2, revisor-critico), achado 1 do parecer do reescopo | 2026-08-26 | [[research/oportunidades/OP-428-entrega-cita-oportunidade-pelo-estado-e-nada-revalida-o-esta]] |
 | OP-429 | `defeito` | aberta | — | T-040 (agente-2, revisor-critico), medido ao decidir as propostas do executor | 2026-08-26 | [[research/oportunidades/OP-429-o-conserto-de-op-291-esta-so-no-gerador-propostas-md-criado-]] |
 | OP-430 | `defeito` | aberta | — | T-040 (agente-2, revisor-critico), achado do executor agente-1 confirmado por medicao independente | 2026-08-26 | [[research/oportunidades/OP-430-a-recusa-de-op-094-exerceu-o-criterio-de-morte-so-sobre-o-mo]] |
+| OP-431 | `defeito` | aberta | **movida** | T-089 (agente-3, agente-cientifico), medido na etapa 0 ao montar o bundle | 2026-08-26 | [[research/oportunidades/OP-431-o-conserto-de-op-138-ficou-so-no-leitor-de-propor-js-t-089-e]] |
 
 ## Aceitas
 

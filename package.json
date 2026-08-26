@@ -18,6 +18,7 @@
     "research:context": "node research/ferramentas/montar-contexto.js",
     "research:historico": "node research/ferramentas/historico.js",
     "research:oportunidade": "node research/ferramentas/oportunidades.js",
+    "research:zeladoria": "node research/ferramentas/zeladoria.js",
     "research:project": "node research/ferramentas/projetar.js",
     "research:migrate": "node research/ferramentas/migrar.js",
     "legado:registry": "node lib/legado-cmd.js legacy/scripts/validate_registry.js",

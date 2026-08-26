@@ -68,6 +68,36 @@ elegivel destrava as dez hoje**, sem alterar uma linha de codigo de separacao. N
 barrado pode chegar a 4, e ai o quadro de 4 reproduz o esgotamento. A folga que 4 compra e de
 **um** assento, e e o passivo de hoje que ela paga.
 
+### Verificado por execucao no mesmo dia, e nao so por argumento
+
+O dono corrigiu a formulacao desta oportunidade em 2026-08-26: **um agente barrado nao deve
+parar, deve gerar um subator.** O quarto ator nao precisa ser uma agenda configurada — pode
+ser criado sob demanda pelo proprio agente que bateu na separacao. Testado:
+
+1. `npm run research:despertar -- --ator sub-agente-1-a` (sem `--reservar`, leitura pura)
+   serviu **imediatamente** ordem de `revisor-integrador` sobre `T-085`, uma das 10. Nenhuma
+   porta reclamou: o codigo nao restringe o formato do `--ator`, so confere pertinencia aos
+   conjuntos de separacao (`exigirSeparacao`, `tarefas.js:562`);
+2. um subagente com esse ator rodou a rodada completa pelo contrato de `DESPERTAR.md`, sem
+   receber veredito pronto, e fechou `T-085` `em_conformidade -> concluida` (evento
+   `000018`, hash `ddbcbac961fb`). O passivo caiu de **10 para 9**, medido de novo depois.
+
+**E o subagente nao carimbou: julgou.** Conferiu os 5 digests de `prova-contexto.md`,
+recontou a tabela de §3.3 contra a saida bruta, reproduziu os tres comandos de §9.3 — e
+**achou defeito que ninguem tinha achado**: o comando de regeneracao que `RES-T-085` §8
+publica como lastro de R2 sai `ENOENT`, porque a remontagem da rodada 2 levou junto as fontes
+legadas que `medicao.js` le. Registrou em `OP-464` e aceitou mesmo assim, com razao de papel
+escrita (defeito de bundle nao se conserta por devolucao). Isso e o teste que importa: um
+ator gerado sob demanda produziu julgamento **independente e mais severo** que o minimo, nao
+uma assinatura de conveniencia.
+
+**Ressalva medida, e ela e sobre `T-050` especificamente.** Ator novo **nao** e servido
+`T-050`: o despertar a recusa por outra regra — *"agente-2, agente-1 bateram em
+'em_conformidade' sem progresso (muro); vai ao diretor depois da fila servivel"*. Isto e, o
+heuristico de muro tira `T-050` da fila servivel **mesmo para quem nao esta barrado**. As
+outras nove sao alcancaveis por subator; a `prioridade: 0` precisa ou da transicao direta
+(opcao 2 abaixo) ou de o muro passar a considerar que o conjunto de atores mudou.
+
 **Achado lateral, medido nesta rodada e ausente de `OP-459`: o canal de saida do `diretor`
 tambem esta fechado nesta faixa.** `diretor.md` §6 manda escrever tudo em
 `outbox/propostas.md` da pasta da ordem. Para uma ordem em `em_conformidade` isso e
@@ -102,9 +132,15 @@ mudanca de estado entre as duas e a propria evidencia do livelock — exatamente
 
 **Baixo, e nenhuma das opcoes toca o codigo de separacao — as guardas estao certas.**
 
-1. **um quarto ator no quadro** (uma agenda a mais, como as tres que existem): resolve as 10
-   de uma vez e as futuras de arranjo minimo. Custo: configuracao. **E a que eu, como
-   diretor, recomendo**, porque e a unica que ataca a aritmetica em vez de um caso;
+1. **subator gerado sob demanda pelo agente barrado** — a correcao do dono, e a recomendada.
+   Quando a separacao barra um agente, ele **nao para**: cria um subagente com `--ator`
+   proprio (convencao `sub-<pai>-<n>`, que nao colide) e esse subator roda a rodada pelo
+   contrato de `DESPERTAR.md`. Custo: uma chamada de subagente. Nao exige configuracao nova,
+   nao exige codigo novo, e escala com o passivo em vez de com o numero de agendas.
+   **Ja verificado**: `sub-agente-1-a` fechou `T-085` hoje (ver acima). Uma variante mais
+   fraca da mesma familia — **acrescentar uma quarta agenda fixa** — resolve o passivo de
+   hoje mas nao a aritmetica, porque o quadro fixo volta a esgotar no arranjo de dois
+   executores;
 2. **usar ator ja existente e nao barrado**: em `T-050`, `arquiteto` e `codex-root` estao no
    ledger (6/6/6 eventos dos tres agentes, 2 de `codex-root`, 2 de `arquiteto`) e **nenhum
    dos dois** aparece em `executores` nem em `juizesDeMerito`. Destrava a `prioridade: 0` numa
@@ -120,6 +156,13 @@ merito ja julgado duas vezes; `contexto_pendente` nao e aresta de `em_conformida
 nova **barraria mais atores**, agravando o proprio esgotamento.
 
 ## Critério de morte
+
+**Ja exercido e sobrevivido uma vez:** `sub-agente-1-a` fechou `T-085` sem ser recusado por
+nenhuma porta, o que era a previsao central. Uma segunda falsificacao, mais dura, continua
+aberta: se um subator gerado sob demanda **aceitar** uma entrega que um dos tres barrados
+teria devolvido, entao o mecanismo troca esgotamento por complacencia e o ganho e falso. A
+medicao contraria desta rodada: o subator devolveu mais rigor que o minimo, achando `OP-464`,
+que nenhum dos tres tinha achado. Uma amostra nao decide — vale reconferir a cada uso.
 
 Se um ator fora do quadro de tres executar
 

@@ -5,11 +5,11 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: divergencia-nao-comparada
-estado: aberta
+estado: encerrada
 origem: T-067 (agente-2, montador-contexto)
 papel_alvo: planejador
 criado_em: 2026-08-18
-atualizado_em: 2026-08-18
+atualizado_em: 2026-08-26
 ---
 
 # OP-184 — o braco 2 do criterio de morte de T-067 e decidido pela aritmetica antes de a tarefa rodar: o ponto mais barato que o satisfaz custa 156 h no piso da taxa medida em T-065, e nada na criacao da tarefa conferiu isso
@@ -87,4 +87,15 @@ A tarefa derivada **falha** se:
 
 ## Decisão
 
-<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+**Encerrada em 2026-08-26 por migração de fila**, por regra do dono: a fila de oportunidades
+passa a ser só ciência, e ferramenta do próprio fluxo, norma, processo e texto vão para a fila
+de zeladoria.
+
+O achado **não** foi descartado — está em [[research/zeladoria/Z-004-criterio-de-morte-que-nomeia-faixa-e-decidido-pela-aritmetic.md]], com o que está errado e o menor conserto já
+escritos, e sai de lá por `resolver` ou `promover`. O mérito desta oportunidade não foi
+julgado aqui: o que mudou foi a fila que a atende.
+
+O corte aplicado é "ferramenta do próprio fluxo", não "é código": `m2_ec_fast.c`,
+`hecke_ap.js` e os scripts de Kummer são instrumento científico e continuam na fila de
+oportunidades. Medido: por extensão migrariam 53 das 238 abertas, e a leitura mostrou que a
+maioria era ciência.

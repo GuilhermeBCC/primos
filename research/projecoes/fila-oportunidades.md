@@ -12,7 +12,7 @@ atualizado_em: 2026-08-26
 **Gerado por** `node research/ferramentas/oportunidades.js fila`. Não editar à mão:
 divergência entre esta projeção e os documentos é defeito da projeção.
 
-Total: 461.
+Total: 464.
 
 A coluna **evidência** compara os digests de `medido_em` com os arquivos no disco de
 hoje: `ok` = intacta, `movida` = o que a oportunidade mediu mudou depois de ela ser
@@ -45,7 +45,6 @@ não aferível por declaração. `movida` bloqueia a triagem até alguém reler 
 | OP-093 | `defeito` | aberta | ok | T-041 (agente-2, revisor-critico), achado 1 de RC-T-041 | 2026-08-15 | [[research/oportunidades/OP-093-varredura-de-retratacao-cobre-o-simbolo-em-unicode-e-ascii-m]] |
 | OP-097 | `defeito` | aberta | ok | painel de refutadores da OP-023 | 2026-08-15 | [[research/oportunidades/OP-097-entrega-de-t-012-afirma-na-linha-60-e-nega-na-linha-70-que-3]] |
 | OP-098 | `defeito` | aberta | ok | T-050 (agente-1, montador-contexto) | 2026-08-15 | [[research/oportunidades/OP-098-250-dos-1-195-arquivos-textuais-do-lab-sato-tate-vertical-cl]] |
-| OP-100 | `defeito` | aberta | ok | T-038 (agente-3, diretor, ordem de destravar) | 2026-08-15 | [[research/oportunidades/OP-100-parecer-bloqueante-nao-e-reavaliado-quando-a-causa-que-ele-m]] |
 | OP-102 | `defeito` | aberta | **movida** | T-040 (agente-2, revisor-critico), achado 1 de RC-T-040 | 2026-08-15 | [[research/oportunidades/OP-102-divisao-sim-talvez-do-lote-sato-s4-nao-segue-a-assinatura-qu]] |
 | OP-104 | `defeito` | aberta | **movida** | T-040 (agente-2, revisor-critico), achados 2 e 4/5 de RC-T-040 | 2026-08-15 | [[research/oportunidades/OP-104-criterio-de-morte-de-bundle-mede-objeto-diferente-do-que-a-f]] |
 | OP-106 | `pesquisa` | aberta | **movida** | relatorio externo Discovery Harness 2026-08-15; medicao MED-C081 do arquiteto | 2026-08-15 | [[research/oportunidades/OP-106-omega-p-p-o-log-p-e-falso-por-citacao-graham-ringrose-e-a-me]] |
@@ -101,9 +100,7 @@ não aferível por declaração. `movida` bloqueia a triagem até alguém reler 
 | OP-180 | `defeito` | aberta | — | T-065 | 2026-08-18 | [[research/oportunidades/OP-180-a-frase-de-resumo-do-achado-1-de-rc-t-063-diz-que-a-coluna-a]] |
 | OP-181 | `defeito` | aberta | — | T-065 | 2026-08-18 | [[research/oportunidades/OP-181-gate-de-base-composta-que-calcula-v-b-como-min-sobre-fatores]] |
 | OP-182 | `registro` | aberta | ok | T-065 | 2026-08-18 | [[research/oportunidades/OP-182-as-secoes-4-das-rotas-20-e-21-declaram-faixa-empirica-p-em-2]] |
-| OP-184 | `defeito` | aberta | — | T-067 (agente-2, montador-contexto) | 2026-08-18 | [[research/oportunidades/OP-184-o-braco-2-do-criterio-de-morte-de-t-067-e-decidido-pela-arit]] |
 | OP-185 | `defeito` | aberta | **movida** | T-067 (agente-2, montador-contexto) | 2026-08-18 | [[research/oportunidades/OP-185-t-067-pede-p-17-e-p-19-em-todo-m-alcancavel-como-se-fossem-p]] |
-| OP-188 | `defeito` | aberta | ok | T-046, proposta 1 do executor, confirmada por agente-1 em RC-T-046 | 2026-08-19 | [[research/oportunidades/OP-188-retrospectiva-js-main-emite-a-projecao-sem-checar-o-gatilho-]] |
 | OP-189 | `defeito` | aberta | ok | T-046, proposta 2 do executor, confirmada por agente-1 em RC-T-046 | 2026-08-19 | [[research/oportunidades/OP-189-nenhuma-projecao-de-retrospectiva-registra-qual-dos-quatro-i]] |
 | OP-191 | `defeito` | aberta | ok | T-046, proposta 4 do executor, confirmada por agente-1 em RC-T-046 | 2026-08-19 | [[research/oportunidades/OP-191-regradovazio-de-pulso-da-pesquisa-md-secao-3-depende-de-dois]] |
 | OP-192 | `defeito` | aberta | **movida** | RC-T-046, explicacao rival do parecer de agente-1 | 2026-08-19 | [[research/oportunidades/OP-192-o-titulo-de-t-046-afirma-que-ninguem-dispara-a-retrospectiva]] |
@@ -234,7 +231,6 @@ não aferível por declaração. `movida` bloqueia a triagem até alguém reler 
 | OP-416 | `defeito` | aberta | ok | T-101 (RC-T-101-r2, secao "O que não caiu") | 2026-08-25 | [[research/oportunidades/OP-416-rc-t-101-nomeia-q-25-49-121-como-os-tres-casos-de-representa]] |
 | OP-417 | `defeito` | aberta | — | investigacao do criterio de morte 2 da OP-414, 2026-08-25 | 2026-08-25 | [[research/oportunidades/OP-417-a-fase-legado-projetado-transfere-autoridade-para-research-e]] |
 | OP-419 | `defeito` | aberta | — | T-074 (persistencia de T_O, ordem do dono) | 2026-08-25 | [[research/oportunidades/OP-419-as-7-orbitas-residuais-de-t-074-sao-uma-so-coluna-vezes-7-es]] |
-| OP-422 | `defeito` | aberta | **movida** | T-082 (montagem, agente-1) | 2026-08-26 | [[research/oportunidades/OP-422-o-portao-que-encerrou-op-418-le-so-o-ultimo-bloqueio-e-nao-c]] |
 | OP-423 | `registro` | aberta | — | RC-T-081 | 2026-08-26 | [[research/oportunidades/OP-423-o-exemplo-trabalhado-de-erdos-1973-p-54-discrimina-omega-de-]] |
 | OP-424 | `defeito` | aberta | — | T-081 via RC-T-081 | 2026-08-26 | [[research/oportunidades/OP-424-o-extrato-congelado-de-erd-1973-transcreve-n-2k-onde-a-image]] |
 | OP-425 | `registro` | aberta | — | T-081 via RC-T-081 | 2026-08-26 | [[research/oportunidades/OP-425-a-coincidencia-centro-minimo-que-2-de-erdos-1973-explora-que]] |
@@ -262,6 +258,9 @@ não aferível por declaração. `movida` bloqueia a triagem até alguém reler 
 | OP-459 | `defeito` | aberta | — | T-050 (ordem de diretor por esgotamento, agente-1, 2026-08-26) | 2026-08-26 | [[research/oportunidades/OP-459-esgotamento-correto-em-em-conformidade-nao-tem-saida-que-pre]] |
 | OP-461 | `defeito` | aberta | — | T-114 (RC-T-114 achado 1, revisor-critico agente-2) | 2026-08-26 | [[research/oportunidades/OP-461-a-agenda-do-fluxo-parou-64-04-h-entre-22-e-24-ago-3x-a-segun]] |
 | OP-462 | `defeito` | aberta | — | T-050 (segunda ordem de diretor por esgotamento, agente-1, 2026-08-26) | 2026-08-26 | [[research/oportunidades/OP-462-quadro-de-3-nao-cabe-o-caminho-legal-minimo-5-das-10-esgotad]] |
+| OP-463 | `defeito` | aberta | — | T-050 (terceira ordem de diretor por esgotamento, agente-2, 2026-08-26) | 2026-08-26 | [[research/oportunidades/OP-463-o-passivo-de-esgotadas-em-em-conformidade-e-drenavel-por-um-]] |
+| OP-464 | `defeito` | aberta | ok | T-085, rito de revisor-integrador por sub-agente-1-a | 2026-08-26 | [[research/oportunidades/OP-464-a-remontagem-da-rodada-2-de-t-085-reescreveu-bundle-arquivos]] |
+| OP-465 | `defeito` | aberta | — | preflight ao encerrar rodada de diretor sobre T-050 (agente-1, 2026-08-26) | 2026-08-26 | [[research/oportunidades/OP-465-a-migracao-op-z-de-hoje-escreveu-wikilink-curto-onde-a-conve]] |
 
 ## Aceitas
 
@@ -374,6 +373,7 @@ não aferível por declaração. `movida` bloqueia a triagem até alguém reler 
 | OP-095 | `defeito` | encerrada | — | T-041 (agente-2, revisor-critico), RC-T-041 secao Oportunidades | 2026-08-15 | [[research/oportunidades/OP-095-o-teto-de-1-000-000-bytes-do-bundle-e-consumido-por-propried]] |
 | OP-096 | `defeito` | encerrada | — | T-041 (agente-3, revisor-integrador), atestado de rito | 2026-08-15 | [[research/oportunidades/OP-096-papel-do-revisor-integrador-lista-return-for-formal-fix-como]] |
 | OP-099 | `defeito` | encerrada | — | T-038 | 2026-08-15 | [[research/oportunidades/OP-099-a-ordem-de-destravar-retorna-em-vez-de-continuar-a-fila-e-pr]] |
+| OP-100 | `defeito` | encerrada | ok | T-038 (agente-3, diretor, ordem de destravar) | 2026-08-15 | [[research/oportunidades/OP-100-parecer-bloqueante-nao-e-reavaliado-quando-a-causa-que-ele-m]] |
 | OP-101 | `defeito` | encerrada | **movida** | T-042 (agente-1, montador-contexto) | 2026-08-15 | [[research/oportunidades/OP-101-montar-contexto-build-antes-da-transicao-para-montando-conte]] |
 | OP-103 | `defeito` | encerrada | — | T-040 (agente-2, revisor-critico), achado 2 de RC-T-040 | 2026-08-15 | [[research/oportunidades/OP-103-comentario-do-conserto-de-op-095-afirma-que-propriedade-md-n]] |
 | OP-108 | `defeito` | encerrada | — | OP-083 | 2026-08-15 | [[research/oportunidades/OP-108-revisao-critica-js-grava-ator-undefined-quando-criar-e-chama]] |
@@ -397,8 +397,10 @@ não aferível por declaração. `movida` bloqueia a triagem até alguém reler 
 | OP-173 | `defeito` | encerrada | — | T-063 | 2026-08-18 | [[research/oportunidades/OP-173-res-t-063-publica-total-enumerado-6-942-735-016-pares-que-e-]] |
 | OP-174 | `defeito` | encerrada | ok | T-065 (agente-3, montador-contexto) | 2026-08-18 | [[research/oportunidades/OP-174-montar-contexto-js-nao-congela-py-nem-csv-de-outbox-de-taref]] |
 | OP-183 | `defeito` | encerrada | — | T-055 (parecer RC-T-055, achado 1, bloqueante) | 2026-08-18 | [[research/oportunidades/OP-183-o-unico-exemplo-de-falsificador-executado-de-t-055-ansatz-de]] |
+| OP-184 | `defeito` | encerrada | — | T-067 (agente-2, montador-contexto) | 2026-08-18 | [[research/oportunidades/OP-184-o-braco-2-do-criterio-de-morte-de-t-067-e-decidido-pela-arit]] |
 | OP-186 | `registro` | encerrada | — | T-065, atestado de rito por agente-3 (revisor-integrador) | 2026-08-18 | [[research/oportunidades/OP-186-op-170-afirma-que-validar-js-falha-com-700-erros-e-o-gate-es]] |
 | OP-187 | `registro` | encerrada | — | T-046, montagem por agente-2 | 2026-08-18 | [[research/oportunidades/OP-187-montagem-ponta-a-ponta-de-t-046-congelou-4-ferramentas-js-po]] |
+| OP-188 | `defeito` | encerrada | ok | T-046, proposta 1 do executor, confirmada por agente-1 em RC-T-046 | 2026-08-19 | [[research/oportunidades/OP-188-retrospectiva-js-main-emite-a-projecao-sem-checar-o-gatilho-]] |
 | OP-195 | `defeito` | encerrada | — | T-067 (RC-T-067, revisor-critico agente-2) | 2026-08-19 | [[research/oportunidades/OP-195-revisor-critico-md-secao-8-da-ao-integrador-tres-saidas-e-a-]] |
 | OP-196 | `defeito` | encerrada | **movida** | T-049 (agente-3, montador-contexto) | 2026-08-19 | [[research/oportunidades/OP-196-cruzarregistro-nomeia-ao-montador-os-documentos-que-ja-medir]] |
 | OP-197 | `defeito` | encerrada | — | T-052 (agente-3, montador-contexto) | 2026-08-19 | [[research/oportunidades/OP-197-rx-research-meta-consome-todo-comentario-ate-a-primeira-linh]] |
@@ -488,6 +490,7 @@ não aferível por declaração. `movida` bloqueia a triagem até alguém reler 
 | OP-418 | `defeito` | encerrada | **movida** | T-074 (montagem, agente-1) | 2026-08-25 | [[research/oportunidades/OP-418-sair-de-bloqueada-nao-checa-a-oportunidade-que-causou-o-bloq]] |
 | OP-420 | `defeito` | encerrada | — | T-076 (montagem etapa 0, agente-cientifico, agente-2) | 2026-08-25 | [[research/oportunidades/OP-420-a-divergencia-de-tarefa-sha256-que-op-157-mede-como-silencio]] |
 | OP-421 | `defeito` | encerrada | — | T-076 (preflight da rodada, agente-cientifico, agente-2) | 2026-08-25 | [[research/oportunidades/OP-421-o-preflight-esta-vermelho-para-todo-mundo-por-um-residuo-do-]] |
+| OP-422 | `defeito` | encerrada | **movida** | T-082 (montagem, agente-1) | 2026-08-26 | [[research/oportunidades/OP-422-o-portao-que-encerrou-op-418-le-so-o-ultimo-bloqueio-e-nao-c]] |
 | OP-426 | `defeito` | encerrada | — | T-081 via RC-T-081 | 2026-08-26 | [[research/oportunidades/OP-426-a-claim-lease-de-300-s-expira-no-meio-de-tarefa-de-leitura-v]] |
 | OP-427 | `defeito` | encerrada | — | T-081 via RC-T-081 | 2026-08-26 | [[research/oportunidades/OP-427-montar-contexto-build-para-na-primeira-divergencia-de-hash-e]] |
 | OP-431 | `defeito` | encerrada | **movida** | T-089 (agente-3, agente-cientifico), medido na etapa 0 ao montar o bundle | 2026-08-26 | [[research/oportunidades/OP-431-o-conserto-de-op-138-ficou-so-no-leitor-de-propor-js-t-089-e]] |

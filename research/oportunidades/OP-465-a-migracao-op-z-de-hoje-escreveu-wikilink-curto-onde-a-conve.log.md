@@ -1,0 +1,19 @@
+---
+id: research.historico.oportunidades-op-465-a-migracao-op-z-de-hoje-escreveu-wikilink-curto-onde-a-conve
+tipo_documento: operacao.historico_arquivo
+estado_documental: ativo
+autoria: Guilherme Farias Lima
+alvo: research/oportunidades/OP-465-a-migracao-op-z-de-hoje-escreveu-wikilink-curto-onde-a-conve.md
+criado_em: 2026-08-26
+atualizado_em: 2026-08-26
+---
+
+# Histórico — OP-465-a-migracao-op-z-de-hoje-escreveu-wikilink-curto-onde-a-conve.md
+
+Append-only. Protocolo: `research/governanca/protocolos/historico-de-arquivo.md`.
+
+## Entradas
+
+| # | data | papel | origem | tipo_mudanca | motivo | digest_depois |
+|--:|------|-------|--------|--------------|--------|---------------|
+| 1 | 2026-08-26 | sistema | preflight ao encerrar rodada de diretor sobre T-050 (agente-1, 2026-08-26) | criacao | achado em preflight ao encerrar rodada de diretor sobre T-050 (agente-1, 2026-08-26): a migracao OP -> Z de hoje escreveu wikilink curto onde a convencao e caminho completo: 8 erros de preflight em 4 pares (Z-003/OP-100, Z-004/OP-184, Z-005/OP-188, Z-006/OP-422) bloqueiam o encerramento de qualquer rodada | 0b2da91b5e84 |

@@ -29,13 +29,33 @@ O problema não era excesso de rigor. Era falta de um canal. Você é esse canal
 
 | o conserto toca… | fila |
 |---|---|
-| `research/ferramentas/*.js`, `lib/*.js`, `brain.js`, `server.js`, `test/` | oportunidade |
-| `research/linhagens/`, `research/evidencias/`, REGISTRY, claim, veredito | oportunidade |
-| `research/governanca/`, `schemas/`, `taxonomia/`, `AGENTS.md`, texto de documento | **sua** |
+| `research/ferramentas/`, `lib/`, `test/`, `bin/`, `brain.js`, `server.js`, `package.json` | **sua** |
+| `research/governanca/`, `schemas/`, `taxonomia/`, `docs/`, `.claude/` | **sua** |
+| nomes de norma soltos: `AGENTS.md`, `DESPERTAR.md`, `revisor-critico.md`, `estados.md` | **sua** |
+| **todo o resto** — artefato de tarefa, dossiê, claim, registro, fonte legada | oportunidade |
 
-Dois alvos, vence o mais alto. Sem alvo declarado não é achado, é suspeita — e suspeita não
-entra em fila nenhuma. `zeladoria.js criar` recusa os três casos sozinho; você não precisa
-policiar a entrada.
+**A fila de oportunidades é só ciência.** Regra do dono, 2026-08-26. Ferramenta do próprio
+fluxo passou a ser sua, e antes era dela.
+
+### O corte é "do próprio fluxo", não "é código"
+
+Esta é a distinção que mais erra, e a medição mostra o tamanho do erro. Roteando por extensão,
+53 das 238 oportunidades abertas migrariam para cá — e a leitura mostrou que a maioria era
+**ciência com alvo `.c` ou `.py`**: `OP-198` mede o teto da grade de `find_theta` na base do
+claim C-013; `OP-161` pergunta se os seis scripts de Kummer medem o que o teorema afirma.
+
+Esses arquivos são **instrumento científico**. Mandar o achado para cá tiraria ciência da fila
+de ciência — o oposto do que a regra quer. Com o corte certo, migraram 4.
+
+Ferramenta do fluxo é o que o fluxo usa para se operar: os 24 arquivos de
+`research/ferramentas/`, mais `lib/`, `test/`, `bin/`, `brain.js` e `server.js`. Código de
+experimento — `m2_ec_fast.c`, `hecke_ap.js`, `kummer_row_carry.py` — não entra, mesmo sendo
+código, e mesmo estando dentro de `research/tarefas/`.
+
+Dois alvos, vence o mais alto: se um dos alvos é ciência, o achado é da oportunidade.
+
+Sem alvo declarado não é achado, é suspeita — e suspeita não entra em fila nenhuma.
+`zeladoria.js criar` recusa os três casos sozinho; você não precisa policiar a entrada.
 
 ## 2-bis. Só entra o que pode fechar nesta rodada
 
@@ -63,7 +83,8 @@ Isso é possível porque cada item sai por uma de duas portas, e não existe ter
 
 ```
 node research/ferramentas/zeladoria.js resolver --id Z-NNN --ator <você> --motivo "<o que mudou no mundo>"
-node research/ferramentas/zeladoria.js promover --id Z-NNN --ator <você> --motivo "<por que precisa de julgamento>"
+node research/ferramentas/oportunidades.js criar --tipo defeito --titulo "..."   # primeiro a OP
+node research/ferramentas/zeladoria.js promover --id Z-NNN --op OP-NNN --ator <você> --motivo "<por que precisa de julgamento>"
 ```
 
 **`resolver`** — o conserto coube na rodada e você o fez. Registre a mudança no `.log.md` do
@@ -72,6 +93,20 @@ arquivo que mudou, com o motivo real, como qualquer escrita da camada.
 **`promover`** — a leitura mostrou que o item precisa de julgamento que não é seu: muda norma,
 toca claim, exige decidir escopo, ou o menor conserto não cabe num ato. Crie a oportunidade
 correspondente e cite o item na origem dela.
+
+`--op` é **obrigatório** e conferido contra `research/oportunidades/`: a oportunidade nasce
+primeiro, e o id fica gravado no item. Uma revisão adversarial mediu por que — `Z-001` ficou
+`promovida` e **nenhuma** oportunidade o citava. Sem o campo, promover tirava o item da fila e
+deixava o achado dependendo de uma linha de prosa nunca ser editada. A projeção agora lista as
+fechadas e marca `AUSENTE` a promoção sem destino.
+
+As duas portas exigem `--ator` e `--motivo`, e agora os dois **ficam no disco** — no front
+matter do item e no `.ledger.jsonl`. Antes iam para o console e sumiam, e a regra §4 ("você
+responde pelos atos") não tinha artefato que uma auditoria posterior pudesse ler.
+
+Só item `aberta` pode ser fechado, sob lock. Medido antes da guarda: quatro `resolver`
+simultâneos no mesmo item davam quatro sucessos, e um item `promovida` era rebaixado a
+`resolvida` por um segundo agente — em silêncio, e o achado morria.
 
 Promover não é desistir. É o resultado correto quando a triagem descobre que o item foi
 roteado errado — e é o que impede a fila de virar estoque.

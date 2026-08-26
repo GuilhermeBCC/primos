@@ -535,7 +535,11 @@ Sem esse aviso, a própria norma mandaria o agente fazer o que o portão barra.
   medida pela revisão: 3.146 dos 3.495 não preservados estão rastreados, e numa amostra de 200
   o blob de `HEAD` bate byte a byte em 200/200. É custo de arqueologia, não perda;
 - `.claude/settings.json` tem regras `deny`/`ask` protegendo arquivos dentro de `legacy/`, que
-  viram regras vazias.
+  viram regras vazias. **Este item e o `Z-001` da fila de zeladoria**, promovido para ca porque
+  o conserto so pode acontecer no ato da exclusao — enquanto a pasta existe a protecao e real.
+  A citacao existe para que `promovida` tenha destino verificavel: sem ela o item saiu da fila
+  e o achado passou a depender desta linha nunca ser editada. Uma revisao adversarial mediu o
+  vazamento: zero arquivos de `research/oportunidades/` citavam `Z-001`.
 
 ## Busca de duplicata
 

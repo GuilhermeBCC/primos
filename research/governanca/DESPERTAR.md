@@ -107,6 +107,15 @@ na `outbox/`.
 Para `diretor` e `curador`, a pasta é o lab ou a fila de oportunidades, e as ferramentas do
 papel estão nomeadas no arquivo dele.
 
+Para `zelador`, a pasta é `research/zeladoria/` e a ordem traz `itens` no lugar de `tarefa` —
+uma lista, não um documento. Esta faixa vem **antes de todas as outras**, inclusive de entrega
+esperando revisão, e a exceção é deliberada: a fila de zeladoria é a única que termina toda
+rodada em zero, e uma faixa mais baixa nunca seria alcançada com dezenas de tarefas vivas.
+
+O custo é pago uma vez por lote de chegada, não por item. Se você recebeu esta ordem, leve
+**todos** os itens: cada um sai por `zeladoria.js resolver` ou `zeladoria.js promover --op`, e
+não existe terceira porta. Ver [[research/governanca/papeis/zelador.md]].
+
 ## 5. Feche o que abriu
 
 Transicione com o seu `--ator`, sempre com `--reason` que diga o que aconteceu:

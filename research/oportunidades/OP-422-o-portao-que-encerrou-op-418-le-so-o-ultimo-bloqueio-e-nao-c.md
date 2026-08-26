@@ -5,7 +5,7 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: divergencia-nao-comparada
-estado: aberta
+estado: encerrada
 origem: T-082 (montagem, agente-1)
 papel_alvo: diretor
 criado_em: 2026-08-26
@@ -117,3 +117,18 @@ delas mede o portao.
 ## Decisão
 
 <!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+
+## Decisão
+
+**Encerrada em 2026-08-26 por migração de fila**, por regra do dono: a fila de oportunidades
+passa a ser só ciência, e ferramenta do próprio fluxo, norma, processo e texto vão para a fila
+de zeladoria.
+
+O achado **não** foi descartado — está em [[research/zeladoria/Z-006-o-portao-de-bloqueio-le-so-a-ultima-causa-com-reverse-find-e.md]], com o que está errado e o menor conserto já
+escritos, e sai de lá por `resolver` ou `promover`. O mérito desta oportunidade não foi
+julgado aqui: o que mudou foi a fila que a atende.
+
+O corte aplicado é "ferramenta do próprio fluxo", não "é código": `m2_ec_fast.c`,
+`hecke_ap.js` e os scripts de Kummer são instrumento científico e continuam na fila de
+oportunidades. Medido: por extensão migrariam 53 das 238 abertas, e a leitura mostrou que a
+maioria era ciência.

@@ -38,6 +38,10 @@ dp_pool/
 /legacy/data/brain.db*
 
 # === Leases operacionais transientes ===
+# Lock de reserva de ID: se o processo morre segurando, o autocommit versionaria o arquivo
+# e TODO criar posterior falharia em 1,7s com "lock ocupado". Herdado de oportunidades.js.
+/research/zeladoria/.lock
+/research/oportunidades/.lock
 /legacy/labs/**/pesquisa/.locks/
 /legacy/labs/_governanca/.locks/
 

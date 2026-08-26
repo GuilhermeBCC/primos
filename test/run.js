@@ -18,6 +18,7 @@ const RAIZ = path.resolve(__dirname, "..");
 const ARQUIVOS = [
   "research/testes/nucleo.test.js",
   "research/testes/operacao.test.js",
+  "research/testes/zeladoria.test.js",
 ];
 
 // Arquivos cujo OBJETO de teste vive dentro de `legacy/`. Enquanto a pasta existir eles rodam

@@ -6,6 +6,8 @@ autoria: Guilherme Farias Lima
 estado: promovida
 alvo: .claude/settings.json
 origem: revisao adversarial pre-exclusao do legacy, achado G9, 2026-08-26
+op: OP-414
+ator_fechamento: sistema
 criado_em: 2026-08-26
 atualizado_em: 2026-08-26
 ---

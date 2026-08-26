@@ -120,16 +120,62 @@ function normalizarAlvo(alvo) {
   return a;
 }
 
+// A FILA DE OPORTUNIDADES E SO CIENCIA. Ferramenta do fluxo, norma, processo e texto sao desta
+// fila. Regra do dono, 2026-08-26, e ela substitui a anterior, em que ferramenta tambem ia para
+// a oportunidade.
+//
+// O CORTE E "DO PROPRIO FLUXO", NAO "E CODIGO". Foi a distincao que a medicao forcou. Roteando
+// por extensao, 53 das 238 oportunidades abertas migravam — e a leitura mostrou que a maioria
+// era ciencia com alvo `.c` ou `.py`: `OP-198` mede o teto da grade de `find_theta` na base do
+// claim C-013; `OP-161` pergunta se os seis scripts de Kummer medem o que o teorema afirma.
+// Esses arquivos sao INSTRUMENTO CIENTIFICO. Mandar o achado para a zeladoria tiraria ciencia
+// da fila de ciencia, que e o oposto do que a regra quer.
+//
+// Ferramenta do fluxo e o conjunto que o fluxo usa para se operar: o que esta em
+// `research/ferramentas/`, `lib/`, `test/`, `bin/`, `scripts/`, mais `brain.js` e `server.js`.
+// Codigo de experimento — `m2_ec_fast.c`, `hecke_ap.js`, `kummer_row_carry.py` — nao entra.
+//
+// PROMOCAO E A EXCECAO, e ela e deliberada. `promover --op` continua criando oportunidade mesmo
+// para item que nao e ciencia, porque a oportunidade e o instrumento de COMPRAR DECISAO de
+// outro papel, e promover e exatamente isso: o zelador leu e descobriu que o item exige
+// julgamento que nao e dele. Sem a excecao a segunda porta viraria parede, e a fila deixaria de
+// terminar em zero — a unica propriedade que a define.
+
+// Os 24 nomes de `research/ferramentas/` mais os dois da raiz. Listados por nome puro porque o
+// corpus cita arquivo sem caminho o tempo todo — foi o defeito que mandou `despertar.js` e
+// `REGISTRY.md` para a fila errada na primeira versao.
+const FERRAMENTA_NOME = new Set([
+  "artefatos-aposentados.js", "auditar-escala.js", "despertar.js", "evidencia.js",
+  "historico.js", "labs.js", "lease.js", "metadata.js", "migrar.js", "montar-contexto.js",
+  "oportunidades.js", "papeis.js", "planejar.js", "preparar-linhagem.js",
+  "projetar-espinha.js", "projetar.js", "propor.js", "propriedade.js", "recertificar.js",
+  "retrospectiva.js", "revisao-critica.js", "tarefas.js", "validar.js", "zeladoria.js",
+  "brain.js", "server.js", "package.json", "package-lock.json", "settings.json",
+]);
+const FERRAMENTA_CAMINHO = new RegExp("^(research[/](ferramentas|testes)|lib|test|bin|scripts|public)([/]|$)");
+
+// Norma, processo, texto.
+const NORMA_CAMINHO = new RegExp("^(research[/](governanca|schemas|taxonomia)|docs|[.]claude)([/]|$)");
+const NORMA_NOME = new Set([
+  "AGENTS.md", "CLAUDE.md", "README.md", "DESPERTAR.md", "PAPEIS.md", "MANIFESTO.md",
+  "estados.md", "melhoria-continua.md", "escalada-ao-dono.md", "pulso-da-pesquisa.md",
+  "curador.md", "diretor.md", "planejador.md", "dono.md", "zelador.md",
+  "agente-cientifico.md", "revisor-critico.md", "revisor-integrador.md",
+  "montador-contexto.md", "tarefa.schema.md",
+]);
+
 // Devolve `null` quando o alvo e da zeladoria, ou o nome da fila que deveria receber.
 function filaDoAlvo(alvo) {
   const a = normalizarAlvo(alvo);
   if (!a) return "SEM_ALVO";
-  if (/^(research\/ferramentas|lib|bin|test|scripts)(\/|$)/.test(a)) return "OP-ferramenta";
-  if (/^(brain|server|gerar-tabela)\.js$|\.(c|h|cpp|cu|py)$|^package(-lock)?\.json$|^public(\/|$)/.test(a)) return "OP-ferramenta";
-  if (/^(research\/(linhagens|evidencias|entregas|revisoes)|fontes-legadas|legacy)(\/|$)/.test(a)) return "OP-ciencia";
-  if (/^research\/tarefas(\/|$)|^research\/(oportunidades|projecoes)(\/|$)/.test(a)) return "OP-ciencia";
-  if (/^research\/migracao\/propriedade\.md$/.test(a)) return "OP-ciencia";
-  return null;
+  const nome = a.split("/").pop();
+
+  if (FERRAMENTA_CAMINHO.test(a) || FERRAMENTA_NOME.has(nome)) return null;
+  if (NORMA_CAMINHO.test(a) || NORMA_NOME.has(nome)) return null;
+
+  // Todo o resto e ciencia: artefato de tarefa, dossie, claim, registro, fonte legada, e o
+  // codigo de experimento que produz os numeros.
+  return "OP-ciencia";
 }
 
 // F8: le o estado com tolerancia — corta comentario e normaliza caixa. Igualdade exata fazia o

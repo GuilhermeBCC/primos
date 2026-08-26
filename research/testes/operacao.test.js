@@ -3635,3 +3635,41 @@ test("o roteamento nao desvia ciencia, nem titulo ambiguo, nem titulo sem arquiv
   assert.equal(rotaDoTitulo(""), null);
   assert.equal(rotaDoTitulo(null), null);
 });
+
+// Z-010: a porta esta certa, mas derrubar o despertar nao. Medido em 2026-08-26 com
+// `--ator agente-3 --reservar`: duas propostas sem `- classe:` em T-053 dispararam
+// PROPOSTAS_PENDENTES dentro do `--reservar`, o erro subiu ate o `.catch` de `main`, e o
+// processo saiu com exit 1, stdout vazio e nenhuma `ordem` — nem `ordem: null` com
+// `recusadas`, que e a forma que DESPERTAR.md secao 2 manda o agente interpretar. O agente
+// acordava sem trabalho por causa de um defeito de forma em outra pasta.
+test("Z-010: porta batida no --reservar devolve a ordem sem reserva, e nao mata o despertar", async (t) => {
+  const raiz = temporaryRoot(t);
+  const root = path.join(raiz, "tarefas");
+  const L = (a) => a.join(String.fromCharCode(10));
+
+  await entregar(root, "T-710", "Tarefa com proposta pendente", "agente-a");
+  const td = path.join(root, "T-710");
+  iniciar(td);
+  fs.appendFileSync(path.join(td, "outbox", "propostas.md"),
+    L(["", "### tarefa: proposta esquecida", "- morte: um criterio qualquer", ""]));
+
+  // A ordem sai. Antes do conserto, esta chamada rejeitava e o processo morria.
+  const r = await despertar({ root, ator: "critico-b", reservar: true });
+  assert.equal(r.ordem.tarefa, "T-710");
+  assert.equal(r.ordem.papel, "revisor-critico");
+
+  // E sai dizendo que nao reservou, com o codigo da porta e a instrucao que ela ja escreve.
+  assert.equal(r.ordem.reserva_recusada.codigo, "PROPOSTAS_PENDENTES");
+  assert.equal(r.ordem.reserva_recusada.estado_alvo, "em_revisao");
+  assert.match(r.ordem.reserva_recusada.motivo, /propor\.js confirmar/);
+  assert.ok(r.recusadas.some((x) => x.id === "T-710" && /PROPOSTAS_PENDENTES/.test(x.motivo)));
+
+  // Nenhuma porta afrouxada: a transicao NAO aconteceu.
+  assert.equal(readTask(root, "T-710").state.status, "resultado_entregue");
+
+  // E o caminho de saida continua sendo o que a porta manda: decidir, depois reservar.
+  await confirmar(td, { ator: "critico-b", executor: "agente-a", root });
+  const depois = await despertar({ root, ator: "critico-b", reservar: true });
+  assert.equal(depois.ordem.reserva_recusada, undefined);
+  assert.equal(readTask(root, "T-710").state.status, "em_revisao");
+});

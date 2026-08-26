@@ -4,7 +4,7 @@ tipo_documento: investigacao.proposta_trabalho
 estado_documental: em_revisao
 autoria: Guilherme Farias Lima
 criado_em: 2026-08-20
-atualizado_em: 2026-08-20
+atualizado_em: 2026-08-26
 decidido_por: agente-3
 decididas: 6
 ---
@@ -61,3 +61,11 @@ decididas: 6
 - **recusada** 2 (o segundo ramo do criterio de morte de T-053 e insatisfazivel por construcao para a familia de orbitas): encaminhar por 'node research/ferramentas/oportunidades.js criar'
 - **recusada** 3 (as duas leituras do controle anti-R-13 discordam em 36 candidatos e nao ha definicao canonica): encaminhar por 'node research/ferramentas/oportunidades.js criar'
 - **recusada** 4 (a coluna zeros das tabelas de estratos congeladas e constante zero por construcao do dominio): encaminhar por 'node research/ferramentas/oportunidades.js criar'
+
+## Proposta do diretor em 2026-08-26 (ator agente-1)
+
+### oportunidade: a escalada por esgotamento manda gerar subator para tarefa emparedada, mas o subator novo cai no muro e nunca recebe essa tarefa enquanto houver fila servivel
+- tipo: defeito
+- papel_alvo: diretor
+- origem: T-053
+- porque: medido em 2026-08-26 sobre T-053 em 'em_conformidade'. Em despertar.js a escalada por esgotamento e `esgotada = barrados.size >= ATORES_ANTES_DE_ESCALAR && barrados.has(ator)`, e ela faz `return servirEscalada(...)` na hora, com `porque` prescrevendo DESPERTAR.md 5.6 (gerar subator). Mas o subator recem-cunhado NAO satisfaz `barrados.has(ator)`, entao ele nao entra nesse ramo: cai no ramo do muro (`bateram.size >= ATORES_ANTES_DE_ESCALAR`), que faz `muradas.push(...)` e `continue`, e `muradas` so e servida depois de varrer TODA a fila servivel (`if (muradas.length) return servirEscalada(...)`, apos o laco de PRIORIDADE). Consequencia: a ordem manda cunhar exatamente o ator a quem a tarefa nao sera oferecida. Medicao direta: agente-1 recebeu 'gerar subator para T-053, sem ator elegivel em em_conformidade'; gerou sub-agente-1-e com identidade, pasta e ponteiro para o contrato, sem veredito e sem prova escolhida; o despertar de sub-agente-1-e recusou T-053 com 'saneamento-a, saneamento-b, agente-1, agente-2, agente-3 bateram em em_conformidade sem progresso (muro)' e serviu T-107, que estava servivel. T-053 acumula 14 registros em 'em_conformidade' em tentativas.jsonl, cinco atores distintos, e segue em 'em_conformidade'. Um segundo despertar de agente-1 sem --reservar devolveu a MESMA ordem palavra por palavra, entao o ciclo se repete: uma rodada de agente-1 e um ator cunhado por rodada, com zero progresso em T-053. E DESPERTAR.md 5.6 fecha a saida em vez de abri-la, porque proibe gerar um segundo subator na mesma rodada — corretamente, contra compra de veredito, mas o efeito aqui e que a unica rota de desemparedamento consome sua cota antes de alcancar a tarefa emparedada. Contraponto honesto, para nao inflar o achado: o trabalho do subator nao se perde (sub-agente-1-e fechou T-107 e mediu OP-468), entao isto e defeito de roteamento, nao de desperdicio total. Duas correcoes candidatas, ambas de uma linha e nenhuma delas escolhida aqui porque a decisao e de quem for consertar: (a) `servirEscalada` passar a fixar a tarefa da escalada, para que o subator gerado por causa dela a receba mesmo com fila servivel; ou (b) o `porque` da escalada parar de prescrever subator quando a mesma tarefa ja esta em `muradas`, e prescrever a rota que ja e legal e nao precisa de ator novo — `em_conformidade -> bloqueada` com --oportunidade, que o proprio comentario de OP-404 nomeia como a saida existente.

@@ -541,6 +541,53 @@ Sem esse aviso, a própria norma mandaria o agente fazer o que o portão barra.
   e o achado passou a depender desta linha nunca ser editada. Uma revisao adversarial mediu o
   vazamento: zero arquivos de `research/oportunidades/` citavam `Z-001`.
 
+
+## Dois não-bloqueantes fechados em 2026-08-26
+
+### As ferramentas passaram a conhecer `fontes-legadas/`
+
+`validar.js` e `montar-contexto.js` reconheciam só `research/`, `obsidian/` e `legacy/` como
+raízes de projeto. Consequência medida: wikilink para a quarta raiz resolvia relativo ao
+arquivo que o cita e nunca fechava — o `AGENTS.md` declarava isso como limitação conhecida, e
+a passagem foi corrigida no mesmo ato.
+
+Forjaria conferida: o teste novo em `nucleo.test.js` **falha** com a regex antiga (14/15) e
+passa com a nova (15/15). Ele afirma as duas metades — que a raiz resolve, e que alvo
+inexistente sob ela continua reprovando, para a raiz nova não virar passe livre.
+
+Em `montar-contexto.js` o rótulo `origin` continua `obsidian` para as três raízes legadas, e
+isso é deliberado: ele nomeia o **lado**, não o diretório, e `resolveSources` compara
+`origin === "obsidian"` contra `hash_legado` para detectar deriva. Trocar o rótulo desligaria
+essa guarda em silêncio.
+
+### Os 15 testes de código vivo deixam de morrer com a pasta
+
+`test/brain-file-backend.test.js` (8) e `test/registry-parser.test.js` (7) estavam declarados
+em `DEPENDEM_DO_LEGADO` e sairiam junto com `legacy/`. Eles exercitam `brain.js` e
+`lib/registry-parser.js` — **código vivo** —, e estavam ali só porque liam entradas legadas.
+
+Medido, entrada por entrada:
+
+| entrada | em `legacy/` | em `fontes-legadas/` | desfecho |
+|---|---|---|---|
+| `brain/REGISTRY.md` | sim | **sim** | `caminhoLegado` acha; testes seguem rodando |
+| `data/` | não (gitignorado) | não | o teste já tratava ausência como a forma FORTE da garantia |
+| `scripts/validate_registry.js` | sim | não | 1 teste se pula sozinho, com motivo |
+| `index.html` | sim | não | 1 teste se pula sozinho, com motivo |
+
+**13 dos 15 sobrevivem.** Os 2 que não sobrevivem têm alvo legado de verdade: uma CLI que é
+segunda implementação da validação que `lib/registry-parser.js` já faz, e o visualizador
+autocontido do vault — que nunca integrou o app, e cujas rotas já saíram do `server.js`. Os
+dois usam `skip` com motivo em vez de remoção: enquanto o legado existir a garantia continua
+sendo exercitada, e quem rodar sem ele lê por que o teste não rodou.
+
+Verificado numa cópia da árvore **sem** `legacy/`: `161 testes, 159 pass, 0 fail, 2 skipped`.
+Com a pasta presente: `188/188, 0 skipped`.
+
+**Erro cometido e corrigido no caminho:** a primeira versão tirou os dois arquivos de
+`DEPENDEM_DO_LEGADO` sem os pôr em `ARQUIVOS`, e eles simplesmente pararam de rodar — 188
+viraram 173. O oposto do que a mudança pretendia, e invisível se ninguém contasse os testes.
+
 ## Busca de duplicata
 
 Buscado na fila por `excluir legacy`, `apagar legacy`, `remover legacy`, `deletar legacy`,

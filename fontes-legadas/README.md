@@ -111,3 +111,125 @@ Dos 4.043 arquivos de `legacy/`, **3.695 estão rastreados no git** e são recup
 
 Uma amostra determinística de 200 arquivos não preservados foi conferida na revisão: o blob de
 `HEAD` bate **byte a byte** com o disco em **200 de 200**. A recuperação por git é exata.
+
+---
+
+# 4. O README dos 6 objetivos — item a item, onde cada um sobrevive
+
+Esta seção foi acrescentada em 2026-08-26 a pedido do dono, que colou o conteúdo de
+`legacy/brain/README.md` (os 6 objetivos, os benchmarks, as frentes A–H, a bibliografia e a
+tabela de retratações) e pediu garantia de que nada dali se perde na exclusão de `legacy/`.
+
+**Veredito: nada se perde.** Abaixo, o que foi conferido e com qual comando.
+
+## 4.1 O documento em si
+
+`legacy/brain/README.md` já tem cópia **byte a byte fora do legado**, rastreada no git:
+
+| cópia | md5 |
+|---|---|
+| `legacy/brain/README.md` | `ea560fdcf271205a635ca6c5a17a366e` |
+| `research/tarefas/T-044/bundle/arquivos/obsidian/brain/README.md` | `ea560fdcf271205a635ca6c5a17a366e` |
+
+Comando: `md5sum legacy/brain/README.md research/tarefas/T-044/bundle/arquivos/obsidian/brain/README.md`
+e `diff` entre os dois (saída vazia).
+
+## 4.2 Os 25 arquivos de código citados como "Prova de Código"
+
+**Achado que só aparece agora: os links do próprio README já estão quebrados hoje**, antes de
+qualquer exclusão. O README aponta `codigo/spokebit/SpokeBitElevationFracV3.c`; o arquivo real
+está em `codigo/objetivos/obj_1_geracao_primos/codigos/spokebit/`. Restaurar do git seguindo os
+caminhos do README não acha nada. Por isso a tabela abaixo dá o **caminho real**.
+
+Comando que produziu a coluna `rastreado`: `git ls-files --error-unmatch <caminho>` para cada
+linha — **25 de 25 rastreados**.
+
+| citado no README | caminho real em `legacy/` |
+|---|---|
+| `SpokeBitElevationFracV3.c` | `brain/codigo/objetivos/obj_1_geracao_primos/codigos/spokebit/SpokeBitElevationFracV3.c` |
+| `v11_fusion_cayley.c` | `brain/codigo/shared/algoritmos/em_validacao_3/v11_fusion_cayley.c` |
+| `crt_primality_extensive.c` | `brain/codigo/objetivos/obj_2_verificacao_primalidade/codigos/crt_primality_extensive.c` |
+| `crt_generator_v3.c` | `brain/codigo/objetivos/obj_2_verificacao_primalidade/codigos/crt_generator_v3.c` |
+| `fatorador_crt_omp.c` | `brain/codigo/objetivos/obj_3_fatoracao_semiprimos/codigos/fatorador_hibrido/fatorador_crt_omp.c` |
+| `v32_rsa_cuda.cu` | `brain/codigo/pesquisas/_labs/codigos/v32_rsa_cuda.cu` |
+| `v45_kangaroo_ultimate_135.cu` | `brain/codigo/pesquisas/_labs/codigos/v45_kangaroo_ultimate_135.cu` |
+| `v47_algebraic_elevation.cu` | `brain/codigo/pesquisas/_labs/codigos/v47_algebraic_elevation.cu` |
+| `v43_puzzle135_spokebit_blocks.cu` | `brain/codigo/pesquisas/_labs/codigos/v43_puzzle135_spokebit_blocks.cu` |
+| `large_sieve_primorial.cpp` | `brain/codigo/pesquisas/uniformidade_tensorial_vaughan/codigo/large_sieve_primorial.cpp` |
+| `quarto_momento_prova.cpp` | `brain/codigo/pesquisas/uniformidade_tensorial_vaughan/codigo/quarto_momento_prova.cpp` |
+| `np_cm_transition.cpp` | `brain/codigo/pesquisas/primos_curva_eliptica/codigo/np_cm_transition.cpp` |
+| `funcao_L.cpp` | `brain/codigo/pesquisas/primos_curva_eliptica/codigo/funcao_L.cpp` |
+| `schoof.js` | `brain/codigo/pesquisas/primos_curva_eliptica/schoof.js` |
+| `analise_z2.py` | `brain/codigo/pesquisas/complexidade_np_bacias_crt/codigo/analise_z2.py` |
+| `orquestrador_transicao_fase.py` | `brain/codigo/pesquisas/complexidade_np_bacias_crt/codigo/orquestrador_transicao_fase.py` |
+| `cramer_crt.cpp` | `brain/codigo/pesquisas/ponte_mat_cs/codigo/cramer_crt.cpp` |
+| `termometro_m2.cpp` | `brain/codigo/pesquisas/ponte_mat_cs/codigo/termometro_m2.cpp` |
+| `red_team_rh.cpp` | `brain/codigo/pesquisas/ponte_mat_cs/codigo/red_team_rh.cpp` |
+| `weil_w0_v4.cpp` | `brain/codigo/pesquisas/ponte_mat_cs/codigo/weil_w0_v4.cpp` |
+| `duplicacao_final.cpp` | `brain/codigo/pesquisas/ponte_mat_cs/codigo/duplicacao_final.cpp` |
+| `validacao_forte_rh.cpp` | `brain/codigo/pesquisas/ponte_mat_cs/codigo/validacao_forte_rh.cpp` |
+| `sonda_rh_ultra.cpp` | `brain/codigo/pesquisas/ponte_mat_cs/codigo/sonda_rh_ultra.cpp` |
+| `ressonador_gaps.cpp` | `brain/codigo/pesquisas/primos_gaps/codigo/ressonador_gaps.cpp` |
+| `solver_bs_multi.py` | `brain/codigo/pesquisas/primos_gaps/codigo/solver_bs_multi.py` |
+
+Recuperar qualquer um:
+
+```bash
+git show f3d90fe:legacy/brain/codigo/objetivos/obj_1_geracao_primos/codigos/spokebit/SpokeBitElevationFracV3.c
+```
+
+`f3d90fe` é o `HEAD` de 2026-08-26, o último commit conferido com `legacy/` ainda na árvore.
+
+**Limite honesto:** depois da exclusão esses 25 arquivos deixam de ser arquivo de trabalho.
+Continuam recuperáveis por `git show`, exatos. É arqueologia, não perda — mesmo padrão já
+aceito em §2 para os scripts de Mertens.
+
+## 4.3 Os números dos benchmarks
+
+Cada tempo da tabela de recordes foi procurado em `research/` com `git grep -lI`. Todos
+aparecem: `191.480` (2 arquivos), `198.009` (3), `252.833` (2), `267.124` (2), `430.736` (5),
+`438.843` (2), `550.43` (10), `698.65` (11), `1.7 ns` (2). A afirmação numérica sobrevive na
+camada nova; não depende do legado.
+
+## 4.4 Bibliografia, artigos e documentos-espinha
+
+| item do README | onde sobrevive |
+|---|---|
+| `shared/referencias/referencias.md` | `fontes-legadas/brain/shared/referencias/referencias.md` (cópia byte a byte) |
+| `REGISTRY.md` (SSoT, claims e retratações) | `fontes-legadas/brain/REGISTRY.md` |
+| `ROADMAP.md` | `fontes-legadas/brain/ROADMAP.md` |
+| Bober · Lamzouri · Harper · Kowalski–Sawin · Julia–Spector | citados em `research/` (`git grep -lI`: 3, 10, 6, 6, 8/4 arquivos) |
+| `artigos/INDEX.md` e os 10 diretórios de preprint | **só em `legacy/artigos/`**, todos rastreados no git |
+
+**Limite honesto sobre os artigos:** `legacy/artigos/` não tem cópia em `fontes-legadas/` —
+os preprints são consumidores do brain, não origens declaradas no manifesto. Saem da árvore de
+trabalho na exclusão e voltam por `git show`. Se algum deles ainda estiver em redação ativa,
+isso precisa virar decisão explícita antes de apagar, não descoberta depois.
+
+## 4.5 O que a exclusão realmente perde (fecha §1–§3)
+
+Recontagem de 2026-08-26 com `comm -23` entre `find legacy -type f` e
+`git -c core.quotepath=false ls-files legacy`:
+
+- **4.043** arquivos em disco, **3.695** rastreados, **349** não rastreados;
+- dos 349, **305** são artefato de build (`.pyc`, `.exe`, `.aux`, `.log`, `.out`, `.bin`, `.cnf`);
+- os **44** restantes são exatamente os itens já registrados em §1 e §2: o submódulo
+  `CUDACyclone` (42 arquivos, incluindo o `.git/` interno) e as 2 sequências de Mertens.
+
+Nada fora dessa lista. Uma varredura anterior sugeriu que os dois
+`autocorrelação_longo_alcance.cpp` estariam soltos — **é falso alarme**: `git ls-files` os
+imprime com escape octal (`autocorrela\303\247\303\243o`), o que quebra a comparação textual
+ingênua. Ambos estão rastreados. Conferido com `git ls-files --error-unmatch`.
+
+`CUDACyclone` foi reconferido: `git status` limpo dentro do submódulo e `SESSAO.md`
+(139 linhas, a sessão de 2026-06-27 com os três bugfixes de Windows) **está rastreado no
+próprio upstream** — não é arquivo local sem publicar.
+
+## 4.6 O portão já não precisa de `legacy/`
+
+```
+node -e "...validateOwnership..."  →  manifesto valido | 630 registros | warnings: 0
+```
+
+Rodado em 2026-08-26 com `legacy/` ainda presente: o portão confere os 630 registros contra
+`fontes-legadas/` e passa. A dependência que `OP-414` mediu como bloqueante está liberada.

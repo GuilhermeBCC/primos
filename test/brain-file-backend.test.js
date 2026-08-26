@@ -105,8 +105,19 @@ test("rotas documentais continuam lendo arquivos do projeto", () => {
   assert.match(body.content, /C-046/);
 });
 
-test("frontend nao contem escrita nem segunda fonte estatica do grafo", () => {
-  const html = fs.readFileSync(caminhoLegado(path.resolve(__dirname, ".."), "index.html"), "utf8");
+// O segundo dos dois testes destes arquivos que nao sobrevive a exclusao de `legacy/`.
+// O alvo aqui e `legacy/index.html`, o visualizador autocontido do vault legado — NAO o
+// frontend vivo, que e `public/index.html` (ver `server.js`, onde as rotas `/brain` foram
+// retiradas). O visualizador nunca integrou o app: mostrava o vault ao lado dele. Some com a
+// pasta, e o teste da garantia dele some junto, o que esta certo.
+//
+// `skip` com motivo, e nao remocao: enquanto o legado existir a garantia continua sendo
+// exercitada, e quem rodar sem ele le por que o teste nao rodou.
+const FRONTEND_LEGADO = caminhoLegado(path.resolve(__dirname, ".."), "index.html");
+test("frontend nao contem escrita nem segunda fonte estatica do grafo", {
+  skip: fs.existsSync(FRONTEND_LEGADO) ? false : "legacy/index.html e o visualizador do vault legado, nao o frontend vivo (public/index.html): sai com a pasta",
+}, () => {
+  const html = fs.readFileSync(FRONTEND_LEGADO, "utf8");
   assert.doesNotMatch(html, /id=["']graph-data["']/);
   assert.doesNotMatch(html, /\/api\/brain\/claims["']/);
   assert.doesNotMatch(html, /data\/graph\.json/);

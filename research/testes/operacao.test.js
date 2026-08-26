@@ -187,6 +187,43 @@ test("montagem nao trunca e rejeita hash, propriedade e destino divergentes ante
   assert.deepEqual(fs.readdirSync(path.join(f.taskDir, "bundle")), []);
 });
 
+test("OP-427: build relata todas as fontes com hash divergente numa unica tentativa", async (t) => {
+  const f = await fixture(t);
+  fs.appendFileSync(f.legacy, "mudanca concorrente A\n");
+  fs.appendFileSync(f.migrated, "mudanca concorrente B\n");
+  assert.throws(
+    () => mountContext({ taskDir: f.taskDir, projectRoot: f.root, manifestPath: f.manifest, ownershipPath: f.ownership }),
+    (error) => {
+      assert.equal(error.code, "HASH_MISMATCH");
+      assert.equal(error.mismatches.length, 2);
+      assert.deepEqual(error.mismatches.map((item) => item.caminho).sort(), ["fontes/legado.md", "fontes/migrado.md"]);
+      assert.match(error.message, /2 divergencia\(s\)/);
+      return true;
+    },
+  );
+});
+
+test("OP-113: refresh atualiza somente hashes e preserva o trabalho manual do manifesto", async (t) => {
+  const f = await fixture(t);
+  const original = fs.readFileSync(f.manifest, "utf8")
+    .replace("Leia apenas as fontes congeladas e entregue na outbox.", "Leia apenas as fontes congeladas e entregue na outbox.\n\nLINHA MANUAL IRREPETIVEL.")
+    .replace("| fontes/ignorada.md | fora do escopo |", "| fontes/ignorada.md | fora do escopo |\n| escolha/manual.md | exclusao decidida pelo montador |");
+  fs.writeFileSync(f.manifest, original);
+  fs.appendFileSync(f.legacy, "mudanca legitima depois do plan\n");
+  fs.appendFileSync(f.migrated, "outra mudanca legitima\n");
+  const { refreshManifest } = require("../ferramentas/montar-contexto.js");
+  const refreshed = refreshManifest({ manifestPath: f.manifest, projectRoot: f.root });
+  assert.equal(refreshed.changes.length, 2);
+  const after = fs.readFileSync(f.manifest, "utf8");
+  assert.match(after, /LINHA MANUAL IRREPETIVEL/);
+  assert.match(after, /escolha\/manual\.md \| exclusao decidida pelo montador/);
+  assert.match(after, new RegExp(hashFile(f.legacy)));
+  assert.match(after, new RegExp(hashFile(f.migrated)));
+  const mounted = mountContext({ taskDir: f.taskDir, projectRoot: f.root, manifestPath: f.manifest, ownershipPath: f.ownership });
+  assert.equal(mounted.sources.length, 2);
+  assert.equal(refreshManifest({ manifestPath: f.manifest, projectRoot: f.root }).changes.length, 0, "segunda rodada e idempotente");
+});
+
 test("OP-394: ferramenta congelada fecha transitivamente os requires relativos e carrega", (t) => {
   const raiz = temporaryRoot(t), arquivos = path.join(raiz, "arquivos");
   const fila = ["research/ferramentas/labs.js"], vistos = new Set();
@@ -984,7 +1021,7 @@ test("livelock: dois atores no mesmo muro NAO recebem uma ordem impossivel, e bl
     let r = await despertar({ root, ator: "agente-1", reservar: true });
     assert.equal(r.ordem.tarefa, "T-800");
     assert.equal(r.ordem.papel, "agente-cientifico");
-    r = await despertar({ root, ator: "agente-2", reservar: true });
+    r = await despertar({ root, ator: "agente-2" });
     assert.equal(r.ordem.tarefa, "T-801", "barrado em T-800, o ator recebe a proxima servivel");
     assert.ok(r.recusadas.some((x) => x.id === "T-800" && /montagem em curso por agente-1/.test(x.motivo)));
 
@@ -1001,11 +1038,12 @@ test("livelock: dois atores no mesmo muro NAO recebem uma ordem impossivel, e bl
       "o muro em T-800 continua nomeado em recusadas, so nao vira mais a ordem servida",
     );
 
-    // Dois barrados distintos: T-800 deixa de ser invisivel PARA ELES e vira ordem do
-    // diretor, que tem a saida lateral para `bloqueada`.
+    // Dois barrados distintos: para ELES T-800 passa a constar como esgotada — a rota ao
+    // diretor esta armada. Continua sem esconder a fila: T-801 e servivel e vem antes, e a
+    // ordem do diretor so aparece quando nao ha mais nada (medido no teste "muro").
     r = await despertar({ root, ator: "agente-2" });
-    assert.equal(r.ordem.tarefa, "T-800");
-    assert.equal(r.ordem.papel, "diretor");
+    assert.equal(r.ordem.tarefa, "T-801");
+    assert.ok(r.recusadas.some((x) => x.id === "T-800" && /sem ator elegivel \(esgotamento\)/.test(x.motivo)));
 
     // Mas o DONO da montagem continua recebendo a propria montagem. O esgotamento e por
     // ator: enquanto a leitura era global, dois julgadores apenas acordando anunciavam "sem
@@ -1414,6 +1452,16 @@ test("OP-174: bundle congela codigo e dados somente de outbox concluida", async 
   fs.writeFileSync(path.join(parent, "tarefa.md"), "---\ntarefa_id: T-900\nestado_operacional: executando\n---\n\n# Produtora\n");
   const { artefatoOutboxConcluida } = require("../ferramentas/montar-contexto.js");
   assert.equal(artefatoOutboxConcluida(f.root, "research/tarefas/T-900/outbox/contagem.py"), null);
+});
+
+test("OP-370: executor recebe a pergunta de transferencia antes de entregar", async (t) => {
+  const f = await fixture(t);
+  mountContext({ taskDir: f.taskDir, projectRoot: f.root, manifestPath: f.manifest, ownershipPath: f.ownership });
+  const instrucoes = fs.readFileSync(path.join(f.taskDir, "bundle", "instrucoes.md"), "utf8");
+  assert.match(instrucoes, /estrutura abstrata deste resultado se aplica a outra frente/i);
+  assert.match(instrucoes, /frentes candidatas/i);
+  assert.match(instrucoes, /risco de falsa analogia/i);
+  assert.match(fs.readFileSync(path.join(PROJECT_ROOT, "research", "governanca", "papeis", "agente-cientifico.md"), "utf8"), /Responda `sim` ou `não`/);
 });
 
 test("a ordem entrega ao papel as oportunidades abertas que o alcancam, por declaracao ou por mencao", () => {
@@ -1907,8 +1955,11 @@ test("OP-312: executor que tambem montou pode retomar devolvida sem afrouxar a p
   });
   assert.equal(readTask(root, "T-986").state.status, "resultado_entregue");
   const { selecionar } = require("../ferramentas/despertar.js");
+  // O assert que importa e o `entregar` acima nao ter lancado: `agente-solo` montou,
+  // reivindicou e executou a MESMA tarefa. A checagem abaixo so confirma que a selecao
+  // tambem nao o recusa em nenhuma das faixas que ela cobre.
   const semColisao = selecionar(root, "agente-solo", { ignorarLease: true });
-  assert.equal(semColisao.recusadas.some((x) => x.id === "T-986" && /ator_montagem/.test(x.motivo)), false, "a colisao por ator_montagem saiu junto com o papel");
+  assert.equal(semColisao.recusadas.some((x) => x.id === "T-986"), false, "nenhuma recusa sobrou contra quem montou e executou");
 });
 
 // A exclusao que ENTROU no lugar de `executor != montador`: montar e a etapa 0 de executar,
@@ -1934,6 +1985,63 @@ test("quem julgou a entrega nao monta o contexto do conserto", async (t) => {
   // nao e julga-lo, e barra-lo aqui devolveria a livelock que a aposentadoria eliminou.
   const remontada = await transitionTask(root, "T-987", "contexto_pronto", { ator: "executor-987" });
   assert.equal(remontada.state.status, "contexto_pronto");
+});
+
+// Os OUTROS TRES julgadores. Uma revisao por mutacao mostrou que trocar
+// `julgadoresDaEntrega` por `criticoAbriu` em `exigirSeparacao` deixava a suite inteira
+// verde: o unico ator testado tinha entrado em `em_revisao`, e os termos de OP-219 (quem
+// FECHA o merito), OP-077 (quem DEVOLVE) e OP-354 (quem BLOQUEIA pelo rito) nao eram
+// exercitados por ninguem.
+test("nenhum dos quatro julgadores monta: quem abre, quem fecha, quem devolve, quem bloqueia", async (t) => {
+  const raiz = temporaryRoot(t), root = path.join(raiz, "tarefas");
+  await entregar(root, "T-988", "Quatro julgadores distintos", "exec-988");
+  await transitionTask(root, "T-988", "em_revisao", { reason: "abre merito", ator: "critico-abre" });
+  escreverParecer(raiz, "T-988", { severidade: "menor" });
+  await transitionTask(root, "T-988", "em_conformidade", { reason: "fecha merito", ator: "critico-fecha" });
+  await transitionTask(root, "T-988", "devolvida", { reason: "defeito formal", ator: "integrador-devolve" });
+  await transitionTask(root, "T-988", "bloqueada", { reason: "o defeito nao cabe nesta tarefa", ator: "diretor-988", oportunidade: "OP-988" });
+  await transitionTask(root, "T-988", "contexto_pendente", { reason: "reescopada" });
+
+  // A porta que importa e `montando_contexto`: e ali que o bundle e de fato congelado, e
+  // `contexto_pronto` e so a assinatura. Barrar apenas na assinatura deixaria o julgador
+  // escolher todas as fontes e pedir a um terceiro que carimbasse.
+  for (const julgador of ["critico-abre", "critico-fecha", "integrador-devolve"]) {
+    await assert.rejects(
+      transitionTask(root, "T-988", "montando_contexto", { ator: julgador }),
+      (e) => e.code === "SEPARACAO_VIOLADA",
+      `${julgador} julgou e nao pode montar`,
+    );
+  }
+  await transitionTask(root, "T-988", "montando_contexto", { ator: "exec-988" });
+  recongelarProva(root, "T-988");
+  // Assinatura de terceiro tambem nao: quem assina `contexto_pronto` e quem montou, ou a
+  // proveniencia da selecao de fontes — unico controle que restou no lugar da separacao —
+  // grava o ator errado.
+  await assert.rejects(
+    transitionTask(root, "T-988", "contexto_pronto", { ator: "outro-qualquer" }),
+    (e) => e.code === "SEPARACAO_VIOLADA" && /esta assinando por ele/.test(e.message),
+  );
+  await transitionTask(root, "T-988", "contexto_pronto", { ator: "exec-988" });
+  assert.equal(readTask(root, "T-988").state.status, "contexto_pronto");
+});
+
+// OP-354: quem sai por `em_conformidade -> bloqueada` julgou o rito e nomeou o defeito. Ate
+// 2026-08-26 ele nao era registrado como julgador em lugar nenhum, e o fluxo lhe oferecia
+// montar e executar o conserto do defeito que ele mesmo apontou.
+test("quem bloqueou pelo rito tambem nao monta o conserto", async (t) => {
+  const raiz = temporaryRoot(t), root = path.join(raiz, "tarefas");
+  await entregar(root, "T-989", "Bloqueio pelo rito", "exec-989");
+  await transitionTask(root, "T-989", "em_revisao", { reason: "abre merito", ator: "critico-989" });
+  escreverParecer(raiz, "T-989", { severidade: "menor" });
+  await transitionTask(root, "T-989", "em_conformidade", { reason: "merito julgado", ator: "critico-989" });
+  await transitionTask(root, "T-989", "bloqueada", { reason: "defeito no bundle, fora da outbox", ator: "integrador-989", oportunidade: "OP-989" });
+  await transitionTask(root, "T-989", "contexto_pendente", { reason: "reescopada" });
+  await assert.rejects(
+    transitionTask(root, "T-989", "montando_contexto", { ator: "integrador-989" }),
+    (e) => e.code === "SEPARACAO_VIOLADA",
+  );
+  await transitionTask(root, "T-989", "montando_contexto", { ator: "exec-989" });
+  assert.equal(readTask(root, "T-989").state.status, "montando_contexto");
 });
 
 test("OP-221, OP-241, OP-338, OP-383, OP-387, OP-390 e OP-413: separacao sem barrar o executor original", async (t) => {
@@ -2196,7 +2304,7 @@ test("muro: nao esconde a fila servivel, E chega ao diretor quando nao ha o que 
     // Dois atores distintos batem no mesmo muro e sao barrados: e a definicao do muro depois
     // que a faixa ganhou dono. A recusa grava tentativa — sem isso a contagem nunca sobe e a
     // tarefa nao chega a ninguem.
-    for (const ator of ["agente-1", "agente-2"]) await despertar({ root, ator, reservar: true });
+    for (const ator of ["agente-1", "agente-2"]) await despertar({ root, ator });
 
     // Propriedade 1 (OP-099): o muro nao pode esconder a fila. Antes do conserto, este ramo
     // fazia `return` e o terceiro ator recebia uma ordem impossivel com trabalho servivel
@@ -2896,11 +3004,20 @@ test("OP-404: tarefa sem ator elegivel escala ao diretor, em vez de sumir da fil
     // Segunda passada: dois barrados distintos batem ATORES_ANTES_DE_ESCALAR. A tarefa
     // deixa de ser invisivel e vira ordem do diretor -- que tem a saida lateral para
     // `bloqueada` (fora de EXIGEM_ATOR, entao a separacao nao a barra).
-    r = await despertar({ root, ator: "terceiro-405" });
+    //
+    // O esgotamento e servido a quem esta BARRADO. Ate 2026-08-26 a leitura era global e a
+    // tarefa sumia da fila de TODO MUNDO: um ator perfeitamente elegivel recebia
+    // "sem ator elegivel", sendo ele proprio o ator elegivel. `terceiro-405` e esse caso, e
+    // a asercao logo abaixo e a guarda contra a volta do defeito.
+    r = await despertar({ root, ator: "exec-405" });
     assert.equal(r.ordem.tarefa, "T-405");
     assert.equal(r.ordem.papel, "diretor");
     assert.equal(r.ordem.proximo_estado, null, "reservar nao pode julgar qual saida cabe");
     assert(/sem ator elegivel/.test(r.ordem.titulo), r.ordem.titulo);
+
+    r = await despertar({ root, ator: "terceiro-405" });
+    assert.equal(r.ordem.tarefa, "T-405");
+    assert.equal(r.ordem.papel, "revisor-integrador", "ator elegivel recebe a ordem real, nao o esgotamento alheio");
   } finally {
     fs.rmSync(raiz, { recursive: true, force: true });
   }

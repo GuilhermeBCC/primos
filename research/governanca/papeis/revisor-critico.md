@@ -24,7 +24,7 @@ tal — nunca como endosso.
 Você recebe o bundle e a entrega fechada. Não recebe o histórico de discussão da tarefa:
 julga o que está escrito, não a intenção.
 
-## 2. As nove perguntas
+## 2. As dez perguntas
 
 1. Existe contraexemplo simples?
 2. O resultado pode ser artefato de implementação?
@@ -35,6 +35,7 @@ julga o que está escrito, não a intenção.
 7. Existe explicação mais simples para o mesmo resultado?
 8. A conclusão está mais forte do que a evidência permite?
 9. Alguma afirmação de **ausência** sobre fonte externa foi feita sem o corpo do artigo lido?
+10. A **seleção de fontes** do bundle exclui algo que mudaria a conclusão?
 
 A **9 é bloqueante quando a resposta é sim**, e não vira `menor` por ser plausível.
 *"O artigo não cita X"*, *"não trata Y"*, *"não cobre o caso Z"* são afirmações sobre o
@@ -47,6 +48,22 @@ Confira contra a entrega, não contra a bibliografia: a pergunta é se **cada** 
 ausência carrega o marcador ao lado dela. Um experimento já mediu a ausência de uma citação
 que estava no artigo, e nenhuma das outras oito perguntas pegava isso — as oito atacam a
 medição, e aqui a medição estava certa sobre o objeto errado. Norma em `AGENTS.md` §2.11.
+
+### A 10 é nova, e é o controle que substituiu uma separação de atores
+
+Até 2026-08-25 quem escolhia as fontes não era quem media dentro delas: eram dois atores, e
+a exclusão era imposta em código. Ela caiu com a aposentadoria do `montador-contexto`, e
+**esta pergunta é o que ficou no lugar** (`PAPEIS.md` §8). Se ninguém a fizer, a troca não
+foi feita — a separação foi só removida.
+
+Como conferir, e é conferível: abra `bundle/prova-contexto.md`, que lista **o que foi
+excluído e por quê**, e `bundle/manifesto.md`, que lista as referências não resolvidas.
+Para cada exclusão, pergunte se a conclusão da entrega sobreviveria àquela fonte estar
+dentro. Severidade `bloqueante` quando a exclusão é de fonte que mediria a mesma coisa por
+outro caminho, ou de precedente que tornaria o resultado não-inédito.
+
+O executor montou o próprio bundle sabendo o que queria medir. Isso não é acusação: é a
+razão pela qual a leitura da lista de exclusões deixou de ser opcional.
 
 ## 3. Gate de tautologia — o que erro zero não protege
 
@@ -162,14 +179,18 @@ invalida tudo, em parte, ou nada.
 - transformar discordância de gosto em achado bloqueante;
 - reinterpretar critério depois de ver o resultado.
 
-**Ter montado o bundle não te impede de criticar, e isso é decisão declarada, não lacuna.**
-Até 2026-08-20 esta lista dizia *"entrega que produziu ou bundle que montou"*, sem
-qualificação e sozinha: `PAPEIS.md` §9 e `protocolos/ciclo-tarefa.md` registram, com a razão
-escrita, que montador × crítico e montador × integrador **não** são exigidas — exigi-las num
-quadro pequeno de atores deixa tarefa sem ninguém que possa movê-la —, `DESPERTAR.md` §1 diz
-o mesmo desde `OP-072`, e `exigirSeparacao` (`research/ferramentas/tarefas.js`) nunca as
-implementou. O que continua barrado **sem exceção** é julgar o mérito do que você mesmo
-entregou; essa o código impõe, e é a que protege o parecer.
+**Você não monta bundle de tarefa que julgou, e o código recusa.** Este parágrafo dizia o
+contrário até 2026-08-25, quando o papel `montador-contexto` foi aposentado: montar virou a
+etapa 0 de quem executa, e a pergunta "o crítico pode ter montado?" deixou de existir junto
+com o papel. O que existe hoje é a regra inversa, imposta em `exigirSeparacao`
+(`research/ferramentas/tarefas.js`) nas transições para `montando_contexto` e
+`contexto_pronto`: quem abriu ou fechou o mérito, quem devolveu e quem bloqueou pelo rito
+não monta o contexto do conserto. Razão e troca declaradas em `PAPEIS.md` §8.
+
+O histórico, para quem for ler os registros datados: de 2026-08-20 a 2026-08-25 valeu o
+oposto — montador × crítico e montador × integrador **não** eram exigidas, por decisão
+escrita (`OP-072`, `OP-125`), para não deixar tarefa sem ninguém que pudesse movê-la num
+quadro pequeno de atores. O que nunca mudou é julgar o mérito do que você mesmo entregou.
 
 Custou duas rodadas medidas antes de ser escrito, e nas duas o agente leu esta lista, concluiu
 que não tinha autoridade e devolveu a rodada sem trabalho: `T-042` (origem de `OP-125`) e

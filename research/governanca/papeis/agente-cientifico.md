@@ -244,6 +244,11 @@ como evidência contra a hipótese.
 Preserve limitações e o que ficou fora do escopo. Não promova a própria conclusão: quem
 julga mérito é o `revisor-critico`, quem integra é o `revisor-integrador`.
 
+Feche toda entrega respondendo: **a estrutura abstrata deste resultado se aplica a outra
+frente?** Responda `sim` ou `não`. Se sim, registre a estrutura abstrata, as frentes
+candidatas, o custo real de testar e o risco de falsa analogia. Transferência gera hipótese,
+não prova. Se não, uma frase com a razão basta.
+
 ## 9. Faltou contexto na etapa 1: devolva com ponto-alvo
 
 Não invente, e não volte a procurar no repositório — a etapa 0 acabou quando o bundle

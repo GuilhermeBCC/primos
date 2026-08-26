@@ -5,7 +5,7 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: divergencia-nao-comparada
-estado: aberta
+estado: encerrada
 origem: T-096
 papel_alvo: montador-contexto
 criado_em: 2026-08-24
@@ -14,7 +14,7 @@ medido_em:
   - research/tarefas/T-096/bundle/arquivos/research/governanca/papeis/agente-cientifico.md@9307acc851c8
   - research/tarefas/T-096/bundle/instrucoes.md@7f1b99fd7a43
   - research/tarefas/T-096/bundle/papel.md@0ac97eba949a
-atualizado_em: 2026-08-24
+atualizado_em: 2026-08-26
 ---
 
 # OP-370 — a pergunta de transferencia entre frentes que revisor-integrador.md secao 10 exige de toda entrega integrada nao existe em bundle nenhum nem em agente-cientifico.md: T-096 chega a em_conformidade com zero ocorrencia de 'estrutura abstrata', 'frentes candidatas' ou 'risco de falsa analogia'
@@ -92,4 +92,11 @@ diferente; `OP-176` mede `AGENTS.md` inalcancavel por bundle. Nenhuma cobre a se
 
 ## Decisão
 
-<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+**Encerrada em 2026-08-26.** A pergunta de transferência agora está no papel do executor e é
+injetada em `bundle/instrucoes.md` durante toda montagem, inclusive quando o manifesto foi
+escrito manualmente. A entrega responde `sim` ou `não`; no ramo positivo registra estrutura,
+frentes candidatas, custo real e risco de falsa analogia.
+
+O comando `node --test --test-name-pattern "OP-370|OP-174|OP-249 OP-251 OP-344"
+research/testes/operacao.test.js` passou **3/3**. A regressão lê o bundle montado e confere os
+três elementos que antes tinham zero ocorrência.

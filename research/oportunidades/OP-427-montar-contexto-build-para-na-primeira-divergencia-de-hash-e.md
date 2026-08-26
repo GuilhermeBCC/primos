@@ -5,7 +5,7 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe: divergencia-nao-comparada
-estado: aberta
+estado: encerrada
 origem: T-081 via RC-T-081
 papel_alvo: diretor
 criado_em: 2026-08-26
@@ -89,4 +89,14 @@ Nao encontrei oportunidade aberta que peca o **relatorio agregado** de divergenc
 
 ## Decisão
 
-<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+**Encerrada em 2026-08-26.** A montagem continua falhando fechada quando qualquer hash
+diverge, mas agora percorre todas as fontes antes de lançar `HASH_MISMATCH`. O erro carrega o
+conjunto em `error.mismatches` e imprime, por ocorrência, caminho, classe da guarda, hash
+esperado e hash atual.
+
+O comando `node --test --test-name-pattern "OP-427|montagem nao trunca"
+research/testes/operacao.test.js` passou **2/2**. A regressão altera simultaneamente duas das
+fontes do manifesto e confere que ambas aparecem na mesma tentativa.
+
+`OP-113` e `OP-408` permanecem abertas: o relatório agregado reduz os ciclos de diagnóstico,
+mas não elimina a janela `plan → build` nem muda o grão protegido de arquivo para região.

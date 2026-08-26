@@ -764,13 +764,16 @@ async function recoverTask(root, id, options = {}) {
 
 async function transitionTask(root, id, status, options = {}) {
   const directory = taskDirectory(root, id); const leaseDir = path.join(directory, "lease", "mutacao");
-  const lease = await acquireLease(leaseDir, { owner: options.owner, waitMs: options.waitMs ?? 5_000, ttlMs: options.ttlMs });
+  // Conferencia percorre esta MESMA funcao e para antes do primeiro efeito persistente.
+  // Nao adquire nem a lease de mutacao: perguntar se uma porta passa nao pode deixar rastro.
+  const lease = options.dryRun ? null : await acquireLease(leaseDir, { owner: options.owner, waitMs: options.waitMs ?? 5_000, ttlMs: options.ttlMs });
   let claimed = null;
   try {
     let current;
     try { current = readTask(root, id); }
     catch (error) {
       if (error.code !== "PROJECTION_MISMATCH") throw error;
+      if (options.dryRun) throw error;
       current = repairTaskProjection(root, id);
     }
     const existing = options.eventId && current.events.find((event) => event.eventId === options.eventId);
@@ -799,7 +802,12 @@ async function transitionTask(root, id, status, options = {}) {
       }
     }
     if (status === "contexto_pronto") validateBundleReady(directory, id);
-    if (status === "reivindicada") claimed = await acquireLease(path.join(directory, "lease"), { owner: options.owner || options.ator, waitMs: 0, ttlMs: options.claimTtlMs ?? 300_000 });
+    if (status === "reivindicada") {
+      if (options.dryRun) {
+        const ativa = leaseAtiva(directory);
+        if (ativa) throw taskError("LEASE_BUSY", `Lease viva de ${ativa.owner || "ator desconhecido"} ate ${ativa.expira_em}.`);
+      } else claimed = await acquireLease(path.join(directory, "lease"), { owner: options.owner || options.ator, waitMs: 0, ttlMs: options.claimTtlMs ?? 300_000 });
+    }
     // `resultado_entregue` voltou a ter UMA porta de entrada, `executando ->`, desde que a
     // devolucao passou a apontar para `devolvida` (T-070). A excecao de OP-077 — que dispensava
     // a claim lease quando quem entrava era o integrador devolvendo — deixou de ter o que
@@ -913,6 +921,7 @@ async function transitionTask(root, id, status, options = {}) {
         throw taskError("PARECER_BLOQUEANTE_ABERTO", `${id} tem parecer bloqueante aberto: ${travas.map((p) => p.arquivo).join(", ")}. Resolva o parecer com 'node research/ferramentas/revisao-critica.js resolver --arquivo <parecer> --ator <voce> --motivo \"<o que mudou no mundo>\"' (ou 'retirar', se o achado nao procede) depois de enactar o menor conserto, ou leve a tarefa a 'bloqueada' com --oportunidade; ${status} por cima do bloqueio apagaria a medicao que o parecer registrou.`);
       }
     }
+    if (options.dryRun) return { ok: true, modo: "SEM ESCREVER", id, estado_anterior: previous, estado_destino: status, ator: atorEfetivo || null };
     const event = { version: 1, taskId: id, seq: current.events.length + 1, eventId: options.eventId || crypto.randomUUID(), at: options.at || new Date().toISOString(), type: "tarefa.transicao", payload: { estado_anterior: previous, estado_destino: status, motivo: options.reason || "Transicao operacional.", ...(atorEfetivo ? { ator: atorEfetivo } : {}), ...(options.oportunidade ? { oportunidade: options.oportunidade } : {}), ...(bloqueioSuperado ? { superou_bloqueio: bloqueioSuperado } : {}), ...(options.porCriterioDeMorte ? { por_criterio_de_morte: "sim" } : {}), ...(status === "devolvida" ? { outbox_sha256: digestOutbox(directory) } : {}) }, prevHash: current.events.at(-1).hash };
     event.hash = eventHash(event); appendEvent(directory, event);
     const meta = current.projection.metadata;
@@ -927,7 +936,7 @@ async function transitionTask(root, id, status, options = {}) {
       try { releaseLease(path.join(directory, "lease"), claimed.token); } catch {}
     }
     throw error;
-  } finally { releaseLease(leaseDir, lease.token); }
+  } finally { if (lease) releaseLease(leaseDir, lease.token); }
 }
 
 function parseFlags(argv) {
@@ -943,7 +952,7 @@ function parseFlags(argv) {
 async function main(argv = process.argv.slice(2)) {
   const { command, flags } = parseFlags(argv); if (!flags.root) throw taskError("INVALID_ARGUMENT", "--root e obrigatorio."); let result;
   if (command === "create") result = await createTask(flags.root, { id: flags.id, title: flags.title, role: flags.role, objective: flags.objective, instructions: flags.instructions, lab: flags.lab, classe: flags.classe, prioridade: flags.prioridade, morte: flags.morte, isencaoMorte: flags["isencao-morte"] });
-  else if (command === "transition") result = await transitionTask(flags.root, flags.id, flags.status, { reason: flags.reason, ator: flags.ator, oportunidade: flags.oportunidade, superarBloqueio: flags["superar-bloqueio"], porCriterioDeMorte: flags["por-criterio-de-morte"], eventId: flags["event-id"], owner: flags.owner, claimToken: flags["claim-token"], claimTtlMs: flags["claim-ttl-ms"] ? Number(flags["claim-ttl-ms"]) : undefined });
+  else if (command === "transition") result = await transitionTask(flags.root, flags.id, flags.status, { reason: flags.reason, ator: flags.ator, oportunidade: flags.oportunidade, superarBloqueio: flags["superar-bloqueio"], porCriterioDeMorte: flags["por-criterio-de-morte"], eventId: flags["event-id"], owner: flags.owner, claimToken: flags["claim-token"], claimTtlMs: flags["claim-ttl-ms"] ? Number(flags["claim-ttl-ms"]) : undefined, dryRun: flags["dry-run"] === true || flags["dry-run"] === "true" || flags.conferir === true || flags.conferir === "true" });
   else if (command === "list") result = listTasks(flags.root, { status: flags.status ? flags.status.split(",") : undefined });
   else if (command === "recover") result = await recoverTask(flags.root, flags.id);
   else if (command === "show") result = readTask(flags.root, flags.id);

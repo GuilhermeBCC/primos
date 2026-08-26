@@ -14,7 +14,7 @@ const os = require("node:os");
 const path = require("node:path");
 const test = require("node:test");
 const { acquireLease, readLease, releaseLease, renewLease } = require("../ferramentas/lease.js");
-const { atoresDe, createTask, ESTADOS_VIVOS, listTasks, parseFlags, readTask, recoverTask, taskContractDigest, transitionTask } = require("../ferramentas/tarefas.js");
+const { atoresDe, createTask, ESTADOS_VIVOS, leaseAtiva, listTasks, parseFlags, readTask, recoverTask, taskContractDigest, transitionTask } = require("../ferramentas/tarefas.js");
 const { despertar, prioridadeEfetiva, selecionar } = require("../ferramentas/despertar.js");
 const { classeDaOportunidade, planejar, triar } = require("../ferramentas/planejar.js");
 const { aferir, digestDe, formatarDeclaracao, resumo } = require("../ferramentas/evidencia.js");
@@ -222,6 +222,47 @@ test("OP-113: refresh atualiza somente hashes e preserva o trabalho manual do ma
   const mounted = mountContext({ taskDir: f.taskDir, projectRoot: f.root, manifestPath: f.manifest, ownershipPath: f.ownership });
   assert.equal(mounted.sources.length, 2);
   assert.equal(refreshManifest({ manifestPath: f.manifest, projectRoot: f.root }).changes.length, 0, "segunda rodada e idempotente");
+});
+
+test("OP-231: conferir transicao percorre a porta sem evento, projecao ou claim lease", async (t) => {
+  const f = await fixture(t);
+  const tasks = path.dirname(f.taskDir);
+  await transitionTask(tasks, "T-007", "contexto_pendente");
+  await transitionTask(tasks, "T-007", "montando_contexto", { ator: "montador-007" });
+  fs.writeFileSync(f.manifest, fs.readFileSync(f.manifest, "utf8").replace(
+    /^tarefa_sha256: [0-9a-f]{64}$/m,
+    `tarefa_sha256: ${hashFile(path.join(f.taskDir, "tarefa.md"))}`,
+  ));
+  mountContext({ taskDir: f.taskDir, projectRoot: f.root, manifestPath: f.manifest, ownershipPath: f.ownership });
+  await transitionTask(tasks, "T-007", "contexto_pronto", { ator: "montador-007" });
+  const eventos = path.join(f.taskDir, "eventos");
+  const beforeEvents = fs.readdirSync(eventos).sort();
+  const beforeTask = fs.readFileSync(path.join(f.taskDir, "tarefa.md"));
+
+  const check = await transitionTask(tasks, "T-007", "reivindicada", { ator: "executor-007", dryRun: true });
+  assert.equal(check.modo, "SEM ESCREVER");
+  assert.deepEqual(fs.readdirSync(eventos).sort(), beforeEvents);
+  assert.deepEqual(fs.readFileSync(path.join(f.taskDir, "tarefa.md")), beforeTask);
+  assert.equal(leaseAtiva(f.taskDir), null);
+
+  const cli = spawnSync(process.execPath, [
+    path.join(PROJECT_ROOT, "research", "ferramentas", "tarefas.js"), "transition",
+    "--root", tasks, "--id", "T-007", "--status", "reivindicada", "--ator", "executor-007", "--conferir",
+  ], { encoding: "utf8" });
+  assert.equal(cli.status, 0, cli.stderr);
+  assert.match(cli.stdout, /SEM ESCREVER/);
+  assert.deepEqual(fs.readdirSync(eventos).sort(), beforeEvents, "CLI conferir tambem nao cria evento");
+  assert.equal(leaseAtiva(f.taskDir), null, "CLI conferir tambem nao adquire claim lease");
+
+  await assert.rejects(
+    transitionTask(tasks, "T-007", "concluida", { ator: "integrador-007", reason: "sondagem invalida", dryRun: true }),
+    (error) => error.code === "INVALID_TRANSITION",
+  );
+  assert.deepEqual(fs.readdirSync(eventos).sort(), beforeEvents, "guarda recusada tambem nao escreve");
+
+  const real = await transitionTask(tasks, "T-007", "reivindicada", { ator: "executor-007", claimTtlMs: 600_000 });
+  assert.equal(real.state.status, "reivindicada");
+  assert.equal(fs.readdirSync(eventos).length, beforeEvents.length + 1);
 });
 
 test("OP-394: ferramenta congelada fecha transitivamente os requires relativos e carrega", (t) => {

@@ -11,17 +11,22 @@ atualizado_em: 2026-08-26
 
 > Projecao regeneravel por `node research/ferramentas/zeladoria.js fila`. Nao edite.
 
-**Abertas: 1.** Esta fila termina toda rodada em zero — ver
+**Abertas: 0.** Esta fila termina toda rodada em zero — ver
 [[research/governanca/papeis/zelador.md]].
 
 | item | alvo do conserto | titulo |
 |---|---|---|
-| Z-001 | `AGENTS.md` | um achado de norma com titulo suficientemente longo para passar |
+| — | — | *fila zerada* |
 
-## Fechadas: 0
+## Fechadas: 6
 
 Ficam listadas para que `promovida` sem oportunidade seja visivel — ver `F6`.
 
 | item | estado | oportunidade |
 |---|---|---|
-| — | — | — |
+| Z-001 | promovida | `OP-414` |
+| Z-002 | resolvida | — |
+| Z-003 | resolvida | — |
+| Z-004 | resolvida | — |
+| Z-005 | resolvida | — |
+| Z-006 | resolvida | — |

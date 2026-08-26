@@ -1,0 +1,133 @@
+# T-113 — Q(W) restrita por C2 contra Q(W) sobre os sete W
+
+Gerado por outbox/codigo/reconciliacao.js. Entradas hardcoded de tabela congelada no
+bundle; nenhuma leitura de repositorio, nenhuma medicao nova.
+
+## Ground truth (papel, secao 3) — A e Q recomputados contra as colunas publicadas
+
+### grade primaria (RES-T-107 sec. 3.2) — falhas: 0 em 14 celulas
+
+| W (d) | m | min | P25 | P75 | max | A recomp | A pub | bate | Q recomp | Q pub | bate |
+|--:|--:|--:|--:|--:|--:|--:|--:|---|--:|--:|---|
+| 0.5 | 2 | 0.5 | 0.78 | 1.33 | 1.6 | 3.2 | 3.2 | sim | 1.71 | 1.71 | sim |
+| 1 | 3 | 1 | 1.15 | 2 | 2.7 | 2.7 | 2.7 | sim | 1.74 | 1.74 | sim |
+| 2 | 4 | 1.2 | 1.57 | 5.9 | 9.8 | 8.17 | 8.17 | sim | 3.75 | 3.75 | sim |
+| 3 | 5 | 1.5 | 3.2 | 10 | 13.7 | 9.13 | 9.13 | sim | 3.13 | 3.13 | sim |
+| 5 | 5 | 8.7 | 11.7 | 12.5 | 15.4 | 1.77 | 1.77 | sim | 1.07 | 1.07 | sim |
+| 7 | 5 | 10.2 | 10.5 | 16.8 | 20.8 | 2.04 | 2.04 | sim | 1.6 | 1.6 | sim |
+| 10 | 5 | 7.2 | 7.3 | 15.7 | 17.7 | 2.46 | 2.46 | sim | 2.15 | 2.15 | sim |
+
+### oito pontos (RES-T-107 sec. 3.1) — falhas: 0 em 14 celulas
+
+| W (d) | m | min | P25 | P75 | max | A recomp | A pub | bate | Q recomp | Q pub | bate |
+|--:|--:|--:|--:|--:|--:|--:|--:|---|--:|--:|---|
+| 0.5 | 8 | 2.8 | 14.63 | 27.32 | 46.4 | 16.57 | 16.57 | sim | 1.87 | 1.87 | sim |
+| 1 | 8 | 1.5 | 10.65 | 27.57 | 44.9 | 29.93 | 29.93 | sim | 2.59 | 2.59 | sim |
+| 2 | 8 | 9.6 | 13.63 | 28.55 | 41.8 | 4.35 | 4.35 | sim | 2.1 | 2.1 | sim |
+| 3 | 8 | 9.6 | 17.52 | 24.33 | 27.4 | 2.85 | 2.85 | sim | 1.39 | 1.39 | sim |
+| 5 | 8 | 9.6 | 15.28 | 23.45 | 27.4 | 2.85 | 2.85 | sim | 1.54 | 1.54 | sim |
+| 7 | 8 | 9.6 | 16.7 | 22.9 | 23.3 | 2.43 | 2.43 | sim | 1.37 | 1.37 | sim |
+| 10 | 8 | 9.6 | 16.7 | 20.45 | 22.9 | 2.39 | 2.39 | sim | 1.22 | 1.22 | sim |
+
+TOTAL DE FALHAS DE GROUND TRUTH: 0 em 28 celulas.
+
+## Guarda de RES-T-106 secao 1.4 (m >= 3)
+
+- primaria: reprova 0.5d
+- oito pontos: reprova nenhum
+
+## C2 — cobertura mediana e admissibilidade
+
+### grade primaria — cobertura PUBLICADA em RES-T-106 sec. 4
+
+| W (d) | cobertura mediana | C2 (<= 0,50) |
+|--:|--:|---|
+| 0.5 | 0.000 | ok |
+| 1 | 0.059 | ok |
+| 2 | 0.198 | ok |
+| 3 | 0.287 | ok |
+| 5 | 0.450 | ok |
+| 7 | 0.554 | REPROVA |
+| 10 | 0.871 | REPROVA |
+
+### oito pontos — so 2d e 7d tem numerador publicado (RES-T-072 sec. 5)
+
+| W (d) | n por instante | cobertura por instante | cobertura mediana | C2 |
+|--:|---|---|--:|---|
+| 2 | 20 / 22 / 14 / 19 / 22 / 16 / 18 / 18 | 0.588 / 0.647 / 0.341 / 0.463 / 0.423 / 0.250 / 0.265 / 0.254 | 0.382 | ok |
+| 7 | 20 / 22 / 34 / 40 / 45 / 61 / 59 / 50 | 0.588 / 0.647 / 0.829 / 0.976 / 0.865 / 0.953 / 0.868 / 0.704 | 0.847 | REPROVA |
+| 0.5, 1, 3, 5, 10 | NAO PUBLICADO | NAO PUBLICADO | — | bracket |
+
+Bracket por monotonia (cobertura nao-decrescente em W, denominador independente de W):
+  cov(0.5d) <= cov(1d) <= cov(2d) = 0.382  =>  0.5d e 1d ADMISSIVEIS com certeza
+  cov(3d), cov(5d) em [0.382, 0.847]  =>  INDETERMINADOS
+  cov(10d) >= cov(7d) = 0.847  =>  10d REPROVADO com certeza (junto com 7d)
+
+## As tres leituras, declaradas em RES-T-113 secao 1.3
+
+### grade primaria — conjunto admissivel DETERMINADO
+
+admissiveis por C2: 0.5, 1, 2, 3, 5
+ordenacao de Q sobre os SETE W (decrescente): 2 > 3 > 10 > 1 > 0.5 > 7 > 5
+
+- L1 subsequencia induzida  : antes 2 > 3 > 1 > 0.5 > 5 | depois 2 > 3 > 1 > 0.5 > 5 | identica = true
+- L2 vetor de postos        : antes [5,4,1,2,7] | depois [4,3,1,2,5] | identica = false
+- L3 argmax                 : antes 2d | depois 2d | identica = true
+
+### oito pontos — minimo do bracket (3d e 5d reprovados)
+
+admissiveis por C2: 0.5, 1, 2
+ordenacao de Q sobre os SETE W (decrescente): 1 > 2 > 0.5 > 5 > 3 > 7 > 10
+
+- L1 subsequencia induzida  : antes 1 > 2 > 0.5 | depois 1 > 2 > 0.5 | identica = true
+- L2 vetor de postos        : antes [3,1,2] | depois [3,1,2] | identica = true
+- L3 argmax                 : antes 1d | depois 1d | identica = true
+
+### oito pontos — intermediario (3d admissivel, 5d reprovado)
+
+admissiveis por C2: 0.5, 1, 2, 3
+ordenacao de Q sobre os SETE W (decrescente): 1 > 2 > 0.5 > 5 > 3 > 7 > 10
+
+- L1 subsequencia induzida  : antes 1 > 2 > 0.5 > 3 | depois 1 > 2 > 0.5 > 3 | identica = true
+- L2 vetor de postos        : antes [3,1,2,5] | depois [3,1,2,4] | identica = false
+- L3 argmax                 : antes 1d | depois 1d | identica = true
+
+### oito pontos — maximo do bracket (3d e 5d admissiveis)
+
+admissiveis por C2: 0.5, 1, 2, 3, 5
+ordenacao de Q sobre os SETE W (decrescente): 1 > 2 > 0.5 > 5 > 3 > 7 > 10
+
+- L1 subsequencia induzida  : antes 1 > 2 > 0.5 > 5 > 3 | depois 1 > 2 > 0.5 > 5 > 3 | identica = true
+- L2 vetor de postos        : antes [3,1,2,5,4] | depois [3,1,2,5,4] | identica = true
+- L3 argmax                 : antes 1d | depois 1d | identica = true
+
+## Criterio de morte — dispara se IDENTICA nas DUAS grades
+
+| leitura | grade primaria | oito pontos (min) | oito pontos (inter) | oito pontos (max) | dispara |
+|---|---|---|---|---|---|
+| L1 | identica | identica | identica | identica | **SIM** |
+| L2 | diferente | identica | diferente | identica | **nao** |
+| L3 | identica | identica | identica | identica | **SIM** |
+
+LEITURA GOVERNANTE: L1 (RES-T-113 secao 1.3).
+
+## Sensibilidade pos-hoc — C2 mais a guarda de RES-T-106 sec. 1.4 (NAO pre-registrada)
+
+### grade primaria — C2 E guarda m >= 3
+
+admissiveis por C2: 1, 2, 3, 5
+ordenacao de Q sobre os SETE W (decrescente): 2 > 3 > 10 > 1 > 0.5 > 7 > 5
+
+- L1 subsequencia induzida  : antes 2 > 3 > 1 > 5 | depois 2 > 3 > 1 > 5 | identica = true
+- L2 vetor de postos        : antes [4,1,2,7] | depois [3,1,2,4] | identica = false
+- L3 argmax                 : antes 2d | depois 2d | identica = true
+
+### oito pontos, maximo do bracket — C2 E guarda m >= 3 (guarda nao reprova ninguem)
+
+admissiveis por C2: 0.5, 1, 2, 3, 5
+ordenacao de Q sobre os SETE W (decrescente): 1 > 2 > 0.5 > 5 > 3 > 7 > 10
+
+- L1 subsequencia induzida  : antes 1 > 2 > 0.5 > 5 > 3 | depois 1 > 2 > 0.5 > 5 > 3 | identica = true
+- L2 vetor de postos        : antes [3,1,2,5,4] | depois [3,1,2,5,4] | identica = true
+- L3 argmax                 : antes 1d | depois 1d | identica = true
+

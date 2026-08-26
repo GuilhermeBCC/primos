@@ -11,12 +11,12 @@ atualizado_em: 2026-08-26
 
 > Projecao regeneravel por `node research/ferramentas/zeladoria.js fila`. Nao edite.
 
-**Abertas: 0.** Esta fila termina toda rodada em zero — ver
+**Abertas: 1.** Esta fila termina toda rodada em zero — ver
 [[research/governanca/papeis/zelador.md]].
 
 | item | alvo do conserto | titulo |
 |---|---|---|
-| — | — | *fila zerada* |
+| Z-007 | `tarefas.js` | motivo de transicao com quebra de linha corrompe a cadeia de eventos de tarefas.js: eventToMarkdown grava o motivo inteiro no corpo e assina o hash sobre ele, eventFromFile o recaptura com regex de flag m onde o ancora fim de LINHA, so a primeira linha volta, e verifyEvents passa a dar EVENT_CHAIN_CORRUPT em toda leitura da tarefa |
 
 ## Fechadas: 6
 

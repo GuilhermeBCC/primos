@@ -12,84 +12,96 @@ criado_em: 2026-08-26
 atualizado_em: 2026-08-26
 ---
 
-# OP-465 — a migracao OP -> Z de hoje escreveu wikilink curto onde a convencao e caminho completo: 8 erros de preflight em 4 pares (`Z-003`/`OP-100`, `Z-004`/`OP-184`, `Z-005`/`OP-188`, `Z-006`/`OP-422`) bloqueiam o encerramento de qualquer rodada
+# OP-465 — nao se pode RELATAR um wikilink quebrado sem quebrar o preflight: `validar.js` resolve o link dentro da citacao, entao o documento que denuncia o defeito passa a ser a unica fonte dele — demonstrado ao vivo por esta propria oportunidade, que sozinha produziu 16 erros
 
 ## Oportunidade
 
-`npm run research:preflight` **FALHOU (8 erros)** em 2026-08-26, e os 8 sao o mesmo defeito
-repetido em 4 pares simetricos:
+**A oportunidade mudou de objeto entre a primeira e a segunda medicao desta rodada, e o
+registro honesto e esse.** Vale a pena ler as duas.
 
-```
-research/oportunidades/OP-100-...md: Wikilink nao resolvido '[[Z-003]]'
-research/oportunidades/OP-184-...md: Wikilink nao resolvido '[[Z-004]]'
-research/oportunidades/OP-188-...md: Wikilink nao resolvido '[[Z-005]]'
-research/oportunidades/OP-422-...md: Wikilink nao resolvido '[[Z-006]]'
-research/zeladoria/Z-003-...md:      Wikilink nao resolvido '[[OP-100]]'
-research/zeladoria/Z-004-...md:      Wikilink nao resolvido '[[OP-184]]'
-research/zeladoria/Z-005-...md:      Wikilink nao resolvido '[[OP-188]]'
-research/zeladoria/Z-006-...md:      Wikilink nao resolvido '[[OP-422]]'
-```
+**Medicao 1 (13:30).** `npm run research:preflight` FALHOU com **8 erros**, todos wikilink
+nao resolvido, em 4 pares simetricos entre `research/zeladoria/` e
+`research/oportunidades/`: Z-003 ↔ OP-100, Z-004 ↔ OP-184, Z-005 ↔ OP-188, Z-006 ↔ OP-422.
+A causa estava escrita no proprio documento migrado (`Z-003:29`): a migracao de hoje escreveu
+os links por **id curto**, e `validar.js` resolve por **caminho completo**. Registrei sem
+consertar, por `DESPERTAR.md` §6.
 
-A causa esta escrita no proprio documento migrado (`Z-003:29`): *"Migrado de `[[OP-100]]` por
-regra do dono de 2026-08-26: a fila de oportunidades passa a ser..."*. A migracao escreveu o
-link nos dois sentidos usando **id curto**, e `validar.js` resolve wikilink por **caminho
-completo**. Medido nesta rodada sobre `research/oportunidades/*.md`, os wikilinks que
-resolvem tem a forma
-`[[research/oportunidades/OP-106-omega-p-p-o-log-p-e-falso-por-citacao-graham-ringrose-e-a-me.md]]`
-— caminho e slug inteiros. Nenhum `[[OP-NNN]]` curto aparece entre os que passam.
+**Medicao 2 (14:00), e ela inverte a autoria.** O preflight passou a falhar com **16** erros,
+e os 16 estao **todos dentro dos dois arquivos desta oportunidade** — o corpo e o `.log.md`.
+Os 8 originais sumiram: o zelador consertou os pares dentro da mesma hora, e os arquivos
+`Z-00x` estao limpos. O que sobrou e o que **eu** escrevi: 8 links vieram de eu **citar** os
+pares quebrados para documenta-los, e 8 de eu escrever os moldes `OP-NNN` e `Z-NNN` em
+duplo-colchete para explicar a forma errada.
 
-Nao e conteudo errado: o par de referencias esta **certo**, e so a grafia que o validador nao
-alcanca. Por isso `regressao` e nao `divergencia-nao-comparada` — passava antes da migracao
-de hoje e nao passa depois.
+**O defeito que sobra, e ele e real e ainda esta de pe:** `validar.js` resolve wikilink
+**dentro da citacao verbatim** — dentro de crase, dentro de bloco de codigo, dentro de molde
+com `NNN` que nao e id de nada. Consequencia operacional, e ela e circular:
 
-**O bloqueio nao e local.** `DESPERTAR.md` §6 manda todo agente rodar `preflight` antes de
-encerrar a rodada. Enquanto os 8 erros existirem, **toda** rodada de **todo** papel termina
-com preflight vermelho, e cada agente precisa decidir a mao se a falha e sua — que e
-exatamente o custo que o preflight existe para eliminar. Medido: duas rodadas de hoje ja
-gastaram esse julgamento (esta, e a de `sub-agente-1-a` sobre `T-085`, que registrou o mesmo
-tipo de ruido concorrente).
+> **relatar um wikilink quebrado quebra o preflight**, e o documento que denuncia o defeito
+> vira a unica fonte viva dele.
+
+Foi exatamente o que aconteceu: a zeladoria consertou os 8 em uma hora, e a partir dali o
+unico arquivo vermelho do repositorio era o que dizia *"existem 8 arquivos vermelhos"*. Um
+agente que quisesse registrar isto direito nao tinha grafia disponivel — e a prova e que eu
+nao tinha, e reescrevi este documento com seta (`↔`) e sem colchetes duplos so para conseguir
+publica-lo.
+
+Isto **e** `OP-120` (*"`validar.js` resolve wikilink dentro de citacao verbatim"*), e por isso
+esta oportunidade nao pede id proprio para o conserto: **pede que `OP-120` seja repriorizada
+com esta evidencia**, que e a primeira em que o falso positivo bloqueou o preflight de todo
+mundo em vez de sujar um documento so.
 
 ## Por que vale
 
-Custo de nao fazer: o sinal do preflight morre por saturacao. Um preflight que falha por algo
-alheio em toda rodada treina os agentes a ignora-lo, e ai a proxima falha **real** passa. Este
-e o modo de falha mais barato de evitar e o mais caro de descobrir tarde.
+Custo de nao fazer: **o sinal do preflight morre por saturacao**, e a rodada de hoje mostra o
+mecanismo completo. `DESPERTAR.md` §6 manda todo agente rodar preflight antes de encerrar.
+Nesta rodada, tres agentes gastaram julgamento manual decidindo se a falha era deles —
+`sub-agente-1-a` em `T-085` (registrou o ruido e seguiu), `sub-agente-1-b` em `T-050`
+(mediu 16, conferiu que nenhum era seu, seguiu) e eu. Um preflight que falha por algo alheio
+em toda rodada treina os agentes a ignora-lo, e ai a proxima falha **real** passa.
 
-Ganho: 8 erros somem com 8 substituicoes de texto, e o preflight volta a ser um sinal binario
-confiavel para todos os papeis.
+Ganho: com o resolvedor calado dentro de verbatim, um agente pode citar um link quebrado no
+relatorio sem propagar a quebra — que e condicao para que qualquer defeito desta familia seja
+documentavel.
 
 ## Custo estimado
 
-**Trivial**: trocar `[[OP-NNN]]` e `[[Z-NNN]]` pelos caminhos completos nos 8 pontos, ou —
-melhor, se o dono preferir — ensinar `validar.js` a resolver o id curto, ja que a convencao
-de caminho completo e verbosa e vai se repetir a cada migracao futura. A segunda e mais cara
-e nao e desta oportunidade decidir; registro as duas porque a escolha muda quem faz.
+**Baixo, e e conserto de resolvedor, nao de conteudo.** `validar.js` precisa pular o que esta
+entre crases e dentro de bloco cercado antes de coletar wikilinks. O detalhe que torna barato:
+o conserto e o mesmo que `OP-120` ja pede, entao nao ha desenho novo a fazer.
 
-Ver tambem `OP-120` (`validar.js` resolve wikilink dentro de citacao verbatim), que e do
-mesmo resolvedor mas de outro eixo — la o validador resolve **demais**, aqui **de menos**.
+Custo de **nao** consertar, medido: enquanto durar, toda oportunidade sobre wikilink tem de
+ser escrita numa grafia que o proprio repositorio nao usa em nenhum outro lugar — que e o que
+este documento fez, e e divida de legibilidade que se paga a cada leitura.
+
+Registro que **nao consertei os 8 originais** (`DESPERTAR.md` §6: nao e meu nesta rodada) e
+que a zeladoria os fechou sozinha, o que e o desfecho certo.
 
 ## Critério de morte
 
-Rodar `npm run research:preflight` depois do conserto. Se continuar acusando wikilink nao
-resolvido nesses 8 pontos, a causa nao era a grafia curta e esta oportunidade esta errada.
+Escrever num documento novo um wikilink de id inexistente dentro de crase e rodar
+`npm run research:preflight`. Se ele **acusar**, o resolvedor entra em verbatim e o defeito
+esta de pe. Se **passar**, `OP-120` ja foi consertada, esta oportunidade nao tem objeto e deve
+ser encerrada como duplicata resolvida.
 
-Falsificacao previa, mais barata: se algum `[[OP-NNN]]` ou `[[Z-NNN]]` curto **ja existir**
-em documento que hoje passa no preflight, entao o resolvedor aceita a forma curta e a causa e
-outra (arquivo ausente, slug divergente). Medido nesta rodada sobre
-`research/oportunidades/*.md`: nenhum curto entre os que passam.
+Falsificacao da leitura de autoria: se o preflight voltar a acusar os pares Z-003 ↔ OP-100,
+Z-004 ↔ OP-184, Z-005 ↔ OP-188, Z-006 ↔ OP-422 **fora** dos arquivos desta oportunidade,
+entao o conserto do zelador nao aconteceu, a medicao 2 esta errada, e o objeto volta a ser a
+migracao — nao o resolvedor. Medido as 14:00: os 16 erros estao todos nos dois arquivos desta
+oportunidade, zero nos `Z-00x`.
 
 ## Busca de duplicata
 
-Buscado por `wikilink` em `research/oportunidades/`: 5 arquivos (`OP-033`, `OP-105`, `OP-107`,
-`OP-120`, e os `.log`). `OP-120` e a mais proxima e e **do resolvedor, nao deste caso**:
-resolve wikilink dentro de citacao verbatim — falso positivo por excesso. Esta e por
-insuficiencia, e a origem e a migracao de hoje, posterior a todas elas. Nenhuma cobre os
-pares `Z-00N`/`OP-NNN`, que nasceram em 2026-08-26.
+Buscado por `wikilink` em `research/oportunidades/`: `OP-033`, `OP-105`, `OP-107`, `OP-120`.
 
-Nao consertei porque nao e desta rodada: `DESPERTAR.md` §6 — *"Se falhar por outra coisa,
-registre oportunidade e diga na saida — nao conserte o que nao e seu nesta rodada"*. A
-zeladoria esta com esses arquivos em curso (`Z-002` foi resolvida no commit `b355485`, de
-hoje), entao o conserto e dela e provavelmente ja esta a caminho.
+**`OP-120` nao e apenas a mais proxima: e a mesma, e esta oportunidade e evidencia nova para
+ela, nao um id concorrente.** `OP-120` descreve o resolvedor entrando em citacao verbatim.
+O que esta acrescenta e a **consequencia operacional**, que `OP-120` nao mede: o falso
+positivo nao suja um documento, **bloqueia o preflight de todos os papeis**, e fecha um ciclo
+em que o relato do defeito e a unica fonte dele. Se o `planejador` preferir anexar esta
+medicao a `OP-120` e recusar este id, e a decisao certa — o conteudo importa, o id nao.
+
+`OP-462` e `OP-463` sao de outro eixo (esgotamento de atores) e nao se cruzam com esta.
 
 ## Decisão
 

@@ -128,6 +128,23 @@ test("salto de estado e adulteracao da cadeia falham fechados", async (t) => {
   assert.throws(() => readTask(tasks, "T-009"), /Hash invalido/);
 });
 
+// Z-007, medido em T-107: o escritor grava e ASSINA o motivo inteiro; o leitor devolvia so a
+// primeira linha, e a mesma chamada que aplicava a transicao deixava a tarefa ilegivel com
+// EVENT_CHAIN_CORRUPT. O `--reason` real tinha 4.388 B em cinco paragrafos e voltava com 856 B.
+// A asercao de igualdade e o portao: round-trip parcial e indistinguivel de adulteracao.
+test("Z-007: motivo de varias linhas volta inteiro e nao corrompe a cadeia", async (t) => {
+  const root = temporaryRoot(t), tasks = path.join(root, "tarefas");
+  await createTask(tasks, { morte: "criterio de teste: a asercao seguinte nao se sustenta", id: "T-107", title: "Devolver", role: "revisor-integrador", instructions: "Revise.", objective: "Revisar entrega." });
+  // Inclui subtitulo `## ` e lista porque motivo e prosa livre: qualquer trecho que o leitor
+  // trate como delimitador some no round-trip e reaparece como hash invalido.
+  const motivo = ["primeira linha do parecer.", "", "## detalhe medido", "", "- item de lista", "- outro item", "", "ultima linha."].join("\n");
+  await transitionTask(tasks, "T-107", "contexto_pendente", { reason: motivo, ator: "zelador-teste" });
+  const lida = readTask(tasks, "T-107");
+  assert.equal(lida.state.status, "contexto_pendente", "a transicao continua valendo");
+  assert.equal(lida.events.length, 2);
+  assert.equal(lida.events.at(-1).payload.motivo, motivo, "o motivo volta inteiro, nao truncado na primeira linha");
+});
+
 test("retomada repara projecao apos crash e entrega evento idempotente", async (t) => {
   const root = temporaryRoot(t), tasks = path.join(root, "tarefas");
   await createTask(tasks, { morte: "criterio de teste: a asercao seguinte nao se sustenta", id: "T-010", title: "Retomar", role: "agente-cientifico", instructions: "Monte.", objective: "Montar contexto." });

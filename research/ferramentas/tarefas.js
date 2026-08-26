@@ -338,7 +338,16 @@ function renderEvent(event) {
 function eventFromFile(file) {
   const { metadata, body } = parseMarkdownFile(file);
   if (!metadata || metadata.tipo_documento !== "operacao.evento") throw taskError("EVENT_CHAIN_CORRUPT", `Evento sem taxonomia: ${file}`);
-  const motivo = (body.match(/^## Motivo\r?\n\r?\n([\s\S]*?)(?:\r?\n## |$)/m) || [])[1]?.trim() || "Nao informado.";
+  // A captura vai ate o FIM DO CORPO, e `## Motivo` e a ultima secao que `eventToMarkdown`
+  // escreve — invariante do escritor, nao coincidencia. A versao anterior fechava a
+  // alternativa em `$` sob flag `m`, onde `$` ancora fim de LINHA: motivo de mais de uma linha
+  // voltava truncado na primeira, `eventHash` tinha assinado o motivo INTEIRO, o hash
+  // recalculado divergia, e a tarefa passava a responder EVENT_CHAIN_CORRUPT em `show`,
+  // `verify`, `recover` e no proprio despertar. Medido em T-107 (evento 000013: `--reason` de
+  // 4.388 B, 856 B recuperados). E o mesmo modo de falha da allowlist abaixo, uma camada mais
+  // fundo: nao e campo que some, e conteudo do mesmo campo. Quem acrescentar secao DEPOIS de
+  // `## Motivo` no escritor tem de mudar este leitor junto.
+  const motivo = (body.match(/^## Motivo\r?\n\r?\n([\s\S]*)$/m) || [])[1]?.trim() || "Nao informado.";
   const payload = {};
   // Allowlist, e ela e uma armadilha: campo de payload que nao estiver aqui some no
   // round-trip, o hash recalculado diverge, e a falha aparece como "Hash invalido" — que se

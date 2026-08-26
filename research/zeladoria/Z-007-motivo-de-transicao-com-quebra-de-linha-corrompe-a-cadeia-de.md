@@ -3,9 +3,10 @@ id: Z-007
 tipo_documento: operacao.fila
 estado_documental: ativo
 autoria: Guilherme Farias Lima
-estado: aberta
+estado: resolvida
 alvo: tarefas.js
 origem: T-107
+ator_fechamento: agente-3
 criado_em: 2026-08-26
 atualizado_em: 2026-08-26
 ---

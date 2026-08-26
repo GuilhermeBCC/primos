@@ -1,16 +1,22 @@
 ---
-id: bundle:e7883c8c-87e4-4a93-98b9-c38fcc2b911b:outbox
+id: bundle:e7569571-f138-4d65-afd4-d05bd4abb287:outbox
 tipo_documento: operacao.manifesto_contexto
 estado_documental: ativo
 autoria: Guilherme Farias Lima
-gerado_por: montador-contexto
-bundle_id: bundle:e7883c8c-87e4-4a93-98b9-c38fcc2b911b
+gerado_por: agente-cientifico
+bundle_id: bundle:e7569571-f138-4d65-afd4-d05bd4abb287
 ---
 
 # Outbox permitida
 
 - resultado.md
 - codigo/paralelo.py
-- tabelas/saida_serial.txt
-- tabelas/saida_paralelo.txt
+- codigo/*.cpp (opcional)
+- codigo/*.js (opcional)
+- codigo/*.py (opcional)
+- codigo/*.sh (opcional)
 - propostas.md (opcional)
+- tabelas/*.csv (opcional)
+- tabelas/*.json (opcional)
+- tabelas/*.tsv (opcional)
+- tabelas/*.txt (opcional)

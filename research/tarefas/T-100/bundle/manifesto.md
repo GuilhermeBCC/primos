@@ -1,11 +1,11 @@
 ---
-id: bundle:e7883c8c-87e4-4a93-98b9-c38fcc2b911b
+id: bundle:e7569571-f138-4d65-afd4-d05bd4abb287
 tipo_documento: operacao.manifesto_contexto
 estado_documental: final
 autoria: Guilherme Farias Lima
-gerado_por: montador-contexto
-bundle_id: bundle:e7883c8c-87e4-4a93-98b9-c38fcc2b911b
-assembled_at: 2026-08-24T18:05:35.928Z
+gerado_por: agente-cientifico
+bundle_id: bundle:e7569571-f138-4d65-afd4-d05bd4abb287
+assembled_at: 2026-08-26T05:54:00.684Z
 tarefa_id: T-100
 papel: agente-cientifico
 limite_bytes: 1000000
@@ -28,6 +28,12 @@ limite_bytes: 1000000
 
 - resultado.md
 - codigo/paralelo.py
-- tabelas/saida_serial.txt
-- tabelas/saida_paralelo.txt
+- codigo/*.cpp (opcional)
+- codigo/*.js (opcional)
+- codigo/*.py (opcional)
+- codigo/*.sh (opcional)
 - propostas.md (opcional)
+- tabelas/*.csv (opcional)
+- tabelas/*.json (opcional)
+- tabelas/*.tsv (opcional)
+- tabelas/*.txt (opcional)

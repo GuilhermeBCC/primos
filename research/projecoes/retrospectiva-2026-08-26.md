@@ -33,11 +33,12 @@ atualizado_em: 2026-08-26
 - `bloqueada`: 9
 - `cancelada`: 25
 - `concluida`: 58
-- `contexto_pendente`: 8
-- `em_conformidade`: 6
-- `em_revisao`: 1
+- `contexto_pendente`: 6
+- `contexto_pronto`: 1
+- `em_conformidade`: 7
 - `falhou`: 3
 - `montando_contexto`: 1
+- `reivindicada`: 1
 
 ## Falhas — e a distinção que importa
 
@@ -51,8 +52,8 @@ atualizado_em: 2026-08-26
 ## Labs e fila
 
 - labs: 18, abertos 13, sem objeto **2**
-- oportunidades: 430, abertas 224, marcadas para lab 5
-- pareceres bloqueantes: **29**
+- oportunidades: 432, abertas 226, marcadas para lab 5
+- pareceres bloqueantes: **28**
 - transições históricas (válidas quando ocorreram, fora do `NEXT` atual): 15
 
 ## Defeitos vivos, por classe
@@ -64,12 +65,12 @@ atualizado_em: 2026-08-26
 
 | classe | vivos |
 |---|--:|
-| `divergencia-nao-comparada` | 89 |
+| `divergencia-nao-comparada` | 90 |
 | `passivo-cientifico` | 37 |
 | `conclusao-alem-da-amostra` | 31 |
 | `residuo-de-conserto` | 23 |
 | `nao-classificada` | 5 |
-| `regressao` | 3 |
+| `regressao` | 4 |
 | `nao_classificada` | 2 |
 
 ## Vazão — o fluxo está andando?
@@ -79,8 +80,8 @@ atualizado_em: 2026-08-26
 > parada agora mede **o que está preso**. São perguntas diferentes.
 
 - concluídas: **86**, mediana de **32.2h** e **10** transições da criação ao fim
-- gargalo: **`contexto_pendente`** com 2652h somadas em 156 passagens
-- viva parada há mais tempo: **T-106** em `bloqueada` há 26.5h
+- gargalo: **`contexto_pendente`** com 2659h somadas em 156 passagens
+- viva parada há mais tempo: **T-106** em `bloqueada` há 27.5h
 
 > `média` é cumulativa e vitalícia — soma dividida por todas as passagens, amortecida por
 > construção (OP-225). `recente` é a média das passagens que **fecharam** na janela de
@@ -88,15 +89,15 @@ atualizado_em: 2026-08-26
 
 | estado | espera acumulada | passagens | média | recente (2d) | fechamentos |
 |---|--:|--:|--:|--:|--:|
-| `contexto_pendente` | 2652h | 156 | 17h | 41h | 49 |
+| `contexto_pendente` | 2659h | 156 | 17h | 39.9h | 51 |
 | `criada` | 1688.3h | 111 | 15.2h | 20.9h | 14 |
-| `em_conformidade` | 1455.3h | 83 | 17.5h | 32.8h | 40 |
-| `bloqueada` | 1246.7h | 78 | 16h | 20.5h | 29 |
-| `contexto_pronto` | 309.9h | 100 | 3.1h | 5h | 29 |
-| `reivindicada` | 228h | 116 | 2h | 4.1h | 46 |
-| `montando_contexto` | 171.5h | 148 | 1.2h | 2.6h | 49 |
+| `em_conformidade` | 1461.6h | 84 | 17.4h | 32.8h | 40 |
+| `bloqueada` | 1255.2h | 78 | 16.1h | 20.5h | 29 |
+| `contexto_pronto` | 310h | 102 | 3h | 4.8h | 30 |
+| `reivindicada` | 228.1h | 117 | 1.9h | 4.1h | 46 |
+| `montando_contexto` | 172.7h | 150 | 1.2h | 2.5h | 51 |
 | `resultado_entregue` | 164.2h | 118 | 1.4h | 2h | 42 |
-| `em_revisao` | 84h | 117 | 0.7h | 0.2h | 41 |
+| `em_revisao` | 84.2h | 117 | 0.7h | 0.2h | 42 |
 | `devolvida` | 7.6h | 19 | 0.4h | 0.2h | 17 |
 | `executando` | 4.4h | 111 | 0h | 0h | 41 |
 
@@ -122,15 +123,15 @@ atualizado_em: 2026-08-26
 
 ### alta — dono: quem consegue produzir o artefato
 
-29 entidade(s) com parecer bloqueante aberto: CCL-ONDE-ESTA-O-PADRAO, CCL-PROVA-P3-P7-2026-05-09, CTB-ANALISE-CUN, PSQ-ARTIGO-FINAL-PRIMORIAL-DILATION, PSQ-C-021-ISOMORFISMO-CRIVO-CLIQUE, PSQ-DESCOBERTA-PISO-PI2-2026-05-15, PSQ-PONTE-MAT-CS-CONEXAO-CRAMER-CRT, PSQ-PROVA-CK-OK, PSQ-RESULTADO-FASE3-BOUND, PSQ-RESULTADO-SOMAS-CARACTERES-CK, PSQ-RH-C-K-SERIE, PSQ-RH-CONSTANTE-DEBRUIJN-NEWMAN, PSQ-RH-ELEVACAO-FRACCIONAL-FASES, PSQ-RH-VALORES-SUPERIORES-ZETA, SHD-ALGORITMO-SEM-DIVISAO, SHD-COMPILACAO-TODOS-ACHADOS, SHD-CONTRIBUICOES-ORIGINAIS-V1, SHD-DOMINIOS-PRIMORIAIS-V2, SHD-ODOMETRO-SEGMENTADO, SHD-ORGANIZACAO-TEORIAS-V2, SHD-RESUMO, SHD-SPOKE-BIT-ORIGINAL, T-049, T-055, T-066, T-072, T-076, T-080, T-106. Trabalho a jusante segue se apoiando no que esta contestado.
+28 entidade(s) com parecer bloqueante aberto: CCL-ONDE-ESTA-O-PADRAO, CCL-PROVA-P3-P7-2026-05-09, CTB-ANALISE-CUN, PSQ-ARTIGO-FINAL-PRIMORIAL-DILATION, PSQ-C-021-ISOMORFISMO-CRIVO-CLIQUE, PSQ-DESCOBERTA-PISO-PI2-2026-05-15, PSQ-PONTE-MAT-CS-CONEXAO-CRAMER-CRT, PSQ-PROVA-CK-OK, PSQ-RESULTADO-FASE3-BOUND, PSQ-RESULTADO-SOMAS-CARACTERES-CK, PSQ-RH-C-K-SERIE, PSQ-RH-CONSTANTE-DEBRUIJN-NEWMAN, PSQ-RH-ELEVACAO-FRACCIONAL-FASES, PSQ-RH-VALORES-SUPERIORES-ZETA, SHD-ALGORITMO-SEM-DIVISAO, SHD-COMPILACAO-TODOS-ACHADOS, SHD-CONTRIBUICOES-ORIGINAIS-V1, SHD-DOMINIOS-PRIMORIAIS-V2, SHD-ODOMETRO-SEGMENTADO, SHD-ORGANIZACAO-TEORIAS-V2, SHD-RESUMO, SHD-SPOKE-BIT-ORIGINAL, T-049, T-066, T-072, T-076, T-080, T-106. Trabalho a jusante segue se apoiando no que esta contestado.
 
 ### baixa — dono: quem cria a tarefa: planejador ou diretor
 
-O estado que mais acumula espera e 'contexto_pendente': 2652h somadas em 156 passagens, media cumulativa de 17h por passagem. A soma e vitalicia e cobre toda tarefa que ja passou pelo estado, viva ou terminal, e nao so as que estao paradas agora; a media e amortecida por construcao e nao e taxa recente. Este achado e registro, nao veredito: o limiar que decidiria se 'contexto_pendente' e defeito ainda nao existe.
+O estado que mais acumula espera e 'contexto_pendente': 2659h somadas em 156 passagens, media cumulativa de 17h por passagem. A soma e vitalicia e cobre toda tarefa que ja passou pelo estado, viva ou terminal, e nao so as que estao paradas agora; a media e amortecida por construcao e nao e taxa recente. Este achado e registro, nao veredito: o limiar que decidiria se 'contexto_pendente' e defeito ainda nao existe.
 
 ### media — dono: quem cria a tarefa: planejador ou diretor
 
-A espera recente em 'contexto_pendente' esta 2.41x acima da propria media historica: 41h por passagem fechada nos ultimos 2 dia(s) (49 fechamentos) contra 17h de media cumulativa em 156 passagens. As duas grandezas correm sobre o MESMO estado, entao a razao nao depende de escala nem da idade do repositorio; o que ela mede e que quem passou por 'contexto_pendente' nesta janela esperou mais do que quem passou por ele na historia inteira. A soma `horas` nao serve de gatilho porque so cresce, e a media cumulativa nao serve porque amortece (OP-225): esta e a unica das tres que pode cair.
+A espera recente em 'contexto_pendente' esta 2.35x acima da propria media historica: 39.9h por passagem fechada nos ultimos 2 dia(s) (51 fechamentos) contra 17h de media cumulativa em 156 passagens. As duas grandezas correm sobre o MESMO estado, entao a razao nao depende de escala nem da idade do repositorio; o que ela mede e que quem passou por 'contexto_pendente' nesta janela esperou mais do que quem passou por ele na historia inteira. A soma `horas` nao serve de gatilho porque so cresce, e a media cumulativa nao serve porque amortece (OP-225): esta e a unica das tres que pode cair.
 
 ### baixa — dono: curador
 

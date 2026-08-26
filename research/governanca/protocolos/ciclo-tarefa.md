@@ -60,9 +60,22 @@ só apareceram ao rodar; cada uma custou uma falha.
 ### 1. Monte o bundle DEPOIS de `montando_contexto`, nunca antes
 
 O bundle congela uma cópia de `tarefa.md`. Como `tarefa.md` é projeção da cadeia de eventos,
-**toda transição o reescreve** — e invalida o hash congelado.
+**toda transição o reescreve**. A prova separa por isso dois pins:
 
-Montar logo após `create` produz, na transição seguinte:
+- `tarefa_sha256` autentica os bytes da fotografia `bundle/tarefa.md`;
+- `tarefa_contrato_sha256` autentica o contrato, excluindo somente `estado_operacional` e
+  `atualizado_em`, que são projeção da cadeia e não instrução de trabalho.
+
+Na leitura de bundle antigo, que ainda não declara o segundo campo, a porta autentica primeiro
+o `tarefa_sha256` contra a fotografia e então deriva dela o mesmo digest de contrato. Assim uma
+segunda volta não exige forjar ou regravar o bundle, mas mudança de identidade, papel, objetivo,
+instruções ou critério de morte continua fechando a porta (`OP-157`, `OP-273`, `OP-420`).
+
+Montar logo após `create` continua sendo ordem errada: o manifesto de montagem fixa a
+fotografia bruta do estado em que o plano foi produzido, e `build` recusa se essa fotografia
+mudar antes da publicação.
+
+Antes da separação dos pins, a transição seguinte também produzia:
 
 ```
 [BUNDLE_NOT_READY] Hash da tarefa diverge para T-NNN.

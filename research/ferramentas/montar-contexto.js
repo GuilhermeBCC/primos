@@ -14,7 +14,7 @@ const path = require("node:path");
 const { TextDecoder } = require("node:util");
 const { dataLocal, parseMarkdownFile } = require("./metadata.js");
 const { ownershipByEntity, parseOwnershipFile, validateOwnership } = require("./propriedade.js");
-const { resolveWithin } = require("./tarefas.js");
+const { resolveWithin, taskContractDigest } = require("./tarefas.js");
 
 const DEFAULT_MAX_BYTES = 1_000_000;
 const CORE_ENTITIES = ["SRC-BRAIN-REGISTRY", "SRC-BRAIN-STATE", "SRC-BRAIN-RETRACTIONS"];
@@ -281,7 +281,7 @@ const marcar = (obrigatorias, opcionais) => [
   ...opcionais.map((n) => `- ${n}${MARCA_OPCIONAL}`),
 ].join("\n");
 
-function renderAssemblyManifest({ taskId, role, taskHash, outbox, outboxOpcional = [], files, exclusions, unresolved, instructions, cruzamento = [] }) {
+function renderAssemblyManifest({ taskId, role, taskHash, taskContractHash, outbox, outboxOpcional = [], files, exclusions, unresolved, instructions, cruzamento = [] }) {
   return [
     "---",
     `id: montagem:${taskId}:${crypto.randomUUID()}`,
@@ -297,6 +297,7 @@ function renderAssemblyManifest({ taskId, role, taskHash, outbox, outboxOpcional
     `tarefa_id: ${taskId}`,
     `papel: ${role}`,
     `tarefa_sha256: ${taskHash}`,
+    `tarefa_contrato_sha256: ${taskContractHash}`,
     `outbox: [${outbox.join(", ")}]`,
     // Chave separada, e nao um sufixo dentro de `outbox`: cada item de `outbox` passa por
     // `validRelative`, que recusa espaco e parenteses. A marca vive so no MANIFESTO.md.
@@ -479,7 +480,7 @@ function planContext(options) {
     error.unresolved = unresolved;
     throw error;
   }
-  const rendered = renderAssemblyManifest({ taskId, role, taskHash: task.sha256, outbox, outboxOpcional, files, exclusions, unresolved, instructions, cruzamento });
+  const rendered = renderAssemblyManifest({ taskId, role, taskHash: task.sha256, taskContractHash: taskContractDigest(task.content), outbox, outboxOpcional, files, exclusions, unresolved, instructions, cruzamento });
   fs.writeFileSync(output, rendered, { encoding: "utf8", flag: options.overwrite ? "w" : "wx", mode: 0o600 });
   return { output, taskId, role, files: files.length, exclusions, unresolvedReferences: unresolved };
 }
@@ -498,6 +499,7 @@ function mountContext(options) {
   const task = textFile(path.join(taskDir, "tarefa.md"), "tarefa.md"), taskMeta = parseMarkdownFile(path.join(taskDir, "tarefa.md")).metadata;
   const spec = parseAssemblyManifest(manifestPath);
   if (taskMeta.tarefa_id !== spec.meta.tarefa_id || taskMeta.papel !== spec.meta.papel || task.sha256 !== spec.meta.tarefa_sha256) throw bundleError("HASH_MISMATCH", "Tarefa/papel/hash divergem do manifesto.");
+  if (spec.meta.tarefa_contrato_sha256 && spec.meta.tarefa_contrato_sha256 !== taskContractDigest(task.content)) throw bundleError("HASH_MISMATCH", "Contrato da tarefa diverge do manifesto.");
   const ownership = validateOwnership(parseOwnershipFile(ownershipPath), projectRoot);
   const sources = resolveSources(spec, projectRoot, ownership);
   const manifestSource = textFile(manifestPath, "manifesto de montagem"), ownershipSource = textFile(ownershipPath, "manifesto de propriedade");
@@ -534,7 +536,7 @@ function mountContext(options) {
     "## Referencias nao resolvidas", "", tableMd(["referencia", "motivo"], sources.unresolved), "",
     `Total de bytes de origem: ${totalBytes}. Limite: ${maxBytes}.`,
   ].join("\n");
-  const proofMd = mdFront({ id: `${bundleId}:prova-contexto`, tipo_documento: "avaliacao.auditoria", estado_documental: "final", autoria: "Guilherme Farias Lima", gerado_por: spec.meta.papel, bundle_id: bundleId, tarefa_sha256: task.sha256, manifesto_propriedade_sha256: ownershipSource.sha256, contexto_sha256: sha256(contextMd) }, "Prova de contexto", proofBody);
+  const proofMd = mdFront({ id: `${bundleId}:prova-contexto`, tipo_documento: "avaliacao.auditoria", estado_documental: "final", autoria: "Guilherme Farias Lima", gerado_por: spec.meta.papel, bundle_id: bundleId, tarefa_sha256: task.sha256, tarefa_contrato_sha256: taskContractDigest(task.content), manifesto_propriedade_sha256: ownershipSource.sha256, contexto_sha256: sha256(contextMd) }, "Prova de contexto", proofBody);
   const roleMd = mdFront({ id: `${bundleId}:papel`, tipo_documento: "governanca.papel", estado_documental: "final", autoria: "Guilherme Farias Lima", gerado_por: spec.meta.papel, bundle_id: bundleId, papel: spec.meta.papel }, "Papel", `Papel autorizado: **${spec.meta.papel}**.`);
   const instructionsMd = mdFront({ id: `${bundleId}:instrucoes`, tipo_documento: "operacao.briefing", estado_documental: "final", autoria: "Guilherme Farias Lima", gerado_por: spec.meta.papel, bundle_id: bundleId }, "Instrucoes", `${spec.instructions}\n\n${REGRA_AFIRMACAO}\n\n${REGRA_CRITERIO_MORTE}`);
   const manifestMd = mdFront({ id: bundleId, tipo_documento: "operacao.manifesto_contexto", estado_documental: "final", autoria: "Guilherme Farias Lima", gerado_por: spec.meta.papel, bundle_id: bundleId, assembled_at: assembledAt, tarefa_id: taskMeta.tarefa_id, papel: spec.meta.papel, limite_bytes: maxBytes }, "Manifesto do bundle", `## Componentes\n\n- tarefa.md\n- papel.md\n- instrucoes.md\n- contexto.md\n- prova-contexto.md\n- manifesto.md\n- arquivos/\n- outbox/\n\n## Outbox permitida\n\n${marcar(spec.outbox, spec.outboxOpcional || [])}`);

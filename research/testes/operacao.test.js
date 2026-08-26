@@ -14,7 +14,7 @@ const os = require("node:os");
 const path = require("node:path");
 const test = require("node:test");
 const { acquireLease, readLease, releaseLease, renewLease } = require("../ferramentas/lease.js");
-const { atoresDe, createTask, ESTADOS_VIVOS, listTasks, parseFlags, readTask, recoverTask, transitionTask } = require("../ferramentas/tarefas.js");
+const { atoresDe, createTask, ESTADOS_VIVOS, listTasks, parseFlags, readTask, recoverTask, taskContractDigest, transitionTask } = require("../ferramentas/tarefas.js");
 const { despertar, prioridadeEfetiva, selecionar } = require("../ferramentas/despertar.js");
 const { classeDaOportunidade, planejar, triar } = require("../ferramentas/planejar.js");
 const { aferir, digestDe, formatarDeclaracao, resumo } = require("../ferramentas/evidencia.js");
@@ -89,6 +89,7 @@ test("tarefa cria estrutura completa e percorre apenas o plano operacional exato
   fs.writeFileSync(path.join(bundle, "contexto.md"), contextText);
   fs.writeFileSync(path.join(bundle, "manifesto.md"), "---\nid: bundle:test\ntipo_documento: operacao.manifesto_contexto\nestado_documental: final\nautoria: Guilherme Farias Lima\ntarefa_id: T-001\n---\n");
   const taskHashAtAssembly = sha256(fs.readFileSync(path.join(tasks, "T-001", "tarefa.md")));
+  fs.copyFileSync(path.join(tasks, "T-001", "tarefa.md"), path.join(bundle, "tarefa.md"));
   fs.writeFileSync(path.join(bundle, "prova-contexto.md"), `---\nid: bundle:test:prova\ntipo_documento: avaliacao.auditoria\nestado_documental: final\nautoria: Guilherme Farias Lima\ntarefa_sha256: ${taskHashAtAssembly}\ncontexto_sha256: ${sha256(Buffer.from(contextText))}\n---\n`);
   fs.mkdirSync(path.join(bundle, "outbox"));
   fs.writeFileSync(path.join(bundle, "outbox", "MANIFESTO.md"), "---\nid: bundle:test:outbox\ntipo_documento: operacao.manifesto_contexto\nestado_documental: ativo\nautoria: Guilherme Farias Lima\n---\n\n# Outbox\n\n- resultado.md\n");
@@ -166,6 +167,7 @@ test("montagem publica bundle Markdown completo e registra origem, hashes, exclu
   for (const entry of ["tarefa.md", "papel.md", "instrucoes.md", "contexto.md", "prova-contexto.md", "manifesto.md", "arquivos", "outbox", "outbox/MANIFESTO.md"]) assert.ok(fs.existsSync(path.join(bundle, entry)), entry);
   assert.equal(result.sources.length, 2); assert.deepEqual(result.sources.map((source) => source.origin), ["obsidian", "research"]);
   const proof = fs.readFileSync(path.join(bundle, "prova-contexto.md"), "utf8");
+  assert.match(proof, /^tarefa_contrato_sha256: [0-9a-f]{64}$/m);
   assert.match(proof, /fontes\/legado\.md \| obsidian/); assert.match(proof, /fontes\/migrado\.md \| research/); assert.match(proof, /fontes\/ignorada\.md/); assert.match(proof, /claim:C-999/);
   assert.equal(validateOutboxWrite(bundle, "resultado.md"), path.join(f.taskDir, "outbox", "resultado.md"));
   assert.throws(() => validateOutboxWrite(bundle, "../escape.md"), /invalido/); assert.throws(() => validateOutboxWrite(bundle, "extra.md"), /nao autorizada/);
@@ -267,6 +269,7 @@ async function entregar(root, id, titulo, ator, options = {}) {
   const contexto = "---\nid: b:ctx\ntipo_documento: operacao.manifesto_contexto\nestado_documental: final\nautoria: Guilherme Farias Lima\n---\n\n# Contexto\n";
   fs.writeFileSync(path.join(bundle, "contexto.md"), contexto);
   fs.writeFileSync(path.join(bundle, "manifesto.md"), `---\nid: b:man\ntipo_documento: operacao.manifesto_contexto\nestado_documental: final\nautoria: Guilherme Farias Lima\ntarefa_id: ${id}\n---\n`);
+  fs.copyFileSync(path.join(dir, "tarefa.md"), path.join(bundle, "tarefa.md"));
   fs.writeFileSync(path.join(bundle, "prova-contexto.md"), `---\nid: b:prova\ntipo_documento: avaliacao.auditoria\nestado_documental: final\nautoria: Guilherme Farias Lima\ntarefa_sha256: ${sha256(fs.readFileSync(path.join(dir, "tarefa.md")))}\ncontexto_sha256: ${sha256(Buffer.from(contexto))}\n---\n`);
   fs.mkdirSync(path.join(bundle, "outbox"), { recursive: true });
   fs.writeFileSync(path.join(bundle, "outbox", "MANIFESTO.md"), "---\nid: b:out\ntipo_documento: operacao.manifesto_contexto\nestado_documental: ativo\nautoria: Guilherme Farias Lima\n---\n\n# Outbox\n\n- resultado.md\n");
@@ -304,6 +307,7 @@ test("OP-218: planejar e labs compartilham estados vivos, incluindo conformidade
 function recongelarProva(root, id) {
   const dir = path.join(root, id), bundle = path.join(dir, "bundle");
   const contexto = fs.readFileSync(path.join(bundle, "contexto.md"));
+  fs.copyFileSync(path.join(dir, "tarefa.md"), path.join(bundle, "tarefa.md"));
   fs.writeFileSync(path.join(bundle, "prova-contexto.md"), `---
 id: b:prova
 tipo_documento: avaliacao.auditoria
@@ -314,6 +318,29 @@ contexto_sha256: ${sha256(contexto)}
 ---
 `);
 }
+
+test("OP-157, OP-273 e OP-420: pin separa fotografia do contrato e permite segunda volta", async (t) => {
+  const raiz = temporaryRoot(t), root = path.join(raiz, "tarefas"), id = "T-898";
+  await entregar(root, id, "Contrato estavel entre voltas", "executor-898");
+  const dir = path.join(root, id), snapshot = fs.readFileSync(path.join(dir, "bundle", "tarefa.md"));
+  await transitionTask(root, id, "em_revisao", { reason: "parecer bloqueante", ator: "critico-898" });
+  escreverParecer(raiz, id, { severidade: "bloqueante", ator: "critico-898" });
+  await transitionTask(root, id, "bloqueada", { reason: "remontagem operacional", ator: "critico-898", oportunidade: "OP-420" });
+  await transitionTask(root, id, "contexto_pendente", { reason: "reescopo sem mudar o contrato", ator: "diretor-898" });
+  await transitionTask(root, id, "montando_contexto", { reason: "segunda volta", ator: "executor-898" });
+
+  const live = fs.readFileSync(path.join(dir, "tarefa.md"));
+  assert.notEqual(sha256(snapshot), sha256(live), "a projecao operacional mudou entre as voltas");
+  assert.equal(taskContractDigest(snapshot), taskContractDigest(live), "o contrato permaneceu identico");
+  const pronta = await transitionTask(root, id, "contexto_pronto", { ator: "executor-898" });
+  assert.equal(pronta.state.status, "contexto_pronto", "bundle legado pode reentrar sem forjar o pin");
+
+  const texto = live.toString("utf8");
+  assert.equal(taskContractDigest(texto), taskContractDigest(texto.replace(/^atualizado_em: .*$/m, "atualizado_em: 2099-01-01T00:00:00Z")));
+  assert.equal(taskContractDigest(texto), taskContractDigest(texto.replace(/^estado_operacional: .*$/m, "estado_operacional: criada")));
+  assert.notEqual(taskContractDigest(texto), taskContractDigest(texto.replace("medir e entregar", "executar contrato diferente")), "instrucao diferente continua bloqueavel");
+  assert.notEqual(taskContractDigest(texto), taskContractDigest(texto.replace(id, "T-897")), "bundle de outra tarefa nao compartilha contrato");
+});
 
 test("separacao executor/critico: quem entrega nao revisa", async () => {
   const raiz = fs.mkdtempSync(path.join(os.tmpdir(), "research-separacao-"));
@@ -1886,6 +1913,7 @@ test("OP-221, OP-241, OP-338, OP-383, OP-387, OP-390 e OP-413: separacao sem bar
   assert.match(montagemAoCritico.recusadas.find((x) => x.id === "T-974").motivo, /ator_revisao/);
   await transitionTask(root, "T-974", "montando_contexto", { ator: "exec-antigo-974" });
   const dir974 = path.join(root, "T-974"), contexto974 = fs.readFileSync(path.join(dir974, "bundle", "contexto.md"));
+  fs.copyFileSync(path.join(dir974, "tarefa.md"), path.join(dir974, "bundle", "tarefa.md"));
   fs.writeFileSync(path.join(dir974, "bundle", "prova-contexto.md"), `---\nid: b:prova-r2\ntipo_documento: avaliacao.auditoria\nestado_documental: final\nautoria: Guilherme Farias Lima\ntarefa_sha256: ${sha256(fs.readFileSync(path.join(dir974, "tarefa.md")))}\ncontexto_sha256: ${sha256(contexto974)}\n---\n`);
   // O critico nao monta: a exclusao mudou de porta, de `reivindicada` para `contexto_pronto`.
   await assert.rejects(

@@ -123,6 +123,19 @@ function stable(value) {
   return value;
 }
 function sha256(value) { return crypto.createHash("sha256").update(value).digest("hex"); }
+// O arquivo tarefa.md mistura duas coisas: o contrato imutavel entregue ao executor e a
+// projecao operacional da cadeia. Toda transicao muda somente `estado_operacional` e
+// `atualizado_em`; usar o hash bruto como identidade do contrato fez a propria maquina
+// invalidar o bundle que acabara de aceitar (OP-157/273) e bloquear a segunda volta
+// (OP-420). O digest abaixo remove exatamente esses dois campos, preservando id, papel,
+// classe, prioridade, criterio de morte, objetivo e instrucoes.
+function taskContractDigest(value) {
+  const text = Buffer.isBuffer(value) ? value.toString("utf8") : String(value);
+  const contract = text
+    .replace(/^estado_operacional:[^\r\n]*(?:\r?\n)/m, "")
+    .replace(/^atualizado_em:[^\r\n]*(?:\r?\n)/m, "");
+  return sha256(contract);
+}
 function eventHash(event) { const unsigned = { ...event }; delete unsigned.hash; return sha256(JSON.stringify(stable(unsigned))); }
 function ensureId(id) { if (!TASK_ID.test(id)) throw taskError("INVALID_TASK_ID", `ID invalido: ${id}`); return id; }
 function resolveWithin(root, relative, label = "caminho") {
@@ -135,13 +148,17 @@ function taskDirectory(root, id) { return resolveWithin(root, ensureId(id), "tar
 
 function validateBundleReady(directory, id) {
   const bundle = path.join(directory, "bundle");
-  const manifestPath = path.join(bundle, "manifesto.md"), proofPath = path.join(bundle, "prova-contexto.md"), contextPath = path.join(bundle, "contexto.md");
-  for (const file of [manifestPath, proofPath, contextPath]) {
+  const manifestPath = path.join(bundle, "manifesto.md"), proofPath = path.join(bundle, "prova-contexto.md"), contextPath = path.join(bundle, "contexto.md"), snapshotPath = path.join(bundle, "tarefa.md");
+  for (const file of [manifestPath, proofPath, contextPath, snapshotPath]) {
     if (!fs.existsSync(file) || !fs.lstatSync(file).isFile() || fs.lstatSync(file).isSymbolicLink()) throw taskError("BUNDLE_NOT_READY", `Bundle incompleto para ${id}: ${path.basename(file)}.`);
   }
   const manifest = parseMarkdownFile(manifestPath).metadata, proof = parseMarkdownFile(proofPath).metadata;
   if (manifest?.tipo_documento !== "operacao.manifesto_contexto" || manifest.tarefa_id !== id || proof?.tipo_documento !== "avaliacao.auditoria") throw taskError("BUNDLE_NOT_READY", `Manifesto/prova de contexto invalidos para ${id}.`);
-  if (proof.tarefa_sha256 !== sha256(fs.readFileSync(path.join(directory, "tarefa.md")))) throw taskError("BUNDLE_NOT_READY", `Hash da tarefa diverge para ${id}.`);
+  const snapshot = fs.readFileSync(snapshotPath), live = fs.readFileSync(path.join(directory, "tarefa.md"));
+  if (proof.tarefa_sha256 !== sha256(snapshot)) throw taskError("BUNDLE_NOT_READY", `Hash da fotografia tarefa.md do bundle diverge para ${id}.`);
+  const snapshotContract = taskContractDigest(snapshot), liveContract = taskContractDigest(live);
+  if (proof.tarefa_contrato_sha256 && proof.tarefa_contrato_sha256 !== snapshotContract) throw taskError("BUNDLE_NOT_READY", `Hash do contrato declarado na prova diverge da fotografia do bundle para ${id}.`);
+  if (snapshotContract !== liveContract) throw taskError("BUNDLE_NOT_READY", `Contrato da tarefa diverge para ${id}; estado_operacional e atualizado_em sao ignorados, mas identidade, papel, objetivo, instrucoes e criterio permanecem protegidos.`);
   if (proof.contexto_sha256 !== sha256(fs.readFileSync(contextPath))) throw taskError("BUNDLE_NOT_READY", `Hash do contexto diverge para ${id}.`);
 }
 
@@ -906,5 +923,5 @@ async function main(argv = process.argv.slice(2)) {
   process.stdout.write(`${JSON.stringify(result, null, 2)}\n`);
 }
 
-module.exports = { CLASSES, ESTADOS_VIVOS, PRIORIDADE_MAX, PRIORIDADE_MIN, PRIORIDADE_PADRAO, atorDe, atoresDe, createTask, leaseAtiva, listTasks, eventHash, oportunidadeDoUltimoBloqueio, parseFlags, readEvents, readTask, recoverTask, reduceEvents, resolveWithin, transitionTask, verifyEvents };
+module.exports = { CLASSES, ESTADOS_VIVOS, PRIORIDADE_MAX, PRIORIDADE_MIN, PRIORIDADE_PADRAO, atorDe, atoresDe, createTask, leaseAtiva, listTasks, eventHash, oportunidadeDoUltimoBloqueio, parseFlags, readEvents, readTask, recoverTask, reduceEvents, resolveWithin, taskContractDigest, transitionTask, verifyEvents };
 if (require.main === module) main().catch((error) => { process.stderr.write(`[${error.code || "ERROR"}] ${error.message}\n`); process.exitCode = 1; });

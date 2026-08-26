@@ -5,14 +5,14 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: divergencia-nao-comparada
-estado: aberta
+estado: encerrada
 origem: T-061 (agente-3, montador-contexto), montagem do bundle de T-061
 papel_alvo: diretor
 criado_em: 2026-08-20
 medido_em:
   - research/tarefas/T-061/bundle/prova-contexto.md@45c6215d8088
   - research/tarefas/T-061/manifesto-montagem.md@c5f4b1c83ec2
-atualizado_em: 2026-08-20
+atualizado_em: 2026-08-26
 ---
 
 # OP-273 — OP-157 reproduz e cresceu para 51 de 52, mas nao e incondicional: T-080 tem pin conferindo em contexto_pronto, e o contraexemplo mostra que a saida 2 da propria OP-157 ja funciona quando o bundle e montado depois da transicao
@@ -106,4 +106,11 @@ Buscado com `grep -rl "tarefa_sha256|Hash da tarefa diverge|validateBundleReady"
 
 ## Decisão
 
-<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+**Encerrada em 2026-08-26, absorvida pela correção de `OP-157`.** O contraexemplo de `T-080`
+mostrou corretamente que o conteúdo estável da tarefa, e não o relógio operacional, é o
+objeto a proteger. A implementação tornou essa distinção explícita, sem depender da ordem
+acidental de remontagem: fotografia bruta e contrato agora têm pins separados.
+
+A varredura regenerável após o conserto mediu **79/79** fotografias antigas íntegras e
+**79/79** contratos iguais aos vivos. Assim o passivo permanece auditável e o caso especial
+de `T-080` deixa de ser necessário como exceção operacional.

@@ -5,11 +5,11 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: residuo-de-conserto
-estado: aberta
+estado: encerrada
 origem: T-076 (montagem etapa 0, agente-cientifico, agente-2)
 papel_alvo: diretor
 criado_em: 2026-08-25
-atualizado_em: 2026-08-25
+atualizado_em: 2026-08-26
 ---
 
 # OP-420 — a divergencia de tarefa_sha256 que OP-157 mede como silenciosa BLOQUEIA na segunda volta: em T-076 o contexto_sha256 e exato e as 42/42 fontes congeladas conferem, o unico byte divergente e o atualizado_em que a propria transicao escreveu, e nao ha saida sem apagar o bundle porque plan e build recusam --output fora da pasta da tarefa
@@ -178,4 +178,12 @@ Nenhuma delas mede o pin bloqueando, e nenhuma mede a ausencia de dry-run em `pl
 
 ## Decisão
 
-<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+**Encerrada em 2026-08-26 pelo mesmo conserto de `OP-157`.** A regressão reproduziu a segunda
+volta sem alterar o contrato: o hash bruto da tarefa viva divergiu da fotografia congelada,
+o digest de contrato permaneceu igual e `montando_contexto -> contexto_pronto` passou usando
+o bundle antigo. Trocar instruções ou identidade continuou produzindo digest distinto.
+
+Isso satisfaz a primeira cláusula do critério de morte sem apagar nem remontar o bundle. A
+ausência geral de modo de conferência em outras mutações permanece uma família operacional
+vizinha (`OP-231`), mas deixou de ser obstáculo neste caso: a reentrada já não exige planejar,
+apagar ou reconstruir evidência.

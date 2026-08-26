@@ -5,7 +5,7 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: residuo-de-conserto
-estado: aberta
+estado: encerrada
 origem: T-051 (agente-2, montador-contexto), montagem do lote sato-s2-auditoria
 papel_alvo: diretor
 criado_em: 2026-08-18
@@ -14,7 +14,7 @@ medido_em:
   - research/tarefas/T-051/bundle/arquivos/research/migracao/propriedade.md@8fc260d3ab68
   - research/tarefas/T-051/bundle/papel.md@116b30b78080
   - research/tarefas/T-051/bundle/prova-contexto.md@368cb5f00042
-atualizado_em: 2026-08-18
+atualizado_em: 2026-08-26
 ---
 
 # OP-157 — a porta que valida o pin de hash da tarefa e a mesma transicao que o invalida: 8 de 8 bundles do repositorio tem prova-contexto.tarefa_sha256 divergente de tarefa.md
@@ -106,4 +106,14 @@ Buscado contra `OP-101` (a mais proxima), `OP-113`, `OP-103` e `OP-143`.
 
 ## Decisão
 
-<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+**Encerrada em 2026-08-26 junto de `OP-273` e `OP-420`, pela saída estrutural compatível.**
+`tarefa_sha256` continua autenticando os bytes da fotografia congelada em
+`bundle/tarefa.md`; o campo novo `tarefa_contrato_sha256` autentica a tarefa sem os dois
+campos puramente operacionais, `estado_operacional` e `atualizado_em`. A porta verifica a
+fotografia e depois o contrato. Para bundle antigo sem o campo novo, deriva o mesmo contrato
+da fotografia já autenticada, sem regravar o passivo.
+
+O comando de varredura dos diretórios `research/tarefas/*/bundle` mediu **79 bundles**:
+**79/79 fotografias** conferem com `tarefa_sha256`, **79/79 contratos** conferem com a tarefa
+viva e **zero** contratos divergem. A regressão `OP-157, OP-273 e OP-420` também confirmou
+que estado/data podem mudar sem abrir a porta para instrução ou ID diferente.

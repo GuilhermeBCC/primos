@@ -303,6 +303,78 @@ test("servidor: /api/documento entrega html, frontmatter, historico e ETag por m
   assert.equal((await log.json()).indexado, false);
 });
 
+// ------------------------------------------------------------------------- publico
+
+// Dois `<script>` classicos COMPARTILHAM o escopo global lexical. Foi o que quebrou o painel em
+// 2026-08-26: `function escapar` de `visao-documento.js` contra `const escapar` de `app.js` deu
+// `SyntaxError: Identifier 'escapar' has already been declared`, `app.js` inteiro nao foi
+// avaliado, e a pagina ficou parada em "carregando indice…" sem uma linha de console, porque
+// erro de PARSE acontece antes de qualquer `try`. A suite nao via nada: os testes de servidor so
+// conferiam que o BYTE do arquivo saia com 200.
+//
+// As fontes sao CONCATENADAS na ordem em que `index.html` as carrega, e nao rodadas em duas
+// chamadas de `vm.runInContext`. Medido antes de escrever este teste: duas chamadas no MESMO
+// contexto NAO reproduzem a colisao — o `vm` da a cada script um escopo lexical proprio, e a
+// primeira versao deste teste passava com o defeito presente. Concatenar reproduz.
+test("publico: os dois scripts coexistem no mesmo escopo global de <script> classico", () => {
+  const vm = require("node:vm");
+  const publico = path.join(__dirname, "..", "ferramentas", "painel", "publico");
+
+  const elementoFalso = () => ({
+    textContent: "", innerHTML: "", value: "", disabled: false, hidden: false,
+    dataset: {}, options: { length: 0 }, style: {},
+    addEventListener() {}, appendChild() {}, setAttribute() {}, removeAttribute() {},
+    getAttribute() { return ""; }, querySelector() { return null; }, querySelectorAll() { return []; },
+  });
+
+  const caixa = {
+    console,
+    setTimeout,
+    clearTimeout,
+    URLSearchParams,
+    addEventListener() {},
+    removeEventListener() {},
+    // `fetch` pendente para sempre: o teste quer a AVALIACAO dos arquivos, nao a rede.
+    fetch: () => new Promise(() => {}),
+    document: {
+      getElementById: elementoFalso,
+      createElement: elementoFalso,
+      querySelector: () => null,
+      querySelectorAll: () => [],
+      get title() { return ""; },
+      set title(_v) {},
+    },
+    location: { hash: "" },
+  };
+  caixa.window = caixa;
+  vm.createContext(caixa);
+
+  // A ordem sai do proprio `index.html`: um teste que fixasse a lista a mao deixaria de cobrir
+  // o terceiro script no dia em que ele entrar na pagina.
+  const casca = fs.readFileSync(path.join(publico, "index.html"), "utf8");
+  const scripts = [...casca.matchAll(/<script src="\/app\/([\w.-]+\.js)"><\/script>/g)].map((m) => m[1]);
+  assert.deepEqual(scripts, ["visao-documento.js", "app.js"]);
+
+  const fonteUnica = scripts
+    .map((nome) => `//#region ${nome}\n${fs.readFileSync(path.join(publico, nome), "utf8")}\n//#endregion`)
+    .join("\n");
+  assert.doesNotThrow(
+    () => vm.runInContext(fonteUnica, caixa, { filename: "publico/*.js" }),
+    "os scripts de publico/ nao podem declarar o mesmo identificador no escopo global");
+
+  assert.equal(typeof caixa.PainelDocumento, "object", "a unica ponte entre os arquivos e window.PainelDocumento");
+
+  // 123 valores de frontmatter deste acervo contem `<` ou `>` e NAO passam pelo renderizador
+  // de markdown. A tabela e a ultima linha de defesa deles.
+  const tabela = caixa.PainelDocumento.tabelaFrontmatter({
+    titulo: "<script>alert(1)</script>",
+    relacoes: { apoia: ['[[x#^A-001]]', 'a" onload="x'] },
+  });
+  assert.ok(!tabela.includes("<script"), "nenhum `<script` literal sai da tabela de frontmatter");
+  assert.ok(tabela.includes("&lt;script&gt;"));
+  assert.ok(tabela.includes("&quot; onload=&quot;"));
+});
+
 test("servidor: `/` serve a casca e recusa verbo de escrita", async (t) => {
   const raiz = raizTemporaria(t, "estatico");
   escrever(raiz, "research/MANIFESTO.md", documento("MAN-001", "governanca.manifesto_contexto", "corpo"));

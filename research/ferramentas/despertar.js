@@ -394,14 +394,25 @@ function servirEscalada(root, ator, recusadas, m) {
       tarefa: m.tarefa.id,
       lab: m.tarefa.lab || null,
       titulo: m.esgotada
-        ? `bloquear, reescopar ou trazer ator novo para ${m.tarefa.id}, sem ator elegivel em '${m.tarefa.status}'`
+        ? `gerar subator para ${m.tarefa.id}, sem ator elegivel em '${m.tarefa.status}'`
         : `decompor, reescopar ou bloquear ${m.tarefa.id}, emparedada em '${m.tarefa.status}'`,
       papel: "diretor",
       arquivo_do_papel: arquivoDePapel("diretor"),
       pasta: `${root.split(path.sep).join("/")}/${m.tarefa.id}`,
       estado_atual: m.tarefa.status,
       proximo_estado: null,
-      porque: `${m.bateram.join(", ")} receberam esta ordem em '${m.tarefa.status}' e o estado nao mudou: um terceiro executor produziria a terceira confirmacao do mesmo bloqueio. Saidas: reescopar, decompor em filhas, ou 'bloqueada' com --oportunidade`,
+      // OP-462/OP-463, 2026-08-26: esta string mandava "reescopar, decompor em filhas, ou
+      // 'bloqueada'", e as tres foram medidas erradas para a faixa de ESGOTAMENTO. Reescopar
+      // fabrica trabalho (o merito ja foi julgado) e barra MAIS atores, agravando a causa;
+      // `cancelada` descarta entrega completa; e `NEXT.bloqueada` = {contexto_pendente,
+      // cancelada} nao contem `concluida`, entao bloquear GASTA a unica saida barata que
+      // ainda existia. Um quadro esgotado nao tem defeito de tarefa: falta ator. Por isso a
+      // ordem agora manda gerar um subator (DESPERTAR.md 5.6) e so cai nas outras saidas se
+      // o proprio subator recusar. As tres saidas antigas seguem descritas para a faixa de
+      // MURO, que e outra coisa e continua sendo problema de escopo.
+      porque: m.esgotada
+        ? `${m.bateram.join(", ")} estao barrados por separacao em '${m.tarefa.status}' e nao sobrou ator elegivel: falta ATOR, nao falta trabalho. Gere um subator (DESPERTAR.md 5.6) com --ator sub-<voce>-<letra>, entregue a ele so a identidade, a pasta e o papel — nunca o veredito nem a prova escolhida — e deixe que ele meca e decida. Se ele recusar, a recusa vale e a rodada termina; nao gere outro para conseguir outra resposta`
+        : `${m.bateram.join(", ")} receberam esta ordem em '${m.tarefa.status}' e o estado nao mudou: um terceiro executor produziria a terceira confirmacao do mesmo bloqueio. Saidas: reescopar, decompor em filhas, ou 'bloqueada' com --oportunidade`,
       ator,
     },
     recusadas,

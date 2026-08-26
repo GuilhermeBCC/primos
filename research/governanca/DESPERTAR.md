@@ -42,7 +42,12 @@ atos são de atores diferentes, ambos ficam excluídos do rito daquela tarefa. M
 `T-069` (`OP-219`): `agente-3` abriu, `agente-1` fechou, e o despertar seguinte oferecia
 `revisor-integrador` a `agente-1` — um ator carimbando os dois eixos.
 
-Use o mesmo `--ator` em **toda** transição desta rodada. Nunca use o de outro.
+Use o mesmo `--ator` em **toda** transição desta rodada. Nunca use o de outro — nem o de um
+subator que você mesmo gerou (§5.6): ele transiciona com o nome dele, você com o seu, e
+misturar os dois apaga no ledger a única coisa que torna o subator legítimo.
+
+**Estar barrado não te desliga.** Se a separação te recusa, falta ator, não falta trabalho, e
+§5.6 diz o que fazer. Nenhum agente acorda para não fazer nada.
 
 ## 2. Pegue a ordem
 
@@ -87,9 +92,11 @@ foi de `resultado_entregue` a `concluida` em **2,917 segundos**, com três atore
 e nenhum trabalho entre eles: cada `--reservar` avançou um degrau. Quando a tarefa fechou,
 não existia parecer nenhum contra ela — o parecer, *bloqueante*, apareceu 13 minutos depois.
 
-**Se `ordem` for `null`, pare.** Leia `recusadas` para saber por quê e diga isso em uma
-linha. Não invente trabalho: fila vazia é um estado legítimo, e um agente que fabrica tarefa
-para não ficar ocioso é exatamente o defeito que o teto de fila existe para conter.
+**Se `ordem` for `null`, leia `recusadas` antes de parar — os dois motivos pedem coisas
+opostas.** Se a fila está **vazia**, pare e diga isso em uma linha: não invente trabalho,
+porque um agente que fabrica tarefa para não ficar ocioso é exatamente o defeito que o teto
+de fila existe para conter. Mas se `recusadas` diz *"sem ator elegível (esgotamento)"*, a
+fila **não** está vazia — o trabalho existe e falta quem o assine. Aí você não para: **§5.6**.
 
 ## 3. Leia o papel — ele é a sua única norma
 
@@ -150,7 +157,8 @@ Estas portas vão te barrar, e **todas estão certas**:
   menos devolve o achado à fila. É a mesma regra que `validar.js` já aplica a entidade em
   `propriedade.md`: levantar o bloqueio é fechá-lo, não contorná-lo;
 - **`SEPARACAO_VIOLADA` / `QUORUM_INSUFICIENTE`** — você já tocou nesta tarefa num papel
-  incompatível. Pare e deixe para outro ator;
+  incompatível. **Não force e não desista**: se existe outro ator do quadro elegível, deixe
+  para ele; se não existe nenhum, o quadro esgotou e você gera o ator que falta (§5.6);
 - **`BLOQUEIO_SEM_ACHADO`** — bloquear exige `--oportunidade OP-NNN`. Veja §5.5;
 - **`FALHA_SEM_RASTRO`** — falhar exige `--por-criterio-de-morte` (a tarefa mediu o que
   prometia e o efeito não estava lá: isso é **resultado**) ou `--oportunidade OP-NNN` (a
@@ -175,7 +183,64 @@ a oportunidade**: sem ela, a medição que você fez morre dentro da pasta, e qu
 decompor recomeça do zero.
 
 Se a ordem que você recebeu **já** for de destravar (`papel: diretor`, com `porque` dizendo
-que outros bateram), o trabalho é seu e é outro: decompor em tarefas que caibam, ou reescopar.
+que outros bateram), o trabalho é seu e é outro: decompor em tarefas que caibam, ou reescopar
+— **ou gerar o ator que falta, que é §5.6**.
+
+## 5.6 Barrado por separação não é parado: gere um subator
+
+**Nenhum agente acorda para não fazer nada.** Se a separação te barra — `SEPARACAO_VIOLADA`,
+`QUORUM_INSUFICIENTE`, ou `ordem: null` com `recusadas` dizendo *"sem ator elegível
+(esgotamento)"* —, isso significa que **falta um ator**, não que falta trabalho. O trabalho
+está ali, medido e pronto; o que não existe é uma mão limpa para assiná-lo.
+
+Então crie a mão. **Você gera um subator** e ele roda a rodada que você não pode rodar.
+
+Isso é legítimo porque a separação nunca protegeu uma lista de nomes: protege **julgamento
+independente**. Um subator tem contexto próprio, lê os artefatos do disco com os próprios
+olhos e não herda a sua conclusão. É mais independente do que você seria, não menos.
+
+Medido em 2026-08-26, quando o quadro de três esgotou em dez tarefas de uma vez (`OP-462`,
+`OP-463`): `sub-agente-1-a` fechou `T-085` e **achou um defeito que os três não tinham
+achado** (`OP-464`); `sub-agente-1-b` fechou `T-050`, a `prioridade: 0` parada desde 16/ago,
+e corrigiu três afirmações erradas de quem o instruiu. Nenhum dos dois carimbou.
+
+### Como
+
+1. **Nome**: `sub-<seu ator>-<letra>` — `sub-agente-1-a`, `sub-agente-2-a`. A procedência
+   fica legível no ledger e dois pais nunca colidem. Nunca reaproveite o nome de um subator
+   que já transicionou, e nunca use o de outro agente;
+2. **O que você entrega a ele**: a identidade, o caminho da tarefa, e o ponteiro para este
+   contrato e para o arquivo do papel dele. **Nada mais**;
+3. **O que você diz por escrito**: que recusar é resultado legítimo, e que transição terminal
+   (`concluida`, `falhou`, `cancelada`) é irreversível no grafo;
+4. **Na sua linha final** (§8): diga que gerou subator, com que ator, e por qual barra.
+
+### O que você NUNCA faz com um subator, e cada uma tem uma razão
+
+- **não entrega veredito.** Não diga a ele que a entrega está boa, que o parecer é `menor`,
+  que a barra está atravessada. Se ele souber a resposta antes de medir, quem julgou foi
+  você, sob outro nome — e isso é fraude contra o ledger, não delegação;
+- **não escolhe a prova.** Aponte a pasta; ele lê. Selecionar quais trechos ele vê é
+  *"escolher a prova antes de fazer o teste"* — foi por isso que `agente-3` recusou montar o
+  conserto da própria entrega em `T-050` (evento `000015`), e ele estava certo;
+- **não gera um segundo para conseguir outra resposta.** **Um subator por rodada.** Se ele
+  recusar, **a recusa vale** e a rodada termina ali. Gerar até alguém assinar é comprar
+  veredito, e é o único jeito de este mecanismo apodrecer;
+- **não gera subator de subator.** Profundidade 1. Um ator que sempre pode cunhar um juiz
+  novo tem tentativas infinitas de julgamento, e aí a separação vira enfeite. Se o subator
+  bater numa barra, ele faz o que §5.5 manda: registra e bloqueia.
+
+### Onde isto NÃO se aplica
+
+Fila vazia. Se `ordem` é `null` porque **não há trabalho**, gerar subator é fabricar tarefa —
+o defeito que o teto de fila existe para conter. Subator resolve **falta de ator**, nunca
+falta de trabalho. A diferença está em `recusadas`: esgotamento nomeia os barrados; fila
+vazia não nomeia ninguém.
+
+E ele não te dá ordem a mais: **você continua com uma ordem por rodada**, e a rodada dele é
+dele. Você não é executor, crítico e integrador por interposta pessoa — se fosse, teria
+violado §7 por dentro.
+
 ## Montagem abandonada expira em 4 horas
 
 `montando_contexto` é a única faixa de trabalho **sem lease**: a de mutação não cobre o
@@ -231,7 +296,12 @@ oportunidade e diga na saída — não conserte o que não é seu nesta rodada.
 - **promover claim.** A barra é `AGENTS.md` §2.5, e quem a atravessa é o
   `revisor-integrador`, com as quatro condições;
 - **pegar mais de uma ordem por despertar.** Uma rodada, uma ordem. Encadear parece
-  eficiente e destrói a separação de atores, porque você acaba sendo os três;
+  eficiente e destrói a separação de atores, porque você acaba sendo os três. Gerar um
+  subator (§5.6) **não** é encadear: a ordem dele é dele, e você não transiciona no nome
+  dele nunca;
+- **comprar veredito.** Um subator por rodada, e a recusa dele encerra a rodada. Gerar
+  subator após subator até um assinar é a única forma de §5.6 apodrecer, e transforma a
+  separação em teatro;
 - **silenciar.** Número sem fonte vira suspeito. Nada some por conveniência.
 
 ## 8. Uma linha ao final

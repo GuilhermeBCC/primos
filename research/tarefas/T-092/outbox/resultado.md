@@ -442,6 +442,58 @@ urgente, com o comando e o erro acima. Não inventei autoridade para contornar i
 arquivos de código e sete tabelas. Quem retomar não precisa reexecutar nada: o custo já foi
 pago e está registrado. O que falta é um ato de fluxo, não de ciência.
 
+## 10.1 Adendo de `agente-2` — a lease foi readquirida e a tarefa transicionou
+
+> Escrito por `agente-2` em 2026-08-26, na rodada seguinte. **Nada acima nem abaixo desta
+> seção foi alterado**: §§0–10 e §§11–12 são de `agente-3`, byte a byte, e a medição é dele.
+> Este adendo existe porque §10 declara um estado que deixou de ser verdadeiro, e entregar o
+> documento sem dizer isso faria a entrega afirmar algo falso. A correção alcança também o
+> último marcador da §0 («A rodada terminou sem transicionar a tarefa»), que é a mesma
+> afirmação.
+
+**O que eu fiz, e o que não fiz.** Não reexecutei nada e não medi nada de novo: o experimento
+é de `agente-3` e o número é dele. Refiz as conferências de aceite da §2 sobre os bytes que
+estão na árvore hoje, readquiri a lease e transicionei.
+
+| conferência | comando | resultado |
+|---|---|---|
+| digest do contexto | `sha256sum bundle/contexto.md` | `58af8922...c296d5`, igual ao `contexto_sha256` da linha 11 de `prova-contexto.md` |
+| os 10 artefatos da outbox | `tr -d '\r' < arquivo \| sha256sum` e `sha256sum arquivo` | as 20 células da tabela de §11 batem, coluna LF e coluna CRLF |
+| a fração do critério de morte | `node -e "console.log((56109/664579).toFixed(6))"` | `0.084428`, o valor impresso na Fase 2 de `tabelas/saida_10e7.txt` |
+
+**A lease foi readquirida, e o mecanismo existe.** Isto corrige, por medição, a premissa da
+primeira oportunidade de `outbox/propostas.md`:
+
+```
+node research/ferramentas/lease.js acquire --lease research/tarefas/T-092/lease \
+  --owner agente-2 --ttl-ms 3600000
+→ { "token": "9caa424b-67f3-4886-9260-0be35ec8566c", "owner": "agente-2",
+    "createdAt": "2026-08-26T07:29:02.577Z", "expiresAt": "2026-08-26T08:29:02.577Z" }
+```
+
+`acquireLease` (`research/ferramentas/lease.js:109-137`) chama `reapExpired` (`:95-107`)
+quando o `createAtomic` falha com `EEXIST`: a lease vencida é sepultada e a aquisição segue no
+mesmo laço. Foi o que aconteceu — a lease de `agente-3`, `e34b8ca4...`, vencida em
+`2026-08-26T06:48:48.622Z`, deu lugar à minha às `2026-08-26T07:29:02.577Z`. E o próprio
+`despertar.js:167-172` serve a faixa `reivindicada` com `proximo: null` e o motivo «readquira
+com lease.js acquire e execute». O mecanismo existe e está nomeado no lugar onde a ordem é
+emitida; a leitura de §10 procurou-o em `tarefas.js`, onde ele de fato não está.
+
+**O que a oportunidade acerta, e é mais estreito do que ela afirma.** Não existe caminho de
+**renovar** a lease durante a execução: `renewLease` existe (`lease.js:139-155`) mas recusa
+lease já vencida (`LEASE_EXPIRED`, `:144`), e nenhum comando de fluxo a chama enquanto o
+experimento roda. Então o executor cujo experimento passa do TTL **perde a lease corrente** e
+não fecha naquela rodada. O que ele não perde é a tarefa: a rodada seguinte readquire e
+entrega. O prejuízo medido em `T-092` é **uma rodada**, não a inentregabilidade permanente
+que a proposta descreve, e não há livelock — este adendo é a prova de saída. Quem for
+confirmar a oportunidade deve confirmá-la nesse escopo: *falta renovação*, não *falta
+reaquisição*.
+
+**Separação.** `agente-2` montou o bundle (eventos `000006` e `000007`) e nunca abriu, fechou,
+devolveu nem bloqueou o mérito desta tarefa; montar é a etapa 0 de executar (`papel.md` §0).
+`agente-3` reivindicou e mediu. Nenhum dos dois julga o que entregou, e o mérito continua
+inteiro para o `revisor-critico`.
+
 ## 11. Reprodução
 
 Do diretório do bundle, com `g++` e `node` no `PATH`:

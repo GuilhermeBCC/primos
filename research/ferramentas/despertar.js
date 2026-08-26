@@ -25,6 +25,7 @@ const { pareceresEm } = require("./revisao-critica");
 const { planejar } = require("./planejar");
 const { ler: lerLabs, semTarefaViva } = require("./labs");
 const { lerOportunidades } = require("./planejar");
+const { listar: listarZeladoria } = require("./zeladoria");
 const { dataLocal } = require("./metadata");
 const { resolverPapel } = require("./papeis");
 
@@ -219,16 +220,19 @@ const PRIORIDADE = [
     porque: "montagem interrompida no meio; retomar antes de iniciar outra",
   },
   {
-    estado: "criada",
-    papel: (t) => t.papel,
-    proximo: "contexto_pendente",
-    porque: "tarefa nova, sem contexto: monte o proprio bundle antes de executar",
-  },
-  {
     estado: "contexto_pendente",
     papel: (t) => t.papel,
     proximo: "montando_contexto",
     porque: "contexto pendente de montagem: monte o proprio bundle antes de executar",
+  },
+  // OP-227/OP-327: continuar a montagem iniciada vem antes de abrir outra frente. Quando
+  // `criada` precedia esta faixa, duas reservas seguidas do mesmo ator tocavam duas tarefas
+  // e o primeiro ciclo produzia apenas um flip administrativo para contexto_pendente.
+  {
+    estado: "criada",
+    papel: (t) => t.papel,
+    proximo: "contexto_pendente",
+    porque: "tarefa nova, sem contexto: monte o proprio bundle antes de executar",
   },
 ];
 
@@ -410,6 +414,39 @@ function servirEscalada(root, ator, recusadas, m) {
 function selecionar(root, ator, options = {}) {
   const todas = listTasks(root);
   const recusadas = [];
+
+  // ZELADORIA, e ela vem ANTES de tudo — inclusive de entrega esperando revisao. A posicao
+  // contraria a regra que ordena o resto da escada ("fechar o que ja foi pago vem antes"), e a
+  // excecao e deliberada.
+  //
+  // A fila de zeladoria tem uma propriedade que nenhuma outra tem: **termina toda rodada em
+  // zero**. Isso nao e meta, e definicao — o `zelador` leva todos os itens e fecha cada um por
+  // `resolver` ou `promover`. Uma faixa mais baixa tornaria a propriedade indefensavel: com 27
+  // tarefas vivas medidas em 2026-08-26, a faixa nunca seria alcancada, a fila acumularia, e a
+  // regra viraria enfeite.
+  //
+  // O custo e limitado e pago uma vez: UMA rodada por lote de chegada, nao uma por item. O
+  // custo de nao fazer e ilimitado — foi assim que a fila de oportunidades chegou a 240
+  // abertas com 238 sem decisao, que e o defeito que criou este papel.
+  const zeladoriaAbertas = listarZeladoria().filter((z) => z.estado === "aberta");
+  if (zeladoriaAbertas.length) {
+    return {
+      ordem: {
+        tarefa: null,
+        titulo: `drenar a fila de zeladoria: ${zeladoriaAbertas.length} item(ns) aberto(s)`,
+        papel: "zelador",
+        arquivo_do_papel: arquivoDePapel("zelador"),
+        pasta: "research/zeladoria",
+        estado_atual: null,
+        proximo_estado: null,
+        porque: "a fila de zeladoria termina toda rodada em zero; leve TODOS os itens, nao escolha quantos. Cada um sai por 'zeladoria.js resolver' ou 'zeladoria.js promover' — nao ha terceira porta",
+        itens: zeladoriaAbertas.map((z) => ({ id: z.id, alvo: z.alvo, arquivo: z.arquivo })),
+        ator,
+      },
+      recusadas,
+    };
+  }
+
   const pesquisaCongelada = congelamentoPesquisaAtivo(root);
   // Tarefas que bateram no muro nesta varredura. O conserto de OP-099 trocou o `return` do
   // ramo do muro por `push+continue`, o que parou de esconder a fila — mas tirou junto a
@@ -498,6 +535,14 @@ function selecionar(root, ator, options = {}) {
           registrarRecusa(dirTarefa, ator, tarefa.status);
           continue;
         }
+      }
+      // OP-460: depois das exclusoes de julgamento, a continuidade da etapa 0. Esta ordem
+      // preserva o diagnostico mais especifico (`ator_revisao`) quando as duas guardas
+      // valem, sem permitir que outro executor herde um contexto escolhido pelo montador.
+      if (faixa.estado === "contexto_pronto" && tarefa.ator_montagem && tarefa.ator_montagem !== ator) {
+        recusadas.push({ id: tarefa.id, motivo: `bundle montado e assinado por ${tarefa.ator_montagem}; a etapa 0 pertence ao mesmo ator que executa, e ${ator} nao pode reivindicar contexto escolhido por outro` });
+        registrarRecusa(dirTarefa, ator, tarefa.status);
+        continue;
       }
       // O integrador tambem nao pode ser o critico: entregar-lhe a tarefa e recusar a
       // transicao depois gastaria o ciclo inteiro por nada.

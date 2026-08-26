@@ -5,7 +5,7 @@
 // estado_documental: ativo
 // autoria: Guilherme Farias Lima
 // criado_em: 2026-08-04
-// atualizado_em: 2026-08-25
+// atualizado_em: 2026-08-26
 "use strict";
 
 const crypto = require("node:crypto");
@@ -608,6 +608,12 @@ function exigirSeparacao(eventos, status, ator, previous) {
   // Executar dentro do proprio veredito e o vicio original — o integrador consertaria o
   // defeito que ele mesmo nomeou, e ninguem conferiria o conserto.
   if (status === "reivindicada") {
+    if (previous === "contexto_pronto") {
+      const montou = atorDe(eventos, "contexto_pronto");
+      if (montou && montou !== ator) {
+        throw taskError("SEPARACAO_VIOLADA", `${montou} montou e assinou este bundle; ${ator} nao pode reivindicar a execucao. Desde a aposentadoria de montador-contexto, montar e a etapa 0 do mesmo agente-cientifico que executa.`);
+      }
+    }
     if (julgadoresDaEntrega.includes(ator)) {
       throw taskError("SEPARACAO_VIOLADA", `${ator} julgou esta tarefa (abriu ou fechou o merito, ou devolveu pelo rito) e nao pode reivindicar o conserto. Quem julga nao executa dentro do proprio veredito (research/governanca/PAPEIS.md, segregacao minima).`);
     }

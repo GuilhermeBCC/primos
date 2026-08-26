@@ -5,7 +5,7 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe: nao-classificada
-estado: aberta
+estado: encerrada
 origem: T-081 via RC-T-081
 papel_alvo: diretor
 criado_em: 2026-08-26
@@ -77,4 +77,12 @@ irmao, objeto distinto.
 
 ## Decisão
 
-<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+**Encerrada em 2026-08-26 junto com `OP-446`.** A lease agora tem dois orçamentos: 5 minutos
+entre `reivindicada` e o início efetivo, preservando a detecção de abandono precoce; a
+transição para `executando` renova o mesmo token por 4 horas. Execução excepcionalmente mais
+longa tem comando de renovação documentado em `DESPERTAR.md`, sem readquirir identidade.
+
+Verificação: `node --test --test-name-pattern "tarefa cria estrutura completa"
+research/testes/operacao.test.js` passou com 1 teste e 0 falhas. A regressão confere que o
+token não muda e que a expiração depois de `executando` avança da janela de 5 minutos para a
+janela operacional.

@@ -23,7 +23,7 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tarefa_id: T-<número>
 estado_operacional: criada
-papel: <curador|diretor|planejador|agente-cientifico|revisor-critico|revisor-integrador>
+papel: <curador|diretor|planejador|agente-cientifico|revisor-critico|revisor-integrador|zelador>
 classe: <pesquisa|migracao|plataforma>
 prioridade: <0-9, menor é atendida antes>
 criterio_de_morte: <a medição que faz esta tarefa falhar>

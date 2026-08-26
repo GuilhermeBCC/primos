@@ -5,7 +5,7 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: residuo-de-conserto
-estado: aberta
+estado: encerrada
 origem: T-091 (montagem), medido no proprio despertar de agente-3 em 2026-08-21
 papel_alvo: montador-contexto
 criado_em: 2026-08-21
@@ -101,4 +101,10 @@ nenhuma delas nomeia.
 
 ## Decisão
 
-<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+**Encerrada em 2026-08-26 no mesmo conserto de `OP-227`.** `contexto_pendente` passou a
+preceder `criada` nas faixas do despertar: trabalho de montagem já aberto é retomado antes
+de um novo flip administrativo, inclusive quando a tarefa nova tem prioridade numérica
+menos urgente.
+
+A regressão compartilhada usa `T-227` em prioridade 0 e `T-228` em prioridade 3 e confirma
+que duas reservas consecutivas continuam a primeira pasta sem tocar a segunda.

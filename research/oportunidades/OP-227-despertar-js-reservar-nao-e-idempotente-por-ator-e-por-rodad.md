@@ -5,7 +5,7 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: regressao
-estado: aberta
+estado: encerrada
 origem: T-073, montagem de agente-1 em 2026-08-20
 papel_alvo: diretor
 criado_em: 2026-08-19
@@ -109,4 +109,11 @@ preservada aqui e `OP-267` deixa de ocupar uma linha independente.
 
 ## Decisão
 
-<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+**Encerrada em 2026-08-26 junto com `OP-327`.** A causa não exigia relógio de rodada: a
+faixa `criada` precedia `contexto_pendente`, portanto a segunda reserva preferia abrir outra
+tarefa. A ordem foi invertida; agora a reserva seguinte continua a montagem já iniciada.
+
+Verificação: `node --test --test-name-pattern "OP-227 e OP-327"
+research/testes/operacao.test.js` passou com 1 teste e 0 falhas. Com duas tarefas criadas,
+a primeira reserva toca `T-227`, a segunda leva a mesma tarefa a `montando_contexto`, e
+`T-228` conserva somente o evento de criação.

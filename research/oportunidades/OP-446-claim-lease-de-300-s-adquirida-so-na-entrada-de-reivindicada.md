@@ -5,7 +5,7 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: divergencia-nao-comparada
-estado: aberta
+estado: encerrada
 origem: T-107
 papel_alvo: agente-cientifico
 criado_em: 2026-08-26
@@ -79,4 +79,10 @@ duplicata.
 
 ## Decisao
 
-<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+**Encerrada em 2026-08-26, absorvida no mesmo conserto de `OP-426`.** A fase de execução não
+herda mais os 300 segundos da reivindicação: `executando` renova atomicamente o token vigente
+por 4 horas, e `resultado_entregue` continua exigindo esse mesmo token. O protocolo também
+nomeia `lease.js renew` para trabalhos que legitimamente ultrapassem quatro horas.
+
+A regressão compartilhada verifica a renovação real no disco e preserva o token, portanto o
+conserto não transforma renovação em nova aquisição nem afrouxa a identidade do executor.

@@ -232,13 +232,13 @@ test("OP-231: conferir transicao percorre a porta sem evento, projecao ou claim 
   const f = await fixture(t);
   const tasks = path.dirname(f.taskDir);
   await transitionTask(tasks, "T-007", "contexto_pendente");
-  await transitionTask(tasks, "T-007", "montando_contexto", { ator: "montador-007" });
+  await transitionTask(tasks, "T-007", "montando_contexto", { ator: "executor-007" });
   fs.writeFileSync(f.manifest, fs.readFileSync(f.manifest, "utf8").replace(
     /^tarefa_sha256: [0-9a-f]{64}$/m,
     `tarefa_sha256: ${hashFile(path.join(f.taskDir, "tarefa.md"))}`,
   ));
   mountContext({ taskDir: f.taskDir, projectRoot: f.root, manifestPath: f.manifest, ownershipPath: f.ownership });
-  await transitionTask(tasks, "T-007", "contexto_pronto", { ator: "montador-007" });
+  await transitionTask(tasks, "T-007", "contexto_pronto", { ator: "executor-007" });
   const eventos = path.join(f.taskDir, "eventos");
   const beforeEvents = fs.readdirSync(eventos).sort();
   const beforeTask = fs.readFileSync(path.join(f.taskDir, "tarefa.md"));
@@ -370,7 +370,7 @@ async function entregar(root, id, titulo, ator, options = {}) {
   await createTask(root, { morte: "criterio de teste: a asercao seguinte nao se sustenta", id, title: titulo, role: "agente-cientifico", objective: "medir", instructions: "medir e entregar", ...(options.lab ? { lab: options.lab } : {}) });
   const dir = path.join(root, id), bundle = path.join(dir, "bundle");
   await transitionTask(root, id, "contexto_pendente");
-  await transitionTask(root, id, "montando_contexto", { ator: options.montador || `montador-${id}` });
+  await transitionTask(root, id, "montando_contexto", { ator: options.montador || ator });
   const contexto = "---\nid: b:ctx\ntipo_documento: operacao.manifesto_contexto\nestado_documental: final\nautoria: Guilherme Farias Lima\n---\n\n# Contexto\n";
   fs.writeFileSync(path.join(bundle, "contexto.md"), contexto);
   fs.writeFileSync(path.join(bundle, "manifesto.md"), `---\nid: b:man\ntipo_documento: operacao.manifesto_contexto\nestado_documental: final\nautoria: Guilherme Farias Lima\ntarefa_id: ${id}\n---\n`);
@@ -379,12 +379,33 @@ async function entregar(root, id, titulo, ator, options = {}) {
   fs.mkdirSync(path.join(bundle, "outbox"), { recursive: true });
   fs.writeFileSync(path.join(bundle, "outbox", "MANIFESTO.md"), "---\nid: b:out\ntipo_documento: operacao.manifesto_contexto\nestado_documental: ativo\nautoria: Guilherme Farias Lima\n---\n\n# Outbox\n\n- resultado.md\n");
   fs.writeFileSync(path.join(dir, "outbox", "resultado.md"), "resultado");
-  await transitionTask(root, id, "contexto_pronto", { ator: options.montador || `montador-${id}` });
+  await transitionTask(root, id, "contexto_pronto", { ator: options.montador || ator });
+  if (options.somenteContexto) return null;
   const c = await transitionTask(root, id, "reivindicada", { claimTtlMs: 600_000, ator: options.reivindicador || ator });
   await transitionTask(root, id, "executando", { claimToken: c.claimLease.token });
   await transitionTask(root, id, "resultado_entregue", { claimToken: c.claimLease.token, ator });
   return c.claimLease.token;
 }
+
+test("OP-460: quem monta e assina o contexto e quem reivindica a execucao", async (t) => {
+  const root = path.join(temporaryRoot(t), "tarefas");
+  await entregar(root, "T-460", "continuidade da etapa 0", "executor-460", {
+    montador: "montador-460", somenteContexto: true,
+  });
+
+  const outro = selecionar(root, "executor-460");
+  assert.match(outro.recusadas.find((x) => x.id === "T-460").motivo, /montado e assinado por montador-460/);
+  await assert.rejects(
+    () => transitionTask(root, "T-460", "reivindicada", { ator: "executor-460", claimTtlMs: 600_000 }),
+    (e) => e.code === "SEPARACAO_VIOLADA" && /montou e assinou/.test(e.message),
+  );
+  assert.equal(leaseAtiva(path.join(root, "T-460")), null, "a reivindicacao recusada nao deixa claim lease");
+
+  const dono = selecionar(root, "montador-460");
+  assert.equal(dono.ordem.tarefa, "T-460");
+  const reivindicada = await transitionTask(root, "T-460", "reivindicada", { ator: "montador-460", claimTtlMs: 600_000 });
+  assert.equal(reivindicada.state.status, "reivindicada");
+});
 
 test("OP-218: planejar e labs compartilham estados vivos, incluindo conformidade e devolucao", async (t) => {
   assert.equal(ESTADOS_VIVOS.has("em_conformidade"), true);
@@ -538,6 +559,18 @@ test("despertar prioriza revisao pendente, e recusa devolve-la a quem entregou",
   } finally {
     fs.rmSync(raiz, { recursive: true, force: true });
   }
+});
+
+test("OP-227 e OP-327: duas reservas continuam a montagem antes de abrir outra tarefa", async (t) => {
+  const root = path.join(temporaryRoot(t), "tarefas");
+  await createTask(root, { id: "T-227", title: "montagem prioritaria", role: "agente-cientifico", objective: "montar", instructions: "montar", classe: "plataforma", prioridade: 0, morte: "falha se o ator reservar duas tarefas" });
+  await createTask(root, { id: "T-228", title: "nova frente", role: "agente-cientifico", objective: "montar", instructions: "montar", classe: "plataforma", prioridade: 3, morte: "falha se a nova frente preceder a montagem iniciada" });
+  const primeira = await despertar({ root, ator: "ator-227", reservar: true });
+  const segunda = await despertar({ root, ator: "ator-227", reservar: true });
+  assert.equal(primeira.ordem.tarefa, "T-227");
+  assert.equal(segunda.ordem.tarefa, "T-227", "a segunda reserva avanca a mesma montagem, nao abre T-228");
+  assert.equal(readTask(root, "T-227").state.status, "montando_contexto");
+  assert.equal(readTask(root, "T-228").events.length, 1, "a segunda tarefa permanece intocada");
 });
 
 test("planejador: fila vazia de tarefas vira ordem de planejamento, e o teto segura", async () => {
@@ -2025,7 +2058,7 @@ test("OP-312: executor que tambem montou pode retomar devolvida sem afrouxar a p
   const raiz = temporaryRoot(t), root = path.join(raiz, "tarefas");
   await entregar(root, "T-985", "Retomada depois da devolucao", "agente-a", {
     montador: "agente-a",
-    reivindicador: "agente-b",
+    reivindicador: "agente-a",
   });
   await transitionTask(root, "T-985", "em_revisao", { reason: "merito", ator: "critico" });
   escreverParecer(raiz, "T-985", { severidade: "maior" });

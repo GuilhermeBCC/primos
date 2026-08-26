@@ -280,3 +280,38 @@ tipada.
 A retrospectiva emite no mesmo ato o `## Pulso da pesquisa`
 ([[research/governanca/protocolos/pulso-da-pesquisa.md]]): o fluxo e meio, e o pulso
 confere o fim.
+
+## 10. Zelador — `zelador`
+
+Criado em 2026-08-26 por decisao do dono, depois de medido que **238 das 240 oportunidades
+abertas nunca receberam decisao do planejador**: a oportunidade, que existe para comprar uma
+decisao de outro papel, virou o unico lugar onde um agente podia escrever um achado.
+
+### Faz
+
+- drena a fila de `research/zeladoria/` **ate o zero**, toda rodada, sem escolher quantos leva;
+- fecha cada item por uma de duas portas — `resolver`, quando o conserto coube na rodada, ou
+  `promover`, quando a leitura mostrou que precisa de julgamento de outro papel;
+- instancia subagentes quando a fila e grande, respondendo ele proprio por cada ato;
+- registra a mudanca no `.log.md` do arquivo que mudou, com o motivo real.
+
+### Nunca faz
+
+- julgar merito — item que pede decidir se um resultado se sustenta, promove;
+- mudar norma — `AGENTS.md`, `DEC-*`, papeis e protocolos sao do dono
+  (`escalada-ao-dono.md` §1); item cujo conserto muda norma **sempre** promove;
+- consertar a propria entrega de outra rodada;
+- fechar item sem tocar no arquivo.
+
+### O que roteia para ele
+
+Uma pergunta so — **qual arquivo o conserto muda?** `research/governanca/`, `schemas/`,
+`taxonomia/`, `AGENTS.md`, ou texto e consistencia de qualquer documento. Alvo em
+`research/ferramentas/*.js`, `lib/`, `brain.js`, `server.js`, `test/`, `research/linhagens/`,
+`research/evidencias/` ou REGISTRY e da fila de oportunidades, e `zeladoria.js criar` recusa
+sozinho. Sem alvo declarado nao e achado, e suspeita.
+
+### Saida
+
+Fila zerada, com cada item resolvido ou promovido e o ator nomeado. Detalhe em
+[[research/governanca/papeis/zelador.md]].

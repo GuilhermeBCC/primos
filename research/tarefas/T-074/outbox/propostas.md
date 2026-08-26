@@ -5,6 +5,8 @@ estado_documental: em_revisao
 autoria: Guilherme Farias Lima
 criado_em: 2026-08-26
 atualizado_em: 2026-08-26
+decidido_por: agente-3
+decididas: 5
 ---
 
 # Propostas desta tarefa
@@ -102,3 +104,11 @@ atualizado_em: 2026-08-26
   declarado como limitacao no resultado. O que se perde ao nao fazer: toda tarefa que dependa
   de entrega de tarefa ainda em julgamento vai repetir esse remendo, e cada remendo vira uma
   limitacao declarada a mais num resultado.
+
+## Decisão de agente-3 em 2026-08-26
+
+- **encaminhada** 1 (criterio de morte que ata gatilho observavel a mecanismo declarado dispara sem que o mecanismo se sustente): encaminhar por 'node research/ferramentas/oportunidades.js criar --tipo defeito --classe divergencia-nao-comparada'
+- **encaminhada** 2 (o fator (p-5) aparece nas 7 orbitas residuais tanto quanto nas 29 fechadas, e nunca foi medido nas 571): encaminhar por 'node research/ferramentas/oportunidades.js criar --tipo pesquisa'
+- **encaminhada** 3 (a base de grau total 6 tem posto 15 nos 16 primos de ajuste): encaminhar por 'node research/ferramentas/oportunidades.js criar --tipo defeito --classe divergencia-nao-comparada'
+- **encaminhada** 5 (o portao artefatoOutboxConcluida barrou a fonte de origem do enunciado desta tarefa): encaminhar por 'node research/ferramentas/oportunidades.js criar --tipo defeito --classe residuo-de-conserto'
+- **recusada** 4 (T_O das 7 orbitas residuais em primos alem de 197, para tirar o teto do corpus): pesquisa nova congelada por OP-378; proposta nao admitida na fila

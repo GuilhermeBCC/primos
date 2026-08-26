@@ -4,13 +4,13 @@ tipo_documento: operacao.tarefa
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tarefa_id: T-114
-estado_operacional: em_conformidade
+estado_operacional: concluida
 papel: agente-cientifico
 classe: plataforma
 prioridade: 3
 criterio_de_morte: se em todas as grades medidas o argmax de `Q` sobre os sete `W` for admissivel por `C2`, e o segundo colocado tambem, entao `C2` nunca se exerce sobre a selecao no regime observado e a tarefa **falha** por medir um filtro que nunca filtra o que importa — e o registro dessa falha e, ele proprio, o argumento a favor de embutir a admissibilidade em `Q` em vez de mante-la como etapa separada.
 criado_em: 2026-08-26T12:13:46.746Z
-atualizado_em: 2026-08-26T15:46:06.645Z
+atualizado_em: 2026-08-26T19:54:00.867Z
 ---
 
 # T-114 — medir se C2 chega a mudar a SELECAO de Q fora das duas grades em que ja foi medido que nao muda

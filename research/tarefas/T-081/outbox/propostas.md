@@ -5,6 +5,8 @@ estado_documental: em_revisao
 autoria: Guilherme Farias Lima
 criado_em: 2026-08-26
 atualizado_em: 2026-08-26
+decidido_por: agente-2
+decididas: 5
 ---
 
 # Propostas desta tarefa
@@ -51,3 +53,11 @@ atualizado_em: 2026-08-26
 - tipo: defeito
 - classe: divergencia-nao-comparada
 - porque: medido na etapa 0 desta rodada e registrado na secao 0 de `research/tarefas/T-081/manifesto-montagem.md`. O `build` para na PRIMEIRA divergencia (`HASH_MISMATCH` em `legacy/brain/REGISTRY.md`) e nao diz que ha outras 13 — quem monta descobre uma por vez, e a leitura natural de "hash diverge" e corrupcao, nao "a fila demorou". Aqui a varredura completa foi feita a mao antes de tocar em qualquer hash, justamente para nao iterar as cegas, e so por ela deu para separar as 12 normativas (que mudaram pela aposentadoria do montador-contexto, e cuja versao velha entregaria papel revogado) das 2 de peso cientifico (que exigiram conferencia linha a linha). O ganho: `montar-contexto.js` reportar TODAS as divergencias de uma vez, com o diff resumido, transforma N rodadas de tentativa em uma decisao informada. Isto e vizinho de `OP-408` e `OP-113`, que medem a mesma guarda por outros angulos, e provavelmente deve ser tratado junto com elas e nao isolado.
+
+## Decisão de agente-2 em 2026-08-26
+
+- **encaminhada** 1 (o extrato de OCR de ERD-1973 traz `n > 2 k` onde a imagem traz `n >= 2 k`, e a diferenca decide se (1) e (2) se tocam): encaminhar por 'node research/ferramentas/oportunidades.js criar --tipo defeito --classe divergencia-nao-comparada'
+- **encaminhada** 2 (a coincidencia centro-mínimo que (2) explora quebra em k = 21, e a folha 54 traz os dois valores exatos): encaminhar por 'node research/ferramentas/oportunidades.js criar --tipo registro'
+- **encaminhada** 3 (sondar uma porta de tarefas.js com --reason curto ATRAVESSA a porta, e gravou "teste de porta" no motivo da entrega de T-081): encaminhar por 'node research/ferramentas/oportunidades.js criar --tipo defeito --classe residuo-de-conserto'
+- **encaminhada** 4 (a claim lease de 300 s expira no meio de tarefa de leitura visual, e a expiracao so aparece como CLAIM_LEASE_REQUIRED dois degraus depois): encaminhar por 'node research/ferramentas/oportunidades.js criar --tipo defeito --classe nao-classificada'
+- **encaminhada** 5 (a montagem de T-081 esperou 6 dias na fila e 14 das 38 fontes congeladas divergiram, sem que nada avisasse): encaminhar por 'node research/ferramentas/oportunidades.js criar --tipo defeito --classe divergencia-nao-comparada'

@@ -1,0 +1,20 @@
+---
+id: research.historico.oportunidades-op-425-a-coincidencia-centro-minimo-que-2-de-erdos-1973-explora-que
+tipo_documento: operacao.historico_arquivo
+estado_documental: ativo
+autoria: Guilherme Farias Lima
+alvo: research/oportunidades/OP-425-a-coincidencia-centro-minimo-que-2-de-erdos-1973-explora-que.md
+criado_em: 2026-08-26
+atualizado_em: 2026-08-26
+---
+
+# Histórico — OP-425-a-coincidencia-centro-minimo-que-2-de-erdos-1973-explora-que.md
+
+Append-only. Protocolo: `research/governanca/protocolos/historico-de-arquivo.md`.
+
+## Entradas
+
+| # | data | papel | origem | tipo_mudanca | motivo | digest_depois |
+|--:|------|-------|--------|--------------|--------|---------------|
+| 1 | 2026-08-26 | sistema | T-081 via RC-T-081 | criacao | achado em T-081 via RC-T-081: a coincidencia centro-minimo que (2) de Erdos 1973 explora quebra em k = 21, e a folha 54 traz os dois valores exatos | acefb41c45c3 |
+| 2 | 2026-08-26 | revisor-critico | RC-T-081 | correcao | corpo preenchido por agente-2 no mesmo ato da criacao, a partir da medicao de T-081 e da reconferencia em RC-T-081 | 6ee0a415a274 |

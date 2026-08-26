@@ -4,13 +4,13 @@ tipo_documento: operacao.tarefa
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tarefa_id: T-107
-estado_operacional: executando
+estado_operacional: resultado_entregue
 papel: agente-cientifico
 classe: pesquisa
 prioridade: 3
 criterio_de_morte: comparar a estatistica candidata com `A(W)` sobre a mesma grade de RES-T-106 e sobre os oito pontos de RES-T-047 secao 4. Se a candidata produzir a mesma ordenacao de `W` que `A(W)` nas duas grades, ela nao acrescenta robustez e a tarefa falhou.
 criado_em: 2026-08-25T02:11:12.134Z
-atualizado_em: 2026-08-26T10:03:42.168Z
+atualizado_em: 2026-08-26T10:16:27.326Z
 ---
 
 # T-107 — pre-registrar uma estatistica de selecao de janela robusta a minimo tendendo a zero

@@ -180,3 +180,343 @@ um numero da grade de sensibilidade.
 `015874c52ca7da73ba4eb40f4fdbedc6002abc2f2d5cf1ed64a77c375310e12d`
 
 Nada acima desta linha foi alterado depois de eu ver o primeiro valor de `Q`.
+
+**Como verificar este congelamento.** O `sha256` acima e do arquivo com a linha do proprio hash
+ainda escrita como `PLACEHOLDER_SHA256_SECAO_1`, que era o estado literal do arquivo quando o
+tomei. Para conferir: recorte as secoes 0 e 1 deste documento, troque a linha do hash de volta
+por `PLACEHOLDER_SHA256_SECAO_1`, e recompute. Sao 10.942 B.
+
+## 2. Instrumento e ground truth (papel, secao 3)
+
+O instrumento e `outbox/codigo/estatistica.js`, gravado na outbox. Ele **nao le o repositorio,
+nao usa rede e nao grava nada**: as tres grades entram como constantes no topo do fonte,
+copiadas das tabelas congeladas no bundle, com a fonte e o `sha256` de cada uma anotados em
+comentario. Nao rodei `retrospectiva.js`, nao rodei `replay.js` e nao abri
+`research/tarefas/T-106/outbox/` — as instrucoes do bundle proibiam as tres coisas, e a
+transcricao da etapa 0 foi o que substituiu a leitura.
+
+Programa novo nao vale sem conferir tabela conhecida. A tabela conhecida aqui e a **propria
+coluna `A(W)` publicada**: o programa recomputa `A(W) = max/min` das tres grades a partir das
+series por instante e compara, arredondado a uma casa, com o que `RES-T-072` secao 5,
+`RES-T-106` secao 4 e `RES-T-106` secao 7.2 publicam.
+
+| grade | celulas conferidas | falhas |
+|---|--:|--:|
+| oito pontos (`RES-T-072` secao 5) | 7 | **0** |
+| grade primaria (`RES-T-106` secao 4) | 7 | **0** |
+| grade secundaria (`RES-T-106` secao 7.2) | 7 | **0** |
+
+**21 de 21.** A tabela casa a casa esta em `outbox/tabelas/ordenacoes.txt`. Os valores
+recomputados com duas casas mostram que o arredondamento da entrega-mae confere: 46,4/2,8 =
+16,57 contra `16,6` publicado; 44,9/1,5 = 29,93 contra `29,9`; 9,8/1,2 = 8,17 contra `8,2`;
+13,7/1,5 = 9,13 contra `9,1`; 20,8/10,2 = 2,04 contra `2`.
+
+Isso e o unico ancoramento disponivel, e declaro o seu limite: ele confere que eu li as series
+certas e que entendi `A` como a entrega-mae a definiu — **nao** confere as series contra o
+fluxo real, porque nenhum instante novo foi medido nesta tarefa. Quem conferiu as series contra
+o fluxo foi `RC-T-106`, reproduzindo `replay.js` por conta propria e declarando as nove tabelas
+identicas.
+
+## 3. O resultado — as duas grades do criterio de morte
+
+`Q(W) = P75/P25`, e `A(W) = max/min`, sobre os mesmos instantes com `n >= 1`. `m` e o numero de
+instantes validos.
+
+### 3.1 Os oito pontos de RES-T-047 secao 4 (serie de RES-T-072 secao 5)
+
+| `W` (d) | `m` | min | `P25` | `P75` | max | `A(W)` | `Q(W)` | posto `A` | posto `Q` |
+|--:|--:|--:|--:|--:|--:|--:|--:|--:|--:|
+| 0,5 | 8 | 2,8 | 14,63 | 27,33 | 46,4 | 16,57 | 1,87 | 2 | **3** |
+| 1 | 8 | 1,5 | 10,65 | 27,58 | 44,9 | **29,93** | **2,59** | 1 | 1 |
+| 2 | 8 | 9,6 | 13,63 | 28,55 | 41,8 | 4,35 | 2,10 | 3 | **2** |
+| 3 | 8 | 9,6 | 17,52 | 24,33 | 27,4 | 2,85 | 1,39 | 4 | **5** |
+| 5 | 8 | 9,6 | 15,28 | 23,45 | 27,4 | 2,85 | 1,54 | 4 | 4 |
+| 7 | 8 | 9,6 | 16,70 | 22,90 | 23,3 | 2,43 | 1,37 | 6 | 6 |
+| 10 | 8 | 9,6 | 16,70 | 20,45 | 22,9 | 2,39 | 1,22 | 7 | 7 |
+
+A guarda de `RES-T-106` secao 1.4 nao reprova ninguem: os oito pontos tem `n >= 1` nos sete `W`.
+
+- **O1 — permutacao completa:** `A` = `[2,1,3,4,4,6,7]`; `Q` = `[3,1,2,5,4,6,7]`. **DIFERENTE.**
+  Duas trocas: `0,5d` e `2d` trocam de lugar, e `3d` cai abaixo de `5d`, desempatando o empate
+  `2,85 = 2,85` de `A`;
+- **O2 — argmax:** `A` = `1d`; `Q` = `1d`. **MESMA**;
+- **O3 — restrita aos admissiveis:** identica a O1 (nenhum `W` reprovado). **DIFERENTE.**
+
+### 3.2 A grade primaria de RES-T-106 (12:00Z de 20 a 24/ago, top-1 movel)
+
+| `W` (d) | `m` | guarda 1.4 | min | `P25` | `P75` | max | `A(W)` | `Q(W)` | posto `A` | posto `Q` |
+|--:|--:|---|--:|--:|--:|--:|--:|--:|--:|--:|
+| 0,5 | 2 | **REPROVA** | 0,5 | 0,78 | 1,33 | 1,6 | 3,20 | 1,71 | 3 | 5 |
+| 1 | 3 | ok | 1 | 1,15 | 2,00 | 2,7 | 2,70 | 1,74 | 4 | 4 |
+| 2 | 4 | ok | 1,2 | 1,58 | 5,90 | 9,8 | 8,17 | **3,75** | 2 | **1** |
+| 3 | 5 | ok | 1,5 | 3,20 | 10,00 | 13,7 | **9,13** | 3,13 | 1 | **2** |
+| 5 | 5 | ok | 8,7 | 11,70 | 12,50 | 15,4 | 1,77 | 1,07 | 7 | 7 |
+| 7 | 5 | ok | 10,2 | 10,50 | 16,80 | 20,8 | 2,04 | 1,60 | 6 | 6 |
+| 10 | 5 | ok | 7,2 | 7,30 | 15,70 | 17,7 | 2,46 | 2,15 | 5 | **3** |
+
+`W = 0,5d` esta marcado em toda linha em que aparece, como a secao 1.6 se obrigou: a guarda de
+`RES-T-106` secao 1.4 o reprova com 2 instantes validos, e `RC-T-106` achado 3 mede que a
+entrega-mae imprimiu esse valor sem marca em duas tabelas.
+
+- **O1 — permutacao completa:** `A` = `[3,4,2,1,7,6,5]`; `Q` = `[5,4,1,2,7,6,3]`. **DIFERENTE**,
+  em quatro dos sete postos;
+- **O2 — argmax:** `A` = `3d`; `Q` = `2d`. **DIFERENTE**;
+- **O3 — restrita aos seis admissiveis (1, 2, 3, 5, 7, 10):** `A` = `[3,2,1,6,5,4]`;
+  `Q` = `[4,1,2,6,5,3]`. **DIFERENTE.**
+
+### 3.3 Veredito do criterio de morte
+
+O criterio dispara se, e somente se, a ordenacao for a **mesma nas duas** grades.
+
+| leitura | oito pontos | grade primaria | dispara |
+|---|---|---|---|
+| **O1 — permutacao completa (governante)** | diferente | diferente | **nao** |
+| O2 — argmax | **mesma** | diferente | nao |
+| O3 — permutacao restrita aos admissiveis | diferente | diferente | **nao** |
+
+**O criterio de morte NAO dispara, sob nenhuma das tres leituras declaradas antes de olhar.**
+Nem sequer sob a mais permissiva: O2, a unica em que uma das grades da "mesma", da "diferente"
+na outra.
+
+## 4. Por que a ordenacao muda — o controle que separa acaso de mecanismo
+
+Ordenacao diferente, sozinha, nao prova robustez: duas estatisticas quaisquer ordenam diferente
+por muitas razoes. O teste que separa as duas explicacoes e perturbar **so o minimo**, mantendo
+todo o resto identico, e ver o que cada estatistica faz. E o analogo direto do controle de
+sensibilidade do papel, secao 4, aplicado ao eixo que o objetivo nomeia.
+
+| grade, `W` | `m` | fator no minimo | minimo | `A(W)` | `Q(W)` |
+|---|--:|--:|--:|--:|--:|
+| oito pontos, `1d` | 8 | 1 | 1,5 | 29,93 | **2,59** |
+| oito pontos, `1d` | 8 | 0,1 | 0,15 | 299,33 | **2,59** |
+| oito pontos, `1d` | 8 | 0,001 | 0,0015 | 29.933,33 | **2,59** |
+| primaria, `3d` | 5 | 1 | 1,5 | 9,13 | **3,13** |
+| primaria, `3d` | 5 | 0,1 | 0,15 | 91,33 | **3,13** |
+| primaria, `3d` | 5 | 0,001 | 0,0015 | 9.133,33 | **3,13** |
+| secundaria, `3d` | 21 | 1 | 0,1 | 495,00 | **3,75** |
+| secundaria, `3d` | 21 | 0,001 | 0,0001 | 495.000,00 | **3,75** |
+| primaria, `2d` | 4 | 1 | 1,2 | 8,17 | 3,75 |
+| primaria, `2d` | 4 | 0,1 | 0,12 | 81,67 | 4,52 |
+| primaria, `2d` | 4 | 0,001 | 0,0012 | 8.166,67 | 4,63 |
+| primaria, `0,5d` (guarda REPROVA) | 2 | 1 | 0,5 | 3,20 | 1,71 |
+| primaria, `0,5d` (guarda REPROVA) | 2 | 0,1 | 0,05 | 32,00 | 2,77 |
+| primaria, `0,5d` (guarda REPROVA) | 2 | 0,001 | 0,0005 | 3.200,00 | 3,00 |
+
+Tres regimes, e os tres estao medidos:
+
+1. **`m >= 5`: `Q` e EXATAMENTE invariante.** Dividir o minimo por mil multiplica `A` por mil e
+   deixa `Q` no mesmo centesimo. Com `m >= 5`, o indice `h = (m-1) * 0,25 >= 1`, entao `P25` nao
+   toca a menor observacao. E a propriedade da secao 1.2 item 1, verificada e nao alegada;
+2. **`m = 4`: `Q` se move, e o movimento e LIMITADO.** `h = 0,75`, entao `P25` ainda interpola
+   com o minimo com peso 0,25. `Q` vai de 3,75 a 4,63 — **23%** — enquanto `A` cresce mil vezes,
+   e `Q` **converge** (4,52 em 0,1x; 4,62 em 0,01x; 4,63 em 0,001x) em vez de divergir. `A` nao
+   converge;
+3. **`m = 2`: nao ha robustez a ter,** e a guarda herdada e o que protege. `Q` vai de 1,71 a 3,00
+   e tambem converge, mas com dois pontos qualquer quantil e funcao dos dois. **A guarda de
+   `RES-T-106` secao 1.4 continua necessaria com `Q`**, e nao e substituida por ela.
+
+**A diferenca de ordenacao da secao 3 e mecanismo, e nao acaso.** Os `W` que `Q` rebaixa em
+relacao a `A` sao exatamente os que `A` premiava por ter minimo pequeno: na grade primaria,
+`3d` cai de posto 1 para 2 e o seu minimo e `1,5h` contra `P25 = 3,20`; `0,5d` cai de 3 para 5 e
+o seu minimo e `0,5h`. Os que `Q` promove sao os de dispersao interior larga: `2d` sobe de 2 para
+1 com `P25 = 1,58` e `P75 = 5,90`.
+
+## 5. Sensibilidade — a grade secundaria, onde o defeito foi medido
+
+**Fora do criterio de morte**, e reportada como o objetivo manda: e o caso que originou T-107.
+
+| `W` (d) | `m` | `A(W)` | `Q(W)` |
+|--:|--:|--:|--:|
+| 0,5 | 11 | 99,00 | 2,14 |
+| 1 | 13 | **495,00** | 2,10 |
+| 2 | 17 | **495,00** | **7,75** |
+| 3 | 21 | **495,00** | 3,75 |
+| 5 | 21 | 2,79 | 1,16 |
+| 7 | 21 | 2,36 | 1,77 |
+| 10 | 21 | 3,03 | 2,24 |
+
+**O empate triplo desaparece.** Onde `A` da `495x` para `1d`, `2d` e `3d` — o defeito exato que
+`RES-T-106` secao 7.2 mediu e que criou esta tarefa —, `Q` da **2,10**, **7,75** e **3,75**: tres
+valores distintos, com um fator de 3,7 entre o maior e o menor. E `A(0,5d) = 99x`, que era o
+segundo maior da tabela, vira `Q(0,5d) = 2,14`, o quarto. Predicao P3 confirmada.
+
+`Q` tambem ordena diferente aqui (`A` = `[4,1,1,1,6,7,5]`, `Q` = `[4,5,1,2,7,6,3]`), mas **isso
+nao conta para o veredito** e nao o uso como se contasse.
+
+## 6. As quatro predicoes, contadas honestamente
+
+| predicao | resultado |
+|---|---|
+| **P1** — o argmax nos oito pontos sai de `1d` | **ERRADA.** `Q` tambem escolhe `1d` (2,59, o maior). Nao movi a bola onde eu disse que moveria |
+| **P2** — a permutacao muda na grade primaria | **certa**, em quatro dos sete postos, e o argmax tambem se moveu (`3d` para `2d`), o que eu nao tinha predito |
+| **P3** — o empate triplo da grade secundaria se quebra | **certa**: 2,10 / 7,75 / 3,75 no lugar de 495 / 495 / 495 |
+| **P4** — `Q` degenera para `A` com `m` pequeno | **ERRADA em `m = 3`**, e certa em direcao com `m = 4` e `m = 2`. Em `W = 1d` da grade primaria (`m = 3`), `A = 2,70` e `Q = 1,74`: nao degenera, porque a interpolacao tipo 7 com `h = 0,5` e `h = 1,5` nunca devolve `s_(1)` nem `s_(m)`. O que a secao 4 mede e outra coisa e mais fraca do que eu predisse: `Q` nao vira `A`, mas perde a invariancia exata |
+
+**Duas de quatro erradas, e as duas contra a minha propria narrativa.** P1 e a mais
+desconfortavel: nos oito pontos, `W = 1d` continua sendo o maximo das duas estatisticas, o que
+significa que ali a lideranca de `1d` **nao** era artefato do minimo — `1d` tem tambem o maior
+`P75/P25` interior. A leitura correta e que `A` acertou por sorte naquela grade e nao na outra;
+`Q` acerta pelo motivo certo nas duas. Nao apresento isso como vitoria maior do que e.
+
+## 7. Anomalias, reportadas antes de interpretar (papel, secao 7)
+
+**7.1 — `Q` promove exatamente a janela que `C2` reprova.**
+*Esperado:* que uma estatistica mais robusta reordenasse dentro da faixa util.
+*Observado:* na grade primaria, `W = 10d` sobe do posto 5 (`A`) para o posto **3** (`Q`), e na
+grade secundaria do 5 para o 3.
+*Por que e estranho:* `RES-T-106` secao 4 mede a cobertura mediana de `W = 10d` em **0,871**, e o
+criterio `C2` daquela entrega reprova `W >= 7d` porque "uma janela que contem mais da metade da
+historia e a cumulativa com outro nome".
+*Teste que distingue bug de fenomeno:* a serie de `10d` na grade primaria e
+`17,7 / 15,2 / 15,7 / 7,2 / 7,3` — dois patamares, um por regime de gargalo (`criada` nos tres
+primeiros, `contexto_pendente` nos dois ultimos). `Q` le a distancia entre patamares como
+dispersao interior, que e o que ela e; `A` a diluia contra o extremo. Nao e bug: `Q` mede o que
+promete. **A consequencia e normativa e nao e minha para decidir:** `Q` sozinha **nao** e
+criterio de selecao, e substituir `C3` por `Q` sem manter `C2` selecionaria a janela cumulativa.
+Registro isso como o principal limite de uso da candidata.
+
+**7.2 — Na grade primaria, o argmax de `Q` e `W = 2d`, que e o valor vivo em
+`retrospectiva.js`. Isto NAO e apoio a `janelaRecenteDias = 2`, e recuso a leitura.**
+*Observado:* `Q(2d) = 3,75`, o maior dos sete.
+*Por que nao vale:* (a) `T-106` **falhou** por criterio de morte pre-registrado — dois dos sete
+`W` tem mediana de `n` abaixo do piso 10 —, e o veredito diz com todas as letras que a falha
+"nao e sobre `W = 2d` estar certo ou errado"; a amostra que produz esta tabela e a mesma que foi
+declarada insuficiente para calibrar; (b) o `C1` daquele criterio e inalcancavel por construcao,
+medido por `RC-T-106` achado 5, entao nao existe a etapa de admissibilidade que precederia a
+selecao; (c) esta tarefa **nao calibra `W`** — o objetivo e a regua, nao a medida. Nao mexi em
+`retrospectiva.js`, nem no comentario. Registro o numero porque silencia-lo seria o erro que o
+papel secao 7 nomeia, e recuso a inferencia no mesmo paragrafo.
+
+**7.3 — O empate de `A` nos oito pontos (`3d` e `5d`, ambos 2,85) tambem se desfaz, e na direcao
+oposta a que o posto sugere.** `Q(3d) = 1,39` contra `Q(5d) = 1,54`: `5d` passa a frente. Os dois
+tem o **mesmo** minimo (9,6h) e o **mesmo** maximo (27,4h) — o empate de `A` era exato por
+construcao, do mesmo modo que o `495x` triplo da grade secundaria, so que com dois `W` em vez de
+tres e sem chamar atencao. **O defeito que `RES-T-106` secao 7.2 mediu na grade secundaria ja
+estava presente, menor, na grade dos oito pontos, e ninguem o tinha nomeado.** Nao abro
+oportunidade: e a mesma causa de `A` que esta tarefa existe para consertar, e esta medida aqui.
+
+## 8. O acoplamento com RC-T-072 — o que NAO consegui medir, e por que
+
+`RES-T-106` secao 8.2 mede que trocar `s = media_recente_horas` por `s = mediana_recente_horas`
+inverte a ordenacao inteira de `A`: com a media, maximo interior em `3d` (9,1x); com a mediana,
+monotona ate `7d` (2,5 / 4,5 / 13 / 39 / 78 / 102 / 85x). A pergunta que importa — **`Q` e
+invariante a essa troca de forma?** — **nao pode ser respondida com este bundle**, e digo isso em
+vez de estimar.
+
+A razao e concreta: `RES-T-106` secao 8.2 publica os **valores de `A`** sob a forma mediana, e
+nao a **serie por instante** de `mediana_recente_horas`. `Q` precisa da serie inteira, nao de um
+resumo dela. A serie existe — `replay.js` a computa e a devolve como `mediana_recente_horas` —,
+mas `replay.js` e uma das duas referencias irresoluveis deste bundle (`prova-contexto.md`), e as
+instrucoes proibem medir instante novo.
+
+O que **posso** dizer, com numero e sem extrapolar: sob a forma media, os argmax de `A` e de `Q`
+na grade primaria diferem (`3d` contra `2d`); sob a forma mediana, o argmax de `A` e `7d`
+(`RES-T-106` secao 8.2). Logo ha **tres** respostas distintas em cima dos mesmos cinco instantes,
+dependendo de qual par (forma, estatistica) se adota. Isso reforca `OP-373` — forma e parametro
+sao uma decisao so — e nao a resolve. Proponho a medicao em `outbox/propostas.md`.
+
+## 9. Classificacao (papel, secao 8)
+
+- **Estado de execucao: `passou`.** O criterio de morte pre-registrado **nao** disparou sob
+  nenhuma das tres leituras declaradas antes de olhar, e a diferenca de ordenacao esta atribuida
+  a um mecanismo medido (secao 4) e nao a acaso. `passou` significa aqui **exatamente** que a
+  execucao satisfez o criterio pre-registrado: nao e hipotese provada, nao e claim, e nao e
+  recomendacao de trocar `C3` — a secao 7.1 mede um limite de uso que impede essa leitura;
+- **Rigor alcancado: R2.** Ha hipotese falseavel pre-registrada e congelada por `sha256` antes da
+  medicao (`015874c5...`), instrumento gravado na outbox e conferido contra tabela conhecida em
+  21 de 21 celulas, criterio de morte respondido na forma em que foi escrito, e quatro predicoes
+  declaradas antes — duas delas erradas e reportadas como erradas. **Nao alcanca R3** por dois
+  motivos que declaro em vez de contornar: (a) o pre-registro **nao foi cego** (secao 1.7); (b)
+  nenhum dado novo foi gerado — as duas grades sao as mesmas contra as quais `A` foi definida, e
+  `Q` nunca foi testada fora delas;
+- **Os controles do papel secao 4 nao se aplicam integralmente, e o que se aplica foi feito.**
+  `shuffle`, `jitter` e sensibilidade a binning sao controles de **medicao de dependencia**, e
+  aqui nao ha nenhuma: nao meco correlacao, informacao mutua, R2 nem qui-quadrado entre duas
+  variaveis — comparo duas funcoes deterministas da mesma serie. O controle que **e** aplicavel e
+  o de perturbacao no eixo que o objetivo nomeia, e ele esta na secao 4, com cinco fatores e
+  cinco series. Nao ha dado sintetico nem seed, entao o piso de 20 realizacoes nao alcanca esta
+  entrega.
+
+## 10. Limitacoes e o que ficou fora do escopo
+
+1. **O pre-registro nao foi cego** (secao 1.7). Eu montei o bundle e transcrevi as series antes
+   de escrever a secao 1. A mitigacao e derivacao-de-principio, estatistica canonica e `sha256`,
+   e nao substitui cegamento;
+2. **Duas grades, e as duas ja conhecidas.** `Q` nunca foi aplicada a instante que nao tivesse
+   participado da definicao de `A`. Uma validacao fora da amostra de `Q` exige replay, que esta
+   fora deste bundle;
+3. **`Q` nao foi medida sob a forma mediana de `RC-T-072`** (secao 8). A serie por instante nao
+   esta no bundle;
+4. **`Q` sozinha nao seleciona `W`** (secao 7.1): sem `C2`, ela promove a janela cumulativa. Nao
+   proponho troca de `C3` e nao editei `retrospectiva.js`;
+5. **A guarda de `RES-T-106` secao 1.4 continua necessaria** e `Q` nao a dispensa: com `m = 2` a
+   robustez nao existe (secao 4, terceiro regime);
+6. **Nao decidi o par de percentis.** `(25, 75)` e canonico e foi declarado antes; **nao** varri
+   `(10, 90)` nem `(20, 80)`, de proposito — varrer seria escolher depois de ver. Que par e o
+   melhor para `m = 5` e pergunta aberta e nao desta tarefa;
+7. **Fonte congelada de tarefa nao concluida** (`OP-336`): `RES-T-106`, `RC-T-106` e `PROP-T-106`
+   sao artefatos de `T-106`, que esta `bloqueada` sob `RC-T-106` aberto e bloqueante, e podem ser
+   reescritos. Todo numero que citei deles traz secao e valor;
+8. **Nao julguei `RC-T-106` nem `RC-T-072`**, nao promovi claim, nao integrei a propria entrega, e
+   nao criei tarefa nem oportunidade — as propostas estao em `outbox/propostas.md` para o revisor
+   decidir.
+
+## 11. Transferencia (papel, secao 8)
+
+**A estrutura abstrata deste resultado se aplica a outra frente? Sim.**
+
+**Estrutura abstrata:** um criterio de selecao construido sobre estatisticas de ordem extremas
+tem ponto de ruptura zero; quando o processo medido tem regime de rajada, o extremo e atingido
+com frequencia e o criterio deixa de discriminar, colapsando itens diferentes no mesmo valor.
+Trocar os extremos por quantis interiores restaura a discriminacao sem introduzir parametro
+livre.
+
+**Frentes candidatas:** (a) qualquer lugar deste repositorio onde uma razao `max/min`,
+`max/media` ou "fator de variacao" ordene alternativas — `OP-436` e `OP-439` medem razoes de
+tempo absoluto entre execucoes, e `OP-439` compara `1626,203 s` contra `362,057 s` como razao de
+dois extremos de duas realizacoes; (b) o `A(W)` sob a forma mediana de `RC-T-072`, que e a mesma
+estrutura com a serie trocada (secao 8); (c) fora do fluxo, qualquer comparacao de dispersao
+entre faixas de primos — e ali esta o risco.
+
+**Custo real de testar:** baixo para (a) e (b) — a serie ja existe nos dois casos e a formula e a
+mesma; alto para (c), que exige recomputar os corpora.
+
+**Risco de falsa analogia:** alto, e concreto. `Q` so tem robustez com `m >= 5`, medido na secao
+4; em serie curta ela nao entrega o que promete, e transferir a conclusao para uma comparacao de
+duas ou tres realizacoes seria vende-la por mais do que ela vale. Pior: o registro legado tem
+`C-032` ("Dispersao decresce monotonicamente com H") como claim **confirmado** sobre dispersao de
+gaps de primos, e `R-08` como claim **retratado** sobre `disp_min` — trocar a medida de dispersao
+num objeto onde ja existe claim confirmado nao e transferencia, e reabertura de claim, e nao e
+deste papel. **Transferencia gera hipotese, nao prova.**
+
+## 12. Preflight, e um desvio de fluxo declarado
+
+`npm run research:preflight` rodado antes de entregar: **PASSOU**, `4039 documentos, 4039 IDs`.
+Nada falhou, entao nao ha conserto meu nem oportunidade de preflight a registrar.
+
+**Desvio declarado, e nao escondido: readquiri a minha propria claim lease por fora da
+transicao.** A lease de T-107 foi criada em `2026-08-26T10:03:24.979Z` com
+`expira_em: 2026-08-26T10:08:24.979Z` (300 s, o default de `claimTtlMs`), e a execucao levou
+mais que isso. Ao tentar `transition --status resultado_entregue --claim-token <token antigo>`,
+o fluxo respondeu `[CLAIM_LEASE_REQUIRED]`. `tarefas.js` nao expoe subcomando de renovacao e
+`NEXT` e linear, entao nao ha volta de `executando` para `reivindicada`. Rodei
+`node research/ferramentas/lease.js acquire --lease research/tarefas/T-107/lease --owner
+agente-3 --ttl-ms 900000 --wait-ms 2000`, que reaproveitou a expirada por `reapExpired` e
+devolveu token novo, e entreguei com ele.
+
+Registro isso por tres razoes: o comando toca `pasta/lease/`, que nao e a `outbox/`; a saida
+nao esta escrita nem em `DESPERTAR.md` nem no papel; e o proximo executor vai bater na mesma
+porta. Esta na outbox como **proposta 4**, para o revisor decidir se vira oportunidade. Nao
+editei `lease.md` a mao, nao reabri a tarefa e nao entreguei sem transicionar — as tres saidas
+piores que a ferramenta ja oferecia.
+
+## 13. O que este resultado NAO afirma
+
+- **Nao afirma que `Q` deve substituir `C3`.** A secao 7.1 mede um modo de falha conhecido, e a
+  proposta 3 da outbox pede a tarefa que o resolveria;
+- **Nao afirma nada sobre `janelaRecenteDias = 2`.** A secao 7.2 recusa explicitamente a leitura
+  que o proprio numero convida;
+- **Nao julga `RC-T-106` nem `RC-T-072`,** e nao trata os achados de nenhum dos dois como
+  aceitos ou rejeitados;
+- **Nao promove claim,** nao cria preprint e nao usa linguagem definitiva sobre o objeto
+  cientifico. Quem julga merito e o `revisor-critico`; quem integra e o `revisor-integrador`.

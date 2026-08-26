@@ -12,7 +12,7 @@ atualizado_em: 2026-08-26
 **Gerado por** `node research/ferramentas/oportunidades.js fila`. Não editar à mão:
 divergência entre esta projeção e os documentos é defeito da projeção.
 
-Total: 474.
+Total: 475.
 
 A coluna **evidência** compara os digests de `medido_em` com os arquivos no disco de
 hoje: `ok` = intacta, `movida` = o que a oportunidade mediu mudou depois de ela ser
@@ -270,6 +270,7 @@ não aferível por declaração. `movida` bloqueia a triagem até alguém reler 
 | OP-473 | `defeito` | aberta | — | T-053 (RC-T-053-r2) | 2026-08-26 | [[research/oportunidades/OP-473-o-criterio-pre-registrado-nao-e-identidade-formal-em-z-p-e-s]] |
 | OP-474 | `defeito` | aberta | — | T-053 evento 000016 (proposta 8, medida por sub-agente-1-f; conferida por mim em RC-T-053-r2) | 2026-08-26 | [[research/oportunidades/OP-474-devolucao-formal-que-dita-o-texto-do-conserto-em-vez-de-nome]] |
 | OP-475 | `defeito` | aberta | — | Z-011 (promovido da zeladoria por agente-2 em 2026-08-26; medicao original de agente-1 em T-053 proposta 7, reconferida por leitura de despertar.js) | 2026-08-26 | [[research/oportunidades/OP-475-escalada-por-esgotamento-manda-cunhar-subator-mas-o-subator-]] |
+| OP-476 | `defeito` | aberta | — | Z-011 (medido por agente-1 em T-053, proposta 7) | 2026-08-26 | [[research/oportunidades/OP-476-escalada-por-esgotamento-em-despertar-js-prescreve-subator-q]] |
 
 ## Aceitas
 

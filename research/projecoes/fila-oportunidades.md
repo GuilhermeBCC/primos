@@ -12,7 +12,7 @@ atualizado_em: 2026-08-26
 **Gerado por** `node research/ferramentas/oportunidades.js fila`. Não editar à mão:
 divergência entre esta projeção e os documentos é defeito da projeção.
 
-Total: 460.
+Total: 461.
 
 A coluna **evidência** compara os digests de `medido_em` com os arquivos no disco de
 hoje: `ok` = intacta, `movida` = o que a oportunidade mediu mudou depois de ela ser
@@ -261,6 +261,7 @@ não aferível por declaração. `movida` bloqueia a triagem até alguém reler 
 | OP-457 | `defeito` | aberta | — | T-074 | 2026-08-26 | [[research/oportunidades/OP-457-a-base-de-grau-total-6-tem-posto-15-nos-16-primos-de-ajuste]] |
 | OP-459 | `defeito` | aberta | — | T-050 (ordem de diretor por esgotamento, agente-1, 2026-08-26) | 2026-08-26 | [[research/oportunidades/OP-459-esgotamento-correto-em-em-conformidade-nao-tem-saida-que-pre]] |
 | OP-461 | `defeito` | aberta | — | T-114 (RC-T-114 achado 1, revisor-critico agente-2) | 2026-08-26 | [[research/oportunidades/OP-461-a-agenda-do-fluxo-parou-64-04-h-entre-22-e-24-ago-3x-a-segun]] |
+| OP-462 | `defeito` | aberta | — | T-050 (segunda ordem de diretor por esgotamento, agente-1, 2026-08-26) | 2026-08-26 | [[research/oportunidades/OP-462-quadro-de-3-nao-cabe-o-caminho-legal-minimo-5-das-10-esgotad]] |
 
 ## Aceitas
 

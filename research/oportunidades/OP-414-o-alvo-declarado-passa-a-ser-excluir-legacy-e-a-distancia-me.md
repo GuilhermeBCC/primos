@@ -588,6 +588,100 @@ Com a pasta presente: `188/188, 0 skipped`.
 `DEPENDEM_DO_LEGADO` sem os pôr em `ARQUIVOS`, e eles simplesmente pararam de rodar — 188
 viraram 173. O oposto do que a mudança pretendia, e invisível se ninguém contasse os testes.
 
+
+## Revisão adversarial dupla e checklist de exclusão — 2026-08-26
+
+Dois revisores independentes, com lentes separadas e mandato de **provar que é perigoso**
+apagar. Os dois concluíram que é seguro, e cada um trouxe achado que o outro não viu.
+
+### O que a revisão confirmou por medição
+
+| medição | resultado |
+|---|---|
+| hashes do manifesto conferidos (todos, não amostra) | **630 / 630** |
+| `origem_legada` apontando para `fontes-legadas/` | **630 / 630**, zero para `legacy/` |
+| `fontes-legadas/X` == `legacy/X` (caminho + sha256) | **631 / 631** |
+| blob de `HEAD` == disco, em todos os rastreados | **3.694 / 3.694** |
+| bundles que ficam impossíveis de re-verificar | **0** |
+| citações vivas que viram ponteiro para o nada | **1** (um `.exe`) |
+| caminhos legados **já** quebrados hoje, antes de qualquer exclusão | 182 |
+| perda permanente (nem cópia, nem git) | **349 arquivos, 955 MB — 0 de conhecimento** |
+
+O melhor ataque do revisor de conteúdo foi o mais fino: o repositório tem `core.autocrlf=true`
+**e** `.gitattributes` com `eol=lf`, que é a condição exata em que o blob difere do disco e
+`git show` devolveria bytes diferentes. Testou os 3.694. Nenhum diferiu.
+
+`propriedade.js` foi verificado como **não-vácuo**: o revisor corrompeu um `hash_legado` em
+memória e a validação levantou `origem legada mudou depois do hash registrado`. Não está
+passando por lista vazia nem por caminho não resolvido.
+
+### Duas falhas silenciosas, e uma delas não estava catalogada
+
+**`brain.js` servia lista PARCIAL como 200.** `BRAIN_DIR` cai para `fontes-legadas/brain`, que
+**existe** — logo o `existsSync` de `scanMarkdown` nunca dispara. 338 `.md` contra 535:
+`/claims/C-001/doc` ia de 11 para 9 documentos, `/system-docs/README.md` de 200 para 404. O
+comentário que este repositório carregava afirmava o oposto — que a pasta ausente produzia
+*lista vazia*. Era falso, e lista parcial é pior que lista vazia, porque quem consome não tem
+como saber que falta algo.
+
+A queda foi mantida (tirá-la mataria a rota do REGISTRY, a única com teste) e passou a
+**falar**: `avisarAcervoParcial()` emite, uma vez por processo, qual raiz respondeu e por quê.
+Atenuante medido: nenhum consumidor interno chama `/api/brain/*` — só os testes.
+
+**`.claude/agents/explorador.md` mandava ler 4 caminhos que iam morrer.** Nenhum portão lê
+`.claude/agents/`, então nada avisaria. O caminho mais caro era
+`legacy/brain/.research/RETRACTIONS.md`, citado na instrução *"verifique sempre o status de um
+claim antes de reportá-lo como fato"* — um agente que não acha o arquivo tipicamente segue sem
+ele, e reporta claim **retratado** como fato. Exatamente o que a instrução existe para impedir.
+
+Os três de `brain/` foram trocados pelas cópias verbatim de `research/linhagens/src/`, com
+digest conferido (`c11f467a…`, `1abcb23d…`, `662e222b…`). `legacy/README.md` **não tem cópia** —
+o `README.md` de `fontes-legadas/` é outro documento —, e o item passou a apontar `AGENTS.md`.
+O item 3 agora manda **parar** se o arquivo não abrir.
+
+### A armadilha de sequenciamento, removida em vez de anotada
+
+`relativoLegado` devolvia `legacy/brain/REGISTRY.md` enquanto a pasta existisse, e `migrar.js`
+grava esse valor em `origem_legada`. Qualquer `prepare-claim` rodado **antes** da exclusão
+plantaria linha que `propriedade.js` reprovaria no dia seguinte, derrubando o preflight.
+
+A recomendação da revisão era "não rode `migrar.js prepare-*` até apagar". Lembrete não é
+guarda: `raizDuravel()` passa a preferir `fontes-legadas/` **para o arquivo específico que tem
+cópia**, e caminho sem cópia continua apontando a raiz viva, que é a verdade sobre onde ele
+mora. O que se **lê** não mudou; o que se **grava** passou a sobreviver à exclusão.
+
+### Reversibilidade: um buraco real
+
+`CUDACyclone` é repositório aninhado registrado como gitlink **sem `.gitmodules`**, e o commit
+`ac5a0e97` **não está no object store** — `git checkout HEAD -- legacy/` recria pasta vazia. E
+o repositório **não tem remote nenhum**, então 3.027 arquivos passariam a existir só dentro de
+um `.git` sem espelho.
+
+Preservado antes de qualquer exclusão, fora do repositório, em `../primos-backups/`:
+
+- `cudacyclone-ac5a0e97.bundle` — `git bundle verify`: *"records a complete history"*; mais a
+  árvore crua. Os **14** arquivos de conteúdo (a contagem de 42 da revisão incluía o `.git`
+  interno do repositório aninhado);
+- `primos-completo-2026-08-26.bundle` (94 MB) — `--all`, verificado, *"complete history"*;
+- `git fsck --full`: **0 erros**, 20 objetos soltos (normais).
+
+Backup em disco vizinho não é backup: precisa sair desta máquina.
+
+### Estado após os cinco itens
+
+| | com `legacy/` | sem `legacy/` |
+|---|---|---|
+| `research:preflight` | `PASSOU: 4158 documentos` | **idêntico** |
+| `npm test` | **192 / 192**, 0 skip | 165 / **163 pass**, 0 fail, 2 skip |
+| manifesto | 630 registros, 0 warnings | **idêntico** |
+| despertar dos 3 agentes | ordem normal | ordem normal |
+
+**Falta um item, e é deliberado.** As 6 regras `deny`/`ask` de `.claude/settings.json` (`Z-001`)
+**não** foram retiradas: enquanto a pasta existe elas são proteção de verdade, e removê-las
+hoje abriria o buraco que elas fecham. Saem no mesmo ato da exclusão, não antes.
+
+**A pasta não foi apagada.** A exclusão é ato do dono.
+
 ## Busca de duplicata
 
 Buscado na fila por `excluir legacy`, `apagar legacy`, `remover legacy`, `deletar legacy`,

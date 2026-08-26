@@ -10,17 +10,51 @@ const fs = require("fs");
 const path = require("path");
 const { buildGraph } = require("./research/ferramentas/projetar");
 const { assertNoRetiredDatabaseArtifacts } = require("./research/ferramentas/artefatos-aposentados");
-const { caminhoLegado } = require("./lib/legado");
+const { caminhoLegado, raizLegada } = require("./lib/legado");
 
 // A raiz do legado e resolvida, nao escrita: o commit 425706c renomeou `obsidian/` para
 // `legacy/` em 2026-08-18 e este arquivo nao foi atualizado junto, entao `BRAIN_DIR` apontou
 // para diretorio inexistente por tres dias — o backend lia o grafo de lugar nenhum. Medido e
 // registrado em `OP-317`.
 //
-// `BRAIN_DIR` sobrevive de proposito a liberacao de `OP-414`: `scanMarkdown` ja guarda com
-// `existsSync`, entao com a pasta ausente o backend devolve lista vazia em vez de quebrar.
-// Quando `legacy/` for excluida, esta constante e a ultima linha a sair daqui.
+// `BRAIN_DIR` sobrevive de proposito a liberacao de `OP-414`. O comentario que estava aqui
+// dizia que, com a pasta ausente, `scanMarkdown` guarda com `existsSync` e o backend devolve
+// LISTA VAZIA. **Isso era falso**, e uma revisao adversarial de 2026-08-26 mediu o quanto:
+//
+//   `caminhoLegado` cai para `fontes-legadas/brain`, que EXISTE — logo o `existsSync` de
+//   `scanMarkdown` nunca dispara. A arvore tem 338 `.md` contra 535 de `legacy/brain`, e as
+//   rotas respondem **200 com lista parcial**:
+//
+//     /api/brain/claims/C-001/doc   11 docs -> 9
+//     /api/brain/claims/C-046/doc    8 docs -> 6
+//     /api/brain/system-docs/README.md         200 -> 404
+//     /api/brain/find-doc?name=INDEX.md        200 -> 404
+//
+//   Somem, entre outros, `descobertas/TIMELINE.md`, `fronteiras/F-01_*`, `fronteiras/F-05_*`
+//   e `analise_claims_fronteiras.md`. Lista parcial servida como 200 e pior que lista vazia:
+//   quem consome nao tem como saber que falta algo.
+//
+// A queda continua existindo — tira-la faria a rota do REGISTRY morrer, e ela e a unica com
+// teste. O que muda e que a degradacao passa a FALAR: `avisarAcervoParcial()` diz, uma vez,
+// qual raiz respondeu e quantos documentos ela tem. Quando `legacy/` for excluida, esta
+// constante e as rotas `/api/brain/*` sao a ultima coisa a sair daqui.
 const BRAIN_DIR = caminhoLegado(__dirname, "brain");
+const ACERVO_PARCIAL = raizLegada(__dirname) === "fontes-legadas";
+let avisouAcervoParcial = false;
+
+// Uma vez por processo, e em `stderr`: o objetivo e que quem rodar o servidor veja, nao que
+// cada requisicao pague o preco.
+function avisarAcervoParcial() {
+  if (!ACERVO_PARCIAL || avisouAcervoParcial) return;
+  avisouAcervoParcial = true;
+  console.error(
+    "[BRAIN] ACERVO PARCIAL: `legacy/brain/` nao existe e as rotas /api/brain/* estao lendo\n"
+    + "        `fontes-legadas/brain/`, que guarda so as origens DECLARADAS no manifesto de\n"
+    + "        propriedade. As respostas sao 200 com lista INCOMPLETA, nao lista vazia.\n"
+    + "        Documento ausente aqui nao significa documento inexistente — significa nao\n"
+    + "        declarado. Ver OP-414."
+  );
+}
 const MIGRATION_TASK = "research/oportunidades/OP-414-o-alvo-declarado-passa-a-ser-excluir-legacy-e-a-distancia-me.md";
 const RESEARCH_ROOT = path.join(__dirname, "research");
 
@@ -107,6 +141,7 @@ function readProposals() {
 }
 
 function api(req, res, url) {
+  avisarAcervoParcial();
   const route = url.pathname;
 
   if (route.startsWith("/api/brain/") && ["POST", "PUT", "PATCH", "DELETE"].includes(req.method)) {

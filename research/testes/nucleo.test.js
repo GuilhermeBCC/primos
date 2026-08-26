@@ -363,3 +363,39 @@ test("wikilink para fontes-legadas resolve como raiz de projeto", () => {
     fs.rmSync(root, { recursive: true, force: true });
   }
 });
+
+// A armadilha de sequenciamento, medida por revisao adversarial em 2026-08-26: `relativoLegado`
+// devolvia `legacy/...` enquanto a pasta existisse, e `migrar.js` grava esse valor em
+// `origem_legada` no manifesto. Um `prepare-claim` rodado ANTES da exclusao plantava linha que
+// `propriedade.js` reprovaria no dia seguinte, derrubando o preflight inteiro.
+test("caminho GRAVADO aponta para a raiz duravel; caminho LIDO aponta para a raiz viva", () => {
+  const { caminhoLegado, raizDuravel, raizLegada, relativoLegado } = require("../../lib/legado");
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), "legado-duravel-"));
+  try {
+    // as duas raizes coexistem, que e o estado do repositorio hoje
+    fs.mkdirSync(path.join(root, "legacy", "brain"), { recursive: true });
+    fs.mkdirSync(path.join(root, "fontes-legadas", "brain"), { recursive: true });
+    fs.writeFileSync(path.join(root, "legacy", "brain", "REGISTRY.md"), "conteudo");
+    fs.writeFileSync(path.join(root, "fontes-legadas", "brain", "REGISTRY.md"), "conteudo");
+    // este so existe do lado que vai sumir: nao ha copia declarada
+    fs.writeFileSync(path.join(root, "legacy", "brain", "SO-NO-LEGADO.md"), "conteudo");
+
+    // a raiz viva continua sendo `legacy` — a leitura de hoje nao muda
+    assert.equal(raizLegada(root), "legacy");
+    assert.match(caminhoLegado(root, "brain", "REGISTRY.md").split(path.sep).join("/"), /\/legacy\/brain\/REGISTRY[.]md$/);
+
+    // o que se GRAVA aponta para a copia que sobrevive
+    assert.equal(relativoLegado(root, "brain", "REGISTRY.md"), "fontes-legadas/brain/REGISTRY.md");
+    assert.equal(raizDuravel(root, "brain", "REGISTRY.md"), "fontes-legadas");
+
+    // sem copia declarada, gravar `fontes-legadas` seria mentira: aponta para onde ele mora
+    assert.equal(relativoLegado(root, "brain", "SO-NO-LEGADO.md"), "legacy/brain/SO-NO-LEGADO.md");
+
+    // e depois da exclusao os dois convergem, sem ninguem reescrever nada
+    fs.rmSync(path.join(root, "legacy"), { recursive: true, force: true });
+    assert.equal(raizLegada(root), "fontes-legadas");
+    assert.equal(relativoLegado(root, "brain", "REGISTRY.md"), "fontes-legadas/brain/REGISTRY.md");
+  } finally {
+    fs.rmSync(root, { recursive: true, force: true });
+  }
+});

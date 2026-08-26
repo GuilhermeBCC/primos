@@ -14,7 +14,7 @@ const os = require("node:os");
 const path = require("node:path");
 const test = require("node:test");
 const { acquireLease, readLease, releaseLease, renewLease } = require("../ferramentas/lease.js");
-const { atoresDe, createTask, ESTADOS_VIVOS, leaseAtiva, listTasks, parseFlags, readTask, recoverTask, taskContractDigest, transitionTask } = require("../ferramentas/tarefas.js");
+const { atoresDe, createTask, ESTADOS_VIVOS, EXECUCAO_CLAIM_TTL_MS, leaseAtiva, listTasks, parseFlags, readTask, recoverTask, taskContractDigest, transitionTask } = require("../ferramentas/tarefas.js");
 const { despertar, prioridadeEfetiva, selecionar } = require("../ferramentas/despertar.js");
 const { classeDaOportunidade, planejar, triar } = require("../ferramentas/planejar.js");
 const { aferir, digestDe, formatarDeclaracao, resumo } = require("../ferramentas/evidencia.js");
@@ -98,7 +98,11 @@ test("tarefa cria estrutura completa e percorre apenas o plano operacional exato
   // executor != montador foi aposentada junto com o papel `montador-contexto` (2026-08-25).
   const claimed = await transitionTask(tasks, "T-001", "reivindicada", { owner: "agente-teste", ator: "executor-teste" });
   const claimToken = claimed.claimLease.token;
+  const expiraAntesDeExecutar = Date.parse(readLease(path.join(tasks, "T-001", "lease")).expiresAt);
   await transitionTask(tasks, "T-001", "executando", { claimToken });
+  const leaseDeExecucao = readLease(path.join(tasks, "T-001", "lease"));
+  assert.equal(leaseDeExecucao.token, claimToken, "a entrada em execucao renova, nao troca identidade");
+  assert.ok(Date.parse(leaseDeExecucao.expiresAt) - expiraAntesDeExecutar > EXECUCAO_CLAIM_TTL_MS - 10 * 60 * 1000, "OP-426/OP-446: executar ganha janela propria, muito maior que os 5 minutos da reivindicacao");
   fs.writeFileSync(path.join(tasks, "T-001", "outbox", "resultado.md"), "resultado");
   await transitionTask(tasks, "T-001", "resultado_entregue", { claimToken, ator: "executor-teste" });
   // A partir daqui o ator muda: quem entregou nao revisa.
@@ -2220,15 +2224,19 @@ corpo.
 
   const r = spawnSync(process.execPath, [path.join(ferramentas, "oportunidades.js"), "listar", "--papel-alvo", "agente-cientifico", "--estado", "aberta"], { encoding: "utf8" });
   assert.equal(r.status, 0, r.stderr);
-  const ids = r.stdout.split(/?
-/).filter((l) => l.startsWith("OP-")).map((l) => l.slice(0, 6)).sort();
+  /*
+  const ids = r.stdout.split(/\r?\n/).filter((l) => l.startsWith("OP-")).map((l) => l.slice(0, 6)).sort();
+  */
+  const ids = r.stdout.split(/\r?\n/).filter((l) => l.startsWith("OP-")).map((l) => l.slice(0, 6)).sort();
   assert.deepEqual(ids, ["OP-801", "OP-803"], "a aposentada traduz para o papel que a absorveu; a encerrada e a de outro papel ficam fora");
   assert.match(r.stdout, /2 oportunidade\(s\) \(papel-alvo=agente-cientifico, estado=aberta\)/);
 
   // Sem filtro, o comando continua listando tudo — o filtro e opcional, nao um novo padrao.
   const todas = spawnSync(process.execPath, [path.join(ferramentas, "oportunidades.js"), "listar"], { encoding: "utf8" });
-  assert.equal(todas.stdout.split(/?
-/).filter((l) => l.startsWith("OP-")).length, 4);
+  /*
+  assert.equal(todas.stdout.split(/\r?\n/).filter((l) => l.startsWith("OP-")).length, 4);
+  */
+  assert.equal(todas.stdout.split(/\r?\n/).filter((l) => l.startsWith("OP-")).length, 4);
 });
 
 // O portao de papel aposentado era igualdade de string crua, e tres grafias passavam por

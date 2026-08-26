@@ -118,6 +118,15 @@ node research/ferramentas/tarefas.js transition --root research/tarefas \
 
 O `--claim-token` veio na ordem, ou está em `pasta/lease/lease.md`.
 
+A claim lease nasce com 5 minutos para detectar uma reivindicação que não começou. A
+transição para `executando` renova o mesmo token por 4 horas. Se a execução legitimamente
+ultrapassar essa janela, renove antes de expirar, sem trocar o dono:
+
+```
+node research/ferramentas/lease.js renew --lease <pasta>/lease \
+  --token <token> --ttl-ms 14400000
+```
+
 Estas portas vão te barrar, e **todas estão certas**:
 
 - **`PROPOSTAS_PENDENTES`** — o executor propôs algo na outbox e ninguém decidiu. Rode
@@ -158,6 +167,42 @@ decompor recomeça do zero.
 
 Se a ordem que você recebeu **já** for de destravar (`papel: diretor`, com `porque` dizendo
 que outros bateram), o trabalho é seu e é outro: decompor em tarefas que caibam, ou reescopar.
+## Montagem abandonada expira em 4 horas
+
+`montando_contexto` é a única faixa de trabalho **sem lease**: a de mutação não cobre o
+intervalo entre transições, e a claim lease só nasce em `reivindicada`. As outras duas faixas
+de trabalho abandonado são retomáveis porque a lease expira; esta não tinha nada, e o dono
+morto segurava a pasta para sempre — medido em `T-078`, parada desde 2026-08-25 com dono
+`agente-3` e nenhuma lease.
+
+Desde 2026-08-26 a posse expira. As 4 horas saem do ledger, não do gosto: das 158 passagens
+completas por `montando_contexto`, a mediana é **3,6 min**, o p95 é **25 min**, e apenas três
+passaram de 4h — `T-001` (8,7h) e `T-048` (18,4h e 123,0h), que são exatamente os casos
+travados que a regra existe para reclamar. O teto cobre 98,1% das montagens legítimas com
+uma ordem de grandeza de folga.
+
+Expirar **não** rouba: a tarefa volta a ser oferecida, o dono original continua elegível, e
+nenhum trabalho é apagado — o bundle parcial fica onde está.
+
+## A ordem cabe 12 oportunidades, e diz quantas ficaram de fora
+
+Sem teto, uma ordem de `agente-cientifico` vinha com **109** oportunidades coladas (medido em
+2026-08-26; `revisor-critico` 87, `diretor` 73). Lista desse tamanho não roteia nada — é a
+falha de instrumentar tudo e não olhar nada, dentro do JSON que o agente lê antes de
+trabalhar.
+
+O corte **nunca é silencioso**, pela mesma razão que um bundle truncado é proibido: produz
+trabalho que parece completo e não é. O que excede vira `oportunidades_omitidas`, com quantas
+ficaram fora, de quantas no total, o critério, e o comando que lista o resto:
+
+```bash
+node research/ferramentas/oportunidades.js listar --papel-alvo <papel> --estado aberta
+```
+
+Critério do corte: as declaradas em `papel_alvo` primeiro — alguém as declarou, contra a
+menção, que é heurística —, depois as por menção; ID crescente dentro de cada grupo, porque a
+aberta há mais tempo é a que corre mais risco de morrer na fila.
+
 Saídas do bloqueio são `contexto_pendente` (reescopada) ou `cancelada` (decomposta, as filhas
 a substituem).
 

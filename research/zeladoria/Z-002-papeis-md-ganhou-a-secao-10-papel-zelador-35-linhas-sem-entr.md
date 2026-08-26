@@ -3,7 +3,7 @@ id: Z-002
 tipo_documento: operacao.fila
 estado_documental: ativo
 autoria: Guilherme Farias Lima
-estado: aberta
+estado: resolvida
 alvo: research/governanca/PAPEIS.md
 origem: manual
 criado_em: 2026-08-26

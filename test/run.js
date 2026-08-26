@@ -11,6 +11,7 @@
 
 const fs = require("node:fs");
 const path = require("node:path");
+const crypto = require("node:crypto");
 const { spawnSync } = require("node:child_process");
 
 const RAIZ = path.resolve(__dirname, "..");
@@ -70,5 +71,49 @@ if (!presentes.length) {
   process.exit(1);
 }
 
+// A SUITE NAO PUBLICA ESTADO. Medido em 2026-08-26, por reproducao dupla: `zeladoria.js`
+// resolvia o destino da projecao por constante de modulo e escrevia em
+// `research/projecoes/fila-zeladoria.md` seja qual for a raiz — entao a fixture de teste `Z-001`
+// era publicada por cima da fila real a cada `npm test`, e o autocommit deste repositorio ja
+// absorveu mudanca acidental como rotina duas vezes (`OP-113`, `OP-170`). Projecao divergente e
+// DEFEITO pelo `MANIFESTO.md` §4.
+//
+// O conserto ficou em `zeladoria.js` (F11). Este portao e outra coisa: ele nao sabe nada sobre
+// zeladoria, e por isso o PROXIMO vazamento — de qualquer ferramenta que escreva aqui — nasce
+// vermelho em vez de silencioso. Selo de conteudo, nao de mtime: reescrever o mesmo byte nao e
+// vazamento, e mtime muda sem que nada mude.
+const PROJECOES = path.join(RAIZ, "research", "projecoes");
+
+function selarProjecoes() {
+  const selo = new Map();
+  if (!fs.existsSync(PROJECOES)) return selo;
+  for (const nome of fs.readdirSync(PROJECOES).sort()) {
+    const arquivo = path.join(PROJECOES, nome);
+    if (!fs.statSync(arquivo).isFile()) continue;
+    selo.set(nome, crypto.createHash("sha256").update(fs.readFileSync(arquivo)).digest("hex"));
+  }
+  return selo;
+}
+
+const seloAntes = selarProjecoes();
 const r = spawnSync(process.execPath, ["--test", ...presentes], { cwd: RAIZ, stdio: "inherit" });
+const seloDepois = selarProjecoes();
+
+const mexidas = [...new Set([...seloAntes.keys(), ...seloDepois.keys()])]
+  .filter((nome) => seloAntes.get(nome) !== seloDepois.get(nome)).sort();
+
+if (mexidas.length) {
+  console.error(`[suite] ${mexidas.length} projecao(oes) mudaram DURANTE a suite. Teste nao publica estado do repositorio:`);
+  for (const nome of mexidas) {
+    const como = !seloAntes.has(nome) ? "criada" : (!seloDepois.has(nome) ? "apagada" : "reescrita");
+    console.error(`  - research/projecoes/${nome}  (${como})`);
+  }
+  console.error("[suite] leia o diff antes de mexer em codigo. Duas causas possiveis, e so uma e defeito:");
+  console.error("[suite]   1. a ferramenta resolve o destino por constante e ignora a raiz que recebeu — e o defeito F11");
+  console.error("[suite]      de `research/ferramentas/zeladoria.js`; conserte igual, e nos testes passe `--saida` para a raiz descartavel.");
+  console.error("[suite]   2. outro agente regenerou a projecao de verdade enquanto a suite rodava — falso positivo, nao mude nada.");
+  console.error("[suite] restaure com: git checkout -- research/projecoes/");
+  process.exit(1);
+}
+
 process.exit(r.status === null ? 1 : r.status);

@@ -176,7 +176,8 @@ test("ator e motivo sao exigidos, e motivo curto nao vale", () => {
 test("F2: criar escreve o historico companheiro no mesmo ato", () => {
   const raiz = tmpdir();
   const r = zeladoria.criar({
-    raiz, titulo: "um achado de norma com titulo suficientemente longo para passar", alvo: "AGENTS.md",
+    raiz, saida: path.join(raiz, "fila.md"),
+    titulo: "um achado de norma com titulo suficientemente longo para passar", alvo: "AGENTS.md",
     origem: "teste", data: "2026-08-26",
   });
   const base = path.join(raiz, path.basename(r.arquivo));
@@ -222,4 +223,52 @@ test("norma casa por caminho E por nome puro", () => {
     "research/taxonomia/z.md", "docs/EPOCA_DE_VEREDITO.md", ".claude/settings.json"]) {
     assert.equal(filaDoAlvo(caminho), null, caminho);
   }
+});
+
+// F11. O defeito mais silencioso da serie: `projetar` escrevia em
+// `research/projecoes/fila-zeladoria.md` seja qual for a raiz, e como `criar` chama `projetar`,
+// a fixture de F2 acima publicava `Z-001 | AGENTS.md` por cima da fila real a cada `npm test`.
+// Medido por reproducao dupla em 2026-08-26: 1 aberta, 0 fechadas, as 7 fechadas reais sumidas.
+//
+// Estes tres testes cercam o ato pelos dois lados: o destino errado tem de ser RECUSADO, o
+// destino declarado tem de ser HONRADO, e o arquivo canonico tem de sair intacto dos dois.
+const PROJECAO_CANONICA = path.join(__dirname, "..", "projecoes", "fila-zeladoria.md");
+
+function selo() {
+  return fs.existsSync(PROJECAO_CANONICA) ? fs.readFileSync(PROJECAO_CANONICA, "utf8") : null;
+}
+
+test("F11: projetar recusa raiz de teste sem --saida, em vez de escrever na fila real", () => {
+  const raiz = tmpdir();
+  escreverItem(raiz, "Z-910");
+  const antes = selo();
+  assert.throws(() => zeladoria.projetar({ raiz }), /nao e a fila canonica/);
+  assert.equal(selo(), antes, "a projecao canonica nao pode ser tocada por uma raiz de teste");
+});
+
+test("F11: projetar honra --saida e devolve o destino que realmente escreveu", () => {
+  const raiz = tmpdir();
+  escreverItem(raiz, "Z-911");
+  const destino = path.join(raiz, "fila-projetada.md");
+  const antes = selo();
+
+  const r = zeladoria.projetar({ raiz, saida: destino });
+
+  assert.ok(fs.existsSync(destino), "escreveu onde foi mandado");
+  assert.match(fs.readFileSync(destino, "utf8"), /Z-911/);
+  assert.equal(r.abertas, 1);
+  assert.notEqual(r.saida, "research/projecoes/fila-zeladoria.md",
+    "o retorno relata o destino real, e nao a constante que a versao anterior devolvia sempre");
+  assert.equal(selo(), antes, "a projecao canonica continua intacta");
+});
+
+test("F11: criar numa raiz de teste nao publica a fixture na fila real", () => {
+  const raiz = tmpdir();
+  const antes = selo();
+  zeladoria.criar({
+    raiz, saida: path.join(raiz, "fila.md"),
+    titulo: "um achado de norma com titulo suficientemente longo para passar", alvo: "AGENTS.md",
+    origem: "teste", data: "2026-08-26",
+  });
+  assert.equal(selo(), antes, "foi exatamente esta escrita que `npm test` publicava no repositorio");
 });

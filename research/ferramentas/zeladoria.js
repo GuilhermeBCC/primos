@@ -47,6 +47,17 @@
 //     que o proprio template pede) nem diretorio, e nao conhecia `fontes-legadas/`.
 // F10: o titulo saia truncado na projecao por regex gulosa — o mesmo defeito de campo
 //     truncado que motivou a criacao desta fila.
+//
+// --- correcao de 2026-08-26, medida por reproducao dupla ------------------------------------
+// F11: `projetar` resolvia o destino por constante e escrevia em
+//     `research/projecoes/fila-zeladoria.md` SEJA QUAL FOR a raiz. `criar` chama `projetar`, e
+//     a fixture do teste F2 cria `Z-001` numa raiz descartavel — entao uma rodada de
+//     `node test/run.js` publicava a fila de teste por cima da fila real, e o repositorio
+//     passava a anunciar `Z-001 | AGENTS.md`, 1 aberta e 0 fechadas. Projecao divergente e
+//     DEFEITO pelo `MANIFESTO.md` §4, e o autocommit deste repositorio ja absorveu mudanca
+//     acidental como rotina duas vezes (`OP-113`, `OP-170`). O irmao `execucoes.js:437` ja
+//     recusava a mesma combinacao e cita este defeito pelo nome; aqui ela passa a ser recusada
+//     tambem.
 "use strict";
 
 const fs = require("node:fs");
@@ -61,6 +72,11 @@ const ESTADOS = new Set(["aberta", "resolvida", "promovida"]);
 function projectRoot() {
   return path.resolve(__dirname, "..", "..");
 }
+
+// F11: a raiz canonica e o destino canonico ficam nomeados porque `projetar` precisa
+// RECONHECER quando a raiz que recebeu nao e esta. Sem o nome, nao havia com o que comparar.
+const RAIZ_PADRAO = path.join(projectRoot(), "research", "zeladoria");
+const PROJECAO = path.join(projectRoot(), "research", "projecoes", "fila-zeladoria.md");
 
 // F1: a raiz e parametro. Sem isto, todo teste que isola o despertar com `--root` continuava
 // lendo a fila viva do repositorio.
@@ -209,7 +225,7 @@ function listar(opcoes = {}) {
   return itens.sort((a, b) => a.id.localeCompare(b.id));
 }
 
-function criar({ titulo, alvo, origem, data, raiz }) {
+function criar({ titulo, alvo, origem, data, raiz, saida }) {
   if (!titulo || titulo.trim().length < 15) throw new Error("--titulo obrigatorio, minimo 15 caracteres");
   const rota = filaDoAlvo(alvo);
   if (rota === "SEM_ALVO") {
@@ -250,7 +266,7 @@ function criar({ titulo, alvo, origem, data, raiz }) {
   } catch (error) {
     console.error(`[ZELADORIA] historico nao criado para ${registro.id}: ${error.message}`);
   }
-  try { projetar({ raiz }); } catch (error) {
+  try { projetar({ raiz, saida }); } catch (error) {
     console.error(`[ZELADORIA] projecao nao regenerada: ${error.message}`);
   }
   return { id: registro.id, arquivo: path.relative(projectRoot(), arquivo).replace(/\\/g, "/") };
@@ -303,10 +319,23 @@ function trocarEstado(id, novo, { ator, motivo, op, raiz } = {}) {
   }, raiz);
 }
 
+// F11. A projecao e projecao da superficie CANONICA, e por isso raiz de teste exige `--saida`.
+//
+// Recusar e deliberado, e a alternativa foi considerada e descartada: derivar a raiz do projeto
+// a partir da raiz da fila (`raiz/../..`, como `criar` ja faz para o historico) escreveria em
+// `C:/research/projecoes/` para um `mkdtemp` de dois niveis — trocaria uma escrita errada por
+// outra, mais longe e mais dificil de notar. Quem quer a projecao de uma fila isolada sabe onde
+// a quer, e diz.
 function projetar(opcoes = {}) {
+  const { raiz } = dirs(opcoes.raiz);
+  const pedido = opcoes.saida && opcoes.saida !== "true" ? String(opcoes.saida) : null;
+  if (raiz !== RAIZ_PADRAO && !pedido) {
+    throw new Error(`raiz '${raiz}' nao e a fila canonica: projetar sem --saida gravaria fila de teste em research/projecoes/fila-zeladoria.md.\n`
+      + "Passe --saida com o destino, ou omita --raiz para projetar a fila real.");
+  }
+  const saida = pedido ? path.resolve(pedido) : PROJECAO;
   const itens = listar(opcoes);
   const abertas = itens.filter((z) => z.estado === "aberta");
-  const saida = path.join(projectRoot(), "research", "projecoes", "fila-zeladoria.md");
   fs.mkdirSync(path.dirname(saida), { recursive: true });
   const fechadas = itens.filter((z) => z.estado !== "aberta");
   const linhas = ["---", "id: research.projecao.fila-zeladoria", "tipo_documento: operacao.fila",
@@ -325,7 +354,13 @@ function projetar(opcoes = {}) {
   for (const z of fechadas) linhas.push(`| ${z.id} | ${z.estado} | ${z.op ? `\`${z.op}\`` : (z.estado === "promovida" ? "**AUSENTE**" : "—")} |`);
   if (!fechadas.length) linhas.push("| — | — | — |");
   fs.writeFileSync(saida, `${linhas.join("\n")}\n`, "utf8");
-  return { abertas: abertas.length, fechadas: fechadas.length, saida: "research/projecoes/fila-zeladoria.md" };
+  return {
+    abertas: abertas.length,
+    fechadas: fechadas.length,
+    // O destino REAL, e nao a constante que a versao anterior devolvia mesmo tendo escrito
+    // noutro lugar — um relatorio que confirmava a suposicao em vez de medir o ato.
+    saida: path.relative(projectRoot(), saida).replace(/\\/g, "/"),
+  };
 }
 
 function parseArgs(argv) {
@@ -348,8 +383,12 @@ function main(argv) {
     console.log("historico e projecao criados no mesmo ato; preencha o corpo antes da triagem");
     return 0;
   }
-  if (cmd === "fila") { const r = projetar(); console.log(`${r.abertas} aberta(s), ${r.fechadas} fechada(s) | ${r.saida}`); return 0; }
-  if (cmd === "listar") { for (const z of listar()) console.log(`${z.id} [${z.estado}] ${z.alvo} — ${z.titulo}`); return 0; }
+  if (cmd === "fila") {
+    const r = projetar({ raiz: val("raiz"), saida: val("saida") });
+    console.log(`${r.abertas} aberta(s), ${r.fechadas} fechada(s) | ${r.saida}`);
+    return 0;
+  }
+  if (cmd === "listar") { for (const z of listar({ raiz: val("raiz") })) console.log(`${z.id} [${z.estado}] ${z.alvo} — ${z.titulo}`); return 0; }
   if (cmd === "resolver" || cmd === "promover") {
     const r = trocarEstado(val("id"), cmd === "resolver" ? "resolvida" : "promovida",
       { ator: val("ator"), motivo: val("motivo"), op: val("op") });
@@ -357,7 +396,8 @@ function main(argv) {
     projetar();
     return 0;
   }
-  console.log("uso: zeladoria.js <criar|fila|listar|resolver|promover> [--titulo T] [--alvo caminho] [--id Z-NNN] [--ator A] [--motivo M] [--op OP-NNN]");
+  console.log("uso: zeladoria.js <criar|fila|listar|resolver|promover> [--titulo T] [--alvo caminho] [--id Z-NNN] [--ator A] [--motivo M] [--op OP-NNN] [--raiz dir] [--saida arquivo]");
+  console.log("  --raiz isola a fila; com ela, `fila` EXIGE --saida — projetar raiz de teste no caminho canonico e o defeito F11.");
   return 1;
 }
 

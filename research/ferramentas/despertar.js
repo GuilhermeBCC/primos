@@ -824,14 +824,29 @@ async function despertar(options = {}) {
   if (options.reservar && ordem.tarefa && !ordem.proximo_estado) {
     registrarTentativa(path.resolve(PROJECT_ROOT, root, ordem.tarefa), ator, ordem.estado_atual);
   }
+  // A ordem sair e invariante — a telemetria deste mesmo arquivo ja e escrita assim ("nunca
+  // deve impedir a ordem de sair"). Antes deste try/catch a reserva nao era: uma porta de
+  // `tarefas.js` subia ate o `.catch` de `main` e matava o despertar inteiro. Medido em
+  // 2026-08-26 com `--ator agente-3 --reservar`: duas propostas sem `- classe:` em T-053
+  // dispararam PROPOSTAS_PENDENTES e o processo saiu com exit 1, stdout vazio, nenhum JSON —
+  // nem `ordem: null` com `recusadas`, que e a forma que DESPERTAR.md secao 2 manda o agente
+  // interpretar. A porta continua fechada e nada e afrouxado: o que muda e que a recusa vira
+  // relato dentro da ordem, com o codigo e a instrucao que a propria porta ja escreve. O
+  // agente recebe a ordem sem reserva, resolve o que a porta pede, e reserva. (Z-010)
   if (options.reservar && ordem.proximo_estado) {
-    const r = await transitionTask(root, ordem.tarefa, ordem.proximo_estado, {
-      reason: `despertar de ${ator}: ${ordem.porque}`,
-      ator,
-      claimTtlMs: options.ttlMs,
-    });
-    ordem.estado_atual = r.state.status;
-    if (r.claimLease) ordem.lease_token = r.claimLease.token;
+    try {
+      const r = await transitionTask(root, ordem.tarefa, ordem.proximo_estado, {
+        reason: `despertar de ${ator}: ${ordem.porque}`,
+        ator,
+        claimTtlMs: options.ttlMs,
+      });
+      ordem.estado_atual = r.state.status;
+      if (r.claimLease) ordem.lease_token = r.claimLease.token;
+    } catch (e) {
+      const codigo = e.code || "ERRO_NA_TRANSICAO";
+      ordem.reserva_recusada = { codigo, estado_alvo: ordem.proximo_estado, motivo: e.message };
+      recusadas.push({ id: ordem.tarefa, motivo: `reserva de '${ordem.proximo_estado}' recusada (${codigo}): ${e.message}` });
+    }
   }
   return { data: dataLocal(), ator, ordem, recusadas };
 }

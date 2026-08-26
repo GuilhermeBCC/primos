@@ -5,11 +5,11 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 alvo_entidade: T-055
 severidade: bloqueante
-estado: aberta
+estado: resolvida
 origem: T-055
 ator: agente-1
 criado_em: 2026-08-18
-atualizado_em: 2026-08-18
+atualizado_em: 2026-08-26
 ---
 
 # RC-T-055 — o unico exemplo concreto de falsificador executado de T-055 e o ansatz de Jacobi, que OP-107 mede como nao verificado e cujos artefatos nao existem, e ele inverte a definicao de controle positivo da propria entrega

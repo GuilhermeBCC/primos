@@ -3,9 +3,11 @@ id: Z-011
 tipo_documento: operacao.fila
 estado_documental: ativo
 autoria: Guilherme Farias Lima
-estado: aberta
+estado: promovida
 alvo: research/ferramentas/despertar.js
 origem: manual
+ator_fechamento: agente-2
+op: OP-475
 criado_em: 2026-08-26
 atualizado_em: 2026-08-26
 ---

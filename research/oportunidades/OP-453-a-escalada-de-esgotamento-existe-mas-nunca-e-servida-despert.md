@@ -5,7 +5,7 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: divergencia-nao-comparada
-estado: aberta
+estado: encerrada
 origem: T-113 (despertar de agente-3 em 2026-08-26T12:51Z, ao fechar em_revisao -> em_conformidade)
 papel_alvo: diretor
 criado_em: 2026-08-26
@@ -104,4 +104,16 @@ rodada de `diretor`, porque medir o efeito de uma sem a outra confunde as duas c
 
 ## Decisão
 
-<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+**Encerrada em 2026-08-26.** A seleção agora devolve imediatamente a ordem de diretor quando
+o ator corrente está entre pelo menos dois barrados e o esgotamento já foi comprovado. O
+“muro” comum permanece acumulado até o fim, portanto continua sem esconder trabalho
+servível de um ator que ainda seja elegível.
+
+Não foi criado teto numérico adicional: a própria condição existente — dois atores distintos
+barrados e o ator corrente pertencendo ao conjunto — é o gate. Isso evita inventar outra
+política enquanto torna alcançável a escalada que `OP-404` já havia definido.
+
+Verificação: `node --test --test-name-pattern "OP-453|muro: nao esconde|OP-404: tarefa sem
+ator" research/testes/operacao.test.js` passou com 3 testes e 0 falhas. A regressão mantém
+uma tarefa servível simultânea, prova que um ator esgotado recebe `diretor` e que um ator
+elegível ainda recebe o trabalho real.

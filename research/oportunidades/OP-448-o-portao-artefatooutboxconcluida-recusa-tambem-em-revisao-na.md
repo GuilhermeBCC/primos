@@ -5,7 +5,7 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: residuo-de-conserto
-estado: aberta
+estado: encerrada
 origem: T-112
 papel_alvo: agente-cientifico
 criado_em: 2026-08-26
@@ -97,4 +97,10 @@ portao.
 
 ## Decisao
 
-<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+**Encerrada em 2026-08-26, absorvida na mesma causa-raiz de `OP-336` e `OP-445`.** O contrato
+não enumera estados vivos privilegiados: qualquer estado pode ser fotografado se
+`origem_estado` for declarado e ainda conferir no `build`. Assim `em_revisao` não é recusado
+por extensão nem liberado silenciosamente.
+
+O teste conjunto passou e também prova que uma declaração antiga deixa de autorizar a fonte
+quando a tarefa produtora muda de estado.

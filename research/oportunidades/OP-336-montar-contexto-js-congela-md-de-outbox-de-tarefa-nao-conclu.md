@@ -5,13 +5,13 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: divergencia-nao-comparada
-estado: aberta
+estado: encerrada
 origem: T-068 (agente-2, montador-contexto)
 papel_alvo: montador-contexto
 criado_em: 2026-08-21
 medido_em:
   - research/tarefas/T-067/outbox/resultado.md@e69655b96988
-atualizado_em: 2026-08-21
+atualizado_em: 2026-08-26
 ---
 
 # OP-336 — montar-contexto.js congela .md de outbox de tarefa NAO concluida sem conferir estado_operacional: T-068 congelou RES-T-067 de uma tarefa em contexto_pendente cujo evento de reescopo declara a outbox como alvo das edicoes, e quatro passagens dela estao reprovadas por parecer bloqueante aberto
@@ -128,4 +128,12 @@ o produziu.**
 
 ## Decisão
 
-<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+**Encerrada em 2026-08-26 junto de `OP-445`, `OP-448` e `OP-458`.** Todo caminho sob
+`research/tarefas/T-NNN/outbox/` deixou de escapar pela porta documental do front matter. Em
+estado vivo, `.md`, código e dados só entram quando a linha do manifesto declara
+`origem_estado` exatamente igual ao estado atual da produtora; ausência ou valor envelhecido
+deixa a fonte não resolvida com motivo explícito.
+
+O comando `node --test --test-name-pattern "OP-174|OP-336 OP-445"
+research/testes/operacao.test.js` passou **2/2**, incluindo recusa sem declaração, aceite em
+`em_revisao` declarado e recusa quando o estado mudou depois do plano.

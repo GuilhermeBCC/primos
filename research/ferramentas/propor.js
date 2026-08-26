@@ -5,7 +5,7 @@
 // estado_documental: ativo
 // autoria: Guilherme Farias Lima
 // criado_em: 2026-08-12
-// atualizado_em: 2026-08-25
+// atualizado_em: 2026-08-26
 "use strict";
 
 // O canal pelo qual o executor propoe TAREFA e OPORTUNIDADE sem ganhar escrita na fila.
@@ -152,14 +152,23 @@ async function confirmarUmaVez(taskDir, options = {}) {
     throw new Error(`${ator} executou esta tarefa e nao pode confirmar as proprias propostas.`);
   }
   const propostasMd = caminho(taskDir);
-  if (fs.existsSync(propostasMd) && parseMarkdownFile(propostasMd).metadata?.decidido_por) {
-    throw new Error(`propostas ja decididas por ${parseMarkdownFile(propostasMd).metadata.decidido_por}; confirmar novamente nao cria tarefas`);
-  }
   const propostas = ler(taskDir);
+  const metadata = fs.existsSync(propostasMd) ? (parseMarkdownFile(propostasMd).metadata || {}) : {};
+  // O carimbo historico vive no cabecalho e so sabe dizer que as PRIMEIRAS N propostas ja
+  // foram decididas. Ele continua sendo lido para compatibilidade; toda decisao nova ganha
+  // marca no proprio bloco. Assim acrescentar N+1 nao reabre as antigas nem fica barrado
+  // pelo `decidido_por` global (OP-432).
+  const legado = Math.max(0, Math.min(propostas.length, Number(metadata.decididas) || 0));
+  const atoresDaDecisao = propostas.map((p, i) => p.decidido_por || (i < legado ? metadata.decidido_por : null));
+  const pendentes = atoresDaDecisao.map((atorDecisao, i) => atorDecisao ? null : i).filter((i) => i !== null);
+  if (!pendentes.length) {
+    throw new Error(`propostas ja decididas${metadata.decidido_por ? ` por ${metadata.decidido_por}` : ""}; confirmar novamente nao cria tarefas`);
+  }
   const aceitas = new Set(String(options.aceitar || "").split(",").map((s) => s.trim()).filter(Boolean));
   const resultado = { criadas: [], encaminhadas: [], recusadas: [] };
 
   for (const [i, p] of propostas.entries()) {
+    if (atoresDaDecisao[i]) continue;
     const marca = String(i + 1);
     // OP-215: oportunidade se REGISTRA, nao se decide. Ela usa o alocador canonico em outro
     // comando, mas isso e encaminhamento aceito -- nunca "recusada" nem dependente da lista
@@ -213,7 +222,8 @@ async function confirmarUmaVez(taskDir, options = {}) {
       resultado.encaminhadas.push({ n: marca, titulo: p.titulo, motivo: "encaminhar por 'node research/ferramentas/labs.js criar'" });
     }
   }
-  registrarDecisao(taskDir, ator, propostas.length, resultado);
+  for (const i of pendentes) atoresDaDecisao[i] = ator;
+  registrarDecisao(taskDir, ator, propostas, atoresDaDecisao, resultado);
   return resultado;
 }
 
@@ -230,14 +240,27 @@ async function confirmar(taskDir, options = {}) {
 // A decisao fica NO arquivo, e nao so no console. E o que permite a porta abaixo saber se o
 // revisor de fato olhou: sem carimbo, uma proposta esquecida na outbox e indistinguivel de
 // uma proposta recusada.
-function registrarDecisao(taskDir, ator, total, resultado) {
+function registrarDecisao(taskDir, ator, propostas, atoresDaDecisao, resultado) {
   const arquivo = caminho(taskDir);
   if (!fs.existsSync(arquivo)) return;
   let texto = fs.readFileSync(arquivo, "utf8");
   const marca = `decidido_por: ${ator}`;
+  const total = atoresDaDecisao.filter(Boolean).length;
   texto = /^decidido_por: /m.test(texto)
     ? texto.replace(/^decidido_por: .*$/m, marca).replace(/^decididas: .*$/m, `decididas: ${total}`)
     : texto.replace(/^atualizado_em: (.*)$/m, `atualizado_em: $1\n${marca}\ndecididas: ${total}`);
+  let indice = 0;
+  // O template contem cabecalhos de exemplo dentro de comentario HTML. A mesma exclusao
+  // usada por `ler` precisa valer aqui, senao os dois primeiros carimbos caem no exemplo.
+  texto = texto.split(/(<!--[\s\S]*?-->)/g).map((trecho) => {
+    if (trecho.startsWith("<!--")) return trecho;
+    return trecho.replace(/^(###\s+(?:tarefa|oportunidade|lab)\s*:[^\r\n]*\r?\n)/gim, (cabecalho) => {
+      const proposta = propostas[indice];
+      const atorDaProposta = atoresDaDecisao[indice++];
+      if (!proposta || !atorDaProposta || proposta.decidido_por) return cabecalho;
+      return `${cabecalho}- decidido_por: ${atorDaProposta}\n`;
+    });
+  }).join("");
   const linhas = [
     "", `## Decisão de ${ator} em ${dataLocal()}`, "",
     ...resultado.criadas.map((c) => `- **criada** \`${c.id}\` — ${c.titulo}`),
@@ -254,11 +277,13 @@ function propostasPendentes(taskDir) {
   const arquivo = caminho(taskDir);
   if (!fs.existsSync(arquivo)) return null;
   const { metadata } = parseMarkdownFile(arquivo);
-  const total = ler(taskDir).length;
+  const propostas = ler(taskDir);
+  const total = propostas.length;
   if (!total) return null;
-  const decididas = Number(metadata?.decididas ?? -1);
-  if (!metadata?.decidido_por || decididas !== total) {
-    return { total, decididas: decididas < 0 ? 0 : decididas, arquivo: path.relative(PROJECT_ROOT, arquivo).split(path.sep).join("/") };
+  const legado = Math.max(0, Math.min(total, Number(metadata?.decididas) || 0));
+  const decididas = propostas.filter((p, i) => p.decidido_por || (i < legado && metadata?.decidido_por)).length;
+  if (decididas !== total) {
+    return { total, decididas, arquivo: path.relative(PROJECT_ROOT, arquivo).split(path.sep).join("/") };
   }
   return null;
 }

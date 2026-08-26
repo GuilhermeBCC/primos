@@ -443,6 +443,85 @@ Os 13 scripts `legado:*` do `package.json` apontam para código que sai junto e 
 alguém os invocar depois. Não bloqueiam a exclusão nem o portão — são uma limpeza, não uma
 dependência. O `test/run.js` já declara e pula os 5 arquivos de teste cujo objeto vive lá.
 
+## Revisão adversarial de 2026-08-26, e os quatro bloqueantes que ela achou
+
+A conclusão "pode apagar" foi submetida a uma revisão com mandato de derrubá-la. Ela derrubou
+**duas das quatro cláusulas** da tese, e as outras duas resistiram a ataque direto.
+
+**O que resistiu.** A revisão não usou amostra: conferiu as 630 linhas e as 547 origens, e
+achou **zero bytes diferentes** e **630/630 hashes batendo**. Foi atrás da suspeita óbvia — que
+os hashes tivessem sido reescritos para casar com a cópia — e conferiu no diff do commit que
+**apenas a coluna de caminho mudou**. O validador passa com e sem a pasta.
+
+**O que caiu, e era erro de leitura registrado aqui.** Esta oportunidade afirmava que os 13
+scripts `legado:*` eram "limpeza, não dependência". Errado: `AGENTS.md` os anuncia como família
+de comandos, `legado:preflight` é uma cadeia inteira, e os caminhos são **literais** em
+`package.json` — não passam por `lib/legado.js`, então o fallback nunca os alcançou.
+
+### Os quatro bloqueantes, e o que foi feito
+
+**1. Os 13 comandos `legado:*`.** Passaram a rodar por `lib/legado-cmd.js`. Com a pasta
+presente, executam o alvo e devolvem o código de saída dele, sem interferir. Sem ela, explicam
+o que aconteceu e onde o conteúdo sobreviveu, e saem com 2 — em vez de `MODULE_NOT_FOUND`.
+
+**2. `auditar-escala.js` dava veredito errado em silêncio.** Medido: com a árvore completa, os
+80 claims saem `{nao_verificavel:78, nao_alcanca:1, alcanca:1}`; sem ela, `{nao_verificavel:80}`
+— e o processo terminava com **código 0 nas duas vezes**. Ganhou guarda explícita.
+
+A guarda **não** é `existsSync` da raiz: sem `legacy/`, `raizLegada` cai para
+`fontes-legadas/`, que existe, e uma checagem por existência passaria batido varrendo 548
+arquivos no lugar de 4.043. O que decide é se a raiz resolvida é a árvore **completa**. Sem
+ela, sai com 2; com `--sem-legado`, roda e avisa que todo `nao_verificavel` significa
+`nao procurado`, não `procurado e não achado`.
+
+**3. Os dois JSON de Mertens, 51,6 MB fora do git.** A revisão os apontou como perda
+permanente. Conferido antes de aceitar: a exclusão é **decisão anterior do próprio projeto**,
+escrita no `.gitignore` do lab — *"dado gerado regenerável não é conhecimento"*. E o que
+sustenta a decisão continua de pé: os relatórios de análise estão rastreados, os 8 scripts
+geradores estão 8/8 rastreados, `pesquisa-exportar-sequencia.js` não usa `Math.random`, semente
+nem `Date.now`, e sua única dependência (`lib/pesquisa.js`) mora na **raiz**, não no legado.
+Perda aceita e registrada em `fontes-legadas/README.md`.
+
+**4. `CUDACyclone`, gitlink sem `.gitmodules`.** A URL do upstream vivia apenas dentro de
+`.git/` e sairia junto. Registrada em `fontes-legadas/README.md`: upstream, commit fixado
+`ac5a0e97`, data, e o comando de recuperação — com o limite dito em voz alta, que isso depende
+do upstream continuar no ar.
+
+### Medição depois dos quatro consertos
+
+| | com `legacy/` | sem `legacy/` |
+|---|---|---|
+| `validar.js` | PASSOU, 4.108 documentos | **PASSOU, 4.108 documentos** |
+| `npm test` | 156 / 156 | **114 / 114** |
+| `npm run legado:registry` | executa, saída normal | mensagem explicativa, exit 2 |
+| `auditar-escala.js` | exit 0, veredito inalterado | **exit 2**, recusa dar veredito |
+
+### O que continua aberto, e é do dono
+
+`AGENTS.md` está na lista exclusiva de `escalada-ao-dono.md` §1 e não foi tocado. Duas
+passagens ficam desatualizadas no dia da exclusão:
+
+- **linha 227** — *"`npm run legado:*` | ferramentas do repositório antigo, em descontinuação"*
+  segue correta hoje; depois da exclusão, passa a descrever comandos que só explicam a própria
+  ausência;
+- **linhas 244-250** — declaram `legacy/` autoritativo para as entidades em `legado`,
+  `preparada` e `validada`, que são as 630, e orientam *"para caminho novo, use `legacy/`"*.
+  Depois da exclusão a raiz autoritativa dessas 630 passa a ser `fontes-legadas/`.
+
+### Não bloqueantes que a revisão levantou e seguem abertos
+
+- `validar.js:402`, `montar-contexto.js:168` e `:235` não reconhecem o prefixo
+  `fontes-legadas/`. Provado por experimento: um wikilink para lá **reprova no portão**. Um
+  agente que siga a norma e escreva o caminho novo é barrado;
+- `test/brain-file-backend.test.js` (8 testes) e `test/registry-parser.test.js` (7) testam
+  código **vivo** (`brain.js`, `lib/registry-parser.js`), não apenas do legado. Estão
+  declarados como dependentes em `test/run.js` e deixam de rodar após a exclusão;
+- 682 caminhos legados citados por 415 documentos vivos ficam sem cópia na árvore. Mitigação
+  medida pela revisão: 3.146 dos 3.495 não preservados estão rastreados, e numa amostra de 200
+  o blob de `HEAD` bate byte a byte em 200/200. É custo de arqueologia, não perda;
+- `.claude/settings.json` tem regras `deny`/`ask` protegendo arquivos dentro de `legacy/`, que
+  viram regras vazias.
+
 ## Busca de duplicata
 
 Buscado na fila por `excluir legacy`, `apagar legacy`, `remover legacy`, `deletar legacy`,

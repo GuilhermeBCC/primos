@@ -5,7 +5,7 @@
 // estado_documental: ativo
 // autoria: Guilherme Farias Lima
 // criado_em: 2026-08-11
-// atualizado_em: 2026-08-25
+// atualizado_em: 2026-08-26
 "use strict";
 
 // Ponto de entrada do fluxo. Responde a UMA pergunta: "acordei — o que eu faco agora?"
@@ -327,6 +327,26 @@ function congelamentoPesquisaAtivo(tarefasRoot) {
   return /^estado: aberta$/m.test(fs.readFileSync(path.join(base, arquivo), "utf8"));
 }
 
+function servirEscalada(root, ator, recusadas, m) {
+  return {
+    ordem: {
+      tarefa: m.tarefa.id,
+      lab: m.tarefa.lab || null,
+      titulo: m.esgotada
+        ? `bloquear, reescopar ou trazer ator novo para ${m.tarefa.id}, sem ator elegivel em '${m.tarefa.status}'`
+        : `decompor, reescopar ou bloquear ${m.tarefa.id}, emparedada em '${m.tarefa.status}'`,
+      papel: "diretor",
+      arquivo_do_papel: arquivoDePapel("diretor"),
+      pasta: `${root.split(path.sep).join("/")}/${m.tarefa.id}`,
+      estado_atual: m.tarefa.status,
+      proximo_estado: null,
+      porque: `${m.bateram.join(", ")} receberam esta ordem em '${m.tarefa.status}' e o estado nao mudou: um terceiro executor produziria a terceira confirmacao do mesmo bloqueio. Saidas: reescopar, decompor em filhas, ou 'bloqueada' com --oportunidade`,
+      ator,
+    },
+    recusadas,
+  };
+}
+
 // Selecao. Devolve a primeira tarefa atendivel na ordem de prioridade, mais o motivo pelo
 // qual as que ficaram para tras ficaram — silencio aqui viraria "nao ha trabalho" quando na
 // verdade ha trabalho bloqueado, que sao coisas opostas.
@@ -368,8 +388,10 @@ function selecionar(root, ator, options = {}) {
       const esgotada = barrados.size >= ATORES_ANTES_DE_ESCALAR && barrados.has(ator);
       if (esgotada) {
         recusadas.push({ id: tarefa.id, motivo: `${[...barrados].join(", ")} foram barrados por separacao em '${tarefa.status}': sem ator elegivel (esgotamento)` });
-        muradas.push({ tarefa, bateram: [...barrados], esgotada: true });
-        continue;
+        // OP-453: esgotamento ja prova que este ator nao pode executar a aresta. Deixar a
+        // ordem para depois da fila servivel matava a escalada enquanto houvesse trabalho
+        // novo. O muro comum continua acumulado e servido somente no fim da selecao.
+        return servirEscalada(root, ator, recusadas, { tarefa, bateram: [...barrados], esgotada: true });
       }
       if (tarefa.lease && !options.ignorarLease) {
         recusadas.push({ id: tarefa.id, motivo: `lease viva ate ${tarefa.lease.expira_em} (owner ${tarefa.lease.owner})` });
@@ -489,7 +511,7 @@ function selecionar(root, ator, options = {}) {
           ...(jaEscritos.length ? { parecer_ja_escrito: jaEscritos.map((p) => ({ arquivo: p.arquivo, severidade: p.severidade, ...(p.ator ? { ator: p.ator } : {}) })) } : {}),
           porque: jaEscritos.length
             ? `parecer de merito JA ESCRITO (${jaEscritos.map((p) => `${p.arquivo} [${p.severidade}]${p.ator ? `, escrito por ${p.ator}` : ""}`).join(", ")}): nao refaca a revisao. O que falta e transicionar — 'em_conformidade' se a severidade permitir, ou 'bloqueada' com --oportunidade se for bloqueante (DESPERTAR.md secao 5)`
-            : tarefa.status === "reivindicada" && tarefa.ator_devolucao
+            : tarefa.status === "reivindicada" && [].concat(tarefa.ator_devolucao ?? []).length > 0
               ? "conserto formal ja reivindicado e abandonado depois de uma devolucao: leia o evento de devolucao, readquira a lease e retome a outbox existente; nao refaca a tarefa do zero"
               : faixa.porque,
           ator,
@@ -516,27 +538,7 @@ function selecionar(root, ator, options = {}) {
   // a emparedada queimou dois ciclos e nao registrou nada. Servir o muro primeiro estanca o
   // sangramento; servir a bloqueada primeiro deixaria o muro sangrando com o achado ausente.
   if (muradas.length) {
-    const m = muradas[0];
-    return {
-      ordem: {
-        tarefa: m.tarefa.id,
-        lab: m.tarefa.lab || null,
-        titulo: m.esgotada
-          ? `bloquear, reescopar ou trazer ator novo para ${m.tarefa.id}, sem ator elegivel em '${m.tarefa.status}'`
-          : `decompor, reescopar ou bloquear ${m.tarefa.id}, emparedada em '${m.tarefa.status}'`,
-        papel: "diretor",
-        arquivo_do_papel: arquivoDePapel("diretor"),
-        pasta: `${root.split(path.sep).join("/")}/${m.tarefa.id}`,
-        estado_atual: m.tarefa.status,
-        // Nao transiciona: qual saida cabe — reescopar, decompor ou bloquear com achado — e
-        // julgamento do diretor, e reservar nao pode julgar (mesma regra dos degraus de
-        // veredito, que tambem tem `proximo: null`).
-        proximo_estado: null,
-        porque: `${m.bateram.join(", ")} receberam esta ordem em '${m.tarefa.status}' e o estado nao mudou: um terceiro executor produziria a terceira confirmacao do mesmo bloqueio. Saidas: reescopar, decompor em filhas, ou 'bloqueada' com --oportunidade`,
-        ator,
-      },
-      recusadas,
-    };
+    return servirEscalada(root, ator, recusadas, muradas[0]);
   }
 
   // OP-378 e uma restricao de despacho, nao um pedido para o diretor reconsiderar a mesma

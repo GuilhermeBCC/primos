@@ -5,7 +5,7 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: residuo-de-conserto
-estado: aberta
+estado: encerrada
 origem: T-107
 papel_alvo: agente-cientifico
 criado_em: 2026-08-26
@@ -74,4 +74,10 @@ tarefa produz congelamento permissivo demais para `.md` e restritivo demais para
 
 ## Decisao
 
-<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+**Encerrada em 2026-08-26 pela solução conjunta com `OP-336`.** A resolução por caminho agora
+reconhece artefato de qualquer extensão e informa o estado da produtora. Uma fonte de tarefa
+`bloqueada` pode ser congelada quando o manifesto fixa `origem_estado: bloqueada`; sem essa
+decisão explícita, permanece recusada.
+
+A regressão `OP-336 OP-445 OP-448 OP-458` passou dentro do comando que resultou em **2/2**
+testes do grupo, cobrindo simetricamente permissividade de `.md` e reutilização de código/dado.

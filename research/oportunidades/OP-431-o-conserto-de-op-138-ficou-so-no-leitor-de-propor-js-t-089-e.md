@@ -5,7 +5,7 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: residuo-de-conserto
-estado: aberta
+estado: encerrada
 origem: T-089 (agente-3, agente-cientifico), medido na etapa 0 ao montar o bundle
 papel_alvo: diretor
 criado_em: 2026-08-26
@@ -109,4 +109,16 @@ medidos sao erro desta medicao, e nao ha residuo a consertar.
 
 ## Decisão
 
-<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+**Encerrada em 2026-08-26 por absorção em `OP-452`.** As duas oportunidades têm a mesma
+causa-raiz — tarefas materializadas pelo leitor antigo de `propor.js` conservaram objetivo
+e critério de morte truncados depois que apenas o gerador foi corrigido. `OP-452` mede o
+passivo vivo de forma mais ampla e inclui `T-089`, o caso vivo desta oportunidade.
+
+`T-090`, o segundo caso daqui, já está `concluida`; ele permanece como registro histórico e
+não amplia o conjunto operacional que precisa de reparo. O defeito não é declarado
+resolvido por este encerramento: o item executável e sua regressão ficam concentrados em
+`OP-452`, evitando duas correções concorrentes sobre a mesma causa.
+
+Verificação do estado: `Select-String research/tarefas/T-089/tarefa.md,
+research/tarefas/T-090/tarefa.md -Pattern '^estado_operacional:'` retornou respectivamente
+`bloqueada` e `concluida`; a leitura de `OP-452` mostra `T-089` na tabela do passivo vivo.

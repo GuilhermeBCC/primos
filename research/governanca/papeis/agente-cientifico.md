@@ -113,6 +113,13 @@ Em `research/tarefas/T-NNN/bundle/`:
 A etapa 1 recebe isto e nada mais. Se algo necessário ficou de fora, a tarefa é devolvida
 ou bloqueada — e isso é falha da sua montagem, não do bundle.
 
+Fonte sob `research/tarefas/T-NNN/outbox/` passa por uma porta própria, independente da
+extensão. Se a tarefa produtora está `concluida` ou `cancelada`, o artefato é imutável e pode
+entrar normalmente. Em qualquer estado vivo, a linha de `## Arquivos` precisa declarar
+`origem_estado` igual ao estado atual: isso registra que você decidiu congelar uma fotografia
+mutável. O `build` recusa declaração ausente ou envelhecida; mudança de estado entre plano e
+build exige nova conferência, nunca atualização silenciosa.
+
 ### 0.4 Critério de morte no bundle
 
 Tarefa que testa hipótese sai com **critério de morte pré-registrado**: o que faria a

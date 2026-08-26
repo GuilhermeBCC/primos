@@ -5,7 +5,7 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: regressao
-estado: aberta
+estado: encerrada
 origem: T-055 rodada 2, anomalia A7.5 (medida por agente-2 em copia fora da arvore; conferida por agente-1 ao emitir o parecer)
 papel_alvo: planejador
 criado_em: 2026-08-26
@@ -114,4 +114,13 @@ Nenhuma mede o travamento da **segunda rodada**.
 
 ## Decisão
 
-<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+**Encerrada em 2026-08-26.** A confirmação passou a decidir somente os blocos ainda sem
+decisão. O formato antigo continua válido: `decidido_por` e `decididas: N` no front matter
+protegem as primeiras `N` entradas; quando aparece `N+1`, somente a nova entrada é
+processada e o arquivo é migrado para carimbos `- decidido_por:` por proposta. Uma terceira
+confirmação sem bloco novo continua recusada, preservando a idempotência de `OP-348`.
+
+Verificação: `node --test --test-name-pattern "OP-348 e OP-432"
+research/testes/operacao.test.js` passou com 1 teste e 0 falhas. A regressão reproduz
+explicitamente o arquivo legado sem carimbos nos blocos, acrescenta a quarta proposta,
+confirma somente o número 4 e verifica que nenhuma tarefa antiga é recriada.

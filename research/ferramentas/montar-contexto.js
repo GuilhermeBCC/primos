@@ -128,6 +128,9 @@ function authoritativePath(record) {
 
 function researchFrameworkSource(projectRoot, entity, requested) {
   if (!requested.startsWith("research/")) return null;
+  // Outbox nunca usa a porta documental, mesmo quando o `.md` possui id. A vigencia dela
+  // depende do estado da tarefa produtora e e decidida pela porta unica logo abaixo.
+  if (/^research\/tarefas\/T-\d{3}\/outbox\//.test(requested)) return null;
   const file = resolveWithin(projectRoot, requested, "fonte normativa");
   if (!fs.existsSync(file)) return null;
   const metadata = parseMarkdownFile(file).metadata;
@@ -145,8 +148,9 @@ function artefatoOutboxConcluida(projectRoot, requested) {
   const taskPath = resolveWithin(projectRoot, `research/tarefas/${match[1]}/tarefa.md`, "tarefa produtora");
   if (!fs.existsSync(file) || !fs.existsSync(taskPath)) return null;
   const task = parseMarkdownFile(taskPath).metadata;
-  if (task?.tarefa_id !== match[1] || task?.estado_operacional !== "concluida") return null;
-  return { origin: "research", file };
+  if (task?.tarefa_id !== match[1] || !task?.estado_operacional) return null;
+  const producerState = String(task.estado_operacional);
+  return { origin: "research", file, producerState, mutable: !["concluida", "cancelada"].includes(producerState) };
 }
 
 // Entidade ausente de `propriedade.md` permanece LEGADA — e isso e resolucao, nao falha.
@@ -182,7 +186,14 @@ function resolveSources(spec, projectRoot, ownership) {
     if (!entity || !/^[0-9a-f]{64}$/.test(item.sha256 || "") || seen.has(requested)) throw bundleError("INVALID_MANIFEST", `Linha de arquivo invalida: ${requested}`);
     seen.add(requested); const owner = records.get(entity);
     const framework = owner ? null : researchFrameworkSource(projectRoot, entity, requested);
-    const outboxArtifact = owner || framework ? null : artefatoOutboxConcluida(projectRoot, requested);
+    const outboxCandidate = owner || framework ? null : artefatoOutboxConcluida(projectRoot, requested);
+    const declaredState = String(item.origem_estado || "").trim();
+    if (outboxCandidate?.mutable && declaredState !== outboxCandidate.producerState) {
+      unresolved.push({ referencia: entity, motivo: `outbox mutavel em ${outboxCandidate.producerState}; declare origem_estado=${outboxCandidate.producerState} na linha do arquivo para congelar conscientemente` });
+      exclusions.push({ caminho: requested, motivo: declaredState ? `origem_estado diverge: declarado ${declaredState}, atual ${outboxCandidate.producerState}` : `origem_estado ausente; atual ${outboxCandidate.producerState}` });
+      continue;
+    }
+    const outboxArtifact = outboxCandidate;
     const legada = owner || framework || outboxArtifact ? null : entidadeLegada(projectRoot, requested);
     if (!owner && !framework && !outboxArtifact && !legada) {
       // Ausencia do manifesto NAO e mais motivo de irresolucao — ver `entidadeLegada`. O que
@@ -211,7 +222,7 @@ function resolveSources(spec, projectRoot, ownership) {
       divergiu = true;
     }
     if (divergiu) continue;
-    resolved.push({ entity, path: requested, origin, purpose: item.finalidade || "contexto", ...source });
+    resolved.push({ entity, path: requested, origin, purpose: item.finalidade || "contexto", producerState: outboxArtifact?.producerState || null, ...source });
   }
   if (hashMismatches.length) {
     const error = bundleError("HASH_MISMATCH", [
@@ -386,7 +397,7 @@ function renderAssemblyManifest({ taskId, role, taskHash, taskContractHash, outb
     `outbox_opcional: [${outboxOpcional.join(", ")}]`,
     "---", "", `# Plano automático de contexto — ${taskId}`, "",
     "## Instrucoes", "", instructions, "",
-    "## Arquivos", "", tableMd(["entidade", "caminho", "sha256", "finalidade"], files), "",
+    "## Arquivos", "", tableMd(["entidade", "caminho", "sha256", "finalidade", "origem_estado"], files), "",
     "## Exclusoes", "", tableMd(["caminho", "motivo"], exclusions), "",
     "## Referencias nao resolvidas", "", tableMd(["referencia", "motivo"], unresolved), "",
     // Listado, NAO incluido: quem monta decide o que entra. Incluir automaticamente custaria
@@ -529,7 +540,7 @@ function planContext(options) {
     const absolute = resolveWithin(projectRoot, item.path, "fonte de contexto");
     if (!fs.existsSync(absolute)) { exclusions.push({ caminho: item.path, motivo: "arquivo ausente" }); continue; }
     const source = textFile(absolute, item.path);
-    files.push({ entidade: item.entity, caminho: item.path, sha256: source.sha256, finalidade: item.purpose });
+    files.push({ entidade: item.entity, caminho: item.path, sha256: source.sha256, finalidade: item.purpose, origem_estado: item.originState || "" });
     for (const dependency of requireRelativos(projectRoot, item.path, source.text)) {
       if (seen.has(dependency)) continue;
       const dependencyAbsolute = resolveWithin(projectRoot, dependency, "dependencia de codigo");
@@ -545,7 +556,11 @@ function planContext(options) {
       const linkedAbsolute = resolveWithin(projectRoot, linked, "Wikilink");
       if (!fs.existsSync(linkedAbsolute)) { unresolved.push({ referencia: linked, motivo: "Wikilink sem arquivo" }); continue; }
       const record = byPath.get(linked);
-      if (record) queue.push({ entity: record.entidade, path: linked, purpose: `Wikilink de ${item.path}` });
+      const artifact = artefatoOutboxConcluida(projectRoot, linked);
+      if (artifact) {
+        const metadata = parseMarkdownFile(linkedAbsolute).metadata;
+        queue.push({ entity: String(metadata?.id || `artefato:${linked}`), path: linked, purpose: `Wikilink de ${item.path}`, originState: artifact.mutable ? artifact.producerState : "" });
+      } else if (record) queue.push({ entity: record.entidade, path: linked, purpose: `Wikilink de ${item.path}` });
       else {
         const metadata = linked.startsWith("research/") ? parseMarkdownFile(linkedAbsolute).metadata : null;
         if (metadata?.id) queue.push({ entity: String(metadata.id), path: linked, purpose: `Wikilink normativo de ${item.path}` });
@@ -616,7 +631,7 @@ function mountContext(options) {
   const contextBody = sources.resolved.map((item) => `## ${item.path}\n\n${item.text.trimEnd()}`).join("\n\n");
   const contextMd = mdFront({ id: `${bundleId}:contexto`, tipo_documento: "operacao.manifesto_contexto", estado_documental: "final", autoria: "Guilherme Farias Lima", gerado_por: spec.meta.papel, bundle_id: bundleId }, `Contexto — ${taskMeta.tarefa_id}`, contextBody || "Nenhuma fonte resolvida foi incorporada.");
   const proofBody = [
-    "## Fontes incorporadas", "", tableMd(["entidade", "path", "origin", "sha256", "bytes"], sources.resolved.map((item) => ({ entidade: item.entity, path: item.path, origin: item.origin, sha256: item.sha256, bytes: item.bytes }))), "",
+    "## Fontes incorporadas", "", tableMd(["entidade", "path", "origin", "origin_state", "sha256", "bytes"], sources.resolved.map((item) => ({ entidade: item.entity, path: item.path, origin: item.origin, origin_state: item.producerState || "", sha256: item.sha256, bytes: item.bytes }))), "",
     "## Exclusoes", "", tableMd(["caminho", "motivo"], sources.exclusions), "",
     "## Referencias nao resolvidas", "", tableMd(["referencia", "motivo"], sources.unresolved), "",
     ...(spec.crossReferences.length ? [

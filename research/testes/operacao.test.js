@@ -4,7 +4,7 @@
 // estado_documental: ativo
 // autoria: Guilherme Farias Lima
 // criado_em: 2026-08-04
-// atualizado_em: 2026-08-25
+// atualizado_em: 2026-08-26
 "use strict";
 
 const assert = require("node:assert/strict");
@@ -21,7 +21,7 @@ const { aferir, digestDe, formatarDeclaracao, resumo } = require("../ferramentas
 const { caminhoLegado, raizLegada } = require("../../lib/legado.js");
 const { createHistory } = require("../ferramentas/historico.js");
 const { semTarefaViva } = require("../ferramentas/labs.js");
-const { confirmar, iniciar, ler: lerPropostas, raizDeTarefas } = require("../ferramentas/propor.js");
+const { confirmar, iniciar, ler: lerPropostas, propostasPendentes, raizDeTarefas } = require("../ferramentas/propor.js");
 const { achados: achadosRetro, medirPulso, medirVazao } = require("../ferramentas/retrospectiva.js");
 const { mountContext, planContext, requireRelativos, sha256, validateOutboxWrite } = require("../ferramentas/montar-contexto.js");
 const { PENDENTE, aplicar, escreverPendente, lerPendente } = require("../ferramentas/preparar-linhagem.js");
@@ -657,7 +657,7 @@ test("lab aberto sem tarefa viva chama o diretor, e o diretor vem antes do plane
   }
 });
 
-test("OP-348: executor propoe na outbox, confirmacao e unica e executor nao confirma a si mesmo", async () => {
+test("OP-348 e OP-432: confirmacao e unica por proposta e aceita uma segunda rodada", async () => {
   const raiz = fs.mkdtempSync(path.join(os.tmpdir(), "research-propor-"));
   const td = path.join(raiz, "tarefas", "T-500");
   fs.mkdirSync(path.join(td, "outbox"), { recursive: true });
@@ -689,10 +689,29 @@ test("OP-348: executor propoe na outbox, confirmacao e unica e executor nao conf
     // criacao em dois lugares seria o dual-write que a arquitetura proibe.
     assert.match(r.encaminhadas.find((x) => x.n === "3").motivo, /oportunidades\.js criar/);
 
+    // Simula o formato historico que OP-432 encontrou: decisao apenas no front matter.
+    // As tres entradas continuam decididas pelo par `decidido_por` + `decididas: 3`.
+    const propostasFile = path.join(td, "outbox", "propostas.md");
+    fs.writeFileSync(propostasFile, fs.readFileSync(propostasFile, "utf8").replace(/^- decidido_por: .*\r?\n/gm, ""));
+    assert.equal(propostasPendentes(td), null);
+    fs.appendFileSync(path.join(td, "outbox", "propostas.md"), L([
+      "", "### oportunidade: defeito encontrado na segunda rodada",
+      "- tipo: defeito", "- classe: regressao", "- porque: a rodada nova mediu outro sitio", "",
+    ]));
+    assert.deepEqual(propostasPendentes(td), {
+      total: 4, decididas: 3,
+      arquivo: path.relative(PROJECT_ROOT, path.join(td, "outbox", "propostas.md")).split(path.sep).join("/"),
+    });
+    const segunda = await confirmar(td, { ator: "critico-c", executor: "agente-a", root: path.join(raiz, "tarefas") });
+    assert.equal(segunda.encaminhadas.length, 1);
+    assert.equal(segunda.encaminhadas[0].n, "4", "a numeracao continua global na segunda rodada");
+    assert.equal(propostasPendentes(td), null);
+    assert.deepEqual(lerPropostas(td).map((p) => p.decidido_por), ["critico-b", "critico-b", "critico-b", "critico-c"], "a compatibilidade migra tambem os blocos antigos");
+
     await assert.rejects(
-      () => confirmar(td, { ator: "critico-c", executor: "agente-a", root: path.join(raiz, "tarefas") }),
-      /ja decididas por critico-b/,
-      "uma segunda confirmacao nao pode recriar o lote",
+      () => confirmar(td, { ator: "critico-d", executor: "agente-a", root: path.join(raiz, "tarefas") }),
+      /ja decididas por critico-c/,
+      "reconfirmar sem bloco novo nao pode recriar o lote",
     );
     assert.equal(fs.readdirSync(path.join(raiz, "tarefas")).filter((n) => /^T-\d+/.test(n)).length, 2, "so existem a tarefa-mae e a unica filha criada na primeira decisao");
 
@@ -1035,7 +1054,7 @@ test("pulso: a regra do vazio exige dois zeros MEDIDOS, e funil seco e achado pr
   assert(!chaves({ ...base, pulso: pulso(null, 1) }).includes("funil-de-pesquisa-seco"));
 });
 
-test("livelock: dois atores no mesmo muro NAO recebem uma ordem impossivel, e bloqueada sai da fila", async () => {
+test("OP-453: esgotamento sobe ao diretor sem esconder a fila de quem ainda e elegivel", async () => {
   const raiz = fs.mkdtempSync(path.join(os.tmpdir(), "research-muro-"));
   const root = path.join(raiz, "tarefas");
   fs.mkdirSync(root, { recursive: true });
@@ -1079,11 +1098,12 @@ test("livelock: dois atores no mesmo muro NAO recebem uma ordem impossivel, e bl
       "o muro em T-800 continua nomeado em recusadas, so nao vira mais a ordem servida",
     );
 
-    // Dois barrados distintos: para ELES T-800 passa a constar como esgotada — a rota ao
-    // diretor esta armada. Continua sem esconder a fila: T-801 e servivel e vem antes, e a
-    // ordem do diretor so aparece quando nao ha mais nada (medido no teste "muro").
+    // Dois barrados distintos: para ELES T-800 passa a constar como esgotada. A prova sobe
+    // ao diretor mesmo com T-801 servivel; adiar ate a fila esvaziar tornava a escalada
+    // inalcançavel no regime normal de trabalho.
     r = await despertar({ root, ator: "agente-2" });
-    assert.equal(r.ordem.tarefa, "T-801");
+    assert.equal(r.ordem.tarefa, "T-800");
+    assert.equal(r.ordem.papel, "diretor");
     assert.ok(r.recusadas.some((x) => x.id === "T-800" && /sem ator elegivel \(esgotamento\)/.test(x.motivo)));
 
     // Mas o DONO da montagem continua recebendo a propria montagem. O esgotamento e por
@@ -1492,7 +1512,40 @@ test("OP-174: bundle congela codigo e dados somente de outbox concluida", async 
 
   fs.writeFileSync(path.join(parent, "tarefa.md"), "---\ntarefa_id: T-900\nestado_operacional: executando\n---\n\n# Produtora\n");
   const { artefatoOutboxConcluida } = require("../ferramentas/montar-contexto.js");
-  assert.equal(artefatoOutboxConcluida(f.root, "research/tarefas/T-900/outbox/contagem.py"), null);
+  assert.equal(artefatoOutboxConcluida(f.root, "research/tarefas/T-900/outbox/contagem.py").producerState, "executando");
+});
+
+test("OP-336 OP-445 OP-448 OP-458: outbox mutavel exige estado declarado e aceita qualquer extensao", async (t) => {
+  const preparar = async (actualState, declaredState) => {
+    const f = await fixture(t);
+    const parent = path.join(f.root, "research", "tarefas", "T-901");
+    fs.mkdirSync(path.join(parent, "outbox"), { recursive: true });
+    fs.writeFileSync(path.join(parent, "tarefa.md"), `---\ntarefa_id: T-901\nestado_operacional: ${actualState}\n---\n\n# Produtora\n`);
+    const artifact = path.join(parent, "outbox", "resultado.md");
+    fs.writeFileSync(artifact, "---\nid: RES-T-901\ntipo_documento: evidencia.resultado\nestado_documental: ativo\nautoria: Guilherme Farias Lima\n---\n\n# Resultado mutavel\n");
+    let manifest = fs.readFileSync(f.manifest, "utf8")
+      .replace("| entidade | caminho | sha256 | finalidade |", "| entidade | caminho | sha256 | finalidade | origem_estado |")
+      .replace("|---|---|---|---|", "|---|---|---|---|---|")
+      .replace(`| entity:legacy | fontes/legado.md | ${hashFile(f.legacy)} | precedente |`, `| entity:legacy | fontes/legado.md | ${hashFile(f.legacy)} | precedente | |`)
+      .replace(`| entity:migrated | fontes/migrado.md | ${hashFile(f.migrated)} | protocolo |`, `| entity:migrated | fontes/migrado.md | ${hashFile(f.migrated)} | protocolo | |`);
+    manifest = manifest.replace("| entity:migrated | fontes/migrado.md", `| RES-T-901 | research/tarefas/T-901/outbox/resultado.md | ${hashFile(artifact)} | fonte filha | ${declaredState || ""} |\n| entity:migrated | fontes/migrado.md`);
+    fs.writeFileSync(f.manifest, manifest);
+    return { f, artifact };
+  };
+
+  const missing = await preparar("executando", "");
+  const denied = mountContext({ taskDir: missing.f.taskDir, projectRoot: missing.f.root, manifestPath: missing.f.manifest, ownershipPath: missing.f.ownership });
+  assert.equal(denied.sources.some((source) => source.path.endsWith("resultado.md")), false);
+  assert.ok(denied.unresolvedReferences.some((item) => /declare origem_estado=executando/.test(item.motivo)));
+
+  const declared = await preparar("em_revisao", "em_revisao");
+  const accepted = mountContext({ taskDir: declared.f.taskDir, projectRoot: declared.f.root, manifestPath: declared.f.manifest, ownershipPath: declared.f.ownership });
+  assert.ok(accepted.sources.some((source) => source.path === "research/tarefas/T-901/outbox/resultado.md"));
+  assert.match(fs.readFileSync(path.join(declared.f.taskDir, "bundle", "prova-contexto.md"), "utf8"), /em_revisao/);
+
+  const stale = await preparar("bloqueada", "executando");
+  const rejectedStale = mountContext({ taskDir: stale.f.taskDir, projectRoot: stale.f.root, manifestPath: stale.f.manifest, ownershipPath: stale.f.ownership });
+  assert.equal(rejectedStale.sources.some((source) => source.path.endsWith("resultado.md")), false, "mudanca de estado depois do plan fecha a porta");
 });
 
 test("OP-370: executor recebe a pergunta de transferencia antes de entregar", async (t) => {
@@ -2103,7 +2156,7 @@ test("quem bloqueou pelo rito tambem nao monta o conserto", async (t) => {
   assert.equal(readTask(root, "T-989").state.status, "montando_contexto");
 });
 
-test("OP-221, OP-241, OP-338, OP-383, OP-387, OP-390 e OP-413: separacao sem barrar o executor original", async (t) => {
+test("OP-221, OP-241, OP-338, OP-383, OP-387, OP-390, OP-413 e OP-454: separacao sem barrar o executor original", async (t) => {
   const raiz = temporaryRoot(t);
   const root = path.join(raiz, "tarefas");
   fs.mkdirSync(root, { recursive: true });
@@ -2183,6 +2236,11 @@ test("OP-221, OP-241, OP-338, OP-383, OP-387, OP-390 e OP-413: separacao sem bar
   assert.equal(ordemDoExecutorOriginal.ordem.papel, "agente-cientifico");
   const novaExecucao = await transitionTask(root, "T-974", "reivindicada", { ator: "exec-antigo-974", claimTtlMs: 600_000 });
   assert.equal(novaExecucao.state.status, "reivindicada");
+  // OP-454: `ator_devolucao` e sempre colecao. T-974 foi bloqueada e remontada, mas nunca
+  // passou por `devolvida`; `[]` nao pode acionar o texto que manda procurar essa transicao.
+  const ordemSemDevolucao = selecionar(root, "integrador-973", { ignorarLease: true });
+  assert.equal(ordemSemDevolucao.ordem.tarefa, "T-974");
+  assert.match(ordemSemDevolucao.ordem.porque, /^reivindicada e abandonada: a lease expirou/);
 });
 
 test("diretor nao recebe o bloqueio vigente que ele proprio produziu", async (t) => {

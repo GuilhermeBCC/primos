@@ -5,7 +5,7 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: divergencia-nao-comparada
-estado: aberta
+estado: encerrada
 origem: T-074, despertar de agente-2 em 2026-08-26T13:25:41Z
 papel_alvo: diretor
 criado_em: 2026-08-26
@@ -91,4 +91,14 @@ deste. Nao e duplicata.
 
 ## Decisão
 
-<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+**Encerrada em 2026-08-26.** O leitor agora exige uma coleção `ator_devolucao` não vazia
+antes de servir o texto de conserto formal. A regressão conjunta distingue as duas cadeias:
+`devolvida -> reivindicada` conserva a instrução de conserto, enquanto uma tarefa
+`reivindicada` sem evento `devolvida` volta a informar a expiração da lease.
+
+Verificação: `node --test --test-name-pattern "OP-221.*OP-454"
+research/testes/operacao.test.js` passou com 1 teste e 0 falhas. A busca
+`rg -n "&& tarefa\\.ator_[a-z_]+|\\? tarefa\\.ator_[a-z_]+|tarefa\\.ator_[a-z_]+ \\?"
+research/ferramentas research/testes --glob "*.js"` confirmou que não há outro leitor
+operacional usando um campo-conjunto `ator_*` cru como booleano; o outro resultado é o campo
+escalar `ator_montagem_em_curso`.

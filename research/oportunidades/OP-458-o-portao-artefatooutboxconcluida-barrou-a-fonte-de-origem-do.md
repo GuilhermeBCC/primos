@@ -5,7 +5,7 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: residuo-de-conserto
-estado: aberta
+estado: encerrada
 origem: T-074
 papel_alvo: diretor
 criado_em: 2026-08-26
@@ -57,4 +57,10 @@ duplicata — o achado nao se perde nos dois caminhos.
 
 ## Decisão
 
-<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+**Encerrada em 2026-08-26 como terceiro caso absorvido pela causa-raiz de `OP-448`.**
+`em_conformidade` segue o mesmo contrato dos demais estados vivos: a fonte entra com
+`origem_estado: em_conformidade` conferido no build. A solução não depende de acrescentar cada
+novo estado a uma allowlist e mantém explícito que o artefato ainda é uma fotografia mutável.
+
+A regressão conjunta `OP-336 OP-445 OP-448 OP-458` cobre o predicado único; não ficou um ramo
+específico para `em_conformidade` que possa divergir dos demais.

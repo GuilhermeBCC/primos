@@ -225,7 +225,11 @@ function validateMetadata(metadata, file, issues, isentos) {
     if (!new Set(["encerrar", "auditar_cadeia", "antes_de_gastar", "controle"]).has(String(metadata.gatilho))) {
       issues.push(`${label}: gatilho invalido '${metadata.gatilho}' (encerrar|auditar_cadeia|antes_de_gastar|controle)`);
     }
-    if (metadata.par_de_controle === undefined || String(metadata.par_de_controle).trim() === "") {
+    // `par_de_controle:` sem valor NAO chega aqui como string vazia: `parseYamlSubset` abre um
+    // container e devolve `{}`, cujo `String()` e 'object Object' e passaria por preenchido.
+    // Exigir escalar nao-vazio e o que fecha a chave escrita e deixada em branco.
+    const par = metadata.par_de_controle;
+    if (par === undefined || par === null || typeof par === "object" || String(par).trim() === "") {
       issues.push(`${label}: execucao sem par_de_controle; uma redacao so nao separa o veredito da modelagem`);
     }
   }
@@ -386,7 +390,11 @@ function listCodeFiles(root, excluded = new Set()) {
 // research/schemas/cabecalho.schema.md: o vocabulario e um so; muda o portador.
 function validateCodeHeaders(projectRoot, issues) {
   const root = path.join(projectRoot, "research");
-  const excluded = new Set(["projecoes", "bundle", "lease", "outbox", "node_modules"]);
+  // "harness" entra pelo mesmo motivo de "bundle": e copia congelada de fonte externa.
+  // Acrescentar cabecalho research-meta ali mudaria os bytes, e os bytes de
+  // solution_graph.py/independent_audit.py/atom_flow.py SAO o engine_sha256 -- mudar um
+  // deles suspende todo veredito ja registrado em research/execucoes/.
+  const excluded = new Set(["projecoes", "bundle", "lease", "outbox", "node_modules", "harness"]);
   for (const file of listCodeFiles(root, excluded)) {
     const label = path.relative(projectRoot, file).replace(/\\/g, "/");
     const head = fs.readFileSync(file, "utf8").split(/\r?\n/).slice(0, 12);

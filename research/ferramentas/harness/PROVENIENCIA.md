@@ -1,6 +1,6 @@
 ---
 id: research.ferramenta.harness.proveniencia
-tipo_documento: operacao.proveniencia
+tipo_documento: operacao.manifesto_contexto
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 criado_em: 2026-08-26

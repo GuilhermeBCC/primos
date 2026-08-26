@@ -362,15 +362,18 @@ function nova(o) {
     desfazer();
     throw new Error(`'${PYTHON}' nao executou (${corrida.error.message}); exporte PYTHON=<interpretador>`);
   }
-  // Codigo 1 e o auditor independente REPROVANDO o relatorio: o veredito e internamente
-  // inconsistente. Registrar isso como execucao poria na superficie canonica um veredito que
-  // ninguem verificou — quem produz nao integra (principio 8). O diretorio inteiro sai.
+  // Codigo diferente de zero com `resumo.json` no lugar e o auditor independente REPROVANDO:
+  // o relatorio e internamente inconsistente. Registrar isso poria na superficie canonica um
+  // veredito que ninguem verificou — quem produz nao integra (principio 8). Sem `resumo.json`
+  // o motor nem chegou a concluir, e a distincao importa para quem for consertar. Nos dois
+  // casos o diretorio inteiro sai, porque foi o diretorio que nasceu aqui.
+  const arquivoResumo = path.join(dir, "saida", "resumo.json");
   if (corrida.status !== 0) {
+    const reprovou = fs.existsSync(arquivoResumo);
     desfazer();
-    throw new Error(`motor saiu com codigo ${corrida.status}: o auditor independente REPROVOU, e execucao reprovada nao se registra\n${String(corrida.stderr || "").trim()}`);
+    throw new Error(`motor saiu com codigo ${corrida.status}: ${reprovou ? "o auditor independente REPROVOU, e execucao reprovada nao se registra" : "o motor nao concluiu a busca"}\n${String(corrida.stderr || "").trim()}`);
   }
 
-  const arquivoResumo = path.join(dir, "saida", "resumo.json");
   if (!fs.existsSync(arquivoResumo)) { desfazer(); throw new Error("motor nao escreveu saida/resumo.json"); }
   const r = JSON.parse(fs.readFileSync(arquivoResumo, "utf8"));
   if (!STATUS.has(String(r.status))) { desfazer(); throw new Error(`status desconhecido '${r.status}' (${[...STATUS].join("|")})`); }
@@ -435,7 +438,20 @@ function rotuloResultado(meta) {
   return meta.status === "plan_found" && meta.toca_conjectural === true ? "plan_found ⚠" : String(meta.status);
 }
 
+// A projecao e projecao da superficie CANONICA, e por isso `--raiz` de teste exige `--saida`.
+//
+// Nao e precaucao: MEDIDO em 2026-08-26 no irmao `zeladoria.js`, cujo `projetar` escreve em
+// `research/projecoes/fila-zeladoria.md` seja qual for a raiz. Uma rodada de `node test/run.js`
+// projetou a raiz de teste por cima da fila real, e o arquivo passou a anunciar 1 aberta e 0
+// fechadas — fixture de teste publicada como estado do repositorio. Aqui a combinacao que
+// produz isso e recusada.
 function projetar(opcoes = {}) {
+  const { raiz } = dirs(opcoes.raiz);
+  const saida = texto(opcoes.saida);
+  if (raiz !== RAIZ_PADRAO && !saida) {
+    throw new Error(`--raiz '${relativo(raiz)}' nao e a raiz canonica: projetar sem --saida gravaria execucao de teste em ${relativo(PROJECAO)}`);
+  }
+  const alvo = saida ? path.resolve(saida) : PROJECAO;
   const itens = ler(opcoes);
   const motorHoje = digestMotor();
   const data = texto(opcoes.data) || dataLocal();
@@ -459,9 +475,9 @@ function projetar(opcoes = {}) {
     linhas.push(`| \`${it.id}\` | ${celula(it.lab)} | ${celula(it.gatilho)} | ${rotuloResultado(it)} | ${exaustiva} | ${it.toca_conjectural === true ? "**⚠ sim**" : "nao"} | ${arquivo.curto} | ${motor} |`);
   }
   if (!itens.length) linhas.push("| — | — | — | — | — | — | — | — |");
-  fs.mkdirSync(path.dirname(PROJECAO), { recursive: true });
-  fs.writeFileSync(PROJECAO, `${linhas.join("\n")}\n`, "utf8");
-  return { total: itens.length, saida: relativo(PROJECAO) };
+  fs.mkdirSync(path.dirname(alvo), { recursive: true });
+  fs.writeFileSync(alvo, `${linhas.join("\n")}\n`, "utf8");
+  return { total: itens.length, saida: relativo(alvo) };
 }
 
 // Duas afericoes, e elas respondem perguntas diferentes: `arquivo` pergunta se os artefatos
@@ -532,7 +548,7 @@ function main(argv) {
     return problemas ? 1 : 0;
   }
 
-  console.log("uso: execucoes.js <nova|listar|projetar|aferir> [--lab LAB-X] [--gatilho encerrar|auditar_cadeia|antes_de_gastar|controle] [--entrada arquivo.json] [--autor A] [--revisor R] [--par HX-NNNN] [--raiz dir]");
+  console.log("uso: execucoes.js <nova|listar|projetar|aferir> [--lab LAB-X] [--gatilho encerrar|auditar_cadeia|antes_de_gastar|controle] [--entrada arquivo.json] [--autor A] [--revisor R] [--par HX-NNNN] [--raiz dir] [--saida arquivo.md]");
   return 1;
 }
 

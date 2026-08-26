@@ -12,7 +12,7 @@ atualizado_em: 2026-08-26
 **Gerado por** `node research/ferramentas/oportunidades.js fila`. Não editar à mão:
 divergência entre esta projeção e os documentos é defeito da projeção.
 
-Total: 450.
+Total: 451.
 
 A coluna **evidência** compara os digests de `medido_em` com os arquivos no disco de
 hoje: `ok` = intacta, `movida` = o que a oportunidade mediu mudou depois de ela ser
@@ -268,6 +268,7 @@ não aferível por declaração. `movida` bloqueia a triagem até alguém reler 
 | OP-449 | `defeito` | aberta | — | T-113 | 2026-08-26 | [[research/oportunidades/OP-449-criterio-de-morte-enunciado-sobre-objeto-invariante-por-cons]] |
 | OP-450 | `defeito` | aberta | — | T-113 | 2026-08-26 | [[research/oportunidades/OP-450-c2-da-nota-maxima-a-janela-vazia-cobertura-mediana-0-000-em-]] |
 | OP-451 | `defeito` | aberta | — | T-113 | 2026-08-26 | [[research/oportunidades/OP-451-prova-contexto-de-t-113-declara-a-cobertura-da-grade-secunda]] |
+| OP-452 | `defeito` | aberta | — | T-109 (agente-2, agente-cientifico), medido na etapa 0 ao montar o bundle | 2026-08-26 | [[research/oportunidades/OP-452-o-conserto-do-parser-de-propor-js-88c1e76-2026-08-25-18-48-n]] |
 
 ## Aceitas
 

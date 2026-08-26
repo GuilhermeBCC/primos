@@ -4,13 +4,13 @@ tipo_documento: operacao.tarefa
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tarefa_id: T-109
-estado_operacional: contexto_pendente
+estado_operacional: bloqueada
 papel: agente-cientifico
 classe: pesquisa
 prioridade: 3
 criterio_de_morte: falha se **todo** mutante do catalogo que diverge do lado (A) tambem discordar do
 criado_em: 2026-08-25T03:44:38.527Z
-atualizado_em: 2026-08-25T16:34:19.845Z
+atualizado_em: 2026-08-26T12:30:03.738Z
 ---
 
 # T-109 — medir quantos mutantes do catalogo de T-083 sao invisiveis a um comparador de suporte

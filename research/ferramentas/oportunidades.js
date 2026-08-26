@@ -10,7 +10,7 @@
 const fs = require("node:fs");
 const path = require("node:path");
 const { dataLocal, listMarkdownFiles, parseMarkdownFile } = require("./metadata");
-const { createHistory } = require("./historico");
+const { appendHistory, createHistory } = require("./historico");
 const { aferir, digestDe, formatarDeclaracao, resumo } = require("./evidencia");
 const { papelAposentado, resolverPapel } = require("./papeis");
 
@@ -321,6 +321,59 @@ function parseArgs(argv) {
   return options;
 }
 
+// Z-003 (migrado de OP-100). Encerrar uma oportunidade NAO era um comando: mudava-se o campo
+// `estado` a mao. Sem ato, nao havia onde conferir nada — e o efeito medido foi um parecer
+// bloqueante que continuava aberto contra a tarefa de origem depois de a causa que ele mediu
+// ter sido consertada fora dela. Ninguem reavaliava, porque ninguem era avisado.
+//
+// O portao NAO decide: ele recusa em silencio nenhum caso. Ou o parecer e reavaliado antes, ou
+// quem encerra diz por escrito por que ele nao impede — e a frase fica no historico.
+function pareceresBloqueantesDaOrigem(record, raiz = projectRoot()) {
+  const origem = String(record.origem || "");
+  const alvo = (origem.match(/T-[0-9]{2,}/) || [])[0];
+  if (!alvo) return { alvo: null, pareceres: [] };
+  // require tardio: `revisao-critica` nao depende deste modulo, mas carregar em cima ligaria
+  // dois modulos que hoje so se encontram no consumidor.
+  const { pareceresEm } = require("./revisao-critica");
+  const raizResearch = path.join(raiz, "research");
+  const pareceres = pareceresEm(raizResearch, alvo, raiz)
+    .filter((p) => p.estado === "aberta" && p.severidade === "bloqueante");
+  return { alvo, pareceres };
+}
+
+function encerrarOportunidade(id, { motivo, papel, mesmoComParecer, raiz = projectRoot() } = {}) {
+  if (!new RegExp("^OP-\\d{3,}$").test(String(id || ""))) throw new Error("--id obrigatorio no formato OP-NNN");
+  if (!motivo || String(motivo).trim().length < 20) throw new Error("--motivo obrigatorio, minimo 20 caracteres");
+  const dir = path.join(raiz, "research", "oportunidades");
+  const nome = fs.readdirSync(dir).find((a) => a.startsWith(id + "-") && a.endsWith(".md") && !a.endsWith(".log.md"));
+  if (!nome) throw new Error("oportunidade nao encontrada: " + id);
+  const arquivo = path.join(dir, nome);
+  const record = parseMarkdownFile(arquivo).metadata || {};
+  if (record.estado === "encerrada") throw new Error(id + " ja esta encerrada");
+  const { alvo, pareceres } = pareceresBloqueantesDaOrigem(record, raiz);
+  if (pareceres.length && mesmoComParecer !== true) {
+    const lista = pareceres.map((p) => p.id).join(", ");
+    throw new Error([
+      "ha " + pareceres.length + " parecer(es) bloqueante(s) aberto(s) contra " + alvo,
+      "que esta oportunidade cita na origem: " + lista + ".",
+      "Reconfira antes de encerrar: se a causa que o parecer mediu foi consertada, o parecer",
+      "precisa ser reavaliado, e nao esquecido. Para encerrar assim mesmo, use",
+      "--mesmo-com-parecer true e diga no --motivo por que o parecer nao impede.",
+    ].join(" "));
+  }
+  let texto = fs.readFileSync(arquivo, "utf8");
+  texto = texto.replace(new RegExp("^estado:\\s*.+$", "m"), "estado: encerrada")
+    .replace(new RegExp("^atualizado_em:\\s*.+$", "m"), "atualizado_em: " + dataLocal());
+  fs.writeFileSync(arquivo, texto, "utf8");
+  const sufixo = pareceres.length ? " [encerrada com " + pareceres.length + " parecer(es) bloqueante(s) aberto(s): " + pareceres.map((p) => p.id).join(", ") + "]" : "";
+  try {
+    appendHistory(arquivo, { motivo: String(motivo).trim() + sufixo, papel: papel || "sistema", origem: "oportunidades.js encerrar", tipo: "reclassificacao" });
+  } catch (error) {
+    console.error("[OPORTUNIDADES] historico nao registrado para " + id + ": " + error.message);
+  }
+  return { id, arquivo: path.relative(raiz, arquivo).split(path.sep).join("/"), alvo, pareceres: pareceres.map((p) => p.id) };
+}
+
 function main(argv) {
   const [command, ...rest] = argv;
   const options = parseArgs(rest);
@@ -373,6 +426,11 @@ function main(argv) {
     return 0;
   }
 
+  if (command === "encerrar") {
+    const r = encerrarOportunidade(options.id, { motivo: options.motivo, papel: options.papel !== "true" ? options.papel : null, mesmoComParecer: options["mesmo-com-parecer"] === "true" || options["mesmo-com-parecer"] === true });
+    console.log(r.id + " -> encerrada" + (r.pareceres.length ? " (por cima de " + r.pareceres.join(", ") + ")" : ""));
+    return 0;
+  }
   if (command === "listar") {
     // Os dois filtros existem porque a ordem do despertar passou a citar este comando: ela
     // cabe 12 oportunidades e diz quantas ficaram de fora, e "veja o resto" so vale se o
@@ -391,7 +449,7 @@ function main(argv) {
     return 0;
   }
 
-  console.log("uso: oportunidades.js <criar|fila|listar|aferir|gravar-medicao> [--titulo T] [--tipo pesquisa|defeito|registro] [--origem O] [--destino tarefa|lab] [--papel-alvo P] [--estado aberta|em_tarefa|encerrada]");
+  console.log("uso: oportunidades.js <criar|fila|listar|encerrar|aferir|gravar-medicao> [--titulo T] [--tipo pesquisa|defeito|registro] [--origem O] [--destino tarefa|lab] [--papel-alvo P] [--estado aberta|em_tarefa|encerrada] [--id OP-NNN] [--motivo M] [--mesmo-com-parecer true]");
   return 1;
 }
 
@@ -404,4 +462,4 @@ if (require.main === module) {
   }
 }
 
-module.exports = { CLASSES_DEFEITO, STATES, TYPES, aferirFila, createOpportunity, gravarMedicao, listOpportunities, main, renderQueue, reserveId, writeQueue };
+module.exports = { encerrarOportunidade, pareceresBloqueantesDaOrigem, CLASSES_DEFEITO, STATES, TYPES, aferirFila, createOpportunity, gravarMedicao, listOpportunities, main, renderQueue, reserveId, writeQueue };

@@ -263,6 +263,43 @@ function planejar(options = {}) {
   return { vagas, teto, vivas: vivas.length, cota_migracao: cota, migracao_viva: migracaoViva.length, excedente_migracao: excedenteMigracao, regra_do_vazio: vazio, candidatas, recusadas };
 }
 
+// Z-004 (migrado de OP-184). O braco 2 do criterio de morte de `T-067` — "falha se a faixa
+// aritmetica alcancada nao superar m=4 em nenhum primo novo" — era decidivel por aritmetica
+// sobre numeros ja publicados, ANTES de a tarefa rodar: a taxa medida do ponto mais caro ja
+// executado dava o piso, e o ponto pedido custava ordens de grandeza a mais. A tarefa rodou
+// para confirmar o que a conta ja dizia.
+//
+// O gatilho e a palavra que a propria norma usa — `faixa` — e nao uma heuristica sobre o
+// formato do enunciado. Literal, entao o falso positivo e raro e o falso negativo e honesto:
+// quem escreve faixa sem dizer a palavra escapa, e isso e melhor que um portao que recusa
+// criterio legitimo no caminho critico do planejador.
+//
+// O orcamento nao precisa provar que cabe. Precisa EXISTIR e trazer numero: uma conta
+// declarada pode ser conferida e refutada; uma faixa sem conta nao pode nem ser discutida.
+function exigeOrcamento(morte) {
+  return /faixa/i.test(String(morte || ""));
+}
+
+function conferirOrcamento(op, options = {}) {
+  const morte = op.morte || options.morte;
+  if (!exigeOrcamento(morte)) return null;
+  const declarado = String(options.orcamento || op.orcamento || "").trim();
+  if (!declarado || declarado === "true") {
+    throw new Error([
+      op.id + ": o criterio de morte nomeia FAIXA e nenhum orcamento foi declarado.",
+      "Faixa sem orcamento e decidivel pela aritmetica antes de a tarefa rodar — foi o que",
+      "aconteceu em T-067, e a tarefa queimou uma rodada confirmando a conta.",
+      "Multiplique a contagem do ponto pela taxa ja publicada e declare o resultado em",
+      "--orcamento, ou numa secao '## Orcamento' da oportunidade. Nao precisa provar que",
+      "cabe: precisa poder ser conferido.",
+    ].join(" "));
+  }
+  if (!/[0-9]/.test(declarado)) {
+    throw new Error(op.id + ": o orcamento declarado nao tem numero nenhum. Um orcamento sem conta nao pode ser conferido nem refutado — diga a contagem do ponto, a taxa usada e o produto.");
+  }
+  return declarado;
+}
+
 // A criacao e um ato separado da triagem, e de proposito: `planejar` inspeciona sem mexer,
 // `criar` mexe. Selecionar e agir sao coisas diferentes em todo este fluxo.
 async function criar(op, options) {
@@ -271,12 +308,14 @@ async function criar(op, options) {
   if (!String(morte || "").trim()) {
     throw new Error(`${op.id}: criterio de morte obrigatorio. Sem a medicao que faz a tarefa falhar, ela nunca termina.`);
   }
+  const orcamento = conferirOrcamento(op, options);
   const instrucoes = [
     `Oportunidade de origem: ${op.caminho} (${op.id}).`,
     op.porque ? `Por que vale: ${op.porque.split(/\r?\n/)[0]}` : null,
     op.custo ? `Custo estimado pela oportunidade: ${op.custo.split(/\r?\n/)[0]}` : null,
     "NAO promover claim, nao classificar e nao escrever em legacy/ (a raiz legada, chamada obsidian/ ate 2026-08-18): a barra de promocao e AGENTS.md secao 2.5 e quem a atravessa e o revisor-integrador.",
     `CRITERIO DE MORTE: ${String(morte).split(/\r?\n/).join(" ")}`,
+    orcamento ? "ORCAMENTO DECLARADO (o criterio nomeia faixa): " + orcamento.split(/[\r\n]+/).join(" ") : null,
     "Criterio de aceitacao: a entrega declara o que mediu, o que nao mediu, e o limite do que afirma.",
   ].filter(Boolean).join(" ");
 
@@ -355,4 +394,4 @@ if (require.main === module) {
     .catch((e) => { console.error(`[PLANEJAR] ${e.message}`); process.exitCode = 1; });
 }
 
-module.exports = { CLASSE, PRIORIDADE_TAREFA, PRIORIDADE_TIPO, TETO_PADRAO, classeDaOportunidade, classeDeTriagem, criar, lerOportunidades, ordemEfetiva, planejar, triar };
+module.exports = { conferirOrcamento, exigeOrcamento, CLASSE, PRIORIDADE_TAREFA, PRIORIDADE_TIPO, TETO_PADRAO, classeDaOportunidade, classeDeTriagem, criar, lerOportunidades, ordemEfetiva, planejar, triar };

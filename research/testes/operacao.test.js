@@ -3499,3 +3499,52 @@ test("Z-005: a projecao declara qual item do gatilho a produziu", () => {
   // sem `g`, a secao nao aparece: projecao antiga continua renderizavel
   assert.equal(renderizar(m, []).includes("## Gatilho"), false);
 });
+
+// Z-003 (migrado de OP-100). Encerrar uma oportunidade nao era um comando: mudava-se o campo
+// `estado` a mao, e sem ato nao havia onde conferir nada. O efeito medido foi parecer bloqueante
+// que continuava aberto contra a tarefa de origem depois de a causa ter sido consertada fora
+// dela — ninguem reavaliava porque ninguem era avisado.
+test("Z-003: encerrar oportunidade nomeia os pareceres bloqueantes abertos da origem", (t) => {
+  const { encerrarOportunidade } = require("../ferramentas/oportunidades.js");
+  const raiz = temporaryRoot(t);
+  const ops = path.join(raiz, "research", "oportunidades");
+  const revisoes = path.join(raiz, "research", "revisoes");
+  fs.mkdirSync(ops, { recursive: true });
+  fs.mkdirSync(revisoes, { recursive: true });
+
+  const escreverOp = (id, origem) => {
+    const arquivo = path.join(ops, `${id}-causa.md`);
+    fs.writeFileSync(arquivo, `---\nid: ${id}\ntipo_documento: investigacao.oportunidade\nestado_documental: ativo\nestado: aberta\norigem: ${origem}\ncriado_em: 2026-08-26\natualizado_em: 2026-08-26\n---\n\n# ${id} — causa\n`);
+    fs.writeFileSync(arquivo.replace(/\.md$/, ".log.md"), "# Histórico\n\n## Entradas\n\n| # | data | papel | origem | tipo_mudanca | motivo | digest_depois |\n|--:|------|-------|--------|--------------|--------|---------------|\n");
+    return arquivo;
+  };
+  escreverOp("OP-910", "T-910 (diretor)");
+  escreverOp("OP-911", "T-911 (diretor)");
+  fs.writeFileSync(path.join(revisoes, "RC-T-910.md"), "---\nid: RC-T-910\ntipo_documento: avaliacao.revisao_critica\nestado_documental: ativo\nalvo_entidade: T-910\nseveridade: bloqueante\nestado: aberta\n---\n\n# RC-T-910\n");
+  // parecer resolvido nao prende, e parecer `maior` tambem nao: so bloqueante aberto e porta
+  fs.writeFileSync(path.join(revisoes, "RC-T-911.md"), "---\nid: RC-T-911\ntipo_documento: avaliacao.revisao_critica\nestado_documental: ativo\nalvo_entidade: T-911\nseveridade: bloqueante\nestado: resolvida\n---\n\n# RC-T-911\n");
+
+  const motivo = "a causa medida foi consertada fora da tarefa de origem";
+  assert.throws(
+    () => encerrarOportunidade("OP-910", { motivo, raiz }),
+    (e) => /RC-T-910/.test(e.message) && /reavaliado/.test(e.message),
+  );
+  // parecer resolvido: encerra sem atrito
+  const limpa = encerrarOportunidade("OP-911", { motivo, raiz });
+  assert.equal(limpa.pareceres.length, 0);
+  assert.match(fs.readFileSync(path.join(ops, "OP-911-causa.md"), "utf8"), /^estado: encerrada$/m);
+
+  // a saida por cima existe, mas fica escrita no historico com o id do parecer
+  const porCima = encerrarOportunidade("OP-910", { motivo, raiz, mesmoComParecer: true });
+  assert.deepEqual(porCima.pareceres, ["RC-T-910"]);
+  const log = fs.readFileSync(path.join(ops, "OP-910-causa.log.md"), "utf8");
+  assert.ok(log.includes("RC-T-910"), "o parecer superado tem de ficar no historico");
+  assert.throws(() => encerrarOportunidade("OP-910", { motivo, raiz }), /ja esta encerrada/);
+});
+
+test("Z-003: encerrar exige id valido e motivo com substancia", (t) => {
+  const { encerrarOportunidade } = require("../ferramentas/oportunidades.js");
+  const raiz = temporaryRoot(t);
+  assert.throws(() => encerrarOportunidade("nada", { motivo: "x".repeat(30), raiz }), /--id obrigatorio/);
+  assert.throws(() => encerrarOportunidade("OP-912", { motivo: "curto", raiz }), /--motivo obrigatorio/);
+});

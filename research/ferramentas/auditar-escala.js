@@ -43,6 +43,51 @@ const PROJECT_ROOT = path.resolve(__dirname, "..", "..");
 // nenhum. Foi o que aconteceu entre 18 e 21/ago, quando `obsidian/` deixou de existir.
 const BUSCA = [raizLegada(PROJECT_ROOT)];
 
+// E uma raiz AUSENTE produz a mesma negativa, so que sem nenhum sinal. Medido em 2026-08-26
+// numa revisao adversarial da liberacao de `OP-414`: com `legacy/` presente, os 80 claims saem
+// como `{nao_verificavel:78, nao_alcanca:1, alcanca:1}`; com a pasta removida, saem como
+// `{nao_verificavel:80}` — o unico `alcanca` e o unico `nao_alcanca` somem — e o processo
+// termina com codigo 0 nos dois casos. Veredito trocado em silencio e pior que veredito
+// ausente: quem le a saida nao tem como distinguir "auditei e nao alcanca" de "nao tinha o
+// que auditar".
+//
+// `fontes-legadas/` nao resolve isto e nao foi feita para resolver: ela guarda as 547 origens
+// DECLARADAS no manifesto, e esta varredura precisa da arvore inteira. Entao a checagem e
+// explicita e barulhenta, e a decisao de seguir mesmo assim tem de ser escrita na linha de
+// comando.
+// A checagem NAO e `existsSync(BUSCA[0])`. Sem `legacy/`, `raizLegada` cai para
+// `fontes-legadas/`, que existe — e uma guarda por existencia passaria batido enquanto varria
+// 548 arquivos no lugar de 4.043. O que decide e se a raiz resolvida e a arvore COMPLETA.
+const raizResolvida = BUSCA[0];
+const raizParcial = raizResolvida === "fontes-legadas";
+const raizSumida = !fs.existsSync(path.join(PROJECT_ROOT, raizResolvida));
+const varreduraIncompleta = raizParcial || raizSumida;
+
+if (varreduraIncompleta && !process.argv.includes("--sem-legado")) {
+  console.error(`[auditar-escala] varredura incompleta: raiz resolvida = ${raizResolvida}`);
+  console.error("");
+  if (raizParcial) {
+    console.error("`fontes-legadas/` guarda apenas as 547 origens DECLARADAS no manifesto, nao a");
+    console.error("arvore legada inteira. Esta ferramenta procura o artefato citado por cada claim,");
+    console.error("e a maioria deles nao e origem declarada de entidade nenhuma.");
+  } else {
+    console.error("Nenhuma raiz legada existe em disco.");
+  }
+  console.error("");
+  console.error("Rodar assim faz TODO claim sair como `nao_verificavel` — o que nao e um");
+  console.error("resultado, e a ausencia de um. Medido em 2026-08-26: com a arvore completa os");
+  console.error("80 claims saem `{nao_verificavel:78, nao_alcanca:1, alcanca:1}`; sem ela, saem");
+  console.error("`{nao_verificavel:80}`. Dois vereditos trocados, e antes desta guarda o processo");
+  console.error("terminava com codigo 0 nos dois casos.");
+  console.error("");
+  console.error("Se a intencao e mesmo auditar sem a arvore legada, declare: --sem-legado");
+  process.exit(2);
+}
+if (varreduraIncompleta) {
+  console.error(`[auditar-escala] AVISO: --sem-legado ativo; raiz resolvida = ${raizResolvida}.`);
+  console.error("[auditar-escala] Todo `nao_verificavel` abaixo significa `nao procurado`, nao `procurado e nao achado`.");
+}
+
 // --- grandezas afirmadas no enunciado -------------------------------------------------
 // Ordem importa: 10^12 casa antes de 12 solto.
 const PADROES = [

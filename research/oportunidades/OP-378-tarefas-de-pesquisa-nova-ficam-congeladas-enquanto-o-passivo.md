@@ -4,11 +4,11 @@ tipo_documento: investigacao.oportunidade
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: registro
-estado: aberta
+estado: encerrada
 origem: diretriz do dono em 2026-08-24 e 2026-08-25; primeira aplicacao T-078
 papel_alvo: diretor
 criado_em: 2026-08-25
-atualizado_em: 2026-08-25
+atualizado_em: 2026-08-26
 ---
 
 # OP-378 — tarefas de pesquisa nova ficam congeladas enquanto o passivo operacional e as OPs nao relacionadas a novidade permanecem abertos
@@ -63,3 +63,24 @@ proprios.
 
 **Mantida aberta em 2026-08-25.** Somente uma ordem explicita do dono ou o esgotamento medido
 do passivo operacional satisfaz o criterio de morte; nenhum dos dois ocorreu.
+
+## Decisão — 2026-08-26: encerrada pelo próprio critério de morte, com ordem do dono
+
+O critério de morte escrito acima nomeia a saída: *"a restricao deixa de se aplicar quando o
+Guilherme retirar o congelamento"*. Guilherme deu a ordem em 2026-08-26, na sessão em que a
+aposentadoria do papel `montador-contexto` foi revisada: **"fecha a OP-378"**. Esta é a
+autoridade que faltava em 25/ago, e é por faltar que a revogação daquele dia foi retratada.
+
+O que muda na hora: `congelamentoPesquisaAtivo()` (`despertar.js`) passa a devolver `false`,
+e voltam a ser despachadas as ordens de pesquisa nova, de lab órfão e de curadoria — as três
+últimas faixas de `PRIORIDADE`, suprimidas desde 24/ago.
+
+O que **não** muda, e não é reaberto por isto: `T-110` e `T-111` continuam canceladas por
+motivos próprios, e as 13 transições `bloqueada -> contexto_pendente` de 25/ago continuam
+sendo eventos históricos — não são reescritas nem revalidadas retroativamente. Elas
+aconteceram sem autoridade; a autoridade chegou depois e vale daqui para a frente.
+
+Achado que sai junto, para quem for medir de novo: aquele desbloqueio em bloco foi o que
+produziu as "12 tarefas paradas em `contexto_pendente`" citadas como justificativa para
+aposentar o papel `montador-contexto`. A medição mediu a idade do despejo, não o custo de um
+handoff — registrado em `research/governanca/PAPEIS.md` §8.

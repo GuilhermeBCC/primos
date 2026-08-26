@@ -17,23 +17,41 @@
 // A separacao e por ALVO DO CONSERTO, declarado por quem cria e nao inferido depois. A pergunta
 // e uma so: **qual arquivo o conserto muda?**
 //
-//   research/ferramentas/*.js, lib/*.js, brain.js, server.js, test/*  -> OP (ferramenta)
-//   research/linhagens/, research/evidencias/, REGISTRY, claim, veredito -> OP (ciencia)
-//   research/governanca/, schemas/, taxonomia/, AGENTS.md, texto de documento -> ZELADORIA
+//   research/ferramentas/*.js, lib/, bin/, test/, brain.js, server.js, package.json -> OP (ferramenta)
+//   research/linhagens/, research/evidencias/, research/entregas/, fontes-legadas/,
+//   legacy/, REGISTRY, claim, veredito                                              -> OP (ciencia)
+//   research/governanca/, schemas/, taxonomia/, AGENTS.md, texto de documento        -> ZELADORIA
 //
-// Dois alvos: vence o mais alto. Sem alvo: nao e achado, e suspeita — e suspeita nao entra em
-// fila nenhuma.
+// Dois alvos: vence o mais alto. Sem alvo: nao e achado, e suspeita.
 //
-// A REGRA QUE DEFINE ESTA FILA: ela termina toda rodada em zero. Quem a pega nao escolhe
-// quantos itens leva; leva todos. Cada item sai por uma de duas portas — `resolver`, quando o
-// conserto coube na rodada, ou `promover`, quando a leitura mostrou que precisa de julgamento
-// de outro papel e vira OP com motivo escrito. Nao ha terceira porta, e por isso a fila nao
-// acumula: ela e triagem, nao estoque.
+// A REGRA QUE DEFINE ESTA FILA: ela termina toda rodada em zero. Cada item sai por `resolver`
+// ou `promover`, e nao ha terceira porta. Por isso a fila e triagem, nao estoque.
+//
+// --- correcoes de 2026-08-26, todas de uma revisao adversarial da primeira versao ------------
+// F1: `listar` ignorava a raiz e lia sempre o diretorio real. Como `selecionar` a chama antes
+//     de tudo, UM item aberto derrubava 22 dos 107 testes de operacao, que usam `--root` para
+//     se isolar. A raiz agora e parametro.
+// F2: `criar` nao criava o `.log.md`, e o preflight ficava vermelho por construcao. O irmao
+//     `oportunidades.js:194` tem o comentario "OP-017 nasceu assim" sobre exatamente isto — a
+//     primeira versao copiou a mensagem do lembrete e descartou a chamada.
+// F4: `resolver`/`promover` nao tinham lock nem guarda de transicao: quatro `resolver`
+//     simultaneos no mesmo item davam quatro sucessos, e um item `promovida` era rebaixado a
+//     `resolvida` em silencio — o achado morria.
+// F5: `--ator` e `--motivo` eram exigidos e jogados no console. Nada ficava no disco, e a
+//     regra "o zelador responde pelos atos" nao tinha artefato.
+// F6: `promover` mudava o estado e mandava criar a OP, sem verificar que ela nasceu. Medido:
+//     `Z-001` ficou `promovida` e NENHUMA OP o cita. Agora `--op` e obrigatorio e conferido.
+// F8: `listar` comparava `estado === "aberta"` por igualdade exata, entao um comentario na
+//     linha fazia o item sumir da fila sem passar por porta nenhuma — a terceira porta.
+// F9: o roteamento nao normalizava `./`, caminho absoluto, `arquivo:linha` (que e o formato
+//     que o proprio template pede) nem diretorio, e nao conhecia `fontes-legadas/`.
+// F10: o titulo saia truncado na projecao por regex gulosa — o mesmo defeito de campo
+//     truncado que motivou a criacao desta fila.
 "use strict";
 
-const crypto = require("node:crypto");
 const fs = require("node:fs");
 const path = require("node:path");
+const { createHistory } = require("./historico");
 const { dataLocal } = require("./metadata");
 
 const LOCK_RETRIES = 50;
@@ -44,9 +62,11 @@ function projectRoot() {
   return path.resolve(__dirname, "..", "..");
 }
 
-function dirs() {
-  const raiz = path.join(projectRoot(), "research", "zeladoria");
-  return { raiz, ledger: path.join(raiz, ".ledger.jsonl"), lock: path.join(raiz, ".lock") };
+// F1: a raiz e parametro. Sem isto, todo teste que isola o despertar com `--root` continuava
+// lendo a fila viva do repositorio.
+function dirs(raiz) {
+  const base = raiz ? path.resolve(raiz) : path.join(projectRoot(), "research", "zeladoria");
+  return { raiz: base, ledger: path.join(base, ".ledger.jsonl"), lock: path.join(base, ".lock") };
 }
 
 function stripDiacritics(text) {
@@ -58,10 +78,10 @@ function slugify(text) {
     .replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 60);
 }
 
-// Mesmo idioma de `oportunidades.js`: lockfile exclusivo. Ler o maior ID e somar 1 sem lock ja
-// produziu dois `OP-046` distintos em escrita concorrente, e aqui ha tres agentes agendados.
-function withLock(action) {
-  const { lock } = dirs();
+// Mesmo idioma de `oportunidades.js`: lockfile exclusivo. Aqui ele cobre a reserva de ID **e**
+// a troca de estado — a primeira versao so cobria a reserva, e a troca ficava sem guarda.
+function withLock(action, raiz) {
+  const { lock } = dirs(raiz);
   fs.mkdirSync(path.dirname(lock), { recursive: true });
   let handle = null;
   for (let attempt = 0; attempt < LOCK_RETRIES; attempt += 1) {
@@ -75,46 +95,75 @@ function withLock(action) {
   finally { fs.closeSync(handle); fs.rmSync(lock, { force: true }); }
 }
 
-function readLedger() {
-  const { ledger } = dirs();
+function lerLedger(raiz) {
+  const { ledger } = dirs(raiz);
   if (!fs.existsSync(ledger)) return [];
-  return fs.readFileSync(ledger, "utf8").split(/\r?\n/).filter(Boolean).map((l) => JSON.parse(l));
+  return fs.readFileSync(ledger, "utf8").split(/\r?\n/).filter(Boolean)
+    .map((l) => { try { return JSON.parse(l); } catch { return null; } }).filter(Boolean);
 }
 
-function reserveId() {
-  return withLock(() => {
-    const { ledger, raiz } = dirs();
-    fs.mkdirSync(raiz, { recursive: true });
-    const numero = readLedger().reduce((max, e) => Math.max(max, e.numero), 0) + 1;
-    const record = { numero, id: `Z-${String(numero).padStart(3, "0")}`, reservado_em: new Date().toISOString() };
-    fs.appendFileSync(ledger, `${JSON.stringify(record)}\n`, "utf8");
-    return record;
-  });
+function anotarLedger(registro, raiz) {
+  const { ledger } = dirs(raiz);
+  fs.appendFileSync(ledger, `${JSON.stringify(registro)}\n`, "utf8");
 }
 
-// O roteamento. Devolve `null` quando o alvo pertence a zeladoria, ou o nome da fila que
-// deveria receber o item. Recusar aqui e mais barato que descobrir na triagem.
+// F9: normaliza antes de rotear. Um agente cita caminho como `./x`, `x:414`, absoluto, ou o
+// diretorio — e todos esses caiam na fila errada por nao casar nenhuma regex.
+function normalizarAlvo(alvo) {
+  let a = String(alvo || "").replace(/\\/g, "/").trim().replace(/^`|`$/g, "");
+  if (!a) return "";
+  const raiz = projectRoot().replace(/\\/g, "/");
+  if (a.toLowerCase().startsWith(raiz.toLowerCase())) a = a.slice(raiz.length);
+  a = a.replace(/^\/+/, "").replace(/^\.\//, "");
+  a = a.replace(/:\d+(?::\d+)?$/, "");   // `arquivo.js:414` — o formato que o template pede
+  a = a.replace(/\/+$/, "");             // diretorio com barra final
+  return a;
+}
+
+// Devolve `null` quando o alvo e da zeladoria, ou o nome da fila que deveria receber.
 function filaDoAlvo(alvo) {
-  const a = String(alvo || "").replace(/\\/g, "/").trim();
+  const a = normalizarAlvo(alvo);
   if (!a) return "SEM_ALVO";
-  if (/^research\/ferramentas\/.+\.js$|^lib\/.+\.js$|^(brain|server)\.js$|^test\//.test(a)) return "OP-ferramenta";
-  if (/^research\/(linhagens|evidencias)\/|REGISTRY|^legacy\/brain\//.test(a)) return "OP-ciencia";
+  if (/^(research\/ferramentas|lib|bin|test|scripts)(\/|$)/.test(a)) return "OP-ferramenta";
+  if (/^(brain|server|gerar-tabela)\.js$|\.(c|h|cpp|cu|py)$|^package(-lock)?\.json$|^public(\/|$)/.test(a)) return "OP-ferramenta";
+  if (/^(research\/(linhagens|evidencias|entregas|revisoes)|fontes-legadas|legacy)(\/|$)/.test(a)) return "OP-ciencia";
+  if (/^research\/tarefas(\/|$)|^research\/(oportunidades|projecoes)(\/|$)/.test(a)) return "OP-ciencia";
+  if (/^research\/migracao\/propriedade\.md$/.test(a)) return "OP-ciencia";
   return null;
 }
 
-function listar() {
-  const { raiz } = dirs();
-  if (!fs.existsSync(raiz)) return [];
-  return fs.readdirSync(raiz)
-    .filter((f) => /^Z-\d+.*\.md$/.test(f) && !f.endsWith(".log.md"))
-    .map((f) => {
-      const t = fs.readFileSync(path.join(raiz, f), "utf8");
-      const campo = (k) => (t.match(new RegExp(`^${k}:\\s*(.+)$`, "m")) || [, ""])[1].trim();
-      return { arquivo: `research/zeladoria/${f}`, id: campo("id"), estado: campo("estado"), alvo: campo("alvo"), titulo: (t.match(/^# .+ . (.+)$/m) || [, ""])[1] };
-    });
+// F8: le o estado com tolerancia — corta comentario e normaliza caixa. Igualdade exata fazia o
+// item sumir da fila sem passar por porta nenhuma.
+function lerEstado(texto) {
+  const m = texto.match(/^estado:\s*(.+)$/m);
+  if (!m) return "";
+  return m[1].split("#")[0].trim().toLowerCase();
 }
 
-function criar({ titulo, alvo, origem, data }) {
+function listar(opcoes = {}) {
+  const { raiz } = dirs(opcoes.raiz);
+  if (!fs.existsSync(raiz)) return [];
+  let nomes;
+  try { nomes = fs.readdirSync(raiz, { withFileTypes: true }); } catch { return []; }
+  const itens = [];
+  for (const e of nomes) {
+    if (!e.isFile()) continue;                       // F7: diretorio com nome de item
+    if (!/^Z-\d+.*\.md$/.test(e.name) || e.name.endsWith(".log.md")) continue;
+    let t;
+    try { t = fs.readFileSync(path.join(raiz, e.name), "utf8"); } catch { continue; }
+    const campo = (k) => (t.match(new RegExp(`^${k}:\\s*(.+)$`, "m")) || [, ""])[1].trim();
+    // F10: `\S+` no lugar de `.+` — a versao gulosa casava o ultimo travessao da linha e
+    // devolvia uma palavra por item na projecao.
+    const titulo = (t.match(/^# \S+ — (.+)$/m) || t.match(/^# \S+ - (.+)$/m) || [, ""])[1].trim();
+    itens.push({
+      arquivo: path.relative(projectRoot(), path.join(raiz, e.name)).replace(/\\/g, "/"),
+      id: campo("id"), estado: lerEstado(t), alvo: campo("alvo"), op: campo("op"), titulo,
+    });
+  }
+  return itens.sort((a, b) => a.id.localeCompare(b.id));
+}
+
+function criar({ titulo, alvo, origem, data, raiz }) {
   if (!titulo || titulo.trim().length < 15) throw new Error("--titulo obrigatorio, minimo 15 caracteres");
   const rota = filaDoAlvo(alvo);
   if (rota === "SEM_ALVO") {
@@ -122,54 +171,103 @@ function criar({ titulo, alvo, origem, data }) {
       + "Sem saber qual arquivo muda, isto nao e um achado — e uma suspeita, e suspeita nao entra em fila.");
   }
   if (rota) {
-    throw new Error(`alvo '${alvo}' pertence a fila de oportunidades (${rota}), nao a zeladoria.\n`
+    throw new Error(`alvo '${normalizarAlvo(alvo)}' pertence a fila de oportunidades (${rota}), nao a zeladoria.\n`
       + "Use: node research/ferramentas/oportunidades.js criar --tipo defeito ...");
   }
-  const { id } = reserveId();
-  const { raiz } = dirs();
-  const arquivo = path.join(raiz, `${id}-${slugify(titulo)}.md`);
   const hoje = data || dataLocal();
-  const doc = ["---", `id: ${id}`, "tipo_documento: operacao.fila", "estado_documental: ativo",
-    "autoria: Guilherme Farias Lima", "estado: aberta", `alvo: ${alvo}`,
+  const alvoNorm = normalizarAlvo(alvo);
+  const { raiz: base } = dirs(raiz);
+  const registro = withLock(() => {
+    fs.mkdirSync(base, { recursive: true });
+    const numero = lerLedger(raiz).reduce((max, e) => Math.max(max, e.numero || 0), 0) + 1;
+    const r = { numero, id: `Z-${String(numero).padStart(3, "0")}`, evento: "reserva", em: new Date().toISOString() };
+    anotarLedger(r, raiz);
+    return r;
+  }, raiz);
+
+  const arquivo = path.join(base, `${registro.id}-${slugify(titulo)}.md`);
+  const doc = ["---", `id: ${registro.id}`, "tipo_documento: operacao.fila", "estado_documental: ativo",
+    "autoria: Guilherme Farias Lima", "estado: aberta", `alvo: ${alvoNorm}`,
     `origem: ${origem || "manual"}`, `criado_em: ${hoje}`, `atualizado_em: ${hoje}`, "---", "",
-    `# ${id} — ${titulo}`, "",
-    "## O que esta errado", "", "<!-- uma frase, com arquivo:linha -->", "",
+    `# ${registro.id} — ${titulo}`, "",
+    "## O que esta errado", "", "<!-- uma frase, com arquivo e linha -->", "",
     "## O menor conserto", "", "<!-- o ato exato que resolve; se nao couber num ato, promova -->", ""].join("\n");
   fs.writeFileSync(arquivo, doc, "utf8");
-  return { id, arquivo: path.relative(projectRoot(), arquivo).replace(/\\/g, "/") };
+
+  // F2: historico no MESMO ato. A primeira versao imprimia o lembrete e nao criava o log, que
+  // e literalmente o defeito que `oportunidades.js:194` documenta como origem de `OP-017`.
+  try {
+    createHistory(arquivo, {
+      motivo: `achado em ${origem || "manual"}: ${titulo}`,
+      papel: "sistema", origem: origem || "manual", data: hoje, root: base === path.join(projectRoot(), "research", "zeladoria") ? undefined : path.resolve(base, "..", ".."),
+    });
+  } catch (error) {
+    console.error(`[ZELADORIA] historico nao criado para ${registro.id}: ${error.message}`);
+  }
+  try { projetar({ raiz }); } catch (error) {
+    console.error(`[ZELADORIA] projecao nao regenerada: ${error.message}`);
+  }
+  return { id: registro.id, arquivo: path.relative(projectRoot(), arquivo).replace(/\\/g, "/") };
 }
 
-function trocarEstado(id, novo, { ator, motivo }) {
-  if (!ESTADOS.has(novo)) throw new Error(`estado invalido '${novo}'`);
+// F4 + F5 + F6. Sob lock, com guarda de transicao, gravando ator e motivo no documento E no
+// ledger — sem isso as regras 3 e 4 do papel eram declaracao sem lastro.
+function trocarEstado(id, novo, { ator, motivo, op, raiz } = {}) {
+  if (!ESTADOS.has(novo) || novo === "aberta") throw new Error(`estado de destino invalido '${novo}'`);
   if (!ator || ator === "true") throw new Error("--ator obrigatorio: quem responde pelo ato");
   if (!motivo || String(motivo).trim().length < 20) throw new Error("--motivo obrigatorio, minimo 20 caracteres");
-  const alvo = listar().find((z) => z.id === id);
-  if (!alvo) throw new Error(`item nao encontrado: ${id}`);
-  const abs = path.join(projectRoot(), alvo.arquivo);
-  let t = fs.readFileSync(abs, "utf8");
-  t = t.replace(/^estado:\s*.+$/m, `estado: ${novo}`)
-       .replace(/^atualizado_em:\s*.+$/m, `atualizado_em: ${dataLocal()}`);
-  fs.writeFileSync(abs, t, "utf8");
-  return { id, estado: novo, arquivo: alvo.arquivo, ator, motivo };
+
+  if (novo === "promovida") {
+    if (!op || op === "true") {
+      throw new Error("--op obrigatorio ao promover: o id da oportunidade que recebeu o achado.\n"
+        + "Promover sem OP tira o item da fila e perde o achado — a segunda porta viraria um ralo.");
+    }
+    const dirOp = path.join(projectRoot(), "research", "oportunidades");
+    const existe = fs.existsSync(dirOp) && fs.readdirSync(dirOp).some((f) => f.startsWith(`${op}-`) && f.endsWith(".md") && !f.endsWith(".log.md"));
+    if (!existe) throw new Error(`oportunidade '${op}' nao encontrada em research/oportunidades/. Crie-a antes de promover.`);
+  }
+
+  return withLock(() => {
+    const alvo = listar({ raiz }).find((z) => z.id === id);
+    if (!alvo) throw new Error(`item nao encontrado: ${id}`);
+    if (alvo.estado !== "aberta") {
+      throw new Error(`${id} ja esta '${alvo.estado}'; so item 'aberta' pode ser fechado. `
+        + "Reabrir e ato deliberado, nao efeito colateral de um segundo agente.");
+    }
+    const abs = path.join(projectRoot(), alvo.arquivo);
+    let t = fs.readFileSync(abs, "utf8");
+    t = t.replace(/^estado:\s*.+$/m, `estado: ${novo}`)
+         .replace(/^atualizado_em:\s*.+$/m, `atualizado_em: ${dataLocal()}`)
+         .replace(/^origem:\s*(.+)$/m, (linha, valor) => `origem: ${valor}\nator_fechamento: ${ator}${op ? `\nop: ${op}` : ""}`);
+    fs.writeFileSync(abs, t, "utf8");
+    anotarLedger({ numero: null, id, evento: novo, de: "aberta", ator, motivo: String(motivo).trim(), op: op || null, em: new Date().toISOString() }, raiz);
+    return { id, estado: novo, arquivo: alvo.arquivo, ator, op: op || null };
+  }, raiz);
 }
 
-function projetar() {
-  const itens = listar();
+function projetar(opcoes = {}) {
+  const itens = listar(opcoes);
   const abertas = itens.filter((z) => z.estado === "aberta");
   const saida = path.join(projectRoot(), "research", "projecoes", "fila-zeladoria.md");
   fs.mkdirSync(path.dirname(saida), { recursive: true });
+  const fechadas = itens.filter((z) => z.estado !== "aberta");
   const linhas = ["---", "id: research.projecao.fila-zeladoria", "tipo_documento: operacao.fila",
     "estado_documental: ativo", "autoria: Guilherme Farias Lima",
     `criado_em: ${dataLocal()}`, `atualizado_em: ${dataLocal()}`, "---", "",
     "# Fila de zeladoria", "",
     "> Projecao regeneravel por `node research/ferramentas/zeladoria.js fila`. Nao edite.", "",
     `**Abertas: ${abertas.length}.** Esta fila termina toda rodada em zero — ver`,
-    "`research/governanca/papeis/zelador.md`.", "",
+    "[[research/governanca/papeis/zelador.md]].", "",
     "| item | alvo do conserto | titulo |", "|---|---|---|"];
   for (const z of abertas) linhas.push(`| ${z.id} | \`${z.alvo}\` | ${z.titulo} |`);
   if (!abertas.length) linhas.push("| — | — | *fila zerada* |");
+  linhas.push("", `## Fechadas: ${fechadas.length}`, "",
+    "Ficam listadas para que `promovida` sem oportunidade seja visivel — ver `F6`.", "",
+    "| item | estado | oportunidade |", "|---|---|---|");
+  for (const z of fechadas) linhas.push(`| ${z.id} | ${z.estado} | ${z.op ? `\`${z.op}\`` : (z.estado === "promovida" ? "**AUSENTE**" : "—")} |`);
+  if (!fechadas.length) linhas.push("| — | — | — |");
   fs.writeFileSync(saida, `${linhas.join("\n")}\n`, "utf8");
-  return { abertas: abertas.length, saida: "research/projecoes/fila-zeladoria.md" };
+  return { abertas: abertas.length, fechadas: fechadas.length, saida: "research/projecoes/fila-zeladoria.md" };
 }
 
 function parseArgs(argv) {
@@ -185,21 +283,23 @@ function parseArgs(argv) {
 function main(argv) {
   const [cmd, ...rest] = argv;
   const o = parseArgs(rest);
+  const val = (k) => (o[k] !== "true" ? o[k] : null);
   if (cmd === "criar") {
-    const r = criar({ titulo: o.titulo !== "true" ? o.titulo : null, alvo: o.alvo !== "true" ? o.alvo : null, origem: o.origem !== "true" ? o.origem : null });
+    const r = criar({ titulo: val("titulo"), alvo: val("alvo"), origem: val("origem") });
     console.log(`${r.id} -> ${r.arquivo}`);
-    console.log("preencha o corpo antes de a fila ser triada; o historico companheiro e ato seguinte");
+    console.log("historico e projecao criados no mesmo ato; preencha o corpo antes da triagem");
     return 0;
   }
-  if (cmd === "fila") { const r = projetar(); console.log(`${r.abertas} aberta(s) | projecao: ${r.saida}`); return 0; }
+  if (cmd === "fila") { const r = projetar(); console.log(`${r.abertas} aberta(s), ${r.fechadas} fechada(s) | ${r.saida}`); return 0; }
   if (cmd === "listar") { for (const z of listar()) console.log(`${z.id} [${z.estado}] ${z.alvo} — ${z.titulo}`); return 0; }
   if (cmd === "resolver" || cmd === "promover") {
-    const r = trocarEstado(o.id, cmd === "resolver" ? "resolvida" : "promovida", { ator: o.ator, motivo: o.motivo });
-    console.log(`${r.id} -> ${r.estado} (${r.ator})`);
-    if (cmd === "promover") console.log("agora crie a OP correspondente e cite este item na origem dela");
+    const r = trocarEstado(val("id"), cmd === "resolver" ? "resolvida" : "promovida",
+      { ator: val("ator"), motivo: val("motivo"), op: val("op") });
+    console.log(`${r.id} -> ${r.estado} (${r.ator})${r.op ? ` [${r.op}]` : ""}`);
+    projetar();
     return 0;
   }
-  console.log("uso: zeladoria.js <criar|fila|listar|resolver|promover> [--titulo T] [--alvo caminho] [--id Z-NNN] [--ator A] [--motivo M]");
+  console.log("uso: zeladoria.js <criar|fila|listar|resolver|promover> [--titulo T] [--alvo caminho] [--id Z-NNN] [--ator A] [--motivo M] [--op OP-NNN]");
   return 1;
 }
 
@@ -208,4 +308,4 @@ if (require.main === module) {
   catch (error) { console.error(String(error.message)); process.exit(1); }
 }
 
-module.exports = { criar, filaDoAlvo, listar, projetar, trocarEstado };
+module.exports = { criar, filaDoAlvo, listar, normalizarAlvo, projetar, trocarEstado };

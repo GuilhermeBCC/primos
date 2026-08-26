@@ -428,7 +428,20 @@ function selecionar(root, ator, options = {}) {
   // O custo e limitado e pago uma vez: UMA rodada por lote de chegada, nao uma por item. O
   // custo de nao fazer e ilimitado — foi assim que a fila de oportunidades chegou a 240
   // abertas com 238 sem decisao, que e o defeito que criou este papel.
-  const zeladoriaAbertas = listarZeladoria().filter((z) => z.estado === "aberta");
+  // A raiz da fila vem de `root`, nao do diretorio real. Sem isto todo teste que se isola com
+  // `--root` continuava lendo a fila viva do repositorio, e UM item aberto derrubava 22 dos 107
+  // testes de operacao — o instrumento com que se mede qualquer outra regressao.
+  //
+  // O `try/catch` segue `registrarTentativa`: telemetria e fila nunca devem impedir a ordem de
+  // sair. Medido antes da guarda: um diretorio chamado `Z-999-....md` dentro da pasta fazia
+  // `[DESPERTAR] EISDIR` e nenhum ator recebia ordem nenhuma.
+  let zeladoriaAbertas = [];
+  try {
+    const raizZeladoria = path.resolve(PROJECT_ROOT, root, "..", "zeladoria");
+    zeladoriaAbertas = listarZeladoria({ raiz: raizZeladoria }).filter((z) => z.estado === "aberta");
+  } catch (error) {
+    console.error(`[DESPERTAR] fila de zeladoria ilegivel, seguindo sem ela: ${error.message}`);
+  }
   if (zeladoriaAbertas.length) {
     return {
       ordem: {

@@ -1,0 +1,69 @@
+
+==============================================================================
+ALVO p=11 m=4 (N=14641, 107 186 761 coeficientes) -- 12 PROCESSOS
+==============================================================================
+  serial nesta sessao (paralelo.py)   : [1730.727]  n=1
+  redundante W=12 nesta sessao        : [1089.087, 1059.463]  n=2
+  T-068 congelado, rodado hoje        : 1626.203 s
+  T-068 pre-registrado (2026-08-21)   : 362.057 s
+
+  mediana da parede paralela          : 1074.275 s
+
+  SPEEDUP (parede serial / parede paralela), 12 processos:
+    (a) mesma implementacao, mesma sessao : 1730.727 / 1074.275 = 1.6111x
+    (b) codigo de T-068 rodado hoje       : 1626.203 / 1074.275 = 1.5138x
+    (c) denominador PRE-REGISTRADO        : 362.057 / 1074.275 = 0.3370x
+    limiar do criterio de morte           : 2.0000x
+    dispara o criterio em (a),(b),(c)     : True, True, True
+
+  PARA ALCANCAR 2x, a parede paralela teria de cair a:
+    (a) <= 865.364 s   (medido 1074.275 s, excesso de 24.1%)
+    (b) <= 813.101 s   (medido 1074.275 s, excesso de 32.1%)
+    (c) <= 181.029 s   (medido 1074.275 s, excesso de 493.4%)
+
+  REPRODUTIBILIDADE do denominador pre-registrado:
+    mesmo arquivo, mesmo ponto, mesma maquina, 5 dias depois
+    1626.203 / 362.057 = 4.4916x mais lento (parede)
+    cpu: 1363.438 / 357.078 = 3.8183x
+
+  A minha implementacao contra a de T-068, AMBAS HOJE:
+    parede 1730.727 / 1626.203 = 1.0643x
+    cpu    1416.000 / 1363.438 = 1.0386x
+
+  CUSTO EM CPU (leitura (b) de OP-337) contra parede (leitura (a)):
+    cpu somada serial   : 1416.000 s
+    cpu somada W=12     : 2267.297 s
+    CPU multiplicada por 1.6012x enquanto a parede foi dividida por 1.6111x
+
+==============================================================================
+ESCALA -- speedup contra o proprio serial, por ponto e por W
+==============================================================================
+
+  p=13 m=3  N=2197  coeficientes=2414503   denominador=redundante W=1 mediana 1.458 s (n=3)
+    modo         W    min(s)     mediana(s) max(s)     speedup(mediana)
+    redundante   1    1.424      1.458      1.482      1.0000x
+    redundante   2    0.890      0.938      1.148      1.5544x
+    redundante   3    0.656      0.672      0.676      2.1696x
+    redundante   4    0.580      0.594      0.653      2.4545x
+    redundante   6    0.579      0.624      0.688      2.3365x
+    redundante   8    0.626      0.631      0.638      2.3106x
+    redundante   12   0.736      0.747      0.810      1.9518x
+    ipc          2    2.581      2.581      2.581      0.5649x
+    ipc          4    2.316      2.316      2.316      0.6295x
+    ipc          8    2.179      2.179      2.179      0.6691x
+    ipc          12   2.134      2.134      2.134      0.6832x
+
+  p=17 m=3  N=4913  coeficientes=12071241   denominador=serial W=1 mediana 59.603 s (n=2)
+    modo         W    min(s)     mediana(s) max(s)     speedup(mediana)
+    redundante   12   20.659     20.901     21.144     2.8516x
+
+==============================================================================
+SPEEDUP EM 12 PROCESSOS CONTRA O TAMANHO DA LINHA
+==============================================================================
+  p,m        N        coeficientes   serial(s)      W=12(s)        speedup
+  13,3       2197     2414503        1.458          0.747          1.9518x
+  17,3       4913     12071241       59.603         20.901         2.8516x
+  11,4       14641    107186761      1730.727       1074.275       1.6111x
+
+  linha n de Pascal em p=11 m=4: a maior entrada C(14640,7320) tem ~14 640 bits (~1 830 B);
+  o conjunto de trabalho de UM processo e ~2 linhas; com 12 processos isso e multiplicado por 12.

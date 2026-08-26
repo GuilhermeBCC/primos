@@ -98,9 +98,27 @@ dos proprios programas, nao em teste separado.
 | celulas das 3 tabelas de estratos congeladas (61/73/89/97), 57 linhas | 228 | **0** | `gate_orbitas_s1_311.js` |
 | linhas do gate congelado `mapa_estratos_nao_globais_s1_309.csv` reproduzidas | 29 | **0** | idem |
 | `91` pares → 7 classes `Q1..Q7` nos tamanhos que o modulo congelado declara | 7 | **0** | idem |
-| `|D4| = (p-2)(p-3)(p-4)(p-5)` nos 20 primos | 20 | **0** | idem |
+| `|D4| = (p-2)(p-3)(p-4)(p-5)` nos 20 primos (`d4_count` = `expected_d4`, `d4_ok`) | 20 | **0** | enumerador |
 | `chi` de Legendre: `Σ chi = 0`, imagem em `{-1,0,1}`, `chi(-1) = +1` | 20 primos | **0** | enumerador |
 | mascaras reconferidas pela rota verbatim (`factor_value` + `chi`) contra a rota rapida | 193/primo | **0** | enumerador |
+
+**Correcao de fonte, exigida pela devolucao formal do evento `000016` e medida por mim antes
+de escrever.** A linha do `|D4|` atribuia a conferencia dos 20 primos a
+`gate_orbitas_s1_311.js`, pela cadeia de `idem` que comeca na linha das tabelas de estratos.
+A atribuicao estava **errada**: aquele script imprime `|D4|=` em **7** primos
+(`TODOS = GATE_PRIMES + FORA_DO_GATE = 61, 73, 89, 97, 101, 109, 113`, linhas 21-23 e 152-160),
+e `tabelas/saida_gate_orbitas_s1_311.txt` tem exatamente **7** linhas `|D4|=`. A fonte certa e
+o **enumerador**, que imprime `d4_count`, `expected_d4` e `d4_ok` para cada `p` que recebe
+(`enumera_padroes_sinais.cpp` linhas 171 e 179) e que rodou nos 20 primos de `p=13` a `p=197`
+(§2). Reconferi regenerando `p=13` com o `.exe` congelado da outbox: `d4_count=7920`,
+`expected_d4=7920`, `d4_ok=True`, `status_ground_truth: PASSOU`, e
+`tabelas/hist_sinais_p13.csv` saiu com o mesmo `sha256`
+(`d55c354c968f1f5c60f82bf6b95f1e05101ac34c58180bb8e7ca4051795e2643`). **O denominador 20 esta
+certo e o preambulo desta secao continua valendo**: a conferencia sai no output do programa.
+A mesma conferencia existe ainda como `throw` silencioso em `modelo_p_u_blind.js` linhas
+110-111 (`AJUSTE` de 16 + `CEGOS` de 4 = 20) e em `polinomialidade_anti_r13.js` linhas
+104-105 (16 primos), mas essas sao redundantes e **fora** do output, e por isso nao sao a
+fonte que a tabela cita.
 
 `grupo_ordem = 48`, `orbita_respeita_classe = true`: a acao `transform_factor(f, perm,
 swap_anchor)` que reconstrui em JS reproduz a particao congelada dos 91 pares em
@@ -447,10 +465,14 @@ escolheria uma sem saber que escolheu. `OP-236` fica **aberta** por isso.
 
 **O limite do que afirmo:** afirmo que, **na familia pre-registrada nesta montagem e nos 20
 primos que enumerei**, 256 de 571 orbitas fecham o gate completo; que 220 delas sao identidade
-formal no sentido exato de `R-13`, confirmado onde a aritmetica nao existe; que fechar o gate
-e equivalente, com concordancia 100 % nas 439 orbitas com forma fechada, a `(p-5)` dividir a
-forma identicamente; e que 36 fechamentos nao sao polinomio em `p`, dos quais 29 tem forma
-fechada em `(p, u²)` que prediz 4 primos cegos exatamente. **Nao afirmo que os 36 tenham
+formal no sentido exato de `R-13`, confirmado onde a aritmetica nao existe; que, nas 439
+orbitas com forma fechada exata, fechar o gate acompanha `(p-5)` dividir a forma
+identicamente com **zero excecao na unica celula livre** (`FECHA & nao divide = 0`, em 249
+fechamentos com forma fechada) — e **nao** com "concordancia 100 %", porque a celula
+`FALHA & divisivel = 0` e forcada por algebra e nao e medicao (§7.3), e porque as **7**
+orbitas que fecham sem forma fechada ficam fora da afirmacao; e que 36 fechamentos nao sao
+polinomio em `p`, dos quais 29 tem forma fechada em `(p, u²)` que prediz 4 primos cegos
+exatamente. **Nao afirmo que os 36 tenham
 conteudo aritmetico** — `R-13` e a prova viva de que este tipo de evidencia nao basta. Nao
 afirmo originalidade: o portao de precedencia da montagem mediu ausencia destes simbolos em
 tres arquivos, numa data, e ausencia de precedente nao prova originalidade.
@@ -484,16 +506,22 @@ Tabelas e saidas integrais (`outbox/tabelas/`): `hist_sinais_p*.csv` (20 histogr
 `polinomialidade_orbitas.csv`, `modelo_p_u2.csv`, `anomalia_36_sobreviventes.csv`,
 `mecanismo_divisibilidade.csv`, `dependencia_all_positive.csv`, e os `saida_*.txt`.
 
-Propostas: `outbox/propostas.md` — 4 oportunidades e 2 tarefas, cada uma com criterio de
-morte. Escrevi todos os campos em **uma linha** de proposito: `OP-138` (aberta, e chegou a
+Propostas: `outbox/propostas.md` — **6 oportunidades e 2 tarefas** (as duas tarefas com
+criterio de morte; oportunidade nao o exige). As duas ultimas sao desta volta de conserto
+formal e nao das medicoes: a 7 e sobre a escalada por esgotamento, a 8 e sobre a devolucao
+do evento `000016` ter ditado texto com premissa medida errada (§3). Escrevi todos os campos em **uma linha** de proposito: `OP-138` (aberta, e chegou a
 esta ordem pela rota de oportunidades) mede que `propor.js` le cada campo com regex de uma
 linha e descarta a continuacao, e o nome do campo e `papel_alvo` porque o parser aceita so
-`[a-z_]+`. Conferi que os 6 blocos parseiam com os campos inteiros, sem truncamento.
+`[a-z_]+`. Conferi que os **8** blocos parseiam com os campos inteiros, sem truncamento.
 
 **Preflight:** `npm run research:preflight` → `PASSOU: 2708 documentos, 2708 IDs, 1 aviso`.
 O aviso e `OP-233` ("mudou fora do protocolo — digest nao bate com a ultima entrada do
 historico"). **Nao e meu**: nao toquei em `research/oportunidades/` nesta rodada, e o aviso
 nao e falha. Registro sem consertar, como manda o contrato de despertar §6.
+
+Na volta de conserto formal de 2026-08-26 (sub-agente-1-f), `npm run research:preflight` →
+`PASSOU: 4184 documentos, 4184 IDs`, **sem aviso**: o `OP-233` acima ja nao aparece. As duas
+medicoes ficam lado a lado porque sao de datas diferentes e nenhuma se reescreve.
 
 **Nada foi escrito em `legacy/` nem em `obsidian/`.** Os dois scripts congelados que montam
 caminho de saida (`granular_p97_estratos_sinais.cpp` pela variavel `base`,

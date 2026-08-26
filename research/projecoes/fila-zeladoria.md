@@ -16,16 +16,12 @@ atualizado_em: 2026-08-26
 
 | item | alvo do conserto | titulo |
 |---|---|---|
-| Z-004 | `research/ferramentas/planejar.js` | criterio de morte que nomeia faixa e decidido pela aritmetica antes de a tarefa rodar, e nada exige orcamento declarado |
+| Z-001 | `AGENTS.md` | um achado de norma com titulo suficientemente longo para passar |
 
-## Fechadas: 5
+## Fechadas: 0
 
 Ficam listadas para que `promovida` sem oportunidade seja visivel — ver `F6`.
 
 | item | estado | oportunidade |
 |---|---|---|
-| Z-001 | promovida | `OP-414` |
-| Z-002 | resolvida | — |
-| Z-003 | resolvida | — |
-| Z-005 | resolvida | — |
-| Z-006 | resolvida | — |
+| — | — | — |

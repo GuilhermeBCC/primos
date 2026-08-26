@@ -321,3 +321,45 @@ test("preparacao de claim exige classificacao e compara shadow read sem mudar au
     fs.rmSync(root, { recursive: true, force: true });
   }
 });
+
+// A quarta raiz. `fontes-legadas/` guarda as 547 origens declaradas no manifesto, e existe para
+// que `legacy/` possa ser apagada sem que a regra de `propriedade.js` (a origem tem de existir e
+// bater o hash) perca o objeto que confere. Ate 2026-08-26 `normalizeWikiTarget` conhecia so
+// `research/`, `obsidian/` e `legacy/`, entao wikilink para a raiz nova resolvia relativo ao
+// arquivo que o cita e nunca fechava — `AGENTS.md` declarava isso como limitacao conhecida.
+test("wikilink para fontes-legadas resolve como raiz de projeto", () => {
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), "wiki-fontes-"));
+  try {
+    fs.mkdirSync(path.join(root, "fontes-legadas", "brain"), { recursive: true });
+    fs.mkdirSync(path.join(root, "research", "evidencias"), { recursive: true });
+    fs.writeFileSync(path.join(root, "fontes-legadas", "brain", "REGISTRY.md"), "origem preservada");
+
+    const doc = (corpo) => [
+      "---", "id: C-777", "tipo_documento: evidencia.dossie", "estado_documental: ativo",
+      "autoria: Guilherme Farias Lima", "criado_em: 2026-08-26", "atualizado_em: 2026-08-26",
+      "---", "", "# C-777 — dossie de teste", "", corpo, "",
+    ].join("\n");
+    const alvo = path.join(root, "research", "evidencias", "C-777.md");
+    const log = alvo.replace(/[.]md$/, ".log.md");
+    const historico = [
+      "# Historico", "", "## Entradas", "",
+      "| # | data | papel | origem | tipo_mudanca | motivo | digest_depois |",
+      "|--:|------|-------|--------|--------------|--------|---------------|", "",
+    ].join("\n");
+
+    // a raiz nova resolve, e o wikilink nao vira erro
+    fs.writeFileSync(alvo, doc("Origem em [[fontes-legadas/brain/REGISTRY.md]]."));
+    fs.writeFileSync(log, historico);
+    const bom = validateResearch(root);
+    assert.equal(bom.issues.filter((i) => /Wikilink nao resolvido/.test(i)).length, 0,
+      "wikilink para a quarta raiz tem de resolver: " + JSON.stringify(bom.issues));
+
+    // e o portao continua acusando alvo que nao existe de verdade, sob a mesma raiz
+    fs.writeFileSync(alvo, doc("Origem em [[fontes-legadas/brain/NAO-EXISTE.md]]."));
+    const ruim = validateResearch(root);
+    assert.equal(ruim.issues.filter((i) => /Wikilink nao resolvido/.test(i)).length, 1,
+      "a raiz nova nao pode virar passe livre");
+  } finally {
+    fs.rmSync(root, { recursive: true, force: true });
+  }
+});

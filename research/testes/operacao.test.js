@@ -3548,3 +3548,37 @@ test("Z-003: encerrar exige id valido e motivo com substancia", (t) => {
   assert.throws(() => encerrarOportunidade("nada", { motivo: "x".repeat(30), raiz }), /--id obrigatorio/);
   assert.throws(() => encerrarOportunidade("OP-912", { motivo: "curto", raiz }), /--motivo obrigatorio/);
 });
+
+// Z-004 (migrado de OP-184). O braco 2 do criterio de morte de T-067 era decidivel pela
+// aritmetica ANTES de a tarefa rodar: a taxa do ponto mais caro ja executado dava o piso, e o
+// ponto pedido custava ordens de grandeza a mais. A tarefa queimou uma rodada confirmando a conta.
+test("Z-004: criterio de morte que nomeia faixa exige orcamento declarado com numero", () => {
+  const { conferirOrcamento, exigeOrcamento } = require("../ferramentas/planejar.js");
+
+  // o gatilho e a palavra que a norma usa, e nao uma heuristica sobre o formato
+  assert.equal(exigeOrcamento("falha se a faixa aritmetica alcancada nao superar m=4"), true);
+  assert.equal(exigeOrcamento("FAIXA em maiuscula tambem"), true);
+  assert.equal(exigeOrcamento("falha se o valor divergir na terceira casa decimal"), false);
+  assert.equal(exigeOrcamento(""), false);
+  assert.equal(exigeOrcamento(null), false);
+
+  // criterio sem faixa nao paga pedagio nenhum
+  assert.equal(conferirOrcamento({ id: "OP-920", morte: "falha se divergir na terceira casa" }, {}), null);
+
+  // com faixa e sem orcamento, recusa — e a mensagem diz o que fazer
+  assert.throws(
+    () => conferirOrcamento({ id: "OP-921", morte: "falha se a faixa nao superar m=4" }, {}),
+    (e) => /nomeia FAIXA/.test(e.message) && /--orcamento/.test(e.message),
+  );
+
+  // orcamento sem numero nao pode ser conferido nem refutado
+  assert.throws(
+    () => conferirOrcamento({ id: "OP-922", morte: "faixa" }, { orcamento: "vai caber tranquilo" }),
+    (e) => /nao tem numero nenhum/.test(e.message),
+  );
+
+  // a conta declarada passa, venha da linha de comando ou da secao da oportunidade
+  const conta = "107186761 coeficientes a 1,23e5/s = 871 s";
+  assert.equal(conferirOrcamento({ id: "OP-923", morte: "faixa" }, { orcamento: conta }), conta);
+  assert.equal(conferirOrcamento({ id: "OP-924", morte: "faixa", orcamento: conta }, {}), conta);
+});

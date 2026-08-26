@@ -266,11 +266,17 @@ tenta `legacy/`, depois `obsidian/`, e por último `fontes-legadas/`. A ordem é
 enquanto o acervo completo existir ele vence, e a cópia preservada só entra quando ele sair.
 
 **Para caminho novo em documento**, use `fontes-legadas/` quando a fonte for uma origem
-declarada no manifesto, e `legacy/` para qualquer outra coisa do acervo. Ressalva medida em
-2026-08-26 e ainda não consertada: `validar.js` e `montar-contexto.js` reconhecem apenas os
-prefixos `research/`, `obsidian/` e `legacy/`, então **um wikilink para `fontes-legadas/`
-reprova no portão hoje**. Até isso ser corrigido, cite `fontes-legadas/` em código ou em
-prosa comum, não em wikilink.
+declarada no manifesto, e `legacy/` para qualquer outra coisa do acervo. **Wikilink para a
+nova raiz resolve** — por exemplo [[fontes-legadas/brain/REGISTRY.md]]. A ressalva medida em
+2026-08-26, de que `validar.js` e `montar-contexto.js` conheciam só `research/`, `obsidian/`
+e `legacy/`, foi consertada no mesmo dia: as duas ferramentas passaram a reconhecer a quarta
+raiz.
+
+O que **não** mudou, e é o limite que continua valendo: `fontes-legadas/` guarda só as 547
+origens declaradas no manifesto, não a árvore inteira. Manifesto de bundle que peça caminho
+legado **não declarado** não o encontra lá, e a irresolução está certa — a cópia não é
+substituta do acervo, é o objeto que a regra de `propriedade.js` precisa conferir depois que
+o acervo sair.
 
 ---
 

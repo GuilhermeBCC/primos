@@ -167,6 +167,9 @@ function lerOportunidades() {
       porque: secao(parsed.body, "Por que vale"),
       custo: secao(parsed.body, "Custo estimado"),
       morte: secao(parsed.body, "Crit[ée]rio de morte"),
+      // Z-004: a oportunidade pode trazer a conta pronta numa secao propria, e ai o
+      // planejador nao precisa de --orcamento na linha de comando.
+      orcamento: secao(parsed.body, "Or[çc]amento"),
       // `papel_alvo` e a chave que `oportunidades.js` grava. Ate 2026-08-16 esta linha lia
       // `meta.papel`, que nenhuma oportunidade tem: as 60 declaracoes nunca rotearam e toda
       // tarefa do planejador nascia `agente-cientifico`. Medido em T-057 (OP-135).
@@ -380,7 +383,7 @@ async function main(argv) {
   }
   const criadas = [];
   for (const op of plano.candidatas.slice(0, plano.vagas)) {
-    try { criadas.push(await criar(op, { root: flags.root })); }
+    try { criadas.push(await criar(op, { root: flags.root, orcamento: flags.orcamento })); }
     catch (e) { console.log(`[recusada] ${e.message}`); }
   }
   console.log(criadas.length ? criadas.map((c) => `${c.tarefa} <- ${c.oportunidade}`).join("\n") : "nenhuma candidata elegivel");

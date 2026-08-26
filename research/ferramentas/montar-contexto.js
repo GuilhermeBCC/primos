@@ -169,12 +169,19 @@ function artefatoOutboxConcluida(projectRoot, requested) {
 // `legacy/` entrou em 2026-08-18: o commit 425706c renomeou obsidian/ -> legacy/ (3695
 // arquivos, rename puro). Os dois prefixos valem — bundles congelados guardam copias sob o
 // caminho antigo e registro historico datado nao se reescreve (AGENTS.md 2.4). OP-170.
-const RAIZES_LEGADAS = ["legacy/", "obsidian/"];
+// `fontes-legadas/` entrou em 2026-08-26 e guarda SO as 547 origens declaradas no manifesto,
+// nao a arvore inteira: um manifesto que peca caminho legado nao declarado nao o encontra la,
+// e a irresolucao esta certa. A raiz existe para que `legacy/` possa ser apagada sem que a
+// regra de `propriedade.js` perca o objeto que ela confere.
+const RAIZES_LEGADAS = ["legacy/", "obsidian/", "fontes-legadas/"];
 
 function entidadeLegada(projectRoot, requested) {
   if (!RAIZES_LEGADAS.some((r) => requested.startsWith(r))) return null;
   const file = resolveWithin(projectRoot, requested, "fonte legada");
   if (!fs.existsSync(file)) return null;
+  // O rotulo nomeia o LADO (legado), nao o diretorio, e por isso continua `obsidian` para as
+  // tres raizes. Trocar por `fontes-legadas` desligaria em silencio a guarda de deriva de
+  // hash de `resolveSources`, que compara `origin === "obsidian"` contra `hash_legado`.
   return { origin: "obsidian", file };
 }
 

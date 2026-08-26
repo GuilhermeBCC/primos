@@ -12,7 +12,7 @@ atualizado_em: 2026-08-26
 **Gerado por** `node research/ferramentas/oportunidades.js fila`. Não editar à mão:
 divergência entre esta projeção e os documentos é defeito da projeção.
 
-Total: 464.
+Total: 465.
 
 A coluna **evidência** compara os digests de `medido_em` com os arquivos no disco de
 hoje: `ok` = intacta, `movida` = o que a oportunidade mediu mudou depois de ela ser
@@ -261,6 +261,7 @@ não aferível por declaração. `movida` bloqueia a triagem até alguém reler 
 | OP-463 | `defeito` | aberta | — | T-050 (terceira ordem de diretor por esgotamento, agente-2, 2026-08-26) | 2026-08-26 | [[research/oportunidades/OP-463-o-passivo-de-esgotadas-em-em-conformidade-e-drenavel-por-um-]] |
 | OP-464 | `defeito` | aberta | ok | T-085, rito de revisor-integrador por sub-agente-1-a | 2026-08-26 | [[research/oportunidades/OP-464-a-remontagem-da-rodada-2-de-t-085-reescreveu-bundle-arquivos]] |
 | OP-465 | `defeito` | aberta | — | preflight ao encerrar rodada de diretor sobre T-050 (agente-1, 2026-08-26) | 2026-08-26 | [[research/oportunidades/OP-465-a-migracao-op-z-de-hoje-escreveu-wikilink-curto-onde-a-conve]] |
+| OP-466 | `defeito` | aberta | — | T-094 (atestado de rito de sub-agente-1-c, 2026-08-26) | 2026-08-26 | [[research/oportunidades/OP-466-julgadoresdaentrega-de-tarefas-js-608-conta-bloqueio-partind]] |
 
 ## Aceitas
 

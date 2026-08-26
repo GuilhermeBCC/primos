@@ -171,7 +171,19 @@ test("rejeita retratacao duplicada e referencia de retratacao ausente", () => {
   });
 });
 
-test("CLI retorna codigo diferente de zero para Registry invalido", () => {
+// O UNICO teste destes dois arquivos que nao sobrevive a exclusao de `legacy/`.
+// `lib/registry-parser.js` — o codigo vivo — e coberto pelos outros seis, que montam o
+// proprio fixture ou leem `brain/REGISTRY.md`, preservado em `fontes-legadas/`. O que morre
+// aqui e a CLI legada `scripts/validate_registry.js`, que NAO e origem declarada no manifesto
+// e portanto nao foi copiada: e uma segunda implementacao da mesma validacao, e o teste dela
+// morrer junto com ela esta certo.
+//
+// `skip` com motivo, e nao remocao: quem rodar num clone que ainda tem o legado continua
+// exercitando a CLI, e quem rodar sem ele le por que o teste nao rodou.
+const VALIDATOR_EXISTE = fs.existsSync(VALIDATOR);
+test("CLI retorna codigo diferente de zero para Registry invalido", {
+  skip: VALIDATOR_EXISTE ? false : "scripts/validate_registry.js so existe em legacy/ e nao e origem declarada: sai com a pasta",
+}, () => {
   const content = minimalRegistry([
     "| C-001 | claim | STATUS-INVALIDO | prova | 01/ago |",
   ]);

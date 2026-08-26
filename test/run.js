@@ -19,6 +19,11 @@ const ARQUIVOS = [
   "research/testes/nucleo.test.js",
   "research/testes/operacao.test.js",
   "research/testes/zeladoria.test.js",
+  // Codigo VIVO, e por isso rodam sempre. Estiveram em DEPENDEM_DO_LEGADO ate 2026-08-26 so
+  // porque liam entradas de `legacy/`; as entradas que importam foram preservadas em
+  // `fontes-legadas/`, e o unico teste sem substituto se pula sozinho dizendo por que.
+  "test/brain-file-backend.test.js",
+  "test/registry-parser.test.js",
 ];
 
 // Arquivos cujo OBJETO de teste vive dentro de `legacy/`. Enquanto a pasta existir eles rodam
@@ -27,12 +32,18 @@ const ARQUIVOS = [
 // falha misteriosa no dia da exclusao.
 //
 // - os tres de `_governanca/tests` moram dentro da pasta e testam `lease-lock.js` e
-//   `ledger-operacional.js`, que so existem la;
-// - `registry-parser` executa `legacy/scripts/validate_registry.js` como subprocesso;
-// - `brain-file-backend` exercita o backend contra o conteudo de `legacy/brain/`.
+//   `ledger-operacional.js`, que so existem la, entao nao sobra o que exercitar.
+//
+// `brain-file-backend` e `registry-parser` SAIRAM desta lista em 2026-08-26. Os 15 testes
+// exercitam codigo VIVO (`brain.js`, `lib/registry-parser.js`) e nao o legado; estavam aqui
+// so porque liam entradas de `legacy/`. Medido: `brain/REGISTRY.md` foi preservado em
+// `fontes-legadas/` e `caminhoLegado` o encontra; `legacy/data/` nunca existe num clone limpo
+// e o teste ja tratava a ausencia como a forma FORTE da garantia. Sobra um unico teste preso
+// a uma CLI legada, e ele se pula sozinho dizendo por que.
+//
+// Deixa-los aqui custava 15 testes de codigo vivo no dia da exclusao — que e exatamente o
+// tipo de perda silenciosa que o programa de exclusao existe para nao cometer.
 const DEPENDEM_DO_LEGADO = [
-  "test/brain-file-backend.test.js",
-  "test/registry-parser.test.js",
   "legacy/labs/_governanca/tests/lease-lock.test.js",
   "legacy/labs/_governanca/tests/ledger-operacional.test.js",
   "legacy/labs/_governanca/tests/template_contract.test.js",

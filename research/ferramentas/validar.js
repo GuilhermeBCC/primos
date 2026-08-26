@@ -397,9 +397,17 @@ function normalizeWikiTarget(file, rawTarget, projectRoot) {
   // `obsidian` continua na lista de proposito: o rename de 2026-08-18 (commit 425706c) moveu a
   // fonte legada para `legacy/`, mas os bundles congelados em research/tarefas/*/bundle/arquivos/
   // guardam copias sob o caminho antigo, e registro historico datado nao se reescreve
-  // (AGENTS.md 2.4). Os tres prefixos sao raizes de projeto; qualquer outro resolve relativo ao
-  // arquivo. Sem `legacy` aqui, 70 wikilinks ja corrigidos continuavam sem resolver. OP-170.
-  const base = /^(?:research|obsidian|legacy)\//.test(target) ? projectRoot : path.dirname(file);
+  // (AGENTS.md 2.4). Sem `legacy` aqui, 70 wikilinks ja corrigidos continuavam sem resolver.
+  // OP-170.
+  //
+  // `fontes-legadas/` entrou em 2026-08-26: e a copia byte a byte das 547 origens DECLARADAS no
+  // manifesto de propriedade, feita para que `legacy/` possa ser apagada sem que a regra de
+  // `propriedade.js` (a origem tem de existir e bater o hash) perca o objeto que confere. Sem
+  // ela nesta lista, wikilink para a nova raiz resolvia relativo ao arquivo que o cita e nunca
+  // fechava — o caveat que `AGENTS.md` declarava como limitacao conhecida.
+  //
+  // Os quatro prefixos sao raizes de projeto; qualquer outro resolve relativo ao arquivo.
+  const base = /^(?:research|obsidian|legacy|fontes-legadas)\//.test(target) ? projectRoot : path.dirname(file);
   let resolved = path.resolve(base, target);
   if (!path.extname(resolved)) resolved += ".md";
   const relative = path.relative(projectRoot, resolved);

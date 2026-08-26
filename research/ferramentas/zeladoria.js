@@ -51,7 +51,7 @@
 
 const fs = require("node:fs");
 const path = require("node:path");
-const { createHistory } = require("./historico");
+const { appendHistory, createHistory } = require("./historico");
 const { dataLocal } = require("./metadata");
 
 const LOCK_RETRIES = 50;
@@ -286,6 +286,18 @@ function trocarEstado(id, novo, { ator, motivo, op, raiz } = {}) {
          .replace(/^atualizado_em:\s*.+$/m, `atualizado_em: ${dataLocal()}`)
          .replace(/^origem:\s*(.+)$/m, (linha, valor) => `origem: ${valor}\nator_fechamento: ${ator}${op ? `\nop: ${op}` : ""}`);
     fs.writeFileSync(abs, t, "utf8");
+    // O documento mudou, entao o historico companheiro tem de mudar junto: sem isto o
+    // preflight acusa "mudou fora do protocolo" em TODO item fechado, para sempre. Foi o que
+    // aconteceu com os quatro primeiros — o ledger recebia o ato e o .log.md nao.
+    try {
+      appendHistory(abs, {
+        motivo: `${novo === "promovida" ? "promovido" : "resolvido"} por ${ator}: ${String(motivo).trim()}`,
+        papel: "zelador", origem: `zeladoria.js ${novo === "promovida" ? "promover" : "resolver"}`,
+        tipo: "reclassificacao",
+      });
+    } catch (error) {
+      console.error(`[ZELADORIA] historico nao registrado para ${id}: ${error.message}`);
+    }
     anotarLedger({ numero: null, id, evento: novo, de: "aberta", ator, motivo: String(motivo).trim(), op: op || null, em: new Date().toISOString() }, raiz);
     return { id, estado: novo, arquivo: alvo.arquivo, ator, op: op || null };
   }, raiz);

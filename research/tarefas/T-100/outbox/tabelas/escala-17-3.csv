@@ -1,0 +1,2 @@
+rotulo,base,m,N,coeficientes,modo,processos,repeticao,T_medido,diferenca_exata,diferenca_e_zero,max_v,coef_com_v_positivo,segundos_parede,segundos_cpu_mestre,segundos_cpu_somada,coef_por_segundo
+serial_w1_17_3,17,3,4913,12071241,serial,1,1,11319552,0,True,2,8489664,53.683,43.203,43.203,2.2486e+05

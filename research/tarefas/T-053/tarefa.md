@@ -4,13 +4,13 @@ tipo_documento: operacao.tarefa
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tarefa_id: T-053
-estado_operacional: em_conformidade
+estado_operacional: devolvida
 papel: agente-cientifico
 classe: pesquisa
 prioridade: 3
 criterio_de_morte: nenhuma orbita fechar nos quatro primos, ou toda orbita que fecha ter vetor de coeficientes identicamente zero (o mesmo colapso que matou os 11 candidatos de graus/caudas em T-050) — negativo limpo que encerra a linha vertical de S1.
 criado_em: 2026-08-16T15:06:36.122Z
-atualizado_em: 2026-08-25T04:50:52.931Z
+atualizado_em: 2026-08-26T20:34:28.058Z
 ---
 
 # T-053 — orbitas de D4 sob o estabilizador dos 14 fatores, o pivo que S1-311 declara

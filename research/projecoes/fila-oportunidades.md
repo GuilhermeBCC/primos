@@ -12,7 +12,7 @@ atualizado_em: 2026-08-27
 **Gerado por** `node research/ferramentas/oportunidades.js fila`. Não editar à mão:
 divergência entre esta projeção e os documentos é defeito da projeção.
 
-Total: 507.
+Total: 511.
 
 A coluna **evidência** compara os digests de `medido_em` com os arquivos no disco de
 hoje: `ok` = intacta, `movida` = o que a oportunidade mediu mudou depois de ela ser
@@ -302,6 +302,10 @@ não aferível por declaração. `movida` bloqueia a triagem até alguém reler 
 | OP-506 | `defeito` | aberta | — | T-119 | 2026-08-27 | [[research/oportunidades/OP-506-o-criterio-de-morte-de-t-119-exige-contagem-em-13-15-em-todo]] |
 | OP-507 | `defeito` | aberta | — | T-119 | 2026-08-27 | [[research/oportunidades/OP-507-res-t-116-secao-7-4-afirma-divergencia-cheia-x-arredondada-e]] |
 | OP-508 | `defeito` | aberta | — | T-119 | 2026-08-27 | [[research/oportunidades/OP-508-res-t-119-secao-1-2-declara-23-de-26-pontos-ineditos-mas-rc-]] |
+| OP-509 | `defeito` | aberta | — | T-121 (proposta 2, confirmada por agente-3) | 2026-08-27 | [[research/oportunidades/OP-509-a-incerteza-de-conjunto-de-seeds-nos-degraus-entre-80-e-160-]] |
+| OP-510 | `defeito` | aberta | — | T-121 (proposta 3, confirmada por agente-3) | 2026-08-27 | [[research/oportunidades/OP-510-nove-tarefas-carregam-titulo-truncado-no-meio-da-palavra-e-s]] |
+| OP-511 | `defeito` | aberta | — | T-121 (proposta 4, confirmada por agente-3) | 2026-08-27 | [[research/oportunidades/OP-511-extrairdeclaracao-nao-fecha-declaracao-com-parentese-ou-colc]] |
+| OP-512 | `defeito` | aberta | — | RC-T-121 (achado 1) | 2026-08-27 | [[research/oportunidades/OP-512-guardiaforcado-nao-pode-devolver-forcado-acima-de-18-7-h-por]] |
 
 ## Aceitas
 

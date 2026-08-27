@@ -1,14 +1,14 @@
 ---
-id: bundle:c8d42191-bdfe-496c-9517-d37243e5b128:prova-contexto
+id: bundle:c5baf2de-22ab-4beb-a28c-4de449464175:prova-contexto
 tipo_documento: avaliacao.auditoria
 estado_documental: final
 autoria: Guilherme Farias Lima
 gerado_por: agente-cientifico
-bundle_id: bundle:c8d42191-bdfe-496c-9517-d37243e5b128
+bundle_id: bundle:c5baf2de-22ab-4beb-a28c-4de449464175
 tarefa_sha256: 855673653ddd2045912543b03a45a42a1289b1bf62e821f8fd4fc4701e3bd2b6
 tarefa_contrato_sha256: b7dfb6a6c1adc6c54cd13691be041e1c9fbf8e68d9338bb661071a229d2f67dc
 manifesto_propriedade_sha256: cb3b4fc9c5a5dd1465aa53712e209b99f72bc20efa561ee3eb6ef45dbe49f27d
-contexto_sha256: 0a76cb36a2271eb9cb870f2f66fdac3249a5ae322ef2491bebb3eb37d9beecaf
+contexto_sha256: 96c751d6469882fecac342b0bfb0996ff0b846af6d2f23443c4544abbd19bfab
 ---
 
 # Prova de contexto
@@ -61,4 +61,4 @@ contexto_sha256: 0a76cb36a2271eb9cb870f2f66fdac3249a5ae322ef2491bebb3eb37d9beeca
 | `n(W,t)`, `passagens(W,t)` e a cobertura como quantidades incertas | esta tarefa perturba `s` e **nao** perturba `n`, `passagens` nem a cobertura, porque essas sao contagens inteiras e exatas: nao passam por `horas()` e nao tem quantum. Logo `C2`, o conjunto admissivel `{0,5; 1; 2; 3; 5}` e o corte `5d` ficam FIXOS em toda seed e em todo degrau, e o conjunto de `W` reprovados contra o qual a inadmissibilidade e medida — `{7d, 10d}` — nunca muda, nem sob a variante. Isto nao e referencia faltando, e propriedade do objeto, e ela e o que torna a fracao comparavel entre `V0` e `V2`: declaro aqui para que ninguem a leia como omissao |
 | replicacao do episodio de `S19`/`S20` em outro periodo | `RES-T-114` secao 3.3 e limitacao 1 declaram que o dado congelado tem exatamente um episodio, e `RC-T-114` achado 1 mede que ele e a recuperacao de uma parada de `64,04 h` da propria agenda. NAO SUPRIDA e nao suprivel: a cadeia termina em `2026-08-26T14:05:36.457Z`. Nao alcanca a medicao — que pergunta onde esta o minimo **nesta** serie —, mas limita o que a entrega pode concluir, e a classificacao tem de dizer isso |
 
-Total de bytes de origem: 479088. Limite: 1000000.
+Total de bytes de origem: 479728. Limite: 1000000.

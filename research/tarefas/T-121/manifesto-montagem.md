@@ -460,8 +460,15 @@ e a entrega nao pode apresentar um `V2` nulo como confirmacao independente de co
   congeladas**, conferidos casa a casa: `af09e376...` (cadeia), `22d5a540...` (`MED-T-114`),
   `1a4f5859...` (`COD-T-114`), `3cf2d859...` (`COD-T-115`), `43a7aa3d...` (`MED-T-115`). O
   programa do executor vai reconferi-los em memoria, e essa e a intencao;
-- **orcamento:** 378.067 B de fontes contra o limite de 1.000.000 B, folga de 621.933 B. Nada
-  foi truncado e nada precisou ser.
+- **orcamento, com as duas quantidades nomeadas porque elas sao diferentes e um leitor que
+  comparasse as duas veria divergencia sem explicacao.** As **15 fontes congeladas** somam
+  **378.067 B**, e essa soma e recomputavel da tabela `## Arquivos` abaixo e do proprio
+  `bundle/arquivos/`. O numero que `montar-contexto.js` publica em `prova-contexto.md` como
+  *"Total de bytes de origem"* e **maior**, e e ele que o limite testa: por
+  `montar-contexto.js` linha 687, `totalBytes` soma as fontes **mais** `tarefa.md`, o papel, este
+  manifesto e a secao `## Instrucoes` dele. As duas passam com folga larga contra o limite de
+  1.000.000 B, e o valor autoritativo e o de `prova-contexto.md`, que e regenerado a cada
+  `build`. Nada foi truncado e nada precisou ser.
 
 ## Contaminacao desta montagem, declarada e nao escondida
 

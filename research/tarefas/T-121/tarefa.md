@@ -4,13 +4,13 @@ tipo_documento: operacao.tarefa
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tarefa_id: T-121
-estado_operacional: montando_contexto
+estado_operacional: resultado_entregue
 papel: agente-cientifico
 classe: plataforma
 prioridade: 3
 criterio_de_morte: se na variante o mergulho sobreviver com profundidade igual a da escada original dentro da incerteza de conjunto de seeds de `0,0178` medida na secao 4.3 de RES-T-117, E na escada de razao `sqrt(2)` nenhum degrau ficar abaixo de `0,2025` (o minimo observado em `80 h`) por mais que essa mesma incerteza, entao o minimo nao e resolvivel por este instrumento e a atribuicao nao e decidivel por esta rota: a tarefa **falha**, e o registro dessa falha e o argumento a favor de medir o mergulho direto na distribuicao de `P25` por `W` — que RES-T-117 secao 5 ja tabula por degrau — em vez de atraves do argmax, que so ve o resultado da ordenacao.
 criado_em: 2026-08-27T08:34:04.697Z
-atualizado_em: 2026-08-27T13:07:02.103Z
+atualizado_em: 2026-08-27T13:45:48.975Z
 ---
 
 # T-121 — localizar o minimo da curva de inadmissibilidade entre 40 e 160 h e decidir se o mergulho abaixo do piso de sorteio e pr

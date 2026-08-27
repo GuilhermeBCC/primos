@@ -1,0 +1,274 @@
+# T-121 — saida bruta de localizar-minimo.js
+
+cadeia congelada: 1296 linhas, 57505 B, 114 tarefas, sha256 af09e376d2f07ffbab1f9d68e6119b2cc9cde05dadb615c32c02f9bc13ca2919 (CONFERIDO)
+
+## 1. VERBATIMIDADE — o nucleo copiado e igual ao de COD-T-114, medido e nao afirmado
+
+COD-T-114: 21352 B, sha256 1a4f5859c702be0f9cdc1820b263d9e0f9e6cca53f38052e10e70ab33198c452 (esperado 1a4f5859c702be0f9cdc1820b263d9e0f9e6cca53f38052e10e70ab33198c452: CONFERE)
+
+declaracoes conferidas: 19 | identicas byte a byte: 19 | diferentes: 0
+
+Constantes escalares (HORA, DIA, TERMINAIS, S) nao entram na conferencia automatica:
+sao uma linha cada e estao no bloco verbatim, conferiveis a vista.
+
+## 1b. VERBATIMIDADE — contra COD-T-115, a segunda fonte
+
+COD-T-115: 34514 B, sha256 3cf2d8592085ccd4061b0a4d3107bf847e92d3987aab9270ef381ed88fdb444f (esperado 3cf2d8592085ccd4061b0a4d3107bf847e92d3987aab9270ef381ed88fdb444f: CONFERE)
+
+declaracoes conferidas: 6 | identicas byte a byte: 4 | diferentes: 2
+
+- fracao (difere: 1087 B x 1098 B)
+- medirBlocos (difere: 798 B x 818 B)
+
+Copiadas verbatim e NAO auditaveis pelo extrator — o que ele devolve, medido:
+  SEEDS_POR_BLOCO: fonte 104 B | copia 104 B | iguais: sim
+  BLOCOS: fonte 75 B | copia 75 B | iguais: sim
+  AMPLITUDES: fonte 58 B | copia 58 B | iguais: sim
+  AMPL_GOVERNANTE: fonte 157 B | copia 157 B | iguais: sim
+  AMPL_SAT: fonte 127 B | copia 127 B | iguais: sim
+  extrairDeclaracao: fonte 20396 B | copia 45870 B | iguais: nao (o extrator nao fecha a declaracao — ver comentario no codigo)
+  conferirVerbatim: fonte 1371 B | copia 1371 B | iguais: sim
+  NOMES_VERBATIM: fonte 239 B | copia 239 B | iguais: sim
+
+## 1c. VERBATIMIDADE — contra COD-T-117, a fonte de onde ESTE programa foi copiado
+
+COD-T-117: 51913 B, sha256 ad57efb225ef7f1c192261ce5dcac0fb0f8cfdcac71bf857f864a62ee4d7d997 (esperado ad57efb225ef7f1c192261ce5dcac0fb0f8cfdcac71bf857f864a62ee4d7d997: CONFERE)
+
+declaracoes que devem ser identicas: 9 | identicas byte a byte: 9 | diferentes: 0
+conferidas pelo extrator de CHAVES porque o herdado nao fecha nelas: diagnosticoPorW, saidaNaoPerturbada
+(causa: parentese ou colchete solto dentro de comentario — ver comentario de extrairPorChaves)
+
+Declaracoes MODIFICADAS de proposito — o diff, linha a linha, medido e nao descrito:
+
+  fracao: fonte 1087 B, copia 1098 B, linhas diferentes: 2
+    L1 fonte: "function fracao(grade, amplitude, modelo, seedInicial, seeds) {"
+    L1 copia: "function fracao(grade, amplitude, modelo, seedInicial, seeds, ord = ordenar) {"
+    L18 fonte: "    const ordem = ordenar(q);"
+    L18 copia: "    const ordem = ord(q);"
+  medirBlocos: fonte 798 B, copia 818 B, linhas diferentes: 2
+    L1 fonte: "function medirBlocos(grade, amplitude, modelo) {"
+    L1 copia: "function medirBlocos(grade, amplitude, modelo, ord = ordenar) {"
+    L6 fonte: "    const r = fracao(grade, amplitude, modelo, (b - 1) * SEEDS_POR_BLOCO + 1, SEEDS_POR_BLOCO);"
+    L6 copia: "    const r = fracao(grade, amplitude, modelo, (b - 1) * SEEDS_POR_BLOCO + 1, SEEDS_POR_BLOCO, ord);"
+  medirBlocosDesloc: fonte 742 B, copia 762 B, linhas diferentes: 2
+    L1 fonte: "function medirBlocosDesloc(grade, amplitude, modelo, desloc) {"
+    L1 copia: "function medirBlocosDesloc(grade, amplitude, modelo, desloc, ord = ordenar) {"
+    L6 fonte: "    const r = fracao(grade, amplitude, modelo, desloc + (b - 1) * SEEDS_POR_BLOCO + 1, SEEDS_POR_BLOCO);"
+    L6 copia: "    const r = fracao(grade, amplitude, modelo, desloc + (b - 1) * SEEDS_POR_BLOCO + 1, SEEDS_POR_BLOCO, ord);"
+
+`ordenar` NAO esta nesta lista: ela nao foi tocada, e a secao 1 ja a confere byte a byte
+contra COD-T-114. `ordenarV2` e declaracao NOVA e nao tem contraparte para conferir.
+
+## 1d. CONCILIACAO — a secao 1b devolve `false`, e por que isso NAO e defeito
+
+`conferirVerbatim115` e herdada verbatim e nao sabe que esta tarefa modifica declaracoes
+de proposito. Ela acusa toda diferenca, e esta certa em acusar. O que esta conciliacao
+exige e que o conjunto acusado seja EXATAMENTE o conjunto declarado — nem mais, nem menos.
+
+declaracoes de COD-T-115 que diferem: fracao, medirBlocos
+declaracoes declaradas como modificadas nesta lista: fracao, medirBlocos
+conjuntos identicos: SIM — a copia esta integra e a unica mudanca e a declarada
+
+## 2. GROUND TRUTH NIVEL 4a — igualdade linha a linha contra MED-T-114
+
+MED-T-114: 36708 B, sha256 22d5a540c6bb841bac394e0c6ba22e61628db6faade4a7adcc96a006d08ac964 (esperado 22d5a540c6bb841bac394e0c6ba22e61628db6faade4a7adcc96a006d08ac964: CONFERE)
+linhas comparadas: 554 | linhas divergentes: 0
+
+## 3. GROUND TRUTH NIVEL 4b — S19 e S20 contra RES-T-114 secao 3.2
+
+S19: argmax 10 (esp. 10) | segundo 7 | corte 5 | Q em ordem 1.82 / 1.52 / 1.50 / 1.16 / 1.12 / 1.07 / 1.07 => BATE
+S20: argmax 10 (esp. 10) | segundo 7 | corte 5 | Q em ordem 1.40 / 1.32 / 1.31 / 1.12 / 1.06 / 1.06 / 1.00 => BATE
+
+Quantis nao perturbados de S19, que alimentam o limite de intervalo da secao 8:
+  S19: W=0.5 m=4 P25=43.650000000000006 P75=48.775000000000006 | W=1 m=4 P25=45.4 P75=48.775000000000006 | W=2 m=4 P25=45.4 P75=48.775000000000006 | W=3 m=5 P25=39.2 P75=45.4 | W=5 m=5 P25=22.5 P75=33.8 | W=7 m=5 P25=18.7 P75=28.4 | W=10 m=5 P25=13.7 P75=25
+
+## 4. GROUND TRUTH NIVEL 5a — a escada, C-zero e C-sat publicados em MED-T-115
+
+MED-T-115: 5897 B, sha256 43a7aa3d88fd8dc7bad6b8e80aea707aefa8daae08bd254b44c069195a20d9f2 (esperado 43a7aa3d88fd8dc7bad6b8e80aea707aefa8daae08bd254b44c069195a20d9f2: CONFERE)
+degraus lidos: 9 | C-zero: 4 | C-sat: 2
+
+| A (h) | S19 obtida/publicada | S19 argmax10 | S20 | S20 argmax10 | S19 P25<0 | bate |
+|--:|---|---|---|---|---|:-:|
+| 0.05 | 1.0000/1.0000 | 1.0000/1.0000 | 1.0000/1.0000 | 1.0000/1.0000 | 0/0 | SIM |
+| 0.1 | 1.0000/1.0000 | 1.0000/1.0000 | 1.0000/1.0000 | 1.0000/1.0000 | 0/0 | SIM |
+| 0.2 | 1.0000/1.0000 | 1.0000/1.0000 | 1.0000/1.0000 | 1.0000/1.0000 | 0/0 | SIM |
+| 0.5 | 1.0000/1.0000 | 1.0000/1.0000 | 1.0000/1.0000 | 0.9948/0.9948 | 0/0 | SIM |
+| 1 | 1.0000/1.0000 | 1.0000/1.0000 | 0.9483/0.9483 | 0.8498/0.8498 | 0/0 | SIM |
+| 2 | 0.9507/0.9507 | 0.8795/0.8795 | 0.8217/0.8217 | 0.6190/0.6190 | 0/0 | SIM |
+| 5 | 0.8205/0.8205 | 0.6038/0.6038 | 0.7392/0.7392 | 0.4840/0.4840 | 0/0 | SIM |
+| 10 | 0.7362/0.7362 | 0.4570/0.4570 | 0.7057/0.7057 | 0.4283/0.4283 | 0/0 | SIM |
+| 20 | 0.6935/0.6935 | 0.3723/0.3723 | 0.7258/0.7258 | 0.4345/0.4345 | 279/279 | SIM |
+
+C-zero (amplitude 0) e C-sat (amplitude 1.000 h), contra MED-T-115:
+  C-zero S19 M1: inadmissivel 1.000000/1.000000 | argmax==10d 1.000000/1.000000 | n 4000 => BATE
+  C-zero S19 M2: inadmissivel 1.000000/1.000000 | argmax==10d 1.000000/1.000000 | n 4000 => BATE
+  C-zero S20 M1: inadmissivel 1.000000/1.000000 | argmax==10d 1.000000/1.000000 | n 4000 => BATE
+  C-zero S20 M2: inadmissivel 1.000000/1.000000 | argmax==10d 1.000000/1.000000 | n 4000 => BATE
+  C-sat S19 1000 h: inadmissivel 0.2507/0.2507 | argmax==10d 0.1283/0.1283 | P25<0 21696/21696 | P25=0 0/0 => BATE
+  C-sat S20 1000 h: inadmissivel 0.2632/0.2632 | argmax==10d 0.1295/0.1295 | P25<0 21847/21847 | P25=0 0/0 => BATE
+
+## 5. GROUND TRUTH NIVEL 5b — os tres degraus que T-121 compartilha com a escada de T-117
+
+MED-T-117: 13803 B, sha256 1986d8e881d31cec1605f981daafe92a3aebfda4076311674a9ae804f839266c (esperado 1986d8e881d31cec1605f981daafe92a3aebfda4076311674a9ae804f839266c: CONFERE)
+degraus lidos da escada de razao 2: 7 | linhas de C-seed lidas: 7
+
+Este e o teste mais forte desta execucao: k = 0, 2, 4 da escada de razao raiz de 2 SAO
+40, 80 e 160 h exatos, com as mesmas seeds, o mesmo M1 e o mesmo instrumento. Divergir
+aqui e defeito da copia e invalida tudo (papel, secao 3).
+
+| k | A (h) | igual ao inteiro? | f19 (V0) obtida | publicada em MED-T-117 | bate |
+|--:|--:|:-:|---|---|:-:|
+| 0 | 40 | SIM | 0.4005 | 0.4005 | SIM |
+| 2 | 80 | SIM | 0.2025 | 0.2025 | SIM |
+| 4 | 160 | SIM | 0.2090 | 0.2090 | SIM |
+
+os dois degraus NOVOS (k = 1 e k = 3) nao tem contraparte publicada: 56.569 h e 113.137 h
+
+## 6. A ESCADA DE T-121 — cinco degraus, razao raiz de 2, M1, 4.000 seeds, nas DUAS ordenacoes
+
+20 blocos de 200 seeds; bloco b usa (b-1)*200+1 .. b*200. Conjunto IDENTICO em todos os
+degraus e nas duas ordenacoes (numeros aleatorios comuns).
+V0 = ordenar congelado. V2 = descarte de Q <= 0 (o regime P25<0<=P75).
+
+| k | A (h) | x quantum | f19 V0 | sigma bloco V0 | min | max | f19 V2 | delta V2-V0 | argmax==10d V0 | P25<0 /28000 | P25=0 |
+|--:|--:|--:|--:|--:|--:|--:|--:|--:|--:|--:|--:|
+| 0 | 40 | 400.0 | 0.4005 | 0.0325 | 0.320 | 0.450 | 0.4005 | +0.0000 | 0.1890 | 3816 | 0 |
+| 1 | 56.569 | 565.7 | 0.2517 | 0.0270 | 0.205 | 0.320 | 0.2517 | +0.0000 | 0.1185 | 7213 | 0 |
+| 2 | 80 | 800.0 | 0.2025 | 0.0374 | 0.155 | 0.285 | 0.2023 | -0.0003 | 0.0988 | 11677 | 0 |
+| 3 | 113.137 | 1131.4 | 0.1950 | 0.0280 | 0.145 | 0.260 | 0.1925 | -0.0025 | 0.0970 | 15137 | 0 |
+| 4 | 160 | 1600.0 | 0.2090 | 0.0278 | 0.155 | 0.255 | 0.2037 | -0.0053 | 0.1035 | 17484 | 0 |
+
+refinar() esta presente (herdada verbatim, conferida na secao 1c) e NAO foi chamada:
+a escada esta FECHADA em cinco degraus, e refinar seria acrescentar ponto depois de ver
+numero — exatamente o que T-117 recusou fazer e que criou esta tarefa.
+
+## 7. PODER DA VARIANTE — em quantas seeds V0 e V2 PODEM divergir (OP-118)
+
+V2 so pode mudar o argmax numa seed em que TODOS os sete W caiam em Q <= 0 ou Q === null,
+porque quem tem Q <= 0 ja fica atras de quem tem Q > 0 na ordenacao decrescente. Essa
+contagem e a chave `null` de argmaxHist sob V2, e ela e o PODER do contraste. Onde ela e
+zero, 'o mergulho sobreviveu' nao carrega informacao nenhuma.
+
+| k | A (h) | seeds com argmax nulo sob V2 (poder) | de | f19 V2 (denominador 4.000) | f19 V2 (so argmax definido) | seeds com argmax nulo sob V0 |
+|--:|--:|--:|--:|--:|--:|--:|
+| 0 | 40 | 0 | 4000 | 0.4005 | 0.4005 | 0 |
+| 1 | 56.569 | 0 | 4000 | 0.2517 | 0.2517 | 0 |
+| 2 | 80 | 5 | 4000 | 0.2023 | 0.2025 | 0 |
+| 3 | 113.137 | 30 | 4000 | 0.1925 | 0.1940 | 0 |
+| 4 | 160 | 60 | 4000 | 0.2037 | 0.2069 | 0 |
+
+Os quatro regimes de calcularQ por W e por degrau (S19), mesmas seeds:
+pos = P25>0 (Q>=1) | meio = P25<P75<0 (Q em (0;1]) | neg = P25<0<=P75 (Q<=0, o descartado) | zero = P25==0 | nulo = serie vazia
+
+A = 40 h (4000 seeds por celula):
+  W=0.5: pos 4000 | meio 0 | neg 0 | zero 0 | nulo 0
+  W=1: pos 4000 | meio 0 | neg 0 | zero 0 | nulo 0
+  W=2: pos 4000 | meio 0 | neg 0 | zero 0 | nulo 0
+  W=3: pos 3976 | meio 0 | neg 24 | zero 0 | nulo 0
+  W=5: pos 3174 | meio 6 | neg 820 | zero 0 | nulo 0
+  W=7: pos 2697 | meio 32 | neg 1271 | zero 0 | nulo 0
+  W=10: pos 2337 | meio 87 | neg 1576 | zero 0 | nulo 0
+  W com ZERO seeds no regime neg (tornam o poder impossivel neste degrau): 0.5, 1, 2
+A = 56.569 h (4000 seeds por celula):
+  W=0.5: pos 3754 | meio 2 | neg 244 | zero 0 | nulo 0
+  W=1: pos 3843 | meio 0 | neg 157 | zero 0 | nulo 0
+  W=2: pos 3783 | meio 1 | neg 216 | zero 0 | nulo 0
+  W=3: pos 3197 | meio 7 | neg 796 | zero 0 | nulo 0
+  W=5: pos 2396 | meio 62 | neg 1542 | zero 0 | nulo 0
+  W=7: pos 2024 | meio 129 | neg 1847 | zero 0 | nulo 0
+  W=10: pos 1790 | meio 193 | neg 2017 | zero 0 | nulo 0
+  W com ZERO seeds no regime neg (tornam o poder impossivel neste degrau): nenhum
+A = 80 h (4000 seeds por celula):
+  W=0.5: pos 2992 | meio 41 | neg 967 | zero 0 | nulo 0
+  W=1: pos 3073 | meio 20 | neg 907 | zero 0 | nulo 0
+  W=2: pos 3060 | meio 34 | neg 906 | zero 0 | nulo 0
+  W=3: pos 2350 | meio 86 | neg 1564 | zero 0 | nulo 0
+  W=5: pos 1857 | meio 159 | neg 1984 | zero 0 | nulo 0
+  W=7: pos 1566 | meio 239 | neg 2195 | zero 0 | nulo 0
+  W=10: pos 1425 | meio 291 | neg 2284 | zero 0 | nulo 0
+  W com ZERO seeds no regime neg (tornam o poder impossivel neste degrau): nenhum
+A = 113.137 h (4000 seeds por celula):
+  W=0.5: pos 2309 | meio 127 | neg 1564 | zero 0 | nulo 0
+  W=1: pos 2422 | meio 109 | neg 1469 | zero 0 | nulo 0
+  W=2: pos 2329 | meio 118 | neg 1553 | zero 0 | nulo 0
+  W=3: pos 1826 | meio 188 | neg 1986 | zero 0 | nulo 0
+  W=5: pos 1501 | meio 284 | neg 2215 | zero 0 | nulo 0
+  W=7: pos 1274 | meio 341 | neg 2385 | zero 0 | nulo 0
+  W=10: pos 1202 | meio 402 | neg 2396 | zero 0 | nulo 0
+  W com ZERO seeds no regime neg (tornam o poder impossivel neste degrau): nenhum
+A = 160 h (4000 seeds por celula):
+  W=0.5: pos 1822 | meio 255 | neg 1923 | zero 0 | nulo 0
+  W=1: pos 1935 | meio 241 | neg 1824 | zero 0 | nulo 0
+  W=2: pos 1861 | meio 237 | neg 1902 | zero 0 | nulo 0
+  W=3: pos 1470 | meio 304 | neg 2226 | zero 0 | nulo 0
+  W=5: pos 1257 | meio 384 | neg 2359 | zero 0 | nulo 0
+  W=7: pos 1110 | meio 437 | neg 2453 | zero 0 | nulo 0
+  W=10: pos 1061 | meio 476 | neg 2463 | zero 0 | nulo 0
+  W com ZERO seeds no regime neg (tornam o poder impossivel neste degrau): nenhum
+
+## 8. LIMITE DE ARITMETICA DE INTERVALO nos cinco degraus (RC-T-115 achado 1)
+
+Se o argmax nao perturbado estiver FORCADO por aritmetica num degrau, a fracao daquele
+degrau nao carrega evidencia amostral. RES-T-117 secao 2.3 mediu a cota inerte nos sete
+degraus de razao 2; aqui ela e remedida nos cinco desta escada.
+
+  A=40 h: Qmin(10d) = -0.2793 | Qmax(melhor rival, W=3) = +Inf | forcado: NAO
+  A=56.569 h: Qmin(10d) = -0.4493 | Qmax(melhor rival, W=0.5) = +Inf | forcado: NAO
+  A=80 h: Qmin(10d) = -0.5870 | Qmax(melhor rival, W=0.5) = +Inf | forcado: NAO
+  A=113.137 h: Qmin(10d) = -0.6949 | Qmax(melhor rival, W=0.5) = +Inf | forcado: NAO
+  A=160 h: Qmin(10d) = -0.7772 | Qmax(melhor rival, W=0.5) = +Inf | forcado: NAO
+
+## 9. C-seed — os degraus NOVOS sobre um conjunto de seeds DISJUNTO (4.001..8.000)
+
+conferencia de identidade (medirBlocosDesloc desloc=0 vs medirBlocos, A=40 h): IDENTICO (0.400500 vs 0.400500)
+
+O criterio de morte compara degraus contra 0,0178, que e a maior divergencia entre
+conjuntos de seeds medida por RES-T-117 secao 4.3 sobre a escada de razao 2. Usar aquele
+desvio nos degraus NOVOS sem o medir seria tomar a incerteza de outro ponto como se fosse
+deste. Aqui os cinco sao remedidos.
+
+| k | A (h) | V0 seeds 1..4000 | V0 seeds 4001..8000 | delta | V2 seeds 4001..8000 | poder V2 no disjunto |
+|--:|--:|--:|--:|--:|--:|--:|
+| 0 | 40 | 0.4005 | 0.3927 | -0.0078 | 0.3927 | 0 |
+| 1 | 56.569 | 0.2517 | 0.2435 | -0.0082 | 0.2435 | 0 |
+| 2 | 80 | 0.2025 | 0.2102 | +0.0077 | 0.2100 | 2 |
+| 3 | 113.137 | 0.1950 | 0.2180 | +0.0230 | 0.2162 | 20 |
+| 4 | 160 | 0.2090 | 0.2268 | +0.0178 | 0.2213 | 53 |
+
+maior |delta| entre os dois conjuntos, sobre os cinco degraus: 0.0230 (erro binomial ~0.0079; incerteza de conjunto de seeds medida por T-117: 0.0178)
+degrau de minimo no conjunto disjunto: k = 2 (A = 80 h, f19 = 0.2102)
+
+## 10. VEREDITO CONTRA O CRITERIO DE MORTE
+
+Regra de leitura fixada no item 7 das Instrucoes do bundle, ANTES de qualquer numero.
+Duas condicoes CONJUNTIVAS: a tarefa falha se as duas valerem.
+
+minimo sob V0: k = 3 (A = 113.137 h), f19 = 0.1950
+minimo sob V2: k = 3 (A = 113.137 h), f19 = 0.1925
+
+CONDICAO A (literal, governante): |minV2 - 0.2025| = |0.1925 - 0.2025| = 0.0100 <= 0.0178 ? SIM — o mergulho SOBREVIVE na variante
+CONDICAO A (secundaria, contra o minimo da PROPRIA escada sob V0): |0.1925 - 0.1950| = 0.0025 <= 0.0178 ? SIM
+CONDICAO B (julgada sobre V0): algum degrau com f19 < 0.2025 - 0.0178 = 0.1847 ? NAO — a condicao B VALE
+CONDICAO B (secundaria, sobre V2): nenhum degrau abaixo do piso
+
+CRITERIO DE MORTE: A = true E B = true => DISPARA — a tarefa FALHA no sentido pre-registrado
+
+poder do contraste V0 x V2 por degrau (seeds em que podiam divergir): 0, 0, 5, 30, 60
+poder TOTAL sobre os cinco degraus: 95 de 20000 celulas-seed
+
+## 11. SINTESE DE VERIFICACAO
+
+  PASSOU — verbatimidade contra COD-T-114
+  PASSOU — verbatimidade contra COD-T-115 (conciliada: so as modificadas declaradas diferem)
+  PASSOU — verbatimidade contra COD-T-117 (e o diff das 3 modificadas)
+  PASSOU — ground truth 4a (MED-T-114 linha a linha)
+  PASSOU — ground truth 4b (S19/S20 contra RES-T-114 3.2)
+  PASSOU — ground truth 5a (escada de 9 degraus de MED-T-115)
+  PASSOU — ground truth 5b (os 3 degraus herdados de MED-T-117)
+  PASSOU — C-zero e C-sat
+  PASSOU — identidade medirBlocosDesloc(desloc=0) x medirBlocos
+  PASSOU — nenhum degrau forcado por aritmetica de intervalo
+
+VEREDITO DE VERIFICACAO: todos os niveis passaram; os numeros acima valem
+
+tempo de relogio de parede: 1.5 s

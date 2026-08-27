@@ -12,7 +12,7 @@ atualizado_em: 2026-08-27
 **Gerado por** `node research/ferramentas/oportunidades.js fila`. Não editar à mão:
 divergência entre esta projeção e os documentos é defeito da projeção.
 
-Total: 497.
+Total: 499.
 
 A coluna **evidência** compara os digests de `medido_em` com os arquivos no disco de
 hoje: `ok` = intacta, `movida` = o que a oportunidade mediu mudou depois de ela ser
@@ -292,6 +292,8 @@ não aferível por declaração. `movida` bloqueia a triagem até alguém reler 
 | OP-496 | `defeito` | aberta | — | T-049, rito de conformidade por sub-agente-1-i | 2026-08-27 | [[research/oportunidades/OP-496-res-t-049-fecha-em-concluida-com-o-front-matter-declarando-b]] |
 | OP-497 | `defeito` | aberta | — | T-116 / rodada agente-3 2026-08-27 | 2026-08-27 | [[research/oportunidades/OP-497-escalada-por-esgotamento-nomeia-t-116-e-aloca-sub-agente-3-d]] |
 | OP-498 | `defeito` | aberta | — | T-116 (ordem de diretor por esgotamento em em_conformidade, agente-1, 2026-08-27) | 2026-08-27 | [[research/oportunidades/OP-498-a-escalada-por-subator-nao-alcanca-a-tarefa-que-a-justificou]] |
+| OP-499 | `defeito` | aberta | — | T-117 (RES-T-117 secao 4.3; proposta 2, confirmada por agente-2) | 2026-08-27 | [[research/oportunidades/OP-499-o-nivel-absoluto-de-f19-no-patamar-carrega-incerteza-de-conj]] |
+| OP-500 | `defeito` | aberta | — | RC-T-117 achado 1 (parecer de agente-2 contra T-117) | 2026-08-27 | [[research/oportunidades/OP-500-res-t-115-e-res-t-117-chamam-o-valor-de-c-sat-a-1-000-h-de-p]] |
 
 ## Aceitas
 

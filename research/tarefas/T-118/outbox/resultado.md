@@ -463,3 +463,332 @@ aplicar a licao so aos outros.
   da janela que `RC-T-114` achado 1 caracteriza como **transiente de retomada** de uma parada
   de `64,04 h` — backlog drenando, nao fila chegando. Uso a caracterizacao do parecer e nao a
   de `RES-T-114` secao 7.5.
+
+## 4. N0 — controle de estrutura, dedutivo
+
+| medida | resultado | comparacao |
+|---|---|---|
+| admissivel por `C1` contiguo | 25 de 25 | identico a `RES-T-116` secao 4 |
+| admissivel por `C1` sufixo | 25 de 25 | identico |
+| admissivel por `C1` prefixo | 5 de 25 | identico (as 5 saturadas) |
+| `mediana_t n` nao-decrescente em `W` | 25 de 25 | identico |
+| grades degeneradas | 0 | identico |
+| grades saturadas | 5 (`G1, S18, S19, S20, S21`) | identico |
+| **`argmax_Q` igual a `argmax_A`** | **20 de 25** | novo |
+| divergencia `Q` cheia contra `Q` a duas casas no argmax | **0 de 25** | novo |
+| corte ESTRITAMENTE a esquerda do `argmax_Q` | 9 de 25 | novo |
+| corte a esquerda OU IGUAL ao `argmax_Q` | 11 de 25 | novo |
+
+Como `C1` nao mudou, as seis primeiras linhas sao **conferencia** e nao resultado, e e ai que a
+reproducao se mostra: batem todas.
+
+**`RC-T-116` achado 3, atendido.** Aquele parecer mede que a linha *"corte a esquerda do
+argmax"* do instrumento de T-116 contava `11` onde estritamente a esquerda eram `9`, porque o
+teste era `<=` e nao `<`. Publico **as duas contagens separadas** — 9 estritamente, 11
+inclusive — em vez de herdar o defeito ou de corrigi-lo em silencio.
+
+**A decisao de arredondamento de `Q` (pre-registro 1.4) ficou SEM USO.** A precisao cheia e a
+de duas casas dao o mesmo argmax em 25 de 25 grades e o mesmo segundo colocado em 25 de 25.
+Dediquei um paragrafo do pre-registro a escolher qual governa, e a escolha nao chegou a ser
+exercida. Digo isso para que ninguem leia a secao 1.4 como se tivesse trabalhado.
+
+**`argmax_Q` difere de `argmax_A` em 5 das 25 grades.** Quatro delas trocam o LADO do veredito
+— `S1` e `S5` entram em positivo, `S9` e `S10` saem. Trocar a estatistica muda o argmax em
+poucas grades, e muda o veredito em ainda menos.
+
+## 5. N1 — o modelo nulo, o poder, e o que ele NAO decide
+
+`theta` por grade = fracao de 200 seeds em que o `argmax_Q` sob permutacao de rotulo cai num
+`W` que `C1` reprova, com `n` e `C1` reais.
+
+- **`theta` sobre as 25 grades: media `0,2544` mais ou menos `0,1830`; min `0,000`; max
+  `0,585`;**
+- **`delta` medio (real menos `theta`): `+0,3056`;**
+- **grades NAO informativas** (`theta` fora de `[0,05; 0,95]`, o limiar do pre-registro 1.9):
+  **5** — `G1`, `S18`, `S19`, `S20`, `S21`, com `theta = 0,000`.
+
+### 5.1 O `theta = 0,000` das cinco e por construcao, nao por medicao
+
+Sao exatamente as 5 grades saturadas. Onde `C1` admite os sete `W`, o conjunto dos reprovados
+e vazio e o argmax permutado **nao pode** cair num `W` reprovado: `theta = 0` sai da
+aritmetica, nao do dado. Elas entram na media e a puxam para baixo. **A media de `theta` sobre
+as 20 grades informativas e `0,3180`**, e reporto as duas em vez de escolher a que me convem.
+
+### 5.2 O RECUO — `delta` nao decide o que esta em jogo, e o parecer que diz isso nomeia esta tarefa
+
+`RC-T-116` achado 2 (`maior`, **aberto**) mede que um `delta` construido assim nao discrimina
+entre *"`C1` interage com a selecao"* e *"a regua quebra justamente onde `C1` corta"*, porque
+o nulo destroi exatamente a associacao entre `W` e `s` que a explicacao rival identifica como
+o mecanismo — um `delta` positivo e **predito** pela rival, nao excluido por ela.
+
+**Isso vale integral para o meu `delta = +0,3056`, e eu o repito porque a tentacao aqui e
+maior:** o meu `delta` e sobre `Q`, e seria comodo apresentar *"o efeito sobrevive sob uma
+estatistica insensivel ao minimo, e ainda por cima bate o nulo"*. A secao 7.1 abaixo mostra que
+a premissa dessa frase e falsa em parte das grades. **O que separa as duas leituras nesta
+tarefa e a troca de estatistica, nao o nulo**, e nenhum numero de N1 deve ser lido como se
+separasse.
+
+### 5.3 A distribuicao da intersecao sob o nulo
+
+Pre-registrada em 1.9, e e o que `RC-T-114` achado 2 obriga para qualquer limiar:
+
+- intersecao sob o nulo, 200 seeds: **media `5,290` mais ou menos `1,930`; min `1`; max `11`**;
+- **fracao de seeds em que o meu criterio de sucesso (`<= 11`) seria satisfeito POR ACASO:
+  `1,0000`** — isto e, **em 200 de 200 seeds**. O meu criterio de sucesso era satisfeito pelo
+  nulo em toda realizacao, e portanto **nao valia quase nada como criterio**. Publico o numero
+  ao lado do carimbo, como o achado obriga, e ele e contra mim: o criterio que eu nao satisfiz
+  era um criterio que o acaso satisfaria sempre;
+- fracao de seeds em que o criterio de MORTE (`>= 12`) dispararia sob o nulo: **`0,0000`** —
+  0 de 200. O valor observado, 12, esta **fora** da faixa inteira do nulo (max 11).
+
+**Ressalva obrigatoria:** as 25 grades nao sao independentes (`G2` contido em `G3`; `S_k`
+deslizantes com 4 de 5 instantes comuns), entao os dois numeros sao indicativos e **nao sao um
+teste** (`RC-T-107` achado 1).
+
+## 6. Os controles do papel secao 4 que NAO se aplicam
+
+Nao ha medicao de dependencia nesta tarefa — nem correlacao, nem informacao mutua, nem `R2`,
+nem qui-quadrado. Shuffle-como-controle-de-marginal, jitter `sigma = 0,1` e sensibilidade a
+binning **nao se aplicam**, e digo isso em vez de omitir. O piso de 20 seeds para dado sorteado
+se aplica e esta excedido: 200.
+
+## 7. Anomalias, reportadas antes de interpretar (papel, secao 7)
+
+### 7.1 `Q` TAMBEM e uma divisao pelo piso de resolucao — em 3 das 12 grades da intersecao
+
+**Este e o achado mais importante desta rodada, e ele corre contra a premissa da propria
+tarefa.**
+
+`T-118` existe porque `RES-T-116` secao 7.1 propos `Q` como a estatistica *"insensivel ao
+minimo"*. Medido aqui: **`Q` e insensivel a UM valor no piso de resolucao, e nao e insensivel
+a DOIS.**
+
+Para cada grade, a serie de `s` do `argmax_Q`, onde cai o quartil inferior, e quantos dos
+valores validos estao em `0,1 h`:
+
+| grade | `argmax_Q` | serie `s` do argmax | `p25` | `p75` | `Q` | valores em `0,1` | na intersecao |
+|---|--:|---|--:|--:|--:|--:|:-:|
+| **`S12`** | 2 | `8,8 / 7,4 / 9,5 / 0,1 / 0,1` | **`0,1000`** | 8,8000 | **88,0000** | **2 de 5** | **sim** |
+| **`S13`** | 2 | `7,4 / 9,5 / 0,1 / 0,1` | **`0,1000`** | 7,9250 | **79,2500** | **2 de 4** | **sim** |
+| **`S14`** | 2 | `9,5 / 0,1 / 0,1` | **`0,1000`** | 4,8000 | **48,0000** | **2 de 3** | **sim** |
+| `S8` | 1 | `1,4 / 2 / 2,7 / 3,2 / 0,1` | 1,4000 | 2,7000 | 1,9286 | 1 de 5 | sim |
+| `S11` | 2 | `1,8 / 8,8 / 7,4 / 9,5 / 0,1` | 1,8000 | 8,8000 | 4,8889 | 1 de 5 | sim |
+| `S15` | 3 | `8,8 / 8,8 / 7,4 / 9,5 / 0,1` | 7,4000 | 8,8000 | 1,1892 | 1 de 5 | sim |
+| `S17` | 3 | `7,4 / 9,5 / 0,1 / 39,2 / 50,5` | 7,4000 | 39,2000 | 5,2973 | 1 de 5 | sim |
+| `S16` | 2 | `0,1 / 48,2` (m = 2) | 12,1250 | 36,1750 | 2,9835 | 1 de 2 | sim |
+| `G3` | 1 | 19 valores validos | 1,2000 | 40,8500 | 34,0417 | 1 de 19 | sim |
+| `S6` | 0,5 * | `1,5 / 1 / 1,3 / 3,2 / 4` | 1,3000 | 3,2000 | 2,4615 | **0 de 5** | sim |
+| `S7` | 0,5 * | `1 / 1,3 / 3,2 / 4` | 1,2250 | 3,4000 | 2,7755 | **0 de 4** | sim |
+| `S22` | 0,5 * | `44,2 / 42 / 8 / 10,5` | 9,8750 | 42,5500 | 4,3089 | **0 de 4** | sim |
+
+**O que era esperado:** que `Q`, sendo razao de quantis, nao fosse movida por um valor no piso.
+**O que foi observado:** que em `S12`, `S13` e `S14` o proprio `p25` **vale `0,1000`**, e `Q` e
+literalmente `P75` dividido por `0,1` — a mesma divisao pelo piso que `A` fazia, deslocada do
+minimo para o quartil. **Por que e estranho:** porque a tarefa inteira supoe que `Q` nao faz
+isso, e a suposicao esta escrita no `objetivo` (*"`Q = P75/P25` ... insensivel ao minimo"*).
+
+**O teste que distingue bug de fenomeno, e ele e aritmetico e eu o fiz:** com quantil tipo 7
+sobre `m` pontos, `p25` cai na posicao `h = (m-1)/4` do vetor ordenado. Para `m <= 5` isso da
+`h <= 1`, entao **`p25` pousa no piso sempre que ao menos DOIS dos `m` valores validos estao em
+`0,1`**, e nunca quando so um esta. Confere com a tabela em 12 de 12 casos: as tres com dois
+valores no piso tem `p25 = 0,1000`; as cinco com um valor no piso tem `p25` entre `1,4` e
+`7,4`; as tres com zero tem `p25` entre `1,225` e `9,875`. **Nao e bug: e a aritmetica do
+estimador com amostra de tamanho 3 a 5.**
+
+`S16` e a excecao aparente e nao e excecao: tem **1 de 2** valores no piso, mas com `m = 2` o
+quantil interpola (`p25 = 0,1 + 0,25 x (48,2 - 0,1) = 12,125`), e por isso escapa. Uma amostra
+de dois pontos nao tem quartil no sentido usual, e `RES-T-116` secao 7.1 ja registrava `S16`
+com `m = 2`.
+
+**Isto corta nos dois sentidos, e os dois vao ditos:**
+
+- **contra o resultado:** das 12 grades da intersecao, **3 sobrevivem sob um `Q` que e ele
+  proprio uma divisao pelo piso de resolucao**. Se a pergunta for *"o efeito sobrevive a uma
+  regua que nao quebra no piso?"*, a resposta honesta e **9 de 14**, e `9 < 12`;
+- **a favor do resultado, e este e o lado que sustenta o veredito:** **9 das 14 sobrevivem com
+  `p25` limpo**, entre elas `S6`, `S7` e `S22`, que nao tem valor nenhum no piso, e `G3`, que
+  tem 1 em 19. O efeito **nao** e inteiramente artefato da regua;
+- **e nao me autoriza a escapar do criterio de morte.** A quantidade pre-registrada e a
+  intersecao, ela vale 12, o limiar e 12. O `9 de 14` e **post-hoc**: eu o construi depois de
+  ver o numero. Vai como anomalia e como proposta de tarefa, **nunca** como veredito
+  alternativo. Trocar de metrica depois de ver o resultado e exatamente o vicio que o
+  pre-registro existe para impedir, e o fato de a troca me favorecer e a razao de eu nao a
+  fazer.
+
+### 7.2 A borda 2 do pre-registro OCORREU — `Q` indefinido em 5 grades
+
+`Q` indefinido (`m = 0`, nenhum instante com `s` nao nulo) ocorreu em **5 grades e 8 pares
+(grade, `W`)**: `S11`:{0,5}, `S12`:{0,5}, `S13`:{0,5 e 1}, `S14`:{0,5 e 1}, `S15`:{0,5 e 1}.
+Pela convencao pre-registrada em 1.5, esses `W` ficam fora da ordenacao e nao podem ser argmax.
+**A convencao trabalhou**, ao contrario da de 1.4.
+
+**A borda 1 (`Q` infinito, `p25 = 0`) NAO ocorreu** em nenhuma das 25 grades, e digo isso em
+vez de deixar a convencao parecer que trabalhou. Note a proximidade desconfortavel com a secao
+7.1: `p25 = 0` daria `Infinity` e o `W` seria **silenciosamente descartado** da ordenacao;
+`p25 = 0,1` da `88` e o `W` vira **argmax**. **A distancia entre ser descartado e ser escolhido
+e um decimo de hora**, e qual dos dois acontece depende de `horas()` arredondar para `0,0` ou
+para `0,1`.
+
+### 7.3 A borda 3 nao ocorreu e a borda 4 ocorreu
+
+Nenhuma grade degenerada (`C1` reprova os sete `W`): 0 de 25, como em T-116. Saturadas: 5, as
+mesmas 5. Nenhuma das duas e resultado — `C1` esta fixo — e ambas sao conferencia.
+
+### 7.4 As duas grades que saem sao grades em que o gargalo troca
+
+`RC-T-116` achado 4 mede que o gargalo troca de estado dentro de 5 das 14 grades positivas e
+que `RES-T-116` nunca reportou isso por grade. Nesta entrega a linha `gargalo por instante`
+esta impressa em **todas as 25 grades** da saida bruta. E as duas grades que saem de `POS_Q`
+sao das que trocam: `S9` vai `criada / criada / criada / contexto_pendente / contexto_pendente`
+e `S10` vai `criada / criada / contexto_pendente / contexto_pendente / contexto_pendente`.
+
+**Nao afirmo que uma coisa causa a outra.** Afirmo que estao juntas nas duas unicas grades que
+mudam de lado nessa direcao, que ninguem mediu se a coincidencia e sistematica, e que com duas
+grades nao ha como medir.
+
+### 7.5 A grade primaria ja discordava, e ninguem tinha olhado
+
+No unico ponto em que `A` e `Q` estao os dois publicados — a grade primaria, do conjunto
+definidor — o argmax de `Q` e `W = 2d` e o de `A` e `W = 3d`. Os dois sao admissiveis por `C1`,
+entao a discordancia nao tinha consequencia e passou em branco. Os dois valores estao em
+`RES-T-106` secao 4 e em `RES-T-107` secao 3.2 desde que as duas entregas existem; a **soma**
+deles — que os argmax discordam — nao aparece em nenhuma das duas.
+
+### 7.6 O resultado positivo de `RES-T-114` fica LIMPO do artefato da secao 7.1, e isso nao era pergunta minha
+
+`RES-T-114` secao 3.1 mede que o argmax de `Q` e inadmissivel por `C2` em `S19` e `S20`, e esse
+e o unico resultado positivo daquela entrega. A secao 7.1 acima poe sob suspeita qualquer
+argmax de `Q` cujo `p25` esteja no piso de resolucao, entao o mesmo teste alcanca `S19` e `S20`.
+Medido aqui, na mesma passagem:
+
+| grade | `argmax_Q` | serie `s` do argmax | `p25` | `p75` | `Q` | valores em `0,1` |
+|---|--:|---|--:|--:|--:|--:|
+| `S19` | 10 | `7,4 / 13,7 / 17,8 / 25 / 25` | 13,7000 | 25,0000 | 1,8248 | **0 de 5** |
+| `S20` | 10 | `13,7 / 17,8 / 25 / 25 / 25` | 17,8000 | 25,0000 | 1,4045 | **0 de 5** |
+
+**Zero valores no piso nas duas.** O positivo de `RES-T-114` nao e do tipo que a secao 7.1
+derruba. Registro porque o achado 7.1 alcanca aquela entrega por construcao e seria omissao
+levantar a suspeita e nao dizer que, medida, ela nao pega — e porque `S19` e `S20` sao janelas
+de `10d`, com `m = 5` cheio, que e o regime oposto ao das tres grades contaminadas
+(`m` de 3 a 5 e `W = 2d`).
+
+## 8. O que a medicao NAO autoriza a concluir
+
+- **nao autoriza dizer que `C1` deva permanecer no criterio `C`.** Mede que a interacao entre
+  `C1` e a selecao sobrevive a troca de `A` por `Q` em 12 das 14 grades; nao mede se a selecao
+  que `C1` produz e melhor. *"Qual `W` e o certo"* nao esta nesta tarefa e nao tem criterio
+  publicado que o decida;
+- **nao autoriza dizer que `C1` deva sair.** Nenhum numero aqui e sobre a qualidade da selecao;
+- **nao autoriza dizer que a anomalia 7.1 de `RES-T-116` estava errada.** Ela estava certa
+  sobre `A` — `S9` e `S10` caem exatamente pelo mecanismo que ela nomeou — e errada so sobre a
+  **suficiencia** do remedio que propos. Sao coisas diferentes e a diferenca vai dita;
+- **nao autoriza ler `12/14` como taxa.** As 25 grades nao sao independentes e as 12 sao **2
+  episodios** (secao 3.5);
+- **nao autoriza tratar `9 de 14` como o resultado.** E quantidade post-hoc (secao 7.1);
+- **nao autoriza conclusao sobre instantes posteriores a `2026-08-26T14:05:36,457Z`**, que nao
+  existem no dado congelado;
+- **nao autoriza nada sobre o piso `10`.** Ele ficou fixo aqui. `RC-T-116` achado 1 mede que a
+  contagem de referencia varia de 9 a 15 entre os pisos 9 e 11, e `T-119` e quem varre;
+- **nao autoriza nada sobre `C2`.** T-118 nao mediu `C2` e `RES-T-113` e `RC-T-113` foram
+  deliberadamente excluidos do bundle (manifesto, Exclusoes).
+
+## 9. Classificacao (papel, secao 8)
+
+**Estado de execucao: `falhou`.** E `falhou` **por criterio de morte pre-registrado**, nao por
+erro: a execucao foi valida, o ground truth reproduziu 82 de 82, todas as conferencias
+cruzadas bateram, e a quantidade que o criterio nomeia foi medida e vale **12**, contra um
+limiar de **12**.
+
+**Rigor alcancado: R2.** Uma cadeia congelada, uma configuracao, replay determinista mais um
+nulo de 200 seeds. Nao sobe a R3 porque nao ha segunda fonte de dados nem implementacao
+independente: o meu programa herda o instrumento de T-116 por copia verbatim, e uma reproducao
+que compartilha o codigo nao e reproducao independente.
+
+**O que vale desta entrega, e e pouco e especifico:**
+
+1. **a medicao da intersecao: `12` de `14`**, com `POS_Q` de tamanho 14 e composicao diferente,
+   e as quatro grades que trocam de lado nomeadas (`S9`, `S10` saem; `S1`, `S5` entram). Isto
+   e o que a tarefa pediu e e o que fecha a duvida de `RES-T-116` secao 7.1;
+2. **a secao 7.1: `Q` nao e imune ao piso de resolucao quando dois de `m <= 5` valores caem
+   nele**, com a regra aritmetica que diz exatamente quando (`h = (m-1)/4`). Isto **nao** foi
+   pedido, corre contra a premissa da tarefa, e e o que eu levaria adiante;
+3. **a anomalia de processo da secao 2.1**: o ground truth obrigatorio no output pegou uma
+   implementacao errada que produzia tabelas de aparencia normal.
+
+**O que NAO vale, e digo antes que alguem me credite:**
+
+- **o meu criterio de sucesso nao valia nada**: o nulo o satisfazia em 200 de 200 seeds (secao
+  5.3). Que eu nao o tenha satisfeito diz alguma coisa; que eu o tivesse satisfeito nao diria;
+- **as minhas duas predicoes foram falseadas** (secao 3.1), e nem sequer eram apostas
+  arriscadas: a secao 1.1 registra que as duas metades da resposta ja estavam publicadas neste
+  bundle;
+- **`delta = +0,3056` nao decide** entre as duas leituras (secao 5.2), por `RC-T-116` achado 2.
+
+## 10. Limitacoes e o que ficou fora do escopo
+
+- **o filtro esta sob dois pareceres bloqueantes abertos** (secao 0.1). Se `RC-T-106` ou
+  `RC-T-072` derrubarem as suas origens, `C1` muda de definicao e este resultado cai junto;
+- **o conjunto de referencia `POS_A` e instavel a um degrau do piso** (`RC-T-116` achado 1,
+  aberto): 9 grades no piso 9, 14 no 10, 15 no 11. Todo numero desta entrega e do piso 10;
+- **a intersecao de 12 esta a uma grade do limiar**, e a grade critica e `S8`, com 3,3% de
+  margem em `Q` (secao 3.4). Uma grade a menos e o criterio nao dispararia;
+- **3 das 12 tem `p25` no piso de resolucao** (secao 7.1). A leitura limpa e 9 de 14, e e
+  post-hoc;
+- **`S1` e `S5`, as duas novas positivas, decidem-se por 7,9% e 1,4%** (secao 3.3);
+- **o regime e um transiente de retomada de uma parada de `64,04 h`** (`RC-T-114` achado 1), e
+  `S15`, `S16`, `S17` vivem dentro dele;
+- **nao ha reproducao independente.** O instrumento e copia verbatim; ver secao 9;
+- **fora do escopo, por decisao de montagem e nao por esquecimento:** varrer o piso de `C1`
+  (`T-119`); medir `C2`; refazer ou estender a perturbacao de `0,05 h` de `RES-T-115`; decidir
+  se `C1` fica ou sai; comparar `A` e `Q` fora das 25 grades pre-registradas;
+- **exclusoes do bundle que um critico deve olhar** (manifesto, secao Exclusoes): `medicao.txt`
+  de T-116, `retrospectiva.js`, `RES-T-113` mais `RC-T-113`, `medir-c2-selecao.js`, `replay.js`,
+  `varredura_w.txt`, `RES-T-047`. Nenhuma delas fornece numero usado aqui, e a montagem
+  declarou o porque de cada uma. A que eu proprio olharia com mais cuidado e `medicao.txt` de
+  T-116: ela traria a mediana de `n` por `W` por grade, e o meu cross-check do lado `C1` foi
+  contra a tabela ja agregada de `RES-T-116` secao 3, nao contra os valores brutos.
+
+## 11. Transferencia (papel, secao 8)
+
+**A estrutura abstrata deste resultado se aplica a outra frente? SIM.**
+
+**Estrutura abstrata:** *quando um instrumento discretiza a sua saida com um piso `p`, toda
+estatistica que divide por um estimador de posicao baixa herda o piso — e o que muda de
+estatistica para estatistica nao e SE ela herda, e QUANTAS observacoes no piso sao precisas
+para que herde.* Para `A = max/min` basta **uma**; para `Q = P75/P25` com quantil tipo 7 e
+`m <= 5` bastam **duas**; para um `P90/P10` bastariam mais. Trocar de estatistica move o
+limiar, nao remove a doenca; o que a removeria e mudar a resolucao do instrumento ou exigir
+`m` grande.
+
+**Frentes candidatas:**
+
+1. **qualquer outra razao de posicao sobre `media_recente_horas`** — a mesma `horas()`, o
+   mesmo piso de `0,1 h`, e as mesmas amostras de 3 a 5 pontos. Custo real: baixo, e o mesmo
+   replay. Risco de falsa analogia: **baixo**, porque e literalmente o mesmo instrumento e o
+   mesmo dado;
+2. **`C2` e a cobertura**, que e uma razao `n/total` e nao tem piso de arredondamento — a
+   estrutura **nao** transfere para la, e dizer isso e parte do achado;
+3. **o legado de teoria dos numeros**, onde constantes sao medidas como razoes sobre
+   contagens discretizadas. Custo real: alto (corpus fora deste bundle, `C-043` esta sob
+   `RC-C-043` com achado aberto). Risco de falsa analogia: **ALTO** — la o piso vem de
+   truncamento de ponto flutuante e nao de arredondamento deliberado a uma casa, e as amostras
+   sao de dezenas de pontos, nao de tres. **Nao proponho essa transferencia**; registro-a para
+   que quem a quiser saiba que ela foi considerada e por que foi recusada.
+
+**Transferencia gera hipotese, nao prova.** Nada aqui mede nenhuma das tres frentes.
+
+## 12. Preflight
+
+`npm run research:preflight` rodado ao final desta rodada; resultado registrado na transicao.
+
+## 13. O que este resultado NAO afirma
+
+Nao afirma que `C1` deva ficar ou sair. Nao afirma que `Q` seja melhor ou pior que `A`. Nao
+afirma que a anomalia 7.1 de `RES-T-116` estivesse errada — afirma que o remedio que ela propos
+e parcial. Nao afirma nada sobre o piso `10`, sobre `C2`, ou sobre instantes fora da cadeia
+congelada. Nao promove claim, e nao pede promocao de nenhum.
+
+**O registro desta falha e o que fecha a duvida que `RES-T-116` secao 7.1 deixou aberta**, que
+e literalmente o que o `criterio_de_morte` diz que ela fecharia: a interacao entre `C1` e a
+selecao **nao** e artefato do minimo de `A`. Sobrevive a troca de estatistica em 12 das 14
+grades, e em 9 das 14 sob uma `Q` cujo quartil inferior nao toca o piso de resolucao.

@@ -3,22 +3,22 @@ id: research.projecao.fila-zeladoria
 tipo_documento: operacao.fila
 estado_documental: ativo
 autoria: Guilherme Farias Lima
-criado_em: 2026-08-26
-atualizado_em: 2026-08-26
+criado_em: 2026-08-27
+atualizado_em: 2026-08-27
 ---
 
 # Fila de zeladoria
 
 > Projecao regeneravel por `node research/ferramentas/zeladoria.js fila`. Nao edite.
 
-**Abertas: 1.** Esta fila termina toda rodada em zero — ver
+**Abertas: 0.** Esta fila termina toda rodada em zero — ver
 [[research/governanca/papeis/zelador.md]].
 
 | item | alvo do conserto | titulo |
 |---|---|---|
-| Z-015 | `diretor.md` | diretor.md secao 6 proibe rodar oportunidades.js diretamente, mas DESPERTAR.md 5.5 e o portao BLOQUEIO_SEM_ACHADO exigem um OP-NNN existente para bloquear: todo diretor que receba ordem de destravar e conclua por bloquear tem de violar uma das duas |
+| — | — | *fila zerada* |
 
-## Fechadas: 14
+## Fechadas: 15
 
 Ficam listadas para que `promovida` sem oportunidade seja visivel — ver `F6`.
 
@@ -38,3 +38,4 @@ Ficam listadas para que `promovida` sem oportunidade seja visivel — ver `F6`.
 | Z-012 | promovida | `OP-477` |
 | Z-013 | promovida | `OP-484` |
 | Z-014 | promovida | `OP-485` |
+| Z-015 | promovida | `OP-487` |

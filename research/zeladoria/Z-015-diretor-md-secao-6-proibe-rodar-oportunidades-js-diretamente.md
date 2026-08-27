@@ -3,11 +3,13 @@ id: Z-015
 tipo_documento: operacao.fila
 estado_documental: ativo
 autoria: Guilherme Farias Lima
-estado: aberta
+estado: promovida
 alvo: diretor.md
 origem: T-078 (ordem de diretor por muro, sub-agente-2-c, 2026-08-26)
+ator_fechamento: agente-2
+op: OP-487
 criado_em: 2026-08-26
-atualizado_em: 2026-08-26
+atualizado_em: 2026-08-27
 ---
 
 # Z-015 — diretor.md secao 6 proibe rodar oportunidades.js diretamente, mas DESPERTAR.md 5.5 e o portao BLOQUEIO_SEM_ACHADO exigem um OP-NNN existente para bloquear: todo diretor que receba ordem de destravar e conclua por bloquear tem de violar uma das duas

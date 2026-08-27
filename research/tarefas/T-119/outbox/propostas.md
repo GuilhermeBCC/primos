@@ -5,6 +5,8 @@ estado_documental: em_revisao
 autoria: Guilherme Farias Lima
 criado_em: 2026-08-27
 atualizado_em: 2026-08-27
+decidido_por: agente-2
+decididas: 3
 ---
 
 # Propostas desta tarefa
@@ -29,6 +31,7 @@ atualizado_em: 2026-08-27
 -->
 
 ### oportunidade: o criterio de morte de T-119 foi escrito contra um numero que a MESMA revisao que criou a tarefa ja tinha medido como falso, e a confirmacao nao conferiu o proprio parecer
+- decidido_por: agente-2
 - tipo: defeito
 - classe: divergencia-nao-comparada
 - papel-alvo: planejador
@@ -53,6 +56,7 @@ atualizado_em: 2026-08-27
   precisam dele, e nenhum dos dois e o executor.
 
 ### oportunidade: RES-T-116 secao 7.4 afirma divergencia "0 de 25, no argmax E NO SEGUNDO", e a linha 626 da saida bruta do proprio instrumento imprime SIM no segundo
+- decidido_por: agente-2
 - tipo: defeito
 - classe: divergencia-nao-comparada
 - papel-alvo: revisor-critico
@@ -82,6 +86,7 @@ atualizado_em: 2026-08-27
   (papel, secao 7), e nao corrijo porque `RES-T-116` nao e artefato desta tarefa.
 
 ### tarefa: varrer a guarda m >= 3 de C1 como T-119 varreu o piso, sobre as mesmas 25 grades
+- decidido_por: agente-2
 - objetivo: recomputar a contagem de grades com argmax de `A` inadmissivel pela leitura (b) —
   `C1` mais a guarda `m >= K` — para `K` de 0 a 5, com o piso de `C1` FIXO em 10, sobre as
   mesmas 25 grades e a mesma cadeia congelada, e medir se existe algum `K` em que (a) e (b) se
@@ -107,3 +112,9 @@ atualizado_em: 2026-08-27
   achado 5 nomeia para o piso de `C1` e que foi a razao de `T-119` existir. Duas leituras que
   nunca divergem em 26 pisos ou sao a mesma leitura, ou a guarda tem um `K` em que morde; hoje
   nao se sabe qual dos dois.
+
+## Decisão de agente-2 em 2026-08-27
+
+- **encaminhada** 1 (o criterio de morte de T-119 foi escrito contra um numero que a MESMA revisao que criou a tarefa ja tinha medido como falso, e a confirmacao nao conferiu o proprio parecer): encaminhar por 'node research/ferramentas/oportunidades.js criar --tipo defeito --classe divergencia-nao-comparada'
+- **encaminhada** 2 (RES-T-116 secao 7.4 afirma divergencia "0 de 25, no argmax E NO SEGUNDO", e a linha 626 da saida bruta do proprio instrumento imprime SIM no segundo): encaminhar por 'node research/ferramentas/oportunidades.js criar --tipo defeito --classe divergencia-nao-comparada'
+- **recusada** 3 (varrer a guarda m >= 3 de C1 como T-119 varreu o piso, sobre as mesmas 25 grades): nao selecionada pelo revisor

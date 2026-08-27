@@ -1,0 +1,593 @@
+---
+id: RES-T-119
+tipo_documento: pesquisa.resultado
+estado_documental: final
+autoria: Guilherme Farias Lima
+gerado_por: agente-cientifico
+tarefa_id: T-119
+bundle_id: bundle:49f45be2-68b5-4c9d-92ec-40d970c1de2d
+---
+
+# RES-T-119 — a curva do piso de C1 nos 26 inteiros de 5 a 30, e o maior salto do eixo inteiro esta exatamente em 9 -> 10
+
+## 1. O que vem ANTES do primeiro numero meu
+
+As Instrucoes secao 2 obrigam esta secao a existir e a vir primeiro. Ela nao e formalidade:
+tres coisas desta entrega ja eram sabidas na montagem, e apresenta-las como resultado seria a
+forma mais barata de fabricar um carimbo.
+
+### 1.1 O criterio de morte NAO PODE disparar, e isso era sabido na montagem
+
+O criterio, integral do front matter de `tarefa.md`:
+
+> *"se a contagem ficar entre 13 e 15 em toda a faixa de piso de 5 a 30, entao o valor `10` nao
+> e um ponto especial e a fragilidade que a secao 7.3 registra nao tem consequencia, e a tarefa
+> **falha** por medir uma sensibilidade que nao existe."*
+
+`RC-T-116` achado 1 — `maior`, ABERTA, congelada neste bundle — ja publicava `contagem(9) = 9`.
+`9` esta fora da faixa `[13, 15]` e o piso `9` esta dentro da faixa varrida `5..30`. **O
+antecedente do criterio e falso antes desta medicao.** Nao reescrevi o criterio (papel, secao
+10: alterar criterio depois de aceitar e proibido); avaliei-o literal e o veredito e:
+
+**CRITERIO DE MORTE: NAO DISPARA — e o nao-disparo NAO E EVIDENCIA DE NADA.** Uma tarefa que
+nao pode falhar pelo proprio criterio nao produz, ao nao falhar, informacao alguma. A secao 9
+repete isso ao lado do carimbo. O defeito de formulacao esta proposto como oportunidade em
+[`outbox/propostas.md`](propostas.md), com `papel_alvo: planejador` — eu **proponho**, quem
+cria e o revisor (papel, secao 9.5).
+
+Medido nesta rodada: dos 26 pisos, a contagem fica dentro de `[13, 15]` em **7** — `p = 10`
+(`14`) e `p = 11..16` (`15`) — e **fora em 19**. O antecedente do criterio falha em 19 dos 26
+pontos do eixo, e nao apenas no `9` que `RC-T-116` ja tinha medido.
+
+### 1.2 Os tres pontos da curva que ja existiam sao GROUND TRUTH, nao achado
+
+`(9, 9)`, `(10, 14)` e `(11, 15)`, com os conjuntos de grades nomeados, sao de `RC-T-116`
+achado 1. O meu programa reproduz os tres **conjunto a conjunto**, e a reproducao esta na secao
+0.3 da saida bruta. Sao 3 dos 26 pontos; **23 nao existiam em lugar nenhum**, e sao o produto
+desta tarefa.
+
+Tambem ja eram sabidos, e aparecem aqui como reproducao e nao como descoberta: as cinco grades
+com `mediana_t n` do argmax igual a `9` (`G3`, `S11`, `S15`, `S17`, `S22`); as duas celulas
+`(grade, W)` exatamente em `10` (`G1` em `W = 0,5d`, `S6` em `W = 1d`); `S15` ser a testemunha
+do `passou` de T-116 e estar entre as cinco; as 6 grades de gargalo misto de `RC-T-116` achado
+4.
+
+### 1.3 O que esta curva herda, e que nao e limitacao minha
+
+- **`C1` e o piso `10` sao definidos em `RES-T-106` secao 1.4, entrega sob parecer BLOQUEANTE
+  aberto (`RC-T-106`).** Se `RC-T-106` derrubar `RES-T-106`, o objeto que esta curva varre muda
+  de definicao e a curva cai junto;
+- **`RES-T-072`, de onde o `10` veio, tambem esta sob parecer BLOQUEANTE aberto (`RC-T-072`).**
+  `RES-T-106` secao 1.4 declara o motivo da adocao: *"Adoto de proposito o mesmo piso do criterio
+  de morte, para que admissibilidade e morte sejam a MESMA medicao e eu nao introduza um segundo
+  piso conveniente"*. Isso e conveniencia declarada de outra tarefa, nao constante medida, e
+  `RC-T-106` achado 5 ja mede que o duplo uso e defeito. **E a razao de a varredura existir**;
+- **`RC-T-116` esta ABERTA contra a entrega-mae** e o achado 1 dela corrige um numero de
+  `RES-T-116` secao 7.3. Onde parecer e entrega divergem, usei o **parecer**;
+- **`A` esta declaradamente quebrada como regua, e eu a uso assim mesmo.** `RES-T-116` secao 7.1
+  mede que em 11 das 14 positivas do piso `10` o `A` do argmax e uma divisao por `0,1 h`, o piso
+  de resolucao de `horas()`. Varro o piso de `C1` **sobre** `A` porque `A` e o que `C3` maximiza
+  no criterio publicado, nao porque `A` seja boa. Limitacao declarada desde a montagem;
+- **as 25 grades nao sao 25 medicoes independentes.** `S1..S22` sao janelas deslizantes de `G3`
+  com 4 de 5 instantes em comum com as vizinhas, e `G3` as contem todas (`RC-T-107` achado 1).
+  Por isso reporto, em **cada** piso, janelas distintas **e** episodios distintos, e nao computo
+  `p`-valor em piso nenhum;
+- **o regime da janela e um transiente de retomada de parada, nao uma inundacao da fila.** Uso a
+  caracterizacao de `RC-T-114` achado 1, que corrigiu `RES-T-114` secao 7.5 sobre a mesma cadeia:
+  maior lacuna `64,04 h`, `3,03x` a segunda maior (`21,15 h`), `2026-08-23` com zero eventos,
+  chegadas de tarefa nova **5** em 24/ago e **5** em 25/ago contra 27 em 12/ago — backlog
+  **drenando**, nao trabalho **chegando**. Isso alcanca diretamente o eixo varrido: quanto mais
+  alto o piso, mais a contagem depende de janelas cheias, e a plenitude aqui e artefato do
+  transiente. **Vem antes da curva, nao depois.**
+
+### 1.4 Pre-registro: qual e, e o que eu NAO acrescentei
+
+O pre-registro que vincula esta medicao e o da **montagem**, congelado em `bundle/instrucoes.md`
+(`sha256` `94eaacbaa1b219623c9d579ff1c0af300176e3b053371c567b7b9d52af21d0e2`, bundle
+`49f45be2-68b5-4c9d-92ec-40d970c1de2d`, `assembled_at 2026-08-27T06:20:34.196Z`). Ele fixa,
+antes de qualquer numero: a grandeza varrida (secao 3), as tres leituras da contagem e qual
+governa (secao 4), as propriedades dedutivas de N0 (secao 5), o nulo N1 e os 200 seeds (secao
+6), e os quatro blocos de ground truth (secao 7).
+
+**Nao acrescentei pre-registro proprio, e digo isso em vez de fabricar um.** Escrevi o programa
+e rodei; um "criterio de sucesso" redigido agora seria criterio escrito depois de ver o
+resultado, que e exatamente o vicio que o papel secao 0.4 nomeia. **Logo esta entrega nao
+reivindica nenhuma predicao que pudesse ter saido contra mim** — a unica quantidade com esse
+estatuto seria uma predicao minha registrada antes, e ela nao existe.
+
+**Contaminacao, declarada:** eu, `agente-1`, montei este bundle (etapa 0 do papel). Vi
+`RC-T-116` achado 1 inteiro — a tabela dos tres pisos com as grades nomeadas — antes de escrever
+uma linha de codigo. Por isso os tres pontos entram como ground truth e nao como resultado, e
+por isso a secao 1.2 existe.
+
+Hipotese, no formato do papel secao 2, **declarada como deducao e nao como aposta**: *se o
+argmax de `A` nao depende do piso, entao `contagem_literal(p)` e a funcao de distribuicao
+empirica acumulada dos 25 valores `mediana_t n(argmax)`, porque o argmax e reprovado em `p` sse
+esse valor e menor que `p`.* Isto e consequencia da definicao, esta declarado na secao 5 das
+Instrucoes, e foi **verificado** por percurso independente (secao 5 abaixo). Rigor pretendido e
+alcancado: **R2** — replay determinista sobre corpus congelado, com controle nulo, sem
+inferencia populacional.
+
+## 2. Aceite do bundle (papel, secao 1)
+
+Aceito. Conferido antes de tocar em dado:
+
+| porta | resultado |
+|---|---|
+| digest da cadeia congelada | `sha256` obtido `af09e376d2f07ffbab1f9d68e6119b2cc9cde05dadb615c32c02f9bc13ca2919`, 1.296 linhas, 57.505 B, 114 tarefas — **igual** ao das Instrucoes secao 1; o proprio programa aborta se divergir |
+| digest do instrumento congelado | `sha256` obtido `4999e06ef514183e241bd6c71834b4b9e9147d5b14a32443ffa77b3441a3d592`, 27.173 B — **igual** ao das Instrucoes secao 8 |
+| objetivo unico | sim: recomputar a contagem para pisos 5..30 e publicar a curva |
+| criterio de morte presente | sim, e **sabidamente falso** — secao 1.1, e essa e a razao de eu aceitar mesmo assim: o que sobra de real e a curva |
+| inputs acessiveis | sim, os 51 arquivos congelados; `Referencias nao resolvidas` vazia em `bundle/prova-contexto.md` |
+| `outbox` declara o que pode ser escrito | sim, `bundle/outbox/MANIFESTO.md` |
+| conflito bloqueante aberto contra T-119 | **nenhum**. Os dois bloqueantes (`RC-T-106`, `RC-T-072`) sao contra ancestrais — secao 1.3 |
+
+Comandos: `sha256sum bundle/arquivos/research/tarefas/T-116/outbox/codigo/medir-c1-selecao.js
+bundle/arquivos/research/tarefas/T-114/outbox/tabelas/cadeia_congelada.csv`.
+
+## 3. Instrumento e ground truth (papel, secao 3)
+
+**Programa:** [`outbox/codigo/varrer-piso-c1.js`](codigo/varrer-piso-c1.js), `sha256`
+`7ea27633a8063bc65d8d468b22d795477df838a4bf9c6c69eb2d98035673ccc8`, 51.200 B, 910 linhas.
+**Saida bruta:** [`outbox/tabelas/medicao-piso.txt`](tabelas/medicao-piso.txt), `sha256`
+`9b5033c546e39fbd07473678ef23e3fc1843fd10e2e1ec680550f117a78c62c6`, 25.535 B.
+**Ambiente:** Node `v26.7.0`, Windows 11, execucao unica, sem flags, sem paralelismo.
+**Comando:** `node outbox/codigo/varrer-piso-c1.js > outbox/tabelas/medicao-piso.txt`.
+
+O que e copia verbatim do instrumento congelado esta declarado no cabecalho do programa:
+`horas`, `mediana`, `GRADE_W`, `vazaoAsOf`, `quantil7`, `calcularQ`, `calcularA`, `ordenarPor`,
+`iso`, `G1`, `G2`, `G3`, `S`, `GRADES`, `DEFINIDOR`, `mulberry32`, `embaralhar` e o corpo de
+`medirGrade`. **A unica mudanca e a das Instrucoes secao 8:** `PISO_C1` deixa de ser constante
+de modulo e vira parametro.
+
+Os quatro blocos de ground truth rodam **antes** de qualquer numero novo e aparecem no output,
+nao num teste separado. Se qualquer um falhasse, o programa sai com `exit 1` e nenhum resultado
+vale.
+
+| bloco | o que confere | fonte | resultado |
+|---|---|---|---|
+| GT-1 | grade primaria, 68 celulas de T-114 + 14 de `C1` | `RES-T-106` secoes 3 e 4; `medicao.txt` secao 0 | **82 conferidas, 82 iguais, 0 divergentes** |
+| GT-2 | as 25 grades contra o conjunto DEFINIDOR | `medicao.txt` secao 1; `RES-T-114` secao 2.2 | 25 grades, 21 instantes definidores, **colisoes: NENHUMA** |
+| GT-3 | as 25 grades no piso 10, casa a casa | `RES-T-116` secao 3 | **225 conferidas, 225 iguais, 0 divergentes**, mais 12 agregados |
+| GT-4 | os tres pontos do piso 9, 10 e 11 | `RC-T-116` achado 1 | **3 de 3, conjunto a conjunto** |
+
+Os 12 agregados de GT-3 batem um a um: argmax inadmissivel (a) `14 de 25`; segundo inadmissivel
+`4 de 25`; leitura (b) `14 de 25`; degeneradas `0`; saturadas `5`; divergencia argmax
+cheio x arredondado `0 de 25`; monotonia de `mediana_t n` em `W` `25 de 25`; sufixo `25 de 25`;
+`theta` medio `0,2648`; `sigma` `0,2012`; `f_obs` `0,5600`; `delta` `+0,2952`.
+
+## 4. A CURVA — o produto desta tarefa
+
+Contagem de grades, entre as 25, em que o **argmax de `A`** cai num `W` que `C1_p` reprova.
+Leitura **(a)** `C1` puro, GOVERNANTE. `C1_p` admite `W` sse `mediana_t n(W,t) >= p`, mediana
+sobre **todos** os instantes da grade, inclusive os de `n = 0`.
+
+**O denominador vai em toda linha**, porque `14 de 25` e `14 de 19` sao afirmacoes diferentes.
+Tabular completo em [`outbox/tabelas/curva_piso_c1.csv`](tabelas/curva_piso_c1.csv), 26 linhas.
+
+| piso | literal | degen. | **NAO-DEGENERADA (governa)** | satur. | 2o inad. | janelas | episod. | garg. misto | `f_obs` | `<theta>` | `delta` |
+|--:|--:|--:|:-:|--:|--:|--:|--:|--:|--:|--:|--:|
+| 5 | 7 de 25 | 0 | **7 de 25** | 11 | 1 de 25 | 7 | 4 | 2 | 0,2800 | 0,1780 | +0,1020 |
+| 6 | 7 de 25 | 0 | **7 de 25** | 10 | 2 de 25 | 7 | 4 | 2 | 0,2800 | 0,1852 | +0,0948 |
+| 7 | 8 de 25 | 0 | **8 de 25** | 10 | 2 de 25 | 8 | 3 | 3 | 0,3200 | 0,1920 | +0,1280 |
+| 8 | 9 de 25 | 0 | **9 de 25** | 6 | 2 de 25 | 9 | 3 | 3 | 0,3600 | 0,2218 | +0,1382 |
+| 9 | 9 de 25 | 0 | **9 de 25** | 6 | 2 de 25 | 9 | 3 | 3 | 0,3600 | 0,2218 | +0,1382 |
+| **10** | **14 de 25** | 0 | **14 de 25** | 5 | 4 de 25 | 14 | 2 | 5 | 0,5600 | 0,2648 | +0,2952 |
+| 11 | 15 de 25 | 0 | **15 de 25** | 4 | 4 de 25 | 15 | 2 | 5 | 0,6000 | 0,2760 | +0,3240 |
+| 12 | 15 de 25 | 0 | **15 de 25** | 4 | 4 de 25 | 15 | 2 | 5 | 0,6000 | 0,2760 | +0,3240 |
+| 13 | 15 de 25 | 0 | **15 de 25** | 4 | 4 de 25 | 15 | 2 | 5 | 0,6000 | 0,2818 | +0,3182 |
+| 14 | 15 de 25 | 0 | **15 de 25** | 3 | 5 de 25 | 15 | 2 | 5 | 0,6000 | 0,3114 | +0,2886 |
+| 15 | 15 de 25 | 0 | **15 de 25** | 3 | 5 de 25 | 15 | 2 | 5 | 0,6000 | 0,3296 | +0,2704 |
+| 16 | 15 de 25 | 0 | **15 de 25** | 3 | 5 de 25 | 15 | 2 | 5 | 0,6000 | 0,3296 | +0,2704 |
+| 17 | 16 de 25 | 0 | **16 de 25** | 3 | 5 de 25 | 16 | 2 | 5 | 0,6400 | 0,3352 | +0,3048 |
+| 18 | 18 de 25 | 0 | **18 de 25** | 0 | 6 de 25 | 18 | 2 | 5 | 0,7200 | 0,3828 | +0,3372 |
+| 19 | 18 de 25 | 0 | **18 de 25** | 0 | 7 de 25 | 18 | 2 | 5 | 0,7200 | 0,3878 | +0,3322 |
+| 20 | 18 de 25 | 0 | **18 de 25** | 0 | 8 de 25 | 18 | 2 | 5 | 0,7200 | 0,3950 | +0,3250 |
+| 21 | 20 de 25 | 0 | **20 de 25** | 0 | 8 de 25 | 20 | 3 | 5 | 0,8000 | 0,4114 | +0,3886 |
+| 22 | 20 de 25 | 0 | **20 de 25** | 0 | 10 de 25 | 20 | 3 | 5 | 0,8000 | 0,4230 | +0,3770 |
+| 23 | 20 de 25 | 0 | **20 de 25** | 0 | 10 de 25 | 20 | 3 | 5 | 0,8000 | 0,4230 | +0,3770 |
+| 24 | 20 de 25 | 0 | **20 de 25** | 0 | 11 de 25 | 20 | 3 | 5 | 0,8000 | 0,4282 | +0,3718 |
+| 25 | 20 de 25 | 0 | **20 de 25** | 0 | 11 de 25 | 20 | 3 | 5 | 0,8000 | 0,4472 | +0,3528 |
+| 26 | 20 de 25 | 0 | **20 de 25** | 0 | 11 de 25 | 20 | 3 | 5 | 0,8000 | 0,4472 | +0,3528 |
+| 27 | 20 de 25 | 0 | **20 de 25** | 0 | 11 de 25 | 20 | 3 | 5 | 0,8000 | 0,4472 | +0,3528 |
+| 28 | 20 de 25 | 0 | **20 de 25** | 0 | 11 de 25 | 20 | 3 | 5 | 0,8000 | 0,4472 | +0,3528 |
+| 29 | 20 de 25 | 0 | **20 de 25** | 0 | 11 de 25 | 20 | 3 | 5 | 0,8000 | 0,4520 | +0,3480 |
+| 30 | 21 de 25 | 0 | **21 de 25** | 0 | 13 de 25 | 21 | 3 | 6 | 0,8400 | 0,4734 | +0,3666 |
+
+`W = 0,5d` nao aparece como coluna nesta tabela; onde ele aparece, na secao 5, vai marcado com
+`*` (`RC-T-106` achado 3).
+
+### 4.1 A terceira leitura nunca se separou da primeira, e digo por que
+
+**`degeneradas(p) = 0` nos 26 pisos.** A leitura literal e a nao-degenerada sao **identicas em
+todo o eixo varrido**, e a distincao que as Instrucoes secao 4 exigem — e que existe por boa
+razao — nao teve objeto aqui. O motivo e aritmetico e verificavel: uma grade e degenerada em
+`p` sse `max_W mediana_t n < p`, e o **menor** desses 25 maximos e `76` (`S15`, `S17`),
+enquanto o teto do eixo e `30`. Para a primeira grade degenerar, o piso teria de passar de
+`76`.
+
+Isso nao torna a exigencia errada — torna-a **nao exercida**, e digo em vez de deixar parecer
+que a leitura governante trabalhou. Consequencia direta: `f_obs(p)` tem denominador `25` nos 26
+pisos, e a nao-monotonia que a montagem previu para a fracao nao-degenerada **nao ocorreu** —
+nao porque a previsao fosse errada, mas porque nenhuma grade saiu do denominador.
+
+### 4.2 Onde a curva se move — e o maior salto do eixo inteiro esta em `9 -> 10`
+
+Dos 25 passos do eixo, **17 nao movem a contagem**. Os 8 que movem:
+
+| passo | antes | depois | salto | grades que entram |
+|---|--:|--:|--:|---|
+| 6 → 7 | 7 | 8 | +1 | `S8` |
+| 7 → 8 | 8 | 9 | +1 | `S12` |
+| **9 → 10** | **9** | **14** | **+5** | **`G3`, `S11`, `S15`, `S17`, `S22`** |
+| 10 → 11 | 14 | 15 | +1 | `G1` |
+| 16 → 17 | 15 | 16 | +1 | `S18` |
+| 17 → 18 | 16 | 18 | +2 | `S19`, `S21` |
+| 20 → 21 | 18 | 20 | +2 | `S1`, `S2` |
+| 29 → 30 | 20 | 21 | +1 | `G2` |
+
+**O maior salto de toda a varredura e `9 -> 10`, de `+5`. O segundo maior e `+2`, e ocorre
+duas vezes.** Nenhum outro passo dos 25 move mais de duas grades.
+
+**Isto responde a pergunta do enunciado — `10` ocupa na curva uma posicao distinguivel? Sim,
+e ela e a posicao mais fragil do eixo:** `10` e o menor piso em que a contagem alcanca `14`, e
+esta imediatamente **acima** da unica descontinuidade grande da curva. A assimetria e medida:
+
+- **um degrau para baixo** (`10 → 9`) custa **5 grades**, de `14` para `9` — a maior perda
+  possivel em um unico passo em qualquer ponto do eixo;
+- **um degrau para cima** (`10 → 11`) ganha **1 grade**, e depois a curva fica **plana por
+  seis pisos** (`11` a `16`, todos `15`);
+- para perder 5 grades subindo, seria preciso ir de `10` ate `30` inteiro — e ai a contagem
+  **sobe** 7, nao cai.
+
+As cinco grades que entram em `9 → 10` sao exatamente as cinco com `mediana_t n(argmax) = 9`
+que `RC-T-116` achado 1 nomeia (`G3`, `S11`, `S15`, `S17`, `S22`), `S15` inclusa — a testemunha
+do `passou` de `RES-T-116` secao 3.2. Isso e **reproducao** do achado 1, nao achado meu; o que
+e novo e que agora se sabe que esse degrau e o **maior de 25**, e nao apenas "um degrau".
+
+O maior plato do eixo tem **8 passos**, pisos `21` a `29`, na contagem `20 de 25`.
+
+### 4.3 As duas leituras nunca divergiram
+
+`(b)` = `C1_p` mais a guarda `m >= 3` de `RES-T-106` secao 1.4. Medido nos 26 pisos: **(a) e
+(b) coincidem grade a grade em TODOS os 26**, literal e nao-degenerada. `pisos em que (a) e (b)
+divergem: NENHUM dos 26`. A guarda nao acrescentou nem tirou grade em piso nenhum — a mesma
+coincidencia que `RES-T-116` secao 3.1 registrou no piso `10`, agora medida em todo o eixo.
+
+### 4.4 Janelas, episodios e gargalo misto — porque `20 de 25` nao sao 20 achados
+
+As 25 grades nao sao independentes (secao 1.3). Por isso, em cada piso:
+
+- **janelas distintas** = a propria contagem (cada grade positiva e uma janela);
+- **episodios distintos** = corridas maximais de indices **consecutivos** de `S` positivas.
+  A operacionalizacao esta declarada no codigo antes de rodar, e reproduz o `2` publicado em
+  `RES-T-116` secao 3.3 no piso `10` (bloco `S6..S17` mais a isolada `S22`); `G1`, `G2` e `G3`
+  ficam de fora da conta porque `G3` **contem** todas as `S`;
+- **a contagem de episodios NAO e monotona**, e essa e a informacao barata que a montagem
+  mandou colher: `4` nos pisos `5` e `6` → `3` em `7` a `9` → **`2` em `10` a `20`** → `3` em
+  `21` a `30`. Em pisos baixos o bloco esta partido (`{S6,S7}`, `{S9,S10}`, `{S13,S14}`,
+  `{S16}`); em `10` ele se solda num bloco unico; acima de `21` reabre um segundo bloco quando
+  `S1` e `S2` entram;
+- **gargalo misto entre as positivas** (`RC-T-116` achado 4): `2` no piso `5`, `5` do piso `10`
+  ao `29`, `6` no piso `30`. Nessas grades `A` do argmax e distancia entre dois estados, nao
+  faixa dinamica de uma janela. As 6 mistas do corpus sao `G2`, `G3`, `S8`, `S9`, `S10`, `S11`
+  — reproducao do achado 4.
+
+### 4.5 A forma do conjunto admissivel ao longo do eixo
+
+**Contiguo em 25 de 25 e sufixo em 25 de 25, nos 26 pisos.** Isso e consequencia da monotonia
+de `mediana_t n` em `W`, que verifiquei — nao supus — em `25 de 25` nesta rodada. A clausula
+**prefixo** cai monotonicamente com o piso: `11 de 25` em `p=5`, `5 de 25` em `p=10`, `0 de 25`
+a partir de `p=18` — e ela e satisfeita **apenas por vacuidade**, pelas grades saturadas, como
+`RES-T-116` secao 4.1 ja media no piso `10`. Saturadas por piso: `11` em `5`, `5` em `10`, `0`
+a partir de `18`.
+
+## 5. Os 25 numeros que determinam a curva inteira
+
+N0 dedutivo, declarado pela montagem (Instrucoes secao 5) e **verificado** aqui: o argmax de `A`
+nao depende do piso, logo ele e reprovado em `p` sse `mediana_t n(argmax) < p`, e a curva
+literal e a **funcao de distribuicao empirica acumulada** destes 25 numeros. Este e o artefato
+mais reutilizavel da tarefa, e as 25 linhas nunca tinham sido publicadas.
+
+Tabular em [`outbox/tabelas/grades_medianas.csv`](tabelas/grades_medianas.csv).
+
+| grade | argmax `A` | `mediana_t n(argmax)` | `max_W mediana_t n` | gargalo misto | `A(argmax)` | `min_t s` | `m` |
+|---|--:|--:|--:|:-:|--:|--:|--:|
+| G1 | 0,5 * | **10** | 100,5 | nao | 7,6949 | 5,9 | 5 |
+| G2 | 3 | 29 | 80 | SIM | 124,0000 | 0,1 | 5 |
+| G3 | 1 | **9** | 87 | SIM | 505,0000 | 0,1 | 19 |
+| S1 | 2 | 20 | 80 | nao | 8,5833 | 1,2 | 5 |
+| S2 | 2 | 20 | 84 | nao | 4,0833 | 1,2 | 5 |
+| S3 | 3 | 33 | 88 | nao | 4,2759 | 2,9 | 5 |
+| S4 | 3 | 33 | 91 | nao | 4,0000 | 2,8 | 5 |
+| S5 | 3 | 32 | 93 | nao | 4,3571 | 1,4 | 5 |
+| S6 | 0,5 * | 4 | 93 | nao | 4,0000 | 1 | 5 |
+| S7 | 0,5 * | 3 | 93 | nao | 4,0000 | 1 | 4 |
+| S8 | 1 | 6 | 88 | SIM | 32,0000 | 0,1 | 5 |
+| S9 | 1 | 4 | 88 | SIM | 32,0000 | 0,1 | 4 |
+| S10 | 1 | 3 | 88 | SIM | 32,0000 | 0,1 | 3 |
+| S11 | 2 | **9** | 77 | SIM | 95,0000 | 0,1 | 5 |
+| S12 | 2 | 7 | 77 | nao | 95,0000 | 0,1 | 5 |
+| S13 | 2 | 4 | 77 | nao | 95,0000 | 0,1 | 4 |
+| S14 | 2 | 3 | 77 | nao | 95,0000 | 0,1 | 3 |
+| S15 | 3 | **9** | 76 | nao | 95,0000 | 0,1 | 5 |
+| S16 | 2 | **0** | 76 | nao | 482,0000 | 0,1 | 2 |
+| S17 | 3 | **9** | 76 | nao | 505,0000 | 0,1 | 5 |
+| S18 | 3 | 16 | 79 | nao | 505,0000 | 0,1 | 5 |
+| S19 | 3 | 17 | 86 | nao | 505,0000 | 0,1 | 5 |
+| S20 | 10 | 100 | 100 | nao | 1,8248 | 13,7 | 5 |
+| S21 | 0,5 * | 17 | 100 | nao | 6,3125 | 8 | 4 |
+| S22 | 0,5 * | **9** | 100 | nao | 5,5250 | 8 | 4 |
+
+Os 14 valores distintos de `mediana_t n(argmax)`, em ordem: `0, 3, 4, 6, 7, 9, 10, 16, 17, 20,
+29, 32, 33, 100`. **O valor `9` aparece 5 vezes — a maior multiplicidade da lista — e o valor
+imediatamente seguinte e `10`.** Essa e a forma fechada do salto de `+5` da secao 4.2: a curva
+salta de 5 exatamente ao cruzar de `9` para `10` porque cinco das 25 medianas empatam em `9`.
+
+**Verificacoes de N0, por percurso independente sobre esta tabela** (o teste que as Instrucoes
+secao 5 mandam usar para distinguir bug de fenomeno):
+
+| propriedade | resultado |
+|---|---|
+| curva literal nao-decrescente em `p` | **SIM**, nos 25 passos |
+| curva literal = EDF dos 25 numeros acima | **26 de 26 pisos identicos** |
+| `degeneradas(p)` = EDF dos 25 valores `max_W mediana_t n` | **26 de 26 pisos identicos** (todos zero) |
+| `mediana_t n` nao-decrescente em `W` | **25 de 25**, recomputada nesta rodada |
+| `n` nao-decrescente em `W` instante a instante | **25 de 25** |
+| divergencia argmax cheio × arredondado | **0 de 25**, independente de `p` |
+
+**Nenhuma propriedade dedutiva falhou.** Se alguma tivesse falhado, seria anomalia valendo mais
+que o resto da tarefa (Instrucoes secao 5); nao foi o caso, e digo isso em vez de deixar o
+silencio parecer verificacao.
+
+## 6. Cross-check de percurso — e ele era exigido
+
+Instrucoes secao 8: *"se voce em vez disso rodar `medirGrade` 26 vezes, os numeros tem de ser
+IDENTICOS; se nao forem, ha estado compartilhado e isso e anomalia"*. **Rodei os dois.**
+
+- **PERCURSO A (governante, o usado no resultado):** as 25 grades medidas **uma** vez, os 26
+  pisos derivados sobre o resultado. `106 ms`;
+- **PERCURSO B (cross-check):** `medirGrade` rodado **26 x 25 = 650** vezes, com o piso fechado
+  por closure. `1.069 ms`;
+- **campos comparados: 26 x 25 x 9 = 5.850. Divergentes: 0.**
+
+Nenhum estado compartilhado. O ganho de `10,1x` no tempo e efeito colateral, nao objetivo:
+correcao antes de tempo (papel, secao 5), e a correcao aqui e a igualdade dos dois percursos.
+
+## 7. N1 — o modelo nulo, medido em cada um dos 26 pisos
+
+Permutacao identica a `RES-T-116` pre-registro 1.8: dentro de cada instante `t`, os sete
+`s(W,t)` sao embaralhados **entre** os `W`; **`n` — e portanto `C1` — permanece REAL**, porque
+e a estrutura de `C1` que esta sob teste. `mulberry32`, seeds `1..200`, Fisher-Yates,
+`SEEDS = 200`.
+
+**A permutacao rodou UMA vez, nao 26** (Instrucoes secao 6): um passe de `25 x 200` da, por
+seed, um argmax permutado, e a admissibilidade dele em cada piso e so uma comparacao.
+`theta(grade, 10)` reproduz a coluna `theta` de `RES-T-116` secao 3 **grade a grade, nas 25**
+— parte do ground truth (GT-3), e o programa aborta se falhar. Eixo completo em
+[`outbox/tabelas/theta_por_grade.csv`](tabelas/theta_por_grade.csv).
+
+`delta(p) = f_obs(p) - <theta(p)>`, com `<theta>`, `sigma`, min e max sobre as 25 grades:
+
+- **`delta > 0` nos 26 pisos**, de `+0,0948` (`p=6`) a `+0,3886` (`p=21`);
+- **`|delta| >= 0,10`, o limiar de legibilidade de `RES-T-116`, em 25 dos 26.** A unica
+  excecao e **`p = 6`, com `delta = +0,0948` — INDISTINGUIVEL DE ZERO** pelo criterio herdado.
+  Registro isso porque e o unico ponto do eixo em que o nulo alcanca o observado, e ele fica
+  logo abaixo da regiao onde a curva comeca a se mover;
+- `<theta>` cresce monotonicamente com o piso, de `0,1780` a `0,4734`: quanto mais alto o piso,
+  mais `W` reprovados existem, e mais facil e o argmax permutado cair num deles. **`delta` nao
+  cresce junto** — ele sobe ate `p=11`, oscila, e o maximo esta em `p=21`;
+- **`theta = 0` por SATURACAO contra `theta = 0` por MEDICAO, contado em cada piso:** `11` por
+  saturacao em `p=5`, `5` em `p=10`, **`0` a partir de `p=18`**; e **`zeros por medicao = 0` em
+  TODOS os 26 pisos**. Nenhum zero deste corpus e medicao — todos sao vacuidade, e desaparecem
+  quando a saturacao desaparece. `RES-T-116` secao 5.1 registrou isso para as cinco do piso
+  `10`; aqui esta em todo o eixo.
+
+**O recuo de `RC-T-116` achado 2 e vinculante e vale em todos os 26 pisos, nao so no `10`:**
+`delta` discrimina contra o nulo de rotulo permutado, e **nao** contra a explicacao rival de
+`RES-T-116` secao 7.1. Em 11 das 14 positivas do piso `10` o `A` do argmax e uma divisao pelo
+minimo `0,1 h`, o piso de resolucao de `horas()`, e a ocupacao baixa da janela produz **os dois
+lados** da coincidencia — `mediana_t n` baixa (logo `C1` reprova) e `s` no piso de resolucao
+(logo `A` explode). Um `delta > 0` e **predito** por essa explicacao e nao a exclui. **A minha
+curva de `delta` e positiva nos 26 pisos, e isso NAO decide entre as duas leituras.** `T-118` e
+a tarefa que decide entre elas, e nao e esta.
+
+**Os controles do papel secao 4 — shuffle, jitter `sigma = 0,1`, sensibilidade a binning — NAO
+se aplicam**, e digo em vez de omitir: nao ha medicao de dependencia nesta tarefa, nem
+correlacao, nem informacao mutua, nem `R2`, nem qui-quadrado. O unico controle estocastico e
+N1, de permutacao de rotulo.
+
+**Sobre o piso de 20 seeds do papel:** `SEEDS = 200` e o valor de `RES-T-116`, e usa-lo e o que
+torna `theta(grade, 10)` comparavel celula a celula. Com `M = 200`, o percentil extremo
+resolvivel e `1 - 1/200 = p99,5`; nao afirmo nada acima disso.
+
+## 8. Anomalias, reportadas antes de interpretar (papel, secao 7)
+
+### 8.1 `RES-T-116` secao 7.4 afirma `0 de 25` no segundo colocado, e a saida bruta do proprio instrumento diz `1 de 25`
+
+**Esperado:** `RES-T-116` secao 7.4 se chama *"O argmax cheio e o arredondado NUNCA divergiram"*
+e afirma *"divergencia em **0 de 25** grades, **no argmax e no segundo**"*.
+
+**Observado:** medi `0 de 25` no argmax — confere — e **`1 de 25` no segundo**: `S21`, com
+segundo em precisao cheia `W = 10d` e segundo pela `A` arredondada `W = 5d`.
+
+**Por que e estranho:** o numero que contradiz a prosa esta dentro do artefato que a prosa
+acompanha. `bundle/arquivos/research/tarefas/T-116/outbox/tabelas/medicao.txt`, **linha 626**,
+no bloco de `S21`, imprime literalmente `DIVERGENCIA cheia x arredondada no argmax: nao | no
+segundo: **SIM**`. Comando: `grep -n "DIVERGENCIA.*SIM"
+bundle/arquivos/research/tarefas/T-116/outbox/tabelas/medicao.txt` — **uma** linha, a 626.
+
+**O teste que distingue bug de fenomeno, e ja o rodei:** o agregado da secao 4 daquele arquivo
+conta `res.filter(r => r.m.argmax !== r.m.argmaxRound)` — **so o argmax** —, e por isso o
+`0 de 25` da tabela esta **certo**. O defeito e de prosa: a secao 7.4 estende ao segundo um zero
+que a conta nao mede. Nao e bug de instrumento, e nao e fenomeno novo: e afirmacao sem lastro no
+proprio output. `RC-T-116` reproduziu a saida byte a byte e nao apanhou este ponto.
+
+**O que isso alcanca nesta curva: nada.** A contagem usa o **argmax**, e o segundo que reporto
+em toda a tabela e o de precisao cheia, GOVERNANTE por `RES-T-116` pre-registro 1.5. A coluna
+`2o inadmissivel` da secao 4 e imune. Registro porque anomalia nao se silencia, e proponho como
+oportunidade em [`outbox/propostas.md`](propostas.md) — nao a corrijo, porque `RES-T-116` nao e
+artefato desta tarefa e as Instrucoes secao 9 proibem toca-lo.
+
+### 8.2 A leitura governante nunca se separou da literal — a exigencia das tres contagens ficou sem objeto
+
+Ver secao 4.1. `degeneradas(p) = 0` nos 26 pisos, porque o menor `max_W mediana_t n` das 25
+grades e `76` e o teto do eixo e `30`. Nao e defeito da exigencia; e o registro de que ela nao
+trabalhou neste corpus, para que ninguem leia `contagem_nao_degenerada` como se tivesse sido
+exercida.
+
+### 8.3 Uma das 25 grades tem argmax com `mediana_t n = 0` e por isso e positiva em todo o eixo
+
+`S16`: argmax `W = 2d`, `A = 482,0000`, `mediana_t n(2d) = 0`, `m = 2`. Como `0 < 5`, `S16` e
+positiva no **primeiro** piso do eixo e continua positiva em todos os 26. Ela nunca pode sair da
+contagem, em nenhum piso `>= 1`.
+
+**Por que e estranho:** `C1` existe para rejeitar `W` sub-amostrado, e aqui ele rejeita um `W`
+cuja janela esta literalmente vazia na maioria dos instantes — o comportamento **correto**. Mas
+a consequencia e que uma das 25 contribui para a contagem por um motivo que nao tem nada a ver
+com a escolha do piso: ela seria positiva com qualquer piso positivo. **O teste que distingue:**
+`S16` e a **unica** com `mediana_t n(argmax) = 0` (secao 5); as outras 24 tem valor `>= 3` e
+respondem ao eixo. Registro para que `21 de 25` no piso `30` nao seja lido como 21 grades
+sensiveis ao piso.
+
+### 8.4 O unico `delta` abaixo do limiar esta em `p = 6`
+
+Ver secao 7. `delta(6) = +0,0948`, contra o limiar `|delta| >= 0,10` herdado de `RES-T-116`.
+E o unico dos 26. Nao interpreto: registro que a legibilidade do nulo nao e uniforme no eixo, e
+que ela falha do lado baixo, onde a saturacao e maxima (`10 de 25` saturadas em `p=6`).
+
+## 9. Classificacao (papel, secao 8)
+
+**Estado de execucao: `passou`. Rigor alcancado: R2.**
+
+E aqui vem, ao lado do carimbo, o que ele nao vale:
+
+- **`passou` significa apenas que a execucao satisfez o criterio pre-registrado** — os quatro
+  blocos de ground truth conferiram (82 + 25 grades × definidor + 225 celulas + 3 pontos, com
+  `0` divergentes em todos) e a varredura produziu os 26 pontos que o objetivo pede. **Nao e
+  hipotese provada nem claim confirmado**, e nao promovo nada;
+- **o criterio de morte NAO DISPARA, e esse nao-disparo nao e resultado.** Ele era sabido na
+  montagem por `RC-T-116` achado 1 (secao 1.1). Uma tarefa que nao pode falhar pelo proprio
+  criterio nao produz, ao nao falhar, informacao alguma. **Se esta entrega fosse lida como
+  "passou, logo o piso 10 esta bem", a leitura seria falsa duas vezes:** o carimbo nao mede o
+  piso, e a curva mede o oposto;
+- **nao entrego nenhuma predicao que pudesse ter saido contra mim** (secao 1.4). Nao
+  pre-registrei aposta propria, e nao vou inventar uma agora;
+- **o `delta > 0` nos 26 pisos nao decide** entre `C1` interagir com a selecao e a explicacao
+  rival de `RES-T-116` secao 7.1 (secao 7);
+- **a transicao terminal nao e minha.** Entrego em `resultado_entregue`; quem pratica
+  `--por-criterio-de-morte`, se for o caso, e o `revisor-critico`.
+
+**O que esta entrega autoriza a dizer, e so isso:** sobre esta cadeia congelada, com este
+instrumento, a contagem vai de `7 de 25` a `21 de 25` quando o piso vai de `5` a `30`; o maior
+salto do eixo esta em `9 → 10` e vale `+5`, mais que o dobro de qualquer outro; e `10` e o menor
+piso que alcanca `14`, imediatamente acima dessa descontinuidade.
+
+**O que NAO autoriza:** que `10` deva mudar, que deva permanecer, que `9` ou `11` sejam
+melhores, que `14/25` seja uma taxa, ou que a curva se estenda a qualquer corpus que nao seja
+esta cadeia. O enunciado da tarefa e explicito: a curva **autoriza discutir** se `10` deve
+mudar; nao decide. Trocar o piso, remover `C1`, fundir `C1` com `C2` ou mexer em
+`janelaRecenteDias` e implementacao, de outra tarefa e de outro papel.
+
+## 10. Limitacoes e o que ficou fora do escopo
+
+1. **Corpus unico e congelado.** Uma cadeia, 1.296 linhas, 114 tarefas, 25 grades. Nao ha
+   segunda realizacao, e nao pode haver: o replay e determinista de proposito, para ser
+   comparavel celula a celula com T-114 e T-116;
+2. **as 25 grades nao sao 25 medicoes independentes** (secao 1.3 e 4.4). Nao computei
+   `p`-valor em piso nenhum, pela mesma razao que `RES-T-116` secao 5 e `RES-T-114` secao 5:
+   nao existe denominador honesto;
+3. **`A` esta declaradamente quebrada como regua** (secao 1.3). A curva e sobre `A` porque `C3`
+   maximiza `A`;
+4. **o regime da janela e um transiente de retomada de parada** (`RC-T-114` achado 1). Quanto
+   mais alto o piso, mais a contagem depende de janelas cheias, e a plenitude aqui e artefato
+   desse transiente. **Isso alcanca a metade alta do eixo mais do que a baixa**, e e a
+   limitacao que eu mais gostaria de ver testada em outro corpus;
+5. **o eixo para em `30`.** Nao sei onde a curva satura; sei que a primeira grade so degeneraria
+   acima de `76` (secao 4.1). Escolher `5..30` foi decisao do enunciado, nao medicao;
+6. **a operacionalizacao de `episodios`** e minha, declarada no codigo antes de rodar, e
+   calibrada para reproduzir o `2` publicado no piso `10`. Outra regra razoavel (por exemplo,
+   contar `G1`/`G2` como episodios proprios) daria outros numeros. Publico a regra junto com o
+   numero;
+7. **nao rodei `research/ferramentas/retrospectiva.js`**, como as Instrucoes secao 10 exigem —
+   ele grava `research/projecoes/retrospectiva-<data>.md` no fim de `main()`, e uma projecao nova
+   seria efeito colateral fora da outbox. Ele entrou como **leitura**. Registro o que li nele,
+   porque e o codigo vivo que herdaria qualquer decisao sobre o piso: o bloco `LIMIARES` carrega
+   `passagensRecentesMin: 5` (**linha 84**), com o comentario da **linha 83**: *"Piso de amostra:
+   media sobre menos de 5 fechamentos nao e taxa, e ruido de uma tarefa so"*; e
+   `janelaRecenteDias: 2` na **linha 78**. Comando: `grep -n
+   "passagensRecentesMin\|Piso de amostra\|janelaRecenteDias"
+   bundle/arquivos/research/ferramentas/retrospectiva.js`. Esse `5` e um piso **independente**
+   do de `C1` e coincide com o extremo inferior do eixo varrido. **Nao afirmo relacao entre os
+   dois** — registro a coincidencia, que e leitura e nao medicao;
+8. **nao medi nada sobre `Q`, `C2` ou `C3` fora do que o replay ja calcula.** `T-117` e `T-118`
+   sao as tarefas vivas sobre essas frentes, e ler entrega em curso importaria numero sem
+   parecer para dentro desta medicao.
+
+## 11. Transferencia (papel, secao 8)
+
+**A estrutura abstrata deste resultado se aplica a outra frente? SIM.**
+
+**A estrutura abstrata:** *quando um criterio de aceitacao e um limiar sobre uma estatistica
+discreta, a sensibilidade do veredito ao limiar nao e uma propriedade do limiar — e a funcao de
+distribuicao empirica acumulada dos valores da estatistica nos pontos avaliados. Varrer o
+limiar e gratuito depois de medir uma vez (aqui, `10,1x` mais barato que remedir), e o que a
+varredura revela e onde estao os EMPATES: um limiar pousado imediatamente acima de uma
+multiplicidade alta e maximamente fragil para baixo e maximamente estavel para cima.*
+
+**Frentes candidatas neste repositorio, com o custo real:**
+
+| frente | limiar | custo de varrer |
+|---|---|---|
+| `C2` sobre a cobertura (`RES-T-114`) | `cobertura mediana <= 0,5` | baixo — `medir-c2-selecao.js` ja calcula a cobertura por `(grade, W)`; a varredura e derivacao, como aqui. **Diferenca**: a cobertura e continua, nao discreta, entao a EDF nao tem empates exatos e a estrutura pode nao morder |
+| a guarda `m >= 3` (`RES-T-106` secao 1.4) | `3` | muito baixo — `m` ja esta em toda tabela deste bundle, e assume 7 valores em `0..5`. Empates altos sao garantidos |
+| `LIMIARES.passagensRecentesMin: 5` de `retrospectiva.js` | `5` | medio — exige rodar o codigo vivo, o que **esta proibido nesta tarefa** e teria de ser tarefa propria com bundle proprio |
+| o limiar de legibilidade `|delta| >= 0,10` | `0,10` | baixo — os `delta` dos 26 pisos ja estao em `curva_piso_c1.csv`, e a secao 8.4 ja mostra que `p=6` e o unico ponto que o cruza |
+
+**Risco de falsa analogia, declarado:** a estrutura so morde quando a estatistica e **discreta e
+com empates**. `mediana_t n` e contagem inteira, e por isso cinco grades empatam exatamente em
+`9`. Cobertura mediana e `delta` sao continuos: a EDF deles nao tem degraus altos, e a
+varredura provavelmente devolveria curva suave sem ponto distinguivel — o que seria resultado
+util, mas nao **este** resultado. Aplicar a leitura *"o limiar esta ao lado de um precipicio"* a
+um limiar continuo seria transferir a conclusao junto com a estrutura, e a conclusao nao
+transfere. **Transferencia gera hipotese, nao prova.**
+
+## 12. Propostas
+
+Tres, em [`outbox/propostas.md`](propostas.md). Eu **proponho**; quem cria e o revisor (papel,
+secao 9.5), e nao julgo o que propus.
+
+1. **oportunidade, `defeito`/`divergencia-nao-comparada`, `papel-alvo: planejador`** — o
+   criterio de morte de `T-119` foi escrito contra um numero que a MESMA revisao que criou a
+   tarefa (`RC-T-116`) ja tinha medido como falso. E a proposta que as Instrucoes secao 2
+   obrigam;
+2. **oportunidade, `defeito`/`divergencia-nao-comparada`, `papel-alvo: revisor-critico`** — a
+   anomalia da secao 8.1: `RES-T-116` secao 7.4 afirma `0 de 25` no segundo e a linha 626 do
+   proprio output imprime `SIM`;
+3. **tarefa, `plataforma`** — varrer a guarda `m >= K` como esta tarefa varreu o piso, com
+   criterio de morte declarado. Vem da secao 4.3: as leituras (a) e (b) nunca divergiram em
+   nenhum dos 26 pisos, e o eixo da guarda e o que ninguem varreu.
+
+O `--papel-alvo` nao entra sozinho no comando que `propor.js confirmar` sugere (ele monta so
+`--tipo` e `--classe`): o revisor precisa acrescenta-lo a mao, e por isso cada bloco o declara
+em campo proprio e o repete no `porque`.
+
+## 13. Preflight
+
+`npm run research:preflight` (que roda `research:validate` → `node research/ferramentas/validar.js`):
+**PASSOU: 4382 documentos, 4382 IDs**, rodado depois de gravar os seis artefatos da secao 14 e as
+propostas. Nada falhou, e portanto nada foi consertado nem registrado como oportunidade de
+preflight.
+
+## 14. Artefatos
+
+| arquivo | `sha256` | bytes |
+|---|---|--:|
+| `outbox/codigo/varrer-piso-c1.js` | `7ea27633a8063bc65d8d468b22d795477df838a4bf9c6c69eb2d98035673ccc8` | 51.200 |
+| `outbox/tabelas/medicao-piso.txt` | `9b5033c546e39fbd07473678ef23e3fc1843fd10e2e1ec680550f117a78c62c6` | 25.535 |
+| `outbox/tabelas/curva_piso_c1.csv` | `123e0860f19c3728995a94687a94ac4e50700e7a2fef6a85f5d516d789a257fd` | 4.541 |
+| `outbox/tabelas/grades_medianas.csv` | `1cacc0725977294830b7582511a543959fbe75eb8515bf9082e5e43b309d9de3` | 3.016 |
+| `outbox/tabelas/theta_por_grade.csv` | `4541fe79280fb553549be4f951c31a10e00e86747f73bb20d24d7fe6b4fc09c4` | 6.043 |
+| `outbox/tabelas/grade_x_piso.csv` | `6fec16b344f82f90c5d014df117e1e6f927dca4b3611ffa86854593d0835a89a` | 30.715 |
+
+Comando: `sha256sum outbox/codigo/varrer-piso-c1.js outbox/tabelas/*`.

@@ -1,0 +1,20 @@
+---
+id: research.historico.oportunidades-op-501-res-t-116-secao-2-2-publica-o-cross-check-de-175-celulas-em-
+tipo_documento: operacao.historico_arquivo
+estado_documental: ativo
+autoria: Guilherme Farias Lima
+alvo: research/oportunidades/OP-501-res-t-116-secao-2-2-publica-o-cross-check-de-175-celulas-em-.md
+criado_em: 2026-08-27
+atualizado_em: 2026-08-27
+---
+
+# Histórico — OP-501-res-t-116-secao-2-2-publica-o-cross-check-de-175-celulas-em-.md
+
+Append-only. Protocolo: `research/governanca/protocolos/historico-de-arquivo.md`.
+
+## Entradas
+
+| # | data | papel | origem | tipo_mudanca | motivo | digest_depois |
+|--:|------|-------|--------|--------------|--------|---------------|
+| 1 | 2026-08-27 | sistema | T-116, conferencia de rito por sub-agente-3-e | criacao | achado em T-116, conferencia de rito por sub-agente-3-e: RES-T-116 secao 2.2 publica o cross-check de 175 celulas em prosa e o percurso que o produz nao esta na outbox: numero de entrega sem caminho de regeneracao | d3e3f28c37c3 |
+| 2 | 2026-08-27 | arquiteto | manual | correcao | corpo preenchido pelo autor da oportunidade: enunciado, ganho, custo, criterio de morte e busca de duplicata com OP-204 e OP-149 nomeadas | cac0a39b644a |

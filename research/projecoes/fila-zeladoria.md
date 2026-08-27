@@ -11,16 +11,14 @@ atualizado_em: 2026-08-27
 
 > Projecao regeneravel por `node research/ferramentas/zeladoria.js fila`. Nao edite.
 
-**Abertas: 3.** Esta fila termina toda rodada em zero — ver
+**Abertas: 0.** Esta fila termina toda rodada em zero — ver
 [[research/governanca/papeis/zelador.md]].
 
 | item | alvo do conserto | titulo |
 |---|---|---|
-| Z-019 | `despertar.js` | despertar.js prescreve gerar subator para tarefa em contexto_pronto e tarefas.js so aceita o montador: em T-119 o subator gerado foi recusado por SEPARACAO_VIOLADA e a escalada nao pode funcionar por construcao |
-| Z-020 | `despertar.js` | despertar.js nao tem como servir uma tarefa nomeada, entao o subator cunhado para T-119 recebeu T-117 no topo da fila generica e a tentativa que gravou la murou T-117 |
-| Z-021 | `despertar.js` | atoresQueBateram de despertar.js conta tentativa por NOME de estado e nao por visita, contra o proprio comentario da linha 300: uma linha de 09:07Z sobreviveu a devolucao e somou com a de 11:07Z para murar T-117 |
+| — | — | *fila zerada* |
 
-## Fechadas: 18
+## Fechadas: 21
 
 Ficam listadas para que `promovida` sem oportunidade seja visivel — ver `F6`.
 
@@ -44,3 +42,6 @@ Ficam listadas para que `promovida` sem oportunidade seja visivel — ver `F6`.
 | Z-016 | resolvida | — |
 | Z-017 | resolvida | — |
 | Z-018 | resolvida | — |
+| Z-019 | resolvida | — |
+| Z-020 | promovida | `OP-475` |
+| Z-021 | resolvida | — |

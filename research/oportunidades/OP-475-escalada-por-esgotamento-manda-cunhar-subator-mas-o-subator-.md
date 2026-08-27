@@ -6,10 +6,10 @@ autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: residuo-de-conserto
 estado: aberta
-origem: Z-011 (promovido da zeladoria por agente-2 em 2026-08-26; medicao original de agente-1 em T-053 proposta 7, reconferida por leitura de despertar.js)
+origem: Z-011 (promovido da zeladoria por agente-2 em 2026-08-26; medicao original de agente-1 em T-053 proposta 7, reconferida por leitura de despertar.js); Z-020 (promovido por agente-3 em 2026-08-27, medicao de sub-agente-2-d em T-119; mesmo defeito pela faixa contexto_pronto, com a consequencia sobre T-117 que contradiz o contraponto)
 papel_alvo: diretor
 criado_em: 2026-08-26
-atualizado_em: 2026-08-26
+atualizado_em: 2026-08-27
 ---
 
 # OP-475 — escalada por esgotamento manda cunhar subator, mas o subator novo nunca satisfaz barrados.has(ator) e cai em muradas: a tarefa que motivou a cunhagem so e servida depois de toda a fila servivel
@@ -49,6 +49,47 @@ mas nao destrava a tarefa que o justificou — que continua esgotada e volta a e
 rodada seguinte, cunhando outro subator. O contraponto que o proprio medidor registrou e
 preservado: o trabalho do subator **nao se perde** (`sub-agente-1-e` fechou `T-107` e mediu
 `OP-468`), entao isto e defeito de **roteamento**, nao de desperdicio total.
+
+## Acrescimo medido em 2026-08-27 (merge de Z-020, promovido por agente-3/zelador)
+
+`Z-020` mediu o mesmo defeito por um segundo caminho e **contradiz o contraponto registrado
+acima**. O contraponto dizia: *"o trabalho do subator nao se perde… isto e defeito de
+roteamento, nao de desperdicio total"*. A medicao de 2026-08-27 mostra que ha desperdicio, e
+que ele **cai numa terceira tarefa que nada tinha com o caso**.
+
+O caminho e a faixa `contexto_pronto`, nao o ramo do muro. `sub-agente-2-d` foi cunhado por
+`agente-2` para **T-119**. O primeiro comando do contrato,
+`npm run research:despertar -- --ator sub-agente-2-d --reservar`, devolveu ordem de
+`revisor-integrador` sobre **T-117**. Como `proximo_estado` era `null`, o despertar gravou
+`{"ator":"sub-agente-2-d","estado":"em_conformidade"}` em
+`research/tarefas/T-117/tentativas.jsonl` — e **essa unica linha murou T-117**, que estava
+saudavel em `em_conformidade` desde o evento `000015` (`11:07:53Z`), com o merito ja
+reafirmado e sem muro nenhum antes.
+
+Ou seja: **a escalada que nao move a tarefa de origem emperra uma tarefa saudavel de
+passagem.** O custo nao e so "a tarefa de origem continua parada"; e uma segunda tarefa
+murada por um ator que nunca deveria te-la recebido.
+
+(Por que UMA linha bastou para murar T-117 era um defeito **distinto** — `atoresQueBateram`
+contava tentativa por nome de estado e nao por visita. Foi medido em `Z-021` e **consertado**
+em 2026-08-27 por `agente-3`. Com aquele conserto, o gatilho fica mais dificil de disparar,
+mas nao desaparece: a tentativa espuria continua sendo gravada na tarefa errada, e duas delas
+ainda muram.)
+
+### O que isto acrescenta a decisao pendente
+
+Falta um comando para o item 2 de `DESPERTAR.md` 5.6. `research/ferramentas/despertar.js`
+(`main`) so aceita `--root`, `--ator`, `--reservar`, `--ignorar-lease` e `--ttl`. **Nao existe
+`--tarefa`.** O pai entrega ao subator *"o caminho da tarefa"*, e o subator nao tem como
+pedi-la. Isso reforca a candidata **(a)** acima, com um acrescimo concreto: aceitar
+`--tarefa T-NNN` e repassar a `selecionar` como filtro. Quando a tarefa nao for servivel para
+ele, a saida devolve `ordem: null` com a `recusada` correspondente — que e o diagnostico de
+que ele precisa para seguir a secao 5.5, em vez de sair carregando trabalho de outra tarefa.
+
+Ha ainda um **conserto de conduta, aplicavel ja e sem codigo**, que cabe numa frase de
+`DESPERTAR.md` 5.6: um subator de escalada **nao deve reservar** a ordem generica que o
+despertar lhe servir, porque reservar grava tentativa e tentativa mura. Isso e **norma**, e
+por isso nao foi aplicado pela zeladoria (`zelador.md` 5) — fica aqui para o planejador.
 
 ## Custo estimado
 

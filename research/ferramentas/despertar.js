@@ -328,26 +328,48 @@ function registrarRecusa(dir, ator, estado) {
   } catch { /* telemetria: nunca deve impedir a varredura */ }
 }
 
-function atoresBarrados(dir, estado) {
+// Z-021: as duas contagens abaixo filtravam por NOME de estado, e o comentario acima
+// promete VISITA ("se a tarefa andou, o muro anterior deixou de existir e a contagem
+// recomeca"). Uma tarefa que sai de um estado e VOLTA a ele carregava junto as tentativas
+// da passagem anterior — a "tarefa longa escalada por ter passado por muitas maos
+// legitimamente" que o proprio comentario diz querer evitar, reentrando por outra porta.
+//
+// Medido em T-117, 2026-08-27: `em_conformidade` foi visitado duas vezes (evento 000009,
+// devolucao em 000010, revisita em 000015). A linha de `agente-3` da PRIMEIRA visita
+// sobreviveu ao percurso `devolvida -> reivindicada -> executando -> resultado_entregue ->
+// em_revisao -> em_conformidade` e somou com UMA linha nova para atingir
+// ATORES_ANTES_DE_ESCALAR = 2. T-117 foi murada apos uma unica tentativa real na visita
+// corrente. O efeito geral e pior que o caso: toda tarefa que passa por uma devolucao volta
+// com o contador ja pela metade, e a segunda devolucao a mura de imediato.
+//
+// O conserto usa o que o arquivo ja tem, sem gravar campo novo: `tentativas.jsonl` e
+// append-only e cada linha grava o `tarefa.status` do momento, entao uma linha de estado
+// DIFERENTE prova que a tarefa andou, e tudo que veio antes dela e de outra visita. Contar
+// so as linhas posteriores a ultima linha de estado diferente separa as visitas.
+function tentativasDaVisitaCorrente(dir, estado) {
   try {
     const linhas = fs.readFileSync(arquivoTentativas(dir), "utf8").split(/\r?\n/).filter(Boolean);
-    const atores = new Set();
+    let visita = [];
     for (const l of linhas) {
-      try { const t = JSON.parse(l); if (t.recusa && t.estado === estado) atores.add(t.ator); } catch { /* linha truncada */ }
+      let t;
+      try { t = JSON.parse(l); } catch { continue; /* linha truncada */ }
+      if (t.estado === estado) visita.push(t);
+      else visita = [];  // a tarefa andou: a visita anterior a este estado terminou aqui
     }
-    return atores;
-  } catch { return new Set(); }
+    return visita;
+  } catch { return []; }
+}
+
+function atoresBarrados(dir, estado) {
+  const atores = new Set();
+  for (const t of tentativasDaVisitaCorrente(dir, estado)) if (t.recusa) atores.add(t.ator);
+  return atores;
 }
 
 function atoresQueBateram(dir, estado) {
-  try {
-    const linhas = fs.readFileSync(arquivoTentativas(dir), "utf8").split(/\r?\n/).filter(Boolean);
-    const atores = new Set();
-    for (const l of linhas) {
-      try { const t = JSON.parse(l); if (!t.recusa && t.estado === estado) atores.add(t.ator); } catch { /* linha truncada */ }
-    }
-    return atores;
-  } catch { return new Set(); }
+  const atores = new Set();
+  for (const t of tentativasDaVisitaCorrente(dir, estado)) if (!t.recusa) atores.add(t.ator);
+  return atores;
 }
 
 function arquivoDePapel(papel) {
@@ -606,7 +628,26 @@ function selecionar(root, ator, options = {}) {
       // passivo. O ator corrente tem de estar entre os barrados para a tarefa ser declarada
       // esgotada, e por isso a decisao desce para depois dos filtros de elegibilidade.
       const barrados = atoresBarrados(dirTarefa, tarefa.status);
-      const esgotada = barrados.size >= ATORES_ANTES_DE_ESCALAR && barrados.has(ator);
+      // Z-019: ha uma faixa cujo conjunto elegivel e um SINGLETON, e o teste de esgotamento
+      // nao sabia disso. Em `contexto_pronto` so o montador pode reivindicar — decidido por
+      // codigo nos dois lados (o filtro logo abaixo, e a recusa
+      // `contexto_pronto -> reivindicada` de `tarefas.js`). Como nenhum dos barrados jamais
+      // poderia ter sido elegivel, `esgotada` virava verdadeiro sem que o unico ator
+      // elegivel tivesse sido sequer consultado, e a ordem servida prescrevia o unico
+      // remedio que NAO pode funcionar: um subator recem-cunhado nunca e o montador.
+      //
+      // Medido em T-119, 2026-08-27: duas recusas em `contexto_pronto` (`sub-agente-1-j`,
+      // `agente-2`) serviram a `agente-2` a ordem "gerar subator para T-119, sem ator
+      // elegivel em 'contexto_pronto'". O subator `sub-agente-2-d` foi cunhado, rodou, e a
+      // transicao devolveu `[SEPARACAO_VIOLADA] agente-1 montou e assinou este bundle`.
+      // `agente-1` nunca tinha sido consultado nesta tarefa — nao esta barrado e nao aparece
+      // em `tentativas.jsonl`. Custo por ocorrencia: duas rodadas gastas, um nome de subator
+      // queimado no ledger, e a tarefa parada no mesmo estado.
+      //
+      // Uma faixa singleton so esgota quando esse unico ator esta barrado.
+      const unicoElegivel = faixa.estado === "contexto_pronto" ? tarefa.ator_montagem : null;
+      const esgotada = barrados.size >= ATORES_ANTES_DE_ESCALAR && barrados.has(ator)
+        && (!unicoElegivel || barrados.has(unicoElegivel));
       if (esgotada) {
         recusadas.push({ id: tarefa.id, motivo: `${[...barrados].join(", ")} foram barrados por separacao em '${tarefa.status}': sem ator elegivel (esgotamento)` });
         // OP-453: esgotamento ja prova que este ator nao pode executar a aresta. Deixar a

@@ -24,6 +24,7 @@ Existe por causa da `OP-107`, que registrou o bloqueio:
 
 ## Origem
 
+<!-- inicio:origem — reescrito por `execucoes.js motor --atualizar`. Nao edite a mao. -->
 | campo | valor |
 |---|---|
 | repositório | `https://github.com/GuilhermeBCC/descobrir-algo-novo.git` |
@@ -31,6 +32,16 @@ Existe por causa da `OP-107`, que registrou o bloqueio:
 | data do commit | 2026-08-26 15:04:58 -0300 |
 | árvore de origem | limpa, sem modificação pendente |
 | congelado em | 2026-08-26 |
+<!-- fim:origem -->
+
+**Congelado NAO se atualiza sozinho, e isso e o desenho, nao um esquecimento.** Uma
+copia que seguisse a origem em silencio deixaria todo veredito ja registrado
+sem quem o produzisse, e ninguem notaria — e o modo de falha que o
+`engine_sha256` existe para tornar visivel. Para saber se esta atrasado:
+
+```bash
+node research/ferramentas/execucoes.js motor
+```
 
 ## O que foi congelado, e o que não foi
 
@@ -39,6 +50,7 @@ o `fluxo/` (2,3 MB de baseline e métricas) nem o visualizador. Nada disso é
 necessário para rodar uma busca ou para auditá-la, e cada arquivo a mais é um
 arquivo a mais para manter em dia.
 
+<!-- inicio:digests — reescrito por `execucoes.js motor --atualizar`. Nao edite a mao. -->
 | arquivo | sha256 | papel |
 |---|---|---|
 | `src/solution_graph.py` | `b7505048a7c76da73bceeeda01c9dc000a455766f70d13c8fde175b419c58c1e` | o planejador |
@@ -47,17 +59,20 @@ arquivo a mais para manter em dia.
 | `src/discovery_harness.py` | `b87e34134aec07ffbefc1823a2181d89e56c8f2c9d89a759f56d80dea3b4cc96` | CLI e resumo compacto |
 | `src/__init__.py` | `41da1dbc142106979fdfc4b30cb8425352b6c42432fca5a63e444fa1c99d8882` | pacote |
 | `schemas/problem.schema.json` | `d031923777639017cd075b9ddf5ca5fd1676fe3b16e01ae23748d7cbed7a2904` | contrato de entrada |
+<!-- fim:digests -->
 
 Os **três primeiros** são o que o motor chama de `ENGINE_SOURCES`: qualquer byte
 alterado neles muda o `engine_sha256` e invalida todo veredito já registrado.
 
 ## O selo do motor
 
+<!-- inicio:selo — reescrito por `execucoes.js motor --atualizar`. Nao edite a mao. -->
 ```
 engine_sha256   9d1da09bef44bf507e24b841f7702f9970ae1a6151ec2a15561a8db1d77c0b07
 verdict_epoch   1
 versão          1.0.0
 ```
+<!-- fim:selo -->
 
 O `engine_sha256` é calculado sobre os três `ENGINE_SOURCES`, por caminho
 relativo mais bytes. **Esta cópia reproduz o digest do repositório de origem

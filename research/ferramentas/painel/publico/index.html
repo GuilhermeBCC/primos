@@ -14,10 +14,14 @@
     <p class="cabecalho-stats" id="stats" aria-live="polite">carregando indice…</p>
   </div>
   <nav class="nav" id="nav" aria-label="Filas do processo"></nav>
-  <p class="aviso-projecao" id="aviso-projecao" role="note">
-    GERADO AUTOMATICAMENTE. Nao editar; nao e fonte cientifica.
-  </p>
-  <p class="aviso-parcial" id="aviso-parcial" role="note"></p>
+  <!-- Os dois avisos sao exigencia de conformidade, nao enfeite, mas ocupavam duas linhas
+       inteiras do topo. Numa linha so eles continuam legiveis e devolvem a dobra ao quadro. -->
+  <div class="avisos">
+    <p class="aviso-projecao" id="aviso-projecao" role="note">
+      GERADO AUTOMATICAMENTE. Nao editar; nao e fonte cientifica.
+    </p>
+    <p class="aviso-parcial" id="aviso-parcial" role="note"></p>
+  </div>
 </header>
 
 <main class="tela tela--quadro" id="tela" tabindex="-1">

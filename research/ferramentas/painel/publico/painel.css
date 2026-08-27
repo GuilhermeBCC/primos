@@ -147,24 +147,34 @@ a:hover { text-decoration: none; }
 
 /* O aviso de projecao e permanente e nao tem botao de fechar. `projetar.js:327` estampa a
    mesma frase em toda projecao do projeto; o painel e uma projecao e se declara igual. */
+.avisos {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.3rem 0.9rem;
+  margin-top: 0.45rem;
+}
 .aviso-projecao {
-  margin: 0.5rem 0 0;
-  padding: 0.35rem 0.6rem;
+  margin: 0;
+  padding: 0.15rem 0.5rem;
   border-left: 3px solid var(--recusado);
   background: var(--papel-3);
   color: var(--tinta-fraca);
   font-family: var(--mono);
-  font-size: 0.72rem;
+  font-size: 0.68rem;
   letter-spacing: 0.02em;
+  flex: none;
 }
 
 /* `completo:false` do servidor vira TEXTO aqui, e nao um detalhe escondido em JSON. A licao
    medida em `brain.js:20-40`: lista parcial servida como 200 e pior que lista vazia. */
 .aviso-parcial {
-  margin: 0.35rem 0 0;
+  margin: 0;
+  min-width: 0;
   color: var(--tinta-fraca);
   font-family: var(--mono);
-  font-size: 0.7rem;
+  font-size: 0.66rem;
+  opacity: 0.85;
 }
 .aviso-parcial:empty { display: none; }
 
@@ -176,13 +186,19 @@ a:hover { text-decoration: none; }
 .vazio, .erro { color: var(--tinta-fraca); font-style: italic; }
 .erro { color: var(--quebrado); font-style: normal; font-family: var(--mono); font-size: 0.85rem; }
 
-/* ------------------------------------------------- as outras filas (topo da home) */
+/* ------------------------------------- as outras filas (RODAPE da home, nao o topo)
+
+   Estavam no topo e empurravam as tarefas para baixo da dobra. Tarefa E o processo; OP, lab,
+   revisao e zeladoria sao contexto. Contexto acima do processo foi a hierarquia invertida que
+   o dono viu na primeira versao. */
 
 .filas {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
   gap: 0.6rem;
-  margin-bottom: 1.4rem;
+  margin-top: 1.6rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--borda);
 }
 
 .fila {
@@ -221,8 +237,8 @@ a:hover { text-decoration: none; }
 /* O ladrilho e o numero. O rotulo esta embaixo em corpo pequeno de proposito: quem bate o
    olho na home procura ONDE ha volume, e o volume e o algarismo. */
 .ladrilho {
-  flex: 1 1 4.2rem;
-  min-width: 4.2rem;
+  flex: 1 1 5.6rem;
+  min-width: 5.6rem;
   display: flex;
   flex-direction: column;
   gap: 0.05rem;
@@ -242,13 +258,19 @@ a:hover { text-decoration: none; }
   font-variant-numeric: tabular-nums;
   font-weight: 600;
 }
+/* `word-break: break-word` partia BLOQUEANTE em "BLOQUEANT / E" na tela do dono. Rotulo de
+   estado e vocabulario controlado, nao prosa: ou cabe inteiro, ou o ladrilho cresce. */
 .ladrilho-nome {
   font-size: 0.66rem;
   color: var(--tinta-fraca);
   text-transform: uppercase;
   letter-spacing: 0.04em;
-  word-break: break-word;
+  word-break: normal;
+  overflow-wrap: normal;
+  hyphens: none;
 }
+.ladrilho--vazio { opacity: 0.55; background: transparent; }
+.ladrilho--vazio .ladrilho-numero { color: var(--tinta-fraca); font-weight: 400; }
 
 .ladrilho--fila { border-left-color: var(--c-fila); background: var(--f-fila); }
 .ladrilho--bom { border-left-color: var(--c-bom); background: var(--f-bom); }
@@ -293,44 +315,140 @@ a:hover { text-decoration: none; }
 /* TRES trilhos e nao um. A cadeia de `tarefas.js` tem tres naturezas — fila viva, saidas
    laterais e terminais — e empilhar as tres numa fileira so faz os 96 cartoes terminais
    enterrarem os 5 que ainda esperam alguem. Separar e a informacao. */
-.trilho { margin-bottom: 1.1rem; }
-
-.trilho-nome {
+/* A FAIXA: as 14 etapas numa linha que quebra. Existe porque a versao anterior gastava uma
+   COLUNA de 14rem em cada etapa, e 9 das 14 estavam vazias — o trilho saia da tela, a nona
+   etapa ficava cortada, e 21 cartoes de sinal se afogavam em nove retangulos escritos
+   "vazia". Aqui a etapa vazia continua contada e clicavel; o que ela perde e a largura. */
+.faixa {
   display: flex;
-  align-items: baseline;
-  gap: 0.5rem;
-  margin: 0 0 0.35rem;
-  font-size: 0.68rem;
+  flex-wrap: wrap;
+  gap: 0.35rem 1.1rem;
+  align-items: flex-start;
+  margin: 0 0 1rem;
+  padding-bottom: 0.7rem;
+  border-bottom: 1px solid var(--borda);
+}
+.faixa-grupo { display: flex; align-items: center; gap: 0.45rem; min-width: 0; }
+.faixa-rotulo {
+  flex: none;
+  font-size: 0.6rem;
   text-transform: uppercase;
-  letter-spacing: 0.1em;
+  letter-spacing: 0.11em;
   color: var(--tinta-fraca);
   font-weight: 600;
+  writing-mode: horizontal-tb;
 }
-.trilho-nota { text-transform: none; letter-spacing: 0; font-weight: 400; opacity: 0.8; }
+.faixa-degraus { display: flex; flex-wrap: wrap; gap: 0.25rem; min-width: 0; }
 
-/* Em tela estreita as colunas viram ROLAGEM HORIZONTAL do proprio trilho — a pagina nao rola
-   de lado, o trilho rola. Empilhar as 14 colunas numa unica torre destruiria a leitura, que e
-   justamente comparar a altura de uma fila com a da outra. */
-.trilho-pista {
+.degrau {
+  display: flex;
+  align-items: baseline;
+  gap: 0.3rem;
+  padding: 0.2rem 0.5rem;
+  border: 1px solid var(--borda);
+  border-bottom: 2px solid var(--c-neutro);
+  border-radius: 3px;
+  background: var(--papel-2);
+  color: inherit;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.degrau:hover { background: var(--papel-3); }
+.degrau-n {
+  font-family: var(--mono);
+  font-size: 0.95rem;
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+}
+.degrau-nome { font-size: 0.66rem; color: var(--tinta-fraca); }
+
+.degrau--fila { border-bottom-color: var(--c-fila); }
+.degrau--bom { border-bottom-color: var(--c-bom); }
+.degrau--ruim { border-bottom-color: var(--c-ruim); }
+.degrau--lateral { border-bottom-color: var(--c-lateral); }
+.degrau--fila .degrau-n { color: var(--c-fila); }
+.degrau--bom .degrau-n { color: var(--c-bom); }
+.degrau--ruim .degrau-n { color: var(--c-ruim); }
+.degrau--lateral .degrau-n { color: var(--c-lateral); }
+
+/* Etapa vazia recua para o fundo sem sumir: zero e informacao, e esconde-la faria o painel
+   mentir sobre quantas etapas o processo tem. */
+.degrau--vazio { background: transparent; border-bottom-color: var(--borda); opacity: 0.5; }
+.degrau--vazio .degrau-n { color: var(--tinta-fraca); font-weight: 400; }
+
+/* UMA LINHA SO, sempre. As colunas dividem a largura em partes iguais e nenhuma quebra para
+   baixo: ver o kanban inteiro de uma vez e a unica coisa que a home tem para fazer, e quebrar
+   linha desfaz a comparacao de altura entre uma fila e outra.
+   O espaco vem do FOCO: com o mouse dentro do quadro, todas encolhem e a de baixo do cursor
+   cresce. Assim a largura de leitura existe onde se esta olhando, sem tirar nenhuma da tela. */
+.colunas {
   display: flex;
   gap: 0.5rem;
-  overflow-x: auto;
-  overflow-y: hidden;
-  padding-bottom: 0.4rem;
-  scrollbar-width: thin;
+  align-items: start;
+  min-width: 0;
 }
 
 .coluna {
-  flex: 0 0 14rem;
-  max-width: 14rem;
-  min-width: 0;
+  flex: 1 1 0;
+  min-width: 6.5rem;
   border: 1px solid var(--borda);
   border-top: 3px solid var(--c-neutro);
   border-radius: 3px;
   background: var(--papel-2);
   padding: 0.4rem 0.4rem 0.5rem;
-  max-height: 34rem;
+  max-height: 32rem;
   overflow-y: auto;
+  transition: flex-grow 0.16s ease;
+}
+
+/* 0,75 contra 3,4 e nao 0,5 contra 3,4: medido em 1230px de trilho com seis colunas, 0,5
+   levava as nao-apontadas a 101px, estreito demais para ler ate o id. Com 0,75 a apontada
+   fica em ~566px e as outras em ~125px, que ainda mostra id, idade e o titulo em duas linhas.
+   O `min-width` e o piso: com dez colunas a divisao ficaria menor que isso. */
+.colunas:hover > .coluna { flex-grow: 0.75; }
+.colunas > .coluna:hover,
+.colunas > .coluna:focus-within { flex-grow: 3.4; }
+
+@media (prefers-reduced-motion: reduce) {
+  .coluna { transition: none; }
+}
+
+/* Coluna estreita mostra so o essencial; a largura de leitura chega junto com o cursor. */
+.cartao-titulo {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.coluna:hover .cartao-titulo,
+.coluna:focus-within .cartao-titulo { -webkit-line-clamp: 5; }
+
+.coluna .cartao-meta { display: none; }
+.coluna:hover .cartao-meta,
+.coluna:focus-within .cartao-meta { display: flex; }
+
+.coluna-nome {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.coluna-mais {
+  margin-left: auto;
+  font-size: 0.62rem;
+  font-style: italic;
+  color: var(--tinta-fraca);
+  white-space: nowrap;
+}
+
+/* Abaixo de 900px sete colunas dariam 90px cada, que nao e leitura. A linha continua UMA, e
+   passa a rolar dentro de si mesma — a pagina segue sem rolar de lado. */
+@media (max-width: 900px) {
+  .colunas { overflow-x: auto; scrollbar-width: thin; padding-bottom: 0.4rem; }
+  .coluna { flex: 0 0 13rem; }
+  .colunas:hover > .coluna { flex-grow: 0; }
+  .colunas > .coluna:hover { flex-grow: 0; }
+  .coluna .cartao-meta { display: flex; }
+  .cartao-titulo { -webkit-line-clamp: 4; }
 }
 
 .coluna--fila { border-top-color: var(--c-fila); }

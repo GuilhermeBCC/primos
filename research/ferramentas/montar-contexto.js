@@ -489,6 +489,53 @@ function cruzarRegistro(projectRoot, entidades) {
   return achados.sort((a, b) => a.caminho.localeCompare(b.caminho));
 }
 
+// O plano sabia quanto ia gastar e nao dizia. `mountContext` so descobre o estouro DEPOIS,
+// com `CONTEXT_TOO_LARGE`, quando o manifesto ja esta no disco e quem monta ja escolheu as
+// fontes — e quando nao estoura, ninguem ve o quanto faltou. Medido em `T-116`: o bundle
+// fechou com 999.249 de 1.000.000 B, **751 B de folga**, e nada na saida de `plan` dizia isso.
+//
+// A repartição sai por `finalidade`, e o rateio NAO e opinativo: as quatro linhas de
+// `sobrecusto_fixo` sao exatamente as quatro parcelas que `mountContext` soma fora de
+// `sources` (`task` + papel congelado + manifesto + instrucoes), e `por_finalidade` cobre o
+// resto. Soma das duas == `total_bytes`, e a igualdade e o que torna o numero auditavel.
+//
+// `nao_escolhido_bytes` e a resposta da pergunta que originou isto: o que o executor recebeu
+// sem ter pedido. A definicao e por SUBTRACAO — tudo menos `fonte cientifica autoritativa` e
+// menos a propria `tarefa` — e nao por lista de finalidades normativas, porque a lista
+// vazaria. Medido no plano de `T-116`: `perfil normativo e papel` da 66.629 B, mas os
+// Wikilinks transitivos da norma arrastam outros 296.114 B, dos quais 199.411 B saem de um
+// unico `agente-cientifico.md`. Somar so a finalidade normativa mais o sobrecusto fixo
+// reportaria 9,5% do teto quando a medida por subtracao da 39,1% do MESMO teto — a mesma
+// cegueira que este campo existe para acabar. (Sao 89,9% do bundle, outro denominador.)
+//
+// A repartição fica em `por_finalidade` de qualquer jeito, entao quem discordar do corte
+// refaz a conta com os numeros na mao — o que nao pode acontecer e o agregado nao existir.
+function orcamentoDoPlano({ limite, taskBytes, rolePath, rendered, instructions, files, bytesPorCaminho }) {
+  const porFinalidade = {};
+  for (const file of files) porFinalidade[file.finalidade] = (porFinalidade[file.finalidade] || 0) + (bytesPorCaminho.get(file.caminho) || 0);
+  const sobrecusto = {
+    tarefa: taskBytes,
+    papel_congelado: bytesPorCaminho.get(rolePath) || 0,
+    manifesto_de_montagem: Buffer.byteLength(rendered),
+    instrucoes: Buffer.byteLength(instructions),
+  };
+  const fontes = Object.values(porFinalidade).reduce((sum, value) => sum + value, 0);
+  const fixo = Object.values(sobrecusto).reduce((sum, value) => sum + value, 0);
+  const total = fontes + fixo;
+  const naoEscolhido = total - (porFinalidade["fonte cientifica autoritativa"] || 0) - taskBytes;
+  const pct = (valor) => Number(((100 * valor) / limite).toFixed(1));
+  return {
+    limite_bytes: limite,
+    total_bytes: total,
+    folga_bytes: limite - total,
+    usado_pct: pct(total),
+    nao_escolhido_bytes: naoEscolhido,
+    nao_escolhido_pct: pct(naoEscolhido),
+    por_finalidade: porFinalidade,
+    sobrecusto_fixo: sobrecusto,
+  };
+}
+
 function planContext(options) {
   const taskDir = path.resolve(options.taskDir || "");
   const projectRoot = path.resolve(options.projectRoot || path.join(__dirname, "..", ".."));
@@ -503,6 +550,10 @@ function planContext(options) {
   const requestedEntities = [...new Set([...(options.includeCore === false ? [] : CORE_ENTITIES), ...(options.entities || [])])];
   const queue = [];
   const unresolved = [], exclusions = [], files = [], seen = new Set();
+  // Paralelo a `files` porque a tabela do manifesto nao carrega bytes e `parseAssemblyManifest`
+  // le colunas por posicao: acrescentar uma quebraria o round-trip. O tamanho ja foi lido em
+  // `textFile`; guardar aqui custa um Map e evita reler o disco para fechar o orcamento.
+  const bytesPorCaminho = new Map();
   for (const entity of requestedEntities) {
     const record = records.get(entity);
     // Ausencia do manifesto e RESOLUCAO, nao falha: a entidade permanece legada, e para claim
@@ -548,6 +599,7 @@ function planContext(options) {
     if (!fs.existsSync(absolute)) { exclusions.push({ caminho: item.path, motivo: "arquivo ausente" }); continue; }
     const source = textFile(absolute, item.path);
     files.push({ entidade: item.entity, caminho: item.path, sha256: source.sha256, finalidade: item.purpose, origem_estado: item.originState || "" });
+    bytesPorCaminho.set(item.path, source.bytes);
     for (const dependency of requireRelativos(projectRoot, item.path, source.text)) {
       if (seen.has(dependency)) continue;
       const dependencyAbsolute = resolveWithin(projectRoot, dependency, "dependencia de codigo");
@@ -587,7 +639,7 @@ function planContext(options) {
   }
   const rendered = renderAssemblyManifest({ taskId, role, taskHash: task.sha256, taskContractHash: taskContractDigest(task.content), outbox, outboxOpcional, files, exclusions, unresolved, instructions, cruzamento });
   fs.writeFileSync(output, rendered, { encoding: "utf8", flag: options.overwrite ? "w" : "wx", mode: 0o600 });
-  return { output, taskId, role, files: files.length, exclusions, unresolvedReferences: unresolved };
+  return { output, taskId, role, files: files.length, orcamento: orcamentoDoPlano({ limite: Number(options.maxBytes ?? DEFAULT_MAX_BYTES), taskBytes: task.bytes, rolePath, rendered, instructions, files, bytesPorCaminho }), exclusions, unresolvedReferences: unresolved };
 }
 
 function tableMd(headers, rows) {
@@ -676,7 +728,7 @@ function validateOutboxWrite(bundlePath, relative) {
   return resolveWithin(path.join(path.dirname(path.resolve(bundlePath)), "outbox"), normalized, "saida");
 }
 function parseFlags(argv) { const [command, ...rest] = argv, flags = {}; for (let i = 0; i < rest.length; i += 2) { if (!rest[i]?.startsWith("--") || rest[i + 1] === undefined) throw bundleError("INVALID_ARGUMENT", "Flags invalidas."); flags[rest[i].slice(2)] = rest[i + 1]; } return { command, flags }; }
-function main(argv = process.argv.slice(2)) { const { command, flags } = parseFlags(argv); let result; const common = { taskDir: flags["task-dir"], projectRoot: flags["project-root"], ownershipPath: flags.ownership, entities: flags.entities ? flags.entities.split(",").filter(Boolean) : [], outbox: flags.outbox ? flags.outbox.split(",").filter(Boolean) : undefined }; if (command === "plan") result = planContext({ ...common, output: flags.output }); else if (command === "assemble") { const plan = planContext(common); const bundle = mountContext({ taskDir: common.taskDir, projectRoot: common.projectRoot, manifestPath: plan.output, ownershipPath: common.ownershipPath, maxBytes: flags["max-bytes"] ? Number(flags["max-bytes"]) : undefined }); result = { plan, bundle }; } else if (command === "build") result = mountContext({ taskDir: flags["task-dir"], projectRoot: flags["project-root"], manifestPath: flags.manifest, ownershipPath: flags.ownership, output: flags.output, maxBytes: flags["max-bytes"] ? Number(flags["max-bytes"]) : undefined }); else if (command === "refresh") result = refreshManifest({ manifestPath: flags.manifest, projectRoot: flags["project-root"] }); else if (command === "validate-outbox") result = { path: validateOutboxWrite(flags.bundle, flags.path) }; else throw bundleError("INVALID_ARGUMENT", "Uso: montar-contexto.js plan|assemble|build|refresh|validate-outbox."); process.stdout.write(`${JSON.stringify(result, null, 2)}\n`); }
+function main(argv = process.argv.slice(2)) { const { command, flags } = parseFlags(argv); let result; const common = { taskDir: flags["task-dir"], projectRoot: flags["project-root"], ownershipPath: flags.ownership, entities: flags.entities ? flags.entities.split(",").filter(Boolean) : [], outbox: flags.outbox ? flags.outbox.split(",").filter(Boolean) : undefined, maxBytes: flags["max-bytes"] ? Number(flags["max-bytes"]) : undefined }; if (command === "plan") result = planContext({ ...common, output: flags.output }); else if (command === "assemble") { const plan = planContext(common); const bundle = mountContext({ taskDir: common.taskDir, projectRoot: common.projectRoot, manifestPath: plan.output, ownershipPath: common.ownershipPath, maxBytes: flags["max-bytes"] ? Number(flags["max-bytes"]) : undefined }); result = { plan, bundle }; } else if (command === "build") result = mountContext({ taskDir: flags["task-dir"], projectRoot: flags["project-root"], manifestPath: flags.manifest, ownershipPath: flags.ownership, output: flags.output, maxBytes: flags["max-bytes"] ? Number(flags["max-bytes"]) : undefined }); else if (command === "refresh") result = refreshManifest({ manifestPath: flags.manifest, projectRoot: flags["project-root"] }); else if (command === "validate-outbox") result = { path: validateOutboxWrite(flags.bundle, flags.path) }; else throw bundleError("INVALID_ARGUMENT", "Uso: montar-contexto.js plan|assemble|build|refresh|validate-outbox."); process.stdout.write(`${JSON.stringify(result, null, 2)}\n`); }
 
 module.exports = { artefatoOutboxConcluida, CORE_ENTITIES, cruzarRegistro, DEFAULT_MAX_BYTES, ferramentasDoPapel, lerAllowlist, mountContext, planContext, refreshManifest, requireRelativos, saidasDoPapel, sha256, validateOutboxWrite };
 if (require.main === module) { try { main(); } catch (error) { process.stderr.write(`[${error.code || "ERROR"}] ${error.message}\n`); process.exitCode = 1; } }

@@ -11,14 +11,14 @@ atualizado_em: 2026-08-27
 
 > Projecao regeneravel por `node research/ferramentas/zeladoria.js fila`. Nao edite.
 
-**Abertas: 1.** Esta fila termina toda rodada em zero — ver
+**Abertas: 0.** Esta fila termina toda rodada em zero — ver
 [[research/governanca/papeis/zelador.md]].
 
 | item | alvo do conserto | titulo |
 |---|---|---|
-| Z-016 | `montar-contexto.js` | montar-contexto.js plan nao reporta quanto do teto de 1.000.000 B o proprio perfil normativo consumiu: o bundle de T-116 fechou com 751 B de folga e 37,6 por cento do corpus e norma que nenhuma medicao de replay le |
+| — | — | *fila zerada* |
 
-## Fechadas: 15
+## Fechadas: 16
 
 Ficam listadas para que `promovida` sem oportunidade seja visivel — ver `F6`.
 
@@ -39,3 +39,4 @@ Ficam listadas para que `promovida` sem oportunidade seja visivel — ver `F6`.
 | Z-013 | promovida | `OP-484` |
 | Z-014 | promovida | `OP-485` |
 | Z-015 | promovida | `OP-487` |
+| Z-016 | resolvida | — |

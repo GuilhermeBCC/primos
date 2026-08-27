@@ -12,7 +12,7 @@ atualizado_em: 2026-08-27
 **Gerado por** `node research/ferramentas/oportunidades.js fila`. Não editar à mão:
 divergência entre esta projeção e os documentos é defeito da projeção.
 
-Total: 495.
+Total: 496.
 
 A coluna **evidência** compara os digests de `medido_em` com os arquivos no disco de
 hoje: `ok` = intacta, `movida` = o que a oportunidade mediu mudou depois de ela ser
@@ -290,6 +290,7 @@ não aferível por declaração. `movida` bloqueia a triagem até alguém reler 
 | OP-494 | `registro` | aberta | — | T-118 | 2026-08-27 | [[research/oportunidades/OP-494-a-primeira-versao-do-programa-de-t-118-falhou-o-ground-truth]] |
 | OP-495 | `defeito` | aberta | — | T-118 | 2026-08-27 | [[research/oportunidades/OP-495-a-pergunta-9-do-revisor-critico-so-alcanca-afirmacao-de-ause]] |
 | OP-496 | `defeito` | aberta | — | T-049, rito de conformidade por sub-agente-1-i | 2026-08-27 | [[research/oportunidades/OP-496-res-t-049-fecha-em-concluida-com-o-front-matter-declarando-b]] |
+| OP-497 | `defeito` | aberta | — | T-116 / rodada agente-3 2026-08-27 | 2026-08-27 | [[research/oportunidades/OP-497-escalada-por-esgotamento-nomeia-t-116-e-aloca-sub-agente-3-d]] |
 
 ## Aceitas
 

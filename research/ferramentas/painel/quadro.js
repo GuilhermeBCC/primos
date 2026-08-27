@@ -1,0 +1,385 @@
+// research-meta
+// id: research.ferramentas.painel.quadro
+// tipo_documento: evidencia.codigo
+// estado_documental: ativo
+// autoria: Guilherme Farias Lima
+// criado_em: 2026-08-26
+// atualizado_em: 2026-08-26
+//
+// Agregado do PROCESSO para o painel: as filas do repositorio arrumadas em colunas de estado.
+// Este arquivo nao le markdown de corpo nem renderiza nada — ele so responde "onde estao as
+// coisas paradas", que e a pergunta que a primeira entrega do painel nao respondia.
+//
+// NAO ESCREVE NADA, como o resto do painel. Nao ha `writeFileSync` aqui.
+//
+// --- quatro decisoes, todas com medicao de 2026-08-26 nesta arvore ------------------------
+//
+// 1. A ORDEM das colunas vem de `tarefas.js` (`STATES`, `TERMINAL`, `NEXT`), nao de uma lista
+//    escrita aqui. Repetir a lista e o defeito que OP-218 mediu: `planejar.js` e `labs.js`
+//    mantinham cada um a sua copia de "estado vivo", os dois esqueceram `devolvida` e ainda
+//    divergiram sobre `em_conformidade`. As LATERAIS (`bloqueada`, `devolvida`) sao DERIVADAS
+//    — sao as chaves de `NEXT` que nao estao na cadeia linear nem no terminal —, entao um
+//    estado lateral novo aparece no painel sozinho, sem ninguem lembrar de o acrescentar.
+//
+// 2. Tarefa sai de `listTasks`, que REDUZ os eventos; oportunidade, lab e revisao saem do
+//    INDICE, que le frontmatter. A assimetria e do dominio e nao de gosto: o estado de uma
+//    tarefa e a projecao de um ledger append-only e pode divergir de `tarefa.md` (por isso o
+//    item carrega `erro`), enquanto `estado`/`estado_lab`/`severidade` sao campos de
+//    frontmatter e ja estao no indice, sem um byte de disco a mais.
+//
+// 3. `listOpportunities()` e `labs.ler()` NAO sao chamadas aqui, e nao por preguica: as duas
+//    calculam a raiz do projeto de `__dirname` e ignoram qualquer raiz recebida. Chamadas de
+//    um painel apontado para uma raiz temporaria, elas responderiam sobre a arvore VIVA — a
+//    suite passaria lendo 481 oportunidades reais achando que leu as 2 da fixture. O indice e
+//    parametrizado por raiz e le o mesmo frontmatter dos mesmos arquivos. `zeladoria.listar`
+//    aceita raiz, entao ela e usada direto.
+//
+// 4. O agregado inteiro e memoizado por `(raiz, geracao)`. Medido: `listTasks` sobre as 117
+//    tarefas desta arvore custa 434 ms na primeira chamada e 358 ms nas seguintes — sem memo,
+//    cada F5 da home pagaria isso, e a home tem de abrir mostrando o processo. A geracao ja
+//    sobe a cada `.md` que muda sob `research/`, inclusive os eventos das tarefas, entao ela e
+//    a chave certa: cache que nao expira quando a fonte muda e cache que mente.
+"use strict";
+
+const fs = require("node:fs");
+const path = require("node:path");
+
+const indice = require("./indice");
+const { ESTADOS_VIVOS, NEXT, STATES, TERMINAL, listTasks } = require("../tarefas");
+const { listar: listarZeladoria } = require("../zeladoria");
+
+const VIVOS = [...STATES];
+const TERMINAIS = [...TERMINAL];
+// Derivadas, decisao 1: tudo o que a maquina de transicao conhece e que nao esta na cadeia
+// linear nem no terminal. Hoje sao `bloqueada` e `devolvida`.
+const LATERAIS = Object.keys(NEXT).filter((estado) => !VIVOS.includes(estado) && !TERMINAIS.includes(estado));
+const ORDEM_TAREFA = [...VIVOS, ...LATERAIS, ...TERMINAIS];
+
+// Ordem de leitura, nao alfabetica: e a fila da esquerda para a direita. `aceita` existe no
+// schema de `oportunidades.js` e tem zero ocorrencia hoje; fica na lista para nao sumir a
+// coluna no dia em que a primeira aparecer.
+const ORDEM_OPORTUNIDADE = ["aberta", "aceita", "em_tarefa", "recusada", "encerrada"];
+const ORDEM_LAB = ["aberta", "em_curso", "suspensa", "encerrada"];
+const ORDEM_ZELADORIA = ["aberta", "promovida", "resolvida"];
+const ORDEM_SEVERIDADE = ["bloqueante", "maior", "menor"];
+const ORDEM_REVISAO = ["aberta", "resolvida"];
+
+const SEM_ESTADO = "(sem estado)";
+
+// Quantos itens cada coluna que NAO e de tarefa leva na home. As 481 oportunidades inteiras
+// no payload da home seriam ~300 KB por F5 para mostrar cartao que ninguem le sem rolar; a
+// coluna leva a CONTAGEM (que e o dado) e uma amostra, e declara `truncado` quando cortou.
+// Tarefa nao e truncada: o quadro de tarefas E a tela, e 117 cartoes cabem.
+const AMOSTRA = 12;
+
+const memo = { chave: null, dados: null };
+
+function posix(valor) {
+  return String(valor).replace(/\\/g, "/");
+}
+
+// Titulo de documento deste acervo mora no H1, nao no frontmatter: medido em 2026-08-26, 0 das
+// 481 oportunidades tem `titulo` no YAML, e as 481 tem `# OP-NNN — <titulo>` na primeira linha
+// do corpo. O corpo nao entra no indice de proposito (dezenas de MB), entao a leitura e aqui,
+// por arquivo, com cache por `mtimeMs`+`size` — o mesmo par que `indice.invalidar` usa para
+// decidir reparse. Medido: os 481 H1 saem em 22 ms, e so na primeira montagem apos a mudanca.
+const cacheTitulo = new Map();
+
+function tituloDe(raiz, caminhoRelativo, id) {
+  const rel = posix(caminhoRelativo);
+  const absoluto = path.join(raiz, rel);
+  let st;
+  try { st = fs.statSync(absoluto); } catch { return null; }
+  const guardado = cacheTitulo.get(absoluto);
+  if (guardado && guardado.mtimeMs === st.mtimeMs && guardado.size === st.size) return guardado.titulo;
+
+  let bruto = "";
+  try { bruto = fs.readFileSync(absoluto, "utf8"); } catch { return null; }
+  const linha = bruto.match(/^#[ \t]+(.+?)[ \t]*$/m);
+  let titulo = linha ? linha[1] : null;
+  // `# OP-001 — aliases-legado ...` repete o id que a coluna ja mostra ao lado. Cortar o
+  // prefixo so quando ele E o id evita comer um titulo que por acaso comece com travessao.
+  if (titulo && id) {
+    const separado = titulo.match(/^(\S+)\s+[—–-]\s+(.+)$/);
+    if (separado && separado[1] === String(id)) titulo = separado[2];
+  }
+  cacheTitulo.set(absoluto, { mtimeMs: st.mtimeMs, size: st.size, titulo });
+  return titulo;
+}
+
+function texto(valor) {
+  if (valor === undefined || valor === null || valor === "") return null;
+  return String(valor);
+}
+
+// Coluna com contagem SEMPRE presente, inclusive a de contagem zero que esta na ordem
+// declarada. Coluna que some quando esvazia faz o quadro mudar de forma a cada F5, e quem le
+// perde a referencia de onde a fila estava — o vazio e informacao.
+function colunas(itens, campo, ordem, opcoes = {}) {
+  const limite = opcoes.limite === undefined ? AMOSTRA : opcoes.limite;
+  const balde = new Map();
+  for (const estado of ordem) balde.set(estado, []);
+  for (const item of itens) {
+    const chave = texto(item[campo]) || SEM_ESTADO;
+    if (!balde.has(chave)) balde.set(chave, []);
+    balde.get(chave).push(item);
+  }
+  const saida = [];
+  for (const [estado, lista] of balde) {
+    const cortada = limite === null ? lista : lista.slice(0, limite);
+    saida.push({
+      estado,
+      total: lista.length,
+      truncado: cortada.length < lista.length,
+      itens: cortada,
+      ...(opcoes.faixa ? { faixa: opcoes.faixa(estado) } : {}),
+    });
+  }
+  return saida;
+}
+
+function faixaDeTarefa(estado) {
+  if (TERMINAIS.includes(estado)) return "terminal";
+  if (LATERAIS.includes(estado)) return "lateral";
+  if (VIVOS.includes(estado)) return "vivo";
+  return "desconhecido";
+}
+
+function lerTarefas(raiz) {
+  const base = path.join(raiz, "research", "tarefas");
+  return listTasks(base).map((t) => ({
+    id: t.id,
+    // `titulo` de tarefa ja vem de `listTasks` (ele le o H1 de `tarefa.md`). O `||` cobre o
+    // item degradado: quando `readTask` lanca, `listTasks` devolve `{id, status:null, erro}` e
+    // mais nada — e o painel tem de MOSTRAR essa tarefa, nao a esconder.
+    titulo: texto(t.titulo) || t.id,
+    status: texto(t.status) || SEM_ESTADO,
+    papel: texto(t.papel),
+    lab: texto(t.lab),
+    classe: texto(t.classe),
+    prioridade: t.prioridade === undefined || t.prioridade === null || Number.isNaN(t.prioridade) ? null : Number(t.prioridade),
+    // BOOLEANO, e nao o texto. Medido nesta arvore: o `criterio_de_morte` de T-049 tem 470
+    // caracteres, e nenhuma coluna do painel o mostra — carregar 117 blocos desses no payload
+    // da home seria peso puro. Quem quer o texto abre o documento da tarefa, que e um clique.
+    tem_criterio_de_morte: Boolean(texto(t.criterio_de_morte)),
+    eventos: Number(t.eventos || 0),
+    atualizado_em: texto(t.atualizado_em),
+    lease: t.lease ? { owner: texto(t.lease.owner), expira_em: texto(t.lease.expira_em) } : null,
+    caminho: `research/tarefas/${t.id}/tarefa.md`,
+    // A projecao `tarefa.md` divergindo dos eventos vira CAMPO, e nao excecao que derruba a
+    // rota. Uma tarefa ilegivel em 117 nao pode apagar as outras 116 da tela: e a mesma licao
+    // de OP-197, onde uma excecao de `parseMarkdownFile` abortou um build inteiro em vez de
+    // virar uma referencia nao resolvida.
+    erro: texto(t.erro),
+  }));
+}
+
+function lerOportunidades(raiz) {
+  return indice.porTipo("investigacao.oportunidade").map((e) => {
+    const m = e.metadata || {};
+    return {
+      id: texto(m.id) || e.caminho.split("/").pop(),
+      titulo: tituloDe(raiz, e.caminho, m.id) || texto(m.id) || e.caminho,
+      tipo: texto(m.tipo) || SEM_ESTADO,
+      estado: texto(m.estado) || SEM_ESTADO,
+      classe_defeito: texto(m.classe_defeito) || texto(m.classe),
+      papel_alvo: texto(m.papel_alvo) || texto(m.papel),
+      destino: texto(m.destino),
+      origem: texto(m.origem),
+      medido_em: texto(m.medido_em),
+      criado_em: texto(m.criado_em),
+      atualizado_em: texto(m.atualizado_em),
+      caminho: e.caminho,
+      erro: texto(e.erro),
+    };
+  }).sort((a, b) => String(a.id).localeCompare(String(b.id)));
+}
+
+function lerLabs(raiz, tarefas) {
+  const vivasPorLab = new Map();
+  const totalPorLab = new Map();
+  for (const t of tarefas) {
+    if (!t.lab) continue;
+    totalPorLab.set(t.lab, (totalPorLab.get(t.lab) || 0) + 1);
+    if (ESTADOS_VIVOS.has(t.status)) vivasPorLab.set(t.lab, (vivasPorLab.get(t.lab) || 0) + 1);
+  }
+  return indice.porTipo("investigacao.lab").map((e) => {
+    const m = e.metadata || {};
+    const id = texto(m.id) || e.caminho;
+    return {
+      id,
+      titulo: tituloDe(raiz, e.caminho, m.id) || id,
+      estado_lab: texto(m.estado_lab) || SEM_ESTADO,
+      desfecho: texto(m.desfecho),
+      origem_legada: texto(m.origem_legada),
+      slug: e.caminho.split("/").slice(-2, -1)[0] || null,
+      // Lab aberto com ZERO tarefa viva e o gatilho do diretor (`labs.semTarefaViva`): nao ha
+      // o que executar ali e alguem precisa decidir o que vem em seguida. O painel mostra o
+      // numero em vez de esconder a pergunta atras de um comando de terminal.
+      tarefas_vivas: vivasPorLab.get(id) || 0,
+      tarefas_total: totalPorLab.get(id) || 0,
+      caminho: e.caminho,
+      erro: texto(e.erro),
+    };
+  }).sort((a, b) => String(a.id).localeCompare(String(b.id)));
+}
+
+function lerRevisoes(raiz) {
+  return indice.porTipo("avaliacao.revisao_critica").map((e) => {
+    const m = e.metadata || {};
+    const id = texto(m.id) || e.caminho.split("/").pop();
+    return {
+      id,
+      titulo: texto(m.titulo) || tituloDe(raiz, e.caminho, m.id) || id,
+      estado: texto(m.estado) || SEM_ESTADO,
+      severidade: texto(m.severidade) || SEM_ESTADO,
+      alvo_entidade: texto(m.alvo_entidade),
+      atualizado_em: texto(m.atualizado_em),
+      caminho: e.caminho,
+      erro: texto(e.erro),
+    };
+  }).sort((a, b) => String(a.id).localeCompare(String(b.id)));
+}
+
+function lerZeladoria(raiz) {
+  let itens = [];
+  try { itens = listarZeladoria({ raiz: path.join(raiz, "research", "zeladoria") }); } catch { itens = []; }
+  return itens.map((z) => ({
+    id: texto(z.id) || z.arquivo,
+    titulo: texto(z.titulo) || texto(z.id) || z.arquivo,
+    estado: texto(z.estado) || SEM_ESTADO,
+    alvo: texto(z.alvo),
+    op: texto(z.op),
+    caminho: posix(z.arquivo),
+  }));
+}
+
+// A coleta inteira, memoizada por `(raiz, geracao)` — decisao 4. Devolve o material CRU; quem
+// agrupa em coluna e `montarQuadro`, e quem filtra sao as rotas.
+function coletar(raiz) {
+  const base = path.resolve(raiz);
+  const chave = `${base}|${indice.geracao()}`;
+  if (memo.chave === chave && memo.dados) return memo.dados;
+  const inicio = Date.now();
+  const tarefas = lerTarefas(base);
+  const dados = {
+    raiz: base,
+    tarefas,
+    oportunidades: lerOportunidades(base),
+    labs: lerLabs(base, tarefas),
+    revisoes: lerRevisoes(base),
+    zeladoria: lerZeladoria(base),
+    ms: 0,
+    geracao: indice.geracao(),
+  };
+  dados.ms = Date.now() - inicio;
+  memo.chave = chave;
+  memo.dados = dados;
+  return dados;
+}
+
+function montarQuadro(raiz) {
+  const dados = coletar(raiz);
+  return {
+    geracao: dados.geracao,
+    ms: dados.ms,
+    amostra: AMOSTRA,
+    tarefas: {
+      total: dados.tarefas.length,
+      degradadas: dados.tarefas.filter((t) => t.erro).length,
+      ordem: { vivos: VIVOS, laterais: LATERAIS, terminais: TERMINAIS },
+      // `limite:null` — o quadro de tarefas E a tela pedida, com os cartoes dentro das colunas.
+      colunas: colunas(dados.tarefas, "status", ORDEM_TAREFA, { limite: null, faixa: faixaDeTarefa }),
+    },
+    oportunidades: {
+      total: dados.oportunidades.length,
+      ordem: ORDEM_OPORTUNIDADE,
+      colunas: colunas(dados.oportunidades, "estado", ORDEM_OPORTUNIDADE),
+    },
+    labs: {
+      total: dados.labs.length,
+      ordem: ORDEM_LAB,
+      colunas: colunas(dados.labs, "estado_lab", ORDEM_LAB, { limite: null }),
+      // O gatilho do diretor, contado aqui para nao obrigar a tela a refazer a conta.
+      sem_tarefa_viva: dados.labs.filter((l) => (l.estado_lab === "aberta" || l.estado_lab === "em_curso") && l.tarefas_vivas === 0).length,
+    },
+    revisoes: {
+      total: dados.revisoes.length,
+      ordem: ORDEM_SEVERIDADE,
+      colunas: colunas(dados.revisoes, "severidade", ORDEM_SEVERIDADE),
+      porEstado: colunas(dados.revisoes, "estado", ORDEM_REVISAO, { limite: 0 }),
+    },
+    zeladoria: {
+      total: dados.zeladoria.length,
+      ordem: ORDEM_ZELADORIA,
+      colunas: colunas(dados.zeladoria, "estado", ORDEM_ZELADORIA),
+    },
+  };
+}
+
+function casa(valor, filtro) {
+  if (!filtro) return true;
+  return String(valor === null || valor === undefined ? "" : valor) === String(filtro);
+}
+
+function filtrarTarefas(raiz, filtros = {}) {
+  return coletar(raiz).tarefas.filter((t) =>
+    casa(t.status, filtros.status) &&
+    casa(t.papel, filtros.papel) &&
+    casa(t.lab, filtros.lab) &&
+    casa(t.classe, filtros.classe));
+}
+
+function filtrarOportunidades(raiz, filtros = {}) {
+  return coletar(raiz).oportunidades.filter((o) =>
+    casa(o.estado, filtros.estado) &&
+    casa(o.tipo, filtros.tipo) &&
+    casa(o.classe_defeito, filtros.classe_defeito) &&
+    casa(o.papel_alvo, filtros.papel_alvo));
+}
+
+function filtrarRevisoes(raiz, filtros = {}) {
+  return coletar(raiz).revisoes.filter((r) =>
+    casa(r.estado, filtros.estado) &&
+    casa(r.severidade, filtros.severidade));
+}
+
+// Os valores que EXISTEM hoje em cada eixo, para a tela montar `<select>` sem inventar opcao
+// que nao filtra nada. Vem dos dados e nao do schema de proposito: schema ja divergiu do
+// disco nesta arvore, e um filtro que devolve lista vazia parece defeito do painel.
+function facetas(itens, campos) {
+  const saida = {};
+  for (const campo of campos) {
+    const contagem = new Map();
+    for (const item of itens) {
+      const chave = texto(item[campo]);
+      if (chave === null) continue;
+      contagem.set(chave, (contagem.get(chave) || 0) + 1);
+    }
+    saida[campo] = [...contagem.entries()]
+      .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
+      .map(([valor, total]) => ({ valor, total }));
+  }
+  return saida;
+}
+
+module.exports = {
+  AMOSTRA,
+  LATERAIS,
+  ORDEM_LAB,
+  ORDEM_OPORTUNIDADE,
+  ORDEM_SEVERIDADE,
+  ORDEM_TAREFA,
+  ORDEM_ZELADORIA,
+  SEM_ESTADO,
+  TERMINAIS,
+  VIVOS,
+  coletar,
+  facetas,
+  faixaDeTarefa,
+  filtrarOportunidades,
+  filtrarRevisoes,
+  filtrarTarefas,
+  montarQuadro,
+  tituloDe,
+};

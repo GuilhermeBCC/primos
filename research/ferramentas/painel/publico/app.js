@@ -6,13 +6,21 @@
 // criado_em: 2026-08-26
 // atualizado_em: 2026-08-26
 //
-// Casca do painel: cabecalho, lista de entidades e roteador. A tela de Documento mora em
-// `visao-documento.js`; aqui so se decide O QUE mostrar.
+// Casca do painel: cabecalho, navegacao e roteador. Cada tela mora no proprio arquivo
+// (`visao-quadro.js`, `visao-listas.js`, `visao-documento.js`); aqui so se decide O QUE mostrar.
+//
+// A PORTA DE ENTRADA E O QUADRO. A primeira entrega abria na visao Documento, e a leitura do
+// dono foi a medicao que derrubou aquela escolha: "nao consigo ver nada com isso, onde estao as
+// OPs, onde estao as tarefas, cade as colunas com o status de processamento". Um leitor de
+// markdown responde "o que diz este arquivo"; a home de um painel de operacao tem de responder
+// "onde as coisas estao paradas". A visao Documento nao foi removida — desceu para camada de
+// fundo, alcancavel por qualquer id de qualquer lista.
 //
 // Roteador por `location.hash` e nao por `history.pushState` de propriedade: `#/documento/...`
-// sobrevive a F5 sem precisar que o servidor conheca a rota, e o servidor deste painel serve
-// estatico por caminho de arquivo. Rota de SPA no servidor seria uma rota a mais para a guarda
-// de caminho cobrir, e a guarda e a peca que nao pode ganhar caso especial.
+// e `#/tarefas?status=bloqueada` sobrevivem a F5 sem que o servidor precise conhecer a rota, e
+// o servidor deste painel serve estatico por caminho de arquivo. Rota de SPA no servidor seria
+// uma rota a mais para a guarda de caminho cobrir, e a guarda e a peca que nao pode ganhar caso
+// especial.
 //
 // O IIFE veio de defeito medido em 2026-08-26, na primeira abertura da pagina no navegador:
 // dois `<script>` classicos compartilham o escopo global lexical, e `const escapar` daqui
@@ -20,46 +28,27 @@
 // (`SyntaxError: Identifier 'escapar' has already been declared`), entao ele acontece ANTES de
 // qualquer linha rodar: o arquivo inteiro nao foi avaliado, a pagina ficou parada em
 // "carregando indice…" e nenhum `try/catch` teria como ver. Cada arquivo de `publico/` fecha o
-// proprio escopo, e a unica ponte entre eles e `window.PainelDocumento`.
+// proprio escopo, e as unicas pontes entre eles sao os objetos `window.Painel*`.
 (function () {
   "use strict";
 
-  const LIMITE = 50;
-  const escaparTexto = window.PainelDocumento.escapar;
+  var F = window.PainelFormato;
 
-  const el = {
+  var el = {
     stats: document.getElementById("stats"),
     avisoProjecao: document.getElementById("aviso-projecao"),
     avisoParcial: document.getElementById("aviso-parcial"),
-    q: document.getElementById("q"),
-    tipo: document.getElementById("tipo"),
-    lista: document.getElementById("lista"),
-    resumo: document.getElementById("lista-resumo"),
-    anterior: document.getElementById("anterior"),
-    proximo: document.getElementById("proximo"),
-    leitura: document.getElementById("leitura"),
+    nav: document.getElementById("nav"),
+    tela: document.getElementById("tela"),
   };
 
-  const estado = { tipo: "", q: "", offset: 0, total: 0, atual: null };
-
-  function caminhoDaHash() {
-    const hash = window.location.hash || "";
-    if (hash.indexOf("#/documento/") !== 0) return null;
-    const resto = hash.slice("#/documento/".length);
-    const corte = resto.indexOf("#");
-    return corte === -1 ? resto : resto.slice(0, corte);
-  }
-
-  function ancoraDaHash() {
-    const resto = (window.location.hash || "").slice("#/documento/".length);
-    const corte = resto.indexOf("#");
-    return corte === -1 ? null : resto.slice(corte + 1);
-  }
+  var indice = { porTipo: {} };
 
   function carregarIndice() {
     return fetch("/api/indice")
       .then(function (r) { return r.json(); })
       .then(function (idx) {
+        indice = idx;
         // O aviso de projecao vem do SERVIDOR e sobrescreve o texto do HTML. Duas copias da
         // mesma frase divergem — e a frase e a que `projetar.js:327` estampa em toda projecao
         // do projeto. Uma fonte, um texto.
@@ -76,124 +65,94 @@
           el.avisoParcial.textContent = "LISTA PARCIAL por construcao. Fora do indice: " +
             (idx.excluidos || []).join("   ");
         }
-
-        const tipos = Object.keys(idx.porTipo || {}).sort(function (a, b) {
-          return idx.porTipo[b] - idx.porTipo[a] || a.localeCompare(b);
-        });
-        for (let i = 0; i < tipos.length; i += 1) {
-          const opcao = document.createElement("option");
-          opcao.value = tipos[i];
-          opcao.textContent = tipos[i] + " (" + idx.porTipo[tipos[i]] + ")";
-          el.tipo.appendChild(opcao);
-        }
       })
       .catch(function (erro) {
         el.stats.textContent = "indice indisponivel: " + erro.message;
       });
   }
 
-  function itemHtml(item, atual) {
-    const rotulo = item.titulo || item.id || item.caminho.split("/").pop();
-    const marca = atual === item.caminho ? ' aria-current="true"' : "";
-    const meta = [item.tipo, item.estado_documental].filter(Boolean).join(" · ");
-    return '<li><a href="#/documento/' + escaparTexto(item.caminho) + '"' + marca + ">" +
-      '<span class="item-titulo' + (item.erro ? " item-degradado" : "") + '">' + escaparTexto(rotulo) + "</span>" +
-      '<span class="item-meta">' + escaparTexto(meta) + "</span>" +
-      '<span class="item-meta">' + escaparTexto(item.caminho) + "</span>" +
-      "</a></li>";
+  var ABAS = [
+    { rota: "", rotulo: "Quadro" },
+    { rota: "tarefas", rotulo: "Tarefas" },
+    { rota: "oportunidades", rotulo: "Oportunidades" },
+    { rota: "labs", rotulo: "Labs" },
+    { rota: "revisoes", rotulo: "Revisoes" },
+    { rota: "zeladoria", rotulo: "Zeladoria" },
+    { rota: "documentos", rotulo: "Documentos" },
+  ];
+
+  function pintarNav(rotaAtual) {
+    el.nav.innerHTML = ABAS.map(function (aba) {
+      var ativa = aba.rota === rotaAtual ? ' aria-current="page"' : "";
+      return '<a href="#/' + F.escapar(aba.rota) + '"' + ativa + ">" + F.escapar(aba.rotulo) + "</a>";
+    }).join("");
   }
 
-  function marcarAtual() {
-    const links = el.lista.querySelectorAll("a");
-    for (let i = 0; i < links.length; i += 1) {
-      const alvo = links[i].getAttribute("href").slice("#/documento/".length);
-      if (alvo === estado.atual) links[i].setAttribute("aria-current", "true");
-      else links[i].removeAttribute("aria-current");
-    }
-  }
-
-  function carregarLista() {
-    const parametros = new URLSearchParams();
-    if (estado.tipo) parametros.set("tipo", estado.tipo);
-    if (estado.q) parametros.set("q", estado.q);
-    parametros.set("limite", String(LIMITE));
-    parametros.set("offset", String(estado.offset));
-
-    el.resumo.textContent = "buscando…";
-    return fetch("/api/entidades?" + parametros.toString())
-      .then(function (r) { return r.json(); })
-      .then(function (dados) {
-        estado.total = dados.total;
-        const fim = Math.min(dados.offset + dados.itens.length, dados.total);
-        el.resumo.textContent = dados.total
-          ? (dados.offset + 1) + "–" + fim + " de " + dados.total + " (parcial)"
-          : "nenhum documento no filtro";
-        el.lista.innerHTML = dados.itens.map(function (item) {
-          return itemHtml(item, estado.atual);
-        }).join("");
-        el.anterior.disabled = dados.offset <= 0;
-        el.proximo.disabled = fim >= dados.total;
-      })
-      .catch(function (erro) {
-        el.resumo.textContent = "falha ao listar: " + erro.message;
-        el.lista.innerHTML = "";
-      });
+  // `#/documento/<caminho>` e a UNICA rota cujo resto nao e consulta: o caminho tem barras e
+  // pode carregar uma ancora depois de um segundo `#`. Ler essa rota com o parser das outras
+  // partiria o caminho no primeiro `?` que aparecesse num nome de arquivo.
+  function caminhoDeDocumento(hash) {
+    if (String(hash || "").indexOf("#/documento/") !== 0) return null;
+    var resto = hash.slice("#/documento/".length);
+    var corte = resto.indexOf("#");
+    return {
+      caminho: corte === -1 ? resto : resto.slice(0, corte),
+      ancora: corte === -1 ? null : resto.slice(corte + 1),
+    };
   }
 
   function rotear() {
-    const caminho = caminhoDaHash();
-    estado.atual = caminho;
-    marcarAtual();
-    if (!caminho) {
-      el.leitura.innerHTML = '<p class="vazio">Escolha um documento na lista.</p>';
-      document.title = "Painel de leitura — acervo research/";
+    var hash = window.location.hash || "";
+    var doc = caminhoDeDocumento(hash);
+    if (doc) {
+      pintarNav("documentos");
+      document.title = doc.caminho + " — painel";
+      el.tela.className = "tela tela--documento";
+      window.PainelDocumento.mostrar(el.tela, doc.caminho).then(function (lido) {
+        if (!lido || !doc.ancora) return;
+        var destino = document.getElementById(doc.ancora);
+        if (destino) destino.scrollIntoView();
+      });
       return;
     }
-    window.PainelDocumento.mostrar(el.leitura, caminho).then(function (doc) {
-      if (!doc) return;
-      document.title = caminho + " — painel de leitura";
-      const ancora = ancoraDaHash();
-      if (!ancora) return;
-      const destino = document.getElementById(ancora);
-      if (destino) destino.scrollIntoView();
-    });
+
+    var lido = F.lerHash(hash);
+    var rota = lido.rota;
+    pintarNav(rota);
+
+    if (!rota) {
+      document.title = "Quadro — painel do processo";
+      el.tela.className = "tela tela--quadro";
+      window.PainelQuadro.mostrar(el.tela);
+      return;
+    }
+    if (rota === "documentos") {
+      document.title = "Documentos — painel";
+      el.tela.className = "tela tela--lista";
+      window.PainelListas.documentos(el.tela, lido.params);
+      return;
+    }
+    if (window.PainelListas.ROTAS[rota]) {
+      document.title = window.PainelListas.ROTAS[rota].titulo + " — painel";
+      el.tela.className = "tela tela--lista";
+      window.PainelListas.mostrar(el.tela, rota, lido.params);
+      return;
+    }
+    // Rota desconhecida NAO cai em silencio na home: hash colada errada tem de dizer que errou,
+    // senao quem colou acha que o painel perdeu o filtro.
+    el.tela.className = "tela tela--lista";
+    el.tela.innerHTML = '<p class="erro">rota desconhecida: ' + F.escapar(hash) +
+      ' — <a href="#/">voltar ao quadro</a></p>';
   }
 
-  let debounce = null;
-  el.q.addEventListener("input", function () {
-    // 250 ms de espera porque a lista tem 2.868 entradas e o filtro roda no servidor: disparar
-    // por tecla faria uma requisicao por caractere digitado, e a resposta fora de ordem pintaria
-    // a lista de um prefixo que ja nao esta na caixa.
-    window.clearTimeout(debounce);
-    debounce = window.setTimeout(function () {
-      estado.q = el.q.value.trim();
-      estado.offset = 0;
-      carregarLista();
-    }, 250);
-  });
-
-  el.tipo.addEventListener("change", function () {
-    estado.tipo = el.tipo.value;
-    estado.offset = 0;
-    carregarLista();
-  });
-
-  el.anterior.addEventListener("click", function () {
-    estado.offset = Math.max(0, estado.offset - LIMITE);
-    carregarLista();
-  });
-
-  el.proximo.addEventListener("click", function () {
-    if (estado.offset + LIMITE >= estado.total) return;
-    estado.offset += LIMITE;
-    carregarLista();
-  });
-
-  document.getElementById("filtros").addEventListener("submit", function (evento) {
-    evento.preventDefault();
-  });
+  window.PainelApp = {
+    tipos: function () { return indice.porTipo || {}; },
+    rotear: rotear,
+  };
 
   window.addEventListener("hashchange", rotear);
 
-  carregarIndice().then(carregarLista).then(rotear);
+  // O indice carrega ANTES da primeira rota porque o cabecalho (geracao, parcialidade, aviso de
+  // projecao) e exigencia de conformidade e nao enfeite: a tela nao aparece sem ele.
+  carregarIndice().then(rotear);
 })();

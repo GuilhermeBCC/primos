@@ -50,6 +50,7 @@ const http = require("node:http");
 const path = require("node:path");
 
 const indice = require("./indice");
+const quadro = require("./quadro");
 const { renderizar } = require("./markdown");
 const { parseMarkdown } = require("../metadata");
 const { normalizeWikiTarget } = require("../validar");
@@ -280,6 +281,128 @@ function rotaEntidades(ctx, req, res, url) {
   }, etag);
 }
 
+// ETag de rota filtrada. `W/"idx-<geracao>"` sozinho seria o MESMO validador para
+// `?status=bloqueada` e `?status=concluida`, e a representacao e outra — validador que nao
+// muda quando a representacao muda e cache errado, nao cache. Mesma razao de `rotaEntidades`.
+function etagDe(consulta) {
+  const base = `idx-${indice.geracao()}`;
+  if (!consulta) return `W/"${base}"`;
+  return `W/"${base}-${Buffer.from(consulta, "utf8").toString("base64url")}"`;
+}
+
+// O envelope de TODA lista deste painel: `geracao`, `aviso` de projecao, `completo:false` e as
+// raizes excluidas. Nao e cerimonia — e a regra A do cabecalho deste arquivo, e a unica coisa
+// que impede a lista parcial de 200 (a licao de `brain.js:20-40`) de passar por lista inteira.
+function envelope(extra) {
+  return {
+    ...extra,
+    geracao: indice.geracao(),
+    completo: false,
+    excluidos: EXCLUIDOS_DECLARADOS,
+    aviso: AVISO,
+  };
+}
+
+// A home. Devolve o processo inteiro em colunas de estado, na ordem canonica que `tarefas.js`
+// declara — nao numa ordem escolhida aqui. E a primeira rota que a pagina bate.
+function rotaQuadro(ctx, req, res) {
+  enviarJson(req, res, 200, envelope(quadro.montarQuadro(ctx.raiz)), etagDe(null));
+}
+
+function limiteDe(url) {
+  const bruto = Number(url.searchParams.get("limite"));
+  const off = Number(url.searchParams.get("offset"));
+  return {
+    limite: Number.isFinite(bruto) && bruto > 0 ? Math.min(Math.floor(bruto), LIMITE_MAX) : LIMITE_MAX,
+    offset: Number.isFinite(off) && off > 0 ? Math.floor(off) : 0,
+  };
+}
+
+function rotaTarefas(ctx, req, res, url) {
+  const filtros = {
+    status: (url.searchParams.get("status") || "").trim(),
+    papel: (url.searchParams.get("papel") || "").trim(),
+    lab: (url.searchParams.get("lab") || "").trim(),
+    classe: (url.searchParams.get("classe") || "").trim(),
+  };
+  const todas = quadro.filtrarTarefas(ctx.raiz, filtros);
+  const { limite, offset } = limiteDe(url);
+  const consulta = `tarefas|${filtros.status}|${filtros.papel}|${filtros.lab}|${filtros.classe}|${limite}|${offset}`;
+  enviarJson(req, res, 200, envelope({
+    itens: todas.slice(offset, offset + limite),
+    total: todas.length,
+    offset,
+    limite,
+    filtros,
+    ordem: { vivos: quadro.VIVOS, laterais: quadro.LATERAIS, terminais: quadro.TERMINAIS },
+    // As facetas saem do UNIVERSO e nao da pagina filtrada: um `<select>` montado sobre o
+    // resultado ja filtrado perde toda opcao que zeraria a lista, e quem esta filtrando fica
+    // sem como voltar. Contagem por valor junto, que e o que faz a opcao valer o clique.
+    facetas: quadro.facetas(quadro.coletar(ctx.raiz).tarefas, ["status", "papel", "lab", "classe"]),
+    degradadas: todas.filter((t) => t.erro).length,
+  }), etagDe(consulta));
+}
+
+function rotaOportunidades(ctx, req, res, url) {
+  const filtros = {
+    estado: (url.searchParams.get("estado") || "").trim(),
+    tipo: (url.searchParams.get("tipo") || "").trim(),
+    classe_defeito: (url.searchParams.get("classe_defeito") || "").trim(),
+    papel_alvo: (url.searchParams.get("papel_alvo") || "").trim(),
+  };
+  const todas = quadro.filtrarOportunidades(ctx.raiz, filtros);
+  const { limite, offset } = limiteDe(url);
+  const consulta = `ops|${filtros.estado}|${filtros.tipo}|${filtros.classe_defeito}|${filtros.papel_alvo}|${limite}|${offset}`;
+  enviarJson(req, res, 200, envelope({
+    itens: todas.slice(offset, offset + limite),
+    total: todas.length,
+    offset,
+    limite,
+    filtros,
+    ordem: quadro.ORDEM_OPORTUNIDADE,
+    facetas: quadro.facetas(quadro.coletar(ctx.raiz).oportunidades, ["estado", "tipo", "classe_defeito", "papel_alvo"]),
+  }), etagDe(consulta));
+}
+
+function rotaLabs(ctx, req, res) {
+  const itens = quadro.coletar(ctx.raiz).labs;
+  enviarJson(req, res, 200, envelope({
+    itens,
+    total: itens.length,
+    ordem: quadro.ORDEM_LAB,
+    // Lab aberto com zero tarefa viva e o gatilho do diretor (`labs.semTarefaViva`). O painel
+    // conta aqui para que a tela nao precise reimplementar a pergunta.
+    sem_tarefa_viva: itens.filter((l) => (l.estado_lab === "aberta" || l.estado_lab === "em_curso") && l.tarefas_vivas === 0).length,
+  }), etagDe("labs"));
+}
+
+function rotaRevisoes(ctx, req, res, url) {
+  const filtros = {
+    estado: (url.searchParams.get("estado") || "").trim(),
+    severidade: (url.searchParams.get("severidade") || "").trim(),
+  };
+  const todas = quadro.filtrarRevisoes(ctx.raiz, filtros);
+  const { limite, offset } = limiteDe(url);
+  enviarJson(req, res, 200, envelope({
+    itens: todas.slice(offset, offset + limite),
+    total: todas.length,
+    offset,
+    limite,
+    filtros,
+    ordem: quadro.ORDEM_SEVERIDADE,
+    facetas: quadro.facetas(quadro.coletar(ctx.raiz).revisoes, ["estado", "severidade"]),
+  }), etagDe(`revisoes|${filtros.estado}|${filtros.severidade}|${limite}|${offset}`));
+}
+
+function rotaZeladoria(ctx, req, res) {
+  const itens = quadro.coletar(ctx.raiz).zeladoria;
+  enviarJson(req, res, 200, envelope({
+    itens,
+    total: itens.length,
+    ordem: quadro.ORDEM_ZELADORIA,
+  }), etagDe("zeladoria"));
+}
+
 function rotaDocumento(ctx, req, res, url) {
   const pedido = url.searchParams.get("caminho");
   const alvo = sob(ctx.raiz, pedido);
@@ -397,6 +520,12 @@ function criarServidor(opcoes = {}) {
     }
     try {
       if (url.pathname === "/api/indice") return rotaIndice(ctx, req, res, url);
+      if (url.pathname === "/api/quadro") return rotaQuadro(ctx, req, res, url);
+      if (url.pathname === "/api/tarefas") return rotaTarefas(ctx, req, res, url);
+      if (url.pathname === "/api/oportunidades") return rotaOportunidades(ctx, req, res, url);
+      if (url.pathname === "/api/labs") return rotaLabs(ctx, req, res, url);
+      if (url.pathname === "/api/revisoes") return rotaRevisoes(ctx, req, res, url);
+      if (url.pathname === "/api/zeladoria") return rotaZeladoria(ctx, req, res, url);
       if (url.pathname === "/api/entidades") return rotaEntidades(ctx, req, res, url);
       if (url.pathname === "/api/documento") return rotaDocumento(ctx, req, res, url);
       if (url.pathname.startsWith("/raw/")) return rotaRaw(ctx, req, res, url);
@@ -480,6 +609,7 @@ module.exports = {
   PORTA_PADRAO,
   RAIZES_SERVIVEIS,
   criarServidor,
+  etagDe,
   noAcervo,
   observar,
   resolverLinkDe,

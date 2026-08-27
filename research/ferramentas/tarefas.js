@@ -1038,5 +1038,11 @@ async function main(argv = process.argv.slice(2)) {
   process.stdout.write(`${JSON.stringify(result, null, 2)}\n`);
 }
 
-module.exports = { CLAIM_TTL_MS, CLASSES, ESTADOS_VIVOS, EXECUCAO_CLAIM_TTL_MS, PRIORIDADE_MAX, PRIORIDADE_MIN, PRIORIDADE_PADRAO, atorDe, atoresDe, createTask, leaseAtiva, listTasks, bloqueiosAbertos, eventHash, oportunidadeDoUltimoBloqueio, parseFlags, readEvents, readTask, recoverTask, reduceEvents, resolveWithin, taskContractDigest, transitionTask, verifyEvents };
+// `STATES`, `TERMINAL` e `NEXT` passam a sair daqui porque o painel precisa da ORDEM canonica
+// da cadeia para desenhar as colunas do processo, e a alternativa era reescrever a lista de
+// estados dentro do painel. Lista de estado repetida ja divergiu nesta arvore: OP-218 mediu
+// `planejar.js` e `labs.js` mantendo cada um a sua copia de "estado vivo", ambos esquecendo
+// `devolvida` e discordando sobre `em_conformidade`. Exportar e so leitura -- a maquina de
+// transicao continua sendo a daqui, e nenhum consumidor muta estes objetos.
+module.exports = { CLAIM_TTL_MS, CLASSES, ESTADOS_VIVOS, EXECUCAO_CLAIM_TTL_MS, NEXT, PRIORIDADE_MAX, PRIORIDADE_MIN, PRIORIDADE_PADRAO, STATES, TERMINAL, atorDe, atoresDe, createTask, leaseAtiva, listTasks, bloqueiosAbertos, eventHash, oportunidadeDoUltimoBloqueio, parseFlags, readEvents, readTask, recoverTask, reduceEvents, resolveWithin, taskContractDigest, transitionTask, verifyEvents };
 if (require.main === module) main().catch((error) => { process.stderr.write(`[${error.code || "ERROR"}] ${error.message}\n`); process.exitCode = 1; });

@@ -25,3 +25,11 @@
 *.jpg binary
 *.pdf binary
 *.exe binary
+
+# Copia congelada do motor externo: os BYTES sao o artefato. `* text=auto eol=lf` normaliza
+# fim de linha no checkout, e a origem grava CRLF — normalizar muda o sha256 sem mudar uma
+# letra do codigo. Medido em 2026-08-26: `src/discovery_harness.py` divergiu do proprio
+# manifesto so por isso. Se tivesse acontecido com um dos tres ENGINE_SOURCES, o
+# `engine_sha256` mudaria e TODO veredito registrado seria suspenso por um motivo que nada
+# tem a ver com o motor. `-text` manda o git guardar e devolver os bytes como estao.
+research/ferramentas/harness/** -text

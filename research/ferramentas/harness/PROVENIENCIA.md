@@ -90,15 +90,26 @@ cd research/ferramentas/harness
 python -c "import sys; sys.path.insert(0,'.'); from src import solution_graph as p; print(p.engine_sha256())"
 ```
 
-Tem de imprimir `9d1da09bef44...`. Se imprimir outra coisa, algum arquivo mudou
-e **todo `execucao.md` que cita este selo está com o veredito suspenso** até
-alguém re-executar.
+Tem de imprimir **exatamente o `engine_sha256` do bloco acima** — não repito o
+valor aqui de propósito: valor copiado em dois lugares é valor que diverge, e o
+bloco marcado é o único que o `--atualizar` reescreve.
 
-Para conferir arquivo por arquivo:
+Se imprimir outra coisa, algum arquivo mudou e **todo `execucao.md` que cita
+este selo está com o veredito suspenso** até alguém re-executar.
+
+Para conferir tudo de uma vez, inclusive contra a origem:
 
 ```bash
-sha256sum src/*.py tools/atom_flow.py schemas/problem.schema.json
+node research/ferramentas/execucoes.js motor
 ```
+
+**Fim de linha faz parte dos bytes.** A origem grava CRLF e este repositório
+normaliza para LF (`.gitattributes`, `* text=auto eol=lf`) — normalizar mudaria
+o `sha256` sem mudar uma letra do código. Por isso
+`research/ferramentas/harness/** -text` está declarado no `.gitattributes`.
+Sem ele, um `git checkout` suspenderia todo veredito por um motivo que nada tem
+a ver com o motor. Medido em 2026-08-26, quando `src/discovery_harness.py`
+divergiu do próprio manifesto exatamente assim.
 
 ## Atualizar
 

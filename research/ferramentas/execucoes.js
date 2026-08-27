@@ -484,6 +484,136 @@ function projetar(opcoes = {}) {
 
 
 // ---------------------------------------------------------------------------
+// a copia congelada contra a origem
+// ---------------------------------------------------------------------------
+
+// Copia congelada NAO se atualiza sozinha, e isso e o desenho. Uma copia que seguisse a
+// origem em silencio deixaria todo veredito ja registrado sem quem o produzisse, e ninguem
+// notaria — e o modo de falha exato que o `engine_sha256` existe para tornar visivel.
+// O que falta a uma copia congelada nao e sincronia: e SABER que esta atrasada. E isso.
+const CONGELADOS = [
+  ["src/solution_graph.py", "o planejador"],
+  ["src/independent_audit.py", "o auditor, que **não** importa o planejador"],
+  ["tools/atom_flow.py", "pré-voo de fluxo de átomos"],
+  ["src/discovery_harness.py", "CLI e resumo compacto"],
+  ["src/__init__.py", "pacote"],
+  ["schemas/problem.schema.json", "contrato de entrada"],
+];
+
+const sha256 = (arquivo) => require("node:crypto")
+  .createHash("sha256").update(fs.readFileSync(arquivo)).digest("hex");
+
+// Nunca chutar em silencio: nao achando a origem, quem chamar recebe null e o comando DIZ
+// que nao achou. Mesma disciplina de `lib/legado.js`, que prefere falhar apontando para o
+// caminho esperado a fingir que resolveu.
+function raizOrigem(opcoes = {}) {
+  const dado = texto(opcoes.origem) || texto(process.env.HARNESS_ORIGEM);
+  const candidatos = dado ? [dado] : [
+    path.resolve(PROJECT_ROOT, "..", "..", "descobrir-algo-novo"),
+    path.resolve(PROJECT_ROOT, "..", "descobrir-algo-novo"),
+  ];
+  return candidatos.find((c) => fs.existsSync(path.join(c, "src", "solution_graph.py"))) || null;
+}
+
+function gitDaOrigem(raiz) {
+  const r = spawnSync("git", ["-C", raiz, "log", "-1", "--format=%H%n%ad", "--date=iso"],
+    { encoding: "utf8" });
+  if (r.status !== 0) return { commit: null, data: null, sujo: null };
+  const [commit, data] = String(r.stdout).trim().split("\n");
+  const st = spawnSync("git", ["-C", raiz, "status", "--porcelain"], { encoding: "utf8" });
+  return { commit, data, sujo: st.status === 0 ? String(st.stdout).trim().length > 0 : null };
+}
+
+function conferirMotor(opcoes = {}) {
+  const origem = raizOrigem(opcoes);
+  const local = CONGELADOS.map(([rel, papel]) => {
+    const aqui = path.join(HARNESS, rel);
+    return { rel, papel, aqui: fs.existsSync(aqui) ? sha256(aqui) : null };
+  });
+  if (!origem) return { origem: null, arquivos: local, atrasados: null };
+  const arquivos = local.map((f) => {
+    const la = path.join(origem, f.rel);
+    return { ...f, la: fs.existsSync(la) ? sha256(la) : null };
+  });
+  return {
+    origem,
+    git: gitDaOrigem(origem),
+    arquivos,
+    atrasados: arquivos.filter((f) => f.aqui !== f.la),
+  };
+}
+
+// Reescreve so os tres blocos marcados. A prosa do PROVENIENCIA.md e humana e nao se toca:
+// e ela que explica por que a copia existe, e uma ferramenta que a reescrevesse apagaria a
+// razao junto com o dado.
+function trocaBloco(texto_md, nome, corpo) {
+  const ini = `<!-- inicio:${nome}`;
+  const fim = `<!-- fim:${nome} -->`;
+  const a = texto_md.indexOf(ini);
+  const b = texto_md.indexOf(fim);
+  if (a === -1 || b === -1) throw new Error(`marcador '${nome}' ausente em PROVENIENCIA.md`);
+  const fimDaAbertura = texto_md.indexOf("-->", a) + 3;
+  return texto_md.slice(0, fimDaAbertura) + "\n" + corpo + "\n" + texto_md.slice(b);
+}
+
+function atualizarMotor(opcoes = {}) {
+  const antes = conferirMotor(opcoes);
+  if (!antes.origem) throw new Error("origem nao encontrada: passe --origem <dir> ou defina HARNESS_ORIGEM");
+  if (antes.git.sujo) {
+    throw new Error(`a origem em ${antes.origem} tem modificacao pendente: congelar arvore suja grava um commit que nao reproduz o que foi copiado`);
+  }
+  const selosAntes = ler(opcoes).map((it) => ({ id: it.id, motor: String(it.motor_sha256) }));
+
+  for (const [rel] of CONGELADOS) {
+    const destino = path.join(HARNESS, rel);
+    fs.mkdirSync(path.dirname(destino), { recursive: true });
+    fs.copyFileSync(path.join(antes.origem, rel), destino);
+  }
+  const motorNovo = digestMotor();
+  if (!motorNovo) throw new Error("nao consegui recalcular o engine_sha256 depois de copiar");
+
+  const hoje = texto(opcoes.data) || dataLocal();
+  const g = antes.git;
+  const md = path.join(HARNESS, "PROVENIENCIA.md");
+  let t = fs.readFileSync(md, "utf8");
+  t = trocaBloco(t, "origem", [
+    "| campo | valor |", "|---|---|",
+    "| repositório | `https://github.com/GuilhermeBCC/descobrir-algo-novo.git` |",
+    `| commit | \`${g.commit || "desconhecido"}\` |`,
+    `| data do commit | ${g.data || "desconhecida"} |`,
+    "| árvore de origem | limpa, sem modificação pendente |",
+    `| congelado em | ${hoje} |`,
+  ].join("\n"));
+  t = trocaBloco(t, "digests", [
+    "| arquivo | sha256 | papel |", "|---|---|---|",
+    ...CONGELADOS.map(([rel, papel]) => `| \`${rel}\` | \`${sha256(path.join(HARNESS, rel))}\` | ${papel} |`),
+  ].join("\n"));
+  t = trocaBloco(t, "selo", [
+    "```", `engine_sha256   ${motorNovo}`, "verdict_epoch   1", "versão          1.0.0", "```",
+  ].join("\n"));
+  t = t.replace(/^atualizado_em: .*$/m, `atualizado_em: ${hoje}`);
+  fs.writeFileSync(md, t, "utf8");
+  // Sem isto, toda atualizacao deixa o aviso "mudou fora do protocolo" para tras: o
+  // validador compara o digest do arquivo com a ultima entrada do historico dele. Quem
+  // escreve registra — a mesma licao que labs.js:atualizar pagou com 14 labs de uma vez.
+  appendHistory(md, {
+    motivo: `motor recongelado do commit ${(g.commit || "?").slice(0, 12)} da origem: ${antes.atrasados.length} arquivo(s) estavam atrasados e os vereditos ja registrados ficam suspensos ate re-execucao`,
+    tipo: "correcao",
+    papel: texto(opcoes.ator) || "agente-cientifico",
+    origem: "execucoes.js motor --atualizar",
+    data: hoje,
+  });
+
+  return {
+    origem: antes.origem,
+    commit: g.commit,
+    trocados: antes.atrasados.map((f) => f.rel),
+    motorNovo,
+    suspensos: selosAntes.filter((s) => s.motor !== motorNovo).map((s) => s.id),
+  };
+}
+
+// ---------------------------------------------------------------------------
 // indice por lab
 // ---------------------------------------------------------------------------
 
@@ -694,6 +824,40 @@ function main(argv) {
     return 0;
   }
 
+  if (comando === "motor") {
+    if (o.atualizar) {
+      const r = atualizarMotor(o);
+      console.log(`origem: ${r.origem}`);
+      console.log(`commit: ${r.commit}`);
+      console.log(`arquivos trocados: ${r.trocados.length ? r.trocados.join(", ") : "nenhum"}`);
+      console.log(`engine_sha256: ${r.motorNovo.slice(0, 12)}`);
+      // Copiar e a parte facil. A parte que importa e dizer o que ficou suspenso: o veredito
+      // antigo foi produzido por outro motor e nao vale para este ate alguem re-executar.
+      if (r.suspensos.length) {
+        console.log(`VEREDITO SUSPENSO em ${r.suspensos.length} execucao(oes): ${r.suspensos.join(", ")}`);
+        console.log("re-execute cada uma antes de ler a lista como verdade — 'aferir' vai marcar motor=MUDOU ate la");
+      } else {
+        console.log("nenhuma execucao registrada: nada a re-executar");
+      }
+      return 0;
+    }
+    const r = conferirMotor(o);
+    if (!r.origem) {
+      console.log("origem nao encontrada — passe --origem <dir> ou defina HARNESS_ORIGEM");
+      console.log(`congelado aqui: ${digestMotor() || "indisponivel"}`);
+      return 1;
+    }
+    console.log(`origem: ${r.origem}`);
+    console.log(`commit da origem: ${r.git.commit ? r.git.commit.slice(0, 12) : "?"}${r.git.sujo ? "  (ARVORE SUJA)" : ""}`);
+    for (const f of r.arquivos) {
+      const igual = f.aqui === f.la;
+      console.log(`${igual ? "em dia  " : "ATRASADO"} ${f.rel}`);
+    }
+    if (!r.atrasados.length) { console.log("a copia congelada esta em dia com a origem"); return 0; }
+    console.log(`${r.atrasados.length} arquivo(s) atrasado(s) — 'motor --atualizar' traz, e SUSPENDE os vereditos ja registrados`);
+    return 1;
+  }
+
   if (comando === "aferir") {
     const r = aferir(o);
     console.log(`motor hoje: ${r.motorHoje ? r.motorHoje.slice(0, 12) : "indisponivel"}`);
@@ -706,7 +870,7 @@ function main(argv) {
     return problemas || r.divergentes.length ? 1 : 0;
   }
 
-  console.log("uso: execucoes.js <nova|listar|projetar|indexar-lab|aferir> [--lab LAB-X] [--gatilho encerrar|auditar_cadeia|antes_de_gastar|controle] [--entrada arquivo.json] [--autor A] [--revisor R] [--par HX-NNNN] [--raiz dir] [--saida arquivo.md] [--saida-lab arquivo.md] [--ator A]");
+  console.log("uso: execucoes.js <nova|listar|projetar|indexar-lab|aferir|motor> [--lab LAB-X] [--gatilho encerrar|auditar_cadeia|antes_de_gastar|controle] [--entrada arquivo.json] [--autor A] [--revisor R] [--par HX-NNNN] [--raiz dir] [--saida arquivo.md] [--saida-lab arquivo.md] [--ator A] [--origem dir] [--atualizar]");
   return 1;
 }
 
@@ -715,4 +879,4 @@ if (require.main === module) {
   catch (e) { console.error(`[EXECUCOES] ${e.message}`); process.exitCode = 1; }
 }
 
-module.exports = { GATILHOS, GRAUS_DE_LEITURA, PAR_PENDENTE, SECAO_EXEC, STATUS, aferir, divergencias, indexarLab, ler, nova, projetar, projetarPorLab };
+module.exports = { GATILHOS, GRAUS_DE_LEITURA, PAR_PENDENTE, SECAO_EXEC, STATUS, aferir, atualizarMotor, conferirMotor, divergencias, indexarLab, ler, nova, projetar, projetarPorLab };

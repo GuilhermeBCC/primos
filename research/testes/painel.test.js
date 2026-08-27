@@ -571,7 +571,18 @@ test("publico: os cinco scripts coexistem no mesmo escopo global de <script> cla
   // o terceiro script no dia em que ele entrar na pagina.
   const casca = fs.readFileSync(path.join(publico, "index.html"), "utf8");
   const scripts = [...casca.matchAll(/<script src="\/app\/([\w.-]+\.js)"><\/script>/g)].map((m) => m[1]);
-  assert.deepEqual(scripts, ["formato.js", "visao-documento.js", "visao-quadro.js", "visao-listas.js", "app.js"]);
+  // Lista fixa a mao cobrava uma edicao no teste a cada visao nova — e foi o que aconteceu
+  // quando `visao-atividade.js` entrou. Pior: ela NAO pegava o defeito de verdade, que e uma
+  // visao existir na pasta e ficar fora do `index.html`, virando codigo morto que nada carrega.
+  // Estas tres asserem o que importa e nao envelhecem.
+  assert.equal(scripts[0], "formato.js", "formato.js carrega primeiro: todo o resto o usa");
+  assert.equal(scripts[scripts.length - 1], "app.js", "app.js carrega por ultimo: e ele que roteia");
+  const visoesEmDisco = fs.readdirSync(publico).filter((n) => /^visao-.*\.js$/.test(n)).sort();
+  assert.deepEqual(
+    scripts.filter((n) => /^visao-/.test(n)).sort(),
+    visoesEmDisco,
+    "toda visao em publico/ precisa estar no index.html, senao e codigo que nada carrega"
+  );
 
   const fonteUnica = scripts
     .map((nome) => `//#region ${nome}\n${fs.readFileSync(path.join(publico, nome), "utf8")}\n//#endregion`)
@@ -610,7 +621,16 @@ test("publico: os cinco scripts coexistem no mesmo escopo global de <script> cla
     revisoes: { total: 110, ordem: ["bloqueante"], colunas: [{ estado: "bloqueante", total: 110, truncado: true, itens: [] }], porEstado: [] },
     zeladoria: { total: 12, ordem: ["aberta"], colunas: [{ estado: "aberta", total: 12, truncado: false, itens: [] }] },
   });
-  assert.equal((html.match(/class="coluna coluna--/g) || []).length, 3, "uma coluna por estado, inclusive a de contagem zero");
+  // O desenho MUDOU depois que o dono viu a tela: 9 das 14 etapas estavam vazias e cada uma
+  // gastava uma coluna, o trilho saia da tela e 21 cartoes de sinal se afogavam. Agora etapa
+  // vazia vive na FAIXA — contada e clicavel — e so etapa com item vira coluna. As duas
+  // asserces abaixo sao o contrato desse desenho, e a terceira e a que impede o atalho de
+  // "some com a etapa vazia", que seria mentir sobre quantas etapas o processo tem.
+  assert.equal((html.match(/class="coluna coluna--/g) || []).length, 2, "so etapa COM item vira coluna");
+  assert.ok(!/class="coluna[^"]*"[^>]*data-total="0"/.test(html), "etapa vazia nao vira coluna");
+  assert.equal((html.match(/class="degrau /g) || []).length, 3, "a faixa mostra TODAS as etapas, inclusive a de zero");
+  assert.match(html, /class="degrau [^"]*degrau--vazio"[^>]*href="#\/tarefas\?status=bloqueada"/,
+    "a etapa vazia continua clicavel na faixa");
   assert.equal((html.match(/<li class="cartao/g) || []).length, 3, "os cartoes entram DENTRO das colunas");
   assert.match(html, /class="coluna-contagem"[^>]*>2</, "a contagem grande e a da coluna");
   assert.match(html, /href="#\/tarefas\?status=criada"/, "a contagem e clicavel e leva a lista filtrada");
@@ -655,4 +675,75 @@ test("servidor: `/` serve a casca e recusa verbo de escrita", async (t) => {
   const escrita = await fetch(`${base}/api/documento?caminho=research/MANIFESTO.md`, { method: "POST" });
   assert.equal(escrita.status, 405, "o painel e SO LEITURA: nao ha verbo de escrita");
   assert.equal((await escrita.json()).erro, "SOMENTE_LEITURA");
+});
+
+/* A ABA ATIVIDADE nao criou estrutura nenhuma: ela le os DOIS ledgers append-only que o
+   acervo ja mantem — `eventos/*.md` (a autoridade do fluxo) e `*.log.md` (mudanca de
+   arquivo). O que este teste guarda e justamente isso: que as duas fontes chegam juntas,
+   que a granularidade diferente nao vira mentira, e que o buraco do ledger aparece. */
+test("atividade: une os dois ledgers existentes, filtra e nao inventa data que nao tem", async (t) => {
+  const raiz = raizTemporaria(t, "ativ");
+  escrever(raiz, "research/tarefas/T-001/tarefa.md", documentoCom({
+    id: "T-001", tipo_documento: "operacao.tarefa", estado_documental: "ativo",
+    tarefa_id: "T-001", estado_operacional: "criada",
+  }, "# Tarefa"));
+  escrever(raiz, "research/tarefas/T-001/eventos/000002-tarefa-transicao.md", documentoCom({
+    id: "ev-2", tipo_documento: "operacao.evento", estado_documental: "final",
+    tarefa_id: "T-001", sequencia: 2, tipo_evento: "tarefa.transicao",
+    ocorrido_em: "2026-08-20T10:00:00.000Z", estado_anterior: "criada",
+    estado_destino: "contexto_pendente", ator: "agente-9", motivo: "porque sim",
+  }, "# Evento"));
+  // Historico com data de DIA, e uma linha com a data corrompida — 48 arquivos do acervo real
+  // carregam a string `undefined` nessa coluna (OP-069, OP-084).
+  escrever(raiz, "research/MANIFESTO.md", documento("MAN-1", "governanca.manifesto_contexto", "corpo"));
+  escrever(raiz, "research/MANIFESTO.log.md",
+    "---\nid: research.historico.manifesto\ntipo_documento: operacao.historico_arquivo\n" +
+    "estado_documental: ativo\nautoria: Guilherme Farias Lima\nalvo: research/MANIFESTO.md\n" +
+    "criado_em: 2026-08-19\natualizado_em: 2026-08-19\n---\n\n## Entradas\n\n" +
+    "| # | data | papel | origem | tipo_mudanca | motivo | digest_depois |\n" +
+    "|---|---|---|---|---|---|---|\n" +
+    "| 1 | 2026-08-19 | arquiteto | manual | criacao | o campo era obrigatorio e ninguem preenchia | aaaabbbbcccc |\n" +
+    "| 2 | undefined | sistema | ferramenta | correcao | a data nao foi gravada pelo chamador | ddddeeeeffff |\n");
+
+  const base = await subir(t, raiz);
+
+  const tudo = await (await fetch(`${base}/api/atividade`)).json();
+  const fontes = new Set(tudo.itens.map((i) => i.fonte));
+  assert.deepEqual([...fontes].sort(), ["evento", "historico"], "as duas fontes vem na MESMA linha do tempo");
+  assert.equal(tudo.total, 3, "1 evento + 2 entradas de historico");
+
+  // O item mais novo e o evento (instante), nao a entrada de dia. E o SEM DATA vai para o
+  // fim: desconhecido nao e recente, e ordenar ao contrario faria o buraco parecer novidade.
+  assert.equal(tudo.itens[0].fonte, "evento");
+  assert.equal(tudo.itens[0].precisao, "instante");
+  assert.equal(tudo.itens[tudo.itens.length - 1].data, null);
+  assert.equal(tudo.itens[tudo.itens.length - 1].precisao, "sem-data");
+  assert.equal(tudo.itens.find((i) => i.precisao === "dia").data, "2026-08-19");
+
+  // O evento carrega a transicao e o ator, que e o que permite ler a linha por pessoa.
+  const ev = tudo.itens.find((i) => i.fonte === "evento");
+  assert.equal(ev.de, "criada");
+  assert.equal(ev.para, "contexto_pendente");
+  assert.equal(ev.quem, "agente-9");
+  assert.equal(ev.alvo, "T-001");
+
+  const soEvento = await (await fetch(`${base}/api/atividade?fonte=evento`)).json();
+  assert.equal(soEvento.total, 1);
+  const porAtor = await (await fetch(`${base}/api/atividade?quem=arquiteto`)).json();
+  assert.equal(porAtor.total, 1, "o filtro por ator atravessa as duas fontes");
+
+  assert.ok(tudo.aviso.includes("GERADO AUTOMATICAMENTE"), "a atividade tambem se declara projecao");
+  assert.equal(tudo.completo, false, "e tambem declara que a lista e parcial por construcao");
+});
+
+/* `F.lerHash` devolve `params` como URLSearchParams. Ler `params.fonte` num URLSearchParams
+   da `undefined` EM SILENCIO: os filtros mudavam o hash e a lista nao mudava, com a API ja
+   filtrando certo do outro lado. Medido na primeira abertura da aba. */
+test("publico: a visao Atividade le params de URLSearchParams, nao so de objeto simples", () => {
+  const publico = path.join(__dirname, "..", "ferramentas", "painel", "publico");
+  const fonte = fs.readFileSync(path.join(publico, "visao-atividade.js"), "utf8");
+  assert.match(fonte, /typeof params\.get === "function"/,
+    "a visao precisa reconhecer URLSearchParams, que e o que o roteador entrega");
+  assert.ok(!/\bp\[k\]\s*\)/.test(fonte.split("function paraObj")[0]),
+    "nada le params por indice antes da normalizacao");
 });

@@ -51,6 +51,7 @@ const path = require("node:path");
 
 const indice = require("./indice");
 const quadro = require("./quadro");
+const atividade = require("./atividade");
 const { renderizar } = require("./markdown");
 const { parseMarkdown } = require("../metadata");
 const { normalizeWikiTarget } = require("../validar");
@@ -403,6 +404,25 @@ function rotaZeladoria(ctx, req, res) {
   }), etagDe("zeladoria"));
 }
 
+/* O feed nao le nada novo: eventos ja estao no indice, e os `.log.md` sao lidos por
+   `historico.readEntries`, a mesma funcao que o resto do projeto usa. Zero estrutura nova. */
+function rotaAtividade(ctx, req, res, url) {
+  const q = url.searchParams;
+  const filtros = {
+    raiz: ctx.raiz,
+    fonte: q.get("fonte") || "",
+    quem: q.get("quem") || "",
+    tipo: q.get("tipo") || "",
+    alvo: q.get("alvo") || "",
+    desde: q.get("desde") || "",
+    limite: q.get("limite"),
+    offset: q.get("offset"),
+  };
+  const p = atividade.pagina(filtros);
+  enviarJson(req, res, 200, envelope(p), etagDe(
+    `atividade|${filtros.fonte}|${filtros.quem}|${filtros.tipo}|${filtros.alvo}|${filtros.desde}|${p.limite}|${p.offset}`));
+}
+
 function rotaDocumento(ctx, req, res, url) {
   const pedido = url.searchParams.get("caminho");
   const alvo = sob(ctx.raiz, pedido);
@@ -526,6 +546,7 @@ function criarServidor(opcoes = {}) {
       if (url.pathname === "/api/labs") return rotaLabs(ctx, req, res, url);
       if (url.pathname === "/api/revisoes") return rotaRevisoes(ctx, req, res, url);
       if (url.pathname === "/api/zeladoria") return rotaZeladoria(ctx, req, res, url);
+      if (url.pathname === "/api/atividade") return rotaAtividade(ctx, req, res, url);
       if (url.pathname === "/api/entidades") return rotaEntidades(ctx, req, res, url);
       if (url.pathname === "/api/documento") return rotaDocumento(ctx, req, res, url);
       if (url.pathname.startsWith("/raw/")) return rotaRaw(ctx, req, res, url);

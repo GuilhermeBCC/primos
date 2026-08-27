@@ -73,6 +73,7 @@
 
   var ABAS = [
     { rota: "", rotulo: "Quadro" },
+    { rota: "atividade", rotulo: "Atividade" },
     { rota: "tarefas", rotulo: "Tarefas" },
     { rota: "oportunidades", rotulo: "Oportunidades" },
     { rota: "labs", rotulo: "Labs" },
@@ -124,6 +125,12 @@
       document.title = "Quadro — painel do processo";
       el.tela.className = "tela tela--quadro";
       window.PainelQuadro.mostrar(el.tela);
+      return;
+    }
+    if (rota === "atividade") {
+      document.title = "Atividade — painel";
+      el.tela.className = "tela tela--lista";
+      window.PainelAtividade.mostrar(el.tela, lido.params);
       return;
     }
     if (rota === "documentos") {

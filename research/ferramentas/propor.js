@@ -20,7 +20,7 @@
 
 const fs = require("node:fs");
 const path = require("node:path");
-const { createTask } = require("./tarefas");
+const { createTask, tituloDeTarefa } = require("./tarefas");
 const { dataLocal, parseMarkdownFile } = require("./metadata");
 const { acquireLease, releaseLease } = require("./lease");
 
@@ -192,7 +192,7 @@ async function confirmarUmaVez(taskDir, options = {}) {
         continue;
       }
       const r = await createTask(tarefasRoot, {
-        title: p.titulo.slice(0, 120),
+        title: tituloDeTarefa(p.titulo),
         // OP-212: classe e papel descrevem o objeto, nao a ordem da fila. O revisor que
         // confirma pode preservar a declaracao do executor; ausencia mantem o canal
         // historico de agente-cientifico. Prioridade continua deliberadamente fixa abaixo.

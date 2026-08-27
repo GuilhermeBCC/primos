@@ -24,7 +24,7 @@
 
 const fs = require("node:fs");
 const path = require("node:path");
-const { createTask, ESTADOS_VIVOS, listTasks } = require("./tarefas");
+const { createTask, ESTADOS_VIVOS, listTasks, tituloDeTarefa } = require("./tarefas");
 const { dataLocal, listMarkdownFiles, parseMarkdownFile } = require("./metadata");
 const { aferir, resumo } = require("./evidencia");
 const { appendHistory } = require("./historico");
@@ -332,7 +332,7 @@ async function criar(op, options) {
   ].filter(Boolean).join(" ");
 
   const r = await createTask(root, {
-    title: op.titulo.slice(0, 120),
+    title: tituloDeTarefa(op.titulo),
     // O papel era fixo em agente-cientifico, e isso produzia tarefa mal-endereçada: uma
     // oportunidade cujo conserto e "o diretor formula o objeto de 16 labs" nao e trabalho de
     // executor, e quem a pegasse bloquearia por falta de autoridade — mais uma rodada

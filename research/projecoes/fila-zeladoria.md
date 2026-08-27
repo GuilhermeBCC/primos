@@ -11,14 +11,14 @@ atualizado_em: 2026-08-27
 
 > Projecao regeneravel por `node research/ferramentas/zeladoria.js fila`. Nao edite.
 
-**Abertas: 1.** Esta fila termina toda rodada em zero — ver
+**Abertas: 0.** Esta fila termina toda rodada em zero — ver
 [[research/governanca/papeis/zelador.md]].
 
 | item | alvo do conserto | titulo |
 |---|---|---|
-| Z-018 | `propor.js` | propor.js linha 195 trunca o titulo em 120 caracteres sem respeitar limite de palavra, e o titulo de T-120 perdeu a metade que nomeia as duas estatisticas |
+| — | — | *fila zerada* |
 
-## Fechadas: 17
+## Fechadas: 18
 
 Ficam listadas para que `promovida` sem oportunidade seja visivel — ver `F6`.
 
@@ -41,3 +41,4 @@ Ficam listadas para que `promovida` sem oportunidade seja visivel — ver `F6`.
 | Z-015 | promovida | `OP-487` |
 | Z-016 | resolvida | — |
 | Z-017 | resolvida | — |
+| Z-018 | resolvida | — |

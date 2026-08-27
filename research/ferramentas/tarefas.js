@@ -732,6 +732,24 @@ function exigirSeparacao(eventos, status, ator, previous) {
   }
 }
 
+// Z-018: `propor.js` e `planejar.js` cortavam o titulo com `.slice(0, 120)` cru. O corte caia
+// no meio da palavra e nao deixava marca, entao titulo truncado ficava indistinguivel de
+// titulo completo — medido em `T-120`, que perdeu o " A e sob Q" final, exatamente a metade
+// que nomeia as duas estatisticas comparadas, enquanto o log de confirmacao de `propor.js`
+// registrava o titulo inteiro. Aqui o corte volta ate o ultimo espaco e assina com "…", de
+// modo que quem le sabe que ha texto fora. O teto NAO mudou e nao e validado em lugar nenhum:
+// `createTask` continua aceitando titulo de qualquer tamanho, e ha tarefas de 121 a 127
+// caracteres criadas por outro caminho. Palavra unica maior que o teto cai no corte duro,
+// porque nao ha fronteira para respeitar.
+function tituloDeTarefa(titulo, max = 120) {
+  const t = String(titulo || "").trim();
+  if (t.length <= max) return t;
+  const janela = t.slice(0, max - 1);
+  const corte = janela.lastIndexOf(" ");
+  const base = corte > 0 ? janela.slice(0, corte) : janela;
+  return `${base.replace(/[\s,;:.\-]+$/, "")}…`;
+}
+
 async function createTask(root, input, options = {}) {
   const base = path.resolve(root); fs.mkdirSync(base, { recursive: true });
   const allocatorDir = path.join(base, ".criacao-lease");
@@ -1044,5 +1062,5 @@ async function main(argv = process.argv.slice(2)) {
 // `planejar.js` e `labs.js` mantendo cada um a sua copia de "estado vivo", ambos esquecendo
 // `devolvida` e discordando sobre `em_conformidade`. Exportar e so leitura -- a maquina de
 // transicao continua sendo a daqui, e nenhum consumidor muta estes objetos.
-module.exports = { CLAIM_TTL_MS, CLASSES, ESTADOS_VIVOS, EXECUCAO_CLAIM_TTL_MS, NEXT, PRIORIDADE_MAX, PRIORIDADE_MIN, PRIORIDADE_PADRAO, STATES, TERMINAL, atorDe, atoresDe, createTask, leaseAtiva, listTasks, bloqueiosAbertos, eventHash, oportunidadeDoUltimoBloqueio, parseFlags, readEvents, readTask, recoverTask, reduceEvents, resolveWithin, taskContractDigest, transitionTask, verifyEvents };
+module.exports = { CLAIM_TTL_MS, CLASSES, ESTADOS_VIVOS, EXECUCAO_CLAIM_TTL_MS, NEXT, PRIORIDADE_MAX, PRIORIDADE_MIN, PRIORIDADE_PADRAO, STATES, TERMINAL, atorDe, atoresDe, createTask, tituloDeTarefa, leaseAtiva, listTasks, bloqueiosAbertos, eventHash, oportunidadeDoUltimoBloqueio, parseFlags, readEvents, readTask, recoverTask, reduceEvents, resolveWithin, taskContractDigest, transitionTask, verifyEvents };
 if (require.main === module) main().catch((error) => { process.stderr.write(`[${error.code || "ERROR"}] ${error.message}\n`); process.exitCode = 1; });

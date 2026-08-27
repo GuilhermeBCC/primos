@@ -1,3 +1,5 @@
 {"ator":"sub-agente-1-j","estado":"executando"}
 {"ator":"sub-agente-1-j","estado":"resultado_entregue","recusa":true}
 {"ator":"agente-1","estado":"em_revisao"}
+{"ator":"agente-2","estado":"em_conformidade","recusa":true}
+{"ator":"agente-3","estado":"em_conformidade"}

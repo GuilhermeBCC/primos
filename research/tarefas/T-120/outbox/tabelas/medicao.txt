@@ -1,0 +1,728 @@
+# T-120 — saida bruta de medir-resolucao-horas.js
+
+cadeia congelada: 1296 linhas, 57505 B, 114 tarefas, sha256 af09e376d2f07ffbab1f9d68e6119b2cc9cde05dadb615c32c02f9bc13ca2919 (CONFERIDO)
+PISO_C1 = 10 (fixo) | SEEDS = 200 | pre-registro sha256 8a352ba72094ccc917ddd47506d8306bcd4a1dc068fb695208de2292c751d5fd
+passagens: P1 (fatorS 10, fatorOrdem 10) | P2 (1000, 1000) GOVERNANTE | P3 (1000, 10)
+
+## 0. P1 — GROUND TRUTH, 82 celulas (papel sec. 3; o `objetivo` obriga que venha PRIMEIRO)
+
+## 0. GROUND TRUTH — grade primaria, 68 celulas de T-114 + 14 celulas de C1 = 82
+
+estados obtidos:    criada / criada / criada / contexto_pendente / contexto_pendente
+estados publicados: criada / criada / criada / contexto_pendente / contexto_pendente
+
+| W (d) | n obtido | n pub | cob.med. | pub | A obt | pub | **Q obt** | **pub** | m | pub | medN | pub | C1 | pub |
+|--:|---|---|--:|--:|--:|--:|--:|--:|--:|--:|--:|--:|:-:|:-:|
+| 0.5 * | 6/6/0/0/0 | 6/6/0/0/0 | 0.000 | 0.000 | 3.2 | 3.2 | **1.71** | **1.71** | 2 | 2 | 0 | 0 | ABAIXO | ABAIXO |
+| 1 | 9/14/6/0/0 | 9/14/6/0/0 | 0.059 | 0.059 | 2.7 | 2.7 | **1.74** | **1.74** | 3 | 3 | 6 | 6 | ABAIXO | ABAIXO |
+| 2 | 18/23/20/6/0 | 18/23/20/6/0 | 0.198 | 0.198 | 8.2 | 8.2 | **3.75** | **3.75** | 4 | 4 | 18 | 18 | ok | ok |
+| 3 | 28/32/29/21/6 | 28/32/29/21/6 | 0.287 | 0.287 | 9.1 | 9.1 | **3.13** | **3.13** | 5 | 5 | 28 | 28 | ok | ok |
+| 5 | 36/47/48/44/36 | 36/47/48/44/36 | 0.450 | 0.450 | 1.8 | 1.8 | **1.07** | **1.07** | 5 | 5 | 44 | 44 | ok | ok |
+| 7 | 56/69/56/54/50 | 56/69/56/54/50 | 0.554 | 0.554 | 2 | 2 | **1.60** | **1.60** | 5 | 5 | 56 | 56 | ok | ok |
+| 10 | 77/91/88/77/76 | 77/91/88/77/76 | 0.871 | 0.871 | 2.5 | 2.5 | **2.15** | **2.15** | 5 | 5 | 77 | 77 | ok | ok |
+
+**celulas conferidas: 82 | iguais: 82 | divergentes: 0**
+
+admissivel por C1 na grade primaria: {2, 3, 5, 7, 10}
+argmax de Q (cheia) = 2 | segundo = 3 | os dois admissiveis por C1: SIM
+argmax de A (cheia) = 3 | segundo = 2   (RES-T-116: argmax 3, segundo 2)
+
+A grade primaria e do conjunto DEFINIDOR e NAO conta entre as 25 (Instrucoes sec. 11).
+
+## 1. Conferencia das grades contra o conjunto DEFINIDOR
+
+grades: 25 | instantes definidores testados: 21
+**colisoes: NENHUMA**
+
+## 2. P1 conferida contra RES-T-118 secao 3 — por NOME de grade
+
+| conjunto | P1 medido | RES-T-118 sec. 3 | confere | so no medido | so no publicado |
+|---|--:|--:|:-:|---|---|
+| POS_A | 14 | 14 | SIM | VAZIO | VAZIO |
+| POS_Q | 14 | 14 | SIM | VAZIO | VAZIO |
+| INTERSECAO | 12 | 12 | SIM | VAZIO | VAZIO |
+
+P1 medido:  POS_A = G3, S6, S7, S8, S9, S10, S11, S12, S13, S14, S15, S16, S17, S22
+P1 medido:  POS_Q = G3, S1, S5, S6, S7, S8, S11, S12, S13, S14, S15, S16, S17, S22
+P1 medido:  INTER = G3, S6, S7, S8, S11, S12, S13, S14, S15, S16, S17, S22
+
+**P1 reproduz T-118 integralmente: SIM**
+
+## 3. M2 — o gargalo troca entre resolucoes? (Instrucoes sec. 3.1)
+
+`gargalo = espera[0]`, e `espera` e ordenada por `horas(total_ms)` — uma chave ARREDONDADA.
+Arredondar e monotono, logo a resolucao fina so pode DESEMPATAR, nunca inverter. Mas o
+`sort` e estavel: um empate a 1 casa e resolvido pela ordem de insercao do Map, e a 3 casas
+pela magnitude. Se isso acontecer, `n`, `cobertura` e `C1` mudam junto e a leitura de P2
+mistura M1 (o piso sobre s) com M2 (a troca de gargalo).
+
+instantes comparados (25 grades): 147 | **instantes com gargalo DIFERENTE entre P1 e P2: 0**
+M2 **NAO OCORREU**: o gargalo e o mesmo em todos os instantes das 25 grades, nas duas resolucoes.
+
+## 4. P2 — a mesma grade primaria, como DIFERENCA (68 invariantes / 14 livres)
+
+O ground truth publicado e de 1 casa e NAO vale como aprovacao aqui (o `objetivo` diz isso).
+A leitura pre-registrada (Instrucoes sec. 3.2): n, cobertura, m, medN, C1 e estados nao
+dependem de `horas()` — 68 celulas que TEM de ser identicas; A e Q sao 14 celulas livres.
+
+| W (d) | n P2 | n pub | cob | pub | m | pub | medN | pub | C1 | pub | **A P2** | **A pub** | **Q P2** | **Q pub** |
+|--:|---|---|--:|--:|--:|--:|--:|--:|:-:|:-:|--:|--:|--:|--:|
+| 0.5 * | 6/6/0/0/0 | 6/6/0/0/0 | 0.000 | 0.000 | 2 | 2 | 0 | 0 | ABAIXO | ABAIXO | 2.9 | 3.2 | 1.65 | 1.71 |
+| 1 | 9/14/6/0/0 | 9/14/6/0/0 | 0.059 | 0.059 | 3 | 3 | 6 | 6 | ABAIXO | ABAIXO | 2.6 | 2.7 | 1.72 | 1.74 |
+| 2 | 18/23/20/6/0 | 18/23/20/6/0 | 0.198 | 0.198 | 4 | 4 | 18 | 18 | ok | ok | 8.4 | 8.2 | 3.80 | 3.75 |
+| 3 | 28/32/29/21/6 | 28/32/29/21/6 | 0.287 | 0.287 | 5 | 5 | 28 | 28 | ok | ok | 9.2 | 9.1 | 3.15 | 3.13 |
+| 5 | 36/47/48/44/36 | 36/47/48/44/36 | 0.450 | 0.450 | 5 | 5 | 44 | 44 | ok | ok | 1.8 | 1.8 | 1.07 | 1.07 |
+| 7 | 56/69/56/54/50 | 56/69/56/54/50 | 0.554 | 0.554 | 5 | 5 | 56 | 56 | ok | ok | 2 | 2 | 1.60 | 1.60 |
+| 10 | 77/91/88/77/76 | 77/91/88/77/76 | 0.871 | 0.871 | 5 | 5 | 77 | 77 | ok | ok | 2.5 | 2.5 | 2.17 | 2.15 |
+
+**INVARIANTES (n, cob, m, medN, C1, estados) = 68 celulas: iguais 68, diferentes 0**
+**LIVRES (A e Q) = 14 celulas: iguais 5, diferentes 9**
+
+## 5. N0-fino — quanto os `s` mudaram entre P1 e P2 (o controle proprio desta tarefa)
+
+Sem isto, um resultado nulo e ambiguo entre *a resolucao nao importa* e *a resolucao mal
+mudou os dados*.
+
+celulas (25 grades x 7 W x instantes): **1029** | nulas nas duas: 125 | com valor: 904
+**identicas nas duas resolucoes: 0** | **diferentes: 904**
+desvio relativo |s1 - s2| / s2 das que tem valor: min 0.000036 | mediana 0.002147 | p95 0.029799 | max 0.204819
+celulas que valiam exatamente **0,1** a 1 casa: **26** — a 3 casas viraram: min 0.083, mediana 0.083, max 0.095
+celulas que valiam exatamente **0** a 1 casa: **0**
+
+## 6. O RESULTADO — P2, resolucao de 3 casas
+
+| quantidade | P2 (3 casas) | referencia P1 / RES-T-118 | quais em P2 |
+|---|--:|--:|---|
+| **POS_A_fino** | **13** | 14 | S6, S7, S8, S9, S10, S11, S12, S13, S14, S15, S16, S17, S22 |
+| **POS_Q_fino** (leitura (a), C1 puro — GOVERNA) | **13** | 14 | G3, S1, S6, S7, S8, S11, S12, S13, S14, S15, S16, S17, S22 |
+| POS_Q_fino, leitura (b), C1 + guarda | 13 | 14 | G3, S1, S6, S7, S8, S11, S12, S13, S14, S15, S16, S17, S22 |
+| **INTERSECAO (leitura (i), GOVERNANTE)** | **11** | 12 | S6, S7, S8, S11, S12, S13, S14, S15, S16, S17, S22 |
+| POS_A_1casa inter POS_A_fino — das 14, sobrevivem sob **A** | 13 | 14 | S6, S7, S8, S9, S10, S11, S12, S13, S14, S15, S16, S17, S22 |
+| POS_A_1casa inter POS_Q_fino — das 14, sobrevivem sob **Q** | 12 | 12 | G3, S6, S7, S8, S11, S12, S13, S14, S15, S16, S17, S22 |
+| POS_A_fino menos POS_A_1casa (as que a resolucao fina ACHA sob A) | 0 | — | VAZIO |
+| POS_A_1casa menos POS_A_fino (as que ela PERDE sob A) | 1 | — | G3 |
+| POS_Q_fino menos POS_Q_1casa (ACHA sob Q) | 0 | — | VAZIO |
+| POS_Q_1casa menos POS_Q_fino (PERDE sob Q) | 1 | — | S5 |
+
+### 6.1 O criterio de morte, literal e por conjuncao (Instrucoes sec. 6, ambiguidade B)
+
+| condicao | faixa | medido | dentro? |
+|---|---|--:|:-:|
+| POS_A_fino | [13, 15] | 13 | SIM |
+| POS_Q_fino | [13, 15] | 13 | SIM |
+| INTERSECAO | [11, 13] | 11 | SIM |
+
+**CRITERIO DE MORTE (conjuncao dos tres): DISPARA — a tarefa FALHA**
+**CRITERIO DE SUCESSO (pre-registro sec. 3: ao menos um fora da faixa): NAO satisfeito**
+quantos dos tres sairam da faixa: 0 de 3
+
+### 6.2 EPISODIOS, nao janelas (RC-T-107 achado 1 obriga)
+
+- POS_A_fino: **13 janelas distintas**, **2 episodios** (2 blocos S contiguos + 0 grade(s) fora da familia S)
+- POS_Q_fino: **13 janelas distintas**, **4 episodios** (4 blocos S contiguos + 0 grade(s) fora da familia S)
+- INTERSECAO_fino: **11 janelas distintas**, **3 episodios** (3 blocos S contiguos + 0 grade(s) fora da familia S)
+- INTERSECAO_1casa (referencia): **12 janelas distintas**, **3 episodios** (3 blocos S contiguos + 0 grade(s) fora da familia S)
+
+## 7. Por que cada argmax trocou — PISO, DESEMPATE ou DERIVA (pre-registro sec. 7)
+
+Regra escrita ANTES de medir. PISO: a serie do argmax de P1 tinha valor `0,1` (para A) ou
+`p25 == 0,1` (para Q). DESEMPATE: havia empate exato no topo da estatistica em P1 e ele some
+em P2. DERIVA: nem uma nem outra.
+
+### 7.1 argmax de A — 1 trocas em 25 grades
+
+| grade | argmax P1 | argmax P2 | classe | havia empate em P1 | serie do argmax P1 tinha piso |
+|---|--:|--:|:-:|:-:|:-:|
+| G3 | 1 | 2 | **PISO** | SIM | SIM |
+
+- PISO: 1
+- DESEMPATE: 0
+- DERIVA: 0
+
+### 7.2 argmax de Q — 1 trocas em 25 grades
+
+| grade | argmax P1 | argmax P2 | classe | havia empate em P1 | serie do argmax P1 tinha piso |
+|---|--:|--:|:-:|:-:|:-:|
+| S5 | 0.5 | 3 | **DERIVA** | nao | nao |
+
+- PISO: 0
+- DESEMPATE: 0
+- DERIVA: 1
+
+## 8. P3 — `s` fino com o gargalo escolhido como em T-118 (isola M1 de M2)
+
+| quantidade | P2 | P3 | coincidem |
+|---|--:|--:|:-:|
+| POS_A | 13 | 13 | SIM |
+| POS_Q | 13 | 13 | SIM |
+| INTERSECAO | 11 | 11 | SIM |
+
+P3: POS_A = S6, S7, S8, S9, S10, S11, S12, S13, S14, S15, S16, S17, S22
+P3: POS_Q = G3, S1, S6, S7, S8, S11, S12, S13, S14, S15, S16, S17, S22
+P3: INTER = S6, S7, S8, S11, S12, S13, S14, S15, S16, S17, S22
+
+**leitura: P2 e P3 coincidem, logo M2 nao contribui e o numero de P2 e limpo de M1.**
+
+## 9. Bordas do pre-registro — ocorreram ou ficaram sem uso
+
+| borda | P1 (1 casa) | P2 (3 casas) |
+|---|---|---|
+| Q infinito (p25 = 0) — pares (grade, W) | **0** — sem uso | **0** — sem uso |
+| Q nulo (m = 0) — pares (grade, W) | **8** em 5 grades | **8** em 5 grades |
+| grades degeneradas (C1 reprova os 7) | 0 | 0 |
+| grades saturadas (C1 admite os 7) | 5 — G1, S18, S19, S20, S21 | 5 — G1, S18, S19, S20, S21 |
+
+saturadas publicadas (RES-T-116 sec. 3): G1, S18, S19, S20, S21
+**P1 confere: SIM** | **P2 confere: SIM**
+
+### 9.1 A proposta 3 de T-118 contra a aritmetica de Math.round
+
+A proposta 3 afirma que *uma resolucao mais fina torna `p25 = 0` MAIS provavel, nao menos*.
+A montagem (Instrucoes sec. 3.3) registrou a leitura oposta e mandou medir. Medido:
+- Q infinito em P1 (1 casa): 0 pares | em P2 (3 casas): 0 pares
+- celulas com s = 0 exato em P1: 0 | (a 1 casa, s = 0 exige media < 0,05 h = 3 min; a 3 casas, < 0,0005 h = 1,8 s)
+**veredito da medicao: empate em zero: a borda nao ocorreu em NENHUMA das duas resolucoes, entao a medicao NAO decide entre as duas leituras — ela so mostra que a borda continua sem uso**
+
+conferencia dedutiva (Instrucoes sec. 11): S19 e S20 sao saturadas sob C1 e NAO podem estar em POS_Q. Em P2 estao? nao
+
+## 10. N0 — controle de estrutura, por passagem
+
+| medida | P1 | P2 | P3 |
+|---|--:|--:|--:|
+| admissivel por C1 contiguo | 25 | 25 | 25 |
+| admissivel por C1 sufixo | 25 | 25 | 25 |
+| mediana de n nao-decrescente em W | 25 | 25 | 25 |
+| grades saturadas | 5 | 5 | 5 |
+| grades degeneradas | 0 | 0 | 0 |
+| argmax_Q == argmax_A | 20 | 20 | 20 |
+| divergencia Q cheia x Q 2 casas no argmax | 0 | 0 | 0 |
+| corte ESTRITAMENTE a esquerda do argmax_Q | 9 | 10 | 10 |
+| corte a esquerda OU IGUAL ao argmax_Q  [a linha que RC-T-116 achado 3 pune] | 11 | 12 | 12 |
+
+As DUAS contagens do corte vao separadas de proposito: RC-T-116 achado 3 mede que o
+instrumento de T-116 contava `<=` sob o rotulo *estritamente a esquerda*. Nao herdo o defeito.
+
+## 11. N1 — modelo nulo por permutacao de rotulo, com PODER medido
+
+Permuta os sete `s(W,t)` ENTRE os W dentro de cada instante; `n` e portanto `C1` ficam REAIS.
+theta = fracao de seeds (200) em que o argmax de Q cai num W que C1 reprova.
+Limiar de poder declarado no pre-registro: theta medio em [0,05; 0,95].
+
+| passagem | theta medio | sigma | min | max | delta medio (real - theta) | grades nao informativas |
+|---|--:|--:|--:|--:|--:|---|
+| P1 (1 casa) | 0.2544 | 0.1830 | 0.000 | 0.585 | 0.3056 | 5 — G1, S18, S19, S20, S21 |
+| P2 (3 casas) | 0.2536 | 0.1824 | 0.000 | 0.585 | 0.2664 | 5 — G1, S18, S19, S20, S21 |
+
+**o proprio nulo e sensivel a resolucao? theta medio move -0.0008 — praticamente nao**
+
+| grade | real P1 | theta P1 | real P2 | theta P2 |
+|---|:-:|--:|:-:|--:|
+| G1 | 0 | 0.000 | 0 | 0.000 |
+| G2 | 0 | 0.285 | 0 | 0.285 |
+| G3 | 1 | 0.250 | 1 | 0.250 |
+| S1 | 1 | 0.130 | 1 | 0.145 |
+| S2 | 0 | 0.150 | 0 | 0.145 |
+| S3 | 0 | 0.195 | 0 | 0.190 |
+| S4 | 0 | 0.145 | 0 | 0.145 |
+| S5 | 1 | 0.165 | 0 | 0.165 |
+| S6 | 1 | 0.190 | 1 | 0.185 |
+| S7 | 1 | 0.315 | 1 | 0.300 |
+| S8 | 1 | 0.330 | 1 | 0.335 |
+| S9 | 0 | 0.290 | 0 | 0.285 |
+| S10 | 0 | 0.275 | 0 | 0.275 |
+| S11 | 1 | 0.480 | 1 | 0.480 |
+| S12 | 1 | 0.480 | 1 | 0.480 |
+| S13 | 1 | 0.405 | 1 | 0.405 |
+| S14 | 1 | 0.405 | 1 | 0.405 |
+| S15 | 1 | 0.585 | 1 | 0.585 |
+| S16 | 1 | 0.570 | 1 | 0.565 |
+| S17 | 1 | 0.545 | 1 | 0.545 |
+| S18 | 0 | 0.000 | 0 | 0.000 |
+| S19 | 0 | 0.000 | 0 | 0.000 |
+| S20 | 0 | 0.000 | 0 | 0.000 |
+| S21 | 0 | 0.000 | 0 | 0.000 |
+| S22 | 1 | 0.170 | 1 | 0.170 |
+
+RECUO OBRIGATORIO (RC-T-116 achado 2): o `delta` acima NAO discrimina entre *C1 interage com
+a selecao* e *a regua quebra onde C1 corta*, porque N1 destroi a associacao entre W e s que e
+justamente o artefato de `horas()`. Nesta tarefa, porem, quem separa as duas leituras e a
+VARIAVEL MANIPULADA — P1 contra P2 —, nao o nulo.
+RESSALVA (RC-T-107 achado 1, RC-T-114 achado 2): as 25 grades nao sao independentes.
+
+## 12. As 25 grades — P1 e P2 lado a lado
+
+### G1 — 6 instantes: 2026-08-25T06:00:00Z .. 2026-08-26T12:00:00Z
+
+gargalo por instante (P1): contexto_pendente / contexto_pendente / contexto_pendente / contexto_pendente / contexto_pendente / contexto_pendente
+gargalo por instante (P2): contexto_pendente / contexto_pendente / contexto_pendente / contexto_pendente / contexto_pendente / contexto_pendente
+
+| W (d) | mediana n | C1 | s P1 | s P2 | m | A P1 | A P2 | **Q P1** | **Q P2** | p25 P1 | p25 P2 |
+|--:|--:|:-:|---|---|--:|--:|--:|--:|--:|--:|--:|
+| 0.5 * | 10 | ok | 45.4/43.2/-/5.9/10.1/11.2 | 45.404/43.202/-/5.878/10.09/11.179 | 5 | 7.6949 | 7.7244 | **4.2772** | **4.2817** | 10.1000 | 10.0900 |
+| 1 | 36.5 | ok | 45.4/45.4/45.4/40.7/10.1/10.4 | 45.404/45.404/45.404/40.714/10.09/10.422 | 6 | 4.4950 | 4.4999 | **2.5257** | **2.5231** | 17.9750 | 17.9950 |
+| 2 | 44 | ok | 45.4/45.4/45.4/43.6/39.9/36.8 | 45.404/45.404/45.404/43.647/39.864/36.812 | 6 | 1.2337 | 1.2334 | **1.1121** | **1.1126** | 40.8250 | 40.8097 |
+| 3 | 44 | ok | 45.4/45.4/45.4/43.6/39.9/36.8 | 45.404/45.404/45.404/43.647/39.864/36.812 | 6 | 1.2337 | 1.2334 | **1.1121** | **1.1126** | 40.8250 | 40.8097 |
+| 5 | 60.5 | ok | 33/33.8/35.6/36.3/36.2/34.2 | 32.967/33.775/35.628/36.271/36.204/34.242 | 6 | 1.1000 | 1.1002 | **1.0634** | **1.0640** | 33.9000 | 33.8918 |
+| 7 | 87.5 | ok | 27.8/28.8/29.4/29.9/28.5/27.2 | 27.799/28.752/29.426/29.914/28.456/27.228 | 6 | 1.0993 | 1.0986 | **1.0456** | **1.0463** | 27.9750 | 27.9632 |
+| 10 | 100.5 | ok | 25/25/25/24.9/24.6/23.9 | 25.03/25.03/25.03/24.896/24.602/23.86 | 6 | 1.0460 | 1.0490 | **1.0132** | **1.0144** | 24.6750 | 24.6755 |
+
+P1: argmax_A = 0.5 (C1 admite) | argmax_Q = 0.5 (C1 admite) | admissiveis {0.5, 1, 2, 3, 5, 7, 10}
+P2: argmax_A = 0.5 (C1 admite) | argmax_Q = 0.5 (C1 admite) | admissiveis {0.5, 1, 2, 3, 5, 7, 10}
+mudou: argmax_A nao | argmax_Q nao | admissiveis nao
+
+### G2 — 5 instantes: 2026-08-20T15:00:00Z .. 2026-08-24T15:00:00Z
+
+gargalo por instante (P1): criada / criada / criada / contexto_pendente / contexto_pendente
+gargalo por instante (P2): criada / criada / criada / contexto_pendente / contexto_pendente
+
+| W (d) | mediana n | C1 | s P1 | s P2 | m | A P1 | A P2 | **Q P1** | **Q P2** | p25 P1 | p25 P2 |
+|--:|--:|:-:|---|---|--:|--:|--:|--:|--:|--:|--:|
+| 0.5 * | 0 | **reprova** | 0.7/1/-/-/- | 0.698/1.032/-/-/- | 2 | 1.4286 | 1.4785 | **1.1935** | **1.2137** | 0.7750 | 0.7815 |
+| 1 | 4 | **reprova** | 1/1.4/3.2/-/- | 0.997/1.397/3.197/-/- | 3 | 3.2000 | 3.2066 | **1.9167** | **1.9190** | 1.2000 | 1.1970 |
+| 2 | 17 | ok | 3.9/1.2/1.8/0.1/- | 3.922/1.205/1.821/0.083/- | 4 | 39.0000 | 47.2530 | **2.5135** | **2.5379** | 0.9250 | 0.9245 |
+| 3 | 29 | ok | 12.4/2.9/1.5/8.8/0.1 | 12.437/2.896/1.48/8.848/0.083 | 5 | 124.0000 | 149.8434 | **5.8667** | **5.9784** | 1.5000 | 1.4800 |
+| 5 | 43 | ok | 14.3/11.1/8.7/12.8/12.4 | 14.287/11.067/8.677/12.767/12.371 | 5 | 1.6437 | 1.6465 | **1.1532** | **1.1536** | 11.1000 | 11.0670 |
+| 7 | 56 | ok | 19.8/16/10.5/10.4/11 | 19.826/16.047/10.503/10.377/10.996 | 5 | 1.9038 | 1.9106 | **1.5238** | **1.5278** | 10.5000 | 10.5030 |
+| 10 | 80 | ok | 17.1/14.9/15.7/7.2/7.4 | 17.065/14.875/15.734/7.161/7.35 | 5 | 2.3750 | 2.3830 | **2.1216** | **2.1407** | 7.4000 | 7.3500 |
+
+P1: argmax_A = 3 (C1 admite) | argmax_Q = 3 (C1 admite) | admissiveis {2, 3, 5, 7, 10}
+P2: argmax_A = 3 (C1 admite) | argmax_Q = 3 (C1 admite) | admissiveis {2, 3, 5, 7, 10}
+mudou: argmax_A nao | argmax_Q nao | admissiveis nao
+
+### G3 — 26 instantes: 2026-08-20T03:00:00Z .. 2026-08-26T09:00:00Z
+
+gargalo por instante (P1): criada / criada / criada / criada / criada / criada / criada / criada / criada / criada / criada / contexto_pendente / contexto_pendente / contexto_pendente / contexto_pendente / contexto_pendente / contexto_pendente / contexto_pendente / contexto_pendente / contexto_pendente / contexto_pendente / contexto_pendente / contexto_pendente / contexto_pendente / contexto_pendente / contexto_pendente
+gargalo por instante (P2): criada / criada / criada / criada / criada / criada / criada / criada / criada / criada / criada / contexto_pendente / contexto_pendente / contexto_pendente / contexto_pendente / contexto_pendente / contexto_pendente / contexto_pendente / contexto_pendente / contexto_pendente / contexto_pendente / contexto_pendente / contexto_pendente / contexto_pendente / contexto_pendente / contexto_pendente
+
+| W (d) | mediana n | C1 | s P1 | s P2 | m | A P1 | A P2 | **Q P1** | **Q P2** | p25 P1 | p25 P2 |
+|--:|--:|:-:|---|---|--:|--:|--:|--:|--:|--:|--:|
+| 0.5 * | 4 | **reprova** | 1.4/0.9/0.7/1.1/1.6/1.5/1/1.3/3.2/4/-/-/-/-/-/-/-/-/-/48.2/50.5/44.2/42/-/8/10.5 | 1.414/0.943/0.698/1.084/1.625/1.457/1.032/1.344/3.197/3.985/-/-/-/-/-/-/-/-/-/48.227/50.537/44.18/42.047/-/7.964/10.507 | 16 | 72.1429 | 72.4026 | **14.7000** | **14.3800** | 1.2500 | 1.2790 |
+| 1 | 9 | **reprova** | 1.2/1/1/1/1.2/1.3/1.4/1.4/2/2.7/3.2/0.1/-/-/-/-/-/-/-/48.2/50.5/45.4/45.4/44.2/37.5/10.5 | 1.24/1.015/0.997/1.009/1.193/1.271/1.397/1.423/1.994/2.664/3.197/0.095/-/-/-/-/-/-/-/48.227/50.537/45.404/45.404/44.18/37.503/10.507 | 19 | 505.0000 | 531.9684 | **34.0417** | **33.5730** | 1.2000 | 1.2165 |
+| 2 | 19.5 | ok | 10.3/4.9/3.9/3.4/1.2/1.2/1.2/1.2/1.5/1.7/1.8/8.8/7.4/9.5/0.1/0.1/-/-/-/48.2/50.5/45.4/45.4/45.4/42.2/39.4 | 10.28/4.947/3.922/3.433/1.206/1.171/1.205/1.175/1.493/1.689/1.821/8.752/7.444/9.534/0.083/0.095/-/-/-/48.227/50.537/45.404/45.404/45.404/42.217/39.364 | 23 | 505.0000 | 608.8795 | **30.2222** | **30.2264** | 1.3500 | 1.3495 |
+| 3 | 29.5 | ok | 16.6/13.7/12.4/11.2/6.1/3.4/2.9/2.8/1.4/1.5/1.5/12.4/11.8/10/8.8/8.8/7.4/9.5/0.1/39.2/50.5/45.4/45.4/45.4/42.2/39.4 | 16.617/13.668/12.437/11.151/6.149/3.433/2.896/2.763/1.443/1.48/1.48/12.382/11.777/9.963/8.848/8.752/7.444/9.534/0.083/39.202/50.537/45.404/45.404/45.404/42.217/39.364 | 26 | 505.0000 | 608.8795 | **8.2331** | **8.1604** | 4.0750 | 4.1120 |
+| 5 | 46.5 | ok | 15.6/15.4/14.3/13.1/12.4/11.7/11.1/10.5/9.2/8.7/8.7/11/11.7/12.2/12.8/13.4/13.2/12.7/12.4/22.5/26.4/33.8/34.6/36.9/36.6/35.8 | 15.639/15.399/14.287/13.069/12.385/11.678/11.067/10.535/9.209/8.677/8.677/10.996/11.692/12.205/12.767/13.384/13.185/12.731/12.371/22.512/26.419/33.775/34.617/36.895/36.629/35.825 | 26 | 4.2414 | 4.2520 | **1.7756** | **1.7801** | 11.7000 | 11.6815 |
+| 7 | 60 | ok | 22.4/20.8/19.8/18.6/17.5/16.8/16/15.1/10.1/10.5/10.5/9.7/10/10.2/10.4/10.6/10.8/11/11/18.7/22/28.4/29.1/29.8/29.2/28.3 | 22.401/20.838/19.826/18.643/17.527/16.793/16.047/15.07/10.074/10.503/10.503/9.66/10.004/10.188/10.377/10.575/10.781/10.996/10.996/18.678/22.01/28.427/29.085/29.775/29.238/28.292 | 26 | 3.0722 | 3.0823 | **2.0618** | **2.0642** | 10.5250 | 10.5210 |
+| 10 | 87 | ok | 18.6/17.7/17.1/16.3/15.7/15.2/14.9/14.7/14.4/15.7/15.7/6.3/7.2/7.2/7.2/7.2/7.3/7.3/7.4/13.7/17.8/25/25/25/24.8/24.5 | 18.634/17.693/17.065/16.309/15.661/15.166/14.875/14.725/14.393/15.734/15.734/6.266/7.161/7.161/7.161/7.161/7.254/7.254/7.35/13.698/17.845/25.03/25.03/25.03/24.847/24.501 | 26 | 3.9683 | 3.9946 | **2.4266** | **2.4467** | 7.3250 | 7.2780 |
+
+P1: argmax_A = 1 (C1 **reprova**) | argmax_Q = 1 (C1 **reprova**) | admissiveis {2, 3, 5, 7, 10}
+P2: argmax_A = 2 (C1 admite) | argmax_Q = 1 (C1 **reprova**) | admissiveis {2, 3, 5, 7, 10}
+mudou: argmax_A **SIM** | argmax_Q nao | admissiveis nao
+
+### S1 — 5 instantes: 2026-08-20T03:00:00Z .. 2026-08-21T03:00:00Z
+
+gargalo por instante (P1): criada / criada / criada / criada / criada
+gargalo por instante (P2): criada / criada / criada / criada / criada
+
+| W (d) | mediana n | C1 | s P1 | s P2 | m | A P1 | A P2 | **Q P1** | **Q P2** | p25 P1 | p25 P2 |
+|--:|--:|:-:|---|---|--:|--:|--:|--:|--:|--:|--:|
+| 0.5 * | 7 | **reprova** | 1.4/0.9/0.7/1.1/1.6 | 1.414/0.943/0.698/1.084/1.625 | 5 | 2.2857 | 2.3281 | **1.5556** | **1.4995** | 0.9000 | 0.9430 |
+| 1 | 12 | ok | 1.2/1/1/1/1.2 | 1.24/1.015/0.997/1.009/1.193 | 5 | 1.2000 | 1.2437 | **1.2000** | **1.1824** | 1.0000 | 1.0090 |
+| 2 | 20 | ok | 10.3/4.9/3.9/3.4/1.2 | 10.28/4.947/3.922/3.433/1.206 | 5 | 8.5833 | 8.5240 | **1.4412** | **1.4410** | 3.4000 | 3.4330 |
+| 3 | 31 | ok | 16.6/13.7/12.4/11.2/6.1 | 16.617/13.668/12.437/11.151/6.149 | 5 | 2.7213 | 2.7024 | **1.2232** | **1.2257** | 11.2000 | 11.1510 |
+| 5 | 39 | ok | 15.6/15.4/14.3/13.1/12.4 | 15.639/15.399/14.287/13.069/12.385 | 5 | 1.2581 | 1.2627 | **1.1756** | **1.1783** | 13.1000 | 13.0690 |
+| 7 | 59 | ok | 22.4/20.8/19.8/18.6/17.5 | 22.401/20.838/19.826/18.643/17.527 | 5 | 1.2800 | 1.2781 | **1.1183** | **1.1177** | 18.6000 | 18.6430 |
+| 10 | 80 | ok | 18.6/17.7/17.1/16.3/15.7 | 18.634/17.693/17.065/16.309/15.661 | 5 | 1.1847 | 1.1898 | **1.0859** | **1.0849** | 16.3000 | 16.3090 |
+
+P1: argmax_A = 2 (C1 admite) | argmax_Q = 0.5 (C1 **reprova**) | admissiveis {1, 2, 3, 5, 7, 10}
+P2: argmax_A = 2 (C1 admite) | argmax_Q = 0.5 (C1 **reprova**) | admissiveis {1, 2, 3, 5, 7, 10}
+mudou: argmax_A nao | argmax_Q nao | admissiveis nao
+
+### S2 — 5 instantes: 2026-08-20T09:00:00Z .. 2026-08-21T09:00:00Z
+
+gargalo por instante (P1): criada / criada / criada / criada / criada
+gargalo por instante (P2): criada / criada / criada / criada / criada
+
+| W (d) | mediana n | C1 | s P1 | s P2 | m | A P1 | A P2 | **Q P1** | **Q P2** | p25 P1 | p25 P2 |
+|--:|--:|:-:|---|---|--:|--:|--:|--:|--:|--:|--:|
+| 0.5 * | 7 | **reprova** | 0.9/0.7/1.1/1.6/1.5 | 0.943/0.698/1.084/1.625/1.457 | 5 | 2.2857 | 2.3281 | **1.6667** | **1.5451** | 0.9000 | 0.9430 |
+| 1 | 14 | ok | 1/1/1/1.2/1.3 | 1.015/0.997/1.009/1.193/1.271 | 5 | 1.3000 | 1.2748 | **1.2000** | **1.1824** | 1.0000 | 1.0090 |
+| 2 | 20 | ok | 4.9/3.9/3.4/1.2/1.2 | 4.947/3.922/3.433/1.206/1.171 | 5 | 4.0833 | 4.2246 | **3.2500** | **3.2521** | 1.2000 | 1.2060 |
+| 3 | 33 | ok | 13.7/12.4/11.2/6.1/3.4 | 13.668/12.437/11.151/6.149/3.433 | 5 | 4.0294 | 3.9814 | **2.0328** | **2.0226** | 6.1000 | 6.1490 |
+| 5 | 43 | ok | 15.4/14.3/13.1/12.4/11.7 | 15.399/14.287/13.069/12.385/11.678 | 5 | 1.3162 | 1.3186 | **1.1532** | **1.1536** | 12.4000 | 12.3850 |
+| 7 | 63 | ok | 20.8/19.8/18.6/17.5/16.8 | 20.838/19.826/18.643/17.527/16.793 | 5 | 1.2381 | 1.2409 | **1.1314** | **1.1312** | 17.5000 | 17.5270 |
+| 10 | 84 | ok | 17.7/17.1/16.3/15.7/15.2 | 17.693/17.065/16.309/15.661/15.166 | 5 | 1.1645 | 1.1666 | **1.0892** | **1.0896** | 15.7000 | 15.6610 |
+
+P1: argmax_A = 2 (C1 admite) | argmax_Q = 2 (C1 admite) | admissiveis {1, 2, 3, 5, 7, 10}
+P2: argmax_A = 2 (C1 admite) | argmax_Q = 2 (C1 admite) | admissiveis {1, 2, 3, 5, 7, 10}
+mudou: argmax_A nao | argmax_Q nao | admissiveis nao
+
+### S3 — 5 instantes: 2026-08-20T15:00:00Z .. 2026-08-21T15:00:00Z
+
+gargalo por instante (P1): criada / criada / criada / criada / criada
+gargalo por instante (P2): criada / criada / criada / criada / criada
+
+| W (d) | mediana n | C1 | s P1 | s P2 | m | A P1 | A P2 | **Q P1** | **Q P2** | p25 P1 | p25 P2 |
+|--:|--:|:-:|---|---|--:|--:|--:|--:|--:|--:|--:|
+| 0.5 * | 7 | **reprova** | 0.7/1.1/1.6/1.5/1 | 0.698/1.084/1.625/1.457/1.032 | 5 | 2.2857 | 2.3281 | **1.5000** | **1.4118** | 1.0000 | 1.0320 |
+| 1 | 14 | ok | 1/1/1.2/1.3/1.4 | 0.997/1.009/1.193/1.271/1.397 | 5 | 1.4000 | 1.4012 | **1.3000** | **1.2597** | 1.0000 | 1.0090 |
+| 2 | 21 | ok | 3.9/3.4/1.2/1.2/1.2 | 3.922/3.433/1.206/1.171/1.205 | 5 | 3.2500 | 3.3493 | **2.8333** | **2.8490** | 1.2000 | 1.2050 |
+| 3 | 33 | ok | 12.4/11.2/6.1/3.4/2.9 | 12.437/11.151/6.149/3.433/2.896 | 5 | 4.2759 | 4.2945 | **3.2941** | **3.2482** | 3.4000 | 3.4330 |
+| 5 | 45 | ok | 14.3/13.1/12.4/11.7/11.1 | 14.287/13.069/12.385/11.678/11.067 | 5 | 1.2883 | 1.2910 | **1.1197** | **1.1191** | 11.7000 | 11.6780 |
+| 7 | 66 | ok | 19.8/18.6/17.5/16.8/16 | 19.826/18.643/17.527/16.793/16.047 | 5 | 1.2375 | 1.2355 | **1.1071** | **1.1102** | 16.8000 | 16.7930 |
+| 10 | 88 | ok | 17.1/16.3/15.7/15.2/14.9 | 17.065/16.309/15.661/15.166/14.875 | 5 | 1.1477 | 1.1472 | **1.0724** | **1.0754** | 15.2000 | 15.1660 |
+
+P1: argmax_A = 3 (C1 admite) | argmax_Q = 3 (C1 admite) | admissiveis {1, 2, 3, 5, 7, 10}
+P2: argmax_A = 3 (C1 admite) | argmax_Q = 3 (C1 admite) | admissiveis {1, 2, 3, 5, 7, 10}
+mudou: argmax_A nao | argmax_Q nao | admissiveis nao
+
+### S4 — 5 instantes: 2026-08-20T21:00:00Z .. 2026-08-21T21:00:00Z
+
+gargalo por instante (P1): criada / criada / criada / criada / criada
+gargalo por instante (P2): criada / criada / criada / criada / criada
+
+| W (d) | mediana n | C1 | s P1 | s P2 | m | A P1 | A P2 | **Q P1** | **Q P2** | p25 P1 | p25 P2 |
+|--:|--:|:-:|---|---|--:|--:|--:|--:|--:|--:|--:|
+| 0.5 * | 7 | **reprova** | 1.1/1.6/1.5/1/1.3 | 1.084/1.625/1.457/1.032/1.344 | 5 | 1.6000 | 1.5746 | **1.3636** | **1.3441** | 1.1000 | 1.0840 |
+| 1 | 14 | ok | 1/1.2/1.3/1.4/1.4 | 1.009/1.193/1.271/1.397/1.423 | 5 | 1.4000 | 1.4103 | **1.1667** | **1.1710** | 1.2000 | 1.1930 |
+| 2 | 23 | ok | 3.4/1.2/1.2/1.2/1.2 | 3.433/1.206/1.171/1.205/1.175 | 5 | 2.8333 | 2.9317 | **1.0000** | **1.0264** | 1.2000 | 1.1750 |
+| 3 | 33 | ok | 11.2/6.1/3.4/2.9/2.8 | 11.151/6.149/3.433/2.896/2.763 | 5 | 4.0000 | 4.0358 | **2.1034** | **2.1233** | 2.9000 | 2.8960 |
+| 5 | 47 | ok | 13.1/12.4/11.7/11.1/10.5 | 13.069/12.385/11.678/11.067/10.535 | 5 | 1.2476 | 1.2405 | **1.1171** | **1.1191** | 11.1000 | 11.0670 |
+| 7 | 69 | ok | 18.6/17.5/16.8/16/15.1 | 18.643/17.527/16.793/16.047/15.07 | 5 | 1.2318 | 1.2371 | **1.0938** | **1.0922** | 16.0000 | 16.0470 |
+| 10 | 91 | ok | 16.3/15.7/15.2/14.9/14.7 | 16.309/15.661/15.166/14.875/14.725 | 5 | 1.1088 | 1.1076 | **1.0537** | **1.0528** | 14.9000 | 14.8750 |
+
+P1: argmax_A = 3 (C1 admite) | argmax_Q = 3 (C1 admite) | admissiveis {1, 2, 3, 5, 7, 10}
+P2: argmax_A = 3 (C1 admite) | argmax_Q = 3 (C1 admite) | admissiveis {1, 2, 3, 5, 7, 10}
+mudou: argmax_A nao | argmax_Q nao | admissiveis nao
+
+### S5 — 5 instantes: 2026-08-21T03:00:00Z .. 2026-08-22T03:00:00Z
+
+gargalo por instante (P1): criada / criada / criada / criada / criada
+gargalo por instante (P2): criada / criada / criada / criada / criada
+
+| W (d) | mediana n | C1 | s P1 | s P2 | m | A P1 | A P2 | **Q P1** | **Q P2** | p25 P1 | p25 P2 |
+|--:|--:|:-:|---|---|--:|--:|--:|--:|--:|--:|--:|
+| 0.5 * | 5 | **reprova** | 1.6/1.5/1/1.3/3.2 | 1.625/1.457/1.032/1.344/3.197 | 5 | 3.2000 | 3.0979 | **1.2308** | **1.2091** | 1.3000 | 1.3440 |
+| 1 | 13 | ok | 1.2/1.3/1.4/1.4/2 | 1.193/1.271/1.397/1.423/1.994 | 5 | 1.6667 | 1.6714 | **1.0769** | **1.1196** | 1.3000 | 1.2710 |
+| 2 | 24 | ok | 1.2/1.2/1.2/1.2/1.5 | 1.206/1.171/1.205/1.175/1.493 | 5 | 1.2500 | 1.2750 | **1.0000** | **1.0264** | 1.2000 | 1.1750 |
+| 3 | 32 | ok | 6.1/3.4/2.9/2.8/1.4 | 6.149/3.433/2.896/2.763/1.443 | 5 | 4.3571 | 4.2613 | **1.2143** | **1.2425** | 2.8000 | 2.7630 |
+| 5 | 48 | ok | 12.4/11.7/11.1/10.5/9.2 | 12.385/11.678/11.067/10.535/9.209 | 5 | 1.3478 | 1.3449 | **1.1143** | **1.1085** | 10.5000 | 10.5350 |
+| 7 | 69 | ok | 17.5/16.8/16/15.1/10.1 | 17.527/16.793/16.047/15.07/10.074 | 5 | 1.7327 | 1.7398 | **1.1126** | **1.1143** | 15.1000 | 15.0700 |
+| 10 | 93 | ok | 15.7/15.2/14.9/14.7/14.4 | 15.661/15.166/14.875/14.725/14.393 | 5 | 1.0903 | 1.0881 | **1.0340** | **1.0299** | 14.7000 | 14.7250 |
+
+P1: argmax_A = 3 (C1 admite) | argmax_Q = 0.5 (C1 **reprova**) | admissiveis {1, 2, 3, 5, 7, 10}
+P2: argmax_A = 3 (C1 admite) | argmax_Q = 3 (C1 admite) | admissiveis {1, 2, 3, 5, 7, 10}
+mudou: argmax_A nao | argmax_Q **SIM** | admissiveis nao
+
+### S6 — 5 instantes: 2026-08-21T09:00:00Z .. 2026-08-22T09:00:00Z
+
+gargalo por instante (P1): criada / criada / criada / criada / criada
+gargalo por instante (P2): criada / criada / criada / criada / criada
+
+| W (d) | mediana n | C1 | s P1 | s P2 | m | A P1 | A P2 | **Q P1** | **Q P2** | p25 P1 | p25 P2 |
+|--:|--:|:-:|---|---|--:|--:|--:|--:|--:|--:|--:|
+| 0.5 * | 4 | **reprova** | 1.5/1/1.3/3.2/4 | 1.457/1.032/1.344/3.197/3.985 | 5 | 4.0000 | 3.8614 | **2.4615** | **2.3787** | 1.3000 | 1.3440 |
+| 1 | 10 | ok | 1.3/1.4/1.4/2/2.7 | 1.271/1.397/1.423/1.994/2.664 | 5 | 2.0769 | 2.0960 | **1.4286** | **1.4273** | 1.4000 | 1.3970 |
+| 2 | 24 | ok | 1.2/1.2/1.2/1.5/1.7 | 1.171/1.205/1.175/1.493/1.689 | 5 | 1.4167 | 1.4424 | **1.2500** | **1.2706** | 1.2000 | 1.1750 |
+| 3 | 30 | ok | 3.4/2.9/2.8/1.4/1.5 | 3.433/2.896/2.763/1.443/1.48 | 5 | 2.4286 | 2.3791 | **1.9333** | **1.9568** | 1.5000 | 1.4800 |
+| 5 | 48 | ok | 11.7/11.1/10.5/9.2/8.7 | 11.678/11.067/10.535/9.209/8.677 | 5 | 1.3448 | 1.3459 | **1.2065** | **1.2018** | 9.2000 | 9.2090 |
+| 7 | 69 | ok | 16.8/16/15.1/10.1/10.5 | 16.793/16.047/15.07/10.074/10.503 | 5 | 1.6634 | 1.6670 | **1.5238** | **1.5278** | 10.5000 | 10.5030 |
+| 10 | 93 | ok | 15.2/14.9/14.7/14.4/15.7 | 15.166/14.875/14.725/14.393/15.734 | 5 | 1.0903 | 1.0932 | **1.0340** | **1.0299** | 14.7000 | 14.7250 |
+
+P1: argmax_A = 0.5 (C1 **reprova**) | argmax_Q = 0.5 (C1 **reprova**) | admissiveis {1, 2, 3, 5, 7, 10}
+P2: argmax_A = 0.5 (C1 **reprova**) | argmax_Q = 0.5 (C1 **reprova**) | admissiveis {1, 2, 3, 5, 7, 10}
+mudou: argmax_A nao | argmax_Q nao | admissiveis nao
+
+### S7 — 5 instantes: 2026-08-21T15:00:00Z .. 2026-08-22T15:00:00Z
+
+gargalo por instante (P1): criada / criada / criada / criada / criada
+gargalo por instante (P2): criada / criada / criada / criada / criada
+
+| W (d) | mediana n | C1 | s P1 | s P2 | m | A P1 | A P2 | **Q P1** | **Q P2** | p25 P1 | p25 P2 |
+|--:|--:|:-:|---|---|--:|--:|--:|--:|--:|--:|--:|
+| 0.5 * | 3 | **reprova** | 1/1.3/3.2/4/- | 1.032/1.344/3.197/3.985/- | 4 | 4.0000 | 3.8614 | **2.7755** | **2.6809** | 1.2250 | 1.2660 |
+| 1 | 9 | **reprova** | 1.4/1.4/2/2.7/3.2 | 1.397/1.423/1.994/2.664/3.197 | 5 | 2.2857 | 2.2885 | **1.9286** | **1.8721** | 1.4000 | 1.4230 |
+| 2 | 24 | ok | 1.2/1.2/1.5/1.7/1.8 | 1.205/1.175/1.493/1.689/1.821 | 5 | 1.5000 | 1.5498 | **1.4167** | **1.4017** | 1.2000 | 1.2050 |
+| 3 | 30 | ok | 2.9/2.8/1.4/1.5/1.5 | 2.896/2.763/1.443/1.48/1.48 | 5 | 2.0714 | 2.0069 | **1.8667** | **1.8669** | 1.5000 | 1.4800 |
+| 5 | 48 | ok | 11.1/10.5/9.2/8.7/8.7 | 11.067/10.535/9.209/8.677/8.677 | 5 | 1.2759 | 1.2754 | **1.2069** | **1.2141** | 8.7000 | 8.6770 |
+| 7 | 61 | ok | 16/15.1/10.1/10.5/10.5 | 16.047/15.07/10.074/10.503/10.503 | 5 | 1.5842 | 1.5929 | **1.4381** | **1.4348** | 10.5000 | 10.5030 |
+| 10 | 93 | ok | 14.9/14.7/14.4/15.7/15.7 | 14.875/14.725/14.393/15.734/15.734 | 5 | 1.0903 | 1.0932 | **1.0680** | **1.0685** | 14.7000 | 14.7250 |
+
+P1: argmax_A = 0.5 (C1 **reprova**) | argmax_Q = 0.5 (C1 **reprova**) | admissiveis {2, 3, 5, 7, 10}
+P2: argmax_A = 0.5 (C1 **reprova**) | argmax_Q = 0.5 (C1 **reprova**) | admissiveis {2, 3, 5, 7, 10}
+mudou: argmax_A nao | argmax_Q nao | admissiveis nao
+
+### S8 — 5 instantes: 2026-08-21T21:00:00Z .. 2026-08-22T21:00:00Z
+
+gargalo por instante (P1): criada / criada / criada / criada / contexto_pendente
+gargalo por instante (P2): criada / criada / criada / criada / contexto_pendente
+
+| W (d) | mediana n | C1 | s P1 | s P2 | m | A P1 | A P2 | **Q P1** | **Q P2** | p25 P1 | p25 P2 |
+|--:|--:|:-:|---|---|--:|--:|--:|--:|--:|--:|--:|
+| 0.5 * | 3 | **reprova** | 1.3/3.2/4/-/- | 1.344/3.197/3.985/-/- | 3 | 3.0769 | 2.9650 | **1.6000** | **1.5816** | 2.2500 | 2.2705 |
+| 1 | 6 | **reprova** | 1.4/2/2.7/3.2/0.1 | 1.423/1.994/2.664/3.197/0.095 | 5 | 32.0000 | 33.6526 | **1.9286** | **1.8721** | 1.4000 | 1.4230 |
+| 2 | 20 | ok | 1.2/1.5/1.7/1.8/8.8 | 1.175/1.493/1.689/1.821/8.752 | 5 | 7.3333 | 7.4485 | **1.2000** | **1.2197** | 1.5000 | 1.4930 |
+| 3 | 30 | ok | 2.8/1.4/1.5/1.5/12.4 | 2.763/1.443/1.48/1.48/12.382 | 5 | 8.8571 | 8.5807 | **1.8667** | **1.8669** | 1.5000 | 1.4800 |
+| 5 | 48 | ok | 10.5/9.2/8.7/8.7/11 | 10.535/9.209/8.677/8.677/10.996 | 5 | 1.2644 | 1.2673 | **1.2069** | **1.2141** | 8.7000 | 8.6770 |
+| 7 | 57 | ok | 15.1/10.1/10.5/10.5/9.7 | 15.07/10.074/10.503/10.503/9.66 | 5 | 1.5567 | 1.5600 | **1.0396** | **1.0426** | 10.1000 | 10.0740 |
+| 10 | 88 | ok | 14.7/14.4/15.7/15.7/6.3 | 14.725/14.393/15.734/15.734/6.266 | 5 | 2.4921 | 2.5110 | **1.0903** | **1.0932** | 14.4000 | 14.3930 |
+
+P1: argmax_A = 1 (C1 **reprova**) | argmax_Q = 1 (C1 **reprova**) | admissiveis {2, 3, 5, 7, 10}
+P2: argmax_A = 1 (C1 **reprova**) | argmax_Q = 1 (C1 **reprova**) | admissiveis {2, 3, 5, 7, 10}
+mudou: argmax_A nao | argmax_Q nao | admissiveis nao
+
+### S9 — 5 instantes: 2026-08-22T03:00:00Z .. 2026-08-23T03:00:00Z
+
+gargalo por instante (P1): criada / criada / criada / contexto_pendente / contexto_pendente
+gargalo por instante (P2): criada / criada / criada / contexto_pendente / contexto_pendente
+
+| W (d) | mediana n | C1 | s P1 | s P2 | m | A P1 | A P2 | **Q P1** | **Q P2** | p25 P1 | p25 P2 |
+|--:|--:|:-:|---|---|--:|--:|--:|--:|--:|--:|--:|
+| 0.5 * | 0 | **reprova** | 3.2/4/-/-/- | 3.197/3.985/-/-/- | 2 | 1.2500 | 1.2465 | **1.1176** | **1.1161** | 3.4000 | 3.3940 |
+| 1 | 4 | **reprova** | 2/2.7/3.2/0.1/- | 1.994/2.664/3.197/0.095/- | 4 | 32.0000 | 33.6526 | **1.8525** | **1.8412** | 1.5250 | 1.5192 |
+| 2 | 17 | ok | 1.5/1.7/1.8/8.8/7.4 | 1.493/1.689/1.821/8.752/7.444 | 5 | 5.8667 | 5.8620 | **4.3529** | **4.4073** | 1.7000 | 1.6890 |
+| 3 | 29 | ok | 1.4/1.5/1.5/12.4/11.8 | 1.443/1.48/1.48/12.382/11.777 | 5 | 8.8571 | 8.5807 | **7.8667** | **7.9574** | 1.5000 | 1.4800 |
+| 5 | 48 | ok | 9.2/8.7/8.7/11/11.7 | 9.209/8.677/8.677/10.996/11.692 | 5 | 1.3448 | 1.3475 | **1.2644** | **1.2673** | 8.7000 | 8.6770 |
+| 7 | 56 | ok | 10.1/10.5/10.5/9.7/10 | 10.074/10.503/10.503/9.66/10.004 | 5 | 1.0825 | 1.0873 | **1.0500** | **1.0499** | 10.0000 | 10.0040 |
+| 10 | 88 | ok | 14.4/15.7/15.7/6.3/7.2 | 14.393/15.734/15.734/6.266/7.161 | 5 | 2.4921 | 2.5110 | **2.1806** | **2.1972** | 7.2000 | 7.1610 |
+
+P1: argmax_A = 1 (C1 **reprova**) | argmax_Q = 3 (C1 admite) | admissiveis {2, 3, 5, 7, 10}
+P2: argmax_A = 1 (C1 **reprova**) | argmax_Q = 3 (C1 admite) | admissiveis {2, 3, 5, 7, 10}
+mudou: argmax_A nao | argmax_Q nao | admissiveis nao
+
+### S10 — 5 instantes: 2026-08-22T09:00:00Z .. 2026-08-23T09:00:00Z
+
+gargalo por instante (P1): criada / criada / contexto_pendente / contexto_pendente / contexto_pendente
+gargalo por instante (P2): criada / criada / contexto_pendente / contexto_pendente / contexto_pendente
+
+| W (d) | mediana n | C1 | s P1 | s P2 | m | A P1 | A P2 | **Q P1** | **Q P2** | p25 P1 | p25 P2 |
+|--:|--:|:-:|---|---|--:|--:|--:|--:|--:|--:|--:|
+| 0.5 * | 0 | **reprova** | 4/-/-/-/- | 3.985/-/-/-/- | 1 | 1.0000 | 1.0000 | **1.0000** | **1.0000** | 4.0000 | 3.9850 |
+| 1 | 3 | **reprova** | 2.7/3.2/0.1/-/- | 2.664/3.197/0.095/-/- | 3 | 32.0000 | 33.6526 | **2.1071** | **2.1243** | 1.4000 | 1.3795 |
+| 2 | 13 | ok | 1.7/1.8/8.8/7.4/9.5 | 1.689/1.821/8.752/7.444/9.534 | 5 | 5.5882 | 5.6448 | **4.8889** | **4.8062** | 1.8000 | 1.8210 |
+| 3 | 29 | ok | 1.5/1.5/12.4/11.8/10 | 1.48/1.48/12.382/11.777/9.963 | 5 | 8.2667 | 8.3662 | **7.8667** | **7.9574** | 1.5000 | 1.4800 |
+| 5 | 48 | ok | 8.7/8.7/11/11.7/12.2 | 8.677/8.677/10.996/11.692/12.205 | 5 | 1.4023 | 1.4066 | **1.3448** | **1.3475** | 8.7000 | 8.6770 |
+| 7 | 56 | ok | 10.5/10.5/9.7/10/10.2 | 10.503/10.503/9.66/10.004/10.188 | 5 | 1.0825 | 1.0873 | **1.0500** | **1.0499** | 10.0000 | 10.0040 |
+| 10 | 88 | ok | 15.7/15.7/6.3/7.2/7.2 | 15.734/15.734/6.266/7.161/7.161 | 5 | 2.4921 | 2.5110 | **2.1806** | **2.1972** | 7.2000 | 7.1610 |
+
+P1: argmax_A = 1 (C1 **reprova**) | argmax_Q = 3 (C1 admite) | admissiveis {2, 3, 5, 7, 10}
+P2: argmax_A = 1 (C1 **reprova**) | argmax_Q = 3 (C1 admite) | admissiveis {2, 3, 5, 7, 10}
+mudou: argmax_A nao | argmax_Q nao | admissiveis nao
+
+### S11 — 5 instantes: 2026-08-22T15:00:00Z .. 2026-08-23T15:00:00Z
+
+gargalo por instante (P1): criada / contexto_pendente / contexto_pendente / contexto_pendente / contexto_pendente
+gargalo por instante (P2): criada / contexto_pendente / contexto_pendente / contexto_pendente / contexto_pendente
+
+| W (d) | mediana n | C1 | s P1 | s P2 | m | A P1 | A P2 | **Q P1** | **Q P2** | p25 P1 | p25 P2 |
+|--:|--:|:-:|---|---|--:|--:|--:|--:|--:|--:|--:|
+| 0.5 * | 0 | **reprova** | -/-/-/-/- | -/-/-/-/- | 0 | - | - | **-** | **-** | - | - |
+| 1 | 0 | **reprova** | 3.2/0.1/-/-/- | 3.197/0.095/-/-/- | 2 | 32.0000 | 33.6526 | **2.7714** | **2.7817** | 0.8750 | 0.8705 |
+| 2 | 9 | **reprova** | 1.8/8.8/7.4/9.5/0.1 | 1.821/8.752/7.444/9.534/0.083 | 5 | 95.0000 | 114.8675 | **4.8889** | **4.8062** | 1.8000 | 1.8210 |
+| 3 | 28 | ok | 1.5/12.4/11.8/10/8.8 | 1.48/12.382/11.777/9.963/8.848 | 5 | 8.2667 | 8.3662 | **1.3409** | **1.3310** | 8.8000 | 8.8480 |
+| 5 | 47 | ok | 8.7/11/11.7/12.2/12.8 | 8.677/10.996/11.692/12.205/12.767 | 5 | 1.4713 | 1.4714 | **1.1091** | **1.1099** | 11.0000 | 10.9960 |
+| 7 | 55 | ok | 10.5/9.7/10/10.2/10.4 | 10.503/9.66/10.004/10.188/10.377 | 5 | 1.0825 | 1.0873 | **1.0400** | **1.0373** | 10.0000 | 10.0040 |
+| 10 | 77 | ok | 15.7/6.3/7.2/7.2/7.2 | 15.734/6.266/7.161/7.161/7.161 | 5 | 2.4921 | 2.5110 | **1.0000** | **1.0000** | 7.2000 | 7.1610 |
+
+P1: argmax_A = 2 (C1 **reprova**) | argmax_Q = 2 (C1 **reprova**) | admissiveis {3, 5, 7, 10}
+P2: argmax_A = 2 (C1 **reprova**) | argmax_Q = 2 (C1 **reprova**) | admissiveis {3, 5, 7, 10}
+mudou: argmax_A nao | argmax_Q nao | admissiveis nao
+
+### S12 — 5 instantes: 2026-08-22T21:00:00Z .. 2026-08-23T21:00:00Z
+
+gargalo por instante (P1): contexto_pendente / contexto_pendente / contexto_pendente / contexto_pendente / contexto_pendente
+gargalo por instante (P2): contexto_pendente / contexto_pendente / contexto_pendente / contexto_pendente / contexto_pendente
+
+| W (d) | mediana n | C1 | s P1 | s P2 | m | A P1 | A P2 | **Q P1** | **Q P2** | p25 P1 | p25 P2 |
+|--:|--:|:-:|---|---|--:|--:|--:|--:|--:|--:|--:|
+| 0.5 * | 0 | **reprova** | -/-/-/-/- | -/-/-/-/- | 0 | - | - | **-** | **-** | - | - |
+| 1 | 0 | **reprova** | 0.1/-/-/-/- | 0.095/-/-/-/- | 1 | 1.0000 | 1.0000 | **1.0000** | **1.0000** | 0.1000 | 0.0950 |
+| 2 | 7 | **reprova** | 8.8/7.4/9.5/0.1/0.1 | 8.752/7.444/9.534/0.083/0.095 | 5 | 95.0000 | 114.8675 | **88.0000** | **92.1263** | 0.1000 | 0.0950 |
+| 3 | 21 | ok | 12.4/11.8/10/8.8/8.8 | 12.382/11.777/9.963/8.848/8.752 | 5 | 1.4091 | 1.4148 | **1.3409** | **1.3310** | 8.8000 | 8.8480 |
+| 5 | 45 | ok | 11/11.7/12.2/12.8/13.4 | 10.996/11.692/12.205/12.767/13.384 | 5 | 1.2182 | 1.2172 | **1.0940** | **1.0919** | 11.7000 | 11.6920 |
+| 7 | 54 | ok | 9.7/10/10.2/10.4/10.6 | 9.66/10.004/10.188/10.377/10.575 | 5 | 1.0928 | 1.0947 | **1.0400** | **1.0373** | 10.0000 | 10.0040 |
+| 10 | 77 | ok | 6.3/7.2/7.2/7.2/7.2 | 6.266/7.161/7.161/7.161/7.161 | 5 | 1.1429 | 1.1428 | **1.0000** | **1.0000** | 7.2000 | 7.1610 |
+
+P1: argmax_A = 2 (C1 **reprova**) | argmax_Q = 2 (C1 **reprova**) | admissiveis {3, 5, 7, 10}
+P2: argmax_A = 2 (C1 **reprova**) | argmax_Q = 2 (C1 **reprova**) | admissiveis {3, 5, 7, 10}
+mudou: argmax_A nao | argmax_Q nao | admissiveis nao
+
+### S13 — 5 instantes: 2026-08-23T03:00:00Z .. 2026-08-24T03:00:00Z
+
+gargalo por instante (P1): contexto_pendente / contexto_pendente / contexto_pendente / contexto_pendente / contexto_pendente
+gargalo por instante (P2): contexto_pendente / contexto_pendente / contexto_pendente / contexto_pendente / contexto_pendente
+
+| W (d) | mediana n | C1 | s P1 | s P2 | m | A P1 | A P2 | **Q P1** | **Q P2** | p25 P1 | p25 P2 |
+|--:|--:|:-:|---|---|--:|--:|--:|--:|--:|--:|--:|
+| 0.5 * | 0 | **reprova** | -/-/-/-/- | -/-/-/-/- | 0 | - | - | **-** | **-** | - | - |
+| 1 | 0 | **reprova** | -/-/-/-/- | -/-/-/-/- | 0 | - | - | **-** | **-** | - | - |
+| 2 | 4 | **reprova** | 7.4/9.5/0.1/0.1/- | 7.444/9.534/0.083/0.095/- | 4 | 95.0000 | 114.8675 | **79.2500** | **86.5924** | 0.1000 | 0.0920 |
+| 3 | 18 | ok | 11.8/10/8.8/8.8/7.4 | 11.777/9.963/8.848/8.752/7.444 | 5 | 1.5946 | 1.5821 | **1.1364** | **1.1384** | 8.8000 | 8.7520 |
+| 5 | 43 | ok | 11.7/12.2/12.8/13.4/13.2 | 11.692/12.205/12.767/13.384/13.185 | 5 | 1.1453 | 1.1447 | **1.0820** | **1.0803** | 12.2000 | 12.2050 |
+| 7 | 53 | ok | 10/10.2/10.4/10.6/10.8 | 10.004/10.188/10.377/10.575/10.781 | 5 | 1.0800 | 1.0777 | **1.0392** | **1.0380** | 10.2000 | 10.1880 |
+| 10 | 77 | ok | 7.2/7.2/7.2/7.2/7.3 | 7.161/7.161/7.161/7.161/7.254 | 5 | 1.0139 | 1.0130 | **1.0000** | **1.0000** | 7.2000 | 7.1610 |
+
+P1: argmax_A = 2 (C1 **reprova**) | argmax_Q = 2 (C1 **reprova**) | admissiveis {3, 5, 7, 10}
+P2: argmax_A = 2 (C1 **reprova**) | argmax_Q = 2 (C1 **reprova**) | admissiveis {3, 5, 7, 10}
+mudou: argmax_A nao | argmax_Q nao | admissiveis nao
+
+### S14 — 5 instantes: 2026-08-23T09:00:00Z .. 2026-08-24T09:00:00Z
+
+gargalo por instante (P1): contexto_pendente / contexto_pendente / contexto_pendente / contexto_pendente / contexto_pendente
+gargalo por instante (P2): contexto_pendente / contexto_pendente / contexto_pendente / contexto_pendente / contexto_pendente
+
+| W (d) | mediana n | C1 | s P1 | s P2 | m | A P1 | A P2 | **Q P1** | **Q P2** | p25 P1 | p25 P2 |
+|--:|--:|:-:|---|---|--:|--:|--:|--:|--:|--:|--:|
+| 0.5 * | 0 | **reprova** | -/-/-/-/- | -/-/-/-/- | 0 | - | - | **-** | **-** | - | - |
+| 1 | 0 | **reprova** | -/-/-/-/- | -/-/-/-/- | 0 | - | - | **-** | **-** | - | - |
+| 2 | 3 | **reprova** | 9.5/0.1/0.1/-/- | 9.534/0.083/0.095/-/- | 3 | 95.0000 | 114.8675 | **48.0000** | **54.0955** | 0.1000 | 0.0890 |
+| 3 | 13 | ok | 10/8.8/8.8/7.4/9.5 | 9.963/8.848/8.752/7.444/9.534 | 5 | 1.3514 | 1.3384 | **1.0795** | **1.0894** | 8.8000 | 8.7520 |
+| 5 | 41 | ok | 12.2/12.8/13.4/13.2/12.7 | 12.205/12.767/13.384/13.185/12.731 | 5 | 1.0984 | 1.0966 | **1.0394** | **1.0357** | 12.7000 | 12.7310 |
+| 7 | 52 | ok | 10.2/10.4/10.6/10.8/11 | 10.188/10.377/10.575/10.781/10.996 | 5 | 1.0784 | 1.0793 | **1.0385** | **1.0389** | 10.4000 | 10.3770 |
+| 10 | 77 | ok | 7.2/7.2/7.2/7.3/7.3 | 7.161/7.161/7.161/7.254/7.254 | 5 | 1.0139 | 1.0130 | **1.0139** | **1.0130** | 7.2000 | 7.1610 |
+
+P1: argmax_A = 2 (C1 **reprova**) | argmax_Q = 2 (C1 **reprova**) | admissiveis {3, 5, 7, 10}
+P2: argmax_A = 2 (C1 **reprova**) | argmax_Q = 2 (C1 **reprova**) | admissiveis {3, 5, 7, 10}
+mudou: argmax_A nao | argmax_Q nao | admissiveis nao
+
+### S15 — 5 instantes: 2026-08-23T15:00:00Z .. 2026-08-24T15:00:00Z
+
+gargalo por instante (P1): contexto_pendente / contexto_pendente / contexto_pendente / contexto_pendente / contexto_pendente
+gargalo por instante (P2): contexto_pendente / contexto_pendente / contexto_pendente / contexto_pendente / contexto_pendente
+
+| W (d) | mediana n | C1 | s P1 | s P2 | m | A P1 | A P2 | **Q P1** | **Q P2** | p25 P1 | p25 P2 |
+|--:|--:|:-:|---|---|--:|--:|--:|--:|--:|--:|--:|
+| 0.5 * | 0 | **reprova** | -/-/-/-/- | -/-/-/-/- | 0 | - | - | **-** | **-** | - | - |
+| 1 | 0 | **reprova** | -/-/-/-/- | -/-/-/-/- | 0 | - | - | **-** | **-** | - | - |
+| 2 | 0 | **reprova** | 0.1/0.1/-/-/- | 0.083/0.095/-/-/- | 2 | 1.0000 | 1.1446 | **1.0000** | **1.0698** | 0.1000 | 0.0860 |
+| 3 | 9 | **reprova** | 8.8/8.8/7.4/9.5/0.1 | 8.848/8.752/7.444/9.534/0.083 | 5 | 95.0000 | 114.8675 | **1.1892** | **1.1886** | 7.4000 | 7.4440 |
+| 5 | 38 | ok | 12.8/13.4/13.2/12.7/12.4 | 12.767/13.384/13.185/12.731/12.371 | 5 | 1.0806 | 1.0819 | **1.0394** | **1.0357** | 12.7000 | 12.7310 |
+| 7 | 51 | ok | 10.4/10.6/10.8/11/11 | 10.377/10.575/10.781/10.996/10.996 | 5 | 1.0577 | 1.0597 | **1.0377** | **1.0398** | 10.6000 | 10.5750 |
+| 10 | 76 | ok | 7.2/7.2/7.3/7.3/7.4 | 7.161/7.161/7.254/7.254/7.35 | 5 | 1.0278 | 1.0264 | **1.0139** | **1.0130** | 7.2000 | 7.1610 |
+
+P1: argmax_A = 3 (C1 **reprova**) | argmax_Q = 3 (C1 **reprova**) | admissiveis {5, 7, 10}
+P2: argmax_A = 3 (C1 **reprova**) | argmax_Q = 3 (C1 **reprova**) | admissiveis {5, 7, 10}
+mudou: argmax_A nao | argmax_Q nao | admissiveis nao
+
+### S16 — 5 instantes: 2026-08-23T21:00:00Z .. 2026-08-24T21:00:00Z
+
+gargalo por instante (P1): contexto_pendente / contexto_pendente / contexto_pendente / contexto_pendente / contexto_pendente
+gargalo por instante (P2): contexto_pendente / contexto_pendente / contexto_pendente / contexto_pendente / contexto_pendente
+
+| W (d) | mediana n | C1 | s P1 | s P2 | m | A P1 | A P2 | **Q P1** | **Q P2** | p25 P1 | p25 P2 |
+|--:|--:|:-:|---|---|--:|--:|--:|--:|--:|--:|--:|
+| 0.5 * | 0 | **reprova** | -/-/-/-/48.2 | -/-/-/-/48.227 | 1 | 1.0000 | 1.0000 | **1.0000** | **1.0000** | 48.2000 | 48.2270 |
+| 1 | 0 | **reprova** | -/-/-/-/48.2 | -/-/-/-/48.227 | 1 | 1.0000 | 1.0000 | **1.0000** | **1.0000** | 48.2000 | 48.2270 |
+| 2 | 0 | **reprova** | 0.1/-/-/-/48.2 | 0.095/-/-/-/48.227 | 2 | 482.0000 | 507.6526 | **2.9835** | **2.9843** | 12.1250 | 12.1280 |
+| 3 | 9 | **reprova** | 8.8/7.4/9.5/0.1/39.2 | 8.752/7.444/9.534/0.083/39.202 | 5 | 392.0000 | 472.3133 | **1.2838** | **1.2808** | 7.4000 | 7.4440 |
+| 5 | 38 | ok | 13.4/13.2/12.7/12.4/22.5 | 13.384/13.185/12.731/12.371/22.512 | 5 | 1.8145 | 1.8197 | **1.0551** | **1.0513** | 12.7000 | 12.7310 |
+| 7 | 51 | ok | 10.6/10.8/11/11/18.7 | 10.575/10.781/10.996/10.996/18.678 | 5 | 1.7642 | 1.7662 | **1.0185** | **1.0199** | 10.8000 | 10.7810 |
+| 10 | 76 | ok | 7.2/7.3/7.3/7.4/13.7 | 7.161/7.254/7.254/7.35/13.698 | 5 | 1.9028 | 1.9129 | **1.0137** | **1.0132** | 7.3000 | 7.2540 |
+
+P1: argmax_A = 2 (C1 **reprova**) | argmax_Q = 2 (C1 **reprova**) | admissiveis {5, 7, 10}
+P2: argmax_A = 2 (C1 **reprova**) | argmax_Q = 2 (C1 **reprova**) | admissiveis {5, 7, 10}
+mudou: argmax_A nao | argmax_Q nao | admissiveis nao
+
+### S17 — 5 instantes: 2026-08-24T03:00:00Z .. 2026-08-25T03:00:00Z
+
+gargalo por instante (P1): contexto_pendente / contexto_pendente / contexto_pendente / contexto_pendente / contexto_pendente
+gargalo por instante (P2): contexto_pendente / contexto_pendente / contexto_pendente / contexto_pendente / contexto_pendente
+
+| W (d) | mediana n | C1 | s P1 | s P2 | m | A P1 | A P2 | **Q P1** | **Q P2** | p25 P1 | p25 P2 |
+|--:|--:|:-:|---|---|--:|--:|--:|--:|--:|--:|--:|
+| 0.5 * | 0 | **reprova** | -/-/-/48.2/50.5 | -/-/-/48.227/50.537 | 2 | 1.0477 | 1.0479 | **1.0236** | **1.0237** | 48.7750 | 48.8045 |
+| 1 | 0 | **reprova** | -/-/-/48.2/50.5 | -/-/-/48.227/50.537 | 2 | 1.0477 | 1.0479 | **1.0236** | **1.0237** | 48.7750 | 48.8045 |
+| 2 | 0 | **reprova** | -/-/-/48.2/50.5 | -/-/-/48.227/50.537 | 2 | 1.0477 | 1.0479 | **1.0236** | **1.0237** | 48.7750 | 48.8045 |
+| 3 | 9 | **reprova** | 7.4/9.5/0.1/39.2/50.5 | 7.444/9.534/0.083/39.202/50.537 | 5 | 505.0000 | 608.8795 | **5.2973** | **5.2663** | 7.4000 | 7.4440 |
+| 5 | 38 | ok | 13.2/12.7/12.4/22.5/26.4 | 13.185/12.731/12.371/22.512/26.419 | 5 | 2.1290 | 2.1356 | **1.7717** | **1.7683** | 12.7000 | 12.7310 |
+| 7 | 51 | ok | 10.8/11/11/18.7/22 | 10.781/10.996/10.996/18.678/22.01 | 5 | 2.0370 | 2.0416 | **1.7000** | **1.6986** | 11.0000 | 10.9960 |
+| 10 | 76 | ok | 7.3/7.3/7.4/13.7/17.8 | 7.254/7.254/7.35/13.698/17.845 | 5 | 2.4384 | 2.4600 | **1.8767** | **1.8883** | 7.3000 | 7.2540 |
+
+P1: argmax_A = 3 (C1 **reprova**) | argmax_Q = 3 (C1 **reprova**) | admissiveis {5, 7, 10}
+P2: argmax_A = 3 (C1 **reprova**) | argmax_Q = 3 (C1 **reprova**) | admissiveis {5, 7, 10}
+mudou: argmax_A nao | argmax_Q nao | admissiveis nao
+
+### S18 — 5 instantes: 2026-08-24T09:00:00Z .. 2026-08-25T09:00:00Z
+
+gargalo por instante (P1): contexto_pendente / contexto_pendente / contexto_pendente / contexto_pendente / contexto_pendente
+gargalo por instante (P2): contexto_pendente / contexto_pendente / contexto_pendente / contexto_pendente / contexto_pendente
+
+| W (d) | mediana n | C1 | s P1 | s P2 | m | A P1 | A P2 | **Q P1** | **Q P2** | p25 P1 | p25 P2 |
+|--:|--:|:-:|---|---|--:|--:|--:|--:|--:|--:|--:|
+| 0.5 * | 13 | ok | -/-/48.2/50.5/44.2 | -/-/48.227/50.537/44.18 | 3 | 1.1425 | 1.1439 | **1.0682** | **1.0688** | 46.2000 | 46.2035 |
+| 1 | 13 | ok | -/-/48.2/50.5/45.4 | -/-/48.227/50.537/45.404 | 3 | 1.1123 | 1.1131 | **1.0545** | **1.0548** | 46.8000 | 46.8155 |
+| 2 | 13 | ok | -/-/48.2/50.5/45.4 | -/-/48.227/50.537/45.404 | 3 | 1.1123 | 1.1131 | **1.0545** | **1.0548** | 46.8000 | 46.8155 |
+| 3 | 16 | ok | 9.5/0.1/39.2/50.5/45.4 | 9.534/0.083/39.202/50.537/45.404 | 5 | 505.0000 | 608.8795 | **4.7789** | **4.7623** | 9.5000 | 9.5340 |
+| 5 | 45 | ok | 12.7/12.4/22.5/26.4/33.8 | 12.731/12.371/22.512/26.419/33.775 | 5 | 2.7258 | 2.7302 | **2.0787** | **2.0752** | 12.7000 | 12.7310 |
+| 7 | 63 | ok | 11/11/18.7/22/28.4 | 10.996/10.996/18.678/22.01/28.427 | 5 | 2.5818 | 2.5852 | **2.0000** | **2.0016** | 11.0000 | 10.9960 |
+| 10 | 79 | ok | 7.3/7.4/13.7/17.8/25 | 7.254/7.35/13.698/17.845/25.03 | 5 | 3.4247 | 3.4505 | **2.4054** | **2.4279** | 7.4000 | 7.3500 |
+
+P1: argmax_A = 3 (C1 admite) | argmax_Q = 3 (C1 admite) | admissiveis {0.5, 1, 2, 3, 5, 7, 10}
+P2: argmax_A = 3 (C1 admite) | argmax_Q = 3 (C1 admite) | admissiveis {0.5, 1, 2, 3, 5, 7, 10}
+mudou: argmax_A nao | argmax_Q nao | admissiveis nao
+
+### S19 — 5 instantes: 2026-08-24T15:00:00Z .. 2026-08-25T15:00:00Z
+
+gargalo por instante (P1): contexto_pendente / contexto_pendente / contexto_pendente / contexto_pendente / contexto_pendente
+gargalo por instante (P2): contexto_pendente / contexto_pendente / contexto_pendente / contexto_pendente / contexto_pendente
+
+| W (d) | mediana n | C1 | s P1 | s P2 | m | A P1 | A P2 | **Q P1** | **Q P2** | p25 P1 | p25 P2 |
+|--:|--:|:-:|---|---|--:|--:|--:|--:|--:|--:|--:|
+| 0.5 * | 17 | ok | -/48.2/50.5/44.2/42 | -/48.227/50.537/44.18/42.047 | 4 | 1.2024 | 1.2019 | **1.1174** | **1.1182** | 43.6500 | 43.6467 |
+| 1 | 17 | ok | -/48.2/50.5/45.4/45.4 | -/48.227/50.537/45.404/45.404 | 4 | 1.1123 | 1.1131 | **1.0743** | **1.0749** | 45.4000 | 45.4040 |
+| 2 | 17 | ok | -/48.2/50.5/45.4/45.4 | -/48.227/50.537/45.404/45.404 | 4 | 1.1123 | 1.1131 | **1.0743** | **1.0749** | 45.4000 | 45.4040 |
+| 3 | 17 | ok | 0.1/39.2/50.5/45.4/45.4 | 0.083/39.202/50.537/45.404/45.404 | 5 | 505.0000 | 608.8795 | **1.1582** | **1.1582** | 39.2000 | 39.2020 |
+| 5 | 46 | ok | 12.4/22.5/26.4/33.8/34.6 | 12.371/22.512/26.419/33.775/34.617 | 5 | 2.7903 | 2.7982 | **1.5022** | **1.5003** | 22.5000 | 22.5120 |
+| 7 | 64 | ok | 11/18.7/22/28.4/29.1 | 10.996/18.678/22.01/28.427/29.085 | 5 | 2.6455 | 2.6451 | **1.5187** | **1.5220** | 18.7000 | 18.6780 |
+| 10 | 86 | ok | 7.4/13.7/17.8/25/25 | 7.35/13.698/17.845/25.03/25.03 | 5 | 3.3784 | 3.4054 | **1.8248** | **1.8273** | 13.7000 | 13.6980 |
+
+P1: argmax_A = 3 (C1 admite) | argmax_Q = 10 (C1 admite) | admissiveis {0.5, 1, 2, 3, 5, 7, 10}
+P2: argmax_A = 3 (C1 admite) | argmax_Q = 10 (C1 admite) | admissiveis {0.5, 1, 2, 3, 5, 7, 10}
+mudou: argmax_A nao | argmax_Q nao | admissiveis nao
+
+### S20 — 5 instantes: 2026-08-24T21:00:00Z .. 2026-08-25T21:00:00Z
+
+gargalo por instante (P1): contexto_pendente / contexto_pendente / contexto_pendente / contexto_pendente / contexto_pendente
+gargalo por instante (P2): contexto_pendente / contexto_pendente / contexto_pendente / contexto_pendente / contexto_pendente
+
+| W (d) | mediana n | C1 | s P1 | s P2 | m | A P1 | A P2 | **Q P1** | **Q P2** | p25 P1 | p25 P2 |
+|--:|--:|:-:|---|---|--:|--:|--:|--:|--:|--:|--:|
+| 0.5 * | 17 | ok | 48.2/50.5/44.2/42/- | 48.227/50.537/44.18/42.047/- | 4 | 1.2024 | 1.2019 | **1.1174** | **1.1182** | 43.6500 | 43.6467 |
+| 1 | 30 | ok | 48.2/50.5/45.4/45.4/44.2 | 48.227/50.537/45.404/45.404/44.18 | 5 | 1.1425 | 1.1439 | **1.0617** | **1.0622** | 45.4000 | 45.4040 |
+| 2 | 43 | ok | 48.2/50.5/45.4/45.4/45.4 | 48.227/50.537/45.404/45.404/45.404 | 5 | 1.1123 | 1.1131 | **1.0617** | **1.0622** | 45.4000 | 45.4040 |
+| 3 | 43 | ok | 39.2/50.5/45.4/45.4/45.4 | 39.202/50.537/45.404/45.404/45.404 | 5 | 1.2883 | 1.2891 | **1.0000** | **1.0000** | 45.4000 | 45.4040 |
+| 5 | 56 | ok | 22.5/26.4/33.8/34.6/36.9 | 22.512/26.419/33.775/34.617/36.895 | 5 | 1.6400 | 1.6389 | **1.3106** | **1.3103** | 26.4000 | 26.4190 |
+| 7 | 84 | ok | 18.7/22/28.4/29.1/29.8 | 18.678/22.01/28.427/29.085/29.775 | 5 | 1.5936 | 1.5941 | **1.3227** | **1.3214** | 22.0000 | 22.0100 |
+| 10 | 100 | ok | 13.7/17.8/25/25/25 | 13.698/17.845/25.03/25.03/25.03 | 5 | 1.8248 | 1.8273 | **1.4045** | **1.4026** | 17.8000 | 17.8450 |
+
+P1: argmax_A = 10 (C1 admite) | argmax_Q = 10 (C1 admite) | admissiveis {0.5, 1, 2, 3, 5, 7, 10}
+P2: argmax_A = 10 (C1 admite) | argmax_Q = 10 (C1 admite) | admissiveis {0.5, 1, 2, 3, 5, 7, 10}
+mudou: argmax_A nao | argmax_Q nao | admissiveis nao
+
+### S21 — 5 instantes: 2026-08-25T03:00:00Z .. 2026-08-26T03:00:00Z
+
+gargalo por instante (P1): contexto_pendente / contexto_pendente / contexto_pendente / contexto_pendente / contexto_pendente
+gargalo por instante (P2): contexto_pendente / contexto_pendente / contexto_pendente / contexto_pendente / contexto_pendente
+
+| W (d) | mediana n | C1 | s P1 | s P2 | m | A P1 | A P2 | **Q P1** | **Q P2** | p25 P1 | p25 P2 |
+|--:|--:|:-:|---|---|--:|--:|--:|--:|--:|--:|--:|
+| 0.5 * | 17 | ok | 50.5/44.2/42/-/8 | 50.537/44.18/42.047/-/7.964 | 4 | 6.3125 | 6.3457 | **1.3664** | **1.3652** | 33.5000 | 33.5262 |
+| 1 | 30 | ok | 50.5/45.4/45.4/44.2/37.5 | 50.537/45.404/45.404/44.18/37.503 | 5 | 1.3467 | 1.3475 | **1.0271** | **1.0277** | 44.2000 | 44.1800 |
+| 2 | 43 | ok | 50.5/45.4/45.4/45.4/42.2 | 50.537/45.404/45.404/45.404/42.217 | 5 | 1.1967 | 1.1971 | **1.0000** | **1.0000** | 45.4000 | 45.4040 |
+| 3 | 43 | ok | 50.5/45.4/45.4/45.4/42.2 | 50.537/45.404/45.404/45.404/42.217 | 5 | 1.1967 | 1.1971 | **1.0000** | **1.0000** | 45.4000 | 45.4040 |
+| 5 | 56 | ok | 26.4/33.8/34.6/36.9/36.6 | 26.419/33.775/34.617/36.895/36.629 | 5 | 1.3977 | 1.3965 | **1.0828** | **1.0845** | 33.8000 | 33.7750 |
+| 7 | 85 | ok | 22/28.4/29.1/29.8/29.2 | 22.01/28.427/29.085/29.775/29.238 | 5 | 1.3545 | 1.3528 | **1.0282** | **1.0285** | 28.4000 | 28.4270 |
+| 10 | 100 | ok | 17.8/25/25/25/24.8 | 17.845/25.03/25.03/25.03/24.847 | 5 | 1.4045 | 1.4026 | **1.0081** | **1.0074** | 24.8000 | 24.8470 |
+
+P1: argmax_A = 0.5 (C1 admite) | argmax_Q = 0.5 (C1 admite) | admissiveis {0.5, 1, 2, 3, 5, 7, 10}
+P2: argmax_A = 0.5 (C1 admite) | argmax_Q = 0.5 (C1 admite) | admissiveis {0.5, 1, 2, 3, 5, 7, 10}
+mudou: argmax_A nao | argmax_Q nao | admissiveis nao
+
+### S22 — 5 instantes: 2026-08-25T09:00:00Z .. 2026-08-26T09:00:00Z
+
+gargalo por instante (P1): contexto_pendente / contexto_pendente / contexto_pendente / contexto_pendente / contexto_pendente
+gargalo por instante (P2): contexto_pendente / contexto_pendente / contexto_pendente / contexto_pendente / contexto_pendente
+
+| W (d) | mediana n | C1 | s P1 | s P2 | m | A P1 | A P2 | **Q P1** | **Q P2** | p25 P1 | p25 P2 |
+|--:|--:|:-:|---|---|--:|--:|--:|--:|--:|--:|--:|
+| 0.5 * | 9 | **reprova** | 44.2/42/-/8/10.5 | 44.18/42.047/-/7.964/10.507 | 4 | 5.5250 | 5.5475 | **4.3089** | **4.3136** | 9.8750 | 9.8712 |
+| 1 | 30 | ok | 45.4/45.4/44.2/37.5/10.5 | 45.404/45.404/44.18/37.503/10.507 | 5 | 4.3238 | 4.3213 | **1.2107** | **1.2107** | 37.5000 | 37.5030 |
+| 2 | 43 | ok | 45.4/45.4/45.4/42.2/39.4 | 45.404/45.404/45.404/42.217/39.364 | 5 | 1.1523 | 1.1534 | **1.0758** | **1.0755** | 42.2000 | 42.2170 |
+| 3 | 43 | ok | 45.4/45.4/45.4/42.2/39.4 | 45.404/45.404/45.404/42.217/39.364 | 5 | 1.1523 | 1.1534 | **1.0758** | **1.0755** | 42.2000 | 42.2170 |
+| 5 | 59 | ok | 33.8/34.6/36.9/36.6/35.8 | 33.775/34.617/36.895/36.629/35.825 | 5 | 1.0917 | 1.0924 | **1.0578** | **1.0581** | 34.6000 | 34.6170 |
+| 7 | 86 | ok | 28.4/29.1/29.8/29.2/28.3 | 28.427/29.085/29.775/29.238/28.292 | 5 | 1.0530 | 1.0524 | **1.0282** | **1.0285** | 28.4000 | 28.4270 |
+| 10 | 100 | ok | 25/25/25/24.8/24.5 | 25.03/25.03/25.03/24.847/24.501 | 5 | 1.0204 | 1.0216 | **1.0081** | **1.0074** | 24.8000 | 24.8470 |
+
+P1: argmax_A = 0.5 (C1 **reprova**) | argmax_Q = 0.5 (C1 **reprova**) | admissiveis {1, 2, 3, 5, 7, 10}
+P2: argmax_A = 0.5 (C1 **reprova**) | argmax_Q = 0.5 (C1 **reprova**) | admissiveis {1, 2, 3, 5, 7, 10}
+mudou: argmax_A nao | argmax_Q nao | admissiveis nao
+

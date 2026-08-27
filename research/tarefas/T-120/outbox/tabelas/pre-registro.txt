@@ -1,0 +1,149 @@
+# T-120 — PRE-REGISTRO
+# Escrito e congelado por sha256 ANTES do primeiro numero derivado da cadeia congelada.
+# Ator: agente-2. Papel: agente-cientifico (etapa 1). Data: 2026-08-27.
+# Instrumento no momento deste congelamento: NENHUM numero rodado. A copia de trabalho
+# ainda nao existe; ela sera criada depois deste arquivo.
+
+## 0. CONTAMINACAO — o que eu ja vi antes de escrever isto
+
+Instrucoes secao 5 do manifesto declara que o lado esquerdo da resposta esta publicado num
+arquivo deste bundle, e e verdade. Eu li, ANTES de escrever este pre-registro:
+
+- RES-T-118 secao 3 — POS_A = 14, POS_Q = 14, INTERSECAO = 12, os tres com os nomes das
+  grades;
+- RES-T-118 secao 7.1 — a serie `s` do argmax, `p25`, `p75` e a contagem de valores em `0,1`
+  para as 12 grades da intersecao. Isto e, eu SEI quais grades tem valores no piso;
+- RES-T-118 secoes 3.3 e 3.4 — as margens: `S5` a 1,4%, `S8` a 3,3%;
+- RES-T-116 secao 7.1 — as 11 de 14 com `min_t s = 0,1`.
+
+Minha predicao NAO e cega. Registro-a assim mesmo, porque uma predicao registrada depois de
+ver a fonte vale menos e uma nao registrada vale zero. O `revisor-critico` deve descontar
+deste pre-registro exatamente o que essa leitura me deu.
+
+## 1. HIPOTESE (papel, secao 2)
+
+SE a resolucao de `horas()` subir de 1 para 3 casas decimais, ENTAO os conjuntos `POS_A` e
+`POS_Q` e a intersecao entre eles mudarao de tamanho e de composicao, PORQUE o piso de
+`0,1 h` e um valor absorvente: ele empilha em `0,1` todas as duracoes medias entre `0,05 h`
+e `0,15 h`, e tanto `A = max/min` quanto `Q = P75/P25` dividem por ele. Removido o piso,
+esses denominadores voltam a ser as duracoes reais, quase todas MAIORES que zero e
+DIFERENTES entre si, e as razoes desabam onde o piso as inflava.
+
+Mecanismo secundario declarado, e ele nao e do piso: a resolucao fina desempata valores que
+a 1 casa colidiam, e desempate mudava argmax por regra (`W` menor) e passa a mudar por
+magnitude. Isto move argmax em grades SEM valor no piso, e nao pode ser somado ao efeito do
+piso.
+
+## 2. PREDICAO NUMERICA (obrigatoria pelas Instrucoes secao 7)
+
+Predigo, para a passagem P2 (fatorS = 1000, fatorOrdem = 1000), leitura (i) governante:
+
+- P-A: `POS_A_fino` <= 8. Razao: RES-T-116 secao 7.1 mede 11 dos 14 argmax de `A` com
+  `min_t s = 0,1`; `A` divide pelo minimo, que e o lugar mais exposto ao piso. Espero que a
+  maioria dessas 11 perca o argmax atual. Predigo a faixa fechada [4, 8].
+- P-Q: `POS_Q_fino` entre 10 e 14. Razao: RES-T-118 secao 7.1 mede que so 3 das 12 tem
+  `p25 = 0,1000`; `Q` e menos exposta. Predigo a faixa fechada [10, 14].
+- P-I: INTERSECAO (`POS_A_fino` inter `POS_Q_fino`) <= 8, faixa fechada [3, 8].
+- P-M2: a troca de gargalo entre P1 e P2 NAO ocorre em nenhum dos instantes das 25 grades.
+  Razao: exige empate exato a 1 casa no topo de `espera`. Predigo 0 instantes.
+- P-INF: `Q = Infinity` continua nao ocorrendo em P2 (0 pares grade-W), e o numero de
+  `Q = null` continua 8 pares em 5 grades. Isto CONTRADIZ a proposta 3 de T-118, que afirma
+  que a resolucao fina torna `p25 = 0` mais provavel; registro que estou apostando contra
+  uma fonte do meu proprio bundle e que o numero decide, nao eu.
+
+## 3. CRITERIO DE SUCESSO
+
+APOIADA se os TRES numeros de P2 caírem FORA das faixas do criterio de morte, isto e, se
+NAO (13 <= POS_A_fino <= 15 E 13 <= POS_Q_fino <= 15 E 11 <= INTERSECAO <= 13).
+
+Note e esta e a assimetria que declaro contra mim: o criterio de morte e CONJUNCAO
+(Instrucoes secao 6, ambiguidade B), entao basta UM dos tres sair da faixa para a tarefa NAO
+morrer. Isso torna o meu criterio de sucesso FACIL de satisfazer. Registro isso agora, antes
+de medir, para que ninguem precise descobrir depois: um sucesso aqui e um sucesso barato, e
+a entrega tera de dizer quantos dos tres sairam e por quanto, nao apenas que saiu algum.
+
+## 4. CRITERIO DE MORTE (pre-registrado em tarefa.md, integral e literal)
+
+ABANDONADA se POS_A_fino em [13,15] E POS_Q_fino em [13,15] E INTERSECAO em [11,13].
+Leitura governante da intersecao: (i), `POS_A_fino` inter `POS_Q_fino` (Instrucoes secao 6).
+
+## 5. RIGOR PRETENDIDO
+
+R2. Um unico corpus (uma cadeia congelada), um unico instrumento, 25 grades nao
+independentes. Replay deterministico sem seed no eixo principal; N1 com seed.
+Nao subo disso e nao pretendo subir.
+
+## 6. DECISOES OPERACIONAIS, FIXADAS AGORA
+
+- ARREDONDAMENTO DAS ESTATISTICAS, nao re-decidido: `Q` cheia GOVERNA (`Qround` a 2 casas
+  reportada ao lado); `A` cheia GOVERNA (`Around` a 1 casa reportada ao lado). Sao as
+  decisoes de RES-T-118 pre-registro 1.4 e RES-T-116 secao 1.5. Assimetria declarada: torno
+  `s` fino e mantenho `Around` a 1 casa, porque mudar as duas confundiria esta medicao com a
+  de T-118.
+- DESEMPATE: `W` MENOR (C3, RES-T-106 secao 1.4), inalterado. Vou CONTAR quantos empates
+  existiam a 1 casa e deixam de existir a 3 casas, por grade e por estatistica.
+- `Q` INFINITO (`p25 == 0`): o `W` sai da ordenacao e nao pode ser argmax. Convencao de
+  RES-T-118 pre-registro 1.5, mantida. Se nao ocorrer, direi que ficou sem uso.
+- `Q` NULO (`m == 0`): o `W` sai da ordenacao. Mantida.
+- DENOMINADORES: `calcularQ` conta `m` sobre `s` nao nulos; `calcularA` filtra `s > 0`.
+  Reporto `nValidos` e `descartadas` em P1 e P2, porque um `s` que era `0` a 1 casa deixa de
+  ser descartado por `calcularA` a 3 casas.
+- GOVERNA `C1` PURO (leitura (a)); `C1` + guarda (`m >= 3`) reportada ao lado (leitura (b)).
+- ARGMAX DE `A` COM SERIE VAZIA ou `A` nulo: `W` fora da ordenacao, como `ordenarPor` ja faz.
+- GRADE SEM ARGMAX ADMISSIVEL / GRADE SATURADA: reporto as duas bordas. RES-T-118 secao 7.3
+  mede 0 degeneradas e 5 saturadas (G1, S18, S19, S20, S21); `C1` le so contagens, entao
+  espero as MESMAS 5 em P2, salvo se M2 ocorrer.
+
+## 7. O QUE FAREI SE UM ARGMAX TROCAR SEM PISO ENVOLVIDO
+
+Instrucoes secao 7 exige declarar isto antes. Minha leitura: uma troca de argmax numa grade
+em que NENHUM valor da serie do argmax antigo nem do novo estava em `0,1` NAO e efeito do
+piso — e efeito de desquantizacao geral (todos os `s` se moveram alguns milesimos) ou de
+desempate desfeito. Vou classificar cada troca em tres classes, com a regra escrita AGORA:
+
+- classe PISO: a serie do argmax a 1 casa continha ao menos um valor `0,1` (para `A`) ou
+  tinha `p25 == 0,1` (para `Q`);
+- classe DESEMPATE: havia empate exato na estatistica governante a 1 casa entre o argmax e
+  outro `W`, e o empate some a 3 casas;
+- classe DERIVA: nem uma nem outra — a troca vem do deslocamento geral dos valores.
+
+A contagem por classe vai na entrega, e nenhuma delas pode ser apresentada como "o efeito do
+piso" sozinha.
+
+## 8. CONTROLES
+
+- N0: indice do argmax de `Q`, do argmax de `A` e do corte de `C1` no eixo `W` ordenado, por
+  grade e por passagem; corte a esquerda/direita de cada argmax, com as DUAS contagens
+  (`<` estrito e `<=`), porque RC-T-116 achado 3 mede que o instrumento conta `11` onde
+  estritamente a esquerda sao `9`.
+- N0-fino: sobre 25 grades x 7 `W` x todos os instantes — quantas celulas `s` sao identicas
+  nas duas resolucoes; desvio relativo das que mudam (min, mediana, max); quantas estavam em
+  `0,1` e no que viraram; quantas estavam em `0`.
+- N1: permutacao de rotulo dos sete `s(W,t)` DENTRO de cada instante, `n` e `C1` REAIS e nao
+  permutados; `theta` = fracao de seeds com argmax num `W` reprovado por `C1`. SEEDS = 200
+  (o valor do instrumento congelado), acima do piso de 20 do papel. Rodado em P1 e em P2.
+  LIMIAR DECLARADO AGORA: considero o teste com poder suficiente para sustentar leitura se
+  `theta` medio sobre as 25 grades ficar em [0,05, 0,95]; fora disso o nulo e degenerado e
+  o "cair num W reprovado" no dado real diz pouco. 200 seeds resolvem ate p99,5.
+- Shuffle / jitter sigma=0,1 / sensibilidade a binning do papel secao 4: NAO SE APLICAM, e
+  direi isso na entrega. Nao ha medicao de dependencia aqui — nem correlacao, nem informacao
+  mutua, nem R2, nem qui-quadrado. "Sensibilidade a binning" e sobre histograma de uma
+  medicao de dependencia; a resolucao de `horas()` e quantizacao da variavel medida. Nao sao
+  a mesma coisa e nao vou chamar uma de outra.
+
+## 9. AS TRES PASSAGENS (Instrucoes secao 3.1)
+
+P1 = (fatorS 10, fatorOrdem 10)   — ground truth de 82 celulas obrigatorio AQUI e so aqui.
+P2 = (fatorS 1000, fatorOrdem 1000) — GOVERNANTE.
+P3 = (fatorS 1000, fatorOrdem 10) — isola M1 (piso sobre `s`) de M2 (troca de gargalo).
+
+Se P1 nao reproduzir 82 de 82 E os tres conjuntos por nome de RES-T-118 secao 3, nenhum
+numero de P2 e P3 vale e a causa e minha parametrizacao.
+
+## 10. O QUE ESTE PRE-REGISTRO NAO ME AUTORIZA
+
+Nao trocar de leitura da intersecao depois de ver numero. Nao usar P3 como veredito porque o
+numero e mais conveniente. Nao acrescentar nem remover grade. Nao varrer o piso de C1 (isso
+e T-119). Nao promover claim. Nao editar RES-T-116, RES-T-118, propor.js nem retrospectiva.js.
+Nao concluir nada sobre arquitetura: `passou` significa apenas que a execucao satisfez o
+criterio pre-registrado (papel, secao 8).

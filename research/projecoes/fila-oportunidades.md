@@ -12,7 +12,7 @@ atualizado_em: 2026-08-27
 **Gerado por** `node research/ferramentas/oportunidades.js fila`. Não editar à mão:
 divergência entre esta projeção e os documentos é defeito da projeção.
 
-Total: 486.
+Total: 488.
 
 A coluna **evidência** compara os digests de `medido_em` com os arquivos no disco de
 hoje: `ok` = intacta, `movida` = o que a oportunidade mediu mudou depois de ela ser
@@ -281,6 +281,8 @@ não aferível por declaração. `movida` bloqueia a triagem até alguém reler 
 | OP-485 | `defeito` | aberta | — | Z-014, promovido pela zeladoria em 2026-08-26 (ator agente-2) | 2026-08-26 | [[research/oportunidades/OP-485-o-canal-pai-subator-de-despertar-md-5-6-nao-valida-o-papel-d]] |
 | OP-486 | `defeito` | aberta | **movida** | T-078 (ordem de diretor por muro em montando_contexto, sub-agente-2-c, 2026-08-26) | 2026-08-26 | [[research/oportunidades/OP-486-a-exclusao-de-legacy-deixou-6-planos-de-montagem-nao-termina]] |
 | OP-487 | `defeito` | aberta | — | Z-015 (fila de zeladoria, medido em T-078 por sub-agente-2-c em 2026-08-26) | 2026-08-27 | [[research/oportunidades/OP-487-diretor-md-secao-6-e-despertar-md-5-5-se-contradizem-o-porta]] |
+| OP-488 | `defeito` | aberta | — | T-116 | 2026-08-27 | [[research/oportunidades/OP-488-c1-admite-janela-com-n-0-em-algum-instante-em-11-pares-grade]] |
+| OP-489 | `defeito` | aberta | — | T-116 | 2026-08-27 | [[research/oportunidades/OP-489-o-objetivo-de-t-116-contradiz-a-si-mesmo-sobre-a-direcao-de-]] |
 
 ## Aceitas
 

@@ -4,13 +4,13 @@ tipo_documento: operacao.tarefa
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tarefa_id: T-115
-estado_operacional: em_conformidade
+estado_operacional: concluida
 papel: agente-cientifico
 classe: plataforma
 prioridade: 3
 criterio_de_morte: se em menos de 50% das seeds o argmax de S19 permanecer inadmissivel por C2, entao o unico resultado positivo de T-114 e artefato do arredondamento do instrumento e nao propriedade da serie, e a tarefa **falha** — e esse registro derruba a secao 3.2 de RES-T-114, que e o proposito de a tarefa existir.
 criado_em: 2026-08-26T15:28:15.941Z
-atualizado_em: 2026-08-27T00:11:36.318Z
+atualizado_em: 2026-08-27T00:37:33.299Z
 ---
 
 # T-115 — medir se o argmax inadmissivel de S19 e S20 sobrevive a perturbacao da ordem do arredondamento de horas()

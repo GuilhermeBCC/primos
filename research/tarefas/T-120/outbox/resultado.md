@@ -1,0 +1,547 @@
+---
+id: RES-T-120
+tipo_documento: operacao.resultado
+estado_documental: em_revisao
+autoria: Guilherme Farias Lima
+gerado_por: agente-cientifico
+tarefa_id: T-120
+papel: agente-cientifico
+ator: agente-2
+criado_em: 2026-08-27
+atualizado_em: 2026-08-27
+---
+
+# RES-T-120 — o replay das 25 grades com `horas()` a 3 casas
+
+**VEREDITO, e ele vem antes de tudo: o criterio de morte DISPARA e a tarefa FALHA.**
+`POS_A_fino = 13`, `POS_Q_fino = 13`, `INTERSECAO = 11`. As tres faixas do criterio sao
+`[13,15]`, `[13,15]` e `[11,13]`, e os tres numeros caem dentro das tres.
+
+**E o achado que mais importa nao e o veredito, e ele corre contra a premissa da linhagem
+inteira: o piso de `0,1 h` nao inflava as razoes — ele as DEFLACIONAVA.** Nas tres grades que
+`RES-T-118` secao 7.1 nomeou como sobreviventes-por-artefato, remover o piso fez `Q` **subir**:
+`S12` de `88,0000` para `92,1263`, `S13` de `79,2500` para `86,5924`, `S14` de `48,0000` para
+`54,0955`. A causa e aritmetica e esta na secao 5.2.
+
+## 0. Aceite do bundle (papel, secao 1)
+
+Digest confere; objetivo unico; criterio de morte pre-registrado em `tarefa.md`; a `outbox`
+declara o que pode ser escrito; a entrada esta acessivel e o `sha256` da cadeia foi conferido
+dentro do programa antes de qualquer conta. Nao ha parecer bloqueante aberto contra T-120.
+
+Montei este bundle eu mesmo, como etapa 0 do papel, e isso esta declarado em
+`manifesto-montagem.md`. Onde eu, montador, afirmei algo que eu, executor, medi, digo qual foi
+o resultado — inclusive quando eu estava errado (secao 7.3).
+
+### 0.1 O que este resultado deve a pareceres bloqueantes abertos, dito antes de qualquer numero
+
+`C1`, o filtro desta tarefa, e definido em `RES-T-106` secao 1.4, e `RC-T-106` e **bloqueante e
+esta ABERTO** contra aquela entrega. O piso `10` vem de `RES-T-072`, e `RC-T-072` e
+**bloqueante e esta ABERTO** contra ela. **Se qualquer um dos dois derrubar a sua origem, o
+filtro que este resultado aplica muda de definicao e este resultado cai junto.** Isso nao e
+ressalva de rodape: e a condicao de validade de cada numero abaixo.
+
+Alem disso, os tres numeros de referencia (`14`, `14`, `12`) vem de `RES-T-118`, cuja tarefa
+esta em `falhou` — **por criterio de morte pre-registrado, nao por erro**. A medicao dela e
+valida e `RC-T-118` a reproduziu byte a byte. Eu a uso como referencia e nao como veredito.
+
+## 1. Pre-registro — congelado ANTES do primeiro numero
+
+`outbox/tabelas/pre-registro.txt`, `sha256`
+`8a352ba72094ccc917ddd47506d8306bcd4a1dc068fb695208de2292c751d5fd`, 9.027 B. O programa imprime
+esse `sha256` no cabecalho da saida bruta.
+
+### 1.1 O meu pre-registro NAO e cego, e digo o que eu ja tinha visto
+
+Antes de escrever a predicao eu tinha lido, porque estao no bundle e sao a definicao do objeto:
+`RES-T-118` secao 3 (os tres conjuntos por nome), secao 7.1 (a serie `s` do argmax, `p25`,
+`p75` e a contagem de valores em `0,1` das 12 grades da intersecao), secoes 3.3 e 3.4 (as
+margens de `S5` e `S8`), e `RES-T-116` secao 7.1 (as 11 de 14 com `min_t s = 0,1`).
+
+Eu sabia, antes de medir, **quais** grades tinham valor no piso. O que eu nao sabia — e e o que
+falseou tudo — e **para que lado** o piso empurrava.
+
+### 1.2 Hipotese, e ela foi falseada na DIRECAO
+
+> SE a resolucao de `horas()` subir de 1 para 3 casas, ENTAO `POS_A`, `POS_Q` e a intersecao
+> mudarao de tamanho e composicao, PORQUE o piso de `0,1 h` e absorvente: empilha em `0,1`
+> toda media entre `0,05 h` e `0,15 h`, e `A = max/min` e `Q = P75/P25` dividem por ele.
+> Removido o piso, os denominadores voltam a ser as duracoes reais e as razoes **desabam** onde
+> o piso as inflava.
+
+A ultima clausula esta **errada**, e a medicao a nega: as duracoes reais sob o piso eram todas
+**menores** que `0,1`, entao os denominadores encolheram e as razoes **subiram**. Secao 5.2.
+
+### 1.3 As predicoes, e o placar delas
+
+| # | predicao pre-registrada | medido | veredito |
+|---|---|--:|---|
+| P-A | `POS_A_fino` <= 8, faixa [4,8] | **13** | **FALSEADA**, e por larga margem |
+| P-Q | `POS_Q_fino` em [10,14] | **13** | confirmada — e era a metade facil |
+| P-I | `INTERSECAO` <= 8, faixa [3,8] | **11** | **FALSEADA**, e por larga margem |
+| P-M2 | 0 instantes com troca de gargalo | **0 de 147** | confirmada |
+| P-INF | `Q` infinito continua 0; `Q` nulo continua 8 pares em 5 grades | 0 e 8 em 5 | confirmada |
+
+**Duas das cinco falseadas, e sao as duas que decidiam.** Nao ha releitura que me salve e nao
+vou procurar uma.
+
+### 1.4 O meu criterio de sucesso era barato, e eu disse isso ANTES
+
+O pre-registro secao 3 registra: como o criterio de morte e **conjuncao** dos tres, bastava UM
+dos tres sair da faixa para eu "ter sucesso". Registrei que isso tornava o meu sucesso facil.
+**Nem assim: zero dos tres sairam.**
+
+## 2. Instrumento e ground truth (papel, secao 3)
+
+`outbox/codigo/medir-resolucao-horas.js`. E copia verbatim de
+`medir-c1-q-selecao.js` de T-118 (`sha256` `4218c32d...`, congelado no bundle) da linha 1 ate o
+fim de `verificarGroundTruth`, com **exatamente tres excecoes**, todas marcadas no proprio
+codigo: o cabecalho, a `EDICAO 1 de 2` (`horas()` passa a ler dois fatores de modulo em vez da
+constante `10` literal, e nasce `horasS()`) e a `EDICAO 2 de 2` (`media_recente_horas` chama
+`horasS`). O `main()` e novo. Nenhuma funcao foi reescrita — `RES-T-118` secao 2.1 registra que
+reescrever `vazaoAsOf` em vez de copia-lo custou 61 celulas de ground truth, e a licao foi
+copiar.
+
+### 2.1 Por que DOIS fatores e nao um
+
+A proposta que originou esta tarefa descreve a mudanca como *"muda uma linha"*. **Nao e uma
+linha.** `horas` e chamada em oito pontos de `vazaoAsOf`, e dois deles importam:
+
+- **linha 114**, `media_recente_horas` — **e a serie `s`**, o objeto da tarefa (mecanismo M1);
+- **linha 101**, `horas(x.total_ms)` — **e a chave de ordenacao de `espera`, e `gargalo` e
+  `espera[0]`**. Arredondar e monotono, logo a resolucao nao pode *inverter* duas medias
+  distintas; mas `Array.prototype.sort` e estavel, entao um empate a 1 casa e resolvido pela
+  ordem de insercao do `Map` e a 3 casas pela magnitude. Um empate no topo trocaria o `gargalo`,
+  e com ele `n`, `cobertura` e `C1` — mecanismo M2, que **nao** e o objeto da tarefa.
+
+Trocar a constante sem separar os dois entregaria um numero que mistura M1 com M2. Por isso as
+tres passagens: **P1** `(10,10)`, **P2** `(1000,1000)` governante, **P3** `(1000,10)`.
+
+### 2.2 P1 — 82 de 82 celulas identicas, e isso NAO e resultado
+
+`| celulas conferidas: 82 | iguais: 82 | divergentes: 0 |`. Estas celulas ja foram reproduzidas
+quatro vezes antes (T-114 68/68, `RC-T-114` por implementacao independente 68/68, T-116 82/82,
+T-118 82/82). **Reproduzir de novo nao e resultado; falhar seria.** O que P1 prova e que a
+minha parametrizacao nao quebrou o instrumento.
+
+### 2.3 P1 reproduz T-118 por NOME de grade, nao so por contagem
+
+| conjunto | P1 medido | `RES-T-118` sec. 3 | confere | so no medido | so no publicado |
+|---|--:|--:|:-:|---|---|
+| `POS_A` | 14 | 14 | SIM | — | — |
+| `POS_Q` | 14 | 14 | SIM | — | — |
+| INTERSECAO | 12 | 12 | SIM | — | — |
+
+Conferencia das grades contra o conjunto `DEFINIDOR`: 25 grades, 21 instantes definidores,
+**colisoes: NENHUMA**.
+
+### 2.4 M2 nao ocorreu — e por isso P2 e legivel
+
+**147 instantes comparados nas 25 grades; instantes com `gargalo` diferente entre P1 e P2: 0.**
+O gargalo e o mesmo em todos, nas duas resolucoes. Confirmado por dois caminhos independentes:
+as 68 celulas invariantes do ground truth de P2 vieram **68 identicas, 0 diferentes**; e P3
+(que fixa a ordenacao em 1 casa por construcao) da resultado **identico** a P2 nos tres
+conjuntos, grade a grade.
+
+**Consequencia, e ela e o que torna esta medicao limpa:** `C1` le so contagens, o gargalo nao
+mudou, logo o conjunto admissivel por `C1` e **identico** nas duas resolucoes em todas as 25
+grades. Tudo que muda abaixo muda pelo argmax, nunca pelo filtro.
+
+## 3. O RESULTADO
+
+| quantidade | P2 (3 casas) | referencia (1 casa) | quais em P2 |
+|---|--:|--:|---|
+| **`POS_A_fino`** | **13** | 14 | `S6, S7, S8, S9, S10, S11, S12, S13, S14, S15, S16, S17, S22` |
+| **`POS_Q_fino`** (leitura (a), `C1` puro — GOVERNA) | **13** | 14 | `G3, S1, S6, S7, S8, S11, S12, S13, S14, S15, S16, S17, S22` |
+| `POS_Q_fino`, leitura (b), `C1` + guarda | 13 | 14 | as mesmas 13 |
+| **INTERSECAO (leitura (i), GOVERNANTE)** | **11** | 12 | `S6, S7, S8, S11, S12, S13, S14, S15, S16, S17, S22` |
+| das 14, sobrevivem sob **`A`** (`POS_A_1casa` ∩ `POS_A_fino`) | 13 | 14 | todas menos `G3` |
+| das 14, sobrevivem sob **`Q`** (`POS_A_1casa` ∩ `POS_Q_fino`) | 12 | 12 | as mesmas 12 de T-118 |
+| `POS_A_fino` \ `POS_A_1casa` — o que a resolucao fina ACHA sob `A` | **0** | — | nenhuma |
+| `POS_A_1casa` \ `POS_A_fino` — o que ela PERDE sob `A` | **1** | — | **`G3`** |
+| `POS_Q_fino` \ `POS_Q_1casa` — ACHA sob `Q` | **0** | — | nenhuma |
+| `POS_Q_1casa` \ `POS_Q_fino` — PERDE sob `Q` | **1** | — | **`S5`** |
+
+As leituras (a) e (b) coincidem grade a grade: a guarda `m < 3` nao acrescentou nem tirou
+nenhuma grade, e digo isso em vez de deixar a coincidencia implicita.
+
+**A ultima pergunta do titulo — truncada em `tarefa.md`, integra na proposta (secao 8.1) —
+responde-se assim: das 14, sobrevivem 13 sob `A` e 12 sob `Q`.**
+
+### 3.1 O criterio de morte, literal e por conjuncao
+
+A leitura de conjuncao foi fixada na montagem (`manifesto-montagem.md`, Instrucoes secao 6,
+ambiguidade B) **antes** de eu medir, e foi escolhida por ser a literal — que e a que **menos**
+dispara e portanto a que mais favorecia a hipotese de quem propos a tarefa.
+
+| condicao | faixa | medido | dentro? |
+|---|---|--:|:-:|
+| `POS_A_fino` | [13, 15] | 13 | **SIM** |
+| `POS_Q_fino` | [13, 15] | 13 | **SIM** |
+| INTERSECAO | [11, 13] | 11 | **SIM** |
+
+> **O CRITERIO DE MORTE DISPARA. A TAREFA FALHA.** Zero dos tres numeros saiu da faixa.
+
+Registro contra mim mesmo que os tres cairam na **borda inferior** de suas faixas — `13`, `13`
+e `11`, contra os limites `13`, `13` e `11`. Uma grade a mais de mudanca em qualquer um dos
+tres e o criterio nao dispararia. **Isso nao me autoriza a escapar**: a faixa foi
+pre-registrada em `tarefa.md`, o numero caiu dentro, e a margem estreita e informacao para quem
+ler, nao licenca para mim.
+
+### 3.2 EPISODIOS, nao janelas (`RC-T-107` achado 1 obriga)
+
+`S1`..`S22` sao janelas deslizantes de `G3` com 4 dos 5 instantes comuns as vizinhas; contar 11
+janelas como 11 achados e proibido.
+
+| conjunto | janelas distintas | **episodios** |
+|---|--:|--:|
+| `POS_A_fino` | 13 | **2** |
+| `POS_Q_fino` | 13 | **4** |
+| INTERSECAO fina | 11 | **3** |
+| INTERSECAO a 1 casa (referencia) | 12 | **3** |
+
+A intersecao a 1 casa era `2` episodios em `RES-T-118` secao 3.5; a minha contagem da mesma
+intersecao da `3`. **A divergencia e de METODO e nao de dado, e eu a declaro em vez de herdar o
+numero:** `RES-T-118` conta o bloco `S6..S17` menos os buracos `S9`/`S10` como **um** episodio
+("dois buracos vizinhos formam um so corte"), e absorve `G3`; o meu contador conta blocos
+contiguos de indices `S`, e `S6..S8` e `S11..S17` sao dois blocos, mais `S22`, dando 3. Sao duas
+convencoes defensaveis sobre o mesmo dado. **Nao corrijo `RES-T-118`** (nao e desta tarefa e nao
+e deste papel); registro que quem comparar `2` com `3` estara comparando convencoes, e proponho
+a padronizacao em `outbox/propostas.md`.
+
+## 4. As duas grades que mudam, uma a uma
+
+### 4.1 `G3` sai de `POS_A` — e a causa e o piso CRIANDO um empate
+
+| passagem | `A(1d)` | `A(2d)` | `A(3d)` | argmax_A | `C1` admite? |
+|---|--:|--:|--:|--:|:-:|
+| P1 (1 casa) | **505,0000** | **505,0000** | **505,0000** | `1` | **NAO** — `G3` em `POS_A` |
+| P2 (3 casas) | 531,9684 | **608,8795** | 608,8795 | `2` | SIM — `G3` sai |
+
+A 1 casa, tres janelas diferentes tem amplitude **identica ate a quarta casa**, e o desempate
+por `W` menor (`C3`) escolhe `W = 1d`, que `C1` reprova. A 3 casas o empate se desfaz e o
+argmax vai para `W = 2d`, que `C1` admite.
+
+**Isto e literalmente o defeito que `RC-T-106` ja tinha medido e nomeado** — *"tres janelas
+diferentes com amplitude identica ao decimo nao e medida de janela"* —, agora observado no
+corpus das 25 grades e com o mecanismo visivel: `A = max/min`, e para `W = 1, 2, 3` o `min` era
+a **mesma celula no piso** (`0,1`) e o `max` a mesma celula (`50,5`). O piso nao mudou a razao:
+ele **fundiu tres janelas numa so**, e o desempate decidiu por elas.
+
+Meu classificador pre-registrado rotulou esta troca como classe **PISO**, e o rotulo esta certo
+mas e grosso: aqui PISO e DESEMPATE sao o mesmo evento, porque foi o piso que fabricou o
+empate. Digo isso em vez de deixar a contagem "PISO: 1, DESEMPATE: 0" sugerir que sao
+independentes.
+
+### 4.2 `S5` sai de `POS_Q` — e aqui nao ha piso nenhum
+
+| passagem | `Q(0,5d)` | `Q(3d)` | argmax_Q | `C1` admite? |
+|---|--:|--:|--:|:-:|
+| P1 | **1,2308** | 1,2143 | `0,5` * | **NAO** — `S5` em `POS_Q` |
+| P2 | 1,2091 | **1,2425** | `3` | SIM — `S5` sai |
+
+Nenhum valor da serie de `S5` esta no piso; a margem entre os dois `Q` era de **1,36%** a 1
+casa. `RES-T-118` secao 3.3 ja tinha medido e publicado essa margem (`1,0136`), chamando `S5`
+de praticamente empate. Um deslocamento cuja **mediana** e de `0,21%` (secao 5.1) bastou para
+inverter. Classe **DERIVA**, e a fragilidade que a derrubou estava declarada e aberta antes de
+eu medir.
+
+### 4.3 Contagem completa das trocas de argmax, 25 grades
+
+| estatistica | trocas | PISO | DESEMPATE | DERIVA |
+|---|--:|--:|--:|--:|
+| `A` | **1** (`G3`) | 1 | 0 | 0 |
+| `Q` | **1** (`S5`) | 0 | 0 | 1 |
+
+**Duas trocas em 50 argmax (25 grades x 2 estatisticas). 48 nao se moveram.**
+
+## 5. Anomalias, reportadas ANTES de interpretar (papel, secao 7)
+
+### 5.1 A resolucao mudou TODOS os dados, e mesmo assim quase nada se moveu
+
+Este e o controle que separa *"a resolucao nao importa"* de *"a resolucao mal mudou os dados"*,
+e ele fecha a favor da primeira leitura:
+
+| medida | valor |
+|---|--:|
+| celulas `s` (25 grades x 7 `W` x instantes) | 1.029 |
+| nulas nas duas resolucoes | 125 |
+| com valor | 904 |
+| **identicas nas duas resolucoes** | **0** |
+| **diferentes** | **904** |
+| desvio relativo `|s1 - s2| / s2`: minimo | 0,000036 |
+| **mediana** | **0,002147** |
+| p95 | 0,029799 |
+| maximo | 0,204819 |
+
+**Nenhuma das 904 celulas com valor sobreviveu identica.** A resolucao fina mexeu em tudo — mas
+mexeu **pouco**: metade das celulas se moveu menos de `0,22%`. Um resultado quase nulo aqui nao
+e "o teste nao rodou": e "o teste rodou sobre um deslocamento de 0,2% e os vereditos aguentaram".
+
+### 5.2 **O PISO DEFLACIONAVA AS RAZOES. ELE NAO AS INFLAVA.** E isto nega a premissa da linhagem
+
+**O que era esperado:** que `0,1 h` fosse um piso absorvente, empilhando ali durações de todo o
+intervalo `[0,05; 0,15)`, e que remover o arredondamento revelasse denominadores menores **e
+maiores**, desabando as razoes onde o piso as tinha inflado. E o que `RES-T-116` secao 7.1 e
+`RES-T-118` secao 7.1 sugerem ao chamar essas grades de suspeitas de artefato.
+
+**O que foi observado:** as **26** celulas que valiam exatamente `0,1` a 1 casa tem, a 3 casas,
+**dois valores e apenas dois**:
+
+| valor a 3 casas | em minutos | celulas |
+|--:|--:|--:|
+| `0,083 h` | 4,98 min | **14** |
+| `0,095 h` | 5,70 min | **12** |
+
+**Todas as 26 estao ABAIXO de `0,1`. Nenhuma acima.** Se as duracoes se distribuissem pelo
+intervalo que o arredondamento colapsa, cerca de metade estaria acima de `0,1`.
+
+**Por que e estranho:** porque inverte o sinal do efeito. `A = max/min` e `Q = P75/P25` dividem
+por esses valores; se os valores reais sao **menores** que `0,1`, as razoes reais sao
+**maiores**. Nas tres grades que `RES-T-118` secao 7.1 nomeou como divisao-pelo-piso:
+
+| grade | `p25` P1 | `p25` P2 | **`Q` P1** | **`Q` P2** | `A` P1 | `A` P2 |
+|---|--:|--:|--:|--:|--:|--:|
+| `S12` | 0,1000 | 0,0950 | **88,0000** | **92,1263** | 95,0000 | 114,8675 |
+| `S13` | 0,1000 | 0,0920 | **79,2500** | **86,5924** | 95,0000 | 114,8675 |
+| `S14` | 0,1000 | 0,0890 | **48,0000** | **54,0955** | 95,0000 | 114,8675 |
+
+**As tres grades que a linhagem suspeitava de sobreviver por artefato do piso sobrevivem MAIS
+forte sem o piso, e nao menos.** A suspeita de `RES-T-116` secao 7.1 e `RES-T-118` secao 7.1 e
+uma suspeita legitima sobre um mecanismo real — `p25` **estava** no piso, isso e fato medido —,
+mas a direcao do vies era a oposta da presumida.
+
+**O teste que distingue bug de fenomeno, e ele e aritmetico:** `Math.round(x*10)/10` devolve
+`0,1` para todo `x` em `[0,05; 0,15)`. Se o resultado a 3 casas fosse artefato de
+implementacao, os valores estariam espalhados nesse intervalo. Sao dois valores exatos, ambos
+em `[0,083; 0,095]`, ambos abaixo de `0,1`, e cada um aparece 14 e 12 vezes — que e o que se
+espera de **dois eventos reais recontados por janelas deslizantes que compartilham instantes**,
+nao de ruido numerico. **Nao e bug: e o corpus.**
+
+### 5.3 Os dois valores sao ~5 min, e isso levanta uma pergunta que NAO e desta tarefa
+
+`4,98 min` e `5,70 min`. A `claim lease` deste fluxo **nasce com 5 minutos** (declarado nas
+Instrucoes secao 16 do meu bundle). A coincidencia e sugestiva e **eu paro aqui**: nao tenho no
+bundle nem os identificadores das tarefas nem os estados que produziram essas duas celulas, e
+investigar seria sair do escopo depois de aceitar. Registro como **anomalia observada** e
+proponho como tarefa em `outbox/propostas.md`. **Nao a use como explicacao de nada neste
+documento.**
+
+### 5.4 O `piso de resolucao` desta linhagem tem 26 celulas e DOIS eventos
+
+Corolario da 5.2 que muda como a linhagem deve falar do assunto: quando `RES-T-116` secao 7.1
+diz *"11 de 14 argmax de `A` com `min_t s = 0,1`"* e `RES-T-118` secao 7.1 diz *"3 de 12 com
+`p25 = 0,1"*, o `0,1` em questao nao e um piso populoso — sao **dois** valores distintos,
+recontados por janelas que compartilham 4 de 5 instantes. Contar as celulas como 26 observacoes
+seria o mesmo erro que `RC-T-107` achado 1 pune para as grades.
+
+### 5.5 As bordas: uma trabalhou, uma nao, e a que nao trabalhou NAO decide a proposta 3
+
+| borda | P1 (1 casa) | P2 (3 casas) |
+|---|---|---|
+| `Q` infinito (`p25 = 0`) | **0 pares — sem uso** | **0 pares — sem uso** |
+| `Q` nulo (`m = 0`) | 8 pares em 5 grades | 8 pares em 5 grades |
+| grade degenerada (`C1` reprova os 7) | 0 | 0 |
+| grade saturada (`C1` admite os 7) | 5 — `G1, S18, S19, S20, S21` | 5 — as mesmas |
+| celulas com `s = 0` exato | **0** | **0** |
+
+A proposta 3 de `PROP-T-118` afirma que *"uma resolucao mais fina torna `p25 = 0` MAIS provavel,
+nao menos"*; a minha montagem registrou a leitura oposta pela aritmetica de `Math.round` (a 1
+casa `s = 0` exige media < `0,05 h` = 3 min; a 3 casas, < `0,0005 h` = 1,8 s) e mandou medir.
+
+**Medido: zero nas duas resolucoes. A medicao NAO decide entre as duas leituras** — ela mostra
+apenas que a borda continua sem uso. Registro isso como empate e nao como vitoria minha, embora
+a aritmetica continue apontando para o meu lado; a diferenca entre um argumento e uma medicao e
+exatamente o que este fluxo existe para preservar. A pergunta segue aberta e vai como proposta.
+
+Conferencia dedutiva (`RES-T-116` secao 7.6): `S19` e `S20` sao saturadas sob `C1` e portanto
+nao podem estar em `POS_Q`. **Em P2 nao estao.**
+
+### 5.6 O corte de `C1` andou uma casa, e as DUAS contagens vao separadas
+
+| medida | P1 | P2 | P3 |
+|---|--:|--:|--:|
+| corte **estritamente** a esquerda do argmax_Q | 9 | **10** | 10 |
+| corte a esquerda **ou igual** ao argmax_Q | 11 | **12** | 12 |
+| `argmax_Q == argmax_A` | 20 | 20 | 20 |
+| divergencia `Q` cheia x `Q` 2 casas no argmax | 0 | 0 | 0 |
+| admissivel por `C1` contiguo / sufixo | 25 / 25 | 25 / 25 | 25 / 25 |
+
+As duas contagens vao separadas porque `RC-T-116` achado 3 mede que o instrumento de T-116
+contava `<=` sob o rotulo *"estritamente a esquerda"* (11 onde eram 9). **Nao herdo o defeito**,
+e confirmo o achado: em P1 os dois numeros sao mesmo `9` e `11`.
+
+## 6. N1 — o modelo nulo, o poder, e o que ele NAO decide
+
+Permutacao de rotulo dos sete `s(W,t)` **dentro** de cada instante, com `n` e portanto `C1`
+**reais e nao permutados**. 200 seeds (o valor do instrumento congelado; o piso do papel e 20).
+
+| passagem | `theta` medio | sigma | min | max | `delta` medio | grades nao informativas |
+|---|--:|--:|--:|--:|--:|---|
+| P1 (1 casa) | 0,2544 | 0,1830 | 0,000 | 0,585 | 0,3056 | 5 — `G1, S18, S19, S20, S21` |
+| P2 (3 casas) | 0,2536 | 0,1824 | 0,000 | 0,585 | 0,2664 | 5 — as mesmas |
+
+**O `theta` medio move `-0,0008` entre as duas resolucoes: o proprio nulo e insensivel a regua.**
+Isso e resultado sobre o instrumento e vale registrar — se o nulo tivesse se movido, nenhuma
+comparacao entre P1 e P2 seria legivel.
+
+O limiar de poder foi declarado antes de rodar: `theta` medio em `[0,05; 0,95]`. `0,2536` esta
+dentro, logo o teste tem poder. **As 5 grades nao informativas tem `theta = 0,000 por
+construcao, nao por medicao**: sao exatamente as 5 saturadas, em que `C1` admite os sete `W`,
+e portanto nenhum argmax — real ou permutado — pode ser inadmissivel.
+
+**RECUO OBRIGATORIO (`RC-T-116` achado 2, que e vinculante):** o `delta = real - theta` **nao**
+discrimina entre *"`C1` interage com a selecao"* e *"a regua quebra justamente onde `C1`
+corta"*, porque N1 destroi a associacao entre `W` e `s` que e o proprio artefato sob suspeita.
+**Nesta tarefa quem separa as duas leituras nao e o nulo: e a variavel manipulada.** P1 contra
+P2 remove o arredondamento diretamente, e a resposta e que os vereditos nao dependem dele.
+Registro que esta e a primeira tarefa da linhagem em que aquele recuo tem uma resposta em vez de
+so um limite — e a resposta e desfavoravel a hipotese que motivou a tarefa.
+
+**Ressalva obrigatoria (`RC-T-107` achado 1, `RC-T-114` achado 2):** as 25 grades **nao** sao
+independentes (`G2` contido em `G3`; `S_k` deslizantes com 4 de 5 instantes comuns). Nenhum
+numero desta secao e um teste.
+
+## 7. O que este resultado NAO autoriza a concluir
+
+1. **Nao autoriza dizer que o piso e inocuo em geral.** Ele mede que, *neste* corpus, com *este*
+   filtro, *este* piso e *estas* 25 grades, mover a resolucao de 1 para 3 casas nao move os
+   vereditos alem de uma grade. As 26 celulas no piso sao dois eventos; um corpus com muitas
+   duracoes sub-minuto poderia dar outra coisa;
+2. **nao autoriza dizer que `A` ou `Q` estao validadas.** `A` continua declaradamente quebrada
+   como regua (`RES-T-106` secao 7.2 contra o proprio autor, `RC-T-106` achado 3), e a secao 4.1
+   acima e mais uma medicao disso, nao menos;
+3. **nao autoriza tocar em `C1`, no piso `10` ou em `horas()`.** Decidir sobre eles e de outro
+   papel. A varredura do piso e `T-119`;
+4. **nao autoriza reabrir `RES-T-116` nem `RES-T-118`.** A secao 5.2 alcanca a secao 7.1 das
+   duas, e o caminho e parecer ou oportunidade, nunca edicao. Ja proponho isso;
+5. **`falhou` aqui significa criterio de morte pre-registrado**, isto e, a medicao foi valida e
+   negou a hipotese de quem propos a tarefa. Nao e `erro` e nao invalida nenhum numero deste
+   documento (papel, secao 8).
+
+### 7.1 A fragilidade que os numeros de referencia herdam, dita antes do veredito ser lido
+
+`RC-T-116` achado 1 (`maior`, **ABERTO**) mede que a contagem de grades positivas sob `A` varia
+com o piso de `C1`: 9 no piso 9, **14** no piso 10, 15 no piso 11 — e nomeia 5 das 14 com
+`mediana_t n` do argmax exatamente `9` (`G3`, `S11`, `S15`, `S17`, `S22`). **O `14` contra o
+qual eu comparo nao e robusto a um degrau do piso.**
+
+E o meu resultado **depende de uma dessas cinco**: a unica grade que sai de `POS_A` e **`G3`**,
+que e uma delas. Digo isso com o nome da grade, como a montagem obrigava.
+
+`RES-T-118` secao 3.4 mede que a intersecao de `12` tinha margem de `3,3%` em `S8`. `S8`
+permaneceu na intersecao em P2.
+
+### 7.2 O `9 de 14` post-hoc de `RES-T-118` NAO foi confirmado nem negado aqui
+
+`RES-T-118` secao 7.1 construiu, **depois** de ver o resultado, a leitura *"9 de 14 sobrevivem
+com `p25` limpo"*. A minha medicao da **11**, por uma regra diferente e pre-registrada. **Os
+numeros nao sao comparaveis** e nao afirmo relacao entre eles; a comparacao correta seria por
+nome de grade e por regra identica, e nenhuma das duas condicoes se aplica.
+
+### 7.3 Onde eu, montador, errei — medido pelo executor
+
+A montagem afirmou (Instrucoes secao 3.2) que, das 82 celulas do ground truth, **68 sao
+invariantes a `horas()` e 14 sao livres**. Medido em P2: **68 invariantes, 68 iguais, 0
+diferentes**; das 14 livres, **5 iguais e 9 diferentes**. A deducao da montagem estava certa,
+e as 5 celulas livres que **nao** se moveram sao mais uma medida de quao pequeno o
+deslocamento e (secao 5.1).
+
+A montagem tambem afirmou que M2 exigiria empate exato no topo de `espera`. Medido: 0 trocas em
+147 instantes — consistente, mas **isto nao prova a afirmacao**, so mostra que a borda nao
+ocorreu. Registro a diferenca.
+
+## 8. Limitacoes e o que ficou fora do escopo
+
+- **um corpus, um instrumento, 25 grades nao independentes.** Rigor **R2**, como pre-registrado.
+  Nao subo disso;
+- **o bundle nao contem nenhuma tabela congelada de `s` por instante** — as `medicao.txt` de
+  T-114 e T-118 foram excluidas por orcamento, e a montagem declarou o custo. A minha P1 foi
+  conferida pelas 82 celulas do ground truth e pelos tres conjuntos por nome de `RES-T-118`
+  secao 3, e **nao** valor a valor nas 25 grades. Se o `revisor-critico` julgar isso
+  insuficiente, a falha e da montagem — que fui eu — e nao da execucao;
+- **`RES-T-115` e `RC-T-115` ficaram fora do bundle** por orcamento. Por isso **nao cito numero
+  nenhum de T-115 ou T-117**: cito o desenho dos dois testes, que a montagem registrou em prosa;
+- **os controles de dependencia do papel secao 4** (shuffle, jitter `sigma = 0,1`, sensibilidade
+  a binning) **nao se aplicam**: nao ha medicao de dependencia aqui — nem correlacao, nem
+  informacao mutua, nem `R2`, nem qui-quadrado. Registro em vez de omitir. E registro a leitura
+  falsa que esta perto: *"sensibilidade a binning"* e sobre histograma de uma medicao de
+  dependencia; a resolucao de `horas()` e quantizacao da variavel medida. Nao sao a mesma coisa;
+- **3 casas foi a resolucao pedida, e nao uma varredura.** Nao sei o que acontece a 2 casas nem
+  a 6. O corpus tem milissegundos, entao 3 casas ja resolve ate `3,6 s`, mas nao medi a curva;
+- **duas grades nas 25 caem no transiente.** `S15`, `S16` e `S17` caem nos indices 15 a 21 de
+  `G3`, dentro da janela que `RC-T-114` achado 1 caracteriza como **transiente de retomada** de
+  uma parada de `64,04 h` — backlog **drenando**, nao fila inundando. Uso a caracterizacao do
+  parecer, nao a de `RES-T-114` secao 7.5. As tres permanecem na intersecao em P2.
+
+### 8.1 O titulo de `tarefa.md` esta truncado (medido na montagem, `OP-138`)
+
+| campo | proposta 1 de `PROP-T-118` | `tarefa.md` de T-120 | igualdade de string |
+|---|--:|--:|---|
+| `objetivo` | 586 B | 586 B | **IGUAL** byte a byte |
+| `criterio_de_morte` | 406 B | 406 B | **IGUAL** byte a byte |
+| titulo | 129 B | 119 B | **DIVERGE — truncado** |
+
+Faltam os 10 bytes finais: *"...sobrevivem sob **A e sob Q**"* virou *"...sobrevivem sob"*.
+Causa medida: `research/ferramentas/propor.js` linha 195, `title: p.titulo.slice(0, 120)`.
+**O escopo nao foi afetado** — quem o define e o `objetivo` e o `criterio_de_morte`, integros — e
+esta entrega responde a pergunta inteira na secao 3. Vai como proposta; eu nao conserto
+ferramenta.
+
+## 9. Classificacao (papel, secao 8)
+
+| campo | valor |
+|---|---|
+| estado de execucao | **`falhou`** — por criterio de morte pre-registrado |
+| rigor alcancado | **R2** |
+| ground truth | 82 de 82 em P1; 68 de 68 invariantes em P2 |
+| criterio de sucesso pre-registrado | **NAO satisfeito** |
+| criterio de morte pre-registrado | **DISPARA** |
+
+`falhou` significa **apenas** que a execucao satisfez o criterio pre-registrado de abandono.
+Nao e hipotese refutada em geral, nao e claim negado, e a medicao nao esta invalidada. A
+transicao terminal com `--por-criterio-de-morte` e do `revisor-critico`, nao minha.
+
+**Nao promovo claim nenhum e nao integro esta entrega.**
+
+## 10. Transferencia — a estrutura abstrata se aplica a outra frente? **SIM**
+
+**Estrutura abstrata:** *quando uma estatistica de razao e computada sobre valores quantizados,
+a quantizacao pode fabricar EMPATES que uma regra de desempate resolve — e a regra de
+desempate, nao a estatistica, passa a decidir. O vies do arredondamento tem DIRECAO, e a
+direcao pode ser oposta a intuicao de que o piso "infla" razoes.*
+
+Foi exatamente o que aconteceu com `G3` (secao 4.1): tres janelas com `A` identica ate a quarta
+casa, desempatadas por `W` menor para uma janela que o filtro reprova.
+
+**Frentes candidatas:** qualquer lugar deste projeto em que uma razao seja ordenada e um empate
+resolvido por regra — `C2` e `C3` sobre as mesmas grades; a escada de `T-117`; e, fora da
+plataforma, medicoes de teoria dos numeros em que constantes sao comparadas por proximidade.
+
+**Custo real de testar:** baixo dentro da plataforma — e o mesmo replay, com uma contagem a mais
+(empates no topo por grade e por estatistica), que este programa ja computa.
+
+**Risco de falsa analogia, e ele e alto o suficiente para eu o declarar:** aqui a quantizacao
+esta no INSTRUMENTO (`horas()` e uma escolha), e por isso remove-la e legitimo e barato. Em
+frentes onde a quantizacao esta no DADO — contagens inteiras, primos, indices — nao ha "resolucao
+fina" para revelar, e transferir a receita seria erro de categoria. **Transferencia gera
+hipotese, nao prova.**
+
+## 11. Preflight
+
+`npm run research:preflight` rodado ao final; resultado registrado na linha de encerramento da
+rodada.
+
+## 12. Propostas
+
+Em `outbox/propostas.md`. Nao julgo o que propus e nao confirmo proposta minha (papel, secao
+9.5).
+
+## 13. O que este resultado NAO afirma
+
+Que o piso de `0,1 h` e irrelevante; que `Q` e uma boa estatistica; que `A` e uma boa
+estatistica; que `C1` esta certo ou errado; que a linhagem `T-106 → T-072 → T-114 → T-116 →
+T-118 → T-120` chegou a alguma conclusao sobre a fila de tarefas. Ele afirma **uma** coisa:
+sobre esta cadeia congelada, com o piso `10` fixo, trocar a resolucao de `horas()` de 1 para 3
+casas move `POS_A` de 14 para 13, `POS_Q` de 14 para 13 e a intersecao de 12 para 11 — e o
+criterio de morte pre-registrado, por isso, dispara.

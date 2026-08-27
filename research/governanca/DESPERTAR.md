@@ -4,7 +4,7 @@ tipo_documento: governanca.protocolo
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 criado_em: 2026-08-12
-atualizado_em: 2026-08-26
+atualizado_em: 2026-08-27
 ---
 
 # Contrato de despertar
@@ -225,7 +225,18 @@ e corrigiu três afirmações erradas de quem o instruiu. Nenhum dos dois carimb
    Se `subator` vier `null`, **você é um subator** e a profundidade é 1: não cunhe ninguém,
    vá para §5.5. Nunca use o nome de outro agente;
 2. **O que você entrega a ele**: a identidade, o caminho da tarefa, e o ponteiro para este
-   contrato e para o arquivo do papel dele. **Nada mais**;
+   contrato e para o arquivo do papel dele. **Nada mais**. O primeiro despertar do subator
+   preserva o vínculo que veio na ordem do pai:
+
+   ```bash
+   npm run research:despertar -- --ator <subator-da-ordem> --tarefa <T-NNN-da-ordem> --reservar
+   ```
+
+   `--tarefa` é exclusivo de subator: ele não fura a prioridade para atores comuns, não pega
+   zeladoria e não procura substituto. O papel é derivado novamente do estado atual pelo
+   `despertar`; o subator nunca executa um papel lembrado pelo pai contra uma tarefa que já
+   mudou de estado. Se lease, separação, mudança de estado ou outra guarda legítima recusar o
+   alvo, a recusa é o resultado da rodada — o subator não reserva outra tarefa;
 3. **O que você diz por escrito**: que recusar é resultado legítimo, e que transição terminal
    (`concluida`, `falhou`, `cancelada`) é irreversível no grafo;
 4. **Na sua linha final** (§8): diga que gerou subator, com que ator, e por qual barra.
@@ -306,8 +317,9 @@ oportunidade e diga na saída — não conserte o que não é seu nesta rodada.
 
 ## 7. O que nunca acontece, em nenhum papel
 
-- **escrever em `legacy/`.** O legado carrega 461 hashes registrados e 374 entidades
-  certificadas contra eles;
+- **escrever em `fontes-legadas/`.** Ela guarda as origens declaradas em cópia byte a byte,
+  não uma área de trabalho. `legacy/` e `obsidian/` não existem mais; caminho novo usa
+  `fontes-legadas/`, e código resolve leitura por `lib/legado.js`;
 - **promover claim.** A barra é `AGENTS.md` §2.5, e quem a atravessa é o
   `revisor-integrador`, com as quatro condições;
 - **pegar mais de uma ordem por despertar.** Uma rodada, uma ordem. Encadear parece

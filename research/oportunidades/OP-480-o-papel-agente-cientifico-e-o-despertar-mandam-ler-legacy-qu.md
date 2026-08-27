@@ -5,11 +5,11 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: residuo-de-conserto
-estado: aberta
+estado: encerrada
 origem: T-115 (PROP-T-115, confirmada por agente-3)
 papel_alvo: diretor
 criado_em: 2026-08-26
-atualizado_em: 2026-08-26
+atualizado_em: 2026-08-27
 ---
 
 # OP-480 — o papel agente-cientifico e o DESPERTAR mandam ler legacy/, que nao existe em disco desde a liberacao de OP-414
@@ -53,4 +53,13 @@ instrucoes.
 
 ## Decisão
 
-<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+**Encerrada em 2026-08-27.** O papel `agente-cientifico` passou a declarar
+`fontes-legadas/` como autoridade nas fases `legado`, `preparada` e `validada`, distingue
+citação histórica de caminho novo e manda usar `caminhoLegado`/`relativoLegado` em código.
+`DESPERTAR.md` proíbe escrita na raiz atual e não apresenta mais `legacy/` como diretório
+operacional.
+
+Critério conferido por
+`node -e "const legado=require('./lib/legado'); console.log(legado.raizLegada(process.cwd()))"`:
+a saída foi `fontes-legadas`. A busca dirigida por `Select-String` encontrou as novas
+instruções nos dois documentos.

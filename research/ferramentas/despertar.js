@@ -5,7 +5,7 @@
 // estado_documental: ativo
 // autoria: Guilherme Farias Lima
 // criado_em: 2026-08-11
-// atualizado_em: 2026-08-26
+// atualizado_em: 2026-08-27
 "use strict";
 
 // Ponto de entrada do fluxo. Responde a UMA pergunta: "acordei — o que eu faco agora?"
@@ -512,7 +512,7 @@ function servirEscalada(root, ator, recusadas, m) {
       // MURO, que e outra coisa e continua sendo problema de escopo.
       porque: m.esgotada
         ? (subator
-          ? `${m.bateram.join(", ")} estao barrados por separacao em '${m.tarefa.status}' e nao sobrou ator elegivel: falta ATOR, nao falta trabalho. Gere um subator (DESPERTAR.md 5.6) com --ator ${subator} — este nome, exatamente, e nao um que voce escolha: e o proximo livre no ledger, e reusar nome ja gasto funde dois contextos sob uma identidade. Entregue a ele so a identidade, a pasta e o papel — nunca o veredito nem a prova escolhida — e deixe que ele meca e decida. Se ele recusar, a recusa vale e a rodada termina; nao gere outro para conseguir outra resposta`
+          ? `${m.bateram.join(", ")} estao barrados por separacao em '${m.tarefa.status}' e nao sobrou ator elegivel: falta ATOR, nao falta trabalho. Gere um subator (DESPERTAR.md 5.6) e desperte-o com --ator ${subator} --tarefa ${m.tarefa.id} --reservar — este nome e esta tarefa, exatamente, sem escolher substituto: o nome e o proximo livre no ledger, e reusar nome ja gasto funde dois contextos sob uma identidade. Entregue a ele so a identidade, a pasta e o papel — nunca o veredito nem a prova escolhida — e deixe que ele meca e decida. Se ele recusar, a recusa vale e a rodada termina; nao gere outro para conseguir outra resposta`
           : `${m.bateram.join(", ")} estao barrados por separacao em '${m.tarefa.status}' e nao sobrou ator elegivel, MAS voce e um subator e a profundidade e 1 (DESPERTAR.md 5.6): voce nao cunha juiz novo. Faca o que 5.5 manda — registre a oportunidade e bloqueie a tarefa`)
         : `${m.bateram.join(", ")} receberam esta ordem em '${m.tarefa.status}' e o estado nao mudou: um terceiro executor produziria a terceira confirmacao do mesmo bloqueio. Saidas: reescopar, decompor em filhas, ou 'bloqueada' com --oportunidade`,
       // O nome ja alocado, fora da prosa, para quem le a ordem como dado e nao como texto.
@@ -540,8 +540,17 @@ function servirEscalada(root, ator, recusadas, m) {
 // qual as que ficaram para tras ficaram — silencio aqui viraria "nao ha trabalho" quando na
 // verdade ha trabalho bloqueado, que sao coisas opostas.
 function selecionar(root, ator, options = {}) {
-  const todas = listTasks(root);
+  const tarefaAlvo = options.tarefa ? String(options.tarefa).trim() : null;
+  const inventario = listTasks(root);
+  const todas = tarefaAlvo ? inventario.filter((t) => t.id === tarefaAlvo) : inventario;
   const recusadas = [];
+
+  // OP-475/OP-497/OP-498: o subator nasce por causa de UMA tarefa nomeada. Sem este filtro,
+  // ele entrava na fila geral, trabalhava em outra tarefa e deixava intacta a que motivou a
+  // cunhagem. Alvo inexistente falha como diagnostico, sem cair silenciosamente na fila geral.
+  if (tarefaAlvo && !todas.length) {
+    return { ordem: null, recusadas: [{ id: tarefaAlvo, motivo: "tarefa vinculada ao subator nao existe nesta raiz" }] };
+  }
 
   // ZELADORIA, e ela vem ANTES de tudo — inclusive de entrega esperando revisao. A posicao
   // contraria a regra que ordena o resto da escada ("fechar o que ja foi pago vem antes"), e a
@@ -570,7 +579,7 @@ function selecionar(root, ator, options = {}) {
   } catch (error) {
     console.error(`[DESPERTAR] fila de zeladoria ilegivel, seguindo sem ela: ${error.message}`);
   }
-  if (zeladoriaAbertas.length) {
+  if (!tarefaAlvo && zeladoriaAbertas.length) {
     return {
       ordem: {
         tarefa: null,
@@ -646,7 +655,7 @@ function selecionar(root, ator, options = {}) {
       //
       // Uma faixa singleton so esgota quando esse unico ator esta barrado.
       const unicoElegivel = faixa.estado === "contexto_pronto" ? tarefa.ator_montagem : null;
-      const esgotada = barrados.size >= ATORES_ANTES_DE_ESCALAR && barrados.has(ator)
+      const esgotada = !tarefaAlvo && barrados.size >= ATORES_ANTES_DE_ESCALAR && barrados.has(ator)
         && (!unicoElegivel || barrados.has(unicoElegivel));
       if (esgotada) {
         recusadas.push({ id: tarefa.id, motivo: `${[...barrados].join(", ")} foram barrados por separacao em '${tarefa.status}': sem ator elegivel (esgotamento)` });
@@ -740,7 +749,7 @@ function selecionar(root, ator, options = {}) {
       // tres ja tinham batido, ninguem escalava e o muro voltava a ser eterno. Quem esta
       // walled e a TAREFA, nao o ator — e quem ja bateu e justamente quem menos deve
       // receber a mesma ordem de novo.
-      if (bateram.size >= ATORES_ANTES_DE_ESCALAR) {
+      if (!tarefaAlvo && bateram.size >= ATORES_ANTES_DE_ESCALAR) {
         // OP-099 (medido em 2026-08-15): este ramo fazia `return` e, com isso, ESCONDIA a
         // fila inteira — os outros quatro filtros vizinhos (lease, ator_entrega,
         // ator_montagem, ator_revisao) recusam e CONTINUAM, so este devolvia a ordem na hora.
@@ -790,6 +799,18 @@ function selecionar(root, ator, options = {}) {
         recusadas,
       };
     }
+  }
+  // O modo vinculado nao procura substituto, lab, bloqueio ou oportunidade. Se a tarefa
+  // nomeada foi recusada por uma guarda real (lease, separacao, congelamento), essa recusa e
+  // o resultado da rodada; servir outro trabalho recriaria exatamente OP-475.
+  if (tarefaAlvo) {
+    if (!recusadas.some((r) => r.id === tarefaAlvo)) {
+      recusadas.push({
+        id: tarefaAlvo,
+        motivo: `tarefa vinculada mudou para '${todas[0].status}', estado que nao produz ordem para este subator; o papel e derivado do estado atual, nunca herdado da delegacao do pai`,
+      });
+    }
+    return { ordem: null, recusadas };
   }
   // Nenhuma tarefa pede atencao. Antes de qualquer outra coisa, a pergunta que so passou a
   // existir quando lab virou entidade: ha PESQUISA ABERTA sem trabalho em curso?
@@ -949,6 +970,9 @@ async function despertar(options = {}) {
   const root = options.root || RAIZ_TAREFAS;
   const ator = String(options.ator || "").trim();
   if (!ator) throw new Error("--ator obrigatorio: sem identidade o fluxo nao consegue separar quem executa de quem revisa.");
+  if (options.tarefa && !/^sub-agente-[a-z0-9-]+$/i.test(ator)) {
+    throw new Error("--tarefa e exclusivo do subator alocado por uma ordem de esgotamento; atores comuns seguem a prioridade global");
+  }
   const { ordem, recusadas } = selecionar(root, ator, options);
   if (!ordem) return { data: dataLocal(), ator, ordem: null, recusadas, mensagem: recusadas.length ? "nada atendivel agora: ha trabalho, mas bloqueado" : "fila vazia" };
 
@@ -996,6 +1020,7 @@ async function main(argv) {
   const r = await despertar({
     root: flags.root,
     ator: flags.ator,
+    tarefa: flags.tarefa,
     reservar: flags.reservar === "true",
     ignorarLease: flags["ignorar-lease"] === "true",
     // 5 minutos e o padrao da lease e e curto demais para pesquisa: uma tarefa que passa

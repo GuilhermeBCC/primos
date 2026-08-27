@@ -5,11 +5,11 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: divergencia-nao-comparada
-estado: aberta
+estado: encerrada
 origem: Z-014, promovido pela zeladoria em 2026-08-26 (ator agente-2)
 papel_alvo: diretor
 criado_em: 2026-08-26
-atualizado_em: 2026-08-26
+atualizado_em: 2026-08-27
 ---
 
 # OP-485 — o canal pai-subator de DESPERTAR.md 5.6 nao valida o papel delegado contra o estado real da tarefa: sub-agente-1-a recebeu revisor-integrador para T-040 em estado bloqueada, par que despertar.js nao produz e que nao tem transicao legal em NEXT.bloqueada
@@ -104,4 +104,11 @@ Nenhuma oportunidade aberta compara papel delegado contra estado da tarefa.
 
 ## Decisão
 
-<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+**Encerrada em 2026-08-27, junto do cluster `OP-475`.** O canal deixou de executar o par
+`(tarefa, papel)` lembrado pelo pai: o subator chama `despertar --tarefa T-NNN`, e o papel é
+derivado novamente do estado atual. Se a tarefa mudou para um estado não servível, a saída é
+`ordem: null` com recusa que nomeia o estado real; nenhuma tarefa substituta é reservada.
+
+A regressão `node --test --test-name-pattern "subator" research/testes/operacao.test.js`
+passou **2/2** e inclui uma tarefa que muda para `cancelada` antes de o subator acordar: o
+papel antigo não é servido e a mudança aparece em `recusadas`.

@@ -4,7 +4,7 @@
 // estado_documental: ativo
 // autoria: Guilherme Farias Lima
 // criado_em: 2026-08-26
-// atualizado_em: 2026-08-26
+// atualizado_em: 2026-08-27
 //
 // O FEED DE ATIVIDADE, montado sobre dois ledgers que o acervo JA MANTEM. Nada de estrutura
 // nova: o repositorio ja registra atividade em dois lugares append-only, e ninguem os le junto.
@@ -136,14 +136,44 @@ function ordenar(itens) {
 
 let memo = null;
 
+// A chave da reconstrucao de fundo em voo, ou null — mesma guarda de `quadro.js`: uma
+// reconstrucao por vez, senao cada F5 durante a leitura dos 1.353 `.log.md` enfileira outra.
+let renovacao = null;
+
+function construir(raiz) {
+  const t0 = Date.now();
+  const geracao = indice.geracao();
+  const itens = ordenar(eventos().concat(historicos(raiz)));
+  return { raiz: raiz, geracao: geracao, itens: itens, ms: Date.now() - t0 };
+}
+
+// Stale-while-revalidate, como o memo de `quadro.js` (decisao 5 de la). Medido em 2026-08-27:
+// a chamada quente responde em 5 ms, mas a primeira apos a geracao subir pagava 520 ms — e o
+// autocommit sobe a geracao a cada minuto. O memo velho sai ja, rotulado por `renovando` em
+// `pagina`, e a releitura dos ledgers roda em `setImmediate`, uma por vez.
 function montar(opcoes) {
   const o = opcoes || {};
   const raiz = o.raiz || indice.raiz();
   const geracao = indice.geracao();
-  if (!memo || memo.raiz !== raiz || memo.geracao !== geracao) {
-    const t0 = Date.now();
-    const itens = ordenar(eventos().concat(historicos(raiz)));
-    memo = { raiz: raiz, geracao: geracao, itens: itens, ms: Date.now() - t0 };
+  if (memo && memo.raiz === raiz && memo.geracao === geracao) return memo;
+  if (!memo || memo.raiz !== raiz) {
+    // Sem dado velho DESTA raiz nao ha o que servir no lugar: constroi na frente do pedido.
+    memo = construir(raiz);
+    return memo;
+  }
+  const chave = raiz + "|" + geracao;
+  if (renovacao !== chave) {
+    renovacao = chave;
+    setImmediate(function () {
+      try {
+        // O indice e singleton e a suite o reaponta entre testes; reconstruir com o indice
+        // apontado para outra raiz misturaria duas arvores no mesmo memo.
+        if (indice.raiz() !== raiz) return;
+        memo = construir(raiz);
+      } finally {
+        renovacao = null;
+      }
+    });
   }
   return memo;
 }
@@ -182,6 +212,10 @@ function pagina(opcoes) {
     offset: inicio,
     limite: limite,
     ms: base.ms,
+    // A geracao do DADO servido, que durante a reconstrucao de fundo e mais velha que a do
+    // indice. Servir memo velho sem rotulo seria cache que mente; o par abaixo e o rotulo.
+    geracao_dados: base.geracao,
+    renovando: base.geracao !== indice.geracao(),
     // As facetas saem do conjunto FILTRADO por fonte apenas, para que escolher um ator nao
     // apague os outros da lista de escolha.
     facetas: {

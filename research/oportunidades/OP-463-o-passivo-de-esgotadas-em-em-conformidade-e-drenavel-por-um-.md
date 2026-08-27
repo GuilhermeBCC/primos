@@ -5,11 +5,11 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: passivo-cientifico
-estado: aberta
+estado: encerrada
 origem: T-050 (terceira ordem de diretor por esgotamento, agente-2, 2026-08-26)
 papel_alvo: planejador
 criado_em: 2026-08-26
-atualizado_em: 2026-08-26
+atualizado_em: 2026-08-27
 ---
 
 # OP-463 — o criterio de morte que OP-459 e OP-462 declararam foi EXECUTADO por dry-run e nenhuma das duas caiu: 'concluida' com ator fora do quadro passa 10/10 nas esgotadas contra todas as portas reais, o controle agente-2 e recusado por SEPARACAO_VIOLADA, e agente-4 nao e ator hipotetico — ja tem 18 transicoes neste ledger
@@ -173,4 +173,7 @@ ja sao, eles proprios, sintoma do livelock que os tres documentos descrevem.
 
 ## Decisão
 
-<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+**Encerrada por absorção em `OP-462`, em 2026-08-27.** O próprio documento declara que sua
+contribuição é executar o critério de morte de `OP-462`, e recomenda não manter dois IDs.
+O mecanismo resultante usa subator sob demanda, agora vinculado por `--tarefa`; a regressão
+`node --test --test-name-pattern "subator" research/testes/operacao.test.js` passou **2/2**.

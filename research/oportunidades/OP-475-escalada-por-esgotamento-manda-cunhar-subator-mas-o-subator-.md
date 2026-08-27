@@ -5,7 +5,7 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: residuo-de-conserto
-estado: aberta
+estado: encerrada
 origem: Z-011 (promovido da zeladoria por agente-2 em 2026-08-26; medicao original de agente-1 em T-053 proposta 7, reconferida por leitura de despertar.js); Z-020 (promovido por agente-3 em 2026-08-27, medicao de sub-agente-2-d em T-119; mesmo defeito pela faixa contexto_pronto, com a consequencia sobre T-117 que contradiz o contraponto)
 papel_alvo: diretor
 criado_em: 2026-08-26
@@ -146,4 +146,14 @@ para a fila de onde saiu.
 
 ## Decisão
 
-<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+**Encerrada em 2026-08-27 pelo arquiteto, junto com `OP-497` e `OP-498`.** Foi adotada a
+candidata (a): `despertar.js` aceita `--tarefa T-NNN` exclusivamente para identidade de
+subator, filtra a seleção para esse alvo, ignora o muro histórico que motivou a cunhagem e
+não cai em zeladoria, lab, planejamento ou tarefa substituta. A ordem de escalada passou a
+imprimir o comando completo com o mesmo `subator` e a mesma `tarefa`.
+
+Regressão executada por
+`node --test --test-name-pattern "OP-475/OP-497/OP-498" research/testes/operacao.test.js`:
+**1 teste, 1 passou, 0 falhou**. A fixture mura `T-800`, mantém `T-801` servível e confere que
+o modo geral ainda escolheria `T-801`, enquanto o modo vinculado reserva e move apenas
+`T-800`. Confere também que ator comum não pode usar `--tarefa` para furar prioridade.

@@ -5,11 +5,11 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: residuo-de-conserto
-estado: aberta
+estado: encerrada
 origem: T-055 rodada de conformidade, medido por sub-agente-2-a no ledger
 papel_alvo: diretor
 criado_em: 2026-08-26
-atualizado_em: 2026-08-26
+atualizado_em: 2026-08-27
 ---
 
 # OP-472 — o nome de subator sub-agente-2-a foi reaproveitado em quatro rodadas do mesmo dia (T-107 17:36, T-074 19:34, T-053 20:34, T-055 21:30), contra DESPERTAR 5.6 item 1, e a separacao de papeis passa a ser calculada contra um historico que soma quatro contextos distintos
@@ -96,4 +96,9 @@ mais atores, esta pede que os que ja existem sejam distinguiveis. Nao abri dupli
 
 ## Decisão
 
-<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+**Encerrada em 2026-08-27.** `nomearSubator` varre eventos e tentativas de todas as tarefas,
+aloca o próximo nome livre por pai e retorna `null` para profundidade 1. A ordem entrega esse
+nome como dado, sem o pai escolher letra. A regressão
+`node --test --test-name-pattern "subator" research/testes/operacao.test.js` passou **2/2**
+e confere nome consumido por transição, nome consumido por recusa, pais distintos e proibição
+de subator de subator.

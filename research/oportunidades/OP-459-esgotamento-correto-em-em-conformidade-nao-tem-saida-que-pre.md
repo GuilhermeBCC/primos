@@ -5,11 +5,11 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: divergencia-nao-comparada
-estado: aberta
+estado: encerrada
 origem: T-050 (ordem de diretor por esgotamento, agente-1, 2026-08-26)
 papel_alvo: diretor
 criado_em: 2026-08-26
-atualizado_em: 2026-08-26
+atualizado_em: 2026-08-27
 ---
 
 # OP-459 — esgotamento correto em em_conformidade nao tem saida que preserve o trabalho: em T-050 os 3 atores do quadro estao barrados por atos reais, e das saidas que a escalada oferece ao diretor nenhuma conclui - cancelar descarta merito ja julgado e bloquear so devolve ao humano, enquanto arquiteto e codex-root, ja no ledger, nao sao barrados para concluida
@@ -217,4 +217,13 @@ do passivo que a segunda tem de drenar.
 
 ## Decisão
 
-<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+**Encerrada em 2026-08-27, absorvida pelo mecanismo de subator de `DESPERTAR.md` §5.6 e
+pelo vínculo implementado em `OP-475`.** A saída escolhida preserva `em_conformidade`: em
+vez de bloquear ou reexecutar, a ordem aloca um ator limpo e agora o desperta com a própria
+tarefa por `--tarefa`. A leitura atual por `Get-Content research/tarefas/T-NNN/tarefa.md`
+dos dez casos enumerados nesta oportunidade encontrou sete `concluida`, duas `falhou` e uma
+`cancelada`; nenhuma permanece no esgotamento descrito aqui.
+
+A regressão do mecanismo foi executada por
+`node --test --test-name-pattern "subator" research/testes/operacao.test.js`: **2 passaram,
+0 falharam**.

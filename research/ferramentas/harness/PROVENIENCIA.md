@@ -4,7 +4,7 @@ tipo_documento: operacao.manifesto_contexto
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 criado_em: 2026-08-26
-atualizado_em: 2026-08-26
+atualizado_em: 2026-08-27
 ---
 
 # Proveniência do motor de grafo de solução
@@ -28,10 +28,7 @@ Existe por causa da `OP-107`, que registrou o bloqueio:
 | campo | valor |
 |---|---|
 | repositório | `https://github.com/GuilhermeBCC/descobrir-algo-novo.git` |
-| commit | `e2a5a4e2b6123f076f838d1a0b7ea4a12c2aa1d8` |
-| data do commit | 2026-08-26 15:04:58 -0300 |
-| árvore de origem | limpa, sem modificação pendente |
-| congelado em | 2026-08-26 |
+| commit de cada versão | ver a tabela de versões abaixo, e o `VERSAO.json` de cada uma |
 <!-- fim:origem -->
 
 **Congelado NAO se atualiza sozinho, e isso e o desenho, nao um esquecimento.** Uma
@@ -43,7 +40,7 @@ sem quem o produzisse, e ninguem notaria — e o modo de falha que o
 node research/ferramentas/execucoes.js motor
 ```
 
-## O que foi congelado, e o que não foi
+## Versões congeladas
 
 Só o **motor**. Não vieram: a suíte de testes, os treze experimentos de claim,
 o `fluxo/` (2,3 MB de baseline e métricas) nem o visualizador. Nada disso é
@@ -51,28 +48,22 @@ necessário para rodar uma busca ou para auditá-la, e cada arquivo a mais é um
 arquivo a mais para manter em dia.
 
 <!-- inicio:digests — reescrito por `execucoes.js motor --atualizar`. Nao edite a mao. -->
-| arquivo | sha256 | papel |
-|---|---|---|
-| `src/solution_graph.py` | `b7505048a7c76da73bceeeda01c9dc000a455766f70d13c8fde175b419c58c1e` | o planejador |
-| `src/independent_audit.py` | `c517ddebf14577ab1f4d58d29c4190e55e059c29d1d549d92419e8c54269eea2` | o auditor, que **não** importa o planejador |
-| `tools/atom_flow.py` | `58e6ec95a024d80cd67f0823b4941120a3bc4ebce8994f95a9cd986fb692d0ba` | pré-voo de fluxo de átomos |
-| `src/discovery_harness.py` | `b87e34134aec07ffbefc1823a2181d89e56c8f2c9d89a759f56d80dea3b4cc96` | CLI e resumo compacto |
-| `src/__init__.py` | `41da1dbc142106979fdfc4b30cb8425352b6c42432fca5a63e444fa1c99d8882` | pacote |
-| `schemas/problem.schema.json` | `d031923777639017cd075b9ddf5ca5fd1676fe3b16e01ae23748d7cbed7a2904` | contrato de entrada |
+| versão | commit | congelada em | engine_sha256 |
+|---|---|---|---|
+| `v001-9d1da09bef44` ← corrente | `e2a5a4e2b612` | 2026-08-26 | `9d1da09bef44` |
+
+Os digests **arquivo por arquivo** de cada versão vivem no `VERSAO.json` dela —
+aqui ficaria uma segunda cópia, e cópia é o que diverge.
 <!-- fim:digests -->
 
 Os **três primeiros** são o que o motor chama de `ENGINE_SOURCES`: qualquer byte
 alterado neles muda o `engine_sha256` e invalida todo veredito já registrado.
 
-## O selo do motor
+## Versão corrente
 
-<!-- inicio:selo — reescrito por `execucoes.js motor --atualizar`. Nao edite a mao. -->
-```
-engine_sha256   9d1da09bef44bf507e24b841f7702f9970ae1a6151ec2a15561a8db1d77c0b07
-verdict_epoch   1
-versão          1.0.0
-```
-<!-- fim:selo -->
+<!-- inicio:atual — reescrito por `execucoes.js motor --usar`. Nao edite a mao. -->
+`v001-9d1da09bef44`
+<!-- fim:atual -->
 
 O `engine_sha256` é calculado sobre os três `ENGINE_SOURCES`, por caminho
 relativo mais bytes. **Esta cópia reproduz o digest do repositório de origem

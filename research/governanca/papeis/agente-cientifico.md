@@ -4,7 +4,7 @@ tipo_documento: governanca.papel
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 criado_em: 2026-08-04
-atualizado_em: 2026-08-26
+atualizado_em: 2026-08-27
 ---
 
 # Papel: agente-cientifico
@@ -51,7 +51,7 @@ entidade:
 
 | fase | quem é autoritativo |
 |---|---|
-| `legado`, `preparada`, `validada` | `legacy/` |
+| `legado`, `preparada`, `validada` | `fontes-legadas/` |
 | `migrada`, `legado_projetado`, `encerrada` | `research/` |
 
 Entidade ausente do manifesto permanece legada. Incluir a mesma entidade pelos dois lados
@@ -75,12 +75,15 @@ Se uma fonte mudar depois do `plan`, primeiro examine o conjunto informado por
 somente a coluna `sha256`; instruções, exclusões, referências e linhas manuais permanecem.
 Nunca atualize o hash sem examinar a mudança que ele passa a autenticar.
 
-**Qual é a raiz legada:** `legacy/`, desde o commit 425706c (2026-08-18), que renomeou
-`obsidian/` sem mover conteúdo. `montar-contexto.js` aceita os **dois** prefixos
-(`RAIZES_LEGADAS = ["legacy/", "obsidian/"]`) e é deliberado: bundle congelado guarda cópia
-sob o caminho antigo, e registro histórico datado não se reescreve (`AGENTS.md` §2.4).
-Para caminho novo, use `legacy/`. Quem precisar resolver a raiz em código chama
-`lib/legado.js`, que é onde ela é decidida uma vez só (`OP-317`).
+**Qual é a raiz legada hoje:** `fontes-legadas/`. `legacy/` e `obsidian/` não existem mais
+no disco; continuam citáveis apenas em bundle congelado e registro histórico datado, que não
+se reescrevem (`AGENTS.md` §2.4). A nova raiz contém somente as origens declaradas no
+manifesto de propriedade, não uma cópia do acervo inteiro: ausência ali significa fonte não
+declarada, e nunca prova que o documento histórico não existiu.
+
+Para caminho novo, use `fontes-legadas/`. Em código, nunca escreva a raiz à mão: leia por
+`caminhoLegado` e grave caminho durável por `relativoLegado`, ambos de `lib/legado.js`
+(`OP-317`, `OP-414`).
 
 ### 0.2 Portão de precedência — antes de montar tarefa que afirme novidade
 

@@ -4,7 +4,7 @@
 // estado_documental: ativo
 // autoria: Guilherme Farias Lima
 // criado_em: 2026-08-26
-// atualizado_em: 2026-08-26
+// atualizado_em: 2026-08-27
 //
 // Agregado do PROCESSO para o painel: as filas do repositorio arrumadas em colunas de estado.
 // Este arquivo nao le markdown de corpo nem renderiza nada — ele so responde "onde estao as
@@ -39,6 +39,15 @@
 //    cada F5 da home pagaria isso, e a home tem de abrir mostrando o processo. A geracao ja
 //    sobe a cada `.md` que muda sob `research/`, inclusive os eventos das tarefas, entao ela e
 //    a chave certa: cache que nao expira quando a fonte muda e cache que mente.
+//
+// 5. O memo e stale-while-revalidate, e nao "expira e reconstroi na frente do pedido". Medido
+//    em 2026-08-27 no servidor vivo: a chamada quente responde em 3 ms, mas a PRIMEIRA apos a
+//    geracao subir pagava 520-650 ms (2,5 s com cache de SO frio) — e o autocommit do
+//    repositorio sobe a geracao a cada minuto, entao o caso "primeira apos a geracao subir"
+//    era o caso comum, nao o raro. Agora o dado da geracao anterior sai IMEDIATAMENTE e a
+//    reconstrucao roda em `setImmediate`; quem rotula a resposta como velha e a rota, que
+//    compara `dados.geracao` com `indice.geracao()` e estampa `renovando:true`. Servir dado
+//    velho SEM rotulo seria cache que mente; servir com rotulo e so honestidade barata.
 "use strict";
 
 const fs = require("node:fs");
@@ -72,7 +81,12 @@ const SEM_ESTADO = "(sem estado)";
 // Tarefa nao e truncada: o quadro de tarefas E a tela, e 117 cartoes cabem.
 const AMOSTRA = 12;
 
-const memo = { chave: null, dados: null };
+const memo = { base: null, geracao: null, dados: null };
+
+// A chave da reconstrucao de fundo em voo, ou null. E UMA promessa de trabalho por vez: sem
+// esta guarda, tres F5 durante a mesma reconstrucao agendariam tres `listTasks` de 500 ms em
+// fila, e o terceiro terminaria depois de a geracao ja ter subido de novo.
+let renovacao = null;
 
 function posix(valor) {
   return String(valor).replace(/\\/g, "/");
@@ -254,12 +268,7 @@ function lerZeladoria(raiz) {
   }));
 }
 
-// A coleta inteira, memoizada por `(raiz, geracao)` — decisao 4. Devolve o material CRU; quem
-// agrupa em coluna e `montarQuadro`, e quem filtra sao as rotas.
-function coletar(raiz) {
-  const base = path.resolve(raiz);
-  const chave = `${base}|${indice.geracao()}`;
-  if (memo.chave === chave && memo.dados) return memo.dados;
+function construirDados(base) {
   const inicio = Date.now();
   const tarefas = lerTarefas(base);
   const dados = {
@@ -273,9 +282,49 @@ function coletar(raiz) {
     geracao: indice.geracao(),
   };
   dados.ms = Date.now() - inicio;
-  memo.chave = chave;
-  memo.dados = dados;
   return dados;
+}
+
+function guardar(dados) {
+  memo.base = dados.raiz;
+  memo.geracao = dados.geracao;
+  memo.dados = dados;
+}
+
+// A coleta inteira, memoizada por `(raiz, geracao)` — decisoes 4 e 5. Devolve o material CRU;
+// quem agrupa em coluna e `montarQuadro`, e quem filtra sao as rotas.
+//
+// Tres saidas, nesta ordem:
+//   memo na geracao atual  -> devolve, caso comum;
+//   sem memo desta raiz    -> constroi SINCRONO: nao ha dado velho para servir, e a primeira
+//                             abertura do painel tem de mostrar o processo, nao um vazio;
+//   memo de geracao velha  -> devolve o VELHO ja e agenda UMA reconstrucao de fundo. O dado
+//                             carrega `geracao` antiga de proposito: e por ela que a rota
+//                             sabe estampar `renovando:true` e trocar o ETag.
+function coletar(raiz) {
+  const base = path.resolve(raiz);
+  const geracao = indice.geracao();
+  if (memo.dados && memo.base === base && memo.geracao === geracao) return memo.dados;
+  if (!memo.dados || memo.base !== base) {
+    const dados = construirDados(base);
+    guardar(dados);
+    return dados;
+  }
+  const chave = `${base}|${geracao}`;
+  if (renovacao !== chave) {
+    renovacao = chave;
+    setImmediate(() => {
+      try {
+        // O indice e singleton de modulo e a suite o reaponta entre testes. Reconstruir aqui
+        // com o indice ja apontado para OUTRA raiz misturaria duas arvores no mesmo memo.
+        if (indice.raiz() !== base) return;
+        guardar(construirDados(base));
+      } finally {
+        renovacao = null;
+      }
+    });
+  }
+  return memo.dados;
 }
 
 function montarQuadro(raiz) {

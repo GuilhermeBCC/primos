@@ -5,13 +5,13 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: divergencia-nao-comparada
-estado: aberta
+estado: encerrada
 origem: T-055
 papel_alvo: montador-contexto
 criado_em: 2026-08-18
 medido_em:
   - research/ferramentas/tarefas.js@6cad24652671
-atualizado_em: 2026-08-18
+atualizado_em: 2026-08-27
 ---
 
 # OP-179 — tarefas.js le a allowlist da outbox em bundle/outbox/MANIFESTO.md e resolve a entrega em outbox/, e o executor que escreve no caminho errado e indistinguivel de outbox vazia
@@ -61,4 +61,11 @@ aberta é esta. Relacionadas:
 
 ## Decisão
 
-<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+**Encerrada em 2026-08-27.** O `bundle/outbox/MANIFESTO.md` gerado agora declara que cada
+saída deve ser gravada em `<pasta-da-tarefa>/outbox/<caminho-listado>` e marca a própria
+`bundle/outbox/` como cópia congelada somente para leitura. A validação continua resolvendo
+contra a outbox real; apenas a ambiguidade documental foi removida.
+
+Regressão executada por
+`node --test --test-name-pattern "montagem publica bundle" research/testes/operacao.test.js`:
+**1 passou, 0 falhou**, conferindo tanto o destino real quanto o aviso sobre a cópia.

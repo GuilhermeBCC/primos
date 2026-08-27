@@ -4,7 +4,7 @@
 // estado_documental: ativo
 // autoria: Guilherme Farias Lima
 // criado_em: 2026-08-04
-// atualizado_em: 2026-08-26
+// atualizado_em: 2026-08-27
 "use strict";
 
 const assert = require("node:assert/strict");
@@ -188,6 +188,9 @@ test("montagem publica bundle Markdown completo e registra origem, hashes, exclu
   const f = await fixture(t); const result = mountContext({ taskDir: f.taskDir, projectRoot: f.root, manifestPath: f.manifest, ownershipPath: f.ownership });
   const bundle = path.join(f.taskDir, "bundle");
   for (const entry of ["tarefa.md", "papel.md", "instrucoes.md", "contexto.md", "prova-contexto.md", "manifesto.md", "arquivos", "outbox", "outbox/MANIFESTO.md"]) assert.ok(fs.existsSync(path.join(bundle, entry)), entry);
+  const manifestoOutbox = fs.readFileSync(path.join(bundle, "outbox", "MANIFESTO.md"), "utf8");
+  assert.match(manifestoOutbox, /<pasta-da-tarefa>\/outbox\/<caminho-listado>/, "OP-179: o manifesto nomeia o destino real");
+  assert.match(manifestoOutbox, /bundle\/outbox\/.*somente para leitura/, "a copia dentro do bundle nao parece area de entrega");
   assert.equal(result.sources.length, 2); assert.deepEqual(result.sources.map((source) => source.origin), ["obsidian", "research"]);
   const proof = fs.readFileSync(path.join(bundle, "prova-contexto.md"), "utf8");
   assert.match(proof, /^tarefa_contrato_sha256: [0-9a-f]{64}$/m);
@@ -3827,4 +3830,78 @@ test("subator: a ordem de esgotamento aloca o proximo nome livre, e o pai nao es
   } finally {
     fs.rmSync(raiz, { recursive: true, force: true });
   }
+});
+
+test("OP-475/OP-485/OP-497/OP-498: subator usa tarefa vinculada e papel derivado do estado atual", async (t) => {
+  const raiz = temporaryRoot(t);
+  const root = path.join(raiz, "tarefas");
+  const comum = { morte: "criterio de teste: a tarefa vinculada nao e servida", role: "agente-cientifico", objective: "o", instructions: "i" };
+  await createTask(root, { ...comum, id: "T-800", title: "Tarefa que cunhou o subator" });
+  await transitionTask(root, "T-800", "contexto_pendente", { reason: "f" });
+  await createTask(root, { ...comum, id: "T-801", title: "Substituta indevida da fila geral" });
+  await transitionTask(root, "T-801", "contexto_pendente", { reason: "f" });
+
+  // Duas tentativas muram T-800 para o seletor geral. Era exatamente isto que fazia o
+  // subator novo cair em T-801, embora a ordem do pai nomeasse T-800.
+  fs.writeFileSync(path.join(root, "T-800", "tentativas.jsonl"), [
+    JSON.stringify({ ator: "agente-1", estado: "contexto_pendente" }),
+    JSON.stringify({ ator: "agente-2", estado: "contexto_pendente" }),
+    "",
+  ].join("\n"));
+
+  const geral = await despertar({ root, ator: "sub-agente-3-a" });
+  assert.equal(geral.ordem.tarefa, "T-801", "sem vinculo, a prioridade geral continua intacta");
+
+  const vinculada = await despertar({ root, ator: "sub-agente-3-a", tarefa: "T-800", reservar: true });
+  assert.equal(vinculada.ordem.tarefa, "T-800", "o subator recebe a tarefa da ordem do pai");
+  assert.equal(readTask(root, "T-800").state.status, "montando_contexto", "a reserva move o alvo, nao a substituta");
+  assert.equal(readTask(root, "T-801").state.status, "contexto_pendente", "a fila geral nao paga pela escalada alheia");
+
+  await assert.rejects(
+    despertar({ root, ator: "agente-comum", tarefa: "T-801" }),
+    /--tarefa e exclusivo do subator/,
+    "ator comum nao usa o vinculo para furar prioridade",
+  );
+
+  // OP-485: o pai delegou a partir de um estado antigo, mas a tarefa mudou antes de o filho
+  // acordar. O filho nao herda o papel antigo nem cai na fila geral; recebe o estado real.
+  await createTask(root, { ...comum, id: "T-802", title: "Tarefa cujo estado mudou antes do subator" });
+  await transitionTask(root, "T-802", "cancelada", { reason: "o alvo deixou de ser servivel antes da delegacao chegar", ator: "diretor-teste" });
+  const obsoleta = await despertar({ root, ator: "sub-agente-3-b", tarefa: "T-802" });
+  assert.equal(obsoleta.ordem, null);
+  assert.ok(obsoleta.recusadas.some((x) => x.id === "T-802" && /mudou para 'cancelada'.*papel e derivado do estado atual/.test(x.motivo)));
+});
+
+test("OP-268/Z-021: muro conta somente tentativas da visita corrente ao estado", async (t) => {
+  const raiz = temporaryRoot(t);
+  const root = path.join(raiz, "tarefas");
+  const comum = { morte: "criterio de teste: visita antiga volta a formar muro", role: "agente-cientifico", objective: "o", instructions: "i" };
+  await createTask(root, { ...comum, id: "T-810", title: "Tarefa que reentrou no mesmo estado" });
+  await transitionTask(root, "T-810", "contexto_pendente", { reason: "f" });
+  await createTask(root, { ...comum, id: "T-811", title: "Controle servivel depois do muro" });
+  await transitionTask(root, "T-811", "contexto_pendente", { reason: "f" });
+  const tentativas = path.join(root, "T-810", "tentativas.jsonl");
+
+  // A linha de estado diferente encerra a primeira visita. Com uma tentativa na visita
+  // corrente, T-810 continua servivel; a implementacao antiga somava antiga + atual.
+  fs.writeFileSync(tentativas, [
+    JSON.stringify({ ator: "ator-visita-antiga", estado: "contexto_pendente" }),
+    JSON.stringify({ ator: "ator-entre-visitas", estado: "montando_contexto" }),
+    JSON.stringify({ ator: "ator-visita-atual", estado: "contexto_pendente" }),
+    "",
+  ].join("\n"));
+  let r = await despertar({ root, ator: "ator-limpo" });
+  assert.equal(r.ordem.tarefa, "T-810", "tentativa da visita antiga nao ressuscita");
+
+  // O controle preserva o muro real: duas tentativas posteriores a fronteira continuam
+  // desviando T-810 e deixam a fila seguir para T-811.
+  fs.writeFileSync(tentativas, [
+    JSON.stringify({ ator: "ator-entre-visitas", estado: "montando_contexto" }),
+    JSON.stringify({ ator: "ator-a", estado: "contexto_pendente" }),
+    JSON.stringify({ ator: "ator-b", estado: "contexto_pendente" }),
+    "",
+  ].join("\n"));
+  r = await despertar({ root, ator: "ator-limpo" });
+  assert.equal(r.ordem.tarefa, "T-811", "duas tentativas da visita corrente ainda formam muro");
+  assert.ok(r.recusadas.some((x) => x.id === "T-810" && /muro/.test(x.motivo)));
 });

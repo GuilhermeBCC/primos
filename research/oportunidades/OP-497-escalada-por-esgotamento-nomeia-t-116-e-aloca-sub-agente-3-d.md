@@ -5,7 +5,7 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: regressao
-estado: aberta
+estado: encerrada
 origem: T-116 / rodada agente-3 2026-08-27
 papel_alvo: diretor
 criado_em: 2026-08-27
@@ -69,4 +69,9 @@ a tarefa nomeada na ordem de escalada e a tarefa efetivamente servida ao subator
 
 ## Decisão
 
-<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+**Encerrada por absorção em `OP-475`, em 2026-08-27.** A leitura integral mostrou a mesma
+causa-raiz já registrada e ampliada por `Z-020`: o comando não carregava a tarefa nomeada na
+ordem do pai. O conserto único adiciona `--tarefa` exclusivo de subator e impede a seleção de
+qualquer substituta. A regressão conjunta foi executada por
+`node --test --test-name-pattern "OP-475/OP-497/OP-498" research/testes/operacao.test.js`:
+**1 passou, 0 falhou**.

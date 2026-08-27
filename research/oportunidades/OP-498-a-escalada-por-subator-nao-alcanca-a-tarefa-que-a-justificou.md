@@ -5,7 +5,7 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: residuo-de-conserto
-estado: aberta
+estado: encerrada
 origem: T-116 (ordem de diretor por esgotamento em em_conformidade, agente-1, 2026-08-27)
 papel_alvo: diretor
 criado_em: 2026-08-27
@@ -94,4 +94,10 @@ visita) é **adjacente e não idêntica**: ela questiona a *contagem* do muro; e
 
 ## Decisão
 
-<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+**Encerrada por absorção em `OP-475`, em 2026-08-27.** `OP-497` e esta oportunidade medem
+duas ocorrências de campo da mesma ausência de vínculo já registrada em `OP-475`; não são
+três consertos. `despertar.js` agora recebe `--tarefa` no modo exclusivo de subator, serve
+somente o alvo da ordem do pai e não grava tentativa em tarefa alheia. A regressão conjunta
+foi executada por
+`node --test --test-name-pattern "OP-475/OP-497/OP-498" research/testes/operacao.test.js`:
+**1 passou, 0 falhou**.

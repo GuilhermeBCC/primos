@@ -5,11 +5,11 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: divergencia-nao-comparada
-estado: aberta
+estado: encerrada
 origem: T-050 (segunda ordem de diretor por esgotamento, agente-1, 2026-08-26)
 papel_alvo: planejador
 criado_em: 2026-08-26
-atualizado_em: 2026-08-26
+atualizado_em: 2026-08-27
 ---
 
 # OP-462 — quadro de 3 nao cabe o caminho legal minimo: 3 das 10 esgotadas em `em_conformidade` esgotaram com UMA entrega e 5 com UM executor, entao baixar o teto de voltas nao alcanca metade do passivo; as 10 tem exatamente 3 barrados, logo um quarto ator destrava todas hoje
@@ -214,4 +214,11 @@ aumenta o numero de esgotadas), entao as tres deveriam cair na mesma triagem.
 
 ## Decisão
 
-<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+**Encerrada em 2026-08-27.** A decisão adotada foi o quarto ator sob demanda que esta
+oportunidade mediu: `servirEscalada` aloca um subator livre, `DESPERTAR.md` §5.6 preserva a
+independência e `--tarefa` entrega exatamente o caso que consumiu o quadro. A regressão
+`node --test --test-name-pattern "subator" research/testes/operacao.test.js` passou **2/2**,
+incluindo alocação sem reaproveitar identidade e atendimento vinculado sem tarefa substituta.
+
+`OP-463` foi encerrada junto como a execução do critério desta mesma causa-raiz, não como
+um segundo defeito.

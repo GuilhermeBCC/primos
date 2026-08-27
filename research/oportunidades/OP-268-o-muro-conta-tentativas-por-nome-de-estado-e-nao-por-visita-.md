@@ -5,11 +5,11 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: residuo-de-conserto
-estado: aberta
+estado: encerrada
 origem: T-080 (despertar de agente-1, 2026-08-20T13:05Z); medido em T-045
 papel_alvo: diretor
 criado_em: 2026-08-20
-atualizado_em: 2026-08-20
+atualizado_em: 2026-08-27
 ---
 
 # OP-268 — o muro conta tentativas por nome de estado e nao por visita: em T-045 ele soma agente-2 (08-17, visita em que ela moveu o estado) a agente-1 (hoje) e barra agente-4, o unico ator elegivel para fechar
@@ -138,4 +138,12 @@ Nenhuma cobre a delimitacao por visita. Registrada como nova.
 
 ## Decisão
 
-<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+**Encerrada em 2026-08-27, absorvida pelo conserto de `Z-021`.**
+`tentativasDaVisitaCorrente` descarta tudo que precede a última linha de estado diferente;
+`atoresQueBateram` e `atoresBarrados` leem apenas esse sufixo. A regressão nova reproduz os
+dois ramos do critério: uma tentativa antiga mais uma atual não formam muro, enquanto duas
+tentativas da visita corrente continuam formando.
+
+Comando executado:
+`node --test --test-name-pattern "Z-005|OP-268" research/testes/operacao.test.js` — **3
+passaram, 0 falharam**.

@@ -285,10 +285,26 @@ function rotaEntidades(ctx, req, res, url) {
 // ETag de rota filtrada. `W/"idx-<geracao>"` sozinho seria o MESMO validador para
 // `?status=bloqueada` e `?status=concluida`, e a representacao e outra — validador que nao
 // muda quando a representacao muda e cache errado, nao cache. Mesma razao de `rotaEntidades`.
-function etagDe(consulta) {
-  const base = `idx-${indice.geracao()}`;
+//
+// `geracaoDados` existe por causa do stale-while-revalidate dos memos: enquanto a
+// reconstrucao de fundo trabalha, o corpo servido e o da geracao ANTERIOR mais o rotulo
+// `renovando:true` — e quando ela termina, a MESMA geracao do indice passa a servir o corpo
+// fresco sem rotulo. Se o validador fosse so `idx-<geracao atual>`, o cliente que recebeu o
+// corpo velho levaria 304 no corpo novo: o sufixo `-r<atual>` separa as duas representacoes.
+function etagDe(consulta, geracaoDados) {
+  const atual = indice.geracao();
+  const g = geracaoDados === undefined ? atual : geracaoDados;
+  const base = g === atual ? `idx-${g}` : `idx-${g}-r${atual}`;
   if (!consulta) return `W/"${base}"`;
   return `W/"${base}-${Buffer.from(consulta, "utf8").toString("base64url")}"`;
+}
+
+// O rotulo de frescor que acompanha todo dado vindo dos memos stale-while-revalidate.
+// `renovando:true` significa: este corpo veio do memo da geracao `geracao_dados`, e uma
+// reconstrucao esta em voo. Dado velho SEM este rotulo seria a mesma mentira de lista
+// parcial servida como completa (`brain.js:20-40`), so que no eixo do tempo.
+function frescorDe(geracaoDados) {
+  return { geracao_dados: geracaoDados, renovando: geracaoDados !== indice.geracao() };
 }
 
 // O envelope de TODA lista deste painel: `geracao`, `aviso` de projecao, `completo:false` e as
@@ -307,7 +323,8 @@ function envelope(extra) {
 // A home. Devolve o processo inteiro em colunas de estado, na ordem canonica que `tarefas.js`
 // declara — nao numa ordem escolhida aqui. E a primeira rota que a pagina bate.
 function rotaQuadro(ctx, req, res) {
-  enviarJson(req, res, 200, envelope(quadro.montarQuadro(ctx.raiz)), etagDe(null));
+  const q = quadro.montarQuadro(ctx.raiz);
+  enviarJson(req, res, 200, envelope({ ...q, ...frescorDe(q.geracao) }), etagDe(null, q.geracao));
 }
 
 function limiteDe(url) {

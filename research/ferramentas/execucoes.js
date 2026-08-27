@@ -271,6 +271,7 @@ function documento(ctx) {
     `run_id: ${r.run_id}`,
     `input_sha256: ${r.input_sha256}`,
     `contract_sha256: ${r.contract_sha256}`,
+    `motor_versao: ${r.motor_versao || "?"}`,
     `motor_sha256: ${r.engine_sha256}`,
     `verdict_epoch: ${r.verdict_epoch}`,
     "medido_em:",
@@ -489,13 +490,16 @@ function projetar(opcoes = {}) {
 
 
 // ---------------------------------------------------------------------------
-// a copia congelada contra a origem
+// as versoes congeladas do motor
 // ---------------------------------------------------------------------------
 
-// Copia congelada NAO se atualiza sozinha, e isso e o desenho. Uma copia que seguisse a
-// origem em silencio deixaria todo veredito ja registrado sem quem o produzisse, e ninguem
-// notaria — e o modo de falha exato que o `engine_sha256` existe para tornar visivel.
-// O que falta a uma copia congelada nao e sincronia: e SABER que esta atrasada. E isso.
+// Copia congelada NAO se atualiza sozinha, e isso e o desenho. Mas ATUALIZAR tambem nao pode
+// SOBRESCREVER: a versao anterior e quem produziu os vereditos ja registrados, e apaga-la
+// deixa cada um deles sem como ser re-rodado. Por isso as versoes convivem em `versoes/<id>/`
+// e o `--atualizar` ACRESCENTA. Uma execucao que rodou na v001 nao fica invalida porque a
+// v002 nasceu: ela rodou na v001, e isso e um fato datado, nao um defeito.
+const PADRAO_ID = /^v(\d{3})-([0-9a-f]{12})$/;
+
 const CONGELADOS = [
   ["src/solution_graph.py", "o planejador"],
   ["src/independent_audit.py", "o auditor, que **não** importa o planejador"],
@@ -508,9 +512,42 @@ const CONGELADOS = [
 const sha256 = (arquivo) => require("node:crypto")
   .createHash("sha256").update(fs.readFileSync(arquivo)).digest("hex");
 
-// Nunca chutar em silencio: nao achando a origem, quem chamar recebe null e o comando DIZ
-// que nao achou. Mesma disciplina de `lib/legado.js`, que prefere falhar apontando para o
-// caminho esperado a fingir que resolveu.
+function versoesInstaladas() {
+  if (!fs.existsSync(VERSOES)) return [];
+  return fs.readdirSync(VERSOES).filter((d) => PADRAO_ID.test(d)).sort().map((id) => {
+    const dir = path.join(VERSOES, id);
+    const meta = path.join(dir, "VERSAO.json");
+    return {
+      id, dir,
+      meta: fs.existsSync(meta) ? JSON.parse(fs.readFileSync(meta, "utf8")) : null,
+    };
+  });
+}
+
+// A corrente sai do bloco marcado do manifesto, e de nenhum outro lugar. Nao e symlink de
+// proposito: em Windows criar link simbolico exige privilegio, e um clone sem ele deixaria o
+// harness sem motor nenhum, com uma mensagem que nao diz isso.
+function versaoCorrente() {
+  if (!fs.existsSync(MANIFESTO)) return null;
+  const t = fs.readFileSync(MANIFESTO, "utf8");
+  const a = t.indexOf("<!-- inicio:atual");
+  const b = t.indexOf("<!-- fim:atual -->");
+  if (a === -1 || b === -1) return null;
+  const m = t.slice(a, b).match(/v\d{3}-[0-9a-f]{12}/);
+  return m ? m[0] : null;
+}
+
+// Mexer numa copia congelada e o defeito que esta checagem existe para achar: os BYTES sao a
+// identidade da versao, e o VERSAO.json e a testemunha do que eles eram.
+function integridadeDaVersao(v) {
+  if (!v.meta) return { ok: false, motivo: "sem VERSAO.json" };
+  const fora = CONGELADOS.map(([rel]) => rel).filter((rel) => {
+    const f = path.join(v.dir, rel);
+    return !fs.existsSync(f) || sha256(f) !== v.meta.digests[rel];
+  });
+  return fora.length ? { ok: false, motivo: `bytes alterados: ${fora.join(", ")}` } : { ok: true };
+}
+
 function raizOrigem(opcoes = {}) {
   const dado = texto(opcoes.origem) || texto(process.env.HARNESS_ORIGEM);
   const candidatos = dado ? [dado] : [
@@ -521,100 +558,182 @@ function raizOrigem(opcoes = {}) {
 }
 
 function gitDaOrigem(raiz) {
-  const r = spawnSync("git", ["-C", raiz, "log", "-1", "--format=%H%n%ad", "--date=iso"],
-    { encoding: "utf8" });
+  const r = spawnSync("git", ["-C", raiz, "log", "-1", "--format=%H%n%ad", "--date=iso"], { encoding: "utf8" });
   if (r.status !== 0) return { commit: null, data: null, sujo: null };
   const [commit, data] = String(r.stdout).trim().split("\n");
   const st = spawnSync("git", ["-C", raiz, "status", "--porcelain"], { encoding: "utf8" });
   return { commit, data, sujo: st.status === 0 ? String(st.stdout).trim().length > 0 : null };
 }
 
+// O selo sai do proprio motor daquela pasta, nunca de um valor digitado: digitado diverge.
+function seloDe(dir) {
+  const r = spawnSync(PYTHON, ["-c",
+    "import sys;sys.path.insert(0,'.');from src import solution_graph as p;print(p.engine_sha256())"],
+    { cwd: dir, encoding: "utf8" });
+  return r.status === 0 ? String(r.stdout).trim() : null;
+}
+
 function conferirMotor(opcoes = {}) {
+  const instaladas = versoesInstaladas();
+  const corrente = versaoCorrente();
   const origem = raizOrigem(opcoes);
-  const local = CONGELADOS.map(([rel, papel]) => {
-    const aqui = path.join(HARNESS, rel);
-    return { rel, papel, aqui: fs.existsSync(aqui) ? sha256(aqui) : null };
+  const atual = instaladas.find((v) => v.id === corrente);
+  const saida = { instaladas, corrente, origem, atrasados: null, git: null };
+  if (!origem || !atual) return saida;
+  saida.git = gitDaOrigem(origem);
+  saida.atrasados = CONGELADOS.map(([rel]) => rel).filter((rel) => {
+    const aqui = path.join(atual.dir, rel);
+    const la = path.join(origem, rel);
+    return !fs.existsSync(aqui) || !fs.existsSync(la) || sha256(aqui) !== sha256(la);
   });
-  if (!origem) return { origem: null, arquivos: local, atrasados: null };
-  const arquivos = local.map((f) => {
-    const la = path.join(origem, f.rel);
-    return { ...f, la: fs.existsSync(la) ? sha256(la) : null };
-  });
-  return {
-    origem,
-    git: gitDaOrigem(origem),
-    arquivos,
-    atrasados: arquivos.filter((f) => f.aqui !== f.la),
-  };
+  return saida;
 }
 
-// Reescreve so os tres blocos marcados. A prosa do PROVENIENCIA.md e humana e nao se toca:
-// e ela que explica por que a copia existe, e uma ferramenta que a reescrevesse apagaria a
-// razao junto com o dado.
 function trocaBloco(texto_md, nome, corpo) {
-  const ini = `<!-- inicio:${nome}`;
-  const fim = `<!-- fim:${nome} -->`;
-  const a = texto_md.indexOf(ini);
-  const b = texto_md.indexOf(fim);
+  const a = texto_md.indexOf(`<!-- inicio:${nome}`);
+  const b = texto_md.indexOf(`<!-- fim:${nome} -->`);
   if (a === -1 || b === -1) throw new Error(`marcador '${nome}' ausente em PROVENIENCIA.md`);
-  const fimDaAbertura = texto_md.indexOf("-->", a) + 3;
-  return texto_md.slice(0, fimDaAbertura) + "\n" + corpo + "\n" + texto_md.slice(b);
+  const fimAbertura = texto_md.indexOf("-->", a) + 3;
+  return texto_md.slice(0, fimAbertura) + "\n" + corpo + "\n" + texto_md.slice(b);
 }
 
-function atualizarMotor(opcoes = {}) {
-  const antes = conferirMotor(opcoes);
-  if (!antes.origem) throw new Error("origem nao encontrada: passe --origem <dir> ou defina HARNESS_ORIGEM");
-  if (antes.git.sujo) {
-    throw new Error(`a origem em ${antes.origem} tem modificacao pendente: congelar arvore suja grava um commit que nao reproduz o que foi copiado`);
-  }
-  const selosAntes = ler(opcoes).map((it) => ({ id: it.id, motor: String(it.motor_sha256) }));
-
-  for (const [rel] of CONGELADOS) {
-    const destino = path.join(HARNESS, rel);
-    fs.mkdirSync(path.dirname(destino), { recursive: true });
-    fs.copyFileSync(path.join(antes.origem, rel), destino);
-  }
-  const motorNovo = digestMotor();
-  if (!motorNovo) throw new Error("nao consegui recalcular o engine_sha256 depois de copiar");
-
-  const hoje = texto(opcoes.data) || dataLocal();
-  const g = antes.git;
-  const md = path.join(HARNESS, "PROVENIENCIA.md");
-  let t = fs.readFileSync(md, "utf8");
-  t = trocaBloco(t, "origem", [
-    "| campo | valor |", "|---|---|",
-    "| repositório | `https://github.com/GuilhermeBCC/descobrir-algo-novo.git` |",
-    `| commit | \`${g.commit || "desconhecido"}\` |`,
-    `| data do commit | ${g.data || "desconhecida"} |`,
-    "| árvore de origem | limpa, sem modificação pendente |",
-    `| congelado em | ${hoje} |`,
-  ].join("\n"));
+function reescreveManifesto(corrente, data) {
+  let t = fs.readFileSync(MANIFESTO, "utf8");
+  t = trocaBloco(t, "atual", `\`${corrente}\``);
   t = trocaBloco(t, "digests", [
-    "| arquivo | sha256 | papel |", "|---|---|---|",
-    ...CONGELADOS.map(([rel, papel]) => `| \`${rel}\` | \`${sha256(path.join(HARNESS, rel))}\` | ${papel} |`),
+    "| versão | commit | congelada em | engine_sha256 |", "|---|---|---|---|",
+    ...versoesInstaladas().map((v) => {
+      const m = v.meta || {};
+      return `| \`${v.id}\`${v.id === corrente ? " ← corrente" : ""} | \`${String(m.commit || "?").slice(0, 12)}\` | ${m.congelado_em || "?"} | \`${String(m.engine_sha256 || "?").slice(0, 12)}\` |`;
+    }),
+    "",
+    "Os digests **arquivo por arquivo** de cada versão vivem no `VERSAO.json` dela —",
+    "aqui ficaria uma segunda cópia, e cópia é o que diverge.",
   ].join("\n"));
-  t = trocaBloco(t, "selo", [
-    "```", `engine_sha256   ${motorNovo}`, "verdict_epoch   1", "versão          1.0.0", "```",
-  ].join("\n"));
-  t = t.replace(/^atualizado_em: .*$/m, `atualizado_em: ${hoje}`);
-  fs.writeFileSync(md, t, "utf8");
-  // Sem isto, toda atualizacao deixa o aviso "mudou fora do protocolo" para tras: o
-  // validador compara o digest do arquivo com a ultima entrada do historico dele. Quem
-  // escreve registra — a mesma licao que labs.js:atualizar pagou com 14 labs de uma vez.
-  appendHistory(md, {
-    motivo: `motor recongelado do commit ${(g.commit || "?").slice(0, 12)} da origem: ${antes.atrasados.length} arquivo(s) estavam atrasados e os vereditos ja registrados ficam suspensos ate re-execucao`,
-    tipo: "correcao",
-    papel: texto(opcoes.ator) || "agente-cientifico",
-    origem: "execucoes.js motor --atualizar",
-    data: hoje,
-  });
+  t = t.replace(/^atualizado_em: .*$/m, `atualizado_em: ${data}`);
+  fs.writeFileSync(t === null ? PROVENIENCIA : MANIFESTO, t, "utf8");
+}
 
+function registraManifesto(motivo, opcoes, data) {
+  appendHistory(MANIFESTO, {
+    motivo, tipo: "correcao",
+    papel: texto(opcoes.ator) || "agente-cientifico",
+    origem: "execucoes.js motor", data,
+  });
+}
+
+// ACRESCENTA uma versao. Nunca sobrescreve — ver a nota no topo desta secao.
+function adicionarVersao(opcoes = {}) {
+  const origem = raizOrigem(opcoes);
+  if (!origem) throw new Error("origem nao encontrada: passe --origem <dir> ou defina HARNESS_ORIGEM");
+  const g = gitDaOrigem(origem);
+  if (g.sujo) throw new Error(`a origem em ${origem} tem modificacao pendente: congelar arvore suja grava um commit que nao reproduz o que foi copiado`);
+
+  const tmp = path.join(VERSOES, `.tmp-${process.pid}`);
+  fs.rmSync(tmp, { recursive: true, force: true });
+  for (const [rel] of CONGELADOS) {
+    const destino = path.join(tmp, rel);
+    fs.mkdirSync(path.dirname(destino), { recursive: true });
+    fs.copyFileSync(path.join(origem, rel), destino);
+  }
+  const selo = seloDe(tmp);
+  if (!selo) { fs.rmSync(tmp, { recursive: true, force: true }); throw new Error("nao consegui calcular o engine_sha256 da copia nova"); }
+
+  const jaTem = versoesInstaladas().find((v) => v.meta && v.meta.engine_sha256 === selo);
+  const data = texto(opcoes.data) || dataLocal();
+  if (jaTem) {
+    fs.rmSync(tmp, { recursive: true, force: true });
+    reescreveManifesto(jaTem.id, data);
+    registraManifesto(`versao corrente passa a ${jaTem.id}: a origem no commit ${String(g.commit).slice(0, 12)} produz um motor que ja estava congelado, entao trocar a corrente basta e copiar duplicaria bytes identicos`, opcoes, data);
+    return { id: jaTem.id, novo: false, commit: g.commit, selo };
+  }
+
+  const ordinal = String(versoesInstaladas().length + 1).padStart(3, "0");
+  const id = `v${ordinal}-${selo.slice(0, 12)}`;
+  fs.renameSync(tmp, path.join(VERSOES, id));
+  fs.writeFileSync(path.join(VERSOES, id, "VERSAO.json"), JSON.stringify({
+    id, engine_sha256: selo, commit: g.commit, data_do_commit: g.data,
+    congelado_em: data, origem: "https://github.com/GuilhermeBCC/descobrir-algo-novo.git",
+    digests: Object.fromEntries(CONGELADOS.map(([rel]) => [rel, sha256(path.join(VERSOES, id, rel))])),
+  }, null, 2) + "\n", "utf8");
+
+  reescreveManifesto(id, data);
+  registraManifesto(`versao ${id} congelada do commit ${String(g.commit).slice(0, 12)} da origem e adotada como corrente: as versoes anteriores continuam no disco porque sao elas que produziram os vereditos ja registrados`, opcoes, data);
+  const emUso = ler(opcoes).filter((it) => texto(it.motor_versao) && it.motor_versao !== id);
+  return { id, novo: true, commit: g.commit, selo, emVersaoAnterior: emUso.map((it) => it.id) };
+}
+
+function usarVersao(opcoes = {}) {
+  const id = texto(opcoes.usar);
+  const v = versoesInstaladas().find((x) => x.id === id);
+  if (!v) throw new Error(`versao inexistente '${id}': instaladas ${versoesInstaladas().map((x) => x.id).join(", ") || "nenhuma"}`);
+  const data = texto(opcoes.data) || dataLocal();
+  reescreveManifesto(id, data);
+  registraManifesto(`versao corrente passa a ${id} por escolha explicita: execucoes novas passam a rodar nela, e as antigas continuam validas na versao em que rodaram`, opcoes, data);
+  return { id };
+}
+
+// Poda so o que ninguem cita. Apagar versao referenciada tornaria aquele veredito
+// irreproduzivel — que e a unica coisa que este arranjo inteiro existe para impedir.
+function removerVersao(opcoes = {}) {
+  const id = texto(opcoes.remover);
+  const v = versoesInstaladas().find((x) => x.id === id);
+  if (!v) throw new Error(`versao inexistente '${id}'`);
+  if (versaoCorrente() === id) throw new Error(`'${id}' e a versao corrente: troque com --usar <outra> antes de remover`);
+  const citam = ler(opcoes).filter((it) => it.motor_versao === id).map((it) => it.id);
+  if (citam.length) throw new Error(`'${id}' e citada por ${citam.length} execucao(oes) (${citam.join(", ")}): apagar tornaria esses vereditos irreproduziveis`);
+  fs.rmSync(v.dir, { recursive: true, force: true });
+  const data = texto(opcoes.data) || dataLocal();
+  reescreveManifesto(versaoCorrente(), data);
+  registraManifesto(`versao ${id} removida: nenhuma execucao registrada a citava, entao guarda-la so ocupava disco`, opcoes, data);
+  return { id };
+}
+
+// Re-roda a MESMA entrada congelada de uma execucao sob outra versao do motor. E a unica
+// coisa que o arranjo de versoes lado a lado torna possivel, e a razao de ele existir:
+// sobrescrever a versao antiga apagaria quem produziu o veredito de ontem, e sem ele nao ha
+// com o que comparar. Nao grava execucao nova por padrao — comparar nao e emitir veredito.
+function comparar(opcoes = {}) {
+  const alvo = texto(opcoes.exec);
+  if (!alvo) throw new Error("--exec obrigatorio: qual execucao re-rodar");
+  const versaoB = texto(opcoes.versao);
+  if (!versaoB) throw new Error("--versao obrigatorio: em qual versao re-rodar");
+  const it = ler(opcoes).find((x) => String(x.id) === alvo);
+  if (!it) throw new Error(`execucao inexistente '${alvo}'`);
+  if (!versoesInstaladas().some((v) => v.id === versaoB)) {
+    throw new Error(`versao inexistente '${versaoB}': instaladas ${versoesInstaladas().map((v) => v.id).join(", ")}`);
+  }
+
+  const dir = path.dirname(it.arquivo ? path.join(PROJECT_ROOT, it.arquivo) : "");
+  const entrada = path.join(dir, "entrada", "entrada.json");
+  if (!fs.existsSync(entrada)) throw new Error(`entrada congelada ausente: ${relativo(entrada)}`);
+  const resumoA = JSON.parse(fs.readFileSync(path.join(dir, "saida", "resumo.json"), "utf8"));
+
+  const tmp = fs.mkdtempSync(path.join(require("node:os").tmpdir(), "cmp-"));
+  const r = spawnSync(PYTHON, [MOTOR, entrada, "--saida", tmp, "--versao", versaoB], { encoding: "utf8" });
+  if (r.status !== 0) {
+    fs.rmSync(tmp, { recursive: true, force: true });
+    throw new Error(`a corrida em ${versaoB} falhou: ${String(r.stderr || r.stdout).trim().slice(0, 300)}`);
+  }
+  const resumoB = JSON.parse(fs.readFileSync(path.join(tmp, "saida", "resumo.json"), "utf8"));
+  fs.rmSync(tmp, { recursive: true, force: true });
+
+  const so = (x, v) => ({
+    versao: v,
+    status: x.status, search_exhaustive: x.search_exhaustive,
+    termination_reason: x.termination_reason, atomic_steps: x.atomic_steps,
+    toca_conjectural: x.toca_conjectural,
+    contadores: (x.instrumentacao || {}).contadores || {},
+    segundos: ((x.instrumentacao || {}).tempos_volateis || {}).total_segundos ?? "?",
+  });
+  const a = so(resumoA, String(it.motor_versao || "?"));
+  const b = so(resumoB, versaoB);
   return {
-    origem: antes.origem,
-    commit: g.commit,
-    trocados: antes.atrasados.map((f) => f.rel),
-    motorNovo,
-    suspensos: selosAntes.filter((s) => s.motor !== motorNovo).map((s) => s.id),
+    exec: alvo, original: a, outra: b,
+    chaves: [...new Set([...Object.keys(a.contadores), ...Object.keys(b.contadores)])].sort(),
+    // Veredito e o par (status, exaustiva): `no_verified_path` sem exaustao nao e o mesmo
+    // resultado que `no_verified_path` com a fronteira exaurida — um desistiu, o outro provou.
+    vereditoMudou: a.status !== b.status || a.search_exhaustive !== b.search_exhaustive,
   };
 }
 
@@ -761,22 +880,39 @@ function divergencias(opcoes = {}) {
 // da corrida continuam os que foram medidos; `motor` pergunta se o veredito ainda foi
 // produzido pelo motor que esta no disco. Digest de motor diferente NAO diz que o resultado
 // mudou — diz que ninguem sabe, e so re-executar estabelece.
+// Existir versao mais nova NAO invalida execucao nenhuma: ela rodou na versao em que rodou,
+// e isso e fato datado. Ate 2026-08-27 esta funcao tratava motor diferente como veredito
+// suspenso — o que fazia sentido quando havia UMA copia e atualizar apagava a anterior, e
+// deixou de fazer no dia em que as versoes passaram a conviver.
+//
+// O que continua sendo defeito, e sai com codigo 1:
+//   - a versao que a execucao cita nao existe mais em versoes/  (veredito irreproduzivel)
+//   - os bytes de uma versao nao batem com o VERSAO.json dela    (copia congelada adulterada)
+//   - a afericao de arquivo da propria execucao acusa            (movido/sumido)
 function aferir(opcoes = {}) {
   const itens = ler(opcoes);
-  const motorHoje = digestMotor();
+  const corrente = versaoCorrente();
+  const instaladas = new Map(versoesInstaladas().map((v) => [v.id, v]));
   const saida = [];
   for (const it of itens) {
     const arquivo = vereditoArquivo(it.meta);
-    const motorOk = motorHoje !== null && String(it.motor_sha256) === motorHoje;
+    const id = texto(it.motor_versao);
+    const v = id ? instaladas.get(id) : null;
+    let motor;
+    let defeito = false;
+    if (!id) { motor = "sem versao declarada"; defeito = true; }
+    else if (!v) { motor = `${id} AUSENTE do disco`; defeito = true; }
+    else {
+      const i = integridadeDaVersao(v);
+      if (!i.ok) { motor = `${id} CORROMPIDA (${i.motivo})`; defeito = true; }
+      else motor = id === corrente ? `${id} (corrente)` : `${id} (corrente: ${corrente})`;
+    }
     saida.push({
-      id: String(it.id),
-      arquivo: arquivo.curto,
-      detalhe: arquivo.texto,
-      motor: motorHoje === null ? "indisponivel" : (motorOk ? "intacto" : "MUDOU"),
-      problema: arquivo.problema || (motorHoje !== null && !motorOk),
+      id: String(it.id), arquivo: arquivo.curto, detalhe: arquivo.texto,
+      motor, problema: arquivo.problema || defeito,
     });
   }
-  return { motorHoje, itens: saida, divergentes: divergencias(opcoes) };
+  return { corrente, itens: saida, divergentes: divergencias(opcoes) };
 }
 
 function main(argv) {
@@ -830,43 +966,75 @@ function main(argv) {
   }
 
   if (comando === "motor") {
+    if (o.usar) { console.log(`versao corrente: ${usarVersao(o).id}`); return 0; }
+    if (o.remover) { console.log(`removida: ${removerVersao(o).id}`); return 0; }
     if (o.atualizar) {
-      const r = atualizarMotor(o);
-      console.log(`origem: ${r.origem}`);
-      console.log(`commit: ${r.commit}`);
-      console.log(`arquivos trocados: ${r.trocados.length ? r.trocados.join(", ") : "nenhum"}`);
-      console.log(`engine_sha256: ${r.motorNovo.slice(0, 12)}`);
-      // Copiar e a parte facil. A parte que importa e dizer o que ficou suspenso: o veredito
-      // antigo foi produzido por outro motor e nao vale para este ate alguem re-executar.
-      if (r.suspensos.length) {
-        console.log(`VEREDITO SUSPENSO em ${r.suspensos.length} execucao(oes): ${r.suspensos.join(", ")}`);
-        console.log("re-execute cada uma antes de ler a lista como verdade — 'aferir' vai marcar motor=MUDOU ate la");
-      } else {
-        console.log("nenhuma execucao registrada: nada a re-executar");
+      const r = adicionarVersao(o);
+      if (!r.novo) { console.log(`a origem ja estava congelada como ${r.id}; corrente trocada, nada copiado`); return 0; }
+      console.log(`versao ${r.id} congelada do commit ${String(r.commit).slice(0, 12)}`);
+      console.log(`engine_sha256: ${r.selo.slice(0, 12)}   corrente: ${r.id}`);
+      // Nao e alarme: a execucao rodou na versao que rodou, e continua valendo la. O que
+      // muda e que agora da para RE-RODAR a mesma entrada na versao nova e comparar.
+      if (r.emVersaoAnterior.length) {
+        console.log(`${r.emVersaoAnterior.length} execucao(oes) em versao anterior: ${r.emVersaoAnterior.join(", ")}`);
+        console.log(`compare com: execucoes.js comparar --exec <HX-NNNN> --versao ${r.id}`);
       }
       return 0;
     }
     const r = conferirMotor(o);
-    if (!r.origem) {
-      console.log("origem nao encontrada — passe --origem <dir> ou defina HARNESS_ORIGEM");
-      console.log(`congelado aqui: ${digestMotor() || "indisponivel"}`);
+    if (!r.instaladas.length) { console.log("nenhuma versao congelada em versoes/"); return 1; }
+    console.log(`corrente: ${r.corrente || "NAO DECLARADA"}`);
+    for (const v of r.instaladas) {
+      const i = integridadeDaVersao(v);
+      const m = v.meta || {};
+      console.log(`${v.id === r.corrente ? "*" : " "} ${v.id}  commit ${String(m.commit || "?").slice(0, 12)}  ${m.congelado_em || "?"}  ${i.ok ? "integra" : "CORROMPIDA: " + i.motivo}`);
+    }
+    const corrompidas = r.instaladas.filter((v) => !integridadeDaVersao(v).ok);
+    if (!r.origem) { console.log("origem nao encontrada — passe --origem <dir> ou defina HARNESS_ORIGEM"); return corrompidas.length ? 1 : 0; }
+    console.log(`origem: ${r.origem}  commit ${r.git && r.git.commit ? r.git.commit.slice(0, 12) : "?"}`);
+    if (r.atrasados && r.atrasados.length) {
+      console.log(`a corrente esta ATRASADA em ${r.atrasados.length} arquivo(s): ${r.atrasados.join(", ")}`);
+      console.log("'motor --atualizar' congela uma versao NOVA ao lado; a atual continua onde esta");
       return 1;
     }
-    console.log(`origem: ${r.origem}`);
-    console.log(`commit da origem: ${r.git.commit ? r.git.commit.slice(0, 12) : "?"}${r.git.sujo ? "  (ARVORE SUJA)" : ""}`);
-    for (const f of r.arquivos) {
-      const igual = f.aqui === f.la;
-      console.log(`${igual ? "em dia  " : "ATRASADO"} ${f.rel}`);
+    console.log("a versao corrente esta em dia com a origem");
+    return corrompidas.length ? 1 : 0;
+  }
+
+  if (comando === "comparar") {
+    const r = comparar(o);
+    const [a, b] = [r.original, r.outra];
+    console.log(`${r.exec}: ${a.versao} vs ${b.versao}`);
+    console.log("");
+    const linha = (rot, x, y) => console.log(`  ${rot.padEnd(20)} ${String(x).padEnd(24)} ${String(y)}`);
+    linha("", a.versao, b.versao);
+    linha("status", a.status, b.status);
+    linha("exaustiva", a.search_exhaustive, b.search_exhaustive);
+    linha("termino", a.termination_reason, b.termination_reason);
+    linha("passos", a.atomic_steps, b.atomic_steps);
+    linha("conjectural", a.toca_conjectural, b.toca_conjectural);
+    console.log("");
+    console.log("  contadores DETERMINISTICOS (comparaveis entre maquinas):");
+    for (const k of r.chaves) {
+      const x = (a.contadores || {})[k], y = (b.contadores || {})[k];
+      const d = typeof x === "number" && typeof y === "number" ? (y - x) : "";
+      console.log(`    ${k.padEnd(28)} ${String(x).padEnd(12)} ${String(y).padEnd(12)} ${d === "" ? "" : (d > 0 ? "+" + d : d)}`);
     }
-    if (!r.atrasados.length) { console.log("a copia congelada esta em dia com a origem"); return 0; }
-    console.log(`${r.atrasados.length} arquivo(s) atrasado(s) — 'motor --atualizar' traz, e SUSPENDE os vereditos ja registrados`);
-    return 1;
+    console.log("");
+    console.log(`  tempo total          ${a.segundos}s vs ${b.segundos}s   (VOLATIL — relogio da maquina, nao comparavel entre maquinas)`);
+    if (r.vereditoMudou) {
+      console.log("");
+      console.log("  *** O VEREDITO MUDOU ENTRE AS VERSOES ***");
+      console.log("  Exige decisao humana: mudou o motor, ou mudou o que o motor enxerga?");
+      console.log("  Nenhuma das duas leituras se promove sozinha — ver AGENTS.md §2.5.");
+    }
+    return r.vereditoMudou ? 2 : 0;
   }
 
   if (comando === "aferir") {
     const r = aferir(o);
-    console.log(`motor hoje: ${r.motorHoje ? r.motorHoje.slice(0, 12) : "indisponivel"}`);
-    for (const it of r.itens) console.log(`${it.id.padEnd(8)} arquivo=${it.arquivo.padEnd(13)} motor=${it.motor.padEnd(12)} ${it.detalhe}`);
+    console.log(`versao corrente: ${r.corrente || "NAO DECLARADA"}`);
+    for (const it of r.itens) console.log(`${it.id.padEnd(8)} arquivo=${it.arquivo.padEnd(13)} motor=${it.motor}`);
     const problemas = r.itens.filter((it) => it.problema).length;
     for (const id of r.divergentes) {
       console.log(`DIVERGENTE ${id}: a secao '## ${SECAO_EXEC}' do lab.md nao bate com as execucoes — rode 'indexar-lab --lab ${id}'`);
@@ -875,7 +1043,7 @@ function main(argv) {
     return problemas || r.divergentes.length ? 1 : 0;
   }
 
-  console.log("uso: execucoes.js <nova|listar|projetar|indexar-lab|aferir|motor> [--lab LAB-X] [--gatilho encerrar|auditar_cadeia|antes_de_gastar|controle] [--entrada arquivo.json] [--autor A] [--revisor R] [--par HX-NNNN] [--raiz dir] [--saida arquivo.md] [--saida-lab arquivo.md] [--ator A] [--origem dir] [--atualizar]");
+  console.log("uso: execucoes.js <nova|listar|projetar|indexar-lab|aferir|motor|comparar> [--lab LAB-X] [--gatilho encerrar|auditar_cadeia|antes_de_gastar|controle] [--entrada arquivo.json] [--autor A] [--revisor R] [--par HX-NNNN] [--raiz dir] [--saida arquivo.md] [--saida-lab arquivo.md] [--ator A] [--origem dir] [--atualizar] [--usar id] [--remover id] [--exec HX-N] [--versao id]");
   return 1;
 }
 
@@ -884,4 +1052,4 @@ if (require.main === module) {
   catch (e) { console.error(`[EXECUCOES] ${e.message}`); process.exitCode = 1; }
 }
 
-module.exports = { GATILHOS, GRAUS_DE_LEITURA, PAR_PENDENTE, SECAO_EXEC, STATUS, aferir, atualizarMotor, conferirMotor, divergencias, indexarLab, ler, nova, projetar, projetarPorLab };
+module.exports = { GATILHOS, GRAUS_DE_LEITURA, PAR_PENDENTE, SECAO_EXEC, STATUS, aferir, adicionarVersao, comparar, conferirMotor, integridadeDaVersao, removerVersao, usarVersao, versaoCorrente, versoesInstaladas, divergencias, indexarLab, ler, nova, projetar, projetarPorLab };

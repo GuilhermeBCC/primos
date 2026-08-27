@@ -18,3 +18,4 @@ Append-only. Protocolo: `research/governanca/protocolos/historico-de-arquivo.md`
 |--:|------|-------|--------|--------------|--------|---------------|
 | 1 | 2026-08-27 | sistema | T-116 / rodada agente-3 2026-08-27 | criacao | achado em T-116 / rodada agente-3 2026-08-27: escalada por esgotamento nomeia T-116 e aloca sub-agente-3-d, mas o despertar do subator nao honra esse vinculo: ele recusou T-116 como muro e serviu T-118, entao a tarefa que motivou a criacao do ator seguiu parada | d702c3ff19c9 |
 | 2 | 2026-08-27 | diretor | manual | correcao | corpo preenchido pelo autor da oportunidade: enunciado, por que vale, custo, criterio de morte e busca de duplicata | 27ec082d9c73 |
+| 3 | 2026-08-27 | arquiteto | OP-475 | reclassificacao | encerrada por absorcao: e uma ocorrencia de campo da mesma ausencia de vinculo ja consolidada em OP-475; o conserto e a regressao sao unicos para as tres ocorrencias | ce1290b950e2 |

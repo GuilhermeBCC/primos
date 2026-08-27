@@ -5,13 +5,13 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: divergencia-nao-comparada
-estado: aberta
+estado: encerrada
 origem: T-046, proposta 2 do executor, confirmada por agente-1 em RC-T-046
 papel_alvo: revisor-critico
 criado_em: 2026-08-19
 medido_em:
   - research/tarefas/T-046/bundle/arquivos/research/governanca/protocolos/melhoria-continua.md@2d7584ef7c63
-atualizado_em: 2026-08-19
+atualizado_em: 2026-08-27
 ---
 
 # OP-189 — nenhuma projecao de retrospectiva registra QUAL dos quatro itens do gatilho de melhoria-continua.md secao 1 disparou a emissao
@@ -48,4 +48,9 @@ permanece necessaria mesmo depois de OP-188 consertada.
 
 ## Decisão
 
-<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+**Encerrada em 2026-08-27, absorvida pelo conserto de `Z-005`.** `retrospectiva.js`
+registra na projeção cada item cruzado com `chave`, número, limiar e texto, além da marca
+estruturada `<!-- gatilho chave=numero -->`; emissão forçada declara explicitamente que não
+houve gatilho. O teste do critério desta oportunidade foi executado por
+`node --test --test-name-pattern "Z-005|OP-268" research/testes/operacao.test.js`: as duas
+regressões de `Z-005` passaram, e o lote terminou com **3/3**, zero falhas.

@@ -104,14 +104,29 @@ sha256sum src/*.py tools/atom_flow.py schemas/problem.schema.json
 
 Trocar esta cópia é ato deliberado, nunca rotina:
 
-1. copiar os seis arquivos do commit novo;
-2. recalcular os digests e o `engine_sha256`, e reescrever este arquivo;
-3. **re-executar toda execução registrada em `research/execucoes/`** — os
-   vereditos antigos foram produzidos por outro motor e não valem para este;
-4. só então mexer na coluna `motor` da projeção.
+```bash
+node research/ferramentas/execucoes.js motor              # estou atrasado?
+node research/ferramentas/execucoes.js motor --atualizar  # trazer a origem
+```
 
-Pular o passo 3 deixa a lista dizendo "conferido" sobre um motor que não existe
-mais. É exatamente o erro que o `engine_sha256` foi feito para tornar visível.
+O `--atualizar` faz os passos 1 e 2 sozinho — copia os seis arquivos e reescreve
+os três blocos marcados deste arquivo (origem, digests, selo). O que ele **não**
+faz, e não deve fazer:
+
+3. **re-executar toda execução registrada em `research/execucoes/`** — os
+   vereditos antigos foram produzidos por outro motor e não valem para este.
+
+Depois de atualizar, `execucoes.js aferir` passa a marcar cada execução com
+`motor=MUDOU` e sai com código 1. **É esse o estado correto**: o veredito fica
+suspenso até alguém re-executar, e a lista diz isso em voz alta em vez de fingir
+que ainda vale.
+
+Pular o passo 3 deixaria a lista dizendo "conferido" sobre um motor que não
+existe mais. É exatamente o erro que o `engine_sha256` foi feito para impedir.
+
+O caminho da origem sai, nesta ordem: `--origem <dir>`, a variável de ambiente
+`HARNESS_ORIGEM`, ou os irmãos do diretório do projeto. Não achando nenhum, o
+comando **diz que não achou** em vez de calar.
 
 ## O que este motor NÃO prova
 

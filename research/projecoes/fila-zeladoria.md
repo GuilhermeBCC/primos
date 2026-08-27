@@ -18,7 +18,7 @@ atualizado_em: 2026-08-26
 |---|---|---|
 | — | — | *fila zerada* |
 
-## Fechadas: 12
+## Fechadas: 13
 
 Ficam listadas para que `promovida` sem oportunidade seja visivel — ver `F6`.
 
@@ -36,3 +36,4 @@ Ficam listadas para que `promovida` sem oportunidade seja visivel — ver `F6`.
 | Z-010 | resolvida | — |
 | Z-011 | promovida | `OP-475` |
 | Z-012 | promovida | `OP-477` |
+| Z-013 | promovida | `OP-484` |

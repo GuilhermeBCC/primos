@@ -11,17 +11,25 @@
 <header class="cabecalho">
   <div class="cabecalho-linha">
     <h1><a href="#/">Painel do processo</a></h1>
+    <!-- Os dois avisos sao exigencia de conformidade e NAO podem sumir: o principio 7 do
+         MANIFESTO manda a projecao se declarar, e `brain.js:20-40` mede que lista parcial
+         servida sem aviso e pior que lista vazia. Mas ocupavam duas linhas do topo.
+         O selo mantem a declaracao SEMPRE visivel — a palavra "projecao" e o simbolo estao
+         na tela o tempo todo — e guarda o texto inteiro atras de hover/foco. Encolher a
+         apresentacao e legitimo; apagar a declaracao nao seria. -->
+    <span class="selo" tabindex="0" role="note" aria-label="natureza desta tela">
+      <span class="selo-marca" aria-hidden="true">&#9432;</span>
+      <span class="selo-rotulo">projecao &middot; parcial</span>
+      <span class="selo-corpo">
+        <span class="aviso-projecao" id="aviso-projecao">
+          GERADO AUTOMATICAMENTE. Nao editar; nao e fonte cientifica.
+        </span>
+        <span class="aviso-parcial" id="aviso-parcial"></span>
+      </span>
+    </span>
     <p class="cabecalho-stats" id="stats" aria-live="polite">carregando indice…</p>
   </div>
   <nav class="nav" id="nav" aria-label="Filas do processo"></nav>
-  <!-- Os dois avisos sao exigencia de conformidade, nao enfeite, mas ocupavam duas linhas
-       inteiras do topo. Numa linha so eles continuam legiveis e devolvem a dobra ao quadro. -->
-  <div class="avisos">
-    <p class="aviso-projecao" id="aviso-projecao" role="note">
-      GERADO AUTOMATICAMENTE. Nao editar; nao e fonte cientifica.
-    </p>
-    <p class="aviso-parcial" id="aviso-parcial" role="note"></p>
-  </div>
 </header>
 
 <main class="tela tela--quadro" id="tela" tabindex="-1">

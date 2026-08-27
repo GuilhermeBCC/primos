@@ -747,3 +747,36 @@ test("publico: a visao Atividade le params de URLSearchParams, nao so de objeto 
   assert.ok(!/\bp\[k\]\s*\)/.test(fonte.split("function paraObj")[0]),
     "nada le params por indice antes da normalizacao");
 });
+
+/* O BALAO da aba conta o que espera alguem, e nao o tamanho da fila: `Oportunidades 481` nao
+   diz nada, `Oportunidades 256 abertas` diz onde ha trabalho parado. Este teste guarda as
+   duas decisoes que fazem esse numero ser confiavel — uma fonte so, e definicao na tela. */
+test("publico: o balao da aba conta abertas, vem de /api/quadro e carrega a definicao", () => {
+  const publico = path.join(__dirname, "..", "ferramentas", "painel", "publico");
+  const fonte = fs.readFileSync(path.join(publico, "app.js"), "utf8");
+
+  // Uma fonte so. Um endpoint proprio para contar seria uma segunda contagem, e duas
+  // contagens do mesmo numero divergem no primeiro filtro que uma ganhar e a outra nao.
+  const chamadas = [...fonte.matchAll(/fetch\("(\/api\/[\w-]+)/g)].map((m) => m[1]);
+  assert.ok(chamadas.includes("/api/quadro"), "o balao sai do mesmo /api/quadro que a home ja pede");
+  assert.ok(!chamadas.some((r) => /contagem|abertas|badge/.test(r)), "nenhum endpoint so para contar");
+
+  // Definicao junto do numero. Numero sem definicao na tela e o comeco de um numero que
+  // ninguem confere — e cada aba usa o vocabulario DELA para dizer o que e "aberta".
+  assert.match(fonte, /oque: "tarefas fora dos estados terminais"/);
+  assert.match(fonte, /oque: "oportunidades com estado `aberta`"/);
+  assert.match(fonte, /oque: "labs `aberta` ou `em_curso`"/);
+  assert.match(fonte, /oque: "pareceres com estado `aberta`"/);
+  assert.match(fonte, /title="' \+\s*\n?\s*F\.escapar\(c\.n \+ " " \+ c\.oque\)/,
+    "a definicao viaja no title do proprio balao");
+
+  // Atividade e Documentos NAO ganham balao: ledger nao tem item aberto e documento tampouco.
+  // Um zero ali mentiria por omissao, sugerindo "nada pendente" onde a nocao nao existe.
+  const bloco = fonte.split("function contarAbertas")[1].split("function pintarNav")[0];
+  assert.ok(!/atividade:/.test(bloco), "Atividade nao tem nocao de aberta e fica sem balao");
+  assert.ok(!/documentos:/.test(bloco), "Documentos nao tem nocao de aberta e fica sem balao");
+
+  // O balao nao pode atrasar a nav: `/api/quadro` custa centenas de ms.
+  assert.ok(!/await carregarAbertas|carregarAbertas\(\)\.then\(rotear\)/.test(fonte),
+    "os baloes chegam depois; a nav nao espera por eles");
+});

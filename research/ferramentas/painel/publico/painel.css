@@ -147,23 +147,60 @@ a:hover { text-decoration: none; }
 
 /* O aviso de projecao e permanente e nao tem botao de fechar. `projetar.js:327` estampa a
    mesma frase em toda projecao do projeto; o painel e uma projecao e se declara igual. */
-.avisos {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 0.3rem 0.9rem;
-  margin-top: 0.45rem;
+/* O SELO. A declaracao fica sempre na tela — o simbolo e a palavra "projecao" nao somem — e o
+   texto inteiro fica a um hover ou a um Tab. Encolher a APRESENTACAO e legitimo; apagar a
+   DECLARACAO violaria o principio 7, e por isso o rotulo nao entra no que se esconde. */
+.selo {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.05rem 0.45rem;
+  border: 1px solid var(--recusado);
+  border-radius: 999px;
+  color: var(--recusado);
+  font-family: var(--mono);
+  font-size: 0.65rem;
+  letter-spacing: 0.02em;
+  cursor: help;
+  white-space: nowrap;
 }
+.selo-marca { font-size: 0.8rem; line-height: 1; }
+.selo:hover, .selo:focus { background: var(--papel-3); outline: none; }
+.selo:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
+
+.selo-corpo {
+  position: absolute;
+  top: calc(100% + 0.4rem);
+  left: 0;
+  z-index: 60;
+  display: none;
+  flex-direction: column;
+  gap: 0.4rem;
+  width: max-content;
+  max-width: min(46rem, 88vw);
+  padding: 0.55rem 0.7rem;
+  border: 1px solid var(--borda);
+  border-left: 3px solid var(--recusado);
+  border-radius: 3px;
+  background: var(--papel);
+  color: var(--tinta-fraca);
+  font-size: 0.7rem;
+  line-height: 1.5;
+  white-space: normal;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.18);
+}
+/* `:focus` no proprio selo (ele tem tabindex) e `:focus-within` para quando o foco cair
+   dentro: sem os dois, quem navega por teclado nunca alcanca o texto. */
+.selo:hover .selo-corpo,
+.selo:focus .selo-corpo,
+.selo:focus-within .selo-corpo { display: flex; }
+
 .aviso-projecao {
   margin: 0;
-  padding: 0.15rem 0.5rem;
-  border-left: 3px solid var(--recusado);
-  background: var(--papel-3);
-  color: var(--tinta-fraca);
+  color: var(--tinta);
   font-family: var(--mono);
-  font-size: 0.68rem;
-  letter-spacing: 0.02em;
-  flex: none;
+  font-size: 0.7rem;
 }
 
 /* `completo:false` do servidor vira TEXTO aqui, e nao um detalhe escondido em JSON. A licao
@@ -173,8 +210,8 @@ a:hover { text-decoration: none; }
   min-width: 0;
   color: var(--tinta-fraca);
   font-family: var(--mono);
-  font-size: 0.66rem;
-  opacity: 0.85;
+  font-size: 0.68rem;
+  overflow-wrap: anywhere;
 }
 .aviso-parcial:empty { display: none; }
 
@@ -928,3 +965,25 @@ a.wiki { text-decoration-style: dotted; }
 .ativ:hover .ativ-motivo { -webkit-line-clamp: 8; }
 
 .ativ-mais { margin: 0.8rem 0 0; font-size: 0.8rem; }
+
+/* O balao conta o que ESPERA ALGUEM, nao o tamanho da fila. Fica dentro do link da aba para
+   que o alvo de clique seja um so, e herda a cor do estado ativo em vez de brigar com ele. */
+.nav a { display: inline-flex; align-items: center; gap: 0.35rem; }
+.balao {
+  display: inline-block;
+  min-width: 1.35rem;
+  padding: 0 0.3rem;
+  border-radius: 999px;
+  background: var(--c-fila);
+  color: var(--papel);
+  font-family: var(--mono);
+  font-size: 0.66rem;
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+  line-height: 1.5;
+  text-align: center;
+}
+/* Zero e informacao — "nada esperando" e uma resposta — mas nao e alarme: recua sem sumir. */
+.balao--zero { background: transparent; color: var(--tinta-fraca); border: 1px solid var(--borda); }
+.nav a[aria-current="page"] .balao { background: var(--papel); color: var(--tinta); }
+.nav a[aria-current="page"] .balao--zero { background: transparent; color: var(--papel); border-color: var(--papel); }

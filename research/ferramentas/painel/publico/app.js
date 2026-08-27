@@ -82,11 +82,57 @@
     { rota: "documentos", rotulo: "Documentos" },
   ];
 
+  /* O BALAO de cada aba conta o que ESPERA ALGUEM, e nao o tamanho da fila. Um balao com o
+     total seria decoracao: `Oportunidades 481` nao diz nada, `Oportunidades 255 abertas` diz
+     onde ha trabalho parado.
+
+     Cada aba define "aberta" pelo vocabulario DELA, e o `title` do balao carrega a definicao
+     por escrito — numero sem definicao na tela e o comeco de um numero que ninguem confere.
+     Atividade e Documentos nao tem essa nocao: ledger nao tem item aberto, e documento
+     tampouco. Elas ficam SEM balao em vez de ganhar um zero que mentiria por omissao. */
+  var abertas = null;
+
+  function somar(colunas, estados) {
+    if (!colunas) return 0;
+    return colunas.reduce(function (n, c) {
+      return n + (estados.indexOf(c.estado) === -1 ? 0 : c.total);
+    }, 0);
+  }
+
+  function contarAbertas(q) {
+    if (!q || !q.tarefas) return null;
+    var naoTerminais = q.tarefas.ordem.vivos.concat(q.tarefas.ordem.laterais);
+    var tarefas = somar(q.tarefas.colunas, naoTerminais);
+    return {
+      "": { n: tarefas, oque: "tarefas fora dos estados terminais" },
+      tarefas: { n: tarefas, oque: "tarefas fora dos estados terminais" },
+      oportunidades: { n: somar(q.oportunidades.colunas, ["aberta"]), oque: "oportunidades com estado `aberta`" },
+      labs: { n: somar(q.labs.colunas, ["aberta", "em_curso"]), oque: "labs `aberta` ou `em_curso`" },
+      revisoes: { n: somar(q.revisoes.porEstado, ["aberta"]), oque: "pareceres com estado `aberta`" },
+      zeladoria: { n: somar(q.zeladoria.colunas, ["aberta"]), oque: "itens de zeladoria `aberta`" },
+    };
+  }
+
   function pintarNav(rotaAtual) {
     el.nav.innerHTML = ABAS.map(function (aba) {
       var ativa = aba.rota === rotaAtual ? ' aria-current="page"' : "";
-      return '<a href="#/' + F.escapar(aba.rota) + '"' + ativa + ">" + F.escapar(aba.rotulo) + "</a>";
+      var c = abertas ? abertas[aba.rota] : null;
+      var balao = c
+        ? '<span class="balao' + (c.n === 0 ? " balao--zero" : "") + '" title="' +
+          F.escapar(c.n + " " + c.oque) + '">' + F.escapar(F.numero(c.n)) + "</span>"
+        : "";
+      return '<a href="#/' + F.escapar(aba.rota) + '"' + ativa + ">" +
+        F.escapar(aba.rotulo) + balao + "</a>";
     }).join("");
+  }
+
+  /* O balao vem do MESMO `/api/quadro` que a home ja pede, memoizado por geracao no servidor:
+     um segundo endpoint so para contar seria uma segunda contagem para divergir da primeira. */
+  function carregarAbertas() {
+    return fetch("/api/quadro")
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (q) { abertas = contarAbertas(q); })
+      .catch(function () { abertas = null; });
   }
 
   // `#/documento/<caminho>` e a UNICA rota cujo resto nao e consulta: o caminho tem barras e
@@ -161,5 +207,10 @@
 
   // O indice carrega ANTES da primeira rota porque o cabecalho (geracao, parcialidade, aviso de
   // projecao) e exigencia de conformidade e nao enfeite: a tela nao aparece sem ele.
+  //
+  // Ja os baloes NAO bloqueiam: `/api/quadro` custa centenas de ms e a nav tem de aparecer
+  // antes disso. Eles chegam depois e a nav e repintada — nav sem balao por um instante e
+  // honesto, nav que demora e nao.
   carregarIndice().then(rotear);
+  carregarAbertas().then(function () { pintarNav(F.lerHash(location.hash).rota); });
 })();

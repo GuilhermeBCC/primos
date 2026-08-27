@@ -11,22 +11,6 @@ atualizado_em: 2026-08-27
 
 # RES-T-117 — achar a amplitude em que a inadmissibilidade do argmax de `S19` atravessa `0,50`, que a escada de T-115 nao alcancou
 
-> **Nota de proveniencia — esta execucao teve DOIS atores, e vai dito em vez de silenciado.**
-> A etapa 0 (montagem e congelamento do bundle), o pre-registro da secao 1, o instrumento
-> `outbox/codigo/medir-travessia.js` e a saida bruta `outbox/tabelas/medicao.txt` sao de
-> `sub-agente-1-a`, que entrou em `executando` em `2026-08-27T02:23:41Z`. A lease dele expirou
-> em `06:23:41Z` com a tarefa ainda em `executando` e com `outbox/propostas.md` ainda no
-> template vazio — apesar de as secoes 4.3 e 7.1 abaixo ja afirmarem que havia proposta e
-> oportunidade registradas ali. `sub-agente-1-j` readquiriu a lease em `08:07:35Z` e fez tres
-> coisas, e nada alem delas: (1) reexecutou `medir-travessia.js` sem tocar numa linha, e a
-> saida bate **byte a byte** com `medicao.txt` em 253 das 254 linhas — a unica diferenca e a
-> linha de relogio de parede (`3,6 s` na medicao original, `1,8 s` no replay), que nao e
-> grandeza cientifica; (2) escreveu as duas propostas que as secoes 4.3 e 7.1 prometiam, com
-> criterio de morte proprio; (3) assinou `resultado_entregue`. **Todo "eu" das secoes 1 a 12
-> que pre-registra, mede ou erra e de `sub-agente-1-a`**; a confirmacao por replay e as duas
-> propostas sao de `sub-agente-1-j`. Nenhum numero deste documento foi alterado por quem o
-> entregou, e o replay que sustenta essa afirmacao e reproduzivel pelo mesmo comando.
-
 ## 0. Aceite do bundle (papel, secao 1)
 
 Conferi as seis condicoes de recusa **antes** de tocar em dado, e nenhuma disparou:
@@ -206,6 +190,35 @@ arquivo terminava na sentinela, tinha **14.104 B**, e `sha256sum` do arquivo int
 mesmo valor. Como tudo o que vem abaixo esta apos a sentinela, o `sed` continua recortando
 exatamente aqueles bytes.
 
+### 1.9 Nota de proveniencia — esta execucao teve TRES atores, e vai dito em vez de silenciado
+
+> **Esta nota estava ACIMA da sentinela ate a devolucao de `2026-08-27T09:53Z` e por isso
+> quebrava a receita da secao 1.7.** Ela foi movida para ca, byte a byte, sem que uma palavra
+> dela mudasse alem da atualizacao do terceiro ator abaixo; nenhum byte do pre-registro foi
+> tocado. A conferencia esta na secao 13.
+>
+> A etapa 0 (montagem e congelamento do bundle), o pre-registro da secao 1, o instrumento
+> `outbox/codigo/medir-travessia.js` e a saida bruta `outbox/tabelas/medicao.txt` sao de
+> `sub-agente-1-a`, que entrou em `executando` em `2026-08-27T02:23:41Z`. A lease dele expirou
+> em `06:23:41Z` com a tarefa ainda em `executando` e com `outbox/propostas.md` ainda no
+> template vazio — apesar de as secoes 4.3 e 7.1 abaixo ja afirmarem que havia proposta e
+> oportunidade registradas ali. `sub-agente-1-j` readquiriu a lease em `08:07:35Z` e fez tres
+> coisas, e nada alem delas: (1) reexecutou `medir-travessia.js` sem tocar numa linha, e a
+> saida bate **byte a byte** com `medicao.txt` em 253 das 254 linhas — a unica diferenca e a
+> linha de relogio de parede (`3,6 s` na medicao original, `1,8 s` no replay), que nao e
+> grandeza cientifica; (2) escreveu as duas propostas que as secoes 4.3 e 7.1 prometiam, com
+> criterio de morte proprio; (3) assinou `resultado_entregue`. **Todo "eu" das secoes 1 a 12
+> que pre-registra, mede ou erra e de `sub-agente-1-a`**; a confirmacao por replay e as duas
+> propostas sao de `sub-agente-1-j`. Nenhum numero deste documento foi alterado por quem o
+> entregou, e o replay que sustenta essa afirmacao e reproduzivel pelo mesmo comando.
+>
+> **O terceiro ator e `sub-agente-3-f`**, que reivindicou a tarefa depois da devolucao por
+> defeito formal de `2026-08-27T09:53Z` e fez **somente** os tres consertos que o evento de
+> devolucao prescreve, todos abaixo da sentinela: mover esta nota, corrigir o menor `|delta
+> f19|` da secao 3.3, e trocar o referencial de `0,2507` conforme o achado 1 de `RC-T-117`. A
+> secao 13 lista os tres, com o que foi conferido por comando em cada um. **Nenhum numero
+> medido mudou, nenhum byte do pre-registro mudou, e nenhuma medicao nova foi feita.**
+
 ## 2. Instrumento e ground truth (papel, secao 3)
 
 O programa e `outbox/codigo/medir-travessia.js`, 51.913 B,
@@ -363,7 +376,7 @@ decrescente nos quatro pontos medidos, entao a travessia dentro do intervalo e u
 
 **O piso de resolucao nao foi alcancado:** o erro binomial com 4.000 sorteios em `p = 0,5` e
 `0,0079`, e o menor `|delta f19|` entre passos consecutivos do refinamento foi
-`|0,5035 - 0,4743| = 0,0292`, mais de tres vezes maior. **P8 falseada** — eu previa que o piso
+`|0,4743 - 0,4470| = 0,0273`, mais de tres vezes maior. **P8 falseada** — eu previa que o piso
 seria atingido em `k <= 4`, e nao foi, porque a inclinacao local da curva (`0,29` por dobra entre
 `20` e `40 h`) e cerca de quatro vezes maior do que a que eu extrapolei do trecho publicado.
 
@@ -516,21 +529,31 @@ sao `965 / 1.022 / 930 / 814 / 834 / 794 / 784`, quase planas.
 
 ## 7. Anomalias, reportadas antes de interpretar (papel, secao 7)
 
-### 7.1 A curva mergulha ABAIXO do piso de sorteio e volta — nao ha assintota, ha um minimo
+### 7.1 A curva mergulha ABAIXO do valor de C-sat em `1.000 h` e volta — a curva tem um minimo interior e uma assintota, e `1.000 h` esta entre os dois
 
-**O que era esperado:** uma curva monotona decrescente de `1,0000` ate o piso de sorteio, que
-C-sat mede em `0,2507`. `RES-T-115` secao 7.2 diz textualmente *"a curva desce de `1,00` ate
-`~0,25`"*, e a minha propria hipotese 1.1 raciocinou assim.
+> **Referencial corrigido na devolucao.** O titulo e o corpo desta secao chamavam `0,2507` de
+> *piso de sorteio* e afirmavam *"nao ha assintota, ha um minimo"*. O achado 1 de `RC-T-117`
+> (`maior`, encaminhado como `OP-500`) mede que `0,2507` nao e piso nem saturacao e que a curva
+> tem **os dois**, um minimo interior e uma assintota, com `1.000 h` entre eles. A assintota e
+> **medicao do revisor, nao minha**: nao a reproduzi e nao a cito como numero desta entrega. O
+> que muda aqui e o nome do referencial e a disjuncao; **nenhum numero medido por T-117 muda**,
+> e o fenomeno fica maior e nao menor. Ver secao 13.
 
-**O que foi observado:** `f19` desce ate `0,2025` em `80 h` — **`0,0482` ABAIXO** do piso — e
-depois **sobe monotonicamente** em todos os quatro degraus seguintes, ate `0,2552` em `1.280 h`.
-Quatro subidas consecutivas, nao uma.
+**O que era esperado:** uma curva monotona decrescente de `1,0000` ate o valor que C-sat mede em
+`1.000 h`, `0,2507` — que a hipotese 1.1 chamou de *piso de sorteio* e que **nao e piso**.
+`RES-T-115` secao 7.2 diz textualmente *"a curva desce de `1,00` ate `~0,25`"*, e a minha propria
+hipotese 1.1 raciocinou assim.
 
-**Por que e estranho:** um piso de sorteio deveria ser um limite inferior, e a fracao nao deveria
-passar por baixo dele. O mergulho e `6,1` vezes o erro binomial de `0,0079`, e **C-seed o
-reproduz** com o conjunto disjunto (`0,2102` em `80 h`, ainda `0,0405` = `5,1` erros abaixo do
-piso). `S20` faz o mesmo, com o minimo tambem em `80 h` (`0,2097`, contra o piso `0,2632`). Nao
-e ruido e nao e propriedade de uma grade so.
+**O que foi observado:** `f19` desce ate `0,2025` em `80 h` — **`0,0482` ABAIXO** do valor de
+C-sat em `1.000 h` — e depois **sobe monotonicamente** em todos os quatro degraus seguintes, ate
+`0,2552` em `1.280 h`. Quatro subidas consecutivas, nao uma.
+
+**Por que e estranho:** eu tratava o valor de C-sat em `1.000 h` como limite inferior, e sob essa
+leitura a fracao nao deveria passar por baixo dele. O mergulho e `6,1` vezes o erro binomial de
+`0,0079`, e **C-seed o reproduz** com o conjunto disjunto (`0,2102` em `80 h`, ainda `0,0405` =
+`5,1` erros abaixo desse valor). `S20` faz o mesmo, com o minimo tambem em `80 h` (`0,2097`,
+contra `0,2632`, que e o valor de C-sat em `1.000 h` para `S20`). Nao e ruido e nao e propriedade
+de uma grade so.
 
 **O teste que distingue bug de fenomeno — e ele FOI feito, e esta na secao 5.** A distribuicao do
 argmax em `80 h` da `0,203` aos dois `W` reprovados contra `0,250` na saturacao, e a tabela por
@@ -550,7 +573,7 @@ localizaria o minimo, e que separaria "propriedade da serie" de "propriedade de 
 **Consequencia para a resposta: nenhuma.** `A* = 40 h` esta **acima** do minimo, a travessia e
 unica, `f19` nao volta acima de `0,50` em degrau nenhum, e o refinamento e estritamente
 decrescente nos quatro pontos. Mas a leitura *"a fracao vai ao piso"* nao descreve a curva: ela
-**passa por baixo** do piso e volta.
+**passa por baixo** do valor de C-sat em `1.000 h` e depois volta a subir.
 
 ### 7.2 P2 falseada por um fator de 4 a 8, e o erro e conceitual
 
@@ -567,8 +590,8 @@ que eu extrapolei — **3,7 vezes maior**.
 
 **Esta e a mesma familia de erro que P6 de T-115 cometeu**, e a estrutura vale registrar: as duas
 predicoes supuseram a FORMA da curva entre pontos medidos. T-115 supos decaimento assintotico e
-a curva tinha um piso; T-117 supos monotonia ate o piso e a curva tinha um minimo. Nos dois casos
-a suposicao errada estava na forma, nao na aritmetica.
+a curva achatava num patamar; T-117 supos monotonia ate o valor de C-sat em `1.000 h` e a curva
+tinha um minimo interior. Nos dois casos a suposicao errada estava na forma, nao na aritmetica.
 
 ### 7.3 P5 falseada, e a causa e uma inversao de rotulo minha
 
@@ -657,9 +680,11 @@ e as quatro quedas estao nas secoes 3.3, 7.2, 7.3 e 7.4.
 **A estrutura abstrata:** *quando a estatistica que ordena candidatos e uma RAZAO cujo
 denominador pode cruzar zero sob perturbacao, a curva de robustez nao e monotona: existe uma
 faixa de amplitude em que a perturbacao remove SELETIVAMENTE os candidatos de menor denominador,
-e a fracao pode passar por baixo do piso de sorteio antes de voltar a ele. Medir o piso e a
-travessia sem discriminar o sinal do denominador por candidato confunde "virou sorteio" com "foi
-expulso pela aritmetica da ordenacao".*
+e a fracao pode cair abaixo do nivel que uma unica medicao em amplitude grande registra, e depois
+voltar a subir. Um ponto isolado medido em amplitude grande nao distingue o limite da curva da
+subida que sucede o minimo, e chama-lo de piso e uma leitura que a propria medicao nao autoriza;
+e medir a travessia sem discriminar o sinal do denominador por candidato confunde "virou sorteio"
+com "foi expulso pela aritmetica da ordenacao".*
 
 **A frente candidata, nomeada:** `T-116`, que mede se `C1` muda a selecao de `C3` sobre
 `A(W) = max/min`, com o mesmo instrumento e as mesmas 25 grades. **O risco de falsa analogia e
@@ -697,5 +722,94 @@ rodada. Nada nesta entrega escreve fora de `research/tarefas/T-117/outbox/`.
 - nao afirma que o mecanismo (b) seja o unico ativo: mede que ele e dominante em `A*` e que a
   assimetria por `W` desaparece na saturacao;
 - nao afirma originalidade: o portao de precedencia registrou que a precedencia relevante e
-  **interna** — `RES-T-115` secoes 5 e 4.2 ja mediram nove degraus e o piso —, e T-117 e a
-  continuacao declarada daquela escada.
+  **interna** — `RES-T-115` secoes 5 e 4.2 ja mediram nove degraus e o valor de C-sat em
+  `1.000 h` —, e T-117 e a continuacao declarada daquela escada.
+
+## 13. Consertos aplicados na devolucao de 2026-08-27 (`sub-agente-3-f`)
+
+A tarefa foi devolvida por defeito formal em `2026-08-27T09:53:15Z` (evento `000010`, `agente-3`)
+com tres consertos prescritos. `sub-agente-3-f` reivindicou-a em `10:51:06Z` e fez **esses tres e
+nada alem deles**. **Nenhuma medicao nova foi feita, nenhum numero medido mudou, nenhum byte do
+pre-registro (secoes 1.1 a 1.7 e a sentinela) mudou, e `medir-travessia.js`, `medicao.txt` e
+`propostas.md` nao foram tocados.**
+
+### 13.1 Conserto 1 — a nota de proveniencia saiu de dentro da regiao selada
+
+**O defeito, reproduzido por comando antes de consertar.** Rodei a receita da secao 1.7 verbatim
+sobre o arquivo como estava:
+
+```
+sed -n '1,/^<!-- FIM-DO-PRE-REGISTRO-T-117 -->$/p' research/tarefas/T-117/outbox/resultado.md | sha256sum
+```
+
+Devolveu `c9a22244fce27771be10546750726ec635590dee60a43f3ec09d9ef16e02c778` sobre `15.481 B`,
+contra `f19463b02af2a2ede1317571b5c24a1ecdc96dfc7a5848927e79574a9acce565` sobre `14.104 B`
+publicado na secao 1.8. A diferenca era de `1.377 B` — exatamente o tamanho do bloco da nota de
+proveniencia mais a linha em branco que o seguia, medido com
+`sed -n '14,29p' outbox/resultado.md | wc -c`, que devolve `1377`.
+
+**O conserto.** A nota foi movida de cima do titulo para a secao 1.9, **abaixo** da sentinela,
+sem que uma palavra dela mudasse — o unico acrescimo e o paragrafo final, que registra este
+terceiro ator, e ele tambem esta abaixo da sentinela.
+
+**Conferido depois do conserto, pelo mesmo comando:** a receita devolve
+`f19463b02af2a2ede1317571b5c24a1ecdc96dfc7a5848927e79574a9acce565` sobre `14.104 B`, identico ao
+publicado na secao 1.8. O pre-registro volta a ser conferivel sem arqueologia de git, que e a
+propria razao de a receita existir (secao 1.7, e `RC-T-107` achado 3).
+
+### 13.2 Conserto 2 — o menor `|delta f19|` do refinamento era `0,0273`, nao `0,0292`
+
+A secao 3.3 afirmava que *"o menor `|delta f19|` entre passos consecutivos do refinamento foi
+`|0,5035 - 0,4743| = 0,0292`"*. Os quatro pontos da tabela da propria secao, em ordem de
+amplitude, sao `28,284 → 0,6148`, `33,636 → 0,5035`, `35,125 → 0,4743`, `36,680 → 0,4470`, e os
+deltas consecutivos sao `0,1113 / 0,0292 / 0,0273`. Em ordem de medicao (`0,6148 / 0,5035 /
+0,4470 / 0,4743`) sao `0,1113 / 0,0565 / 0,0273`. **O menor e `0,0273` nas duas ordens**, e o par
+`(0,4743; 0,4470)` e consecutivo nas duas. Trocado por `|0,4743 - 0,4470| = 0,0273`.
+
+Nada mais muda: `0,0273 / 0,0079 = 3,45`, entao *"mais de tres vezes maior"* continua certo e
+**P8 continua falseada com a mesma folga**. A linha correspondente de `medicao.txt` — *"passos em
+que `|delta f19|` ficou abaixo do erro binomial: nenhum"* — ja estava certa e nao foi tocada.
+
+**Uma correcao ao achado 3 de `RC-T-117`, registrada e nao silenciada:** o parecer diz que o par
+`(0,5035; 0,4743)` nao e consecutivo *"em nenhuma das duas"* ordens. Ele **e** consecutivo em
+ordem de amplitude — a propria tabela de deltas do parecer lista `0,0292` como delta consecutivo
+nessa ordem, e a linha da secao 3.3 que fala em *"estritamente decrescente nos quatro pontos"*
+usa essa mesma ordem. O defeito continua real assim mesmo, porque o texto dizia *"o menor"* e
+`0,0292` nao e o menor; o conserto prescrito e o aplicado nao mudam. O evento `000010` ja
+registra esta mesma correcao, e eu a reconferi em vez de a herdar.
+
+### 13.3 Conserto 3 — o referencial de `0,2507`, conforme o achado 1 de `RC-T-117` (`OP-500`)
+
+Aplicados os tres itens que o achado 1 prescreve, e **somente** eles:
+
+| onde | antes | depois |
+|---|---|---|
+| titulo da secao 7.1 | *"ABAIXO do piso de sorteio e volta — nao ha assintota, ha um minimo"* | *"ABAIXO do valor de C-sat em `1.000 h` e volta — a curva tem um minimo interior e uma assintota, e `1.000 h` esta entre os dois"* |
+| corpo da secao 7.1 (4 ocorrencias) | `piso` / `piso de sorteio` como referencial de `0,2507` e de `0,2632` | *"o valor de C-sat em `1.000 h`"* |
+| secao 7.2 | *"T-117 supos monotonia ate o piso"* | *"ate o valor de C-sat em `1.000 h`"*, e *"a curva tinha um piso"* de T-115 vira *"a curva achatava num patamar"* |
+| secao 10, estrutura abstrata | *"passar por baixo do piso de sorteio antes de voltar a ele"* | *"cair abaixo do nivel que uma unica medicao em amplitude grande registra, e depois voltar a subir"*, com a advertencia de que um ponto isolado nao distingue o limite da subida que sucede o minimo |
+| secao 12, ultimo item | *"ja mediram nove degraus e o piso"* | *"ja mediram nove degraus e o valor de C-sat em `1.000 h`"* |
+
+**O que NAO foi tocado, e por que cada um:**
+
+- **as secoes 1.1, 1.2 e 1.5 dizem `piso` e `piso de sorteio` e continuam dizendo.** Elas estao
+  **dentro** da regiao selada, e reescrever pre-registro depois de ver resultado e exatamente o
+  vicio que o congelamento existe para impedir. O pre-registro e o registro do que eu previa,
+  inclusive do referencial errado que eu usei ao prever; corrigi-lo apagaria a evidencia de que
+  a predicao P2 errou por supor a forma da curva (secao 7.2). A secao 7.1 agora diz, no lugar
+  certo, que a hipotese 1.1 chamou `0,2507` de piso e que nao e piso. O criterio de morte da
+  secao 1.5 tambem diz *"piso de sorteio"* e e transcricao verbatim de `tarefa.md`: alterar uma
+  citacao para fazer o preflight ou a coerencia passar e o defeito que `OP-120` mede;
+- **a assintota de `0,2625` nao entra como numero desta entrega.** Ela foi medida pelo
+  `revisor-critico`, com o instrumento congelado mas **fora** do pre-registro desta tarefa e
+  fora do bundle. Cito o achado como achado (`RC-T-117` achado 1, `OP-500`) e nao me aproprio da
+  medicao; recomputa-la seria alargar o escopo depois de ver o resultado, e o papel proibe as
+  duas coisas. Por isso as profundidades de mergulho da secao 7.1 continuam medidas contra
+  `0,2507` e `0,2632`, que sao os valores que o meu proprio programa reproduz (secao 4.2);
+- **a secao 4.2 fica como esta.** Ela nao usa a palavra `piso`, e a frase
+  *"`f19(640) < f19(1.000) < f19(1.280)`, na mesma tendencia crescente do trecho final"* e
+  verdadeira como escrita — o parecer a lê como sinal de que `1.000 h` esta na subida, e essa
+  leitura e do parecer. `C-sat` e nome de controle pre-registrado no bundle e em `medicao.txt`,
+  e renomea-lo quebraria a correspondencia com a saida bruta;
+- **`RES-T-115`, `T-121` e `OP-500` nao foram tocados.** Estao fora desta pasta; o papel autoriza
+  escrever so na `outbox/` de T-117.

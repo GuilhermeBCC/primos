@@ -4,13 +4,13 @@ tipo_documento: operacao.tarefa
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tarefa_id: T-117
-estado_operacional: resultado_entregue
+estado_operacional: em_conformidade
 papel: agente-cientifico
 classe: plataforma
 prioridade: 3
 criterio_de_morte: se em nenhum degrau ate 1.280 h (12.800x o quantum) a fracao de S19 cair abaixo de 0,50, entao a estatistica governante nao tem ponto de virada acessivel acima do piso de sorteio, a escada e um instrumento errado para medir tolerancia, e a tarefa **falha** — e o registro dessa falha e o argumento a favor de medir tolerancia pela razao margem/desvio (71,4 em S19, secao 3 de RES-T-115) em vez de por busca de amplitude.
 criado_em: 2026-08-26T23:53:55.172Z
-atualizado_em: 2026-08-27T11:02:20.746Z
+atualizado_em: 2026-08-27T11:07:53.149Z
 ---
 
 # T-117 — achar a amplitude em que a inadmissibilidade do argmax de S19 atravessa 0,50, que a escada de T-115 nao alcancou

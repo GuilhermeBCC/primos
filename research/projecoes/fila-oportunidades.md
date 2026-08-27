@@ -12,7 +12,7 @@ atualizado_em: 2026-08-26
 **Gerado por** `node research/ferramentas/oportunidades.js fila`. Não editar à mão:
 divergência entre esta projeção e os documentos é defeito da projeção.
 
-Total: 484.
+Total: 485.
 
 A coluna **evidência** compara os digests de `medido_em` com os arquivos no disco de
 hoje: `ok` = intacta, `movida` = o que a oportunidade mediu mudou depois de ela ser
@@ -279,6 +279,7 @@ não aferível por declaração. `movida` bloqueia a triagem até alguém reler 
 | OP-483 | `defeito` | aberta | — | T-115, atestado de rito por agente-2 | 2026-08-26 | [[research/oportunidades/OP-483-fechar-t-115-torna-rc-t-115-inalcancavel-pela-fila-o-despert]] |
 | OP-484 | `defeito` | aberta | — | T-040 (rito de revisor-integrador por sub-agente-3-c, 2026-08-26) | 2026-08-26 | [[research/oportunidades/OP-484-as-65-origens-legadas-do-lote-sato-s4-sairam-do-disco-com-le]] |
 | OP-485 | `defeito` | aberta | — | Z-014, promovido pela zeladoria em 2026-08-26 (ator agente-2) | 2026-08-26 | [[research/oportunidades/OP-485-o-canal-pai-subator-de-despertar-md-5-6-nao-valida-o-papel-d]] |
+| OP-486 | `defeito` | aberta | — | T-078 (ordem de diretor por muro em montando_contexto, sub-agente-2-c, 2026-08-26) | 2026-08-26 | [[research/oportunidades/OP-486-a-exclusao-de-legacy-deixou-6-planos-de-montagem-nao-termina]] |
 
 ## Aceitas
 

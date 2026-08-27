@@ -11,12 +11,12 @@ atualizado_em: 2026-08-26
 
 > Projecao regeneravel por `node research/ferramentas/zeladoria.js fila`. Nao edite.
 
-**Abertas: 0.** Esta fila termina toda rodada em zero — ver
+**Abertas: 1.** Esta fila termina toda rodada em zero — ver
 [[research/governanca/papeis/zelador.md]].
 
 | item | alvo do conserto | titulo |
 |---|---|---|
-| — | — | *fila zerada* |
+| Z-015 | `diretor.md` | diretor.md secao 6 proibe rodar oportunidades.js diretamente, mas DESPERTAR.md 5.5 e o portao BLOQUEIO_SEM_ACHADO exigem um OP-NNN existente para bloquear: todo diretor que receba ordem de destravar e conclua por bloquear tem de violar uma das duas |
 
 ## Fechadas: 14
 

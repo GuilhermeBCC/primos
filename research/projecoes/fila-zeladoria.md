@@ -11,12 +11,12 @@ atualizado_em: 2026-08-26
 
 > Projecao regeneravel por `node research/ferramentas/zeladoria.js fila`. Nao edite.
 
-**Abertas: 0.** Esta fila termina toda rodada em zero — ver
+**Abertas: 1.** Esta fila termina toda rodada em zero — ver
 [[research/governanca/papeis/zelador.md]].
 
 | item | alvo do conserto | titulo |
 |---|---|---|
-| — | — | *fila zerada* |
+| Z-014 | `research/ferramentas/despertar.js` | o papel que o pai entrega ao subator nunca e comparado com o estado atual da tarefa: recebi 'revisor-integrador' para T-040 ja em 'bloqueada' desde o evento 000024, e research/ferramentas/despertar.js so despacha esse papel na faixa 'em_conformidade' (bloqueada vai para diretor), entao a ordem delegada por DESPERTAR.md 5.6 nao tem transicao legal nenhuma |
 
 ## Fechadas: 13
 

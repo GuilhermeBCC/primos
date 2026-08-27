@@ -4,13 +4,13 @@ tipo_documento: operacao.tarefa
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tarefa_id: T-049
-estado_operacional: resultado_entregue
+estado_operacional: em_conformidade
 papel: agente-cientifico
 classe: pesquisa
 prioridade: 1
 criterio_de_morte: Ler a base de `C-013` e responder: o achado *"Drift residual é logarítmico"* **substitui** `0.894` ou **convive** com ele?  Se a base tratar `0.894` (detrend linear) e `θ_LOG = 0.547` como duas medições legítimas de objetos diferentes, esta oportunidade morre — a célula de Evidência estaria apenas incompleta, não contraditória, e isso é `menor`.  Se a base classificar o detrend linear como **insuficiente** e apresentar `θ_LOG` como a correção, então a linha 101 declara um valor que a sua própria evidência aposenta, e o defeito é real.
 criado_em: 2026-08-15T16:38:07.710Z
-atualizado_em: 2026-08-27T06:02:26.447Z
+atualizado_em: 2026-08-27T06:37:07.871Z
 ---
 
 # T-049 — linha 101 do REGISTRY cita como evidencia o achado que invalida o metodo do proprio valor: 0.894 por detrend linear cont

@@ -5,10 +5,10 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 alvo_entidade: T-049
 severidade: bloqueante
-estado: aberta
+estado: resolvida
 origem: revisao critica de RES-T-049 por agente-2
 criado_em: 2026-08-19
-atualizado_em: 2026-08-19
+atualizado_em: 2026-08-27
 ---
 
 # RC-T-049 — a entrega le a celula Evidencia da linha 101 como suporte do valor sem medir a funcao da coluna, e nas quatro linhas nao-aprovadas do mesmo REGISTRY essa coluna carrega a evidencia do status, nao do claim

@@ -12,7 +12,7 @@ atualizado_em: 2026-08-27
 **Gerado por** `node research/ferramentas/oportunidades.js fila`. Não editar à mão:
 divergência entre esta projeção e os documentos é defeito da projeção.
 
-Total: 488.
+Total: 489.
 
 A coluna **evidência** compara os digests de `medido_em` com os arquivos no disco de
 hoje: `ok` = intacta, `movida` = o que a oportunidade mediu mudou depois de ela ser
@@ -108,7 +108,7 @@ não aferível por declaração. `movida` bloqueia a triagem até alguém reler 
 | OP-194 | `defeito` | aberta | — | T-067 (proposta do executor agente-1, encaminhada por agente-2) | 2026-08-19 | [[research/oportunidades/OP-194-o-criterio-de-morte-de-t-067-fala-em-faixa-aritmetica-sem-no]] |
 | OP-198 | `defeito` | aberta | — | T-049 (proposta 1 do executor agente-1, confirmada por agente-2) | 2026-08-19 | [[research/oportunidades/OP-198-theta-raw-1-200-da-base-de-c-013-e-o-teto-exato-da-grade-de-]] |
 | OP-199 | `defeito` | aberta | — | T-049 (proposta 2 do executor agente-1, confirmada por agente-2) | 2026-08-19 | [[research/oportunidades/OP-199-o-bloco-verdict-de-m2-ec-logdetrend-cpp-324-333-testa-t-logf]] |
-| OP-200 | `defeito` | aberta | ok | T-049 (proposta 3 do executor agente-1, confirmada por agente-2) | 2026-08-19 | [[research/oportunidades/OP-200-m2-ec-logdetrend-cpp-produziu-os-quatro-theta-de-c-013-sem-c]] |
+| OP-200 | `defeito` | aberta | **movida** | T-049 (proposta 3 do executor agente-1, confirmada por agente-2) | 2026-08-19 | [[research/oportunidades/OP-200-m2-ec-logdetrend-cpp-produziu-os-quatro-theta-de-c-013-sem-c]] |
 | OP-201 | `registro` | aberta | **movida** | T-049 (proposta 4 do executor agente-1, confirmada por agente-2; conflito C3 de prova-contexto.md) | 2026-08-19 | [[research/oportunidades/OP-201-criterio-de-morte-de-t-049-preve-so-claim-vivo-substitui-ou-]] |
 | OP-202 | `registro` | aberta | **movida** | RC-T-049 (parecer bloqueante de agente-2 sobre RES-T-049) | 2026-08-19 | [[research/oportunidades/OP-202-a-convencao-da-coluna-evidencia-do-registry-nunca-foi-escrit]] |
 | OP-203 | `registro` | aberta | **movida** | montagem de T-052 (agente-1, montador-contexto): portao de precedencia do papel montador-contexto secao 2 | 2026-08-19 | [[research/oportunidades/OP-203-o-id-r-14-tem-tres-reivindicantes-distintos-e-nenhum-enactad]] |
@@ -283,6 +283,7 @@ não aferível por declaração. `movida` bloqueia a triagem até alguém reler 
 | OP-487 | `defeito` | aberta | — | Z-015 (fila de zeladoria, medido em T-078 por sub-agente-2-c em 2026-08-26) | 2026-08-27 | [[research/oportunidades/OP-487-diretor-md-secao-6-e-despertar-md-5-5-se-contradizem-o-porta]] |
 | OP-488 | `defeito` | aberta | — | T-116 | 2026-08-27 | [[research/oportunidades/OP-488-c1-admite-janela-com-n-0-em-algum-instante-em-11-pares-grade]] |
 | OP-489 | `defeito` | aberta | — | T-116 | 2026-08-27 | [[research/oportunidades/OP-489-o-objetivo-de-t-116-contradiz-a-si-mesmo-sobre-a-direcao-de-]] |
+| OP-490 | `defeito` | aberta | — | RC-T-049-r2 (revisao critica do conserto de T-049 por agente-2) | 2026-08-27 | [[research/oportunidades/OP-490-parsear-o-registry-pela-posicao-da-celula-nao-basta-celulas-]] |
 
 ## Aceitas
 

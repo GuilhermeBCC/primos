@@ -355,6 +355,81 @@ function arquivoDePapel(papel) {
   return fs.existsSync(alvo) ? path.join(PAPEIS, `${papel}.md`).split(path.sep).join("/") : null;
 }
 
+// NOMEACAO DE SUBATOR (DESPERTAR.md 5.6, item 1: "nunca reaproveite o nome de um subator
+// que ja transicionou"). Ate 2026-08-27 essa regra vivia SO em prosa: a string
+// `sub-<voce>-<letra>` aparecia uma unica vez no repositorio, dentro do `porque` que o pai
+// le, e nenhuma linha de codigo conferia o nome escolhido. O pai tambem nao tinha como
+// saber quais letras ja tinham queimado sem varrer o ledger inteiro — entao todo mundo
+// chutava `-a`.
+//
+// MEDIDO no ledger em 2026-08-27, antes deste conserto: 3 dos 13 nomes ja existentes
+// cobriam 8 rodadas em tarefas distintas — `sub-agente-2-a` em T-053, T-055, T-074 e T-107;
+// `sub-agente-1-a` em T-085 e T-107; `sub-agente-3-c` em T-040 e T-116. Dois contextos sob
+// um nome apagam no ledger a unica coisa que a separacao de atores mede.
+//
+// O conserto e tirar a contabilidade do modelo e devolve-la a quem ja tem o dado. A ordem
+// passa a trazer `subator` com o nome pronto, e o `porque` nomeia esse nome em vez de um
+// molde. Nao e validacao: e alocacao. Validar na transicao pegaria o erro so DEPOIS da
+// rodada inteira do subator, jogando o trabalho fora.
+const RX_ATOR_EVENTO = /^ator:\s*(\S+)\s*$/m;
+
+// Sequencia bijetiva base-26: a..z, aa..az, ba.. — nunca reaproveita e nunca acaba. As
+// letras ja queimadas do `agente-1` iam de `a` a `h`, entao o alfabeto simples ja estava
+// perto do fim e um estouro silencioso voltaria a colidir.
+function sufixoDeIndice(n) {
+  let s = "";
+  for (let i = n; i >= 0; i = Math.floor(i / 26) - 1) s = String.fromCharCode(97 + (i % 26)) + s;
+  return s;
+}
+
+// Todo nome de subator que o ledger conhece, venha de transicao (eventos/) ou de tentativa
+// e recusa (tentativas.jsonl). As duas contam: um subator que rodou e RECUSOU teve contexto
+// proprio igual, e reusar o nome dele funde os dois contextos do mesmo jeito. Le o texto cru
+// em vez de `readTask` porque so precisa da linha `ator:` e a varredura passa por todas as
+// tarefas vivas e mortas.
+function subatoresConhecidos(root) {
+  const vistos = new Set();
+  let dirs = [];
+  try {
+    dirs = fs.readdirSync(path.resolve(PROJECT_ROOT, root), { withFileTypes: true })
+      .filter((d) => d.isDirectory()).map((d) => d.name);
+  } catch { return vistos; }
+  for (const dir of dirs) {
+    const base = path.resolve(PROJECT_ROOT, root, dir);
+    const eventos = path.join(base, "eventos");
+    try {
+      for (const nome of fs.readdirSync(eventos)) {
+        if (!nome.endsWith(".md")) continue;
+        const m = RX_ATOR_EVENTO.exec(fs.readFileSync(path.join(eventos, nome), "utf8"));
+        if (m && m[1].startsWith("sub-")) vistos.add(m[1]);
+      }
+    } catch { /* tarefa sem eventos ainda: nada a colher */ }
+    try {
+      for (const l of fs.readFileSync(path.join(base, "tentativas.jsonl"), "utf8").split(/\r?\n/)) {
+        if (!l) continue;
+        try {
+          const ator = JSON.parse(l).ator;
+          if (typeof ator === "string" && ator.startsWith("sub-")) vistos.add(ator);
+        } catch { /* linha corrompida nao pode calar a varredura inteira */ }
+      }
+    } catch { /* tarefa sem tentativas: idem */ }
+  }
+  return vistos;
+}
+
+// Devolve o proximo nome livre para o pai, ou `null` quando o pai NAO pode gerar subator.
+// `null` nao e falha: e a profundidade 1 de 5.6 ("nao gera subator de subator"). Um ator que
+// sempre pode cunhar um juiz novo tem tentativas infinitas de julgamento, e ai a separacao
+// vira enfeite — entao um subator emparedado nao recebe nome nenhum, recebe 5.5.
+function nomearSubator(root, pai) {
+  if (!pai || pai.startsWith("sub-")) return null;
+  const usados = subatoresConhecidos(root);
+  for (let i = 0; ; i += 1) {
+    const nome = `sub-${pai}-${sufixoDeIndice(i)}`;
+    if (!usados.has(nome)) return nome;
+  }
+}
+
 // Quantas horas paradas valem um degrau de prioridade. Sem isto, prioridade nao ordena a
 // fila: ela apenas troca quem passa fome. Com a cota de migracao e prioridade fixa, um lote
 // de linhagem em prioridade alta nunca mais seria atendido enquanto houvesse pesquisa viva —
@@ -389,6 +464,9 @@ function congelamentoPesquisaAtivo(tarefasRoot) {
 }
 
 function servirEscalada(root, ator, recusadas, m) {
+  // Alocado UMA vez, aqui, e usado tanto no campo quanto na frase — se o `porque` e o campo
+  // pudessem divergir, o pai teria de escolher entre os dois e voltariamos ao chute.
+  const subator = m.esgotada ? nomearSubator(root, ator) : null;
   return {
     ordem: {
       tarefa: m.tarefa.id,
@@ -411,8 +489,13 @@ function servirEscalada(root, ator, recusadas, m) {
       // o proprio subator recusar. As tres saidas antigas seguem descritas para a faixa de
       // MURO, que e outra coisa e continua sendo problema de escopo.
       porque: m.esgotada
-        ? `${m.bateram.join(", ")} estao barrados por separacao em '${m.tarefa.status}' e nao sobrou ator elegivel: falta ATOR, nao falta trabalho. Gere um subator (DESPERTAR.md 5.6) com --ator sub-<voce>-<letra>, entregue a ele so a identidade, a pasta e o papel — nunca o veredito nem a prova escolhida — e deixe que ele meca e decida. Se ele recusar, a recusa vale e a rodada termina; nao gere outro para conseguir outra resposta`
+        ? (subator
+          ? `${m.bateram.join(", ")} estao barrados por separacao em '${m.tarefa.status}' e nao sobrou ator elegivel: falta ATOR, nao falta trabalho. Gere um subator (DESPERTAR.md 5.6) com --ator ${subator} — este nome, exatamente, e nao um que voce escolha: e o proximo livre no ledger, e reusar nome ja gasto funde dois contextos sob uma identidade. Entregue a ele so a identidade, a pasta e o papel — nunca o veredito nem a prova escolhida — e deixe que ele meca e decida. Se ele recusar, a recusa vale e a rodada termina; nao gere outro para conseguir outra resposta`
+          : `${m.bateram.join(", ")} estao barrados por separacao em '${m.tarefa.status}' e nao sobrou ator elegivel, MAS voce e um subator e a profundidade e 1 (DESPERTAR.md 5.6): voce nao cunha juiz novo. Faca o que 5.5 manda — registre a oportunidade e bloqueie a tarefa`)
         : `${m.bateram.join(", ")} receberam esta ordem em '${m.tarefa.status}' e o estado nao mudou: um terceiro executor produziria a terceira confirmacao do mesmo bloqueio. Saidas: reescopar, decompor em filhas, ou 'bloqueada' com --oportunidade`,
+      // O nome ja alocado, fora da prosa, para quem le a ordem como dado e nao como texto.
+      // Ausente (null) quando o pai nao pode gerar subator — ver `nomearSubator`.
+      subator,
       ator,
     },
     recusadas,
@@ -876,4 +959,4 @@ if (require.main === module) {
     .catch((e) => { console.error(`[DESPERTAR] ${e.message}`); process.exitCode = 1; });
 }
 
-module.exports = { ENVELHECIMENTO_HORAS, MONTAGEM_TTL_MS, PRIORIDADE, TETO_OPORTUNIDADES_NA_ORDEM, congelamentoPesquisaAtivo, despertar, oportunidadesDaOrdem, oportunidadesDaOrdemComTeto, prioridadeEfetiva, selecionar };
+module.exports = { ENVELHECIMENTO_HORAS, MONTAGEM_TTL_MS, PRIORIDADE, TETO_OPORTUNIDADES_NA_ORDEM, congelamentoPesquisaAtivo, despertar, nomearSubator, oportunidadesDaOrdem, oportunidadesDaOrdemComTeto, prioridadeEfetiva, selecionar, subatoresConhecidos };

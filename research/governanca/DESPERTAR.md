@@ -56,7 +56,8 @@ npm run research:despertar -- --ator <SEU ATOR> --reservar
 ```
 
 A saída traz `ordem` com: `tarefa` (ou `lab`), `papel`, `arquivo_do_papel`, `pasta`,
-`proximo_estado`, `porque` e `oportunidades`.
+`proximo_estado`, `porque` e `oportunidades`. Numa ordem de escalada por esgotamento vem
+também `subator`, com o nome já alocado — ver §5.6.
 
 **`oportunidades` são achados abertos que alcançam esta ordem, e você tem de lê-los.** Cada
 um traz `id`, `arquivo`, `titulo` e `porque` — este último dizendo por qual dos dois sinais
@@ -206,9 +207,23 @@ e corrigiu três afirmações erradas de quem o instruiu. Nenhum dos dois carimb
 
 ### Como
 
-1. **Nome**: `sub-<seu ator>-<letra>` — `sub-agente-1-a`, `sub-agente-2-a`. A procedência
-   fica legível no ledger e dois pais nunca colidem. Nunca reaproveite o nome de um subator
-   que já transicionou, e nunca use o de outro agente;
+1. **Nome**: **a ordem já traz, no campo `subator`, o nome que você deve usar.** Copie-o.
+   Não invente letra: o campo é o próximo `sub-<seu ator>-<letra>` livre, calculado varrendo
+   os eventos e as tentativas de todas as tarefas, e a procedência fica legível no ledger sem
+   que dois pais colidam.
+
+   **Isto virou código em 2026-08-27 porque a prosa não segurava.** A regra "nunca reaproveite
+   o nome de um subator que já transicionou" existia só aqui, nenhuma linha a conferia, e o pai
+   não tinha como saber quais letras já tinham queimado sem varrer o ledger — então todos
+   chutavam `-a`. Medido no dia do conserto: 3 dos 13 nomes cobriam 8 rodadas em tarefas
+   distintas — `sub-agente-2-a` em `T-053`, `T-055`, `T-074` e `T-107`; `sub-agente-1-a` em
+   `T-085` e `T-107`; `sub-agente-3-c` em `T-040` e `T-116`. O `agente-1` já tinha gasto de
+   `a` a `h` e o chute seguinte foi `-a` de novo. Dois contextos sob um nome apagam no ledger
+   a única coisa que a separação mede, e alocar é mais barato que validar: uma validação na
+   transição só pegaria o erro depois da rodada inteira do subator, jogando o trabalho fora.
+
+   Se `subator` vier `null`, **você é um subator** e a profundidade é 1: não cunhe ninguém,
+   vá para §5.5. Nunca use o nome de outro agente;
 2. **O que você entrega a ele**: a identidade, o caminho da tarefa, e o ponteiro para este
    contrato e para o arquivo do papel dele. **Nada mais**;
 3. **O que você diz por escrito**: que recusar é resultado legítimo, e que transição terminal

@@ -15,7 +15,7 @@ const path = require("node:path");
 const test = require("node:test");
 const { acquireLease, readLease, releaseLease, renewLease } = require("../ferramentas/lease.js");
 const { atoresDe, createTask, ESTADOS_VIVOS, EXECUCAO_CLAIM_TTL_MS, leaseAtiva, listTasks, parseFlags, readTask, recoverTask, taskContractDigest, transitionTask } = require("../ferramentas/tarefas.js");
-const { despertar, prioridadeEfetiva, selecionar } = require("../ferramentas/despertar.js");
+const { despertar, nomearSubator, prioridadeEfetiva, selecionar } = require("../ferramentas/despertar.js");
 const { classeDaOportunidade, planejar, triar } = require("../ferramentas/planejar.js");
 const { aferir, digestDe, formatarDeclaracao, resumo } = require("../ferramentas/evidencia.js");
 const { caminhoLegado, raizLegada } = require("../../lib/legado.js");
@@ -3768,4 +3768,63 @@ test("Z-010: porta batida no --reservar devolve a ordem sem reserva, e nao mata 
   const depois = await despertar({ root, ator: "critico-b", reservar: true });
   assert.equal(depois.ordem.reserva_recusada, undefined);
   assert.equal(readTask(root, "T-710").state.status, "em_revisao");
+});
+
+// A nomeacao de subator saiu da prosa e virou alocacao (2026-08-27). O teste existe porque a
+// falha anterior era exatamente "a regra estava escrita e ninguem a conferia": deixa-la de
+// novo sem asercao repetiria a causa, nao so o efeito.
+test("subator: a ordem de esgotamento aloca o proximo nome livre, e o pai nao escolhe", async () => {
+  const raiz = fs.mkdtempSync(path.join(os.tmpdir(), "research-subator-"));
+  const root = path.join(raiz, "tarefas");
+  fs.mkdirSync(root, { recursive: true });
+  try {
+    // Mesmo fixture do muro de OP-453: T-800 emparedada em `montando_contexto` com dono
+    // `agente-1`, e T-801 servivel atras dela para o teste nao cair nos degraus finais de
+    // `selecionar()`, que leem o repositorio real.
+    const comum = { morte: "criterio de teste: a asercao seguinte nao se sustenta", role: "agente-cientifico", objective: "o", instructions: "i" };
+    await createTask(root, { ...comum, id: "T-800", title: "Tarefa impossivel como escrita" });
+    await transitionTask(root, "T-800", "contexto_pendente", { reason: "f" });
+    await transitionTask(root, "T-800", "montando_contexto", { reason: "f", ator: "agente-1" });
+    await createTask(root, { ...comum, id: "T-801", title: "Tarefa servivel depois do muro" });
+    await transitionTask(root, "T-801", "contexto_pendente", { reason: "f" });
+
+    // Dois barrados distintos formam o esgotamento para eles.
+    await despertar({ root, ator: "agente-2" });
+    await despertar({ root, ator: "agente-3" });
+
+    let r = await despertar({ root, ator: "agente-2" });
+    assert.equal(r.ordem.papel, "diretor", "esgotamento sobe ao diretor");
+    assert.equal(r.ordem.subator, "sub-agente-2-a", "ledger limpo: a primeira letra e 'a'");
+    assert.match(r.ordem.porque, /--ator sub-agente-2-a/, "a frase nomeia o nome alocado, nao um molde");
+    assert.doesNotMatch(r.ordem.porque, /<letra>/, "molde que obriga o pai a chutar nao volta");
+
+    // O nome queima ao ser USADO. Ate 2026-08-27 nada registrava isso, e `sub-agente-2-a`
+    // rodou quatro tarefas distintas (T-053, T-055, T-074, T-107) sob uma identidade so.
+    await createTask(root, { ...comum, id: "T-802", title: "Tarefa que o subator toca" });
+    await transitionTask(root, "T-802", "contexto_pendente", { reason: "f" });
+    await transitionTask(root, "T-802", "montando_contexto", { reason: "f", ator: "sub-agente-2-a" });
+
+    r = await despertar({ root, ator: "agente-2" });
+    assert.equal(r.ordem.subator, "sub-agente-2-b", "nome ja gasto no ledger nunca reaparece");
+
+    // Recusa tambem queima: um subator que rodou e disse nao teve contexto proprio igual, e
+    // reusar o nome funde os dois contextos do mesmo jeito que uma transicao fundiria.
+    fs.appendFileSync(
+      path.join(root, "T-801", "tentativas.jsonl"),
+      `${JSON.stringify({ ator: "sub-agente-2-b", estado: "contexto_pendente", recusa: true })}\n`,
+      "utf8",
+    );
+    r = await despertar({ root, ator: "agente-2" });
+    assert.equal(r.ordem.subator, "sub-agente-2-c", "tentativa e recusa contam junto com os eventos");
+
+    // Profundidade 1 (DESPERTAR.md 5.6): um subator nao cunha juiz novo. `null` codifica
+    // isso no campo, e o `porque` manda para 5.5 em vez de mandar gerar.
+    assert.equal(nomearSubator(root, "sub-agente-2-a"), null);
+    assert.equal(nomearSubator(root, ""), null);
+
+    // Pais distintos nunca colidem, e cada um conta so as proprias letras.
+    assert.equal(nomearSubator(root, "agente-9"), "sub-agente-9-a");
+  } finally {
+    fs.rmSync(raiz, { recursive: true, force: true });
+  }
 });

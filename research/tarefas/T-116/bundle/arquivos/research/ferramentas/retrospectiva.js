@@ -1,0 +1,873 @@
+#!/usr/bin/env node
+// research-meta
+// id: research.ferramentas.retrospectiva
+// tipo_documento: evidencia.codigo
+// estado_documental: ativo
+// autoria: Guilherme Farias Lima
+// criado_em: 2026-08-12
+// atualizado_em: 2026-08-15
+"use strict";
+
+// Mede o proprio fluxo. E a peca que separa um sistema que RODA de um que MELHORA: sem ela,
+// um planejador que formula mal ou um diretor que abre lab sem rota erram indefinidamente, e
+// o erro so aparece como fila que nao anda.
+//
+// A medida central e uma distincao que o resto da arquitetura ja tornou registravel:
+//
+//   morreu PELO CRITERIO      a tarefa mediu o que prometeu e o efeito nao estava la.
+//                             Isso e RESULTADO, e uma taxa saudavel dele e sinal de que os
+//                             criterios de morte tem dente.
+//   morreu SEM criterio       a tarefa nao chegou a testar o que prometia. Defeito de
+//                             formulacao — de quem escreveu a tarefa, nao de quem executou.
+//
+// `DEC-004` ja avisava: se a taxa de morte pelo criterio for zero, o criterio e decorativo.
+// Esta ferramenta e o que torna essa frase verificavel em vez de retorica.
+//
+// Ela NAO conserta nada. Mede, e registra oportunidade quando o padrao passa do limiar —
+// consertar e de quem tem o papel.
+//
+// Desde 2026-08-14 ela tambem emite o PULSO DA PESQUISA (protocolo pulso-da-pesquisa.md):
+// o fluxo e meio, e um sistema pode passar em toda medida de fluxo enquanto zera a ciencia.
+// O pulso mede o fim — hipoteses testadas, movimento epistemologico, labs vivos — e a regra
+// do vazio do protocolo dispara por ele.
+
+const fs = require("node:fs");
+const path = require("node:path");
+const { dataLocal, listMarkdownFiles, parseMarkdownFile } = require("./metadata");
+const { listTasks, readTask } = require("./tarefas");
+const { alvoCobre, bloqueios } = require("./revisao-critica");
+const { ler: lerLabs } = require("./labs");
+const { createOpportunity, listOpportunities } = require("./oportunidades");
+
+const PROJECT_ROOT = path.resolve(__dirname, "..", "..");
+const RAIZ_TAREFAS = path.join("research", "tarefas");
+const TERMINAIS = new Set(["concluida", "falhou", "cancelada"]);
+
+// Limiares. Sao julgamento declarado, nao lei — mas ficam no codigo para que mudar a regua
+// seja um ato visivel em vez de uma leitura generosa do relatorio.
+const LIMIARES = {
+  // Nenhuma morte pelo criterio depois de N falhas: os criterios nao estao mordendo.
+  falhasSemNenhumaPorCriterio: 3,
+  // Maioria das falhas sem chegar a testar: quem formula esta errando.
+  fracaoMaFormulacao: 0.5,
+  // Parecer bloqueante parado: o trabalho a jusante se acumula sobre algo contestado.
+  bloqueiosAbertos: 3,
+  // Lab aberto sem objeto: o diretor foi chamado e nao formulou, ou nunca foi chamado.
+  labsSemObjeto: 5,
+  // Horas paradas no mesmo estado sem transicao. Nao e "tarefa demorada": e tarefa que nao
+  // ANDA, que e diferente e e o unico dos dois que a fila consegue ver.
+  horasParadaViva: 72,
+  // Quantas precisam estar paradas para o padrao deixar de ser azar e virar gargalo.
+  tarefasParadas: 3,
+  // Janela da espera RECENTE, em dias. `media_horas` e cumulativa vitalicia (OP-225) e nao
+  // serve de gatilho: o denominador so cresce, entao ela amortece por construcao. A janela
+  // conta so as passagens que FECHARAM nela, e por isso o denominador nao herda a historia.
+  // 2d e escolha POS-HOC, e nao calibracao validada. Ela saiu de varrer 0,5/1/2/3/5/7/10d
+  // contra os oito pontos de RES-T-047 secao 4 DEPOIS de ver a varredura, sobre os mesmos oito
+  // pontos que a validam: W>=5d cobre 40 a 61 das 71 passagens e a serie recai na faixa da
+  // cumulativa (amplitude 2,4x contra 3,7x); W=1d cai a n=1 num dos pontos, pequeno demais
+  // para media; W=2d mantem n entre 14 e 22 e amplitude 4,4x. A propria entrega que a produziu
+  // declara isso como sua limitacao principal (RES-T-072 secao 12 item 1).
+  // T-106 tentou refazer a escolha FORA da amostra e NAO conseguiu: nos cinco instantes de
+  // 12:00Z de 20 a 24/ago, W=0,5d tem mediana de n = 0 e W=1d mediana 6, ambos abaixo do piso
+  // de 10 fechamentos por janela que o criterio de morte pre-registrado exigia, e a tarefa
+  // falhou por FALTA DE DADO (medianas 3 e 6 numa grade de 6 em 6h com 21 instantes: o
+  // veredito nao e do passo da grade). O valor 2 permanece por ausencia de razao medida para
+  // troca-lo, e nao por ter passado em validacao fora da amostra.
+  // Medido em T-072 (dentro da amostra) e em T-106 (tentativa fora da amostra, RES-T-106).
+  janelaRecenteDias: 2,
+  // Gatilho por RAZAO, e nao por hora absoluta: quantas vezes a espera recente supera a
+  // cumulativa do mesmo estado. Razao e livre de escala, entao nao precisa ser reajustada
+  // quando o repositorio envelhece — que e exatamente o defeito de um corte em horas.
+  razaoEsperaRecente: 1.5,
+  // Piso de amostra: media sobre menos de 5 fechamentos nao e taxa, e ruido de uma tarefa so.
+  passagensRecentesMin: 5,
+};
+
+function eventosDe(root, id) {
+  try { return readTask(root, id).events; } catch { return []; }
+}
+
+const HORA = 3_600_000;
+const horas = (ms) => Math.round((ms / HORA) * 10) / 10;
+const JANELA_RECENTE_MS = LIMIARES.janelaRecenteDias * 24 * HORA;
+
+// Vazao. Ate aqui a retrospectiva media se o fluxo estava CORRETO — falha por criterio contra
+// ma formulacao, lab orfao, parecer parado — e nada sobre se ele estava ANDANDO. Sem isto,
+// "o fluxo esta otimizado?" so se respondia lendo codigo, e nao com dado deste repositorio.
+//
+// A cadeia de eventos ja tinha tudo: cada transicao carrega `at`, entao o tempo em cada
+// estado e a diferenca entre transicoes consecutivas. Nao foi preciso instrumentar nada —
+// so parar de jogar fora o que a cadeia ja registrava.
+//
+// Duas medidas distintas, e confundi-las e o erro classico:
+//   ESPERA POR ESTADO   quanto tempo o trabalho passou parado em cada estado. Mede gargalo.
+//   PARADA AGORA        ha quanto tempo a tarefa viva nao transiciona. Mede o que esta preso.
+function medirVazao(root, tarefas, agora) {
+  const porEstado = new Map();
+  const paradas = [];
+  const concluidas = [];
+
+  for (const t of tarefas) {
+    const ev = eventosDe(root, t.id);
+    if (!ev.length) continue;
+    for (let i = 0; i < ev.length - 1; i += 1) {
+      const estado = i === 0 ? "criada" : ev[i].payload?.estado_destino;
+      const dt = Date.parse(ev[i + 1].at) - Date.parse(ev[i].at);
+      if (!estado || !Number.isFinite(dt) || dt < 0) continue;
+      const acc = porEstado.get(estado) || { estado, total_ms: 0, passagens: 0, recente_ms: 0, recentes: 0 };
+      acc.total_ms += dt; acc.passagens += 1;
+      // Janela por instante de FECHAMENTO: a passagem entra na taxa recente quando terminou
+      // de esperar, nao quando comecou. Intervalo aberto de tarefa viva fica de fora de
+      // proposito — ele nunca fechou, e incluir acrescimo de intervalo ainda aberto e o
+      // defeito que OP-225 mede na serie dhoras/dpassagens. Quem ve tarefa viva presa e o
+      // achado 'fila-parada', sobre a populacao disjunta de `paradas` (OP-223).
+      const fim = Date.parse(ev[i + 1].at);
+      if (fim > agora - JANELA_RECENTE_MS && fim <= agora) { acc.recente_ms += dt; acc.recentes += 1; }
+      porEstado.set(estado, acc);
+    }
+    const ultimo = Date.parse(ev.at(-1).at);
+    if (TERMINAIS.has(t.status)) {
+      const total = ultimo - Date.parse(ev[0].at);
+      if (Number.isFinite(total) && total >= 0) concluidas.push({ id: t.id, horas: horas(total), eventos: ev.length });
+    } else if (Number.isFinite(ultimo)) {
+      // Estado atual conta o tempo aberto: uma tarefa parada ha 5 dias nao aparece na soma
+      // por estado se a gente so contar transicoes fechadas, e ela e justamente a que importa.
+      const aberto = Math.max(0, agora - ultimo);
+      const acc = porEstado.get(t.status) || { estado: t.status, total_ms: 0, passagens: 0, recente_ms: 0, recentes: 0 };
+      acc.total_ms += aberto; acc.passagens += 1;
+      porEstado.set(t.status, acc);
+      paradas.push({ id: t.id, estado: t.status, horas: horas(aberto), eventos: ev.length });
+    }
+  }
+
+  paradas.sort((a, b) => b.horas - a.horas);
+  const espera = [...porEstado.values()]
+    .map((x) => ({
+      estado: x.estado,
+      horas: horas(x.total_ms),
+      passagens: x.passagens,
+      media_horas: horas(x.total_ms / x.passagens),
+      // Espera media das passagens fechadas na janela. `null` quando nada fechou nela: e
+      // ausencia de medida, e nao zero — zero diria "esperou 0h", que e outra afirmacao.
+      media_recente_horas: x.recentes ? horas(x.recente_ms / x.recentes) : null,
+      passagens_recentes: x.recentes,
+    }))
+    .sort((a, b) => b.horas - a.horas);
+
+  return {
+    espera_por_estado: espera,
+    gargalo: espera[0] || null,
+    paradas,
+    parada_mais_antiga: paradas[0] || null,
+    concluidas: {
+      total: concluidas.length,
+      mediana_horas: mediana(concluidas.map((c) => c.horas)),
+      mediana_eventos: mediana(concluidas.map((c) => c.eventos)),
+    },
+  };
+}
+
+function mediana(valores) {
+  if (!valores.length) return null;
+  const v = [...valores].sort((a, b) => a - b), m = Math.floor(v.length / 2);
+  return v.length % 2 ? v[m] : Math.round(((v[m - 1] + v[m]) / 2) * 10) / 10;
+}
+
+const DIA = 24 * HORA;
+
+// Pulso da pesquisa (pulso-da-pesquisa.md). O periodo e "desde o pulso anterior", e o pulso
+// anterior vive na propria projecao: a marca legivel por maquina no rodape da secao. Sem
+// marca no anterior — primeiro pulso, ou retrospectiva pre-pulso — a regra do vazio nao tem
+// como contar dois consecutivos, e nao dispara. Isso e deliberado: a regra exige DOIS zeros
+// MEDIDOS, e zero nao-medido nao e zero.
+function pulsoAnterior(hoje) {
+  const dir = path.join(PROJECT_ROOT, "research", "projecoes");
+  if (!fs.existsSync(dir)) return null;
+  const datas = fs.readdirSync(dir)
+    .map((n) => n.match(/^retrospectiva-(\d{4}-\d{2}-\d{2})\.md$/))
+    .filter(Boolean).map((x) => x[1]).filter((d) => d < hoje).sort();
+  if (!datas.length) return null;
+  let hipoteses = null;
+  try {
+    const marca = fs.readFileSync(path.join(dir, `retrospectiva-${datas.at(-1)}.md`), "utf8")
+      .match(/<!-- pulso hipoteses_testadas=(\d+)/);
+    if (marca) hipoteses = Number(marca[1]);
+  } catch { /* projecao ilegivel: validar.js reporta */ }
+  return { data: datas.at(-1), hipoteses };
+}
+
+// A regra do vazio (`pulso-da-pesquisa.md` §3) tem consequencia AUTOMATICA na ordem de
+// escolha do planejador, entao precisa ser legivel de FORA deste modulo. Mora aqui, e nao em
+// `planejar.js`, porque quem sabe ler um pulso e quem os escreve: um segundo leitor do
+// marcador divergiria deste na primeira mudanca de formato. Foi exatamente o que aconteceu
+// em 2026-08-15 entre `historico.js` e a copia do parser dentro de `validar.js`.
+function ultimosPulsos(limite = 2) {
+  const dir = path.join(PROJECT_ROOT, "research", "projecoes");
+  if (!fs.existsSync(dir)) return [];
+  return fs.readdirSync(dir)
+    .map((n) => n.match(/^retrospectiva-(\d{4}-\d{2}-\d{2})\.md$/))
+    .filter(Boolean).map((x) => x[1]).sort()
+    .map((data) => {
+      let hipoteses = null;
+      try {
+        const marca = fs.readFileSync(path.join(dir, `retrospectiva-${data}.md`), "utf8")
+          .match(/<!-- pulso hipoteses_testadas=(\d+)/);
+        if (marca) hipoteses = Number(marca[1]);
+      } catch { /* projecao ilegivel: validar.js reporta */ }
+      return { data, hipoteses };
+    })
+    .filter((p) => p.hipoteses !== null)
+    .slice(-limite);
+}
+
+// Em vigor exige DOIS pulsos medidos e consecutivos com zero. Um pulso so nao basta, e
+// ausencia de pulso tampouco: a regra inverte a ordem de escolha do planejador, e inverter
+// por falta de dado seria a mesma falha que ela existe para acusar.
+function regraDoVazio() {
+  const pulsos = ultimosPulsos(2);
+  const emVigor = pulsos.length === 2 && pulsos.every((p) => p.hipoteses === 0);
+  return { emVigor, pulsos };
+}
+
+function medirPulso(root, tarefas, oportunidades, agora, hoje, bloqueados = new Set()) {
+  const anterior = pulsoAnterior(hoje);
+  // A data civil do projeto e -03:00 (metadata.js, FUSO_MINUTOS). Date.parse("YYYY-MM-DD")
+  // sozinho daria meia-noite UTC e roubaria 3h da fronteira do periodo.
+  const inicio = anterior ? Date.parse(`${anterior.data}T00:00:00-03:00`) : null;
+
+  const noPeriodo = (t) => {
+    if (inicio === null) return true; // primeiro pulso: o periodo e toda a historia, e a projecao declara
+    const ev = eventosDe(root, t.id);
+    const ultimo = ev.length ? Date.parse(ev.at(-1).at) : NaN;
+    return Number.isFinite(ultimo) && ultimo >= inicio;
+  };
+
+  const terminais = tarefas.filter((t) => TERMINAIS.has(t.status) && noPeriodo(t));
+  const porClasse = {};
+  for (const t of terminais) {
+    const k = t.classe || "sem_classe";
+    porClasse[k] = (porClasse[k] || 0) + 1;
+  }
+
+  // Hipotese testada: tarefa de classe `pesquisa` terminal que respondeu a propria pergunta —
+  // concluida, ou falhou PELO criterio de morte. Resultado negativo e resultado; `cancelada`
+  // e ma formulacao nao respondem nada. E terminal com parecer bloqueante aberto NAO conta:
+  // resposta em disputa nao e resposta — vira `contestada`, visivel mas fora do numero que a
+  // regra do vazio le. A primeira medicao real ja mordeu isto: T-033 contou como testada no
+  // mesmo relatorio que a listava entre os quatro bloqueios abertos.
+  // OP-114: `classe` e cota operacional (schema de tarefa), nao tipo epistemologico. O
+  // planejador antigo carimbou `pesquisa` inclusive nas tarefas vindas de OPs de defeito.
+  // Sem reescrever projecoes e bundles historicos, a proveniencia explicita nas instrucoes
+  // permite excluir esses consertos. Tarefa de pesquisa criada diretamente, sem OP, conserva
+  // o comportamento historico; so uma origem conhecida e nao-cientifica a exclui.
+  const tipoPorOp = new Map(oportunidades.map((o) => [o.id, o.tipo]));
+  const origemDaTarefa = (t) => {
+    try {
+      const arquivo = path.join(path.resolve(root), t.id, "tarefa.md");
+      const texto = fs.readFileSync(arquivo, "utf8");
+      return texto.match(/Oportunidade de origem:[^\n]*\((OP-\d+)\)/)?.[1] || null;
+    } catch { return null; }
+  };
+  const respondidas = terminais.filter((t) => {
+    if (t.classe !== "pesquisa") return false;
+    const origem = origemDaTarefa(t);
+    if (origem && tipoPorOp.has(origem) && tipoPorOp.get(origem) !== "pesquisa") return false;
+    if (t.status === "concluida") return true;
+    if (t.status !== "falhou") return false;
+    const ev = eventosDe(root, t.id).filter((e) => e.payload?.estado_destino === "falhou").at(-1);
+    return ev?.payload?.por_criterio_de_morte === "sim";
+  });
+  // Cobertura por alvoCobre, nao por igualdade: parecer em lote (T-008..T-015) e formato
+  // real deste repositorio, e Set.has nao enxerga faixa.
+  const bloqueada = (t) => [...bloqueados].some((alvo) => alvoCobre(alvo, t.id));
+  const hipoteses = respondidas.filter((t) => !bloqueada(t));
+  const contestadas = respondidas.filter(bloqueada);
+
+  // Movimento epistemologico: cada linha de propriedade.log.md e um lote registrado de
+  // mudanca de fase ou estado. Conta-se o registro; intencao sem registro nao conta.
+  const movimentos = [];
+  let movimentosSemData = 0;
+  try {
+    const txt = fs.readFileSync(path.join(PROJECT_ROOT, "research", "migracao", "propriedade.log.md"), "utf8");
+    for (const linha of txt.split("\n")) {
+      const c = linha.split("|").map((x) => x.trim());
+      if (c.length < 9 || !/^\d+$/.test(c[1])) continue; // linha completa: 2 bordas + 7 celulas
+      // Data ilegivel ("undefined", defeito do escritor) nao se descarta em silencio: sem
+      // data nao ha periodo, entao conta a parte, sempre — numero suspeito nunca vira
+      // omissao (AGENTS.md 2.4). A primeira medicao publicou 3 onde o log tinha 9.
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(c[2])) { movimentosSemData += 1; continue; }
+      if (anterior && c[2] < anterior.data) continue; // datas civis comparam como texto
+      movimentos.push({ data: c[2], tipo: c[5] });
+    }
+  } catch { /* sem manifesto de propriedade: nada a contar */ }
+
+  // Atividade de lab: a ultima entrada datada do lab.log.md. Arquivo mexido sem entrada de
+  // historico nao conta — mudanca sem historico ja e defeito por outro protocolo.
+  const labs = lerLabs();
+  const ativos = labs.filter((l) => {
+    try {
+      const txt = fs.readFileSync(path.join(PROJECT_ROOT, l.arquivo.replace(/lab\.md$/, "lab.log.md")), "utf8");
+      const datas = [...txt.matchAll(/^\|\s*\d+\s*\|\s*(\d{4}-\d{2}-\d{2})\s*\|/gm)].map((x) => x[1]);
+      return datas.length > 0 && (!anterior || datas.at(-1) >= anterior.data);
+    } catch { return false; }
+  });
+
+  const pesquisaOPs = oportunidades.filter((o) => o.tipo === "pesquisa");
+  const abertas = pesquisaOPs.filter((o) => o.estado === "aberta");
+  const idades = abertas
+    .map((o) => (o.criado_em ? Math.round((agora - Date.parse(o.criado_em)) / DIA) : null))
+    .filter((x) => Number.isFinite(x));
+
+  return {
+    periodo: { inicio: anterior ? anterior.data : null, fim: hoje },
+    hipoteses_testadas: hipoteses.map((t) => ({ id: t.id, status: t.status })),
+    contestadas: contestadas.map((t) => ({ id: t.id, status: t.status })),
+    terminais_por_classe: Object.entries(porClasse).sort((a, b) => b[1] - a[1]).map(([classe, n]) => ({ classe, n })),
+    movimentos_epistemologicos: movimentos.length,
+    movimentos_sem_data: movimentosSemData,
+    labs_ativos: { n: ativos.length, total: labs.length, ids: ativos.map((l) => l.id) },
+    oportunidades_pesquisa: {
+      abertas: abertas.length,
+      aceitas: pesquisaOPs.filter((o) => o.estado === "aceita" || o.estado === "em_tarefa").length,
+      idade_mediana_dias: mediana(idades),
+    },
+    hipoteses_pulso_anterior: anterior ? anterior.hipoteses : null,
+  };
+}
+
+function medir(options = {}) {
+  const root = options.root || RAIZ_TAREFAS;
+  const agora = options.agora ? Date.parse(options.agora) : Date.now();
+  const tarefas = listTasks(root);
+  const porEstado = {};
+  for (const t of tarefas) porEstado[t.status] = (porEstado[t.status] || 0) + 1;
+
+  const falhas = [];
+  for (const t of tarefas.filter((x) => x.status === "falhou")) {
+    const ev = eventosDe(root, t.id).filter((e) => e.payload?.estado_destino === "falhou").at(-1);
+    falhas.push({
+      id: t.id,
+      lab: t.lab || null,
+      porCriterio: ev?.payload?.por_criterio_de_morte === "sim",
+      oportunidade: ev?.payload?.oportunidade || null,
+      motivo: ev?.payload?.motivo || "",
+    });
+  }
+  const porCriterio = falhas.filter((f) => f.porCriterio);
+  const maFormulacao = falhas.filter((f) => !f.porCriterio);
+
+  const labs = lerLabs();
+  const semObjeto = labs.filter((l) => {
+    try { return /Objeto nao declarado/.test(fs.readFileSync(path.join(PROJECT_ROOT, l.arquivo), "utf8")); }
+    catch { return false; }
+  });
+
+  // Falha absorvida: o lab registrou a tecnica descartada nomeando a tarefa. Falha que nao
+  // foi absorvida e conhecimento que o sistema pagou para obter e nao guardou.
+  const naoAbsorvidas = falhas.filter((f) => {
+    if (!f.lab) return false;
+    const lab = labs.find((l) => l.id === f.lab);
+    if (!lab) return true;
+    try { return !fs.readFileSync(path.join(PROJECT_ROOT, lab.arquivo), "utf8").includes(f.id); }
+    catch { return true; }
+  });
+
+  const oportunidades = [];
+  const dirOP = path.join(PROJECT_ROOT, "research", "oportunidades");
+  if (fs.existsSync(dirOP)) {
+    for (const a of listMarkdownFiles(dirOP)) {
+      if (a.endsWith(".log.md")) continue;
+      try {
+        const m = parseMarkdownFile(a).metadata || {};
+        if (m.tipo_documento === "investigacao.oportunidade") oportunidades.push({ id: String(m.id), estado: String(m.estado), tipo: String(m.tipo || ""), classe: m.classe_defeito ? String(m.classe_defeito) : null, destino: m.destino ? String(m.destino) : "tarefa", criado_em: m.criado_em ? String(m.criado_em) : null, origem: m.origem ? String(m.origem) : "" });
+      } catch { /* ignorado: validar.js ja reporta arquivo ilegivel */ }
+    }
+  }
+
+  const hoje = dataLocal();
+  const bloqueiosLista = [...bloqueios(PROJECT_ROOT)].map(([alvo, lista]) => ({ alvo, pareceres: lista.length }));
+  return {
+    data: hoje,
+    pulso: medirPulso(root, tarefas, oportunidades, agora, hoje, new Set(bloqueiosLista.map((b) => b.alvo))),
+    tarefas: { total: tarefas.length, porEstado },
+    falhas: {
+      total: falhas.length,
+      por_criterio: porCriterio.length,
+      ma_formulacao: maFormulacao.length,
+      nao_absorvidas_pelo_lab: naoAbsorvidas.map((f) => ({ id: f.id, lab: f.lab })),
+    },
+    // Transicao que era valida quando aconteceu e nao existe mais no `NEXT`. Nao e defeito
+    // da tarefa: e a regua tendo mudado depois. Vale medir porque acumular muitas significa
+    // que a maquina de estados esta girando mais rapido que o trabalho.
+    vazao: medirVazao(root, tarefas, agora),
+    nao_aplicado: medirNaoAplicado(oportunidades, root, tarefas, agora),
+    transicoes_historicas: tarefas.reduce((n, t) => n + (t.transicoes_historicas || []).length, 0),
+    bloqueios: bloqueiosLista,
+    labs: { total: labs.length, abertos: labs.filter((l) => l.estado_lab === "aberta" || l.estado_lab === "em_curso").length, sem_objeto: semObjeto.length },
+    oportunidades: {
+      total: oportunidades.length,
+      abertas: oportunidades.filter((o) => o.estado === "aberta").length,
+      para_lab: oportunidades.filter((o) => o.destino === "lab" && o.estado !== "encerrada").length,
+      // Agregacao por CLASSE, e `nao_classificada` aparece explicito em vez de sumir. Fingir
+      // cobertura total sobre defeito encerrado antes do campo existir seria atribuir causa que
+      // ninguem observou.
+      por_classe: (() => {
+        const vivos = oportunidades.filter((o) => o.tipo === "defeito" && !["encerrada", "recusada"].includes(o.estado));
+        const m = {};
+        for (const o of vivos) { const k = o.classe || "nao_classificada"; m[k] = (m[k] || 0) + 1; }
+        return Object.entries(m).sort((a, b) => b[1] - a[1]).map(([classe, n]) => ({ classe, n }));
+      })(),
+    },
+  };
+}
+
+// Achado e o que vira acao. Cada um nomeia o limiar que cruzou e QUEM conserta — retrospectiva
+// que aponta problema sem dono produz relatorio, nao melhoria.
+function achados(m) {
+  const saida = [];
+  const f = m.falhas;
+  if (f.total >= LIMIARES.falhasSemNenhumaPorCriterio && f.por_criterio === 0) {
+    saida.push({
+      chave: "criterio-decorativo", tipo: "defeito", severidade: "alta", dono: "planejador e diretor",
+      texto: `${f.total} tarefas falharam e NENHUMA morreu pelo proprio criterio. O criterio de morte esta decorativo: se ele nunca dispara, nao esta medindo nada. Quem formula tarefa precisa escrever criterio que possa de fato ser atingido.`,
+    });
+  }
+  if (f.total && f.ma_formulacao / f.total >= LIMIARES.fracaoMaFormulacao) {
+    saida.push({
+      chave: "ma-formulacao", tipo: "defeito", severidade: "alta", dono: "quem formula a tarefa",
+      texto: `${f.ma_formulacao} de ${f.total} falhas nao chegaram a testar o que prometiam. Isso e defeito de formulacao, nao de execucao, e cada uma consumiu um ciclo de montagem, execucao e revisao antes de aparecer.`,
+    });
+  }
+  if (f.nao_absorvidas_pelo_lab.length) {
+    saida.push({
+      chave: "falha-nao-absorvida", tipo: "defeito", severidade: "media", dono: "diretor do lab",
+      texto: `${f.nao_absorvidas_pelo_lab.length} falha(s) nao foram absorvidas pelo lab: ${f.nao_absorvidas_pelo_lab.map((x) => `${x.id}->${x.lab}`).join(", ")}. Enquanto a tecnica nao entrar em 'Tecnicas descartadas', o proximo diretor pode repetir a tentativa — o sistema pagou pela informacao e nao guardou.`,
+    });
+  }
+  if (m.bloqueios.length >= LIMIARES.bloqueiosAbertos) {
+    saida.push({
+      chave: "bloqueios-abertos", tipo: "defeito", severidade: "alta", dono: "quem consegue produzir o artefato",
+      texto: `${m.bloqueios.length} entidade(s) com parecer bloqueante aberto: ${m.bloqueios.map((b) => b.alvo).join(", ")}. Trabalho a jusante segue se apoiando no que esta contestado.`,
+    });
+  }
+  if (m.labs.sem_objeto >= LIMIARES.labsSemObjeto) {
+    saida.push({
+      chave: "labs-sem-objeto", tipo: "registro", severidade: "media", dono: "diretor",
+      texto: `${m.labs.sem_objeto} de ${m.labs.total} labs sem objeto declarado. Lab sem objeto nao admite tarefa com escopo conferivel, e o diretor e quem formula na primeira passagem.`,
+    });
+  }
+  // Gargalo nao e "tarefa demorada": e trabalho parado no MESMO estado, que a fila enxerga e
+  // ninguem move. A distincao importa porque tarefa longa pode ser tarefa difícil, e tarefa
+  // parada e sempre defeito de fluxo — de formulacao, de autoridade ou de falta de ator.
+  //
+  // Ate T-073 estas eram UMA condicao so: `vazao.gargalo` era lido dentro do `if` de
+  // `presas`, e o unico texto que o citava era o de 'fila-parada'. As duas grandezas, porem,
+  // olham populacoes DISJUNTAS (OP-223): `paradas` ve so tarefa viva, no estado ATUAL, com o
+  // tempo aberto desde o ultimo evento; `espera_por_estado` ve TODA tarefa, em intervalos
+  // fechados. Encadea-las fazia a segunda depender do portao da primeira, e o portao
+  // `horasParadaViva` (72h) nunca foi cruzado de 12 a 19/ago (OP-224): o gargalo ficava
+  // INERTE, nao apenas silencioso. Agora sao dois achados com gatilhos proprios.
+  const presas = (m.vazao?.paradas || []).filter((p) => p.horas >= LIMIARES.horasParadaViva);
+  if (presas.length >= LIMIARES.tarefasParadas) {
+    saida.push({
+      chave: "fila-parada", tipo: "defeito", severidade: "alta", dono: "quem cria a tarefa: planejador ou diretor",
+      texto: `${presas.length} tarefa(s) viva(s) paradas ha mais de ${LIMIARES.horasParadaViva}h no mesmo estado: ${presas.slice(0, 6).map((p) => `${p.id} em '${p.estado}' ha ${p.horas}h`).join(", ")}. Tarefa parada nao e tarefa dificil: e fila que nao anda, e a causa esta em quem formulou ou em falta de ator com autoridade.`,
+    });
+  }
+  // Gargalo por estado, com gatilho proprio. O gatilho e a EXISTENCIA da medida, e nao um
+  // limiar numerico: qual grandeza pesar (soma vitalicia x espera media) e onde cortar e o
+  // objeto declarado de T-072, e escolher aqui seria decidir por ela. Por isso severidade
+  // `baixa`, que fica FORA de EMITEM ({alta, media}): este achado NOMEIA o estado na
+  // projecao e nao abre oportunidade. Os dois numeros vao juntos e rotulados porque medem
+  // coisas diferentes — `horas` e soma vitalicia absoluta sobre todas as passagens, e
+  // `media_horas` e essa soma dividida pelas passagens, cumulativa e amortecida por
+  // construcao, e nao taxa recente (OP-225).
+  const g = m.vazao?.gargalo;
+  if (g && g.passagens > 0) {
+    saida.push({
+      chave: "gargalo-por-estado", tipo: "registro", severidade: "baixa", dono: "quem cria a tarefa: planejador ou diretor",
+      texto: `O estado que mais acumula espera e '${g.estado}': ${g.horas}h somadas em ${g.passagens} passagens, media cumulativa de ${g.media_horas}h por passagem. A soma e vitalicia e cobre toda tarefa que ja passou pelo estado, viva ou terminal, e nao so as que estao paradas agora; a media e amortecida por construcao e nao e taxa recente. Este achado e registro, nao veredito: o limiar que decidiria se '${g.estado}' e defeito ainda nao existe.`,
+    });
+  }
+  // Gargalo com LIMIAR proprio — o que T-073 deixou explicitamente em aberto. O registro
+  // acima nomeia o estado; este decide se ele e defeito, e a decisao nao pode ser tomada
+  // sobre `horas` nem sobre `media_horas`:
+  //   `horas`        e soma vitalicia monotona (`:95` e `:107` nunca decrementam). Qualquer
+  //                  corte nela dispara em toda rodada a partir do dia em que for cruzado.
+  //   `media_horas`  e essa soma dividida pelas passagens, cumulativa e amortecida (OP-225).
+  //                  Medida nos oito pontos de RES-T-047 secao 4, ela vale 5,7 / 16 / 19,1 /
+  //                  19,7 / 18,7 / 20,9 / 19,9 / 19,1: de 14/ago em diante a faixa e
+  //                  18,7-20,9, amplitude 1,12x, enquanto a espera por passagem nova variava
+  //                  de 2,0 a 34,4 no mesmo periodo. Um corte em ~18h ali dispara em 6 dos 8
+  //                  e detecta apenas o degrau unico de 12/ago — passa no criterio e nao mede
+  //                  nada. OP-225 previu esse desfecho por escrito, e T-072 o reproduziu.
+  // A grandeza deste gatilho e `media_recente_horas`: media das passagens que FECHARAM na
+  // janela, contra a cumulativa do mesmo estado. Medida nos mesmos oito pontos, com W=2d ela
+  // vale 9,6 / 10,1 / 41,8 / 32 / 26,9 / 27,4 / 20,7 / 14,8 — amplitude 4,4x, e a razao
+  // dispara em 3 dos 8 (12, 14 e 15/ago). Controle shuffle com 30 seeds, embaralhando qual
+  // dt pertence a cada instante de fechamento: <k> = 1,13 +/- 0,34, max 2. O 3 real fica
+  // acima das 30 realizacoes embaralhadas, entao o padrao e dependencia temporal e nao
+  // estrutura da marginal.
+  const gr = m.vazao?.gargalo;
+  if (gr && gr.passagens_recentes >= LIMIARES.passagensRecentesMin
+        && gr.media_recente_horas != null && gr.media_horas > 0
+        && gr.media_recente_horas / gr.media_horas >= LIMIARES.razaoEsperaRecente) {
+    const r = Math.round((gr.media_recente_horas / gr.media_horas) * 100) / 100;
+    saida.push({
+      chave: "gargalo-espera-recente", tipo: "defeito", severidade: "media", dono: "quem cria a tarefa: planejador ou diretor",
+      texto: `A espera recente em '${gr.estado}' esta ${r}x acima da propria media historica: ${gr.media_recente_horas}h por passagem fechada nos ultimos ${LIMIARES.janelaRecenteDias} dia(s) (${gr.passagens_recentes} fechamentos) contra ${gr.media_horas}h de media cumulativa em ${gr.passagens} passagens. As duas grandezas correm sobre o MESMO estado, entao a razao nao depende de escala nem da idade do repositorio; o que ela mede e que quem passou por '${gr.estado}' nesta janela esperou mais do que quem passou por ele na historia inteira. A soma \`horas\` nao serve de gatilho porque so cresce, e a media cumulativa nao serve porque amortece (OP-225): esta e a unica das tres que pode cair.`,
+    });
+  }
+  if (m.oportunidades.para_lab) {
+    saida.push({
+      chave: "op-para-lab", tipo: "registro", severidade: "baixa", dono: "curador",
+      texto: `${m.oportunidades.para_lab} oportunidade(s) marcada(s) para virar lab e ainda sem lab.`,
+    });
+  }
+  // Regra do vazio (pulso-da-pesquisa.md §3): dois pulsos consecutivos MEDIDOS com zero
+  // hipotese testada tem consequencia automatica na ordem do planejador, e o achado e o que
+  // a declara em vigor. Um zero so, ou zero contra anterior nao-medido, nao dispara.
+  const p = m.pulso;
+  if (p && p.hipoteses_testadas.length === 0 && p.hipoteses_pulso_anterior === 0) {
+    saida.push({
+      chave: "regra-do-vazio", tipo: "defeito", severidade: "alta", dono: "planejador",
+      texto: `Dois pulsos consecutivos com ZERO hipotese testada (ate ${p.periodo.fim}). A regra do vazio esta EM VIGOR: oportunidade de pesquisa com artefato pronto passa a frente de defeito de rastreabilidade na ordem de escolha, ate um pulso registrar ao menos uma hipotese testada (planejador.md secao 4). O rito esta andando e a ciencia nao.`,
+    });
+  }
+  if (p && p.hipoteses_testadas.length === 0 && p.oportunidades_pesquisa.abertas === 0) {
+    saida.push({
+      chave: "funil-de-pesquisa-seco", tipo: "defeito", severidade: "alta", dono: "curador e diretor",
+      texto: `Zero hipoteses testadas no periodo E zero oportunidades de pesquisa abertas na fila. Nao ha o que o planejador aceite para reverter o quadro: o funil de ideias secou, que o protocolo pulso-da-pesquisa.md secao 3 registra como o achado pior que o vazio simples.`,
+    });
+  }
+  return saida;
+}
+
+// A retrospectiva media e escrevia prosa numa projecao — e projecao nao e fila. O achado
+// ficava correto e parado: ninguem o consumia, porque o unico caminho que vira trabalho e a
+// fila de oportunidades. Em 12/ago a fila estava com ZERO abertas enquanto a retrospectiva
+// apontava tres pareceres bloqueantes e 17 labs sem objeto.
+//
+// `--emitir` fecha esse laco. A execucao deixa de ser a unica fonte de oportunidade, que era
+// a fragilidade estrutural: com a execucao parada, o sistema nao gerava mais trabalho.
+//
+// Dedup por CHAVE, nao por titulo: o titulo carrega numeros que mudam a cada rodada, e
+// deduplicar por ele criaria uma OP nova toda vez que o contador mexesse.
+const MARCA = "retrospectiva:";
+const EMITEM = new Set(["alta", "media"]);
+
+function emitir(achadosLista, data) {
+  const vivas = listOpportunities().filter(({ metadata }) => metadata.estado !== "encerrada" && metadata.estado !== "recusada");
+  const jaAberta = new Set(vivas.map(({ metadata }) => {
+    const m = String(metadata.origem || "").match(/retrospectiva:([a-z-]+)/);
+    return m ? m[1] : null;
+  }).filter(Boolean));
+
+  const criadas = [], ignoradas = [];
+  for (const achado of achadosLista) {
+    if (!EMITEM.has(achado.severidade)) { ignoradas.push({ chave: achado.chave, motivo: `severidade ${achado.severidade}` }); continue; }
+    if (jaAberta.has(achado.chave)) { ignoradas.push({ chave: achado.chave, motivo: "ja ha oportunidade viva com esta chave" }); continue; }
+    const titulo = achado.texto.split(".")[0].trim().slice(0, 110);
+    const r = createOpportunity({
+      titulo, tipo: achado.tipo || "defeito", data,
+      origem: `${MARCA}${achado.chave} (${data})`,
+      secoes: {
+        oportunidade: achado.texto,
+        porque: `Limiar cruzado na retrospectiva de ${data}. Dono nomeado pela medicao: ${achado.dono}.`,
+        custo: "Nao estimado pela retrospectiva: ela mede, nao dimensiona. Quem triar estima.",
+        duplicata: `Deduplicado por chave \`${achado.chave}\` contra oportunidades nao encerradas. Nenhuma viva com esta chave no momento da emissao.`,
+      },
+      motivoHistorico: `limiar '${achado.chave}' cruzado na retrospectiva de ${data}: o achado precisava virar fila, e projecao nao e fila`,
+    });
+    criadas.push({ chave: achado.chave, id: r.id });
+  }
+  return { criadas, ignoradas };
+}
+
+// `## Nao aplicado`, exigido por `melhoria-continua.md` §4 e ausente desde que esta
+// ferramenta existe.
+//
+// O protocolo nomeia este item, textualmente, como "o sintoma mais grave: o loop de melhoria
+// nao fecha" — e era o unico dos cinco que a retrospectiva nao sabia medir. Ou seja: a falha
+// principal dela era invisivel para ela mesma. Medido em 2026-08-25 sobre 404 oportunidades:
+// duas nasceram de retrospectiva (`OP-018`, `OP-019`), as duas seguem `em_tarefa` treze dias
+// depois, e a tarefa de `OP-018` (`T-032`) FALHOU — a fila aponta para o passado e ninguem e
+// dono. Nenhuma projecao dizia isso.
+//
+// O que ela NAO mede, e e limite declarado: so alcanca item que virou oportunidade com a
+// marca `retrospectiva:`. Achado que a retrospectiva emitiu antes de a marca existir, ou que
+// alguem transcreveu a mao para outra fila, nao aparece aqui. Ausencia nesta secao significa
+// "nada marcado esta parado", nunca "tudo foi aplicado".
+function medirNaoAplicado(oportunidades, root, tarefas, agora) {
+  const TERMINAIS_OP = new Set(["encerrada", "recusada"]);
+  const TERMINAIS_T = new Set(["concluida", "cancelada", "falhou"]);
+  const nascidas = oportunidades.filter((o) => String(o.origem || "").startsWith(MARCA));
+  const paradas = nascidas.filter((o) => !TERMINAIS_OP.has(o.estado));
+  if (!paradas.length) return { total_marcadas: nascidas.length, itens: [] };
+
+  // O vinculo oportunidade -> tarefa nao existe em campo: a tarefa cita a OP no corpo. Le uma
+  // vez so, e so quando ha item `em_tarefa` para resolver — varrer 100+ tarefas para nada
+  // seria custo que a secao nao paga.
+  const porOP = new Map();
+  if (paradas.some((o) => o.estado === "em_tarefa")) {
+    for (const t of tarefas) {
+      let corpo = "";
+      // `resolve` e nao `join`: em teste o root e um diretorio temporario ABSOLUTO, e
+      // `join(PROJECT_ROOT, "/tmp/x")` concatena em vez de respeitar. `resolve` devolve o
+      // absoluto quando ele ja e absoluto, e resolve contra a raiz quando e relativo.
+      try { corpo = fs.readFileSync(path.resolve(PROJECT_ROOT, root, t.id, "tarefa.md"), "utf8"); } catch { continue; }
+      for (const o of paradas) if (corpo.includes(o.id)) porOP.set(o.id, { tarefa: t.id, status: t.status });
+    }
+  }
+
+  const itens = paradas.map((o) => {
+    const marcado = String(o.origem).slice(MARCA.length);
+    const corte = marcado.lastIndexOf(" (");
+    const chave = corte > 0 ? marcado.slice(0, corte) : marcado;
+    const nascida = corte > 0 ? marcado.slice(corte + 2).replace(")", "") : (o.criado_em || "");
+    const t = porOP.get(o.id) || null;
+    let situacao = "aguarda triagem do planejador";
+    if (o.estado === "em_tarefa" && t && TERMINAIS_T.has(t.status)) {
+      situacao = `**${t.tarefa} ja e \`${t.status}\` e a oportunidade nao fechou** — a fila aponta para o passado`;
+    } else if (o.estado === "em_tarefa" && t) {
+      situacao = `${t.tarefa} viva em \`${t.status}\``;
+    } else if (o.estado === "em_tarefa") {
+      situacao = "declara `em_tarefa` e nenhuma tarefa a cita";
+    }
+    return { id: o.id, chave, nascida, idade_dias: nascida ? Math.round((agora - Date.parse(nascida)) / DIA) : null, estado: o.estado, situacao };
+  });
+  itens.sort((x, y) => (y.idade_dias ?? -1) - (x.idade_dias ?? -1));
+  return { total_marcadas: nascidas.length, itens };
+}
+
+function renderizar(m, a, g = null) {
+  const l = [
+    "---",
+    `id: RETRO-${m.data}`,
+    "tipo_documento: avaliacao.retrospectiva",
+    "estado_documental: final",
+    "autoria: Guilherme Farias Lima",
+    `criado_em: ${m.data}`,
+    `atualizado_em: ${m.data}`,
+    "---",
+    "",
+    `# Retrospectiva do fluxo — ${m.data}`,
+    "",
+    // Z-005: a projecao passa a declarar QUAL item do gatilho a produziu e com que numero.
+    // Sem isso, seis projecoes congeladas ficaram sem nomear item nenhum, e nao foi possivel
+    // excluir que as emissoes de 08-16 e 08-18 tivessem cruzado outro item que nao os
+    // terminais.
+    ...(g ? [
+      "## Gatilho",
+      "",
+      "> Item da secao 1 de `melhoria-continua.md` que produziu esta emissao. Periodo medido:",
+      `> desde **${g.desde || "o início da história"}**.`,
+      "",
+      ...(g.disparou
+        ? g.cruzados.map((c) => `- **${c.chave}** = ${c.numero} (limiar ${c.limiar}) — ${c.texto}${c.declarado ? " — **declarado** por quem emitiu, não inferido dos eventos" : ""}`)
+        : ["- **nenhum** — emitida com `--forcar`, fora do gatilho. Não conta como retrospectiva por acúmulo."]),
+      "",
+      `<!-- gatilho ${g.disparou ? g.cruzados.map((c) => `${c.chave}=${c.numero}`).join(" ") : "nenhum forcada=1"} -->`,
+      "",
+    ] : []),
+    "> GERADO por `research/ferramentas/retrospectiva.js`. Mede o fluxo e, na seção",
+    "> `## Pulso da pesquisa`, o fim que o fluxo serve.",
+    "",
+    "## Pulso da pesquisa",
+    "",
+    "> Par da retrospectiva (`research/governanca/protocolos/pulso-da-pesquisa.md`): mede a",
+    "> **pesquisa**, não o fluxo. Resultado negativo conta como progresso; o que se acusa aqui",
+    "> é hipótese **não testada**, nunca hipótese que caiu.",
+    "",
+    `- período: ${m.pulso.periodo.inicio ? `de **${m.pulso.periodo.inicio}** (pulso anterior)` : "**toda a história** (primeiro pulso)"} até **${m.pulso.periodo.fim}**`,
+    `- **hipóteses testadas: ${m.pulso.hipoteses_testadas.length}**${m.pulso.hipoteses_testadas.length ? ` — ${m.pulso.hipoteses_testadas.map((h) => `${h.id} (\`${h.status}\`)`).join(", ")}` : ""} — fonte: eventos das tarefas de classe \`pesquisa\` terminais que responderam à própria pergunta (\`falhou\` só conta pelo critério de morte; parecer bloqueante aberto não conta)`,
+    ...(m.pulso.contestadas.length
+      ? [`- contestadas, fora da conta: ${m.pulso.contestadas.map((h) => `${h.id} (\`${h.status}\`, bloqueante aberto)`).join(", ")} — resposta em disputa não é resposta`]
+      : []),
+    `- tarefas terminais no período, por classe: ${m.pulso.terminais_por_classe.map((c) => `\`${c.classe}\` ${c.n}`).join(", ") || "_nenhuma_"} — fonte: campo \`classe\` de \`tarefa.md\``,
+    `- movimentos de fase/estado epistemológico: **${m.pulso.movimentos_epistemologicos}** lote(s) no período${m.pulso.movimentos_sem_data ? ` + **${m.pulso.movimentos_sem_data}** com data ilegível no log, contados à parte por não terem período` : ""} — fonte: \`research/migracao/propriedade.log.md\``,
+    `- labs com atividade registrada: **${m.pulso.labs_ativos.n}** de ${m.pulso.labs_ativos.total}${m.pulso.labs_ativos.n ? ` — ${m.pulso.labs_ativos.ids.join(", ")}` : ""} — fonte: última entrada datada de cada \`lab.log.md\``,
+    `- oportunidades de pesquisa: abertas **${m.pulso.oportunidades_pesquisa.abertas}**${m.pulso.oportunidades_pesquisa.idade_mediana_dias != null ? ` (idade mediana ${m.pulso.oportunidades_pesquisa.idade_mediana_dias} dia(s))` : ""}, aceitas/em tarefa ${m.pulso.oportunidades_pesquisa.aceitas} — fonte: front matter em \`research/oportunidades/\``,
+    "",
+    `<!-- pulso hipoteses_testadas=${m.pulso.hipoteses_testadas.length} periodo=${m.pulso.periodo.inicio || "inicio"}..${m.pulso.periodo.fim} -->`,
+    "",
+    "## Tarefas",
+    "",
+    `- total: **${m.tarefas.total}**`,
+    ...Object.entries(m.tarefas.porEstado).sort().map(([k, v]) => `- \`${k}\`: ${v}`),
+    "",
+    "## Falhas — e a distinção que importa",
+    "",
+    `| | |`, `|---|--:|`,
+    `| falhas totais | ${m.falhas.total} |`,
+    `| **morreram pelo próprio critério** (resultado) | **${m.falhas.por_criterio}** |`,
+    `| morreram sem chegar a testar (formulação) | ${m.falhas.ma_formulacao} |`,
+    `| não absorvidas pelo lab | ${m.falhas.nao_absorvidas_pelo_lab.length} |`,
+    "",
+    "## Labs e fila",
+    "",
+    `- labs: ${m.labs.total}, abertos ${m.labs.abertos}, sem objeto **${m.labs.sem_objeto}**`,
+    `- oportunidades: ${m.oportunidades.total}, abertas ${m.oportunidades.abertas}, marcadas para lab ${m.oportunidades.para_lab}`,
+    `- pareceres bloqueantes: **${m.bloqueios.length}**`,
+    `- transições históricas (válidas quando ocorreram, fora do \`NEXT\` atual): ${m.transicoes_historicas}`,
+    "",
+    ...(m.oportunidades.por_classe && m.oportunidades.por_classe.length
+      ? ["## Defeitos vivos, por classe",
+         "",
+         "> Agrega **causa**, não contagem. Nasceu de uma revisão adversarial que mediu os achados",
+         "> de uma sessão e mostrou que não eram N problemas — eram poucas formas repetidas.",
+         "> Defeito encerrado antes de o campo existir aparece como `nao_classificada`, e não como",
+         "> coberto: classificá-lo hoje seria atribuir causa que ninguém observou.",
+         "",
+         "| classe | vivos |",
+         "|---|--:|",
+         ...m.oportunidades.por_classe.map((c) => `| \`${c.classe}\` | ${c.n} |`),
+         ""]
+      : []),
+    "## Vazão — o fluxo está andando?",
+    "",
+    "> Reconstruída da cadeia de eventos: cada transição carrega `at`, então o tempo em cada",
+    "> estado é a diferença entre transições consecutivas. Espera acumulada mede **gargalo**;",
+    "> parada agora mede **o que está preso**. São perguntas diferentes.",
+    "",
+    `- concluídas: **${m.vazao.concluidas.total}**, mediana de **${m.vazao.concluidas.mediana_horas ?? "—"}h** e **${m.vazao.concluidas.mediana_eventos ?? "—"}** transições da criação ao fim`,
+    `- gargalo: **\`${m.vazao.gargalo?.estado ?? "—"}\`** com ${m.vazao.gargalo?.horas ?? 0}h somadas em ${m.vazao.gargalo?.passagens ?? 0} passagens`,
+    `- viva parada há mais tempo: ${m.vazao.parada_mais_antiga ? `**${m.vazao.parada_mais_antiga.id}** em \`${m.vazao.parada_mais_antiga.estado}\` há ${m.vazao.parada_mais_antiga.horas}h` : "_nenhuma_"}`,
+    "",
+    "> `média` é cumulativa e vitalícia — soma dividida por todas as passagens, amortecida por",
+    "> construção (OP-225). `recente` é a média das passagens que **fecharam** na janela de",
+    `> ${LIMIARES.janelaRecenteDias} dia(s), e é a única das duas que pode cair. \`—\` é nada fechou na janela, não zero.`,
+    "",
+    `| estado | espera acumulada | passagens | média | recente (${LIMIARES.janelaRecenteDias}d) | fechamentos |`,
+    "|---|--:|--:|--:|--:|--:|",
+    ...m.vazao.espera_por_estado.map((e) => `| \`${e.estado}\` | ${e.horas}h | ${e.passagens} | ${e.media_horas}h | ${e.media_recente_horas == null ? "—" : `${e.media_recente_horas}h`} | ${e.passagens_recentes} |`),
+    "",
+    "## Não aplicado",
+    "",
+    "> Exigido por `melhoria-continua.md` §4, que chama este item de **\"o sintoma mais grave:",
+    "> o loop de melhoria não fecha\"**. Era o único dos cinco que esta ferramenta não media —",
+    "> a falha principal dela era invisível para ela mesma.",
+    "",
+    "> Mede: oportunidade nascida de retrospectiva anterior (`origem: retrospectiva:<chave>`)",
+    "> que ainda não chegou a `encerrada` nem `recusada`. **Limite declarado:** só alcança o que",
+    "> carrega essa marca. Seção vazia significa *nada marcado está parado*, nunca *tudo foi",
+    "> aplicado*.",
+    "",
+    ...(m.nao_aplicado.itens.length
+      ? [`- **${m.nao_aplicado.itens.length}** de ${m.nao_aplicado.total_marcadas} oportunidade(s) nascida(s) de retrospectiva seguem sem fechar`,
+         "",
+         "| OP | chave do achado | nascida em | idade | estado | situação |",
+         "|---|---|---|--:|---|---|",
+         ...m.nao_aplicado.itens.map((i) => `| ${i.id} | \`${i.chave}\` | ${i.nascida || "—"} | ${i.idade_dias == null ? "—" : `${i.idade_dias}d`} | \`${i.estado}\` | ${i.situacao} |`),
+         ""]
+      : [`Nenhuma das ${m.nao_aplicado.total_marcadas} oportunidade(s) marcada(s) como nascida de retrospectiva está parada.`,
+         ""]),
+    "## Achados",
+    "",
+  ];
+  if (!a.length) l.push("Nenhum limiar cruzado nesta rodada. Isso não é atestado de saúde: os limiares cobrem o que se sabia medir.", "");
+  for (const x of a) l.push(`### ${x.severidade} — dono: ${x.dono}`, "", x.texto, "");
+  return l.join("\n");
+}
+
+// Z-005 (migrado de OP-188). `main()` escrevia a projecao incondicionalmente: o gatilho da
+// secao 1 de `melhoria-continua.md` nunca era consultado, entao emissao por gatilho e emissao
+// por chamada avulsa eram indistinguiveis depois do fato — e a projecao nunca dizia QUAL dos
+// quatro itens disparou.
+//
+// Dois dos quatro itens sao mecanicos e a ferramenta os mede sozinha. Os outros dois
+// (bloqueante reincidente, defeito de norma/ferramenta que travou o fluxo) dependem de
+// julgamento e NAO sao inferiveis dos eventos; quem os observou nomeia com `--gatilho`.
+//
+// A escolha de recusar em vez de emitir mesmo assim e deliberada: retrospectiva emitida sem
+// gatilho e exatamente a "retrospectiva vazia em semana parada" que a secao 1 existe para
+// evitar. `--forcar` continua disponivel e fica gravado na projecao.
+const ITENS_GATILHO = {
+  terminais: { limiar: 10, texto: "tarefas terminais desde a ultima retrospectiva" },
+  devolucoes: { limiar: 3, texto: "devolucoes ou rejeicoes desde a ultima retrospectiva" },
+  bloqueante_reincidente: { limiar: 1, texto: "achado bloqueante que ja tinha aparecido antes", manual: true },
+  defeito_de_fluxo: { limiar: 1, texto: "defeito de norma ou ferramenta que travou o fluxo", manual: true },
+};
+
+function contarDevolucoes(root, inicio) {
+  let n = 0;
+  for (const tarefa of listTasks(root)) {
+    for (const evento of eventosDe(root, tarefa.id)) {
+      if (evento.payload?.estado_destino !== "devolvida") continue;
+      if (inicio === null) { n += 1; continue; }
+      const quando = Date.parse(evento.at);
+      if (Number.isFinite(quando) && quando >= inicio) n += 1;
+    }
+  }
+  return n;
+}
+
+function gatilho(m, options = {}) {
+  const root = options.root || RAIZ_TAREFAS;
+  const desde = m.pulso.periodo.inicio;
+  const inicio = desde ? Date.parse(desde + "T00:00:00-03:00") : null;
+  const terminais = m.pulso.terminais_por_classe.reduce((s, c) => s + c.n, 0);
+  const devolucoes = contarDevolucoes(root, inicio);
+  const medido = { terminais, devolucoes };
+  const cruzados = [];
+  for (const [chave, item] of Object.entries(ITENS_GATILHO)) {
+    if (item.manual) continue;
+    if (medido[chave] >= item.limiar) cruzados.push({ chave, numero: medido[chave], limiar: item.limiar, texto: item.texto, declarado: false });
+  }
+  const declarado = String(options.gatilho || "").trim();
+  if (declarado && ITENS_GATILHO[declarado]) {
+    const item = ITENS_GATILHO[declarado];
+    if (!cruzados.some((c) => c.chave === declarado)) {
+      cruzados.push({ chave: declarado, numero: medido[declarado] ?? item.limiar, limiar: item.limiar, texto: item.texto, declarado: true });
+    }
+  }
+  return { desde, medido, cruzados, disparou: cruzados.length > 0 };
+}
+
+function main(argv) {
+  const o = {};
+  for (let i = 0; i < argv.length; i += 1) {
+    if (!argv[i].startsWith("--")) continue;
+    o[argv[i].slice(2)] = argv[i + 1] && !argv[i + 1].startsWith("--") ? argv[(i += 1)] : "true";
+  }
+  const m = medir({ root: o.root });
+  const a = achados(m);
+  const g = gatilho(m, { root: o.root, gatilho: o.gatilho !== "true" ? o.gatilho : null });
+  if (o.json === "true") { process.stdout.write(`${JSON.stringify({ ...m, achados: a, gatilho: g }, null, 2)}
+`); return 0; }
+  const forcado = o.forcar === "true";
+  if (!g.disparou && !forcado) {
+    console.log(`[RETROSPECTIVA] nenhum item do gatilho cruzou desde ${g.desde || "o inicio"}: ${g.medido.terminais}/10 terminais, ${g.medido.devolucoes}/3 devolucoes.`);
+    console.log("Os outros dois itens dependem de julgamento e nao sao inferiveis dos eventos.");
+    console.log("Se um deles ocorreu, nomeie: --gatilho bloqueante_reincidente | --gatilho defeito_de_fluxo.");
+    console.log("Para emitir sem gatilho (fica gravado na projecao): --forcar true.");
+    return 0;
+  }
+  // O nome colidia por dia: duas emissoes na mesma data sobrescreviam a primeira em silencio.
+  let destino = path.join(PROJECT_ROOT, "research", "projecoes", `retrospectiva-${m.data}.md`);
+  fs.mkdirSync(path.dirname(destino), { recursive: true });
+  for (let n = 2; fs.existsSync(destino); n += 1) {
+    destino = path.join(PROJECT_ROOT, "research", "projecoes", `retrospectiva-${m.data}-${n}.md`);
+  }
+  fs.writeFileSync(destino, renderizar(m, a, g), "utf8");
+  console.log(`gerado: ${path.relative(PROJECT_ROOT, destino).split(path.sep).join("/")}`);
+  if (g.disparou) g.cruzados.forEach((c) => console.log(`gatilho: ${c.chave} = ${c.numero} (limiar ${c.limiar})${c.declarado ? " [declarado]" : ""}`));
+  else console.log("gatilho: NENHUM — emitida com --forcar");
+  a.forEach((x) => console.log(`[${x.severidade}] ${x.dono}: ${x.texto.split(".")[0]}.`));
+  console.log(`${a.length} achado(s)`);
+  if (o.emitir === "true") {
+    const r = emitir(a, m.data);
+    r.criadas.forEach((c) => console.log(`emitida ${c.id} para '${c.chave}'`));
+    r.ignoradas.forEach((c) => console.log(`nao emitida '${c.chave}': ${c.motivo}`));
+    console.log(`${r.criadas.length} oportunidade(s) emitida(s). Rode 'oportunidades.js fila' para regenerar a projecao.`);
+  }
+  return 0;
+}
+
+if (require.main === module) {
+  try { process.exitCode = main(process.argv.slice(2)); }
+  catch (e) { console.error(`[RETROSPECTIVA] ${e.message}`); process.exitCode = 1; }
+}
+
+module.exports = { ITENS_GATILHO, LIMIARES, achados, gatilho, emitir, medir, medirNaoAplicado, medirPulso, medirVazao, regraDoVazio, renderizar, ultimosPulsos };

@@ -4,13 +4,13 @@ tipo_documento: operacao.tarefa
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tarefa_id: T-116
-estado_operacional: montando_contexto
+estado_operacional: executando
 papel: agente-cientifico
 classe: plataforma
 prioridade: 3
 criterio_de_morte: se em todas as 25 grades o argmax de A for admissivel por C1, e o segundo tambem, entao C1 nunca se exerce sobre a selecao no regime observado e a tarefa **falha** — pela mesma forma do criterio de T-114, e com o mesmo efeito: o registro da falha e o que autoriza discutir se C1 sobrevive como etapa separada.
 criado_em: 2026-08-26T15:28:15.975Z
-atualizado_em: 2026-08-27T01:49:02.686Z
+atualizado_em: 2026-08-27T04:06:50.036Z
 ---
 
 # T-116 — medir se C1 muda a selecao de C3, com a mesma forma com que T-114 mediu C2

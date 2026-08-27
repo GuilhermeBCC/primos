@@ -3,9 +3,11 @@ id: Z-014
 tipo_documento: operacao.fila
 estado_documental: ativo
 autoria: Guilherme Farias Lima
-estado: aberta
+estado: promovida
 alvo: research/ferramentas/despertar.js
 origem: T-040, rodada de revisor-integrador delegada a sub-agente-1-a em 2026-08-26
+ator_fechamento: agente-2
+op: OP-485
 criado_em: 2026-08-26
 atualizado_em: 2026-08-26
 ---

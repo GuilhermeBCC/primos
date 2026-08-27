@@ -1,8 +1,23 @@
-/* Painel de leitura. Sem fonte externa, sem framework, sem build: `package.json` nao tem
+/* Painel do processo. Sem fonte externa, sem framework, sem build: `package.json` nao tem
    dependencia e a primeira nao vai ser uma folha de estilo. Pilha de fontes do sistema.
 
    Tema por `prefers-color-scheme`: um acervo de teoria dos numeros e lido em sessao longa,
-   e trocar tema a mao e o tipo de estado que este painel nao guarda — ele nao escreve nada. */
+   e trocar tema a mao e o tipo de estado que este painel nao guarda — ele nao escreve nada.
+
+   A COR AQUI E SEMANTICA E NAO ENFEITE. Sao cinco faixas e nenhuma a mais, e a mesma faixa
+   pinta a mesma coisa em todas as filas: `aberta` de oportunidade e `aberta` de lab tem a
+   mesma cor porque sao a mesma leitura — ha trabalho ali.
+
+     fila     o item ainda espera alguem            (azul)
+     bom      saida boa: concluida, encerrada       (verde)
+     ruim     saida ruim: falhou, bloqueante        (vermelho)
+     lateral  saiu da fila e virou decisao de       (ambar)
+              outra pessoa: bloqueada, devolvida,
+              suspensa, recusada, cancelada
+     neutro   sem estado conhecido                  (cinza)
+
+   Densidade e proposital: isto e painel de operacao e nao artigo. A medida de 68ch continua
+   valendo dentro da visao Documento, que e prosa; fora dela a tela e tabela e coluna. */
 
 :root {
   --tinta: #1b1d20;
@@ -15,6 +30,19 @@
   --quebrado: #a03030;
   --recusado: #8a5a00;
   --realce: #2f6f4f;
+
+  --c-fila: #1a4f8a;
+  --c-bom: #2f6f4f;
+  --c-ruim: #a03030;
+  --c-lateral: #8a5a00;
+  --c-neutro: #6b7079;
+
+  --f-fila: #e8eff8;
+  --f-bom: #e6f0ea;
+  --f-ruim: #f8eaea;
+  --f-lateral: #f7efdf;
+  --f-neutro: #eeece7;
+
   --medida: 68ch;
   --mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
   --texto: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
@@ -32,6 +60,18 @@
     --quebrado: #e58f8f;
     --recusado: #d8ac5e;
     --realce: #7fc3a1;
+
+    --c-fila: #86b6ee;
+    --c-bom: #7fc3a1;
+    --c-ruim: #e58f8f;
+    --c-lateral: #d8ac5e;
+    --c-neutro: #9aa0a8;
+
+    --f-fila: #1a2330;
+    --f-bom: #17251e;
+    --f-ruim: #2a1c1c;
+    --f-lateral: #2a2115;
+    --f-neutro: #22262a;
   }
 }
 
@@ -39,8 +79,12 @@
 
 html { -webkit-text-size-adjust: 100%; }
 
+/* A pagina NUNCA rola de lado. O que e largo demais — trilho de colunas, tabela de dados,
+   bloco de codigo — rola dentro do proprio container, e nunca empurra o documento. */
 body {
   margin: 0;
+  max-width: 100%;
+  overflow-x: hidden;
   background: var(--papel);
   color: var(--tinta);
   font-family: var(--texto);
@@ -75,6 +119,30 @@ a:hover { text-decoration: none; }
   color: var(--tinta-fraca);
   font-family: var(--mono);
   font-size: 0.75rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+  margin-top: 0.5rem;
+}
+.nav a {
+  padding: 0.2rem 0.6rem;
+  border: 1px solid var(--borda);
+  border-radius: 999px;
+  background: var(--papel);
+  color: var(--tinta-fraca);
+  font-size: 0.78rem;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.nav a:hover { color: var(--tinta); }
+.nav a[aria-current="page"] {
+  background: var(--tinta);
+  border-color: var(--tinta);
+  color: var(--papel);
 }
 
 /* O aviso de projecao e permanente e nao tem botao de fechar. `projetar.js:327` estampa a
@@ -100,71 +168,403 @@ a:hover { text-decoration: none; }
 }
 .aviso-parcial:empty { display: none; }
 
-/* -------------------------------------------------------------------- corpo */
+/* --------------------------------------------------------------------- tela */
 
-.corpo {
+.tela { padding: 1rem 1.1rem 4rem; min-width: 0; max-width: 100%; }
+.tela:focus { outline: none; }
+
+.vazio, .erro { color: var(--tinta-fraca); font-style: italic; }
+.erro { color: var(--quebrado); font-style: normal; font-family: var(--mono); font-size: 0.85rem; }
+
+/* ------------------------------------------------- as outras filas (topo da home) */
+
+.filas {
   display: grid;
-  grid-template-columns: minmax(15rem, 22rem) 1fr;
-  align-items: start;
-  min-height: calc(100vh - 6rem);
+  grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+  gap: 0.6rem;
+  margin-bottom: 1.4rem;
 }
 
-@media (max-width: 52rem) {
-  .corpo { grid-template-columns: 1fr; }
-  .lateral { position: static; max-height: none; border-right: 0; border-bottom: 1px solid var(--borda); }
-}
-
-/* ------------------------------------------------------------------ lateral */
-
-.lateral {
-  position: sticky;
-  top: 0;
-  max-height: 100vh;
-  overflow-y: auto;
-  border-right: 1px solid var(--borda);
+.fila {
+  min-width: 0;
+  border: 1px solid var(--borda);
+  border-radius: 4px;
   background: var(--papel-2);
-  padding: 0.75rem;
+  padding: 0.5rem 0.6rem 0.6rem;
 }
+
+.fila-nome {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin: 0 0 0.45rem;
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--tinta-fraca);
+  font-weight: 600;
+}
+.fila-nome a { color: inherit; text-decoration: none; border-bottom: 1px dotted var(--borda); }
+.fila-nome a:hover { color: var(--tinta); }
+.fila-total {
+  font-family: var(--mono);
+  font-size: 0.95rem;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0;
+  color: var(--tinta);
+}
+.fila-extra { text-transform: none; letter-spacing: 0; font-weight: 400; font-size: 0.7rem; }
+
+.fila-ladrilhos { display: flex; flex-wrap: wrap; gap: 0.3rem; }
+
+/* O ladrilho e o numero. O rotulo esta embaixo em corpo pequeno de proposito: quem bate o
+   olho na home procura ONDE ha volume, e o volume e o algarismo. */
+.ladrilho {
+  flex: 1 1 4.2rem;
+  min-width: 4.2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.05rem;
+  padding: 0.3rem 0.4rem;
+  border: 1px solid var(--borda);
+  border-left: 3px solid var(--c-neutro);
+  border-radius: 3px;
+  background: var(--papel);
+  color: inherit;
+  text-decoration: none;
+}
+.ladrilho:hover { background: var(--papel-3); }
+.ladrilho-numero {
+  font-family: var(--mono);
+  font-size: 1.35rem;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+}
+.ladrilho-nome {
+  font-size: 0.66rem;
+  color: var(--tinta-fraca);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  word-break: break-word;
+}
+
+.ladrilho--fila { border-left-color: var(--c-fila); background: var(--f-fila); }
+.ladrilho--bom { border-left-color: var(--c-bom); background: var(--f-bom); }
+.ladrilho--ruim { border-left-color: var(--c-ruim); background: var(--f-ruim); }
+.ladrilho--lateral { border-left-color: var(--c-lateral); background: var(--f-lateral); }
+.ladrilho--neutro { border-left-color: var(--c-neutro); background: var(--f-neutro); }
+.ladrilho--fila .ladrilho-numero { color: var(--c-fila); }
+.ladrilho--bom .ladrilho-numero { color: var(--c-bom); }
+.ladrilho--ruim .ladrilho-numero { color: var(--c-ruim); }
+.ladrilho--lateral .ladrilho-numero { color: var(--c-lateral); }
+
+/* -------------------------------------------------------- quadro de tarefas */
+
+.quadro-nome, .lista-cabeca h2 {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0 0 0.6rem;
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--tinta-fraca);
+  border-bottom: 1px solid var(--borda);
+  padding-bottom: 0.3rem;
+}
+.quadro-total, .lista-total {
+  font-family: var(--mono);
+  font-size: 1.1rem;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0;
+  color: var(--tinta);
+}
+.quadro-nota {
+  text-transform: none;
+  letter-spacing: 0;
+  font-size: 0.72rem;
+  font-family: var(--mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* TRES trilhos e nao um. A cadeia de `tarefas.js` tem tres naturezas — fila viva, saidas
+   laterais e terminais — e empilhar as tres numa fileira so faz os 96 cartoes terminais
+   enterrarem os 5 que ainda esperam alguem. Separar e a informacao. */
+.trilho { margin-bottom: 1.1rem; }
+
+.trilho-nome {
+  display: flex;
+  align-items: baseline;
+  gap: 0.5rem;
+  margin: 0 0 0.35rem;
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--tinta-fraca);
+  font-weight: 600;
+}
+.trilho-nota { text-transform: none; letter-spacing: 0; font-weight: 400; opacity: 0.8; }
+
+/* Em tela estreita as colunas viram ROLAGEM HORIZONTAL do proprio trilho — a pagina nao rola
+   de lado, o trilho rola. Empilhar as 14 colunas numa unica torre destruiria a leitura, que e
+   justamente comparar a altura de uma fila com a da outra. */
+.trilho-pista {
+  display: flex;
+  gap: 0.5rem;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding-bottom: 0.4rem;
+  scrollbar-width: thin;
+}
+
+.coluna {
+  flex: 0 0 14rem;
+  max-width: 14rem;
+  min-width: 0;
+  border: 1px solid var(--borda);
+  border-top: 3px solid var(--c-neutro);
+  border-radius: 3px;
+  background: var(--papel-2);
+  padding: 0.4rem 0.4rem 0.5rem;
+  max-height: 34rem;
+  overflow-y: auto;
+}
+
+.coluna--fila { border-top-color: var(--c-fila); }
+.coluna--bom { border-top-color: var(--c-bom); }
+.coluna--ruim { border-top-color: var(--c-ruim); }
+.coluna--lateral { border-top-color: var(--c-lateral); }
+.coluna--neutro { border-top-color: var(--c-neutro); }
+
+.coluna-cabeca {
+  display: flex;
+  align-items: baseline;
+  gap: 0.4rem;
+  position: sticky;
+  top: -0.4rem;
+  margin: -0.4rem -0.4rem 0.4rem;
+  padding: 0.4rem 0.4rem 0.3rem;
+  background: var(--papel-2);
+  border-bottom: 1px solid var(--borda);
+}
+
+.coluna-contagem {
+  font-family: var(--mono);
+  font-size: 1.5rem;
+  line-height: 1;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  text-decoration: none;
+  color: var(--tinta);
+}
+.coluna-contagem:hover { text-decoration: underline; }
+.coluna--fila .coluna-contagem { color: var(--c-fila); }
+.coluna--bom .coluna-contagem { color: var(--c-bom); }
+.coluna--ruim .coluna-contagem { color: var(--c-ruim); }
+.coluna--lateral .coluna-contagem { color: var(--c-lateral); }
+
+.coluna-nome {
+  margin: 0;
+  font-size: 0.68rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--tinta-fraca);
+  word-break: break-word;
+}
+
+.coluna-vazia { margin: 0; font-size: 0.7rem; font-style: italic; color: var(--tinta-fraca); }
+.coluna-itens { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.35rem; }
+
+/* ------------------------------------------------------------------- cartao */
+
+.cartao {
+  border: 1px solid var(--borda);
+  border-radius: 3px;
+  background: var(--papel);
+  padding: 0.35rem 0.4rem;
+  min-width: 0;
+}
+/* Ha quanto tempo parado, sem obrigar quem le a subtrair 117 datas de cabeca. */
+.cartao.e-morno { border-left: 3px solid var(--c-lateral); }
+.cartao.e-parado { border-left: 3px solid var(--c-ruim); }
+
+.cartao-topo { display: flex; align-items: baseline; justify-content: space-between; gap: 0.3rem; }
+.cartao-id {
+  font-family: var(--mono);
+  font-size: 0.74rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+.cartao-id:hover { text-decoration: underline; }
+.cartao-idade {
+  font-family: var(--mono);
+  font-size: 0.64rem;
+  color: var(--tinta-fraca);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.cartao-titulo {
+  margin: 0.15rem 0 0.25rem;
+  font-size: 0.76rem;
+  line-height: 1.3;
+  /* Titulo de tarefa deste acervo chega a 470 caracteres. Tres linhas e o cartao, o resto
+     esta a um clique no documento — cartao que cresce sem limite quebra a coluna. */
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+}
+
+.cartao-erro {
+  margin: 0 0 0.2rem;
+  font-family: var(--mono);
+  font-size: 0.64rem;
+  color: var(--quebrado);
+}
+
+.cartao-meta { display: flex; flex-wrap: wrap; gap: 0.2rem; }
+.cartao-marca {
+  font-family: var(--mono);
+  font-size: 0.62rem;
+  line-height: 1.5;
+  padding: 0 0.28rem;
+  border: 1px solid var(--borda);
+  border-radius: 2px;
+  color: var(--tinta-fraca);
+  background: var(--papel-2);
+  overflow-wrap: anywhere;
+}
+.cartao-marca--lab { color: var(--c-fila); }
+.cartao-marca--p { color: var(--c-lateral); font-variant-numeric: tabular-nums; }
+.cartao-marca--ev { font-variant-numeric: tabular-nums; }
+.cartao-marca--lease { color: var(--c-bom); }
+
+/* ------------------------------------------------------------------- listas */
+
+.lista-cabeca { margin-bottom: 0.5rem; }
+.lista-resumo { margin: 0.2rem 0 0; font-family: var(--mono); font-size: 0.72rem; color: var(--tinta-fraca); font-variant-numeric: tabular-nums; }
 
 .filtros { display: grid; gap: 0.5rem; }
+.filtros--linha {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 0.5rem;
+  margin: 0 0 0.7rem;
+  padding: 0.5rem 0.6rem;
+  border: 1px solid var(--borda);
+  border-radius: 4px;
+  background: var(--papel-2);
+}
 
-.campo { display: grid; gap: 0.2rem; }
-.campo > span { font-size: 0.72rem; color: var(--tinta-fraca); text-transform: uppercase; letter-spacing: 0.06em; }
+.campo { display: grid; gap: 0.2rem; min-width: 9rem; flex: 0 1 14rem; }
+.campo > span { font-size: 0.66rem; color: var(--tinta-fraca); text-transform: uppercase; letter-spacing: 0.06em; }
 
 .campo input, .campo select {
   width: 100%;
-  padding: 0.35rem 0.45rem;
+  padding: 0.28rem 0.4rem;
   border: 1px solid var(--borda);
   border-radius: 3px;
   background: var(--papel);
   color: var(--tinta);
   font: inherit;
-  font-size: 0.85rem;
+  font-size: 0.8rem;
 }
 
-.lista-resumo { margin: 0.75rem 0 0.35rem; font-family: var(--mono); font-size: 0.72rem; color: var(--tinta-fraca); }
-
-.lista { list-style: none; margin: 0; padding: 0; }
-
-.lista li { border-top: 1px solid var(--borda); }
-
-.lista a {
-  display: block;
-  padding: 0.4rem 0.3rem;
-  color: inherit;
-  text-decoration: none;
+.limpar {
+  padding: 0.3rem 0.6rem;
+  border: 1px solid var(--borda);
+  border-radius: 3px;
+  background: var(--papel);
+  color: var(--tinta-fraca);
+  font: inherit;
+  font-size: 0.75rem;
+  cursor: pointer;
 }
-.lista a:hover, .lista a:focus-visible { background: var(--papel-3); }
-.lista a[aria-current="true"] { background: var(--papel-3); box-shadow: inset 3px 0 0 var(--realce); }
+.limpar:hover { color: var(--tinta); }
 
-.item-titulo { display: block; font-size: 0.86rem; line-height: 1.35; }
-.item-meta { display: block; font-family: var(--mono); font-size: 0.68rem; color: var(--tinta-fraca); word-break: break-all; }
+/* Tabela larga rola DENTRO do proprio container. A pagina nunca rola de lado. */
+.tabela-rolagem { overflow-x: auto; max-width: 100%; border: 1px solid var(--borda); border-radius: 4px; }
+
+.tabela-dados {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.78rem;
+  font-variant-numeric: tabular-nums;
+}
+.tabela-dados th, .tabela-dados td {
+  border-bottom: 1px solid var(--borda);
+  padding: 0.25rem 0.5rem;
+  text-align: left;
+  vertical-align: top;
+}
+.tabela-dados thead th {
+  position: sticky;
+  top: 0;
+  background: var(--papel-2);
+  border-bottom: 2px solid var(--borda);
+  padding: 0;
+  white-space: nowrap;
+}
+.tabela-dados thead button {
+  width: 100%;
+  padding: 0.35rem 0.5rem;
+  border: 0;
+  background: none;
+  color: var(--tinta-fraca);
+  font: inherit;
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  text-align: left;
+  cursor: pointer;
+}
+.tabela-dados thead button:hover { color: var(--tinta); }
+.tabela-dados tbody tr:hover { background: var(--papel-2); }
+.tabela-dados .linha-degradada { background: var(--f-ruim); }
+
+.c-id { font-family: var(--mono); white-space: nowrap; }
+.c-id .id-link { font-weight: 600; text-decoration: none; }
+.c-id .id-link:hover { text-decoration: underline; }
+.c-titulo { min-width: 18rem; max-width: 42rem; overflow-wrap: anywhere; }
+.c-papel, .c-lab, .c-classe { font-family: var(--mono); font-size: 0.72rem; color: var(--tinta-fraca); overflow-wrap: anywhere; }
+.c-num { text-align: right; font-family: var(--mono); white-space: nowrap; }
+.c-data { font-family: var(--mono); font-size: 0.72rem; white-space: nowrap; color: var(--tinta-fraca); }
+.c-estado { white-space: nowrap; }
+
+.pastilha {
+  display: inline-block;
+  padding: 0 0.35rem;
+  border-radius: 2px;
+  border: 1px solid var(--c-neutro);
+  background: var(--f-neutro);
+  color: var(--c-neutro);
+  font-family: var(--mono);
+  font-size: 0.68rem;
+  line-height: 1.5;
+}
+.pastilha--fila { border-color: var(--c-fila); background: var(--f-fila); color: var(--c-fila); }
+.pastilha--bom { border-color: var(--c-bom); background: var(--f-bom); color: var(--c-bom); }
+.pastilha--ruim { border-color: var(--c-ruim); background: var(--f-ruim); color: var(--c-ruim); }
+.pastilha--lateral { border-color: var(--c-lateral); background: var(--f-lateral); color: var(--c-lateral); }
+
+/* Navegacao crua do acervo (`#/documentos`) — a lista que a primeira entrega servia como home
+   e que hoje e uma rota entre outras. */
+.lista { list-style: none; margin: 0; padding: 0; columns: 22rem; column-gap: 1.5rem; }
+.lista li { break-inside: avoid; border-top: 1px solid var(--borda); padding: 0.35rem 0.2rem; }
+.item-titulo { display: block; font-size: 0.84rem; line-height: 1.35; text-decoration: none; }
+.item-meta { display: block; font-family: var(--mono); font-size: 0.66rem; color: var(--tinta-fraca); word-break: break-all; }
 .item-degradado { color: var(--quebrado); }
 
-.paginacao { display: flex; gap: 0.4rem; margin-top: 0.6rem; }
+.paginacao { display: flex; gap: 0.4rem; margin-top: 0.8rem; }
 .paginacao button {
-  flex: 1;
-  padding: 0.3rem;
+  padding: 0.3rem 0.8rem;
   border: 1px solid var(--borda);
   border-radius: 3px;
   background: var(--papel);
@@ -175,13 +575,10 @@ a:hover { text-decoration: none; }
 }
 .paginacao button[disabled] { opacity: 0.45; cursor: default; }
 
-/* ------------------------------------------------------------------ leitura */
+/* --------------------------------------------------------- visao Documento */
+/* Preservada inteira: ela deixou de ser a porta de entrada, nao deixou de existir. */
 
-.leitura { padding: 1.25rem 1.5rem 5rem; min-width: 0; }
-.leitura:focus { outline: none; }
-
-.vazio, .erro { color: var(--tinta-fraca); font-style: italic; }
-.erro { color: var(--quebrado); font-style: normal; font-family: var(--mono); font-size: 0.85rem; }
+.tela--documento { padding: 1.25rem 1.5rem 5rem; }
 
 .doc-cabecalho { max-width: var(--medida); border-bottom: 1px solid var(--borda); padding-bottom: 0.6rem; }
 .doc-caminho { margin: 0; font-family: var(--mono); font-size: 0.8rem; word-break: break-all; }
@@ -324,3 +721,13 @@ a.ancora { display: block; height: 0; scroll-margin-top: 1rem; }
 .link-quebrado { color: var(--quebrado); text-decoration: underline wavy; cursor: help; }
 .link-recusado { color: var(--recusado); text-decoration: line-through; cursor: not-allowed; }
 a.wiki { text-decoration-style: dotted; }
+
+/* --------------------------------------------------------------- responsivo */
+
+@media (max-width: 40rem) {
+  .tela { padding: 0.8rem 0.7rem 3rem; }
+  .filas { grid-template-columns: 1fr; }
+  .coluna { flex-basis: 11.5rem; max-width: 11.5rem; }
+  .lista { columns: 1; }
+  .c-titulo { min-width: 12rem; }
+}

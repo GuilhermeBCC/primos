@@ -21,7 +21,9 @@ const test = require("node:test");
 
 const { celulas, escapar, renderizar, renderizarInline } = require("../ferramentas/painel/markdown");
 const indice = require("../ferramentas/painel/indice");
+const painelQuadro = require("../ferramentas/painel/quadro");
 const { criarServidor, resolverLinkDe } = require("../ferramentas/painel/servidor");
+const { createTask, transitionTask } = require("../ferramentas/tarefas");
 
 function raizTemporaria(t, nome) {
   const raiz = fs.mkdtempSync(path.join(os.tmpdir(), `painel-${nome}-`));
@@ -47,6 +49,71 @@ function documento(id, tipo, corpo) {
     corpo,
     "",
   ].join("\n");
+}
+
+// Frontmatter arbitrario. `documento` cobre o caso de tres campos; oportunidade, lab e revisao
+// precisam de `estado`, `severidade`, `estado_lab` — que sao exatamente os campos por onde as
+// colunas do quadro agrupam, entao a fixture tem de os declarar.
+function documentoCom(campos, corpo) {
+  const linhas = ["---"];
+  for (const chave of Object.keys(campos)) linhas.push(`${chave}: ${campos[chave]}`);
+  linhas.push("---", "", corpo, "");
+  return linhas.join("\n");
+}
+
+// Uma arvore com as CINCO filas do processo dentro, montada pelas ferramentas canonicas onde
+// elas aceitam raiz. As tarefas nascem por `createTask`/`transitionTask` e nao por markdown
+// escrito a mao: o estado de uma tarefa e a reducao de um ledger com cadeia de hash, e uma
+// fixture escrita a mao seria uma segunda implementacao do formato de evento — que divergiria
+// da primeira no primeiro campo novo.
+async function raizDeProcesso(t) {
+  const raiz = raizTemporaria(t, "quadro");
+  const root = path.join(raiz, "research", "tarefas");
+  fs.mkdirSync(root, { recursive: true });
+
+  const comum = {
+    role: "agente-cientifico", objective: "objetivo da fixture", instructions: "instrucoes da fixture",
+    authorship: "Guilherme Farias Lima", morte: "medicao declarada que faz esta tarefa falhar",
+  };
+  await createTask(root, { ...comum, title: "Tarefa viva na fila", classe: "pesquisa", prioridade: 3, lab: "LAB-X" });
+  await createTask(root, { ...comum, title: "Tarefa que sera cancelada", classe: "plataforma", prioridade: 1, lab: "LAB-Y" });
+  await createTask(root, { ...comum, title: "Tarefa com projecao divergente", classe: "pesquisa", prioridade: 5 });
+  await transitionTask(root, "T-002", "cancelada", { owner: "teste", ator: "agente-teste", reason: "cancelada pela fixture do painel" });
+
+  // T-003 com a projecao mentindo sobre o proprio estado: `tarefa.md` diz `concluida`, os
+  // eventos dizem `criada`. `listTasks` devolve `{id, status:null, erro}` neste caso, e o
+  // painel tem de MOSTRAR a tarefa marcada em vez de estourar ou de a esconder.
+  const projecao = path.join(root, "T-003", "tarefa.md");
+  fs.writeFileSync(projecao, fs.readFileSync(projecao, "utf8").replace(/^estado_operacional: .*$/m, "estado_operacional: concluida"), "utf8");
+
+  escrever(raiz, "research/oportunidades/OP-001-primeira.md", documentoCom({
+    id: "OP-001", tipo_documento: "investigacao.oportunidade", estado_documental: "ativo",
+    tipo: "defeito", estado: "aberta", classe_defeito: "divergencia-nao-comparada",
+    papel_alvo: "agente-cientifico", atualizado_em: "2026-08-20",
+  }, "# OP-001 — a primeira oportunidade da fixture"));
+  escrever(raiz, "research/oportunidades/OP-002-segunda.md", documentoCom({
+    id: "OP-002", tipo_documento: "investigacao.oportunidade", estado_documental: "ativo",
+    tipo: "pesquisa", estado: "encerrada", atualizado_em: "2026-08-21",
+  }, "# OP-002 — a segunda oportunidade da fixture"));
+
+  escrever(raiz, "research/labs/x/lab.md", documentoCom({
+    id: "LAB-X", tipo_documento: "investigacao.lab", estado_documental: "ativo", estado_lab: "aberta",
+  }, "# LAB-X — laboratorio com tarefa viva"));
+  escrever(raiz, "research/labs/y/lab.md", documentoCom({
+    id: "LAB-Y", tipo_documento: "investigacao.lab", estado_documental: "ativo", estado_lab: "suspensa",
+  }, "# LAB-Y — laboratorio suspenso"));
+
+  escrever(raiz, "research/avaliacoes/REV-001.md", documentoCom({
+    id: "REV-001", tipo_documento: "avaliacao.revisao_critica", estado_documental: "ativo",
+    severidade: "bloqueante", estado: "aberta", alvo_entidade: "T-001",
+  }, "# Parecer de merito — T-001"));
+
+  escrever(raiz, "research/zeladoria/Z-001-fixture.md", documentoCom({
+    id: "Z-001", tipo_documento: "operacao.fila", estado_documental: "ativo",
+    estado: "aberta", alvo: "research/ferramentas/painel/servidor.js", op: "OP-001",
+  }, "# Z-001 — item de zeladoria da fixture"));
+
+  return raiz;
 }
 
 function subir(t, raiz) {
@@ -303,6 +370,157 @@ test("servidor: /api/documento entrega html, frontmatter, historico e ETag por m
   assert.equal((await log.json()).indexado, false);
 });
 
+// ------------------------------------------------------------------------- quadro
+
+test("quadro: a ordem das colunas de tarefa e a de `tarefas.js`, com as vazias no lugar", async (t) => {
+  const raiz = await raizDeProcesso(t);
+  indice.construir({ raiz, silencioso: true });
+  const board = painelQuadro.montarQuadro(raiz);
+
+  // A lista NAO e escrita aqui: ela e a de `tarefas.js`, e o teste compara as duas. Se alguem
+  // acrescentar um estado a maquina de transicao sem que o painel o mostre, e aqui que quebra.
+  const tarefas = require("../ferramentas/tarefas");
+  const esperada = [...tarefas.STATES, "bloqueada", "devolvida", ...tarefas.TERMINAL];
+  assert.deepEqual(painelQuadro.ORDEM_TAREFA, esperada);
+  assert.deepEqual(painelQuadro.LATERAIS, ["bloqueada", "devolvida"], "as laterais sao DERIVADAS de NEXT, nao escritas a mao");
+
+  const nomes = board.tarefas.colunas.map((c) => c.estado);
+  // As 14 colunas declaradas vem primeiro e na ordem; depois delas pode aparecer a coluna de
+  // estado nulo, que existe por causa da T-003 com projecao divergente.
+  assert.deepEqual(nomes.slice(0, esperada.length), esperada, "coluna vazia continua na tela: o vazio e informacao");
+  assert.deepEqual(board.tarefas.ordem, { vivos: tarefas.STATES, laterais: ["bloqueada", "devolvida"], terminais: [...tarefas.TERMINAL] });
+
+  const porEstado = Object.fromEntries(board.tarefas.colunas.map((c) => [c.estado, c]));
+  assert.equal(board.tarefas.total, 3);
+  assert.equal(porEstado.criada.total, 1, "T-001 na fila viva");
+  assert.equal(porEstado.criada.faixa, "vivo");
+  assert.equal(porEstado.cancelada.total, 1, "T-002 na saida");
+  assert.equal(porEstado.cancelada.faixa, "terminal");
+  assert.equal(porEstado.bloqueada.faixa, "lateral");
+  assert.equal(porEstado.contexto_pronto.total, 0);
+
+  // A tarefa cuja projecao mente sobre o proprio estado entra MARCADA, e nao sumida.
+  assert.equal(board.tarefas.degradadas, 1);
+  const divergente = porEstado[painelQuadro.SEM_ESTADO];
+  assert.equal(divergente.total, 1);
+  assert.equal(divergente.itens[0].id, "T-003");
+  assert.ok(divergente.itens[0].erro, "o motivo da divergencia viaja com o item");
+
+  // O cartao carrega o que o cartao mostra, e o titulo sai do H1 e nao do nome do arquivo.
+  const viva = porEstado.criada.itens[0];
+  assert.equal(viva.id, "T-001");
+  assert.equal(viva.titulo, "Tarefa viva na fila");
+  assert.equal(viva.papel, "agente-cientifico");
+  assert.equal(viva.lab, "LAB-X");
+  assert.equal(viva.prioridade, 3);
+  assert.equal(viva.eventos, 1);
+  assert.equal(viva.caminho, "research/tarefas/T-001/tarefa.md");
+  assert.equal(viva.tem_criterio_de_morte, true);
+
+  // As outras quatro filas, cada uma pelo seu campo de estado.
+  assert.equal(board.oportunidades.total, 2);
+  assert.equal(board.oportunidades.colunas.find((c) => c.estado === "aberta").total, 1);
+  assert.equal(board.oportunidades.colunas.find((c) => c.estado === "aberta").itens[0].titulo,
+    "a primeira oportunidade da fixture", "o prefixo `OP-001 — ` sai do titulo: o id ja esta na coluna ao lado");
+  assert.equal(board.labs.total, 2);
+  assert.equal(board.revisoes.total, 1);
+  assert.equal(board.revisoes.colunas.find((c) => c.estado === "bloqueante").total, 1);
+  assert.equal(board.zeladoria.total, 1);
+  assert.equal(board.zeladoria.colunas.find((c) => c.estado === "aberta").total, 1);
+});
+
+test("servidor: /api/quadro declara geracao, parcialidade e aviso, e responde 304 por ETag", async (t) => {
+  const raiz = await raizDeProcesso(t);
+  const base = await subir(t, raiz);
+
+  const r = await fetch(`${base}/api/quadro`);
+  assert.equal(r.status, 200);
+  const dados = await r.json();
+  assert.equal(dados.completo, false, "lista parcial declarada sempre, nao so em contingencia");
+  assert.ok(dados.excluidos.length > 0);
+  assert.equal(dados.aviso, "GERADO AUTOMATICAMENTE. Nao editar; nao e fonte cientifica.");
+  assert.equal(typeof dados.geracao, "number");
+  assert.equal(dados.tarefas.total, 3);
+  assert.equal(dados.oportunidades.total, 2);
+
+  const etag = r.headers.get("etag");
+  assert.match(etag, /^W\/"idx-\d+"$/);
+  const naoMudou = await fetch(`${base}/api/quadro`, { headers: { "If-None-Match": etag } });
+  assert.equal(naoMudou.status, 304);
+  assert.equal((await naoMudou.text()).length, 0);
+});
+
+test("servidor: /api/tarefas filtra, publica facetas do universo e passa `erro` adiante", async (t) => {
+  const raiz = await raizDeProcesso(t);
+  const base = await subir(t, raiz);
+
+  const todas = await (await fetch(`${base}/api/tarefas`)).json();
+  assert.equal(todas.total, 3);
+  assert.equal(todas.degradadas, 1, "a tarefa com projecao divergente e CONTADA, nao filtrada");
+  assert.ok(todas.itens.some((i) => i.id === "T-003" && i.erro), "o `erro` de listTasks chega ao cliente em vez de virar 500");
+
+  const filtrada = await fetch(`${base}/api/tarefas?status=cancelada`);
+  const cancelada = await filtrada.json();
+  assert.equal(cancelada.total, 1);
+  assert.equal(cancelada.itens[0].id, "T-002");
+  assert.deepEqual(cancelada.filtros, { status: "cancelada", papel: "", lab: "", classe: "" });
+
+  // As facetas saem do UNIVERSO e nao da pagina filtrada: filtrando por `cancelada`, o
+  // `<select>` continua oferecendo `criada` — senao quem filtrou nao tem como voltar.
+  const estados = cancelada.facetas.status.map((f) => f.valor);
+  assert.ok(estados.includes("criada"), "faceta montada sobre a pagina filtrada perderia esta opcao");
+  assert.deepEqual(cancelada.facetas.classe.map((f) => f.valor).sort(), ["pesquisa", "plataforma"]);
+
+  assert.equal((await (await fetch(`${base}/api/tarefas?lab=LAB-X`)).json()).total, 1);
+  assert.equal((await (await fetch(`${base}/api/tarefas?classe=plataforma`)).json()).total, 1);
+  assert.equal((await (await fetch(`${base}/api/tarefas?papel=nao-existe`)).json()).total, 0);
+
+  // O ETag leva a CONSULTA alem da geracao: `?status=cancelada` e `?status=criada` sao
+  // representacoes diferentes, e validador que nao muda com a representacao e cache errado.
+  const a = (await fetch(`${base}/api/tarefas?status=cancelada`)).headers.get("etag");
+  const b = (await fetch(`${base}/api/tarefas?status=criada`)).headers.get("etag");
+  assert.notEqual(a, b);
+  assert.equal((await fetch(`${base}/api/tarefas?status=cancelada`, { headers: { "If-None-Match": a } })).status, 304);
+});
+
+test("servidor: /api/oportunidades filtra pelos quatro eixos e pagina", async (t) => {
+  const raiz = await raizDeProcesso(t);
+  const base = await subir(t, raiz);
+
+  const todas = await (await fetch(`${base}/api/oportunidades`)).json();
+  assert.equal(todas.total, 2);
+  assert.equal(todas.completo, false);
+  assert.deepEqual(todas.ordem, ["aberta", "aceita", "em_tarefa", "recusada", "encerrada"]);
+
+  assert.equal((await (await fetch(`${base}/api/oportunidades?estado=aberta`)).json()).total, 1);
+  assert.equal((await (await fetch(`${base}/api/oportunidades?tipo=pesquisa`)).json()).total, 1);
+  assert.equal((await (await fetch(`${base}/api/oportunidades?classe_defeito=divergencia-nao-comparada`)).json()).total, 1);
+  assert.equal((await (await fetch(`${base}/api/oportunidades?papel_alvo=agente-cientifico`)).json()).total, 1);
+
+  const pagina = await (await fetch(`${base}/api/oportunidades?limite=1&offset=1`)).json();
+  assert.equal(pagina.total, 2, "`total` e do filtro inteiro e nao da pagina, senao a paginacao mente");
+  assert.equal(pagina.itens.length, 1);
+  assert.equal(pagina.itens[0].id, "OP-002");
+});
+
+test("servidor: /api/labs conta tarefa viva por lab", async (t) => {
+  const raiz = await raizDeProcesso(t);
+  const base = await subir(t, raiz);
+
+  const dados = await (await fetch(`${base}/api/labs`)).json();
+  assert.equal(dados.total, 2);
+  const porId = Object.fromEntries(dados.itens.map((l) => [l.id, l]));
+  assert.equal(porId["LAB-X"].estado_lab, "aberta");
+  assert.equal(porId["LAB-X"].tarefas_vivas, 1, "T-001 esta em `criada`, que ESTADOS_VIVOS contem");
+  assert.equal(porId["LAB-Y"].tarefas_total, 1);
+  assert.equal(porId["LAB-Y"].tarefas_vivas, 0, "T-002 foi cancelada: conta no total, nao nas vivas");
+  // Lab aberto com zero tarefa viva e o gatilho do diretor. LAB-Y esta suspenso, entao nao
+  // conta; se contasse, o painel serviria um gatilho que a norma nao dispara.
+  assert.equal(dados.sem_tarefa_viva, 0);
+  assert.equal(dados.completo, false);
+  assert.equal(dados.aviso, "GERADO AUTOMATICAMENTE. Nao editar; nao e fonte cientifica.");
+});
+
 // ------------------------------------------------------------------------- publico
 
 // Dois `<script>` classicos COMPARTILHAM o escopo global lexical. Foi o que quebrou o painel em
@@ -316,7 +534,7 @@ test("servidor: /api/documento entrega html, frontmatter, historico e ETag por m
 // chamadas de `vm.runInContext`. Medido antes de escrever este teste: duas chamadas no MESMO
 // contexto NAO reproduzem a colisao — o `vm` da a cada script um escopo lexical proprio, e a
 // primeira versao deste teste passava com o defeito presente. Concatenar reproduz.
-test("publico: os dois scripts coexistem no mesmo escopo global de <script> classico", () => {
+test("publico: os cinco scripts coexistem no mesmo escopo global de <script> classico", () => {
   const vm = require("node:vm");
   const publico = path.join(__dirname, "..", "ferramentas", "painel", "publico");
 
@@ -353,7 +571,7 @@ test("publico: os dois scripts coexistem no mesmo escopo global de <script> clas
   // o terceiro script no dia em que ele entrar na pagina.
   const casca = fs.readFileSync(path.join(publico, "index.html"), "utf8");
   const scripts = [...casca.matchAll(/<script src="\/app\/([\w.-]+\.js)"><\/script>/g)].map((m) => m[1]);
-  assert.deepEqual(scripts, ["visao-documento.js", "app.js"]);
+  assert.deepEqual(scripts, ["formato.js", "visao-documento.js", "visao-quadro.js", "visao-listas.js", "app.js"]);
 
   const fonteUnica = scripts
     .map((nome) => `//#region ${nome}\n${fs.readFileSync(path.join(publico, nome), "utf8")}\n//#endregion`)
@@ -362,7 +580,45 @@ test("publico: os dois scripts coexistem no mesmo escopo global de <script> clas
     () => vm.runInContext(fonteUnica, caixa, { filename: "publico/*.js" }),
     "os scripts de publico/ nao podem declarar o mesmo identificador no escopo global");
 
-  assert.equal(typeof caixa.PainelDocumento, "object", "a unica ponte entre os arquivos e window.PainelDocumento");
+  for (const ponte of ["PainelFormato", "PainelDocumento", "PainelQuadro", "PainelListas", "PainelApp"]) {
+    assert.equal(typeof caixa[ponte], "object", `as unicas pontes entre os arquivos sao os objetos window.Painel*: falta ${ponte}`);
+  }
+
+  // O quadro monta HTML de string pura, entao da para conferir SEM navegador que a home sai
+  // com uma coluna por estado e o numero dentro. Este teste e o que separa "o servidor
+  // respondeu" de "a tela mostra": a primeira entrega passava na primeira e falhava na segunda.
+  const colunaFalsa = (estado, total) => ({
+    estado,
+    total,
+    truncado: false,
+    faixa: "vivo",
+    itens: Array.from({ length: total }, (_, i) => ({
+      id: `T-00${i + 1}`, titulo: "<script>alert(1)</script>", status: estado, papel: "agente-cientifico",
+      lab: null, classe: "pesquisa", prioridade: 3, eventos: 2, atualizado_em: "2026-08-20T00:00:00.000Z",
+      caminho: `research/tarefas/T-00${i + 1}/tarefa.md`, erro: null,
+    })),
+  });
+  const html = caixa.PainelQuadro.montar({
+    tarefas: {
+      total: 3,
+      degradadas: 0,
+      ordem: { vivos: ["criada"], laterais: ["bloqueada"], terminais: ["concluida"] },
+      colunas: [colunaFalsa("criada", 2), colunaFalsa("bloqueada", 0), colunaFalsa("concluida", 1)],
+    },
+    oportunidades: { total: 252, ordem: ["aberta"], colunas: [{ estado: "aberta", total: 252, truncado: true, itens: [] }] },
+    labs: { total: 18, ordem: ["aberta"], colunas: [{ estado: "aberta", total: 18, truncado: false, itens: [] }], sem_tarefa_viva: 12 },
+    revisoes: { total: 110, ordem: ["bloqueante"], colunas: [{ estado: "bloqueante", total: 110, truncado: true, itens: [] }], porEstado: [] },
+    zeladoria: { total: 12, ordem: ["aberta"], colunas: [{ estado: "aberta", total: 12, truncado: false, itens: [] }] },
+  });
+  assert.equal((html.match(/class="coluna coluna--/g) || []).length, 3, "uma coluna por estado, inclusive a de contagem zero");
+  assert.equal((html.match(/<li class="cartao/g) || []).length, 3, "os cartoes entram DENTRO das colunas");
+  assert.match(html, /class="coluna-contagem"[^>]*>2</, "a contagem grande e a da coluna");
+  assert.match(html, /href="#\/tarefas\?status=criada"/, "a contagem e clicavel e leva a lista filtrada");
+  assert.match(html, /class="ladrilho-numero">252</, "aberta 252 e o numero que salta nas outras filas");
+  // Titulo de tarefa deste acervo NAO passa por renderizador de markdown: se ele nao for
+  // escapado aqui, um `<script>` no H1 de uma `tarefa.md` executa na home.
+  assert.ok(!html.includes("<script"), "nenhum `<script` literal sai do quadro");
+  assert.ok(html.includes("&lt;script&gt;"));
 
   // 123 valores de frontmatter deste acervo contem `<` ou `>` e NAO passam pelo renderizador
   // de markdown. A tabela e a ultima linha de defesa deles.
@@ -383,7 +639,8 @@ test("servidor: `/` serve a casca e recusa verbo de escrita", async (t) => {
   const casca = await fetch(`${base}/`);
   assert.equal(casca.status, 200);
   const html = await casca.text();
-  assert.match(html, /Painel de leitura/);
+  assert.match(html, /Painel do processo/);
+  assert.match(html, /id="tela"/, "a casca abre no QUADRO: o `<main>` da home e o alvo do roteador");
   assert.match(html, /GERADO AUTOMATICAMENTE/, "o aviso de projecao esta no cabecalho da pagina");
 
   const css = await fetch(`${base}/app/painel.css`);

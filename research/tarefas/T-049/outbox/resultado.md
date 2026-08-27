@@ -9,7 +9,9 @@ ator: agente-1
 bundle_id: bundle:002f1c58-a6d9-41f2-a59a-0d6512a090c5
 estado_execucao: passou
 rigor: R2
+rigor_ressalva: rotulo declarado, nao conferido — a escada R0-R4 nao esta definida no bundle (MANIFESTO.md:39 so define R4). Ver secoes 1 e 7.4. (RC-T-049, achado 3)
 criado_em: 2026-08-19
+atualizado_em: 2026-08-27
 ---
 
 # RES-T-049 — a base de C-013 classifica o detrend linear como insuficiente e apresenta theta_LOG como a correcao: o criterio de morte resolve na saida "substitui"
@@ -185,18 +187,103 @@ declarados, pela mesma razao que `prova-contexto.md` declara — `OP-120`.)
 **A base de `C-013` classifica o detrend linear como insuficiente e apresenta `theta_LOG` como
 a correcao. A saida e `substitui`, nao `convive`. A oportunidade nao morre.**
 
-O que sustenta, em ordem de forca:
+O que sustenta, em ordem de forca — **reordenado em 27/ago pelo achado 2 de `RC-T-049`**, que
+mediu que o suporte antes listado em primeiro alcanca o par `0.893 x 0.547`, e nao o `0.894`
+que o criterio nomeia:
 
-1. o codigo: LINEAR e LOG sao a mesma corrida, a mesma serie e o mesmo estimador (3.3) —
-   isto sozinho elimina a saida "convive", que exige objetos diferentes;
+1. a ocorrencia mais antiga da frase da Evidencia, dita como adversativa **contra o 0.894**
+   (3.5). E o unico suporte que alcanca literalmente o numero da linha 101, e por isso vem
+   primeiro. Ressalva que o parecer levanta e eu acolho: ele vem de
+   `resultados_m2_ec_2026-05-16.md`, documento que a propria 3.1 classificou como **nao sendo**
+   a base auto-declarada de `C-013`;
 2. a base auto-declarada: `insuficiente` (linha 11) contra `MELHOR` (linhas 12, 65) (3.2);
 3. o produtor: `antigo, impreciso` contra `correto pela teoria` (3.4);
-4. a ocorrencia mais antiga da frase da Evidencia, dita como adversativa contra o 0.894 (3.5);
+4. o codigo: LINEAR e LOG sao a mesma corrida, a mesma serie e o mesmo estimador (3.3) — isto
+   elimina a saida "convive" **para o par `0.893 x 0.547`, medido pelo mesmo programa**
+   (`m2_ec_logdetrend.cpp`). O `0.894` vem de outro programa (`m2_ec_fast.cpp`, 14/mai) e se
+   `0.894` e `0.893` sao a mesma medicao continua **nao decidido** (6);
 5. o documento dissidente nao oferece a saida "convive" — ele nem mede o 0.547 (3.6).
 
-Em consequencia, e **limitado ao que o criterio pergunta**: a celula de Evidencia da linha 101
-nao e *incompleta*; ela cita, como suporte do valor, o achado que a base usa para aposentar o
-metodo do valor. Isso e o antecedente da segunda saida do criterio.
+O veredito `substitui` nao depende da ordem: o criterio de morte esta redigido sobre o
+**metodo** (*"classificar o detrend linear como insuficiente"*), e a linha 101 declara que o
+valor dela veio desse metodo.
+
+**O que o veredito NAO decide sobre a linha 101 — reescrito em 27/ago pelo achado 1 de
+`RC-T-049`.** O paragrafo que estava aqui afirmava que a celula de Evidencia da linha 101 cita
+o achado *"como suporte do valor"*. Isso nao foi medido em lugar nenhum desta entrega: foi
+lido como obvio. Separando o que esta medido do que foi interpretado:
+
+- **medido:** a base substitui o metodo (os cinco suportes acima);
+- **nao medido:** o que a coluna `Evidencia` do `REGISTRY` registra.
+
+Ha duas leituras possiveis dessa coluna, e a consequencia sobre a linha 101 depende de qual
+vale:
+
+| leitura | o que a celula registra | consequencia para a linha 101 |
+|---|---|---|
+| **A — suporte do claim** | evidencia a favor do valor da coluna `Claim` | a linha e **incoerente**: cita como suporte o achado que aposenta o metodo do proprio valor, e o defeito de `OP-057` existe |
+| **B — evidencia do status** | a razao pela qual a linha esta marcada | a linha e **coerente**: declara `0.894` por detrend linear, marca `⚠️`, e diz *por que* esta marcada; nao ha citacao que se autoinvalide, e o defeito de `OP-057` nao existe |
+
+**As quatro linhas `❌` do mesmo `REGISTRY` praticam a leitura B.** Medicao propria desta
+rodada, sobre a copia congelada em `bundle/arquivos/fontes-legadas/brain/REGISTRY.md` (bundle
+`03372e59`, `sha256` `c11f467a`). Comando que produz exatamente estas cinco linhas, buscando
+cada ID pelo inicio da linha para nao depender de contagem de coluna:
+`Select-String -Path 'fontes-legadas\brain\REGISTRY.md' -Pattern '^\| C-034 \||^\| C-046 \||^\| C-004 \||^\| C-012 \||^\| C-013 \|'`
+
+| linha | ID | Status | celula `Evidencia`, verbatim | funcao |
+|--:|---|:--:|---|---|
+| 92 | `C-004` | `❌ R-04` | `Red team: β=1.38, depois k log k` | razao do `❌` |
+| 100 | `C-012` | `❌ R-09` | `3 somas comparadas em C++ (10⁸); variância trivial O(X/ln X), não sinal GRH` | razao do `❌` |
+| **101** | **`C-013`** | `⚠️` | `Drift residual é logarítmico` | **em disputa** |
+| 154 | `C-034` | `❌ R-08` | `Drift ln(x) + confirmation bias` | razao do `❌` |
+| 169 | `C-046` | `❌ R-03` | `π-li dominado por zeros` | razao do `❌` |
+
+`C-012` e o caso mais proximo: esta uma linha acima de `C-013`, no mesmo bloco, e a celula
+dela e a razao da retratacao. A linha 101 tem a mesma forma — status nao-aprovado e uma frase
+curta que nomeia o defeito.
+
+Reforco independente, medido na mesma copia congelada: a coluna `Data` da linha 101 e
+`14/mai`, e a frase da celula aparece pela primeira vez no acervo em `16/mai`
+(`resultados_m2_ec_2026-05-16.md:40-41`, citado em 3.5). Uma celula cujo conteudo e posterior
+a data da propria linha e mais naturalmente anotacao de status acrescentada depois do que
+citacao de suporte original.
+
+**Mas as quatro linhas `❌` nao sao todas as linhas nao-aprovadas, e o resto do arquivo nao
+pratica uma convencao unica.** Isto e medicao nova desta rodada e vai **contra** o
+enquadramento binario acima, entao registro antes de interpretar. Varrendo as mesmas tabelas
+congeladas: das **80** linhas `| C-NNN |`, **72** sao aprovadas (`✅`) e **8** nao-aprovadas —
+as quatro `❌` da tabela acima, a propria `C-013` (`⚠️`), e tres `🟡`.
+
+Fonte deste 80/72/8: script node que le o arquivo congelado em UTF-8 e classifica cada linha
+`| C-NNN |` pelo **primeiro** simbolo de status que ocorre nela. Esse metodo tem um erro
+conhecido e eu o corrigi a mao: ele devolveu **9** nao-aprovadas porque conta `C-109`
+(linha 155), cujo `⚠️` esta dentro da celula `Claim` e cujo `Status` real e `✅` — ver `A6`.
+O valor conferido e **8**. As tres `🟡`:
+
+| linha | ID | Status | o que a celula `Evidencia` carrega |
+|--:|---|:--:|---|
+| 208 | `C-092` | `🟡` | **as duas coisas**: o script `08_super_chebyshev_bounds.py` (leitura A) **e** a razao do `🟡` (`enunciado não-falseável`, auditoria P-012) |
+| 209 | `C-093` | `🟡` | **as duas coisas**: `16_kummer_cumulative_valuation.py` **e** a razao do `🟡` (atribuicao a Kummer 1852 / Legendre) |
+| 210 | `C-094` | `🟡` | **as duas coisas**: `19_squarefree_binomial_density.py` **e** a razao do `🟡` (`fit empírico sem forma fechada`) |
+
+E a mistura tambem ocorre no sentido inverso: **7 das 72 linhas aprovadas carregam um `⚠️`
+dentro da propria celula `Evidencia`** — linhas 109 (`C-107`), 130 (`C-081`), 141 (`C-097`),
+142 (`C-112`), 155 (`C-109`), 157 (`C-111`) e 207 (`C-091`). O caso extremo e `C-081`, cuja
+celula, sob status `✅`, diz `⚠️ **NÚMERO NÃO REGENERA — retratação pendente de rito por
+OP-105**`: evidencia **contra** o claim, dentro de uma linha aprovada.
+
+Consequencia, e ela **enfraquece** a leitura B como regra do arquivo sem restaurar a leitura
+A: a coluna `Evidencia` do `REGISTRY` **nao pratica uma convencao unica**. Ela carrega suporte
+ao claim, razao do status, ou as duas coisas na mesma celula, e faz isso dos dois lados da
+aprovacao. As quatro `❌` sao o subconjunto mais parecido com a linha 101 pela forma — status
+nao-aprovado, frase curta, sem script citado — e e so isso que a tabela anterior estabelece.
+
+**Qual das duas leituras vale na linha 101 e medicao ainda nao feita, e nao e desta tarefa.**
+A convencao da coluna nunca foi escrita em lugar nenhum do acervo; isso esta medido e aberto
+em `OP-202`, roteada ao `curador`, e a mistura medida acima e evidencia nova a favor dela.
+Enquanto a convencao nao for decidida, o antecedente da segunda saida do criterio de morte
+esta estabelecido **sobre o metodo** e **nao** sobre a coerencia da linha 101. Esta entrega
+**nao afirma que a linha 101 e incoerente, e nao afirma que ela e coerente.**
 
 **Nao classifico severidade.** O criterio de morte associa a segunda saida a "defeito real" e
 a primeira a `menor`; escolher a severidade e merito, e merito e do `revisor-critico`
@@ -251,6 +338,43 @@ devolve **0 ocorrencias**. O programa imprime `Total: 50847534 primos`
 tabelado — mas coincidir na saida nao e o mesmo que **conferir na saida**: nenhuma linha do
 fonte compara contra valor conhecido nem aborta em divergencia. Registro como limite dos
 quatro numeros, nao como refutacao deles.
+
+### A5 — `RC-T-049` cita as linhas 153 e 168 para `C-034` e `C-046`; na copia congelada elas estao em 154 e 169
+
+- **Esperado:** que os numeros de linha do parecer batessem com a copia congelada do
+  `REGISTRY` no bundle desta rodada;
+- **Observado:** `C-034` esta na linha **154** e `C-046` na **169**
+  (`bundle/arquivos/fontes-legadas/brain/REGISTRY.md`, bundle `03372e59`, medido por
+  `Select-String -Pattern '^\| C-034 \||^\| C-046 \|'`). As linhas 153 e 168 que o parecer
+  nomeia contem `C-033` e `C-045`, ambas `✅`. As outras tres referencias do parecer conferem
+  exatamente: 92 (`C-004`), 100 (`C-012`) e 101 (`C-013`);
+- **Por que e estranho:** um deslocamento de exatamente **+1** em duas referencias e nao nas
+  tres anteriores e a assinatura de uma linha inserida no arquivo entre a linha 101 e a 153,
+  nao de erro de leitura;
+- **O que NAO muda:** as **celulas** que o parecer cita verbatim para `C-034`
+  (`Drift ln(x) + confirmation bias`) e `C-046` (`π-li dominado por zeros`) batem palavra por
+  palavra com as linhas 154 e 169. O achado 1 do parecer nao depende do numero da linha, e
+  esta anomalia **nao** o enfraquece;
+- **Teste que distingue bug de fenomeno:** comparar o `sha256` do `REGISTRY` congelado no
+  bundle de 19/ago (`002f1c58`, o de `RES-T-049`) com o desta rodada (`c11f467a`). Se
+  divergirem, o arquivo ganhou uma linha e o parecer estava certo quando foi escrito. **Nao
+  executavel neste bundle:** o bundle antigo nao esta dentro deste, e a etapa 1 nao reabre o
+  repositorio.
+
+### A6 — o simbolo `⚠️` ocorre dentro da celula `Claim`, e nao so na coluna `Status`
+
+- **Esperado:** que os simbolos de status vivessem na coluna `Status`;
+- **Observado:** a linha 155 (`C-109`) traz `⚠️` **dentro do texto da coluna `Claim`**
+  (`**Teorema — No-Go de Parseval (R4; ⚠️ resultado CONHECIDO — ver evidência).**`) enquanto o
+  seu `Status` real e `✅`. Uma varredura que procure o primeiro simbolo da linha classifica
+  `C-109` como nao-aprovada e erra;
+- **Por que e estranho:** e uma fonte de erro silencioso para qualquer contagem automatica
+  sobre o `REGISTRY`, e eu mesmo a cometi na primeira passada desta rodada — a contagem inicial
+  deu **9** nao-aprovadas e o valor correto e **8**. Declaro porque o numero corrigido esta na
+  secao 4;
+- **Teste:** parsear pela **posicao** da celula em vez de pelo primeiro simbolo. Nao e
+  imediato, porque celulas `Claim` contem `|` de LaTeX (`\|\pi-li\|`, `\|\psi(x,\chi)\|`) e
+  quebram o `split` por `|` — foi assim que a minha primeira passada tambem leu `C-046` errado.
 
 ## 6. O que eu NAO medi
 
@@ -307,3 +431,64 @@ quatro numeros, nao como refutacao deles.
 
 Quatro oportunidades em `outbox/propostas.md` (`A1`, `A2`, `A4`, e o `C3` que
 `prova-contexto.md` mandou registrar). Nao as julgo nem as confirmo (papel secoes 9.5 e 10).
+
+Duas novas nesta rodada, tambem em `outbox/propostas.md`: `A5` (deslocamento de linha em
+`RC-T-049`) e `A6` (`⚠️` dentro da celula `Claim` quebra contagem automatica sobre o
+`REGISTRY`).
+
+## 10. Conserto de 27/ago (rodada 2) — o que mudou e o que nao mudou
+
+Executado por `agente-3` sobre o bundle `03372e59`, em resposta a `RC-T-049`
+(`severidade: bloqueante`, `estado: aberta`). O parecer resume o conserto como *"um paragrafo,
+e o bloqueio cai"*, nao pede experimento novo e nao disputa medicao nenhuma.
+
+**Diff textual — os cinco pontos alterados, e nenhum outro:**
+
+| # | onde | o que mudou | achado |
+|--:|---|---|---|
+| 1 | front matter | acrescentado `rigor_ressalva`, levando a ressalva da secao 7.4 para junto do rotulo `rigor: R2`, que **permanece** | achado 3 (`menor`) |
+| 2 | front matter | acrescentado `atualizado_em: 2026-08-27` | — |
+| 3 | secao 4, lista de suportes | reordenada: 3.5 promovido a #1, 3.3 rebaixado a #4 e requalificado para o par `0.893 x 0.547`; o adverbio `sozinho` removido | achado 2 (`menor`) |
+| 4 | secao 4, penultimo paragrafo | reescrito: separa medicao de interpretacao, declara as leituras A e B, exibe as quatro linhas `❌`, mede a mistura de convencoes e registra que decidir qual vale e medicao por fazer | achado 1 (`bloqueante`) |
+| 5 | secao 5 | acrescentadas as anomalias `A5` e `A6`, medidas nesta rodada | papel secao 7 |
+
+**O que NAO mudou, e e a maior parte do documento:** as secoes 0 a 3.7 estao intactas, palavra
+por palavra. O veredito `substitui` **permanece** — o parecer o declara de pe e reconferiu as
+nove medicoes uma a uma, todas conferindo. `estado_execucao: passou` e `rigor: R2` permanecem.
+
+**Nenhum numero foi remedido nesta rodada.** Nenhum theta (`1.200`, `0.894`, `0.893`, `0.547`,
+`0.628`) foi recomputado; nenhum programa foi executado; nenhuma das nove medicoes verbatim da
+rodada 1 foi refeita. As unicas medicoes novas sao leituras da copia congelada do `REGISTRY`
+no bundle `03372e59` — a localizacao das cinco linhas, a contagem 80/72/8, as tres linhas `🟡`
+e as sete linhas `✅` com `⚠️` na celula `Evidencia` —, todas regeneraveis pelos comandos
+nomeados nas secoes 4 e 5.
+
+**O que esta rodada deliberadamente NAO fez:**
+
+- **nao resolveu `RC-T-049`.** O parecer segue `aberta` e `bloqueante`. Quem confere se o
+  conserto derrubou o achado e outro ator, apos a reentrega — nao o executor (papel secoes 8 e
+  10; instrucao explicita do bundle);
+- **nao resolveu `OP-202`.** Decidir a convencao da coluna `Evidencia` e curadoria sobre o
+  acervo legado, roteada ao `curador`, e esta rodada acrescenta evidencia a ela em vez de
+  fecha-la;
+- **nao classificou severidade, nao promovou claim, nao editou `legacy/` nem
+  `fontes-legadas/`, e nao escreveu fora da `outbox/`.**
+
+## 11. Transferencia (papel secao 8)
+
+**A estrutura abstrata deste resultado se aplica a outra frente? Sim.**
+
+- **estrutura abstrata:** *um campo de tabela cuja convencao nunca foi escrita e lido por cada
+  leitor com a convencao que o argumento dele precisa; a divergencia so aparece quando alguem
+  mede o campo em vez de le-lo.* O erro nao esta em nenhuma medicao — esta no passo silencioso
+  entre a ultima medicao e a conclusao;
+- **frentes candidatas:** as demais colunas do proprio `REGISTRY` (`Status`, cujos simbolos
+  `⚠️` e `🟡` tambem nao tem definicao escrita, e `Data`, que na linha 101 e anterior ao
+  conteudo da celula ao lado); e o campo `origem` dos pareceres `RC-*`, que `RC-T-049` declara
+  ter escrito a mao por falta de `--ator` (`OP-108`, `OP-139`);
+- **custo real de testar:** baixo para o `REGISTRY` — e a mesma varredura da secao 4, sobre
+  outra coluna, mais a leitura das linhas que usam cada simbolo;
+- **risco de falsa analogia:** moderado. A coluna `Evidencia` e prosa livre e admite as duas
+  funcoes ao mesmo tempo, como as tres linhas `🟡` mostram; `Status` e um alfabeto pequeno e
+  fechado, onde "convencao nao escrita" pode significar apenas "obvio pelo uso". A analogia
+  gera hipotese, nao prova.

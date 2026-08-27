@@ -4,7 +4,7 @@ tipo_documento: governanca.papel
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 criado_em: 2026-08-04
-atualizado_em: 2026-08-20
+atualizado_em: 2026-08-26
 ---
 
 # Papeis da Nova Arquitetura
@@ -95,34 +95,37 @@ Tarefas com o lab declarado, atualizacao do `lab.md`, oportunidades para o que e
 lab, ou proposta de encerramento com desfecho `abandonada`. Detalhe em
 [[research/governanca/papeis/diretor.md]].
 
-## 4. Montador de contexto — `montador-contexto`
+## 4. Agente cientifico — `agente-cientifico`
 
-### Faz
+Executa a tarefa, e **monta o proprio contexto antes** — a montagem e a etapa 0 do papel,
+nao um papel a parte. Ate 2026-08-25 ela era o papel `montador-contexto`, aposentado por
+decisao do dono. A etapa continua inteira; o que mudou e quem a executa, e o ganho e uma
+rodada de despertar por tarefa em vez de duas.
 
-- recebe uma tarefa candidata;
-- resolve IDs e caminhos;
-- aplica precedencia normativa;
-- coleta somente o contexto necessario;
-- registra conflitos e leitura conservadora;
-- congela fontes com digest;
-- emite bundle e handoff.
+**A medicao que foi citada na hora da decisao nao a sustentava, e isso esta registrado aqui
+de proposito.** Alegou-se "12 tarefas paradas em `contexto_pendente` contra zero em
+`contexto_pronto`". As 12 tinham sido despejadas ali por um ato administrativo unico, em 2,2
+segundos, duas horas antes da leitura — saida em bloco do congelamento de `OP-378`, nao
+espera por montador. E o ledger completo diz o contrario do que se concluiu:
+`contexto_pronto`, que E o estado de handoff, tem 100 passagens com **mediana de 24
+minutos**; `contexto_pendente` tem mediana de 4 minutos com cauda longa alimentada por
+criacao em lote. O zero em `contexto_pronto` e o que uma fila de prioridade estrita produz
+por construcao — aquela faixa e drenada antes de qualquer montagem nova comecar.
 
-### Nunca faz
+A decisao fica de pe pelo motivo que sobra: **uma ordem por tarefa em vez de duas**, com
+quadro de 4 a 5 atores por dia. O que nao fica de pe e a afirmacao de que o handoff era o
+gargalo medido.
 
-- formular conclusao cientifica nova;
-- executar experimento;
-- editar artefato cientifico;
-- omitir conflito para tornar a tarefa executavel;
-- integrar entrega;
-- escrever simultaneamente em fila e projecao.
+### Faz — etapa 0, montagem (era `montador-contexto`)
 
-### Saida
+- resolve IDs, caminhos e propriedade legado/`research` antes de ler qualquer fonte;
+- aplica o portao de precedencia normativa por constante e termo exato;
+- coleta somente o contexto necessario, e registra conflito e leitura conservadora;
+- congela as fontes com digest e emite o bundle que ele mesmo vai consumir;
+- **bloqueia** em vez de truncar: conflito, fonte ausente ou teto de contexto param a
+  montagem e viram `bloqueada` mais oportunidade.
 
-`operacao.manifesto_contexto` válido e bundle entregue ao `agente-cientifico`.
-
-## 5. Agente cientifico — `agente-cientifico`
-
-### Faz
+### Faz — etapa 1, execucao
 
 - valida ID e digest do bundle;
 - aceita ou rejeita o contrato antes de executar;
@@ -130,12 +133,12 @@ lab, ou proposta de encerramento com desfecho `abandonada`. Detalhe em
 - executa exatamente a tarefa;
 - produz outputs, run record, evidencia e manifest;
 - relata anomalias, falhas e limitacoes;
-- entrega ao revisor-integrador.
+- entrega ao revisor-critico.
 
 ### Nunca faz
 
-- reconstruir contexto global;
-- consultar fontes fora do bundle sem devolver a tarefa;
+- alargar o bundle depois de congela-lo: falta de fonte devolve ou bloqueia a tarefa;
+- omitir conflito para tornar a propria tarefa executavel;
 - alterar objetivo, criterio ou escopo;
 - promover claim;
 - emitir decisao estrategica;
@@ -144,9 +147,11 @@ lab, ou proposta de encerramento com desfecho `abandonada`. Detalhe em
 
 ### Saida
 
-Artefatos classificados na `outbox/` e entrega ao `revisor-integrador`.
+Bundle congelado (`operacao.manifesto_contexto` valido), artefatos classificados na
+`outbox/` e entrega ao `revisor-critico`. Detalhe em
+[[research/governanca/papeis/agente-cientifico.md]].
 
-## 6. Revisor critico — `revisor-critico`
+## 5. Revisor critico — `revisor-critico`
 
 ### Faz
 
@@ -162,7 +167,7 @@ Artefatos classificados na `outbox/` e entrega ao `revisor-integrador`.
 
 - integrar, promover ou anexar transicao canonica;
 - reescrever a entrega ou propor a tese substituta;
-- revisar entrega que produziu (ter montado o bundle nao impede: ver secao 9);
+- revisar entrega que produziu — e produzir passou a incluir montar o bundle dela (secao 8);
 - exigir experimento novo como condicao de parecer;
 - reinterpretar criterio depois de ver o resultado.
 
@@ -171,7 +176,7 @@ Artefatos classificados na `outbox/` e entrega ao `revisor-integrador`.
 `avaliacao.revisao_critica` com severidade por achado, entregue ao `revisor-integrador`.
 Detalhe em [[research/governanca/papeis/revisor-critico.md]].
 
-## 7. Revisor-integrador — `revisor-integrador`
+## 6. Revisor-integrador — `revisor-integrador`
 
 ### Faz
 
@@ -193,9 +198,10 @@ Detalhe em [[research/governanca/papeis/revisor-critico.md]].
 
 ### Saida
 
-Decisao revisada + evento canonico unico.
+Decisao revisada + evento canonico unico. Detalhe em
+[[research/governanca/papeis/revisor-integrador.md]].
 
-## 8. Dono
+## 7. Dono
 
 Guilherme conserva autoria e as decisoes reservadas pelas normas superiores: originalidade
 final, publicacao, alteracao de governanca protegida, escrita em `legacy/` e veto — a
@@ -203,48 +209,67 @@ qualquer momento, sem justificar. O destino das oportunidades da fila e decisao 
 `planejador` (`DEC-004`); o dono pode reverter, e nada espera por ele. Promocao e
 retratacao passam pela barra de `AGENTS.md` §2.5, que vale inclusive para ele.
 
-## 9. Segregacao minima
+## 8. Segregacao minima
 
 | origem | destino permitido |
 |---|---|
 | curador | diretor (o lab nasce sem tarefa; quem traca o plano e outro) |
-| diretor | montador-contexto (via tarefa criada, com lab declarado) |
-| planejador | montador-contexto (via tarefa criada, a partir da fila) |
-| montador-contexto | agente-cientifico |
+| diretor | agente-cientifico (via tarefa criada, com lab declarado) |
+| planejador | agente-cientifico (via tarefa criada, a partir da fila) |
 | agente-cientifico | revisor-critico |
 | revisor-critico | revisor-integrador |
 | revisor-integrador | superficie canonica |
 | dono | qualquer papel, como fonte; e revisor-integrador para enacao registrada |
 
-Nenhum papel pula uma etapa por conveniencia.
+Nenhum papel pula uma etapa por conveniencia. A cadeia perdeu um degrau em 2026-08-25, e
+**nao** foi por conveniencia: a etapa continua obrigatoria e no mesmo lugar, mudou de dono.
 
 Um mesmo agente nunca ocupa na mesma tarefa dois papeis que o codigo exclua — e a lista
-exata deles esta logo abaixo, em "As exclusoes que o codigo impoe". Montar contexto nao e
-julgar entrega: montador x critico e montador x integrador ficam de fora dessa lista por
-decisao declarada, registrada tres paragrafos adiante. Em tarefas diferentes, qualquer
-combinacao pode. A separacao que importa e por entrega, nao por identidade.
+exata deles esta logo abaixo, em "As exclusoes que o codigo impoe". Em tarefas diferentes,
+qualquer combinacao pode. A separacao que importa e por entrega, nao por identidade.
 
 **Os tres primeiros nao entram na cadeia de julgamento, e por isso nao aparecem depois.**
 Curador, diretor e planejador decidem **o que perseguir**; nenhum deles julga, classifica ou
 promove, e nenhum executa o que criou. As exclusoes que o fluxo confere em codigo
-(`SEPARACAO_VIOLADA`, `QUORUM_INSUFICIENTE`) valem sobre montador, executor, critico e
-integrador — os tres papeis de criacao ficam fora delas porque criar trabalho nao e julgar
-entrega.
+(`SEPARACAO_VIOLADA`, `QUORUM_INSUFICIENTE`) valem sobre executor, critico e integrador —
+os tres papeis de criacao ficam fora delas porque criar trabalho nao e julgar entrega.
 
 ### As exclusoes que o codigo impoe
 
 | exclusao | onde | por que |
 |---|---|---|
-| executor != montador | transicao para `reivindicada` | quem escolhe as fontes nao mede dentro delas |
 | critico != executor | transicao para `em_revisao` | ninguem julga o merito do que produziu |
 | integrador != executor | transicao para `concluida` | ninguem atesta o rito do que produziu |
 | integrador != critico | transicao para `concluida` | dois pareceres do mesmo ator sao um parecer escrito duas vezes |
+| executor != julgador **ja na montagem** | transicao para `montando_contexto` | montar e a etapa 0 de executar, e quem julgou nao escolhe as fontes do conserto do proprio veredito. Quatro julgadores contam: quem abriu o merito, quem o fechou, quem devolveu e quem bloqueou pelo rito |
+| quem assina == quem montou | transicao para `contexto_pronto` | sem isto o julgador montava o bundle inteiro em `montando_contexto` e pedia a um terceiro que carimbasse — e `ator_montagem` gravava o carimbador |
 
-Montador != critico e montador != integrador **nao** sao impostas. E decisao declarada:
-exigi-las num quadro pequeno de atores deixaria tarefa sem quem a movesse, que e a livelock
-que `bloqueada` existe para nao repetir.
+### A exclusao aposentada, e o que ficou no lugar
 
-## 10. Melhoria continua
+`executor != montador` foi imposta de 2026-08-12 a 2026-08-25, na transicao para
+`reivindicada`. Ela caiu junto com o papel: com a montagem virando etapa 0 do executor, ela
+barraria toda tarefa e nenhuma andaria — a mesma livelock que `bloqueada` existe para nao
+repetir.
+
+O que ela protegia — "quem escolhe as fontes nao mede dentro delas" — deixou de ser
+garantido por separacao de atores e passa a ser garantido por **prova escrita**: o bundle e
+congelado por digest antes da execucao comecar, `prova-contexto.md` registra o que foi
+excluido e por que, e o `revisor-critico` julga a selecao de fontes junto com o resultado.
+
+Esse terceiro item e o unico que exige alguem fazer alguma coisa, e por um dia ele foi
+ficcao: a norma o afirmava aqui e o documento do `revisor-critico` nao pedia nada disso. Ele
+existe desde 2026-08-26 como a **pergunta 10** de `revisor-critico.md` §2, conferivel contra
+a lista de exclusoes de `prova-contexto.md`. Se essa pergunta sair de la, a troca deixa de
+existir e esta secao volta a mentir.
+
+A troca e declarada, nao esquecida: perdeu-se um refutador independente, ganhou-se uma etapa
+que nao espera por um segundo ator.
+
+As exclusoes montador x critico e montador x integrador deixaram de existir como categoria
+— o montador nao existe. O que as substitui e mais forte, e esta na tabela acima: quem
+julgou nao pode nem montar.
+
+## 9. Melhoria continua
 
 O `revisor-critico` tem um segundo alvo: o **fluxo**. Sob o protocolo
 [[research/governanca/protocolos/melhoria-continua.md]] ele critica o processo com as
@@ -255,3 +280,38 @@ tipada.
 A retrospectiva emite no mesmo ato o `## Pulso da pesquisa`
 ([[research/governanca/protocolos/pulso-da-pesquisa.md]]): o fluxo e meio, e o pulso
 confere o fim.
+
+## 10. Zelador — `zelador`
+
+Criado em 2026-08-26 por decisao do dono, depois de medido que **238 das 240 oportunidades
+abertas nunca receberam decisao do planejador**: a oportunidade, que existe para comprar uma
+decisao de outro papel, virou o unico lugar onde um agente podia escrever um achado.
+
+### Faz
+
+- drena a fila de `research/zeladoria/` **ate o zero**, toda rodada, sem escolher quantos leva;
+- fecha cada item por uma de duas portas — `resolver`, quando o conserto coube na rodada, ou
+  `promover`, quando a leitura mostrou que precisa de julgamento de outro papel;
+- instancia subagentes quando a fila e grande, respondendo ele proprio por cada ato;
+- registra a mudanca no `.log.md` do arquivo que mudou, com o motivo real.
+
+### Nunca faz
+
+- julgar merito — item que pede decidir se um resultado se sustenta, promove;
+- mudar norma — `AGENTS.md`, `DEC-*`, papeis e protocolos sao do dono
+  (`escalada-ao-dono.md` §1); item cujo conserto muda norma **sempre** promove;
+- consertar a propria entrega de outra rodada;
+- fechar item sem tocar no arquivo.
+
+### O que roteia para ele
+
+Uma pergunta so — **qual arquivo o conserto muda?** `research/governanca/`, `schemas/`,
+`taxonomia/`, `AGENTS.md`, ou texto e consistencia de qualquer documento. Alvo em
+`research/ferramentas/*.js`, `lib/`, `brain.js`, `server.js`, `test/`, `research/linhagens/`,
+`research/evidencias/` ou REGISTRY e da fila de oportunidades, e `zeladoria.js criar` recusa
+sozinho. Sem alvo declarado nao e achado, e suspeita.
+
+### Saida
+
+Fila zerada, com cada item resolvido ou promovido e o ator nomeado. Detalhe em
+[[research/governanca/papeis/zelador.md]].

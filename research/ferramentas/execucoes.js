@@ -39,6 +39,11 @@ const labs = require("./labs.js");
 const PROJECT_ROOT = path.resolve(__dirname, "..", "..");
 const HARNESS = path.join(__dirname, "harness");
 const MOTOR = path.join(HARNESS, "motor.py");
+// As copias congeladas do motor externo, LADO A LADO. `motor.py` fica fora daqui de
+// proposito: e codigo do primos, nao do motor, e versiona-lo junto misturaria duas
+// autorias num digest so.
+const VERSOES = path.join(HARNESS, "versoes");
+const MANIFESTO = path.join(HARNESS, "PROVENIENCIA.md");
 const RAIZ_PADRAO = path.join(PROJECT_ROOT, "research", "execucoes");
 const PROJECAO = path.join(PROJECT_ROOT, "research", "projecoes", "execucoes.md");
 const PROJECAO_LAB = path.join(PROJECT_ROOT, "research", "projecoes", "execucoes-por-lab.md");

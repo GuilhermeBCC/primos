@@ -4,11 +4,18 @@ Substitui o `_harness.py` do repositório de origem, que arrasta `fluxo/` (2,3 M
 de baseline e métricas) e o andaime dos treze experimentos. Aqui fica só o que
 este repositório precisa, e fica sob o controle deste repositório.
 
-    python motor.py <entrada.json> --saida <dir>
+    python motor.py <entrada.json> --saida <dir> [--versao v001-9d1da09bef44]
 
 A ENTRADA é um JSON com `corpus`, `metodos`, `destino` e `criterio` — ver
 `research/schemas/execucao.schema.md`. A SAÍDA é `resumo.json` mais o relatório
 inteiro, que é gitignorado por ser regenerável.
+
+**Este arquivo NÃO é versionado, e o motor é.** `motor.py` é código do primos e
+vive na raiz do harness; as cópias congeladas do motor externo vivem em
+`versoes/<id>/`, lado a lado, e nunca se sobrescrevem. Sem `--versao` vale a
+corrente declarada no bloco `atual` de `PROVENIENCIA.md`. Duas versões lado a
+lado é o que torna possível re-rodar a entrada de ontem no motor de ontem — sem
+isso, atualizar o motor apagaria quem produziu todo veredito já registrado.
 
 O que este arquivo NÃO faz: julgar. Ele produz; quem integra é outro ator
 (princípio 8 do MANIFESTO).
@@ -17,18 +24,91 @@ O que este arquivo NÃO faz: julgar. Ele produz; quem integra é outro ator
 from __future__ import annotations
 
 import argparse
+import importlib
 import json
 from pathlib import Path
+import re
 import subprocess
 import sys
 import tempfile
 
 RAIZ = Path(__file__).resolve().parent
-if str(RAIZ) not in sys.path:
-    sys.path.insert(0, str(RAIZ))
+VERSOES = RAIZ / "versoes"
+MANIFESTO = RAIZ / "PROVENIENCIA.md"
 
-from src import solution_graph as planejador  # noqa: E402
-from src import discovery_harness as cli       # noqa: E402
+# Preenchidos por `carregar()`, e só por ela. São globais porque a versão do
+# motor é escolha de LINHA DE COMANDO: o import não pode acontecer no topo do
+# arquivo, senão importaria antes de saber de qual pasta.
+VERSAO_ID: str | None = None
+VERSAO_DIR: Path | None = None
+planejador = None
+cli = None
+
+
+# ---------------------------------------------------------------------------
+# qual versão do motor
+# ---------------------------------------------------------------------------
+
+# O id é `v<ordinal de 3 digitos>-<engine_sha256[:12]>`, e as duas metades
+# respondem perguntas DIFERENTES. O digest responde "qual é" — muda em qualquer
+# byte e por isso é a identidade. O ordinal responde "qual veio antes", e existe
+# porque dois digests sozinhos NÃO SE ORDENAM: olhando `9d1da09bef44` e
+# `3f2c8a1b0d55` ninguém sabe qual foi congelado primeiro, e "esta execução
+# rodou no motor anterior ao de hoje" é a pergunta que a comparação entre
+# versões faz o tempo todo.
+PADRAO_ID = re.compile(r"v\d{3}-[0-9a-f]{12}")
+
+
+def versoes_disponiveis() -> list[str]:
+    if not VERSOES.is_dir():
+        return []
+    return sorted(d.name for d in VERSOES.iterdir()
+                  if d.is_dir() and PADRAO_ID.fullmatch(d.name))
+
+
+def versao_corrente() -> str:
+    """A corrente sai do bloco marcado do manifesto, e de nenhum outro lugar.
+
+    Não é symlink de propósito: este repositório roda em Windows, onde criar
+    link simbólico exige privilégio, e um clone sem ele deixaria o harness sem
+    motor nenhum com uma mensagem que não diz isso.
+    """
+    if not MANIFESTO.is_file():
+        raise SystemExit(f"manifesto ausente: {MANIFESTO}")
+    texto = MANIFESTO.read_text(encoding="utf-8")
+    a = texto.find("<!-- inicio:atual")
+    b = texto.find("<!-- fim:atual -->")
+    if a == -1 or b == -1:
+        raise SystemExit(
+            f"bloco 'atual' ausente em {MANIFESTO}: nao ha versao corrente declarada; "
+            "rode 'node research/ferramentas/execucoes.js motor --usar <id>'")
+    achado = PADRAO_ID.search(texto[a:b])
+    if not achado:
+        raise SystemExit(f"bloco 'atual' de {MANIFESTO} nao declara um id v<NNN>-<digest12>")
+    return achado.group(0)
+
+
+def carregar(versao: str | None) -> str:
+    """Põe `versoes/<id>` no `sys.path` e importa o motor DE LÁ.
+
+    Recusar com a lista do que existe, e não só com "nao encontrei": a versão
+    pedida errada quase sempre é um id truncado ou vindo de outra máquina, e a
+    lista responde isso na mesma linha.
+    """
+    global VERSAO_ID, VERSAO_DIR, planejador, cli
+    pedido = versao or versao_corrente()
+    alvo = VERSOES / pedido
+    if not (alvo / "src" / "solution_graph.py").is_file():
+        disponiveis = ", ".join(versoes_disponiveis()) or "nenhuma"
+        raise SystemExit(
+            f"versao inexistente '{pedido}': nao ha {alvo}/src/solution_graph.py. "
+            f"Versoes congeladas: {disponiveis}")
+    VERSAO_ID = pedido
+    VERSAO_DIR = alvo
+    sys.path.insert(0, str(alvo))
+    planejador = importlib.import_module("src.solution_graph")
+    cli = importlib.import_module("src.discovery_harness")
+    return pedido
 
 
 # ---------------------------------------------------------------------------
@@ -167,8 +247,18 @@ class ProponenteCorpus:
 # busca, auditoria e resumo
 # ---------------------------------------------------------------------------
 
-def busca(prob: dict, contr: dict, proponente) -> dict:
-    return planejador.solve(prob, relatorio_vazio(prob), contr, [], proponente)
+def busca(prob: dict, contr: dict, proponente, custo: dict) -> dict:
+    """A busca, com o auto-relato de custo despejado em ``custo``.
+
+    ``instrumentation_sink`` é só-de-saída e NÃO entra no relatório auditável: o
+    motor mantém fora do relatório o que o auditor independente não consegue
+    verificar relendo o relatório. Ele chega aqui porque comparar duas versões
+    sem contador é comparar dois vereditos e nada mais — e veredito IGUAL com
+    contador DIFERENTE é justamente o caso em que o motor mudou sem mudar o que
+    ele enxerga.
+    """
+    return planejador.solve(prob, relatorio_vazio(prob), contr, [], proponente,
+                            instrumentation_sink=custo)
 
 
 def audita(prob: dict, rel: dict) -> tuple:
@@ -176,6 +266,11 @@ def audita(prob: dict, rel: dict) -> tuple:
 
     Subprocesso e não import: o auditor tem de poder discordar do motor, e
     dividir processo com o código sob auditoria é como isso deixa de ser verdade.
+
+    O auditor é o DA MESMA VERSÃO que fez a busca. Ele é um dos três
+    `ENGINE_SOURCES` — auditar com o de outra versão seria julgar um artefato
+    por regra que não é a dele, e o `engine_sha256` gravado deixaria de
+    descrever o que produziu o veredito.
     """
     with tempfile.TemporaryDirectory() as tmp:
         p_spec = Path(tmp) / "spec.json"
@@ -183,7 +278,7 @@ def audita(prob: dict, rel: dict) -> tuple:
         p_spec.write_text(json.dumps(prob, ensure_ascii=False), encoding="utf-8")
         p_rel.write_text(json.dumps(rel, ensure_ascii=False), encoding="utf-8")
         feito = subprocess.run(
-            [sys.executable, str(RAIZ / "src" / "independent_audit.py"),
+            [sys.executable, str(VERSAO_DIR / "src" / "independent_audit.py"),
              str(p_spec), str(p_rel)],
             capture_output=True, text=True, encoding="utf-8")
     if feito.returncode == 0:
@@ -191,7 +286,35 @@ def audita(prob: dict, rel: dict) -> tuple:
     return feito.returncode, (feito.stderr or "").strip()
 
 
-def resumo(rel: dict) -> dict:
+def instrumentacao(custo: dict) -> dict:
+    """O custo da busca, com as duas naturezas SEPARADAS — e o motor documenta por quê.
+
+    ``contadores``  DETERMINISTICOS — dependem só da estrutura do grafo, e por
+                    isso podem entrar em baseline versionada sem quebrar
+                    byte-determinismo. Comparação de contador é EVIDÊNCIA.
+    ``tempos``      VOLATEIS — tempo de relógio da máquina. Nunca entram em
+                    baseline; servem para dizer ordem de grandeza. Comparação de
+                    tempo é INDÍCIO, e só entre corridas da mesma máquina.
+
+    Daí só o TOTAL dos tempos vir para cá, e vir com o rótulo colado no nome da
+    chave: número volátil gravado ao lado de números determinísticos, sem dizer
+    qual é qual, vira baseline por engano no primeiro que ler a tabela.
+    """
+    tempos = custo.get("tempos") or {}
+    total = (float(tempos.get("expansao_segundos") or 0.0)
+             + float(tempos.get("relatorio_segundos") or 0.0))
+    return {
+        "contadores": dict(custo.get("contadores") or {}),
+        "tempos_volateis": {
+            "total_segundos": total,
+            "aviso": ("VOLATIL: tempo de relogio DESTA maquina nesta corrida. Nunca entra em "
+                      "baseline e nao se compara entre maquinas — e indicio de ordem de "
+                      "grandeza, nunca evidencia."),
+        },
+    }
+
+
+def resumo(rel: dict, custo: dict) -> dict:
     """O resumo compacto MAIS as referências de cada passo do caminho.
 
     CORREÇÃO medida no piloto: `plan_found` sozinho engana. Uma das execuções
@@ -217,9 +340,14 @@ def resumo(rel: dict) -> dict:
         "caminho": caminho,
         "toca_conjectural": any(str(x).startswith("conjectural:") for x in refs),
         "engine_sha256": rel["engine_sha256"],
+        # A versão sai daqui, e não da linha de comando de quem chamou, pela
+        # mesma razão que o digest sai: valor transcrito por humano é valor que
+        # ninguém confere.
+        "motor_versao": VERSAO_ID,
         "verdict_epoch": rel["verdict_epoch"],
         "input_sha256": rel["input_sha256"],
         "contract_sha256": rel["contract_sha256"],
+        "instrumentacao": instrumentacao(custo),
     }
 
 
@@ -227,7 +355,11 @@ def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("entrada", help="JSON com corpus, metodos, destino e criterio")
     ap.add_argument("--saida", required=True, help="diretorio da execucao")
+    ap.add_argument("--versao", default=None,
+                    help="id da versao congelada (v<NNN>-<digest12>); sem ela, a corrente do PROVENIENCIA.md")
     args = ap.parse_args(argv)
+
+    carregar(args.versao)
 
     e = json.loads(Path(args.entrada).read_text(encoding="utf-8"))
     metodos = [metodo(m["id"], m["rotulo"], m["pre"], m["efeitos"],
@@ -237,7 +369,8 @@ def main(argv=None) -> int:
     params = parametros(*[tuple(p) for p in e.get("parametros", [["dominio", "primos"]])])
     contr = contrato(prob, e["destino"], e.get("dimensoes", ["estado da arte declarado"]), params)
 
-    rel = busca(prob, contr, ProponenteCorpus(params))
+    custo: dict = {}
+    rel = busca(prob, contr, ProponenteCorpus(params), custo)
     codigo, veredito = audita(prob, rel)
 
     saida = Path(args.saida)
@@ -247,19 +380,22 @@ def main(argv=None) -> int:
         json.dumps(o, ensure_ascii=False, indent=2, sort_keys=True), encoding="utf-8", newline="\n")
     escreve(saida / "entrada" / "problema.json", prob)
     escreve(saida / "entrada" / "contrato.json", contr)
-    r = resumo(rel)
+    r = resumo(rel, custo)
     r["auditor"] = {"codigo": codigo, "veredito": veredito}
     escreve(saida / "saida" / "resumo.json", r)
     (saida / "relatorio.json").write_text(
         json.dumps(rel, ensure_ascii=False, separators=(",", ":")), encoding="utf-8", newline="\n")
 
+    inst = r["instrumentacao"]
     print(f"status            {r['status']}")
     print(f"search_exhaustive {r['search_exhaustive']}   {r['termination_reason']}")
     print(f"passos            {r.get('atomic_steps')}")
     print(f"toca_conjectural  {r['toca_conjectural']}")
     print(f"obstaculos        {len(r.get('blocking_frontier') or [])}")
     print(f"auditor           {codigo} {veredito if codigo else 'verificado'}")
-    print(f"motor             {r['engine_sha256'][:12]}  epoca {r['verdict_epoch']}")
+    print(f"motor             {VERSAO_ID}  {r['engine_sha256'][:12]}  epoca {r['verdict_epoch']}")
+    print(f"contadores        {len(inst['contadores'])} chave(s) DETERMINISTICAS")
+    print(f"tempo total       {inst['tempos_volateis']['total_segundos']:.4f}s  (VOLATIL)")
     return 0 if codigo == 0 else 1
 
 

@@ -11,12 +11,12 @@ atualizado_em: 2026-08-27
 
 > Projecao regeneravel por `node research/ferramentas/zeladoria.js fila`. Nao edite.
 
-**Abertas: 0.** Esta fila termina toda rodada em zero — ver
+**Abertas: 1.** Esta fila termina toda rodada em zero — ver
 [[research/governanca/papeis/zelador.md]].
 
 | item | alvo do conserto | titulo |
 |---|---|---|
-| — | — | *fila zerada* |
+| Z-018 | `propor.js` | propor.js linha 195 trunca o titulo em 120 caracteres sem respeitar limite de palavra, e o titulo de T-120 perdeu a metade que nomeia as duas estatisticas |
 
 ## Fechadas: 17
 

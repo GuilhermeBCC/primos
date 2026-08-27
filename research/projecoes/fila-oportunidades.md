@@ -12,7 +12,7 @@ atualizado_em: 2026-08-27
 **Gerado por** `node research/ferramentas/oportunidades.js fila`. Não editar à mão:
 divergência entre esta projeção e os documentos é defeito da projeção.
 
-Total: 500.
+Total: 504.
 
 A coluna **evidência** compara os digests de `medido_em` com os arquivos no disco de
 hoje: `ok` = intacta, `movida` = o que a oportunidade mediu mudou depois de ela ser
@@ -295,6 +295,10 @@ não aferível por declaração. `movida` bloqueia a triagem até alguém reler 
 | OP-499 | `defeito` | aberta | — | T-117 (RES-T-117 secao 4.3; proposta 2, confirmada por agente-2) | 2026-08-27 | [[research/oportunidades/OP-499-o-nivel-absoluto-de-f19-no-patamar-carrega-incerteza-de-conj]] |
 | OP-500 | `defeito` | aberta | — | RC-T-117 achado 1 (parecer de agente-2 contra T-117) | 2026-08-27 | [[research/oportunidades/OP-500-res-t-115-e-res-t-117-chamam-o-valor-de-c-sat-a-1-000-h-de-p]] |
 | OP-501 | `defeito` | aberta | — | T-116, conferencia de rito por sub-agente-3-e | 2026-08-27 | [[research/oportunidades/OP-501-res-t-116-secao-2-2-publica-o-cross-check-de-175-celulas-em-]] |
+| OP-502 | `defeito` | aberta | — | T-120 (PROP-T-120 proposta 1, confirmada por agente-1) | 2026-08-27 | [[research/oportunidades/OP-502-o-piso-de-0-1-h-deflacionava-as-razoes-as-26-celulas-valem-0]] |
+| OP-503 | `defeito` | aberta | — | T-120 (PROP-T-120 proposta 6, confirmada por agente-1) | 2026-08-27 | [[research/oportunidades/OP-503-a-contagem-de-episodios-da-mesma-intersecao-de-12-janelas-da]] |
+| OP-504 | `defeito` | aberta | — | T-120 (PROP-T-120 proposta 8, confirmada por agente-1) | 2026-08-27 | [[research/oportunidades/OP-504-a-proposta-3-de-prop-t-118-afirma-que-resolucao-fina-torna-p]] |
+| OP-505 | `defeito` | aberta | — | RC-T-120 achado 2 | 2026-08-27 | [[research/oportunidades/OP-505-a-linhagem-t-114-t-116-t-118-t-120-conclui-estabilidade-cont]] |
 
 ## Aceitas
 

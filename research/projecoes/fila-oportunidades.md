@@ -12,7 +12,7 @@ atualizado_em: 2026-08-27
 **Gerado por** `node research/ferramentas/oportunidades.js fila`. Não editar à mão:
 divergência entre esta projeção e os documentos é defeito da projeção.
 
-Total: 506.
+Total: 507.
 
 A coluna **evidência** compara os digests de `medido_em` com os arquivos no disco de
 hoje: `ok` = intacta, `movida` = o que a oportunidade mediu mudou depois de ela ser
@@ -301,6 +301,7 @@ não aferível por declaração. `movida` bloqueia a triagem até alguém reler 
 | OP-505 | `defeito` | aberta | — | RC-T-120 achado 2 | 2026-08-27 | [[research/oportunidades/OP-505-a-linhagem-t-114-t-116-t-118-t-120-conclui-estabilidade-cont]] |
 | OP-506 | `defeito` | aberta | — | T-119 | 2026-08-27 | [[research/oportunidades/OP-506-o-criterio-de-morte-de-t-119-exige-contagem-em-13-15-em-todo]] |
 | OP-507 | `defeito` | aberta | — | T-119 | 2026-08-27 | [[research/oportunidades/OP-507-res-t-116-secao-7-4-afirma-divergencia-cheia-x-arredondada-e]] |
+| OP-508 | `defeito` | aberta | — | T-119 | 2026-08-27 | [[research/oportunidades/OP-508-res-t-119-secao-1-2-declara-23-de-26-pontos-ineditos-mas-rc-]] |
 
 ## Aceitas
 

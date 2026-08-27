@@ -12,7 +12,7 @@ atualizado_em: 2026-08-27
 **Gerado por** `node research/ferramentas/oportunidades.js fila`. Não editar à mão:
 divergência entre esta projeção e os documentos é defeito da projeção.
 
-Total: 489.
+Total: 494.
 
 A coluna **evidência** compara os digests de `medido_em` com os arquivos no disco de
 hoje: `ok` = intacta, `movida` = o que a oportunidade mediu mudou depois de ela ser
@@ -284,6 +284,11 @@ não aferível por declaração. `movida` bloqueia a triagem até alguém reler 
 | OP-488 | `defeito` | aberta | — | T-116 | 2026-08-27 | [[research/oportunidades/OP-488-c1-admite-janela-com-n-0-em-algum-instante-em-11-pares-grade]] |
 | OP-489 | `defeito` | aberta | — | T-116 | 2026-08-27 | [[research/oportunidades/OP-489-o-objetivo-de-t-116-contradiz-a-si-mesmo-sobre-a-direcao-de-]] |
 | OP-490 | `defeito` | aberta | — | RC-T-049-r2 (revisao critica do conserto de T-049 por agente-2) | 2026-08-27 | [[research/oportunidades/OP-490-parsear-o-registry-pela-posicao-da-celula-nao-basta-celulas-]] |
+| OP-491 | `defeito` | aberta | — | T-118 | 2026-08-27 | [[research/oportunidades/OP-491-q-herda-o-piso-de-resolucao-de-horas-quando-dois-de-m-5-valo]] |
+| OP-492 | `defeito` | aberta | — | T-118 | 2026-08-27 | [[research/oportunidades/OP-492-o-criterio-de-sucesso-de-t-118-era-satisfeito-pelo-proprio-n]] |
+| OP-493 | `defeito` | aberta | — | T-118 | 2026-08-27 | [[research/oportunidades/OP-493-no-instrumento-congelado-p25-0-descarta-o-w-em-silencio-e-p2]] |
+| OP-494 | `registro` | aberta | — | T-118 | 2026-08-27 | [[research/oportunidades/OP-494-a-primeira-versao-do-programa-de-t-118-falhou-o-ground-truth]] |
+| OP-495 | `defeito` | aberta | — | T-118 | 2026-08-27 | [[research/oportunidades/OP-495-a-pergunta-9-do-revisor-critico-so-alcanca-afirmacao-de-ause]] |
 
 ## Aceitas
 

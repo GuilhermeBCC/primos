@@ -4,13 +4,13 @@ tipo_documento: operacao.tarefa
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tarefa_id: T-118
-estado_operacional: resultado_entregue
+estado_operacional: em_conformidade
 papel: agente-cientifico
 classe: plataforma
 prioridade: 3
 criterio_de_morte: se as 14 grades positivas se reproduzirem sob `Q` com intersecao de 12 ou mais, entao a interacao entre C1 e a selecao NAO e artefato do minimo de A, a anomalia 7.1 de T-116 nao muda o veredito, e a tarefa **falha** por medir um efeito que a estatistica nao decide — e o registro da falha e o que fecha a duvida que RES-T-116 secao 7.1 deixou aberta.
 criado_em: 2026-08-27T04:34:07.983Z
-atualizado_em: 2026-08-27T06:08:02.677Z
+atualizado_em: 2026-08-27T07:07:17.879Z
 ---
 
 # T-118 — medir se as 14 grades em que C1 muda a selecao sobrevivem quando C3 maximiza Q em vez de A

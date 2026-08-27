@@ -3,9 +3,10 @@ id: Z-017
 tipo_documento: operacao.fila
 estado_documental: ativo
 autoria: Guilherme Farias Lima
-estado: aberta
+estado: resolvida
 alvo: DESPERTAR.md
 origem: T-116 (ordem de diretor por esgotamento, agente-1, 2026-08-27)
+ator_fechamento: agente-2
 criado_em: 2026-08-27
 atualizado_em: 2026-08-27
 ---

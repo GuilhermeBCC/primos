@@ -11,14 +11,14 @@ atualizado_em: 2026-08-27
 
 > Projecao regeneravel por `node research/ferramentas/zeladoria.js fila`. Nao edite.
 
-**Abertas: 1.** Esta fila termina toda rodada em zero — ver
+**Abertas: 0.** Esta fila termina toda rodada em zero — ver
 [[research/governanca/papeis/zelador.md]].
 
 | item | alvo do conserto | titulo |
 |---|---|---|
-| Z-017 | `DESPERTAR.md` | servirEscalada monta a ordem sem oportunidadesDaOrdemComTeto: toda ordem de escalada chega com zero achados e sem oportunidades_omitidas, corte silencioso que DESPERTAR.md proibe |
+| — | — | *fila zerada* |
 
-## Fechadas: 16
+## Fechadas: 17
 
 Ficam listadas para que `promovida` sem oportunidade seja visivel — ver `F6`.
 
@@ -40,3 +40,4 @@ Ficam listadas para que `promovida` sem oportunidade seja visivel — ver `F6`.
 | Z-014 | promovida | `OP-485` |
 | Z-015 | promovida | `OP-487` |
 | Z-016 | resolvida | — |
+| Z-017 | resolvida | — |

@@ -497,6 +497,18 @@ function servirEscalada(root, ator, recusadas, m) {
       // Ausente (null) quando o pai nao pode gerar subator — ver `nomearSubator`.
       subator,
       ator,
+      // Z-017, 2026-08-27: esta linha faltava, e a faixa de escalada saia com `oportunidades`
+      // E `oportunidades_omitidas` ausentes — corte de 100%, em silencio. DESPERTAR.md proibe
+      // as duas coisas: a secao 2 manda ler os achados que alcancam a ordem, e a secao do teto
+      // diz que o corte "nunca e silencioso, pela mesma razao que um bundle truncado e
+      // proibido: produz trabalho que parece completo e nao e".
+      //
+      // Doia mais aqui que no caminho normal. O `papel` desta faixa e literal "diretor" (acima),
+      // e `papel_alvo: diretor` e justamente o canal de achado sobre o PROCESSO — o tipo que uma
+      // escalada recebe. Medido no dia do conserto: 41 abertas para `diretor`, entre elas a
+      // `OP-475`, que descreve o defeito de roteamento desta mesma faixa e nao alcancava o
+      // agente que a recebia.
+      ...oportunidadesDaOrdemComTeto("diretor", path.resolve(PROJECT_ROOT, root, m.tarefa.id)),
     },
     recusadas,
   };

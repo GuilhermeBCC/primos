@@ -5,11 +5,11 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: nao-classificada
-estado: aberta
+estado: encerrada
 origem: T-086
 papel_alvo: revisor-integrador
 criado_em: 2026-08-25
-atualizado_em: 2026-08-25
+atualizado_em: 2026-08-27
 ---
 
 # OP-381 — despertar reservou T-086 grau revisor-critico para agente-3 as 03:48Z e codex-root fechou em_revisao->em_conformidade as 03:52:29Z sem lease: a rodada reservada foi consumida por outro ator em 4 min, mesma anatomia de OP-376, e o diretorio lease/ de T-086 esta vazio

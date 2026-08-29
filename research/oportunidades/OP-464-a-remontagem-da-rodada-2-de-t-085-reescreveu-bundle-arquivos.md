@@ -5,7 +5,7 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: regressao
-estado: aberta
+estado: encerrada
 origem: T-085, rito de revisor-integrador por sub-agente-1-a
 papel_alvo: agente-cientifico
 medido_em:
@@ -13,7 +13,7 @@ medido_em:
   - research/tarefas/T-085/bundle/prova-contexto.md
   - research/tarefas/T-085/outbox/resultado.md@e8477ff444b6
 criado_em: 2026-08-26
-atualizado_em: 2026-08-26
+atualizado_em: 2026-08-28
 ---
 
 # OP-464 — a remontagem da rodada 2 de T-085 reescreveu bundle/arquivos sem as fontes legadas que medicao.js le, e o comando de regeneracao que RES-T-085 secao 8 publica como base do rigor R2 agora sai ENOENT exit 1
@@ -98,4 +98,9 @@ montagem. Nenhuma cobre isto.
 
 ## Decisão
 
-<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+**Recusada pelo critério de morte em 2026-08-29.** O comando publicado por `T-085` ainda
+reproduz o `ENOENT`, mas `montar-contexto.js` já recusa substituir qualquer bundle não vazio
+com `OUTPUT_EXISTS`. A regressão `OP-464` monta uma fixture, tenta remontá-la e confere que os
+SHA-256 de `prova-contexto.md` e da fonte congelada permanecem idênticos. Portanto a remoção
+medida em `T-085` exigiu contornar a porta da ferramenta; não há remoção silenciosa pela rota
+canônica. Esta decisão não declara o artefato histórico de `T-085` novamente regenerável.

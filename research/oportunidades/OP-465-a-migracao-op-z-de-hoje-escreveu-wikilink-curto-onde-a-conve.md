@@ -5,11 +5,11 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: regressao
-estado: aberta
+estado: encerrada
 origem: preflight ao encerrar rodada de diretor sobre T-050 (agente-1, 2026-08-26)
 papel_alvo: zelador
 criado_em: 2026-08-26
-atualizado_em: 2026-08-26
+atualizado_em: 2026-08-28
 ---
 
 # OP-465 — nao se pode RELATAR um wikilink quebrado sem quebrar o preflight: `validar.js` resolve o link dentro da citacao, entao o documento que denuncia o defeito passa a ser a unica fonte dele — demonstrado ao vivo por esta propria oportunidade, que sozinha produziu 16 erros
@@ -105,4 +105,7 @@ medicao a `OP-120` e recusar este id, e a decisao certa — o conteudo importa, 
 
 ## Decisão
 
-<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+Encerrada em 2026-08-28 como duplicata absorvida por `OP-120`. A mesma regressao nomeia os
+dois IDs e prova o criterio de morte desta oportunidade: wikilinks inexistentes dentro de
+crase, bloco cercado e bloco indentado nao chegam ao resolvedor, enquanto um wikilink
+inexistente em prosa continua reprovado.

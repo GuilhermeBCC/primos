@@ -1,0 +1,202 @@
+# T-122 — PRE-REGISTRO
+# Escrito e congelado por sha256 ANTES do primeiro numero derivado da cadeia congelada.
+# Ator: agente-1. Papel: agente-cientifico (etapa 1). Data: 2026-08-29.
+# Instrumento no momento deste congelamento: NENHUM numero rodado. A copia de trabalho em
+# outbox/codigo/ ainda nao existe; ela sera criada depois deste arquivo e recebera o sha256
+# dele em PRE_REGISTRO_SHA.
+
+## 0. CONTAMINACAO — o que eu ja vi, e o conflito que declaro contra mim
+
+### 0.1 Eu sou o autor do parecer contra a entrega-mae E o montador deste bundle
+
+`RC-T-120` foi escrito por `agente-1`. Este bundle foi montado por `agente-1`. Eu sou
+`agente-1`. Isso NAO viola a separacao, que e por TAREFA — julguei `T-120`, montei e executo
+`T-122`, e o despertar serviu esta ordem depois de conferir isso —, e as `instrucoes.md`
+secao 10 ja declaram a parte da montagem. Declaro aqui a parte que falta: **o executor tambem
+sou eu**. Portanto, nesta tarefa, uma unica cabeca escolheu as fontes, ja tinha veredito
+formado sobre a entrega de onde vem metade delas, e agora mede. O controle que resta e este
+arquivo, congelado antes dos numeros, e a reproducao independente pelo `revisor-critico`.
+
+Consequencia pratica que me imponho: **todo numero que eu herdo de `RC-T-120` entra aqui como
+PREDICAO A CONFERIR, nunca como fato**. Se a minha medicao divergir do meu proprio parecer, o
+errado e o parecer, e eu o direi.
+
+### 0.2 O que eu li antes de escrever isto
+
+- `RES-T-120` secao 3 — os tres conjuntos do degrau 3, com NOMES:
+  `POS_A` = S6,S7,S8,S9,S10,S11,S12,S13,S14,S15,S16,S17,S22 (13);
+  `POS_Q` = G3,S1,S6,S7,S8,S11,S12,S13,S14,S15,S16,S17,S22 (13);
+  intersecao = S6,S7,S8,S11,S12,S13,S14,S15,S16,S17,S22 (11).
+  Eu SEI o lado direito de um dos cinco degraus antes de medir;
+- `RES-T-120` secao 5.1 — o deslocamento dos `s` entre 1 e 3 casas: 1.029 celulas, 125 nulas
+  nas duas, 904 com valor, 0 identicas, mediana 0,002147;
+- `RC-T-120` achado 1 — as 26 celulas do piso sao medias sobre n=4 (0,083 h) e n=3 (0,095 h);
+- `RC-T-120` achado 2 — as margens de P1: 1 par abaixo de 0,21%, 3 abaixo de 2,98%, 12 abaixo
+  de 20,5%, os outros 47 entre 3,2% e 99,6%; `G3` sob `A` empate exato, `S2` sob `A` 1,320%,
+  `S5` sob `Q` 1,341%;
+- `RC-T-120` achado 3 — os tres graus de liberdade do criterio sao dois;
+- `RES-T-116` secao 3 — as 5 saturadas (G1,S18,S19,S20,S21) e as 14 de `POS_A` a 1 casa.
+
+Minha predicao NAO e cega, e em dois dos cinco degraus (1 e 3) ela e conferencia, nao
+predicao. Registro assim mesmo: predicao registrada depois de ver a fonte vale menos, e
+predicao nao registrada vale zero.
+
+## 1. HIPOTESE (papel, secao 2)
+
+SE a resolucao de `horas()` subir acima de 3 casas decimais, ENTAO os tres conjuntos
+`POS_A`, `POS_Q` e a intersecao NAO mudarao mais — ficarao nos mesmos NOMES do degrau 3 —,
+PORQUE o unico mecanismo que os move e a remocao do piso de `0,1 h`, e esse piso e um efeito
+do PRIMEIRO degrau: o deslocamento de `s` entre o degrau 1 e qualquer degrau k >= 2 e
+dominado pelo erro de arredondamento do PROPRIO degrau 1 (ate 0,05 h), nao pelo do degrau k
+(ate 0,5 * 10^-k h). Consequentemente o deslocamento satura ja no degrau 2, e degraus mais
+finos que 2 movem `s` por quantidades de ordem 10^-k, pequenas demais para alcancar as
+margens que sobraram.
+
+Mecanismo secundario declarado: desempate. Cada degrau mais fino desfaz empates que o
+anterior mantinha, tanto na chave de ordenacao de `espera` (M2, troca de gargalo) quanto no
+topo de `A` e de `Q`. Esse mecanismo NAO satura com o degrau — ele pode disparar em qualquer
+k —, mas so alcanca pares cuja margem seja da ordem do deslocamento residual entre degraus
+vizinhos, que e minusculo. Predigo que ele nao dispara acima de 3 casas; se disparar, e o
+achado da tarefa.
+
+Rigor pretendido: R2 (replay deterministico, sem dado novo, sobre corpus congelado e
+conferido por sha256; sem replicacao independente do instrumento).
+
+## 2. PREDICOES NUMERICAS
+
+Todas por NOME de grade, nao por contagem. Contagem igual com nomes diferentes conta como
+predicao FALSEADA.
+
+- P-REP1 (conferencia, nao predicao): o degrau 1 reproduz `POS_A` = 14, `POS_Q` = 14,
+  intersecao = 12, com os nomes de `POS_A_PUBLICADO`, `PUB_POS_Q` e `PUB_INTER`. **Se
+  falhar, nenhum numero desta tarefa vale e a causa e a minha copia.**
+- P-REP3 (conferencia, nao predicao): o degrau 3 reproduz 13/13/11 com os nomes de
+  `RES-T-120` secao 3. Se falhar, o problema e o instrumento e nao o eixo.
+- P-2: o degrau 2 da EXATAMENTE os mesmos nomes do degrau 3 (13/13/11). Razao: o piso de
+  0,1 h ja esta removido em 0,01 h, e as 26 celulas do piso (medias de 0,083 h e 0,095 h,
+  `RC-T-120` achado 1) ja se separam em 0,08 e 0,10 nessa grade. Confianca: media. Este e o
+  degrau em que eu mais espero errar, porque 0,095 -> 0,10 preserva parcialmente a colisao.
+- P-4: o degrau 4 da EXATAMENTE os mesmos nomes do degrau 3. Confianca: alta.
+- P-6: o degrau 6 da EXATAMENTE os mesmos nomes do degrau 3. Confianca: alta.
+- P-M2: a troca de gargalo NAO ocorre em nenhum instante de nenhuma das 25 grades, em
+  nenhum dos cinco degraus, contra o degrau 1. Razao: exige empate exato na chave
+  `horas(total_ms)` a 1 casa, e `RES-T-120` secao 2.4 mediu zero entre 1 e 3 casas; um
+  empate desfeito por 4 ou 6 casas ja teria sido desfeito por 3. Predigo 0 instantes em
+  todos os degraus.
+- P-C1: `admissiveis` e identico ao do degrau 1 nas 25 grades, em todos os degraus. Razao:
+  `admissiveis` depende de `medianaN`, que depende de `n`, que nao depende de `horas()`
+  — salvo por M2. Se P-M2 vale, P-C1 vale por construcao.
+- P-INF: `Q = Infinity` (`p25 = 0`) continua sem uso (0 pares grade-W) nos cinco degraus.
+  Razao aritmetica: `s = 0` exige media < 0,5 * 10^-k h, um intervalo que encolhe por 10 a
+  cada casa. Predigo que a borda fica MENOS provavel, nao mais. Isto contradiz a proposta 3
+  de `PROP-T-118`, e o numero decide, nao eu. `OP-504` segue aberta se a borda nao ocorrer.
+- P-MARG: a minha tabela de margens no degrau 1 reproduz `RC-T-120` achado 2: 1 par abaixo
+  de 0,21%, 3 abaixo de 2,98%, 12 abaixo de 20,5%, `G3` sob `A` com margem exatamente 0,000%.
+  **Se divergir, o errado e o meu parecer `RC-T-120`, e eu o registro como oportunidade.**
+- P-N1: `theta` medio move menos de 0,01 entre o degrau 1 e cada degrau. Razao: `N1` permuta
+  rotulos dentro do instante e destroi a associacao entre `W` e `s`; o que sobra e a
+  marginal, que a resolucao quase nao mexe.
+- P-SAT: `S19` e `S20` sao saturadas sob `C1` e NAO aparecem em `POS_Q` em degrau nenhum.
+  Aparecer e bug, nao achado.
+
+## 3. CRITERIO DE SUCESSO
+
+APOIADA (a hipotese da secao 1) se os degraus 2, 4 e 6 derem, os tres, exatamente os mesmos
+NOMES do degrau 3.
+
+Declaro contra mim a assimetria: **este criterio de sucesso coincide com o criterio de MORTE
+da tarefa.** Se eu acerto a hipotese, a tarefa FALHA por varrer um eixo constante. Nao ha
+resultado em que eu ganhe as duas coisas, e isso e deliberado — escolhi a hipotese que a
+aritmetica do arredondamento sustenta, nao a que me daria uma entrega bonita.
+
+## 4. CRITERIO DE MORTE — a leitura fixada na montagem, que eu NAO posso trocar agora
+
+`instrucoes.md` secao 4 fixou, antes de qualquer numero, que o criterio corre sobre os
+degraus ACIMA de 1 casa, e que o conteudo vivo dele sao os degraus 2, 4 e 6 (o 3 coincide por
+definicao).
+
+**O criterio DISPARA se e somente se os degraus 2, 4 e 6 derem, os tres, exatamente
+`POS_A` = as 13 de `RES-T-120` secao 3, `POS_Q` = as 13, intersecao = as 11, por NOME.**
+Basta UM nome diferente em UM dos tres degraus para nao disparar.
+
+Disparou: a tarefa FALHA. Eu entrego em `resultado_entregue` declarando o disparo e NAO
+transiciono para `falhou` — quem pratica a transicao terminal com `--por-criterio-de-morte`
+e o `revisor-critico`.
+
+`RC-T-120` achado 3 vale igual aqui e eu o registro: as tres condicoes NAO sao tres graus de
+liberdade. A intersecao e funcao dos outros dois, e as mesmas trocas de argmax movem os tres.
+Sao DOIS graus de liberdade, e o criterio e mais dificil de escapar do que a contagem sugere.
+
+## 5. TENTATIVAS ANTES DE PIVOTAR
+
+Uma. Este e um replay deterministico sobre corpus congelado: nao ha seed de execucao, e rodar
+duas vezes da o mesmo numero. Se o ground truth de 82 celulas falhar, a causa e a copia de
+trabalho e eu paro ali (papel, secao 3) — isso e `erro`, nao evidencia contra a hipotese.
+
+## 6. O QUE NAO ENTRA
+
+- o degrau 5 (`k = 5`) nao foi pre-registrado no `objetivo` e NAO entra na curva publicada;
+- o degrau `k = 7` — o primeiro cuja grade (0,36 ms) desce abaixo da granularidade de 1 ms da
+  entrada — NAO entra na curva publicada. `instrucoes.md` secao 3.2 corrige o `objetivo`
+  neste ponto: 6 casas (grade de 3,6 ms) e o ponto mais fino PRE-REGISTRADO, nao o limite do
+  dado, e em 6 casas ainda ha arredondamento residual de ate +-1,8 ms;
+- o piso de `C1` fica fixo em 10. Varre-lo era `T-119`, bloqueada, e a variavel e ortogonal.
+
+## 7. DIAGNOSTICO OPCIONAL, FORA DO CRITERIO DE MORTE
+
+`instrucoes.md` secao 3.2 autoriza, como saida opcional e explicitamente fora do criterio,
+medir se o degrau 6 ja coincide com o limite sem arredondamento.
+
+**Eu NAO vou implementar a identidade literal**, porque trocar `Math.round` por identidade
+exige editar `horasS`, que esta DENTRO do bloco herdado, e `instrucoes.md` secao 3 proibe
+tocar nele — a licao de `RES-T-118` secao 2.1 custou uma tentativa cientifica.
+
+No lugar dela registro, ANTES de medir, um PROXY declarado: uma sexta chamada de `passagem`
+com `k = 12` (grade de 3,6 * 10^-6 ms = 3,6 nanossegundos). Isso e uma grade FINITA, nao a
+identidade; e mais fina que a granularidade de 1 ms da entrada por seis ordens de grandeza,
+e o erro relativo residual dela (da ordem de 1e-12) fica proximo do erro de ponto flutuante
+do proprio `double`. **Chamo-o de proxy do limite exato e nao de limite exato**, e o registro
+como diagnostico, nao como degrau da curva. P-12: da os mesmos nomes do degrau 3.
+
+## 8. CONTROLES OBRIGATORIOS QUE VOU RODAR (instrucoes secoes 6, 7 e 8)
+
+1. ground truth de 82 celulas no degrau 1, antes de tudo;
+2. `N0`-fino por degrau: celulas de `s` mudadas contra o degrau 1, e desvio relativo
+   `|s1 - sk| / sk` com min, mediana, p95 e max;
+3. MARGENS por degrau: margem relativa `(1o - 2o) / 1o` na forma CHEIA da estatistica, por
+   grade e por estatistica (50 pares), mais quantos pares tinham margem abaixo da mediana,
+   do p95 e do maximo do deslocamento daquele degrau, e quantos desses efetivamente
+   trocaram. Publico tambem a CONSEQUENCIA (a troca mudou o status sob `C1`?), porque
+   margem pequena e condicao necessaria e nao suficiente;
+4. `M2` por degrau: contagem de instantes com gargalo diferente do degrau 1, e a lista
+   quando houver. Se ocorrer, rodo o par (fatorS = 10^k, fatorOrdem = 10) daquele degrau
+   para separar `M1` de `M2`;
+5. `C1` invariante por degrau: `admissiveis` identico ao do degrau 1 nas 25 grades;
+6. `N1` por degrau: `theta` medio, sigma, min e max sobre SEEDS = 200;
+7. bordas por degrau: `Q` infinito (`p25 = 0`) e `Q` nulo (`m = 0`);
+8. conferencia dedutiva: `S19` e `S20` nunca em `POS_Q`;
+9. EPISODIOS, nao janelas, com a convencao declarada.
+
+## 9. CONVENCAO DE EPISODIOS — declarada aqui, antes de contar
+
+`OP-503` mede que `RES-T-118` e `RES-T-120` contam a MESMA intersecao de 12 janelas como 2 e
+como 3 episodios, por duas convencoes nao declaradas. **Nao corrijo nenhuma das duas — nao e
+desta tarefa.**
+
+A minha convencao, que e a que o `episodios()` herdado ja implementa: um episodio e um bloco
+maximal de indices `S` CONSECUTIVOS; `G1`, `G2` e `G3` contam como episodios proprios; e `G3`
+e ABSORVIDO quando ha ao menos um bloco `S`, porque `G3` contem todas as janelas `S`. Uso
+esta e nao outra por consistencia com o instrumento que herdo, e reporto sempre o par
+(janelas, episodios), nunca so um dos dois.
+
+## 10. LIMITES QUE JA SEI, ANTES DE MEDIR
+
+- os dois BLOQUEANTES abertos (`RC-T-106` contra a fonte normativa de `C1`/`C3`, `RC-T-072`
+  contra o piso 10) proibem que qualquer numero desta tarefa seja lido como confirmacao de
+  `C1`, `C3` ou do piso 10. Eles nao impedem a execucao;
+- as 25 grades NAO sao independentes: `S1..S22` sao janelas deslizantes de `G3` com 4 de 5
+  instantes comuns as vizinhas (`RC-T-107` achado 1);
+- o `delta` de `N1` NAO discrimina entre *`C1` interage com a selecao* e *a regua quebra
+  onde `C1` corta* (`RC-T-116` achado 2). Quem separa as duas leituras nesta tarefa e a
+  VARIAVEL MANIPULADA — o degrau —, nao o nulo;
+- o corpus e um so: 114 tarefas, uma fila. Nada aqui generaliza para outra fila.

@@ -5,11 +5,11 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: divergencia-nao-comparada
-estado: aberta
+estado: encerrada
 origem: T-040 (rito de revisor-integrador por sub-agente-3-c, 2026-08-26)
 papel_alvo: diretor
 criado_em: 2026-08-26
-atualizado_em: 2026-08-26
+atualizado_em: 2026-08-29
 ---
 
 # OP-484 — as 65 origens legadas do lote sato-s4 sairam do disco com legacy/ em 329f324 porque a auditoria da exclusao so cobriu as origens ja DECLARADAS no manifesto canonico e nada comparou as pedidas em outbox aberta: 0 de 65 existem hoje em fontes-legadas, por caminho e por hash, contra 65 de 65 nas 11 tarefas ja fechadas
@@ -133,5 +133,8 @@ ferramenta e so onde o defeito se manifesta. `Z-013` foi promovido a esta OP no 
 
 ## Decisão
 
-
-<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+**Aceita e executada em 2026-08-29.** Foram restaurados de `329f324^` os 65 blobs pedidos por
+`T-040`, sob os caminhos duráveis equivalentes em `fontes-legadas/`, sem sobrescrever arquivo.
+Antes da escrita, todos os blobs foram validados contra os SHA-256 de
+`propriedade-pendente.md`; depois da escrita, os 65 foram relidos e conferidos novamente.
+O comando do critério de morte passou de `{n:65,hit:0}` para `{n:65,hit:65}`.

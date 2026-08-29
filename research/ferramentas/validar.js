@@ -4,7 +4,7 @@
 // estado_documental: ativo
 // autoria: Guilherme Farias Lima
 // criado_em: 2026-08-04
-// atualizado_em: 2026-08-26
+// atualizado_em: 2026-08-28
 "use strict";
 
 const crypto = require("node:crypto");
@@ -459,7 +459,8 @@ function validateLinksAndBlocks(files, projectRoot, issues, isentos) {
   }
   for (const [file, parsed] of parsedFiles) {
     const label = path.relative(projectRoot, file).replace(/\\/g, "/");
-    for (const match of parsed.body.matchAll(/\[\[([^\]|#]+)?(?:#(\^[^\]|]+|[^\]|]+))?(?:\|[^\]]+)?\]\]/g)) {
+    const bodyWithCodeMasked = maskMarkdownCode(parsed.body);
+    for (const match of bodyWithCodeMasked.matchAll(/\[\[([^\]|#]+)?(?:#(\^[^\]|]+|[^\]|]+))?(?:\|[^\]]+)?\]\]/g)) {
       const [, rawTarget = "", anchor = ""] = match;
       const target = normalizeWikiTarget(file, rawTarget, projectRoot);
       if (!target || !fs.existsSync(target) || !fs.statSync(target).isFile()) {
@@ -474,6 +475,28 @@ function validateLinksAndBlocks(files, projectRoot, issues, isentos) {
       }
     }
   }
+}
+
+// Wikilink dentro de codigo e exemplo literal, nao uma referencia declarada pelo documento.
+// Mascara sem remover quebras de linha para que futuras mensagens possam conservar posicao.
+function maskMarkdownCode(body) {
+  const lines = body.split(/(?<=\n)/);
+  let fence = null;
+  const masked = lines.map((line) => {
+    const marker = line.match(/^ {0,3}(`{3,}|~{3,})/);
+    if (fence) {
+      const closes = marker && marker[1][0] === fence.char && marker[1].length >= fence.length;
+      if (closes) fence = null;
+      return line.replace(/[^\r\n]/g, " ");
+    }
+    if (marker) {
+      fence = { char: marker[1][0], length: marker[1].length };
+      return line.replace(/[^\r\n]/g, " ");
+    }
+    if (/^(?: {4}|\t)/.test(line)) return line.replace(/[^\r\n]/g, " ");
+    return line.replace(/(`+)([\s\S]*?)\1/g, (literal) => literal.replace(/[^\r\n]/g, " "));
+  });
+  return masked.join("");
 }
 
 function validateAssertionBlocks(body, file, issues) {

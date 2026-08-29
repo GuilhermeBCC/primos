@@ -5,7 +5,7 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: residuo-de-conserto
-estado: aberta
+estado: encerrada
 origem: T-073
 papel_alvo: montador-contexto
 criado_em: 2026-08-19
@@ -13,7 +13,7 @@ medido_em:
   - research/tarefas/T-073/bundle/arquivos/research/ferramentas/retrospectiva.js@a0f8f83fa3dd
   - research/tarefas/T-073/bundle/instrucoes.md@403988ab550a
   - research/tarefas/T-073/bundle/papel.md@e0939989d830
-atualizado_em: 2026-08-19
+atualizado_em: 2026-08-28
 ---
 
 # OP-228 — bundle de agente-cientifico congela o alvo da edicao mas nao o contrato da cadeia de eventos: raiz sintetica com eventos posicionados no tempo fica inconstruivel sem eventHash de tarefas.js
@@ -61,4 +61,8 @@ documento nenhum. Nada encontrado que meca a exclusao do contrato de eventos.
 
 ## Decisão
 
-<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+Encerrada em 2026-08-28 como absorvida pelo fechamento transitivo implementado em `OP-394`.
+`retrospectiva.js` requer `tarefas.js`; portanto, congelar a ferramenta alvo leva também o
+contrato da cadeia de eventos. A regressão de `OP-394` passou a congelar e carregar
+`retrospectiva.js`, conferir a presença de `eventHash` na cópia isolada de `tarefas.js` e
+produzir um hash de evento válido sem consultar a árvore viva.

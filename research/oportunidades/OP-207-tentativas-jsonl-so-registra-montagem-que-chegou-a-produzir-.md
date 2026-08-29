@@ -5,13 +5,13 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: divergencia-nao-comparada
-estado: aberta
+estado: encerrada
 origem: T-052, proposta 4 do executor agente-3, confirmada por agente-1 em RC-T-052
 papel_alvo: revisor-integrador
 criado_em: 2026-08-19
 medido_em:
   - research/ferramentas/tarefas.js@6b169d230933
-atualizado_em: 2026-08-19
+atualizado_em: 2026-08-27
 ---
 
 # OP-207 — tentativas.jsonl so registra montagem que chegou a produzir bundle, e o portao de separacao le so ele: a tentativa de agente-3 em T-052 nao aparece e a separacao ficou correta por ausencia de registro

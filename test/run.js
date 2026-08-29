@@ -21,6 +21,7 @@ const ARQUIVOS = [
   "research/testes/operacao.test.js",
   "research/testes/zeladoria.test.js",
   "research/testes/painel.test.js",
+  "research/testes/rag-piloto.test.js",
   // Codigo VIVO, e por isso rodam sempre. Estiveram em DEPENDEM_DO_LEGADO ate 2026-08-26 so
   // porque liam entradas de `legacy/`; as entradas que importam foram preservadas em
   // `fontes-legadas/`, e o unico teste sem substituto se pula sozinho dizendo por que.

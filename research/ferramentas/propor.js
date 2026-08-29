@@ -175,7 +175,11 @@ async function confirmarUmaVez(taskDir, options = {}) {
     // de tarefas escolhidas em `--aceitar`.
     if (p.tipo === "oportunidade") {
       if (p.tipo_oportunidade === "defeito" && !p.classe) {
-        resultado.recusadas.push({ n: marca, titulo: p.titulo, motivo: "proposta de defeito sem '- classe:'; quem mediu precisa declarar a classe antes do encaminhamento" });
+        resultado.recusadas.push({
+          n: marca,
+          titulo: p.titulo,
+          motivo: "proposta de defeito sem '- classe:'; acrescente ao bloco uma linha como '- classe: nao-classificada' e confirme novamente",
+        });
         continue;
       }
       const flags = ` --tipo ${p.tipo_oportunidade || "registro"}${p.classe ? ` --classe ${p.classe}` : ""}`;

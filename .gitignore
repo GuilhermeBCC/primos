@@ -1,6 +1,10 @@
 # === Dependencies ===
 node_modules/
 
+# === Projecao local do recuperador RAG ===
+# Embeddings e texto de busca sao regeneraveis; a saida publica somente ponteiros.
+.rag/
+
 # === Compiled binaries / objects ===
 *.exe
 *.o

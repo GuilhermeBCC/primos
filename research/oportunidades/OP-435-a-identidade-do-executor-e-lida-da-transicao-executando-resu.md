@@ -5,11 +5,11 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: divergencia-nao-comparada
-estado: aberta
+estado: encerrada
 origem: T-092 (despertar de agente-3 em 2026-08-26T04:48Z)
 papel_alvo: diretor
 criado_em: 2026-08-26
-atualizado_em: 2026-08-26
+atualizado_em: 2026-08-28
 ---
 
 # OP-435 — a identidade do executor e lida da transicao 'executando -> resultado_entregue' e nao de quem fez o trabalho: em T-092 agente-2 entregou por agente-3, e o despertar oferece revisor-critico da medicao de agente-3 ao proprio agente-3
@@ -98,4 +98,9 @@ duplicata.
 
 ## Decisão
 
-<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+Encerrada em 2026-08-28. A identidade operacional do executor agora e a uniao dos atores que
+reivindicaram a tarefa com os que assinaram entregas normais. Assim, uma entrega por
+procuracao conserva tanto o executor real quanto o procurador nas guardas de separacao.
+O teste `OP-435 e OP-442: procuracao nao apaga o executor real da separacao`, executado por
+`node --test --test-name-pattern "OP-435 e OP-442" research/testes/operacao.test.js`,
+reproduziu a causa e confirmou a recusa antes do parecer.

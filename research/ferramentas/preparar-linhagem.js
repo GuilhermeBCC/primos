@@ -5,7 +5,7 @@
 // estado_documental: ativo
 // autoria: Guilherme Farias Lima
 // criado_em: 2026-08-05
-// atualizado_em: 2026-08-11
+// atualizado_em: 2026-08-28
 "use strict";
 
 // Prepara uma linhagem legada para a fase `preparada`, conforme
@@ -47,6 +47,10 @@ const PADROES_DECLARACAO = [
   // que os dois-pontos viessem colados em `status` (OP-092).
   /^\s*[*_>#\s-]*\**\s*status(?:_[a-z]+)?\s*\**\s*[:：]/i,
   /^\s*[*_>#\s-]*\**\s*n[íi]vel de rigor\s*\**\s*[:：]/i,
+  // Forma de chave usada dentro de blocos cercados por documentos do lote STV.
+  // Sem ela, `status_global:` da linha seguinte era transcrito, mas `nivel_rigor:`
+  // era descartado apesar de estar na mesma cerca (OP-158).
+  /^\s*[*_>#\s-]*\**\s*n[íi]vel_rigor\s*\**\s*[:：]/i,
   // `Nível:` seco, sem "de Rigor". `B-005` declara `Nível: R1 — verificacao numerica de
   // teoremas conhecidos` e `N-002` declara `**Nível:** R1 exploratorio`; o padrao acima
   // exige as palavras "de rigor" entre o rotulo e os dois-pontos e perdia os dois.
@@ -148,7 +152,10 @@ function transcrever(conteudo) {
         const par = `${rotulo}: ${valorDeclarado(valor)}`;
         if (!achados.includes(par)) achados.push(par);
       }
-      if (achados.length >= 4) break;
+      // O caso medido por OP-158 tem cinco declarações legítimas: os quatro rótulos
+      // já transcritos e `nivel_rigor:` dentro da cerca. Parar em quatro fazia o
+      // novo rótulo expulsar o status cercado posterior, regredindo OP-079.
+      if (achados.length >= 5) break;
       continue;
     }
     for (const trecho of segmentos(linha)) {
@@ -161,7 +168,7 @@ function transcrever(conteudo) {
       if (limpa && !achados.includes(limpa)) achados.push(limpa);
       break; // uma declaracao por linha: o segmento vence a linha inteira
     }
-    if (achados.length >= 4) break;
+    if (achados.length >= 5) break;
   }
   return achados;
 }

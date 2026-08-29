@@ -5,7 +5,7 @@
 // estado_documental: ativo
 // autoria: Guilherme Farias Lima
 // criado_em: 2026-08-04
-// atualizado_em: 2026-08-27
+// atualizado_em: 2026-08-28
 "use strict";
 
 const crypto = require("node:crypto");
@@ -16,6 +16,7 @@ const { dataLocal, parseMarkdownFile } = require("./metadata.js");
 const { resolverPapel } = require("./papeis.js");
 const { ownershipByEntity, parseOwnershipFile, validateOwnership } = require("./propriedade.js");
 const { resolveWithin, taskContractDigest } = require("./tarefas.js");
+const { RAIZES: RAIZES_LEGADAS } = require("../../lib/legado.js");
 
 const DEFAULT_MAX_BYTES = 1_000_000;
 const CORE_ENTITIES = ["SRC-BRAIN-REGISTRY", "SRC-BRAIN-STATE", "SRC-BRAIN-RETRACTIONS"];
@@ -173,16 +174,56 @@ function artefatoOutboxConcluida(projectRoot, requested) {
 // nao a arvore inteira: um manifesto que peca caminho legado nao declarado nao o encontra la,
 // e a irresolucao esta certa. A raiz existe para que `legacy/` possa ser apagada sem que a
 // regra de `propriedade.js` perca o objeto que ela confere.
-const RAIZES_LEGADAS = ["legacy/", "obsidian/", "fontes-legadas/"];
+function partesLegadas(relative) {
+  const normalized = validRelative(relative, "caminho legado");
+  const [root, ...tail] = normalized.split("/");
+  return RAIZES_LEGADAS.includes(root) && tail.length ? { root, tail: tail.join("/") } : null;
+}
+
+function caminhosLegadosEquivalentes(left, right) {
+  const a = partesLegadas(left), b = partesLegadas(right);
+  return Boolean(a && b && a.tail === b.tail);
+}
+
+// Resolve um caminho histórico sem reescrevê-lo. O caminho pedido continua sendo o endereço
+// congelado dentro do bundle; `actualPath` registra de onde os bytes vieram hoje. O sha256 da
+// linha do manifesto continua sendo a âncora e rejeita qualquer raiz com conteúdo divergente.
+function resolverAliasLegado(projectRoot, requested) {
+  const parts = partesLegadas(requested);
+  if (!parts) return null;
+  for (const root of [parts.root, ...RAIZES_LEGADAS.filter((item) => item !== parts.root)]) {
+    const actualPath = `${root}/${parts.tail}`;
+    const file = resolveWithin(projectRoot, actualPath, "fonte legada");
+    if (fs.existsSync(file)) return { file, actualPath };
+  }
+  return { file: resolveWithin(projectRoot, requested, "fonte legada"), actualPath: requested };
+}
+
+function caminhosLegadosCitados(text) {
+  return String(text || "").match(/\b(?:legacy|obsidian|fontes-legadas)\/(?:[A-Za-z0-9_.-]+\/)*[A-Za-z0-9_.-]+\.[A-Za-z0-9]+\b/g) || [];
+}
+
+function equivalenciasLegadasDoBundle(projectRoot, contents, resolved) {
+  const requested = new Set([
+    ...resolved.filter((item) => item.actualPath !== item.path).map((item) => item.path),
+    ...contents.flatMap(caminhosLegadosCitados),
+  ]);
+  const aliases = [];
+  for (const historicalPath of requested) {
+    const resolution = resolverAliasLegado(projectRoot, historicalPath);
+    if (!resolution || resolution.actualPath === historicalPath || !fs.existsSync(resolution.file)) continue;
+    aliases.push({ historicalPath, actualPath: resolution.actualPath, sha256: sha256(fs.readFileSync(resolution.file)) });
+  }
+  return aliases.sort((a, b) => a.historicalPath.localeCompare(b.historicalPath));
+}
 
 function entidadeLegada(projectRoot, requested) {
-  if (!RAIZES_LEGADAS.some((r) => requested.startsWith(r))) return null;
-  const file = resolveWithin(projectRoot, requested, "fonte legada");
-  if (!fs.existsSync(file)) return null;
+  const resolution = resolverAliasLegado(projectRoot, requested);
+  if (!resolution || !fs.existsSync(resolution.file)) return null;
   // O rotulo nomeia o LADO (legado), nao o diretorio, e por isso continua `obsidian` para as
   // tres raizes. Trocar por `fontes-legadas` desligaria em silencio a guarda de deriva de
   // hash de `resolveSources`, que compara `origin === "obsidian"` contra `hash_legado`.
-  return { origin: "obsidian", file };
+  return { origin: "obsidian", ...resolution };
 }
 
 function resolveSources(spec, projectRoot, ownership) {
@@ -212,8 +253,10 @@ function resolveSources(spec, projectRoot, ownership) {
     const origin = framework?.origin || outboxArtifact?.origin || legada?.origin || owner.origem_atual;
     const authoritative = framework || outboxArtifact || legada ? requested : authoritativePath(owner);
     if (!authoritative) { unresolved.push({ referencia: entity, motivo: `origem ${origin} sem caminho autoritativo` }); exclusions.push({ caminho: requested, motivo: "caminho autoritativo ausente" }); continue; }
-    if (requested !== authoritative) throw bundleError("OWNERSHIP_MISMATCH", `${entity}: solicitado ${requested}, mas ${origin} possui ${authoritative}.`);
-    const file = resolveWithin(projectRoot, requested, "fonte");
+    if (requested !== authoritative && !caminhosLegadosEquivalentes(requested, authoritative)) throw bundleError("OWNERSHIP_MISMATCH", `${entity}: solicitado ${requested}, mas ${origin} possui ${authoritative}.`);
+    const alias = resolverAliasLegado(projectRoot, requested);
+    const file = alias?.file || resolveWithin(projectRoot, requested, "fonte");
+    const actualPath = alias?.actualPath || requested;
     if (!fs.existsSync(file)) { unresolved.push({ referencia: entity, motivo: `arquivo ausente: ${requested}` }); exclusions.push({ caminho: requested, motivo: "arquivo ausente" }); continue; }
     const source = textFile(file, requested);
     let divergiu = false;
@@ -229,7 +272,7 @@ function resolveSources(spec, projectRoot, ownership) {
       divergiu = true;
     }
     if (divergiu) continue;
-    resolved.push({ entity, path: requested, origin, purpose: item.finalidade || "contexto", producerState: outboxArtifact?.producerState || null, ...source });
+    resolved.push({ entity, path: requested, actualPath, origin, purpose: item.finalidade || "contexto", producerState: outboxArtifact?.producerState || null, ...source });
   }
   if (hashMismatches.length) {
     const error = bundleError("HASH_MISMATCH", [
@@ -655,8 +698,22 @@ function mountContext(options) {
   if (output !== path.join(taskDir, "bundle")) throw bundleError("INVALID_PATH", "Bundle deve ser publicado em <tarefa>/bundle.");
   const task = textFile(path.join(taskDir, "tarefa.md"), "tarefa.md"), taskMeta = parseMarkdownFile(path.join(taskDir, "tarefa.md")).metadata;
   const spec = parseAssemblyManifest(manifestPath);
-  if (taskMeta.tarefa_id !== spec.meta.tarefa_id || taskMeta.papel !== spec.meta.papel || task.sha256 !== spec.meta.tarefa_sha256) throw bundleError("HASH_MISMATCH", "Tarefa/papel/hash divergem do manifesto.");
-  if (spec.meta.tarefa_contrato_sha256 && spec.meta.tarefa_contrato_sha256 !== taskContractDigest(task.content)) throw bundleError("HASH_MISMATCH", "Contrato da tarefa diverge do manifesto.");
+  if (taskMeta.tarefa_id !== spec.meta.tarefa_id || taskMeta.papel !== spec.meta.papel) throw bundleError("HASH_MISMATCH", "Tarefa/papel divergem do manifesto.");
+  const liveContractHash = taskContractDigest(task.content);
+  if (spec.meta.tarefa_contrato_sha256) {
+    if (spec.meta.tarefa_contrato_sha256 !== liveContractHash) throw bundleError("HASH_MISMATCH", "Contrato da tarefa diverge do manifesto.");
+  } else if (task.sha256 !== spec.meta.tarefa_sha256) {
+    // Manifestos anteriores ao pin de contrato guardam apenas o hash da fotografia. Se a
+    // máquina mudou estado_operacional/atualizado_em depois do plano, a fotografia congelada
+    // no bundle prova qual arquivo gerou aquele hash e permite comparar o contrato, sem
+    // afrouxar objetivo, instruções, papel ou critério de morte (OP-486, portão 1).
+    const snapshotPath = path.join(taskDir, "bundle", "tarefa.md");
+    if (!fs.existsSync(snapshotPath)) throw bundleError("HASH_MISMATCH", "Tarefa/hash divergem do manifesto e a fotografia antiga do bundle nao existe.");
+    const snapshot = textFile(snapshotPath, "fotografia da tarefa no bundle");
+    if (snapshot.sha256 !== spec.meta.tarefa_sha256 || taskContractDigest(snapshot.content) !== liveContractHash) {
+      throw bundleError("HASH_MISMATCH", "Tarefa/hash divergem do manifesto e o contrato da fotografia antiga nao coincide com a tarefa viva.");
+    }
+  }
   const ownership = validateOwnership(parseOwnershipFile(ownershipPath), projectRoot);
   const sources = resolveSources(spec, projectRoot, ownership);
   const manifestSource = textFile(manifestPath, "manifesto de montagem"), ownershipSource = textFile(ownershipPath, "manifesto de propriedade");
@@ -689,8 +746,16 @@ function mountContext(options) {
   const bundleId = `bundle:${crypto.randomUUID()}`, assembledAt = new Date().toISOString();
   const contextBody = sources.resolved.map((item) => `## ${item.path}\n\n${item.text.trimEnd()}`).join("\n\n");
   const contextMd = mdFront({ id: `${bundleId}:contexto`, tipo_documento: "operacao.manifesto_contexto", estado_documental: "final", autoria: "Guilherme Farias Lima", gerado_por: spec.meta.papel, bundle_id: bundleId }, `Contexto — ${taskMeta.tarefa_id}`, contextBody || "Nenhuma fonte resolvida foi incorporada.");
+  const aliasesLegados = equivalenciasLegadasDoBundle(
+    projectRoot,
+    [task.text, roleSource.text, manifestSource.text, spec.instructions, ...sources.resolved.map((item) => item.text)],
+    sources.resolved,
+  );
+  const equivalenciasLegadas = aliasesLegados.length
+    ? ["## Equivalencias de caminhos legados", "", ...aliasesLegados.map((item) => `- \`${item.historicalPath}\` -> \`${item.actualPath}\` (sha256 \`${item.sha256}\`)`)].join("\n")
+    : "";
   const proofBody = [
-    "## Fontes incorporadas", "", tableMd(["entidade", "path", "origin", "origin_state", "sha256", "bytes"], sources.resolved.map((item) => ({ entidade: item.entity, path: item.path, origin: item.origin, origin_state: item.producerState || "", sha256: item.sha256, bytes: item.bytes }))), "",
+    "## Fontes incorporadas", "", tableMd(["entidade", "path", "resolved_path", "origin", "origin_state", "sha256", "bytes"], sources.resolved.map((item) => ({ entidade: item.entity, path: item.path, resolved_path: item.actualPath, origin: item.origin, origin_state: item.producerState || "", sha256: item.sha256, bytes: item.bytes }))), "",
     "## Exclusoes", "", tableMd(["caminho", "motivo"], sources.exclusions), "",
     "## Referencias nao resolvidas", "", tableMd(["referencia", "motivo"], sources.unresolved), "",
     ...(spec.crossReferences.length ? [
@@ -702,7 +767,7 @@ function mountContext(options) {
   ].join("\n");
   const proofMd = mdFront({ id: `${bundleId}:prova-contexto`, tipo_documento: "avaliacao.auditoria", estado_documental: "final", autoria: "Guilherme Farias Lima", gerado_por: spec.meta.papel, bundle_id: bundleId, tarefa_sha256: task.sha256, tarefa_contrato_sha256: taskContractDigest(task.content), manifesto_propriedade_sha256: ownershipSource.sha256, contexto_sha256: sha256(contextMd) }, "Prova de contexto", proofBody);
   const roleMd = mdFront({ id: `${bundleId}:papel`, tipo_documento: "governanca.papel", estado_documental: "final", autoria: "Guilherme Farias Lima", gerado_por: spec.meta.papel, bundle_id: bundleId, papel: spec.meta.papel, fonte_papel: rolePath, fonte_papel_sha256: roleSource.sha256 }, "Papel", `Papel autorizado: **${spec.meta.papel}**.\n\nFonte congelada integralmente de \`${rolePath}\`:\n\n${roleSource.text.trimEnd()}`);
-  const instructionsMd = mdFront({ id: `${bundleId}:instrucoes`, tipo_documento: "operacao.briefing", estado_documental: "final", autoria: "Guilherme Farias Lima", gerado_por: spec.meta.papel, bundle_id: bundleId }, "Instrucoes", `${spec.instructions}\n\n${REGRA_AFIRMACAO}\n\n${REGRA_CRITERIO_MORTE}\n\n${REGRA_TRANSFERENCIA}`);
+  const instructionsMd = mdFront({ id: `${bundleId}:instrucoes`, tipo_documento: "operacao.briefing", estado_documental: "final", autoria: "Guilherme Farias Lima", gerado_por: spec.meta.papel, bundle_id: bundleId }, "Instrucoes", `${spec.instructions}\n\n${equivalenciasLegadas}\n\n${REGRA_AFIRMACAO}\n\n${REGRA_CRITERIO_MORTE}\n\n${REGRA_TRANSFERENCIA}`);
   const manifestMd = mdFront({ id: bundleId, tipo_documento: "operacao.manifesto_contexto", estado_documental: "final", autoria: "Guilherme Farias Lima", gerado_por: spec.meta.papel, bundle_id: bundleId, assembled_at: assembledAt, tarefa_id: taskMeta.tarefa_id, papel: spec.meta.papel, limite_bytes: maxBytes }, "Manifesto do bundle", `## Componentes\n\n- tarefa.md\n- papel.md\n- instrucoes.md\n- contexto.md\n- prova-contexto.md\n- manifesto.md\n- arquivos/\n- outbox/\n\n## Outbox permitida\n\n${marcar(spec.outbox, spec.outboxOpcional || [])}`);
   // OP-179: este manifesto mora DENTRO do bundle, mas descreve a outbox irma do bundle.
   // Sem nomear o destino, o executor de T-055 escreveu em bundle/outbox/ e a validacao leu

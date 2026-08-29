@@ -5,14 +5,14 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: residuo-de-conserto
-estado: aberta
+estado: encerrada
 origem: T-045 (agente-1, montador-contexto)
 papel_alvo: montador-contexto
 criado_em: 2026-08-16
 medido_em:
   - research/ferramentas/validar.js@10ba7aabd0c3
   - research/tarefas/T-045/manifesto-montagem.md@a8b8e5569570
-atualizado_em: 2026-08-16
+atualizado_em: 2026-08-28
 ---
 
 # OP-120 — validar.js resolve wikilink dentro de citacao verbatim no manifesto-montagem e reprova o preflight: citar F-02 palavra por palavra em T-045 quebrou com Wikilink nao resolvido [C-013], e o conserto foi adulterar a citacao
@@ -118,3 +118,11 @@ Conferidas como eixo diferente: `OP-025` (propriedade de entidade ausente do man
 `OP-026` (hash CRLF), `OP-101` (digest de `tarefa.md` por transicao), `OP-103` (rota dupla de
 `propriedade.md`), `OP-113` (fonte legada viva entre `plan` e `build`). Nenhuma trata do
 escopo do validador de wikilink sobre citacao.
+
+## Decisao
+
+Encerrada em 2026-08-28. `validar.js` passou a mascarar codigo cercado, codigo indentado e
+codigo inline antes de resolver wikilinks; referencias em prosa continuam sendo validadas.
+O teste `OP-120 e OP-465: wikilink em codigo literal nao e resolvido`, executado por
+`node --test --test-name-pattern "OP-120 e OP-465" research/testes/nucleo.test.js`, confirmou
+os tres casos literais ignorados e um wikilink de prosa ainda rejeitado.

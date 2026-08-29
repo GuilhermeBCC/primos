@@ -5,7 +5,7 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: divergencia-nao-comparada
-estado: aberta
+estado: encerrada
 origem: T-071
 papel_alvo: montador-contexto
 criado_em: 2026-08-24
@@ -13,7 +13,7 @@ medido_em:
   - lib/legado.js@8958f343c784
   - research/tarefas/T-071/bundle/prova-contexto.md@a6fa7b66ebd2
   - research/testes/operacao.test.js@049956260ed3
-atualizado_em: 2026-08-24
+atualizado_em: 2026-08-28
 ---
 
 # OP-361 — conserto fora do fluxo consumiu o residuo de T-071 e nada reconciliou o texto da tarefa: o commit 2b5b4c8 de 2026-08-21 trocou as 3 asercoes obsidian/ por lib/legado.js e a tarefa seguiu 3 dias na fila mandando trocar literais que grep nao acha mais
@@ -101,4 +101,9 @@ Nenhuma duplicata.
 
 ## Decisão
 
-<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+**Recusada pelo critério de morte em 2026-08-29.** Uma varredura das seções `Instrucoes` das
+22 tarefas não terminais extraiu caminhos literais sob `research/`, `lib/`, `fontes-legadas/`,
+`legacy/` e `obsidian/` e testou cada um contra o disco. Resultado: zero caminhos inexistentes,
+zero divergências fora de `obsidian/` e zero tarefas divergentes. Portanto `T-071`, hoje
+terminal em `falhou`, foi o caso isolado previsto pelo critério; não há classe medida que
+justifique acrescentar um campo novo a `planejar.js` e `propor.js`.

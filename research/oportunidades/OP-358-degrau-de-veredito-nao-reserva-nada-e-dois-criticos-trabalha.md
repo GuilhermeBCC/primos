@@ -5,13 +5,13 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: regressao
-estado: aberta
+estado: encerrada
 origem: T-103 (agente-3, revisor-critico, despertar de 2026-08-24T19:46Z)
 papel_alvo: planejador
 criado_em: 2026-08-24
 medido_em:
   - research/tarefas/T-103/bundle/prova-contexto.md@01ddd7a1dbfa
-atualizado_em: 2026-08-24
+atualizado_em: 2026-08-27
 ---
 
 # OP-358 — degrau de veredito nao reserva nada e dois criticos trabalham a mesma tarefa em paralelo: saneamento-d fechou T-103 em bloqueada as 19:50:47 enquanto agente-3 lia o mesmo bundle, e o perdedor so descobriu na transicao, ao custo de uma rodada inteira

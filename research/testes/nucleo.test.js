@@ -4,7 +4,7 @@
 // estado_documental: ativo
 // autoria: Guilherme Farias Lima
 // criado_em: 2026-08-04
-// atualizado_em: 2026-08-11
+// atualizado_em: 2026-08-28
 "use strict";
 
 const assert = require("node:assert/strict");
@@ -359,6 +359,30 @@ test("wikilink para fontes-legadas resolve como raiz de projeto", () => {
     const ruim = validateResearch(root);
     assert.equal(ruim.issues.filter((i) => /Wikilink nao resolvido/.test(i)).length, 1,
       "a raiz nova nao pode virar passe livre");
+  } finally {
+    fs.rmSync(root, { recursive: true, force: true });
+  }
+});
+
+test("OP-120 e OP-465: wikilink em codigo literal nao e resolvido", () => {
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), "wiki-literal-"));
+  try {
+    fs.mkdirSync(path.join(root, "research", "migracao"), { recursive: true });
+    fs.writeFileSync(path.join(root, "research", "migracao", "propriedade.md"), [
+      "---", "id: MIG-PROPRIEDADE", "tipo_documento: governanca.protocolo", "estado_documental: ativo",
+      "autoria: Guilherme Farias Lima", "criado_em: 2026-08-28", "atualizado_em: 2026-08-28", "---", "",
+      "| Entidade | Origem atual | Destino | Fase | Origem legada | Hash legado | Atualizado em |",
+      "|---|---|---|---|---|---|---|", "",
+    ].join("\n"));
+    const doc = path.join(root, "research", "literal.md");
+    fs.writeFileSync(doc, [
+      "---", "id: DOC-LITERAL", "tipo_documento: governanca.protocolo", "estado_documental: ativo",
+      "autoria: Guilherme Farias Lima", "criado_em: 2026-08-28", "atualizado_em: 2026-08-28", "---", "",
+      "Inline: `[[nao-existe-inline]]`.", "", "```text", "[[nao-existe-fence]]", "```", "",
+      "    [[nao-existe-indentado]]", "", "Referencia real: [[nao-existe-prosa]].", "",
+    ].join("\n"));
+    const issues = validateResearch(root).issues.filter((issue) => issue.includes("Wikilink nao resolvido"));
+    assert.deepEqual(issues.map((issue) => issue.match(/\[\[.*?\]\]/)[0]), ["[[nao-existe-prosa]]"]);
   } finally {
     fs.rmSync(root, { recursive: true, force: true });
   }

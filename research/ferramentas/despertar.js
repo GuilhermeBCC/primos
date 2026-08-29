@@ -5,7 +5,7 @@
 // estado_documental: ativo
 // autoria: Guilherme Farias Lima
 // criado_em: 2026-08-11
-// atualizado_em: 2026-08-27
+// atualizado_em: 2026-08-28
 "use strict";
 
 // Ponto de entrada do fluxo. Responde a UMA pergunta: "acordei — o que eu faco agora?"
@@ -20,7 +20,7 @@
 
 const fs = require("node:fs");
 const path = require("node:path");
-const { PRIORIDADE_PADRAO, listTasks, readTask, transitionTask } = require("./tarefas");
+const { ESTADOS_DE_VEREDITO, PRIORIDADE_PADRAO, diretorioLeaseVeredito, listTasks, readTask, transitionTask } = require("./tarefas");
 const { pareceresEm } = require("./revisao-critica");
 const { planejar } = require("./planejar");
 const { ler: lerLabs, semTarefaViva } = require("./labs");
@@ -28,6 +28,7 @@ const { lerOportunidades } = require("./planejar");
 const { listar: listarZeladoria } = require("./zeladoria");
 const { dataLocal } = require("./metadata");
 const { resolverPapel } = require("./papeis");
+const { acquireLease, isExpired, readLease } = require("./lease");
 
 const PROJECT_ROOT = path.resolve(__dirname, "..", "..");
 const RAIZ_TAREFAS = path.join("research", "tarefas");
@@ -173,7 +174,7 @@ const PRIORIDADE = [
     estado: "em_conformidade",
     papel: () => "revisor-integrador",
     proximo: null,
-    porque: "merito ja julgado; falta o atestado de rito, e ele e de um terceiro ator (condicao 4 de AGENTS.md 2.5). Reservar nao encerra: confira a entrega e o parecer, e feche com 'tarefas.js transition --status concluida --ator <voce>'",
+    porque: "merito ja julgado; falta o atestado de rito, e ele e de um terceiro ator (condicao 4 de AGENTS.md 2.5). Reservar nao encerra nem escolhe o veredito: confira a entrega, o parecer e o criterio de morte, depois use 'tarefas.js transition' com a saida sustentada — concluida; falhou --por-criterio-de-morte; devolvida --reason <defeito formal>; bloqueada --oportunidade OP-NNN; ou cancelada quando houver decisao operacional de abandonar",
   },
   {
     estado: "em_revisao",
@@ -285,6 +286,16 @@ function falhasNaoAbsorvidas(root) {
 // literalmente o que aconteceu, com `agente-3` escrevendo "nada mudou desde a confirmacao de
 // agente-2".
 const ATORES_ANTES_DE_ESCALAR = 2;
+const VEREDITO_TTL_MS = 3_600_000;
+
+function leaseVereditoAtiva(root, tarefa, agora = Date.now()) {
+  if (!ESTADOS_DE_VEREDITO.has(tarefa.status)) return null;
+  try {
+    const directory = path.resolve(PROJECT_ROOT, root, tarefa.id);
+    const lease = readLease(diretorioLeaseVeredito(directory, tarefa.status, tarefa.atualizado_em));
+    return lease && !isExpired(lease, agora) ? lease : null;
+  } catch { return null; }
+}
 
 const arquivoTentativas = (dir) => path.join(dir, "tentativas.jsonl");
 
@@ -541,8 +552,14 @@ function servirEscalada(root, ator, recusadas, m) {
 // verdade ha trabalho bloqueado, que sao coisas opostas.
 function selecionar(root, ator, options = {}) {
   const tarefaAlvo = options.tarefa ? String(options.tarefa).trim() : null;
+  // Uso interno de `despertar`: quando uma agenda perde a corrida entre selecionar e
+  // reservar, a candidata perdida nao pode voltar imediatamente sob o estado novo. Sem
+  // esta exclusao a "segunda selecao" serviria a mesma pasta outra vez (agora no degrau de
+  // julgamento seguinte) e continuaria escondendo o restante da fila. (OP-112)
+  const excluidas = new Set([].concat(options.excluirTarefas || []).map(String));
   const inventario = listTasks(root);
-  const todas = tarefaAlvo ? inventario.filter((t) => t.id === tarefaAlvo) : inventario;
+  const todas = (tarefaAlvo ? inventario.filter((t) => t.id === tarefaAlvo) : inventario)
+    .filter((t) => !excluidas.has(t.id));
   const recusadas = [];
 
   // OP-475/OP-497/OP-498: o subator nasce por causa de UMA tarefa nomeada. Sem este filtro,
@@ -668,6 +685,14 @@ function selecionar(root, ator, options = {}) {
         recusadas.push({ id: tarefa.id, motivo: `lease viva ate ${tarefa.lease.expira_em} (owner ${tarefa.lease.owner})` });
         continue;
       }
+      // OP-358: veredito nao muda estado ao reservar, mas ainda e trabalho em curso. Uma
+      // lease separada marca posse sem afirmar aprovacao. O mesmo ator pode retomar a ordem;
+      // outro segue a fila. A aquisicao atomica acontece em `despertar`, depois da selecao.
+      const leaseVeredito = leaseVereditoAtiva(root, tarefa, agora);
+      if (leaseVeredito && leaseVeredito.owner !== ator && !options.ignorarLease) {
+        recusadas.push({ id: tarefa.id, motivo: `veredito em curso por ${leaseVeredito.owner} ate ${leaseVeredito.expiresAt}; reservar nao julga, apenas impede trabalho duplicado` });
+        continue;
+      }
       // OP-222: `montando_contexto` nao usa claim lease, mas a entrada na faixa ja grava o
       // ator. Um segundo ator nao pode receber a mesma pasta em montagem; o ator original
       // continua elegivel para retomar depois de uma interrupcao.
@@ -697,6 +722,7 @@ function selecionar(root, ator, options = {}) {
         const colisoes = [
           ["ator_revisao", tarefa.ator_revisao],
           ["ator_merito", tarefa.ator_merito],
+          ["ator_bloqueio_merito", tarefa.ator_bloqueio_merito],
           ["ator_devolucao", tarefa.ator_devolucao],
         ].filter(([, valor]) => envolve(valor, ator)).map(([campo]) => campo);
         if (colisoes.length) {
@@ -787,6 +813,7 @@ function selecionar(root, ator, options = {}) {
           pasta: `${root.split(path.sep).join("/")}/${tarefa.id}`,
           estado_atual: tarefa.status,
           proximo_estado: faixa.proximo,
+          ...(leaseVeredito ? { lease_veredito_token: leaseVeredito.token } : {}),
           ...(jaEscritos.length ? { parecer_ja_escrito: jaEscritos.map((p) => ({ arquivo: p.arquivo, severidade: p.severidade, ...(p.ator ? { ator: p.ator } : {}) })) } : {}),
           porque: jaEscritos.length
             ? `parecer de merito JA ESCRITO (${jaEscritos.map((p) => `${p.arquivo} [${p.severidade}]${p.ator ? `, escrito por ${p.ator}` : ""}`).join(", ")}): nao refaca a revisao. O que falta e transicionar — 'em_conformidade' se a severidade permitir, ou 'bloqueada' com --oportunidade se for bloqueante (DESPERTAR.md secao 5)`
@@ -973,7 +1000,7 @@ async function despertar(options = {}) {
   if (options.tarefa && !/^sub-agente-[a-z0-9-]+$/i.test(ator)) {
     throw new Error("--tarefa e exclusivo do subator alocado por uma ordem de esgotamento; atores comuns seguem a prioridade global");
   }
-  const { ordem, recusadas } = selecionar(root, ator, options);
+  let { ordem, recusadas } = selecionar(root, ator, options);
   if (!ordem) return { data: dataLocal(), ator, ordem: null, recusadas, mensagem: recusadas.length ? "nada atendivel agora: ha trabalho, mas bloqueado" : "fila vazia" };
 
   // Reservar e opcional: um despertar de inspecao nao deve mexer no estado. Com --reservar,
@@ -981,9 +1008,6 @@ async function despertar(options = {}) {
   // Ordem sem proximo estado e ordem que nao transiciona nada — o agente recebe trabalho e o
   // estado fica onde estava. E exatamente a situacao em que um muro se esconde, entao ela e
   // registrada como tentativa.
-  if (options.reservar && ordem.tarefa && !ordem.proximo_estado) {
-    registrarTentativa(path.resolve(PROJECT_ROOT, root, ordem.tarefa), ator, ordem.estado_atual);
-  }
   // A ordem sair e invariante — a telemetria deste mesmo arquivo ja e escrita assim ("nunca
   // deve impedir a ordem de sair"). Antes deste try/catch a reserva nao era: uma porta de
   // `tarefas.js` subia ate o `.catch` de `main` e matava o despertar inteiro. Medido em
@@ -993,7 +1017,38 @@ async function despertar(options = {}) {
   // interpretar. A porta continua fechada e nada e afrouxado: o que muda e que a recusa vira
   // relato dentro da ordem, com o codigo e a instrucao que a propria porta ja escreve. O
   // agente recebe a ordem sem reserva, resolve o que a porta pede, e reserva. (Z-010)
-  if (options.reservar && ordem.proximo_estado) {
+  const perdidas = new Set([].concat(options.excluirTarefas || []).map(String));
+  while (options.reservar && ordem) {
+    if (ordem.tarefa && !ordem.proximo_estado) {
+      if (ESTADOS_DE_VEREDITO.has(ordem.estado_atual) && !ordem.lease_veredito_token) {
+        const tarefa = listTasks(root).find((t) => t.id === ordem.tarefa);
+        try {
+          const directory = path.resolve(PROJECT_ROOT, root, tarefa.id);
+          const lease = await acquireLease(diretorioLeaseVeredito(directory, tarefa.status, tarefa.atualizado_em), {
+            owner: ator,
+            waitMs: 0,
+            ttlMs: options.ttlMs || VEREDITO_TTL_MS,
+          });
+          ordem.lease_veredito_token = lease.token;
+          ordem.lease_veredito_expira_em = lease.expiresAt;
+        } catch (e) {
+          const codigo = e.code || "ERRO_NA_LEASE_DE_VEREDITO";
+          recusadas.push({ id: ordem.tarefa, motivo: `marca de veredito recusada (${codigo}): ${e.message}` });
+          if (codigo === "LOCK_BUSY" && !options.tarefa) {
+            perdidas.add(ordem.tarefa);
+            const proxima = selecionar(root, ator, { ...options, excluirTarefas: [...perdidas] });
+            recusadas.push(...proxima.recusadas);
+            ordem = proxima.ordem;
+            continue;
+          }
+          ordem.reserva_recusada = { codigo, estado_alvo: ordem.estado_atual, motivo: e.message };
+          break;
+        }
+      }
+      registrarTentativa(path.resolve(PROJECT_ROOT, root, ordem.tarefa), ator, ordem.estado_atual);
+      break;
+    }
+    if (!ordem.proximo_estado) break;
     try {
       const r = await transitionTask(root, ordem.tarefa, ordem.proximo_estado, {
         reason: `despertar de ${ator}: ${ordem.porque}`,
@@ -1002,10 +1057,23 @@ async function despertar(options = {}) {
       });
       ordem.estado_atual = r.state.status;
       if (r.claimLease) ordem.lease_token = r.claimLease.token;
+      break;
     } catch (e) {
       const codigo = e.code || "ERRO_NA_TRANSICAO";
-      ordem.reserva_recusada = { codigo, estado_alvo: ordem.proximo_estado, motivo: e.message };
       recusadas.push({ id: ordem.tarefa, motivo: `reserva de '${ordem.proximo_estado}' recusada (${codigo}): ${e.message}` });
+      // OP-112: INVALID_TRANSITION e o compare-and-swap dizendo que outra agenda moveu a
+      // tarefa entre a leitura e a escrita. E fluxo concorrente normal, nao defeito da
+      // candidata: exclui apenas a pasta perdida e volta ao seletor, preservando a recusa.
+      // Outras portas (PROPOSTAS_PENDENTES, separacao, bundle) continuam devolvendo a ordem
+      // original com diagnostico, porque exigem uma acao nela e nao uma candidata diferente.
+      if (codigo !== "INVALID_TRANSITION" || options.tarefa) {
+        ordem.reserva_recusada = { codigo, estado_alvo: ordem.proximo_estado, motivo: e.message };
+        break;
+      }
+      perdidas.add(ordem.tarefa);
+      const proxima = selecionar(root, ator, { ...options, excluirTarefas: [...perdidas] });
+      recusadas.push(...proxima.recusadas);
+      ordem = proxima.ordem;
     }
   }
   return { data: dataLocal(), ator, ordem, recusadas };
@@ -1037,4 +1105,4 @@ if (require.main === module) {
     .catch((e) => { console.error(`[DESPERTAR] ${e.message}`); process.exitCode = 1; });
 }
 
-module.exports = { ENVELHECIMENTO_HORAS, MONTAGEM_TTL_MS, PRIORIDADE, TETO_OPORTUNIDADES_NA_ORDEM, congelamentoPesquisaAtivo, despertar, nomearSubator, oportunidadesDaOrdem, oportunidadesDaOrdemComTeto, prioridadeEfetiva, selecionar, subatoresConhecidos };
+module.exports = { ENVELHECIMENTO_HORAS, MONTAGEM_TTL_MS, PRIORIDADE, TETO_OPORTUNIDADES_NA_ORDEM, VEREDITO_TTL_MS, congelamentoPesquisaAtivo, despertar, nomearSubator, oportunidadesDaOrdem, oportunidadesDaOrdemComTeto, prioridadeEfetiva, selecionar, subatoresConhecidos };

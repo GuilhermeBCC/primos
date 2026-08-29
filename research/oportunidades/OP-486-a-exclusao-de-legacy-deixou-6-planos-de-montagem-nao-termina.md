@@ -5,7 +5,7 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: residuo-de-conserto
-estado: aberta
+estado: encerrada
 origem: T-078 (ordem de diretor por muro em montando_contexto, sub-agente-2-c, 2026-08-26)
 papel_alvo: diretor
 criado_em: 2026-08-26
@@ -13,7 +13,7 @@ medido_em:
   - research/tarefas/T-078/manifesto-montagem.md@771334a1-aab1
   - research/ferramentas/montar-contexto.js@176-215,661
   - research/migracao/propriedade.md@49-52
-atualizado_em: 2026-08-26
+atualizado_em: 2026-08-29
 ---
 
 # OP-486 — a exclusao de legacy/ deixou 6 planos de montagem nao-terminais irrecuperaveis: em T-078, 7 de 10 fontes legadas derrubam a montagem inteira com OWNERSHIP_MISMATCH embora o byte em fontes-legadas/ seja identico, e as outras 3 nao existem mais fora de bundle congelado
@@ -170,3 +170,25 @@ Encontradas, e nenhuma é a mesma:
 ## Decisão
 
 <!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+
+### Progresso técnico — 2026-08-29
+
+Os portões 1 e 2 foram separados do restante, sem encerrar esta oportunidade. Para manifesto
+antigo sem `tarefa_contrato_sha256`, o montador agora aceita diferença no hash integral apenas
+quando `bundle/tarefa.md` (a) bate com o `tarefa_sha256` antigo e (b) tem o mesmo digest de
+contrato da tarefa viva; mudança de objetivo continua falhando. A normalização de raiz do
+conserto de `OP-233` já removeu o `OWNERSHIP_MISMATCH` equivalente.
+
+Executado `montar-contexto.js build` sobre cópia temporária de `T-078`, preservando a fotografia
+antiga do bundle: a execução atravessou ambos os portões e parou em 17 divergências de SHA-256
+de fontes que realmente mudaram desde o plano. `OP-486` permanece aberta: ainda faltam decidir
+essas fontes, os três arquivos sem cópia viva e a substituição segura do bundle não vazio.
+
+### Encerramento — 2026-08-29
+
+Os três arquivos que sustentavam o risco destrutivo do portão 3 foram restaurados fora dos
+bundles, a partir de `329f324^`, em `fontes-legadas/`; os três SHA-256 batem exatamente com o
+manifesto de `T-078`. Isso satisfaz o segundo critério de morte escrito nesta OP. Somado aos
+portões 1 e 2 já corrigidos, o diagnóstico específico ficou encerrado. As 17 divergências reais
+de fontes vistas na reprodução de `T-078` continuam sendo deriva a decidir, não ausência das
+fontes nem colisão de raiz.

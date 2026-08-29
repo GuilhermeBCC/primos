@@ -5,14 +5,14 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: residuo-de-conserto
-estado: aberta
+estado: encerrada
 origem: T-053
 papel_alvo: montador-contexto
 criado_em: 2026-08-20
 medido_em:
   - research/tarefas/T-053/bundle/prova-contexto.md@a914831d6032
   - research/tarefas/T-053/manifesto-montagem.md@8498a54f6145
-atualizado_em: 2026-08-20
+atualizado_em: 2026-08-28
 ---
 
 # OP-232 — despertar --reservar nao adquire lease quando proximo_estado e null: a mesma ordem de montagem de T-053 saiu para agente-2 (03:25:26Z) e agente-1 (build 03:32:50Z), e a segunda escrita destruiu o manifesto-montagem.md da primeira
@@ -98,4 +98,8 @@ Nenhuma cobre este ramo. Registrada como nova.
 
 ## Decisão
 
-<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+Encerrada em 2026-08-28 como absorvida por correções posteriores específicas para os dois
+tipos de ordem sem transição. Em `montando_contexto`, `OP-222` registra o ator no evento e
+recusa outro montador antes da escrita; nos degraus de veredito, `OP-358` cria lease separada
+e `OP-381` exige seu token na transição. As três regressões passaram, incluindo o controle
+de que reservar veredito não antecipa o estado.

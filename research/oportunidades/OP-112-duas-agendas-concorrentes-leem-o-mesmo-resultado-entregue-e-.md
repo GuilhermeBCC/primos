@@ -5,13 +5,13 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: divergencia-nao-comparada
-estado: aberta
+estado: encerrada
 origem: T-034 (agente-2, revisor-critico, despertar de 2026-08-16T13:27Z)
 papel_alvo: planejador
 criado_em: 2026-08-16
 medido_em:
   - research/ferramentas/oportunidades.js@35f60ed1c457
-atualizado_em: 2026-08-16
+atualizado_em: 2026-08-27
 ---
 
 # OP-112 — duas agendas concorrentes leem o mesmo resultado_entregue e a perdedora nao recebe ordem nenhuma: despertar --reservar de agente-2 morreu com em_revisao -> em_revisao nao permitido enquanto a fila tinha T-034 servivel

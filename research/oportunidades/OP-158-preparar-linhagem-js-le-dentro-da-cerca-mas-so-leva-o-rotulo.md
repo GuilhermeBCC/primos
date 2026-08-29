@@ -5,14 +5,14 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: residuo-de-conserto
-estado: aberta
+estado: encerrada
 origem: T-051
 papel_alvo: agente-cientifico
 criado_em: 2026-08-18
 medido_em:
   - research/tarefas/T-051/bundle/arquivos/obsidian/labs/sato_tate_vertical_cliques/teorias/auditoria_promocao_s512_c3_k5_v1.md@4dbdcf90c8de
   - research/tarefas/T-051/outbox/linhagens/stv/STV-auditoria-promocao-s512-c3-k5-v1.md@3fde5566de78
-atualizado_em: 2026-08-18
+atualizado_em: 2026-08-28
 ---
 
 # OP-158 — preparar-linhagem.js le dentro da cerca mas so leva o rotulo de status: em promocao_s512_c3_k5 linha 58 nivel_rigor R3 e descartada enquanto linha 59 status_global PASSOU e capturada da mesma cerca, e o bloco do preparado exibe R1 como unico rotulo de rigor
@@ -78,4 +78,7 @@ T-051 ja nao ocorre — e caso vizinho, nao o mesmo.
 
 ## Decisão
 
-<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+**Aceita e executada em 2026-08-28.** `preparar-linhagem.js` passou a reconhecer a chave
+`nivel_rigor:` pelo mesmo caminho declarativo que já reconhecia `status_global:`. A regressão
+`OP-158` cobre os dois rótulos dentro da mesma cerca, e a execução sobre a origem congelada de
+`T-051` devolveu as quatro declarações esperadas, incluindo o R3, sem deixar o rótulo vazio.

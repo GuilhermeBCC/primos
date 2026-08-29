@@ -5,7 +5,7 @@
 // estado_documental: ativo
 // autoria: Guilherme Farias Lima
 // criado_em: 2026-08-04
-// atualizado_em: 2026-08-26
+// atualizado_em: 2026-08-28
 "use strict";
 
 const crypto = require("node:crypto");
@@ -20,6 +20,7 @@ const propostasPendentes = (dir) => require("./propor.js").propostasPendentes(di
 const TASK_ID = /^T-\d{3,}$/;
 const CLAIM_TTL_MS = 5 * 60 * 1000;
 const EXECUCAO_CLAIM_TTL_MS = 4 * 60 * 60 * 1000;
+const ESTADOS_DE_VEREDITO = new Set(["em_revisao", "em_conformidade"]);
 // `em_conformidade` separa os dois eixos de julgamento, que sao independentes: o critico
 // julga MERITO (a evidencia sustenta a conclusao?) e o integrador julga RITO (a entrega
 // cumpriu o processo?). Entrega impecavel no rito pode nao sustentar a propria conclusao, e
@@ -283,6 +284,24 @@ function requireClaimLease(directory, token) {
   return lease;
 }
 
+// A visita faz parte do endereco: uma lease de `em_revisao` anterior a uma devolucao nao
+// pode reaparecer quando a tarefa voltar ao mesmo estado. `updatedAt` vem do ultimo evento.
+function diretorioLeaseVeredito(directory, estado, updatedAt) {
+  const visita = String(updatedAt || "sem-data").replace(/[^0-9A-Za-z]+/g, "-");
+  return path.join(directory, "lease", "veredito", `${estado}-${visita}`);
+}
+
+function exigirLeaseVereditoAtiva(directory, current, options) {
+  if (!ESTADOS_DE_VEREDITO.has(current.state.status)) return null;
+  const leaseDir = diretorioLeaseVeredito(directory, current.state.status, current.state.updatedAt);
+  const lease = readLease(leaseDir);
+  if (!lease || isExpired(lease)) return null;
+  if (!options.verdictToken || options.verdictToken !== lease.token || options.ator !== lease.owner) {
+    throw taskError("VERDICT_LEASE_REQUIRED", `O veredito de ${current.state.status} esta reservado por ${lease.owner} ate ${lease.expiresAt}. Fechar esta visita exige --verdict-token da ordem e o mesmo --ator; a lease marca trabalho, nao aprovacao.`);
+  }
+  return { lease, leaseDir };
+}
+
 function renderTask(state) {
   return [
     "---",
@@ -473,7 +492,7 @@ function listTasks(root, options = {}) {
       // `resultado_entregue` e a do integrador. Sem o filtro, `ator_entrega` vira ele, e o
       // executor real deixa de ser barrado por "quem entregou nao revisa".
       // OP-406: conjunto. A recusa na transicao chega tarde -- o agente ja trabalhou.
-      ator_entrega: atoresDe(tarefa.events, "resultado_entregue", "executando"),
+      ator_entrega: executoresDe(tarefa.events),
       // OP-220: conjunto, nao singular. `despertar.js` filtra a selecao sobre este
       // campo; singular, ele so excluia quem julgou por ULTIMO -- a mesma cegueira
       // das trancas, um andar acima.
@@ -488,6 +507,10 @@ function listTasks(root, options = {}) {
       // oferecia a tarefa a quem fechou a volta 1 e a transicao estourava depois — barato
       // antes, caro agora, porque a faixa oferecida ja inclui a montagem inteira.
       ator_merito: atoresDe(tarefa.events, "em_conformidade", "em_revisao"),
+      // Quem BLOQUEOU o merito tambem julgou, mesmo quando outro ator abriu o degrau.
+      // Sem este conjunto T-094 oferecia o proprio conserto a quem acabara de sustentar o
+      // bloqueio, e a porta so falhava depois do trabalho (OP-466).
+      ator_bloqueio_merito: atoresDe(tarefa.events, "bloqueada", "em_revisao"),
       // Quem devolveu por defeito formal. Sem este campo o despertar serviria a ordem de
       // conserto ao proprio integrador que a devolveu, e a recusa so apareceria na transicao.
       ator_devolucao: atoresDe(tarefa.events, "devolvida"),
@@ -562,6 +585,17 @@ function atoresDe(eventos, estadoDestino, estadoOrigem = null) {
   return vistos;
 }
 
+// OP-435/OP-442: a assinatura da entrega pode ser feita por procuracao depois que a lease
+// venceu. Nesse caso quem reivindicou continua sendo executor, ainda que outro ator grave
+// `executando -> resultado_entregue`. A separacao precisa lembrar ambos; confiar somente no
+// assinante permitiria ao autor real julgar o proprio merito e atestar o proprio rito.
+function executoresDe(eventos) {
+  return [...new Set([
+    ...atoresDe(eventos, "reivindicada"),
+    ...atoresDe(eventos, "resultado_entregue", "executando"),
+  ])];
+}
+
 function ultimaTransicaoPara(eventos, estadoDestino) {
   for (let i = eventos.length - 1; i >= 0; i -= 1) {
     const evento = eventos[i];
@@ -615,7 +649,9 @@ function exigirSeparacao(eventos, status, ator, previous) {
   // o fluxo lhe oferecia montar e executar o conserto do defeito que ele mesmo apontou, e
   // com a montagem virando etapa 0 isso deixou de ter um segundo ator no meio.
   const bloquearamNoRito = atoresDe(eventos, "bloqueada", "em_conformidade");
-  const julgadoresDaEntrega = [...devolvedores, ...criticoAbriu, ...criticoFechou, ...bloquearamNoRito];
+  const bloquearamNoMerito = atoresDe(eventos, "bloqueada", "em_revisao");
+  const julgadoresDaEntrega = [...devolvedores, ...criticoAbriu, ...criticoFechou,
+    ...bloquearamNoRito, ...bloquearamNoMerito];
   // Montar e o passo 0 de executar: quem esta barrado de executar ja e barrado aqui, antes
   // de gastar a montagem. O executor de voltas anteriores NAO e barrado — remontar o
   // contexto do proprio conserto passou a ser exatamente o trabalho dele.
@@ -678,7 +714,7 @@ function exigirSeparacao(eventos, status, ator, previous) {
   // sobre uma entrega cujas secoes 1-3 e 5-7 eram o proprio resultado.md dele, byte a byte.
   // A excecao de T-070 nao e afetada: ela retorna ANTES desta linha, entao o executor
   // continua podendo consertar o que o integrador devolveu. Medido: 71/71 na suite.
-  const executores = atoresDe(eventos, "resultado_entregue", "executando");
+  const executores = executoresDe(eventos);
   // O merito tem DOIS degraus, e ate OP-219 a exclusao lia so o primeiro. Quem entra em
   // `em_revisao` abre o parecer; quem fecha `em_revisao -> em_conformidade` AFIRMA que o
   // merito esta julgado — e essa afirmacao e o ato que a condicao 3 de AGENTS.md 2.5 mede.
@@ -859,6 +895,10 @@ async function transitionTask(root, id, status, options = {}) {
     const previous = current.state.status;
     let bloqueioSuperado = null;
     if (!NEXT[previous]?.has(status)) throw taskError("INVALID_TRANSITION", `${previous} -> ${status} nao permitido.`);
+    // OP-381: se uma rodada reservou este degrau, outro ator nao pode consumir o destino
+    // enquanto o primeiro trabalha. Sem lease ativa, a transicao direta continua legal;
+    // assim tarefas antigas e operacoes manuais nao ganham dependencia retroativa.
+    const verdictLease = exigirLeaseVereditoAtiva(directory, current, options);
     // OP-418: entrar em `bloqueada` exige uma oportunidade; sair por cima da mesma OP ainda
     // aberta apagava a medicao e devolvia a tarefa ao mesmo obstaculo. A excecao existe para
     // reescopo que deliberadamente contorna uma OP cara, mas precisa ficar explicita no
@@ -1025,6 +1065,7 @@ async function transitionTask(root, id, status, options = {}) {
     const result = { event, state: readTask(root, id).state };
     if (claimed) result.claimLease = claimed;
     if (status === "resultado_entregue") releaseLease(path.join(directory, "lease"), options.claimToken);
+    if (verdictLease) releaseLease(verdictLease.leaseDir, verdictLease.lease.token);
     return result;
   } catch (error) {
     if (claimed) {
@@ -1047,7 +1088,7 @@ function parseFlags(argv) {
 async function main(argv = process.argv.slice(2)) {
   const { command, flags } = parseFlags(argv); if (!flags.root) throw taskError("INVALID_ARGUMENT", "--root e obrigatorio."); let result;
   if (command === "create") result = await createTask(flags.root, { id: flags.id, title: flags.title, role: flags.role, objective: flags.objective, instructions: flags.instructions, lab: flags.lab, classe: flags.classe, prioridade: flags.prioridade, morte: flags.morte, isencaoMorte: flags["isencao-morte"] });
-  else if (command === "transition") result = await transitionTask(flags.root, flags.id, flags.status, { reason: flags.reason, ator: flags.ator, oportunidade: flags.oportunidade, superarBloqueio: flags["superar-bloqueio"], porCriterioDeMorte: flags["por-criterio-de-morte"], eventId: flags["event-id"], owner: flags.owner, claimToken: flags["claim-token"], claimTtlMs: flags["claim-ttl-ms"] ? Number(flags["claim-ttl-ms"]) : undefined, dryRun: flags["dry-run"] === true || flags["dry-run"] === "true" || flags.conferir === true || flags.conferir === "true" });
+  else if (command === "transition") result = await transitionTask(flags.root, flags.id, flags.status, { reason: flags.reason, ator: flags.ator, oportunidade: flags.oportunidade, superarBloqueio: flags["superar-bloqueio"], porCriterioDeMorte: flags["por-criterio-de-morte"], eventId: flags["event-id"], owner: flags.owner, claimToken: flags["claim-token"], verdictToken: flags["verdict-token"], claimTtlMs: flags["claim-ttl-ms"] ? Number(flags["claim-ttl-ms"]) : undefined, dryRun: flags["dry-run"] === true || flags["dry-run"] === "true" || flags.conferir === true || flags.conferir === "true" });
   else if (command === "list") result = listTasks(flags.root, { status: flags.status ? flags.status.split(",") : undefined });
   else if (command === "recover") result = await recoverTask(flags.root, flags.id);
   else if (command === "show") result = readTask(flags.root, flags.id);
@@ -1062,5 +1103,5 @@ async function main(argv = process.argv.slice(2)) {
 // `planejar.js` e `labs.js` mantendo cada um a sua copia de "estado vivo", ambos esquecendo
 // `devolvida` e discordando sobre `em_conformidade`. Exportar e so leitura -- a maquina de
 // transicao continua sendo a daqui, e nenhum consumidor muta estes objetos.
-module.exports = { CLAIM_TTL_MS, CLASSES, ESTADOS_VIVOS, EXECUCAO_CLAIM_TTL_MS, NEXT, PRIORIDADE_MAX, PRIORIDADE_MIN, PRIORIDADE_PADRAO, STATES, TERMINAL, atorDe, atoresDe, createTask, tituloDeTarefa, leaseAtiva, listTasks, bloqueiosAbertos, eventHash, oportunidadeDoUltimoBloqueio, parseFlags, readEvents, readTask, recoverTask, reduceEvents, resolveWithin, taskContractDigest, transitionTask, verifyEvents };
+module.exports = { CLAIM_TTL_MS, CLASSES, ESTADOS_DE_VEREDITO, ESTADOS_VIVOS, EXECUCAO_CLAIM_TTL_MS, NEXT, PRIORIDADE_MAX, PRIORIDADE_MIN, PRIORIDADE_PADRAO, STATES, TERMINAL, atorDe, atoresDe, createTask, tituloDeTarefa, leaseAtiva, listTasks, bloqueiosAbertos, diretorioLeaseVeredito, eventHash, oportunidadeDoUltimoBloqueio, parseFlags, readEvents, readTask, recoverTask, reduceEvents, resolveWithin, taskContractDigest, transitionTask, verifyEvents };
 if (require.main === module) main().catch((error) => { process.stderr.write(`[${error.code || "ERROR"}] ${error.message}\n`); process.exitCode = 1; });

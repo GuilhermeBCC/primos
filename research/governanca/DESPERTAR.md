@@ -88,6 +88,16 @@ começou. Nos degraus de *veredito* — `em_revisao → em_conformidade` e
 `em_conformidade → concluida` — o estado destino diz que o julgamento **terminou**, e ali
 reservar viraria julgar. Você recebe a ordem, faz o trabalho, e transiciona você mesmo.
 
+Reservar nesses dois degraus cria uma **lease de veredito**, separada da claim lease de
+execução. Ela não muda o estado e não significa aprovação: marca somente que um ator está
+trabalhando naquela visita, por uma hora. A ordem traz `lease_veredito_token` e
+`lease_veredito_expira_em`; enquanto a marca estiver viva, outro ator segue para a próxima
+tarefa. A pasta da lease inclui estado e instante da visita, portanto uma devolução seguida
+de nova passagem pelo mesmo estado não herda a marca antiga. Enquanto a lease estiver viva,
+a transição que fecha o degrau exige `--verdict-token <lease_veredito_token>` e o mesmo
+`--ator` da ordem; isso impede um terceiro ator de consumir a rodada reservada. Sem lease
+ativa, a transição direta continua legal, preservando tarefas anteriores a esse controle.
+
 Isso não é zelo abstrato. Em 14/ago três agendas dispararam no mesmo instante e a `T-033`
 foi de `resultado_entregue` a `concluida` em **2,917 segundos**, com três atores distintos
 e nenhum trabalho entre eles: cada `--reservar` avançou um degrau. Quando a tarefa fechou,
@@ -130,10 +140,12 @@ Transicione com o seu `--ator`, sempre com `--reason` que diga o que aconteceu:
 
 ```
 node research/ferramentas/tarefas.js transition --root research/tarefas \
-  --id <T-NNN> --status <estado> --reason "<o que aconteceu>" --ator <SEU ATOR> [--claim-token <token>]
+  --id <T-NNN> --status <estado> --reason "<o que aconteceu>" --ator <SEU ATOR> \
+  [--claim-token <token>] [--verdict-token <lease_veredito_token>]
 ```
 
-O `--claim-token` veio na ordem, ou está em `pasta/lease/lease.md`.
+O `--claim-token` veio na ordem, ou está em `pasta/lease/lease.md`. O
+`--verdict-token` vem na ordem de mérito ou conformidade como `lease_veredito_token`.
 
 A claim lease nasce com 5 minutos para detectar uma reivindicação que não começou. A
 transição para `executando` renova o mesmo token por 4 horas. Se a execução legitimamente

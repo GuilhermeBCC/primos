@@ -5,11 +5,11 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: divergencia-nao-comparada
-estado: aberta
+estado: encerrada
 origem: T-092 (despertar de agente-3 em 2026-08-26T08:48Z)
 papel_alvo: diretor
 criado_em: 2026-08-26
-atualizado_em: 2026-08-26
+atualizado_em: 2026-08-28
 ---
 
 # OP-442 — a mesma leitura de executor de OP-435 vaza para o degrau terminal: com agente-2 (entregou por procuracao) e agente-1 (merito) barrados por codigo, T-092 nao tem integrador elegivel nenhum e o despertar oferece 'concluida' justamente a agente-3, que fez a medicao
@@ -119,4 +119,7 @@ duplicata.
 
 ## Decisão
 
-<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+Encerrada em 2026-08-28 pela mesma correcao de `OP-435`. A projecao usada pelo despertar e a
+guarda da transicao terminal compartilham agora o conjunto ampliado de executores. A
+regressao reproduziu a procuracao, exigiu a recusa nomeada do executor real em
+`em_conformidade`, rejeitou seu autoatestado e confirmou que um terceiro ator ainda conclui.

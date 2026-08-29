@@ -5,11 +5,11 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: residuo-de-conserto
-estado: aberta
+estado: encerrada
 origem: T-094 (atestado de rito de sub-agente-1-c, 2026-08-26)
 papel_alvo: diretor
 criado_em: 2026-08-26
-atualizado_em: 2026-08-26
+atualizado_em: 2026-08-28
 ---
 
 # OP-466 — julgadoresDaEntrega de tarefas.js:608 conta bloqueio partindo de em_conformidade e nao o que parte de em_revisao: agente-2 saiu de em_revisao para bloqueada em T-094 (evento 000009) e depois reivindicou e executou o conserto que aquele bloqueio exigiu, sem que nenhuma porta barrasse

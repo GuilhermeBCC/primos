@@ -5,7 +5,7 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: residuo-de-conserto
-estado: aberta
+estado: encerrada
 origem: medido pelo montador-contexto (agente-2) na montagem de T-055 em 2026-08-18
 papel_alvo: montador-contexto
 criado_em: 2026-08-18
@@ -16,7 +16,7 @@ medido_em:
   - research/tarefas/T-055/bundle/arquivos/research/migracao/propriedade.md@32448c02b7c2
   - research/tarefas/T-055/bundle/instrucoes.md@7a7dd4cefdb5
   - research/tarefas/T-055/bundle/papel.md@56c239b981bd
-atualizado_em: 2026-08-18
+atualizado_em: 2026-08-28
 ---
 
 # OP-176 — AGENTS.md nao pode ser congelado em bundle nenhum: o resolvedor so aceita fonte sob research/ ou raiz legada, e 0 dos 34 bundles ja montados o contem, enquanto 15 arquivos de research/governanca/ o citam como norma
@@ -117,4 +117,9 @@ bundle **tem**; esta mede uma fonte que o bundle **nao pode ter**.
 
 ## Decisão
 
-<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+Encerrada em 2026-08-28 pelo terceiro ramo do criterio de morte. O desenho vigente tornou
+cada arquivo de papel autossuficiente e `DESPERTAR.md` manda o ator ler o papel aplicavel,
+nao sair do bundle para consultar `AGENTS.md`. A regra transversal de fatos do repositorio
+e injetada em todo bundle por `REGRA_AFIRMACAO`, em `montar-contexto.js`, sem congelar o
+arquivo-raiz inteiro. A regressao `todo bundle entrega a regra 2.10, porque o papel manda nao
+ler AGENTS.md` passou; bundles historicos permanecem imutaveis.

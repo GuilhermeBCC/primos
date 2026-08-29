@@ -5,7 +5,7 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: residuo-de-conserto
-estado: aberta
+estado: encerrada
 origem: T-045, montagem de agente-1 em 2026-08-20
 papel_alvo: montador-contexto
 criado_em: 2026-08-20
@@ -13,7 +13,7 @@ medido_em:
   - AGENTS.md@8981c1de132b
   - research/ferramentas/validar.js@a38042ddbfe2
   - research/tarefas/T-045/bundle/instrucoes.md@cdfbda630350
-atualizado_em: 2026-08-25
+atualizado_em: 2026-08-28
 ---
 
 # OP-233 — o rename obsidian/ -> legacy/ deixou 20 das 21 tarefas vivas citando um prefixo que nao existe, e em T-045 o caminho morto cai dentro do criterio de morte: procurar REGISTRY:21 em obsidian/ e nao achar o arquivo e indistinguivel do negativo limpo que o criterio manda registrar
@@ -178,4 +178,12 @@ esta a substituem.
 
 ## Decisão
 
-<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+**Aceita e executada em 2026-08-28.** O montador passou a resolver as três raízes históricas
+por caminho relativo equivalente, mantendo o endereço pedido dentro do bundle e usando o
+SHA-256 do manifesto como âncora. Além das fontes diretas, ele varre tarefa, instruções, papel,
+manifesto e fontes incorporadas e grava em `bundle/instrucoes.md` cada equivalência efetiva com
+seu digest. `montar-contexto.js assemble` sobre uma cópia temporária de `T-071` produziu 36
+fontes e registrou as equivalências de `obsidian/brain/REGISTRY.md` e
+`obsidian/labs/sato_tate_vertical_cliques/teorias/auditoria_promocao_s512_c3_k5_v1.md` para
+`fontes-legadas/`, ambas com SHA-256. A regressão `OP-233` cobre também caminho citado apenas no
+corpo da tarefa, não só linha do manifesto.

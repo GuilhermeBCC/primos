@@ -5,11 +5,11 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: residuo-de-conserto
-estado: aberta
+estado: encerrada
 origem: Z-015 (fila de zeladoria, medido em T-078 por sub-agente-2-c em 2026-08-26)
 papel_alvo: diretor
 criado_em: 2026-08-27
-atualizado_em: 2026-08-27
+atualizado_em: 2026-08-28
 ---
 
 # OP-487 — diretor.md secao 6 e DESPERTAR.md 5.5 se contradizem: o portao de codigo BLOQUEIO_SEM_ACHADO exige OP-NNN existente, e proposta em outbox nao produz id sem segundo ator
@@ -76,4 +76,7 @@ bloquear — é a consequência da contradição, não o registro dela.
 
 ## Decisão
 
-<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+Encerrada em 2026-08-28. `diretor.md` seção 6 agora abre somente a exceção necessária para a
+ordem de destravar que termina em `bloqueada`: criar primeiro a oportunidade exigida por
+`BLOQUEIO_SEM_ACHADO` e citar o ID na transição. A proibição geral permanece explícita, e
+a regressão confere tanto a exceção quanto seu limite.

@@ -5,11 +5,11 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: nao-classificada
-estado: aberta
+estado: encerrada
 origem: T-113
 papel_alvo: diretor
 criado_em: 2026-08-26
-atualizado_em: 2026-08-26
+atualizado_em: 2026-08-28
 ---
 
 # OP-469 — a ordem de revisor-integrador em em_conformidade manda fechar com --status concluida por string fixa, sem ramo para entrega que falhou pelo criterio de morte: medido em T-113, cuja RES-T-113 secao 9 e cujo parecer RC-T-113 declaram falhou, e a ordem oferecia concluida
@@ -80,4 +80,8 @@ nenhuma das tres palavras nao teria sido alcancada.
 
 ## Decisão
 
-<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+Encerrada em 2026-08-28. A ordem de `em_conformidade` deixou de prescrever `concluida` e
+passou a exigir leitura da entrega, do parecer e do criterio de morte antes de listar as
+cinco saidas da maquina: `concluida`, `falhou --por-criterio-de-morte`, `devolvida`,
+`bloqueada --oportunidade` e `cancelada`. A regressao do despertar confere que todas
+aparecem na ordem de rito.

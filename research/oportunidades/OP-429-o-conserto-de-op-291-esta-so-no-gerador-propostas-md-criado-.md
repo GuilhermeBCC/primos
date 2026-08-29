@@ -5,11 +5,11 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: residuo-de-conserto
-estado: aberta
+estado: encerrada
 origem: T-040 (agente-2, revisor-critico), medido ao decidir as propostas do executor
 papel_alvo: revisor-critico
 criado_em: 2026-08-26
-atualizado_em: 2026-08-26
+atualizado_em: 2026-08-28
 ---
 
 # OP-429 — o conserto de OP-291 esta so no gerador: propostas.md criado antes de 2026-08-25T19:11:59 conserva o template sem '- classe:', iniciar nao regenera arquivo existente, e confirmar recusou as duas propostas de defeito de T-040 escritas 23 minutos antes do conserto
@@ -75,3 +75,9 @@ que `confirmar` grava, nao o campo que falta. `OP-348` mede idempotencia de `con
 Nenhuma cobre arquivo gerado antes do conserto.
 
 ## Decisão
+
+Encerrada em 2026-08-28 pelo ramo seguro do criterio de morte: propostas antigas continuam
+falhando fechadas, mas a recusa agora traz a linha exata `- classe: nao-classificada` a
+acrescentar ao bloco antes de confirmar novamente. A regressao `OP-291: classe do defeito
+viaja da proposta ao comando de encaminhamento` confere tanto o encaminhamento classificado
+quanto a instrucao de recuperacao do template antigo.

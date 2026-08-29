@@ -4,13 +4,13 @@ tipo_documento: operacao.tarefa
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tarefa_id: T-122
-estado_operacional: executando
+estado_operacional: resultado_entregue
 papel: agente-cientifico
 classe: plataforma
 prioridade: 3
 criterio_de_morte: se os cinco degraus derem os MESMOS tres conjuntos por NOME de grade que a resolucao de 3 casas (`POS_A` = as 13 de `RES-T-120` secao 3, `POS_Q` = as 13, intersecao = as 11), entao a resolucao nao tem curva nenhuma acima de 1 casa, `T-120` ja mediu tudo que havia, e a tarefa **falha** por varrer um eixo constante.
 criado_em: 2026-08-27T10:10:43.559Z
-atualizado_em: 2026-08-29T22:27:12.148Z
+atualizado_em: 2026-08-29T22:41:44.578Z
 ---
 
 # T-122 — varrer a resolucao de horas() em 1, 2, 3, 4 e 6 casas sobre as 25 grades e publicar a curva de POS_A, POS_Q e da interse

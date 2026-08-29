@@ -1,0 +1,466 @@
+# T-122 — saida bruta de varrer-resolucao-horas.js
+
+cadeia congelada: 1296 linhas, 57505 B, 114 tarefas, sha256 af09e376d2f07ffbab1f9d68e6119b2cc9cde05dadb615c32c02f9bc13ca2919 (CONFERIDO)
+PISO_C1 = 10 (fixo) | SEEDS = 200 | pre-registro sha256 13b00103505d0bb5a35f5631ca35e4775c68aac622142d4b2b84f54aa411ab39
+degraus pre-registrados (fatorS = fatorOrdem = 10^k): k = 1, 2, 3, 4, 6
+diagnostico opcional, FORA da curva e do criterio: k = 12 (proxy do limite exato, NAO a identidade)
+
+## 0. GROUND TRUTH no degrau 1 — 82 celulas (papel sec. 3; vem PRIMEIRO)
+
+## 0. GROUND TRUTH — grade primaria, 68 celulas de T-114 + 14 celulas de C1 = 82
+
+estados obtidos:    criada / criada / criada / contexto_pendente / contexto_pendente
+estados publicados: criada / criada / criada / contexto_pendente / contexto_pendente
+
+| W (d) | n obtido | n pub | cob.med. | pub | A obt | pub | **Q obt** | **pub** | m | pub | medN | pub | C1 | pub |
+|--:|---|---|--:|--:|--:|--:|--:|--:|--:|--:|--:|--:|:-:|:-:|
+| 0.5 * | 6/6/0/0/0 | 6/6/0/0/0 | 0.000 | 0.000 | 3.2 | 3.2 | **1.71** | **1.71** | 2 | 2 | 0 | 0 | ABAIXO | ABAIXO |
+| 1 | 9/14/6/0/0 | 9/14/6/0/0 | 0.059 | 0.059 | 2.7 | 2.7 | **1.74** | **1.74** | 3 | 3 | 6 | 6 | ABAIXO | ABAIXO |
+| 2 | 18/23/20/6/0 | 18/23/20/6/0 | 0.198 | 0.198 | 8.2 | 8.2 | **3.75** | **3.75** | 4 | 4 | 18 | 18 | ok | ok |
+| 3 | 28/32/29/21/6 | 28/32/29/21/6 | 0.287 | 0.287 | 9.1 | 9.1 | **3.13** | **3.13** | 5 | 5 | 28 | 28 | ok | ok |
+| 5 | 36/47/48/44/36 | 36/47/48/44/36 | 0.450 | 0.450 | 1.8 | 1.8 | **1.07** | **1.07** | 5 | 5 | 44 | 44 | ok | ok |
+| 7 | 56/69/56/54/50 | 56/69/56/54/50 | 0.554 | 0.554 | 2 | 2 | **1.60** | **1.60** | 5 | 5 | 56 | 56 | ok | ok |
+| 10 | 77/91/88/77/76 | 77/91/88/77/76 | 0.871 | 0.871 | 2.5 | 2.5 | **2.15** | **2.15** | 5 | 5 | 77 | 77 | ok | ok |
+
+**celulas conferidas: 82 | iguais: 82 | divergentes: 0**
+
+admissivel por C1 na grade primaria: {2, 3, 5, 7, 10}
+argmax de Q (cheia) = 2 | segundo = 3 | os dois admissiveis por C1: SIM
+argmax de A (cheia) = 3 | segundo = 2   (RES-T-116: argmax 3, segundo 2)
+
+A grade primaria e do conjunto DEFINIDOR e NAO conta entre as 25 (Instrucoes sec. 11).
+
+## 1. Conferencia das grades contra o conjunto DEFINIDOR
+
+grades: 25 | instantes definidores testados: 21
+**colisoes: NENHUMA**
+
+## 2. CONFERENCIA — o degrau 1 reproduz 14/14/12 por NOME? (pre-registro P-REP1)
+
+Se NAO reproduzir, nenhum numero desta tarefa vale e a causa e esta copia (Instrucoes sec. 5.3).
+
+| conjunto | degrau 1 medido | publicado | confere | so no medido | so no publicado |
+|---|--:|--:|:-:|---|---|
+| POS_A | 14 | 14 | SIM | VAZIO | VAZIO |
+| POS_Q | 14 | 14 | SIM | VAZIO | VAZIO |
+| INTERSECAO | 12 | 12 | SIM | VAZIO | VAZIO |
+
+**degrau 1 reproduz integralmente: SIM**
+
+## 3. CONFERENCIA — o degrau 3 reproduz RES-T-120 secao 3 (13/13/11) por NOME? (P-REP3)
+
+| conjunto | degrau 3 medido | RES-T-120 sec. 3 | confere | so no medido | so no publicado |
+|---|--:|--:|:-:|---|---|
+| POS_A | 13 | 13 | SIM | VAZIO | VAZIO |
+| POS_Q | 13 | 13 | SIM | VAZIO | VAZIO |
+| INTERSECAO | 11 | 11 | SIM | VAZIO | VAZIO |
+
+**degrau 3 reproduz RES-T-120: SIM**
+
+## 4. A CURVA — degrau x (POS_A, POS_Q, intersecao), por NOME
+
+| k | F = 10^k | grade | POS_A | POS_Q | INTER | POS_A (nomes) |
+|--:|--:|---|--:|--:|--:|---|
+| 1 | 10 | 360.000 ms = 6 min | **14** | **14** | **12** | G3, S6, S7, S8, S9, S10, S11, S12, S13, S14, S15, S16, S17, S22 |
+| 2 | 100 | 36.000 ms = 36 s | **13** | **13** | **11** | S6, S7, S8, S9, S10, S11, S12, S13, S14, S15, S16, S17, S22 |
+| 3 | 1000 | 3.600 ms = 3,6 s | **13** | **13** | **11** | S6, S7, S8, S9, S10, S11, S12, S13, S14, S15, S16, S17, S22 |
+| 4 | 10000 | 360 ms = 0,36 s | **13** | **13** | **11** | S6, S7, S8, S9, S10, S11, S12, S13, S14, S15, S16, S17, S22 |
+| 6 | 1000000 | 3,6 ms | **13** | **13** | **11** | S6, S7, S8, S9, S10, S11, S12, S13, S14, S15, S16, S17, S22 |
+
+| k | POS_Q (nomes) |
+|--:|---|
+| 1 | G3, S1, S5, S6, S7, S8, S11, S12, S13, S14, S15, S16, S17, S22 |
+| 2 | G3, S1, S6, S7, S8, S11, S12, S13, S14, S15, S16, S17, S22 |
+| 3 | G3, S1, S6, S7, S8, S11, S12, S13, S14, S15, S16, S17, S22 |
+| 4 | G3, S1, S6, S7, S8, S11, S12, S13, S14, S15, S16, S17, S22 |
+| 6 | G3, S1, S6, S7, S8, S11, S12, S13, S14, S15, S16, S17, S22 |
+
+| k | INTERSECAO (nomes) |
+|--:|---|
+| 1 | G3, S6, S7, S8, S11, S12, S13, S14, S15, S16, S17, S22 |
+| 2 | S6, S7, S8, S11, S12, S13, S14, S15, S16, S17, S22 |
+| 3 | S6, S7, S8, S11, S12, S13, S14, S15, S16, S17, S22 |
+| 4 | S6, S7, S8, S11, S12, S13, S14, S15, S16, S17, S22 |
+| 6 | S6, S7, S8, S11, S12, S13, S14, S15, S16, S17, S22 |
+
+| k | POS_Q leitura (b), C1 + guarda | nomes |
+|--:|--:|---|
+| 1 | 14 | G3, S1, S5, S6, S7, S8, S11, S12, S13, S14, S15, S16, S17, S22 |
+| 2 | 13 | G3, S1, S6, S7, S8, S11, S12, S13, S14, S15, S16, S17, S22 |
+| 3 | 13 | G3, S1, S6, S7, S8, S11, S12, S13, S14, S15, S16, S17, S22 |
+| 4 | 13 | G3, S1, S6, S7, S8, S11, S12, S13, S14, S15, S16, S17, S22 |
+| 6 | 13 | G3, S1, S6, S7, S8, S11, S12, S13, S14, S15, S16, S17, S22 |
+
+Contagem igual com nomes diferentes NAO e conjunto igual. Diferencas contra o degrau 3, por nome:
+
+| k | POS_A so em k | POS_A so em 3 | POS_Q so em k | POS_Q so em 3 | INTER so em k | INTER so em 3 |
+|--:|---|---|---|---|---|---|
+| 1 | G3 | VAZIO | S5 | VAZIO | G3 | VAZIO |
+| 2 | VAZIO | VAZIO | VAZIO | VAZIO | VAZIO | VAZIO |
+| 3 | VAZIO | VAZIO | VAZIO | VAZIO | VAZIO | VAZIO |
+| 4 | VAZIO | VAZIO | VAZIO | VAZIO | VAZIO | VAZIO |
+| 6 | VAZIO | VAZIO | VAZIO | VAZIO | VAZIO | VAZIO |
+
+## 5. O CRITERIO DE MORTE — leitura fixada em Instrucoes sec. 4, degraus 2, 4 e 6
+
+DISPARA se e somente se os degraus 2, 4 e 6 derem, os TRES, exatamente POS_A = as 13 de
+RES-T-120 sec. 3, POS_Q = as 13 e intersecao = as 11, POR NOME. Um nome diferente em um
+degrau basta para NAO disparar. A leitura foi fixada ANTES de medir e nao pode ser trocada.
+
+| k | POS_A == as 13 | POS_Q == as 13 | INTER == as 11 | degrau constante |
+|--:|:-:|:-:|:-:|:-:|
+| 2 | SIM | SIM | SIM | SIM |
+| 4 | SIM | SIM | SIM | SIM |
+| 6 | SIM | SIM | SIM | SIM |
+
+**CRITERIO DE MORTE: DISPARA — a tarefa FALHA por varrer um eixo constante**
+**HIPOTESE do pre-registro (secao 1, saturacao acima do degrau 2): APOIADA**
+
+RC-T-120 achado 3, que vale igual aqui: as tres condicoes NAO sao tres graus de liberdade —
+a intersecao e funcao dos outros dois e as mesmas trocas de argmax movem os tres. Sao DOIS.
+
+O executor NAO transiciona a tarefa para `falhou`: entrega em `resultado_entregue` e o
+`revisor-critico` pratica a transicao terminal com --por-criterio-de-morte.
+
+## 6. M2 — a troca de gargalo, conferida em CADA degrau contra o degrau 1
+
+`gargalo = espera[0]`, e `espera` e ordenada por `horas(total_ms)`, chave ARREDONDADA que
+depende de FATOR_ORDEM. Arredondar e monotono: a resolucao fina so DESEMPATA, nunca inverte.
+Mas o `sort` e estavel, e um empate desfeito troca o gargalo, e com ele n, cobertura e C1.
+RES-T-120 sec. 2.4 mediu que M2 nao ocorre entre 1 e 3 casas. Isso e SABIDO para 1 e 3 e
+DESCONHECIDO para 2, 4 e 6 — aqui e medido, nao herdado.
+
+| k | instantes comparados | com gargalo DIFERENTE do degrau 1 | lista |
+|--:|--:|--:|---|
+| 1 | 147 | **0** | — |
+| 2 | 147 | **0** | — |
+| 3 | 147 | **0** | — |
+| 4 | 147 | **0** | — |
+| 6 | 147 | **0** | — |
+| 12 (diag.) | 147 | **0** | — |
+
+**M2 ocorreu em algum degrau? NAO — o gargalo e o mesmo em todos os instantes das 25 grades, nos cinco degraus**
+
+## 7. C1 invariante por degrau — `admissiveis` muda em alguma das 25 grades?
+
+Se mudar, o que se mover naquele degrau deixa de ser atribuivel so ao argmax.
+
+| k | grades com `admissiveis` diferente do degrau 1 | quais |
+|--:|--:|---|
+| 1 | **0** | — |
+| 2 | **0** | — |
+| 3 | **0** | — |
+| 4 | **0** | — |
+| 6 | **0** | — |
+| 12 (diag.) | **0** | — |
+
+## 8. N0-fino por degrau — quanto os `s` mudaram contra o degrau 1
+
+Sem isto, um resultado nulo e ambiguo entre *a resolucao nao importa* e *a resolucao mal
+mudou os dados*. Referencia de RES-T-120 sec. 5.1 (1 -> 3 casas): 1.029 celulas, 125 nulas
+nas duas, 904 com valor, 0 identicas, mediana 0,002147.
+
+| k | celulas | nulas nas duas | com valor | identicas ao degrau 1 | diferentes | min | mediana | p95 | max |
+|--:|--:|--:|--:|--:|--:|--:|--:|--:|--:|
+| 1 | 1029 | 125 | 904 | **904** | **0** | 0.000000% | 0.000000% | 0.000000% | 0.000000% |
+| 2 | 1029 | 125 | 904 | **182** | **722** | 0.000000% | 0.185529% | 2.564103% | 25.000000% |
+| 3 | 1029 | 125 | 904 | **0** | **904** | 0.003597% | 0.214746% | 2.979903% | 20.481928% |
+| 4 | 1029 | 125 | 904 | **0** | **904** | 0.002857% | 0.207573% | 2.965404% | 20.481928% |
+| 6 | 1029 | 125 | 904 | **0** | **904** | 0.003049% | 0.208864% | 2.963354% | 20.499349% |
+| 12 (diag.) | 1029 | 125 | 904 | **0** | **904** | 0.003049% | 0.208836% | 2.963351% | 20.498764% |
+
+### 8.1 O deslocamento satura? (a hipotese da secao 1 do pre-registro depende disto)
+
+| k | mediana do deslocamento | razao contra o degrau 2 | celulas diferentes do degrau 3 |
+|--:|--:|--:|--:|
+| 2 | 0.185529% | 1.0000 | 831 |
+| 3 | 0.214746% | 1.1575 | 0 |
+| 4 | 0.207573% | 1.1188 | 757 |
+| 6 | 0.208864% | 1.1258 | 904 |
+
+## 9. MARGENS — o controle que decide se um resultado nulo tem PODER (RC-T-120 achado 2, OP-505)
+
+Margem relativa = (1o - 2o) / 1o, na forma CHEIA da estatistica, por grade e por
+estatistica: 25 grades x 2 estatisticas = 50 pares. Sem isto, um resultado constante e
+ambiguo entre *a resolucao nao decide* e *o deslocamento nunca alcancou margem nenhuma*.
+
+### 9.1 Reproducao das margens do degrau 1 contra RC-T-120 achado 2 (pre-registro P-MARG)
+
+| limiar | quantos de 50 (medido) | RC-T-120 publica | confere | quais |
+|---|--:|--:|:-:|---|
+| 0,21% (mediana do deslocamento 1->3) | **1** | 1 | SIM | G3/A 0.000% |
+| 2,98% (p95 do deslocamento 1->3) | **3** | 3 | SIM | G3/A 0.000%, S2/A 1.321%, S5/Q 1.339% |
+| 20,5% (deslocamento maximo 1->3) | **12** | 12 | SIM | G3/A 0.000%, G3/Q 11.220%, S1/Q 7.353%, S2/A 1.321%, S3/Q 13.988%, S5/Q 1.339%, S8/Q 3.210%, S15/Q 12.598%, S16/A 18.672%, S19/Q 16.774%, S20/A 10.128%, S20/Q 5.822% |
+
+pares sem segundo colocado (margem nao definida) no degrau 1: 0 — VAZIO
+margens medidas no degrau 1: 50 pares, min 0.000%, max 99.517%
+
+### 9.2 EXPOSICAO e CONSEQUENCIA por degrau
+
+EXPOSICAO: quantos dos 50 pares tinham margem (no degrau 1) abaixo da mediana, do p95 e do
+maximo do deslocamento daquele degrau. TROCOU: desses, quantos efetivamente mudaram de
+argmax. CONSEQUENCIA: dos que trocaram, quantos mudaram o status do par sob C1 — que e o
+que move a grade de conjunto. Margem pequena e condicao NECESSARIA, nao suficiente
+(RC-T-120 achado 2, ressalva que o proprio parecer registra contra si).
+
+| k | limiar | pares expostos | desses, trocaram | trocaram / expostos | trocas no total dos 50 | trocas com consequencia sob C1 |
+|--:|---|--:|--:|---|--:|--:|
+| 2 | mediana = 0.1855% | 1 | **1** | 1 de 1 | 3 | 2 |
+| 2 | p95 = 2.5641% | 3 | **2** | 2 de 3 | 3 | 2 |
+| 2 | maximo = 25.0000% | 16 | **3** | 3 de 16 | 3 | 2 |
+| 3 | mediana = 0.2147% | 1 | **1** | 1 de 1 | 2 | 2 |
+| 3 | p95 = 2.9799% | 3 | **2** | 2 de 3 | 2 | 2 |
+| 3 | maximo = 20.4819% | 12 | **2** | 2 de 12 | 2 | 2 |
+| 4 | mediana = 0.2076% | 1 | **1** | 1 de 1 | 2 | 2 |
+| 4 | p95 = 2.9654% | 3 | **2** | 2 de 3 | 2 | 2 |
+| 4 | maximo = 20.4819% | 12 | **2** | 2 de 12 | 2 | 2 |
+| 6 | mediana = 0.2089% | 1 | **1** | 1 de 1 | 2 | 2 |
+| 6 | p95 = 2.9634% | 3 | **2** | 2 de 3 | 2 | 2 |
+| 6 | maximo = 20.4993% | 12 | **2** | 2 de 12 | 2 | 2 |
+
+### 9.3 As margens dos 50 pares, degrau a degrau (forma cheia)
+
+| grade / est. | k=1 | k=2 | k=3 | k=4 | k=6 | argmax k=1 | argmax k=2 | argmax k=3 | argmax k=4 | argmax k=6 |
+|---|--:|--:|--:|--:|--:|--:|--:|--:|--:|--:|
+| G1 / A | 41.5842% | 41.7245% | 41.7443% | 41.7394% | 41.7389% | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 |
+| G1 / Q | 40.9494% | 41.0652% | 41.0709% | 41.0750% | 41.0751% | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 |
+| G2 / A | 68.5484% | 68.4887% | 68.4651% | 68.4681% | 68.4680% | 3 | 3 | 3 | 3 | 3 |
+| G2 / Q | 57.1560% | 57.3741% | 57.5494% | 57.5617% | 57.5620% | 3 | 3 | 3 | 3 | 3 |
+| G3 / A | 0.0000% | 0.0000% | 0.0000% | 0.0000% | 0.0000% | 1 | **2** | **2** | **2** | **2** |
+| G3 / Q | 11.2199% | 10.1102% | 9.9681% | 9.9998% | 9.9982% | 1 | 1 | 1 | 1 | 1 |
+| S1 / A | 68.2954% | 68.1911% | 68.2969% | 68.2947% | 68.2951% | 2 | 2 | 2 | 2 | 2 |
+| S1 / Q | 7.3529% | 3.7901% | 3.8985% | 3.9550% | 3.9609% | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 |
+| S2 / A | 1.3205% | 5.7991% | 5.7576% | 5.8027% | 5.8004% | 2 | 2 | 2 | 2 | 2 |
+| S2 / Q | 37.4527% | 37.5626% | 37.8057% | 37.7945% | 37.7958% | 2 | 2 | 2 | 2 | 2 |
+| S3 / A | 23.9919% | 21.8952% | 22.0110% | 21.9851% | 21.9882% | 3 | 3 | 3 | 3 | 3 |
+| S3 / Q | 13.9881% | 12.0710% | 12.2905% | 12.2688% | 12.2711% | 3 | 3 | 3 | 3 | 3 |
+| S4 / A | 29.1667% | 27.4324% | 27.3586% | 27.3234% | 27.3254% | 3 | 3 | 3 | 3 | 3 |
+| S4 / Q | 35.1714% | 36.2541% | 36.6970% | 36.7400% | 36.7380% | 3 | 3 | 3 | 3 | 3 |
+| S5 / A | 26.5574% | 27.2555% | 27.3016% | 27.3116% | 27.3062% | 3 | 3 | 3 | 3 | 3 |
+| S5 / Q | 1.3393% | 2.1191% | 2.6892% | 2.6614% | 2.6641% | 0.5 | **3** | **3** | **3** | **3** |
+| S6 / A | 39.2857% | 38.3567% | 38.3889% | 38.3788% | 38.3826% | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 |
+| S6 / Q | 21.4583% | 17.9476% | 17.7391% | 17.7169% | 17.7189% | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 |
+| S7 / A | 42.8571% | 40.8471% | 40.7351% | 40.7536% | 40.7549% | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 |
+| S7 / Q | 30.5147% | 30.3398% | 30.1685% | 30.1612% | 30.1603% | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 |
+| S8 / A | 72.3214% | 73.1337% | 74.5020% | 74.4659% | 74.4628% | 1 | 1 | 1 | 1 | 1 |
+| S8 / Q | 3.2099% | 0.4471% | 0.2783% | 0.2627% | 0.2652% | 1 | 1 | 1 | 1 | 1 |
+| S9 / A | 72.3214% | 73.1337% | 74.5020% | 74.4659% | 74.4628% | 1 | 1 | 1 | 1 | 1 |
+| S9 / Q | 44.6660% | 44.6901% | 44.6135% | 44.6171% | 44.6162% | 3 | 3 | 3 | 3 | 3 |
+| S10 / A | 74.1667% | 73.8598% | 75.1395% | 75.1062% | 75.1028% | 1 | 1 | 1 | 1 | 1 |
+| S10 / Q | 37.8531% | 39.5978% | 39.6017% | 39.6014% | 39.6010% | 3 | 3 | 3 | 3 | 3 |
+| S11 / A | 66.3158% | 73.1375% | 70.7031% | 70.7339% | 70.7425% | 2 | 2 | 2 | 2 | 2 |
+| S11 / Q | 43.3117% | 42.3543% | 42.1214% | 42.1398% | 42.1402% | 2 | 2 | 2 | 2 | 2 |
+| S12 / A | 98.5167% | 98.8123% | 98.7684% | 98.7684% | 98.7685% | 2 | 2 | 2 | 2 | 2 |
+| S12 / Q | 98.4762% | 98.4788% | 98.5552% | 98.5538% | 98.5535% | 2 | 2 | 2 | 2 | 2 |
+| S13 / A | 98.3215% | 98.6709% | 98.6227% | 98.6228% | 98.6230% | 2 | 2 | 2 | 2 | 2 |
+| S13 / Q | 98.5661% | 98.6419% | 98.6854% | 98.6843% | 98.6842% | 2 | 2 | 2 | 2 | 2 |
+| S14 / A | 98.5775% | 98.8762% | 98.8348% | 98.8348% | 98.8350% | 2 | 2 | 2 | 2 | 2 |
+| S14 / Q | 97.7509% | 97.9642% | 97.9862% | 97.9852% | 97.9851% | 2 | 2 | 2 | 2 | 2 |
+| S15 / A | 98.8625% | 98.9507% | 99.0036% | 99.0025% | 99.0024% | 3 | 3 | 3 | 3 | 3 |
+| S15 / Q | 12.5984% | 6.0419% | 9.9983% | 9.9463% | 9.9327% | 3 | 3 | 3 | 3 | 3 |
+| S16 / A | 18.6722% | 1.5714% | 6.9613% | 6.8627% | 6.8346% | 2 | **3** | 2 | 2 | 2 |
+| S16 / Q | 56.9706% | 57.0670% | 57.0838% | 57.0859% | 57.0856% | 2 | 2 | 2 | 2 | 2 |
+| S17 / A | 99.5172% | 99.6103% | 99.5960% | 99.5960% | 99.5960% | 3 | 3 | 3 | 3 | 3 |
+| S17 / Q | 64.5723% | 64.1351% | 64.1427% | 64.1411% | 64.1412% | 3 | 3 | 3 | 3 | 3 |
+| S18 / A | 99.3218% | 99.4535% | 99.4333% | 99.4333% | 99.4334% | 3 | 3 | 3 | 3 | 3 |
+| S18 / Q | 49.6666% | 49.0214% | 49.0188% | 49.0198% | 49.0197% | 3 | 3 | 3 | 3 | 3 |
+| S19 / A | 99.3310% | 99.4610% | 99.4407% | 99.4407% | 99.4408% | 3 | 3 | 3 | 3 | 3 |
+| S19 / Q | 16.7743% | 16.6972% | 16.7092% | 16.7096% | 16.7093% | 10 | 10 | 10 | 10 | 10 |
+| S20 / A | 10.1280% | 10.2756% | 10.3088% | 10.3061% | 10.3059% | 10 | 10 | 10 | 10 | 10 |
+| S20 / Q | 5.8218% | 5.7457% | 5.7883% | 5.7867% | 5.7862% | 10 | 10 | 10 | 10 | 10 |
+| S21 / A | 77.7506% | 77.9148% | 77.8962% | 77.8971% | 77.8972% | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 |
+| S21 / Q | 20.7534% | 20.5441% | 20.5597% | 20.5604% | 20.5604% | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 |
+| S22 / A | 21.7410% | 22.1712% | 22.1030% | 22.1084% | 22.1089% | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 |
+| S22 / Q | 71.9029% | 71.9314% | 71.9333% | 71.9328% | 71.9326% | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 |
+
+argmax em **negrito** = mudou em relacao ao degrau 1.
+
+## 10. N1 — modelo nulo por permutacao de rotulo, em CADA degrau
+
+Permuta os sete `s(W,t)` ENTRE os W dentro de cada instante; `n` e portanto `C1` ficam REAIS.
+theta = fracao dos 200 seeds em que o argmax de Q cai num W que C1 reprova.
+
+| k | theta medio | sigma | min | max | delta medio (real - theta) | grades nao informativas |
+|--:|--:|--:|--:|--:|--:|---|
+| 1 | 0.2544 | 0.1830 | 0.000 | 0.585 | 0.3056 | 5 — G1, S18, S19, S20, S21 |
+| 2 | 0.2532 | 0.1825 | 0.000 | 0.585 | 0.2668 | 5 — G1, S18, S19, S20, S21 |
+| 3 | 0.2536 | 0.1824 | 0.000 | 0.585 | 0.2664 | 5 — G1, S18, S19, S20, S21 |
+| 4 | 0.2536 | 0.1824 | 0.000 | 0.585 | 0.2664 | 5 — G1, S18, S19, S20, S21 |
+| 6 | 0.2536 | 0.1824 | 0.000 | 0.585 | 0.2664 | 5 — G1, S18, S19, S20, S21 |
+
+**o proprio nulo e sensivel a resolucao? o maior movimento de theta medio contra o degrau 1 e 0.0012 — praticamente nao (pre-registro P-N1 APOIADA)**
+
+| grade | real k=1 | theta k=1 | real k=2 | theta k=2 | real k=3 | theta k=3 | real k=4 | theta k=4 | real k=6 | theta k=6 |
+|---|:-:|--:|:-:|--:|:-:|--:|:-:|--:|:-:|--:|
+| G1 | 0 | 0.000 | 0 | 0.000 | 0 | 0.000 | 0 | 0.000 | 0 | 0.000 |
+| G2 | 0 | 0.285 | 0 | 0.285 | 0 | 0.285 | 0 | 0.285 | 0 | 0.285 |
+| G3 | 1 | 0.250 | 1 | 0.250 | 1 | 0.250 | 1 | 0.250 | 1 | 0.250 |
+| S1 | 1 | 0.130 | 1 | 0.145 | 1 | 0.145 | 1 | 0.145 | 1 | 0.145 |
+| S2 | 0 | 0.150 | 0 | 0.145 | 0 | 0.145 | 0 | 0.145 | 0 | 0.145 |
+| S3 | 0 | 0.195 | 0 | 0.190 | 0 | 0.190 | 0 | 0.190 | 0 | 0.190 |
+| S4 | 0 | 0.145 | 0 | 0.145 | 0 | 0.145 | 0 | 0.145 | 0 | 0.145 |
+| S5 | 1 | 0.165 | 0 | 0.160 | 0 | 0.165 | 0 | 0.165 | 0 | 0.165 |
+| S6 | 1 | 0.190 | 1 | 0.185 | 1 | 0.185 | 1 | 0.185 | 1 | 0.185 |
+| S7 | 1 | 0.315 | 1 | 0.300 | 1 | 0.300 | 1 | 0.300 | 1 | 0.300 |
+| S8 | 1 | 0.330 | 1 | 0.335 | 1 | 0.335 | 1 | 0.335 | 1 | 0.335 |
+| S9 | 0 | 0.290 | 0 | 0.280 | 0 | 0.285 | 0 | 0.285 | 0 | 0.285 |
+| S10 | 0 | 0.275 | 0 | 0.275 | 0 | 0.275 | 0 | 0.275 | 0 | 0.275 |
+| S11 | 1 | 0.480 | 1 | 0.480 | 1 | 0.480 | 1 | 0.480 | 1 | 0.480 |
+| S12 | 1 | 0.480 | 1 | 0.480 | 1 | 0.480 | 1 | 0.480 | 1 | 0.480 |
+| S13 | 1 | 0.405 | 1 | 0.405 | 1 | 0.405 | 1 | 0.405 | 1 | 0.405 |
+| S14 | 1 | 0.405 | 1 | 0.405 | 1 | 0.405 | 1 | 0.405 | 1 | 0.405 |
+| S15 | 1 | 0.585 | 1 | 0.585 | 1 | 0.585 | 1 | 0.585 | 1 | 0.585 |
+| S16 | 1 | 0.570 | 1 | 0.565 | 1 | 0.565 | 1 | 0.565 | 1 | 0.565 |
+| S17 | 1 | 0.545 | 1 | 0.545 | 1 | 0.545 | 1 | 0.545 | 1 | 0.545 |
+| S18 | 0 | 0.000 | 0 | 0.000 | 0 | 0.000 | 0 | 0.000 | 0 | 0.000 |
+| S19 | 0 | 0.000 | 0 | 0.000 | 0 | 0.000 | 0 | 0.000 | 0 | 0.000 |
+| S20 | 0 | 0.000 | 0 | 0.000 | 0 | 0.000 | 0 | 0.000 | 0 | 0.000 |
+| S21 | 0 | 0.000 | 0 | 0.000 | 0 | 0.000 | 0 | 0.000 | 0 | 0.000 |
+| S22 | 1 | 0.170 | 1 | 0.170 | 1 | 0.170 | 1 | 0.170 | 1 | 0.170 |
+
+RECUO OBRIGATORIO (RC-T-116 achado 2): o `delta` acima NAO discrimina entre *C1 interage com
+a selecao* e *a regua quebra onde C1 corta*, porque N1 destroi a associacao entre W e s que e
+justamente o artefato de `horas()`. Nesta tarefa quem separa as duas leituras e a VARIAVEL
+MANIPULADA — o degrau —, nao o nulo.
+RESSALVA (RC-T-107 achado 1, RC-T-114 achado 2): as 25 grades nao sao independentes.
+
+## 11. Bordas por degrau — Q infinito (p25 = 0) e Q nulo (m = 0)
+
+| k | Q infinito: pares (grade, W) | Q nulo: pares | em quantas grades | degeneradas | saturadas |
+|--:|---|--:|--:|--:|---|
+| 1 | **0** — sem uso | 8 | 5 | 0 | 5 — G1, S18, S19, S20, S21 |
+| 2 | **0** — sem uso | 8 | 5 | 0 | 5 — G1, S18, S19, S20, S21 |
+| 3 | **0** — sem uso | 8 | 5 | 0 | 5 — G1, S18, S19, S20, S21 |
+| 4 | **0** — sem uso | 8 | 5 | 0 | 5 — G1, S18, S19, S20, S21 |
+| 6 | **0** — sem uso | 8 | 5 | 0 | 5 — G1, S18, S19, S20, S21 |
+| 12 (diag.) | **0** — sem uso | 8 | 5 | 0 | 5 — G1, S18, S19, S20, S21 |
+
+saturadas publicadas (RES-T-116 sec. 3): G1, S18, S19, S20, S21
+**conferem em todos os degraus: SIM**
+
+### 11.1 A proposta 3 de PROP-T-118 e OP-504
+
+A proposta 3 afirma que uma resolucao mais fina torna `p25 = 0` MAIS provavel. A aritmetica de
+`Math.round` diz o oposto: `s = 0` exige media < 0,5 * 10^-k h, intervalo que encolhe por 10 a
+cada casa. RES-T-120 sec. 5.5 registra que a borda ficou sem uso nas duas resolucoes de la e
+que por isso a medicao NAO decide. Medido agora em cinco degraus:
+
+**a borda continua SEM USO nos cinco degraus: a medicao NAO decide OP-504, que segue ABERTA. Ausencia nao a resolve**
+
+### 11.2 Conferencia dedutiva — S19 e S20 sao saturadas sob C1 e NAO podem estar em POS_Q
+
+| k | S19 ou S20 em POS_Q |
+|--:|---|
+| 1 | nao |
+| 2 | nao |
+| 3 | nao |
+| 4 | nao |
+| 6 | nao |
+
+**conferencia dedutiva: passou nos cinco degraus**
+
+## 12. EPISODIOS, nao janelas (RC-T-107 achado 1 obriga; convencao no pre-registro sec. 9)
+
+Convencao declarada: um episodio e um bloco maximal de indices S CONSECUTIVOS; G1, G2 e G3
+contam como episodios proprios; G3 e ABSORVIDO quando ha ao menos um bloco S. OP-503 mede que
+RES-T-118 e RES-T-120 contam a MESMA intersecao de 12 janelas como 2 e como 3 episodios, por
+duas convencoes nao declaradas — NAO corrijo nenhuma das duas, nao e desta tarefa.
+
+| k | POS_A janelas / episodios | POS_Q janelas / episodios | INTER janelas / episodios |
+|--:|---|---|---|
+| 1 | 14 / **2** (2 blocos S + 0 fora de S) | 14 / **4** (4 blocos S + 0 fora de S) | 12 / **3** (3 blocos S + 0 fora de S) |
+| 2 | 13 / **2** (2 blocos S + 0 fora de S) | 13 / **4** (4 blocos S + 0 fora de S) | 11 / **3** (3 blocos S + 0 fora de S) |
+| 3 | 13 / **2** (2 blocos S + 0 fora de S) | 13 / **4** (4 blocos S + 0 fora de S) | 11 / **3** (3 blocos S + 0 fora de S) |
+| 4 | 13 / **2** (2 blocos S + 0 fora de S) | 13 / **4** (4 blocos S + 0 fora de S) | 11 / **3** (3 blocos S + 0 fora de S) |
+| 6 | 13 / **2** (2 blocos S + 0 fora de S) | 13 / **4** (4 blocos S + 0 fora de S) | 11 / **3** (3 blocos S + 0 fora de S) |
+
+## 13. DIAGNOSTICO OPCIONAL — o degrau 6 ja convergiu? (pre-registro sec. 7; FORA do criterio)
+
+NAO e a identidade. E uma grade FINITA de 3,6 nanossegundos (k = 12), seis ordens de grandeza
+abaixo da granularidade de 1 ms da entrada. Chamo-a de PROXY do limite exato porque o erro
+relativo residual dela fica proximo do erro de ponto flutuante do double. A identidade literal
+exigiria editar `horasS`, que esta no bloco herdado, e Instrucoes sec. 3 proibe toca-lo.
+
+| conjunto | k = 6 | proxy k = 12 | coincidem por NOME |
+|---|--:|--:|:-:|
+| POS_A | 13 | 13 | SIM |
+| POS_Q | 13 | 13 | SIM |
+| INTERSECAO | 11 | 11 | SIM |
+
+proxy k=12: POS_A = S6, S7, S8, S9, S10, S11, S12, S13, S14, S15, S16, S17, S22
+proxy k=12: POS_Q = G3, S1, S6, S7, S8, S11, S12, S13, S14, S15, S16, S17, S22
+proxy k=12: INTER = S6, S7, S8, S11, S12, S13, S14, S15, S16, S17, S22
+
+**o degrau 6 coincide com o proxy do limite: a curva ja tinha convergido quando o eixo pre-registrado acabou**
+
+## 14. N0 — controle de estrutura, por degrau
+
+| medida | k=1 | k=2 | k=3 | k=4 | k=6 |
+|---|--:|--:|--:|--:|--:|
+| admissivel por C1 contiguo | 25 | 25 | 25 | 25 | 25 |
+| admissivel por C1 sufixo | 25 | 25 | 25 | 25 | 25 |
+| mediana de n nao-decrescente em W | 25 | 25 | 25 | 25 | 25 |
+| grades saturadas | 5 | 5 | 5 | 5 | 5 |
+| grades degeneradas | 0 | 0 | 0 | 0 | 0 |
+| argmax_Q == argmax_A | 20 | 19 | 20 | 20 | 20 |
+| divergencia Q cheia x Q 2 casas no argmax | 0 | 0 | 0 | 0 | 0 |
+| corte ESTRITAMENTE a esquerda do argmax_Q | 9 | 10 | 10 | 10 | 10 |
+| corte a esquerda OU IGUAL ao argmax_Q  [a linha que RC-T-116 achado 3 pune] | 11 | 12 | 12 | 12 | 12 |
+
+As DUAS contagens do corte vao separadas de proposito: RC-T-116 achado 3 mede que o
+instrumento de T-116 contava `<=` sob o rotulo *estritamente a esquerda*. Nao herdo o defeito.
+
+A forma do admissivel sob C1 (contiguo e sufixo, 25 de 25) e ENTRADA fixa de RES-T-116 sec. 4,
+recomputada aqui como conferencia e nao como achado (Instrucoes sec. 11).
+
+## 15. Grade primaria como DIFERENCA no degrau 6 (68 invariantes / 14 livres)
+
+O ground truth publicado e de 1 casa e NAO vale como aprovacao fora do degrau 1. n, cobertura,
+m, medN, C1 e estados nao dependem de `horas()` — 68 celulas que TEM de ser identicas; A e Q
+sao 14 celulas livres.
+
+| W (d) | n k=6 | n pub | cob | pub | m | pub | medN | pub | C1 | pub | **A k=6** | **A pub** | **Q k=6** | **Q pub** |
+|--:|---|---|--:|--:|--:|--:|--:|--:|:-:|:-:|--:|--:|--:|--:|
+| 0.5 * | 6/6/0/0/0 | 6/6/0/0/0 | 0.000 | 0.000 | 2 | 2 | 0 | 0 | ABAIXO | ABAIXO | 2.9 | 3.2 | 1.65 | 1.71 |
+| 1 | 9/14/6/0/0 | 9/14/6/0/0 | 0.059 | 0.059 | 3 | 3 | 6 | 6 | ABAIXO | ABAIXO | 2.6 | 2.7 | 1.72 | 1.74 |
+| 2 | 18/23/20/6/0 | 18/23/20/6/0 | 0.198 | 0.198 | 4 | 4 | 18 | 18 | ok | ok | 8.4 | 8.2 | 3.80 | 3.75 |
+| 3 | 28/32/29/21/6 | 28/32/29/21/6 | 0.287 | 0.287 | 5 | 5 | 28 | 28 | ok | ok | 9.2 | 9.1 | 3.16 | 3.13 |
+| 5 | 36/47/48/44/36 | 36/47/48/44/36 | 0.450 | 0.450 | 5 | 5 | 44 | 44 | ok | ok | 1.8 | 1.8 | 1.07 | 1.07 |
+| 7 | 56/69/56/54/50 | 56/69/56/54/50 | 0.554 | 0.554 | 5 | 5 | 56 | 56 | ok | ok | 2 | 2 | 1.60 | 1.60 |
+| 10 | 77/91/88/77/76 | 77/91/88/77/76 | 0.871 | 0.871 | 5 | 5 | 77 | 77 | ok | ok | 2.5 | 2.5 | 2.17 | 2.15 |
+
+**INVARIANTES (n, cob, m, medN, C1, estados) = 68 celulas: iguais 68, diferentes 0**
+**LIVRES (A e Q) = 14 celulas: iguais 5, diferentes 9**
+
+## 16. As 25 grades — argmax e admissiveis por degrau
+
+| grade | argmax_A k=1 | argmax_A k=2 | argmax_A k=3 | argmax_A k=4 | argmax_A k=6 | argmax_Q k=1 | argmax_Q k=2 | argmax_Q k=3 | argmax_Q k=4 | argmax_Q k=6 | admissiveis k=1 |
+|---|--:|--:|--:|--:|--:|--:|--:|--:|--:|--:|---|
+| G1 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | {0.5, 1, 2, 3, 5, 7, 10} |
+| G2 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | {2, 3, 5, 7, 10} |
+| G3 | 1 | **2** | **2** | **2** | **2** | 1 | 1 | 1 | 1 | 1 | {2, 3, 5, 7, 10} |
+| S1 | 2 | 2 | 2 | 2 | 2 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | {1, 2, 3, 5, 7, 10} |
+| S2 | 2 | 2 | 2 | 2 | 2 | 2 | 2 | 2 | 2 | 2 | {1, 2, 3, 5, 7, 10} |
+| S3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | {1, 2, 3, 5, 7, 10} |
+| S4 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | {1, 2, 3, 5, 7, 10} |
+| S5 | 3 | 3 | 3 | 3 | 3 | 0.5 | **3** | **3** | **3** | **3** | {1, 2, 3, 5, 7, 10} |
+| S6 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | {1, 2, 3, 5, 7, 10} |
+| S7 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | {2, 3, 5, 7, 10} |
+| S8 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | {2, 3, 5, 7, 10} |
+| S9 | 1 | 1 | 1 | 1 | 1 | 3 | 3 | 3 | 3 | 3 | {2, 3, 5, 7, 10} |
+| S10 | 1 | 1 | 1 | 1 | 1 | 3 | 3 | 3 | 3 | 3 | {2, 3, 5, 7, 10} |
+| S11 | 2 | 2 | 2 | 2 | 2 | 2 | 2 | 2 | 2 | 2 | {3, 5, 7, 10} |
+| S12 | 2 | 2 | 2 | 2 | 2 | 2 | 2 | 2 | 2 | 2 | {3, 5, 7, 10} |
+| S13 | 2 | 2 | 2 | 2 | 2 | 2 | 2 | 2 | 2 | 2 | {3, 5, 7, 10} |
+| S14 | 2 | 2 | 2 | 2 | 2 | 2 | 2 | 2 | 2 | 2 | {3, 5, 7, 10} |
+| S15 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | {5, 7, 10} |
+| S16 | 2 | **3** | 2 | 2 | 2 | 2 | 2 | 2 | 2 | 2 | {5, 7, 10} |
+| S17 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | {5, 7, 10} |
+| S18 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | {0.5, 1, 2, 3, 5, 7, 10} |
+| S19 | 3 | 3 | 3 | 3 | 3 | 10 | 10 | 10 | 10 | 10 | {0.5, 1, 2, 3, 5, 7, 10} |
+| S20 | 10 | 10 | 10 | 10 | 10 | 10 | 10 | 10 | 10 | 10 | {0.5, 1, 2, 3, 5, 7, 10} |
+| S21 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | {0.5, 1, 2, 3, 5, 7, 10} |
+| S22 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | {1, 2, 3, 5, 7, 10} |
+
+argmax em **negrito** = diferente do degrau 1.
+

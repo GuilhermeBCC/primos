@@ -1,0 +1,193 @@
+PRE-REGISTRO — T-123
+ator: agente-3 (executor; tambem montou o bundle, etapa 0 do papel agente-cientifico)
+gravado em: 2026-08-29, ANTES do primeiro numero produzido pelo instrumento desta tarefa
+bundle: bundle:52831421-7d20-4345-9441-0ec62e536b88
+contexto_sha256: dcc680e223eba8dbe581852227a1f28cac190c77e7b7558681db2b962eacecb4
+
+================================================================================
+0. O QUE EU JA TINHA VISTO ANTES DE ESCREVER ISTO — o pre-registro NAO e cego
+================================================================================
+
+Declaro, porque montei o proprio bundle e as Instrucoes secao 5 me obrigam:
+
+- eu li RES-T-120 secao 4.1 e sei que G3 sob A tem A(1d)=A(2d)=A(3d)=505,0000, um
+  grupo de TRES janelas, com C3 escolhendo W=1, que C1 reprova, e que o empate se
+  desfaz a 3 casas;
+- eu li RC-T-120 achado 2 e sei que ele ja publicou "1 de 50 pares com margem
+  0,000% — G3 sob A, empate exato" na forma que ele chama de P1;
+- eu li RES-T-115 secao 2.3 e RES-T-114 secao 7.2 e sei do empate exato de S20 sob
+  Q, Q(1)=Q(2)=1.0616740088105727, nas posicoes 5 e 6 da ordenacao;
+- eu li RES-T-116 secao 1.5, onde o autor registra contra si mesmo que arredondar
+  cria empates e que isso empurra o veredito para o proprio sucesso.
+
+CONSEQUENCIA, declarada agora: o criterio de morte desta tarefa quase certamente
+NAO dispara, e ele ja estava refutado por um caso publicado quando a tarefa foi
+criada. "passou" aqui vale quase nada e a entrega tem de dizer isso. O que ainda
+NAO esta medido e o que segue.
+
+================================================================================
+1. HIPOTESE
+================================================================================
+
+Se horas() a 1 casa quantiza s em passos de 0,1 h, entao empates exatos no topo da
+ordenacao ocorrem em mais de um par (grade, estatistica) entre os 50, PORQUE a
+quantizacao funde celulas distintas no mesmo valor e A = max/min colapsa quando o
+max e o min caem na mesma celula em janelas diferentes (o mecanismo que RES-T-107
+secao 7.3 mediu nos oito pontos e que RES-T-120 secao 4.1 reencontrou em G3).
+
+E: a forma ARREDONDADA de cada estatistica produz um numero de empates MAIOR OU
+IGUAL ao da forma cheia, PORQUE arredondar e uma segunda quantizacao aplicada sobre
+a primeira e so pode fundir valores, nunca separa-los.
+
+================================================================================
+2. PREDICOES (todas falseaveis, marcadas antes de rodar)
+================================================================================
+
+P1  Q1 na forma CHEIA de A: >= 1 empate de topo, e G3 esta entre eles.
+    (Fraca de proposito: e replicacao de RC-T-120 achado 2. Serve de controle de
+    instrumento, nao de descoberta.)
+
+P2  Q1 na forma ARREDONDADA (A com 1 casa, Q com 2 casas) e ESTRITAMENTE MAIOR
+    que na forma cheia, somando as duas estatisticas.
+    FALSEADA se as contagens forem iguais.
+
+P3  Existe pelo menos 1 par (grade, estatistica) cujo grupo empatado no topo e
+    MISTO sob C1 — isto e, contem ao mesmo tempo um W que C1 admite e um que C1
+    reprova — na forma cheia. Esse e o unico caso em que o veredito depende de C3.
+    FALSEADA se todo grupo empatado for homogeneo sob C1.
+
+P4  O empate de G3 sob A NAO sobrevive a resolucao de 3 casas.
+    FALSEADA se sobreviver.
+
+P5  A varredura reencontra o empate de S20 sob Q, Q(1)=Q(2)=1.0616740088105727,
+    fora do topo (posicoes 5 e 6).
+    Se NAO reencontrar, a varredura esta errada e nenhum numero desta tarefa vale.
+
+P6  Sob o nulo de rotulo (permutacao dos sete W dentro de cada instante, C1 vindo
+    do n real e nao permutado), a frequencia de empate exato no topo e MENOR que
+    50% por (grade, estatistica).
+    Declarada porque nao tenho intuicao aqui: se o nulo empatar quase sempre, o
+    empate observado nao e propriedade da cadeia e sim da quantizacao, e o achado
+    inteiro muda de sinal. Esta predicao e a que corre mais risco de estar errada.
+
+================================================================================
+3. CONVENCOES DE CONTAGEM — fixadas agora, nao depois de ver
+================================================================================
+
+3.1 "Empate exato" = igualdade IEEE-754 por === entre valores da mesma estatistica
+    na mesma grade. E a definicao normativa de RES-T-114 secao 1.3 e RES-T-115
+    secao 1.3, escrita naquelas entregas antes de qualquer empate ser visto.
+
+3.2 "Topo" = a primeira posicao da ordenacao decrescente produzida por ordenarPor,
+    que e o C3 sob teste. O "grupo empatado no topo" e o conjunto de todos os W
+    cujo valor === o valor do primeiro colocado. Tamanho >= 2 e empate.
+
+3.3 Os W excluidos por ordenarPor (valor null ou nao finito) NAO entram em grupo
+    nenhum. Q = Infinity e nao-finito e portanto sai da ordenacao; isso e herdado
+    e nao e escolha desta tarefa.
+
+3.4 Classificacao de cada grupo empatado sob C1:
+      (a) HOMOGENEO-REPROVADO  — todos os membros reprovados por C1
+      (b) HOMOGENEO-ADMITIDO   — todos os membros admitidos por C1
+      (c) MISTO                — pelo menos um de cada
+    So (c) faz o veredito depender de C3. Em (a) e (b) qualquer desempate da o
+    mesmo veredito.
+
+3.5 "O veredito POS depende de C3" = o grupo do topo e MISTO **e** o W escolhido
+    por C3 (o menor do grupo) e reprovado por C1. Nesse caso trocar C3 por "W
+    maior" poderia inverter o veredito daquela grade, e o programa mede tambem o
+    veredito sob a regra rival "W MAIOR" para tornar a dependencia verificavel em
+    vez de argumentada.
+
+3.6 As QUATRO formas medidas, todas as quatro sempre:
+      A cheia (governa)   | A arredondada  = Math.round(A*10)/10
+      Q cheia (governa)   | Q arredondada  = Math.round(Q*100)/100
+    A forma CHEIA governa o veredito do criterio de morte. A arredondada vai ao
+    lado, com a diferenca dita e nomeada por grade.
+
+3.7 Empates FORA do topo sao contados e reportados em linha separada. Nao movem
+    veredito; servem de ground truth da varredura (P5).
+
+3.8 EPISODIOS ao lado de grades: RC-T-107 achado 1 (maior, ABERTA) obriga, porque
+    S1..S22 compartilham instantes e nao sao corroboracao independente. Duas grades
+    Sk e Sk+1 que empatam contam como 2 grades e possivelmente 1 episodio; o
+    criterio de episodio e "grades cujos conjuntos de instantes se intersectam e
+    cujo grupo empatado no topo tem os mesmos W".
+
+================================================================================
+4. CRITERIO DE SUCESSO — e ele e de EXECUCAO, nao de descoberta
+================================================================================
+
+Apoiada se o instrumento produzir Q1, Q2, Q3 e Q4 nas quatro formas COM:
+  - 82 de 82 celulas do ground truth iguais na resolucao de 1 casa;
+  - colisoes das 25 grades contra o DEFINIDOR: NENHUMA;
+  - POS_A = 14, POS_Q = 14, INTERSECAO = 12 por NOME de grade;
+  - o empate de S20 reencontrado (P5).
+
+Digo agora que este criterio e BARATO: ele mede se o programa esta certo, nao se a
+hipotese esta certa. As predicoes P2, P3, P4 e P6 e que carregam risco.
+
+================================================================================
+5. CRITERIO DE MORTE — literal, e as duas leituras
+================================================================================
+
+Literal de tarefa.md:
+  "se nenhum veredito de POS_A nem de POS_Q a 1 casa depender de um empate
+   resolvido por C3 — isto e, se para toda grade positiva o argmax for
+   estritamente maior que o segundo —, entao [...] a tarefa falha."
+
+Leitura PRINCIPAL (GOVERNA): a tarefa falha se Q3 = 0 na forma cheia, isto e, se
+nenhum grupo empatado no topo de grade positiva for MISTO com C3 escolhendo um W
+reprovado.
+
+Leitura "ISTO E" (mais forte, reportada ao lado): a tarefa falha se para toda grade
+positiva o argmax for estritamente maior que o segundo, isto e, se NAO houver
+empate algum no topo de grade positiva, dependa ele ou nao de C3.
+
+As duas vao reportadas com veredito separado. A principal governa, pela razao dada
+nas Instrucoes secao 6: o objetivo fala em "quantos vereditos dependem dessa
+resolucao", nao em "existe empate".
+
+"Grade positiva" = grade em POS_A (para A) ou em POS_Q (para Q), isto e, grade cujo
+argmax e reprovado por C1.
+
+================================================================================
+6. RIGOR PRETENDIDO
+================================================================================
+
+R2 — "sinal substancial, ainda sem validacao completa".
+
+NAO R3: R3 exige reproducao conforme a norma, e nesta rodada o instrumento e uma
+copia do de T-120 rodada pelo mesmo ator que montou o bundle. A reproducao por
+implementacao independente, se vier, e do revisor-critico.
+
+NAO R1: ha ground truth (82 celulas + 4 conferencias nomeadas) e ha modelo nulo,
+o que passa do exploratorio.
+
+================================================================================
+7. CONTROLES
+================================================================================
+
+A tabela de tres controles do papel secao 4 (shuffle / jitter / binning) NAO se
+aplica: esta tarefa nao mede dependencia — nao ha informacao mutua, correlacao, R2
+estatistico nem qui-quadrado. E contagem sobre corpus congelado e deterministico.
+Dizer isso e obrigatorio e esta dito.
+
+O controle que SE aplica e o modelo nulo N (predicao P6): frequencia de empate
+exato no topo sob permutacao de rotulo, 200 seeds no minimo, com C1 vindo do n REAL
+e nao permutado, reportando media, desvio, min e max por blocos. Com 200 seeds o
+percentil extremo resolvivel e 1 - 1/200 = 0,995; nao reporto percentil mais fino.
+
+O nulo NAO decide o criterio de morte. Ele decide se a contagem observada e
+surpreendente.
+
+================================================================================
+8. O QUE ESTA TAREFA NAO VAI FAZER
+================================================================================
+
+- nao altera C1, C3, o piso 10, as 25 grades, a cadeia ou horas();
+- nao promove claim;
+- nao resolve RC-T-106 nem RC-T-072 (bloqueantes ABERTOS contra as fontes
+  normativas usadas), so os declara;
+- nao le fora do bundle;
+- nao escolhe entre forma cheia e arredondada depois de ver o resultado.

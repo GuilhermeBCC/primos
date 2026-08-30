@@ -17,6 +17,7 @@ const { aspectosDaPergunta, catalogoAplicavel, criarCatalogoPapeis, ponteiroIntr
 test("corpus exclui caches e projecoes aninhadas", () => {
   const arquivos = listarArquivos();
   assert.equal(arquivos.some((arquivo) => arquivo.includes("/.rag/")), false);
+  assert.equal(arquivos.some((arquivo) => arquivo.split("/").some((parte) => parte.startsWith("."))), false);
   assert.equal(arquivos.some((arquivo) => /\/benchmark-[^/]+\.js$/i.test(arquivo)), false);
 });
 
@@ -32,8 +33,8 @@ test("chunk Markdown preserva secao e intervalo de linhas", () => {
 test("chunk limita entrada de embedding sem perder linha longa", () => {
   const longo = "x".repeat(5001);
   const chunks = criarChunks("research/longo.js", longo);
-  assert.equal(chunks.length, 3);
-  assert.equal(chunks.every((chunk) => chunk.texto.length <= 2400), true);
+  assert.equal(chunks.length, 2);
+  assert.equal(chunks.every((chunk) => chunk.texto.length <= 3200), true);
   assert.equal(chunks.map((chunk) => chunk.texto).join(""), longo);
 });
 

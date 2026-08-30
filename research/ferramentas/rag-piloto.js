@@ -26,7 +26,7 @@ const DIRETORIOS = ["research/governanca", "research/taxonomia", "research/schem
 const PREFIXOS_EXCLUIDOS = ["research/governanca/papeis/aposentados/", "research/ferramentas/harness/versoes/"];
 const DIRETORIOS_EXCLUIDOS = new Set([".git", ".rag", "node_modules"]);
 const MAX_LINHAS = 80;
-const MAX_CARACTERES_EMBEDDING = 2400;
+const MAX_CARACTERES_EMBEDDING = 3200;
 const SOBREPOSICAO_LINHAS = 6;
 const BATCH_EMBEDDINGS = 16;
 const RRF_K = 60;
@@ -77,7 +77,7 @@ function listarArquivos() {
     const absoluto = path.join(RAIZ, relativo);
     if (!fs.existsSync(absoluto)) return;
     for (const entrada of fs.readdirSync(absoluto, { withFileTypes: true })) {
-      if (entrada.isDirectory() && DIRETORIOS_EXCLUIDOS.has(entrada.name)) continue;
+      if (entrada.isDirectory() && (DIRETORIOS_EXCLUIDOS.has(entrada.name) || entrada.name.startsWith("."))) continue;
       const filho = posix(path.join(relativo, entrada.name));
       if (PREFIXOS_EXCLUIDOS.some((prefixo) => `${filho}/`.startsWith(prefixo))) continue;
       if (entrada.isDirectory()) visitar(filho);

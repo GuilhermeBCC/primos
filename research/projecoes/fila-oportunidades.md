@@ -12,7 +12,7 @@ atualizado_em: 2026-08-31
 **Gerado por** `node research/ferramentas/oportunidades.js fila`. Não editar à mão:
 divergência entre esta projeção e os documentos é defeito da projeção.
 
-Total: 530.
+Total: 533.
 
 A coluna **evidência** compara os digests de `medido_em` com os arquivos no disco de
 hoje: `ok` = intacta, `movida` = o que a oportunidade mediu mudou depois de ela ser
@@ -245,6 +245,9 @@ não aferível por declaração. `movida` bloqueia a triagem até alguém reler 
 | OP-529 | `defeito` | aberta | — | T-128 outbox/propostas.md item 1 | 2026-08-31 | [[research/oportunidades/OP-529-t-130-e-t-128-tem-o-mesmo-objeto-e-nasceram-por-dois-canais-]] |
 | OP-530 | `defeito` | aberta | — | RC-T-128, achado 1, reproduzido em raiz temporaria | 2026-08-31 | [[research/oportunidades/OP-530-a-guarda-pos-escrita-de-migrar-js-promote-nunca-dispara-vali]] |
 | OP-531 | `defeito` | aberta | — | Z-023 (origem T-128 outbox/propostas.md item 2) | 2026-08-31 | [[research/oportunidades/OP-531-a-promocao-de-entidade-a-fase-migrada-nao-tem-degrau-no-flux]] |
+| OP-532 | `registro` | aberta | — | T-131 | 2026-08-31 | [[research/oportunidades/OP-532-a-projecao-publica-quando-a-leitura-do-legado-pode-cair-10-d]] |
+| OP-533 | `registro` | aberta | — | T-131 | 2026-08-31 | [[research/oportunidades/OP-533-presente-em-e-graph-reconciliacao-existem-no-graph-json-desd]] |
+| OP-534 | `defeito` | aberta | — | T-131, parecer RC-T-131 achado 1 | 2026-08-31 | [[research/oportunidades/OP-534-prova-contexto-md-declara-exclusoes-vazia-enquanto-o-bundle-]] |
 
 ## Aceitas
 

@@ -534,6 +534,7 @@ function servirEscalada(root, ator, recusadas, m) {
       pasta: `${root.split(path.sep).join("/")}/${m.tarefa.id}`,
       estado_atual: m.tarefa.status,
       proximo_estado: null,
+      tipo_ordem: "escalada_esgotamento",
       // OP-462/OP-463, 2026-08-26: esta string mandava "reescopar, decompor em filhas, ou
       // 'bloqueada'", e as tres foram medidas erradas para a faixa de ESGOTAMENTO. Reescopar
       // fabrica trabalho (o merito ja foi julgado) e barra MAIS atores, agravando a causa;
@@ -637,14 +638,6 @@ function selecionar(root, ator, options = {}) {
   }
 
   const pesquisaCongelada = congelamentoPesquisaAtivo(root);
-  // Tarefas que bateram no muro nesta varredura. O conserto de OP-099 trocou o `return` do
-  // ramo do muro por `push+continue`, o que parou de esconder a fila — mas tirou junto a
-  // unica rota que levava a tarefa emparedada ao diretor, e a mensagem de recusa passou a
-  // prometer "aguarda diretor destravar" sem ninguem para destravar. Medido em 2026-08-15:
-  // com T-800 emparedada por dois atores, tres despertares seguidos serviram um LAB ao
-  // diretor e T-800 nao foi oferecida a ninguem. A faixa abaixo devolve a rota sem devolver
-  // o defeito: o executor segue recebendo trabalho servivel, e o muro vira ordem do diretor.
-  const muradas = [];
   const agora = options.agora ? Date.parse(options.agora) : Date.now();
   for (const faixa of PRIORIDADE) {
     const candidatas = todas
@@ -789,33 +782,14 @@ function selecionar(root, ator, options = {}) {
         registrarRecusa(dirTarefa, ator, tarefa.status);
         continue;
       }
-      // Muro: dois atores distintos ja receberam esta ordem sem que o estado mudasse. Dar a
-      // um terceiro produz a terceira confirmacao do mesmo bloqueio, e nao produz progresso.
+      // OP-514: duas ordens servidas sem transicao sao HISTORICO, nao prova de bloqueio.
+      // Neste ponto o ator corrente ja atravessou lease, posse e todas as guardas de
+      // separacao do seletor. Esconder a ordem normal por causa de tentativas anteriores
+      // fazia uma tarefa legal sair apenas como escalada de diretor. O esgotamento acima e
+      // a rota que prova falta de ator; este contador continua visivel na ordem para
+      // diagnostico, mas nao vence uma aresta atualmente servivel.
       const bateram = atoresQueBateram(dirTarefa, tarefa.status);
-      // Escala independente de quem esta perguntando. A primeira versao pedia tambem que o
-      // ator fosse novo (`!bateram.has(ator)`), e isso era o contrario do certo: quando os
-      // tres ja tinham batido, ninguem escalava e o muro voltava a ser eterno. Quem esta
-      // walled e a TAREFA, nao o ator — e quem ja bateu e justamente quem menos deve
-      // receber a mesma ordem de novo.
-      if (!tarefaAlvo && bateram.size >= ATORES_ANTES_DE_ESCALAR) {
-        // OP-099 (medido em 2026-08-15): este ramo fazia `return` e, com isso, ESCONDIA a
-        // fila inteira — os outros quatro filtros vizinhos (lease, ator_entrega,
-        // ator_montagem, ator_revisao) recusam e CONTINUAM, so este devolvia a ordem na hora.
-        // Efeito medido: agente-2/3/4 receberam `T-038 / diretor` tres rodadas seguidas
-        // enquanto T-040 (revisor-critico, zero pareceres), T-050 (contexto_pronto) e 8
-        // tarefas em `criada` ficavam servveis atras dela — e a ordem servida prescrevia
-        // `--status bloqueada` a partir de `em_revisao`, aresta que so passou a existir com
-        // OP-081. Agora o muro se comporta como os vizinhos: recusa, nomeia o motivo em
-        // `recusadas` (o achado nao desaparece — so deixa de ser servido como ordem
-        // impossivel) e a selecao segue para a proxima candidata, na mesma faixa ou nas
-        // seguintes. Fora de escopo aqui, por decisao (nao por esquecimento): reescrever o
-        // `como` da escalada e recalibrar `registrarTentativa` sao os itens 2 e 3 do custo
-        // estimado de OP-099, e o proprio achado registra que o item 1, sozinho, ja resolve
-        // o caso medido.
-        recusadas.push({ id: tarefa.id, motivo: `${[...bateram].join(", ")} bateram em '${tarefa.status}' sem progresso (muro); vai ao diretor depois da fila servivel, e nao esconde a fila` });
-        muradas.push({ tarefa, bateram: [...bateram] });
-        continue;
-      }
+      const tentativasSemProgresso = bateram.size >= ATORES_ANTES_DE_ESCALAR ? [...bateram] : [];
 
       const papel = faixa.papel(tarefa);
       // Parecer JA ESCRITO muda o que a ordem pede. Medido em 2026-08-15 (OP-083): `T-040`
@@ -837,6 +811,7 @@ function selecionar(root, ator, options = {}) {
           proximo_estado: faixa.proximo,
           ...(leaseVeredito ? { lease_veredito_token: leaseVeredito.token } : {}),
           ...(jaEscritos.length ? { parecer_ja_escrito: jaEscritos.map((p) => ({ arquivo: p.arquivo, severidade: p.severidade, ...(p.ator ? { ator: p.ator } : {}) })) } : {}),
+          ...(tentativasSemProgresso.length ? { tentativas_sem_progresso: tentativasSemProgresso } : {}),
           porque: jaEscritos.length
             ? `parecer de merito JA ESCRITO (${jaEscritos.map((p) => `${p.arquivo} [${p.severidade}]${p.ator ? `, escrito por ${p.ator}` : ""}`).join(", ")}): nao refaca a revisao. O que falta e transicionar — 'em_conformidade' se a severidade permitir, ou 'bloqueada' com --oportunidade se for bloqueante (DESPERTAR.md secao 5)`
             : tarefa.status === "reivindicada" && [].concat(tarefa.ator_devolucao ?? []).length > 0
@@ -873,14 +848,6 @@ function selecionar(root, ator, options = {}) {
   // diretor pode repetir a tentativa que acabou de custar um ciclo inteiro.
   // Bloqueada sai da fila de execucao: ela ja esta com quem pode destrava-la, e devolve-la
   // aos executores recria a livelock que o estado existe para acabar.
-  // Muro antes de `bloqueada`, e a ordem entre os dois nao e arbitraria: a bloqueada JA tem
-  // achado na fila — `BLOQUEIO_SEM_ACHADO` exige `--oportunidade` para chegar la —, enquanto
-  // a emparedada queimou dois ciclos e nao registrou nada. Servir o muro primeiro estanca o
-  // sangramento; servir a bloqueada primeiro deixaria o muro sangrando com o achado ausente.
-  if (muradas.length) {
-    return servirEscalada(root, ator, recusadas, muradas[0]);
-  }
-
   // OP-378 e uma restricao de despacho, nao um pedido para o diretor reconsiderar a mesma
   // pesquisa a cada rodada. O evento guarda a causa do bloqueio; enquanto ela for OP-378,
   // a tarefa congelada fica nomeada em `recusadas` e a fila segue para bloqueios operacionais.
@@ -1072,7 +1039,13 @@ async function despertar(options = {}) {
           break;
         }
       }
-      registrarTentativa(path.resolve(PROJECT_ROOT, root, ordem.tarefa), ator, ordem.estado_atual);
+      // OP-514: uma escalada descreve tentativas anteriores; grava-la como NOVA tentativa
+      // no mesmo estado fazia o diagnostico alimentar o proprio gatilho. Ordem normal sem
+      // transicao continua registrada; escalada por esgotamento, que ja traz os barrados,
+      // nao duplica telemetria.
+      if (ordem.tipo_ordem !== "escalada_esgotamento") {
+        registrarTentativa(path.resolve(PROJECT_ROOT, root, ordem.tarefa), ator, ordem.estado_atual);
+      }
       break;
     }
     if (!ordem.proximo_estado) break;

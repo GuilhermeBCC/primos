@@ -4,7 +4,7 @@ tipo_documento: governanca.protocolo
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 criado_em: 2026-08-12
-atualizado_em: 2026-08-27
+atualizado_em: 2026-08-31
 ---
 
 # Contrato de despertar
@@ -195,9 +195,10 @@ A tarefa sai da fila de execução e passa a esperar quem pode decompô-la. **O 
 a oportunidade**: sem ela, a medição que você fez morre dentro da pasta, e quem for
 decompor recomeça do zero.
 
-Se a ordem que você recebeu **já** for de destravar (`papel: diretor`, com `porque` dizendo
-que outros bateram), o trabalho é seu e é outro: decompor em tarefas que caibam, ou reescopar
-— **ou gerar o ator que falta, que é §5.6**.
+Se a ordem que você recebeu **já** for de destravar (`papel: diretor`), leia a causa: tarefa
+`bloqueada` pede decomposição ou reescopo; `porque` dizendo **sem ator elegível
+(esgotamento)** pede gerar o ator que falta, que é §5.6. Simples histórico de ordens servidas
+sem transição aparece como `tentativas_sem_progresso` na ordem normal e não prova bloqueio.
 
 ## 5.6 Barrado por separação não é parado: gere um subator
 

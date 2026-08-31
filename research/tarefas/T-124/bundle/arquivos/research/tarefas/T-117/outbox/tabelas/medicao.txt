@@ -1,0 +1,254 @@
+# T-117 — saida bruta de medir-travessia.js
+
+cadeia congelada: 1296 linhas, 57505 B, 114 tarefas, sha256 af09e376d2f07ffbab1f9d68e6119b2cc9cde05dadb615c32c02f9bc13ca2919 (CONFERIDO)
+
+## 1. VERBATIMIDADE — o nucleo copiado e igual ao de COD-T-114, medido e nao afirmado
+
+COD-T-114: 21352 B, sha256 1a4f5859c702be0f9cdc1820b263d9e0f9e6cca53f38052e10e70ab33198c452 (esperado 1a4f5859c702be0f9cdc1820b263d9e0f9e6cca53f38052e10e70ab33198c452: CONFERE)
+
+declaracoes conferidas: 19 | identicas byte a byte: 19 | diferentes: 0
+
+Constantes escalares (HORA, DIA, TERMINAIS, S) nao entram na conferencia automatica:
+sao uma linha cada e estao no bloco verbatim, conferiveis a vista.
+
+## 1b. VERBATIMIDADE — contra COD-T-115, a segunda fonte
+
+COD-T-115: 34514 B, sha256 3cf2d8592085ccd4061b0a4d3107bf847e92d3987aab9270ef381ed88fdb444f (esperado 3cf2d8592085ccd4061b0a4d3107bf847e92d3987aab9270ef381ed88fdb444f: CONFERE)
+
+declaracoes conferidas: 6 | identicas byte a byte: 6 | diferentes: 0
+
+Copiadas verbatim e NAO auditaveis pelo extrator — o que ele devolve, medido:
+  SEEDS_POR_BLOCO: fonte 104 B | copia 104 B | iguais: sim
+  BLOCOS: fonte 75 B | copia 75 B | iguais: sim
+  AMPLITUDES: fonte 58 B | copia 58 B | iguais: sim
+  AMPL_GOVERNANTE: fonte 157 B | copia 157 B | iguais: sim
+  AMPL_SAT: fonte 127 B | copia 127 B | iguais: sim
+  extrairDeclaracao: fonte 20396 B | copia 37219 B | iguais: nao (o extrator nao fecha a declaracao — ver comentario no codigo)
+  conferirVerbatim: fonte 1371 B | copia 1371 B | iguais: sim
+  NOMES_VERBATIM: fonte 239 B | copia 239 B | iguais: sim
+
+## 2. GROUND TRUTH NIVEL 4a — igualdade linha a linha contra MED-T-114
+
+MED-T-114: 36708 B, sha256 22d5a540c6bb841bac394e0c6ba22e61628db6faade4a7adcc96a006d08ac964 (esperado 22d5a540c6bb841bac394e0c6ba22e61628db6faade4a7adcc96a006d08ac964: CONFERE)
+linhas comparadas: 554 (secoes 0, 1 e 2 de MED-T-114; a secao 3 "Sintese" nao e reproduzida)
+linhas divergentes: 0
+
+## 3. GROUND TRUTH NIVEL 4b — S19 e S20 contra RES-T-114 secao 3.2
+
+S19: argmax 10 (esp. 10) | segundo 7 (esp. 7) | corte 5 (esp. 5) | Q em ordem 1.82 / 1.52 / 1.50 / 1.16 / 1.12 / 1.07 / 1.07 (esp. 1.82 / 1.52 / 1.50 / 1.16 / 1.12 / 1.07 / 1.07) | cob(10d) 0.688 | cob(7d) 0.504 => BATE
+S20: argmax 10 (esp. 10) | segundo 7 (esp. 7) | corte 5 (esp. 5) | Q em ordem 1.40 / 1.32 / 1.31 / 1.12 / 1.06 / 1.06 / 1.00 (esp. 1.40 / 1.32 / 1.31 / 1.12 / 1.06 / 1.06 / 1.00) | cob(10d) 0.688 | cob(7d) 0.542 => BATE
+S20 — empate EXATO de ponto flutuante entre W=1 e W=2: SIM (Q(1) = 1.0616740088105727, Q(2) = 1.0616740088105727)
+
+Quantis nao perturbados de S19 e S20, que alimentam o limite de intervalo da secao 5:
+  S19: W=0.5 m=4 P25=43.650000000000006 P75=48.775000000000006 | W=1 m=4 P25=45.4 P75=48.775000000000006 | W=2 m=4 P25=45.4 P75=48.775000000000006 | W=3 m=5 P25=39.2 P75=45.4 | W=5 m=5 P25=22.5 P75=33.8 | W=7 m=5 P25=18.7 P75=28.4 | W=10 m=5 P25=13.7 P75=25
+  S20: W=0.5 m=4 P25=43.650000000000006 P75=48.775000000000006 | W=1 m=5 P25=45.4 P75=48.2 | W=2 m=5 P25=45.4 P75=48.2 | W=3 m=5 P25=45.4 P75=45.4 | W=5 m=5 P25=26.4 P75=34.6 | W=7 m=5 P25=22 P75=29.1 | W=10 m=5 P25=17.8 P75=25
+
+## 4. GROUND TRUTH NIVEL 5 — a escada, C-zero e C-sat publicados em MED-T-115
+
+MED-T-115: 5897 B, sha256 43a7aa3d88fd8dc7bad6b8e80aea707aefa8daae08bd254b44c069195a20d9f2 (esperado 43a7aa3d88fd8dc7bad6b8e80aea707aefa8daae08bd254b44c069195a20d9f2: CONFERE)
+degraus lidos da fonte: 9 | linhas de C-zero: 4 | linhas de C-sat: 2
+
+| A (h) | S19 inadm. obtida/publicada | S19 argmax10 | S20 inadm. | S20 argmax10 | S19 P25<0 obtido/publicado | bate |
+|--:|---|---|---|---|---|:-:|
+| 0.05 | 1.0000/1.0000 | 1.0000/1.0000 | 1.0000/1.0000 | 1.0000/1.0000 | 0/0 | SIM |
+| 0.1 | 1.0000/1.0000 | 1.0000/1.0000 | 1.0000/1.0000 | 1.0000/1.0000 | 0/0 | SIM |
+| 0.2 | 1.0000/1.0000 | 1.0000/1.0000 | 1.0000/1.0000 | 1.0000/1.0000 | 0/0 | SIM |
+| 0.5 | 1.0000/1.0000 | 1.0000/1.0000 | 1.0000/1.0000 | 0.9948/0.9948 | 0/0 | SIM |
+| 1 | 1.0000/1.0000 | 1.0000/1.0000 | 0.9483/0.9483 | 0.8498/0.8498 | 0/0 | SIM |
+| 2 | 0.9507/0.9507 | 0.8795/0.8795 | 0.8217/0.8217 | 0.6190/0.6190 | 0/0 | SIM |
+| 5 | 0.8205/0.8205 | 0.6038/0.6038 | 0.7392/0.7392 | 0.4840/0.4840 | 0/0 | SIM |
+| 10 | 0.7362/0.7362 | 0.4570/0.4570 | 0.7057/0.7057 | 0.4283/0.4283 | 0/0 | SIM |
+| 20 | 0.6935/0.6935 | 0.3723/0.3723 | 0.7258/0.7258 | 0.4345/0.4345 | 279/279 | SIM |
+
+C-zero S19 M1: inadmissivel 1.000000/1.000000 | argmax10 1.000000/1.000000 | n 4000/4000 => BATE
+C-zero S19 M2: inadmissivel 1.000000/1.000000 | argmax10 1.000000/1.000000 | n 4000/4000 => BATE
+C-zero S20 M1: inadmissivel 1.000000/1.000000 | argmax10 1.000000/1.000000 | n 4000/4000 => BATE
+C-zero S20 M2: inadmissivel 1.000000/1.000000 | argmax10 1.000000/1.000000 | n 4000/4000 => BATE
+C-sat S19 @1000h: inadmissivel 0.2507/0.2507 | argmax10 0.1283/0.1283 | P25<0 21696/21696 de 28000 | P25=0 0/0 => BATE
+C-sat S19 — distribuicao do argmax: 0.5:0.163 1:0.167 2:0.159 3:0.127 5:0.135 7:0.122 10:0.128
+C-sat S20 @1000h: inadmissivel 0.2632/0.2632 | argmax10 0.1295/0.1295 | P25<0 21847/21847 de 28000 | P25=0 0/0 => BATE
+C-sat S20 — distribuicao do argmax: 0.5:0.171 1:0.143 2:0.149 3:0.142 5:0.132 7:0.134 10:0.130
+
+## 5. LIMITE DE ARITMETICA DE INTERVALO — reproducao da tabela de RC-T-115 achado 1
+
+Cota sobre TODAS as realizacoes do ruido, nao sobre amostra. Qmin(argmax) = (P75-A)/(P25+A);
+Qmax(rival) = (P75+A)/(P25-A), +Inf se P25-A <= 0. Reproduz a tabela do parecer, que foi
+obtida por implementacao independente (avaliacao em `vm` com main() neutralizado).
+
+| A (h) | grade | Qmin(10d) obtido/publicado | Qmax(rival) obtido/publicado | rival | forcado obtido/publicado | bate |
+|--:|---|---|---|--:|---|:-:|
+| 0.05 | S19 | 1.8145/1.8145 | 1.5255/1.5255 | 7 | SIM/SIM | SIM |
+| 0.05 | S20 | 1.3978/1.3978 | 1.3280/1.3280 | 7 | SIM/SIM | SIM |
+| 0.1 | S19 | 1.8043/1.8043 | 1.5323/1.5323 | 7 | SIM/SIM | SIM |
+| 0.1 | S20 | 1.3911/1.3911 | 1.3333/1.3333 | 7 | SIM/SIM | SIM |
+| 0.2 | S19 | 1.7842/1.7842 | 1.5459/1.5459 | 7 | SIM/SIM | SIM |
+| 0.2 | S20 | 1.3778/1.3778 | 1.3440/1.3440 | 7 | SIM/SIM | SIM |
+| 0.5 | S19 | 1.7254/1.7254 | 1.5879/1.5879 | 7 | SIM/SIM | SIM |
+| 0.5 | S20 | 1.3388/1.3388 | 1.3767/1.3767 | 7 | nao/nao | SIM |
+
+reproducao do achado 1 de RC-T-115: as 8 linhas batem
+
+## 6. A ESCADA DE T-117 — sete degraus, razao 2, M1, 4.000 seeds cada
+
+20 blocos de 200 seeds = 4000 por degrau e por grade; bloco b usa seeds (b-1)*200+1 .. b*200. Conjunto IDENTICO em todos os degraus (numeros aleatorios comuns).
+
+| A (h) | x quantum | S19 inadm. | sigma bloco | min | max | S19 argmax10 | S20 inadm. | S20 argmax10 | S19 P25<0 /28000 | S19 P25=0 | forcado? |
+|--:|--:|--:|--:|--:|--:|--:|--:|--:|--:|--:|:-:|
+| 20 | 200 | 0.6935 | 0.0292 | 0.635 | 0.745 | 0.3723 | 0.7258 | 0.4345 | 279 | 0 | nao |
+| 40 | 400 | 0.4005 | 0.0325 | 0.320 | 0.450 | 0.1890 | 0.4410 | 0.2040 | 3816 | 0 | nao |
+| 80 | 800 | 0.2025 | 0.0374 | 0.155 | 0.285 | 0.0988 | 0.2097 | 0.0900 | 11677 | 0 | nao |
+| 160 | 1600 | 0.2090 | 0.0278 | 0.155 | 0.255 | 0.1035 | 0.2245 | 0.1060 | 17484 | 0 | nao |
+| 320 | 3200 | 0.2318 | 0.0376 | 0.170 | 0.300 | 0.1128 | 0.2460 | 0.1145 | 20089 | 0 | nao |
+| 640 | 6400 | 0.2420 | 0.0281 | 0.200 | 0.305 | 0.1247 | 0.2550 | 0.1265 | 21307 | 0 | nao |
+| 1280 | 12800 | 0.2552 | 0.0334 | 0.175 | 0.310 | 0.1293 | 0.2675 | 0.1320 | 21857 | 0 | nao |
+
+Limite de intervalo em cada degrau (S19), que sustenta a coluna `forcado?`:
+  A=20 h: Qmin(10d) = 0.1484 | Qmax(melhor rival, W=7) = +Inf | forcado: NAO
+  A=40 h: Qmin(10d) = -0.2793 | Qmax(melhor rival, W=3) = +Inf | forcado: NAO
+  A=80 h: Qmin(10d) = -0.5870 | Qmax(melhor rival, W=0.5) = +Inf | forcado: NAO
+  A=160 h: Qmin(10d) = -0.7772 | Qmax(melhor rival, W=0.5) = +Inf | forcado: NAO
+  A=320 h: Qmin(10d) = -0.8840 | Qmax(melhor rival, W=0.5) = +Inf | forcado: NAO
+  A=640 h: Qmin(10d) = -0.9408 | Qmax(melhor rival, W=0.5) = +Inf | forcado: NAO
+  A=1280 h: Qmin(10d) = -0.9701 | Qmax(melhor rival, W=0.5) = +Inf | forcado: NAO
+
+Distribuicao do argmax por degrau (S19), fracao sobre 4.000 seeds:
+  A=20 h: 0.5:0.007 1:0.005 2:0.008 3:0.060 5:0.226 7:0.321 10:0.372
+  A=40 h: 0.5:0.058 1:0.048 2:0.053 3:0.215 5:0.225 7:0.211 10:0.189
+  A=80 h: 0.5:0.172 1:0.163 2:0.170 3:0.166 5:0.128 7:0.104 10:0.099
+  A=160 h: 0.5:0.167 1:0.180 2:0.178 3:0.146 5:0.119 7:0.105 10:0.103
+  A=320 h: 0.5:0.161 1:0.172 2:0.175 3:0.134 5:0.126 7:0.119 10:0.113
+  A=640 h: 0.5:0.160 1:0.167 2:0.168 3:0.131 5:0.133 7:0.117 10:0.125
+  A=1280 h: 0.5:0.160 1:0.167 2:0.160 3:0.125 5:0.133 7:0.126 10:0.129
+
+## 7. A RESPOSTA — regra de leitura pre-registrada (secao 1.3 item 7 de RES-T-117)
+
+degraus com f19 < 0,50: 40h (0.4005), 80h (0.2025), 160h (0.2090), 320h (0.2318), 640h (0.2420), 1280h (0.2552)
+A* (menor degrau abaixo de 0,50): 40 h
+intervalo que encerra a travessia: [20; 40] h = [200x; 400x] o quantum de 0.1 h
+f19 nos extremos do intervalo: 0.6935 -> 0.4005
+f19 nao crescente nos sete degraus: NAO — subidas: 80h 0.2025 -> 160h 0.2090 ; 160h 0.2090 -> 320h 0.2318 ; 320h 0.2318 -> 640h 0.2420 ; 640h 0.2420 -> 1280h 0.2552
+f19 volta acima de 0,50 depois de A*: nao
+
+## 8. REFINAMENTO — 4 bisseccoes geometricas, secundario, nunca veredito
+
+| passo | [lo; hi] antes | ponto medido | f19 | argmax10 | abaixo de 0,50? | P25<0 |
+|--:|---|--:|--:|--:|:-:|--:|
+| 1 | [20.000; 40.000] | 28.284 | 0.6148 | 0.3013 | nao | 1414 |
+| 2 | [28.284; 40.000] | 33.636 | 0.5035 | 0.2440 | nao | 2512 |
+| 3 | [33.636; 40.000] | 36.680 | 0.4470 | 0.2137 | sim | 3178 |
+| 4 | [33.636; 36.680] | 35.125 | 0.4743 | 0.2293 | sim | 2841 |
+
+intervalo refinado: [33.636; 35.125] h = [336.4x; 351.3x] o quantum | largura 1.0443 (4.43%)
+erro binomial com 4000 sorteios em p=0,5: 0.0079
+passos em que |delta f19| ficou abaixo do erro binomial: nenhum
+
+## 9. C-seed — a escada inteira sobre um conjunto de seeds DISJUNTO (4.001..8.000)
+
+conferencia de identidade (medirBlocosDesloc com desloc=0 vs medirBlocos, A=20 h): IDENTICO (0.693500 vs 0.693500)
+
+| A (h) | f19 seeds 1..4000 | f19 seeds 4001..8000 | delta | abaixo de 0,50 (bloco 2)? |
+|--:|--:|--:|--:|:-:|
+| 20 | 0.6935 | 0.6927 | -0.0008 | nao |
+| 40 | 0.4005 | 0.3927 | -0.0078 | sim |
+| 80 | 0.2025 | 0.2102 | +0.0077 | sim |
+| 160 | 0.2090 | 0.2268 | +0.0178 | sim |
+| 320 | 0.2318 | 0.2385 | +0.0067 | sim |
+| 640 | 0.2420 | 0.2545 | +0.0125 | sim |
+| 1280 | 0.2552 | 0.2622 | +0.0070 | sim |
+
+A* no conjunto disjunto: 40 h | A* no conjunto principal: 40 h => MESMO DEGRAU
+maior |delta| entre os dois conjuntos, sobre os sete degraus: 0.0178 (erro binomial esperado ~0.0079)
+
+## 10. DIAGNOSTICO — os quatro regimes de calcularQ por W e por degrau (S19)
+
+pos = P25>0 (Q>=1, topo) | meio = P25<P75<0 (Q em (0;1]) | neg = P25<0<=P75 (Q<=0, fim) | zero = P25==0 (Q=Inf, primeiro) | nulo = serie vazia
+Contagens sobre 4.000 seeds por celula. `RC-T-115` achado 2 mede que RES-T-115 descartou esta informacao.
+
+A = 20 h (200x o quantum):
+| W | pos | meio | neg | zero | nulo |
+|--:|--:|--:|--:|--:|--:|
+| 0.5 | 4000 | 0 | 0 | 0 | 0 |
+| 1 | 4000 | 0 | 0 | 0 | 0 |
+| 2 | 4000 | 0 | 0 | 0 | 0 |
+| 3 | 4000 | 0 | 0 | 0 | 0 |
+| 5 | 4000 | 0 | 0 | 0 | 0 |
+| 7 | 3973 | 0 | 27 | 0 | 0 |
+| 10 | 3748 | 0 | 252 | 0 | 0 |
+
+A = 40 h (400x o quantum):
+| W | pos | meio | neg | zero | nulo |
+|--:|--:|--:|--:|--:|--:|
+| 0.5 | 4000 | 0 | 0 | 0 | 0 |
+| 1 | 4000 | 0 | 0 | 0 | 0 |
+| 2 | 4000 | 0 | 0 | 0 | 0 |
+| 3 | 3976 | 0 | 24 | 0 | 0 |
+| 5 | 3174 | 6 | 820 | 0 | 0 |
+| 7 | 2697 | 32 | 1271 | 0 | 0 |
+| 10 | 2337 | 87 | 1576 | 0 | 0 |
+
+A = 80 h (800x o quantum):
+| W | pos | meio | neg | zero | nulo |
+|--:|--:|--:|--:|--:|--:|
+| 0.5 | 2992 | 41 | 967 | 0 | 0 |
+| 1 | 3073 | 20 | 907 | 0 | 0 |
+| 2 | 3060 | 34 | 906 | 0 | 0 |
+| 3 | 2350 | 86 | 1564 | 0 | 0 |
+| 5 | 1857 | 159 | 1984 | 0 | 0 |
+| 7 | 1566 | 239 | 2195 | 0 | 0 |
+| 10 | 1425 | 291 | 2284 | 0 | 0 |
+
+A = 160 h (1600x o quantum):
+| W | pos | meio | neg | zero | nulo |
+|--:|--:|--:|--:|--:|--:|
+| 0.5 | 1822 | 255 | 1923 | 0 | 0 |
+| 1 | 1935 | 241 | 1824 | 0 | 0 |
+| 2 | 1861 | 237 | 1902 | 0 | 0 |
+| 3 | 1470 | 304 | 2226 | 0 | 0 |
+| 5 | 1257 | 384 | 2359 | 0 | 0 |
+| 7 | 1110 | 437 | 2453 | 0 | 0 |
+| 10 | 1061 | 476 | 2463 | 0 | 0 |
+
+A = 320 h (3200x o quantum):
+| W | pos | meio | neg | zero | nulo |
+|--:|--:|--:|--:|--:|--:|
+| 0.5 | 1287 | 494 | 2219 | 0 | 0 |
+| 1 | 1392 | 489 | 2119 | 0 | 0 |
+| 2 | 1321 | 495 | 2184 | 0 | 0 |
+| 3 | 1091 | 492 | 2417 | 0 | 0 |
+| 5 | 1004 | 520 | 2476 | 0 | 0 |
+| 7 | 926 | 568 | 2506 | 0 | 0 |
+| 10 | 890 | 567 | 2543 | 0 | 0 |
+
+A = 640 h (6400x o quantum):
+| W | pos | meio | neg | zero | nulo |
+|--:|--:|--:|--:|--:|--:|
+| 0.5 | 1070 | 664 | 2266 | 0 | 0 |
+| 1 | 1131 | 629 | 2240 | 0 | 0 |
+| 2 | 1057 | 674 | 2269 | 0 | 0 |
+| 3 | 903 | 618 | 2479 | 0 | 0 |
+| 5 | 889 | 628 | 2483 | 0 | 0 |
+| 7 | 823 | 643 | 2534 | 0 | 0 |
+| 10 | 820 | 644 | 2536 | 0 | 0 |
+
+A = 1280 h (12800x o quantum):
+| W | pos | meio | neg | zero | nulo |
+|--:|--:|--:|--:|--:|--:|
+| 0.5 | 965 | 766 | 2269 | 0 | 0 |
+| 1 | 1022 | 709 | 2269 | 0 | 0 |
+| 2 | 930 | 769 | 2301 | 0 | 0 |
+| 3 | 814 | 688 | 2498 | 0 | 0 |
+| 5 | 834 | 672 | 2494 | 0 | 0 |
+| 7 | 794 | 686 | 2520 | 0 | 0 |
+| 10 | 784 | 676 | 2540 | 0 | 0 |
+
+## 11. VEREDITO CONTRA O CRITERIO DE MORTE
+
+estatistica governante: S19, M1, fracao de argmax INADMISSIVEL por C2, 4000 seeds por degrau
+limiar pre-registrado: < 0,50 em algum degrau ate 1.280 h
+CRITERIO DE MORTE: nao dispara
+A* = 40 h = 400x o quantum de 0.1 h; intervalo [20; 40] h = [200x; 400x]
+intervalo refinado: [33.636; 35.125] h = [336.4x; 351.3x] o quantum
+controles: verbatim114 OK | verbatim115 OK | GT4a OK | GT4b OK | GT5 OK | RC-T-115 achado 1 REPRODUZIDO | C-seed OK
+tempo total: 3.6 s | node v26.7.0 | win32/x64
+
+* W = 0,5d marcado em toda tabela em que aparece (RC-T-106 achado 3, herdado).

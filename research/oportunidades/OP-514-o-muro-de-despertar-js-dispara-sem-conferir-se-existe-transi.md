@@ -5,7 +5,7 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: residuo-de-conserto
-estado: aberta
+estado: encerrada
 origem: Z-022, rodada de zelador de agente-1 em 2026-08-31
 papel_alvo: diretor
 criado_em: 2026-08-31
@@ -120,4 +120,20 @@ decidir.
 
 ## Decisao
 
-<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+**Encerrada em 2026-08-31, sem pesquisa nova.** O desenho passou a distinguir prova de
+esgotamento de mera telemetria. Depois de lease, posse e guardas de separacao aceitarem o ator
+corrente, duas ordens anteriores sem transicao ficam visiveis em
+`tentativas_sem_progresso`, mas nao substituem a ordem normal por uma escalada. Falta de ator
+continua chegando ao diretor somente pela faixa de esgotamento, que enumera atores barrados.
+
+A ordem de escalada ganhou `tipo_ordem: escalada_esgotamento`, e `--reservar` nao a grava
+novamente em `tentativas.jsonl`. O dry-run real
+`node research/ferramentas/tarefas.js transition --root research/tarefas --id T-120 --status
+em_conformidade --ator agente-1 --reason "conferencia sem escrita de OP-514" --dry-run true`
+retornou `ok: true`, sem escrita. Os testes focados `OP-099/OP-514` e `esgotamento: nao
+esconde...` passaram: o primeiro serve uma tarefa equivalente no papel normal apesar de dois
+nomes no historico; o segundo prova byte a byte que servir a escalada nao acrescenta linha ao
+ledger.
+
+As vizinhas `OP-099`, `OP-404`, `OP-475`, `OP-476`, `OP-497` e `OP-498` ja estavam encerradas;
+foram preservadas como causas adjacentes, nao reencerradas nem contadas de novo.

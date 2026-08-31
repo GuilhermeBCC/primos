@@ -2832,13 +2832,10 @@ test("OP-434: congelamento barra estoque de pesquisa e preserva plataforma", asy
   assert.equal(liberada.ordem.tarefa, "T-434", "encerrar a sentinela volta a liberar o estoque");
 });
 
-// OP-099 (medido em 2026-08-15, T-038): o ramo do muro em `selecionar()` fazia `return` em vez
-// de `recusadas.push(...) + continue`, ao contrario dos quatro filtros vizinhos (lease,
-// ator_entrega, ator_montagem, ator_revisao) — e por isso ESCONDIA a fila inteira atras de
-// uma ordem que, na `T-038` real, nenhum ator conseguia executar. Reproduzido ANTES: com dois
-// atores ja tendo batido em T-996 (em_revisao), um terceiro ator recebia `T-996 / diretor`
-// mesmo com `T-997` (mesma faixa, zero tentativas) servivel logo atras.
-test("OP-099: o muro recusa e segue a fila em vez de esconde-la atras de uma ordem impossivel", async () => {
+// OP-099 retirou o `return` que escondia a fila; OP-514 completou o conserto: a contagem de
+// ordens servidas nao substitui as guardas de elegibilidade nem transforma trabalho normal
+// em ordem de diretor. A candidata prioritaria continua sendo servida, agora no papel real.
+test("OP-099/OP-514: historico sem progresso nao vira ordem impossivel de diretor", async () => {
   const raiz = fs.mkdtempSync(path.join(os.tmpdir(), "research-op099-"));
   const root = path.join(raiz, "tarefas");
   fs.mkdirSync(root, { recursive: true });
@@ -2857,13 +2854,13 @@ test("OP-099: o muro recusa e segue a fila em vez de esconde-la atras de uma ord
       "",
     ].join("\n"));
 
-    // Terceiro ator: dois ja bateram em T-996 em 'em_revisao'. Antes do conserto, isto
-    // devolvia `T-996 / diretor` (ordem que ninguem executava). Agora recusa T-996, nomeia o
-    // motivo, e serve T-997 — que é a candidata seguinte na MESMA faixa.
-    const r3 = await despertar({ root, ator: "a3", reservar: true });
-    assert.equal(r3.ordem.tarefa, "T-997");
+    // Dois nomes no historico nao provam que a aresta atual esteja bloqueada. O terceiro
+    // recebe T-996 no papel real e ve a telemetria; T-997 nao precisa furar a prioridade.
+    const r3 = await despertar({ root, ator: "a3" });
+    assert.equal(r3.ordem.tarefa, "T-996");
     assert.equal(r3.ordem.papel, "revisor-critico");
-    assert.ok(r3.recusadas.some((r) => r.id === "T-996" && /muro/.test(r.motivo)), "o muro fica nomeado em recusadas, nao silenciado");
+    assert.deepEqual(r3.ordem.tentativas_sem_progresso, ["a1", "a2"]);
+    assert.ok(!r3.recusadas.some((r) => r.id === "T-996"), "tarefa elegivel nao e recusada por telemetria");
   } finally {
     fs.rmSync(raiz, { recursive: true, force: true });
   }
@@ -2997,7 +2994,7 @@ test("OP-158: transcreve nivel_rigor e status_global declarados dentro da mesma 
   assert.ok(!achados.includes("Status do resultado:"), "rotulo vazio nao deve reaparecer");
 });
 
-test("muro: nao esconde a fila servivel, E chega ao diretor quando nao ha o que servir", async () => {
+test("esgotamento: nao esconde a fila servivel, chega ao diretor e nao se realimenta", async () => {
   const raiz = fs.mkdtempSync(path.join(os.tmpdir(), "research-muro-diretor-"));
   const root = path.join(raiz, "tarefas");
   fs.mkdirSync(root, { recursive: true });
@@ -3031,11 +3028,14 @@ test("muro: nao esconde a fila servivel, E chega ao diretor quando nao ha o que 
     fs.rmSync(path.join(root, "T-801"), { recursive: true, force: true });
     // O ator tem de estar ENTRE os barrados para a tarefa ser declarada esgotada para ele:
     // anunciar "sem ator elegivel" a quem e elegivel foi o defeito de 26/ago.
+    const tentativasAntes = fs.readFileSync(path.join(root, "T-800", "tentativas.jsonl"), "utf8");
     const quarto = await despertar({ root, ator: "agente-1", reservar: true });
     assert.equal(quarto.ordem.tarefa, "T-800");
     assert.equal(quarto.ordem.papel, "diretor");
     assert.equal(quarto.ordem.proximo_estado, null, "reservar nao pode julgar qual saida cabe");
     assert.match(quarto.ordem.porque, /agente-1, agente-2/);
+    assert.equal(quarto.ordem.tipo_ordem, "escalada_esgotamento");
+    assert.equal(fs.readFileSync(path.join(root, "T-800", "tentativas.jsonl"), "utf8"), tentativasAntes, "servir a escalada nao grava uma tentativa nova no estado que diagnosticou");
   } finally {
     fs.rmSync(raiz, { recursive: true, force: true });
   }

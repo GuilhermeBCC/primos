@@ -351,6 +351,79 @@ def resumo(rel: dict, custo: dict) -> dict:
     }
 
 
+RAIZ_PROJETO = Path(__file__).resolve().parents[3]
+CITACAO = re.compile(r"^citation:(?P<caminho>[^#]+?)(?:#L(?P<ini>\d+)(?:-L(?P<fim>\d+))?)?$")
+
+
+class CitacaoQuebrada(Exception):
+    """Citação que não resolve. Aborta a corrida antes de o motor ver o problema."""
+
+
+def conferir_citacoes(metodos: list, raiz: Path | None = None) -> dict:
+    """Confere que cada `citation:` resolve, ANTES de entregar o problema ao motor.
+
+    POR QUE ISTO EXISTE. Até 2026-08-31 o driver carregava a citação pelo caminho sem
+    abrir o arquivo. Um `caso.json` com citação para linha inexistente, ou para arquivo
+    que não existe, devolvia `plan_found` igual — medido em `T-134` e registrado em
+    `OP-528`. O veredito ficava sem lastro nenhum: nem a verdade do efeito, nem sequer a
+    existência da fonte.
+
+    O QUE ELA GARANTE: que o arquivo citado existe, e que o intervalo de linhas cabe
+    dentro dele. Nada além disso.
+
+    O QUE ELA **NÃO** GARANTE, e o limite é o ponto: **não confere que a linha citada
+    sustenta o efeito declarado.** O veredito do motor continua invariante à verdade do
+    que se declara — `motor.py` compara conjuntos de strings, e trocar a fórmula por uma
+    falsa devolve `plan_found` idêntico (reproduzido em `RC-T-126` e em `T-134`). Conferir
+    existência move o veredito de "cadeia bem formada" para "cadeia bem formada e
+    ancorada". Não o move para "claim sustentado", e ler assim seria trocar um lastro
+    falso por outro.
+
+    Julgar sentido é outra coisa: exige leitor, e hoje isso quer dizer modelo de
+    linguagem, com custo e com o corpus inteiro exposto. Fica fora de propósito — este
+    driver é determinístico e continua sendo.
+
+    RECUSA, não aviso. Avisar e continuar produziria exatamente o `plan_found` sem lastro
+    que esta conferência existe para impedir.
+    """
+    base = Path(raiz) if raiz else RAIZ_PROJETO
+    quebradas, conferidas = [], 0
+    for m in metodos:
+        for ref in m.get("evidence", []):
+            texto = str(ref)
+            # `claim:0` e afins são referências que o próprio motor gera; não são citação.
+            if not texto.startswith("citation:"):
+                continue
+            casado = CITACAO.match(texto)
+            if not casado:
+                quebradas.append(f"{m['id']}: citacao malformada: {texto!r}")
+                continue
+            caminho = casado.group("caminho").strip()
+            alvo = (base / caminho).resolve()
+            if not alvo.is_file():
+                quebradas.append(f"{m['id']}: arquivo citado nao existe: {caminho}")
+                continue
+            conferidas += 1
+            if casado.group("ini") is None:
+                continue
+            ini = int(casado.group("ini"))
+            fim = int(casado.group("fim") or casado.group("ini"))
+            total = len(alvo.read_text(encoding="utf-8", errors="replace").splitlines())
+            if ini < 1:
+                quebradas.append(f"{m['id']}: linha inicial invalida ({ini}) em {caminho}")
+            elif ini > fim:
+                quebradas.append(f"{m['id']}: intervalo invertido L{ini}-L{fim} em {caminho}")
+            elif fim > total:
+                quebradas.append(f"{m['id']}: intervalo L{ini}-L{fim} passa do fim de {caminho} ({total} linhas)")
+    if quebradas:
+        raise CitacaoQuebrada(
+            "citacao(oes) que nao resolvem, e a corrida NAO roda com elas:"
+            + chr(10) + chr(10).join("  - " + q for q in quebradas))
+    return {"conferidas": conferidas,
+            "garante": "arquivo existe e intervalo de linhas cabe nele",
+            "nao_garante": "que a linha citada sustente o efeito declarado"}
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("entrada", help="JSON com corpus, metodos, destino e criterio")
@@ -364,6 +437,8 @@ def main(argv=None) -> int:
     e = json.loads(Path(args.entrada).read_text(encoding="utf-8"))
     metodos = [metodo(m["id"], m["rotulo"], m["pre"], m["efeitos"],
                       m["evidencia"], m.get("apaga")) for m in e["metodos"]]
+    # Na PORTA: antes de montar o problema, antes de o motor ver qualquer coisa.
+    citacoes = conferir_citacoes(metodos)
     prob = problema(e["enunciado"], e["corpus"], metodos, e["criterio"],
                     limites=e.get("limites"))
     params = parametros(*[tuple(p) for p in e.get("parametros", [["dominio", "primos"]])])
@@ -382,6 +457,9 @@ def main(argv=None) -> int:
     escreve(saida / "entrada" / "contrato.json", contr)
     r = resumo(rel, custo)
     r["auditor"] = {"codigo": codigo, "veredito": veredito}
+    # O veredito CARREGA o fato: um `plan_found` que nao diz que as citacoes foram
+    # conferidas nao vale mais que o de ontem.
+    r["citacoes"] = citacoes
     escreve(saida / "saida" / "resumo.json", r)
     (saida / "relatorio.json").write_text(
         json.dumps(rel, ensure_ascii=False, separators=(",", ":")), encoding="utf-8", newline="\n")
@@ -391,6 +469,7 @@ def main(argv=None) -> int:
     print(f"search_exhaustive {r['search_exhaustive']}   {r['termination_reason']}")
     print(f"passos            {r.get('atomic_steps')}")
     print(f"toca_conjectural  {r['toca_conjectural']}")
+    print(f"citacoes          {citacoes['conferidas']} conferida(s) — {citacoes['nao_garante']} NAO e conferido")
     print(f"obstaculos        {len(r.get('blocking_frontier') or [])}")
     print(f"auditor           {codigo} {veredito if codigo else 'verificado'}")
     print(f"motor             {VERSAO_ID}  {r['engine_sha256'][:12]}  epoca {r['verdict_epoch']}")

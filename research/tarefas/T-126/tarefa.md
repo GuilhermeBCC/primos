@@ -4,14 +4,14 @@ tipo_documento: operacao.tarefa
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tarefa_id: T-126
-estado_operacional: criada
+estado_operacional: contexto_pendente
 papel: agente-cientifico
 lab: LAB-SATO-TATE-VERTICAL-CLIQUES
 classe: migracao
 prioridade: 1
 criterio_de_morte: (a) MEDICAO NOVA: se qualquer uma das quatro secoes ausentes so puder ser preenchida rodando experimento que ainda nao existe no repositorio, a tarefa FALHA por criterio proprio e declara QUAL secao e por que — porque entao "completar dossie" nao e trabalho de redacao e a estimativa para os 69 muda de natureza. (b) DIVERGENCIA: se, depois de completo, `node research/ferramentas/migrar.js compare-claim --claim C-074` deixar de devolver `ok: true`, o dossie passou a divergir do legado e o conserto nao vale. (c) CLASSIFICACAO INVENTADA: se completar exigir atribuir `rigor`, `estado_epistemico` ou `originalidade` que nenhuma medicao sustenta, a tarefa para e registra — atribuir classificacao sem lastro e o que a fase `preparada` existe para impedir.
 criado_em: 2026-08-31T20:51:14.899Z
-atualizado_em: 2026-08-31T20:51:14.899Z
+atualizado_em: 2026-08-31T20:58:41.526Z
 ---
 
 # T-126 — piloto: completar o dossie de C-074 as 7 secoes do schema e medir quanto custa, para dimensionar os outros 69
@@ -56,16 +56,47 @@ nao inventar.
 4. FERRAMENTA DE BUSCA, se ajudar a achar artefato: existe indice RAG local,
 `node research/ferramentas/rag-piloto.js buscar --papel <voce> --consulta "<pergunta>" --top 6`.
 E busca, nao autoridade: o que ele devolve tem de ser conferido no arquivo antes de virar
-evidencia. O harness de descoberta (`research/ferramentas/harness/motor.py`) NAO e para esta
-tarefa — ele procura ROTA para destino nao alcancado, e aqui o destino ja foi alcancado e
-verificado. Usa-lo aqui seria procurar caminho para onde ja se chegou.
+evidencia.
 
-5. MEDIR E DECLARAR, que e o produto desta tarefa tanto quanto o dossie: quanto tempo levou,
+5. HARNESS DE DESCOBERTA — use, e e passo obrigatorio desta tarefa.
+`research/ferramentas/harness/motor.py`. Ele nao serve so para achar rota nova: serve para
+CONFERIR descoberta. O modo e o do piloto de 2026-08-26 (`.rag/harness-piloto/caso.json`):
+o `corpus` recebe o estado da arte como asercoes declaradas, `metodos` recebe cada passo com
+`pre`, `efeitos` e `evidencia` em forma `citation:<arquivo>#L..-L..`, e `destino`/`criterio`
+recebem O CLAIM. Rode com
+`python research/ferramentas/harness/motor.py <caso>.json --saida <pasta>`.
+
+Para `C-074` o destino e a forma fechada, e o corpus e o estado da arte que o proprio claim
+declara (Evans-Pulham-Sheehan 1981) mais a contagem propria de `T-095`. O que o veredito
+significa, e aqui nao ha margem para arredondar:
+
+- `plan_found` = existe cadeia de metodos declarados que fecha o claim. E o que a secao
+  `Resultado esperado e obtido` do dossie passa a poder citar;
+- `no_verified_path` com `frontier_exhausted` = **nenhuma rota DECLARADA fechou o destino**, e
+  isso e **candidato a retratacao**, nao retratacao. O limite e do corpus que voce mesmo
+  declarou: corpus pobre produz fronteira exaurida sem que o claim tenha nada de errado.
+
+DUAS CAUTELAS QUE O PROPRIO PROJETO JA MEDIU, e que a entrega tem de respeitar por escrito
+(`research/schemas/execucao.schema.md`, secao "Vocabularios fechados"):
+
+- **`plan_found` sozinho engana.** A regra do motor e evidencia NAO-VAZIA, nao evidencia boa:
+  no piloto uma corrida chegou ao destino por um unico passo marcado `conjectural:` e o motor
+  aceitou. Declare `toca_conjectural` e diga quais passos sao;
+- **`blocking_frontier` vazio nao e "achei o que falta".** O proponente e deterministico e so
+  oferece passo que um metodo declarado sustenta, logo nunca propoe passo que falhe e
+  **nunca gera obstaculo** — no piloto, duas corridas terminaram em `frontier_exhausted` com
+  ZERO obstaculos. Nomear o que falta exigiria um proponente que TENTE, e o motor nao e isso.
+
+Se der `no_verified_path` para `C-074` — um claim `CONFIRMED` com reproducao propria em 39
+primos —, isso e ACHADO e vai na entrega com o `caso.json` junto, para outro ator repetir. Nao
+retrate nada: retratar e ato de outro papel, e o veredito e relativo ao corpus declarado.
+
+6. MEDIR E DECLARAR, que e o produto desta tarefa tanto quanto o dossie: quanto tempo levou,
 quantas fontes precisou abrir, quais secoes foram baratas e quais foram caras, e o que dessa
 experiencia se generaliza para os outros 69 e o que NAO se generaliza (`C-074` tem `T-095`
 atras dele; a maioria nao tem).
 
-6. CONFERIR ao fim: `node research/ferramentas/migrar.js compare-claim --claim C-074` tem de
+7. CONFERIR ao fim: `node research/ferramentas/migrar.js compare-claim --claim C-074` tem de
 continuar `ok: true`, e `node research/ferramentas/validar.js` tem de passar.
 
 O QUE NAO FAZER: NAO mudar a fase de `C-074` para `migrada` — transferir autoridade e ato do

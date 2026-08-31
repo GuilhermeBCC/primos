@@ -4,13 +4,13 @@ tipo_documento: operacao.tarefa
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tarefa_id: T-127
-estado_operacional: criada
+estado_operacional: contexto_pendente
 papel: agente-cientifico
 classe: migracao
 prioridade: 1
 criterio_de_morte: (a) se `node research/ferramentas/migrar.js prepare-claim` abortar para qualquer um dos 8 por motivo que nao seja classificacao ausente, a tarefa FALHA e registra o motivo — porque ai a ferramenta de preparacao tem defeito e preparar a mao seria fabricar artefato de migracao. (b) se, para qualquer um dos 8, a classificacao exigida (`--tipo-enunciado`, `--rigor`, `--originalidade`, `--modos`) nao puder ser derivada do que o `REGISTRY` e os artefatos citados declaram, aquele claim NAO e preparado e entra na entrega como pendencia nomeada, com o que faltou. Preparar 6 e declarar 2 pendentes e desfecho legitimo; preparar 8 inventando classificacao para 2 nao e.
 criado_em: 2026-08-31T20:51:14.923Z
-atualizado_em: 2026-08-31T20:51:14.923Z
+atualizado_em: 2026-08-31T20:58:41.725Z
 ---
 
 # T-127 — preparar dossie para os 8 claims do REGISTRY que nao tem equivalente nenhum em research/evidencias/brain
@@ -47,6 +47,14 @@ escopo correto esta na celula, ja corrigido, e e mais estreito que o enunciado a
 (2) `C-020` teve a celula `Evidencia` reescrita em 2026-08-21 e o achado 3 de `RC-C-020`
 continua de pe: o verbo "governa" afirma causalidade que evidencia de correlacao nao autoriza —
 isso limita `estado_epistemico`, e esta escrito na propria celula.
+
+HARNESS, e o limite dele NESTA tarefa: `research/ferramentas/harness/motor.py` confere claim
+dando o estado da arte como `corpus` e o claim como `destino`, e `no_verified_path` e candidato
+a retratacao. Isso vale, e NAO e desta tarefa: preparar e TRANSCREVER o legado verbatim, e um
+veredito do harness nao pode mudar o que se transcreve — mudaria, e ai a fase `preparada`
+deixaria de ser verbatim. Se voce rodar por conta propria e der `no_verified_path` em algum dos
+8, registre como oportunidade e seja explicito que e relativo ao corpus declarado; a decisao de
+retratar e de outro papel, na fase `migrada`.
 
 ENTRADAS POR CAMINHO: `fontes-legadas/brain/REGISTRY.md` (as 8 linhas);
 `research/schemas/evidencia.schema.md`; `research/taxonomia/enunciados.md`;

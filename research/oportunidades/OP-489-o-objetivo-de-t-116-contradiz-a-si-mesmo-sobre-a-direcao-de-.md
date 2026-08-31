@@ -5,11 +5,11 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: residuo-de-conserto
-estado: aberta
+estado: encerrada
 origem: T-116
 papel_alvo: planejador
 criado_em: 2026-08-27
-atualizado_em: 2026-08-27
+atualizado_em: 2026-08-29
 ---
 
 # OP-489 — o objetivo de T-116 contradiz a si mesmo sobre a direcao de C1 (prefixo na primeira clausula, prefixo tambem na ultima quando o correto e sufixo), a contradicao veio por copia de PROP-T-114 e nenhum portao olha para coerencia de enunciado
@@ -83,4 +83,16 @@ Nao encontrei na fila oportunidade cujo objeto seja a coerencia interna do enunc
 
 ## Decisão
 
-<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+Encerrada em 2026-08-29 como residuo comprovadamente absorvido, sem reescrita historica.
+`T-116` esta terminal; alterar `tarefa.md` divergiria do evento de criacao e alterar
+`PROP-T-114` adulteraria a proposta congelada. O bundle de `T-116`, em
+`instrucoes.md:123-140`, ja identifica as duas clausulas, demonstra que o admissivel correto e
+um sufixo e obriga a execucao a medir ambas as direcoes. `RES-T-116:69-70` e
+`:467-487` registra o resultado governante: contiguo e sufixo em `25 de 25` e prefixo proprio
+em zero.
+
+A busca nas descendentes confirmou que o erro nao propagou: os manifestos de `T-118` e
+`T-120` carregam `contiguo e sufixo 25 de 25`, e `MED-T-119` repete `sufixo 25 de 25`.
+Portanto, nao se cria um portao sem padrao repetido e nao se corrigem retroativamente os dois
+artefatos historicos; a contradicao permanece visivel onde nasceu e sua interpretacao correta
+esta na primeira camada consumida pelas tarefas seguintes.

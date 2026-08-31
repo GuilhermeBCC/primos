@@ -1,0 +1,265 @@
+# MED-T-123 — empates exatos no topo da ordenacao, e quantos vereditos dependem de C3
+
+Gerado por `outbox/codigo/medir-empates-desempate.js`. Entrada unica: a cadeia congelada.
+cadeia: 1296 linhas, 57505 B, sha256 af09e376d2f07ffbab1f9d68e6119b2cc9cde05dadb615c32c02f9bc13ca2919 — **CONFERE** (o programa aborta se divergir)
+pre-registro congelado antes do primeiro numero: sha256 49441a2d0ed995b9522bdd4d2d5e619201588d022fe4f5c0b69b8e1d387afef5
+piso de C1: 10 (RES-T-106 sec. 1.4, FIXO nesta tarefa) | grade de W: {0.5, 1, 2, 3, 5, 7, 10} d
+
+A resolucao GOVERNANTE aqui e **1 casa** (FATOR 10), que e a publicada pela linhagem e a
+unica que o criterio de morte julga. A de 3 casas entra so na secao 5 (pergunta Q4).
+
+## 0. GROUND TRUTH — grade primaria, 68 celulas de T-114 + 14 celulas de C1 = 82
+
+estados obtidos:    criada / criada / criada / contexto_pendente / contexto_pendente
+estados publicados: criada / criada / criada / contexto_pendente / contexto_pendente
+
+| W (d) | n obtido | n pub | cob.med. | pub | A obt | pub | **Q obt** | **pub** | m | pub | medN | pub | C1 | pub |
+|--:|---|---|--:|--:|--:|--:|--:|--:|--:|--:|--:|--:|:-:|:-:|
+| 0.5 * | 6/6/0/0/0 | 6/6/0/0/0 | 0.000 | 0.000 | 3.2 | 3.2 | **1.71** | **1.71** | 2 | 2 | 0 | 0 | ABAIXO | ABAIXO |
+| 1 | 9/14/6/0/0 | 9/14/6/0/0 | 0.059 | 0.059 | 2.7 | 2.7 | **1.74** | **1.74** | 3 | 3 | 6 | 6 | ABAIXO | ABAIXO |
+| 2 | 18/23/20/6/0 | 18/23/20/6/0 | 0.198 | 0.198 | 8.2 | 8.2 | **3.75** | **3.75** | 4 | 4 | 18 | 18 | ok | ok |
+| 3 | 28/32/29/21/6 | 28/32/29/21/6 | 0.287 | 0.287 | 9.1 | 9.1 | **3.13** | **3.13** | 5 | 5 | 28 | 28 | ok | ok |
+| 5 | 36/47/48/44/36 | 36/47/48/44/36 | 0.450 | 0.450 | 1.8 | 1.8 | **1.07** | **1.07** | 5 | 5 | 44 | 44 | ok | ok |
+| 7 | 56/69/56/54/50 | 56/69/56/54/50 | 0.554 | 0.554 | 2 | 2 | **1.60** | **1.60** | 5 | 5 | 56 | 56 | ok | ok |
+| 10 | 77/91/88/77/76 | 77/91/88/77/76 | 0.871 | 0.871 | 2.5 | 2.5 | **2.15** | **2.15** | 5 | 5 | 77 | 77 | ok | ok |
+
+**celulas conferidas: 82 | iguais: 82 | divergentes: 0**
+
+admissivel por C1 na grade primaria: {2, 3, 5, 7, 10}
+argmax de Q (cheia) = 2 | segundo = 3 | os dois admissiveis por C1: SIM
+argmax de A (cheia) = 3 | segundo = 2   (RES-T-116: argmax 3, segundo 2)
+
+A grade primaria e do conjunto DEFINIDOR e NAO conta entre as 25 (Instrucoes sec. 11).
+
+## 1. As 25 grades e a conferencia contra o conjunto DEFINIDOR
+
+grades medidas: 25 (G1, G2, G3 e S1..S22)
+grades inteiramente contidas no DEFINIDOR: **NENHUMA** (RES-T-114 sec. 2.2: NENHUMA)
+
+## 2. POS_A, POS_Q e a intersecao a 1 casa — cross-check obrigatorio por NOME
+
+| conjunto | medido aqui | publicado (RES-T-118 sec. 3) | bate? |
+|---|--:|--:|:-:|
+| POS_A | 14 | 14 | SIM |
+| POS_Q | 14 | 14 | SIM |
+| INTERSECAO | 12 | 12 | SIM |
+
+POS_A medido: G3, S6, S7, S8, S9, S10, S11, S12, S13, S14, S15, S16, S17, S22
+POS_A publicado (constante POS_A_PUBLICADO): G3, S6, S7, S8, S9, S10, S11, S12, S13, S14, S15, S16, S17, S22
+diferenca por NOME contra o publicado: NENHUMA
+POS_Q medido: G3, S1, S5, S6, S7, S8, S11, S12, S13, S14, S15, S16, S17, S22
+INTERSECAO medida: G3, S6, S7, S8, S11, S12, S13, S14, S15, S16, S17, S22
+saturadas sob C1 (admissiveis = 7 de 7): G1, S18, S19, S20, S21 (RES-T-116 sec. 3: G1, S18, S19, S20, S21)
+
+## 3. Ground truth da VARREDURA DE EMPATES — as duas conferencias nomeadas
+
+### 3.1 O empate de `S20` sob `Q`, fora do topo (RES-T-115 sec. 2.3, RES-T-114 sec. 7.2)
+
+ordenacao de Q em S20: 10d=1.4045 > 7d=1.3227 > 5d=1.3106 > 0.5d=1.1174 > 1d=1.0617 > 2d=1.0617 > 3d=1.0000
+empate encontrado nas posicoes 5 e 6: W = {1, 2}, Q = 1.0616740088105727
+publicado: Q(1) = Q(2) = 1.0616740088105727 nas posicoes 5 e 6 — **BATE**
+
+### 3.2 `G3` sob `A` no topo (RES-T-120 sec. 4.1)
+
+A(W) em G3, ordem decrescente: 1d=505.0000 > 2d=505.0000 > 3d=505.0000 > 0.5d=72.1429 > 5d=4.2414 > 10d=3.9683 > 7d=3.0722
+grupo empatado no topo: W = {1, 2, 3} (tamanho 3), valor 505.0000
+C3 escolhe W = 1; C1 o admite? NAO
+publicado: A(1d) = A(2d) = A(3d) = 505,0000, grupo de TRES, C3 escolhe W = 1 que C1 reprova — **BATE**
+
+## 4. O RESULTADO — Q1, Q2 e Q3 nas quatro formas, a 1 casa
+
+### 4.1 Q1 — quantos dos 25 pares por forma tem empate exato NO TOPO
+
+| forma | governa? | com empate no topo | de | quais (tamanho do grupo) |
+|---|:-:|--:|--:|---|
+| A cheia | **SIM** | **1** | 25 | G3(3) |
+| A arred(1) | nao | **1** | 25 | G3(3) |
+| Q cheia | **SIM** | **0** | 25 | NENHUMA |
+| Q arred(2) | nao | **0** | 25 | NENHUMA |
+
+**Q1 somando as duas estatisticas: forma CHEIA = 1 de 50 pares; forma ARREDONDADA = 1 de 50.**
+predicao P2 (arredondada ESTRITAMENTE maior que cheia): **FALSEADA** (1 contra 1)
+
+Replicacao de `RC-T-120` achado 2, que publica 1 de 50 pares com margem `0,000%` em P1:
+pares com margem 1o-x-2o EXATAMENTE 0,000% nas formas cheias: **1 de 50** — G3 sob A
+bate com RC-T-120 achado 2 (1 de 50, G3 sob A)? **SIM, replica**
+
+### 4.2 Q2 — como cada grupo empatado se classifica sob `C1`
+
+Classes (pre-registro 3.4): HOM-REPROVADO e HOM-ADMITIDO nao dependem de C3 — qualquer
+desempate da o mesmo veredito. So MISTO faz o veredito depender da convencao.
+
+| forma | grade | grupo (W) | tam | valor | C1 admite | C1 reprova | classe | C3 escolhe | veredito C3 | veredito rival (W maior) | depende de C3 |
+|---|---|---|--:|--:|---|---|---|--:|:-:|:-:|:-:|
+| A cheia | G3 | {1, 2, 3} | 3 | 505.0000 | {2, 3} | {1} | **MISTO** | 1 | POS | neg | **SIM** |
+| A arred(1) | G3 | {1, 2, 3} | 3 | 505.0000 | {2, 3} | {1} | **MISTO** | 1 | POS | neg | **SIM** |
+
+- A cheia: MISTO 1, HOM-REPROVADO 0, HOM-ADMITIDO 0
+- A arred(1): MISTO 1, HOM-REPROVADO 0, HOM-ADMITIDO 0
+- Q cheia: MISTO 0, HOM-REPROVADO 0, HOM-ADMITIDO 0
+- Q arred(2): MISTO 0, HOM-REPROVADO 0, HOM-ADMITIDO 0
+
+### 4.3 Q3 — quantos vereditos de POS_A e POS_Q DEPENDEM do desempate
+
+| forma | grades positivas | dessas, decididas por C3 | quais | episodios (RC-T-107 achado 1) |
+|---|--:|--:|---|---|
+| A cheia | 14 | **1** | G3 | 1 (0 bloco(s) S + 1 outra(s)) |
+| A arred(1) | 14 | **1** | G3 | 1 (0 bloco(s) S + 1 outra(s)) |
+| Q cheia | 14 | **0** | VAZIO | 0 |
+| Q arred(2) | 14 | **0** | VAZIO | 0 |
+
+**Q3 GOVERNANTE (formas cheias): 1 vereditos positivos dependem de C3 — 1 sob A, 0 sob Q.**
+predicao P3 (existe pelo menos 1 grupo MISTO na forma cheia): **CERTA**
+
+### 4.4 Empates FORA do topo (pre-registro 3.7) — nao movem veredito
+
+| forma | grades com empate em alguma posicao | total de grupos empatados | detalhe |
+|---|--:|--:|---|
+| A cheia | 8 | 8 | G1[3-4]{2,3} | G3[1-3]{1,2,3} | S16[6-7]{0.5,1} | S17[5-7]{0.5,1,2} | S18[6-7]{1,2} | S19[6-7]{1,2} | S21[6-7]{2,3} | S22[3-4]{2,3} |
+| A arred(1) | 18 | 27 | G1[3-4]{2,3} G1[5-6]{5,7} | G3[1-3]{1,2,3} | S1[4-5]{5,7} S1[6-7]{1,10} | S2[4-5]{1,5} S2[6-7]{7,10} | S4[5-6]{5,7} | S5[3-4]{1,7} S5[5-6]{2,5} | S9[5-6]{0.5,5} | S12[4-5]{7,10} | S13[3-4]{5,7} | S14[3-4]{5,7} | S15[2-3]{5,7} S15[4-5]{2,10} | S16[4-5]{5,7} S16[6-7]{0.5,1} | S17[5-7]{0.5,1,2} | S18[5-7]{0.5,1,2} | S19[6-7]{1,2} | S20[2-3]{5,7} S20[6-7]{1,2} | S21[2-4]{5,7,10} S21[6-7]{2,3} | S22[3-4]{2,3} S22[5-6]{5,7} |
+| Q cheia | 9 | 9 | G1[3-4]{2,3} | S12[5-6]{1,10} | S16[6-7]{0.5,1} | S17[5-7]{0.5,1,2} | S18[6-7]{1,2} | S19[6-7]{1,2} | S20[5-6]{1,2} | S21[6-7]{2,3} | S22[3-4]{2,3} |
+| Q arred(2) | 12 | 13 | G1[3-4]{2,3} | S5[3-4]{5,7} | S12[5-6]{1,10} | S14[3-4]{5,7} | S15[2-3]{5,7} | S16[6-7]{0.5,1} | S17[5-7]{0.5,1,2} | S18[6-7]{1,2} | S19[6-7]{1,2} | S20[5-6]{1,2} | S21[3-4]{1,7} S21[6-7]{2,3} | S22[3-4]{2,3} |
+
+## 5. Q4 — quais empates SOBREVIVEM a resolucao de 3 casas
+
+A resolucao de 3 casas nao e o objeto desta tarefa e nao julga o criterio de morte.
+Ela entra so para separar empate que e artefato de quantizacao de empate que e
+igualdade real da serie. A passagem de 3 casas ja foi rodada por T-120.
+
+| forma | grade | grupo a 1 casa | valor a 1 casa | grupo a 3 casas | valor a 3 casas | sobrevive? |
+|---|---|---|--:|---|--:|:-:|
+| A cheia | G3 | {1, 2, 3} | 505.0000 | {2, 3} | 608.8795 | **SIM** |
+| A arred(1) | G3 | {1, 2, 3} | 505.0000 | {2, 3} | 608.9000 | **SIM** |
+
+**2 de 2 empates de topo medidos a 1 casa sobrevivem a 3 casas.**
+predicao P4 (o empate de G3 sob A NAO sobrevive a 3 casas): **FALSEADA** — a 3 casas o grupo de G3 sob A tem tamanho 2, argmax 2, C1 admite
+
+## 6. Modelo nulo N — empate exato no topo sob permutacao de rotulo
+
+20 blocos de 200 seeds = **4000 seeds** por grade; o bloco b usa as seeds (b-1)*200+1 a b*200.
+Permuta os sete W dentro de cada instante (mesmo `mulberry32` e mesmo `embaralhar` de `n1Q`).
+`C1` vem do `n` REAL e NAO e permutado. **O nulo nao decide o criterio de morte.**
+
+| forma | media por grade das fracoes | sigma entre blocos (mediana) | min bloco | max bloco | grades com fracao > 0 |
+|---|--:|--:|--:|--:|--:|
+| A cheia | 3.466% | 0.000% | 0.000% | 75.000% | 12 de 25 |
+| A arred(1) | 3.825% | 0.432% | 0.000% | 75.000% | 17 de 25 |
+| Q cheia | 0.663% | 0.179% | 0.000% | 12.500% | 22 de 25 |
+| Q arred(2) | 1.006% | 0.391% | 0.000% | 13.000% | 25 de 25 |
+
+### 6.1 Por grade, a forma que governa cada estatistica
+
+| grade | A cheia: media +- sigma [min, max] | Q cheia: media +- sigma [min, max] | observado A | observado Q |
+|---|---|---|:-:|:-:|
+| G1 | 0.000% +- 0.000% [0.000%, 0.000%] | 0.000% +- 0.000% [0.000%, 0.000%] | - | - |
+| G2 | 0.300% +- 0.292% [0.000%, 1.000%] | 0.025% +- 0.109% [0.000%, 0.500%] | - | - |
+| G3 | 68.000% +- 3.643% [61.500%, 75.000%] | 0.000% +- 0.000% [0.000%, 0.000%] | **EMPATE** | - |
+| S1 | 0.100% +- 0.255% [0.000%, 1.000%] | 0.025% +- 0.109% [0.000%, 0.500%] | - | - |
+| S2 | 0.000% +- 0.000% [0.000%, 0.000%] | 0.050% +- 0.150% [0.000%, 0.500%] | - | - |
+| S3 | 0.050% +- 0.150% [0.000%, 0.500%] | 0.125% +- 0.268% [0.000%, 1.000%] | - | - |
+| S4 | 0.000% +- 0.000% [0.000%, 0.000%] | 0.075% +- 0.179% [0.000%, 0.500%] | - | - |
+| S5 | 0.000% +- 0.000% [0.000%, 0.000%] | 0.025% +- 0.109% [0.000%, 0.500%] | - | - |
+| S6 | 0.000% +- 0.000% [0.000%, 0.000%] | 0.125% +- 0.217% [0.000%, 0.500%] | - | - |
+| S7 | 1.725% +- 0.661% [1.000%, 3.500%] | 0.875% +- 0.630% [0.000%, 2.500%] | - | - |
+| S8 | 0.000% +- 0.000% [0.000%, 0.000%] | 0.325% +- 0.327% [0.000%, 1.000%] | - | - |
+| S9 | 0.000% +- 0.000% [0.000%, 0.000%] | 0.025% +- 0.109% [0.000%, 0.500%] | - | - |
+| S10 | 0.000% +- 0.000% [0.000%, 0.000%] | 0.025% +- 0.109% [0.000%, 0.500%] | - | - |
+| S11 | 0.575% +- 0.507% [0.000%, 1.500%] | 0.000% +- 0.000% [0.000%, 0.000%] | - | - |
+| S12 | 0.200% +- 0.367% [0.000%, 1.000%] | 0.075% +- 0.179% [0.000%, 0.500%] | - | - |
+| S13 | 0.350% +- 0.477% [0.000%, 1.500%] | 0.025% +- 0.109% [0.000%, 0.500%] | - | - |
+| S14 | 0.225% +- 0.334% [0.000%, 1.000%] | 0.025% +- 0.109% [0.000%, 0.500%] | - | - |
+| S15 | 1.350% +- 0.823% [0.000%, 3.500%] | 0.225% +- 0.334% [0.000%, 1.000%] | - | - |
+| S16 | 12.575% +- 2.111% [8.500%, 15.500%] | 0.200% +- 0.332% [0.000%, 1.000%] | - | - |
+| S17 | 0.000% +- 0.000% [0.000%, 0.000%] | 0.125% +- 0.349% [0.000%, 1.500%] | - | - |
+| S18 | 0.000% +- 0.000% [0.000%, 0.000%] | 0.650% +- 0.477% [0.000%, 1.500%] | - | - |
+| S19 | 0.000% +- 0.000% [0.000%, 0.000%] | 0.025% +- 0.109% [0.000%, 0.500%] | - | - |
+| S20 | 0.000% +- 0.000% [0.000%, 0.000%] | 7.925% +- 1.859% [5.000%, 12.500%] | - | - |
+| S21 | 0.000% +- 0.000% [0.000%, 0.000%] | 4.200% +- 1.391% [1.000%, 6.500%] | - | - |
+| S22 | 1.200% +- 0.765% [0.000%, 2.500%] | 1.400% +- 0.604% [0.500%, 3.000%] | - | - |
+
+predicao P6 (fracao de empate sob o nulo < 50% em toda grade e toda forma): **FALSEADA** — a maior media por grade em qualquer forma e 68.000%
+Com 4000 seeds o percentil extremo resolvivel e 1 - 1/4000; nada mais fino que isso e reportado.
+
+## 7. O CRITERIO DE MORTE — as duas leituras, medidas em separado
+
+| leitura | o que exige para a tarefa FALHAR | medido | veredito |
+|---|---|--:|:-:|
+| **PRINCIPAL (governa)** | nenhum veredito positivo depende de C3 (Q3 = 0, formas cheias) | Q3 = 1 | morte NAO dispara |
+| "isto e" (mais forte) | para toda grade positiva o argmax e ESTRITAMENTE maior que o segundo | 1 grade(s) positiva(s) com empate no topo | morte NAO dispara |
+
+grades positivas com empate no topo (formas cheias): G3 sob A
+
+**Lembrete pre-registrado (pre-registro secao 0): o executor JA SABIA, antes de medir, que
+`G3` sob `A` empatava, porque `RES-T-120` sec. 4.1 e `RC-T-120` achado 2 o publicam. Um
+`passou` nesta tarefa vale quase nada: o criterio ja estava refutado por caso publicado**
+**quando a tarefa foi criada. O resultado informativo e a CONTAGEM, nao a existencia.**
+
+## 8. Placar das predicoes pre-registradas
+
+| predicao | o que dizia | resultado |
+|---|---|:-:|
+| P1 | Q1 cheia de A >= 1 e G3 entre eles | **CERTA** |
+| P2 | Q1 arredondada ESTRITAMENTE maior que cheia | **FALSEADA** (1 x 1) |
+| P3 | existe >= 1 grupo MISTO na forma cheia | **CERTA** |
+| P4 | o empate de G3 sob A nao sobrevive a 3 casas | **FALSEADA** |
+| P5 | a varredura reencontra o empate de S20 sob Q | **CERTA** |
+| P6 | fracao de empate sob o nulo < 50% em toda grade | **FALSEADA** (max 68.000%) |
+
+## 9. DIAGNOSTICO POST-HOC (nao pre-registrado) — por que o nulo de `G3` sob `A` empata tanto
+
+Acrescentado DEPOIS de ver a secao 6 (papel, sec. 7: reportar a anomalia e dar o teste que
+distingue bug de fenomeno). Nao move nenhum numero das secoes 0 a 8.
+
+`A = max_t s / min_t s` sobre as celulas com `s > 0`. Duas janelas dao `A` identico
+quando compartilham o MESMO maximo e o MESMO minimo. Se o piso de resolucao (`0,1 h`)
+prende o minimo de varias janelas no mesmo valor, o unico grau de liberdade que resta e
+o maximo — e empate deixa de ser coincidencia.
+
+| grade | W | n valido | min s | max s | celulas em `s = 0,1` | A cheia |
+|---|--:|--:|--:|--:|--:|--:|
+| G3 | 0.5 | 16 | 0.7000 | 50.5000 | 0 | 72.1429 |
+| G3 | 1 | 19 | 0.1000 | 50.5000 | 1 | 505.0000 |
+| G3 | 2 | 23 | 0.1000 | 50.5000 | 2 | 505.0000 |
+| G3 | 3 | 26 | 0.1000 | 50.5000 | 1 | 505.0000 |
+| G3 | 5 | 26 | 8.7000 | 36.9000 | 0 | 4.2414 |
+| G3 | 7 | 26 | 9.7000 | 29.8000 | 0 | 3.0722 |
+| G3 | 10 | 26 | 6.3000 | 25.0000 | 0 | 3.9683 |
+| S16 | 0.5 | 1 | 48.2000 | 48.2000 | 0 | 1.0000 |
+| S16 | 1 | 1 | 48.2000 | 48.2000 | 0 | 1.0000 |
+| S16 | 2 | 2 | 0.1000 | 48.2000 | 1 | 482.0000 |
+| S16 | 3 | 5 | 0.1000 | 39.2000 | 1 | 392.0000 |
+| S16 | 5 | 5 | 12.4000 | 22.5000 | 0 | 1.8145 |
+| S16 | 7 | 5 | 10.6000 | 18.7000 | 0 | 1.7642 |
+| S16 | 10 | 5 | 7.2000 | 13.7000 | 0 | 1.9028 |
+| S20 | 0.5 | 4 | 42.0000 | 50.5000 | 0 | 1.2024 |
+| S20 | 1 | 5 | 44.2000 | 50.5000 | 0 | 1.1425 |
+| S20 | 2 | 5 | 45.4000 | 50.5000 | 0 | 1.1123 |
+| S20 | 3 | 5 | 39.2000 | 50.5000 | 0 | 1.2883 |
+| S20 | 5 | 5 | 22.5000 | 36.9000 | 0 | 1.6400 |
+| S20 | 7 | 5 | 18.7000 | 29.8000 | 0 | 1.5936 |
+| S20 | 10 | 5 | 13.7000 | 25.0000 | 0 | 1.8248 |
+| S21 | 0.5 | 4 | 8.0000 | 50.5000 | 0 | 6.3125 |
+| S21 | 1 | 5 | 37.5000 | 50.5000 | 0 | 1.3467 |
+| S21 | 2 | 5 | 42.2000 | 50.5000 | 0 | 1.1967 |
+| S21 | 3 | 5 | 42.2000 | 50.5000 | 0 | 1.1967 |
+| S21 | 5 | 5 | 26.4000 | 36.9000 | 0 | 1.3977 |
+| S21 | 7 | 5 | 22.0000 | 29.8000 | 0 | 1.3545 |
+| S21 | 10 | 5 | 17.8000 | 25.0000 | 0 | 1.4045 |
+| G1 | 0.5 | 5 | 5.9000 | 45.4000 | 0 | 7.6949 |
+| G1 | 1 | 6 | 10.1000 | 45.4000 | 0 | 4.4950 |
+| G1 | 2 | 6 | 36.8000 | 45.4000 | 0 | 1.2337 |
+| G1 | 3 | 6 | 36.8000 | 45.4000 | 0 | 1.2337 |
+| G1 | 5 | 6 | 33.0000 | 36.3000 | 0 | 1.1000 |
+| G1 | 7 | 6 | 27.2000 | 29.9000 | 0 | 1.0993 |
+| G1 | 10 | 6 | 23.9000 | 25.0000 | 0 | 1.0460 |
+
+| grade | instantes | fracao de empate no nulo, A cheia | fracao, Q cheia |
+|---|--:|--:|--:|
+| G1 | 6 | 0.000% | 0.000% |
+| G2 | 5 | 0.300% | 0.025% |
+| G3 | 26 | 68.000% | 0.000% |
+| S7 | 5 | 1.725% | 0.875% |
+| S16 | 5 | 12.575% | 0.200% |
+| S20 | 5 | 0.000% | 7.925% |
+| S21 | 5 | 0.000% | 4.200% |
+

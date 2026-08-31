@@ -345,9 +345,11 @@ function rotaTarefas(ctx, req, res, url) {
   };
   const todas = quadro.filtrarTarefas(ctx.raiz, filtros);
   const { limite, offset } = limiteDe(url);
-  const consulta = `tarefas|${filtros.status}|${filtros.papel}|${filtros.lab}|${filtros.classe}|${limite}|${offset}`;
+  const ordem = ordemDe(url);
+  const ordenadas = quadro.ordenarItens(todas, ordem.chave, ordem.desc);
+  const consulta = `tarefas|${filtros.status}|${filtros.papel}|${filtros.lab}|${filtros.classe}|${limite}|${offset}|${ordem.chave}|${ordem.desc ? "d" : "a"}`;
   enviarJson(req, res, 200, envelope({
-    itens: todas.slice(offset, offset + limite),
+    itens: ordenadas.slice(offset, offset + limite),
     total: todas.length,
     offset,
     limite,
@@ -361,6 +363,15 @@ function rotaTarefas(ctx, req, res, url) {
   }), etagDe(consulta));
 }
 
+/* A ordem vem da URL e e aplicada ANTES do `slice`. Ver `quadro.ordenarItens`: com 512
+   oportunidades e teto de 500, ordenar depois de fatiar escondia 12 itens em silencio. */
+function ordemDe(url) {
+  return {
+    chave: (url.searchParams.get("ordenar") || "").trim(),
+    desc: url.searchParams.get("desc") === "1",
+  };
+}
+
 function rotaOportunidades(ctx, req, res, url) {
   const filtros = {
     estado: (url.searchParams.get("estado") || "").trim(),
@@ -370,9 +381,11 @@ function rotaOportunidades(ctx, req, res, url) {
   };
   const todas = quadro.filtrarOportunidades(ctx.raiz, filtros);
   const { limite, offset } = limiteDe(url);
-  const consulta = `ops|${filtros.estado}|${filtros.tipo}|${filtros.classe_defeito}|${filtros.papel_alvo}|${limite}|${offset}`;
+  const ordem = ordemDe(url);
+  const ordenadas = quadro.ordenarItens(todas, ordem.chave, ordem.desc);
+  const consulta = `ops|${filtros.estado}|${filtros.tipo}|${filtros.classe_defeito}|${filtros.papel_alvo}|${limite}|${offset}|${ordem.chave}|${ordem.desc ? "d" : "a"}`;
   enviarJson(req, res, 200, envelope({
-    itens: todas.slice(offset, offset + limite),
+    itens: ordenadas.slice(offset, offset + limite),
     total: todas.length,
     offset,
     limite,
@@ -401,15 +414,17 @@ function rotaRevisoes(ctx, req, res, url) {
   };
   const todas = quadro.filtrarRevisoes(ctx.raiz, filtros);
   const { limite, offset } = limiteDe(url);
+  const ordem = ordemDe(url);
+  const ordenadas = quadro.ordenarItens(todas, ordem.chave, ordem.desc);
   enviarJson(req, res, 200, envelope({
-    itens: todas.slice(offset, offset + limite),
+    itens: ordenadas.slice(offset, offset + limite),
     total: todas.length,
     offset,
     limite,
     filtros,
     ordem: quadro.ORDEM_SEVERIDADE,
     facetas: quadro.facetas(quadro.coletar(ctx.raiz).revisoes, ["estado", "severidade"]),
-  }), etagDe(`revisoes|${filtros.estado}|${filtros.severidade}|${limite}|${offset}`));
+  }), etagDe(`revisoes|${filtros.estado}|${filtros.severidade}|${limite}|${offset}|${ordem.chave}|${ordem.desc ? "d" : "a"}`));
 }
 
 function rotaZeladoria(ctx, req, res) {

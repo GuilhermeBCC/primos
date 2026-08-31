@@ -5,7 +5,7 @@
 // estado_documental: ativo
 // autoria: Guilherme Farias Lima
 // criado_em: 2026-08-04
-// atualizado_em: 2026-08-28
+// atualizado_em: 2026-08-31
 "use strict";
 
 const crypto = require("node:crypto");
@@ -35,7 +35,11 @@ const NORMATIVE_PATHS = [
   "research/governanca/protocolos/isolamento-aplicacao.md",
   "research/governanca/protocolos/ciclo-tarefa.md",
 ];
-const decoder = new TextDecoder("utf-8", { fatal: true });
+const decoders = {
+  "utf-8": new TextDecoder("utf-8", { fatal: true }),
+  "utf-16le": new TextDecoder("utf-16le", { fatal: true }),
+  "utf-16be": new TextDecoder("utf-16be", { fatal: true }),
+};
 function bundleError(code, message) { const error = new Error(message); error.code = code; return error; }
 function sha256(value) { return crypto.createHash("sha256").update(value).digest("hex"); }
 function stripTicks(value) { return String(value || "").replace(/`/g, "").trim().replace(/\\/g, "/"); }
@@ -95,9 +99,30 @@ function section(body, heading) {
 }
 function textFile(file, label) {
   const stat = fs.lstatSync(file); if (!stat.isFile() || stat.isSymbolicLink()) throw bundleError("INVALID_PATH", `${label} deve ser arquivo regular.`);
-  const content = fs.readFileSync(file); let text;
-  try { text = decoder.decode(content); } catch { throw bundleError("INVALID_TEXT", `${label} nao e UTF-8.`); }
-  return { content, text, bytes: content.length, sha256: sha256(content) };
+  const rawContent = fs.readFileSync(file);
+  const encoding = rawContent[0] === 0xff && rawContent[1] === 0xfe
+    ? "utf-16le"
+    : rawContent[0] === 0xfe && rawContent[1] === 0xff ? "utf-16be" : "utf-8";
+  let text;
+  try { text = decoders[encoding].decode(rawContent); } catch { throw bundleError("INVALID_TEXT", `${label} nao e UTF-8 nem UTF-16 com BOM.`); }
+  let content = encoding === "utf-8" ? rawContent : Buffer.from(text, "utf8");
+  // OP-437: saida textual de programa nasce em CRLF no Windows, mas `.gitattributes`
+  // entrega LF no checkout. Canonicalizar somente a classe medida evita pino transitorio
+  // sem mudar a semantica de normas, fontes cientificas, binarios ou caminhos `-text`.
+  const named = stripTicks(label);
+  if (/^research\/tarefas\/T-\d+\/outbox\/.+\.(?:txt|csv|tsv|json)$/i.test(named)) {
+    text = text.replace(/\r\n/g, "\n");
+    content = Buffer.from(text, "utf8");
+  }
+  const rawSha256 = sha256(rawContent), frozenSha256 = sha256(content);
+  // Para fonte legada transcodificada, o manifesto e o ledger continuam ancorados nos bytes
+  // originais. Para saida textual de outbox normalizada por OP-437, a identidade versionada e
+  // a forma LF congelada. A prova publica ambos e nao deixa o leitor escolher silenciosamente.
+  const normalizedOutbox = /^research\/tarefas\/T-\d+\/outbox\/.+\.(?:txt|csv|tsv|json)$/i.test(named);
+  return {
+    content, text, bytes: content.length, sha256: normalizedOutbox ? frozenSha256 : rawSha256,
+    rawBytes: rawContent.length, rawSha256, frozenSha256, encoding,
+  };
 }
 function mdFront(fields, title, body = "") {
   return ["---", ...Object.entries(fields).map(([key, value]) => `${key}: ${value === null ? "null" : value}`), "---", "", `# ${title}`, "", body.trim(), ""].join("\n");
@@ -326,19 +351,46 @@ function linkedPaths(text) {
 // (OP-394). Apenas requires estaticos e relativos entram: builtins/pacotes continuam sendo
 // ambiente, e require dinamico fica visivel como limitacao em vez de ser adivinhado.
 function requireRelativos(projectRoot, sourcePath, text) {
-  if (!/\.[cm]?js$/i.test(sourcePath)) return [];
   const project = path.resolve(projectRoot), base = path.dirname(path.resolve(project, sourcePath));
-  const encontrados = [];
-  for (const match of text.matchAll(/\brequire\s*\(\s*["'](\.[^"']*)["']\s*\)/g)) {
-    const raw = path.resolve(base, match[1]);
-    const candidatos = [raw, `${raw}.js`, `${raw}.cjs`, `${raw}.mjs`, path.join(raw, "index.js")];
+  const encontrados = [], resolver = (especificador, extensoes, indice) => {
+    const raw = path.resolve(base, especificador);
+    const candidatos = [raw, ...extensoes.map((ext) => `${raw}${ext}`), path.join(raw, indice)];
     const absoluto = candidatos.find((candidate) => fs.existsSync(candidate) && fs.lstatSync(candidate).isFile());
-    if (!absoluto) continue;
+    if (!absoluto) return;
     const relativo = path.relative(project, absoluto).split(path.sep).join("/");
-    if (!relativo || relativo.startsWith("../") || path.isAbsolute(relativo)) continue;
+    if (!relativo || relativo.startsWith("../") || path.isAbsolute(relativo)) return;
     encontrados.push(relativo);
+  };
+  if (/\.[cm]?js$/i.test(sourcePath)) {
+    for (const match of text.matchAll(/\brequire\s*\(\s*["'](\.[^"']*)["']\s*\)/g)) resolver(match[1], [".js", ".cjs", ".mjs"], "index.js");
+    for (const match of text.matchAll(/\b(?:import|export)\s+(?:[\s\S]*?\s+from\s+)?["'](\.[^"']*)["']/g)) resolver(match[1], [".js", ".cjs", ".mjs"], "index.js");
+  } else if (/\.py$/i.test(sourcePath)) {
+    const moduloLocal = (nome) => {
+      const pontos = nome.match(/^\.+/)?.[0].length || 0;
+      const limpo = nome.slice(pontos).replace(/\./g, "/");
+      const raiz = pontos ? path.resolve(base, ...Array(Math.max(0, pontos - 1)).fill("..")) : base;
+      resolver(path.relative(base, path.join(raiz, limpo || "__init__")), [".py"], "__init__.py");
+    };
+    for (const match of text.matchAll(/^\s*from\s+([.A-Za-z_]\w*(?:\.\w+)*)\s+import\s+/gm)) moduloLocal(match[1]);
+    for (const match of text.matchAll(/^\s*import\s+([A-Za-z_]\w*(?:\.\w+)*)/gm)) moduloLocal(match[1]);
   }
   return [...new Set(encontrados)];
+}
+
+function validarFechoDependencias(spec, sources, projectRoot) {
+  const declaradas = new Set(spec.files.map((item) => validRelative(item.caminho, "arquivo de contexto")));
+  const excluidas = new Set(spec.exclusions.map((item) => stripTicks(item.caminho)));
+  const faltantes = [];
+  for (const source of sources.resolved) {
+    for (const dependency of requireRelativos(projectRoot, source.path, source.text)) {
+      if (!declaradas.has(dependency) && !excluidas.has(dependency)) faltantes.push({ referencia: dependency, motivo: `dependencia estatica de ${source.path} ausente de Arquivos e Exclusoes` });
+    }
+  }
+  if (faltantes.length) {
+    const error = bundleError("CONTEXT_UNRESOLVED", `O manifesto omite ${faltantes.length} dependencia(s) estatica(s) de codigo.`);
+    error.unresolved = faltantes;
+    throw error;
+  }
 }
 
 // A allowlist da outbox significava DUAS coisas ao mesmo tempo: o que o executor pode
@@ -532,6 +584,20 @@ function cruzarRegistro(projectRoot, entidades) {
   return achados.sort((a, b) => a.caminho.localeCompare(b.caminho));
 }
 
+// OP-483: a entidade pedida pelo chamador nao e todo o escopo que o plano acaba
+// congelando. Wikilinks e dependencias podem trazer artefatos de tarefas terminais depois
+// que a fila comeca a andar. O caminho da outbox carrega a identidade da produtora mesmo
+// quando o artefato nao tem front matter; inclui-la no cruzamento faz o parecer sobrevivente
+// aparecer como AVISO na prova, preservando a decisao de OP-196 de nao promove-lo a fonte.
+function entidadesDoCruzamento(entidades, files) {
+  const escopo = new Set((entidades || []).map((item) => String(item).trim()).filter(Boolean));
+  for (const item of files || []) {
+    const match = String(item.caminho || item.path || "").match(/^research\/tarefas\/(T-\d{3})\/outbox\//);
+    if (match) escopo.add(match[1]);
+  }
+  return [...escopo];
+}
+
 // O plano sabia quanto ia gastar e nao dizia. `mountContext` so descobre o estouro DEPOIS,
 // com `CONTEXT_TOO_LARGE`, quando o manifesto ja esta no disco e quem monta ja escolheu as
 // fontes — e quando nao estoura, ninguem ve o quanto faltou. Medido em `T-116`: o bundle
@@ -621,10 +687,6 @@ function planContext(options) {
     if (!sourcePath) { unresolved.push({ referencia: entity, motivo: "entidade sem caminho autoritativo" }); continue; }
     queue.push({ entity, path: sourcePath, purpose: "fonte cientifica autoritativa" });
   }
-  // Cruzamento antes de montar a lista: quem monta precisa ver o que ja mediu estas entidades
-  // enquanto ainda pode decidir o que incluir.
-  const cruzamento = cruzarRegistro(projectRoot, options.entities || []);
-
   const liveRole = resolverPapel(role);
   const rolePath = `research/governanca/papeis/${liveRole}.md`;
   for (const sourcePath of [...NORMATIVE_PATHS, rolePath, ...ferramentasDoPapel(projectRoot, rolePath)]) {
@@ -647,11 +709,12 @@ function planContext(options) {
       if (seen.has(dependency)) continue;
       const dependencyAbsolute = resolveWithin(projectRoot, dependency, "dependencia de codigo");
       const metadata = parseMarkdownFile(dependencyAbsolute).metadata;
-      if (!metadata?.id) {
+      const artifact = artefatoOutboxConcluida(projectRoot, dependency);
+      if (!metadata?.id && !partesLegadas(dependency) && !artifact) {
         unresolved.push({ referencia: dependency, motivo: `require relativo de ${item.path} sem research-meta` });
         continue;
       }
-      queue.push({ entity: String(metadata.id), path: dependency, purpose: `require relativo de ${item.path}` });
+      queue.push({ entity: String(metadata?.id || `artefato:${dependency}`), path: dependency, purpose: `dependencia estatica de ${item.path}`, originState: artifact?.mutable ? artifact.producerState : "" });
     }
     for (const linked of linkedPaths(source.text)) {
       if (seen.has(linked)) continue;
@@ -670,6 +733,10 @@ function planContext(options) {
       }
     }
   }
+  // So agora `files` contem tambem artefatos descobertos por Wikilink/require. Cruzar antes
+  // deste ponto era exatamente a janela em que um resultado terminal entrava sem o parecer
+  // aberto contra a tarefa produtora sequer ser nomeado ao executor (OP-483).
+  const cruzamento = cruzarRegistro(projectRoot, entidadesDoCruzamento(options.entities || [], files));
   const taskInstructions = section(taskParsed.body, "Instrucoes") || section(taskParsed.body, "Instruções");
   const instructions = [taskInstructions, "Use somente o bundle. Nao leia o repositorio nem escreva fora da outbox. Se faltar contexto, registre a lacuna sem pesquisar por conta propria."].filter(Boolean).join("\n\n");
   const outbox = (options.outbox || ["resultado.md"]).map((item, index) => validRelative(item, `outbox[${index}]`));
@@ -716,6 +783,7 @@ function mountContext(options) {
   }
   const ownership = validateOwnership(parseOwnershipFile(ownershipPath), projectRoot);
   const sources = resolveSources(spec, projectRoot, ownership);
+  validarFechoDependencias(spec, sources, projectRoot);
   const manifestSource = textFile(manifestPath, "manifesto de montagem"), ownershipSource = textFile(ownershipPath, "manifesto de propriedade");
   const liveRole = resolverPapel(spec.meta.papel), rolePath = `research/governanca/papeis/${liveRole}.md`;
   const roleSource = textFile(resolveWithin(projectRoot, rolePath, "papel integral"), rolePath);
@@ -755,7 +823,15 @@ function mountContext(options) {
     ? ["## Equivalencias de caminhos legados", "", ...aliasesLegados.map((item) => `- \`${item.historicalPath}\` -> \`${item.actualPath}\` (sha256 \`${item.sha256}\`)`)].join("\n")
     : "";
   const proofBody = [
-    "## Fontes incorporadas", "", tableMd(["entidade", "path", "resolved_path", "origin", "origin_state", "sha256", "bytes"], sources.resolved.map((item) => ({ entidade: item.entity, path: item.path, resolved_path: item.actualPath, origin: item.origin, origin_state: item.producerState || "", sha256: item.sha256, bytes: item.bytes }))), "",
+    "## Fontes incorporadas", "", tableMd(["entidade", "path", "resolved_path", "origin", "origin_state", "manifest_sha256", "encoding", "raw_sha256", "raw_bytes", "frozen_sha256", "frozen_bytes"], sources.resolved.map((item) => ({ entidade: item.entity, path: item.path, resolved_path: item.actualPath, origin: item.origin, origin_state: item.producerState || "", manifest_sha256: item.sha256, encoding: item.encoding, raw_sha256: item.rawSha256, raw_bytes: item.rawBytes, frozen_sha256: item.frozenSha256, frozen_bytes: item.bytes }))), "",
+    "## Contabilidade do teto", "", tableMd(["componente", "bytes"], [
+      { componente: "tarefa.md", bytes: task.bytes },
+      { componente: "papel congelado", bytes: roleSource.bytes },
+      { componente: "manifesto de montagem", bytes: manifestSource.bytes },
+      { componente: "instrucoes", bytes: Buffer.byteLength(spec.instructions) },
+      { componente: "fontes congeladas", bytes: sources.resolved.reduce((sum, item) => sum + item.bytes, 0) },
+      { componente: "totalBytes comparado ao teto", bytes: totalBytes },
+    ]), "",
     "## Exclusoes", "", tableMd(["caminho", "motivo"], sources.exclusions), "",
     "## Referencias nao resolvidas", "", tableMd(["referencia", "motivo"], sources.unresolved), "",
     ...(spec.crossReferences.length ? [
@@ -763,7 +839,7 @@ function mountContext(options) {
       "> Aviso de precedentes localizados pelo cruzamento do registro; presença aqui não é apoio nem veredito.", "",
       tableMd(["caminho", "entidades", "via", "titulo"], spec.crossReferences), "",
     ] : []),
-    `Total de bytes de origem: ${totalBytes}. Limite: ${maxBytes}.`,
+    `Total comparado ao teto (\`totalBytes\`): ${totalBytes}. Limite: ${maxBytes}.`,
   ].join("\n");
   const proofMd = mdFront({ id: `${bundleId}:prova-contexto`, tipo_documento: "avaliacao.auditoria", estado_documental: "final", autoria: "Guilherme Farias Lima", gerado_por: spec.meta.papel, bundle_id: bundleId, tarefa_sha256: task.sha256, tarefa_contrato_sha256: taskContractDigest(task.content), manifesto_propriedade_sha256: ownershipSource.sha256, contexto_sha256: sha256(contextMd) }, "Prova de contexto", proofBody);
   const roleMd = mdFront({ id: `${bundleId}:papel`, tipo_documento: "governanca.papel", estado_documental: "final", autoria: "Guilherme Farias Lima", gerado_por: spec.meta.papel, bundle_id: bundleId, papel: spec.meta.papel, fonte_papel: rolePath, fonte_papel_sha256: roleSource.sha256 }, "Papel", `Papel autorizado: **${spec.meta.papel}**.\n\nFonte congelada integralmente de \`${rolePath}\`:\n\n${roleSource.text.trimEnd()}`);
@@ -786,7 +862,7 @@ function mountContext(options) {
     if (fs.existsSync(output)) { if (fs.readdirSync(output).length) throw bundleError("OUTPUT_EXISTS", "Diretorio bundle nao esta vazio."); fs.rmdirSync(output); }
     fs.renameSync(temporary, output);
   } catch (error) { fs.rmSync(temporary, { recursive: true, force: true }); throw error; }
-  return { output, bundleId, totalBytes, sources: sources.resolved.map((item) => ({ entity: item.entity, path: item.path, origin: item.origin, sha256: item.sha256 })), exclusions: sources.exclusions, unresolvedReferences: sources.unresolved, outbox: spec.outbox };
+  return { output, bundleId, totalBytes, sources: sources.resolved.map((item) => ({ entity: item.entity, path: item.path, origin: item.origin, sha256: item.sha256, frozenSha256: item.frozenSha256, encoding: item.encoding })), exclusions: sources.exclusions, unresolvedReferences: sources.unresolved, outbox: spec.outbox };
 }
 
 function validateOutboxWrite(bundlePath, relative) {
@@ -803,5 +879,5 @@ function validateOutboxWrite(bundlePath, relative) {
 function parseFlags(argv) { const [command, ...rest] = argv, flags = {}; for (let i = 0; i < rest.length; i += 2) { if (!rest[i]?.startsWith("--") || rest[i + 1] === undefined) throw bundleError("INVALID_ARGUMENT", "Flags invalidas."); flags[rest[i].slice(2)] = rest[i + 1]; } return { command, flags }; }
 function main(argv = process.argv.slice(2)) { const { command, flags } = parseFlags(argv); let result; const common = { taskDir: flags["task-dir"], projectRoot: flags["project-root"], ownershipPath: flags.ownership, entities: flags.entities ? flags.entities.split(",").filter(Boolean) : [], outbox: flags.outbox ? flags.outbox.split(",").filter(Boolean) : undefined, maxBytes: flags["max-bytes"] ? Number(flags["max-bytes"]) : undefined }; if (command === "plan") result = planContext({ ...common, output: flags.output }); else if (command === "assemble") { const plan = planContext(common); const bundle = mountContext({ taskDir: common.taskDir, projectRoot: common.projectRoot, manifestPath: plan.output, ownershipPath: common.ownershipPath, maxBytes: flags["max-bytes"] ? Number(flags["max-bytes"]) : undefined }); result = { plan, bundle }; } else if (command === "build") result = mountContext({ taskDir: flags["task-dir"], projectRoot: flags["project-root"], manifestPath: flags.manifest, ownershipPath: flags.ownership, output: flags.output, maxBytes: flags["max-bytes"] ? Number(flags["max-bytes"]) : undefined }); else if (command === "refresh") result = refreshManifest({ manifestPath: flags.manifest, projectRoot: flags["project-root"] }); else if (command === "validate-outbox") result = { path: validateOutboxWrite(flags.bundle, flags.path) }; else throw bundleError("INVALID_ARGUMENT", "Uso: montar-contexto.js plan|assemble|build|refresh|validate-outbox."); process.stdout.write(`${JSON.stringify(result, null, 2)}\n`); }
 
-module.exports = { artefatoOutboxConcluida, CORE_ENTITIES, cruzarRegistro, DEFAULT_MAX_BYTES, ferramentasDoPapel, lerAllowlist, mountContext, planContext, refreshManifest, requireRelativos, saidasDoPapel, sha256, validateOutboxWrite };
+module.exports = { artefatoOutboxConcluida, CORE_ENTITIES, cruzarRegistro, DEFAULT_MAX_BYTES, entidadesDoCruzamento, ferramentasDoPapel, lerAllowlist, mountContext, planContext, refreshManifest, requireRelativos, saidasDoPapel, sha256, textFileForTest: textFile, validarFechoDependencias, validateOutboxWrite };
 if (require.main === module) { try { main(); } catch (error) { process.stderr.write(`[${error.code || "ERROR"}] ${error.message}\n`); process.exitCode = 1; } }

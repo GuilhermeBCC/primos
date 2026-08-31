@@ -5,11 +5,11 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: divergencia-nao-comparada
-estado: aberta
+estado: encerrada
 origem: T-085 (proposta 1, confirmada por agente-3)
 papel_alvo: agente-cientifico
 criado_em: 2026-08-20
-atualizado_em: 2026-08-20
+atualizado_em: 2026-08-31
 ---
 
 # OP-309 — resultados_m2_ec_2026-05-16.md atribui o detrend linear a dois arquivos (:40 e :47 a m2_ec_fast.cpp, :67 a m2_ec_detrended.cpp) e so a atribuicao a m2_ec_fast carrega numero (50.8M, theta=0.894)
@@ -51,4 +51,12 @@ sobrevive a `T-088` mesmo que ela conclua que os dois detrendam.
 
 ## Decisão
 
-<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+**Encerrada em 2026-08-31 junto com `OP-310` e `OP-325`.** A leitura regenerável de `T-088`
+já decidiu o objeto: ambos os fontes implementam o detrend, mas `50.8M = π(10⁹)` fixa o
+`0.894` em `m2_ec_fast.cpp`, enquanto a escala de `m2_ec_detrended.cpp` traz `0.96`.
+`RES-T-085` §5.1 agora incorpora explicitamente essa atribuição como camada de correção; a
+fonte legada datada não foi reescrita.
+
+A regressão `node --test --test-name-pattern="OP-309 OP-310 OP-325"
+research/testes/operacao.test.js` passou. Digests: `RES-T-085` `09c807e598df` e `RES-T-088`
+`0502cef31891`.

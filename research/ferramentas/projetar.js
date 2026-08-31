@@ -4,7 +4,7 @@
 // estado_documental: ativo
 // autoria: Guilherme Farias Lima
 // criado_em: 2026-08-04
-// atualizado_em: 2026-08-04
+// atualizado_em: 2026-08-31
 "use strict";
 
 const crypto = require("node:crypto");
@@ -74,7 +74,7 @@ function applyResearchOwnership(claims, manifest, projectRoot) {
   const byEntity = ownershipByEntity(manifest);
   return claims.map((claim) => {
     const ownership = byEntity.get(claim.id);
-    if (!ownership || !new Set(["migrada", "legado_projetado", "encerrada"]).has(ownership.fase)) return claim;
+    if (!ownership || ownership.fase !== "migrada") return claim;
     const destination = path.resolve(projectRoot, ownership.destino.replace(/`/g, ""));
     const metadata = parseMarkdownFile(destination).metadata || {};
     return {
@@ -197,7 +197,7 @@ function applyExternalNeighbourhood(claims, projectRoot) {
 
 function projectionSourceDigest(projectRoot, manifest, fixedPaths) {
   const migrated = manifest.records
-    .filter((record) => new Set(["migrada", "legado_projetado", "encerrada"]).has(record.fase))
+    .filter((record) => record.fase === "migrada")
     .map((record) => record.destino.replace(/`/g, ""));
   const files = [...new Set([...fixedPaths, ...migrated])].sort();
   const hash = crypto.createHash("sha256");

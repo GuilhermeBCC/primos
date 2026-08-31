@@ -5,7 +5,7 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: residuo-de-conserto
-estado: aberta
+estado: encerrada
 origem: T-109 (agente-2, agente-cientifico), medido na etapa 0 ao montar o bundle
 papel_alvo: diretor
 medido_em:
@@ -17,7 +17,7 @@ medido_em:
   - research/tarefas/T-086/outbox/propostas.md@f4bfaccb312f
   - research/ferramentas/propor.js@cb07b151b828
 criado_em: 2026-08-26
-atualizado_em: 2026-08-26
+atualizado_em: 2026-08-30
 ---
 
 # OP-452 — o conserto do parser de propor.js (88c1e76, 2026-08-25 18:48) nao reparou as tarefas ja criadas: cinco tarefas vivas (T-089, T-105, T-106, T-108, T-109) ainda carregam objetivo e criterio_de_morte cortados no primeiro newline, cada um prefixo estrito do valor integral da proposta congelada, e T-109 e uma delas
@@ -89,6 +89,18 @@ depois de a tarefa existir. Aqui o texto de destino nao e novo — e o que a pro
 declarava e o que a confirmacao pretendia gravar —, mas isso precisa ficar escrito no evento
 de transicao, com o digest da `propostas.md` de origem, ou o reparo vira alteracao de escopo
 sem rastro.
+
+### Escopo companheiro absorvido de OP-443
+
+O mesmo reparo dirigido de `T-105` e `T-106` deve restaurar também `classe: plataforma`,
+declarada literalmente como `- classe pretendida: plataforma` nos dois blocos congelados de
+`research/tarefas/T-072/outbox/propostas.md`. Aqui essa grafia antiga é evidência histórica
+específica dessas duas tarefas, não uma chave aproximada que o parser passe a aceitar.
+
+O reparo continua sendo uma única intervenção rastreada sobre cada contrato vivo: restaura
+`objetivo`, `criterio_de_morte` e, somente nessas duas tarefas, `classe`. `propor.js` mantém o
+parser estrito; para propostas futuras sem a chave exata `- classe:`, conserva o default
+`pesquisa` e agora o declara em aviso persistido na decisão.
 
 ## Critério de morte
 

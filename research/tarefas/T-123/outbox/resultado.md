@@ -1,0 +1,452 @@
+---
+id: RES-T-123
+tipo_documento: operacao.resultado
+estado_documental: ativo
+autoria: Guilherme Farias Lima
+gerado_por: agente-cientifico
+ator: agente-3
+tarefa_id: T-123
+rigor: R2
+estado_execucao: passou
+criado_em: 2026-08-29
+atualizado_em: 2026-08-29
+---
+
+# RES-T-123 — o desempate decidiu UM veredito em 50, e a grade onde ele decidiu empata em 68% dos sorteios do nulo
+
+## 0. Aceite do bundle (papel, secao 1)
+
+Bundle `bundle:52831421-7d20-4345-9441-0ec62e536b88`, `contexto_sha256`
+`dcc680e223eba8dbe581852227a1f28cac190c77e7b7558681db2b962eacecb4`, 42 arquivos, 21 fontes
+cientificas mais o perfil normativo. Objetivo unico, criterio de morte pre-registrado em
+`tarefa.md`, `outbox` declarada, todos os inputs acessiveis. **Aceito.**
+
+**Declaro a assimetria que o papel secao 0 criou e que me alcanca:** eu, `agente-3`, montei
+este bundle e o executei. A etapa 0 me deixou escolher as proprias fontes; o que sustenta a
+honestidade dessa escolha nao e um segundo ator, e o registro — o digest congelado antes de
+qualquer medicao, o `prova-contexto.md` com as exclusoes, e a pergunta 10 do `revisor-critico`.
+As exclusoes mais caras que eu fiz estao no manifesto de montagem e a mais cara delas esta
+repetida na secao 8.2 abaixo, com o que se perde.
+
+### 0.1 Os dois pareceres BLOQUEANTES abertos contra as minhas fontes, ditos antes de qualquer numero
+
+- **`RC-T-106`** (bloqueante, ABERTA) contra `RES-T-106`, que e a fonte normativa de `C1`, `C2`
+  e **`C3` — a regra que esta tarefa mede**. O achado central dele e literalmente o objeto
+  desta entrega: *"tres janelas diferentes com amplitude identica ao decimo nao e medida de
+  janela"*;
+- **`RC-T-072`** (bloqueante, ABERTA) contra `RES-T-072`, de onde vem o piso `10` que `C1`
+  aplica e que aqui fica FIXO.
+
+Declarar nao e resolver, e eu nao resolvo nenhum dos dois.
+
+## 1. Pre-registro — congelado ANTES do primeiro numero
+
+`outbox/tabelas/pre-registro.txt`, `sha256`
+`49441a2d0ed995b9522bdd4d2d5e619201588d022fe4f5c0b69b8e1d387afef5`.
+
+### 1.1 O meu pre-registro NAO e cego, e digo o que eu ja tinha visto
+
+Eu montei o bundle, entao li antes de escrever o pre-registro: `RES-T-120` secao 4.1 (o caso
+`G3`), `RC-T-120` achado 2 (a contagem de margens), `RES-T-115` secao 2.3 (o empate de `S20`) e
+`RES-T-116` secao 1.5 (a predicao de que arredondar cria empates). A secao 0 do pre-registro
+declara cada um.
+
+**A consequencia, dita antes de medir: o criterio de morte desta tarefa nao tinha como
+disparar.** Ele exige que *nenhum* veredito dependa de um empate, e `RES-T-120` secao 4.1 ja
+publicava um caso quando a tarefa foi criada. O `passou` desta entrega vale quase nada e eu o
+declaro assim; o valor esta na contagem, no nulo e nas tres predicoes falseadas.
+
+### 1.2 Placar das seis predicoes — tres certas, tres falseadas
+
+| predicao | o que dizia | resultado |
+|---|---|:-:|
+| P1 | `Q1` cheia de `A` >= 1 e `G3` entre eles | **certa** (era replicacao, nao descoberta) |
+| P2 | `Q1` arredondada ESTRITAMENTE maior que a cheia | **FALSEADA** — `1` contra `1` |
+| P3 | existe >= 1 grupo empatado MISTO na forma cheia | **certa** |
+| P4 | o empate de `G3` sob `A` nao sobrevive a 3 casas | **FALSEADA** — sobrevive, com grupo `{2, 3}` |
+| P5 | a varredura reencontra o empate de `S20` sob `Q` | **certa** (conferencia de instrumento) |
+| P6 | fracao de empate sob o nulo < 50% em toda grade | **FALSEADA** — `G3` sob `A` da `68,000%` |
+
+As tres certas sao as baratas: duas eram conferencia de instrumento e uma era replicacao. **As
+tres falseadas sao o resultado desta tarefa**, e duas delas contradizem prosa publicada.
+
+## 2. Instrumento e ground truth (papel, secao 3)
+
+`outbox/codigo/medir-empates-desempate.js`, `sha256`
+`abf68d68392a7e7dfaab87ea48ad3f41245a235334ea5b0af54ee2aa6553384f`, 858 linhas. Saida integral
+em `outbox/tabelas/medicao.txt`, `sha256`
+`8ac0738a016ed9d2d6e0a853fe452c3222e2c5f1a38fd907daa3a51ddbf442cc`, 265 linhas. Ambiente:
+`node v26.7.0`, Windows, execucao unica, ~2 s, sem flags. O programa nao escreve arquivo; toda
+a saida vai para `stdout`.
+
+**Zero edicoes de comportamento no bloco herdado.** As linhas do `require` ate o fim de
+`episodios` sao copia verbatim, em dois trechos, de `medir-resolucao-horas.js` de T-120
+(`sha256` `9af0e70f...`, congelado no bundle): linhas 34 a 403 e 413 a 444 daquele arquivo. Nao
+precisei de nenhuma edicao porque T-120 ja parametrizou a resolucao em `FATOR_ORDEM` e
+`FATOR_S`, e esta tarefa so usa os dois valores que T-120 ja rodou. O que acrescentei — as
+funcoes `grupoTopo`, `todosEmpates`, `nuloEmpates` e o `main()` — **so le** a saida que o
+instrumento herdado ja produzia.
+
+### 2.1 As quatro conferencias obrigatorias, todas no `stdout` e todas antes do resultado
+
+| conferencia | esperado | obtido | veredito |
+|---|---|---|:-:|
+| `sha256` da cadeia congelada | `af09e376...` | `af09e376...`, 1.296 linhas, 57.505 B | **CONFERE** |
+| ground truth da grade primaria a 1 casa | 82 celulas iguais | **82 conferidas, 82 iguais, 0 divergentes** | **CONFERE** |
+| 25 grades contra o `DEFINIDOR` | colisoes: NENHUMA | NENHUMA | **CONFERE** |
+| `POS_A` / `POS_Q` / intersecao por NOME | `14` / `14` / `12` | `14` / `14` / `12`, diferenca por nome NENHUMA | **CONFERE** |
+
+`POS_A` medido: `G3, S6, S7, S8, S9, S10, S11, S12, S13, S14, S15, S16, S17, S22` — identico
+por nome a `POS_A_PUBLICADO` de `RES-T-116` secao 3.1. Saturadas sob `C1`: `G1, S18, S19, S20,
+S21`, identico a `RES-T-116` secao 3.
+
+### 2.2 As duas conferencias da propria varredura de empates
+
+Estas nao sao resultado. Sao o ground truth do instrumento NOVO, e sem elas nenhuma contagem
+de empate deste programa valeria:
+
+- **`S20` sob `Q`, fora do topo.** Ordenacao medida:
+  `10d=1,4045 > 7d=1,3227 > 5d=1,3106 > 0,5d=1,1174 > 1d=1,0617 > 2d=1,0617 > 3d=1,0000`. O
+  empate sai nas posicoes **5 e 6**, `W = {1, 2}`, `Q = 1.0616740088105727` — **igual ao digito
+  publicado** em `RES-T-115` secao 2.3 e `RES-T-114` secao 7.2, e reproduzido por `RC-T-114`
+  numa terceira implementacao. **BATE**;
+- **`G3` sob `A`, no topo.** `1d = 2d = 3d = 505,0000`, grupo de **tres**, `C3` escolhendo
+  `W = 1`, que `C1` reprova — identico a `RES-T-120` secao 4.1. **BATE**.
+
+## 3. O RESULTADO
+
+### 3.1 Q1 — empates exatos no topo: **1 par em 50**, e o arredondamento nao acrescentou nenhum
+
+| forma | governa? | pares com empate no topo | de | quais (tamanho do grupo) |
+|---|:-:|--:|--:|---|
+| `A` cheia | **sim** | **1** | 25 | `G3` (3) |
+| `A` arredondada a 1 casa | nao | **1** | 25 | `G3` (3) |
+| `Q` cheia | **sim** | **0** | 25 | nenhuma |
+| `Q` arredondada a 2 casas | nao | **0** | 25 | nenhuma |
+
+**Forma CHEIA: 1 de 50 pares. Forma ARREDONDADA: 1 de 50.**
+
+**Isto REPLICA `RC-T-120` achado 2 e o replica no numero exato.** Aquele parecer publica *"margem
+abaixo de `0,21%`: 1 de 50 — `G3` sob `A` (`0,000%`, empate exato)"*, e a minha varredura,
+computando a mesma quantidade (margem relativa entre 1o e 2o colocado) num programa cujo
+`main()` e outro, devolve **1 de 50, `G3` sob `A`, margem exatamente `0,000%`**. Digo com
+todas as letras que **a contagem de empates de topo na forma cheia nao e achado meu**: e de
+`agente-1`, em `RC-T-120`, e eu a reproduzi.
+
+### 3.2 P2 FALSEADA — arredondar criou 19 empates novos, e NENHUM deles no topo
+
+`RES-T-116` secao 1.5 registra, contra o proprio autor, que *"arredondar cria empates entre `W`
+vizinhos, e empate resolve pelo `W` menor, que e justamente onde `C1` reprova: o arredondamento
+empurra o veredito PARA o meu sucesso"*. **A primeira metade da frase esta certa. A segunda nao
+se realizou nesta linhagem, e a diferenca e mensuravel.**
+
+| forma | grades com empate em ALGUMA posicao | grupos empatados no total | empates NO TOPO |
+|---|--:|--:|--:|
+| `A` cheia | 8 de 25 | 8 | **1** |
+| `A` arredondada a 1 casa | 18 de 25 | **27** | **1** |
+| `Q` cheia | 9 de 25 | 9 | **0** |
+| `Q` arredondada a 2 casas | 12 de 25 | **13** | **0** |
+
+Arredondar `A` triplicou os grupos empatados (8 para 27) e arredondar `Q` os aumentou em 44%
+(9 para 13) — **19 grupos empatados a mais no total, e nenhum deles na primeira posicao.** Os
+empates que o arredondamento fabrica caem nas posicoes 2 a 7, onde nao ha veredito para mover:
+`C1` julga o argmax, e so o argmax.
+
+**A leitura correta e mais estreita que a predicao de `RES-T-116` 1.5, e mais tranquilizadora:**
+o arredondamento e uma fonte real de empate, mas nesta linhagem ele nao alcancou nenhuma
+decisao. Isso **nao** e licenca para arredondar — e uma medicao sobre estas 25 grades e este
+piso, e a secao 7 diz o que ela nao autoriza.
+
+### 3.3 Q2 — a classificacao do unico grupo empatado no topo
+
+| forma | grade | grupo | tam | valor | `C1` admite | `C1` reprova | classe | `C3` escolhe | veredito sob `C3` | veredito sob a regra rival (`W` maior) | depende de `C3`? |
+|---|---|---|--:|--:|---|---|---|--:|:-:|:-:|:-:|
+| `A` cheia | `G3` | `{1, 2, 3}` | 3 | `505,0000` | `{2, 3}` | `{1}` | **MISTO** | `1` | **POS** | neg | **SIM** |
+| `A` arred(1) | `G3` | `{1, 2, 3}` | 3 | `505,0000` | `{2, 3}` | `{1}` | **MISTO** | `1` | **POS** | neg | **SIM** |
+
+Nas quatro formas: **MISTO 1, HOMOGENEO-REPROVADO 0, HOMOGENEO-ADMITIDO 0** (`A`), e zero de
+tudo em `Q`.
+
+A dependencia foi **medida, nao argumentada**: o programa computa o veredito sob `C3` (`W`
+menor, POS) e sob a regra rival (`W` maior, negativo) e reporta os dois. Trocar a convencao de
+desempate inverte o veredito de `G3` sob `A`.
+
+### 3.4 Q3 — **1 veredito em 28 depende do desempate**, e ele e `G3` sob `A`
+
+| forma | grades positivas | dessas, decididas por `C3` | quais | episodios |
+|---|--:|--:|---|--:|
+| `A` cheia | 14 | **1** | `G3` | 1 |
+| `A` arredondada | 14 | **1** | `G3` | 1 |
+| `Q` cheia | 14 | **0** | — | 0 |
+| `Q` arredondada | 14 | **0** | — | 0 |
+
+**Q3 governante: 1 de 28 vereditos positivos (14 de `POS_A` + 14 de `POS_Q`) depende de `C3`.**
+Um episodio, nao varios: `G3` e a grade-mae das janelas `S`, e `RC-T-107` achado 1 obriga a nao
+contar janelas vizinhas como evidencias independentes — aqui a questao nem se coloca, porque o
+unico caso e `G3`.
+
+**A resposta a pergunta do titulo da tarefa e: o desempate decidiu UM veredito, e so um.**
+`27 de 28` vereditos positivos desta linhagem tem argmax estritamente maior que o segundo e nao
+devem nada a `C3`.
+
+## 4. As duas anomalias, reportadas ANTES de interpretar (papel, secao 7)
+
+### 4.1 **O empate de `G3` sob `A` SOBREVIVE a 3 casas, e `RES-T-120` secao 4.1 diz que ele se desfaz**
+
+Pre-registrei P4 — *"o empate de `G3` sob `A` nao sobrevive a resolucao de 3 casas"* — porque
+`RES-T-120` secao 4.1 afirma em prosa: *"A 3 casas o empate se desfaz e o argmax vai para
+`W = 2`"*. **Medido:**
+
+| resolucao | grupo empatado no topo de `G3` sob `A` | tamanho | valor | `C3` escolhe | `C1` |
+|---|---|--:|--:|--:|:-:|
+| 1 casa | `{1, 2, 3}` | 3 | `505,0000` | `1` | reprova → **POS** |
+| 3 casas | `{2, 3}` | **2** | `608,8795` | `2` | admite → negativo |
+
+**O empate nao se desfez. Ele encolheu de tres janelas para duas, e continua exato.** O que
+mudou foi a COMPOSICAO do grupo: `W = 1` saiu, e com ele saiu o unico membro que `C1` reprovava,
+convertendo o grupo de MISTO em HOMOGENEO-ADMITIDO. O veredito de `G3` mudou **nao porque a
+estatistica passou a distinguir as janelas**, mas porque a janela discordante saiu do empate.
+
+**Isto e verificavel dentro da propria `RES-T-120`, sem nada meu:** a tabela da secao 4.1
+publica `A(2d) = 608,8795` e `A(3d) = 608,8795` na linha `P2`. Os dois numeros estao la, iguais,
+impressos. A prosa ao lado deles diz que o empate se desfez. **A tabela nega a frase.**
+
+Por que isso importa e nao e implicancia: a leitura publicada e *"resolucao fina resolve o
+empate"*, e a medida e *"resolucao fina troca um empate MISTO por um empate ADMITIDO"*. A
+primeira sugere que o problema que `RC-T-106` nomeou desaparece com mais casas decimais. A
+segunda diz que ele nao desaparece — `C3` continua escolhendo entre `W = 2` e `W = 3` a 3
+casas, so que agora a escolha nao muda nenhum veredito. **Registro isto como proposta de
+oportunidade em `outbox/propostas.md`, e nao como correcao: eu nao edito entrega alheia.**
+
+Teste que distingue bug de fenomeno, e ele ja esta feito: os dois valores a 3 casas saem do
+MESMO programa que reproduz 82 de 82 celulas do ground truth e replica `POS_A`/`POS_Q`/
+intersecao por nome, e o valor `608,8795` bate digito a digito com o publicado em
+`RES-T-120` 4.1. Se fosse bug meu, o ground truth teria caido.
+
+### 4.2 **`G3` sob `A` empata em 68,0% dos sorteios do modelo nulo. P6 falseada, e esta e a anomalia mais cara da entrega**
+
+`20` blocos de `200` seeds = **`4.000` seeds** por grade; o bloco `b` usa as seeds
+`(b-1)*200+1` a `b*200`. Permuta os sete `W` dentro de cada instante — mesmo `mulberry32` e
+mesmo `embaralhar` de `n1Q` —, com `C1` vindo do `n` REAL e nao permutado.
+
+| forma | media por grade | sigma entre blocos (mediana) | min bloco | max bloco | grades com fracao > 0 |
+|---|--:|--:|--:|--:|--:|
+| `A` cheia | `3,466%` | `0,000%` | `0,000%` | `75,000%` | 12 de 25 |
+| `A` arred(1) | `3,825%` | `0,432%` | `0,000%` | `75,000%` | 17 de 25 |
+| `Q` cheia | `0,663%` | `0,179%` | `0,000%` | `12,500%` | 22 de 25 |
+| `Q` arred(2) | `1,006%` | `0,391%` | `0,000%` | `13,000%` | 25 de 25 |
+
+E, por grade, as tres que dominam:
+
+| grade | instantes | `A` cheia: media +- sigma [min, max] | `Q` cheia: media +- sigma [min, max] |
+|---|--:|---|---|
+| **`G3`** | 26 | **`68,000%` +- `3,643%` [`61,500%`, `75,000%`]** | `0,000%` +- `0,000%` |
+| `S16` | 5 | `12,575%` +- `2,111%` [`8,500%`, `15,500%`] | `0,200%` +- `0,332%` |
+| `S20` | 5 | `0,000%` +- `0,000%` | `7,925%` +- `1,859%` [`5,000%`, `12,500%`] |
+| `S21` | 5 | `0,000%` +- `0,000%` | `4,200%` +- `1,391%` [`1,000%`, `6,500%`] |
+| `G1` | 6 | `0,000%` +- `0,000%` | `0,000%` +- `0,000%` |
+
+**O UNICO empate de topo do corpus esta na UNICA grade onde o empate e o resultado tipico do
+acaso.** Sob permutacao de rotulo, `G3` sob `A` empata no topo em cerca de dois de cada tres
+sorteios. As outras 24 grades ficam abaixo de `13%` e a maioria em `0%`.
+
+**A leitura que isso obriga:** encontrar um empate de topo em `G3` sob `A` **nao e evidencia de
+nada sobre a cadeia**. E o comportamento esperado daquela grade sob aquela estatistica. O
+achado nao e *"existe um empate"* — e *"a estatistica `A` e degenerada em `G3`, e um veredito
+de `POS_A` saiu dessa degeneracao"*.
+
+Com `4.000` seeds o percentil extremo resolvivel e `1 - 1/4000`; nao reporto nada mais fino.
+
+### 4.3 O teste que distingue bug de fenomeno para o `68%` — feito, e POST-HOC declarado
+
+**Este bloco nao estava pre-registrado.** Eu o acrescentei depois de ver o `68%`, porque o papel
+secao 7 obriga a dar o teste que separa bug de fenomeno ao reportar anomalia. Ele esta na secao
+9 de `medicao.txt`, marcado como post-hoc no proprio codigo e na propria saida, e **nao move
+nenhum numero das secoes 0 a 8** — conferi por `diff` byte a byte da saida antes e depois de
+acrescenta-lo: as 207 linhas anteriores sao identicas.
+
+`A = max_t s / min_t s` sobre as celulas com `s > 0`. Em `G3`:
+
+| `W` | `n` valido | `min s` | `max s` | celulas em `s = 0,1` | `A` cheia |
+|--:|--:|--:|--:|--:|--:|
+| `0,5` | 16 | `0,7000` | `50,5000` | 0 | `72,1429` |
+| **`1`** | 19 | **`0,1000`** | **`50,5000`** | 1 | **`505,0000`** |
+| **`2`** | 23 | **`0,1000`** | **`50,5000`** | 2 | **`505,0000`** |
+| **`3`** | 26 | **`0,1000`** | **`50,5000`** | 1 | **`505,0000`** |
+| `5` | 26 | `8,7000` | `36,9000` | 0 | `4,2414` |
+| `7` | 26 | `9,7000` | `29,8000` | 0 | `3,0722` |
+| `10` | 26 | `6,3000` | `25,0000` | 0 | `3,9683` |
+
+**Nao e coincidencia e nao e bug: e aritmetica.** As tres janelas `1d`, `2d` e `3d` tem o
+**mesmo minimo** (`0,1000`, que e o piso de resolucao de `horas()`) e o **mesmo maximo**
+(`50,5000`). `A` e a razao entre os dois, e razao entre os mesmos dois numeros da o mesmo
+numero: `50,5 / 0,1 = 505` exato, tres vezes. O piso nao aproximou os valores — **ele os
+igualou**, porque prendeu o minimo de tres janelas na mesma celula.
+
+Isto e literalmente o mecanismo que `RES-T-107` secao 7.3 ja tinha medido nos oito pontos
+(*"tem o mesmo minimo (`9,6h`) e o mesmo maximo (`27,4h`) — o empate de `A` era exato por"*
+construcao) e que `RC-T-106` nomeou. Aqui ele aparece com os numeros da grade das 25.
+
+E explica o `68%` do nulo: `G3` tem 26 instantes, entre 19 e 26 celulas validas por `W`, e
+valores extremos concentrados. Sob permutacao, e mais provavel que duas janelas quaisquer
+compartilhem extremos do que que nao compartilhem.
+
+### 4.4 O que eu esperava e NAO aconteceu: `Q` nao empatou no topo nenhuma vez
+
+`Q = P75/P25` nao produziu **nenhum** empate de topo em 25 grades, nas duas formas. `Q` foi
+criada em T-107 exatamente para quebrar o empate triplo de `A` (`RES-T-107` secao 5), e nesta
+medicao **ela cumpriu o que prometia**: 9 grupos empatados na forma cheia, todos fora do topo.
+Registro isso porque e uma confirmacao, e confirmacao vale menos que surpresa — mas omiti-la
+faria a entrega parecer so acusatoria contra `A`.
+
+## 5. O criterio de morte — as duas leituras, medidas em separado
+
+`tarefa.md` da duas formulacoes, e as Instrucoes secao 6 do bundle resolveram a ambiguidade
+**antes** de eu medir, declarando que a principal governa:
+
+| leitura | exige, para a tarefa FALHAR | medido | veredito |
+|---|---|--:|:-:|
+| **PRINCIPAL (governa)** | `Q3 = 0` — nenhum veredito positivo depende de `C3` | `Q3 = 1` | **morte NAO dispara** |
+| "isto e" (mais forte) | nenhuma grade positiva com empate no topo | 1 grade (`G3` sob `A`) | **morte NAO dispara** |
+
+**As duas leituras concordam nesta rodada**, o que torna a resolucao da ambiguidade barata
+neste caso concreto — e eu digo isso em vez de colher credito por te-la resolvido. Ela teria
+importado se houvesse um grupo empatado HOMOGENEO-REPROVADO em grade positiva; nao havia
+nenhum.
+
+**E, pela secao 1.1: o criterio nao tinha como disparar.** Registro o `passou` como o que ele e
+— execucao que satisfez um criterio ja refutado por caso publicado quando a tarefa foi escrita.
+
+## 6. Todo numero cita sua fonte (papel, secao 6)
+
+Todos os valores desta entrega vem de `outbox/codigo/medir-empates-desempate.js`
+(`abf68d68...`), sobre `bundle/arquivos/research/tarefas/T-114/outbox/tabelas/cadeia_congelada.csv`
+(`af09e376...`), e estao impressos em `outbox/tabelas/medicao.txt` (`8ac0738a...`). As
+quantidades, nomeadas:
+
+- `1 de 50` e **contagem de pares `(grade, estatistica)`**, nao densidade nem fracao;
+- `1 de 28` e **contagem de vereditos positivos** (14 de `POS_A` + 14 de `POS_Q`), nao de grades;
+- `8 / 27 / 9 / 13` sao **contagens de grupos empatados** em qualquer posicao, nao de grades: uma
+  grade pode ter dois grupos (por exemplo `S1` sob `A` arredondada tem `[4-5]` e `[6-7]`);
+- `68,000%` e a **fracao de seeds** com empate de topo sob o nulo, media de 20 blocos de 200,
+  nao contagem;
+- `505,0000` e `608,8795` sao **`A` em precisao cheia**, impressos com 4 casas; a razao
+  `50,5 / 0,1 = 505` e recomputavel dos dois valores da tabela 4.3 com os mesmos algarismos;
+- `3,466%` e a **media entre grades das medias por grade**, e nao a fracao agregada de sorteios
+  — ela pondera cada grade igualmente.
+
+## 7. O que este resultado NAO autoriza a concluir
+
+- **nao autoriza dizer que `C3` e inofensivo.** Mede que `C3` decidiu 1 veredito em 28 NESTAS 25
+  grades, com ESTE piso (`10`), ESTA cadeia e ESTA grade de `W`. `RC-T-116` achado 1 mede que o
+  `14` de `POS_A` vira `9` com piso `9` e `15` com piso `11`, e `G3` e uma das 5 grades de
+  margem `9` — isto e, **a propria grade cujo veredito depende de `C3` e uma das que sairiam de
+  `POS_A` com um piso um degrau menor**. As duas fragilidades incidem no mesmo caso;
+- **nao autoriza dizer que arredondar e seguro.** Mede que os 19 grupos empatados que o
+  arredondamento fabricou cairam fora do topo NESTE corpus. Um corpus com argmax mais apertados
+  poderia por qualquer um deles na primeira posicao;
+- **nao autoriza tratar o `68%` como propriedade de `A`.** E propriedade de `A` **em `G3`**, que
+  e a grade de 26 instantes com o piso ativo em tres janelas. `S16`, com 5 instantes e o piso
+  ativo em duas janelas, da `12,6%`; as demais ficam perto de zero;
+- **nao resolve `RC-T-106` nem `RC-T-120`.** Quantifica o achado central de `RC-T-106` e
+  contradiz uma frase de `RES-T-120` 4.1, mas quem resolve parecer e o `revisor-integrador`, e
+  quem julga mérito e o `revisor-critico`;
+- **nao promove claim nenhum**, e nao ha claim nesta linhagem para promover.
+
+## 8. Limitacoes e o que ficou fora do escopo
+
+### 8.1 As que sao da medicao
+
+1. **`Q = Infinity` sai da ordenacao.** `ordenarPor` filtra valores nao finitos, entao uma grade
+   com `p25 = 0` no argmax nao entra em grupo de empate nenhum. Isso e herdado do instrumento e
+   nao e escolha desta tarefa, mas significa que a minha contagem de `Q` e sobre os `W` finitos;
+2. **o nulo permuta rotulo, nao gera dado.** Ele responde *"empate e raro dada esta serie?"*, nao
+   *"empate e raro dado outro corpus?"*. Um nulo de reamostragem diria outra coisa e nao foi
+   feito;
+3. **`4.000` seeds por grade, 25 grades, 4 formas.** O sigma entre blocos e de blocos de 200; um
+   sigma por seed individual seria outra quantidade e nao esta reportado;
+4. **uma so execucao.** O programa e deterministico dado o seed e a cadeia, entao nao ha variacao
+   a reportar, mas tambem nao ha replicacao independente — e por isso o rigor e R2 e nao R3.
+
+### 8.2 A exclusao de montagem que mais me custa, repetida aqui
+
+Eu, na etapa 0, **exclui `medicao.txt` de T-120 e as `medicao.txt` das quatro ancestrais** — a
+saida bruta com `s` por instante por `W`. A justificativa esta no manifesto: o programa
+recomputa esse conteudo e o confere contra 82 celulas e contra os conjuntos por nome.
+
+**O que se perde, dito por inteiro:** eu nao tenho, dentro do bundle, uma tabela congelada e
+independente contra a qual conferir valor a valor as 25 grades. A minha P1 e conferida por 82
+celulas mais quatro conjuntos por nome mais dois valores nomeados (`S20` e `G3`). Se o
+`revisor-critico` julgar que uma contagem de empates exige referencia congelada externa,
+**a montagem economizou no lugar errado, e a resposta certa e essa** — nao "deu no mesmo".
+
+Contra-argumento honesto, e ele e forte: a conferencia mais dura desta entrega nao e valor a
+valor, e sim que **um `main()` diferente, escrito por outro ator, reencontrou o mesmo `1 de 50`
+com a mesma margem `0,000%` na mesma grade** de `RC-T-120` achado 2, e reencontrou
+`1.0616740088105727` digito a digito.
+
+### 8.3 O que ficou fora do escopo
+
+- **nao varri o piso de `C1`.** Fica fixo em `10`. `T-119` faz isso;
+- **nao medi empate sob `C2`.** `C2` nao entra nesta linhagem desde T-116;
+- **nao medi o efeito de trocar `C3` no corpus inteiro** — so nos grupos empatados, que e onde
+  `C3` pode agir. Trocar `C3` nao muda nada onde nao ha empate, por definicao;
+- **nao toquei em `horas()`, `retrospectiva.js` nem em nenhuma ferramenta viva.**
+
+## 9. Classificacao (papel, secao 8)
+
+- **estado de execucao: `passou`** — a execucao satisfez o criterio pre-registrado. Isto **nao**
+  e hipotese provada nem claim confirmado, e nesta tarefa e ainda menos que o normal: a secao
+  1.1 declara que o criterio nao tinha como disparar;
+- **rigor alcancado: R2** — "sinal substancial, ainda sem validacao completa". Nao R3 porque
+  nao houve reproducao por implementacao independente nesta rodada, e porque quem montou o
+  bundle e quem executou sao o mesmo ator;
+- **os controles do papel secao 4 (shuffle / jitter / binning) nao se aplicam** e digo a razao:
+  esta tarefa nao mede dependencia — nao ha informacao mutua, correlacao, R2 estatistico nem
+  qui-quadrado. E contagem deterministica sobre corpus congelado. O controle que se aplica e o
+  modelo nulo da secao 4.2, e ele foi feito com `4.000` seeds e reportado com media, sigma, min
+  e max, como o papel exige de dado sorteado.
+
+## 10. Transferencia — a estrutura abstrata se aplica a outra frente? **SIM**
+
+**A estrutura abstrata:** *quando uma estatistica de razao tem numerador e denominador presos a
+uma grade quantizada, o quantum pode igualar exatamente a estatistica em pontos diferentes da
+grade, e a partir dai quem decide nao e a estatistica — e a regra de desempate. O sintoma
+observavel e barato: a fracao de empates exatos no topo sob permutacao de rotulo.*
+
+**Frentes candidatas, com o custo real:**
+
+1. **qualquer razao `max/min`, `p75/p25` ou `A/B` sobre serie arredondada** neste repositorio.
+   Custo: baixo — a varredura e a funcao `grupoTopo` deste programa, ~40 linhas, sobre qualquer
+   `porW`. **Risco de falsa analogia: baixo**, porque o mecanismo e aritmetico, nao estatistico;
+2. **os `n` inteiros de `C1`.** `medianaN >= 10` compara inteiros, e inteiro empata muito mais
+   que ponto flutuante. `RC-T-116` achado 1 ja mede a curva do piso, mas ninguem contou **quantas
+   grades tem `medianaN` EXATAMENTE no piso**, onde um voto de diferenca decide. Custo: baixo,
+   o dado ja e computado. **Risco: baixo**;
+3. **contagens de duracao em `retrospectiva.js`**, fora desta linhagem, onde `horas()` nasce.
+   Custo: medio, exige montar bundle novo. **Risco de falsa analogia: MEDIO** — la a razao pode
+   nao existir, e sem razao nao ha o mecanismo `max = max` e `min = min`. Nao transportar sem
+   verificar que ha uma razao no meio.
+
+Transferencia gera hipotese, nao prova. Nenhuma das tres esta medida aqui, e proponho a segunda
+em `outbox/propostas.md`.
+
+## 11. Preflight
+
+`npm run research:preflight` rodado antes de encerrar; resultado registrado na saida da rodada.
+
+## 12. Propostas
+
+Duas, em `outbox/propostas.md`: uma oportunidade sobre a frase de `RES-T-120` secao 4.1 que a
+propria tabela dela nega (secao 4.1 acima), e uma tarefa sobre empates no `medianaN` inteiro de
+`C1` (secao 10, candidata 2). **Nao julgo o que propus**, e quem cria de fato e o revisor.
+
+## 13. O que este resultado NAO afirma
+
+- nao afirma que `G3` deveria sair de `POS_A`. Afirma que o veredito dela veio de `C3`;
+- nao afirma que `C3` esta errado. `C3` e uma convencao, e convencao tem de existir; afirma que
+  ela decidiu uma vez e que a vez em que decidiu foi na grade mais degenerada do corpus;
+- nao afirma que os outros 27 vereditos positivos sao solidos. Afirma que **nao dependem do
+  desempate**. `RC-T-120` achado 2 mede que 3 deles estao a menos de `2,98%` do segundo colocado,
+  e `RC-T-116` achado 1 mede que o proprio `14` vira `9` ou `15` mudando o piso em 1;
+- nao afirma nada sobre a cadeia viva. Tudo aqui e sobre a cadeia congelada de T-114.

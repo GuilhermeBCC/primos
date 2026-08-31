@@ -5,13 +5,13 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: divergencia-nao-comparada
-estado: aberta
+estado: encerrada
 origem: T-050
 papel_alvo: montador-contexto
 criado_em: 2026-08-16
 medido_em:
   - research/tarefas/T-050/bundle/prova-contexto.md@b6d25bed2a45
-atualizado_em: 2026-08-16
+atualizado_em: 2026-08-30
 ---
 
 # OP-117 — modulo auditoria_classificacao_quadratica_c4_gamma ausente do bundle e das exclusoes

@@ -5,7 +5,7 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: conclusao-alem-da-amostra
-estado: aberta
+estado: encerrada
 origem: T-121 (conformidade, agente-2)
 papel_alvo: agente-cientifico
 criado_em: 2026-08-29
@@ -117,4 +117,14 @@ Buscado em `research/oportunidades/` por `forcado`, `guardia`, `intervalo`, `ari
 
 ## Decisão
 
-<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+Aceita e executada em 2026-08-29. Foi escolhida a rota de errata declarada, anexada ao fim de
+`RES-T-121` e `MED-T-121`, porque preserva literalmente as afirmacoes historicas e deixa
+explicito que foram substituidas depois de `RC-T-121`. A errata registra o limiar de `18,7 h`,
+atribui a evidencia amostral a dispersao entre blocos e a C-seed, e corrige a leitura para nove
+niveis com modo de falha mais uma confirmacao de regime. Nenhum numero ou veredito foi alterado.
+
+Antes da edicao, o comando Node que corta os bytes anteriores a
+`<!-- SENTINELA DE CONGELAMENTO` reproduziu `12.655 B` e
+`sha256 93aa0faebfb58d4822b774c264f83b1a8721c26959c0a291f833ef05b2e63c98`.
+A mesma medicao deve permanecer identica depois da errata; esse e o teste de integridade desta
+decisao.

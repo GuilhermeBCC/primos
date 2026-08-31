@@ -4,7 +4,7 @@
 // estado_documental: ativo
 // autoria: Guilherme Farias Lima
 // criado_em: 2026-08-04
-// atualizado_em: 2026-08-28
+// atualizado_em: 2026-08-31
 "use strict";
 
 const assert = require("node:assert/strict");
@@ -14,20 +14,75 @@ const os = require("node:os");
 const path = require("node:path");
 const test = require("node:test");
 const { acquireLease, readLease, releaseLease, renewLease } = require("../ferramentas/lease.js");
-const { atoresDe, createTask, ESTADOS_VIVOS, EXECUCAO_CLAIM_TTL_MS, leaseAtiva, listTasks, parseFlags, readTask, recoverTask, taskContractDigest, transitionTask } = require("../ferramentas/tarefas.js");
-const { despertar, nomearSubator, prioridadeEfetiva, selecionar } = require("../ferramentas/despertar.js");
+const { atoresDe, createTask, ESTADOS_VIVOS, EXECUCAO_CLAIM_TTL_MS, leaseAtiva, listTasks, parseFlags, readTask, recoverTask, reescoparTask, taskContractDigest, transitionTask } = require("../ferramentas/tarefas.js");
+const { despertar, nomearSubator, prioridadeEfetiva, selecionar, servirReavaliacaoCondicional } = require("../ferramentas/despertar.js");
 const { classeDaOportunidade, planejar, triar } = require("../ferramentas/planejar.js");
 const { aferir, digestDe, formatarDeclaracao, resumo } = require("../ferramentas/evidencia.js");
 const { caminhoLegado, raizLegada } = require("../../lib/legado.js");
 const { createHistory } = require("../ferramentas/historico.js");
 const { semTarefaViva } = require("../ferramentas/labs.js");
-const { confirmar, iniciar, ler: lerPropostas, propostasPendentes, raizDeTarefas } = require("../ferramentas/propor.js");
+const { confirmar, iniciar, ler: lerPropostas, propostasPendentes, raizDeTarefas, recusasCondicionaisSuperadas, registrarReavaliacao } = require("../ferramentas/propor.js");
 const { achados: achadosRetro, medirPulso, medirVazao } = require("../ferramentas/retrospectiva.js");
 const { mountContext, planContext, requireRelativos, sha256, validateOutboxWrite } = require("../ferramentas/montar-contexto.js");
 const { PENDENTE, aplicar, escreverPendente, lerPendente } = require("../ferramentas/preparar-linhagem.js");
 const { historyExistsAfterBriefRetry } = require("../ferramentas/validar.js");
+const { buscar: buscarPrecedencia, normalizar: normalizarPrecedencia } = require("../ferramentas/portao-precedencia.js");
+const { extrairDeclaracaoJs, listarDeclaracoesJs } = require("../ferramentas/extrair-declaracao-js.js");
+const { PHASES, validateOwnership } = require("../ferramentas/propriedade.js");
 
 const PROJECT_ROOT = path.resolve(__dirname, "..", "..");
+
+test("OP-437: montagem pina saida textual de programa em LF", (t) => {
+  const root = temporaryRoot(t), taskDir = path.join(root, "research", "tarefas", "T-091"), outbox = path.join(taskDir, "outbox", "tabelas");
+  fs.mkdirSync(outbox, { recursive: true });
+  const arquivo = path.join(outbox, "saida.txt"), crlf = Buffer.from("a\r\nb\r\n", "utf8"), lf = Buffer.from("a\nb\n", "utf8");
+  fs.writeFileSync(arquivo, crlf);
+
+  const source = require("../ferramentas/montar-contexto.js").textFileForTest(arquivo, "research/tarefas/T-091/outbox/tabelas/saida.txt");
+  assert.deepEqual(source.content, lf);
+  assert.equal(source.sha256, sha256(lf));
+});
+
+test("OP-098: montagem transcodifica UTF-16 com digests de origem e congelado distintos", (t) => {
+  const root = temporaryRoot(t), utf16 = path.join(root, "saida-utf16.txt"), utf8 = path.join(root, "saida-utf8.txt");
+  const texto = "status_global: PASSOU_NEGATIVO\r\nfalham_no_gate=29\r\n";
+  const raw = Buffer.concat([Buffer.from([0xff, 0xfe]), Buffer.from(texto, "utf16le")]);
+  fs.writeFileSync(utf16, raw); fs.writeFileSync(utf8, texto, "utf8");
+  const convertido = require("../ferramentas/montar-contexto.js").textFileForTest(utf16, "fontes-legadas/lab/saida.txt");
+  const intacto = require("../ferramentas/montar-contexto.js").textFileForTest(utf8, "fontes-legadas/lab/saida.txt");
+  assert.equal(convertido.encoding, "utf-16le");
+  assert.equal(convertido.sha256, sha256(raw), "manifesto ancora os bytes legados originais");
+  assert.equal(convertido.rawSha256, sha256(raw));
+  assert.equal(convertido.frozenSha256, sha256(Buffer.from(texto, "utf8")));
+  assert.equal(convertido.content.toString("utf8"), texto);
+  assert.equal(intacto.encoding, "utf-8");
+  assert.equal(intacto.sha256, intacto.frozenSha256, "fonte UTF-8 ja montavel nao muda digest");
+});
+
+test("OP-253: portao normaliza grafias, prova controles e limita a triagem", (t) => {
+  const root = temporaryRoot(t), corpus = path.join(root, "corpus");
+  fs.mkdirSync(corpus, { recursive: true });
+  fs.writeFileSync(path.join(corpus, "registry.md"), "7 ~ 2·ln2·π(n)\n$O_{256}$ e $c_5(\\Gamma)$\n", "utf8");
+  fs.writeFileSync(path.join(corpus, "outro.md"), "sem precedente pertinente\n", "utf8");
+  const r = buscarPrecedencia({
+    projectRoot: root, termos: ["2 ln 2", "O₂₅₆", "c₅(Γ)"], raizes: ["corpus"],
+    controles: [{ termo: "2 ln 2", arquivo: "corpus/registry.md" }], maxHits: 10,
+  });
+  assert.equal(r.arquivos_varridos, 2);
+  assert.equal(r.total_hits, 3);
+  assert.deepEqual(new Set(r.hits.map((h) => h.termo)), new Set(["2 ln 2", "O₂₅₆", "c₅(Γ)"]));
+  assert.equal(normalizarPrecedencia("teórico de $1.5$"), normalizarPrecedencia("teorico de 1,5"));
+  assert.throws(() => buscarPrecedencia({ projectRoot: root, termos: ["2 ln 2"], raizes: ["corpus"], maxHits: 0 }), /excedem o teto/);
+});
+
+test("OP-109: auditoria computacional nao esconde gerador ausente", () => {
+  const med = fs.readFileSync(path.join(PROJECT_ROOT, "research", "evidencias", "externas", "MED-C108-razao-ate-1e6.md"), "utf8");
+  const papel = fs.readFileSync(path.join(PROJECT_ROOT, "research", "governanca", "papeis", "revisor-integrador.md"), "utf8");
+  assert.match(med, /^gerador_original: ausente$/m);
+  assert.match(med, /^reproducao_independente: research\/tarefas\/T-043\/outbox\/resultado\.md#/m);
+  assert.match(med, /não é\*\* o gerador original/);
+  assert.match(papel, /reclassificar o documento como `avaliacao\.auditoria` não dispensa nada/);
+});
 
 // Um parecer minimo, no formato que `revisao-critica.js` grava. As portas 4 e 5 de
 // `transitionTask` leem `alvo_entidade`, `estado` e `severidade`; o resto e cerimonia.
@@ -184,7 +239,7 @@ async function fixture(t) {
   return { root, taskDir, ownership, manifest, legacy, migrated };
 }
 
-test("montagem publica bundle Markdown completo e registra origem, hashes, exclusoes e referencias", async (t) => {
+test("montagem publica bundle completo; OP-104: totalBytes tem decomposicao unica", async (t) => {
   const f = await fixture(t); const result = mountContext({ taskDir: f.taskDir, projectRoot: f.root, manifestPath: f.manifest, ownershipPath: f.ownership });
   const bundle = path.join(f.taskDir, "bundle");
   for (const entry of ["tarefa.md", "papel.md", "instrucoes.md", "contexto.md", "prova-contexto.md", "manifesto.md", "arquivos", "outbox", "outbox/MANIFESTO.md"]) assert.ok(fs.existsSync(path.join(bundle, entry)), entry);
@@ -195,6 +250,12 @@ test("montagem publica bundle Markdown completo e registra origem, hashes, exclu
   const proof = fs.readFileSync(path.join(bundle, "prova-contexto.md"), "utf8");
   assert.match(proof, /^tarefa_contrato_sha256: [0-9a-f]{64}$/m);
   assert.match(proof, /fontes\/legado\.md \| obsidian/); assert.match(proof, /fontes\/migrado\.md \| research/); assert.match(proof, /fontes\/ignorada\.md/); assert.match(proof, /claim:C-999/);
+  assert.match(proof, /## Contabilidade do teto/);
+  const componentes = Object.fromEntries([...proof.matchAll(/^\| (tarefa\.md|papel congelado|manifesto de montagem|instrucoes|fontes congeladas|totalBytes comparado ao teto) \| (\d+) \|$/gm)].map((m) => [m[1], Number(m[2])]));
+  assert.equal(Object.keys(componentes).length, 6);
+  assert.equal(componentes["tarefa.md"] + componentes["papel congelado"] + componentes["manifesto de montagem"] + componentes.instrucoes + componentes["fontes congeladas"], result.totalBytes);
+  assert.equal(componentes["totalBytes comparado ao teto"], result.totalBytes);
+  assert.match(proof, new RegExp(`Total comparado ao teto \\(\\x60totalBytes\\x60\\): ${result.totalBytes}`));
   assert.equal(validateOutboxWrite(bundle, "resultado.md"), path.join(f.taskDir, "outbox", "resultado.md"));
   assert.match(fs.readFileSync(path.join(bundle, "papel.md"), "utf8"), /INSTRUCAO INTEGRAL DA FIXTURE/);
   assert.throws(() => validateOutboxWrite(bundle, "../escape.md"), /invalido/); assert.throws(() => validateOutboxWrite(bundle, "extra.md"), /nao autorizada/);
@@ -374,6 +435,30 @@ test("OP-394: ferramenta congelada fecha transitivamente os requires relativos e
   const tarefasCongeladas = require(path.join(arquivos, "research", "ferramentas", "tarefas.js"));
   assert.equal(typeof tarefasCongeladas.eventHash, "function", "OP-228: fixture sintetica precisa do contrato da cadeia");
   assert.match(tarefasCongeladas.eventHash({ version: 1, taskId: "T-228", seq: 1, eventId: "fixture", at: "2026-08-28T00:00:00Z", type: "tarefa.criada", payload: {} }), /^[0-9a-f]{64}$/);
+});
+
+test("OP-117: imports Python e ESM entram no fecho e manifesto manual nao pode omiti-los", async (t) => {
+  const f = await fixture(t), dir = path.join(f.root, "fontes-legadas", "lab"); fs.mkdirSync(dir, { recursive: true });
+  const principal = path.join(dir, "principal.py"), modulo = path.join(dir, "auditoria_classificacao_quadratica_c4_gamma.py");
+  fs.writeFileSync(principal, "from auditoria_classificacao_quadratica_c4_gamma import FACTORS, chi\nprint(chi(FACTORS))\n", "utf8");
+  fs.writeFileSync(modulo, "FACTORS = [1]\ndef chi(x): return x\n", "utf8");
+  fs.writeFileSync(path.join(dir, "entrada.mjs"), "import { x } from './apoio.mjs';\n", "utf8");
+  fs.writeFileSync(path.join(dir, "apoio.mjs"), "export const x = 1;\n", "utf8");
+  assert.deepEqual(requireRelativos(f.root, "fontes-legadas/lab/principal.py", fs.readFileSync(principal, "utf8")), ["fontes-legadas/lab/auditoria_classificacao_quadratica_c4_gamma.py"]);
+  assert.deepEqual(requireRelativos(f.root, "fontes-legadas/lab/entrada.mjs", fs.readFileSync(path.join(dir, "entrada.mjs"), "utf8")), ["fontes-legadas/lab/apoio.mjs"]);
+
+  const linhaPrincipal = `| artefato:principal | fontes-legadas/lab/principal.py | ${hashFile(principal)} | programa |`;
+  let manifesto = fs.readFileSync(f.manifest, "utf8").replace("\n\n## Exclusoes", `\n${linhaPrincipal}\n\n## Exclusoes`);
+  fs.writeFileSync(f.manifest, manifesto);
+  await assert.rejects(
+    Promise.resolve().then(() => mountContext({ taskDir: f.taskDir, projectRoot: f.root, manifestPath: f.manifest, ownershipPath: f.ownership })),
+    (error) => error.code === "CONTEXT_UNRESOLVED" && error.unresolved.some((item) => item.referencia.endsWith("auditoria_classificacao_quadratica_c4_gamma.py")),
+  );
+  const linhaModulo = `| artefato:modulo | fontes-legadas/lab/auditoria_classificacao_quadratica_c4_gamma.py | ${hashFile(modulo)} | dependencia |`;
+  manifesto = manifesto.replace(linhaPrincipal, `${linhaPrincipal}\n${linhaModulo}`); fs.writeFileSync(f.manifest, manifesto);
+  const montado = mountContext({ taskDir: f.taskDir, projectRoot: f.root, manifestPath: f.manifest, ownershipPath: f.ownership });
+  assert.equal(montado.sources.filter((item) => item.path.includes("fontes-legadas/lab/")).length, 2);
+  assert.ok(fs.existsSync(path.join(f.taskDir, "bundle", "arquivos", "fontes-legadas", "lab", "auditoria_classificacao_quadratica_c4_gamma.py")));
 });
 
 test("planejador monta automaticamente nucleo, papel, normas e fonte pedida", async (t) => {
@@ -937,6 +1022,69 @@ test("OP-291: classe do defeito viaja da proposta ao comando de encaminhamento",
   assert.match(r.recusadas.find((x) => x.n === "2").motivo, /acrescente.*'- classe: nao-classificada'/);
 });
 
+test("OP-443: classe default de tarefa e declarada ao confirmar", async (t) => {
+  const raiz = temporaryRoot(t), td = path.join(raiz, "tarefas", "T-443");
+  iniciar(td, { data: "2026-08-31" });
+  fs.appendFileSync(path.join(td, "outbox", "propostas.md"), [
+    "", "### tarefa: proposta anterior ao campo classe",
+    "- objetivo: conferir o default sem inferir prosa",
+    "- morte: falha se a classe gravada ficar silenciosa",
+    "- classe pretendida: plataforma", "",
+  ].join(String.fromCharCode(10)));
+
+  const r = await confirmar(td, { ator: "critico-443", executor: "executor-443", root: path.join(raiz, "tarefas") });
+  assert.equal(r.criadas.length, 1);
+  assert.match(r.avisos[0].motivo, /classe default 'pesquisa'/);
+  assert.match(fs.readFileSync(path.join(raiz, "tarefas", r.criadas[0].id, "tarefa.md"), "utf8"), /^classe: pesquisa$/m);
+  assert.match(fs.readFileSync(path.join(td, "outbox", "propostas.md"), "utf8"), /\*\*aviso\*\* 1 .*classe default 'pesquisa'/);
+});
+
+test("OP-470: recusa por gate encerrado volta ao diretor e sai por decisao append-only", (t) => {
+  const raiz = temporaryRoot(t), tarefas = path.join(raiz, "research", "tarefas");
+  const tarefa = path.join(tarefas, "T-470"), outbox = path.join(tarefa, "outbox");
+  const ops = path.join(raiz, "research", "oportunidades");
+  fs.mkdirSync(outbox, { recursive: true }); fs.mkdirSync(ops, { recursive: true });
+  fs.writeFileSync(path.join(ops, "OP-378-gate.md"), "---\nid: OP-378\nestado: aberta\n---\n", "utf8");
+  fs.writeFileSync(path.join(outbox, "propostas.md"), [
+    "---", "id: PROP-T-470", "tipo_documento: investigacao.proposta_trabalho", "estado_documental: em_revisao", "autoria: Guilherme Farias Lima", "---", "",
+    "# Propostas", "", "### tarefa: medir depois do gate", "- objetivo: medir", "- morte: falha se nada mudar", "- classe: pesquisa", "",
+    "## Decisão", "", "- **recusada** 1 (medir depois do gate): pesquisa nova congelada por OP-378; proposta nao admitida na fila", "",
+  ].join("\n"), "utf8");
+
+  assert.deepEqual(recusasCondicionaisSuperadas(tarefas), [], "gate ainda aberto conserva a recusa");
+  fs.writeFileSync(path.join(ops, "OP-378-gate.md"), "---\nid: OP-378\nestado: encerrada\n---\n", "utf8");
+  const pendentes = recusasCondicionaisSuperadas(tarefas);
+  assert.equal(pendentes.length, 1);
+  assert.deepEqual({ tarefa: pendentes[0].tarefa, n: pendentes[0].n, gate: pendentes[0].gate }, { tarefa: "T-470", n: "1", gate: "OP-378" });
+  const ordem = servirReavaliacaoCondicional(tarefas, "diretor-2", []);
+  assert.equal(ordem.ordem.papel, "diretor");
+  assert.deepEqual(ordem.ordem.propostas_condicionais_superadas.map((item) => `${item.tarefa}/${item.n}`), ["T-470/1"]);
+
+  registrarReavaliacao(tarefa, { n: "1", ator: "diretor-2", decisao: "mantida", motivo: "a política atual ainda congela pesquisa nova" });
+  assert.deepEqual(recusasCondicionaisSuperadas(tarefas), [], "decisao append-only encerra o alerta sem apagar a recusa historica");
+  assert.match(fs.readFileSync(path.join(outbox, "propostas.md"), "utf8"), /\*\*reavaliada\*\* 1 .*\[OP-378\]: mantida por diretor-2/);
+});
+
+test("OP-399 e OP-400: T-085 corrige razão, quatro caminhos e direção da subcontagem", () => {
+  const resultado = fs.readFileSync(path.join(PROJECT_ROOT, "research", "tarefas", "T-085", "outbox", "resultado.md"), "utf8");
+  assert.match(resultado, /tetos diferentes por duas ordens de magnitude \(razão `10⁹\/10⁷ = 100`\)/);
+  assert.doesNotMatch(resultado, /tetos diferentes por três ordens de magnitude/);
+  assert.match(resultado, /Os quatro caminhos resolvem\s+contra a árvore congelada/);
+  assert.doesNotMatch(resultado, /grafa três\s+dos quatro itens como caminho relativo/);
+  assert.match(resultado, /Como ela subconta atribuição, torna a ausência mais fácil de encontrar e aponta na\s+mesma direção da negativa/);
+});
+
+test("OP-309 OP-310 OP-325: errata distingue programa, teto e contagem sem reescrever legado", () => {
+  const t085 = fs.readFileSync(path.join(PROJECT_ROOT, "research", "tarefas", "T-085", "outbox", "resultado.md"), "utf8");
+  const t088 = fs.readFileSync(path.join(PROJECT_ROOT, "research", "tarefas", "T-088", "outbox", "resultado.md"), "utf8");
+  assert.match(t085, /o `0\.894` é de `m2_ec_fast\.cpp`/);
+  assert.match(t085, /`664579 = π\(10⁷\)` é a quantidade de primos até esse mesmo teto/);
+  assert.match(t085, /não são duas escalas nem dois runs/);
+  assert.doesNotMatch(t085, /`664579` é π\(10⁶\), valor tabelado/);
+  assert.match(t088, /Absorção posterior das correções documentais/);
+  assert.match(t088, /encerra conjuntamente `OP-309`, `OP-310` e `OP-325`/);
+});
+
 test("OP-215: oportunidade encaminhada nao vira recusa nem depende do filtro de tarefas", async (t) => {
   const raiz = temporaryRoot(t), td = path.join(raiz, "tarefas", "T-215");
   iniciar(td, { data: "2026-08-25" });
@@ -1272,6 +1420,33 @@ test("OP-453: esgotamento sobe ao diretor sem esconder a fila de quem ainda e el
   }
 });
 
+
+test("OP-452: reescopo restaura contrato bloqueado e ancora a fonte", async (t) => {
+  const raiz = temporaryRoot(t), root = path.join(raiz, "research", "tarefas");
+  const fonteRel = "T-451/outbox/propostas.md", fonte = path.join(root, fonteRel);
+  fs.mkdirSync(path.dirname(fonte), { recursive: true });
+  fs.writeFileSync(fonte, "proposta congelada integral\n");
+  fs.mkdirSync(path.join(raiz, "research", "oportunidades"), { recursive: true });
+  fs.writeFileSync(path.join(raiz, "research", "oportunidades", "OP-452-causa.md"), "---\nid: OP-452\ntipo_documento: investigacao.oportunidade\nestado: aberta\n---\n");
+  await createTask(root, { id: "T-452", title: "Contrato cortado", role: "agente-cientifico", objective: "objetivo cortado", instructions: "instrucao preservada", morte: "morte cortada", classe: "pesquisa" });
+  await transitionTask(root, "T-452", "contexto_pendente", { ator: "diretor-a", reason: "preparar" });
+  await transitionTask(root, "T-452", "montando_contexto", { ator: "executor-b", reason: "montar" });
+  await transitionTask(root, "T-452", "bloqueada", { ator: "executor-b", reason: "contrato truncado", oportunidade: "OP-452" });
+
+  await assert.rejects(
+    () => reescoparTask(root, "T-452", { ator: "diretor-a", reason: "restaurar", fonte: fonteRel, fonteSha256: "0".repeat(64), objective: "objetivo integral", morte: "morte integral", classe: "plataforma" }),
+    (e) => e.code === "REESCOPO_FONTE_DIVERGENTE",
+  );
+  const r = await reescoparTask(root, "T-452", { ator: "diretor-a", reason: "restaurar da proposta congelada", fonte: fonteRel, fonteSha256: sha256(fs.readFileSync(fonte)), objective: "objetivo integral", morte: "morte integral", classe: "plataforma" });
+  assert.equal(r.event.type, "tarefa.reescopo");
+  assert.equal(r.state.status, "bloqueada", "reescopo nao inventa transicao operacional");
+  assert.equal(r.event.payload.fonte_sha256, sha256(fs.readFileSync(fonte)));
+  const lida = readTask(root, "T-452");
+  assert.equal(lida.events.at(-1).payload.estado_operacional, "bloqueada", "evento sobrevive ao round-trip");
+  assert.match(fs.readFileSync(path.join(root, "T-452", "tarefa.md"), "utf8"), /^classe: plataforma$/m);
+  assert.match(fs.readFileSync(path.join(root, "T-452", "tarefa.md"), "utf8"), /## Objetivo\r?\n\r?\nobjetivo integral/);
+  assert.match(fs.readFileSync(path.join(root, "T-452", "tarefa.md"), "utf8"), /^criterio_de_morte: morte integral$/m);
+});
 
 // A guarda de criterio de morte tem uma saida, e ela precisa ser NOMEADA. Isento em silencio
 // e o defeito que a guarda existe para impedir; isento com motivo e auditavel.
@@ -1752,6 +1927,23 @@ test("o cruzamento acha as seis fontes que o bundle de T-032 omitiu, pelos tres 
   assert.deepEqual(cruzarRegistro(PROJECT_ROOT, []), []);
 });
 
+test("OP-483: artefato de tarefa terminal leva seus pareceres ao aviso do bundle", () => {
+  const { cruzarRegistro, entidadesDoCruzamento } = require("../ferramentas/montar-contexto.js");
+  const escopo = entidadesDoCruzamento(
+    ["C-020"],
+    [
+      { caminho: "research/tarefas/T-115/outbox/resultado.md" },
+      { caminho: "research/governanca/FLUXO.md" },
+    ],
+  );
+
+  assert.deepEqual(escopo.sort(), ["C-020", "T-115"]);
+  const parecer = cruzarRegistro(PROJECT_ROOT, escopo)
+    .find((item) => item.caminho.includes("RC-T-115"));
+  assert.ok(parecer, "RC-T-115 precisa sobreviver como aviso quando RES-T-115 entra no contexto");
+  assert.equal(parecer.via, "alvo_entidade");
+});
+
 test("intencao de recorte do inventario viaja no cabecalho, e a preparacao nao recorta", () => {
   const { prepararUm } = require("../ferramentas/preparar-linhagem.js");
   const raiz = fs.mkdtempSync(path.join(os.tmpdir(), "research-recorte-"));
@@ -1807,9 +1999,29 @@ test("a transcricao nao afirma ausencia: a negativa fala da varredura, nao do or
     assert.match(texto, /nenhum rotulo de status ou rigor reconhecido/);
     assert.doesNotMatch(texto, /o original declara:\*\* nada sobre/);
     assert.ok(texto.endsWith(fs.readFileSync(origem, "utf8")), "corpo segue verbatim");
+    const papel = fs.readFileSync(path.join(PROJECT_ROOT, "research", "governanca", "papeis", "agente-cientifico.md"), "utf8");
+    assert.match(papel, /Critério de aceitação manda \*\*medir\*\*, nunca concordar/);
+    assert.match(papel, /confira se há\s+declaração em prosa não reconhecida/);
   } finally {
     fs.rmSync(raiz, { recursive: true, force: true });
   }
+});
+
+test("OP-073: preparacao torna lastro nao-Markdown perdido explicitamente visivel", (t) => {
+  const { prepararUm } = require("../ferramentas/preparar-linhagem.js");
+  const raiz = temporaryRoot(t), origem = path.join(raiz, "origem.md"), destino = path.join(raiz, "outbox");
+  fs.mkdirSync(destino, { recursive: true });
+  fs.writeFileSync(origem, "# Medicao\n\nValores produzidos por um script.\n", "utf8");
+  const rel = path.relative(PROJECT_ROOT, origem).split(path.sep).join("/");
+  const lastro = [{ caminho_historico: "legacy/lab/gerador.py", estado: "nao_preservado", funcao: "gera a tabela" }];
+  const r = prepararUm("LST", rel, "sintese.nota_tecnica", destino, "2026-08-30", "LST-medicao", "agente-cientifico", "medicao", lastro);
+  const texto = fs.readFileSync(path.join(destino, "LST-medicao.md"), "utf8");
+  assert.equal(r.lastros.length, 1);
+  assert.match(texto, /lastro não-Markdown declarado pelo inventário/);
+  assert.match(texto, /legacy\/lab\/gerador\.py.*`nao_preservado`.*gera a tabela/);
+  prepararUm("LST", rel, "sintese.nota_tecnica", destino, "2026-08-30", "LST-sem-lista", "agente-cientifico", "medicao");
+  assert.match(fs.readFileSync(path.join(destino, "LST-sem-lista.md"), "utf8"), /lastro não-Markdown não aferido.*não significa/s);
+  assert.throws(() => prepararUm("LST", rel, "sintese.nota_tecnica", destino, "2026-08-30", "LST-invalido", "agente-cientifico", "medicao", [{ caminho_historico: "x.py", estado: "sumiu" }]), /exige caminho_historico, estado e funcao|estado invalido/);
 });
 
 test("historico: a data tem padrao e o escape de barra nao reinicia a numeracao", () => {
@@ -2972,6 +3184,68 @@ test("OP-403: papel exige Git sem shell e guarda antes/depois distinto", () => {
   assert.match(papel, /aborta quando as duas versoes sao identicas/);
 });
 
+test("OP-495: pergunta 9 alcança ausência e ineditismo contra fonte congelada", () => {
+  const papel = fs.readFileSync(path.join(PROJECT_ROOT, "research", "governanca", "papeis", "revisor-critico.md"), "utf8");
+  assert.match(papel, /ausência ou ineditismo/);
+  assert.match(papel, /artigo externo ou artefato congelado no bundle/);
+  assert.match(papel, /nomeia\s+o arquivo e a seção conferida/);
+  assert.match(papel, /AGENTS\.md` §§2\.10–2\.11/);
+});
+
+test("OP-511: extrator canônico ignora delimitadores em comentário e acusa mutação", () => {
+  const arquivos = [
+    "research/tarefas/T-114/outbox/codigo/medir-c2-selecao.js",
+    "research/tarefas/T-115/outbox/codigo/perturbar-argmax.js",
+    "research/tarefas/T-117/outbox/codigo/medir-travessia.js",
+  ];
+  let exercitadas = 0;
+  for (const relativo of arquivos) {
+    const fonte = fs.readFileSync(path.join(PROJECT_ROOT, relativo), "utf8");
+    for (const nome of listarDeclaracoesJs(fonte)) {
+      const original = extrairDeclaracaoJs(fonte, nome);
+      assert.ok(original, `${relativo}: ${nome} precisa ser extraível`);
+      const pos = fonte.indexOf(original);
+      const pivo = Math.max(original.indexOf("{"), original.indexOf("["));
+      const mutado = pivo >= 0
+        ? `${original.slice(0, pivo + 1)}/* OP-511-mutacao */${original.slice(pivo + 1)}`
+        : original.replace(/;$/, " /* OP-511-mutacao */;");
+      const copia = fonte.slice(0, pos) + mutado + fonte.slice(pos + original.length);
+      assert.notEqual(extrairDeclaracaoJs(copia, nome), original, `${relativo}: ${nome} não pode esconder mutação`);
+      exercitadas += 1;
+    }
+  }
+  assert.ok(exercitadas >= 34, `esperadas ao menos 34 declarações, obtidas ${exercitadas}`);
+
+  const t117 = fs.readFileSync(path.join(PROJECT_ROOT, arquivos[2]), "utf8");
+  const diagnostico = extrairDeclaracaoJs(t117, "diagnosticoPorW");
+  const saida = extrairDeclaracaoJs(t117, "saidaNaoPerturbada");
+  assert.match(diagnostico, /Q em \(0; 1\]/);
+  assert.doesNotMatch(diagnostico, /function refinar/);
+  assert.doesNotMatch(saida, /const ESCADA =/);
+});
+
+test("OP-417: só migrada transfere autoridade; fases órfãs são recusadas", (t) => {
+  assert.deepEqual([...PHASES], ["legado", "preparada", "validada", "migrada"]);
+  const root = temporaryRoot(t);
+  for (const fase of ["legado_projetado", "encerrada"]) {
+    const manifesto = {
+      source: "fixture-propriedade.md",
+      records: [{
+        entidade: `X-${fase}`, line: 1, fase, origem_atual: "research",
+        destino: "research/alvo.md", origem_legada: "", hash_legado: "",
+      }],
+    };
+    assert.throws(() => validateOwnership(manifesto, root), new RegExp(`fase desconhecida '${fase}'`));
+  }
+  const norma = fs.readFileSync(path.join(PROJECT_ROOT, "research", "governanca", "PROTOCOLO-DE-CONVIVENCIA.md"), "utf8");
+  assert.match(norma, /somente `legado \| preparada \| validada \| migrada`/);
+  assert.match(norma, /`migrada` é a única fase que transfere autoridade/);
+  for (const relativo of ["research/ferramentas/projetar.js", "research/ferramentas/validar.js"]) {
+    const codigo = fs.readFileSync(path.join(PROJECT_ROOT, relativo), "utf8");
+    assert.doesNotMatch(codigo, /legado_projetado/);
+  }
+});
+
 test("totalBytes nao conta duas vezes o arquivo que e fonte E manifesto de propriedade", async (t) => {
   const f = await fixture(t);
   // O caso real, medido no bundle de T-042 em 2026-08-16: `research.migracao.propriedade.v1`
@@ -3102,6 +3376,28 @@ test("devolucao por defeito formal so e desfeita por conserto: outbox intocada b
   } finally {
     fs.rmSync(raiz, { recursive: true, force: true });
   }
+});
+
+test("OP-471: reentrega atualiza somente o Markdown alterado", async (t) => {
+  const raiz = temporaryRoot(t), root = path.join(raiz, "tarefas"), id = "T-959", dir = path.join(root, id);
+  await entregar(root, id, "Metadado da reentrega", "exec-A");
+  const documento = (nome, corpo) => `---\nid: ${id}-${nome}\ntipo_documento: operacao.resultado\nestado_documental: ativo\nautoria: Guilherme Farias Lima\natualizado_em: 2026-08-24\n---\n\n${corpo}\n`;
+  fs.writeFileSync(path.join(dir, "outbox", "resultado.md"), documento("resultado", "antes"));
+  fs.writeFileSync(path.join(dir, "outbox", "nota.md"), documento("nota", "intocada"));
+  await transitionTask(root, id, "em_revisao", { reason: "revisao", ator: "critico-B" });
+  escreverParecer(raiz, id, { severidade: "maior" });
+  await transitionTask(root, id, "em_conformidade", { reason: "merito", ator: "critico-B" });
+  const devolucao = await transitionTask(root, id, "devolvida", { reason: "corrigir resultado", ator: "integrador-C", at: "2026-08-29T12:00:00.000Z" });
+  assert.match(devolucao.event.payload.outbox_markdown_sha256, /resultado\.md=/);
+  assert.match(readTask(root, id).events.at(-1).payload.outbox_markdown_sha256, /nota\.md=/, "fotografia sobrevive ao round-trip");
+
+  const volta = await transitionTask(root, id, "reivindicada", { reason: "retomar", ator: "exec-A", claimTtlMs: 600_000 });
+  await transitionTask(root, id, "executando", { claimToken: volta.claimLease.token });
+  fs.writeFileSync(path.join(dir, "outbox", "resultado.md"), documento("resultado", "depois"));
+  await transitionTask(root, id, "resultado_entregue", { reason: "corrigido", ator: "exec-A", claimToken: volta.claimLease.token, at: "2026-08-30T12:00:00.000Z" });
+
+  assert.match(fs.readFileSync(path.join(dir, "outbox", "resultado.md"), "utf8"), /^atualizado_em: 2026-08-30$/m);
+  assert.match(fs.readFileSync(path.join(dir, "outbox", "nota.md"), "utf8"), /^atualizado_em: 2026-08-24$/m, "artefato intocado conserva sua data");
 });
 
 test("OP-108, OP-245, OP-357 e OP-380: parecer tem ator, conferencia sem escrita e IDs por rodada", (t) => {

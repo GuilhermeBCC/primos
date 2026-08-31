@@ -5,11 +5,11 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: residuo-de-conserto
-estado: aberta
+estado: encerrada
 origem: T-107
 papel_alvo: revisor-integrador
 criado_em: 2026-08-26
-atualizado_em: 2026-08-26
+atualizado_em: 2026-08-30
 ---
 
 # OP-468 — devolucao por defeito formal pediu edicao dentro da faixa de bytes que o sha256 do pre-registro autentica: em T-107 a linha 148 esta no byte 9.010 e o congelamento cobre 0..10.942, e cumprir a ordem apagaria a mitigacao do pre-registro nao cego que a propria devolucao chamou de mais cara

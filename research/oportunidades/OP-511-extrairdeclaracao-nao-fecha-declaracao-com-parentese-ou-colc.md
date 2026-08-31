@@ -5,11 +5,11 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: residuo-de-conserto
-estado: aberta
+estado: encerrada
 origem: T-121 (proposta 4, confirmada por agente-3)
 papel_alvo: agente-cientifico
 criado_em: 2026-08-27
-atualizado_em: 2026-08-27
+atualizado_em: 2026-08-31
 ---
 
 # OP-511 — extrairDeclaracao nao fecha declaracao com parentese ou colchete solto em comentario, e duas funcoes estavam na lista de devem ser identicas onde ele nunca poderia conferi-las

@@ -5,7 +5,7 @@
 // estado_documental: ativo
 // autoria: Guilherme Farias Lima
 // criado_em: 2026-08-04
-// atualizado_em: 2026-08-28
+// atualizado_em: 2026-08-31
 "use strict";
 
 const crypto = require("node:crypto");
@@ -211,6 +211,49 @@ function digestOutbox(directory) {
   return sha256(Buffer.from(entradas.join("\n")));
 }
 
+// Fotografia por arquivo somente dos Markdown da outbox. O digest agregado acima prova que
+// houve conserto; esta fotografia menor diz QUAL cabecalho precisa acompanhar a reentrega
+// sem tocar nos artefatos que permaneceram byte-identicos (OP-471).
+function manifestoMarkdownOutbox(directory) {
+  const base = path.join(directory, "outbox"), entradas = [];
+  if (!fs.existsSync(base)) return "";
+  const anda = (atual, prefixo) => {
+    for (const nome of fs.readdirSync(atual).sort()) {
+      const alvo = path.join(atual, nome), rel = prefixo ? `${prefixo}/${nome}` : nome;
+      const st = fs.lstatSync(alvo);
+      if (st.isSymbolicLink()) continue;
+      if (st.isDirectory()) anda(alvo, rel);
+      else if (st.isFile() && rel.endsWith(".md")) entradas.push(`${encodeURIComponent(rel)}=${sha256(fs.readFileSync(alvo))}`);
+    }
+  };
+  anda(base, "");
+  return entradas.join(";");
+}
+
+function markdownAlterados(directory, fotografia) {
+  if (!fotografia) return [];
+  const anteriores = new Map(String(fotografia).split(";").filter(Boolean).map((item) => {
+    const at = item.lastIndexOf("=");
+    return [decodeURIComponent(item.slice(0, at)), item.slice(at + 1)];
+  }));
+  const atual = manifestoMarkdownOutbox(directory);
+  return String(atual).split(";").filter(Boolean).map((item) => {
+    const at = item.lastIndexOf("=");
+    return [decodeURIComponent(item.slice(0, at)), item.slice(at + 1)];
+  }).filter(([rel, digest]) => anteriores.get(rel) !== digest).map(([rel]) => rel);
+}
+
+function atualizarDatasOutbox(directory, relativos, data) {
+  for (const rel of relativos) {
+    const arquivo = resolveWithin(path.join(directory, "outbox"), rel, "artefato reentregue");
+    const original = fs.readFileSync(arquivo, "utf8");
+    const limite = original.indexOf("\n---", 4);
+    if (!original.startsWith("---") || limite < 0 || !/^atualizado_em:\s*\d{4}-\d{2}-\d{2}\s*$/m.test(original.slice(0, limite))) continue;
+    const atualizado = original.slice(0, limite).replace(/^atualizado_em:\s*\d{4}-\d{2}-\d{2}\s*$/m, `atualizado_em: ${data}`) + original.slice(limite);
+    if (atualizado !== original) fs.writeFileSync(arquivo, atualizado, { encoding: "utf8", mode: 0o600 });
+  }
+}
+
 // A devolucao CORRENTE, e so ela. A tarefa pode ser devolvida mais de uma vez, e o que prende
 // a reentrada e a ultima: se depois da devolucao o executor ja reentregou, nao ha nada preso.
 //
@@ -372,7 +415,7 @@ function eventFromFile(file) {
   // round-trip, o hash recalculado diverge, e a falha aparece como "Hash invalido" — que se
   // le como adulteracao da cadeia, nao como campo faltando no parser. Foi exatamente o que
   // aconteceu ao introduzir `ator`. Quem acrescentar campo ao payload tem de acrescentar aqui.
-  for (const key of ["estado_anterior", "estado_destino", "titulo", "papel", "objetivo_sha256", "instrucoes_sha256", "ator", "oportunidade", "superou_bloqueio", "por_criterio_de_morte", "classe", "prioridade", "criterio_de_morte", "isencao_criterio_de_morte", "outbox_sha256"]) {
+  for (const key of ["estado_anterior", "estado_destino", "estado_operacional", "titulo", "papel", "objetivo_sha256", "objetivo_anterior_sha256", "instrucoes_sha256", "ator", "oportunidade", "superou_bloqueio", "por_criterio_de_morte", "classe", "classe_anterior", "prioridade", "criterio_de_morte", "criterio_de_morte_anterior_sha256", "isencao_criterio_de_morte", "fonte", "fonte_sha256", "outbox_sha256", "outbox_markdown_sha256"]) {
     if (metadata[key] !== undefined) payload[key] = String(metadata[key]);
   }
   payload.motivo = motivo;
@@ -424,6 +467,12 @@ function reduceEvents(events, expectedId = null) {
   const historicas = [];
   for (let index = 1; index < events.length; index += 1) {
     const event = events[index];
+    if (event.type === "tarefa.reescopo") {
+      if (event.payload.estado_operacional !== status) {
+        throw taskError("EVENT_CHAIN_CORRUPT", `Reescopo no evento ${event.seq} declara estado '${event.payload.estado_operacional}', esperado '${status}'.`);
+      }
+      continue;
+    }
     if (event.type !== "tarefa.transicao" || event.payload.estado_anterior !== status) {
       throw taskError("EVENT_CHAIN_CORRUPT", `Cadeia descontinua no evento ${event.seq}: esperado partir de '${status}'.`);
     }
@@ -873,6 +922,59 @@ async function recoverTask(root, id, options = {}) {
   finally { releaseLease(leaseDir, lease.token); }
 }
 
+// OP-452: contrato truncado nao se repara editando a projecao em silencio nem fingindo uma
+// transicao de estado. O reescopo e um evento append-only, restrito a tarefa bloqueada, e
+// ancora o texto restaurado no digest da proposta congelada que o declarou originalmente.
+async function reescoparTask(root, id, input = {}, options = {}) {
+  const directory = taskDirectory(root, id), leaseDir = path.join(directory, "lease", "mutacao");
+  const lease = await acquireLease(leaseDir, { owner: input.ator || options.owner, waitMs: options.waitMs ?? 5_000, ttlMs: options.ttlMs });
+  try {
+    const current = readTask(root, id);
+    if (current.state.status !== "bloqueada") throw taskError("REESCOPO_FORA_DO_BLOQUEIO", `${id} esta em ${current.state.status}; reescopo de contrato exige estado bloqueada.`);
+    const ator = String(input.ator || "").trim(), motivo = String(input.reason || input.motivo || "").trim();
+    if (!ator || !motivo) throw taskError("REESCOPO_SEM_RASTRO", "Reescopo exige --ator e --reason.");
+    const fonteRel = String(input.fonte || "").trim().split(path.sep).join("/");
+    if (!fonteRel) throw taskError("REESCOPO_SEM_FONTE", "Reescopo exige --fonte relativa a raiz de tarefas.");
+    const fonte = resolveWithin(root, fonteRel, "fonte do reescopo");
+    if (!fs.existsSync(fonte) || !fs.lstatSync(fonte).isFile() || fs.lstatSync(fonte).isSymbolicLink()) throw taskError("REESCOPO_SEM_FONTE", `Fonte ausente ou invalida: ${fonteRel}.`);
+    const fonteSha256 = sha256(fs.readFileSync(fonte));
+    const esperado = String(input.fonteSha256 || input["fonte-sha256"] || "").trim();
+    if (!esperado || esperado !== fonteSha256) throw taskError("REESCOPO_FONTE_DIVERGENTE", `Digest da fonte diverge para ${fonteRel}: esperado '${esperado || "ausente"}', medido '${fonteSha256}'.`);
+
+    const fields = projectionFields(directory, id), meta = fields.meta;
+    const objective = String(input.objective === undefined ? fields.objective : input.objective).trim();
+    const morte = String(input.morte === undefined ? (meta.criterio_de_morte || "") : input.morte).trim().split(/\r?\n/).join(" ");
+    const classe = String(input.classe === undefined ? (meta.classe || "pesquisa") : input.classe).trim();
+    if (!objective || !morte) throw taskError("REESCOPO_CONTRATO_INVALIDO", "Reescopo exige objetivo e criterio de morte nao vazios.");
+    if (!CLASSES.has(classe)) throw taskError("REESCOPO_CONTRATO_INVALIDO", `classe deve ser ${[...CLASSES].join(" | ")}.`);
+    if (objective === fields.objective && morte === String(meta.criterio_de_morte || "") && classe === String(meta.classe || "pesquisa")) {
+      throw taskError("REESCOPO_SEM_MUDANCA", `${id} ja possui o contrato informado.`);
+    }
+
+    const at = input.at || new Date().toISOString();
+    if (!Number.isFinite(Date.parse(at))) throw taskError("INVALID_ARGUMENT", "Timestamp invalido.");
+    const event = {
+      version: 1, taskId: id, seq: current.events.length + 1, eventId: input.eventId || crypto.randomUUID(), at,
+      type: "tarefa.reescopo",
+      payload: {
+        estado_operacional: current.state.status, ator, fonte: fonteRel, fonte_sha256: fonteSha256,
+        objetivo_anterior_sha256: sha256(fields.objective), objetivo_sha256: sha256(objective),
+        criterio_de_morte_anterior_sha256: sha256(String(meta.criterio_de_morte || "")), criterio_de_morte: morte,
+        classe_anterior: String(meta.classe || "pesquisa"), classe, motivo,
+      },
+      prevHash: current.events.at(-1).hash,
+    };
+    event.hash = eventHash(event); appendEvent(directory, event);
+    writeAtomic(path.join(directory, "tarefa.md"), renderTask({
+      id, title: fields.title, role: meta.papel, objective, instructions: fields.instructions,
+      authorship: meta.autoria, lab: meta.lab, classe, prioridade: meta.prioridade, morte,
+      isencaoMorte: meta.isencao_criterio_de_morte, status: current.state.status,
+      createdAt: meta.criado_em, updatedAt: at,
+    }));
+    return { event, state: readTask(root, id).state };
+  } finally { releaseLease(leaseDir, lease.token); }
+}
+
 async function transitionTask(root, id, status, options = {}) {
   const directory = taskDirectory(root, id); const leaseDir = path.join(directory, "lease", "mutacao");
   // Conferencia percorre esta MESMA funcao e para antes do primeiro efeito persistente.
@@ -978,12 +1080,14 @@ async function transitionTask(root, id, status, options = {}) {
     // unico que cobre cadeia gravada antes desta mudanca, em que a devolucao aponta para
     // `resultado_entregue`. Apagar aquele ramo abriria de novo, para as tarefas legadas, o
     // buraco que T-069 fechou.
+    let markdownDaReentrega = [];
     if (status === "resultado_entregue" && previous === "executando") {
       const devolucao = devolucaoPendente(current.events);
       const gravado = devolucao?.payload?.outbox_sha256;
       if (gravado && gravado === digestOutbox(directory)) {
         throw taskError("DEVOLUCAO_SEM_CONSERTO", `${id} foi devolvida por defeito formal no evento ${String(devolucao.seq).padStart(6, "0")} (eventId ${devolucao.eventId}, ator ${devolucao.payload.ator || "nao informado"}, em ${devolucao.at}) e nenhum byte da outbox mudou desde entao: digest ${gravado}. Motivo registrado na devolucao: "${devolucao.payload.motivo}". Reentregar agora desfaz a devolucao por transicao em vez de por conserto. Consertar e alterar algum arquivo de outbox/. Se o defeito formal nao vive na outbox, registre ali o que responde a devolucao (propostas.md e uma saida autorizada) ou leve a tarefa a 'bloqueada' com --oportunidade, que devolve o achado a fila.`);
       }
+      markdownDaReentrega = markdownAlterados(directory, devolucao?.payload?.outbox_markdown_sha256);
     }
 
     if (status === "em_revisao") {
@@ -1057,7 +1161,9 @@ async function transitionTask(root, id, status, options = {}) {
     if (status === "executando") {
       claimLease = renewLease(path.join(directory, "lease"), options.claimToken, EXECUCAO_CLAIM_TTL_MS);
     }
-    const event = { version: 1, taskId: id, seq: current.events.length + 1, eventId: options.eventId || crypto.randomUUID(), at: options.at || new Date().toISOString(), type: "tarefa.transicao", payload: { estado_anterior: previous, estado_destino: status, motivo: options.reason || "Transicao operacional.", ...(atorEfetivo ? { ator: atorEfetivo } : {}), ...(options.oportunidade ? { oportunidade: options.oportunidade } : {}), ...(bloqueioSuperado ? { superou_bloqueio: bloqueioSuperado } : {}), ...(options.porCriterioDeMorte ? { por_criterio_de_morte: "sim" } : {}), ...(status === "devolvida" ? { outbox_sha256: digestOutbox(directory) } : {}) }, prevHash: current.events.at(-1).hash };
+    const ocorridoEm = options.at || new Date().toISOString();
+    if (markdownDaReentrega.length) atualizarDatasOutbox(directory, markdownDaReentrega, ocorridoEm.slice(0, 10));
+    const event = { version: 1, taskId: id, seq: current.events.length + 1, eventId: options.eventId || crypto.randomUUID(), at: ocorridoEm, type: "tarefa.transicao", payload: { estado_anterior: previous, estado_destino: status, motivo: options.reason || "Transicao operacional.", ...(atorEfetivo ? { ator: atorEfetivo } : {}), ...(options.oportunidade ? { oportunidade: options.oportunidade } : {}), ...(bloqueioSuperado ? { superou_bloqueio: bloqueioSuperado } : {}), ...(options.porCriterioDeMorte ? { por_criterio_de_morte: "sim" } : {}), ...(status === "devolvida" ? { outbox_sha256: digestOutbox(directory), outbox_markdown_sha256: manifestoMarkdownOutbox(directory) } : {}) }, prevHash: current.events.at(-1).hash };
     event.hash = eventHash(event); appendEvent(directory, event);
     const meta = current.projection.metadata;
     const { title, objective, instructions } = projectionFields(directory, id);
@@ -1091,9 +1197,10 @@ async function main(argv = process.argv.slice(2)) {
   else if (command === "transition") result = await transitionTask(flags.root, flags.id, flags.status, { reason: flags.reason, ator: flags.ator, oportunidade: flags.oportunidade, superarBloqueio: flags["superar-bloqueio"], porCriterioDeMorte: flags["por-criterio-de-morte"], eventId: flags["event-id"], owner: flags.owner, claimToken: flags["claim-token"], verdictToken: flags["verdict-token"], claimTtlMs: flags["claim-ttl-ms"] ? Number(flags["claim-ttl-ms"]) : undefined, dryRun: flags["dry-run"] === true || flags["dry-run"] === "true" || flags.conferir === true || flags.conferir === "true" });
   else if (command === "list") result = listTasks(flags.root, { status: flags.status ? flags.status.split(",") : undefined });
   else if (command === "recover") result = await recoverTask(flags.root, flags.id);
+  else if (command === "reescopo") result = await reescoparTask(flags.root, flags.id, { ator: flags.ator, reason: flags.reason, fonte: flags.fonte, fonteSha256: flags["fonte-sha256"], objective: flags.objective, morte: flags.morte, classe: flags.classe });
   else if (command === "show") result = readTask(flags.root, flags.id);
   else if (command === "verify") { const task = readTask(flags.root, flags.id); result = { ok: true, id: task.state.id, status: task.state.status, events: task.events.length }; }
-  else throw taskError("INVALID_ARGUMENT", "Uso: tarefas.js create|transition|recover|show|verify --root <dir>.");
+  else throw taskError("INVALID_ARGUMENT", "Uso: tarefas.js create|transition|recover|reescopo|show|verify --root <dir>.");
   process.stdout.write(`${JSON.stringify(result, null, 2)}\n`);
 }
 
@@ -1103,5 +1210,5 @@ async function main(argv = process.argv.slice(2)) {
 // `planejar.js` e `labs.js` mantendo cada um a sua copia de "estado vivo", ambos esquecendo
 // `devolvida` e discordando sobre `em_conformidade`. Exportar e so leitura -- a maquina de
 // transicao continua sendo a daqui, e nenhum consumidor muta estes objetos.
-module.exports = { CLAIM_TTL_MS, CLASSES, ESTADOS_DE_VEREDITO, ESTADOS_VIVOS, EXECUCAO_CLAIM_TTL_MS, NEXT, PRIORIDADE_MAX, PRIORIDADE_MIN, PRIORIDADE_PADRAO, STATES, TERMINAL, atorDe, atoresDe, createTask, tituloDeTarefa, leaseAtiva, listTasks, bloqueiosAbertos, diretorioLeaseVeredito, eventHash, oportunidadeDoUltimoBloqueio, parseFlags, readEvents, readTask, recoverTask, reduceEvents, resolveWithin, taskContractDigest, transitionTask, verifyEvents };
+module.exports = { CLAIM_TTL_MS, CLASSES, ESTADOS_DE_VEREDITO, ESTADOS_VIVOS, EXECUCAO_CLAIM_TTL_MS, NEXT, PRIORIDADE_MAX, PRIORIDADE_MIN, PRIORIDADE_PADRAO, STATES, TERMINAL, atorDe, atoresDe, createTask, tituloDeTarefa, leaseAtiva, listTasks, bloqueiosAbertos, diretorioLeaseVeredito, eventHash, oportunidadeDoUltimoBloqueio, parseFlags, readEvents, readTask, recoverTask, reescoparTask, reduceEvents, resolveWithin, taskContractDigest, transitionTask, verifyEvents };
 if (require.main === module) main().catch((error) => { process.stderr.write(`[${error.code || "ERROR"}] ${error.message}\n`); process.exitCode = 1; });

@@ -10,7 +10,7 @@ estado_execucao: passou
 motivo_estado: nenhuma das tres clausulas do criterio de morte disparou e a medicao das secoes 1-3 sobrevive inteira; a segunda metade do objetivo -- decidir a natureza da lista -- fica NAO DECIDIDA apos o achado 1 de RC-T-085, ver secao 4.3
 nivel_rigor: R2
 criado_em: 2026-08-20
-atualizado_em: 2026-08-25
+atualizado_em: 2026-08-31
 ---
 
 # T-085 — resultado
@@ -99,8 +99,10 @@ Refiz esta verificação por conta própria, como o briefing manda; não a herde
 A regra de atribuição, declarada antes de rodar: um número é atribuível a um arquivo se
 aparece **na mesma linha** que nomeia aquele arquivo, e a linha traz **escala** (contagem de
 primos, teto de `p`, tempo de run) e **quantidade** (θ, R², L(E,1)). A regra é restritiva de
-propósito, e a direção do erro que ela comete é conhecida e declarada: ela subconta
-atribuição, nunca sobreconta — o que importa porque o veredito desta tarefa é uma negativa.
+propósito. Como ela subconta atribuição, torna a ausência mais fácil de encontrar e aponta na
+mesma direção da negativa; portanto **não** é conservadora para este veredito. O controle
+relaxado registrado em `RC-T-085` achado 3 preserva o caso decisivo: `hecke_ap.js` aparece três
+vezes no corpus congelado e nenhuma ocorrência traz escala e quantidade.
 
 Leitura 1, a literal do critério ("no documento"), sobre a cópia autoritativa:
 
@@ -219,22 +221,24 @@ precedência do briefing segue respeitado.
 - **Teste que distingue engano documental de dois programas distintos:** ler os dois fontes
   congelados e verificar se ambos implementam subtração de μ·π(X) — `m2_ec_fast.cpp`
   (`MAX_P = 1000000000LL`, `L131`) e `m2_ec_detrended.cpp` (`MAX_P = 10000000`, `L98`) têm
-  tetos diferentes por três ordens de magnitude, o que é compatível com serem dois programas
-  reais e não com um erro de nome. **Não rodei esse teste: ele é outra pergunta** e está
-  proposto em `outbox/propostas.md`.
+  tetos diferentes por duas ordens de magnitude (razão `10⁹/10⁷ = 100`), o que é compatível com serem dois programas
+  reais e não com um erro de nome. **Na execução de T-085, esse teste não foi rodado.** `T-088`
+  o executou depois por leitura integral dos dois fontes: ambos implementam a fórmula, e a
+  escala fixa a atribuição documental — o `0.894` é de `m2_ec_fast.cpp`; o run de
+  `m2_ec_detrended.cpp` na escala `664K = π(10⁷)` traz `0.96`. Esta é a camada de correção de
+  `OP-309`; a fonte legada datada permanece byte a byte como registro histórico.
 
-### 5.2 O corpus dá duas escalas incompatíveis para `m2_ec_detrended.cpp`
+### 5.2 O corpus descreve a mesma escala por teto e por contagem para `m2_ec_detrended.cpp`
 
-- **Esperado:** uma escala por programa.
+- **Esperado:** uma escala por programa, distinguindo teto `X` de contagem `π(X)`.
 - **Observado:** `LOG_PESQUISA.md:34` diz "`m2_ec_detrended.cpp` (10M primos)";
   `resultados_m2_ec_2026-05-14.md:54` diz "`m2_ec_detrended.cpp` (26s, **664K** primos)".
-  10M e 664K diferem por fator ≈ 15.
-- **Por que é estranho:** é o único item cujo número só existe fora do documento base, e as
-  duas fontes externas discordam sobre qual é o número.
-- **Teste que distingue:** `664579` é π(10⁶), valor tabelado (o mesmo que `T-056` verificou),
-  o que é compatível com "664K primos" ser um run até 10⁶ e "10M primos" ser um run posterior
-  até o `MAX_P = 10000000` do fonte. Isso é **leitura**, não medição: eu não rodei nenhum dos
-  dois binários, e não os rodaria dentro desta tarefa.
+  A redação mistura grandezas: `10M = 10⁷` é o teto `MAX_P`, enquanto
+  `664579 = π(10⁷)` é a quantidade de primos até esse mesmo teto.
+- **Correção:** não são duas escalas nem dois runs. `T-088` crivou
+  `π(10⁶) = 78498` e `π(10⁷) = 664579`, conferiu `MAX_P = 10⁷` no fonte e mostrou que
+  `resultados_m2_ec_2026-05-14.md:10` já traz teto e contagem juntos na mesma célula. Isso
+  encerra a divergência aparente de `OP-310` e corrige o valor trocado registrado por `OP-325`.
 
 ### 5.3 Duas falhas do meu próprio instrumento, achadas na primeira execução
 
@@ -265,9 +269,10 @@ Em `outbox/propostas.md`, conforme papel §9.5. Não as confirmo e não as julgo
   prova que são os bytes que estavam em disco quando `:64-68` foi escrita — mtime dos
   congelados é `2026-08-12`, o documento é datado de `16/mai/2026`. É o que `OP-153` mede, e
   alcança esta entrega inteira.
-- **A evidência de forma do Conflito 1 não entrou no veredito.** A cópia de `labs/` grafa três
-  dos quatro itens como caminho relativo (`codigo/m2_ec_fast.cpp` etc.) e esses caminhos casam
-  com a árvore congelada. Isso é comportamento de ponteiro e alcança a pergunta, mas alcança-a
+- **A evidência de forma do Conflito 1 não entrou no veredito.** Os quatro caminhos resolvem
+  contra a árvore congelada: os três `.cpp` usam o prefixo `codigo/`, e `hecke_ap.js` resolve
+  sem prefixo no diretório pai, exatamente como a cópia de `labs/` os grafa. Isso é
+  comportamento de ponteiro e alcança a pergunta, mas alcança-a
   como evidência **de forma**, não de atribuição de número, e o critério pré-registrado mede
   atribuição de número. Além disso, os caminhos resolvem contra a árvore **de hoje**, o que a
   torna evidência fraca pelo mesmo motivo do item anterior. Registro que ela existe, aponta na
@@ -408,10 +413,11 @@ node research/ferramentas/revisao-critica.js resolver --id RC-T-085 --ator <outr
 O reescopo é vinculante e cobre só o achado 1. Registro aqui o que ficou de fora, para que nada
 suma por conveniência:
 
-1. **Achados 2, 3 e 4 de `RC-T-085`** — a evidência de forma da §7; a direção do erro do
-   instrumento na §3.3; a procedência de segunda mão das constantes `MAX_P` na §5.1. Nenhum
-   bloqueia sozinho, e `bundle/instrucoes.md` os põe fora deste menor conserto. Seguem abertos
-   no parecer.
+1. **Achados 2, 3 e 4 de `RC-T-085`** — na rodada 2, a evidência de forma da §7, a direção do
+   erro do instrumento na §3.3 e a procedência de segunda mão das constantes `MAX_P` na §5.1
+   ficaram fora do menor conserto vinculante. Em 2026-08-31, `OP-399` corrigiu a ordem de
+   magnitude e `OP-400` corrigiu a resolução dos caminhos e a direção da subcontagem; a
+   procedência de segunda mão continua declarada na §7, sem ser apresentada como leitura direta.
 2. **`OP-325`** — mede que a §5.2 chama `664579` de π(10⁶), quando π(10⁶) = 78498 e
    `664579` = π(10⁷). A tabela de ground truth do papel
    (`bundle/arquivos/research/governanca/papeis/agente-cientifico.md` §3) dá os dois valores, e
@@ -419,12 +425,9 @@ suma por conveniência:
    corrigi**: está fora do reescopo, e já está enfileirada como `OP-325` (`aberta`,
    `papel_alvo: agente-cientifico`), que chegou a esta ordem pela rota de oportunidades do
    despertar. Registro que segurei a caneta sobre a linha e não a toquei.
-3. **A §5.1 diz "três ordens de magnitude" para a razão entre os dois `MAX_P`, e a razão é
-   100 — duas ordens.** `bundle/instrucoes.md` fixa como trava que os `MAX_P` são `10⁹` e
-   `10⁷`, razão 100, e `RES-T-088` §4.2 mede o mesmo (`MAX_P iguais? NAO  (razao 100)`). Fora
-   do reescopo, e **não** achei duplicata na fila: `grep -ril "ordens de magnitude"
-   research/oportunidades/` devolve só `OP-296`, que mede outro arquivo. Vai como proposta em
-   `outbox/propostas.md`, rodada 2 — proponho, não crio.
+3. **A §5.1 dizia "três ordens de magnitude" para a razão entre os dois `MAX_P`, embora a
+   razão seja 100 — duas ordens.** Ficou fora do reescopo da rodada 2 e virou `OP-399`; a
+   frase foi corrigida em 2026-08-31 sem alterar as constantes nem a medição de `RES-T-088`.
 
 ### 9.6 Limitação de processo desta rodada
 
@@ -435,3 +438,17 @@ rodada 1, de modo que executar aqui não colapsa crítico e executor. Registro m
 porque quem julgar esta entrega deve poder ver isso sem reconstruir o histórico. O defeito de
 ferramenta na mesma vizinhança — um hop a `reivindicada` anulando a guarda de `devolvida` — já
 está enfileirado em `OP-338`, e **não** abro duplicata.
+
+### 9.7 Correções posteriores agrupadas (`OP-309`, `OP-310`, `OP-325`, `OP-399` e `OP-400`)
+
+Em 2026-08-31 foram aplicados os três menores consertos textuais que não cabiam no reescopo
+da rodada 2: `10⁹/10⁷ = 100` foi qualificado como duas ordens de magnitude; a §7 passou a
+declarar que os quatro caminhos resolvem, distinguindo o prefixo dos três `.cpp` do caminho
+sem prefixo de `hecke_ap.js`; e a §3.3 passou a dizer que subcontar atribuição favorece a
+negativa, com o controle relaxado já medido por `RC-T-085`. Nenhum valor de tabela, código ou
+estado de execução mudou.
+
+Na mesma data, a medição já publicada por `T-088` foi incorporada como camada de correção das
+§§5.1–5.2: o `0.894` foi atribuído explicitamente a `m2_ec_fast.cpp`, e `10M`/`664K` passaram
+a ser distinguidos como teto `10⁷` e contagem `π(10⁷)=664579` da mesma execução. A fonte
+legada não foi reescrita; a correção vive aqui, com o caminho regenerável de `T-088`.

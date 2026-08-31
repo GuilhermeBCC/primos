@@ -20,3 +20,4 @@ Append-only. Protocolo: `research/governanca/protocolos/historico-de-arquivo.md`
 | 2 | 2026-08-15 | arquiteto | preflight | correcao | campos obrigatorios de dossie: originalidade reconstrucao_independente, modo_sustentacao evidencia_computacional | 14fc05bbe4f6 |
 | 3 | 2026-08-15 | arquiteto | preflight | correcao | estado_epistemico confirmado_no_escopo e rigor R1: medicao computacional reproduzida contra sete escalas publicadas | 6ec2559a088f |
 | 4 | 2026-08-15 | arquiteto | preflight | correcao | tipo trocado para avaliacao.auditoria, alinhado aos irmaos da pasta, com alvo OP-031 e fonte avaliada | 354f2cfda811 |
+| 5 | 2026-08-30 | arquiteto | OP-109; T-043 | correcao | OP-109: a medicao passa a declarar que o gerador original esta ausente e aponta, sem confundi-la com o original, para a reproducao independente revisada de T-043, que publica programa, comando e saida e localiza as duas linhas fora do corte. | 6c66265b3d71 |

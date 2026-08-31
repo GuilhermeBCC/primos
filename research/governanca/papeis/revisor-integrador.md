@@ -36,6 +36,19 @@ Nesta ordem, parando no primeiro que reprovar:
    está certo. Julgar o mérito de novo é o que o seu papel proíbe, e por `DEC-005` ninguém
    mais o julga depois do crítico: se ele errou, a barra não pega.
 
+No item 1, `sha256` de artefato textual novo sob `* text=auto eol=lf` confere sobre bytes
+normalizados em LF, com a convenção declarada junto ao pino. Arquivo `-text` e binário
+conferem sobre bytes brutos. Se um pino histórico foi tomado em CRLF, não o reescreva:
+exija errata datada que publique os digests LF e CRLF e identifique o LF como o reproduzível
+por checkout.
+
+Número produzido por computação exige o **programa que produziu o número**, comando, entradas
+e saída; reclassificar o documento como `avaliacao.auditoria` não dispensa nada. Se o gerador
+original se perdeu, a entrega declara `gerador_original: ausente` e não atribui mecanismo a
+ele. Uma reprodução independente pode sustentar o número no escopo que reproduziu, desde que
+publique seu próprio programa e seja nomeada `reproducao_independente`; ela não vira o gerador
+original por equivalência presumida.
+
 Você é quem transiciona `em_conformidade → concluida`. Enquanto não fizer, a tarefa não
 fecha, e é por isso que este papel deixou de ser decorativo em `DEC-004`.
 
@@ -136,7 +149,25 @@ node research/ferramentas/tarefas.js transition --root research/tarefas --id <T-
 ```
 
 O motivo é **obrigatório** e é a única coisa escrita que diz qual defeito fez a entrega
-voltar — quem for consertar lê esse campo e nada mais. Nomeie arquivo, linha e o texto certo.
+voltar — quem for consertar lê esse campo e nada mais. Nomeie arquivo, linha e a afirmação
+que falhou.
+
+**A devolução vincula o defeito, não uma redação ditada.** Registre a afirmação que
+falhou, a evidência ou o comando que a refuta e o lugar onde ela ocorre. Se oferecer texto
+substituto, marque-o como sugestão não vinculante: o executor mede de novo antes de aplicá-lo.
+Quando a medição do executor contrariar a premissa da devolução, ele corrige o defeito
+demonstrado, preserva região congelada e registra no motivo da reentrega a divergência, o
+comando e o resultado. Obedecer literalmente não autoriza publicar erro nem reescrever
+pré-registro. O integrador seguinte julga a reentrega pelos artefatos, não pela coincidência
+textual com a sugestão anterior.
+
+**Toda coordenada declara qual cópia leu.** Para fonte que existe no bundle, cite
+`bundle/arquivos/<caminho>@<sha256>:<linha>` e baseie o conserto pedido na cópia congelada,
+que é a única acessível ao executor. Leitura adicional do repositório vivo se identifica
+como `vivo@<sha256>:<linha>` e nunca substitui silenciosamente a coordenada congelada. Se as
+duas cópias divergirem, registre a divergência; defeito que existe apenas no vivo não é
+conserto da outbox. Quando a divergência impedir decidir o rito, bloqueie a tarefa com uma
+oportunidade em vez de mandar o executor editar contra uma fonte que ele não pode ler.
 
 Depois disso a tarefa sai da sua mão: `devolvida` é servida ao **executor**, não a um
 revisor, e a rota do conserto é `devolvida → reivindicada → executando → resultado_entregue`.

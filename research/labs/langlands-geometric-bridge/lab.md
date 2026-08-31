@@ -7,16 +7,19 @@ estado_lab: aberta
 origem_legada: legacy/labs/langlands_geometric_bridge/
 origem: migracao do conceito de lab, a partir de obsidian/labs
 criado_em: 2026-08-12
-atualizado_em: 2026-08-12
+atualizado_em: 2026-08-30
 ---
 
 # LAB-LANGLANDS-GEOMETRIC-BRIDGE — langlands_geometric_bridge
 
 ## Objeto
 
-<!-- O legado NAO declara objeto para este lab: nenhuma secao 'Objeto do lab' em LOG_PESQUISA/README/LOG. Formular o objeto e trabalho do diretor, e ele nao pode ser adivinhado por esta migracao. -->
+<!-- As tres origens deste lab declaradas em research/migracao/propriedade.md nao trazem campo
+ou secao Objeto/Objetivo/Tema/Escopo. fontes-legadas/ nao preserva o acervo inteiro, portanto
+isso nao sustenta afirmar ausencia no legado. Formular o objeto continua sendo trabalho do
+diretor; a busca negativa vale somente para essas tres origens declaradas. -->
 
-Objeto nao declarado no legado — pendente de formulacao pelo diretor.
+Objeto não localizado nas três fontes atualmente declaradas — pendente de formulação pelo diretor.
 
 ## O que este lab NÃO é
 

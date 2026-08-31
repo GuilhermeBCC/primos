@@ -5,11 +5,11 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: divergencia-nao-comparada
-estado: aberta
+estado: encerrada
 origem: T-119
 papel_alvo: planejador
 criado_em: 2026-08-27
-atualizado_em: 2026-08-27
+atualizado_em: 2026-08-30
 ---
 
 # OP-506 — o criterio de morte de T-119 exige contagem em [13,15] em todo o eixo 5..30 e RC-T-116, a revisao que o confirmou, ja publicava contagem(9)=9: medido agora, fica na faixa em 7 dos 26 pisos e fora em 19

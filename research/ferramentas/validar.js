@@ -4,7 +4,7 @@
 // estado_documental: ativo
 // autoria: Guilherme Farias Lima
 // criado_em: 2026-08-04
-// atualizado_em: 2026-08-28
+// atualizado_em: 2026-08-31
 "use strict";
 
 const crypto = require("node:crypto");
@@ -526,7 +526,7 @@ function validateCriticalReviews(projectRoot, issues) {
   const abertos = bloqueios(projectRoot);
   if (!abertos.size) return;
   for (const record of registros) {
-    if (!new Set(["migrada", "legado_projetado", "encerrada"]).has(record.fase)) continue;
+    if (record.fase !== "migrada") continue;
     const pareceres = abertos.get(record.entidade);
     if (!pareceres) continue;
     issues.push(`research/migracao/propriedade.md:${record.line}: ${record.entidade} em fase ${record.fase} com parecer bloqueante aberto: ${pareceres.map((p) => p.arquivo).join(", ")}`);

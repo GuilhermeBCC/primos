@@ -5,11 +5,11 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: passivo-cientifico
-estado: aberta
+estado: encerrada
 origem: T-118
 papel_alvo: planejador
 criado_em: 2026-08-27
-atualizado_em: 2026-08-27
+atualizado_em: 2026-08-30
 ---
 
 # OP-492 — o criterio de sucesso de T-118 era satisfeito pelo proprio nulo em 200 de 200 seeds, e nenhum portao do fluxo olha para isso antes do congelamento

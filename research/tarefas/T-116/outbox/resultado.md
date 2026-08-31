@@ -796,3 +796,14 @@ so foi apanhado porque a sentinela estava la.
   pontas coincidem;
 - nao afirma nada sobre instantes posteriores a `2026-08-26T14:05:36,457Z`;
 - nao promove claim, nao integra a propria entrega e nao emite decisao de arquitetura.
+
+## 14. Errata pos-revisao — segundo colocado cheio contra arredondado
+
+Acrescentada em 2026-08-29 depois da medicao registrada em `OP-507`. A secao 7.4 esta correta
+para o **argmax** (`0 de 25` divergencias), mas estendeu essa contagem ao segundo colocado sem
+agrega-lo. No segundo colocado houve **1 divergencia em 25**, na grade `S21`: precisao cheia
+seleciona `W = 10d` e a forma arredondada seleciona `W = 5d`, conforme
+`outbox/tabelas/medicao.txt:624-626`.
+
+Leia-se, portanto: "divergencia em `0 de 25` grades no argmax; no segundo, `1 de 25`
+(`S21`)". Nenhum numero do artefato bruto, veredito ou conclusao sobre o argmax foi alterado.

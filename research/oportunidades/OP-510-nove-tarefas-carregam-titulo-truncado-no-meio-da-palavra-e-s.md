@@ -5,11 +5,11 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: residuo-de-conserto
-estado: aberta
+estado: encerrada
 origem: T-121 (proposta 3, confirmada por agente-3)
 papel_alvo: diretor
 criado_em: 2026-08-27
-atualizado_em: 2026-08-27
+atualizado_em: 2026-08-29
 ---
 
 # OP-510 — nove tarefas carregam titulo truncado no meio da palavra e sem marca, e Z-018 encaminhou o conserto para uma fila onde nenhuma oportunidade foi aberta
@@ -44,4 +44,26 @@ Buscado em `research/oportunidades/` por `truncad`, `titulo` e `slice`. `OP-043`
 
 ## Decisão
 
-<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+Aceita em 2026-08-29, com **preservacao dos dados historicos**. A varredura regeneravel
+
+```powershell
+Get-ChildItem research/tarefas -Recurse -Filter tarefa.md
+```
+
+com selecao do titulo do H1 de comprimento exatamente `120` encontrou doze tarefas, e nao
+as nove da medicao de 2026-08-27: `T-043`, `T-044`, `T-049`, `T-054`, `T-057`, `T-080`,
+`T-084`, `T-085`, `T-086`, `T-112`, `T-121` e `T-122`. Os estados lidos do campo
+`estado_operacional` sao nove terminais (`concluida` ou `falhou`), duas bloqueadas
+(`T-080`, `T-112`) e uma em `resultado_entregue` (`T-122`).
+
+Nao se reescrevem esses titulos: eles pertencem ao evento imutavel de criacao, participam
+do `tarefa_sha256` e ja foram congelados em bundles. Alterar apenas a projecao criaria
+divergencia com a cadeia; reescrever evento e bundles apagaria o fato historico. Nas tres
+tarefas ainda nao terminais, o objeto completo permanece em `Objetivo` e `Instrucoes`, de
+modo que o corte prejudica a listagem, mas nao perdeu o contrato executavel.
+
+O produtor foi corrigido por `Z-018`: `propor.js` e `planejar.js` usam
+`tituloDeTarefa`, que respeita fronteira e marca a abreviacao. Assim, esta oportunidade se
+encerra como residuo deliberadamente preservado e risco de apresentacao aceito, nao como
+alegacao de que os doze titulos antigos foram reparados. Qualquer renomeacao futura exige
+um evento proprio e uma regra de projecao; nao deve adulterar os eventos existentes.

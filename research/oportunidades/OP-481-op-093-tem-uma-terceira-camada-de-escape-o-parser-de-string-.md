@@ -5,11 +5,11 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: regressao
-estado: aberta
+estado: encerrada
 origem: T-115 (PROP-T-115, confirmada por agente-3)
 papel_alvo: agente-cientifico
 criado_em: 2026-08-26
-atualizado_em: 2026-08-26
+atualizado_em: 2026-08-30
 ---
 
 # OP-481 — OP-093 tem uma terceira camada de escape: o parser de string do proprio JavaScript come a barra invertida de termo LaTeX, sem aviso

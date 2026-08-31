@@ -5,11 +5,11 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: residuo-de-conserto
-estado: aberta
+estado: encerrada
 origem: T-053 evento 000016 (proposta 8, medida por sub-agente-1-f; conferida por mim em RC-T-053-r2)
 papel_alvo: revisor-integrador
 criado_em: 2026-08-26
-atualizado_em: 2026-08-26
+atualizado_em: 2026-08-30
 ---
 
 # OP-474 — devolucao formal que dita o TEXTO do conserto em vez de nomear o DEFEITO mandou trocar um denominador certo (20) por um errado (7): o executor so pode obedecer publicando erro, ou desobedecer a letra

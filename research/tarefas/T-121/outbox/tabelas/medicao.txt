@@ -272,3 +272,14 @@ poder TOTAL sobre os cinco degraus: 95 de 20000 celulas-seed
 VEREDITO DE VERIFICACAO: todos os niveis passaram; os numeros acima valem
 
 tempo de relogio de parede: 1.5 s
+
+## 12. ERRATA POS-REVISAO — ALCANCE DO GUARDA DE INTERVALO
+
+Acrescentada em 2026-08-29 depois de RC-T-121. O rival com menor P25 nao perturbado e W=7,
+P25=18.7 h. Para A >= 18.7 h, seu qMax e +Inf e guardiaForcado nao pode devolver forcado:
+true. Os cinco degraus de 40 a 160 h estao fora do regime em que esse guarda tem poder de
+discriminacao.
+
+Leia-se a sintese acima como nove niveis com modo de falha mais uma confirmacao de regime,
+nao dez verificacoes independentes. A evidencia amostral vem da dispersao entre blocos e de
+C-seed. Esta errata nao altera os numeros nem o veredito contra o criterio de morte.

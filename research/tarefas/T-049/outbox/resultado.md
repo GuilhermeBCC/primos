@@ -10,6 +10,7 @@ bundle_id: bundle:002f1c58-a6d9-41f2-a59a-0d6512a090c5
 estado_execucao: passou
 rigor: R2
 rigor_ressalva: rotulo declarado, nao conferido — a escada R0-R4 nao esta definida no bundle (MANIFESTO.md:39 so define R4). Ver secoes 1 e 7.4. (RC-T-049, achado 3)
+proveniencia_ressalva: medicoes e consertos das secoes 4, 5 e 10 executados por agente-3 em 2026-08-27 sobre bundle:03372e59; REGISTRY sha256 c11f467a. O ator e bundle_id acima identificam a rodada original de 2026-08-19.
 criado_em: 2026-08-19
 atualizado_em: 2026-08-27
 ---

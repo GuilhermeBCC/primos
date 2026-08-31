@@ -113,7 +113,10 @@
 
   function render(alvo, cfg, dados) {
     var estado = ordenacao[cfg.rota] || cfg.ordemPadrao || { chave: null, desc: false };
-    var itens = ordenar(dados.itens || [], cfg.colunas, estado);
+    // O SERVIDOR ja entregou ordenado. Ordenar aqui de novo ordenaria so a pagina recebida —
+    // e foi exatamente o defeito: com 512 oportunidades e teto de 500, clicar em `prio`
+    // ordenava 500 de 512 em silencio, e as 12 de fora nunca subiam ao topo.
+    var itens = dados.itens || [];
     var corpo = itens.map(function (item) {
       return '<tr' + (item.erro ? ' class="linha-degradada" title="' + F.escapar(item.erro) + '"' : "") + ">" +
         cfg.colunas.map(function (c) { return celula(item, c); }).join("") + "</tr>";
@@ -140,7 +143,7 @@
         var chave = evento.currentTarget.getAttribute("data-ordenar");
         var atual = ordenacao[cfg.rota] || cfg.ordemPadrao || {};
         ordenacao[cfg.rota] = { chave: chave, desc: atual.chave === chave ? !atual.desc : false };
-        render(alvo, cfg, dados);
+        carregar(alvo, cfg);
       });
     }
 
@@ -170,7 +173,9 @@
   function carregar(alvo, cfg) {
     alvo.innerHTML = '<p class="vazio">carregando ' + F.escapar(cfg.titulo) + "…</p>";
     var busca = cfg.params ? cfg.params.toString() : "";
-    return fetch(cfg.endpoint + (busca ? "?" + busca + "&" : "?") + "limite=" + LIMITE)
+    var ord = ordenacao[cfg.rota] || cfg.ordemPadrao || {};
+    var porOrdem = ord.chave ? "&ordenar=" + encodeURIComponent(ord.chave) + (ord.desc ? "&desc=1" : "") : "";
+    return fetch(cfg.endpoint + (busca ? "?" + busca + "&" : "?") + "limite=" + LIMITE + porOrdem)
       .then(function (r) {
         return r.json().then(function (corpo) { return { status: r.status, corpo: corpo }; });
       })

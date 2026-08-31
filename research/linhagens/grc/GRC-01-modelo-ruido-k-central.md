@@ -4,7 +4,7 @@ tipo_documento: formal.modelo_teorico
 estado_documental: em_revisao
 autoria: Guilherme Farias Lima
 criado_em: 2026-08-15
-atualizado_em: 2026-08-15
+atualizado_em: 2026-08-30
 ---
 
 > **Documento migrado — fase `preparada`.** O legado continua autoritativo até a fase
@@ -14,7 +14,8 @@ atualizado_em: 2026-08-15
 >
 > - **origem legada:** `obsidian/labs/generalizacao_ruido_central/01_modelo_ruido_k_central.md`
 > - **digest da origem:** `adcffbf209381038…`
-> - **o original declara:** nada sobre status ou rigor
+> - **nenhum rótulo de status ou rigor reconhecido** nas 80 primeiras linhas. Isto é sobre a varredura, não sobre o original.
+> - **lastro não-Markdown declarado pelo inventário:** caminho histórico `legacy/labs/generalizacao_ruido_central/script_ruido_k_central.py`; estado `nao_preservado`; função: gerava os fits `C_3..C_6` em `N=10000` declarados na seção 3
 
 ---
 # Generalização do Ruído Central para Coeficientes Multinomiais

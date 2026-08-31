@@ -5,14 +5,14 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: divergencia-nao-comparada
-estado: aberta
+estado: encerrada
 origem: T-085 rodada 2, resolucao de RC-T-085 por agente-3
 papel_alvo: agente-cientifico
 criado_em: 2026-08-25
 medido_em:
   - legacy/brain/codigo/pesquisas/primos_curva_eliptica/hecke_ap.js@6ece5c5fdbe0
   - research/tarefas/T-085/outbox/resultado.md@e8477ff444b6
-atualizado_em: 2026-08-25
+atualizado_em: 2026-08-31
 ---
 
 # OP-400 — achados 2 (maior) e 3 (menor) de RC-T-085 seguem de pe no texto entregue: a frase de 7 diz tres dos quatro caminhos casam quando os quatro casam, e a 3.3 declara a direcao do erro do instrumento ao contrario
@@ -92,4 +92,13 @@ achados 2 e 3.
 
 ## Decisão
 
-<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+**Encerrada em 2026-08-31 junto com `OP-399`.** `RES-T-085` §7 agora declara que os quatro
+caminhos resolvem contra a árvore congelada, distinguindo o prefixo dos três `.cpp` do
+caminho pai de `hecke_ap.js`. A §3.3 agora declara a direção correta: subcontar atribuição
+facilita a negativa e não é conservador para esse veredito; o controle relaxado já medido em
+`RC-T-085` permaneceu explícito.
+
+A regressão `node --test --test-name-pattern="OP-399 e OP-400"
+research/testes/operacao.test.js` passou cobrindo as duas frases novas e a ausência das duas
+formulações antigas. Nenhum valor de tabela, código ou estado de execução mudou. Digest da
+entrega corrigida: `b4fc9a0dd574`.

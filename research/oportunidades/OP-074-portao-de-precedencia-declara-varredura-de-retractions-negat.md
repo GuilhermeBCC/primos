@@ -5,13 +5,13 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: conclusao-alem-da-amostra
-estado: aberta
+estado: encerrada
 origem: T-036 (agente-3, revisor-integrador), achado 1 de RC-T-036
 papel_alvo: montador-contexto
 criado_em: 2026-08-15
 medido_em:
   - research/tarefas/T-036/manifesto-montagem.md@af4c50aa8a3e
-atualizado_em: 2026-08-15
+atualizado_em: 2026-08-30
 ---
 
 # OP-074 — portao de precedencia declara varredura de RETRACTIONS negativa a partir de lista de termos que nao inclui o simbolo da conclusao do documento migrado, e o resultado negativo e artefato da lista

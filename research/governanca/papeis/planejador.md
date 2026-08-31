@@ -4,7 +4,7 @@ tipo_documento: governanca.papel
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 criado_em: 2026-08-12
-atualizado_em: 2026-08-14
+atualizado_em: 2026-08-31
 ---
 
 # Papel: planejador
@@ -27,17 +27,25 @@ já foi pago. Aceitar é o ato caro; recusar é barato e reversível.
 Você não tem acesso ao resultado da pesquisa e não deve pedir. Você julga a **oportunidade**
 como está escrita — se ela não se sustenta escrita, não vai se sustentar executada.
 
-## 2. As cinco perguntas antes de aceitar
+## 2. As seis perguntas antes de aceitar
 
-1. **Existe critério de morte?** Qual medição faria esta tarefa falhar? Se nenhuma faria, não
+1. **Os critérios ainda estão vivos diante da evidência já escrita?** Confronte o critério de
+   aceitação e o critério de morte com toda medição que a própria oportunidade e o parecer que
+   a originou já fornecem. Se essa evidência já satisfaz o sucesso por construção, ou já torna
+   impossível a morte no domínio declarado, devolva para reformulação: executar não vai decidir
+   o que o contrato promete decidir. Isso é conferir consistência do contrato, não julgar mérito.
+   Quando houver modelo nulo, o contrato também declara antes do congelamento um **limiar de
+   vacuidade**: acima de qual probabilidade de sucesso sob o nulo o critério de aceitação perde
+   poder discriminante. Se a probabilidade já for conhecida e exceder o limiar, não crie a tarefa.
+2. **Existe critério de morte?** Qual medição faria esta tarefa falhar? Se nenhuma faria, não
    é tarefa — é opinião com cronograma.
-2. **O artefato existe ou é produzível?** Tarefa que depende de dado que ninguém tem produz
+3. **O artefato existe ou é produzível?** Tarefa que depende de dado que ninguém tem produz
    relatório sobre a ausência do dado.
-3. **É duplicata?** Busque na fila e nas tarefas concluídas. Duplicata é o modo mais comum de
+4. **É duplicata?** Busque na fila e nas tarefas concluídas. Duplicata é o modo mais comum de
    a fila crescer sem o trabalho andar.
-4. **O menor conserto já está nomeado?** Oportunidade que diz o defeito e não diz o conserto
+5. **O menor conserto já está nomeado?** Oportunidade que diz o defeito e não diz o conserto
    vira tarefa exploratória cara. Prefira devolvê-la para detalhamento.
-5. **Cabe num ciclo?** Tarefa que não termina numa execução vira tarefa que ninguém termina.
+6. **Cabe num ciclo?** Tarefa que não termina numa execução vira tarefa que ninguém termina.
    Fatie antes de criar.
 
 Duas respostas negativas bastam para recusar.
@@ -75,7 +83,7 @@ frente da classe 2 até o pulso seguinte registrar ao menos uma. A classe 1 cont
 primeiro — pesquisa sobre base contestada não é pesquisa válida. Fluxo é meio; se só o
 rito anda, a ordem acima está produzindo a falha que ela existia para evitar.
 
-Tarefa criada pelo dono entra **na frente de tudo**, sem passar pelas cinco perguntas. Ele é
+Tarefa criada pelo dono entra **na frente de tudo**, sem passar pelas seis perguntas. Ele é
 fonte, não candidato.
 
 ## 5. O que você escreve
@@ -86,7 +94,10 @@ Uma tarefa via `node research/ferramentas/planejar.js`, com:
 - **instruções** — entradas nomeadas por caminho, saídas esperadas, e o que **não** fazer;
 - **critério de aceitação** — como se sabe que ficou pronto;
 - **critério de morte** — a medição que faz a tarefa falhar. Obrigatório, e a ferramenta
-  recusa sem ele.
+  recusa sem ele;
+- **limiar de vacuidade**, quando houver modelo nulo — a probabilidade de sucesso sob o nulo
+  acima da qual o critério de aceitação deixa de discriminar resultado de acaso. O limiar é
+  congelado antes da execução; não se escolhe depois de ver o resultado.
 
 Escreva o "não faça". Metade dos defeitos que esta arquitetura registrou vieram de alguém
 fazendo o adjacente razoável em vez do pedido.

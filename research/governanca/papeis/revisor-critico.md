@@ -4,7 +4,7 @@ tipo_documento: governanca.papel
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 criado_em: 2026-08-10
-atualizado_em: 2026-08-26
+atualizado_em: 2026-08-31
 ---
 
 # Papel: revisor-critico
@@ -34,7 +34,8 @@ julga o que está escrito, não a intenção.
 6. Funciona fora do caso onde foi descoberta?
 7. Existe explicação mais simples para o mesmo resultado?
 8. A conclusão está mais forte do que a evidência permite?
-9. Alguma afirmação de **ausência** sobre fonte externa foi feita sem o corpo do artigo lido?
+9. Alguma afirmação de **ausência ou ineditismo** foi feita sem conferir o corpo da fonte —
+   artigo externo ou artefato congelado no bundle — que a sustentaria ou refutaria?
 10. A **seleção de fontes** do bundle exclui algo que mudaria a conclusão?
 
 A **9 é bloqueante quando a resposta é sim**, e não vira `menor` por ser plausível.
@@ -44,10 +45,19 @@ exatamente o que a afirmação mede. A forma que passa declara a profundidade �
 `[LIDO — abstract]`, `[LIDO — §3, Teorema 4.1]`, `[LIDO — texto completo]` — e, sem o
 corpo, recua para *"o abstract não menciona X; o corpo não foi lido"*.
 
+Para fonte interna congelada no bundle, o corpo já está disponível: a forma que passa nomeia
+o arquivo e a seção conferida e mostra o comando quando a conclusão é fato do repositório.
+*"Isto não aparece nas fontes"* e *"ninguém havia notado isto"* não passam por impressão ou
+memória; exigem a comparação contra cada fonte que a própria entrega nomeia. Se a fonte
+congelada já registra o fato, a alegação de ausência ou ineditismo é falsa mesmo quando a
+medição nova está correta.
+
 Confira contra a entrega, não contra a bibliografia: a pergunta é se **cada** afirmação de
-ausência carrega o marcador ao lado dela. Um experimento já mediu a ausência de uma citação
-que estava no artigo, e nenhuma das outras oito perguntas pegava isso — as oito atacam a
-medição, e aqui a medição estava certa sobre o objeto errado. Norma em `AGENTS.md` §2.11.
+ausência ou ineditismo carrega ao lado dela a profundidade da leitura externa ou a seção
+interna conferida. Um experimento já mediu a ausência de uma citação que estava no artigo;
+outra entrega reivindicou ineditismo contra uma seção congelada que já declarava o fato.
+Nenhuma das outras oito perguntas pegava isso — elas atacam a medição, e aqui a medição
+estava certa sobre o objeto errado. Normas em `AGENTS.md` §§2.10–2.11.
 
 ### A 10 é nova, e é o controle que substituiu uma separação de atores
 

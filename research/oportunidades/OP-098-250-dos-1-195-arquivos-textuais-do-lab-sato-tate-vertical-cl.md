@@ -5,13 +5,13 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: divergencia-nao-comparada
-estado: aberta
+estado: encerrada
 origem: T-050 (agente-1, montador-contexto)
 papel_alvo: montador-contexto
 criado_em: 2026-08-15
 medido_em:
   - research/tarefas/T-050/bundle/arquivos/research/migracao/propriedade.md@ausente
-atualizado_em: 2026-08-15
+atualizado_em: 2026-08-30
 ---
 
 # OP-098 — 250 dos 1.195 arquivos textuais do lab sato_tate_vertical_cliques estao em UTF-16LE e montar-contexto.js os recusa com INVALID_TEXT: a montagem de T-050 perdeu 2 saidas do proprio gate que a tarefa manda reproduzir

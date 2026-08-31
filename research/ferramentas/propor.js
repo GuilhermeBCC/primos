@@ -5,7 +5,7 @@
 // estado_documental: ativo
 // autoria: Guilherme Farias Lima
 // criado_em: 2026-08-12
-// atualizado_em: 2026-08-26
+// atualizado_em: 2026-08-31
 "use strict";
 
 // O canal pelo qual o executor propoe TAREFA e OPORTUNIDADE sem ganhar escrita na fila.
@@ -139,6 +139,59 @@ function congelamentoPesquisaAtivo(tarefasRoot) {
   return /^estado: aberta$/m.test(fs.readFileSync(path.join(base, arquivo), "utf8"));
 }
 
+function estadoDaOportunidade(tarefasRoot, id) {
+  const base = path.join(path.dirname(path.resolve(tarefasRoot)), "oportunidades");
+  if (!fs.existsSync(base)) return null;
+  const arquivo = fs.readdirSync(base).find((nome) => nome.startsWith(`${id}-`) && nome.endsWith(".md") && !nome.endsWith(".log.md"));
+  if (!arquivo) return null;
+  return (fs.readFileSync(path.join(base, arquivo), "utf8").match(/^estado: (.+)$/m) || [])[1] || null;
+}
+
+// OP-470: recusa por gate e veredito condicional, nao julgamento de merito. Quando a OP
+// causadora deixa de estar aberta, a decisao antiga precisa voltar a uma fila humana. A
+// varredura e deliberadamente somente-leitura: ela nao cria pesquisa, tarefa nem oportunidade.
+function recusasCondicionaisSuperadas(tarefasRoot) {
+  const raiz = path.resolve(tarefasRoot);
+  if (!fs.existsSync(raiz)) return [];
+  const achadas = [];
+  for (const nome of fs.readdirSync(raiz)) {
+    if (!/^T-\d{3}$/.test(nome)) continue;
+    const arquivo = path.join(raiz, nome, "outbox", ARQUIVO);
+    if (!fs.existsSync(arquivo)) continue;
+    const texto = fs.readFileSync(arquivo, "utf8");
+    const reavaliadas = new Set(
+      [...texto.matchAll(/^- \*\*reavaliada\*\* (\d+) .*?\[(OP-\d{3})\]/gm)]
+        .map((m) => `${m[1]}:${m[2]}`),
+    );
+    for (const m of texto.matchAll(/^- \*\*recusada\*\* (\d+) \(([^\r\n]+)\): ([^\r\n]*?\bpor (OP-\d{3})\b[^\r\n]*)$/gm)) {
+      const [, n, titulo, motivo, gate] = m;
+      if (reavaliadas.has(`${n}:${gate}`)) continue;
+      const estado = estadoDaOportunidade(raiz, gate);
+      // Gate ausente e estado desconhecido, nao gate superado. So um estado terminal
+      // declarado autoriza recolocar a decisao na fila.
+      if (!estado || estado === "aberta" || estado === "aceita" || estado === "em_tarefa") continue;
+      achadas.push({ tarefa: nome, n, titulo, motivo, gate, estado_gate: estado, arquivo });
+    }
+  }
+  return achadas.sort((a, b) => a.tarefa.localeCompare(b.tarefa) || Number(a.n) - Number(b.n));
+}
+
+function registrarReavaliacao(taskDir, options = {}) {
+  const ator = String(options.ator || "").trim();
+  const motivo = String(options.motivo || "").trim();
+  const decisao = String(options.decisao || "").trim();
+  const n = String(options.n || "").trim();
+  if (!ator || motivo.length < 10 || !["reencaminhada", "mantida", "descartada"].includes(decisao) || !/^\d+$/.test(n)) {
+    throw new Error("reavaliacao exige --ator, --n, --decisao reencaminhada|mantida|descartada e --motivo substantivo");
+  }
+  const raiz = path.dirname(path.resolve(taskDir));
+  const pendente = recusasCondicionaisSuperadas(raiz).find((item) => item.tarefa === path.basename(path.resolve(taskDir)) && item.n === n);
+  if (!pendente) throw new Error(`proposta ${n} nao possui recusa condicional superada pendente`);
+  const linha = `- **reavaliada** ${n} (${pendente.titulo}) [${pendente.gate}]: ${decisao} por ${ator}; ${motivo}`;
+  fs.appendFileSync(pendente.arquivo, `\n## Reavaliação condicional em ${dataLocal()}\n\n${linha}\n`, "utf8");
+  return { ...pendente, decisao, ator };
+}
+
 // Confirmacao. Roda no papel de revisor, e a checagem que importa esta aqui: o executor da
 // tarefa NAO pode confirmar as proprias propostas — seria dar-lhe a fila pela porta lateral,
 // que e exatamente o que este canal existe para evitar.
@@ -165,7 +218,7 @@ async function confirmarUmaVez(taskDir, options = {}) {
     throw new Error(`propostas ja decididas${metadata.decidido_por ? ` por ${metadata.decidido_por}` : ""}; confirmar novamente nao cria tarefas`);
   }
   const aceitas = new Set(String(options.aceitar || "").split(",").map((s) => s.trim()).filter(Boolean));
-  const resultado = { criadas: [], encaminhadas: [], recusadas: [] };
+  const resultado = { criadas: [], encaminhadas: [], recusadas: [], avisos: [] };
 
   for (const [i, p] of propostas.entries()) {
     if (atoresDaDecisao[i]) continue;
@@ -194,6 +247,16 @@ async function confirmarUmaVez(taskDir, options = {}) {
       if (congelamentoPesquisaAtivo(tarefasRoot) && classe === "pesquisa") {
         resultado.recusadas.push({ n: marca, titulo: p.titulo, motivo: "pesquisa nova congelada por OP-378; proposta nao admitida na fila" });
         continue;
+      }
+      // OP-443: propostas anteriores ao campo obrigatorio nao declaravam `classe`. O
+      // default historico continua fechando de forma conservadora em `pesquisa`, mas nao
+      // pode mais ser silencioso: classe alimenta congelamento, despacho e retrospectiva.
+      if (!p.classe) {
+        resultado.avisos.push({
+          n: marca,
+          titulo: p.titulo,
+          motivo: "sem '- classe:'; sera gravada a classe default 'pesquisa'",
+        });
       }
       const r = await createTask(tarefasRoot, {
         title: tituloDeTarefa(p.titulo),
@@ -270,6 +333,7 @@ function registrarDecisao(taskDir, ator, propostas, atoresDaDecisao, resultado) 
     ...resultado.criadas.map((c) => `- **criada** \`${c.id}\` — ${c.titulo}`),
     ...resultado.encaminhadas.map((c) => `- **encaminhada** ${c.n} (${c.titulo}): ${c.motivo}`),
     ...resultado.recusadas.map((c) => `- **recusada** ${c.n} (${c.titulo}): ${c.motivo}`),
+    ...resultado.avisos.map((c) => `- **aviso** ${c.n} (${c.titulo}): ${c.motivo}`),
     "",
   ];
   fs.writeFileSync(arquivo, `${texto.replace(/\s*$/, "")}\n${linhas.join("\n")}`, "utf8");
@@ -306,9 +370,15 @@ async function main(argv) {
     r.criadas.forEach((c) => console.log(`criada ${c.id}: ${c.titulo}`));
     r.encaminhadas.forEach((c) => console.log(`encaminhada ${c.n} (${c.titulo}): ${c.motivo}`));
     r.recusadas.forEach((c) => console.log(`recusada ${c.n} (${c.titulo}): ${c.motivo}`));
+    r.avisos.forEach((c) => console.log(`aviso ${c.n} (${c.titulo}): ${c.motivo}`));
     return 0;
   }
-  console.log("uso: propor.js <iniciar|listar|confirmar> --task-dir research/tarefas/T-NNN [--ator A] [--aceitar 1,3]");
+  if (comando === "reavaliar") {
+    const r = registrarReavaliacao(o["task-dir"], o);
+    console.log(`reavaliada ${r.tarefa}/${r.n} [${r.gate}]: ${r.decisao}`);
+    return 0;
+  }
+  console.log("uso: propor.js <iniciar|listar|confirmar|reavaliar> --task-dir research/tarefas/T-NNN [--ator A] [--aceitar 1,3] [--n N --decisao reencaminhada|mantida|descartada --motivo TEXTO]");
   return 1;
 }
 
@@ -317,4 +387,4 @@ if (require.main === module) {
     .catch((e) => { console.error(`[PROPOR] ${e.message}`); process.exitCode = 1; });
 }
 
-module.exports = { caminho, confirmar, congelamentoPesquisaAtivo, iniciar, ler, propostasPendentes, raizDeTarefas };
+module.exports = { caminho, confirmar, congelamentoPesquisaAtivo, estadoDaOportunidade, iniciar, ler, propostasPendentes, raizDeTarefas, recusasCondicionaisSuperadas, registrarReavaliacao };

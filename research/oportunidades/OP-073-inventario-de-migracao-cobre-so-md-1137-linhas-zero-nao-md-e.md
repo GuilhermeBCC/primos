@@ -5,13 +5,13 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: passivo-cientifico
-estado: aberta
+estado: encerrada
 origem: T-036
 papel_alvo: diretor
 criado_em: 2026-08-15
 medido_em:
   - research/tarefas/T-036/bundle/arquivos/obsidian/labs/generalizacao_ruido_central/01_modelo_ruido_k_central.md@adcffbf20938
-atualizado_em: 2026-08-15
+atualizado_em: 2026-08-30
 ---
 
 # OP-073 — inventario de migracao cobre so .md: 1137 linhas, zero nao-.md, e o script que gera as constantes C_3..C_6 do documento migrado fica sem rota de migracao

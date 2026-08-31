@@ -4,7 +4,7 @@
 // estado_documental: ativo
 // autoria: Guilherme Farias Lima
 // criado_em: 2026-08-04
-// atualizado_em: 2026-08-05
+// atualizado_em: 2026-08-31
 "use strict";
 
 const crypto = require("node:crypto");
@@ -16,8 +16,6 @@ const PHASES = new Set([
   "preparada",
   "validada",
   "migrada",
-  "legado_projetado",
-  "encerrada",
 ]);
 
 class OwnershipError extends Error {
@@ -104,7 +102,7 @@ function validateOwnership(manifest, projectRoot, options = {}) {
   const warnings = Array.isArray(options.warnings) ? options.warnings : null;
   const issues = [];
   const seen = new Map();
-  const researchOwned = new Set(["migrada", "legado_projetado", "encerrada"]);
+  const researchOwned = new Set(["migrada"]);
   for (const record of manifest.records) {
     const prefix = `${manifest.source}:${record.line}`;
     if (seen.has(record.entidade)) {

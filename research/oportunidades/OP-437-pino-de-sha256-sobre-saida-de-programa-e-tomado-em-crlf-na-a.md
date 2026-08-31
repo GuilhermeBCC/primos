@@ -5,11 +5,11 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: nao-classificada
-estado: aberta
+estado: encerrada
 origem: T-092 via RC-T-092
 papel_alvo: revisor-integrador
 criado_em: 2026-08-26
-atualizado_em: 2026-08-26
+atualizado_em: 2026-08-30
 ---
 
 # OP-437 — pino de sha256 sobre saida de programa e tomado em CRLF na arvore de trabalho enquanto gitattributes declara LF, e os dois pinos de T-091 nao conferem a partir de um checkout

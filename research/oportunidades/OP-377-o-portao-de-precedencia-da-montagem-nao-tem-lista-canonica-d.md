@@ -5,7 +5,7 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: passivo-cientifico
-estado: aberta
+estado: encerrada
 origem: T-078 (montagem, agente-3)
 papel_alvo: montador-contexto
 criado_em: 2026-08-25
@@ -15,7 +15,7 @@ medido_em:
   - research/tarefas/T-078/bundle/arquivos/legacy/labs/sato_tate_vertical_cliques/teorias/classificacao_quintica_c4_gamma_v1.md@a5216999b1d7
   - research/tarefas/T-078/bundle/prova-contexto.md@a2c4ac85ab90
   - research/tarefas/T-078/manifesto-montagem.md@ee01fa1197fe
-atualizado_em: 2026-08-25
+atualizado_em: 2026-08-30
 ---
 
 # OP-377 — o portao de precedencia da montagem nao tem lista canonica de termos e cada montador escreve a sua: a de T-077 declarou ZERO hits nos 243 arquivos de teorias so com constantes numericas, e a mesma varredura com 'estabilizador' e 'S4 x C2' le 4 e 3 arquivos

@@ -4,7 +4,7 @@ tipo_documento: governanca.protocolo
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 criado_em: 2026-08-04
-atualizado_em: 2026-08-04
+atualizado_em: 2026-08-31
 ---
 
 # Manifesto Canonico de Propriedade
@@ -13,7 +13,8 @@ atualizado_em: 2026-08-04
 
 Esta tabela e a unica fonte operacional para a propriedade de entidades durante a
 migracao. Uma entidade so pode ocupar uma fase aprovada:
-`legado`, `preparada`, `validada`, `migrada`, `legado_projetado` ou `encerrada`.
+`legado`, `preparada`, `validada` ou `migrada`. Nenhuma fase paralela transfere autoridade:
+projeção do legado e encerramento de consumidor são estados da infraestrutura, não da entidade.
 
 Nenhuma entidade foi pre-migrada. Linhas devem ser adicionadas apenas depois do
 inventario e da validacao de proveniencia previstos no plano de migracao.
@@ -680,7 +681,7 @@ recuperar o que se perdeu.
 ## Regras da tabela
 
 - `Origem atual` e `obsidian` nas fases `legado`, `preparada` e `validada`.
-- `Origem atual` e `research` nas fases `migrada`, `legado_projetado` e `encerrada`.
+- `Origem atual` e `research` somente na fase `migrada`.
 - `Destino` fica vazio somente em `legado`; nas demais fases e obrigatorio.
 - `Hash legado` usa SHA-256 hexadecimal quando `Origem legada` for informada.
 - Na fase `legado`, o `Hash legado` é **informativo**: registra quando o snapshot foi

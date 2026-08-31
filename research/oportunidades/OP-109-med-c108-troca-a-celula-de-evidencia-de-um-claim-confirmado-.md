@@ -5,7 +5,7 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: divergencia-nao-comparada
-estado: aberta
+estado: encerrada
 origem: T-043 (agente-1, montador-contexto)
 papel_alvo: revisor-critico
 criado_em: 2026-08-16
@@ -16,7 +16,7 @@ medido_em:
   - research/tarefas/T-043/bundle/arquivos/obsidian/brain/REGISTRY.md@c995471b7f6a
   - research/tarefas/T-043/bundle/arquivos/obsidian/labs/curvas_elipticas_schoof/codigo/verify_r09_wall_shuffle.js@d98832fde6b5
   - research/tarefas/T-043/bundle/arquivos/research/evidencias/externas/MED-C108-razao-ate-1e6.md@354f2cfda811
-atualizado_em: 2026-08-16
+atualizado_em: 2026-08-30
 ---
 
 # OP-109 — MED-C108 troca a celula de Evidencia de um claim confirmado com 9 escalas medidas em 794 s, e o programa que as produziu nao esta no repositorio: a verificacao tem de reimplementar o metodo a partir de prosa

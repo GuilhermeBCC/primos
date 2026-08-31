@@ -5,11 +5,11 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: divergencia-nao-comparada
-estado: aberta
+estado: encerrada
 origem: investigacao do criterio de morte 2 da OP-414, 2026-08-25
 papel_alvo: revisor-integrador
 criado_em: 2026-08-25
-atualizado_em: 2026-08-25
+atualizado_em: 2026-08-31
 ---
 
 # OP-417 — a fase legado_projetado transfere autoridade para research/ em quatro ferramentas e nenhuma norma escreve a barra dela: a tabela O que cada fase exige tem tres linhas para seis valores de fase, zero entidades usam a porta, e a OP-176 ja propoe usa-la

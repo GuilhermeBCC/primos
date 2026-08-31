@@ -10,7 +10,7 @@ estado_execucao: passou
 motivo_estado: nenhuma das tres clausulas do criterio de morte disparou; os dois fontes contem a subtracao, os dois MAX_P diferem por 100x, e a rotina foi localizada por leitura em ambos
 nivel_rigor: R2
 criado_em: 2026-08-21
-atualizado_em: 2026-08-21
+atualizado_em: 2026-08-31
 ---
 
 # T-088 — resultado
@@ -152,10 +152,10 @@ A pergunta coube em leitura, como a montagem previu.
 
 **Quem produziu o `0.894` é `m2_ec_fast.cpp`**, e o discriminador é aritmético, não retórico:
 `50.8M` é `π(10⁹)`, que é o `MAX_P` desse fonte; a única linha do corpus que dá θ para a escala
-de `664K` é `05-14:10`, e ela diz `0.96`, não `0.894`. **Isto não fecha `OP-309`**, que é sobre o
-documento: nenhuma linha de `resultados_m2_ec_2026-05-16.md` passou a nomear qual dos dois
-produziu o valor — o documento continua como estava, e a segunda cláusula de morte de `OP-309`
-não foi satisfeita por esta entrega.
+de `664K` é `05-14:10`, e ela diz `0.96`, não `0.894`. Na data desta entrega, isso ainda não
+fechava `OP-309`, porque o documento legado continuava sem a atribuição explícita. Em
+2026-08-31, `RES-T-085` §5.1 incorporou este resultado como camada de correção sem reescrever a
+fonte histórica, encerrando a pendência documental.
 
 ## 6. Anomalias (papel §7) — reportadas antes de interpretadas
 
@@ -176,10 +176,11 @@ não foi satisfeita por esta entrega.
 - **Teste que distingue engano documental de duas execuções:** o que rodei — comparar `664579`
   com `π(10⁶)` e `π(10⁷)` por crivo próprio. Distingue porque `664579 = π(10⁷)` é identidade
   aritmética, não interpretação.
-- **Onde isso pertence:** `OP-310` (aberta, `papel_alvo: agente-cientifico`) foi criada sobre
-  exatamente essas duas escalas. **Não abri oportunidade nova**; propus a correção em
-  `outbox/propostas.md`, porque o achado é sobre `RES-T-085` e sobre `OP-310`, e não é desta
-  tarefa consertá-los. `OP-310` não está no bundle: o que afirmo dela vem da citação em
+- **Onde isso pertence:** `OP-310` foi criada sobre exatamente essas duas escalas. **Não abri
+  oportunidade nova**; propus a correção em `outbox/propostas.md`, porque o achado era sobre
+  `RES-T-085` e sobre `OP-310`, e não era desta tarefa consertá-los. Em 2026-08-31 a correção
+  foi incorporada a `RES-T-085` §5.2 e `OP-310`/`OP-325` foram encerradas juntas. `OP-310` não
+  estava no bundle: o que esta entrega afirma dela vem da citação em
   `RC-T-085` (`## Oportunidades`), que está congelada, e não de leitura do arquivo.
 
 ### 6.2 O detrend é a mesma fórmula, mas o que entra nele não é a mesma soma
@@ -268,8 +269,9 @@ cláusula 2 se eu não a tivesse rodado.
 - `π(10⁹)` entra tabelado, não crivado (§3).
 - `OP-310` e `LOG_PESQUISA.md` não estão no bundle; o que digo dos dois vem de citação congelada
   (`RC-T-085` e `RES-T-085` §5.2), e está marcado como tal na §6.1.
-- **`OP-309` não é fechada por esta entrega** (§5), e sua primeira cláusula de morte — "apenas um
-  dos dois contém subtração" — foi medida e **não** dispara.
+- **Na data desta entrega, `OP-309` ainda não era fechada por ela** (§5), embora sua primeira
+  cláusula de morte — "apenas um dos dois contém subtração" — já tivesse sido medida e não
+  disparasse. A camada de correção foi incorporada a `RES-T-085` §5.1 em 2026-08-31.
 
 ## 9. Propostas
 
@@ -293,3 +295,11 @@ o menor conserto), `RES-T-061` (as linhas de `MAX_P`: 159, 248, 322-325), `OP-30
 minha:** `REGISTRY.md`, `RETRACTIONS.md`, `STATE.md`, `OP-294`, `OP-151`. Toda afirmação sobre
 `R-09`, `C-013` e `C-108` nesta entrega é repasse dessa citação — está na §8 como cerca, e não
 sustenta nenhuma conclusão minha. `OP-310` e `LOG_PESQUISA.md` não estão no bundle (§6.1).
+
+## 11. Absorção posterior das correções documentais
+
+Em 2026-08-31, sem nova execução científica, os resultados regeneráveis já publicados nas
+§§3–6 foram transportados para `RES-T-085` §§5.1–5.2. Essa camada explicita que `0.894`
+pertence a `m2_ec_fast.cpp` e que `10M`/`664K` são teto e contagem da mesma execução de
+`m2_ec_detrended.cpp`. O transporte encerra conjuntamente `OP-309`, `OP-310` e `OP-325`; não
+altera o output, os fontes, a fonte legada nem o veredito de T-088.

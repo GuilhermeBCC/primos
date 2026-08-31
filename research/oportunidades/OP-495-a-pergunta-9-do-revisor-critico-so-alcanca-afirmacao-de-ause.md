@@ -5,11 +5,11 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: divergencia-nao-comparada
-estado: aberta
+estado: encerrada
 origem: T-118
 papel_alvo: revisor-critico
 criado_em: 2026-08-27
-atualizado_em: 2026-08-27
+atualizado_em: 2026-08-31
 ---
 
 # OP-495 — a pergunta 9 do revisor-critico so alcanca afirmacao de ausencia sobre fonte EXTERNA, e RES-T-118 secao 7.5 afirma ausencia falsa sobre RES-T-107 secao 3.2, que esta congelada no proprio bundle

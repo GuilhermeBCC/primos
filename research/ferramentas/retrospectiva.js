@@ -387,7 +387,7 @@ function medir(options = {}) {
 
   const hoje = dataLocal();
   const bloqueiosLista = [...bloqueios(PROJECT_ROOT)].map(([alvo, lista]) => ({ alvo, pareceres: lista.length }));
-  return {
+  const medidas = {
     data: hoje,
     pulso: medirPulso(root, tarefas, oportunidades, agora, hoje, new Set(bloqueiosLista.map((b) => b.alvo))),
     tarefas: { total: tarefas.length, porEstado },
@@ -420,6 +420,10 @@ function medir(options = {}) {
       })(),
     },
   };
+  // `encerrados` depende dos contadores acima, entao e calculado DEPOIS e anexado. Calcular
+  // dentro do literal leria campos ainda nao atribuidos e devolveria NaN em silencio.
+  medidas.encerrados = medirEncerrados(medidas, hoje);
+  return medidas;
 }
 
 // Achado e o que vira acao. Cada um nomeia o limiar que cruzou e QUEM conserta — retrospectiva
@@ -599,6 +603,84 @@ function emitir(achadosLista, data) {
 // marca `retrospectiva:`. Achado que a retrospectiva emitiu antes de a marca existir, ou que
 // alguem transcreveu a mao para outra fila, nao aparece aqui. Ausencia nesta secao significa
 // "nada marcado esta parado", nunca "tudo foi aplicado".
+// `## Encerrados`, o quinto e ultimo item que `melhoria-continua.md` §4 exige: "o que
+// melhorou desde a ultima, com a medida que comprova".
+//
+// Sem ele, o sistema so sabia contar problema. Toda leitura da retrospectiva saia enviesada
+// para o pessimismo — nao porque as medidas mentissem, mas porque nenhuma delas podia cair
+// visivelmente. Um loop de melhoria que nao consegue exibir melhoria nao fecha nem quando
+// funciona.
+//
+// COMO COMPARA, e por que assim: cada retrospectiva grava um marcador `<!-- medidas ... -->`
+// no rodape, no mesmo espirito do `<!-- pulso ... -->` que ja existia. A comparacao le o
+// marcador da retrospectiva ANTERIOR e diffa contador a contador. Reparsear o markdown da
+// anterior seria acoplar o formato de leitura ao de escrita; marcador e contrato estreito.
+//
+// O QUE ELE NAO PROVA, e a secao declara isso ao leitor: contador que caiu nao e conserto
+// demonstrado. Parecer pode ter sido retirado, tarefa bloqueada pode ter sido cancelada,
+// defeito pode ter sido reclassificado. A secao mostra a QUEDA e nomeia a medida; atribuir
+// causa e leitura de quem le, e as outras secoes e que carregam o detalhe.
+const COMPARAVEIS = [
+  ["bloqueios", "pareceres bloqueantes abertos"],
+  ["tarefas_bloqueadas", "tarefas em `bloqueada`"],
+  ["op_abertas", "oportunidades abertas"],
+  ["labs_sem_objeto", "labs sem objeto declarado"],
+  ["nao_aplicado", "achados de retrospectiva sem fechar"],
+];
+
+function contadores(m) {
+  const c = {
+    bloqueios: m.bloqueios.length,
+    tarefas_bloqueadas: m.tarefas.porEstado.bloqueada || 0,
+    op_abertas: m.oportunidades.abertas,
+    labs_sem_objeto: m.labs.sem_objeto,
+    nao_aplicado: m.nao_aplicado.itens.length,
+  };
+  for (const d of m.oportunidades.por_classe || []) c[`def_${d.classe}`] = d.n;
+  return c;
+}
+
+// O marcador da retrospectiva anterior a `hoje`. Anterior de verdade: reescrever a de hoje
+// e comparar consigo mesma daria zero em tudo e chamaria isso de estabilidade.
+function medidasAnteriores(hoje) {
+  const dir = path.join(PROJECT_ROOT, "research", "projecoes");
+  if (!fs.existsSync(dir)) return null;
+  const datas = fs.readdirSync(dir)
+    .map((n) => n.match(/^retrospectiva-(\d{4}-\d{2}-\d{2})\.md$/))
+    .filter(Boolean).map((x) => x[1]).filter((d) => d < hoje).sort();
+  for (const data of datas.reverse()) {
+    try {
+      const marca = fs.readFileSync(path.join(dir, `retrospectiva-${data}.md`), "utf8").match(/<!-- medidas ([^>]*)-->/);
+      if (!marca) continue;
+      const valores = {};
+      for (const par of marca[1].trim().split(/\s+/)) {
+        const i = par.lastIndexOf("=");
+        if (i > 0) valores[par.slice(0, i)] = Number(par.slice(i + 1));
+      }
+      return { data, valores };
+    } catch { /* projecao ilegivel: validar.js reporta */ }
+  }
+  return null;
+}
+
+function medirEncerrados(m, hoje) {
+  const agoraC = contadores(m);
+  const anterior = medidasAnteriores(hoje);
+  if (!anterior) return { anterior: null, contadores: agoraC, melhoraram: [], pioraram: 0 };
+  const rotulo = (k) => (COMPARAVEIS.find(([c]) => c === k) || [])[1]
+    || (k.startsWith("def_") ? `defeitos vivos da classe \`${k.slice(4)}\`` : k);
+  const melhoraram = [];
+  let pioraram = 0;
+  for (const [k, v] of Object.entries(agoraC)) {
+    const antes = anterior.valores[k];
+    if (!Number.isFinite(antes)) continue;
+    if (v < antes) melhoraram.push({ chave: k, rotulo: rotulo(k), antes, agora: v, queda: antes - v });
+    else if (v > antes) pioraram += 1;
+  }
+  melhoraram.sort((a, b) => b.queda - a.queda);
+  return { anterior: anterior.data, contadores: agoraC, melhoraram, pioraram };
+}
+
 function medirNaoAplicado(oportunidades, root, tarefas, agora) {
   const TERMINAIS_OP = new Set(["encerrada", "recusada"]);
   const TERMINAIS_T = new Set(["concluida", "cancelada", "falhou"]);

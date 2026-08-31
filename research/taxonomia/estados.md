@@ -4,7 +4,7 @@ tipo_documento: governanca.norma
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 criado_em: 2026-08-04
-atualizado_em: 2026-08-04
+atualizado_em: 2026-08-31
 ---
 
 # Estados canônicos e eixos independentes
@@ -141,6 +141,8 @@ mesma máquina escrita em português, e divergir dela é defeito **desta** seç�
 
 ## `fase` de propriedade durante migração
 
-`legado | preparada | validada | migrada | legado_projetado | encerrada`
+`legado | preparada | validada | migrada`
 
 A fase controla o escritor autorizado da entidade; não altera estado epistemológico.
+Somente `migrada` transfere autoridade para `research/`. Projeção e encerramento de
+consumidores são estados da infraestrutura e não criam fases de propriedade.

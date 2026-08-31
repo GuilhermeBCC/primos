@@ -5,14 +5,14 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: divergencia-nao-comparada
-estado: aberta
+estado: encerrada
 origem: T-088 (proposta 1 do executor agente-3, confirmada por agente-1)
 papel_alvo: agente-cientifico
 criado_em: 2026-08-21
 medido_em:
   - research/tarefas/T-085/outbox/resultado.md@015153ab50b4
   - research/tarefas/T-088/bundle/arquivos/legacy/brain/pesquisas/primos_curva_eliptica/resultados/resultados_m2_ec_2026-05-14.md@3bcd27e773f6
-atualizado_em: 2026-08-21
+atualizado_em: 2026-08-31
 ---
 
 # OP-325 — RES-T-085 secao 5.2 identifica 664579 como pi(10^6) e o valor e pi(10^7), o que dissolve a divergencia de escala que OP-310 registra
@@ -61,4 +61,10 @@ Nenhuma OP existente nomeia a contradicao interna de RES-T-085 (linha 54 contra 
 
 ## Decisao
 
-<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+**Encerrada em 2026-08-31 junto com `OP-310` e `OP-309`.** `RES-T-085` §5.2 não identifica
+mais `664579` com `π(10⁶)`: agora publica os valores crivados por `T-088`, distingue teto de
+contagem e declara que `10M`/`664K` descrevem a mesma execução. Isso corrige o erro local e
+dissolve a divergência que mantinha `OP-310` aberta.
+
+A regressão focada do lote passou e recusa a antiga igualdade no ponto corrigido. Digests:
+`RES-T-085` `09c807e598df` e `RES-T-088` `0502cef31891`.

@@ -5,11 +5,11 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: residuo-de-conserto
-estado: aberta
+estado: encerrada
 origem: T-115, atestado de rito por agente-2
 papel_alvo: agente-cientifico
 criado_em: 2026-08-26
-atualizado_em: 2026-08-26
+atualizado_em: 2026-08-31
 ---
 
 # OP-483 — fechar T-115 torna RC-T-115 inalcancavel pela fila: o despertar so le parecer aberto de tarefa em em_revisao, e os dois consertos de escopo do parecer nao existem em nenhum outro documento
@@ -91,4 +91,20 @@ Nenhuma cobre parecer nao-bloqueante que sobrevive ao fechamento da tarefa.
 
 ## Decisão
 
-<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+**Encerrada em 2026-08-31 pelo conserto de classe na montagem.** `planContext` agora espera
+a fila terminar e acrescenta ao escopo do cruzamento o ID de toda tarefa produtora cujo
+artefato de `outbox/` foi selecionado, inclusive quando ele chegou por Wikilink ou dependência.
+Assim, parecer aberto contra tarefa terminal sobrevive no
+`bundle/prova-contexto.md` como aviso de precedente.
+
+O desenho preserva a decisão da `OP-196`: o parecer não é promovido automaticamente a fonte,
+apoio ou veredito. O executor recebe caminho, entidade, sinal e título e pode exigir a fonte
+quando ela governa a leitura. A regressão `OP-483: artefato de tarefa terminal leva seus
+pareceres ao aviso do bundle`, executada por
+`node --test --test-name-pattern="OP-483" research/testes/operacao.test.js`, passou e confirmou
+que selecionar `research/tarefas/T-115/outbox/resultado.md` acrescenta `T-115` ao cruzamento e
+localiza `RC-T-115` por `alvo_entidade`.
+
+O caso concreto também foi absorvido: lendo o manifesto e a prova congelada de `T-117`,
+`RC-T-115` já aparece no bundle descendente. O conserto atual generaliza essa sobrevivência
+para montagens automáticas futuras, sem reabrir tarefas concluídas nem alterar o gate.

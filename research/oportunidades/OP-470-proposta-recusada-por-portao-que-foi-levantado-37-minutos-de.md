@@ -5,11 +5,11 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: residuo-de-conserto
-estado: aberta
+estado: encerrada
 origem: T-074, rito de revisor-integrador
 papel_alvo: diretor
 criado_em: 2026-08-26
-atualizado_em: 2026-08-26
+atualizado_em: 2026-08-31
 ---
 
 # OP-470 — proposta recusada por portao que foi levantado 37 minutos depois nao volta a fila: a proposta 4 de T-074 morreu por OP-378 as 10:50 e OP-378 encerrou as 11:27 do mesmo dia
@@ -100,4 +100,19 @@ Nenhuma cobre este caso.
 
 ## Decisão
 
-<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+**Encerrada em 2026-08-31 pelo conserto da classe, sem admissão automática.** A varredura
+canônica `recusasCondicionaisSuperadas` lê decisões persistidas em
+`research/tarefas/*/outbox/propostas.md`, extrai a OP nomeada como gate e só devolve o caso
+quando essa OP existe e já não está em estado vivo. Gate aberto ou ausente permanece fechado.
+
+O despertar serve o lote ao `diretor` depois do estoque operacional e das oportunidades
+elegíveis, com tarefa, número da proposta, gate e estado do gate. A decisão é registrada pelo
+novo comando `propor.js reavaliar` como entrada append-only `reavaliada`; ela pode ser
+`reencaminhada`, `mantida` ou `descartada`, exige ator e motivo substantivo e impede que o mesmo
+alerta reapareça. O comando não cria tarefa, pesquisa ou oportunidade por conta própria.
+
+A execução da nova varredura no estoque real encontrou **4** casos da mesma causa:
+`T-074/4`, `T-092/5`, `T-092/6` e `T-100/3`, todos condicionados à `OP-378` hoje encerrada.
+A regressão `node --test --test-name-pattern="OP-470" research/testes/operacao.test.js`
+passou cobrindo gate aberto, gate encerrado, ordem ao diretor e baixa append-only. Os quatro
+casos ficaram roteados, não executados, preservando o congelamento vigente de pesquisa nova.

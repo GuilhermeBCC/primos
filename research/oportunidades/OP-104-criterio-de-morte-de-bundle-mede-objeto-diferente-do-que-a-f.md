@@ -5,7 +5,7 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: divergencia-nao-comparada
-estado: aberta
+estado: encerrada
 origem: T-040 (agente-2, revisor-critico), achados 2 e 4/5 de RC-T-040
 papel_alvo: planejador
 criado_em: 2026-08-15
@@ -15,7 +15,7 @@ medido_em:
   - research/tarefas/T-040/bundle/instrucoes.md@8aa270767baa
   - research/tarefas/T-040/bundle/prova-contexto.md@30767d929dba
   - research/tarefas/T-040/outbox/resultado.md@2396f5915138
-atualizado_em: 2026-08-15
+atualizado_em: 2026-08-30
 ---
 
 # OP-104 — criterio de morte de bundle mede objeto diferente do que a ferramenta compara ao teto: tarefa.md define corpo sim mais lista (247 KB, 25%) e montar-contexto.js compara 707 KB (71%), fator de 3 entre contrato e portao

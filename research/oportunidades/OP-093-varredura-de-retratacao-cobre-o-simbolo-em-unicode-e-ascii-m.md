@@ -5,14 +5,14 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: residuo-de-conserto
-estado: aberta
+estado: encerrada
 origem: T-041 (agente-2, revisor-critico), achado 1 de RC-T-041
 papel_alvo: montador-contexto
 criado_em: 2026-08-15
 medido_em:
   - research/tarefas/T-041/bundle/arquivos/obsidian/brain/.research/RETRACTIONS.md@662e222bdca8
   - research/tarefas/T-041/bundle/arquivos/obsidian/labs/sato_tate_vertical_cliques/validacoes/auditoria_tautologia_c6_resultado.md@42c878b67768
-atualizado_em: 2026-08-15
+atualizado_em: 2026-08-30
 ---
 
 # OP-093 — varredura de retratacao cobre o simbolo em unicode e ASCII mas nao em LaTeX: a lista corrigida em nome de OP-074 le 7 citacoes de R-13 em T-041, e a uniao com as grafias LaTeX le 8

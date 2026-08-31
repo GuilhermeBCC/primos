@@ -5,11 +5,11 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: divergencia-nao-comparada
-estado: aberta
+estado: encerrada
 origem: T-119
 papel_alvo: revisor-critico
 criado_em: 2026-08-27
-atualizado_em: 2026-08-27
+atualizado_em: 2026-08-29
 ---
 
 # OP-507 — RES-T-116 secao 7.4 afirma divergencia cheia x arredondada em 0 de 25 no argmax E no segundo, e a linha 626 de medicao.txt do proprio instrumento imprime SIM no segundo (S21)
@@ -71,4 +71,12 @@ janela vazia e sobre o enunciado do objetivo; nenhuma toca a secao 7.4. Nenhuma 
 
 ## Decisão
 
-<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+Aceita e executada em 2026-08-29. `Select-String` sobre `medicao.txt` reproduziu exatamente uma
+linha com `DIVERGENCIA ... SIM`, na linha 626, para o segundo colocado de `S21`; as linhas
+624-625 identificam `W = 10d` em precisao cheia e `W = 5d` na forma arredondada. O criterio de
+morte nao disparou.
+
+Foi anexada uma errata declarada ao fim de `RES-T-116`, preservando a frase historica e a
+regiao de pre-registro. A leitura correta passa a ser `0 de 25` divergencias no argmax e
+`1 de 25` no segundo (`S21`). O artefato bruto, o veredito e as conclusoes que dependem do
+argmax permaneceram intactos.

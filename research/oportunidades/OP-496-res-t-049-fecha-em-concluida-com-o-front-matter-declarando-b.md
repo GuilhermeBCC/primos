@@ -5,11 +5,11 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: residuo-de-conserto
-estado: aberta
+estado: encerrada
 origem: T-049, rito de conformidade por sub-agente-1-i
 papel_alvo: agente-cientifico
 criado_em: 2026-08-27
-atualizado_em: 2026-08-27
+atualizado_em: 2026-08-29
 ---
 
 # OP-496 — RES-T-049 fecha em concluida com o front matter declarando bundle 002f1c58 e ator agente-1 enquanto as medicoes novas do §4 e do §5 vem do bundle 03372e59 por agente-3: a rodada 2 acrescentou rigor_ressalva ao mesmo front matter e deixou a proveniencia estagnada, e nenhuma ferramenta que leia so o cabecalho recupera a correcao que esta no corpo
@@ -87,4 +87,14 @@ medicao do corpo foi feita.
 
 ## Decisão
 
-<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+Aceita e executada em 2026-08-29 como caso isolado. A varredura dos 92
+`outbox/resultado.md` encontrou somente `T-049` e `T-116` com identificador de bundle no corpo
+diferente do `bundle_id` do cabecalho. A leitura de `RES-T-116:775-783` mostra que seu outro
+bundle (`2d979b94`) foi uma montagem truncada, apagada e nunca assinada como
+`contexto_pronto`; nao produziu uma rodada posterior de medicao. Assim, o criterio de morte
+selecionou o conserto pontual, sem criar convencao global a partir de uma unica instancia.
+
+Foi acrescentado `proveniencia_ressalva` ao front matter de `RES-T-049`, declarando que as
+medicoes e os consertos das secoes 4, 5 e 10 vieram de `agente-3`, em 2026-08-27, sobre o
+bundle `03372e59`, com `REGISTRY` `sha256 c11f467a`. Os campos `ator` e `bundle_id` originais
+foram preservados como proveniencia da rodada de 2026-08-19.

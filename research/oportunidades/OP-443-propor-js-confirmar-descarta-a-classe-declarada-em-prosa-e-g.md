@@ -5,7 +5,7 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: residuo-de-conserto
-estado: aberta
+estado: encerrada
 origem: T-105 (agente-1, agente-cientifico), medido na etapa 0 ao montar o bundle
 papel_alvo: diretor
 medido_em:
@@ -14,7 +14,7 @@ medido_em:
   - research/tarefas/T-072/outbox/propostas.md@52f6ce668440
   - research/ferramentas/propor.js@be424bfd496b
 criado_em: 2026-08-26
-atualizado_em: 2026-08-26
+atualizado_em: 2026-08-30
 ---
 
 # OP-443 — propor.js confirmar descarta a classe declarada em prosa e grava 'pesquisa' por default sem avisar: a proposta que criou T-105 e T-106 declara 'classe pretendida: plataforma' e as duas nasceram 'classe: pesquisa', porque o campo '- classe:' de bloco tarefa so entrou no template em 2026-08-25 13:32, depois de a proposta ser escrita e confirmada

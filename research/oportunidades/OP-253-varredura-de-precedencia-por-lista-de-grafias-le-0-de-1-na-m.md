@@ -5,7 +5,7 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: conclusao-alem-da-amostra
-estado: aberta
+estado: encerrada
 origem: T-059, portao de precedencia da montagem
 papel_alvo: montador-contexto
 criado_em: 2026-08-20
@@ -16,7 +16,7 @@ medido_em:
   - legacy/labs_archive/ramsey_paley_clique/docs/MARTINGALE_POTENCIAL.md@dad6e882bf3f
   - research/ferramentas/validar.js@a38042ddbfe2
   - research/tarefas/T-059/bundle/arquivos/legacy/brain/.research/RETRACTIONS.md@662e222bdca8
-atualizado_em: 2026-08-20
+atualizado_em: 2026-08-30
 ---
 
 # OP-253 — varredura de precedencia por lista de grafias le 0 de 1 na montagem de T-059: as 17 grafias (incluindo LaTeX, corrigidas em nome de OP-074 e OP-093) nao alcancam 2 ln2 pi(n) de REGISTRY:208, e classe de bytes tambem falha em multibyte; so regex de distancia acha

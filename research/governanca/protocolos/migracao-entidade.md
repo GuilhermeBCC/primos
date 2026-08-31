@@ -4,7 +4,7 @@ tipo_documento: governanca.protocolo
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 criado_em: 2026-08-04
-atualizado_em: 2026-08-04
+atualizado_em: 2026-08-30
 ---
 
 # Migração de uma entidade
@@ -39,6 +39,18 @@ virou "confirmado" no registro antigo.
 
 A transcrição mora em bloco delimitado no documento preparado, com a origem e o digest.
 Um documento preparado **não** carrega campo epistemológico no front matter.
+
+### Lastro não-Markdown
+
+O inventário classifica entidades Markdown, mas não pode deixar invisível o programa, dado ou
+saída não-Markdown que um documento `migrar=sim` usa. A linha do inventário declara cada item
+em `lastro_nao_markdown`, com `caminho_historico`, `estado` (`preservado` ou
+`nao_preservado`) e `funcao`. A preparação transcreve essa lista no cabeçalho do documento.
+
+Isso não migra o artefato por associação e não transforma caminho histórico em arquivo vivo.
+`nao_preservado` é um bloqueio legível à regeneração; `preservado` ainda exige caminho
+durável e digest antes de promoção. Lista ausente significa **lastro não aferido**, nunca
+“nenhum lastro existe”.
 
 ## O que cada fase exige
 

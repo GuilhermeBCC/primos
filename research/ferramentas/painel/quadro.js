@@ -412,9 +412,41 @@ function facetas(itens, campos) {
   return saida;
 }
 
+/* ORDENACAO NO SERVIDOR, e nao no cliente, por um defeito que ja disparou.
+   O cliente ordenava o array que tinha recebido. Enquanto as oportunidades cabiam no teto de
+   500 isso coincidia com ordenar tudo — e a revisao de merito registrou a borda por escrito:
+   "se as OPs passarem de 500 a ordenacao passa a ordenar so a primeira pagina, silenciosamente".
+   Medido em 2026-08-27: sao 512. O teto entrega 500, e clicar em `prio` ordenava 500 de 512
+   sem dizer nada; as 12 de fora nunca podiam aparecer no topo, por mais alta que fosse a
+   prioridade delas. Ordenar aqui e ver o conjunto inteiro antes de fatiar.
+
+   Ausencia vai para o FIM nos DOIS sentidos: prioridade ausente nao e prioridade 0, e deixar a
+   ausencia liderar a ordem crescente diria que ela e a mais urgente. */
+function comparavel(valor) {
+  if (valor === null || valor === undefined || valor === "") return null;
+  if (typeof valor === "number") return valor;
+  const n = Number(valor);
+  return Number.isFinite(n) && String(valor).trim() !== "" ? n : String(valor).toLowerCase();
+}
+
+function ordenarItens(itens, chave, desc) {
+  if (!chave) return itens;
+  const sentido = desc ? -1 : 1;
+  return itens.slice().sort((a, b) => {
+    const x = comparavel(a[chave]);
+    const y = comparavel(b[chave]);
+    if (x === null && y === null) return 0;
+    if (x === null) return 1;
+    if (y === null) return -1;
+    if (typeof x === typeof y) return x < y ? -sentido : x > y ? sentido : 0;
+    return String(x) < String(y) ? -sentido : sentido;
+  });
+}
+
 module.exports = {
   AMOSTRA,
   LATERAIS,
+  ordenarItens,
   ORDEM_LAB,
   ORDEM_OPORTUNIDADE,
   ORDEM_SEVERIDADE,

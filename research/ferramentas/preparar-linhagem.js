@@ -233,13 +233,28 @@ function idsUnicos(prefixo, caminhos) {
 const RX_RECORTE = /\b(apenas|somente|s[óo])\s+(a|as|o|os)?\s*(se[cç][aã]o|li[cç][oõ]es|parte|trecho|item|primeira|ultima)/i;
 const pedeRecorte = (motivo) => RX_RECORTE.test(String(motivo || ""));
 
-function prepararUm(prefixo, origemRel, tipoDocumento, destDir, data, idResolvido, papel, motivo) {
+function normalizarLastroNaoMarkdown(valor) {
+  if (valor === undefined) return [];
+  if (!Array.isArray(valor)) throw new Error("lastro_nao_markdown deve ser lista");
+  return valor.map((item, i) => {
+    if (!item || typeof item !== "object" || Array.isArray(item)) throw new Error(`lastro_nao_markdown[${i}] deve ser objeto`);
+    const caminho = String(item.caminho_historico || "").trim();
+    const estado = String(item.estado || "").trim();
+    const funcao = String(item.funcao || "").trim();
+    if (!caminho || !estado || !funcao) throw new Error(`lastro_nao_markdown[${i}] exige caminho_historico, estado e funcao`);
+    if (!new Set(["preservado", "nao_preservado"]).has(estado)) throw new Error(`lastro_nao_markdown[${i}].estado invalido: ${estado}`);
+    return { caminho, estado, funcao };
+  });
+}
+
+function prepararUm(prefixo, origemRel, tipoDocumento, destDir, data, idResolvido, papel, motivo, lastroNaoMarkdown) {
   const origemAbs = path.join(PROJECT_ROOT, origemRel);
   const conteudo = fs.readFileSync(origemAbs, "utf8");
   const digest = sha256(origemAbs);
   const id = idResolvido || idPara(prefixo, origemRel);
   const destAbs = path.join(destDir, `${id}.md`);
   const declaracoes = transcrever(conteudo);
+  const lastros = normalizarLastroNaoMarkdown(lastroNaoMarkdown);
 
   const cabecalho = [
     "---",
@@ -286,6 +301,9 @@ function prepararUm(prefixo, origemRel, tipoDocumento, destDir, data, idResolvid
     ...(pedeRecorte(motivo)
       ? [`> - **o inventario pediu recorte, e a preparacao NAO recorta:** *"${String(motivo).trim()}"* — o corpo abaixo e o original inteiro, e a selecao e trabalho da fase \`migrada\`.`]
       : []),
+    ...(lastros.length
+      ? lastros.map((item) => `> - **lastro não-Markdown declarado pelo inventário:** caminho histórico \`${item.caminho}\`; estado \`${item.estado}\`; função: ${item.funcao}`)
+      : ["> - **lastro não-Markdown não aferido pelo inventário** — esta ausência de lista não significa que o documento não dependa de programa, dado ou saída fora do Markdown."]),
     "",
     "---",
     "",
@@ -304,7 +322,7 @@ function prepararUm(prefixo, origemRel, tipoDocumento, destDir, data, idResolvid
     data,
     root: PROJECT_ROOT,
   });
-  return { id, entidade: `${prefixo}-${id.slice(prefixo.length + 1)}`.toUpperCase(), origemRel, destRel: rel(destAbs), digest, declaracoes };
+  return { id, entidade: `${prefixo}-${id.slice(prefixo.length + 1)}`.toUpperCase(), origemRel, destRel: rel(destAbs), digest, declaracoes, lastros };
 }
 
 const linhaPropriedade = (r, data, destRel) =>
@@ -511,7 +529,7 @@ function main(argv) {
   }
   const registros = [];
   for (const item of itens) {
-    const r = prepararUm(prefixo, item.caminho, item.tipo_documento, destDir, data, mapaIds.get(item.caminho), papel, item.motivo);
+    const r = prepararUm(prefixo, item.caminho, item.tipo_documento, destDir, data, mapaIds.get(item.caminho), papel, item.motivo, item.lastro_nao_markdown);
     // O destino canonico e sempre o mesmo, tenha a escrita ido para a outbox ou nao. E o que
     // a integracao usa depois, e o que impede o pendente de apontar para qualquer lugar.
     r.destinoCanonico = `research/linhagens/${prefixo.toLowerCase()}/${r.id}.md`;

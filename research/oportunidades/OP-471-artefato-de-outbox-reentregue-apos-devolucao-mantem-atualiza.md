@@ -5,11 +5,11 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: residuo-de-conserto
-estado: aberta
+estado: encerrada
 origem: T-059, conformidade por sub-agente-3-b
 papel_alvo: agente-cientifico
 criado_em: 2026-08-26
-atualizado_em: 2026-08-26
+atualizado_em: 2026-08-30
 ---
 
 # OP-471 — artefato de outbox reentregue apos devolucao mantem atualizado_em antigo: T-059/outbox/resultado.md diz 2026-08-24 e foi editado em 2026-08-25 (evento 000019); outbox nao tem .log.md, logo a regra de acoplamento do cabecalho.schema nao alcanca e nenhuma ferramenta sincroniza

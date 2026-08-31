@@ -5,14 +5,14 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: divergencia-nao-comparada
-estado: aberta
+estado: encerrada
 origem: T-085 rodada 2, proposta 6 confirmada por agente-3
 papel_alvo: agente-cientifico
 criado_em: 2026-08-25
 medido_em:
   - research/tarefas/T-085/outbox/propostas.md@756ef81133a9
   - research/tarefas/T-085/outbox/resultado.md@e8477ff444b6
-atualizado_em: 2026-08-25
+atualizado_em: 2026-08-31
 ---
 
 # OP-399 — RES-T-085 5.1 declara tres ordens de magnitude entre os dois MAX_P e a razao medida e 100, duas ordens; RES-T-088 4.2 mede a razao certa
@@ -72,4 +72,10 @@ fontes, mas medem escala de *run* (10M contra 664K primos), não a razão entre 
 
 ## Decisão
 
-<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+**Encerrada em 2026-08-31 junto com `OP-400`.** `RES-T-085` §5.1 agora declara duas ordens
+de magnitude e publica a conta `10⁹/10⁷ = 100`. As constantes, a medição e o estado de
+execução não mudaram; a §9.7 registra a correção posterior e o motivo do agrupamento.
+
+A regressão `node --test --test-name-pattern="OP-399 e OP-400"
+research/testes/operacao.test.js` passou e também recusa a locução antiga no ponto medido.
+Digest da entrega corrigida: `b4fc9a0dd574`.

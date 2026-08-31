@@ -612,3 +612,20 @@ Procurei no proprio texto a linguagem que esconde ausencia de prova (`trivial`, 
 `claramente`, `consequencia direta`, `basta ver`, `evidentemente`): **zero ocorrencias em uso**.
 A busca literal devolve seis linhas, uma por termo, e as seis sao **esta lista** — digo isso
 porque "zero ocorrencias" sem a ressalva seria uma afirmacao que a propria busca contradiz.
+
+## 13. Errata pos-revisao — alcance do guarda de intervalo
+
+Esta errata, acrescentada em 2026-08-29 depois do parecer `RC-T-121`, substitui somente a
+leitura causal da secao 4.2 e a contagem da secao 8; nao altera numeros nem o veredito.
+
+O rival com menor `P25` nao perturbado e `W = 7`, com `P25 = 18,7 h`. Para toda amplitude
+`A >= 18,7 h`, o denominador `P25 - A` desse rival nao e positivo, seu `qMax` vale `+Inf` e
+`guardiaForcado` nao pode devolver `forcado: true`. Como os cinco degraus estao entre `40` e
+`160 h`, a tabela da secao 4.2 confirma que a escada esta fora do regime em que esse guarda
+tem poder de discriminacao; ela nao demonstra evidencia amostral.
+
+A evidencia amostral usada nesta entrega vem da dispersao entre blocos e do controle C-seed.
+Portanto, leia-se **nove niveis com modo de falha mais uma confirmacao de regime**, e nao dez
+niveis de verificacao independentes. A frase original com o conectivo `logo` e as duas
+ocorrencias de "dez niveis" ficam historicamente preservadas acima e sao substituidas por
+esta errata.

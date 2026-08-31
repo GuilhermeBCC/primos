@@ -5,7 +5,7 @@
 // estado_documental: ativo
 // autoria: Guilherme Farias Lima
 // criado_em: 2026-08-11
-// atualizado_em: 2026-08-28
+// atualizado_em: 2026-08-31
 "use strict";
 
 // Ponto de entrada do fluxo. Responde a UMA pergunta: "acordei — o que eu faco agora?"
@@ -29,6 +29,7 @@ const { listar: listarZeladoria } = require("./zeladoria");
 const { dataLocal } = require("./metadata");
 const { resolverPapel } = require("./papeis");
 const { acquireLease, isExpired, readLease } = require("./lease");
+const { recusasCondicionaisSuperadas } = require("./propor");
 
 const PROJECT_ROOT = path.resolve(__dirname, "..", "..");
 const RAIZ_TAREFAS = path.join("research", "tarefas");
@@ -118,6 +119,27 @@ function oportunidadesDaOrdemComTeto(papel, tarefaDir, raiz = PROJECT_ROOT) {
       criterio: `declaradas em 'papel_alvo' primeiro, depois as por mencao; ID crescente dentro de cada grupo. Teto de ${TETO_OPORTUNIDADES_NA_ORDEM}`,
       como_ver_todas: `node research/ferramentas/oportunidades.js listar --papel-alvo ${papel} --estado aberta`,
     },
+  };
+}
+
+function servirReavaliacaoCondicional(root, ator, recusadas = []) {
+  const condicionais = recusasCondicionaisSuperadas(path.resolve(PROJECT_ROOT, root));
+  if (!condicionais.length) return null;
+  return {
+    ordem: {
+      tarefa: null,
+      titulo: `reavaliar ${condicionais.length} proposta(s) recusada(s) por gate encerrado`,
+      papel: "diretor",
+      arquivo_do_papel: arquivoDePapel("diretor"),
+      pasta: root.split(path.sep).join("/"),
+      estado_atual: null,
+      proximo_estado: null,
+      porque: "a recusa era condicional ao estado de uma oportunidade; o gate terminou e o merito ainda nao foi decidido",
+      propostas_condicionais_superadas: condicionais.map((item) => ({ tarefa: item.tarefa, n: item.n, titulo: item.titulo, gate: item.gate, estado_gate: item.estado_gate })),
+      como: "reavaliar sem criar automaticamente; depois registrar com 'node research/ferramentas/propor.js reavaliar --task-dir <pasta> --n N --ator A --decisao reencaminhada|mantida|descartada --motivo TEXTO'",
+      ator,
+    },
+    recusadas,
   };
 }
 
@@ -990,6 +1012,11 @@ function selecionar(root, ator, options = {}) {
   } catch (e) {
     recusadas.push({ id: "planejamento", motivo: e.message });
   }
+  // OP-470: so depois do estoque operacional e das oportunidades elegiveis. Levantar um
+  // gate nao cria pesquisa automaticamente, mas tambem nao pode sepultar a proposta numa
+  // tarefa terminal. O diretor recebe o lote e encerra cada alerta por decisao append-only.
+  const reavaliacao = servirReavaliacaoCondicional(root, ator, recusadas);
+  if (reavaliacao) return reavaliacao;
   return { ordem: null, recusadas };
 }
 
@@ -1105,4 +1132,4 @@ if (require.main === module) {
     .catch((e) => { console.error(`[DESPERTAR] ${e.message}`); process.exitCode = 1; });
 }
 
-module.exports = { ENVELHECIMENTO_HORAS, MONTAGEM_TTL_MS, PRIORIDADE, TETO_OPORTUNIDADES_NA_ORDEM, VEREDITO_TTL_MS, congelamentoPesquisaAtivo, despertar, nomearSubator, oportunidadesDaOrdem, oportunidadesDaOrdemComTeto, prioridadeEfetiva, selecionar, subatoresConhecidos };
+module.exports = { ENVELHECIMENTO_HORAS, MONTAGEM_TTL_MS, PRIORIDADE, TETO_OPORTUNIDADES_NA_ORDEM, VEREDITO_TTL_MS, congelamentoPesquisaAtivo, despertar, nomearSubator, oportunidadesDaOrdem, oportunidadesDaOrdemComTeto, prioridadeEfetiva, selecionar, servirReavaliacaoCondicional, subatoresConhecidos };

@@ -5,11 +5,11 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: conclusao-alem-da-amostra
-estado: aberta
+estado: encerrada
 origem: T-039
 papel_alvo: montador-contexto
 criado_em: 2026-08-15
-atualizado_em: 2026-08-15
+atualizado_em: 2026-08-30
 ---
 
 # OP-082 — montagem declara verdade conferida o zero de declaracoes de decomposicao_nucleos_x_par_grande_red_team, mas a origem declara R2 beta em prosa na linha 44; o criterio de aceitacao 4 obriga o executor a repetir a afirmacao falsa

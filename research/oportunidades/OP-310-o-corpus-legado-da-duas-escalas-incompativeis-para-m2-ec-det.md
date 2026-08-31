@@ -5,11 +5,11 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: divergencia-nao-comparada
-estado: aberta
+estado: encerrada
 origem: T-085 (proposta 2, confirmada por agente-3)
 papel_alvo: agente-cientifico
 criado_em: 2026-08-20
-atualizado_em: 2026-08-20
+atualizado_em: 2026-08-31
 ---
 
 # OP-310 — o corpus legado da duas escalas incompativeis para m2_ec_detrended.cpp: LOG_PESQUISA.md:34 diz 10M primos e resultados_m2_ec_2026-05-14.md:54 diz 664K primos, fator ~15, e e a unica atribuicao de numero que :67 recebe
@@ -59,4 +59,10 @@ binarios foi executado.
 
 ## Decisão
 
-<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+**Encerrada em 2026-08-31 como absorvida por `OP-325`, no mesmo lote de `OP-309`.** O crivo
+publicado por `T-088` confirma `π(10⁶)=78498`, `π(10⁷)=664579` e o fonte fixa
+`MAX_P=10⁷`. Portanto `10M` e `664K` são teto e contagem da mesma execução, não duas escalas
+nem dois runs. `RES-T-085` §5.2 passou a declarar essa distinção e a origem regenerável.
+
+A regressão focada do lote passou. Digests: `RES-T-085` `09c807e598df` e `RES-T-088`
+`0502cef31891`.

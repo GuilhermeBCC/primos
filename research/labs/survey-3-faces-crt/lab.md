@@ -7,16 +7,18 @@ estado_lab: aberta
 origem_legada: legacy/labs/survey_3_faces_crt/
 origem: migracao do conceito de lab, a partir de obsidian/labs
 criado_em: 2026-08-12
-atualizado_em: 2026-08-12
+atualizado_em: 2026-08-30
 ---
 
 # LAB-SURVEY-3-FACES-CRT — survey_3_faces_crt
 
 ## Objeto
 
-<!-- O legado NAO declara objeto para este lab: nenhuma secao 'Objeto do lab' em LOG_PESQUISA/README/LOG. Formular o objeto e trabalho do diretor, e ele nao pode ser adivinhado por esta migracao. -->
+<!-- A migracao nao preservou origem declarada deste lab em fontes-legadas/. Portanto nao ha
+cobertura para afirmar que o legado nao declara objeto. Formular o objeto continua sendo
+trabalho do diretor, mas a ausencia no acervo historico e NAO VERIFICADA. -->
 
-Objeto nao declarado no legado — pendente de formulacao pelo diretor.
+Objeto não localizado nas fontes atualmente declaradas — pendente de formulação pelo diretor.
 
 ## O que este lab NÃO é
 

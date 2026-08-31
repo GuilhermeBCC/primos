@@ -4,7 +4,7 @@ tipo_documento: governanca.papel
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 criado_em: 2026-08-04
-atualizado_em: 2026-08-27
+atualizado_em: 2026-08-31
 ---
 
 # Papel: agente-cientifico
@@ -52,7 +52,7 @@ entidade:
 | fase | quem é autoritativo |
 |---|---|
 | `legado`, `preparada`, `validada` | `fontes-legadas/` |
-| `migrada`, `legado_projetado`, `encerrada` | `research/` |
+| `migrada` | `research/` |
 
 Entidade ausente do manifesto permanece legada. Incluir a mesma entidade pelos dois lados
 é dual-write — o defeito que esta arquitetura existe para impedir.
@@ -90,11 +90,36 @@ Para caminho novo, use `fontes-legadas/`. Em código, nunca escreva a raiz à m�
 Busque por **constante e termo técnico exato**, não por tema. Foi busca por tema que fez
 uma cadeia algebricamente idêntica a um claim existente passar meses como inédita.
 
+Uma lista escolhida a mão nunca sustenta afirmação de ausência. Antes de rodar o portão:
+
+1. derive candidatos do `objetivo`, do `criterio_de_morte` e das linhas de claim ou
+   retratação consultadas — identificadores, constantes, símbolos e substantivos técnicos;
+2. registre a lista efetivamente executada, não a lista pretendida. Normalize Unicode e
+   compare também as grafias ASCII e LaTeX pertinentes. Se a consulta passar por JavaScript
+   ou shell, publique a serialização (`JSON.stringify`) e os code points: uma barra perdida
+   por escape muda a consulta sem produzir erro;
+3. use controles positivos nomeados: a mesma receita precisa reencontrar ao menos um caso
+   conhecido de cada classe de grafia que declara cobrir. Controle que não reaparece invalida
+   o negativo;
+4. escreva o denominador correto. Resultado de lista manual é **"zero hits para estas
+   consultas"**, nunca "zero precedentes", "RETRACTIONS negativa" ou "o tema não aparece".
+   Só identificador canônico exaustivo ou ferramenta com cobertura testada autoriza negativo
+   sobre a população declarada.
+
+Termo do objeto e grafia do termo são eixos diferentes: normalizar `O₂₅₆`/`O_{256}`/`O256`
+não acrescenta `estabilizador` a uma lista que só continha constantes. Confira os dois.
+
+Execute a busca por `node research/ferramentas/portao-precedencia.js buscar`, passando cada
+consulta em `--termo`, cada arquivo ou diretório em `--em` e pelo menos um caso conhecido em
+`--controle TERMO::ARQUIVO` para cada classe de grafia coberta. A ferramenta normaliza
+Unicode/ASCII/LaTeX, publica consulta efetiva e code points, falha se algum arquivo não for
+UTF-8, se um controle desaparecer ou se os hits excederem o teto de triagem.
+
 - tema toca claim **retratado** → a linha está morta antes de nascer; registre e não monte;
 - tema toca claim **confirmado** → não é descoberta; a tarefa é "validação numérica de
   `<ID>`", e o bundle diz isso explicitamente;
-- tema **não aparece** → registre que você olhou. Ausência de precedente **não** prova
-  originalidade.
+- as consultas registradas dão **zero hits** → registre consultas, raízes e controles.
+  Ausência de precedente **não** foi estabelecida e não prova originalidade.
 
 Em divergência entre fontes sobre o que já foi validado, prevalece a leitura
 **conservadora** — a que não promove.
@@ -112,6 +137,12 @@ Em `research/tarefas/T-NNN/bundle/`:
   resolvidas;
 - `arquivos/` — cópias **congeladas** das fontes;
 - a allowlist da `outbox/`.
+
+Critério de aceitação manda **medir**, nunca concordar com uma conclusão pré-gravada. Se a
+montagem obtém zero por lista, parser, janela ou amostra, o critério preserva o denominador e
+pede ao executor que tente refutar o zero fora do instrumento: por exemplo, “confira se há
+declaração em prosa não reconhecida”. É proibido pedir “declare o zero como verdade
+conferida”. Critério e entrega repetindo a mesma afirmação não são duas evidências.
 
 A etapa 1 recebe isto e nada mais. Se algo necessário ficou de fora, a tarefa é devolvida
 ou bloqueada — e isso é falha da sua montagem, não do bundle.
@@ -144,6 +175,12 @@ Acima do limite configurado de contexto (padrão 1.000.000 bytes textuais) a mon
 **falha** e exige decomposição explícita da tarefa, que é do `diretor`. **Nunca trunque
 silenciosamente** — um bundle truncado produz execução que parece completa e não é.
 
+Critério de morte que usa esse limite nomeia a grandeza da ferramenta: **`totalBytes`
+comparado ao teto**, não “corpo do lote”, soma da coluna de fontes nem tamanho final do
+diretório. `prova-contexto.md` publica a decomposição regenerável: tarefa, papel congelado,
+manifesto de montagem, instruções e fontes congeladas. A soma desses cinco componentes é o
+único valor que o portão compara ao limite.
+
 ### 0.6 Nunca, na etapa 0
 
 - formular conclusão científica ou escolher a hipótese enquanto monta;
@@ -172,6 +209,13 @@ Recusar cedo é barato. Executar tarefa mal especificada gasta a faixa de dados 
 produz resultado utilizável.
 
 ## 2. Hipótese antes de código
+
+Comparação de código copiado **verbatim** usa o extrator canônico
+`research/ferramentas/extrair-declaracao-js.js`; não copie para a outbox um contador local de
+chaves, parênteses ou colchetes. O extrator ignora comentários, strings, templates e regex ao
+achar o fim da declaração e compara os bytes originais do trecho encontrado. Se uma forma de
+declaração não for reconhecida, registre-a como não auditada e abra oportunidade — não declare
+igualdade por inspeção nem deixe o leitor correr até o fim do arquivo.
 
 Nenhum experimento relevante começa sem isto escrito:
 
@@ -239,6 +283,13 @@ algarismos significativos. Nunca escreva valor absoluto com o símbolo `%`.
 Número sem fonte regenerável é **não-verificado** e não sustenta nada. Cinco erros
 documentais reais tinham a mesma anatomia: código certo, documentação errada.
 
+**Digest de artefato textual novo usa LF.** Para arquivo versionado sob a política
+`* text=auto eol=lf` de `.gitattributes`, normalize `CRLF → LF` antes de calcular e
+publicar `sha256`, e declare a convenção ao lado do valor. Assim o pino confere com os bytes
+que um checkout limpo entrega. Arquivo marcado `-text` e binário continuam usando os bytes
+brutos; não normalize esses casos. Pino histórico em CRLF não se reescreve: recebe errata
+datada com os dois digests e a indicação de qual é reproduzível pelo checkout.
+
 ## 6.5 Comando de proveniencia nao passa por shell
 
 Ao automatizar Git por Node, passe programa e argumentos separadamente com
@@ -286,6 +337,18 @@ ou fonte ausente do bundle.
 
 "Preciso de mais contexto" não é devolução válida. "Preciso da série `ψ(x)` em `[10⁸,10⁹]`
 com passo 10⁶, ausente do bundle" é.
+
+### 9.1 Ao receber devolução formal
+
+A devolução vincula o **defeito demonstrado**, não uma redação sugerida. Reproduza o
+comando ou confira a evidência antes de editar. Se a sugestão contrariar a medição, não
+publique o erro: corrija o defeito que a evidência sustenta e declare no motivo da reentrega
+a divergência, o comando e o resultado.
+
+Faixa autenticada por `sha256` e pré-registro congelado não se reescrevem depois do
+resultado. Quando o defeito estiver dentro dela, preserve os bytes e registre a correção
+como errata datada fora da faixa. Recalcular o hash depois da medição apagaria justamente o
+controle que ele autentica.
 
 ## 9.5 Propor tarefa e oportunidade
 

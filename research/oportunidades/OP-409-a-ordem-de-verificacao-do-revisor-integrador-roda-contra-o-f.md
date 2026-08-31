@@ -5,7 +5,7 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: divergencia-nao-comparada
-estado: aberta
+estado: encerrada
 origem: T-048, revisao critica de merito da reentrega (agente-2, 2026-08-25), secao 8 declarada e nao roteada pelo executor
 papel_alvo: revisor-integrador
 criado_em: 2026-08-25
@@ -14,7 +14,7 @@ medido_em:
   - research/tarefas/T-048/bundle/prova-contexto.md@9073f971dfed
   - research/tarefas/T-048/outbox/propostas.md@7aa2bfee9f68
   - research/tarefas/T-048/outbox/resultado.md@ebb9b978d994
-atualizado_em: 2026-08-25
+atualizado_em: 2026-08-30
 ---
 
 # OP-409 — a ordem de verificacao do revisor-integrador roda contra o fonte VIVO enquanto o executor esta preso ao CONGELADO, e nenhuma citacao arquivo:linha declara qual copia leu: em T-048 o evento 13 cita labs.js:203 e o bundle tem a mesma linha em labs.js:186, com 58 linhas de diff e sha256 f4a86e8e contra f735d7d2

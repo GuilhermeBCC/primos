@@ -8,8 +8,12 @@ alvo_entidade: C-108
 fonte_avaliada: obsidian/labs/curvas_elipticas_schoof/verify_r09_wall_resultado.md
 origem: medicao direta para o criterio de morte de OP-031, encaminhada a T-043
 ator: arquiteto
+modo_sustentacao:
+  - evidencia_computacional
+gerador_original: ausente
+reproducao_independente: research/tarefas/T-043/outbox/resultado.md#apendice--programa-para-regeneracao
 criado_em: 2026-08-15
-atualizado_em: 2026-08-15
+atualizado_em: 2026-08-30
 ---
 
 # Medição — `E(X) = Σ a_p²/p` até `X = 10⁶`, curva `y² = x³ + 7`
@@ -19,6 +23,16 @@ atualizado_em: 2026-08-15
 está abaixo. Sua tarefa é **verificar**, não repetir: refazer o cálculo do zero custa ~13
 minutos e confirma aritmética, não mecanismo. O que ainda não foi feito é a revisão
 adversarial disto.
+
+> [!correcao] Rastreabilidade da medição, 2026-08-30
+> O programa que produziu esta tabela **não foi preservado**; `gerador_original: ausente`
+> declara a lacuna em vez de fazer a prosa passar por artefato. A reprodução independente
+> revisada está em `research/tarefas/T-043/outbox/resultado.md`, apêndice “programa, para
+> regeneração”, com o comando `node t043.js 1000000` e a saída integral. Ela mede o mesmo
+> objeto por implementação publicada, mas **não é** o gerador original. Essa reprodução
+> encontrou que as linhas `X=20000` e `X=100000` desta tabela incluem um primo além do corte;
+> as outras sete linhas e as três conclusões declaradas abaixo sobreviveram. Portanto este
+> documento não sustenta afirmação sobre os bytes ou o mecanismo do programa perdido.
 
 ## Método, e por que ele é comparável
 

@@ -5,11 +5,11 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: divergencia-nao-comparada
-estado: aberta
+estado: encerrada
 origem: T-040 (agente-2, revisor-critico), achado do executor agente-1 confirmado por medicao independente
 papel_alvo: planejador
 criado_em: 2026-08-26
-atualizado_em: 2026-08-26
+atualizado_em: 2026-08-31
 ---
 
 # OP-430 — a recusa de OP-094 exerceu o criterio de morte so sobre o modo de colisao e a perda de caracteres segue viva: 2 de 65 IDs de sato-s4 gravados truncados em 54 chars sem marca de elisao, no nome do arquivo e no campo id
@@ -73,3 +73,14 @@ declaracao transcrita, outro campo e outra rota. Nao abro contra `OP-094` porque
 recusada nao reabre.
 
 ## Decisão
+
+**Encerrada em 2026-08-31.** `research/ferramentas/preparar-linhagem.js` preserva o teto
+histórico, mas deixou de cortar o slug em silêncio: quando o nome excede o limite, o ID termina
+em `-e-<10 hex>`, calculado sobre o slug completo. A regra vale tanto para `idPara` quanto para
+o caminho de desambiguação de `idsUnicos`; IDs que já cabem permanecem byte a byte iguais e a
+guarda de unicidade continua sendo a última barreira.
+
+A regressão reproduz as duas origens medidas nesta oportunidade, exige a marca de elisão,
+recusa hífen terminal, confere o teto de 54 caracteres e mantém um ID curto inalterado. Os
+arquivos antigos da outbox de `T-040` não foram reescritos: `tarefa.md` registra a tarefa como
+`cancelada`, e alterar a fotografia histórica apagaria justamente a evidência do defeito.

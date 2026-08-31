@@ -5,7 +5,7 @@
 // estado_documental: ativo
 // autoria: Guilherme Farias Lima
 // criado_em: 2026-08-05
-// atualizado_em: 2026-08-28
+// atualizado_em: 2026-08-31
 "use strict";
 
 // Prepara uma linhagem legada para a fase `preparada`, conforme
@@ -173,8 +173,20 @@ function transcrever(conteudo) {
   return achados;
 }
 
-const slugificar = (texto, tamanho) => texto.normalize("NFD").replace(/[̀-ͯ]/g, "")
-  .toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, tamanho);
+const slugificar = (texto) => texto.normalize("NFD").replace(/[̀-ͯ]/g, "")
+  .toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+
+// Corte silencioso fazia o ID parecer completo e podia apagar justamente o sufixo que
+// distingue versao ou estado (`v1`, `beta`). Preservamos o teto, mas todo corte passa a
+// carregar uma marca visivel e um digest do slug INTEIRO. `idsUnicos` ainda e a guarda
+// final contra a remota colisao do prefixo de digest.
+function slugLimitado(texto, tamanho) {
+  const inteiro = slugificar(texto);
+  if (inteiro.length <= tamanho) return inteiro;
+  const marca = `-e-${crypto.createHash("sha256").update(inteiro).digest("hex").slice(0, 10)}`;
+  const prefixo = inteiro.slice(0, tamanho - marca.length).replace(/-+$/g, "");
+  return `${prefixo}${marca}`;
+}
 
 // O ID preserva o ID local quando existe (a norma exige: IDs locais recebem apenas
 // namespace qualificador). Quando nao existe, deriva do basename — que NAO e unico:
@@ -184,7 +196,7 @@ function idPara(prefixo, caminhoRel) {
   const base = path.basename(caminhoRel, ".md");
   const local = base.match(/^((?:[A-Z]{1,3}-)?(?:N|B|PP|P|exp)[-_]?\d+[a-z]?)/i);
   if (local) return `${prefixo}-${local[1].replace(/_/g, "-")}`;
-  return `${prefixo}-${slugificar(base, 50)}`;
+  return `${prefixo}-${slugLimitado(base, 50)}`;
 }
 
 // Desambigua pelo caminho relativo a raiz comum da linhagem, e falha se ainda colidir —
@@ -204,7 +216,7 @@ function idsUnicos(prefixo, caminhos) {
   for (const [c, id] of ids) {
     if (contagem[id] === 1) continue;
     const rel = c.split("/").slice(comum).join("/").replace(/\.md$/, "");
-    ids.set(c, `${prefixo}-${slugificar(rel, 70)}`);
+    ids.set(c, `${prefixo}-${slugLimitado(rel, 70)}`);
   }
   const vistos = new Map();
   for (const [c, id] of ids) {

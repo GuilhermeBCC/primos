@@ -2020,6 +2020,25 @@ test("OP-483: artefato de tarefa terminal leva seus pareceres ao aviso do bundle
   assert.equal(parecer.via, "alvo_entidade");
 });
 
+test("OP-430: ID derivado marca toda elisao e incorpora o slug completo no sufixo", () => {
+  const { idPara, idsUnicos } = require("../ferramentas/preparar-linhagem.js");
+  const caminhos = [
+    "sato-s4/ajuste_quinticas_tamanho48_remanescentes_c4_gamma_v1.md",
+    "sato-s4/estrutura_par_residual_grande_wedges_arvores_v1_beta.md",
+  ];
+  const ids = caminhos.map((c) => idPara("STV", c));
+
+  assert.ok(ids[0].length <= 54, "o teto historico do ID e preservado");
+  assert.ok(ids[1].length <= 54, "o segundo caso medido preserva o mesmo teto");
+  for (const id of ids) {
+    assert.match(id, /-e-[0-9a-f]{10}$/, "corte precisa ser visivel e depender do slug inteiro");
+    assert.doesNotMatch(id, /-$/, "ID cortado nunca termina em hifen nu");
+  }
+  assert.notEqual(ids[0], ids[1]);
+  assert.equal(idPara("STV", "curto_v1.md"), "STV-curto-v1", "ID que cabe continua byte a byte igual");
+  assert.deepEqual([...idsUnicos("STV", caminhos)].map(([, id]) => id), ids);
+});
+
 test("intencao de recorte do inventario viaja no cabecalho, e a preparacao nao recorta", () => {
   const { prepararUm } = require("../ferramentas/preparar-linhagem.js");
   const raiz = fs.mkdtempSync(path.join(os.tmpdir(), "research-recorte-"));

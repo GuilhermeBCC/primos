@@ -4,13 +4,13 @@ tipo_documento: operacao.tarefa
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tarefa_id: T-138
-estado_operacional: resultado_entregue
+estado_operacional: em_revisao
 papel: agente-cientifico
 classe: plataforma
 prioridade: 0
 criterio_de_morte: (a) FALSO POSITIVO EM CASO LEGITIMO: se a camada recusar algum dos casos reais ja existentes no repositorio que sao corretos — `c074-caso.json` e `c081-caso.json`, os dois com citacoes conferidas a mao —, a regra esta errada e a tarefa FALHA. Medir contra eles ANTES de fechar. (b) NAO PEGA O QUE DEVE: se a camada nao recusar a formula inventada de `RC-T-126` (`[p^2 - 999p + 7 + 13a^2]/1000`) E a variante de um digito (`/1537` em vez de `/1536`), falha — sao os dois casos medidos, e o segundo e o que separa esta camada de uma busca superficial. (c) ESCAPE MUDO: se houver como pular a conferencia sem deixar registro no proprio caso, falha. Excecao declarada e aceitavel; excecao silenciosa e o defeito.
 criado_em: 2026-08-31T23:11:58.741Z
-atualizado_em: 2026-08-31T23:19:23.387Z
+atualizado_em: 2026-08-31T23:30:38.419Z
 ---
 
 # T-138 — camada 1 da conferencia de citacao: todo numero do efeito tem de aparecer em alguma citacao do metodo, sem modelo nenhum

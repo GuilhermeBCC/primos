@@ -12,7 +12,7 @@ atualizado_em: 2026-08-31
 **Gerado por** `node research/ferramentas/oportunidades.js fila`. Não editar à mão:
 divergência entre esta projeção e os documentos é defeito da projeção.
 
-Total: 537.
+Total: 539.
 
 A coluna **evidência** compara os digests de `medido_em` com os arquivos no disco de
 hoje: `ok` = intacta, `movida` = o que a oportunidade mediu mudou depois de ela ser
@@ -252,6 +252,8 @@ não aferível por declaração. `movida` bloqueia a triagem até alguém reler 
 | OP-536 | `registro` | aberta | — | T-135 | 2026-08-31 | [[research/oportunidades/OP-536-conferir-existencia-da-citacao-nao-confere-sentido-e-esse-de]] |
 | OP-537 | `registro` | aberta | — | T-135 | 2026-08-31 | [[research/oportunidades/OP-537-execucao-schema-md-nao-declara-a-forma-citation-caminho-l-a-]] |
 | OP-538 | `defeito` | aberta | — | T-135 | 2026-08-31 | [[research/oportunidades/OP-538-a-prova-contexto-de-t-135-declara-zero-exclusoes-enquanto-o-]] |
+| OP-539 | `registro` | aberta | — | T-138 | 2026-08-31 | [[research/oportunidades/OP-539-os-dois-casos-legitimos-do-harness-c074-caso-json-c081-caso-]] |
+| OP-540 | `registro` | aberta | — | T-138 | 2026-08-31 | [[research/oportunidades/OP-540-metodo-monta-dict-de-chaves-fixas-e-descarta-campos-extras-d]] |
 
 ## Aceitas
 

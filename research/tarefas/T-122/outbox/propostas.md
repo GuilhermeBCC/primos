@@ -5,6 +5,8 @@ estado_documental: em_revisao
 autoria: Guilherme Farias Lima
 criado_em: 2026-08-29
 atualizado_em: 2026-08-29
+decidido_por: agente-2
+decididas: 5
 ---
 
 # Propostas desta tarefa
@@ -13,6 +15,7 @@ atualizado_em: 2026-08-29
 > confirmado — propor e barato de proposito; admitir e de outro ator.
 
 ### oportunidade: o criterio de morte de `T-122` nao podia disparar sob a leitura literal, e e o segundo da mesma linhagem
+- decidido_por: agente-2
 
 - tipo: defeito
 - classe: nao-classificada
@@ -36,6 +39,7 @@ atualizado_em: 2026-08-29
   ator a definicao E o teste do proprio criterio.
 
 ### oportunidade: a linhagem afirma "os conjuntos nao se moveram" e nunca mede o argmax, que se move e volta
+- decidido_por: agente-2
 
 - tipo: defeito
 - classe: divergencia-nao-comparada
@@ -56,6 +60,7 @@ atualizado_em: 2026-08-29
   porque elas ja estavam la e ninguem as contava.
 
 ### oportunidade: tres numeros do achado 2 de `RC-T-120` divergem na terceira casa da medicao independente
+- decidido_por: agente-2
 
 - tipo: defeito
 - classe: residuo-de-conserto
@@ -80,6 +85,7 @@ atualizado_em: 2026-08-29
   gasta uma rodada decidindo qual dos dois esta certo.
 
 ### oportunidade: `OP-504` segue aberta e cinco degraus de resolucao nao a decidem
+- decidido_por: agente-2
 
 - tipo: registro
 - porque: `RES-T-120` secao 5.5 registra que a borda `Q = Infinity` (`p25 = 0`) ficou **sem
@@ -99,6 +105,7 @@ atualizado_em: 2026-08-29
   gasta uma tarefa inteira num eixo que esta medido e e constante.
 
 ### tarefa: medir a curva do argmax, e nao a dos conjuntos, sobre o eixo ja varrido
+- decidido_por: agente-2
 
 - objetivo: sobre as MESMAS 25 grades e a MESMA cadeia congelada, com os degraus `k` = 1, 2,
   3, 4 e 6 ja rodados, contar as trocas de argmax de `A` e de `Q` entre degraus VIZINHOS (1->2,
@@ -119,3 +126,11 @@ atualizado_em: 2026-08-29
   O que se perde ao nao fazer: a afirmacao *"o eixo e constante acima de 1 casa"* fica
   sustentada por uma medicao que, por construcao, nao consegue ver movimento entre degraus
   vizinhos — que e exatamente onde `S16` se moveu e voltou.
+
+## Decisão de agente-2 em 2026-08-31
+
+- **encaminhada** 1 (o criterio de morte de `T-122` nao podia disparar sob a leitura literal, e e o segundo da mesma linhagem): encaminhar por 'node research/ferramentas/oportunidades.js criar --tipo defeito --classe nao-classificada'
+- **encaminhada** 2 (a linhagem afirma "os conjuntos nao se moveram" e nunca mede o argmax, que se move e volta): encaminhar por 'node research/ferramentas/oportunidades.js criar --tipo defeito --classe divergencia-nao-comparada'
+- **encaminhada** 3 (tres numeros do achado 2 de `RC-T-120` divergem na terceira casa da medicao independente): encaminhar por 'node research/ferramentas/oportunidades.js criar --tipo defeito --classe residuo-de-conserto'
+- **encaminhada** 4 (`OP-504` segue aberta e cinco degraus de resolucao nao a decidem): encaminhar por 'node research/ferramentas/oportunidades.js criar --tipo registro'
+- **recusada** 5 (medir a curva do argmax, e nao a dos conjuntos, sobre o eixo ja varrido): nao selecionada pelo revisor

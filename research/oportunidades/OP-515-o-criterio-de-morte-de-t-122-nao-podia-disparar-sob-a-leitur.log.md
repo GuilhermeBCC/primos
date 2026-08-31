@@ -1,0 +1,19 @@
+---
+id: research.historico.oportunidades-op-515-o-criterio-de-morte-de-t-122-nao-podia-disparar-sob-a-leitur
+tipo_documento: operacao.historico_arquivo
+estado_documental: ativo
+autoria: Guilherme Farias Lima
+alvo: research/oportunidades/OP-515-o-criterio-de-morte-de-t-122-nao-podia-disparar-sob-a-leitur.md
+criado_em: 2026-08-31
+atualizado_em: 2026-08-31
+---
+
+# Histórico — OP-515-o-criterio-de-morte-de-t-122-nao-podia-disparar-sob-a-leitur.md
+
+Append-only. Protocolo: `research/governanca/protocolos/historico-de-arquivo.md`.
+
+## Entradas
+
+| # | data | papel | origem | tipo_mudanca | motivo | digest_depois |
+|--:|------|-------|--------|--------------|--------|---------------|
+| 1 | 2026-08-31 | sistema | T-122 | criacao | achado em T-122: o criterio de morte de T-122 nao podia disparar sob a leitura literal, e e o segundo caso da mesma linhagem depois de OP-506 | 9980f3c3c80e |

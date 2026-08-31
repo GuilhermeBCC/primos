@@ -1,0 +1,19 @@
+---
+id: research.historico.oportunidades-op-518-op-504-segue-aberta-e-o-eixo-da-resolucao-esta-esgotado-a-bo
+tipo_documento: operacao.historico_arquivo
+estado_documental: ativo
+autoria: Guilherme Farias Lima
+alvo: research/oportunidades/OP-518-op-504-segue-aberta-e-o-eixo-da-resolucao-esta-esgotado-a-bo.md
+criado_em: 2026-08-31
+atualizado_em: 2026-08-31
+---
+
+# Histórico — OP-518-op-504-segue-aberta-e-o-eixo-da-resolucao-esta-esgotado-a-bo.md
+
+Append-only. Protocolo: `research/governanca/protocolos/historico-de-arquivo.md`.
+
+## Entradas
+
+| # | data | papel | origem | tipo_mudanca | motivo | digest_depois |
+|--:|------|-------|--------|--------------|--------|---------------|
+| 1 | 2026-08-31 | sistema | T-122 | criacao | achado em T-122: OP-504 segue aberta e o eixo da resolucao esta esgotado: a borda Q=Infinity ocorre 0 vezes em seis degraus | e77302b3ec51 |

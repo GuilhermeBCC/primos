@@ -415,7 +415,17 @@ function medir(options = {}) {
       por_classe: (() => {
         const vivos = oportunidades.filter((o) => o.tipo === "defeito" && !["encerrada", "recusada"].includes(o.estado));
         const m = {};
-        for (const o of vivos) { const k = o.classe || "nao_classificada"; m[k] = (m[k] || 0) + 1; }
+        // O balde de fallback chamava-se `nao_classificada`, com underscore, e o vocabulario
+        // de `oportunidades.js` tem `nao-classificada`, com hifen. As duas coisas apareciam
+        // como DUAS LINHAS quase identicas na mesma tabela — e o marcador de medidas, ao
+        // nascer em 2026-08-31, exibiu `def_nao-classificada=10` ao lado de
+        // `def_nao_classificada=1`, que foi como a colisao ficou visivel.
+        //
+        // Nao foram fundidas de proposito: significam coisas diferentes. `nao-classificada`
+        // e alguem que OLHOU e declarou que nao da para atribuir causa; ausencia de campo e
+        // ninguem ter olhado. Fundir apagaria essa distincao, que e a razao de o balde
+        // existir. O que muda e so o rotulo, para os dois nao se confundirem na leitura.
+        for (const o of vivos) { const k = o.classe || "sem-classe-declarada"; m[k] = (m[k] || 0) + 1; }
         return Object.entries(m).sort((a, b) => b[1] - a[1]).map(([classe, n]) => ({ classe, n }));
       })(),
     },
@@ -642,8 +652,10 @@ function contadores(m) {
 
 // O marcador da retrospectiva anterior a `hoje`. Anterior de verdade: reescrever a de hoje
 // e comparar consigo mesma daria zero em tudo e chamaria isso de estabilidade.
-function medidasAnteriores(hoje) {
-  const dir = path.join(PROJECT_ROOT, "research", "projecoes");
+// `dir` entra por parametro (com o default de producao) para o teste poder montar um
+// diretorio de projecoes proprio. Sem isso a unica forma de exercitar a comparacao seria
+// escrever na projecao real, que e regeneravel mas nao e area de teste.
+function medidasAnteriores(hoje, dir = path.join(PROJECT_ROOT, "research", "projecoes")) {
   if (!fs.existsSync(dir)) return null;
   const datas = fs.readdirSync(dir)
     .map((n) => n.match(/^retrospectiva-(\d{4}-\d{2}-\d{2})\.md$/))
@@ -663,9 +675,9 @@ function medidasAnteriores(hoje) {
   return null;
 }
 
-function medirEncerrados(m, hoje) {
+function medirEncerrados(m, hoje, dir) {
   const agoraC = contadores(m);
-  const anterior = medidasAnteriores(hoje);
+  const anterior = medidasAnteriores(hoje, dir);
   if (!anterior) return { anterior: null, contadores: agoraC, melhoraram: [], pioraram: 0 };
   const rotulo = (k) => (COMPARAVEIS.find(([c]) => c === k) || [])[1]
     || (k.startsWith("def_") ? `defeitos vivos da classe \`${k.slice(4)}\`` : k);
@@ -799,7 +811,7 @@ function renderizar(m, a, g = null) {
          "",
          "> Agrega **causa**, não contagem. Nasceu de uma revisão adversarial que mediu os achados",
          "> de uma sessão e mostrou que não eram N problemas — eram poucas formas repetidas.",
-         "> Defeito encerrado antes de o campo existir aparece como `nao_classificada`, e não como",
+         "> Defeito encerrado antes de o campo existir aparece como `sem-classe-declarada`, e não como",
          "> coberto: classificá-lo hoje seria atribuir causa que ninguém observou.",
          "",
          "| classe | vivos |",
@@ -845,11 +857,42 @@ function renderizar(m, a, g = null) {
          ""]
       : [`Nenhuma das ${m.nao_aplicado.total_marcadas} oportunidade(s) marcada(s) como nascida de retrospectiva está parada.`,
          ""]),
+    "## Encerrados",
+    "",
+    "> Exigido por `melhoria-continua.md` §4: *\"o que melhorou desde a última, com a medida",
+    "> que comprova\"*. Sem esta seção nenhuma medida podia **cair** visivelmente, e a leitura",
+    "> da retrospectiva saía enviesada para o pessimismo mesmo quando o fluxo melhorava.",
+    "",
+    "> **O que uma queda NÃO prova.** Contador menor não é conserto demonstrado: parecer pode",
+    "> ter sido retirado, tarefa bloqueada pode ter sido cancelada, defeito pode ter sido",
+    "> reclassificado. A seção exibe a queda e nomeia a medida; a causa está nas outras seções.",
+    "",
+    ...(m.encerrados.anterior === null
+      ? ["_Sem base de comparação:_ nenhuma retrospectiva anterior carrega o marcador",
+         "`<!-- medidas ... -->`. Esta rodada grava o dela; a comparação começa na próxima.",
+         ""]
+      : [`- comparado com a retrospectiva de **${m.encerrados.anterior}**`,
+         ...(m.encerrados.melhoraram.length
+           ? ["",
+              "| medida | antes | agora | queda |",
+              "|---|--:|--:|--:|",
+              ...m.encerrados.melhoraram.map((e) => `| ${e.rotulo} | ${e.antes} | ${e.agora} | **-${e.queda}** |`)]
+           : ["- **nenhuma medida comparável caiu.** Isso não é atestado de parada: as medidas",
+              "  cobrem o que se sabia contar, e melhoria fora delas não aparece aqui"]),
+         "",
+         ...(m.encerrados.pioraram
+           ? [`> ${m.encerrados.pioraram} medida(s) comparável(is) **subiram** e não estão nesta seção, que por contrato mostra o que melhorou. Elas aparecem com o número corrente nas seções acima.`, ""]
+           : []),
+        ]),
     "## Achados",
     "",
   ];
   if (!a.length) l.push("Nenhum limiar cruzado nesta rodada. Isso não é atestado de saúde: os limiares cobrem o que se sabia medir.", "");
   for (const x of a) l.push(`### ${x.severidade} — dono: ${x.dono}`, "", x.texto, "");
+  // Marcador de contadores, no mesmo espirito do `<!-- pulso ... -->`: e o que a proxima
+  // rodada le para montar `## Encerrados`. Contrato estreito de proposito — reparsear a
+  // tabela em markdown acoplaria o formato de leitura ao de escrita.
+  l.push("", `<!-- medidas ${Object.entries(m.encerrados.contadores).map(([k, v]) => `${k}=${v}`).join(" ")} -->`, "");
   return l.join("\n");
 }
 
@@ -952,4 +995,4 @@ if (require.main === module) {
   catch (e) { console.error(`[RETROSPECTIVA] ${e.message}`); process.exitCode = 1; }
 }
 
-module.exports = { ITENS_GATILHO, LIMIARES, achados, gatilho, emitir, medir, medirNaoAplicado, medirPulso, medirVazao, regraDoVazio, renderizar, ultimosPulsos };
+module.exports = { ITENS_GATILHO, LIMIARES, achados, gatilho, emitir, medir, medirEncerrados, medirNaoAplicado, medirPulso, medirVazao, regraDoVazio, renderizar, ultimosPulsos };

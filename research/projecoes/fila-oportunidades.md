@@ -12,7 +12,7 @@ atualizado_em: 2026-08-31
 **Gerado por** `node research/ferramentas/oportunidades.js fila`. Não editar à mão:
 divergência entre esta projeção e os documentos é defeito da projeção.
 
-Total: 513.
+Total: 517.
 
 A coluna **evidência** compara os digests de `medido_em` com os arquivos no disco de
 hoje: `ok` = intacta, `movida` = o que a oportunidade mediu mudou depois de ela ser
@@ -237,6 +237,10 @@ não aferível por declaração. `movida` bloqueia a triagem até alguém reler 
 | OP-509 | `defeito` | aberta | — | T-121 (proposta 2, confirmada por agente-3) | 2026-08-27 | [[research/oportunidades/OP-509-a-incerteza-de-conjunto-de-seeds-nos-degraus-entre-80-e-160-]] |
 | OP-512 | `defeito` | aberta | — | RC-T-121 (achado 1) | 2026-08-27 | [[research/oportunidades/OP-512-guardiaforcado-nao-pode-devolver-forcado-acima-de-18-7-h-por]] |
 | OP-514 | `defeito` | aberta | — | Z-022, rodada de zelador de agente-1 em 2026-08-31 | 2026-08-31 | [[research/oportunidades/OP-514-o-muro-de-despertar-js-dispara-sem-conferir-se-existe-transi]] |
+| OP-515 | `defeito` | aberta | — | T-122 | 2026-08-31 | [[research/oportunidades/OP-515-o-criterio-de-morte-de-t-122-nao-podia-disparar-sob-a-leitur]] |
+| OP-516 | `defeito` | aberta | — | T-122 | 2026-08-31 | [[research/oportunidades/OP-516-a-linhagem-t-114-t-122-afirma-que-os-conjuntos-nao-se-movera]] |
+| OP-517 | `defeito` | aberta | — | T-122 | 2026-08-31 | [[research/oportunidades/OP-517-tres-numeros-do-achado-2-de-rc-t-120-divergem-na-terceira-ca]] |
+| OP-518 | `registro` | aberta | — | T-122 | 2026-08-31 | [[research/oportunidades/OP-518-op-504-segue-aberta-e-o-eixo-da-resolucao-esta-esgotado-a-bo]] |
 
 ## Aceitas
 

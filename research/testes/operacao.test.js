@@ -1247,6 +1247,51 @@ test("historia e fato, NEXT e politica: mudar a maquina nao pode invalidar taref
   assert.deepEqual(t.state.transicoesHistoricas, [{ seq: 9, de: "em_revisao", para: "concluida" }]);
 });
 
+test("retrospectiva: 'encerrados' so lista o que caiu, e conta o que subiu sem listar", (t) => {
+  // A secao existe porque, sem ela, nenhuma medida da retrospectiva podia CAIR visivelmente:
+  // todas as outras contam problema. Um loop de melhoria que nao consegue exibir melhoria
+  // nao fecha nem quando funciona.
+  const { medirEncerrados } = require("../ferramentas/retrospectiva.js");
+  const dir = path.join(temporaryRoot(t), "research", "projecoes");
+  fs.mkdirSync(dir, { recursive: true });
+
+  const medidas = (n) => ({
+    bloqueios: new Array(n.bloqueios).fill({}),
+    tarefas: { porEstado: { bloqueada: n.bloqueadas } },
+    oportunidades: { abertas: n.abertas, por_classe: [{ classe: "regressao", n: n.regressao }] },
+    labs: { sem_objeto: 0 },
+    nao_aplicado: { itens: [] },
+  });
+
+  // Sem retrospectiva anterior com marcador: declara ausencia de base em vez de inventar
+  // uma comparacao contra zero, que faria toda medida "piorar" na primeira rodada.
+  const semBase = medirEncerrados(medidas({ bloqueios: 9, bloqueadas: 5, abertas: 257, regressao: 5 }), "2026-08-25", dir);
+  assert.equal(semBase.anterior, null);
+  assert.deepEqual(semBase.melhoraram, []);
+  assert.equal(semBase.pioraram, 0);
+  assert.equal(semBase.contadores.bloqueios, 9, "grava os contadores mesmo sem base, senao a proxima rodada tambem fica sem");
+
+  // Com marcador anterior: bloqueios e abertas caem, regressao sobe.
+  fs.writeFileSync(path.join(dir, "retrospectiva-2026-08-24.md"),
+    "# x\n\n<!-- medidas bloqueios=13 tarefas_bloqueadas=5 op_abertas=271 def_regressao=3 -->\n", "utf8");
+  const r = medirEncerrados(medidas({ bloqueios: 9, bloqueadas: 5, abertas: 257, regressao: 5 }), "2026-08-25", dir);
+
+  assert.equal(r.anterior, "2026-08-24");
+  assert.deepEqual(r.melhoraram.map((x) => x.chave), ["op_abertas", "bloqueios"], "ordena pela maior queda");
+  assert.equal(r.melhoraram[1].antes, 13);
+  assert.equal(r.melhoraram[1].agora, 9);
+  assert.equal(r.melhoraram[1].queda, 4);
+  assert.equal(r.pioraram, 1, "regressao subiu de 3 para 5: conta, mas nao entra na lista de melhorias");
+  assert(!r.melhoraram.some((x) => x.chave === "tarefas_bloqueadas"), "medida que nao mudou nao e melhoria");
+
+  // Marcador de hoje nao serve de base para hoje: comparar consigo mesmo daria zero em tudo
+  // e chamaria isso de estabilidade.
+  fs.writeFileSync(path.join(dir, "retrospectiva-2026-08-25.md"),
+    "# x\n\n<!-- medidas bloqueios=9 -->\n", "utf8");
+  const r2 = medirEncerrados(medidas({ bloqueios: 9, bloqueadas: 5, abertas: 257, regressao: 5 }), "2026-08-25", dir);
+  assert.equal(r2.anterior, "2026-08-24", "a base tem de continuar sendo a anterior, nao a de hoje");
+});
+
 test("retrospectiva: 'nao aplicado' acha achado antigo cuja tarefa ja morreu", (t) => {
   // A secao existe porque `melhoria-continua.md` §4 a exige e a ferramenta nao a escrevia —
   // e ela e justamente a que o protocolo chama de "o sintoma mais grave: o loop de melhoria

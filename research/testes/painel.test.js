@@ -780,3 +780,48 @@ test("publico: o balao da aba conta abertas, vem de /api/quadro e carrega a defi
   assert.ok(!/await carregarAbertas|carregarAbertas\(\)\.then\(rotear\)/.test(fonte),
     "os baloes chegam depois; a nav nao espera por eles");
 });
+
+/* ORDENACAO NO SERVIDOR. O cliente ordenava o array que tinha recebido, e a revisao de merito
+   registrou a borda por escrito: "se as OPs passarem de 500 a ordenacao passa a ordenar so a
+   primeira pagina, silenciosamente". Medido em 2026-08-27: eram 513, o teto entregava 500, e
+   as 13 de fora (OP-502..OP-514) NUNCA podiam chegar ao topo por mais alta que fosse a
+   prioridade delas. Este teste e a lapide desse defeito. */
+test("ordenacao acontece no servidor, sobre o conjunto inteiro e nao sobre a pagina", async (t) => {
+  const raiz = raizTemporaria(t, "ordem");
+  // 12 oportunidades; o teste pede pagina de 3, entao ordenar-depois-de-fatiar so enxergaria 3.
+  for (let i = 1; i <= 12; i += 1) {
+    const id = `OP-${String(i).padStart(3, "0")}`;
+    escrever(raiz, `research/oportunidades/${id}-fixture.md`, documentoCom({
+      id, tipo_documento: "investigacao.oportunidade", estado_documental: "ativo",
+      tipo: "defeito", estado: "aberta", atualizado_em: `2026-08-${String(i + 5).padStart(2, "0")}`,
+    }, `# ${id} — fixture de ordenacao`));
+  }
+  const base = await subir(t, raiz);
+
+  const pagina = await (await fetch(`${base}/api/oportunidades?limite=3&ordenar=id&desc=1`)).json();
+  assert.equal(pagina.total, 12, "o total conta o conjunto inteiro, nao a pagina");
+  assert.equal(pagina.itens.length, 3, "a pagina respeita o limite");
+  // O topo tem de vir do FIM do conjunto. Se a ordenacao fosse do cliente sobre a pagina, o
+  // topo seria OP-003 — as tres primeiras que o servidor tivesse cortado.
+  assert.deepEqual(pagina.itens.map((i) => i.id), ["OP-012", "OP-011", "OP-010"],
+    "ordenar desc traz o fim do conjunto para a primeira pagina");
+
+  const cresc = await (await fetch(`${base}/api/oportunidades?limite=3&ordenar=id`)).json();
+  assert.deepEqual(cresc.itens.map((i) => i.id), ["OP-001", "OP-002", "OP-003"]);
+
+  // O ETag leva a ordem: validador que nao muda quando a representacao muda e cache errado,
+  // e serviria a pagina crescente para quem pediu a decrescente.
+  const a = await fetch(`${base}/api/oportunidades?limite=3&ordenar=id`);
+  const b = await fetch(`${base}/api/oportunidades?limite=3&ordenar=id&desc=1`);
+  assert.notEqual(a.headers.get("etag"), b.headers.get("etag"), "sentido diferente, ETag diferente");
+});
+
+/* Ausencia nao e zero. `prioridade` ausente aparecendo como a mais urgente na ordem crescente
+   faria o painel dizer que a tarefa sem prioridade e a que espera ha mais tempo. */
+test("ordenacao poe ausencia no FIM nos dois sentidos", () => {
+  const { ordenarItens } = require("../ferramentas/painel/quadro");
+  const itens = [{ p: 3 }, { p: null }, { p: 1 }, { p: undefined }, { p: 9 }];
+  assert.deepEqual(ordenarItens(itens, "p", false).map((i) => i.p), [1, 3, 9, null, undefined]);
+  assert.deepEqual(ordenarItens(itens, "p", true).map((i) => i.p), [9, 3, 1, null, undefined]);
+  assert.deepEqual(ordenarItens(itens, "", false), itens, "sem chave, a ordem chega intacta");
+});

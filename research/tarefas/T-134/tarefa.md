@@ -4,14 +4,14 @@ tipo_documento: operacao.tarefa
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tarefa_id: T-134
-estado_operacional: criada
+estado_operacional: resultado_entregue
 papel: agente-cientifico
 lab: LAB-RAMSEY-PALEY-CLIQUE
 classe: pesquisa
 prioridade: 0
 criterio_de_morte: (a) O CONTROLE FALHA: `C-081` entra no lote como CONTROLE NEGATIVO e a resposta dele e sabida de antemao — a propria celula do `REGISTRY` declara "NUMERO NAO REGENERA, retratacao pendente de rito por OP-105", com a medicao exata (media 1.5512, nao 1.17) e o rotulo "consistente com omega=O(log p)" dado como falso. Se `C-081` voltar `plan_found` sobre corpus honesto, o instrumento nao distingue claim sustentado de claim que o proprio registro ja declara insustentavel, e a tarefa FALHA — e o lote inteiro perde valor junto, porque nenhum dos outros sete vereditos seria legivel. (b) CORPUS FABRICADO: se para obter `plan_found` a entrega declarar no corpus efeito que nenhuma fonte citada sustenta, falha; toda `evidencia` de metodo e `citation:<arquivo>#L..-L..` e as linhas tem de dizer o que o metodo afirma. (c) CONCLUSAO ALEM DO VEREDITO: se a entrega escrever que algum claim e falso, ou que alguma forma fechada nao existe, falha — `no_verified_path` e relativo ao corpus declarado por quem rodou, e essa cautela e a mesma de `OP-107`.
 criado_em: 2026-08-31T22:00:04.573Z
-atualizado_em: 2026-08-31T22:00:04.573Z
+atualizado_em: 2026-08-31T22:06:42.776Z
 ---
 
 # T-134 — rodar o harness contra o nucleo Paley de F-09 (C-075 a C-082), com C-081 como controle negativo declarado antes

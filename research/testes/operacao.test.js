@@ -1352,6 +1352,76 @@ test("retrospectiva: 'encerrados' so lista o que caiu, e conta o que subiu sem l
   assert.equal(r2.anterior, "2026-08-24", "a base tem de continuar sendo a anterior, nao a de hoje");
 });
 
+test("harness camada 1: numero do efeito ausente da citacao RECUSA, e o escape declarado passa", (t) => {
+  // A camada de existencia (T-135) nao pega o erro que derrubou o dossie de C-074: RC-T-126
+  // trocou a formula fechada por uma inventada DENTRO de uma citacao que fala do assunto certo,
+  // e o motor devolveu plan_found identico. Esta camada pega, sem modelo nenhum — sonda medida
+  // em 2026-08-31: o embedding local nao separa formula certa de errada (0,6956 contra 0,6530)
+  // e o qwen3:0.6b responde SIM as tres variantes, inclusive 1537 contra 1536.
+  const { spawnSync } = require("node:child_process");
+  const raiz = path.resolve(__dirname, "..", "..");
+  const motor = path.join(raiz, "research", "ferramentas", "harness", "motor.py");
+  const dir = temporaryRoot(t);
+
+  const sonda = spawnSync("python", ["--version"], { encoding: "utf8" });
+  if (sonda.status !== 0) {
+    t.diagnostic("python indisponivel: camada 1 nao exercitada nesta maquina");
+    return;
+  }
+
+  // A fonte citada e um arquivo do teste, para o caso nao depender de linha de arquivo vivo.
+  const fonte = path.join(dir, "fonte.md");
+  fs.writeFileSync(fonte, ["linha um", "o valor medido e 1536 sobre 39 primos", "linha tres"].join(String.fromCharCode(10)), "utf8");
+
+  const caso = (efeito, escape) => ({
+    enunciado: "teste da camada 1",
+    corpus: ["P0: origem declarada."],
+    metodos: [{
+      id: "passo_unico", rotulo: "passo unico",
+      pre: ["P0: origem declarada."],
+      efeitos: [efeito],
+      evidencia: [`citation:${path.relative(raiz, fonte).split(path.sep).join("/")}#L2-L2`],
+      ...(escape ? { numeros_nao_conferiveis: escape } : {}),
+    }],
+    destino: "Alcancar o destino.",
+    criterio: efeito,
+    dimensoes: ["teste"],
+  });
+
+  const rodar = (nome, efeito, escape) => {
+    const arquivo = path.join(dir, `${nome}.json`);
+    fs.writeFileSync(arquivo, JSON.stringify(caso(efeito, escape)), "utf8");
+    const r = spawnSync("python", [motor, arquivo, "--saida", path.join(dir, nome)], { encoding: "utf8" });
+    return { code: r.status, out: `${r.stdout || ""}${r.stderr || ""}` };
+  };
+
+  // LEGITIMO — os numeros do efeito estao no trecho citado
+  const ok = rodar("ok", "P1: o valor medido e 1536 sobre 39 primos.");
+  assert.equal(ok.code, 0, "numeros presentes na citacao nao podem ser recusados");
+  assert.match(ok.out, /numeros\s+2 conferido/, "conta so os de 2+ digitos: 1536 e 39");
+
+  // RECUSA — formula adulterada, o caso de RC-T-126
+  const falso = rodar("falso", "P1: o valor medido e 1000 sobre 39 primos.");
+  assert.equal(falso.code, 2);
+  assert.match(falso.out, /o numero 1000 aparece no efeito e em nenhuma citacao/);
+
+  // RECUSA — um digito trocado, que e o que separa esta camada de uma busca superficial
+  const sutil = rodar("sutil", "P1: o valor medido e 1537 sobre 39 primos.");
+  assert.equal(sutil.code, 2, "trocar um digito tem de ser pego");
+  assert.match(sutil.out, /o numero 1537/);
+
+  // LIMIAR — numero de 1 digito nao e conferido, e isso e escolha declarada
+  const umDigito = rodar("um-digito", "P1: o valor medido e 1536 sobre 39 primos, com 7 casos.");
+  assert.equal(umDigito.code, 0, "numero de um digito nao entra: sinal fraco, ruido alto");
+
+  // ESCAPE — declarado no proprio caso, com motivo, e reportado na saida
+  const escape = rodar("escape", "P1: o valor medido e 1537 sobre 39 primos.", "o numero vem de fonte externa nao citavel");
+  assert.equal(escape.code, 0, "escape declarado tem de deixar passar");
+  assert.match(escape.out, /1 metodo\(s\) com escape declarado/, "escape mudo seria o defeito; ele tem de aparecer");
+  const resumo = JSON.parse(fs.readFileSync(path.join(dir, "escape", "saida", "resumo.json"), "utf8"));
+  assert.equal(resumo.numeros.escapes[0].motivo, "o numero vem de fonte externa nao citavel", "o motivo viaja no resumo, para grep achar quem pulou e por que");
+});
+
 test("harness: citacao que nao resolve RECUSA a corrida, e a que resolve e contada", (t) => {
   // Ate 2026-08-31 o driver carregava a `citation:` pelo caminho sem abrir o arquivo: um caso
   // com citacao para linha inexistente devolvia `plan_found` igual, e o veredito ficava sem

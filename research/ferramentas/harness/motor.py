@@ -359,6 +359,84 @@ class CitacaoQuebrada(Exception):
     """Citação que não resolve. Aborta a corrida antes de o motor ver o problema."""
 
 
+MIN_DIGITOS = 2
+NUMERO = re.compile(r"\d+(?:[.,]\d+)?")
+
+
+def _digitos(token: str) -> str:
+    """O token sem separador de milhar. `1.536` e `1536` sao o mesmo numero."""
+    return token.replace(".", "").replace(",", "")
+
+
+def conferir_numeros(metodos: list, trechos: dict, escapes_declarados: dict | None = None) -> dict:
+    """Camada 1: todo numero do EFEITO tem de aparecer em alguma citacao do metodo.
+
+    POR QUE, e por que sem modelo. `T-135` fez o driver conferir que a citacao EXISTE.
+    Isso nao pega o erro que derrubou o dossie de `C-074`: `RC-T-126` trocou a formula
+    fechada por uma inventada dentro de uma citacao que fala do assunto certo, e o motor
+    devolveu `plan_found` identico.
+
+    Sonda com os modelos locais, medida em 2026-08-31 antes de escrever isto:
+
+    - `qwen3-embedding:0.6b` separa assunto certo de assunto alheio (0,6956 contra 0,3404)
+      e NAO separa formula verdadeira de formula inventada na mesma citacao (0,6956 contra
+      0,6530, que e ruido);
+    - `qwen3:0.6b` como juiz responde SIM as tres variantes, inclusive `/1537` contra
+      `/1536`, em 3 de 3 rodadas com temperatura 0. Zero discriminacao — usa-lo daria ao
+      veredito um lastro falso, que e exatamente o defeito que `RC-T-126` mediu.
+
+    Presenca de numero, deterministica, pega os dois casos falsos, inclusive o de um digito.
+    Nao precisa de modelo, nao expoe corpus e nao tem variancia entre rodadas.
+
+    LIMIAR, escolhido por medicao e nao por gosto. So numeros com `MIN_DIGITOS` ou mais
+    digitos sao conferidos. Com limiar 1, o rotulo da propria asercao (`P4:`, `P5:`)
+    entrava como numero e acusava falta em caso legitimo — medido em `c081-caso.json`, que
+    acusou `4` e `5` vindos dos rotulos. Com 2, os casos reais do repositorio passam e os
+    dois falsos continuam sendo pegos.
+
+    O QUE ISSO DEIXA PASSAR, e esta declarado: adulteracao de um numero de um digito so
+    (trocar `4a^2` por `5a^2`). O sinal de um digito e fraco demais para o ruido que traz.
+
+    O QUE ISSO **NAO** GARANTE: que a afirmacao esteja certa. Numero certo em contexto
+    errado passa, e negacao passa igual — o efeito que diz "nao de 95" exige que `95` esteja
+    citado, e nao que a citacao concorde. O veredito do motor continua invariante a verdade
+    do que se declara.
+
+    ESCAPE, e ele e declarado no proprio caso: um metodo pode trazer
+    `"numeros_nao_conferiveis": "<motivo>"`, e ai os numeros dele nao sao exigidos. A
+    excecao entra na saida com o motivo, para que `grep` ache quem pulou e por que.
+    Excecao declarada e auditavel; excecao silenciosa seria o defeito.
+    """
+    faltas, conferidos, escapes = [], 0, []
+    # O escape vem por fora porque `metodo()` monta um dict com chaves fixas e descarta o
+    # resto: ler dali daria escape que nunca funciona, e escape que nao funciona e pior que
+    # escape nenhum — quem declarasse acharia que declarou.
+    declarados = escapes_declarados or {}
+    for m in metodos:
+        motivo = declarados.get(m["id"])
+        if motivo:
+            escapes.append({"metodo": m["id"], "motivo": str(motivo)})
+            continue
+        corpus = trechos.get(m["id"], "")
+        for efeito in m.get("effects", []):
+            for token in NUMERO.findall(str(efeito)):
+                puro = _digitos(token)
+                if len(puro) < MIN_DIGITOS:
+                    continue
+                conferidos += 1
+                if token in corpus or puro in corpus:
+                    continue
+                faltas.append(f"{m['id']}: o numero {token} aparece no efeito e em nenhuma citacao do metodo")
+    if faltas:
+        raise CitacaoQuebrada(
+            "numero(s) do efeito ausente(s) das citacoes do proprio metodo:"
+            + chr(10) + chr(10).join("  - " + f for f in faltas)
+            + chr(10) + "  (se for legitimo, declare `numeros_nao_conferiveis` no metodo, com motivo)")
+    return {"conferidos": conferidos, "escapes": escapes,
+            "limiar_digitos": MIN_DIGITOS,
+            "nao_garante": "que a afirmacao esteja certa; numero certo em contexto errado passa"}
+
+
 def conferir_citacoes(metodos: list, raiz: Path | None = None) -> dict:
     """Confere que cada `citation:` resolve, ANTES de entregar o problema ao motor.
 
@@ -388,6 +466,9 @@ def conferir_citacoes(metodos: list, raiz: Path | None = None) -> dict:
     """
     base = Path(raiz) if raiz else RAIZ_PROJETO
     quebradas, conferidas = [], 0
+    # Os trechos lidos aqui alimentam a camada 1 — ler duas vezes o mesmo arquivo seria
+    # desperdicio e, pior, abriria espaco para as duas camadas divergirem sobre o que leram.
+    trechos: dict = {}
     for m in metodos:
         for ref in m.get("evidence", []):
             texto = str(ref)
@@ -404,24 +485,30 @@ def conferir_citacoes(metodos: list, raiz: Path | None = None) -> dict:
                 quebradas.append(f"{m['id']}: arquivo citado nao existe: {caminho}")
                 continue
             conferidas += 1
+            texto_arquivo = alvo.read_text(encoding="utf-8", errors="replace")
             if casado.group("ini") is None:
+                trechos[m["id"]] = trechos.get(m["id"], "") + texto_arquivo + chr(10)
                 continue
             ini = int(casado.group("ini"))
             fim = int(casado.group("fim") or casado.group("ini"))
-            total = len(alvo.read_text(encoding="utf-8", errors="replace").splitlines())
+            linhas_arquivo = texto_arquivo.splitlines()
+            total = len(linhas_arquivo)
             if ini < 1:
                 quebradas.append(f"{m['id']}: linha inicial invalida ({ini}) em {caminho}")
             elif ini > fim:
                 quebradas.append(f"{m['id']}: intervalo invertido L{ini}-L{fim} em {caminho}")
             elif fim > total:
                 quebradas.append(f"{m['id']}: intervalo L{ini}-L{fim} passa do fim de {caminho} ({total} linhas)")
+            else:
+                trechos[m["id"]] = trechos.get(m["id"], "") + chr(10).join(linhas_arquivo[ini - 1:fim]) + chr(10)
     if quebradas:
         raise CitacaoQuebrada(
             "citacao(oes) que nao resolvem, e a corrida NAO roda com elas:"
             + chr(10) + chr(10).join("  - " + q for q in quebradas))
     return {"conferidas": conferidas,
             "garante": "arquivo existe e intervalo de linhas cabe nele",
-            "nao_garante": "que a linha citada sustente o efeito declarado"}
+            "nao_garante": "que a linha citada sustente o efeito declarado",
+            "_trechos": trechos}
 
 
 def main(argv=None) -> int:
@@ -439,6 +526,8 @@ def main(argv=None) -> int:
                       m["evidencia"], m.get("apaga")) for m in e["metodos"]]
     # Na PORTA: antes de montar o problema, antes de o motor ver qualquer coisa.
     citacoes = conferir_citacoes(metodos)
+    escapes = {m["id"]: m["numeros_nao_conferiveis"] for m in e["metodos"] if m.get("numeros_nao_conferiveis")}
+    numeros = conferir_numeros(metodos, citacoes.pop("_trechos"), escapes)
     prob = problema(e["enunciado"], e["corpus"], metodos, e["criterio"],
                     limites=e.get("limites"))
     params = parametros(*[tuple(p) for p in e.get("parametros", [["dominio", "primos"]])])
@@ -460,6 +549,7 @@ def main(argv=None) -> int:
     # O veredito CARREGA o fato: um `plan_found` que nao diz que as citacoes foram
     # conferidas nao vale mais que o de ontem.
     r["citacoes"] = citacoes
+    r["numeros"] = numeros
     escreve(saida / "saida" / "resumo.json", r)
     (saida / "relatorio.json").write_text(
         json.dumps(rel, ensure_ascii=False, separators=(",", ":")), encoding="utf-8", newline="\n")
@@ -470,6 +560,8 @@ def main(argv=None) -> int:
     print(f"passos            {r.get('atomic_steps')}")
     print(f"toca_conjectural  {r['toca_conjectural']}")
     print(f"citacoes          {citacoes['conferidas']} conferida(s) — {citacoes['nao_garante']} NAO e conferido")
+    escapado = f", {len(numeros['escapes'])} metodo(s) com escape declarado" if numeros["escapes"] else ""
+    print(f"numeros           {numeros['conferidos']} conferido(s) (>= {numeros['limiar_digitos']} digitos){escapado}")
     print(f"obstaculos        {len(r.get('blocking_frontier') or [])}")
     print(f"auditor           {codigo} {veredito if codigo else 'verificado'}")
     print(f"motor             {VERSAO_ID}  {r['engine_sha256'][:12]}  epoca {r['verdict_epoch']}")

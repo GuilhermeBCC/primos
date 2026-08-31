@@ -1,0 +1,20 @@
+---
+id: research.historico.oportunidades-op-538-a-prova-contexto-de-t-135-declara-zero-exclusoes-enquanto-o-
+tipo_documento: operacao.historico_arquivo
+estado_documental: ativo
+autoria: Guilherme Farias Lima
+alvo: research/oportunidades/OP-538-a-prova-contexto-de-t-135-declara-zero-exclusoes-enquanto-o-.md
+criado_em: 2026-08-31
+atualizado_em: 2026-08-31
+---
+
+# Histórico — OP-538-a-prova-contexto-de-t-135-declara-zero-exclusoes-enquanto-o-.md
+
+Append-only. Protocolo: `research/governanca/protocolos/historico-de-arquivo.md`.
+
+## Entradas
+
+| # | data | papel | origem | tipo_mudanca | motivo | digest_depois |
+|--:|------|-------|--------|--------------|--------|---------------|
+| 1 | 2026-08-31 | sistema | T-135 | criacao | achado em T-135: a prova-contexto de T-135 declara ZERO exclusoes enquanto o bundle omite as seis ENTRADAS POR CAMINHO que a tarefa nomeia | 61b51e23b18e |
+| 2 | 2026-08-31 | revisor-critico | T-135 | correcao | corpo preenchido pelo revisor-critico na revisao de T-135 | a4cafc990c43 |

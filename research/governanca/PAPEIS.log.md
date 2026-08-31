@@ -5,7 +5,7 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 alvo: research/governanca/PAPEIS.md
 criado_em: 2026-08-04
-atualizado_em: 2026-08-04
+atualizado_em: 2026-08-31
 ---
 
 # Histórico — PAPEIS.md
@@ -30,3 +30,4 @@ Append-only. Protocolo: `research/governanca/protocolos/historico-de-arquivo.md`
 | 12 | 2026-08-26 | arquiteto | revisao critica da aposentadoria de montador-contexto, 2026-08-26 | correcao | revisao critica da mudanca de 2026-08-25 achou 14 defeitos, 2 bloqueantes: a guarda nova barrava o julgador so em contexto_pronto enquanto o bundle e congelado inteiro em montando_contexto, e a recusa de concorrencia nao gravava tentativa, deixando T-078 orfa sem lease, sem expiracao e sem escalada; a medicao citada para aposentar o papel (12 em contexto_pendente contra zero em contexto_pronto) mediu um despejo administrativo de 2,2s e nao o custo do handoff, e o controle compensatorio atribuido ao revisor-critico nao existia em documento nenhum | 3882ea46f057 |
 | 13 | 2026-08-26 | arquiteto | decisao do dono sobre roteamento de achados, 2026-08-26 | extensao | o papel zelador foi criado e o indice de papeis precisava lista-lo, senao o portao acusaria papel com arquivo e nao declarado na norma e nenhum agente saberia que a fila de zeladoria existe | a79b11e59490 |
 | 14 | 2026-08-26 | arquiteto | Z-002, decisao do dono sobre roteamento de achados, 2026-08-26 | extensao | a entrada 13 carimbou a79b11e59490 e cobria so a listagem do zelador no indice de papeis; a especificacao do papel — secao 10, +35 linhas com Faz, Nunca faz, O que roteia para ele e Saida — foi acrescentada depois do carimbo e ficou sem entrada, deixando o preflight avisar mudou fora do protocolo desde 12:34 de 2026-08-26. O texto de PAPEIS.md nao muda neste ato: so o historico passa a registrar o acrescimo que ja ocorreu | e453065be7f8 |
+| 15 | 2026-08-31 | arquiteto | OP-514 | correcao | a competencia do diretor estava acionada por duas ordens servidas sem transicao, mesmo quando as guardas aceitavam um ator e o dry-run era legal; falta de ator agora chega ao diretor apenas por esgotamento comprovado pelas guardas | a29dadf6408b |

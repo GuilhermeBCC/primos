@@ -4433,8 +4433,8 @@ test("OP-475/OP-485/OP-497/OP-498: subator usa tarefa vinculada e papel derivado
   await createTask(root, { ...comum, id: "T-801", title: "Substituta indevida da fila geral" });
   await transitionTask(root, "T-801", "contexto_pendente", { reason: "f" });
 
-  // Duas tentativas muram T-800 para o seletor geral. Era exatamente isto que fazia o
-  // subator novo cair em T-801, embora a ordem do pai nomeasse T-800.
+  // Duas tentativas historicas continuam visiveis, mas OP-514 nao deixa essa telemetria
+  // desviar nem o seletor geral nem o subator vinculado para T-801.
   fs.writeFileSync(path.join(root, "T-800", "tentativas.jsonl"), [
     JSON.stringify({ ator: "agente-1", estado: "contexto_pendente" }),
     JSON.stringify({ ator: "agente-2", estado: "contexto_pendente" }),
@@ -4442,7 +4442,8 @@ test("OP-475/OP-485/OP-497/OP-498: subator usa tarefa vinculada e papel derivado
   ].join("\n"));
 
   const geral = await despertar({ root, ator: "sub-agente-3-a" });
-  assert.equal(geral.ordem.tarefa, "T-801", "sem vinculo, a prioridade geral continua intacta");
+  assert.equal(geral.ordem.tarefa, "T-800", "sem vinculo, telemetria nao fura a prioridade geral");
+  assert.deepEqual(geral.ordem.tentativas_sem_progresso, ["agente-1", "agente-2"]);
 
   const vinculada = await despertar({ root, ator: "sub-agente-3-a", tarefa: "T-800", reservar: true });
   assert.equal(vinculada.ordem.tarefa, "T-800", "o subator recebe a tarefa da ordem do pai");
@@ -4464,7 +4465,7 @@ test("OP-475/OP-485/OP-497/OP-498: subator usa tarefa vinculada e papel derivado
   assert.ok(obsoleta.recusadas.some((x) => x.id === "T-802" && /mudou para 'cancelada'.*papel e derivado do estado atual/.test(x.motivo)));
 });
 
-test("OP-268/Z-021: muro conta somente tentativas da visita corrente ao estado", async (t) => {
+test("OP-268/Z-021/OP-514: telemetria conta somente a visita corrente e nao bloqueia", async (t) => {
   const raiz = temporaryRoot(t);
   const root = path.join(raiz, "tarefas");
   const comum = { morte: "criterio de teste: visita antiga volta a formar muro", role: "agente-cientifico", objective: "o", instructions: "i" };
@@ -4485,8 +4486,8 @@ test("OP-268/Z-021: muro conta somente tentativas da visita corrente ao estado",
   let r = await despertar({ root, ator: "ator-limpo" });
   assert.equal(r.ordem.tarefa, "T-810", "tentativa da visita antiga nao ressuscita");
 
-  // O controle preserva o muro real: duas tentativas posteriores a fronteira continuam
-  // desviando T-810 e deixam a fila seguir para T-811.
+  // Duas tentativas posteriores a fronteira aparecem na ordem como telemetria da visita
+  // corrente; OP-514 impede que elas desviem a tarefa elegivel para T-811.
   fs.writeFileSync(tentativas, [
     JSON.stringify({ ator: "ator-entre-visitas", estado: "montando_contexto" }),
     JSON.stringify({ ator: "ator-a", estado: "contexto_pendente" }),
@@ -4494,6 +4495,7 @@ test("OP-268/Z-021: muro conta somente tentativas da visita corrente ao estado",
     "",
   ].join("\n"));
   r = await despertar({ root, ator: "ator-limpo" });
-  assert.equal(r.ordem.tarefa, "T-811", "duas tentativas da visita corrente ainda formam muro");
-  assert.ok(r.recusadas.some((x) => x.id === "T-810" && /muro/.test(x.motivo)));
+  assert.equal(r.ordem.tarefa, "T-810", "historico nao substitui a ordem atualmente elegivel");
+  assert.deepEqual(r.ordem.tentativas_sem_progresso, ["ator-a", "ator-b"]);
+  assert.ok(!r.recusadas.some((x) => x.id === "T-810"));
 });

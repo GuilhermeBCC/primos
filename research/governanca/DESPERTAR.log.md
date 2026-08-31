@@ -5,7 +5,7 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 alvo: research/governanca/DESPERTAR.md
 criado_em: 2026-08-12
-atualizado_em: 2026-08-12
+atualizado_em: 2026-08-31
 ---
 
 # Histórico — DESPERTAR.md
@@ -38,3 +38,4 @@ Append-only. Protocolo: `research/governanca/protocolos/historico-de-arquivo.md`
 | 20 | 2026-08-27 | arquiteto | OP-480 e OP-414 | correcao | a proibicao operacional foi movida de legacy/ inexistente para fontes-legadas/, declarando que a raiz guarda origens byte a byte e que codigo resolve leitura por lib/legado.js | b9d1ea7fd074 |
 | 21 | 2026-08-27 | arquiteto | OP-358 | correcao | OP-358: documentada a lease atomica de trabalho nos degraus de veredito; ela nao transiciona nem aprova, expira em uma hora e e isolada por visita. A norma declara o limite restante de OP-381: o token ainda nao e exigido na transicao final. | c35b34506a55 |
 | 22 | 2026-08-27 | arquiteto | OP-381 | correcao | OP-381: a lease de veredito deixou de ser apenas filtro do despertar; enquanto ativa, toda saida de em_revisao ou em_conformidade exige --verdict-token e o mesmo ator da ordem. Sem lease ativa, a transicao direta permanece compativel. | a2ac468ccf21 |
+| 23 | 2026-08-31 | arquiteto | OP-514 | correcao | o contrato confundia bloqueio real com historico de ordens sem transicao; passou a separar tarefa bloqueada, esgotamento que gera subator e tentativas_sem_progresso que acompanham uma ordem normal sem vence-la | 5b133e4e7db3 |

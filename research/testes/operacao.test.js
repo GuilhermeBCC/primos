@@ -1352,6 +1352,72 @@ test("retrospectiva: 'encerrados' so lista o que caiu, e conta o que subiu sem l
   assert.equal(r2.anterior, "2026-08-24", "a base tem de continuar sendo a anterior, nao a de hoje");
 });
 
+test("harness: citacao que nao resolve RECUSA a corrida, e a que resolve e contada", (t) => {
+  // Ate 2026-08-31 o driver carregava a `citation:` pelo caminho sem abrir o arquivo: um caso
+  // com citacao para linha inexistente devolvia `plan_found` igual, e o veredito ficava sem
+  // lastro nenhum — nem a verdade do efeito, nem a existencia da fonte (`T-134`, `OP-528`).
+  //
+  // O que este teste protege sao as RECUSAS. Um driver que confere e avisa, em vez de recusar,
+  // produz exatamente o `plan_found` sem lastro que a conferencia existe para impedir.
+  const { spawnSync } = require("node:child_process");
+  const raiz = path.resolve(__dirname, "..", "..");
+  const motor = path.join(raiz, "research", "ferramentas", "harness", "motor.py");
+  const dir = temporaryRoot(t);
+
+  const caso = (evidencia) => ({
+    enunciado: "teste de conferencia de citacao",
+    corpus: ["P0: origem declarada."],
+    metodos: [{
+      id: "passo_unico", rotulo: "passo unico",
+      pre: ["P0: origem declarada."],
+      efeitos: ["P1: destino alcancado."],
+      evidencia: [evidencia],
+    }],
+    destino: "Alcancar o destino.",
+    criterio: "P1: destino alcancado.",
+    dimensoes: ["teste"],
+  });
+
+  const rodar = (nome, evidencia) => {
+    const arquivo = path.join(dir, `${nome}.json`);
+    fs.writeFileSync(arquivo, JSON.stringify(caso(evidencia)), "utf8");
+    const r = spawnSync("python", [motor, arquivo, "--saida", path.join(dir, nome)], { encoding: "utf8" });
+    return { code: r.status, out: `${r.stdout || ""}${r.stderr || ""}` };
+  };
+
+  // Sem python no PATH o teste nao tem o que exercitar; declarar isso e melhor que passar mudo.
+  const sonda = spawnSync("python", ["--version"], { encoding: "utf8" });
+  if (sonda.status !== 0) {
+    t.diagnostic("python indisponivel: conferencia de citacao nao exercitada nesta maquina");
+    return;
+  }
+
+  // RECUSA 1 — arquivo citado nao existe
+  const semArquivo = rodar("sem-arquivo", "citation:research/NAO-EXISTE-EM-LUGAR-NENHUM.md#L1-L2");
+  assert.equal(semArquivo.code, 2, "citacao para arquivo inexistente tem de abortar com codigo 2");
+  assert.match(semArquivo.out, /CITACAO_QUEBRADA/);
+  assert.match(semArquivo.out, /arquivo citado nao existe/);
+
+  // RECUSA 2 — intervalo alem do fim do arquivo
+  const foraDoFim = rodar("fora-do-fim", "citation:AGENTS.md#L900000-L900001");
+  assert.equal(foraDoFim.code, 2, "intervalo alem do fim tem de abortar");
+  assert.match(foraDoFim.out, /passa do fim de/);
+
+  // RECUSA 3 — intervalo invertido
+  const invertido = rodar("invertido", "citation:AGENTS.md#L20-L10");
+  assert.equal(invertido.code, 2, "intervalo invertido tem de abortar");
+  assert.match(invertido.out, /intervalo invertido/);
+
+  // CAMINHO FELIZ — roda, e o veredito CARREGA quantas citacoes foram conferidas
+  const feliz = rodar("feliz", "citation:AGENTS.md#L1-L5");
+  assert.equal(feliz.code, 0);
+  assert.match(feliz.out, /citacoes\s+1 conferida/);
+  assert.match(feliz.out, /NAO e conferido/, "a saida tem de declarar o que a conferencia nao garante");
+  const resumo = JSON.parse(fs.readFileSync(path.join(dir, "feliz", "saida", "resumo.json"), "utf8"));
+  assert.equal(resumo.citacoes.conferidas, 1);
+  assert.match(resumo.citacoes.nao_garante, /sustente o efeito/, "o limite tem de viajar no resumo, nao so no stdout");
+});
+
 test("retrospectiva: 'nao aplicado' acha achado antigo cuja tarefa ja morreu", (t) => {
   // A secao existe porque `melhoria-continua.md` §4 a exige e a ferramenta nao a escrevia —
   // e ela e justamente a que o protocolo chama de "o sintoma mais grave: o loop de melhoria

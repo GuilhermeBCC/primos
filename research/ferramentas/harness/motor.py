@@ -479,4 +479,11 @@ def main(argv=None) -> int:
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    # Citacao quebrada sai como erro nomeado e codigo 2, no formato das outras ferramentas
+    # do repositorio — traceback nu faria a recusa parecer defeito do driver em vez do
+    # veredito que ela e.
+    try:
+        sys.exit(main())
+    except CitacaoQuebrada as erro:
+        print(f"[CITACAO_QUEBRADA] {erro}", file=sys.stderr)
+        sys.exit(2)

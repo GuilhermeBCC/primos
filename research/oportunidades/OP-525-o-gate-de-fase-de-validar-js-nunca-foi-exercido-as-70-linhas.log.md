@@ -17,3 +17,4 @@ Append-only. Protocolo: `research/governanca/protocolos/historico-de-arquivo.md`
 | # | data | papel | origem | tipo_mudanca | motivo | digest_depois |
 |--:|------|-------|--------|--------------|--------|---------------|
 | 1 | 2026-08-31 | sistema | T-126 (proposta 3, encaminhada pelo revisor-critico) | criacao | achado em T-126 (proposta 3, encaminhada pelo revisor-critico): o gate de fase de validar.js nunca foi exercido: as 70 linhas de claim de propriedade.md estao todas em preparada e nenhuma jamais esteve em migrada | e0cfdf8d38ab |
+| 2 | 2026-08-31 | revisor-critico | manual | correcao | corpo preenchido pelo revisor-critico na rodada de RC-T-126 | 65e8f84302f5 |

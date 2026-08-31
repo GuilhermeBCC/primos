@@ -41,19 +41,23 @@ const PAPEIS = path.join("research", "governanca", "papeis");
 // porque o dono a colou no prompt. Um fluxo que so funciona quando o humano transporta o
 // achado a mao nao fecha o ciclo que `melhoria-continua.md` descreve.
 //
-// Dois sinais, e nenhum deles adivinha:
+// Tres sinais, e nenhum deles adivinha:
 //
 // 1. `papel_alvo` declarado na oportunidade bate com o papel da ordem — preciso, e so
 //    existe se alguem declarou;
 // 2. a oportunidade cita uma FERRAMENTA (`*.js`) ou um caminho que a `tarefa.md` ou o
 //    documento do papel tambem citam. Medido: `OP-039` e `OP-042` descrevem defeitos de
 //    `preparar-linhagem.js`, que a `tarefa.md` de T-022 manda usar, e as duas casam.
+// 3. o TITULO da oportunidade nomeia exatamente o ID da tarefa. O titulo e deliberado:
+//    procurar no corpo inteiro faria citacao incidental de outra tarefa virar rota. A
+//    igualdade do token inteiro impede T-082 de casar com T-0820.
 //
 // O sinal 2 NAO pegava `OP-027` para a montagem de T-033: aquela `tarefa.md` nao nomeia
 // ferramenta nem artefato que `OP-027` nomeie, e nao ha o que intersectar. Esse caso
 // depende do sinal 1, declarado. A rota nao adivinha o que ninguem escreveu.
 const RX_FERRAMENTA = /([a-z0-9-]+\.js)/g;
 const RX_CAMINHO = /[a-zA-Z0-9_.-]+(?:\/[a-zA-Z0-9_.-]+)+\.md/g;
+const RX_TAREFA = /\bT-\d{3,}\b/g;
 const chavesDe = (texto) => new Set([
   ...[...texto.matchAll(RX_FERRAMENTA)].map((m) => m[1]),
   ...[...texto.matchAll(RX_CAMINHO)].map((m) => m[0]),
@@ -67,6 +71,7 @@ function oportunidadesDaOrdem(papel, tarefaDir, raiz = PROJECT_ROOT) {
   const base = path.join(raiz, "research", "oportunidades");
   if (!fs.existsSync(base)) return [];
   const contexto = new Set();
+  const tarefaId = tarefaDir && /^T-\d+$/.test(path.basename(tarefaDir)) ? path.basename(tarefaDir) : null;
   for (const doc of [tarefaDir && path.join(tarefaDir, "tarefa.md"), path.join(raiz, PAPEIS, `${papel}.md`)]) {
     if (doc && fs.existsSync(doc)) for (const k of chavesDe(fs.readFileSync(doc, "utf8"))) contexto.add(k);
   }
@@ -79,19 +84,30 @@ function oportunidadesDaOrdem(papel, tarefaDir, raiz = PROJECT_ROOT) {
     // rotear para sempre, e reescreve-las falsificaria 56 registros datados (`research/ferramentas/papeis.js`).
     const declarado = resolverPapel((texto.match(/^papel_alvo: (.+)$/m) || [])[1]);
     const porDeclaracao = declarado === resolverPapel(papel);
+    const titulo = (texto.match(/^# OP-\d+ — (.+)$/m) || [])[1] || "";
+    const porTarefa = tarefaId !== null && new Set(titulo.match(RX_TAREFA) || []).has(tarefaId);
     const porMencao = [...chavesDe(texto)].some((k) => contexto.has(k));
-    if (!porDeclaracao && !porMencao) continue;
+    if (!porDeclaracao && !porTarefa && !porMencao) continue;
     achadas.push({
       id: nome.slice(0, 6),
       arquivo: path.join("research", "oportunidades", nome).split(path.sep).join("/"),
-      titulo: (texto.match(/^# OP-\d+ — (.+)$/m) || [])[1] || "",
-      porque: porDeclaracao ? "papel_alvo declarado" : "cita ferramenta ou artefato desta ordem",
+      titulo,
+      porque: porTarefa
+        ? "titulo nomeia explicitamente esta tarefa"
+        : porDeclaracao
+          ? "papel_alvo declarado"
+          : "cita ferramenta ou artefato desta ordem",
     });
   }
-  // Ordem estavel e com sinal na frente: `papel_alvo` foi DECLARADO por alguem, enquanto a
-  // mencao e heuristica de intersecao de chaves. Dentro de cada grupo, ID crescente — a
-  // oportunidade aberta ha mais tempo e a que corre mais risco de morrer na fila.
-  achadas.sort((a, b) => (a.porque === b.porque ? a.id.localeCompare(b.id) : a.porque === "papel_alvo declarado" ? -1 : 1));
+  // Ordem estavel: tarefa explicitamente nomeada primeiro, declaracao de papel depois e
+  // intersecao heuristica por ultimo. O vinculo com a entidade exata e mais especifico e
+  // precisa sobreviver ao teto da ordem. Dentro de cada grupo, ID crescente.
+  const prioridadeSinal = new Map([
+    ["titulo nomeia explicitamente esta tarefa", 0],
+    ["papel_alvo declarado", 1],
+    ["cita ferramenta ou artefato desta ordem", 2],
+  ]);
+  achadas.sort((a, b) => prioridadeSinal.get(a.porque) - prioridadeSinal.get(b.porque) || a.id.localeCompare(b.id));
   return achadas;
 }
 
@@ -116,7 +132,7 @@ function oportunidadesDaOrdemComTeto(papel, tarefaDir, raiz = PROJECT_ROOT) {
     oportunidades_omitidas: {
       quantas: todas.length - TETO_OPORTUNIDADES_NA_ORDEM,
       de: todas.length,
-      criterio: `declaradas em 'papel_alvo' primeiro, depois as por mencao; ID crescente dentro de cada grupo. Teto de ${TETO_OPORTUNIDADES_NA_ORDEM}`,
+      criterio: `as que nomeiam a tarefa no titulo primeiro, depois as declaradas em 'papel_alvo' e por fim as por mencao; ID crescente dentro de cada grupo. Teto de ${TETO_OPORTUNIDADES_NA_ORDEM}`,
       como_ver_todas: `node research/ferramentas/oportunidades.js listar --papel-alvo ${papel} --estado aberta`,
     },
   };

@@ -17,3 +17,4 @@ Append-only. Protocolo: `research/governanca/protocolos/historico-de-arquivo.md`
 | # | data | papel | origem | tipo_mudanca | motivo | digest_depois |
 |--:|------|-------|--------|--------------|--------|---------------|
 | 1 | 2026-08-31 | revisor-critico | revisao critica avulsa | criacao | parecer RC-T-126 criado para T-126 por agente-2 | 62e48969dd8c |
+| 2 | 2026-08-31 | revisor-critico | manual | correcao | parecer de merito escrito: 2 bloqueantes, 2 maiores, 2 menores | 13f92da0ca07 |

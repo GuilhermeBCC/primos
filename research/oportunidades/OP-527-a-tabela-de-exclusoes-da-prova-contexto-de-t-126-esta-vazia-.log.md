@@ -17,3 +17,4 @@ Append-only. Protocolo: `research/governanca/protocolos/historico-de-arquivo.md`
 | # | data | papel | origem | tipo_mudanca | motivo | digest_depois |
 |--:|------|-------|--------|--------------|--------|---------------|
 | 1 | 2026-08-31 | sistema | RC-T-126 | criacao | achado em RC-T-126: a tabela de Exclusoes da prova-contexto de T-126 esta vazia enquanto todas as fontes que a tarefa nomeia estao fora do bundle, e a pergunta 10 do revisor-critico nao tem sobre o que operar | a09d5f6b3d56 |
+| 2 | 2026-08-31 | revisor-critico | manual | correcao | corpo preenchido pelo revisor-critico na rodada de RC-T-126 | 8e1658fefee7 |

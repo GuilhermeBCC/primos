@@ -60,18 +60,23 @@ A saída traz `ordem` com: `tarefa` (ou `lab`), `papel`, `arquivo_do_papel`, `pa
 também `subator`, com o nome já alocado — ver §5.6.
 
 **`oportunidades` são achados abertos que alcançam esta ordem, e você tem de lê-los.** Cada
-um traz `id`, `arquivo`, `titulo` e `porque` — este último dizendo por qual dos dois sinais
-chegou: `papel_alvo declarado` (alguém escreveu que o achado é do seu papel) ou `cita
+um traz `id`, `arquivo`, `titulo` e `porque` — este último dizendo por qual dos três sinais
+chegou: `papel_alvo declarado` (alguém escreveu que o achado é do seu papel), `titulo nomeia
+explicitamente esta tarefa` (o título contém o token `T-NNN` exato da ordem) ou `cita
 ferramenta ou artefato desta ordem` (o achado nomeia um `.js` ou um caminho que a sua
-`tarefa.md` ou o seu papel também nomeiam).
+`tarefa.md` ou o seu papel também nomeiam). O terceiro sinal lê só o título: uma citação
+incidental no corpo não transforma oportunidade de outra tarefa em rota desta.
+O vínculo exato com a tarefa vem antes dos outros sinais, para não desaparecer sob o teto
+da ordem; depois vêm a declaração de papel e a interseção heurística.
 
 Isso existe porque o ciclo não fechava. `OP-027` — *o bundle de `T-032` omitiu os pareceres
 que já localizavam os artefatos* — só chegou a quem montou `T-033` porque o dono a colou no
 prompt. Um fluxo que só funciona quando o humano transporta o achado à mão não fecha o ciclo
 que `melhoria-continua.md` descreve.
 
-**A rota não adivinha.** Se nada declarou `papel_alvo` e o achado não nomeia nada em comum
-com a sua ordem, ele não chega — e isso é limite conhecido, não bug. Ao registrar uma
+**A rota não adivinha.** Se nada declarou `papel_alvo`, o título não nomeia a tarefa e o
+achado não nomeia ferramenta ou artefato em comum com a sua ordem, ele não chega — e isso é
+limite conhecido, não bug. Ao registrar uma
 oportunidade sobre o **processo**, declare o destino:
 
 ```

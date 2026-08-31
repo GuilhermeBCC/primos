@@ -43,7 +43,7 @@ par caso/controle é o que dá conteúdo ao `plan_found`"*. Sem este registro, a
 usar o harness sobre um claim repete a leitura, e o passivo cresce dossiê a dossiê num registro
 que se pretende científico.
 
-Distinto de [[OP-526]], que é o mesmo defeito um degrau mais raso: lá a `citation:` é carregada
+Distinto de [[research/oportunidades/OP-526-o-harness-carrega-a-citacao-pelo-caminho-e-nunca-abre-o-arqu.md]], que é o mesmo defeito um degrau mais raso: lá a `citation:` é carregada
 sem ser aberta; aqui o **efeito** — que é o que de fato fecha o destino — nunca é conferido
 contra nada.
 
@@ -55,7 +55,7 @@ estão lá: uma passagem. Corrigir as duas frases de `T-126` (entrega e dossiê)
 o conserto que `RC-T-126` pede.
 
 O que tornaria caro é a alternativa de fundo — um proponente que **tente**, e portanto avalie o
-efeito em vez de casá-lo por string. `motor.py:180-190` já documenta que isso hoje significa
+efeito em vez de casá-lo por string. `motor.py:191-197` já documenta que isso hoje significa
 modelo de linguagem, com custo e com o corpus inteiro exposto. Não é o que esta oportunidade
 pede.
 
@@ -73,7 +73,7 @@ a afirmação desta oportunidade é falsa. Ela foi rodada uma vez, em 2026-08-31
 ## Busca de duplicata
 
 Buscado nas 68 oportunidades abertas roteadas a `revisor-critico` e nas criadas nesta rodada.
-Encontrado: [[OP-526]] (criada no mesmo ato, da proposta 4 de `T-126`) cobre *a citação não é
+Encontrado: [[research/oportunidades/OP-526-o-harness-carrega-a-citacao-pelo-caminho-e-nunca-abre-o-arqu.md]] (criada no mesmo ato, da proposta 4 de `T-126`) cobre *a citação não é
 aberta* — vizinha e mais rasa, ver acima. `OP-160`, `OP-161`, `OP-162`, `OP-163`, `OP-171` e
 `OP-166` tratam de erro-zero sem conteúdo empírico nas Rotas 16–21, que é a **mesma família de
 defeito** — veredito verde garantido de antemão por construção — em outro instrumento. Nenhuma

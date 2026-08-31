@@ -1923,14 +1923,16 @@ test("OP-370: executor recebe a pergunta de transferencia antes de entregar", as
   assert.match(fs.readFileSync(path.join(PROJECT_ROOT, "research", "governanca", "papeis", "agente-cientifico.md"), "utf8"), /Responda `sim` ou `não`/);
 });
 
-test("a ordem entrega ao papel as oportunidades abertas que o alcancam, por declaracao ou por mencao", () => {
+test("a ordem entrega oportunidades por papel, tarefa exata ou mencao de artefato", () => {
   const { oportunidadesDaOrdem } = require("../ferramentas/despertar.js");
   const raiz = fs.mkdtempSync(path.join(os.tmpdir(), "research-rota-"));
   try {
     const ops = path.join(raiz, "research", "oportunidades");
     const papeis = path.join(raiz, "research", "governanca", "papeis");
+    const tarefa = path.join(raiz, "research", "tarefas", "T-082");
     fs.mkdirSync(ops, { recursive: true });
     fs.mkdirSync(papeis, { recursive: true });
+    fs.mkdirSync(tarefa, { recursive: true });
     const op = (id, estado, papelAlvo, corpo) => fs.writeFileSync(
       path.join(ops, id + '-x.md'),
       ['---', 'id: ' + id, 'tipo_documento: investigacao.oportunidade', 'estado: ' + estado]
@@ -1939,6 +1941,7 @@ test("a ordem entrega ao papel as oportunidades abertas que o alcancam, por decl
         .join('\n'),
     );
     fs.writeFileSync(path.join(papeis, "agente-cientifico.md"), "# Agente cientifico\n\nUse research/ferramentas/montar-contexto.js.\n");
+    fs.writeFileSync(path.join(tarefa, "tarefa.md"), "---\nid: T-082\n---\n\nSem caminho ou ferramenta.\n");
 
     // Sinal 1 — declaracao. Era o unico capaz de levar `OP-027` a montagem de T-033: aquela
     // `tarefa.md` nao nomeia ferramenta nem artefato que `OP-027` nomeie, e nao ha o que
@@ -1953,11 +1956,21 @@ test("a ordem entrega ao papel as oportunidades abertas que o alcancam, por decl
     // `papel_alvo: montador-contexto`, e reescreve-las falsificaria registro datado. O
     // roteador traduz pelo de-para de `papeis.js` em vez de perder a rota.
     op('OP-905', 'aberta', 'montador-contexto', 'declarada quando o papel ainda existia.');
+    // Sinal 3 — o caso de OP-276/T-082: nenhum papel ou artefato em comum, mas o titulo
+    // nomeia a tarefa exata. A fixture altera apenas o titulo produzido pelo helper.
+    op('OP-906', 'aberta', 'diretor', 'nenhuma chave extraivel.');
+    fs.writeFileSync(path.join(ops, 'OP-906-x.md'), fs.readFileSync(path.join(ops, 'OP-906-x.md'), 'utf8').replace('titulo de teste', 'defeito observado em T-082'));
+    // Controles de ruido: ID vizinho no titulo e ID correto apenas no corpo nao roteiam.
+    op('OP-907', 'aberta', 'diretor', 'o corpo cita T-082, mas o titulo nao.');
+    op('OP-908', 'aberta', 'diretor', 'nenhuma chave extraivel.');
+    fs.writeFileSync(path.join(ops, 'OP-908-x.md'), fs.readFileSync(path.join(ops, 'OP-908-x.md'), 'utf8').replace('titulo de teste', 'defeito observado em T-0820'));
 
-    const r = oportunidadesDaOrdem("agente-cientifico", null, raiz);
-    assert.deepEqual(r.map((o) => o.id).sort(), ['OP-901', 'OP-902', 'OP-905']);
+    const r = oportunidadesDaOrdem("agente-cientifico", tarefa, raiz);
+    assert.deepEqual(r.map((o) => o.id).sort(), ['OP-901', 'OP-902', 'OP-905', 'OP-906']);
     assert.equal(r.find((o) => o.id === 'OP-901').porque, 'papel_alvo declarado');
+    assert.equal(r.find((o) => o.id === 'OP-906').porque, 'titulo nomeia explicitamente esta tarefa');
     assert.equal(r.find((o) => o.id === 'OP-902').porque, 'cita ferramenta ou artefato desta ordem');
+    assert.deepEqual(r.map((o) => o.id), ['OP-906', 'OP-901', 'OP-905', 'OP-902']);
 
     // A rota nao adivinha: papel sem documento nao recebe nada por mencao.
     assert.deepEqual(oportunidadesDaOrdem("papel-inexistente", null, raiz).map((o) => o.id), []);

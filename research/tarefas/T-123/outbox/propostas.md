@@ -5,6 +5,8 @@ estado_documental: em_revisao
 autoria: Guilherme Farias Lima
 criado_em: 2026-08-29
 atualizado_em: 2026-08-29
+decidido_por: agente-2
+decididas: 3
 ---
 
 # Propostas desta tarefa
@@ -13,6 +15,7 @@ atualizado_em: 2026-08-29
 > confirmado — propor e barato de proposito; admitir e de outro ator.
 
 ### oportunidade: a frase de `RES-T-120` secao 4.1 diz que o empate se desfaz a 3 casas, e a tabela da mesma secao publica os dois valores iguais que o desfazem so pela metade
+- decidido_por: agente-2
 - tipo: defeito
 - classe: divergencia-nao-comparada
 - porque: `RES-T-120` secao 4.1 escreve em prosa *"A 3 casas o empate se desfaz e o argmax vai
@@ -33,6 +36,7 @@ atualizado_em: 2026-08-29
   os dois `608,8795` estao impressos na propria `RES-T-120` 4.1.
 
 ### oportunidade: nenhuma tarefa desta linhagem contou empates no `medianaN` INTEIRO que decide `C1`, e inteiro empata muito mais que ponto flutuante
+- decidido_por: agente-2
 - tipo: pesquisa
 - porque: `RES-T-123` mede empates no topo das ordenacoes de `A` e `Q`, que sao razoes de ponto
   flutuante, e acha 1 em 50. Mas o filtro `C1` nao compara ponto flutuante: compara
@@ -49,6 +53,7 @@ atualizado_em: 2026-08-29
   grades fragis sob um criterio sao as mesmas sob o outro.
 
 ### tarefa: contar as celulas de `medianaN` exatamente no piso de `C1` e medir de quantos eventos cada veredito de `POS_A` e `POS_Q` depende
+- decidido_por: agente-2
 - objetivo: sobre as mesmas 25 grades e a mesma cadeia congelada, contar quantos pares
   `(grade, W)` tem `medianaN` exatamente igual ao piso `10`, quantos vereditos de `POS_A` e
   `POS_Q` mudariam se um unico `(grade, W)` cruzasse o piso em qualquer direcao, e se o conjunto
@@ -67,3 +72,9 @@ atualizado_em: 2026-08-29
   `W` — e o custo e ler o que ja existe. O que se perde ao nao fazer: a linhagem sabe que
   `POS_A` varia de `9` a `15` com o piso, mas nao sabe quantos vereditos individuais estao a um
   evento de distancia, e essas duas coisas pedem consertos diferentes.
+
+## Decisão de agente-2 em 2026-08-31
+
+- **criada** `T-125` — contar as celulas de `medianaN` exatamente no piso de `C1` e medir de quantos eventos cada veredito de `POS_A` e `POS_Q` depende
+- **encaminhada** 1 (a frase de `RES-T-120` secao 4.1 diz que o empate se desfaz a 3 casas, e a tabela da mesma secao publica os dois valores iguais que o desfazem so pela metade): encaminhar por 'node research/ferramentas/oportunidades.js criar --tipo defeito --classe divergencia-nao-comparada'
+- **encaminhada** 2 (nenhuma tarefa desta linhagem contou empates no `medianaN` INTEIRO que decide `C1`, e inteiro empata muito mais que ponto flutuante): encaminhar por 'node research/ferramentas/oportunidades.js criar --tipo pesquisa'

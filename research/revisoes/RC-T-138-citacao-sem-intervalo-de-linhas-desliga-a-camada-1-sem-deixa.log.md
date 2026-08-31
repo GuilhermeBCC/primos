@@ -17,3 +17,4 @@ Append-only. Protocolo: `research/governanca/protocolos/historico-de-arquivo.md`
 | # | data | papel | origem | tipo_mudanca | motivo | digest_depois |
 |--:|------|-------|--------|--------------|--------|---------------|
 | 1 | 2026-08-31 | revisor-critico | revisao critica avulsa | criacao | parecer RC-T-138 criado para T-138 por agente-2 | d179fe405231 |
+| 2 | 2026-08-31 | revisor-critico | T-138 | correcao | corpo do parecer preenchido pelo revisor-critico: 6 achados medidos contra motor.py no commit b3bc2736, severidade bloqueante | ebeede18a92f |

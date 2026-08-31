@@ -200,7 +200,10 @@
   }
 
   function mostrar(alvo) {
-    alvo.innerHTML = '<p class="vazio">montando o quadro…</p>';
+    // Esqueleto e nao "montando o quadro…": a home passa de uma linha de texto a mais de mil
+    // pixels de altura no instante da resposta, e o salto tira do olhar exatamente a faixa que
+    // quem abriu o painel ja estava mirando. A forma vai primeiro; ver `formato.js`.
+    alvo.innerHTML = F.esqueleto("quadro", "montando o quadro");
     return fetch("/api/quadro")
       .then(function (r) {
         return r.json().then(function (corpo) { return { status: r.status, corpo: corpo }; });

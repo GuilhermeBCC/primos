@@ -177,7 +177,7 @@
   }
 
   function mostrar(alvo, caminho) {
-    alvo.innerHTML = '<p class="vazio">carregando ' + escapar(caminho) + "…</p>";
+    alvo.innerHTML = window.PainelFormato.esqueleto("documento", "carregando " + caminho);
     return fetch("/api/documento?caminho=" + encodeURIComponent(caminho))
       .then(function (r) {
         return r.json().then(function (corpo) { return { status: r.status, corpo: corpo }; });

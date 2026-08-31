@@ -115,10 +115,55 @@
     return { rota: rota, params: new URLSearchParams(busca) };
   }
 
+  // O ESQUELETO DE CARGA. "carregando…" seco troca uma tela vazia por outra e deixa a pagina
+  // PULAR quando a resposta chega: medido em 2026-08-31 no acervo vivo, o indice percorre
+  // 3.049 documentos em 336 ms e nesse intervalo a home era UMA linha de texto que virava mais
+  // de mil pixels de altura de uma vez — a barra de rolagem aparecia junto e deslocava a faixa
+  // inteira para a esquerda. Aqui a forma que vai chegar ja ocupa o lugar dela.
+  //
+  // Os blocos sao ESTATICOS. Brilho que corre custa um repaint por quadro e nao informa nada;
+  // o que informa e a forma estar no lugar certo. E eles sao mudos para leitor de tela, entao
+  // a frase continua existindo em `.so-leitor` — esconder a apresentacao e legitimo, deixar
+  // quem nao ve a tela sem saber que ha carga em curso nao seria.
+  function repetir(html, vezes) {
+    var saida = "";
+    for (var i = 0; i < vezes; i += 1) saida += html;
+    return saida;
+  }
+
+  var BLOCO = '<span class="esq-bloco"></span>';
+
+  var FORMAS = {
+    // As medidas saem da home real: 14 degraus na faixa, 9 colunas com item, ~4 cartoes
+    // visiveis antes do corte de 32rem de altura.
+    quadro: function () {
+      return '<div class="esq-faixa">' + repetir(BLOCO, 14) + "</div>" +
+        '<div class="esq-colunas">' +
+          repetir('<div class="esq-coluna">' + repetir(BLOCO, 5) + "</div>", 9) +
+        "</div>";
+    },
+    // Barra de filtros mais a regiao de linhas: e o que toda lista devolve.
+    tabela: function () {
+      return '<div class="esq-bloco esq-barra"></div>' +
+        '<div class="esq-linhas">' + repetir(BLOCO, 16) + "</div>";
+    },
+    documento: function () {
+      return '<div class="esq-bloco esq-barra"></div>' +
+        '<div class="esq-linhas">' + repetir(BLOCO, 12) + "</div>";
+    },
+  };
+
+  function esqueleto(forma, aviso) {
+    var monta = FORMAS[forma] || FORMAS.tabela;
+    return '<div class="esqueleto" aria-hidden="true">' + monta() + "</div>" +
+      '<p class="so-leitor" role="status">' + escapar(aviso || "carregando") + "</p>";
+  }
+
   window.PainelFormato = {
     consulta: consulta,
     desde: desde,
     escapar: escapar,
+    esqueleto: esqueleto,
     faixaDe: faixaDe,
     idade: idade,
     lerHash: lerHash,

@@ -171,7 +171,7 @@
   }
 
   function carregar(alvo, cfg) {
-    alvo.innerHTML = '<p class="vazio">carregando ' + F.escapar(cfg.titulo) + "…</p>";
+    alvo.innerHTML = F.esqueleto("tabela", "carregando " + cfg.titulo);
     var busca = cfg.params ? cfg.params.toString() : "";
     var ord = ordenacao[cfg.rota] || cfg.ordemPadrao || {};
     var porOrdem = ord.chave ? "&ordenar=" + encodeURIComponent(ord.chave) + (ord.desc ? "&desc=1" : "") : "";
@@ -311,7 +311,7 @@
     busca.set("limite", "100");
     busca.set("offset", String(offset));
 
-    alvo.innerHTML = '<p class="vazio">buscando…</p>';
+    alvo.innerHTML = F.esqueleto("documento", "buscando no acervo");
     return fetch("/api/entidades?" + busca.toString())
       .then(function (r) { return r.json(); })
       .then(function (dados) {

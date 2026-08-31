@@ -82,17 +82,22 @@
       opcoes.push('<option value="' + F.escapar(v) + '"' + (atual === v ? " selected" : "") + ">" +
         F.escapar(v) + " (" + F.escapar(F.numero(itens[i].total)) + ")</option>");
     }
-    return '<label class="filtro"><span>' + F.escapar(nome) + "</span>" +
+    return '<label class="campo"><span>' + F.escapar(nome) + "</span>" +
       '<select data-campo="' + F.escapar(campo) + '">' + opcoes.join("") + "</select></label>";
   }
 
   function montar(dados, params) {
+    // `filtros filtros--linha` e `campo` sao as classes das OUTRAS listas. Esta aba tinha as
+    // proprias — `.lista-filtros` e `.filtro` — e medido em 2026-08-31 no painel vivo nenhuma
+    // das duas existia em `painel.css`: os quatro controles saiam crus, com o `<select>` do
+    // sistema operacional e o rotulo em corpo de paragrafo, ao lado de abas onde o mesmo
+    // controle vinha vestido. Uma classe inventada e uma classe que ninguem estiliza.
     var filtros =
-      '<div class="lista-filtros" id="ativ-filtros">' +
+      '<div class="filtros filtros--linha" id="ativ-filtros">' +
         faceta("fonte", "fonte", dados.facetas.fonte, params.fonte || "") +
         faceta("quem", "quem", dados.facetas.quem, params.quem || "") +
         faceta("tipo", "tipo", dados.facetas.tipo, params.tipo || "") +
-        '<label class="filtro"><span>desde</span>' +
+        '<label class="campo"><span>desde</span>' +
           '<input type="date" data-campo="desde" value="' + F.escapar(params.desde || "") + '"></label>' +
       "</div>";
 

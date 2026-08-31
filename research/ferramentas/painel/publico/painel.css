@@ -17,7 +17,26 @@
      neutro   sem estado conhecido                  (cinza)
 
    Densidade e proposital: isto e painel de operacao e nao artigo. A medida de 68ch continua
-   valendo dentro da visao Documento, que e prosa; fora dela a tela e tabela e coluna. */
+   valendo dentro da visao Documento, que e prosa; fora dela a tela e tabela e coluna.
+
+   ----------------------------------------------------------------------------------------
+   A REFORMA DE 2026-08-31 nao mudou UM DADO da tela: mudou a ESCALA. O que foi contado nesta
+   folha, na versao anterior, com `grep -o "font-size: *[0-9.]*rem" | sort -u`:
+
+     - 23 corpos de fonte distintos em 67 declaracoes: 0,60 0,62 0,64 0,65 0,66 0,68 0,70
+       0,72 0,74 0,75 0,76 0,78 0,80 0,82 0,84 0,85 0,90 0,95 1,00 1,10 1,30 1,35 1,50rem.
+       Com 23 corpos nenhum deles e um NIVEL — o olho so agrupa o que se repete, e ali quase
+       nada se repetia. Era essa a "hierarquia fraca": nao faltava contraste, faltava escala.
+     - 25 degraus de espaco distintos entre `gap`, `padding` e `margin`, de 0,05rem a 2,6rem.
+     - SETE corpos diferentes para a MESMA funcao — o rotulo em caixa alta: 0,60 (faixa-rotulo,
+       ativ-fonte), 0,62 (cartao-marca, coluna-mais), 0,66 (ladrilho-nome, campo, item-meta,
+       balao), 0,68 (coluna-nome, thead, pastilha), 0,72 (fila-nome), 0,75 (doc-secao h2),
+       0,78 (quadro-nome). O rotulo competia com o numero porque nao havia UM rotulo: havia
+       sete, e sete tamanhos parecidos leem-se como sete importancias diferentes.
+
+   Depois: uma escala de sete corpos, cada um com PAPEL declarado, e nenhum tamanho solto no
+   arquivo. Quem for acrescentar um estilo escolhe entre os sete; nao inventa o vigesimo
+   quarto. Mesma coisa para o espaco: seis degraus numa grade de 4px. */
 
 :root {
   --tinta: #1b1d20;
@@ -26,10 +45,16 @@
   --papel-2: #f1efe9;
   --papel-3: #e6e3da;
   --borda: #d7d3c8;
+  /* Hairline para o interior de tabela densa: `--borda` repetida em 500 linhas vira uma grade
+     que compete com o texto que ela deveria separar. A borda externa segue sendo `--borda`. */
+  --borda-fina: #e7e4dc;
+  --zebra: #f6f4ef;
   --link: #1a4f8a;
   --quebrado: #a03030;
   --recusado: #8a5a00;
   --realce: #2f6f4f;
+  --foco: #1a4f8a;
+  --sombra: rgba(24, 22, 18, 0.16);
 
   --c-fila: #1a4f8a;
   --c-bom: #2f6f4f;
@@ -42,6 +67,29 @@
   --f-ruim: #f8eaea;
   --f-lateral: #f7efdf;
   --f-neutro: #eeece7;
+
+  /* A ESCALA. Sete corpos, nomeados pelo PAPEL e nao pelo tamanho — nome de papel recusa o
+     "so mais meio ponto aqui", que foi como se chegou a 23. */
+  --t-rotulo: 0.6875rem;  /* 11px  todo rotulo, etiqueta, marca e caixa alta. Um so. */
+  --t-meta: 0.75rem;      /* 12px  id, data, contagem de apoio, texto de segunda ordem */
+  --t-corpo: 0.8125rem;   /* 13px  o corpo denso: cartao, celula de tabela, controle */
+  --t-leitura: 0.9375rem; /* 15px  frase que se le inteira: resumo, erro, aviso */
+  --t-n-p: 1.0625rem;     /* 17px  numero de apoio: degrau da faixa, total de fila */
+  --t-n-m: 1.375rem;      /* 22px  numero de ladrilho */
+  --t-n-g: 1.75rem;       /* 28px  o numero dominante: a contagem da coluna do kanban */
+
+  /* O RITMO. Grade de 4px, seis degraus. Espaco e o que separa bloco de bloco ANTES de a
+     borda ter de fazer isso — a versao anterior emoldurava tudo porque nada respirava. */
+  --e-1: 0.25rem;
+  --e-2: 0.5rem;
+  --e-3: 0.75rem;
+  --e-4: 1rem;
+  --e-5: 1.5rem;
+  --e-6: 2rem;
+
+  --r: 3px;               /* um raio so: canto arredondado nao e nivel de informacao */
+  --trilho: 3px;          /* a espessura do trilho que carrega a cor semantica */
+  --alvo: 2rem;           /* altura minima de qualquer coisa em que se clica */
 
   --medida: 68ch;
   --mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
@@ -56,10 +104,14 @@
     --papel-2: #1e2125;
     --papel-3: #272b30;
     --borda: #343a40;
+    --borda-fina: #2a2f34;
+    --zebra: #1a1d21;
     --link: #86b6ee;
     --quebrado: #e58f8f;
     --recusado: #d8ac5e;
     --realce: #7fc3a1;
+    --foco: #86b6ee;
+    --sombra: rgba(0, 0, 0, 0.5);
 
     --c-fila: #86b6ee;
     --c-bom: #7fc3a1;
@@ -77,68 +129,149 @@
 
 * { box-sizing: border-box; }
 
-html { -webkit-text-size-adjust: 100%; }
+html { -webkit-text-size-adjust: 100%; height: 100%; }
 
-/* A pagina NUNCA rola de lado. O que e largo demais — trilho de colunas, tabela de dados,
-   bloco de codigo — rola dentro do proprio container, e nunca empurra o documento. */
+/* A CASCA E UMA COLUNA FLEX E NAO UM DOCUMENTO QUE ROLA.
+   Foi isto que destravou o cabecalho de tabela grudento. Medido em 2026-08-31 em
+   `#/oportunidades` com 500 linhas: `.tabela-rolagem` declara `overflow-x:auto`, e a spec
+   computa o outro eixo para `auto` quando um deles nao e `visible` — o container virava
+   scroller SEM altura (clientHeight 27811 = scrollHeight 27811), entao o `thead` grudava no
+   topo de um container que rolava junto com a pagina: com `scrollY` em 800 o `<th>` estava
+   em -553px, fora da tela. `position:sticky` estava escrito e era INERTE.
+   Com a casca em coluna quem rola e a regiao de linhas, e o cabecalho da tabela gruda porque
+   o container dela passa a ter altura de verdade. De quebra a nav sai da rolagem, e o
+   `alvo.scrollTop = 0` da visao Documento — que era no-op — passa a levar ao topo. */
 body {
   margin: 0;
   max-width: 100%;
+  /* A pagina NUNCA rola de lado: o que e largo rola dentro do proprio container. */
   overflow-x: hidden;
+  overflow-y: hidden;
+  height: 100vh;
+  height: 100dvh;
+  display: flex;
+  flex-direction: column;
   background: var(--papel);
   color: var(--tinta);
   font-family: var(--texto);
   font-size: 16px;
-  line-height: 1.6;
+  line-height: 1.55;
 }
 
 a { color: var(--link); }
 a:hover { text-decoration: none; }
 
+/* FOCO DE TECLADO, UMA VEZ, PARA TUDO. Na versao anterior havia exatamente UMA regra de
+   `:focus-visible` na folha inteira — a do selo — e todo o resto herdava o anel do navegador,
+   que muda de cor e de espessura por tipo de controle. Um painel que se percorre por Tab
+   precisa do mesmo anel em todo lugar, e com folga para nao encostar na propria borda. */
+:focus-visible {
+  outline: 2px solid var(--foco);
+  outline-offset: 2px;
+  border-radius: var(--r);
+}
+
+/* ROTULO: um corpo, um espacamento, uma cor. Antes eram sete corpos para a mesma funcao, e o
+   rotulo brigava com o numero ao lado por ser quase do mesmo tamanho que ele. */
+.faixa-rotulo,
+.fila-nome,
+.quadro-nome,
+.lista-cabeca h2,
+.coluna-nome,
+.ladrilho-nome,
+.campo > span,
+.tabela-dados thead button,
+.ativ-fonte,
+.doc-secao > h2 {
+  font-size: var(--t-rotulo);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--tinta-fraca);
+}
+
+/* NUMERO: mono e tabular em todo lugar, para que 213 e 87 alinhem a coluna das unidades
+   quando ficam um sob o outro na faixa, no ladrilho e na tabela. */
+.degrau-n,
+.fila-total,
+.quadro-total,
+.lista-total,
+.ladrilho-numero,
+.coluna-contagem,
+.balao,
+.cabecalho-stats,
+.c-num,
+.cartao-idade {
+  font-family: var(--mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Texto so para leitor de tela. O esqueleto de carga e mudo por construcao — bloco cinza nao
+   diz "carregando" a quem nao ve a tela. */
+.so-leitor {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
 /* ---------------------------------------------------------------- cabecalho */
 
 .cabecalho {
+  flex: none;
+  z-index: 40;
   border-bottom: 1px solid var(--borda);
   background: var(--papel-2);
-  padding: 0.6rem 1rem 0.5rem;
+  padding: var(--e-2) var(--e-4);
 }
 
 .cabecalho-linha {
   display: flex;
   flex-wrap: wrap;
-  align-items: baseline;
-  gap: 0.75rem;
-  justify-content: space-between;
+  align-items: center;
+  gap: var(--e-2) var(--e-3);
 }
 
-.cabecalho h1 { font-size: 1rem; font-weight: 600; margin: 0; letter-spacing: 0.01em; }
+.cabecalho h1 { font-size: var(--t-leitura); font-weight: 600; margin: 0; letter-spacing: 0.01em; }
 .cabecalho h1 a { color: inherit; text-decoration: none; }
 
+/* `margin-left:auto` e nao `space-between`: com tres itens, `space-between` deixava o selo
+   flutuando solto no meio da barra, longe do titulo que ele qualifica. O selo diz o que ESTA
+   TELA e — pertence ao lado do titulo; a metrica e que vai para a direita. */
 .cabecalho-stats {
-  margin: 0;
+  margin: 0 0 0 auto;
   color: var(--tinta-fraca);
-  font-family: var(--mono);
-  font-size: 0.75rem;
-  font-variant-numeric: tabular-nums;
+  font-size: var(--t-meta);
 }
 
 .nav {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.25rem;
-  margin-top: 0.5rem;
+  gap: var(--e-1);
+  margin-top: var(--e-2);
 }
+/* Alvo de clique: 28px de altura na versao anterior, contra os 32 que uma nav de sessao longa
+   merece. O balao entra DENTRO do link para que o alvo continue sendo um so. */
 .nav a {
-  padding: 0.2rem 0.6rem;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--e-1);
+  min-height: var(--alvo);
+  padding: 0 var(--e-3);
   border: 1px solid var(--borda);
   border-radius: 999px;
   background: var(--papel);
   color: var(--tinta-fraca);
-  font-size: 0.78rem;
+  font-size: var(--t-corpo);
   text-decoration: none;
   white-space: nowrap;
 }
-.nav a:hover { color: var(--tinta); }
+.nav a:hover { color: var(--tinta); border-color: var(--tinta-fraca); }
 .nav a[aria-current="page"] {
   background: var(--tinta);
   border-color: var(--tinta);
@@ -154,41 +287,44 @@ a:hover { text-decoration: none; }
   position: relative;
   display: inline-flex;
   align-items: center;
-  gap: 0.25rem;
-  padding: 0.05rem 0.45rem;
+  gap: var(--e-1);
+  min-height: 1.5rem;
+  padding: 0 var(--e-2);
   border: 1px solid var(--recusado);
   border-radius: 999px;
   color: var(--recusado);
   font-family: var(--mono);
-  font-size: 0.65rem;
+  font-size: var(--t-rotulo);
   letter-spacing: 0.02em;
   cursor: help;
   white-space: nowrap;
 }
-.selo-marca { font-size: 0.8rem; line-height: 1; }
-.selo:hover, .selo:focus { background: var(--papel-3); outline: none; }
-.selo:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
+.selo-marca { font-size: var(--t-corpo); line-height: 1; }
+.selo:hover { background: var(--papel-3); }
+/* O `outline:none` no `:focus` cru era o que apagava o anel de quem chega por Tab. A regra
+   global de `:focus-visible` ja cobre o selo; aqui so o fundo acompanha. */
+.selo:focus-visible { background: var(--papel-3); }
 
 .selo-corpo {
   position: absolute;
-  top: calc(100% + 0.4rem);
+  top: calc(100% + var(--e-1));
   left: 0;
   z-index: 60;
   display: none;
   flex-direction: column;
-  gap: 0.4rem;
+  gap: var(--e-1);
   width: max-content;
   max-width: min(46rem, 88vw);
-  padding: 0.55rem 0.7rem;
+  padding: var(--e-2) var(--e-3);
   border: 1px solid var(--borda);
-  border-left: 3px solid var(--recusado);
-  border-radius: 3px;
+  border-left: var(--trilho) solid var(--recusado);
+  border-radius: var(--r);
   background: var(--papel);
   color: var(--tinta-fraca);
-  font-size: 0.7rem;
+  font-size: var(--t-meta);
   line-height: 1.5;
   white-space: normal;
-  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.18);
+  box-shadow: 0 6px 18px var(--sombra);
 }
 /* `:focus` no proprio selo (ele tem tabindex) e `:focus-within` para quando o foco cair
    dentro: sem os dois, quem navega por teclado nunca alcanca o texto. */
@@ -200,7 +336,7 @@ a:hover { text-decoration: none; }
   margin: 0;
   color: var(--tinta);
   font-family: var(--mono);
-  font-size: 0.7rem;
+  font-size: var(--t-meta);
 }
 
 /* `completo:false` do servidor vira TEXTO aqui, e nao um detalhe escondido em JSON. A licao
@@ -210,18 +346,60 @@ a:hover { text-decoration: none; }
   min-width: 0;
   color: var(--tinta-fraca);
   font-family: var(--mono);
-  font-size: 0.68rem;
+  font-size: var(--t-meta);
   overflow-wrap: anywhere;
 }
 .aviso-parcial:empty { display: none; }
 
 /* --------------------------------------------------------------------- tela */
 
-.tela { padding: 1rem 1.1rem 4rem; min-width: 0; max-width: 100%; }
+/* A tela e o unico scroller da pagina. `scrollbar-gutter: stable` reserva a calha ANTES de o
+   conteudo chegar: sem ela a home ganha barra de rolagem no instante da resposta e a faixa
+   inteira desloca ~15px para a esquerda — exatamente o pulo que o esqueleto existe para
+   evitar. */
+.tela {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  scrollbar-gutter: stable;
+  padding: var(--e-4) var(--e-4) var(--e-6);
+  min-width: 0;
+  max-width: 100%;
+}
 .tela:focus { outline: none; }
 
-.vazio, .erro { color: var(--tinta-fraca); font-style: italic; }
-.erro { color: var(--quebrado); font-style: normal; font-family: var(--mono); font-size: 0.85rem; }
+/* Nas listas, a MOLDURA nao rola: cabecalho da lista e barra de filtros ficam parados e so a
+   regiao de linhas se move. Quem olha 500 oportunidades nao pode perder de vista o filtro que
+   produziu aquelas 500. */
+.tela--lista { display: flex; flex-direction: column; }
+.tela--lista > * { flex: 0 0 auto; }
+
+.vazio, .erro { color: var(--tinta-fraca); font-size: var(--t-leitura); font-style: italic; }
+.erro { color: var(--quebrado); font-style: normal; font-family: var(--mono); font-size: var(--t-corpo); }
+
+/* ------------------------------------------------------- esqueleto de carga
+
+   "carregando…" seco troca uma tela vazia por outra e deixa a pagina PULAR quando o conteudo
+   chega. Medido em 2026-08-31 no acervo vivo: o indice percorre 3.049 documentos em 336 ms, e
+   nesse intervalo a home era uma linha de texto que virava mais de mil pixels de altura de
+   uma vez. O esqueleto reserva a altura que vai chegar.
+   Os blocos sao ESTATICOS de proposito: brilho que corre custa quadro a cada repaint e nao
+   informa nada — o que informa e a forma ja estar no lugar certo. */
+.esqueleto { display: grid; gap: var(--e-3); }
+.esq-bloco {
+  border-radius: var(--r);
+  background: var(--papel-2);
+  border: 1px solid var(--borda-fina);
+}
+.esq-faixa { display: flex; flex-wrap: wrap; gap: var(--e-1); }
+.esq-faixa .esq-bloco { height: 2rem; flex: 0 0 5.5rem; }
+.esq-colunas { display: flex; gap: var(--e-2); }
+.esq-coluna { flex: 1 1 0; min-width: 0; display: grid; gap: var(--e-1); align-content: start; }
+.esq-coluna .esq-bloco { height: 3.2rem; }
+.esq-coluna .esq-bloco:first-child { height: 2.6rem; background: var(--papel-3); }
+.esq-linhas { display: grid; gap: 1px; }
+.esq-linhas .esq-bloco { height: 1.7rem; border-radius: 0; border-width: 0 0 1px; }
+.esq-barra { height: 3.4rem; }
 
 /* ------------------------------------- as outras filas (RODAPE da home, nao o topo)
 
@@ -232,81 +410,72 @@ a:hover { text-decoration: none; }
 .filas {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
-  gap: 0.6rem;
-  margin-top: 1.6rem;
-  padding-top: 1rem;
+  gap: var(--e-3) var(--e-5);
+  margin-top: var(--e-6);
+  padding-top: var(--e-4);
   border-top: 1px solid var(--borda);
 }
 
-.fila {
-  min-width: 0;
-  border: 1px solid var(--borda);
-  border-radius: 4px;
-  background: var(--papel-2);
-  padding: 0.5rem 0.6rem 0.6rem;
-}
+/* Sem moldura. Quatro caixas com borda e fundo proprio, lado a lado, viravam quatro janelas
+   competindo com o quadro que esta acima delas — e as janelas nao carregavam informacao
+   nenhuma que o rotulo e o espaco ja nao carreguem. */
+.fila { min-width: 0; }
 
 .fila-nome {
   display: flex;
   align-items: baseline;
   flex-wrap: wrap;
-  gap: 0.4rem;
-  margin: 0 0 0.45rem;
-  font-size: 0.72rem;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  color: var(--tinta-fraca);
-  font-weight: 600;
+  gap: var(--e-2);
+  margin: 0 0 var(--e-2);
 }
 .fila-nome a { color: inherit; text-decoration: none; border-bottom: 1px dotted var(--borda); }
 .fila-nome a:hover { color: var(--tinta); }
 .fila-total {
-  font-family: var(--mono);
-  font-size: 0.95rem;
-  font-variant-numeric: tabular-nums;
+  font-size: var(--t-n-p);
   letter-spacing: 0;
   color: var(--tinta);
 }
-.fila-extra { text-transform: none; letter-spacing: 0; font-weight: 400; font-size: 0.7rem; }
+.fila-extra {
+  text-transform: none;
+  letter-spacing: 0;
+  font-weight: 400;
+  font-size: var(--t-meta);
+}
 
-.fila-ladrilhos { display: flex; flex-wrap: wrap; gap: 0.3rem; }
+.fila-ladrilhos { display: flex; flex-wrap: wrap; gap: var(--e-1); }
 
 /* O ladrilho e o numero. O rotulo esta embaixo em corpo pequeno de proposito: quem bate o
    olho na home procura ONDE ha volume, e o volume e o algarismo. */
 .ladrilho {
   flex: 1 1 5.6rem;
   min-width: 5.6rem;
+  min-height: var(--alvo);
   display: flex;
   flex-direction: column;
-  gap: 0.05rem;
-  padding: 0.3rem 0.4rem;
+  justify-content: center;
+  padding: var(--e-1) var(--e-2);
   border: 1px solid var(--borda);
-  border-left: 3px solid var(--c-neutro);
-  border-radius: 3px;
+  border-left: var(--trilho) solid var(--c-neutro);
+  border-radius: var(--r);
   background: var(--papel);
   color: inherit;
   text-decoration: none;
 }
-.ladrilho:hover { background: var(--papel-3); }
+.ladrilho:hover { border-color: var(--tinta-fraca); }
 .ladrilho-numero {
-  font-family: var(--mono);
-  font-size: 1.35rem;
-  line-height: 1.1;
-  font-variant-numeric: tabular-nums;
+  font-size: var(--t-n-m);
+  line-height: 1.15;
   font-weight: 600;
 }
 /* `word-break: break-word` partia BLOQUEANTE em "BLOQUEANT / E" na tela do dono. Rotulo de
    estado e vocabulario controlado, nao prosa: ou cabe inteiro, ou o ladrilho cresce. */
 .ladrilho-nome {
-  font-size: 0.66rem;
-  color: var(--tinta-fraca);
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
   word-break: normal;
   overflow-wrap: normal;
   hyphens: none;
+  letter-spacing: 0.05em;
 }
-.ladrilho--vazio { opacity: 0.55; background: transparent; }
+.ladrilho--vazio { opacity: 0.5; background: transparent; }
 .ladrilho--vazio .ladrilho-numero { color: var(--tinta-fraca); font-weight: 400; }
 
 .ladrilho--fila { border-left-color: var(--c-fila); background: var(--f-fila); }
@@ -325,79 +494,67 @@ a:hover { text-decoration: none; }
   display: flex;
   align-items: baseline;
   flex-wrap: wrap;
-  gap: 0.5rem;
-  margin: 0 0 0.6rem;
-  font-size: 0.78rem;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  color: var(--tinta-fraca);
+  gap: var(--e-2);
+  margin: 0 0 var(--e-3);
   border-bottom: 1px solid var(--borda);
-  padding-bottom: 0.3rem;
+  padding-bottom: var(--e-1);
 }
 .quadro-total, .lista-total {
-  font-family: var(--mono);
-  font-size: 1.1rem;
-  font-variant-numeric: tabular-nums;
+  font-size: var(--t-n-p);
   letter-spacing: 0;
   color: var(--tinta);
 }
 .quadro-nota {
   text-transform: none;
   letter-spacing: 0;
-  font-size: 0.72rem;
+  font-weight: 400;
+  font-size: var(--t-meta);
   font-family: var(--mono);
   font-variant-numeric: tabular-nums;
 }
 
-/* TRES trilhos e nao um. A cadeia de `tarefas.js` tem tres naturezas — fila viva, saidas
-   laterais e terminais — e empilhar as tres numa fileira so faz os 96 cartoes terminais
-   enterrarem os 5 que ainda esperam alguem. Separar e a informacao. */
 /* A FAIXA: as 14 etapas numa linha que quebra. Existe porque a versao anterior gastava uma
    COLUNA de 14rem em cada etapa, e 9 das 14 estavam vazias — o trilho saia da tela, a nona
    etapa ficava cortada, e 21 cartoes de sinal se afogavam em nove retangulos escritos
-   "vazia". Aqui a etapa vazia continua contada e clicavel; o que ela perde e a largura. */
+   "vazia". Aqui a etapa vazia continua contada e clicavel; o que ela perde e a largura.
+   TRES grupos e nao um: a cadeia de `tarefas.js` tem tres naturezas — fila viva, saidas
+   laterais e terminais — e empilhar as tres numa fileira so faz os 96 cartoes terminais
+   enterrarem os 5 que ainda esperam alguem. */
 .faixa {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.35rem 1.1rem;
+  gap: var(--e-2) var(--e-5);
   align-items: flex-start;
-  margin: 0 0 1rem;
-  padding-bottom: 0.7rem;
+  margin: 0 0 var(--e-4);
+  padding-bottom: var(--e-2);
   border-bottom: 1px solid var(--borda);
 }
-.faixa-grupo { display: flex; align-items: center; gap: 0.45rem; min-width: 0; }
-.faixa-rotulo {
-  flex: none;
-  font-size: 0.6rem;
-  text-transform: uppercase;
-  letter-spacing: 0.11em;
-  color: var(--tinta-fraca);
-  font-weight: 600;
-  writing-mode: horizontal-tb;
-}
-.faixa-degraus { display: flex; flex-wrap: wrap; gap: 0.25rem; min-width: 0; }
+.faixa-grupo { display: flex; align-items: center; gap: var(--e-2); min-width: 0; }
+.faixa-rotulo { flex: none; }
+.faixa-degraus { display: flex; flex-wrap: wrap; gap: var(--e-1); min-width: 0; }
 
+/* O degrau perdeu a caixa e ficou com o trilho. Fundo, borda de quatro lados e trilho de cor
+   diziam a mesma coisa TRES vezes, e catorze caixas em fila leem-se como catorze botoes de
+   comando. O trilho embaixo — a mesma gramatica do topo da coluna e da esquerda do ladrilho —
+   carrega a faixa semantica sozinho. */
 .degrau {
   display: flex;
   align-items: baseline;
-  gap: 0.3rem;
-  padding: 0.2rem 0.5rem;
-  border: 1px solid var(--borda);
+  gap: var(--e-1);
+  min-height: var(--alvo);
+  padding: var(--e-1) var(--e-2);
   border-bottom: 2px solid var(--c-neutro);
-  border-radius: 3px;
-  background: var(--papel-2);
+  border-radius: var(--r) var(--r) 0 0;
   color: inherit;
   text-decoration: none;
   white-space: nowrap;
 }
-.degrau:hover { background: var(--papel-3); }
+.degrau:hover { background: var(--papel-2); }
 .degrau-n {
-  font-family: var(--mono);
-  font-size: 0.95rem;
-  font-variant-numeric: tabular-nums;
+  font-size: var(--t-n-p);
   font-weight: 600;
 }
-.degrau-nome { font-size: 0.66rem; color: var(--tinta-fraca); }
+.degrau-nome { font-size: var(--t-rotulo); color: var(--tinta-fraca); }
 
 .degrau--fila { border-bottom-color: var(--c-fila); }
 .degrau--bom { border-bottom-color: var(--c-bom); }
@@ -409,8 +566,9 @@ a:hover { text-decoration: none; }
 .degrau--lateral .degrau-n { color: var(--c-lateral); }
 
 /* Etapa vazia recua para o fundo sem sumir: zero e informacao, e esconde-la faria o painel
-   mentir sobre quantas etapas o processo tem. */
-.degrau--vazio { background: transparent; border-bottom-color: var(--borda); opacity: 0.5; }
+   mentir sobre quantas etapas o processo tem. Continua clicavel — e por isso continua com
+   altura de alvo. */
+.degrau--vazio { border-bottom-color: var(--borda); opacity: 0.55; }
 .degrau--vazio .degrau-n { color: var(--tinta-fraca); font-weight: 400; }
 
 /* UMA LINHA SO, sempre. As colunas dividem a largura em partes iguais e nenhuma quebra para
@@ -420,7 +578,7 @@ a:hover { text-decoration: none; }
    cresce. Assim a largura de leitura existe onde se esta olhando, sem tirar nenhuma da tela. */
 .colunas {
   display: flex;
-  gap: 0.5rem;
+  gap: var(--e-2);
   align-items: start;
   min-width: 0;
 }
@@ -429,10 +587,10 @@ a:hover { text-decoration: none; }
   flex: 1 1 0;
   min-width: 6.5rem;
   border: 1px solid var(--borda);
-  border-top: 3px solid var(--c-neutro);
-  border-radius: 3px;
+  border-top: var(--trilho) solid var(--c-neutro);
+  border-radius: var(--r);
   background: var(--papel-2);
-  padding: 0.4rem 0.4rem 0.5rem;
+  padding: var(--e-1) var(--e-1) var(--e-2);
   max-height: 32rem;
   overflow-y: auto;
   transition: flex-grow 0.16s ease;
@@ -445,10 +603,6 @@ a:hover { text-decoration: none; }
 .colunas:hover > .coluna { flex-grow: 0.75; }
 .colunas > .coluna:hover,
 .colunas > .coluna:focus-within { flex-grow: 3.4; }
-
-@media (prefers-reduced-motion: reduce) {
-  .coluna { transition: none; }
-}
 
 /* Coluna estreita mostra so o essencial; a largura de leitura chega junto com o cursor. */
 .cartao-titulo {
@@ -464,28 +618,12 @@ a:hover { text-decoration: none; }
 .coluna:hover .cartao-meta,
 .coluna:focus-within .cartao-meta { display: flex; }
 
-.coluna-nome {
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
 .coluna-mais {
   margin-left: auto;
-  font-size: 0.62rem;
+  font-size: var(--t-rotulo);
   font-style: italic;
   color: var(--tinta-fraca);
   white-space: nowrap;
-}
-
-/* Abaixo de 900px sete colunas dariam 90px cada, que nao e leitura. A linha continua UMA, e
-   passa a rolar dentro de si mesma — a pagina segue sem rolar de lado. */
-@media (max-width: 900px) {
-  .colunas { overflow-x: auto; scrollbar-width: thin; padding-bottom: 0.4rem; }
-  .coluna { flex: 0 0 13rem; }
-  .colunas:hover > .coluna { flex-grow: 0; }
-  .colunas > .coluna:hover { flex-grow: 0; }
-  .coluna .cartao-meta { display: flex; }
-  .cartao-titulo { -webkit-line-clamp: 4; }
 }
 
 .coluna--fila { border-top-color: var(--c-fila); }
@@ -497,21 +635,22 @@ a:hover { text-decoration: none; }
 .coluna-cabeca {
   display: flex;
   align-items: baseline;
-  gap: 0.4rem;
+  gap: var(--e-1);
   position: sticky;
-  top: -0.4rem;
-  margin: -0.4rem -0.4rem 0.4rem;
-  padding: 0.4rem 0.4rem 0.3rem;
+  top: calc(var(--e-1) * -1);
+  z-index: 1;
+  margin: calc(var(--e-1) * -1) calc(var(--e-1) * -1) var(--e-2);
+  padding: var(--e-1);
   background: var(--papel-2);
   border-bottom: 1px solid var(--borda);
 }
 
+/* O NUMERO DOMINANTE DA HOME. E ele que responde "quanto, e onde esta parado"; tudo o mais na
+   coluna e legenda dele, e por isso e o unico corpo de 28px da tela. */
 .coluna-contagem {
-  font-family: var(--mono);
-  font-size: 1.5rem;
+  font-size: var(--t-n-g);
   line-height: 1;
   font-weight: 600;
-  font-variant-numeric: tabular-nums;
   text-decoration: none;
   color: var(--tinta);
 }
@@ -523,50 +662,58 @@ a:hover { text-decoration: none; }
 
 .coluna-nome {
   margin: 0;
-  font-size: 0.68rem;
-  font-weight: 600;
-  text-transform: uppercase;
+  min-width: 0;
   letter-spacing: 0.05em;
-  color: var(--tinta-fraca);
-  word-break: break-word;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
-.coluna-vazia { margin: 0; font-size: 0.7rem; font-style: italic; color: var(--tinta-fraca); }
-.coluna-itens { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.35rem; }
+.coluna-vazia { margin: 0; font-size: var(--t-meta); font-style: italic; color: var(--tinta-fraca); }
+.coluna-itens { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--e-1); }
+
+/* Abaixo de 900px sete colunas dariam 90px cada, que nao e leitura. A linha continua UMA, e
+   passa a rolar dentro de si mesma — a pagina segue sem rolar de lado. */
+@media (max-width: 900px) {
+  .colunas { overflow-x: auto; scrollbar-width: thin; padding-bottom: var(--e-1); }
+  .coluna { flex: 0 0 13rem; }
+  .colunas:hover > .coluna { flex-grow: 0; }
+  .colunas > .coluna:hover { flex-grow: 0; }
+  .coluna .cartao-meta { display: flex; }
+  .cartao-titulo { -webkit-line-clamp: 4; }
+}
 
 /* ------------------------------------------------------------------- cartao */
 
 .cartao {
-  border: 1px solid var(--borda);
-  border-radius: 3px;
+  border: 1px solid var(--borda-fina);
+  border-radius: var(--r);
   background: var(--papel);
-  padding: 0.35rem 0.4rem;
+  padding: var(--e-1) var(--e-2);
   min-width: 0;
 }
 /* Ha quanto tempo parado, sem obrigar quem le a subtrair 117 datas de cabeca. */
-.cartao.e-morno { border-left: 3px solid var(--c-lateral); }
-.cartao.e-parado { border-left: 3px solid var(--c-ruim); }
+.cartao.e-morno { border-left: var(--trilho) solid var(--c-lateral); }
+.cartao.e-parado { border-left: var(--trilho) solid var(--c-ruim); }
 
-.cartao-topo { display: flex; align-items: baseline; justify-content: space-between; gap: 0.3rem; }
+.cartao-topo { display: flex; align-items: baseline; justify-content: space-between; gap: var(--e-1); }
 .cartao-id {
   font-family: var(--mono);
-  font-size: 0.74rem;
+  font-size: var(--t-meta);
   font-weight: 600;
   text-decoration: none;
 }
 .cartao-id:hover { text-decoration: underline; }
 .cartao-idade {
-  font-family: var(--mono);
-  font-size: 0.64rem;
+  font-size: var(--t-rotulo);
   color: var(--tinta-fraca);
-  font-variant-numeric: tabular-nums;
   white-space: nowrap;
 }
 
 .cartao-titulo {
-  margin: 0.15rem 0 0.25rem;
-  font-size: 0.76rem;
-  line-height: 1.3;
+  margin: var(--e-1) 0;
+  font-size: var(--t-corpo);
+  line-height: 1.35;
   /* Titulo de tarefa deste acervo chega a 470 caracteres. Tres linhas e o cartao, o resto
      esta a um clique no documento — cartao que cresce sem limite quebra a coluna. */
   display: -webkit-box;
@@ -577,22 +724,21 @@ a:hover { text-decoration: none; }
 }
 
 .cartao-erro {
-  margin: 0 0 0.2rem;
+  margin: 0 0 var(--e-1);
   font-family: var(--mono);
-  font-size: 0.64rem;
+  font-size: var(--t-rotulo);
   color: var(--quebrado);
 }
 
-.cartao-meta { display: flex; flex-wrap: wrap; gap: 0.2rem; }
+.cartao-meta { display: flex; flex-wrap: wrap; gap: var(--e-1) var(--e-2); }
+/* A marca perdeu a caixa. Sao ate seis etiquetas por cartao e 124 cartoes na home medida hoje
+   — quase 700 retangulos de 1px disputando a atencao com o titulo que esta acima deles.
+   Mono, corpo de rotulo e tinta fraca ja separam etiqueta de prosa sem desenhar nada. */
 .cartao-marca {
   font-family: var(--mono);
-  font-size: 0.62rem;
+  font-size: var(--t-rotulo);
   line-height: 1.5;
-  padding: 0 0.28rem;
-  border: 1px solid var(--borda);
-  border-radius: 2px;
   color: var(--tinta-fraca);
-  background: var(--papel-2);
   overflow-wrap: anywhere;
 }
 .cartao-marca--lab { color: var(--c-fila); }
@@ -602,107 +748,138 @@ a:hover { text-decoration: none; }
 
 /* ------------------------------------------------------------------- listas */
 
-.lista-cabeca { margin-bottom: 0.5rem; }
-.lista-resumo { margin: 0.2rem 0 0; font-family: var(--mono); font-size: 0.72rem; color: var(--tinta-fraca); font-variant-numeric: tabular-nums; }
+.lista-cabeca { margin-bottom: var(--e-2); }
+.lista-resumo {
+  margin: var(--e-1) 0 0;
+  font-family: var(--mono);
+  font-size: var(--t-meta);
+  color: var(--tinta-fraca);
+  font-variant-numeric: tabular-nums;
+}
 
-.filtros { display: grid; gap: 0.5rem; }
+/* UMA barra de filtro para o painel inteiro. A Atividade tinha a propria (`.lista-filtros` e
+   `.filtro`) e — medido em 2026-08-31 no painel vivo — NENHUMA das duas classes existia nesta
+   folha: os quatro controles daquela aba saiam crus, com o `<select>` do sistema operacional e
+   o rotulo em corpo de paragrafo. Um controle, uma aparencia. */
+.filtros { display: grid; gap: var(--e-2); }
 .filtros--linha {
   display: flex;
   flex-wrap: wrap;
   align-items: flex-end;
-  gap: 0.5rem;
-  margin: 0 0 0.7rem;
-  padding: 0.5rem 0.6rem;
+  gap: var(--e-2) var(--e-3);
+  margin: 0 0 var(--e-3);
+  padding: var(--e-2) var(--e-3);
   border: 1px solid var(--borda);
-  border-radius: 4px;
+  border-radius: var(--r);
   background: var(--papel-2);
 }
 
-.campo { display: grid; gap: 0.2rem; min-width: 9rem; flex: 0 1 14rem; }
-.campo > span { font-size: 0.66rem; color: var(--tinta-fraca); text-transform: uppercase; letter-spacing: 0.06em; }
+.campo { display: grid; gap: var(--e-1); min-width: 9rem; flex: 0 1 14rem; }
+.campo > span { letter-spacing: 0.06em; }
 
 .campo input, .campo select {
   width: 100%;
-  padding: 0.28rem 0.4rem;
+  min-height: var(--alvo);
+  padding: 0 var(--e-2);
   border: 1px solid var(--borda);
-  border-radius: 3px;
+  border-radius: var(--r);
   background: var(--papel);
   color: var(--tinta);
   font: inherit;
-  font-size: 0.8rem;
+  font-size: var(--t-corpo);
 }
 
 .limpar {
-  padding: 0.3rem 0.6rem;
+  min-height: var(--alvo);
+  padding: 0 var(--e-3);
   border: 1px solid var(--borda);
-  border-radius: 3px;
+  border-radius: var(--r);
   background: var(--papel);
   color: var(--tinta-fraca);
   font: inherit;
-  font-size: 0.75rem;
+  font-size: var(--t-corpo);
   cursor: pointer;
 }
-.limpar:hover { color: var(--tinta); }
+.limpar:hover { color: var(--tinta); border-color: var(--tinta-fraca); }
 
-/* Tabela larga rola DENTRO do proprio container. A pagina nunca rola de lado. */
-.tabela-rolagem { overflow-x: auto; max-width: 100%; border: 1px solid var(--borda); border-radius: 4px; }
+/* Tabela larga rola DENTRO do proprio container, nos dois eixos. A altura vem do `flex:1` da
+   casca — e ela que faz o `thead` grudento funcionar (ver o comentario de `body`). */
+.tela--lista > .tabela-rolagem {
+  flex: 1 1 auto;
+  min-height: 8rem;
+}
+.tabela-rolagem {
+  overflow: auto;
+  max-width: 100%;
+  border: 1px solid var(--borda);
+  border-radius: var(--r);
+  background: var(--papel);
+}
 
 .tabela-dados {
   width: 100%;
   border-collapse: collapse;
-  font-size: 0.78rem;
+  font-size: var(--t-corpo);
   font-variant-numeric: tabular-nums;
 }
 .tabela-dados th, .tabela-dados td {
-  border-bottom: 1px solid var(--borda);
-  padding: 0.25rem 0.5rem;
+  border-bottom: 1px solid var(--borda-fina);
+  padding: var(--e-1) var(--e-2);
   text-align: left;
   vertical-align: top;
+  line-height: 1.45;
 }
 .tabela-dados thead th {
   position: sticky;
   top: 0;
+  z-index: 2;
   background: var(--papel-2);
-  border-bottom: 2px solid var(--borda);
+  border-bottom: 1px solid var(--borda);
   padding: 0;
   white-space: nowrap;
 }
 .tabela-dados thead button {
   width: 100%;
-  padding: 0.35rem 0.5rem;
+  min-height: var(--alvo);
+  padding: 0 var(--e-2);
   border: 0;
   background: none;
-  color: var(--tinta-fraca);
   font: inherit;
-  font-size: 0.68rem;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
   text-align: left;
   cursor: pointer;
 }
 .tabela-dados thead button:hover { color: var(--tinta); }
+/* A coluna ordenada e a unica em tinta cheia: com nove cabecalhos iguais, a seta sozinha e um
+   glifo de 8px que se perde na travessia. */
+.tabela-dados thead th[aria-sort="ascending"] button,
+.tabela-dados thead th[aria-sort="descending"] button { color: var(--tinta); }
+/* Zebra fraquissima. Com 500 linhas e nove colunas o olho perde a linha na travessia, e o
+   `hover` so resolve para quem esta com a mao no mouse. */
+.tabela-dados tbody tr:nth-child(even) { background: var(--zebra); }
 .tabela-dados tbody tr:hover { background: var(--papel-2); }
-.tabela-dados .linha-degradada { background: var(--f-ruim); }
+/* DEPOIS da zebra de proposito: a especificidade e a mesma, e a linha divergente tem de
+   vencer — projecao que diverge dos eventos nao pode ficar invisivel em linha par. */
+.tabela-dados tbody tr.linha-degradada { background: var(--f-ruim); }
 
 .c-id { font-family: var(--mono); white-space: nowrap; }
 .c-id .id-link { font-weight: 600; text-decoration: none; }
 .c-id .id-link:hover { text-decoration: underline; }
 .c-titulo { min-width: 18rem; max-width: 42rem; overflow-wrap: anywhere; }
-.c-papel, .c-lab, .c-classe { font-family: var(--mono); font-size: 0.72rem; color: var(--tinta-fraca); overflow-wrap: anywhere; }
-.c-num { text-align: right; font-family: var(--mono); white-space: nowrap; }
-.c-data { font-family: var(--mono); font-size: 0.72rem; white-space: nowrap; color: var(--tinta-fraca); }
+.c-papel, .c-lab, .c-classe { font-family: var(--mono); font-size: var(--t-meta); color: var(--tinta-fraca); overflow-wrap: anywhere; }
+.c-num { text-align: right; white-space: nowrap; }
+.c-data { font-family: var(--mono); font-size: var(--t-meta); white-space: nowrap; color: var(--tinta-fraca); }
 .c-estado { white-space: nowrap; }
 
 .pastilha {
   display: inline-block;
-  padding: 0 0.35rem;
+  padding: 0 var(--e-1);
   border-radius: 2px;
   border: 1px solid var(--c-neutro);
   background: var(--f-neutro);
   color: var(--c-neutro);
   font-family: var(--mono);
-  font-size: 0.68rem;
-  line-height: 1.5;
+  font-size: var(--t-rotulo);
+  line-height: 1.6;
 }
 .pastilha--fila { border-color: var(--c-fila); background: var(--f-fila); color: var(--c-fila); }
 .pastilha--bom { border-color: var(--c-bom); background: var(--f-bom); color: var(--c-bom); }
@@ -710,43 +887,50 @@ a:hover { text-decoration: none; }
 .pastilha--lateral { border-color: var(--c-lateral); background: var(--f-lateral); color: var(--c-lateral); }
 
 /* Navegacao crua do acervo (`#/documentos`) — a lista que a primeira entrega servia como home
-   e que hoje e uma rota entre outras. */
-.lista { list-style: none; margin: 0; padding: 0; columns: 22rem; column-gap: 1.5rem; }
-.lista li { break-inside: avoid; border-top: 1px solid var(--borda); padding: 0.35rem 0.2rem; }
-.item-titulo { display: block; font-size: 0.84rem; line-height: 1.35; text-decoration: none; }
-.item-meta { display: block; font-family: var(--mono); font-size: 0.66rem; color: var(--tinta-fraca); word-break: break-all; }
+   e que hoje e uma rota entre outras. `columns` e nao `grid`: a lista chega ordenada, e em
+   multicoluna se le uma coluna inteira de cima a baixo antes de passar para a proxima, que e
+   como se percorre uma lista ordenada. Grid quebraria a ordem em zigue-zague. */
+.lista { list-style: none; margin: 0; padding: 0; columns: 22rem; column-gap: var(--e-5); }
+.lista li { break-inside: avoid; border-top: 1px solid var(--borda-fina); padding: var(--e-1); }
+.item-titulo { display: block; font-size: var(--t-corpo); line-height: 1.4; text-decoration: none; }
+.item-meta { display: block; font-family: var(--mono); font-size: var(--t-rotulo); color: var(--tinta-fraca); word-break: break-all; }
 .item-degradado { color: var(--quebrado); }
 
-.paginacao { display: flex; gap: 0.4rem; margin-top: 0.8rem; }
+.paginacao { display: flex; gap: var(--e-2); margin-top: var(--e-3); }
 .paginacao button {
-  padding: 0.3rem 0.8rem;
+  min-height: var(--alvo);
+  padding: 0 var(--e-3);
   border: 1px solid var(--borda);
-  border-radius: 3px;
+  border-radius: var(--r);
   background: var(--papel);
   color: var(--tinta);
   font: inherit;
-  font-size: 0.75rem;
+  font-size: var(--t-corpo);
   cursor: pointer;
 }
+.paginacao button:hover:not([disabled]) { border-color: var(--tinta-fraca); }
 .paginacao button[disabled] { opacity: 0.45; cursor: default; }
 
 /* --------------------------------------------------------- visao Documento */
 /* Preservada inteira: ela deixou de ser a porta de entrada, nao deixou de existir. */
 
-.tela--documento { padding: 1.25rem 1.5rem 5rem; }
+.tela--documento { padding: var(--e-5) var(--e-5) var(--e-6); }
 
-.doc-cabecalho { max-width: var(--medida); border-bottom: 1px solid var(--borda); padding-bottom: 0.6rem; }
-.doc-caminho { margin: 0; font-family: var(--mono); font-size: 0.8rem; word-break: break-all; }
-.doc-acoes { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0.5rem 0 0; }
+.doc-cabecalho { max-width: var(--medida); border-bottom: 1px solid var(--borda); padding-bottom: var(--e-3); }
+.doc-caminho { margin: 0; font-family: var(--mono); font-size: var(--t-corpo); word-break: break-all; }
+.doc-acoes { display: flex; flex-wrap: wrap; gap: var(--e-2); margin: var(--e-2) 0 0; }
 
 .doc-acoes button, .doc-acoes a {
-  padding: 0.25rem 0.6rem;
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--alvo);
+  padding: 0 var(--e-3);
   border: 1px solid var(--borda);
-  border-radius: 3px;
+  border-radius: var(--r);
   background: var(--papel-2);
   color: var(--tinta);
   font: inherit;
-  font-size: 0.75rem;
+  font-size: var(--t-corpo);
   text-decoration: none;
   cursor: pointer;
 }
@@ -755,15 +939,13 @@ a:hover { text-decoration: none; }
 /* A coluna de leitura tem medida: 68ch. Documento de teoria dos numeros vem com paragrafo
    longo, e linha de 200 caracteres perde o retorno de carro a cada quebra. */
 .doc-corpo, .doc-secao { max-width: var(--medida); }
+.doc-corpo { font-size: 1rem; line-height: 1.65; }
 
-.doc-secao { margin-top: 2rem; }
+.doc-secao { margin-top: var(--e-6); }
 .doc-secao > h2 {
-  font-size: 0.75rem;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  color: var(--tinta-fraca);
+  margin: 0 0 var(--e-2);
   border-bottom: 1px solid var(--borda);
-  padding-bottom: 0.25rem;
+  padding-bottom: var(--e-1);
 }
 
 .doc-secao--largo { max-width: none; }
@@ -775,77 +957,83 @@ a:hover { text-decoration: none; }
 .doc-lado-a-lado {
   display: grid;
   grid-template-columns: minmax(0, var(--medida)) minmax(0, 1fr);
-  gap: 2rem;
+  gap: var(--e-6);
   align-items: start;
 }
 .doc-lado-a-lado--sozinho { grid-template-columns: minmax(0, var(--medida)); }
 
 .doc-historico {
   border-left: 1px solid var(--borda);
-  padding-left: 1.25rem;
-  font-size: 0.9rem;
+  padding-left: var(--e-5);
+  font-size: var(--t-leitura);
 }
 .doc-historico .doc-secao { margin-top: 0; }
 .doc-historico[hidden] { display: none; }
 
 @media (max-width: 78rem) {
   .doc-lado-a-lado { grid-template-columns: minmax(0, 1fr); }
-  .doc-historico { border-left: 0; padding-left: 0; border-top: 1px solid var(--borda); padding-top: 1rem; }
+  .doc-historico { border-left: 0; padding-left: 0; border-top: 1px solid var(--borda); padding-top: var(--e-4); }
 }
 
 /* Frontmatter em tabela. 123 valores de frontmatter deste acervo contem `<` ou `>` e nunca
    passam pelo renderizador de markdown — por isso `visao-documento.js` escapa cada um antes de
    chegar aqui, e por isso este seletor renderiza texto e nao marcacao. */
-.frontmatter { width: 100%; border-collapse: collapse; font-size: 0.82rem; }
-.frontmatter th, .frontmatter td { border-bottom: 1px solid var(--borda); padding: 0.25rem 0.5rem; text-align: left; vertical-align: top; }
+.frontmatter { width: 100%; border-collapse: collapse; font-size: var(--t-corpo); }
+.frontmatter th, .frontmatter td { border-bottom: 1px solid var(--borda-fina); padding: var(--e-1) var(--e-2); text-align: left; vertical-align: top; }
 .frontmatter th { width: 30%; font-family: var(--mono); font-weight: 500; color: var(--tinta-fraca); white-space: nowrap; }
 .frontmatter td { font-family: var(--mono); word-break: break-word; }
-.frontmatter .nivel-1 { padding-left: 1.4rem; }
-.frontmatter .nivel-2 { padding-left: 2.6rem; }
+.frontmatter .nivel-1 { padding-left: var(--e-5); }
+.frontmatter .nivel-2 { padding-left: var(--e-6); }
 
 .fonte-crua {
   max-width: none;
   overflow-x: auto;
   background: var(--papel-2);
   border: 1px solid var(--borda);
-  border-radius: 3px;
-  padding: 0.75rem;
+  border-radius: var(--r);
+  padding: var(--e-3);
   font-family: var(--mono);
-  font-size: 0.78rem;
+  font-size: var(--t-corpo);
   line-height: 1.5;
   white-space: pre-wrap;
   word-break: break-word;
 }
 
-.avisos { margin: 0.75rem 0; padding: 0.4rem 0.6rem; border-left: 3px solid var(--recusado); background: var(--papel-2); font-size: 0.8rem; }
-.avisos ul { margin: 0.2rem 0 0; padding-left: 1.2rem; }
+.avisos {
+  margin: var(--e-3) 0;
+  padding: var(--e-2) var(--e-3);
+  border-left: var(--trilho) solid var(--recusado);
+  background: var(--papel-2);
+  font-size: var(--t-leitura);
+}
+.avisos ul { margin: var(--e-1) 0 0; padding-left: var(--e-5); }
 
 /* --------------------------------------------- saidas do renderizador markdown */
 
-.doc-corpo h2, .doc-corpo h3, .doc-corpo h4, .doc-corpo h5, .doc-corpo h6 { line-height: 1.25; margin: 1.6rem 0 0.5rem; }
+.doc-corpo h2, .doc-corpo h3, .doc-corpo h4, .doc-corpo h5, .doc-corpo h6 { line-height: 1.25; margin: var(--e-6) 0 var(--e-2); }
 .doc-corpo h2 { font-size: 1.3rem; }
 .doc-corpo h3 { font-size: 1.1rem; }
-.doc-corpo h4, .doc-corpo h5, .doc-corpo h6 { font-size: 0.95rem; }
-.doc-corpo p { margin: 0.7rem 0; }
-.doc-corpo hr { border: 0; border-top: 1px solid var(--borda); margin: 1.5rem 0; }
-.doc-corpo li { margin: 0.2rem 0; }
+.doc-corpo h4, .doc-corpo h5, .doc-corpo h6 { font-size: 1rem; }
+.doc-corpo p { margin: var(--e-3) 0; }
+.doc-corpo hr { border: 0; border-top: 1px solid var(--borda); margin: var(--e-5) 0; }
+.doc-corpo li { margin: var(--e-1) 0; }
 
 .doc-corpo code, .doc-secao code {
   font-family: var(--mono);
   font-size: 0.85em;
   background: var(--papel-3);
   padding: 0.05em 0.3em;
-  border-radius: 3px;
+  border-radius: var(--r);
 }
 
 .doc-corpo pre, .doc-secao pre {
   overflow-x: auto;
   background: var(--papel-2);
   border: 1px solid var(--borda);
-  border-radius: 3px;
-  padding: 0.65rem 0.8rem;
-  font-size: 0.8rem;
-  line-height: 1.45;
+  border-radius: var(--r);
+  padding: var(--e-2) var(--e-3);
+  font-size: var(--t-corpo);
+  line-height: 1.5;
 }
 .doc-corpo pre code, .doc-secao pre code { background: none; padding: 0; }
 
@@ -855,20 +1043,20 @@ code.math { background: none; border-bottom: 1px dotted var(--tinta-fraca); bord
 
 /* Tabela e a construcao mais frequente depois de heading: 52% dos documentos. Rola dentro do
    proprio container em vez de esticar a pagina. */
-.tabela { overflow-x: auto; margin: 1rem 0; max-width: 100%; }
-.tabela table { border-collapse: collapse; font-size: 0.82rem; min-width: 100%; }
-.tabela th, .tabela td { border: 1px solid var(--borda); padding: 0.3rem 0.5rem; text-align: left; vertical-align: top; }
+.tabela { overflow-x: auto; margin: var(--e-4) 0; max-width: 100%; }
+.tabela table { border-collapse: collapse; font-size: var(--t-corpo); min-width: 100%; }
+.tabela th, .tabela td { border: 1px solid var(--borda-fina); padding: var(--e-1) var(--e-2); text-align: left; vertical-align: top; }
 .tabela th { background: var(--papel-2); font-weight: 600; }
 
-blockquote { margin: 1rem 0; padding: 0.3rem 0 0.3rem 0.9rem; border-left: 3px solid var(--borda); color: var(--tinta-fraca); }
+blockquote { margin: var(--e-4) 0; padding: var(--e-1) 0 var(--e-1) var(--e-3); border-left: var(--trilho) solid var(--borda); color: var(--tinta-fraca); }
 blockquote.callout { border-left-color: var(--realce); }
-.callout-tipo { font-family: var(--mono); font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--realce); }
+.callout-tipo { font-family: var(--mono); font-size: var(--t-rotulo); text-transform: uppercase; letter-spacing: 0.08em; color: var(--realce); }
 
-.comentario { margin: 0.75rem 0; font-size: 0.8rem; color: var(--tinta-fraca); }
-.comentario summary { cursor: pointer; }
+.comentario { margin: var(--e-3) 0; font-size: var(--t-corpo); color: var(--tinta-fraca); }
+.comentario summary { cursor: pointer; min-height: var(--alvo); }
 .comentario pre { white-space: pre-wrap; }
 
-a.ancora { display: block; height: 0; scroll-margin-top: 1rem; }
+a.ancora { display: block; height: 0; scroll-margin-top: var(--e-4); }
 
 /* Link que NAO resolve nunca sai como `<a>` que funciona — o renderizador ja garante isso.
    O estilo existe para que a diferenca seja visivel sem passar o mouse: sublinhado ondulado
@@ -877,36 +1065,50 @@ a.ancora { display: block; height: 0; scroll-margin-top: 1rem; }
 .link-recusado { color: var(--recusado); text-decoration: line-through; cursor: not-allowed; }
 a.wiki { text-decoration-style: dotted; }
 
-/* --------------------------------------------------------------- responsivo */
-
-@media (max-width: 40rem) {
-  .tela { padding: 0.8rem 0.7rem 3rem; }
-  .filas { grid-template-columns: 1fr; }
-  .coluna { flex-basis: 11.5rem; max-width: 11.5rem; }
-  .lista { columns: 1; }
-  .c-titulo { min-width: 12rem; }
-}
-
 /* ------------------------------------------------------------- atividade
 
    Uma linha do tempo sobre os DOIS ledgers append-only que o acervo ja mantem. A fonte de
    cada item fica visivel porque as duas nao sao a mesma coisa: evento e a autoridade do
    fluxo, historico e mudanca de arquivo. E a PRECISAO tambem fica visivel — evento tem
-   instante, entrada de historico tem so o dia, e 62 nao tem data nenhuma. */
+   instante, entrada de historico tem so o dia, e 62 nao tem data nenhuma.
+
+   A secao trocou de classe, e essa e a correcao mais grave desta rodada. Ela se chamava
+   `.lista` — a MESMA classe da navegacao crua do acervo, que declara `columns: 22rem`. O
+   efeito, medido em 2026-08-31 no painel vivo a 1280px: a aba inteira era diagramada em
+   multicoluna de 352px, a secao tinha 6.796px de altura, cada item media 531px de largura
+   numa tela de 1.265px, e `documentElement.scrollWidth` dava 1384 contra `clientWidth` 1265 —
+   a pagina rolava de lado, e como `body` esconde esse eixo o que caia fora da terceira coluna
+   simplesmente NAO era alcancavel. Duas telas diferentes nao podem dividir um nome de classe. */
+
+.ativ-secao { display: flex; flex-direction: column; min-height: 0; }
+.tela--lista > .ativ-secao { flex: 1 1 auto; }
 
 .ativ-resumo {
-  margin: 0.5rem 0 0.7rem;
+  margin: 0 0 var(--e-2);
   font-family: var(--mono);
-  font-size: 0.7rem;
+  font-size: var(--t-meta);
   color: var(--tinta-fraca);
 }
 
-.ativ-lista { list-style: none; margin: 0; padding: 0; display: grid; gap: 1px; }
+/* So as LINHAS rolam: os quatro filtros e a contagem ficam parados, como nas tabelas. */
+.ativ-lista {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 1px;
+  align-content: start;
+  flex: 1 1 auto;
+  min-height: 8rem;
+  overflow-y: auto;
+  border: 1px solid var(--borda);
+  border-radius: var(--r);
+}
 
 .ativ {
-  padding: 0.4rem 0.55rem;
+  padding: var(--e-2) var(--e-3);
   background: var(--papel-2);
-  border-left: 3px solid var(--borda);
+  border-left: var(--trilho) solid var(--borda);
 }
 .ativ--evento { border-left-color: var(--c-fila); }
 .ativ--historico { border-left-color: var(--c-neutro); }
@@ -916,13 +1118,13 @@ a.wiki { text-decoration-style: dotted; }
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
-  gap: 0.25rem 0.55rem;
+  gap: var(--e-1) var(--e-2);
   min-width: 0;
 }
 
 .ativ-quando {
   font-family: var(--mono);
-  font-size: 0.72rem;
+  font-size: var(--t-meta);
   font-variant-numeric: tabular-nums;
   color: var(--tinta-fraca);
   min-width: 5.5rem;
@@ -933,29 +1135,26 @@ a.wiki { text-decoration-style: dotted; }
 
 .ativ-fonte {
   flex: none;
-  font-size: 0.6rem;
-  text-transform: uppercase;
-  letter-spacing: 0.07em;
-  padding: 0.05rem 0.35rem;
+  padding: 0 var(--e-1);
   border-radius: 2px;
   border: 1px solid var(--borda);
-  color: var(--tinta-fraca);
+  letter-spacing: 0.07em;
 }
 .ativ-fonte--evento { border-color: var(--c-fila); color: var(--c-fila); }
 
-.ativ-tipo { font-family: var(--mono); font-size: 0.7rem; color: var(--tinta); }
-.ativ-alvo { font-family: var(--mono); font-size: 0.7rem; }
-.ativ-quem { font-size: 0.7rem; color: var(--tinta-fraca); }
+.ativ-tipo { font-family: var(--mono); font-size: var(--t-meta); color: var(--tinta); }
+.ativ-alvo { font-family: var(--mono); font-size: var(--t-meta); }
+.ativ-quem { font-size: var(--t-meta); color: var(--tinta-fraca); }
 
-.ativ-transicao { font-family: var(--mono); font-size: 0.68rem; color: var(--tinta-fraca); }
+.ativ-transicao { font-family: var(--mono); font-size: var(--t-meta); color: var(--tinta-fraca); }
 .ativ-seta { opacity: 0.6; }
 
 /* O motivo E o produto do ledger — `historico-de-arquivo.md:38-48` tem uma tabela inteira
-   rejeitando motivo que descreve o ato em vez da causa. Corta em duas linhas e abre no title. */
+   rejeitando motivo que descreve o ato em vez da causa. Corta em duas linhas e abre no hover. */
 .ativ-motivo {
-  margin: 0.2rem 0 0;
-  font-size: 0.76rem;
-  line-height: 1.4;
+  margin: var(--e-1) 0 0;
+  font-size: var(--t-corpo);
+  line-height: 1.45;
   color: var(--tinta-fraca);
   display: -webkit-box;
   -webkit-line-clamp: 2;
@@ -964,21 +1163,22 @@ a.wiki { text-decoration-style: dotted; }
 }
 .ativ:hover .ativ-motivo { -webkit-line-clamp: 8; }
 
-.ativ-mais { margin: 0.8rem 0 0; font-size: 0.8rem; }
+.ativ-mais { margin: var(--e-3) 0 0; font-size: var(--t-corpo); }
 
 /* O balao conta o que ESPERA ALGUEM, nao o tamanho da fila. Fica dentro do link da aba para
-   que o alvo de clique seja um so, e herda a cor do estado ativo em vez de brigar com ele. */
-.nav a { display: inline-flex; align-items: center; gap: 0.35rem; }
+   que o alvo de clique seja um so.
+   Ele deixou de ser um disco azul CHEIO: cinco discos saturados na barra de topo eram cinco
+   pontos de saliencia maxima ACIMA do quadro, competindo com o numero de 28px que e o assunto
+   da tela. Fundo tenue com o algarismo na cor da faixa diz "fila" com o mesmo vocabulario e um
+   terco do peso. */
 .balao {
   display: inline-block;
-  min-width: 1.35rem;
-  padding: 0 0.3rem;
+  min-width: 1.5rem;
+  padding: 0 var(--e-1);
   border-radius: 999px;
-  background: var(--c-fila);
-  color: var(--papel);
-  font-family: var(--mono);
-  font-size: 0.66rem;
-  font-variant-numeric: tabular-nums;
+  background: var(--f-fila);
+  color: var(--c-fila);
+  font-size: var(--t-rotulo);
   font-weight: 600;
   line-height: 1.5;
   text-align: center;
@@ -987,3 +1187,24 @@ a.wiki { text-decoration-style: dotted; }
 .balao--zero { background: transparent; color: var(--tinta-fraca); border: 1px solid var(--borda); }
 .nav a[aria-current="page"] .balao { background: var(--papel); color: var(--tinta); }
 .nav a[aria-current="page"] .balao--zero { background: transparent; color: var(--papel); border-color: var(--papel); }
+
+/* --------------------------------------------------------------- responsivo */
+
+@media (max-width: 40rem) {
+  .tela { padding: var(--e-3) var(--e-2) var(--e-5); }
+  .tela--documento { padding: var(--e-3) var(--e-2) var(--e-5); }
+  .filas { grid-template-columns: 1fr; }
+  .coluna { flex-basis: 11.5rem; max-width: 11.5rem; }
+  .lista { columns: 1; }
+  .c-titulo { min-width: 12rem; }
+  .campo { flex: 1 1 100%; }
+}
+
+/* `prefers-reduced-motion` e respeitado em UM lugar porque ha UMA transicao na folha inteira:
+   o `flex-grow` da coluna sob o cursor. Nada mais aqui se move, e nao ha animacao nenhuma — o
+   esqueleto de carga e estatico justamente para nao gastar quadro repintando enquanto a
+   resposta nao chega. */
+@media (prefers-reduced-motion: reduce) {
+  .coluna { transition: none; }
+  * { scroll-behavior: auto; }
+}

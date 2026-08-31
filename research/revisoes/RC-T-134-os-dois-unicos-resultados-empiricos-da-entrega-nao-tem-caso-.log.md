@@ -17,3 +17,4 @@ Append-only. Protocolo: `research/governanca/protocolos/historico-de-arquivo.md`
 | # | data | papel | origem | tipo_mudanca | motivo | digest_depois |
 |--:|------|-------|--------|--------------|--------|---------------|
 | 1 | 2026-08-31 | revisor-critico | T-134 | criacao | parecer RC-T-134 criado para T-134 por agente-3 | ab908cf06e44 |
+| 2 | 2026-08-31 | revisor-critico | T-134 | correcao | corpo do parecer preenchido pelo revisor-critico na rodada de T-134: 2 achados bloqueantes, 2 maiores, explicacao rival e nota sobre a recusa da proposta 1 | 1982732e886c |

@@ -17,3 +17,4 @@ Append-only. Protocolo: `research/governanca/protocolos/historico-de-arquivo.md`
 | # | data | papel | origem | tipo_mudanca | motivo | digest_depois |
 |--:|------|-------|--------|--------------|--------|---------------|
 | 1 | 2026-08-31 | sistema | RC-T-128, achado 1, reproduzido em raiz temporaria | criacao | achado em RC-T-128, achado 1, reproduzido em raiz temporaria: a guarda pos-escrita de migrar.js promote nunca dispara: validateResearch RETORNA o veredito e o retorno e descartado, entao promocao que deixa o repositorio invalido nao e desfeita | 29197e7d82b4 |
+| 2 | 2026-08-31 | revisor-critico | RC-T-128 | extensao | corpo preenchido pelo revisor-critico de T-128: enunciado, ganho, custo, criterio de morte, busca de duplicata e a nota de forcamento do roteamento | ef0733745ed2 |

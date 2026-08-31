@@ -12,7 +12,7 @@ atualizado_em: 2026-08-31
 **Gerado por** `node research/ferramentas/oportunidades.js fila`. Não editar à mão:
 divergência entre esta projeção e os documentos é defeito da projeção.
 
-Total: 533.
+Total: 534.
 
 A coluna **evidência** compara os digests de `medido_em` com os arquivos no disco de
 hoje: `ok` = intacta, `movida` = o que a oportunidade mediu mudou depois de ela ser
@@ -248,6 +248,7 @@ não aferível por declaração. `movida` bloqueia a triagem até alguém reler 
 | OP-532 | `registro` | aberta | — | T-131 | 2026-08-31 | [[research/oportunidades/OP-532-a-projecao-publica-quando-a-leitura-do-legado-pode-cair-10-d]] |
 | OP-533 | `registro` | aberta | — | T-131 | 2026-08-31 | [[research/oportunidades/OP-533-presente-em-e-graph-reconciliacao-existem-no-graph-json-desd]] |
 | OP-534 | `defeito` | aberta | — | T-131, parecer RC-T-131 achado 1 | 2026-08-31 | [[research/oportunidades/OP-534-prova-contexto-md-declara-exclusoes-vazia-enquanto-o-bundle-]] |
+| OP-535 | `registro` | aberta | — | T-134, proposta 3 do executor, confirmada por agente-3 | 2026-08-31 | [[research/oportunidades/OP-535-o-ramo-a-do-criterio-de-morte-de-t-134-nunca-teve-poder-disc]] |
 
 ## Aceitas
 

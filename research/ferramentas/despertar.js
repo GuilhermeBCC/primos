@@ -20,7 +20,7 @@
 
 const fs = require("node:fs");
 const path = require("node:path");
-const { ESTADOS_DE_VEREDITO, PRIORIDADE_PADRAO, diretorioLeaseVeredito, listTasks, readTask, transitionTask } = require("./tarefas");
+const { ESTADOS_DE_VEREDITO, MONTAGEM_TTL_MS, PRIORIDADE_PADRAO, diretorioLeaseVeredito, listTasks, readTask, transitionTask } = require("./tarefas");
 const { pareceresEm } = require("./revisao-critica");
 const { planejar } = require("./planejar");
 const { ler: lerLabs, semTarefaViva } = require("./labs");
@@ -278,8 +278,6 @@ const FAIXAS_DE_EXECUCAO = new Set(["criada", "contexto_pendente", "montando_con
 //
 // Expirar NAO rouba: a tarefa volta a ser oferecida, o dono original continua elegivel, e
 // nenhum trabalho e apagado — o bundle parcial fica onde esta.
-const MONTAGEM_TTL_MS = 4 * 60 * 60 * 1000;
-
 function montagemViva(tarefa, agora) {
   if (!tarefa.ator_montagem_em_curso) return false;
   const inicio = Date.parse(tarefa.inicio_montagem_em_curso || "");
@@ -711,7 +709,9 @@ function selecionar(root, ator, options = {}) {
       // OP-222: `montando_contexto` nao usa claim lease, mas a entrada na faixa ja grava o
       // ator. Um segundo ator nao pode receber a mesma pasta em montagem; o ator original
       // continua elegivel para retomar depois de uma interrupcao.
-      if (faixa.estado === "montando_contexto" && montagemViva(tarefa, agora) && tarefa.ator_montagem_em_curso !== ator) {
+      const retomadaMontagemExpirada = faixa.estado === "montando_contexto"
+        && Boolean(tarefa.ator_montagem_em_curso) && !montagemViva(tarefa, agora);
+      if (faixa.estado === "montando_contexto" && !retomadaMontagemExpirada && montagemViva(tarefa, agora) && tarefa.ator_montagem_em_curso !== ator) {
         recusadas.push({ id: tarefa.id, motivo: `montagem em curso por ${tarefa.ator_montagem_em_curso} desde ${tarefa.inicio_montagem_em_curso || "data desconhecida"}; ${ator} nao pode montar concorrentemente a mesma tarefa. A posse expira em ${MONTAGEM_TTL_MS / 3600000}h e a pasta volta a ser oferecida` });
         // `registrarRecusa` faltava aqui, e era a UNICA das cinco recusas vizinhas sem ele.
         // A consequencia media: `montando_contexto` nao usa claim lease, entao nao ha
@@ -808,7 +808,8 @@ function selecionar(root, ator, options = {}) {
           arquivo_do_papel: arquivoDePapel(papel),
           pasta: `${root.split(path.sep).join("/")}/${tarefa.id}`,
           estado_atual: tarefa.status,
-          proximo_estado: faixa.proximo,
+          proximo_estado: retomadaMontagemExpirada ? "montando_contexto" : faixa.proximo,
+          ...(retomadaMontagemExpirada ? { retomada_montagem_em: new Date(agora).toISOString() } : {}),
           ...(leaseVeredito ? { lease_veredito_token: leaseVeredito.token } : {}),
           ...(jaEscritos.length ? { parecer_ja_escrito: jaEscritos.map((p) => ({ arquivo: p.arquivo, severidade: p.severidade, ...(p.ator ? { ator: p.ator } : {}) })) } : {}),
           ...(tentativasSemProgresso.length ? { tentativas_sem_progresso: tentativasSemProgresso } : {}),
@@ -1054,6 +1055,7 @@ async function despertar(options = {}) {
         reason: `despertar de ${ator}: ${ordem.porque}`,
         ator,
         claimTtlMs: options.ttlMs,
+        ...(ordem.retomada_montagem_em ? { at: ordem.retomada_montagem_em } : {}),
       });
       ordem.estado_atual = r.state.status;
       if (r.claimLease) ordem.lease_token = r.claimLease.token;
@@ -1066,7 +1068,7 @@ async function despertar(options = {}) {
       // candidata: exclui apenas a pasta perdida e volta ao seletor, preservando a recusa.
       // Outras portas (PROPOSTAS_PENDENTES, separacao, bundle) continuam devolvendo a ordem
       // original com diagnostico, porque exigem uma acao nela e nao uma candidata diferente.
-      if (codigo !== "INVALID_TRANSITION" || options.tarefa) {
+      if (!new Set(["INVALID_TRANSITION", "MONTAGEM_AINDA_VIVA"]).has(codigo) || options.tarefa) {
         ordem.reserva_recusada = { codigo, estado_alvo: ordem.proximo_estado, motivo: e.message };
         break;
       }

@@ -5,7 +5,7 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 alvo: research/governanca/FLUXO.md
 criado_em: 2026-08-04
-atualizado_em: 2026-08-04
+atualizado_em: 2026-08-31
 ---
 
 # Histórico — FLUXO.md
@@ -23,3 +23,4 @@ Append-only. Protocolo: `research/governanca/protocolos/historico-de-arquivo.md`
 | 5 | 2026-08-15 | arquiteto | revisao adversarial da sessao, achado 3 | correcao | a lista de decisoes validas da integracao mantinha escalate_to_owner, que DEC-004 removeu e revisor-integrador.md e PAPEIS.md ja nao listam - resto de propagacao achado pela revisao adversarial de 2026-08-14 | be3e246dbb54 |
 | 6 | 2026-08-25 | arquiteto | aposentadoria de montador-contexto, 2026-08-25 | consolidacao | aposentadoria do papel montador-contexto em 2026-08-25: montagem virou etapa 0 do agente-cientifico e este documento foi alinhado ao fluxo sem remover o registro historico do papel anterior | 8f2b306609ce |
 | 7 | 2026-08-26 | arquiteto | revisao critica da aposentadoria de montador-contexto, 2026-08-26 | correcao | revisao critica da mudanca de 2026-08-25 achou 14 defeitos, 2 bloqueantes: a guarda nova barrava o julgador so em contexto_pronto enquanto o bundle e congelado inteiro em montando_contexto, e a recusa de concorrencia nao gravava tentativa, deixando T-078 orfa sem lease, sem expiracao e sem escalada; a medicao citada para aposentar o papel (12 em contexto_pendente contra zero em contexto_pronto) mediu um despejo administrativo de 2,2s e nao o custo do handoff, e o controle compensatorio atribuido ao revisor-critico nao existia em documento nenhum | 0ba0783dcc55 |
+| 8 | 2026-08-31 | arquiteto | OP-514 / OP-523 / OP-524 | correcao | a tabela ainda enviava ao diretor duas ordens sem transicao, regra retirada por OP-514, e atribuía montagem somente ao primeiro entrante, tornando invisivel a posse reatribuida apos expiracao; alinhada ao esgotamento por guardas e ao dono vigente | bb255c294d5e |

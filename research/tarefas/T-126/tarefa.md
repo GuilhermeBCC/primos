@@ -4,14 +4,14 @@ tipo_documento: operacao.tarefa
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tarefa_id: T-126
-estado_operacional: resultado_entregue
+estado_operacional: em_revisao
 papel: agente-cientifico
 lab: LAB-SATO-TATE-VERTICAL-CLIQUES
 classe: migracao
 prioridade: 1
 criterio_de_morte: (a) MEDICAO NOVA: se qualquer uma das quatro secoes ausentes so puder ser preenchida rodando experimento que ainda nao existe no repositorio, a tarefa FALHA por criterio proprio e declara QUAL secao e por que — porque entao "completar dossie" nao e trabalho de redacao e a estimativa para os 69 muda de natureza. (b) DIVERGENCIA: se, depois de completo, `node research/ferramentas/migrar.js compare-claim --claim C-074` deixar de devolver `ok: true`, o dossie passou a divergir do legado e o conserto nao vale. (c) CLASSIFICACAO INVENTADA: se completar exigir atribuir `rigor`, `estado_epistemico` ou `originalidade` que nenhuma medicao sustenta, a tarefa para e registra — atribuir classificacao sem lastro e o que a fase `preparada` existe para impedir.
 criado_em: 2026-08-31T20:51:14.899Z
-atualizado_em: 2026-08-31T21:07:55.137Z
+atualizado_em: 2026-08-31T21:29:49.754Z
 ---
 
 # T-126 — piloto: completar o dossie de C-074 as 7 secoes do schema e medir quanto custa, para dimensionar os outros 69

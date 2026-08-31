@@ -5,7 +5,7 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: residuo-de-conserto
-estado: aberta
+estado: encerrada
 origem: T-124 (agente-1, agente-cientifico etapa 0, despertar de 2026-08-31T21:05:31Z)
 papel_alvo: diretor
 medido_em:
@@ -126,4 +126,13 @@ outra — a coincidencia mede o defeito, nao o duplica de proposito.
 
 ## Decisão
 
-<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+**Encerrada em 2026-08-31, consolidando `OP-524` e sem pesquisa nova.** Foi escolhida a
+autoaresta guardada `montando_contexto → montando_contexto`, emitida pelo despertar ao reservar
+uma posse com mais de quatro horas. A lease de mutação serializa retomadores; a porta recusa a
+autoaresta dentro da janela e o evento novo alimenta tanto o dono quanto o início projetados.
+
+O teste `OP-523/OP-524` cobre os dois lados exigidos pelas duplicatas: depois da expiração,
+`novo-dono` vira `ator_montagem_em_curso`, um terceiro deixa de receber a pasta e o novo dono
+assina `contexto_pronto`; dentro da janela, o terceiro continua recebendo
+`SEPARACAO_VIOLADA`. O bundle parcial não é apagado. `OP-524` permanece encerrada como
+duplicata e seu critério inverso foi incorporado nesta regressão.

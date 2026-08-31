@@ -4,7 +4,7 @@ tipo_documento: governanca.protocolo
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 criado_em: 2026-08-04
-atualizado_em: 2026-08-26
+atualizado_em: 2026-08-31
 ---
 
 # Fluxo Documental de Ponta a Ponta
@@ -40,10 +40,10 @@ estava incompleta até 2026-08-26: faltavam `devolvida` — que é a **primeira*
 | 5 | `executando` | o papel escrito na tarefa — execução abandonada, lease expirada; readquira e retome |
 | 6 | `reivindicada` | o papel escrito na tarefa — reivindicada e abandonada; readquira e execute |
 | 7 | `contexto_pronto` | o papel escrito na tarefa (`agente-cientifico`) |
-| 8 | `montando_contexto` | o mesmo papel, e **só o ator que entrou na faixa**: a montagem pertence a quem a começou |
+| 8 | `montando_contexto` | o mesmo papel, e **só o dono vigente**: quem entrou na faixa ou quem registrou a reentrada após 4 h de posse expirada |
 | 9 | `criada` | o mesmo papel escrito na tarefa: montar é a etapa 0 dele |
 | 10 | `contexto_pendente` | idem |
-| 11 | dois atores receberam a mesma ordem e o estado não mudou | `diretor` — decompor ou reescopar |
+| 11 | as guardas de separação provam que não sobrou ator elegível | `diretor` — gerar o subator vinculado; ordens servidas sem transição são telemetria, não prova de bloqueio |
 | 12 | há tarefa `bloqueada` | `diretor` |
 | 13 | falha que o lab ainda não absorveu | `diretor` — registrar técnica descartada |
 | 14 | lab aberto sem tarefa viva | `diretor` — formular objeto e traçar plano |

@@ -15,12 +15,18 @@ const { parseRegistryFile } = require("../../lib/registry-parser");
 const { agoraLocal, dataLocal, parseMarkdownFile } = require("./metadata");
 const { parseOwnershipFile, ownershipByEntity, sha256File, validateOwnership } = require("./propriedade");
 const { caminhoLegado, relativoLegado } = require("../../lib/legado");
+const { appendHistory } = require("./historico");
+const { bloqueios } = require("./revisao-critica");
 const { createHistory } = require("./historico");
 const { STATEMENT_TYPES, SUPPORT_MODES } = require("./validar");
 
 const EPISTEMIC = { CONFIRMED: "confirmado_no_escopo", PARTIAL: "apoiado_parcialmente", RETRACTED: "retratado" };
 const ORIGINALITY = new Set(["nao_avaliada", "conhecida", "reconstrucao_independente", "adjacente", "candidata_original", "originalidade_aprovada"]);
 const RIGOR = new Set(["R0", "R1", "R2", "R3", "R4"]);
+// `legado` nao e promovivel: entidade que nunca foi preparada nao tem dossie para receber
+// autoridade. `migrada` tampouco: promover o que ja esta promovido esconderia erro de quem
+// chamou em vez de reporta-lo.
+const PROMOVIVEIS = new Set(["preparada", "validada"]);
 
 function migrationError(code, message) { const error = new Error(message); error.code = code; return error; }
 function hashText(text) { return crypto.createHash("sha256").update(text, "utf8").digest("hex"); }
@@ -233,6 +239,103 @@ function prepareRetraction(options) {
   return { ok: true, retractionId, classe: options.classe, phase: "preparada", destination: relative, claimsAtingidos: alvos };
 }
 
+// PROMOVER — o ato central da migracao, e o unico que nao tinha ferramenta.
+//
+// Medido em ato por `T-126` (2026-08-31): `migrar.js` tinha `prepare-claim`,
+// `prepare-retraction` e `compare-claim`, e NADA que mudasse a coluna `Fase`. As tres rotas
+// que escrevem em `propriedade.md` — duas aqui e uma em `preparar-linhagem.js` — sao todas de
+// INSERCAO e todas gravam `preparada`. Promover so seria possivel editando o ledger canonico a
+// mao: sem portao, sem registro proprio, e sem nada que impedisse promover um dossie divergente.
+//
+// AS DUAS COLUNAS ANDAM JUNTAS, e nao e detalhe de formatacao. `propriedade.js` valida que fase
+// `migrada` exige `origem_atual: research` (`researchOwned` / `expectedOrigin`); mudar so a fase
+// derruba o validador na linha seguinte. Promover e transferir AUTORIDADE, e sao as duas celulas
+// juntas que declaram isso.
+//
+// QUATRO PORTOES, cada um pelo erro que impede:
+//   1. fase de origem — promover o que ja e `migrada`, ou o que ainda e `legado`, nao e promover;
+//   2. `compare-claim` ok — promover dossie que diverge do legado transfere autoridade para uma
+//      copia que ja nao bate. Foi o portao que `T-126` mais usou: la o `ok: true` provou que
+//      completar as sete secoes nao reescreveu a transcricao;
+//   3. sem parecer bloqueante aberto — `validar.js` ja recusa isso DEPOIS
+//      (`validateCriticalReviews`), e este portao existe para nao chegar la com o ledger escrito;
+//   4. destino existe em disco — `validateOwnership` exige, e falhar aqui e mais barato.
+//
+// E A GUARDA DEPOIS. Ao entrar em `migrada` a entidade sai de `FASES_ISENTAS` de `validar.js` e
+// as regras plenas voltam a valer. Por isso a escrita e conferida e DESFEITA se o validador
+// reprovar: promover nao pode deixar o repositorio invalido, e descobrir isso no proximo
+// preflight seria tarde.
+function promoteEntity(options) {
+  const projectRoot = path.resolve(options.projectRoot || path.join(__dirname, "..", ".."));
+  const entityId = String(options.entityId || "").trim();
+  if (!entityId) throw migrationError("INVALID_ARGUMENT", "--entidade obrigatorio.");
+  const ator = String(options.ator || "").trim();
+  if (!ator) throw migrationError("INVALID_ARGUMENT", "--ator obrigatorio: promover e transferir autoridade, e o fluxo confere quem foi.");
+  const motivo = String(options.motivo || "").trim();
+  if (motivo.length < 30) throw migrationError("INVALID_ARGUMENT", "--motivo obrigatorio, minimo 30 caracteres: diga a CAUSA da promocao, nao o ato.");
+
+  const ownershipPath = path.join(projectRoot, "research", "migracao", "propriedade.md");
+  const record = ownershipByEntity(parseOwnershipFile(ownershipPath)).get(entityId);
+  if (!record) throw migrationError("OWNERSHIP_MISSING", entityId + " nao consta no manifesto.");
+
+  if (!PROMOVIVEIS.has(record.fase)) {
+    throw migrationError("FASE_NAO_PROMOVIVEL", entityId + " esta em '" + record.fase + "'; so " + [...PROMOVIVEIS].join(" ou ") + " sao promoviveis.");
+  }
+  const destino = String(record.destino || "").replace(/`/g, "").trim();
+  if (!destino || !fs.existsSync(path.resolve(projectRoot, destino))) {
+    throw migrationError("DESTINO_AUSENTE", entityId + " declara destino '" + destino + "' que nao existe em disco.");
+  }
+  const travas = bloqueios(projectRoot).get(entityId) || [];
+  if (travas.length) {
+    throw migrationError("PARECER_BLOQUEANTE_ABERTO", entityId + " tem parecer bloqueante aberto: " + travas.map((t) => t.arquivo).join(", ") + ". Resolva o parecer antes de transferir autoridade.");
+  }
+  // Portao 2 vale so para claim: retratacao nao tem `compare-claim`.
+  let comparacao = null;
+  if (/^C-[0-9]+$/.test(entityId)) {
+    comparacao = comparePreparedClaim({ projectRoot, claimId: entityId });
+    if (!comparacao.ok) {
+      throw migrationError("DOSSIE_DIVERGE", entityId + " diverge do legado e nao pode ser promovido: " + comparacao.issues.join("; ") + ".");
+    }
+  }
+
+  if (options.seco) return { ok: true, entidade: entityId, de: record.fase, para: "migrada", destino, seco: true, comparacao };
+
+  const antes = fs.readFileSync(ownershipPath, "utf8");
+  const linhas = antes.split(/\r?\n/);
+  const indice = record.line - 1;
+  // Reescrita por CELULA na linha exata, nunca por regex global: e o padrao que
+  // `recertificar.js` ja usa, e existe porque trocar "preparada" em todo lugar atingiria
+  // qualquer outra linha que por acaso carregasse o mesmo valor.
+  const celulas = String(linhas[indice] || "").split("|");
+  const posFase = celulas.findIndex((c) => c.trim() === record.fase);
+  const posOrigem = celulas.findIndex((c) => c.trim() === record.origem_atual);
+  if (posFase < 0 || posOrigem < 0) {
+    throw migrationError("LINHA_INESPERADA", "linha " + record.line + " de propriedade.md nao contem as celulas declaradas de " + entityId + "; nada foi escrito.");
+  }
+  celulas[posFase] = celulas[posFase].replace(record.fase, "migrada");
+  celulas[posOrigem] = celulas[posOrigem].replace(record.origem_atual, "research");
+  celulas[celulas.length - 2] = " " + agoraLocal() + " ";
+  linhas[indice] = celulas.join("|");
+  atomicWrite(ownershipPath, linhas.join("\n"));
+
+  try {
+    const { validateResearch } = require("./validar.js");
+    validateResearch(projectRoot);
+  } catch (erro) {
+    atomicWrite(ownershipPath, antes);
+    throw migrationError("PROMOCAO_INVALIDA", entityId + " promovido deixaria o repositorio invalido e a escrita foi DESFEITA: " + erro.message);
+  }
+
+  try {
+    appendHistory(ownershipPath, {
+      motivo: entityId + ": " + record.fase + " -> migrada, autoridade transferida para " + destino + ". " + motivo,
+      tipo: "extensao", papel: ator, origem: "migrar.js promote " + entityId,
+    });
+  } catch { /* historico ausente nao desfaz a promocao; validar.js reporta o par faltante */ }
+
+  return { ok: true, entidade: entityId, de: record.fase, para: "migrada", destino, linha: record.line, comparacao };
+}
+
 function comparePreparedClaim(options) {
   const projectRoot = path.resolve(options.projectRoot || path.join(__dirname, "..", "..")), claimId = String(options.claimId || "");
   const registryPath = caminhoLegado(projectRoot, "brain", "REGISTRY.md"), registry = parseRegistryFile(registryPath), claim = registry.claims.find((item) => item.id === claimId);
@@ -250,7 +353,7 @@ function comparePreparedClaim(options) {
 }
 
 function flags(argv) { const [command, ...rest] = argv, values = {}; for (let index = 0; index < rest.length; index += 2) { if (!rest[index]?.startsWith("--") || rest[index + 1] === undefined) throw migrationError("INVALID_ARGUMENT", "Flags invalidas."); values[rest[index].slice(2)] = rest[index + 1]; } return { command, values }; }
-function main(argv = process.argv.slice(2)) { const { command, values } = flags(argv); let result; if (command === "prepare-claim") result = prepareClaim({ projectRoot: values.root, claimId: values.claim, statementType: values["tipo-enunciado"], rigor: values.rigor, originality: values.originalidade, supportModes: String(values.modos || "").split(",").filter(Boolean) }); else if (command === "prepare-retraction") result = prepareRetraction({ projectRoot: values.root, retractionId: values.retratacao, classe: values.classe, rigor: values.rigor, artefato: values.artefato, at: values.data, supportModes: String(values.modos || "").split(",").filter(Boolean) }); else if (command === "compare-claim") result = comparePreparedClaim({ projectRoot: values.root, claimId: values.claim }); else throw migrationError("INVALID_ARGUMENT", "Uso: migrar.js prepare-claim|prepare-retraction|compare-claim."); process.stdout.write(`${JSON.stringify(result, null, 2)}\n`); }
+function main(argv = process.argv.slice(2)) { const { command, values } = flags(argv); let result; if (command === "prepare-claim") result = prepareClaim({ projectRoot: values.root, claimId: values.claim, statementType: values["tipo-enunciado"], rigor: values.rigor, originality: values.originalidade, supportModes: String(values.modos || "").split(",").filter(Boolean) }); else if (command === "prepare-retraction") result = prepareRetraction({ projectRoot: values.root, retractionId: values.retratacao, classe: values.classe, rigor: values.rigor, artefato: values.artefato, at: values.data, supportModes: String(values.modos || "").split(",").filter(Boolean) }); else if (command === "compare-claim") result = comparePreparedClaim({ projectRoot: values.root, claimId: values.claim }); else if (command === "promote") result = promoteEntity({ projectRoot: values.root, entityId: values.entidade, ator: values.ator, motivo: values.motivo, seco: values.seco === "true" }); else throw migrationError("INVALID_ARGUMENT", "Uso: migrar.js prepare-claim|prepare-retraction|compare-claim|promote. Para promover: promote --entidade C-074 --ator <voce> --motivo <causa> [--seco true]"); process.stdout.write(`${JSON.stringify(result, null, 2)}\n`); }
 
-module.exports = { comparePreparedClaim, prepareClaim, prepareRetraction };
+module.exports = { comparePreparedClaim, prepareClaim, prepareRetraction, promoteEntity };
 if (require.main === module) { try { main(); } catch (error) { process.stderr.write(`[${error.code || "ERROR"}] ${error.message}\n`); process.exitCode = 1; } }

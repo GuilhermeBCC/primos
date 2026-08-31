@@ -137,4 +137,7 @@ termo, sobre `research/oportunidades/`, e nao cobre a fila inteira.
 
 ## Decisão
 
-<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+**Encerrada como duplicata de `OP-523` em 2026-08-31.** O ponto exclusivo preservado no
+histórico — continuar recusando assinatura de terceiro dentro das quatro horas — foi
+incorporado à regressão comum. A implementação e a decisão técnica vivem na titular
+`OP-523`, evitando duas correções para a mesma posse congelada.

@@ -2552,7 +2552,7 @@ test("nenhum dos quatro julgadores monta: quem abre, quem fecha, quem devolve, q
 // `montando_contexto` era a unica faixa de trabalho sem NENHUMA expiracao: a lease de
 // mutacao nao cobre o intervalo entre transicoes e a claim lease so nasce em `reivindicada`.
 // Dono morto = pasta presa para sempre. T-078 ficou assim desde 2026-08-25.
-test("montagem abandonada expira e volta a ser oferecida, sem apagar trabalho", async (t) => {
+test("OP-523/OP-524: montagem expirada reatribui posse uma vez e preserva a assinatura", async (t) => {
   const root = path.join(temporaryRoot(t), "tarefas");
   const { MONTAGEM_TTL_MS, selecionar } = require("../ferramentas/despertar.js");
   await createTask(root, { id: "T-310", title: "Montagem abandonada", role: "agente-cientifico", objective: "o", instructions: "i", morte: "falha se a pasta ficar presa" });
@@ -2569,10 +2569,39 @@ test("montagem abandonada expira e volta a ser oferecida, sem apagar trabalho", 
   const depois = selecionar(root, "outro", { agora: tarde });
   assert.equal(depois.ordem.tarefa, "T-310");
   assert.equal(depois.ordem.papel, "agente-cientifico");
+  assert.equal(depois.ordem.proximo_estado, "montando_contexto", "retomada precisa escrever a nova posse");
   assert.equal(selecionar(root, "dono-morto", { agora: tarde }).ordem.tarefa, "T-310", "expirar nao expulsa o dono");
 
-  // Expirar nao apaga nada: o estado e o bundle parcial ficam onde estavam.
-  assert.equal(readTask(root, "T-310").state.status, "montando_contexto");
+  // Reservar a retomada emite uma reentrada atomica. A projecao passa a apontar para quem
+  // efetivamente retomou, e um terceiro dentro da janela ja nao recebe a mesma pasta.
+  const retomada = await despertar({ root, ator: "novo-dono", reservar: true, agora: tarde });
+  assert.equal(retomada.ordem.proximo_estado, "montando_contexto");
+  const projetada = listTasks(root).find((x) => x.id === "T-310");
+  assert.equal(projetada.ator_montagem_em_curso, "novo-dono");
+  assert.equal(projetada.inicio_montagem_em_curso, tarde);
+  const terceiro = selecionar(root, "terceiro", { agora: new Date(Date.parse(tarde) + 60_000).toISOString() });
+  assert.notEqual(terceiro.ordem?.tarefa, "T-310", "terceiro nao recebe a montagem retomada");
+  assert.match(terceiro.recusadas.find((x) => x.id === "T-310").motivo, /montagem em curso por novo-dono/);
+
+  // A assinatura continua estrita, mas agora reconhece o retomador legitimo. Bundle minimo
+  // satisfaz as portas sem apagar nenhum arquivo parcial que ja existisse.
+  const dir = path.join(root, "T-310"), bundle = path.join(dir, "bundle");
+  const contexto = "---\nid: op523:ctx\ntipo_documento: operacao.manifesto_contexto\nestado_documental: final\nautoria: Guilherme Farias Lima\n---\n\n# Contexto\n";
+  fs.writeFileSync(path.join(bundle, "contexto.md"), contexto);
+  fs.writeFileSync(path.join(bundle, "manifesto.md"), "---\nid: op523:man\ntipo_documento: operacao.manifesto_contexto\nestado_documental: final\nautoria: Guilherme Farias Lima\ntarefa_id: T-310\n---\n");
+  fs.copyFileSync(path.join(dir, "tarefa.md"), path.join(bundle, "tarefa.md"));
+  fs.writeFileSync(path.join(bundle, "prova-contexto.md"), `---\nid: op523:prova\ntipo_documento: avaliacao.auditoria\nestado_documental: final\nautoria: Guilherme Farias Lima\ntarefa_sha256: ${sha256(fs.readFileSync(path.join(dir, "tarefa.md")))}\ncontexto_sha256: ${sha256(Buffer.from(contexto))}\n---\n`);
+  fs.mkdirSync(path.join(bundle, "outbox"), { recursive: true });
+  fs.writeFileSync(path.join(bundle, "outbox", "MANIFESTO.md"), "---\nid: op523:out\ntipo_documento: operacao.manifesto_contexto\nestado_documental: ativo\nautoria: Guilherme Farias Lima\n---\n\n# Outbox\n");
+  await assert.rejects(
+    transitionTask(root, "T-310", "contexto_pronto", { ator: "terceiro" }),
+    (e) => e.code === "SEPARACAO_VIOLADA" && /novo-dono montou/.test(e.message),
+    "janela viva continua barrando carimbo de terceiro",
+  );
+  await transitionTask(root, "T-310", "contexto_pronto", { ator: "novo-dono" });
+
+  // Expirar nao apagou nada, e a tarefa saiu da armadilha pela porta normal.
+  assert.equal(readTask(root, "T-310").state.status, "contexto_pronto");
 });
 
 // Sem teto, `agente-cientifico` recebia 109 oportunidades coladas em toda ordem. Lista que

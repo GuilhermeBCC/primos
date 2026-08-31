@@ -4,7 +4,7 @@ tipo_documento: investigacao.oportunidade
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: registro
-estado: aberta
+estado: encerrada
 origem: ordem do dono em 2026-08-31: registrar o que foi mudado e por que, sem abrir tarefa
 papel_alvo: diretor
 criado_em: 2026-08-31
@@ -90,4 +90,13 @@ registra **que as mudanças foram feitas fora do ciclo** — é isso que só exi
 
 ## Decisão
 
-<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+**Encerrada em 2026-08-31 como registro consumado, sem abrir tarefa.** O objeto desta OP era
+persistir quais mudanças ocorreram fora do ciclo, por que ocorreram e qual limitação ficou:
+ausência de parecer de mérito nos três atos do `REGISTRY`. Essas informações já estão no
+corpo e no histórico companheiro; não existe implementação, hipótese ou critério de morte a
+executar.
+
+O encerramento não aprova retrospectivamente os atos nem substitui revisão. Se um ator
+distinto revisar os três atos, isso terá objeto, critérios e artefatos próprios. Manter este
+registro `aberta` faria uma anotação deliberadamente não acionável disputar a fila com
+defeitos que possuem conserto.

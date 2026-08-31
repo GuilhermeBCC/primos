@@ -56,12 +56,19 @@ const CLASSES = new Set(["pesquisa", "migracao", "plataforma"]);
 // Faixa 0-9 e nao um numero livre: escala aberta convida a inflacao, e prioridade em que
 // todo mundo e 0 nao ordena nada. Tarefa sem o campo e legado e vale PRIORIDADE_PADRAO.
 const PRIORIDADE_MIN = 0, PRIORIDADE_MAX = 9, PRIORIDADE_PADRAO = 5;
+// Posse da etapa 0. Compartilhada com despertar.js para que a decisao de oferecer e a porta
+// que registra a retomada usem o MESMO relogio; duas constantes iguais voltariam a divergir.
+const MONTAGEM_TTL_MS = 4 * 60 * 60 * 1000;
 const NEXT = Object.fromEntries(STATES.map((state, index) => [state, new Set(index === STATES.length - 1 ? [...TERMINAL] : [STATES[index + 1]])]));
 for (const state of TERMINAL) NEXT[state] = new Set();
 // Uma admissao invalida precisa poder ser anulada antes de gastar montagem e execucao.
 // Sem esta aresta, tarefa criada automaticamente durante um congelamento so poderia ser
 // cancelada depois de fabricar estados intermediarios que nunca aconteceram de verdade.
 NEXT.criada.add("cancelada");
+// OP-523/OP-524: reentrada registra, sob a lease de mutacao, quem retomou uma montagem cuja
+// posse expirou. A aresta e guardada em transitionTask: dentro do TTL ela e recusada, logo
+// nao abre uma rota geral de autotransicao nem permite que dois retomadores virem donos.
+NEXT.montando_contexto.add("montando_contexto");
 // Merito reprovado encerra na hora: nao ha por que conferir o rito de uma entrega cuja
 // conclusao nao se sustenta.
 NEXT.em_revisao.add("falhou");
@@ -997,6 +1004,19 @@ async function transitionTask(root, id, status, options = {}) {
     const previous = current.state.status;
     let bloqueioSuperado = null;
     if (!NEXT[previous]?.has(status)) throw taskError("INVALID_TRANSITION", `${previous} -> ${status} nao permitido.`);
+    if (previous === "montando_contexto" && status === "montando_contexto") {
+      const ator = String(options.ator || "").trim();
+      if (!ator) throw taskError("ATOR_OBRIGATORIO", "Retomar montagem expirada exige --ator: a reentrada existe para registrar a nova posse.");
+      const entrada = ultimaTransicaoPara(current.events, "montando_contexto");
+      const inicio = Date.parse(entrada?.at || "");
+      const agora = Date.parse(options.at || new Date().toISOString());
+      // Sem carimbo confiavel a politica existente considera a posse viva. Falhar fechado
+      // evita tomar uma pasta antiga de quem talvez ainda esteja trabalhando nela.
+      if (!Number.isFinite(inicio) || !Number.isFinite(agora) || agora - inicio < MONTAGEM_TTL_MS) {
+        const dono = entrada?.payload?.ator || "ator desconhecido";
+        throw taskError("MONTAGEM_AINDA_VIVA", `montagem em curso por ${dono} desde ${entrada?.at || "data desconhecida"}; a posse de ${MONTAGEM_TTL_MS / 3600000}h ainda nao expirou.`);
+      }
+    }
     // OP-381: se uma rodada reservou este degrau, outro ator nao pode consumir o destino
     // enquanto o primeiro trabalha. Sem lease ativa, a transicao direta continua legal;
     // assim tarefas antigas e operacoes manuais nao ganham dependencia retroativa.
@@ -1210,5 +1230,5 @@ async function main(argv = process.argv.slice(2)) {
 // `planejar.js` e `labs.js` mantendo cada um a sua copia de "estado vivo", ambos esquecendo
 // `devolvida` e discordando sobre `em_conformidade`. Exportar e so leitura -- a maquina de
 // transicao continua sendo a daqui, e nenhum consumidor muta estes objetos.
-module.exports = { CLAIM_TTL_MS, CLASSES, ESTADOS_DE_VEREDITO, ESTADOS_VIVOS, EXECUCAO_CLAIM_TTL_MS, NEXT, PRIORIDADE_MAX, PRIORIDADE_MIN, PRIORIDADE_PADRAO, STATES, TERMINAL, atorDe, atoresDe, createTask, tituloDeTarefa, leaseAtiva, listTasks, bloqueiosAbertos, diretorioLeaseVeredito, eventHash, oportunidadeDoUltimoBloqueio, parseFlags, readEvents, readTask, recoverTask, reescoparTask, reduceEvents, resolveWithin, taskContractDigest, transitionTask, verifyEvents };
+module.exports = { CLAIM_TTL_MS, CLASSES, ESTADOS_DE_VEREDITO, ESTADOS_VIVOS, EXECUCAO_CLAIM_TTL_MS, MONTAGEM_TTL_MS, NEXT, PRIORIDADE_MAX, PRIORIDADE_MIN, PRIORIDADE_PADRAO, STATES, TERMINAL, atorDe, atoresDe, createTask, tituloDeTarefa, leaseAtiva, listTasks, bloqueiosAbertos, diretorioLeaseVeredito, eventHash, oportunidadeDoUltimoBloqueio, parseFlags, readEvents, readTask, recoverTask, reescoparTask, reduceEvents, resolveWithin, taskContractDigest, transitionTask, verifyEvents };
 if (require.main === module) main().catch((error) => { process.stderr.write(`[${error.code || "ERROR"}] ${error.message}\n`); process.exitCode = 1; });

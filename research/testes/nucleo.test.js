@@ -290,6 +290,84 @@ test("brain.db e arquivos auxiliares bloqueiam startup e preflight", () => {
   }
 });
 
+test("promover transfere as DUAS colunas e recusa nos quatro portoes", () => {
+  // `migrar.js promote` nasceu em 2026-08-31 porque nao existia rota nenhuma para a fase
+  // `migrada`: as tres escritas em `propriedade.md` eram todas de insercao e todas gravavam
+  // `preparada`. O que este teste protege nao e o caminho feliz — e as RECUSAS, porque um
+  // comando de promocao sem portao e pior que promover a mao: parece conferido.
+  const { promoteEntity } = require("../ferramentas/migrar.js");
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), "research-promote-"));
+  const linha = (ent, origem, fase, destino) =>
+    `| ${ent} | ${origem} | ${destino} | ${fase} | fontes-legadas/x.md | ${"0".repeat(64)} | 2026-08-31T00:00:00Z |`;
+  const manifesto = (linhas) => [
+    "---", "id: propriedade:test", "tipo_documento: governanca.protocolo", "estado_documental: ativo",
+    "autoria: Guilherme Farias Lima", "criado_em: 2026-08-31", "atualizado_em: 2026-08-31", "---", "",
+    "| Entidade | Origem atual | Destino | Fase | Origem legada | Hash legado | Atualizado em |",
+    "|---|---|---|---|---|---|---|", ...linhas, "", "## Regras da tabela", "", "Teste.", "",
+  ].join(String.fromCharCode(10));
+  const escrever = (linhas) => {
+    fs.mkdirSync(path.join(root, "research", "migracao"), { recursive: true });
+    fs.writeFileSync(path.join(root, "research", "migracao", "propriedade.md"), manifesto(linhas), "utf8");
+  };
+  const dossie = (ent) => {
+    const dir = path.join(root, "research", "evidencias", "brain", ent);
+    fs.mkdirSync(dir, { recursive: true });
+    fs.writeFileSync(path.join(dir, "evidencia.md"), "---" + String.fromCharCode(10) + "id: EVD-" + ent + String.fromCharCode(10) + "---" + String.fromCharCode(10), "utf8");
+    return `research/evidencias/brain/${ent}/evidencia.md`;
+  };
+  const argsOk = { projectRoot: root, ator: "arquiteto", motivo: "causa declarada com mais de trinta caracteres para passar na guarda" };
+
+  try {
+    // --- portao: entidade fora do manifesto
+    escrever([linha("TST-001", "obsidian", "preparada", dossie("TST-001"))]);
+    assert.throws(() => promoteEntity({ ...argsOk, entityId: "TST-404" }), (e) => e.code === "OWNERSHIP_MISSING");
+
+    // --- portao 1: fase nao promovivel (ja migrada, e tambem `legado`)
+    escrever([linha("TST-001", "research", "migrada", dossie("TST-001"))]);
+    assert.throws(() => promoteEntity({ ...argsOk, entityId: "TST-001" }), (e) => e.code === "FASE_NAO_PROMOVIVEL");
+    escrever([linha("TST-001", "obsidian", "legado", dossie("TST-001"))]);
+    assert.throws(() => promoteEntity({ ...argsOk, entityId: "TST-001" }), (e) => e.code === "FASE_NAO_PROMOVIVEL");
+
+    // --- portao 4: destino declarado que nao existe em disco
+    escrever([linha("TST-002", "obsidian", "preparada", "research/evidencias/brain/TST-002/evidencia.md")]);
+    assert.throws(() => promoteEntity({ ...argsOk, entityId: "TST-002" }), (e) => e.code === "DESTINO_AUSENTE");
+
+    // --- guardas de chamada: promover sem dizer quem, ou sem dizer por que
+    escrever([linha("TST-001", "obsidian", "preparada", dossie("TST-001"))]);
+    assert.throws(() => promoteEntity({ projectRoot: root, entityId: "TST-001", motivo: argsOk.motivo }), (e) => e.code === "INVALID_ARGUMENT");
+    assert.throws(() => promoteEntity({ projectRoot: root, entityId: "TST-001", ator: "arquiteto", motivo: "curto" }), (e) => e.code === "INVALID_ARGUMENT");
+
+    // --- portao 3: parecer bloqueante aberto contra a entidade
+    const revisoes = path.join(root, "research", "revisoes");
+    fs.mkdirSync(revisoes, { recursive: true });
+    fs.writeFileSync(path.join(revisoes, "RC-TST-001-teste.md"), [
+      "---", "id: RC-TST-001", "tipo_documento: avaliacao.revisao_critica", "estado_documental: ativo",
+      "autoria: Guilherme Farias Lima", "alvo_entidade: TST-001", "severidade: bloqueante", "estado: aberta",
+      "criado_em: 2026-08-31", "atualizado_em: 2026-08-31", "---", "", "# RC-TST-001", "",
+    ].join(String.fromCharCode(10)), "utf8");
+    assert.throws(() => promoteEntity({ ...argsOk, entityId: "TST-001" }), (e) => e.code === "PARECER_BLOQUEANTE_ABERTO");
+
+    // --- caminho feliz, com o parecer resolvido: AS DUAS colunas mudam juntas
+    fs.writeFileSync(path.join(revisoes, "RC-TST-001-teste.md"),
+      fs.readFileSync(path.join(revisoes, "RC-TST-001-teste.md"), "utf8").replace("estado: aberta", "estado: resolvida"), "utf8");
+    const seco = promoteEntity({ ...argsOk, entityId: "TST-001", seco: true });
+    assert.equal(seco.seco, true);
+    assert.match(fs.readFileSync(path.join(root, "research", "migracao", "propriedade.md"), "utf8"), /preparada/,
+      "--seco nao pode escrever: simulacao que grava e pior que nenhuma");
+
+    const feito = promoteEntity({ ...argsOk, entityId: "TST-001" });
+    assert.equal(feito.de, "preparada");
+    assert.equal(feito.para, "migrada");
+    const depois = fs.readFileSync(path.join(root, "research", "migracao", "propriedade.md"), "utf8");
+    const alvo = depois.split(String.fromCharCode(10)).find((l) => l.includes("TST-001"));
+    assert.match(alvo, /\| migrada \|/, "a fase tem de virar migrada");
+    assert.match(alvo, /\| research \|/, "origem_atual tem de virar research junto: propriedade.js exige o par");
+    assert.doesNotMatch(alvo, /obsidian/, "deixar origem_atual em obsidian com fase migrada derruba o validador");
+  } finally {
+    fs.rmSync(root, { recursive: true, force: true });
+  }
+});
+
 test("preparacao de claim exige classificacao e compara shadow read sem mudar autoridade", () => {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), "research-migration-"));
   try {

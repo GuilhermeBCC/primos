@@ -5,7 +5,7 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 alvo: research/governanca/protocolos/ciclo-tarefa.md
 criado_em: 2026-08-04
-atualizado_em: 2026-08-04
+atualizado_em: 2026-08-31
 ---
 
 # Histórico — ciclo-tarefa.md
@@ -25,3 +25,4 @@ Append-only. Protocolo: `research/governanca/protocolos/historico-de-arquivo.md`
 | 7 | 2026-08-25 | arquiteto | aposentadoria de montador-contexto, 2026-08-25 | consolidacao | aposentadoria do papel montador-contexto em 2026-08-25: montagem virou etapa 0 do agente-cientifico e este documento foi alinhado ao fluxo sem remover o registro historico do papel anterior | 6cabd3c9bcd8 |
 | 8 | 2026-08-26 | arquiteto | OP-157, OP-273 e OP-420 | correcao | a prova passou a separar fotografia bruta de tarefa.md do contrato estavel, permitindo segunda volta sem perder deteccao de mudanca substantiva | 67e4ff18c1c4 |
 | 9 | 2026-08-26 | arquiteto | revisao critica da aposentadoria de montador-contexto, 2026-08-26 | correcao | revisao critica da mudanca de 2026-08-25 achou 14 defeitos, 2 bloqueantes: a guarda nova barrava o julgador so em contexto_pronto enquanto o bundle e congelado inteiro em montando_contexto, e a recusa de concorrencia nao gravava tentativa, deixando T-078 orfa sem lease, sem expiracao e sem escalada; a medicao citada para aposentar o papel (12 em contexto_pendente contra zero em contexto_pronto) mediu um despejo administrativo de 2,2s e nao o custo do handoff, e o controle compensatorio atribuido ao revisor-critico nao existia em documento nenhum | 1880b834c16d |
+| 10 | 2026-08-31 | arquiteto | OP-523/OP-524 | extensao | a maquina linear nao registrava quem retomava montando_contexto depois de quatro horas e por isso o retomador nunca podia assinar; declarada a autoaresta guardada que preserva estado e bundle enquanto troca a posse no ledger | c380b052e278 |

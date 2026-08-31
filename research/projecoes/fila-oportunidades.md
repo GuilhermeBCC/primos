@@ -12,7 +12,7 @@ atualizado_em: 2026-08-31
 **Gerado por** `node research/ferramentas/oportunidades.js fila`. Não editar à mão:
 divergência entre esta projeção e os documentos é defeito da projeção.
 
-Total: 523.
+Total: 527.
 
 A coluna **evidência** compara os digests de `medido_em` com os arquivos no disco de
 hoje: `ok` = intacta, `movida` = o que a oportunidade mediu mudou depois de ela ser
@@ -157,7 +157,7 @@ não aferível por declaração. `movida` bloqueia a triagem até alguém reler 
 | OP-313 | `defeito` | aberta | — | T-066 / RC-T-066 (parecer bloqueante de agente-1), achados 1 e 2 | 2026-08-20 | [[research/oportunidades/OP-313-o-6-8-de-t-066-nao-sobrevive-as-exclusoes-a-e-c-da-propria-e]] |
 | OP-314 | `defeito` | aberta | — | T-085, achado 1 bloqueante de RC-T-085 | 2026-08-20 | [[research/oportunidades/OP-314-a-regua-escala-x-quantidade-de-t-085-particiona-os-quatro-it]] |
 | OP-319 | `defeito` | aberta | — | T-087 | 2026-08-21 | [[research/oportunidades/OP-319-identico-ate-a-terceira-casa-decimal-nao-diz-se-e-truncament]] |
-| OP-321 | `defeito` | aberta | ok | OP-317 consertado em 2026-08-21; varredura de migrar.js compare-claim sobre as 70 entidades do manifesto | 2026-08-21 | [[research/oportunidades/OP-321-shadow-read-voltou-a-rodar-e-isolou-3-divergencias-reais-ent]] |
+| OP-321 | `defeito` | aberta | **movida** | OP-317 consertado em 2026-08-21; varredura de migrar.js compare-claim sobre as 70 entidades do manifesto | 2026-08-21 | [[research/oportunidades/OP-321-shadow-read-voltou-a-rodar-e-isolou-3-divergencias-reais-ent]] |
 | OP-326 | `registro` | aberta | ok | T-088 (proposta 3 do executor agente-3, confirmada por agente-1) | 2026-08-21 | [[research/oportunidades/OP-326-a-nota-detrend-com-pi-x-exato-de-resultados-m2-ec-2026-05-14]] |
 | OP-329 | `defeito` | aberta | ok | RC-T-091 (parecer de merito de T-091), medido por grep no fonte congelado do bundle | 2026-08-21 | [[research/oportunidades/OP-329-m2-ec-fast-cpp-159-declara-corn-ok-e-corn-fail-e-nunca-os-in]] |
 | OP-330 | `defeito` | aberta | — | T-090 | 2026-08-21 | [[research/oportunidades/OP-330-criterio-de-morte-de-t-090-pede-theta-em-0-8938-1e-4-e-o-pas]] |
@@ -237,12 +237,13 @@ não aferível por declaração. `movida` bloqueia a triagem até alguém reler 
 | OP-516 | `defeito` | aberta | — | T-122 | 2026-08-31 | [[research/oportunidades/OP-516-a-linhagem-t-114-t-122-afirma-que-os-conjuntos-nao-se-movera]] |
 | OP-517 | `defeito` | aberta | — | T-122 | 2026-08-31 | [[research/oportunidades/OP-517-tres-numeros-do-achado-2-de-rc-t-120-divergem-na-terceira-ca]] |
 | OP-518 | `registro` | aberta | — | T-122 | 2026-08-31 | [[research/oportunidades/OP-518-op-504-segue-aberta-e-o-eixo-da-resolucao-esta-esgotado-a-bo]] |
-| OP-519 | `registro` | aberta | — | ordem do dono em 2026-08-31: registrar o que foi mudado e por que, sem abrir tarefa | 2026-08-31 | [[research/oportunidades/OP-519-registro-das-mudancas-feitas-fora-do-ciclo-de-tarefa-na-sess]] |
 | OP-520 | `defeito` | aberta | — | RC-T-122 | 2026-08-31 | [[research/oportunidades/OP-520-o-denominador-de-exposicao-de-rc-t-120-achado-2-e-de-op-505-]] |
 | OP-521 | `defeito` | aberta | — | T-123 | 2026-08-31 | [[research/oportunidades/OP-521-a-prosa-de-res-t-120-secao-4-1-diz-que-o-empate-de-g3-se-des]] |
 | OP-522 | `pesquisa` | aberta | — | T-123 | 2026-08-31 | [[research/oportunidades/OP-522-ninguem-contou-quantos-pares-grade-w-tem-medianan-exatamente]] |
-| OP-523 | `defeito` | aberta | — | T-124 | 2026-08-31 | [[research/oportunidades/OP-523-posse-de-montagem-expirada-nunca-e-reatribuida-apos-4h-a-pas]] |
-| OP-524 | `defeito` | aberta | — | T-124 | 2026-08-31 | [[research/oportunidades/OP-524-a-expiracao-de-4h-de-montando-contexto-reoferece-a-tarefa-ma]] |
+| OP-525 | `registro` | aberta | — | T-126 (proposta 3, encaminhada pelo revisor-critico) | 2026-08-31 | [[research/oportunidades/OP-525-o-gate-de-fase-de-validar-js-nunca-foi-exercido-as-70-linhas]] |
+| OP-526 | `registro` | aberta | — | T-126 (proposta 4, encaminhada pelo revisor-critico) | 2026-08-31 | [[research/oportunidades/OP-526-o-harness-carrega-a-citacao-pelo-caminho-e-nunca-abre-o-arqu]] |
+| OP-527 | `defeito` | aberta | — | RC-T-126 | 2026-08-31 | [[research/oportunidades/OP-527-a-tabela-de-exclusoes-da-prova-contexto-de-t-126-esta-vazia-]] |
+| OP-528 | `defeito` | aberta | — | RC-T-126 | 2026-08-31 | [[research/oportunidades/OP-528-o-veredito-do-harness-e-invariante-a-verdade-do-efeito-decla]] |
 
 ## Aceitas
 
@@ -562,4 +563,7 @@ não aferível por declaração. `movida` bloqueia a triagem até alguém reler 
 | OP-511 | `defeito` | encerrada | — | T-121 (proposta 4, confirmada por agente-3) | 2026-08-27 | [[research/oportunidades/OP-511-extrairdeclaracao-nao-fecha-declaracao-com-parentese-ou-colc]] |
 | OP-513 | `defeito` | encerrada | — | T-121 (conformidade, agente-2) | 2026-08-29 | [[research/oportunidades/OP-513-res-t-121-e-med-t-121-fecharam-em-estado-terminal-com-a-cont]] |
 | OP-514 | `defeito` | encerrada | — | Z-022, rodada de zelador de agente-1 em 2026-08-31 | 2026-08-31 | [[research/oportunidades/OP-514-o-muro-de-despertar-js-dispara-sem-conferir-se-existe-transi]] |
+| OP-519 | `registro` | encerrada | — | ordem do dono em 2026-08-31: registrar o que foi mudado e por que, sem abrir tarefa | 2026-08-31 | [[research/oportunidades/OP-519-registro-das-mudancas-feitas-fora-do-ciclo-de-tarefa-na-sess]] |
+| OP-523 | `defeito` | encerrada | ok | T-124 (agente-1, agente-cientifico etapa 0, despertar de 2026-08-31T21:05:31Z) | 2026-08-31 | [[research/oportunidades/OP-523-posse-de-montagem-expirada-nunca-e-reatribuida-apos-4h-a-pas]] |
+| OP-524 | `defeito` | encerrada | — | T-124 | 2026-08-31 | [[research/oportunidades/OP-524-a-expiracao-de-4h-de-montando-contexto-reoferece-a-tarefa-ma]] |
 

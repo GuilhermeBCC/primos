@@ -295,7 +295,11 @@ travados que a regra existe para reclamar. O teto cobre 98,1% das montagens leg�
 uma ordem de grandeza de folga.
 
 Expirar **não** rouba: a tarefa volta a ser oferecida, o dono original continua elegível, e
-nenhum trabalho é apagado — o bundle parcial fica onde está.
+nenhum trabalho é apagado — o bundle parcial fica onde está. Com `--reservar`, o primeiro
+retomador grava atomicamente `montando_contexto → montando_contexto`; essa reentrada reinicia
+as 4 horas, torna o retomador o dono verificável e impede que um segundo ator receba a mesma
+pasta. Dentro da janela a autoaresta é recusada; ela existe somente para reatribuir posse
+expirada, não para fabricar progresso.
 
 ## A ordem cabe 12 oportunidades, e diz quantas ficaram de fora
 

@@ -16,6 +16,18 @@ atualizado_em: 2026-08-18
 > - **origem legada:** `obsidian/labs/sato_tate_vertical_cliques/teorias/auditoria_falha_p41_sem_baseline_grau7_v1.md`
 > - **digest da origem:** `c2415927c81c1e8c…`
 > - **o original declara:** *"Status: Resultado experimental local"* · *"Nivel de Rigor: R2 computacional local"* · *"Status: `PASSOU`."*
+>
+> **Classificação proposta — pendente de confirmação do revisor.** Inserida em 2026-08-31 pelo
+> arquiteto, por ordem direta do dono: ler o que o corpo abaixo já transcreve e atribuir o
+> nível de verificação que ele sustenta hoje, sem rodar nada. `migracao-entidade.md` reserva
+> a atribuição ao revisor — este bloco é proposta para confirmação, não atribuição final.
+>
+> - **tipo_enunciado:** `veredito`
+> - **estado_epistemico:** `apoiado`
+> - **rigor:** `R2`
+> - **originalidade:** `nao_avaliada`
+> - **modo_sustentacao:** `evidencia_computacional`
+> - **verificação pendente:** rodar/conferir o(s) artefato(s) citado(s) no corpo: auditoria_falha_p41_sem_baseline_grau7.py
 
 ---
 # Auditoria da falha p=41 nos vetores sem baseline do grau 7

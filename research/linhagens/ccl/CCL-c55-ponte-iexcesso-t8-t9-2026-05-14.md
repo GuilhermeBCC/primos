@@ -15,6 +15,18 @@ atualizado_em: 2026-08-11
 > - **origem legada:** `obsidian/brain/concluidas/coordenadas_primoriais/resultados/c55_ponte_iexcesso_t8_t9_2026-05-14.md`
 > - **digest da origem:** `b6a179828d4a6210…`
 > - **o original declara:** nada sobre status ou rigor
+>
+> **Classificação proposta — pendente de confirmação do revisor.** Inserida em 2026-08-31 pelo
+> arquiteto, por ordem direta do dono: ler o que o corpo abaixo já transcreve e atribuir o
+> nível de verificação que ele sustenta hoje, sem rodar nada. `migracao-entidade.md` reserva
+> a atribuição ao revisor — este bloco é proposta para confirmação, não atribuição final.
+>
+> - **tipo_enunciado:** `veredito`
+> - **estado_epistemico:** `nao_testado`
+> - **rigor:** `R0`
+> - **originalidade:** `nao_avaliada`
+> - **modo_sustentacao:** `evidencia_computacional`
+> - **verificação pendente:** rodar/conferir o(s) artefato(s) citado(s) no corpo: c55_ponte_iexcesso_t8_t9.py
 
 ---
 # C55: Ponte entre I_excesso(C51) e T8/T9

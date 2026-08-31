@@ -16,6 +16,18 @@ atualizado_em: 2026-08-18
 > - **origem legada:** `obsidian/labs/sato_tate_vertical_cliques/teorias/auditoria_split_irred_selberg_j_v1.md`
 > - **digest da origem:** `3d1aeb5de18d0f80…`
 > - **nenhum rotulo de status ou rigor reconhecido** nas 80 primeiras linhas. Isto e sobre a varredura, nao sobre o original: ele pode declarar em prosa ou em forma nao prevista, e a leitura cabe a fase `migrada`.
+>
+> **Classificação proposta — pendente de confirmação do revisor.** Inserida em 2026-08-31 pelo
+> arquiteto, por ordem direta do dono: ler o que o corpo abaixo já transcreve e atribuir o
+> nível de verificação que ele sustenta hoje, sem rodar nada. `migracao-entidade.md` reserva
+> a atribuição ao revisor — este bloco é proposta para confirmação, não atribuição final.
+>
+> - **tipo_enunciado:** `veredito`
+> - **estado_epistemico:** `apoiado_parcialmente`
+> - **rigor:** `R1`
+> - **originalidade:** `nao_avaliada`
+> - **modo_sustentacao:** `evidencia_computacional`
+> - **verificação pendente:** rodar/conferir o(s) artefato(s) citado(s) no corpo: auditoria_split_irred_selberg_j.py
 
 ---
 # Auditoria Independente - Passagem Split/Irredutivel da Selberg Quadratica

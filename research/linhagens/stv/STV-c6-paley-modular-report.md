@@ -15,6 +15,18 @@ atualizado_em: 2026-08-15
 > - **origem legada:** `obsidian/labs/sato_tate_vertical_cliques/exploratorio_c6/c6_paley_modular_report.md`
 > - **digest da origem:** `3f870b9a3f5ef7e3…`
 > - **o original declara:** nada sobre status ou rigor
+>
+> **Classificação proposta — pendente de confirmação do revisor.** Inserida em 2026-08-31 pelo
+> arquiteto, por ordem direta do dono: ler o que o corpo abaixo já transcreve e atribuir o
+> nível de verificação que ele sustenta hoje, sem rodar nada. `migracao-entidade.md` reserva
+> a atribuição ao revisor — este bloco é proposta para confirmação, não atribuição final.
+>
+> - **tipo_enunciado:** `interpretacao`
+> - **estado_epistemico:** `nao_testado`
+> - **rigor:** `R0`
+> - **originalidade:** `nao_avaliada`
+> - **modo_sustentacao:** `evidencia_computacional`
+> - **verificação pendente:** rodar/conferir o(s) artefato(s) citado(s) no corpo: classify_64_subsets.py, confirm_mccarthy_relation.py, stepwise_selection_hyp.py, test_cross_modular_regression.py
 
 ---
 # Clique Modularity in Paley Graphs: Abelian Surfaces and Weight-3 Newforms

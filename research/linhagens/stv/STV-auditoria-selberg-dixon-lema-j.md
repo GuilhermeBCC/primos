@@ -15,6 +15,18 @@ atualizado_em: 2026-08-15
 > - **origem legada:** `obsidian/labs/sato_tate_vertical_cliques/referencias/AUDITORIA_SELBERG_DIXON_LEMA_J.md`
 > - **digest da origem:** `2e4adf20763a3f37…`
 > - **o original declara:** *"Status: Auditoria R1/R2-beta. Nao usar como prova direta."* · *"status: FALHOU_COMO_PROVA_DIRETA"*
+>
+> **Classificação proposta — pendente de confirmação do revisor.** Inserida em 2026-08-31 pelo
+> arquiteto, por ordem direta do dono: ler o que o corpo abaixo já transcreve e atribuir o
+> nível de verificação que ele sustenta hoje, sem rodar nada. `migracao-entidade.md` reserva
+> a atribuição ao revisor — este bloco é proposta para confirmação, não atribuição final.
+>
+> - **tipo_enunciado:** `veredito`
+> - **estado_epistemico:** `inconclusivo`
+> - **rigor:** `R1`
+> - **originalidade:** `nao_avaliada`
+> - **modo_sustentacao:** `evidencia_computacional`
+> - **verificação pendente:** rodar/conferir o(s) artefato(s) citado(s) no corpo: red_team_selberg_split_vs_full.py, validacao_decomposicao_split_irred_selberg_j.py
 
 ---
 # Auditoria de Precedencia: Selberg/Dixon e o Lema Global de J

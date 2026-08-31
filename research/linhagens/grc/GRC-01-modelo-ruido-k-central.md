@@ -16,6 +16,18 @@ atualizado_em: 2026-08-30
 > - **digest da origem:** `adcffbf209381038…`
 > - **nenhum rótulo de status ou rigor reconhecido** nas 80 primeiras linhas. Isto é sobre a varredura, não sobre o original.
 > - **lastro não-Markdown declarado pelo inventário:** caminho histórico `legacy/labs/generalizacao_ruido_central/script_ruido_k_central.py`; estado `nao_preservado`; função: gerava os fits `C_3..C_6` em `N=10000` declarados na seção 3
+>
+> **Classificação proposta — pendente de confirmação do revisor.** Inserida em 2026-08-31 pelo
+> arquiteto, por ordem direta do dono: ler o que o corpo abaixo já transcreve e atribuir o
+> nível de verificação que ele sustenta hoje, sem rodar nada. `migracao-entidade.md` reserva
+> a atribuição ao revisor — este bloco é proposta para confirmação, não atribuição final.
+>
+> - **tipo_enunciado:** `tese_argumentativa`
+> - **estado_epistemico:** `nao_testado`
+> - **rigor:** `R0`
+> - **originalidade:** `nao_avaliada`
+> - **modo_sustentacao:** `demonstracao_formal`
+> - **verificação pendente:** nenhum artefato citado no corpo; releitura humana é necessária para nomear o que verificar
 
 ---
 # Generalização do Ruído Central para Coeficientes Multinomiais

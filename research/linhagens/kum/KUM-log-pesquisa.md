@@ -16,6 +16,18 @@ atualizado_em: 2026-08-14
 > - **digest da origem:** `34efda7f9b2838bf…`
 > - **o original declara:** nada sobre status ou rigor
 > - **o inventario pediu recorte, e a preparacao NAO recorta:** *"apenas a secao 'O que NAO fazer' (licoes com custo real) deve migrar; o resto e andaime do rito do loop, que esta sendo descontinuado."* — o corpo abaixo e o original inteiro, e a selecao e trabalho da fase `migrada`.
+>
+> **Classificação proposta — pendente de confirmação do revisor.** Inserida em 2026-08-31 pelo
+> arquiteto, por ordem direta do dono: ler o que o corpo abaixo já transcreve e atribuir o
+> nível de verificação que ele sustenta hoje, sem rodar nada. `migracao-entidade.md` reserva
+> a atribuição ao revisor — este bloco é proposta para confirmação, não atribuição final.
+>
+> - **tipo_enunciado:** `observacao`
+> - **estado_epistemico:** `apoiado_parcialmente`
+> - **rigor:** `R0`
+> - **originalidade:** `nao_avaliada`
+> - **modo_sustentacao:** `argumento_teorico`
+> - **verificação pendente:** documento processual/de governança — não carrega afirmação científica testável; classificação aqui é só para consistência de schema
 
 ---
 # LOG DE PESQUISA - Crivagem de Kummer em Altas Dimensoes (`KUM`)

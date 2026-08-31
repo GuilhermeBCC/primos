@@ -15,6 +15,18 @@ atualizado_em: 2026-08-15
 > - **origem legada:** `obsidian/labs/sato_tate_vertical_cliques/teorias/classificacao_cubica_c4_gamma_v1.md`
 > - **digest da origem:** `bc53914597575cd6…`
 > - **o original declara:** *"Status: Classificacao combinatoria local."* · *"Nivel de Rigor: R1/R2 computacional."*
+>
+> **Classificação proposta — pendente de confirmação do revisor.** Inserida em 2026-08-31 pelo
+> arquiteto, por ordem direta do dono: ler o que o corpo abaixo já transcreve e atribuir o
+> nível de verificação que ele sustenta hoje, sem rodar nada. `migracao-entidade.md` reserva
+> a atribuição ao revisor — este bloco é proposta para confirmação, não atribuição final.
+>
+> - **tipo_enunciado:** `identidade`
+> - **estado_epistemico:** `apoiado_parcialmente`
+> - **rigor:** `R1`
+> - **originalidade:** `nao_avaliada`
+> - **modo_sustentacao:** `evidencia_computacional`, `demonstracao_formal`
+> - **verificação pendente:** conferir a demonstração linha a linha; nenhum marcador de conclusão (∎/QED) foi encontrado no corpo; rodar/conferir o(s) artefato(s) citado(s) no corpo: auditoria_classificacao_cubica_c4_gamma.py
 
 ---
 # Classificacao Cubica de `c_4(Gamma_e)`

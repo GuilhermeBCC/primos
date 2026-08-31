@@ -15,6 +15,18 @@ atualizado_em: 2026-08-15
 > - **origem legada:** `obsidian/labs/sato_tate_vertical_cliques/teorias/prova_monomios_t5_g1_g2_v1.md`
 > - **digest da origem:** `1c6b36cfa91d2db9…`
 > - **o original declara:** *"Status: Prova formal para 9 dos 15 monomios do bloco `T5` (orbitas G1 e G2 do grupo"* · *"Nivel de Rigor: R3 para os 9 monomios de G1/G2; R1 (numerico) para a extensao aos 15."*
+>
+> **Classificação proposta — pendente de confirmação do revisor.** Inserida em 2026-08-31 pelo
+> arquiteto, por ordem direta do dono: ler o que o corpo abaixo já transcreve e atribuir o
+> nível de verificação que ele sustenta hoje, sem rodar nada. `migracao-entidade.md` reserva
+> a atribuição ao revisor — este bloco é proposta para confirmação, não atribuição final.
+>
+> - **tipo_enunciado:** `proposicao_demonstrada`
+> - **estado_epistemico:** `nao_testado`
+> - **rigor:** `R3`
+> - **originalidade:** `nao_avaliada`
+> - **modo_sustentacao:** `evidencia_computacional`, `demonstracao_formal`
+> - **verificação pendente:** demonstração com marcador de conclusão, mas SEM auditoria independente registrada nesta camada; rodar/conferir o(s) artefato(s) citado(s) no corpo: validacao_grupo_afim_15_monomios_t5.py, auditoria_monomios_t5_g1_g2.py
 
 ---
 # Prova: cada monomio das orbitas G1 e G2 do bloco T5 vale exatamente T5(p)

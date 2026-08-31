@@ -15,6 +15,18 @@ atualizado_em: 2026-08-15
 > - **origem legada:** `obsidian/labs/sato_tate_vertical_cliques/teorias/prova_composicao_j_2u_v1.md`
 > - **digest da origem:** `97d33199d6d6a8e3…`
 > - **o original declara:** *"Status: Composicao de elos R3 auditados isoladamente, com lema de paridade interno novo."* · *"Nivel de Rigor: R3"*
+>
+> **Classificação proposta — pendente de confirmação do revisor.** Inserida em 2026-08-31 pelo
+> arquiteto, por ordem direta do dono: ler o que o corpo abaixo já transcreve e atribuir o
+> nível de verificação que ele sustenta hoje, sem rodar nada. `migracao-entidade.md` reserva
+> a atribuição ao revisor — este bloco é proposta para confirmação, não atribuição final.
+>
+> - **tipo_enunciado:** `proposicao_demonstrada`
+> - **estado_epistemico:** `nao_testado`
+> - **rigor:** `R3`
+> - **originalidade:** `nao_avaliada`
+> - **modo_sustentacao:** `evidencia_computacional`, `demonstracao_formal`
+> - **verificação pendente:** demonstração com marcador de conclusão, mas SEM auditoria independente registrada nesta camada; rodar/conferir o(s) artefato(s) citado(s) no corpo: validacao_composicao_j_2u_end_to_end.py, 3.c
 
 ---
 # Prova por Composicao de `J(p) = 2u`

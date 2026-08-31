@@ -15,6 +15,18 @@ atualizado_em: 2026-08-15
 > - **origem legada:** `obsidian/labs/sato_tate_vertical_cliques/referencias/CONSOLIDACAO_PRECEDENCIA_K5_C3_T5_2026-07-28.md`
 > - **digest da origem:** `c6213072fbf9c448…`
 > - **o original declara:** *"Status: Consolidacao bibliografica conservadora."* · *"Nivel de Rigor: R2 documental no corpus auditado."*
+>
+> **Classificação proposta — pendente de confirmação do revisor.** Inserida em 2026-08-31 pelo
+> arquiteto, por ordem direta do dono: ler o que o corpo abaixo já transcreve e atribuir o
+> nível de verificação que ele sustenta hoje, sem rodar nada. `migracao-entidade.md` reserva
+> a atribuição ao revisor — este bloco é proposta para confirmação, não atribuição final.
+>
+> - **tipo_enunciado:** `interpretacao`
+> - **estado_epistemico:** `nao_testado`
+> - **rigor:** `R2`
+> - **originalidade:** `nao_avaliada`
+> - **modo_sustentacao:** `evidencia_computacional`
+> - **verificação pendente:** rodar/conferir o(s) artefato(s) citado(s) no corpo: auditoria_k4_g2q_equivalencia_k5.py, auditoria_busca_formula_k4_g2q.py, auditoria_varredura_citacoes_ablmp_k4_g2q.py, auditoria_busca_termos_sem_notacao_k4_g2q.py
 
 ---
 # Consolidacao Conservadora de Precedencia para `K_5/c_3/T5`

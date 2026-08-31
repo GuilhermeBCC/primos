@@ -15,6 +15,18 @@ atualizado_em: 2026-08-15
 > - **origem legada:** `obsidian/labs/sato_tate_vertical_cliques/validacoes/auditoria_tautologia_c6_resultado.md`
 > - **digest da origem:** `42c878b67768c539…`
 > - **o original declara:** nada sobre status ou rigor
+>
+> **Classificação proposta — pendente de confirmação do revisor.** Inserida em 2026-08-31 pelo
+> arquiteto, por ordem direta do dono: ler o que o corpo abaixo já transcreve e atribuir o
+> nível de verificação que ele sustenta hoje, sem rodar nada. `migracao-entidade.md` reserva
+> a atribuição ao revisor — este bloco é proposta para confirmação, não atribuição final.
+>
+> - **tipo_enunciado:** `veredito`
+> - **estado_epistemico:** `apoiado_parcialmente`
+> - **rigor:** `R1`
+> - **originalidade:** `nao_avaliada`
+> - **modo_sustentacao:** `evidencia_computacional`, `referencia_primaria`
+> - **verificação pendente:** rodar/conferir o(s) artefato(s) citado(s) no corpo: detector_tautologia_polinomial.js, Node.js
 
 ---
 # Auditoria de Tautologia do dataset W₃ (c₆) — status_global: PASSOU

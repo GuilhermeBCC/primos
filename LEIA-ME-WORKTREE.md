@@ -54,3 +54,20 @@ proporção de derivável contra julgamento é o risco que ela existe para evita
 - não trabalhar na `main` a partir daqui;
 - não promover entidade nenhuma até `T-133` entregar o número;
 - `validar.js` e `npm test` valem aqui igual: a branch não é área franca.
+
+## Atualização — 2026-08-31, mesmo dia: o passo 1 aconteceu
+
+O dono corrigiu o enquadramento por `/goal`: *"não precisa rodar nada, se precisar de prova ou
+rodar algum arquivo indique no arquivo de conhecimento"*. Isso desbloqueou exatamente os 44%
+que `T-133` tinha travado como "não classificável" — não precisam de julgamento definitivo,
+precisam de uma classificação **proposta e honesta**, com o que falta nomeado.
+
+Resultado: as **547** linhagens (`preparada` + `validada`, exclui `C-*`/`R-*`, que já têm
+classificação por trilha própria) receberam um bloco de classificação proposta no corpo —
+nunca no front matter, nunca sobre a transcrição. Detalhe completo, números e as regras do
+motor de classificação: **[`CLASSIFICACAO-2026-08-31.md`](CLASSIFICACAO-2026-08-31.md)**.
+
+`validar.js` passa, `npm test` 239/0. Cada arquivo ganhou entrada em seu `.log.md`.
+
+**O que isto muda no caminho da seção acima:** o passo 1 está feito, como *proposta*. Falta
+confirmar (revisor) e depois os passos 2–4 seguem como estavam.

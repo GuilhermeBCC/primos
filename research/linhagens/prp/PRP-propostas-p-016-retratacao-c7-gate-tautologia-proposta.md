@@ -15,6 +15,18 @@ atualizado_em: 2026-08-11
 > - **origem legada:** `obsidian/brain/propostas/P-016_retratacao_c7_gate_tautologia/PROPOSTA.md`
 > - **digest da origem:** `eabcb3612234aea5…`
 > - **o original declara:** *"Status:** ✅ **ENACTADA na íntegra** (R-13 aprovado no chat "pode enactar se for R3" — 2026-07-20/21)"*
+>
+> **Classificação proposta — pendente de confirmação do revisor.** Inserida em 2026-08-31 pelo
+> arquiteto, por ordem direta do dono: ler o que o corpo abaixo já transcreve e atribuir o
+> nível de verificação que ele sustenta hoje, sem rodar nada. `migracao-entidade.md` reserva
+> a atribuição ao revisor — este bloco é proposta para confirmação, não atribuição final.
+>
+> - **tipo_enunciado:** `hipotese_experimental`
+> - **estado_epistemico:** `apoiado_parcialmente`
+> - **rigor:** `R3`
+> - **originalidade:** `nao_avaliada`
+> - **modo_sustentacao:** `evidencia_computacional`, `referencia_primaria`
+> - **verificação pendente:** rodar/conferir o(s) artefato(s) citado(s) no corpo: rebuild_db.js, c7_independent_audit.py, detector_tautologia_polinomial.js
 
 ---
 # Proposta P-016: Retratação R-13 (fórmula "exata" de c₇) + Gate de Tautologia Polinomial

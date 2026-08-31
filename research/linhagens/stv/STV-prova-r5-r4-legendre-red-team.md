@@ -15,6 +15,18 @@ atualizado_em: 2026-08-15
 > - **origem legada:** `obsidian/labs/sato_tate_vertical_cliques/red_team/prova_r5_r4_legendre_red_team.md`
 > - **digest da origem:** `1cab8239b12b072e…`
 > - **o original declara:** *"Status: Red team computacional passou. Revisao formal consolidada ainda pendente."* · *"Nivel de Rigor: R2 beta, com evidência forte para consolidacao."* · *"Status: `PASSOU_COMO_RED_TEAM`"*
+>
+> **Classificação proposta — pendente de confirmação do revisor.** Inserida em 2026-08-31 pelo
+> arquiteto, por ordem direta do dono: ler o que o corpo abaixo já transcreve e atribuir o
+> nível de verificação que ele sustenta hoje, sem rodar nada. `migracao-entidade.md` reserva
+> a atribuição ao revisor — este bloco é proposta para confirmação, não atribuição final.
+>
+> - **tipo_enunciado:** `veredito`
+> - **estado_epistemico:** `apoiado`
+> - **rigor:** `R2`
+> - **originalidade:** `nao_avaliada`
+> - **modo_sustentacao:** `evidencia_computacional`
+> - **verificação pendente:** rodar/conferir o(s) artefato(s) citado(s) no corpo: red_team_prova_r5_r4_legendre.py; o original qualifica isso — "*"Status: Red team computacional passou. Revisao formal consolidada ainda pendente."* · *"" — não tratar como confirmação limpa
 
 ---
 # Red Team: Prova Candidata de `R5=(p-4)R4` via Legendre

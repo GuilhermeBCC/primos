@@ -15,6 +15,18 @@ atualizado_em: 2026-08-15
 > - **origem legada:** `obsidian/labs/sato_tate_vertical_cliques/teorias/refino_assinatura_22_v1_beta.md`
 > - **digest da origem:** `b4ea1854bfad75ec…`
 > - **o original declara:** *"Status: Resultado experimental / nota beta."* · *"Nivel de Rigor: R1. O resultado e um diagnostico por ajuste exato em 11 primos; ainda nao e"* · *"Status: `PASSOU`"*
+>
+> **Classificação proposta — pendente de confirmação do revisor.** Inserida em 2026-08-31 pelo
+> arquiteto, por ordem direta do dono: ler o que o corpo abaixo já transcreve e atribuir o
+> nível de verificação que ele sustenta hoje, sem rodar nada. `migracao-entidade.md` reserva
+> a atribuição ao revisor — este bloco é proposta para confirmação, não atribuição final.
+>
+> - **tipo_enunciado:** `identidade`
+> - **estado_epistemico:** `apoiado`
+> - **rigor:** `R1`
+> - **originalidade:** `nao_avaliada`
+> - **modo_sustentacao:** `evidencia_computacional`, `demonstracao_formal`
+> - **verificação pendente:** conferir a demonstração linha a linha; nenhum marcador de conclusão (∎/QED) foi encontrado no corpo; rodar/conferir o(s) artefato(s) citado(s) no corpo: refino_assinatura_22.py, auditoria_orbitas_22_quadraticas.py, auditoria_orbitas_22_12p48.py, auditoria_orbitas_22_lineares_finais.py, auditoria_agregada_22.py
 
 ---
 # Refino da assinatura (2,2) no saldo v5

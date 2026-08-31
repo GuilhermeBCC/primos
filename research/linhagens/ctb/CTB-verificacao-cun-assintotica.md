@@ -15,6 +15,18 @@ atualizado_em: 2026-08-10
 > - **origem legada:** `obsidian/labs/crivo_tensorial_bridge/VERIFICACAO_CUN_ASSINTOTICA_2026-06-01.md`
 > - **digest da origem:** `2bab6b2fd57fb372…`
 > - **o original declara:** Status: Auditoria tecnica / Red Team; R1 para a extrapolacao assintotica, R3 condicional mantido so para a cadeia formal ja testada
+>
+> **Classificação proposta — pendente de confirmação do revisor.** Inserida em 2026-08-31 pelo
+> arquiteto, por ordem direta do dono: ler o que o corpo abaixo já transcreve e atribuir o
+> nível de verificação que ele sustenta hoje, sem rodar nada. `migracao-entidade.md` reserva
+> a atribuição ao revisor — este bloco é proposta para confirmação, não atribuição final.
+>
+> - **tipo_enunciado:** `veredito`
+> - **estado_epistemico:** `inconclusivo`
+> - **rigor:** `R1`
+> - **originalidade:** `nao_avaliada`
+> - **modo_sustentacao:** `evidencia_computacional`
+> - **verificação pendente:** rodar/conferir o(s) artefato(s) citado(s) no corpo: btt_r3_validation.py, btt_cun_investigation.py, fit_ratio_final.py, audit.js; o original qualifica isso — "Status: Auditoria tecnica / Red Team; R1 para a extrapolacao assintotica, R3 condicional m" — não tratar como confirmação limpa
 
 ---
 # Verificacao CUN Assintotica - 2026-06-01

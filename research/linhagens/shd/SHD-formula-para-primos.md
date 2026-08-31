@@ -15,6 +15,18 @@ atualizado_em: 2026-08-11
 > - **origem legada:** `obsidian/brain/shared/teorias/formula_para_primos.md`
 > - **digest da origem:** `10c3099cae386a3b…`
 > - **o original declara:** *"Status:** Existem fórmulas deste tipo (Wilson, Mills, Willans), mas são **circulares** — requerem conhecer os primos para serem avaliadas, ou possuem constantes não-computáveis."* · *"Status:** Impossível no sentido estrito — o número de primos até $N$ cresce como $N/\ln N$, e qualquer classificador universal precisa processar $\Omega(\log N)$ bits para ler a entrada."* · *"Status:** Possível. É exatamente o que construímos."*
+>
+> **Classificação proposta — pendente de confirmação do revisor.** Inserida em 2026-08-31 pelo
+> arquiteto, por ordem direta do dono: ler o que o corpo abaixo já transcreve e atribuir o
+> nível de verificação que ele sustenta hoje, sem rodar nada. `migracao-entidade.md` reserva
+> a atribuição ao revisor — este bloco é proposta para confirmação, não atribuição final.
+>
+> - **tipo_enunciado:** `interpretacao`
+> - **estado_epistemico:** `inconclusivo`
+> - **rigor:** `R1`
+> - **originalidade:** `nao_avaliada`
+> - **modo_sustentacao:** `evidencia_computacional`
+> - **verificação pendente:** rodar/conferir o(s) artefato(s) citado(s) no corpo: nivel3_fechamento.js, validacao_rigorosa_crt.js
 
 ---
 # Temos uma Fórmula para Primos?

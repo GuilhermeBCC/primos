@@ -15,6 +15,18 @@ atualizado_em: 2026-08-11
 > - **origem legada:** `obsidian/brain/propostas/P-017_retratacao_preprint_coordenadas_primoriais/PROPOSTA.md`
 > - **digest da origem:** `5a55516495610475…`
 > - **o original declara:** *"Status:** ⏳ **aguardando aprovação explícita do dono no chat** (`AGENTS.md` §41)"*
+>
+> **Classificação proposta — pendente de confirmação do revisor.** Inserida em 2026-08-31 pelo
+> arquiteto, por ordem direta do dono: ler o que o corpo abaixo já transcreve e atribuir o
+> nível de verificação que ele sustenta hoje, sem rodar nada. `migracao-entidade.md` reserva
+> a atribuição ao revisor — este bloco é proposta para confirmação, não atribuição final.
+>
+> - **tipo_enunciado:** `hipotese_experimental`
+> - **estado_epistemico:** `apoiado_parcialmente`
+> - **rigor:** `R1`
+> - **originalidade:** `nao_avaliada`
+> - **modo_sustentacao:** `evidencia_computacional`
+> - **verificação pendente:** rodar/conferir o(s) artefato(s) citado(s) no corpo: exp04_parseval_identity.js, ck_k11_v2.cpp, ck_estabilidade_N.cpp, audit.js, rebuild_db.js; o original qualifica isso — "*"Status:** ⏳ **aguardando aprovação explícita do dono no chat** (`AGENTS.md` §41)"*" — não tratar como confirmação limpa
 
 ---
 # P-017. Retratação parcial do preprint "Primorial Hyperplane Geometry" — a equivalência RH ⟺ entropia tensorial é circular

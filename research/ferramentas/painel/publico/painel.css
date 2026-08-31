@@ -60,7 +60,10 @@
   --c-bom: #2f6f4f;
   --c-ruim: #a03030;
   --c-lateral: #8a5a00;
-  --c-neutro: #6b7079;
+  /* #6b7079 dava 4,22:1 contra `--f-neutro` — a pastilha de estado desconhecido era o UNICO
+     par de cor da folha abaixo de 4,5:1, medido em 2026-08-31 nos dois temas. #62666e leva a
+     4,88:1 sem mudar o matiz, e o cinza continua sendo cinza ao lado das outras quatro faixas. */
+  --c-neutro: #62666e;
 
   --f-fila: #e8eff8;
   --f-bom: #e6f0ea;
@@ -669,7 +672,8 @@ a:hover { text-decoration: none; }
   white-space: nowrap;
 }
 
-.coluna-vazia { margin: 0; font-size: var(--t-meta); font-style: italic; color: var(--tinta-fraca); }
+/* `.coluna-vazia` saiu daqui: `grep coluna-vazia publico/*.js` da zero desde que a etapa vazia
+   virou degrau da faixa. Regra que nenhum HTML alcanca e regra que ninguem consegue conferir. */
 .coluna-itens { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--e-1); }
 
 /* Abaixo de 900px sete colunas dariam 90px cada, que nao e leitura. A linha continua UMA, e
@@ -1010,6 +1014,11 @@ a:hover { text-decoration: none; }
 
 /* --------------------------------------------- saidas do renderizador markdown */
 
+/* Os UNICOS quatro corpos fora da escala de sete, e de proposito: aqui dentro nao e painel, e
+   PROSA renderizada de markdown, medida em 68ch. A escala de operacao serve para achar um
+   numero entre catorze etapas; a de leitura serve para ler um paragrafo de teoria dos numeros,
+   e as duas nao podem ser a mesma. Fora daqui, nenhum `font-size` desta folha e um numero
+   solto — os outros 54 saem de `--t-*`. */
 .doc-corpo h2, .doc-corpo h3, .doc-corpo h4, .doc-corpo h5, .doc-corpo h6 { line-height: 1.25; margin: var(--e-6) 0 var(--e-2); }
 .doc-corpo h2 { font-size: 1.3rem; }
 .doc-corpo h3 { font-size: 1.1rem; }
@@ -1131,7 +1140,9 @@ a.wiki { text-decoration-style: dotted; }
   flex: none;
 }
 .ativ-quando--sem { color: var(--quebrado); font-style: italic; }
-.ativ-aprox { opacity: 0.6; margin-left: 0.12rem; }
+/* `em` e nao `rem`: isto e um respiro entre dois glifos e nao um degrau de layout — se entrasse
+   na grade de 4px viraria um espaco de palavra e o `~` deixaria de pertencer a data. */
+.ativ-aprox { opacity: 0.6; margin-left: 0.1em; }
 
 .ativ-fonte {
   flex: none;

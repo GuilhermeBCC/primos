@@ -5,7 +5,7 @@
 // estado_documental: em_revisao
 // autoria: Guilherme Farias Lima
 // criado_em: 2026-08-24
-// atualizado_em: 2026-08-25
+// atualizado_em: 2026-08-31
 "use strict";
 
 // Gate direto para candidatas em q e a. A candidata entra como JSON de
@@ -240,6 +240,16 @@ function computeCases() {
   });
 }
 
+function avaliarCandidata(candidate, measured) {
+  const linhas = measured.map((row) => {
+    const esperado = candidate.target === "c3" ? row.c3 : row.c4;
+    const valores = row.reps.map(({ a, b }) => ({ a, b, value: evaluateCandidate(candidate, row.q, a) }));
+    const correspondentes = valores.filter((item) => item.value.equalsInt(esperado));
+    return { row, esperado, valores, correspondentes };
+  });
+  return { passou: linhas.every((linha) => linha.correspondentes.length > 0), linhas };
+}
+
 function runCandidate(candidate, measured, options = {}) {
   const quiet = options.quiet === true;
   if (!quiet) {
@@ -247,19 +257,19 @@ function runCandidate(candidate, measured, options = {}) {
     console.log(`alvo: ${candidate.target} (unico seletor da coluna confrontada)`);
     console.log("regime: DIRETO (contagem no grafo de Paley sobre GF(q) nao-primo)");
   }
-  let allQHaveMatch = true;
-  for (const row of measured) {
-    const expected = candidate.target === "c3" ? row.c3 : row.c4;
-    const values = row.reps.map(({ a, b }) => ({ a, b, value: evaluateCandidate(candidate, row.q, a) }));
-    const matching = values.filter((item) => item.value.equalsInt(expected));
-    allQHaveMatch = allQHaveMatch && matching.length > 0;
+  const avaliacao = avaliarCandidata(candidate, measured);
+  for (const { row, esperado, valores, correspondentes } of avaliacao.linhas) {
     if (!quiet) {
-      console.log(`q=${row.q} GF(${row.r}^${row.e}) c3=${row.c3} c4=${row.c4} esperado(${candidate.target})=${expected} reps=${values.map((v) => `(a=${v.a},b=${v.b})->${v.value}`).join(";")} match=${matching.length}`);
+      console.log(`q=${row.q} GF(${row.r}^${row.e}) c3=${row.c3} c4=${row.c4} esperado(${candidate.target})=${esperado} reps=${valores.map((v) => `(a=${v.a},b=${v.b})->${v.value}`).join(";")} match=${correspondentes.length}`);
     }
   }
-  const passed = allQHaveMatch;
-  if (!quiet) console.log(`veredito: ${passed ? "continua_valendo_em_nao_primo" : "nao_reproduz_contagem"}`);
-  return passed;
+  if (!quiet) {
+    const multiplas = avaliacao.linhas.filter(({ valores }) => valores.length > 1);
+    console.log("semantica_aceitacao: para cada q, existe ao menos uma representacao que reproduz a contagem; concordancia entre representacoes e relatada, nao exigida");
+    console.log(`perfil_representacoes_multiplas: ${multiplas.map(({ row, valores, correspondentes }) => `q=${row.q} match=${correspondentes.length}/${valores.length}`).join("; ") || "nenhuma"}`);
+    console.log(`veredito: ${avaliacao.passou ? "continua_valendo_em_nao_primo" : "nao_reproduz_contagem"} regra=existe_match_por_q`);
+  }
+  return avaliacao.passou;
 }
 
 function regression() {
@@ -279,6 +289,14 @@ function regression() {
   }
   const c3Ok = runCandidate(parseCandidate(C3_JSON), measured);
   const c4Ok = runCandidate(parseCandidate(C4_JSON), measured);
+  const multiplasEsperadas = [25, 169, 289];
+  const perfil = (json) => avaliarCandidata(parseCandidate(json), measured).linhas
+    .filter(({ valores }) => valores.length > 1)
+    .map(({ row, valores, correspondentes }) => ({ q: row.q, reps: valores.length, matches: correspondentes.length }));
+  const perfilC3 = perfil(C3_JSON), perfilC4 = perfil(C4_JSON);
+  const perfilOk = JSON.stringify(perfilC3) === JSON.stringify(multiplasEsperadas.map((q) => ({ q, reps: 2, matches: 2 })))
+    && JSON.stringify(perfilC4) === JSON.stringify(multiplasEsperadas.map((q) => ({ q, reps: 2, matches: 1 })));
+  console.log(`controle_semantica_existencial multiplas=${multiplasEsperadas.join(",")} c3=${perfilC3.map((x) => `${x.q}:${x.matches}/${x.reps}`).join(",")} c4=${perfilC4.map((x) => `${x.q}:${x.matches}/${x.reps}`).join(",")} estado=${perfilOk ? "PASSOU" : "FALHOU"}`);
   let missingOk = false, invalidOk = false, zeroOk = false;
   try { parseCandidate(undefined); } catch (error) { missingOk = /JSON/.test(error.message); }
   try { parseCandidate('{"name":"x","target":"c3","terms":[{"coef":"1","p":1}]}'); } catch (error) { invalidOk = /nao autorizada/.test(error.message); }
@@ -305,7 +323,7 @@ function regression() {
     console.log(`controle_renomeacao target=${target} rotulos=${LABELS.join(",")} vereditos=${verdicts.map((v) => (v ? "continua_valendo_em_nao_primo" : "nao_reproduz_contagem")).join(",")} estado=${stable ? "PASSOU" : "FALHOU"}`);
   }
   const passed = countsOk && c3Ok && c4Ok && missingOk && invalidOk && zeroOk
-    && targetMissingOk && targetUnknownOk && renameOk;
+    && targetMissingOk && targetUnknownOk && renameOk && perfilOk;
   console.log(`estado_execucao: ${passed ? "passou" : "falhou"}`);
   console.log("limite_epistemologico: continuar valendo em GF(q) nao-primo e o veredito literal do gate; nao implica que a formula seja nova nem vazia.");
   return passed ? 0 : 2;
@@ -332,4 +350,4 @@ function main(argv) {
 
 if (require.main === module) process.exitCode = main(process.argv.slice(2));
 
-module.exports = { countCliques, evaluateCandidate, findField, parseCandidate, representations };
+module.exports = { avaliarCandidata, countCliques, evaluateCandidate, findField, parseCandidate, representations };

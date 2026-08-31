@@ -4,7 +4,7 @@ tipo_documento: investigacao.resultado
 estado_documental: em_revisao
 autoria: Guilherme Farias Lima
 criado_em: 2026-08-24
-atualizado_em: 2026-08-25
+atualizado_em: 2026-08-31
 ---
 
 # T-101 — resultado
@@ -233,3 +233,17 @@ terceira coluna exige mudar `TARGETS` e a tabela `CASES` juntas.
 O proximo ato e revisao adversarial do parser racional, da construcao de `GF(r^e)` e das
 contagens, agora incluindo o contrato `name` / `target` e a matriz de renomeacao acima.
 Integrar o instrumento fora da outbox cabe a outro papel.
+
+## Correcao posterior agrupada — OP-415 e OP-416
+
+Em 2026-08-31, `node research/tarefas/T-101/outbox/codigo/gate-tautologia-cli.js
+--regression` terminou com codigo `0` e tornou explicita a regra que antes aparecia apenas
+como `matching.length > 0`: para cada `q`, existe ao menos uma representacao que deve
+reproduzir a contagem. A concordancia entre todas as representacoes e relatada por
+`match/reps`, mas nao e exigida, pois isso rejeitaria a candidata publicada de `c4`.
+
+O mesmo comando fixa os corpos de representacao multipla em `q=25,169,289` e confere os
+perfis `c3=2/2,2/2,2/2` e `c4=1/2,1/2,1/2`. A regressao imprime
+`controle_semantica_existencial ... estado=PASSOU`. Esta clarificacao nao altera as oito
+contagens, os dois vereditos positivos nem o alcance epistemologico estreito registrado
+acima; corrige tambem os dois rotulos errados no parecer original `RC-T-101`.

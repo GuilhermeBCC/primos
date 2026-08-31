@@ -8,7 +8,7 @@ severidade: bloqueante
 estado: resolvida
 origem: T-101
 criado_em: 2026-08-24
-atualizado_em: 2026-08-25
+atualizado_em: 2026-08-31
 ---
 
 # RC-T-101 — Nome livre seleciona silenciosamente a contagem-alvo
@@ -86,7 +86,7 @@ mecanismo de avaliacao dinamica no arquivo entregue.
 
 **Rival da representacao:** uma escolha de `(r,e)` poderia mudar a contagem no
 mesmo `q`. Ela caiu nos tres controles executados pela regressao, que marcaram
-`PASSOU` para `q=25`, `q=49` e `q=121`.
+`PASSOU` para `q=25`, `q=169` e `q=289`.
 
 ## O que não caiu
 
@@ -122,3 +122,11 @@ esperadas.
 O defeito e conserto direto da interface pedida por `T-101`; nao abre pesquisa
 nova. Ele foi registrado como oportunidade de tipo `defeito` apenas para que o
 fluxo possa devolver formalmente a tarefa bloqueada ao executor.
+
+## Correcao posterior — OP-416
+
+A versao de 2026-08-24 nomeava incorretamente `q=25,49,121` como os tres casos de
+representacao multipla. `node research/tarefas/T-101/outbox/codigo/gate-tautologia-cli.js
+--regression`, depois da regressao de `OP-415/OP-416`, fixa e mede os casos corretos:
+`q=25,169,289`. A troca dos dois rotulos nao altera os achados 1 e 2 nem o estado resolvido
+do parecer; apenas corrige quais corpos sustentam a afirmacao sobre representacoes multiplas.

@@ -5,13 +5,13 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: conclusao-alem-da-amostra
-estado: aberta
+estado: encerrada
 origem: T-101 (RC-T-101-r2, secao "Explicação rival")
 papel_alvo: revisor-critico
 medido_em:
   - research/tarefas/T-101/outbox/codigo/gate-tautologia-cli.js@d9ece5fe9ed8
 criado_em: 2026-08-25
-atualizado_em: 2026-08-25
+atualizado_em: 2026-08-31
 ---
 
 # OP-415 — o veredito do gate de T-101 e matching.length > 0: basta uma das representacoes (a,b) bater, e nos tres q de representacao multipla (25,169,289) isso da duas chances por corpo, sem exigir convencao consistente entre corpos
@@ -69,4 +69,12 @@ relacionados, nao duplicados. `OP-355` e sobre a interface `name`/`target`, ja c
 
 ## Decisão
 
-<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+**Encerrada em 2026-08-31, sem pesquisa nova.** A semantica existencial foi preservada e
+declarada no instrumento: cada `q` exige ao menos uma representacao correspondente, enquanto
+o perfil completo aparece no resumo `match/reps`. Exigir todas as representacoes violaria o
+criterio de morte ao rejeitar a candidata publicada de `c4`.
+
+`node research/tarefas/T-101/outbox/codigo/gate-tautologia-cli.js --regression` terminou com
+codigo `0` e imprimiu `controle_semantica_existencial ... estado=PASSOU`, fixando
+`q=25,169,289`, `c3=2/2` e `c4=1/2`. O teste focado
+`node --test --test-name-pattern="OP-415/OP-416" research/testes/operacao.test.js` passou.

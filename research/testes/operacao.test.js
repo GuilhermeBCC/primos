@@ -29,8 +29,26 @@ const { historyExistsAfterBriefRetry } = require("../ferramentas/validar.js");
 const { buscar: buscarPrecedencia, normalizar: normalizarPrecedencia } = require("../ferramentas/portao-precedencia.js");
 const { extrairDeclaracaoJs, listarDeclaracoesJs } = require("../ferramentas/extrair-declaracao-js.js");
 const { PHASES, validateOwnership } = require("../ferramentas/propriedade.js");
+const { avaliarCandidata: avaliarCandidataT101, parseCandidate: parseCandidateT101 } = require("../tarefas/T-101/outbox/codigo/gate-tautologia-cli.js");
 
 const PROJECT_ROOT = path.resolve(__dirname, "..", "..");
+
+test("OP-415/OP-416: gate declara semantica existencial e fixa os corpos de representacao multipla", () => {
+  const candidata = parseCandidateT101('{"name":"controle","target":"c3","terms":[{"coef":"1","a":1}]}');
+  const parcial = avaliarCandidataT101(candidata, [{ q: 25, c3: 2n, c4: 0n, reps: [{ a: 1, b: 0 }, { a: 2, b: 4 }] }]);
+  assert.equal(parcial.passou, true, "uma representacao correspondente basta pela regra declarada");
+  assert.equal(parcial.linhas[0].correspondentes.length, 1);
+  assert.equal(parcial.linhas[0].valores.length, 2);
+
+  const nenhuma = avaliarCandidataT101(candidata, [{ q: 25, c3: 3n, c4: 0n, reps: [{ a: 1, b: 0 }, { a: 2, b: 4 }] }]);
+  assert.equal(nenhuma.passou, false, "cada q ainda exige ao menos uma correspondencia");
+
+  const fonte = fs.readFileSync(path.join(PROJECT_ROOT, "research", "tarefas", "T-101", "outbox", "codigo", "gate-tautologia-cli.js"), "utf8");
+  assert.match(fonte, /multiplasEsperadas = \[25, 169, 289\]/);
+  assert.match(fonte, /matches: 2/);
+  assert.match(fonte, /matches: 1/);
+  assert.match(fonte, /regra=existe_match_por_q/);
+});
 
 test("OP-437: montagem pina saida textual de programa em LF", (t) => {
   const root = temporaryRoot(t), taskDir = path.join(root, "research", "tarefas", "T-091"), outbox = path.join(taskDir, "outbox", "tabelas");

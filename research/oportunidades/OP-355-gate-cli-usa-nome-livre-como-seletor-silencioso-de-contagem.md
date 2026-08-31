@@ -5,10 +5,10 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: residuo-de-conserto
-estado: aberta
+estado: encerrada
 origem: T-101
 criado_em: 2026-08-24
-atualizado_em: 2026-08-24
+atualizado_em: 2026-08-31
 ---
 
 # OP-355 — Gate CLI usa nome livre como seletor silencioso de contagem
@@ -47,4 +47,12 @@ cientifico distinto de `OP-350`; nao encontrou outro defeito da interface CLI.
 
 ## Decisão
 
-<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+**Encerrada em 2026-08-31 como absorvida pelo conserto de `T-101`.** O JSON agora separa
+`name` de `target`, valida o alvo estritamente em `c3|c4` e rejeita alvo ausente ou
+desconhecido com codigo `1`. A regressao de renomeacao mantem monomios e alvo fixos, troca
+quatro rotulos e exige veredito identico nos dois alvos.
+
+`node research/tarefas/T-101/outbox/codigo/gate-tautologia-cli.js --regression` terminou
+com codigo `0`, reproduziu 8/8 contagens e passou os controles de alvo e renomeacao. A
+documentacao de regeneracao tambem foi alinhada ao contrato vivo. Esta OP antecede o
+conserto e nao e duplicata documental; seu defeito, porem, ja estava integralmente absorvido.

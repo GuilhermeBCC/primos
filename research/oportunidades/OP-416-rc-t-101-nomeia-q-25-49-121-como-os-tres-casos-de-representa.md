@@ -5,13 +5,13 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: divergencia-nao-comparada
-estado: aberta
+estado: encerrada
 origem: T-101 (RC-T-101-r2, secao "O que não caiu")
 papel_alvo: revisor-critico
 medido_em:
   - research/tarefas/T-101/outbox/codigo/gate-tautologia-cli.js@d9ece5fe9ed8
 criado_em: 2026-08-25
-atualizado_em: 2026-08-25
+atualizado_em: 2026-08-31
 ---
 
 # OP-416 — RC-T-101 nomeia q=25,49,121 como os tres casos de representacao multipla e a saida viva do gate mede q=25,169,289 com match=2, enquanto q=49 e q=121 tem uma unica representacao: parecer bloqueante com rotulo de corpo errado
@@ -73,4 +73,11 @@ aceitacao `match > 0` do gate. Nenhuma delas registra a divergencia de rotulos d
 
 ## Decisão
 
-<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+**Encerrada em 2026-08-31, junto de `OP-415` e sem pesquisa nova.** O parecer original
+`RC-T-101` passou a nomear `q=25,169,289` e ganhou uma nota posterior que preserva a
+cronologia: os achados bloqueantes e seu estado resolvido nao mudaram.
+
+A conferencia deixou de depender de prosa isolada. A regressao do gate fixa esses tres
+corpos e exige os perfis `c3=2/2` e `c4=1/2`; o comando terminou com codigo `0`, e o teste
+focado `OP-415/OP-416` passou. Assim, trocar novamente `169,289` por `49,121` quebra a
+regressao que sustenta a correcao.

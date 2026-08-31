@@ -17,3 +17,4 @@ Append-only. Protocolo: `research/governanca/protocolos/historico-de-arquivo.md`
 | # | data | papel | origem | tipo_mudanca | motivo | digest_depois |
 |--:|------|-------|--------|--------------|--------|---------------|
 | 1 | 2026-08-31 | sistema | T-122 | criacao | achado em T-122: OP-504 segue aberta e o eixo da resolucao esta esgotado: a borda Q=Infinity ocorre 0 vezes em seis degraus | e77302b3ec51 |
+| 2 | 2026-08-31 | revisor-critico | RC-T-122 | extensao | o alocador cria o corpo com o placeholder do template e a fila seria triada so pelo titulo; preenchido com a medicao, o custo, o criterio de morte e a busca de duplicata que a originaram | 08bad59c976d |

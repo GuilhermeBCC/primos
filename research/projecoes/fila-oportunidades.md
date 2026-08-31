@@ -12,7 +12,7 @@ atualizado_em: 2026-08-31
 **Gerado por** `node research/ferramentas/oportunidades.js fila`. Não editar à mão:
 divergência entre esta projeção e os documentos é defeito da projeção.
 
-Total: 518.
+Total: 519.
 
 A coluna **evidência** compara os digests de `medido_em` com os arquivos no disco de
 hoje: `ok` = intacta, `movida` = o que a oportunidade mediu mudou depois de ela ser
@@ -242,6 +242,7 @@ não aferível por declaração. `movida` bloqueia a triagem até alguém reler 
 | OP-517 | `defeito` | aberta | — | T-122 | 2026-08-31 | [[research/oportunidades/OP-517-tres-numeros-do-achado-2-de-rc-t-120-divergem-na-terceira-ca]] |
 | OP-518 | `registro` | aberta | — | T-122 | 2026-08-31 | [[research/oportunidades/OP-518-op-504-segue-aberta-e-o-eixo-da-resolucao-esta-esgotado-a-bo]] |
 | OP-519 | `registro` | aberta | — | ordem do dono em 2026-08-31: registrar o que foi mudado e por que, sem abrir tarefa | 2026-08-31 | [[research/oportunidades/OP-519-registro-das-mudancas-feitas-fora-do-ciclo-de-tarefa-na-sess]] |
+| OP-520 | `defeito` | aberta | — | RC-T-122 | 2026-08-31 | [[research/oportunidades/OP-520-o-denominador-de-exposicao-de-rc-t-120-achado-2-e-de-op-505-]] |
 
 ## Aceitas
 

@@ -17,3 +17,4 @@ Append-only. Protocolo: `research/governanca/protocolos/historico-de-arquivo.md`
 | # | data | papel | origem | tipo_mudanca | motivo | digest_depois |
 |--:|------|-------|--------|--------------|--------|---------------|
 | 1 | 2026-08-31 | sistema | T-122 | criacao | achado em T-122: a linhagem T-114..T-122 afirma que os conjuntos nao se moveram e nunca publica o argmax, que se move e volta em S16 sob A no degrau 2 | e8b372fb9fb3 |
+| 2 | 2026-08-31 | revisor-critico | RC-T-122 | extensao | o alocador cria o corpo com o placeholder do template e a fila seria triada so pelo titulo; preenchido com a medicao, o custo, o criterio de morte e a busca de duplicata que a originaram | 27077269fa4b |

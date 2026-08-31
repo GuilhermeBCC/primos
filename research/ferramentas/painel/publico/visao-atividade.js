@@ -104,7 +104,13 @@
     var mostrando = dados.itens.length;
     var maisAdiante = dados.offset + mostrando < dados.total;
 
-    return '<section class="lista">' +
+    // `ativ-secao` e nao `lista`. A secao usava a MESMA classe da navegacao crua do acervo, e
+    // `.lista` declara `columns: 22rem`: medido em 2026-08-31 no painel vivo a 1280px, a aba
+    // inteira era diagramada em tres colunas de 352px, a secao tinha 6.796px de altura, cada
+    // item media 531px numa tela de 1.265px, e `documentElement.scrollWidth` dava 1384 contra
+    // `clientWidth` 1265 — a pagina rolava de lado, e como `body` esconde esse eixo o que caia
+    // fora da terceira coluna nao era alcancavel por ninguem. Duas telas nao compartilham nome.
+    return '<section class="ativ-secao">' +
       '<header class="lista-cabeca">' +
         "<h2>Atividade" +
           '<span class="lista-total">' + F.escapar(F.numero(dados.total)) + "</span>" +
@@ -141,7 +147,7 @@
 
   function mostrar(alvo, params) {
     var p = paraObj(params);
-    alvo.innerHTML = '<p class="vazio">lendo os dois ledgers…</p>';
+    alvo.innerHTML = F.esqueleto("tabela", "lendo os dois ledgers");
     var q = [];
     CAMPOS.forEach(function (k) {
       if (p[k]) q.push(encodeURIComponent(k) + "=" + encodeURIComponent(p[k]));

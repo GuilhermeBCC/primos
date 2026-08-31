@@ -88,7 +88,18 @@ test("projecao viva representa o REGISTRY completo", () => {
   // continua porque parser quebrado devolvendo zero passaria numa igualdade consigo mesmo.
   const registry = parseRegistryFile(caminhoLegado(PROJECT_ROOT, "brain", "REGISTRY.md"));
   assert(registry.claims.length >= 79, "REGISTRY nao deveria encolher abaixo do medido em 2026-08-21");
-  assert.equal(graph.claims.length, registry.claims.length);
+  // Desde 2026-08-31 a lista e a UNIAO de `research/evidencias/brain/` com o REGISTRY, entao
+  // a igualdade simples deixou de ser o enunciado certo: ela vale so ENQUANTO nao existir
+  // dossie sem linha no legado. O que o teste passa a afirmar e a relacao, que continua
+  // verdadeira nos dois regimes — e afirmar a relacao e o que impede a projecao de encolher
+  // em silencio no dia em que os conjuntos divergirem.
+  assert.equal(graph.claims.length, registry.claims.length + graph.reconciliacao.so_research.length);
+  assert.equal(graph.reconciliacao.ambos + graph.reconciliacao.so_legado.length, registry.claims.length);
+  assert.equal(graph.meta.stats.claims_so_legado, graph.reconciliacao.so_legado.length);
+  for (const id of graph.reconciliacao.so_legado) {
+    assert.equal(graph.claims.find((c) => c.id === id).presente_em, "so_legado", `${id} tem de sair marcado como so_legado`);
+  }
+  assert.match(renderIndex(graph), /## Reconciliacao das duas camadas/, "a distancia entre as camadas tem de ser PUBLICADA, nao so calculada");
   assert.equal(graph.retractions.length, registry.retractions.length);
   assert.equal(graph.retractions.length, 13);
   assert.equal(graph.claims.find((claim) => claim.id === "C-046").status, "retracted");

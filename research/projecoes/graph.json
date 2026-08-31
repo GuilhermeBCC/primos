@@ -2,7 +2,7 @@
   "meta": {
     "title": "Segundo Cerebro — projecao dos arquivos do projeto",
     "author": "Guilherme Farias Lima",
-    "source_digest": "988e58d9161522ff9b64edcfc6015fe9504c0b7b38ac5ca4494fa84200d8fc56",
+    "source_digest": "f359e29d893947d12bdb1dc216df8909fd55757f8cfceb5323a2e9c205cecf2b",
     "stats": {
       "objectives": 6,
       "frontiers": 9,
@@ -12,15 +12,38 @@
       "claims_contested": 0,
       "claims_registry_contradiction": 1,
       "claims_with_external_neighbours": 3,
-      "retractions_total": 13
+      "retractions_total": 13,
+      "claims_so_legado": 10,
+      "claims_so_research": 0,
+      "claims_em_ambos": 70
     },
     "projection": true,
     "canonical_sources": [
-      "legacy/brain/REGISTRY.md",
-      "legacy/brain/.research/STATE.md",
+      "fontes-legadas/brain/REGISTRY.md",
+      "fontes-legadas/brain/.research/STATE.md",
       "research/migracao/propriedade.md",
       "research/evidencias/**"
     ]
+  },
+  "reconciliacao": {
+    "total": 80,
+    "no_registry": 80,
+    "com_dossie": 70,
+    "ambos": 70,
+    "so_legado": [
+      "C-012",
+      "C-013",
+      "C-020",
+      "C-083",
+      "C-112",
+      "C-043",
+      "C-044",
+      "C-092",
+      "C-093",
+      "C-094"
+    ],
+    "so_research": [],
+    "divergencias_de_id": []
   },
   "objectives": [
     {
@@ -254,7 +277,8 @@
       "detail": "`prova_quarto_momento_2026-05-14.md`",
       "evidence": "`prova_quarto_momento_2026-05-14.md`",
       "retraction": null,
-      "source": "obsidian"
+      "source": "obsidian",
+      "presente_em": "ambos"
     },
     {
       "id": "C-002",
@@ -265,7 +289,8 @@
       "detail": "Programas CRT decorrelação",
       "evidence": "Programas CRT decorrelação",
       "retraction": null,
-      "source": "obsidian"
+      "source": "obsidian",
+      "presente_em": "ambos"
     },
     {
       "id": "C-003",
@@ -276,7 +301,8 @@
       "detail": "R_k=1.9958 (gap 0.4% em k=8)",
       "evidence": "R_k=1.9958 (gap 0.4% em k=8)",
       "retraction": null,
-      "source": "obsidian"
+      "source": "obsidian",
+      "presente_em": "ambos"
     },
     {
       "id": "C-004",
@@ -287,7 +313,8 @@
       "detail": "Red team: β=1.38, depois k log k",
       "evidence": "Red team: β=1.38, depois k log k",
       "retraction": "R-04",
-      "source": "obsidian"
+      "source": "obsidian",
+      "presente_em": "ambos"
     },
     {
       "id": "C-010",
@@ -298,7 +325,8 @@
       "detail": "664K primos, 0 falhas",
       "evidence": "664K primos, 0 falhas",
       "retraction": null,
-      "source": "obsidian"
+      "source": "obsidian",
+      "presente_em": "ambos"
     },
     {
       "id": "C-011",
@@ -309,7 +337,8 @@
       "detail": "`np_cm_transition.cpp`, 46 primos",
       "evidence": "`np_cm_transition.cpp`, 46 primos",
       "retraction": null,
-      "source": "obsidian"
+      "source": "obsidian",
+      "presente_em": "ambos"
     },
     {
       "id": "C-012",
@@ -320,7 +349,8 @@
       "detail": "3 somas comparadas em C++ (10⁸); variância trivial O(X/ln X), não sinal GRH",
       "evidence": "3 somas comparadas em C++ (10⁸); variância trivial O(X/ln X), não sinal GRH",
       "retraction": "R-09",
-      "source": "obsidian"
+      "source": "obsidian",
+      "presente_em": "so_legado"
     },
     {
       "id": "C-013",
@@ -332,6 +362,7 @@
       "evidence": "Drift residual é logarítmico",
       "retraction": null,
       "source": "obsidian",
+      "presente_em": "so_legado",
       "registry_contradiction": {
         "prosa": "retratado",
         "tabela": "partial"
@@ -346,7 +377,8 @@
       "detail": "15.390/15.390, 3 curvas, p≤50K",
       "evidence": "15.390/15.390, 3 curvas, p≤50K",
       "retraction": null,
-      "source": "obsidian"
+      "source": "obsidian",
+      "presente_em": "ambos"
     },
     {
       "id": "C-015",
@@ -357,7 +389,8 @@
       "detail": "`deep_generic.js`, p~10¹⁰",
       "evidence": "`deep_generic.js`, p~10¹⁰",
       "retraction": null,
-      "source": "obsidian"
+      "source": "obsidian",
+      "presente_em": "ambos"
     },
     {
       "id": "C-016",
@@ -368,7 +401,8 @@
       "detail": "14.351/14.351 testes, 0 falhas, 700× speedup",
       "evidence": "14.351/14.351 testes, 0 falhas, 700× speedup",
       "retraction": null,
-      "source": "obsidian"
+      "source": "obsidian",
+      "presente_em": "ambos"
     },
     {
       "id": "C-017",
@@ -379,7 +413,8 @@
       "detail": "`zeros_LE_v11.cpp`, N=21168, ε=+1, erro<6e-3",
       "evidence": "`zeros_LE_v11.cpp`, N=21168, ε=+1, erro<6e-3",
       "retraction": null,
-      "source": "obsidian"
+      "source": "obsidian",
+      "presente_em": "ambos"
     },
     {
       "id": "C-018",
@@ -390,7 +425,8 @@
       "detail": "664K primos, match 3 casas decimais",
       "evidence": "664K primos, match 3 casas decimais",
       "retraction": null,
-      "source": "obsidian"
+      "source": "obsidian",
+      "presente_em": "ambos"
     },
     {
       "id": "C-019",
@@ -401,7 +437,8 @@
       "detail": "`schoof_bigint.py`, ℓ=2..97, ~6h Python puro",
       "evidence": "`schoof_bigint.py`, ℓ=2..97, ~6h Python puro",
       "retraction": null,
-      "source": "obsidian"
+      "source": "obsidian",
+      "presente_em": "ambos"
     },
     {
       "id": "C-106",
@@ -412,7 +449,8 @@
       "detail": "Contagem direta p≤3000: inertes **221/221**, split **206/206**, 0 violações (verif. independente). Teorema clássico (Deuring; Ireland–Rosen cap.18) — reivindicação é só a **verificação computacional** p/ secp256k1. *ID reatribuído: proposta pedia C-075 (ocupado por c₅ Paley)*",
       "evidence": "Contagem direta p≤3000: inertes **221/221**, split **206/206**, 0 violações (verif. independente). Teorema clássico (Deuring; Ireland–Rosen cap.18) — reivindicação é só a **verificação computacional** p/ secp256k1. *ID reatribuído: proposta pedia C-075 (ocupado por c₅ Paley)*",
       "retraction": null,
-      "source": "obsidian"
+      "source": "obsidian",
+      "presente_em": "ambos"
     },
     {
       "id": "C-107",
@@ -423,7 +461,8 @@
       "detail": "Motor por trás de C-106; correção herdada da verificação de C-106. Medido: 455M primos em 389s (~60×). ⚠️ **figura de speedup pendente de protocolo §20** (ambiente/flags/baseline). Habilita M₂ >10¹² e Sato-Tate CM em escala",
       "evidence": "Motor por trás de C-106; correção herdada da verificação de C-106. Medido: 455M primos em 389s (~60×). ⚠️ **figura de speedup pendente de protocolo §20** (ambiente/flags/baseline). Habilita M₂ >10¹² e Sato-Tate CM em escala",
       "retraction": null,
-      "source": "obsidian"
+      "source": "obsidian",
+      "presente_em": "ambos"
     },
     {
       "id": "C-108",
@@ -435,6 +474,7 @@
       "evidence": "`labs/curvas_elipticas_schoof/verify_r09_wall_resultado.md`: $E(X)=\\sum a_p^2/p \\to \\pi(X)$ — média de $a_p^2/p \\to 1$, o 2º momento de Sato-Tate: medido $0.9415 \\to 0.9976$ em 9 escalas até $X=10^6$ (78.495 primos). A razão $E/(X/\\ln X)$ **não** é constante (1.084 → 1.107 em $5\\cdot10^4$ → 1.082 em $10^6$): a estabilidade aparente em $[2\\cdot10^3, 2\\cdot10^4]$ é cancelamento de dois drifts opostos, com $\\pi(X)/(X/\\ln X)$ caindo de 1.1515 a 1.0845. Invariância à ordem confirmada por shuffle (§27). Verificado (não suposto por analogia) a pedido do Guilherme. **Encerra P-009 Claim 2** (pedia \"C-076\", ID ocupado) como obstrução citável — ⛔ **NÃO é evidência de GRH**. Explica R-09/R-10. Base da §3.1 do paper 10",
       "retraction": null,
       "source": "obsidian",
+      "presente_em": "ambos",
       "external_neighbours": [
         {
           "id": "EXT-ZETA23",
@@ -453,7 +493,8 @@
       "detail": "`brain/codigo/pesquisas/primos_curva_eliptica/codigo/np_cm_transition.cpp` — comando no cabeçalho do próprio fonte (`g++ -O3 -march=native -std=c++17 -o npcm np_cm_transition.cpp -lm`); saída em `brain/pesquisas/primos_curva_eliptica/resultados/resultados_np_cm_transition_2026-05-15.md`: 664.579 primos até 10⁷ (332K split, 332K inert), 21 primos ressonantes e 23 não-ressonantes com q ≤ 199, 15s de execução. As \"3 frentes unificadas\" que esta célula abreviava são as declaradas no cabeçalho do fonte: Frente C (K_crit ≈ 0.43·π(B)² no Jacobsthal boundary, SAT→UNSAT) e Frente B (q | N_p com excesso ⟺ (-3/q) = +1). Localizado por `research/entregas/T-009-c-020.md` (11/ago) e medido em disco por `RC-T-032` (13/ago); nomeado aqui em 21/ago para fechar o achado 1 de `RC-C-020`. **O achado 3 de `RC-C-020` continua de pé e não é fechado por esta célula:** o verbo \"governa\" afirma causalidade que evidência de correlação não autoriza",
       "evidence": "`brain/codigo/pesquisas/primos_curva_eliptica/codigo/np_cm_transition.cpp` — comando no cabeçalho do próprio fonte (`g++ -O3 -march=native -std=c++17 -o npcm np_cm_transition.cpp -lm`); saída em `brain/pesquisas/primos_curva_eliptica/resultados/resultados_np_cm_transition_2026-05-15.md`: 664.579 primos até 10⁷ (332K split, 332K inert), 21 primos ressonantes e 23 não-ressonantes com q ≤ 199, 15s de execução. As \"3 frentes unificadas\" que esta célula abreviava são as declaradas no cabeçalho do fonte: Frente C (K_crit ≈ 0.43·π(B)² no Jacobsthal boundary, SAT→UNSAT) e Frente B (q | N_p com excesso ⟺ (-3/q) = +1). Localizado por `research/entregas/T-009-c-020.md` (11/ago) e medido em disco por `RC-T-032` (13/ago); nomeado aqui em 21/ago para fechar o achado 1 de `RC-C-020`. **O achado 3 de `RC-C-020` continua de pé e não é fechado por esta célula:** o verbo \"governa\" afirma causalidade que evidência de correlação não autoriza",
       "retraction": null,
-      "source": "obsidian"
+      "source": "obsidian",
+      "presente_em": "so_legado"
     },
     {
       "id": "C-021",
@@ -464,7 +505,8 @@
       "detail": "4 pilares (espectral, roda, curvatura, Ihara PNT), 8 Paley Ramanujan",
       "evidence": "4 pilares (espectral, roda, curvatura, Ihara PNT), 8 Paley Ramanujan",
       "retraction": null,
-      "source": "obsidian"
+      "source": "obsidian",
+      "presente_em": "ambos"
     },
     {
       "id": "C-074",
@@ -475,7 +517,8 @@
       "detail": "Evans+1981 reproduzido, `c5_frobenius_verify.js`, 147 primos",
       "evidence": "Evans+1981 reproduzido, `c5_frobenius_verify.js`, 147 primos",
       "retraction": null,
-      "source": "obsidian"
+      "source": "obsidian",
+      "presente_em": "ambos"
     },
     {
       "id": "C-075",
@@ -486,7 +529,8 @@
       "detail": "`c5_final_verify.js`, **147/147 primos** (p≤1997), concordância inteira exata",
       "evidence": "`c5_final_verify.js`, **147/147 primos** (p≤1997), concordância inteira exata",
       "retraction": null,
-      "source": "obsidian"
+      "source": "obsidian",
+      "presente_em": "ambos"
     },
     {
       "id": "C-076",
@@ -497,7 +541,8 @@
       "detail": "95 primos (p≤1201), verificado exato vs BK para 49 primos (p≤569)",
       "evidence": "95 primos (p≤1201), verificado exato vs BK para 49 primos (p≤569)",
       "retraction": null,
-      "source": "obsidian"
+      "source": "obsidian",
+      "presente_em": "ambos"
     },
     {
       "id": "C-077",
@@ -508,7 +553,8 @@
       "detail": "`bbmc_decaimento.cpp`, P₁₇ como benchmark",
       "evidence": "`bbmc_decaimento.cpp`, P₁₇ como benchmark",
       "retraction": null,
-      "source": "obsidian"
+      "source": "obsidian",
+      "presente_em": "ambos"
     },
     {
       "id": "C-078",
@@ -519,7 +565,8 @@
       "detail": "`pattern_search.js`, 5 primos (P₁₃..P₄₁)",
       "evidence": "`pattern_search.js`, 5 primos (P₁₃..P₄₁)",
       "retraction": null,
-      "source": "obsidian"
+      "source": "obsidian",
+      "presente_em": "ambos"
     },
     {
       "id": "C-079",
@@ -530,7 +577,8 @@
       "detail": "`dimensional_law.js`, k=2..6, P₅ resolvido R₃→2√2 (78 primos, erro<0.2%)",
       "evidence": "`dimensional_law.js`, k=2..6, P₅ resolvido R₃→2√2 (78 primos, erro<0.2%)",
       "retraction": null,
-      "source": "obsidian"
+      "source": "obsidian",
+      "presente_em": "ambos"
     },
     {
       "id": "C-080",
@@ -541,7 +589,8 @@
       "detail": "`clique_poly_update.js`, 10 swaps verificados, 749× vs brute force em P₇₃",
       "evidence": "`clique_poly_update.js`, 10 swaps verificados, 749× vs brute force em P₇₃",
       "retraction": null,
-      "source": "obsidian"
+      "source": "obsidian",
+      "presente_em": "ambos"
     },
     {
       "id": "C-081",
@@ -552,7 +601,8 @@
       "detail": "`complexity_analysis.js`, consistente com ω=O(log p). ⚠️ **NÚMERO NÃO REGENERA — retratação pendente de rito por `OP-105`.** O script citado usa 8 primos e mede tempo de swap, não a razão. O 1.17 vem da tabela P7 de `pattern_search.js` (evidência de C-078), que **executada** imprime ω₀/ln(p) para **5** primos (13,17,29,37,41): a linha de p=13 vale **1.170** e a média das 5 vale **1.1741** — as duas leituras caem na mesma tabela de 5 primos, reescrita aqui como se fosse de 95. Medição exata sobre a amostra declarada: média **1.5512**, faixa [1.0589; 1.9263], deriva **1.4123 → 1.6872** entre as metades (corte em p=569, a fronteira da verificação exata de C-076), e **ω(P₁₂₀₁)=13** (não ~8.3). O rótulo *consistente com ω=O(log p)* é **falso por citação**: ω(P_p) ≥ n(p) (segmento inicial é clique, 0 violações em 116 primos) e Graham–Ringrose (1990) dá n(p)=Ω(log p·log log log p) para infinitos p ⟹ ω/log p ilimitado. Essa cota é o **estado da arte publicado** para cliques de Paley, não achado do projeto. Sobrevive intacta a conjectura ω = O(polylog p). Fonte: `research/evidencias/externas/MED-C081-omega-exato-ate-1493.md`; regenerável em 2.2s por `research/evidencias/omega-paley-exato.c`",
       "evidence": "`complexity_analysis.js`, consistente com ω=O(log p). ⚠️ **NÚMERO NÃO REGENERA — retratação pendente de rito por `OP-105`.** O script citado usa 8 primos e mede tempo de swap, não a razão. O 1.17 vem da tabela P7 de `pattern_search.js` (evidência de C-078), que **executada** imprime ω₀/ln(p) para **5** primos (13,17,29,37,41): a linha de p=13 vale **1.170** e a média das 5 vale **1.1741** — as duas leituras caem na mesma tabela de 5 primos, reescrita aqui como se fosse de 95. Medição exata sobre a amostra declarada: média **1.5512**, faixa [1.0589; 1.9263], deriva **1.4123 → 1.6872** entre as metades (corte em p=569, a fronteira da verificação exata de C-076), e **ω(P₁₂₀₁)=13** (não ~8.3). O rótulo *consistente com ω=O(log p)* é **falso por citação**: ω(P_p) ≥ n(p) (segmento inicial é clique, 0 violações em 116 primos) e Graham–Ringrose (1990) dá n(p)=Ω(log p·log log log p) para infinitos p ⟹ ω/log p ilimitado. Essa cota é o **estado da arte publicado** para cliques de Paley, não achado do projeto. Sobrevive intacta a conjectura ω = O(polylog p). Fonte: `research/evidencias/externas/MED-C081-omega-exato-ate-1493.md`; regenerável em 2.2s por `research/evidencias/omega-paley-exato.c`",
       "retraction": null,
-      "source": "obsidian"
+      "source": "obsidian",
+      "presente_em": "ambos"
     },
     {
       "id": "C-082",
@@ -563,7 +613,8 @@
       "detail": "`src/e2e_excess_multiscale.js`, erro absoluto < 1e-15 para 5 primos em todas as escalas",
       "evidence": "`src/e2e_excess_multiscale.js`, erro absoluto < 1e-15 para 5 primos em todas as escalas",
       "retraction": null,
-      "source": "obsidian"
+      "source": "obsidian",
+      "presente_em": "ambos"
     },
     {
       "id": "C-083",
@@ -574,7 +625,8 @@
       "detail": "`docs/CONJECTURA_REPULSAO_FORMAL.md`",
       "evidence": "`docs/CONJECTURA_REPULSAO_FORMAL.md`",
       "retraction": null,
-      "source": "obsidian"
+      "source": "obsidian",
+      "presente_em": "so_legado"
     },
     {
       "id": "C-084",
@@ -585,7 +637,8 @@
       "detail": "`docs/ANALISE_TEORICA_SOMA_M1.md`",
       "evidence": "`docs/ANALISE_TEORICA_SOMA_M1.md`",
       "retraction": null,
-      "source": "obsidian"
+      "source": "obsidian",
+      "presente_em": "ambos"
     },
     {
       "id": "C-085",
@@ -596,7 +649,8 @@
       "detail": "`src/e2d_excess_huge_primes.js`, BK com poda corrigida",
       "evidence": "`src/e2d_excess_huge_primes.js`, BK com poda corrigida",
       "retraction": null,
-      "source": "obsidian"
+      "source": "obsidian",
+      "presente_em": "ambos"
     },
     {
       "id": "C-086",
@@ -607,7 +661,8 @@
       "detail": "`src/r3_10_sat_fwl.py`",
       "evidence": "`src/r3_10_sat_fwl.py`",
       "retraction": null,
-      "source": "obsidian"
+      "source": "obsidian",
+      "presente_em": "ambos"
     },
     {
       "id": "C-087",
@@ -618,7 +673,8 @@
       "detail": "`generate_constructive.py`",
       "evidence": "`generate_constructive.py`",
       "retraction": null,
-      "source": "obsidian"
+      "source": "obsidian",
+      "presente_em": "ambos"
     },
     {
       "id": "C-088",
@@ -629,7 +685,8 @@
       "detail": "`perfect_hash.py`, `perfect_hash_m8.py`",
       "evidence": "`perfect_hash.py`, `perfect_hash_m8.py`",
       "retraction": null,
-      "source": "obsidian"
+      "source": "obsidian",
+      "presente_em": "ambos"
     },
     {
       "id": "C-089",
@@ -640,7 +697,8 @@
       "detail": "`fractal_wl_m8.py`",
       "evidence": "`fractal_wl_m8.py`",
       "retraction": null,
-      "source": "obsidian"
+      "source": "obsidian",
+      "presente_em": "ambos"
     },
     {
       "id": "C-095",
@@ -651,7 +709,8 @@
       "detail": "`proof_phase1_n8.py`, `proof_phase1_exhaustive.py`, `TEOREMA_COMPLETUDE.md` §3",
       "evidence": "`proof_phase1_n8.py`, `proof_phase1_exhaustive.py`, `TEOREMA_COMPLETUDE.md` §3",
       "retraction": null,
-      "source": "obsidian"
+      "source": "obsidian",
+      "presente_em": "ambos"
     },
     {
       "id": "C-096",
@@ -662,7 +721,8 @@
       "detail": "`test_srg.py`, `TEOREMA_COMPLETUDE.md` §8",
       "evidence": "`test_srg.py`, `TEOREMA_COMPLETUDE.md` §8",
       "retraction": null,
-      "source": "obsidian"
+      "source": "obsidian",
+      "presente_em": "ambos"
     },
     {
       "id": "C-097",
@@ -673,7 +733,8 @@
       "detail": "`TEOREMA_COMPLETUDE.md` §6 (Teorema 2, Equivalência com A²) e §7 (Teorema 3, Hierarquia de Completude). **Dividido em 21/ago pelo achado 1 de `RC-C-097`.** A linha anterior empacotava dois enunciados sob um `+` — esta equivalência e a barreira espectral — e um único status não decide dois enunciados. A barreira saiu para **C-112**. ⚠️ `algebraic_hierarchy.py`, citado aqui desde maio, **não existe neste repositório** (medido por `AUD-REGISTRY-79` §3, reconferido em 21/ago: zero ocorrências fora de arquivos `.md` que o citam)",
       "evidence": "`TEOREMA_COMPLETUDE.md` §6 (Teorema 2, Equivalência com A²) e §7 (Teorema 3, Hierarquia de Completude). **Dividido em 21/ago pelo achado 1 de `RC-C-097`.** A linha anterior empacotava dois enunciados sob um `+` — esta equivalência e a barreira espectral — e um único status não decide dois enunciados. A barreira saiu para **C-112**. ⚠️ `algebraic_hierarchy.py`, citado aqui desde maio, **não existe neste repositório** (medido por `AUD-REGISTRY-79` §3, reconferido em 21/ago: zero ocorrências fora de arquivos `.md` que o citam)",
       "retraction": null,
-      "source": "obsidian"
+      "source": "obsidian",
+      "presente_em": "ambos"
     },
     {
       "id": "C-112",
@@ -684,7 +745,8 @@
       "detail": "`TEOREMA_COMPLETUDE.md` §8 (Teorema 4, Limite Fundamental), com prova encerrada em ∎ e verificação Shrikhande vs L(K₄), ambos SRG(16,6,2,2): colisão persistente em 𝒫_k para k=1..8. **Nasce em 21/ago da divisão de `C-097` pedida pelo achado 1 de `RC-C-097`; depende_de C-097.** O passo 1 do menor conserto foi executado nesta rodada e a barreira é **resultado próprio, não corolário**: está rotulada Teorema 4 num documento que reserva \"Corolário\" para §5 (Corolários 1–3); a prova acrescenta um ingrediente ausente da equivalência — o fechamento em dimensão 3 da álgebra span{I, A, J−I−A} do SRG; e carrega hipótese própria e mais estreita. ⚠️ **Escopo corrigido na divisão:** `C-097` afirmava a barreira para cospectrais **em geral**, e a prova de §8 estabelece só para SRGs cospectrais **de mesmos parâmetros** — medido por `research/entregas/T-011-c-097.md`. Rigor a atribuir por quem migrar: afirmação de impossibilidade só chega a R3+ com prova ou varredura exaustiva do espaço, e o par Shrikhande/L(K₄) é uma amostra. `C-096` registra que o FWL com egonets **supera** esta barreira, e §8 explica por quê (egonets carregam informação não-polinomial em A): não há tensão entre C-096 e C-112",
       "evidence": "`TEOREMA_COMPLETUDE.md` §8 (Teorema 4, Limite Fundamental), com prova encerrada em ∎ e verificação Shrikhande vs L(K₄), ambos SRG(16,6,2,2): colisão persistente em 𝒫_k para k=1..8. **Nasce em 21/ago da divisão de `C-097` pedida pelo achado 1 de `RC-C-097`; depende_de C-097.** O passo 1 do menor conserto foi executado nesta rodada e a barreira é **resultado próprio, não corolário**: está rotulada Teorema 4 num documento que reserva \"Corolário\" para §5 (Corolários 1–3); a prova acrescenta um ingrediente ausente da equivalência — o fechamento em dimensão 3 da álgebra span{I, A, J−I−A} do SRG; e carrega hipótese própria e mais estreita. ⚠️ **Escopo corrigido na divisão:** `C-097` afirmava a barreira para cospectrais **em geral**, e a prova de §8 estabelece só para SRGs cospectrais **de mesmos parâmetros** — medido por `research/entregas/T-011-c-097.md`. Rigor a atribuir por quem migrar: afirmação de impossibilidade só chega a R3+ com prova ou varredura exaustiva do espaço, e o par Shrikhande/L(K₄) é uma amostra. `C-096` registra que o FWL com egonets **supera** esta barreira, e §8 explica por quê (egonets carregam informação não-polinomial em A): não há tensão entre C-096 e C-112",
       "retraction": null,
-      "source": "obsidian"
+      "source": "obsidian",
+      "presente_em": "so_legado"
     },
     {
       "id": "C-098",
@@ -695,7 +757,8 @@
       "detail": "`find_cubic_threshold.py`, `verify_fast.py`, `TEOREMA_COMPLETUDE.md` §7",
       "evidence": "`find_cubic_threshold.py`, `verify_fast.py`, `TEOREMA_COMPLETUDE.md` §7",
       "retraction": null,
-      "source": "obsidian"
+      "source": "obsidian",
+      "presente_em": "ambos"
     },
     {
       "id": "C-099",
@@ -706,7 +769,8 @@
       "detail": "geng + `verify_fast.py` (C nativo), `TEOREMA_COMPLETUDE.md` §7",
       "evidence": "geng + `verify_fast.py` (C nativo), `TEOREMA_COMPLETUDE.md` §7",
       "retraction": null,
-      "source": "obsidian"
+      "source": "obsidian",
+      "presente_em": "ambos"
     },
     {
       "id": "C-030",
@@ -717,7 +781,8 @@
       "detail": "`test_simpson.exe` revalidado 16/mai",
       "evidence": "`test_simpson.exe` revalidado 16/mai",
       "retraction": null,
-      "source": "obsidian"
+      "source": "obsidian",
+      "presente_em": "ambos"
     },
     {
       "id": "C-031",
@@ -728,7 +793,8 @@
       "detail": "`moeda.exe`, 3 faixas",
       "evidence": "`moeda.exe`, 3 faixas",
       "retraction": null,
-      "source": "obsidian"
+      "source": "obsidian",
+      "presente_em": "ambos"
     },
     {
       "id": "C-032",
@@ -739,7 +805,8 @@
       "detail": "`dispersao_v2.cpp` (drift corrigido)",
       "evidence": "`dispersao_v2.cpp` (drift corrigido)",
       "retraction": null,
-      "source": "obsidian"
+      "source": "obsidian",
+      "presente_em": "ambos"
     },
     {
       "id": "C-033",
@@ -750,7 +817,8 @@
       "detail": "`conexao_teorica.cpp`",
       "evidence": "`conexao_teorica.cpp`",
       "retraction": null,
-      "source": "obsidian"
+      "source": "obsidian",
+      "presente_em": "ambos"
     },
     {
       "id": "C-034",
@@ -761,7 +829,8 @@
       "detail": "Drift ln(x) + confirmation bias",
       "evidence": "Drift ln(x) + confirmation bias",
       "retraction": "R-08",
-      "source": "obsidian"
+      "source": "obsidian",
+      "presente_em": "ambos"
     },
     {
       "id": "C-109",
@@ -773,6 +842,7 @@
       "evidence": "Prova completa: `artigos/10_rh_primorial_obstructions/theorem1_proof.md` (Plancherel em $(\\mathbb Z/q\\mathbb Z)^*$; Cor. 1 von Koch, Cor. 2 equivalência, Cor. 3 unitariedade). Validação `exp04_parseval_identity.js`: erro relativo <1e-9 em $q=30/210/2310$; a fração de $V_q$ no termo $\\chi_0$ (único que vê RH) **colapsa** 6.98%→0.325%→**0.016%** — é GRH disfarçada. ⚠️ **REBAIXADO no mesmo dia por varredura de literatura** (`artigos/10_.../literatura_17.md`): o objeto é a **variância de Hooley**, e tanto a identidade quanto a consequência são **publicadas** — Fiorilli–Martin, *Disproving Hooley's Conjecture* (arXiv 2008.05837) enunciam a mesma identidade como *\"Parseval's identity\"* (p. 2) e provam \"upper bound ⟹ GRH\" como **passo de rotina do §2**, observando que funciona bem para módulo fixo. Logo **C-109 NÃO é contribuição original**: vale como **verificação/reconstrução independente** (prova completa + validação numérica) e como diagnóstico interno que fecha a rota primorial. Sabe-se ainda mais: F–M Thm 1.2 dá, incondicionalmente, $G(x;q)=\\Omega(x(\\log_3x)^2)$ para todo $q$ fixo",
       "retraction": null,
       "source": "obsidian",
+      "presente_em": "ambos",
       "external_neighbours": [
         {
           "id": "EXT-ZETA23",
@@ -791,7 +861,8 @@
       "detail": "Red team do próprio autor (P-014 §3): $k$=5: 1546 vs 64.8 (24×); $k$=6: 30300 vs 115.6 (262×); $k$=7: 722013 vs 185.5 (**3892×**). Refutação limpa (ordens de magnitude, não marginal). Consequência: a rota CUN simples **não** alcança $1/2$",
       "evidence": "Red team do próprio autor (P-014 §3): $k$=5: 1546 vs 64.8 (24×); $k$=6: 30300 vs 115.6 (262×); $k$=7: 722013 vs 185.5 (**3892×**). Refutação limpa (ordens de magnitude, não marginal). Consequência: a rota CUN simples **não** alcança $1/2$",
       "retraction": null,
-      "source": "obsidian"
+      "source": "obsidian",
+      "presente_em": "ambos"
     },
     {
       "id": "C-111",
@@ -802,7 +873,8 @@
       "detail": "Prova formal correta **sob as hipóteses** (P-014 §3–4). ⚠️ **Enunciado corrigido na enação:** a Tese original omitia o fator $\\sqrt{\\varphi(q)}$ (o que lhe daria força de GRH); o fator consta da própria prova e do §4 da proposta. **Escopo honesto:** CUN verificada in-regime ($x\\ge q^2$) só para $k\\le5$; $R(k)$ cresce 0.045→0.80 (margem evaporando), assintótico **em aberto**. Melhor que trivial $O(x)$, mais fraco que GRH. ⚠️ Por **C-109** a hipótese CUN carrega peso de GRH — **não é rota não-circular para RH**",
       "evidence": "Prova formal correta **sob as hipóteses** (P-014 §3–4). ⚠️ **Enunciado corrigido na enação:** a Tese original omitia o fator $\\sqrt{\\varphi(q)}$ (o que lhe daria força de GRH); o fator consta da própria prova e do §4 da proposta. **Escopo honesto:** CUN verificada in-regime ($x\\ge q^2$) só para $k\\le5$; $R(k)$ cresce 0.045→0.80 (margem evaporando), assintótico **em aberto**. Melhor que trivial $O(x)$, mais fraco que GRH. ⚠️ Por **C-109** a hipótese CUN carrega peso de GRH — **não é rota não-circular para RH**",
       "retraction": null,
-      "source": "obsidian"
+      "source": "obsidian",
+      "presente_em": "ambos"
     },
     {
       "id": "C-040",
@@ -813,7 +885,8 @@
       "detail": "`termometro_m2.cpp`",
       "evidence": "`termometro_m2.cpp`",
       "retraction": null,
-      "source": "obsidian"
+      "source": "obsidian",
+      "presente_em": "ambos"
     },
     {
       "id": "C-041",
@@ -824,7 +897,8 @@
       "detail": "`frente_a_nicolas.cpp`",
       "evidence": "`frente_a_nicolas.cpp`",
       "retraction": null,
-      "source": "obsidian"
+      "source": "obsidian",
+      "presente_em": "ambos"
     },
     {
       "id": "C-042",
@@ -836,6 +910,7 @@
       "evidence": "`formula_650_zeros.cpp`",
       "retraction": null,
       "source": "obsidian",
+      "presente_em": "ambos",
       "external_neighbours": [
         {
           "id": "EXT-ZETA23",
@@ -854,7 +929,8 @@
       "detail": "`auditoria_r_crivo.cpp` (autocontido: sem argumentos, entradas fixas no fonte; compilar e executar é o comando). **Número corrigido em 21/ago por `RC-C-043`, correção parcial: cai o valor, não o sinal.** O `-0.034` anterior era o limite do ajuste de 10 pontos (`+0,034148`, RMSE 0,0195) com o sinal invertido, e nenhum dos 10 pontos medidos vale -0,034 (o mais próximo é -0,048). O ajuste de 9 pontos tem RMSE 30× melhor; o de 8 pontos (controle) dá -0,027486. **Rigor sustentado: R2** — um único conjunto de 10 pontos, uma configuração, sem método independente. `RC-C-043` achado 3 (`maior`) continua aberto e não é fechado aqui: a exclusão de x = 10⁹ decide o sinal e não foi declarada como critério prévio; separar \"converge para -0,029\" de \"cresce devagar sem limite\" exige pontos em x ≥ 10¹⁹, que é medição nova. A linha de conclusão do próprio `auditoria_r_crivo.cpp` (\"AMBOS contradizem\") está errada e é `OP-015`",
       "evidence": "`auditoria_r_crivo.cpp` (autocontido: sem argumentos, entradas fixas no fonte; compilar e executar é o comando). **Número corrigido em 21/ago por `RC-C-043`, correção parcial: cai o valor, não o sinal.** O `-0.034` anterior era o limite do ajuste de 10 pontos (`+0,034148`, RMSE 0,0195) com o sinal invertido, e nenhum dos 10 pontos medidos vale -0,034 (o mais próximo é -0,048). O ajuste de 9 pontos tem RMSE 30× melhor; o de 8 pontos (controle) dá -0,027486. **Rigor sustentado: R2** — um único conjunto de 10 pontos, uma configuração, sem método independente. `RC-C-043` achado 3 (`maior`) continua aberto e não é fechado aqui: a exclusão de x = 10⁹ decide o sinal e não foi declarada como critério prévio; separar \"converge para -0,029\" de \"cresce devagar sem limite\" exige pontos em x ≥ 10¹⁹, que é medição nova. A linha de conclusão do próprio `auditoria_r_crivo.cpp` (\"AMBOS contradizem\") está errada e é `OP-015`",
       "retraction": null,
-      "source": "obsidian"
+      "source": "obsidian",
+      "presente_em": "so_legado"
     },
     {
       "id": "C-044",
@@ -865,7 +941,8 @@
       "detail": "Framework completo; **4ª lei corrigida H·T~(ln ln X)²** (era ³) — retratação parcial R-12",
       "evidence": "Framework completo; **4ª lei corrigida H·T~(ln ln X)²** (era ³) — retratação parcial R-12",
       "retraction": null,
-      "source": "obsidian"
+      "source": "obsidian",
+      "presente_em": "so_legado"
     },
     {
       "id": "C-045",
@@ -876,7 +953,8 @@
       "detail": "Compilação de testes",
       "evidence": "Compilação de testes",
       "retraction": null,
-      "source": "obsidian"
+      "source": "obsidian",
+      "presente_em": "ambos"
     },
     {
       "id": "C-046",
@@ -887,7 +965,8 @@
       "detail": "π-li dominado por zeros",
       "evidence": "π-li dominado por zeros",
       "retraction": "R-03",
-      "source": "obsidian"
+      "source": "obsidian",
+      "presente_em": "ambos"
     },
     {
       "id": "C-050",
@@ -898,7 +977,8 @@
       "detail": "Artigo 799 linhas",
       "evidence": "Artigo 799 linhas",
       "retraction": null,
-      "source": "obsidian"
+      "source": "obsidian",
+      "presente_em": "ambos"
     },
     {
       "id": "C-051",
@@ -909,7 +989,8 @@
       "detail": "Refuta GUE para gaps",
       "evidence": "Refuta GUE para gaps",
       "retraction": null,
-      "source": "obsidian"
+      "source": "obsidian",
+      "presente_em": "ambos"
     },
     {
       "id": "C-060",
@@ -920,7 +1001,8 @@
       "detail": "`n1_ck_vs_bits.py`, `n5_padic.py`, 3+ curvas, erro=0",
       "evidence": "`n1_ck_vs_bits.py`, `n5_padic.py`, 3+ curvas, erro=0",
       "retraction": null,
-      "source": "obsidian"
+      "source": "obsidian",
+      "presente_em": "ambos"
     },
     {
       "id": "C-061",
@@ -931,7 +1013,8 @@
       "detail": "`n3_jacobian.py`, prova fechada det=1",
       "evidence": "`n3_jacobian.py`, prova fechada det=1",
       "retraction": null,
-      "source": "obsidian"
+      "source": "obsidian",
+      "presente_em": "ambos"
     },
     {
       "id": "C-062",
@@ -942,7 +1025,8 @@
       "detail": "`schoof_256.py`, t=432420386565659656852420866390673177327",
       "evidence": "`schoof_256.py`, t=432420386565659656852420866390673177327",
       "retraction": null,
-      "source": "obsidian"
+      "source": "obsidian",
+      "presente_em": "ambos"
     },
     {
       "id": "C-063",
@@ -953,7 +1037,8 @@
       "detail": "15 scripts Python, 3+ curvas por barreira",
       "evidence": "15 scripts Python, 3+ curvas por barreira",
       "retraction": null,
-      "source": "obsidian"
+      "source": "obsidian",
+      "presente_em": "ambos"
     },
     {
       "id": "C-064",
@@ -964,7 +1049,8 @@
       "detail": "`n6_prime_structure.py`, `n9_spectral.py`",
       "evidence": "`n6_prime_structure.py`, `n9_spectral.py`",
       "retraction": null,
-      "source": "obsidian"
+      "source": "obsidian",
+      "presente_em": "ambos"
     },
     {
       "id": "C-065",
@@ -975,7 +1061,8 @@
       "detail": "`v58_kangaroo_glv.cu`, k×G==Q verificado",
       "evidence": "`v58_kangaroo_glv.cu`, k×G==Q verificado",
       "retraction": null,
-      "source": "obsidian"
+      "source": "obsidian",
+      "presente_em": "ambos"
     },
     {
       "id": "C-066",
@@ -986,7 +1073,8 @@
       "detail": "789 linhas CUDA, 5 bugs críticos V30→V58",
       "evidence": "789 linhas CUDA, 5 bugs críticos V30→V58",
       "retraction": null,
-      "source": "obsidian"
+      "source": "obsidian",
+      "presente_em": "ambos"
     },
     {
       "id": "C-067",
@@ -997,7 +1085,8 @@
       "detail": "Análise quantitativa + P-003 prova otimalidade",
       "evidence": "Análise quantitativa + P-003 prova otimalidade",
       "retraction": null,
-      "source": "obsidian"
+      "source": "obsidian",
+      "presente_em": "ambos"
     },
     {
       "id": "C-068",
@@ -1008,7 +1097,8 @@
       "detail": "`validar_atkin_crt_claims_qpair64_r3_v1.py`, mismatches=0",
       "evidence": "`validar_atkin_crt_claims_qpair64_r3_v1.py`, mismatches=0",
       "retraction": null,
-      "source": "obsidian"
+      "source": "obsidian",
+      "presente_em": "ambos"
     },
     {
       "id": "C-069",
@@ -1019,7 +1109,8 @@
       "detail": "prova por diferença quadrática + validação L=960/6720",
       "evidence": "prova por diferença quadrática + validação L=960/6720",
       "retraction": null,
-      "source": "obsidian"
+      "source": "obsidian",
+      "presente_em": "ambos"
     },
     {
       "id": "C-070",
@@ -1030,7 +1121,8 @@
       "detail": "`validar_atkin_crt_qpair64_rank_kernel_v1.py`, rank/kernel exatos",
       "evidence": "`validar_atkin_crt_qpair64_rank_kernel_v1.py`, rank/kernel exatos",
       "retraction": null,
-      "source": "obsidian"
+      "source": "obsidian",
+      "presente_em": "ambos"
     },
     {
       "id": "C-071",
@@ -1041,7 +1133,8 @@
       "detail": "`validar_atkin_crt_qpair64_base65_observada_v1.py`, ranks 32 em 10⁵–10⁷",
       "evidence": "`validar_atkin_crt_qpair64_base65_observada_v1.py`, ranks 32 em 10⁵–10⁷",
       "retraction": null,
-      "source": "obsidian"
+      "source": "obsidian",
+      "presente_em": "ambos"
     },
     {
       "id": "C-072",
@@ -1052,7 +1145,8 @@
       "detail": "`23_espectral_gauss.py`, 3 escalas (M=500,1000,2000), erro<0.002",
       "evidence": "`23_espectral_gauss.py`, 3 escalas (M=500,1000,2000), erro<0.002",
       "retraction": null,
-      "source": "obsidian"
+      "source": "obsidian",
+      "presente_em": "ambos"
     },
     {
       "id": "C-073",
@@ -1063,7 +1157,8 @@
       "detail": "`25_densidade_nula_3d.py`, 302.621 elementos em N=120",
       "evidence": "`25_densidade_nula_3d.py`, 302.621 elementos em N=120",
       "retraction": null,
-      "source": "obsidian"
+      "source": "obsidian",
+      "presente_em": "ambos"
     },
     {
       "id": "C-090",
@@ -1074,7 +1169,8 @@
       "detail": "`generate_plots.py`. **Tipo: verificação numérica** (freq. γ/2 preditas a priori pela estrutura ζ(s)/ζ(2s) = fórmula de Weil), **não teorema novo**. Risco de artefato baixo (freq. não-ajustadas). Promovido a R3 como verificação (auditoria P-012)",
       "evidence": "`generate_plots.py`. **Tipo: verificação numérica** (freq. γ/2 preditas a priori pela estrutura ζ(s)/ζ(2s) = fórmula de Weil), **não teorema novo**. Risco de artefato baixo (freq. não-ajustadas). Promovido a R3 como verificação (auditoria P-012)",
       "retraction": null,
-      "source": "obsidian"
+      "source": "obsidian",
+      "presente_em": "ambos"
     },
     {
       "id": "C-091",
@@ -1085,7 +1181,8 @@
       "detail": "`06_central_binomial_factorization.py`. Constante **exata (analítica)**. ⚠️ Numérica $\\ln A_n/\\sqrt{2n}\\approx 1.14$ (n≤3M) converge **devagar** — extrapolação 1/ln bracketa 1.1049 (lab `p007_lei_parabolica_r3`); confirmação numérica só a ~4%. Reconciliado com P-007 (mesma quantidade)",
       "evidence": "`06_central_binomial_factorization.py`. Constante **exata (analítica)**. ⚠️ Numérica $\\ln A_n/\\sqrt{2n}\\approx 1.14$ (n≤3M) converge **devagar** — extrapolação 1/ln bracketa 1.1049 (lab `p007_lei_parabolica_r3`); confirmação numérica só a ~4%. Reconciliado com P-007 (mesma quantidade)",
       "retraction": null,
-      "source": "obsidian"
+      "source": "obsidian",
+      "presente_em": "ambos"
     },
     {
       "id": "C-092",
@@ -1096,7 +1193,8 @@
       "detail": "`08_super_chebyshev_bounds.py`. **Auditoria P-012:** enunciado **não-falseável** (\"mais estável\", \"menor variância\" sem métrica) — reescrever com desigualdade/métrica precisa **ou rebaixar a R1**",
       "evidence": "`08_super_chebyshev_bounds.py`. **Auditoria P-012:** enunciado **não-falseável** (\"mais estável\", \"menor variância\" sem métrica) — reescrever com desigualdade/métrica precisa **ou rebaixar a R1**",
       "retraction": null,
-      "source": "obsidian"
+      "source": "obsidian",
+      "presente_em": "so_legado"
     },
     {
       "id": "C-093",
@@ -1107,7 +1205,8 @@
       "detail": "`16_kummer_cumulative_valuation.py`. **Auditoria P-012 (atribuição):** itens 1–2 = **Teorema de Kummer (1852)**, 3–4 = Legendre [conhecidos]; só 5–7 candidatos a originalidade real (ex.: 7 ~ 2·ln2·π(n)). Citar `[Teorema conhecido]` no preprint",
       "evidence": "`16_kummer_cumulative_valuation.py`. **Auditoria P-012 (atribuição):** itens 1–2 = **Teorema de Kummer (1852)**, 3–4 = Legendre [conhecidos]; só 5–7 candidatos a originalidade real (ex.: 7 ~ 2·ln2·π(n)). Citar `[Teorema conhecido]` no preprint",
       "retraction": null,
-      "source": "obsidian"
+      "source": "obsidian",
+      "presente_em": "so_legado"
     },
     {
       "id": "C-094",
@@ -1118,7 +1217,8 @@
       "detail": "`19_squarefree_binomial_density.py`. **Auditoria P-012:** expoente $-0.415$ é **fit empírico sem forma fechada** → \"lei de potência empírica **R2**\", não \"Teorema Provado\". Lit. próxima: Sárközy; Granville–Ramaré",
       "evidence": "`19_squarefree_binomial_density.py`. **Auditoria P-012:** expoente $-0.415$ é **fit empírico sem forma fechada** → \"lei de potência empírica **R2**\", não \"Teorema Provado\". Lit. próxima: Sárközy; Granville–Ramaré",
       "retraction": null,
-      "source": "obsidian"
+      "source": "obsidian",
+      "presente_em": "so_legado"
     },
     {
       "id": "C-100",
@@ -1129,7 +1229,8 @@
       "detail": "`20_coprime_eigenvector_weights.py`; verificação independente (8 casas). Contexto: grafo de coprimalidade (Erdős 1962) — **distinto** de Banerjee arXiv 2506.10583 (espectro finito). Originalidade não-verificada exaustivamente (§17); R4 formal aguarda truncagem N→∞ (Preprint 1 §3.1)",
       "evidence": "`20_coprime_eigenvector_weights.py`; verificação independente (8 casas). Contexto: grafo de coprimalidade (Erdős 1962) — **distinto** de Banerjee arXiv 2506.10583 (espectro finito). Originalidade não-verificada exaustivamente (§17); R4 formal aguarda truncagem N→∞ (Preprint 1 §3.1)",
       "retraction": null,
-      "source": "obsidian"
+      "source": "obsidian",
+      "presente_em": "ambos"
     },
     {
       "id": "C-101",
@@ -1140,7 +1241,8 @@
       "detail": "`22_coprime_spectral_structuring.py`; energia=6/π² confirmada (8 casas). R3 numérico; R4 aguarda truncagem",
       "evidence": "`22_coprime_spectral_structuring.py`; energia=6/π² confirmada (8 casas). R3 numérico; R4 aguarda truncagem",
       "retraction": null,
-      "source": "obsidian"
+      "source": "obsidian",
+      "presente_em": "ambos"
     },
     {
       "id": "C-105",
@@ -1151,7 +1253,8 @@
       "detail": "Verif. independente. **Correção P-005:** valor era 0.60902864 (P_{2,3} truncado) → recomputado em alta precisão",
       "evidence": "Verif. independente. **Correção P-005:** valor era 0.60902864 (P_{2,3} truncado) → recomputado em alta precisão",
       "retraction": null,
-      "source": "obsidian"
+      "source": "obsidian",
+      "presente_em": "ambos"
     }
   ],
   "retractions": [

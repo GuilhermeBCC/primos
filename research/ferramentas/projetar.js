@@ -225,6 +225,95 @@ function validateRetractionLedger(registryRetractions, content, source = "RETRAC
   return ids;
 }
 
+// ENUMERAR PELA UNIAO, e nao por um lado so.
+//
+// Ate 2026-08-31 esta projecao montava a lista inteira de `registry.claims` e so sobrepunha
+// campos do dossie quando a fase era `migrada`. Como NENHUMA entidade jamais esteve em
+// `migrada`, a superficie mais lida do projeto — `index.md`, `graph.json` e a API de
+// `brain.js` — era 100% legado, e a camada `research/` nao aparecia nela nem como existencia.
+//
+// A TROCA CEGA SERIA PIOR, e e por isso que isto nao e uma troca de fonte. Medido no dia:
+// o `REGISTRY` tem 80 claims e `research/evidencias/brain/` tem 70 dossies. Enumerar so de
+// `research/` publicaria 70 e sumiria com 10 sem dizer nada — e projecao que encolhe sem se
+// declarar e pior que projecao legada, porque parece completa.
+//
+// Entao a lista e a UNIAO, e cada claim carrega de onde veio. O que a projecao ganha nao e
+// mudar de fonte: e passar a MEDIR a distancia entre as duas, que e o numero que diz quando a
+// leitura do legado pode cair.
+//
+// O QUE ISTO NAO FAZ: nao mexe em autoridade. O conteudo de entidade em fase `preparada`
+// continua vindo do legado, por `AGENTS.md` §2.4 — `applyResearchOwnership` segue sobrepondo
+// so em `migrada`. Enumerar e dizer QUEM esta na lista; autoridade e dizer DE ONDE vem o
+// conteudo de quem esta nela. As duas se parecem e sao coisas diferentes.
+function enumerarClaims(registry, projectRoot) {
+  const dir = path.join(projectRoot, "research", "evidencias", "brain");
+  const dossies = new Map();
+  if (fs.existsSync(dir)) {
+    for (const entrada of fs.readdirSync(dir, { withFileTypes: true })) {
+      if (!entrada.isDirectory()) continue;
+      const arquivo = path.join(dir, entrada.name, "evidencia.md");
+      if (!fs.existsSync(arquivo)) continue;
+      let meta = {};
+      try { meta = parseMarkdownFile(arquivo).metadata || {}; } catch { /* validar.js reporta ilegivel */ }
+      // `legado_id` quando existe, nome do diretorio como fallback. Divergencia entre os dois
+      // e achado, e por isso ela e REGISTRADA em vez de resolvida em silencio.
+      const id = String(meta.legado_id || entrada.name).trim();
+      dossies.set(id, {
+        id,
+        diretorio: entrada.name,
+        divergencia_de_id: meta.legado_id && String(meta.legado_id).trim() !== entrada.name ? entrada.name : null,
+        rigor: meta.rigor || null,
+        tipo_enunciado: meta.tipo_enunciado || null,
+      });
+    }
+  }
+
+  const noRegistry = new Map(registry.claims.map((c) => [c.id, c]));
+  const soLegado = registry.claims.filter((c) => !dossies.has(c.id)).map((c) => c.id);
+  const soResearch = [...dossies.keys()].filter((id) => !noRegistry.has(id));
+  const divergenciasDeId = [...dossies.values()].filter((d) => d.divergencia_de_id).map((d) => `${d.diretorio} declara ${d.id}`);
+
+  const claims = registry.claims.map((claim) => ({
+    id: claim.id,
+    text: claim.claim,
+    status: STATUS_MAP[claim.status],
+    frontier: claim.scope,
+    date: claim.date,
+    detail: claim.evidence,
+    evidence: claim.evidence,
+    retraction: claim.retraction,
+    source: "obsidian",
+    presente_em: dossies.has(claim.id) ? "ambos" : "so_legado",
+  }));
+
+  // Claim que existe como dossie e nao existe no `REGISTRY` entra na lista mesmo assim, e
+  // entra DECLARADO. Hoje sao zero; o dia em que deixar de ser zero e achado — significa que a
+  // camada nova ganhou entidade que o legado nunca teve, e ninguem enxergaria isso se a
+  // enumeracao continuasse saindo so do legado.
+  for (const id of soResearch) {
+    const d = dossies.get(id);
+    claims.push({
+      id, text: null, status: null, frontier: null, date: null,
+      detail: null, evidence: null, retraction: null,
+      source: "research", presente_em: "so_research",
+      rigor: d.rigor, statement_type: d.tipo_enunciado,
+    });
+  }
+
+  return {
+    claims,
+    reconciliacao: {
+      total: claims.length,
+      no_registry: registry.claims.length,
+      com_dossie: dossies.size,
+      ambos: claims.filter((c) => c.presente_em === "ambos").length,
+      so_legado: soLegado,
+      so_research: soResearch,
+      divergencias_de_id: divergenciasDeId,
+    },
+  };
+}
+
 function buildGraph(options = {}) {
   const projectRoot = path.resolve(options.projectRoot || path.join(__dirname, "..", ".."));
   const registryPath = caminhoLegado(projectRoot, "brain", "REGISTRY.md");
@@ -246,17 +335,8 @@ function buildGraph(options = {}) {
     "research/migracao/propriedade.md",
   ].filter((relative) => fs.existsSync(path.resolve(projectRoot, relative)));
 
-  let claims = registry.claims.map((claim) => ({
-    id: claim.id,
-    text: claim.claim,
-    status: STATUS_MAP[claim.status],
-    frontier: claim.scope,
-    date: claim.date,
-    detail: claim.evidence,
-    evidence: claim.evidence,
-    retraction: claim.retraction,
-    source: "obsidian",
-  }));
+  const enumeracao = enumerarClaims(registry, projectRoot);
+  let claims = enumeracao.claims;
   claims = applyResearchOwnership(claims, manifest, projectRoot);
   claims = applyOpenObjections(claims, projectRoot);
   const contradicoes = applyRegistryContradictions(claims, registry.content);
@@ -291,6 +371,11 @@ function buildGraph(options = {}) {
         claims_registry_contradiction: contradicoes.contradictions.length,
         claims_with_external_neighbours: claims.filter((claim) => claim.external_neighbours).length,
         retractions_total: retractions.length,
+        // A distancia entre as duas camadas, publicada. Enquanto `so_legado` nao for vazio, a
+        // leitura do `REGISTRY` nao pode cair — e o numero diz exatamente quanto falta.
+        claims_so_legado: enumeracao.reconciliacao.so_legado.length,
+        claims_so_research: enumeracao.reconciliacao.so_research.length,
+        claims_em_ambos: enumeracao.reconciliacao.ambos,
       },
       projection: true,
       canonical_sources: [
@@ -300,6 +385,7 @@ function buildGraph(options = {}) {
         "research/evidencias/**",
       ],
     },
+    reconciliacao: enumeracao.reconciliacao,
     objectives: parseObjectives(stateContent, claims),
     frontiers,
     claims,
@@ -335,6 +421,32 @@ function renderIndex(graph) {
     `- **Contradicao no REGISTRY** (prosa diz retratado, tabela diz outra coisa): ${graph.meta.stats.claims_registry_contradiction}`,
     `- **Com vizinhanca externa registrada**: ${graph.meta.stats.claims_with_external_neighbours}`,
     "",
+    "## Reconciliacao das duas camadas",
+    "",
+    "> A lista acima e a UNIAO de `research/evidencias/brain/` com a tabela do `REGISTRY`, e nao",
+    "> uma nem outra. Ate 2026-08-31 ela saia so do legado; enumerar so de `research/` teria",
+    "> publicado menos claims sem dizer quais faltavam, que e pior — projecao que encolhe sem se",
+    "> declarar parece completa.",
+    "",
+    "> **Isto nao e autoridade.** Enquanto a fase for `preparada`, o CONTEUDO do claim continua",
+    "> vindo do legado (`AGENTS.md` §2.4). O que esta secao mede e quem esta na lista, nao de onde",
+    "> vem o texto de quem esta nela.",
+    "",
+    `- nas duas camadas: **${graph.meta.stats.claims_em_ambos}**`,
+    `- so no legado, ainda sem dossie em \`research/\`: **${graph.meta.stats.claims_so_legado}**${graph.reconciliacao.so_legado.length ? ` — ${graph.reconciliacao.so_legado.join(", ")}` : ""}`,
+    `- so em \`research/\`, sem linha no \`REGISTRY\`: **${graph.meta.stats.claims_so_research}**${graph.reconciliacao.so_research.length ? ` — ${graph.reconciliacao.so_research.join(", ")}` : ""}`,
+    ...(graph.reconciliacao.divergencias_de_id.length
+      ? [`- **diretorio e \`legado_id\` divergem** em ${graph.reconciliacao.divergencias_de_id.length}: ${graph.reconciliacao.divergencias_de_id.join("; ")}`]
+      : []),
+    "",
+    ...(graph.meta.stats.claims_so_legado
+      ? ["> **Quando a leitura do legado pode cair:** quando esta lista ficar vazia E todas as",
+         "> entidades estiverem em fase `migrada`. As duas condicoes, nao uma. Hoje falta dossie",
+         `> para ${graph.meta.stats.claims_so_legado} claim(s), e a fase \`migrada\` ainda nao foi`,
+         "> alcancada por nenhuma entidade — a promocao tem comando proprio desde 2026-08-31",
+         "> (`migrar.js promote`) e e ato do revisor-integrador, nao desta projecao.", ""]
+      : ["> **As duas camadas enumeram o mesmo conjunto.** Falta so a fase: a leitura do legado",
+         "> pode cair quando todas as entidades estiverem em `migrada`.", ""]),
     ...(graph.meta.stats.claims_contested
       ? ["> Claim marcado `CONTESTADO` tem parecer bloqueante ABERTO contra ele. Isso nao muda",
          "> o estado epistemico — muda o que a barra de `AGENTS.md` §2.5 permite: a condicao 2",

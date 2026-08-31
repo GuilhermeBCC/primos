@@ -18,6 +18,27 @@ autoria: Guilherme Farias Lima
 - **Contradicao no REGISTRY** (prosa diz retratado, tabela diz outra coisa): 1
 - **Com vizinhanca externa registrada**: 3
 
+## Reconciliacao das duas camadas
+
+> A lista acima e a UNIAO de `research/evidencias/brain/` com a tabela do `REGISTRY`, e nao
+> uma nem outra. Ate 2026-08-31 ela saia so do legado; enumerar so de `research/` teria
+> publicado menos claims sem dizer quais faltavam, que e pior — projecao que encolhe sem se
+> declarar parece completa.
+
+> **Isto nao e autoridade.** Enquanto a fase for `preparada`, o CONTEUDO do claim continua
+> vindo do legado (`AGENTS.md` §2.4). O que esta secao mede e quem esta na lista, nao de onde
+> vem o texto de quem esta nela.
+
+- nas duas camadas: **70**
+- so no legado, ainda sem dossie em `research/`: **10** — C-012, C-013, C-020, C-083, C-112, C-043, C-044, C-092, C-093, C-094
+- so em `research/`, sem linha no `REGISTRY`: **0**
+
+> **Quando a leitura do legado pode cair:** quando esta lista ficar vazia E todas as
+> entidades estiverem em fase `migrada`. As duas condicoes, nao uma. Hoje falta dossie
+> para 10 claim(s), e a fase `migrada` ainda nao foi
+> alcancada por nenhuma entidade — a promocao tem comando proprio desde 2026-08-31
+> (`migrar.js promote`) e e ato do revisor-integrador, nao desta projecao.
+
 > `VIZINHANCA EXTERNA` aponta trabalho publicado FORA deste projeto que incide sobre o
 > mesmo terreno do claim. **Nao e apoio e nao e contestacao**: nao altera enunciado,
 > estado epistemico nem rigor, e nao conta para condicao alguma da barra de `AGENTS.md`

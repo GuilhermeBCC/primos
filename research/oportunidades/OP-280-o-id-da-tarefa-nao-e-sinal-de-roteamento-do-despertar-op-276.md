@@ -5,14 +5,14 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: regressao
-estado: aberta
+estado: encerrada
 origem: T-082 (medido ao montar, ordem de montador-contexto de 2026-08-20)
 papel_alvo: diretor
 criado_em: 2026-08-20
 medido_em:
   - research/ferramentas/oportunidades.js@35f60ed1c457
   - research/migracao/propriedade.md@32448c02b7c2
-atualizado_em: 2026-08-20
+atualizado_em: 2026-08-31
 ---
 
 # OP-280 — o ID da tarefa nao e sinal de roteamento do despertar: OP-276 nomeia T-082 seis vezes, tem zero chaves extraiveis por chavesDe e nao alcancou a ordem de montagem de T-082, cujo contexto tem 1 chave so
@@ -87,3 +87,14 @@ tratam de lease e idempotencia (`OP-227`, `OP-232`, `OP-267`), de separacao de a
 ## Decisão
 
 <!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+
+**Encerrada em 2026-08-31.** `research/ferramentas/despertar.js` passou a reconhecer o token
+exato `T-NNN` no título da oportunidade, a priorizar esse vínculo antes dos sinais de papel e
+artefato e a preservá-lo sob o teto de 12 itens. A regressão usa `T-082` como controle positivo
+e recusa tanto `T-0820` no título quanto `T-082` apenas no corpo.
+
+O limiar histórico de 60 itens do critério de morte deixou de isolar o ruído deste conserto:
+na data da resolução, a mesma função já devolvia 94 oportunidades **sem tarefa informada**. O
+controle diferencial após o encerramento mediu 95 com `T-082` contra 93 sem tarefa: os dois
+acréscimos são `OP-276` e `OP-281`, ambas explicitamente sobre `T-082`. `OP-276` aparece no
+índice zero e dentro da ordem limitada, que é o efeito operacional exigido.

@@ -4,14 +4,14 @@ tipo_documento: operacao.tarefa
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tarefa_id: T-130
-estado_operacional: criada
+estado_operacional: cancelada
 papel: agente-cientifico
 lab: LAB-SATO-TATE-VERTICAL-CLIQUES
 classe: pesquisa
 prioridade: 3
 criterio_de_morte: se ja existir rota autorizada para a transicao em outra ferramenta e ela so nao estiver documentada, a tarefa falha por duplicata e registra onde a rota mora; se o comando for escrito, ele tem de recusar entidade com parecer bloqueante aberto e recusar entidade cujo compare-claim nao devolva ok, senao ele vira porta de saida sem portao.
 criado_em: 2026-08-31T21:29:23.636Z
-atualizado_em: 2026-08-31T21:29:23.636Z
+atualizado_em: 2026-08-31T21:34:22.395Z
 ---
 
 # T-130 — dar a migrar.js o comando que promove entidade de preparada para migrada

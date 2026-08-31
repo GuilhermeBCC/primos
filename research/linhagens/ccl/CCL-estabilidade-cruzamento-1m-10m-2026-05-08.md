@@ -15,6 +15,18 @@ atualizado_em: 2026-08-11
 > - **origem legada:** `obsidian/brain/concluidas/dominios_primoriais_amplos/resultados/estabilidade_cruzamento_1M_10M_2026-05-08.md`
 > - **digest da origem:** `286a8868e1f98573…`
 > - **o original declara:** nada sobre status ou rigor
+>
+> **Classificação proposta — pendente de confirmação do revisor.** Inserida em 2026-08-31 pelo
+> arquiteto, por ordem direta do dono: ler o que o corpo abaixo já transcreve e atribuir o
+> nível de verificação que ele sustenta hoje, sem rodar nada. `migracao-entidade.md` reserva
+> a atribuição ao revisor — este bloco é proposta para confirmação, não atribuição final.
+>
+> - **tipo_enunciado:** `resultado_computacional`
+> - **estado_epistemico:** `apoiado_parcialmente`
+> - **rigor:** `R1`
+> - **originalidade:** `nao_avaliada`
+> - **modo_sustentacao:** `evidencia_computacional`
+> - **verificação pendente:** rodar/conferir o(s) artefato(s) citado(s) no corpo: comparar_estabilidade_cruzamento.py
 
 ---
 # Estabilidade do Cruzamento Quadrático × Produto

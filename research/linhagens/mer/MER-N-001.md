@@ -15,6 +15,18 @@ atualizado_em: 2026-08-10
 > - **origem legada:** `obsidian/labs/mertens_oscilacao_segunda_ordem/pesquisa/lab/notas/N-001-residuo-segunda-ordem.md`
 > - **digest da origem:** `7ef129ee494cd966…`
 > - **o original declara:** *"Validade: 3 ciclos (Artigo 6.4 — depois disso, virar proposta ou arquivar)"*
+>
+> **Classificação proposta — pendente de confirmação do revisor.** Inserida em 2026-08-31 pelo
+> arquiteto, por ordem direta do dono: ler o que o corpo abaixo já transcreve e atribuir o
+> nível de verificação que ele sustenta hoje, sem rodar nada. `migracao-entidade.md` reserva
+> a atribuição ao revisor — este bloco é proposta para confirmação, não atribuição final.
+>
+> - **tipo_enunciado:** `interpretacao`
+> - **estado_epistemico:** `nao_testado`
+> - **rigor:** `R0`
+> - **originalidade:** `nao_avaliada`
+> - **modo_sustentacao:** `evidencia_computacional`
+> - **verificação pendente:** rodar/conferir o(s) artefato(s) citado(s) no corpo: pesquisa.js, B001-explora.js, B001-floaterror.js
 
 ---
 # N-001. Estrutura do residuo de segunda ordem

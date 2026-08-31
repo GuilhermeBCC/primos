@@ -15,6 +15,18 @@ atualizado_em: 2026-08-10
 > - **origem legada:** `obsidian/labs/inevitabilidade_estrutural_primos_ramsey/pesquisa/lab/notas/N-002-controle-de-mistura-k5-e-segundo-null.md`
 > - **digest da origem:** `8dd2010e8db8332d…`
 > - **o original declara:** *"Validade: 3 ciclos (Artigo 6.4 — depois disso, virar proposta ou arquivar)"*
+>
+> **Classificação proposta — pendente de confirmação do revisor.** Inserida em 2026-08-31 pelo
+> arquiteto, por ordem direta do dono: ler o que o corpo abaixo já transcreve e atribuir o
+> nível de verificação que ele sustenta hoje, sem rodar nada. `migracao-entidade.md` reserva
+> a atribuição ao revisor — este bloco é proposta para confirmação, não atribuição final.
+>
+> - **tipo_enunciado:** `resultado_computacional`
+> - **estado_epistemico:** `apoiado_parcialmente`
+> - **rigor:** `R1`
+> - **originalidade:** `nao_avaliada`
+> - **modo_sustentacao:** `evidencia_computacional`
+> - **verificação pendente:** rodar/conferir o(s) artefato(s) citado(s) no corpo: B003-k5-e-controle-mistura.js, c5_final_verify.js
 
 ---
 # N-002. Controle de mistura, terceiro ponto `δ₅`, e um segundo null — TCG_n e Paley P_q

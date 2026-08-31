@@ -15,6 +15,18 @@ atualizado_em: 2026-08-11
 > - **origem legada:** `obsidian/brain/concluidas/coordenadas_primoriais/derivacao_ponte_multiplicativa_aditiva.md`
 > - **digest da origem:** `35c2ecf4a5ae6b6f…`
 > - **o original declara:** nada sobre status ou rigor
+>
+> **Classificação proposta — pendente de confirmação do revisor.** Inserida em 2026-08-31 pelo
+> arquiteto, por ordem direta do dono: ler o que o corpo abaixo já transcreve e atribuir o
+> nível de verificação que ele sustenta hoje, sem rodar nada. `migracao-entidade.md` reserva
+> a atribuição ao revisor — este bloco é proposta para confirmação, não atribuição final.
+>
+> - **tipo_enunciado:** `identidade`
+> - **estado_epistemico:** `nao_testado`
+> - **rigor:** `R0`
+> - **originalidade:** `nao_avaliada`
+> - **modo_sustentacao:** `demonstracao_formal`
+> - **verificação pendente:** conferir a demonstração linha a linha; nenhum marcador de conclusão (∎/QED) foi encontrado no corpo; nenhum artefato citado no corpo; releitura humana é necessária para nomear o que verificar
 
 ---
 # O Isomorfismo Geometria-Espectro: A Ponte Multiplicativa-Aditiva

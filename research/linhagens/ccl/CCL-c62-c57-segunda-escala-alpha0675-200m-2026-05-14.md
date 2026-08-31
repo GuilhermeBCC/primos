@@ -15,6 +15,18 @@ atualizado_em: 2026-08-11
 > - **origem legada:** `obsidian/brain/concluidas/coordenadas_primoriais/resultados/c62_c57_segunda_escala_alpha0675_200m_2026-05-14.md`
 > - **digest da origem:** `b499ab33d6f64924…`
 > - **o original declara:** *"Status: `C62_C57_SEGUNDA_ESCALA_ALPHA0675_200M_OK`"*
+>
+> **Classificação proposta — pendente de confirmação do revisor.** Inserida em 2026-08-31 pelo
+> arquiteto, por ordem direta do dono: ler o que o corpo abaixo já transcreve e atribuir o
+> nível de verificação que ele sustenta hoje, sem rodar nada. `migracao-entidade.md` reserva
+> a atribuição ao revisor — este bloco é proposta para confirmação, não atribuição final.
+>
+> - **tipo_enunciado:** `veredito`
+> - **estado_epistemico:** `nao_testado`
+> - **rigor:** `R0`
+> - **originalidade:** `nao_avaliada`
+> - **modo_sustentacao:** `evidencia_computacional`
+> - **verificação pendente:** rodar/conferir o(s) artefato(s) citado(s) no corpo: c62_c57_segunda_escala_alpha0675_200m.py
 
 ---
 # C62 — Segunda Escala em `alpha=0.675` para `mask8`

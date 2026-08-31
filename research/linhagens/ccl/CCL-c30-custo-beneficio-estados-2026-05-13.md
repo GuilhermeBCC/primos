@@ -15,6 +15,18 @@ atualizado_em: 2026-08-11
 > - **origem legada:** `obsidian/brain/concluidas/coordenadas_primoriais/resultados/c30_custo_beneficio_estados_2026-05-13.md`
 > - **digest da origem:** `4a514a3dbf39a915…`
 > - **o original declara:** *"Nivel de rigor: R2."* · *"Status:"*
+>
+> **Classificação proposta — pendente de confirmação do revisor.** Inserida em 2026-08-31 pelo
+> arquiteto, por ordem direta do dono: ler o que o corpo abaixo já transcreve e atribuir o
+> nível de verificação que ele sustenta hoje, sem rodar nada. `migracao-entidade.md` reserva
+> a atribuição ao revisor — este bloco é proposta para confirmação, não atribuição final.
+>
+> - **tipo_enunciado:** `veredito`
+> - **estado_epistemico:** `nao_testado`
+> - **rigor:** `R2`
+> - **originalidade:** `nao_avaliada`
+> - **modo_sustentacao:** `evidencia_computacional`
+> - **verificação pendente:** rodar/conferir o(s) artefato(s) citado(s) no corpo: c30_custo_beneficio_estados.py
 
 ---
 # C30 -- Custo-Beneficio por Estados Distintos

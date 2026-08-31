@@ -15,6 +15,18 @@ atualizado_em: 2026-08-10
 > - **origem legada:** `obsidian/labs/inevitabilidade_estrutural_primos_ramsey/pesquisa/lab/notas/N-007-teto-de-literatura-do-denominador-arestas-proibidas.md`
 > - **digest da origem:** `8bca63653627c824…`
 > - **o original declara:** *"Validade: 3 ciclos (Artigo 6.4 — depois disso, virar proposta ou arquivar)"*
+>
+> **Classificação proposta — pendente de confirmação do revisor.** Inserida em 2026-08-31 pelo
+> arquiteto, por ordem direta do dono: ler o que o corpo abaixo já transcreve e atribuir o
+> nível de verificação que ele sustenta hoje, sem rodar nada. `migracao-entidade.md` reserva
+> a atribuição ao revisor — este bloco é proposta para confirmação, não atribuição final.
+>
+> - **tipo_enunciado:** `resultado_computacional`
+> - **estado_epistemico:** `apoiado_parcialmente`
+> - **rigor:** `R0`
+> - **originalidade:** `nao_avaliada`
+> - **modo_sustentacao:** `referencia_primaria`
+> - **verificação pendente:** nenhum artefato citado no corpo; releitura humana é necessária para nomear o que verificar
 
 ---
 # N-007. A extensão de arestas proibidas (Larkin–McKay–Tian, arXiv:2510.24276) **não cobre** o regime do `TCG_n` — e não cobre por um motivo diferente do de 2021, declarado pelos próprios autores

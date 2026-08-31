@@ -15,6 +15,18 @@ atualizado_em: 2026-08-15
 > - **origem legada:** `obsidian/labs/sato_tate_vertical_cliques/referencias/BUSCA_EXTERNA_PRECEDENCIA_K5_C3_2026-07-23.md`
 > - **digest da origem:** `79cdb9f1431a1341…`
 > - **o original declara:** *"Status: Auditoria bibliografica R1. Busca externa e local executada em 2026-07-23. Nao foi encontrada precedencia direta verificavel para a formula normalizada do lab."*
+>
+> **Classificação proposta — pendente de confirmação do revisor.** Inserida em 2026-08-31 pelo
+> arquiteto, por ordem direta do dono: ler o que o corpo abaixo já transcreve e atribuir o
+> nível de verificação que ele sustenta hoje, sem rodar nada. `migracao-entidade.md` reserva
+> a atribuição ao revisor — este bloco é proposta para confirmação, não atribuição final.
+>
+> - **tipo_enunciado:** `veredito`
+> - **estado_epistemico:** `nao_testado`
+> - **rigor:** `R1`
+> - **originalidade:** `nao_avaliada`
+> - **modo_sustentacao:** `argumento_teorico`
+> - **verificação pendente:** nenhum artefato citado no corpo; releitura humana é necessária para nomear o que verificar
 
 ---
 # Busca Externa de Precedencia Direta - `K_5`, `c_3(Gamma)`, `S_512/3072`

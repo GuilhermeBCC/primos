@@ -15,6 +15,18 @@ atualizado_em: 2026-08-15
 > - **origem legada:** `obsidian/labs/sato_tate_vertical_cliques/pesquisa/lab/notas/N-001-validacao-numerica-c075-cadeia-s512-c3-k5.md`
 > - **digest da origem:** `014d558fa9edcbef…`
 > - **o original declara:** *"Validade: 3 ciclos (Artigo 6.4 — depois disso, virar proposta ou arquivar)"*
+>
+> **Classificação proposta — pendente de confirmação do revisor.** Inserida em 2026-08-31 pelo
+> arquiteto, por ordem direta do dono: ler o que o corpo abaixo já transcreve e atribuir o
+> nível de verificação que ele sustenta hoje, sem rodar nada. `migracao-entidade.md` reserva
+> a atribuição ao revisor — este bloco é proposta para confirmação, não atribuição final.
+>
+> - **tipo_enunciado:** `reproducao_resultado_conhecido`
+> - **estado_epistemico:** `inconclusivo`
+> - **rigor:** `R1`
+> - **originalidade:** `nao_avaliada`
+> - **modo_sustentacao:** `evidencia_computacional`
+> - **verificação pendente:** rodar/conferir o(s) artefato(s) citado(s) no corpo: c5_final_verify.js, auditoria_incidencia_k5_fator_40.py, auditoria_mapa_complemento_512_v2.py, auditoria_mapa_complemento_512_final.py, B001_cross_check_c075_vs_stv.js
 
 ---
 # N-001. Validacao numerica de C-075: a cadeia `S_512 -> c_3(Gamma) -> K_5(P_p)` deste lab e a MESMA formula

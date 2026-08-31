@@ -15,6 +15,18 @@ atualizado_em: 2026-08-10
 > - **origem legada:** `obsidian/labs/crivo_tensorial_bridge/analise_asintotica_cun.md`
 > - **digest da origem:** `700b63095a8cd624…`
 > - **o original declara:** nao declara rigor nem status
+>
+> **Classificação proposta — pendente de confirmação do revisor.** Inserida em 2026-08-31 pelo
+> arquiteto, por ordem direta do dono: ler o que o corpo abaixo já transcreve e atribuir o
+> nível de verificação que ele sustenta hoje, sem rodar nada. `migracao-entidade.md` reserva
+> a atribuição ao revisor — este bloco é proposta para confirmação, não atribuição final.
+>
+> - **tipo_enunciado:** `interpretacao`
+> - **estado_epistemico:** `inconclusivo`
+> - **rigor:** `R1`
+> - **originalidade:** `nao_avaliada`
+> - **modo_sustentacao:** `evidencia_computacional`, `referencia_primaria`
+> - **verificação pendente:** rodar/conferir o(s) artefato(s) citado(s) no corpo: cun_extreme_scale.cpp
 
 ---
 # Avaliação do Estreitamento da Folga CUN e Caso Assintótico

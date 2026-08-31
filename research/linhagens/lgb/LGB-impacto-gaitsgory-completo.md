@@ -15,6 +15,18 @@ atualizado_em: 2026-08-14
 > - **origem legada:** `obsidian/labs/langlands_geometric_bridge/impacto_gaitsgory_completo.md`
 > - **digest da origem:** `4d79d2dc33088cdd…`
 > - **o original declara:** nada sobre status ou rigor
+>
+> **Classificação proposta — pendente de confirmação do revisor.** Inserida em 2026-08-31 pelo
+> arquiteto, por ordem direta do dono: ler o que o corpo abaixo já transcreve e atribuir o
+> nível de verificação que ele sustenta hoje, sem rodar nada. `migracao-entidade.md` reserva
+> a atribuição ao revisor — este bloco é proposta para confirmação, não atribuição final.
+>
+> - **tipo_enunciado:** `interpretacao`
+> - **estado_epistemico:** `inconclusivo`
+> - **rigor:** `R0`
+> - **originalidade:** `nao_avaliada`
+> - **modo_sustentacao:** `referencia_primaria`
+> - **verificação pendente:** nenhum artefato citado no corpo; releitura humana é necessária para nomear o que verificar
 
 ---
 # 🧬 Impacto de Langlands Geométrico (Gaitsgory et al.) na Pesquisa

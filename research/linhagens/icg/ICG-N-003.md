@@ -15,6 +15,18 @@ atualizado_em: 2026-08-14
 > - **origem legada:** `obsidian/labs/informacao_crivo_gaps/pesquisa/lab/notas/N-003-e6-varredura-y-pipeline-original.md`
 > - **digest da origem:** `83af005473e1b9eb…`
 > - **o original declara:** *"Validade: encerrada neste ciclo"* · *"Status: INCONCLUSIVO por orçamento computacional; R1."*
+>
+> **Classificação proposta — pendente de confirmação do revisor.** Inserida em 2026-08-31 pelo
+> arquiteto, por ordem direta do dono: ler o que o corpo abaixo já transcreve e atribuir o
+> nível de verificação que ele sustenta hoje, sem rodar nada. `migracao-entidade.md` reserva
+> a atribuição ao revisor — este bloco é proposta para confirmação, não atribuição final.
+>
+> - **tipo_enunciado:** `veredito`
+> - **estado_epistemico:** `apoiado_parcialmente`
+> - **rigor:** `R1`
+> - **originalidade:** `nao_avaliada`
+> - **modo_sustentacao:** `evidencia_computacional`
+> - **verificação pendente:** rodar/conferir o(s) artefato(s) citado(s) no corpo: b003_e6_original_y_sweep.py
 
 ---
 # N-003. E6 — varredura de `y` no pipeline original

@@ -15,6 +15,18 @@ atualizado_em: 2026-08-10
 > - **origem legada:** `obsidian/labs/inevitabilidade_estrutural_primos_ramsey/pesquisa/lab/notas/N-008-portao-de-literatura-e-alvo-de-mistura-convergido.md`
 > - **digest da origem:** `fd8525b045791244…`
 > - **o original declara:** *"Validade: 3 ciclos (Artigo 6.4 — depois disso, virar proposta ou arquivar)"*
+>
+> **Classificação proposta — pendente de confirmação do revisor.** Inserida em 2026-08-31 pelo
+> arquiteto, por ordem direta do dono: ler o que o corpo abaixo já transcreve e atribuir o
+> nível de verificação que ele sustenta hoje, sem rodar nada. `migracao-entidade.md` reserva
+> a atribuição ao revisor — este bloco é proposta para confirmação, não atribuição final.
+>
+> - **tipo_enunciado:** `veredito`
+> - **estado_epistemico:** `inconclusivo`
+> - **rigor:** `R1`
+> - **originalidade:** `nao_avaliada`
+> - **modo_sustentacao:** `evidencia_computacional`
+> - **verificação pendente:** rodar/conferir o(s) artefato(s) citado(s) no corpo: B009-alvo-convergido.js, B004-heterogeneidade-vs-exclusao.js, B007-desconfundir-F.js
 
 ---
 # N-008. Portão de literatura (Isaev–McKay, arXiv:2508.18731) = **NÃO COBRE**, e no alvo de mistura **convergido** (500·) o `TCG_n` continua **DENTRO** da faixa do ensemble `F` em 3/3 de `k`

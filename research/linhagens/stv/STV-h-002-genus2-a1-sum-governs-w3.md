@@ -15,6 +15,18 @@ atualizado_em: 2026-08-15
 > - **origem legada:** `obsidian/labs/sato_tate_vertical_cliques/w3_langlands/hipoteses/H-002_genus2_a1_sum_governs_W3.md`
 > - **digest da origem:** `c873bba05c5168ed…`
 > - **o original declara:** *"Status: Hipótese formulada e verificada (R2 — Avançado)"* · *"Nível de Rigor: R2"*
+>
+> **Classificação proposta — pendente de confirmação do revisor.** Inserida em 2026-08-31 pelo
+> arquiteto, por ordem direta do dono: ler o que o corpo abaixo já transcreve e atribuir o
+> nível de verificação que ele sustenta hoje, sem rodar nada. `migracao-entidade.md` reserva
+> a atribuição ao revisor — este bloco é proposta para confirmação, não atribuição final.
+>
+> - **tipo_enunciado:** `hipotese_experimental`
+> - **estado_epistemico:** `apoiado_parcialmente`
+> - **rigor:** `R2`
+> - **originalidade:** `nao_avaliada`
+> - **modo_sustentacao:** `argumento_teorico`
+> - **verificação pendente:** nenhum artefato citado no corpo; releitura humana é necessária para nomear o que verificar
 
 ---
 # H-002: A Discrepância de Peso Aritmético e o Moduli de Curvas de Genus-2

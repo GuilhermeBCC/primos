@@ -15,6 +15,18 @@ atualizado_em: 2026-08-11
 > - **origem legada:** `obsidian/brain/concluidas/dominios_primoriais_amplos/documentos/00_taxonomia/taxonomia_primalidade_composicao_v1.md`
 > - **digest da origem:** `c47dc76ae3715d6c…`
 > - **o original declara:** nada sobre status ou rigor
+>
+> **Classificação proposta — pendente de confirmação do revisor.** Inserida em 2026-08-31 pelo
+> arquiteto, por ordem direta do dono: ler o que o corpo abaixo já transcreve e atribuir o
+> nível de verificação que ele sustenta hoje, sem rodar nada. `migracao-entidade.md` reserva
+> a atribuição ao revisor — este bloco é proposta para confirmação, não atribuição final.
+>
+> - **tipo_enunciado:** `definicao`
+> - **estado_epistemico:** `apoiado_parcialmente`
+> - **rigor:** `R1`
+> - **originalidade:** `nao_avaliada`
+> - **modo_sustentacao:** `evidencia_computacional`, `demonstracao_formal`
+> - **verificação pendente:** rodar/conferir o(s) artefato(s) citado(s) no corpo: validar_taxonomia_primalidade_composicao.py, comparativo_natureza_primos_beta.py, comparativo_dominios_com_cubica_beta.py
 
 ---
 # Taxonomia V1 — Domínios de Primalidade e Composição

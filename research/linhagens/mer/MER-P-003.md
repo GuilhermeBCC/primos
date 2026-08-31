@@ -15,6 +15,18 @@ atualizado_em: 2026-08-10
 > - **origem legada:** `obsidian/labs/mertens_oscilacao_segunda_ordem/pesquisa/propostas/P-003-erro-de-contagem-carrega-a-oscilacao.md`
 > - **digest da origem:** `9b123c3c1537fdd7…`
 > - **o original declara:** *"Status: **RETIRADA** em 2026-07-25 (Artigo 1.3 — o revisor adversarial devolveu"*
+>
+> **Classificação proposta — pendente de confirmação do revisor.** Inserida em 2026-08-31 pelo
+> arquiteto, por ordem direta do dono: ler o que o corpo abaixo já transcreve e atribuir o
+> nível de verificação que ele sustenta hoje, sem rodar nada. `migracao-entidade.md` reserva
+> a atribuição ao revisor — este bloco é proposta para confirmação, não atribuição final.
+>
+> - **tipo_enunciado:** `hipotese_experimental`
+> - **estado_epistemico:** `inconclusivo`
+> - **rigor:** `R1`
+> - **originalidade:** `nao_avaliada`
+> - **modo_sustentacao:** `evidencia_computacional`, `referencia_primaria`
+> - **verificação pendente:** rodar/conferir o(s) artefato(s) citado(s) no corpo: pesquisa-confirmar-preditor.js, B002-preditores.js, pesquisa-gerar-nulos.js, pesquisa-oraculo-exato.js, pesquisa-veredito.js
 
 ---
 # P-003. O erro de contagem de primos carrega a oscilacao de Mertens; lacunas locais nao

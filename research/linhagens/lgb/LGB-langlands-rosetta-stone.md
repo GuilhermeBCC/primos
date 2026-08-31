@@ -15,6 +15,18 @@ atualizado_em: 2026-08-14
 > - **origem legada:** `obsidian/labs/langlands_geometric_bridge/teorias/langlands_rosetta_stone.md`
 > - **digest da origem:** `c4053faa0bb8f025…`
 > - **o original declara:** *"Status: Teoria (R2 — Promissora)"* · *"Nível de Rigor: R2"*
+>
+> **Classificação proposta — pendente de confirmação do revisor.** Inserida em 2026-08-31 pelo
+> arquiteto, por ordem direta do dono: ler o que o corpo abaixo já transcreve e atribuir o
+> nível de verificação que ele sustenta hoje, sem rodar nada. `migracao-entidade.md` reserva
+> a atribuição ao revisor — este bloco é proposta para confirmação, não atribuição final.
+>
+> - **tipo_enunciado:** `tese_argumentativa`
+> - **estado_epistemico:** `nao_testado`
+> - **rigor:** `R2`
+> - **originalidade:** `nao_avaliada`
+> - **modo_sustentacao:** `demonstracao_formal`
+> - **verificação pendente:** nenhum artefato citado no corpo; releitura humana é necessária para nomear o que verificar
 
 ---
 # Teoria: A Pedra de Rosetta Aritmético-Geométrica

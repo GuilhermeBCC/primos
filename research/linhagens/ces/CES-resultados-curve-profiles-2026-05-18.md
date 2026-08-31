@@ -15,6 +15,18 @@ atualizado_em: 2026-08-14
 > - **origem legada:** `obsidian/labs/curvas_elipticas_schoof/resultados/resultados_curve_profiles_2026-05-18.md`
 > - **digest da origem:** `fb036cd1fad64ed0…`
 > - **o original declara:** *"Status: Resultado Experimental"* · *"Nivel de Rigor: R1"* · *"status: PASSOU para JS; PASSOU para reproducibilidade C++; INCONCLUSIVO para theta_eff nesta escala"*
+>
+> **Classificação proposta — pendente de confirmação do revisor.** Inserida em 2026-08-31 pelo
+> arquiteto, por ordem direta do dono: ler o que o corpo abaixo já transcreve e atribuir o
+> nível de verificação que ele sustenta hoje, sem rodar nada. `migracao-entidade.md` reserva
+> a atribuição ao revisor — este bloco é proposta para confirmação, não atribuição final.
+>
+> - **tipo_enunciado:** `veredito`
+> - **estado_epistemico:** `apoiado`
+> - **rigor:** `R1`
+> - **originalidade:** `nao_avaliada`
+> - **modo_sustentacao:** `evidencia_computacional`
+> - **verificação pendente:** rodar/conferir o(s) artefato(s) citado(s) no corpo: schoof.js, schoof_fast.cpp, m2_schoof.cpp
 
 ---
 # Resultado — Perfis de Curvas para Schoof/M2

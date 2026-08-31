@@ -15,6 +15,18 @@ atualizado_em: 2026-08-15
 > - **origem legada:** `obsidian/labs/sato_tate_vertical_cliques/referencias/AUDITORIA_EVANS_PULHAM_SHEEHAN_1981.md`
 > - **digest da origem:** `e0ff70190484d6fe…`
 > - **o original declara:** *"Status: Metadados verificados; PDF primario recuperado em 2026-07-23 via pagina publica de Ron Evans."* · *"Nivel de Rigor: R1 bibliografico/computacional. A existencia, escopo e formula interna de `K_4` por aresta foram verificados; a formula EPS foi validada por contagem direta em 12 primos."*
+>
+> **Classificação proposta — pendente de confirmação do revisor.** Inserida em 2026-08-31 pelo
+> arquiteto, por ordem direta do dono: ler o que o corpo abaixo já transcreve e atribuir o
+> nível de verificação que ele sustenta hoje, sem rodar nada. `migracao-entidade.md` reserva
+> a atribuição ao revisor — este bloco é proposta para confirmação, não atribuição final.
+>
+> - **tipo_enunciado:** `veredito`
+> - **estado_epistemico:** `apoiado`
+> - **rigor:** `R1`
+> - **originalidade:** `nao_avaliada`
+> - **modo_sustentacao:** `evidencia_computacional`
+> - **verificação pendente:** rodar/conferir o(s) artefato(s) citado(s) no corpo: validacao_eps_1981_k4_por_aresta.py
 
 ---
 # Auditoria de Precedencia - Evans, Pulham, Sheehan 1981

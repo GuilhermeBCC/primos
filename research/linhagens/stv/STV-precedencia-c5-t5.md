@@ -15,6 +15,18 @@ atualizado_em: 2026-08-15
 > - **origem legada:** `obsidian/labs/sato_tate_vertical_cliques/referencias/PRECEDENCIA_C5_T5.md`
 > - **digest da origem:** `7fd0c32e925d32eb…`
 > - **o original declara:** *"Status: levantamento de precedencia. Nao prova originalidade. Nao promove claim."* · *"Status: precedente elementar para o metodo de expandir indicadores por simbolos de Legendre."* · *"Status: precedente forte para a filosofia "padroes de residuos -> curvas/superficies -> tracos de Frobenius"."*
+>
+> **Classificação proposta — pendente de confirmação do revisor.** Inserida em 2026-08-31 pelo
+> arquiteto, por ordem direta do dono: ler o que o corpo abaixo já transcreve e atribuir o
+> nível de verificação que ele sustenta hoje, sem rodar nada. `migracao-entidade.md` reserva
+> a atribuição ao revisor — este bloco é proposta para confirmação, não atribuição final.
+>
+> - **tipo_enunciado:** `observacao`
+> - **estado_epistemico:** `nao_testado`
+> - **rigor:** `R0`
+> - **originalidade:** `nao_avaliada`
+> - **modo_sustentacao:** `argumento_teorico`
+> - **verificação pendente:** corpo cita 6 artefatos distintos — provável documento de índice/agregação, não claim único; releitura por seção é necessária antes de classificar sub-afirmações
 
 ---
 # Precedencia Historica - formula c5/T5

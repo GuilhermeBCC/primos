@@ -16,6 +16,18 @@ atualizado_em: 2026-08-18
 > - **origem legada:** `obsidian/labs/sato_tate_vertical_cliques/teorias/auditoria_promocao_s512_c3_k5_v1.md`
 > - **digest da origem:** `4dbdcf90c8defd20…`
 > - **o original declara:** *"Status: auditoria de rigor."* · *"Nivel de rigor: R1 documental com decisao de classificacao."* · *"status_global: PASSOU"* · *"Status: status: PASSOU"*
+>
+> **Classificação proposta — pendente de confirmação do revisor.** Inserida em 2026-08-31 pelo
+> arquiteto, por ordem direta do dono: ler o que o corpo abaixo já transcreve e atribuir o
+> nível de verificação que ele sustenta hoje, sem rodar nada. `migracao-entidade.md` reserva
+> a atribuição ao revisor — este bloco é proposta para confirmação, não atribuição final.
+>
+> - **tipo_enunciado:** `veredito`
+> - **estado_epistemico:** `apoiado`
+> - **rigor:** `R1`
+> - **originalidade:** `nao_avaliada`
+> - **modo_sustentacao:** `evidencia_computacional`
+> - **verificação pendente:** rodar/conferir o(s) artefato(s) citado(s) no corpo: auditoria_mapa_complemento_512_final.py, auditoria_cadeia_global_512_residuais_fechados.py, auditoria_normalizacao_global_s512_k5.py, red_team_normalizacao_s512_c3_gamma.py, auditoria_incidencia_k5_fator_40.py
 
 ---
 # Auditoria de Promocao Local - `S_512 -> c_3(Gamma) -> K_5`

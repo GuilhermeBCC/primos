@@ -15,6 +15,18 @@ atualizado_em: 2026-08-10
 > - **origem legada:** `obsidian/labs/crivo_tensorial_bridge/pesquisa/propostas/CTB-P-001-v-hat-tende-a-O1-nao-a-ln-q.md`
 > - **digest da origem:** `14b803aaf28255e8…`
 > - **o original declara:** Status: em revisao (revisao adversarial despachada em 2026-08-03); classe de refutacao D3; teto declarado como validacao numerica de heuristica conhecida, nunca descoberta
+>
+> **Classificação proposta — pendente de confirmação do revisor.** Inserida em 2026-08-31 pelo
+> arquiteto, por ordem direta do dono: ler o que o corpo abaixo já transcreve e atribuir o
+> nível de verificação que ele sustenta hoje, sem rodar nada. `migracao-entidade.md` reserva
+> a atribuição ao revisor — este bloco é proposta para confirmação, não atribuição final.
+>
+> - **tipo_enunciado:** `hipotese_experimental`
+> - **estado_epistemico:** `inconclusivo`
+> - **rigor:** `R1`
+> - **originalidade:** `nao_avaliada`
+> - **modo_sustentacao:** `evidencia_computacional`, `referencia_primaria`
+> - **verificação pendente:** rodar/conferir o(s) artefato(s) citado(s) no corpo: cun_regime_ladder.py, btt_r3_validation.py, veredito.js, btt_cun_investigation.py, crivo_tensorial_bridge.py
 
 ---
 # CTB-P-001. `v̂(k,x)` tende a `O(1)`, nao a `ln q` — a subida de `R(k)` e efeito de regime `x < q²`

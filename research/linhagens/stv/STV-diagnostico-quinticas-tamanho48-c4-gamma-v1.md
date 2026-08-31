@@ -16,6 +16,18 @@ atualizado_em: 2026-08-18
 > - **origem legada:** `obsidian/labs/sato_tate_vertical_cliques/teorias/diagnostico_quinticas_tamanho48_c4_gamma_v1.md`
 > - **digest da origem:** `0faad9502956c8d3…`
 > - **o original declara:** *"Status: Resultado experimental parcial."* · *"Nivel de Rigor: R1/R2 computacional local."* · *"Status: `PASSOU` como diagnostico parcial."*
+>
+> **Classificação proposta — pendente de confirmação do revisor.** Inserida em 2026-08-31 pelo
+> arquiteto, por ordem direta do dono: ler o que o corpo abaixo já transcreve e atribuir o
+> nível de verificação que ele sustenta hoje, sem rodar nada. `migracao-entidade.md` reserva
+> a atribuição ao revisor — este bloco é proposta para confirmação, não atribuição final.
+>
+> - **tipo_enunciado:** `veredito`
+> - **estado_epistemico:** `apoiado`
+> - **rigor:** `R1`
+> - **originalidade:** `nao_avaliada`
+> - **modo_sustentacao:** `evidencia_computacional`
+> - **verificação pendente:** rodar/conferir o(s) artefato(s) citado(s) no corpo: diagnostico_quinticas_tamanho48_c4_gamma.py
 
 ---
 # Diagnostico das Orbitas Quinticas de Tamanho 48 em c4(Gamma)

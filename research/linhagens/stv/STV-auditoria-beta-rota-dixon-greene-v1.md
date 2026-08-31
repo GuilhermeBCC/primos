@@ -16,6 +16,18 @@ atualizado_em: 2026-08-18
 > - **origem legada:** `obsidian/labs/sato_tate_vertical_cliques/teorias/auditoria_beta_rota_dixon_greene_v1.md`
 > - **digest da origem:** `38a9c64f4f85680e…`
 > - **o original declara:** *"Status: Resultado experimental / auditoria simbolica"* · *"Nivel de Rigor: R2-beta"* · *"Status: `PASSOU` para a auditoria; a hipotese de aplicabilidade pela orbita foi refutada."*
+>
+> **Classificação proposta — pendente de confirmação do revisor.** Inserida em 2026-08-31 pelo
+> arquiteto, por ordem direta do dono: ler o que o corpo abaixo já transcreve e atribuir o
+> nível de verificação que ele sustenta hoje, sem rodar nada. `migracao-entidade.md` reserva
+> a atribuição ao revisor — este bloco é proposta para confirmação, não atribuição final.
+>
+> - **tipo_enunciado:** `veredito`
+> - **estado_epistemico:** `refutado`
+> - **rigor:** `R2`
+> - **originalidade:** `nao_avaliada`
+> - **modo_sustentacao:** `evidencia_computacional`
+> - **verificação pendente:** rodar/conferir o(s) artefato(s) citado(s) no corpo: validacao_rota_dixon_3f2_U.py
 
 ---
 # Auditoria beta da rota Dixon de Greene para o sublema U

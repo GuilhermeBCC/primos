@@ -15,6 +15,18 @@ atualizado_em: 2026-08-11
 > - **origem legada:** `obsidian/brain/propostas_arquivadas/P-014_ponte_btt_circularidade/PROPOSTA.md`
 > - **digest da origem:** `1e21583d08e64079…`
 > - **o original declara:** *"Status:** ✅ **ENCERRADA E ARQUIVADA (2026-07-20)** — 3 claims enactados **em forma corrigida**: C-109, C-110, C-111"*
+>
+> **Classificação proposta — pendente de confirmação do revisor.** Inserida em 2026-08-31 pelo
+> arquiteto, por ordem direta do dono: ler o que o corpo abaixo já transcreve e atribuir o
+> nível de verificação que ele sustenta hoje, sem rodar nada. `migracao-entidade.md` reserva
+> a atribuição ao revisor — este bloco é proposta para confirmação, não atribuição final.
+>
+> - **tipo_enunciado:** `hipotese_experimental`
+> - **estado_epistemico:** `apoiado_parcialmente`
+> - **rigor:** `R1`
+> - **originalidade:** `nao_avaliada`
+> - **modo_sustentacao:** `evidencia_computacional`
+> - **verificação pendente:** rodar/conferir o(s) artefato(s) citado(s) no corpo: crivo_tensorial_bridge.py, btt_cun_investigation.py
 
 ---
 # Proposta P-014 (Rev. 3): Ponte BTT — Teorema Condicional R3

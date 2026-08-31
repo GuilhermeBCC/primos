@@ -217,7 +217,25 @@ async function confirmarUmaVez(taskDir, options = {}) {
   if (!pendentes.length) {
     throw new Error(`propostas ja decididas${metadata.decidido_por ? ` por ${metadata.decidido_por}` : ""}; confirmar novamente nao cria tarefas`);
   }
-  const aceitas = new Set(String(options.aceitar || "").split(",").map((s) => s.trim()).filter(Boolean));
+  // Z-024: ate 2026-08-31 a ausencia de `--aceitar` significava ACEITAR TODAS, o inverso do
+  // que `revisor-critico.md` seccao 12 declara ("Recusar e o caso comum"). Medido em
+  // 2026-08-31: `agente-3` confirmou T-128 sem a flag pretendendo nao selecionar a proposta
+  // 3, e T-132 nasceu assim mesmo. Silencio nao pode ser decisao — a flag passa a ser
+  // exigida quando ha proposta de tarefa pendente, e `nenhuma` recusa todas explicitamente.
+  const aceitarBruto = String(options.aceitar ?? "").trim();
+  const aceitas = new Set(aceitarBruto.split(",").map((s) => s.trim()).filter(Boolean));
+  const temTarefaPendente = pendentes.some((i) => propostas[i].tipo === "tarefa");
+  if (temTarefaPendente) {
+    // O parser de CLI grava "true" quando a flag vem sem valor. Aceitar isso silenciosamente
+    // recusaria tudo por acidente, que e o mesmo defeito com o sinal trocado.
+    if (!aceitarBruto || aceitarBruto === "true") {
+      throw new Error("--aceitar obrigatorio quando ha proposta de tarefa pendente: informe as escolhidas (ex.: --aceitar 1,3) ou '--aceitar nenhuma' para recusar todas. Omitir a flag nao aceita mais tudo (Z-024).");
+    }
+    if (aceitas.has("nenhuma") && aceitas.size > 1) {
+      throw new Error("'--aceitar nenhuma' recusa todas e nao se combina com numeros; escolha uma das duas formas.");
+    }
+  }
+  const recusaTodas = aceitas.size === 1 && aceitas.has("nenhuma");
   const resultado = { criadas: [], encaminhadas: [], recusadas: [], avisos: [] };
 
   for (const [i, p] of propostas.entries()) {
@@ -239,7 +257,7 @@ async function confirmarUmaVez(taskDir, options = {}) {
       resultado.encaminhadas.push({ n: marca, titulo: p.titulo, motivo: `encaminhar por 'node research/ferramentas/oportunidades.js criar${flags}'` });
       continue;
     }
-    if (aceitas.size && !aceitas.has(marca)) { resultado.recusadas.push({ n: marca, titulo: p.titulo, motivo: "nao selecionada pelo revisor" }); continue; }
+    if (aceitas.size && !aceitas.has(marca)) { resultado.recusadas.push({ n: marca, titulo: p.titulo, motivo: recusaTodas ? "recusada por '--aceitar nenhuma'" : "nao selecionada pelo revisor" }); continue; }
     if (p.tipo === "tarefa") {
       if (!p.morte) { resultado.recusadas.push({ n: marca, titulo: p.titulo, motivo: "sem criterio de morte" }); continue; }
       const classe = String(p.classe || "pesquisa").trim();
@@ -378,7 +396,7 @@ async function main(argv) {
     console.log(`reavaliada ${r.tarefa}/${r.n} [${r.gate}]: ${r.decisao}`);
     return 0;
   }
-  console.log("uso: propor.js <iniciar|listar|confirmar|reavaliar> --task-dir research/tarefas/T-NNN [--ator A] [--aceitar 1,3] [--n N --decisao reencaminhada|mantida|descartada --motivo TEXTO]");
+  console.log("uso: propor.js <iniciar|listar|confirmar|reavaliar> --task-dir research/tarefas/T-NNN [--ator A] [--aceitar 1,3|nenhuma] [--n N --decisao reencaminhada|mantida|descartada --motivo TEXTO]");
   return 1;
 }
 

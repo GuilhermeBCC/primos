@@ -912,7 +912,7 @@ test("OP-348 e OP-432: confirmacao e unica por proposta e aceita uma segunda rod
     ]));
     assert.equal(lerPropostas(td).length, 3);
 
-    const r = await confirmar(td, { ator: "critico-b", executor: "agente-a", root: path.join(raiz, "tarefas") });
+    const r = await confirmar(td, { ator: "critico-b", executor: "agente-a", aceitar: "1,2", root: path.join(raiz, "tarefas") });
     assert.equal(r.criadas.length, 1, "so a tarefa com criterio de morte e criada");
     assert.match(r.recusadas.find((x) => x.n === "2").motivo, /sem criterio de morte/);
     // Oportunidade nao e criada aqui: `oportunidades.js` aloca ID sob lock, e duplicar a
@@ -953,6 +953,48 @@ test("OP-348 e OP-432: confirmacao e unica por proposta e aceita uma segunda rod
   } finally {
     fs.rmSync(raiz, { recursive: true, force: true });
   }
+});
+
+// Z-024: `revisor-critico.md` seccao 12 declara "Recusar e o caso comum", e o codigo fazia o
+// contrario — omitir `--aceitar` criava TODAS as tarefas propostas, e nao havia forma de
+// recusar todas. Medido em 2026-08-31 com T-128: `agente-3` confirmou sem a flag pretendendo
+// nao selecionar a proposta 3, e T-132 nasceu assim mesmo.
+test("Z-024: sem --aceitar a confirmacao para, e 'nenhuma' recusa todas explicitamente", async (t) => {
+  const raiz = temporaryRoot(t), td = path.join(raiz, "tarefas", "T-524");
+  const L = (a) => a.join(String.fromCharCode(10));
+  iniciar(td, { data: "2026-08-31" });
+  fs.appendFileSync(path.join(td, "outbox", "propostas.md"), L([
+    "", "### tarefa: primeira proposta", "- morte: falha se o efeito sumir", "",
+    "### tarefa: segunda proposta", "- morte: falha se o efeito sumir", "",
+    "### oportunidade: achado que se registra", "- tipo: defeito", "- classe: regressao", "",
+  ]));
+
+  // O silencio deixou de ser aceitacao: nada e criado e nada e carimbado.
+  await assert.rejects(
+    () => confirmar(td, { ator: "critico-524", executor: "executor-524", root: path.join(raiz, "tarefas") }),
+    /--aceitar obrigatorio quando ha proposta de tarefa pendente/,
+  );
+  // A flag sem valor chega como "true" pelo parser de CLI; recusar tudo por acidente seria o
+  // mesmo defeito com o sinal trocado.
+  await assert.rejects(
+    () => confirmar(td, { ator: "critico-524", executor: "executor-524", aceitar: "true", root: path.join(raiz, "tarefas") }),
+    /--aceitar obrigatorio quando ha proposta de tarefa pendente/,
+  );
+  await assert.rejects(
+    () => confirmar(td, { ator: "critico-524", executor: "executor-524", aceitar: "nenhuma,2", root: path.join(raiz, "tarefas") }),
+    /nao se combina com numeros/,
+  );
+  assert.deepEqual(lerPropostas(td).map((p) => p.decidido_por || null), [null, null, null], "confirmacao barrada nao carimba decisao");
+  assert.equal(fs.readdirSync(path.join(raiz, "tarefas")).filter((n) => /^T-\d+/.test(n)).length, 1, "e nao cria filha nenhuma");
+
+  // `nenhuma` e a recusa explicita de todas. A oportunidade continua sendo encaminhada:
+  // ela se registra, nao se decide (OP-215), e nunca dependeu da lista de aceitas.
+  const r = await confirmar(td, { ator: "critico-524", executor: "executor-524", aceitar: "nenhuma", root: path.join(raiz, "tarefas") });
+  assert.equal(r.criadas.length, 0);
+  assert.deepEqual(r.recusadas.map((x) => x.n), ["1", "2"]);
+  assert.ok(r.recusadas.every((x) => /--aceitar nenhuma/.test(x.motivo)));
+  assert.equal(r.encaminhadas.length, 1, "a oportunidade nao e recusada por 'nenhuma'");
+  assert.equal(propostasPendentes(td), null, "recusar todas fecha a porta, como decidir fecha");
 });
 
 test("OP-067: campo '- tipo:' dentro de um bloco oportunidade nao abre a fila ao executor", async () => {
@@ -1050,7 +1092,7 @@ test("OP-443: classe default de tarefa e declarada ao confirmar", async (t) => {
     "- classe pretendida: plataforma", "",
   ].join(String.fromCharCode(10)));
 
-  const r = await confirmar(td, { ator: "critico-443", executor: "executor-443", root: path.join(raiz, "tarefas") });
+  const r = await confirmar(td, { ator: "critico-443", executor: "executor-443", aceitar: "1", root: path.join(raiz, "tarefas") });
   assert.equal(r.criadas.length, 1);
   assert.match(r.avisos[0].motivo, /classe default 'pesquisa'/);
   assert.match(fs.readFileSync(path.join(raiz, "tarefas", r.criadas[0].id, "tarefa.md"), "utf8"), /^classe: pesquisa$/m);
@@ -1189,7 +1231,7 @@ test("OP-378: congelamento barra proposta de pesquisa na admissao e preserva pla
       "### tarefa: conserto operacional", "- classe: plataforma", "- papel: diretor", "- morte: deve entrar", "",
     ]));
 
-    const r = await confirmar(td, { ator: "critico-b", executor: "agente-a", root });
+    const r = await confirmar(td, { ator: "critico-b", executor: "agente-a", aceitar: "1,2,3", root });
     assert.deepEqual(r.criadas.map((x) => x.titulo), ["conserto operacional"]);
     assert.equal(r.recusadas.length, 2);
     assert.ok(r.recusadas.every((x) => /congelada por OP-378/.test(x.motivo)));
@@ -1234,7 +1276,7 @@ test("proposta sem decisao barra a revisao, e falha sem rastro barra o encerrame
       () => transitionTask(root, "T-700", "em_revisao", { reason: "r", ator: "critico-b" }),
       (e) => e.code === "PROPOSTAS_PENDENTES",
     );
-    await confirmar(td, { ator: "critico-b", executor: "agente-a", root });
+    await confirmar(td, { ator: "critico-b", executor: "agente-a", aceitar: "nenhuma", root });
     await transitionTask(root, "T-700", "em_revisao", { reason: "r", ator: "critico-b" });
 
     // Falhar exige rastro: ou morreu pelo proprio criterio (resultado legitimo), ou achou
@@ -4343,7 +4385,7 @@ test("Z-010: porta batida no --reservar devolve a ordem sem reserva, e nao mata 
   assert.equal(readTask(root, "T-710").state.status, "resultado_entregue");
 
   // E o caminho de saida continua sendo o que a porta manda: decidir, depois reservar.
-  await confirmar(td, { ator: "critico-b", executor: "agente-a", root });
+  await confirmar(td, { ator: "critico-b", executor: "agente-a", aceitar: "nenhuma", root });
   const depois = await despertar({ root, ator: "critico-b", reservar: true });
   assert.equal(depois.ordem.reserva_recusada, undefined);
   assert.equal(readTask(root, "T-710").state.status, "em_revisao");

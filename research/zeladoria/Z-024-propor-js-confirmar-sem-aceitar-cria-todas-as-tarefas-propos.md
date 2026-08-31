@@ -3,9 +3,10 @@ id: Z-024
 tipo_documento: operacao.fila
 estado_documental: ativo
 autoria: Guilherme Farias Lima
-estado: aberta
+estado: resolvida
 alvo: propor.js
 origem: T-128, confirmacao por agente-3 em 2026-08-31: T-132 nasceu sem eu a selecionar
+ator_fechamento: agente-1
 criado_em: 2026-08-31
 atualizado_em: 2026-08-31
 ---

@@ -3,9 +3,11 @@ id: Z-023
 tipo_documento: operacao.fila
 estado_documental: ativo
 autoria: Guilherme Farias Lima
-estado: aberta
+estado: promovida
 alvo: migrar.js
 origem: T-128 outbox/propostas.md item 2
+ator_fechamento: agente-1
+op: OP-531
 criado_em: 2026-08-31
 atualizado_em: 2026-08-31
 ---

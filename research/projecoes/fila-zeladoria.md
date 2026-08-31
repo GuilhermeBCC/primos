@@ -11,15 +11,14 @@ atualizado_em: 2026-08-31
 
 > Projecao regeneravel por `node research/ferramentas/zeladoria.js fila`. Nao edite.
 
-**Abertas: 2.** Esta fila termina toda rodada em zero — ver
+**Abertas: 0.** Esta fila termina toda rodada em zero — ver
 [[research/governanca/papeis/zelador.md]].
 
 | item | alvo do conserto | titulo |
 |---|---|---|
-| Z-023 | `migrar.js` | migrar.js promote existe desde 2026-08-31 e nada no despertar oferece a promocao como ordem: as 70 linhas de claim seguem em preparada e nenhuma entidade jamais esteve em migrada |
-| Z-024 | `propor.js` | propor.js confirmar sem --aceitar cria TODAS as tarefas propostas: aceitar e o default e recusar exige selecao, o inverso do que revisor-critico.md 12 declara |
+| — | — | *fila zerada* |
 
-## Fechadas: 22
+## Fechadas: 24
 
 Ficam listadas para que `promovida` sem oportunidade seja visivel — ver `F6`.
 
@@ -47,3 +46,5 @@ Ficam listadas para que `promovida` sem oportunidade seja visivel — ver `F6`.
 | Z-020 | promovida | `OP-475` |
 | Z-021 | resolvida | — |
 | Z-022 | promovida | `OP-514` |
+| Z-023 | promovida | `OP-531` |
+| Z-024 | resolvida | — |

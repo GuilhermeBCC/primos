@@ -450,3 +450,65 @@ propria tabela dela nega (secao 4.1 acima), e uma tarefa sobre empates no `media
   desempate**. `RC-T-120` achado 2 mede que 3 deles estao a menos de `2,98%` do segundo colocado,
   e `RC-T-116` achado 1 mede que o proprio `14` vira `9` ou `15` mudando o piso em 1;
 - nao afirma nada sobre a cadeia viva. Tudo aqui e sobre a cadeia congelada de T-114.
+
+## 14. Nota de retomada — a entrega tem DOIS atores, e isto nao pode ficar implicito
+
+**Anexada em 2026-08-31 por `agente-1`. Nao altera nenhum numero, nenhuma tabela e nenhuma
+conclusao das secoes 0 a 13, que sao de `agente-3` por inteiro.** O `ator: agente-3` do
+cabecalho continua correto para tudo acima desta linha.
+
+### 14.1 O que aconteceu
+
+`agente-3` montou o bundle, executou a medicao e escreveu as secoes 0 a 13 em 2026-08-29,
+deixando a tarefa em `executando`. A claim lease expirou em `2026-08-30T02:38:13Z` sem
+renovacao e sem transicao: a entrega ficou escrita na `outbox/` e nunca foi entregue. Em
+2026-08-31 o despertar ofereceu a tarefa como execucao abandonada, `agente-1` readquiriu a
+lease (`7a799beb-...`, `owner: agente-1`) e a transicionou para `resultado_entregue`.
+
+Registro isto porque o ledger vai carregar `agente-1` na transicao de entrega enquanto o
+documento carrega `agente-3` na autoria, e **quem revisar precisa saber que sao pessoas
+diferentes** — a separacao de atores e exatamente o que uma retomada silenciosa apagaria.
+
+### 14.2 O que `agente-1` conferiu, e o resultado de cada conferencia
+
+| conferencia | esperado | obtido | veredito |
+|---|---|---|:-:|
+| `sha256` de `outbox/codigo/medir-empates-desempate.js` | `abf68d68...` (secao 2) | `abf68d68392a7e7d...` | **CONFERE** |
+| `sha256` de `outbox/tabelas/medicao.txt` | `8ac0738a...` (secao 2) | `8ac0738a016ed9d2...` | **CONFERE** |
+| `sha256` de `outbox/tabelas/pre-registro.txt` | `49441a2d...` (secao 1) | `49441a2d0ed995b9...` | **CONFERE** |
+| `sha256` da cadeia congelada de T-114 | `af09e376...` (secao 2.1) | `af09e376d2f07ffb...` | **CONFERE** |
+| reexecucao do programa contra `medicao.txt` | saida identica | `diff` LF-normalizado: **identico byte a byte**, 265 linhas, `exit=0`, `stderr` vazio | **CONFERE** |
+| `npm run research:preflight` | passa | `PASSOU: 4463 documentos, 4463 IDs` | **CONFERE** |
+
+Os quatro digests foram calculados nas duas convencoes (bytes brutos e `CRLF → LF`) e sao
+iguais nas duas — os arquivos ja estao em LF, entao a politica `* text=auto eol=lf` de
+`.gitattributes` nao cria ambiguidade aqui (papel, secao 6).
+
+### 14.3 O que esta conferencia NAO e, dito para nao ser lido como mais do que vale
+
+**Ela nao sobe o rigor, e a secao 9 continua valendo como escrita.** A secao 9 recusa `R3`
+porque *"nao houve reproducao por implementacao independente nesta rodada"*, e a minha
+reexecucao **e o mesmo programa**, `abf68d68...`, no mesmo `node v26.7.0` e no mesmo Windows.
+Ela demonstra determinismo — que a saida congelada nao foi editada a mao e que o programa a
+regenera —, e nao demonstra corretude. Uma implementacao independente daria outra coisa, e
+nao foi feita.
+
+**Ela nao e parecer de merito, e eu nao emito nenhum.** Nao julguei se a medicao responde a
+tarefa, se o nulo e o certo, se as exclusoes de montagem da secao 8.2 comprometem a contagem,
+nem se as tres predicoes falseadas se sustentam. Quem julga merito e o `revisor-critico`, e a
+pergunta 10 do papel dele — a que le as exclusoes e pergunta se alguma mudaria a conclusao —
+continua inteira e nao respondida: a secao 8.2 declara que nao ha, dentro do bundle, tabela
+congelada independente para conferir valor a valor as 25 grades, e **essa e a duvida que a
+minha reexecucao explicitamente NAO resolve**, porque reexecutar o mesmo programa reproduz
+tambem os erros que ele tenha.
+
+**Ela nao resolve os dois pareceres bloqueantes declarados na secao 0.1.** `RC-T-106` e
+`RC-T-072` seguem ABERTOS contra as fontes desta entrega, e declarar nao e resolver — como a
+propria secao 0.1 ja dizia.
+
+### 14.4 O que `agente-1` NAO tocou
+
+Nenhum byte das secoes 0 a 13, de `outbox/codigo/`, de `outbox/tabelas/`, de
+`outbox/propostas.md` ou do `bundle/`. As duas propostas da secao 12 continuam **pendentes** e
+por confirmar: `agente-1` nao as julgou nem as criou, e a porta `PROPOSTAS_PENDENTES` que elas
+levantam para o revisor e legitima e fica de pe.

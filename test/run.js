@@ -20,6 +20,7 @@ const ARQUIVOS = [
   "research/testes/nucleo.test.js",
   "research/testes/operacao.test.js",
   "research/testes/zeladoria.test.js",
+  "research/testes/planejar.test.js",
   "research/testes/painel.test.js",
   "research/testes/rag-piloto.test.js",
   // Codigo VIVO, e por isso rodam sempre. Estiveram em DEPENDEM_DO_LEGADO ate 2026-08-26 so

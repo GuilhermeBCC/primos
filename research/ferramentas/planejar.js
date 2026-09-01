@@ -377,7 +377,15 @@ function marcarEmTarefa(op, tarefaId) {
   texto = texto.replace(/^atualizado_em: .*$/m, `atualizado_em: ${dataLocal()}`);
   const i = texto.search(/^## Decis[aã]o\s*$/m);
   const decisao = `\n**Aceita pelo planejador em ${dataLocal()}.** Encaminhada para \`${tarefaId}\`.\n`;
-  texto = i === -1 ? `${texto.replace(/\s*$/, "")}\n\n## Decisão\n${decisao}` : texto.slice(0, texto.indexOf("\n", i) + 1) + decisao;
+  // Z-033: a versao anterior fazia `texto.slice(0, fim) + decisao` e DESCARTAVA tudo abaixo do
+  // titulo — a decisao que o planejador tinha acabado de redigir sumia (medido em OP-564,
+  // 2026-09-01). A marca entra logo abaixo do titulo e o resto do documento e preservado.
+  if (i === -1) {
+    texto = `${texto.replace(/\s*$/, "")}\n\n## Decisão\n${decisao}`;
+  } else {
+    const fim = texto.indexOf("\n", i) + 1;
+    texto = texto.slice(0, fim) + decisao + texto.slice(fim);
+  }
   fs.writeFileSync(arquivo, texto, "utf8");
   try {
     appendHistory(arquivo, {

@@ -11,14 +11,14 @@ atualizado_em: 2026-09-01
 
 > Projecao regeneravel por `node research/ferramentas/zeladoria.js fila`. Nao edite.
 
-**Abertas: 1.** Esta fila termina toda rodada em zero — ver
+**Abertas: 0.** Esta fila termina toda rodada em zero — ver
 [[research/governanca/papeis/zelador.md]].
 
 | item | alvo do conserto | titulo |
 |---|---|---|
-| Z-027 | `lease.js` | createAtomic de lease.js:86-88 publica a lease em duas etapas e deixa janela de 0 byte, e despertar.js:1111 so roteia LOCK_BUSY para a proxima tarefa: LEASE_CORRUPT serve a ordem do degrau de veredito que outro ator ja detem, medido em T-134 com a lease de agente-2 viva ate 2026-09-01T13:17:57Z |
+| — | — | *fila zerada* |
 
-## Fechadas: 26
+## Fechadas: 27
 
 Ficam listadas para que `promovida` sem oportunidade seja visivel — ver `F6`.
 
@@ -50,3 +50,4 @@ Ficam listadas para que `promovida` sem oportunidade seja visivel — ver `F6`.
 | Z-024 | resolvida | — |
 | Z-025 | promovida | `OP-548` |
 | Z-026 | resolvida | — |
+| Z-027 | resolvida | — |

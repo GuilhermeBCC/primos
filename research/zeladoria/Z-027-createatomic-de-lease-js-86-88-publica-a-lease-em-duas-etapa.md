@@ -3,9 +3,10 @@ id: Z-027
 tipo_documento: operacao.fila
 estado_documental: ativo
 autoria: Guilherme Farias Lima
-estado: aberta
+estado: resolvida
 alvo: lease.js
 origem: T-134 (ordem de revisor-critico, agente-1, 2026-09-01)
+ator_fechamento: agente-3
 criado_em: 2026-09-01
 atualizado_em: 2026-09-01
 ---

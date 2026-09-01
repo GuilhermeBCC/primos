@@ -5,14 +5,14 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: divergencia-nao-comparada
-estado: aberta
+estado: aceita
 origem: RC-PROP-LINGUAGEM-ASERCAO, achado 1
 papel_alvo: diretor
 criado_em: 2026-08-31
 medido_em:
   - research/entregas/PROP-LINGUAGEM-ASERCAO.md@f8343042cb63
   - research/tarefas/T-095/outbox/dados-contagens.csv@21a7ce67f6f5
-atualizado_em: 2026-08-31
+atualizado_em: 2026-09-01
 ---
 
 # OP-544 — avaliar uma asercao sem publicar poder discriminante recria o defeito de RC-T-126: 3 das 39 linhas do CSV de C-074 passam com qualquer denominador
@@ -90,4 +90,22 @@ Nenhuma mede o poder discriminante da propria avaliacao. Nao e duplicata.
 
 ## Decisão
 
-<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. -->
+**Aceita em 2026-09-01.** Achado correto e reconfirmado: `research/tarefas/T-095/outbox/dados-contagens.csv`
+não mudou desde a medição (sha256 truncado `21a7ce67f6f5`, idêntico ao `medido_em`), então as
+três linhas algebricamente mudas (`p=5,13,17`, numerador `0`) e o poder discriminante de 92,3%
+continuam exatamente como medidos. Nota de precisão: `research/entregas/PROP-LINGUAGEM-ASERCAO.md`
+**mudou** desde o `medido_em` desta OP (hash truncado hoje `9f7af14d68e4`, contra
+`f8343042cb63` pinado) — outra rodada de `RC-PROP-LINGUAGEM-ASERCAO` já reescreveu a §8 do
+documento (fronteira com o harness) nesse intervalo. Não invalida o achado: a mudança é em outra
+seção (§8, não §3/§4), e o CSV que sustenta a medição numérica é o mesmo.
+
+Bloqueado por algo real, fora do meu alcance: `papel_alvo: diretor`, e o "custo estimado" da
+própria OP já entrega a decisão pendente — acrescentar a coluna de poder discriminante ao
+formato da §4 **enquanto ela ainda é rascunho**, decisão de desenho de uma proposta ativa que
+outra rodada está editando neste exato período (`RC-PROP-LINGUAGEM-ASERCAO`). Editar
+`PROP-LINGUAGEM-ASERCAO.md` agora — um documento `investigacao.proposta` em `rascunho`, alvo de
+parecer concorrente em andamento — para inserir minha própria escolha de formato seria decidir
+por conta própria um desenho que o papel do diretor existe para arbitrar, com risco real de
+colidir com a edição paralela já em curso no mesmo arquivo. Fica registrado para quem finalizar
+o formato da §4: publicar, ao lado de `batem`/`falham`, quantas linhas mudam de veredito entre a
+asserção declarada e uma variante adulterada.

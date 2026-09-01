@@ -87,10 +87,42 @@ function ler(taskDir) {
   return propostas;
 }
 
+const PREAMBULO_CANONICO = [
+  "> Escrito pelo executor, criado pelo revisor. Nada aqui existe na fila ate ser",
+  "> confirmado — propor e barato de proposito; admitir e de outro ator.",
+].join("\n");
+
+// OP-548: o preambulo acima e o UNICO que este arquivo grava. Um preambulo escrito a mao —
+// "a classe pretendida vai dentro do `porque`" — contradiz o template (que sempre teve
+// `- classe:` como campo proprio) e se replicou por copia de `propostas.md` vizinho em sete
+// tarefas seguidas (T-128 a T-139), sem que nenhuma ferramenta o tivesse escrito. `iniciar`
+// so escrevia o arquivo quando ele NAO existia, entao nunca corrigia o que fora copiado a
+// mao. Regex frouxo de proposito: casa a frase errada em qualquer bloco `>` no topo do
+// arquivo, sem exigir a pontuacao exata que pode variar entre copias.
+const PREAMBULO_ERRADO = /^>.*vai dentro do.*porque.*$/m;
+
+function corrigirPreambulo(conteudo) {
+  // O preambulo e o paragrafo de blockquote (linhas consecutivas que comecam com `>`) logo
+  // apos o titulo. Substituir so esse bloco, via regex ancorada no marcador, preserva as
+  // linhas em branco ao redor e qualquer bloco de proposta ja escrito pelo executor abaixo.
+  const padrao = /(# Propostas desta tarefa\r?\n\r?\n)((?:>[^\n]*\r?\n)+)/;
+  const casado = conteudo.match(padrao);
+  if (!casado || !PREAMBULO_ERRADO.test(casado[2])) return null;
+  return conteudo.slice(0, casado.index) + casado[1] + `${PREAMBULO_CANONICO}\n` + conteudo.slice(casado.index + casado[0].length);
+}
+
 function iniciar(taskDir, meta = {}) {
   const arquivo = caminho(taskDir);
   fs.mkdirSync(path.dirname(arquivo), { recursive: true });
-  if (fs.existsSync(arquivo)) return { arquivo, criado: false };
+  if (fs.existsSync(arquivo)) {
+    const conteudo = fs.readFileSync(arquivo, "utf8");
+    const corrigido = corrigirPreambulo(conteudo);
+    if (corrigido !== null) {
+      fs.writeFileSync(arquivo, corrigido, "utf8");
+      return { arquivo, criado: false, preambuloCorrigido: true };
+    }
+    return { arquivo, criado: false };
+  }
   const corpo = [
     "---",
     `id: PROP-${path.basename(path.resolve(taskDir))}`,
@@ -103,8 +135,7 @@ function iniciar(taskDir, meta = {}) {
     "",
     "# Propostas desta tarefa",
     "",
-    "> Escrito pelo executor, criado pelo revisor. Nada aqui existe na fila ate ser",
-    "> confirmado — propor e barato de proposito; admitir e de outro ator.",
+    PREAMBULO_CANONICO,
     "",
     "<!-- Um bloco por proposta:",
     "",

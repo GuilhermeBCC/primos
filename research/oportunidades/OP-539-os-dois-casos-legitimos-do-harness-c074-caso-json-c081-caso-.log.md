@@ -17,3 +17,4 @@ Append-only. Protocolo: `research/governanca/protocolos/historico-de-arquivo.md`
 | # | data | papel | origem | tipo_mudanca | motivo | digest_depois |
 |--:|------|-------|--------|--------------|--------|---------------|
 | 1 | 2026-08-31 | sistema | T-138 | criacao | achado em T-138: os dois casos legitimos do harness (c074-caso.json, c081-caso.json) nao existem no repositorio: o ramo (a) de T-138 nao e repetivel por terceiro | fb2aaf54e8f7 |
+| 2 | 2026-09-01 | planejador | OP-539, triagem em 2026-09-01 | reclassificacao | corpo estava vazio; transcrito da proposta 1 de T-138 e reclassificado aceita: artefatos originais perdidos em scratchpad de sessao anterior, reconstruir seria trabalho cientifico novo | 4eb1de6a806d |

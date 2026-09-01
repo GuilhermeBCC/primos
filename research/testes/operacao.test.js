@@ -1208,6 +1208,62 @@ test("OP-261: root implicito de propostas independe do cwd", (t) => {
   }
 });
 
+test("OP-548: iniciar corrige o preambulo errado copiado de tarefa vizinha, sem tocar nos blocos ja escritos", (t) => {
+  // Sete `outbox/propostas.md` (T-128 a T-139) circularam um preambulo escrito a mao que
+  // contradiz o template: "a classe pretendida vai dentro do `porque`" quando o campo
+  // `- classe:` sempre existiu como campo proprio. `iniciar` so escrevia quando o arquivo
+  // NAO existia, entao nunca corrigia o que fora copiado. Este teste prova que ele agora
+  // corrige o paragrafo errado e preserva tudo que o executor ja escreveu abaixo dele.
+  const root = temporaryRoot(t);
+  const taskDir = path.join(root, "T-999");
+  fs.mkdirSync(path.join(taskDir, "outbox"), { recursive: true });
+  const arquivo = path.join(taskDir, "outbox", "propostas.md");
+  const blocoExecutor = [
+    "### tarefa: um titulo qualquer escrito pelo executor",
+    "- objetivo: uma frase falseavel do executor",
+    "- morte: a medicao que faz esta tarefa falhar",
+    "- porque: Tipo: pesquisa.",
+    "",
+  ].join("\n");
+  fs.writeFileSync(arquivo, [
+    "---", "id: PROP-T-999", "tipo_documento: investigacao.proposta_trabalho",
+    "estado_documental: em_revisao", "autoria: Guilherme Farias Lima",
+    "criado_em: 2026-08-31", "atualizado_em: 2026-08-31", "---", "",
+    "# Propostas desta tarefa", "",
+    "> Escrito pelo executor, criado pelo revisor. Cada campo em UMA linha só (`OP-138`); a classe",
+    "> pretendida vai dentro do `porque` (`OP-291`).", "",
+    blocoExecutor,
+  ].join("\n"), "utf8");
+
+  const r = iniciar(taskDir, {});
+  assert.equal(r.criado, false, "arquivo ja existia; iniciar nao cria de novo");
+  assert.equal(r.preambuloCorrigido, true, "a correcao tem de ser reportada, nao silenciosa");
+  const depois = fs.readFileSync(arquivo, "utf8");
+  assert.doesNotMatch(depois, /vai dentro do/, "a frase errada tem de sumir");
+  assert.match(depois, /Nada aqui existe na fila ate ser/, "o preambulo canonico tem de entrar no lugar");
+  assert.match(depois, /### tarefa: um titulo qualquer escrito pelo executor/, "o bloco do executor nao pode ser tocado");
+  assert.match(depois, /- porque: Tipo: pesquisa\./, "conteudo do bloco do executor preservado ate o fim");
+  // Blocos vizinhos ao preambulo tem de continuar separados por linha em branco, senao a
+  // primeira "###" colaria no blockquote.
+  assert.match(depois, /confirmado — propor e barato de proposito; admitir e de outro ator\.\r?\n\r?\n### tarefa/);
+
+  // Idempotente: chamar de novo nao reintroduz mudanca nem quebra o arquivo ja corrigido.
+  const r2 = iniciar(taskDir, {});
+  assert.equal(r2.preambuloCorrigido, undefined, "arquivo ja correto nao deve ser marcado como corrigido de novo");
+  assert.equal(fs.readFileSync(arquivo, "utf8"), depois);
+
+  // Arquivo com o preambulo CANONICO nao e tocado nem marcado.
+  const outroDir = path.join(root, "T-998");
+  fs.mkdirSync(path.join(outroDir, "outbox"), { recursive: true });
+  const primeira = iniciar(outroDir, {});
+  assert.equal(primeira.criado, true);
+  const conteudoOriginal = fs.readFileSync(primeira.arquivo, "utf8");
+  const segunda = iniciar(outroDir, {});
+  assert.equal(segunda.criado, false);
+  assert.equal(segunda.preambuloCorrigido, undefined);
+  assert.equal(fs.readFileSync(primeira.arquivo, "utf8"), conteudoOriginal);
+});
+
 test("OP-272: secoes do template de parecer coincidem com a saida normativa", () => {
   const { SECOES_PARECER } = require("../ferramentas/revisao-critica.js");
   assert.deepEqual(SECOES_PARECER, [
@@ -1505,6 +1561,48 @@ test("OP-540: metodo() nao descarta campo desconhecido do caso.json em silencio"
   // O escape ja conhecido (`numeros_nao_conferiveis`) nao pode ser confundido com desconhecido
   const escapeConhecido = rodar("escape-conhecido", { numeros_nao_conferiveis: "motivo de teste" });
   assert.equal(escapeConhecido.code, 0, "campo conhecido nao pode disparar CAMPO_DESCONHECIDO");
+});
+
+test("OP-546: resumo.json nomeia quem verificou cada veredito, auditor ou driver", (t) => {
+  // `citacoes`/`numeros` leem disco na PORTA e ninguem re-confere; `auditor` roda em SUBPROCESSO
+  // e re-deriva do spec/relatorio. Duas naturezas com a mesma aparencia no artefato ate este
+  // conserto — `verificado_por` nomeia a diferenca para quem le resumo.json sem abrir motor.py.
+  const { spawnSync } = require("node:child_process");
+  const raiz = path.resolve(__dirname, "..", "..");
+  const motor = path.join(raiz, "research", "ferramentas", "harness", "motor.py");
+  const dir = temporaryRoot(t);
+
+  const sonda = spawnSync("python", ["--version"], { encoding: "utf8" });
+  if (sonda.status !== 0) {
+    t.diagnostic("python indisponivel: OP-546 nao exercitada nesta maquina");
+    return;
+  }
+
+  const caso = {
+    enunciado: "teste de verificado_por",
+    corpus: ["P0: origem declarada."],
+    metodos: [{
+      id: "passo_unico", rotulo: "passo unico",
+      pre: ["P0: origem declarada."],
+      efeitos: ["P1: destino alcancado."],
+      evidencia: ["citation:AGENTS.md#L1-L5"],
+    }],
+    destino: "Alcancar o destino.",
+    criterio: "P1: destino alcancado.",
+    dimensoes: ["teste"],
+  };
+  const arquivo = path.join(dir, "caso.json");
+  fs.writeFileSync(arquivo, JSON.stringify(caso), "utf8");
+  const r = spawnSync("python", [motor, arquivo, "--saida", path.join(dir, "out")], { encoding: "utf8" });
+  assert.equal(r.status, 0, `${r.stdout || ""}${r.stderr || ""}`);
+
+  const resumo = JSON.parse(fs.readFileSync(path.join(dir, "out", "saida", "resumo.json"), "utf8"));
+  assert.equal(resumo.auditor.verificado_por, "auditor", "auditor roda em subprocesso e re-deriva");
+  assert.equal(resumo.citacoes.verificado_por, "driver", "citacoes le disco na porta, sem re-conferencia");
+  assert.equal(resumo.numeros.verificado_por, "driver", "numeros le disco na porta, sem re-conferencia");
+  // O campo novo nao pode apagar o que ja existia
+  assert.equal(resumo.citacoes.conferidas, 1);
+  assert.equal(resumo.auditor.codigo, 0);
 });
 
 test("harness: citacao que nao resolve RECUSA a corrida, e a que resolve e contada", (t) => {

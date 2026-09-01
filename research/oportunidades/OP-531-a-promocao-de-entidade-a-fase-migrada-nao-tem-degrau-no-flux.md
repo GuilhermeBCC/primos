@@ -5,11 +5,11 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: nao-classificada
-estado: aberta
+estado: aceita
 origem: Z-023 (origem T-128 outbox/propostas.md item 2)
 papel_alvo: diretor
 criado_em: 2026-08-31
-atualizado_em: 2026-08-31
+atualizado_em: 2026-09-01
 ---
 
 # OP-531 — a promocao de entidade a fase migrada nao tem degrau no fluxo: 256 preparadas e 374 validadas, zero migradas, e nenhum papel recebe a ordem de transferir autoridade
@@ -64,4 +64,4 @@ Nenhuma OP aberta encontrada sobre o degrau ausente.
 
 ## Decisão
 
-<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+**Aceita em 2026-09-01.** Achado correto e reconfirmado: `grep -rn "migrar|promocao|promover|migrada|preparada" research/ferramentas/despertar.js` continua devolvendo só as duas ocorrências de zeladoria; nenhum degrau oferece `migrar.js promote` como ordem a papel nenhum. Bloqueado por algo real e fora do meu alcance: a própria OP nomeia a decisão que falta — **qual papel** recebe a ordem de promoção — como escolha que `DESPERTAR.md` §7 reserva contra `AGENTS.md` §2.5 (só `revisor-integrador` promove claim, sob quatro condições) e que a OP explicitamente diz não caber num ato de zeladoria. Escrever esse degrau em `despertar.js` sem essa decisão prévia seria eu, executor, decidindo por conta própria qual papel ganha autoridade de promoção — exatamente o ato que a OP diz ser do dono/diretor. Fica para quem tiver essa autoridade decidir entre estender `revisor-integrador`, cunhar um degrau próprio, ou manter o ato manual.

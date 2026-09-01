@@ -5,7 +5,7 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: residuo-de-conserto
-estado: aberta
+estado: aceita
 origem: RC-PROP-LINGUAGEM-ASERCAO, oportunidade 2; medido sobre research/revisoes/
 papel_alvo: diretor
 criado_em: 2026-08-31
@@ -14,7 +14,7 @@ medido_em:
   - research/revisoes/RC-C-043-o-numero-nao-se-sustenta-mas-a-auditoria-que-o-contesta-tamb.md@29ad90ca3891
   - research/revisoes/RC-C-097-dois-enunciados-sob-um-unico-status-rigor-e-retratacao.md@92038b871ee8
   - research/revisoes/RC-T-032-o-gatilho-declarado-nao-dispara-o-artefato-de-c-020-existe-n.md@4f7a425f9d36
-atualizado_em: 2026-08-31
+atualizado_em: 2026-09-01
 ---
 
 # OP-545 — 10 dos 21 pareceres fechados que citam codigo citam arquivo fora da arvore: o lastro do fechamento nao e reproduzivel por terceiro
@@ -102,4 +102,11 @@ diretor decidir, nao para este documento resolver.
 
 ## Decisão
 
-<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. -->
+**Aceita em 2026-09-01.** Achado correto e reconfirmado: `git ls-files | grep -i
+"np_cm_transition\|auditoria_r_crivo"` só devolve documentos `.md` de resultado, nenhum `.cpp` —
+os arquivos de código continuam fora da árvore. Bloqueado por algo real e fora do meu alcance: a
+própria OP nomeia a escolha entre restaurar, reabrir ou anotar como decisão explícita do
+diretor, com as três rotas defensáveis e nenhuma obviamente certa, e ainda aponta sobreposição
+não resolvida com `OP-007`/`OP-010` que também depende de julgamento do diretor. Escolher uma
+das três rotas por conta própria seria decidir o destino de 10 pareceres fechados sem a
+autoridade para isso. Fica como está, para o diretor decidir.

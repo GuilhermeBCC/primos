@@ -4,11 +4,11 @@ tipo_documento: investigacao.oportunidade
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: registro
-estado: aberta
+estado: aceita
 origem: T-133
 papel_alvo: revisor-integrador
 criado_em: 2026-08-31
-atualizado_em: 2026-08-31
+atualizado_em: 2026-09-01
 ---
 
 # OP-543 — a branch migracao/classificar-linhagens carrega o commit ffed4303 que classifica 547 linhagens, posterior a entrega de T-133 e anterior a revisao do achado que o motiva
@@ -72,4 +72,14 @@ tem"*, mas de outra tarefa e outro artefato. Nenhuma duplicata encontrada.
 
 ## Decisão
 
-<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+**Aceita em 2026-09-01.** Achado correto e reconfirmado nesta rodada: `git log --oneline
+migracao/classificar-linhagens` continua mostrando `ffed4303` depois de `3c7686f1` (T-133), e
+`RC-T-133` segue `estado: aberta`/bloqueante (achados 1-4, contagens do censo). Bloqueado por
+algo real e fora do meu alcance: decidir COMO integrar essa branch — separar os dois merges ou
+integrá-los juntos com a divergência declarada — é ato de `revisor-integrador`/dono sobre
+histórico de `git` e sobre uma classificação marcada como proposta pendente de confirmação
+(`migracao-entidade.md`); não é conserto de arquivo `.md` isolado nem coisa que um executor
+decida por conta própria no meio de uma rodada de fila. Fica exatamente como a OP pede: registro
+para quem for integrar, com os três pontos já nomeados (merge não separa os dois; ordem de
+operações inverteu — classificação citou um número que `RC-T-133` desmente; classificação é
+declaradamente proposta, não decidida).

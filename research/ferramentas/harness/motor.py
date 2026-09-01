@@ -583,11 +583,16 @@ def main(argv=None) -> int:
     escreve(saida / "entrada" / "problema.json", prob)
     escreve(saida / "entrada" / "contrato.json", contr)
     r = resumo(rel, custo)
-    r["auditor"] = {"codigo": codigo, "veredito": veredito}
+    # OP-546: tres campos de veredito, duas naturezas. `auditor` roda em SUBPROCESSO e re-deriva
+    # do spec/relatorio (`audita()`, sem ver disco); `citacoes`/`numeros` rodam na porta, leem o
+    # disco e ninguem os re-confere — sao auto-relato do proprio driver, verdadeiro e util, mas
+    # nao verificado por quem poderia discordar. `verificado_por` nomeia a diferenca no proprio
+    # artefato para que um leitor nao precise ler `motor.py` para saber qual e qual.
+    r["auditor"] = {"codigo": codigo, "veredito": veredito, "verificado_por": "auditor"}
     # O veredito CARREGA o fato: um `plan_found` que nao diz que as citacoes foram
     # conferidas nao vale mais que o de ontem.
-    r["citacoes"] = citacoes
-    r["numeros"] = numeros
+    r["citacoes"] = {**citacoes, "verificado_por": "driver"}
+    r["numeros"] = {**numeros, "verificado_por": "driver"}
     escreve(saida / "saida" / "resumo.json", r)
     (saida / "relatorio.json").write_text(
         json.dumps(rel, ensure_ascii=False, separators=(",", ":")), encoding="utf-8", newline="\n")

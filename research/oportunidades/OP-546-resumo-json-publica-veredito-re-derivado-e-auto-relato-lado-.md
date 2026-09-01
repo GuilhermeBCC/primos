@@ -4,13 +4,13 @@ tipo_documento: investigacao.oportunidade
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: registro
-estado: aberta
+estado: encerrada
 origem: RC-PROP-LINGUAGEM-ASERCAO, oportunidade 3
 papel_alvo: diretor
 criado_em: 2026-08-31
 medido_em:
   - research/ferramentas/harness/motor.py@b19390bdc984
-atualizado_em: 2026-08-31
+atualizado_em: 2026-09-01
 ---
 
 # OP-546 — resumo.json publica veredito re-derivado e auto-relato lado a lado sem dizer qual e qual
@@ -96,4 +96,21 @@ Nenhuma nomeia a distincao entre re-derivado e auto-relato. Nao e duplicata.
 
 ## Decisão
 
-<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. -->
+**Encerrada em 2026-09-01.** Conserto real, do custo estimado que a própria OP já entregava
+pronto: `research/ferramentas/harness/motor.py` agora escreve `verificado_por: "auditor"` em
+`r["auditor"]` e `verificado_por: "driver"` em `r["citacoes"]`/`r["numeros"]`, nomeando no
+próprio artefato a distinção que antes só existia lendo o código. A parte explicitamente "não
+decidida" na OP (se a distinção também vira teste que congela o conjunto de chaves de
+`resumo.json`, como o acervo irmão faz para instrumentação de custo) foi deixada de fora de
+propósito — é decisão de formato mais ampla que a OP mesma não fechou, e adicionar esse teste
+seria decidir algo que o texto marcou como em aberto.
+
+Testado: caminho feliz roda com `python motor.py` e o `resumo.json` resultante traz os três
+campos corretos (`auditor.verificado_por == "auditor"`, `citacoes.verificado_por == "driver"`,
+`numeros.verificado_por == "driver"`), confirmando também que os campos pré-existentes
+(`citacoes.conferidas`, `auditor.codigo`) não foram apagados pela mudança. Formalizado em
+`research/testes/operacao.test.js`
+(`"OP-546: resumo.json nomeia quem verificou cada veredito, auditor ou driver"`). `node --test
+research/testes/operacao.test.js` — 160 testes, 160 passando (era 156 antes desta rodada;
++2 de `OP-534`/`OP-538`/`OP-542`, +1 de `OP-540`, +1 desta). `motor.py` não é um dos
+`ENGINE_SOURCES` congelados — é código deste repositório.

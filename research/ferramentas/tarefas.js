@@ -1198,7 +1198,7 @@ async function transitionTask(root, id, status, options = {}) {
     // sao o orcamento da execucao. A entrada efetiva renova o MESMO token por quatro horas;
     // tarefa mais longa ainda pode usar `lease.js renew`, sem readquirir identidade.
     if (status === "executando") {
-      claimLease = renewLease(path.join(directory, "lease"), options.claimToken, EXECUCAO_CLAIM_TTL_MS);
+      claimLease = await renewLease(path.join(directory, "lease"), options.claimToken, EXECUCAO_CLAIM_TTL_MS);
     }
     const ocorridoEm = options.at || new Date().toISOString();
     if (markdownDaReentrega.length) atualizarDatasOutbox(directory, markdownDaReentrega, ocorridoEm.slice(0, 10));

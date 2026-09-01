@@ -147,7 +147,28 @@ async function acquireLease(leaseDirectory, options = {}) {
   }
 }
 
-function renewLease(directory, token, ttlMs = 30_000, options = {}) {
+// OP-561: no Windows, renomear por cima de um arquivo que acabou de ser lido pode colidir com
+// o proprio SO. `readLease` (linha abaixo, verificacao de token) abre e fecha o handle de forma
+// sincrona antes de devolver — mas NTFS as vezes segura o arquivo por uma janela curta e
+// imprevisivel logo depois (antivirus, indexador), e o `rename` seguinte estoura EPERM sem que
+// nada no codigo esteja errado. Medido em 2026-09-01: `node test/run.js` deu 1 falha em 263 por
+// isto, e a mesma suite rodada de novo (ou o teste isolado, 3x) passou sempre — corrida, nao
+// defeito de logica. Retentar cobre a janela sem mexer na verificacao de token entre leitura e
+// rename, que existe por outro motivo (impedir renovar uma lease que mudou de dono no meio do
+// caminho) e cuja janela e exatamente a causa deste sintoma.
+async function renomearComRetentativa(origem, destino, tentativas = 6, esperaMs = 15) {
+  for (let tentativa = 1; ; tentativa += 1) {
+    try {
+      fs.renameSync(origem, destino);
+      return;
+    } catch (error) {
+      if ((error.code !== "EPERM" && error.code !== "EBUSY") || tentativa >= tentativas) throw error;
+      await new Promise((resolve) => setTimeout(resolve, esperaMs * tentativa));
+    }
+  }
+}
+
+async function renewLease(directory, token, ttlMs = 30_000, options = {}) {
   const current = readLease(directory);
   if (!current) throw leaseError("LEASE_MISSING", "Lease ausente.");
   if (current.token !== token) throw leaseError("TOKEN_MISMATCH", "Token da lease diverge.");
@@ -161,7 +182,12 @@ function renewLease(directory, token, ttlMs = 30_000, options = {}) {
     fs.rmSync(temporary, { force: true });
     throw leaseError("TOKEN_MISMATCH", "Lease mudou durante renovacao.");
   }
-  fs.renameSync(temporary, file);
+  try {
+    await renomearComRetentativa(temporary, file);
+  } catch (error) {
+    fs.rmSync(temporary, { force: true });
+    throw error;
+  }
   return renewed;
 }
 
@@ -187,7 +213,7 @@ async function main(argv = process.argv.slice(2)) {
   if (!values.lease) throw leaseError("INVALID_ARGUMENT", "--lease e obrigatorio.");
   let result;
   if (command === "acquire") result = await acquireLease(values.lease, { owner: values.owner, ttlMs: values["ttl-ms"], waitMs: values["wait-ms"] });
-  else if (command === "renew") result = renewLease(values.lease, values.token, values["ttl-ms"]);
+  else if (command === "renew") result = await renewLease(values.lease, values.token, values["ttl-ms"]);
   else if (command === "release") result = { released: releaseLease(values.lease, values.token) };
   else if (command === "inspect") result = readLease(values.lease) || { present: false };
   else throw leaseError("INVALID_ARGUMENT", "Uso: lease.js acquire|renew|release|inspect --lease <dir>.");

@@ -142,8 +142,8 @@ test("lease documental usa lease/lease.md, token, renovacao e expiracao", async 
   assert.ok(fs.existsSync(path.join(directory, "lease.md")));
   assert.match(fs.readFileSync(path.join(directory, "lease.md"), "utf8"), /tipo_documento: operacao\.lease/);
   await assert.rejects(acquireLease(directory, { owner: "B", ttlMs: 100, now }), (error) => error.code === "LOCK_BUSY");
-  assert.throws(() => renewLease(directory, "errado", 100, { now }), /Token/);
-  assert.equal(renewLease(directory, first.token, 200, { now }).expiresAt, "2026-08-04T12:00:00.200Z");
+  await assert.rejects(renewLease(directory, "errado", 100, { now }), /Token/);
+  assert.equal((await renewLease(directory, first.token, 200, { now })).expiresAt, "2026-08-04T12:00:00.200Z");
   clock += 201; const second = await acquireLease(directory, { owner: "B", ttlMs: 100, now });
   assert.notEqual(first.token, second.token); assert.equal(readLease(directory).owner, "B");
   assert.equal(releaseLease(directory, second.token), true); assert.equal(readLease(directory), null);

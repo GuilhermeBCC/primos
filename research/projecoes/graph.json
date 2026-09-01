@@ -2,7 +2,7 @@
   "meta": {
     "title": "Segundo Cerebro — projecao dos arquivos do projeto",
     "author": "Guilherme Farias Lima",
-    "source_digest": "f359e29d893947d12bdb1dc216df8909fd55757f8cfceb5323a2e9c205cecf2b",
+    "source_digest": "d3849a9f6e37f845bc26d669d10caf8f32ff92ab391c7cd6fd2b7fdef930b3c5",
     "stats": {
       "objectives": 6,
       "frontiers": 9,
@@ -15,7 +15,9 @@
       "retractions_total": 13,
       "claims_so_legado": 10,
       "claims_so_research": 0,
-      "claims_em_ambos": 70
+      "claims_em_ambos": 70,
+      "entidades_total": 630,
+      "entidades_migradas": 0
     },
     "projection": true,
     "canonical_sources": [

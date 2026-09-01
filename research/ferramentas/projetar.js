@@ -242,7 +242,9 @@ function validateRetractionLedger(registryRetractions, content, source = "RETRAC
 // leitura do legado pode cair.
 //
 // O QUE ISTO NAO FAZ: nao mexe em autoridade. O conteudo de entidade em fase `preparada`
-// continua vindo do legado, por `AGENTS.md` §2.4 — `applyResearchOwnership` segue sobrepondo
+// continua vindo do legado. A norma NAO e `AGENTS.md` §2.4 (essa e "Todo numero cita sua
+// fonte", `AGENTS.md`:66): a regra esta em `AGENTS.md`:252, sob "## 4. Onde esta a norma", e a
+// tabela por entidade e `research/migracao/propriedade.md`. `applyResearchOwnership` sobrepoe
 // so em `migrada`. Enumerar e dizer QUEM esta na lista; autoridade e dizer DE ONDE vem o
 // conteudo de quem esta nela. As duas se parecem e sao coisas diferentes.
 function enumerarClaims(registry, projectRoot) {
@@ -403,6 +405,24 @@ function buildGraph(options = {}) {
   };
 }
 
+// Nomeia QUAL das duas divergencias esta aberta. Dizer "falta dossie para N claim(s)" quando
+// a divergencia e do outro lado descreveria o estado errado com o numero certo.
+function descreveDivergencia(stats) {
+  const partes = [];
+  if (stats.claims_so_legado) partes.push(`falta dossie em \`research/\` para ${stats.claims_so_legado} claim(s)`);
+  if (stats.claims_so_research) partes.push(`${stats.claims_so_research} claim(s) existem so em \`research/\`, sem linha no \`REGISTRY\``);
+  return partes.join(" e ");
+}
+
+// A fase e contada do manifesto, nao afirmada em prosa: no dia da primeira promocao a linha
+// acompanha sozinha.
+function descreveMigracao(stats) {
+  if (!stats.entidades_total) return "o manifesto de propriedade nao declara entidade alguma";
+  if (!stats.entidades_migradas) return `nenhuma das ${stats.entidades_total} entidades do manifesto alcancou a fase \`migrada\``;
+  if (stats.entidades_migradas === stats.entidades_total) return `as ${stats.entidades_total} entidades do manifesto estao em \`migrada\``;
+  return `${stats.entidades_migradas} das ${stats.entidades_total} entidades do manifesto estao em \`migrada\``;
+}
+
 function renderIndex(graph) {
   return [
     "---",
@@ -433,7 +453,8 @@ function renderIndex(graph) {
     "> declarar parece completa.",
     "",
     "> **Isto nao e autoridade.** Enquanto a fase for `preparada`, o CONTEUDO do claim continua",
-    "> vindo do legado (`AGENTS.md` §2.4). O que esta secao mede e quem esta na lista, nao de onde",
+    "> vindo do legado (`AGENTS.md`:252, sob \"## 4. Onde esta a norma\"; a tabela por entidade e",
+    "> `research/migracao/propriedade.md`). O que esta secao mede e quem esta na lista, nao de onde",
     "> vem o texto de quem esta nela.",
     "",
     `- nas duas camadas: **${graph.meta.stats.claims_em_ambos}**`,
@@ -443,14 +464,23 @@ function renderIndex(graph) {
       ? [`- **diretorio e \`legado_id\` divergem** em ${graph.reconciliacao.divergencias_de_id.length}: ${graph.reconciliacao.divergencias_de_id.join("; ")}`]
       : []),
     "",
-    ...(graph.meta.stats.claims_so_legado
-      ? ["> **Quando a leitura do legado pode cair:** quando esta lista ficar vazia E todas as",
-         "> entidades estiverem em fase `migrada`. As duas condicoes, nao uma. Hoje falta dossie",
-         `> para ${graph.meta.stats.claims_so_legado} claim(s), e a fase \`migrada\` ainda nao foi`,
-         "> alcancada por nenhuma entidade — a promocao tem comando proprio desde 2026-08-31",
-         "> (`migrar.js promote`) e e ato do revisor-integrador, nao desta projecao.", ""]
-      : ["> **As duas camadas enumeram o mesmo conjunto.** Falta so a fase: a leitura do legado",
-         "> pode cair quando todas as entidades estiverem em `migrada`.", ""]),
+    // O gatilho e a UNIAO das duas divergencias, nao `so_legado` sozinho. Ate 2026-09-01 esta
+    // condicao lia so `claims_so_legado`: no regime `so_legado == 0` com `so_research > 0` a
+    // projecao publicava "as duas camadas enumeram o mesmo conjunto" DUAS LINHAS abaixo da
+    // linha que lista os claims que so existem em uma delas. O mecanismo escrito para tornar
+    // esse dia visivel era exatamente o que mentia nele.
+    ...(graph.meta.stats.claims_so_legado + graph.meta.stats.claims_so_research
+      ? ["> **Quando a leitura do legado pode cair:** quando as duas listas acima ficarem vazias",
+         "> E todas as entidades estiverem em fase `migrada`. As duas condicoes, nao uma. Hoje",
+         `> ${descreveDivergencia(graph.meta.stats)}, e ${descreveMigracao(graph.meta.stats)}`,
+         "> — a promocao tem comando proprio desde 2026-08-31 (`migrar.js promote`) e e ato do",
+         "> revisor-integrador, nao desta projecao.", ""]
+      : graph.meta.stats.entidades_migradas === graph.meta.stats.entidades_total
+        ? ["> **As duas camadas enumeram o mesmo conjunto e todas as entidades estao em",
+           "> `migrada`.** As duas condicoes fecharam: a leitura do `REGISTRY` e redundante para",
+           "> enumerar e pode cair.", ""]
+        : ["> **As duas camadas enumeram o mesmo conjunto.** Falta so a fase: a leitura do legado",
+           `> pode cair quando ${descreveMigracao(graph.meta.stats)}.`, ""]),
     ...(graph.meta.stats.claims_contested
       ? ["> Claim marcado `CONTESTADO` tem parecer bloqueante ABERTO contra ele. Isso nao muda",
          "> o estado epistemico — muda o que a barra de `AGENTS.md` §2.5 permite: a condicao 2",

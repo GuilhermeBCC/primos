@@ -26,18 +26,19 @@ autoria: Guilherme Farias Lima
 > declarar parece completa.
 
 > **Isto nao e autoridade.** Enquanto a fase for `preparada`, o CONTEUDO do claim continua
-> vindo do legado (`AGENTS.md` §2.4). O que esta secao mede e quem esta na lista, nao de onde
+> vindo do legado (`AGENTS.md`:252, sob "## 4. Onde esta a norma"; a tabela por entidade e
+> `research/migracao/propriedade.md`). O que esta secao mede e quem esta na lista, nao de onde
 > vem o texto de quem esta nela.
 
 - nas duas camadas: **70**
 - so no legado, ainda sem dossie em `research/`: **10** — C-012, C-013, C-020, C-083, C-112, C-043, C-044, C-092, C-093, C-094
 - so em `research/`, sem linha no `REGISTRY`: **0**
 
-> **Quando a leitura do legado pode cair:** quando esta lista ficar vazia E todas as
-> entidades estiverem em fase `migrada`. As duas condicoes, nao uma. Hoje falta dossie
-> para 10 claim(s), e a fase `migrada` ainda nao foi
-> alcancada por nenhuma entidade — a promocao tem comando proprio desde 2026-08-31
-> (`migrar.js promote`) e e ato do revisor-integrador, nao desta projecao.
+> **Quando a leitura do legado pode cair:** quando as duas listas acima ficarem vazias
+> E todas as entidades estiverem em fase `migrada`. As duas condicoes, nao uma. Hoje
+> falta dossie em `research/` para 10 claim(s), e nenhuma das 630 entidades do manifesto alcancou a fase `migrada`
+> — a promocao tem comando proprio desde 2026-08-31 (`migrar.js promote`) e e ato do
+> revisor-integrador, nao desta projecao.
 
 > `VIZINHANCA EXTERNA` aponta trabalho publicado FORA deste projeto que incide sobre o
 > mesmo terreno do claim. **Nao e apoio e nao e contestacao**: nao altera enunciado,

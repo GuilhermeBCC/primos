@@ -254,6 +254,64 @@ function caminhosLegadosCitados(text) {
   return String(text || "").match(/\b(?:legacy|obsidian|fontes-legadas)\/(?:[A-Za-z0-9_.-]+\/)*[A-Za-z0-9_.-]+\.[A-Za-z0-9]+\b/g) || [];
 }
 
+// OP-534/OP-538/OP-542: `tarefa.md` nomeia fontes em prosa sob o rotulo `ENTRADAS POR
+// CAMINHO:`, e ate aqui nada comparava essa lista com o que a montagem de fato congelou —
+// tres tarefas (T-131, T-133, T-135) tiveram `prova-contexto.md` declarando `Exclusoes` e
+// `Referencias nao resolvidas` VAZIAS enquanto omitiam entradas que a propria tarefa nomeou.
+// A tabela de exclusoes so registra o que foi excluido POR DECISAO; o que nunca entrou por
+// nao ter sido comparado ficava mudo. Extrai o paragrafo do rotulo ate a proxima linha em
+// maiusculas terminada em ':' (o padrao que toda `tarefa.md` observada usa para os demais
+// rotulos: 'O QUE NAO FAZER:', 'CRITERIO DE ACEITACAO:' etc.) ou o fim do texto.
+function paragrafoEntradasPorCaminho(taskText) {
+  const match = String(taskText || "").match(/ENTRADAS POR CAMINHO:([\s\S]*?)(?:\n[A-ZÀ-Ý][A-ZÀ-Ý ]{2,}:|$)/);
+  return match ? match[1] : "";
+}
+
+// So o token entre crases QUE PARECE CAMINHO conta: a mesma frase costuma backtick-quotar
+// nome de funcao para dizer "procure por isto dentro do arquivo" (`buildGraph`,
+// `applyResearchOwnership`), e funcao nao e fonte a congelar. Caminho tem barra, ou e um
+// documento raiz em maiusculas na convencao do projeto (`AGENTS.md`, `ROADMAP.md`).
+function pareceCaminho(token) {
+  return /\//.test(token) || /^[A-Z][A-Z0-9_]*\.[a-z0-9]+$/.test(token);
+}
+
+function entradasPorCaminhoDaTarefa(taskText) {
+  const paragrafo = paragrafoEntradasPorCaminho(taskText);
+  const tokens = [...paragrafo.matchAll(/`([^`]+)`/g)].map((m) => m[1].trim());
+  return [...new Set(tokens.filter(pareceCaminho))];
+}
+
+// Casamento deliberadamente frouxo pra FORA (prefixo de diretorio, `*` como coringa simples),
+// e estrito pra DENTRO: um caminho so conta como coberto se aparecer em Fontes incorporadas,
+// Exclusoes ou Referencias nao resolvidas — nunca por adivinhar que "deve ter sido por algum
+// motivo razoavel". O objetivo nao e decidir o que congelar; e parar de publicar completude
+// que a montagem nao mediu (OP-542).
+function entradaCoberta(entrada, sources) {
+  const alvo = stripTicks(entrada);
+  const diretorio = alvo.endsWith("/");
+  const regexCoringa = alvo.includes("*")
+    ? new RegExp(`^${alvo.split("*").map((part) => part.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join(".*")}$`)
+    : null;
+  const bate = (candidato) => {
+    const valor = stripTicks(candidato || "");
+    if (!valor) return false;
+    if (diretorio) return valor === alvo || valor.startsWith(alvo);
+    if (regexCoringa) return regexCoringa.test(valor.split("/").pop()) || regexCoringa.test(valor);
+    return valor === alvo || valor.endsWith(`/${alvo}`);
+  };
+  return (
+    sources.resolved.some((item) => bate(item.path) || bate(item.actualPath)) ||
+    sources.exclusions.some((item) => bate(item.caminho)) ||
+    sources.unresolved.some((item) => bate(item.referencia))
+  );
+}
+
+function entradasNaoCongeladas(taskText, sources) {
+  return entradasPorCaminhoDaTarefa(taskText)
+    .filter((entrada) => !entradaCoberta(entrada, sources))
+    .map((caminho) => ({ caminho, motivo: "nomeado em ENTRADAS POR CAMINHO da tarefa.md; ausente de Fontes incorporadas, Exclusoes e Referencias nao resolvidas" }));
+}
+
 function equivalenciasLegadasDoBundle(projectRoot, contents, resolved) {
   const requested = new Set([
     ...resolved.filter((item) => item.actualPath !== item.path).map((item) => item.path),
@@ -849,6 +907,11 @@ function mountContext(options) {
   const equivalenciasLegadas = aliasesLegados.length
     ? ["## Equivalencias de caminhos legados", "", ...aliasesLegados.map((item) => `- \`${item.historicalPath}\` -> \`${item.actualPath}\` (sha256 \`${item.sha256}\`)`)].join("\n")
     : "";
+  // OP-534/OP-538/OP-542: comparacao MECANICA entre `ENTRADAS POR CAMINHO` de `tarefa.md` e o
+  // que a montagem de fato congelou. Nao bloqueia — decidir o que congelar continua sendo do
+  // plano, nao desta comparacao — so torna nao-silenciosa a omissao que a tabela de Exclusoes
+  // (que so registra exclusao POR DECISAO) deixava passar como "nada de fora".
+  const naoCongeladas = entradasNaoCongeladas(task.text, sources);
   const proofBody = [
     // `ultimo_commit`/`data_ultimo_commit` (OP-153): proveniencia do FONTE congelado, nao do
     // documento base que o cita. Congelar o fonte atual so estabelece "o arquivo hoje faz X";
@@ -868,6 +931,11 @@ function mountContext(options) {
     ]), "",
     "## Exclusoes", "", tableMd(["caminho", "motivo"], sources.exclusions), "",
     "## Referencias nao resolvidas", "", tableMd(["referencia", "motivo"], sources.unresolved), "",
+    ...(naoCongeladas.length ? [
+      "## Entradas nomeadas na tarefa e nao congeladas", "",
+      "> Comparacao mecanica contra `ENTRADAS POR CAMINHO` de `tarefa.md` (OP-534/OP-538/OP-542): presenca aqui nao e falha da montagem, e ausencia de decisao registrada — quem ler a prova de contexto decide se a omissao muda a conclusao.", "",
+      tableMd(["caminho", "motivo"], naoCongeladas), "",
+    ] : []),
     ...(spec.crossReferences.length ? [
       "## Registro que ja mediu estas entidades", "",
       "> Aviso de precedentes localizados pelo cruzamento do registro; presença aqui não é apoio nem veredito.", "",
@@ -913,5 +981,5 @@ function validateOutboxWrite(bundlePath, relative) {
 function parseFlags(argv) { const [command, ...rest] = argv, flags = {}; for (let i = 0; i < rest.length; i += 2) { if (!rest[i]?.startsWith("--") || rest[i + 1] === undefined) throw bundleError("INVALID_ARGUMENT", "Flags invalidas."); flags[rest[i].slice(2)] = rest[i + 1]; } return { command, flags }; }
 function main(argv = process.argv.slice(2)) { const { command, flags } = parseFlags(argv); let result; const common = { taskDir: flags["task-dir"], projectRoot: flags["project-root"], ownershipPath: flags.ownership, entities: flags.entities ? flags.entities.split(",").filter(Boolean) : [], outbox: flags.outbox ? flags.outbox.split(",").filter(Boolean) : undefined, maxBytes: flags["max-bytes"] ? Number(flags["max-bytes"]) : undefined }; if (command === "plan") result = planContext({ ...common, output: flags.output }); else if (command === "assemble") { const plan = planContext(common); const bundle = mountContext({ taskDir: common.taskDir, projectRoot: common.projectRoot, manifestPath: plan.output, ownershipPath: common.ownershipPath, maxBytes: flags["max-bytes"] ? Number(flags["max-bytes"]) : undefined }); result = { plan, bundle }; } else if (command === "build") result = mountContext({ taskDir: flags["task-dir"], projectRoot: flags["project-root"], manifestPath: flags.manifest, ownershipPath: flags.ownership, output: flags.output, maxBytes: flags["max-bytes"] ? Number(flags["max-bytes"]) : undefined }); else if (command === "refresh") result = refreshManifest({ manifestPath: flags.manifest, projectRoot: flags["project-root"] }); else if (command === "validate-outbox") result = { path: validateOutboxWrite(flags.bundle, flags.path) }; else throw bundleError("INVALID_ARGUMENT", "Uso: montar-contexto.js plan|assemble|build|refresh|validate-outbox."); process.stdout.write(`${JSON.stringify(result, null, 2)}\n`); }
 
-module.exports = { artefatoOutboxConcluida, CORE_ENTITIES, cruzarRegistro, DEFAULT_MAX_BYTES, entidadesDoCruzamento, ferramentasDoPapel, lerAllowlist, mountContext, planContext, refreshManifest, requireRelativos, saidasDoPapel, sha256, textFileForTest: textFile, validarFechoDependencias, validateOutboxWrite };
+module.exports = { artefatoOutboxConcluida, CORE_ENTITIES, cruzarRegistro, DEFAULT_MAX_BYTES, entidadesDoCruzamento, entradasNaoCongeladas, entradasPorCaminhoDaTarefa, ferramentasDoPapel, lerAllowlist, mountContext, planContext, refreshManifest, requireRelativos, saidasDoPapel, sha256, textFileForTest: textFile, validarFechoDependencias, validateOutboxWrite };
 if (require.main === module) { try { main(); } catch (error) { process.stderr.write(`[${error.code || "ERROR"}] ${error.message}\n`); process.exitCode = 1; } }

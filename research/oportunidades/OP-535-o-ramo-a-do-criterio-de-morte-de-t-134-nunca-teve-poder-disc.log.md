@@ -17,3 +17,4 @@ Append-only. Protocolo: `research/governanca/protocolos/historico-de-arquivo.md`
 | # | data | papel | origem | tipo_mudanca | motivo | digest_depois |
 |--:|------|-------|--------|--------------|--------|---------------|
 | 1 | 2026-08-31 | sistema | T-134, proposta 3 do executor, confirmada por agente-3 | criacao | achado em T-134, proposta 3 do executor, confirmada por agente-3: o ramo (a) do criterio de morte de T-134 nunca teve poder discriminante: plan_found em C-081 seria obtivel porque o veredito e invariante ao conteudo declarado | 1ee12564c2fb |
+| 2 | 2026-09-01 | planejador | OP-535, triagem em 2026-09-01 | reclassificacao | corpo estava vazio (template nunca preenchido); transcrito da proposta 3 de T-134 e reclassificado aceita: licao correta mas sem artefato para consertar | 48f4d8b0bd51 |

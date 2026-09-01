@@ -5,11 +5,11 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: residuo-de-conserto
-estado: aberta
+estado: aceita
 origem: T-122
 papel_alvo: revisor-critico
 criado_em: 2026-08-31
-atualizado_em: 2026-08-31
+atualizado_em: 2026-09-01
 ---
 
 # OP-517 — tres numeros do achado 2 de RC-T-120 divergem na terceira casa da medicao independente de T-122
@@ -45,4 +45,12 @@ Nenhuma oportunidade aberta cita margens de `RC-T-120`. **Conflito de ator decla
 
 ## Decisão
 
-<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+**Aceita em 2026-09-01, parcialmente mitigada.** Reconferi os tres numeros direto em
+`research/tarefas/T-122/outbox/tabelas/medicao.txt` (linhas 192-193, 233, 263): confirmo
+`S2/A = 1,321%`, `S5/Q = 1,339%` e `S17/A = 99,517%`, batendo com o medido nesta oportunidade e
+divergindo de `1,320%`/`1,341%`/`99,6%` publicados em `RC-T-120`. Corrigi os tres numeros em
+`OP-505`, que e onde a propagacao para o resto da linhagem de fato acontecia (historico
+registrado la). O alvo primario — reescrever `RC-T-120` achado 2, um parecer do papel
+`revisor-critico` — permanece fora do meu alcance: nao e escrita de quem executa fila de
+oportunidades sobre o parecer de outro papel. Fica para o `revisor-critico` aplicar a correcao
+de tres digitos no proprio parecer.

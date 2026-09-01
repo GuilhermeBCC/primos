@@ -27,28 +27,46 @@ alcance do deslocamento se a frase for verdadeira.
 
 ## Por que vale
 
-**Medido** (`RC-T-120` achado 2, mesmo instrumento congelado de `T-120`):
+**Medido** (`RC-T-120` achado 2, mesmo instrumento congelado de `T-120`; margens e denominador
+corrigidos nesta triagem por reconferencia independente contra `research/tarefas/T-122/outbox/tabelas/medicao.txt`
+secoes 9.1/9.3 e `RC-T-122` achado 1 — ver nota de correcao abaixo):
 
-| pares (grade, estatistica) com margem abaixo de | quantos de 50 | quais |
-|---|--:|---|
-| `0,21%` (mediana do deslocamento) | **1** | `G3` sob `A` (`0,000%`, empate exato) |
-| `2,98%` (p95 do deslocamento) | **3** | + `S2` sob `A` (`1,320%`), `S5` sob `Q` (`1,341%`) |
-| `20,5%` (deslocamento maximo) | 12 | — |
+| pares (grade, estatistica) com margem abaixo de | quantos de 50 (margem) | dos quais cruzam `C1` (podiam mover conjunto) | quais cruzam |
+|---|--:|--:|---|
+| `0,21%` (mediana do deslocamento) | **1** | **1** | `G3` sob `A` (`0,000%`, empate exato) |
+| `2,98%` (p95 do deslocamento) | **3** | **2** | `G3/A`, `S5/Q` (`1,339%`) — `S2/A` (`1,321%`) NAO cruza |
+| `20,5%` (deslocamento maximo) | 12 | **6** | `G3/A`, `G3/Q`, `S1/Q`, `S5/Q`, `S8/Q`, `S15/Q` |
 
-Dos 3 pares ao alcance do p95, **2 trocaram** (`G3` e `S5`); o unico que nao trocou, `S2` sob `A`
-com margem `1,320%`, tem margem MENOR que a de `S5` sob `Q`, que trocou com `1,341%`. Os outros
-47 pares tem margem entre `3,2%` e `99,6%` e estavam fora de alcance por construcao.
+Dos 3 pares com margem ao alcance do p95, so 2 (`G3/A` e `S5/Q`) tinham o 1o e o 2o colocados em
+lados opostos da fronteira de `C1` — condicao necessaria para que a troca pudesse mover um
+conjunto; o terceiro, `S2/A` (margem `1,321%`), nao cruza `C1` e uma troca ali nunca poderia ter
+consequencia. **Os dois que podiam mover, moveram: a razao honesta e 2 de 2 sob p95, e 2 de 6 sob
+o deslocamento maximo — nao 2 de 3 nem 2 de 12.** Os outros 47 pares tem margem entre `3,2%` e
+`99,517%` (`S17/A`) e estavam fora de alcance por construcao.
 
-Lido com o denominador certo, o resultado se inverte de tom: o deslocamento moveu **2 dos 3**
-argmax que conseguia mover. Isso nao contradiz o veredito de `T-120` — o criterio de morte foi
-medido sobre numeros pre-registrados e disparou —, mas contradiz a leitura de robustez que a
-frase "48 nao se moveram" transmite. Ressalva do proprio revisor: margem pequena e condicao
-necessaria para a troca, nao suficiente para mudar `POS_A` ou `POS_Q` — a tabela mede exposicao,
-nao consequencia.
+Lido com o denominador certo, o resultado se inverte de tom duas vezes: primeiro porque so uma
+fracao pequena dos 50 pares estava ao alcance do deslocamento (nao "48 nao se moveram" como
+robustez ampla), e segundo porque, entre os que podiam mover algo de verdade, **todos** moveram —
+o nulo tem MENOS poder do que a leitura ingenua de margem sugere, nao mais. Isso nao contradiz o
+veredito de `T-120` — o criterio de morte foi medido sobre numeros pre-registrados e disparou —,
+mas contradiz a leitura de robustez que a frase "48 nao se moveram" transmite. Ressalva do proprio
+revisor: margem pequena e condicao NECESSARIA para a troca, nao suficiente para mudar `POS_A` ou
+`POS_Q` — e o denominador certo exige as duas condicoes, nao so a margem.
 
-O que se perde ao nao fazer: a linhagem inteira (`T-114`/`T-116`/`T-118`/`T-120`) continua
+O que se perde ao nao fazer: a linhagem inteira (`T-114`/`T-116`/`T-118`/`T-120`/`T-122`) continua
 publicando so a contagem de conjuntos, e qualquer leitor conclui robustez de um numerador sem
-saber o denominador alcancavel.
+saber o denominador alcancavel — ou pior, com um denominador que mistura pares que nunca
+poderiam ter consequencia.
+
+**Nota de correcao (2026-09-01):** a versao original desta oportunidade (reconstituida nesta
+mesma triagem a partir de `RC-T-120` achado 2) publicava `1,320%`/`1,341%`/`99,6%` e a razao
+"2 de 3"/"2 de 12". `OP-517` mediu, por reexecucao independente do instrumento de `T-122`, que os
+tres valores divergem na terceira casa (`1,321%`, `1,339%`, `99,517%`) mas a leitura qualitativa
+nao cai. `OP-520` mediu, tambem por reimplementacao independente (`RC-T-122` achado 1), que o
+denominador de `RC-T-120` ignora se o 1o e o 2o colocados cruzam `C1` — sem o que a troca nao
+move conjunto nenhum — e que a razao correta e `2 de 2` (p95) e `2 de 6` (maximo), a favor do
+executor. As duas correcoes foram aplicadas acima; `RC-T-120` achado 2 em si (fora do meu
+alcance — parecer do papel `revisor-critico`) continua publicando os numeros antigos.
 
 ## Custo estimado
 

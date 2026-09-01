@@ -5,11 +5,11 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: divergencia-nao-comparada
-estado: aberta
+estado: aceita
 origem: T-123
 papel_alvo: revisor-integrador
 criado_em: 2026-08-31
-atualizado_em: 2026-08-31
+atualizado_em: 2026-09-01
 ---
 
 # OP-521 — a prosa de RES-T-120 secao 4.1 diz que o empate de G3 se desfaz a 3 casas e a tabela da mesma secao publica A(2d)=A(3d)=608,8795
@@ -57,4 +57,10 @@ mede a margem 1o-2o de `G3` sob `A` como `0,000%` a 1 casa, mas nao examina a pa
 3 casas nem a frase da secao 4.1. Nenhuma duplicata encontrada.
 ## Decisão
 
-<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+**Aceita em 2026-09-01, bloqueada.** Achado correto e confirmado: reconferi `RES-T-120` secao
+4.1 diretamente — a tabela publica `A(2d) = 608,8795` e `A(3d) = 608,8795`, identicos, logo o
+grupo empatado tem tamanho 2 (`{2, 3}`) e nao 1, contradizendo a prosa "o empate se desfaz".
+`T-120` esta `devolvida` (nao terminal, mas com papel e lease proprios); a correcao de uma frase
+e escrita na outbox de uma tarefa viva, fora do processo de quem executa fila de oportunidades
+sem reivindicar a tarefa. Fica para o `revisor-integrador` (papel_alvo ja declarado) aplicar a
+correcao ao retomar `T-120`, conforme o criterio de morte proprio da oportunidade.

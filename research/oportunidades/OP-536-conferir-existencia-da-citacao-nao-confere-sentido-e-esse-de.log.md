@@ -18,3 +18,4 @@ Append-only. Protocolo: `research/governanca/protocolos/historico-de-arquivo.md`
 |--:|------|-------|--------|--------------|--------|---------------|
 | 1 | 2026-08-31 | sistema | T-135 | criacao | achado em T-135: conferir existencia da citacao nao confere sentido, e esse degrau nao tem dono | 42ec9f18efa2 |
 | 2 | 2026-08-31 | revisor-critico | T-135 | correcao | corpo preenchido pelo revisor-critico na revisao de T-135 | d18556e0ab3e |
+| 3 | 2026-09-01 | planejador | OP-536, triagem em 2026-09-01 | reclassificacao | reclassificado aceita: norma de papel revisor-critico e governanca, fora do alcance; camada 1 (conferir_numeros) ja avancou parcialmente desde o registro | ecb85778f2d5 |

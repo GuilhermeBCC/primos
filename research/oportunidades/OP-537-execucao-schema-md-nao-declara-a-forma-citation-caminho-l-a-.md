@@ -4,11 +4,11 @@ tipo_documento: investigacao.oportunidade
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: registro
-estado: aberta
+estado: encerrada
 origem: T-135
 papel_alvo: agente-cientifico
 criado_em: 2026-08-31
-atualizado_em: 2026-08-31
+atualizado_em: 2026-09-01
 ---
 
 # OP-537 — execucao.schema.md nao declara a forma citation:<caminho>#L<a>-L<b> que o driver passou a exigir e conferir
@@ -35,4 +35,17 @@ Buscado por `execucao.schema`, `schema` e `citation` na fila aberta; nada cobre 
 
 ## Decisão
 
-<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+**Encerrada em 2026-09-01.** Conserto real: `research/schemas/execucao.schema.md` ganhou seção
+com a gramática `citation:<caminho>[#L<a>[-L<b>]]`, o que `conferir_citacoes` (`motor.py:440`)
+confere — arquivo existe, intervalo cabe, recusa com código de saída `2` — e o que a Camada 1
+(`conferir_numeros`, `motor.py:371`, introduzida depois de `T-135`) acrescenta — todo número de
+2+ dígitos do efeito precisa aparecer em alguma citação do método, com escape auditável via
+`numeros_nao_conferiveis`. A seção também substitui a frase desatualizada "a `citation:` não é
+conferida" (verdadeira antes de `T-135`, falsa hoje) pelo estado real, e mantém explícito o
+limite que segue de pé: nenhuma das duas camadas confere que a linha citada **sustenta** o
+efeito, só presença. `node -e "validateResearch(...)"` — 0 issues após a edição.
+
+Encerrada por cima do parecer bloqueante `RC-T-135` (`--mesmo-com-parecer true`): a severidade
+bloqueante vem dos achados 1-5 desse parecer (bugs de contagem de citação no driver de `T-135`),
+não relacionados à documentação do schema; `OP-537` é uma das duas oportunidades de registro que
+o próprio `RC-T-135` aceitou sem classificar como achado bloqueante.

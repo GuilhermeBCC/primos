@@ -5,11 +5,11 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: conclusao-alem-da-amostra
-estado: aberta
+estado: aceita
 origem: RC-T-121 (achado 1)
 papel_alvo: agente-cientifico
 criado_em: 2026-08-27
-atualizado_em: 2026-08-27
+atualizado_em: 2026-09-01
 ---
 
 # OP-512 — guardiaForcado nao pode devolver forcado acima de 18,7 h porque o rival de menor P25 leva qMax a +Inf, e nada no output diz isso: a inercia dele e contada como nivel de verificacao que passou
@@ -89,4 +89,11 @@ objeto.
 
 ## Decisão
 
-<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+**Aceita em 2026-09-01, bloqueada.** Achado correto e confirmado. `T-117` (concluida) e `T-121`
+(falhou) estao terminais; `guardiaForcado` vive nas outboxes imutaveis dessas duas tarefas, e o
+conserto proposto (duas linhas de limiar `A_critico` mais uma coluna na saida) so tem efeito
+util na proxima copia do instrumento, ainda nao escrita. Nao ha artefato vivo desta linhagem para
+eu editar hoje. Fica para o `agente-cientifico` que copiar `guardiaForcado` na proxima tarefa
+aplicar o conserto e declara-lo como modificacao proposital (com diff linha a linha, como `T-121`
+ja fez com `fracao`/`medirBlocos`/`medirBlocosDesloc`), conforme o criterio de morte proprio da
+oportunidade.

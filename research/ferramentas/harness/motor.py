@@ -359,6 +359,42 @@ class CitacaoQuebrada(Exception):
     """Citação que não resolve. Aborta a corrida antes de o motor ver o problema."""
 
 
+class CampoDesconhecido(Exception):
+    """Caso declara campo que este driver não lê. Aborta antes de descartá-lo em silêncio."""
+
+
+# OP-540: `metodo()` recebe os campos por POSIÇÃO (`m["id"]`, `m["rotulo"]`, ...) — todo campo
+# do `caso.json` que não está nessa lista fixa é descartado em silêncio, e do lado de quem
+# declarou certo: quem escreve o campo no caso VÊ o campo lá, e o driver o ignora. Foi assim que
+# o escape `numeros_nao_conferiveis` quase não funcionou na primeira versão da Camada 1 — só
+# funcionou porque `main` passou a extraí-lo também, à parte, direto de `e["metodos"]`. O
+# próximo campo novo não tem esse cuidado a menos que alguém lembre de repetir o padrão. A
+# lista abaixo é TODO campo que este driver hoje lê de um método declarado, dos dois lugares
+# (`metodo()` e a extração de `numeros_nao_conferiveis` em `main`) — nunca a completude do
+# schema, que fica em `research/schemas/execucao.schema.md`.
+CAMPOS_METODO_CONHECIDOS = frozenset({
+    "id", "rotulo", "pre", "efeitos", "evidencia", "apaga", "numeros_nao_conferiveis",
+})
+
+
+def conferir_campos_metodo(metodos_brutos: list) -> None:
+    """RECUSA, não aviso — no mesmo espírito de `conferir_citacoes`: campo desconhecido que
+
+    passasse muda produziria exatamente o defeito que este registro existe para impedir
+    (declaração ignorada em silêncio). Roda antes de `metodo()` extrair qualquer coisa.
+    """
+    desconhecidos = []
+    for m in metodos_brutos:
+        extras = sorted(set(m.keys()) - CAMPOS_METODO_CONHECIDOS)
+        if extras:
+            desconhecidos.append(f"{m.get('id', '<sem id>')}: campo(s) nao reconhecido(s) e por isso IGNORADO(S): {', '.join(extras)}")
+    if desconhecidos:
+        raise CampoDesconhecido(
+            "metodo(s) com campo desconhecido no caso.json, que seria descartado em silencio:"
+            + chr(10) + chr(10).join("  - " + d for d in desconhecidos)
+            + chr(10) + "  (campos conhecidos: " + ", ".join(sorted(CAMPOS_METODO_CONHECIDOS)) + ")")
+
+
 MIN_DIGITOS = 2
 NUMERO = re.compile(r"\d+(?:[.,]\d+)?")
 
@@ -522,6 +558,8 @@ def main(argv=None) -> int:
     carregar(args.versao)
 
     e = json.loads(Path(args.entrada).read_text(encoding="utf-8"))
+    # Na PORTA, antes de `metodo()` extrair qualquer coisa por posicao e descartar o resto.
+    conferir_campos_metodo(e["metodos"])
     metodos = [metodo(m["id"], m["rotulo"], m["pre"], m["efeitos"],
                       m["evidencia"], m.get("apaga")) for m in e["metodos"]]
     # Na PORTA: antes de montar o problema, antes de o motor ver qualquer coisa.
@@ -578,4 +616,7 @@ if __name__ == "__main__":
         sys.exit(main())
     except CitacaoQuebrada as erro:
         print(f"[CITACAO_QUEBRADA] {erro}", file=sys.stderr)
+        sys.exit(2)
+    except CampoDesconhecido as erro:
+        print(f"[CAMPO_DESCONHECIDO] {erro}", file=sys.stderr)
         sys.exit(2)

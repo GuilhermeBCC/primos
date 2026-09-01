@@ -4,11 +4,11 @@ tipo_documento: investigacao.oportunidade
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: registro
-estado: aberta
+estado: aceita
 origem: T-135
 papel_alvo: revisor-critico
 criado_em: 2026-08-31
-atualizado_em: 2026-08-31
+atualizado_em: 2026-09-01
 ---
 
 # OP-536 — conferir existencia da citacao nao confere sentido, e esse degrau nao tem dono
@@ -35,4 +35,22 @@ Buscado por `citation`, `ancora` e `sustenta o efeito` na fila de oportunidades 
 
 ## Decisão
 
-<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+**Aceita em 2026-09-01.** Achado correto, e o corpo já foi escrito por quem registrou o achado
+(não estava vazio, ao contrário de outras OPs desta rodada). Investigando para consertar, medi
+uma atualização honesta que muda o quadro parcialmente: `research/ferramentas/harness/motor.py`
+já ganhou, depois desta OP ter sido escrita, uma "Camada 1" (`conferir_numeros`, chamada antes
+do motor ver o problema) que exige todo número do efeito de um método aparecer em alguma
+citação daquele método — deterministicamente, sem modelo de linguagem, medido no próprio código
+como capaz de separar as duas adulterações reproduzidas em `RC-T-126`/`T-134`. Isso é progresso
+real além da mera existência de arquivo, mas **não fecha o achado**: o próprio docstring de
+`conferir_numeros` admite "número certo em contexto errado passa, e negação passa igual" — ainda
+não é conferência de sentido, é presença de número.
+
+O que continua fora do meu alcance é exatamente o que o `custo estimado` desta OP já apontava
+como caminho barato: **a norma**. Tornar a conferência de âncora dever declarado do
+`revisor-critico` é editar `research/governanca/papeis/revisor-critico.md`
+(confirmado sem menção a `citation`/`ancora`/`sustenta o efeito` hoje) — território de
+`research/governanca/` inteiro, fora do alcance de um conserto de executor. Texto de norma
+proposto para o dono aplicar, se concordar: *"Quando a entrega afirma efeito sustentado por
+`citation:`, o revisor-critico confere por amostragem se a(s) linha(s) citada(s) sustentam o
+efeito declarado — Camada 1 do motor confere presença de número, não sentido."*

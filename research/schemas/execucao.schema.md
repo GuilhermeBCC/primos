@@ -4,7 +4,7 @@ tipo_documento: governanca.norma
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 criado_em: 2026-08-26
-atualizado_em: 2026-08-26
+atualizado_em: 2026-09-01
 ---
 
 # Schema canônico de execução de grafo de solução
@@ -90,6 +90,57 @@ front matter, e a projeção
 [[research/projecoes/execucoes.md]] marca `plan_found ⚠` toda linha em que ele é
 verdadeiro. `plan_found` com `toca_conjectural: true` nunca é lido igual a
 `plan_found` limpo.
+
+**A forma de `citation:` e o que é conferido dela, atualizado desde `T-135`.**
+Até 2026-08-31 o motor nunca abria o arquivo citado — `caso.json` com citação
+para linha errada, ou para arquivo inexistente, produzia `plan_found`
+idêntico (`OP-526`,
+[[research/oportunidades/OP-526-o-harness-carrega-a-citacao-pelo-caminho-e-nunca-abre-o-arqu.md]]).
+Isso mudou: `motor.py:355` fixa a gramática —
+
+```
+citation:<caminho>[#L<a>[-L<b>]]
+```
+
+— `<caminho>` relativo à raiz do projeto, e o sufixo `#L<a>-L<b>` opcional (sem
+ele, o arquivo inteiro conta como corpus do método). `conferir_citacoes`
+(`motor.py:440`) roda **na porta**, antes de o motor ver o problema, e
+**RECUSA** — não avisa — quando: o arquivo citado não existe; `a < 1`;
+`a > b` (intervalo invertido); ou `b` passa do fim do arquivo. Referência que
+não começa com `citation:` (ex. `claim:0`, gerada pelo próprio motor) não
+passa por esta conferência. Recusa aqui aborta a corrida com código de saída
+`2`, antes de qualquer custo do motor.
+
+Depois de `T-135` veio a Camada 1 (`conferir_numeros`, `motor.py:371`,
+também na porta): todo número com 2+ dígitos que aparece no `efeito` de um
+método tem de aparecer em alguma citação **daquele mesmo método** — presença
+de dígito, comparação de string, determinística, sem modelo de linguagem.
+Um método pode declarar `numeros_nao_conferiveis: "<motivo>"` para escapar
+desta camada com o escape auditável na saída.
+
+**O que continua NÃO garantido, e é o limite que segue de pé:** nem a
+conferência de existência nem a Camada 1 conferem que a linha citada
+**sustenta** o efeito declarado — número certo em contexto errado passa, e
+negação passa igual. A única propriedade adicional que o motor mede é
+presença (de arquivo, de intervalo, de dígito), nunca sentido. Julgar sentido
+exige leitor — hoje isso quer dizer modelo de linguagem, com custo por
+corrida e com o corpus exposto — e está fora de propósito deste driver
+determinístico. Registrado em
+[[research/oportunidades/OP-536-conferir-existencia-da-citacao-nao-confere-sentido-e-esse-de.md]].
+
+**O veredito é invariante à verdade do `efeito` declarado — o critério é sempre
+uma frase que o próprio autor da entrada escreveu.** Em `motor.py:216-236`
+(`ProponenteCorpus.structured`) a aplicabilidade de um método é
+`set(pre) <= set(afirmado)` e o avanço é comparação de **strings**; o
+`criterio` da entrada vira `success_criteria` do problema
+(`motor.py:150-168`), e o último método declarado tem esse mesmo texto como
+`efeitos`. Medido em `RC-T-126`: trocando a forma fechada verdadeira de um
+caso por uma fórmula inventada e falsa, nos dois lugares em que ela aparece
+(o efeito do passo e o `criterio`), o motor devolveu saída **idêntica** —
+`plan_found`, mesmos passos, mesmo `toca_conjectural`, mesmo auditor.
+Nenhuma aritmética é avaliada; fechar o destino é reencontrar a própria
+frase. Registrado em
+[[research/oportunidades/OP-528-o-veredito-do-harness-e-invariante-a-verdade-do-efeito-decla.md]].
 
 ### grau de leitura, em `## Corpus declarado`
 

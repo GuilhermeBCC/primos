@@ -5,11 +5,11 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: divergencia-nao-comparada
-estado: aberta
+estado: aceita
 origem: RC-T-122
 papel_alvo: revisor-critico
 criado_em: 2026-08-31
-atualizado_em: 2026-08-31
+atualizado_em: 2026-09-01
 ---
 
 # OP-520 — o denominador de exposicao de RC-T-120 achado 2 e de OP-505 usa margem sozinha e ignora se 1o e 2o cruzam C1, e o erro se propaga a toda a linhagem que herda o controle
@@ -45,4 +45,12 @@ Se, ao recomputar os 50 pares do degrau 1, **todos** os pares com margem abaixo 
 
 ## Decisão
 
-<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+**Aceita em 2026-09-01, parcialmente mitigada.** Achado correto e confirmado contra `RC-T-122`
+achado 1 (reimplementacao independente): sob p95 a razao honesta e `2 de 2`, nao `2 de 3`; sob o
+deslocamento maximo, `2 de 6`, nao `2 de 12`. Corrigi `OP-505` — o segundo objeto que esta
+oportunidade nomeia explicitamente — com a tabela `(a) E (b)` completa e a razao correta
+(historico registrado la), fechando a propagacao para a frente na linhagem, que era o "o que se
+perde ao nao fazer" desta oportunidade. O primeiro objeto, `RC-T-120` achado 2 em si, e parecer
+do papel `revisor-critico` e permanece fora do meu alcance. Fica para o `revisor-critico` trocar
+`3` por `2` e `12` por `6` na secao 6.2 do proprio parecer, conforme o "menor conserto" que
+`RC-T-122` ja redigiu.

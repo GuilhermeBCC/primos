@@ -79,6 +79,18 @@ Buscado por `conjunto de seeds` e `erro binomial` em `research/oportunidades/*.m
 acerto alheio, `OP-483` (fechar T-115 torna RC-T-115 inalcancavel pela fila), que e defeito de
 fluxo e nao de precisao numerica. Nenhuma duplicata.
 
+## Correção (OP-509, 2026-09-01)
+
+A faixa `0,01`-`0,02` acima **subestima** a dispersao real no trecho `80`-`160 h`: `MED-T-121`
+secao 9 (cadeia congelada, conjuntos de seeds `1..4.000` e `4.001..8.000`) mede
+`|delta| = 0,0077` em `80 h`, `0,0230` em `113,137 h` e `0,0178` em `160 h` — confirmado por
+leitura direta de `research/tarefas/T-121/outbox/tabelas/medicao.txt` secao 9 nesta triagem. Os
+dois pontos **compartilhados** com `RES-T-117` secao 4.3 (`80 h` e `160 h`) reproduzem o
+publicado ao ultimo algarismo, o que solda as duas medicoes: a diferenca esta nos degraus
+**novos**, nao no metodo. A faixa correta e **`0,01`-`0,023`, crescente em `A` no trecho medido**,
+nao constante. `RES-T-121` secao 7.1 usa isso para concluir que refinar a grade nesse trecho nao
+vale, porque ali a dispersao (`0,0230`) e `3,07` vezes a estrutura que se quer separar (`0,0075`).
+
 ## Decisão
 
 **Aceita em 2026-09-01, bloqueada.** Achado correto e confirmado. Reconferi que `T-115` e

@@ -5,11 +5,11 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: divergencia-nao-comparada
-estado: aberta
+estado: encerrada
 origem: T-133
 papel_alvo: agente-cientifico
 criado_em: 2026-08-31
-atualizado_em: 2026-08-31
+atualizado_em: 2026-09-01
 ---
 
 # OP-542 — prova-contexto.md de T-133 declara tabela de exclusoes vazia enquanto omite research/linhagens/, o corpus sobre o qual todos os numeros da entrega sao medidos
@@ -74,4 +74,21 @@ tem**. Nenhuma duplicata encontrada.
 
 ## Decisão
 
-<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+**Encerrada em 2026-09-01.** Mesmo conserto de `OP-534`/`OP-538` (mesma causa raiz, três
+tarefas): `research/ferramentas/montar-contexto.js` ganhou `entradasPorCaminhoDaTarefa()` e
+`entradasNaoCongeladas()`, e `mountContext()` publica a diferença em
+`## Entradas nomeadas na tarefa e nao congeladas` de `prova-contexto.md` quando há gap — sem
+decidir o que congelar, só tornando a omissão visível (o pedido explícito desta OP).
+
+Validado contra o bundle real: rodando a comparação sobre
+`research/tarefas/T-133/bundle/{tarefa.md,prova-contexto.md}` ela reproduz `research/linhagens/`
+como gap — o corpus de 548 documentos que este achado apontou como a maior omissão — e também
+sinaliza `research/governanca/protocolos/migracao-entidade.md` como não congelado, achado
+adicional que o parecer original não citou. Dois testes novos em
+`research/testes/operacao.test.js` cobrem caso com gap e sem gap. `node --test
+research/testes/operacao.test.js` — 158 testes, 158 passando.
+
+Encerrada por cima do parecer bloqueante `RC-T-133` (`--mesmo-com-parecer true`): a severidade
+bloqueante desse parecer vem dos achados 1-4 (contagens erradas do censo de `T-133`, não
+relacionado a `montar-contexto.js`); o achado 6, que corresponde a esta OP, é severidade
+`maior`, não bloqueante.

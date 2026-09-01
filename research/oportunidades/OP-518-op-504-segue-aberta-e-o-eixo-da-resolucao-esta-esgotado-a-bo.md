@@ -4,11 +4,11 @@ tipo_documento: investigacao.oportunidade
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: registro
-estado: aberta
+estado: encerrada
 origem: T-122
 papel_alvo: diretor
 criado_em: 2026-08-31
-atualizado_em: 2026-08-31
+atualizado_em: 2026-09-01
 ---
 
 # OP-518 — OP-504 segue aberta e o eixo da resolucao esta esgotado: a borda Q=Infinity ocorre 0 vezes em seis degraus
@@ -42,4 +42,10 @@ Se uma sexta resolucao qualquer (ou o proxy `k = 12` re-rodado) produzir ao meno
 
 ## Decisão
 
-<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+**Encerrada em 2026-09-01.** Resolvida de verdade: reconferi contra
+`research/tarefas/T-122/outbox/tabelas/medicao.txt` secao 11 — `Q = Infinity` ocorre `0` vezes
+nos seis degraus (`k` = 1, 2, 3, 4, 6, 12) e `Q` nulo fica identico (`8` pares, `5` grades) nos
+seis. O texto bate numero a numero com o registrado. O registro (esgotamento do eixo de
+resolucao como caminho para `OP-504`) esta correto e completo; nesta mesma triagem `OP-504`
+tambem foi processada (ficou `aceita`, bloqueada por precisar de corpus novo), o que confirma na
+pratica a conclusao deste registro.

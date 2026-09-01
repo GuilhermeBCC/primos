@@ -5,11 +5,11 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: passivo-cientifico
-estado: aberta
+estado: aceita
 origem: RC-T-126
 papel_alvo: agente-cientifico
 criado_em: 2026-08-31
-atualizado_em: 2026-08-31
+atualizado_em: 2026-09-01
 ---
 
 # OP-528 — o veredito do harness e invariante a verdade do efeito declarado: substituindo a forma fechada de C-074 por uma falsa o motor devolve plan_found identico, e o criterio e sempre um efeito que o proprio autor escreveu
@@ -81,4 +81,15 @@ delas é sobre o harness. Não encontrada duplicata.
 
 ## Decisão
 
-<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+**Aceita em 2026-09-01, parcialmente resolvida.** A parte de registro esta feita de verdade:
+acrescentei a `research/schemas/execucao.schema.md` a cautela sobre a invariancia do veredito a
+verdade do `efeito` declarado, com o mecanismo (`motor.py:216-236`, comparacao de strings) e a
+medicao da corrida B (forma inventada, saida identica), ao lado das demais (historico
+registrado la). O "conserto de fundo" que a propria oportunidade tambem pede — corrigir as duas
+frases em `T-126` (entrega) e no dossie canonico `research/evidencias/brain/C-074/evidencia.md`
+— continua sem fazer: `T-126` esta `bloqueada`, e escrever no dossie de um claim sob tarefa
+bloqueada nao e decisao de quem executa fila de oportunidades. Fica para o `agente-cientifico`
+que retomar `T-126` aplicar as duas correcoes de frase que `RC-T-126` achado 1 ja redigiu.
+Nota: ja existe `T-137` ("corrigir a secao Controles e ground truth do dossie canonico de
+C-074"), `criada` e ainda nao executada — e provavelmente o veiculo para este conserto de fundo,
+mas nao a reivindiquei.

@@ -280,6 +280,38 @@ test("montagem publica bundle completo; OP-104: totalBytes tem decomposicao unic
   const persisted = fs.readdirSync(bundle, { recursive: true }).filter((name) => String(name).endsWith(".json")); assert.deepEqual(persisted, []);
 });
 
+test("OP-534/OP-538/OP-542: ENTRADAS POR CAMINHO nao congelada aparece na prova de contexto, e coberta nao aparece", async (t) => {
+  // Antes deste conserto, tres tarefas reais (T-131, T-133, T-135) tiveram `prova-contexto.md`
+  // declarando `Exclusoes`/`Referencias nao resolvidas` VAZIAS enquanto omitiam entradas que a
+  // propria `tarefa.md` nomeava sob o rotulo `ENTRADAS POR CAMINHO:`. Nada comparava as duas
+  // listas. Este teste reproduz o padrao: uma entrada coberta (ja congelada por `## Arquivos`)
+  // e uma nao-nomeada-nem-excluida, e confere que so a segunda aparece na secao nova.
+  const f = await fixture(t);
+  const taskFile = path.join(f.taskDir, "tarefa.md");
+  fs.appendFileSync(taskFile, "\nENTRADAS POR CAMINHO: `fontes/legado.md`; `fontes/nao-declarada.md`.\n");
+  fs.writeFileSync(f.manifest, fs.readFileSync(f.manifest, "utf8")
+    .replace(/^tarefa_sha256: [0-9a-f]{64}$/m, `tarefa_sha256: ${hashFile(taskFile)}`));
+  mountContext({ taskDir: f.taskDir, projectRoot: f.root, manifestPath: f.manifest, ownershipPath: f.ownership });
+  const proof = fs.readFileSync(path.join(f.taskDir, "bundle", "prova-contexto.md"), "utf8");
+  assert.match(proof, /## Entradas nomeadas na tarefa e nao congeladas/);
+  assert.match(proof, /\| fontes\/nao-declarada\.md \| nomeado em ENTRADAS POR CAMINHO/);
+  // `fontes/legado.md` esta em `## Arquivos` do manifesto e por isso vira `Fontes incorporadas`
+  // no bundle: coberta, nao pode aparecer na tabela de gaps.
+  const secaoGaps = proof.split("## Entradas nomeadas na tarefa e nao congeladas")[1].split(/\n## /)[0];
+  assert.doesNotMatch(secaoGaps, /fontes\/legado\.md/);
+});
+
+test("OP-534/OP-538/OP-542: sem entrada nomeada fora do bundle, a secao de gaps nao aparece", async (t) => {
+  const f = await fixture(t);
+  const taskFile = path.join(f.taskDir, "tarefa.md");
+  fs.appendFileSync(taskFile, "\nENTRADAS POR CAMINHO: `fontes/legado.md`; `fontes/migrado.md`.\n");
+  fs.writeFileSync(f.manifest, fs.readFileSync(f.manifest, "utf8")
+    .replace(/^tarefa_sha256: [0-9a-f]{64}$/m, `tarefa_sha256: ${hashFile(taskFile)}`));
+  mountContext({ taskDir: f.taskDir, projectRoot: f.root, manifestPath: f.manifest, ownershipPath: f.ownership });
+  const proof = fs.readFileSync(path.join(f.taskDir, "bundle", "prova-contexto.md"), "utf8");
+  assert.doesNotMatch(proof, /## Entradas nomeadas na tarefa e nao congeladas/);
+});
+
 test("OP-233: caminho obsidian congelado resolve pela raiz legada atual e declara a equivalencia com digest", async (t) => {
   const f = await fixture(t);
   const currentRelative = "fontes-legadas/brain/REGISTRY.md";
@@ -1420,6 +1452,59 @@ test("harness camada 1: numero do efeito ausente da citacao RECUSA, e o escape d
   assert.match(escape.out, /1 metodo\(s\) com escape declarado/, "escape mudo seria o defeito; ele tem de aparecer");
   const resumo = JSON.parse(fs.readFileSync(path.join(dir, "escape", "saida", "resumo.json"), "utf8"));
   assert.equal(resumo.numeros.escapes[0].motivo, "o numero vem de fonte externa nao citavel", "o motivo viaja no resumo, para grep achar quem pulou e por que");
+});
+
+test("OP-540: metodo() nao descarta campo desconhecido do caso.json em silencio", (t) => {
+  // `metodo()` monta um dict de chaves fixas por posicao; todo campo que o caso.json declare
+  // fora dessa lista era descartado em silencio, do lado de quem declarou certo (quem escreve
+  // o campo VE o campo no arquivo, e o driver o ignora). Foi assim que o escape
+  // `numeros_nao_conferiveis` quase nao funcionou na primeira versao da Camada 1 (T-138).
+  const { spawnSync } = require("node:child_process");
+  const raiz = path.resolve(__dirname, "..", "..");
+  const motor = path.join(raiz, "research", "ferramentas", "harness", "motor.py");
+  const dir = temporaryRoot(t);
+
+  const sonda = spawnSync("python", ["--version"], { encoding: "utf8" });
+  if (sonda.status !== 0) {
+    t.diagnostic("python indisponivel: OP-540 nao exercitada nesta maquina");
+    return;
+  }
+
+  const caso = (extra) => ({
+    enunciado: "teste de campo desconhecido",
+    corpus: ["P0: origem declarada."],
+    metodos: [{
+      id: "passo_unico", rotulo: "passo unico",
+      pre: ["P0: origem declarada."],
+      efeitos: ["P1: destino alcancado."],
+      evidencia: ["citation:AGENTS.md#L1-L5"],
+      ...extra,
+    }],
+    destino: "Alcancar o destino.",
+    criterio: "P1: destino alcancado.",
+    dimensoes: ["teste"],
+  });
+
+  const rodar = (nome, extra) => {
+    const arquivo = path.join(dir, `${nome}.json`);
+    fs.writeFileSync(arquivo, JSON.stringify(caso(extra)), "utf8");
+    const r = spawnSync("python", [motor, arquivo, "--saida", path.join(dir, nome)], { encoding: "utf8" });
+    return { code: r.status, out: `${r.stdout || ""}${r.stderr || ""}` };
+  };
+
+  // RECUSA — campo que este driver nao le
+  const desconhecido = rodar("desconhecido", { campo_inventado: "isto tem de ser recusado" });
+  assert.equal(desconhecido.code, 2, "campo desconhecido tem de abortar, nao ser descartado mudo");
+  assert.match(desconhecido.out, /CAMPO_DESCONHECIDO/);
+  assert.match(desconhecido.out, /campo_inventado/);
+
+  // CAMINHO FELIZ — sem campo extra, roda normalmente
+  const feliz = rodar("feliz", {});
+  assert.equal(feliz.code, 0);
+
+  // O escape ja conhecido (`numeros_nao_conferiveis`) nao pode ser confundido com desconhecido
+  const escapeConhecido = rodar("escape-conhecido", { numeros_nao_conferiveis: "motivo de teste" });
+  assert.equal(escapeConhecido.code, 0, "campo conhecido nao pode disparar CAMPO_DESCONHECIDO");
 });
 
 test("harness: citacao que nao resolve RECUSA a corrida, e a que resolve e contada", (t) => {

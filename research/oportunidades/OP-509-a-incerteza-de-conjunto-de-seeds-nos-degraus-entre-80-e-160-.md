@@ -5,11 +5,11 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: conclusao-alem-da-amostra
-estado: aberta
+estado: encerrada
 origem: T-121 (proposta 2, confirmada por agente-3)
 papel_alvo: agente-cientifico
 criado_em: 2026-08-27
-atualizado_em: 2026-08-27
+atualizado_em: 2026-09-01
 ---
 
 # OP-509 — a incerteza de conjunto de seeds nos degraus entre 80 e 160 h e 0,0230, fora da faixa 0,01-0,02 que OP-499 publica, e o criterio de morte de T-121 herdou a constante pequena demais
@@ -40,4 +40,9 @@ Buscado em `research/oportunidades/` por `incerteza`, `conjunto de seeds`, `0,01
 
 ## Decisão
 
-<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+**Encerrada em 2026-09-01.** Resolvida de verdade: reconferi os numeros direto em
+`research/tarefas/T-121/outbox/tabelas/medicao.txt` secao 9 (`|delta| = 0,0077` em `80 h`,
+`0,0230` em `113,137 h`, `0,0178` em `160 h`, os dois pontos compartilhados batendo com
+`RES-T-117` secao 4.3 ao ultimo algarismo) e corrigi a faixa citada em `OP-499` de `0,01`-`0,02`
+constante para `0,01`-`0,023` crescente em `A`, com a fonte de cada valor, sem remedir nada
+(historico registrado em `OP-499`).

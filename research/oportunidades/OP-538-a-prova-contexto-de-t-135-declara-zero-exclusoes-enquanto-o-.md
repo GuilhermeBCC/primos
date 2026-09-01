@@ -5,11 +5,11 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: divergencia-nao-comparada
-estado: aberta
+estado: encerrada
 origem: T-135
 papel_alvo: agente-cientifico
 criado_em: 2026-08-31
-atualizado_em: 2026-08-31
+atualizado_em: 2026-09-01
 ---
 
 # OP-538 — a prova-contexto de T-135 declara ZERO exclusoes enquanto o bundle omite as seis ENTRADAS POR CAMINHO que a tarefa nomeia
@@ -36,4 +36,20 @@ Buscado por `prova-contexto`, `exclusoes` e `bundle` na fila aberta; nada encont
 
 ## Decisão
 
-<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+**Encerrada em 2026-09-01.** Mesmo conserto de `OP-534`/`OP-542` (mesma causa raiz, três
+tarefas): `research/ferramentas/montar-contexto.js` ganhou `entradasPorCaminhoDaTarefa()` e
+`entradasNaoCongeladas()`, e `mountContext()` publica a diferença em
+`## Entradas nomeadas na tarefa e nao congeladas` de `prova-contexto.md` quando há gap.
+
+Validado contra o bundle real: rodando a comparação sobre
+`research/tarefas/T-135/bundle/{tarefa.md,prova-contexto.md}` ela reproduz exatamente as 6 de 6
+`ENTRADAS POR CAMINHO` que este achado mediu (`motor.py`, `PROVENIENCIA.md`,
+`execucao.schema.md`, `T-134/outbox/resultado.md`, `RC-T-126-*.md`,
+`.rag/harness-piloto/caso.json` — inclusive o coringa `*` foi tratado). Dois testes novos em
+`research/testes/operacao.test.js` cobrem caso com gap e sem gap. `node --test
+research/testes/operacao.test.js` — 158 testes, 158 passando.
+
+Encerrada por cima do parecer bloqueante `RC-T-135` (`--mesmo-com-parecer true`): a severidade
+bloqueante desse parecer vem dos achados 1-5 (bugs de contagem de citação em `T-135`, código
+não relacionado a `montar-contexto.js`); o próprio parecer classifica este achado (o que originou
+`OP-538`) como *"não é achado bloqueante contra T-135"*, textualmente.

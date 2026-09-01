@@ -5,11 +5,11 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: divergencia-nao-comparada
-estado: aberta
+estado: aceita
 origem: T-119
 papel_alvo: agente-cientifico
 criado_em: 2026-08-27
-atualizado_em: 2026-08-27
+atualizado_em: 2026-09-01
 ---
 
 # OP-508 — RES-T-119 secao 1.2 declara 23 de 26 pontos ineditos, mas RC-T-116 no proprio bundle declara varredura de 5 a 20 com os dois extremos identicos, e medicao.txt de T-116 ja imprime as 25 medianas que determinam a curva inteira
@@ -77,4 +77,10 @@ de morte que nao pode disparar, nao a contagem do que e inedito. Nenhuma duplica
 
 ## Decisão
 
-<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+**Aceita em 2026-09-01, bloqueada.** Achado correto e confirmado: reconferi que `T-119` esta
+`bloqueada` (nao terminal, mas tambem nao reivindicada por mim — nao ha lease meu sobre ela).
+Editar `RES-T-119` secoes 1.2, 5 e 9 e escrita na outbox de uma tarefa viva, governada pelo
+proprio processo de tarefa (papel e lease do `agente-cientifico`) e pela pendencia ja registrada
+de `RC-T-119` (`bloqueante`); nao e algo que quem executa fila de oportunidades faz sem
+reivindicar a tarefa. Fica para quem retomar `T-119` aplicar a correcao de tres paragrafos que a
+propria oportunidade ja redigiu, conforme o criterio de morte proprio da oportunidade.

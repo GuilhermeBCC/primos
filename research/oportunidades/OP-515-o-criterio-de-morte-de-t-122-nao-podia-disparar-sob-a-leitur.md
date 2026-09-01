@@ -5,11 +5,11 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: nao-classificada
-estado: aberta
+estado: aceita
 origem: T-122
 papel_alvo: planejador
 criado_em: 2026-08-31
-atualizado_em: 2026-08-31
+atualizado_em: 2026-09-01
 ---
 
 # OP-515 — o criterio de morte de T-122 nao podia disparar sob a leitura literal, e e o segundo caso da mesma linhagem depois de OP-506
@@ -43,4 +43,12 @@ Se uma varredura das tarefas ja criadas mostrar que `T-119` e `T-122` sao os **u
 
 ## Decisão
 
-<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+**Aceita em 2026-09-01, bloqueada.** Achado correto: `T-119` e `T-122` sao dois casos medidos
+na mesma linhagem em que o `criterio_de_morte` nao podia disparar sob leitura literal contra
+fonte ja publicada no momento da criacao. O proprio criterio de morte desta oportunidade exige
+uma varredura de TODAS as tarefas ja criadas para decidir se e padrao (>2 casos, guarda vale) ou
+acidente isolado (so estes 2, guarda nao paga); essa varredura e trabalho de medicao que nao fiz
+aqui, e o remedio construtivo (uma checagem automatica na criacao de tarefa) exigiria mexer em
+ferramenta de criacao de tarefa (`research/ferramentas/`), fora do alcance desta rodada de
+triagem de fila. Fica para o `planejador` (papel_alvo ja declarado) rodar a varredura e, se
+confirmar padrao, propor a guarda como mudanca de ferramenta.

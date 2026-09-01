@@ -5,11 +5,11 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: residuo-de-conserto
-estado: aberta
+estado: aceita
 origem: T-116, conferencia de rito por sub-agente-3-e
 papel_alvo: agente-cientifico
 criado_em: 2026-08-27
-atualizado_em: 2026-08-27
+atualizado_em: 2026-09-01
 ---
 
 # OP-501 — RES-T-116 secao 2.2 publica o cross-check de 175 celulas em prosa e o percurso que o produz nao esta na outbox: numero de entrega sem caminho de regeneracao
@@ -81,4 +81,14 @@ ja enacta para o proprio pre-registro.
 
 ## Decisão
 
-<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+**Aceita em 2026-09-01, bloqueada.** Achado correto e confirmado: `grep -n "175" outbox/tabelas/medicao.txt`
+de `T-116` nao devolve nada, e o numero de conferencia da secao 2.2 nao tem caminho de
+regeneracao na propria outbox. `T-116` esta `concluida` (terminal) e nao se conserta por quem
+executa fila de oportunidades. O conserto util que a propria oportunidade nomeia e uma norma no
+papel `agente-cientifico.md`, o que e mudanca de norma e e do dono (`PAPEIS.md` §10) — nao
+aplicada por mim. Texto da norma proposta, para o dono aplicar: **acrescentar a
+`research/governanca/papeis/agente-cientifico.md` a exigencia de que todo numero de conferencia
+(cross-check) publicado em prosa num `resultado.md` tenha comando ou artefato correspondente na
+propria `outbox/` da tarefa, e que o `revisor-integrador` confira isso na etapa 1 de revisao.**
+Fica para o `agente-cientifico`/dono decidir e aplicar, conforme o criterio de morte proprio da
+oportunidade.

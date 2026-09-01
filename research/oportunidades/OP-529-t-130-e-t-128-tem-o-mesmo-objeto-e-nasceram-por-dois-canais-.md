@@ -5,11 +5,11 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: divergencia-nao-comparada
-estado: aberta
+estado: encerrada
 origem: T-128 outbox/propostas.md item 1
 papel_alvo: diretor
 criado_em: 2026-08-31
-atualizado_em: 2026-08-31
+atualizado_em: 2026-09-01
 ---
 
 # OP-529 — T-130 e T-128 tem o mesmo objeto e nasceram por dois canais de admissao que nao se consultam: ordem direta do dono e confirmacao de proposta de outbox
@@ -36,4 +36,13 @@ Buscado em `research/oportunidades/` por 'duplicata' e por 'T-130'; nada encontr
 
 ## Decisão
 
-<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+**Encerrada em 2026-09-01.** Resolvida de verdade, aplicando o proprio criterio de morte: o caso
+concreto ja foi resolvido pelo dono — `T-130` foi cancelada por duplicata em 2026-08-31 citando
+`T-128` (evento `000002-tarefa-transicao.md`), e a nota exigida ja esta escrita em
+`T-128/outbox/propostas.md` proposta 1 ("T-130 duplica T-128..."). Fiz a varredura que o
+criterio de morte pede sobre os titulos de `T-114` a `T-145`: nenhum outro par com objeto
+equivalente admitido por canais distintos apareceu — e o proprio criterio de morte diz que, nesse
+caso, "vira nota em T-128 e a oportunidade se encerra", o que ja e verdade. `RC-T-128` (parecer
+bloqueante contra `T-128`) e sobre outro objeto (a guarda pos-escrita de `validateResearch`) e o
+proprio parecer cita `OP-529` sem discordar dela, so registrando que cancelar `T-130` e ato de
+`diretor` — o que ja ocorreu.

@@ -5,11 +5,11 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: residuo-de-conserto
-estado: aberta
+estado: aceita
 origem: RC-T-126
 papel_alvo: revisor-critico
 criado_em: 2026-08-31
-atualizado_em: 2026-08-31
+atualizado_em: 2026-09-01
 ---
 
 # OP-527 — a tabela de Exclusoes da prova-contexto de T-126 esta vazia enquanto todas as fontes que a tarefa nomeia estao fora do bundle, e a pergunta 10 do revisor-critico nao tem sobre o que operar
@@ -94,4 +94,16 @@ bundle de `T-126`, mas é sobre portão de precedência por símbolo, não sobre
 
 ## Decisão
 
-<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+**Aceita em 2026-09-01, bloqueada.** Achado correto: a pergunta 10 de `revisor-critico.md` (o
+controle que substituiu a separacao montador x executor, `PAPEIS.md` §8) nao tem sobre o que
+operar quando a tabela `Exclusões` sai vazia por "nunca enumerado" em vez de "tentou e excluiu".
+As duas saidas que a propria oportunidade nomeia sao mudanca de norma — (1) a montagem passar a
+listar em `Exclusões`, com motivo `nao enumerado`, todo caminho citado na `tarefa.md` que nao
+virou fonte incorporada; ou (2) a pergunta 10 ganhar procedimento proprio no papel
+`revisor-critico.md` dizendo que tabela vazia nao encerra a pergunta — e mudar norma de papel e
+do dono (`PAPEIS.md` §10), nao de quem executa fila de oportunidades. Texto da norma proposta,
+para o dono aplicar: **adicionar a `research/governanca/papeis/revisor-critico.md`, na pergunta
+10, a frase "tabela `Exclusões` vazia não responde a pergunta por si — confira se a montagem
+cruzou os caminhos citados na `tarefa.md` contra as fontes incorporadas; se não cruzou, a tabela
+vazia significa 'não enumerado', não 'nada ficou de fora'."** Fica para o `revisor-critico` (ou o
+dono) decidir entre as duas saidas, conforme o criterio de morte proprio da oportunidade.

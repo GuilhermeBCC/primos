@@ -4,10 +4,10 @@ tipo_documento: investigacao.oportunidade
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: registro
-estado: aberta
+estado: encerrada
 origem: T-126 (proposta 3, encaminhada pelo revisor-critico)
 criado_em: 2026-08-31
-atualizado_em: 2026-08-31
+atualizado_em: 2026-09-01
 ---
 
 # OP-525 — o gate de fase de validar.js nunca foi exercido: as 70 linhas de claim de propriedade.md estao todas em preparada e nenhuma jamais esteve em migrada
@@ -67,4 +67,10 @@ vizinha mais próxima e é sobre o comando de promoção, não sobre o gate que 
 
 ## Decisão
 
-<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+**Encerrada em 2026-09-01.** Resolvida de verdade: reconferi `research/migracao/propriedade.md`
+por script — 83 linhas de entidade (70 `C-` + 13 `R-`), a coluna `Fase` e `preparada` nas 83,
+`0` em `migrada`, `0` em `validada`; as 3 ocorrencias da palavra `migrada` no arquivo (prosa de
+cabecalho) batem com o declarado. O registro esta correto e completo, e o proprio texto diz que
+nao pede trabalho alem de existir. `RC-T-126` (parecer bloqueante contra `T-126`, mesma origem)
+foi checado e e sobre outro objeto — o veredito `plan_found` do harness `motor.py`, nao o gate de
+fase de `validar.js` — e nao impede este encerramento (`--mesmo-com-parecer true`).

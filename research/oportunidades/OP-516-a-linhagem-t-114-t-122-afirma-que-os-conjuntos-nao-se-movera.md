@@ -5,11 +5,11 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: divergencia-nao-comparada
-estado: aberta
+estado: aceita
 origem: T-122
 papel_alvo: agente-cientifico
 criado_em: 2026-08-31
-atualizado_em: 2026-08-31
+atualizado_em: 2026-09-01
 ---
 
 # OP-516 — a linhagem T-114..T-122 afirma que os conjuntos nao se moveram e nunca publica o argmax, que se move e volta em S16 sob A no degrau 2
@@ -43,4 +43,11 @@ Nenhuma oportunidade aberta mede o argmax da linhagem: `OP-503` trata da convenc
 
 ## Decisão
 
-<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+**Aceita em 2026-09-01, bloqueada.** Reconferi contra
+`research/tarefas/T-122/outbox/tabelas/medicao.txt` secao 16: `S16` tem `argmax_A` `2/3/2/2/2`
+nos cinco degraus, com `admissiveis {5, 7, 10}` — a troca nao monotona e real e nenhum conjunto a
+publica, exatamente como medido. `T-122` esta `falhou` (terminal); o conserto proposto e de
+convencao de publicacao para a linhagem inteira ("publicar o par conjunto/argmax por padrao"),
+que afeta entregas futuras ainda nao escritas e nao e escrita em artefato vivo hoje. Fica para o
+`agente-cientifico` da proxima tarefa da linhagem adotar a convencao, conforme o criterio de
+morte proprio da oportunidade.

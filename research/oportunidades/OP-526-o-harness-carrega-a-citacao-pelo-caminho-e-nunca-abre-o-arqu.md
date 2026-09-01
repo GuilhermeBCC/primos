@@ -4,10 +4,10 @@ tipo_documento: investigacao.oportunidade
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: registro
-estado: aberta
+estado: encerrada
 origem: T-126 (proposta 4, encaminhada pelo revisor-critico)
 criado_em: 2026-08-31
-atualizado_em: 2026-08-31
+atualizado_em: 2026-09-01
 ---
 
 # OP-526 — o harness carrega a citacao pelo caminho e nunca abre o arquivo: caso.json com citacao para linha errada ou arquivo inexistente produz plan_found igual
@@ -72,4 +72,12 @@ corrigida no dossiê canônico.
 
 ## Decisão
 
-<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+**Encerrada em 2026-09-01.** Resolvida de verdade: acrescentei a terceira cautela a
+`research/schemas/execucao.schema.md`, secao `Vocabulários fechados` / `status`, ao lado das
+duas ja escritas ("`plan_found` sozinho engana" e "`blocking_frontier` vazio nao e achei o que
+falta") — dizendo que `citation:` nao e conferida (nem arquivo, nem linha, nem conteudo) e
+linkando com `OP-528` para o degrau mais fundo (o efeito declarado tambem nao e conferido), como
+a propria oportunidade recomenda. Historico registrado em `research/schemas/execucao.schema.md`.
+`RC-T-126` (parecer bloqueante contra `T-126`, mesma origem) foi lido: ele **encaminha** esta
+oportunidade e reforca o achado ("o limite e maior do que a proposta descreve") — nao contradiz
+o conserto, so pede a extensao que `OP-528` cobre separadamente.

@@ -18,3 +18,4 @@ Append-only. Protocolo: `research/governanca/protocolos/historico-de-arquivo.md`
 |--:|------|-------|--------|--------------|--------|---------------|
 | 1 | 2026-08-27 | sistema | T-116, conferencia de rito por sub-agente-3-e | criacao | achado em T-116, conferencia de rito por sub-agente-3-e: RES-T-116 secao 2.2 publica o cross-check de 175 celulas em prosa e o percurso que o produz nao esta na outbox: numero de entrega sem caminho de regeneracao | d3e3f28c37c3 |
 | 2 | 2026-08-27 | arquiteto | manual | correcao | corpo preenchido pelo autor da oportunidade: enunciado, ganho, custo, criterio de morte e busca de duplicata com OP-204 e OP-149 nomeadas | cac0a39b644a |
+| 3 | 2026-09-01 | planejador | triagem de fila, 2026-09-01 | correcao | sincroniza digest do historico apos edicao da secao Decisao na triagem de 2026-09-01 | a5d3daf007df |

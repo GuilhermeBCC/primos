@@ -147,7 +147,12 @@ Uma tarefa via `node research/ferramentas/planejar.js`, com:
   implementação escolhida não é falseável (`OP-337`, medido em `T-068`: "6 horas de CPU" sem
   nomear parede ou soma, divergência de veredito perto de 5h de trabalho serial). Escreva
   "horas de tempo de parede" ou "horas de CPU somadas sobre todos os processos", e declare o
-  teto de processos se a intenção for limitar consumo de máquina e não latência;
+  teto de processos se a intenção for limitar consumo de máquina e não latência. Se o critério
+  ancora um limiar em tempo de parede medido **noutra sessão** (um portão de calibração, por
+  exemplo), declare "máquina quiescente" como pré-condição da comparação — três agendas
+  autônomas dividem os mesmos núcleos desta máquina, e o mesmo código já rendeu `4,4916x` de
+  parede entre duas sessões sem mudar de linha (`OP-440`, medido em `T-100`). Sem a
+  pré-condição, o denominador é estado de máquina, não o código;
 - **limiar de vacuidade**, quando houver modelo nulo — a probabilidade de sucesso sob o nulo
   acima da qual o critério de aceitação deixa de discriminar resultado de acaso. O limiar é
   congelado antes da execução; não se escolhe depois de ver o resultado.

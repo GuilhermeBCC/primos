@@ -306,6 +306,20 @@ obtida. Comparação usa a mesma entrada, máquina, configuração e métrica. R
 surpreendente manda verificar erro de implementação, benchmark injusto, aquecimento/cache
 e concorrente subótimo — antes de documentar.
 
+**Tempo de parede de outra sessão não é denominador (`OP-440`).** Esta máquina roda três
+agendas autônomas que dividem os mesmos núcleos, e nada nelas garante exclusividade. Um
+tempo de parede medido hoje pode divergir por um fator (não uma porcentagem) do mesmo
+código medido noutra sessão só por causa da carga concorrente — medido em
+`research/tarefas/T-100/outbox/resultado.md` §5: `4,4916x` de parede sobre o mesmo script
+(`sha256` conferido) em duas sessões, `2,11` núcleos efetivos de 12 pedidos num `Pool`.
+Quando publicar tempo absoluto que servirá de base de custo para outra tarefa: (a) declare o
+estado da máquina no momento da medição (`%CPU` e memória livre, o mínimo que
+`Get-CimInstance`/`top` já dá sem instrumentação nova); (b) publique
+`segundos_cpu_somada / segundos_parede` ao lado da parede — é o número que torna a
+contenção visível; um valor bem abaixo do teto de processos pedido é sinal de máquina
+disputada, não de código lento. Sem os dois, o número é parede-de-uma-sessão-só e quem lê
+não distingue "o código ficou mais lento" de "a máquina estava ocupada".
+
 ## 6. Todo número cita sua fonte
 
 Cada valor que você registra nomeia (a) o script que o gera e (b) a **quantidade exata**

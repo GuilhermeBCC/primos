@@ -5,11 +5,11 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: nao-classificada
-estado: aberta
+estado: encerrada
 origem: T-092 via RC-T-092
 papel_alvo: revisor-critico
 criado_em: 2026-08-26
-atualizado_em: 2026-08-26
+atualizado_em: 2026-09-01
 ---
 
 # OP-436 — tempo absoluto declarado em entrega vira base de planejamento de outra tarefa e nao e reproduzivel: 50,8 s de RES-T-091 contra 538,7 s em T-092 com saida byte a byte identica e ambiente declarado coincidente
@@ -107,4 +107,24 @@ tabela de ambientes coincidentes.
 
 ## Decisão
 
-<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+Consertado — rodei o critério de morte pré-registrado, e o resultado é negativo para a leitura
+de não-reprodutibilidade sistêmica. Recompilei `divergencia_ap.cpp` a partir do fonte congelado
+de `T-091` (mesmo sha256 `1536011459ea...0e8eaf` citado nesta oportunidade, `g++ -O2 -std=c++17`)
+e rodei `./divap.exe 1000000 100000` três vezes em rodadas separadas nesta máquina, em
+2026-09-01: `55,1 s`, `53,6 s`, `57,3 s` de tempo total autodeclarado pelo programa. As três
+ficam dentro de `±20%` entre si (na prática, dentro de `±7%`), e a saída é idêntica nas três
+rodadas exceto a linha do tempo (`diff` confere). A carga da máquina no momento não era zero
+(`~30%` de CPU total, `~2,7 GiB` livres de `~23,7 GiB`), mas ficou longe do extremo que `OP-440`
+mediu durante a bateria de `T-100` (`40%` de CPU e apenas `1027 MB` livres).
+
+Pela lógica que esta própria oportunidade pré-registrou: como os três tempos reproduziram
+dentro de `±20%`, "o resultado é que o tempo absoluto **é** reproduzível neste corpus e que os
+fatores `10,6` de `T-092` e `2,20` de `OP-389` têm causa pontual a ser achada, não sistêmica."
+Isso aponta para a hipótese de contenção de CPU por agenda concorrente (`OP-389`, e a causa
+operacional que `OP-440` mede — três agendas autônomas dividindo a mesma máquina de 12
+núcleos) como explicação mais provável do fator `10,6x` medido entre `RES-T-091` e `T-092`, e
+não para uma propriedade inerente de "tempo absoluto declarado não é grandeza planejável neste
+corpus". Não escrevo uma política nova aqui: a norma de nomear parede vs. CPU somada já existe
+(`research/governanca/papeis/planejador.md` §5, de `OP-337`), e a norma de pré-condição de
+máquina quiesciente que resolveria a causa apontada é objeto de `OP-440`, que trato em
+seguida — duplicá-la aqui seria a mesma política escrita duas vezes.

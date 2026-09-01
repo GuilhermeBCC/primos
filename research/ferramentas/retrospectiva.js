@@ -5,7 +5,7 @@
 // estado_documental: ativo
 // autoria: Guilherme Farias Lima
 // criado_em: 2026-08-12
-// atualizado_em: 2026-08-31
+// atualizado_em: 2026-09-01
 "use strict";
 
 // Mede o proprio fluxo. E a peca que separa um sistema que RODA de um que MELHORA: sem ela,
@@ -168,6 +168,66 @@ function medirVazao(root, tarefas, agora) {
   };
 }
 
+// Gargalo AS-OF um instante `t` do passado. Nao reusa `medirVazao` porque ela so limita a
+// `agora` o intervalo ABERTO da tarefa viva (linha 136-141) — as passagens FECHADAS somam a
+// cadeia inteira ate hoje, nao ate `t`. Chamar `medirVazao(root, tarefas, t)` com `t` no
+// passado devolveria o gargalo de HOJE misturado com um intervalo aberto encolhido, nao o
+// gargalo verdadeiro de `t`. Este helper filtra os eventos de cada tarefa a `at <= t` antes de
+// somar, e so trata como intervalo aberto o que realmente estava aberto em `t` — inclusive
+// quando a tarefa so viria a fechar DEPOIS de `t`.
+function gargaloComoDe(root, tarefas, t) {
+  const porEstado = new Map();
+  for (const task of tarefas) {
+    const evTudo = eventosDe(root, task.id);
+    const ev = evTudo.filter((e) => Date.parse(e.at) <= t);
+    if (!ev.length) continue;
+    for (let i = 0; i < ev.length - 1; i += 1) {
+      const estado = i === 0 ? "criada" : ev[i].payload?.estado_destino;
+      const dt = Date.parse(ev[i + 1].at) - Date.parse(ev[i].at);
+      if (!estado || !Number.isFinite(dt) || dt < 0) continue;
+      const acc = porEstado.get(estado) || { estado, total_ms: 0 };
+      acc.total_ms += dt;
+      porEstado.set(estado, acc);
+    }
+    const estadoFinal = ev.length === 1 ? "criada" : ev.at(-1).payload?.estado_destino;
+    if (!estadoFinal) continue;
+    // So conta como FECHADA (sem intervalo aberto) se `t` ja inclui todo o historico real da
+    // tarefa E o estado final observado bate com o status terminal dela — senao, em `t` ela
+    // ainda estava aberta nesse estado, mesmo que hoje ja tenha terminado.
+    const fechouDeFatoAteT = ev.length === evTudo.length && TERMINAIS.has(task.status) && estadoFinal === task.status;
+    if (!fechouDeFatoAteT) {
+      const ultimoAt = Date.parse(ev.at(-1).at);
+      const aberto = Math.max(0, t - ultimoAt);
+      const acc = porEstado.get(estadoFinal) || { estado: estadoFinal, total_ms: 0 };
+      acc.total_ms += aberto;
+      porEstado.set(estadoFinal, acc);
+    }
+  }
+  const ranking = [...porEstado.values()].sort((a, b) => b.total_ms - a.total_ms);
+  return ranking[0]?.estado ?? null;
+}
+
+// Detector de troca, por REPLAY: chama `gargaloComoDe` em cada passo entre `desde` e `ate` e
+// registra toda vez que o TOP-1 muda de identidade. Existe para validar o marcador de
+// execucao-a-execucao (`gargaloAnterior`, acima) contra a serie inteira — e o mesmo metodo que
+// `RES-T-072` secao 9.1 e o parecer de `agente-3` usaram para medir a troca de 22/ago (OP-366):
+// replay as-of em passo horario. E CARO (uma passagem por todas as tarefas a cada passo) de
+// proposito — nao roda em toda chamada da ferramenta, so em diagnostico manual e validacao.
+function linhaDoTempoGargalo(root, tarefas, desde, ate, passoMs = HORA) {
+  const linha = [];
+  let anterior;
+  let temAnterior = false;
+  for (let t = desde; t <= ate; t += passoMs) {
+    const estado = gargaloComoDe(root, tarefas, t);
+    if (!temAnterior || estado !== anterior) {
+      linha.push({ at: new Date(t).toISOString(), de: temAnterior ? anterior : null, para: estado });
+      anterior = estado;
+      temAnterior = true;
+    }
+  }
+  return linha;
+}
+
 function mediana(valores) {
   if (!valores.length) return null;
   const v = [...valores].sort((a, b) => a - b), m = Math.floor(v.length / 2);
@@ -195,6 +255,29 @@ function pulsoAnterior(hoje) {
     if (marca) hipoteses = Number(marca[1]);
   } catch { /* projecao ilegivel: validar.js reporta */ }
   return { data: datas.at(-1), hipoteses };
+}
+
+// Estado do gargalo entre execucoes. `vazao.gargalo` e o TOP-1 por soma vitalicia entre
+// estados, e nao um alvo fixo: ele pode trocar de identidade quando a serie se move, e nada
+// avisava quando isso acontecia (OP-366, medido em `T-072` secao 9.1 e reproduzido de forma
+// independente por `agente-3`: trocou de `criada` para `contexto_pendente` em
+// `2026-08-22T16:00Z`, e todo achado calibrado contra a serie antiga — `gargalo-por-estado`,
+// `gargalo-espera-recente` — passou a rodar sobre a serie do estado novo em silencio). Mesmo
+// padrao de `pulsoAnterior`: le o marcador da projecao anterior em vez de recomputar a serie
+// inteira a cada chamada.
+function gargaloAnterior(hoje) {
+  const dir = path.join(PROJECT_ROOT, "research", "projecoes");
+  if (!fs.existsSync(dir)) return null;
+  const datas = fs.readdirSync(dir)
+    .map((n) => n.match(/^retrospectiva-(\d{4}-\d{2}-\d{2})\.md$/))
+    .filter(Boolean).map((x) => x[1]).filter((d) => d < hoje).sort();
+  if (!datas.length) return null;
+  try {
+    const marca = fs.readFileSync(path.join(dir, `retrospectiva-${datas.at(-1)}.md`), "utf8")
+      .match(/<!-- vazao gargalo_estado=([^\s>]+)/);
+    if (marca) return { data: datas.at(-1), estado: marca[1] === "—" ? null : marca[1] };
+  } catch { /* projecao ilegivel: validar.js reporta */ }
+  return null;
 }
 
 // A regra do vazio (`pulso-da-pesquisa.md` §3) tem consequencia AUTOMATICA na ordem de
@@ -408,7 +491,10 @@ function medir(options = {}) {
     // Transicao que era valida quando aconteceu e nao existe mais no `NEXT`. Nao e defeito
     // da tarefa: e a regua tendo mudado depois. Vale medir porque acumular muitas significa
     // que a maquina de estados esta girando mais rapido que o trabalho.
-    vazao: medirVazao(root, tarefas, agora),
+    // `anterior` guarda a identidade do TOP-1 na ultima execucao registrada (OP-366): sem
+    // isto, `gargalo-por-estado` e `gargalo-espera-recente` comparam series de estados
+    // diferentes como se fossem a mesma sem avisar ninguem.
+    vazao: (() => { const v = medirVazao(root, tarefas, agora); v.anterior = gargaloAnterior(hoje); return v; })(),
     nao_aplicado: medirNaoAplicado(oportunidades, root, tarefas, agora),
     transicoes_historicas: tarefas.reduce((n, t) => n + (t.transicoes_historicas || []).length, 0),
     bloqueios: bloqueiosLista,
@@ -539,6 +625,19 @@ function achados(m) {
     saida.push({
       chave: "gargalo-espera-recente", tipo: "defeito", severidade: "media", dono: "quem cria a tarefa: planejador ou diretor",
       texto: `A espera recente em '${gr.estado}' esta ${r}x acima da propria media historica: ${gr.media_recente_horas}h por passagem fechada nos ultimos ${LIMIARES.janelaRecenteDias} dia(s) (${gr.passagens_recentes} fechamentos) contra ${gr.media_horas}h de media cumulativa em ${gr.passagens} passagens. As duas grandezas correm sobre o MESMO estado, entao a razao nao depende de escala nem da idade do repositorio; o que ela mede e que quem passou por '${gr.estado}' nesta janela esperou mais do que quem passou por ele na historia inteira. A soma \`horas\` nao serve de gatilho porque so cresce, e a media cumulativa nao serve porque amortece (OP-225): esta e a unica das tres que pode cair.`,
+    });
+  }
+  // Troca de identidade do TOP-1. `vazao.gargalo` e "o estado que mais acumula", nao um alvo
+  // fixo: pode trocar quando a serie se move, e os dois achados acima ficam calibrados contra
+  // a identidade ANTIGA ate esta comparacao perceber a troca (OP-366, medido em `T-072` secao
+  // 9.1 e reproduzido de forma independente por `agente-3`: trocou de `criada` para
+  // `contexto_pendente` em `2026-08-22T16:00Z`). Severidade `media`, e nao `baixa`, porque o
+  // silencio sobre a troca e o proprio defeito que `T-072`/`RC-T-096`-like leituras sofreriam.
+  const ga = m.vazao?.anterior;
+  if (ga && ga.estado && g && g.estado && ga.estado !== g.estado) {
+    saida.push({
+      chave: "vazao-gargalo-trocou", tipo: "registro", severidade: "media", dono: "quem cria a tarefa: planejador ou diretor",
+      texto: `O estado com maior espera acumulada trocou de '${ga.estado}' (retrospectiva de ${ga.data}) para '${g.estado}' (agora). Todo achado chaveado no estado anterior - 'gargalo-por-estado' e 'gargalo-espera-recente' - foi calibrado contra a serie de '${ga.estado}' e passa a rodar sobre a serie de '${g.estado}' sem aviso, a nao ser por este achado.`,
     });
   }
   if (m.oportunidades.para_lab) {
@@ -834,8 +933,10 @@ function renderizar(m, a, g = null) {
     "> parada agora mede **o que está preso**. São perguntas diferentes.",
     "",
     `- concluídas: **${m.vazao.concluidas.total}**, mediana de **${m.vazao.concluidas.mediana_horas ?? "—"}h** e **${m.vazao.concluidas.mediana_eventos ?? "—"}** transições da criação ao fim`,
-    `- gargalo: **\`${m.vazao.gargalo?.estado ?? "—"}\`** com ${m.vazao.gargalo?.horas ?? 0}h somadas em ${m.vazao.gargalo?.passagens ?? 0} passagens`,
+    `- gargalo: **\`${m.vazao.gargalo?.estado ?? "—"}\`** com ${m.vazao.gargalo?.horas ?? 0}h somadas em ${m.vazao.gargalo?.passagens ?? 0} passagens${m.vazao.anterior?.estado && m.vazao.anterior.estado !== (m.vazao.gargalo?.estado ?? null) ? ` — **trocou** desde a retrospectiva de ${m.vazao.anterior.data} (era \`${m.vazao.anterior.estado}\`)` : ""}`,
     `- viva parada há mais tempo: ${m.vazao.parada_mais_antiga ? `**${m.vazao.parada_mais_antiga.id}** em \`${m.vazao.parada_mais_antiga.estado}\` há ${m.vazao.parada_mais_antiga.horas}h` : "_nenhuma_"}`,
+    "",
+    `<!-- vazao gargalo_estado=${m.vazao.gargalo?.estado ?? "—"} -->`,
     "",
     "> `média` é cumulativa e vitalícia — soma dividida por todas as passagens, amortecida por",
     "> construção (OP-225). `recente` é a média das passagens que **fecharam** na janela de",
@@ -1003,4 +1104,4 @@ if (require.main === module) {
   catch (e) { console.error(`[RETROSPECTIVA] ${e.message}`); process.exitCode = 1; }
 }
 
-module.exports = { ITENS_GATILHO, LIMIARES, achados, gatilho, emitir, medir, medirEncerrados, medirNaoAplicado, medirPulso, medirVazao, regraDoVazio, renderizar, ultimosPulsos };
+module.exports = { ITENS_GATILHO, LIMIARES, achados, gatilho, emitir, gargaloAnterior, gargaloComoDe, linhaDoTempoGargalo, medir, medirEncerrados, medirNaoAplicado, medirPulso, medirVazao, regraDoVazio, renderizar, ultimosPulsos };

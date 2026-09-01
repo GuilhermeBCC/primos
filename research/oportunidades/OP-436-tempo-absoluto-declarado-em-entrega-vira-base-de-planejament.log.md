@@ -18,3 +18,4 @@ Append-only. Protocolo: `research/governanca/protocolos/historico-de-arquivo.md`
 |--:|------|-------|--------|--------------|--------|---------------|
 | 1 | 2026-08-26 | sistema | T-092 via RC-T-092 | criacao | achado em T-092 via RC-T-092: tempo absoluto declarado em entrega vira base de planejamento de outra tarefa e nao e reproduzivel: 50,8 s de RES-T-091 contra 538,7 s em T-092 com saida byte a byte identica e ambiente declarado coincidente | 5dcdfa635952 |
 | 2 | 2026-08-26 | revisor-critico | T-092 via RC-T-092 | correcao | corpo preenchido por agente-1 no mesmo ato da criacao, a partir da medicao de T-092 e da reconferencia em RC-T-092 | 82d8e88df022 |
+| 3 | 2026-09-01 | planejador | oportunidades.js encerrar | reclassificacao | Criterio de morte pre-registrado executado: 3 rodadas de divergencia_ap.cpp reproduziram dentro de +-20% (55.1/53.6/57.3s), refutando a leitura de nao-reprodutibilidade sistemica | e8cef24a27c2 |

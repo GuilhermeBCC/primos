@@ -4,10 +4,10 @@ tipo_documento: investigacao.oportunidade
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: pesquisa
-estado: aberta
+estado: aceita
 origem: T-092 via RC-T-092
 criado_em: 2026-08-26
-atualizado_em: 2026-08-26
+atualizado_em: 2026-09-01
 ---
 
 # OP-438 — o contador de mais de um candidato anulando o ponto vai de 6 para 8 entre 10^6 e 10^7 enquanto o resto escala por 8,466, e nenhuma fonte diz se e familia finita ou taxa que decai
@@ -80,4 +80,18 @@ anulam o ponto nem o comportamento dela com a escala. Não é duplicata.
 
 ## Decisão
 
-<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+Bloqueado. Conferi as saídas congeladas citadas
+(`research/tarefas/T-092/outbox/tabelas/saida_10e6_controle_congelado.txt` e
+`saida_10e7.txt`): a contagem "primos com >1 candidato anulando o ponto" (6 e 8) existe, mas
+**nenhuma das duas imprime quais primos são** — só o balde-1 (`p=12721`) e as divergências da
+Fase 1 (limitada a `p ≤ 100000` pelo oráculo) aparecem nominalmente; o contador de Fase 2 é
+agregado sobre toda a faixa sem listar identidade. Confirmar a hipótese de família finita
+exige (1) instrumentar o motor para imprimir os primos, não só contá-los, e (2) rodar até
+`p ≤ 10^8` conforme o critério de morte pré-registrado — trabalho computacional novo, não
+correção de um defeito existente, e a tarefa é do tipo `pesquisa`. Fazer isso direito passa
+pela esteira normal (`agente-científico` monta o contexto, pré-registra o instrumento
+modificado, executa e registra o custo real de `p ≤ 10^8`, que pelo escalonamento observado
+não é trivial). Este lote de conserto proíbe explicitamente criar tarefa nova ou rodar
+`planejar.js`, e uma reimplementação improvisada da lógica de "candidato anulando o ponto"
+fora da esteira arrisca introduzir um erro novo no lugar de resolver o que está registrado.
+Não é decisão minha decompor isso numa tarefa formal dentro deste lote.

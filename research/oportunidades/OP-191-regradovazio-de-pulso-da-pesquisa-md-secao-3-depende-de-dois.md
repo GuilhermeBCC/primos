@@ -5,13 +5,13 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: divergencia-nao-comparada
-estado: aberta
+estado: aceita
 origem: T-046, proposta 4 do executor, confirmada por agente-1 em RC-T-046
 papel_alvo: diretor
 criado_em: 2026-08-19
 medido_em:
   - research/tarefas/T-046/bundle/arquivos/research/governanca/protocolos/pulso-da-pesquisa.md@032aace14e8c
-atualizado_em: 2026-08-19
+atualizado_em: 2026-08-31
 ---
 
 # OP-191 — regraDoVazio de pulso-da-pesquisa.md secao 3 depende de dois pulsos emitidos a mao, e sem gatilho ela pode nunca ser avaliada
@@ -54,4 +54,17 @@ CONSUMIDOR do pulso ficar condicionado a emissao manual.
 
 ## Decisão
 
-<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+Conferido em 2026-08-31: o defeito ainda existe e a dependência declarada não foi resolvida.
+`research/ferramentas/retrospectiva.js` ganhou (via `Z-005`, migrada de `OP-188`) uma checagem
+de gatilho **dentro do próprio script** — `gatilho()`/`main()` recusam emitir sem `--gatilho`
+ou `--forcar` — mas isso só normatiza a emissão manual, não a torna automática. `OP-054`
+("gatilho da melhoria contínua não pertence à escada do despertar") é quem resolveria a causa
+raiz: `grep -n "retrospectiva" research/ferramentas/despertar.js` mostra só um comentário
+(linha 42), nenhuma condição real de disparo. `OP-054` foi "aceita" e encaminhada a `T-046`,
+mas `T-046` foi reescopada em 2026-08-19 para duas edições de texto em `outbox/resultado.md`
+e concluída sem tocar `despertar.js` — a implementação do gatilho na escada nunca aconteceu.
+Logo `regraDoVazio()` (`retrospectiva.js` linhas 227-230, ainda lendo `ultimosPulsos(2)`)
+continua dependendo de alguém invocar a ferramenta a mão nas datas certas. Consertar isto de
+verdade é implementar a condição de disparo em `despertar.js` — decisão de desenho da escada
+que é o próprio escopo ainda não terminado de `OP-054`, não um conserto textual isolado desta
+oportunidade. Estado: aceita — bloqueado por trabalho real ainda não concluído (`OP-054`).

@@ -5,10 +5,18 @@
 // publicava "As duas camadas enumeram o mesmo conjunto" duas linhas abaixo da linha que
 // lista os claims que so existem em uma das camadas.
 //
-// Uso: node research/tarefas/T-131/outbox/codigo/regime-so-research.js
+// Uso: node research/tarefas/T-131/outbox/codigo/regime-so-research.js [caminho-do-projetar.js]
+// Sem argumento mede o `projetar.js` vivo. Com argumento mede a copia indicada, que e como
+// o CONTROLE POSITIVO roda: apontado para a versao anterior ao conserto, ele tem de FALHAR
+// no segundo regime. Controle que nao reaparece invalida o negativo.
 // Saida: uma linha por regime, com PASSOU/FALHOU e o texto efetivamente publicado.
 
-const { renderIndex } = require("../../../../ferramentas/projetar");
+const alvo = process.argv[2]
+  ? require("path").resolve(process.cwd(), process.argv[2])
+  : require("path").resolve(__dirname, "../../../../ferramentas/projetar.js");
+const { renderIndex } = require(alvo);
+console.log(`modulo medido: ${alvo}
+`);
 
 function grafo({ so_legado, so_research, entidades_migradas, entidades_total }) {
   const ids = (prefixo, n) => Array.from({ length: n }, (_, i) => `${prefixo}-${String(i + 1).padStart(3, "0")}`);

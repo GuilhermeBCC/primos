@@ -111,6 +111,50 @@ test("projecao viva representa o REGISTRY completo", () => {
   assert.match(renderHtml(graph), /nao e fonte cientifica/);
 });
 
+// O criterio de encerramento so podia ser exercido no regime de hoje (`so_legado > 0`), e por
+// isso o defeito passou: lendo `claims_so_legado` sozinho, a projecao publicava "as duas
+// camadas enumeram o mesmo conjunto" DUAS LINHAS abaixo da lista de claims que so existem em
+// uma delas, no regime `so_legado == 0` com `so_research > 0`. O mecanismo escrito para tornar
+// esse dia visivel era o que mentia nele. O teste percorre os quatro regimes, e nao so o vivo.
+test("criterio de encerramento nao declara coincidencia enquanto qualquer camada divergir", () => {
+  const grafo = (so_legado, so_research, entidades_migradas) => ({
+    claims: [], retractions: [], objectives: [], frontiers: [], external_sources: [], connections: [],
+    reconciliacao: {
+      ambos: 70,
+      so_legado: Array.from({ length: so_legado }, (_, i) => `C-${i}`),
+      so_research: Array.from({ length: so_research }, (_, i) => `R-${i}`),
+      divergencias_de_id: [],
+    },
+    meta: { stats: {
+      claims_confirmed: 0, claims_partial: 0, claims_retracted: 0, claims_contested: 0,
+      claims_registry_contradiction: 0, claims_with_external_neighbours: 0, retractions_total: 0,
+      claims_em_ambos: 70, claims_so_legado: so_legado, claims_so_research: so_research,
+      entidades_total: 630, entidades_migradas,
+    } },
+  });
+  const COINCIDE = /As duas camadas enumeram o mesmo conjunto/;
+  assert.doesNotMatch(renderIndex(grafo(10, 0, 0)), COINCIDE, "so_legado>0 diverge");
+  assert.doesNotMatch(renderIndex(grafo(0, 3, 0)), COINCIDE, "so_research>0 diverge: era este o regime que mentia");
+  assert.doesNotMatch(renderIndex(grafo(4, 3, 0)), COINCIDE, "as duas divergem");
+  assert.match(renderIndex(grafo(0, 0, 12)), COINCIDE, "sem divergencia, a coincidencia de enumeracao e verdadeira");
+  // A segunda metade do criterio e contada do manifesto, nao afirmada em prosa fixa.
+  assert.match(renderIndex(grafo(0, 0, 12)), /12 das 630 entidades do manifesto estao em `migrada`/);
+  assert.match(renderIndex(grafo(0, 0, 630)), /todas as entidades estao em/);
+  assert.match(renderIndex(grafo(10, 0, 0)), /nenhuma das 630 entidades do manifesto alcancou a fase `migrada`/);
+});
+
+// `AGENTS.md` §2.4 e "Todo numero cita sua fonte"; a regra de que o legado segue autoritativo
+// enquanto a fase nao for `migrada` esta em `AGENTS.md`:252, sob "## 4. Onde esta a norma". A
+// projecao citou o endereco errado na superficie mais lida do projeto — o teste ancora o certo.
+test("a projecao cita a norma de autoridade no endereco que existe", () => {
+  const agents = fs.readFileSync(path.join(PROJECT_ROOT, "AGENTS.md"), "utf8").split("\n");
+  assert.match(agents[65], /^### 2\.4 Todo n[uú]mero cita sua fonte/, "§2.4 e sobre fonte de numero, nao sobre autoridade do legado");
+  assert.match(agents[251], /continua autoritativo enquanto a entidade estiver em/, "a norma de autoridade tem de estar em AGENTS.md:252");
+  const index = renderIndex(buildGraph({ projectRoot: PROJECT_ROOT }));
+  assert.doesNotMatch(index, /AGENTS\.md` §2\.4/, "a projecao nao pode enderecar a autoridade do legado em §2.4");
+  assert.match(index, /AGENTS\.md`:252/);
+});
+
 test("ledger de retratacoes divergente bloqueia a projecao", () => {
   assert.throws(() => validateRetractionLedger([{ id: "R-01" }, { id: "R-02" }], "R-01 | data | claim | motivo\nR-03 | data | claim | motivo"), (error) => error.code === "RETRACTION_LEDGER_DIVERGED");
 });

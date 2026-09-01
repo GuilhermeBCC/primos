@@ -5,10 +5,10 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: passivo-cientifico
-estado: aberta
+estado: aceita
 origem: T-049 (proposta 1 do executor agente-1, confirmada por agente-2)
 criado_em: 2026-08-19
-atualizado_em: 2026-08-19
+atualizado_em: 2026-08-31
 ---
 
 # OP-198 — theta_RAW=1.200 da base de C-013 e o teto exato da grade de find_theta em m2_ec_logdetrend.cpp:261-279, logo nao e medicao e a manchete 1.200 -> 0.547 parte de valor censurado
@@ -35,4 +35,17 @@ Buscado por `1.200`, `grade`, `clamp`, `find_theta` e `teto` nas quatro pecas de
 
 ## Decisão
 
-<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+Conferido em 2026-08-31: o defeito ainda existe. `resultados_m2_ec_logdetrend_2026-05-17.md`
+linha 10 ainda publica `RAW ... 1.200` e linha 18 ainda anuncia "reduziu θ de 1.200 → 0.547";
+a grade de `find_theta` no fonte correspondente (`m2_ec_detrended.cpp`, a versão hoje presente
+em `fontes-legadas/`; a rotulada `m2_ec_logdetrend.cpp` só existe congelada dentro de bundles
+de tarefa antigos) varre `alpha` até o mesmo teto que produz `theta` máximo `1.2`. O conserto
+descrito no critério de morte (recompilar com grade alargada, `alpha` em `[-0.3, 1.5]`, e
+reexecutar `find_theta(0)`) precisaria reescrever tanto o `.cpp` quanto o `.md` de resultados
+em `fontes-legadas/brain/codigo/pesquisas/primos_curva_eliptica/` e
+`fontes-legadas/brain/pesquisas/primos_curva_eliptica/resultados/`. Escrita em `fontes-legadas/`
+é reservada ao dono por `PAPEIS.md` §7, e o resultado do reexperimento (clamp confirmado ou
+ótimo genuíno) não muda essa barreira — o alvo do conserto é o mesmo em qualquer desfecho. Não
+rodei o reexperimento porque o custo (~37 min sobre 50,8M primos, conforme a própria OP) só se
+justifica se o resultado puder ser gravado, o que hoje não pode. Estado: aceita — bloqueio real,
+não falta de tempo.

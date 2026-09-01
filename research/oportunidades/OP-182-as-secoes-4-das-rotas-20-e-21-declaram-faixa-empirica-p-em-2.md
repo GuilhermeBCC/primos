@@ -4,14 +4,14 @@ tipo_documento: investigacao.oportunidade
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: registro
-estado: aberta
+estado: aceita
 origem: T-065
 papel_alvo: diretor
 criado_em: 2026-08-18
 medido_em:
   - research/tarefas/T-065/bundle/arquivos/legacy/labs_archive/relacao_primo_quadrado_avancado/20_Rota_Teorema_Valoracao_Acumulada_Kummer.md@d5fa7cc47d12
   - research/tarefas/T-065/bundle/arquivos/legacy/labs_archive/relacao_primo_quadrado_avancado/21_Rota_Teorema_Escala_Asintotica_Valoracao_Kummer.md@a47dc92d2317
-atualizado_em: 2026-08-18
+atualizado_em: 2026-08-31
 ---
 
 # OP-182 — as secoes 4 das Rotas 20 e 21 declaram faixa empirica p em {2,3,5} enquanto o enunciado da linha 25 nao restringe primo; apos T-065 a faixa medida e {2,3,5,7,11,13} e os dois documentos de legacy ficaram desatualizados
@@ -58,4 +58,11 @@ quais erros zero tem conteudo, pergunta distinta. Registro separado, citando `OP
 
 ## Decisão
 
-<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+Conferido em 2026-08-31: o defeito ainda existe. `20_Rota_Teorema_Valoracao_Acumulada_Kummer.md`
+linha 79 ainda declara "Primos: $p \in \{2, 3, 5\}$" e
+`21_Rota_Teorema_Escala_Asintotica_Valoracao_Kummer.md` linha 63 ainda declara "$p \in \{2, 3,
+5\}$", ambos abaixo da faixa `{2,3,5,7,11,13}` medida em `T-065`. Os dois arquivos vivem em
+`legacy/` (`.../T-065/bundle/arquivos/legacy/labs_archive/relacao_primo_quadrado_avancado/`),
+e escrita em `legacy/` e reservada ao dono por `PAPEIS.md` §7 ("Guilherme conserva ... escrita
+em `legacy/`"). Nao e conserto de um papel do fluxo. Estado: aceita — bloqueio real, nao falta
+de tempo.

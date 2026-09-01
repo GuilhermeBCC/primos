@@ -5,13 +5,13 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: pesquisa
 classe_defeito: divergencia-nao-comparada
-estado: aberta
+estado: aceita
 origem: RC-T-096
 papel_alvo: planejador
 criado_em: 2026-08-24
 medido_em:
   - research/tarefas/T-096/bundle/instrucoes.md@7f1b99fd7a43
-atualizado_em: 2026-08-24
+atualizado_em: 2026-09-01
 ---
 
 # OP-365 — o contraste ambas-baseline e comparado entre configuracoes cujos minimizadores estao a ate 0.1193 em theta (10^8): medir o contraste com theta casado para excluir que a mudanca do contraste seja consequencia da relocacao do minimo
@@ -95,4 +95,12 @@ compara o **nivel** entre as duas configuracoes de janela.
 
 ## Decisão
 
-<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+**aceita, bloqueada.** Não é defeito de texto/registro consertável nesta rodada: é `tipo:
+pesquisa` que exige corrida nova (varredura densa de `CV` num `theta` comum por escala, ordem de
+1-2h de CPU dominada pelo caso 10^9, `T-096:resultado` §13) para excluir a explicação rival da
+relocação do minimizador. Conferido em 2026-09-01: o achado (deslocamento do nível 35-112x maior
+que o deslocamento do contraste nas três escalas em que `T-096` disparou `FORA`) está correto e
+recomputado sem corrida nova a partir de `T-096/bundle/instrucoes.md`, mas a **oportunidade em si
+só se resolve** gerando o dado que ainda não existe. Isso é trabalho de tarefa nova (pré-registro,
+execução, revisão adversarial), fora do escopo desta rodada de conserto de defeitos — que não
+cria tarefas nem roda `planejar.js`. Fica para o planejador avaliar a criação da tarefa.

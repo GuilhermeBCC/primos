@@ -109,3 +109,16 @@ e quem fosse decompor recomeçaria do zero.
 <!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
 
 **Encerrada em 2026-08-24. `T-095` executou o falsificador no repositório, conferiu as âncoras `k=3,4`, testou `k=5,6` e acrescentou controle positivo. Artefato resolvente: `research/tarefas/T-095/outbox/resultado.md`; tarefa concluída.**
+
+**Nota datada de 2026-09-01 (`OP-433`), que clarifica sem reescrever a linha acima
+(`AGENTS.md` §2.4):** a frase de encerramento é verdadeira sobre o que rodou e omite o §8 de
+`RES-T-095`. Lido esse §8 e o §9.1 contra a formulação de (b) em `T-055` §6.2, o controle
+positivo de §9.1 (`k=3` FECHA, `k=4` NÃO FECHA, ambos como esperado) não é instância validada
+de (b) por dois motivos que o próprio `RES-T-095` declara em letra própria: (1) os controles
+"não estavam no pré-registro; foram acrescentados depois de ver o resultado primário" (§9); e
+(2) o ramo (d) do critério de morte de `T-095` **disparou** para `k=3` e `k=4` e descartou as
+duas candidatas que fecharam, por continuarem valendo em corpos não-primos — e o próprio §8
+conclui "a execução não valida a afirmação de `OP-107` sob o critério pré-registrado". A
+prática (b) permanece **sem exemplo positivo validado** no corpus medido; o exemplo negativo
+(ansatz de Jacobi, imaginável) continua de pé como estava. Decidir se isso reabre `T-095`/`T-055`
+é decisão de reescopo do `diretor` e não foi tomada aqui — ver `OP-433`.

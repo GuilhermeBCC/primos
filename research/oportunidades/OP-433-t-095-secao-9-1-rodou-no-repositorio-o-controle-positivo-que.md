@@ -5,11 +5,11 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: divergencia-nao-comparada
-estado: aberta
+estado: encerrada
 origem: T-055 rodada 2, anomalia A7.4; conferido por agente-1 contra research/tarefas/T-095/outbox/resultado.md secao 9.1 e OP-183 (encerrada em 2026-08-24)
 papel_alvo: planejador
 criado_em: 2026-08-26
-atualizado_em: 2026-08-26
+atualizado_em: 2026-09-01
 ---
 
 # OP-433 — T-095 secao 9.1 rodou no repositorio o controle positivo que RC-T-055 mediu como ausente (base so-p: k=3 FECHA, k=4 NAO FECHA, os dois vereditos conhecidos de antemao), e a entrega de T-055 declara 'nenhuma instancia satisfeita de (b) existe no corpus medido' sem que ninguem tenha comparado as duas: a pratica (b) chega ao dono sem saber se ja tem exemplo positivo executado
@@ -126,4 +126,22 @@ Nenhuma pergunta se `T-095` §9.1 é instância satisfeita de (b).
 
 ## Decisão
 
-<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+Consertado — a comparação que faltava foi feita. Apliquei os três portões pré-registrados
+nesta oportunidade contra o texto de `research/tarefas/T-095/outbox/resultado.md` §8 e §9.1:
+
+1. **pós-registro — dispara.** O próprio §9 declara: "Eles não estavam no pré-registro; foram
+   acrescentados depois de ver o resultado primário."
+2. **objeto errado — não decide sozinho**, mas §9.1 mede a capacidade do instrumento, não a
+   validade do lema.
+3. **execução não valida — dispara.** O §8 diz em letra própria: "a execução não valida a
+   afirmação de `OP-107` sob o critério pré-registrado", porque o ramo (d) (tautologia)
+   descartou exatamente as duas candidatas (`k=3`, `k=4`) que o controle de §9.1 usa como
+   positivo.
+
+Com os portões 1 e 3 disparando, `T-095` §9.1 **não** é instância satisfeita de (b) pelo
+critério que esta oportunidade pré-registrou — o achado é negativo, e por isso publicável, não
+uma lacuna. A prática (b) segue apoiada só no exemplo negativo (ansatz de Jacobi, `OP-107`,
+imaginável). Acrescentei uma nota datada em `OP-183` (sem reescrever a linha de encerramento
+original, `AGENTS.md` §2.4) explicando que aquela nota de 2026-08-24 é verdadeira sobre o que
+rodou e omite o §8. Não reabri `T-095`/`OP-183`: essa é decisão de reescopo do `diretor`, como
+a própria oportunidade registra em "Custo estimado", e fica fora do escopo deste conserto.

@@ -79,4 +79,13 @@ duplicata.
 
 ## Decisão
 
-<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+**Consertado.** O achado já estava totalmente medido e confirmado de forma independente pelo
+crítico em `RC-T-096` ("Reconferi e sustento o achado do executor"); faltava só o conserto de
+enunciado que a própria oportunidade pede. Adicionada norma em
+`research/governanca/papeis/planejador.md`, pergunta 2: ao aceitar oportunidade que vira tarefa
+com critério de morte multi-ponto, o planejador confere contra o censo já existente se alguma
+restrição declarada vira no-op em algum ponto (ex.: `T-096` a 10^6, onde a restrição a 4 janelas
+comuns não filtra nada porque só há 4 janelas povoadas) — e devolve para reformulação, ou exige
+declarar quantos pontos têm poder de falseamento de fato. `T-096` e `T-098` já estão concluída/
+cancelada; nada a mudar nos vereditos delas, que não dependiam do ponto sem poder de
+falseamento.

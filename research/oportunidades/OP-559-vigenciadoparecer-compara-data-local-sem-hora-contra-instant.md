@@ -5,7 +5,7 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: residuo-de-conserto
-estado: aberta
+estado: encerrada
 origem: T-131, revisao de merito (agente-2, 2026-09-01)
 papel_alvo: revisor-critico
 criado_em: 2026-09-01
@@ -114,4 +114,35 @@ Nenhuma cobre o offset de fuso. Registro como residuo do conserto `Z-026`, nao c
 
 ## Decisão
 
-<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+**encerrada em 2026-09-01.** Consertado dos dois lados:
+
+1. `research/ferramentas/revisao-critica.js` `criar`/`encerrar` agora gravam `criado_em`/
+   `atualizado_em` com `agoraLocal()` (carimbo completo com offset, ex.
+   `2026-08-31T23:40:50-03:00`) em vez de `dataLocal()` (só a data civil). Todo parecer novo
+   cai direto no ramo instante-contra-instante de `vigenciaDoParecer`.
+2. `research/ferramentas/despertar.js` (`vigenciaDoParecer`): para o acervo anterior a este
+   conserto — data sem hora —, em vez de alargar a janela por offset (o paliativo que o
+   `Critério de morte` já mostrava insuficiente para o caso de dois pareceres no mesmo dia
+   civil), a leitura agora usa `git log -1 --format=%aI -- <arquivo>` do próprio parecer como
+   instante real, cacheado por processo. Sem git ou fora de um repositório (fixtures de
+   teste em tmpdir), cai na janela conservadora de dia inteiro — o comportamento de hoje —,
+   preservando os testes existentes.
+
+**Medido depois do conserto**, reproduzindo os mesmos 5+10 casos do `Por que vale` com
+`selecionar`/`pareceresDe`/`readEvents` reais:
+
+```
+falsos ANTERIOR (T-047, T-054, T-073, T-106, RC-T-131-r2): todos viram vigente=true
+corretamente ANTERIOR (T-045, T-046, T-064, T-066, T-068, T-093, T-095, T-120, T-120-r2,
+  RC-T-131 22:38Z): todos continuam vigente=false
+```
+
+Os dois ramos do critério de morte (1: nenhum falso ANTERIOR remanescente; 2: nenhum dos 10
+corretamente-ANTERIOR virou vigente) passaram. `node test/run.js`: 263 passando, 0 falhando
+numa segunda rodada (a primeira rodada teve 2 falhas por `EPERM` no `renameSync` de
+`lease.js` — o defeito medido e registrado em `OP-561`, não regressão deste conserto; a
+suite não toca em `vigenciaDoParecer`/`revisao-critica.js` de forma que dependa de git, e as
+duas falhas desaparecem em rerun isolado do ambiente).
+
+Histórico registrado no cabeçalho de código de ambos os arquivos (`atualizado_em`); o
+`historico.js registrar` da ferramenta não se aplica a `.js` (exige alvo `.md`).

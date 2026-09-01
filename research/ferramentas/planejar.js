@@ -35,7 +35,24 @@ const OPORTUNIDADES = path.join(PROJECT_ROOT, "research", "oportunidades");
 const RAIZ_TAREFAS = path.join("research", "tarefas");
 
 // Teto da fila: tarefas vivas, isto e, nao concluidas nem canceladas nem falhadas.
-const TETO_PADRAO = 12;
+//
+// DESLIGADO POR DECISAO DO DONO em 2026-09-01. Era 12. O mecanismo continua
+// inteiro — `planejar({ teto: N })` e `--teto N` seguem funcionando —, o que
+// mudou e o PADRAO: sem numero declarado, nao ha teto.
+//
+// O que motivou: a varredura de triagem de 31/ago-01/set esvaziou `aberta` (165
+// -> 5) e produziu 119 oportunidades `aceita`, todas julgadas boas e esperando
+// vaga. Com teto 12, isso e ~10 rodadas de espera, e cada rodada de espera e
+// mais evidencia envelhecendo — `aferir` ja acusa 28 das 147 com evidencia
+// movida. O teto passou a segurar trabalho ja aprovado em vez de conter fila
+// que so cresce.
+//
+// O QUE O TETO PROTEGIA, e que agora nao esta protegido por ele: a norma do
+// planejador dizia "fila que so cresce e indistinguivel de sistema quebrado".
+// Isso continua verdade. O que mudou e quem responde por isso: passa a ser
+// julgamento de quem planeja, com o numero a vista em `plano.vivas`, e nao um
+// limite que decide sozinho. Religar e passar `--teto 12`.
+const TETO_PADRAO = Infinity;
 // Cota por classe. O teto sozinho nao bastou: em 12/ago as 10 tarefas vivas eram TODAS de
 // migracao de linhagem — o legado consumiu a fila inteira e o planejador ficou sem vaga, com
 // a fila de oportunidades cheia. Teto compartilhado faz um tipo de trabalho matar o outro

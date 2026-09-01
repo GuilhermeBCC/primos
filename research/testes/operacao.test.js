@@ -1980,14 +1980,18 @@ test("cota de migracao: lote de linhagem acima da cota nao ocupa vaga de planeja
       isencaoMorte: "migracao verbatim: o criterio e o digest da origem conferir, nao uma medicao que falseie hipotese",
     });
   }
-  const so = planejar({ root, ator: "planejador-teste" });
+  // `teto` EXPLICITO de proposito. Desde 2026-09-01 o padrao e `Infinity`, e sem
+  // este numero as duas asercoes de vaga abaixo virariam `Infinity === Infinity`
+  // — passariam sempre, medindo nada. A cota de migracao continua sendo o objeto
+  // deste teste, e ela so e observavel contra um teto finito.
+  const so = planejar({ root, ator: "planejador-teste", teto: 12 });
   assert.equal(so.vivas, 9);
   assert.equal(so.migracao_viva, 9);
   assert.equal(so.excedente_migracao, 9 - so.cota_migracao);
   assert.equal(so.vagas, so.teto - so.cota_migracao, "acima da cota, migracao deixa de esconder vaga do planejador");
 
   await createTask(root, { id: "T-700", title: "Medir o desvio", role: "agente-cientifico", objective: "o", instructions: "i", morte: "o desvio nao passa de 2 sigma" });
-  const com = planejar({ root, ator: "planejador-teste" });
+  const com = planejar({ root, ator: "planejador-teste", teto: 12 });
   assert.equal(com.migracao_viva, 9, "tarefa de pesquisa nao e contada como migracao");
   assert.equal(com.vagas, so.vagas - 1, "pesquisa, essa sim, ocupa vaga");
 });

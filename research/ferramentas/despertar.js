@@ -20,6 +20,7 @@
 
 const fs = require("node:fs");
 const path = require("node:path");
+const { spawnSync } = require("node:child_process");
 const { ESTADOS_DE_VEREDITO, MONTAGEM_TTL_MS, PRIORIDADE_PADRAO, diretorioLeaseVeredito, listTasks, readEvents, readTask, transitionTask } = require("./tarefas");
 const { pareceresEm } = require("./revisao-critica");
 const { planejar } = require("./planejar");
@@ -299,6 +300,33 @@ const FAIXAS_DE_EXECUCAO = new Set(["criada", "contexto_pendente", "montando_con
 // (18,4h e 123,0h), que sao exatamente os casos travados que esta regra existe para
 // reclamar. O teto cobre 98,1% das montagens legitimas com folga de uma ordem de grandeza.
 //
+// OP-559: para parecer LEGADO com data sem hora, o commit real do proprio arquivo e a unica
+// fonte que separa "escrito antes da entrega" de "escrito depois" quando os dois caem no mesmo
+// dia civil -03:00 — medido em T-131, que teve dois pareceres datados `2026-08-31`, um as
+// 22:38Z (antes da entrega) e outro as 02:40Z do dia seguinte (depois, so que o campo sem hora
+// nao distingue os dois). `atualizado_em`/`criado_em` continuam compatibilidade com o acervo
+// antigo (Z-026); isto e a leitura que os torna exatos em vez de so conservadores. Cacheado por
+// processo porque o mesmo parecer pode ser consultado para varias tarefas na mesma rodada.
+const INSTANTE_REAL_CACHE = new Map();
+function instanteRealDoParecer(baseRepo, arquivoRelativo) {
+  const chave = `${baseRepo} ${arquivoRelativo}`;
+  if (INSTANTE_REAL_CACHE.has(chave)) return INSTANTE_REAL_CACHE.get(chave);
+  let instante = null;
+  try {
+    const r = spawnSync("git", ["-C", baseRepo, "log", "-1", "--format=%aI", "--", arquivoRelativo], { encoding: "utf8" });
+    if (r.status === 0) {
+      const linha = String(r.stdout || "").trim();
+      const parsed = linha ? Date.parse(linha) : NaN;
+      if (Number.isFinite(parsed)) instante = parsed;
+    }
+  } catch {
+    // git indisponivel ou arquivo fora de um repositorio (fixtures de teste em tmpdir): cai no
+    // fallback conservador do chamador, que e o comportamento de hoje.
+  }
+  INSTANTE_REAL_CACHE.set(chave, instante);
+  return instante;
+}
+
 // Expirar NAO rouba: a tarefa volta a ser oferecida, o dono original continua elegivel, e
 // nenhum trabalho e apagado — o bundle parcial fica onde esta.
 function montagemViva(tarefa, agora) {
@@ -820,8 +848,9 @@ function selecionar(root, ator, options = {}) {
       // "entrega aguardando parecer de merito" a tres atores seguidos — a fila oferecia
       // trabalho feito, e as tres agendas paravam na mesma entrega sem que nenhuma soubesse
       // que o parecer existia. O ato que falta nao e revisar: e FECHAR a revisao.
+      const raizPareceres = path.resolve(PROJECT_ROOT, root, "..");
       const jaEscritos = papel === "revisor-critico"
-        ? pareceresEm(path.resolve(PROJECT_ROOT, root, ".."), tarefa.id).filter((p) => p.estado === "aberta")
+        ? pareceresEm(raizPareceres, tarefa.id).filter((p) => p.estado === "aberta")
         : [];
       // OP-244: existencia nao e vigencia. Medido em T-046 (2026-08-20) e reproduzido em
       // T-050/T-052/T-059 (OP-384, 2026-08-25): o parecer pode ser ANTERIOR ao reescopo que
@@ -839,21 +868,27 @@ function selecionar(root, ator, options = {}) {
           }
         }
       }
-      // Z-026 (2026-09-01): o frontmatter de parecer carrega data SEM hora, e `Date.parse` a
-      // resolve como meia-noite UTC. Comparar meia-noite contra o instante completo do evento
-      // tornava ANTERIOR todo parecer escrito no MESMO dia da entrega — medido no acervo,
-      // 73 de 76 pareceres abertos com evento de entrega. A guarda existia para pegar parecer
-      // julgado sobre entrega que ele nunca viu, e nessa forma nao discriminava: separava dia
-      // de calendario, nao parecer velho de parecer novo. Sem hora, o parecer so e ANTERIOR
-      // quando o DIA INTEIRO dele precede a entrega. Conservador na direcao certa: prefere
-      // "nao refaca a revisao" a mandar refazer revisao ja feita.
+      // Z-026 (2026-09-01) media meia-noite UTC contra o instante completo do evento e por isso
+      // marcava ANTERIOR todo parecer escrito no MESMO DIA LOCAL da entrega — medido no acervo,
+      // 73 de 76 pareceres abertos com evento de entrega. OP-559 (2026-09-01) mediu que a folga
+      // de Z-026 tambem erra no sentido oposto: um parecer fechado entre 21h e 24h -03:00 sobre
+      // uma entrega da mesma noite ja cai em UTC do dia seguinte, e a comparacao de calendario
+      // marcava ANTERIOR o que na verdade era POSTERIOR (5 casos medidos, entre eles T-131 com
+      // dois pareceres na mesma data civil, um antes e um depois da entrega). `criar`/`encerrar`
+      // de `revisao-critica.js` agora gravam carimbo completo com offset (`agoraLocal`), e um
+      // parecer assim cai direto no ramo de instante-contra-instante abaixo. Para o acervo
+      // anterior a este conserto — data sem hora — o commit real do arquivo (`git log`) e a
+      // fonte que distingue os dois lados sem depender de granularidade de dia; so cai na janela
+      // conservadora do dia inteiro quando o arquivo nao esta versionado (fixtures de teste).
       const vigenciaDoParecer = (p) => {
         if (entradaResultadoEntregue === null) return true;
         const bruto = String(p.atualizado_em || p.criado_em || "").trim();
         const data = Date.parse(bruto);
         if (!Number.isFinite(data)) return true;
         const semHora = /^\d{4}-\d{2}-\d{2}$/.test(bruto);
-        return (semHora ? data + 24 * 60 * 60 * 1000 - 1 : data) >= entradaResultadoEntregue;
+        if (!semHora) return data >= entradaResultadoEntregue;
+        const real = instanteRealDoParecer(path.dirname(raizPareceres), p.arquivo);
+        return (real ?? data + 24 * 60 * 60 * 1000 - 1) >= entradaResultadoEntregue;
       };
       const pareceresVigentes = jaEscritos.filter(vigenciaDoParecer);
       const pareceresDesatualizados = jaEscritos.filter((p) => !vigenciaDoParecer(p));

@@ -5,7 +5,7 @@
 // estado_documental: ativo
 // autoria: Guilherme Farias Lima
 // criado_em: 2026-08-11
-// atualizado_em: 2026-08-25
+// atualizado_em: 2026-09-01
 "use strict";
 
 // Emite e indexa pareceres de merito conforme
@@ -19,7 +19,7 @@
 
 const fs = require("node:fs");
 const path = require("node:path");
-const { dataLocal, listMarkdownFiles, parseMarkdownFile } = require("./metadata");
+const { agoraLocal, listMarkdownFiles, parseMarkdownFile } = require("./metadata");
 const { appendHistory, createHistory } = require("./historico");
 
 const PROJECT_ROOT = path.resolve(__dirname, "..", "..");
@@ -133,7 +133,12 @@ function encerrar(options, estadoNovo) {
   const meta = parsed.metadata || {};
   if (meta.tipo_documento !== "avaliacao.revisao_critica") throw new Error(`${arquivo} nao e avaliacao.revisao_critica`);
   if (meta.estado !== "aberta") throw new Error(`${arquivo} ja esta '${meta.estado}'; parecer encerrado nao reabre por este comando`);
-  const data = options.data && options.data !== "true" ? options.data : dataLocal();
+  // OP-559: carimbo completo com offset (`agoraLocal`), nao so a data civil (`dataLocal`).
+  // `despertar.js` compara este campo contra o INSTANTE UTC do evento `resultado_entregue`;
+  // gravar so a data fazia a comparacao tratar meia-noite UTC como o fim do dia local, e todo
+  // parecer fechado entre 21h e 24h -03:00 media curto. Instante contra instante nao tem essa
+  // folga.
+  const data = options.data && options.data !== "true" ? options.data : agoraLocal();
   let texto = fs.readFileSync(alvo, "utf8");
   texto = texto.replace(/^estado: aberta$/m, `estado: ${estadoNovo}`);
   texto = texto.replace(/^atualizado_em: .*$/m, `atualizado_em: ${data}`);
@@ -152,7 +157,8 @@ function conferirCriacao(options) {
   if (!SEVERIDADES.has(options.severidade)) throw new Error(`--severidade deve ser ${[...SEVERIDADES].join("|")}`);
   const titulo = String(options.titulo || "").trim();
   if (titulo.length < 15) throw new Error("--titulo obrigatorio, com no minimo 15 caracteres");
-  const data = options.data && options.data !== "true" ? options.data : dataLocal();
+  // OP-559: mesmo motivo de `encerrar` acima — carimbo completo, nao so a data civil.
+  const data = options.data && options.data !== "true" ? options.data : agoraLocal();
   const idBase = `RC-${alvo}`;
   const idsExistentes = new Set(
     fs.existsSync(DIRETORIO)

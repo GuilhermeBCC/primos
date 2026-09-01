@@ -5,7 +5,7 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: passivo-cientifico
-estado: aberta
+estado: aceita
 origem: T-139
 papel_alvo: diretor
 criado_em: 2026-09-01
@@ -95,4 +95,33 @@ de outra tarefa e anterior a esta (commit `ac6eac7e`, 2026-08-31 19:35, contra
 
 ## Decisão
 
-<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+**aceita em 2026-09-01, bloqueada por trabalho real de conteúdo, não de ferramenta.**
+
+Confirmado: `research/tarefas/T-139/outbox/` só tem `propostas.md` e `resultado.md`;
+`git log --name-only -- research/tarefas/T-139` (todo o histórico do diretório, bundle
+incluso) nunca teve um `classificar.js`; e o único `classificar.js` do repositório
+(`.scratch-classificacao/classificar.js`) é o motor de outra classificação — mapeia
+`tipo_documento` para `tipo_enunciado` de linhagem, nada a ver com as colunas `forma`/`dado`
+de `T-139` — e é anterior à criação da tarefa (commit `ac6eac7e`, 2026-08-31 19:35, contra
+`criado_em: 2026-08-31T23:27:29Z` de `tarefa.md`). O ramo (a) do critério de morte ("o anexo
+existe e eu não achei") **não se sustenta**: o anexo de fato não existe em lugar nenhum.
+
+**Por que não escrevo o CSV agora, apesar do "custo baixo" que a oportunidade estima.** A
+própria oportunidade nomeia a rota cara: "se o executor original não tiver mais o estado da
+classificação, a coluna `forma` precisa ser refeita caso a caso sobre os 80 enunciados do
+`REGISTRY`". É esse o caso — não há rascunho, nota ou arquivo de trabalho do executor original
+em lugar nenhum do repositório. Preencher `classificacao-80.csv` agora significaria eu
+classificar os 80 claims do zero, não recuperar o julgamento que já existia. Isso não é
+consertar um defeito de ferramenta: é fazer ciência nova dentro da outbox de uma tarefa que já
+não é minha — `T-139` está `bloqueada`, com dono e fluxo próprios (`reivindicar`/`executar`
+com lease e histórico de tarefa), e a própria entrega já sinaliza que a fronteira `igualdade`
+× `sem_forma` tem casos contestáveis (`C-078`, `C-108`). Fabricar uma segunda classificação
+sob o nome do anexo prometido pelo executor original — sem lease, sem ator, sem o rito de
+entrega — trocaria "o número não é conferível" por "o número é conferível contra um
+julgamento que ninguém autorizou", o que não é melhor.
+
+**O que fica registrado para quem destravar `T-139`:** o caminho é reivindicar a tarefa,
+reclassificar os 80 claims do `REGISTRY` contra a regra da §1 de `resultado.md` (sem
+ajustá-la — critério (a) do próprio `criterio_de_morte` de `T-139` proíbe mudar a regra depois
+de ver a distribuição), gravar `outbox/tabelas/classificacao-80.csv` com `id,forma,dado`, e
+só então a divergência 9×7 entre a entrega e `RC-T-139` fica arbitrável.

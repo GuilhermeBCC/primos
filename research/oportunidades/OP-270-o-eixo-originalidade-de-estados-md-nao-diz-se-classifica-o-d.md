@@ -68,4 +68,17 @@ Rota 22). Nenhuma duplicata encontrada.
 
 ## Decisão
 
-<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+**Encerrada em 2026-08-31.** Consertada de verdade: `research/taxonomia/estados.md`, seção
+`originalidade`, ganhou um parágrafo "Referente" declarando que o eixo classifica **o
+documento que carrega o campo** — como aquele artefato foi produzido — e nunca a
+originalidade do enunciado, fórmula ou fato de que o documento trata; quando é a precedência
+do OBJETO que precisa ser registrada, isso vai em prosa no corpo do documento, com fonte
+citável, não neste campo. O parágrafo nomeia o par `MED-C093`/`PREC-C093` como o caso medido.
+Optei pela saída barata que a própria oportunidade descreveu ("Pequeno, se a saída for
+declarar o referente"): não separei o eixo em dois campos, o que exigiria guarda nova em
+`validar.js` e varredura das entidades já gravadas — trabalho de custo médio, fora do que o
+defeito medido exige para deixar de existir. Não toquei em `MED-C093` nem em `PREC-C093`:
+os dois documentos citados como exemplo da ambiguidade continuam com o valor que já tinham;
+a norma agora deixa claro que o referente correto é o do documento, e uma eventual correção
+de valor em qualquer um dos dois é trabalho de conteúdo sobre entidade certificada, fora do
+escopo desta oportunidade.

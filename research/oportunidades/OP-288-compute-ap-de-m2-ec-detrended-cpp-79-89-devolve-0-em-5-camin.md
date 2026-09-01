@@ -5,11 +5,11 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: passivo-cientifico
-estado: aberta
+estado: aceita
 origem: T-061
 papel_alvo: agente-cientifico
 criado_em: 2026-08-20
-atualizado_em: 2026-08-20
+atualizado_em: 2026-08-31
 ---
 
 # OP-288 — compute_ap de m2_ec_detrended.cpp:79-89 devolve 0 em 5 caminhos de falha num codominio onde a_p=0 e o valor legitimo do primo inerte, sem contador de falha na saida, e ns/ni de L107-L110 contam split/inerte pelo primo e nao pelo sucesso
@@ -38,4 +38,16 @@ Buscado em `research/oportunidades/` pelo arquivo e pelas linhas citadas. `OP-15
 
 ## Decisão
 
-<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+**Aceita em 2026-08-31, bloqueada por alvo em `fontes-legadas/`.** Conferi que o defeito
+continua exatamente como medido:
+`fontes-legadas/brain/codigo/pesquisas/primos_curva_eliptica/codigo/m2_ec_detrended.cpp:79-89`
+segue com os cinco caminhos de falha (`p==2||p==3`, `p%3==2`, `(27·D²)%p==0`,
+`!eisenstein`, `find_point` sem ponto, `nr<1`) devolvendo `0` — o mesmo valor legítimo do
+primo inerte —, sem contador de falha, e `L107-L110` seguem contando `ns`/`ni` pelo primo e
+não pelo sucesso de `compute_ap`. `fontes-legadas/` é o santuário com hashes registrados e
+entidades certificadas, dono-exclusivo (`PAPEIS.md` §7, `DESPERTAR.md`): "escrever em
+`fontes-legadas/` ... código resolve leitura por `lib/legado.js`". O conserto pedido —
+instrumentar os cinco caminhos, recompilar e rodar a `MAX_P=10^7` — exige editar
+`m2_ec_detrended.cpp` no lugar, não uma cópia solta: uma cópia instrumentada em scratchpad
+mediria um programa diferente do que está publicado, sem valor probatório sobre o artefato
+real. Não fiz essa cópia por não substituir a medição que a oportunidade pede.

@@ -4,13 +4,13 @@ tipo_documento: investigacao.oportunidade
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: pesquisa
-estado: aberta
+estado: aceita
 origem: T-064 / RC-T-064
 papel_alvo: revisor-critico
 criado_em: 2026-08-20
 medido_em:
   - research/tarefas/T-064/bundle/arquivos/research/governanca/papeis/revisor-critico.md@6107f18ff7e9
-atualizado_em: 2026-08-20
+atualizado_em: 2026-08-31
 ---
 
 # OP-284 — a aptidao de um controle positivo e medida por duas propriedades (acusa, nao e constante) e falta a terceira, a TAXA: em T-064 o mutante val>=p-1 acusa 60.300 de 60.300 pares em p=2 (taxa 1,000) e passa nas duas
@@ -39,4 +39,12 @@ A tarefa derivada falha se, aplicada retroativamente as tarefas desta linha (`T-
 
 ## Decisão
 
-<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+**Aceita em 2026-08-31, bloqueada por alvo em governança protegida.** O conserto declarado
+pela própria oportunidade é "uma linha em `revisor-critico.md` secção 5 e no critério de
+aceitação do papel" — `research/governanca/papeis/revisor-critico.md` é governança protegida,
+exclusiva do dono (`research/governanca/protocolos/escalada-ao-dono.md` §1.1). A medição que
+sustenta o achado (mutante `val >= p-1` acusa 60.300 de 60.300 pares em `p=2`, taxa 1,000,
+passando nas duas propriedades correntes) está feita e reproduzida independentemente em
+`RC-T-064`; falta calibrar o limiar de "taxa baixa", que a própria oportunidade diz depender
+do primeiro número que `T-083` produzir — trabalho de outra tarefa, não deste lote — e editar
+a norma do papel, que não é minha para editar.

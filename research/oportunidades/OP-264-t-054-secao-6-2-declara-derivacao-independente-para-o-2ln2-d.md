@@ -5,10 +5,10 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: divergencia-nao-comparada
-estado: aberta
+estado: aceita
 origem: T-059 secao 6.3 (parecer RC-T-059, proposta 2 do executor)
 criado_em: 2026-08-20
-atualizado_em: 2026-08-20
+atualizado_em: 2026-08-31
 ---
 
 # OP-264 — T-054 secao 6.2 declara derivacao independente para o 2ln2 do Super-Chebyshev, e a linha 161 do paper_kummercarries.tex usa a mesma familia de intervalos da linha 408
@@ -65,4 +65,15 @@ toca o mesmo `.tex` mas pela via do PDF compilado nao conferido. Nao encontrei d
 
 ## Decisão
 
-<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+**Aceita em 2026-08-31, bloqueada por entrega fechada.** Conferi:
+`T-054/tarefa.md` está `estado_operacional: concluida`. A própria oportunidade já nomeia o
+bloqueio real, e ele continua de pé: "`T-054` está fechada, e corrigir entrega fechada não é
+ato de executor." A leitura marcada como não conferida na secção 6.2 do `resultado.md` de
+`T-054` é conteúdo de uma entrega já concluída — mexer nela fora do rito de conserto de
+entrega (devolução por defeito formal, que só o `revisor-integrador` decide, ou reabertura
+via nova tarefa) reescreveria histórico que o sistema trata como imutável por construção
+(`outbox/` de tarefa). Este lote não autoriza abrir tarefa nova nem agir como
+revisor-integrador; o achado (mesma decomposição clássica de Chebyshev usada nas duas
+derivações, `2ln2−1` reproduzido em 8 casas) está correto e documentado aqui, mas o lugar
+certo para ele — uma nota em `T-054` ou uma tarefa nova que a cite — não é editável por mim
+neste lote.

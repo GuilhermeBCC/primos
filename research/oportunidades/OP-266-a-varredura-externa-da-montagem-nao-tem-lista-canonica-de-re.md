@@ -5,13 +5,13 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: conclusao-alem-da-amostra
-estado: aberta
+estado: aceita
 origem: T-080 (montagem), medindo o negativo declarado pela montagem de T-059
 papel_alvo: montador-contexto
 criado_em: 2026-08-20
 medido_em:
   - research/tarefas/T-059/manifesto-montagem.md@6cdad9c16e58
-atualizado_em: 2026-08-20
+atualizado_em: 2026-08-31
 ---
 
 # OP-266 — a varredura externa da montagem nao tem lista canonica de repositorios e declarou negativo por ausencia: T-059 leu 'nenhuma copia aberta localizada' para dois artigos de Erdos que o Erdos Project serve em acesso aberto, achados em 3 comandos
@@ -116,4 +116,15 @@ Nao encontrei duplicata.
 
 ## Decisão
 
-<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+**Aceita em 2026-08-31, bloqueada por alvo em governança protegida.** O conserto proposto —
+lista canônica de repositórios primários, obrigatória antes de declarar fonte indisponível —
+mora, pela própria oportunidade, "na secção 2 do papel `montador-contexto`, ao lado do
+portão interno". `research/governanca/papeis/` é governança protegida, exclusiva do dono
+(`research/governanca/protocolos/escalada-ao-dono.md` §1.1: "papéis
+(`research/governanca/papeis/`) ... Nenhum papel do fluxo edita norma, nem a que descreve o
+próprio papel"). Não há outra superfície canônica hoje para uma exigência de processo desse
+tipo — inventar uma fora de `research/governanca/` seria criar norma paralela que diverge do
+papel na primeira edição, o mesmo defeito que `OP-036` (citada como precedente noutra parte
+deste lote) já mostrou ser pior que não ter a norma. O achado em si — dois artigos de Erdős
+achados em três comandos depois de a montagem de `T-059` os ter dado como indisponíveis —
+está medido e correto; falta autoridade para editar o papel que fixaria a exigência.

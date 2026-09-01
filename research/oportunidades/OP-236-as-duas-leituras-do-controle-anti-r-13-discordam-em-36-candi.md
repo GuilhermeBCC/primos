@@ -5,13 +5,13 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: divergencia-nao-comparada
-estado: aberta
+estado: aceita
 origem: T-053
 papel_alvo: montador-contexto
 criado_em: 2026-08-20
 medido_em:
   - research/tarefas/T-053/bundle/arquivos/legacy/brain/.research/RETRACTIONS.md@662e222bdca8
-atualizado_em: 2026-08-20
+atualizado_em: 2026-08-31
 ---
 
 # OP-236 — as duas leituras do controle anti-R-13 discordam em 36 candidatos e nenhuma fonte do bundle arbitra: pela letra das Instrucoes 260 de 260 colapsam, pelo verbatim de RETRACTIONS linha 21 colapsam 220 de 256
@@ -69,4 +69,13 @@ Buscado em `research/oportunidades/` por `R-13`, `identidade formal`, `Z[p]`, `a
 
 ## Decisão
 
-<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+Conferido em 2026-08-31: a divergência ainda é real e o bundle de `T-053` continua sem árbitro
+entre as duas leituras (persistência fora do gate = 260/260 colapsam; polinomialidade pura em
+`p` conforme `RETRACTIONS.md` linha 21 = 220/256 colapsam, 36 sobrevivem). O conserto proposto
+— uma linha canônica dizendo qual dos dois marcadores define "identidade formal em `Z[p]`" —
+é decisão de mérito científico sobre qual teste é a definição operante de `R-13`, com efeito
+direto sobre o veredito de 36 candidatos. A própria oportunidade já registra por que não é
+minha: "quem decide o que governa a montagem não é o executor nem o crítico" — cruza a barra
+de `AGENTS.md` §2.5. Fixá-la também tocaria o protocolo de montagem
+(`research/governanca/protocolos/`), governança protegida por `PAPEIS.md` §8. Estado: aceita
+— bloqueio real de mérito e de governança, não falta de tempo.

@@ -5,11 +5,11 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: nao-classificada
-estado: aberta
+estado: encerrada
 origem: T-046, revisao critica de merito da entrega reescopada (agente-3, 2026-08-20)
 papel_alvo: planejador
 criado_em: 2026-08-20
-atualizado_em: 2026-08-20
+atualizado_em: 2026-08-31
 ---
 
 # OP-244 — o despertar oferece um parecer PRE-REESCOPO como o merito ja julgado da entrega POS-REESCOPO: RC-T-046 e de 2026-08-19 e a entrega sob revisao foi escrita em 2026-08-20T06:09:48Z, depois do reescopo do arquiteto no evento 000013
@@ -94,4 +94,25 @@ vincular o parecer a rodada/blob que ele julgou, em vez de casar apenas por alvo
 
 ## Decisão
 
-<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+**Encerrada em 2026-08-31.** Conferido no fonte vivo de `research/ferramentas/despertar.js`
+(linhas ~813-857) que a checagem de vigência já está implementada, com comentário no código
+citando `OP-244` pelo nome: `entradaResultadoEntregue` lê o instante mais recente de entrada
+em `resultado_entregue` pelo ledger de eventos; `vigenciaDoParecer` compara
+`atualizado_em`/`criado_em` do parecer contra esse instante; pareceres anteriores caem em
+`pareceresDesatualizados` e o `porque` servido passa a ser "parecer existente e ANTERIOR a
+esta entrega (...): revise — a entrega em 'resultado_entregue' é posterior ao parecer, então o
+mérito dela ainda não foi julgado" em vez de "não refaça a revisão". Isso cobre tanto o caso
+de reescopo (o caso medido em `T-046`) quanto reentrega sem reescopo (usa sempre a entrada
+*mais recente*, não a primeira) — o caso intermediário que o próprio "Custo estimado" da
+oportunidade apontava como não medido.
+
+**Ressalva de honestidade:** não fui eu quem escreveu esse trecho — o histórico do arquivo
+(`git log -S`) mostra uma única introdução, no commit `bfe85ba6` ("autocommit: 2026-08-31
+23:02:08"), concorrente a esta mesma sessão de triagem multiagente. Meu trabalho aqui foi
+verificar por leitura de código que o comportamento bate com o critério de morte declarado, e
+fechar a oportunidade cujo estado (`aberta`) estava desatualizado em relação ao código.
+**Caveat residual, não bloqueante:** `RC-T-133` tem `atualizado_em: 2026-08-31` (só data, sem
+hora); `Date.parse` resolve isso para meia-noite UTC, então um parecer escrito de tarde no
+mesmo dia de uma entrega de manhã seria lido como "anterior" por granularidade de data, não
+por vigência real. Não reabri nem propus tarefa nova para isso — é um caso mais estreito que o
+medido aqui, e a instrução desta rodada veda criar oportunidade nova.

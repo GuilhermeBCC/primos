@@ -100,3 +100,12 @@ agente-1, agente-2 e agente-3): 323 registros classificados para a linhagem
 bytes, aguardando decisão do dono), 8 `nao` (fora de escopo da migração). O bundle mínimo
 excede o limite de contexto de 1.000.000 bytes; T-001 foi decomposta por arquivo-fonte do
 inventário (ver tarefas filhas) para caber.
+
+**Coluna `zeros` das tabelas de estratos de S1-309/S1-311 é constante zero por construção do
+domínio, não achado empírico** (`OP-237`, medido em T-053 nos 20 primos `p=13`…`p=197`,
+`≡1 mod 4`): nenhum dos 14 fatores (`x_i`, `x_i-1`, `x_i-x_j`) pode se anular num domínio que
+exclui `0`, `1` e repetições, então a estratificação `(zeros, negs)` é, de fato, só por
+`negs` — o ramo `if (sign == 0) continue;` de `elementary_coeffs` em
+`granular_p97_estratos_sinais.cpp` é código morto. `OP-116` é inteiramente sobre `negs`; não
+há um segundo eixo. Qualquer montagem futura que leia as tabelas de estratos desta linhagem
+não deve gastar contexto tratando `zeros` como dimensão informativa.

@@ -5,7 +5,7 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: divergencia-nao-comparada
-estado: aberta
+estado: aceita
 origem: T-045 (proposta 4 do executor agente-2, confirmada e encaminhada por agente-3 como revisor-critico)
 papel_alvo: revisor-critico
 criado_em: 2026-08-20
@@ -13,7 +13,7 @@ medido_em:
   - research/tarefas/T-045/bundle/arquivos/legacy/brain/.research/RETRACTIONS.md@662e222bdca8
   - research/tarefas/T-045/bundle/prova-contexto.md@f9f4537bf145
   - research/tarefas/T-045/outbox/resultado.md@7f21e19ba42d
-atualizado_em: 2026-08-20
+atualizado_em: 2026-08-31
 ---
 
 # OP-238 — a particao 6/2/5 da secao 3 de T-045 nao e recomputavel da propria tabela, e medida nas copias congeladas o total de 8 divergencias de texto e 7 ou 10, nunca 8
@@ -117,4 +117,23 @@ Nenhuma oportunidade mede se a particao publicada e recomputavel. Nova.
 
 ## Decisão
 
-<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+Conferido em 2026-08-31, com dado novo: `OP-137` — a "irmã direta" que esta oportunidade
+aponta como quem deveria herdar o conserto — foi encerrada hoje, e a ferramenta que produziu
+(`research/ferramentas/comparar-ledger-retracoes.js`) na prática **adjudica** a ambiguidade:
+normaliza campo ausente em `RETRACTIONS.md` como equivalente a `—` no `REGISTRY` (linha 71 do
+script) e aplica essa regra de forma **consistente** às três linhas — rodei o script hoje e
+`R-01`, `R-05` e `R-06` saem todos `OK` (nenhuma diverge), o que já refuta a leitura publicada
+em `T-045/outbox/resultado.md` que tratava `R-01` como "formatação" e `R-05`/`R-06` como
+"só data" com critérios diferentes. Sob a regra agora fixada em código, a contagem correta de
+divergência de conteúdo é **6** (`R-02,R-03,R-04,R-11,R-12,R-13`), não 8.
+
+O que falta, e não é conserto meu: `T-045/outbox/resultado.md` (linhas 129, 148-151, 353, 372,
+509-517) continua publicando "8 das 13" e a partição 6/2/5 tal como estava — é a entrega
+julgada de uma tarefa concluída (`estado_operacional: concluida`), e reescrever o outbox de
+uma entrega já julgada corrige o passado por edição em vez de por um novo ciclo, exatamente o
+que esta própria oportunidade já advertia ("editar a outbox de tarefa em julgamento desfaz a
+entrega por transição"). `OP-137`, a volta seguinte que deveria herdar o conserto, executou e
+fechou sem tocar o outbox de `T-045`. Busquei e não há nenhum outro documento vivo (fora
+`T-045/outbox/` e o próprio `OP-137`, ambos históricos) repetindo o "8"/"6/2/5" como fato
+corrente. Estado: aceita — bloqueio real (edição de entrega já julgada, decisão de processo
+que não é do executor), não falta de tempo.

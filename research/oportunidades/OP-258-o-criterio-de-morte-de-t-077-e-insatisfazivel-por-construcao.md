@@ -5,14 +5,14 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: passivo-cientifico
-estado: aberta
+estado: aceita
 origem: T-077 (revisao critica, agente-3)
 papel_alvo: planejador
 criado_em: 2026-08-20
 medido_em:
   - research/tarefas/T-077/bundle/instrucoes.md@a514bada4efc
   - research/tarefas/T-077/outbox/codigo/analise.js@06a1bc9df9fa
-atualizado_em: 2026-08-20
+atualizado_em: 2026-08-31
 ---
 
 # OP-258 — o criterio de morte de T-077 e insatisfazivel por construcao: representante e injetivo nas 29 e E-rep separa 118755 de 118755 alvos de tamanho 5, taxa exata 1,000
@@ -63,4 +63,17 @@ coluna congelada — e pertence à classe de `OP-132`.
 
 ## Decisão
 
-<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+**Aceita em 2026-08-31, bloqueada por imutabilidade de bundle + autoridade de reescopo.**
+Conferi: `research/tarefas/T-077/bundle/instrucoes.md` continua com o critério de morte que
+só falha se nenhum rótulo particionar exatamente os 5 alvos — e `representante` segue coluna
+congelada da tabela (A), injetiva nas 29, tornando o ramo de falha inalcançável, como medido
+pelo revisor-crítico. O conserto correto — reformular o critério para excluir rótulos
+injetivos ou exigir taxa de censo abaixo de limiar — é trabalho de **remontagem** de `T-077`:
+`bundle/instrucoes.md` é imutável por construção
+(`research/governanca/protocolos/historico-de-arquivo.md` §1), e a própria oportunidade
+declara `papel_alvo: planejador` porque só quem reescopa a tarefa pode reescrever o contrato.
+O padrão desse ato — `reescopo`, exclusivo de `diretor`/`planejador` sobre tarefa `bloqueada`
+— está confirmado no evento 000010 de `T-082` ("Reescrever criterio de morte ... e reescopo,
+que e do diretor"), mesma anatomia aqui. Este lote não autoriza reescopo nem criação de
+tarefa nova, então não há arquivo que eu possa editar para consertar isto de verdade sem
+violar essa fronteira.

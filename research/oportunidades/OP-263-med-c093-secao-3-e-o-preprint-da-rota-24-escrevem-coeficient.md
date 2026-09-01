@@ -5,13 +5,13 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: divergencia-nao-comparada
-estado: aberta
+estado: aceita
 origem: T-059 secao 6.1 (parecer RC-T-059, proposta 1 do executor)
 criado_em: 2026-08-20
 medido_em:
   - AGENTS.md@8981c1de132b
   - research/evidencias/externas/MED-C093-omega-central-2ln2.md@410aa05a5bf8
-atualizado_em: 2026-08-20
+atualizado_em: 2026-08-31
 ---
 
 # OP-263 — MED-C093 secao 3 e o preprint da Rota 24 escrevem coeficientes diferentes de pi(sqrt 2n) no mesmo modelo de n finito, e nenhum dos dois registra o outro
@@ -68,4 +68,17 @@ encontrei duplicata.
 
 ## Decisão
 
-<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+**Aceita em 2026-08-31, bloqueada pela barra de `AGENTS.md` §2.5.** Conferi:
+`research/evidencias/externas/MED-C093-omega-central-2ln2.md:81` continua com o modelo
+`π(2n)/π(n) − 1 + (2ln2−1) + π(√2n)/π(n)` (coeficiente `1` no termo de `π(√2n)`), divergindo
+do preprint da Rota 24, que usa `(2−2ln2)`. `MED-C093` é entidade certificada; a própria
+oportunidade já diz "mexer em qualquer um dos dois passa pela barra de `AGENTS.md` secao
+2.5" — e essa barra vale mesmo para *adição* de nota de divergência, não só promoção ou
+retratação ("Nada entra na superfície canônica — adição, promoção ou retratação — sem as
+quatro condições simultaneamente", `AGENTS.md` §2.5). As quatro condições exigem parecer de
+mérito de um `revisor-critico` distinto do executor e conformidade de um `revisor-integrador`
+distinto dos dois — três atores que este lote de execução solo não tem. O outro lado do par,
+`paper_kummercarries.tex`, é ainda mais restrito: vive em `artigos/_outros-do-legado/`, é
+superfície publicável, e originalidade final/publicação é decisão do dono
+(`research/governanca/protocolos/escalada-ao-dono.md` §1.3). Nenhuma das duas metades do par
+é editável por mim sem cruzar uma dessas barreiras.

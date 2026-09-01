@@ -4,14 +4,14 @@ tipo_documento: investigacao.oportunidade
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: registro
-estado: aberta
+estado: aceita
 origem: T-080
 papel_alvo: revisor-integrador
 criado_em: 2026-08-20
 medido_em:
   - AGENTS.md@8981c1de132b
   - research/tarefas/T-080/outbox/resultado.md@66694800baf9
-atualizado_em: 2026-08-20
+atualizado_em: 2026-08-31
 ---
 
 # OP-274 — trocar a anotacao de procedencia do item 7 de C-093 pela grafia que T-080 mediu nas duas fontes primarias
@@ -42,4 +42,15 @@ A tarefa derivada falha se a anotacao escrita nao separar as quatro procedencias
 
 ## Decisão
 
-<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+**Aceita em 2026-08-31, bloqueada pela barra de `AGENTS.md` §2.5.** A própria oportunidade
+declara o bloqueio: "a barra é `AGENTS.md` §2.5 e quem a atravessa é o `revisor-integrador`
+com as quatro condições" — e `papel_alvo: revisor-integrador` já registrava isso na criação.
+Trocar a anotação de procedência do item 7 de `C-093` é *adição* à entidade
+`research/evidencias/externas/PREC-C093-item7-xylouris-2007.md`, que integra a superfície
+canônica; mesmo sem promover nem retratar o claim, `AGENTS.md` §2.5 exige as quatro condições
+simultâneas — inclusive parecer de mérito de um `revisor-critico` distinto do executor e
+conformidade atestada por um `revisor-integrador` distinto dos dois. Um único executor não
+constitui esse quórum. A grafia proposta pela oportunidade (quatro procedências separadas:
+enunciado `[Erd79]`, demonstração `Xylouris 2007`, caso central `[Erd73]`, ponte `ω→Ω` de
+`T-059`) está redigida e pronta para uso assim que esse rito rodar; não é conserto que este
+lote de execução solo possa fechar.

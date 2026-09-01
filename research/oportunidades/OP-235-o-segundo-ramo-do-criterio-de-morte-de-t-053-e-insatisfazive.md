@@ -5,11 +5,11 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: passivo-cientifico
-estado: aberta
+estado: aceita
 origem: T-053
 papel_alvo: diretor
 criado_em: 2026-08-20
-atualizado_em: 2026-08-20
+atualizado_em: 2026-08-31
 ---
 
 # OP-235 — o segundo ramo do criterio de morte de T-053 e insatisfazivel por construcao: 0 de 256 fechamentos tem T_O = 0 inteiro e orbita com T_O identicamente zero fecharia necessariamente, logo nenhuma das 571 o tem
@@ -59,4 +59,15 @@ aberta sobre a **transplantacao** do criterio entre familias. Nao encontrei dupl
 
 ## Decisão
 
-<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+Conferido em 2026-08-31: `T-053` (`estado_operacional: concluida`) mantém o critério de morte
+tal como medido — "nenhuma órbita fechar ... ou toda órbita que fecha ter vetor de
+coeficientes identicamente zero" — e a tarefa está encerrada, então editar seu registro
+histórico não conserta nada daqui para frente. O conserto real que a própria oportunidade
+propõe é procedural: uma disciplina nova para quem formula tarefas de pivô ("declarar o ramo
+de encerramento na linguagem do objeto da família nova"). Isso só tem efeito se viver em
+`diretor.md` ou em `ciclo-tarefa.md` (quem cria tarefa e confere isso no ato), e ambos são
+`research/governanca/papeis/` e `research/governanca/protocolos/` — "governança protegida"
+por `PAPEIS.md` §8, e "mudar norma" é item 1 da lista fechada do dono em
+`escalada-ao-dono.md` §1. Não é conserto textual isolado de um número errado: é propor e
+gravar uma regra nova de processo. Estado: aceita — bloqueio real de governança, não falta de
+tempo.

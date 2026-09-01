@@ -5,10 +5,10 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: divergencia-nao-comparada
-estado: aberta
+estado: aceita
 origem: T-080 (medido ao emitir RC-T-080)
 criado_em: 2026-08-20
-atualizado_em: 2026-08-20
+atualizado_em: 2026-08-31
 ---
 
 # OP-277 — o portao de ground truth de T-080 para em pi(10^7) e a medicao usa primos ate 10^8: 88 por cento dos primos percorridos ficam fora de toda tabela conferida
@@ -70,4 +70,15 @@ de um gate de crivo. `OP-276`, da mesma rodada e da mesma tarefa, trata do crite
 
 ## Decisão
 
-<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+**Aceita em 2026-08-31, bloqueada por ausência do artefato + imutabilidade de entrega.**
+Conferi que não há `.c` nenhum de `T-080` no repositório — nem em `research/tarefas/T-080/`
+nem em `fontes-legadas/` —, exatamente como a própria oportunidade registra ("o `.c` de
+`T-080` foi escrito no scratchpad da sessão e fora do repositório"). Não há código-fonte para
+eu adicionar a linha do gate. O que existe no repositório é a afirmação, em
+`T-080/outbox/resultado.md` §3.2, de que o gate cobre a medição inteira — e `outbox/` é
+imutável por construção (`research/governanca/protocolos/historico-de-arquivo.md` §1). O
+critério de morte da própria oportunidade exige, além de acrescentar a constante, "regenerar
+as medições": isso significa reescrever o crivo do zero, recompilar e rodar a `nk=10^8`
+inteiro — trabalho de escala de nova rodada de tarefa, não de edição de uma linha, porque a
+linha não tem onde morar. `T-080` está `bloqueada`; reabri-la é reescopo do diretor, fora
+deste lote.

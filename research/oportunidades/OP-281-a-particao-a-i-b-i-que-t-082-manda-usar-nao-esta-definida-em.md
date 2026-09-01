@@ -5,13 +5,13 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: passivo-cientifico
-estado: aberta
+estado: aceita
 origem: T-082 (medido ao montar, ordem de montador-contexto de 2026-08-20)
 papel_alvo: diretor
 criado_em: 2026-08-20
 medido_em:
   - research/tarefas/T-079/fontes-externas/XYL-0709-4676-extrato.md@3bf5f8b8587a
-atualizado_em: 2026-08-20
+atualizado_em: 2026-08-31
 ---
 
 # OP-281 — a particao (a(i), b(i)] que T-082 manda usar nao esta definida em nenhuma fonte congelada: ela aparece uma unica vez no repositorio, no resumo de XYL-0709-4676-extrato linha 16, e o corpo do artigo esta fora por licenca assumed-1991-2003
@@ -85,4 +85,15 @@ Nenhuma oportunidade aberta sobre `T-082` alem de `OP-276` e `OP-280`, ambas des
 
 ## Decisão
 
-<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+**Aceita em 2026-08-31, bloqueada por autoridade de reescopo.** Mesmo bloqueio que `OP-276`,
+medido no mesmo evento: `T-082/eventos/000010-tarefa-transicao.md` (2026-08-26) já confirmou
+este segundo motivo de bloqueio de montagem — "a particao (a(i), b(i)] que o objetivo manda
+usar segue sem definicao em fonte congelada" — e escreveu, verbatim, que "reescrever criterio
+de morte ou escolher rota de derivacao e reescopo, que e do diretor". Das três saídas que a
+oportunidade lista (reescrever a rota para Legendre/Kummer elementar, baixar o PDF de
+Xylouris fora do bundle com conferência de digest, ou aceitar que o executor reconstrua a
+partição do zero), qualquer uma exige decisão de quem tem autoridade de reescopo sobre
+`T-082`, hoje `bloqueada`. Este lote de execução não tem essa autoridade nem foi instruído a
+criar tarefa nova; a medição em si (a partição aparece uma única vez no repositório, como
+menção e não como definição, por causa da licença `assumed-1991-2003` do arXiv) está correta
+e não precisa de mais nada.

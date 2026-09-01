@@ -5,14 +5,14 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: passivo-cientifico
-estado: aberta
+estado: aceita
 origem: T-077 (revisao critica, agente-3)
 papel_alvo: montador-contexto
 criado_em: 2026-08-20
 medido_em:
   - research/tarefas/T-077/bundle/instrucoes.md@a514bada4efc
   - research/tarefas/T-077/outbox/codigo/analise.js@06a1bc9df9fa
-atualizado_em: 2026-08-20
+atualizado_em: 2026-08-31
 ---
 
 # OP-259 — a condicao 4 do modelo nulo agrega sobre L inteiro e um unico rotulo injetivo crava a contagem de todo alvo: com E-rep e E-perfilLocalCanon dentro de L a media nula do estrato estrutural sobe a 2,040 sem rotulo informativo nenhum
@@ -66,4 +66,14 @@ limiar do critério de morte de `T-076` é cruzado pela união de classes disjun
 
 ## Decisão
 
-<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+**Aceita em 2026-08-31, bloqueada por imutabilidade de bundle.** Mesmo par
+`bundle/instrucoes.md`/`outbox/codigo/analise.js` de `T-077` que `OP-258` mede: a condição 4
+do modelo nulo pré-registrado continua agregando sobre `L` inteiro sem excluir rótulos
+injetivos antes de medir. A emenda é de uma frase no texto de montagem, mas esse texto vive
+em `bundle/instrucoes.md`, imutável por construção
+(`research/governanca/protocolos/historico-de-arquivo.md` §1), e só é reescrito por
+`reescopo` de tarefa `bloqueada` — ato do `diretor`, não do executor (mesmo padrão confirmado
+no evento 000010 de `T-082`, citado em `OP-258`). `papel_alvo: montador-contexto` na própria
+oportunidade já indica que o conserto é para a PRÓXIMA montagem que reusar este texto, não
+para a entrega já congelada de `T-077`. Este lote não autoriza remontar tarefa nem criar
+tarefa nova; a linha certa a mudar está identificada e documentada, falta autoridade.

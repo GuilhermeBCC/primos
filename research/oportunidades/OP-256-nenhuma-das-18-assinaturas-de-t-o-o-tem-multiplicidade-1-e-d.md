@@ -4,13 +4,13 @@ tipo_documento: investigacao.oportunidade
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: pesquisa
-estado: aberta
+estado: aceita
 origem: T-076 (proposta 2 do executor agente-2, aceite por agente-3)
 criado_em: 2026-08-20
 medido_em:
   - research/tarefas/T-076/outbox/propostas.md@7d9c462ce020
   - research/tarefas/T-077/outbox/codigo/analise.js@06a1bc9df9fa
-atualizado_em: 2026-08-20
+atualizado_em: 2026-08-31
 ---
 
 # OP-256 — nenhuma das 18 assinaturas de T_O/|O| tem multiplicidade 1 e D1, D2 e D3 dao contagem identica nos 8 grupos: nenhuma assinatura e negativo nem multiplo racional de outra
@@ -68,4 +68,14 @@ nenhuma toca multiplicidade nem equivalência projetiva. Não é duplicata.
 
 ## Decisão
 
-<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+**Aceita em 2026-08-31, bloqueada por trabalho ainda não terminado.** O achado (0/18
+multiplicidades iguais a 1, `D1`/`D2`/`D3` idênticas nos 8 grupos) já está medido e registrado
+no corpo desta oportunidade — isso não precisa de mais nenhum ato. O que falta para fechar de
+verdade é exatamente o que o critério de morte pede: estender a medição a primos fora dos 7 do
+gate, para testar se a ausência de cauda sobrevive. Isso é medição nova sobre o objeto de
+`sato_tate_vertical_cliques` (571 órbitas, 18 assinaturas), não conserto de um defeito num
+arquivo existente — exige gerar órbitas para primos adicionais e recalcular multiplicidades e
+as três definições `D1`/`D2`/`D3`, trabalho de escala de tarefa de pesquisa nova. Este lote foi
+instruído a não criar tarefas novas nem rodar `planejar.js`; abrir essa extensão é decisão do
+`planejador`/`diretor`, não deste executor. Não é "falta de tempo": é fora da autoridade e do
+escopo que este lote autoriza.

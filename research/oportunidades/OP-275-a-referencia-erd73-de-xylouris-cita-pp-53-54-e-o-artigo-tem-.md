@@ -4,10 +4,10 @@ tipo_documento: investigacao.oportunidade
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: registro
-estado: aberta
+estado: aceita
 origem: T-080
 criado_em: 2026-08-20
-atualizado_em: 2026-08-20
+atualizado_em: 2026-08-31
 ---
 
 # OP-275 — a referencia [Erd73] de Xylouris cita pp. 53-54 e o artigo tem pp. 53-56, e o erro se propaga por copia
@@ -36,4 +36,18 @@ Buscado na fila de oportunidades abertas por achados sobre paginacao, referencia
 
 ## Decisão
 
-<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+**Aceita em 2026-08-31, bloqueada pela mesma entidade certificada do `OP-274`.** Localizei
+todos os pontos vivos do corpus que citam `[Erd73]` com `53-54`: fora de bundles congelados
+de tarefa (imutáveis) e de `fontes-externas/` (transcrição verbatim do scan, que não se
+corrige — é o que Xylouris escreveu), a única superfície viva e citável é
+`research/evidencias/externas/PREC-C093-item7-xylouris-2007.md`, linhas 189 (transcrição
+verbatim do resumo de Xylouris — correta como está, não deve mudar) e 277 (a tabela da
+entidade, que copia `53–54` sem nota). A linha 277 é conteúdo da mesma entidade certificada
+que `OP-274` já mediu como sob a barra de `AGENTS.md` §2.5 — qualquer edição de conteúdo
+dela, mesmo cosmética, é *adição* à superfície canônica e exige as quatro condições
+simultâneas, inclusive parecer de `revisor-critico` e conformidade de `revisor-integrador`
+distintos do executor. Não corrigi a linha 189 (é transcrição fiel do erro original de
+Xylouris) nem a 277 (fora da minha barra). A correção certa — `Arch. Math. (Basel) 24
+(1973), 53-56`, com `Satz (1)/(2)` nas pp. 53-54 como localização interna — está redigida e
+pronta para quando o rito de `OP-274` rodar; o veículo mais natural é a mesma passagem pelo
+quórum, não uma edição isolada e paralela desta.

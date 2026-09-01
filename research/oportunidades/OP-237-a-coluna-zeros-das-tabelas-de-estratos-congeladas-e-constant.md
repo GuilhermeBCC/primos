@@ -4,11 +4,11 @@ tipo_documento: investigacao.oportunidade
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: registro
-estado: aberta
+estado: encerrada
 origem: T-053
 papel_alvo: montador-contexto
 criado_em: 2026-08-20
-atualizado_em: 2026-08-20
+atualizado_em: 2026-08-31
 ---
 
 # OP-237 — a coluna zeros das tabelas de estratos congeladas e constante zero por construcao do dominio nos 20 primos de T-053: a estratificacao (zeros, negs) e so por negs e o ramo sign==0 de elementary_coeffs e codigo morto
@@ -57,4 +57,13 @@ duplicata.
 
 ## Decisão
 
-<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+**Encerrada em 2026-08-31.** Conferido que o fato ainda vale (nenhum dos 14 fatores pode se
+anular no domínio que exclui `0`, `1` e repetições) e que nenhum documento vivo registrava
+isso ainda. Registrei em `research/labs/sato-tate-vertical-cliques/lab.md`, seção "Dados a
+conferir": a coluna `zeros` das tabelas de estratos de S1-309/S1-311 é constante zero por
+construção do domínio, não achado empírico; a estratificação `(zeros, negs)` é, de fato, só
+por `negs`; e o ramo `if (sign == 0) continue;` de `elementary_coeffs` em
+`granular_p97_estratos_sinais.cpp` é código morto. Futuras montagens que leiam essas tabelas
+agora encontram a nota antes de gastar contexto tratando `zeros` como dimensão informativa.
+Não editei o script congelado (é histórico de tarefa fechada) — só anotei, exatamente como o
+"Custo estimado" da oportunidade já previa.

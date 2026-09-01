@@ -5,11 +5,11 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: conclusao-alem-da-amostra
-estado: aberta
+estado: aceita
 origem: T-080 (medido ao emitir RC-T-080)
 papel_alvo: diretor
 criado_em: 2026-08-20
-atualizado_em: 2026-08-20
+atualizado_em: 2026-08-31
 ---
 
 # OP-276 — o criterio de morte de T-082 e satisfazivel sem medir o que a tarefa quer: o sinal da anomalia B de T-080 ja e determinado por log n/log k
@@ -86,4 +86,17 @@ criada hoje. `OP-274` e `OP-275`, da mesma tarefa, tratam de anotacao e de pagin
 
 ## Decisão
 
-<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+**Aceita em 2026-08-31, bloqueada por autoridade de reescopo.** Conferi `T-082/tarefa.md`:
+segue `estado_operacional: bloqueada`, e o evento 000010 (2026-08-26) — a tentativa de
+montagem mais recente — já mediu e confirmou este achado por conta própria (11 de 11 linhas
+publicadas reproduzidas por álgebra sobre a coluna 3 de `T-080` §3.3, sem termo de segunda
+ordem) e escreveu, verbatim: **"Reescrever criterio de morte ou escolher rota de derivacao e
+reescopo, que e do diretor; montar assim seria destravar omitindo conflito, proibido por
+agente-cientifico §0.5."** Isso é exatamente o `papel_alvo: diretor` que esta oportunidade já
+declarava. `reescopo` é comando de `research/ferramentas/tarefas.js`, mas exige uma fonte
+declarada com sha256, dois papéis distintos do meu (`diretor` decide o novo contrato, e a
+mudança de escopo de uma tarefa de pesquisa em andamento não é ato de execução), e este lote
+não me autoriza a agir como diretor nem a remontar tarefa. O achado (o sinal é determinado
+algebricamente por `log n/log k`, não por termo de segunda ordem nenhum) está medido, correto
+e reproduzido duas vezes de forma independente; falta só quem tem autoridade para reescrever
+o contrato de `T-082`.

@@ -5,13 +5,13 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: conclusao-alem-da-amostra
-estado: aberta
+estado: aceita
 origem: T-080 (RC-T-080 achado 1, bloqueante)
 papel_alvo: diretor
 criado_em: 2026-08-20
 medido_em:
   - research/tarefas/T-080/outbox/resultado.md@66694800baf9
-atualizado_em: 2026-08-20
+atualizado_em: 2026-08-31
 ---
 
 # OP-278 — a secao 5 de T-080 afirma a ausencia de Omega sobre os tres documentos da cadeia com dois deles lidos so em trechos: o extrato de Xylouris recusa explicitamente sustentar isso e o OCR de [Erd79] torna a contagem por grafia nao confiavel
@@ -112,4 +112,15 @@ ferramenta de parecer, não sobre o mérito da entrega.
 
 ## Decisão
 
-<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+**Aceita em 2026-08-31, bloqueada por imutabilidade de `outbox/`.** Este é o achado
+bloqueante que hoje impede a integração de `T-080` (`RC-T-080`), e o conserto proposto —
+recuar a §5 de `outbox/resultado.md` para a profundidade de leitura que a própria §9 declara
+— é de fato uma frase, não um experimento. Mas `outbox/` de tarefa é imutável por construção
+(`research/governanca/protocolos/historico-de-arquivo.md` §1: "`bundle/`, `lease/`,
+`outbox/` dentro de tarefas — imutáveis por construção"), e `T-080` está
+`estado_operacional: bloqueada`. Editar essa frase é reentrada de tarefa — reescopo ou
+decomposição, atos exclusivos do `diretor`/`planejador` (mesma exigência de autoridade
+medida em `OP-276`/`OP-281` sobre `T-082`) —, não algo que um executor sozinho, neste lote,
+possa fazer sem reescrever uma entrega que o sistema trata como registro histórico. A frase
+certa já está redigida na própria oportunidade e pronta para uso na hora em que alguém com
+autoridade de reescopo reabrir `T-080`.

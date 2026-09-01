@@ -5,14 +5,14 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: residuo-de-conserto
-estado: aberta
+estado: aceita
 origem: RC-T-064
 papel_alvo: agente-cientifico
 criado_em: 2026-08-20
 medido_em:
   - research/tarefas/T-064/bundle/arquivos/legacy/labs_archive/relacao_primo_quadrado_avancado/experiments/12_kummer_single_carry.py@89aef4d79986
   - research/tarefas/T-064/bundle/arquivos/research/governanca/papeis/revisor-critico.md@6107f18ff7e9
-atualizado_em: 2026-08-20
+atualizado_em: 2026-08-31
 ---
 
 # OP-286 — o gate de tautologia de revisor-critico.md secao 3 e obrigatorio antes de R2+ e nenhuma das tres entregas seguidas desta linha o rodou: RC-T-062 o rodou pelo critico, RC-T-063 fez dele o titulo, e RES-T-064 declara R3 sem roda-lo nem citar que ja fora rodado no mesmo laco
@@ -52,4 +52,14 @@ O que esta oportunidade acrescenta e a **recorrencia medida em tres entregas seg
 
 ## Decisão
 
-<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+**Aceita em 2026-08-31, bloqueada por alvo em governança protegida.** O conserto é
+"normativo: nomear o gate como critério de aceitação no papel `agente-cientifico` e no
+template de montagem" — ambos vivem em `research/governanca/papeis/`, governança protegida,
+exclusiva do dono. Não é caso de reescrever código: o gate já existe, já funciona (passou nas
+6 bases compostas testadas por `RC-T-062`, quebra nas 8 bases compostas de `RC-T-064`, vale
+exato nas 6 primas) — falta só o lugar dele no fluxo, e mover o lugar é editar a norma que
+descreve o papel do executor, exatamente o que
+`research/governanca/protocolos/escalada-ao-dono.md` §1.1 reserva ao dono ("nenhum papel do
+fluxo edita norma, nem a que descreve o próprio papel"). A recorrência medida (três entregas
+seguidas do mesmo objeto sem rodar o gate antes de subir a R2+) fica registrada aqui como
+está.

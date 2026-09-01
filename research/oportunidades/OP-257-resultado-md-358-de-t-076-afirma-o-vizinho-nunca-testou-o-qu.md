@@ -5,7 +5,7 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: conclusao-alem-da-amostra
-estado: aberta
+estado: aceita
 origem: T-076 (RC-T-076 achado 1, bloqueante, por agente-3; bloqueio por agente-1)
 papel_alvo: agente-cientifico
 criado_em: 2026-08-20
@@ -15,7 +15,7 @@ medido_em:
   - research/tarefas/T-076/bundle/arquivos/legacy/labs/sato_tate_vertical_cliques/validacoes/validacao_perfil_valores_orbitas_A.py@7b810a430b3a
   - research/tarefas/T-076/bundle/instrucoes.md@0e40b2a11380
   - research/tarefas/T-076/outbox/resultado.md@4db970cf0e77
-atualizado_em: 2026-08-20
+atualizado_em: 2026-08-31
 ---
 
 # OP-257 — resultado.md:358 de T-076 afirma 'O vizinho nunca testou o quociente' sobre um lab cujo LOG.md de 900.264 B esta fora do bundle e nao foi lido, e nenhuma afirmacao da entrega carrega marcador [LIDO - ...]
@@ -83,4 +83,16 @@ ausência sem marcador de leitura em `T-076`.
 
 ## Decisão
 
-<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+**Aceita em 2026-08-31, bloqueada por imutabilidade de `outbox/`.** Conferi que o defeito
+continua exatamente como medido: `research/tarefas/T-076/outbox/resultado.md:358` ainda
+escreve, verbatim, "O vizinho nunca testou o quociente." — afirmação de ausência sobre o lab
+inteiro, sustentada só pelos três arquivos congelados no bundle, sem marcador `[LIDO — ...]`
+ao lado. O conserto que a oportunidade pede é uma linha — mas `outbox/` de tarefa é imutável
+por construção (`research/governanca/protocolos/historico-de-arquivo.md` §1: "`bundle/`,
+`lease/`, `outbox/` dentro de tarefas — imutáveis por construção"), e por isso este executor
+não pode editar `resultado.md` diretamente sem quebrar essa garantia. `T-076` está em
+`estado_operacional: bloqueada`, cuja única saída é reescopo (`contexto_pendente`) ou
+decomposição (`cancelada`) — atos do `diretor`/`planejador`, não do executor, e o lote que
+gerou esta rodada instrui explicitamente a não criar tarefas novas. O bloqueio é estrutural,
+não falta de tempo: a linha certa a trocar está identificada, e falta autoridade para
+reabrir `outbox/` de uma tarefa bloqueada.

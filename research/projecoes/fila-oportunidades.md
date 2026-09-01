@@ -12,7 +12,7 @@ atualizado_em: 2026-08-31
 **Gerado por** `node research/ferramentas/oportunidades.js fila`. Não editar à mão:
 divergência entre esta projeção e os documentos é defeito da projeção.
 
-Total: 539.
+Total: 542.
 
 A coluna **evidência** compara os digests de `medido_em` com os arquivos no disco de
 hoje: `ok` = intacta, `movida` = o que a oportunidade mediu mudou depois de ela ser
@@ -254,6 +254,9 @@ não aferível por declaração. `movida` bloqueia a triagem até alguém reler 
 | OP-538 | `defeito` | aberta | — | T-135 | 2026-08-31 | [[research/oportunidades/OP-538-a-prova-contexto-de-t-135-declara-zero-exclusoes-enquanto-o-]] |
 | OP-539 | `registro` | aberta | — | T-138 | 2026-08-31 | [[research/oportunidades/OP-539-os-dois-casos-legitimos-do-harness-c074-caso-json-c081-caso-]] |
 | OP-540 | `registro` | aberta | — | T-138 | 2026-08-31 | [[research/oportunidades/OP-540-metodo-monta-dict-de-chaves-fixas-e-descarta-campos-extras-d]] |
+| OP-541 | `defeito` | aberta | — | T-133 | 2026-08-31 | [[research/oportunidades/OP-541-a-entrega-de-t-133-nao-traz-artefato-regeneravel-e-quatro-co]] |
+| OP-542 | `defeito` | aberta | — | T-133 | 2026-08-31 | [[research/oportunidades/OP-542-prova-contexto-md-de-t-133-declara-tabela-de-exclusoes-vazia]] |
+| OP-543 | `registro` | aberta | — | T-133 | 2026-08-31 | [[research/oportunidades/OP-543-a-branch-migracao-classificar-linhagens-carrega-o-commit-ffe]] |
 
 ## Aceitas
 

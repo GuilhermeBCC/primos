@@ -4,13 +4,13 @@ tipo_documento: operacao.tarefa
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tarefa_id: T-133
-estado_operacional: resultado_entregue
+estado_operacional: em_revisao
 papel: agente-cientifico
 classe: migracao
 prioridade: 1
 criterio_de_morte: (a) AMOSTRA CEGA: a medicao se faz sobre uma amostra ALEATORIA declarada antes de olhar, com o tamanho escrito no pre-registro; se a entrega escolher quais ler depois de ver o conteudo, o resultado nao mede a populacao e a tarefa falha. (b) CLASSIFICACAO INVENTADA: se para fechar a conta a entrega atribuir campo que a linhagem nao sustenta, falha — o cabecalho de cada uma diz "nenhum campo epistemologico foi atribuido: a preparacao transcreve, nao atribui", e derivar do texto transcrito e diferente de decidir por ele. (c) o desfecho "a maioria exige julgamento" e RESULTADO e nao falha: ele muda o plano e e exatamente o que esta medicao existe para descobrir.
 criado_em: 2026-08-31T21:58:06.737Z
-atualizado_em: 2026-08-31T22:08:47.221Z
+atualizado_em: 2026-09-01T00:32:57.832Z
 ---
 
 # T-133 — medir quantas das 374 linhagens validadas dao para classificar so com o que elas ja transcrevem, antes de classificar qualquer uma

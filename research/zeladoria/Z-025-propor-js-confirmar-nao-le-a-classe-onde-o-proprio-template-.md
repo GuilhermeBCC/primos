@@ -3,9 +3,11 @@ id: Z-025
 tipo_documento: operacao.fila
 estado_documental: ativo
 autoria: Guilherme Farias Lima
-estado: aberta
+estado: promovida
 alvo: propor.js
 origem: T-139
+ator_fechamento: agente-1
+op: OP-548
 criado_em: 2026-08-31
 atualizado_em: 2026-08-31
 ---

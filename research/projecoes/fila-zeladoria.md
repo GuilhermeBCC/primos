@@ -11,14 +11,14 @@ atualizado_em: 2026-08-31
 
 > Projecao regeneravel por `node research/ferramentas/zeladoria.js fila`. Nao edite.
 
-**Abertas: 1.** Esta fila termina toda rodada em zero — ver
+**Abertas: 0.** Esta fila termina toda rodada em zero — ver
 [[research/governanca/papeis/zelador.md]].
 
 | item | alvo do conserto | titulo |
 |---|---|---|
-| Z-025 | `propor.js` | propor.js confirmar nao le a classe onde o proprio template manda escreve-la: T-139 declarou 'Tipo: defeito, classe passivo-cientifico' dentro do porque conforme OP-291 e a tarefa nasceu com classe default pesquisa |
+| — | — | *fila zerada* |
 
-## Fechadas: 24
+## Fechadas: 25
 
 Ficam listadas para que `promovida` sem oportunidade seja visivel — ver `F6`.
 
@@ -48,3 +48,4 @@ Ficam listadas para que `promovida` sem oportunidade seja visivel — ver `F6`.
 | Z-022 | promovida | `OP-514` |
 | Z-023 | promovida | `OP-531` |
 | Z-024 | resolvida | — |
+| Z-025 | promovida | `OP-548` |

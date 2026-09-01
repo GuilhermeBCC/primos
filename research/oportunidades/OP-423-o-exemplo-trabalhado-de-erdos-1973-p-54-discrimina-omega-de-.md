@@ -4,11 +4,11 @@ tipo_documento: investigacao.oportunidade
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: registro
-estado: aberta
+estado: encerrada
 origem: RC-T-081
 papel_alvo: agente-cientifico
 criado_em: 2026-08-26
-atualizado_em: 2026-08-26
+atualizado_em: 2026-09-01
 ---
 
 # OP-423 — o exemplo trabalhado de Erdos 1973 p.54 discrimina omega de Omega numericamente: a folha imprime 10 e 9, que sao omega(C(42,21)) e omega(C(48,21)); sob Omega seriam 12 e 13
@@ -84,4 +84,27 @@ numerico de grafia.
 
 ## Decisão
 
-<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+**Consertado — verificado de forma independente em 2026-09-01, e o critério de morte NÃO
+derrubou o achado.** Recalculei `ω` e `Ω` de `C(42,21)` e `C(48,21)` por fatoração exata
+(`sympy.factorint`), sem depender da medição prévia de `RC-T-081`:
+
+```
+python -c "
+from sympy import factorint, binomial
+for n,k in [(42,21),(48,21)]:
+    v = binomial(n,k); f = factorint(v)
+    print(n,k,'omega=',len(f),'Omega=',sum(f.values()))
+"
+42 21 omega= 10 Omega= 12
+48 21 omega= 9 Omega= 13
+```
+
+Bate exatamente com a leitura da folha 2 (`V(C(42,21))=10`, `V(C(48,21))=9`) só sob `ω`; sob
+`Ω` os valores seriam 12 e 13, que não reproduzem os números impressos. O critério de morte
+("se `Ω` também produzir 10 e 9... esta oportunidade cai") não se aplica — o fato sobrevive.
+
+O fato já estava registrado de forma durável em `RC-T-081` ("O que não caiu" item 3,
+"Oportunidades" item 1); esta verificação é uma segunda confirmação independente, por rota
+própria (fatoração direta, não a varredura `k=1..21` de `T-081`). Não decidi atribuição nem
+mexi em `OP-278`/`C-093`/`PREC-C093` — a própria oportunidade reserva essa decisão ao
+`revisor-integrador` sob `AGENTS.md` §2.5, fora do escopo deste registro.

@@ -32,6 +32,7 @@
 
 "use strict";
 
+const fs = require("node:fs");
 const path = require("node:path");
 
 const indice = require("./indice.js");
@@ -78,33 +79,81 @@ function eventos() {
   return saida;
 }
 
+// CACHE DE LEDGER POR ARQUIVO, invalidado por `mtimeMs` + `size` — a mesma chave que
+// `indice.js` usa para o resto do acervo, e pela mesma razao: `mtimeMs` sozinho perde a
+// escrita que cai dentro da resolucao do relogio, e `size` sozinho perde a troca de mesmo
+// tamanho.
+//
+// Medido 2026-09-01 sobre o acervo vivo, decompondo os 619 ms de `construir()`:
+//   varrer a arvore ............  93 ms   (4.697 .md, dos quais 1.458 .log.md)
+//   ler e parsear os .log.md ... 249 ms   (4.259 entradas)
+//   statSync nos mesmos ........  27 ms
+//   eventos() ..................   1 ms   (le do indice, ja parseado)
+// Entre duas geracoes muda um punhado de arquivos — o autocommit toca poucos por minuto — e
+// mesmo assim os 1.458 eram relidos inteiros. Trocar 249 ms de leitura por 27 ms de stat e o
+// unico corte grande que existe aqui sem mudar onde o dado mora.
+//
+// O que NAO foi feito, de propositio: derivar isto do `observador.js`. Ele ja sabe o que mudou,
+// mas amarrar o feed ao observador faria a atividade depender de o watcher estar de pe, e a
+// reconstrucao sob demanda deixaria de ser correta sozinha. `statSync` e barato o bastante.
+const cacheLedger = new Map();
+
 function historicos(raiz) {
   const saida = [];
   const arquivos = metadata
     .listMarkdownFiles(path.join(raiz, "research"), { exclude: ["bundle", "lease", "outbox", "projecoes"] })
     .filter(function (p) { return /\.log\.md$/.test(p); });
 
+  const vistos = new Set();
+
   for (let i = 0; i < arquivos.length; i += 1) {
     const abs = arquivos[i];
     const rel = barras(path.relative(raiz, abs));
+    vistos.add(rel);
+
+    // O arquivo pode ter sumido entre a varredura e agora — o acervo e escrito enquanto e
+    // lido. Sumico nao e defeito do ledger: e ausencia, e ausencia nao vira item.
+    let st = null;
+    try {
+      st = fs.statSync(abs);
+    } catch (erro) {
+      cacheLedger.delete(rel);
+      continue;
+    }
+
+    const guardado = cacheLedger.get(rel);
+    if (guardado && guardado.mtimeMs === st.mtimeMs && guardado.size === st.size) {
+      // Empurrados POR REFERENCIA. Verificado: nada a jusante muta item — `filtrar` e `contar`
+      // so leem, `pagina` fatia, e `ordenar` ordena o array novo desta passada, nao os de
+      // dentro do cache. Copiar 4.259 objetos por reconstrucao desfaria metade do ganho.
+      for (let k = 0; k < guardado.itens.length; k += 1) saida.push(guardado.itens[k]);
+      continue;
+    }
+
+    const doArquivo = [];
     let linhas = [];
     try {
       linhas = historico.readEntries(abs) || [];
     } catch (erro) {
       // Ledger ilegivel entra como UM item de defeito, e nao como silencio. Um feed que
-      // engole o arquivo quebrado faz o buraco parecer ausencia de atividade.
-      saida.push({
+      // engole o arquivo quebrado faz o buraco parecer ausencia de atividade. E o item de
+      // defeito TAMBEM e guardado: sem isso, o unico arquivo quebrado do acervo seria o unico
+      // relido a cada geracao, para sempre.
+      doArquivo.push({
         fonte: "historico", data: null, precisao: "sem-data", tipo: "ledger-ilegivel",
         alvo: rel.replace(/\.log\.md$/, ".md"), caminho: rel, quem: null,
         de: null, para: null, motivo: String(erro.message || erro), sequencia: null, digest: null
       });
+      cacheLedger.set(rel, { mtimeMs: st.mtimeMs, size: st.size, itens: doArquivo });
+      for (let k = 0; k < doArquivo.length; k += 1) saida.push(doArquivo[k]);
       continue;
     }
+
     const alvo = rel.replace(/\.log\.md$/, ".md");
     for (let j = 0; j < linhas.length; j += 1) {
       const c = linhas[j];
       const data = RX_ISO.test(String(c[1] || "")) ? String(c[1]).slice(0, 10) : null;
-      saida.push({
+      doArquivo.push({
         fonte: "historico",
         data: data,
         precisao: data ? "dia" : "sem-data",
@@ -119,6 +168,14 @@ function historicos(raiz) {
         digest: c[6] || null
       });
     }
+    cacheLedger.set(rel, { mtimeMs: st.mtimeMs, size: st.size, itens: doArquivo });
+    for (let k = 0; k < doArquivo.length; k += 1) saida.push(doArquivo[k]);
+  }
+
+  // Despejo do que sumiu. Sem isto o Map so cresce, e num processo que fica de pe por dias
+  // ele viraria uma segunda copia do acervo — inclusive dos arquivos ja apagados.
+  if (cacheLedger.size > vistos.size) {
+    for (const chave of [...cacheLedger.keys()]) if (!vistos.has(chave)) cacheLedger.delete(chave);
   }
   return saida;
 }

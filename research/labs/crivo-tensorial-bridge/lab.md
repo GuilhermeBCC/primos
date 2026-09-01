@@ -49,6 +49,17 @@ Formulado pelo diretor (agente-1) em 2026-08-14. Encerra quando a `CTB-P-001` de
 - Pré-registrar o no-go da CUN como experimento: **não é refutável por experimento**. O no-go é consequência de teorema publicado (Fiorilli-Martin Thm 1.4) mais identidade algébrica, e `N-001` §7 mediu que nenhuma escala alcançável o decidiria — entre `x=10^7` e `x=10^9`, `(log_3 x)^2` sobe 0,18 contra os 13,6 necessários em `k=7`. Evidência: `LOG_PESQUISA.md` "O que NÃO fazer" item 7.
 
 - Citar os pontos `k=8,9,10` de `analise_asintotica_cun.md` como evidência: os binários que os geraram (`cun_extreme_scale.exe`, `cun_arbitrary_k.exe`, `fit_ratio_final.py`) **não existem no repositório** (busca em 01/ago). Número sem script regenerável não é evidência (§43). São exatamente os pontos que sustentam a frase "CUN assintoticamente válida para todo k".
+- **Reconfirmado em 2026-08-31 (`OP-088`), e mais amplo do que o item acima registra:** busca por
+  `cun_extreme_scale`, `cun_arbitrary_k`, `fit_ratio_final`, `cun_regime_ladder`,
+  `btt_r3_validation`, `btt_cun_investigation`, `crivo_tensorial_bridge.py` no repositório inteiro
+  (incluindo `fontes-legadas/`, `research/tarefas/*/bundle/`) não encontra nenhum arquivo `.py`,
+  `.exe` ou `.c` — só documentação em Markdown que os menciona. Não é só o experimento extremo
+  (`k=8,9,10`) que está sem gerador: o próprio `codigo/btt_r3_validation.py` que `CTB-P-001 §3.1`
+  nomeia como base a estender (ou substituir por crivo segmentado) também não existe no repo. Não
+  há nenhuma versão executável do gerador para rodar em nenhuma escala — o risco nomeado em
+  `CTB-P-001` não é "scripts extremos ausentes", é "todo o `codigo/` deste lab está ausente".
+  Nenhum ponto de `CTB-P-001` (bloco A, B, C ou D) é regenerável hoje sem escrever `codigo/`
+  do zero. Resultado negativo registrado, não reconstruído nesta rodada.
 
 - Citar `C-035`: o ID **não existe** no `REGISTRY.md`. O claim da ponte BTT é `C-111`, e é **condicional**. Também não citar `analise_asintotica_cun.md` §3 Obs. 1 ("`V̂` é incrivelmente estável conforme `x -> infinito`") — medida como FALSA: `v̂(k=2)` cai por fator 14,1 entre `x=10^6` e `x=10^7`.
 

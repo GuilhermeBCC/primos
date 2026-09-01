@@ -11,6 +11,7 @@
 const crypto = require("node:crypto");
 const fs = require("node:fs");
 const path = require("node:path");
+const { execFileSync } = require("node:child_process");
 const { TextDecoder } = require("node:util");
 const { dataLocal, parseMarkdownFile } = require("./metadata.js");
 const { resolverPapel } = require("./papeis.js");
@@ -42,6 +43,22 @@ const decoders = {
 };
 function bundleError(code, message) { const error = new Error(message); error.code = code; return error; }
 function sha256(value) { return crypto.createHash("sha256").update(value).digest("hex"); }
+// OP-153: congelar o fonte de um produtor nao estabelece QUE VERSAO produziu os numeros de um
+// documento base — so que o fonte hoje diz X. Gravar (ultimo commit, data) por arquivo permite
+// a quem le o bundle comparar contra a data do documento base e notar a lacuna, sem que o
+// montador precise adivinhar qual entidade e "documento base" (isso continua julgamento
+// humano). `execFileSync` (nao `execSync`) para nao passar por cmd.exe no Windows (OP-403: a
+// mesma classe de bug — string de shell interpretada — corrompeu acento circunflexo ali).
+// Best-effort e nunca lanca: arquivo fora do git (ex.: bundle temporario, worktree parcial) ou
+// git ausente do PATH resulta em provenance vazia, nao em bundle quebrado.
+function gitProvenance(projectRoot, actualPath) {
+  try {
+    const out = execFileSync("git", ["log", "-1", "--format=%h\t%ad", "--date=short", "--", actualPath], { cwd: projectRoot, encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] }).trim();
+    if (!out) return { commit: "", data: "" };
+    const [commit, data] = out.split("\t");
+    return { commit: commit || "", data: data || "" };
+  } catch { return { commit: "", data: "" }; }
+}
 function stripTicks(value) { return String(value || "").replace(/`/g, "").trim().replace(/\\/g, "/"); }
 function validRelative(value, label) {
   const relative = stripTicks(value);
@@ -297,7 +314,8 @@ function resolveSources(spec, projectRoot, ownership) {
       divergiu = true;
     }
     if (divergiu) continue;
-    resolved.push({ entity, path: requested, actualPath, origin, purpose: item.finalidade || "contexto", producerState: outboxArtifact?.producerState || null, ...source });
+    const provenance = gitProvenance(projectRoot, actualPath);
+    resolved.push({ entity, path: requested, actualPath, origin, purpose: item.finalidade || "contexto", producerState: outboxArtifact?.producerState || null, ultimoCommit: provenance.commit, dataUltimoCommit: provenance.data, ...source });
   }
   if (hashMismatches.length) {
     const error = bundleError("HASH_MISMATCH", [
@@ -823,7 +841,14 @@ function mountContext(options) {
     ? ["## Equivalencias de caminhos legados", "", ...aliasesLegados.map((item) => `- \`${item.historicalPath}\` -> \`${item.actualPath}\` (sha256 \`${item.sha256}\`)`)].join("\n")
     : "";
   const proofBody = [
-    "## Fontes incorporadas", "", tableMd(["entidade", "path", "resolved_path", "origin", "origin_state", "manifest_sha256", "encoding", "raw_sha256", "raw_bytes", "frozen_sha256", "frozen_bytes"], sources.resolved.map((item) => ({ entidade: item.entity, path: item.path, resolved_path: item.actualPath, origin: item.origin, origin_state: item.producerState || "", manifest_sha256: item.sha256, encoding: item.encoding, raw_sha256: item.rawSha256, raw_bytes: item.rawBytes, frozen_sha256: item.frozenSha256, frozen_bytes: item.bytes }))), "",
+    // `ultimo_commit`/`data_ultimo_commit` (OP-153): proveniencia do FONTE congelado, nao do
+    // documento base que o cita. Congelar o fonte atual so estabelece "o arquivo hoje faz X";
+    // se a data aqui for POSTERIOR a data do documento base do claim, isso e sinal de alarme —
+    // o numero publicado pode ter saido de uma versao anterior do arquivo, nao desta. A
+    // comparacao com a data do documento base fica para quem le a prova (o montador nao
+    // adivinha qual entidade e "documento base"); vazio quando o arquivo nao esta rastreado
+    // pelo git (best-effort, `gitProvenance` nunca lanca).
+    "## Fontes incorporadas", "", tableMd(["entidade", "path", "resolved_path", "origin", "origin_state", "manifest_sha256", "encoding", "raw_sha256", "raw_bytes", "frozen_sha256", "frozen_bytes", "ultimo_commit", "data_ultimo_commit"], sources.resolved.map((item) => ({ entidade: item.entity, path: item.path, resolved_path: item.actualPath, origin: item.origin, origin_state: item.producerState || "", manifest_sha256: item.sha256, encoding: item.encoding, raw_sha256: item.rawSha256, raw_bytes: item.rawBytes, frozen_sha256: item.frozenSha256, frozen_bytes: item.bytes, ultimo_commit: item.ultimoCommit || "", data_ultimo_commit: item.dataUltimoCommit || "" }))), "",
     "## Contabilidade do teto", "", tableMd(["componente", "bytes"], [
       { componente: "tarefa.md", bytes: task.bytes },
       { componente: "papel congelado", bytes: roleSource.bytes },

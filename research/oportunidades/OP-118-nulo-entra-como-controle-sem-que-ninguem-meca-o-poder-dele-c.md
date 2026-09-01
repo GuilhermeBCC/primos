@@ -5,7 +5,7 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: divergencia-nao-comparada
-estado: recusada
+estado: encerrada
 origem: T-050 / RC-T-050
 papel_alvo: agente-cientifico
 criado_em: 2026-08-16

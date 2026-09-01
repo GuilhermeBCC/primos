@@ -5,7 +5,7 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: divergencia-nao-comparada
-estado: recusada
+estado: aceita
 origem: T-014 (entrega concluida), reaberto na avaliacao do quadro geral
 criado_em: 2026-08-12
 medido_em:
@@ -58,9 +58,14 @@ Duas coisas mudaram desde 12/ago: o legado foi renomeado para `legacy/`, e `rese
 **A barreira de autoridade continua de pe — a de custo, nao.** O criterio (2) segue valendo como esta:
 escolher entre `C-012` e `C-013` e revisao cientifica, e a tarefa entrega a escolha instruida ao dono.
 
-**Recusada pelo planejador em 2026-08-31.** A fila de tarefas está no teto (22 vivas contra
-teto de 12, vagas = -10): nenhuma oportunidade pode virar tarefa nesta rodada. Isso não é
-julgamento de mérito — a oportunidade passa razoavelmente bem nas seis perguntas (critério de
-morte já reescrito e falseável por `RC-T-033`, sem duplicata, motivo textual específico) —,
-mas hoje não há vaga para abrir a tarefa que faltou ser criada desde 21/ago. Recomendo reabrir
-quando houver vaga.
+**Recusada pelo planejador em 2026-08-31** (revertido no mesmo dia — ver parágrafo seguinte).
+A fila de tarefas está no teto (22 vivas contra teto de 12, vagas = -10): nenhuma oportunidade
+pode virar tarefa nesta rodada. Isso não é julgamento de mérito — a oportunidade passa
+razoavelmente bem nas seis perguntas (critério de morte já reescrito e falseável por
+`RC-T-033`, sem duplicata, motivo textual específico) —, mas hoje não há vaga para abrir a
+tarefa que faltou ser criada desde 21/ago.
+
+**Reclassificada de `recusada` para `aceita` em 2026-08-31**, por auditoria externa: `recusada`
+tira a oportunidade da fila triável e do `aferir` (envelhecimento), e o texto acima já diz que
+o julgamento é de mérito positivo, só sem vaga — `aceita` é o estado que descreve isso e mantém
+a oportunidade viva para a próxima triagem, sem perder o critério de morte já reescrito acima.

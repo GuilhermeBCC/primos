@@ -3,11 +3,12 @@ id: LAB-GENERALIZACAO-RUIDO-CENTRAL
 tipo_documento: investigacao.lab
 estado_documental: ativo
 autoria: Guilherme Farias Lima
-estado_lab: aberta
+estado_lab: encerrada
+desfecho: absorvida
 origem_legada: legacy/labs/generalizacao_ruido_central/
 origem: migracao do conceito de lab, a partir de obsidian/labs
 criado_em: 2026-08-12
-atualizado_em: 2026-08-14
+atualizado_em: 2026-08-31
 ---
 
 # LAB-GENERALIZACAO-RUIDO-CENTRAL — generalizacao_ruido_central
@@ -34,8 +35,22 @@ Lab legado em `legacy/labs/generalizacao_ruido_central/`. O conteudo permanece l
 
 ## Critério de encerramento
 
-
-Formulado pelo diretor (agente-1) em 2026-08-14. Encerra quando existir forma fechada de `C_k` **derivada** (não ajustada), que reproduza `C_2 = 1/2 + eta(1/2)` exatamente e passe em teste fora da amostra num `k` não usado na derivação — desfecho `resolvida`; ou quando se medir que a estatística de carries do multinomial não fecha em forma fechada — desfecho `abandonada`. Encerra por `absorvida` se a resposta vier inteira da forma fechada de `C_infinito(theta)` do lab `LAB-P007-LEI-PARABOLICA-R3` — nesse caso este lab não tem objeto próprio, e isso é resultado, não perda.
+Formulado pelo diretor (agente-1) em 2026-08-14: encerra por 'absorvida' se a resposta vier
+inteira da forma fechada de C_infinito(theta) do lab LAB-P007-LEI-PARABOLICA-R3. Resolvido em
+2026-08-31 (verificacao de OP-058): C_k E' caso particular estrito, provado pela decomposicao
+telescopica ja citada neste lab, M_k(n) = prod_{i=1}^{k-1} binom((i+1)n, n) -- identidade
+combinatoria exata (confere por cancelamento direto de fatoriais, nao depende de nenhuma
+constante numerica). Tomando ln de ambos os lados, o ruido de M_k e a SOMA dos ruidos dos k-1
+termos binom((i+1)n, n), cada um com theta = 1/(i+1) na convencao de LAB-P007-LEI-PARABOLICA-R3.
+Igualando as duas assintoticas: C_k * sqrt(kn) ~ soma_{i=1}^{k-1} C(1/(i+1)) * sqrt((i+1)n), ou
+seja C_k = soma_{i=1}^{k-1} C(1/(i+1)) * sqrt((i+1)/k) -- exatamente a formula ja escrita na
+'## Oportunidade' de OP-058. C_k nao e objeto independente: e uma combinacao linear fechada de
+valores de C(theta) em theta = 1/2, 1/3, ..., 1/k. Como C(1/2) ja tem ancora exata (C-091) mas
+C(theta) geral ainda nao tem forma fechada derivada (LAB-P007-LEI-PARABOLICA-R3 continua aberto,
+rota numerica e a lei parabolica ja refutadas la), C_k herda a mesma pendencia -- nao ha trabalho
+proprio a fazer aqui que LAB-P007-LEI-PARABOLICA-R3 nao ja precise fazer. Este lab encerra;
+generalizacao_ruido_central/01_modelo_ruido_k_central.md fica como historico legado, nao como
+objeto vivo.
 
 ## Técnicas descartadas
 

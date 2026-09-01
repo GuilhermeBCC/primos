@@ -3,11 +3,12 @@ id: LAB-CAMINHO-B
 tipo_documento: investigacao.lab
 estado_documental: ativo
 autoria: Guilherme Farias Lima
-estado_lab: suspensa
+estado_lab: encerrada
+desfecho: refutada
 origem_legada: legacy/labs_archive/caminho_B/
 origem: migracao do conceito de lab, a partir de obsidian/labs_archive
 criado_em: 2026-08-12
-atualizado_em: 2026-08-14
+atualizado_em: 2026-08-31
 ---
 
 # LAB-CAMINHO-B — caminho_B
@@ -34,8 +35,13 @@ Lab legado em `legacy/labs_archive/caminho_B/`. O conteudo permanece la e nao fo
 
 ## Critério de encerramento
 
-
-Formulado pelo diretor (agente-1) em 2026-08-14. O critério é o mesmo que o legado já aplicou e **já foi satisfeito**: a hipótese `H1` morre se o viés medido replicar entre chaves distintas — o que aconteceu (`>= 0,995`, 8 chaves, Teste 6). Desfecho medido: **`refutada`**. Este diretor **propõe** o encerramento em `research/tarefas/T-034/outbox/propostas.md`; quem encerra não é ele. O lab permanece `suspensa` até a decisão.
+O objeto do lab (o vies de f(X,Y) mod W nas orbitas de secp256k1 depende de k?) foi formulado
+por T-034 em 2026-08-14. Resolvido em 2026-08-31 (OP-064): o legado (27 projecoes, 11 baterias
+GPU) mede X e Y indistinguiveis de uniformes; o unico vies -- (X.Y) mod W, Z~30 -- replica com
+correlacao >= 0,995 entre 8 chaves distintas, ou seja e estrutural da curva y^2=x^3+7 e nao da
+chave k. O criterio de encerramento (T-034) esta satisfeito pelo proprio legado, sem medicao
+nova necessaria. Desfecho: refutada -- a hipotese de dependencia em k nao sobrevive ao controle
+entre chaves.
 
 ## Técnicas descartadas
 

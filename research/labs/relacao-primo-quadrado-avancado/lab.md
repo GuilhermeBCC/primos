@@ -3,11 +3,12 @@ id: LAB-RELACAO-PRIMO-QUADRADO-AVANCADO
 tipo_documento: investigacao.lab
 estado_documental: ativo
 autoria: Guilherme Farias Lima
-estado_lab: suspensa
+estado_lab: encerrada
+desfecho: resolvida
 origem_legada: legacy/labs_archive/relacao_primo_quadrado_avancado/
 origem: migracao do conceito de lab, a partir de obsidian/labs_archive
 criado_em: 2026-08-12
-atualizado_em: 2026-08-14
+atualizado_em: 2026-08-31
 ---
 
 # LAB-RELACAO-PRIMO-QUADRADO-AVANCADO — relacao_primo_quadrado_avancado
@@ -36,8 +37,18 @@ Lab legado em `legacy/labs_archive/relacao_primo_quadrado_avancado/`. O conteudo
 
 ## Critério de encerramento
 
-
-Formulado pelo diretor (agente-1) em 2026-08-14. O critério é: o lab encerra quando os dois artigos independentes estiverem escritos e as asserções marcadas por nível de confiabilidade — o que o legado registra como **feito** (ambos compilados, red-team de marcação aplicado). Desfecho medido: **`resolvida`**, com as três continuações já vivas em labs próprios. Este diretor **propõe** o encerramento em `research/tarefas/T-034/outbox/propostas.md`; quem encerra não é ele, e a decisão inclui escolher entre `resolvida` e `superada` — o índice trata os dois de forma diferente para quem for reabrir.
+Resolvido em 2026-08-31 (OP-066): conferido PROXIMOS_PASSOS.md (v1.2) congelado no bundle de
+T-034 -- as tres direcoes abertas mapeiam exatamente para os tres labs vivos nomeados:
+(1) Generalizacao Espectral -> LAB-GENERALIZACAO-ESPECTRAL-ALGEBRICA;
+(2) Generalizacao do Ruido Central -> LAB-GENERALIZACAO-RUIDO-CENTRAL (que por sua vez encerrou
+por absorvida em LAB-P007-LEI-PARABOLICA-R3 em 2026-08-31, OP-058 -- linhagem continua
+rastreavel);
+(3) Crivagem de Kummer de Altas Dimensoes -> LAB-CRIVAGEM-KUMMER-ALTAS-DIMENSOES.
+Escopo fechado com paper_spectralsquarefree.pdf e paper_kummercarries.pdf compilados. Desfecho
+resolvida, nao superada -- os resultados do escopo original nao foram substituidos por trabalho
+melhor, foram entregues (dois preprints), e as tres direcoes novas sao extensoes, nao
+correcoes. Nenhum encerramento promove C-094 (O(N^-0,415), amarelo) -- ele segue exatamente como
+estava.
 
 ## Técnicas descartadas
 

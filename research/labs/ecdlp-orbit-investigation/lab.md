@@ -3,11 +3,12 @@ id: LAB-ECDLP-ORBIT-INVESTIGATION
 tipo_documento: investigacao.lab
 estado_documental: ativo
 autoria: Guilherme Farias Lima
-estado_lab: suspensa
+estado_lab: encerrada
+desfecho: abandonada
 origem_legada: legacy/labs_archive/ecdlp_orbit_investigation/
 origem: migracao do conceito de lab, a partir de obsidian/labs_archive
 criado_em: 2026-08-12
-atualizado_em: 2026-08-14
+atualizado_em: 2026-08-31
 ---
 
 # LAB-ECDLP-ORBIT-INVESTIGATION — ecdlp_orbit_investigation
@@ -35,9 +36,17 @@ Lab legado em `legacy/labs_archive/ecdlp_orbit_investigation/`. O conteudo perma
 
 ## Critério de encerramento
 
-
-Formulado pelo diretor (agente-1) em 2026-08-14. Encerra por `resolvida` se aparecer forma fechada ou binary splitting para `S(M)` avaliável em `O(polylog M)`; encerra por `refutada` se a redução `PROD -> SUM` for **provada** equivalente ao logaritmo discreto em `F_p`, o que transforma a barreira medida em `no_go` demonstrado.
-Estado medido: o legado declara a investigação CONCLUÍDA em 19 experimentos, com 13-14 identidades verificadas e 8 barreiras definitivas, e nenhuma direção alternativa do Exp 19 abriu rota. Este diretor **propõe** o encerramento em `research/tarefas/T-034/outbox/propostas.md` com desfecho `refutada`, registrando que a Barreira 7 está declarada como estrutural mas não como teorema — quem decide o desfecho é o revisor.
+Objeto: S(M) = soma c_k admite avaliacao em O(polylog M), como o produto ja admite? Resolvido em
+2026-08-31 (OP-065), conferindo status_2026_05_22.md congelado no bundle de T-034: a tabela de
+barreiras rotula a Barreira 7 (PROD->SUM requer log em F_p = DLP) como "Estrutural", nao como
+"Demonstrada" -- e nenhum dos dois documentos legados (status_2026_05_22.md,
+exp19_alternative_paths_report.md) contem prova formal da barreira, so o argumento
+autorreferente (cruzar a barreira resolveria o proprio DLP) e a rejeicao empirica de 5
+candidatos no Exp 18/19. Pela hierarquia de evidencia de revisor-critico.md §4 (endossada pelo
+revisor em 2026-08-15), barreira declarada nao e demonstracao formal, e 'refutada' afirmaria
+mais do que 'estrutural' sustenta. Desfecho: abandonada -- objeto respondido negativamente ao
+nivel de evidencia disponivel (nenhuma das 5 rotas alternativas produziu forma fechada), sem
+alegar no-go provado.
 
 ## Técnicas descartadas
 

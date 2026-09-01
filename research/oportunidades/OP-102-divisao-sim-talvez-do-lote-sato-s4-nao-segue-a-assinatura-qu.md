@@ -5,7 +5,7 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: divergencia-nao-comparada
-estado: recusada
+estado: encerrada
 origem: T-040 (agente-2, revisor-critico), achado 1 de RC-T-040
 papel_alvo: revisor-integrador
 criado_em: 2026-08-15

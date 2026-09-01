@@ -7,7 +7,7 @@ estado_lab: aberta
 origem_legada: legacy/labs/sato_tate_vertical_cliques/
 origem: migracao do conceito de lab, a partir de obsidian/labs
 criado_em: 2026-08-12
-atualizado_em: 2026-08-12
+atualizado_em: 2026-08-31
 ---
 
 # LAB-SATO-TATE-VERTICAL-CLIQUES — sato_tate_vertical_cliques
@@ -39,7 +39,16 @@ $c_7$ (momentos torcidos) aberta, decomposição incompleta.
   cobre $c_6$, $c_7$, $W_3$, WHT e genus-2 por método de regressão/LOOCV — rigor R1–R2, com
   retratações registradas (ver Técnicas descartadas). Continua parte deste lab (não é lab
   vizinho), mas README é explícito: citar como hipótese/mapa de terreno, nunca como teorema,
-  até passar pelos mesmos gates da raiz.
+  até passar pelos mesmos gates da raiz;
+- Não é $\omega(P_p)$ (o número de clique, isto é, o maior $k$ com $c_k(P_p) > 0$) nem o custo
+  computacional de achá-lo — objeto de `LAB-RAMSEY-PALEY-CLIQUE`, no mesmo grafo. **Fronteira
+  resolvida em 2026-08-31 (`OP-059`):** os dois labs continuam separados porque existe
+  resultado de cada lado que não move o outro — uma fórmula fechada para uma camada $c_k$
+  específica não decide $\omega(P_p)$ sem conhecer todas as camadas até o topo, e uma cota
+  para $\omega(P_p)$ não devolve os valores exatos de $c_k$. Um resultado de um lab pode
+  restringir o outro (ex.: uma fórmula fechada completa para todo $c_k$ até $k=7$ limitaria
+  $\omega(P_p) \le 7$), mas não os torna o mesmo objeto. Este texto espelha o já escrito no
+  lado de `LAB-RAMSEY-PALEY-CLIQUE`.
 
 ## Herança
 

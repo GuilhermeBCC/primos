@@ -4,7 +4,7 @@ tipo_documento: investigacao.oportunidade
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: pesquisa
-estado: recusada
+estado: encerrada
 origem: relatorio externo Discovery Harness 2026-08-15; medicao MED-C081 do arquiteto
 destino: lab
 papel_alvo: planejador

@@ -4,7 +4,7 @@ tipo_documento: evidencia.resultado_processado
 estado_documental: final
 autoria: Guilherme Farias Lima
 criado_em: 2026-08-16
-atualizado_em: 2026-08-16
+atualizado_em: 2026-08-31
 tarefa_id: T-042
 papel: agente-cientifico
 ator: agente-3
@@ -208,7 +208,7 @@ A §6 do `instrucoes.md` diz que *"o `Status` do `obj_6` já declara 'RESOLVIDA 
 (2026-07-20)'"*, citando `REGISTRY.md` linhas 41-44. **Confere o texto, erra o dono.** No bundle,
 `REGISTRY.md`:
 
-- **linha 30**: `### F-03: Complexidade NP × Bacias CRT` — **linha 31**: `- **Status**: 🟢 EM FOCO — isomorfismo crivo↔clique + álgebra aritmética de cliques`;
+- **linha 26**: `### F-03: Complexidade NP × Bacias CRT` — **linha 27**: `- **Status**: 🟢 EM FOCO — isomorfismo crivo↔clique + álgebra aritmética de cliques`;
 - **linha 40**: `### F-04: Ponte Matemática ↔ Ciência da Computação` — **linha 41**: `- **Status**: 🔒 **RESOLVIDA POR TEOREMA (2026-07-20)** — o gap formal **não** é contingente: C-109 (no-go de Parseval) prova que a rota de variância sobre resíduos **contém** RH ∧ GRH`.
 
 As linhas 41-44 são o bloco de **`F-04`**, não de `obj_6` e não de `F-03`. `F-03` está `🟢 EM
@@ -299,7 +299,7 @@ Todos os caminhos são relativos a `research/tarefas/T-042/bundle/arquivos/`.
 | Corolário 2 (equivalência) | idem, 103-104 |
 | Corolário 3 (unitariedade) | idem, 118-128 |
 | enunciado autoritativo de `C-109` e o rebaixamento | `obsidian/brain/REGISTRY.md`, 154 |
-| `F-03` está `🟢 EM FOCO` | idem, 30-31 |
+| `F-03` está `🟢 EM FOCO` | idem, 26-27 |
 | `F-04` está `🔒 RESOLVIDA POR TEOREMA` por `C-109` | idem, 40-41 |
 | `C-109` não é contribuição original | `obsidian/artigos/10_rh_primorial_obstructions/literatura_17.md`, 3-5 e 30-40 |
 | errata 3 (a circularidade, medida antes) | `research/evidencias/externas/AUD-ZETA23-impacto-nos-claims.md`, 177-200 |

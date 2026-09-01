@@ -3,11 +3,12 @@ id: LAB-RAMSEY-PALEY-CLIQUE
 tipo_documento: investigacao.lab
 estado_documental: ativo
 autoria: Guilherme Farias Lima
-estado_lab: suspensa
+estado_lab: encerrada
+desfecho: refutada
 origem_legada: legacy/labs_archive/ramsey_paley_clique/
 origem: migracao do conceito de lab, a partir de obsidian/labs_archive
 criado_em: 2026-08-12
-atualizado_em: 2026-08-14
+atualizado_em: 2026-08-31
 ---
 
 # LAB-RAMSEY-PALEY-CLIQUE — ramsey_paley_clique
@@ -33,9 +34,21 @@ Lab legado em `legacy/labs_archive/ramsey_paley_clique/`. O conteudo permanece l
 
 ## Critério de encerramento
 
-
-Formulado pelo diretor (agente-1) em 2026-08-14. Encerra por `refutada` ao primeiro primo em faixa **fresca** (fora dos `p <= 1201` já usados) em que `sigma*/omega > 0,7` ou `omega` exceda a faixa `O(log p)` assumida — o algoritmo perde a garantia condicional e o `O(p^{1,88})` cai junto. Encerra por `resolvida` se as duas condições forem provadas (não só medidas) e o algoritmo validado contra Bron-Kerbosch exato numa faixa nunca tocada. Encerra por `abandonada` se se medir que a faixa de `p` necessária para separar as hipóteses é computacionalmente inalcançável.
-Nota de honestidade que o critério carrega: o resultado empírico atual é **condicional a duas hipóteses não provadas**, e chamá-lo de "algoritmo polinomial" sem esse qualificador é o erro que o critério existe para impedir.
+Formulado pelo diretor (agente-1) em 2026-08-14: encerra por 'refutada' ao primeiro primo em
+faixa fresca (fora de p<=1201) em que omega exceda a faixa O(log p) assumida -- o algoritmo
+perde a garantia condicional e o O(p^1,88) cai junto. Resolvido em 2026-08-31 (OP-106): a
+hipotese omega(P_p) = O(log p) e FALSA POR CITACAO, nao so por medicao. {0,...,n(p)-1} e clique
+de P_p (n(p) = menor nao-residuo), logo omega(P_p) >= n(p); Graham-Ringrose (1990) prova
+n(p) = Omega(log p . log log log p) para infinitos p, logo omega/log p e ilimitado. A faixa
+fresca medida (MED-C081-omega-exato-ate-1493.md) confirma o padrao: razao omega/ln p sobe de
+1,4123 na primeira metade da amostra fresca para 1,6872 na segunda, passando de 2 duas vezes
+(p=1289 e p=1481, omega=15 nos dois). O criterio de encerramento esta satisfeito pela citacao
+formal, independente de qualquer debate sobre limiar numerico. O que sobra de pe: a conjectura
+mais fraca omega(P_p) = O(polylog p) continua INTOCADA (estado da arte provado e
+sqrt(p/2)(1+o(1)), Hanson-Petridis 2021) -- este lab nunca pretendeu prova-la. F-03 lista
+"provar bound formal omega(P_p) = O(log p)" como proximo passo; isso esta invalidado e precisa
+de correcao a parte (fora do escopo desta oportunidade). Reabrir o O(p^1,88) sob a hipotese
+sobrevivente (polylog) e tarefa nova, nao encerramento deste lab.
 
 ## Técnicas descartadas
 

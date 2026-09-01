@@ -4,10 +4,10 @@ tipo_documento: investigacao.oportunidade
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: pesquisa
-estado: aberta
+estado: encerrada
 origem: T-074
 criado_em: 2026-08-26
-atualizado_em: 2026-08-26
+atualizado_em: 2026-09-01
 ---
 
 # OP-456 — o fator (p-5) aparece nas 7 orbitas residuais tanto quanto nas 29 fechadas, e nunca foi medido nas 571
@@ -54,4 +54,28 @@ fator, mas nenhum o mede fora da familia que passa o gate; nenhuma oportunidade 
 
 ## Decisão
 
-<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+Consertado — medido sobre dado já persistido, sem primo novo, como o "Custo estimado" previa.
+Rodei `(p-5) | f(p)` com `f(p) = T_O(p)/tamanho_orbita`, em BigInt, para as **571** linhas de
+`research/tarefas/T-053/outbox/tabelas/gate_orbitas_s1_311.csv` (256 `FECHA`, 315 `FALHA`),
+usando os 7 primos publicados no CSV (`61,73,89,97,101,109,113`). Script em
+`op456-check.js` no scratchpad da sessão (efêmero; a lógica é: para cada linha, `T_p / |O|`
+tem de ser inteiro exato, e então `(p-5) | f(p)` para cada um dos 7 primos).
+
+**Resultado, decisivo nos dois sentidos do critério de morte pré-registrado:**
+
+- `(p-5) | f(p)` vale em **256 de 256** órbitas `FECHA` e em **0 de 315** órbitas `FALHA`,
+  nos 7 primos — sem exceção em nenhum dos dois lados.
+- `T-053` §7.3/l.43 define o gate como `T_O(p) ≡ 0 mod (p-5)` nos **quatro** primos
+  `61,73,89,97`. Os outros três primos do CSV (`101,109,113`) **não** entram na definição do
+  gate — são *held-out*. Testados **só** nesses três: `(p-5) | f(p)` continua **256/256** nas
+  `FECHA` e **0/315** nas `FALHA`. A generalização para primos fora da definição do gate é
+  medição nova, não redundante com o rótulo `status_gate`.
+- Controle (a pergunta do critério de morte sobre "não separa nada"): `(p-3)` divide `f(p)`
+  nos 7 primos em `21/571` órbitas, `(p-4)` em `43/571`, `(p-6)` em `0/571` — nenhum bate com
+  a fronteira de `256` que o gate desenha; só `(p-5)` alinha exatamente com `status_gate`.
+
+**Resposta à pergunta da oportunidade:** `(p-5)` **não** é propriedade da família inteira
+(as 315 `FALHA` a refutam) — é assinatura exata do gate, e essa assinatura generaliza para
+primos que não participaram da definição do gate. Isso confirma, por medição independente das
+4 primos que definem `status_gate`, que a associação `T-053` §7.3 já apontava é robusta fora
+da amostra que a fundou.

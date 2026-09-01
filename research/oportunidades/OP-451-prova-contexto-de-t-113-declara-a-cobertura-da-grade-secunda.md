@@ -5,11 +5,11 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: divergencia-nao-comparada
-estado: aberta
+estado: encerrada
 origem: T-113
 papel_alvo: agente-cientifico
 criado_em: 2026-08-26
-atualizado_em: 2026-08-26
+atualizado_em: 2026-09-01
 ---
 
 # OP-451 — prova-contexto de T-113 declara a cobertura da grade secundaria nao publicada em fonte nenhuma e a mediana esta em varredura_w.txt, o arquivo que a propria montagem leu, transcreveu e hasheou (cd362226, 5.256 B): a exclusao escondeu uma corroboracao, L3 identica na terceira grade
@@ -91,4 +91,18 @@ Nao encontrei duplicata.
 
 ## Decisão
 
-<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+Consertado. `research/governanca/papeis/agente-cientifico.md` §0.3 ganhou a exigência,
+citando `OP-451` e o caso medido de `T-113`/`RC-T-113` achado 3: uma linha de "Referências não
+resolvidas" que afirme ausência sobre arquivo já listado com `sha256` em "Fontes
+incorporadas"/"Dados transcritos" do mesmo bundle tem de nomear a seção buscada ou a
+contagem, no padrão que "zero ocorrências em nove arquivos" e "zero linhas em 691" já usam no
+mesmo documento em outras linhas. Optei pela norma declarativa no papel, e não por uma guarda
+automática em `montar-contexto.js`: a linha falsa de `T-113` é prosa livre escrita pelo
+executor durante a etapa 0 (não um valor que `resolveSources` gera automaticamente), e
+verificar mecanicamente a veracidade de uma afirmação de ausência em texto livre exigiria
+entender o conteúdo de cada alegação — o que a pergunta 10 do `revisor-critico` já audita por
+leitura humana. A norma agora exige a forma que torna essa auditoria possível.
+
+Não toquei em `research/tarefas/T-113/bundle/prova-contexto.md` nem em `T-113`: a correção
+pontual do achado 3 já está registrada em `RC-T-113`, e é dela — não desta oportunidade —
+corrigir a linha específica.

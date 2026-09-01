@@ -5,7 +5,7 @@
 // estado_documental: ativo
 // autoria: Guilherme Farias Lima
 // criado_em: 2026-08-12
-// atualizado_em: 2026-08-31
+// atualizado_em: 2026-09-01
 "use strict";
 
 // O canal pelo qual o executor propoe TAREFA e OPORTUNIDADE sem ganhar escrita na fila.
@@ -195,6 +195,82 @@ function registrarReavaliacao(taskDir, options = {}) {
 // Confirmacao. Roda no papel de revisor, e a checagem que importa esta aqui: o executor da
 // tarefa NAO pode confirmar as proprias propostas — seria dar-lhe a fila pela porta lateral,
 // que e exatamente o que este canal existe para evitar.
+// OP-369: quando `porque` cita `<arquivo>:<linhas>` entre crases, a citacao pode nascer
+// divergindo do que o arquivo de fato faz e nada no caminho ate a montagem le o arquivo para
+// conferir. `confirmar` nao julga se a afirmacao bate (isso continua sendo trabalho de quem
+// confirma) — so traz o trecho citado para junto do enunciado, para os dois ficarem lado a
+// lado. Medido em `T-104`: o `porque` citava `m2_ec_logdetrend.cpp:228-248` para `mu_linear`
+// ser "calculado sobre todas as amostras", e a linha 229 e `mu = S2/total_p`, que nao le
+// `samples` nenhuma.
+const RAIZES_BUSCA_CITACAO = ["research/ferramentas", "research/labs", "research/tarefas", "fontes-legadas"];
+
+function citacoesDeArquivo(texto) {
+  const regex = /`([^`\s]+\.[a-zA-Z0-9]+):(\d+)(?:-(\d+))?`/g;
+  const achados = [];
+  let m;
+  while ((m = regex.exec(String(texto || "")))) {
+    achados.push({ caminho: m[1], inicio: Number(m[2]), fim: m[3] ? Number(m[3]) : Number(m[2]) });
+  }
+  return achados;
+}
+
+// So resolve fonte CANONICA e viva: nunca copia congelada em `bundle/arquivos/`, que pode
+// estar defasada da fonte que a citacao de fato quer dizer. Ambiguidade (0 ou >1 candidato)
+// devolve `null` em vez de adivinhar — enriquecer errado seria pior que nao enriquecer.
+function localizarArquivo(projectRoot, caminhoCitado) {
+  const direto = path.join(projectRoot, caminhoCitado);
+  if (fs.existsSync(direto) && fs.statSync(direto).isFile()) return direto;
+  const base = path.basename(caminhoCitado);
+  const candidatos = [];
+  for (const raizRelativa of RAIZES_BUSCA_CITACAO) {
+    const raiz = path.join(projectRoot, raizRelativa);
+    if (!fs.existsSync(raiz)) continue;
+    const pilha = [raiz];
+    while (pilha.length) {
+      const dir = pilha.pop();
+      let entradas;
+      try { entradas = fs.readdirSync(dir, { withFileTypes: true }); } catch { continue; }
+      for (const e of entradas) {
+        if (e.name === "bundle" || e.name === "node_modules" || e.name === ".git") continue;
+        const p = path.join(dir, e.name);
+        if (e.isDirectory()) pilha.push(p);
+        else if (e.name === base) candidatos.push(p);
+      }
+    }
+  }
+  const unicos = [...new Set(candidatos)];
+  return unicos.length === 1 ? unicos[0] : null;
+}
+
+function trechoCitado(projectRoot, citacao) {
+  const arquivo = localizarArquivo(projectRoot, citacao.caminho);
+  if (!arquivo) return null;
+  const linhas = fs.readFileSync(arquivo, "utf8").split("\n");
+  const inicio = Math.max(1, citacao.inicio);
+  const fim = Math.min(linhas.length, citacao.fim);
+  if (inicio > linhas.length || inicio > fim) return null;
+  return {
+    caminho: path.relative(projectRoot, arquivo).split(path.sep).join("/"),
+    linhas: `${inicio}-${fim}`,
+    trecho: linhas.slice(inicio - 1, fim).join("\n"),
+  };
+}
+
+// Anexa, sem julgar, o trecho de toda citacao `<arquivo>:<linhas>` encontrada em `porque` —
+// uma por bloco de código, para quem confirma comparar visualmente contra a afirmacao do
+// enunciado. Citacao cujo arquivo nao foi encontrado (0 ou >1 candidato) sai calada: e
+// enriquecimento best-effort, nunca bloqueia a confirmacao.
+function trechosCitadosEm(projectRoot, porque) {
+  const citacoes = citacoesDeArquivo(porque);
+  const blocos = [];
+  for (const c of citacoes) {
+    const achado = trechoCitado(projectRoot, c);
+    if (!achado) continue;
+    blocos.push(`Trecho citado (\`${achado.caminho}:${achado.linhas}\`, trazido por 'propor.js confirmar' sem julgar se sustenta a afirmacao):\n\`\`\`\n${achado.trecho}\n\`\`\``);
+  }
+  return blocos;
+}
+
 async function confirmarUmaVez(taskDir, options = {}) {
   const ator = String(options.ator || "").trim();
   if (!ator) throw new Error("--ator obrigatorio: confirmar proposta e ato de revisor, e o fluxo confere quem foi.");
@@ -286,6 +362,7 @@ async function confirmarUmaVez(taskDir, options = {}) {
         instructions: [
           `Proposta pelo executor de ${meta.tarefa_id || path.basename(path.resolve(taskDir))}, confirmada por ${ator}.`,
           p.porque ? `Motivo declarado: ${p.porque}` : null,
+          ...(p.porque ? trechosCitadosEm(PROJECT_ROOT, p.porque) : []),
           `CRITERIO DE MORTE: ${p.morte}`,
           "NAO promover claim e nao escrever em legacy/ (a raiz legada, chamada obsidian/ ate 2026-08-18).",
         ].filter(Boolean).join(" "),
@@ -405,4 +482,4 @@ if (require.main === module) {
     .catch((e) => { console.error(`[PROPOR] ${e.message}`); process.exitCode = 1; });
 }
 
-module.exports = { caminho, confirmar, congelamentoPesquisaAtivo, estadoDaOportunidade, iniciar, ler, propostasPendentes, raizDeTarefas, recusasCondicionaisSuperadas, registrarReavaliacao };
+module.exports = { caminho, citacoesDeArquivo, confirmar, congelamentoPesquisaAtivo, estadoDaOportunidade, iniciar, ler, localizarArquivo, propostasPendentes, raizDeTarefas, recusasCondicionaisSuperadas, registrarReavaliacao, trechoCitado, trechosCitadosEm };

@@ -5,11 +5,11 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: divergencia-nao-comparada
-estado: aberta
+estado: encerrada
 origem: T-074
 papel_alvo: diretor
 criado_em: 2026-08-26
-atualizado_em: 2026-08-26
+atualizado_em: 2026-09-01
 ---
 
 # OP-455 — criterio de morte que ata gatilho observavel a mecanismo declarado dispara sem que o mecanismo se sustente
@@ -60,4 +60,18 @@ artefato, nao sobre redacao de criterio.
 
 ## Decisão
 
-<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+Consertado — a parte "baixo custo" (registro da regra). `research/governanca/papeis/planejador.md`
+§5 ganhou a exigência, citando `OP-455` e o caso medido de `T-074`: critério de morte não
+embute mecanismo causal junto do gatilho observável; escreve só o gatilho, e a interpretação
+causal (sustentada ou derrubada por controle positivo) vai na leitura da entrega, depois de
+medida. Verifiquei o caso citado antes de escrever a norma: `tarefa.md` de `T-074` traz
+literalmente "...falha também se... nenhuma das 7 for predita corretamente em nenhum primo
+cego, **porque aí o que falhou foi o método de ajuste**", e
+`research/tarefas/T-074/outbox/tabelas/saida_ajuste_u_impar.txt` BLOCO 2B mostra o controle
+positivo (família A de `T-075`, mesmo pipeline, mesma base "grau total 6") ajustando `16/16` e
+prevendo `4/4` — o método não estava quebrado.
+
+Não fiz a parte "média" (revisar critérios de morte já escritos em tarefas vivas) nem toquei
+em `T-074`: o próprio executor já registrou, na outbox, que reescrever aquele critério não era
+autoridade dele, e essa autoridade continua não sendo minha dentro deste conserto — o alcance
+de `OP-455` é a regra geral, não a correção retroativa de uma tarefa específica.

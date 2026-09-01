@@ -5,11 +5,11 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: nao-classificada
-estado: aberta
+estado: encerrada
 origem: T-100 outbox/propostas.md, confirmada por agente-2
 papel_alvo: diretor
 criado_em: 2026-08-26
-atualizado_em: 2026-08-26
+atualizado_em: 2026-09-01
 ---
 
 # OP-440 — as tres agendas autonomas dividem uma maquina de 12 nucleos e nenhuma tarefa de benchmark declara maquina quiesciente como pre-condicao: 40% de CPU e 1027 MB livres de 24280 MB medidos no meio da bateria de T-100
@@ -65,4 +65,27 @@ nem um campo para declara-la.
 
 ## Decisão
 
-<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+Consertado, a parte declarativa (a parte "baixo custo" do "Custo estimado"). O fluxo agora
+exige e permite declarar máquina quiescente como pré-condição:
+
+1. `research/governanca/papeis/agente-cientifico.md` §5 (Benchmark) ganhou um parágrafo
+   citando `OP-440`, exigindo declarar `%CPU`/memória livre no momento da medição e publicar
+   `segundos_cpu_somada / segundos_parede` ao lado de qualquer tempo de parede que sirva de
+   base de custo entre sessões.
+2. `research/governanca/papeis/planejador.md` §5 ganhou a exigência de declarar "máquina
+   quiescente" como pré-condição sempre que um critério de morte ancorar limiar em parede
+   medida noutra sessão.
+
+**O que não fiz, e por quê fica de fora deste conserto:** a parte "média" do custo estimado —
+serializar as três agendas autônomas ou dar à rodada de benchmark uma janela exclusiva — é
+mudança de infraestrutura de agendamento fora do repositório, não um arquivo a editar; e o
+critério de morte pré-registrado (rodar `Pool(processes=12)` com máquina quiescente
+**conferida** e medir se `segundos_cpu_somada/segundos_parede` passa de 4) é a validação
+experimental de uma tarefa derivada, não algo que este conserto precisa executar — o defeito
+registrado era a ausência do mecanismo declarativo, e esse está resolvido.
+
+Encerrei por cima de `RC-T-100` (`--mesmo-com-parecer`): os achados 1 e 2 desse parecer são
+sobre a causa mal atribuída dentro da própria entrega de `T-100` (§6.2 conclui causa
+algorítmica onde a coluna `segundos_cpu_somada` da própria entrega mede disponibilidade de
+núcleo) — objeto distinto do defeito de fluxo que `OP-440` registra (ausência de norma), e não
+foi tocado aqui. `RC-T-100` continua aberto e sem reavaliação.

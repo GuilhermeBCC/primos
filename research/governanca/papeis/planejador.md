@@ -152,7 +152,15 @@ Uma tarefa via `node research/ferramentas/planejar.js`, com:
   exemplo), declare "máquina quiescente" como pré-condição da comparação — três agendas
   autônomas dividem os mesmos núcleos desta máquina, e o mesmo código já rendeu `4,4916x` de
   parede entre duas sessões sem mudar de linha (`OP-440`, medido em `T-100`). Sem a
-  pré-condição, o denominador é estado de máquina, não o código;
+  pré-condição, o denominador é estado de máquina, não o código. Não embuta **mecanismo**
+  junto do **gatilho observável** — "falha se nenhuma das 7 for predita, porque aí o que
+  falhou foi o método de ajuste" ata uma explicação causal ao disparo, e o disparo pode
+  acontecer com a explicação medida como **falsa** na mesma execução (`OP-455`, medido em
+  `T-074`: o gatilho disparou — `0/28` predições corretas em grau total 6 — e o controle
+  positivo, mesmo pipeline e mesmo grau, ajustou `16/16` e previu `4/4` numa família de forma
+  fechada conhecida, refutando "o método de ajuste falhou"). Escreva só o gatilho observável no
+  critério; a interpretação causal vai na seção de leitura da entrega, onde controle positivo
+  pode sustentá-la ou derrubá-la depois de medida — não antes;
 - **limiar de vacuidade**, quando houver modelo nulo — a probabilidade de sucesso sob o nulo
   acima da qual o critério de aceitação deixa de discriminar resultado de acaso. O limiar é
   congelado antes da execução; não se escolhe depois de ver o resultado.

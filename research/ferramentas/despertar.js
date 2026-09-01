@@ -5,7 +5,7 @@
 // estado_documental: ativo
 // autoria: Guilherme Farias Lima
 // criado_em: 2026-08-11
-// atualizado_em: 2026-08-31
+// atualizado_em: 2026-09-01
 "use strict";
 
 // Ponto de entrada do fluxo. Responde a UMA pergunta: "acordei — o que eu faco agora?"
@@ -235,11 +235,18 @@ const PRIORIDADE = [
     proximo: null,
     porque: "execucao abandonada: a lease expirou e ninguem segura mais a tarefa; readquira com lease.js acquire e retome de onde a outbox parou",
   },
+  // OP-376: a lease expirar so prova que NADA TRANSICIONOU depois disso — nao prova que a
+  // execucao nao comecou. Medido em T-104: dois processos do executor seguiram rodando ~1h03m
+  // apos a lease expirar e entregaram a outbox inteira, e o despertar seguinte serviu a mesma
+  // ordem a outro ator dizendo "antes de a execucao comecar", frase que a cadeia de eventos nao
+  // sustenta (ausencia de transicao nao e ausencia de processo). Sem vinculo entre tarefa e
+  // processo do sistema operacional, esta ferramenta nao pode saber se ha execucao viva — so
+  // pode dizer o que de fato observou.
   {
     estado: "reivindicada",
     papel: (t) => t.papel,
     proximo: null,
-    porque: "reivindicada e abandonada: a lease expirou antes de a execucao comecar; readquira com lease.js acquire e execute",
+    porque: "reivindicada sem transicao registrada apos a lease expirar; pode ser abandono real ou execucao ainda em curso que nao chegou a escrever a outbox (OP-376: ausencia de transicao nao prova ausencia de processo) — confira se ha saida em progresso antes de readquirir com lease.js acquire e comecar do zero",
   },
   {
     estado: "contexto_pronto",

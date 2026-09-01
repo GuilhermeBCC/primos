@@ -5,7 +5,7 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: conclusao-alem-da-amostra
-estado: aberta
+estado: aceita
 origem: T-106 / RC-T-106
 papel_alvo: diretor
 criado_em: 2026-08-24
@@ -13,7 +13,7 @@ medido_em:
   - research/ferramentas/retrospectiva.js@f565a7a6c8c7
   - research/tarefas/T-106/outbox/codigo/replay.js@dd7b0433fbea
   - research/tarefas/T-106/outbox/resultado.md@02f813fc798f
-atualizado_em: 2026-08-24
+atualizado_em: 2026-09-01
 ---
 
 # OP-375 — T-106 atribui a falha a falta de dado enquanto a grade secundaria e a serie de fechamentos apontam granularidade em lote
@@ -55,4 +55,23 @@ contraditória que bloqueia `RC-T-106`.
 
 ## Decisão
 
-<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+**aceita, parcialmente consertada, bloqueada no resto.** `RC-T-106` achado 1 (bloqueante) nomeia
+o "menor conserto" exato — trocar a causa em três lugares, mantendo `falhou` e o critério de
+morte como disparou: `RES-T-106` §3, `RES-T-106` §10, e o comentário de
+`research/ferramentas/retrospectiva.js` linhas 70-73.
+
+**Consertei o terceiro** (o único que não é outbox de tarefa alheia): reescrevi o comentário de
+`LIMIARES.janelaRecenteDias` para não afirmar mais "falhou por FALTA DE DADO" e passar a
+declarar a causa medida — duas das sete janelas da grade (`0,5d`, `1d`) mais curtas que a
+granularidade em lote do fluxo, confirmado pela grade secundária de 21 instantes (mesmos dois
+`W`, medianas 3 e 6) e pela assinatura de dez zeros seguidos de salto para 15.
+
+**Não toquei** `research/tarefas/T-106/outbox/resultado.md` (§3, §10) nem
+`outbox/propostas.md` (achados 2-5 do parecer): são conteúdo de outbox de `T-106`, que está
+`bloqueada` e no meio de um reescopo próprio (evento 000010, 2026-08-31, ator `arquiteto`,
+`OP-452` — restauração mecânica de contrato truncado, critério de morte igual ao que
+`RC-T-106` critica). Escrever nessa outbox por fora da lease/execução da tarefa é exatamente a
+separação de atores que este projeto impõe por código (`executor != quem monta`, outbox só
+escrita por quem está executando) — e `OP-408`, nesta mesma rodada, mede o preço real de um
+bundle divergir da fonte viva por escrita fora do fluxo. **Depende de trabalho não terminado**:
+a próxima montagem/execução de `T-106` aplica o resto do menor conserto de `RC-T-106`.

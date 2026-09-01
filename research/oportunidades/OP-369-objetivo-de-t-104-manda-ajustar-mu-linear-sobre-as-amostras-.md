@@ -5,13 +5,13 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: divergencia-nao-comparada
-estado: aberta
+estado: encerrada
 origem: T-104 (agente-1, montador-contexto)
 papel_alvo: revisor-critico
 criado_em: 2026-08-24
 medido_em:
   - research/tarefas/T-096/outbox/propostas.md@385c591f64c6
-atualizado_em: 2026-08-24
+atualizado_em: 2026-09-01
 ---
 
 # OP-369 — objetivo de T-104 manda ajustar mu_linear sobre as amostras das 4 janelas comuns e mu nao le amostras: e S2/total_p sobre acumuladores do crivo (m2_ec_logdetrend.cpp:229 contra :236), e propor.js confirmar copiou o enunciado verbatim sem que nada comparasse o texto contra o codigo que ele nomeia
@@ -122,4 +122,22 @@ Nao encontrei duplicata.
 
 ## Decisão
 
-<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+**Consertado**, pela via que a própria oportunidade nomeia como barata e automatizável (o
+`Custo estimado`): editado `research/ferramentas/propor.js`. Quando o `porque` de uma proposta
+confirmada cita `` `<arquivo>:<linhas>` `` entre crases, `confirmar` agora localiza o arquivo
+entre as raízes canônicas vivas (`research/ferramentas`, `research/labs`, `research/tarefas`
+fora de `bundle/`, `fontes-legadas`; nunca cópia congelada em bundle), extrai o trecho exato e
+o anexa às instruções da tarefa derivada, lado a lado com a afirmação — sem julgar se o trecho
+sustenta a afirmação, exatamente como a oportunidade pediu. Ambiguidade (0 ou mais de 1
+candidato) sai calada: é enriquecimento best-effort, nunca bloqueia a confirmação.
+
+Testado com `node -c`, chamada direta de `citacoesDeArquivo`/`trechosCitadosEm` (citação
+resolvida, ausente e verificação de que a exclusão de `bundle/` evita falso-ambíguo) e um teste
+de integração ponta a ponta por `confirmar()` num diretório temporário, confirmando uma
+proposta com citação e conferindo que `tarefa.md` da tarefa derivada chega com o trecho
+anexado.
+
+**Não implementado** (fora do custo estimado, que a própria oportunidade declara
+não-automatizável): conferir *semanticamente* se o trecho sustenta a afirmação — isso continua
+sendo trabalho de quem confirma, agora com o trecho à vista em vez de precisar abrir o arquivo
+por conta própria.

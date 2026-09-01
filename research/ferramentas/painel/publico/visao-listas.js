@@ -129,7 +129,12 @@
       '<div class="lista-cabeca">' +
         "<h2>" + F.escapar(cfg.titulo) + '<span class="lista-total">' + F.escapar(F.numero(dados.total)) + "</span></h2>" +
         '<p class="lista-resumo">' + F.escapar(dados.total + " item(ns)" + parcial) +
-          (dados.degradadas ? F.escapar(" · " + dados.degradadas + " com projecao divergente") : "") + "</p>" +
+          (dados.degradadas ? F.escapar(" · " + dados.degradadas + " com projecao divergente") : "") +
+          // `cfg.nota` e generico de propositio: a alternativa era um `if (cfg.rota === ...)`
+          // aqui dentro, e o render passaria a conhecer uma lista pelo nome. A nota LE do
+          // envelope, entao a contagem nao pode se descolar do que o servidor mediu — contagem
+          // escrita a mao se falsifica sozinha num acervo que cresce ~490 .md/dia.
+          (cfg.nota ? F.escapar(cfg.nota(dados) || "") : "") + "</p>" +
       "</div>" +
       barraFiltros(cfg, dados) +
       (itens.length
@@ -236,6 +241,46 @@
     { chave: "origem_legada", rotulo: "origem legada", classe: "c-papel" },
   ];
 
+  // `alvo` chega como wikilink do Obsidian — `[[caminho#^bloco]]` — porque o dossie e copia
+  // fiel do legado.
+  //
+  // Medido 2026-09-01: nos 70 que declaram `alvo`, o caminho e o do PROPRIO dossie, 70/70. A
+  // afirmacao nao mora em documento separado, mora num bloco dentro do dossie. Entao o link
+  // NAO e para o arquivo — seria a mesma porta da coluna `id`, uma coluna gasta a repetir a
+  // vizinha. E para a ANCORA: `#/documento/<caminho>#<bloco>`, que `app.js:150-166` le e rola
+  // ate o `id` que `markdown.js:124` emite do `^ID`. Verificado ponta a ponta em C-001.
+  //
+  // Quem for "consertar" isto para apontar a outro documento: nao ha outro documento.
+  function colunaAlvo(e) {
+    if (!e.alvo) return "—";
+    var cru = String(e.alvo).replace(/^\[\[/, "").replace(/\]\]$/, "");
+    var corte = cru.indexOf("#");
+    var caminho = corte === -1 ? cru : cru.slice(0, corte);
+    var bloco = corte === -1 ? "" : cru.slice(corte + 1).replace(/^\^/, "");
+    if (!bloco) return F.linkDocumento(caminho, caminho.split("/").pop(), "id-link");
+    return '<a class="id-link" href="#/documento/' + F.escapar(caminho) + "#" +
+      F.escapar(bloco) + '">' + F.escapar(bloco) + "</a>";
+  }
+
+  // Rigor NAO usa `pastilha`: aquela paleta e de bom/ruim/lateral, e R0..R4 e escala de forca,
+  // nao de saude. Pintar R0 de vermelho afirmaria que evidencia fraca e defeito — nao e, so e
+  // fraca. Texto tabular deixa a escala legivel sem inventar juizo.
+  function colunaRigor(e) {
+    return '<span class="c-rigor">' + F.escapar(e.rigor || "—") + "</span>";
+  }
+
+  var COLUNAS_EVIDENCIA = [
+    { chave: "id", rotulo: "id", classe: "c-id", html: colunaId },
+    { chave: "titulo", rotulo: "titulo", classe: "c-titulo" },
+    { chave: "alvo", rotulo: "afirmacao (vai ao bloco)", classe: "c-papel", html: colunaAlvo },
+    { chave: "estado_epistemico", rotulo: "estado", classe: "c-estado",
+      html: function (e) { return pastilha(e.estado_epistemico); } },
+    { chave: "rigor", rotulo: "rigor", classe: "c-classe", html: colunaRigor },
+    { chave: "tipo_enunciado", rotulo: "tipo do enunciado", classe: "c-classe" },
+    { chave: "modo_sustentacao", rotulo: "modo de sustentacao", classe: "c-classe" },
+    { chave: "atualizado_em", rotulo: "atualizado", classe: "c-data", tipo: "data" },
+  ];
+
   var COLUNAS_REVISAO = [
     { chave: "id", rotulo: "id", classe: "c-id", html: colunaId },
     { chave: "titulo", rotulo: "titulo", classe: "c-titulo" },
@@ -273,6 +318,23 @@
     labs: {
       rota: "labs", titulo: "Labs", endpoint: "/api/labs", colunas: COLUNAS_LAB,
       ordemPadrao: { chave: "id", desc: false }, filtros: [],
+    },
+    evidencias: {
+      rota: "evidencias", titulo: "Evidencias", endpoint: "/api/evidencias", colunas: COLUNAS_EVIDENCIA,
+      ordemPadrao: { chave: "id", desc: false },
+      // Diz o numero E diz por que ele nao e defeito. Sem a segunda metade, "9 sem
+      // classificacao" le como falha; `validar.js:76-84` isenta esses arquivos de propositio,
+      // porque exigir rigor de copia verbatim obrigaria o migrador a inventar classificacao.
+      nota: function (d) {
+        if (!d.semClassificacao) return "";
+        return " · " + d.semClassificacao + " sem classificacao epistemica: copia verbatim do" +
+          " legado, isenta enquanto a migracao esta em preparada/validada";
+      },
+      filtros: [
+        { campo: "rigor", rotulo: "rigor" }, { campo: "estado_epistemico", rotulo: "estado" },
+        { campo: "tipo_enunciado", rotulo: "tipo do enunciado" },
+        { campo: "originalidade", rotulo: "originalidade" },
+      ],
     },
     revisoes: {
       rota: "revisoes", titulo: "Revisoes criticas", endpoint: "/api/revisoes", colunas: COLUNAS_REVISAO,

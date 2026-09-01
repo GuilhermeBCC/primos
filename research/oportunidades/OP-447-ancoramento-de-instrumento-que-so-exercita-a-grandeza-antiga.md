@@ -5,11 +5,11 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: divergencia-nao-comparada
-estado: aberta
+estado: encerrada
 origem: RC-T-107
 papel_alvo: revisor-critico
 criado_em: 2026-08-26
-atualizado_em: 2026-08-26
+atualizado_em: 2026-09-01
 ---
 
 # OP-447 — ancoramento de instrumento que so exercita a grandeza ANTIGA quando a entrega introduz uma NOVA: em T-107 os 21 de 21 recomputam A=max/min, que le 2 das m observacoes, enquanto Q=P75/P25 le o interior, e existe perturbacao que move Q e deixa o ancoramento intacto
@@ -82,4 +82,14 @@ novo, que e uma falha de **cobertura** e nao de existencia. Nao foi encontrada d
 
 ## Decisão
 
-<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+Consertado. `research/governanca/papeis/agente-cientifico.md` §3 ("Ground truth primeiro")
+ganhou a exigência de entrega, citando `OP-447` e o caso medido de `RC-T-107`: quando uma
+entrega introduz uma grandeza nova `f` e ancora contra tabela de uma grandeza antiga `g`, tem
+de declarar se existe perturbação da entrada que mova `f` deixando `g` fixa — e se existir,
+dizer isso ao lado do número de células conferidas. Escolhi a rota de "exigência de entrega"
+(a mais forte, per "Custo estimado") em vez de acrescentar uma 11ª pergunta ao checklist do
+`revisor-critico`: a seção "As dez perguntas" desse papel é estruturada em torno do número
+fixo `dez`, com prosa que se refere a "as outras oito perguntas" e à "pergunta 10" por
+posição — inserir uma nova pergunta ali exigiria renumerar e reescrever essas referências
+cruzadas, custo maior do que o "baixo" que esta oportunidade estimou, e a própria oportunidade
+oferece a exigência de entrega como alternativa suficiente.

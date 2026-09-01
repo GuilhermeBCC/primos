@@ -5,14 +5,14 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: divergencia-nao-comparada
-estado: aberta
+estado: encerrada
 origem: T-106
 papel_alvo: revisor-critico
 criado_em: 2026-08-24
 medido_em:
   - research/ferramentas/oportunidades.js@35f60ed1c457
   - research/tarefas/T-106/outbox/codigo/replay.js@dd7b0433fbea
-atualizado_em: 2026-08-24
+atualizado_em: 2026-09-01
 ---
 
 # OP-373 — a escolha de janelaRecenteDias inverte sob a forma mediana de RC-T-072 achado 1: A(W) tem maximo interior em 3d com a media e e monotona ate 7d com a mediana, medido em RES-T-106 secao 8.2 e reproduzido no parecer
@@ -54,4 +54,14 @@ Proposta pelo executor de T-106 em `outbox/propostas.md` (bloco 3) e encaminhada
 
 ## Decisão
 
-<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+**Consertado.** Não é um artefato separado que precisasse de conserto — é registro para impedir
+recalibração precoce, e o lugar certo é junto da própria constante. Adicionado ao comentário de
+`LIMIARES.janelaRecenteDias` em `research/ferramentas/retrospectiva.js`: a tabela de inversão
+(`A(W)` com média tem máximo interior em `W=3d`; com mediana é monótona até `W=7d`) e o aviso
+explícito de não recalibrar `W` sem antes resolver `RC-T-072` achado 1 (`OP-371`/`OP-408`).
+
+**Fechada por cima de `RC-T-106`** (bloqueante, `--mesmo-com-parecer`): aquele parecer é sobre o
+veredito "falha por FALTA DE DADO" de `T-106` (achado 1, distinto) — e a própria `RC-T-106`,
+seção "O que não caiu", confirma que a seção 8.2 (a inversão de ordenação que esta oportunidade
+mede) "reproduz valor a valor" e é "o resultado mais útil da tarefa". Não há conflito entre os
+dois.

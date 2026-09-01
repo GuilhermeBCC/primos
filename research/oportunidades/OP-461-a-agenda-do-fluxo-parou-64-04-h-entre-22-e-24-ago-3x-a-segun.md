@@ -5,11 +5,11 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: conclusao-alem-da-amostra
-estado: aberta
+estado: aceita
 origem: T-114 (RC-T-114 achado 1, revisor-critico agente-2)
 papel_alvo: diretor
 criado_em: 2026-08-26
-atualizado_em: 2026-08-26
+atualizado_em: 2026-09-01
 ---
 
 # OP-461 — a agenda do fluxo parou 64,04 h entre 22 e 24/ago — 3x a segunda maior lacuna da cadeia — e toda a evidencia positiva de T-114 vive no transiente de recuperacao dessa parada endogena
@@ -102,4 +102,18 @@ Não encontrada oportunidade que meça lacunas da própria cadeia de eventos.
 
 ## Decisão
 
-<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+Bloqueado, mas roda o critério de morte primeiro — a parte "barata" desta oportunidade —, e
+ele **não** derruba o achado. Reconferi o sha256 de `cadeia_congelada.csv`
+(`af09e376d2f07ffbab1f9d68e6119b2cc9cde05dadb615c32c02f9bc13ca2919`, 1.296 linhas) e recalculei
+a distribuição de lacunas entre timestamps consecutivos, ordenados: a maior é `64,04 h`
+(`2026-08-22T00:27:46.386Z` → `2026-08-24T16:30:10.873Z`), a segunda é `21,15 h`
+(13/ago) — razão `3,03x`, batendo exatamente com o texto. Nenhuma outra lacuna da série passa
+de `21,15 h`, muito menos de `48 h`. Pelo critério de morte pré-registrado, isso significa que
+a série **não** contém lacuna comparável em período anterior, então a hipótese sobrevive: a
+parada de `64,04 h` é outlier genuíno, não regime.
+
+O que fica de fora: a decisão de **instrumentar** a ausência de despertar no fluxo — a própria
+oportunidade diz que isso "não é mecânico" e que "é do `diretor`" escolher onde o sinal mora.
+Não é decisão para tomar dentro de um lote de conserto pontual, e envolve desenhar detecção
+nova no `DESPERTAR.md`/agendamento, não editar um arquivo existente para dizer o que já deveria
+dizer.

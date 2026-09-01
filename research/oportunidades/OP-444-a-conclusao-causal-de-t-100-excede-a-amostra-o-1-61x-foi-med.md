@@ -5,11 +5,11 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: conclusao-alem-da-amostra
-estado: aberta
+estado: encerrada
 origem: T-100 (parecer RC-T-100, achados 1 e 2)
 papel_alvo: diretor
 criado_em: 2026-08-26
-atualizado_em: 2026-08-26
+atualizado_em: 2026-09-01
 ---
 
 # OP-444 — a conclusao causal de T-100 excede a amostra: o 1,61x foi medido sob 2,11 nucleos efetivos dos 12 (teto de Amdahl da propria realizacao = 7,49x) e o 'f cresce com o tamanho do item' inverte quando lido da coluna cpu_somada ja entregue
@@ -131,4 +131,24 @@ Nenhuma delas nomeia `cpu_somada`, teto de Amdahl, ou a direcao de `f`.
 
 ## Decisão
 
-<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+Consertado. Recalculei `segundos_cpu_somada / segundos_parede` das 26 linhas de CSV em
+`research/tarefas/T-100/outbox/tabelas/` e confirmei os três números do critério de morte:
+concorrência efetiva `2,111` (dentro de `2,11 ± 0,05`) no alvo `p=11,m=4` `redundante W=12`;
+concorrência efetiva `0,818` no braço serial (abaixo de `0,95`, confirmando contenção); e `f`
+recalculado por `M = (cpu_somada(12)-cpu_somada(1))/11` **cai** monotonicamente com `N`
+(`23,87% → 3,49% → 5,47%`), não cresce. Os três resultados são os que o critério de morte
+definiu como matando a leitura original de `T-100` §6.2/§10, então a correção estava devida.
+
+Acrescentei blocos de correção datados (`AGENTS.md` §2.4: clarificar sem apagar) em
+`research/tarefas/T-100/outbox/resultado.md` §6.2 e §10, mantendo o texto original intacto ao
+lado: a tabela de concorrência efetiva, o recálculo de `f`, o teto de Amdahl da realização em
+`W=12` (`7,49x`) e a releitura de que a série alcançou `17,6%` do próprio teto numa máquina
+que entregou `2,11` dos `12` núcleos — exatamente a redação que `RC-T-100` sugeriu como
+"menor conserto". A proibição de extrapolar para `N > 14 641` sobrevive, mas por outro motivo
+(o número não isola a alavanca da disponibilidade de núcleo, não porque `f` cresça).
+Histórico registrado em `research/tarefas/T-100/outbox/resultado.log.md`.
+
+Encerrei por cima de `RC-T-100` (`--mesmo-com-parecer`) porque o conserto **é** a correção que
+os achados 1 e 2 bloqueantes pedem; `RC-T-100` segue aberto para reavaliação de mérito por um
+`revisor-critico` — isso não é decisão minha. Os achados 3-6 (`maior`/`menor`, sobre outras
+seções) não foram tocados: fora do escopo desta oportunidade.

@@ -94,8 +94,9 @@
     em_conformidade: "fila", aberta: "fila", aceita: "fila", em_tarefa: "fila", em_curso: "fila",
     // saida boa
     concluida: "bom", encerrada: "bom", resolvida: "bom", promovida: "bom",
+    confirmado_no_escopo: "bom",
     // saida ruim
-    falhou: "ruim", bloqueante: "ruim",
+    falhou: "ruim", bloqueante: "ruim", retratado: "ruim",
     // lateral / parado
     bloqueada: "lateral", devolvida: "lateral", suspensa: "lateral", recusada: "lateral",
     cancelada: "lateral", maior: "lateral",

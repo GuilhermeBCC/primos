@@ -5,11 +5,11 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: divergencia-nao-comparada
-estado: aberta
+estado: aceita
 origem: T-113
 papel_alvo: agente-cientifico
 criado_em: 2026-08-26
-atualizado_em: 2026-08-26
+atualizado_em: 2026-09-01
 ---
 
 # OP-450 — C2 da nota maxima a janela vazia: cobertura mediana 0,000 em W = 0,5d na grade primaria porque n = 0 em 3 de 5 instantes, e a guarda da mesma secao 1.4 de RES-T-106 reprova o mesmo W por m = 2
@@ -73,4 +73,19 @@ Nao encontrei na fila oportunidade cujo objeto seja a definicao de `C2`.
 
 ## Decisão
 
-<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+Bloqueado. Reconferi o sha256 de `research/tarefas/T-106/outbox/tabelas/varredura_w.txt`
+(`cd362226c39b5db2a44ddc2892088ead71b28afc2b436e579d5ca5f501aaef12`) e a linha `W=0,5`
+(`6/6/0/0/0`, cobertura mediana `0.000`, `n>=1` = `2`): a medição bate exatamente com o que
+esta oportunidade cita.
+
+Não conserto porque a própria oportunidade é explícita sobre o que trava: "o que custa é
+**decidir o piso**, e essa decisão não pode ser tomada depois de ver estes dados." Eu só
+cheguei a este ponto depois de ler exatamente o caso em que `W = 0,5d` recebe nota máxima por
+`n = 0` — qualquer piso que eu escolhesse agora estaria contaminado pelo mesmo resultado que
+ele precisa excluir, o vício que este projeto existe para impedir (pré-registro antes de ver o
+dado). Consertar de verdade exige uma tarefa nova, com o piso travado antes de rodar contra
+grade ainda não examinada — e este lote proíbe explicitamente criar tarefa nova ou rodar
+`planejar.js`. Além disso, o objeto (a definição de `C2`, `RES-T-106` §1.4) vive numa entrega
+já entregue e hoje `bloqueada` sob parecer próprio (`RC-T-106` achado 5, sobre `C1`); mudar a
+definição de `C2` ali por cima de um parecer aberto não é decisão para tomar dentro deste
+conserto.

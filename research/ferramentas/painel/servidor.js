@@ -407,6 +407,36 @@ function rotaLabs(ctx, req, res) {
   }), etagDe("labs"));
 }
 
+// AS EVIDENCIAS. Quatro filtros, e nenhum deles e `estado_documental`: medido 2026-09-01, os
+// 79 dossies estao TODOS em `em_revisao`. Um controle que nunca separa nada ocupa a mesma
+// largura de um que separa, e ensina o leitor a desconfiar dos outros tres.
+//
+// `semClassificacao` vai no envelope em vez de virar numero escrito na tela: o acervo cresce
+// ~490 .md/dia e contagem fixa se falsifica sozinha.
+function rotaEvidencias(ctx, req, res, url) {
+  const filtros = {
+    rigor: (url.searchParams.get("rigor") || "").trim(),
+    estado_epistemico: (url.searchParams.get("estado_epistemico") || "").trim(),
+    tipo_enunciado: (url.searchParams.get("tipo_enunciado") || "").trim(),
+    originalidade: (url.searchParams.get("originalidade") || "").trim(),
+  };
+  const todas = quadro.filtrarEvidencias(ctx.raiz, filtros);
+  const { limite, offset } = limiteDe(url);
+  const ordem = ordemDe(url);
+  const ordenadas = quadro.ordenarItens(todas, ordem.chave, ordem.desc);
+  const acervo = quadro.coletar(ctx.raiz).evidencias;
+  enviarJson(req, res, 200, envelope({
+    itens: ordenadas.slice(offset, offset + limite),
+    total: todas.length,
+    offset,
+    limite,
+    filtros,
+    ordem: quadro.ORDEM_RIGOR,
+    semClassificacao: acervo.filter((e) => e.rigor === quadro.SEM_ESTADO).length,
+    facetas: quadro.facetas(acervo, ["rigor", "estado_epistemico", "tipo_enunciado", "originalidade"]),
+  }), etagDe(`evidencias|${filtros.rigor}|${filtros.estado_epistemico}|${filtros.tipo_enunciado}|${filtros.originalidade}|${limite}|${offset}|${ordem.chave}|${ordem.desc ? "d" : "a"}`));
+}
+
 function rotaRevisoes(ctx, req, res, url) {
   const filtros = {
     estado: (url.searchParams.get("estado") || "").trim(),
@@ -576,6 +606,7 @@ function criarServidor(opcoes = {}) {
       if (url.pathname === "/api/tarefas") return rotaTarefas(ctx, req, res, url);
       if (url.pathname === "/api/oportunidades") return rotaOportunidades(ctx, req, res, url);
       if (url.pathname === "/api/labs") return rotaLabs(ctx, req, res, url);
+      if (url.pathname === "/api/evidencias") return rotaEvidencias(ctx, req, res, url);
       if (url.pathname === "/api/revisoes") return rotaRevisoes(ctx, req, res, url);
       if (url.pathname === "/api/zeladoria") return rotaZeladoria(ctx, req, res, url);
       if (url.pathname === "/api/atividade") return rotaAtividade(ctx, req, res, url);

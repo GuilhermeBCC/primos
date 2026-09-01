@@ -56,7 +56,16 @@ function documento(id, tipo, corpo) {
 // colunas do quadro agrupam, entao a fixture tem de os declarar.
 function documentoCom(campos, corpo) {
   const linhas = ["---"];
-  for (const chave of Object.keys(campos)) linhas.push(`${chave}: ${campos[chave]}`);
+  for (const chave of Object.keys(campos)) {
+    // `modo_sustentacao` e lista no schema da evidencia, e 63 dos 79 dossies reais a usam
+    // assim. Helper que so emitisse escalar obrigaria cada teste de lista a remontar o
+    // frontmatter a mao — que foi como este arquivo quebrou uma vez.
+    const valor = campos[chave];
+    if (Array.isArray(valor)) {
+      linhas.push(`${chave}:`);
+      for (const item of valor) linhas.push(`  - ${item}`);
+    } else linhas.push(`${chave}: ${valor}`);
+  }
   linhas.push("---", "", corpo, "");
   return linhas.join("\n");
 }
@@ -107,6 +116,29 @@ async function raizDeProcesso(t) {
     id: "REV-001", tipo_documento: "avaliacao.revisao_critica", estado_documental: "ativo",
     severidade: "bloqueante", estado: "aberta", alvo_entidade: "T-001",
   }, "# Parecer de merito — T-001"));
+
+  // TRES dossies, um por forma que o acervo real tem. `modo_sustentacao` e LISTA no schema
+  // (`evidencia.schema.md`) e por isso vai escrito a mao: `documentoCom` so emite escalar, e um
+  // teste que so cobrisse escalar deixaria passar exatamente o caso de 63 dos 79 no acervo.
+  escrever(raiz, "research/evidencias/e1/evidencia.md", documentoCom({
+    id: "EVD-001", tipo_documento: "evidencia.dossie", estado_documental: "em_revisao",
+    alvo: '"[[research/evidencias/e1/evidencia.md#^A-001]]"', tipo_enunciado: "limite",
+    estado_epistemico: "confirmado_no_escopo", rigor: "R3", originalidade: "nao_avaliada",
+    modo_sustentacao: ["evidencia_computacional", "argumento_teorico"],
+    atualizado_em: "2026-08-10",
+  }, "# Dossie confirmado"));
+  escrever(raiz, "research/evidencias/e2/evidencia.md", documentoCom({
+    id: "EVD-002", tipo_documento: "evidencia.dossie", estado_documental: "em_revisao",
+    alvo: '"[[research/evidencias/e2/evidencia.md#^A-002]]"', tipo_enunciado: "medicao",
+    estado_epistemico: "retratado", rigor: "R0", originalidade: "conhecida",
+    modo_sustentacao: "evidencia_computacional", atualizado_em: "2026-08-11",
+  }, "# Dossie retratado"));
+  // Copia verbatim do legado: declara o tipo e NAO carrega campo epistemologico nenhum.
+  // `validar.js:76-84` a isenta enquanto a migracao esta em `preparada`/`validada`.
+  escrever(raiz, "research/linhagens/psq/PSQ-verbatim.md", documentoCom({
+    id: "PSQ-VERBATIM", tipo_documento: "evidencia.dossie", estado_documental: "em_revisao",
+    atualizado_em: "2026-08-12",
+  }, "# Copia verbatim, sem classificacao"));
 
   escrever(raiz, "research/zeladoria/Z-001-fixture.md", documentoCom({
     id: "Z-001", tipo_documento: "operacao.fila", estado_documental: "ativo",
@@ -824,4 +856,82 @@ test("ordenacao poe ausencia no FIM nos dois sentidos", () => {
   assert.deepEqual(ordenarItens(itens, "p", false).map((i) => i.p), [1, 3, 9, null, undefined]);
   assert.deepEqual(ordenarItens(itens, "p", true).map((i) => i.p), [9, 3, 1, null, undefined]);
   assert.deepEqual(ordenarItens(itens, "", false), itens, "sem chave, a ordem chega intacta");
+});
+
+test("evidencias: lista os tres formatos, e a lista `modo_sustentacao` nao vira '[object Object]'", async (t) => {
+  const raiz = await raizDeProcesso(t);
+  const base = await subir(t, raiz);
+
+  const todas = await (await fetch(`${base}/api/evidencias`)).json();
+  assert.equal(todas.total, 3, "a copia verbatim ENTRA na lista; esconder o que a norma isenta e esconder");
+
+  const e1 = todas.itens.find((i) => i.id === "EVD-001");
+  // O bug que este assert existe para pegar: `String(["a","b"])` da "a,b" e `${obj}` daria
+  // "[object Object]". 63 dos 79 dossies reais tem esta chave como lista.
+  assert.equal(e1.modo_sustentacao, "evidencia_computacional, argumento_teorico");
+  assert.equal(e1.rigor, "R3");
+  assert.equal(e1.alvo, "[[research/evidencias/e1/evidencia.md#^A-001]]",
+    "o wikilink chega CRU ao cliente: quem parte o `#` e a coluna, que sabe montar a ancora");
+
+  const verbatim = todas.itens.find((i) => i.id === "PSQ-VERBATIM");
+  assert.equal(verbatim.rigor, "(sem estado)", "ausencia vira `(sem estado)`, nunca `undefined` na celula");
+  assert.equal(verbatim.estado_epistemico, "(sem estado)");
+});
+
+test("evidencias: `semClassificacao` e contado sobre o UNIVERSO, nao sobre a pagina filtrada", async (t) => {
+  const raiz = await raizDeProcesso(t);
+  const base = await subir(t, raiz);
+
+  const todas = await (await fetch(`${base}/api/evidencias`)).json();
+  assert.equal(todas.semClassificacao, 1);
+
+  // Filtrando por R3 a pagina nao tem nenhum sem classificacao — mas a NOTA continua dizendo 1,
+  // porque ela explica o acervo e nao a pagina. Contada sobre a pagina, a explicacao sumiria
+  // justamente para quem filtrou, e o leitor concluiria que o acervo esta inteiro classificado.
+  const r3 = await (await fetch(`${base}/api/evidencias?rigor=R3`)).json();
+  assert.equal(r3.total, 1);
+  assert.equal(r3.semClassificacao, 1);
+
+  // Facetas idem: filtrar por R3 nao pode apagar a opcao R0 do `<select>`.
+  assert.ok(r3.facetas.rigor.map((f) => f.valor).includes("R0"));
+  assert.ok(r3.facetas.estado_epistemico.map((f) => f.valor).includes("retratado"));
+});
+
+test("evidencias: filtro e ordem viajam no ETag, e a ordenacao e do SERVIDOR", async (t) => {
+  const raiz = await raizDeProcesso(t);
+  const base = await subir(t, raiz);
+
+  const ret = await (await fetch(`${base}/api/evidencias?estado_epistemico=retratado`)).json();
+  assert.equal(ret.total, 1);
+  assert.equal(ret.itens[0].id, "EVD-002");
+  assert.deepEqual(ret.filtros, { rigor: "", estado_epistemico: "retratado", tipo_enunciado: "", originalidade: "" });
+
+  // Ordenar por `rigor` desc com um item SEM rigor: ausencia vai para o fim nos DOIS sentidos.
+  // Se `(sem estado)` ordenasse como texto, viria antes de R0 e o leitor leria a copia verbatim
+  // como se fosse a evidencia mais forte do acervo.
+  const desc = await (await fetch(`${base}/api/evidencias?ordem=rigor&desc=1`)).json();
+  assert.equal(desc.itens[desc.itens.length - 1].id, "PSQ-VERBATIM");
+  const asc = await (await fetch(`${base}/api/evidencias?ordem=rigor`)).json();
+  assert.equal(asc.itens[asc.itens.length - 1].id, "PSQ-VERBATIM");
+
+  const a = (await fetch(`${base}/api/evidencias?rigor=R3`)).headers.get("etag");
+  const b = (await fetch(`${base}/api/evidencias?rigor=R0`)).headers.get("etag");
+  assert.notEqual(a, b, "duas consultas diferentes nao podem compartilhar validador de cache");
+  assert.equal((await fetch(`${base}/api/evidencias?rigor=R3`, { headers: { "If-None-Match": a } })).status, 304);
+});
+
+test("quadro: o bloco de evidencias alimenta o cracha da aba com `retratado`", async (t) => {
+  const raiz = await raizDeProcesso(t);
+  const base = await subir(t, raiz);
+
+  const q = await (await fetch(`${base}/api/quadro`)).json();
+  assert.equal(q.evidencias.total, 3);
+  const porEstado = Object.fromEntries(q.evidencias.colunas.map((c) => [c.estado, c.total]));
+  assert.equal(porEstado.retratado, 1, "e este numero que vira o cracha da aba Evidencias");
+  assert.equal(porEstado.confirmado_no_escopo, 1);
+  assert.equal(porEstado["(sem estado)"], 1);
+
+  // `limite: 0` — o quadro leva CONTAGEM, nao os dossies. Servir os itens aqui inflaria a
+  // resposta que ja e a maior do painel, para uma faixa que so mostra numeros.
+  assert.deepEqual(q.evidencias.colunas.map((c) => c.itens.length), [0, 0, 0]);
 });

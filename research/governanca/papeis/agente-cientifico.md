@@ -4,7 +4,7 @@ tipo_documento: governanca.papel
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 criado_em: 2026-08-04
-atualizado_em: 2026-08-31
+atualizado_em: 2026-09-01
 ---
 
 # Papel: agente-cientifico
@@ -175,6 +175,32 @@ entrar normalmente. Em qualquer estado vivo, a linha de `## Arquivos` precisa de
 mutável. O `build` recusa declaração ausente ou envelhecida; mudança de estado entre plano e
 build exige nova conferência, nunca atualização silenciosa.
 
+Fonte que existe no disco no instante da montagem e não entra no bundle cai obrigatoriamente
+em `Exclusões`, com motivo escrito — nunca fica de fora sem registro nenhum. Vale em especial
+para série de arquivos do mesmo padrão de nome (ex.: `research/projecoes/retrospectiva-*.md`):
+se você incorpora um intervalo da série, todo arquivo do mesmo padrão presente no disco e não
+incorporado tem de aparecer em `Exclusões` — mesmo que a exclusão seja em bloco, para a série
+inteira, com um único motivo. `Exclusões` pode nomear uma classe inteira ("séries e projeções
+do experimento original", por exemplo); o que não pode é a ausência silenciosa. Sem isso, as
+três tabelas de `prova-contexto.md` afirmam, por construção, que a série termina onde a
+montagem parou de olhar — e não onde ela de fato termina (`OP-367`, medido em `T-072`: bundle
+montado em 24/ago listava `RETRO-2026-08-12` a `RETRO-2026-08-19` em `Fontes incorporadas`, e
+nenhuma das três tabelas mencionava `retrospectiva-2026-08-20.md` nem `-21.md`, que já
+existiam no disco havia três e quatro dias — o executor validou o alarme contra uma série que
+a prova de contexto fingia terminar cinco dias antes de quando ele de fato trabalhou).
+
+**Afirmar ausência sobre um arquivo que a própria montagem já hasheou exige a busca que a
+sustenta (`OP-451`).** Uma linha de `Referências não resolvidas` que declare um dado "não
+publicado em fonte nenhuma" ou equivalente, quando esse mesmo arquivo já está listado com
+`sha256` em `Fontes incorporadas` ou em `Dados transcritos`, não pode ficar em afirmação nua:
+nomeie a seção buscada dentro do arquivo, ou a contagem que a confirma — do jeito que
+"zero ocorrências em nove arquivos" e "zero linhas em 691" já fazem em outras linhas do mesmo
+documento. Medido em `T-113`: `prova-contexto.md` declarou "não publicada em fonte nenhuma"
+sobre a cobertura mediana da grade secundária, e essa mediana estava publicada algumas linhas
+abaixo, no mesmo `varredura_w.txt` que a montagem tinha acabado de ler, transcrever e
+hashear (`RC-T-113` achado 3). A montagem tinha o arquivo aberto; a afirmação de ausência não
+tinha busca por trás.
+
 ### 0.4 Critério de morte no bundle
 
 Tarefa que testa hipótese sai com **critério de morte pré-registrado**: o que faria a
@@ -274,6 +300,18 @@ Todo programa novo **começa** conferindo tabela conhecida, e a verificação ap
 Falhou qualquer verificação, **nenhum resultado daquele programa vale**. Corrija antes de
 interpretar. A regra existe porque um crivo rodou 29 experimentos sem nunca ter sido
 conferido contra valor tabelado.
+
+**Grandeza nova ancorada contra tabela de grandeza antiga: declare o que o ancoramento
+exercita (`OP-447`).** Se a entrega introduz uma grandeza nova `f` (por exemplo
+`Q = P75/P25`) e reaproveita, como ground truth, uma tabela publicada para uma grandeza
+antiga `g` (por exemplo `A = max/min`), "N de N células conferem" só valida `f` se `g`
+depender dos mesmos argumentos que `f` lê. `A = max/min` é função de duas observações
+extremas; `Q = P75/P25` é função do interior — conferir `A` não toca no que `Q` lê, e "21 de
+21" pode ler como validação forte sem validar nada do objeto novo (medido em `RC-T-107`: uma
+perturbação de 17% num valor interior deixa `A` e o ancoramento intactos e move `Q` o
+bastante para mudar o argmax da grade). Antes de publicar o ancoramento, pergunte: existe
+perturbação da entrada que mova `f` e deixe `g` fixa? Se existir, diga isso ao lado do número
+de células conferidas — o ancoramento cobre a leitura antiga, não a nova.
 
 ## 4. Controles obrigatórios
 

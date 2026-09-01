@@ -3062,7 +3062,9 @@ test("OP-221, OP-241, OP-338, OP-383, OP-387, OP-390, OP-413 e OP-454: separacao
   // passou por `devolvida`; `[]` nao pode acionar o texto que manda procurar essa transicao.
   const ordemSemDevolucao = selecionar(root, "integrador-973", { ignorarLease: true });
   assert.equal(ordemSemDevolucao.ordem.tarefa, "T-974");
-  assert.match(ordemSemDevolucao.ordem.porque, /^reivindicada e abandonada: a lease expirou/);
+  // OP-376: o texto nao afirma mais "antes de a execucao comecar" (ausencia de transicao nao
+  // prova ausencia de processo vivo); passou a dizer "sem transicao registrada".
+  assert.match(ordemSemDevolucao.ordem.porque, /^reivindicada sem transicao registrada apos a lease expirar/);
 });
 
 test("diretor nao recebe o bloqueio vigente que ele proprio produziu", async (t) => {

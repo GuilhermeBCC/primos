@@ -4,13 +4,13 @@ tipo_documento: investigacao.oportunidade
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: registro
-estado: aberta
+estado: encerrada
 origem: T-072 / RES-T-072 secao 9.4, conferido em parecer de agente-3
 papel_alvo: montador-contexto
 criado_em: 2026-08-24
 medido_em:
   - research/tarefas/T-072/bundle/prova-contexto.md@71a7f704bf3c
-atualizado_em: 2026-08-24
+atualizado_em: 2026-09-01
 ---
 
 
@@ -72,4 +72,23 @@ Nenhum mede omissao **silenciosa** de fonte que existe no disco. Sem duplicata.
 
 ## Decisão
 
-<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+**Consertado.** O papel `montador-contexto` está aposentado desde 2026-08-25 (montagem virou
+etapa 0 de `agente-cientifico`), então a norma entrou em
+`research/governanca/papeis/agente-cientifico.md`, seção 0.3 "O que entra no bundle": fonte que
+existe no disco no instante da montagem e não entra no bundle cai obrigatoriamente em
+`Exclusões` com motivo escrito — inclusive em bloco, para uma série inteira, mas nunca em
+silêncio. Citado o caso medido (bundle de `T-072` de 24/ago: `Fontes incorporadas` listava
+`RETRO-2026-08-12`..`19` e nenhuma das três tabelas mencionava `retrospectiva-2026-08-20.md`
+nem `-21.md`, já existentes havia 3-4 dias).
+
+Não remontei o bundle de 24/ago (histórico, `AGENTS.md` §2.4 não reescreve). Achado colateral,
+conferido: o próprio `T-072` já foi remontado depois (`manifesto-montagem.md` de 25/ago, para o
+reescopo de `RC-T-072`/`OP-371`) e essa montagem nova **já** declara a exclusão corretamente —
+`## Exclusões` tem a linha "séries e projeções do experimento original | o reescopo proíbe nova
+medição e escolhe a saída textual e de severidade do parecer". Não foi efeito desta norma (é
+anterior a ela), mas confirma que a prática de declarar em bloco, com motivo, já era viável e
+passa a ser exigida por escrito.
+
+**Fechada por cima de `RC-T-072`** (bloqueante, `--mesmo-com-parecer`): aquele parecer é sobre
+outro defeito (`gargalo-espera-recente` confundir média com mediana), não relacionado à omissão
+de fonte no bundle que esta oportunidade mede.

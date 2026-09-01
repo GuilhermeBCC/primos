@@ -4,7 +4,7 @@ tipo_documento: governanca.protocolo
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 criado_em: 2026-08-04
-atualizado_em: 2026-08-31
+atualizado_em: 2026-09-01
 ---
 
 # Fluxo Documental de Ponta a Ponta
@@ -38,7 +38,7 @@ estava incompleta até 2026-08-26: faltavam `devolvida` — que é a **primeira*
 | 3 | `em_conformidade` | `revisor-integrador` |
 | 4 | `em_revisao` | `revisor-critico` |
 | 5 | `executando` | o papel escrito na tarefa — execução abandonada, lease expirada; readquira e retome |
-| 6 | `reivindicada` | o papel escrito na tarefa — reivindicada e abandonada; readquira e execute |
+| 6 | `reivindicada` | o papel escrito na tarefa — lease expirada sem transição registrada (pode ser abandono ou execução em curso ainda não escrita na outbox, `OP-376`); confira antes de readquirir |
 | 7 | `contexto_pronto` | o papel escrito na tarefa (`agente-cientifico`) |
 | 8 | `montando_contexto` | o mesmo papel, e **só o dono vigente**: quem entrou na faixa ou quem registrou a reentrada após 4 h de posse expirada |
 | 9 | `criada` | o mesmo papel escrito na tarefa: montar é a etapa 0 dele |

@@ -73,6 +73,15 @@ const ORDEM_ZELADORIA = ["aberta", "promovida", "resolvida"];
 const ORDEM_SEVERIDADE = ["bloqueante", "maior", "menor"];
 const ORDEM_REVISAO = ["aberta", "resolvida"];
 
+// A ordem do rigor e do FORTE para o FRACO: R4 primeiro. `ORDEM_*` alimenta a coluna do
+// quadro e o desempate da lista, e para evidencia o leitor procura o topo da escala.
+const ORDEM_RIGOR = ["R4", "R3", "R2", "R1", "R0"];
+
+// Subconjunto de `validar.js:44` que APARECE no acervo hoje, na ordem que o proprio validador
+// declara. Nao e a lista inteira de propositio: coluna com dez faixas vazias esconde as duas
+// que tem conteudo. Valor fora daqui cai no fim, como em qualquer `ORDEM_*`.
+const ORDEM_EPISTEMICO = ["confirmado_no_escopo", "retratado"];
+
 const SEM_ESTADO = "(sem estado)";
 
 // Quantos itens cada coluna que NAO e de tarefa leva na home. As 481 oportunidades inteiras
@@ -238,6 +247,43 @@ function lerLabs(raiz, tarefas) {
   }).sort((a, b) => String(a.id).localeCompare(String(b.id)));
 }
 
+// AS EVIDENCIAS (Q3 do FLUXO.md §6: qual evidencia sustenta ou refuta cada afirmacao).
+// 79 dossies no indice, ate hoje alcancaveis so pela busca generica de Documentos.
+//
+// `alvo` e a coluna que fecha Q3: aponta a afirmacao que o dossie sustenta, e vem como
+// wikilink `[[caminho#^bloco]]`. Serve cru, sem resolver — resolver aqui exigiria ler os 79
+// corpos a cada geracao, e a visao Documento ja navega wikilink.
+//
+// NAO tratar ausencia de `rigor`/`estado_epistemico` como defeito: medidos 2026-09-01, 9 dos
+// 79 vivem em `research/linhagens/` e sao copia VERBATIM do legado. `validar.js:76-84` os
+// isenta de propositio — "exigir rigor/estado obrigaria o migrador a inventar classificacao".
+// Exibir isso como falha seria o mesmo erro que a revisao do plano ja pegou uma vez com os
+// 1.525 arquivos sem `.log.md`. A visao conta quantos sao e diz por que, sem acusar.
+function lerEvidencias(raiz) {
+  return indice.porTipo("evidencia.dossie").map((e) => {
+    const m = e.metadata || {};
+    const id = texto(m.id) || e.caminho.split("/").pop();
+    // `modo_sustentacao` e LISTA no schema (`evidencia.schema.md`), nao escalar. Um `String()`
+    // cru daria "a,b"; a virgula-espaco e o que a celula da tabela consegue quebrar.
+    const modo = Array.isArray(m.modo_sustentacao)
+      ? m.modo_sustentacao.map((v) => texto(v)).filter(Boolean).join(", ")
+      : texto(m.modo_sustentacao);
+    return {
+      id,
+      titulo: texto(m.titulo) || tituloDe(raiz, e.caminho, m.id) || id,
+      alvo: texto(m.alvo),
+      tipo_enunciado: texto(m.tipo_enunciado) || SEM_ESTADO,
+      estado_epistemico: texto(m.estado_epistemico) || SEM_ESTADO,
+      rigor: texto(m.rigor) || SEM_ESTADO,
+      originalidade: texto(m.originalidade) || SEM_ESTADO,
+      modo_sustentacao: modo,
+      atualizado_em: texto(m.atualizado_em),
+      caminho: e.caminho,
+      erro: texto(e.erro),
+    };
+  }).sort((a, b) => String(a.id).localeCompare(String(b.id)));
+}
+
 function lerRevisoes(raiz) {
   return indice.porTipo("avaliacao.revisao_critica").map((e) => {
     const m = e.metadata || {};
@@ -276,6 +322,7 @@ function construirDados(base) {
     tarefas,
     oportunidades: lerOportunidades(base),
     labs: lerLabs(base, tarefas),
+    evidencias: lerEvidencias(base),
     revisoes: lerRevisoes(base),
     zeladoria: lerZeladoria(base),
     ms: 0,
@@ -352,6 +399,14 @@ function montarQuadro(raiz) {
       // O gatilho do diretor, contado aqui para nao obrigar a tela a refazer a conta.
       sem_tarefa_viva: dados.labs.filter((l) => (l.estado_lab === "aberta" || l.estado_lab === "em_curso") && l.tarefas_vivas === 0).length,
     },
+    evidencias: {
+      total: dados.evidencias.length,
+      ordem: ORDEM_EPISTEMICO,
+      // `limite: 0` porque a faixa do quadro so precisa dos numeros: os 79 dossies moram na
+      // aba, e cartao de evidencia no quadro competiria com as tarefas pela mesma largura.
+      colunas: colunas(dados.evidencias, "estado_epistemico", ORDEM_EPISTEMICO, { limite: 0 }),
+      porRigor: colunas(dados.evidencias, "rigor", ORDEM_RIGOR, { limite: 0 }),
+    },
     revisoes: {
       total: dados.revisoes.length,
       ordem: ORDEM_SEVERIDADE,
@@ -385,6 +440,14 @@ function filtrarOportunidades(raiz, filtros = {}) {
     casa(o.tipo, filtros.tipo) &&
     casa(o.classe_defeito, filtros.classe_defeito) &&
     casa(o.papel_alvo, filtros.papel_alvo));
+}
+
+function filtrarEvidencias(raiz, filtros = {}) {
+  return coletar(raiz).evidencias.filter((e) =>
+    casa(e.rigor, filtros.rigor) &&
+    casa(e.estado_epistemico, filtros.estado_epistemico) &&
+    casa(e.tipo_enunciado, filtros.tipo_enunciado) &&
+    casa(e.originalidade, filtros.originalidade));
 }
 
 function filtrarRevisoes(raiz, filtros = {}) {
@@ -447,8 +510,10 @@ module.exports = {
   AMOSTRA,
   LATERAIS,
   ordenarItens,
+  ORDEM_EPISTEMICO,
   ORDEM_LAB,
   ORDEM_OPORTUNIDADE,
+  ORDEM_RIGOR,
   ORDEM_SEVERIDADE,
   ORDEM_TAREFA,
   ORDEM_ZELADORIA,
@@ -458,6 +523,7 @@ module.exports = {
   coletar,
   facetas,
   faixaDeTarefa,
+  filtrarEvidencias,
   filtrarOportunidades,
   filtrarRevisoes,
   filtrarTarefas,

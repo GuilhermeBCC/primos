@@ -5,14 +5,14 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: conclusao-alem-da-amostra
-estado: aberta
+estado: aceita
 origem: T-072 / RC-T-072 achado 1 (bloqueante)
 papel_alvo: agente-cientifico
 criado_em: 2026-08-24
 medido_em:
   - research/ferramentas/retrospectiva.js@f565a7a6c8c7
   - research/tarefas/T-072/bundle/arquivos/research/ferramentas/retrospectiva.js@9df35661cbb0
-atualizado_em: 2026-08-24
+atualizado_em: 2026-09-01
 ---
 
 # OP-371 — o disparo vivo de gargalo-espera-recente e um lote de destravamento e nao uma taxa: as 14 passagens da janela tem mediana 0,05h contra media 53,0h, seis represadas 115,7-128,1h saem em 3h24, e a complementaridade com fila-parada declarada na secao 4 de RES-T-072 nao vale
@@ -112,4 +112,21 @@ Nao ha oportunidade aberta que meca a forma da distribuicao dentro da janela.
 
 ## Decisão
 
-<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+**aceita, bloqueada.** Conferido em 2026-09-01: a tarefa que carrega este conserto (`T-072`) já
+está reescopada exatamente pela saída 2 do `Custo estimado` (evento 000010, 2026-08-25: "remover
+a alegação de complementaridade, descrever disparo ao vivo como lote de liberação e rebaixar
+`gargalo-espera-recente`"), mas segue `estado_operacional: bloqueada` (evento 000014): a guarda
+de proveniência do bundle disparou porque `research/ferramentas/retrospectiva.js` divergiu do
+que o bundle congelou (a divergência é alheia ao objeto — inserção de outra tarefa, a seção
+`## Não aplicado` — mas o executor corretamente recusou decidir por conta própria que a guarda
+não o alcança). O próprio evento nomeia a saída barata: remontar o bundle de `T-072` sobre o
+`retrospectiva.js` atual — e essa saída **é o objeto de `OP-408`**, também nesta rodada.
+
+Não conserto aqui por atalho (editar `T-072/outbox/resultado.md` e a severidade direto,
+por fora do ciclo de montagem/lease/execução da tarefa): isso bypassaria a própria máquina de
+estados que este projeto usa para impedir edição de outbox fora do fluxo de execução, e T-072
+já está com um executor (`agente-1`) investido nela. **Depende de trabalho não terminado**
+(remontagem de `T-072`, tratada em `OP-408`, e a execução em si). Nada foi alterado em
+`retrospectiva.js` por conta desta oportunidade — as mudanças que este mesmo lote de conserto
+fez em `retrospectiva.js` foram para `OP-366` (identidade do estado do gargalo), objeto
+diferente do que `OP-371` mede (o que a estatística do alarme sustenta).

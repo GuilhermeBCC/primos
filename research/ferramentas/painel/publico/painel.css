@@ -866,6 +866,8 @@ a:hover { text-decoration: none; }
 .tabela-dados tbody tr.linha-degradada { background: var(--f-ruim); }
 
 .c-id { font-family: var(--mono); white-space: nowrap; }
+/* Rigor e escala (R0..R4), nao estado: fonte tabular, sem a paleta de bom/ruim. */
+.c-rigor { font-family: var(--mono); font-variant-numeric: tabular-nums; }
 .c-id .id-link { font-weight: 600; text-decoration: none; }
 .c-id .id-link:hover { text-decoration: underline; }
 .c-titulo { min-width: 18rem; max-width: 42rem; overflow-wrap: anywhere; }

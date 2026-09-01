@@ -290,6 +290,56 @@ nessa direcao. Nao meco `p=17, m=4` e nao afirmo o valor la; afirmo que **a seri
 autoriza usar `12x`, nem `2x`, como fator de reducao para `N > 14 641`** — e que o piso de
 `1,40 h` de `RES-T-067` 10.3, dividido por `12`, e uma conta sem lastro medido.
 
+**Correcao datada de 2026-09-01 (`OP-444`, sobre os achados 1 e 2 bloqueantes de
+`RC-T-100`) — a causa acima e a direcao de `f` estao erradas; a proibicao de extrapolar
+sobrevive, por outro motivo.** Nao apago o texto acima (`AGENTS.md` §2.4): ele fica como
+registro do que a entrega concluiu primeiro. O que segue e releitura dos mesmos CSV, sem
+experimento novo, usando a coluna `segundos_cpu_somada` que os proprios arquivos ja trazem.
+
+*A tabela que faltava, calculada dos CSV publicados:*
+
+| `p,m` | `N` | modo | parede (s) | `cpu_somada` (s) | nucleos efetivos |
+|---|---:|---|---:|---:|---:|
+| `11,4` | 14 641 | serial | 1 730,727 | 1 416,000 | `0,818` |
+| `11,4` | 14 641 | redundante `W=12` | 1 074,275 | 2 267,297 | `2,111` |
+| `17,3` | 4 913 | serial | 59,604 | 48,125 | `0,807` |
+| `17,3` | 4 913 | redundante `W=12` | 20,902 | 66,594 | `3,186` |
+| `13,3` | 2 197 | redundante `W=1` | 1,458 | 1,297 | `0,890` |
+| `13,3` | 2 197 | redundante `W=12` | 0,747 | 4,703 | `6,296` |
+
+**(a) Ate o braco serial ficou fora da CPU** — `0,818` nucleo em `11,4` — e nao ha realizacao
+paralela nesse braco. Isso e contencao externa medida no proprio denominador, nao efeito do
+algoritmo.
+
+**(b) `f`, calculado por `M = (cpu_somada(12) - cpu_somada(1))/11` e `E = cpu_somada(1) - M`,
+NAO cresce com `N`: cai.** `f` = `23,87%` (`N=2 197`), `3,49%` (`N=4 913`), `5,47%`
+(`N=14 641`, recalculo aqui: `M = (2267,297-1416,000)/11 = 77,391 s`,
+`E = 1416,000-77,391 = 1338,609 s`, `f = 77,391/1416,000 = 5,47%`). O maior `f` esta no
+**menor** `N` — o oposto do que a secao acima afirma. A leitura original tirou `f` do
+speedup de **parede**, que confunde `f` com disponibilidade de nucleo; lida da CPU, o sinal
+inverte, porque a extracao custa `divmod` sobre inteiros de `O(N)` bits e cresce com `N`
+mais rapido que as somas da montagem (`E/M` cresce, `f = M/(M+E)` cai).
+
+**(c) O teto de Amdahl da propria realizacao em `W=12`, no alvo, e
+`1/(f+(1-f)/12) = 1/(0,0547+0,9453/12) = 7,49x`.** Nao `2x`, e muito menos o `1,61x` medido. **A realizacao alcancou `17,6%` do proprio teto de
+Amdahl numa maquina que entregou `2,11` dos `12` nucleos pedidos.** Os `5,9x` que faltam nao
+estao em `f` — estao nos `9,9` nucleos que a maquina nao entregou. `M` acima esta
+superestimado (`islice(row, w, None, W)` faz cada trabalhador percorrer as `n+1` entradas da
+linha para descartar `11/12` delas, custo de realizacao e nao de montagem), o que torna o
+teto um **piso**: o teto real e maior ainda.
+
+**O que de fato cai com `N` e a fracao do proprio teto alcancada** (`52,5% -> 26,6% ->
+17,6%`), assinatura de pressao de memoria (`W` copias da linha, ~`430 MB` em `11,4`, contra
+`1 027 MB` livres na sessao) — propriedade do modo `redundante` sob esta maquina, nao do
+nivel A nem da alavanca em si.
+
+**A proibicao de extrapolar sobrevive, mas nao pela causa escrita acima.** Nao e que `f`
+cresca com o item — cai. E que a serie medida nao isola a alavanca da disponibilidade de
+nucleo: `1,61x` e um numero de maquina em `2,11` nucleos efetivos, nao de algoritmo em
+`12`. Ate se medir em maquina quiescente (fora do escopo deste conserto, ver `OP-440`), a
+pergunta viavel deixou de ser *"da para passar de `2x`?"* — o teto ja e `>= 7,49x` — e
+passou a ser *"quanto do teto se alcanca numa maquina quiesciente?"*.
+
 ---
 
 ## 7. As duas leituras de "horas de CPU" divergem, e agora com numero
@@ -353,6 +403,17 @@ trabalhador (custo de duplicacao × `W`). O ganho real e limitado por `1/f`, com
 irredutivel, e — a diferenca que este resultado acrescenta — `f` **cresce com o tamanho do
 item**, de modo que a curva de speedup contra o tamanho do problema tem maximo interior e
 **decresce** exatamente na faixa onde a alavanca foi invocada como solucao.*
+
+**Correcao datada de 2026-09-01 (`OP-444`):** a frase acima erra a direcao de `f`, pela mesma
+causa corrigida na secao 6.2 — `f` foi lido do speedup de parede, que confunde `f` com
+disponibilidade de nucleo. Lido de `cpu_somada`, `f` **cai** com `N` (`23,87% -> 3,49% ->
+5,47%`), nao cresce. O que de fato cai com `N`, e sustenta o maximo interior observado na
+curva de parede, e a **fracao do teto de Amdahl alcancada** (`52,5% -> 26,6% -> 17,6%`),
+assinatura de pressao de memoria (`W` copias da linha vivas contra a RAM livre da sessao) e
+nao da recorrencia em si. A estrutura abstrata precisa ser lida assim: *"o ganho real e
+limitado por `1/f` com `f` decrescente, e a fracao desse teto que a maquina entrega cai com o
+tamanho do item porque o conjunto de trabalho (`W` copias) cresce junto"* — nao *"`f`
+cresce"*. As tres frentes candidatas abaixo herdam essa correcao onde citam `f` crescente.
 
 **Frentes candidatas neste acervo, e o que cada uma tem em comum com esta:**
 

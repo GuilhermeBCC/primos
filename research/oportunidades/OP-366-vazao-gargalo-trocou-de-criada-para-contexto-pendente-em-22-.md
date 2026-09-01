@@ -5,14 +5,14 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: conclusao-alem-da-amostra
-estado: aberta
+estado: encerrada
 origem: T-072 / RES-T-072 secao 9.1, conferido em parecer de agente-3
 papel_alvo: agente-cientifico
 criado_em: 2026-08-24
 medido_em:
   - research/ferramentas/retrospectiva.js@f565a7a6c8c7
   - research/oportunidades/agrupamentos/OP-121-240-causas-raiz.md@2170e7a51cc8
-atualizado_em: 2026-08-24
+atualizado_em: 2026-09-01
 ---
 
 
@@ -67,4 +67,29 @@ ESTADO apontado por `vazao.gargalo` muda. Sem duplicata.
 
 ## Decisão
 
-<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+**Consertado.** Editado `research/ferramentas/retrospectiva.js`:
+
+- `gargaloComoDe(root, tarefas, t)` — gargalo *as-of* um instante `t`, filtrando os eventos de
+  cada tarefa a `at <= t` antes de somar (não reusa `medirVazao` porque ela só limita a `agora`
+  o intervalo aberto, não as passagens fechadas);
+- `linhaDoTempoGargalo(root, tarefas, desde, ate, passoMs)` — replay hora a hora, usado para
+  validar o detector contra a série real: rodado contra 12/ago 00:00Z–24/ago 22:00Z, encontrou
+  **exatamente 1 troca** (`criada` → `contexto_pendente` em `2026-08-22T16:00:00.000Z`), dentro
+  do critério de morte (nem 0, nem mais de 3) e batendo ao minuto com `RES-T-072` §9.1 e a
+  reprodução de `agente-3`;
+- `gargaloAnterior(hoje)` — lê o marcador `<!-- vazao gargalo_estado=X -->` da retrospectiva
+  anterior (mesmo padrão de `pulsoAnterior`);
+- novo achado `vazao-gargalo-trocou` (severidade `media`, emite oportunidade) quando o estado
+  muda entre execuções, avisando que `gargalo-por-estado` e `gargalo-espera-recente` estavam
+  calibrados contra a série antiga;
+- `renderizar()` agora grava o marcador `<!-- vazao gargalo_estado=... -->` em toda projeção e
+  sinaliza a troca na linha de gargalo quando ela ocorre.
+
+Testado com `node -c` e chamadas diretas de `medir()`/`achados()`/`renderizar()` contra os dados
+reais do repositório: sem erro, marcador presente, achado dispara quando há divergência e fica
+`null`/silencioso quando não há marcador anterior (retrocompatível com as projeções antigas).
+
+**Fechada por cima de `RC-T-072`** (bloqueante, `--mesmo-com-parecer`): aquele parecer é sobre
+outro defeito — `gargalo-espera-recente` confundir média com mediana e capturar um lote de
+tarefas represadas soltas de uma vez, não a identidade do estado — e continua aberto,
+independente deste conserto.

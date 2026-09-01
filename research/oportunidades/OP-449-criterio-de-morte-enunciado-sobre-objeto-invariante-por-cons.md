@@ -5,11 +5,11 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: nao-classificada
-estado: aberta
+estado: aceita
 origem: T-113
 papel_alvo: diretor
 criado_em: 2026-08-26
-atualizado_em: 2026-08-26
+atualizado_em: 2026-09-01
 ---
 
 # OP-449 — criterio de morte enunciado sobre objeto invariante por construcao a manipulacao testada: o de T-113 compara ordenacao restrita com ordenacao completa, que sao identicas por heranca de ordem para todo filtro puro, e disparou sem que nenhum dado pudesse evita-lo
@@ -85,4 +85,17 @@ por isso que registrei a busca em vez de a omitir.
 
 ## Decisão
 
-<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+Bloqueado. Conferi o diagnóstico: `C2` é filtro puro (avalia cada `W` isoladamente contra
+limiar fixo) e a ordenação de um subconjunto é herdada por necessidade matemática da ordenação
+total — o critério de `T-113` compara duas coisas que só podem ser iguais, e a medição citada
+(`RES-T-113` §§1.2, 4.3, 5) sustenta isso. O diagnóstico é real e específico desta ocorrência.
+
+O próprio "Custo estimado" desta oportunidade diz que o conserto **sistêmico** — um portão que
+recuse critério de morte cujo antecedente já está decidido antes de olhar o dado — "não está
+desenhado, e desenhá-lo é trabalho de `diretor`, não de execução". `papel_alvo: diretor`
+confirma o mesmo. Corrigir isto de verdade também depende de uma segunda decisão que não é
+minha: se `T-113` deve ter seu registro de `falhou` reclassificado como "a pergunta nunca foi
+feita" em vez de "a hipótese morreu" — distinção que a própria oportunidade atribui ao
+`revisor-integrador` no degrau terminal, não a este conserto. A "Busca de duplicata" também
+deixa em aberto se `curador` deve absorver isto em `OP-364` ou no agrupamento
+`OP-241-356-causas-raiz.md`; não decido isso por eles.

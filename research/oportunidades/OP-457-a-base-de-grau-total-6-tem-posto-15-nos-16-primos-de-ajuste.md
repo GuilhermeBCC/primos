@@ -5,10 +5,10 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: divergencia-nao-comparada
-estado: aberta
+estado: encerrada
 origem: T-074
 criado_em: 2026-08-26
-atualizado_em: 2026-08-26
+atualizado_em: 2026-09-01
 ---
 
 # OP-457 — a base de grau total 6 tem posto 15 nos 16 primos de ajuste
@@ -55,4 +55,25 @@ nasceu da execucao de T-074.
 
 ## Decisão
 
-<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+Consertado — medi o que a oportunidade pediu, com eliminação gaussiana exata em fração
+`BigInt`, reaproveitando `uNormalizado`/`baseW`/`monomios` de
+`research/tarefas/T-074/outbox/codigo/ajuste_u_impar.js` (script novo,
+`op457-rank.js`, no scratchpad da sessão; não modifiquei o código congelado de `T-074`).
+
+**Reprodução primeiro, para calibrar o instrumento:** rodado sobre o conjunto `AJUSTE`
+original de `T-074` (`13,17,29,37,41,53,61,73,89,97,101,109,113,137,149,157`), a base
+`W6-todos` (`2i+j≤6`, 16 monômios) deu **posto 15 de 16** — bate exatamente com `BLOCO 8` de
+`saida_ajuste_u_impar.txt` ("`W6-todos ... 16 15 1`").
+
+**Três conjuntos novos, independentes, de 16 primos `≡ 1 mod 4`** (faixas `229–397`,
+`401–613`, `1009–1201`, nenhum dos 16+4 primos originais de `T-074` reaproveitado): a mesma
+base `W6-todos` deu **posto 16 de 16 (cheio) nos três**, sem exceção.
+
+**Isso dispara o primeiro ramo do critério de morte pré-registrado** ("falha se o posto der
+16 em algum outro conjunto de 16 primos `= 1 mod 4`"): a resposta é que **a degenerescência é
+do conjunto `AJUSTE` de `T-074`, não da base** `W6-todos`. É achado negativo para a hipótese de
+"base estruturalmente degenerada", e por isso publicável como está — a base mais permissiva
+que o critério de morte de `T-074` nomeia não carrega, em geral, um grau de liberdade a menos
+do que a contagem de termos sugere; carregou naquele conjunto específico de 16 primos, por
+motivo ainda não identificado (não busquei a relação linear exata que o posto 15 implica —
+fora do escopo desta oportunidade, que só pedia separar conjunto de base).

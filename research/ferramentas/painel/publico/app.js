@@ -77,6 +77,7 @@
     { rota: "tarefas", rotulo: "Tarefas" },
     { rota: "oportunidades", rotulo: "Oportunidades" },
     { rota: "labs", rotulo: "Labs" },
+    { rota: "evidencias", rotulo: "Evidencias" },
     { rota: "revisoes", rotulo: "Revisoes" },
     { rota: "zeladoria", rotulo: "Zeladoria" },
     { rota: "documentos", rotulo: "Documentos" },
@@ -108,6 +109,11 @@
       tarefas: { n: tarefas, oque: "tarefas fora dos estados terminais" },
       oportunidades: { n: somar(q.oportunidades.colunas, ["aberta"]), oque: "oportunidades com estado `aberta`" },
       labs: { n: somar(q.labs.colunas, ["aberta", "em_curso"]), oque: "labs `aberta` ou `em_curso`" },
+      // O cracha de evidencia conta `retratado`, e nao os dossies sem classificacao: os sem
+      // classificacao sao copia verbatim do legado e `validar.js:76-84` os isenta de propositio
+      // — badge sobre isento seria acusar o que a norma manda ser assim. Retratada e o proprio
+      // acervo dizendo que a evidencia caiu, e ainda assim ela sustenta uma afirmacao.
+      evidencias: { n: somar(q.evidencias.colunas, ["retratado"]), oque: "dossies com estado `retratado`" },
       revisoes: { n: somar(q.revisoes.porEstado, ["aberta"]), oque: "pareceres com estado `aberta`" },
       zeladoria: { n: somar(q.zeladoria.colunas, ["aberta"]), oque: "itens de zeladoria `aberta`" },
     };

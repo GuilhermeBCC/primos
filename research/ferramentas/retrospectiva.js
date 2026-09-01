@@ -68,13 +68,27 @@ const LIMIARES = {
   // cumulativa (amplitude 2,4x contra 3,7x); W=1d cai a n=1 num dos pontos, pequeno demais
   // para media; W=2d mantem n entre 14 e 22 e amplitude 4,4x. A propria entrega que a produziu
   // declara isso como sua limitacao principal (RES-T-072 secao 12 item 1).
-  // T-106 tentou refazer a escolha FORA da amostra e NAO conseguiu: nos cinco instantes de
-  // 12:00Z de 20 a 24/ago, W=0,5d tem mediana de n = 0 e W=1d mediana 6, ambos abaixo do piso
-  // de 10 fechamentos por janela que o criterio de morte pre-registrado exigia, e a tarefa
-  // falhou por FALTA DE DADO (medianas 3 e 6 numa grade de 6 em 6h com 21 instantes: o
-  // veredito nao e do passo da grade). O valor 2 permanece por ausencia de razao medida para
-  // troca-lo, e nao por ter passado em validacao fora da amostra.
+  // T-106 tentou refazer a escolha FORA da amostra e o criterio de morte pre-registrado
+  // disparou: nos cinco instantes de 12:00Z de 20 a 24/ago, W=0,5d tem mediana de n = 0 e
+  // W=1d mediana 6, ambos abaixo do piso de 10 fechamentos por janela exigido.
+  // CORRIGIDO 2026-09-01 (OP-375, RC-T-106 achado 1, bloqueante): a causa NAO e "falta de
+  // dado" — isso e negado por tres medicoes da propria entrega (RES-T-106 §3 e §7.1,
+  // reproduzidas por `agente-1` em RC-T-106). A causa medida e que duas das sete janelas da
+  // grade (0,5d e 1d) sao mais curtas que a granularidade em LOTE do fluxo: a grade secundaria
+  // com 21 instantes confirma que amostrar mais denso NAO levanta essas duas janelas (mesmos
+  // dois `W`, medianas 3 e 6), e a serie de fechamentos de `n(0,5d)` tem dez instantes
+  // consecutivos em zero seguidos de um salto para 15 — assinatura de lote, nao de amostra
+  // curta. Esperar mais dados nao teria calibrado nada; o valor 2 permanece por ausencia de
+  // razao medida para troca-lo, e nao por ter passado em validacao fora da amostra.
   // Medido em T-072 (dentro da amostra) e em T-106 (tentativa fora da amostra, RES-T-106).
+  //
+  // NAO RECALIBRAR W sem antes resolver RC-T-072 achado 1 (OP-371/OP-408): `W` e a FORMA da
+  // grandeza recente (media x mediana) sao uma decisao so, e nao duas. Medido em RES-T-106
+  // §8.2 e reproduzido por `agente-1` em RC-T-106 (`outbox/codigo/replay.js`, grade de 20 a
+  // 24/ago): as duas formas ORDENAM os sete `W` candidatos de jeito OPOSTO — a media (forma
+  // publicada) tem maximo interior em `W=3d` (`9,1x`); a mediana (forma que o achado 1 propoe)
+  // e monotona crescente ate `W=7d` (`102x`). Calibrar `W` enquanto a forma da grandeza esta
+  // contestada mede a escolha de forma, nao o fluxo (`OP-373`).
   janelaRecenteDias: 2,
   // Gatilho por RAZAO, e nao por hora absoluta: quantas vezes a espera recente supera a
   // cumulativa do mesmo estado. Razao e livre de escala, entao nao precisa ser reajustada

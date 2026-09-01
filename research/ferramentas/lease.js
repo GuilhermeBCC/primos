@@ -151,19 +151,26 @@ async function acquireLease(leaseDirectory, options = {}) {
 // o proprio SO. `readLease` (linha abaixo, verificacao de token) abre e fecha o handle de forma
 // sincrona antes de devolver — mas NTFS as vezes segura o arquivo por uma janela curta e
 // imprevisivel logo depois (antivirus, indexador), e o `rename` seguinte estoura EPERM sem que
-// nada no codigo esteja errado. Medido em 2026-09-01: `node test/run.js` deu 1 falha em 263 por
-// isto, e a mesma suite rodada de novo (ou o teste isolado, 3x) passou sempre — corrida, nao
-// defeito de logica. Retentar cobre a janela sem mexer na verificacao de token entre leitura e
-// rename, que existe por outro motivo (impedir renovar uma lease que mudou de dono no meio do
-// caminho) e cuja janela e exatamente a causa deste sintoma.
-async function renomearComRetentativa(origem, destino, tentativas = 6, esperaMs = 15) {
+// nada no codigo esteja errado. Retentar cobre a janela sem mexer na verificacao de token entre
+// leitura e rename, que existe por outro motivo (impedir renovar uma lease que mudou de dono no
+// meio do caminho) e cuja janela e exatamente a causa deste sintoma.
+//
+// Medido em 2026-09-01: um orcamento curto (6 tentativas, 15/30/45/60/75ms, ~225ms) NAO bastou
+// — rodando a suite inteira 5x, a mesma falha reapareceu em 3, sempre esgotando as 6 tentativas
+// (stack confirma: `renomearComRetentativa` -> `renewLease`, nao um rename desprotegido em outro
+// lugar). A carga concorrente da suite inteira (dezenas de testes escrevendo arquivo ao mesmo
+// tempo) segura o handle por mais tempo do que um teste isolado — e e sob essa mesma carga que
+// o defeito foi medido originalmente. Orcamento maior (10 tentativas, backoff dobrando de 25ms
+// ate um teto de 400ms, ~2s no pior caso) e testado do mesmo jeito abaixo.
+async function renomearComRetentativa(origem, destino, tentativas = 10, esperaBaseMs = 25, esperaTetoMs = 400) {
   for (let tentativa = 1; ; tentativa += 1) {
     try {
       fs.renameSync(origem, destino);
       return;
     } catch (error) {
       if ((error.code !== "EPERM" && error.code !== "EBUSY") || tentativa >= tentativas) throw error;
-      await new Promise((resolve) => setTimeout(resolve, esperaMs * tentativa));
+      const espera = Math.min(esperaTetoMs, esperaBaseMs * 2 ** (tentativa - 1));
+      await new Promise((resolve) => setTimeout(resolve, espera));
     }
   }
 }

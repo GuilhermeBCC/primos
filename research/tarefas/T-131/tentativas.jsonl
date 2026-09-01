@@ -5,3 +5,4 @@
 {"ator":"sub-agente-1-l","estado":"em_revisao"}
 {"ator":"agente-2","estado":"em_revisao"}
 {"ator":"sub-agente-1-m","estado":"em_revisao"}
+{"ator":"agente-1","estado":"em_conformidade","recusa":true}

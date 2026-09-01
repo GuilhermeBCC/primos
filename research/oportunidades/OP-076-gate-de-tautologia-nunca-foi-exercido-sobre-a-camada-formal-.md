@@ -4,7 +4,7 @@ tipo_documento: investigacao.oportunidade
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: pesquisa
-estado: aberta
+estado: recusada
 origem: T-037 (agente-2, revisor-critico), achado E do parecer de merito
 papel_alvo: revisor-integrador
 criado_em: 2026-08-15
@@ -13,7 +13,7 @@ medido_em:
   - research/tarefas/T-037/bundle/arquivos/obsidian/brain/.research/RETRACTIONS.md@662e222bdca8
   - research/tarefas/T-037/bundle/arquivos/obsidian/labs/sato_tate_vertical_cliques/teorias/prova_composicao_j_2u_v1.md@97d33199d6d6
   - research/tarefas/T-037/bundle/arquivos/obsidian/labs/sato_tate_vertical_cliques/teorias/prova_monomios_t5_g1_g2_v1.md@1c6b36cfa91d
-atualizado_em: 2026-08-15
+atualizado_em: 2026-08-31
 ---
 
 # OP-076 — gate de tautologia nunca foi exercido sobre a camada formal STV: 4 documentos entram em preparada declarando R3 e um declara 'identidade global' na mesma linhagem em que R-13 caiu por identidade formal em Z[p]
@@ -83,4 +83,8 @@ duplicata.
 
 ## Decisão
 
-<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+**Recusada pelo planejador em 2026-08-31.** A fila de tarefas está no teto (22/12): nenhuma
+oportunidade pode virar tarefa nesta rodada. A oportunidade passa bem nas seis perguntas
+(gate mecânico e falseável, sem duplicata, evidência viva), embora o custo real inclua os 9
+elos citados por `prova_composicao_j_2u_v1`, não só a composição. Recomendo reabrir quando
+houver vaga.

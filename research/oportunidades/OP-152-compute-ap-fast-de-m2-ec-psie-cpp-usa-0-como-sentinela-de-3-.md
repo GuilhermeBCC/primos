@@ -76,4 +76,4 @@ estatistico, e este achado e sobre sentinela de erro em codigo, superficie disti
 
 ## Decisão
 
-<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+**Recusada pelo planejador em 2026-08-31.** A fila de tarefas está no teto (22 tarefas vivas contra teto de 12, vagas = -10) e esta oportunidade não é defeito bloqueante que justifique abrir exceção agora. Passa nas seis perguntas com folga (critério de morte falseável, custo baixo, sem duplicata real) — recomendo reabrir quando houver vaga na fila.

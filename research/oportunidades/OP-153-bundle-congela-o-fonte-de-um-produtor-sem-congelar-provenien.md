@@ -5,14 +5,14 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: passivo-cientifico
-estado: aberta
+estado: recusada
 origem: RC-T-056
 papel_alvo: montador-contexto
 criado_em: 2026-08-18
 medido_em:
   - research/tarefas/T-056/bundle/instrucoes.md@24072c8bbfa8
   - research/tarefas/T-056/manifesto-montagem.md@fde34dca4318
-atualizado_em: 2026-08-18
+atualizado_em: 2026-08-31
 ---
 
 # OP-153 — bundle congela o fonte de um produtor sem congelar proveniencia: o baseline de versionamento (2026-07-14) e posterior as corridas que produziram os numeros (C-012, 2026-05-16) e nenhum bundle diz de qual versao o numero saiu
@@ -90,4 +90,4 @@ ausente do bundle, nao sobre a identidade temporal do artefato presente. `OP-141
 
 ## Decisão
 
-<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+**Recusada pelo planejador em 2026-08-31.** A fila de tarefas está no teto (22 tarefas vivas contra teto de 12, vagas = -10) e esta oportunidade não é defeito bloqueante que justifique abrir exceção agora. Passa nas seis perguntas com folga (rival mais barata construída, custo baixo, distinta de OP-151) — recomendo reabrir quando houver vaga na fila.

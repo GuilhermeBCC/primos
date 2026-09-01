@@ -4,12 +4,12 @@ tipo_documento: investigacao.oportunidade
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: pesquisa
-estado: aberta
+estado: recusada
 origem: objeto do LAB-MERTENS-OSCILACAO-SEGUNDA-ORDEM; D-005 com 2a e ultima tentativa; dono mandou por ciencia na esteira, 2026-08-15
 criado_em: 2026-08-15
 medido_em:
   - research/labs/mertens-oscilacao-segunda-ordem/lab.md@41b9b35a23cc
-atualizado_em: 2026-08-15
+atualizado_em: 2026-08-31
 ---
 
 # OP-089 — estatistica de O(p) de Mertens 2a ordem com poder discriminante por construcao contra Cramer e paridade
@@ -47,4 +47,7 @@ gate documental.
 
 ## Decisão
 
-<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+**Recusada pelo planejador em 2026-08-31.** A fila de tarefas está no teto (22/12): nenhuma
+oportunidade pode virar tarefa nesta rodada. A oportunidade passa bem nas seis perguntas
+(terminais de morte declarados pelo próprio lab, 2ª e última tentativa de D-005, sem
+duplicata). Recomendo reabrir quando houver vaga.

@@ -18,3 +18,4 @@ Append-only. Protocolo: `research/governanca/protocolos/historico-de-arquivo.md`
 |--:|------|-------|--------|--------------|--------|---------------|
 | 1 | 2026-08-15 | sistema | T-034 proposta do executor (agente-1), confirmada por agente-3 | criacao | criada por agente-3 (revisor-critico) ao decidir as propostas de T-034: encerrar LAB-RELACAO-PRIMO-QUADRADO-AVANCADO com desfecho resolvida ou superada | b48a1223fe8b |
 | 2 | 2026-08-25 | diretor | OP-412, aferição de evidência | extensao | OP-412: `medido_em` retro-preenchido com o digest do arquivo NA DATA DA OP, lido do git — gravar o de hoje zeraria o relogio e esconderia as ja movidas | 59d0dba57b8d |
+| 3 | 2026-08-31 | planejador | triagem em massa, sessao 2026-08-31 (meta do dono: zerar fila de OPs) | reclassificacao | papel_alvo curador: encerrar lab e ato de curador, nao do planejador; nenhum curador atuou | ee882fc73f12 |

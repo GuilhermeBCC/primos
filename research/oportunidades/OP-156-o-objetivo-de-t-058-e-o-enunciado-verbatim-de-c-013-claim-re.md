@@ -5,7 +5,7 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: divergencia-nao-comparada
-estado: aberta
+estado: recusada
 origem: T-058
 papel_alvo: diretor
 criado_em: 2026-08-18
@@ -13,7 +13,7 @@ medido_em:
   - research/entregas/T-014-retratacoes.md@9f9120ced893
   - research/entregas/T-033-revisao-critica.md@3ab7a20cf930
   - research/ferramentas/validar.js@a38042ddbfe2
-atualizado_em: 2026-08-18
+atualizado_em: 2026-08-31
 ---
 
 # OP-156 — o objetivo de T-058 e o enunciado verbatim de C-013, claim RETRATADO: REGISTRY linha 22 e F-02 frontmatter listam C-013 em retratados, a linha 101 do mesmo REGISTRY ainda a marca com warning, e nada comparou o objetivo da tarefa contra o registro de retratacao antes de ela entrar na fila
@@ -112,4 +112,4 @@ cancelar/decompor) é dele.
 
 ## Decisão
 
-<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+**Recusada pelo planejador em 2026-08-31.** `papel_alvo: diretor` — a saída pedida (reescopar ou cancelar/decompor T-058) é decisão do diretor sobre uma tarefa já existente, não uma nova tarefa que o planejador deva criar; e a fila de tarefas está no teto (22/12), sem vaga para o conserto estrutural do portão de precedência que a oportunidade também propõe. Fica registrada para o diretor decidir o destino de T-058.

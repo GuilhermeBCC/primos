@@ -4,7 +4,7 @@ tipo_documento: investigacao.oportunidade
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: registro
-estado: aberta
+estado: recusada
 origem: T-034 proposta do executor (agente-1), confirmada por agente-3
 papel_alvo: curador
 criado_em: 2026-08-15
@@ -12,7 +12,7 @@ medido_em:
   - research/labs/caminho-b/lab.md@47bc61b91f62
   - research/tarefas/T-034/bundle/arquivos/obsidian/labs_archive/caminho_B/RESULTADOS_CAMINHO_B.md@0d7d2eb5a0ef
   - research/tarefas/T-034/outbox/propostas.md@90f688b31545
-atualizado_em: 2026-08-15
+atualizado_em: 2026-08-31
 ---
 
 # OP-064 — encerrar LAB-CAMINHO-B com desfecho refutada: o vies nao depende de k
@@ -39,4 +39,6 @@ Buscado por `caminho-b`, `secp256k1` e `orbita` na fila `OP-001..OP-057`. Nenhum
 
 ## Decisão
 
-<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+**Recusada pelo planejador em 2026-08-31.** Encerrar `LAB-CAMINHO-B` por `refutada` é ato de
+curador, não do planejador; nenhum curador atuou nesta rodada. Fica registrada e reversível;
+a fila de tarefas também está no teto (22/12).

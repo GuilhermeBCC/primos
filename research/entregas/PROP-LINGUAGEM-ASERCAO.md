@@ -208,26 +208,79 @@ claims. O teste de `C-074` só funcionou porque `T-095` produziu o CSV **nesta c
 
 ---
 
-## 8. Fronteira com o harness — e por que ela importa
+## 8. Fronteira com o harness — e a primeira versão errou o argumento
 
-**Esta linguagem não é uma alteração do harness.** As duas respondem perguntas diferentes:
+**A conclusão desta seção não mudou. O motivo mudou inteiro**, e o motivo certo transforma a
+fronteira numa decisão que a primeira versão nem formulava. Achado 3 de
+`RC-PROP-LINGUAGEM-ASERCAO`.
 
-| | pergunta | veredito |
+### O que a primeira versão dizia, e por que não se sustenta
+
+> *"Misturá-las dentro do mesmo motor recriaria a confusão que `RC-T-126` desmontou: alguém
+> lendo `plan_found` como verdade do claim."*
+
+Esse argumento não sobrevive ao código de hoje. `research/ferramentas/harness/motor.py` **já
+mistura**, e ninguém alega que isso recriou confusão:
+
+```
+:528   citacoes = conferir_citacoes(metodos)      # T-135  — na PORTA
+:530   numeros  = conferir_numeros(...)           # T-138  — camada 1
+:537   rel      = busca(...)                      # o motor
+:538   codigo, veredito = audita(prob, rel)       # auditor, em SUBPROCESSO
+
+:548   r["auditor"]  = {codigo, veredito}
+:551   r["citacoes"] = citacoes
+:552   r["numeros"]  = numeros
+```
+
+Confusão de leitor se resolve com **campos de veredito distintos** — que o `resumo.json` já tem
+— e não com ferramenta em outro repositório. Uma linguagem seria o quarto campo, não o primeiro.
+
+### O argumento que de fato sustenta a fronteira
+
+`audita()` roda em subprocesso e recebe **apenas `spec.json` e `report.json`**. Nada de disco —
+e o comentário da própria função explica por quê: *"o auditor tem de poder discordar do motor, e
+dividir processo com o código sob auditoria é como isso deixa de ser verdade"*.
+
+Uma avaliação de asserção lê um CSV cujo caminho **não está no spec**. Logo:
+
+> **o auditor independente não tem como re-derivar `verdadeiro`.**
+
+Pela regra deste acervo, isso torna `verdadeiro` **auto-relato** — exatamente da natureza de
+`r["citacoes"]` e `r["numeros"]`, que hoje já ficam ao lado do veredito auditado sem nunca
+passar por ele. É o que `OP-546` registra.
+
+### A decisão que isto abre, e que a primeira versão não formulava
+
+A fronteira real não é *"harness ou ferramenta própria"*. É **"o auditor enxerga o dado?"** — e
+a resposta bifurca:
+
+| | o dado | consequência |
 |---|---|---|
-| harness | existe rota declarada até o destino? | `plan_found` / `no_verified_path` |
-| linguagem | esta afirmação vale nestes dados? | verdadeiro / falso / não avaliável |
+| **A** | entra no corpus declarado, endereçado por conteúdo | a avaliação **é auditável**: ganha regra espelho e forjaria, e cabe **dentro** do harness como qualquer outra capacidade |
+| **B** | fica fora | `verdadeiro` tem de ser rotulado auto-relato, e nunca conta como auditado |
 
-Misturá-las dentro do mesmo motor recriaria a confusão que `RC-T-126` desmontou: alguém lendo
-`plan_found` como verdade do claim.
+**A rota A dissolve o bloqueio da §7 no mesmo problema.** *"Os artefatos não sobreviveram ao
+`legacy/`"* e *"o auditor não enxerga o dado"* são a mesma frase dita duas vezes: **o dado não é
+corpus declarado.** Consertar a declaração fecha os dois — e é o mesmo passo 1 da §9, dito de um
+jeito que resolve mais.
 
-**A fronteira proposta:**
+E é barato de testar onde esta proposta já testou: o CSV do `C-074` tem **4819 bytes e 39
+linhas**. Cabe num spec sem esforço.
+
+**Esta proposta não decide entre A e B.** A decisão é do dono, e as duas continuam defensáveis:
+A paga declaração de dado e ganha auditoria; B é mais barata e aceita que o veredito nunca seja
+auditado. O que a primeira versão fazia era escolher B **sem saber que estava escolhendo**.
+
+### O que permanece, com o motivo corrigido
 
 - o **motor externo** (`harness/versoes/<id>/`) fica congelado — é cópia com proveniência, e
-  alterá-lo quebraria a capacidade de rodar a entrada de ontem no motor de ontem;
+  alterá-lo quebraria a capacidade de rodar a entrada de ontem no motor de ontem. Isto vale nas
+  duas rotas;
 - o **driver** (`harness/motor.py`) pode crescer com conferências determinísticas — foi o que
-  `T-135` e `T-138` fizeram;
-- a **linguagem** nasce como ferramenta própria. Pode alimentar o harness depois; não depende
-  dele. O teste de `C-074` rodou direto contra o CSV, sem motor nenhum.
+  `T-135` e `T-138` fizeram, e é onde a rota B moraria;
+- a rota **A** não é "alimentar o harness depois": é declarar o dado e deixar a avaliação nascer
+  auditável, com o mesmo regime de regra espelho e forjaria de toda capacidade do motor.
 
 ---
 

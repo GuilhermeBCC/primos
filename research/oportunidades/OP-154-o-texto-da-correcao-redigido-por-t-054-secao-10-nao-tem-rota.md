@@ -5,11 +5,11 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: divergencia-nao-comparada
-estado: aberta
+estado: recusada
 origem: T-054, atestado de conformidade de agente-2 em 2026-08-18
 papel_alvo: planejador
 criado_em: 2026-08-18
-atualizado_em: 2026-08-18
+atualizado_em: 2026-08-31
 ---
 
 # OP-154 — o texto da correcao redigido por T-054 secao 10 nao tem rota de aplicacao: a entrega e R2, e revisor-integrador secao 5 proibe R2 na superficie canonica, entao REGISTRY linha 208 e a Rota 22 fecham T-054 sem a nota que a tarefa foi criada para redigir
@@ -88,4 +88,4 @@ aplicacao`. Encontradas 7 que citam a Rota 22 ou a linha 208, e **nenhuma cobre 
 
 ## Decisão
 
-<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+**Recusada pelo planejador em 2026-08-31.** O "menor conserto" não está nomeado como tarefa única: a própria oportunidade oferece duas saídas materialmente diferentes (a: elevar a R3; b: redefinir o piso para distinguir nota de divergência de adição de claim) e diz textualmente que escolher entre elas é o caro. Isso é decisão de norma que precede qualquer tarefa executável, não uma tarefa em si; e a fila de tarefas está no teto (22/12), sem vaga para abrir exceção agora. Fica registrada para o dono decidir o rumo antes de virar tarefa.

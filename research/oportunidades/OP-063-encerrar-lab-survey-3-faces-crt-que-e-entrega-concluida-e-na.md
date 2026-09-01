@@ -4,7 +4,7 @@ tipo_documento: investigacao.oportunidade
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: registro
-estado: aberta
+estado: recusada
 origem: T-034 proposta do executor (agente-1), confirmada por agente-3
 papel_alvo: curador
 criado_em: 2026-08-15
@@ -12,7 +12,7 @@ medido_em:
   - research/labs/survey-3-faces-crt/lab.md@fd43561055fa
   - research/tarefas/T-034/outbox/propostas.md@90f688b31545
   - research/tarefas/T-034/outbox/resultado.md@b81906b25804
-atualizado_em: 2026-08-15
+atualizado_em: 2026-08-31
 ---
 
 # OP-063 — encerrar LAB-SURVEY-3-FACES-CRT que e entrega concluida e nao frente de pesquisa
@@ -41,4 +41,6 @@ Buscado por `survey`, `3 faces`, `CRT` e `Equacao de Transicao` na fila `OP-001.
 
 ## Decisão
 
-<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+**Recusada pelo planejador em 2026-08-31.** Encerrar `LAB-SURVEY-3-FACES-CRT` (e escolher
+entre `abandonada`/`resolvida`) é ato de curador, não do planejador; nenhum curador atuou
+nesta rodada. Fica registrada e reversível; a fila de tarefas também está no teto (22/12).

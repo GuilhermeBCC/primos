@@ -5,11 +5,11 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: conclusao-alem-da-amostra
-estado: aberta
+estado: recusada
 origem: T-050
 papel_alvo: montador-contexto
 criado_em: 2026-08-16
-atualizado_em: 2026-08-16
+atualizado_em: 2026-08-31
 ---
 
 # OP-116 — gate de S1-309 julga grupo presente em um primo so como se fosse gate completo
@@ -58,4 +58,4 @@ truncamento ou hash de fonte, nenhum sobre a semantica da coluna de gate. Sem du
 
 ## Decisão
 
-<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+**Recusada pelo planejador em 2026-08-31.** Passa nas seis perguntas (evidência viva, critério de morte específico, conserto de uma coluna já nomeado, sem duplicata), mas a fila de tarefas está no teto (22/12) e o defeito, embora real, não é bloqueante a ponto de justificar exceção agora. Recomendo reabrir quando houver vaga.

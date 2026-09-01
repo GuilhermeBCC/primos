@@ -4,14 +4,14 @@ tipo_documento: investigacao.oportunidade
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: registro
-estado: aberta
+estado: recusada
 origem: T-034 proposta do executor (agente-1), confirmada por agente-3
 papel_alvo: curador
 criado_em: 2026-08-15
 medido_em:
   - research/tarefas/T-034/bundle/arquivos/obsidian/labs_archive/relacao_primo_quadrado_avancado/PROXIMOS_PASSOS.md@ca68893e3032
   - research/tarefas/T-034/outbox/propostas.md@90f688b31545
-atualizado_em: 2026-08-15
+atualizado_em: 2026-08-31
 ---
 
 # OP-066 — encerrar LAB-RELACAO-PRIMO-QUADRADO-AVANCADO com desfecho resolvida ou superada
@@ -38,4 +38,7 @@ Buscado por `primo-quadrado`, `squarefree`, `Chebyshev` e `Kummer` na fila `OP-0
 
 ## Decisão
 
-<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+**Recusada pelo planejador em 2026-08-31.** Encerrar `LAB-RELACAO-PRIMO-QUADRADO-AVANCADO`
+(escolha entre `resolvida`/`superada`) é ato de curador, não do planejador; nenhum curador
+atuou nesta rodada. Fica registrada e reversível; a fila de tarefas também está no teto
+(22/12).

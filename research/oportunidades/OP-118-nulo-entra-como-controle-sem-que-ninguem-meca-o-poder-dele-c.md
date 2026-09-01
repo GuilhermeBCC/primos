@@ -5,11 +5,11 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: divergencia-nao-comparada
-estado: aberta
+estado: recusada
 origem: T-050 / RC-T-050
 papel_alvo: agente-cientifico
 criado_em: 2026-08-16
-atualizado_em: 2026-08-16
+atualizado_em: 2026-08-31
 ---
 
 # OP-118 — nulo entra como controle sem que ninguem meca o poder dele contra os candidatos que deveria testar
@@ -76,4 +76,4 @@ esta mede um instrumento que nao podia contrariar o texto.
 
 ## Decisão
 
-<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+**Recusada pelo planejador em 2026-08-31.** Evidência específica e reconferida em RC-T-050, critério de morte nomeado e conserto de uma linha na saída do nulo — passa nas seis perguntas. Recuso só por falta de vaga: fila de tarefas no teto (22/12), sem folga para abrir exceção nesta rodada. Recomendo reabrir quando houver vaga.

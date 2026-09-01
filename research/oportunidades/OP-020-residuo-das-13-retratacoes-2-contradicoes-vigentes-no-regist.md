@@ -5,7 +5,7 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: divergencia-nao-comparada
-estado: aberta
+estado: recusada
 origem: T-014 (entrega concluida), reaberto na avaliacao do quadro geral
 criado_em: 2026-08-12
 medido_em:
@@ -14,7 +14,7 @@ medido_em:
   - research/tarefas/T-014/bundle/arquivos/obsidian/brain/.research/RETRACTIONS.md@662e222bdca8
   - research/tarefas/T-014/bundle/arquivos/obsidian/brain/REGISTRY.md@036c032f3424
   - research/tarefas/T-014/bundle/arquivos/research/migracao/propriedade.md@31eef0040d1a
-atualizado_em: 2026-08-21
+atualizado_em: 2026-08-31
 ---
 
 # OP-020 — residuo das 13 retratacoes: 2 contradicoes vigentes no REGISTRY e 4 sem explicacao declarada
@@ -57,3 +57,10 @@ Duas coisas mudaram desde 12/ago: o legado foi renomeado para `legacy/`, e `rese
 `REGISTRY` foi editado tres vezes por ordem do dono, para fechar `RC-C-020`, `RC-C-043` e `RC-C-097`.
 **A barreira de autoridade continua de pe — a de custo, nao.** O criterio (2) segue valendo como esta:
 escolher entre `C-012` e `C-013` e revisao cientifica, e a tarefa entrega a escolha instruida ao dono.
+
+**Recusada pelo planejador em 2026-08-31.** A fila de tarefas está no teto (22 vivas contra
+teto de 12, vagas = -10): nenhuma oportunidade pode virar tarefa nesta rodada. Isso não é
+julgamento de mérito — a oportunidade passa razoavelmente bem nas seis perguntas (critério de
+morte já reescrito e falseável por `RC-T-033`, sem duplicata, motivo textual específico) —,
+mas hoje não há vaga para abrir a tarefa que faltou ser criada desde 21/ago. Recomendo reabrir
+quando houver vaga.

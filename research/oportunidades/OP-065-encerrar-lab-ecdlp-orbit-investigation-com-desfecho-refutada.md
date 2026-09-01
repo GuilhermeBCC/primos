@@ -4,7 +4,7 @@ tipo_documento: investigacao.oportunidade
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: registro
-estado: aberta
+estado: recusada
 origem: T-034 proposta do executor (agente-1), confirmada por agente-3
 papel_alvo: curador
 criado_em: 2026-08-15
@@ -13,7 +13,7 @@ medido_em:
   - research/tarefas/T-034/bundle/arquivos/obsidian/labs_archive/ecdlp_orbit_investigation/status_2026_05_22.md@f3d951e3b64c
   - research/tarefas/T-034/bundle/arquivos/research/governanca/papeis/revisor-critico.md@0203c88dbd59
   - research/tarefas/T-034/outbox/propostas.md@90f688b31545
-atualizado_em: 2026-08-15
+atualizado_em: 2026-08-31
 ---
 
 # OP-065 — encerrar LAB-ECDLP-ORBIT-INVESTIGATION com desfecho refutada, com a ressalva da Barreira 7
@@ -40,4 +40,7 @@ Buscado por `ECDLP`, `Barreira 7`, `polylog` e `S(M)` na fila `OP-001..OP-057`. 
 
 ## Decisão
 
-<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+**Recusada pelo planejador em 2026-08-31.** Encerrar `LAB-ECDLP-ORBIT-INVESTIGATION` e
+escolher o rótulo certo para a Barreira 7 é ato de curador, não do planejador; nenhum curador
+atuou nesta rodada. Fica registrada e reversível; a fila de tarefas também está no teto
+(22/12).

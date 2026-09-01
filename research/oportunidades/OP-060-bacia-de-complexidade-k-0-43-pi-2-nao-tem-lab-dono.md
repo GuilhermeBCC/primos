@@ -4,13 +4,13 @@ tipo_documento: investigacao.oportunidade
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: pesquisa
-estado: aberta
+estado: recusada
 origem: T-034 proposta do executor (agente-1), confirmada por agente-3
 papel_alvo: curador
 criado_em: 2026-08-15
 medido_em:
   - research/tarefas/T-034/outbox/propostas.md@90f688b31545
-atualizado_em: 2026-08-15
+atualizado_em: 2026-08-31
 ---
 
 # OP-060 — bacia de complexidade K ~ 0,43 pi^2 nao tem lab dono
@@ -37,4 +37,7 @@ Buscado por `K_crit`, `bacia`, `SAT`, `primorial` e `0,43` na fila `OP-001..OP-0
 
 ## Decisão
 
-<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+**Recusada pelo planejador em 2026-08-31.** `papel_alvo: curador` — criar lab dono para a
+bacia `K ~ 0,43π²` (ou decidir que ela desaparece do registro) é ato de curador seguido de
+formulação por diretor, não decisão do planejador; nenhum curador atuou nesta rodada. Fica
+registrada e reversível; a fila de tarefas também está no teto (22/12).

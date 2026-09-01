@@ -4,12 +4,12 @@ tipo_documento: investigacao.oportunidade
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: pesquisa
-estado: aberta
+estado: recusada
 origem: objeto do LAB-UNIFICACAO-FINE-STRUCTURE-ALPHA; baseline SNR 7,71 em N=2e6; dono mandou por ciencia na esteira, 2026-08-15
 criado_em: 2026-08-15
 medido_em:
   - research/labs/unificacao-fine-structure-alpha/lab.md@685151970ee0
-atualizado_em: 2026-08-15
+atualizado_em: 2026-08-31
 ---
 
 # OP-087 — picos FFT em gamma_n/2 do crivo squarefree sobrevivem a N=1e7, seeds e detrend, ou sao artefato
@@ -46,4 +46,7 @@ que esta OP não reivindica.
 
 ## Decisão
 
-<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+**Recusada pelo planejador em 2026-08-31.** A fila de tarefas está no teto (22/12): nenhuma
+oportunidade pode virar tarefa nesta rodada. A oportunidade passa bem nas seis perguntas
+(script pronto, custo pequeno, critério de morte por teste de artefato, escopo contido, sem
+duplicata). Recomendo reabrir quando houver vaga.

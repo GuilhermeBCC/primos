@@ -4,12 +4,12 @@ tipo_documento: investigacao.oportunidade
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: pesquisa
-estado: aberta
+estado: recusada
 origem: objeto do LAB-CURVAS-ELIPTICAS-SCHOOF formulado por T-034; dono mandou por ciencia na esteira, 2026-08-15
 criado_em: 2026-08-15
 medido_em:
   - research/labs/curvas-elipticas-schoof/lab.md@fdaaea490780
-atualizado_em: 2026-08-15
+atualizado_em: 2026-08-31
 ---
 
 # OP-086 — excesso de ressonancia rho(q,d) em curvas CM: rho maior que 1 sse (d/q)=+1, e so funcao de d, fora dos 16 discriminantes ajustados
@@ -48,4 +48,7 @@ tratam de painel de revisores, bacia K e gate documental.
 
 ## Decisão
 
-<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+**Recusada pelo planejador em 2026-08-31.** A fila de tarefas está no teto (22/12): nenhuma
+oportunidade pode virar tarefa nesta rodada. A oportunidade passa bem nas seis perguntas
+(objeto de lab vivo, artefato/motor já validado, critério de morte por contraexemplo, sem
+duplicata). Recomendo reabrir quando houver vaga.

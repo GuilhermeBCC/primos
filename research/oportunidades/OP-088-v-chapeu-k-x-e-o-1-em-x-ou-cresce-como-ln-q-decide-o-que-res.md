@@ -4,12 +4,12 @@ tipo_documento: investigacao.oportunidade
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: pesquisa
-estado: aberta
+estado: recusada
 origem: objeto do LAB-CRIVO-TENSORIAL-BRIDGE; CTB-P-001 formulada no legado; dono mandou por ciencia na esteira, 2026-08-15
 criado_em: 2026-08-15
 medido_em:
   - research/labs/crivo-tensorial-bridge/lab.md@4cac51dc7aa7
-atualizado_em: 2026-08-15
+atualizado_em: 2026-08-31
 ---
 
 # OP-088 — v-chapeu(k,x) e O(1) em x ou cresce como ln q: decide o que resta da CUN e da ponte condicional C-111
@@ -49,4 +49,8 @@ OP viva sobre `CTB-P-001`.
 
 ## Decisão
 
-<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+**Recusada pelo planejador em 2026-08-31.** A fila de tarefas está no teto (22/12): nenhuma
+oportunidade pode virar tarefa nesta rodada. A oportunidade tem experimento decisivo bem
+formulado, mas o próprio custo estimado nomeia um risco real — os scripts extremos do legado
+estão ausentes do repo e a tarefa começaria reconstruindo o gerador. Fica registrada;
+recomendo reabrir quando houver vaga, com esse risco explícito no escopo.

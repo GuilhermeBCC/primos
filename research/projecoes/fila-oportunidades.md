@@ -3,8 +3,8 @@ id: research.projecao.fila-oportunidades
 tipo_documento: operacao.fila
 estado_documental: ativo
 autoria: Guilherme Farias Lima
-criado_em: 2026-08-31
-atualizado_em: 2026-08-31
+criado_em: 2026-09-01
+atualizado_em: 2026-09-01
 ---
 
 # Fila de oportunidades — projeção
@@ -12,7 +12,7 @@ atualizado_em: 2026-08-31
 **Gerado por** `node research/ferramentas/oportunidades.js fila`. Não editar à mão:
 divergência entre esta projeção e os documentos é defeito da projeção.
 
-Total: 550.
+Total: 551.
 
 A coluna **evidência** compara os digests de `medido_em` com os arquivos no disco de
 hoje: `ok` = intacta, `movida` = o que a oportunidade mediu mudou depois de ela ser
@@ -24,11 +24,6 @@ não aferível por declaração. `movida` bloqueia a triagem até alguém reler 
 
 | ID | tipo | estado | evidência | origem | criada | documento |
 |:--:|:----:|:------:|:---------:|--------|:------:|-----------|
-| OP-343 | `defeito` | aberta | ok | ordem do dono: empurrar o carro-chefe, 2026-08-21; falso positivo produzido pela propria correcao de caminhos desta sessao | 2026-08-21 | [[research/oportunidades/OP-343-pulso-conta-atividade-de-lab-pela-ultima-data-do-lab-log-md-]] |
-| OP-345 | `defeito` | aberta | — | T-094 | 2026-08-21 | [[research/oportunidades/OP-345-entrega-de-t-094-conclui-sobre-a-escala-enquanto-as-mesmas-c]] |
-| OP-346 | `defeito` | aberta | **movida** | T-095 (montagem, agente-3) | 2026-08-21 | [[research/oportunidades/OP-346-o-detector-de-tautologia-que-t-095-nomeia-mede-polinomialida]] |
-| OP-347 | `defeito` | aberta | ok | T-096 (montagem por agente-1) | 2026-08-21 | [[research/oportunidades/OP-347-o-parentese-do-criterio-de-morte-de-t-096-e-t-098-da-o-sinal]] |
-| OP-349 | `defeito` | aberta | ok | T-068, proposta 1 do executor (agente-1), confirmada pelo revisor-critico agente-2 | 2026-08-21 | [[research/oportunidades/OP-349-a-banda-de-calibracao-de-tempo-do-bundle-de-t-068-870-1-s-a-]] |
 | OP-350 | `defeito` | aberta | ok | T-095 (RES-T-095 secao 7.5, confirmado por recontagem independente do critico) | 2026-08-21 | [[research/oportunidades/OP-350-o-ramo-d-do-criterio-de-morte-classifica-teorema-verdadeiro-]] |
 | OP-351 | `defeito` | aberta | ok | T-095 (RES-T-095 secao 6.4, reproduzido pelo critico) | 2026-08-21 | [[research/oportunidades/OP-351-tarefa-que-exige-ajuste-nao-declara-faixa-minima-maior-que-o]] |
 | OP-359 | `registro` | aberta | — | replicacao cega por harness externo (descobrir-algo-novo, claim_cspec_gauss.py e claim_cspec_dedekind.py), 2026-08-21 | 2026-08-24 | [[research/oportunidades/OP-359-a-constante-do-c-072-esta-errada-na-sexta-casa-0-726241-cont]] |
@@ -118,6 +113,7 @@ não aferível por declaração. `movida` bloqueia a triagem até alguém reler 
 | OP-549 | `defeito` | aberta | — | OP-137, sessao 2026-08-31 (agente executor criou ferramenta sob ordem direta de conserto, sem passar por tarefa+parecer) | 2026-08-31 | [[research/oportunidades/OP-549-ferramenta-comparar-ledger-retracoes-js-foi-criada-fora-do-r]] |
 | OP-550 | `defeito` | aberta | — | T-131 | 2026-08-31 | [[research/oportunidades/OP-550-assercao-de-regressao-ancora-a-redacao-publicada-em-vez-da-p]] |
 | OP-551 | `defeito` | aberta | — | T-120 | 2026-08-31 | [[research/oportunidades/OP-551-sete-oportunidades-op-321-op-326-op-330-op-334-op-337-op-339]] |
+| OP-552 | `defeito` | aberta | — | T-120 (ordem de escalada por esgotamento, agente-3, 2026-09-01) | 2026-09-01 | [[research/oportunidades/OP-552-a-ordem-de-escalada-por-esgotamento-em-degrau-de-veredito-cr]] |
 
 ## Aceitas
 
@@ -192,6 +188,7 @@ não aferível por declaração. `movida` bloqueia a triagem até alguém reler 
 | OP-332 | `pesquisa` | aceita | ok | T-090 | 2026-08-21 | [[research/oportunidades/OP-332-a-separacao-entre-m2-ec-fast-e-m2-ec-logdetrend-e-8e-4-a-10-]] |
 | OP-333 | `defeito` | aceita | **movida** | T-052 rodada 2, proposta do executor agente-2 confirmada pelo revisor-critico agente-3 em 2026-08-21 | 2026-08-21 | [[research/oportunidades/OP-333-a-nota-de-alerta-ja-publicada-na-celula-de-c-081-registry-li]] |
 | OP-340 | `defeito` | aceita | ok | T-093 | 2026-08-21 | [[research/oportunidades/OP-340-secao-aurea-de-find-theta-e-de-zeros-le-v2-cpp-roda-60-itera]] |
+| OP-349 | `defeito` | aceita | ok | T-068, proposta 1 do executor (agente-1), confirmada pelo revisor-critico agente-2 | 2026-08-21 | [[research/oportunidades/OP-349-a-banda-de-calibracao-de-tempo-do-bundle-de-t-068-870-1-s-a-]] |
 | OP-003 | `registro` | em_tarefa | — | inventario sato_tate, 05/ago | 2026-08-10 | [[research/oportunidades/OP-003-duas-causas-distintas-para-o-mesmo-sobreajuste-de-w3]] |
 | OP-004 | `defeito` | em_tarefa | **movida** | inventario sato_tate, 05/ago | 2026-08-10 | [[research/oportunidades/OP-004-detector-de-tautologia-nao-avalia-p-nao-primo]] |
 | OP-007 | `registro` | em_tarefa | ok | auditoria de claims lote 1, 10/ago | 2026-08-10 | [[research/oportunidades/OP-007-c-020-confirmado-no-registro-sem-evidencia-que-sustente-qual]] |
@@ -477,7 +474,11 @@ não aferível por declaração. `movida` bloqueia a triagem até alguém reler 
 | OP-339 | `defeito` | encerrada | ok | T-093 | 2026-08-21 | [[research/oportunidades/OP-339-bundle-de-t-093-manda-ler-a-largura-final-do-bracket-como-ba]] |
 | OP-341 | `registro` | encerrada | — | T-093 | 2026-08-21 | [[research/oportunidades/OP-341-corridas-de-10-9-de-m2-ec-logdetrend-levaram-3322-6s-a-3339-]] |
 | OP-342 | `defeito` | encerrada | **movida** | T-094 (montagem por agente-2) | 2026-08-21 | [[research/oportunidades/OP-342-criterio-de-morte-de-t-094-diz-intervalo-interpolado-e-as-du]] |
+| OP-343 | `defeito` | encerrada | ok | ordem do dono: empurrar o carro-chefe, 2026-08-21; falso positivo produzido pela propria correcao de caminhos desta sessao | 2026-08-21 | [[research/oportunidades/OP-343-pulso-conta-atividade-de-lab-pela-ultima-data-do-lab-log-md-]] |
 | OP-344 | `defeito` | encerrada | **movida** | T-094 (RC-T-094, revisor-critico: agente-3) | 2026-08-21 | [[research/oportunidades/OP-344-a-allowlist-da-outbox-de-t-094-enumera-saidas-por-escala-e-r]] |
+| OP-345 | `defeito` | encerrada | — | T-094 | 2026-08-21 | [[research/oportunidades/OP-345-entrega-de-t-094-conclui-sobre-a-escala-enquanto-as-mesmas-c]] |
+| OP-346 | `defeito` | encerrada | **movida** | T-095 (montagem, agente-3) | 2026-08-21 | [[research/oportunidades/OP-346-o-detector-de-tautologia-que-t-095-nomeia-mede-polinomialida]] |
+| OP-347 | `defeito` | encerrada | ok | T-096 (montagem por agente-1) | 2026-08-21 | [[research/oportunidades/OP-347-o-parentese-do-criterio-de-morte-de-t-096-e-t-098-da-o-sinal]] |
 | OP-348 | `defeito` | encerrada | **movida** | T-096 (montagem por agente-1) | 2026-08-21 | [[research/oportunidades/OP-348-propor-js-confirmar-nao-e-idempotente-por-proposta-e-cria-a-]] |
 | OP-352 | `registro` | encerrada | — | T-095 (RES-T-095 secao 5, reproduzido pelo critico em 39 primos) | 2026-08-21 | [[research/oportunidades/OP-352-a-grafia-de-c-4-em-formula-c5-frobenius-md-linha-169-reprova]] |
 | OP-353 | `defeito` | encerrada | ok | T-073, preflight final de saneamento-b em 2026-08-24 | 2026-08-24 | [[research/oportunidades/OP-353-rc-t-097-foi-gravado-sem-historico-companheiro-e-quebra-o-pr]] |

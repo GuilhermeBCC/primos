@@ -5,11 +5,11 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe: divergencia-nao-comparada
-estado: aberta
+estado: encerrada
 origem: T-081 via RC-T-081
 papel_alvo: agente-cientifico
 criado_em: 2026-08-26
-atualizado_em: 2026-08-26
+atualizado_em: 2026-09-01
 ---
 
 # OP-424 — o extrato congelado de ERD-1973 transcreve n > 2k onde a imagem traz n >= 2k, e a diferenca decide se (1) e (2) se tocam em n = 2k
@@ -86,4 +86,15 @@ imagem do scan.
 
 ## Decisão
 
-<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+Consertado. O extrato `research/tarefas/T-080/fontes-externas/ERD-1973-29-arch-math-24-extrato.md`
+ganhou uma seção 7 ("Errata medida (OP-424)") que documenta a divergência entre a saída do
+`pdftotext` (linhas 84 e 92 da seção 3: `>`/`<` simples) e a imagem do PDF congelado, já
+transcrita e confirmada em `T-081/outbox/resultado.md` §3 (controles 1 e 2, ambos LEGÍVEL) e
+reconferida em `RC-T-081`. Escolhi o caminho de **anotar ao lado**, não reescrever o verbatim
+da seção 3: `AGENTS.md` §2.4 diz que registro histórico datado se clarifica com nota, não se
+reescreve, e a seção 3 já se declara "sem edição" — mudar os glifos ali quebraria essa
+invariante sem necessidade, já que a divergência não estava no hash do PDF (guardado pelas
+tarefas T-080/T-081) mas na transcrição textual, que não tinha guarda de hash própria. A nova
+seção 7 diz explicitamente a quem ler a seção 3 para usar `≧`/`≦` nas linhas 84 e 92, não
+`>`/`<`, e por que isso decide se `(1)` e `(2)` se tocam em `n = 2k`. Histórico registrado em
+`research/tarefas/T-080/fontes-externas/ERD-1973-29-arch-math-24-extrato.log.md`.

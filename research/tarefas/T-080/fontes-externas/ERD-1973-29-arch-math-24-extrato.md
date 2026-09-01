@@ -4,7 +4,7 @@ tipo_documento: evidencia.fonte_primaria
 estado_documental: final
 autoria: Guilherme Farias Lima
 criado_em: 2026-08-20
-atualizado_em: 2026-08-20
+atualizado_em: 2026-09-01
 gerado_por: montador-contexto
 ator: agente-3
 tarefa_id: T-080
@@ -350,3 +350,34 @@ Formulas empilhadas, binomiais e indices se perdem no layout; `Uber` sai `�ber
 latin-1 e a extracao UTF-8 recupera parte. Toda formula acima e reconstrucao a partir de OCR, e
 a leitura conservadora vale. Se a decisao depender de um simbolo que o OCR pode ter trocado,
 isso e limite desta montagem e volta para mim, nao para o executor.
+
+## 7. Errata medida (OP-424) — `pdftotext` normaliza `≧`/`≦` para `>`/`<` em duas linhas da secao 3
+
+**Nao reescrevo o verbatim da secao 3 acima** — ele permanece a saida exata, sem edicao, de
+`pdftotext -layout -enc UTF-8 -f 1 -l 2` (registro historico datado se clarifica com nota,
+nao se reescreve, `AGENTS.md` §2.4). Este bloco documenta uma divergencia medida entre esse
+texto e a imagem do PDF congelado nas duas linhas abaixo:
+
+| local | secao 3 (`pdftotext`, verbatim acima) | imagem do PDF, transcrita em `T-081/outbox/resultado.md` §3 (comandos 4 e 5) |
+|---|---|---|
+| linha 84 | `daß für 2 < 2k < n` | `daß für 2 < 2k ≦ n` |
+| linha 92 (linha do *Satz*) | `ist für n > 2 k` | `ist für n ≧ 2k` |
+
+**Medido, nao suposto.** `T-081` renderizou a folha 1 do PDF congelado (mesmo sha256 da
+secao 1 deste arquivo) sob o controle de legibilidade pre-registrado em
+`T-081/bundle/instrucoes.md` §5 e leu as duas linhas diretamente da imagem — controle 1
+(comando 5) e controle 2 (comando 4), ambos LEGIVEL — confirmando o sinal de barra dupla
+(`≧`/`≦`) onde este extrato traz `>`/`<` simples. `RC-T-081` ("O que nao caiu", item 4)
+reconferiu de forma independente. O achado esta registrado em `OP-424`.
+
+**Por que isso importa para quem le a secao 3:** sob a leitura de `pdftotext` (`n > 2k`), o
+Satz `(1)` excluiria `n = 2k`, exatamente onde `(2)` age, e o par `(1)`/`(2)` nao se tocaria.
+Sob a imagem (`n ≧ 2k`), os dois se encontram em `n = 2k` e o par fecha — e essa e a leitura
+correta do artigo. Quem usar as linhas 84 ou 92 do verbatim acima para decidir se `(1)` e
+`(2)` se tocam em `n = 2k` deve usar `≧`/`≦`, nao `>`/`<`.
+
+**Diagnostico do porque a divergencia e do OCR e nao da imagem:** o discriminador esta dentro
+da mesma linha da imagem — `ε > 0` e `k > k₀(ε)` trazem `>` simples e `n ≧ 2k` traz barra
+dupla, no mesmo tipo e na mesma passada de renderizacao; o controle 1 repete o padrao com
+`2 < 2k ≦ n`. Isso e assinatura de normalizacao sistematica `≧`→`>` (e `≦`→`<`) do
+`pdftotext`, nao de dano local no scan.

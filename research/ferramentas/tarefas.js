@@ -17,6 +17,8 @@ const { papelAposentado } = require("./papeis.js");
 // Carregado sob demanda: `propor.js` requer `tarefas.js`, e o ciclo quebraria no topo.
 const propostasPendentes = (dir) => require("./propor.js").propostasPendentes(dir);
 
+const PROJECT_ROOT = path.resolve(__dirname, "..", "..");
+
 const TASK_ID = /^T-\d{3,}$/;
 const CLAIM_TTL_MS = 5 * 60 * 1000;
 const EXECUCAO_CLAIM_TTL_MS = 4 * 60 * 60 * 1000;
@@ -296,8 +298,19 @@ function devolucaoPendente(eventos) {
   return null;
 }
 
+// `path.resolve(root)` resolvia contra o cwd, e `despertar.js` resolve a MESMA raiz contra
+// PROJECT_ROOT (`congelamentoPesquisaAtivo`, :563). Com cwd fora do projeto e o
+// `--root research/tarefas` que o proprio DESPERTAR.md manda usar, `despertar.js` achava as
+// tarefas e daqui a pasta de oportunidades nao existia: `estadoDaOportunidade` devolvia
+// `estado: null`, `bloqueiosAbertos` nao contava nenhuma como `aberta`, e o portao
+// BLOQUEIO_AINDA_ABERTO parava de barrar em silencio (medido em RC-T-146 caso A3, `Z-034`).
+// Caminho absoluto continua absoluto; so o relativo muda de ancora.
+function raizDeOportunidades(root) {
+  return path.join(path.dirname(path.resolve(PROJECT_ROOT, root)), "oportunidades");
+}
+
 function estadoDaOportunidade(root, id) {
-  const base = path.join(path.resolve(root), "..", "oportunidades");
+  const base = raizDeOportunidades(root);
   if (!fs.existsSync(base)) return { id, estado: null };
   const nome = fs.readdirSync(base).find((arquivo) => arquivo.startsWith(id + "-")
     && arquivo.endsWith(".md") && !arquivo.endsWith(".log.md"));
@@ -334,13 +347,7 @@ function oportunidadeDoUltimoBloqueio(root, eventos) {
     && /^OP-\d{3,}$/.test(String(evento.payload.oportunidade || "")));
   if (!bloqueio) return null;
   const id = String(bloqueio.payload.oportunidade);
-  const base = path.join(path.resolve(root), "..", "oportunidades");
-  if (!fs.existsSync(base)) return { id, estado: null, bloqueio };
-  const nome = fs.readdirSync(base).find((arquivo) => arquivo.startsWith(`${id}-`)
-    && arquivo.endsWith(".md") && !arquivo.endsWith(".log.md"));
-  if (!nome) return { id, estado: null, bloqueio };
-  const metadata = parseMarkdownFile(path.join(base, nome)).metadata || {};
-  return { id, estado: metadata.estado || null, arquivo: path.join(base, nome), bloqueio };
+  return Object.assign(estadoDaOportunidade(root, id), { bloqueio });
 }
 
 function requireClaimLease(directory, token) {
@@ -1249,5 +1256,5 @@ async function main(argv = process.argv.slice(2)) {
 // `planejar.js` e `labs.js` mantendo cada um a sua copia de "estado vivo", ambos esquecendo
 // `devolvida` e discordando sobre `em_conformidade`. Exportar e so leitura -- a maquina de
 // transicao continua sendo a daqui, e nenhum consumidor muta estes objetos.
-module.exports = { CLAIM_TTL_MS, CLASSES, ESTADOS_DE_VEREDITO, ESTADOS_VIVOS, EXECUCAO_CLAIM_TTL_MS, MONTAGEM_TTL_MS, NEXT, PRIORIDADE_MAX, PRIORIDADE_MIN, PRIORIDADE_PADRAO, STATES, TERMINAL, atorDe, atoresDe, createTask, tituloDeTarefa, leaseAtiva, listTasks, bloqueiosAbertos, diretorioLeaseVeredito, eventHash, oportunidadeDoUltimoBloqueio, parseFlags, readEvents, readTask, recoverTask, reescoparTask, reduceEvents, resolveWithin, taskContractDigest, transitionTask, validateDeliveryReady, verifyEvents };
+module.exports = { CLAIM_TTL_MS, CLASSES, ESTADOS_DE_VEREDITO, ESTADOS_VIVOS, EXECUCAO_CLAIM_TTL_MS, MONTAGEM_TTL_MS, NEXT, PRIORIDADE_MAX, PRIORIDADE_MIN, PRIORIDADE_PADRAO, STATES, TERMINAL, atorDe, atoresDe, createTask, tituloDeTarefa, leaseAtiva, listTasks, bloqueiosAbertos, diretorioLeaseVeredito, estadoDaOportunidade, eventHash, oportunidadeDoUltimoBloqueio, parseFlags, readEvents, readTask, recoverTask, reescoparTask, reduceEvents, resolveWithin, taskContractDigest, transitionTask, validateDeliveryReady, verifyEvents };
 if (require.main === module) main().catch((error) => { process.stderr.write(`[${error.code || "ERROR"}] ${error.message}\n`); process.exitCode = 1; });

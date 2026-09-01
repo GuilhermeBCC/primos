@@ -14,7 +14,7 @@ const os = require("node:os");
 const path = require("node:path");
 const test = require("node:test");
 const { acquireLease, readLease, releaseLease, renewLease } = require("../ferramentas/lease.js");
-const { atoresDe, createTask, ESTADOS_VIVOS, EXECUCAO_CLAIM_TTL_MS, leaseAtiva, listTasks, parseFlags, readTask, recoverTask, reescoparTask, taskContractDigest, transitionTask, validateDeliveryReady } = require("../ferramentas/tarefas.js");
+const { atoresDe, bloqueiosAbertos, createTask, estadoDaOportunidade, oportunidadeDoUltimoBloqueio, ESTADOS_VIVOS, EXECUCAO_CLAIM_TTL_MS, leaseAtiva, listTasks, parseFlags, readTask, recoverTask, reescoparTask, taskContractDigest, transitionTask, validateDeliveryReady } = require("../ferramentas/tarefas.js");
 const { despertar, nomearSubator, prioridadeEfetiva, selecionar, servirReavaliacaoCondicional } = require("../ferramentas/despertar.js");
 const { classeDaOportunidade, planejar, triar } = require("../ferramentas/planejar.js");
 const { aferir, digestDe, formatarDeclaracao, resumo } = require("../ferramentas/evidencia.js");
@@ -1314,6 +1314,43 @@ test("OP-418: oportunidade aberta prende a saida de bloqueada salvo superacao ex
   assert.equal(superada.event.payload.ator, "diretor-418");
   assert.equal(superada.event.payload.superou_bloqueio, "OP-418");
   assert.match(superada.event.payload.motivo, /elimina a dependencia/);
+});
+
+test("Z-034: o portao de bloqueio le as oportunidades pela mesma raiz que despertar.js, fora do cwd", async (t) => {
+  // `estadoDaOportunidade` e `oportunidadeDoUltimoBloqueio` resolviam `root` contra o cwd,
+  // enquanto `despertar.js` resolve contra PROJECT_ROOT. Com cwd fora do projeto e um root
+  // relativo, a pasta de oportunidades sumia, `estadoDaOportunidade` devolvia `estado: null`
+  // e BLOQUEIO_AINDA_ABERTO deixava de barrar EM SILENCIO — a tarefa saia de `bloqueada` com
+  // a causa ainda aberta. O root aqui e relativo A PROJECT_ROOT, que e o que o fluxo usa.
+  const raiz = temporaryRoot(t), absoluto = path.join(raiz, "research", "tarefas");
+  const relativo = path.relative(PROJECT_ROOT, absoluto);
+  assert.equal(path.isAbsolute(relativo), false);
+  const oportunidades = path.join(raiz, "research", "oportunidades");
+  fs.mkdirSync(oportunidades, { recursive: true });
+  fs.writeFileSync(path.join(oportunidades, "OP-034-causa.md"), "---
+id: OP-034
+tipo_documento: investigacao.oportunidade
+estado: aberta
+---
+");
+  await createTask(absoluto, { id: "T-034", title: "Bloqueio lido fora do cwd", role: "agente-cientifico", objective: "teste", instructions: "teste", morte: "falha se a causa aberta ficar invisivel" });
+  await transitionTask(absoluto, "T-034", "contexto_pendente");
+  await transitionTask(absoluto, "T-034", "montando_contexto", { ator: "montador-034" });
+  await transitionTask(absoluto, "T-034", "bloqueada", { ator: "montador-034", reason: "causa medida", oportunidade: "OP-034" });
+
+  const cwdOriginal = process.cwd(), outroCwd = temporaryRoot(t);
+  try {
+    process.chdir(outroCwd);
+    assert.equal(estadoDaOportunidade(relativo, "OP-034").estado, "aberta");
+    assert.deepEqual(bloqueiosAbertos(relativo, readTask(relativo, "T-034").events).map((b) => b.id), ["OP-034"]);
+    assert.equal(oportunidadeDoUltimoBloqueio(relativo, readTask(relativo, "T-034").events).estado, "aberta");
+    await assert.rejects(
+      () => transitionTask(relativo, "T-034", "contexto_pendente", { ator: "diretor-034", reason: "reescopo" }),
+      (e) => e.code === "BLOQUEIO_AINDA_ABERTO",
+    );
+  } finally {
+    process.chdir(cwdOriginal);
+  }
 });
 
 // OP-564 (T-146): o degrau das bloqueadas serve primeiro a tarefa cuja causa ja caiu e diz

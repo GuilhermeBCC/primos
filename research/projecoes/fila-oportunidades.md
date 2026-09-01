@@ -12,7 +12,7 @@ atualizado_em: 2026-09-01
 **Gerado por** `node research/ferramentas/oportunidades.js fila`. Não editar à mão:
 divergência entre esta projeção e os documentos é defeito da projeção.
 
-Total: 558.
+Total: 559.
 
 A coluna **evidência** compara os digests de `medido_em` com os arquivos no disco de
 hoje: `ok` = intacta, `movida` = o que a oportunidade mediu mudou depois de ela ser
@@ -28,6 +28,7 @@ não aferível por declaração. `movida` bloqueia a triagem até alguém reler 
 | OP-549 | `defeito` | aberta | — | OP-137, sessao 2026-08-31 (agente executor criou ferramenta sob ordem direta de conserto, sem passar por tarefa+parecer) | 2026-08-31 | [[research/oportunidades/OP-549-ferramenta-comparar-ledger-retracoes-js-foi-criada-fora-do-r]] |
 | OP-555 | `defeito` | aberta | — | OP-440, OP-447, OP-451, OP-455, sessao 2026-09-01 (agente executor editou norma de papel diretamente, sem passar por escalada-ao-dono) | 2026-09-01 | [[research/oportunidades/OP-555-papeis-agente-cientifico-md-e-planejador-md-foram-editados-p]] |
 | OP-559 | `defeito` | aberta | — | T-131, revisao de merito (agente-2, 2026-09-01) | 2026-09-01 | [[research/oportunidades/OP-559-vigenciadoparecer-compara-data-local-sem-hora-contra-instant]] |
+| OP-560 | `defeito` | aberta | — | T-139 | 2026-09-01 | [[research/oportunidades/OP-560-a-entrega-de-t-139-fecha-na-secao-7-apontando-para-um-anexo-]] |
 
 ## Aceitas
 
@@ -169,7 +170,6 @@ não aferível por declaração. `movida` bloqueia a triagem até alguém reler 
 | OP-032 | `defeito` | em_tarefa | — | T-033 | 2026-08-14 | [[research/oportunidades/OP-032-r-06-tem-duas-causas-materialmente-distintas-ledger-declara-]] |
 | OP-053 | `defeito` | em_tarefa | **movida** | OP-033, ao marcar C-012 | 2026-08-14 | [[research/oportunidades/OP-053-resumo-do-registry-declara-c-013-retratado-por-r-10-mas-a-r-]] |
 | OP-054 | `defeito` | em_tarefa | **movida** | revisao do sistema de papeis, 2026-08-14 | 2026-08-14 | [[research/oportunidades/OP-054-gatilho-da-melhoria-continua-nao-pertence-a-escada-do-desper]] |
-| OP-055 | `defeito` | em_tarefa | — | revisao do sistema de papeis, 2026-08-14 | 2026-08-14 | [[research/oportunidades/OP-055-recriacao-de-tarefa-zera-o-relogio-de-parada-e-o-gargalo-cri]] |
 | OP-056 | `defeito` | em_tarefa | — | revisao do sistema de papeis, 2026-08-14 | 2026-08-14 | [[research/oportunidades/OP-056-labs-js-encerrar-nao-exige-segundo-ator-quem-dirige-o-lab-ap]] |
 | OP-057 | `defeito` | em_tarefa | **movida** | OP-033, metade que sobreviveu a refutacao de datas (OP-038) | 2026-08-14 | [[research/oportunidades/OP-057-linha-101-do-registry-cita-como-evidencia-o-achado-que-inval]] |
 | OP-085 | `pesquisa` | em_tarefa | **movida** | estado do lab sato-tate-vertical-cliques; SCHEDULER legado S1-311 READY; dono mandou por ciencia na esteira, 2026-08-15 | 2026-08-15 | [[research/oportunidades/OP-085-escada-de-paley-item-s1-311-graus-e-caudas-de-j-p-com-gate-c]] |
@@ -254,6 +254,7 @@ não aferível por declaração. `movida` bloqueia a triagem até alguém reler 
 | OP-050 | `defeito` | encerrada | — | T-024 | 2026-08-14 | [[research/oportunidades/OP-050-campo-motivo-do-inventario-carrega-intencao-de-migracao-parc]] |
 | OP-051 | `defeito` | encerrada | — | T-024 | 2026-08-14 | [[research/oportunidades/OP-051-c-073-confirmado-carrega-dois-expoentes-materialmente-distin]] |
 | OP-052 | `defeito` | encerrada | — | protocolo pulso-da-pesquisa, criado por instrucao do dono em 2026-08-14 | 2026-08-14 | [[research/oportunidades/OP-052-retrospectiva-js-nao-emite-a-secao-pulso-da-pesquisa-que-o-p]] |
+| OP-055 | `defeito` | encerrada | — | revisao do sistema de papeis, 2026-08-14 | 2026-08-14 | [[research/oportunidades/OP-055-recriacao-de-tarefa-zera-o-relogio-de-parada-e-o-gargalo-cri]] |
 | OP-058 | `registro` | encerrada | ok | T-034 proposta do executor (agente-1), confirmada por agente-3 | 2026-08-15 | [[research/oportunidades/OP-058-sobreposicao-de-objeto-entre-lab-generalizacao-ruido-central]] |
 | OP-059 | `registro` | encerrada | ok | T-034 proposta do executor (agente-1), confirmada por agente-3 | 2026-08-15 | [[research/oportunidades/OP-059-sobreposicao-entre-lab-ramsey-paley-clique-e-lab-sato-tate-v]] |
 | OP-060 | `pesquisa` | encerrada | ok | T-034 proposta do executor (agente-1), confirmada por agente-3 | 2026-08-15 | [[research/oportunidades/OP-060-bacia-de-complexidade-k-0-43-pi-2-nao-tem-lab-dono]] |

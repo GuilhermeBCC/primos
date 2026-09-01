@@ -1004,13 +1004,13 @@ test("Z-024: sem --aceitar a confirmacao para, e 'nenhuma' recusa todas explicit
   // O silencio deixou de ser aceitacao: nada e criado e nada e carimbado.
   await assert.rejects(
     () => confirmar(td, { ator: "critico-524", executor: "executor-524", root: path.join(raiz, "tarefas") }),
-    /--aceitar obrigatorio quando ha proposta de tarefa pendente/,
+    /--aceitar obrigatorio quando ha proposta de tarefa ou oportunidade pendente/,
   );
   // A flag sem valor chega como "true" pelo parser de CLI; recusar tudo por acidente seria o
   // mesmo defeito com o sinal trocado.
   await assert.rejects(
     () => confirmar(td, { ator: "critico-524", executor: "executor-524", aceitar: "true", root: path.join(raiz, "tarefas") }),
-    /--aceitar obrigatorio quando ha proposta de tarefa pendente/,
+    /--aceitar obrigatorio quando ha proposta de tarefa ou oportunidade pendente/,
   );
   await assert.rejects(
     () => confirmar(td, { ator: "critico-524", executor: "executor-524", aceitar: "nenhuma,2", root: path.join(raiz, "tarefas") }),
@@ -1193,6 +1193,24 @@ test("OP-215 e OP-558: oportunidade selecionada e encaminhada; nao selecionada e
   assert.match(rodape, /\*\*encaminhada\*\* 3/);
   assert.doesNotMatch(rodape, /\*\*recusada\*\* 3/);
   assert.match(rodape, /\*\*recusada\*\* 2 .*nao selecionada pelo revisor/);
+});
+
+test("OP-558: lote somente de oportunidades exige decisao explicita e grava a recusa", async (t) => {
+  const raiz = temporaryRoot(t), td = path.join(raiz, "tarefas", "T-558");
+  iniciar(td, { data: "2026-09-01" });
+  fs.appendFileSync(path.join(td, "outbox", "propostas.md"), [
+    "", "### oportunidade: premissa que o revisor refutou", "- tipo: registro",
+    "- porque: a medicao contradiz a premissa", "",
+  ].join(String.fromCharCode(10)));
+
+  await assert.rejects(
+    () => confirmar(td, { ator: "critico-558", executor: "executor-558", root: path.join(raiz, "tarefas") }),
+    /--aceitar obrigatorio quando ha proposta de tarefa ou oportunidade pendente/,
+  );
+  const r = await confirmar(td, { ator: "critico-558", executor: "executor-558", aceitar: "nenhuma", root: path.join(raiz, "tarefas") });
+  assert.deepEqual(r.encaminhadas, []);
+  assert.deepEqual(r.recusadas.map((item) => item.n), ["1"]);
+  assert.match(fs.readFileSync(path.join(td, "outbox", "propostas.md"), "utf8"), /\*\*recusada\*\* 1 .*--aceitar nenhuma/);
 });
 
 test("OP-261: root implicito de propostas independe do cwd", (t) => {

@@ -8,7 +8,7 @@ tarefa_id: T-120
 papel: agente-cientifico
 ator: agente-2
 criado_em: 2026-08-27
-atualizado_em: 2026-08-27
+atualizado_em: 2026-09-01
 ---
 
 # RES-T-120 — o replay das 25 grades com `horas()` a 3 casas
@@ -22,6 +22,51 @@ inteira: o piso de `0,1 h` nao inflava as razoes — ele as DEFLACIONAVA.** Nas 
 `RES-T-118` secao 7.1 nomeou como sobreviventes-por-artefato, remover o piso fez `Q` **subir**:
 `S12` de `88,0000` para `92,1263`, `S13` de `79,2500` para `86,5924`, `S14` de `48,0000` para
 `54,0955`. A causa e aritmetica e esta na secao 5.2.
+
+## 0.0 Reentrega apos devolucao por defeito formal — o que mudou e o que NAO mudou
+
+Este documento foi devolvido em `2026-09-01` pelo evento `000010` (ator `sub-agente-1-k`), por
+**consistencia**: quatro afirmacoes em prosa contradiziam a saida bruta e o codigo desta mesma
+outbox. A devolucao declarou explicitamente que **nao toca o veredito**. Reentregue por
+`sub-agente-3-g`.
+
+**Antes de editar uma linha eu reproduzi tudo por caminho proprio**, como manda a secao 9.1 do
+papel: `node outbox/codigo/medir-resolucao-horas.js` contra `outbox/tabelas/medicao.txt`, 728
+linhas, `diff` vazio; ground truth `82 de 82` em P1; `POS_A = 13`, `POS_Q = 13`,
+`INTERSECAO = 11`. Cada um dos quatro defeitos foi remedido contra a cadeia congelada, e nao
+aceito por sugestao.
+
+| # | onde | o que dizia | o que a medicao diz | secao |
+|--:|---|---|---|---|
+| 1 | `4.1` | *"a 3 casas o empate se desfaz"* | o empate **encolhe** de 3 para 2 membros; `A(2d) === A(3d) === 608,8795180722891`, e a igualdade vale **antes** do arredondamento | `4.1` |
+| 2 | `10` | estrutura exportada: a quantizacao *fabrica* empates que o refinamento resolve | a quantizacao **engrossa** um empate que tem nucleo exato; o desempate continua decidindo depois do refinamento | `10` |
+| 3 | `5.2` / `5.4` | *"dois eventos reais"*, *"26 celulas e DOIS eventos"* | 2 valores de **media**; por tras deles, **4** passagens (`T-094`..`T-097`) | `5.2`, `5.4` |
+| 4 | `5.3` | `4,98 min` e `5,70 min` ~ os 5 min da `claim lease` | as duracoes reais sao `2,663`, `2,797`, `7,058`, `7,399` min; **nenhuma perto de 5**. Anomalia **retirada** | `5.3` |
+
+**O que NAO mudou, e eu conferi cada um:** nenhum numero de `outbox/tabelas/medicao.txt`
+(byte a byte, `diff` vazio); nenhum numero de nenhuma tabela deste documento; o pre-registro
+congelado (`outbox/tabelas/pre-registro.txt`, `sha256`
+`8a352ba72094ccc917ddd47506d8306bcd4a1dc068fb695208de2292c751d5fd`, **nao tocado**); o bloco
+herdado de `outbox/codigo/medir-resolucao-horas.js`; o veredito; e a classificacao `falhou` por
+criterio de morte pre-registrado. Mudaram as **frases** que contradiziam esses numeros.
+
+**O que mais mudou, e nao e conserto de prosa:** o portao `CODIGO_SEM_INTERFACE` (`OP-482`),
+que vale para entrega **nova** e portanto para esta reentrega, exigiu que
+`outbox/codigo/medir-resolucao-horas.js` exportasse interface reutilizavel e pusesse o
+executavel sob `if (require.main === module)`. Acrescentei as duas coisas **abaixo do marcador
+`FIM DO BLOCO HERDADO`**, sem tocar uma linha do bloco copiado, e reconferi: o programa
+reproduz `medicao.txt` byte a byte depois da mudanca. Detalhe na secao 2.
+
+**Divergencia que eu declaro, em vez de herdar (papel, secao 9.1).** O motivo da devolucao
+afirma, sobre o defeito 1, que *"as duas janelas dividem o mesmo max 50,537 pela mesma celula
+0,083"*. A igualdade do resultado esta certa, a leitura de *"mesma celula"* nao esta inteira: o
+`max` e de fato a mesma celula (`2026-08-25T03:00:00Z`, as mesmas 17 passagens nas duas
+janelas), mas os `min` estao em **instantes diferentes** — `2026-08-23T15:00:00Z` para
+`W = 2d` e `2026-08-24T15:00:00Z` para `W = 3d`. O valor coincide porque as duas janelas contem
+**as mesmas quatro passagens**, e por isso a media bruta e `0,08298840277777778 h` nas duas,
+bit a bit. A conclusao da devolucao sobrevive — e sobrevive **mais forte**, porque agora nao
+depende do arredondamento a 3 casas —, mas o caminho ate ela e outro, e o registro fica com o
+caminho medido, nao com o sugerido.
 
 ## 0. Aceite do bundle (papel, secao 1)
 
@@ -101,6 +146,20 @@ constante `10` literal, e nasce `horasS()`) e a `EDICAO 2 de 2` (`media_recente_
 `horasS`). O `main()` e novo. Nenhuma funcao foi reescrita — `RES-T-118` secao 2.1 registra que
 reescrever `vazaoAsOf` em vez de copia-lo custou 61 celulas de ground truth, e a licao foi
 copiar.
+
+**Acrescentado na reentrega de `2026-09-01`, e declarado aqui porque muda o arquivo entregue:**
+o portao `CODIGO_SEM_INTERFACE` (`OP-482`) barra entrega nova de `outbox/codigo/*.js` sem
+interface reutilizavel, e ele vale para esta reentrega. O fim do arquivo passou a ter
+`module.exports`, `setResolucao`/`getResolucao` (necessarios porque `FATOR_ORDEM` e `FATOR_S`
+sao estado de modulo) e a guarda `if (require.main === module)`. **Tudo isso esta abaixo do
+marcador `FIM DO BLOCO HERDADO`**: nenhuma linha do bloco copiado foi tocada, as tres excecoes
+continuam sendo tres, e o comportamento como executavel e identico — depois da mudanca o
+programa ainda reproduz `outbox/tabelas/medicao.txt` byte a byte, `diff` vazio, conferido.
+
+O portao acertou o alvo nesta rodada. Para remedir de onde vinham os `0,083 h` e `0,095 h` da
+secao 5.2 eu tive de compilar este arquivo a mao e remover a chamada `main();` por regex — que
+e literalmente o *"neutraliza `main()` em VM"* que `OP-482` descreve. Com a interface, a
+proxima tarefa faz `require` e chama.
 
 ### 2.1 Por que DOIS fatores e nao um
 
@@ -211,27 +270,59 @@ a padronizacao em `outbox/propostas.md`.
 
 ## 4. As duas grades que mudam, uma a uma
 
-### 4.1 `G3` sai de `POS_A` — e a causa e o piso CRIANDO um empate
+### 4.1 `G3` sai de `POS_A` — e a causa e o piso ENGROSSANDO um empate que ja existia
 
 | passagem | `A(1d)` | `A(2d)` | `A(3d)` | argmax_A | `C1` admite? |
 |---|--:|--:|--:|--:|:-:|
 | P1 (1 casa) | **505,0000** | **505,0000** | **505,0000** | `1` | **NAO** — `G3` em `POS_A` |
 | P2 (3 casas) | 531,9684 | **608,8795** | 608,8795 | `2` | SIM — `G3` sai |
 
-A 1 casa, tres janelas diferentes tem amplitude **identica ate a quarta casa**, e o desempate
-por `W` menor (`C3`) escolhe `W = 1d`, que `C1` reprova. A 3 casas o empate se desfaz e o
-argmax vai para `W = 2d`, que `C1` admite.
+A 1 casa, tres janelas diferentes tem amplitude **estritamente igual** — `A(1d)`, `A(2d)` e
+`A(3d)` sao o mesmo `double` `505`, nao tres numeros proximos —, e o desempate por `W` menor
+(`C3`) escolhe `W = 1d`, que `C1` reprova. A 3 casas **o empate nao se desfaz: ele encolhe de
+tres membros para dois.** `W = 1d` sai do topo (o seu `min` deixa de ser `0,1` e passa a
+`0,095`, e `A(1d)` sobe para `531,9684`), mas `W = 2d` e `W = 3d` **continuam estritamente
+iguais**, em `608,8795180722891`. O argmax vai para `W = 2d` — que `C1` admite — e quem o
+decide continua sendo **o desempate por `W` menor**, `ordenarPor` em
+`outbox/codigo/medir-resolucao-horas.js:186-190`, agora aplicado a um empate de dois em vez de
+tres.
+
+**O empate remanescente e do corpus, nao da regua, e isto foi medido e nao inferido.** As duas
+janelas dividem o mesmo `max` pelo mesmo `min`:
+
+| | instante da celula `max` | conteudo da janela no `max` | instante da celula `min` | conteudo da janela no `min` |
+|---|---|--:|---|---|
+| `W = 2d` | `2026-08-25T03:00:00Z` | 17 passagens | `2026-08-23T15:00:00Z` | `T-094, T-095, T-096, T-097` |
+| `W = 3d` | `2026-08-25T03:00:00Z` | as **mesmas** 17 passagens | `2026-08-24T15:00:00Z` | `T-094, T-095, T-096, T-097` |
+
+Os instantes do `min` sao **diferentes** e mesmo assim o valor e o mesmo, porque as duas
+janelas contem exatamente as mesmas quatro passagens: a media bruta, **antes** de qualquer
+arredondamento, e `0,08298840277777778 h` nas duas, bit a bit. O `max` e literalmente a mesma
+celula. Logo `A(2d) === A(3d)` vale tambem sem arredondamento nenhum, e o corte a 3 casas nao
+fabricou este empate — ele so eliminou o terceiro membro.
 
 **Isto e literalmente o defeito que `RC-T-106` ja tinha medido e nomeado** — *"tres janelas
 diferentes com amplitude identica ao decimo nao e medida de janela"* —, agora observado no
-corpus das 25 grades e com o mecanismo visivel: `A = max/min`, e para `W = 1, 2, 3` o `min` era
-a **mesma celula no piso** (`0,1`) e o `max` a mesma celula (`50,5`). O piso nao mudou a razao:
-ele **fundiu tres janelas numa so**, e o desempate decidiu por elas.
+corpus das 25 grades e com o mecanismo visivel, e com a atribuicao separada: `A = max/min`, e a
+1 casa o `min` de `W = 1, 2, 3` caia todo na **mesma celula de exibicao** `0,1` e o `max` na
+mesma celula `50,5`. O piso nao mudou a razao: ele **acrescentou `W = 1d`** a um empate que
+`W = 2d`/`W = 3d` ja tinham por conta propria, e o desempate decidiu por elas. A parte do
+empate que o piso fabricou e exatamente um membro; a outra parte sobrevive a resolucao fina.
+
+> **Errata de reentrega — defeito formal do evento `000010`.** A primeira versao deste
+> paragrafo afirmava *"a 3 casas o empate se desfaz"*, e contradizia a tabela imediatamente
+> acima, que ja publicava `A(2d) = A(3d) = 608,8795`. Reconferido nesta reentrega, pelo bloco
+> `### G3` de `outbox/tabelas/medicao.txt` e pela cadeia congelada: `50.537 / 0.083` avaliado
+> para as duas janelas da `608.8795180722891`, com `===` verdadeiro; e as medias brutas dos
+> `min` coincidem antes do arredondamento. **Nenhum numero das tabelas mudou** — mudou a frase
+> que os contradizia, e a atribuicao do empate ficou mais fina do que era.
 
 Meu classificador pre-registrado rotulou esta troca como classe **PISO**, e o rotulo esta certo
-mas e grosso: aqui PISO e DESEMPATE sao o mesmo evento, porque foi o piso que fabricou o
-empate. Digo isso em vez de deixar a contagem "PISO: 1, DESEMPATE: 0" sugerir que sao
-independentes.
+mas e grosso: aqui PISO e DESEMPATE sao o mesmo evento, porque foi o piso que **acrescentou o
+membro** (`W = 1d`) que o desempate por `W` menor entao elegeu. Digo isso em vez de deixar a
+contagem "PISO: 1, DESEMPATE: 0" sugerir que sao independentes — e digo tambem que o desempate
+**nao** desaparece com a resolucao fina: ele so passa a decidir entre `W = 2d` e `W = 3d`, cujo
+empate nao e do piso.
 
 ### 4.2 `S5` sai de `POS_Q` — e aqui nao ha piso nenhum
 
@@ -315,25 +406,70 @@ mas a direcao do vies era a oposta da presumida.
 `0,1` para todo `x` em `[0,05; 0,15)`. Se o resultado a 3 casas fosse artefato de
 implementacao, os valores estariam espalhados nesse intervalo. Sao dois valores exatos, ambos
 em `[0,083; 0,095]`, ambos abaixo de `0,1`, e cada um aparece 14 e 12 vezes — que e o que se
-espera de **dois eventos reais recontados por janelas deslizantes que compartilham instantes**,
-nao de ruido numerico. **Nao e bug: e o corpus.**
+espera de **um punhado pequeno de passagens reais recontadas por janelas deslizantes que
+compartilham instantes**, nao de ruido numerico. **Nao e bug: e o corpus.**
 
-### 5.3 Os dois valores sao ~5 min, e isso levanta uma pergunta que NAO e desta tarefa
+**Mas "dois valores" nao e "dois eventos", e a diferenca importa (errata de reentrega).** A
+serie `s` **nao** e uma duracao: e `media_recente_horas = horasS(soma(v) / v.length)`,
+`outbox/codigo/medir-resolucao-horas.js:127` — uma **media** sobre as `v.length` duracoes que
+fecharam dentro da janela. `outbox/tabelas/medicao.txt:89` publica so `min`, `mediana` e `max`
+das 26 celulas, e nunca uma contagem de duracoes distintas; ler "dois eventos" dali era
+inferencia, nao leitura. Medido agora, contra a mesma cadeia congelada e com o codigo canonico
+como controle:
 
-`4,98 min` e `5,70 min`. A `claim lease` deste fluxo **nasce com 5 minutos** (declarado nas
-Instrucoes secao 16 do meu bundle). A coincidencia e sugestiva e **eu paro aqui**: nao tenho no
-bundle nem os identificadores das tarefas nem os estados que produziram essas duas celulas, e
-investigar seria sair do escopo depois de aceitar. Registro como **anomalia observada** e
-proponho como tarefa em `outbox/propostas.md`. **Nao a use como explicacao de nada neste
-documento.**
+| valor a 3 casas | celulas | `v.length` de cada celula | passagens que compoem a media | duracoes brutas (min) |
+|--:|--:|--:|---|---|
+| `0,083 h` | 14 | **4** (identico nas 14) | `T-094, T-095, T-096, T-097` | `2,797 / 2,663 / 7,058 / 7,399` |
+| `0,095 h` | 12 | **3** (identico nas 12) | `T-095, T-096, T-097` | `2,663 / 7,058 / 7,399` |
 
-### 5.4 O `piso de resolucao` desta linhagem tem 26 celulas e DOIS eventos
+O gargalo e `contexto_pendente` nas 26. **Sao QUATRO passagens reais, nao duas**, e os dois
+valores publicados sao duas medias sobre subconjuntos **encaixados** delas — o de `0,095` e o
+de `0,083` menos `T-094`. Controle positivo da reconstrucao: para as **26 de 26** celulas, o
+`v.length` e a media reconstruidos batem com o `n` e o `media_recente_horas` que o proprio
+`vazaoAsOf` devolve; nenhuma diverge.
+
+Isso **reforca** o argumento acima em vez de enfraquece-lo — as quatro duracoes brutas estao
+todas fora de `[0,05; 0,15) h`, tres delas bem longe, e nenhuma poderia ser confundida com
+ruido numerico — mas o denominador correto e `4 passagens`, e nao `2 eventos`.
+
+### 5.3 A coincidencia com os 5 min da `claim lease` NAO sobrevive a medicao, e eu a retiro
+
+**Esta secao dizia o contrario e estava errada; a errata e a propria secao.** A versao anterior
+lia `4,98 min` e `5,70 min` como se fossem duracoes e as aproximava dos **5 minutos** com que a
+`claim lease` deste fluxo nasce (Instrucoes secao 16 do meu bundle), registrando a coincidencia
+como anomalia. Ela dependia inteiramente de tratar os dois valores como eventos — o que a 5.2
+acaba de negar.
+
+Os `4,98 min` e `5,70 min` sao **medias**, e as duracoes que as compoem sao, em minutos:
+
+`2,663` · `2,797` · `7,058` · `7,399`
+
+**Nenhuma das quatro esta perto de 5 min.** Duas estao pouco acima da metade disso e duas
+passam de 7. Os `~5 min` sao um artefato de mediar duas duracoes curtas com duas longas, e
+comparar a media a um relogio de protocolo nao mede coisa nenhuma. **A anomalia nao existe e eu
+a retiro** em vez de deixa-la em pe como "pergunta para outra tarefa": era leitura errada do
+proprio instrumento, nao um sinal no corpus.
+
+O que continua valendo, e sem depender de nada disto: as quatro duracoes sao todas de
+`contexto_pendente` e todas fora do intervalo `[0,05; 0,15) h` que o piso colapsa — o que
+sustenta o argumento aritmetico da 5.2 por um caminho que nao passa pela media.
+
+### 5.4 O `piso de resolucao` desta linhagem tem 26 celulas, 2 valores e 4 passagens
 
 Corolario da 5.2 que muda como a linhagem deve falar do assunto: quando `RES-T-116` secao 7.1
 diz *"11 de 14 argmax de `A` com `min_t s = 0,1`"* e `RES-T-118` secao 7.1 diz *"3 de 12 com
-`p25 = 0,1"*, o `0,1` em questao nao e um piso populoso — sao **dois** valores distintos,
-recontados por janelas que compartilham 4 de 5 instantes. Contar as celulas como 26 observacoes
-seria o mesmo erro que `RC-T-107` achado 1 pune para as grades.
+`p25 = 0,1"*, o `0,1` em questao nao e um piso populoso — sao **dois** valores distintos de uma
+serie de **medias**, apoiados em **quatro** passagens reais (`T-094`, `T-095`, `T-096`,
+`T-097`), recontados por janelas que compartilham 4 de 5 instantes. Contar as 26 celulas como
+26 observacoes independentes seria o mesmo erro que `RC-T-107` achado 1 pune para as grades.
+
+> **Errata de reentrega — defeito formal do evento `000010`.** O titulo anterior desta secao
+> dizia *"26 celulas e DOIS eventos"*, e a 5.2 dizia *"dois eventos reais"*. Nem a saida bruta
+> nem o codigo autorizavam a palavra *evento*: `outbox/tabelas/medicao.txt:89` publica so
+> `min`/`mediana`/`max` das 26 celulas, e `media_recente_horas`
+> (`outbox/codigo/medir-resolucao-horas.js:127`) e media sobre `v.length` duracoes. Medido
+> nesta reentrega contra a cadeia congelada: 4 passagens, com controle positivo de 26 de 26
+> celulas contra o codigo canonico. **Nenhum numero das tabelas mudou.**
 
 ### 5.5 As bordas: uma trabalhou, uma nao, e a que nao trabalhou NAO decide a proposta 3
 
@@ -406,8 +542,9 @@ numero desta secao e um teste.
 
 1. **Nao autoriza dizer que o piso e inocuo em geral.** Ele mede que, *neste* corpus, com *este*
    filtro, *este* piso e *estas* 25 grades, mover a resolucao de 1 para 3 casas nao move os
-   vereditos alem de uma grade. As 26 celulas no piso sao dois eventos; um corpus com muitas
-   duracoes sub-minuto poderia dar outra coisa;
+   vereditos alem de uma grade. As 26 celulas no piso sao dois valores de media apoiados em
+   **quatro** passagens (secao 5.2); um corpus com muitas duracoes sub-minuto poderia dar outra
+   coisa;
 2. **nao autoriza dizer que `A` ou `Q` estao validadas.** `A` continua declaradamente quebrada
    como regua (`RES-T-106` secao 7.2 contra o proprio autor, `RC-T-106` achado 3), e a secao 4.1
    acima e mais uma medicao disso, nao menos;
@@ -507,12 +644,26 @@ transicao terminal com `--por-criterio-de-morte` e do `revisor-critico`, nao min
 ## 10. Transferencia — a estrutura abstrata se aplica a outra frente? **SIM**
 
 **Estrutura abstrata:** *quando uma estatistica de razao e computada sobre valores quantizados,
-a quantizacao pode fabricar EMPATES que uma regra de desempate resolve — e a regra de
-desempate, nao a estatistica, passa a decidir. O vies do arredondamento tem DIRECAO, e a
-direcao pode ser oposta a intuicao de que o piso "infla" razoes.*
+a quantizacao ENGROSSA empates que uma regra de desempate resolve — e a regra de desempate, nao
+a estatistica, passa a decidir. Refinar a resolucao encolhe o empate sem necessariamente
+desfaze-lo: o empate pode ter um nucleo exato, do dado, sob a camada que a quantizacao
+acrescentou, e nesse nucleo a regra de desempate continua decidindo depois do refinamento. O
+vies do arredondamento tem DIRECAO, e a direcao pode ser oposta a intuicao de que o piso
+"infla" razoes.*
 
-Foi exatamente o que aconteceu com `G3` (secao 4.1): tres janelas com `A` identica ate a quarta
-casa, desempatadas por `W` menor para uma janela que o filtro reprova.
+Foi exatamente o que aconteceu com `G3` (secao 4.1), e nos **dois** andares: a 1 casa, tres
+janelas com `A` estritamente igual, desempatadas por `W` menor para uma janela que o filtro
+reprova; a 3 casas, **duas** janelas ainda estritamente iguais — porque dividem o mesmo `max`
+pelo mesmo `min`, com as mesmas passagens dentro e sem depender de arredondamento nenhum —,
+desempatadas de novo por `W` menor, agora para uma janela que o filtro admite. **A resolucao
+fina trocou o vencedor sem devolver a decisao a estatistica.**
+
+> **Errata de reentrega — defeito formal do evento `000010`.** A versao anterior desta secao
+> exportava *"a quantizacao pode fabricar EMPATES"* e *"tres janelas ... desempatadas por `W`
+> menor"* como se o refinamento resolvesse o empate. Apoiava-se na frase corrigida na 4.1.
+> Mandar outra frente procurar "o empate que a resolucao fina desfaz" seria manda-la procurar
+> efeito que **esta** tarefa nao mediu — o que ela mediu foi um empate que **sobrevive** ao
+> refinamento. A estrutura acima e a versao medida.
 
 **Frentes candidatas:** qualquer lugar deste projeto em que uma razao seja ordenada e um empate
 resolvido por regra — `C2` e `C3` sobre as mesmas grades; a escada de `T-117`; e, fora da
@@ -536,6 +687,22 @@ rodada.
 
 Em `outbox/propostas.md`. Nao julgo o que propus e nao confirmo proposta minha (papel, secao
 9.5).
+
+### 12.1 Duas propostas ja decididas repousam em texto que esta reentrega corrigiu
+
+`outbox/propostas.md` e o registro **do que foi proposto e do que o revisor decidiu**, e eu nao
+o reescrevo depois da decisao. Mas duas das propostas citam frases que a errata desta reentrega
+derrubou, e quem for executa-las tem de ler a versao corrigida:
+
+| proposta | o que ela cita | estado depois desta reentrega |
+|---|---|---|
+| 2 — *"o piso ... sao DOIS eventos recontados por janelas deslizantes"* | a `5.2` na versao antiga | **premissa corrigida, proposta sobrevive.** Sao 2 valores de media sobre **4** passagens, nao 2 eventos. O argumento de fundo — 26 celulas nao sao 26 observacoes independentes, `RC-T-107` achado 1 — fica **mais forte**, porque o denominador honesto (4) e menor que 26 por uma ordem de grandeza |
+| 5 — *"as duas duracoes ... valem 4,98 min e 5,70 min, e a claim lease nasce com 5 minutos"* | a `5.3` na versao antiga | **premissa RETIRADA, e a proposta perde o objeto.** Os dois numeros sao medias, nao duracoes; as quatro duracoes reais sao `2,663`, `2,797`, `7,058` e `7,399` min e nenhuma esta perto de 5. A pergunta que ela abria ja esta respondida aqui, com a cadeia congelada, e a resposta e "coincidencia de media". Recomendo **nao** gastar rodada com ela |
+
+A proposta 3, que cita a `4.1`, tambem muda de forma: ela pedia separar *"os empates que somem
+sob resolucao fina dos que persistem"*, e esta reentrega ja entrega um caso de cada dentro do
+mesmo `G3` — o membro `W = 1d` some, o par `W = 2d`/`W = 3d` persiste. Isso **nao** a torna
+desnecessaria: ela pede a contagem sobre as 25 grades, e eu medi uma.
 
 ## 13. O que este resultado NAO afirma
 

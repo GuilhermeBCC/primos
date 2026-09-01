@@ -5,7 +5,7 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: nao-classificada
-estado: aceita
+estado: encerrada
 origem: RC-T-049-r2 (revisao critica do conserto de T-049 por agente-2)
 papel_alvo: curador
 criado_em: 2026-08-27

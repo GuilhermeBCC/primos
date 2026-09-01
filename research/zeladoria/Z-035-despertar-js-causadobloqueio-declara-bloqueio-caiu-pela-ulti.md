@@ -3,9 +3,10 @@ id: Z-035
 tipo_documento: operacao.fila
 estado_documental: ativo
 autoria: Guilherme Farias Lima
-estado: aberta
+estado: resolvida
 alvo: research/ferramentas/despertar.js
 origem: manual
+ator_fechamento: auditoria-externa
 criado_em: 2026-09-01
 atualizado_em: 2026-09-01
 ---

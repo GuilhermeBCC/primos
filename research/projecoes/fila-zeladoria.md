@@ -11,15 +11,14 @@ atualizado_em: 2026-09-01
 
 > Projecao regeneravel por `node research/ferramentas/zeladoria.js fila`. Nao edite.
 
-**Abertas: 2.** Esta fila termina toda rodada em zero — ver
+**Abertas: 0.** Esta fila termina toda rodada em zero — ver
 [[research/governanca/papeis/zelador.md]].
 
 | item | alvo do conserto | titulo |
 |---|---|---|
-| Z-034 | `tarefas.js` | duas convencoes de raiz para achar research/oportunidades entre tarefas.js e despertar.js |
-| Z-035 | `research/ferramentas/despertar.js` | despertar.js causaDoBloqueio declara bloqueio_caiu pela ultima OP so, enquanto o portao BLOQUEIO_AINDA_ABERTO de tarefas.js le todas as causas: a ordem promete reabrir e a transicao recusa |
+| — | — | *fila zerada* |
 
-## Fechadas: 33
+## Fechadas: 35
 
 Ficam listadas para que `promovida` sem oportunidade seja visivel — ver `F6`.
 
@@ -58,3 +57,5 @@ Ficam listadas para que `promovida` sem oportunidade seja visivel — ver `F6`.
 | Z-031 | resolvida | — |
 | Z-032 | resolvida | — |
 | Z-033 | resolvida | — |
+| Z-034 | resolvida | — |
+| Z-035 | resolvida | — |

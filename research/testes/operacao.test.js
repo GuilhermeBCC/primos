@@ -1430,6 +1430,45 @@ test("OP-564: bloqueada por OP-378 continua fora do degrau, mesmo com a ordenaca
   assert.ok(r.recusadas.some((x) => x.id === "T-378" && /congelada por OP-378/.test(x.motivo)));
 });
 
+test("Z-035: bloqueio so 'caiu' quando NENHUMA causa anterior segue aberta, e a ordem nomeia a que ainda barra", async (t) => {
+  // Caso F de RC-T-146: a ultima OP fechou, mas uma anterior (superada, nao resolvida) segue
+  // aberta. Antes do conserto a ordem dizia bloqueio_caiu: true e mandava reabrir, e
+  // transitionTask recusava com BLOQUEIO_AINDA_ABERTO — a ordem prometia o que o portao nega.
+  const raiz = temporaryRoot(t), root = path.join(raiz, "research", "tarefas");
+  const oportunidades = path.join(raiz, "research", "oportunidades");
+  fs.mkdirSync(oportunidades, { recursive: true });
+  escreverOportunidade(oportunidades, "OP-9001", "aberta");
+  escreverOportunidade(oportunidades, "OP-9002", "encerrada");
+  escreverOportunidade(oportunidades, "OP-9003", "aberta");
+  await bloquearParaTeste(root, "T-951", "montador-f1", "OP-9001", "2026-09-01T10:00:00.000Z");
+  await transitionTask(root, "T-951", "contexto_pendente", { ator: "diretor-f", reason: "superada de proposito", superarBloqueio: "OP-9001" });
+  await transitionTask(root, "T-951", "montando_contexto", { ator: "montador-f1b" });
+  await transitionTask(root, "T-951", "bloqueada", { ator: "montador-f1b", reason: "segunda causa", oportunidade: "OP-9002", at: "2026-09-01T12:00:00.000Z" });
+  await bloquearParaTeste(root, "T-952", "montador-f2", "OP-9003", "2026-09-01T08:00:00.000Z");
+
+  // T-951 NAO e causa caida: OP-9001 segue aberta. Entao os dois ficam no mesmo grupo e a
+  // parada ha mais tempo (T-952, 08h) vem primeiro.
+  let r = await despertar({ root, ator: "diretor-f" });
+  assert.equal(r.ordem.tarefa, "T-952", "com causa anterior aberta, T-951 nao pula a fila como se tivesse caido");
+  assert.equal(r.ordem.bloqueio_caiu, false);
+
+  // Servida a T-951 (o ator de T-952 e barrado nela), a ordem diz a verdade: a ultima OP
+  // fechou, mas OP-9001 ainda barra, e sair exige --superar-bloqueio.
+  r = await despertar({ root, ator: "montador-f2" });
+  assert.equal(r.ordem.tarefa, "T-951");
+  assert.equal(r.ordem.oportunidade, "OP-9002");
+  assert.equal(r.ordem.estado_da_oportunidade, "encerrada");
+  assert.equal(r.ordem.bloqueio_caiu, false, "a ultima OP fechou, mas o bloqueio nao caiu enquanto OP-9001 segue aberta");
+  assert.deepEqual(r.ordem.causas_anteriores_abertas, ["OP-9001"]);
+  assert.match(r.ordem.porque, /OP-9002 esta encerrada/);
+  assert.match(r.ordem.porque, /OP-9001/);
+  assert.match(r.ordem.porque, /--superar-bloqueio/);
+  assert.doesNotMatch(r.ordem.porque, /o bloqueio caiu/);
+  assert.match(r.ordem.titulo, /OP-9001 ainda aberta/);
+  // E o portao confirma o que a ordem agora diz.
+  await assert.rejects(transitionTask(root, "T-951", "contexto_pendente", { ator: "diretor-f", reason: "tentando reabrir" }), (e) => e.code === "BLOQUEIO_AINDA_ABERTO");
+});
+
 test("OP-378: congelamento barra proposta de pesquisa na admissao e preserva plataforma", async () => {
   const raiz = fs.mkdtempSync(path.join(os.tmpdir(), "research-propor-freeze-"));
   const root = path.join(raiz, "tarefas");

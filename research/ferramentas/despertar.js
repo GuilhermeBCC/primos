@@ -21,7 +21,7 @@
 const fs = require("node:fs");
 const path = require("node:path");
 const { spawnSync } = require("node:child_process");
-const { ESTADOS_DE_VEREDITO, MONTAGEM_TTL_MS, PRIORIDADE_PADRAO, diretorioLeaseVeredito, listTasks, oportunidadeDoUltimoBloqueio, readEvents, readTask, transitionTask } = require("./tarefas");
+const { ESTADOS_DE_VEREDITO, MONTAGEM_TTL_MS, PRIORIDADE_PADRAO, bloqueiosAbertos, diretorioLeaseVeredito, listTasks, oportunidadeDoUltimoBloqueio, readEvents, readTask, transitionTask } = require("./tarefas");
 const { pareceresEm } = require("./revisao-critica");
 const { planejar } = require("./planejar");
 const { ler: lerLabs, semTarefaViva } = require("./labs");
@@ -578,11 +578,25 @@ function congelamentoPesquisaAtivo(tarefasRoot) {
 // `congelamentoPesquisaAtivo` logo acima, para que o degrau nao tenha duas ideias de onde
 // fica `research/oportunidades`.
 const ESTADOS_DE_BLOQUEIO_CAIDO = new Set(["encerrada", "recusada"]);
+// Z-035 (achado maior de RC-T-146): `caiu` olhava so a ULTIMA oportunidade, e o portao
+// BLOQUEIO_AINDA_ABERTO de tarefas.js olha TODAS as causas de bloqueio da tarefa. Uma tarefa
+// bloqueada por OP-A (aberta), superada, e depois por OP-B (encerrada) era servida como "o
+// bloqueio caiu, reabra" — e a transicao recusava por OP-A. O bloqueio so caiu quando a
+// ultima fechou E nenhuma anterior segue aberta; as anteriores abertas vao na ordem, nomeadas.
 function causaDoBloqueio(tarefasRoot, tarefaId) {
   const raiz = path.resolve(PROJECT_ROOT, tarefasRoot);
-  const causa = oportunidadeDoUltimoBloqueio(raiz, readTask(tarefasRoot, tarefaId).events);
-  if (!causa) return { oportunidade: null, estado: null, caiu: false };
-  return { oportunidade: causa.id, estado: causa.estado || null, caiu: ESTADOS_DE_BLOQUEIO_CAIDO.has(String(causa.estado || "")) };
+  const eventos = readTask(tarefasRoot, tarefaId).events;
+  const causa = oportunidadeDoUltimoBloqueio(raiz, eventos);
+  if (!causa) return { oportunidade: null, estado: null, caiu: false, ultima_fechou: false, anteriores_abertas: [] };
+  const ultimaFechou = ESTADOS_DE_BLOQUEIO_CAIDO.has(String(causa.estado || ""));
+  const anterioresAbertas = bloqueiosAbertos(raiz, eventos).map((c) => c.id).filter((id) => id !== causa.id);
+  return {
+    oportunidade: causa.id,
+    estado: causa.estado || null,
+    caiu: ultimaFechou && anterioresAbertas.length === 0,
+    ultima_fechou: ultimaFechou,
+    anteriores_abertas: anterioresAbertas,
+  };
 }
 
 // Bloqueio caido primeiro; dentro de cada grupo, a parada ha mais tempo (menor
@@ -599,6 +613,7 @@ function compararBloqueadas(a, b) {
 function porqueDaBloqueada(causa) {
   const op = causa.oportunidade;
   if (!op) return "tarefa bloqueada sem oportunidade no evento de bloqueio (registro anterior a porta 3): trate como bloqueio vigente — decompor ou reescopar; sair do bloqueio e 'contexto_pendente' (reescopada) ou 'cancelada' (decomposta, filhas a substituem)";
+  if (causa.ultima_fechou && causa.anteriores_abertas.length) return `${op} esta ${causa.estado}, mas ${causa.anteriores_abertas.join(", ")} (causa anterior de bloqueio desta tarefa) segue aberta e o portao BLOQUEIO_AINDA_ABERTO barra a saida: decompor ou reescopar; sair para contexto_pendente exige --superar-bloqueio nomeando ${causa.anteriores_abertas.join(", ")}, com --ator e --reason, ou resolver a causa anterior primeiro`;
   if (causa.caiu) return `${op} esta ${causa.estado}: o bloqueio caiu. Reabrir com 'tarefas.js transition --status contexto_pendente --ator <voce> --reason <o que mudou>' (o portao BLOQUEIO_AINDA_ABERTO nao barra OP fechada), ou cancelar/decompor se a premissa mudou`;
   if (causa.estado === "aberta") return `${op} segue aberta: decompor ou reescopar; sair para contexto_pendente exige --superar-bloqueio true com --ator e --reason (portao BLOQUEIO_AINDA_ABERTO de OP-418)`;
   if (causa.estado === "aceita" || causa.estado === "em_tarefa") return `${op} segue ${causa.estado} (tem tarefa a caminho ou em curso): a causa ainda nao caiu. Decompor ou reescopar; o portao BLOQUEIO_AINDA_ABERTO so barra OP 'aberta', entao a saida para contexto_pendente nao exige --superar-bloqueio, mas reabrir agora reencontra o mesmo obstaculo`;
@@ -1003,7 +1018,9 @@ function selecionar(root, ator, options = {}) {
   }).map((tarefa) => ({ tarefa, causa: causaDoBloqueio(root, tarefa.id) })).sort(compararBloqueadas);
   if (bloqueadas.length) {
     const { tarefa: b, causa } = bloqueadas[0];
-    const rotulo = causa.oportunidade ? `${causa.oportunidade} ${causa.caiu ? `ja ${causa.estado}` : `(${causa.estado || "estado desconhecido"})`}` : "sem oportunidade registrada";
+    const rotulo = causa.oportunidade
+      ? `${causa.oportunidade} ${causa.caiu ? `ja ${causa.estado}` : `(${causa.estado || "estado desconhecido"})`}${causa.anteriores_abertas?.length ? ` com ${causa.anteriores_abertas.join(", ")} ainda aberta` : ""}`
+      : "sem oportunidade registrada";
     return {
       ordem: {
         tarefa: b.id,
@@ -1019,6 +1036,7 @@ function selecionar(root, ator, options = {}) {
         oportunidade: causa.oportunidade,
         estado_da_oportunidade: causa.estado,
         bloqueio_caiu: causa.caiu,
+        causas_anteriores_abertas: causa.anteriores_abertas || [],
         porque: porqueDaBloqueada(causa),
         ator,
       },

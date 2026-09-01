@@ -150,9 +150,19 @@ function taskContractDigest(value) {
 }
 function eventHash(event) { const unsigned = { ...event }; delete unsigned.hash; return sha256(JSON.stringify(stable(unsigned))); }
 function ensureId(id) { if (!TASK_ID.test(id)) throw taskError("INVALID_TASK_ID", `ID invalido: ${id}`); return id; }
+// UMA convencao de raiz para o arquivo inteiro, e e a de `despertar.js` (que resolve a MESMA
+// `--root research/tarefas` contra PROJECT_ROOT) e a de `propor.js:raizDeTarefas` (OP-261).
+// Aqui a raiz saia de `path.resolve(root)`, ancorada no cwd: com o cwd fora do projeto e o
+// root relativo que o proprio DESPERTAR.md manda passar, uma ferramenta achava as tarefas e a
+// outra nao achava as oportunidades — `estadoDaOportunidade` devolvia `estado: null`,
+// `bloqueiosAbertos` nao contava nenhuma como `aberta`, e o portao BLOQUEIO_AINDA_ABERTO
+// parava de barrar EM SILENCIO (`Z-034`, medido em RC-T-146 caso A3).
+// Raiz absoluta continua absoluta: so o caminho relativo troca de ancora.
+function raizAbsoluta(root) { return path.resolve(PROJECT_ROOT, root); }
+
 function resolveWithin(root, relative, label = "caminho") {
   if (typeof relative !== "string" || !relative || path.isAbsolute(relative) || relative.includes("\0")) throw taskError("INVALID_PATH", `${label} invalido.`);
-  const base = path.resolve(root); const resolved = path.resolve(base, relative);
+  const base = raizAbsoluta(root); const resolved = path.resolve(base, relative);
   if (resolved === base || !resolved.startsWith(`${base}${path.sep}`)) throw taskError("INVALID_PATH", `${label} escapa da raiz.`);
   return resolved;
 }
@@ -298,15 +308,9 @@ function devolucaoPendente(eventos) {
   return null;
 }
 
-// `path.resolve(root)` resolvia contra o cwd, e `despertar.js` resolve a MESMA raiz contra
-// PROJECT_ROOT (`congelamentoPesquisaAtivo`, :563). Com cwd fora do projeto e o
-// `--root research/tarefas` que o proprio DESPERTAR.md manda usar, `despertar.js` achava as
-// tarefas e daqui a pasta de oportunidades nao existia: `estadoDaOportunidade` devolvia
-// `estado: null`, `bloqueiosAbertos` nao contava nenhuma como `aberta`, e o portao
-// BLOQUEIO_AINDA_ABERTO parava de barrar em silencio (medido em RC-T-146 caso A3, `Z-034`).
-// Caminho absoluto continua absoluto; so o relativo muda de ancora.
+// Mesma ancora de `raizAbsoluta`, um nivel acima: `research/tarefas` -> `research/oportunidades`.
 function raizDeOportunidades(root) {
-  return path.join(path.dirname(path.resolve(PROJECT_ROOT, root)), "oportunidades");
+  return path.join(path.dirname(raizAbsoluta(root)), "oportunidades");
 }
 
 function estadoDaOportunidade(root, id) {
@@ -528,7 +532,7 @@ function appendEvent(directory, event) {
 // Consulta por estado. Nao existia, e a ausencia era o que impedia qualquer despertar
 // automatico: nada no repositorio sabia responder "o que esta esperando trabalho".
 function listTasks(root, options = {}) {
-  const raiz = path.resolve(root);
+  const raiz = raizAbsoluta(root);
   if (!fs.existsSync(raiz)) return [];
   const filtro = options.status ? new Set([].concat(options.status)) : null;
   const saida = [];
@@ -865,7 +869,7 @@ function tituloDeTarefa(titulo, max = 120) {
 }
 
 async function createTask(root, input, options = {}) {
-  const base = path.resolve(root); fs.mkdirSync(base, { recursive: true });
+  const base = raizAbsoluta(root); fs.mkdirSync(base, { recursive: true });
   const allocatorDir = path.join(base, ".criacao-lease");
   const lease = await acquireLease(allocatorDir, { owner: options.owner, waitMs: options.waitMs ?? 5_000, ttlMs: options.ttlMs });
   try {
@@ -1182,7 +1186,7 @@ async function transitionTask(root, id, status, options = {}) {
     // e para os degraus de julgamento a resposta tem de ser um artefato.
     if (status === "em_conformidade" || status === "concluida") {
       const { pareceresEm } = require("./revisao-critica.js");
-      const pareceres = pareceresEm(path.resolve(root, ".."), id);
+      const pareceres = pareceresEm(path.resolve(raizAbsoluta(root), ".."), id);
 
       // Porta 4 — merito aprovado sem parecer. `em_conformidade` AFIRMA que o merito foi
       // julgado; sem artefato a afirmacao nao tem lastro, e o que nao esta escrito ninguem

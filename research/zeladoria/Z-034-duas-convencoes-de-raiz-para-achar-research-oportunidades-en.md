@@ -3,9 +3,10 @@ id: Z-034
 tipo_documento: operacao.fila
 estado_documental: ativo
 autoria: Guilherme Farias Lima
-estado: aberta
+estado: resolvida
 alvo: tarefas.js
 origem: proposta 2 do executor de T-146, confirmada por sub-auditoria-critico em 2026-09-01
+ator_fechamento: auditoria-externa
 criado_em: 2026-09-01
 atualizado_em: 2026-09-01
 ---

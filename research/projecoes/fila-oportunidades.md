@@ -12,7 +12,7 @@ atualizado_em: 2026-09-01
 **Gerado por** `node research/ferramentas/oportunidades.js fila`. Não editar à mão:
 divergência entre esta projeção e os documentos é defeito da projeção.
 
-Total: 559.
+Total: 561.
 
 A coluna **evidência** compara os digests de `medido_em` com os arquivos no disco de
 hoje: `ok` = intacta, `movida` = o que a oportunidade mediu mudou depois de ela ser
@@ -25,10 +25,11 @@ não aferível por declaração. `movida` bloqueia a triagem até alguém reler 
 | ID | tipo | estado | evidência | origem | criada | documento |
 |:--:|:----:|:------:|:---------:|--------|:------:|-----------|
 | OP-522 | `pesquisa` | aberta | — | T-123 | 2026-08-31 | [[research/oportunidades/OP-522-ninguem-contou-quantos-pares-grade-w-tem-medianan-exatamente]] |
-| OP-549 | `defeito` | aberta | — | OP-137, sessao 2026-08-31 (agente executor criou ferramenta sob ordem direta de conserto, sem passar por tarefa+parecer) | 2026-08-31 | [[research/oportunidades/OP-549-ferramenta-comparar-ledger-retracoes-js-foi-criada-fora-do-r]] |
 | OP-555 | `defeito` | aberta | — | OP-440, OP-447, OP-451, OP-455, sessao 2026-09-01 (agente executor editou norma de papel diretamente, sem passar por escalada-ao-dono) | 2026-09-01 | [[research/oportunidades/OP-555-papeis-agente-cientifico-md-e-planejador-md-foram-editados-p]] |
 | OP-559 | `defeito` | aberta | — | T-131, revisao de merito (agente-2, 2026-09-01) | 2026-09-01 | [[research/oportunidades/OP-559-vigenciadoparecer-compara-data-local-sem-hora-contra-instant]] |
 | OP-560 | `defeito` | aberta | — | T-139 | 2026-09-01 | [[research/oportunidades/OP-560-a-entrega-de-t-139-fecha-na-secao-7-apontando-para-um-anexo-]] |
+| OP-561 | `defeito` | aberta | — | revisao da varredura de triagem, 2026-09-01 | 2026-09-01 | [[research/oportunidades/OP-561-o-teste-separacao-executor-critico-falha-por-eperm-no-window]] |
+| OP-562 | `defeito` | aberta | — | revisao da varredura de triagem, 2026-09-01 | 2026-09-01 | [[research/oportunidades/OP-562-17-oportunidades-encerradas-antes-de-31-de-agosto-ainda-dize]] |
 
 ## Aceitas
 
@@ -591,6 +592,7 @@ não aferível por declaração. `movida` bloqueia a triagem até alguém reler 
 | OP-542 | `defeito` | encerrada | — | T-133 | 2026-08-31 | [[research/oportunidades/OP-542-prova-contexto-md-de-t-133-declara-tabela-de-exclusoes-vazia]] |
 | OP-546 | `registro` | encerrada | **movida** | RC-PROP-LINGUAGEM-ASERCAO, oportunidade 3 | 2026-08-31 | [[research/oportunidades/OP-546-resumo-json-publica-veredito-re-derivado-e-auto-relato-lado-]] |
 | OP-548 | `defeito` | encerrada | — | Z-025 (agente-1, zelador), medido em research/tarefas/T-139/outbox/propostas.md e T-144/tarefa.md | 2026-08-31 | [[research/oportunidades/OP-548-o-preambulo-escrito-a-mao-em-7-outbox-propostas-md-manda-dec]] |
+| OP-549 | `defeito` | encerrada | — | OP-137, sessao 2026-08-31 (agente executor criou ferramenta sob ordem direta de conserto, sem passar por tarefa+parecer) | 2026-08-31 | [[research/oportunidades/OP-549-ferramenta-comparar-ledger-retracoes-js-foi-criada-fora-do-r]] |
 | OP-550 | `defeito` | encerrada | — | T-131 | 2026-08-31 | [[research/oportunidades/OP-550-assercao-de-regressao-ancora-a-redacao-publicada-em-vez-da-p]] |
 | OP-551 | `defeito` | encerrada | — | T-120 | 2026-08-31 | [[research/oportunidades/OP-551-sete-oportunidades-op-321-op-326-op-330-op-334-op-337-op-339]] |
 | OP-552 | `defeito` | encerrada | — | T-120 (ordem de escalada por esgotamento, agente-3, 2026-09-01) | 2026-09-01 | [[research/oportunidades/OP-552-a-ordem-de-escalada-por-esgotamento-em-degrau-de-veredito-cr]] |

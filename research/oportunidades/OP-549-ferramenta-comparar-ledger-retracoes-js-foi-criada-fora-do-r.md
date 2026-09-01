@@ -5,7 +5,7 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: residuo-de-conserto
-estado: aberta
+estado: encerrada
 origem: OP-137, sessao 2026-08-31 (agente executor criou ferramenta sob ordem direta de conserto, sem passar por tarefa+parecer)
 criado_em: 2026-08-31
 atualizado_em: 2026-08-31
@@ -53,5 +53,11 @@ outra trata desta ferramenta especificamente.
 
 <!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
 Deixada `aberta` de propósito por quem a criou (o mesmo agente que fez o desvio não deve também
-julgá-lo — o fluxo confere isso). Fica para o próximo planejador decidir se cabe tarefa de
-revisão ou se o dono dispensa.
+julgá-lo — o fluxo confere isso). Ficou para o dono decidir.
+
+**Encerrada em 2026-09-01, por decisão direta do dono** (perguntado explicitamente, fora do
+rito normal de tarefa+parecer, porque o próprio achado é sobre esse rito ter sido pulado): a
+ferramenta fica — é simples, só leitura, e resolveu um problema real (`OP-137`). O critério de
+morte desta oportunidade ("revisor confirma read-only, correto, sem duplicata → aceita
+retroativamente") foi satisfeito pela dispensa explícita do dono em vez de por revisor-crítico
+formal, e fica registrado assim: dispensa, não revisão completa.

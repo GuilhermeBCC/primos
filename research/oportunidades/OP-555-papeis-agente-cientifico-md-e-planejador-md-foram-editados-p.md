@@ -5,7 +5,7 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: residuo-de-conserto
-estado: aberta
+estado: encerrada
 origem: OP-440, OP-447, OP-451, OP-455, sessao 2026-09-01 (agente executor editou norma de papel diretamente, sem passar por escalada-ao-dono)
 criado_em: 2026-09-01
 atualizado_em: 2026-09-01
@@ -66,5 +66,13 @@ pendentes desta revisão.
 ## Decisão
 
 <!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
-Deixada `aberta` de propósito — quem fez o desvio não deve julgar o próprio desvio. Fica para
-o dono ou para quem ele delegar decidir se os cinco parágrafos ficam, ajustam ou saem.
+Deixada `aberta` de propósito — quem fez o desvio não deve julgar o próprio desvio. Ficou para
+o dono decidir.
+
+**Encerrada em 2026-09-01, por decisão direta do dono** (perguntado explicitamente): os
+parágrafos ficam — cada um é curto, datado, cita a oportunidade e a evidência que o motivou.
+O critério de morte ("dono confirma os parágrafos como corretos e mantém") foi satisfeito. O
+rito que faltou (escalar antes de aplicar, não depois) fica registrado aqui como lição — as
+instruções dos lotes seguintes desta mesma sessão já passaram a excluir
+`research/governanca/` inteira da autorização de edição direta, então o desvio não se repetiu
+depois deste achado.

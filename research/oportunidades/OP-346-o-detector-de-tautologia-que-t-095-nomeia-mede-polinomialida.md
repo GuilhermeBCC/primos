@@ -5,7 +5,7 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: divergencia-nao-comparada
-estado: aberta
+estado: encerrada
 origem: T-095 (montagem, agente-3)
 papel_alvo: planejador
 criado_em: 2026-08-21
@@ -16,7 +16,7 @@ medido_em:
   - research/tarefas/T-095/bundle/arquivos/research/evidencias/detector-tautologia-v2.js@9f3377710c1d
   - research/tarefas/T-095/bundle/arquivos/research/governanca/papeis/revisor-critico.md@6107f18ff7e9
   - research/tarefas/T-095/bundle/instrucoes.md@67febf92565c
-atualizado_em: 2026-08-21
+atualizado_em: 2026-09-01
 ---
 
 # OP-346 — o detector de tautologia que T-095 nomeia mede polinomialidade de coluna em p e nao a avaliacao da formula candidata em p nao-primo que o passo 5 exige, e a juncao dos dois no texto convida a registrar o gate como cumprido por ter rodado a ferramenta
@@ -137,4 +137,21 @@ tarefa lhe da) e `OP-027` (entrega que existe e nao alcanca a proxima tarefa).
 
 ## Decisao
 
-<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+Encerrada em 2026-08-31. Conferi `research/tarefas/T-095/bundle/instrucoes.md` antes de tocar
+em qualquer coisa: a subseção "3. CONFLITO 2 — o ramo (d) do seu critério de morte não tem
+ferramenta que o execute aqui" já contém as três medições completas (a), (b), (c) e a instrução
+"use a v2, e não a legada, e cite as duas" — o próprio montador de `T-095` já aplicou o menor
+conserto que este achado pedia, antes deste achado existir como documento. `T-095` está
+`concluída`, bundle congelado, nada a reescrever ali.
+
+O achado ainda apontava valor real na prevenção ("a próxima tarefa que pré-registre o gate
+volta a nomear a ferramenta legada"), e não havia norma nenhuma escrita para isso — busquei em
+`research/governanca/` por `detector_tautologia_polinomial`/`detector-tautologia-v2` e não
+achei nenhum acerto. Adicionei a `research/governanca/papeis/agente-cientifico.md` §0.3 ("O que
+entra no bundle") a checagem: antes de citar por caminho um script de `legacy/`, conferir se
+`research/evidencias/` já tem sucessor declarado, com este caso nomeado como exemplo.
+
+Não toquei em nenhuma outra tarefa. Não fiz a segunda saída do "Custo estimado" (dar à v2 uma
+entrada de candidata por arquivo) nem editei o dicionário embutido — o próprio achado marca
+isso como "ordem de uma sessão" e uma escolha de política que cabe a quem formula a próxima
+tarefa que precisar de veredito decisivo, não um defeito a consertar agora.

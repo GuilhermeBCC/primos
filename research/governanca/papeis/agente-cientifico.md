@@ -138,6 +138,15 @@ Em `research/tarefas/T-NNN/bundle/`:
 - `arquivos/` — cópias **congeladas** das fontes;
 - a allowlist da `outbox/`.
 
+Antes de citar por caminho um script de `legacy/` em `instrucoes.md`, confira se
+`research/evidencias/` já tem sucessor declarado (comentário de cabeçalho do tipo "sucessor
+de..."). Ferramenta legada nomeada sem essa checagem propaga defeito já registrado: o gate de
+tautologia foi citado pela versão superada (que mede se uma **coluna do dataset** é polinômio
+em `p`, não se a **fórmula candidata** vale fora dos primos) depois de `OP-004` já ter aberto a
+sucessora (`detector-tautologia-v2.js`, `T-013`) — em `OP-346`, medido em `T-095`, isso exigiu
+correção manual dentro do próprio `instrucoes.md` porque a checagem não tinha norma escrita
+para valer da próxima vez.
+
 Critério de aceitação manda **medir**, nunca concordar com uma conclusão pré-gravada. Se a
 montagem obtém zero por lista, parser, janela ou amostra, o critério preserva o denominador e
 pede ao executor que tente refutar o zero fora do instrumento: por exemplo, “confira se há

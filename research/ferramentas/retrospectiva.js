@@ -5,7 +5,7 @@
 // estado_documental: ativo
 // autoria: Guilherme Farias Lima
 // criado_em: 2026-08-12
-// atualizado_em: 2026-08-15
+// atualizado_em: 2026-08-31
 "use strict";
 
 // Mede o proprio fluxo. E a peca que separa um sistema que RODA de um que MELHORA: sem ela,
@@ -302,16 +302,21 @@ function medirPulso(root, tarefas, oportunidades, agora, hoje, bloqueados = new 
     }
   } catch { /* sem manifesto de propriedade: nada a contar */ }
 
-  // Atividade de lab: a ultima entrada datada do lab.log.md. Arquivo mexido sem entrada de
-  // historico nao conta — mudanca sem historico ja e defeito por outro protocolo.
+  // Atividade de lab: OP-343 mediu que ler a ultima entrada de lab.log.md mede ESCRITA NO
+  // ARQUIVO, nao pesquisa — uma correcao de caminho (OP-317) tocou os 18 lab.log.md no mesmo
+  // dia e a metrica saltou de 0 para 18 sem nenhum lab avancar um passo. A fonte melhor ja
+  // existe: `tarefa.md` carrega `lab` e `classe`, e os eventos de cada tarefa carregam `at`.
+  // Lab conta como ativo se tem tarefa em estado NAO-TERMINAL (trabalho em andamento, sem
+  // depender de periodo) OU tarefa terminal DENTRO do periodo (reusa `noPeriodo`, que ja
+  // ignora qualquer arquivo que a correcao de caminho de OP-317 tocou). Reporta-se as DUAS
+  // contagens — pesquisa e qualquer classe — porque lab que so recebeu tarefa de `migracao`
+  // nao e lab andando, e essa distincao e exatamente o que a metrica antiga nao sabia fazer.
   const labs = lerLabs();
-  const ativos = labs.filter((l) => {
-    try {
-      const txt = fs.readFileSync(path.join(PROJECT_ROOT, l.arquivo.replace(/lab\.md$/, "lab.log.md")), "utf8");
-      const datas = [...txt.matchAll(/^\|\s*\d+\s*\|\s*(\d{4}-\d{2}-\d{2})\s*\|/gm)].map((x) => x[1]);
-      return datas.length > 0 && (!anterior || datas.at(-1) >= anterior.data);
-    } catch { return false; }
-  });
+  const tarefaAtiva = (t) => !TERMINAIS.has(t.status) || noPeriodo(t);
+  const labsComTarefa = (filtroClasse) => labs.filter((l) =>
+    tarefas.some((t) => t.lab === l.id && (!filtroClasse || t.classe === filtroClasse) && tarefaAtiva(t)));
+  const ativos = labsComTarefa("pesquisa");
+  const ativosQualquerClasse = labsComTarefa(null);
 
   const pesquisaOPs = oportunidades.filter((o) => o.tipo === "pesquisa");
   const abertas = pesquisaOPs.filter((o) => o.estado === "aberta");
@@ -326,7 +331,10 @@ function medirPulso(root, tarefas, oportunidades, agora, hoje, bloqueados = new 
     terminais_por_classe: Object.entries(porClasse).sort((a, b) => b[1] - a[1]).map(([classe, n]) => ({ classe, n })),
     movimentos_epistemologicos: movimentos.length,
     movimentos_sem_data: movimentosSemData,
-    labs_ativos: { n: ativos.length, total: labs.length, ids: ativos.map((l) => l.id) },
+    labs_ativos: {
+      n: ativos.length, total: labs.length, ids: ativos.map((l) => l.id),
+      n_qualquer_classe: ativosQualquerClasse.length, ids_qualquer_classe: ativosQualquerClasse.map((l) => l.id),
+    },
     oportunidades_pesquisa: {
       abertas: abertas.length,
       aceitas: pesquisaOPs.filter((o) => o.estado === "aceita" || o.estado === "em_tarefa").length,
@@ -781,7 +789,7 @@ function renderizar(m, a, g = null) {
       : []),
     `- tarefas terminais no período, por classe: ${m.pulso.terminais_por_classe.map((c) => `\`${c.classe}\` ${c.n}`).join(", ") || "_nenhuma_"} — fonte: campo \`classe\` de \`tarefa.md\``,
     `- movimentos de fase/estado epistemológico: **${m.pulso.movimentos_epistemologicos}** lote(s) no período${m.pulso.movimentos_sem_data ? ` + **${m.pulso.movimentos_sem_data}** com data ilegível no log, contados à parte por não terem período` : ""} — fonte: \`research/migracao/propriedade.log.md\``,
-    `- labs com atividade registrada: **${m.pulso.labs_ativos.n}** de ${m.pulso.labs_ativos.total}${m.pulso.labs_ativos.n ? ` — ${m.pulso.labs_ativos.ids.join(", ")}` : ""} — fonte: última entrada datada de cada \`lab.log.md\``,
+    `- labs com atividade de pesquisa: **${m.pulso.labs_ativos.n}** de ${m.pulso.labs_ativos.total}${m.pulso.labs_ativos.n ? ` — ${m.pulso.labs_ativos.ids.join(", ")}` : ""} (labs com tarefa de qualquer classe: **${m.pulso.labs_ativos.n_qualquer_classe}**${m.pulso.labs_ativos.n_qualquer_classe ? ` — ${m.pulso.labs_ativos.ids_qualquer_classe.join(", ")}` : ""}) — fonte: campo \`lab\`/\`classe\` de \`tarefa.md\`, tarefa não-terminal ou terminal no período (\`OP-343\`: \`lab.log.md\` media escrita no arquivo, não pesquisa)`,
     `- oportunidades de pesquisa: abertas **${m.pulso.oportunidades_pesquisa.abertas}**${m.pulso.oportunidades_pesquisa.idade_mediana_dias != null ? ` (idade mediana ${m.pulso.oportunidades_pesquisa.idade_mediana_dias} dia(s))` : ""}, aceitas/em tarefa ${m.pulso.oportunidades_pesquisa.aceitas} — fonte: front matter em \`research/oportunidades/\``,
     "",
     `<!-- pulso hipoteses_testadas=${m.pulso.hipoteses_testadas.length} periodo=${m.pulso.periodo.inicio || "inicio"}..${m.pulso.periodo.fim} -->`,

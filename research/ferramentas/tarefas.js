@@ -437,7 +437,7 @@ function eventFromFile(file) {
   // round-trip, o hash recalculado diverge, e a falha aparece como "Hash invalido" — que se
   // le como adulteracao da cadeia, nao como campo faltando no parser. Foi exatamente o que
   // aconteceu ao introduzir `ator`. Quem acrescentar campo ao payload tem de acrescentar aqui.
-  for (const key of ["estado_anterior", "estado_destino", "estado_operacional", "titulo", "papel", "objetivo_sha256", "objetivo_anterior_sha256", "instrucoes_sha256", "ator", "oportunidade", "superou_bloqueio", "por_criterio_de_morte", "classe", "classe_anterior", "prioridade", "criterio_de_morte", "criterio_de_morte_anterior_sha256", "isencao_criterio_de_morte", "fonte", "fonte_sha256", "outbox_sha256", "outbox_markdown_sha256"]) {
+  for (const key of ["estado_anterior", "estado_destino", "estado_operacional", "titulo", "papel", "lab", "objetivo_sha256", "objetivo_anterior_sha256", "instrucoes_sha256", "ator", "oportunidade", "superou_bloqueio", "por_criterio_de_morte", "classe", "classe_anterior", "prioridade", "criterio_de_morte", "criterio_de_morte_anterior_sha256", "isencao_criterio_de_morte", "fonte", "fonte_sha256", "outbox_sha256", "outbox_markdown_sha256"]) {
     if (metadata[key] !== undefined) payload[key] = String(metadata[key]);
   }
   payload.motivo = motivo;
@@ -905,7 +905,11 @@ async function createTask(root, input, options = {}) {
       // se aquele lab ficou sem trabalho e precisa de diretor.
       const state = { id, title, role, objective, instructions, authorship, lab: input.lab ? String(input.lab).trim() : null, classe, prioridade, morte, isencaoMorte, status: "criada", createdAt: at, updatedAt: at };
       writeAtomic(path.join(directory, "tarefa.md"), renderTask(state));
-      const event = { version: 1, taskId: id, seq: 1, eventId: input.eventId || crypto.randomUUID(), at, type: "tarefa.criada", payload: { titulo: title, papel: role, classe, prioridade: String(prioridade), ...(morte ? { criterio_de_morte: morte } : {}), ...(isencaoMorte ? { isencao_criterio_de_morte: isencaoMorte } : {}), objetivo_sha256: sha256(objective), instrucoes_sha256: sha256(instructions), motivo: "Tarefa criada." }, prevHash: null };
+      // OP-343: `lab` so vivia na projecao (`tarefa.md`), nunca no evento — sem superficie
+      // canonica que responda "de que lab e esta tarefa" quando a projecao falta ou diverge.
+      // Gravar aqui e aditivo (so entra quando `--lab` foi passado) e nao migra tarefas ja
+      // criadas: o vinculo delas, quando ausente, continua sem nascer em lugar nenhum.
+      const event = { version: 1, taskId: id, seq: 1, eventId: input.eventId || crypto.randomUUID(), at, type: "tarefa.criada", payload: { titulo: title, papel: role, ...(state.lab ? { lab: state.lab } : {}), classe, prioridade: String(prioridade), ...(morte ? { criterio_de_morte: morte } : {}), ...(isencaoMorte ? { isencao_criterio_de_morte: isencaoMorte } : {}), objetivo_sha256: sha256(objective), instrucoes_sha256: sha256(instructions), motivo: "Tarefa criada." }, prevHash: null };
       event.hash = eventHash(event); appendEvent(directory, event);
       return { directory, event, state };
     } catch (error) { fs.rmSync(directory, { recursive: true, force: true }); throw error; }

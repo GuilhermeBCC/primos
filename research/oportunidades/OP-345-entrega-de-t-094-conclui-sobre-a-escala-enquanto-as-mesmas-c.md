@@ -5,11 +5,11 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: conclusao-alem-da-amostra
-estado: aberta
+estado: encerrada
 origem: T-094
 papel_alvo: diretor
 criado_em: 2026-08-21
-atualizado_em: 2026-08-21
+atualizado_em: 2026-09-01
 ---
 
 # OP-345 — entrega de T-094 conclui sobre a escala enquanto as mesmas corridas que ela imprime dizem que o sinal de ambas menos baseline a 10^7 e do modo de detrending: LINEAR -3.051e-3, LOG +4.659e-4, LOGFIT +3.173e-3
@@ -101,4 +101,19 @@ Nenhuma duplicata.
 
 ## Decisão
 
-<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+Encerrada em 2026-08-31. Conferi `research/tarefas/T-094/outbox/resultado.md` antes de tocar em
+qualquer coisa: **o conserto já está aplicado.** `T-094` foi reescopada pelo diretor em
+2026-08-25, exatamente sobre `RC-T-094` (o mesmo parecer que este achado cita como origem), e a
+instrução do reescopo é literalmente a lista do "Custo estimado" desta oportunidade —
+
+- §12 agora tem a tabela `ambas - baseline` por modo (`LINEAR`/`LOG`/`LOGFIT`, `10⁷` e `10⁸`),
+  com os mesmos seis valores que este achado transcreve (`-3.050803e-3`, `+4.659000e-4`,
+  `+3.173213e-3` a 10⁷; `+1.833662e-3`, `-5.635755e-4`, `+1.644192e-3` a 10⁸);
+- a frase *"Nenhum teste disponível nesta tarefa explica o sinal"* foi trocada por *"Nenhum
+  teste desta tarefa explica o sinal; o modo de detrending o inverte, e separar (modo x
+  escala) não é desta tarefa"*;
+- §0 restringe a conclusão ao objetivo `LINEAR`, com `4.6x` (10⁶) e `6.1x` (10⁹) corrigidos.
+
+`T-094` documenta a própria correção em sua §15 (tabela de diffs) e no `criterio_de_morte` do
+`tarefa.md`, que manda reler antes de editar e registrar sem alterar se o conserto já estiver
+aplicado — exatamente o que fiz. Nada restava para eu escrever.

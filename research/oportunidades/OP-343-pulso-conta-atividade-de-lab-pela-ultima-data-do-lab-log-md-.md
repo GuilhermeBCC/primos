@@ -5,13 +5,13 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: conclusao-alem-da-amostra
-estado: aberta
+estado: encerrada
 origem: ordem do dono: empurrar o carro-chefe, 2026-08-21; falso positivo produzido pela propria correcao de caminhos desta sessao
 papel_alvo: diretor
 criado_em: 2026-08-21
 medido_em:
   - research/governanca/protocolos/pulso-da-pesquisa.md@032aace14e8c
-atualizado_em: 2026-08-21
+atualizado_em: 2026-09-01
 ---
 
 # OP-343 — pulso conta atividade de lab pela ultima data do lab.log.md e nao distingue pesquisa de conserto: um ajuste de caminho levou a metrica de 0 de 18 para 18 de 18 no mesmo dia
@@ -80,4 +80,31 @@ Nenhuma duplicata.
 
 ## Decisão
 
-<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+Consertado em 2026-08-31. Reproduzi o defeito antes de tocar em código: com o `lab.log.md`
+antigo, a métrica dependia de escrita no arquivo, não de pesquisa — exatamente o salto de `0`
+para `18` que o achado documenta.
+
+Reescrevi `medirPulso` em `research/ferramentas/retrospectiva.js` para contar por `tarefa.md`
+em vez de `lab.log.md`: um lab conta como ativo se tem tarefa em estado **não-terminal**
+(trabalho em andamento, sem depender de período) ou tarefa **terminal dentro do período**
+(reusando `noPeriodo`, que não depende de nenhum arquivo que a correção de caminho de `OP-317`
+tocou). Reporto as **duas contagens** que o "Custo estimado" pedia — labs com tarefa de classe
+`pesquisa` e labs com tarefa de qualquer classe — sem escolher uma pelo leitor. Rodei a medição
+real após o conserto: **2 de 18** labs com atividade de pesquisa (`LAB-RAMSEY-PALEY-CLIQUE`,
+`LAB-SATO-TATE-VERTICAL-CLIQUES`), não mais `0` nem `18`.
+
+Também fechei o "buraco na fonte proposta" que o achado nomeou como parte do conserto: o campo
+`lab` só vivia na projeção `tarefa.md`, nunca no evento `tarefa.criada` — sem superfície
+canônica que respondesse "de que lab é esta tarefa". Adicionei `lab` ao payload do evento em
+`research/ferramentas/tarefas.js` (aditivo, só grava quando `--lab` é passado) e precisei somar
+`"lab"` à allowlist de `eventFromFile` — sem isso o campo some no round-trip disco→memória e o
+hash da cadeia diverge (`EVENT_CHAIN_CORRUPT`), exatamente o modo de falha que o comentário da
+própria allowlist já advertia. **Não editei `T-050/tarefa.md` a mão** para lhe dar um `lab`:
+isso seria editar uma projeção sem evento correspondente, o defeito que `MANIFESTO.md` §4
+nomeia e que o próprio achado avisou para não repetir. `T-050` continua sem lab vinculado —
+gap retroativo documentado, não corrigível sem reescrever um evento já selado.
+
+Rodei a suite completa depois da mudança: `node test/run.js` — **246 passaram, 0 falharam**
+(2 skips pré-existentes, sem relação). A mudança em `tarefas.js` quebrou 5 testes de
+`painel.test.js` na primeira rodada (hash de evento divergente, porque `lab` não estava na
+allowlist do leitor); corrigido e reconferido antes de fechar.

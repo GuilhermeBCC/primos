@@ -5,13 +5,13 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: divergencia-nao-comparada
-estado: aberta
+estado: encerrada
 origem: T-096 (montagem por agente-1)
 papel_alvo: revisor-critico
 criado_em: 2026-08-21
 medido_em:
   - research/tarefas/T-094/outbox/propostas.md@e88d968428d1
-atualizado_em: 2026-08-21
+atualizado_em: 2026-09-01
 ---
 
 # OP-347 — o parentese do criterio de morte de T-096 e T-098 da o sinal errado a 10^8: diz - e as seis fontes do acervo dizem +1.833662e-3, e sob a leitura literal o criterio e insatisfazivel por construcao
@@ -125,4 +125,21 @@ bundles congelados e as quatro tarefas filhas). Nenhuma oportunidade aberta o ci
 
 ## Decisão
 
-<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+Encerrada em 2026-08-31. Conferi `research/revisoes/RC-T-096-...md` antes de tocar em qualquer
+coisa: o "caminho barato" que este achado prescrevia no "Custo estimado" **já foi executado**,
+pela mesma via que o achado nomeava — o `revisor-critico`, no parecer de `T-096`, seção
+"Oportunidades", bloco `OP-347`:
+
+> **Decido, e é o que o meu papel me manda decidir:** governa a cláusula 2, a numérica — as
+> duas cláusulas são conjuntas (`com`), a segunda falha em 3 dos 4 pontos, e sob qualquer
+> leitura do parêntese o critério não dispara. [...] Não reinterpretei o critério depois de ver
+> o resultado: a cláusula 2 é numérica e vale como escrita.
+
+Isso é exatamente "o revisor-crítico de `T-096` registra no parecer que a cláusula numérica
+governa e que o parêntese é glosa errada numa entrada. Zero corrida, zero edição de
+`tarefa.md`" — a saída que o próprio achado marcava como certa. Não editei `tarefa.md` (o
+"caminho caro, e provavelmente errado" que o achado já desaconselhava, e que agora seria
+alteração de critério **depois** do resultado, o que o parecer evita).
+
+`T-098` foi `cancelada` — o defeito não chegou a produzir resultado lá, então não há o que
+consertar nessa segunda cópia. Nada restava para eu escrever.

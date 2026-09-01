@@ -5,7 +5,7 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: passivo-cientifico
-estado: recusada
+estado: aceita
 origem: T-060
 papel_alvo: revisor-critico
 criado_em: 2026-08-18
@@ -87,4 +87,9 @@ o que os scripts *fazem*, em tres documentos que `RC-T-054` nao tocou.
 
 ## Decisão
 
-**Recusada pelo planejador em 2026-08-31.** Conserto textual toca fontes-legadas/ (ex-obsidian/) e o próprio documento declara que é ato do dono, não de agente; a medição que sustenta o achado já foi feita por T-062 (concluída).
+**Recusada pelo planejador em 2026-08-31** (revertido no mesmo dia). Conserto textual toca
+`fontes-legadas/` (ex-`obsidian/`) e o próprio documento declara que é ato do dono, não de
+agente; a medição que sustenta o achado já foi feita por `T-062` (concluída).
+
+**Reclassificada para `aceita` em 2026-08-31**: `PAPEIS.md` §7 confirma que escrita em
+`fontes-legadas/` é reservada ao dono — governança real, não falta de vaga.

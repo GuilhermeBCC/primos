@@ -151,6 +151,15 @@ function parseAssemblyManifest(file) {
   if (!meta || meta.tipo_documento !== "operacao.manifesto_contexto" || !meta.tarefa_id || !meta.papel || !meta.tarefa_sha256) throw bundleError("INVALID_MANIFEST", "Manifesto de montagem sem campos obrigatorios.");
   const files = table(parsed.body, "Arquivos");
   const exclusions = table(parsed.body, "Exclusoes");
+  // OP-175: um caminho na tabela de Arquivos ENTRA no bundle (resolveSources itera spec.files
+  // sem consultar Exclusoes); a mesma linha tambem aparecer em Exclusoes com motivo "mantido
+  // fora" afirma o oposto do que a montagem faz. Medido 4 vezes no acervo (T-049, T-063, T-086,
+  // T-091): em TODAS, o arquivo dito "excluido" estava, de fato, em `bundle/arquivos/`. As duas
+  // tabelas do mesmo `operacao.manifesto_contexto` tem de ser disjuntas por caminho — falha
+  // fechada aqui, na leitura do manifesto, antes de qualquer resolucao de fonte.
+  const arquivosPorCaminho = new Set(files.map((item) => stripTicks(item.caminho)));
+  const contradicoes = exclusions.map((item) => stripTicks(item.caminho)).filter((caminho) => arquivosPorCaminho.has(caminho));
+  if (contradicoes.length) throw bundleError("INVALID_MANIFEST", `Manifesto contradiz a si mesmo: ${contradicoes.join(", ")} aparece em Arquivos (entra no bundle) e em Exclusoes (declarado fora) ao mesmo tempo.`);
   const unresolved = table(parsed.body, "Referencias nao resolvidas");
   const crossReferences = table(parsed.body, "Registro que ja mediu estas entidades");
   const instructions = section(parsed.body, "Instrucoes");

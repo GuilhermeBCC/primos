@@ -5,13 +5,13 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: divergencia-nao-comparada
-estado: aberta
+estado: encerrada
 origem: T-067 (agente-2, montador-contexto)
 papel_alvo: planejador
 criado_em: 2026-08-18
 medido_em:
   - research/tarefas/T-067/outbox/propostas.md@8771b3347d00
-atualizado_em: 2026-08-18
+atualizado_em: 2026-08-31
 ---
 
 # OP-185 — T-067 pede p=17 e p=19 em todo m alcancavel como se fossem primos intocados, e RC-T-065 ja publicou m=2 e m=3 nos dois por fatoracao real; a medicao do parecer nao chegou ao texto da tarefa

@@ -5,7 +5,7 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: divergencia-nao-comparada
-estado: recusada
+estado: aceita
 origem: T-063
 papel_alvo: revisor-critico
 criado_em: 2026-08-18
@@ -94,4 +94,9 @@ CSV `kummer_asymptotic_valuation.csv`.
 
 ## Decisão
 
-**Recusada pelo planejador em 2026-08-31.** Conserto de texto na Rota 21 toca fontes-legadas/ (ex-obsidian/) e o próprio documento remete à mesma razão declarada em OP-160/OP-162: é ato do dono, não de agente.
+**Recusada pelo planejador em 2026-08-31** (revertido no mesmo dia). Conserto de texto na
+Rota 21 toca `fontes-legadas/` (ex-`obsidian/`) e o próprio documento remete à mesma razão
+declarada em `OP-160`/`OP-162`: é ato do dono, não de agente.
+
+**Reclassificada para `aceita` em 2026-08-31**: `PAPEIS.md` §7 confirma que escrita em
+`fontes-legadas/` é reservada ao dono — governança real, não falta de vaga.

@@ -5,11 +5,11 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: divergencia-nao-comparada
-estado: aberta
+estado: encerrada
 origem: T-067 (proposta do executor agente-1, encaminhada por agente-2)
 papel_alvo: revisor-critico
 criado_em: 2026-08-19
-atualizado_em: 2026-08-19
+atualizado_em: 2026-08-31
 ---
 
 # OP-193 — o rotulo "coluna por fatoracao real" cobre duas contas com conteudo epistemico oposto, e a barata e base-agnostica

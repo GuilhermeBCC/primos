@@ -5,7 +5,7 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: divergencia-nao-comparada
-estado: recusada
+estado: aceita
 origem: T-054
 criado_em: 2026-08-17
 medido_em:
@@ -41,4 +41,17 @@ Busquei na fila (306 arquivos) por `18_kummer_central`, `validacao` + `script` e
 
 ## Decisão
 
-**Recusada pelo planejador em 2026-08-31.** O texto de correção já está redigido em research/tarefas/T-054/outbox/resultado.md §10.2, com os consertos que RC-T-054 exige, pendente apenas de aplicação pelo revisor-integrador em superfície canônica — não é trabalho de tarefa nova a agendar.
+**Recusada pelo planejador em 2026-08-31** (revertido no mesmo dia). O texto de correção já
+está redigido em `research/tarefas/T-054/outbox/resultado.md` §10.2, pendente apenas de
+aplicação em superfície canônica.
+
+**Tentei aplicar em 2026-08-31, e não consegui — achado que muda o motivo.** O arquivo-alvo
+(`22_Rota_Teorema_Soma_Valoracoes_Central_Kummer.md`) **não existe em nenhum caminho vivo do
+repositório**: não está em `artigos/`, nem em `fontes-legadas/` (que só guarda origens
+DECLARADAS no manifesto, `AGENTS.md` §"Onde esse conteúdo está"), nem citado em
+`research/migracao/propriedade.md`. Só existe congelado dentro dos bundles de `T-054`/`T-059`/
+`T-060` (cópias históricas de tarefa). Diferente de `OP-146`: ali os dois arquivos-alvo existem
+ao vivo em `artigos/` e o bloqueio é outro (originalidade não decidida); aqui não há para onde
+escrever a nota de superação — o documento em si não foi declarado como origem viva. `aceita`
+registra isso como achado correto e conserto pronto (o texto do §10.2), bloqueado por ausência
+do alvo, não por falta de vaga nem por prerrogativa de papel.

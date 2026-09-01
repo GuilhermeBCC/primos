@@ -5,7 +5,7 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: residuo-de-conserto
-estado: recusada
+estado: aceita
 origem: T-054
 criado_em: 2026-08-17
 medido_em:
@@ -22,26 +22,7 @@ A acao da auditoria `P-012` registrada na linha 208 do `REGISTRY` desde 30/mai �
 
 ## Por que vale
 
-Contado pelo executor nas copias congeladas do bundle de `T-054`, e recontado por `agente-3` no parecer `RC-T-054` por `grep -o` e por `grep -c`: `paper_kummercarries.tex` tem **0** ocorrencias de `Teorema conhecido` e **21** de `Teorema demonstrado`; `24_Rota_Fatoracao_Central_Kummer_Preprint.md` tem **0** e **21**. E a tabela de rigor do `.tex`, linha 47, classifica `Valoracao Central` como `Teorema demonstrado; Provado analiticamente; escala limite $2\ln 2 \cdot \pi(n)---
-id: OP-146
-tipo_documento: investigacao.oportunidade
-estado_documental: ativo
-autoria: Guilherme Farias Lima
-tipo: defeito
-classe_defeito: residuo-de-conserto
-estado: aberta
-origem: T-054
-criado_em: 2026-08-17
-atualizado_em: 2026-08-17
----
-
-# OP-146 — acao da auditoria P-012 (REGISTRY linha 208, 30/mai) Citar [Teorema conhecido] no preprint nunca foi aplicada: 0 ocorrencias em paper_kummercarries.tex e 0 em 24_Rota_Preprint, contra 21 de Teorema demonstrado em cada
-
-## Oportunidade
-
-A acao da auditoria `P-012` registrada na linha 208 do `REGISTRY` desde 30/mai — *"Citar `[Teorema conhecido]` no preprint"* — nunca foi aplicada em nenhuma das duas superficies de preprint.
-
- — sem a ressalva que a propria auditoria interna determinou ha quase tres meses.
+Contado pelo executor nas copias congeladas do bundle de `T-054`, e recontado por `agente-3` no parecer `RC-T-054` por `grep -o` e por `grep -c`: `paper_kummercarries.tex` tem **0** ocorrencias de `Teorema conhecido` e **21** de `Teorema demonstrado`; `24_Rota_Fatoracao_Central_Kummer_Preprint.md` tem **0** e **21**. E a tabela de rigor do `.tex`, linha 47, classifica `Valoracao Central` como `Teorema demonstrado; Provado analiticamente; escala limite $2\ln 2 \cdot \pi(n)$` — sem a ressalva que a propria auditoria interna determinou ha quase tres meses.
 
 O que se perde ao nao fazer: a superficie destinada a publicacao continua afirmando um grau de rigor que a auditoria interna do projeto ja rebaixou, e a decisao de `T-054` secao 6.1 (a identidade do item 7 e Legendre conhecido) agrava isso com uma segunda fonte.
 
@@ -59,4 +40,23 @@ Busquei `Teorema conhecido` na fila (306 arquivos): alcanca so `OP-119`, a orige
 
 ## Decisão
 
-**Recusada pelo planejador em 2026-08-31.** A aplicação do rótulo é anotação em superfície canônica, prerrogativa do revisor-integrador, e o próprio texto já está circunscrito em outbox de T-054 — não é conserto que se agende como tarefa nova. Nota à parte: o corpo deste arquivo está corrompido (front matter e título duplicados dentro da seção "Por que vale", linhas 25-38), o que não muda esta decisão mas deveria ser saneado por quem tocar o arquivo depois.
+**Recusada pelo planejador em 2026-08-31** (revertido no mesmo dia). A aplicação do rótulo é
+anotação em superfície canônica, prerrogativa do revisor-integrador, e o próprio texto já está
+circunscrito em outbox de T-054 — não é conserto que se agende como tarefa nova.
+
+**Corrupção do corpo do arquivo consertada em 2026-08-31**: front matter e título duplicados
+dentro da seção "Por que vale" (linhas 25-38 originais) removidos; texto reconectado sem perda
+de conteúdo.
+
+**Reclassificada de `recusada` para `aceita` em 2026-08-31, com achado que muda o motivo.**
+As duas superfícies do preprint (`paper_kummercarries.tex`, `24_Rota_Fatoracao_Central_Kummer_Preprint.md`)
+vivem em `artigos/_outros-do-legado/...`, fora de `fontes-legadas/` — **são editáveis**, não é
+bloqueio de governança como em `OP-127`/`OP-129`/etc. O bloqueio real é outro, e está escrito
+em `research/tarefas/T-054/outbox/resultado.md` §6.4 e linha 571-573: o próprio executor de
+`T-054` decidiu **não** aplicar o rótulo `[Teorema conhecido]` porque isso dependeria de
+fechar a §6 (item 7 é original ou conhecido?), que segue **aberta** por faltar varredura de
+literatura externa — aplicar o rótulo agora seria "classificar sem precedência", exatamente o
+que a §7 do manifesto de `T-054` proíbe. Não é prerrogativa de papel que falta: é a varredura
+de literatura que falta, e ela é trabalho de pesquisa real, não anotação mecânica. `aceita`
+descreve isso melhor que `recusada`: o achado está correto e o conserto é real, só depende de
+outro trabalho terminar primeiro.

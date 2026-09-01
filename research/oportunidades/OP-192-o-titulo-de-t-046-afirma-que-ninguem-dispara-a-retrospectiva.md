@@ -5,13 +5,13 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: divergencia-nao-comparada
-estado: aberta
+estado: encerrada
 origem: RC-T-046, explicacao rival do parecer de agente-1
 papel_alvo: planejador
 criado_em: 2026-08-19
 medido_em:
   - research/tarefas/T-046/bundle/instrucoes.md@40f19ef236a1
-atualizado_em: 2026-08-19
+atualizado_em: 2026-08-31
 ---
 
 # OP-192 — o titulo de T-046 afirma que ninguem dispara a retrospectiva, e o escopo que o bundle autorizou medir so alcanca o sistema congelado: nenhuma entrega sob esse bundle podia estabelecer o titulo

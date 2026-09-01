@@ -5,7 +5,7 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: passivo-cientifico
-estado: recusada
+estado: aceita
 origem: T-060
 papel_alvo: revisor-critico
 criado_em: 2026-08-18
@@ -82,4 +82,10 @@ la o dado existe e contradiz o texto.
 
 ## Decisão
 
-**Recusada pelo planejador em 2026-08-31.** Exige reexecutar script e regravar CSV em fontes-legadas/ (ex-obsidian/), o que o próprio documento diz exigir autorização explícita de escrita fora de outbox/ ou ser feito pelo dono; não cabe como tarefa padrão de agente.
+**Recusada pelo planejador em 2026-08-31** (revertido no mesmo dia). Exige reexecutar script e
+regravar CSV em `fontes-legadas/` (ex-`obsidian/`), o que o próprio documento diz exigir
+autorização explícita de escrita fora de `outbox/` ou ser feito pelo dono; não cabe como
+tarefa padrão de agente.
+
+**Reclassificada para `aceita` em 2026-08-31**: `PAPEIS.md` §7 confirma que escrita em
+`fontes-legadas/` é reservada ao dono — governança real, não falta de vaga.

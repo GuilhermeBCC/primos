@@ -5,7 +5,7 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: conclusao-alem-da-amostra
-estado: recusada
+estado: encerrada
 origem: T-065
 papel_alvo: revisor-critico
 criado_em: 2026-08-18

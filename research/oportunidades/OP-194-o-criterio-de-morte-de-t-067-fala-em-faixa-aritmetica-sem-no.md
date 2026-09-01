@@ -5,11 +5,11 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: divergencia-nao-comparada
-estado: aberta
+estado: encerrada
 origem: T-067 (proposta do executor agente-1, encaminhada por agente-2)
 papel_alvo: planejador
 criado_em: 2026-08-19
-atualizado_em: 2026-08-19
+atualizado_em: 2026-08-31
 ---
 
 # OP-194 — o criterio de morte de T-067 fala em "faixa aritmetica" sem nomear a coluna, e as duas leituras do mesmo texto dao vereditos opostos

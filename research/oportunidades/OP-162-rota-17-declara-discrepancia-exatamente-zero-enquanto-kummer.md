@@ -5,7 +5,7 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: divergencia-nao-comparada
-estado: recusada
+estado: aceita
 origem: T-060
 papel_alvo: revisor-critico
 criado_em: 2026-08-18
@@ -73,4 +73,9 @@ julgamento de merito, nao de rito.
 
 ## Decisão
 
-**Recusada pelo planejador em 2026-08-31.** Conserto (uma frase) toca fontes-legadas/ (ex-obsidian/) e o próprio documento declara explicitamente que o conserto é do dono, não cabe como tarefa de agente.
+**Recusada pelo planejador em 2026-08-31** (revertido no mesmo dia). Conserto (uma frase) toca
+`fontes-legadas/` (ex-`obsidian/`) e o próprio documento declara explicitamente que o conserto
+é do dono, não cabe como tarefa de agente.
+
+**Reclassificada para `aceita` em 2026-08-31**: `PAPEIS.md` §7 confirma que escrita em
+`fontes-legadas/` é reservada ao dono — governança real, não falta de vaga.

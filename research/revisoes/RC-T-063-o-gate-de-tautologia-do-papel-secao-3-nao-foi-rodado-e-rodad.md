@@ -134,8 +134,16 @@ entre as duas colunas aparece, portanto, no menor caso nao trivial que existe.
 
 **O que isso mede.** A coluna que a entrega exercitou — `T contado` contra `T fechada` — da
 `True` em **toda** base testada, prima ou composta (4, 6, 8, 9, 10, 12). A coluna aritmetica —
-`T valuacao` contra `T fechada` — da `False` em **toda** base composta e `True` em toda base
-prima.
+`T valuacao` contra `T fechada` — da `True` em toda base prima e, em base composta, **depende
+do caso**: falha (`False`) em toda base composta com dois primos distintos (6, 10, 12) e em
+toda base composta com `m >= 2` (4, 6, 8, 9, 10, 12); em base **potencia de primo** com `m=1`
+(4, 8, 9) a concordancia e `True`, mas degenerada — para `b=q^e`, o maximo de `v_q(C(n,k))`
+sobre `n<q^e` vale exatamente `e-1`, nunca `e`, entao `floor(v_q/e)=0` identicamente e as duas
+colunas sao `0=0` sem conteudo aritmetico, nao confirmacao da formula. **Correcao de
+2026-08-31 (`OP-180`), medida por codigo independente em `RES-T-065` secao 7.3 e reproduzida
+nesta revisao em quatro potencias novas (`64=2^6`, `81=3^4`, `125=5^3`, `128=2^7`):** a frase
+original ("da False em toda base composta") era falseada pela propria tabela acima, em 3 das
+10 bases rodadas (`b=4,8,9` com `m=1`).
 
 **O diagnostico, e ele e o motivo da severidade.** A prova da Rota 20 nas linhas 4283 a 4318 do
 bundle conta pares `(x,y)` que geram carry no nivel `L` e soma uma serie geometrica. **A
@@ -149,11 +157,14 @@ Sao seis ordens de grandeza entre o numero que a entrega publica como escala (`6
 numero que sustenta a parte com conteudo aritmetico (`5,7e3`).
 
 **Por que `maior` e nao `bloqueante`.** Porque o gate, na leitura que importa para o teorema,
-**passa**: a coluna `T valuacao` falha em toda base composta, entao a Rota 20 como enunciado
-aritmetico tem conteudo e nao e identidade vazia. O papel secao 3 rebaixaria a R0 uma formula
-que continuasse valendo fora do dominio — e a formula, no seu enunciado aritmetico, nao
-continua. Nenhuma conclusao da entrega e falsa. O que nao se sustenta e a **atribuicao de
-peso**: o R3 e justificado por escala (secao 0: "codigo rodado", "dois metodos independentes",
+**passa**: a coluna `T valuacao` falha em toda base composta com dois primos distintos e em
+toda base composta com `m >= 2` (correcao de `OP-180`: nao "em toda base composta" sem
+qualificacao — em base potencia de primo com `m=1` a concordancia e degenerada, nao falha), o
+que basta para que a Rota 20 como enunciado aritmetico tenha conteudo e nao seja identidade
+vazia. O papel secao 3 rebaixaria a R0 uma formula que continuasse valendo fora do dominio — e
+a formula, no seu enunciado aritmetico, nao continua nos casos nao-degenerados. Nenhuma
+conclusao da entrega e falsa. O que nao se sustenta e a **atribuicao de peso**: o R3 e
+justificado por escala (secao 0: "codigo rodado", "dois metodos independentes",
 33 pontos), e a escala esta quase toda do lado que nao tem conteudo aritmetico. Isso e
 exatamente "sobrevive, mas com escopo menor que o declarado".
 

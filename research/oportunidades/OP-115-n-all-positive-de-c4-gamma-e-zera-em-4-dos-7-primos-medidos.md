@@ -4,7 +4,7 @@ tipo_documento: investigacao.oportunidade
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: pesquisa
-estado: recusada
+estado: encerrada
 origem: T-050
 criado_em: 2026-08-16
 atualizado_em: 2026-08-31

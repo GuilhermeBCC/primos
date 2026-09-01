@@ -5,7 +5,7 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: conclusao-alem-da-amostra
-estado: recusada
+estado: aceita
 origem: T-043 proposta do executor (agente-3), confirmada por agente-2 (revisor-critico)
 criado_em: 2026-08-16
 atualizado_em: 2026-08-31
@@ -46,4 +46,13 @@ esta trata de **o que a celula credita**. Distintas, e ambas na mesma linha 110.
 
 ## Decisão
 
-**Recusada pelo planejador em 2026-08-31.** O conserto é uma frase dentro de obsidian/REGISTRY.md (linha 110), que a própria oportunidade classifica como intocável pelo fluxo e decisão exclusiva do dono — severidade já declarada baixa (nenhum número muda), sem conserto executável por um papel do fluxo agora.
+**Recusada pelo planejador em 2026-08-31** (revertido no mesmo dia — ver parágrafo seguinte).
+O conserto é uma frase dentro de `fontes-legadas/brain/REGISTRY.md` (linha 110), que a própria
+oportunidade classifica como intocável pelo fluxo — severidade já declarada baixa (nenhum
+número muda), sem conserto executável por um papel do fluxo agora.
+
+**Reclassificada de `recusada` para `aceita` em 2026-08-31**, mesma razão de `OP-127`:
+`PAPEIS.md` §7 reserva escrita em `fontes-legadas/` ao dono, é barreira de governança real, não
+falta de vaga. Achado correto (o §27 mede `theta` de outra quantidade, não a soma de quadrados
+que a linha credita ao shuffle); conserto é trocar o crédito da invariância para "à construção",
+não ao shuffle.

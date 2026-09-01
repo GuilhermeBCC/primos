@@ -5,7 +5,7 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: passivo-cientifico
-estado: recusada
+estado: aceita
 origem: T-043 proposta do executor (agente-3), confirmada por agente-2 (revisor-critico)
 criado_em: 2026-08-16
 medido_em:
@@ -58,4 +58,17 @@ razao** e `OP-109` da **ausencia do programa**; nenhuma trata de **onde a celula
 
 ## Decisão
 
-**Recusada pelo planejador em 2026-08-31.** O conserto é uma citação dentro de obsidian/REGISTRY.md, que a própria oportunidade classifica como intocável pelo fluxo e decisão exclusiva do dono — não há tarefa executável por um papel para abrir aqui, só o registro já feito.
+**Recusada pelo planejador em 2026-08-31** (revertido no mesmo dia — ver parágrafo seguinte).
+O conserto é uma citação dentro de `fontes-legadas/brain/REGISTRY.md` (ex-`obsidian/`), que a
+própria oportunidade classifica como intocável pelo fluxo — não há tarefa executável por um
+papel para abrir aqui, só o registro já feito.
+
+**Reclassificada de `recusada` para `aceita` em 2026-08-31.** Confirmado contra
+`PAPEIS.md` §7: "escrita em `legacy/`" (hoje `fontes-legadas/`) é decisão reservada
+explicitamente ao dono, junto com originalidade final, publicação e veto — não é falta de
+vaga, é barreira de governança real e durável. `recusada` corromperia o sentido do campo (a
+oportunidade é boa e o achado está correto, só não é executável por nenhum papel do fluxo);
+`aceita` registra isso sem inventar um estado novo. O conserto exato já está escrito acima:
+trocar a citação da linha 110 de `verify_r09_wall_resultado.md` (4 escalas, 0/8 números
+batem) para `research/evidencias/externas/MED-C108-razao-ate-1e6.md` (9 escalas, onde os 8
+números realmente aparecem), no mesmo formato de caminho completo já usado para `MED-C081`.

@@ -5,7 +5,7 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: passivo-cientifico
-estado: recusada
+estado: aceita
 origem: T-060
 papel_alvo: revisor-critico
 criado_em: 2026-08-18
@@ -85,4 +85,10 @@ Rota 21 nem o script `17`.
 
 ## Decisão
 
-**Recusada pelo planejador em 2026-08-31.** Conserto declarado pelo próprio texto como ato do dono, não de agente: escreve em fontes-legadas/ (ex-obsidian/), fora do escopo de tarefa de agente-científico; a validação de mérito que falta já está escopada em T-063 (concluída).
+**Recusada pelo planejador em 2026-08-31** (revertido no mesmo dia). Conserto declarado pelo
+próprio texto como ato do dono, não de agente: escreve em `fontes-legadas/` (ex-`obsidian/`),
+fora do escopo de tarefa de `agente-científico`; a validação de mérito que falta já está
+escopada em `T-063` (concluída).
+
+**Reclassificada para `aceita` em 2026-08-31**: `PAPEIS.md` §7 confirma que escrita em
+`fontes-legadas/` é reservada ao dono — governança real, não falta de vaga.

@@ -5,7 +5,7 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: passivo-cientifico
-estado: recusada
+estado: encerrada
 origem: T-055
 papel_alvo: planejador
 criado_em: 2026-08-18

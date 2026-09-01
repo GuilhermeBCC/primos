@@ -5,7 +5,7 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: divergencia-nao-comparada
-estado: recusada
+estado: aceita
 origem: T-044 (proposta do executor agente-3, confirmada por agente-2 em revisao critica)
 criado_em: 2026-08-16
 atualizado_em: 2026-08-31
@@ -70,4 +70,9 @@ tabela que sustenta a correcao. Nenhuma duplicata encontrada.
 
 ## Decisão
 
-**Recusada pelo planejador em 2026-08-31.** O conserto é uma linha de tabela e uma contagem de pontos dentro de um arquivo obsidian/, que a própria oportunidade diz ser "ato do dono" porque nenhum papel escreve ali — não há tarefa executável por um papel do fluxo para abrir agora.
+**Recusada pelo planejador em 2026-08-31** (revertido no mesmo dia). O conserto é uma linha de
+tabela e uma contagem de pontos dentro de um arquivo `fontes-legadas/` (ex-`obsidian/`), que a
+própria oportunidade diz ser "ato do dono" porque nenhum papel escreve ali.
+
+**Reclassificada para `aceita` em 2026-08-31**: `PAPEIS.md` §7 confirma que escrita em
+`fontes-legadas/` é reservada ao dono — governança real, não falta de vaga.

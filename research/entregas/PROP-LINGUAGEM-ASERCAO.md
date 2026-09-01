@@ -16,6 +16,12 @@ constatação de que julgar se uma citação sustenta um efeito exigiria um leit
 **Estado:** rascunho. Nada foi construído. Os números vêm de `T-139`, e o teste de viabilidade,
 de `T-138`.
 
+> **Revisada em 2026-08-31 depois de avaliação crítica que refez as medições.** Três correções,
+> e a primeira é minha: o número da vitrine (§3) estava errado por um filtro que eu apliquei e
+> não declarei. O erro escondia um requisito de desenho que agora é §3.1 — **poder
+> discriminante**. A ordem de construção (§9) também estava errada. O diagnóstico das §§1, 2, 6
+> e 7 foi reconferido e se sustenta.
+
 ---
 
 ## 1. O problema, medido
@@ -78,19 +84,58 @@ dominio: p ≡ 1 mod 4, 5 ≤ p ≤ 409
 A conferência deixa de ser *"este texto sustenta aquele texto?"* e passa a ser **executar**.
 Não há juiz: há avaliador.
 
-### O teste já foi feito
+### O teste já foi feito — e a primeira versão desta seção estava errada
 
-Avaliei a forma de `C-074` contra o CSV que `T-095` produziu:
+Avaliei a forma de `C-074` contra o CSV que `T-095` produziu. **Os números corretos:**
 
 | fórmula | batem | falham |
 |---|--:|--:|
-| `/1536` | **36** | 0 |
-| `/1537` | 0 | **36** |
+| `/1536` | **39** | 0 |
+| `/1537` | **3** | 36 |
+
+A primeira versão publicou `36 / 0` e `0 / 36`. **O erro foi meu e é de método:** apliquei um
+filtro `p < 29` — a faixa onde `c₄ = 0` — e **não o declarei**. Número produzido por recorte não
+declarado é a classe `conclusao-alem-da-amostra` que este repositório contabiliza, e ela apareceu
+justamente na seção que vende a proposta.
 
 A camada 1 de `T-138` também pega o `1537` — mas porque o dígito não aparece na prosa citada.
-**Isto pega porque a igualdade é falsa.** É uma diferença de natureza, não de grau.
+**Isto pega porque a igualdade é falsa.** É uma diferença de natureza, não de grau — e continua
+sendo, com os números certos.
+
+**Mas os 3 que batem com `/1537` são o achado, e ele é maior que a correção.**
 
 ---
+
+## 3.1. Poder discriminante — requisito que a primeira versão não tinha
+
+As três linhas que passam com `/1537` são estas:
+
+```
+p=5,  a=1,  c4=0   → numerador p²−22p+81+4a² = 0
+p=13, a=-3, c4=0   → numerador 0
+p=17, a=1,  c4=0   → numerador 0
+```
+
+`0 = 0/1536 = 0/1537`. **Passam com qualquer denominador.**
+
+Daí o requisito, e ele é o mais importante deste documento:
+
+> Uma asserção pode ser **verdadeira nos dados** enquanto os dados **não têm poder de distinguir**
+> ela de uma versão falsa.
+
+Se o CSV tivesse apenas as três linhas degeneradas, `/1537` sairia **verdadeiro**, o avaliador
+imprimiria `batem: 3, falham: 0` e ninguém saberia que não mediu nada.
+
+**É a falha de `RC-T-126` um andar acima:** um veredito com cara de conteúdo que não é conteúdo.
+Esta proposta existe para matar essa classe de erro e a recriou na própria vitrine.
+
+**Portanto, no formato desde o início e não como melhoria posterior:** o avaliador reporta
+`verdadeiro`/`falso` **e** o poder discriminante — quantas linhas de fato separam esta asserção
+de uma variante adulterada. Uma forma barata de medir isso é a que o próprio caso sugere:
+avaliar a asserção e uma **variante perturbada** sobre as mesmas linhas, e contar em quantas as
+duas divergem. Linha em que não divergem não mediu nada, e tem de aparecer como tal.
+
+Sem isso, `verdadeiro` volta a ser lastro fraco — com sintaxe melhor.
 
 ## 4. O vocabulário mínimo
 
@@ -106,6 +151,10 @@ Quatro formas cobrem o que foi medido em `T-139`:
 E um verificador declarado: o arquivo de dados, com o mapeamento de colunas. Sem ele a asserção
 não é avaliável e **isso tem de ser dizível** — asserção sem verificador é o estado atual, e o
 formato não pode escondê-lo.
+
+E, por §3.1, um campo de **perturbação**: a variante contra a qual medir poder discriminante.
+Para `igualdade` ela é natural (mexer num coeficiente); para `contagem` e `limiar` ela precisa
+ser pensada, e isso é parte do trabalho de projeto e não detalhe de implementação.
 
 ---
 
@@ -184,15 +233,37 @@ Misturá-las dentro do mesmo motor recriaria a confusão que `RC-T-126` desmonto
 
 ## 9. Ordem de construção proposta
 
-1. **Decidir o destino dos artefatos** que saíram com `legacy/`. Sem isso, tudo abaixo avalia 5
-   claims. É decisão, não código.
-2. **Estender `auditar-escala.js`**, que já é uma linguagem de uma dimensão, com gramática e
-   valor provado. Mais barato que formato novo, e ensina antes de generalizar.
+**Os quatro passos estão atrás do passo 1, e a primeira versão dizia que só 3 e 4 estavam.**
+
+1. **Decidir o destino dos artefatos** que saíram com `legacy/`. É decisão, não código, e **nada
+   anda antes**.
+2. **Estender `auditar-escala.js`** — que já é uma linguagem de uma dimensão, com gramática e
+   valor provado. **Mas ela não roda hoje:** executada em 2026-08-31 devolve
+   *"varredura incompleta: raiz resolvida = fontes-legadas"*, e a própria mensagem explica que
+   ali só estão as 547 origens declaradas, não a árvore legada. Chamar este passo de "mais
+   barato" sem dizer isso foi erro da primeira versão: ele também depende do passo 1.
 3. **`igualdade`** — o alvo grande, 32 claims, e onde a avaliação tem o poder que nenhuma camada
-   de conferência textual tem.
-4. **`contagem` e `limiar`** — depois, com o que os dois primeiros ensinarem.
+   de conferência textual tem. Já nasce com o campo de perturbação de §3.1.
+4. **`contagem` e `limiar`** — depois, com o que os dois primeiros ensinarem, e com a
+   perturbação de cada forma decidida.
 
 ---
+
+## 9.1. Um passivo que não é desta proposta e não pode ficar como rodapé
+
+`T-139` §3 registrou, e a primeira versão deste documento tratou como detalhe logístico da
+falta de dado:
+
+> *"Em 21/ago eu nomeei `np_cm_transition.cpp` na célula de `C-020` para fechar `RC-C-020`, e
+> **recompilei e rodei** `auditoria_r_crivo.cpp` para fechar `RC-C-043`."*
+
+Os dois saíram da árvore em 26/ago. **Isso não é sobre a linguagem.** É que **dois pareceres já
+fechados se apoiam em artefatos que hoje ninguém consegue rodar** — e o fecho de cada um afirma,
+por escrito, que a evidência é regenerável.
+
+É passivo aberto agora, com ou sem linguagem nova, e merece objeto próprio. Está proposto em
+`PROP-T-139` como tarefa de decisão sobre os artefatos; o recorte de **revisões fechadas
+apoiadas em artefato ausente** é mais estreito e mais urgente que aquele, e ainda não tem dono.
 
 ## 10. O que pode dar errado, e é honesto dizer antes
 
@@ -203,4 +274,10 @@ Misturá-las dentro do mesmo motor recriaria a confusão que `RC-T-126` desmonto
   primos. A linguagem elimina o erro de transcrição e a fórmula adulterada; ela **não** eleva
   rigor, e ler `verdadeiro` como `R3` seria o mesmo erro de leitura de novo, com sintaxe melhor;
 - **formato novo é dívida nova.** Se a linguagem cobrir menos claims do que custa manter, o
-  desfecho certo é não construir — e `T-139` foi escrita para permitir esse desfecho.
+  desfecho certo é não construir — e `T-139` foi escrita para permitir esse desfecho;
+- **o que esta seção NÃO previu, e a revisão de 2026-08-31 achou:** que **o próprio avaliador
+  precisa ser auditável, e não só correto**. §10 antecipava erro na classificação, na leitura do
+  rigor e no custo de manutenção — e não que a saída do avaliador pudesse afirmar `verdadeiro`
+  sobre linhas que não distinguem nada. A correção virou §3.1. A lição que fica é que **toda
+  camada nova de conferência precisa nascer declarando o que ela não mede**, porque foi
+  exatamente isso que faltou no harness, faltou na camada 1 e faltou aqui.

@@ -3,11 +3,12 @@ id: Z-026
 tipo_documento: operacao.fila
 estado_documental: ativo
 autoria: Guilherme Farias Lima
-estado: aberta
+estado: resolvida
 alvo: despertar.js
 origem: T-120
+ator_fechamento: agente-1
 criado_em: 2026-08-31
-atualizado_em: 2026-08-31
+atualizado_em: 2026-09-01
 ---
 
 # Z-026 — vigenciaDoParecer de despertar.js compara data SEM hora do parecer (parseia como meia-noite UTC) contra o instante completo de resultado_entregue: 123 de 123 pareceres tem data sem hora, 146 de 146 entradas ocorrem apos 00:00Z, e 90 de 96 pareceres viram falsamente ANTERIORES

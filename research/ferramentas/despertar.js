@@ -832,11 +832,21 @@ function selecionar(root, ator, options = {}) {
           }
         }
       }
+      // Z-026 (2026-09-01): o frontmatter de parecer carrega data SEM hora, e `Date.parse` a
+      // resolve como meia-noite UTC. Comparar meia-noite contra o instante completo do evento
+      // tornava ANTERIOR todo parecer escrito no MESMO dia da entrega — medido no acervo,
+      // 73 de 76 pareceres abertos com evento de entrega. A guarda existia para pegar parecer
+      // julgado sobre entrega que ele nunca viu, e nessa forma nao discriminava: separava dia
+      // de calendario, nao parecer velho de parecer novo. Sem hora, o parecer so e ANTERIOR
+      // quando o DIA INTEIRO dele precede a entrega. Conservador na direcao certa: prefere
+      // "nao refaca a revisao" a mandar refazer revisao ja feita.
       const vigenciaDoParecer = (p) => {
         if (entradaResultadoEntregue === null) return true;
-        const data = Date.parse(p.atualizado_em || p.criado_em || "");
+        const bruto = String(p.atualizado_em || p.criado_em || "").trim();
+        const data = Date.parse(bruto);
         if (!Number.isFinite(data)) return true;
-        return data >= entradaResultadoEntregue;
+        const semHora = /^\d{4}-\d{2}-\d{2}$/.test(bruto);
+        return (semHora ? data + 24 * 60 * 60 * 1000 - 1 : data) >= entradaResultadoEntregue;
       };
       const pareceresVigentes = jaEscritos.filter(vigenciaDoParecer);
       const pareceresDesatualizados = jaEscritos.filter((p) => !vigenciaDoParecer(p));

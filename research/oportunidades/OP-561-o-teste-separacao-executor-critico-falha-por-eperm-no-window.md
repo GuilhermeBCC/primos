@@ -9,6 +9,9 @@ estado: aberta
 origem: revisao da varredura de triagem, 2026-09-01
 papel_alvo: diretor
 criado_em: 2026-09-01
+medido_em:
+  - research/ferramentas/lease.js@aee940e31f4f
+  - research/testes/operacao.test.js@ab4569918b19
 atualizado_em: 2026-09-01
 ---
 

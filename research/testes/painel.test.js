@@ -992,3 +992,90 @@ test("publico: a coluna `id` da aba Evidencias leva a ANCORA da afirmacao, e esc
   assert.equal(cfg.nota({ semClassificacao: 0 }), "");
   assert.match(cfg.nota({ semClassificacao: 9 }), /^ . 9 sem classificacao epistemica/);
 });
+
+// Cabecalho de um ledger valido, com N entradas. Fora do teste porque tres testes o querem.
+function ledger(alvo, entradas) {
+  const cab = [
+    "---", "id: research.historico.x", "tipo_documento: operacao.historico_arquivo",
+    "estado_documental: ativo", "autoria: Guilherme Farias Lima", "alvo: " + alvo,
+    "criado_em: 2026-08-19", "atualizado_em: 2026-08-19", "---", "", "## Entradas", "",
+    "| # | data | papel | origem | tipo_mudanca | motivo | digest_depois |",
+    "|---|---|---|---|---|---|---|",
+  ];
+  for (const e of entradas) cab.push("| " + e.join(" | ") + " |");
+  return cab.join("\n") + "\n";
+}
+
+test("atividade: o cache de ledger e invalidado por mtime+size, e nao serve entrada morta", (t) => {
+  const atividade = require("../ferramentas/painel/atividade.js");
+  const raiz = raizTemporaria(t, "cache");
+  escrever(raiz, "research/A.md", documento("A-1", "governanca.norma", "corpo"));
+  const alvo = escrever(raiz, "research/A.log.md", ledger("research/A.md", [
+    ["1", "2026-08-19", "arquiteto", "manual", "criacao", "primeira", "aaaa"],
+  ]));
+
+  assert.equal(atividade.historicos(raiz).length, 1);
+
+  // APPEND muda tamanho e mtime: a entrada nova tem de aparecer. Este e o assert que separa
+  // "cache" de "cache que mente" — um feed de atividade que nao ve atividade nova e pior que
+  // nenhum feed, porque parece funcionar.
+  fs.writeFileSync(alvo, ledger("research/A.md", [
+    ["1", "2026-08-19", "arquiteto", "manual", "criacao", "primeira", "aaaa"],
+    ["2", "2026-08-20", "sistema", "ferramenta", "correcao", "segunda", "bbbb"],
+  ]), "utf8");
+  const dois = atividade.historicos(raiz);
+  assert.equal(dois.length, 2, "entrada acrescentada tem de atravessar o cache");
+  assert.ok(dois.some((i) => i.motivo === "segunda"));
+
+  // APAGAR o ledger: as entradas dele somem. Cache que guardasse por caminho relativo
+  // continuaria servindo as duas linhas de um arquivo que nao existe mais.
+  fs.rmSync(alvo);
+  assert.equal(atividade.historicos(raiz).length, 0, "ledger apagado nao deixa entrada fantasma");
+});
+
+test("atividade: duas raizes com o MESMO relativo, mesmo mtime e mesmo tamanho nao se misturam", (t) => {
+  const atividade = require("../ferramentas/painel/atividade.js");
+  // As duas raizes tem `research/A.log.md`. Chaveado pelo caminho RELATIVO, o cache serviria a
+  // entrada de uma como se fosse da outra.
+  //
+  // Os dois motivos tem o MESMO comprimento e as duas copias levam o MESMO mtime, de proposito.
+  // A primeira versao deste teste nao carimbava o mtime, os dois arquivos nasciam em instantes
+  // diferentes, e o cache invalidava por mtime — passava com a chave errada. Mutacao aplicada e
+  // confirmada: sem estas duas linhas o teste nao prova nada.
+  const r1 = raizTemporaria(t, "raizA");
+  const r2 = raizTemporaria(t, "raizB");
+  const quando = new Date(2026, 7, 19, 12, 0, 0);
+  const alvos = [];
+  for (const par of [[r1, "raiz numero UM!!"], [r2, "raiz numero DOIS"]]) {
+    escrever(par[0], "research/A.md", documento("A-1", "governanca.norma", "corpo"));
+    alvos.push(escrever(par[0], "research/A.log.md", ledger("research/A.md", [
+      ["1", "2026-08-19", "arquiteto", "manual", "criacao", par[1], "aaaa"],
+    ])));
+  }
+  for (const a of alvos) fs.utimesSync(a, quando, quando);
+  assert.equal(fs.statSync(alvos[0]).size, fs.statSync(alvos[1]).size, "a fixture so vale se os tamanhos baterem");
+  assert.equal(fs.statSync(alvos[0]).mtimeMs, fs.statSync(alvos[1]).mtimeMs, "e se os mtimes baterem");
+
+  assert.equal(atividade.historicos(r1)[0].motivo, "raiz numero UM!!");
+  assert.equal(atividade.historicos(r2)[0].motivo, "raiz numero DOIS");
+  assert.equal(atividade.historicos(r1)[0].motivo, "raiz numero UM!!", "e de volta, sem herdar a outra raiz");
+});
+
+test("atividade: ledger corrompido some em SILENCIO — o ramo de defeito quase nunca dispara", (t) => {
+  const atividade = require("../ferramentas/painel/atividade.js");
+  const raiz = raizTemporaria(t, "quebrado");
+  escrever(raiz, "research/B.md", documento("B-1", "governanca.norma", "corpo"));
+  escrever(raiz, "research/B.log.md", "isto nao e um ledger: nao tem frontmatter nem tabela");
+
+  const um = atividade.historicos(raiz);
+  const dois = atividade.historicos(raiz);
+
+  // Medido 2026-09-01: `historico.readEntries` NAO lanca com corpo corrompido — devolve `[]`.
+  // Entao o `catch` de `historicos()` so pega erro de I/O (arquivo ilegivel), nunca conteudo
+  // malformado, e um ledger corrompido produz ZERO itens em vez do item de defeito que o
+  // comentario daquele ramo promete. E exatamente o "buraco parece ausencia de atividade" que
+  // ele diz evitar. Este teste FIXA o comportamento real para que a diferenca fique escrita:
+  // consertar e mexer em `historico.js`, que serve muito mais gente que o painel.
+  assert.equal(um.length, 0, "corpo corrompido nao vira item de defeito hoje — vira silencio");
+  assert.deepEqual(um, dois, "e o silencio e estavel entre geracoes, sem reler o arquivo");
+});

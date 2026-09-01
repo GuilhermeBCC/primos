@@ -96,6 +96,11 @@ function eventos() {
 // O que NAO foi feito, de propositio: derivar isto do `observador.js`. Ele ja sabe o que mudou,
 // mas amarrar o feed ao observador faria a atividade depender de o watcher estar de pe, e a
 // reconstrucao sob demanda deixaria de ser correta sozinha. `statSync` e barato o bastante.
+//
+// A chave e o caminho ABSOLUTO, e nao o relativo que o item carrega. Duas raizes diferentes
+// produzem o MESMO relativo — `research/MANIFESTO.log.md` numa raiz temporaria de teste e na
+// raiz real sao a mesma string — e o cache serviria as entradas de uma como se fossem da
+// outra. Mesmo motivo pelo qual o memo de `quadro.js` compara `base` antes de reusar.
 const cacheLedger = new Map();
 
 function historicos(raiz) {
@@ -109,7 +114,7 @@ function historicos(raiz) {
   for (let i = 0; i < arquivos.length; i += 1) {
     const abs = arquivos[i];
     const rel = barras(path.relative(raiz, abs));
-    vistos.add(rel);
+    vistos.add(abs);
 
     // O arquivo pode ter sumido entre a varredura e agora — o acervo e escrito enquanto e
     // lido. Sumico nao e defeito do ledger: e ausencia, e ausencia nao vira item.
@@ -117,11 +122,11 @@ function historicos(raiz) {
     try {
       st = fs.statSync(abs);
     } catch (erro) {
-      cacheLedger.delete(rel);
+      cacheLedger.delete(abs);
       continue;
     }
 
-    const guardado = cacheLedger.get(rel);
+    const guardado = cacheLedger.get(abs);
     if (guardado && guardado.mtimeMs === st.mtimeMs && guardado.size === st.size) {
       // Empurrados POR REFERENCIA. Verificado: nada a jusante muta item — `filtrar` e `contar`
       // so leem, `pagina` fatia, e `ordenar` ordena o array novo desta passada, nao os de
@@ -144,7 +149,7 @@ function historicos(raiz) {
         alvo: rel.replace(/\.log\.md$/, ".md"), caminho: rel, quem: null,
         de: null, para: null, motivo: String(erro.message || erro), sequencia: null, digest: null
       });
-      cacheLedger.set(rel, { mtimeMs: st.mtimeMs, size: st.size, itens: doArquivo });
+      cacheLedger.set(abs, { mtimeMs: st.mtimeMs, size: st.size, itens: doArquivo });
       for (let k = 0; k < doArquivo.length; k += 1) saida.push(doArquivo[k]);
       continue;
     }
@@ -168,12 +173,16 @@ function historicos(raiz) {
         digest: c[6] || null
       });
     }
-    cacheLedger.set(rel, { mtimeMs: st.mtimeMs, size: st.size, itens: doArquivo });
+    cacheLedger.set(abs, { mtimeMs: st.mtimeMs, size: st.size, itens: doArquivo });
     for (let k = 0; k < doArquivo.length; k += 1) saida.push(doArquivo[k]);
   }
 
   // Despejo do que sumiu. Sem isto o Map so cresce, e num processo que fica de pe por dias
   // ele viraria uma segunda copia do acervo — inclusive dos arquivos ja apagados.
+  //
+  // Num processo com DUAS raizes — a suite, que alterna raizes temporarias — isto despeja a
+  // raiz que nao foi varrida nesta passada. E perda de cache, nunca dado errado: a chave
+  // absoluta ja garante que nenhuma raiz le a entrada da outra. O servidor tem uma raiz so.
   if (cacheLedger.size > vistos.size) {
     for (const chave of [...cacheLedger.keys()]) if (!vistos.has(chave)) cacheLedger.delete(chave);
   }

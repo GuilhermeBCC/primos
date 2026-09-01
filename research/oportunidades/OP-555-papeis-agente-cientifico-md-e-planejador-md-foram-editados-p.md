@@ -51,6 +51,18 @@ de um desvio parecido (ferramenta nova criada sem tarefa+parecer) mas é sobre c
 sobre norma de papel — mesmo padrão de causa (agente com autorização ampla do dono pra
 "consertar de verdade" tocando em superfície que tem barreira própria), alvo diferente.
 
+**Atualização 2026-09-01 (mesmo dia, lote seguinte da mesma sessão):** o padrão se repetiu.
+`OP-351` e `OP-364` acrescentaram mais duas perguntas normativas em `planejador.md` (seção "As
+seis perguntas"); `OP-367` acrescentou exigência em `agente-cientifico.md` §0.3; `OP-376`
+corrigiu uma frase em `research/governanca/FLUXO.md`. Mesma causa raiz (agente com autorização
+ampla editando qualquer arquivo que a oportunidade nomeasse, sem exclusão explícita de
+`research/governanca/`), efeito maior do que o medido na primeira passada. A partir deste
+achado, as instruções dos lotes seguintes desta sessão passaram a excluir
+`research/governanca/` inteira do que um agente pode editar direto (mesmo tratamento de
+`fontes-legadas/`) — mas os `research/governanca/papeis/*.md` e `FLUXO.md` já tocados por
+`OP-351`, `OP-364`, `OP-367`, `OP-376`, `OP-440`, `OP-447`, `OP-451`, `OP-455` continuam
+pendentes desta revisão.
+
 ## Decisão
 
 <!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->

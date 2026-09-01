@@ -1,0 +1,906 @@
+# Extração de texto de paper_kummercarries.pdf (artefato UTF-8 conferível, OP-148)
+
+> O PDF é binário e `montar-contexto.js` recusa não-UTF-8 (`INVALID_TEXT`), então nenhuma
+> tarefa consegue ver o que a superfície publicada afirma diretamente. Este arquivo é uma
+> extração de texto do PDF compilado — não do `.tex` fonte — para tornar o conteúdo
+> comparável. Regenerável com:
+>
+> `pdftotext -layout -enc UTF-8 paper_kummercarries.pdf paper_kummercarries.pdf.txt`
+>
+> (poppler-utils 4.00, rodado em 2026-08-31).
+
+**Achado (OP-148):** o texto extraído contém, na demonstração do Teorema 8 (eq. 36),
+`lim Ω(2n/n)/π(n) = 2 ln 2 ≈ 1.386294` — bate com a linha 395 de `paper_kummercarries.tex`.
+Nenhuma ocorrência de `3/2` ou `1.5` foi encontrada no texto extraído. O PDF compilado
+**não** está desatualizado em relação ao valor corrigido em `T-054`.
+
+---
+
+Kummer Carries and Central Binomial
+                   Factorization
+
+                        Guilherme Farias Lima
+
+                      Laborat´orio de Investigac¸a˜o Aritm´etica Dinaˆmica
+                                     guilh.farias@gmail.com
+
+                             25 de maio de 2026
+
+                                              Resumo
+
+           Investigamos as propriedades de divisibilidade e a estrutura fractal de coeficientes
+
+binomiais `a luz do Teorema dos Carries de Kummer. Apresentamos a decomposi¸ca˜o
+
+bipartida do coeficiente binomial c√entral       2n  = AnBn em um ru´ıdo quadra´tico An
+                                                 n
+
+suportado em primos pequenos p ≤ 2n e um bloco livre de quadrados√(squarefree) Bn
+contendo a informa¸c˜ao sobre primos grandes. Provamos que ln(An) ≈ 2n e usamos a
+
+estrutura de Bn para derivar o Estimador Super-Chebyshev Recursivo, concebido como
+
+uma identidade recursiva exata condicional ao conhecimento de Bn que reorganiza a
+
+informac¸˜ao primo-contida neste bloco (discrepaˆncia num´erica compat´ıvel com zero nos
+
+testes num´ericos). Demonstramos uma su´ıte de sete teoremas anal´ıticos que caracteri-
+
+zam as valora¸c˜oes p-a´dicas e a aritm´etica de carries nas linhas e blocos do Triaˆngulo de
+Pascal: o Teorema do Carry U´ nico, o Teorema Geral dos Carries, o Teorema dos Car-
+
+ries por Linha, o Teorema da Soma de Valora¸co˜es por Linha, o Teorema de Valorac¸a˜o
+
+Acumulada, o Teorema de Escala Asint´otica da Valorac¸˜ao e a Soma de Valora¸c˜oes
+
+Centrais. Finalmente, combinamos estes resultados para demonstrar o Teorema da
+
+Densidade Nula de Coeficientes Binomiais Squarefree, provando que a densidade de n´os
+
+livres de quadrados no Triaˆngulo de Pascal converge exponencialmente para zero como
+
+O(N −0.415) com o tamanho do triˆangulo N .
+
+Classifica¸c˜ao do Programa: Status das Frentes
+
+1 Introdu¸c˜ao
+
+A valora¸c˜ao p-´adica de coeficientes binomiais revela conex˜oes profundas entre a aritm´etica
+
+digital e a distribui¸ca˜o de fatores primos. O ponto de partida para essa ana´lise ´e o Teorema
+
+cla´ssico  de Kummer (1852) [1], que estabelece  que o expoente vp    n   da maior potˆencia de um
+primo p                                          ´e igual ao nu´mero      carries (vai-um) gerados
+           que divide o coeficiente binomial  n                       k
+                                              k
+                                                                      de
+
+ao somar k e n − k na base p.
+
+Neste trabalho, exploramos como essa correspondˆencia digital governa as propriedades
+
+macrosco´picas e fractais do Triaˆngulo de Pascal mo´dulo potˆencias de primos. Na primeira
+
+                                                 1
+Frente                        Tipo                   Status Metodolo´gico
+Fatorac¸˜ao Bipartida         Teorema demonstrado
+                                                     Bl√oco B squarefree / ru´ıdo ln An ∼
+Estimador              Super- Identidade Alg´ebrica  C 2n via Dirichlet eta
+                                                     Reorganizac¸˜ao exata condicionada a
+Chebyshev                                            Bn
+Teorema do Carry U´ nico Teorema demonstrado         Provado analiticamente; raz˜ao li-
+                                                     near exata
+Teorema Geral dos Carries Teorema demonstrado        Provado analiticamente; raza˜o poli-
+                                                     nomial geral
+Teorema dos Carries por       Teorema demonstrado    Provado analiticamente; decom-
+Linha                         Teorema demonstrado    posic¸˜ao digital exata
+Soma de Valora¸c˜oes por Li-  Teorema demonstrado    Provado analiticamente; identidade
+nha                                                  fechada Sp(n)
+Valorac¸˜ao Acumulada                                Provado analiticamente; identidade
+                                                     fechada Tp(pm)
+Valorac¸˜ao Asint´otica       Teorema demonstrado    Provado analiticamente; escala li-
+                                                     mite µp(pm)
+Valorac¸˜ao Central           Teorema demonstrado    Provado analiticamente; escala li-
+                                                     mite 2 ln 2 · π(n)
+Densidade Binomial Squa- Teorema demonstrado         Provado analiticamente; decai-
+refree                                               mento O(ln N · N −0.415)
+
+Tabela 1: Status metodolo´gico e n´ıvel de valida¸ca˜o de cada componente da pesquisa sobre
+Kummer e Pascal.
+
+                              2
+parte, analisamos a fatora¸ca˜o bipartida do coeficiente binomial central           2n      = AnBn, isolando
+                                                                                    n
+
+as flutua¸co˜es de primos pequenos no ru´ıdo quadr´atico An e provando o dom´ınio assinto´tico
+
+do bloco squarefree Bn, o que nos permite estabelecer uma identidade exata para a fun¸ca˜o
+
+de Chebyshev θ(x). Na segunda parte, deduzimos e provamos analiticamente uma cadeia
+
+de sete teoremas sobre a aritm´etica de carries e valora¸co˜es acumuladas, culminando no Teo-
+
+rema da Densidade Nula, que estabelece o decaimento exponencial dos coeficientes binomiais
+
+squarefree.
+
+2 O Paradoxo da Fatorac¸˜ao Bipartida
+
+[Teorema demonstrado]
+
+Investigamos a separa¸ca˜o estrutural do coeficiente binomial central                   2n  em duas compo-
+                                                                                        n
+
+nentes de fatora¸ca˜o distintas para mapear padro˜es de divisibilidade por potˆencias quadra´ticas.
+
+Pelo Teorema de Kummer, a potˆencia m´axima de um primo p que divide                           2n  (a sua
+                                                                                               n
+
+valora¸c˜ao p-´adica) ´e ditada pelo nu´mero de carries ao somar n e n na base p. A fo´rmula de
+
+Legendre estabelece que:
+
+                                     2n     ⌊logp(2n)⌋  2n              n
+
+                              vp n =                    ⌊ ⌋ − 2⌊ ⌋                                 (1)
+                                                        pj              pj
+                                            j=1
+
+Como  cada   termo  ⌊  2n  ⌋  −  2⌊  n   ⌋  assume  estritamente    os  valores  0  ou  1,  a  valora¸ca˜o √local
+                       pj            pj
+
+dos fatores primos separa-se em duas regio˜es delimitadas pelo limiar de raiz quadrada 2n:
+
+                                                                                                √
+1. Bloco B (Squarefree puro) [Teorema demonstrado]: Para primos 2n < p ≤ 2n,
+
+a potˆencia p2 > 2n, logo o somat´orio de Legendre reduz-se ao termo j = 1, limitando
+
+a valora¸ca˜o vp ∈ {0, 1}. Assim, o fator correspondente Bn ´e estritamente livre de
+
+quadrados:
+
+                                            Bn =                 pvp                               (2)
+
+                                                    √   2n<p≤2n
+
+2. Bloco A (Ru√´ıdo Quadr´atico/Mu´ltiplo) [Teorema demonstrado]: Para primos
+   pequenos p ≤ 2n, a potˆencia pj pode ser menor ou igual a 2n, permitindo valora¸co˜es
+
+acumuladas vp > 1:
+
+                                            An =               pvp                                 (3)
+
+                                                        √
+                                                        p≤ 2n
+
+Essa biparti¸ca˜o decompo˜e o coeficiente binomial central de forma exata como:
+
+                                            2n                                                     (4)
+                                            n = An · Bn
+
+2.1 Teorema da Escala Anal´ıtica do Ru´ıdo e Expans˜ao Assint´otica
+       Refinada
+
+[Teorema demonstrado]
+
+                                                    3
+    A caracteriza¸ca˜o anal´ıtica exata da taxa de crescimento da massa de ru´ıdo ln(An) pode
+ser formulada de forma rigorosa, superando a aproximac¸˜ao heur´ıstica simples.
+
+Teorema 1 (Constante Anal´ıtica do Ru´ıdo Quadr´atico). A massa logar´ıtmica da componente
+
+de ru´ıdo An =          √     pvp   do    coeficiente          binomial  central   2n    satisfaz a assinto´tica:
+                    p≤ 2n                                                          n
+
+                                                               √                                                                (5)
+                                        ln(An) ∼ C 2n quando n → ∞
+
+onde a constante anal´ıtica limite C ´e dada em termos da fun¸c˜ao eta de Dirichlet no ponto
+
+s = 1/2:                                                              √
+
+                                 1                  1
+                        C = + η(1/2) = + (1 − 2)ζ(1/2) ≈ 1.10489864                                                             (6)
+                                 2                  2
+
+Demonstrac¸˜ao. Pela f´ormula de Legendre, a massa logar´ıtmica ´e decomposta como uma soma
+sobre as potˆencias j ≥ 1:
+
+                  ln(An) = Sj(2n), onde Sj(x) =                                                f (x/pj) ln p                    (7)
+
+                                 j≥1                                        p≤min(√x,x1/j )
+
+com a fun¸ca˜o indicadora de carry f (y) = ⌊y⌋−2⌊y/2⌋ ∈ {0, 1}. Analisamos o comportamento
+assinto´tico de cada componente Sj(x) para x = 2n:
+
+                                                            √
+   1. Componente j = 1: O crivo cobre p ≤√ x. A condi¸ca˜o f (x/p) = 1 define intervalos
+
+       da forma p ∈ (x/(k + 1), x/k] para k ≥ x ´ımpar. Pelo Teorema dos Nu´meros Primos
+       (PNT) e a aproximac¸˜ao por integral:
+
+                                    S1(x) ≈ x                            1    ∼    1√       −  1 x1/4                           (8)
+                                                                                       x
+                                                            √     k(k + 1) 2                   2
+                                                k≥ x,k odd
+
+       onde   a   corre¸ca˜o  −  1  x1/4  √prov´em  do         termo     secunda´rio   do   PNT    induzido         pelo  bias  de
+                                 2
+
+       Chebyshev θ(y) − y ∼ − y.
+
+                                                                                             √
+   2. Componente j = 2: O limite superior do crivo ´e exatamente x. A soma sobre
+
+      os intervalos correspondentes a carry resulta na s´erie alternada Dirichlet eta no ponto
+
+       s = 1/2:                                                                     √
+                                                                            η(1/2) x
+                                 S2(x) =        f   (x/p2)        ln  p  ∼               −  η(1/4)x1/4                          (9)
+
+                                          √
+                                          p≤ x
+
+   3.  Componentes            j  ≥  3:    Uma  vez  que j         ≥ 3,      temos  x1/j     √      Pelo    mesmo        crivo  por
+                                                                                         ≤ x.
+
+       d´ıgitos:
+
+                                          Sj(x) ∼ η(1/j)x1/j − η(1/(2j))x1/(2j)                                                (10)
+
+   Ao somar as contribuic¸˜oes Sj(x) para obter ln(An), observamos um cancelamento es-
+
+pectral not´avel de termos de erro: para todo m ≥ 2, o termo principal de S2m (dado por
+
+η(1/(2m))x1/(2m)) cancela-se exatamente com a corre¸ca˜o de primeira ordem de Sm (dada por
+
+−η(1/(2m))x1/(2m)). Em particular, para m = 2, o termo principal de S4 (η(1/4)x1/4) cancela
+
+o  termo  de  erro  de  S2    (−η(1/4)x1/4),    restando              apenas  a  corre¸c˜ao    de  S1  (−  1  x1/4  ).
+                                                                                                           2
+
+                                                                  4
+    Somando todas as ordens, deduzimos a expans˜ao assinto´tica refinada livre de potˆencias
+pares superiores:
+
+   ln(An) ∼  1               √      +   x1/3η(1/3)     −  1 x1/4  +  x1/5η(1/5)  +  x1/7η(1/7)  +  .  .  .  (11)
+               + η(1/2)        x                          2
+             2
+
+O  termo  dominante  ´e  de  ordem  √    =    √     com   coeficiente  C  =  1  + η(1/2)  ≈  1.10489864.
+                                      x         2n                           2
+
+    A lei de escala anal´ıtica refinada e o comportamento limite de C foram validados empiri-
+
+camente no experimento experiments/21 noise constant convergence.py at´e a escala de
+N = 1011, onde o erro relativo da fo´rmula teo´rica refinada cai para 0.11% (ver Figura 1).
+
+Figura 1: Compara¸ca˜o da massa de ru´ıdo emp´ırica ln(An) com a curva te´orica refinada
+obtida via s´erie Dirichlet eta at´e N = 1011, com a correspondente curva de decaimento do
+
+erro relativo para menos de 0.2%.
+
+    O experimento computacional da fatora¸ca˜o bipartida central at´e a escala de N = 105
+revelou os seguintes resultados emp´ıricos:
+
+     Massa de Ru´ıdo [Evidˆencia experimental]: Para n = 105, a massa de ru´ıdo
+       medida foi ln(An) = 517.1737, apresentando o comportamento assinto´tico previsto e
+       confirmando a validade da convergˆencia.
+
+    Dom´ınio de Bn [Evidˆencia experimental]: A componente squarefree acumulou
+
+   ln(Bn) = 138105.93, representando mais de 99.6% da massa total (ln                     2n  ≈ 138623.10).
+                                                                                          n
+
+3 O Estimador Super-Chebyshev Recursivo
+
+[Identidade alg´ebrica / Evidˆencia experimental]
+    A elimina¸ca˜o completa das potˆencias de primos pequenos em Bn estabelece a identidade
+
+alg´ebrica exata em termos de θ(x):
+
+                         ln Bn =                    θ        2n      −θ      n                              (12)
+
+                                  k≥0,    2n    √         2k + 1          k+1
+                                        2k+1  > 2n
+
+                                                       5
+Figura 2: Decomposi¸ca˜o bipartida de  2n    evidenciando o crescimento sublinear do ru´ıdo
+                                       n
+
+quadra´tico ln(An) e o dom´ınio assint´otico linear do bloco squarefree ln(Bn).
+
+A qual pode ser invertida para extrair a diferen¸ca θ(2n) − θ(n) de forma recursiva:
+
+θ(2n) − θ(n) = ln Bn −                             θ  2n      −θ  n                   (13)
+
+                        k≥1,             2n    √      2k + 1      k+1
+                                       2k+1  > 2n
+
+Aviso Metodol´ogico: Esclarecemos que o Estimador Super-Chebyshev na˜o
+constitui um algoritmo independente ou fechado para o c´alculo direto de θ(x)
+sem o conhecimento dos primos. Trata-se de uma identidade recursiva exata que
+reorganiza a informa¸ca˜o primo-contida no bloco squarefree Bn. Ou seja, ela con-
+diciona a determina¸c˜ao exata da diferen¸ca θ(2n) − θ(n) a` disponibilidade pr´evia
+do valor num´erico de ln Bn, que ´e por si s´o constru´ıdo a partir dos primos no
+intervalo.
+
+    O experimento computacional experiments/08 super chebyshev bounds.py validou a
+identidade com discrepˆancia num´erica em ponto flutuante compat´ıvel com zero (aproximada-
+mente 1.96 × 10−10) e erro absoluto compat´ıvel com a precis˜ao de representa¸ca˜o da m´aquina
+na reconstru¸ca˜o recursiva exata at´e a escala de N = 50.000.
+
+4 Aritm´etica de Carries e Densidade Fractal no Triˆangulo
+     de Pascal
+
+Formulamos uma caracteriza¸ca˜o morfolo´gica rigorosa das restri¸c˜oes de divisibilidade por
+potˆencias primas atrav´es de sete teoremas deduzidos de forma anal´ıtica e validados numeri-
+camente.
+
+4.1 Teorema do Carry U´ nico de Kummer
+
+[Teorema demonstrado]
+    Formulamos e demonstramos analiticamente a densidade exata de coeficientes binomiais
+
+na˜o-divis´ıveis por p2 nas primeiras pm linhas de Pascal:
+Teorema 2 (Carry U´ nico de Kummer). Seja p um nu´mero primo e m ≥ 1 um inteiro. O
+nu´mero de coeficientes binomiais nas primeiras pm linhas do Triˆangulo de Pascal que na˜o
+
+                                                          6
+s˜ao divis´ıveis por p ´e denotado por Np(pm), e o nu´mero de coeficientes binomiais que na˜o
+
+sa˜o divis´ıveis por p2 ´e denotado por Np2(pm). A raza˜o entre essas quantidades satisfaz a
+
+identidade linear exata:      Np2 (pm)                          (p  −  1)2
+                                                              1)
+                              Np(pm)         =  1  +   (m  −  (p + 1)2                 (14)
+
+Demonstrac¸a˜o. Pelo Teorema de Lucas,       n      ≢ 0 (mod p) se e somente se as adi¸co˜es de d´ıgitos
+                                             k
+
+na base p de k e n − k na˜o geram carries. O nu´mero de pares de d´ıgitos (ki, yi) sem carry em
+                                                                               m
+cada posi¸c˜ao i ´e S0 = p(p + 1)/2. Assim, Np(pm) = S0m =             p(p+1)
+                                                                           2     .
+
+A  condi¸ca˜o  modulo     p2  exige  vp  n   ≤ 1 (no ma´ximo 1 carry). A classe de termos com
+                                         k
+
+exatamente 1 carry exige a escolha de uma posi¸ca˜o inicial i ∈ {0, . . . , m − 2} onde o carry
+
+ocorre:
+
+ Na posi¸ca˜o i, ocorre um carry (sem carry de entrada), com S1 = p(p − 1)/2 escolhas.
+
+ Na posi¸ca˜o i + 1, o carry de entrada ´e absorvido sem gerar um carry out, com S2 =
+  p(p − 1)/2 escolhas.
+
+ Nas outras m − 2 posi¸co˜es, na˜o ocorrem carries, havendo S0m−2 escolhas.
+
+ A restri¸ca˜o de borda n < pm impede carries a partir de m−1. Assim, temos exatamente
+  m − 1 posi¸co˜es poss´ıveis para o carry.
+
+    O nu´mero total de termos com exatamente 1 carry ´e (m − 1)S1S2S0m−2. Somando e
+dividindo por Np(pm):
+
+               Np2 (pm)       =  1   +   (m  −  1)  S1S2   =                 (p − 1)2  (15)
+               Np(pm)                                S02      1 + (m − 1)
+
+                                                                             (p + 1)2
+
+    Esta rela¸ca˜o linear exata foi validada computacionalmente em mu´ltiplos primos com dis-
+crepaˆncia compat´ıvel com zero.
+
+4.2 Teorema Geral dos Carries de Kummer
+
+[Teorema demonstrado]
+    Generalizamos a formula¸c˜ao para a divisibilidade por potˆencias superiores pc+1, que cor-
+
+respondem a no ma´ximo c carries (vp ≤ c):
+
+Teorema 3 (Teorema Geral dos Carries de Kummer). Seja p um nu´mero primo, m ≥ 1 um
+
+expoente digital e c ≥ 0 o limite m´aximo de carries. A raz˜ao entre a contagem de coeficientes
+binomiais n˜ao-divis´ıveis por pc+1 (Npc+1(pm)) e a contagem modulo p (Np(pm)) no crivo de
+Pascal satisfaz a identidade exata:
+
+                                     Npc+1 (pm)     =    c  Rk(p, m)                   (16)
+                                      Np(pm)           k=0
+
+                                                      7
+Figura 3: Raza˜o Np2(pm)/Np(pm) observada versus a linha teo´rica de scaling linear com
+
+declividade  (p−1)2  para     mu´ltiplos  primos.
+             (p+1)2
+
+onde R0(p, m) = 1 e, para k ≥ 1:
+
+                                      k   m−k      k − 1 Fr,           com             (p − 1)2           (17)
+                                             r     r−1                           F = (p + 1)2
+             Rk(p, m) =
+
+                                    r=1
+
+Demonstrac¸˜ao. Particionamos os k carries em r intervalos disjuntos de propaga¸ca˜o [ij, ij +Lj]
+
+tais que Lj = k. Cada intervalo j de comprimento Lj consome Lj + 1 d´ıgitos e contribui
+
+com   um fator de     S1 S2   = F,  independente   do   comprimento        Lj .  O  produto     das   contribui¸co˜es
+de r  intervalos ´e
+                     F .Sr02
+
+Para posicionar esses r intervalos no grid de d´ıgitos de tamanho m, restam m − (k + r)
+
+d´ıgitos sem carry, totalizando r + m − (k + r) = m − k objetos lineares para ordenar. O
+
+nu´mero de maneiras de escolher as posic¸˜oes dos intervalos ´e               m−k   .  O     nu´mero  de  formas  de
+                                                                                r
+
+escolher os comprimentos de propaga¸ca˜o Lj ≥ 1 tais que Lj = k (composi¸c˜oes de k em r
+
+partes) ´e dado por  k−1      .
+                     r−1
+
+Portanto, a contribuic¸˜ao de termos com exatamente k carries ´e Rk(p, m). A soma sobre
+
+k ≤ c nos da´ a densidade cumulativa para no m´aximo c carries.
+
+    Esta lei combinato´ria exata foi validada computacionalmente com discrepˆancia compat´ıvel
+com zero para mu´ltiplos primos e limites de carries c ∈ {0, 1, 2, 3, 4}.
+
+4.3 Teorema dos Carries por Linha
+
+[Teorema demonstrado]
+    A an´alise cumulativa da contagem de carries sobre as primeiras pm linhas pode ser refinada
+
+para uma u´nica linha arbitr´aria n:
+
+Teorema 4 (Teorema dos Carries por Linha). Seja p um nu´mero primo e n um inteiro cuja
+
+representa¸c˜ao digital na base p ´e n =           m−1  nj pj  ,  com  nj  ∈  {0, . . . , p  −  1}.  Para qualquer
+                                                   j=0
+
+                                                        8
+inteiro K ≥ 0, o nu´mero de coeficientes binomiais                n  na linha n com valora¸ca˜o p-´adica
+                                                                  k
+                  n
+exatamente  vp    k  = K (ou seja, gerando exatamente K carries na base p) ´e dado por:
+
+                                         a(K)(n) =         N (n, C)                             (18)
+
+                                                    C ∈CK
+
+onde CK ´e o conjunto de sequˆencias de carries C = (c0, c1, . . . , cm) de comprimento m + 1
+tais que c0 = 0, cm = 0, e contendo exatamente K ocorrˆencias de 1 no miolo {c1, . . . , cm−1}.
+O termo N (n, C) representa o nu´mero de escolhas compat´ıveis de d´ıgitos locais:
+
+                                                            m−1                                 (19)
+
+                                       N (n, C) = f (nj, cj, cj+1)
+
+                                                             j=0
+
+onde os fatores locais f (nj, cin, cout) s˜ao dados por:
+
+                            nj + 1,          cin = 0, cout = 0
+
+                            
+
+f  (nj ,    cin,  cout)  =  p −  1  −  nj ,  cin = 0, cout = 1     (com f = 0 se nj = p − 1)  (20)
+                            nj ,              cin = 1, cout = 0     (com f = 0 se nj = 0)
+                            
+
+                            
+
+                            p − nj,           cin = 1, cout = 1
+
+Demonstrac¸˜ao. Ao somar k e n−k d´ıgito a d´ıgito na base p, a adi¸ca˜o na posi¸c˜ao j ´e regida pela
+equa¸ca˜o de carry kj +(n−k)j +cj = nj +p·cj+1. O nu´mero de pares compat´ıveis (kj, (n−k)j)
+para cada uma das quatro combina¸co˜es de carry-in e carry-out ´e obtido resolvendo a equa¸ca˜o
+sob a restric¸˜ao de d´ıgitos. A independˆencia de escolhas locais para uma sequˆencia de carry
+C fixa permite expressar a contagem total como o produto de fatores locais. A soma sobre
+todas as sequˆencias compat´ıveis com exatamente K carries reconstr´oi a contagem de forma
+exata.
+
+    Esta formulac¸˜ao exata por linha foi verificada computacionalmente com discrepaˆncia com-
+pat´ıvel com zero para mu´ltiplos primos e todas as linhas.
+
+4.4 Teorema da Soma de Valora¸c˜oes por Linha
+
+[Teorema demonstrado]
+    Al´em de descrever as contagens para cada contagem de carry K individual, a valora¸ca˜o
+
+p-a´dica total acumulada ao longo de uma linha de Pascal admite uma formula¸c˜ao exata e
+fechada:
+
+Teorema 5 (Teorema da Soma de Valora¸co˜es por Linha). Seja p um nu´mero primo, n ≥ 0
+
+um inteiro. Seja sp(n) a soma de d´ıgitos de n na base p e Fp(n) =         n    sp(k)  a        soma  de
+                                                                           k=0
+
+d´ıgitos acumulada. A valora¸c˜ao p-´adica total de todos os coeficientes binomiais da linha n
+
+satisfaz:
+
+                                         n     n  = 2Fp(n) − (n + 1)sp(n)
+                                                                p−1
+                            Sp(n) = vp k                                                        (21)
+
+                                         k=0
+
+                                                    9
+Demonstrac¸a˜o. Pelo Teorema de Legendre, o expoente p-a´dico de um coeficiente binomial
+
+´e  expresso   por    vp  n  =    . sp(k)+sp(n−k)−sp(n)       Ao somar sobre toda a linha, obtemos Sp(n) =
+                          k                    p−1
+         n
+  1      k=0  (sp(k)  +   sp(n  −  k)      −  sp(n)).   Substituindo as identidades de simetria do intervalo
+p−1
+    n                        n                                                                        n
+    k=0  sp(n  −  k)  =      k=0  sp(k)       =  Fp(n)  e  a  soma   constante  do  termo  de  linha  k=0  sp(n)  =
+
+(n + 1)sp(n), deduzimos diretamente a formulac¸˜ao exata.
+
+    Esta lei de escala fechada foi validada computacionalmente com discrepaˆncia compat´ıvel
+com zero para mu´ltiplos primos e todas as linhas n ≤ 1000.
+
+4.5 Teorema de Valora¸c˜ao Acumulada de Pascal
+
+[Teorema demonstrado]
+
+    Estendemos os acu´mulos locais por linha para encontrar o nu´mero total de valora¸co˜es
+p-a´dicas em blocos triangulares completos nas escalas digitais de potˆencias primas pm:
+
+Teorema 6 (Teorema de Valora¸ca˜o Acumulada de Pascal). Seja p um nu´mero primo e m ≥ 0
+
+um expoente digital. A soma de todas as valorac¸˜oes p-a´dicas dos coeficientes binomiais nas
+primeiras pm linhas do Triˆangulo de Pascal satisfaz a identidade fechada:
+
+                                     pm−1  n      n        pm        (m − 1)(pm + 1) − 2(pm − p)
+                                                  k     =                                       p−1
+                  Tp(pm) =                    vp                                                           (22)
+                                                            4
+                                  n=0 k=0
+
+Demonstrac¸a˜o. A soma de valorac¸˜oes equivale ao nu´mero total de carries gerados ao somar
+todos os pares de inteiros (x, y) ≥ 0 tais que x + y < pm. O carry na posi¸ca˜o digital L ≥ 1
+exige que a componente de d´ıgitos inferiores satisfa¸ca xL + yL ≥ pL, enquanto a componente
+de d´ıgitos superiores satisfaz xH + yH < pm−L − 1. Como estas condi¸co˜es s˜ao desacopladas,
+
+o nu´mero de pares com carry em L ´e dado pelo produto de escolhas locais:
+
+                                   pL(pL − 1) pm−L(pm−L − 1) pm(pL − 1)(pm−L − 1)
+                 Ncarry(L) =                      ·                     =                                  (23)
+                                           2                     2                  4
+
+Somando sobre todas as posi¸c˜oes L ∈ {1, . . . , m − 1} e simplificando a s´erie geom´etrica
+                 pm−p
+    m−1  pL   =   p−1  ,  deduzimos        diretamente     a  formulac¸˜ao  exata.
+    L=1
+
+    Esta lei combinato´ria exata foi validada computacionalmente com discrepˆancia compat´ıvel
+com zero para mu´ltiplos primos e potˆencias.
+
+4.6 Teorema de Escala Asinto´tica da Valorac¸˜ao Pascal
+
+[Teorema demonstrado]
+
+     Investigamos o comportamento estat´ıstico m´edio do expoente de divisibilidade de um
+
+coeficiente binomial selecionado aleatoriamente no bloco digital pm. Definimos a valorac¸˜ao
+
+m´edia como:                                            Tp(pm)            2Tp(pm)
+                                                                        pm(pm + 1)
+                                           µp(pm) =     pm(pm+1)     =                                     (24)
+
+                                                              2
+
+Demonstramos que a valora¸ca˜o m´edia escala linearmente com a ordem digital m, com um
+
+desvio asint´otico constante que depende unicamente do primo de crivagem p, e com um termo
+
+de erro que decai de forma estritamente exponencial:
+
+                                                                 10
+Figura 4: Valora¸ca˜o p-´adica total acumulada Tp(pm) nas primeiras pm linhas do Triaˆngulo
+de Pascal para mu´ltiplos primos p e expoentes m.
+
+Teorema 7 (Escala Asinto´tica da Valora¸ca˜o Pascal). Seja p um nu´mero primo e m ≥ 1 um
+
+expoente digital. A valora¸c˜ao p-a´dica m´edia µp(pm) dos coeficientes binomiais nas primeiras
+pm linhas do Triaˆngulo de Pascal satisfaz a expans˜ao asint´otica exata:
+
+                              µp(pm)      =     m   −  1  −  p  1   1  +  ϵp(m)                         (25)
+                                                2      2        −
+
+onde o termo de erro ϵp(m) decai de forma estritamente exponencial com a escala do bloco:
+
+                              ϵp(m)   =   (p    −   p+1      +  1)  =  O(p−m)                           (26)
+                                                    1)(pm
+
+Demonstrac¸˜ao. Pelo Teorema de Valora¸ca˜o Acumulada de Pascal, a valora¸ca˜o total ´e:
+
+                         Tp(pm)  =    pm     (m − 1)(pm + 1) − 2(pm − p)                                (27)
+                                       4                                p−1
+
+Dividindo pelo nu´mero total de coeficientes binomiais Ntotal = pm(pm + 1)/2, obtemos:
+
+             µp(pm)       =        2  +  1)  ·  pm     (m − 1)(pm + 1) − 2(pm − p)                      (28)
+                             pm(pm               4                                p−1
+
+µp(pm)    =       1       (m − 1)(pm + 1) − 2(pm − p)                     =  m−1      −       pm − p    (29)
+             2(pm +                                  p−1
+                      1)                                                        2 (p − 1)(pm + 1)
+
+Queremos  expressar   a  valora¸c˜ao  m´edia    na  forma    µp(pm)    =     m  −  1  −    1  + ϵp(m).  Isolamos  o
+                                                                             2     2     p−1
+
+termo de erro ϵp(m):
+
+                             ϵp(m) = µp(pm) −              m1 1                                         (30)
+                                                              −−
+
+                                                           2 2 p−1
+
+                              m−1                   pm − p                m−1 1
+                     ϵp(m) =              − (p − 1)(pm + 1) −                      +                    (31)
+                                 2                                           2        p−1
+
+             1               pm − p             1 pm + 1 − pm + p                             p+1
+ϵp(m) = p − 1         1 − pm + 1         =                                         = (p − 1)(pm + 1)    (32)
+                                            p−1                 pm + 1
+
+Substituindo de volta na expressa˜o para µp(pm), obtemos a fo´rmula exata do teorema.
+
+    Esta lei de escala e o decaimento exponencial do erro foram confirmados numericamente
+para p ∈ {2, 3, 5} at´e expoentes m ∈ {15, 10, 8}, com discrepaˆncia compat´ıvel com zero.
+
+                                                       11
+Figura 5: Valora¸c˜ao p-´adica m´edia µp(pm) e decaimento exponencial do erro ϵp(m) nas pri-
+meiras pm linhas do Triaˆngulo de Pascal para mu´ltiplos primos p e expoentes m.
+
+4.7 Teorema da Soma de Valora¸c˜oes Centrais de Kummer
+
+[Teorema demonstrado]
+
+Investigamos a valora¸ca˜o p-a´dica total (ou nu´mero total de fatores primos com multipli-
+
+cidade) do coeficiente binomial central           2n  :
+                                                  n
+
+                                              2n                2n
+                                          Ω           =        vp n                                      (33)
+                                              n
+                                                         p≤2n
+
+Demonstramos que a valora¸ca˜o central total satisfaz uma identidade exata em termos de
+d´ıgitos e uma lei de escala assint´otica regida pelo crivo de divisores:
+
+Teorema 8 (Soma de Valora¸c˜oes Centrais de Kummer). Seja n ≥ 1 um inteiro. O nu´mero
+
+total  de   fatores  primos  Ω  2n  do coeficiente binomial central          2n      ´e dado exatamente por:
+                                n                                            n
+
+                                    Ω  2n     =          2sp(n) − sp(2n)                                 (34)
+
+                                          n       p≤2n          p−1
+
+E no limite assint´otico n → ∞, a valorac¸˜ao total satisfaz a relac¸a˜o de crivagem:
+
+                     2n                                                              √
+            Ω                = π(2n) − (2 − 2 ln 2)π(n) + (2 − 2 ln 2)π( 2n) + E(n)                      (35)
+                     n
+
+onde o erro relativo converge para zero. Consequentemente, o limite de escala assint´otica ´e
+
+dado por:
+
+                                    lim    Ω  2n  = 2 ln 2 ≈ 1.386294                                    (36)
+                                              n
+
+                                    n→∞ π(n)
+
+Demonstrac¸˜ao. Pela identidade de Legendre, a valora¸ca˜o p-a´dica de um fatorial ´e vp(x!) =
+
+x−sp(x)  .  Substituindo  no  coeficiente    central     2n  =  (2n)!  :
+   p−1                                                   n      (n!)2
+
+    2n      =        vp((2n)!) − 2vp(n!)  =   2n  −   sp(2n) − 2(n        −  sp(n))  =  2sp(n) − sp(2n)  (37)
+vp n                                                         p−1                              p−1
+
+                                                         12
+Somando sobre p ≤ 2n obtemos a identidade exata do teorema√.          2n. Para primos pequenos
+     P√ara o limite assint´otico, dividimos os   primos no limiar
+p  ≤ 2n, a valora¸c√a˜o m´edia acumula como      carries √locais com  peso  ln(2n)  ,  cuja  soma  total  se
+                                                                            2 ln p
+
+comporta como π( 2n). Para primos grandes p > 2n, temos vp ∈ {0, 1}. A valor√a¸ca˜o vale
+1 no intervalo (n, 2n] (contribuindo com π(2n) − π(n) termos), e para o intervalo ( 2n, n] a
+
+condi¸ca˜o vp = 1 equivale `a congruˆencia n mod p ≥ p/2. A decomposic¸˜ao em intervalos revela
+que a condic¸˜ao ´e satisfeita se e somente se p pertence a intervalos do tipo:
+
+                                  p∈     n 2n
+                                              ,         , k≥1                                      (38)
+                                      k + 1 2k + 1
+
+A soma de comprimentos relativos dessas fra¸c˜oes de intervalo de primos ´e:
+
+                          ∞       2      1
+
+                                      −             = 2 ln 2 − 1 ≈ 0.386294                        (39)
+                                  2k + 1 k + 1
+   k=1
+
+                                                                                                        √
+Assim, o nu´mero de primos com carry no intervalo grande ´e (2 ln 2 − 1)(π(n) − π( 2n)). So-
+
+mando as contribui¸co˜es de primos pequenos e grandes, obtemos a f´ormula de crivo. Dividindo
+
+por π(n) e aplicando a assinto´tica π(2n)/π(n) ≈ 2(1 − ln 2/ ln n) a escalas finitas, deduzimos
+
+que a raz˜ao converge para 2 ln 2 com corre¸ca˜o de escala finita dada por 2 ln 2(1 − 1/ ln n).
+
+    Esta lei e a convergˆencia logar´ıtmica lenta foram validadas numericamente at´e n = 20.000
+(ver Figura 6), obtendo erro relativo inferior a 1.2% para a teoria de intervalos e 2.0% para
+a curva log-corrigida.
+
+5 A Densidade de Coeficientes Binomiais Squarefree
+
+[Teorema demonstrado]
+
+   Investigamos a fra¸c˜ao de coeficientes binomiais squarefree nas primeiras N = 2m linhas
+
+do Triaˆngulo de Pascal:
+
+                                      Dsf(2m)    =  Stotal(2m)                                     (40)
+
+                                                     2m(2m+1)
+
+                                                     2
+
+Demonstramos que essa fra¸c˜ao decai exponencialmente para zero a` medida que o tamanho
+
+do triaˆngulo N tende ao infinito, regida por um limitante superior exato determinado pelas
+
+restri¸co˜es digitais de base 2:
+
+Teorema 9 (Densidade Nula de Coeficientes Binomiais Squarefree). A frac¸a˜o de coeficientes
+binomiais squarefree nas primeiras N = 2m linhas do Triaˆngulo de Pascal satisfaz a seguinte
+
+desigualdade para todo m ≥ 1:
+
+                          Dsf(2m) ≤      3m           m−1             2                            (41)
+                                         4       1+             ·
+
+                                                         9       1 + 2−m
+
+No limite assint´otico m → ∞, a densidade converge exponencialmente para zero:
+
+                                         lim Dsf(2m) = 0                                           (42)
+                                         m→∞
+
+                                                 13
+Figura  6:  Soma  de  valora¸co˜es  p-a´dicas  Ω  2n  do coeficiente binomial central em fun¸ca˜o de n,
+                                                  n
+
+comparada com a teoria de intervalos e o limite asinto´tico logar´ıtmico.
+
+                                                      14
+com decaimento governado por:
+
+    Dsf(2m) = O (m · (0.75)m) = O ln N · N log2(3/4) ≈ O ln N · N −0.415                                   (43)
+
+Demonstrac¸a˜o. Um inteiro ´e squarefree se e somente se ele na˜o ´e divis´ıvel por nenhum qua-
+drado perfeito maior que 1. Em particular, ele na˜o pode ser divis´ıvel por 22 = 4. Consequen-
+temente, o nu´mero de coeficientes binomiais squarefree nas primeiras 2m linhas, Stotal(2m), ´e
+limitado superiormente pelo nu´mero de termos n˜ao-divis´ıveis por 4, N4(2m):
+
+                                       Stotal(2m) ≤ N4(2m)                                                 (44)
+
+Pelo Teorema do Carry U´ nico de Kummer (ver Se¸ca˜o 4.1), a contagem N4(2m) vale exata-
+mente 3m(1 + (m − 1)/9). Substituindo na desigualdade e dividindo pelo total de coeficientes
+
+Ntotal = 2m(2m + 1)/2, obtemos a desigualdade do teorema.               Como a base  3           < 1, o limite
+                                                                                     4
+
+da cota superior quando m → ∞ ´e zero, de onde decorre que a densidade de squarefree
+
+binomiais decai para zero a uma taxa na˜o superior a O(ln N · N −0.415).
+
+    Esta lei de limitabilidade e o decaimento exponencial foram validados no experimento
+
+experiments/19 squarefree binomial density.py at´e m = 10 (1024 linhas) (ver Figura 7),
+
+confirmando  que  a  desigualdade  ´e  estrita  para  todo  m  ≥  3  e  a  raza˜o  Stotal (2m )  decresce  esta-
+                                                                                    N4(2m)
+
+velmente (atingindo 10.2% em m = 10) devido ao crivo de divisibilidade de outros primos.
+
+6 Concluso˜es
+
+Investigamos sistematicamente as valora¸co˜es p-a´dicas e a aritm´etica de carries de Kummer
+
+aplicada a coeficientes binomiais. Provamos que a biparti¸ca˜o do coeficiente binomial central
+
+2n  fornece um bloco squarefree Bn que domina a massa assinto´tica do nu´mero, e derivamos
+n
+
+uma identidade exata baseada nessa parti¸ca˜o (o Estimador Super-Chebyshev Recursivo). A
+
+su´ıte de sete teoremas de Kummer-Pascal permitiu mapear as valorac¸˜oes individuais e acu-
+
+muladas sob regras exatas e leis de escala assint´otica. Finalmente, estabelecemos o Teorema
+
+da Densidade Nula, provando que o crivo de divisibilidade quadr´atica de Pascal m´odulo p2
+
+restringe de tal forma os coeficientes binomiais livres de quadrados que sua fra¸c˜ao relativa
+
+converge a zero a uma taxa de O(N −0.415).
+
+Agradecimentos
+
+O autor agradece a`s discuss˜oes enriquecedoras e auditorias anal´ıticas conduzidas pelo agente
+Antigravity (Google DeepMind) durante a consolidac¸˜ao do rigor R4 desta pesquisa.
+
+A Su´ıte de Experimentos Reprodut´ıveis para Kummer
+
+Para garantir a reprodutibilidade dos resultados emp´ıricos, a su´ıte de scripts organizada sob
+experiments/ cont´em:
+
+                                                15
+Figura 7: Densidade de coeficientes binomiais squarefree S(2m)/Ntotal no Triˆangulo de Pascal
+nas primeiras 2m linhas, comparada com o limite superior fractal de carries N4(2m).
+
+                                                          16
+ experiments/05 pascal mod p2.py: Renderiza os fractais sob aritm´etica de Kummer
+  modulo p2 = 4 e avalia suas densidades.
+
+ experiments/06 central binomial factorization.py: Executa a fatora¸c˜ao bipar-
+
+tida do coeficiente central  2n  .
+                             n
+
+ experiments/08 super chebyshev bounds.py: Teste de identidade e reconstru¸ca˜o do
+  Estimador Super-Chebyshev.
+
+ experiments/12 kummer single carry.py: Valida¸c˜ao num´erica do Teorema do Carry
+  U´ nico de Kummer para mu´ltiplos primos.
+
+ experiments/13 kummer general carry.py: Valida¸c˜ao da raz˜ao geral para o limite
+  de carries at´e c = 4.
+
+ experiments/14 kummer row carry.py: Decomposi¸ca˜o exata de carries por linha.
+
+ experiments/15 kummer valuation sum.py: Identidade fechada para a valora¸c˜ao to-
+  tal por linha Sp(n).
+
+ experiments/16 kummer cumulative valuation.py: Valida¸ca˜o da valora¸ca˜o acumu-
+  lada total por bloco digital.
+
+ experiments/17 kummer asymptotic valuation.py: Valida a lei de escala asint´otica
+  da valora¸ca˜o m´edia e o decaimento exponencial do erro.
+
+ experiments/18 kummer central valuation sum.py: Valida a lei de escala 2 ln 2 e a
+  precisa˜o do estimador de carries para o coeficiente central.
+
+ experiments/19 squarefree binomial density.py: Valida a densidade de n´os squa-
+  refree e o limitante fractal de carries.
+
+Referˆencias
+
+[1] Kummer, E. E. (1852). U¨ ber die Erga¨nzungssa¨tze zu den allgemeinen Reciprocit¨atsgeset-
+    zen. Journal fu¨r die reine und angewandte Mathematik, 44, 93-146.
+
+[2] Lucas, E´. (1878). Sur les congruences des nu´meros binomiaux. American Journal of
+    Mathematics, 1(3), 229-232.
+
+[3] Hardy, G. H., & Wright, E. M. (2008). An Introduction to the Theory of Numbers (6th
+    ed.). Oxford University Press.
+
+[4] Wolfram Research, Inc. (2026). “Squarefree”. MathWorld–A Wolfram Web Resource.
+    https://mathworld.wolfram.com/Squarefree.html
+
+                                    17
+

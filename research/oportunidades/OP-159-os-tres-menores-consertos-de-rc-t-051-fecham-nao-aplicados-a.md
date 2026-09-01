@@ -5,7 +5,7 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: residuo-de-conserto
-estado: recusada
+estado: encerrada
 origem: T-051
 papel_alvo: revisor-critico
 criado_em: 2026-08-18

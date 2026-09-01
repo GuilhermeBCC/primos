@@ -5,7 +5,7 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: divergencia-nao-comparada
-estado: recusada
+estado: encerrada
 origem: T-045 (proposta 3 do executor agente-3, encaminhada por agente-5 no parecer RC-T-045)
 papel_alvo: montador-contexto
 criado_em: 2026-08-16

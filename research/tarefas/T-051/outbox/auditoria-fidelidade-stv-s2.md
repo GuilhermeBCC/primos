@@ -84,6 +84,11 @@ das origens: **62.645 bytes**, o mesmo total que a montagem e que T-038 mediram.
 
 > **63 declarações casadas pelo vocabulário de rótulos dentro da janela de 80 linhas,
 > nenhuma promovida.**
+>
+> **Correção (`RC-T-051`, Achado 1, 2026-08-31):** a janela de 80 linhas limita **onde o
+> rótulo é achado**, não **até onde o valor é lido** — um rótulo achado dentro da janela pode
+> ter seu valor resolvido numa linha posterior da mesma cerca (é o caso de `promocao_s512`,
+> abaixo: rótulo na linha 78, valor na linha 81).
 
 Distribuição medida: 19 documentos com 3, `auditoria_promocao_s512_c3_k5_v1` com 4,
 `auditoria_beta_fronteira_degenerada_3f2_U_v1` com 2, `auditoria_split_irred_selberg_j_v1`
@@ -93,11 +98,16 @@ resolveu o `Status:` vazio da linha 78 pelo valor da cerca seguinte (linha 81) e
 `Status: status: PASSOU`. Conferido no preparado e nas linhas 5, 7, 59, 78 e 81 do original
 congelado.
 
-### 4.1 O que o vocabulário **não** vê — três provas medidas nesta execução
+**Reconciliação com o número pré-registrado (`RC-T-051`, Achado 2, 2026-08-31):** `tarefa.md`
+pré-registrava 62 declarações casadas, herdado de `RC-T-038`. T-038 media **62 casadas reais**;
+são **63 aqui**; a nova é `status_global: PASSOU` (L59), que o extrator corrigido passou a ver
+dentro da cerca; a entrada de valor vazio deixou de existir porque L78 foi resolvida por L81.
+
+### 4.1 O que o vocabulário **não** vê — quatro provas medidas nesta execução
 
 O número acima é o que o vocabulário reconheceu, e **só isso**. A origem declara em formas
-que o vocabulário não cobre, e estas três foram lidas linha a linha no congelado
-(`sed -n '<n>p'`):
+que o vocabulário não cobre, e estas quatro foram lidas linha a linha no congelado
+(`sed -n '<n>p'`); ver correção de 2026-08-31 ao final (item 4 e reclassificação do item 2):
 
 1. `auditoria_split_irred_selberg_j_v1.md` — linha **43**: ``` `PASSOU` em 21/21 primos: ```;
    linha **55**: *"O elo split/irredutivel e promovido a **R3** (prova formal em"*. O arquivo
@@ -105,13 +115,26 @@ que o vocabulário não cobre, e estas três foram lidas linha a linha no congel
    **A janela de 80 linhas não é a restrição aqui** — o arquivo inteiro cabe nela. A
    restrição é o **vocabulário de rótulos**, que não reconhece a forma em que este original
    declara;
-2. `diagnostico_traco_cubico_representante_legendre_v1_beta.md` — linha **99**:
-   *"- **Nao promovido a R3:** falta provar o total agregado `-6u_p-6`."*, fora das 3
-   declarações casadas para esse documento;
+2. **(reclassificado em 2026-08-31, `RC-T-051` Explicação rival)** `diagnostico_traco_cubico_representante_legendre_v1_beta.md`
+   — linha **99**: *"- **Nao promovido a R3:** falta provar o total agregado `-6u_p-6`."*,
+   fora das 3 declarações casadas para esse documento. Ao contrário do item 1, aqui **a janela
+   já explica a ausência**: o arquivo tem 113 linhas e L99 fica além das 80 primeiras — não é
+   caso de vocabulário insuficiente, é caso de janela, igual ao item 3 abaixo;
 3. `auditoria_promocao_s512_c3_k5_v1.md` (236 linhas por `split`, 235 por `wc -l`) — linhas
-   **81**, **131**, **135** e **167** (`status: PASSOU`, `Status:`, `status: PASSOU`,
-   `Status:`) são casáveis pelo vocabulário e ficam **além da linha 80**. Aqui a janela
-   **é** a restrição — e é exatamente esta distinção, contra o caso (1), que RC-T-038 cobrou.
+   **131**, **135** e **167** (`Status:`, `status: PASSOU`, `Status:`) são casáveis pelo
+   vocabulário e ficam **além da linha 80**. Aqui a janela **é** a restrição — e é exatamente
+   esta distinção, contra o caso (1), que RC-T-038 cobrou. **(Correção 2026-08-31: a linha 81
+   saiu desta lista — ver nota da §4 sobre a janela limitar onde o rótulo é achado, não até
+   onde o valor é lido; 81 foi consumida para resolver o `Status:` vazio da linha 78, não
+   barrada pela janela.)**
+4. **(acrescentado em 2026-08-31, `RC-T-051` Achado 3)** `auditoria_promocao_s512_c3_k5_v1.md`
+   — linha **58**: `nivel_rigor: R3 de contabilidade global, herdando blocos locais R3`, na
+   mesma cerca 57–60 de onde o extrator levou a linha 59 (`status_global: PASSOU`) para o
+   bloco. O preparado exibe só `"Nivel de rigor: R1 documental com decisao de classificacao."`
+   como rótulo de rigor — aqui o extrator **viu** a linha (leu dentro da mesma cerca) e a
+   descartou; não é caso de vocabulário que não vê, é perda de leitura do bloco. Isolado: é o
+   único caso do lote (varredura de `nivel_rigor|nivel de rigor|rigor` nas 22 origens). O
+   conserto do extrator não é condição deste parecer — é `OP-158`.
 
 ## 5. O caso `auditoria_split_irred_selberg_j_v1` — o zero, e o que ele é
 

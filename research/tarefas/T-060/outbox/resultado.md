@@ -373,6 +373,53 @@ uma imprecisao na descricao do **metodo**, medida e registrada separadamente.
 Cinco de seis sustentam. O genero de defeito de `T-054` secao 5 **reaparece uma vez**, na
 Rota 21, em forma mais fraca (ausencia de lastro, nao contradicao).
 
+### 10.1 Correção — gate de tautologia aplicado Rota a Rota (`OP-166`, 2026-08-31)
+
+**Este parecer não muda o veredito da tabela acima** ("modelo implementado corretamente"
+permanece verdadeiro para as cinco), mas corrige a leitura de "conteúdo empírico" que a §9
+atribuiu às Rotas 16, 17, 18 e 20 ("duas computações genuinamente diferentes... o erro zero
+tem conteúdo"). Medido agora, com o mesmo instrumento que `RC-T-062` usou para validar a
+comparação de `T-062` (avaliar a forma fechada em `p` **composto** e exigir que ela **falhe**
+contra a contagem direta de carries):
+
+- **Rota 16** (`experiments/12_kummer_single_carry.py`; teorema em
+  `16_Rota_Teorema_Carry_Unico_Kummer.md` §2, linhas 25–58): a fórmula fechada
+  `N_{p²}/N_p = 1 + (m−1)(p−1)²/(p+1)²` **não falha** em `p ∈ {4,6,8,9,10}`, `m ∈ {1..4}` —
+  discrepância `0` (até erro de ponto flutuante, `~1e-16`) em todos os 20 pares testados.
+  Reproduzido: `research/evidencias/gate-tautologia-rotas-16-20.py`, bloco "ROTA 16".
+- **Rota 17** (`experiments/13_kummer_general_carry.py`; teorema em
+  `17_Rota_Teorema_Geral_Carries_Kummer.md` §2, linhas 24–56): idem, `0` discrepância em
+  `p ∈ {4,6,8,9}`, `m ∈ {2,3,4}`, `c ∈ {0..3}` — 48 pares testados, todos exatos.
+  Mesmo script, bloco "ROTA 17".
+- **Rota 18** (`experiments/14_kummer_row_carry.py`; teorema em
+  `18_Rota_Teorema_Carry_Linha_Kummer.md` §2–3): `get_row_carry_count` (a forma fechada,
+  transfer-matrix por dígito) contra `get_exact_row_carries` (contagem direta) para
+  `p ∈ {4,6,8,9}`, `n = 0..59`: **0 mismatches** em todos os `k` de cada linha.
+- **Rota 20** (`experiments/16_kummer_cumulative_valuation.py`; teorema em
+  `20_Rota_Teorema_Valoracao_Acumulada_Kummer.md` §2, linha 26): `T_p(p^m)` fechado contra
+  soma direta de carries, `p ∈ {4,6,8,9,10}`, `m ∈ {1..4}`: **igualdade exata** (`match=True`)
+  em todos os 20 pares, inclusive em inteiros grandes (`p=10, m=4`: `69.457.500 = 69.457.500`).
+
+**Por que isto acontece — lido nas quatro demonstrações, não só medido.** Nenhuma das quatro
+provas analíticas usa a primalidade de `p` em passo algum: `S_0 = p(p+1)/2`, `S_1 = S_2 =
+p(p-1)/2` (Rota 16, linhas 32–46) e os fatores locais `f(n_j, c_in, c_out)` (Rota 18, linhas
+29–34) são contagens de dígitos em base `p` genérica — o "Teorema de Kummer" citado nas
+introduções (ex. Rota 16 linha 15–16, Rota 17 linha 15, Rota 20 linha 16) só serve para
+**motivar** a pergunta (traduzir divisibilidade por `p^k` em número de carries, o que exige `p`
+primo), nunca entra na álgebra que conta os pares `(k, n−k)`. As quatro Rotas provam — e o
+gate confirma por medição — uma identidade combinatória de **dígitos em base `b` qualquer**,
+disfarçada de teorema sobre primos. O "erro zero" nelas é garantido pela própria prova, do
+mesmo jeito que o de Rota 19 (Legendre = Kummer, ambas identidades clássicas).
+
+**Consequência para a partilha da §9:** a distinção que a §9 fazia — Rotas 16/17/18/20 com
+conteúdo vs. Rota 19 sem conteúdo — não se sustenta. Das seis Rotas, **nenhuma** sobrevive ao
+gate de tautologia com conteúdo empírico genuíno: 16, 17, 18, 19 e 20 são identidades
+combinatórias/clássicas garantidas a priori (por motivos distintos — base genérica nas quatro
+primeiras, equivalência clássica na quinta), e a Rota 21 não mede nada (§10, já `NAO
+SUSTENTA`). Isto não muda se os scripts implementam fielmente o que os textos declaram — eles
+implementam — nem promove ou retrata nenhum claim do `REGISTRY`; nenhuma das seis Rotas está
+citada como fonte de um `C-NNN` medido nesta tarefa.
+
 ## 11. O que eu NAO medi (criterio de aceitacao 3)
 
 1. **Nao rodei nenhum script.** Proibido pela instrucao secao 9. Tudo aqui e leitura de fonte

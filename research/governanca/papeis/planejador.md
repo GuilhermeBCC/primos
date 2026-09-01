@@ -4,7 +4,7 @@ tipo_documento: governanca.papel
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 criado_em: 2026-08-12
-atualizado_em: 2026-08-31
+atualizado_em: 2026-09-01
 ---
 
 # Papel: planejador
@@ -60,6 +60,17 @@ como está escrita — se ela não se sustenta escrita, não vai se sustentar ex
    de `1e-4` contra passo de `2.6676e-4`, `2.7×` a tolerância inteira). Devolva para
    reformulação com a tolerância em passos da grade, ou exija que quem propõe declare o
    quantum de leitura do instrumento.
+   Quando a tarefa exige **ajuste** (resolver um sistema linear ou não-linear para um vetor de
+   parâmetros), confira que a faixa mínima de amostra declarada garante número de equações
+   `>=` número de parâmetros do ajuste `+` margem — nunca menos, e a tarefa declara o número de
+   parâmetros ao lado da faixa. Faixa mínima que deixa o sistema subdeterminado fecha **por
+   construção** exatamente no nível que a tarefa mais queria decidir, e um executor que
+   cumprisse só o mínimo devolveria "fecha" sem ter medido nada (`OP-351`, medido em `T-095`
+   §6.4: mínimo declarado de 21 primos contra 25 monômios em `k=6`, sistema com posto 21 e
+   excesso `-4`, "FECHA" por subdeterminação; na faixa cheia de 39 primos o veredito se inverte
+   para NÃO FECHA — o mesmo modo de falha que retratou `DOSSIE_C6`). Devolva para reformulação
+   com a faixa mínima recalculada, ou exija que quem propõe declare o número de parâmetros do
+   ajuste.
 3. **O artefato existe ou é produzível?** Tarefa que depende de dado que ninguém tem produz
    relatório sobre a ausência do dado.
 4. **É duplicata?** Busque na fila e nas tarefas concluídas. Duplicata é o modo mais comum de

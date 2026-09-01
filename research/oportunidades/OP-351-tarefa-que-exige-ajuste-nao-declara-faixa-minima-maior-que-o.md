@@ -5,13 +5,13 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: conclusao-alem-da-amostra
-estado: aberta
+estado: encerrada
 origem: T-095 (RES-T-095 secao 6.4, reproduzido pelo critico)
 papel_alvo: planejador
 criado_em: 2026-08-21
 medido_em:
   - research/tarefas/T-095/bundle/arquivos/legacy/labs/sato_tate_vertical_cliques/DOSSIE_C6.md@6700f1b4bd94
-atualizado_em: 2026-08-21
+atualizado_em: 2026-09-01
 ---
 
 # OP-351 — tarefa que exige ajuste nao declara faixa minima maior que o numero de monomios: o minimo de T-095 (21 primos) tem 25 monomios em k=6 e FECHA por subdeterminacao, o mesmo modo de falha das retratacoes do DOSSIE_C6
@@ -54,4 +54,9 @@ Buscado em `research/oportunidades/` por `faixa`, `minimo`, `subdeterminado`, `s
 
 ## Decisão
 
-<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+**Consertado.** Adicionada norma em `research/governanca/papeis/planejador.md`, dentro da
+pergunta 1 ("As seis perguntas antes de aceitar"): quando a tarefa exige ajuste, o planejador
+confere que a faixa mínima de amostra declarada garante equações `>=` parâmetros `+` margem, e
+a tarefa passa a declarar o número de parâmetros ao lado da faixa. Citado o caso medido (`T-095`
+§6.4: mínimo de 21 primos contra 25 monômios em `k=6`, fecha por subdeterminação e inverte para
+NÃO FECHA na faixa cheia de 39 primos), no mesmo estilo dos exemplos já existentes (`OP-330`).

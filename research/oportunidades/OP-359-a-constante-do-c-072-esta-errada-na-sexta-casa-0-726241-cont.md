@@ -4,11 +4,11 @@ tipo_documento: investigacao.oportunidade
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: registro
-estado: aberta
+estado: aceita
 origem: replicacao cega por harness externo (descobrir-algo-novo, claim_cspec_gauss.py e claim_cspec_dedekind.py), 2026-08-21
 destino: lab
 criado_em: 2026-08-24
-atualizado_em: 2026-08-24
+atualizado_em: 2026-09-01
 ---
 
 # OP-359 — a constante do C-072 esta errada na sexta casa: 0,726241 contra 0,7262344 do proprio produto que ele enuncia
@@ -166,4 +166,19 @@ identificou este bug — mas só na quantidade derivada.
 
 ## Decisão
 
-<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+**aceita, bloqueada.** Achado bom e conferido em 2026-09-01: a linha viva de `C-072`
+(`✅ Claims confirmados`, valor `0.726241`, erro declarado `<0.002`) está em
+`fontes-legadas/brain/REGISTRY.md` linhas 69 e 204. Dois bloqueios reais, cada um suficiente
+sozinho:
+
+1. `fontes-legadas/` é escrita exclusiva do dono (`PAPEIS.md` §7) — não é arquivo que este
+   executor pode tocar.
+2. A própria oportunidade pede "retratado ou corrigido" — é retratação/correção direta de
+   claim `C-NNN`, decisão de mérito científico sob a barra de `AGENTS.md` §2.5 (artefato +
+   parecer de mérito do `revisor-critico` distinto do executor + conformidade do
+   `revisor-integrador`), fora do que um executor decide sozinho numa faxina de defeitos.
+
+Não recusada: a matemática já está feita (duas implementações independentes cegas convergem em
+`0,7262344107`, a `0,47σ` do medido contra `2,1σ` do publicado) e o conserto — trocar o número
+na linha do `REGISTRY` e decidir retratar vs. corrigir — é baixo custo assim que alguém com
+autorização (o dono, ou o fluxo `revisor-critico`/`revisor-integrador` sobre `C-072`) executar.

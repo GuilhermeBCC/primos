@@ -8,6 +8,8 @@ classe_defeito: divergencia-nao-comparada
 estado: aberta
 origem: RC-T-135 achado 1 (bloqueante, agente-1, 2026-08-31), reconferido por agente-2 em 2026-09-01
 papel_alvo: diretor
+medido_em:
+  - research/ferramentas/harness/motor.py@b3bc2736
 criado_em: 2026-09-01
 atualizado_em: 2026-09-01
 ---
@@ -16,23 +18,74 @@ atualizado_em: 2026-09-01
 
 ## Oportunidade
 
-<!-- uma frase falseável -->
+A linha `citacoes N conferida(s)` que o driver imprime ao lado de `status plan_found` conta as
+citacoes dos metodos **declarados na entrada**, e o veredito e sobre o **caminho otimo**, que
+costuma usar um subconjunto deles. As duas grandezas nunca foram comparadas, e nada no artefato
+diz que sao diferentes: existe entrada que devolve `plan_found` com `citacoes 2 conferida(s)` e
+**zero** citacoes no unico passo do plano certificado.
+
+Falseavel: se `conferidas` fosse propriedade do caminho, nao existiria `caso.json` com
+`conferidas > 0` e nenhuma referencia `citation:` dentro de `resumo["caminho"]`.
 
 ## Por que vale
 
-<!-- ganho concreto, e o que se perde ao não fazer -->
+O achado 1 de `RC-T-135` e o que impede a integracao de `T-135`, e este registro e o que o
+devolve a fila quando a tarefa vai para `bloqueada`. Sem ele a medicao morre dentro da pasta e
+quem for decompor recomeca do zero.
+
+O defeito e de composicao, nao de conferencia: a conferencia funciona e as tres recusas foram
+reproduzidas. O que nao se sustenta e a conclusao que `T-135` escreve em tres lugares — que
+conferir existencia move o veredito de *"cadeia bem formada"* para *"cadeia bem formada e
+ancorada"*. Ele nao move, porque o numero que viaja ao lado do veredito nao e do caminho que o
+veredito certifica. E o numero e inflacionavel de fora sem custo: basta o `caso.json` carregar
+metodos inalcancaveis com citacoes validas.
+
+**Reconferido por `agente-2` em 2026-09-01, contra a arvore de trabalho limpa no commit
+`b3bc2736`** (que ja inclui a camada de `T-138`, posterior ao `a44d0dce` que o parecer mediu).
+O conserto **nao** entrou:
+
+```
+:526   metodos = [metodo(...) for m in e["metodos"]]   # a ENTRADA
+:528   citacoes = conferir_citacoes(metodos)           # conta sobre a entrada
+:473   for m in metodos:                               # o laco que incrementa `conferidas`
+:562   print(f"citacoes  {citacoes['conferidas']} conferida(s) — ...")   # ao lado do status
+```
+
+`git status --porcelain research/ferramentas/harness/motor.py` devolve vazio, e nenhuma linha do
+arquivo le `resumo["caminho"]` para contar referencias `citation:`.
 
 ## Custo estimado
 
-<!-- ordem de grandeza, e o que a torna cara -->
+Pequeno, e sem dado novo: `resumo()` (`:318`–`:340`) ja monta `caminho[].referencias`. Contar ali
+as que comecam com `citation:` e imprimir dois numeros — conferidas na entrada e conferidas no
+caminho — fecha o achado. O menor conserto e o que o proprio parecer descreve; o custo real esta
+em decidir se `T-135` volta por reescopo (`contexto_pendente`) ou por decomposicao
+(`cancelada` + filha), que e decisao de `diretor`, nao deste registro.
 
 ## Critério de morte
 
-<!-- obrigatório: a medição que faria a tarefa derivada falhar -->
+A tarefa derivada falha se, depois do conserto, existir um `caso.json` que devolva `plan_found`
+com o numero de citacoes do **caminho** maior que zero enquanto `resumo["caminho"]` nao contiver
+nenhuma referencia comecada por `citation:` — ou, no sentido inverso, se os dois numeros
+publicados continuarem indistinguiveis para quem le so a linha do stdout.
 
 ## Busca de duplicata
 
-<!-- o que foi buscado, e o que foi encontrado -->
+Buscado antes de criar: `oportunidades.js listar --estado aberta` filtrado por `T-135`,
+`plan_found` e `caminho`, e `grep -rl "T-135" research/oportunidades/`. Encontradas cinco, e
+nenhuma e este achado:
+
+- `OP-536` (registro) — conferir existencia nao confere **sentido**. Degrau posterior a este:
+  supoe que a citacao ja pertence ao caminho;
+- `OP-537` (registro) — `execucao.schema.md` nao declara a forma `citation:<caminho>#L<a>-L<b>`.
+  E sobre o schema, nao sobre o numero;
+- `OP-538` (defeito) — a prova-contexto de `T-135` declara zero exclusoes com 6 de 6 entradas
+  fora do bundle. E a pergunta 10, sobre o bundle;
+- `OP-546` (registro) — `resumo.json` publica veredito re-derivado e auto-relato lado a lado sem
+  dizer qual e qual. **A mais proxima**, e ainda assim outra: ela e sobre tres campos de
+  *veredito* com duas naturezas; esta e sobre a contagem de *citacoes* pertencer a entrada e nao
+  ao caminho. O conserto de uma nao fecha a outra;
+- `OP-548` (defeito) — preambulo de `outbox/propostas.md`. Sem relacao com o achado.
 
 ## Decisão
 

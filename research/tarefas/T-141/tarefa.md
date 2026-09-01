@@ -35,6 +35,32 @@ O QUE JA ESTA MEDIDO, e nao precisa ser remedido:
   fontes-legadas". A ferramenta que procura artefato citado por claim esta parada pela mesma
   causa.
 
+EMENDA DE 2026-08-31, POSTERIOR A CRIACAO: `OP-545` mediu o que esta tarefa nao sabia, e o numero
+muda o peso da decisao. Varrendo `research/revisoes/` e cruzando cada arquivo de codigo citado
+com `git ls-files`:
+
+| | quantidade |
+|---|--:|
+| pareceres FECHADOS (`resolvida` ou `retirada`) | 25 |
+| ...que citam arquivo de codigo | 21 |
+| **...com pelo menos um arquivo FORA da arvore** | **10 (48%)** |
+
+Nomeados na `OP-545`: `RC-C-020` (`np_cm_transition.cpp`), `RC-C-043`
+(`auditoria_r_crivo.cpp`), `RC-C-097` (`algebraic_hierarchy.py`) e `RC-T-032` (os dois primeiros,
+pelo caminho antigo).
+
+POR QUE ISSO MUDA ESTA TAREFA, e nao e so contexto: como a tarefa foi escrita, a opcao (b) — nao
+recuperar — custava "a linguagem de asercao avalia 5 claims". Com o numero medido, ela custa
+tambem **10 pareceres fechados cujo lastro passa a existir so como blob de commit**, isto e,
+conferivel por arqueologia e nao por terceiro. A conta da opcao (b) tem de incluir os dois lados,
+e antes desta emenda incluia so um.
+
+O QUE CONTINUA VALENDO: consertar esses 10 NAO e desta tarefa. `OP-545` e objeto proprio, com
+criterio de morte proprio — ela morre se for medido que nos 10 casos o argumento do parecer se
+sustenta SEM rodar o artefato, isto e, se a citacao era ilustrativa e nao load-bearing. Esta
+tarefa decide o destino dos ARQUIVOS; aquela decide o que fazer com os PARECERES. Misturar faria
+a decisao de arquitetura carregar um conserto de registro.
+
 O QUE FAZER:
 
 1. MEDIR, e as tres contagens sao o insumo da decisao: (i) quantos artefatos DISTINTOS as
@@ -51,7 +77,10 @@ decisao a tomar, tem perda a registrar.
    (c) **recuperar so o que algum claim cita** — mais estreito que (a), e provavelmente o mais
    barato, mas exige a contagem do item 1 para saber se a diferenca importa.
 
-3. RECOMENDAR, sustentado pelas contagens, e dizer o que a recomendacao deixa em aberto.
+3. RECOMENDAR, sustentado pelas contagens, e dizer o que a recomendacao deixa em aberto. A
+recomendacao tem de pesar OS DOIS custos da opcao (b), pela emenda acima: quantos claims a
+linguagem deixa de avaliar E quantos pareceres fechados ficam sem lastro conferivel. Recomendar
+por um lado so foi o defeito que a emenda corrigiu na propria tarefa.
 
 4. NAO EXECUTAR a recuperacao nesta tarefa. Recuperar do git para dentro da arvore e escrita em
 superficie que o manifesto confere, e o `hash_legado` de `T-136` esta em decisao paralela —
@@ -69,5 +98,5 @@ dois faria a decisao de arquitetura carregar um conserto de registro; nao mexer 
 passaria a dizer; nao decidir o portao de `hash_legado`, que e `T-136`.
 
 CRITERIO DE ACEITACAO: a entrega traz as tres contagens com a lista dos IDs, as tres opcoes com
-custo e consequencia, a recomendacao com o que a sustenta, e o texto exato que as celulas
-`Evidencia` passariam a ter caso a opcao (b) seja escolhida.
+custo e consequencia, a recomendacao com o que a sustenta — pesando os dois custos da opcao (b)
+—, e o texto exato que as celulas `Evidencia` passariam a ter caso a opcao (b) seja escolhida.

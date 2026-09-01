@@ -11,8 +11,8 @@ decididas: 3
 
 # Propostas desta tarefa
 
-> Escrito pelo executor, criado pelo revisor. Cada campo em UMA linha só (`OP-138`); a classe
-> pretendida vai dentro do `porque` (`OP-291`).
+> Escrito pelo executor, criado pelo revisor. Nada aqui existe na fila ate ser
+> confirmado — propor e barato de proposito; admitir e de outro ator.
 
 ### oportunidade: 44% das linhagens nao declaram estado epistemico nem em prosa, e para essas classificar seria atribuir
 - decidido_por: agente-2

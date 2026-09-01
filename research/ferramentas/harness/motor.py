@@ -502,6 +502,15 @@ def conferir_citacoes(metodos: list, raiz: Path | None = None) -> dict:
     """
     base = Path(raiz) if raiz else RAIZ_PROJETO
     quebradas, conferidas = [], 0
+    # OP-554: `citation:<caminho>` SEM `#Lini-Lfim` e ancora de ARQUIVO INTEIRO — o corpus da
+    # camada 1 vira o arquivo todo, e um numero de poucos digitos tem chance alta de aparecer
+    # como substring nele por acaso (medido: 100% dos numeros de 2 digitos em
+    # `research/migracao/propriedade.md`, 193KB). Sem registrar isso em algum lugar da saida,
+    # `resumo.json` afirma `"conferidos": N` sobre uma conferencia que, de fato, foi pulada —
+    # exatamente o modo de falha que o ramo (c) do criterio de morte de T-138 proibe (pular
+    # sem registrar). Nao muda o que e RECUSADO — ancora larga continua sendo aceita, decisao
+    # de escopo separada — so torna a aceitacao NAO-SILENCIOSA.
+    sem_intervalo = []
     # Os trechos lidos aqui alimentam a camada 1 — ler duas vezes o mesmo arquivo seria
     # desperdicio e, pior, abriria espaco para as duas camadas divergirem sobre o que leram.
     trechos: dict = {}
@@ -523,6 +532,7 @@ def conferir_citacoes(metodos: list, raiz: Path | None = None) -> dict:
             conferidas += 1
             texto_arquivo = alvo.read_text(encoding="utf-8", errors="replace")
             if casado.group("ini") is None:
+                sem_intervalo.append({"metodo": m["id"], "caminho": caminho})
                 trechos[m["id"]] = trechos.get(m["id"], "") + texto_arquivo + chr(10)
                 continue
             ini = int(casado.group("ini"))
@@ -544,6 +554,7 @@ def conferir_citacoes(metodos: list, raiz: Path | None = None) -> dict:
     return {"conferidas": conferidas,
             "garante": "arquivo existe e intervalo de linhas cabe nele",
             "nao_garante": "que a linha citada sustente o efeito declarado",
+            "sem_intervalo": sem_intervalo,
             "_trechos": trechos}
 
 
@@ -583,6 +594,18 @@ def main(argv=None) -> int:
     escreve(saida / "entrada" / "problema.json", prob)
     escreve(saida / "entrada" / "contrato.json", contr)
     r = resumo(rel, custo)
+    # OP-553: `citacoes['conferidas']` conta sobre a ENTRADA (todo metodo declarado em
+    # `caso.json`), mas o veredito e sobre o CAMINHO OTIMO — que costuma usar so um
+    # subconjunto dos metodos declarados. As duas grandezas nunca tinham sido comparadas:
+    # media-se "cadeia bem formada e ancorada" com o numero errado, e o numero da entrada e
+    # inflacionavel de fora sem custo (basta declarar metodo inalcancavel com citacao valida).
+    # `r["caminho"]` (de `resumo()`, linha ~335) ja tem so as referencias dos passos do
+    # caminho certificado; contar aqui quantas comecam com `citation:` da a grandeza que o
+    # veredito de fato carrega.
+    citacoes_no_caminho = sum(
+        1 for passo in r["caminho"] for ref in (passo.get("referencias") or [])
+        if str(ref).startswith("citation:")
+    )
     # OP-546: tres campos de veredito, duas naturezas. `auditor` roda em SUBPROCESSO e re-deriva
     # do spec/relatorio (`audita()`, sem ver disco); `citacoes`/`numeros` rodam na porta, leem o
     # disco e ninguem os re-confere — sao auto-relato do proprio driver, verdadeiro e util, mas
@@ -591,7 +614,12 @@ def main(argv=None) -> int:
     r["auditor"] = {"codigo": codigo, "veredito": veredito, "verificado_por": "auditor"}
     # O veredito CARREGA o fato: um `plan_found` que nao diz que as citacoes foram
     # conferidas nao vale mais que o de ontem.
-    r["citacoes"] = {**citacoes, "verificado_por": "driver"}
+    r["citacoes"] = {
+        **citacoes,
+        "no_caminho": citacoes_no_caminho,
+        "nao_garante_no_caminho": "que a linha citada sustente o efeito declarado; e que numero de citacoes no caminho seja o mesmo que na entrada — a entrada pode declarar metodo que o caminho otimo nao usa",
+        "verificado_por": "driver",
+    }
     r["numeros"] = {**numeros, "verificado_por": "driver"}
     escreve(saida / "saida" / "resumo.json", r)
     (saida / "relatorio.json").write_text(
@@ -602,7 +630,8 @@ def main(argv=None) -> int:
     print(f"search_exhaustive {r['search_exhaustive']}   {r['termination_reason']}")
     print(f"passos            {r.get('atomic_steps')}")
     print(f"toca_conjectural  {r['toca_conjectural']}")
-    print(f"citacoes          {citacoes['conferidas']} conferida(s) — {citacoes['nao_garante']} NAO e conferido")
+    ancora_larga = f", {len(citacoes['sem_intervalo'])} citacao(oes) sem #L (ARQUIVO INTEIRO como corpus, camada 1 nao confia)" if citacoes["sem_intervalo"] else ""
+    print(f"citacoes          {citacoes['conferidas']} conferida(s) na ENTRADA, {citacoes_no_caminho} no CAMINHO certificado{ancora_larga} — {citacoes['nao_garante']} NAO e conferido")
     escapado = f", {len(numeros['escapes'])} metodo(s) com escape declarado" if numeros["escapes"] else ""
     print(f"numeros           {numeros['conferidos']} conferido(s) (>= {numeros['limiar_digitos']} digitos){escapado}")
     print(f"obstaculos        {len(r.get('blocking_frontier') or [])}")

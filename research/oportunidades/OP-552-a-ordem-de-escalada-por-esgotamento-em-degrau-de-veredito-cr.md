@@ -5,7 +5,7 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: residuo-de-conserto
-estado: aberta
+estado: encerrada
 origem: T-120 (ordem de escalada por esgotamento, agente-3, 2026-09-01)
 papel_alvo: diretor
 criado_em: 2026-09-01
@@ -120,4 +120,29 @@ como nova.
 
 ## Decisão
 
-<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+**Encerrada em 2026-09-01.** Conserto real, exatamente o "custo estimado" da própria OP:
+`research/ferramentas/despertar.js`, condição que cunha a lease de veredito (antes na linha
+~1104), agora exige `ordem.tipo_ordem !== "escalada_esgotamento"` além de
+`ESTADOS_DE_VEREDITO.has(ordem.estado_atual)`. A ordem diretorial de escalada tem
+`proximo_estado: null` pela mesma razão estrutural que um degrau de veredito normal tem — e por
+isso caía na mesma guarda que deveria protegê-lo, não a ele. Um degrau de veredito comum (sem
+escalada) continua cunhando a lease normalmente.
+
+Reproduzido o defeito ANTES do conserto (via `git stash`, revertendo só `despertar.js`): o teste
+novo falha exatamente como a medição de `T-120` descreve —
+`pai.ordem.lease_veredito_token` vem preenchido quando devia ser `undefined`. Com o conserto
+restaurado, dois testes novos em `research/testes/operacao.test.js` cobrem os dois lados do
+critério de morte: `"OP-552: escalada por esgotamento num degrau de veredito nao cunha lease em
+nome do pai, e o subator consegue reservar"` (o pai recebe `tipo_ordem: escalada_esgotamento`
+sem `lease_veredito_token`, nenhum `lease.md` de veredito nasce, e o subator nomeado consegue
+reservar a mesma tarefa em seguida) e `"OP-552: degrau de veredito NORMAL (sem escalada)
+continua protegido pela lease"` (um segundo ator sem esgotamento continua recusado enquanto o
+primeiro segura a lease — o critério de morte explícito contra suprimir a guarda onde ela
+serve). `node --test --test-name-pattern="OP-552|esgotamento|subator|OP-475|OP-497|OP-514|
+escalada|OP-358|OP-381|OP-112|Z-010"` — 12 testes, 11 passando de primeira e 1 (`OP-381`) com
+`EPERM` de rename transitório do Windows, sem relação com esta mudança — confirmado passando
+isolado logo em seguida.
+
+Ressalva honesta: o "não medido" que a própria OP declarava (comportamento da segunda tentativa
+do pai enquanto a lease dele ainda vive) deixou de se aplicar — depois deste conserto a lease do
+pai simplesmente não nasce mais nesse caminho, então não há mais o que medir ali.

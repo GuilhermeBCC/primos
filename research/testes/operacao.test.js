@@ -1563,6 +1563,58 @@ test("OP-540: metodo() nao descarta campo desconhecido do caso.json em silencio"
   assert.equal(escapeConhecido.code, 0, "campo conhecido nao pode disparar CAMPO_DESCONHECIDO");
 });
 
+test("OP-553: citacoes conferidas na entrada e no caminho sao numeros distintos, e resumo.json os separa", (t) => {
+  // `citacoes.conferidas` conta sobre TODO metodo declarado no caso.json (a entrada); o
+  // veredito e sobre o caminho otimo, que pode usar so um subconjunto. Reproduzido: um
+  // segundo metodo, declarado e com citacao valida, cujo efeito nao alimenta o destino —
+  // o caminho certificado usa so o primeiro, mas ate este conserto o numero impresso ao
+  // lado de `plan_found` contava os dois.
+  const { spawnSync } = require("node:child_process");
+  const raiz = path.resolve(__dirname, "..", "..");
+  const motor = path.join(raiz, "research", "ferramentas", "harness", "motor.py");
+  const dir = temporaryRoot(t);
+
+  const sonda = spawnSync("python", ["--version"], { encoding: "utf8" });
+  if (sonda.status !== 0) {
+    t.diagnostic("python indisponivel: OP-553 nao exercitada nesta maquina");
+    return;
+  }
+
+  const caso = {
+    enunciado: "teste OP-553: metodo declarado mas nao usado no caminho",
+    corpus: ["P0: origem declarada."],
+    metodos: [
+      {
+        id: "usado", rotulo: "passo usado",
+        pre: ["P0: origem declarada."],
+        efeitos: ["P1: destino alcancado."],
+        evidencia: ["citation:AGENTS.md#L1-L5"],
+      },
+      {
+        id: "nao_usado", rotulo: "passo irrelevante",
+        pre: ["P0: origem declarada."],
+        efeitos: ["P9: irrelevante para o destino."],
+        evidencia: ["citation:AGENTS.md#L6-L10"],
+      },
+    ],
+    destino: "Alcancar o destino.",
+    criterio: "P1: destino alcancado.",
+    dimensoes: ["teste"],
+  };
+  const arquivo = path.join(dir, "caso.json");
+  fs.writeFileSync(arquivo, JSON.stringify(caso), "utf8");
+  const r = spawnSync("python", [motor, arquivo, "--saida", path.join(dir, "out")], { encoding: "utf8" });
+  assert.equal(r.status, 0, `${r.stdout || ""}${r.stderr || ""}`);
+  const saida = `${r.stdout || ""}${r.stderr || ""}`;
+  assert.match(saida, /citacoes\s+2 conferida\(s\) na ENTRADA, 1 no CAMINHO certificado/, "stdout tem de mostrar os dois numeros, nao so o da entrada");
+
+  const resumo = JSON.parse(fs.readFileSync(path.join(dir, "out", "saida", "resumo.json"), "utf8"));
+  assert.equal(resumo.citacoes.conferidas, 2, "a entrada declarou duas citacoes validas");
+  assert.equal(resumo.citacoes.no_caminho, 1, "o caminho certificado usa so uma delas");
+  assert.equal(resumo.caminho.length, 1, "o plano tem um passo so");
+  assert.ok(!resumo.caminho.some((passo) => (passo.referencias || []).some((ref) => ref.includes("nao_usado"))), "o metodo nao usado nao pode aparecer no caminho");
+});
+
 test("OP-546: resumo.json nomeia quem verificou cada veredito, auditor ou driver", (t) => {
   // `citacoes`/`numeros` leem disco na PORTA e ninguem re-confere; `auditor` roda em SUBPROCESSO
   // e re-deriva do spec/relatorio. Duas naturezas com a mesma aparencia no artefato ate este
@@ -3453,6 +3505,70 @@ test("OP-158: transcreve nivel_rigor e status_global declarados dentro da mesma 
   assert.ok(achados.includes("status_global: PASSOU"));
   assert.ok(achados.includes("Status: status: PASSOU"), "a quinta declaracao nao pode ser expulsa pelo novo rotulo");
   assert.ok(!achados.includes("Status do resultado:"), "rotulo vazio nao deve reaparecer");
+});
+
+test("OP-552: escalada por esgotamento num degrau de veredito nao cunha lease em nome do pai, e o subator consegue reservar", async (t) => {
+  // Medido em T-120: `--reservar` do PAI cunhava `lease_veredito` em seu proprio nome porque a
+  // condicao de 1104 so olhava `ESTADOS_DE_VEREDITO.has(estado_atual)`, nunca `tipo_ordem`. A
+  // ordem de escalada tem `proximo_estado: null` pela MESMA razao que um degrau de veredito
+  // normal tem — e ai a lease nascia, e era ela mesma que recusava o subator que a ordem
+  // mandou cunhar para aquele degrau.
+  const raiz = temporaryRoot(t);
+  const root = path.join(raiz, "tarefas");
+  await entregar(root, "T-820", "tarefa em degrau de veredito esgotado", "executor-820");
+  await transitionTask(root, "T-820", "em_revisao", { reason: "abre merito", ator: "critico-820" });
+  escreverParecer(raiz, "T-820", { ator: "critico-820" });
+  await transitionTask(root, "T-820", "em_conformidade", { reason: "fecha merito", ator: "critico-820" });
+
+  // Dois atores distintos barrados no MESMO estado (separacao), na visita corrente —
+  // sintetizado direto no ledger, no mesmo padrao que o teste de esgotamento acima usa.
+  fs.writeFileSync(path.join(root, "T-820", "tentativas.jsonl"), [
+    JSON.stringify({ ator: "agente-1", estado: "em_conformidade", recusa: true }),
+    JSON.stringify({ ator: "agente-2", estado: "em_conformidade", recusa: true }),
+    "",
+  ].join("\n"));
+
+  // O PAI, que esta ENTRE os barrados, reserva: a ordem tem de ser a escalada diretorial, e
+  // ela NAO pode cunhar lease de veredito em nome dele — e o defeito que fazia o subator ser
+  // recusado pela lease do proprio pai.
+  const pai = await despertar({ root, ator: "agente-1", reservar: true });
+  assert.equal(pai.ordem.tarefa, "T-820");
+  assert.equal(pai.ordem.papel, "diretor");
+  assert.equal(pai.ordem.proximo_estado, null);
+  assert.equal(pai.ordem.tipo_ordem, "escalada_esgotamento");
+  assert.equal(pai.ordem.lease_veredito_token, undefined, "a ordem de escalada nao pode cunhar lease de veredito em nome do pai");
+  assert.ok(!fs.existsSync(path.join(root, "T-820", "lease", "veredito")), "nenhum lease.md de veredito pode nascer deste --reservar");
+
+  // O SUBATOR que a ordem manda cunhar reserva a MESMA tarefa: antes do conserto, a lease do
+  // pai (que nao deveria existir) recusava com "veredito em curso por agente-1".
+  const subator = pai.ordem.subator;
+  assert.ok(subator, "a ordem de escalada tem de nomear o subator a cunhar");
+  const filho = await despertar({ root, ator: subator, tarefa: "T-820", reservar: true });
+  assert.ok(filho.ordem, "o subator tem de conseguir reservar a tarefa que a propria ordem do pai mandou destravar");
+  assert.equal(filho.ordem.tarefa, "T-820");
+  assert.ok(!filho.recusadas.some((x) => x.id === "T-820" && /veredito em curso/.test(x.motivo)), "nao pode ser recusado pela lease que o proprio pai nao deveria ter cunhado");
+});
+
+test("OP-552: degrau de veredito NORMAL (sem escalada) continua protegido pela lease", async (t) => {
+  // A guarda que este conserto remove e so para `tipo_ordem: escalada_esgotamento`. Um
+  // segundo ator tentando o MESMO degrau de veredito, sem esgotamento, ainda tem de ser
+  // recusado pela lease do primeiro — senao dois atores julgam o mesmo merito ao mesmo tempo.
+  const raiz = temporaryRoot(t);
+  const root = path.join(raiz, "tarefas");
+  await entregar(root, "T-821", "tarefa em degrau de veredito normal", "executor-821");
+  await transitionTask(root, "T-821", "em_revisao", { reason: "abre merito", ator: "critico-diferente" });
+  escreverParecer(raiz, "T-821", { ator: "critico-diferente" });
+
+  const primeiro = await despertar({ root, ator: "critico-a", reservar: true });
+  assert.equal(primeiro.ordem.tarefa, "T-821");
+  assert.notEqual(primeiro.ordem.tipo_ordem, "escalada_esgotamento");
+  assert.ok(primeiro.ordem.lease_veredito_token, "degrau normal continua cunhando a lease");
+
+  const segundo = await despertar({ root, ator: "critico-b" });
+  assert.ok(
+    segundo.recusadas.some((x) => x.id === "T-821" && /veredito em curso/.test(x.motivo)) || (segundo.ordem && segundo.ordem.tarefa !== "T-821"),
+    "um segundo ator nao pode julgar o mesmo merito enquanto a lease do primeiro estiver viva",
+  );
 });
 
 test("esgotamento: nao esconde a fila servivel, chega ao diretor e nao se realimenta", async () => {

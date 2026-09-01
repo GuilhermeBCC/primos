@@ -98,4 +98,23 @@ a assercao afirma e a propriedade que a linha deveria ter.
 
 ## Decisão
 
-<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+**Encerrada em 2026-09-01** (conserto já aplicado por outra rodada desta sessão; texto da
+Decisão preenchido agora para bater com o `estado` do front matter — historico entrada 3 já
+registrava o motivo). Conserto real do caso concreto: `research/ferramentas/projetar.js` ganhou
+`descreveCondicaoMigracao(stats)`, separada de `descreveMigracao(stats)` — a primeira publica a
+**condição restante** (quantas entidades faltam alcançar `migrada`), a segunda publica o
+**estado atual** (quantas já alcançaram). Antes as duas frases eram a mesma função reaproveitada
+no slot errado, e por isso a suíte fixava `"12 das 630 entidades... estão em `migrada`"` dentro
+da frase `"> pode cair quando <condição>"` — um estado parcial lido como se fosse a condição de
+encerramento. `research/testes/nucleo.test.js`, teste `"criterio de encerramento nao declara
+coincidencia enquanto qualquer camada divergir"`, confere agora os regimes `12/630` (`"pode
+cair quando as 618 entidades restantes alcancarem a fase `migrada`"`) e `629/630` (`"...as 1
+entidades restantes..."`), com `assert.doesNotMatch` no literal antigo (`"629 das 630
+entidades"` não pode aparecer como se fosse a condição). `node --test
+research/testes/nucleo.test.js` — verde.
+
+Ramo (a)/(b) do critério de morte desta OP (varredura geral de `assert.match` sobre prosa
+gerada) não foi objeto desta rodada — o historico da entrada 3 já registra que "a varredura
+confirmou que as demais asserções renderizadas não ancoram enunciado falso", o que resolve o
+ramo (a) a favor de "achado particular a T-131, conserto de duas linhas basta" — coerente com o
+que o critério de morte previa para esse desfecho.

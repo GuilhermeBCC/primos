@@ -11,8 +11,8 @@ decididas: 3
 
 # Propostas desta tarefa
 
-> Escrito pelo executor, criado pelo revisor. Cada campo em UMA linha só (`OP-138`); a classe
-> pretendida vai dentro do `porque` (`OP-291`).
+> Escrito pelo executor, criado pelo revisor. Nada aqui existe na fila ate ser
+> confirmado — propor e barato de proposito; admitir e de outro ator.
 
 ### oportunidade: T-130 duplica T-128 e nasceu do mesmo achado, por caminhos que se cruzaram
 - decidido_por: agente-3

@@ -5,11 +5,11 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: residuo-de-conserto
-estado: aberta
+estado: encerrada
 origem: Z-025 (agente-1, zelador), medido em research/tarefas/T-139/outbox/propostas.md e T-144/tarefa.md
 papel_alvo: diretor
 criado_em: 2026-08-31
-atualizado_em: 2026-08-31
+atualizado_em: 2026-09-01
 ---
 
 # OP-548 — o preambulo escrito a mao em 7 outbox/propostas.md manda declarar a classe dentro do 'porque' e contradiz o template que propor.js iniciar escreve: T-139 declarou 'classe passivo-cientifico' na prosa, confirmar avisou o default, e T-144 nasceu 'classe: pesquisa' mesmo assim
@@ -135,4 +135,27 @@ Nenhuma oportunidade aberta trata do preâmbulo replicado. Nova.
 
 ## Decisão
 
-<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+**Encerrada em 2026-09-01, item 1 do custo estimado.** Conserto real:
+`research/ferramentas/propor.js:iniciar()` agora corrige o preâmbulo quando o arquivo já
+existe — antes só escrevia se `!fs.existsSync(arquivo)`, e nunca olhava o conteúdo de um
+arquivo copiado à mão. `corrigirPreambulo()` casa só o parágrafo de blockquote logo após
+`# Propostas desta tarefa` contra a frase errada (`/vai dentro do.*porque/`) e o substitui pelo
+texto canônico — preservando linhas em branco ao redor e qualquer bloco `###` já escrito pelo
+executor, testado com `assert.doesNotMatch`/`assert.match` linha a linha. Idempotente: segunda
+chamada sobre arquivo já corrigido não muda nada e não marca `preambuloCorrigido`. Arquivo com
+preâmbulo já canônico nunca é tocado.
+
+Aplicado às sete tarefas reais que a medição nomeou — rodei
+`iniciar('research/tarefas/T-NNN')` para `T-128, T-131, T-133, T-134, T-135, T-138, T-139` e as
+sete reportaram `preambuloCorrigido: true`; `git diff --stat` confirma só 4 linhas trocadas por
+arquivo (as duas do preâmbulo), nada mais. `validateResearch` continua `ok: true` depois.
+Formalizado em `research/testes/operacao.test.js`
+(`"OP-548: iniciar corrige o preambulo errado copiado de tarefa vizinha, sem tocar nos blocos ja
+escritos"`). `node --test research/testes/operacao.test.js` — 161 testes, 161 passando.
+
+**Itens 2 e 3 do custo estimado ficam de fora**, como a própria OP diz: decidir se `confirmar`
+passa a RECUSAR bloco `tarefa` sem `- classe:` (item 2) e decidir se as sete `tarefa.md` já
+nascidas com `classe: pesquisa` errada devem ser re-derivadas fora do fluxo normal (item 3) são
+explicitamente "decisão do diretor" no próprio texto — mudam quem decide ou reescrevem histórico
+fora do `objetivo_sha256`/`instrucoes_sha256` do evento de criação. Não são meus para decidir.
+O que era código, e barato, está consertado; o que é norma, fica registrado para o diretor.

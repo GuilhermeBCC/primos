@@ -11,8 +11,8 @@ decididas: 3
 
 # Propostas desta tarefa
 
-> Escrito pelo executor, criado pelo revisor. Cada campo em UMA linha só (`OP-138`); a classe
-> pretendida vai dentro do `porque` (`OP-291`).
+> Escrito pelo executor, criado pelo revisor. Nada aqui existe na fila ate ser
+> confirmado — propor e barato de proposito; admitir e de outro ator.
 
 ### tarefa: reabrir o lote de oito claims de F-09 agora que a citacao e conferida
 - decidido_por: agente-1

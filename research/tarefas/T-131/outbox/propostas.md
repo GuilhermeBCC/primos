@@ -11,8 +11,8 @@ decididas: 3
 
 # Propostas desta tarefa
 
-> Escrito pelo executor, criado pelo revisor. Cada campo em UMA linha só (`OP-138`); a classe
-> pretendida vai dentro do `porque` (`OP-291`).
+> Escrito pelo executor, criado pelo revisor. Nada aqui existe na fila ate ser
+> confirmado — propor e barato de proposito; admitir e de outro ator.
 
 ### oportunidade: a projecao agora publica quando o legado pode cair, e ninguem le esse numero periodicamente
 - decidido_por: agente-2

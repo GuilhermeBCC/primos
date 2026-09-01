@@ -5,7 +5,7 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: divergencia-nao-comparada
-estado: aberta
+estado: encerrada
 origem: RC-T-135 achado 1 (bloqueante, agente-1, 2026-08-31), reconferido por agente-2 em 2026-09-01
 papel_alvo: diretor
 medido_em:
@@ -89,4 +89,34 @@ nenhuma e este achado:
 
 ## Decisão
 
-<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+**Encerrada em 2026-09-01, o menor conserto que o próprio achado descreveu.**
+`research/ferramentas/harness/motor.py`: `resumo()` já monta `r["caminho"]` só com as
+referências dos passos do plano certificado; `main()` agora conta, a partir daí,
+`citacoes_no_caminho` (quantas referências do caminho começam com `citation:`) e publica os
+**dois** números — `resumo.json.citacoes.conferidas` (entrada) e
+`resumo.json.citacoes.no_caminho` (caminho) — mais um novo `nao_garante_no_caminho` explicando
+por que podem divergir. O stdout ao lado do `status` também mudou, de `"citacoes N
+conferida(s)"` (ambíguo sobre qual grandeza) para `"citacoes N conferida(s) na ENTRADA, M no
+CAMINHO certificado"`.
+
+Reproduzido o cenário exato que o achado descreve: um `caso.json` com dois métodos declarados,
+citação válida nos dois, mas só um alcançável pelo destino — `resumo.json` agora mostra
+`conferidas: 2, no_caminho: 1`, e o stdout imprime `"2 conferida(s) na ENTRADA, 1 no CAMINHO
+certificado"`. Formalizado em `research/testes/operacao.test.js`
+(`"OP-553: citacoes conferidas na entrada e no caminho sao numeros distintos, e resumo.json os
+separa"`), que confere os dois números, o stdout, e que o método não usado não aparece no
+caminho. `node --test` sobre os testes de harness — 5 testes, 5 passando.
+
+**O que fica fora, como a própria OP já separava:** decidir se `T-135` volta por reescopo
+(`contexto_pendente`) ou por decomposição (`cancelada` + filha) é `papel_alvo: diretor` — não
+toquei no estado de `T-135` nem em `RC-T-135`. O conserto de código que este achado pedia para
+"devolver a medição à fila" está feito; a decisão sobre o destino da tarefa continua do
+diretor.
+
+**Nota para quem reavaliar `RC-T-135`:** conferi a severidade de cada achado desse parecer —
+achado 1 (este, o objeto de `OP-553`) é o **único** `bloqueante`; os achados 2, 3 são `maior` e
+4, 5 são `menor`. O conserto acima é literalmente o "menor conserto" que o próprio achado 1
+descreveu, palavra por palavra ("contar ali as referências que começam com `citation:` e
+imprimir os dois números"). Não resolvo `RC-T-135` eu mesmo — reavaliar parecer não é ato de
+quem consertou — mas registro aqui, para quem tiver essa autoridade, que a causa do único achado
+bloqueante está corrigida e testada.

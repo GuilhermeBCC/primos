@@ -5,10 +5,10 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: residuo-de-conserto
-estado: aberta
+estado: encerrada
 origem: T-120
 criado_em: 2026-08-31
-atualizado_em: 2026-08-31
+atualizado_em: 2026-09-01
 ---
 
 # OP-551 — sete oportunidades OP-321 OP-326 OP-330 OP-334 OP-337 OP-339 e OP-342 estao com digest fora do protocolo e o preflight avisa em toda rodada sem que nada as reclame
@@ -77,4 +77,25 @@ nenhuma aberta sobre estes sete arquivos. Listada a fila de zeladoria inteira (`
 
 ## Decisão
 
-<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+**Encerrada em 2026-09-01.** Já consertado por outra rodada desta mesma sessão antes de eu
+chegar a esta OP — confirmado agora, não presumido: `node research/ferramentas/historico.js
+deriva` devolve **`0 arquivo(s) mudaram fora do protocolo`** para o repositório inteiro. Os
+sete `.log.md` (`OP-321`, `OP-326`, `OP-330`, `OP-334`, `OP-337`, `OP-339`, `OP-342`) têm todos
+uma entrada datada de 2026-09-01, papel `planejador`, dizendo *"conserto real aplicado em
+2026-08-31, histórico completado em 2026-09-01... registro de histórico que faltou por
+watchdog do agente ter parado a rodada"* — e o digest de cada entrada bate exatamente com o
+`digest atual` que este achado tinha registrado como divergente (`e7ead1f55f9e`, `6e84726e3a4d`,
+`92fcd1874003`, `1218dcca1103`, `77f69f0b74a8`, `3fd839a93130`, `b79db3610e3d`), confirmando que
+a correção fechou o mesmo gap medido aqui, não outro.
+
+A causa que este achado nomeia — *"o document foi editado e ninguém registrou por quê"* — está
+descrita, caso a caso, nas entradas anteriores de cada `.log.md` (ex.: `OP-330` e `OP-337`
+ganharam regra nova em `research/governanca/papeis/planejador.md`; `OP-334` e `OP-326`
+confirmaram que o conserto pedido já existia no corpus; `OP-342` teve o próprio critério de
+morte disparado). Nenhum dos sete virou "carimbo sem causa" — o risco que o `custo estimado`
+desta OP avisava.
+
+A discrepância secundária entre `historico.js deriva` (7) e o preflight (6 avisos, faltando
+`OP-342`) não foi investigada isoladamente: como os dois agora concordam em zero, não há mais
+objeto vivo para medir qual ferramenta contava errado — se a divergência reaparecer com drift
+novo, é achado novo, não este.

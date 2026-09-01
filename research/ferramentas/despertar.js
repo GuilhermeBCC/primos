@@ -1101,7 +1101,13 @@ async function despertar(options = {}) {
       }
     }
     if (ordem.tarefa && !ordem.proximo_estado) {
-      if (ESTADOS_DE_VEREDITO.has(ordem.estado_atual) && !ordem.lease_veredito_token) {
+      // OP-552: escalada_esgotamento tambem chega aqui com `proximo_estado: null` (a ordem e
+      // diretorial, nao um julgamento do proprio pai) — sem esta exclusao, o `--reservar` do
+      // PAI cunhava a lease de veredito em nome dele, e essa mesma lease e o que recusa o
+      // subator que a ordem manda cunhar para aquele degrau: a escalada nunca terminava.
+      // Degrau de veredito NORMAL continua protegido, porque a condicao so muda para o tipo
+      // que a propria ordem diretorial se autodeclara.
+      if (ordem.tipo_ordem !== "escalada_esgotamento" && ESTADOS_DE_VEREDITO.has(ordem.estado_atual) && !ordem.lease_veredito_token) {
         const tarefa = listTasks(root).find((t) => t.id === ordem.tarefa);
         try {
           const directory = path.resolve(PROJECT_ROOT, root, tarefa.id);

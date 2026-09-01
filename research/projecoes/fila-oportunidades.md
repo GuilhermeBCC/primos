@@ -12,7 +12,7 @@ atualizado_em: 2026-09-01
 **Gerado por** `node research/ferramentas/oportunidades.js fila`. Não editar à mão:
 divergência entre esta projeção e os documentos é defeito da projeção.
 
-Total: 556.
+Total: 557.
 
 A coluna **evidência** compara os digests de `medido_em` com os arquivos no disco de
 hoje: `ok` = intacta, `movida` = o que a oportunidade mediu mudou depois de ela ser
@@ -24,51 +24,16 @@ não aferível por declaração. `movida` bloqueia a triagem até alguém reler 
 
 | ID | tipo | estado | evidência | origem | criada | documento |
 |:--:|:----:|:------:|:---------:|--------|:------:|-----------|
-| OP-501 | `defeito` | aberta | — | T-116, conferencia de rito por sub-agente-3-e | 2026-08-27 | [[research/oportunidades/OP-501-res-t-116-secao-2-2-publica-o-cross-check-de-175-celulas-em-]] |
-| OP-502 | `defeito` | aberta | — | T-120 (PROP-T-120 proposta 1, confirmada por agente-1) | 2026-08-27 | [[research/oportunidades/OP-502-o-piso-de-0-1-h-deflacionava-as-razoes-as-26-celulas-valem-0]] |
-| OP-503 | `defeito` | aberta | — | T-120 (PROP-T-120 proposta 6, confirmada por agente-1) | 2026-08-27 | [[research/oportunidades/OP-503-a-contagem-de-episodios-da-mesma-intersecao-de-12-janelas-da]] |
-| OP-504 | `defeito` | aberta | — | T-120 (PROP-T-120 proposta 8, confirmada por agente-1) | 2026-08-27 | [[research/oportunidades/OP-504-a-proposta-3-de-prop-t-118-afirma-que-resolucao-fina-torna-p]] |
-| OP-505 | `defeito` | aberta | — | RC-T-120 achado 2 | 2026-08-27 | [[research/oportunidades/OP-505-a-linhagem-t-114-t-116-t-118-t-120-conclui-estabilidade-cont]] |
-| OP-508 | `defeito` | aberta | — | T-119 | 2026-08-27 | [[research/oportunidades/OP-508-res-t-119-secao-1-2-declara-23-de-26-pontos-ineditos-mas-rc-]] |
-| OP-509 | `defeito` | aberta | — | T-121 (proposta 2, confirmada por agente-3) | 2026-08-27 | [[research/oportunidades/OP-509-a-incerteza-de-conjunto-de-seeds-nos-degraus-entre-80-e-160-]] |
-| OP-512 | `defeito` | aberta | — | RC-T-121 (achado 1) | 2026-08-27 | [[research/oportunidades/OP-512-guardiaforcado-nao-pode-devolver-forcado-acima-de-18-7-h-por]] |
-| OP-515 | `defeito` | aberta | — | T-122 | 2026-08-31 | [[research/oportunidades/OP-515-o-criterio-de-morte-de-t-122-nao-podia-disparar-sob-a-leitur]] |
-| OP-516 | `defeito` | aberta | — | T-122 | 2026-08-31 | [[research/oportunidades/OP-516-a-linhagem-t-114-t-122-afirma-que-os-conjuntos-nao-se-movera]] |
-| OP-517 | `defeito` | aberta | — | T-122 | 2026-08-31 | [[research/oportunidades/OP-517-tres-numeros-do-achado-2-de-rc-t-120-divergem-na-terceira-ca]] |
-| OP-518 | `registro` | aberta | — | T-122 | 2026-08-31 | [[research/oportunidades/OP-518-op-504-segue-aberta-e-o-eixo-da-resolucao-esta-esgotado-a-bo]] |
-| OP-520 | `defeito` | aberta | — | RC-T-122 | 2026-08-31 | [[research/oportunidades/OP-520-o-denominador-de-exposicao-de-rc-t-120-achado-2-e-de-op-505-]] |
-| OP-521 | `defeito` | aberta | — | T-123 | 2026-08-31 | [[research/oportunidades/OP-521-a-prosa-de-res-t-120-secao-4-1-diz-que-o-empate-de-g3-se-des]] |
 | OP-522 | `pesquisa` | aberta | — | T-123 | 2026-08-31 | [[research/oportunidades/OP-522-ninguem-contou-quantos-pares-grade-w-tem-medianan-exatamente]] |
-| OP-525 | `registro` | aberta | — | T-126 (proposta 3, encaminhada pelo revisor-critico) | 2026-08-31 | [[research/oportunidades/OP-525-o-gate-de-fase-de-validar-js-nunca-foi-exercido-as-70-linhas]] |
-| OP-526 | `registro` | aberta | — | T-126 (proposta 4, encaminhada pelo revisor-critico) | 2026-08-31 | [[research/oportunidades/OP-526-o-harness-carrega-a-citacao-pelo-caminho-e-nunca-abre-o-arqu]] |
-| OP-527 | `defeito` | aberta | — | RC-T-126 | 2026-08-31 | [[research/oportunidades/OP-527-a-tabela-de-exclusoes-da-prova-contexto-de-t-126-esta-vazia-]] |
-| OP-528 | `defeito` | aberta | — | RC-T-126 | 2026-08-31 | [[research/oportunidades/OP-528-o-veredito-do-harness-e-invariante-a-verdade-do-efeito-decla]] |
-| OP-529 | `defeito` | aberta | — | T-128 outbox/propostas.md item 1 | 2026-08-31 | [[research/oportunidades/OP-529-t-130-e-t-128-tem-o-mesmo-objeto-e-nasceram-por-dois-canais-]] |
-| OP-531 | `defeito` | aberta | — | Z-023 (origem T-128 outbox/propostas.md item 2) | 2026-08-31 | [[research/oportunidades/OP-531-a-promocao-de-entidade-a-fase-migrada-nao-tem-degrau-no-flux]] |
-| OP-533 | `registro` | aberta | — | T-131 | 2026-08-31 | [[research/oportunidades/OP-533-presente-em-e-graph-reconciliacao-existem-no-graph-json-desd]] |
-| OP-534 | `defeito` | aberta | — | T-131, parecer RC-T-131 achado 1 | 2026-08-31 | [[research/oportunidades/OP-534-prova-contexto-md-declara-exclusoes-vazia-enquanto-o-bundle-]] |
-| OP-535 | `registro` | aberta | — | T-134, proposta 3 do executor, confirmada por agente-3 | 2026-08-31 | [[research/oportunidades/OP-535-o-ramo-a-do-criterio-de-morte-de-t-134-nunca-teve-poder-disc]] |
-| OP-536 | `registro` | aberta | — | T-135 | 2026-08-31 | [[research/oportunidades/OP-536-conferir-existencia-da-citacao-nao-confere-sentido-e-esse-de]] |
-| OP-537 | `registro` | aberta | — | T-135 | 2026-08-31 | [[research/oportunidades/OP-537-execucao-schema-md-nao-declara-a-forma-citation-caminho-l-a-]] |
-| OP-538 | `defeito` | aberta | — | T-135 | 2026-08-31 | [[research/oportunidades/OP-538-a-prova-contexto-de-t-135-declara-zero-exclusoes-enquanto-o-]] |
-| OP-539 | `registro` | aberta | — | T-138 | 2026-08-31 | [[research/oportunidades/OP-539-os-dois-casos-legitimos-do-harness-c074-caso-json-c081-caso-]] |
-| OP-540 | `registro` | aberta | — | T-138 | 2026-08-31 | [[research/oportunidades/OP-540-metodo-monta-dict-de-chaves-fixas-e-descarta-campos-extras-d]] |
 | OP-541 | `defeito` | aberta | — | T-133 | 2026-08-31 | [[research/oportunidades/OP-541-a-entrega-de-t-133-nao-traz-artefato-regeneravel-e-quatro-co]] |
-| OP-542 | `defeito` | aberta | — | T-133 | 2026-08-31 | [[research/oportunidades/OP-542-prova-contexto-md-de-t-133-declara-tabela-de-exclusoes-vazia]] |
-| OP-543 | `registro` | aberta | — | T-133 | 2026-08-31 | [[research/oportunidades/OP-543-a-branch-migracao-classificar-linhagens-carrega-o-commit-ffe]] |
-| OP-544 | `defeito` | aberta | **movida** | RC-PROP-LINGUAGEM-ASERCAO, achado 1 | 2026-08-31 | [[research/oportunidades/OP-544-avaliar-uma-asercao-sem-publicar-poder-discriminante-recria-]] |
-| OP-545 | `defeito` | aberta | ok | RC-PROP-LINGUAGEM-ASERCAO, oportunidade 2; medido sobre research/revisoes/ | 2026-08-31 | [[research/oportunidades/OP-545-10-dos-21-pareceres-fechados-que-citam-codigo-citam-arquivo-]] |
-| OP-546 | `registro` | aberta | ok | RC-PROP-LINGUAGEM-ASERCAO, oportunidade 3 | 2026-08-31 | [[research/oportunidades/OP-546-resumo-json-publica-veredito-re-derivado-e-auto-relato-lado-]] |
-| OP-547 | `registro` | aberta | — | T-139 | 2026-08-31 | [[research/oportunidades/OP-547-a-classificacao-de-forma-dos-80-claims-de-t-139-e-leitura-de]] |
-| OP-548 | `defeito` | aberta | — | Z-025 (agente-1, zelador), medido em research/tarefas/T-139/outbox/propostas.md e T-144/tarefa.md | 2026-08-31 | [[research/oportunidades/OP-548-o-preambulo-escrito-a-mao-em-7-outbox-propostas-md-manda-dec]] |
 | OP-549 | `defeito` | aberta | — | OP-137, sessao 2026-08-31 (agente executor criou ferramenta sob ordem direta de conserto, sem passar por tarefa+parecer) | 2026-08-31 | [[research/oportunidades/OP-549-ferramenta-comparar-ledger-retracoes-js-foi-criada-fora-do-r]] |
-| OP-551 | `defeito` | aberta | — | T-120 | 2026-08-31 | [[research/oportunidades/OP-551-sete-oportunidades-op-321-op-326-op-330-op-334-op-337-op-339]] |
 | OP-552 | `defeito` | aberta | — | T-120 (ordem de escalada por esgotamento, agente-3, 2026-09-01) | 2026-09-01 | [[research/oportunidades/OP-552-a-ordem-de-escalada-por-esgotamento-em-degrau-de-veredito-cr]] |
 | OP-553 | `defeito` | aberta | **movida** | RC-T-135 achado 1 (bloqueante, agente-1, 2026-08-31), reconferido por agente-2 em 2026-09-01 | 2026-09-01 | [[research/oportunidades/OP-553-o-numero-de-citacoes-conferidas-que-t-135-imprime-ao-lado-do]] |
 | OP-554 | `defeito` | aberta | — | T-138 (RC-T-138 achado 1, bloqueante, agente-2) | 2026-09-01 | [[research/oportunidades/OP-554-citacao-sem-intervalo-de-linhas-faz-a-camada-1-de-t-138-rece]] |
 | OP-555 | `defeito` | aberta | — | OP-440, OP-447, OP-451, OP-455, sessao 2026-09-01 (agente executor editou norma de papel diretamente, sem passar por escalada-ao-dono) | 2026-09-01 | [[research/oportunidades/OP-555-papeis-agente-cientifico-md-e-planejador-md-foram-editados-p]] |
 | OP-556 | `defeito` | aberta | — | T-126 | 2026-09-01 | [[research/oportunidades/OP-556-o-achado-2-de-rc-t-126-ficou-sem-oportunidade-propria-o-cont]] |
 | OP-557 | `defeito` | aberta | — | Z-028 / T-126 evento 000009 | 2026-09-01 | [[research/oportunidades/OP-557-em-revisao-nao-tem-aresta-para-devolvida-em-tarefas-js-next-]] |
+| OP-558 | `defeito` | aberta | — | T-120 | 2026-09-01 | [[research/oportunidades/OP-558-propor-js-confirmar-nao-consegue-registrar-recusa-de-propost]] |
 
 ## Aceitas
 
@@ -170,7 +135,29 @@ não aferível por declaração. `movida` bloqueia a triagem até alguém reler 
 | OP-493 | `defeito` | aceita | — | T-118 | 2026-08-27 | [[research/oportunidades/OP-493-no-instrumento-congelado-p25-0-descarta-o-w-em-silencio-e-p2]] |
 | OP-499 | `defeito` | aceita | — | T-117 (RES-T-117 secao 4.3; proposta 2, confirmada por agente-2) | 2026-08-27 | [[research/oportunidades/OP-499-o-nivel-absoluto-de-f19-no-patamar-carrega-incerteza-de-conj]] |
 | OP-500 | `defeito` | aceita | — | RC-T-117 achado 1 (parecer de agente-2 contra T-117) | 2026-08-27 | [[research/oportunidades/OP-500-res-t-115-e-res-t-117-chamam-o-valor-de-c-sat-a-1-000-h-de-p]] |
+| OP-501 | `defeito` | aceita | — | T-116, conferencia de rito por sub-agente-3-e | 2026-08-27 | [[research/oportunidades/OP-501-res-t-116-secao-2-2-publica-o-cross-check-de-175-celulas-em-]] |
+| OP-503 | `defeito` | aceita | — | T-120 (PROP-T-120 proposta 6, confirmada por agente-1) | 2026-08-27 | [[research/oportunidades/OP-503-a-contagem-de-episodios-da-mesma-intersecao-de-12-janelas-da]] |
+| OP-504 | `defeito` | aceita | — | T-120 (PROP-T-120 proposta 8, confirmada por agente-1) | 2026-08-27 | [[research/oportunidades/OP-504-a-proposta-3-de-prop-t-118-afirma-que-resolucao-fina-torna-p]] |
+| OP-505 | `defeito` | aceita | — | RC-T-120 achado 2 | 2026-08-27 | [[research/oportunidades/OP-505-a-linhagem-t-114-t-116-t-118-t-120-conclui-estabilidade-cont]] |
+| OP-508 | `defeito` | aceita | — | T-119 | 2026-08-27 | [[research/oportunidades/OP-508-res-t-119-secao-1-2-declara-23-de-26-pontos-ineditos-mas-rc-]] |
+| OP-512 | `defeito` | aceita | — | RC-T-121 (achado 1) | 2026-08-27 | [[research/oportunidades/OP-512-guardiaforcado-nao-pode-devolver-forcado-acima-de-18-7-h-por]] |
+| OP-515 | `defeito` | aceita | — | T-122 | 2026-08-31 | [[research/oportunidades/OP-515-o-criterio-de-morte-de-t-122-nao-podia-disparar-sob-a-leitur]] |
+| OP-516 | `defeito` | aceita | — | T-122 | 2026-08-31 | [[research/oportunidades/OP-516-a-linhagem-t-114-t-122-afirma-que-os-conjuntos-nao-se-movera]] |
+| OP-517 | `defeito` | aceita | — | T-122 | 2026-08-31 | [[research/oportunidades/OP-517-tres-numeros-do-achado-2-de-rc-t-120-divergem-na-terceira-ca]] |
+| OP-520 | `defeito` | aceita | — | RC-T-122 | 2026-08-31 | [[research/oportunidades/OP-520-o-denominador-de-exposicao-de-rc-t-120-achado-2-e-de-op-505-]] |
+| OP-521 | `defeito` | aceita | — | T-123 | 2026-08-31 | [[research/oportunidades/OP-521-a-prosa-de-res-t-120-secao-4-1-diz-que-o-empate-de-g3-se-des]] |
+| OP-527 | `defeito` | aceita | — | RC-T-126 | 2026-08-31 | [[research/oportunidades/OP-527-a-tabela-de-exclusoes-da-prova-contexto-de-t-126-esta-vazia-]] |
+| OP-528 | `defeito` | aceita | — | RC-T-126 | 2026-08-31 | [[research/oportunidades/OP-528-o-veredito-do-harness-e-invariante-a-verdade-do-efeito-decla]] |
+| OP-531 | `defeito` | aceita | — | Z-023 (origem T-128 outbox/propostas.md item 2) | 2026-08-31 | [[research/oportunidades/OP-531-a-promocao-de-entidade-a-fase-migrada-nao-tem-degrau-no-flux]] |
 | OP-532 | `registro` | aceita | — | T-131 | 2026-08-31 | [[research/oportunidades/OP-532-a-projecao-publica-quando-a-leitura-do-legado-pode-cair-10-d]] |
+| OP-533 | `registro` | aceita | — | T-131 | 2026-08-31 | [[research/oportunidades/OP-533-presente-em-e-graph-reconciliacao-existem-no-graph-json-desd]] |
+| OP-535 | `registro` | aceita | — | T-134, proposta 3 do executor, confirmada por agente-3 | 2026-08-31 | [[research/oportunidades/OP-535-o-ramo-a-do-criterio-de-morte-de-t-134-nunca-teve-poder-disc]] |
+| OP-536 | `registro` | aceita | — | T-135 | 2026-08-31 | [[research/oportunidades/OP-536-conferir-existencia-da-citacao-nao-confere-sentido-e-esse-de]] |
+| OP-539 | `registro` | aceita | — | T-138 | 2026-08-31 | [[research/oportunidades/OP-539-os-dois-casos-legitimos-do-harness-c074-caso-json-c081-caso-]] |
+| OP-543 | `registro` | aceita | — | T-133 | 2026-08-31 | [[research/oportunidades/OP-543-a-branch-migracao-classificar-linhagens-carrega-o-commit-ffe]] |
+| OP-544 | `defeito` | aceita | **movida** | RC-PROP-LINGUAGEM-ASERCAO, achado 1 | 2026-08-31 | [[research/oportunidades/OP-544-avaliar-uma-asercao-sem-publicar-poder-discriminante-recria-]] |
+| OP-545 | `defeito` | aceita | ok | RC-PROP-LINGUAGEM-ASERCAO, oportunidade 2; medido sobre research/revisoes/ | 2026-08-31 | [[research/oportunidades/OP-545-10-dos-21-pareceres-fechados-que-citam-codigo-citam-arquivo-]] |
+| OP-547 | `registro` | aceita | — | T-139 | 2026-08-31 | [[research/oportunidades/OP-547-a-classificacao-de-forma-dos-80-claims-de-t-139-e-leitura-de]] |
 | OP-003 | `registro` | em_tarefa | — | inventario sato_tate, 05/ago | 2026-08-10 | [[research/oportunidades/OP-003-duas-causas-distintas-para-o-mesmo-sobreajuste-de-w3]] |
 | OP-004 | `defeito` | em_tarefa | **movida** | inventario sato_tate, 05/ago | 2026-08-10 | [[research/oportunidades/OP-004-detector-de-tautologia-nao-avalia-p-nao-primo]] |
 | OP-007 | `registro` | em_tarefa | ok | auditoria de claims lote 1, 10/ago | 2026-08-10 | [[research/oportunidades/OP-007-c-020-confirmado-no-registro-sem-evidencia-que-sustente-qual]] |
@@ -584,15 +571,29 @@ não aferível por declaração. `movida` bloqueia a triagem até alguém reler 
 | OP-496 | `defeito` | encerrada | — | T-049, rito de conformidade por sub-agente-1-i | 2026-08-27 | [[research/oportunidades/OP-496-res-t-049-fecha-em-concluida-com-o-front-matter-declarando-b]] |
 | OP-497 | `defeito` | encerrada | — | T-116 / rodada agente-3 2026-08-27 | 2026-08-27 | [[research/oportunidades/OP-497-escalada-por-esgotamento-nomeia-t-116-e-aloca-sub-agente-3-d]] |
 | OP-498 | `defeito` | encerrada | — | T-116 (ordem de diretor por esgotamento em em_conformidade, agente-1, 2026-08-27) | 2026-08-27 | [[research/oportunidades/OP-498-a-escalada-por-subator-nao-alcanca-a-tarefa-que-a-justificou]] |
+| OP-502 | `defeito` | encerrada | — | T-120 (PROP-T-120 proposta 1, confirmada por agente-1) | 2026-08-27 | [[research/oportunidades/OP-502-o-piso-de-0-1-h-deflacionava-as-razoes-as-26-celulas-valem-0]] |
 | OP-506 | `defeito` | encerrada | — | T-119 | 2026-08-27 | [[research/oportunidades/OP-506-o-criterio-de-morte-de-t-119-exige-contagem-em-13-15-em-todo]] |
 | OP-507 | `defeito` | encerrada | — | T-119 | 2026-08-27 | [[research/oportunidades/OP-507-res-t-116-secao-7-4-afirma-divergencia-cheia-x-arredondada-e]] |
+| OP-509 | `defeito` | encerrada | — | T-121 (proposta 2, confirmada por agente-3) | 2026-08-27 | [[research/oportunidades/OP-509-a-incerteza-de-conjunto-de-seeds-nos-degraus-entre-80-e-160-]] |
 | OP-510 | `defeito` | encerrada | — | T-121 (proposta 3, confirmada por agente-3) | 2026-08-27 | [[research/oportunidades/OP-510-nove-tarefas-carregam-titulo-truncado-no-meio-da-palavra-e-s]] |
 | OP-511 | `defeito` | encerrada | — | T-121 (proposta 4, confirmada por agente-3) | 2026-08-27 | [[research/oportunidades/OP-511-extrairdeclaracao-nao-fecha-declaracao-com-parentese-ou-colc]] |
 | OP-513 | `defeito` | encerrada | — | T-121 (conformidade, agente-2) | 2026-08-29 | [[research/oportunidades/OP-513-res-t-121-e-med-t-121-fecharam-em-estado-terminal-com-a-cont]] |
 | OP-514 | `defeito` | encerrada | — | Z-022, rodada de zelador de agente-1 em 2026-08-31 | 2026-08-31 | [[research/oportunidades/OP-514-o-muro-de-despertar-js-dispara-sem-conferir-se-existe-transi]] |
+| OP-518 | `registro` | encerrada | — | T-122 | 2026-08-31 | [[research/oportunidades/OP-518-op-504-segue-aberta-e-o-eixo-da-resolucao-esta-esgotado-a-bo]] |
 | OP-519 | `registro` | encerrada | — | ordem do dono em 2026-08-31: registrar o que foi mudado e por que, sem abrir tarefa | 2026-08-31 | [[research/oportunidades/OP-519-registro-das-mudancas-feitas-fora-do-ciclo-de-tarefa-na-sess]] |
 | OP-523 | `defeito` | encerrada | ok | T-124 (agente-1, agente-cientifico etapa 0, despertar de 2026-08-31T21:05:31Z) | 2026-08-31 | [[research/oportunidades/OP-523-posse-de-montagem-expirada-nunca-e-reatribuida-apos-4h-a-pas]] |
 | OP-524 | `defeito` | encerrada | — | T-124 | 2026-08-31 | [[research/oportunidades/OP-524-a-expiracao-de-4h-de-montando-contexto-reoferece-a-tarefa-ma]] |
+| OP-525 | `registro` | encerrada | — | T-126 (proposta 3, encaminhada pelo revisor-critico) | 2026-08-31 | [[research/oportunidades/OP-525-o-gate-de-fase-de-validar-js-nunca-foi-exercido-as-70-linhas]] |
+| OP-526 | `registro` | encerrada | — | T-126 (proposta 4, encaminhada pelo revisor-critico) | 2026-08-31 | [[research/oportunidades/OP-526-o-harness-carrega-a-citacao-pelo-caminho-e-nunca-abre-o-arqu]] |
+| OP-529 | `defeito` | encerrada | — | T-128 outbox/propostas.md item 1 | 2026-08-31 | [[research/oportunidades/OP-529-t-130-e-t-128-tem-o-mesmo-objeto-e-nasceram-por-dois-canais-]] |
 | OP-530 | `defeito` | encerrada | — | RC-T-128, achado 1, reproduzido em raiz temporaria | 2026-08-31 | [[research/oportunidades/OP-530-a-guarda-pos-escrita-de-migrar-js-promote-nunca-dispara-vali]] |
+| OP-534 | `defeito` | encerrada | — | T-131, parecer RC-T-131 achado 1 | 2026-08-31 | [[research/oportunidades/OP-534-prova-contexto-md-declara-exclusoes-vazia-enquanto-o-bundle-]] |
+| OP-537 | `registro` | encerrada | — | T-135 | 2026-08-31 | [[research/oportunidades/OP-537-execucao-schema-md-nao-declara-a-forma-citation-caminho-l-a-]] |
+| OP-538 | `defeito` | encerrada | — | T-135 | 2026-08-31 | [[research/oportunidades/OP-538-a-prova-contexto-de-t-135-declara-zero-exclusoes-enquanto-o-]] |
+| OP-540 | `registro` | encerrada | — | T-138 | 2026-08-31 | [[research/oportunidades/OP-540-metodo-monta-dict-de-chaves-fixas-e-descarta-campos-extras-d]] |
+| OP-542 | `defeito` | encerrada | — | T-133 | 2026-08-31 | [[research/oportunidades/OP-542-prova-contexto-md-de-t-133-declara-tabela-de-exclusoes-vazia]] |
+| OP-546 | `registro` | encerrada | **movida** | RC-PROP-LINGUAGEM-ASERCAO, oportunidade 3 | 2026-08-31 | [[research/oportunidades/OP-546-resumo-json-publica-veredito-re-derivado-e-auto-relato-lado-]] |
+| OP-548 | `defeito` | encerrada | — | Z-025 (agente-1, zelador), medido em research/tarefas/T-139/outbox/propostas.md e T-144/tarefa.md | 2026-08-31 | [[research/oportunidades/OP-548-o-preambulo-escrito-a-mao-em-7-outbox-propostas-md-manda-dec]] |
 | OP-550 | `defeito` | encerrada | — | T-131 | 2026-08-31 | [[research/oportunidades/OP-550-assercao-de-regressao-ancora-a-redacao-publicada-em-vez-da-p]] |
+| OP-551 | `defeito` | encerrada | — | T-120 | 2026-08-31 | [[research/oportunidades/OP-551-sete-oportunidades-op-321-op-326-op-330-op-334-op-337-op-339]] |
 

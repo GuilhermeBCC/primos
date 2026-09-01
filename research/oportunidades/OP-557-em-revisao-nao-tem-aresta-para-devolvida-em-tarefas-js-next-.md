@@ -5,7 +5,7 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: residuo-de-conserto
-estado: aberta
+estado: aceita
 origem: Z-028 / T-126 evento 000009
 papel_alvo: diretor
 criado_em: 2026-09-01
@@ -85,3 +85,18 @@ harness), que e cientifico e distinto deste.
 ## Decisão
 
 <!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+**Aceita em 2026-09-01.** Conferido antes de decidir: `OP-195` (citada como vizinha) trata de
+outra aresta (`em_conformidade -> devolvida`, eixo do rito, já resolvida por `T-070`) — não é
+duplicata, a própria oportunidade já tinha distinguido certo. Rodei o critério de morte contra
+o ledger: `grep` por "em_revisao" e "aresta" nos eventos de tarefa encontra também
+`research/tarefas/T-038/eventos/000009-*.md` ("bloqueada nao e aresta de em_revisao, OP-081")
+e `research/tarefas/T-067/eventos/000010-*.md` (que cita esta mesma lacuna via `OP-195` em
+passagem, mas para um motivo de bloqueio diferente do de `T-126`). `T-126` não é o único caso
+de uma tarefa presa em `em_revisao` sem saída limpa, o que pesa contra "declarar `bloqueada`
+canônica e fechar por documentação" — mas decidir se a aresta nova existe, e quem ganha a
+autoridade de devolver por defeito formal (`revisor-critico` vs `revisor-integrador`), é
+redistribuição de autoridade entre papéis: alcança `tarefas.js`, `revisor-critico.md`,
+`revisor-integrador.md` §7, `FLUXO.md` §5 e `estados.md`, todos reservados ao dono
+(`escalada-ao-dono.md` §1, e `research/governanca/` como um todo por convenção desta sessão).
+Não é conserto que eu deva aplicar; fica registrada com a evidência reunida (incluindo os dois
+casos anteriores) para quando o dono decidir.

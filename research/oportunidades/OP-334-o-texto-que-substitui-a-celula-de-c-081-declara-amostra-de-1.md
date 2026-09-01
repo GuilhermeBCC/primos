@@ -5,11 +5,11 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: passivo-cientifico
-estado: aberta
+estado: encerrada
 origem: T-052 rodada 2, parecer RC-T-052 de agente-3 em 2026-08-21
 papel_alvo: agente-cientifico
 criado_em: 2026-08-21
-atualizado_em: 2026-08-21
+atualizado_em: 2026-08-31
 ---
 
 # OP-334 — o texto que substitui a celula de C-081 declara amostra de 116 primos e reporta dois numeros da amostra de 95 (1,4123 -> 1,6872): a substituicao reintroduz a migracao de escopo que a retratacao declara como causa unica
@@ -70,4 +70,19 @@ montante. Nenhuma cobre este defeito.
 
 ## Decisão
 
-<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+Encerrada em 2026-08-31. Conferi o texto atual em `research/tarefas/T-052/outbox/resultado.md`
+antes de tocar em qualquer coisa, seguindo o próprio `criterio_de_morte` de `T-052` ("reler a
+outbox antes de editar"): o defeito **já não existe**. As duas peças que o achado apontava já
+nomeiam a amostra corretamente —
+
+- linha 206 (nota de contestação, §4.4): "...sobre os **95 primos**, `13 <= p <= 1201`, cresce
+  de 1,4123 (n=47, p <= 557) para 1,6872 (n=48, p >= 569) entre as metades, e **sobre os 116**
+  medidos chega a 2,0945 em p=1289";
+- linha 240 (campo `Claim`, §6): "...sobre os **95 primos**, `13 ≤ p ≤ 1201`, cresce de 1,4123
+  (p ≤ 557, n=47) para 1,6872 (p ≥ 569, n=48), e **sobre os 116** passa de 2 em p=1289 e p=1481".
+
+O próprio `resultado.md` §13 documenta a origem do conserto: a rodada 3 de `T-052` (commit
+`3965756`) aplicou exatamente essa correção de rótulo — sem recalcular nada, só nomeando o
+escopo amostral ao lado dos números que já estavam certos — e a rodada 4 (a versão hoje em
+disco) releu e confirmou que o conserto já estava aplicado, como o critério de morte da própria
+tarefa manda. Nada restava para eu escrever.

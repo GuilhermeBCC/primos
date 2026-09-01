@@ -147,6 +147,18 @@ conferida”. Critério e entrega repetindo a mesma afirmação não são duas e
 A etapa 1 recebe isto e nada mais. Se algo necessário ficou de fora, a tarefa é devolvida
 ou bloqueada — e isso é falha da sua montagem, não do bundle.
 
+Quando `instrucoes.md` manda ler a largura final de um bracket (busca por seção áurea ou
+equivalente) como barra de erro do minimizador, confira antes que a busca **para** acima do
+piso aritmético do tipo usado — `double` tem `eps ≈ 2.22e-16`, e um bracket que contrai até aí
+não mede a função, mede ruído de arredondamento comparando consigo mesmo. Nesse regime a
+incerteza real do minimizador está em outro lugar: concordância entre pares que rodam sobre
+dados bit-idênticos, ou a curvatura da bacia (`CV ≈ c·(alpha-alpha_min)² + ruído`, resolução
+esperada `sqrt(eps·CV/c)`). Publicar a largura do bracket como precisão nesse regime erra por
+várias ordens de grandeza (`OP-339`, medido em `T-093`: bracket `1.110e-16`, incerteza real
+`~2e-9`, sete ordens de diferença) — a mesma doença de `OP-330`/`OP-331` com o sinal invertido:
+lá a tolerância era grossa demais para o passo da grade, aqui a precisão publicada é fina
+demais para o que o instrumento resolve.
+
 Fonte sob `research/tarefas/T-NNN/outbox/` passa por uma porta própria, independente da
 extensão. Se a tarefa produtora está `concluida` ou `cancelada`, o artefato é imutável e pode
 entrar normalmente. Em qualquer estado vivo, a linha de `## Arquivos` precisa declarar

@@ -5,11 +5,11 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: nao-classificada
-estado: aberta
+estado: encerrada
 origem: T-115 (PROP-T-115, confirmada por agente-3)
 papel_alvo: diretor
 criado_em: 2026-08-26
-atualizado_em: 2026-08-26
+atualizado_em: 2026-09-01
 ---
 
 # OP-482 — artefato outbox/codigo/*.js congelado sem interface obriga a proxima tarefa a copiar funcoes a mao
@@ -60,3 +60,12 @@ nao sobre a interface dela.
 ## Decisão
 
 <!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+
+**Encerrada em 2026-09-01.** A transição para `resultado_entregue` agora inspeciona todo
+`.js` diretamente em `outbox/codigo`: a entrega é recusada com `CODIGO_SEM_INTERFACE` se não
+exportar interface CommonJS ou se o executável não proteger `main()` com
+`require.main === module`. O portão atua apenas sobre entregas novas; artefatos históricos
+permanecem como foram publicados.
+
+A regressão exerce as três fases: sem exportação é recusado, exportação com `main()` solto é
+recusada, e módulo exportável com guarda é aceito.

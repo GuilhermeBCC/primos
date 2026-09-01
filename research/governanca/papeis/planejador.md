@@ -115,7 +115,15 @@ Uma tarefa via `node research/ferramentas/planejar.js`, com:
 - **instruções** — entradas nomeadas por caminho, saídas esperadas, e o que **não** fazer;
 - **critério de aceitação** — como se sabe que ficou pronto;
 - **critério de morte** — a medição que faz a tarefa falhar. Obrigatório, e a ferramenta
-  recusa sem ele;
+  recusa sem ele. Quando o critério mede **tempo**, nomeie a unidade sem ambiguidade: "horas
+  de CPU" não diz se é tempo de parede de um processo ou `user+sys` somado sobre todos os
+  processos, e as duas leituras podem divergir por um fator da ordem do número de processos —
+  exatamente na faixa em que paralelizar (a alavanca óbvia para caber no orçamento) empurra uma
+  leitura para baixo e a outra para cima ao mesmo tempo. Um critério cujo valor muda conforme a
+  implementação escolhida não é falseável (`OP-337`, medido em `T-068`: "6 horas de CPU" sem
+  nomear parede ou soma, divergência de veredito perto de 5h de trabalho serial). Escreva
+  "horas de tempo de parede" ou "horas de CPU somadas sobre todos os processos", e declare o
+  teto de processos se a intenção for limitar consumo de máquina e não latência;
 - **limiar de vacuidade**, quando houver modelo nulo — a probabilidade de sucesso sob o nulo
   acima da qual o critério de aceitação deixa de discriminar resultado de acaso. O limiar é
   congelado antes da execução; não se escolhe depois de ver o resultado.

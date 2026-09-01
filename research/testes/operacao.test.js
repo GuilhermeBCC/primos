@@ -14,7 +14,7 @@ const os = require("node:os");
 const path = require("node:path");
 const test = require("node:test");
 const { acquireLease, readLease, releaseLease, renewLease } = require("../ferramentas/lease.js");
-const { atoresDe, createTask, ESTADOS_VIVOS, EXECUCAO_CLAIM_TTL_MS, leaseAtiva, listTasks, parseFlags, readTask, recoverTask, reescoparTask, taskContractDigest, transitionTask } = require("../ferramentas/tarefas.js");
+const { atoresDe, createTask, ESTADOS_VIVOS, EXECUCAO_CLAIM_TTL_MS, leaseAtiva, listTasks, parseFlags, readTask, recoverTask, reescoparTask, taskContractDigest, transitionTask, validateDeliveryReady } = require("../ferramentas/tarefas.js");
 const { despertar, nomearSubator, prioridadeEfetiva, selecionar, servirReavaliacaoCondicional } = require("../ferramentas/despertar.js");
 const { classeDaOportunidade, planejar, triar } = require("../ferramentas/planejar.js");
 const { aferir, digestDe, formatarDeclaracao, resumo } = require("../ferramentas/evidencia.js");
@@ -2237,6 +2237,21 @@ test("OP-477/Z-012: dois despertares nao recebem a mesma zeladoria e o perdedor 
   assert.match(dona.como_liberar_lease, /lease\.js release/);
   assert.equal(ordens.filter((o) => o?.tarefa === "T-477").length, 1, "o perdedor cai para trabalho util");
   assert.ok([a, b].some((r) => r.recusadas.some((x) => x.id === "zeladoria" && /LOCK_BUSY/.test(x.motivo))));
+});
+
+test("OP-482: entrega JS exige interface importavel e main protegido", (t) => {
+  const dir = temporaryRoot(t);
+  fs.mkdirSync(path.join(dir, "bundle", "outbox"), { recursive: true });
+  fs.mkdirSync(path.join(dir, "outbox", "codigo"), { recursive: true });
+  fs.writeFileSync(path.join(dir, "bundle", "outbox", "MANIFESTO.md"), "---\nid: teste:outbox\ntipo_documento: operacao.manifesto_contexto\n---\n\n- resultado.md\n");
+  fs.writeFileSync(path.join(dir, "outbox", "resultado.md"), "resultado");
+  const js = path.join(dir, "outbox", "codigo", "instrumento.js");
+  fs.writeFileSync(js, "function medir() {}\nmain();\n");
+  assert.throws(() => validateDeliveryReady(dir, "T-482"), (e) => e.code === "CODIGO_SEM_INTERFACE" && /exportar/.test(e.message));
+  fs.writeFileSync(js, "function medir() {}\nmodule.exports = { medir };\nmain();\n");
+  assert.throws(() => validateDeliveryReady(dir, "T-482"), (e) => e.code === "CODIGO_SEM_INTERFACE" && /require\.main/.test(e.message));
+  fs.writeFileSync(js, "function medir() {}\nif (require.main === module) main();\nmodule.exports = { medir };\n");
+  assert.doesNotThrow(() => validateDeliveryReady(dir, "T-482"));
 });
 
 test("intencao de recorte do inventario viaja no cabecalho, e a preparacao nao recorta", () => {

@@ -5,14 +5,14 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: divergencia-nao-comparada
-estado: aberta
+estado: encerrada
 origem: T-094 (montagem por agente-2)
 papel_alvo: planejador
 criado_em: 2026-08-21
 medido_em:
   - research/governanca/papeis/planejador.md@e6b7c219f8fe
   - research/tarefas/T-093/outbox/propostas.md@7c55c512da5b
-atualizado_em: 2026-08-21
+atualizado_em: 2026-08-31
 ---
 
 # OP-342 — criterio de morte de T-094 diz intervalo interpolado e as duas convencoes de interpolacao diferem por 5.348e-5 a 10^7 e 9.359e-5 a 10^8, contra a tolerancia de 1e-5 que ele declara: sob essa leitura o veredito e da convencao e nao dos dados
@@ -122,4 +122,24 @@ cita para evitar; nao duplica.
 
 ## Decisão
 
-<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+Encerrada em 2026-08-31 — **resultado negativo, o critério de morte da própria oportunidade
+disparou.** Antes de escrever a cláusula normativa, rodei a varredura que o próprio critério de
+morte manda: `grep -rliE "interpolad|extrapolad"` sobre todos os `research/tarefas/*/outbox/propostas.md`
+e todos os `research/tarefas/*/tarefa.md` do repositório. Achado: o padrão ("critério compara a
+alvo derivado sem nomear a receita que o produz") ocorre em **um único lugar** — a proposta 5 de
+`T-093/outbox/propostas.md`, a mesma que originou este achado. Nenhum `criterio_de_morte`
+comprometido em `tarefa.md` usa essas palavras.
+
+E o segundo gatilho também disparou: `T-094` foi **reescopada pelo diretor em 2026-08-25**
+(parecer bloqueante `RC-T-094`) antes de executar com o critério ambíguo. O `criterio_de_morte`
+hoje comprometido em `research/tarefas/T-094/tarefa.md` não fala em "intervalo interpolado" —
+fala em reler `resultado.md`, conferir a tabela por modo e a razão `4,6x/6,1x`. O objeto que
+originou o achado (uma tarefa prestes a executar com critério ambíguo) deixou de existir antes
+de a ambiguidade decidir coisa nenhuma.
+
+Os dois gatilhos que a própria oportunidade declarou como morte — "ocorre só em T-094" e
+"T-094 é reescopada antes de executar" — dispararam juntos, sem segundo caso a sustentar a
+classe. Por construção do próprio critério: "a cláusula normativa custaria mais do que
+resolve". Não escrevi a cláusula em `planejador.md`. Isto não invalida o raciocínio do achado
+(a aritmética das duas convenções de interpolação diferindo por `5,3–9,4×` a tolerância está
+correta) — só que, medido, é caso isolado e já resolvido na origem, não padrão a normatizar.

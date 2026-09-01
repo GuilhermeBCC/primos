@@ -5,13 +5,13 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: conclusao-alem-da-amostra
-estado: aberta
+estado: encerrada
 origem: T-093
 papel_alvo: montador-contexto
 criado_em: 2026-08-21
 medido_em:
   - research/tarefas/T-093/bundle/instrucoes.md@0cad7a50c606
-atualizado_em: 2026-08-21
+atualizado_em: 2026-08-31
 ---
 
 # OP-339 — bundle de T-093 manda ler a largura final do bracket como barra de erro do minimizador e ela e 1.110e-16, epsilon do double, contra incerteza real de 2e-9 medida por tres pares bit-identicos e derivada da curvatura da bacia
@@ -80,4 +80,14 @@ duplica.
 
 ## Decisão
 
-<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+Consertado em 2026-08-31. Não reescrevi `T-093` (já `concluída`, bundle congelado); segui a
+mesma saída de `OP-337`: fixar a instrução para as próximas montagens.
+
+Adicionei à seção 0.3 de `research/governanca/papeis/agente-cientifico.md` ("O que entra no
+bundle") a regra: quando `instrucoes.md` manda ler a largura final de um bracket como barra de
+erro do minimizador, quem monta confere antes que a busca parou acima do piso aritmético do
+tipo usado (`double`, `eps ≈ 2.22e-16`) — abaixo disso o bracket mede ruído de arredondamento
+comparando consigo mesmo, não a função. Nomeei as duas fontes de incerteza real que `T-093`
+mediu (concordância entre pares bit-idênticos; curvatura da bacia) e o próprio caso como
+exemplo (`1.110e-16` contra `~2e-9`, sete ordens). Histórico registrado em
+`research/governanca/papeis/agente-cientifico.log.md`.

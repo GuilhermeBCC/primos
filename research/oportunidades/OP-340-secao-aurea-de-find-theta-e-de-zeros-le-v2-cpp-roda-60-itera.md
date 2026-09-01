@@ -5,14 +5,14 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: residuo-de-conserto
-estado: aberta
+estado: aceita
 origem: T-093
 papel_alvo: agente-cientifico
 criado_em: 2026-08-21
 medido_em:
   - research/tarefas/T-093/bundle/arquivos/legacy/brain/pesquisas/primos_curva_eliptica/R3_ZEROS_LE_12528a1.md@fe29a7802258
   - research/tarefas/T-093/bundle/instrucoes.md@0cad7a50c606
-atualizado_em: 2026-08-21
+atualizado_em: 2026-08-31
 ---
 
 # OP-340 — secao aurea de find_theta e de zeros_LE_v2.cpp roda 60 iteracoes fixas sem criterio de parada e contrai ate 1.110e-16, ~25 iteracoes alem do que double resolve, produzindo largura de bracket sem significado
@@ -72,4 +72,25 @@ corta-las muda o resultado, e nao apenas o numero reportado.
 
 ## Decisão
 
-<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+Aceita em 2026-08-31, bloqueada por razão real. Conferi de novo o laço em
+`find_theta_refinado.patch` (`for(;iter<60;iter++){ ... }`, sem `break`) e a aritmética
+(`5.0e-4 * 0.618^60 ≈ 1.4e-16`, condizente com o `1.110223e-16 = 2^-53` observado) — o achado
+está correto e o defeito segue de pé nos dois lugares.
+
+O conserto exige editar duas fontes, e as duas estão hoje fora de alcance:
+
+- `research/tarefas/T-093/outbox/codigo/find_theta_refinado.patch` — `T-093` está
+  `concluida`, e `research/governanca/papeis/agente-cientifico.md` §0.3 é explícito: "se a
+  tarefa produtora está `concluida` ou `cancelada`, o artefato é imutável". Diferente de
+  `T-052` (`OP-334`), que ainda tinha rodadas abertas quando o conserto de rótulo foi aplicado,
+  `T-093` não tem rodada viva para receber esta edição;
+- `zeros_LE_v2.cpp` — busquei em todo o repositório e a única cópia que existe é a congelada
+  dentro de `research/tarefas/T-093/bundle/arquivos/legacy/labs/curvas_elipticas_schoof/codigo/`
+  (e cópias equivalentes em outros bundles). Não há cópia em `fontes-legadas/labs/curvas_elipticas_schoof/`
+  (o diretório existe, mas sem subpasta `codigo/`) nem em nenhum outro lugar editável de
+  `research/`. `m2_ec_logdetrend.cpp`, o arquivo que o patch modifica, tem a mesma situação:
+  seis cópias, todas dentro de `bundle/arquivos/` de tarefas diferentes, nenhuma fora de bundle.
+
+Não há hoje nenhuma superfície editável que carregue este código. O achado é real e o conserto
+está corretamente nomeado (condição de parada `if (hi-lo <= tol_rel*|lo| + tol_abs) break;`),
+mas nenhum arquivo que este papel pode escrever contém o laço a corrigir.

@@ -11,14 +11,14 @@ atualizado_em: 2026-09-01
 
 > Projecao regeneravel por `node research/ferramentas/zeladoria.js fila`. Nao edite.
 
-**Abertas: 1.** Esta fila termina toda rodada em zero — ver
+**Abertas: 0.** Esta fila termina toda rodada em zero — ver
 [[research/governanca/papeis/zelador.md]].
 
 | item | alvo do conserto | titulo |
 |---|---|---|
-| Z-029 | `projetar.js` | artefato de entrega em em_revisao e mutavel por outra rodada: OP-550 foi consertada em projetar.js pelo commit 344c2b8a e o sha256 que a propria entrega de T-131 publica como prova (32c39e5c) ja nao identifica a arvore (cec25785), sem nenhum evento em T-131 |
+| — | — | *fila zerada* |
 
-## Fechadas: 28
+## Fechadas: 29
 
 Ficam listadas para que `promovida` sem oportunidade seja visivel — ver `F6`.
 
@@ -52,3 +52,4 @@ Ficam listadas para que `promovida` sem oportunidade seja visivel — ver `F6`.
 | Z-026 | resolvida | — |
 | Z-027 | resolvida | — |
 | Z-028 | promovida | `OP-557` |
+| Z-029 | promovida | `OP-563` |

@@ -3,9 +3,11 @@ id: Z-029
 tipo_documento: operacao.fila
 estado_documental: ativo
 autoria: Guilherme Farias Lima
-estado: aberta
+estado: promovida
 alvo: projetar.js
 origem: T-131, revisao de merito (sub-agente-1-m, 2026-09-01)
+ator_fechamento: agente-3
+op: OP-563
 criado_em: 2026-09-01
 atualizado_em: 2026-09-01
 ---

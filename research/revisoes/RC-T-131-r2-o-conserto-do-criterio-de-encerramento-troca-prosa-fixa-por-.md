@@ -240,9 +240,9 @@ cabia; no terceiro ramo o slot é `pode cair quando`, e ali não há marca nenhu
   é tarefa de outro escopo, e não a transformo em bloqueio.
 - **`OP-534`** — segue **aberta** e agora confirmada pelas duas pontas: o parecer anterior e a §9
   da própria entrega.
-- **nova** — *asserção de regressão que ancora a redação publicada em vez da propriedade que a
+- **`OP-550`** (nova, `defeito`, classe `divergencia-nao-comparada`, papel-alvo `revisor-critico`) — *asserção de regressão que ancora a redação publicada em vez da propriedade que a
   redação deve ter*. O Achado 1 vira defeito duradouro porque `nucleo.test.js` afirma o literal
   `12 das 630 entidades do manifesto estao em \`migrada\`` dentro de uma linha cujo slot é uma
   condição, e não o estado. A classe é geral e cabe fora de `T-131`: toda `assert.match` sobre
   prosa gerada fixa a redação, e redação errada fixada custa mais que redação errada solta.
-  Registrada na fila.
+  Registrada como `OP-550`, com os dois ramos de critério de morte e a busca de duplicata que rodei.

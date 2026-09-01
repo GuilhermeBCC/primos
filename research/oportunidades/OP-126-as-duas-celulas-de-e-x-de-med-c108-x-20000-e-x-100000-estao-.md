@@ -5,12 +5,12 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: divergencia-nao-comparada
-estado: aberta
+estado: recusada
 origem: T-043 proposta do executor (agente-3), confirmada por agente-2 (revisor-critico)
 criado_em: 2026-08-16
 medido_em:
   - research/tarefas/T-043/bundle/arquivos/research/evidencias/externas/MED-C108-razao-ate-1e6.md@354f2cfda811
-atualizado_em: 2026-08-16
+atualizado_em: 2026-08-31
 ---
 
 # OP-126 — as duas celulas de E(X) de MED-C108 (X=20000 e X=100000) estao no corte errado, e o defeito e do programa, nao da transcricao
@@ -63,4 +63,4 @@ esta depende daquela para fechar. `OP-128` e o lado legado da mesma ausencia.
 
 ## Decisão
 
-<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+**Recusada pelo planejador em 2026-08-31.** A própria oportunidade admite que o custo é alto enquanto o programa gerador de MED-C108 não aparecer, e que ela depende de OP-109 (ausência do gerador) para fechar — o menor conserto não é executável agora, fica bloqueado numa dependência não resolvida.

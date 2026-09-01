@@ -12,7 +12,7 @@ atualizado_em: 2026-08-31
 **Gerado por** `node research/ferramentas/oportunidades.js fila`. Não editar à mão:
 divergência entre esta projeção e os documentos é defeito da projeção.
 
-Total: 545.
+Total: 546.
 
 A coluna **evidência** compara os digests de `medido_em` com os arquivos no disco de
 hoje: `ok` = intacta, `movida` = o que a oportunidade mediu mudou depois de ela ser
@@ -24,31 +24,9 @@ não aferível por declaração. `movida` bloqueia a triagem até alguém reler 
 
 | ID | tipo | estado | evidência | origem | criada | documento |
 |:--:|:----:|:------:|:---------:|--------|:------:|-----------|
-| OP-020 | `defeito` | aberta | ok | T-014 (entrega concluida), reaberto na avaliacao do quadro geral | 2026-08-12 | [[research/oportunidades/OP-020-residuo-das-13-retratacoes-2-contradicoes-vigentes-no-regist]] |
-| OP-058 | `registro` | aberta | ok | T-034 proposta do executor (agente-1), confirmada por agente-3 | 2026-08-15 | [[research/oportunidades/OP-058-sobreposicao-de-objeto-entre-lab-generalizacao-ruido-central]] |
-| OP-059 | `registro` | aberta | ok | T-034 proposta do executor (agente-1), confirmada por agente-3 | 2026-08-15 | [[research/oportunidades/OP-059-sobreposicao-entre-lab-ramsey-paley-clique-e-lab-sato-tate-v]] |
-| OP-060 | `pesquisa` | aberta | ok | T-034 proposta do executor (agente-1), confirmada por agente-3 | 2026-08-15 | [[research/oportunidades/OP-060-bacia-de-complexidade-k-0-43-pi-2-nao-tem-lab-dono]] |
-| OP-062 | `registro` | aberta | **movida** | T-034 proposta do executor (agente-1), confirmada por agente-3 | 2026-08-15 | [[research/oportunidades/OP-062-encerrar-lab-langlands-geometric-bridge-sem-objeto-proprio-a]] |
-| OP-063 | `registro` | aberta | **movida** | T-034 proposta do executor (agente-1), confirmada por agente-3 | 2026-08-15 | [[research/oportunidades/OP-063-encerrar-lab-survey-3-faces-crt-que-e-entrega-concluida-e-na]] |
-| OP-064 | `registro` | aberta | **movida** | T-034 proposta do executor (agente-1), confirmada por agente-3 | 2026-08-15 | [[research/oportunidades/OP-064-encerrar-lab-caminho-b-com-desfecho-refutada-o-vies-nao-depe]] |
-| OP-065 | `registro` | aberta | ok | T-034 proposta do executor (agente-1), confirmada por agente-3 | 2026-08-15 | [[research/oportunidades/OP-065-encerrar-lab-ecdlp-orbit-investigation-com-desfecho-refutada]] |
-| OP-066 | `registro` | aberta | ok | T-034 proposta do executor (agente-1), confirmada por agente-3 | 2026-08-15 | [[research/oportunidades/OP-066-encerrar-lab-relacao-primo-quadrado-avancado-com-desfecho-re]] |
-| OP-076 | `pesquisa` | aberta | ok | T-037 (agente-2, revisor-critico), achado E do parecer de merito | 2026-08-15 | [[research/oportunidades/OP-076-gate-de-tautologia-nunca-foi-exercido-sobre-a-camada-formal-]] |
-| OP-086 | `pesquisa` | aberta | **movida** | objeto do LAB-CURVAS-ELIPTICAS-SCHOOF formulado por T-034; dono mandou por ciencia na esteira, 2026-08-15 | 2026-08-15 | [[research/oportunidades/OP-086-excesso-de-ressonancia-rho-q-d-em-curvas-cm-rho-maior-que-1-]] |
-| OP-087 | `pesquisa` | aberta | **movida** | objeto do LAB-UNIFICACAO-FINE-STRUCTURE-ALPHA; baseline SNR 7,71 em N=2e6; dono mandou por ciencia na esteira, 2026-08-15 | 2026-08-15 | [[research/oportunidades/OP-087-picos-fft-em-gamma-n-2-do-crivo-squarefree-sobrevivem-a-n-1e]] |
-| OP-088 | `pesquisa` | aberta | **movida** | objeto do LAB-CRIVO-TENSORIAL-BRIDGE; CTB-P-001 formulada no legado; dono mandou por ciencia na esteira, 2026-08-15 | 2026-08-15 | [[research/oportunidades/OP-088-v-chapeu-k-x-e-o-1-em-x-ou-cresce-como-ln-q-decide-o-que-res]] |
-| OP-089 | `pesquisa` | aberta | **movida** | objeto do LAB-MERTENS-OSCILACAO-SEGUNDA-ORDEM; D-005 com 2a e ultima tentativa; dono mandou por ciencia na esteira, 2026-08-15 | 2026-08-15 | [[research/oportunidades/OP-089-estatistica-de-o-p-de-mertens-2a-ordem-com-poder-discriminan]] |
-| OP-097 | `defeito` | aberta | ok | painel de refutadores da OP-023 | 2026-08-15 | [[research/oportunidades/OP-097-entrega-de-t-012-afirma-na-linha-60-e-nega-na-linha-70-que-3]] |
-| OP-102 | `defeito` | aberta | **movida** | T-040 (agente-2, revisor-critico), achado 1 de RC-T-040 | 2026-08-15 | [[research/oportunidades/OP-102-divisao-sim-talvez-do-lote-sato-s4-nao-segue-a-assinatura-qu]] |
-| OP-106 | `pesquisa` | aberta | **movida** | relatorio externo Discovery Harness 2026-08-15; medicao MED-C081 do arquiteto | 2026-08-15 | [[research/oportunidades/OP-106-omega-p-p-o-log-p-e-falso-por-citacao-graham-ringrose-e-a-me]] |
 | OP-107 | `pesquisa` | aberta | **movida** | relatorio externo Discovery Harness 2026-08-15 (c6_report.json), artefatos ausentes neste repositorio | 2026-08-15 | [[research/oportunidades/OP-107-c6-do-lab-paley-reduzido-a-um-unico-lema-nomeado-momentos-to]] |
 | OP-110 | `defeito` | aberta | ok | T-034 (agente-2, revisor-critico, fechamento de em_revisao) | 2026-08-16 | [[research/oportunidades/OP-110-secao-1-da-entrega-de-t-034-afirma-dicotomia-diretor-ou-mate]] |
 | OP-115 | `pesquisa` | aberta | — | T-050 | 2026-08-16 | [[research/oportunidades/OP-115-n-all-positive-de-c4-gamma-e-zera-em-4-dos-7-primos-medidos]] |
-| OP-116 | `defeito` | aberta | — | T-050 | 2026-08-16 | [[research/oportunidades/OP-116-gate-de-s1-309-julga-grupo-presente-em-um-primo-so-como-se-f]] |
-| OP-118 | `defeito` | aberta | — | T-050 / RC-T-050 | 2026-08-16 | [[research/oportunidades/OP-118-nulo-entra-como-controle-sem-que-ninguem-meca-o-poder-dele-c]] |
-| OP-122 | `defeito` | aberta | **movida** | T-042 | 2026-08-16 | [[research/oportunidades/OP-122-o-gap-3-do-fronteira3-limite-crt-md-carrega-tres-status-inco]] |
-| OP-123 | `registro` | aberta | **movida** | T-042 | 2026-08-16 | [[research/oportunidades/OP-123-o-confronto-medido-em-t-042-vive-so-dentro-da-pasta-da-taref]] |
-| OP-124 | `defeito` | aberta | ok | T-042 | 2026-08-16 | [[research/oportunidades/OP-124-a-secao-6-do-instrucoes-md-de-t-042-atribuiu-a-obj-6-um-stat]] |
 | OP-126 | `defeito` | aberta | ok | T-043 proposta do executor (agente-3), confirmada por agente-2 (revisor-critico) | 2026-08-16 | [[research/oportunidades/OP-126-as-duas-celulas-de-e-x-de-med-c108-x-20000-e-x-100000-estao-]] |
 | OP-127 | `defeito` | aberta | **movida** | T-043 proposta do executor (agente-3), confirmada por agente-2 (revisor-critico) | 2026-08-16 | [[research/oportunidades/OP-127-a-celula-de-c-108-no-registry-cita-um-arquivo-de-4-escalas-p]] |
 | OP-128 | `defeito` | aberta | ok | T-043 proposta do executor (agente-3), confirmada por agente-2 (revisor-critico) | 2026-08-16 | [[research/oportunidades/OP-128-os-4-valores-legados-de-e-x-de-verify-r09-wall-resultado-nao]] |
@@ -64,11 +42,6 @@ não aferível por declaração. `movida` bloqueia a triagem até alguém reler 
 | OP-146 | `defeito` | aberta | ok | T-054 | 2026-08-17 | [[research/oportunidades/OP-146-acao-da-auditoria-p-012-registry-linha-208-30-mai-citar-teor]] |
 | OP-148 | `defeito` | aberta | ok | T-054 | 2026-08-17 | [[research/oportunidades/OP-148-paper-kummercarries-pdf-2-168-581-b-e-binario-e-nao-entra-em]] |
 | OP-149 | `defeito` | aberta | — | T-054 | 2026-08-17 | [[research/oportunidades/OP-149-manifesto-de-t-054-secao-8-nomeia-o-cross-check-legendre-x-c]] |
-| OP-151 | `defeito` | aberta | **movida** | T-056 | 2026-08-18 | [[research/oportunidades/OP-151-bundle-congelou-o-documento-base-de-um-claim-sem-congelar-os]] |
-| OP-152 | `defeito` | aberta | — | RC-T-056 | 2026-08-18 | [[research/oportunidades/OP-152-compute-ap-fast-de-m2-ec-psie-cpp-usa-0-como-sentinela-de-3-]] |
-| OP-153 | `defeito` | aberta | **movida** | RC-T-056 | 2026-08-18 | [[research/oportunidades/OP-153-bundle-congela-o-fonte-de-um-produtor-sem-congelar-provenien]] |
-| OP-154 | `defeito` | aberta | — | T-054, atestado de conformidade de agente-2 em 2026-08-18 | 2026-08-18 | [[research/oportunidades/OP-154-o-texto-da-correcao-redigido-por-t-054-secao-10-nao-tem-rota]] |
-| OP-156 | `defeito` | aberta | **movida** | T-058 | 2026-08-18 | [[research/oportunidades/OP-156-o-objetivo-de-t-058-e-o-enunciado-verbatim-de-c-013-claim-re]] |
 | OP-159 | `defeito` | aberta | ok | T-051 | 2026-08-18 | [[research/oportunidades/OP-159-os-tres-menores-consertos-de-rc-t-051-fecham-nao-aplicados-a]] |
 | OP-160 | `defeito` | aberta | ok | T-060 | 2026-08-18 | [[research/oportunidades/OP-160-rota-21-declara-validacao-empirica-num-script-que-nao-mede-n]] |
 | OP-161 | `defeito` | aberta | — | T-060 | 2026-08-18 | [[research/oportunidades/OP-161-nenhum-dos-seis-scripts-de-kummer-calcula-um-coeficiente-bin]] |
@@ -257,9 +230,10 @@ não aferível por declaração. `movida` bloqueia a triagem até alguém reler 
 | OP-541 | `defeito` | aberta | — | T-133 | 2026-08-31 | [[research/oportunidades/OP-541-a-entrega-de-t-133-nao-traz-artefato-regeneravel-e-quatro-co]] |
 | OP-542 | `defeito` | aberta | — | T-133 | 2026-08-31 | [[research/oportunidades/OP-542-prova-contexto-md-de-t-133-declara-tabela-de-exclusoes-vazia]] |
 | OP-543 | `registro` | aberta | — | T-133 | 2026-08-31 | [[research/oportunidades/OP-543-a-branch-migracao-classificar-linhagens-carrega-o-commit-ffe]] |
-| OP-544 | `defeito` | aberta | ok | RC-PROP-LINGUAGEM-ASERCAO, achado 1 | 2026-08-31 | [[research/oportunidades/OP-544-avaliar-uma-asercao-sem-publicar-poder-discriminante-recria-]] |
+| OP-544 | `defeito` | aberta | **movida** | RC-PROP-LINGUAGEM-ASERCAO, achado 1 | 2026-08-31 | [[research/oportunidades/OP-544-avaliar-uma-asercao-sem-publicar-poder-discriminante-recria-]] |
 | OP-545 | `defeito` | aberta | ok | RC-PROP-LINGUAGEM-ASERCAO, oportunidade 2; medido sobre research/revisoes/ | 2026-08-31 | [[research/oportunidades/OP-545-10-dos-21-pareceres-fechados-que-citam-codigo-citam-arquivo-]] |
 | OP-546 | `registro` | aberta | ok | RC-PROP-LINGUAGEM-ASERCAO, oportunidade 3 | 2026-08-31 | [[research/oportunidades/OP-546-resumo-json-publica-veredito-re-derivado-e-auto-relato-lado-]] |
+| OP-547 | `registro` | aberta | — | T-139 | 2026-08-31 | [[research/oportunidades/OP-547-a-classificacao-de-forma-dos-80-claims-de-t-139-e-leitura-de]] |
 
 ## Aceitas
 
@@ -293,9 +267,36 @@ não aferível por declaração. `movida` bloqueia a triagem até alguém reler 
 
 | ID | tipo | estado | evidência | origem | criada | documento |
 |:--:|:----:|:------:|:---------:|--------|:------:|-----------|
+| OP-020 | `defeito` | recusada | ok | T-014 (entrega concluida), reaberto na avaliacao do quadro geral | 2026-08-12 | [[research/oportunidades/OP-020-residuo-das-13-retratacoes-2-contradicoes-vigentes-no-regist]] |
+| OP-058 | `registro` | recusada | ok | T-034 proposta do executor (agente-1), confirmada por agente-3 | 2026-08-15 | [[research/oportunidades/OP-058-sobreposicao-de-objeto-entre-lab-generalizacao-ruido-central]] |
+| OP-059 | `registro` | recusada | ok | T-034 proposta do executor (agente-1), confirmada por agente-3 | 2026-08-15 | [[research/oportunidades/OP-059-sobreposicao-entre-lab-ramsey-paley-clique-e-lab-sato-tate-v]] |
+| OP-060 | `pesquisa` | recusada | ok | T-034 proposta do executor (agente-1), confirmada por agente-3 | 2026-08-15 | [[research/oportunidades/OP-060-bacia-de-complexidade-k-0-43-pi-2-nao-tem-lab-dono]] |
+| OP-062 | `registro` | recusada | **movida** | T-034 proposta do executor (agente-1), confirmada por agente-3 | 2026-08-15 | [[research/oportunidades/OP-062-encerrar-lab-langlands-geometric-bridge-sem-objeto-proprio-a]] |
+| OP-063 | `registro` | recusada | **movida** | T-034 proposta do executor (agente-1), confirmada por agente-3 | 2026-08-15 | [[research/oportunidades/OP-063-encerrar-lab-survey-3-faces-crt-que-e-entrega-concluida-e-na]] |
+| OP-064 | `registro` | recusada | **movida** | T-034 proposta do executor (agente-1), confirmada por agente-3 | 2026-08-15 | [[research/oportunidades/OP-064-encerrar-lab-caminho-b-com-desfecho-refutada-o-vies-nao-depe]] |
+| OP-065 | `registro` | recusada | ok | T-034 proposta do executor (agente-1), confirmada por agente-3 | 2026-08-15 | [[research/oportunidades/OP-065-encerrar-lab-ecdlp-orbit-investigation-com-desfecho-refutada]] |
+| OP-066 | `registro` | recusada | ok | T-034 proposta do executor (agente-1), confirmada por agente-3 | 2026-08-15 | [[research/oportunidades/OP-066-encerrar-lab-relacao-primo-quadrado-avancado-com-desfecho-re]] |
+| OP-076 | `pesquisa` | recusada | ok | T-037 (agente-2, revisor-critico), achado E do parecer de merito | 2026-08-15 | [[research/oportunidades/OP-076-gate-de-tautologia-nunca-foi-exercido-sobre-a-camada-formal-]] |
+| OP-086 | `pesquisa` | recusada | **movida** | objeto do LAB-CURVAS-ELIPTICAS-SCHOOF formulado por T-034; dono mandou por ciencia na esteira, 2026-08-15 | 2026-08-15 | [[research/oportunidades/OP-086-excesso-de-ressonancia-rho-q-d-em-curvas-cm-rho-maior-que-1-]] |
+| OP-087 | `pesquisa` | recusada | **movida** | objeto do LAB-UNIFICACAO-FINE-STRUCTURE-ALPHA; baseline SNR 7,71 em N=2e6; dono mandou por ciencia na esteira, 2026-08-15 | 2026-08-15 | [[research/oportunidades/OP-087-picos-fft-em-gamma-n-2-do-crivo-squarefree-sobrevivem-a-n-1e]] |
+| OP-088 | `pesquisa` | recusada | **movida** | objeto do LAB-CRIVO-TENSORIAL-BRIDGE; CTB-P-001 formulada no legado; dono mandou por ciencia na esteira, 2026-08-15 | 2026-08-15 | [[research/oportunidades/OP-088-v-chapeu-k-x-e-o-1-em-x-ou-cresce-como-ln-q-decide-o-que-res]] |
+| OP-089 | `pesquisa` | recusada | **movida** | objeto do LAB-MERTENS-OSCILACAO-SEGUNDA-ORDEM; D-005 com 2a e ultima tentativa; dono mandou por ciencia na esteira, 2026-08-15 | 2026-08-15 | [[research/oportunidades/OP-089-estatistica-de-o-p-de-mertens-2a-ordem-com-poder-discriminan]] |
 | OP-094 | `defeito` | recusada | — | T-041 (agente-2, revisor-critico), achado 2 de RC-T-041 | 2026-08-15 | [[research/oportunidades/OP-094-preparar-linhagem-js-trunca-id-e-nome-de-arquivo-em-54-chars]] |
+| OP-097 | `defeito` | recusada | ok | painel de refutadores da OP-023 | 2026-08-15 | [[research/oportunidades/OP-097-entrega-de-t-012-afirma-na-linha-60-e-nega-na-linha-70-que-3]] |
+| OP-102 | `defeito` | recusada | **movida** | T-040 (agente-2, revisor-critico), achado 1 de RC-T-040 | 2026-08-15 | [[research/oportunidades/OP-102-divisao-sim-talvez-do-lote-sato-s4-nao-segue-a-assinatura-qu]] |
+| OP-106 | `pesquisa` | recusada | **movida** | relatorio externo Discovery Harness 2026-08-15; medicao MED-C081 do arquiteto | 2026-08-15 | [[research/oportunidades/OP-106-omega-p-p-o-log-p-e-falso-por-citacao-graham-ringrose-e-a-me]] |
+| OP-116 | `defeito` | recusada | — | T-050 | 2026-08-16 | [[research/oportunidades/OP-116-gate-de-s1-309-julga-grupo-presente-em-um-primo-so-como-se-f]] |
+| OP-118 | `defeito` | recusada | — | T-050 / RC-T-050 | 2026-08-16 | [[research/oportunidades/OP-118-nulo-entra-como-controle-sem-que-ninguem-meca-o-poder-dele-c]] |
+| OP-122 | `defeito` | recusada | **movida** | T-042 | 2026-08-16 | [[research/oportunidades/OP-122-o-gap-3-do-fronteira3-limite-crt-md-carrega-tres-status-inco]] |
+| OP-123 | `registro` | recusada | **movida** | T-042 | 2026-08-16 | [[research/oportunidades/OP-123-o-confronto-medido-em-t-042-vive-so-dentro-da-pasta-da-taref]] |
+| OP-124 | `defeito` | recusada | ok | T-042 | 2026-08-16 | [[research/oportunidades/OP-124-a-secao-6-do-instrucoes-md-de-t-042-atribuiu-a-obj-6-um-stat]] |
 | OP-140 | `defeito` | recusada | — | medido pelo arquiteto em 2026-08-16 ao concluir T-042: a fila marcava 13/12 antes e 13/12 depois, e concluir nao liberou vaga | 2026-08-16 | [[research/oportunidades/OP-140-vivas-do-planejar-js-omite-em-conformidade-as-tarefas-a-um-p]] |
 | OP-150 | `defeito` | recusada | — | T-054 | 2026-08-17 | [[research/oportunidades/OP-150-propor-js-confirmar-grava-recusada-em-propostas-md-para-toda]] |
+| OP-151 | `defeito` | recusada | **movida** | T-056 | 2026-08-18 | [[research/oportunidades/OP-151-bundle-congelou-o-documento-base-de-um-claim-sem-congelar-os]] |
+| OP-152 | `defeito` | recusada | — | RC-T-056 | 2026-08-18 | [[research/oportunidades/OP-152-compute-ap-fast-de-m2-ec-psie-cpp-usa-0-como-sentinela-de-3-]] |
+| OP-153 | `defeito` | recusada | **movida** | RC-T-056 | 2026-08-18 | [[research/oportunidades/OP-153-bundle-congela-o-fonte-de-um-produtor-sem-congelar-provenien]] |
+| OP-154 | `defeito` | recusada | — | T-054, atestado de conformidade de agente-2 em 2026-08-18 | 2026-08-18 | [[research/oportunidades/OP-154-o-texto-da-correcao-redigido-por-t-054-secao-10-nao-tem-rota]] |
+| OP-156 | `defeito` | recusada | **movida** | T-058 | 2026-08-18 | [[research/oportunidades/OP-156-o-objetivo-de-t-058-e-o-enunciado-verbatim-de-c-013-claim-re]] |
 | OP-190 | `defeito` | recusada | — | T-046, proposta 3 do executor, confirmada por agente-1 em RC-T-046 | 2026-08-19 | [[research/oportunidades/OP-190-criterio-de-morte-herdado-literal-da-oportunidade-de-origem-]] |
 | OP-285 | `defeito` | recusada | — | RC-T-064 | 2026-08-20 | [[research/oportunidades/OP-285-propor-js-confirmar-resolve-a-raiz-de-tarefas-contra-process]] |
 | OP-294 | `defeito` | recusada | — | T-084 (montagem) | 2026-08-20 | [[research/oportunidades/OP-294-registry-md-linhas-21-22-listam-c-013-entre-os-claims-retrat]] |

@@ -4,14 +4,14 @@ tipo_documento: investigacao.oportunidade
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: registro
-estado: aberta
+estado: recusada
 origem: T-042
 criado_em: 2026-08-16
 medido_em:
   - AGENTS.md@73823f83c34b
   - research/tarefas/T-042/bundle/arquivos/obsidian/brain/objetivos/obj_6_riemann_hypothesis/analises/fronteira3_limite_crt.md@cb622f7ad200
   - research/tarefas/T-042/outbox/resultado.md@e085d1a333bc
-atualizado_em: 2026-08-16
+atualizado_em: 2026-08-31
 ---
 
 # OP-123 — o confronto medido em T-042 vive so dentro da pasta da tarefa, e OP-024 pedia anotacao que nenhum papel pode fazer
@@ -38,4 +38,4 @@ Rodado `grep -ril` sobre `research/oportunidades/` para `fronteira3` e `C-109`: 
 
 ## Decisão
 
-<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+**Recusada pelo planejador em 2026-08-31.** É pedido de colocação de um documento em research/ (mover/derivar o registro de T-042/outbox para um caminho estável), decisão de curadoria de onde o conteúdo mora, não um conserto de conteúdo científico; e a fila de tarefas está no teto (22/12), sem vaga para esta rodada.

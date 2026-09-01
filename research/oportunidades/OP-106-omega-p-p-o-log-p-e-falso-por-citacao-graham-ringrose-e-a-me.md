@@ -4,14 +4,14 @@ tipo_documento: investigacao.oportunidade
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: pesquisa
-estado: aberta
+estado: recusada
 origem: relatorio externo Discovery Harness 2026-08-15; medicao MED-C081 do arquiteto
 destino: lab
 papel_alvo: planejador
 criado_em: 2026-08-15
 medido_em:
   - research/labs/ramsey-paley-clique/lab.md@2ed0c39a8483
-atualizado_em: 2026-08-15
+atualizado_em: 2026-08-31
 ---
 
 # OP-106 — omega(P_p)=O(log p) e falso por citacao (Graham-Ringrose) e a medicao exata da faixa fresca p>1201 toca o criterio de encerramento de LAB-RAMSEY-PALEY-CLIQUE
@@ -79,4 +79,7 @@ mesma: uma se resolve editando documento, a outra decidindo o lab.
 
 ## Decisão
 
-<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+**Recusada pelo planejador em 2026-08-31.** `destino: lab` — decidir se `LAB-RAMSEY-PALEY-CLIQUE`
+encerra por `refutada` diante da faixa fresca já medida é ato de curador/diretor do lab, não
+do planejador; nenhum curador atuou nesta rodada. Fica registrada e reversível; a fila de
+tarefas também está no teto (22/12).

@@ -4,13 +4,13 @@ tipo_documento: operacao.tarefa
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tarefa_id: T-139
-estado_operacional: resultado_entregue
+estado_operacional: em_revisao
 papel: agente-cientifico
 classe: pesquisa
 prioridade: 1
 criterio_de_morte: (a) REGRA DEPOIS DO DADO: a regra que separa avaliavel de nao-avaliavel tem de estar escrita ANTES de classificar o primeiro claim, e escrita de modo que outra pessoa aplique e chegue ao mesmo lado. Se a entrega ajustar a regra depois de ver a distribuicao, a medicao nao mede nada e a tarefa FALHA. (b) OTIMISMO SEM DADO: contar como avaliavel um claim cujo dado nao existe no repositorio, sem separar as duas colunas, falha — "avaliavel em principio" e "avaliavel hoje" sao numeros diferentes e e a diferenca entre eles que dimensiona o trabalho. (c) O DESFECHO "NAO VALE" E RESULTADO: se a medicao disser que poucos claims tem forma executavel, a entrega recomenda NAO construir a linguagem e isso e sucesso da tarefa, nao fracasso.
 criado_em: 2026-08-31T23:27:29.218Z
-atualizado_em: 2026-08-31T23:30:32.617Z
+atualizado_em: 2026-09-01T00:53:11.815Z
 ---
 
 # T-139 — medir quantos dos 80 claims teriam forma executavel numa linguagem de asercao, e quantos tem o dado para avaliar hoje

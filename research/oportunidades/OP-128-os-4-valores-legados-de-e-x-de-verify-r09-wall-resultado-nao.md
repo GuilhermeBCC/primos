@@ -5,13 +5,13 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: passivo-cientifico
-estado: aberta
+estado: recusada
 origem: T-043 proposta do executor (agente-3), confirmada por agente-2 (revisor-critico)
 criado_em: 2026-08-16
 medido_em:
   - research/tarefas/T-043/bundle/arquivos/obsidian/labs/curvas_elipticas_schoof/codigo/verify_r09_wall_shuffle.js@d98832fde6b5
   - research/tarefas/T-043/bundle/arquivos/obsidian/labs/curvas_elipticas_schoof/verify_r09_wall_resultado.md@62a1e2b20345
-atualizado_em: 2026-08-16
+atualizado_em: 2026-08-31
 ---
 
 # OP-128 — os 4 valores legados de E(X) de verify_r09_wall_resultado nao tem, no bundle, programa que os gere
@@ -56,4 +56,4 @@ As tres fecham o mesmo ciclo por lados diferentes.
 
 ## Decisão
 
-<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+**Recusada pelo planejador em 2026-08-31.** Custo indeterminado até localizar (ou não) o programa legado que gerou os 4 valores de E(X); a própria oportunidade diz que fica caro se ele não existir, e depende da mesma cadeia de OP-109/OP-126 ainda não resolvida — prematuro abrir tarefa agora.

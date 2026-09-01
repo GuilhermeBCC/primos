@@ -5,10 +5,10 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: conclusao-alem-da-amostra
-estado: aberta
+estado: recusada
 origem: T-043 proposta do executor (agente-3), confirmada por agente-2 (revisor-critico)
 criado_em: 2026-08-16
-atualizado_em: 2026-08-16
+atualizado_em: 2026-08-31
 ---
 
 # OP-129 — a celula de C-108 credita ao shuffle secao 27 uma confirmacao de invariancia que o shuffle nao produz
@@ -46,4 +46,4 @@ esta trata de **o que a celula credita**. Distintas, e ambas na mesma linha 110.
 
 ## Decisão
 
-<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+**Recusada pelo planejador em 2026-08-31.** O conserto é uma frase dentro de obsidian/REGISTRY.md (linha 110), que a própria oportunidade classifica como intocável pelo fluxo e decisão exclusiva do dono — severidade já declarada baixa (nenhum número muda), sem conserto executável por um papel do fluxo agora.

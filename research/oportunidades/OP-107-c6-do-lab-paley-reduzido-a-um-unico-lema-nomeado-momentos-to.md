@@ -4,14 +4,14 @@ tipo_documento: investigacao.oportunidade
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: pesquisa
-estado: aberta
+estado: recusada
 origem: relatorio externo Discovery Harness 2026-08-15 (c6_report.json), artefatos ausentes neste repositorio
 destino: lab
 papel_alvo: planejador
 criado_em: 2026-08-15
 medido_em:
   - research/labs/sato-tate-vertical-cliques/lab.md@344041a8907d
-atualizado_em: 2026-08-15
+atualizado_em: 2026-08-31
 ---
 
 # OP-107 — c6 do lab Paley reduzido a um unico lema nomeado (momentos torcidos de genero 2) segundo relatorio externo cujos artefatos nao existem neste repositorio
@@ -114,4 +114,10 @@ por falta de fonte, como já está escrito no critério de morte.
 
 ## Decisão
 
-<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+**Recusada pelo planejador em 2026-08-31.** Já existe tarefa em andamento cobrindo a perna
+acionável: `T-095` executa o ansatz de Jacobi, que é a parte desta oportunidade que não
+depende de artefato externo. O que resta desta OP (a cadeia citável do relatório externo)
+está bloqueado pela ausência do próprio artefato (`c6_report.json`, commits `cdd5790`/
+`5ae771b` inexistentes no repo) — não é acionável agora, e o critério de morte por 30 dias
+já está escrito e correndo. Fica `recusada` e reversível; `destino: lab` também torna a
+decisão de fundo trabalho de curador, não do planejador.

@@ -5,14 +5,14 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: passivo-cientifico
-estado: aberta
+estado: recusada
 origem: T-043 proposta do executor (agente-3), confirmada por agente-2 (revisor-critico)
 criado_em: 2026-08-16
 medido_em:
   - research/evidencias/externas/MED-C081-omega-exato-ate-1493.md@d180c4cf9838
   - research/evidencias/externas/MED-C108-razao-ate-1e6.md@354f2cfda811
   - research/tarefas/T-043/bundle/arquivos/obsidian/labs/curvas_elipticas_schoof/verify_r09_wall_resultado.md@62a1e2b20345
-atualizado_em: 2026-08-16
+atualizado_em: 2026-08-31
 ---
 
 # OP-127 — a celula de C-108 no REGISTRY cita um arquivo de 4 escalas para uma medicao de 9 escalas que ele nao contem
@@ -58,4 +58,4 @@ razao** e `OP-109` da **ausencia do programa**; nenhuma trata de **onde a celula
 
 ## Decisão
 
-<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+**Recusada pelo planejador em 2026-08-31.** O conserto é uma citação dentro de obsidian/REGISTRY.md, que a própria oportunidade classifica como intocável pelo fluxo e decisão exclusiva do dono — não há tarefa executável por um papel para abrir aqui, só o registro já feito.

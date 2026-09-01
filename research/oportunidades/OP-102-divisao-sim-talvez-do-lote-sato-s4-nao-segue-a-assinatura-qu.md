@@ -5,7 +5,7 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: divergencia-nao-comparada
-estado: aberta
+estado: recusada
 origem: T-040 (agente-2, revisor-critico), achado 1 de RC-T-040
 papel_alvo: revisor-integrador
 criado_em: 2026-08-15
@@ -13,7 +13,7 @@ medido_em:
   - research/migracao/inventario-bruto/sato-s4.jsonl@65057901543d
   - research/tarefas/T-040/outbox/linhagens/stv/STV-bloco-quadratico-total-c4-gamma-v1.md@7b80fb65c466
   - research/tarefas/T-040/outbox/resultado.md@2396f5915138
-atualizado_em: 2026-08-15
+atualizado_em: 2026-08-31
 ---
 
 # OP-102 — divisao sim/talvez do lote sato-s4 nao segue a assinatura que declara seguir: bloco_quadratico_total fecha em (p-4)(p-5)(234-52p), polinomio puro em p, e foi migrado, enquanto tres irmaos de familia ficaram em talvez pelo mesmo padrao
@@ -106,4 +106,7 @@ superfície canônica e quem recebe a garantia de escopo que este achado derruba
 
 ## Decisão
 
-<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+**Recusada pelo planejador em 2026-08-31.** A fila de tarefas está no teto (22/12): nenhuma
+oportunidade pode virar tarefa nesta rodada. A oportunidade passa bem nas seis perguntas
+(inconsistência de classificação documentada linha a linha, custo baixo, severidade `maior`
+já classificada por `RC-T-040`, sem duplicata). Recomendo reabrir quando houver vaga.

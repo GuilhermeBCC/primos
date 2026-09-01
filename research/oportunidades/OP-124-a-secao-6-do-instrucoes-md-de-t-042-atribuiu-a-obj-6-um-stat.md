@@ -5,7 +5,7 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: divergencia-nao-comparada
-estado: aberta
+estado: recusada
 origem: T-042
 papel_alvo: montador-contexto
 criado_em: 2026-08-16
@@ -13,7 +13,7 @@ medido_em:
   - research/tarefas/T-042/bundle/arquivos/obsidian/brain/REGISTRY.md@ee1c03ccab36
   - research/tarefas/T-042/bundle/instrucoes.md@3cb8ec580e6b
   - research/tarefas/T-042/outbox/resultado.md@e085d1a333bc
-atualizado_em: 2026-08-16
+atualizado_em: 2026-08-31
 ---
 
 # OP-124 — a secao 6 do instrucoes.md de T-042 atribuiu a obj_6 um Status que e da fronteira F-04
@@ -40,4 +40,4 @@ Rodado `grep -ril` sobre `research/oportunidades/` para `F-04` e para `montagem|
 
 ## Decisão
 
-<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+**Recusada pelo planejador em 2026-08-31.** Erro de atribuição de bloco de Status no portão de precedência de T-042, com correção nomeada e barata (reconciliar nomes fronteira3/obj_6/F-03/F-04) — passa nas seis perguntas com folga. Recuso só por fila de tarefas no teto (22/12); recomendo reabrir quando houver vaga.

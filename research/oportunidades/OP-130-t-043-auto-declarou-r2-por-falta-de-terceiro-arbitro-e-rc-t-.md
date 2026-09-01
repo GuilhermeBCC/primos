@@ -5,12 +5,12 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: registro
 papel_alvo: revisor-integrador
-estado: aberta
+estado: recusada
 origem: T-043 (agente-2, revisor-critico), secao 'O que nao caiu' de RC-T-043
 criado_em: 2026-08-16
 medido_em:
   - research/tarefas/T-043/bundle/arquivos/research/governanca/papeis/revisor-critico.md@4f9f9dfd6a6d
-atualizado_em: 2026-08-16
+atualizado_em: 2026-08-31
 ---
 
 # OP-130 — T-043 auto-declarou R2 por falta de terceiro arbitro, e RC-T-043 forneceu o arbitro: a graduacao de rigor esta parada num campo que ninguem reavaliou
@@ -65,4 +65,4 @@ encontrei duplicata.
 
 ## Decisão
 
-<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+**Recusada pelo planejador em 2026-08-31.** Graduar o rigor de T-043 é prerrogativa do revisor-integrador, não uma execução que o planejador agende como tarefa — a própria oportunidade nasce roteada a esse papel por autoridade, não por trabalho pendente; e a fila de tarefas está no teto (22/12).

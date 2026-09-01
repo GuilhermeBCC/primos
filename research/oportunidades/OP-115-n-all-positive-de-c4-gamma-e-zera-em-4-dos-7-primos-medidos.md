@@ -4,10 +4,10 @@ tipo_documento: investigacao.oportunidade
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: pesquisa
-estado: aberta
+estado: recusada
 origem: T-050
 criado_em: 2026-08-16
-atualizado_em: 2026-08-16
+atualizado_em: 2026-08-31
 ---
 
 # OP-115 — N_all_positive de c4(Gamma_e) zera em 4 dos 7 primos medidos
@@ -65,4 +65,7 @@ OP-113) sao todos sobre montagem de contexto, nao sobre a quantidade medida. Sem
 
 ## Decisão
 
-<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+**Recusada pelo planejador em 2026-08-31.** A fila de tarefas está no teto (22/12): nenhuma
+oportunidade pode virar tarefa nesta rodada. A oportunidade passa bem nas seis perguntas
+(fenômeno medido e reconferido com controles, custo baixo-médio, critério de morte por
+negativo limpo, sem duplicata). Recomendo reabrir quando houver vaga.

@@ -5,13 +5,13 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: residuo-de-conserto
-estado: aberta
+estado: recusada
 origem: painel de refutadores da OP-023
 papel_alvo: revisor-critico
 criado_em: 2026-08-15
 medido_em:
   - research/entregas/T-012-w3.md@38c77dafbd6b
-atualizado_em: 2026-08-15
+atualizado_em: 2026-08-31
 ---
 
 # OP-097 — entrega de T-012 afirma na linha 60 e nega na linha 70 que 34 features foram medidas, e rotula como outro conjunto um conjunto identico
@@ -95,4 +95,7 @@ Nenhuma oportunidade aberta trata da entrega de `T-012`.
 
 ## Decisão
 
-<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+**Recusada pelo planejador em 2026-08-31.** A fila de tarefas está no teto (22/12): nenhuma
+oportunidade pode virar tarefa nesta rodada. A oportunidade passa bem nas seis perguntas
+(contradição interna concreta, custo baixo — reescrita de três frases —, sem duplicata).
+Recomendo reabrir quando houver vaga.

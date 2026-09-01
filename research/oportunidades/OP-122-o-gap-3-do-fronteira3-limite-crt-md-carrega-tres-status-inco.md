@@ -5,14 +5,14 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: divergencia-nao-comparada
-estado: aberta
+estado: recusada
 origem: T-042
 papel_alvo: revisor-integrador
 criado_em: 2026-08-16
 medido_em:
   - AGENTS.md@73823f83c34b
   - research/tarefas/T-042/outbox/resultado.md@e085d1a333bc
-atualizado_em: 2026-08-16
+atualizado_em: 2026-08-31
 ---
 
 # OP-122 — o Gap 3 do fronteira3_limite_crt.md carrega tres status incompativeis no mesmo arquivo
@@ -39,4 +39,4 @@ Rodado `grep -ril` sobre `research/oportunidades/` para `gap 3`, `fronteira3` e 
 
 ## Decisão
 
-<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+**Recusada pelo planejador em 2026-08-31.** Decidir qual dos três status vale exige julgar o mérito do Gap 3, o que a própria oportunidade reconhece atravessar a barra de AGENTS.md 2.5 — não é um conserto que o fluxo executa, é uma decisão de mérito fora do alcance de uma tarefa agendável agora, e a fila de tarefas também está no teto (22/12).

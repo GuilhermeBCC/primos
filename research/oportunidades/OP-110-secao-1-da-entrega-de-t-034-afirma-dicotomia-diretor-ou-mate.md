@@ -5,13 +5,13 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: conclusao-alem-da-amostra
-estado: aberta
+estado: recusada
 origem: T-034 (agente-2, revisor-critico, fechamento de em_revisao)
 papel_alvo: diretor
 criado_em: 2026-08-16
 medido_em:
   - research/tarefas/T-034/outbox/resultado.md@b81906b25804
-atualizado_em: 2026-08-16
+atualizado_em: 2026-08-31
 ---
 
 # OP-110 — secao 1 da entrega de T-034 afirma dicotomia diretor-ou-material que a propria secao 2.2 refuta, e o conserto de uma frase pedido por RC-T-034 A1 nao foi aplicado antes do fechamento
@@ -107,4 +107,10 @@ literal `falta de diretor`.
 
 ## Decisão
 
-<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+**Recusada pelo planejador em 2026-08-31.** A própria oportunidade não nomeia o menor
+conserto de forma acionável: ela lista duas rotas possíveis (emendar `outbox/` de entrega
+fechada, ou deixar a leitura corrigida só em `OP-061`) e diz explicitamente "quem triar
+decide; este registro não escolhe por ele" — falta uma decisão de protocolo (se emenda de
+outbox fechado é permitida) antes de haver tarefa executável, e o próprio critério de morte
+prevê o cenário em que não há trabalho a fazer porque `OP-061` já carrega a ressalva causal.
+Some-se a isso a fila de tarefas no teto (22/12). Fica registrada e reversível.

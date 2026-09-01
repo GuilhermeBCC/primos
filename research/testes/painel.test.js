@@ -4,7 +4,7 @@
 // estado_documental: ativo
 // autoria: Guilherme Farias Lima
 // criado_em: 2026-08-26
-// atualizado_em: 2026-08-26
+// atualizado_em: 2026-09-01
 //
 // Testes do painel de leitura. Tudo roda em raiz descartavel de `os.tmpdir()`: a suite NAO
 // publica estado do repositorio, e `test/run.js:75` sela `research/projecoes/` antes e depois
@@ -566,10 +566,11 @@ test("servidor: /api/labs conta tarefa viva por lab", async (t) => {
 // chamadas de `vm.runInContext`. Medido antes de escrever este teste: duas chamadas no MESMO
 // contexto NAO reproduzem a colisao — o `vm` da a cada script um escopo lexical proprio, e a
 // primeira versao deste teste passava com o defeito presente. Concatenar reproduz.
-test("publico: os cinco scripts coexistem no mesmo escopo global de <script> classico", () => {
+// O contexto de <script> classico, montado uma vez. Dois testes precisam dele: o que prova
+// que os arquivos coexistem no mesmo escopo global, e o que executa as colunas de verdade.
+// Duplicar era manter dois DOMs falsos em sincronia — e o segundo iria envelhecer calado.
+function contextoPublico() {
   const vm = require("node:vm");
-  const publico = path.join(__dirname, "..", "ferramentas", "painel", "publico");
-
   const elementoFalso = () => ({
     textContent: "", innerHTML: "", value: "", disabled: false, hidden: false,
     dataset: {}, options: { length: 0 }, style: {},
@@ -598,6 +599,14 @@ test("publico: os cinco scripts coexistem no mesmo escopo global de <script> cla
   };
   caixa.window = caixa;
   vm.createContext(caixa);
+  return caixa;
+}
+
+test("publico: os cinco scripts coexistem no mesmo escopo global de <script> classico", () => {
+  const vm = require("node:vm");
+  const publico = path.join(__dirname, "..", "ferramentas", "painel", "publico");
+  const caixa = contextoPublico();
+
 
   // A ordem sai do proprio `index.html`: um teste que fixasse a lista a mao deixaria de cobrir
   // o terceiro script no dia em que ele entrar na pagina.
@@ -934,4 +943,52 @@ test("quadro: o bloco de evidencias alimenta o cracha da aba com `retratado`", a
   // `limite: 0` — o quadro leva CONTAGEM, nao os dossies. Servir os itens aqui inflaria a
   // resposta que ja e a maior do painel, para uma faixa que so mostra numeros.
   assert.deepEqual(q.evidencias.colunas.map((c) => c.itens.length), [0, 0, 0]);
+});
+
+test("publico: a coluna `id` da aba Evidencias leva a ANCORA da afirmacao, e escapa", () => {
+  const vm = require("node:vm");
+  const publico = path.join(__dirname, "..", "ferramentas", "painel", "publico");
+  const caixa = contextoPublico();
+  const casca = fs.readFileSync(path.join(publico, "index.html"), "utf8");
+  const scripts = [...casca.matchAll(/<script src="\/app\/([\w.-]+\.js)"><\/script>/g)].map((m) => m[1]);
+  vm.runInContext(
+    scripts.map((n) => fs.readFileSync(path.join(publico, n), "utf8")).join(";"),
+    caixa, { filename: "publico/*.js" });
+
+  const cfg = caixa.PainelListas.ROTAS.evidencias;
+  assert.ok(cfg, "a aba precisa estar na tabela de rotas, senao o link do menu cai em rota desconhecida");
+
+  // As duas colunas `id` e `afirmacao` eram um fato so: o `id` do dossie E a afirmacao com
+  // prefixo (`EVD-A-BRAIN-C-001` para `A-BRAIN-C-001`), medido 70/70. Este assert e o que
+  // impede a coluna repetida de voltar — e ela custava 197 px numa tabela que ja estourava.
+  assert.ok(!cfg.colunas.some((c) => c.chave === "alvo"),
+    "`alvo` nao volta a ser coluna propria: repetiria a coluna id ao lado");
+
+  const html = cfg.colunas[0].html({
+    id: "EVD-A-BRAIN-C-001",
+    alvo: "[[research/evidencias/brain/C-001/evidencia.md#^A-BRAIN-C-001]]",
+    caminho: "research/evidencias/brain/C-001/evidencia.md",
+  });
+  assert.match(html, /href="#\/documento\/research\/evidencias\/brain\/C-001\/evidencia\.md#A-BRAIN-C-001"/,
+    "o `^` do block id cai fora e o resto vira ancora que `app.js` sabe rolar");
+  assert.ok(html.includes(">EVD-A-BRAIN-C-001<"), "o texto continua sendo o id, nao o bloco");
+
+  // Os 9 sem `alvo` nao podem virar href quebrado nem sumir da lista.
+  const semAlvo = cfg.colunas[0].html({ id: "PSQ-VERBATIM", alvo: null, caminho: "research/linhagens/psq/x.md" });
+  assert.match(semAlvo, /href="#\/documento\/research\/linhagens\/psq\/x\.md"/);
+  assert.ok(!semAlvo.includes("#undefined") && !semAlvo.includes("#null"));
+
+  // `alvo` sai de frontmatter e NAO passa por renderizador de markdown: se a coluna nao
+  // escapar, um wikilink forjado injeta atributo no proprio <a> que ela monta.
+  const forjado = cfg.colunas[0].html({
+    id: 'a" onmouseover="x',
+    alvo: '[[p.md#^b" onload="y]]',
+    caminho: "p.md",
+  });
+  assert.ok(!/onload="y/.test(forjado), "o bloco forjado nao pode escapar do atributo href");
+  assert.ok(!/onmouseover="x/.test(forjado), "o id forjado nao pode escapar do texto do link");
+
+  // A nota do rodape LE do envelope. Escrita a mao, ela mentiria no dia seguinte.
+  assert.equal(cfg.nota({ semClassificacao: 0 }), "");
+  assert.match(cfg.nota({ semClassificacao: 9 }), /^ . 9 sem classificacao epistemica/);
 });

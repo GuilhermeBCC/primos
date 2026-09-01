@@ -5,7 +5,7 @@
 // estado_documental: ativo
 // autoria: Guilherme Farias Lima
 // criado_em: 2026-08-26
-// atualizado_em: 2026-08-26
+// atualizado_em: 2026-09-01
 //
 // Servidor do painel de leitura. `node:http` puro, zero dependencia: `package.json` nao tem
 // `dependencies` nem `devDependencies`, e a primeira dependencia do projeto nao vai ser para

@@ -5,13 +5,13 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: conclusao-alem-da-amostra
-estado: aberta
+estado: aceita
 origem: T-086 / RC-T-086 achado 2
 papel_alvo: diretor
 criado_em: 2026-08-25
 medido_em:
   - research/tarefas/T-086/bundle/arquivos/research/tarefas/T-083/outbox/enumeracao-mutantes.py@55a17bc41f74
-atualizado_em: 2026-08-25
+atualizado_em: 2026-09-01
 ---
 
 # OP-382 — o comparador de verificacao-kummer-estendida.py e igualdade exata sobre enumeracao exaustiva e nao tem piso de deteccao (menor taxa detectavel 5,044e-7), mas RES-T-064 7.2, RES-T-083 6.1 e RES-T-086 10.1 tratam poder contra erro raro como propriedade graduavel do instrumento quando a taxa medida e do mutante
@@ -107,3 +107,17 @@ Comandos da busca: `grep -l -i "piso de deteccao|taxa minima detect|menor taxa d
 "verificacao-kummer|enumeracao-mutantes|erro raro|controle positivo"` devolveu 22, todos lidos
 pelo título e os cinco acima pelo corpo. Não foi encontrada oportunidade aberta que afirme a
 ausência de piso de detecção.
+
+## Decisão
+
+**aceita, bloqueada.** Achado correto e a própria oportunidade nomeia por que não é conserto de
+executor: `RES-T-064` e `RES-T-083` são entregas fechadas com pareceres próprios, e decidir se a
+reconciliação vira nota, errata ou tarefa nova é "de quem tem autoridade sobre entrega
+integrada" — por isso o `papel_alvo` já é `diretor`, não `agente-cientifico`. É decisão de outro
+papel, explicitamente declarada como tal pela própria oportunidade, e não uma correção mecânica
+que este lote de conserto de defeitos possa tomar por conta própria. Nada foi alterado em
+`RES-T-064`, `RES-T-083` nem `RES-T-086`.
+
+Achado colateral, registrado por honestidade: esta oportunidade nasceu (commit `21862189`,
+2026-08-25) sem a seção `## Decisão` que o template exige — ela foi acrescentada agora, nesta
+triagem, e não existia antes.

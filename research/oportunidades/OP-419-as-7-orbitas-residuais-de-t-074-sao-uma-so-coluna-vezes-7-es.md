@@ -5,11 +5,11 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: divergencia-nao-comparada
-estado: aberta
+estado: aceita
 origem: T-074 (persistencia de T_O, ordem do dono)
 papel_alvo: diretor
 criado_em: 2026-08-25
-atualizado_em: 2026-08-25
+atualizado_em: 2026-09-01
 ---
 
 # OP-419 — as 7 orbitas residuais de T-074 sao uma so coluna vezes 7 escalares (T_O = |O| . f(p), exato em 140 de 140 celulas), entao 'toda uma das 7' e 'nenhuma das 7' sao os dois unicos desfechos e o criterio de morte e exaustivo: a tarefa tem 1 caso de teste, nao 7
@@ -99,4 +99,11 @@ resolvida pela persistencia; esta mede o desenho da tarefa, que a persistencia n
 
 ## Decisão
 
-<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+**aceita, bloqueada.** A própria oportunidade nomeia a decisão como do `diretor`: "o que a
+encarece é a decisão de escopo, que é do diretor: reescopar `T-074` ou cancelá-la e abrir a
+tarefa sobre `f`". Conferido em 2026-09-01: `T-074` já está `estado_operacional: falhou`
+(terminal) — a decisão de reescopo já não se aplica da mesma forma, mas decidir o que isso
+significa para a leitura do resultado (as 7 órbitas contam como 1 medição, não 7) e se abre
+tarefa nova sobre `f(p)` continua sendo decisão de mérito/escopo de `diretor`, não conserto
+mecânico de arquivo. Nada foi alterado em `T-074` nem em `OP-372` (já `encerrada`, fora deste
+lote).

@@ -4,7 +4,7 @@
 // estado_documental: ativo
 // autoria: Guilherme Farias Lima
 // criado_em: 2026-08-26
-// atualizado_em: 2026-08-26
+// atualizado_em: 2026-09-01
 //
 // As listas do painel: tarefas, oportunidades, labs, revisoes, zeladoria e a navegacao crua do
 // acervo. Todas sao a MESMA tabela — colunas de verdade, cabecalho que ordena, filtros no topo
@@ -242,24 +242,28 @@
   ];
 
   // `alvo` chega como wikilink do Obsidian — `[[caminho#^bloco]]` — porque o dossie e copia
-  // fiel do legado.
+  // fiel do legado. Medido 2026-09-01, duas vezes, e as duas medicoes mudaram o desenho:
   //
-  // Medido 2026-09-01: nos 70 que declaram `alvo`, o caminho e o do PROPRIO dossie, 70/70. A
-  // afirmacao nao mora em documento separado, mora num bloco dentro do dossie. Entao o link
-  // NAO e para o arquivo — seria a mesma porta da coluna `id`, uma coluna gasta a repetir a
-  // vizinha. E para a ANCORA: `#/documento/<caminho>#<bloco>`, que `app.js:150-166` le e rola
-  // ate o `id` que `markdown.js:124` emite do `^ID`. Verificado ponta a ponta em C-001.
+  // 1. Nos 70 que declaram `alvo`, o caminho e o do PROPRIO dossie, 70/70. A afirmacao nao mora
+  //    em documento separado: mora num bloco dentro do dossie.
+  // 2. E o `id` do dossie e a afirmacao com prefixo — `EVD-A-BRAIN-C-001` para `A-BRAIN-C-001`.
+  //
+  // Entao coluna `id` mais coluna `afirmacao` eram duas colunas para um fato so, e juntas
+  // pesavam 513 dos 1.398 px da tabela: as outras abas cabiam em 1280 e esta estourava em 182.
+  // Fundidas: uma coluna, e o link vai a ANCORA — `#/documento/<caminho>#<bloco>`, que
+  // `app.js:150-166` le e rola ate o `id` que `markdown.js:124` emite do `^ID`.
   //
   // Quem for "consertar" isto para apontar a outro documento: nao ha outro documento.
-  function colunaAlvo(e) {
-    if (!e.alvo) return "—";
+  function colunaIdAncorada(e) {
+    if (!e.alvo) return F.linkDocumento(e.caminho, e.id, "id-link");
     var cru = String(e.alvo).replace(/^\[\[/, "").replace(/\]\]$/, "");
     var corte = cru.indexOf("#");
     var caminho = corte === -1 ? cru : cru.slice(0, corte);
     var bloco = corte === -1 ? "" : cru.slice(corte + 1).replace(/^\^/, "");
-    if (!bloco) return F.linkDocumento(caminho, caminho.split("/").pop(), "id-link");
+    if (!bloco) return F.linkDocumento(caminho, e.id, "id-link");
     return '<a class="id-link" href="#/documento/' + F.escapar(caminho) + "#" +
-      F.escapar(bloco) + '">' + F.escapar(bloco) + "</a>";
+      F.escapar(bloco) + '" title="vai ao bloco ' + F.escapar(bloco) + ' dentro do dossie">' +
+      F.escapar(e.id) + "</a>";
   }
 
   // Rigor NAO usa `pastilha`: aquela paleta e de bom/ruim/lateral, e R0..R4 e escala de forca,
@@ -270,9 +274,8 @@
   }
 
   var COLUNAS_EVIDENCIA = [
-    { chave: "id", rotulo: "id", classe: "c-id", html: colunaId },
+    { chave: "id", rotulo: "id (vai ao bloco)", classe: "c-id", html: colunaIdAncorada },
     { chave: "titulo", rotulo: "titulo", classe: "c-titulo" },
-    { chave: "alvo", rotulo: "afirmacao (vai ao bloco)", classe: "c-papel", html: colunaAlvo },
     { chave: "estado_epistemico", rotulo: "estado", classe: "c-estado",
       html: function (e) { return pastilha(e.estado_epistemico); } },
     { chave: "rigor", rotulo: "rigor", classe: "c-classe", html: colunaRigor },

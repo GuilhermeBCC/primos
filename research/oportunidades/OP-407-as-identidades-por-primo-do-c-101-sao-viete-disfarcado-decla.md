@@ -4,11 +4,11 @@ tipo_documento: investigacao.oportunidade
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: registro
-estado: aberta
+estado: aceita
 origem: auditoria da familia espectral por harness externo (descobrir-algo-novo, claim_cspec_familia.py), 2026-08-22
 destino: lab
 criado_em: 2026-08-25
-atualizado_em: 2026-08-25
+atualizado_em: 2026-09-01
 ---
 
 # OP-407 — as identidades por-primo do C-101 sao Viete disfarcado: declaradas exatas, nao podem ser falsas
@@ -193,4 +193,19 @@ estável sob três cortes.
 
 ## Decisão
 
-<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+**aceita, bloqueada.** Achado bom e já refinado pela própria auditoria (a correção de
+2026-08-22 já apurou que o defeito é da **linha do registro**, não do trabalho em si — `R3`
+declara `S` e deriva o sinal corretamente). Conferido em 2026-09-01: a linha viva de `C-101`
+(`✅`, "Identidades por-primo... (exatas)") está em `fontes-legadas/brain/REGISTRY.md` linha
+212, junto com `C-100` (linha 211) e `C-105` (linha 213). Mesmo bloqueio de `OP-359`, e por dois
+motivos independentes:
+
+1. `fontes-legadas/` é escrita exclusiva do dono (`PAPEIS.md` §7);
+2. reescrever o enunciado de um claim `✅ confirmado` no `REGISTRY` é correção direta de claim
+   `C-NNN`, sob a barra de `AGENTS.md` §2.5 — fora do que um executor decide sozinho nesta
+   rodada.
+
+Nada foi alterado em `C-100`, `C-101` ou `C-105`. O achado "de outro tipo" que esta OP já
+isolou (`C-100`/`C-105` mutuamente inconsistentes por truncamento em `10⁷`) pede OP própria,
+como o próprio texto já registra — não a criei aqui (fora do escopo desta rodada: não crio
+tarefas/oportunidades novas).

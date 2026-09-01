@@ -4,7 +4,7 @@
 // estado_documental: ativo
 // autoria: Guilherme Farias Lima
 // criado_em: 2026-08-26
-// atualizado_em: 2026-08-27
+// atualizado_em: 2026-09-01
 //
 // Agregado do PROCESSO para o painel: as filas do repositorio arrumadas em colunas de estado.
 // Este arquivo nao le markdown de corpo nem renderiza nada — ele so responde "onde estao as

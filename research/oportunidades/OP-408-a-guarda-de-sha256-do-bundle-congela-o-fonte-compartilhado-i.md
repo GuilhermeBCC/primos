@@ -5,14 +5,14 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: divergencia-nao-comparada
-estado: aberta
+estado: aceita
 origem: T-072
 papel_alvo: montador-contexto
 criado_em: 2026-08-25
 medido_em:
   - research/tarefas/T-072/bundle/arquivos/research/ferramentas/retrospectiva.js@f565a7a6c8c7
   - research/tarefas/T-072/bundle/instrucoes.md@d5dcb4c4827d
-atualizado_em: 2026-08-25
+atualizado_em: 2026-09-01
 ---
 
 # OP-408 — a guarda de sha256 do bundle congela o fonte compartilhado inteiro: retrospectiva.js divergiu f565a7a6 -> 22639b1c por uma edicao alheia (secao '## Nao aplicado', +60 linhas) enquanto T-072 esperava na fila, e a tarefa trava embora as duas regioes que ela pode editar (severidade em :503 e EMITEM em :543) sejam byte-identicas ao congelado
@@ -102,4 +102,19 @@ fonte de mudar nos 5 dias seguintes.
 
 ## Decisão
 
-<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+**aceita, bloqueada.** A própria oportunidade nomeia por que a saída barata não é conserto de
+executor: "isso é ato de `montador-contexto` ou de `diretor`, não de executor — por isso esta
+oportunidade é o bloqueio, e não uma edição minha". Conferi `montar-contexto.js refresh`: ele só
+atualiza a coluna `sha256` de `manifesto-montagem.md` — não regenera `bundle/arquivos/`,
+`bundle/contexto.md` nem `bundle/prova-contexto.md`, e `build` recusa escrever sobre um
+diretório de bundle não-vazio (`OUTPUT_EXISTS`). Remontar de verdade exige levar `T-072` de volta
+a `montando_contexto` e regerar o bundle inteiro — operação do ciclo de lease/execução da
+tarefa (hoje dobrada dentro de `agente-cientifico`, já que `montador-contexto` está aposentado),
+não uma edição de arquivo isolada. `T-072` já tem um executor investido (`agente-1`, evento
+000014) que descreveu exatamente este impasse e nomeou esta oportunidade como a saída. Entrar
+por cima como outro ator, fora da lease, duplicaria o problema que `OP-376` mede nesta mesma
+rodada.
+
+**Depende de trabalho não terminado**: a remontagem de `T-072`. A saída "cara" (granularidade
+menor que o arquivo inteiro na guarda de proveniência) segue como está — a própria oportunidade
+já a nomeia como tarefa de plataforma própria, fora deste conserto.

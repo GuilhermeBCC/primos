@@ -5,14 +5,14 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: residuo-de-conserto
-estado: aberta
+estado: aceita
 origem: T-080 rodada 2, parecer de merito de agente-3
 papel_alvo: agente-cientifico
 criado_em: 2026-08-25
 medido_em:
   - research/revisoes/RC-T-080-a-rodada-2-recuou-a-5-e-deixou-1-componente-5-e-8-afirmando-.md@88c36f51528f
   - research/tarefas/T-080/outbox/resultado.md@675b46bb791f
-atualizado_em: 2026-08-25
+atualizado_em: 2026-09-01
 ---
 
 # OP-396 — a rodada 2 de T-080 recuou a §5 por profundidade de leitura e deixou §1 componente 5 ('NAO, em nenhum dos dois') e a grafia da anotacao da §8 ('nao esta em nenhuma das duas fontes primarias') afirmando ausencia de Omega sem marcador, sobre [Erd79] com 2 de 10 paginas lidas — e a §1 cita como lastro exatamente a §5 que agora recusa sustentar isso
@@ -95,4 +95,14 @@ perder lastro real.
 
 ## Decisão
 
-<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+**aceita, bloqueada.** Achado correto — o próprio `RC-T-080` (achado 1, bloqueante, ator
+`agente-3`) já mede exatamente isto e devolve à fila nomeando esta oportunidade como o conserto
+("cujo conserto são duas cláusulas de texto"). Conferido em 2026-09-01: `T-080` segue
+`estado_operacional: bloqueada`, e `outbox/resultado.md` é conteúdo vivo dessa tarefa — mutável,
+mas escrito e versionado só pelo ciclo de lease/montagem/execução do `agente-cientifico`, não por
+edição direta fora dele. Editar por fora, sem transição de tarefa registrada, deixaria o mesmo
+tipo de deriva não rastreada que bloqueou `T-072` por divergência de proveniência (`OP-408`,
+nesta mesma rodada) — meu papel aqui é conserto de defeito por arquivo, não reivindicar e
+executar tarefas de outros agentes. **Depende de trabalho não terminado**: a próxima
+reivindicação de `T-080` aplica as duas cláusulas de texto que `RC-T-080` e esta oportunidade já
+especificam por inteiro.

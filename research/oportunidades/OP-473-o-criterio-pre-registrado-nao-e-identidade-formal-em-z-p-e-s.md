@@ -5,11 +5,11 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: passivo-cientifico
-estado: aberta
+estado: aceita
 origem: T-053 (RC-T-053-r2)
 papel_alvo: diretor
 criado_em: 2026-08-26
-atualizado_em: 2026-08-26
+atualizado_em: 2026-09-01
 ---
 
 # OP-473 — o criterio pre-registrado 'nao e identidade formal em Z[p]' e satisfeito por qualquer formula nao-polinomial em p, inclusive identidade em Z[p,u] com u funcao de p, e por isso nao guarda o que R-13 custou
@@ -71,4 +71,20 @@ aqui diz que a leitura **vencedora** (`§7.2`) tambem nao basta.
 
 ## Decisão
 
-<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+Bloqueado. Conferi: não existe hoje um arquivo único de "instruções de montagem da linha
+vertical" reutilizável — `T-053`, `T-074` e `T-095` escrevem a cláusula do critério cada uma
+na própria `Instrucoes` congelada (frozen no bundle de cada tarefa), e `T-053` já está
+terminal. Reescrever o critério de `T-053` retroativamente alteraria os termos de uma tarefa
+já executada e julgada; a única superfície onde a correção valeria prospectivamente teria de
+nascer como parte de uma tarefa nova ainda não criada, o que este lote proíbe.
+
+Mais fundo que isso: escolher o anel certo contra o qual testar "identidade formal" — a
+própria oportunidade recusa escolher, dizendo "a decisão é de quem for consertar" — é
+julgamento de **mérito matemático** sobre o que conta como evidência válida nesta linha de
+pesquisa, não redação de processo. `AGENTS.md` §2.5 reserva decisão de mérito ao
+`revisor-critico`, ator distinto do executor; não é meu papel neste lote redefinir o que
+`R-13` deveria ter barrado. O critério de morte desta oportunidade também exige, antes de
+qualquer reescrita, enumerar e testar **todas** as fórmulas fechadas já registradas no lab
+contra a cláusula nova, para garantir que ela não rejeita resultado hoje confirmado — um
+levantamento não trivial que pertence à esteira formal (montagem + execução + parecer de
+mérito), não a uma correção pontual.

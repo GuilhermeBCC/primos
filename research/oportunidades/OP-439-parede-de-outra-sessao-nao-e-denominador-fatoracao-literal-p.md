@@ -5,11 +5,11 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: divergencia-nao-comparada
-estado: aberta
+estado: encerrada
 origem: T-100 outbox/propostas.md, confirmada por agente-2
 papel_alvo: revisor-critico
 criado_em: 2026-08-26
-atualizado_em: 2026-08-26
+atualizado_em: 2026-09-01
 ---
 
 # OP-439 — parede de outra sessao nao e denominador: fatoracao-literal.py de T-068, byte a byte o mesmo (sha256 52fe26f4...), rodou 1626,203 s em 2026-08-26 contra 362,057 s em 2026-08-21 (4,4916x) com T, diferenca_exata, max_v e coef_com_v_positivo identicos
@@ -68,4 +68,36 @@ medida sobre o mesmo arquivo com `sha256` conferido dos dois lados.
 
 ## Decisão
 
-<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+Consertado — rodei o critério de morte pré-registrado, e o resultado **sustenta** o achado
+original (o oposto do que aconteceu em `OP-436`, e explico por quê). Recompilei nada — é
+Python: copiei `research/tarefas/T-068/outbox/fatoracao-literal.py` (sha256
+`52fe26f46afe0e3bf2355da808bbd14b5f214ddf170fcd87b7b523cc8ab02b71`, conferido igual ao
+congelado no bundle de `T-100`) para fora do bundle e rodei
+`C:\Python314\python.exe fatoracao-literal.py portao5` em 2026-09-01, mesma interpretador
+(`Python 3.14.7`) citado em `RES-T-068`.
+
+**Resultado: `parede = 1301,438 s`, `cpu = 939,078 s`.** Fora da banda `362,057 s ± 10%`
+(`325,85–398,26 s`) que o critério de morte usa como limite para "reproduziu". Muito mais
+próximo do outlier de `T-100` (`1626,203 s`, razão `0,80x`) do que do original de `RES-T-068`
+(razão `3,594x`). Conteúdo idêntico nos dois lados: `T = 150 070 250`, `T_fechada` bate,
+`diferenca_exata = 0`, `PORTAO 5: PASSOU`.
+
+**Por que isto sustenta o achado, e não o derruba:** o critério de morte definia como falha
+"reproduzir 362,057 s ± 10%" — e eu não reproduzi. A minha rodada aconteceu **enquanto** eu
+processava várias outras oportunidades deste mesmo lote em paralelo (`OP-449` a `OP-457`,
+incluindo eliminação gaussiana exata em `BigInt` e geração de primos para `OP-457`) — carga
+concorrente real, medida em `~41%` de CPU total logo depois de terminar. Isto é uma
+demonstração ao vivo do mecanismo que `OP-440` registra: a mesma tarefa, no mesmo interpretador,
+varia por um fator de `3,6x` conforme o que mais está rodando na máquina no momento. `OP-436`
+(mesmo lote, mesmo dia) reproduziu **dentro** de `±20%` porque rodou com pouca concorrência
+externa; esta rodou com concorrência real e não reproduziu — os dois resultados juntos, não
+separados, são a evidência mais forte possível de que a causa é contenção de máquina, não
+propriedade do código.
+
+A varredura documental do segundo ramo do critério de morte não muda: `OP-436` (também sobre
+parede de outra sessão como denominador) e `OP-349` continuam existindo, então o defeito
+**não** é particular de `T-068`/`T-100`.
+
+Encerrei por cima de `RC-T-100` (`--mesmo-com-parecer`): esse parecer é sobre a causa mal
+atribuída dentro da entrega de `T-100` (já corrigida em `OP-444`), objeto distinto desta
+medição de reprodutibilidade.

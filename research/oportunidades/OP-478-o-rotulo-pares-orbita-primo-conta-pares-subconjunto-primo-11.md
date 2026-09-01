@@ -5,11 +5,11 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: divergencia-nao-comparada
-estado: aberta
+estado: aceita
 origem: T-053
 papel_alvo: agente-cientifico
 criado_em: 2026-08-26
-atualizado_em: 2026-08-26
+atualizado_em: 2026-09-01
 ---
 
 # OP-478 — o rotulo pares_(orbita,primo) conta pares (subconjunto,primo): 114.688 = 16.384 x 7 e nao 572 x 7, e o rotulo errado sai do output de gate_orbitas_s1_311.js e entra verbatim na secao 1 de T-053
@@ -67,4 +67,17 @@ codificacao UTF-16LE que o torna ilegivel a `grep`), nao pelo conteudo do `say`.
 
 ## Decisão
 
-<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+Bloqueado. Conferi o defeito na fonte: `research/tarefas/T-053/outbox/codigo/gate_orbitas_s1_311.js`
+linha 238 incrementa `checados` uma vez por membro do subconjunto e por primo, e a linha 239
+imprime isso sob o rótulo `pares_(orbita,primo)_checados` — rótulo errado, valor certo,
+exatamente como a oportunidade mede. Também conferi que **não há hoje nenhum arquivo vivo para
+consertar**: `research/tarefas/T-053/` está `estado_operacional: concluida` (outbox imutável
+por `agente-cientifico.md` §0.3), `T-074` e `T-075` — as tarefas que "herdam" o gate — também
+estão `concluida` e **nenhuma das duas tem cópia própria** de `gate_orbitas_s1_311.js` em sua
+`outbox/` (busquei em todo `research/`, só existe a cópia dentro do bundle imutável de
+`T-053`). O conserto de uma linha é real e barato, mas não tem onde pousar: a única rota que a
+própria oportunidade aponta — "o conserto viajar com o script quando `T-074`/`T-075` o
+copiarem" — pressupõe uma tarefa nova que ainda vai copiar o script, e este lote proíbe criar
+tarefa ou rodar `planejar.js`. Fica registrada para quando a próxima tarefa da linha vertical
+copiar `gate_orbitas_s1_311.js`: corrigir `checados` → `pares_(subconjunto,primo)_checados` no
+`say` da linha 239 e na célula equivalente da seção 1 da nova entrega.

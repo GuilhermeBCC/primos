@@ -5,11 +5,11 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: divergencia-nao-comparada
-estado: aberta
+estado: encerrada
 origem: T-115 (PROP-T-115, confirmada por agente-3)
 papel_alvo: revisor-critico
 criado_em: 2026-08-26
-atualizado_em: 2026-08-26
+atualizado_em: 2026-09-01
 ---
 
 # OP-479 — a estimativa analitica de RC-T-114 achado 3 usa a semi-amplitude do uniforme como se fosse o desvio-padrao dele, e por isso e alta por um fator sqrt(3)
@@ -54,4 +54,17 @@ e o defeito e outro. Medido: analitico `0,00438` contra medido `0,00420`, difere
 
 ## Decisão
 
-<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+Consertado. Reconferi a aritmética antes de aplicar: `0,05 · √(1/13,7² + 1/25²) = 0,4162%`
+(o que arredonda para o `0,5%` publicado) contra `(0,05/√3) · √(1/13,7² + 1/25²) = 0,2403%`
+(correto), razão exata `√3 = 1,7321`; em `Q(10d) = 1,82` isso dá `0,00438`, contra `0,00420`
+medido em `RES-T-115` §7.1 — `4,3%` de diferença, dentro dos `10%` do critério de morte. Os
+números batem com os que a oportunidade cita.
+
+`research/revisoes/RC-T-114-as-25-grades-reproduzem-byte-a-byte-sob-implementacao-indepe.md`
+ganhou uma correção datada logo após o achado 3, mantendo a frase original intacta ao lado
+(`AGENTS.md` §2.4: clarifica com nota, não se reescreve) — o parecer está `estado: aberta`,
+não é registro concluído, mas ainda assim preferi anotar a corrigir em silêncio, para que quem
+já leu o `0,5%` veja exatamente o que mudou e por quê. A correção não muda o veredito do
+achado 3 (continua `menor`): torna-o **mais forte**, com a margem de seleção subindo de `~33`
+para `~71` desvios-padrão analíticos. Histórico registrado em
+`research/revisoes/RC-T-114-as-25-grades-reproduzem-byte-a-byte-sob-implementacao-indepe.log.md`.

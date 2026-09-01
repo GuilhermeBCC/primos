@@ -5,7 +5,7 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: conclusao-alem-da-amostra
-estado: aberta
+estado: aceita
 origem: T-086
 papel_alvo: agente-cientifico
 criado_em: 2026-08-25
@@ -13,7 +13,7 @@ medido_em:
   - research/ferramentas/oportunidades.js@35f60ed1c457
   - research/tarefas/T-086/outbox/codigo/verificacao-kummer-estendida.py@3c6bb05e050f
   - research/tarefas/T-086/outbox/propostas.md@f4bfaccb312f
-atualizado_em: 2026-08-25
+atualizado_em: 2026-09-01
 ---
 
 # OP-389 — tempo de parede da mesma execucao deterministica de verificacao-kummer-estendida.py variou 2,20x (156,46 s contra 71,05 s) entre duas rodadas na mesma maquina e interpretador, com zero contagens diferentes, e a secao 9 da primeira entrega de T-086 atribuia a distancia ate T-064 a tres causas que nao mudaram entre as duas
@@ -83,4 +83,32 @@ e uma explicacao causal que excede a unica execucao que a sustentava.
 
 ## Decisão
 
-<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+**aceita, bloqueada, com medição adicional honesta registrada.** Rodei
+`research/tarefas/T-086/outbox/codigo/verificacao-kummer-estendida.py` de verdade em 2026-09-01
+(comando `python verificacao-kummer-estendida.py`, mesma máquina, `win32`), com concorrência
+declarada por `tasklist`: **8-9 processos `python.exe` de outros agentes vivos durante a
+corrida** (este repositório tem rotinas/agentes paralelos ativos, confirmado por autocommits no
+mesmo intervalo). Saída:
+
+| execução | tempo (passada principal) | tempo (programa inteiro) | concorrência declarada |
+|---|--:|--:|---|
+| 1 (`03:41`, T-086) | 156,46 s | 157,54 s | não declarada na entrega |
+| 2 (`08:28`, T-086) | 71,05 s | 72,04 s | não declarada na entrega |
+| 3 (`2026-09-01`, esta triagem) | **506,72 s** | **508,62 s** | **8-9 processos `python.exe` concorrentes** |
+
+Três execuções determinísticas do mesmo binário lógico (contagens idênticas por construção,
+não reconferidas dígito a dígito aqui) variam **7,1x** entre a mais rápida e a mais lenta — mais
+extremo que os `2,20x` que a própria oportunidade mediu, e na direção que a hipótese prevê (mais
+concorrência, mais tempo). Isso **reforça**, não refuta, o achado: tempo de parede aqui é
+dominado por contenção de CPU, não por propriedade do programa.
+
+**Não completei** o critério de morte formal (`N >= 5` corridas **sem** carga concorrente
+declarada, desvio-padrão dentro de `±10%`): o ambiente desta sessão tem outros agentes rodando
+em paralelo o tempo todo, e não há como declarar "sem carga concorrente" nele agora. Rodar mais
+`N` sob a mesma contenção não fecha o critério — só acumula mais pontos na mesma condição.
+
+**E, mesmo com a medição completa, a publicação do resultado esbarra num segundo bloqueio**:
+`T-086` está `concluída` — a correção da §9 é edição de outbox de tarefa terminal e imutável
+(mesma classe de bloqueio de `OP-396`/`OP-397` em `T-080`, mas aqui por conclusão em vez de
+lease viva). A correção pertence a uma nota de errata ou tarefa própria de replicação com
+concorrência controlada, não a uma edição direta desta rodada.

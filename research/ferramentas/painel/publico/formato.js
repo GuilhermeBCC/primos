@@ -4,7 +4,7 @@
 // estado_documental: ativo
 // autoria: Guilherme Farias Lima
 // criado_em: 2026-08-26
-// atualizado_em: 2026-08-26
+// atualizado_em: 2026-09-01
 //
 // Utilidades de apresentacao compartilhadas pelas telas do painel: escape, tempo relativo,
 // numero e o pedaco de HTML que toda coluna e toda tabela repete.

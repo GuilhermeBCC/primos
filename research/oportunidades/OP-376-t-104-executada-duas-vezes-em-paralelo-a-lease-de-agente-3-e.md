@@ -5,13 +5,13 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: nao-classificada
-estado: aberta
+estado: aceita
 origem: T-104
 papel_alvo: diretor
 criado_em: 2026-08-25
 medido_em:
   - research/tarefas/T-104/bundle/arquivos/research/governanca/papeis/agente-cientifico.md@9307acc851c8
-atualizado_em: 2026-08-25
+atualizado_em: 2026-09-01
 ---
 
 # OP-376 — T-104 executada duas vezes em paralelo: a lease de agente-3 expirou 01:48:25Z e a execucao seguiu ate entregar a outbox inteira, e a reexecucao de agente-2 produziu copia editada com o mesmo sha256 e saida bit-identica em 6 das 10 corridas
@@ -157,4 +157,22 @@ busca estava errada: o acervo tinha a precursora e eu quase a declarei inexisten
 
 ## Decisão
 
-<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+**aceita, parcialmente consertada.** Do `Custo estimado`, fiz o item barato e honesto — "corrigir
+a frase do despertar": `research/ferramentas/despertar.js`, faixa `reivindicada`, não afirma mais
+*"a lease expirou antes de a execução começar"* (falso: em `T-104` a execução tinha começado
+32min42s antes da lease expirar e seguiu por mais ~1h03m). Agora diz *"sem transição
+registrada... pode ser abandono real ou execução ainda em curso"* e manda conferir antes de
+readquirir. Atualizei também `FLUXO.md` (linha da faixa 6) para não resumir como "abandonada", e
+corrigi o teste que fixava a string antiga (`research/testes/operacao.test.js`, o teste do
+`OP-454`, que testa alcançabilidade da faixa e não o texto em si).
+
+**Não fiz** o outro item do "meio que fecha o buraco" — gravar o `pid` do executor na lease.
+Motivo: mesmo feito, não resolveria o caso medido. `T-104` travou porque o trabalho de verdade
+roda em **subprocessos** lançados pelo agente (`m2log_*.exe` num scratchpad que o repositório não
+vê), não no processo que chama `acquireLease` — gravar `process.pid` do chamador registraria a
+sessão do orquestrador, não o cômputo vivo, e o próprio custo estimado nomeia isso como "o que
+encarece qualquer versão ambiciosa". Por isso o **critério de morte** desta oportunidade — "nada
+na saída do despertar nomeie a execução viva" — **continua valendo após este conserto**: a frase
+parou de mentir, mas ainda não nomeia execução viva nenhuma. Fica aceita, não encerrada, porque o
+que falta é vínculo tarefa↔processo do sistema operacional, mudança maior que cabe numa tarefa
+própria.

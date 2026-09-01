@@ -4,7 +4,7 @@
 // estado_documental: ativo
 // autoria: Guilherme Farias Lima
 // criado_em: 2026-08-26
-// atualizado_em: 2026-08-26
+// atualizado_em: 2026-09-01
 //
 // Casca do painel: cabecalho, navegacao e roteador. Cada tela mora no proprio arquivo
 // (`visao-quadro.js`, `visao-listas.js`, `visao-documento.js`); aqui so se decide O QUE mostrar.

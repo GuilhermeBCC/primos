@@ -15,23 +15,60 @@ atualizado_em: 2026-08-31
 
 ## Oportunidade
 
-<!-- uma frase falseável -->
+A `tarefa.md` de T-133 manda que o trabalho fique na branch e *"a entrega volta por merge"*.
+A branch hoje carrega, **depois** do commit da entrega, um segundo commit que classifica as
+547 linhagens — o ato que T-133 proibiu em duas linhas. Quem for integrar precisa saber que
+o merge da entrega e o merge da classificação são o mesmo merge, e decidir isso de propósito.
 
 ## Por que vale
 
-<!-- ganho concreto, e o que se perde ao não fazer -->
+Estado medido em 2026-08-31 na branch `migracao/classificar-linhagens`:
+
+| commit | o que faz |
+|---|---|
+| `3c7686f1` | **T-133**: bundle + outbox. Toca somente `research/tarefas/T-133/`. Nenhum documento classificado |
+| `ffed4303` | *"Insere classificação proposta nas 547 linhagens (preparada+validada), sem rodar nada"* — **1096 arquivos, 7222 inserções** |
+| `ac6eac7e` | autocommit |
+
+A §7 da entrega diz *"Não classifiquei nenhum documento"*, e **isso é verdade** para o commit
+de T-133 — conferido, `3c7686f1` não sai da pasta da tarefa. O ramo (b) do critério de morte
+(*"CLASSIFICAÇÃO INVENTADA"*) não disparou, e `RC-T-133` registra isso a favor da entrega.
+
+Três coisas ficam para o integrador, e nenhuma é achado de mérito de T-133:
+
+1. **O merge não separa os dois.** A `tarefa.md` diz *"não classificar"*, *"o produto é o
+   número e a regra, não os campos preenchidos"*. Integrar a entrega pelo caminho que a
+   própria tarefa prescreve traz junto 1096 arquivos classificados;
+2. **A ordem de operações inverteu.** A mensagem de `ffed4303` diz que a classificação
+   *"desbloqueia o achado de T-133 (0/374 classificáveis pela regra estrita)"*. Mas
+   `RC-T-133` é **bloqueante**, e derruba a base desse achado: o censo lê errado a saída do
+   próprio scanner — *"ambos = 0"* são 11, *"declaram nada"* são 248 e não 351, e a faixa de
+   sinal mecânico tem 115 documentos e não 23. A classificação foi inserida contra um número
+   que a revisão não sustenta;
+3. **Ela é declaradamente proposta, não decidida.** A própria mensagem diz que a
+   classificação é *"PROPOSTA, marcada como pendente de confirmação do revisor"*, citando
+   `migracao-entidade.md`. Isso é a favor dela — não promove nada —, e é justamente por isso
+   que o veredito de quem confirma deveria vir depois da revisão do censo, não antes.
+
+Registro, e não acusação: `ffed4303` é ordem direta do dono via `/goal`, com trilha própria e
+mensagem que declara o que fez e o que não fez. O que não existe é o encontro entre essa
+trilha e a de T-133.
 
 ## Custo estimado
 
-<!-- ordem de grandeza, e o que a torna cara -->
+Nenhum de código. É uma decisão de integração: separar os dois merges, ou integrar juntos com
+a divergência declarada por escrito.
 
 ## Critério de morte
 
-<!-- obrigatório: a medição que faria a tarefa derivada falhar -->
+Não se aplica — é registro para quem integrar.
 
 ## Busca de duplicata
 
-<!-- o que foi buscado, e o que foi encontrado -->
+Buscado em `oportunidades.js listar --papel-alvo revisor-integrador --estado aberta` e na
+lista servida na ordem de `agente-2` em 2026-08-31. `OP-159` é sobre consertos de `RC-T-051`
+que fecham não aplicados — parente no tema *"o texto afirma um estado que o artefato não
+tem"*, mas de outra tarefa e outro artefato. Nenhuma duplicata encontrada.
 
 ## Decisão
 

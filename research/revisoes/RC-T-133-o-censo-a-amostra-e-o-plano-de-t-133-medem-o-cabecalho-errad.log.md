@@ -17,3 +17,4 @@ Append-only. Protocolo: `research/governanca/protocolos/historico-de-arquivo.md`
 | # | data | papel | origem | tipo_mudanca | motivo | digest_depois |
 |--:|------|-------|--------|--------------|--------|---------------|
 | 1 | 2026-08-31 | revisor-critico | T-133 | criacao | parecer RC-T-133 criado para T-133 por agente-2 | 39dc2d7e2f78 |
+| 2 | 2026-08-31 | revisor-critico | T-133 | correcao | parecer de merito escrito: quatro achados bloqueantes de contagem no censo, na amostra e no plano de T-133, com a decomposicao medida das 374 | 64793689ee47 |

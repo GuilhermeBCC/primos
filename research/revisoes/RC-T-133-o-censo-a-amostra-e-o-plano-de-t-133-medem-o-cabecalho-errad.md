@@ -266,12 +266,12 @@ O núcleo qualitativo da entrega sobrevive, e é valioso.
 
 ## Oportunidades
 
-- a entrega de T-133 não traz artefato regenerável, e os quatro erros de contagem
+- `OP-541` — a entrega de T-133 não traz artefato regenerável, e os quatro erros de contagem
   sobreviveram por isso; a outbox permitia `codigo/*.js` e `tabelas/*.csv` e a montagem não
   os exigiu.
-- `prova-contexto.md` de T-133 declara exclusões vazias enquanto omite `research/linhagens/`,
-  o corpus sobre o qual a entrega inteira é medida.
-- a branch `migracao/classificar-linhagens` carrega o commit `ffed4303`
+- `OP-542` — `prova-contexto.md` de T-133 declara exclusões vazias enquanto omite
+  `research/linhagens/`, o corpus sobre o qual a entrega inteira é medida.
+- `OP-543` — a branch `migracao/classificar-linhagens` carrega o commit `ffed4303`
   (*"Insere classificação proposta nas 547 linhagens"*, 1096 arquivos), posterior à entrega de
   T-133 e por ordem separada do dono. A §7 da entrega (*"Não classifiquei nenhum documento"*)
   é verdadeira para o commit de T-133, mas o merge desta branch carrega a classificação junto

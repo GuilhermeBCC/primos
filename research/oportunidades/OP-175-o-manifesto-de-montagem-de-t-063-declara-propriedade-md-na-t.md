@@ -5,7 +5,7 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: divergencia-nao-comparada
-estado: aberta
+estado: recusada
 origem: T-065 (agente-3, montador-contexto)
 papel_alvo: montador-contexto
 criado_em: 2026-08-18
@@ -15,7 +15,7 @@ medido_em:
   - research/tarefas/T-063/bundle/arquivos/research/migracao/propriedade.md@32448c02b7c2
   - research/tarefas/T-063/manifesto-montagem.md@e96dd7d3d321
   - research/tarefas/T-065/bundle/prova-contexto.md@ec69857bec4b
-atualizado_em: 2026-08-18
+atualizado_em: 2026-08-31
 ---
 
 # OP-175 — o manifesto de montagem de T-063 declara propriedade.md na tabela de Exclusoes e na de Arquivos ao mesmo tempo, e o arquivo foi congelado: 188.923 B, 44,5% do bundle, que o executor leu como ausente
@@ -105,4 +105,4 @@ A tarefa derivada **falha** se:
 
 ## Decisão
 
-<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+**Recusada pelo planejador em 2026-08-31.** Fila de tarefas no teto (vagas=-10): evidência reconferida no disco (contradição entre tabelas de Arquivos e Exclusões do manifesto de T-063 persiste), conserto pequeno e nomeado, mas sem vaga nesta rodada. Recomendo reabrir quando houver vaga.

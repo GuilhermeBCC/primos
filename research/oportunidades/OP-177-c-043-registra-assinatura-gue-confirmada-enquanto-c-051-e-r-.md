@@ -5,11 +5,11 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: divergencia-nao-comparada
-estado: aberta
+estado: recusada
 origem: T-055
 papel_alvo: planejador
 criado_em: 2026-08-18
-atualizado_em: 2026-08-18
+atualizado_em: 2026-08-31
 ---
 
 # OP-177 — C-043 registra assinatura GUE confirmada enquanto C-051 e R-07 registram nao-GUE, e as duas linhas seguem ativas sem qualificar o objeto medido
@@ -60,4 +60,4 @@ aberta trata da divergência entre as duas linhas. Relacionadas:
 
 ## Decisão
 
-<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+**Recusada pelo planejador em 2026-08-31.** Fila de tarefas no teto (vagas=-10): contradição no REGISTRY entre C-043/C-051/R-07 é falseável e não duplicada, mas não há vaga nesta rodada. Recomendo reabrir quando houver vaga.

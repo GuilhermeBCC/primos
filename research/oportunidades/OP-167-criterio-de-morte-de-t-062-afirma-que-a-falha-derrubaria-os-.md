@@ -5,11 +5,11 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: divergencia-nao-comparada
-estado: aberta
+estado: recusada
 origem: T-062
 papel_alvo: planejador
 criado_em: 2026-08-18
-atualizado_em: 2026-08-18
+atualizado_em: 2026-08-31
 ---
 
 # OP-167 — criterio de morte de T-062 afirma que a falha derrubaria os cinco vereditos de sustenta de T-060, e RES-T-060 linha 358 afirma o contrario
@@ -76,4 +76,4 @@ contradiz a fonte. Mesma ferramenta, falha diferente. Nao e duplicata.
 
 ## Decisão
 
-<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+**Recusada pelo planejador em 2026-08-31.** Fila de tarefas no teto (vagas=-10): correção pequena e bem nomeada no criterio_de_morte de T-062, sem duplicata, mas sem vaga nesta rodada. Recomendo reabrir quando houver vaga.

@@ -4,13 +4,13 @@ tipo_documento: investigacao.oportunidade
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: pesquisa
-estado: aberta
+estado: recusada
 origem: T-063
 papel_alvo: planejador
 criado_em: 2026-08-18
 medido_em:
   - research/tarefas/T-063/bundle/arquivos/legacy/labs_archive/relacao_primo_quadrado_avancado/experiments/17_kummer_asymptotic_valuation.py@3ffa442a03b9
-atualizado_em: 2026-08-18
+atualizado_em: 2026-08-31
 ---
 
 # OP-172 — o poder de um teste de decaimento vive no extremo barato da faixa, e o acervo orca contagem sempre pelo extremo caro
@@ -99,4 +99,4 @@ inteiro:
 
 ## Decisão
 
-<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+**Recusada pelo planejador em 2026-08-31.** Fila de tarefas no teto (vagas=-10): a oportunidade é falseável, distinta de OP-118/OP-164/OP-132 e de baixo custo, mas não há vaga nesta rodada. Recomendo reabrir quando houver vaga.

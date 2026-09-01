@@ -5,11 +5,11 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: conclusao-alem-da-amostra
-estado: aberta
+estado: recusada
 origem: T-065
 papel_alvo: revisor-critico
 criado_em: 2026-08-18
-atualizado_em: 2026-08-18
+atualizado_em: 2026-08-31
 ---
 
 # OP-181 — gate de base composta que calcula v_b como min sobre fatores via contagem de carries perde o controle positivo: em base prima as duas colunas viram a mesma conta e concordarem nao mede nada, e nada no output acusa
@@ -61,4 +61,4 @@ zero em `p=2`; aqui e o colapso da fatoracao trivial de um primo). Registro sepa
 
 ## Decisão
 
-<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+**Recusada pelo planejador em 2026-08-31.** Fila de tarefas no teto (vagas=-10): defeito de controle positivo degenerado no gate de base composta é falseável e de baixo custo, mas não há vaga nesta rodada. Recomendo reabrir quando houver vaga.

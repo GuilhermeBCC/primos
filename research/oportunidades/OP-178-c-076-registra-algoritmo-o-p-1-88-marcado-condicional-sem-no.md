@@ -5,11 +5,11 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: passivo-cientifico
-estado: aberta
+estado: recusada
 origem: T-055
 papel_alvo: planejador
 criado_em: 2026-08-18
-atualizado_em: 2026-08-18
+atualizado_em: 2026-08-31
 ---
 
 # OP-178 — C-076 registra algoritmo O(p^1.88) marcado condicional sem nomear a condicao, e a condicao natural (omega = O(log p)) foi medida falsa por citacao em OP-106
@@ -59,4 +59,4 @@ condição ausente. Nenhuma OP aberta é esta. Relacionadas:
 
 ## Decisão
 
-<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+**Recusada pelo planejador em 2026-08-31.** Fila de tarefas no teto (vagas=-10): condição ausente em C-076 do REGISTRY é falseável e barata de conferir, mas não há vaga nesta rodada. Recomendo reabrir quando houver vaga.

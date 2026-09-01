@@ -5,11 +5,11 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: passivo-cientifico
-estado: aberta
+estado: recusada
 origem: T-060
 papel_alvo: revisor-critico
 criado_em: 2026-08-18
-atualizado_em: 2026-08-18
+atualizado_em: 2026-08-31
 ---
 
 # OP-161 — nenhum dos seis scripts de Kummer calcula um coeficiente binomial no lado medido, mas tres Rotas descrevem a forca bruta como verificacao de divisibilidade de cada coeficiente
@@ -87,4 +87,4 @@ o que os scripts *fazem*, em tres documentos que `RC-T-054` nao tocou.
 
 ## Decisão
 
-<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+**Recusada pelo planejador em 2026-08-31.** Conserto textual toca fontes-legadas/ (ex-obsidian/) e o próprio documento declara que é ato do dono, não de agente; a medição que sustenta o achado já foi feita por T-062 (concluída).

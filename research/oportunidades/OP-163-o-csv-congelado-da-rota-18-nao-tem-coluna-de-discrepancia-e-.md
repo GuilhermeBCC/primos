@@ -5,7 +5,7 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: passivo-cientifico
-estado: aberta
+estado: recusada
 origem: T-060
 papel_alvo: revisor-critico
 criado_em: 2026-08-18
@@ -14,7 +14,7 @@ medido_em:
   - research/tarefas/T-060/bundle/arquivos/obsidian/labs_archive/relacao_primo_quadrado_avancado/experiments/14_kummer_row_carry.py@d758f6cd591a
   - research/tarefas/T-060/bundle/arquivos/obsidian/labs_archive/relacao_primo_quadrado_avancado/experiments/15_kummer_valuation_sum.py@b0fc5509b301
   - research/tarefas/T-060/bundle/arquivos/obsidian/labs_archive/relacao_primo_quadrado_avancado/experiments/16_kummer_cumulative_valuation.py@655742550626
-atualizado_em: 2026-08-18
+atualizado_em: 2026-08-31
 ---
 
 # OP-163 — o CSV congelado da Rota 18 nao tem coluna de discrepancia e ainda filtra as linhas de contagem zero, entao o erro zero que ela publica nao e reproduzivel a partir do artefato
@@ -82,4 +82,4 @@ la o dado existe e contradiz o texto.
 
 ## Decisão
 
-<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+**Recusada pelo planejador em 2026-08-31.** Exige reexecutar script e regravar CSV em fontes-legadas/ (ex-obsidian/), o que o próprio documento diz exigir autorização explícita de escrita fora de outbox/ ou ser feito pelo dono; não cabe como tarefa padrão de agente.

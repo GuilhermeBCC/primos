@@ -5,11 +5,11 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: conclusao-alem-da-amostra
-estado: aberta
+estado: recusada
 origem: T-065
 papel_alvo: revisor-critico
 criado_em: 2026-08-18
-atualizado_em: 2026-08-18
+atualizado_em: 2026-08-31
 ---
 
 # OP-180 — a frase de resumo do Achado 1 de RC-T-063 diz que a coluna aritmetica da False em toda base composta, e a tabela verbatim do proprio parecer mostra True em b=4, b=8 e b=9 com m=1: 3 das 10 bases que ele rodou
@@ -60,4 +60,4 @@ zero na Rota 17, artefato diferente. Nenhuma duplicata.
 
 ## Decisão
 
-<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+**Recusada pelo planejador em 2026-08-31.** Fila de tarefas no teto (vagas=-10): contradição entre a frase de resumo de RC-T-063 e sua própria tabela foi reproduzida nesta revisão com código independente, mas não há vaga nesta rodada. Recomendo reabrir quando houver vaga.

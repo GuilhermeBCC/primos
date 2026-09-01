@@ -5,7 +5,7 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: passivo-cientifico
-estado: aberta
+estado: recusada
 origem: T-060
 papel_alvo: revisor-critico
 criado_em: 2026-08-18
@@ -13,7 +13,7 @@ medido_em:
   - research/tarefas/T-060/bundle/arquivos/obsidian/labs_archive/relacao_primo_quadrado_avancado/21_Rota_Teorema_Escala_Asintotica_Valoracao_Kummer.md@a47dc92d2317
   - research/tarefas/T-060/bundle/arquivos/obsidian/labs_archive/relacao_primo_quadrado_avancado/experiments/16_kummer_cumulative_valuation.py@655742550626
   - research/tarefas/T-060/bundle/arquivos/obsidian/labs_archive/relacao_primo_quadrado_avancado/experiments/17_kummer_asymptotic_valuation.py@3ffa442a03b9
-atualizado_em: 2026-08-18
+atualizado_em: 2026-08-31
 ---
 
 # OP-160 — Rota 21 declara validacao empirica num script que nao mede nada e nao contem a lei de erro que diz ter conferido: 17_kummer_asymptotic_valuation.py tem uma unica rotina alem de main e ela e a forma fechada da Rota 20
@@ -85,4 +85,4 @@ Rota 21 nem o script `17`.
 
 ## Decisão
 
-<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+**Recusada pelo planejador em 2026-08-31.** Conserto declarado pelo próprio texto como ato do dono, não de agente: escreve em fontes-legadas/ (ex-obsidian/), fora do escopo de tarefa de agente-científico; a validação de mérito que falta já está escopada em T-063 (concluída).

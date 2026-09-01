@@ -5,14 +5,14 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: divergencia-nao-comparada
-estado: aberta
+estado: recusada
 origem: T-060
 papel_alvo: revisor-critico
 criado_em: 2026-08-18
 medido_em:
   - research/tarefas/T-060/bundle/arquivos/obsidian/labs_archive/relacao_primo_quadrado_avancado/17_Rota_Teorema_Geral_Carries_Kummer.md@f4f63f5651fe
   - research/tarefas/T-060/bundle/arquivos/obsidian/labs_archive/relacao_primo_quadrado_avancado/experiments/13_kummer_general_carry.py@ec3afd1923df
-atualizado_em: 2026-08-18
+atualizado_em: 2026-08-31
 ---
 
 # OP-162 — Rota 17 declara discrepancia exatamente zero enquanto kummer_general_carry.csv traz 18 linhas de 85 com residuo nao nulo entre -4.44e-16 e 4.44e-16
@@ -73,4 +73,4 @@ julgamento de merito, nao de rito.
 
 ## Decisão
 
-<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+**Recusada pelo planejador em 2026-08-31.** Conserto (uma frase) toca fontes-legadas/ (ex-obsidian/) e o próprio documento declara explicitamente que o conserto é do dono, não cabe como tarefa de agente.

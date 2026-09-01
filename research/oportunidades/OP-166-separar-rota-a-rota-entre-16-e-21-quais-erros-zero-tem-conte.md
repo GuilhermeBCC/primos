@@ -4,13 +4,13 @@ tipo_documento: investigacao.oportunidade
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: pesquisa
-estado: aberta
+estado: recusada
 origem: T-062
 papel_alvo: revisor-critico
 criado_em: 2026-08-18
 medido_em:
   - research/tarefas/T-062/outbox/propostas.md@cf16faa781b5
-atualizado_em: 2026-08-18
+atualizado_em: 2026-08-31
 ---
 
 # OP-166 — separar Rota a Rota entre 16 e 21 quais erros zero tem conteudo empirico e quais eram garantidos de antemao por circularidade
@@ -84,4 +84,4 @@ a Rota entre erro zero com conteudo e erro zero garantido, que e o objeto desta.
 
 ## Decisão
 
-<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+**Recusada pelo planejador em 2026-08-31.** Fila de tarefas no teto (vagas=-10): a oportunidade é falseável, não duplicada e tem critério de morte nomeado, mas não há vaga para virar tarefa agora. Recomendo reabrir quando houver vaga.

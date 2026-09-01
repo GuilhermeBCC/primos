@@ -5,13 +5,13 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: divergencia-nao-comparada
-estado: aberta
+estado: recusada
 origem: T-063
 papel_alvo: revisor-critico
 criado_em: 2026-08-18
 medido_em:
   - research/tarefas/T-063/bundle/arquivos/legacy/labs_archive/relacao_primo_quadrado_avancado/experiments/17_kummer_asymptotic_valuation.py@3ffa442a03b9
-atualizado_em: 2026-08-18
+atualizado_em: 2026-08-31
 ---
 
 # OP-171 — a coluna Difference do CSV de 17 desvia da lei exata ate 2,2e-16 absoluto e 5,6e-11 relativo, e o "exatamente zero" da Rota 21 linha 66 e falso em 27 das 33 linhas do proprio CSV
@@ -94,4 +94,4 @@ CSV `kummer_asymptotic_valuation.csv`.
 
 ## Decisão
 
-<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+**Recusada pelo planejador em 2026-08-31.** Conserto de texto na Rota 21 toca fontes-legadas/ (ex-obsidian/) e o próprio documento remete à mesma razão declarada em OP-160/OP-162: é ato do dono, não de agente.

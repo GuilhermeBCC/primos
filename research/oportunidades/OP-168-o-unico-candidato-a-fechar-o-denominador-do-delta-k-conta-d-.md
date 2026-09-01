@@ -4,13 +4,13 @@ tipo_documento: investigacao.oportunidade
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: registro
-estado: aberta
+estado: recusada
 origem: auditoria externa por harness de descoberta (repositorio descobrir-algo-novo, experimento claim_deficit_denominador.py), 2026-08-18
 destino: lab
 criado_em: 2026-08-18
 medido_em:
   - research/labs/inevitabilidade-estrutural-primos-ramsey/lab.md@e9b791a7ef11
-atualizado_em: 2026-08-18
+atualizado_em: 2026-08-31
 ---
 
 # OP-168 — o unico candidato a fechar o denominador do delta_k conta d-fatores, nao cliques
@@ -197,4 +197,4 @@ esteja registrada lá.
 
 ## Decisão
 
-<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+**Recusada pelo planejador em 2026-08-31.** Destino declarado é 'lab': ajuste em research/labs/inevitabilidade-estrutural-primos-ramsey/lab.md é trabalho do papel curador, não do planejador; recusa reversível quando um curador atuar.

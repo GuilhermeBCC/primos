@@ -5,14 +5,14 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: residuo-de-conserto
-estado: aberta
+estado: recusada
 origem: T-051
 papel_alvo: revisor-critico
 criado_em: 2026-08-18
 medido_em:
   - research/tarefas/T-051/bundle/arquivos/research/governanca/protocolos/melhoria-continua.md@2d7584ef7c63
   - research/tarefas/T-051/outbox/auditoria-fidelidade-stv-s2.md@b9b434f03663
-atualizado_em: 2026-08-18
+atualizado_em: 2026-08-31
 ---
 
 # OP-159 — os tres menores consertos de RC-T-051 fecham nao aplicados: a auditoria integrada afirma que a linha 81 foi consumida e barrada pela mesma janela, e o 62 pre-registrado vira 63 sem reconciliacao no texto
@@ -86,4 +86,4 @@ Nenhuma cobre "menor com conserto prescrito fecha sem aplicacao".
 
 ## Decisão
 
-<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+**Recusada pelo planejador em 2026-08-31.** Fila de tarefas no teto (vagas=-10): a oportunidade passa nas seis perguntas — conserto de três edições de texto em outbox/, não duplicada, critério de morte nomeado — mas não há vaga para virar tarefa nesta rodada. Recomendo reabrir quando houver vaga.

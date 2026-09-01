@@ -18,3 +18,4 @@ Append-only. Protocolo: `research/governanca/protocolos/historico-de-arquivo.md`
 |--:|------|-------|--------|--------------|--------|---------------|
 | 1 | 2026-08-18 | sistema | T-055 | criacao | achado em T-055: C-043 registra assinatura GUE confirmada enquanto C-051 e R-07 registram nao-GUE, e as duas linhas seguem ativas sem qualificar o objeto medido | 37e45168501d |
 | 2 | 2026-08-18 | revisor-critico | T-055 | extensao | corpo preenchido por agente-1 (revisor-critico) no mesmo ato do parecer RC-T-055: oportunidade, por que vale com o comando que mediu, custo, criterio de morte e busca de duplicata | ebceeda8c16b |
+| 3 | 2026-08-31 | planejador | triagem em massa, sessao 2026-08-31 (meta do dono: zerar fila de OPs) | reclassificacao | Fila de tarefas no teto (vagas=-10): contradicao no REGISTRY entre C-043/C-051/R-07 e falseavel e nao duplicada, mas sem vaga nesta rodada. | 6cdde09711e4 |

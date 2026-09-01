@@ -40,4 +40,4 @@ Rodado `grep -rl "MED-C081" research/oportunidades/*.md`. Retorna `OP-105` e `OP
 
 ## Decisão
 
-<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+**Encerrada em 2026-08-31.** Consertado: secao 2 de MED-C081-omega-exato-ate-1493.md corrigida de '26/26 primos identicos' para '21/21 primos identicos' -- ha exatamente 21 primos p=1 mod 4 com p<=200 (5,13,...,197), reconferido contra a tabela da secao 9. Nota inline aponta OP-204. Historico registrado.

@@ -41,6 +41,4 @@ Buscado por `survey`, `3 faces`, `CRT` e `Equacao de Transicao` na fila `OP-001.
 
 ## Decisão
 
-**Recusada pelo planejador em 2026-08-31.** Encerrar `LAB-SURVEY-3-FACES-CRT` (e escolher
-entre `abandonada`/`resolvida`) é ato de curador, não do planejador; nenhum curador atuou
-nesta rodada. Fica registrada e reversível; a fila de tarefas também está no teto (22/12).
+**Encerrada em 2026-08-31.** resolvida de verdade: escrevi a secao Objeto do lab.md documentando a busca e encerrei LAB-SURVEY-3-FACES-CRT por resolvida (nao abandonada) -- checklist 4/4 cumprida, e um documento de sintese, nao frente de pesquisa

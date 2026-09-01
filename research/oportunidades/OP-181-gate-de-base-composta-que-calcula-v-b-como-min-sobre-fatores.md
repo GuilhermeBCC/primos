@@ -61,4 +61,4 @@ zero em `p=2`; aqui e o colapso da fatoracao trivial de um primo). Registro sepa
 
 ## Decisão
 
-**Recusada pelo planejador em 2026-08-31.** Fila de tarefas no teto (vagas=-10): defeito de controle positivo degenerado no gate de base composta é falseável e de baixo custo, mas não há vaga nesta rodada. Recomendo reabrir quando houver vaga.
+**Encerrada em 2026-08-31.** Conserto ja existia no proprio artefato: coluna_aritmetica_real() em research/tarefas/T-065/outbox/contagem-carries.py (chamada a partir de main(), nao codigo morto) computa T por fatoracao real de C(n,k) para p em {7,11,13} -- exatamente o controle por fatoracao real que a OP pede. Reproduzido hoje do zero: 0 divergencias em 6.266.702 coeficientes fatorados de fato, ~6s. T-067 ja estendeu o mesmo controle a p=13 m=4 e p=17,19, tambem 0 divergencias. Fechamento documentado em research/tarefas/T-065/outbox/resultado.md secao 7.2, que antes descrevia isso como 'proposto, nao feito' quando ja estava implementado no mesmo arquivo. Risco estrutural (min-sobre-fatores colapsa em base prima) confirmado real, mas o controle independente ja existe e ja rodou sem achar divergencia.

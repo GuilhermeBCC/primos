@@ -86,4 +86,4 @@ Nenhuma cobre "menor com conserto prescrito fecha sem aplicacao".
 
 ## Decisão
 
-**Recusada pelo planejador em 2026-08-31.** Fila de tarefas no teto (vagas=-10): a oportunidade passa nas seis perguntas — conserto de três edições de texto em outbox/, não duplicada, critério de morte nomeado — mas não há vaga para virar tarefa nesta rodada. Recomendo reabrir quando houver vaga.
+**Encerrada em 2026-08-31.** Aplicadas as 3 edicoes de texto prescritas por RC-T-051 (Menor conserto) em research/tarefas/T-051/outbox/auditoria-fidelidade-stv-s2.md: (1) 4.1 item3 -- removida linha 81 da lista de linhas barradas pela janela (81 foi consumida para resolver L78, nao barrada) e nota qualificando a frase do criterio 4 na secao 4; (2) secao 4 -- frase reconciliando 62 (pre-registrado) -> 63, nomeando status_global:PASSOU (L59) como a nova declaracao; (3) 4.1 -- acrescentado nivel_rigor:R3 (L58) como quarta prova medida, e item 2 (traco_cubico L99) reclassificado como caso de janela (113 linhas, L99 fora das 80 primeiras). Nenhuma reexecucao de preparar-linhagem.js, so texto.

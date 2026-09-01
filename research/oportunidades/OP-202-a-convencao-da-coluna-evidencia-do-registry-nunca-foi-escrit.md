@@ -48,4 +48,4 @@ Buscado por `Evidência`, `coluna`, `convencao` e `REGISTRY` nas peças de resea
 
 ## Decisão
 
-<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+**Encerrada em 2026-08-31.** Consertado: adicionada secao 7 a research/migracao/MAPEAMENTO-LEGADO.md documentando a convencao (nunca escrita antes) da coluna Evidencia do REGISTRY.md legado -- suporte ao claim nas linhas aprovadas, razao do status nas linhas nao-aprovadas -- com os quatro verbatim das linhas C-004/C-012/C-034/C-046 e o alerta sobre a leitura invertida ja ocorrida na linha C-013. Historico registrado.

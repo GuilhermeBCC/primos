@@ -1,3 +1,11 @@
+// research-meta
+// id: research.evidencias.n-menor-nao-residuo
+// tipo_documento: evidencia.codigo
+// estado_documental: ativo
+// autoria: Guilherme Farias Lima
+// criado_em: 2026-08-31
+// atualizado_em: 2026-08-31
+//
 // n-menor-nao-residuo.js — produtor da coluna n(p) de MED-C081 secao 9 (OP-206)
 //
 // n(p) = menor inteiro positivo que NAO e residuo quadratico modulo p.

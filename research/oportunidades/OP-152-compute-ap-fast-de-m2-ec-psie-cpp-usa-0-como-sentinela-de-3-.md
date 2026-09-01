@@ -76,4 +76,4 @@ estatistico, e este achado e sobre sentinela de erro em codigo, superficie disti
 
 ## Decisão
 
-**Recusada pelo planejador em 2026-08-31.** A fila de tarefas está no teto (22 tarefas vivas contra teto de 12, vagas = -10) e esta oportunidade não é defeito bloqueante que justifique abrir exceção agora. Passa nas seis perguntas com folga (critério de morte falseável, custo baixo, sem duplicata real) — recomendo reabrir quando houver vaga na fila.
+**Encerrada em 2026-08-31.** Restaurado fontes-legadas/brain/codigo/pesquisas/primos_curva_eliptica/codigo/m2_ec_psiE.cpp (arquivo so existia congelado em bundles antigos; copia verificada por sha256 identico a T-045/T-056/T-061/T-084/etc) e aplicado o conserto: contador g_ap_fail_count incrementado nos 3 return-0 de falha (nao no do primo inerte), impresso como linha SENTINELA na saida. Compilado e rodado: em 1e6/1e7/1e8 a falha NAO e zero -- 8,4% dos primos em todas as tres escalas (6589/78496, 56108/664577, 486644/5761453), contradizendo a suposicao do texto original de que provavelmente nao disparava a 1e8. Resultado negativo medido, registrado no proprio codigo e aqui.

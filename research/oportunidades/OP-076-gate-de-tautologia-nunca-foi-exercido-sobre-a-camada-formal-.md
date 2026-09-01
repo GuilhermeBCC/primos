@@ -83,8 +83,4 @@ duplicata.
 
 ## Decisão
 
-**Recusada pelo planejador em 2026-08-31.** A fila de tarefas está no teto (22/12): nenhuma
-oportunidade pode virar tarefa nesta rodada. A oportunidade passa bem nas seis perguntas
-(gate mecânico e falseável, sem duplicata, evidência viva), embora o custo real inclua os 9
-elos citados por `prova_composicao_j_2u_v1`, não só a composição. Recomendo reabrir quando
-houver vaga.
+**Encerrada em 2026-08-31.** Gate exercido por leitura direta dos 4 documentos citados (research/tarefas/T-037/bundle/arquivos/obsidian/labs/sato_tate_vertical_cliques/teorias/): prova_composicao_j_2u_v1.md (J(p)=2u), prova_monomios_t5_g1_g2_v1.md (S_253=T5, S_255=T5), prova_monomios_t5_g3_v1.md (S_475=T5), prova_fibras_discriminante_AB_v1.md (bijecao + N_D). Resultado: morte por inaplicabilidade, o segundo desfecho que a propria OP-076 pre-registrou como valido. Nenhum dos 4 contem forma fechada POLINOMIAL em p do tipo que causou R-13 (3p^5-315p^3+14712p-43560, identidade formal em Z[p]). Todos os quatro sao identidades de soma de caracteres/bijecoes intrinsecamente amarradas a p primo: chi e o caractere quadratico de F_p (so definido para p primo), as somas percorrem F_p (corpo, exige p primo), e T5(p)/N_D nao sao apresentados como polinomio fechado em p em lugar nenhum -- sao eles proprios somas de caracteres. Nao ha 'avaliar em p nao-primo' bem definido: F_p deixa de ser corpo, chi deixa de ser caractere multiplicativo. O gate de tautologia (avaliar em p composto/negativo/zero e exigir falha ali) pressupoe uma forma fechada polinomial que aceite substituicao formal -- isto nao existe em nenhum dos 4. Nao promovi nem retratei nenhum claim: os 4 documentos seguem em fase preparada, R3 e transcricao do original, nada mudou de estado.

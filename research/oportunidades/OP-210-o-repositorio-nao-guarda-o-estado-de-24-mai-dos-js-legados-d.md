@@ -41,4 +41,4 @@ Rodado `grep -ril "legacy" research/oportunidades/*.md | xargs grep -lic "histor
 
 ## Decisão
 
-<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+**Encerrada em 2026-08-31.** Consertado (opcao barata do custo estimado): adicionada secao 'O limite do baseline' em research/migracao/propriedade.md declarando que nada anterior a 14/jul/2026 (commit 91101954) e recuperavel do git, com o caso concreto dos dois .js de ramsey_paley_clique (citados por C-076/C-078/C-081, datados 24/mai) confirmado por git log --follow parando no baseline. Nao restaura o estado de 24/mai (impossivel, conforme a propria oportunidade preve) -- declara o limite para quem for datar artefato legado no futuro. Historico registrado.

@@ -39,6 +39,4 @@ Buscado por `caminho-b`, `secp256k1` e `orbita` na fila `OP-001..OP-057`. Nenhum
 
 ## Decisão
 
-**Recusada pelo planejador em 2026-08-31.** Encerrar `LAB-CAMINHO-B` por `refutada` é ato de
-curador, não do planejador; nenhum curador atuou nesta rodada. Fica registrada e reversível;
-a fila de tarefas também está no teto (22/12).
+**Encerrada em 2026-08-31.** resolvida de verdade: LAB-CAMINHO-B encerrado por refutada -- o vies (X.Y) mod W e estrutural da curva (correlacao >=0,995 entre 8 chaves), nao depende de k; medicao ja estava no legado, so faltava aplicar o encerramento

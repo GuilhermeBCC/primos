@@ -43,7 +43,4 @@ Buscado por `langlands`, `gaitsgory`, `W_3` e `Rosetta` na fila `OP-001..OP-057`
 
 ## Decisão
 
-**Recusada pelo planejador em 2026-08-31.** Encerrar `LAB-LANGLANDS-GEOMETRIC-BRIDGE`
-(e escolher entre `abandonada`/`absorvida`) é ato de curador, não do planejador; nenhum
-curador atuou nesta rodada. Fica registrada e reversível; a fila de tarefas também está no
-teto (22/12).
+**Encerrada em 2026-08-31.** resolvida de verdade: escrevi a secao Objeto do lab.md documentando a busca (antes so vivia no resultado.md de T-034) e encerrei LAB-LANGLANDS-GEOMETRIC-BRIDGE por absorvida (nao abandonada) -- objeto migrou para sato-tate-vertical-cliques em 26/jul, resto pertence a labs vizinhos

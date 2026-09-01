@@ -42,4 +42,4 @@ Rodado `grep -rl "n(p)\|nao-residuo" research/oportunidades/*.md`. `OP-106` nome
 
 ## Decisão
 
-<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+**Encerrada em 2026-08-31.** Consertado: criado e congelado research/evidencias/n-menor-nao-residuo.js, produtor nomeado da coluna n(p) que faltava -- computa menor nao-residuo quadratico mod p por peneira, reproduz as 116 linhas da secao 9 de MED-C081 sem divergencia (0 mismatches conferidos programaticamente). Secao 8 (Reproducao) agora cita o script e explica por que omega-paley-exato.c nao o cobre. Historico registrado.

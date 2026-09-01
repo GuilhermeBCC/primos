@@ -40,4 +40,4 @@ Rodado `grep -ril` sobre `research/oportunidades/` para `F-04` e para `montagem|
 
 ## Decisão
 
-**Recusada pelo planejador em 2026-08-31.** Erro de atribuição de bloco de Status no portão de precedência de T-042, com correção nomeada e barata (reconciliar nomes fronteira3/obj_6/F-03/F-04) — passa nas seis perguntas com folga. Recuso só por fila de tarefas no teto (22/12); recomendo reabrir quando houver vaga.
+**Encerrada em 2026-08-31.** A atribuicao errada em si (secao 6 de instrucoes.md citando bloco de Status de F-04 como se fosse de obj_6/F-03) ja tinha sido corrigida em research/tarefas/T-042/outbox/resultado.md secao 5.2, que reconcilia fronteira3/obj_6/F-03/F-04 e mantem o veredito operacional de pe. Residuo corrigido agora: a propria secao 5.2 citava linha 30/31 para o header/Status de F-03 (dois lugares: paragrafo e tabela de citacoes), mas o REGISTRY.md congelado no bundle tem o header em 26 e o Status em 27 (31 e '- **Artefatos**') -- exatamente a divergencia que a nota da oportunidade ja apontava. Corrigido para 26/27 nos dois lugares.

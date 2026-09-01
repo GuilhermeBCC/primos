@@ -84,4 +84,4 @@ qualidade do criterio — mas trata de heranca, nao de ambiguidade de metodo. Ne
 
 ## Decisão
 
-<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+**Encerrada em 2026-08-31.** Defeito nao existe mais: T-067 foi reescopada pelo dono em 2026-08-24 (OP-360); o criterio_de_morte atual de tarefa.md nao fala mais em 'faixa aritmetica' nem tem braco 2 sobre m=4 em primo novo -- e sobre a frase residual 'nao sao lastro aritmetico' na secao 1 do resultado. T-067 esta concluida com esse escopo, e o proprio resultado.md ja resolveu a ambiguidade nivel A/B na secao 3.

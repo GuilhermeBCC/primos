@@ -99,4 +99,4 @@ inteiro:
 
 ## Decisão
 
-**Recusada pelo planejador em 2026-08-31.** Fila de tarefas no teto (vagas=-10): a oportunidade é falseável, distinta de OP-118/OP-164/OP-132 e de baixo custo, mas não há vaga nesta rodada. Recomendo reabrir quando houver vaga.
+**Encerrada em 2026-08-31.** Retrospectiva executada em research/evidencias/op172-poder-faixa-barata-vs-cara.py sobre os 6 primos publicados por T-063 (2,3,5) e T-065 (7,11,13): ramo 1 do criterio de morte (separacao decrescente em m) sobrevive nos 6; ramo 2 (faixa barata sozinha exclui o que a faixa cara exclui) tambem sobrevive -- refeito o ajuste das 4 familias rivais restrito aos 3 pontos mais baratos de m, todas continuam excluidas por desvio 2,1e-2 a 12,6 vs 0 exato de A, nos 24 pares (p,familia) testados. OP-172 confirmada, nao refutada. Fechamento registrado em research/tarefas/T-065/outbox/resultado.md secao 8, que ja tinha deixado o achado em aberto ('alimenta OP-172').

@@ -53,4 +53,4 @@ polaridade do criterio, esta e sobre o alcance do enunciado.
 
 ## Decisão
 
-<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+**Encerrada em 2026-08-31.** Defeito nao existe mais: o titulo de T-067... errata, T-046 foi reescrito pelo dono em 2026-08-24 e o titulo atual e 'aplicar na outbox as duas edicoes de uma linha do Menor conserto de RC-T-046', sem qualquer afirmacao sobre 'ninguem dispara a retrospectiva'. Verificado em research/tarefas/T-046/tarefa.md linha 16.

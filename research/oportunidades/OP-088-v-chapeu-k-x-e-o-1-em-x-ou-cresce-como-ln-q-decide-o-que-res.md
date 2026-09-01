@@ -49,8 +49,4 @@ OP viva sobre `CTB-P-001`.
 
 ## Decisão
 
-**Recusada pelo planejador em 2026-08-31.** A fila de tarefas está no teto (22/12): nenhuma
-oportunidade pode virar tarefa nesta rodada. A oportunidade tem experimento decisivo bem
-formulado, mas o próprio custo estimado nomeia um risco real — os scripts extremos do legado
-estão ausentes do repo e a tarefa começaria reconstruindo o gerador. Fica registrada;
-recomendo reabrir quando houver vaga, com esse risco explícito no escopo.
+**Encerrada em 2026-08-31.** Confirmado por busca no repo inteiro (fontes-legadas/, research/tarefas/*/bundle/): nenhum script do lab CTB existe hoje, nem cun_extreme_scale/cun_arbitrary_k/fit_ratio_final nem o proprio btt_r3_validation.py que CTB-P-001 nomeia como base. Risco e mais amplo que o texto original (nao so scripts extremos, todo codigo/ ausente); nao ha versao executavel para rodar em nenhuma escala. Documentado em research/labs/crivo-tensorial-bridge/lab.md, Tecnicas descartadas, com data. Resultado negativo registrado, sem reconstruir gerador do zero (fora do escopo desta rodada).

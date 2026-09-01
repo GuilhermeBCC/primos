@@ -40,4 +40,4 @@ Busquei `modelo nulo` na fila. Alcanca `OP-118` (*"nulo entra como controle sem 
 
 ## Decisão
 
-**Recusada pelo planejador em 2026-08-31.** Defeito de linguagem no manifesto de T-054 (chamar de modelo nulo uma identidade que não pode falhar), conserto barato e nomeado, sem duplicata — passa nas seis perguntas. Recuso só por fila de tarefas no teto (22/12); recomendo reabrir quando houver vaga.
+**Encerrada em 2026-08-31.** Corrigida a mischaracterizacao 'modelo nulo' no manifesto de T-054 (secao 8) e no resultado.md (secoes 1.2 e 10.2): adicionadas notas datadas explicando que o cross-check Legendre x carries de Kummer e checagem de implementacao (mesma identidade, 0 falhas em 45 testes de base composta por RC-T-054), nao modelo nulo estatistico; texto proposto para REGISTRY/Rota 22 em 10.2 corrigido antes de tocar superficie canonica.

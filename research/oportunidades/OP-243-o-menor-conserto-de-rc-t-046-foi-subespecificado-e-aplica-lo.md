@@ -88,4 +88,4 @@ vizinhos, nenhum igual:
 
 ## Decisão
 
-<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+**Encerrada em 2026-08-31.** Consertado: T-046/outbox/resultado.md L226-227 reescrita sem contradicao interna (criterio inaplicavel nao afirma mais que a execucao satisfez) e L239 corrigida de 6 para 7 papeis, igualando a L117 ja corrigida; Edicao 3 registrada no proprio resultado.md

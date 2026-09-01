@@ -40,7 +40,4 @@ Buscado por `ECDLP`, `Barreira 7`, `polylog` e `S(M)` na fila `OP-001..OP-057`. 
 
 ## Decisão
 
-**Recusada pelo planejador em 2026-08-31.** Encerrar `LAB-ECDLP-ORBIT-INVESTIGATION` e
-escolher o rótulo certo para a Barreira 7 é ato de curador, não do planejador; nenhum curador
-atuou nesta rodada. Fica registrada e reversível; a fila de tarefas também está no teto
-(22/12).
+**Encerrada em 2026-08-31.** resolvida de verdade: conferi status_2026_05_22.md e exp19_alternative_paths_report.md -- Barreira 7 esta rotulada 'Estrutural' na tabela, nao 'Demonstrada', sem prova formal em nenhum dos dois documentos; encerrei LAB-ECDLP-ORBIT-INVESTIGATION por abandonada (nao refutada), seguindo a ressalva do revisor

@@ -74,4 +74,4 @@ achado ficou sem rota para fora da pasta — este documento e essa rota.
 
 ## Decisão
 
-<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+**Encerrada em 2026-08-31.** Consertado pela saida de processo (custo estimado, opcao barata): item 2 da secao 2 de research/governanca/papeis/planejador.md ganhou paragrafo exigindo que quem cria tarefa derivada confira se o criterio_de_morte herdado mede o escopo da TAREFA (medir vs consertar), nao o escopo da oportunidade de origem -- reescrever ou registrar por que herdou intacto. Nao optei pela saida de codigo (tarefas.js comparar escopos automaticamente), que o proprio custo estimado descreve como 'medio' e decisao de arquitetura. Historico registrado.

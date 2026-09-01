@@ -99,4 +99,4 @@ Nenhuma duplicata.
 
 ## Decisão
 
-<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+**Encerrada em 2026-08-31.** Verificado que RES-T-065 (outbox/resultado.md) nao e ambiguo: secao 5.3 rotula explicitamente a taxa citada como 'Taxa do metodo aritmetico (coeficientes C(n,k) de fato fatorados por segundo)', mesma tabela que define T_por_fatoracao_real como recorrencia exata em inteiros com divisao sucessiva (nivel A). Alem disso T-067 (concluida) ja adicionou secao 3 'Os tres niveis' que nomeia explicitamente A/B/C e adota nivel A como referencia. Ambiguidade nao se sustenta na leitura integral de hoje.

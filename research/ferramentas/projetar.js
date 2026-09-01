@@ -376,6 +376,10 @@ function buildGraph(options = {}) {
         claims_so_legado: enumeracao.reconciliacao.so_legado.length,
         claims_so_research: enumeracao.reconciliacao.so_research.length,
         claims_em_ambos: enumeracao.reconciliacao.ambos,
+        // A segunda metade do criterio de encerramento era prosa fixa ("nenhuma entidade
+        // alcancou `migrada`"), e prosa fixa nao acompanha a promocao. Agora e contada.
+        entidades_total: manifest.records.length,
+        entidades_migradas: manifest.records.filter((record) => record.fase === "migrada").length,
       },
       projection: true,
       canonical_sources: [

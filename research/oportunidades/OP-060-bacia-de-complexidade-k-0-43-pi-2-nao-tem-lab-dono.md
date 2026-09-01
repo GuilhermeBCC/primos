@@ -37,7 +37,4 @@ Buscado por `K_crit`, `bacia`, `SAT`, `primorial` e `0,43` na fila `OP-001..OP-0
 
 ## Decisão
 
-**Recusada pelo planejador em 2026-08-31.** `papel_alvo: curador` — criar lab dono para a
-bacia `K ~ 0,43π²` (ou decidir que ela desaparece do registro) é ato de curador seguido de
-formulação por diretor, não decisão do planejador; nenhum curador atuou nesta rodada. Fica
-registrada e reversível; a fila de tarefas também está no teto (22/12).
+**Encerrada em 2026-08-31.** resolvida de verdade, como quantidade sem lastro: busquei K_crit e 0,43.pi^2 no legado congelado -- so aparece em RESUMO.md/README.md de survey_3_faces_crt (Face C), rotulado la como 'Equacao de Transicao (Esboco)', sem derivacao, dataset ou criterio de morte proprio; e no REGISTRY como citacao. Os dois labs que a citavam ja encerraram (OP-062, OP-063). Nao ha material para sustentar UMA pergunta falseavel sobre K -- nao crio lab novo; a bacia fica registrada como quantidade sem lastro, e isso e resultado, nao lacuna

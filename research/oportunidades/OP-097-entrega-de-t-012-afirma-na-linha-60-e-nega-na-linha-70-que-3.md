@@ -95,7 +95,4 @@ Nenhuma oportunidade aberta trata da entrega de `T-012`.
 
 ## Decisão
 
-**Recusada pelo planejador em 2026-08-31.** A fila de tarefas está no teto (22/12): nenhuma
-oportunidade pode virar tarefa nesta rodada. A oportunidade passa bem nas seis perguntas
-(contradição interna concreta, custo baixo — reescrita de três frases —, sem duplicata).
-Recomendo reabrir quando houver vaga.
+**Encerrada em 2026-08-31.** Corrigida a contradicao interna em research/entregas/T-012-w3.md: linha 60 agora diz que 34 features nunca foi medido (refutacao apoia-se no ponto de 1 feature); cross_validate_W3 deixa de ser rotulado 'outro conjunto' e passa a dizer que selected_fnames e identico ao de cross_validate_7feat, diferindo so o split 7/3 vs 14/5; o limiar '<10,0 dos proprios scripts' foi substituido pela declaracao de que os 5 scripts divergem entre print e decisao; e a alegacao de regime testado de 1 a 34 features foi restrita aos 5 pontos efetivamente medidos (1,4,7,12,15).

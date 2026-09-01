@@ -38,4 +38,4 @@ PARCIAL e declarada: `OP-136` e `OP-156` ja medem a retratacao afirmada e nao re
 
 ## Decisão
 
-<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+**Encerrada em 2026-08-31.** Consertado: adicionada clausula ao item 2 da secao 2 de research/governanca/papeis/planejador.md exigindo que criterio de morte sobre claim em estado disputado (retratado em algum sitio sem registro no ledger) preveja explicitamente a terceira saida 'claim retratado sem registro no ledger', alem das duas ja previstas (substitui/convive). Historico registrado. T-049 (origem) ja concluiu sem travar nesse buraco, mas o defeito de desenho generico persistia para o proximo criterio.

@@ -79,7 +79,4 @@ mesma: uma se resolve editando documento, a outra decidindo o lab.
 
 ## Decisão
 
-**Recusada pelo planejador em 2026-08-31.** `destino: lab` — decidir se `LAB-RAMSEY-PALEY-CLIQUE`
-encerra por `refutada` diante da faixa fresca já medida é ato de curador/diretor do lab, não
-do planejador; nenhum curador atuou nesta rodada. Fica registrada e reversível; a fila de
-tarefas também está no teto (22/12).
+**Encerrada em 2026-08-31.** resolvida de verdade: omega(P_p)=O(log p) e falsa por citacao (Graham-Ringrose 1990, nao so por medicao), confirmada pela faixa fresca; LAB-RAMSEY-PALEY-CLIQUE encerrado por refutada -- O(p^1,88) perde a garantia condicional. omega=O(polylog p) segue intocada, nao e este lab que a persegue.

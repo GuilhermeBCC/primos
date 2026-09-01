@@ -82,4 +82,4 @@ A tarefa derivada **falha** se:
 
 ## Decisão
 
-<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+**Encerrada em 2026-08-31.** Defeito nao existe mais: T-067 foi reescopada pelo dono em 2026-08-24 (OP-360) e tarefa.md atual nao pede mais p=17/p=19 em nenhum m; texto verificado nao contem 'p=17', 'p=19' nem 'alcancavel'. T-067 ja esta concluida com escopo totalmente diferente do descrito na oportunidade.

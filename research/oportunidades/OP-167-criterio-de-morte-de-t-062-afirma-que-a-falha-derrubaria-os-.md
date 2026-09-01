@@ -76,4 +76,4 @@ contradiz a fonte. Mesma ferramenta, falha diferente. Nao e duplicata.
 
 ## Decisão
 
-**Recusada pelo planejador em 2026-08-31.** Fila de tarefas no teto (vagas=-10): correção pequena e bem nomeada no criterio_de_morte de T-062, sem duplicata, mas sem vaga nesta rodada. Recomendo reabrir quando houver vaga.
+**Encerrada em 2026-08-31.** Defeito ja nao existe no documento vivo: research/tarefas/T-062/tarefa.md foi reescopado em 2026-08-19/24 (decisao do arquiteto sobre OP-169/RC-T-062) e o campo criterio_de_morte foi INTEIRAMENTE substituido -- a clausula falsa 'porque isso derrubaria o lado medido dos cinco vereditos de sustenta de T-060' so sobrevive no evento imutavel research/tarefas/T-062/eventos/000001-tarefa-criada.md, que por AGENTS.md 2.4 nao se reescreve (registro historico datado). Varredura do criterio de morte proposta pela propria OP (grep por 'porque isso derrubaria/invalidaria/refutaria' em todos os tarefa.md vivos) -- 0 ocorrencias: T-062 era caso unico e ja nao existe mais no vivo. Nada a consertar hoje.

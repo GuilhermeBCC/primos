@@ -37,7 +37,4 @@ Buscado por `Paley`, `omega`, `c_k`, `clique` e `sato-tate` na fila `OP-001..OP-
 
 ## Decisão
 
-**Recusada pelo planejador em 2026-08-31.** `papel_alvo: curador` — decidir se
-`LAB-RAMSEY-PALEY-CLIQUE` e `LAB-SATO-TATE-VERTICAL-CLIQUES` são um lab só ou precisam de
-fronteira escrita dos dois lados é ato de curador, não do planejador; nenhum curador atuou
-nesta rodada. Fica registrada e reversível; a fila de tarefas também está no teto (22/12).
+**Encerrada em 2026-08-31.** resolvida de verdade: existe resultado de cada lado que nao move o outro (formula de c_k especifico nao decide omega sem todas as camadas; cota de omega nao devolve c_k exato), entao os labs ficam separados -- escrevi a fronteira que faltava em LAB-SATO-TATE-VERTICAL-CLIQUES/lab.md espelhando a de LAB-RAMSEY-PALEY-CLIQUE

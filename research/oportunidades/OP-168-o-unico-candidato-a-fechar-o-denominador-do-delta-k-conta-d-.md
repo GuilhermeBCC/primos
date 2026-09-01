@@ -197,4 +197,4 @@ esteja registrada lá.
 
 ## Decisão
 
-**Recusada pelo planejador em 2026-08-31.** Destino declarado é 'lab': ajuste em research/labs/inevitabilidade-estrutural-primos-ramsey/lab.md é trabalho do papel curador, não do planejador; recusa reversível quando um curador atuar.
+**Encerrada em 2026-08-31.** resolvida de verdade (absorve OP-090): confirmado em LOG_PESQUISA.md do lab legado (linha H5/delta_k arquivada por medida em 2026-08-03, N-008 desfecho C) que a divergencia era real -- lab.md tratava delta_k como viva. Encerrei LAB-INEVITABILIDADE-ESTRUTURAL-PRIMOS-RAMSEY por abandonada, satisfazendo o proprio criterio de encerramento pre-registrado (B-009: linha arquivada = abandonada). O achado de OP-168 sobre arXiv:2508.18731 nao cobrir o denominador fica sem objeto -- o denominador so importava com delta_k viva

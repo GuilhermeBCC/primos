@@ -37,7 +37,4 @@ Buscado por `C_k`, `P-007`, `ruido central` e `parabolica` na fila `OP-001..OP-0
 
 ## Decisão
 
-**Recusada pelo planejador em 2026-08-31.** `papel_alvo: curador` — decidir se
-`LAB-GENERALIZACAO-RUIDO-CENTRAL` encerra por sobreposição com `p007_lei_parabolica_r3` é ato
-de curador, não do planejador, e nenhum curador atuou sobre esta oportunidade nesta rodada.
-Fica registrada e reversível; além disso a fila de tarefas está no teto (22/12).
+**Encerrada em 2026-08-31.** resolvida de verdade: a decomposicao telescopica M_k(n) = prod binom((i+1)n,n) prova que C_k e combinacao linear fechada de C(1/(i+1)), i=1..k-1 -- LAB-GENERALIZACAO-RUIDO-CENTRAL nao tem objeto proprio e foi encerrado por absorvida, herdando a pendencia de LAB-P007-LEI-PARABOLICA-R3

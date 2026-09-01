@@ -38,7 +38,4 @@ Buscado por `primo-quadrado`, `squarefree`, `Chebyshev` e `Kummer` na fila `OP-0
 
 ## Decisão
 
-**Recusada pelo planejador em 2026-08-31.** Encerrar `LAB-RELACAO-PRIMO-QUADRADO-AVANCADO`
-(escolha entre `resolvida`/`superada`) é ato de curador, não do planejador; nenhum curador
-atuou nesta rodada. Fica registrada e reversível; a fila de tarefas também está no teto
-(22/12).
+**Encerrada em 2026-08-31.** resolvida de verdade: conferi PROXIMOS_PASSOS.md -- as 3 direcoes mapeiam exatamente aos 3 labs vivos nomeados (generalizacao-espectral-algebrica, generalizacao-ruido-central, crivagem-kummer-altas-dimensoes); encerrei LAB-RELACAO-PRIMO-QUADRADO-AVANCADO por resolvida

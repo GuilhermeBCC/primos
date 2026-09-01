@@ -40,4 +40,4 @@ Rodado `grep -rl "1373\|1,938\|1.938" research/oportunidades/*.md`: nenhuma outr
 
 ## Decisão
 
-<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+**Encerrada em 2026-08-31.** Consertado: secao 5 de MED-C081-omega-exato-ate-1493.md corrigida de 1,9380 para 1,9378 na linha p=1373, batendo com a secao 9 e com o valor exato 14/ln(1373)=1,937782 (reconferido em node -e). Nota inline aponta OP-205. Historico registrado.

@@ -106,7 +106,4 @@ superfície canônica e quem recebe a garantia de escopo que este achado derruba
 
 ## Decisão
 
-**Recusada pelo planejador em 2026-08-31.** A fila de tarefas está no teto (22/12): nenhuma
-oportunidade pode virar tarefa nesta rodada. A oportunidade passa bem nas seis perguntas
-(inconsistência de classificação documentada linha a linha, custo baixo, severidade `maior`
-já classificada por `RC-T-040`, sem duplicata). Recomendo reabrir quando houver vaga.
+**Encerrada em 2026-08-31.** resultado.md e auditoria-fidelidade-stv-s4.md de T-040 ja tinham sido corrigidos em 2026-08-25 (reescopo, RC-T-040 achado 1): a falsa garantia de 'risco R-13 concentrado nos 3 talvez' foi removida e ambos citam OP-102. Residuo corrigido agora: motivo de bloco_quadratico_total_c4_gamma_v1 em sato-s4.jsonl linha 3 nao mencionava o padrao polinomio-puro-em-p (B2=(p-4)(p-5)(234-52p)); atualizado para declarar a assinatura explicitamente, igualando a transparencia dos 3 irmaos talvez. migrar continua 'sim' -- mudar a classificacao e decisao do dono, nao deste ato.

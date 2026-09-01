@@ -60,4 +60,4 @@ zero na Rota 17, artefato diferente. Nenhuma duplicata.
 
 ## Decisão
 
-**Recusada pelo planejador em 2026-08-31.** Fila de tarefas no teto (vagas=-10): contradição entre a frase de resumo de RC-T-063 e sua própria tabela foi reproduzida nesta revisão com código independente, mas não há vaga nesta rodada. Recomendo reabrir quando houver vaga.
+**Encerrada em 2026-08-31.** Corrigida a frase de resumo do Achado 1 em research/revisoes/RC-T-063-o-gate-de-tautologia-do-papel-secao-3-nao-foi-rodado-e-rodad.md (duas ocorrencias): 'da False em toda base composta' substituida por texto que distingue falha real (dois primos distintos, ou m>=2) de concordancia degenerada (potencia de primo com m=1: b=4,8,9, onde floor(v_q/e)=0 identicamente, 0=0 sem conteudo). Confere com a propria tabela verbatim do parecer, que ja mostrava True nessas 3 linhas. Nenhuma mudanca de veredito (continua maior, nao bloqueante) -- so a redacao passou a bater com os dados publicados no mesmo documento.

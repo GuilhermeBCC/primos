@@ -11,14 +11,14 @@ atualizado_em: 2026-09-01
 
 > Projecao regeneravel por `node research/ferramentas/zeladoria.js fila`. Nao edite.
 
-**Abertas: 1.** Esta fila termina toda rodada em zero — ver
+**Abertas: 0.** Esta fila termina toda rodada em zero — ver
 [[research/governanca/papeis/zelador.md]].
 
 | item | alvo do conserto | titulo |
 |---|---|---|
-| Z-039 | `despertar.js` | copia nao rastreada de despertar.js ficou em research/ferramentas/.tmp-antigo.js e validar.js nao a ve por comecar com ponto |
+| — | — | *fila zerada* |
 
-## Fechadas: 38
+## Fechadas: 39
 
 Ficam listadas para que `promovida` sem oportunidade seja visivel — ver `F6`.
 
@@ -62,3 +62,4 @@ Ficam listadas para que `promovida` sem oportunidade seja visivel — ver `F6`.
 | Z-036 | resolvida | — |
 | Z-037 | resolvida | — |
 | Z-038 | resolvida | — |
+| Z-039 | resolvida | — |

@@ -3,9 +3,10 @@ id: Z-039
 tipo_documento: operacao.fila
 estado_documental: ativo
 autoria: Guilherme Farias Lima
-estado: aberta
+estado: resolvida
 alvo: despertar.js
 origem: T-131 (rito, sub-agente-2-e)
+ator_fechamento: auditoria-externa
 criado_em: 2026-09-01
 atualizado_em: 2026-09-01
 ---

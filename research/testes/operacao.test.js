@@ -1316,6 +1316,86 @@ test("OP-418: oportunidade aberta prende a saida de bloqueada salvo superacao ex
   assert.match(superada.event.payload.motivo, /elimina a dependencia/);
 });
 
+// OP-564 (T-146): o degrau das bloqueadas serve primeiro a tarefa cuja causa ja caiu e diz
+// qual e a oportunidade e o estado dela. Fixture no padrao de OP-418 (research/tarefas e
+// research/oportunidades irmas numa raiz temporaria); `at` explicito nos bloqueios para que
+// "parada ha mais tempo" seja medido por `atualizado_em` e nao por ordem de diretorio —
+// T-569 e bloqueada ANTES de T-565 de proposito, com id que ordena DEPOIS.
+async function bloquearParaTeste(root, id, ator, oportunidade, at) {
+  await createTask(root, { id, title: `Bloqueada por ${oportunidade}`, role: "agente-cientifico", objective: "teste", instructions: "teste", morte: "falha se o degrau das bloqueadas ignorar o estado da OP" });
+  await transitionTask(root, id, "contexto_pendente");
+  await transitionTask(root, id, "montando_contexto", { ator });
+  await transitionTask(root, id, "bloqueada", { ator, reason: "causa medida", oportunidade, at });
+}
+function escreverOportunidade(dir, id, estado) {
+  fs.writeFileSync(path.join(dir, `${id}-causa.md`), `---\nid: ${id}\ntipo_documento: investigacao.oportunidade\nestado: ${estado}\n---\n`);
+}
+
+test("OP-564: o degrau das bloqueadas serve primeiro a tarefa cuja oportunidade ja fechou e nomeia a causa", async (t) => {
+  const raiz = temporaryRoot(t), root = path.join(raiz, "research", "tarefas");
+  const oportunidades = path.join(raiz, "research", "oportunidades");
+  fs.mkdirSync(oportunidades, { recursive: true });
+  escreverOportunidade(oportunidades, "OP-5641", "aberta");
+  escreverOportunidade(oportunidades, "OP-5642", "encerrada");
+  escreverOportunidade(oportunidades, "OP-5643", "recusada");
+  // A de OP aberta e a mais antiga de todas: hoje `bloqueadas[0]` a serviria para sempre.
+  await bloquearParaTeste(root, "T-560", "montador-564a", "OP-5641", "2026-09-01T10:00:00.000Z");
+  await bloquearParaTeste(root, "T-569", "montador-564z", "OP-5642", "2026-09-01T11:00:00.000Z");
+  await bloquearParaTeste(root, "T-565", "montador-564y", "OP-5643", "2026-09-01T12:00:00.000Z");
+
+  // (a) e (b) do criterio de morte: OP encerrada antes de OP aberta; id e estado na ordem.
+  let r = await despertar({ root, ator: "diretor-564" });
+  assert.equal(r.ordem.tarefa, "T-569", "a causa caida vem antes da aberta, mesmo sendo mais nova e com id posterior");
+  assert.equal(r.ordem.papel, "diretor");
+  assert.equal(r.ordem.estado_atual, "bloqueada");
+  assert.equal(r.ordem.oportunidade, "OP-5642");
+  assert.equal(r.ordem.estado_da_oportunidade, "encerrada");
+  assert.equal(r.ordem.bloqueio_caiu, true);
+  assert.match(r.ordem.porque, /OP-5642 esta encerrada/);
+  assert.match(r.ordem.porque, /contexto_pendente/);
+  assert.match(r.ordem.titulo, /T-569, bloqueada por OP-5642 ja encerrada/);
+
+  // (e): quem produziu o bloqueio nao decide o proprio reescopo. Barrado em T-569, o ator
+  // recebe a proxima do MESMO grupo (OP recusada tambem e causa caida), nao a de OP aberta.
+  r = await despertar({ root, ator: "montador-564z" });
+  assert.equal(r.ordem.tarefa, "T-565");
+  assert.equal(r.ordem.estado_da_oportunidade, "recusada");
+  assert.equal(r.ordem.bloqueio_caiu, true);
+  assert.ok(r.recusadas.some((x) => x.id === "T-569" && /produziu o bloqueio vigente/.test(x.motivo)));
+
+  // Dentro do grupo caido, a parada ha mais tempo primeiro: T-569 (11h) antes de T-565 (12h)
+  // ja foi conferido acima; agora os dois caidos saem do grupo e sobra a de OP aberta, cujo
+  // `porque` tem de dizer que sair exige --superar-bloqueio.
+  await transitionTask(root, "T-569", "contexto_pendente", { ator: "diretor-564", reason: "OP-5642 encerrada: reaberta" });
+  await transitionTask(root, "T-565", "cancelada", { ator: "diretor-564", reason: "OP-5643 recusada: decomposta" });
+  // T-569 voltou a fila de montagem e seria servida antes do degrau das bloqueadas; tira-a do
+  // caminho com o proprio ator de montagem para chegar ao degrau de novo.
+  await transitionTask(root, "T-569", "montando_contexto", { ator: "montador-564z2" });
+  await transitionTask(root, "T-569", "bloqueada", { ator: "montador-564z2", reason: "de novo", oportunidade: "OP-5641", at: "2026-09-01T13:00:00.000Z" });
+  r = await despertar({ root, ator: "diretor-564" });
+  assert.equal(r.ordem.tarefa, "T-560", "entre duas bloqueadas por OP aberta, a parada ha mais tempo vem primeiro");
+  assert.equal(r.ordem.oportunidade, "OP-5641");
+  assert.equal(r.ordem.estado_da_oportunidade, "aberta");
+  assert.equal(r.ordem.bloqueio_caiu, false);
+  assert.match(r.ordem.porque, /OP-5641 segue aberta/);
+  assert.match(r.ordem.porque, /--superar-bloqueio true/);
+  assert.match(r.ordem.titulo, /decompor ou reescopar T-560, bloqueada por OP-5641 \(aberta\)/);
+});
+
+test("OP-564: bloqueada por OP-378 continua fora do degrau, mesmo com a ordenacao nova", async (t) => {
+  const raiz = temporaryRoot(t), root = path.join(raiz, "research", "tarefas");
+  const oportunidades = path.join(raiz, "research", "oportunidades");
+  fs.mkdirSync(oportunidades, { recursive: true });
+  fs.writeFileSync(path.join(oportunidades, "OP-378-congelamento.md"), "---\nid: OP-378\ntipo_documento: investigacao.oportunidade\nestado: aberta\n---\n");
+  await bloquearParaTeste(root, "T-378", "montador-378", "OP-378", "2026-09-01T10:00:00.000Z");
+  // (c): a exclusao existente sobrevive. Depois deste degrau `selecionar` segue para degraus
+  // que leem labs e oportunidades a partir da raiz; o que eles devolvem numa raiz vazia nao e
+  // objeto deste teste — so importa que T-378 nao seja a ordem e fique nomeada em recusadas.
+  const r = await despertar({ root, ator: "diretor-378" });
+  assert.notEqual(r.ordem?.tarefa, "T-378");
+  assert.ok(r.recusadas.some((x) => x.id === "T-378" && /congelada por OP-378/.test(x.motivo)));
+});
+
 test("OP-378: congelamento barra proposta de pesquisa na admissao e preserva plataforma", async () => {
   const raiz = fs.mkdtempSync(path.join(os.tmpdir(), "research-propor-freeze-"));
   const root = path.join(raiz, "tarefas");

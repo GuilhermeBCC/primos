@@ -21,7 +21,7 @@
 const fs = require("node:fs");
 const path = require("node:path");
 const { spawnSync } = require("node:child_process");
-const { ESTADOS_DE_VEREDITO, MONTAGEM_TTL_MS, PRIORIDADE_PADRAO, diretorioLeaseVeredito, listTasks, readEvents, readTask, transitionTask } = require("./tarefas");
+const { ESTADOS_DE_VEREDITO, MONTAGEM_TTL_MS, PRIORIDADE_PADRAO, diretorioLeaseVeredito, listTasks, oportunidadeDoUltimoBloqueio, readEvents, readTask, transitionTask } = require("./tarefas");
 const { pareceresEm } = require("./revisao-critica");
 const { planejar } = require("./planejar");
 const { ler: lerLabs, semTarefaViva } = require("./labs");
@@ -567,6 +567,44 @@ function congelamentoPesquisaAtivo(tarefasRoot) {
   return /^estado: aberta$/m.test(fs.readFileSync(path.join(base, arquivo), "utf8"));
 }
 
+// OP-564 (medido em T-146, 2026-09-01): 14 das 21 tarefas em `bloqueada` esperavam uma
+// oportunidade que JA estava `encerrada`, e o degrau das bloqueadas servia `bloqueadas[0]`
+// — a primeira por ordem de diretorio, sempre a mesma — com um `porque` generico que nao
+// dizia se a causa ainda existia. O bloqueio caiu quando a OP que o justificou fechou
+// (`encerrada`) ou foi rejeitada (`recusada`); `aberta`, `aceita` e `em_tarefa` ainda
+// prendem, mesmo que so a primeira seja barrada pelo portao BLOQUEIO_AINDA_ABERTO de
+// `tarefas.js` (OP-418). A leitura do estado e a de `oportunidadeDoUltimoBloqueio`, que
+// `tarefas.js` ja exporta; a raiz e resolvida contra PROJECT_ROOT, a MESMA convencao de
+// `congelamentoPesquisaAtivo` logo acima, para que o degrau nao tenha duas ideias de onde
+// fica `research/oportunidades`.
+const ESTADOS_DE_BLOQUEIO_CAIDO = new Set(["encerrada", "recusada"]);
+function causaDoBloqueio(tarefasRoot, tarefaId) {
+  const raiz = path.resolve(PROJECT_ROOT, tarefasRoot);
+  const causa = oportunidadeDoUltimoBloqueio(raiz, readTask(tarefasRoot, tarefaId).events);
+  if (!causa) return { oportunidade: null, estado: null, caiu: false };
+  return { oportunidade: causa.id, estado: causa.estado || null, caiu: ESTADOS_DE_BLOQUEIO_CAIDO.has(String(causa.estado || "")) };
+}
+
+// Bloqueio caido primeiro; dentro de cada grupo, a parada ha mais tempo (menor
+// `atualizado_em`, desempate por id). Sem o segundo criterio a fila voltaria a servir
+// sempre a mesma pasta enquanto ninguem a movesse.
+function compararBloqueadas(a, b) {
+  if (a.causa.caiu !== b.causa.caiu) return a.causa.caiu ? -1 : 1;
+  const ta = Date.parse(a.tarefa.atualizado_em), tb = Date.parse(b.tarefa.atualizado_em);
+  const va = Number.isFinite(ta) ? ta : Number.POSITIVE_INFINITY, vb = Number.isFinite(tb) ? tb : Number.POSITIVE_INFINITY;
+  if (va !== vb) return va - vb;
+  return a.tarefa.id < b.tarefa.id ? -1 : a.tarefa.id > b.tarefa.id ? 1 : 0;
+}
+
+function porqueDaBloqueada(causa) {
+  const op = causa.oportunidade;
+  if (!op) return "tarefa bloqueada sem oportunidade no evento de bloqueio (registro anterior a porta 3): trate como bloqueio vigente — decompor ou reescopar; sair do bloqueio e 'contexto_pendente' (reescopada) ou 'cancelada' (decomposta, filhas a substituem)";
+  if (causa.caiu) return `${op} esta ${causa.estado}: o bloqueio caiu. Reabrir com 'tarefas.js transition --status contexto_pendente --ator <voce> --reason <o que mudou>' (o portao BLOQUEIO_AINDA_ABERTO nao barra OP fechada), ou cancelar/decompor se a premissa mudou`;
+  if (causa.estado === "aberta") return `${op} segue aberta: decompor ou reescopar; sair para contexto_pendente exige --superar-bloqueio true com --ator e --reason (portao BLOQUEIO_AINDA_ABERTO de OP-418)`;
+  if (causa.estado === "aceita" || causa.estado === "em_tarefa") return `${op} segue ${causa.estado} (tem tarefa a caminho ou em curso): a causa ainda nao caiu. Decompor ou reescopar; o portao BLOQUEIO_AINDA_ABERTO so barra OP 'aberta', entao a saida para contexto_pendente nao exige --superar-bloqueio, mas reabrir agora reencontra o mesmo obstaculo`;
+  return `${op} nao foi localizada em research/oportunidades (estado ${causa.estado === null ? "desconhecido" : `'${causa.estado}'`}): trate como bloqueio vigente — decompor ou reescopar; se a OP existir e estiver aberta, sair exige --superar-bloqueio true`;
+}
+
 function servirEscalada(root, ator, recusadas, m) {
   // Alocado UMA vez, aqui, e usado tanto no campo quanto na frase — se o `porque` e o campo
   // pudessem divergir, o pai teria de escolher entre os dois e voltariamos ao chute.
@@ -947,6 +985,11 @@ function selecionar(root, ator, options = {}) {
   // pesquisa a cada rodada. O evento guarda a causa do bloqueio; enquanto ela for OP-378,
   // a tarefa congelada fica nomeada em `recusadas` e a fila segue para bloqueios operacionais.
   // Quando o diretor a reescopar, a nova transicao substitui naturalmente este marcador.
+  //
+  // OP-564: os dois filtros (ator do bloqueio, OP-378) vem ANTES e ficam como estavam; o que
+  // muda e o que sobra deles. Em vez de `bloqueadas[0]`, a fila e ordenada por causa que ja
+  // caiu (OP `encerrada`/`recusada`) primeiro e, dentro do grupo, pela parada ha mais tempo;
+  // e a ordem diz ao diretor QUAL oportunidade prende a tarefa e em que estado ela esta.
   const bloqueadas = listTasks(root).filter((t) => {
     if (t.status !== "bloqueada") return false;
     const bloqueio = ultimoBloqueio(root, t.id);
@@ -957,20 +1000,26 @@ function selecionar(root, ator, options = {}) {
     if (bloqueio?.payload?.oportunidade !== "OP-378") return true;
     recusadas.push({ id: t.id, motivo: "pesquisa nova congelada por OP-378; nao reconsiderar enquanto o passivo operacional estiver priorizado" });
     return false;
-  });
+  }).map((tarefa) => ({ tarefa, causa: causaDoBloqueio(root, tarefa.id) })).sort(compararBloqueadas);
   if (bloqueadas.length) {
-    const b = bloqueadas[0];
+    const { tarefa: b, causa } = bloqueadas[0];
+    const rotulo = causa.oportunidade ? `${causa.oportunidade} ${causa.caiu ? `ja ${causa.estado}` : `(${causa.estado || "estado desconhecido"})`}` : "sem oportunidade registrada";
     return {
       ordem: {
         tarefa: b.id,
         lab: b.lab || null,
-        titulo: `decompor ou reescopar ${b.id}, bloqueada`,
+        titulo: causa.caiu
+          ? `reabrir, cancelar ou decompor ${b.id}, bloqueada por ${rotulo}`
+          : `decompor ou reescopar ${b.id}, bloqueada por ${rotulo}`,
         papel: "diretor",
         arquivo_do_papel: arquivoDePapel("diretor"),
         pasta: `${root.split(path.sep).join("/")}/${b.id}`,
         estado_atual: "bloqueada",
         proximo_estado: null,
-        porque: "tarefa bloqueada espera decomposicao; sair do bloqueio e 'contexto_pendente' (reescopada) ou 'cancelada' (decomposta, filhas a substituem)",
+        oportunidade: causa.oportunidade,
+        estado_da_oportunidade: causa.estado,
+        bloqueio_caiu: causa.caiu,
+        porque: porqueDaBloqueada(causa),
         ator,
       },
       recusadas,

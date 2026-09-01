@@ -5,12 +5,12 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: residuo-de-conserto
-estado: aberta
+estado: em_tarefa
 origem: auditoria externa do sistema, 2026-09-01
 papel_alvo: agente-cientifico
 criado_em: 2026-09-01
 medido_em:
-  - research/ferramentas/despertar.js@9f224fbd11c9
+  - research/ferramentas/despertar.js@05af3c18284a
   - research/ferramentas/tarefas.js@6e957e555925
   - research/projecoes/retrospectiva-2026-09-01.md@5153623d6597
 atualizado_em: 2026-09-01
@@ -50,4 +50,12 @@ Buscado em `research/oportunidades/` por `bloqueada` junto com `encerrada|direto
 
 ## Decisão
 
-<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+**Aceita pelo planejador em 2026-09-01.** Encaminhada para `T-146`.
+
+Decidida por `sub-auditoria-planejador`. Criterio: as seis perguntas do papel — criterios vivos (os ramos a-e do criterio de morte sao decidiveis por um teste de regressao com duas tarefas `bloqueada` sinteticas), criterio de morte presente, artefato existe (`despertar.js`), sem duplicata (OP-418 e a direcao oposta e esta encerrada; nenhuma outra OP nem tarefa cita o degrau 12), menor conserto nomeado (ordenar as bloqueadas por OP fechada primeiro e carregar `oportunidade` e `estado_da_oportunidade` na ordem), cabe num ciclo.
+
+Contestacao medida em 2026-09-01 antes de aceitar: (1) `tarefas.js list --root research/tarefas` devolve **21** tarefas em `bloqueada` — bate. (2) Lendo em cada uma o ultimo evento com `estado_destino: bloqueada` (a mesma definicao de `ultimoBloqueio`, `despertar.js:556`) e o `estado:` da OP citada nele: **14 das 21** esperam OP `encerrada`, nao 13. A lista da OP erra a atribuicao de quatro — T-076 esta atras de OP-420 (nao OP-101), T-092 de OP-442 (nao OP-406), T-104 de OP-434 (nao OP-378), e T-106 esta atras de OP-375, que esta `aceita`, e nao de OP-452 — e omite T-078 (OP-486, encerrada) e T-082 (OP-422, encerrada). O sentido e a magnitude do achado sobrevivem: dois tercos das bloqueadas esperam um bloqueio que ja caiu. (3) `despertar.js:950-975` confere linha a linha: o filtro so exclui OP-378 e o ator do bloqueio, serve `bloqueadas[0]`, titulo generico "decompor ou reescopar", sem id nem estado da OP na ordem. A triagem de `planejar.js` recusava a OP por evidencia movida em `despertar.js` desde a medicao; o trecho foi relido e a medicao recertificada com `oportunidades.js gravar-medicao`.
+
+Contrato de `T-146`: prioridade 0, classe `plataforma`, papel `agente-cientifico`. Escopo: SO `research/ferramentas/despertar.js` e um teste de regressao em `research/testes/operacao.test.js`. FORA de escopo, e declarado: mudar a posicao do degrau 12 na escada (`research/governanca/FLUXO.md`) — isso e norma, nao ferramenta; se a ordenacao nao bastar, e outra oportunidade. O criterio de morte da OP (ramos a-e) foi herdado intacto porque mede exatamente o escopo da tarefa (o conserto), nao so a medicao.
+
+Nota de registro: este texto foi gravado antes de `planejar.js` criar `T-146`, e `marcarEmTarefa` descartou tudo o que havia abaixo do titulo `## Decisão` ao inserir a linha acima (historico #3 registra a primeira gravacao); regravado a mao em seguida.

@@ -4,11 +4,11 @@ tipo_documento: investigacao.oportunidade
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: registro
-estado: em_tarefa
+estado: encerrada
 origem: retrospectiva:labs-sem-objeto (2026-08-12)
 papel: diretor
 criado_em: 2026-08-12
-atualizado_em: 2026-08-12
+atualizado_em: 2026-09-01
 ---
 
 # OP-019 — 16 de 18 labs sem objeto declarado

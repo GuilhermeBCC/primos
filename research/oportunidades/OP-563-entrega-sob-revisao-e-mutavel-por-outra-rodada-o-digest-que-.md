@@ -5,7 +5,7 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: divergencia-nao-comparada
-estado: aberta
+estado: aceita
 origem: Z-029, T-131 (evento 000015, sub-agente-1-m)
 papel_alvo: planejador
 criado_em: 2026-09-01
@@ -85,3 +85,14 @@ por ter sido levantada na mesma revisao de `T-131`, mas e outro defeito.
 ## Decisao
 
 <!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+**Aceita em 2026-09-01.** Achado real e bem medido (dois `sha256` diferentes confirmados, dois
+eventos com timestamps que provam a ordem). A própria oportunidade já identifica que dois dos
+três pontos em aberto (qual veredito o portão dá, em que transições ele roda) mudam
+`research/governanca/` e são "norma... do dono" — reservado por convenção desta sessão junto
+com o resto de `research/governanca/`. O terceiro ponto (onde os digests vivem na `outbox/`)
+também é decisão de formato de entrega, não conserto mecânico isolado. Não rodei a varredura
+completa do histórico de `research/tarefas/` para testar se `T-131` é caso único (é trabalho
+de auditoria real, não trivial, e não muda a disposição — mesmo se for caso único, a própria
+oportunidade diz que a saída correta seria só "registrar o episódio e fechar", que também é
+decisão de norma sobre o que o portão deve fazer). Fica registrada com a medição pronta para
+quando o dono decidir as três perguntas de escopo.

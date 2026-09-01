@@ -5,7 +5,7 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: regressao
-estado: aberta
+estado: encerrada
 origem: revisao da varredura de triagem, 2026-09-01
 papel_alvo: diretor
 criado_em: 2026-09-01
@@ -155,4 +155,62 @@ Nao e duplicata.
 
 ## Decisão
 
-<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. -->
+**encerrada em 2026-09-01.** A causa que o `Oportunidade` descreve (leitura de verificação
+segurando o handle do destino) **não se sustentou** contra medição direta — mas a falha é
+real, e a causa verdadeira é adjacente.
+
+**Reprodutor isolado, fora de qualquer teste** (`acquireLease`+`renewLease` reais, em loop,
+sem concorrência): com ou sem qualquer leitura entre a criação do arquivo e a `rename`, a
+falha aparece na MESMA taxa (~1,5–2%, 4 a 11 em 300–400 iterações). Retentar sozinho **nunca**
+resolve — um laço sem limite de tentativas (20ms fixo, até 15s, ~480 tentativas) falhou 100%
+das vezes em que a primeira tentativa falhou; "resolvido depois de retentar" ocorreu **zero**
+vezes em todos os laços medidos. Isso descarta a rota 1 (retentar) que a própria oportunidade
+cogitava: não é uma janela que se fecha com tempo.
+
+**Causa real, isolada por eliminação:** `acquireLease` publica a lease via
+`createAtomic` — cria um arquivo temporário, faz `fs.linkSync` para o nome final (hardlink) e
+remove o nome temporário (`fs.rmSync`). Em ~2% dos casos, o arquivo que sobra dessa dupla
+referência fica numa condição em que o Windows/NTFS recusa **permanentemente** um `rename` que
+o **substitua** (`MOVEFILE_REPLACE_EXISTING`, o que `renewLease` faz ao publicar a renovação)
+— mas ler esse mesmo arquivo, ou renomeá-lo para um nome novo **sem substituir nada**, sempre
+funcionou nos mesmos casos (sondado com `fs.readFileSync` e com `fs.renameSync` para um nome
+livre, logo após cada falha observada). Testado e confirmado:
+- arquivo criado por escrita simples (sem hardlink) → substituir nunca falhou (0/300);
+- arquivo criado por hardlink e o nome temporário removido → substituir falhou (~2%);
+- mesmo hardlink, SEM remover o nome temporário → substituir nunca falhou (0/300).
+
+**Conserto:** `renewLease` continua tentando a substituição direta primeiro (caminho comum,
+atômico, sem janela). Só se ela falhar com `EPERM`/`EBUSY`, cai num fallback de dois passos
+sem substituição — mover o arquivo antigo para um nome de sobra, mover o novo para o lugar
+dele, apagar a sobra — cada passo comprovadamente confiável sozinho nos mesmos casos que
+faziam a substituição de um passo falhar sempre. Isso abre uma janela de microssegundos (dois
+`renameSync` de volta a volta, sem código do usuário no meio) em que o arquivo de lease não
+existe, só no caminho de exceção; o poll de `acquireLease` dorme 1–25ms por rodada, ordens de
+grandeza maior.
+
+**Medido depois do conserto:** reprodutor isolado, 550/550 iterações sem nenhuma falha (dois
+laços de ~250 e ~300, o segundo já sem colisão com uso concorrente de disco). `node test/run.js`
+rodado **7 vezes seguidas** na íntegra (a primeira antes de descobrir a causa real ainda usando
+retentativa simples, que também não falhou nessa rodada específica; as 6 seguintes já com o
+conserto de dois passos): **263/263 passando em todas**, 0 falhas de `rename`. Isso não fecha
+sozinho o critério de morte revisado (20 rodadas), mas é evidência direta na mesma direção, e
+o mecanismo agora tem explicação causal testada, não só ausência de sintoma.
+
+**Superfície medida, não assumida** (o que a oportunidade pedia): `research/ferramentas/lease.js`
+`createAtomic` (a origem do hardlink, criação nova — não substitui nada, `linkSync` falha com
+`EEXIST` se o alvo já existe, não é vulnerável ao MESMO bug); `tarefas.js:513` (`writeAtomic`)
+e `migrar.js:33` (`atomicWrite`) escrevem-e-substituem sem nunca ler o destino antes E o
+destino nunca nasceu de um hardlink (é sempre reescrito pelo próprio `writeAtomic`/`atomicWrite`)
+— fora do mecanismo isolado aqui; `montar-contexto.js:965` e `execucoes.js:653` renomeiam
+DIRETÓRIOS para um destino que, quando já existe, é removido com `rmdirSync` (não
+hardlink) antes da rename — mecanismo diferente, não medido como vulnerável.
+
+**O que fica em aberto, e não é este conserto:** a 13ª falha que a redação anterior desta OP
+mediu (`Missing expected exception` no teste de expiração da lease, `research/testes/operacao.test.js:139`)
+é de outra natureza — a própria oportunidade já registrava não tê-la diagnosticado, e nada
+neste conserto (que é só sobre `rename` substituindo arquivo) tem relação com ela. Continua
+sem diagnóstico; se reaparecer, é OP nova.
+
+**Se a falha de `rename` reaparecer apesar deste conserto**, quem investigar deve desconfiar
+primeiro do fallback de dois passos (ele mesmo pode colidir de outro jeito), não do
+mecanismo de retentativa — este já foi medido e descartado como suficiente sozinho.

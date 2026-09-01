@@ -1,0 +1,5585 @@
+---
+id: research.tarefas.t-141.arvore-329f324e-pai
+tipo_documento: evidencia.saida_bruta
+estado_documental: final
+autoria: Guilherme Farias Lima
+criado_em: 2026-09-01
+atualizado_em: 2026-09-01
+---
+
+# T-141 — inventario da arvore em `329f324e^` (o que e RECUPERAVEL do git)
+
+## Por que este arquivo existe
+
+A etapa 1 do `agente-cientifico` nao pode rodar `git`: o bundle e o mundo. A tarefa pede a
+contagem (iii) "quantos sao recuperaveis de `329f324e^`". Sem este inventario congelado a
+tarefa seria inexecutavel de dentro do bundle. A montagem congela o INVENTARIO, nao a
+resposta.
+
+## Commits, por extenso
+
+| papel | sha |
+|---|---|
+| commit que excluiu `legacy/` | `329f324e6dfcb5764717776b7333c632aafa5da6` |
+| pai dele, `329f324e^`, a arvore inventariada aqui | `4dcad5c430476578a5aa6779f8776a7ff8592e62` |
+
+O SHA do pai foi resolvido por `git rev-parse` ANTES da leitura e usado por extenso, nunca
+pela forma `329f324e^`. Isto e `agente-cientifico.md` §6.5: no Windows o `cmd.exe` come o
+acento circunflexo como escape e `SHA^:arquivo` vira `SHA:arquivo` com `exit=0`, fabricando
+um "antes" identico ao "depois". Nenhum comando desta montagem passou `^` a um shell.
+
+## Comando exato
+
+    git ls-tree -r --name-only 4dcad5c430476578a5aa6779f8776a7ff8592e62 | sort
+
+## Contagens
+
+| grandeza | valor |
+|---|--:|
+| arquivos na arvore de `329f324e^` | 13512 |
+| ...sob os prefixos do ledger operacional (excluidos) | 8628 |
+| **caminhos listados neste arquivo** | **4884** |
+| ...destes, sob `legacy/` | 3693 |
+| arquivos que o commit `329f324e` removeu (`git show --name-only`) | 3697 |
+
+## Exclusoes, e o que cada uma custa
+
+`research/tarefas/`, `research/oportunidades/`, `research/revisoes/`, `research/projecoes/`,
+`research/linhagens/` — 8628 arquivos do ledger operacional deste fluxo. Exclusao FORCADA pelo
+teto de contexto: as duas arvores completas somam 1.067.911 bytes no formato agrupado, acima do
+teto de 1.000.000 de `montar-contexto.js`. Medido antes de escolher o filtro; `Exclusoes` do
+`prova-contexto.md` repete o registro.
+
+CONTROLE: dos 58 caminhos distintos extraidos da coluna `Evidencia`, **0** cai sob esses cinco
+prefixos — mesmo controle documentado em `arvore-hoje.txt`, e pelo mesmo comando.
+
+LIMITE CONHECIDO, que o executor nao deve deixar implicito: "recuperavel" aqui significa
+PRESENTE NESTA ARVORE. Um artefato citado que nunca esteve versionado, ou que saiu por um
+commit ANTERIOR a `329f324e`, nao aparece aqui e tambem nao e recuperavel por este commit —
+mas a razao e outra, e este inventario sozinho nao as distingue. Distinguir exigiria varrer o
+historico inteiro, que esta fora do bundle e fora desta tarefa.
+
+## Formato
+
+Agrupado por diretorio, sem perda: uma linha `caminho/do/diretorio/` seguida das linhas de
+arquivo indentadas com TAB. O caminho completo e a concatenacao do diretorio corrente com o
+basename. Formato plano ocuparia 398.049 bytes; agrupado, cerca de 183.000.
+
+## Inventario
+
+"legacy/brain/codigo/artigos/extras/revisao_documentos_teoricos/pub3_nota_autocorrelacao/codigo/
+	autocorrela\303\247\303\243o_longo_alcance.cpp"
+"legacy/brain/codigo/pesquisas/teoria_rh/codigo/
+	autocorrela\303\247\303\243o_longo_alcance.cpp"
+.claude/agents/
+	executor.md
+	explorador.md
+.claude/
+	settings.json
+./
+	.gitattributes
+	.gitignore
+.playwright-mcp/
+	page-2026-08-02T17-19-27-749Z.yml
+	page-2026-08-02T17-23-33-332Z.yml
+	page-2026-08-02T17-23-52-853Z.yml
+	page-2026-08-02T17-24-23-649Z.yml
+	page-2026-08-02T17-25-00-417Z.yml
+.vscode/
+	c_cpp_properties.json
+./
+	AGENTS.md
+artigos/01_primality_verification/en/
+	main.tex
+artigos/01_primality_verification/pt/
+	main.tex
+artigos/02_spokebit_cascade/en/
+	main.tex
+artigos/02_spokebit_cascade/pt/
+	main.tex
+artigos/03_primorial_cryptanalysis/en/
+	main.tex
+artigos/03_primorial_cryptanalysis/pt/
+	main.tex
+artigos/04_primon_thermodynamics/en/
+	main.tex
+artigos/04_primon_thermodynamics/pt/
+	main.tex
+artigos/05_riemann_geometric_constraint/en/
+	main.tex
+artigos/05_riemann_geometric_constraint/pt/
+	main.tex
+artigos/06_tensorial_uniformity/
+	README.md
+artigos/06_tensorial_uniformity/en/
+	main.pdf
+	main.tex
+artigos/07_selberg_duplication/
+	preprint_selberg_duplication.pdf
+	preprint_selberg_duplication.tex
+artigos/08_piso_dispersao/
+	preprint_dispersion_floor.tex
+artigos/09_paley_clique_ramsey/
+	preprint_paley_clique_ramsey.pdf
+	preprint_paley_clique_ramsey.tex
+artigos/10_rh_primorial_obstructions/
+	README.md
+artigos/10_rh_primorial_obstructions/experiments/
+	exp03_spectral_residual.js
+	exp03_spectral_resultado.md
+	exp04_parseval_identity.js
+	exp05_coef2_decomposicao.js
+	nicolas_margin.js
+	nicolas_margin_resultado.md
+artigos/10_rh_primorial_obstructions/
+	literatura_17.md
+	theorem1_proof.md
+artigos/
+	INDEX.md
+	README.md
+artigos/_outros-do-legado/brain/objetivos/obj_6_riemann_hypothesis/analises/
+	paper_primorial_dilation.md
+artigos/_outros-do-legado/brain/pesquisas/complexidade_np_bacias_crt/
+	draft_artigo_fase1.tex
+artigos/_outros-do-legado/brain/pesquisas/primos_curva_eliptica/
+	PREPRINT_CM_RESONANCE.tex
+artigos/_outros-do-legado/brain/pesquisas/primos_curva_eliptica/artigo/
+	preprint_cm_resonance.tex
+artigos/_outros-do-legado/labs/curvas_elipticas_schoof/
+	PREPRINT_CM_RESONANCE.tex
+	PREPRINT_SCHOOF_M2.md
+artigos/_outros-do-legado/labs/curvas_elipticas_schoof/artigo/
+	preprint_cm_resonance.pdf
+	preprint_cm_resonance.tex
+artigos/_outros-do-legado/labs/sato_tate_vertical_cliques/exploratorio_c6/codigo/paper_source/
+	HypergeometricFunctionConnections.tex
+	svmult.cls
+artigos/_outros-do-legado/labs/survey_3_faces_crt/
+	survey_3_faces_crt.tex
+artigos/_outros-do-legado/labs_archive/ramsey_isomorfismo_5v/
+	PREPRINT.md
+	preprint.tex
+artigos/_outros-do-legado/labs_archive/ramsey_paley_clique/docs/
+	PREPRINT_DRAFT.md
+artigos/_outros-do-legado/labs_archive/relacao_primo_quadrado_avancado/
+	24_Rota_Fatoracao_Central_Kummer_Preprint.md
+	paper_kummercarries.pdf
+	paper_kummercarries.tex
+	paper_spectralsquarefree.pdf
+	paper_spectralsquarefree.tex
+artigos/coordenadas_primoriais/en/
+	preprint_v1.0.tex
+artigos/coordenadas_primoriais/pt_br/
+	preprint_v1.0.tex
+artigos/extras/bacias_compostas_crt/
+	bacias_compostas_crt.tex
+artigos/extras/
+	quantum_primorial_sieve.tex
+artigos/extras/revisao_documentos_teoricos/
+	ESTRATEGIA_PUBLICACAO_REVISTA.md
+artigos/extras/revisao_documentos_teoricos/pub2_fita_laboratorio/
+	artigo2_fita_laboratorio.pdf
+	artigo2_fita_laboratorio.tex
+artigos/extras/revisao_documentos_teoricos/pub2_fita_laboratorio/dados/
+	AUDITORIA_VALIDACAO_FINAL.md
+	RELATORIO_4_NOS_DESATADOS.md
+	resultado_bound_nicolas.md
+artigos/extras/revisao_documentos_teoricos/pub3_nota_autocorrelacao/
+	nota_autocorrelacao_hl.pdf
+	nota_autocorrelacao_hl.tex
+artigos/extras/
+	spectral_thermometer.tex
+artigos/figuras/
+	fig1_ck_growth.pdf
+	fig1_ck_growth.png
+	fig2_rho_theorem.pdf
+	fig2_rho_theorem.png
+	fig3_angular_dist.pdf
+	fig3_angular_dist.png
+	fig4_m2_thermometer.pdf
+	fig4_m2_thermometer.png
+	gerar_figuras.py
+artigos/puzzle135_dossie/
+	dossie_puzzle135.pdf
+	dossie_puzzle135.tex
+artigos/
+	referencias_base.bib
+./
+	brain.js
+fontes-legadas/
+	README.md
+fontes-legadas/brain/.research/
+	RETRACTIONS.md
+	STATE.md
+fontes-legadas/brain/
+	REGISTRY.md
+	ROADMAP.md
+fontes-legadas/brain/concluidas/coordenadas_primoriais/
+	LOG_PESQUISA.md
+	RESUMO.md
+	derivacao_ponte_multiplicativa_aditiva.md
+fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/
+	c10_assinatura_hiperplanos_2026-05-10.md
+	c11_assinatura_parcial_2026-05-10.md
+	c12_zeta_residuo_controlado_2026-05-10.md
+	c13_zeta_janelas_2026-05-10.md
+	c14_significancia_zeta_residuo_2026-05-10.md
+	c15_predicao_parcial_gaps_2026-05-10.md
+	c16_predicao_multiescala_2026-05-10.md
+	c17_histograma_hierarquico_2026-05-10.md
+	c18_spoke_dead_5m_2026-05-10.md
+	c19_spoke_dead_10m_2026-05-10.md
+	c20_curva_saturacao_10m_2026-05-10.md
+	c21_custo_beneficio_10m_2026-05-10.md
+	c22_transferencia_temporal_10m_2026-05-10.md
+	c23_bits_por_hiperplano_2026-05-10.md
+	c24_bits_por_hiperplano_50m_2026-05-10.md
+	c25_q_fixo_vs_proporcional_2026-05-10.md
+	c26_alpha_fixo_10m_50m_2026-05-12.md
+	c27_curva_i_alpha_2026-05-13.md
+	c28_normalizacao_assinatura_2026-05-13.md
+	c29_gaps_mask8_curva_2026-05-13.md
+	c30_custo_beneficio_estados_2026-05-13.md
+	c31_estabilidade_janelas_2026-05-13.md
+	c32_predicao_gaps_oos_2026-05-13.md
+	c33_sensibilidade_suavizacao_2026-05-13.md
+	c34_folds_alternativos_oos_2026-05-13.md
+	c35_reproducao_200m_blocos_paridade_2026-05-13.md
+	c36_generalizacao_temporal_200m_2026-05-13.md
+	c37_degradacao_janelas_posteriores_200m_2026-05-13.md
+	c38_treino_fixo_vs_deslizante_200m_2026-05-13.md
+	c39_decomposicao_prior_contadores_200m_2026-05-13.md
+	c40_horizonte_memoria_temporal_200m_2026-05-13.md
+	c41_horizonte_5_10_300m_2026-05-13.md
+	c42_sensibilidade_alpha_5_10_300m_2026-05-13.md
+	c43_mapa_transicao_alpha_300m_2026-05-13.md
+	c44_c46_lote1_fronteira_alpha_300m_2026-05-13.md
+	c50_controle_negativo_mask8_300m_2026-05-14.md
+	c51_decomposicao_mask8_horizonte_2026-05-14.md
+	c52_sintese_rota_assinatura_informacional_2026-05-14.md
+	c53_aplicar_c57_alpha070_300m_2026-05-14.md
+	c55_ponte_iexcesso_t8_t9_2026-05-14.md
+	c56_informacao_operacional_controlada_v1_2026-05-14.md
+	c57_protocolo_assinaturas_controladas_2026-05-14.md
+	c58_auditoria_r3_parcial_mask8_2026-05-14.md
+	c60_c57_segunda_escala_200m_2026-05-14.md
+	c62_c57_segunda_escala_alpha0675_200m_2026-05-14.md
+	c63_auditoria_r3_duas_escalas_2026-05-14.md
+	c64_controle_local_window_spoke_2026-05-14.md
+	c65_full_data_agregado_200m_2026-05-14.md
+	c66_auditar_controle_esperado_vs_seeds_50m_2026-05-14.md
+	c67_controle_aleatorio_agregado_200m_alpha0675_2026-05-14.md
+	c68_controle_aleatorio_agregado_200m_alpha070_2026-05-14.md
+	c69_controle_aleatorio_agregado_300m_alpha0675_2026-05-14.md
+	c70_controle_aleatorio_agregado_300m_alpha070_2026-05-14.md
+	c71_auditoria_r3_full_data_agregado_2026-05-14.md
+	c72_consolidado_full_data_agregado_2026-05-14.md
+	c72_sintese_publicavel_r3_full_data_agregado_2026-05-14.md
+	c73_controle_prior_gap_bin_200m_alpha0675_2026-05-15.md
+	c74_controle_prior_gap_bin_300m_alpha0675_2026-05-15.md
+	notacao_contadores_primoriais_v1.md
+	sintese_contadores_primoriais_v1.md
+	teorema_assinatura_parcial_v1.md
+	teorema_cascata_exata_v1.md
+	teorema_complemento_hiperplanos_v1.md
+	teorema_custo_informacional_v1.md
+	teorema_entropia_assinatura_parcial_v1.md
+	teorema_refinamento_assinatura_t10_v1.md
+	teorema_rotacao_hiperplanos_v1.md
+	teoremas_hiperplano_odometro_v1.md
+	validacao_entropia_assinatura_parcial_2026-05-10.md
+	validacao_rotacao_complemento_cascata_2026-05-10.md
+	validacao_teorema_assinatura_parcial_2026-05-10.md
+	validacao_teoremas_2_3_2026-05-10.md
+fontes-legadas/brain/concluidas/dominios_primoriais_amplos/
+	INDICE_PESQUISA.md
+	PESQUISA.md
+fontes-legadas/brain/concluidas/dominios_primoriais_amplos/documentos/00_taxonomia/
+	dominio_fatorial_beta.md
+	taxonomia_primalidade_composicao_v1.md
+fontes-legadas/brain/concluidas/dominios_primoriais_amplos/documentos/10_elevacoes_zeta/
+	reanalise_elevacoes_dominios_zeta_v1.md
+	reavaliacao_zeta3_m2310_fundo_squarefree_v1.md
+	topo_cubico_zeta3_v1.md
+fontes-legadas/brain/concluidas/dominios_primoriais_amplos/documentos/20_comparativos_validacoes/
+	ajuste_suporte_adaptativo_zeta3_v1.md
+	comparativo_cubica_propria_dominios_v1.md
+	extrapolacao_controles_zeta3_v1.md
+	kfold_bolhas_cubica_propria_v1.md
+	kfold_interno_bolha200_cubica_v1.md
+fontes-legadas/brain/concluidas/dominios_primoriais_amplos/documentos/30_fronteira_cofactor/
+	fronteira_m30030_cofactor_v1.md
+	mapa_classes_quadraticas_cofactor_m2310_v1.md
+	porque_quadratico_m2310_zeta3_v1.md
+	reavaliacao_m2310_fundo_squarefree_v1.md
+fontes-legadas/brain/concluidas/dominios_primoriais_amplos/documentos/40_estrutura_natural/
+	comparacao_relaxamento_squarefree_q210_q2310_q30030_v1.md
+	compatibilidade_primos_pi2_v1.md
+	explicacao_residual_restante_v1.md
+	hierarquia_natural_dominios_mistos_v1.md
+	holdout_q2_cofactor_com_controles_v1.md
+	integracao_squarefree_q2310_q30030_v1.md
+	lupa_q30030_candidatas_v1.md
+	microassinaturas_q2310_v1.md
+	relaxamento_squarefree_q2310_v1.md
+	residual_corrigido_p2_condicionado_v1.md
+	residual_corrigido_p2_v1.md
+	residual_p2_features_por_classe_beta.md
+	resposta_quadratica_primos_v1.md
+fontes-legadas/brain/concluidas/dominios_primoriais_amplos/documentos/90_decisoes/
+	organizacao_dominios_v1.md
+	prioridades_dominios_v2.md
+	relacao_dominios_primoriais_v2_com_amplos_v1.md
+fontes-legadas/brain/concluidas/dominios_primoriais_amplos/resultados/
+	ajuste_suporte_adaptativo_zeta3_W8_2026-05-08.md
+	atlas_inicial_N1000000_2026-05-08.md
+	classificador_portais_holdout_train5000000_test10000000_2026-05-08.md
+	comparacao_relaxamento_squarefree_q210_q2310_q30030_2026-05-10.md
+	comparativo_cubica_propria_dominios_MAX10000000_2026-05-08.md
+	compatibilidade_primos_pi2_2026-05-09.md
+	cruzamento_quadratico_produto_N10000000_2026-05-08.md
+	cruzamento_quadratico_produto_N1000000_2026-05-08.md
+	dominio_fatorial_2026-05-11.md
+	elevacao_cubica_N10000000_2026-05-08.md
+	estabilidade_cruzamento_1M_10M_2026-05-08.md
+	extrapolacao_controles_zeta3_200_250_2026-05-08.md
+	fibras_quadraticas_tipos_N1000000_2026-05-08.md
+	fronteira_m30030_cofactor_2026-05-09.md
+	hierarquia_natural_dominios_mistos_2026-05-10.md
+	holdout_q2_cofactor_com_controles_2026-05-10.md
+	integracao_squarefree_q2310_q30030_2026-05-09.md
+	investigacao_quadratico_m2310_zeta3_2026-05-09.md
+	kfold_bolhas_cubica_propria_MAX10000000_2026-05-08.md
+	kfold_interno_bolha200_cubica_W8_2026-05-08.md
+	kfold_temporal_dominios_N10000000_B2000000_2026-05-08.md
+	lupa_q30030_candidatas_2026-05-10.md
+	mapa_classes_quadraticas_cofactor_m2310_2026-05-09.md
+	microassinaturas_q2310_2026-05-10.md
+	organizacao_dominios_2026-05-09.md
+	porque_quadratica_cubica_N10000000_2026-05-08.md
+	prioridades_dominios_v2_2026-05-09.md
+	ranking_portais_condicionados_N10000000_2026-05-08.md
+	reanalise_elevacoes_dominios_zeta_MAX10000000_2026-05-08.md
+	reavaliacao_m2310_fundo_squarefree_2026-05-09.md
+	reavaliacao_zeta3_m2310_fundo_squarefree_2026-05-09.md
+	relacao_dominios_primoriais_v2_2026-05-09.md
+	relaxamento_squarefree_q2310_2026-05-10.md
+	residual_corrigido_p2_2026-05-10.md
+	residual_corrigido_p2_condicionado_2026-05-10.md
+	residual_p2_features_por_classe_2026-05-10.md
+	resposta_quadratica_primos_2026-05-10.md
+	sintese_explicacao_residual_restante_2026-05-10.md
+	topo_cubico_zeta3_MAX10000000_2026-05-08.md
+	validacao_inicial_2026-05-08.md
+fontes-legadas/brain/concluidas/motor_binario/
+	analise_motor_binario.md
+	mapa_tecnico.md
+	motor_primorial_v2.md
+	resultado_cruzamento_completo.md
+	resultado_pnt_fita.md
+	resultado_ponte_mat_cs.md
+	resultado_zq4_mertens.md
+fontes-legadas/brain/concluidas/padroes_nao_lineares/
+	diagnostico.md
+fontes-legadas/brain/concluidas/padroes_nao_lineares/documentos/
+	DERIVACAO_S2_HIPERPLANOS.md
+	conexao_contadores_primoriais.md
+	onde_esta_o_padrao.md
+fontes-legadas/brain/concluidas/padroes_nao_lineares/hipoteses/
+	h1_dependencia_nao_linear_gaps.md
+fontes-legadas/brain/concluidas/padroes_nao_lineares/resultados/
+	resultado_100k_zeros.md
+	resultado_f1_f2_histograma2d.md
+	resultado_f4f7_multiplicativo_mesoscala.md
+	resultado_f5_controle_circularidade.md
+	resultado_f5_tomografia_crt.md
+	resultado_f7_controle_curtose.md
+	resultado_hardy_littlewood.md
+	resultado_number_variance.md
+	resultado_reconstrucao_theta.md
+	resultado_teste_gue_wigner.md
+	resultado_zeros_riemann.md
+	resultado_zeros_s2_modulacao.md
+fontes-legadas/brain/concluidas/relacao_quadrado_primo/
+	binomio_primorial.md
+	constante_quadratica_6_pi2.md
+	contribuicao_codex_v1.md
+	proximos_passos.md
+	q2310_primos_squarefree_v1.md
+	relacao_quadrado_primo.md
+	residual_projecoes_qprimorial_v1.md
+fontes-legadas/brain/concluidas/relacao_quadrado_primo/resultados/
+	busca_dominios_2026-05-09.md
+	investigacao_razao_2026-05-09.md
+	p10_p17_p18_espectro_resolucao_2026-05-10.md
+	p11_goldbach_quadratico_2026-05-10.md
+	p13_inversao_p9_2026-05-10.md
+	p14_ponte_crt_2026-05-10.md
+	p15_p16_c2_t3_escala_2026-05-10.md
+	p9_deep_gap_sqfree_2026-05-10.md
+	prova_p3_p7_2026-05-09.md
+	prova_p5_p6_2026-05-09.md
+	prova_p9_p12_2026-05-09.md
+	q2310_primos_squarefree_2026-05-09.md
+	residual_projecoes_qprimorial_2026-05-09.md
+	sintese_experimental.md
+	validacao_contribuicao_codex_quadrado_primo_2026-05-09.md
+fontes-legadas/brain/concluidas/relacao_quadrado_primo/
+	revisao_final.md
+fontes-legadas/brain/concluidas/teoria_unificada/
+	analise_aderencia_framework.md
+	analise_gap_rigidez.md
+	validacao_compilado_rh.md
+fontes-legadas/brain/pesquisas/complexidade_np_bacias_crt/
+	C-021_isomorfismo_crivo_clique.md
+	RESUMO.md
+fontes-legadas/brain/pesquisas/ponte_mat_cs/
+	17_fatos.md
+	README.md
+	RESUMO.md
+	conexao_cramer_crt.md
+	conservacao_julia_primorial.md
+	julia_squarefree.md
+	medida_zero.md
+fontes-legadas/brain/pesquisas/ponte_mat_cs/resultados/
+	analise_gap_circularidade_completa_2026-05-15.md
+	descoberta_piso_pi2_2026-05-15.md
+	prova_conservacao_uninorm.md
+	resultado_cruzamento.md
+	resultado_fase1_decomposicao.md
+	resultado_fase3_bound.md
+	resultado_fit_assintotico.md
+	resultado_frente_c_explicita.md
+	resultado_perspectivas_novas.md
+	resultado_pnt_fita.md
+	resultado_ponte.md
+	resultado_roda_vs_correlacao.md
+	resultado_sonda_rh.md
+	resultado_sonda_rh_1e11.md
+	resultado_sonda_rh_1e18.md
+	resultado_sonda_rh_janela.md
+	resultado_sonda_rh_stream.md
+	resultado_sonda_rh_ultra.md
+	resultado_validador_massivo.md
+	resultado_variancia_crt_gap_2026-05-15.md
+	resultado_zq4_mertens.md
+fontes-legadas/brain/pesquisas/ponte_mat_cs/
+	revisao_completa.md
+	roadmap_rh.md
+fontes-legadas/brain/pesquisas/ponte_mat_cs/teoria/
+	fita_binaria_objeto_fundamental_v1.md
+fontes-legadas/brain/pesquisas/primos_curva_eliptica/
+	COMPILADO_DESCOBERTAS.md
+	CONSOLIDADO_FASE7_SCHOOF.md
+	PREPRINT_SCHOOF_M2.md
+	R3_MOTOR_CM_E_ZEROS_SECP256K1.md
+	R3_REVIEW.md
+	R3_ZEROS_LE_12528a1.md
+	RESULTADOS.md
+	RESUMO.md
+	SINTESE_E_PROXIMOS_PASSOS.md
+fontes-legadas/brain/pesquisas/primos_curva_eliptica/resultados/
+	resultados_m2_ec_2026-05-14.md
+	resultados_m2_ec_2026-05-16.md
+	resultados_m2_ec_logdetrend_2026-05-17.md
+	resultados_m2_ec_logdetrend_v2_2026-05-17.md
+	resultados_np_cm_transition_2026-05-15.md
+fontes-legadas/brain/pesquisas/primos_curva_eliptica/
+	zeros_LE_hipotese.md
+fontes-legadas/brain/pesquisas/primos_gaps/
+	18_cobertura_modular.md
+	Bacias Compostas Induzidas por CRT.md
+	RESUMO.md
+	conexao_cramer_crt.md
+fontes-legadas/brain/pesquisas/teoria_rh/
+	LOG_PESQUISA.md
+	RESUMO.md
+	aplicacoes_elevacao_fraccional.md
+	artigo_final_primorial_dilation.md
+	compilado_resultados_teoria_rh_2026-05-15.md
+	conexao_zeta2_elevacao.md
+	elevacao_fraccional_selberg.md
+	prova_Ck_Ok.md
+	rh_C_k_serie.md
+	rh_constante_debruijn_newman.md
+	rh_elevacao_fraccional_fases.md
+	rh_large_sieve_tensorial.md
+	rh_ponto_critico_formal.md
+	rh_quantum_primorial_circuit.md
+	rh_termometro_espectral.md
+	rh_trace_selberg_operador.md
+	rh_valores_superiores_zeta.md
+	sprint1_resultados_verificacao.md
+	teoria_forte_elevacao_fraccional.md
+	uniformidade_elliott_halberstam.md
+fontes-legadas/brain/pesquisas/uniformidade_tensorial_vaughan/
+	README.md
+	RESUMO.md
+fontes-legadas/brain/pesquisas/uniformidade_tensorial_vaughan/resultados/
+	prova_quarto_momento_2026-05-14.md
+	resultado_4_caminhos_prova_Ck.md
+	resultado_CLT_gaussianidade.md
+	resultado_caminho_hibrido.md
+	resultado_cancelamento_full_dft.md
+	resultado_ck_k11_estabilidade.md
+	resultado_conexao_teoria.md
+	resultado_distribuicao_exponencial.md
+	resultado_interferencia_destrutiva.md
+	resultado_large_sieve_granville.md
+	resultado_prova_rho_negativo.md
+	resultado_quarto_momento_CLT.md
+	resultado_somas_caracteres_ck.md
+	resultado_vaughan_decomp.md
+fontes-legadas/brain/pesquisas/uniformidade_tensorial_vaughan/teoria/
+	prova_rho_negativo.md
+	teorema_cancelamento_cruzado.md
+fontes-legadas/brain/propostas/P-016_retratacao_c7_gate_tautologia/
+	PROPOSTA.md
+fontes-legadas/brain/propostas/P-017_retratacao_preprint_coordenadas_primoriais/
+	PROPOSTA.md
+fontes-legadas/brain/propostas/P-018_higiene_retroativa_R05_R06/
+	PROPOSTA.md
+fontes-legadas/brain/propostas_arquivadas/P-003_investigacao_ecdlp_orbita/
+	RELATORIO_FINAL.md
+fontes-legadas/brain/propostas_arquivadas/P-004_motor_v58_estado_atual/
+	V58_MOTOR_COMPLETO.md
+	v58_validation_report.md
+fontes-legadas/brain/propostas_arquivadas/P-006_generalizacao_espectral_gauss/
+	PROPOSTA_PROVA.md
+fontes-legadas/brain/propostas_arquivadas/P-008_densidade_nula_multidimensional/
+	PROPOSTA.md
+fontes-legadas/brain/propostas_arquivadas/P-009_hecke_eisenstein_m2_scale10/
+	PROPOSTA.md
+fontes-legadas/brain/propostas_arquivadas/P-012_kummer_carries_fatoracao_bipartida/
+	PROPOSTA.md
+fontes-legadas/brain/propostas_arquivadas/P-014_ponte_btt_circularidade/
+	PROPOSTA.md
+fontes-legadas/brain/propostas_arquivadas/P-015_correcao_C044_gamma_nicolas/
+	PROPOSTA.md
+fontes-legadas/brain/shared/algoritmos/em_validacao_2/
+	diagnostico_cascata.md
+fontes-legadas/brain/shared/algoritmos/em_validacao_3/
+	avalanche_analitica_explicacao.md
+fontes-legadas/brain/shared/algoritmos/
+	odometro_segmentado.md
+fontes-legadas/brain/shared/referencias/
+	A004080_numeros_harmonicos.md
+	fatoracao_hibrida_crt_vs_sieve.md
+	referencias.md
+fontes-legadas/brain/shared/teorias/
+	RESUMO.md
+	algoritmo_geracao_linear_primos.md
+	algoritmo_sem_divisao.md
+	arvore_genealogica_11.md
+	binomio_primorial.md
+	compilacao_todos_achados.md
+	contribuicoes_originais_v1.md
+	dna_primorial_tabela4_v2.md
+	dominios_primoriais_v2.md
+	dualidade_inteiros_primos.md
+	duas_forcas_padrao_N.md
+	extrapolacoes_resultados.md
+	fatoracao_sistema_booleano_gf2.md
+	fita_binaria_objeto_fundamental_v1.md
+	formula_conexao_primos.md
+	formula_para_primos.md
+	formulas_bases_primoriais.md
+	implicacoes_teoria_primos.md
+fontes-legadas/brain/shared/teorias/legado/fundamentos/
+	base_de_tudo_harmonica_primos.md
+fontes-legadas/brain/shared/teorias/
+	legendre_anomaly.md
+	licoes_gnfs_matrioska.md
+	organizacao_teorias_v2.md
+	predicao_spf_crt.md
+	quadrados_primorial.md
+	serie_geometrica_primorial_v3.md
+	sistema_coordenadas_primorial.md
+	spoke_bit_original.md
+	validacao_primorial_fourier.md
+	verificacoes_zeta_completas.md
+fontes-legadas/labs/crivagem_kummer_altas_dimensoes/
+	01_topologia_p_adica_kummer.md
+	LOG_PESQUISA.md
+fontes-legadas/labs/crivo_tensorial_bridge/
+	VERIFICACAO_CUN_ASSINTOTICA_2026-06-01.md
+	analise_asintotica_cun.md
+	crivo_tensorial_bridge_log_beta.md
+fontes-legadas/labs/crivo_tensorial_bridge/pesquisa/lab/notas/
+	N-001-cun-enunciavel-omega-fiorilli-martin.md
+fontes-legadas/labs/crivo_tensorial_bridge/pesquisa/propostas/
+	CTB-P-001-v-hat-tende-a-O1-nao-a-ln-q.md
+fontes-legadas/labs/curvas_elipticas_schoof/
+	COMPILADO_DESCOBERTAS.md
+	MOTOR_SEA_CM_KERNEL.md
+	R3_REVIEW.md
+	RELATORIO_FINAL_ECDLP_PATTERNS.md
+	RESULTADOS.md
+	SINTESE_E_PROXIMOS_PASSOS.md
+fontes-legadas/labs/curvas_elipticas_schoof/pesquisa/lab/notas/
+	N-001-ressonador-contra-o-nulo-que-absorve-a-decomposicao-CM.md
+fontes-legadas/labs/curvas_elipticas_schoof/resultados/
+	auditoria_m2_ec_2026-05-19.md
+	resultados_curve_profiles_2026-05-18.md
+	resultados_np_cm_transition_2026-05-15.md
+	resultados_schoof_256bit_secp256k1_2026-05-22.md
+	secp256k1_flint_256bit.md
+fontes-legadas/labs/curvas_elipticas_schoof/
+	verify_r09_wall_resultado.md
+fontes-legadas/labs/generalizacao_espectral_algebrica/
+	01_hipotese_espectral_aneis.md
+fontes-legadas/labs/generalizacao_ruido_central/
+	01_modelo_ruido_k_central.md
+fontes-legadas/labs/inevitabilidade_estrutural_primos_ramsey/
+	LOG_PESQUISA.md
+	compilado_literatura.md
+fontes-legadas/labs/inevitabilidade_estrutural_primos_ramsey/hipoteses/
+	H5_indexacao_combinadic_cliques.md
+	H5b_null_grau_preservado_beta.md
+	H5c_pressao_exclusao_colapso_beta.md
+	H5d_deficit_limite_pontual_beta.md
+	H5e_beta_model_core_beta.md
+	H5f_colapso_grafonico_beta.md
+	H5g_paley_discriminante_beta.md
+fontes-legadas/labs/inevitabilidade_estrutural_primos_ramsey/pesquisa/lab/notas/
+	N-001-k4-duas-familias-delta4.md
+	N-002-controle-de-mistura-k5-e-segundo-null.md
+	N-003-celula-vazia-do-D001-e-segundo-null-do-TCG.md
+	N-004-calibracao-do-zero-e-celula-do-D001-por-construcao.md
+	N-005-triagem-tcg-randomizar-aritmetica.md
+	N-006-desconfundir-ensemble-F-degrau-M.md
+	N-007-teto-de-literatura-do-denominador-arestas-proibidas.md
+	N-008-portao-de-literatura-e-alvo-de-mistura-convergido.md
+	PP-001-pre-parecer-esboco-ipr-p-002.md
+fontes-legadas/labs/inevitabilidade_estrutural_primos_ramsey/
+	primos_ramsey_inevitabilidade_estrutural.md
+fontes-legadas/labs/inevitabilidade_estrutural_primos_ramsey/validacoes/
+	exp02_tcg_vs_random_20seeds_resultado.md
+	exp03_euler_product_dk_resultado.md
+	exp04_null_grau_preservado_resultado.md
+	exp05_pressao_exclusao_resultado.md
+	exp06_deficit_triangulos_resultado.md
+	exp06b_configmodel_denso_resultado.md
+	exp07_beta_model_core_resultado.md
+	exp08_colapso_grafonico_resultado.md
+	exp09_paley_discriminante_resultado.md
+fontes-legadas/labs/informacao_crivo_gaps/pesquisa/lab/briefings/
+	B-002-hazard-informacional-proximo-primo.md
+	B-003-e6-varredura-y-pipeline-original.md
+	B-004-e7-primos-versus-p2.md
+	B-005-ponte-fatoracao-um-sobre-log.md
+fontes-legadas/labs/informacao_crivo_gaps/pesquisa/lab/notas/
+	N-001-precedencia-mask8-informacao-gaps.md
+	N-002-hazard-informacional-proximo-primo.md
+	N-003-e6-varredura-y-pipeline-original.md
+	N-004-e7-primos-versus-p2.md
+fontes-legadas/labs/langlands_geometric_bridge/
+	gaitsgory_conexao.md
+	impacto_gaitsgory_completo.md
+fontes-legadas/labs/langlands_geometric_bridge/teorias/
+	langlands_rosetta_stone.md
+fontes-legadas/labs/mertens_oscilacao_segunda_ordem/pesquisa/lab/notas/
+	N-001-residuo-segunda-ordem.md
+	N-002-oscilacao-e-erro-de-contagem.md
+fontes-legadas/labs/mertens_oscilacao_segunda_ordem/pesquisa/propostas/
+	P-001-expoente-residuo-absoluto.md
+	P-002-expoente-residuo-absoluto-revisada.md
+	P-003-erro-de-contagem-carrega-a-oscilacao.md
+	P-004-erro-de-contagem-aninhado.md
+fontes-legadas/labs/mertens_oscilacao_segunda_ordem/pesquisa/vereditos/
+	veredito-P-004-2026-07-26T01-12-03-054Z.md
+fontes-legadas/labs/sato_tate_vertical_cliques/
+	DOSSIE_C6.md
+	PLANEJAMENTO_EXTRACAO_MAXIMA.md
+	SCHEDULER_PESQUISA.md
+	STATUS_GLOBAL_POS_512.md
+fontes-legadas/labs/sato_tate_vertical_cliques/exploratorio_c6/
+	c6_paley_modular_report.md
+fontes-legadas/labs/sato_tate_vertical_cliques/pesquisa/
+	avancos.md
+	diario.md
+	direcoes.md
+	estado-historico.md
+	estado.md
+fontes-legadas/labs/sato_tate_vertical_cliques/pesquisa/lab/briefings/
+	B-001-normalizacao-v2-precedente-c075.md
+	TEMPLATE-briefing.md
+fontes-legadas/labs/sato_tate_vertical_cliques/pesquisa/lab/notas/
+	N-001-validacao-numerica-c075-cadeia-s512-c3-k5.md
+	TEMPLATE-nota.md
+fontes-legadas/labs/sato_tate_vertical_cliques/pesquisa/propostas/
+	TEMPLATE-proposta.md
+	fila.md
+fontes-legadas/labs/sato_tate_vertical_cliques/red_team/
+	anomalia_mod7_red_team.md
+	cancelamentos_residuais_t5_linear_red_team.md
+	decomposicao_nucleos_x_par_grande_red_team.md
+	gamma_srg_red_team.md
+	identidades_residuais_srg_red_team.md
+	metrica_mod7_t5_residual.md
+	metrica_nao_t5_anomalia_mod7_v1.md
+	normalizacao_c5_red_team.md
+	normalizacao_s512_c3_gamma_red_team.md
+	orbitas_anharmonicas_uv_par_grande_red_team.md
+	orbitas_s3_uv_par_grande_red_team.md
+	prova_local_r5_r4_red_team.md
+	prova_r5_r4_legendre_red_team.md
+	prova_somas_duplas_kernel_x_red_team.md
+	red_team_cadeia_sumV_Qp_J.md
+fontes-legadas/labs/sato_tate_vertical_cliques/referencias/
+	AUDITORIA_ACESSO_DICKSON_1935_T_D.md
+	AUDITORIA_CAMERON_GOETHALS_SEIDEL_1978_SUBCONSTITUINTES.md
+	AUDITORIA_EVANS_PULHAM_SHEEHAN_1981.md
+	AUDITORIA_PRECEDENCIA_FINAL_K5_C3_T5_PLANO.md
+	AUDITORIA_SELBERG_DIXON_LEMA_J.md
+	BUSCA_CAMADA_ESTRUTURAL_REGULARIDADE_SRG_2026-07-23.md
+	BUSCA_CITACOES_EPS_CICLOTOMICAS_2026-07-23.md
+	BUSCA_DICKSON_1935_CICLOTOMIA_ORDEM5.md
+	BUSCA_EXTERNA_PRECEDENCIA_K5_C3_2026-07-23.md
+	BUSCA_FORMULA_K4_G2Q_2026-07-27.md
+	BUSCA_INTERSECOES_ORDEM4_PALEY_2026-07-23.md
+	BUSCA_K4_G2Q_FOUR_CLIQUES_2026-07-27.md
+	BUSCA_PAIRWISE_SQUARE_DIFFERENCES_2026-07-23.md
+	BUSCA_TERMOS_SEM_NOTACAO_K4_G2Q_2026-07-28.md
+	CONSOLIDACAO_PRECEDENCIA_K5_C3_T5_2026-07-28.md
+	FICHAMENTO_BUCHAEV_TSFASMAN_2026_QR_LENGTH_4_5.md
+	FICHAMENTO_ESTADO_DA_ARTE.md
+	FICHAMENTO_EVANS_PULHAM_SHEEHAN_1981_K4.md
+	FICHAMENTO_KOVACIKOVA_2018_INDUCED_SUBGRAPHS_SRG.md
+	INDEX.md
+	PRECEDENCIA_C5_T5.md
+	TRANSCRICAO_CARLITZ_1956_EQUACAO_DIAGONAL.md
+	TRANSCRICAO_DICKSON_1935_COMPOSITE_E20.md
+	TRANSCRICAO_KATRE_RAJWADE_1985_ORDEM5.md
+	TRANSCRICAO_KATRE_RAJWADE_1987_JACOBSTHAL_ORDEM4.md
+	TRANSCRICAO_PARNAMI_AGRAWAL_RAJWADE_1982_AIJ_JACOBI.md
+	VARREDURA_CITACOES_ABLMP_K4_G2Q_2026-07-28.md
+	bhowmik_barman_2022_peisert_complete_subgraphs_arxiv2205.03928.pdf
+	bhowmik_barman_2023_cliques_orders_three_four_paley_type_arxiv2301.07021.pdf
+	bringmann_kane_pujahari_2020_moments_trace_frobenius_arithmetic_progressions_arxiv2010.15325.pdf
+	bringmann_kane_pujahari_2021_odd_moments_trace_frobenius_arxiv2112.08205.pdf
+	brouwer_martin_2021_triple_intersection_numbers_paley_arxiv2109.03654.pdf
+	brouwer_martin_2021_triple_intersection_numbers_paley_arxiv2109.03654.txt
+	buchaev_tsfasman_2026_quadratic_residue_patterns_length_4_5_arxiv2607.17418.pdf
+	buchaev_tsfasman_2026_quadratic_residue_patterns_length_4_5_arxiv2607.17418.txt
+	cameron_goethals_seidel_1978_st_andrews_metadata.html
+	carlitz_1956_number_solutions_particular_equation_finite_field.pdf
+	carlitz_1956_number_solutions_particular_equation_finite_field.txt
+fontes-legadas/labs/sato_tate_vertical_cliques/referencias/carlitz_1956_scan_pages/
+	carlitz_1956_page_01.png
+	carlitz_1956_page_02.png
+	carlitz_1956_page_03.png
+	carlitz_1956_page_04.png
+	carlitz_1956_page_05.png
+fontes-legadas/labs/sato_tate_vertical_cliques/referencias/
+	conrad_2014_quadratic_residue_patterns_modulo_prime.pdf
+	conrad_2014_quadratic_residue_patterns_modulo_prime.txt
+	dawsey_mccarthy_2020_formula_3_6_crop.png
+	dawsey_mccarthy_2020_formulas_3_7_3_11_crop.png
+	dawsey_mccarthy_2020_generalized_paley_complete_subgraphs_arxiv2006.14716.pdf
+	dawsey_mccarthy_2020_generalized_paley_complete_subgraphs_arxiv2006.14716.txt
+	dawsey_mccarthy_2020_p7_formula_3_6.png
+	dawsey_mccarthy_2020_p7_formula_3_6_700dpi.png
+	dawsey_mccarthy_2021_hypergeometric_functions_modular_forms_arxiv2101.06303.pdf
+	evans_publications_ucsd_2026-07-23.html
+	evans_pulham_sheehan_1981_complete_subgraphs_pulham.pdf
+	evans_pulham_sheehan_1981_complete_subgraphs_pulham.txt
+	fuselier_2007_hypergeometric_finite_fields_modular_forms_elliptic_curves.pdf
+	fuselier_2007_hypergeometric_finite_fields_modular_forms_elliptic_curves.txt
+	greene_1987_hypergeometric_functions_finite_fields.pdf
+	greene_1987_hypergeometric_functions_finite_fields.txt
+	greene_1987_p83_corollary_3_14.png
+	greene_1987_p84_theorem_3_15.png
+	greene_1987_p90_theorem_4_9.png
+	greene_1987_p97_theorem_4_37.png
+	greene_1987_theorems_3_15_3_20-09.png
+	greene_1987_theorems_3_15_3_20-10.png
+	katre_rajwade_1985_complete_cyclotomic_problem_prime_modulus.pdf
+	katre_rajwade_1985_complete_cyclotomic_problem_prime_modulus.txt
+fontes-legadas/labs/sato_tate_vertical_cliques/referencias/katre_rajwade_1985_scan_pages/
+	katre_rajwade_1985_complete_cyclotomic_problem_prime_modulus_page_01.png
+	katre_rajwade_1985_complete_cyclotomic_problem_prime_modulus_page_02.png
+	katre_rajwade_1985_complete_cyclotomic_problem_prime_modulus_page_03.png
+	katre_rajwade_1985_complete_cyclotomic_problem_prime_modulus_page_04.png
+	katre_rajwade_1985_complete_cyclotomic_problem_prime_modulus_page_05.png
+	katre_rajwade_1985_complete_cyclotomic_problem_prime_modulus_page_06.png
+	katre_rajwade_1985_complete_cyclotomic_problem_prime_modulus_page_07.png
+	katre_rajwade_1985_complete_cyclotomic_problem_prime_modulus_page_08.png
+	katre_rajwade_1985_complete_cyclotomic_problem_prime_modulus_page_09.png
+fontes-legadas/labs/sato_tate_vertical_cliques/referencias/katre_rajwade_1987_scan_pages/
+	katre_rajwade_1987_sign_ambiguity_cyclotomic_order4_jacobsthal_page_01.png
+	katre_rajwade_1987_sign_ambiguity_cyclotomic_order4_jacobsthal_page_02.png
+	katre_rajwade_1987_sign_ambiguity_cyclotomic_order4_jacobsthal_page_03.png
+	katre_rajwade_1987_sign_ambiguity_cyclotomic_order4_jacobsthal_page_04.png
+	katre_rajwade_1987_sign_ambiguity_cyclotomic_order4_jacobsthal_page_05.png
+	katre_rajwade_1987_sign_ambiguity_cyclotomic_order4_jacobsthal_page_06.png
+	katre_rajwade_1987_sign_ambiguity_cyclotomic_order4_jacobsthal_page_07.png
+	katre_rajwade_1987_sign_ambiguity_cyclotomic_order4_jacobsthal_page_08.png
+	katre_rajwade_1987_sign_ambiguity_cyclotomic_order4_jacobsthal_page_09.png
+	katre_rajwade_1987_sign_ambiguity_cyclotomic_order4_jacobsthal_page_10.png
+	katre_rajwade_1987_sign_ambiguity_cyclotomic_order4_jacobsthal_page_11.png
+fontes-legadas/labs/sato_tate_vertical_cliques/referencias/
+	katre_rajwade_1987_sign_ambiguity_cyclotomic_order4_jacobsthal.pdf
+	katre_rajwade_1987_sign_ambiguity_cyclotomic_order4_jacobsthal.txt
+	kiritchenko_tsfasman_vladuts_zakharevich_2025_quadratic_residue_patterns_k3_arxiv2403.16326.pdf
+	kiritchenko_tsfasman_vladuts_zakharevich_2025_quadratic_residue_patterns_k3_arxiv2403.16326.txt
+	kovacikova_2018_induced_subgraphs_srg_arxiv1812.05353.pdf
+	kovacikova_2018_induced_subgraphs_srg_arxiv1812.05353.txt
+	kunisky_yu_2023_sos_lower_bound_paley_clique.pdf
+	mccarthy_springfield_2024_hypergeometric_orbits_generalized_paley.pdf
+	mccarthy_springfield_2024_hypergeometric_orbits_generalized_paley.txt
+	parnami_agrawal_rajwade_1982_jacobi_sums_cyclotomic_numbers.pdf
+	parnami_agrawal_rajwade_1982_jacobi_sums_cyclotomic_numbers.txt
+fontes-legadas/labs/sato_tate_vertical_cliques/referencias/parnami_agrawal_rajwade_1982_scan_pages/
+	parnami_agrawal_rajwade_1982_jacobi_sums_cyclotomic_numbers_page_01.png
+	parnami_agrawal_rajwade_1982_jacobi_sums_cyclotomic_numbers_page_02.png
+	parnami_agrawal_rajwade_1982_jacobi_sums_cyclotomic_numbers_page_03.png
+	parnami_agrawal_rajwade_1982_jacobi_sums_cyclotomic_numbers_page_04.png
+	parnami_agrawal_rajwade_1982_jacobi_sums_cyclotomic_numbers_page_05.png
+	parnami_agrawal_rajwade_1982_jacobi_sums_cyclotomic_numbers_page_06.png
+	parnami_agrawal_rajwade_1982_jacobi_sums_cyclotomic_numbers_page_07.png
+fontes-legadas/labs/sato_tate_vertical_cliques/referencias/
+	pech_2014_highly_regular_strongly_regular_graphs_arxiv1404.7716.pdf
+	pech_2014_highly_regular_strongly_regular_graphs_arxiv1404.7716.txt
+	reichard_2014_srg_7_vertex_condition_arxiv1401.6816.pdf
+	reichard_2014_srg_7_vertex_condition_arxiv1401.6816.txt
+	yip_2020_clique_number_paley_prime_power_arxiv2004.01175.pdf
+fontes-legadas/labs/sato_tate_vertical_cliques/teorias/
+	auditoria_agregados_corrigidos_triviais_v1.md
+	auditoria_beta_fronteira_degenerada_3f2_U_v1.md
+	auditoria_beta_rota_dixon_greene_v1.md
+	auditoria_cancelamento_grau7_grau8_multi_primos_v1.md
+	auditoria_cancelamento_grau8_cauda_p41_v1.md
+	auditoria_congruencia_contagens_padroes_e7_e8_v1.md
+	auditoria_constancia_orbital_p41_sem_baseline_grau7_v1.md
+	auditoria_falha_p41_sem_baseline_grau7_v1.md
+	auditoria_promocao_s512_c3_k5_v1.md
+	auditoria_split_irred_selberg_j_v1.md
+	auditoria_vetor_dominante_sem_baseline_grau7_v1.md
+	auditoria_vetores_recorrentes_sem_baseline_grau7_v1.md
+	classificacao_classes_suporte_t5_linear_v1_beta.md
+	classificacao_cubica_c4_gamma_v1.md
+	classificacao_excecoes_agregados_e7_v1.md
+	classificacao_quadratica_c4_gamma_v1.md
+	classificacao_quartica_c4_gamma_v1.md
+	classificacao_quintica_c4_gamma_v1.md
+	classificacao_setima_c4_gamma_v1.md
+	classificacao_sextica_c4_gamma_v1.md
+	diagnostico_nucleos_residuais_grau34_v1_beta.md
+	diagnostico_quinticas_tamanho48_c4_gamma_v1.md
+	diagnostico_setimas_tamanho12_c4_gamma_v1.md
+	diagnostico_setimas_tamanho24_c4_gamma_v1.md
+	diagnostico_setimas_tamanho48_c4_gamma_v1.md
+	diagnostico_setimas_tamanho8_c4_gamma_v1.md
+	diagnostico_sexticas_pequenas_c4_gamma_v1.md
+	diagnostico_sexticas_tamanho12_c4_gamma_v1.md
+	diagnostico_sexticas_tamanho24_c4_gamma_v1.md
+	diagnostico_traco_cubico_representante_legendre_v1_beta.md
+	formulas_cubicas_tamanho12_c4_gamma_v1.md
+	formulas_cubicas_tamanho24_c4_gamma_v1.md
+	formulas_cubicas_tamanho48_c4_gamma_v1.md
+	formulas_quadraticas_ancoradas_c4_gamma_v1.md
+	formulas_quadraticas_internas_c4_gamma_v1.md
+	formulas_quarticas_tamanho12_c4_gamma_v1.md
+	formulas_quarticas_tamanho24_c4_gamma_v1.md
+	formulas_quarticas_tamanho48_c4_gamma_v1.md
+	formulas_quinticas_tamanho12_c4_gamma_v1.md
+	formulas_quinticas_tamanho24_c4_gamma_v1.md
+	mapa_complemento_512_masks_final_v1.md
+	mapa_complemento_512_masks_v10_beta.md
+	mapa_complemento_512_masks_v11_beta.md
+	mapa_complemento_512_masks_v12_beta.md
+	mapa_complemento_512_masks_v1_beta.md
+	mapa_complemento_512_masks_v2_beta.md
+	mapa_complemento_512_masks_v3_beta.md
+	mapa_complemento_512_masks_v4_beta.md
+	mapa_complemento_512_masks_v5_beta.md
+	mapa_complemento_512_masks_v6_beta.md
+	mapa_complemento_512_masks_v7_beta.md
+	mapa_complemento_512_masks_v8_beta.md
+	mapa_complemento_512_masks_v9_beta.md
+	mapa_estratos_nao_globais_s1_309_v1.md
+	mapa_rrrrr_vs_k5_v1_beta.md
+	prova_composicao_j_2u_v1.md
+	prova_fibras_discriminante_AB_v1.md
+	prova_monomios_t5_g1_g2_v1.md
+	prova_monomios_t5_g3_v1.md
+	refino_assinatura_11_v1_beta.md
+	refino_assinatura_12_v1_beta.md
+	refino_assinatura_22_v1_beta.md
+	refino_assinatura_30_v1_beta.md
+	refino_assinatura_32_v1_beta.md
+	refino_assinatura_51_v1_beta.md
+	refino_bordas_puras_20_40_v1_beta.md
+	refino_extremos_10_50_v1_beta.md
+	refino_l0_assinatura_41_v1_beta.md
+	refino_l0_assinaturas_21_31_v1_beta.md
+	refino_orbitas_risco_complemento_v1_beta.md
+	refino_orbitas_triangulo_bordas_v1_beta.md
+	refino_saldo_v12_11_masks_v1_beta.md
+	subtotal_cubico_fechado_c4_gamma_v1.md
+	subtotal_quartico_48_24_c4_gamma_v1.md
+	subtotal_quintico_48_24_12_c4_gamma_v1.md
+	subtotal_quintico_48_24_c4_gamma_v1.md
+	subtotal_quintico_tamanho48_c4_gamma_v1.md
+	subtotal_sextico_48_24_12_c4_gamma_v1.md
+	subtotal_sextico_48_24_c4_gamma_v1.md
+	subtotal_sextico_tamanho24_c4_gamma_v1.md
+	subtotal_sextico_tamanho48_c4_gamma_v1.md
+fontes-legadas/labs/sato_tate_vertical_cliques/validacoes/
+	auditoria_tautologia_c6_resultado.md
+fontes-legadas/labs/sato_tate_vertical_cliques/w3_langlands/hipoteses/
+	H-001_genus2_a2_governs_W3.md
+	H-002_genus2_a1_sum_governs_W3.md
+legacy/
+	README.md
+legacy/artigos/01_primality_verification/en/
+	main.tex
+legacy/artigos/01_primality_verification/pt/
+	main.tex
+legacy/artigos/02_spokebit_cascade/en/
+	main.tex
+legacy/artigos/02_spokebit_cascade/pt/
+	main.tex
+legacy/artigos/03_primorial_cryptanalysis/en/
+	main.tex
+legacy/artigos/03_primorial_cryptanalysis/pt/
+	main.tex
+legacy/artigos/04_primon_thermodynamics/en/
+	main.tex
+legacy/artigos/04_primon_thermodynamics/pt/
+	main.tex
+legacy/artigos/05_riemann_geometric_constraint/en/
+	main.tex
+legacy/artigos/05_riemann_geometric_constraint/pt/
+	main.tex
+legacy/artigos/06_tensorial_uniformity/
+	README.md
+legacy/artigos/06_tensorial_uniformity/en/
+	main.pdf
+	main.tex
+legacy/artigos/07_selberg_duplication/
+	preprint_selberg_duplication.pdf
+	preprint_selberg_duplication.tex
+legacy/artigos/08_piso_dispersao/
+	preprint_dispersion_floor.tex
+legacy/artigos/09_paley_clique_ramsey/
+	preprint_paley_clique_ramsey.pdf
+	preprint_paley_clique_ramsey.tex
+legacy/artigos/10_rh_primorial_obstructions/
+	README.md
+legacy/artigos/10_rh_primorial_obstructions/experiments/
+	exp03_spectral_residual.js
+	exp03_spectral_resultado.md
+	exp04_parseval_identity.js
+	exp05_coef2_decomposicao.js
+	nicolas_margin.js
+	nicolas_margin_resultado.md
+legacy/artigos/10_rh_primorial_obstructions/
+	literatura_17.md
+	theorem1_proof.md
+legacy/artigos/
+	INDEX.md
+legacy/artigos/coordenadas_primoriais/en/
+	preprint_v1.0.tex
+legacy/artigos/coordenadas_primoriais/pt_br/
+	preprint_v1.0.tex
+legacy/artigos/extras/bacias_compostas_crt/
+	bacias_compostas_crt.tex
+legacy/artigos/extras/
+	quantum_primorial_sieve.tex
+legacy/artigos/extras/revisao_documentos_teoricos/
+	ESTRATEGIA_PUBLICACAO_REVISTA.md
+legacy/artigos/extras/revisao_documentos_teoricos/pub2_fita_laboratorio/
+	artigo2_fita_laboratorio.pdf
+	artigo2_fita_laboratorio.tex
+legacy/artigos/extras/revisao_documentos_teoricos/pub2_fita_laboratorio/dados/
+	AUDITORIA_VALIDACAO_FINAL.md
+	RELATORIO_4_NOS_DESATADOS.md
+	resultado_bound_nicolas.md
+legacy/artigos/extras/revisao_documentos_teoricos/pub3_nota_autocorrelacao/
+	nota_autocorrelacao_hl.pdf
+	nota_autocorrelacao_hl.tex
+legacy/artigos/extras/
+	spectral_thermometer.tex
+legacy/artigos/figuras/
+	fig1_ck_growth.pdf
+	fig1_ck_growth.png
+	fig2_rho_theorem.pdf
+	fig2_rho_theorem.png
+	fig3_angular_dist.pdf
+	fig3_angular_dist.png
+	fig4_m2_thermometer.pdf
+	fig4_m2_thermometer.png
+	gerar_figuras.py
+legacy/artigos/puzzle135_dossie/
+	dossie_puzzle135.pdf
+	dossie_puzzle135.tex
+legacy/artigos/
+	referencias_base.bib
+legacy/brain/.research/
+	COMPILADO_RESULTADOS_2026.md
+	CONSOLIDADO_PESQUISAS.md
+	INDEX.md
+	README.md
+	RETRACTIONS.md
+	ROADMAP_ESTRATEGICO_2026.md
+	STATE.md
+	STATUS_historico.md
+	avancos_historicos.md
+	backlog_historico.md
+	contraponto_gemini_historico.md
+	diario_historico.md
+	hipoteses_historicas.md
+	plano_historico.md
+	plano_pesquisa2_historico.md
+	prompt_inicial.md
+	validacao_honesta_historico.md
+legacy/brain/
+	README.md
+	REGISTRY.md
+	ROADMAP.md
+	analise_claims_fronteiras.md
+	catalogo_tecnicas.md
+legacy/brain/codigo/artigos/coordenadas_primoriais/codigos/
+	validar_preprint_v0_2.js
+	validar_preprint_v0_2.py
+legacy/brain/codigo/artigos/extras/revisao_documentos_teoricos/pub2_fita_laboratorio/codigo/
+	bound_nicolas_geometrico.cpp
+	formula_explicita_1e8.cpp
+	frente_c_10000_zeros.cpp
+	nicolas_1e9_stream.cpp
+	rosser_schoenfeld_bound.cpp
+	validacao_nicolas_cruzada.cpp
+legacy/brain/codigo/artigos/extras/revisao_documentos_teoricos/pub3_nota_autocorrelacao/codigo/
+	hardy_littlewood_controle.cpp
+	validacao_autocorr_controle.cpp
+legacy/brain/codigo/dashboard/
+	app.js
+legacy/brain/codigo/objetivos/obj_1_geracao_primos/codigos/cascata_primorial/
+	cascata_crt_v1.c
+legacy/brain/codigo/objetivos/obj_1_geracao_primos/codigos/cayley/
+	ElevationFracCayleyFusionV2.c
+legacy/brain/codigo/objetivos/obj_1_geracao_primos/codigos/spokebit/
+	SpokeBitElevationFracV3.c
+	spokebit_v8.c
+legacy/brain/codigo/objetivos/obj_1_geracao_primos/codigos/spokebit_legado/
+	SpokeBitCascataV2.c
+	SpokeBitCascataV3.c
+	v3_cascade.c
+	v3c.c
+	v5_euler_maclaurin.c
+	v5_omp_tractors.c
+	v6_mirror.c
+	v8_1_tile.c
+	v8_bucket_harmonic.c
+legacy/brain/codigo/objetivos/obj_1_geracao_primos/codigos/wavebit/
+	WaveBitAvalanche.c
+	WaveBitCayleyFusionV2.c
+	WaveBitLUT.c
+	WaveBitMultiLevel.c
+	WaveBitPreSieve.c
+legacy/brain/codigo/objetivos/obj_1_geracao_primos/codigos/wavematrix/
+	v10_ultimate.c
+	v11_mirror.c
+legacy/brain/codigo/objetivos/obj_1_geracao_primos/codigos/webgpu_hiperplanos/
+	hiperplano_sieve_v1.wgsl
+legacy/brain/codigo/objetivos/obj_1_geracao_primos/validacoes/
+	validar_atkin_agregador_dual_cofator_v1.py
+	validar_atkin_agregador_s2_classes_finitas_v1.py
+	validar_atkin_baseline_v1.py
+	validar_atkin_crt_32lanes_compacto_v1.py
+	validar_atkin_crt_agenda_quadrados_v1.py
+	validar_atkin_crt_bitmap_palavras_v1.py
+	validar_atkin_crt_bitmap_segmentado_v1.py
+	validar_atkin_crt_bitset_linha_v1.py
+	validar_atkin_crt_claims_qpair64_r3_v1.py
+	validar_atkin_crt_classes_v1.py
+	validar_atkin_crt_fatorado_densidade_v1.py
+	validar_atkin_crt_filtro_linha_x_v1.py
+	validar_atkin_crt_form23_mask_keys_v1.py
+	validar_atkin_crt_form23_preimage_keys_v1.py
+	validar_atkin_crt_form23_qpair64_agregado_k_v1.py
+	validar_atkin_crt_form23_qpair64_bandas_multiword_v1.py
+	validar_atkin_crt_form23_qpair64_classes_k_v1.py
+	validar_atkin_crt_form_word_entropy_v1.py
+	validar_atkin_crt_incremental_adaptativo_v1.py
+	validar_atkin_crt_incremental_gerador_v1.py
+	validar_atkin_crt_lane_mask_agenda_classes_x_v1.py
+	validar_atkin_crt_lane_mask_congruencia_direta_v1.py
+	validar_atkin_crt_lane_mask_direto_oraculo_v1.py
+	validar_atkin_crt_lane_mask_formula_inversa_v1.py
+	validar_atkin_crt_lane_mask_progressao_quadratica_x_v1.py
+	validar_atkin_crt_lane_mask_progressao_wordidx_v1.py
+	validar_atkin_crt_lane_mask_quadratic_bitset_v1.py
+	validar_atkin_crt_lane_mask_quadratic_chunks_crt_v1.py
+	validar_atkin_crt_lane_mask_quadratic_chunks_v1.py
+	validar_atkin_crt_lane_mask_word_parity_queries_v1.py
+	validar_atkin_crt_popcount_bound_linha_v1.py
+	validar_atkin_crt_popcount_linha_v1.py
+	validar_atkin_crt_potencial_toggles_classes_v1.py
+	validar_atkin_crt_qpair64_base65_observada_v1.py
+	validar_atkin_crt_qpair64_rank_kernel_v1.py
+	validar_atkin_crt_quadrados_densos_classes_v1.py
+	validar_atkin_crt_quadrados_filtrados_v1.py
+	validar_atkin_crt_quadrados_roda_fatorada_v1.py
+	validar_atkin_crt_roda_hierarquica_v1.py
+	validar_atkin_crt_toggles_hibrido_residuo_lane_v1.py
+	validar_atkin_crt_toggles_intervalos_palavra_v1.py
+	validar_atkin_crt_toggles_por_palavra_v1.py
+	validar_atkin_crt_toggles_residuo_n_v1.py
+	validar_atkin_crt_wordmask_entropy_v1.py
+	validar_atkin_crt_xor_cancellation_scopes_v1.py
+	validar_atkin_paridade_agrupamento_bandas_caracteres_v1.py
+	validar_atkin_paridade_agrupamento_bandas_q_v1.py
+	validar_atkin_paridade_bitsliced_dense_mask_v1.py
+	validar_atkin_paridade_bitsliced_popcount_v1.py
+	validar_atkin_paridade_caracteres_bandas_hibridas_v1.py
+	validar_atkin_paridade_caracteres_crt_v1.py
+	validar_atkin_paridade_caracteres_fft_crt_v1.py
+	validar_atkin_paridade_caracteres_lane_bloco_v1.py
+	validar_atkin_paridade_divisores_densos_esparsos_v1.py
+	validar_atkin_paridade_euler_wheel_recurrence_v1.py
+	validar_atkin_paridade_mascaras_progressao_v1.py
+	validar_atkin_paridade_por_alvo_n_v1.py
+	validar_atkin_paridade_sieve_multiplicativo_v1.py
+	validar_atkin_paridade_sieve_residual_v1.py
+	validar_atkin_residuos_primorial_v1.py
+	validar_atkin_s2_celula_coordenada_interna_v1.py
+	validar_atkin_s2_classes_bloco_lane_v1.py
+	validar_atkin_s2_divisor_inverso_local_v1.py
+	validar_atkin_s2_multiplicidade_celulas_v1.py
+	validar_atkin_sombras_periodicas_classes_v1.py
+	validar_hiperplano_gpu_v1.py
+	validar_menor_hiperplano_linear_v1.py
+	validar_possibilidades_assintoticas_v1.py
+	validar_segmentado_owner_naive_v1.py
+legacy/brain/codigo/objetivos/obj_2_verificacao_primalidade/codigos/
+	crt_generator.c
+	crt_generator_v2.c
+	crt_generator_v3.c
+	crt_primality.c
+	crt_primality_extensive.c
+	crt_primality_v2.c
+legacy/brain/codigo/objetivos/obj_3_fatoracao_semiprimos/codigos/fatoracao/
+	fator.c
+	fator_v2.c
+legacy/brain/codigo/objetivos/obj_3_fatoracao_semiprimos/codigos/fatorador_hibrido/
+	fatorador_crt_omp.c
+	fatorador_sieve_510510.c
+legacy/brain/codigo/objetivos/obj_6_riemann_hypothesis/codigo/
+	chebyshev_psi_verifier.c
+	fractional_elevation_variance_verifier.c
+	fractional_elevation_variance_verifier.py
+legacy/brain/codigo/pesquisas/_concluidas/coordenadas_primoriais/codigos/
+	c10_assinatura_hiperplanos.py
+	c10_semente_mais_um.js
+	c11_assinatura_parcial.py
+	c11_danca_hiperplanos.js
+	c12_zeta_residuo_controlado.py
+	c13_zeta_janelas.py
+	c14_significancia_zeta_residuo.py
+	c15_predicao_parcial_gaps.py
+	c16_predicao_multiescala.py
+	c17_histograma_hierarquico.py
+	c18_spoke_dead_5m.py
+	c19_spoke_dead_10m.py
+	c1_cascata_acelerada.js
+	c20_curva_saturacao_10m.py
+	c21_custo_beneficio_10m.py
+	c22_transferencia_temporal_10m.py
+	c23_bits_por_hiperplano.py
+	c24_bits_por_hiperplano_50m.py
+	c25_q_fixo_vs_proporcional.py
+	c26_alpha_fixo_10m_50m.py
+	c27_curva_i_alpha.py
+	c28_normalizacao_assinatura.py
+	c29_gaps_mask8_curva.py
+	c2_entropia_odometro.js
+	c30_custo_beneficio_estados.py
+	c31_estabilidade_janelas.py
+	c32_predicao_gaps_oos.py
+	c33_sensibilidade_suavizacao.py
+	c34_folds_alternativos_oos.py
+	c35_reproducao_200m_blocos_paridade.py
+	c36_generalizacao_temporal_200m.py
+	c37_degradacao_janelas_posteriores_200m.py
+	c38_treino_fixo_vs_deslizante_200m.py
+	c39_decomposicao_prior_contadores_200m.py
+	c3_geometria_gaps.js
+	c40_horizonte_memoria_temporal_200m.py
+	c41_horizonte_5_10_300m.py
+	c42_sensibilidade_alpha_5_10_300m.py
+	c43_mapa_transicao_alpha_300m.py
+	c44_c46_lote1_fronteira_alpha_300m.py
+	c4_motor_cascata_viabilidade.js
+	c50_controle_negativo_mask8_300m.py
+	c51_decomposicao_mask8_horizonte.py
+	c52_sintese_rota_assinatura_informacional.py
+	c53_aplicar_c57_alpha070_300m.py
+	c55_ponte_iexcesso_t8_t9.py
+	c56_validar_informacao_operacional_controlada.py
+	c57_protocolo_assinaturas_controladas.py
+	c58_auditoria_r3_parcial_mask8.py
+	c59_metadata_sintese_publicavel.py
+	c5_ponte_zeta_odometro.js
+	c60_c57_segunda_escala_200m.py
+	c61_consolidado_pesquisa_atual.py
+	c62_c57_segunda_escala_alpha0675_200m.py
+	c63_auditoria_r3_duas_escalas.py
+	c64_controle_local_window_spoke.py
+	c65_full_data_agregado_200m.py
+	c66_auditar_controle_esperado_vs_seeds_50m.py
+	c67_controle_aleatorio_agregado_200m_alpha0675.py
+	c68_controle_aleatorio_agregado_200m_alpha070.py
+	c69_controle_aleatorio_agregado_300m_alpha0675.py
+	c6_predicao_probabilistica.js
+	c70_controle_aleatorio_agregado_300m_alpha070.py
+	c71_auditoria_r3_full_data_agregado.py
+	c72_atualizar_sinteses_full_data.py
+	c73_controle_prior_gap_bin_200m_alpha0675.py
+	c74_controle_prior_gap_bin_300m_alpha0675.py
+	c9_carries_mixed_radix.js
+	contadores_base_primorial.js
+	contadores_c1_analise.js
+	experimentos_grande_escala.js
+	formula_cascata_contadores.js
+	hipoteses_coeficientes.js
+	lixo_por_giro.js
+	logica_coeficientes.js
+	ponte_binomio_coeficientes.js
+	ponte_espectral_roda.cpp
+	predicao_spoke_contadores.js
+	range_coeficientes.js
+	roda2_estrutura_comprimida.js
+	validar_complemento_cascata.py
+	validar_entropia_assinatura_parcial.py
+	validar_rotacao_hiperplanos.py
+	validar_teorema_assinatura_parcial.py
+	validar_teoremas_2_3.py
+legacy/brain/codigo/pesquisas/_concluidas/dominios_primoriais_amplos/codigos/
+	ajuste_suporte_adaptativo_zeta3.py
+	analisar_compatibilidade_primos_pi2.py
+	analisar_porque_quadratica_cubica.py
+	analisar_relaxamento_squarefree_q2310.py
+	analise_cruzada_quadratico_produto.py
+	analise_elevacao_cubica.py
+	analise_fibras_quadraticas.py
+	atlas_dominios.py
+	classificador_portais_holdout.py
+	comparar_cubica_propria_dominios.py
+	comparar_estabilidade_cruzamento.py
+	comparar_relaxamento_squarefree_q210_q2310_q30030.py
+	comparativo_dominios_com_cubica_beta.py
+	comparativo_natureza_primos_beta.py
+	cruzar_hierarquia_natural_dominios_mistos.py
+	definir_prioridades_dominios.py
+	definir_prioridades_dominios_v2.py
+	extrapolar_controles_zeta3.py
+	holdout_q2_cofactor_com_controles.py
+	integrar_squarefree_q2310_q30030.py
+	investigar_quadratico_m2310_zeta3.py
+	kfold_bolhas_cubica_propria.py
+	kfold_interno_bolha200_cubica.py
+	kfold_temporal_dominios.py
+	mapear_classes_quadraticas_cofactor_m2310.py
+	ranking_portais_condicionados.py
+	reavaliar_dominios_m2310_com_fundo.py
+	reavaliar_zeta3_m2310_com_fundo.py
+	refazer_elevacoes_dominios_zeta.py
+	relacionar_dominios_primoriais_v2.py
+	score_composto_beta.py
+	score_composto_beta_comum.py
+	testar_fronteira_m30030_cofactor.py
+	testar_lupa_q30030_candidatas.py
+	testar_microassinaturas_q2310.py
+	testar_residual_corrigido_p2.py
+	testar_residual_corrigido_p2_condicionado.py
+	testar_residual_p2_features_locais.py
+	testar_residual_p2_features_por_classe.py
+	validar_dominio_fatorial.py
+	validar_organizacao_dominios.py
+	validar_resposta_quadratica_primos.py
+	validar_sintese_explicacao_residual_restante.py
+	validar_taxonomia_dominios.py
+	validar_taxonomia_primalidade_composicao.py
+	validar_topo_cubico_zeta3.py
+legacy/brain/codigo/pesquisas/_concluidas/motor_binario/
+	motor_v1.cpp
+	prova_24b_threshold_sweep.cpp
+legacy/brain/codigo/pesquisas/_concluidas/motor_binario/scratch/
+	prova_10_suite_validacao.cpp
+	prova_11_benchmark_oficial.cpp
+	prova_12_motor_p6_unrolled.cpp
+	prova_13_motor_p4_unrolled.cpp
+	prova_14_wheel_duel.cpp
+	prova_15_motor_p4_omp.cpp
+	prova_15b_motor_p4_omp_tuning.cpp
+	prova_16_duelo_final.cpp
+	prova_17_hotloop_tuning.cpp
+	prova_17_hotloop_unrolled.cpp
+	prova_18_bucket_sieve.cpp
+	prova_19_bucket_pool.cpp
+	prova_1_2_benchmark.js
+	prova_1_cristal.js
+	prova_20_profiling.cpp
+	prova_21_bucket_class_gaps.cpp
+	prova_22_bitmasks.cpp
+	prova_23_medium_tuning.cpp
+	prova_24_compact_medium.cpp
+	prova_24b_threshold_sweep.cpp
+	prova_24c_shared_pool.cpp
+	prova_25_parallel_strikes.cpp
+	prova_25b_mod30.cpp
+	prova_2_pouso.js
+	prova_3_carimbos.js
+	prova_3_carimbos_otimizado.js
+	prova_4_fisica.js
+	prova_5_motor_v1.js
+	prova_6_motor_v1.cpp
+	prova_7_hardware_profile.cpp
+	prova_8_adaptativo.cpp
+	prova_9_espectro.cpp
+legacy/brain/codigo/pesquisas/_concluidas/padroes_nao_lineares/codigos/
+	amp_100k_zeros.cpp
+	coord_multiplicativas.cpp
+	diagnostico_im_fonte.cpp
+	direcoes_avancadas.cpp
+	f1_histograma2d_gaps.cpp
+	f4f7_multiplicativo_mesoscala.cpp
+	f5_controle_circularidade.cpp
+	f5_tomografia_crt.cpp
+	f7_controle_curtose.cpp
+	goldbach_hiperplanos.cpp
+	mesoscala.cpp
+	ponte_hiperplanos.cpp
+	provas_hiperplanos.cpp
+	reconstrucao_10k.cpp
+	reconstrucao_theta.cpp
+	red_team_logspace.cpp
+	s2_corrigido.cpp
+	s2_hiperplanos.cpp
+	s2_unificado.cpp
+	s6_escala_grande.cpp
+	s6_normalizacao_fix.cpp
+	s_ktuplas.cpp
+	spf_gaps.cpp
+	spf_normalizado.cpp
+	teste_gue_wigner.cpp
+	teste_hardy_littlewood.cpp
+	teste_number_variance.cpp
+	xmax_deteccao.cpp
+	xmax_otimizado.cpp
+	zeros_riemann.cpp
+	zeros_s2_modulacao.cpp
+	zeros_s2_v2.cpp
+	zeros_v2.cpp
+	zeros_v3.cpp
+legacy/brain/codigo/pesquisas/_concluidas/relacao_quadrado_primo/codigos/
+	busca_dominios_separadores.py
+	investigacao_razao_compostos_primos.py
+	p10_p17_p18_espectro_resolucao.py
+	p11_goldbach_quadratico.py
+	p13_inversao_p9.py
+	p14_ponte_crt_quadrado.py
+	p15_p16_c2_e_t3_escala.py
+	p9_deep_gap_sqfree.py
+	prova_p3_p7_convergencia_e_camadas.py
+	prova_p5_p6_q2310_e_tabela4.py
+	prova_p9_p12_gaps_selberg.py
+	testar_q2310_primos_squarefree.py
+	testar_residual_projecoes_qprimorial.py
+	validar_contribuicao_codex_quadrado_primo.py
+legacy/brain/codigo/pesquisas/_labs/codigos/
+	v30_kangaroo_cuda.cu
+	v30_kangaroo_cuda_batch_inv.cu
+	v31_bsgs_cuda.cu
+	v32_rsa_cuda.cu
+	v43_puzzle135_spokebit_blocks.cu
+	v44_kangaroo_spokebit_135.cu
+	v45_kangaroo_ultimate_135.cu
+	v45_kangaroo_ultimate_66.cu
+	v46_tensor_bsgs_batch.cu
+	v47_algebraic_elevation.cu
+	v48_tensor_algebraic_elevation.cu
+	v49_tensor_bsgs_hash.cu
+legacy/brain/codigo/pesquisas/_labs/lab3/
+	conexao_zeta2_elevacao.js
+	ec_audit_cpu.cpp
+	ecadd_audit.cpp
+	ecadd_audit_debug.cpp
+	ecadd_bug_hunt.cpp
+	ecdouble_audit.cpp
+	ecmul_debug.cpp
+	elevacao_fraccional.js
+	formula_selberg_trace.js
+	fronteiras_conjecturas.js
+	lacuna1_correcao_parseval.js
+	minv_test.cpp
+	mmul_audit.cpp
+	mmul_test.cpp
+	prova_snr_bound.js
+	quantum_primorial_sieve.js
+	rh_ponto_critico_s2.js
+	simulacao_colapso_geometrico.js
+	test_Ck_arbitrary.js
+	topos_e_fundos_elevacao.js
+	tracker_psi.cpp
+	tracker_psi_opt.cpp
+	variancia_spoke_primorial.js
+	vector_a_bombieri_vinogradov.js
+	vector_b_expandido.js
+	vector_b_large_sieve_tensorial.js
+	vector_c_bdh_variancia.js
+	vector_d_absorcao_iterativa.js
+	verify_C7_C8.js
+	verify_Ck_bound.js
+	verify_parseval_convolution.js
+	via_a_prova_computacional.js
+legacy/brain/codigo/pesquisas/_labs/puzzle45/
+	v51_cpu_smoke.cpp
+legacy/brain/codigo/pesquisas/complexidade_np_bacias_crt/codigo/
+	analise_z2.py
+	curvature_capstone.cpp
+	ihara_zeta_pnt.cpp
+	orquestrador_transicao_fase.py
+	spectral_oracle.cpp
+	topological_wheel.cpp
+legacy/brain/codigo/pesquisas/ponte_mat_cs/codigo/
+	auditoria.cpp
+	auditoria_delta.cpp
+	auditoria_r_crivo.cpp
+	camadas_squarefree.js
+	check_digamma.cpp
+	ck_definitivo.cpp
+	ck_eh_bound.cpp
+	ck_estendido.cpp
+	ck_k8.cpp
+	ck_k9.cpp
+	conexao_teorica.cpp
+	controles_finais.cpp
+	corrida_primos.cpp
+	cramer_crt.cpp
+	cramer_crt_deep.cpp
+	cramer_gaps.cpp
+	cruzamento_completo.cpp
+	debruijn_newman.cpp
+	delta_selecao.cpp
+	dispersao_corrigida.cpp
+	dispersao_v2.cpp
+	dois_lados_moeda.cpp
+	duplicacao_final.cpp
+	e1_rcrivo_hiperplano.cpp
+	e3_unificacao.cpp
+	eh_escala.cpp
+	eh_primoriais.cpp
+	export_corrida.cpp
+	extract_zeros.cpp
+	fase1_decomposicao.cpp
+	fase3_bound.cpp
+	fit_assintotico.cpp
+	fita_comparacao.cpp
+	formula_650_zeros.cpp
+	frente_a_nicolas.cpp
+	frente_c_escala.cpp
+	frente_c_explicita.cpp
+	frentes_novas.cpp
+	hcrit_scaling.cpp
+	large_sieve_fita.cpp
+	large_sieve_mult.cpp
+	m2_estendido.cpp
+	perspectiva1_entropia_por_nivel.cpp
+	pnt_fita.cpp
+	ponte_mat_cs.cpp
+	ponto_critico_s.cpp
+	porque_2310.cpp
+	prova_cascata.js
+	prova_conservacao.js
+	prova_convergencia.cpp
+	prova_janela.cpp
+	r_crivo_teorico.cpp
+	race_data.js
+	red_team_rh.cpp
+	redund_formal.cpp
+	redund_universal.cpp
+	revisao_critica.cpp
+	scaling_law.cpp
+	selberg_teste.cpp
+	selberg_v2.cpp
+	selberg_v3.cpp
+	selberg_v4.cpp
+	selberg_v5.cpp
+	selberg_v6.cpp
+	sonda_rh.cpp
+	sonda_rh_janela.cpp
+	sonda_rh_stream.cpp
+	sonda_rh_ultra.cpp
+	termometro_espectral.cpp
+	termometro_m2.cpp
+	test_simpson.cpp
+	teste_roda_vs_correlacao.cpp
+	theta_por_spoke.cpp
+	validacao_1e9.cpp
+	validacao_forte_rh.cpp
+	validacao_v2.cpp
+	validador_massivo.cpp
+	variancia_crt_rh.cpp
+	verifica_gamma.cpp
+	weil_explicita.cpp
+	weil_final.cpp
+	weil_w0.cpp
+	weil_w0_v2.cpp
+	weil_w0_v3.cpp
+	weil_w0_v4.cpp
+	zq4_mertens_bits.cpp
+legacy/brain/codigo/pesquisas/primos_curva_eliptica/
+	bench_deep.js
+legacy/brain/codigo/pesquisas/primos_curva_eliptica/codigo/
+	analise_profunda_engrenagem.js
+	analise_turbulencia_cm.js
+	analise_v4_regras.js
+	bench_generic.cpp
+	bitcoin_curve_primorial.js
+	calibracao_carater_cubico.js
+	calibracao_v2.js
+	calibracao_v6_sinal.js
+	carater_cubico_e_discriminantes.js
+	carater_cubico_v3.js
+	carater_cubico_v7.js
+	carater_cubico_v8.js
+	carater_cubico_v9.js
+	conjectura_ressonador.js
+	correcao_e_funcao_L.js
+	debug_inv.cpp
+	decodificador_sextuplo.js
+	diag_cubico.js
+	engrenagem_spoke.js
+	formula_4p.js
+	funcao_L.cpp
+	gerador_ap.js
+	investigacao_A_diferente.js
+	m2_ec_detrended.cpp
+	m2_ec_fast.cpp
+	m2_ec_logdetrend.cpp
+	m2_ec_logdetrend_v2.cpp
+	m2_ec_logdetrend_v3.cpp
+	m2_ec_psiE.cpp
+	m2_elliptic_grh.cpp
+	m2_generic_results.txt
+	m2_generic_run.cpp
+	m2_logdetrend_results.txt
+	m2_schoof.cpp
+	m2_schoof_results.txt
+	np_cm_transition.cpp
+	prova_filtro_primorial.js
+	ressonador_h_maior.js
+	schoof_fast.cpp
+	test_compile.cpp
+	test_schoof_cpp.cpp
+	verificacao_eisenstein.js
+	verificacao_eisenstein_v2.js
+	verificacao_v3_empirica.js
+	zeros_L.cpp
+legacy/brain/codigo/pesquisas/primos_curva_eliptica/
+	deep_generic.js
+	deep_resonance.js
+	hecke_ap.js
+	m2_elliptic_grh.js
+	sato_tate.js
+	schoof.js
+	schoof_audit.js
+legacy/brain/codigo/pesquisas/primos_gaps/codigo/
+	ressonador_abc.cpp
+	ressonador_abcd.cpp
+	ressonador_cli.cpp
+	ressonador_gaps.cpp
+	solver_bs_multi.py
+legacy/brain/codigo/pesquisas/teoria_rh/codigo/
+	bound_nicolas_geometrico.cpp
+	circuito_quantico_primorial.cpp
+	eh_primoriais_tensorial.cpp
+	fases_elevacao_fraccional.cpp
+	formula_explicita_1e8.cpp
+	frente_c_10000_zeros.cpp
+	hardy_littlewood_controle.cpp
+	nicolas_1e9_stream.cpp
+	quimica_aritmetica_zeta.cpp
+	rosser_schoenfeld_bound.cpp
+	somas_caracteres_ck.cpp
+	termodinamica_debruijn.cpp
+	termometro_espectral.cpp
+	topologia_pi_zeta2.cpp
+	validacao_autocorr_controle.cpp
+	validacao_nicolas_cruzada.cpp
+legacy/brain/codigo/pesquisas/teoria_rh/
+	densidade.cpp
+legacy/brain/codigo/pesquisas/uniformidade_tensorial_vaughan/codigo/
+	cancelamento_cruzado.cpp
+	cancelamento_full.cpp
+	cancelamento_k89.cpp
+	ck_estabilidade_N.cpp
+	ck_k11_tensorial.cpp
+	ck_k11_v2.cpp
+	distribuicao_Schi.cpp
+	gaussianidade_CLT.cpp
+	large_sieve_primorial.cpp
+	prova_rho_negativo.cpp
+	quarto_momento.cpp
+	quarto_momento_decomp.cpp
+	quarto_momento_prova.cpp
+	vaughan_decomp.cpp
+	vaughan_hibrido.cpp
+legacy/brain/codigo/scratch/
+	motor_binario_duelo.cpp
+	motor_binario_puro.cpp
+	motor_binario_v2.cpp
+	motor_binario_v3.cpp
+	motor_binario_v4.cpp
+	motor_binario_v5.cpp
+	motor_binario_v6.cpp
+	motor_binario_v7.cpp
+legacy/brain/codigo/shared/algoritmos/em_validacao/
+	analise_matriz_arvore.js
+	fatorador_hibrido_spokebit.js
+	fermat_domain_matrix.js
+	harmonia_arvore_primorial.js
+	matriz_arvore_primorial.js
+	motor_harmonico_primos.js
+	rsa_domain_matrix.js
+	tractor_harmonico.js
+legacy/brain/codigo/shared/algoritmos/em_validacao_2/
+	ecc_primorial.c
+	lab13_hybrid_tractor.c
+	lab14_scaling.c
+	lab15_semaev_s4.c
+	lab16_s4_optimized.c
+	lab17_semaev_s5.c
+	lab18_ic_gmp_distinguished.c
+	lab19_ic_gmp_scaling.c
+	lab20_cayley_sieve.c
+	lab4_pollard_batch.c
+	lab5_semaev_spokebit.c
+	pollard_rho_spokebit.c
+legacy/brain/codigo/shared/algoritmos/em_validacao_3/
+	avalancha_spokebit.c
+	avalanche_analitica.js
+	elevacao_vs_riemann_hypothesis.js
+	entropia_salto_quadratico.js
+	formula_pura_elevacao_riemann.js
+	simulacao_colapso_geometrico.js
+	v11_fusion_cayley.c
+	v9_fusion_avalanche.c
+	verificacao_experimental_expandida.js
+	verificacao_gas_primonico.js
+	verificacao_gue_primos.js
+legacy/brain/codigo/shared/verificacoes_js/
+	algoritmo_motor_EM.js
+	analise_N_primorial.js
+	analise_assintotica.js
+	analise_convergencia.js
+	analise_crt_vs_v7.js
+	analise_filtro_emergente.js
+	analise_formula_p_lnN.js
+	analise_gaps.js
+	analise_gaps_N.js
+	analise_lixo_arvore.js
+	analise_lixo_arvore_2310.js
+	analise_padrao_compostos.js
+	analise_profunda_nivel3.js
+	analise_reducao_cascata.js
+	anatomia_motor.js
+	arvore_formula_N.js
+	arvore_primorial_grafos.js
+	auditoria_afirmacoes.js
+	bijecao_intruso_spoke.js
+	binomio_primorial.js
+	bootstrap_analitico.js
+	casas_decimais_lnN.js
+	cascata_dentro_spoke.js
+	comparacao_harmonicas.js
+	compostos_anulacao.js
+	conexao_bits_harmonica.js
+	contadores_base_primorial.js
+	contadores_c1_analise.js
+	crivo_heranca_tiles.js
+	detalhes_harmonica.js
+	diagnostico_v4.js
+	dickman_compostos_vazio.js
+	duas_forcas.js
+	engenharia_reversa_N.js
+	erros_harmonica_series.js
+	escalabilidade_crt.js
+	estudo_invisiveis.js
+	euler_primorial_sieve.js
+	exploracao_formula_analitica.js
+	exploracao_mobius.js
+	exploracao_zeta.js
+	fatoracao_primorial.js
+	formula_cascata_contadores.js
+	formula_parcial_analitica.js
+	formula_parcial_primos.js
+	fronteira_impossivel.js
+	gaps_dominios_primoriais.js
+	gaps_lixo_roda.js
+	gaps_vs_primorial.js
+	harmonica_primos_tabela4.js
+	hibrido_heranca_bitmap.js
+	hipoteses_N_primorial.js
+	hipoteses_N_spoke_check.js
+	ie_truncada_formula.js
+	investigacao_bases_primoriais.js
+	investigacao_inteiros_primos.js
+	investigacao_linear_dominio.js
+	investigacao_quadrados_primorial.js
+	legendre_meissel_primorial.js
+	lixo_por_giro.js
+	meissel_lehmer_filtro.js
+	modelo_probabilistico_lixo.js
+	motor_otimizado.js
+	motor_v6_lixo.js
+	nivel3_fechamento.js
+	padrao_N_desenvolvido.js
+	padroes_sequencia_N.js
+	predicao_spf.js
+	predicao_spoke_contadores.js
+	prova_binomio_negativo.js
+	prova_simetria.js
+	quadrados_vs_N.js
+	semi_harmonica.js
+	tabela_harmonica_primos.js
+	teste_funcao_N.js
+	teste_limite_PN.js
+	trajetoria_N.js
+	triangulo_primorial.js
+	validacao_rigorosa_crt.js
+	verificacao_rigorosa.js
+	verificacao_serie_geometrica.js
+	visibilidade_escala.js
+legacy/brain/concluidas/
+	INDEX.md
+legacy/brain/concluidas/coordenadas_primoriais/
+	LOG_PESQUISA.md
+	RESUMO.md
+	caminhos_investigacao.md
+	derivacao_ponte_multiplicativa_aditiva.md
+	prova_assintotica_Ck_tensorial.md
+	resolucao_lacuna_3_RH_consequencia.md
+legacy/brain/concluidas/coordenadas_primoriais/resultados/
+	c10_assinatura_hiperplanos_2026-05-10.md
+	c11_assinatura_parcial_2026-05-10.md
+	c12_zeta_residuo_controlado_2026-05-10.md
+	c13_zeta_janelas_2026-05-10.md
+	c14_significancia_zeta_residuo_2026-05-10.md
+	c15_predicao_parcial_gaps_2026-05-10.md
+	c16_predicao_multiescala_2026-05-10.md
+	c17_histograma_hierarquico_2026-05-10.md
+	c18_spoke_dead_5m_2026-05-10.md
+	c19_spoke_dead_10m_2026-05-10.md
+	c20_curva_saturacao_10m_2026-05-10.md
+	c21_custo_beneficio_10m_2026-05-10.md
+	c22_transferencia_temporal_10m_2026-05-10.md
+	c23_bits_por_hiperplano_2026-05-10.md
+	c24_bits_por_hiperplano_50m_2026-05-10.md
+	c25_q_fixo_vs_proporcional_2026-05-10.md
+	c26_alpha_fixo_10m_50m_2026-05-12.md
+	c27_curva_i_alpha_2026-05-13.md
+	c28_normalizacao_assinatura_2026-05-13.md
+	c29_gaps_mask8_curva_2026-05-13.md
+	c30_custo_beneficio_estados_2026-05-13.md
+	c31_estabilidade_janelas_2026-05-13.md
+	c32_predicao_gaps_oos_2026-05-13.md
+	c33_sensibilidade_suavizacao_2026-05-13.md
+	c34_folds_alternativos_oos_2026-05-13.md
+	c35_reproducao_200m_blocos_paridade_2026-05-13.md
+	c36_generalizacao_temporal_200m_2026-05-13.md
+	c37_degradacao_janelas_posteriores_200m_2026-05-13.md
+	c38_treino_fixo_vs_deslizante_200m_2026-05-13.md
+	c39_decomposicao_prior_contadores_200m_2026-05-13.md
+	c40_horizonte_memoria_temporal_200m_2026-05-13.md
+	c41_horizonte_5_10_300m_2026-05-13.md
+	c42_sensibilidade_alpha_5_10_300m_2026-05-13.md
+	c43_mapa_transicao_alpha_300m_2026-05-13.md
+	c44_c46_lote1_fronteira_alpha_300m_2026-05-13.md
+	c50_controle_negativo_mask8_300m_2026-05-14.md
+	c51_decomposicao_mask8_horizonte_2026-05-14.md
+	c52_sintese_rota_assinatura_informacional_2026-05-14.md
+	c53_aplicar_c57_alpha070_300m_2026-05-14.md
+	c55_ponte_iexcesso_t8_t9_2026-05-14.md
+	c56_informacao_operacional_controlada_v1_2026-05-14.md
+	c57_protocolo_assinaturas_controladas_2026-05-14.md
+	c58_auditoria_r3_parcial_mask8_2026-05-14.md
+	c59_sintese_publicavel_r3_parcial_mask8_2026-05-14.md
+	c60_c57_segunda_escala_200m_2026-05-14.md
+	c61_consolidado_pesquisa_atual_2026-05-14.md
+	c62_c57_segunda_escala_alpha0675_200m_2026-05-14.md
+	c63_auditoria_r3_duas_escalas_2026-05-14.md
+	c64_controle_local_window_spoke_2026-05-14.md
+	c65_full_data_agregado_200m_2026-05-14.md
+	c66_auditar_controle_esperado_vs_seeds_50m_2026-05-14.md
+	c67_controle_aleatorio_agregado_200m_alpha0675_2026-05-14.md
+	c68_controle_aleatorio_agregado_200m_alpha070_2026-05-14.md
+	c69_controle_aleatorio_agregado_300m_alpha0675_2026-05-14.md
+	c70_controle_aleatorio_agregado_300m_alpha070_2026-05-14.md
+	c71_auditoria_r3_full_data_agregado_2026-05-14.md
+	c72_consolidado_full_data_agregado_2026-05-14.md
+	c72_sintese_publicavel_r3_full_data_agregado_2026-05-14.md
+	c73_controle_prior_gap_bin_200m_alpha0675_2026-05-15.md
+	c74_controle_prior_gap_bin_300m_alpha0675_2026-05-15.md
+	notacao_contadores_primoriais_v1.md
+	revisao_contadores_primorial.md
+	sintese_contadores_primoriais_v1.md
+	teorema_assinatura_parcial_v1.md
+	teorema_cascata_exata_v1.md
+	teorema_complemento_hiperplanos_v1.md
+	teorema_custo_informacional_v1.md
+	teorema_entropia_assinatura_parcial_v1.md
+	teorema_refinamento_assinatura_t10_v1.md
+	teorema_rotacao_hiperplanos_v1.md
+	teoremas_hiperplano_odometro_v1.md
+	validacao_entropia_assinatura_parcial_2026-05-10.md
+	validacao_rotacao_complemento_cascata_2026-05-10.md
+	validacao_teorema_assinatura_parcial_2026-05-10.md
+	validacao_teoremas_2_3_2026-05-10.md
+legacy/brain/concluidas/dominios_primoriais_amplos/
+	INDICE_PESQUISA.md
+	LOG_PESQUISA.md
+	PESQUISA.md
+	RESUMO.md
+legacy/brain/concluidas/dominios_primoriais_amplos/documentos/00_taxonomia/
+	dominio_fatorial_beta.md
+	taxonomia_primalidade_composicao_v1.md
+legacy/brain/concluidas/dominios_primoriais_amplos/documentos/10_elevacoes_zeta/
+	reanalise_elevacoes_dominios_zeta_v1.md
+	reavaliacao_zeta3_m2310_fundo_squarefree_v1.md
+	topo_cubico_zeta3_v1.md
+legacy/brain/concluidas/dominios_primoriais_amplos/documentos/20_comparativos_validacoes/
+	ajuste_suporte_adaptativo_zeta3_v1.md
+	comparativo_cubica_propria_dominios_v1.md
+	extrapolacao_controles_zeta3_v1.md
+	kfold_bolhas_cubica_propria_v1.md
+	kfold_interno_bolha200_cubica_v1.md
+legacy/brain/concluidas/dominios_primoriais_amplos/documentos/30_fronteira_cofactor/
+	fronteira_m30030_cofactor_v1.md
+	mapa_classes_quadraticas_cofactor_m2310_v1.md
+	porque_quadratico_m2310_zeta3_v1.md
+	reavaliacao_m2310_fundo_squarefree_v1.md
+legacy/brain/concluidas/dominios_primoriais_amplos/documentos/40_estrutura_natural/
+	comparacao_relaxamento_squarefree_q210_q2310_q30030_v1.md
+	compatibilidade_primos_pi2_v1.md
+	explicacao_residual_restante_v1.md
+	hierarquia_natural_dominios_mistos_v1.md
+	holdout_q2_cofactor_com_controles_v1.md
+	integracao_squarefree_q2310_q30030_v1.md
+	lupa_q30030_candidatas_v1.md
+	microassinaturas_q2310_v1.md
+	relaxamento_squarefree_q2310_v1.md
+	residual_corrigido_p2_condicionado_v1.md
+	residual_corrigido_p2_v1.md
+	residual_p2_features_locais_beta.md
+	residual_p2_features_por_classe_beta.md
+	resposta_quadratica_primos_v1.md
+legacy/brain/concluidas/dominios_primoriais_amplos/documentos/90_decisoes/
+	organizacao_dominios_v1.md
+	prioridades_dominios_v1.md
+	prioridades_dominios_v2.md
+	relacao_dominios_primoriais_v2_com_amplos_v1.md
+legacy/brain/concluidas/dominios_primoriais_amplos/resultados/
+	ajuste_suporte_adaptativo_zeta3_W8_2026-05-08.md
+	atlas_inicial_N1000000_2026-05-08.md
+	classificador_portais_holdout_train5000000_test10000000_2026-05-08.md
+	comparacao_relaxamento_squarefree_q210_q2310_q30030_2026-05-10.md
+	comparativo_cubica_propria_dominios_MAX10000000_2026-05-08.md
+	comparativo_dominios_com_cubica_beta_train5000000_test10000000_2026-05-08.md
+	comparativo_natureza_primos_beta_train5000000_test10000000_2026-05-08.md
+	compatibilidade_primos_pi2_2026-05-09.md
+	cruzamento_quadratico_produto_N10000000_2026-05-08.md
+	cruzamento_quadratico_produto_N1000000_2026-05-08.md
+	dominio_fatorial_2026-05-11.md
+	elevacao_cubica_N10000000_2026-05-08.md
+	estabilidade_cruzamento_1M_10M_2026-05-08.md
+	extrapolacao_controles_zeta3_200_250_2026-05-08.md
+	fibras_quadraticas_tipos_N1000000_2026-05-08.md
+	fronteira_m30030_cofactor_2026-05-09.md
+	hierarquia_natural_dominios_mistos_2026-05-10.md
+	holdout_q2_cofactor_com_controles_2026-05-10.md
+	integracao_squarefree_q2310_q30030_2026-05-09.md
+	investigacao_quadratico_m2310_zeta3_2026-05-09.md
+	kfold_bolhas_cubica_propria_MAX10000000_2026-05-08.md
+	kfold_interno_bolha200_cubica_W8_2026-05-08.md
+	kfold_temporal_dominios_N10000000_B2000000_2026-05-08.md
+	lupa_q30030_candidatas_2026-05-10.md
+	mapa_classes_quadraticas_cofactor_m2310_2026-05-09.md
+	microassinaturas_q2310_2026-05-10.md
+	organizacao_dominios_2026-05-09.md
+	porque_quadratica_cubica_N10000000_2026-05-08.md
+	prioridades_dominios_2026-05-09.md
+	prioridades_dominios_v2_2026-05-09.md
+	ranking_portais_condicionados_N10000000_2026-05-08.md
+	reanalise_elevacoes_dominios_zeta_MAX10000000_2026-05-08.md
+	reavaliacao_m2310_fundo_squarefree_2026-05-09.md
+	reavaliacao_zeta3_m2310_fundo_squarefree_2026-05-09.md
+	relacao_dominios_primoriais_v2_2026-05-09.md
+	relaxamento_squarefree_q2310_2026-05-10.md
+	residual_corrigido_p2_2026-05-10.md
+	residual_corrigido_p2_condicionado_2026-05-10.md
+	residual_p2_features_locais_2026-05-10.md
+	residual_p2_features_por_classe_2026-05-10.md
+	resposta_quadratica_primos_2026-05-10.md
+	score_composto_beta_comum_train5000000_test10000000_2026-05-08.md
+	score_composto_beta_train5000000_test10000000_2026-05-08.md
+	sintese_explicacao_residual_restante_2026-05-10.md
+	topo_cubico_zeta3_MAX10000000_2026-05-08.md
+	validacao_inicial_2026-05-08.md
+legacy/brain/concluidas/motor_binario/
+	LOG_PESQUISA.md
+	RESUMO.md
+	analise_motor_binario.md
+	mapa_tecnico.md
+	motor_primorial_v1.md
+	motor_primorial_v2.md
+	resultado_cruzamento_completo.md
+	resultado_pnt_fita.md
+	resultado_ponte_mat_cs.md
+	resultado_zq4_mertens.md
+legacy/brain/concluidas/padroes_nao_lineares/
+	LOG_PESQUISA.md
+	README.md
+	RESUMO.md
+	diagnostico.md
+legacy/brain/concluidas/padroes_nao_lineares/documentos/
+	DERIVACAO_S2_HIPERPLANOS.md
+	conexao_contadores_primoriais.md
+	onde_esta_o_padrao.md
+legacy/brain/concluidas/padroes_nao_lineares/hipoteses/
+	h1_dependencia_nao_linear_gaps.md
+legacy/brain/concluidas/padroes_nao_lineares/resultados/
+	resultado_100k_zeros.md
+	resultado_f1_f2_histograma2d.md
+	resultado_f4f7_multiplicativo_mesoscala.md
+	resultado_f5_controle_circularidade.md
+	resultado_f5_tomografia_crt.md
+	resultado_f7_controle_curtose.md
+	resultado_hardy_littlewood.md
+	resultado_number_variance.md
+	resultado_reconstrucao_10k.md
+	resultado_reconstrucao_theta.md
+	resultado_teste_gue_wigner.md
+	resultado_zeros_riemann.md
+	resultado_zeros_s2_modulacao.md
+legacy/brain/concluidas/relacao_quadrado_primo/
+	LOG_PESQUISA.md
+	RESUMO.md
+	binomio_primorial.md
+	constante_quadratica_6_pi2.md
+	contribuicao_codex_v1.md
+	proximos_passos.md
+	q2310_primos_squarefree_v1.md
+	relacao_quadrado_primo.md
+	residual_projecoes_qprimorial_v1.md
+legacy/brain/concluidas/relacao_quadrado_primo/resultados/
+	busca_dominios_2026-05-09.md
+	investigacao_razao_2026-05-09.md
+	p10_p17_p18_espectro_resolucao_2026-05-10.md
+	p11_goldbach_quadratico_2026-05-10.md
+	p13_inversao_p9_2026-05-10.md
+	p14_ponte_crt_2026-05-10.md
+	p15_p16_c2_t3_escala_2026-05-10.md
+	p9_deep_gap_sqfree_2026-05-09.md
+	p9_deep_gap_sqfree_2026-05-10.md
+	prova_p3_p7_2026-05-09.md
+	prova_p5_p6_2026-05-09.md
+	prova_p9_p12_2026-05-09.md
+	q2310_primos_squarefree_2026-05-09.md
+	residual_projecoes_qprimorial_2026-05-09.md
+	sintese_experimental.md
+	validacao_contribuicao_codex_quadrado_primo_2026-05-09.md
+legacy/brain/concluidas/relacao_quadrado_primo/
+	revisao_final.md
+legacy/brain/concluidas/teoria_unificada/
+	RESUMO.md
+	analise_aderencia_framework.md
+	analise_gap_rigidez.md
+	validacao_compilado_rh.md
+legacy/brain/descobertas/
+	PESQUISA.md
+	TIMELINE.md
+legacy/brain/
+	estrategia_financiamento.md
+legacy/brain/fronteiras/
+	F-01_uniformidade_tensorial.md
+	F-02_curvas_elipticas.md
+	F-03_np_bacias_crt.md
+	F-04_ponte_mat_cs.md
+	F-05_teoria_rh.md
+	F-06_primos_gaps.md
+	F-07_ecdlp_bitcoin_puzzle.md
+	F-09_algebra_aritmetica_cliques.md
+legacy/brain/objetivos/
+	O-01_geracao_primos.md
+	O-02_verificacao_primalidade.md
+	O-03_fatoracao_semiprimos.md
+	O-04_ecdlp_curvas.md
+	O-05_fisica_termodinamica.md
+	O-06_riemann_hypothesis.md
+legacy/brain/objetivos/obj_1_geracao_primos/
+	LOG_PESQUISA.md
+	README.md
+legacy/brain/objetivos/obj_1_geracao_primos/analises/
+	algoritmo_sem_divisao.md
+	claims_atkin_crt_qpair64_v1.md
+	estudo_algoritmo_linear_primos.md
+	hipotese_menor_hiperplano_linear_v1.md
+	insights_dominios_primoriais_para_atkin_crt_v1.md
+	mapa_possibilidades_para_superar_primesieve_v1.md
+	plano_atkin_bernstein_primorial_v1.md
+	plano_gpu_hiperplanos_v1.md
+	plano_limite_assintotico_v1.md
+legacy/brain/objetivos/obj_1_geracao_primos/codigos/cascata_primorial/
+	README.md
+legacy/brain/objetivos/obj_1_geracao_primos/codigos/spokebit_legado/
+	README.md
+legacy/brain/objetivos/obj_1_geracao_primos/codigos/wavebit_legado/
+	README.md
+legacy/brain/objetivos/obj_1_geracao_primos/codigos/wavematrix/
+	README.md
+	documentacao.md
+legacy/brain/objetivos/obj_1_geracao_primos/codigos/webgpu_hiperplanos/
+	NOTAS_IMPLEMENTACAO.md
+legacy/brain/objetivos/obj_1_geracao_primos/resultados/benchmarks/
+	bench_resultados_2T.md
+	bench_resultados_optimized.md
+	resultados_2026-04-29.md
+legacy/brain/objetivos/obj_2_verificacao_primalidade/
+	README.md
+legacy/brain/objetivos/obj_2_verificacao_primalidade/analises/
+	algoritmo_geracao_linear_primos.md
+	caminho_C_predicao_spf.md
+	predicao_spf_crt.md
+legacy/brain/objetivos/obj_3_fatoracao_semiprimos/
+	README.md
+legacy/brain/objetivos/obj_3_fatoracao_semiprimos/analises/
+	documentacao_fatorador_hibrido.md
+	metrica_rsa4096.md
+	semi_prime_coefficients.md
+legacy/brain/objetivos/obj_4_ecdlp_curvas/
+	README.md
+legacy/brain/objetivos/obj_4_ecdlp_curvas/analises/
+	arquitetura_motores_v30_v32.md
+legacy/brain/objetivos/obj_4_ecdlp_curvas/
+	catalogo_tecnico_obj4_ecdlp.md
+legacy/brain/objetivos/obj_4_ecdlp_curvas/codigos/curvas_elipticas/
+	arquitetura_index_calculus_primorial.md
+	ataque_mov_pohlig_hellman.md
+	conclusao_frente2_sat_grobner.md
+	ecdlp_cayley_kangaroo_architecture.md
+	fatiamento_dominio_ecdlp.md
+	fusao_trator_semaev.md
+	relatorio_ecdlp_laboratorios_4_5.md
+	relatorio_ecdlp_primorial.md
+	tate_pairing_bitcoin.md
+legacy/brain/objetivos/obj_4_ecdlp_curvas/
+	consolidado_sessao_ecdlp.md
+	lab20_validacao_final.md
+	resultados_sessao_ecdlp.md
+	v40_tensor_bloom_relatorio.md
+legacy/brain/objetivos/obj_5_fisica_termodinamica/
+	README.md
+legacy/brain/objetivos/obj_5_fisica_termodinamica/analises/
+	elevacao_quadratica_deep_dive.md
+	horizonte_eventos_primos.md
+	respostas_5_perguntas_elevacao.md
+	teoria_avalanche_analitica.md
+legacy/brain/objetivos/obj_5_fisica_termodinamica/codigos/avalanche/
+	v11_cayley_fusion_doc.md
+legacy/brain/objetivos/obj_6_riemann_hypothesis/
+	README.md
+legacy/brain/objetivos/obj_6_riemann_hypothesis/analises/
+	alem_da_roda_significado_primos.md
+	caminho_a_dispersao_primoriais.md
+	conjectura_variancia_primorial.md
+	elevacao_vs_riemann_hypothesis.md
+	fronteira3_limite_crt.md
+	paper_primorial_dilation.md
+	ponte_primos_fisica.md
+	sintese_caminho_rh_2026.md
+legacy/brain/objetivos/obj_6_riemann_hypothesis/resultados/
+	resultados_elevacao_fraccional_2026-05-07.md
+legacy/brain/pesquisas/complexidade_np_bacias_crt/
+	C-021_isomorfismo_crivo_clique.md
+	LOG_PESQUISA.md
+	README.md
+	RESUMO.md
+	ROADMAP_PROXIMOS_PASSOS.md
+	draft_artigo_fase1.tex
+legacy/brain/pesquisas/ponte_mat_cs/
+	17_fatos.md
+	LOG_PESQUISA.md
+	README.md
+	RESUMO.md
+	conexao_cramer_crt.md
+	conservacao_julia_primorial.md
+	julia_squarefree.md
+	medida_zero.md
+legacy/brain/pesquisas/ponte_mat_cs/resultados/
+	analise_gap_circularidade_completa_2026-05-15.md
+	descoberta_piso_pi2_2026-05-15.md
+	descoberta_piso_pi2_2026-05-15_backup.md
+	prova_conservacao_uninorm.md
+	resultado_cruzamento.md
+	resultado_fase1_decomposicao.md
+	resultado_fase3_bound.md
+	resultado_fit_assintotico.md
+	resultado_frente_c_explicita.md
+	resultado_perspectivas_novas.md
+	resultado_pnt_fita.md
+	resultado_ponte.md
+	resultado_roda_vs_correlacao.md
+	resultado_sonda_rh.md
+	resultado_sonda_rh_1e11.md
+	resultado_sonda_rh_1e18.md
+	resultado_sonda_rh_janela.md
+	resultado_sonda_rh_stream.md
+	resultado_sonda_rh_ultra.md
+	resultado_validador_massivo.md
+	resultado_variancia_crt_gap_2026-05-15.md
+	resultado_zq4_mertens.md
+legacy/brain/pesquisas/ponte_mat_cs/
+	revisao_completa.md
+	roadmap_rh.md
+legacy/brain/pesquisas/ponte_mat_cs/teoria/
+	fita_binaria_objeto_fundamental_v1.md
+legacy/brain/pesquisas/primos_curva_eliptica/
+	COMPILADO_DESCOBERTAS.md
+	CONSOLIDADO_FASE7_SCHOOF.md
+	LOG_PESQUISA.md
+	PREPRINT_CM_RESONANCE.tex
+	PREPRINT_SCHOOF_M2.md
+	R3_MOTOR_CM_E_ZEROS_SECP256K1.md
+	R3_REVIEW.md
+	R3_ZEROS_LE_12528a1.md
+	R3_ZEROS_LE_21168ce2.md
+	RESULTADOS.md
+	RESUMO.md
+	ROADMAP.md
+	SINTESE_E_PROXIMOS_PASSOS.md
+legacy/brain/pesquisas/primos_curva_eliptica/artigo/
+	preprint_cm_resonance.tex
+legacy/brain/pesquisas/primos_curva_eliptica/resultados/
+	resultados_m2_ec_2026-05-14.md
+	resultados_m2_ec_2026-05-16.md
+	resultados_m2_ec_logdetrend_2026-05-17.md
+	resultados_m2_ec_logdetrend_v2_2026-05-17.md
+	resultados_np_cm_transition_2026-05-15.md
+legacy/brain/pesquisas/primos_curva_eliptica/
+	zeros_LE_hipotese.md
+legacy/brain/pesquisas/primos_gaps/
+	18_cobertura_modular.md
+	Bacias Compostas Induzidas por CRT.md
+	RESUMO.md
+	conexao_cramer_crt.md
+legacy/brain/pesquisas/teoria_rh/
+	LOG_PESQUISA.md
+	RESUMO.md
+	aplicacoes_elevacao_fraccional.md
+	artigo_final_primorial_dilation.md
+	compilado_descobertas_rh.md
+	compilado_resultados_teoria_rh_2026-05-15.md
+	conexao_zeta2_elevacao.md
+	elevacao_fraccional_selberg.md
+	prova_Ck_Ok.md
+	rh_C_k_serie.md
+	rh_constante_debruijn_newman.md
+	rh_documento_final_unificado.md
+	rh_elevacao_fraccional_fases.md
+	rh_large_sieve_tensorial.md
+	rh_misterio_pi_zeta2.md
+	rh_ponto_critico_formal.md
+	rh_quantum_primorial_circuit.md
+	rh_teorema_rigidez_geometrica.md
+	rh_termometro_espectral.md
+	rh_trace_selberg_operador.md
+	rh_valores_superiores_zeta.md
+	sprint1_resultados_verificacao.md
+	teoria_forte_elevacao_fraccional.md
+	uniformidade_elliott_halberstam.md
+legacy/brain/pesquisas/uniformidade_tensorial_vaughan/
+	README.md
+	RESUMO.md
+legacy/brain/pesquisas/uniformidade_tensorial_vaughan/resultados/
+	prova_quarto_momento_2026-05-14.md
+	resultado_4_caminhos_prova_Ck.md
+	resultado_CLT_gaussianidade.md
+	resultado_caminho_hibrido.md
+	resultado_cancelamento_full_dft.md
+	resultado_ck_k11_estabilidade.md
+	resultado_conexao_teoria.md
+	resultado_distribuicao_exponencial.md
+	resultado_interferencia_destrutiva.md
+	resultado_large_sieve_granville.md
+	resultado_prova_rho_negativo.md
+	resultado_quarto_momento_CLT.md
+	resultado_somas_caracteres_ck.md
+	resultado_vaughan_decomp.md
+legacy/brain/pesquisas/uniformidade_tensorial_vaughan/teoria/
+	prova_rho_negativo.md
+	teorema_cancelamento_cruzado.md
+legacy/brain/propostas/P-016_retratacao_c7_gate_tautologia/
+	PROPOSTA.md
+legacy/brain/propostas/P-017_retratacao_preprint_coordenadas_primoriais/
+	PROPOSTA.md
+legacy/brain/propostas/P-018_higiene_retroativa_R05_R06/
+	PROPOSTA.md
+legacy/brain/propostas_arquivadas/P-002_motor_cm_zeros_secp256k1/
+	PROPOSTA.md
+	R3_ZEROS_LE_21168ce2.md
+	cm_engine.cpp
+	funcao_L_v2.cpp
+	zeros_LE_v11.cpp
+legacy/brain/propostas_arquivadas/P-003_investigacao_ecdlp_orbita/
+	LOG_PESQUISA_EXCERPT.md
+	PROPOSTA.md
+	RELATORIO_FINAL.md
+	cm_engine.cpp
+	n1_ck_vs_bits.py
+	n3_jacobian.py
+	n3b_hamiltonian.py
+	n5_padic.py
+	n6_prime_structure.py
+	n7_triple_slope.py
+	n9_spectral.py
+	schoof_256.py
+legacy/brain/propostas_arquivadas/P-004_motor_v58_estado_atual/
+	PROPOSTA.md
+	V58_MOTOR_COMPLETO.md
+	rank_algoritmos_puzzles.md
+	v58_kangaroo_glv.cu
+	v58_validation_report.md
+legacy/brain/propostas_arquivadas/P-005_estruturacao_espectral_coprimalidade/
+	20_coprime_eigenvector_weights.py
+	22_coprime_spectral_structuring.py
+	PROPOSTA.md
+	R3_ESTRUTURACAO_ESPECTRAL.md
+	coprime_eigenvector_weights.png
+	coprime_spectral_structuring.png
+legacy/brain/propostas_arquivadas/P-006_generalizacao_espectral_gauss/
+	PROPOSTA.md
+	PROPOSTA_PROVA.md
+legacy/brain/propostas_arquivadas/P-006_generalizacao_espectral_gauss/experiments/
+	23_espectral_gauss.py
+legacy/brain/propostas_arquivadas/P-008_densidade_nula_multidimensional/
+	PROPOSTA.md
+legacy/brain/propostas_arquivadas/P-008_densidade_nula_multidimensional/experiments/
+	25_densidade_nula_3d.py
+legacy/brain/propostas_arquivadas/P-009_hecke_eisenstein_m2_scale10/
+	PROPOSTA.md
+legacy/brain/propostas_arquivadas/P-010_repulsao_cliques_paley_ramsey/
+	PROPOSTA.md
+legacy/brain/propostas_arquivadas/P-011_isomorfismo_fractal_wl_hash_perfeito/
+	PROPOSTA.md
+	fractal_wl_m8.py
+	generate_constructive.py
+	perfect_hash.py
+legacy/brain/propostas_arquivadas/P-012_kummer_carries_fatoracao_bipartida/
+	06_central_binomial_factorization.py
+	08_super_chebyshev_bounds.py
+	16_kummer_cumulative_valuation.py
+	19_squarefree_binomial_density.py
+	PROPOSTA.md
+	generate_plots.py
+legacy/brain/propostas_arquivadas/P-013_hierarquia_algebrica_completude_Pk/
+	PROPOSTA.md
+legacy/brain/propostas_arquivadas/P-014_ponte_btt_circularidade/
+	PROPOSTA.md
+legacy/brain/propostas_arquivadas/P-015_correcao_C044_gamma_nicolas/
+	PROPOSTA.md
+	approved.json
+legacy/brain/shared/algoritmos/em_validacao/
+	documentacao_spokebit_harmonic.md
+	resultados_v8_bench.md
+	teoria_quebra_rsa_dominios.md
+legacy/brain/shared/algoritmos/em_validacao_2/
+	comparativo_v8_vs_nova_arq.md
+	diagnostico_cascata.md
+	nova_arquitetura_dominio.md
+	paradoxo_redundancia.md
+legacy/brain/shared/algoritmos/em_validacao_3/
+	arquitetura_avalanche_c.md
+	avalanche_analitica_explicacao.md
+	teoria_avalanche_analitica.md
+	v11_cayley_fusion_doc.md
+legacy/brain/shared/algoritmos/
+	odometro_segmentado.md
+	v32_rsa_primorial_spec.md
+legacy/brain/shared/referencias/
+	A004080_numeros_harmonicos.md
+	fatoracao_hibrida_crt_vs_sieve.md
+	referencias.md
+legacy/brain/shared/teorias/
+	RESUMO.md
+	algoritmo_geracao_linear_primos.md
+	algoritmo_sem_divisao.md
+	arvore_genealogica_11.md
+	binomio_primorial.md
+	cascata_primorial.md
+	compilacao_todos_achados.md
+	contribuicoes_originais_v1.md
+	dna_primorial_tabela4.md
+	dna_primorial_tabela4_v2.md
+	dominios_primoriais.md
+	dominios_primoriais_2.md
+	dominios_primoriais_v2.md
+	dualidade_inteiros_primos.md
+	duas_forcas_padrao_N.md
+	duas_forcas_padrao_N_concluidas.md
+	extrapolacoes_resultados.md
+	fatoracao_sistema_booleano_gf2.md
+	fita_binaria_objeto_fundamental_v1.md
+	formula_conexao_primos.md
+	formula_para_primos.md
+	formulas_bases_primoriais.md
+	geometria_tabela4.md
+	impacto_algoritmos.md
+	implicacoes_teoria_primos.md
+legacy/brain/shared/teorias/legado/
+	algoritmo_motor_EM.md
+	analise_linear_dominio.md
+	analise_trajetoria_N.md
+	cascata_primorial.md
+	descobertas_dp.md
+	descobertas_dp2.md
+	dna_primorial_tabela4.md
+	dominios_primoriais.md
+legacy/brain/shared/teorias/legado/fundamentos/
+	algoritmos_classicos.md
+	base_de_tudo_harmonica_primos.md
+	estado_da_arte.md
+	euler-riemann.md
+	fundamentos.md
+legacy/brain/shared/teorias/legado/
+	geometria_tabela4.md
+	hipoteses_N_primorial.md
+	impacto_algoritmos.md
+	mapeamento_objetivos.md
+	organizacao_teorias_v1.md
+	serie_geometrica_primorial.md
+	serie_geometrica_primorial_v2.md
+	sintese_motor_primos.md
+	tabela4.md
+	teoria_do_vazio.md
+	teoria_ondas.md
+	tres_caminhos_sintese.md
+	triangulo_primorial.md
+	vazio.md
+legacy/brain/shared/teorias/
+	legendre_anomaly.md
+	licoes_gnfs_matrioska.md
+	mapeamento_objetivos.md
+	organizacao_teorias_v2.md
+	predicao_spf_crt.md
+	quadrados_primorial.md
+	serie_geometrica_primorial.md
+	serie_geometrica_primorial_v3.md
+	sintese_motor_primos.md
+	sistema_coordenadas_primorial.md
+	spoke_bit_original.md
+	teoria_do_vazio.md
+	teoria_ondas.md
+	tres_caminhos_sintese.md
+	triangulo_primorial.md
+	validacao_primorial_fourier.md
+	verificacoes_zeta_completas.md
+legacy/engenharia/bitcoin_puzzle/
+	README.md
+legacy/engenharia/bitcoin_puzzle/comparativos/
+	CUDACyclone
+legacy/engenharia/bitcoin_puzzle/puzzle135/
+	V58_MOTOR_COMPLETO.md
+	catalogo_tecnico_obj4_ecdlp.md
+legacy/engenharia/bitcoin_puzzle/puzzle135/codigo/
+	decompress_pubkey.cu
+	v56_test_puzzle66_honest.cu
+	v57_distributed_kangaroo.cu
+	v58_kangaroo_glv.cu
+legacy/engenharia/bitcoin_puzzle/puzzle135/
+	v58_kangaroo_glv.cu
+	v58_validation_report.md
+legacy/engenharia/bitcoin_puzzle/puzzle45/
+	bench_puzzle45_resultados.md
+legacy/engenharia/bitcoin_puzzle/puzzle66/
+	relatorio_tecnico_puzzle66_zeta3.md
+	v47_elevacao_cubica_teoria.md
+legacy/engenharia/bitcoin_puzzle/
+	rank_algoritmos_puzzles.md
+legacy/engenharia/bitcoin_puzzle/v59_hybrid/
+	HIPOTESE_V59_BETA.md
+	LOG_PESQUISA.md
+	RELATORIO_V59_BETA.md
+legacy/engenharia/bitcoin_puzzle/v59_hybrid/codigo/
+	v59_kangaroo_hybrid_beta.cu
+legacy/engenharia/bitcoin_puzzle/v59_hybrid/resultados/
+	benchmark_v59_long.txt
+	benchmark_v59_raw.csv
+	benchmark_v59_summary.csv
+	ground_truth_puzzle45.txt
+	puzzle66_full_run_summary.txt
+legacy/engenharia/bitcoin_puzzle/v59_hybrid/resultados/puzzle66_run_20260629_224938_inst0/
+	ambiente.txt
+legacy/engenharia/bitcoin_puzzle/v59_hybrid/resultados/puzzle66_run_20260629_225007_inst0/
+	ambiente.txt
+legacy/engenharia/bitcoin_puzzle/v59_hybrid/resultados/puzzle66_run_20260629_230126_inst1/
+	VITORIA_V59_BETA.txt
+	ambiente.txt
+legacy/engenharia/bitcoin_puzzle/v59_hybrid/resultados/
+	puzzle66_v59_final.txt
+legacy/engenharia/bitcoin_puzzle/v59_hybrid/validacoes/
+	benchmark_v59.ps1
+	run_puzzle135_v59.ps1
+	run_puzzle66_v59.ps1
+legacy/engenharia/frontend_brain_files/
+	TAREFA.md
+legacy/engenharia/index_calculus_gpu/
+	GUIA_POOL_PUZZLE135.md
+	LOG.md
+	README.md
+legacy/engenharia/index_calculus_gpu/codigo/
+	exp01_crossover_analysis.py
+	exp02_glv_2d_kangaroo.py
+legacy/engenharia/spokebit/
+	.gitignore
+	RESULTADOS.md
+	interleave.sh
+	iso.sh
+	spokebit_bench.c
+legacy/
+	index.html
+legacy/labs/
+	README.md
+legacy/labs/_autoavaliacao/
+	AV-001-calibracao-dos-portoes.md
+	AV-002-medicao-2026-08-01.md
+	BASELINE-2026-07-30.md
+	DECISOES-PENDENTES-DO-DONO.md
+	README.md
+	REGISTRO-MUDANCAS.md
+legacy/labs/_governanca/
+	DEFEITOS.md
+	DIRECOES-TRANSVERSAIS.md
+	LABS-INSCRITOS.md
+	LICOES-TRANSFERIVEIS.md
+	LOG-CURADORIA.md
+	MESA.md
+	NUCLEO.md
+	OP-RESERVAS.jsonl
+	PATCHES-PENDENTES-prompts-01ago.md
+	README.md
+legacy/labs/_governanca/TEMPLATE-lab/
+	LOG_PESQUISA.md
+legacy/labs/_governanca/TEMPLATE-lab/pesquisa/
+	TEMPLATE-baseline-operacional.json
+	avancos.md
+legacy/labs/_governanca/TEMPLATE-lab/pesquisa/dados/
+	.gitkeep
+legacy/labs/_governanca/TEMPLATE-lab/pesquisa/
+	diario.md
+	direcoes.md
+	estado.md
+	hipoteses.md
+legacy/labs/_governanca/TEMPLATE-lab/pesquisa/lab/briefings/
+	TEMPLATE-briefing.md
+legacy/labs/_governanca/TEMPLATE-lab/pesquisa/lab/notas/
+	TEMPLATE-nota.md
+legacy/labs/_governanca/TEMPLATE-lab/pesquisa/lab/scratch/
+	README.md
+legacy/labs/_governanca/TEMPLATE-lab/pesquisa/propostas/
+	TEMPLATE-proposta.md
+	fila.md
+legacy/labs/_governanca/TEMPLATE-lab/pesquisa/relatorios/
+	.gitkeep
+legacy/labs/_governanca/TEMPLATE-lab/pesquisa/vereditos/
+	.gitkeep
+legacy/labs/_governanca/
+	constituicao.md
+legacy/labs/_governanca/ferramentas/
+	detectar-contradicoes.js
+	lease-lock.js
+	ledger-operacional.js
+	objetos-vigiados.json
+	veredito.js
+	verificar-ledgers.js
+	verificar-loop.js
+legacy/labs/_governanca/migrations/
+	2026-08-04-ledger-baselines.json
+	aplicar-baseline-ledgers.js
+legacy/labs/_governanca/
+	orcamento.md
+	protocolo.md
+legacy/labs/_governanca/sondas/
+	S-001-assintotica-gim-em-kneser.md
+legacy/labs/_governanca/tests/
+	lease-lock.test.js
+	ledger-operacional.test.js
+	template_contract.test.js
+legacy/labs/crivagem_kummer_altas_dimensoes/
+	01_topologia_p_adica_kummer.md
+	LOG_PESQUISA.md
+	README.md
+legacy/labs/crivagem_kummer_altas_dimensoes/codigo/
+	script_multidimensional_kummer.py
+legacy/labs/crivagem_kummer_altas_dimensoes/pesquisa/
+	avancos.md
+	diario.md
+	direcoes.md
+	estado-operacional.json
+	estado.md
+	hipoteses.md
+legacy/labs/crivagem_kummer_altas_dimensoes/pesquisa/lab/briefings/
+	TEMPLATE-briefing.md
+legacy/labs/crivagem_kummer_altas_dimensoes/pesquisa/lab/notas/
+	TEMPLATE-nota.md
+legacy/labs/crivagem_kummer_altas_dimensoes/pesquisa/lab/scratch/
+	README.md
+legacy/labs/crivagem_kummer_altas_dimensoes/pesquisa/
+	ledger.jsonl
+legacy/labs/crivagem_kummer_altas_dimensoes/pesquisa/propostas/
+	TEMPLATE-proposta.md
+	fila.md
+legacy/labs/crivo_tensorial_bridge/
+	LOG_PESQUISA.md
+	README.md
+	VERIFICACAO_CUN_ASSINTOTICA_2026-06-01.md
+	analise_asintotica_cun.md
+legacy/labs/crivo_tensorial_bridge/codigo/
+	btt_cun_investigation.py
+	btt_r3_validation.py
+	crivo_tensorial_bridge.py
+legacy/labs/crivo_tensorial_bridge/
+	crivo_tensorial_bridge_log_beta.md
+legacy/labs/crivo_tensorial_bridge/pesquisa/
+	avancos.md
+	diario.md
+	direcoes.md
+	estado-operacional.json
+	estado.md
+	hipoteses.md
+legacy/labs/crivo_tensorial_bridge/pesquisa/lab/briefings/
+	B-001-cun-enunciavel-omega-fiorilli-martin.md
+	TEMPLATE-briefing.md
+legacy/labs/crivo_tensorial_bridge/pesquisa/lab/notas/
+	N-001-cun-enunciavel-omega-fiorilli-martin.md
+	TEMPLATE-nota.md
+legacy/labs/crivo_tensorial_bridge/pesquisa/lab/scratch/
+	README.md
+	ckpt_T001.json
+	fm_2008.05837_extracao.txt
+	s01_frenteB_nulo.py
+	s02_tabelas.py
+legacy/labs/crivo_tensorial_bridge/pesquisa/
+	ledger.jsonl
+legacy/labs/crivo_tensorial_bridge/pesquisa/propostas/
+	CTB-P-001-v-hat-tende-a-O1-nao-a-ln-q.md
+	TEMPLATE-proposta.md
+	fila.md
+legacy/labs/curvas_elipticas_schoof/
+	COMPILADO_DESCOBERTAS.md
+	LOG_PESQUISA.md
+	MOTOR_SEA_CM_KERNEL.md
+	PREPRINT_CM_RESONANCE.tex
+	PREPRINT_SCHOOF_M2.md
+	R3_REVIEW.md
+	README.md
+	RELATORIO_FINAL_ECDLP_PATTERNS.md
+	RESULTADOS.md
+	RESUMO.md
+	ROADMAP.md
+	SINTESE_E_PROXIMOS_PASSOS.md
+legacy/labs/curvas_elipticas_schoof/artigo/
+	preprint_cm_resonance.pdf
+	preprint_cm_resonance.tex
+legacy/labs/curvas_elipticas_schoof/codigo/
+	analise_profunda_engrenagem.js
+	analise_turbulencia_cm.js
+	analise_v4_regras.js
+	ap_D7_0M.csv
+	ap_D7_10M.csv
+	ap_D7_1M.csv
+	audit_report_R3.txt
+	bench_deep.js
+	bench_generic.cpp
+	bitcoin_curve_primorial.js
+	calibracao_carater_cubico.js
+	calibracao_v2.js
+	calibracao_v6_sinal.js
+	carater_cubico_e_discriminantes.js
+	carater_cubico_v3.js
+	carater_cubico_v7.js
+	carater_cubico_v8.js
+	carater_cubico_v9.js
+	cm_engine.cpp
+	conjectura_ressonador.js
+	correcao_e_funcao_L.js
+	cubic_character.cpp
+	cubic_diagnose.cpp
+	cubic_diagnose2.cpp
+	cubic_final.cpp
+	cubic_jacobi.cpp
+	debug_inv.cpp
+	decodificador_sextuplo.js
+	deep_generic.js
+	deep_resonance.js
+	diag_cubico.js
+	eisenstein_v2_mod210.csv
+	elkies_kernel.py
+	elkies_only_check.py
+	elkies_quick.py
+	engrenagem_spoke.js
+	fatoracao_hecke_eisenstein.py
+	fatoracao_hecke_gauss.py
+	formula_4p.js
+	funcao_L.cpp
+	funcao_L_output.txt
+	funcao_L_v2.cpp
+	gerador_ap.js
+	hecke_ap.js
+	investigacao_A_diferente.js
+	m2_ec_detrended.cpp
+	m2_ec_fast.cpp
+	m2_ec_logdetrend.cpp
+	m2_ec_logdetrend_scale10.cpp
+	m2_ec_logdetrend_v2.cpp
+	m2_ec_logdetrend_v3.cpp
+	m2_ec_psiE.cpp
+	m2_elliptic_grh.cpp
+	m2_elliptic_grh.js
+	m2_generic_results.txt
+	m2_generic_run.cpp
+	m2_logdetrend_results.txt
+	m2_scale10_results.txt
+	m2_schoof.cpp
+	m2_schoof_results.txt
+legacy/labs/curvas_elipticas_schoof/codigo/modpolys/
+	phi_101.txt
+	phi_103.txt
+	phi_11.txt
+	phi_13.txt
+	phi_17.txt
+	phi_19.txt
+	phi_23.txt
+	phi_29.txt
+	phi_3.txt
+	phi_31.txt
+	phi_37.txt
+	phi_41.txt
+	phi_43.txt
+	phi_47.txt
+	phi_5.txt
+	phi_53.txt
+	phi_59.txt
+	phi_61.txt
+	phi_67.txt
+	phi_7.txt
+	phi_71.txt
+	phi_73.txt
+	phi_79.txt
+	phi_83.txt
+	phi_89.txt
+	phi_97.txt
+legacy/labs/curvas_elipticas_schoof/codigo/
+	n1_ck_vs_bits.py
+	n1b_mod2_deep.py
+	n2_composition.py
+	n2b_rational_degree.py
+	n3_jacobian.py
+	n3b_hamiltonian.py
+	n3c_verify_invariant.py
+	n4_multipoint.py
+	n4b_verify_multipoint.py
+	n4c_correct_invariant.py
+	n5_padic.py
+	n6_prime_structure.py
+	n7_triple_slope.py
+	n7b_verify_triple.py
+	n9_spectral.py
+	np_cm_transition.cpp
+	prova_filtro_primorial.js
+	quick_schoof_test.cpp
+	ressonador_h_maior.js
+	sato_tate.js
+	schoof.js
+	schoof_256.py
+	schoof_audit.js
+	schoof_bigint.py
+	schoof_crossover.cpp
+	schoof_fast.cpp
+	schoof_flint.cpp
+	schoof_gmp.cpp
+	schoof_sea.cpp
+	schoof_sea_v2.cpp
+	schoof_sea_v3.cpp
+	schoof_validate.cpp
+	synthetic_st_control.cpp
+	test_compile.cpp
+	test_debug.cpp
+	test_elkies.py
+	test_schoof_cpp.cpp
+	verificacao_eisenstein.js
+	verificacao_eisenstein_mod210.csv
+	verificacao_eisenstein_v2.js
+	verificacao_v3_empirica.js
+	verify_r09_wall_shuffle.js
+	zeros_L.cpp
+	zeros_LE.cpp
+	zeros_LE_v10.cpp
+	zeros_LE_v11.cpp
+	zeros_LE_v12.cpp
+	zeros_LE_v2.cpp
+	zeros_LE_v3.cpp
+	zeros_LE_v4.cpp
+	zeros_LE_v5.cpp
+	zeros_LE_v6.cpp
+	zeros_LE_v7.cpp
+	zeros_LE_v8.cpp
+	zeros_LE_v9.cpp
+legacy/labs/curvas_elipticas_schoof/dados/
+	analise_ap_mod30.csv
+	analise_v4_completa.csv
+	ap_cache_cm_j0_b1.tsv
+	ap_cache_cm_j0_b2.tsv
+	ap_cache_cm_j1728.tsv
+	ap_cache_generic_1_1.tsv
+	ap_cache_generic_3_5.tsv
+	ap_cache_lmfdb_12528a1.tsv
+	ap_cache_secp256k1_cm.tsv
+	ap_data_1M.csv
+	assinatura_primorial_mod210.csv
+	bitcoin_curve_mod30.csv
+	carater_cubico_e_discriminantes.csv
+	conjectura_ressonador.csv
+	eisenstein_v2_mod210.csv
+	engrenagem_spoke.csv
+	funcao_L_dados.csv
+	verificacao_eisenstein_mod210.csv
+legacy/labs/curvas_elipticas_schoof/hipoteses/
+	controle_cm_secp256k1_raw_primary_300k_2026-05-22.md
+	controle_externo_generic_3_5_raw_primary_300k_2026-05-21.md
+	criterio_familias_cm_j0_vs_j1728_raw_primary_2026-05-22.md
+	criterio_secundario_cm_vs_nao_cm_raw_primary_2026-05-22.md
+	matriz_comparativa_raw_primary_curvas_2026-05-22.md
+	raw_logderivative_pre_registro_1M_R3_2026-05-21.md
+	raw_logderivative_pre_registro_380k_2026-05-21.md
+	raw_logderivative_pre_registro_500k_2026-05-21.md
+	termo_archimedeano_gaussiano_logwindow_12528a1_beta.md
+	zeros_LE_hipotese.md
+legacy/labs/curvas_elipticas_schoof/pesquisa/
+	avancos.md
+	diario.md
+	direcoes.md
+	estado-operacional.json
+	estado.md
+	hipoteses.md
+legacy/labs/curvas_elipticas_schoof/pesquisa/lab/briefings/
+	B-001-ressonador-contra-o-nulo-que-absorve-a-decomposicao-CM.md
+	TEMPLATE-briefing.md
+legacy/labs/curvas_elipticas_schoof/pesquisa/lab/notas/
+	N-001-ressonador-contra-o-nulo-que-absorve-a-decomposicao-CM.md
+	TEMPLATE-nota.md
+legacy/labs/curvas_elipticas_schoof/pesquisa/lab/scratch/
+	README.md
+	ck_ap_D11_10000.json
+	ck_ap_D11_100000.json
+	ck_ap_D11_1000000.json
+	ck_ap_D19_10000.json
+	ck_ap_D19_100000.json
+	ck_ap_D19_1000000.json
+	ck_ap_D3_10000.json
+	ck_ap_D3_100000.json
+	ck_ap_D3_1000000.json
+	ck_ap_D43_10000.json
+	ck_ap_D43_100000.json
+	ck_ap_D43_1000000.json
+	ck_ap_D4_10000.json
+	ck_ap_D4_100000.json
+	ck_ap_D4_1000000.json
+	ck_ap_D7_10000.json
+	ck_ap_D7_100000.json
+	ck_ap_D7_1000000.json
+	ck_ap_D8_10000.json
+	ck_ap_D8_100000.json
+	ck_ap_D8_1000000.json
+	ck_ap_GEN_1000000.json
+	ck_diag_curvas.json
+	ck_generica_1000000.json
+	ck_groundtruth.json
+	ck_manchete_1000000.json
+	ck_nulo_D11_100000.json
+	ck_nulo_D11_1000000.json
+	ck_nulo_D19_100000.json
+	ck_nulo_D19_1000000.json
+	ck_nulo_D3_100000.json
+	ck_nulo_D3_1000000.json
+	ck_nulo_D43_100000.json
+	ck_nulo_D43_1000000.json
+	ck_nulo_D4_100000.json
+	ck_nulo_D4_1000000.json
+	ck_nulo_D7_100000.json
+	ck_nulo_D7_1000000.json
+	ck_nulo_D8_100000.json
+	ck_nulo_D8_1000000.json
+	ck_nulo_TODOS_100000.json
+	ck_nulo_TODOS_1000000.json
+	ck_predicao_item2.json
+	lib_cm.js
+	out_s3_1e5.txt
+	out_s3_1e6.txt
+	out_s4_1e6.txt
+	s0_diag_curvas.js
+	s1_ap_cm.js
+	s2_predicao.js
+	s3_nulo.js
+	s4_generica.js
+	s5_manchete.js
+legacy/labs/curvas_elipticas_schoof/pesquisa/
+	ledger.jsonl
+legacy/labs/curvas_elipticas_schoof/pesquisa/propostas/
+	TEMPLATE-proposta.md
+	fila.md
+legacy/labs/curvas_elipticas_schoof/resultados/
+	R3_raw_logderivative_12528a1_1M_2026-05-21.md
+	auditoria_m2_ec_2026-05-19.md
+	auditoria_observavel_m2_ec_300k_2026-05-20.md
+	bloqueio_performance_raw_primary_500k_380k_2026-05-21.md
+	calibracao_metrica_synthetic_st_300k_2026-05-20.md
+	controle_cm_secp256k1_raw_primary_300k_2026-05-22.md
+	controle_externo_generic_3_5_raw_primary_300k_2026-05-21.md
+	criterio_familias_cm_j0_vs_j1728_raw_primary_2026-05-22.md
+	criterio_secundario_cm_vs_nao_cm_raw_primary_2026-05-22.md
+	m2_12528a1_100k_calibrated_metric_output_2026-05-20.txt
+	m2_12528a1_1M_raw_primary_output_2026-05-21.txt
+	m2_12528a1_1M_raw_primary_rerun_output_2026-05-21.txt
+	m2_12528a1_20k_debug_calibrated_output_2026-05-20.txt
+	m2_12528a1_20k_raw_primary_cache_smoke_2026-05-21.txt
+	m2_12528a1_300k_10windows_holdout_output_2026-05-18.txt
+	m2_12528a1_300k_arch_calibrated_metric_output_2026-05-20.txt
+	m2_12528a1_300k_arch_full_calibrated_metric_output_2026-05-20.txt
+	m2_12528a1_300k_calibrated_metric_output_2026-05-20.txt
+	m2_12528a1_300k_energy_normalized_output_2026-05-20.txt
+	m2_12528a1_300k_fixed_alpha_output_2026-05-20.txt
+	m2_12528a1_300k_gamma_envelope_output_2026-05-20.txt
+	m2_12528a1_300k_global_local_output_2026-05-18.txt
+	m2_12528a1_300k_holdout_output_2026-05-18.txt
+	m2_12528a1_300k_local_sigma_blocks_output_2026-05-20.txt
+	m2_12528a1_300k_log_detrend_output_2026-05-18.txt
+	m2_12528a1_300k_logderivative_output_2026-05-19.txt
+	m2_12528a1_300k_mellin_detrend_output_2026-05-19.txt
+	m2_12528a1_300k_observable_audit_output_2026-05-20.txt
+	m2_12528a1_300k_output_2026-05-18.txt
+	m2_12528a1_300k_raw_vs_centered_audit_output_2026-05-20.txt
+	m2_12528a1_300k_sigma_sweep_output_2026-05-20.txt
+	m2_12528a1_300k_smooth_drift_diagnostics_output_2026-05-20.txt
+	m2_12528a1_300k_smooth_explicit_output_2026-05-19.txt
+	m2_12528a1_380k_raw_primary_cached_output_2026-05-21.txt
+	m2_12528a1_380k_raw_primary_cached_rerun_output_2026-05-21.txt
+	m2_12528a1_380k_raw_primary_output_2026-05-21.txt
+	m2_12528a1_500k_raw_primary_cached_output_2026-05-21.txt
+	m2_12528a1_500k_raw_primary_output_2026-05-21.txt
+	m2_12528a1_research_1m_output_2026-05-18.txt
+	m2_12528a1_smoke_global_local_output_2026-05-18.txt
+	m2_12528a1_smoke_output_2026-05-18.txt
+	m2_cm_j0_b1_300k_raw_primary_output_2026-05-22.txt
+	m2_cm_j0_b2_300k_raw_primary_output_2026-05-22.txt
+	m2_cm_j1728_300k_raw_primary_output_2026-05-22.txt
+	m2_generic_1_1_300k_raw_primary_output_2026-05-22.txt
+	m2_generic_3_5_300k_raw_primary_output_2026-05-21.txt
+	m2_secp256k1_cm_300k_raw_primary_output_2026-05-22.txt
+	matriz_comparativa_raw_primary_curvas_2026-05-22.md
+	resultados_curve_profiles_2026-05-18.md
+	resultados_m2_12528a1_10windows_holdout_300k_2026-05-18.md
+	resultados_m2_12528a1_300k_2026-05-18.md
+	resultados_m2_12528a1_arch_calibrated_metric_300k_2026-05-20.md
+	resultados_m2_12528a1_arch_full_calibrated_metric_300k_2026-05-20.md
+	resultados_m2_12528a1_calibrated_metric_300k_2026-05-20.md
+	resultados_m2_12528a1_energy_normalized_300k_2026-05-20.md
+	resultados_m2_12528a1_fixed_alpha_300k_2026-05-20.md
+	resultados_m2_12528a1_gamma_envelope_300k_2026-05-20.md
+	resultados_m2_12528a1_global_vs_local_300k_2026-05-18.md
+	resultados_m2_12528a1_holdout_300k_2026-05-18.md
+	resultados_m2_12528a1_local_sigma_blocks_300k_2026-05-20.md
+	resultados_m2_12528a1_log_detrend_300k_2026-05-18.md
+	resultados_m2_12528a1_logderivative_300k_2026-05-19.md
+	resultados_m2_12528a1_mellin_detrend_300k_2026-05-19.md
+	resultados_m2_12528a1_raw_vs_centered_audit_300k_2026-05-20.md
+	resultados_m2_12528a1_research_1m_2026-05-18.md
+	resultados_m2_12528a1_sigma_sweep_300k_2026-05-20.md
+	resultados_m2_12528a1_smoke_2026-05-18.md
+	resultados_m2_12528a1_smooth_drift_diagnostics_300k_2026-05-20.md
+	resultados_m2_12528a1_smooth_explicit_300k_2026-05-19.md
+	resultados_m2_ec_2026-05-14.md
+	resultados_m2_ec_2026-05-16.md
+	resultados_m2_ec_logdetrend_2026-05-17.md
+	resultados_m2_ec_logdetrend_v2_2026-05-17.md
+	resultados_np_cm_transition_2026-05-15.md
+	resultados_raw_primary_380k_cache_checkpoint_2026-05-21.md
+	resultados_raw_primary_500k_cached_2026-05-21.md
+	resultados_schoof_256bit_secp256k1_2026-05-22.md
+	secp256k1_flint_256bit.md
+	synthetic_st_control_300k_20seeds_200spw_output_2026-05-20.txt
+	synthetic_st_control_300k_20seeds_500spw_output_2026-05-20.txt
+	synthetic_st_control_300k_20seeds_output_2026-05-20.txt
+legacy/labs/curvas_elipticas_schoof/
+	verify_r09_wall_resultado.md
+legacy/labs/generalizacao_espectral_algebrica/
+	01_hipotese_espectral_aneis.md
+	LOG_PESQUISA.md
+	README.md
+legacy/labs/generalizacao_espectral_algebrica/codigo/
+	test_espectral_gauss.py
+legacy/labs/generalizacao_espectral_algebrica/pesquisa/
+	avancos.md
+	diario.md
+	direcoes.md
+	estado-operacional.json
+	estado.md
+	hipoteses.md
+legacy/labs/generalizacao_espectral_algebrica/pesquisa/lab/briefings/
+	TEMPLATE-briefing.md
+legacy/labs/generalizacao_espectral_algebrica/pesquisa/lab/notas/
+	TEMPLATE-nota.md
+legacy/labs/generalizacao_espectral_algebrica/pesquisa/lab/scratch/
+	README.md
+legacy/labs/generalizacao_espectral_algebrica/pesquisa/
+	ledger.jsonl
+legacy/labs/generalizacao_espectral_algebrica/pesquisa/propostas/
+	TEMPLATE-proposta.md
+	fila.md
+legacy/labs/generalizacao_ruido_central/
+	01_modelo_ruido_k_central.md
+	LOG_PESQUISA.md
+	README.md
+legacy/labs/generalizacao_ruido_central/pesquisa/
+	avancos.md
+	diario.md
+	direcoes.md
+	estado-operacional.json
+	estado.md
+	hipoteses.md
+legacy/labs/generalizacao_ruido_central/pesquisa/lab/briefings/
+	TEMPLATE-briefing.md
+legacy/labs/generalizacao_ruido_central/pesquisa/lab/notas/
+	TEMPLATE-nota.md
+legacy/labs/generalizacao_ruido_central/pesquisa/lab/scratch/
+	README.md
+legacy/labs/generalizacao_ruido_central/pesquisa/
+	ledger.jsonl
+legacy/labs/generalizacao_ruido_central/pesquisa/propostas/
+	TEMPLATE-proposta.md
+	fila.md
+legacy/labs/generalizacao_ruido_central/
+	script_ruido_k_central.py
+legacy/labs/inevitabilidade_estrutural_primos_ramsey/
+	LOG.md
+	LOG_HISTORICO.md
+	LOG_PESQUISA.md
+	README.md
+legacy/labs/inevitabilidade_estrutural_primos_ramsey/codigo/
+	exp01_clique_index_space.js
+	exp02_tcg_vs_random_20seeds.js
+	exp03_euler_product_dk.js
+	exp04_null_grau_preservado.js
+	exp05_pressao_exclusao.js
+	exp06_deficit_triangulos.js
+	exp06b_configmodel_denso.js
+	exp07_beta_model_core.js
+	exp08_colapso_grafonico.js
+	exp09_paley_discriminante.js
+	resultados_exp01.txt
+legacy/labs/inevitabilidade_estrutural_primos_ramsey/
+	compilado_literatura.md
+legacy/labs/inevitabilidade_estrutural_primos_ramsey/hipoteses/
+	H5_indexacao_combinadic_cliques.md
+	H5b_null_grau_preservado_beta.md
+	H5c_pressao_exclusao_colapso_beta.md
+	H5d_deficit_limite_pontual_beta.md
+	H5e_beta_model_core_beta.md
+	H5f_colapso_grafonico_beta.md
+	H5g_paley_discriminante_beta.md
+	INDEX.md
+legacy/labs/inevitabilidade_estrutural_primos_ramsey/pesquisa/
+	avancos.md
+	diario.md
+	direcoes-historico.md
+	direcoes.md
+	estado-historico.md
+	estado-operacional.json
+	estado.md
+	hipoteses.md
+legacy/labs/inevitabilidade_estrutural_primos_ramsey/pesquisa/lab/briefings/
+	B-001-k4-duas-familias.md
+	B-002-k4-duas-familias-com-orcamento.md
+	B-003-curva-de-pressao-k5-e-controle-de-mistura.md
+	B-004-heterogeneidade-vs-exclusao-e-segundo-null-do-TCG.md
+	B-005-celula-por-construcao-e-calibracao-do-zero.md
+	B-006-triagem-do-TCG-randomizar-a-aritmetica.md
+	B-007-desconfundir-o-ensemble-F.md
+	B-008-teto-de-literatura-do-denominador-e-braco-longo-condicional.md
+	B-009-portao-de-literatura-e-alvo-de-mistura-convergido.md
+	TEMPLATE-briefing.md
+legacy/labs/inevitabilidade_estrutural_primos_ramsey/pesquisa/lab/notas/
+	N-001-k4-duas-familias-delta4.md
+	N-002-controle-de-mistura-k5-e-segundo-null.md
+	N-003-celula-vazia-do-D001-e-segundo-null-do-TCG.md
+	N-004-calibracao-do-zero-e-celula-do-D001-por-construcao.md
+	N-005-triagem-tcg-randomizar-aritmetica.md
+	N-006-desconfundir-ensemble-F-degrau-M.md
+	N-007-teto-de-literatura-do-denominador-arestas-proibidas.md
+	N-008-portao-de-literatura-e-alvo-de-mistura-convergido.md
+	PP-001-pre-parecer-esboco-ipr-p-002.md
+	TEMPLATE-nota.md
+legacy/labs/inevitabilidade_estrutural_primos_ramsey/pesquisa/lab/scratch/
+	B002-k4-tcg-paley.js
+	B002-parcial.json
+	B003-k5-e-controle-mistura.js
+	B003-parcial.json
+	B004-heterogeneidade-vs-exclusao.js
+	B004-parcial.json
+	B005-celula-por-construcao.js
+	B005-parcial.json
+	B006-parcial.json
+	B006-sensibilidade-mediana.js
+	B006-sensibilidade-mediana.json
+	B006-triagem-incidencia.js
+	B007-desconfundir-F.js
+	B007-parcial.json
+	B007-sensibilidade-mediana.js
+	B007-sensibilidade-mediana.json
+	B009-alvo-convergido.js
+	B009-parcial.json
+	README.md
+legacy/labs/inevitabilidade_estrutural_primos_ramsey/pesquisa/
+	ledger.jsonl
+legacy/labs/inevitabilidade_estrutural_primos_ramsey/pesquisa/propostas/
+	TEMPLATE-proposta.md
+	fila.md
+legacy/labs/inevitabilidade_estrutural_primos_ramsey/
+	primos_ramsey_inevitabilidade_estrutural.md
+legacy/labs/inevitabilidade_estrutural_primos_ramsey/validacoes/
+	INDEX.md
+	exp02_tcg_vs_random_20seeds_resultado.json
+	exp02_tcg_vs_random_20seeds_resultado.md
+	exp03_euler_product_dk_resultado.md
+	exp04_null_grau_preservado_resultado.json
+	exp04_null_grau_preservado_resultado.md
+	exp05_pressao_exclusao_resultado.json
+	exp05_pressao_exclusao_resultado.md
+	exp06_deficit_triangulos_resultado.json
+	exp06_deficit_triangulos_resultado.md
+	exp06b_configmodel_denso_resultado.json
+	exp06b_configmodel_denso_resultado.md
+	exp07_beta_model_core_resultado.json
+	exp07_beta_model_core_resultado.md
+	exp08_colapso_grafonico_resultado.json
+	exp08_colapso_grafonico_resultado.md
+	exp09_paley_discriminante_resultado.json
+	exp09_paley_discriminante_resultado.md
+legacy/labs/informacao_crivo_gaps/
+	LOG_PESQUISA.md
+legacy/labs/informacao_crivo_gaps/codigo/
+	.gitkeep
+	fronteira_lookup_spokebit.js
+	teto_previsao_sem_crivo.js
+	validacao_representacao_primorial.js
+	varredura_y_B_excesso.js
+legacy/labs/informacao_crivo_gaps/pesquisa/
+	avancos.md
+legacy/labs/informacao_crivo_gaps/pesquisa/dados/
+	.gitkeep
+legacy/labs/informacao_crivo_gaps/pesquisa/
+	diario.md
+	direcoes.md
+	estado-operacional.json
+	estado.md
+	hipoteses.md
+legacy/labs/informacao_crivo_gaps/pesquisa/lab/briefings/
+	B-001-precedencia-mask8-informacao-gaps.md
+	B-002-hazard-informacional-proximo-primo.md
+	B-003-e6-varredura-y-pipeline-original.md
+	B-004-e7-primos-versus-p2.md
+	B-005-ponte-fatoracao-um-sobre-log.md
+	B-006-objeto-sobreviventes-residual-buchstab.md
+	TEMPLATE-briefing.md
+legacy/labs/informacao_crivo_gaps/pesquisa/lab/notas/
+	N-001-precedencia-mask8-informacao-gaps.md
+	N-002-hazard-informacional-proximo-primo.md
+	N-003-e6-varredura-y-pipeline-original.md
+	N-004-e7-primos-versus-p2.md
+	N-005-ponte-fatoracao-um-sobre-log.md
+	TEMPLATE-nota.md
+legacy/labs/informacao_crivo_gaps/pesquisa/lab/scratch/
+	README.md
+	b002_hazard_runner.js
+	b003_e6_original_y_sweep.py
+	b003_e6_original_y_sweep_checkpoint.json
+	b004_e7_prime_vs_p2.js
+	b005_factorization_log_bridge.js
+legacy/labs/informacao_crivo_gaps/pesquisa/
+	ledger.jsonl
+legacy/labs/informacao_crivo_gaps/pesquisa/propostas/
+	TEMPLATE-proposta.md
+	fila.md
+legacy/labs/informacao_crivo_gaps/pesquisa/relatorios/
+	.gitkeep
+	b005_factorization_log_bridge_2026-08-03.json
+	e7_prime_vs_p2_2026-08-02.json
+	varredura_y_2026-08-02.txt
+legacy/labs/informacao_crivo_gaps/pesquisa/vereditos/
+	.gitkeep
+legacy/labs/langlands_geometric_bridge/
+	LOG_PESQUISA.md
+	README.md
+	gaitsgory_conexao.md
+	impacto_gaitsgory_completo.md
+legacy/labs/langlands_geometric_bridge/teorias/
+	langlands_rosetta_stone.md
+legacy/labs/mertens_oscilacao_segunda_ordem/
+	.gitignore
+	LOG_PESQUISA.md
+	README.md
+legacy/labs/mertens_oscilacao_segunda_ordem/codigo/
+	pesquisa-ajustar-segunda-ordem.js
+	pesquisa-analisar-sequencia.js
+	pesquisa-ciclo.js
+	pesquisa-confirmar-preditor.js
+	pesquisa-exportar-sequencia.js
+	pesquisa-gerar-nulos.js
+	pesquisa-oraculo-exato.js
+	pesquisa-veredito.js
+legacy/labs/mertens_oscilacao_segunda_ordem/pesquisa/
+	README.md
+	avancos.md
+legacy/labs/mertens_oscilacao_segunda_ordem/pesquisa/dados/
+	confirmacao-P004-2026-07-26T01-10-37-041Z.json
+	nulos-100000-2026-07-19T23-59-44-186Z.json
+	nulos-20000-2026-07-19T15-47-01-641Z.json
+	oraculo-100000-2026-07-19T23-59-44-866Z.json
+	oraculo-1000000-2026-07-25T22-29-07-199Z.json
+	oraculo-10000000-2026-07-26T00-45-09-496Z.json
+	oraculo-20000-2026-07-19T15-46-54-905Z.json
+legacy/labs/mertens_oscilacao_segunda_ordem/pesquisa/
+	diario.md
+	direcoes-historico.md
+	direcoes.md
+	estado-historico.md
+	estado-operacional.json
+	estado.md
+	hipoteses.md
+legacy/labs/mertens_oscilacao_segunda_ordem/pesquisa/lab/briefings/
+	B-001-residuo-segunda-ordem.md
+	B-002-oscilacao-e-erro-de-contagem.md
+	B-003-null-de-contagem-casada-delta-mertens.md
+	TEMPLATE-briefing.md
+legacy/labs/mertens_oscilacao_segunda_ordem/pesquisa/lab/notas/
+	N-001-residuo-segunda-ordem.md
+	N-002-oscilacao-e-erro-de-contagem.md
+	TEMPLATE-nota.md
+legacy/labs/mertens_oscilacao_segunda_ordem/pesquisa/lab/scratch/
+	B001-explora.js
+	B001-floaterror.js
+	B002-preditores.js
+	README.md
+legacy/labs/mertens_oscilacao_segunda_ordem/pesquisa/
+	ledger.jsonl
+	plano.md
+legacy/labs/mertens_oscilacao_segunda_ordem/pesquisa/propostas/
+	P-001-expoente-residuo-absoluto.md
+	P-002-expoente-residuo-absoluto-revisada.md
+	P-003-erro-de-contagem-carrega-a-oscilacao.md
+	P-004-erro-de-contagem-aninhado.md
+	TEMPLATE-proposta.md
+	fila.md
+legacy/labs/mertens_oscilacao_segunda_ordem/pesquisa/relatorios/
+	analise-100000-2026-03-28T15-47-20-546Z.md
+	analise-1000000-2026-03-28T15-47-55-130Z.md
+	analise-1000000-2026-03-28T15-47-55-133Z.md
+	nulos-100000-2026-07-19T23-59-44-186Z.md
+	nulos-20000-2026-07-19T15-47-01-641Z.md
+	oraculo-100000-2026-07-19T23-59-44-866Z.md
+	oraculo-1000000-2026-07-25T22-29-07-199Z.md
+	oraculo-10000000-2026-07-26T00-45-09-496Z.md
+	oraculo-20000-2026-07-19T15-46-54-905Z.md
+	segunda-ordem-1000000-2026-03-28T15-49-06-768Z.md
+legacy/labs/mertens_oscilacao_segunda_ordem/pesquisa/vereditos/
+	veredito-P-004-2026-07-26T01-12-03-054Z.json
+	veredito-P-004-2026-07-26T01-12-03-054Z.md
+legacy/labs/p007_lei_parabolica_r3/
+	LOG_PESQUISA.md
+	README.md
+legacy/labs/p007_lei_parabolica_r3/codigo/
+	24_ruido_multinomial_k.py
+	24b_ruido_binomial_geral.py
+	exp01_extrapolacao_ancorada.js
+	exp02_convergencia_ancora.js
+legacy/labs/p007_lei_parabolica_r3/pesquisa/
+	avancos.md
+	diario.md
+	direcoes.md
+	estado-operacional.json
+	estado.md
+	hipoteses.md
+legacy/labs/p007_lei_parabolica_r3/pesquisa/lab/briefings/
+	TEMPLATE-briefing.md
+legacy/labs/p007_lei_parabolica_r3/pesquisa/lab/notas/
+	TEMPLATE-nota.md
+legacy/labs/p007_lei_parabolica_r3/pesquisa/lab/scratch/
+	README.md
+legacy/labs/p007_lei_parabolica_r3/pesquisa/
+	ledger.jsonl
+legacy/labs/p007_lei_parabolica_r3/pesquisa/propostas/
+	TEMPLATE-proposta.md
+	fila.md
+legacy/labs/sato_tate_vertical_cliques/
+	DOSSIE_C6.md
+	LOG.md
+	LOG_PESQUISA.md
+	PLANEJAMENTO_EXTRACAO_MAXIMA.md
+	README.md
+	SCHEDULER_PESQUISA.md
+	STATUS_GLOBAL_POS_512.md
+legacy/labs/sato_tate_vertical_cliques/exploratorio_c6/
+	LOG.md
+	README.md
+	c6_paley_modular_report.md
+legacy/labs/sato_tate_vertical_cliques/exploratorio_c6/codigo/
+	W3_sequence.py
+	W3_subsets.json
+	all_cached_eigenvalues.json
+	all_modular_eigenvalues.json
+	analyze_W3_sum.py
+	analyze_cross_terms.py
+	analyze_g2_regression.py
+	analyze_weight3.py
+	c4gamma_patterns.json
+	c6_data.json
+	c6_data_corrected.json
+	c7_extended.json
+	c7_extended_v2.json
+	c7_full_analysis.json
+	c7_full_data.json
+	c7_genus2_data.json
+	c7_genus2_full.json
+	c7_independent_audit.py
+	calculated_hyp_values.json
+	check_T16383.py
+	check_all_K.py
+	check_correlations.py
+	check_eta6.py
+	check_genus2_sum.py
+	check_inv.py
+	check_rank.py
+	classify_14factor.py
+	classify_64_subsets.py
+	classify_patterns.py
+	classify_rich.py
+	classify_rich_fixed.py
+	compute_W3.py
+	compute_all_hyp_functions.py
+	compute_c7_extended.js
+	compute_vertex_twisted.js
+	confirm_mccarthy_relation.py
+	correlate_W3_T6.py
+	correlate_W3_a2.py
+	correlate_twisted_eta6.py
+	cross_terms_data.json
+	cross_validate_modular.py
+	debug_classification.py
+	deep_regression.py
+	direct_formula.py
+	download_and_extract_all_eigenvalues.py
+	download_and_extract_tex.py
+	exact_formula.py
+	exact_formula_v2.py
+	exp01_c6_bruteforce.js
+	exp01b_c6_corrected.js
+	exp02_c6_regression.py
+	exp03_c6_walsh_hadamard.js
+	exp04_surface_traces.js
+	exp05_c4gamma_decompose.js
+	exp06_full_walsh_hadamard.js
+	exp06b_extended.js
+	exp06c_bigrun.js
+	exp07_full_TS_save.js
+	exp08_genus2_verify.js
+	exp08b_genus2_fast.js
+	exp09_genus2_a2.js
+	exp09b_genus2_a2_fast.js
+	exp09c_genus2_a2_more.js
+	exp10_cross_terms.js
+	exp11_wht_anatomy.py
+	exp11b_analytic_orbits.py
+	exp12_direct_invariants.js
+	exp13_H_factorization.js
+	exp14_R0_R1_factorization.js
+	exp15_c7_computation.js
+	exp16_w5_candidates.js
+	exp16_w5_candidates.json
+	exp16_wht5.js
+	exp16_wht5_analyze.js
+	exp16_wht5_extra.js
+	exp16_wht5_final.js
+	exp16_wht5_results.json
+	exp16b_w5_regression.js
+	exp16c_refine.js
+	exp16d_full38.js
+	exp16e_parsimonious.js
+	exp16f_final.js
+	exp17_orbital_sums.js
+	exp17_orbital_sums.json
+	exp17_test_g2_full.js
+	exp17b_extend_and_analyze.js
+	exp18_genus2_invariants.js
+	exp18b_genus2_full.js
+	exp19_extend_dataset.js
+	exp20_wht4.js
+	exp20_wht4_results.json
+	exp21_extend_p3000.js
+	exp22_quint_e2.js
+	exp23_e3e4.js
+	exp24_extend.js
+	extract_labels.py
+	fetch_arxiv_direct.py
+	fetch_lmfdb.py
+	find_2396.py
+	find_K_formula.py
+	find_abcd.py
+	find_character_sums.py
+	find_greene_definition.py
+	find_missing_subsets.py
+	find_qexp.py
+	find_steps.py
+	find_table_definitions.py
+	fit_W3_sum.py
+	fit_genus2_directly.py
+	full_TS_data.json
+	full_TS_data_extended.json
+	full_wh_data.json
+	full_wh_extended.json
+	genus2_a2_data.json
+	genus2_data.json
+	genus2_extended.json
+	get_all_W3.py
+	get_modular_eigenvalues.py
+	identify_W3.py
+	inspect_W3_subsets.py
+	inspect_c6_data.py
+	inspect_c6_primes.py
+	inspect_data_files.py
+	inspect_extended_primes.py
+	inspect_full_ts.py
+	inspect_genus2.py
+	inspect_genus2_extended.py
+	inspect_hyp_values.py
+	inspect_json_keys.py
+	inspect_wht_bigrun.py
+	list_all_newforms.py
+	list_primes.py
+	model_coefficients.json
+	modular_eigenvalues.json
+legacy/labs/sato_tate_vertical_cliques/exploratorio_c6/codigo/paper_source/
+	HypergeometricFunctionConnections.tex
+	svmult.cls
+legacy/labs/sato_tate_vertical_cliques/exploratorio_c6/codigo/
+	parse_16_3_c_a.py
+	parse_20_3_d_a.py
+	parse_24_3_h_a.py
+	parse_27_3_b_a.py
+	parse_32_3_d_a.py
+	parse_8_3_d_a.py
+	parse_all_cached_eigenvalues.py
+	parse_eta_20_24.py
+	parse_lmfdb.py
+	parse_newform_page.py
+	print_S10_definition.py
+	print_failing_str.py
+	print_genus2_details.py
+	print_html_24_3_h_a.py
+	print_html_newforms.py
+	print_mFm_definition.py
+	print_sequence.py
+	query_lmfdb_api.py
+	query_lmfdb_nf.py
+	quick_regression.py
+	run_c7_full_regression.py
+	run_c7_js_regression.js
+	search_24_3_h_a.py
+	search_formulas.py
+	search_genus.py
+	search_hyp.py
+	search_modular_mentions.py
+	search_sums.py
+	search_terms.py
+	stepwise_selection.py
+	stepwise_selection_hyp.py
+	surface_regression.py
+	surface_traces.json
+	test_all_features_together.py
+	test_all_modular_combinations.py
+	test_cross_modular_regression.py
+	test_gauss_hyp.py
+	test_gauss_hyp_v2.py
+	test_lmfdb_tables.py
+	test_modular_relation.py
+	test_moments.py
+	test_regression_W3_modular.py
+	topdown_formula.py
+	verify_W3_exact.py
+	view_20_eigenvalues.py
+	view_raw_qexp.py
+	w3_invariants_34primes.json
+	weight3_invariant.json
+	wht_bigrun.json
+legacy/labs/sato_tate_vertical_cliques/exploratorio_c6/
+	generalizacao_ck.md
+	grafos_curvas_primos.md
+	hierarquia_clique_frobenius.md
+legacy/labs/sato_tate_vertical_cliques/exploratorio_c6/orbit_structure/
+	exp10_mod_traces.py
+	exp10b_cf_dna.py
+	exp11_telescopic.py
+	exp11b_system.py
+	exp12_formal_group.py
+	exp13_padic.py
+	exp14_abel_Qp.py
+	exp15_five_directions.py
+	exp16_mod3_deep.py
+	exp16b_definitive.py
+	exp17_wronskian_product.py
+	exp17b_telescoping_verify.py
+	exp18_sum_closed_form.py
+	exp18b_final_analysis.py
+	exp19_alternative_paths.py
+	exp19b_deeper.py
+	exp1_small_orbits.py
+	exp2_recurrence_map.py
+	exp3_division_polys.py
+	exp4_sign_sequence.py
+	exp5_deep_structure.py
+	exp6_inversion_semaev.py
+	exp7_secp256k1_structure.py
+	exp8_primorial_wheel.py
+	exp8b_primorial_correct.py
+	exp8c_deep_primorial.py
+	exp9_smoothness_index.py
+	full_output.txt
+	output.txt
+legacy/labs/sato_tate_vertical_cliques/exploratorio_c6/orbit_structure/plots/
+	combined_mod2.png
+	exp2_recurrence_map.png
+	orbit_p101.png
+	orbit_p103.png
+	orbit_p107.png
+	orbit_p109.png
+	orbit_p113.png
+	orbit_p43.png
+	orbit_p59.png
+	orbit_p67.png
+	orbit_p71.png
+	orbit_p79.png
+	orbit_p83.png
+	orbit_p89.png
+	orbit_p97.png
+legacy/labs/sato_tate_vertical_cliques/exploratorio_c6/orbit_structure/plots_exp2/
+	both_branches.png
+	cobweb_p43.png
+	cobweb_p67.png
+	cobweb_p97.png
+legacy/labs/sato_tate_vertical_cliques/exploratorio_c6/
+	w3_anatomy.md
+	walkthrough.md
+legacy/labs/sato_tate_vertical_cliques/pesquisa/
+	avancos.md
+	diario.md
+	direcoes.md
+	estado-historico.md
+	estado-operacional.json
+	estado.md
+	hipoteses.md
+legacy/labs/sato_tate_vertical_cliques/pesquisa/lab/briefings/
+	B-001-normalizacao-v2-precedente-c075.md
+	TEMPLATE-briefing.md
+legacy/labs/sato_tate_vertical_cliques/pesquisa/lab/notas/
+	N-001-validacao-numerica-c075-cadeia-s512-c3-k5.md
+	TEMPLATE-nota.md
+legacy/labs/sato_tate_vertical_cliques/pesquisa/lab/scratch/
+	B001_cross_check_c075_vs_stv.js
+	README.md
+legacy/labs/sato_tate_vertical_cliques/pesquisa/
+	ledger.jsonl
+legacy/labs/sato_tate_vertical_cliques/pesquisa/propostas/
+	TEMPLATE-proposta.md
+	fila.md
+legacy/labs/sato_tate_vertical_cliques/red_team/
+	anomalia_mod7_red_team.md
+	cancelamentos_residuais_t5_linear_red_team.md
+	decomposicao_nucleos_x_par_grande_red_team.md
+	gamma_srg_red_team.md
+	identidades_residuais_srg_red_team.md
+	metrica_mod7_t5_residual.md
+	metrica_nao_t5_anomalia_mod7_v1.md
+	normalizacao_c5_red_team.md
+	normalizacao_s512_c3_gamma_red_team.md
+	orbitas_anharmonicas_uv_par_grande_red_team.md
+	orbitas_s3_uv_par_grande_red_team.md
+	prova_local_r5_r4_red_team.md
+	prova_r5_r4_legendre_red_team.md
+	prova_somas_duplas_kernel_x_red_team.md
+	red_team_cadeia_sumV_Qp_J.md
+legacy/labs/sato_tate_vertical_cliques/referencias/
+	AUDITORIA_ACESSO_DICKSON_1935_T_D.md
+	AUDITORIA_CAMERON_GOETHALS_SEIDEL_1978_SUBCONSTITUINTES.md
+	AUDITORIA_EVANS_PULHAM_SHEEHAN_1981.md
+	AUDITORIA_PRECEDENCIA_FINAL_K5_C3_T5_PLANO.md
+	AUDITORIA_SELBERG_DIXON_LEMA_J.md
+	BUSCA_CAMADA_ESTRUTURAL_REGULARIDADE_SRG_2026-07-23.md
+	BUSCA_CITACOES_EPS_CICLOTOMICAS_2026-07-23.md
+	BUSCA_DICKSON_1935_CICLOTOMIA_ORDEM5.md
+	BUSCA_EXTERNA_PRECEDENCIA_K5_C3_2026-07-23.md
+	BUSCA_FORMULA_K4_G2Q_2026-07-27.md
+	BUSCA_INTERSECOES_ORDEM4_PALEY_2026-07-23.md
+	BUSCA_K4_G2Q_FOUR_CLIQUES_2026-07-27.md
+	BUSCA_PAIRWISE_SQUARE_DIFFERENCES_2026-07-23.md
+	BUSCA_TERMOS_SEM_NOTACAO_K4_G2Q_2026-07-28.md
+	CONSOLIDACAO_PRECEDENCIA_K5_C3_T5_2026-07-28.md
+	FICHAMENTO_BUCHAEV_TSFASMAN_2026_QR_LENGTH_4_5.md
+	FICHAMENTO_ESTADO_DA_ARTE.md
+	FICHAMENTO_EVANS_PULHAM_SHEEHAN_1981_K4.md
+	FICHAMENTO_KOVACIKOVA_2018_INDUCED_SUBGRAPHS_SRG.md
+	INDEX.md
+	PRECEDENCIA_C5_T5.md
+	TRANSCRICAO_CARLITZ_1956_EQUACAO_DIAGONAL.md
+	TRANSCRICAO_DICKSON_1935_COMPOSITE_E20.md
+	TRANSCRICAO_KATRE_RAJWADE_1985_ORDEM5.md
+	TRANSCRICAO_KATRE_RAJWADE_1987_JACOBSTHAL_ORDEM4.md
+	TRANSCRICAO_PARNAMI_AGRAWAL_RAJWADE_1982_AIJ_JACOBI.md
+	VARREDURA_CITACOES_ABLMP_K4_G2Q_2026-07-28.md
+	bhowmik_barman_2022_peisert_complete_subgraphs_arxiv2205.03928.pdf
+	bhowmik_barman_2023_cliques_orders_three_four_paley_type_arxiv2301.07021.pdf
+	bringmann_kane_pujahari_2020_moments_trace_frobenius_arithmetic_progressions_arxiv2010.15325.pdf
+	bringmann_kane_pujahari_2021_odd_moments_trace_frobenius_arxiv2112.08205.pdf
+	brouwer_martin_2021_triple_intersection_numbers_paley_arxiv2109.03654.pdf
+	brouwer_martin_2021_triple_intersection_numbers_paley_arxiv2109.03654.txt
+	buchaev_tsfasman_2026_quadratic_residue_patterns_length_4_5_arxiv2607.17418.pdf
+	buchaev_tsfasman_2026_quadratic_residue_patterns_length_4_5_arxiv2607.17418.txt
+	cameron_goethals_seidel_1978_st_andrews_metadata.html
+	carlitz_1956_number_solutions_particular_equation_finite_field.pdf
+	carlitz_1956_number_solutions_particular_equation_finite_field.txt
+legacy/labs/sato_tate_vertical_cliques/referencias/carlitz_1956_scan_pages/
+	carlitz_1956_page_01.png
+	carlitz_1956_page_02.png
+	carlitz_1956_page_03.png
+	carlitz_1956_page_04.png
+	carlitz_1956_page_05.png
+legacy/labs/sato_tate_vertical_cliques/referencias/
+	conrad_2014_quadratic_residue_patterns_modulo_prime.pdf
+	conrad_2014_quadratic_residue_patterns_modulo_prime.txt
+	dawsey_mccarthy_2020_formula_3_6_crop.png
+	dawsey_mccarthy_2020_formulas_3_7_3_11_crop.png
+	dawsey_mccarthy_2020_generalized_paley_complete_subgraphs_arxiv2006.14716.pdf
+	dawsey_mccarthy_2020_generalized_paley_complete_subgraphs_arxiv2006.14716.txt
+	dawsey_mccarthy_2020_p7_formula_3_6.png
+	dawsey_mccarthy_2020_p7_formula_3_6_700dpi.png
+	dawsey_mccarthy_2021_hypergeometric_functions_modular_forms_arxiv2101.06303.pdf
+	evans_publications_ucsd_2026-07-23.html
+	evans_pulham_sheehan_1981_complete_subgraphs_pulham.pdf
+	evans_pulham_sheehan_1981_complete_subgraphs_pulham.txt
+	fuselier_2007_hypergeometric_finite_fields_modular_forms_elliptic_curves.pdf
+	fuselier_2007_hypergeometric_finite_fields_modular_forms_elliptic_curves.txt
+	greene_1987_hypergeometric_functions_finite_fields.pdf
+	greene_1987_hypergeometric_functions_finite_fields.txt
+	greene_1987_p83_corollary_3_14.png
+	greene_1987_p84_theorem_3_15.png
+	greene_1987_p90_theorem_4_9.png
+	greene_1987_p97_theorem_4_37.png
+	greene_1987_theorems_3_15_3_20-09.png
+	greene_1987_theorems_3_15_3_20-10.png
+	katre_rajwade_1985_complete_cyclotomic_problem_prime_modulus.pdf
+	katre_rajwade_1985_complete_cyclotomic_problem_prime_modulus.txt
+legacy/labs/sato_tate_vertical_cliques/referencias/katre_rajwade_1985_scan_pages/
+	katre_rajwade_1985_complete_cyclotomic_problem_prime_modulus_page_01.png
+	katre_rajwade_1985_complete_cyclotomic_problem_prime_modulus_page_02.png
+	katre_rajwade_1985_complete_cyclotomic_problem_prime_modulus_page_03.png
+	katre_rajwade_1985_complete_cyclotomic_problem_prime_modulus_page_04.png
+	katre_rajwade_1985_complete_cyclotomic_problem_prime_modulus_page_05.png
+	katre_rajwade_1985_complete_cyclotomic_problem_prime_modulus_page_06.png
+	katre_rajwade_1985_complete_cyclotomic_problem_prime_modulus_page_07.png
+	katre_rajwade_1985_complete_cyclotomic_problem_prime_modulus_page_08.png
+	katre_rajwade_1985_complete_cyclotomic_problem_prime_modulus_page_09.png
+legacy/labs/sato_tate_vertical_cliques/referencias/katre_rajwade_1987_scan_pages/
+	katre_rajwade_1987_sign_ambiguity_cyclotomic_order4_jacobsthal_page_01.png
+	katre_rajwade_1987_sign_ambiguity_cyclotomic_order4_jacobsthal_page_02.png
+	katre_rajwade_1987_sign_ambiguity_cyclotomic_order4_jacobsthal_page_03.png
+	katre_rajwade_1987_sign_ambiguity_cyclotomic_order4_jacobsthal_page_04.png
+	katre_rajwade_1987_sign_ambiguity_cyclotomic_order4_jacobsthal_page_05.png
+	katre_rajwade_1987_sign_ambiguity_cyclotomic_order4_jacobsthal_page_06.png
+	katre_rajwade_1987_sign_ambiguity_cyclotomic_order4_jacobsthal_page_07.png
+	katre_rajwade_1987_sign_ambiguity_cyclotomic_order4_jacobsthal_page_08.png
+	katre_rajwade_1987_sign_ambiguity_cyclotomic_order4_jacobsthal_page_09.png
+	katre_rajwade_1987_sign_ambiguity_cyclotomic_order4_jacobsthal_page_10.png
+	katre_rajwade_1987_sign_ambiguity_cyclotomic_order4_jacobsthal_page_11.png
+legacy/labs/sato_tate_vertical_cliques/referencias/
+	katre_rajwade_1987_sign_ambiguity_cyclotomic_order4_jacobsthal.pdf
+	katre_rajwade_1987_sign_ambiguity_cyclotomic_order4_jacobsthal.txt
+	kiritchenko_tsfasman_vladuts_zakharevich_2025_quadratic_residue_patterns_k3_arxiv2403.16326.pdf
+	kiritchenko_tsfasman_vladuts_zakharevich_2025_quadratic_residue_patterns_k3_arxiv2403.16326.txt
+	kovacikova_2018_induced_subgraphs_srg_arxiv1812.05353.pdf
+	kovacikova_2018_induced_subgraphs_srg_arxiv1812.05353.txt
+	kunisky_yu_2023_sos_lower_bound_paley_clique.pdf
+	mccarthy_springfield_2024_hypergeometric_orbits_generalized_paley.pdf
+	mccarthy_springfield_2024_hypergeometric_orbits_generalized_paley.txt
+	parnami_agrawal_rajwade_1982_jacobi_sums_cyclotomic_numbers.pdf
+	parnami_agrawal_rajwade_1982_jacobi_sums_cyclotomic_numbers.txt
+legacy/labs/sato_tate_vertical_cliques/referencias/parnami_agrawal_rajwade_1982_scan_pages/
+	parnami_agrawal_rajwade_1982_jacobi_sums_cyclotomic_numbers_page_01.png
+	parnami_agrawal_rajwade_1982_jacobi_sums_cyclotomic_numbers_page_02.png
+	parnami_agrawal_rajwade_1982_jacobi_sums_cyclotomic_numbers_page_03.png
+	parnami_agrawal_rajwade_1982_jacobi_sums_cyclotomic_numbers_page_04.png
+	parnami_agrawal_rajwade_1982_jacobi_sums_cyclotomic_numbers_page_05.png
+	parnami_agrawal_rajwade_1982_jacobi_sums_cyclotomic_numbers_page_06.png
+	parnami_agrawal_rajwade_1982_jacobi_sums_cyclotomic_numbers_page_07.png
+legacy/labs/sato_tate_vertical_cliques/referencias/
+	pech_2014_highly_regular_strongly_regular_graphs_arxiv1404.7716.pdf
+	pech_2014_highly_regular_strongly_regular_graphs_arxiv1404.7716.txt
+	reichard_2014_srg_7_vertex_condition_arxiv1401.6816.pdf
+	reichard_2014_srg_7_vertex_condition_arxiv1401.6816.txt
+	yip_2020_clique_number_paley_prime_power_arxiv2004.01175.pdf
+legacy/labs/sato_tate_vertical_cliques/resultados/
+	ajuste_quinticas_tamanho48_remanescentes_c4_gamma.csv
+	analise_classes_suporte_t5_linear.txt
+	analise_defeito_r5_r4_por_razao_cruzada.txt
+	analise_expansao_c3_gamma_monomios.txt
+	analise_grupos_monomios_vs_t5.txt
+	analise_kernel_quartico_legendre.txt
+	analise_monomios_individuais_vs_t5.txt
+	analise_monomios_pares_residuais.txt
+	analise_orbitas_15_monomios_t5.txt
+	analise_orbitas_21_corretivos.txt
+	analise_orbitas_t5_vs_formula.txt
+	auditoria_ND_para_identidade_transformada.txt
+	auditoria_ST5_36_monomios.txt
+	auditoria_acesso_dickson_1935_t_d.txt
+	auditoria_agregada_10_50.txt
+	auditoria_agregada_11.txt
+	auditoria_agregada_12.txt
+	auditoria_agregada_12_orbitas_risco.txt
+	auditoria_agregada_20_40.txt
+	auditoria_agregada_22.txt
+	auditoria_agregada_30.txt
+	auditoria_agregada_32.txt
+	auditoria_agregada_41.txt
+	auditoria_agregada_51.txt
+	auditoria_agregada_l0_21_31.txt
+	auditoria_agregada_saldo_v12.txt
+	auditoria_agregada_triangulo_bordas.txt
+	auditoria_agregados_corrigidos_triviais.txt
+	auditoria_ajuste_quinticas_tamanho48_remanescentes_c4_gamma.txt
+	auditoria_bloco_quadratico_total_c4_gamma.txt
+	auditoria_bloco_quartico_total_c4_gamma.txt
+	auditoria_bloco_sextico_total_c4_gamma.txt
+	auditoria_busca_dickson_1935_cicotomia_ordem5.txt
+	auditoria_busca_formula_k4_g2q.txt
+	auditoria_busca_termos_sem_notacao_k4_g2q.txt
+	auditoria_cadeia_global_512_residuais_fechados.txt
+	auditoria_cancelamento_grau7_grau8_multi_primos.txt
+	auditoria_cancelamento_grau8_cauda_p41.txt
+	auditoria_classificacao_cubica_c4_gamma.txt
+	auditoria_classificacao_quadratica_c4_gamma.txt
+	auditoria_classificacao_quartica_c4_gamma.txt
+	auditoria_classificacao_quintica_c4_gamma.txt
+	auditoria_classificacao_setima_c4_gamma.txt
+	auditoria_classificacao_sextica_c4_gamma.txt
+	auditoria_congruencia_contagens_padroes_e7_e8.txt
+	auditoria_consolidacao_diagnostico_setimo_por_tamanhos.txt
+	auditoria_consolidacao_precedencia_k5_c3_t5.txt
+	auditoria_constancia_orbital_p41_sem_baseline_grau7.txt
+	auditoria_contabilidade_21_corretivos.txt
+	auditoria_contrato_indices_xk_c6_w3.txt
+	auditoria_definicao_3_10_U.txt
+	auditoria_diagnostico_estrato_c4_zero_residuo_ge6.txt
+	auditoria_diagnostico_quinticas_tamanho48_c4_gamma.txt
+	auditoria_diagnostico_setimas_tamanho12_c4_gamma.txt
+	auditoria_diagnostico_setimas_tamanho24_c4_gamma.txt
+	auditoria_diagnostico_setimas_tamanho48_c4_gamma.txt
+	auditoria_diagnostico_setimas_tamanho8_c4_gamma.txt
+	auditoria_diagnostico_sexticas_pequenas_c4_gamma.txt
+	auditoria_diagnostico_sexticas_tamanho12_c4_gamma.txt
+	auditoria_diagnostico_sexticas_tamanho24_c4_gamma.txt
+	auditoria_diagnostico_sexticas_tamanho48_c4_gamma.txt
+	auditoria_falha_p41_sem_baseline_grau7.txt
+	auditoria_fatores_finos_R_ge7.txt
+	auditoria_fatores_residuo_ge3_c4_gamma.txt
+	auditoria_fatores_residuo_ge4_c4_gamma.txt
+	auditoria_fatores_residuo_ge5_c4_gamma.txt
+	auditoria_fatores_residuo_ge6_c4_gamma.txt
+	auditoria_fechamento_par_residual_grande.txt
+	auditoria_fechamento_r5_r4_par_residual.txt
+	auditoria_fibras_discriminante_AB.txt
+	auditoria_formulas_cubicas_tamanho12_c4_gamma.txt
+	auditoria_formulas_cubicas_tamanho24_c4_gamma.txt
+	auditoria_formulas_cubicas_tamanho48_c4_gamma.txt
+	auditoria_formulas_quadraticas_ancoradas_c4_gamma.txt
+	auditoria_formulas_quadraticas_internas_c4_gamma.txt
+	auditoria_formulas_quarticas_tamanho12_c4_gamma.txt
+	auditoria_formulas_quarticas_tamanho24_c4_gamma.txt
+	auditoria_formulas_quarticas_tamanho48_c4_gamma.txt
+	auditoria_gates_c6_w3.txt
+	auditoria_identidade_transformada_para_U.txt
+	auditoria_incidencia_k5_fator_40.txt
+	auditoria_incidencia_k6_fator_60.txt
+	auditoria_k4_g2q_equivalencia_k5.txt
+	auditoria_mapa_complemento_512_final.txt
+	auditoria_mapa_complemento_512_v10.txt
+	auditoria_mapa_complemento_512_v11.txt
+	auditoria_mapa_complemento_512_v12.txt
+	auditoria_mapa_complemento_512_v2.txt
+	auditoria_mapa_complemento_512_v3.txt
+	auditoria_mapa_complemento_512_v4.txt
+	auditoria_mapa_complemento_512_v5.txt
+	auditoria_mapa_complemento_512_v6.txt
+	auditoria_mapa_complemento_512_v7.txt
+	auditoria_mapa_complemento_512_v8.txt
+	auditoria_mapa_complemento_512_v9.txt
+	auditoria_mask511_completa.txt
+	auditoria_metrica_nao_t5_anomalia_mod7.txt
+	auditoria_momentos_lineares_av.txt
+	auditoria_monomios_t5_g1_g2.txt
+	auditoria_monomios_t5_g3.txt
+	auditoria_normalizacao_externa_01ef.txt
+	auditoria_normalizacao_global_s512_k5.txt
+	auditoria_normalizacao_global_s512_k5_v2.txt
+	auditoria_nucleo_excepcional_pesos_W_lambda.txt
+	auditoria_nucleos_lineares_zero_par_grande.txt
+	auditoria_nucleos_quadraticos_zero_par_grande.txt
+	auditoria_nucleos_residuais_grau2_par_grande.txt
+	auditoria_orbita_41_o01.txt
+	auditoria_orbita_61_u_final.txt
+	auditoria_orbita_quadratica_l0_o03.txt
+	auditoria_orbitas_10_50_extremos.txt
+	auditoria_orbitas_11_lineares.txt
+	auditoria_orbitas_11_quadraticas.txt
+	auditoria_orbitas_12_12p48.txt
+	auditoria_orbitas_12_3p21.txt
+	auditoria_orbitas_12p48_l0.txt
+	auditoria_orbitas_20_40_12p48.txt
+	auditoria_orbitas_20_40_quadraticas.txt
+	auditoria_orbitas_22_12p48.txt
+	auditoria_orbitas_22_lineares_finais.txt
+	auditoria_orbitas_22_quadraticas.txt
+	auditoria_orbitas_30_12p48.txt
+	auditoria_orbitas_30_pequenas.txt
+	auditoria_orbitas_32_6p42.txt
+	auditoria_orbitas_32_menos24_menos12u.txt
+	auditoria_orbitas_32_pequenas.txt
+	auditoria_orbitas_40_3p21.txt
+	auditoria_orbitas_41_lineares.txt
+	auditoria_orbitas_41_menos24_menos12u.txt
+	auditoria_orbitas_4_2_bloco_p7.txt
+	auditoria_orbitas_4_2_polinomiais_restantes.txt
+	auditoria_orbitas_4_2_u_restantes.txt
+	auditoria_orbitas_51_6p42.txt
+	auditoria_orbitas_51_menos12_menos6u.txt
+	auditoria_orbitas_5_3_479_495.txt
+	auditoria_orbitas_6p24_l0.txt
+	auditoria_orbitas_6p42_l0.txt
+	auditoria_orbitas_constantes_l0.txt
+	auditoria_orbitas_finais_e_bloco_cubico_total_c4_gamma.txt
+	auditoria_orbitas_menos12_menos6u_triangulo_bordas.txt
+	auditoria_orbitas_pequenas_e_bloco_quintico_total_c4_gamma.txt
+	auditoria_orbitas_polinomiais_saldo_v12.txt
+	auditoria_orbitas_polinomiais_triangulo_bordas.txt
+	auditoria_orbitas_unitarias_triangulo_bordas.txt
+	auditoria_par_residual_pequeno_s4_s5.txt
+	auditoria_pesos_W_lambda_cubico_representante.txt
+	auditoria_pesos_W_lambda_outros_cubicos.txt
+	auditoria_plano_precedencia_final_k5_c3_t5.txt
+	auditoria_prefixo_cubico_c4_gamma.txt
+	auditoria_prefixo_polinomial_c4_gamma.txt
+	auditoria_prefixo_quartico_c4_gamma.txt
+	auditoria_prefixo_quintico_c4_gamma.txt
+	auditoria_primeiro_termo_constante_c4_gamma.txt
+	auditoria_promocao_s512_c3_k5.txt
+	auditoria_quinticas_tamanho12_c4_gamma.txt
+	auditoria_quinticas_tamanho24_c4_gamma.txt
+	auditoria_reparametrizacao_R_ge7_pmenos5.txt
+	auditoria_s512_base_ciclotomica_ordem20.txt
+	auditoria_saldo_v12_11_masks_formulas.txt
+	auditoria_selberg_total_para_AB.txt
+	auditoria_somas_duplas_kernel_x.txt
+	auditoria_split_irred_selberg_j.txt
+	auditoria_subtotal_cubico_fechado_c4_gamma.txt
+	auditoria_subtotal_quartico_48_24_c4_gamma.txt
+	auditoria_subtotal_quintico_48_24_12_c4_gamma.txt
+	auditoria_subtotal_quintico_48_24_c4_gamma.txt
+	auditoria_subtotal_quintico_tamanho48_c4_gamma.txt
+	auditoria_subtotal_sextico_48_24_12_c4_gamma.txt
+	auditoria_subtotal_sextico_48_24_c4_gamma.txt
+	auditoria_subtotal_sextico_tamanho24_c4_gamma.txt
+	auditoria_subtotal_sextico_tamanho48_c4_gamma.txt
+	auditoria_termos_lineares_c4_gamma.txt
+	auditoria_traco_quartico_pesos_W_lambda.txt
+	auditoria_transcricao_dickson_1935_composite_e20.txt
+	auditoria_transcricao_katre_rajwade_1985_ordem5.txt
+	auditoria_varredura_citacoes_ablmp_k4_g2q.txt
+	auditoria_vetor_dominante_sem_baseline_grau7.txt
+	auditoria_vetores_recorrentes_sem_baseline_grau7.txt
+	bloco_sextico_total_c4_gamma.csv
+	cancelamento_grau7_grau8_multi_primos.csv
+	cancelamento_por_grau_p41.csv
+	checagem_A_nucleos_x_vs_u.txt
+	classificacao_classes_suporte_t5_linear.txt
+	classificacao_cubica_c4_gamma.csv
+	classificacao_excecoes_agregados_e7.csv
+	classificacao_excecoes_agregados_e7.txt
+	classificacao_excecoes_agregados_e7_padroes.csv
+	classificacao_quartica_c4_gamma.csv
+	classificacao_quintica_c4_gamma.csv
+	classificacao_setima_c4_gamma.csv
+	classificacao_sextica_c4_gamma.csv
+	componentes_soma_dupla_kernel_x.txt
+	congruencia_contagens_padroes_e7_e8.csv
+	consolidacao_diagnostico_setimo_por_tamanhos.csv
+	constancia_orbital_p41_sem_baseline_grau7.csv
+	contra_auditoria_p61_e7_e8.txt
+	contra_auditoria_p61_e7_e8_padroes.csv
+	decomposicao_nucleos_x_par_grande.txt
+	detector_tautologia_w3.txt
+	diagnostico_estrato_c4_zero_residuo_ge6.csv
+	diagnostico_nucleos_residuais_grau34.txt
+	diagnostico_quinticas_tamanho48_c4_gamma.csv
+	diagnostico_setimas_tamanho12_c4_gamma.csv
+	diagnostico_setimas_tamanho24_c4_gamma.csv
+	diagnostico_setimas_tamanho48_c4_gamma.csv
+	diagnostico_setimas_tamanho8_c4_gamma.csv
+	diagnostico_sexticas_pequenas_c4_gamma.csv
+	diagnostico_sexticas_tamanho12_c4_gamma.csv
+	diagnostico_sexticas_tamanho24_c4_gamma.csv
+	diagnostico_sexticas_tamanho48_c4_gamma.csv
+	diagnostico_traco_cubico_representante_legendre.txt
+	diagnostico_tracos_completos_grau34.txt
+	e7_e8_por_padroes.csv
+	estrutura_par_residual_grande_wedges_arvores.txt
+	expansao_afim_par_grande_compacto.txt
+	explicacao_elementar_e7_e8_por_padroes.txt
+	explicacao_soma_positiva_produto_sinais.csv
+	explicacao_soma_positiva_produto_sinais.txt
+	extracao_carlitz_scan_pages.txt
+	extracao_katre_rajwade_1985_scan_pages.txt
+	extracao_katre_rajwade_1987_scan_pages.txt
+	extracao_parnami_agrawal_rajwade_1982_scan_pages.txt
+	falha_p41_por_familia_grau7.csv
+	fatores_finos_R_ge7.csv
+	fatores_residuo_ge3_c4_gamma.csv
+	fatores_residuo_ge4_c4_gamma.csv
+	fatores_residuo_ge5_c4_gamma.csv
+	fatores_residuo_ge6_c4_gamma.csv
+	formulas_quinticas_tamanho12_c4_gamma.csv
+	formulas_quinticas_tamanho24_c4_gamma.csv
+	granular_p97_estratos_sinais.csv
+	granular_p97_estratos_sinais.txt
+	identidade_linear_tipos_residuais_paley.txt
+	mapa_estratos_nao_globais_s1_309.csv
+	mapa_estratos_nao_globais_s1_309.txt
+	mapa_maquinas_complemento_512.txt
+	normalizacao_afim_par_grande_compacto.txt
+	orbitas_anharmonicas_uv_par_grande.txt
+	orbitas_pequenas_e_bloco_quintico_total_c4_gamma.csv
+	orbitas_s3_uv_par_grande.txt
+	parametrizacao_classe_razao_cruzada_r5_r4.txt
+	parametrizacao_uv_par_grande_compacto.txt
+	parametro_legendre_kernel_quartico.txt
+	prefixo_cubico_c4_gamma.csv
+	prefixo_polinomial_c4_gamma.csv
+	prefixo_quartico_c4_gamma.csv
+	prefixo_quintico_c4_gamma.csv
+	produto_global_primeiro_c4_nao_zero.csv
+	produto_global_primeiro_c4_nao_zero.txt
+	red_team_cancelamentos_residuais_t5_linear.txt
+	red_team_decomposicao_nucleos_x_par_grande.txt
+	red_team_e7_e8_padroes_primos_maiores.csv
+	red_team_e7_e8_padroes_primos_maiores.txt
+	red_team_e7_e8_padroes_primos_maiores_resumo.csv
+	red_team_gamma_srg.txt
+	red_team_identidades_residuais_srg.txt
+	red_team_mod7_t5_residual.txt
+	red_team_normalizacao_c5.txt
+	red_team_normalizacao_s512_c3_gamma.txt
+	red_team_p41_orbitas_setimas_sem_baseline.csv
+	red_team_p41_orbitas_setimas_sem_baseline.txt
+	red_team_prova_local_r5_r4.txt
+	red_team_prova_r5_r4_legendre.txt
+	red_team_selberg_split_vs_full.txt
+	reducao_nucleo_A_kernel_x.txt
+	reducao_soma_dupla_lambda_quartica.txt
+	reducao_tracos_nucleos_residuais_grau34.txt
+	refino_assinatura_11.txt
+	refino_assinatura_12.txt
+	refino_assinatura_22.txt
+	refino_assinatura_30.txt
+	refino_assinatura_32.txt
+	refino_assinatura_51.txt
+	refino_bordas_puras_20_40.txt
+	refino_extremos_10_50.txt
+	refino_l0_assinatura_41.txt
+	refino_l0_assinaturas_21_31.txt
+	refino_orbitas_risco_complemento.txt
+	refino_orbitas_triangulo_bordas.txt
+	refino_saldo_v12_11_masks.txt
+	reparametrizacao_R_ge7_pmenos5.csv
+	soma_w_legendre_lambda.txt
+	subtotal_quintico_48_24_12_c4_gamma.csv
+	subtotal_quintico_48_24_c4_gamma.csv
+	subtotal_quintico_tamanho48_c4_gamma.csv
+	subtotal_sextico_48_24_12_c4_gamma.csv
+	subtotal_sextico_48_24_c4_gamma.csv
+	subtotal_sextico_tamanho24_c4_gamma.csv
+	subtotal_sextico_tamanho48_c4_gamma.csv
+	tabela_bruta_c4_gamma_k6.csv
+	tabela_bruta_c4_gamma_k6.txt
+	validacao_3f2_especial_sublema_U.txt
+	validacao_3f2_sublema_U_v2.txt
+	validacao_ND_legendre_transform.txt
+	validacao_Qp_superficie_legendre.txt
+	validacao_appell_para_greene_2f1.txt
+	validacao_bloco_t5_assinaturas.txt
+	validacao_bordas_diagonais_01ef_t5.txt
+	validacao_c3_c4_character_expansion.txt
+	validacao_c3_c4_character_sums.txt
+	validacao_c3_gamma_ciclotomica.txt
+	validacao_cancelamentos_residuais_paley.txt
+	validacao_carlitz_1956_equacao_diagonal.txt
+	validacao_classe_vertical_01ef.txt
+	validacao_colisoes_3f2_U_fronteira.txt
+	validacao_composicao_j_2u_end_to_end.txt
+	validacao_conjugacao_termos_A.txt
+	validacao_decomposicao_fase_UA.txt
+	validacao_decomposicao_split_irred_selberg_j.txt
+	validacao_dupla_contagem_t5_linear_tipos.txt
+	validacao_eps_1981_k4_por_aresta.txt
+	validacao_expansao_caracteres_t5_linear.txt
+	validacao_expansao_ortogonal_sumVA.txt
+	validacao_fibras_discriminante_selberg_ab.txt
+	validacao_grupo_afim_15_monomios_t5.txt
+	validacao_grupo_conjugacao_soma_A.txt
+	validacao_identidade_j_2u.txt
+	validacao_identidade_transformada_dixon_jacobi.txt
+	validacao_involucao_soma_A.txt
+	validacao_irregularidade_gamma_vs_kovacikova.txt
+	validacao_j_quartic_jacobi.txt
+	validacao_j_vs_phi2_p2.txt
+	validacao_katre_rajwade_ordem4.txt
+	validacao_kovacikova_parametros_paley.txt
+	validacao_momento_cubico_global_VA.txt
+	validacao_momentos_legendre_c5.txt
+	validacao_normalizacao_jacobi_quartica_A_mod4.txt
+	validacao_orbitas_3f2.txt
+	validacao_orbitas_par_misto_MA.txt
+	validacao_parametrizacao_trig_orbital_VA.txt
+	validacao_parnami_aij_jacobi.txt
+	validacao_perfil_valores_orbitas_A.txt
+	validacao_ponte_quartica_global_j.txt
+	validacao_red_team_ponte_global_j.txt
+	validacao_red_team_soma_A_nao_esparsa.txt
+	validacao_reducao_afim_01ef_t5.txt
+	validacao_reducao_afim_s4_s5.txt
+	validacao_reducao_multiplicativa_Ht.txt
+	validacao_reducao_torica_sumVA.txt
+	validacao_reducao_total_selberg_por_ab.txt
+	validacao_reflexao_gauss_mixed_pair_UA.txt
+	validacao_reparam_appell_sublema_U.txt
+	validacao_reparam_orbita_corretiva_1.txt
+	validacao_reparam_orbita_corretiva_2.txt
+	validacao_reparam_orbita_corretiva_3.txt
+	validacao_reparam_orbita_corretiva_4.txt
+	validacao_reparam_orbita_corretiva_5.txt
+	validacao_rota_dixon_3f2_U.txt
+	validacao_rota_fourier_ponte_j.txt
+	validacao_rrrrr_vs_k5.txt
+	validacao_simplificacao_UA_por_gauss.txt
+	validacao_sublema_excepcionais_T1_Tchi.txt
+	validacao_sublema_selberg_dixon_j.txt
+	validacao_transformacao_linear_kovacikova_paley.txt
+	validacao_unidade_fase_ReTA.txt
+	vetor_dominante_sem_baseline_grau7.csv
+	vetores_recorrentes_sem_baseline_grau7.csv
+legacy/labs/sato_tate_vertical_cliques/teorias/
+	ajuste_quinticas_tamanho48_remanescentes_c4_gamma_v1.md
+	analise_pares_residuais_character_sums_v1_beta.md
+	auditoria_ND_para_identidade_transformada_v1.md
+	auditoria_agregados_corrigidos_triviais_v1.md
+	auditoria_beta_fronteira_degenerada_3f2_U_v1.md
+	auditoria_beta_rota_dixon_greene_v1.md
+	auditoria_cancelamento_grau7_grau8_multi_primos_v1.md
+	auditoria_cancelamento_grau8_cauda_p41_v1.md
+	auditoria_congruencia_contagens_padroes_e7_e8_v1.md
+	auditoria_constancia_orbital_p41_sem_baseline_grau7_v1.md
+	auditoria_falha_p41_sem_baseline_grau7_v1.md
+	auditoria_fibras_discriminante_AB_v1.md
+	auditoria_identidade_transformada_para_U_v1.md
+	auditoria_independente_definicao_3_10_U_v1.md
+	auditoria_promocao_s512_c3_k5_v1.md
+	auditoria_selberg_total_para_AB_v1.md
+	auditoria_split_irred_selberg_j_v1.md
+	auditoria_vetor_dominante_sem_baseline_grau7_v1.md
+	auditoria_vetores_recorrentes_sem_baseline_grau7_v1.md
+	bloco_quadratico_total_c4_gamma_v1.md
+	bloco_quartico_total_c4_gamma_v1.md
+	bloco_sextico_total_c4_gamma_v1.md
+	cadeia_global_512_residuais_fechados_v1.md
+	cancelamentos_residuais_paley_v1_beta.md
+	classe_vertical_01ef_v1_beta.md
+	classes_suporte_t5_linear_v1_beta.md
+	classificacao_classes_suporte_t5_linear_v1_beta.md
+	classificacao_cubica_c4_gamma_v1.md
+	classificacao_excecoes_agregados_e7_v1.md
+	classificacao_quadratica_c4_gamma_v1.md
+	classificacao_quartica_c4_gamma_v1.md
+	classificacao_quintica_c4_gamma_v1.md
+	classificacao_setima_c4_gamma_v1.md
+	classificacao_sextica_c4_gamma_v1.md
+	consolidacao_diagnostico_setimo_por_tamanhos_v1.md
+	consolidacao_fechamento_512_masks_v1.md
+	contra_auditoria_p61_e7_e8_v1.md
+	contrato_indices_xk_c6_w3_v1.md
+	decomposicao_nucleos_x_par_grande_v1_beta.md
+	defeito_r5_r4_razao_cruzada_v1_beta.md
+	derivacao_c3_gamma_ciclotomica_v1_beta.md
+	diagnostico_estrato_c4_zero_residuo_ge6_v1.md
+	diagnostico_nucleos_residuais_grau34_v1_beta.md
+	diagnostico_quinticas_tamanho48_c4_gamma_v1.md
+	diagnostico_setimas_tamanho12_c4_gamma_v1.md
+	diagnostico_setimas_tamanho24_c4_gamma_v1.md
+	diagnostico_setimas_tamanho48_c4_gamma_v1.md
+	diagnostico_setimas_tamanho8_c4_gamma_v1.md
+	diagnostico_sexticas_pequenas_c4_gamma_v1.md
+	diagnostico_sexticas_tamanho12_c4_gamma_v1.md
+	diagnostico_sexticas_tamanho24_c4_gamma_v1.md
+	diagnostico_sexticas_tamanho48_c4_gamma_v1.md
+	diagnostico_traco_cubico_representante_legendre_v1_beta.md
+	diagnostico_tracos_completos_grau34_v1_beta.md
+	dupla_contagem_t5_linear_tipos_v1_beta.md
+	estrutura_par_residual_grande_wedges_arvores_v1_beta.md
+	expansao_afim_par_grande_compacto_v1_beta.md
+	expansao_caracteres_t5_linear_v1_beta.md
+	explicacao_elementar_e7_e8_por_padroes_v1.md
+	explicacao_soma_positiva_produto_sinais_v1.md
+	fatores_finos_R_ge7_c4_gamma_v1.md
+	fatores_residuo_ge3_c4_gamma_v1.md
+	fatores_residuo_ge4_c4_gamma_v1.md
+	fatores_residuo_ge5_c4_gamma_v1.md
+	fatores_residuo_ge6_c4_gamma_v1.md
+	formulas_cubicas_tamanho12_c4_gamma_v1.md
+	formulas_cubicas_tamanho24_c4_gamma_v1.md
+	formulas_cubicas_tamanho48_c4_gamma_v1.md
+	formulas_quadraticas_ancoradas_c4_gamma_v1.md
+	formulas_quadraticas_internas_c4_gamma_v1.md
+	formulas_quarticas_tamanho12_c4_gamma_v1.md
+	formulas_quarticas_tamanho24_c4_gamma_v1.md
+	formulas_quarticas_tamanho48_c4_gamma_v1.md
+	formulas_quinticas_tamanho12_c4_gamma_v1.md
+	formulas_quinticas_tamanho24_c4_gamma_v1.md
+	gates_c6_w3_v1.md
+	granular_p97_estratos_sinais_v1.md
+	identidade_linear_tipos_residuais_paley_v1_beta.md
+	irregularidade_gamma_kovacikova_v1_beta.md
+	kernel_quartico_legendre_v1_beta.md
+	mapa_complemento_512_masks_final_v1.md
+	mapa_complemento_512_masks_v10_beta.md
+	mapa_complemento_512_masks_v11_beta.md
+	mapa_complemento_512_masks_v12_beta.md
+	mapa_complemento_512_masks_v1_beta.md
+	mapa_complemento_512_masks_v2_beta.md
+	mapa_complemento_512_masks_v3_beta.md
+	mapa_complemento_512_masks_v4_beta.md
+	mapa_complemento_512_masks_v5_beta.md
+	mapa_complemento_512_masks_v6_beta.md
+	mapa_complemento_512_masks_v7_beta.md
+	mapa_complemento_512_masks_v8_beta.md
+	mapa_complemento_512_masks_v9_beta.md
+	mapa_estratos_nao_globais_s1_309_v1.md
+	mapa_rrrrr_vs_k5_v1_beta.md
+	normalizacao_afim_par_grande_compacto_v1_beta.md
+	normalizacao_global_s512_c3_gamma_k5_v1.md
+	normalizacao_global_s512_c3_gamma_k5_v2.md
+	orbitas_3f2_mapa_v1_beta.md
+	orbitas_anharmonicas_uv_par_grande_v1_beta.md
+	orbitas_finais_e_bloco_cubico_total_c4_gamma_v1.md
+	orbitas_pequenas_e_bloco_quintico_total_c4_gamma_v1.md
+	orbitas_s3_uv_par_grande_v1_beta.md
+	par_residual_pequeno_s4_s5_v1_beta.md
+	parametrizacao_classe_razao_cruzada_r5_r4_v1_beta.md
+	parametrizacao_uv_par_grande_compacto_v1_beta.md
+	parametro_legendre_kernel_quartico_v1_beta.md
+	parametros_kovacikova_paley_v1_beta.md
+	pivot_e7_produto_global_pos_p97_v1.md
+	ponte_legendre_cliques_v1_beta.md
+	prefixo_cubico_c4_gamma_v1.md
+	prefixo_polinomial_c4_gamma_v1.md
+	prefixo_quartico_c4_gamma_v1.md
+	prefixo_quintico_c4_gamma_v1.md
+	preparacao_c6_w3_bloqueada.md
+	primeiro_termo_constante_c4_gamma_v1.md
+	produto_global_primeiro_c4_nao_zero_v1.md
+	prova_3f2_sublema_U_v2.md
+	prova_ND_para_identidade_transformada_v1.md
+	prova_ST5_36_monomios_v1.md
+	prova_agregada_10_50_v1.md
+	prova_agregada_11_v1.md
+	prova_agregada_12_orbitas_risco_v1.md
+	prova_agregada_12_v1.md
+	prova_agregada_20_40_v1.md
+	prova_agregada_22_v1.md
+	prova_agregada_30_v1.md
+	prova_agregada_32_v1.md
+	prova_agregada_41_v1.md
+	prova_agregada_51_v1.md
+	prova_agregada_l0_21_31_v1.md
+	prova_agregada_saldo_v12_v1.md
+	prova_agregada_triangulo_bordas_v1.md
+	prova_beta_3f2_especial_sublema_U_v1.md
+	prova_beta_3f2_sublema_U_v2.md
+	prova_beta_ND_legendre_v1.md
+	prova_beta_appell_para_greene_2f1_v1.md
+	prova_beta_avaliacao_total_selberg_j_v1.md
+	prova_beta_fibras_discriminante_selberg_j_v1.md
+	prova_beta_identidade_transformada_dixon_jacobi_v1.md
+	prova_beta_j_2u.md
+	prova_beta_lema_global_selberg_dixon_j_v1.md
+	prova_beta_orbitas_corretivas_c3_gamma.md
+	prova_beta_reparam_appell_sublema_U_v1.md
+	prova_beta_split_selberg_j_v1.md
+	prova_composicao_j_2u_v1.md
+	prova_fechamento_par_residual_grande_v1.md
+	prova_fibras_discriminante_AB_v1.md
+	prova_formal_beta_j_2u_v1.md
+	prova_identidade_transformada_para_U_v1.md
+	prova_incidencia_k5_fator_40_v1.md
+	prova_incidencia_k6_fator_60_v1.md
+	prova_mask511_completa_v1.md
+	prova_momentos_lineares_av_v1.md
+	prova_monomios_t5_g1_g2_v1.md
+	prova_monomios_t5_g3_v1.md
+	prova_normalizacao_externa_01ef_v1.md
+	prova_nucleo_A_kernel_x_v1.md
+	prova_nucleo_excepcional_pesos_W_lambda_v1.md
+	prova_nucleos_lineares_zero_par_grande_v1.md
+	prova_nucleos_quadraticos_zero_par_grande_v1.md
+	prova_nucleos_residuais_grau2_par_grande_v1.md
+	prova_orbita_41_o01_v1.md
+	prova_orbita_61_u_final_v1.md
+	prova_orbita_quadratica_l0_o03_v1.md
+	prova_orbitas_10_50_extremos_v1.md
+	prova_orbitas_11_lineares_v1.md
+	prova_orbitas_11_quadraticas_v1.md
+	prova_orbitas_12_12p48_v1.md
+	prova_orbitas_12_3p21_v1.md
+	prova_orbitas_12p48_l0_v1.md
+	prova_orbitas_20_40_12p48_v1.md
+	prova_orbitas_20_40_quadraticas_v1.md
+	prova_orbitas_22_12p48_v1.md
+	prova_orbitas_22_lineares_finais_v1.md
+	prova_orbitas_22_quadraticas_v1.md
+	prova_orbitas_30_12p48_v1.md
+	prova_orbitas_30_pequenas_v1.md
+	prova_orbitas_32_6p42_v1.md
+	prova_orbitas_32_menos24_menos12u_v1.md
+	prova_orbitas_32_pequenas_v1.md
+	prova_orbitas_40_3p21_v1.md
+	prova_orbitas_41_lineares_v1.md
+	prova_orbitas_41_menos24_menos12u_v1.md
+	prova_orbitas_4_2_bloco_p7_v1.md
+	prova_orbitas_4_2_polinomiais_restantes_v1.md
+	prova_orbitas_4_2_u_restantes_v1.md
+	prova_orbitas_51_6p42_v1.md
+	prova_orbitas_51_menos12_menos6u_v1.md
+	prova_orbitas_5_3_479_495_v1.md
+	prova_orbitas_6p24_l0_v1.md
+	prova_orbitas_6p42_l0_v1.md
+	prova_orbitas_constantes_l0_v1.md
+	prova_orbitas_corretivas_21_v1.md
+	prova_orbitas_menos12_menos6u_triangulo_bordas_v1.md
+	prova_orbitas_polinomiais_saldo_v12_v1.md
+	prova_orbitas_polinomiais_triangulo_bordas_v1.md
+	prova_orbitas_unitarias_triangulo_bordas_v1.md
+	prova_pesos_W_lambda_cubico_representante_v1.md
+	prova_pesos_W_lambda_outros_cubicos_v1.md
+	prova_r5_r4_via_legendre_lambda_v1.md
+	prova_r5_r4_via_legendre_lambda_v1_beta.md
+	prova_selberg_total_para_AB_v1.md
+	prova_somas_duplas_kernel_x_v1_beta.md
+	prova_split_irred_selberg_j_v1.md
+	prova_sublema_01ef_t5_v1.md
+	prova_traco_quartico_pesos_W_lambda_v1.md
+	red_team_base_ciclotomica_ordem20_s512_v1_beta.md
+	red_team_decomposicao_nucleos_x_par_grande_v1_beta.md
+	red_team_e7_e8_padroes_primos_maiores_v1.md
+	red_team_p41_orbitas_setimas_sem_baseline_v1.md
+	reducao_afim_s4_s5_v1_beta.md
+	reducao_nucleo_A_kernel_x_v1_beta.md
+	reducao_soma_dupla_lambda_quartica_v1_beta.md
+	reducao_tracos_nucleos_residuais_grau34_v1_beta.md
+	refino_assinatura_11_v1_beta.md
+	refino_assinatura_12_v1_beta.md
+	refino_assinatura_22_v1_beta.md
+	refino_assinatura_30_v1_beta.md
+	refino_assinatura_32_v1_beta.md
+	refino_assinatura_51_v1_beta.md
+	refino_bordas_puras_20_40_v1_beta.md
+	refino_extremos_10_50_v1_beta.md
+	refino_l0_assinatura_41_v1_beta.md
+	refino_l0_assinaturas_21_31_v1_beta.md
+	refino_orbitas_risco_complemento_v1_beta.md
+	refino_orbitas_triangulo_bordas_v1_beta.md
+	refino_saldo_v12_11_masks_v1_beta.md
+	reparametrizacao_R_ge7_pmenos5_v1.md
+	soma_w_legendre_lambda_v1_beta.md
+	subtotal_cubico_fechado_c4_gamma_v1.md
+	subtotal_quartico_48_24_c4_gamma_v1.md
+	subtotal_quintico_48_24_12_c4_gamma_v1.md
+	subtotal_quintico_48_24_c4_gamma_v1.md
+	subtotal_quintico_tamanho48_c4_gamma_v1.md
+	subtotal_sextico_48_24_12_c4_gamma_v1.md
+	subtotal_sextico_48_24_c4_gamma_v1.md
+	subtotal_sextico_tamanho24_c4_gamma_v1.md
+	subtotal_sextico_tamanho48_c4_gamma_v1.md
+	tabela_bruta_c4_gamma_k6_v1.md
+	tabela_camadas_srg_eps_brouwer_lab_v1_beta.md
+	termos_lineares_c4_gamma_v1.md
+	transformacao_linear_kovacikova_paley_v1_beta.md
+legacy/labs/sato_tate_vertical_cliques/validacoes/
+	ajuste_quinticas_tamanho48_remanescentes_c4_gamma.py
+	analise_classes_suporte_t5_linear.py
+	analise_defeito_r5_r4_por_razao_cruzada.py
+	analise_expansao_c3_gamma_monomios.py
+	analise_grupos_monomios_vs_t5.py
+	analise_kernel_quartico_legendre.py
+	analise_monomios_individuais_vs_t5.py
+	analise_monomios_pares_residuais.py
+	analise_orbitas_15_monomios_t5.py
+	analise_orbitas_21_corretivos.py
+	analise_orbitas_t5_vs_formula.py
+	auditoria_ND_para_identidade_transformada.py
+	auditoria_ST5_36_monomios.py
+	auditoria_acesso_dickson_1935_t_d.py
+	auditoria_agregada_10_50.py
+	auditoria_agregada_11.py
+	auditoria_agregada_12.py
+	auditoria_agregada_12_orbitas_risco.py
+	auditoria_agregada_20_40.py
+	auditoria_agregada_22.py
+	auditoria_agregada_30.py
+	auditoria_agregada_32.py
+	auditoria_agregada_41.py
+	auditoria_agregada_51.py
+	auditoria_agregada_l0_21_31.py
+	auditoria_agregada_saldo_v12.py
+	auditoria_agregada_triangulo_bordas.py
+	auditoria_agregados_corrigidos_triviais.py
+	auditoria_bloco_quadratico_total_c4_gamma.py
+	auditoria_bloco_quartico_total_c4_gamma.py
+	auditoria_bloco_sextico_total_c4_gamma.py
+	auditoria_busca_dickson_1935_cicotomia_ordem5.py
+	auditoria_busca_formula_k4_g2q.py
+	auditoria_busca_termos_sem_notacao_k4_g2q.py
+	auditoria_cadeia_global_512_residuais_fechados.py
+	auditoria_cancelamento_grau7_grau8_multi_primos.py
+	auditoria_cancelamento_grau8_cauda_p41.py
+	auditoria_classificacao_cubica_c4_gamma.py
+	auditoria_classificacao_quadratica_c4_gamma.py
+	auditoria_classificacao_quartica_c4_gamma.py
+	auditoria_classificacao_quintica_c4_gamma.py
+	auditoria_classificacao_setima_c4_gamma.py
+	auditoria_classificacao_sextica_c4_gamma.py
+	auditoria_congruencia_contagens_padroes_e7_e8.py
+	auditoria_consolidacao_precedencia_k5_c3_t5.py
+	auditoria_constancia_orbital_p41_sem_baseline_grau7.py
+	auditoria_contabilidade_21_corretivos.py
+	auditoria_contrato_indices_xk_c6_w3.py
+	auditoria_definicao_3_10_U.py
+	auditoria_falha_p41_sem_baseline_grau7.py
+	auditoria_fatores_finos_R_ge7.py
+	auditoria_fatores_residuo_ge3_c4_gamma.py
+	auditoria_fatores_residuo_ge4_c4_gamma.py
+	auditoria_fatores_residuo_ge5_c4_gamma.py
+	auditoria_fatores_residuo_ge6_c4_gamma.py
+	auditoria_fechamento_par_residual_grande.py
+	auditoria_fechamento_r5_r4_par_residual.py
+	auditoria_fibras_discriminante_AB.py
+	auditoria_formulas_cubicas_tamanho12_c4_gamma.py
+	auditoria_formulas_cubicas_tamanho24_c4_gamma.py
+	auditoria_formulas_cubicas_tamanho48_c4_gamma.py
+	auditoria_formulas_quadraticas_ancoradas_c4_gamma.py
+	auditoria_formulas_quadraticas_internas_c4_gamma.py
+	auditoria_formulas_quarticas_tamanho12_c4_gamma.py
+	auditoria_formulas_quarticas_tamanho24_c4_gamma.py
+	auditoria_formulas_quarticas_tamanho48_c4_gamma.py
+	auditoria_gates_c6_w3.py
+	auditoria_identidade_transformada_para_U.py
+	auditoria_incidencia_k5_fator_40.py
+	auditoria_incidencia_k6_fator_60.py
+	auditoria_k4_g2q_equivalencia_k5.py
+	auditoria_mapa_complemento_512_final.py
+	auditoria_mapa_complemento_512_v10.py
+	auditoria_mapa_complemento_512_v11.py
+	auditoria_mapa_complemento_512_v12.py
+	auditoria_mapa_complemento_512_v2.py
+	auditoria_mapa_complemento_512_v3.py
+	auditoria_mapa_complemento_512_v4.py
+	auditoria_mapa_complemento_512_v5.py
+	auditoria_mapa_complemento_512_v6.py
+	auditoria_mapa_complemento_512_v7.py
+	auditoria_mapa_complemento_512_v8.py
+	auditoria_mapa_complemento_512_v9.py
+	auditoria_mask511_completa.py
+	auditoria_metrica_nao_t5_anomalia_mod7.py
+	auditoria_momentos_lineares_av.py
+	auditoria_monomios_t5_g1_g2.py
+	auditoria_monomios_t5_g3.py
+	auditoria_normalizacao_externa_01ef.py
+	auditoria_normalizacao_global_s512_k5.py
+	auditoria_normalizacao_global_s512_k5_v2.py
+	auditoria_nucleo_excepcional_pesos_W_lambda.py
+	auditoria_nucleos_lineares_zero_par_grande.py
+	auditoria_nucleos_quadraticos_zero_par_grande.py
+	auditoria_nucleos_residuais_grau2_par_grande.py
+	auditoria_orbita_41_o01.py
+	auditoria_orbita_61_u_final.py
+	auditoria_orbita_quadratica_l0_o03.py
+	auditoria_orbitas_10_50_extremos.py
+	auditoria_orbitas_11_lineares.py
+	auditoria_orbitas_11_quadraticas.py
+	auditoria_orbitas_12_12p48.py
+	auditoria_orbitas_12_3p21.py
+	auditoria_orbitas_12p48_l0.py
+	auditoria_orbitas_20_40_12p48.py
+	auditoria_orbitas_20_40_quadraticas.py
+	auditoria_orbitas_22_12p48.py
+	auditoria_orbitas_22_lineares_finais.py
+	auditoria_orbitas_22_quadraticas.py
+	auditoria_orbitas_30_12p48.py
+	auditoria_orbitas_30_pequenas.py
+	auditoria_orbitas_32_6p42.py
+	auditoria_orbitas_32_menos24_menos12u.py
+	auditoria_orbitas_32_pequenas.py
+	auditoria_orbitas_40_3p21.py
+	auditoria_orbitas_41_lineares.py
+	auditoria_orbitas_41_menos24_menos12u.py
+	auditoria_orbitas_4_2_bloco_p7.py
+	auditoria_orbitas_4_2_polinomiais_restantes.py
+	auditoria_orbitas_4_2_u_restantes.py
+	auditoria_orbitas_51_6p42.py
+	auditoria_orbitas_51_menos12_menos6u.py
+	auditoria_orbitas_5_3_479_495.py
+	auditoria_orbitas_6p24_l0.py
+	auditoria_orbitas_6p42_l0.py
+	auditoria_orbitas_constantes_l0.py
+	auditoria_orbitas_finais_e_bloco_cubico_total_c4_gamma.py
+	auditoria_orbitas_menos12_menos6u_triangulo_bordas.py
+	auditoria_orbitas_pequenas_e_bloco_quintico_total_c4_gamma.py
+	auditoria_orbitas_polinomiais_saldo_v12.py
+	auditoria_orbitas_polinomiais_triangulo_bordas.py
+	auditoria_orbitas_unitarias_triangulo_bordas.py
+	auditoria_par_residual_pequeno_s4_s5.py
+	auditoria_pesos_W_lambda_cubico_representante.py
+	auditoria_pesos_W_lambda_outros_cubicos.py
+	auditoria_plano_precedencia_final_k5_c3_t5.py
+	auditoria_prefixo_cubico_c4_gamma.py
+	auditoria_prefixo_polinomial_c4_gamma.py
+	auditoria_prefixo_quartico_c4_gamma.py
+	auditoria_prefixo_quintico_c4_gamma.py
+	auditoria_primeiro_termo_constante_c4_gamma.py
+	auditoria_promocao_s512_c3_k5.py
+	auditoria_quinticas_tamanho12_c4_gamma.py
+	auditoria_quinticas_tamanho24_c4_gamma.py
+	auditoria_reparametrizacao_R_ge7_pmenos5.py
+	auditoria_s512_base_ciclotomica_ordem20.py
+	auditoria_saldo_v12_11_masks_formulas.py
+	auditoria_selberg_total_para_AB.py
+	auditoria_somas_duplas_kernel_x.py
+	auditoria_split_irred_selberg_j.py
+	auditoria_subtotal_cubico_fechado_c4_gamma.py
+	auditoria_subtotal_quartico_48_24_c4_gamma.py
+	auditoria_subtotal_quintico_48_24_12_c4_gamma.py
+	auditoria_subtotal_quintico_48_24_c4_gamma.py
+	auditoria_subtotal_quintico_tamanho48_c4_gamma.py
+	auditoria_subtotal_sextico_48_24_12_c4_gamma.py
+	auditoria_subtotal_sextico_48_24_c4_gamma.py
+	auditoria_subtotal_sextico_tamanho24_c4_gamma.py
+	auditoria_subtotal_sextico_tamanho48_c4_gamma.py
+	auditoria_tautologia_c6_resultado.md
+	auditoria_termos_lineares_c4_gamma.py
+	auditoria_traco_quartico_pesos_W_lambda.py
+	auditoria_transcricao_dickson_1935_composite_e20.py
+	auditoria_transcricao_katre_rajwade_1985_ordem5.py
+	auditoria_varredura_citacoes_ablmp_k4_g2q.py
+	auditoria_vetor_dominante_sem_baseline_grau7.py
+	auditoria_vetores_recorrentes_sem_baseline_grau7.py
+	checagem_A_nucleos_x_vs_u.py
+	classificacao_classes_suporte_t5_linear.py
+	classificacao_excecoes_agregados_e7.py
+	componentes_soma_dupla_kernel_x.py
+	consolidacao_diagnostico_setimo_por_tamanhos.py
+	contra_auditoria_p61_e7_e8.py
+	decomposicao_nucleos_x_par_grande.py
+	detector_tautologia_polinomial.js
+	diagnostico_estrato_c4_zero_residuo_ge6.py
+	diagnostico_nucleos_residuais_grau34.py
+	diagnostico_quinticas_tamanho48_c4_gamma.py
+	diagnostico_setimas_tamanho12_c4_gamma.py
+	diagnostico_setimas_tamanho24_c4_gamma.py
+	diagnostico_setimas_tamanho48_c4_gamma.py
+	diagnostico_setimas_tamanho8_c4_gamma.py
+	diagnostico_sexticas_pequenas_c4_gamma.py
+	diagnostico_sexticas_tamanho12_c4_gamma.py
+	diagnostico_sexticas_tamanho24_c4_gamma.py
+	diagnostico_sexticas_tamanho48_c4_gamma.py
+	diagnostico_traco_cubico_representante_legendre.py
+	diagnostico_tracos_completos_grau34.py
+	estrutura_par_residual_grande_wedges_arvores.py
+	expansao_afim_par_grande_compacto.py
+	explicacao_elementar_e7_e8_por_padroes.py
+	explicacao_soma_positiva_produto_sinais.py
+	extrair_carlitz_scan_pages.py
+	granular_p97_estratos_sinais.cpp
+	identidade_linear_tipos_residuais_paley.py
+	mapa_estratos_nao_globais_s1_309.py
+	mapa_maquinas_complemento_512.py
+	normalizacao_afim_par_grande_compacto.py
+	orbitas_anharmonicas_uv_par_grande.py
+	orbitas_s3_uv_par_grande.py
+	parametrizacao_classe_razao_cruzada_r5_r4.py
+	parametrizacao_uv_par_grande_compacto.py
+	parametro_legendre_kernel_quartico.py
+	produto_global_primeiro_c4_nao_zero.py
+	red_team_cancelamentos_residuais_t5_linear.py
+	red_team_decomposicao_nucleos_x_par_grande.py
+	red_team_e7_e8_padroes_primos_maiores.py
+	red_team_gamma_srg.py
+	red_team_identidades_residuais_srg.py
+	red_team_mod7_t5_residual.py
+	red_team_normalizacao_c5.py
+	red_team_normalizacao_s512_c3_gamma.py
+	red_team_p41_orbitas_setimas_sem_baseline.py
+	red_team_prova_local_r5_r4.py
+	red_team_prova_r5_r4_legendre.py
+	red_team_selberg_split_vs_full.py
+	reducao_nucleo_A_kernel_x.py
+	reducao_soma_dupla_lambda_quartica.py
+	reducao_tracos_nucleos_residuais_grau34.py
+	refino_assinatura_11.py
+	refino_assinatura_12.py
+	refino_assinatura_22.py
+	refino_assinatura_30.py
+	refino_assinatura_32.py
+	refino_assinatura_51.py
+	refino_bordas_puras_20_40.py
+	refino_extremos_10_50.py
+	refino_l0_assinatura_41.py
+	refino_l0_assinaturas_21_31.py
+	refino_orbitas_risco_complemento.py
+	refino_orbitas_triangulo_bordas.py
+	refino_saldo_v12_11_masks.py
+	soma_w_legendre_lambda.py
+	tabela_bruta_c4_gamma_k6.py
+	validacao_3f2_especial_sublema_U.py
+	validacao_3f2_sublema_U_v2.py
+	validacao_ND_legendre_transform.py
+	validacao_Qp_superficie_legendre.py
+	validacao_appell_para_greene_2f1.py
+	validacao_bloco_t5_assinaturas.py
+	validacao_bordas_diagonais_01ef_t5.py
+	validacao_c3_c4_character_expansion.py
+	validacao_c3_c4_character_sums.py
+	validacao_c3_gamma_ciclotomica.py
+	validacao_cancelamentos_residuais_paley.py
+	validacao_carlitz_1956_equacao_diagonal.py
+	validacao_classe_vertical_01ef.py
+	validacao_colisoes_3f2_U_fronteira.py
+	validacao_composicao_j_2u_end_to_end.py
+	validacao_conjugacao_termos_A.py
+	validacao_decomposicao_fase_UA.py
+	validacao_decomposicao_split_irred_selberg_j.py
+	validacao_dupla_contagem_t5_linear_tipos.py
+	validacao_eps_1981_k4_por_aresta.py
+	validacao_expansao_caracteres_t5_linear.py
+	validacao_expansao_ortogonal_sumVA.py
+	validacao_fibras_discriminante_selberg_ab.py
+	validacao_grupo_afim_15_monomios_t5.py
+	validacao_grupo_conjugacao_soma_A.py
+	validacao_identidade_j_2u.py
+	validacao_identidade_transformada_dixon_jacobi.py
+	validacao_involucao_soma_A.py
+	validacao_irregularidade_gamma_vs_kovacikova.py
+	validacao_j_quartic_jacobi.py
+	validacao_j_vs_phi2_p2.py
+	validacao_katre_rajwade_ordem4.py
+	validacao_kovacikova_parametros_paley.py
+	validacao_momento_cubico_global_VA.py
+	validacao_momentos_legendre_c5.py
+	validacao_normalizacao_jacobi_quartica_A_mod4.py
+	validacao_orbitas_3f2.py
+	validacao_orbitas_par_misto_MA.py
+	validacao_parametrizacao_trig_orbital_VA.py
+	validacao_parnami_aij_jacobi.py
+	validacao_perfil_valores_orbitas_A.py
+	validacao_ponte_quartica_global_j.py
+	validacao_red_team_ponte_global_j.py
+	validacao_red_team_soma_A_nao_esparsa.py
+	validacao_reducao_afim_01ef_t5.py
+	validacao_reducao_afim_s4_s5.py
+	validacao_reducao_multiplicativa_Ht.py
+	validacao_reducao_torica_sumVA.py
+	validacao_reducao_total_selberg_por_ab.py
+	validacao_reflexao_gauss_mixed_pair_UA.py
+	validacao_reparam_appell_sublema_U.py
+	validacao_reparam_orbita_corretiva_1.py
+	validacao_reparam_orbita_corretiva_2.py
+	validacao_reparam_orbita_corretiva_3.py
+	validacao_reparam_orbita_corretiva_4.py
+	validacao_reparam_orbita_corretiva_5.py
+	validacao_rota_dixon_3f2_U.py
+	validacao_rota_fourier_ponte_j.py
+	validacao_rrrrr_vs_k5.py
+	validacao_simplificacao_UA_por_gauss.py
+	validacao_sublema_excepcionais_T1_Tchi.py
+	validacao_sublema_selberg_dixon_j.py
+	validacao_transformacao_linear_kovacikova_paley.py
+	validacao_unidade_fase_ReTA.py
+legacy/labs/sato_tate_vertical_cliques/w3_langlands/
+	README.md
+legacy/labs/sato_tate_vertical_cliques/w3_langlands/hipoteses/
+	H-001_genus2_a2_governs_W3.md
+	H-002_genus2_a1_sum_governs_W3.md
+	H-003_hecke_spectral_decomposition.md
+	H-004_klingen_eisenstein_decomposition.md
+	H-005_local_arithmetic_restrictions.md
+	H-006_pure_python_siegel_solver.md
+	H-007_nonlinear_moments_decomposition.md
+legacy/labs/sato_tate_vertical_cliques/w3_langlands/
+	langlands_siegel_hecke.md
+legacy/labs/sato_tate_vertical_cliques/w3_langlands/validacoes/
+	compute_genus2_a2.cpp
+	compute_siegel_eigenvalues.py
+	compute_siegel_eigenvalues.sage
+	compute_siegel_eigenvalues_core.cpp
+	convolutions_W3.py
+	cross_terms_only_W3.py
+	cross_validate_15feat.py
+	cross_validate_7feat.py
+	cross_validate_W3.py
+	cross_validate_a1_only.py
+	cross_validate_stepwise.py
+	extend_genus2_dataset.py
+	extract_all_dimensions.py
+	extract_gamma3_table.py
+	extract_gsp_links.py
+	klingen_eisenstein_sieve.py
+	local_restrictions_verifier.py
+	nonlinear_moments_sieve.py
+	stepwise_W3.py
+	verify_ground_truth.py
+	verify_sage_structure.py
+legacy/labs/survey_3_faces_crt/
+	README.md
+	RESUMO.md
+	survey_3_faces_crt.tex
+legacy/labs/unificacao_fine_structure_alpha/
+	README.md
+	validar_acoplamento_alpha_beta.py
+legacy/labs_archive/caminho_B/
+	README.md
+	RESULTADOS_CAMINHO_B.md
+legacy/labs_archive/caminho_B/codigo/
+	analise_oraculo.cu
+	controle_xy.cu
+	extrapolar_xy.cu
+	projecoes_exoticas.cu
+	rayleigh_oraculo.cu
+legacy/labs_archive/ecdlp_orbit_investigation/
+	README.md
+	exp19_alternative_paths_report.md
+	investigacao_orbita_eliptica.md
+	status_2026_05_22.md
+legacy/labs_archive/ramsey_isomorfismo_5v/
+	LOG_PESQUISA.md
+	PREPRINT.md
+	README.md
+	TEOREMA_COMPLETUDE.md
+	preprint.tex
+legacy/labs_archive/ramsey_isomorfismo_5v/src/
+	fractal_wl.py
+	fractal_wl_m8.py
+	generate_constructive.py
+	generate_orderly.py
+	perfect_hash.py
+	perfect_hash_m8.py
+legacy/labs_archive/ramsey_isomorfismo_5v/
+	validacao_e_proximos_passos.md
+legacy/labs_archive/ramsey_paley_clique/
+	ISOMORFISMO_PRIMO_CLIQUE.md
+	LOG_DE_PESQUISA.md
+	RESUMO.md
+legacy/labs_archive/ramsey_paley_clique/data/
+	sigma_star_raw.md
+legacy/labs_archive/ramsey_paley_clique/
+	do_endereco_a_formula.md
+legacy/labs_archive/ramsey_paley_clique/docs/
+	ALGORITMO_EXATO_SOTA.md
+	ALGORITMO_POLINOMIAL.md
+	ANALISE_TEORICA_SOMA_M1.md
+	ANATOMIA_ARVORE_VIVA.md
+	ANATOMIA_GREEDY.md
+	ARXIV_DRAFT.md
+	BURGESS_SIGMA_BOUND.md
+	CINETICA_DE_DECAIMENTO.md
+	CLIQUE_DECAY_ALGORITHM.md
+	CONJECTURA_REPULSAO_FORMAL.md
+	DENSIDADE_SIGMA_STAR.md
+	DO_ENDERECO_A_FORMULA.md
+	FORMULA_C5_FROBENIUS.md
+	GODEL_HASHING_GRAFOS.md
+	HIPOTESES_RAMSEY.md
+	LARGE_SIEVE_QUASE_TODO_P.md
+	LEI_DIMENSIONAL_E_UPDATE.md
+	LEMA_SUBSTITUICAO.md
+	MARTINGALE_POTENCIAL.md
+	ORBITAS_FORMALIZACAO.md
+	ORBITAS_OMEGA_CLIQUES.md
+	OVERLAP_CONCENTRATION.md
+	PADROES_TRANSICAO_PALEY_CLIQUE.md
+	PASCAL_COMBINADIC_GRAFOS.md
+	PONTE_EC_CLIQUES.md
+	PREPRINT_DRAFT.md
+	PROOF_ROADMAP.md
+	PROVA_COMPLETA.md
+	PROVA_OMEGA_LOG_P.md
+	PROVA_P1_P2.md
+	PROVA_SIGMA_EPSILON.md
+	RAMSEY_CONNECTION.md
+	RATIO_REPULSAO.md
+	REFERENCIAS_ALGEBRA_ARITMETICA.md
+	SEGUNDO_MOMENTO.md
+	SOTA_ALGORITMOS_CLIQUE.md
+	TABELA_SIGMA_STAR.md
+	TEOREMA_BRANCHING.md
+	TEOREMA_OVERLAP_BOUND.md
+	UNIFICACAO_BINOMIO_CLIQUE.md
+	WEIL_BOUND_INCONDICIONAL.md
+	WEIL_FIRSTALIVE_BOUND.md
+legacy/labs_archive/ramsey_paley_clique/
+	pascal_combinadic_grafos.md
+	r3_5_N13_s42.json
+	ramsey_3_3_v5.cnf.model
+	ramsey_4_4_v17.cnf.model
+legacy/labs_archive/ramsey_paley_clique/scripts/
+	fast_paley_bk.js
+legacy/labs_archive/ramsey_paley_clique/src/
+	algebraic_representations.cpp
+	av_character_sums.js
+	av_compilation.js
+	av_deep.js
+	av_eigenvalues.js
+	av_structure.js
+	bbmc_decaimento.cpp
+	bbmc_deterministico.cpp
+	benchmark_paley.cpp
+	benchmark_paley_v2.cpp
+	benchmark_random.cpp
+	benchmark_solver_hibrido.cpp
+	c4_corrected.js
+	c4_formula.js
+	c5_ab_44.js
+	c5_all512.js
+	c5_chi_augment.js
+	c5_data_1000.json
+	c5_data_2000.json
+	c5_data_full.json
+	c5_decompose.js
+	c5_def2.js
+	c5_definitive.js
+	c5_deg6_full.js
+	c5_ec_bridge.js
+	c5_ec_bridge2.js
+	c5_eisenstein.js
+	c5_even8.js
+	c5_exact.js
+	c5_ext2000.js
+	c5_extended.js
+	c5_fast.js
+	c5_final.js
+	c5_final_validate.js
+	c5_final_verify.js
+	c5_fit_44.js
+	c5_fitval.js
+	c5_formula.js
+	c5_frobenius_verify.js
+	c5_full_deg4.js
+	c5_full_poly.js
+	c5_full_pu.js
+	c5_fullmodel.js
+	c5_gauss_search.js
+	c5_lsq.js
+	c5_mod8.js
+	c5_model2.js
+	c5_pattern5.js
+	c5_poly_ab.js
+	c5_refit.js
+	c5_residuals.js
+	c5_search.js
+	c5_search_model.js
+	c5_split8_80.js
+	c5_t5_derive.js
+	c5_unified.js
+	c5_validate.js
+	c5_withab.js
+	clique_decay.cpp
+	clique_poly_update.js
+	complexity_analysis.js
+	corrected_scan.cpp
+	curvature_capstone.cpp
+	dimensional_law.js
+	e1_overlap_measurement.js
+	e1b_overlap_refined.js
+	e1c_delta_by_level.js
+	e1d_involution_overlap.js
+	e1e_interorbit_gap.js
+	e1f_corrected_pz.js
+	e1g_rho_extended.js
+	e1h_excess_ratio.js
+	e2_excess_extended.js
+	e2b_cv_excess_verify.js
+	e2c_excess_high_omega.js
+	e2d_excess_huge_primes.js
+	e2e_excess_multiscale.js
+	exoo_cayley_search.cpp
+	frontier_explained.js
+	generate_sat_generic.cpp
+	generate_sat_r55.cpp
+	godel_clique.cpp
+	graph6_pipeline.py
+	higher_moments.cpp
+	ihara_zeta_pnt.cpp
+	isomorfismo_binomio.cpp
+	km_to_target_test.js
+	lovasz_theta_frontier.cpp
+	multivalue_spectrum.cpp
+	omega_algorithm_test.js
+	omega_catalog_v2.js
+	omega_cliff_analysis.js
+	omega_clique_catalog.js
+	omega_construct_strategies.js
+	omega_decay_predict.js
+	omega_decay_v2.js
+	omega_empirical_fast.js
+	omega_greedy_construct.js
+	omega_orbit_structure.js
+	omega_orbit_verify.js
+	omega_p229_verify.js
+	omega_polynomial_algo.js
+	omega_proof_infra.js
+	omega_residual_verify.js
+	omega_sigma_star.js
+	omega_sigma_star_ext.js
+	omega_skip_analysis.js
+	omega_task1_bk500.js
+	omega_task2_large.js
+	p5_investigation.js
+	paley_to_clique_transition.js
+	pattern_search.js
+	perturbation_p41.cpp
+	practical_uses.cpp
+	prime_theorems_refined.cpp
+	prime_theorems_translated.cpp
+	r3_10_anneal.py
+	r3_10_attack.py
+	r3_10_sa2.py
+	r3_10_sat_encoder.js
+	r3_10_sat_fwl.py
+	r3_10_solver.py
+	ramsey_5_5_oraculo.cpp
+	ramsey_generator_cayley_blocks.cpp
+	ramsey_sat_verifier.cpp
+	real_scaling.js
+	reverse_translation.cpp
+	s4_gauss.js
+	s5_analysis.js
+	s5_regression.js
+	simulated_annealing_ramsey.cpp
+	solve_cnfs.py
+	spectral_fingerprint.cpp
+	spectral_oracle.cpp
+	spectral_satisfiability.cpp
+	structure_tracking.js
+	subgraph_anatomy.cpp
+	topological_wheel.cpp
+	triangleramsey-1.1.zip
+legacy/labs_archive/ramsey_paley_clique/src/triangleramsey/triangleramsey-1.1/
+	makefile
+	triangleramsey-manual.txt
+	triangleramsey.c
+	triangleramsey.h
+legacy/labs_archive/ramsey_paley_clique/src/
+	unificacao_3frentes.cpp
+	validacao_total_cinetica.cpp
+	verify_model.cpp
+legacy/labs_archive/relacao_primo_quadrado_avancado/
+	00_Hub_Pesquisa.md
+	01_Rota_Paradoxo_Fatoracao_Bipartida.md
+	02_Rota_Goldbach_Quadratico.md
+	03_Rota_Triangulo_Primorial_Quadrado.md
+	05_Roadmap_Completo_Pesquisa.md
+	06_Rota_Sintese_Combinadica_Grafos.md
+	07_Rota_Unificacao_Draft_beta.md
+	08_Rota_Constante_Hardy_Littlewood.md
+	09_Rota_Conexao_Riemann_Mobius.md
+	10_Rota_Geometria_Pascal_P2.md
+	11_Rota_Fatoracao_Bipartida.md
+	12_Rota_Super_Chebyshev.md
+	13_Rota_Equivalencia_Media_Singular.md
+	14_Rota_Triangulo_Primorial_Damped.md
+	15_Rota_Grande_Sintese_Ponte.md
+	16_Rota_Teorema_Carry_Unico_Kummer.md
+	17_Rota_Teorema_Geral_Carries_Kummer.md
+	18_Rota_Teorema_Carry_Linha_Kummer.md
+	19_Rota_Teorema_Soma_Valoracoes_Kummer.md
+	20_Rota_Teorema_Valoracao_Acumulada_Kummer.md
+	21_Rota_Teorema_Escala_Asintotica_Valoracao_Kummer.md
+	22_Rota_Teorema_Soma_Valoracoes_Central_Kummer.md
+	23_Rota_Teorema_Densidade_Nula_Squarefree_Kummer.md
+	24_Rota_Fatoracao_Central_Kummer_Preprint.md
+	PROXIMOS_PASSOS.md
+legacy/labs_archive/relacao_primo_quadrado_avancado/experiments/
+	01_squarefree_density.py
+	02_additive_singular_series.js
+	03_coprime_graph_spectrum.py
+	04_fft_riemann_squarefree.py
+	05_pascal_mod_p2.py
+	06_central_binomial_factorization.py
+	07_fft_significance.py
+	08_super_chebyshev_bounds.py
+	09_goldbach_singular_series_mean.py
+	10_damped_primorial_triangle.py
+	11_grand_synthesis_bridge.py
+	12_kummer_single_carry.py
+	13_kummer_general_carry.py
+	14_kummer_row_carry.py
+	15_kummer_valuation_sum.py
+	16_kummer_cumulative_valuation.py
+	17_kummer_asymptotic_valuation.py
+	18_kummer_central_valuation_sum.py
+	19_squarefree_binomial_density.py
+	20_coprime_eigenvector_weights.py
+	21_noise_constant_convergence.py
+	22_coprime_spectral_structuring.py
+legacy/labs_archive/relacao_primo_quadrado_avancado/
+	fractal_squarefree.txt
+	generate_plots.py
+legacy/labs_archive/relacao_primo_quadrado_avancado/images/
+	central_binomial_factorization.png
+	coprime_eigenvector_weights.png
+	coprime_spectral_structuring.png
+	damped_primorial_triangle.png
+	fft_power_spectrum.png
+	kummer_asymptotic_valuation.png
+	kummer_central_valuation_sum.png
+	kummer_cumulative_valuation.png
+	kummer_general_carry.png
+	kummer_row_carry.png
+	kummer_single_carry.png
+	kummer_squarefree_binomial_density.png
+	kummer_valuation_sum.png
+	noise_constant_convergence.png
+	sierpinski_quadratico.png
+	spectral_convergence.png
+	squarefree_density.png
+legacy/labs_archive/relacao_primo_quadrado_avancado/outputs/csv/
+	additive_singular_series.csv
+	central_binomial_factorization.csv
+	coprime_eigenvector_weights.csv
+	coprime_graph_spectrum.csv
+	coprime_spectral_structuring.csv
+	damped_primorial_triangle.csv
+	fft_riemann_squarefree.csv
+	goldbach_singular_series_mean.csv
+	grand_synthesis_bridge.csv
+	kummer_asymptotic_valuation.csv
+	kummer_central_valuation_sum.csv
+	kummer_cumulative_valuation.csv
+	kummer_general_carry.csv
+	kummer_row_carry.csv
+	kummer_single_carry.csv
+	kummer_squarefree_binomial_density.csv
+	kummer_valuation_sum.csv
+	noise_constant_convergence.csv
+	pascal_mod_p2.csv
+	squarefree_density.csv
+	super_chebyshev_bounds.csv
+legacy/labs_archive/relacao_primo_quadrado_avancado/outputs/plots/
+	central_binomial_factorization.png
+	coprime_eigenvector_weights.png
+	coprime_spectral_structuring.png
+	damped_primorial_triangle.png
+	fft_power_spectrum.png
+	goldbach_singular_series_mean.png
+	grand_synthesis_bridge.png
+	kummer_asymptotic_valuation.png
+	kummer_central_valuation_sum.png
+	kummer_cumulative_valuation.png
+	kummer_general_carry.png
+	kummer_row_carry.png
+	kummer_single_carry.png
+	kummer_squarefree_binomial_density.png
+	kummer_valuation_sum.png
+	noise_constant_convergence.png
+	sierpinski_quadratico.png
+	spectral_convergence.png
+	squarefree_density.png
+	super_chebyshev_error.png
+legacy/labs_archive/relacao_primo_quadrado_avancado/
+	paper_kummercarries.pdf
+	paper_kummercarries.tex
+	paper_spectralsquarefree.pdf
+	paper_spectralsquarefree.tex
+	redteam_espectral.py
+	redteam_hardy.js
+	riemann_mobius_envelope.txt
+	rota10_sierpinski_quadratico.py
+	rota1_extracao.js
+	rota1_resultados.csv
+	rota2_goldbach.js
+	rota2_resultados.csv
+	rota3_fractal.py
+	rota3_resultados.csv
+	rota3_triangulo.js
+	rota5_espectral.py
+	rota5_resultados.csv
+	rota6_correcao.js
+	rota6_hardy_littlewood.csv
+	rota9_fourier_riemann.py
+	rota9_riemann_mobius.js
+	rota9_riemann_wave.js
+legacy/labs_archive/relacao_primo_quadrado_avancado/scratch/
+	analyze_second_eigenvector.py
+	check_large_n.py
+	check_refined_expansion.py
+	check_systematics.py
+	compare_formula.py
+	coprime_spectral_perturbation.py
+	find_proof_words.py
+	find_valida_words.py
+	inspect_all_links.py
+	inspect_links.py
+	measure_components.py
+	test_constant.py
+legacy/scripts/
+	audit.js
+	validate_registry.js
+lib/
+	legado-cmd.js
+	legado.js
+	pesquisa.js
+	registry-parser.js
+	tabela.js
+./
+	package-lock.json
+	package.json
+	primesieve_src
+public/alpha/
+	alpha.css
+	alpha.html
+	alpha.js
+	app.js
+	index.html
+	styles.css
+public/
+	app.js
+public/dashboard/
+	app.js
+	hilbert_primes.html
+	index.html
+	style.css
+public/
+	espelho_primos.html
+	index.html
+	ondas_primos.html
+	styles.css
+	test_toggle.js
+	visualizacao_erro_analitico.html
+	webgpu_benchmark.html
+research/
+	MANIFESTO.log.md
+	MANIFESTO.md
+research/contexto/manifests/
+	manifesto-montagem.template.log.md
+	manifesto-montagem.template.md
+research/contexto/snapshots/
+	politica.log.md
+	politica.md
+research/entregas/
+	REVISAO-T008-T015.log.md
+	REVISAO-T008-T015.md
+	T-008-c-043.log.md
+	T-008-c-043.md
+	T-009-c-020.log.md
+	T-009-c-020.md
+	T-010-escala.log.md
+	T-010-escala.md
+	T-011-c-097.log.md
+	T-011-c-097.md
+	T-012-w3.log.md
+	T-012-w3.md
+	T-013-detector.log.md
+	T-013-detector.md
+	T-014-retratacoes.log.md
+	T-014-retratacoes.md
+	T-015-f-08.log.md
+	T-015-f-08.md
+	T-024-revisao-critica.log.md
+	T-024-revisao-critica.md
+	T-033-revisao-critica.log.md
+	T-033-revisao-critica.md
+research/evidencias/_templates/
+	evidencia.log.md
+	evidencia.md
+	prova.log.md
+	prova.md
+	reproducao.log.md
+	reproducao.md
+research/evidencias/brain/C-001/
+	evidencia.log.md
+	evidencia.md
+research/evidencias/brain/C-002/
+	evidencia.log.md
+	evidencia.md
+research/evidencias/brain/C-003/
+	evidencia.log.md
+	evidencia.md
+research/evidencias/brain/C-004/
+	evidencia.log.md
+	evidencia.md
+research/evidencias/brain/C-010/
+	evidencia.log.md
+	evidencia.md
+research/evidencias/brain/C-011/
+	evidencia.log.md
+	evidencia.md
+research/evidencias/brain/C-014/
+	evidencia.log.md
+	evidencia.md
+research/evidencias/brain/C-015/
+	evidencia.log.md
+	evidencia.md
+research/evidencias/brain/C-016/
+	evidencia.log.md
+	evidencia.md
+research/evidencias/brain/C-017/
+	evidencia.log.md
+	evidencia.md
+research/evidencias/brain/C-018/
+	evidencia.log.md
+	evidencia.md
+research/evidencias/brain/C-019/
+	evidencia.log.md
+	evidencia.md
+research/evidencias/brain/C-021/
+	evidencia.log.md
+	evidencia.md
+research/evidencias/brain/C-030/
+	evidencia.log.md
+	evidencia.md
+research/evidencias/brain/C-031/
+	evidencia.log.md
+	evidencia.md
+research/evidencias/brain/C-032/
+	evidencia.log.md
+	evidencia.md
+research/evidencias/brain/C-033/
+	evidencia.log.md
+	evidencia.md
+research/evidencias/brain/C-034/
+	evidencia.log.md
+	evidencia.md
+research/evidencias/brain/C-040/
+	evidencia.log.md
+	evidencia.md
+research/evidencias/brain/C-041/
+	evidencia.log.md
+	evidencia.md
+research/evidencias/brain/C-042/
+	evidencia.log.md
+	evidencia.md
+research/evidencias/brain/C-045/
+	evidencia.log.md
+	evidencia.md
+research/evidencias/brain/C-046/
+	evidencia.log.md
+	evidencia.md
+research/evidencias/brain/C-050/
+	evidencia.log.md
+	evidencia.md
+research/evidencias/brain/C-051/
+	evidencia.log.md
+	evidencia.md
+research/evidencias/brain/C-060/
+	evidencia.log.md
+	evidencia.md
+research/evidencias/brain/C-061/
+	evidencia.log.md
+	evidencia.md
+research/evidencias/brain/C-062/
+	evidencia.log.md
+	evidencia.md
+research/evidencias/brain/C-063/
+	evidencia.log.md
+	evidencia.md
+research/evidencias/brain/C-064/
+	evidencia.log.md
+	evidencia.md
+research/evidencias/brain/C-065/
+	evidencia.log.md
+	evidencia.md
+research/evidencias/brain/C-066/
+	evidencia.log.md
+	evidencia.md
+research/evidencias/brain/C-067/
+	evidencia.log.md
+	evidencia.md
+research/evidencias/brain/C-068/
+	evidencia.log.md
+	evidencia.md
+research/evidencias/brain/C-069/
+	evidencia.log.md
+	evidencia.md
+research/evidencias/brain/C-070/
+	evidencia.log.md
+	evidencia.md
+research/evidencias/brain/C-071/
+	evidencia.log.md
+	evidencia.md
+research/evidencias/brain/C-072/
+	evidencia.log.md
+	evidencia.md
+research/evidencias/brain/C-073/
+	evidencia.log.md
+	evidencia.md
+research/evidencias/brain/C-074/
+	evidencia.log.md
+	evidencia.md
+research/evidencias/brain/C-075/
+	evidencia.log.md
+	evidencia.md
+research/evidencias/brain/C-076/
+	evidencia.log.md
+	evidencia.md
+research/evidencias/brain/C-077/
+	evidencia.log.md
+	evidencia.md
+research/evidencias/brain/C-078/
+	evidencia.log.md
+	evidencia.md
+research/evidencias/brain/C-079/
+	evidencia.log.md
+	evidencia.md
+research/evidencias/brain/C-080/
+	evidencia.log.md
+	evidencia.md
+research/evidencias/brain/C-081/
+	evidencia.log.md
+	evidencia.md
+research/evidencias/brain/C-082/
+	evidencia.log.md
+	evidencia.md
+research/evidencias/brain/C-084/
+	evidencia.log.md
+	evidencia.md
+research/evidencias/brain/C-085/
+	evidencia.log.md
+	evidencia.md
+research/evidencias/brain/C-086/
+	evidencia.log.md
+	evidencia.md
+research/evidencias/brain/C-087/
+	evidencia.log.md
+	evidencia.md
+research/evidencias/brain/C-088/
+	evidencia.log.md
+	evidencia.md
+research/evidencias/brain/C-089/
+	evidencia.log.md
+	evidencia.md
+research/evidencias/brain/C-090/
+	evidencia.log.md
+	evidencia.md
+research/evidencias/brain/C-091/
+	evidencia.log.md
+	evidencia.md
+research/evidencias/brain/C-095/
+	evidencia.log.md
+	evidencia.md
+research/evidencias/brain/C-096/
+	evidencia.log.md
+	evidencia.md
+research/evidencias/brain/C-097/
+	evidencia.log.md
+	evidencia.md
+research/evidencias/brain/C-098/
+	evidencia.log.md
+	evidencia.md
+research/evidencias/brain/C-099/
+	evidencia.log.md
+	evidencia.md
+research/evidencias/brain/C-100/
+	evidencia.log.md
+	evidencia.md
+research/evidencias/brain/C-101/
+	evidencia.log.md
+	evidencia.md
+research/evidencias/brain/C-105/
+	evidencia.log.md
+	evidencia.md
+research/evidencias/brain/C-106/
+	evidencia.log.md
+	evidencia.md
+research/evidencias/brain/C-107/
+	evidencia.log.md
+	evidencia.md
+research/evidencias/brain/C-108/
+	evidencia.log.md
+	evidencia.md
+research/evidencias/brain/C-109/
+	evidencia.log.md
+	evidencia.md
+research/evidencias/brain/C-110/
+	evidencia.log.md
+	evidencia.md
+research/evidencias/brain/C-111/
+	evidencia.log.md
+	evidencia.md
+research/evidencias/brain/R-01/
+	retratacao.log.md
+	retratacao.md
+research/evidencias/brain/R-02/
+	retratacao.log.md
+	retratacao.md
+research/evidencias/brain/R-03/
+	retratacao.log.md
+	retratacao.md
+research/evidencias/brain/R-04/
+	retratacao.log.md
+	retratacao.md
+research/evidencias/brain/R-05/
+	retratacao.log.md
+	retratacao.md
+research/evidencias/brain/R-06/
+	retratacao.log.md
+	retratacao.md
+research/evidencias/brain/R-07/
+	retratacao.log.md
+	retratacao.md
+research/evidencias/brain/R-08/
+	retratacao.log.md
+	retratacao.md
+research/evidencias/brain/R-09/
+	retratacao.log.md
+	retratacao.md
+research/evidencias/brain/R-10/
+	retratacao.log.md
+	retratacao.md
+research/evidencias/brain/R-11/
+	retratacao.log.md
+	retratacao.md
+research/evidencias/brain/R-12/
+	retratacao.log.md
+	retratacao.md
+research/evidencias/brain/R-13/
+	retratacao.log.md
+	retratacao.md
+research/evidencias/dados/
+	TO-7-orbitas-residuais.log.md
+	TO-7-orbitas-residuais.md
+research/evidencias/
+	detector-tautologia-v2.js
+research/evidencias/externas/
+	AUD-REGISTRY-79-artefatos.log.md
+	AUD-REGISTRY-79-artefatos.md
+	AUD-ZETA23-impacto-nos-claims.log.md
+	AUD-ZETA23-impacto-nos-claims.md
+	MED-C081-omega-exato-ate-1493.log.md
+	MED-C081-omega-exato-ate-1493.md
+	MED-C093-omega-central-2ln2.log.md
+	MED-C093-omega-central-2ln2.md
+	MED-C108-razao-ate-1e6.log.md
+	MED-C108-razao-ate-1e6.md
+	PREC-C093-item7-xylouris-2007.log.md
+	PREC-C093-item7-xylouris-2007.md
+	ZETA23-anthropic-dois-tercos-linha-critica.log.md
+	ZETA23-anthropic-dois-tercos-linha-critica.md
+research/evidencias/
+	omega-central-binomial.c
+	omega-paley-exato.c
+research/ferramentas/
+	artefatos-aposentados.js
+	auditar-escala.js
+	despertar.js
+	evidencia.js
+	historico.js
+	labs.js
+	lease.js
+	metadata.js
+	migrar.js
+	montar-contexto.js
+	oportunidades.js
+	papeis.js
+	planejar.js
+	preparar-linhagem.js
+	projetar-espinha.js
+	projetar.js
+	propor.js
+	propriedade.js
+	recertificar.js
+	retrospectiva.js
+	revisao-critica.js
+	tarefas.js
+	validar.js
+	zeladoria.js
+research/governanca/
+	DEC-004-autonomia-total.log.md
+	DEC-004-autonomia-total.md
+	DEC-005-quorum-e-um-refutador-mais-um-auditor.log.md
+	DEC-005-quorum-e-um-refutador-mais-um-auditor.md
+	DESPERTAR.log.md
+	DESPERTAR.md
+	FLUXO.log.md
+	FLUXO.md
+	FONTES-E-ESCRITA.log.md
+	FONTES-E-ESCRITA.md
+	PAPEIS.log.md
+	PAPEIS.md
+	PROTOCOLO-DE-CONVIVENCIA.log.md
+	PROTOCOLO-DE-CONVIVENCIA.md
+research/governanca/decisoes/
+	DEC-001-convivencia-controlada.log.md
+	DEC-001-convivencia-controlada.md
+research/governanca/papeis/
+	agente-cientifico.log.md
+	agente-cientifico.md
+research/governanca/papeis/aposentados/
+	montador-contexto.log.md
+	montador-contexto.md
+research/governanca/papeis/
+	curador.log.md
+	curador.md
+	diretor.log.md
+	diretor.md
+	planejador.log.md
+	planejador.md
+	revisor-critico.log.md
+	revisor-critico.md
+	revisor-integrador.log.md
+	revisor-integrador.md
+	zelador.log.md
+	zelador.md
+research/governanca/protocolos/
+	ciclo-tarefa.log.md
+	ciclo-tarefa.md
+	escalada-ao-dono.log.md
+	escalada-ao-dono.md
+	historico-de-arquivo.log.md
+	historico-de-arquivo.md
+	isolamento-aplicacao.log.md
+	isolamento-aplicacao.md
+	melhoria-continua.log.md
+	melhoria-continua.md
+	migracao-entidade.log.md
+	migracao-entidade.md
+	oportunidades.log.md
+	oportunidades.md
+	pulso-da-pesquisa.log.md
+	pulso-da-pesquisa.md
+	revisao-critica.log.md
+	revisao-critica.md
+research/labs/caminho-b/
+	lab.log.md
+	lab.md
+research/labs/crivagem-kummer-altas-dimensoes/
+	lab.log.md
+	lab.md
+research/labs/crivo-tensorial-bridge/
+	lab.log.md
+	lab.md
+research/labs/curvas-elipticas-schoof/
+	lab.log.md
+	lab.md
+research/labs/ecdlp-orbit-investigation/
+	lab.log.md
+	lab.md
+research/labs/generalizacao-espectral-algebrica/
+	lab.log.md
+	lab.md
+research/labs/generalizacao-ruido-central/
+	lab.log.md
+	lab.md
+research/labs/inevitabilidade-estrutural-primos-ramsey/
+	lab.log.md
+	lab.md
+research/labs/informacao-crivo-gaps/
+	lab.log.md
+	lab.md
+research/labs/langlands-geometric-bridge/
+	lab.log.md
+	lab.md
+research/labs/mertens-oscilacao-segunda-ordem/
+	lab.log.md
+	lab.md
+research/labs/p007-lei-parabolica-r3/
+	lab.log.md
+	lab.md
+research/labs/ramsey-isomorfismo-5v/
+	lab.log.md
+	lab.md
+research/labs/ramsey-paley-clique/
+	lab.log.md
+	lab.md
+research/labs/relacao-primo-quadrado-avancado/
+	lab.log.md
+	lab.md
+research/labs/sato-tate-vertical-cliques/
+	lab.log.md
+	lab.md
+research/labs/survey-3-faces-crt/
+	lab.log.md
+	lab.md
+research/labs/unificacao-fine-structure-alpha/
+	lab.log.md
+	lab.md
+research/migracao/
+	ACHADOS-FASE-3.log.md
+	ACHADOS-FASE-3.md
+	AUDITORIA-FASE-2.log.md
+	AUDITORIA-FASE-2.md
+	CRITERIOS-DE-ACEITACAO.log.md
+	CRITERIOS-DE-ACEITACAO.md
+	DEC-002-regra-dos-talvez.log.md
+	DEC-002-regra-dos-talvez.md
+	EQUIVALENCIAS-DE-CAMINHO.log.md
+	EQUIVALENCIAS-DE-CAMINHO.md
+	LABS-ARQUIVADOS.log.md
+	LABS-ARQUIVADOS.md
+	MAPEAMENTO-LEGADO.log.md
+	MAPEAMENTO-LEGADO.md
+	PLANO-BRAIN.log.md
+	PLANO-BRAIN.md
+research/migracao/auditorias/
+	claims-lote1-2026-08-10.log.md
+	claims-lote1-2026-08-10.md
+	claims-lotes2e3-2026-08-11.log.md
+	claims-lotes2e3-2026-08-11.md
+	ctb-preparada-2026-08-05.log.md
+	ctb-preparada-2026-08-05.md
+	ctb-validada-2026-08-05.log.md
+	ctb-validada-2026-08-05.md
+	gea-preparada-2026-08-15.log.md
+	gea-preparada-2026-08-15.md
+	grc-preparada-2026-08-15.log.md
+	grc-preparada-2026-08-15.md
+	inicial-2026-08-04.log.md
+	inicial-2026-08-04.md
+	ipr-validada-2026-08-05.log.md
+	ipr-validada-2026-08-05.md
+	kum-preparada-2026-08-14.log.md
+	kum-preparada-2026-08-14.md
+	mer-validada-2026-08-05.log.md
+	mer-validada-2026-08-05.md
+	stv-s1-preparada-2026-08-15.log.md
+	stv-s1-preparada-2026-08-15.md
+	stv-s3-preparada-2026-08-15.log.md
+	stv-s3-preparada-2026-08-15.md
+	stv-s5-preparada-2026-08-15.log.md
+	stv-s5-preparada-2026-08-15.md
+research/migracao/
+	equivalencias.log.md
+	equivalencias.md
+research/migracao/inventario-bruto/
+	_mecanico.jsonl
+	brain-concluidas-2.jsonl
+	brain-concluidas.jsonl
+	brain-objetivos-2.jsonl
+	brain-pesquisas.jsonl
+	brain-raiz.jsonl
+	brain-shared.jsonl
+	fatia-pequena-manual.jsonl
+	fatia2-manual.jsonl
+	labs-a.jsonl
+	labs-curvas-schoof.jsonl
+	labs-inevitabilidade-2.jsonl
+	labs-inevitabilidade.jsonl
+	labs-mertens-crivo.jsonl
+	parte-outros-labs.jsonl
+	sato-s1-provas.jsonl
+	sato-s2-auditoria.jsonl
+	sato-s3.jsonl
+	sato-s4.jsonl
+	sato-s5.jsonl
+research/migracao/
+	pendencias.log.md
+	pendencias.md
+	propriedade.log.md
+	propriedade.md
+research/schemas/
+	cabecalho.schema.log.md
+	cabecalho.schema.md
+	documento.schema.log.md
+	documento.schema.md
+	estudo.schema.log.md
+	estudo.schema.md
+	evento.schema.log.md
+	evento.schema.md
+	evidencia.schema.log.md
+	evidencia.schema.md
+	historico.schema.log.md
+	historico.schema.md
+	oportunidade.schema.log.md
+	oportunidade.schema.md
+	tarefa.schema.log.md
+	tarefa.schema.md
+research/taxonomia/
+	aliases-legado.log.md
+	aliases-legado.md
+	documentos.log.md
+	documentos.md
+	enunciados.log.md
+	enunciados.md
+	estados.log.md
+	estados.md
+	relacoes.log.md
+	relacoes.md
+research/testes/
+	nucleo.test.js
+	operacao.test.js
+	zeladoria.test.js
+research/zeladoria/
+	.ledger.jsonl
+	Z-001-as-regras-deny-e-ask-de-claude-settings-json-protegem-arquiv.log.md
+	Z-001-as-regras-deny-e-ask-de-claude-settings-json-protegem-arquiv.md
+	Z-002-papeis-md-ganhou-a-secao-10-papel-zelador-35-linhas-sem-entr.log.md
+	Z-002-papeis-md-ganhou-a-secao-10-papel-zelador-35-linhas-sem-entr.md
+	Z-003-encerrar-oportunidade-nao-olha-os-pareceres-bloqueantes-que-.log.md
+	Z-003-encerrar-oportunidade-nao-olha-os-pareceres-bloqueantes-que-.md
+	Z-004-criterio-de-morte-que-nomeia-faixa-e-decidido-pela-aritmetic.log.md
+	Z-004-criterio-de-morte-que-nomeia-faixa-e-decidido-pela-aritmetic.md
+	Z-005-retrospectiva-js-main-emite-a-projecao-sem-checar-o-gatilho-.log.md
+	Z-005-retrospectiva-js-main-emite-a-projecao-sem-checar-o-gatilho-.md
+	Z-006-o-portao-de-bloqueio-le-so-a-ultima-causa-com-reverse-find-e.log.md
+	Z-006-o-portao-de-bloqueio-le-so-a-ultima-causa-com-reverse-find-e.md
+	Z-007-motivo-de-transicao-com-quebra-de-linha-corrompe-a-cadeia-de.log.md
+	Z-007-motivo-de-transicao-com-quebra-de-linha-corrompe-a-cadeia-de.md
+./
+	server.js
+test/
+	brain-file-backend.test.js
+	registry-parser.test.js
+	run.js

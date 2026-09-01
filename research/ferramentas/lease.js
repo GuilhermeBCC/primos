@@ -5,7 +5,7 @@
 // estado_documental: ativo
 // autoria: Guilherme Farias Lima
 // criado_em: 2026-08-04
-// atualizado_em: 2026-08-04
+// atualizado_em: 2026-09-01
 "use strict";
 
 const crypto = require("node:crypto");
@@ -147,32 +147,42 @@ async function acquireLease(leaseDirectory, options = {}) {
   }
 }
 
-// OP-561: no Windows, renomear por cima de um arquivo que acabou de ser lido pode colidir com
-// o proprio SO. `readLease` (linha abaixo, verificacao de token) abre e fecha o handle de forma
-// sincrona antes de devolver — mas NTFS as vezes segura o arquivo por uma janela curta e
-// imprevisivel logo depois (antivirus, indexador), e o `rename` seguinte estoura EPERM sem que
-// nada no codigo esteja errado. Retentar cobre a janela sem mexer na verificacao de token entre
-// leitura e rename, que existe por outro motivo (impedir renovar uma lease que mudou de dono no
-// meio do caminho) e cuja janela e exatamente a causa deste sintoma.
+// OP-561: a hipotese original (`readLease` le o mesmo arquivo que a rename vai substituir, e
+// o handle fica preso por uma janela curta) NAO SE SUSTENTOU. Medido em 2026-09-01 com um
+// reprodutor isolado (300-400 iteracoes de create+link+rm+rename, fora de qualquer teste): a
+// falha reaparece com ou sem qualquer leitura entre a criacao e a rename (mesma taxa,
+// ~1,5-2%), e retentar `renameSync` sozinho NUNCA resolve — ate 480 tentativas em 15s sobre o
+// MESMO par de arquivos falharam todas. A causa real e outra: `createAtomic` publica a lease
+// criando um HARDLINK (`linkSync`) e removendo o nome temporario (`rmSync`) logo em seguida; em
+// ~2% dos casos, o arquivo que SOBRA dessa dupla-referencia fica numa condicao em que o
+// Windows/NTFS recusa permanentemente um `rename` que o SUBSTITUA (`MOVEFILE_REPLACE_EXISTING`)
+// — mas ler esse mesmo arquivo, ou renomea-lo para um nome NOVO (sem substituir nada), sempre
+// funcionou nos mesmos casos (sondado com `fs.readFileSync`/`fs.renameSync` para um nome livre
+// logo apos toda falha observada). A rename SEM substituicao nao dispara o bug; so a COM
+// substituicao dispara.
 //
-// Medido em 2026-09-01: um orcamento curto (6 tentativas, 15/30/45/60/75ms, ~225ms) NAO bastou
-// — rodando a suite inteira 5x, a mesma falha reapareceu em 3, sempre esgotando as 6 tentativas
-// (stack confirma: `renomearComRetentativa` -> `renewLease`, nao um rename desprotegido em outro
-// lugar). A carga concorrente da suite inteira (dezenas de testes escrevendo arquivo ao mesmo
-// tempo) segura o handle por mais tempo do que um teste isolado — e e sob essa mesma carga que
-// o defeito foi medido originalmente. Orcamento maior (10 tentativas, backoff dobrando de 25ms
-// ate um teto de 400ms, ~2s no pior caso) e testado do mesmo jeito abaixo.
-async function renomearComRetentativa(origem, destino, tentativas = 10, esperaBaseMs = 25, esperaTetoMs = 400) {
-  for (let tentativa = 1; ; tentativa += 1) {
-    try {
-      fs.renameSync(origem, destino);
-      return;
-    } catch (error) {
-      if ((error.code !== "EPERM" && error.code !== "EBUSY") || tentativa >= tentativas) throw error;
-      const espera = Math.min(esperaTetoMs, esperaBaseMs * 2 ** (tentativa - 1));
-      await new Promise((resolve) => setTimeout(resolve, espera));
-    }
+// O conserto evita a substituicao de um passo so: move o arquivo antigo para um nome de sobra
+// (rename sem substituir — comprovadamente confiavel), so entao move o novo para o lugar dele
+// (rename sem substituir de novo), e apaga a sobra. Abre uma janela de microssegundos em que
+// `destino` nao existe entre os dois passos — mais curta que qualquer poll de
+// `acquireLease` (que dorme 1-25ms por rodada) e so acontece no caminho de FALHA da rename
+// direta (que continua sendo a primeira tentativa, atomica, sem janela, no caso comum).
+async function substituirRenomeando(origem, destino) {
+  try {
+    fs.renameSync(origem, destino);
+    return;
+  } catch (error) {
+    if (error.code !== "EPERM" && error.code !== "EBUSY") throw error;
   }
+  const sobra = `${destino}.substituido-${crypto.randomUUID()}`;
+  fs.renameSync(destino, sobra);
+  try {
+    fs.renameSync(origem, destino);
+  } catch (error) {
+    fs.renameSync(sobra, destino);
+    throw error;
+  }
+  fs.rmSync(sobra, { force: true });
 }
 
 async function renewLease(directory, token, ttlMs = 30_000, options = {}) {
@@ -190,7 +200,7 @@ async function renewLease(directory, token, ttlMs = 30_000, options = {}) {
     throw leaseError("TOKEN_MISMATCH", "Lease mudou durante renovacao.");
   }
   try {
-    await renomearComRetentativa(temporary, file);
+    await substituirRenomeando(temporary, file);
   } catch (error) {
     fs.rmSync(temporary, { force: true });
     throw error;

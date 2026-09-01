@@ -1,0 +1,112 @@
+---
+id: research.tarefas.t-141.registry-coluna-evidencia
+tipo_documento: evidencia.saida_bruta
+estado_documental: final
+autoria: Guilherme Farias Lima
+criado_em: 2026-09-01
+atualizado_em: 2026-09-01
+---
+
+# T-141 — coluna Evidencia das linhas de claim do REGISTRY (transcricao verbatim)
+
+## Procedencia
+
+- fonte: `fontes-legadas/brain/REGISTRY.md`, congelada no mesmo bundle; sha256 dos bytes em disco: `c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26`
+- comando exato (Git Bash, sem passar por cmd.exe):
+
+    awk -F'|' '/^\| *C-[0-9]+ *\|/ {printf "%s\t%s\n", $2, $5}' fontes-legadas/brain/REGISTRY.md
+
+- linhas de claim casadas pelo padrao: **80**
+- o padrao casa a coluna 1 igual a `C-<digitos>` no inicio da linha de tabela. A tabela tem
+  cabecalho `| ID | Claim | Status | Evidencia | Data |`, logo $2=ID e $5=Evidencia.
+
+## Aviso ao executor
+
+Esta transcricao e CONVENIENCIA, nao denominador. O `REGISTRY.md` esta congelado inteiro no
+bundle: se a sua contagem de artefatos citados depender desta coluna, re-derive do REGISTRY e
+confira contra esta lista. Divergencia entre as duas e achado, nao ruido — o padrao acima pode
+nao casar uma linha de claim escrita fora do formato de tabela, e essa possibilidade nao foi
+refutada por esta montagem.
+
+## Linhas (ID <TAB> Evidencia)
+
+ C-001 	 `prova_quarto_momento_2026-05-14.md` 
+ C-002 	 Programas CRT decorrelação 
+ C-003 	 R_k=1.9958 (gap 0.4% em k=8) 
+ C-004 	 Red team: β=1.38, depois k log k 
+ C-010 	 664K primos, 0 falhas 
+ C-011 	 `np_cm_transition.cpp`, 46 primos 
+ C-012 	 3 somas comparadas em C++ (10⁸); variância trivial O(X/ln X), não sinal GRH 
+ C-013 	 Drift residual é logarítmico 
+ C-014 	 15.390/15.390, 3 curvas, p≤50K 
+ C-015 	 `deep_generic.js`, p~10¹⁰ 
+ C-016 	 14.351/14.351 testes, 0 falhas, 700× speedup 
+ C-017 	 `zeros_LE_v11.cpp`, N=21168, ε=+1, erro<6e-3 
+ C-018 	 664K primos, match 3 casas decimais 
+ C-019 	 `schoof_bigint.py`, ℓ=2..97, ~6h Python puro 
+ C-106 	 Contagem direta p≤3000: inertes **221/221**, split **206/206**, 0 violações (verif. independente). Teorema clássico (Deuring; Ireland–Rosen cap.18) — reivindicação é só a **verificação computacional** p/ secp256k1. *ID reatribuído: proposta pedia C-075 (ocupado por c₅ Paley)* 
+ C-107 	 Motor por trás de C-106; correção herdada da verificação de C-106. Medido: 455M primos em 389s (~60×). ⚠️ **figura de speedup pendente de protocolo §20** (ambiente/flags/baseline). Habilita M₂ >10¹² e Sato-Tate CM em escala 
+ C-108 	\sim\sqrt{X/\ln X}$ força $\theta\to0.5^-$ (medido ≈0.44) **com ou sem GRH**. O termômetro M₂ **não transfere** de ζ para $L(E,s)$ sem subtrair o termo diagonal 
+ C-020 	 `brain/codigo/pesquisas/primos_curva_eliptica/codigo/np_cm_transition.cpp` — comando no cabeçalho do próprio fonte (`g++ -O3 -march=native -std=c++17 -o npcm np_cm_transition.cpp -lm`); saída em `brain/pesquisas/primos_curva_eliptica/resultados/resultados_np_cm_transition_2026-05-15.md`: 664.579 primos até 10⁷ (332K split, 332K inert), 21 primos ressonantes e 23 não-ressonantes com q ≤ 199, 15s de execução. As "3 frentes unificadas" que esta célula abreviava são as declaradas no cabeçalho do fonte: Frente C (K_crit ≈ 0.43·π(B)² no Jacobsthal boundary, SAT→UNSAT) e Frente B (q 
+ C-021 	 4 pilares (espectral, roda, curvatura, Ihara PNT), 8 Paley Ramanujan 
+ C-074 	 Evans+1981 reproduzido, `c5_frobenius_verify.js`, 147 primos 
+ C-075 	 `c5_final_verify.js`, **147/147 primos** (p≤1997), concordância inteira exata 
+ C-076 	 95 primos (p≤1201), verificado exato vs BK para 49 primos (p≤569) 
+ C-077 	 `bbmc_decaimento.cpp`, P₁₇ como benchmark 
+ C-078 	 `pattern_search.js`, 5 primos (P₁₃..P₄₁) 
+ C-079 	 `dimensional_law.js`, k=2..6, P₅ resolvido R₃→2√2 (78 primos, erro<0.2%) 
+ C-080 	 `clique_poly_update.js`, 10 swaps verificados, 749× vs brute force em P₇₃ 
+ C-081 	 `complexity_analysis.js`, consistente com ω=O(log p). ⚠️ **NÚMERO NÃO REGENERA — retratação pendente de rito por `OP-105`.** O script citado usa 8 primos e mede tempo de swap, não a razão. O 1.17 vem da tabela P7 de `pattern_search.js` (evidência de C-078), que **executada** imprime ω₀/ln(p) para **5** primos (13,17,29,37,41): a linha de p=13 vale **1.170** e a média das 5 vale **1.1741** — as duas leituras caem na mesma tabela de 5 primos, reescrita aqui como se fosse de 95. Medição exata sobre a amostra declarada: média **1.5512**, faixa [1.0589; 1.9263], deriva **1.4123 → 1.6872** entre as metades (corte em p=569, a fronteira da verificação exata de C-076), e **ω(P₁₂₀₁)=13** (não ~8.3). O rótulo *consistente com ω=O(log p)* é **falso por citação**: ω(P_p) ≥ n(p) (segmento inicial é clique, 0 violações em 116 primos) e Graham–Ringrose (1990) dá n(p)=Ω(log p·log log log p) para infinitos p ⟹ ω/log p ilimitado. Essa cota é o **estado da arte publicado** para cliques de Paley, não achado do projeto. Sobrevive intacta a conjectura ω = O(polylog p). Fonte: `research/evidencias/externas/MED-C081-omega-exato-ate-1493.md`; regenerável em 2.2s por `research/evidencias/omega-paley-exato.c` 
+ C-082 	/(M_k-1)(ω-k-2) 
+ C-083 	 `docs/CONJECTURA_REPULSAO_FORMAL.md` 
+ C-084 	 `docs/ANALISE_TEORICA_SOMA_M1.md` 
+ C-085 	 `src/e2d_excess_huge_primes.js`, BK com poda corrigida 
+ C-086 	 `src/r3_10_sat_fwl.py` 
+ C-087 	 `generate_constructive.py` 
+ C-088 	 `perfect_hash.py`, `perfect_hash_m8.py` 
+ C-089 	 `fractal_wl_m8.py` 
+ C-095 	 `proof_phase1_n8.py`, `proof_phase1_exhaustive.py`, `TEOREMA_COMPLETUDE.md` §3 
+ C-096 	 `test_srg.py`, `TEOREMA_COMPLETUDE.md` §8 
+ C-097 	 `TEOREMA_COMPLETUDE.md` §6 (Teorema 2, Equivalência com A²) e §7 (Teorema 3, Hierarquia de Completude). **Dividido em 21/ago pelo achado 1 de `RC-C-097`.** A linha anterior empacotava dois enunciados sob um `+` — esta equivalência e a barreira espectral — e um único status não decide dois enunciados. A barreira saiu para **C-112**. ⚠️ `algebraic_hierarchy.py`, citado aqui desde maio, **não existe neste repositório** (medido por `AUD-REGISTRY-79` §3, reconferido em 21/ago: zero ocorrências fora de arquivos `.md` que o citam) 
+ C-112 	 `TEOREMA_COMPLETUDE.md` §8 (Teorema 4, Limite Fundamental), com prova encerrada em ∎ e verificação Shrikhande vs L(K₄), ambos SRG(16,6,2,2): colisão persistente em 𝒫_k para k=1..8. **Nasce em 21/ago da divisão de `C-097` pedida pelo achado 1 de `RC-C-097`; depende_de C-097.** O passo 1 do menor conserto foi executado nesta rodada e a barreira é **resultado próprio, não corolário**: está rotulada Teorema 4 num documento que reserva "Corolário" para §5 (Corolários 1–3); a prova acrescenta um ingrediente ausente da equivalência — o fechamento em dimensão 3 da álgebra span{I, A, J−I−A} do SRG; e carrega hipótese própria e mais estreita. ⚠️ **Escopo corrigido na divisão:** `C-097` afirmava a barreira para cospectrais **em geral**, e a prova de §8 estabelece só para SRGs cospectrais **de mesmos parâmetros** — medido por `research/entregas/T-011-c-097.md`. Rigor a atribuir por quem migrar: afirmação de impossibilidade só chega a R3+ com prova ou varredura exaustiva do espaço, e o par Shrikhande/L(K₄) é uma amostra. `C-096` registra que o FWL com egonets **supera** esta barreira, e §8 explica por quê (egonets carregam informação não-polinomial em A): não há tensão entre C-096 e C-112 
+ C-098 	 `find_cubic_threshold.py`, `verify_fast.py`, `TEOREMA_COMPLETUDE.md` §7 
+ C-099 	 geng + `verify_fast.py` (C nativo), `TEOREMA_COMPLETUDE.md` §7 
+ C-030 	 `test_simpson.exe` revalidado 16/mai 
+ C-031 	 `moeda.exe`, 3 faixas 
+ C-032 	 `dispersao_v2.cpp` (drift corrigido) 
+ C-033 	 `conexao_teorica.cpp` 
+ C-034 	 Drift ln(x) + confirmation bias 
+ C-109 	^2$ vale a identidade **exata** $V_q=\frac{(\Delta-\delta_q)^2}{\varphi(q)}+\frac{1}{\varphi(q)}\sum_{\chi\ne\chi_0}\
+ C-110 	 Red team do próprio autor (P-014 §3): $k$=5: 1546 vs 64.8 (24×); $k$=6: 30300 vs 115.6 (262×); $k$=7: 722013 vs 185.5 (**3892×**). Refutação limpa (ordens de magnitude, não marginal). Consequência: a rota CUN simples **não** alcança $1/2$ 
+ C-111 	\le k\ln k\sqrt{\varphi(q)\,x}$; em particular $q\le x^{1/3}\Rightarrow \max\
+ C-040 	 `termometro_m2.cpp` 
+ C-041 	 `frente_a_nicolas.cpp` 
+ C-042 	 `formula_650_zeros.cpp` 
+ C-043 	 `auditoria_r_crivo.cpp` (autocontido: sem argumentos, entradas fixas no fonte; compilar e executar é o comando). **Número corrigido em 21/ago por `RC-C-043`, correção parcial: cai o valor, não o sinal.** O `-0.034` anterior era o limite do ajuste de 10 pontos (`+0,034148`, RMSE 0,0195) com o sinal invertido, e nenhum dos 10 pontos medidos vale -0,034 (o mais próximo é -0,048). O ajuste de 9 pontos tem RMSE 30× melhor; o de 8 pontos (controle) dá -0,027486. **Rigor sustentado: R2** — um único conjunto de 10 pontos, uma configuração, sem método independente. `RC-C-043` achado 3 (`maior`) continua aberto e não é fechado aqui: a exclusão de x = 10⁹ decide o sinal e não foi declarada como critério prévio; separar "converge para -0,029" de "cresce devagar sem limite" exige pontos em x ≥ 10¹⁹, que é medição nova. A linha de conclusão do próprio `auditoria_r_crivo.cpp` ("AMBOS contradizem") está errada e é `OP-015` 
+ C-044 	 Framework completo; **4ª lei corrigida H·T~(ln ln X)²** (era ³) — retratação parcial R-12 
+ C-045 	 Compilação de testes 
+ C-046 	 bounded → RH~~ 
+ C-050 	 Artigo 799 linhas 
+ C-051 	 Refuta GUE para gaps 
+ C-060 	 `n1_ck_vs_bits.py`, `n5_padic.py`, 3+ curvas, erro=0 
+ C-061 	 `n3_jacobian.py`, prova fechada det=1 
+ C-062 	 `schoof_256.py`, t=432420386565659656852420866390673177327 
+ C-063 	 15 scripts Python, 3+ curvas por barreira 
+ C-064 	 `n6_prime_structure.py`, `n9_spectral.py` 
+ C-065 	 `v58_kangaroo_glv.cu`, k×G==Q verificado 
+ C-066 	 789 linhas CUDA, 5 bugs críticos V30→V58 
+ C-067 	 Análise quantitativa + P-003 prova otimalidade 
+ C-068 	 `validar_atkin_crt_claims_qpair64_r3_v1.py`, mismatches=0 
+ C-069 	 prova por diferença quadrática + validação L=960/6720 
+ C-070 	 `validar_atkin_crt_qpair64_rank_kernel_v1.py`, rank/kernel exatos 
+ C-071 	 `validar_atkin_crt_qpair64_base65_observada_v1.py`, ranks 32 em 10⁵–10⁷ 
+ C-072 	 `23_espectral_gauss.py`, 3 escalas (M=500,1000,2000), erro<0.002 
+ C-073 	 `25_densidade_nula_3d.py`, 302.621 elementos em N=120 
+ C-090 	 `generate_plots.py`. **Tipo: verificação numérica** (freq. γ/2 preditas a priori pela estrutura ζ(s)/ζ(2s) = fórmula de Weil), **não teorema novo**. Risco de artefato baixo (freq. não-ajustadas). Promovido a R3 como verificação (auditoria P-012) 
+ C-091 	 `06_central_binomial_factorization.py`. Constante **exata (analítica)**. ⚠️ Numérica $\ln A_n/\sqrt{2n}\approx 1.14$ (n≤3M) converge **devagar** — extrapolação 1/ln bracketa 1.1049 (lab `p007_lei_parabolica_r3`); confirmação numérica só a ~4%. Reconciliado com P-007 (mesma quantidade) 
+ C-092 	 `08_super_chebyshev_bounds.py`. **Auditoria P-012:** enunciado **não-falseável** ("mais estável", "menor variância" sem métrica) — reescrever com desigualdade/métrica precisa **ou rebaixar a R1** 
+ C-093 	 `16_kummer_cumulative_valuation.py`. **Auditoria P-012 (atribuição):** itens 1–2 = **Teorema de Kummer (1852)**, 3–4 = Legendre [conhecidos]; só 5–7 candidatos a originalidade real (ex.: 7 ~ 2·ln2·π(n)). Citar `[Teorema conhecido]` no preprint 
+ C-094 	 `19_squarefree_binomial_density.py`. **Auditoria P-012:** expoente $-0.415$ é **fit empírico sem forma fechada** → "lei de potência empírica **R2**", não "Teorema Provado". Lit. próxima: Sárközy; Granville–Ramaré 
+ C-100 	 `20_coprime_eigenvector_weights.py`; verificação independente (8 casas). Contexto: grafo de coprimalidade (Erdős 1962) — **distinto** de Banerjee arXiv 2506.10583 (espectro finito). Originalidade não-verificada exaustivamente (§17); R4 formal aguarda truncagem N→∞ (Preprint 1 §3.1) 
+ C-101 	. Identidades por-primo f_p+g_p=1−1/p, f_p·g_p=−(p−1)/p² ⟹ traço→0 e energia→∏(1−1/p²)=**6/π²** (exatas) 
+ C-105 	 Verif. independente. **Correção P-005:** valor era 0.60902864 (P_{2,3} truncado) → recomputado em alta precisão 

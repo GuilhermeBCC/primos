@@ -1,0 +1,2440 @@
+---
+id: research.tarefas.t-141.arvore-hoje
+tipo_documento: evidencia.saida_bruta
+estado_documental: final
+autoria: Guilherme Farias Lima
+criado_em: 2026-09-01
+atualizado_em: 2026-09-01
+---
+
+# T-141 — inventario da arvore de trabalho em 2026-09-01 (o que EXISTE HOJE)
+
+## Por que este arquivo existe
+
+A etapa 1 do `agente-cientifico` nao pode ler o repositorio nem rodar `git`: o bundle e o
+mundo. A tarefa pede a contagem (ii) "quantos existem hoje na arvore". Sem este inventario
+congelado a tarefa seria inexecutavel de dentro do bundle. A montagem congela o INVENTARIO,
+nao a resposta: o cruzamento com os artefatos citados, a contagem e a decisao sao do executor.
+
+## Comando exato
+
+    find . -type f -not -path './.git/*' -not -path './node_modules/*'       -not -path './.claude/worktrees/*' | sed 's#^\./##' | sort
+
+Walk do SISTEMA DE ARQUIVOS, nao `git ls-files`. A escolha e deliberada: `git ls-files` lista
+so o rastreado e deixaria de fora arquivos ignorados que EXISTEM em disco — entre eles
+`bin/*.exe`, e a coluna `Evidencia` cita artefatos `.exe`. Para referencia, no mesmo instante
+`git ls-files` devolvia 11397 caminhos e `git ls-files --others --exclude-standard` devolvia 2.
+
+## Contagens
+
+| grandeza | valor |
+|---|--:|
+| arquivos em disco apos excluir `.git/`, `node_modules/` e `.claude/worktrees/` | 11941 |
+| ...sob os prefixos do ledger operacional (excluidos, ver abaixo) | 10043 |
+| **caminhos listados neste arquivo** | **1898** |
+| arquivos em `.git/` (nao listados) | 5794 |
+| arquivos em `node_modules/` (nao listados) | 1 |
+| arquivos em `.claude/worktrees/` (nao listados) | 11015 |
+
+## Exclusoes, e o que cada uma custa
+
+1. `.git/`, `node_modules/` — infraestrutura de versionamento e dependencias instaladas; nao
+   sao artefatos de pesquisa e nenhum caminho citado na coluna `Evidencia` comeca por eles.
+2. `.claude/worktrees/` — COPIA de worktree do proprio repositorio (11015 arquivos). Incluir
+   duplicaria cada caminho e inflaria a contagem "existe hoje" com o mesmo arquivo contado duas
+   vezes. Custo: se um artefato existisse SOMENTE dentro do worktree, ele nao apareceria aqui.
+3. `research/tarefas/`, `research/oportunidades/`, `research/revisoes/`,
+   `research/projecoes/`, `research/linhagens/` — 10043 arquivos, o ledger operacional deste
+   proprio fluxo. Exclusao FORCADA pelo teto de contexto, nao por julgamento: o inventario
+   completo das duas arvores (hoje e `329f324e^`), no formato agrupado deste arquivo, soma
+   1.067.911 bytes, acima do teto de 1.000.000 bytes de `montar-contexto.js`. Medido antes de
+   escolher o filtro.
+
+   CONTROLE, porque exclusao por teto exige um: dos 58 caminhos distintos extraidos da coluna
+   `Evidencia` por `grep -oE '[A-Za-z0-9_][A-Za-z0-9_./-]*\.(py|md|cpp|js|c|cu|exe|R|P)\b'`,
+   **0** cai sob esses cinco prefixos. Os tres que comecam por `research/` sao
+   `research/entregas/T-011-c-097.md`, `research/evidencias/externas/MED-C081-omega-exato-ate-1493.md`
+   e `research/evidencias/omega-paley-exato.c` — e `research/entregas/` e `research/evidencias/`
+   estao INTEIRAS neste inventario. O controle usa a lista de extensoes que a propria coluna
+   cita; se o executor achar citacao com outra extensao, o controle nao a cobre e isso e achado.
+
+## Formato
+
+Agrupado por diretorio, sem perda: uma linha `caminho/do/diretorio/` seguida das linhas de
+arquivo indentadas com TAB. O caminho completo e a concatenacao do diretorio corrente com o
+basename. Agrupar foi necessario para caber no teto (formato plano: 104.404 bytes so para esta
+arvore; agrupado: cerca de 76.000).
+
+## Inventario
+
+.claude/agents/
+	executor.md
+	explorador.md
+.claude/
+	settings.json
+	settings.local.json
+./
+	.gitattributes
+	.gitignore
+.playwright-mcp/
+	console-2026-08-02T17-19-27-402Z.log
+	console-2026-08-02T17-23-33-113Z.log
+	console-2026-08-02T17-23-52-678Z.log
+	console-2026-08-02T17-24-23-454Z.log
+	console-2026-08-02T17-25-00-159Z.log
+	page-2026-08-02T17-19-27-749Z.yml
+	page-2026-08-02T17-23-33-332Z.yml
+	page-2026-08-02T17-23-52-853Z.yml
+	page-2026-08-02T17-24-23-649Z.yml
+	page-2026-08-02T17-25-00-417Z.yml
+.rag/
+	benchmark-comparativo.json
+	benchmark-comparativo.md
+	benchmark-contexto-ponta-a-ponta.json
+	benchmark-contexto-ponta-a-ponta.md
+	benchmark-rag-complexo-pos-reindex.json
+	benchmark-rag-complexo-pos-reindex.md
+	benchmark-rag-complexo-pre-reindex.json
+	benchmark-rag-complexo-pre-reindex.md
+	benchmark-rag-complexo-profundidade.json
+	benchmark-rag-complexo-profundidade.md
+	benchmark.json
+.rag/harness-piloto/
+	RELATORIO.md
+	caso.json
+.rag/harness-piloto/caso/entrada/
+	contrato.json
+	problema.json
+.rag/harness-piloto/caso/
+	relatorio.json
+.rag/harness-piloto/caso/saida/
+	resumo.json
+.rag/harness-piloto/
+	controle.json
+.rag/harness-piloto/controle/entrada/
+	contrato.json
+	problema.json
+.rag/harness-piloto/controle/
+	relatorio.json
+.rag/harness-piloto/controle/saida/
+	resumo.json
+.rag/
+	index.json
+.scratch-classificacao/
+	aplicar.js
+	censo2.js
+	classificar.js
+	log-aplicacao.txt
+	log-historico.txt
+	registrar_historico.js
+	testar_um.js
+.vscode/
+	c_cpp_properties.json
+./
+	AGENTS.md
+	CLASSIFICACAO-2026-08-31.md
+	FUNCIONAMENTO.md
+	LEIA-ME-WORKTREE.md
+artigos/01_primality_verification/en/
+	main.tex
+artigos/01_primality_verification/pt/
+	main.tex
+artigos/02_spokebit_cascade/en/
+	main.tex
+artigos/02_spokebit_cascade/pt/
+	main.tex
+artigos/03_primorial_cryptanalysis/en/
+	main.tex
+artigos/03_primorial_cryptanalysis/pt/
+	main.tex
+artigos/04_primon_thermodynamics/en/
+	main.tex
+artigos/04_primon_thermodynamics/pt/
+	main.tex
+artigos/05_riemann_geometric_constraint/en/
+	main.tex
+artigos/05_riemann_geometric_constraint/pt/
+	main.tex
+artigos/06_tensorial_uniformity/
+	README.md
+artigos/06_tensorial_uniformity/en/
+	main.pdf
+	main.tex
+artigos/07_selberg_duplication/
+	preprint_selberg_duplication.pdf
+	preprint_selberg_duplication.tex
+artigos/08_piso_dispersao/
+	preprint_dispersion_floor.tex
+artigos/09_paley_clique_ramsey/
+	preprint_paley_clique_ramsey.pdf
+	preprint_paley_clique_ramsey.tex
+artigos/10_rh_primorial_obstructions/
+	README.md
+artigos/10_rh_primorial_obstructions/experiments/
+	exp03_spectral_residual.js
+	exp03_spectral_resultado.md
+	exp04_parseval_identity.js
+	exp05_coef2_decomposicao.js
+	nicolas_margin.js
+	nicolas_margin_resultado.md
+artigos/10_rh_primorial_obstructions/
+	literatura_17.md
+	theorem1_proof.md
+artigos/
+	INDEX.md
+	README.md
+artigos/_outros-do-legado/brain/objetivos/obj_6_riemann_hypothesis/analises/
+	paper_primorial_dilation.md
+artigos/_outros-do-legado/brain/pesquisas/complexidade_np_bacias_crt/
+	draft_artigo_fase1.tex
+artigos/_outros-do-legado/brain/pesquisas/primos_curva_eliptica/
+	PREPRINT_CM_RESONANCE.tex
+artigos/_outros-do-legado/brain/pesquisas/primos_curva_eliptica/artigo/
+	preprint_cm_resonance.tex
+artigos/_outros-do-legado/labs/curvas_elipticas_schoof/
+	PREPRINT_CM_RESONANCE.tex
+	PREPRINT_SCHOOF_M2.md
+artigos/_outros-do-legado/labs/curvas_elipticas_schoof/artigo/
+	preprint_cm_resonance.pdf
+	preprint_cm_resonance.tex
+artigos/_outros-do-legado/labs/sato_tate_vertical_cliques/exploratorio_c6/codigo/paper_source/
+	HypergeometricFunctionConnections.tex
+	svmult.cls
+artigos/_outros-do-legado/labs/survey_3_faces_crt/
+	survey_3_faces_crt.tex
+artigos/_outros-do-legado/labs_archive/ramsey_isomorfismo_5v/
+	PREPRINT.md
+	preprint.tex
+artigos/_outros-do-legado/labs_archive/ramsey_paley_clique/docs/
+	PREPRINT_DRAFT.md
+artigos/_outros-do-legado/labs_archive/relacao_primo_quadrado_avancado/
+	24_Rota_Fatoracao_Central_Kummer_Preprint.md
+	paper_kummercarries.pdf
+	paper_kummercarries.pdf.txt
+	paper_kummercarries.tex
+	paper_spectralsquarefree.pdf
+	paper_spectralsquarefree.tex
+artigos/coordenadas_primoriais/en/
+	preprint_v1.0.tex
+artigos/coordenadas_primoriais/pt_br/
+	preprint_v1.0.tex
+artigos/extras/bacias_compostas_crt/
+	bacias_compostas_crt.tex
+artigos/extras/
+	quantum_primorial_sieve.tex
+artigos/extras/revisao_documentos_teoricos/
+	ESTRATEGIA_PUBLICACAO_REVISTA.md
+artigos/extras/revisao_documentos_teoricos/pub2_fita_laboratorio/
+	artigo2_fita_laboratorio.pdf
+	artigo2_fita_laboratorio.tex
+artigos/extras/revisao_documentos_teoricos/pub2_fita_laboratorio/dados/
+	AUDITORIA_VALIDACAO_FINAL.md
+	RELATORIO_4_NOS_DESATADOS.md
+	resultado_bound_nicolas.md
+artigos/extras/revisao_documentos_teoricos/pub3_nota_autocorrelacao/
+	nota_autocorrelacao_hl.pdf
+	nota_autocorrelacao_hl.tex
+artigos/extras/
+	spectral_thermometer.tex
+artigos/figuras/
+	fig1_ck_growth.pdf
+	fig1_ck_growth.png
+	fig2_rho_theorem.pdf
+	fig2_rho_theorem.png
+	fig3_angular_dist.pdf
+	fig3_angular_dist.png
+	fig4_m2_thermometer.pdf
+	fig4_m2_thermometer.png
+	gerar_figuras.py
+artigos/puzzle135_dossie/
+	dossie_puzzle135.pdf
+	dossie_puzzle135.tex
+artigos/
+	referencias_base.bib
+bin/
+	curvature_capstone.exe
+	ihara_zeta_pnt.exe
+	spectral_oracle.exe
+	topological_wheel.exe
+./
+	brain.js
+fontes-legadas/
+	README.md
+fontes-legadas/brain/.research/
+	RETRACTIONS.md
+	STATE.md
+fontes-legadas/brain/
+	REGISTRY.md
+	ROADMAP.md
+fontes-legadas/brain/codigo/pesquisas/primos_curva_eliptica/codigo/
+	m2_ec_detrended.cpp
+	m2_ec_fast.cpp
+	m2_ec_psiE.cpp
+fontes-legadas/brain/codigo/pesquisas/primos_curva_eliptica/
+	hecke_ap.js
+fontes-legadas/brain/concluidas/coordenadas_primoriais/
+	LOG_PESQUISA.md
+	RESUMO.md
+	derivacao_ponte_multiplicativa_aditiva.md
+fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/
+	c10_assinatura_hiperplanos_2026-05-10.md
+	c11_assinatura_parcial_2026-05-10.md
+	c12_zeta_residuo_controlado_2026-05-10.md
+	c13_zeta_janelas_2026-05-10.md
+	c14_significancia_zeta_residuo_2026-05-10.md
+	c15_predicao_parcial_gaps_2026-05-10.md
+	c16_predicao_multiescala_2026-05-10.md
+	c17_histograma_hierarquico_2026-05-10.md
+	c18_spoke_dead_5m_2026-05-10.md
+	c19_spoke_dead_10m_2026-05-10.md
+	c20_curva_saturacao_10m_2026-05-10.md
+	c21_custo_beneficio_10m_2026-05-10.md
+	c22_transferencia_temporal_10m_2026-05-10.md
+	c23_bits_por_hiperplano_2026-05-10.md
+	c24_bits_por_hiperplano_50m_2026-05-10.md
+	c25_q_fixo_vs_proporcional_2026-05-10.md
+	c26_alpha_fixo_10m_50m_2026-05-12.md
+	c27_curva_i_alpha_2026-05-13.md
+	c28_normalizacao_assinatura_2026-05-13.md
+	c29_gaps_mask8_curva_2026-05-13.md
+	c30_custo_beneficio_estados_2026-05-13.md
+	c31_estabilidade_janelas_2026-05-13.md
+	c32_predicao_gaps_oos_2026-05-13.md
+	c33_sensibilidade_suavizacao_2026-05-13.md
+	c34_folds_alternativos_oos_2026-05-13.md
+	c35_reproducao_200m_blocos_paridade_2026-05-13.md
+	c36_generalizacao_temporal_200m_2026-05-13.md
+	c37_degradacao_janelas_posteriores_200m_2026-05-13.md
+	c38_treino_fixo_vs_deslizante_200m_2026-05-13.md
+	c39_decomposicao_prior_contadores_200m_2026-05-13.md
+	c40_horizonte_memoria_temporal_200m_2026-05-13.md
+	c41_horizonte_5_10_300m_2026-05-13.md
+	c42_sensibilidade_alpha_5_10_300m_2026-05-13.md
+	c43_mapa_transicao_alpha_300m_2026-05-13.md
+	c44_c46_lote1_fronteira_alpha_300m_2026-05-13.md
+	c50_controle_negativo_mask8_300m_2026-05-14.md
+	c51_decomposicao_mask8_horizonte_2026-05-14.md
+	c52_sintese_rota_assinatura_informacional_2026-05-14.md
+	c53_aplicar_c57_alpha070_300m_2026-05-14.md
+	c55_ponte_iexcesso_t8_t9_2026-05-14.md
+	c56_informacao_operacional_controlada_v1_2026-05-14.md
+	c57_protocolo_assinaturas_controladas_2026-05-14.md
+	c58_auditoria_r3_parcial_mask8_2026-05-14.md
+	c60_c57_segunda_escala_200m_2026-05-14.md
+	c62_c57_segunda_escala_alpha0675_200m_2026-05-14.md
+	c63_auditoria_r3_duas_escalas_2026-05-14.md
+	c64_controle_local_window_spoke_2026-05-14.md
+	c65_full_data_agregado_200m_2026-05-14.md
+	c66_auditar_controle_esperado_vs_seeds_50m_2026-05-14.md
+	c67_controle_aleatorio_agregado_200m_alpha0675_2026-05-14.md
+	c68_controle_aleatorio_agregado_200m_alpha070_2026-05-14.md
+	c69_controle_aleatorio_agregado_300m_alpha0675_2026-05-14.md
+	c70_controle_aleatorio_agregado_300m_alpha070_2026-05-14.md
+	c71_auditoria_r3_full_data_agregado_2026-05-14.md
+	c72_consolidado_full_data_agregado_2026-05-14.md
+	c72_sintese_publicavel_r3_full_data_agregado_2026-05-14.md
+	c73_controle_prior_gap_bin_200m_alpha0675_2026-05-15.md
+	c74_controle_prior_gap_bin_300m_alpha0675_2026-05-15.md
+	notacao_contadores_primoriais_v1.md
+	sintese_contadores_primoriais_v1.md
+	teorema_assinatura_parcial_v1.md
+	teorema_cascata_exata_v1.md
+	teorema_complemento_hiperplanos_v1.md
+	teorema_custo_informacional_v1.md
+	teorema_entropia_assinatura_parcial_v1.md
+	teorema_refinamento_assinatura_t10_v1.md
+	teorema_rotacao_hiperplanos_v1.md
+	teoremas_hiperplano_odometro_v1.md
+	validacao_entropia_assinatura_parcial_2026-05-10.md
+	validacao_rotacao_complemento_cascata_2026-05-10.md
+	validacao_teorema_assinatura_parcial_2026-05-10.md
+	validacao_teoremas_2_3_2026-05-10.md
+fontes-legadas/brain/concluidas/dominios_primoriais_amplos/
+	INDICE_PESQUISA.md
+	PESQUISA.md
+fontes-legadas/brain/concluidas/dominios_primoriais_amplos/documentos/00_taxonomia/
+	dominio_fatorial_beta.md
+	taxonomia_primalidade_composicao_v1.md
+fontes-legadas/brain/concluidas/dominios_primoriais_amplos/documentos/10_elevacoes_zeta/
+	reanalise_elevacoes_dominios_zeta_v1.md
+	reavaliacao_zeta3_m2310_fundo_squarefree_v1.md
+	topo_cubico_zeta3_v1.md
+fontes-legadas/brain/concluidas/dominios_primoriais_amplos/documentos/20_comparativos_validacoes/
+	ajuste_suporte_adaptativo_zeta3_v1.md
+	comparativo_cubica_propria_dominios_v1.md
+	extrapolacao_controles_zeta3_v1.md
+	kfold_bolhas_cubica_propria_v1.md
+	kfold_interno_bolha200_cubica_v1.md
+fontes-legadas/brain/concluidas/dominios_primoriais_amplos/documentos/30_fronteira_cofactor/
+	fronteira_m30030_cofactor_v1.md
+	mapa_classes_quadraticas_cofactor_m2310_v1.md
+	porque_quadratico_m2310_zeta3_v1.md
+	reavaliacao_m2310_fundo_squarefree_v1.md
+fontes-legadas/brain/concluidas/dominios_primoriais_amplos/documentos/40_estrutura_natural/
+	comparacao_relaxamento_squarefree_q210_q2310_q30030_v1.md
+	compatibilidade_primos_pi2_v1.md
+	explicacao_residual_restante_v1.md
+	hierarquia_natural_dominios_mistos_v1.md
+	holdout_q2_cofactor_com_controles_v1.md
+	integracao_squarefree_q2310_q30030_v1.md
+	lupa_q30030_candidatas_v1.md
+	microassinaturas_q2310_v1.md
+	relaxamento_squarefree_q2310_v1.md
+	residual_corrigido_p2_condicionado_v1.md
+	residual_corrigido_p2_v1.md
+	residual_p2_features_por_classe_beta.md
+	resposta_quadratica_primos_v1.md
+fontes-legadas/brain/concluidas/dominios_primoriais_amplos/documentos/90_decisoes/
+	organizacao_dominios_v1.md
+	prioridades_dominios_v2.md
+	relacao_dominios_primoriais_v2_com_amplos_v1.md
+fontes-legadas/brain/concluidas/dominios_primoriais_amplos/resultados/
+	ajuste_suporte_adaptativo_zeta3_W8_2026-05-08.md
+	atlas_inicial_N1000000_2026-05-08.md
+	classificador_portais_holdout_train5000000_test10000000_2026-05-08.md
+	comparacao_relaxamento_squarefree_q210_q2310_q30030_2026-05-10.md
+	comparativo_cubica_propria_dominios_MAX10000000_2026-05-08.md
+	compatibilidade_primos_pi2_2026-05-09.md
+	cruzamento_quadratico_produto_N10000000_2026-05-08.md
+	cruzamento_quadratico_produto_N1000000_2026-05-08.md
+	dominio_fatorial_2026-05-11.md
+	elevacao_cubica_N10000000_2026-05-08.md
+	estabilidade_cruzamento_1M_10M_2026-05-08.md
+	extrapolacao_controles_zeta3_200_250_2026-05-08.md
+	fibras_quadraticas_tipos_N1000000_2026-05-08.md
+	fronteira_m30030_cofactor_2026-05-09.md
+	hierarquia_natural_dominios_mistos_2026-05-10.md
+	holdout_q2_cofactor_com_controles_2026-05-10.md
+	integracao_squarefree_q2310_q30030_2026-05-09.md
+	investigacao_quadratico_m2310_zeta3_2026-05-09.md
+	kfold_bolhas_cubica_propria_MAX10000000_2026-05-08.md
+	kfold_interno_bolha200_cubica_W8_2026-05-08.md
+	kfold_temporal_dominios_N10000000_B2000000_2026-05-08.md
+	lupa_q30030_candidatas_2026-05-10.md
+	mapa_classes_quadraticas_cofactor_m2310_2026-05-09.md
+	microassinaturas_q2310_2026-05-10.md
+	organizacao_dominios_2026-05-09.md
+	porque_quadratica_cubica_N10000000_2026-05-08.md
+	prioridades_dominios_v2_2026-05-09.md
+	ranking_portais_condicionados_N10000000_2026-05-08.md
+	reanalise_elevacoes_dominios_zeta_MAX10000000_2026-05-08.md
+	reavaliacao_m2310_fundo_squarefree_2026-05-09.md
+	reavaliacao_zeta3_m2310_fundo_squarefree_2026-05-09.md
+	relacao_dominios_primoriais_v2_2026-05-09.md
+	relaxamento_squarefree_q2310_2026-05-10.md
+	residual_corrigido_p2_2026-05-10.md
+	residual_corrigido_p2_condicionado_2026-05-10.md
+	residual_p2_features_por_classe_2026-05-10.md
+	resposta_quadratica_primos_2026-05-10.md
+	sintese_explicacao_residual_restante_2026-05-10.md
+	topo_cubico_zeta3_MAX10000000_2026-05-08.md
+	validacao_inicial_2026-05-08.md
+fontes-legadas/brain/concluidas/motor_binario/
+	analise_motor_binario.md
+	mapa_tecnico.md
+	motor_primorial_v2.md
+	resultado_cruzamento_completo.md
+	resultado_pnt_fita.md
+	resultado_ponte_mat_cs.md
+	resultado_zq4_mertens.md
+fontes-legadas/brain/concluidas/padroes_nao_lineares/
+	diagnostico.md
+fontes-legadas/brain/concluidas/padroes_nao_lineares/documentos/
+	DERIVACAO_S2_HIPERPLANOS.md
+	conexao_contadores_primoriais.md
+	onde_esta_o_padrao.md
+fontes-legadas/brain/concluidas/padroes_nao_lineares/hipoteses/
+	h1_dependencia_nao_linear_gaps.md
+fontes-legadas/brain/concluidas/padroes_nao_lineares/resultados/
+	resultado_100k_zeros.md
+	resultado_f1_f2_histograma2d.md
+	resultado_f4f7_multiplicativo_mesoscala.md
+	resultado_f5_controle_circularidade.md
+	resultado_f5_tomografia_crt.md
+	resultado_f7_controle_curtose.md
+	resultado_hardy_littlewood.md
+	resultado_number_variance.md
+	resultado_reconstrucao_theta.md
+	resultado_teste_gue_wigner.md
+	resultado_zeros_riemann.md
+	resultado_zeros_s2_modulacao.md
+fontes-legadas/brain/concluidas/relacao_quadrado_primo/
+	binomio_primorial.md
+	constante_quadratica_6_pi2.md
+	contribuicao_codex_v1.md
+	proximos_passos.md
+	q2310_primos_squarefree_v1.md
+	relacao_quadrado_primo.md
+	residual_projecoes_qprimorial_v1.md
+fontes-legadas/brain/concluidas/relacao_quadrado_primo/resultados/
+	busca_dominios_2026-05-09.md
+	investigacao_razao_2026-05-09.md
+	p10_p17_p18_espectro_resolucao_2026-05-10.md
+	p11_goldbach_quadratico_2026-05-10.md
+	p13_inversao_p9_2026-05-10.md
+	p14_ponte_crt_2026-05-10.md
+	p15_p16_c2_t3_escala_2026-05-10.md
+	p9_deep_gap_sqfree_2026-05-10.md
+	prova_p3_p7_2026-05-09.md
+	prova_p5_p6_2026-05-09.md
+	prova_p9_p12_2026-05-09.md
+	q2310_primos_squarefree_2026-05-09.md
+	residual_projecoes_qprimorial_2026-05-09.md
+	sintese_experimental.md
+	validacao_contribuicao_codex_quadrado_primo_2026-05-09.md
+fontes-legadas/brain/concluidas/relacao_quadrado_primo/
+	revisao_final.md
+fontes-legadas/brain/concluidas/teoria_unificada/
+	analise_aderencia_framework.md
+	analise_gap_rigidez.md
+	validacao_compilado_rh.md
+fontes-legadas/brain/pesquisas/complexidade_np_bacias_crt/
+	C-021_isomorfismo_crivo_clique.md
+	RESUMO.md
+fontes-legadas/brain/pesquisas/ponte_mat_cs/
+	17_fatos.md
+	README.md
+	RESUMO.md
+	conexao_cramer_crt.md
+	conservacao_julia_primorial.md
+	julia_squarefree.md
+	medida_zero.md
+fontes-legadas/brain/pesquisas/ponte_mat_cs/resultados/
+	analise_gap_circularidade_completa_2026-05-15.md
+	descoberta_piso_pi2_2026-05-15.md
+	prova_conservacao_uninorm.md
+	resultado_cruzamento.md
+	resultado_fase1_decomposicao.md
+	resultado_fase3_bound.md
+	resultado_fit_assintotico.md
+	resultado_frente_c_explicita.md
+	resultado_perspectivas_novas.md
+	resultado_pnt_fita.md
+	resultado_ponte.md
+	resultado_roda_vs_correlacao.md
+	resultado_sonda_rh.md
+	resultado_sonda_rh_1e11.md
+	resultado_sonda_rh_1e18.md
+	resultado_sonda_rh_janela.md
+	resultado_sonda_rh_stream.md
+	resultado_sonda_rh_ultra.md
+	resultado_validador_massivo.md
+	resultado_variancia_crt_gap_2026-05-15.md
+	resultado_zq4_mertens.md
+fontes-legadas/brain/pesquisas/ponte_mat_cs/
+	revisao_completa.md
+	roadmap_rh.md
+fontes-legadas/brain/pesquisas/ponte_mat_cs/teoria/
+	fita_binaria_objeto_fundamental_v1.md
+fontes-legadas/brain/pesquisas/primos_curva_eliptica/
+	COMPILADO_DESCOBERTAS.md
+	CONSOLIDADO_FASE7_SCHOOF.md
+	PREPRINT_SCHOOF_M2.md
+	R3_MOTOR_CM_E_ZEROS_SECP256K1.md
+	R3_REVIEW.md
+	R3_ZEROS_LE_12528a1.md
+	RESULTADOS.md
+	RESUMO.md
+	SINTESE_E_PROXIMOS_PASSOS.md
+fontes-legadas/brain/pesquisas/primos_curva_eliptica/resultados/
+	resultados_m2_ec_2026-05-14.md
+	resultados_m2_ec_2026-05-16.md
+	resultados_m2_ec_logdetrend_2026-05-17.md
+	resultados_m2_ec_logdetrend_v2_2026-05-17.md
+	resultados_np_cm_transition_2026-05-15.md
+fontes-legadas/brain/pesquisas/primos_curva_eliptica/
+	zeros_LE_hipotese.md
+fontes-legadas/brain/pesquisas/primos_gaps/
+	18_cobertura_modular.md
+	Bacias Compostas Induzidas por CRT.md
+	RESUMO.md
+	conexao_cramer_crt.md
+fontes-legadas/brain/pesquisas/teoria_rh/
+	LOG_PESQUISA.md
+	RESUMO.md
+	aplicacoes_elevacao_fraccional.md
+	artigo_final_primorial_dilation.md
+	compilado_resultados_teoria_rh_2026-05-15.md
+	conexao_zeta2_elevacao.md
+	elevacao_fraccional_selberg.md
+	prova_Ck_Ok.md
+	rh_C_k_serie.md
+	rh_constante_debruijn_newman.md
+	rh_elevacao_fraccional_fases.md
+	rh_large_sieve_tensorial.md
+	rh_ponto_critico_formal.md
+	rh_quantum_primorial_circuit.md
+	rh_termometro_espectral.md
+	rh_trace_selberg_operador.md
+	rh_valores_superiores_zeta.md
+	sprint1_resultados_verificacao.md
+	teoria_forte_elevacao_fraccional.md
+	uniformidade_elliott_halberstam.md
+fontes-legadas/brain/pesquisas/uniformidade_tensorial_vaughan/
+	README.md
+	RESUMO.md
+fontes-legadas/brain/pesquisas/uniformidade_tensorial_vaughan/resultados/
+	prova_quarto_momento_2026-05-14.md
+	resultado_4_caminhos_prova_Ck.md
+	resultado_CLT_gaussianidade.md
+	resultado_caminho_hibrido.md
+	resultado_cancelamento_full_dft.md
+	resultado_ck_k11_estabilidade.md
+	resultado_conexao_teoria.md
+	resultado_distribuicao_exponencial.md
+	resultado_interferencia_destrutiva.md
+	resultado_large_sieve_granville.md
+	resultado_prova_rho_negativo.md
+	resultado_quarto_momento_CLT.md
+	resultado_somas_caracteres_ck.md
+	resultado_vaughan_decomp.md
+fontes-legadas/brain/pesquisas/uniformidade_tensorial_vaughan/teoria/
+	prova_rho_negativo.md
+	teorema_cancelamento_cruzado.md
+fontes-legadas/brain/propostas/P-016_retratacao_c7_gate_tautologia/
+	PROPOSTA.md
+fontes-legadas/brain/propostas/P-017_retratacao_preprint_coordenadas_primoriais/
+	PROPOSTA.md
+fontes-legadas/brain/propostas/P-018_higiene_retroativa_R05_R06/
+	PROPOSTA.md
+fontes-legadas/brain/propostas_arquivadas/P-003_investigacao_ecdlp_orbita/
+	RELATORIO_FINAL.md
+fontes-legadas/brain/propostas_arquivadas/P-004_motor_v58_estado_atual/
+	V58_MOTOR_COMPLETO.md
+	v58_validation_report.md
+fontes-legadas/brain/propostas_arquivadas/P-006_generalizacao_espectral_gauss/
+	PROPOSTA_PROVA.md
+fontes-legadas/brain/propostas_arquivadas/P-008_densidade_nula_multidimensional/
+	PROPOSTA.md
+fontes-legadas/brain/propostas_arquivadas/P-009_hecke_eisenstein_m2_scale10/
+	PROPOSTA.md
+fontes-legadas/brain/propostas_arquivadas/P-012_kummer_carries_fatoracao_bipartida/
+	PROPOSTA.md
+fontes-legadas/brain/propostas_arquivadas/P-014_ponte_btt_circularidade/
+	PROPOSTA.md
+fontes-legadas/brain/propostas_arquivadas/P-015_correcao_C044_gamma_nicolas/
+	PROPOSTA.md
+fontes-legadas/brain/shared/algoritmos/em_validacao_2/
+	diagnostico_cascata.md
+fontes-legadas/brain/shared/algoritmos/em_validacao_3/
+	avalanche_analitica_explicacao.md
+fontes-legadas/brain/shared/algoritmos/
+	odometro_segmentado.md
+fontes-legadas/brain/shared/referencias/
+	A004080_numeros_harmonicos.md
+	fatoracao_hibrida_crt_vs_sieve.md
+	referencias.md
+fontes-legadas/brain/shared/teorias/
+	RESUMO.md
+	algoritmo_geracao_linear_primos.md
+	algoritmo_sem_divisao.md
+	arvore_genealogica_11.md
+	binomio_primorial.md
+	compilacao_todos_achados.md
+	contribuicoes_originais_v1.md
+	dna_primorial_tabela4_v2.md
+	dominios_primoriais_v2.md
+	dualidade_inteiros_primos.md
+	duas_forcas_padrao_N.md
+	extrapolacoes_resultados.md
+	fatoracao_sistema_booleano_gf2.md
+	fita_binaria_objeto_fundamental_v1.md
+	formula_conexao_primos.md
+	formula_para_primos.md
+	formulas_bases_primoriais.md
+	implicacoes_teoria_primos.md
+fontes-legadas/brain/shared/teorias/legado/fundamentos/
+	base_de_tudo_harmonica_primos.md
+fontes-legadas/brain/shared/teorias/
+	legendre_anomaly.md
+	licoes_gnfs_matrioska.md
+	organizacao_teorias_v2.md
+	predicao_spf_crt.md
+	quadrados_primorial.md
+	serie_geometrica_primorial_v3.md
+	sistema_coordenadas_primorial.md
+	spoke_bit_original.md
+	validacao_primorial_fourier.md
+	verificacoes_zeta_completas.md
+fontes-legadas/labs/crivagem_kummer_altas_dimensoes/
+	01_topologia_p_adica_kummer.md
+	LOG_PESQUISA.md
+fontes-legadas/labs/crivo_tensorial_bridge/
+	VERIFICACAO_CUN_ASSINTOTICA_2026-06-01.md
+	analise_asintotica_cun.md
+	crivo_tensorial_bridge_log_beta.md
+fontes-legadas/labs/crivo_tensorial_bridge/pesquisa/lab/notas/
+	N-001-cun-enunciavel-omega-fiorilli-martin.md
+fontes-legadas/labs/crivo_tensorial_bridge/pesquisa/propostas/
+	CTB-P-001-v-hat-tende-a-O1-nao-a-ln-q.md
+fontes-legadas/labs/curvas_elipticas_schoof/
+	COMPILADO_DESCOBERTAS.md
+	MOTOR_SEA_CM_KERNEL.md
+	R3_REVIEW.md
+	RELATORIO_FINAL_ECDLP_PATTERNS.md
+	RESULTADOS.md
+	SINTESE_E_PROXIMOS_PASSOS.md
+fontes-legadas/labs/curvas_elipticas_schoof/pesquisa/lab/notas/
+	N-001-ressonador-contra-o-nulo-que-absorve-a-decomposicao-CM.md
+fontes-legadas/labs/curvas_elipticas_schoof/resultados/
+	auditoria_m2_ec_2026-05-19.md
+	resultados_curve_profiles_2026-05-18.md
+	resultados_np_cm_transition_2026-05-15.md
+	resultados_schoof_256bit_secp256k1_2026-05-22.md
+	secp256k1_flint_256bit.md
+fontes-legadas/labs/curvas_elipticas_schoof/
+	verify_r09_wall_resultado.md
+fontes-legadas/labs/generalizacao_espectral_algebrica/
+	01_hipotese_espectral_aneis.md
+fontes-legadas/labs/generalizacao_ruido_central/
+	01_modelo_ruido_k_central.md
+fontes-legadas/labs/inevitabilidade_estrutural_primos_ramsey/
+	LOG_PESQUISA.md
+	compilado_literatura.md
+fontes-legadas/labs/inevitabilidade_estrutural_primos_ramsey/hipoteses/
+	H5_indexacao_combinadic_cliques.md
+	H5b_null_grau_preservado_beta.md
+	H5c_pressao_exclusao_colapso_beta.md
+	H5d_deficit_limite_pontual_beta.md
+	H5e_beta_model_core_beta.md
+	H5f_colapso_grafonico_beta.md
+	H5g_paley_discriminante_beta.md
+fontes-legadas/labs/inevitabilidade_estrutural_primos_ramsey/pesquisa/lab/notas/
+	N-001-k4-duas-familias-delta4.md
+	N-002-controle-de-mistura-k5-e-segundo-null.md
+	N-003-celula-vazia-do-D001-e-segundo-null-do-TCG.md
+	N-004-calibracao-do-zero-e-celula-do-D001-por-construcao.md
+	N-005-triagem-tcg-randomizar-aritmetica.md
+	N-006-desconfundir-ensemble-F-degrau-M.md
+	N-007-teto-de-literatura-do-denominador-arestas-proibidas.md
+	N-008-portao-de-literatura-e-alvo-de-mistura-convergido.md
+	PP-001-pre-parecer-esboco-ipr-p-002.md
+fontes-legadas/labs/inevitabilidade_estrutural_primos_ramsey/
+	primos_ramsey_inevitabilidade_estrutural.md
+fontes-legadas/labs/inevitabilidade_estrutural_primos_ramsey/validacoes/
+	exp02_tcg_vs_random_20seeds_resultado.md
+	exp03_euler_product_dk_resultado.md
+	exp04_null_grau_preservado_resultado.md
+	exp05_pressao_exclusao_resultado.md
+	exp06_deficit_triangulos_resultado.md
+	exp06b_configmodel_denso_resultado.md
+	exp07_beta_model_core_resultado.md
+	exp08_colapso_grafonico_resultado.md
+	exp09_paley_discriminante_resultado.md
+fontes-legadas/labs/informacao_crivo_gaps/pesquisa/lab/briefings/
+	B-002-hazard-informacional-proximo-primo.md
+	B-003-e6-varredura-y-pipeline-original.md
+	B-004-e7-primos-versus-p2.md
+	B-005-ponte-fatoracao-um-sobre-log.md
+fontes-legadas/labs/informacao_crivo_gaps/pesquisa/lab/notas/
+	N-001-precedencia-mask8-informacao-gaps.md
+	N-002-hazard-informacional-proximo-primo.md
+	N-003-e6-varredura-y-pipeline-original.md
+	N-004-e7-primos-versus-p2.md
+fontes-legadas/labs/langlands_geometric_bridge/
+	gaitsgory_conexao.md
+	impacto_gaitsgory_completo.md
+fontes-legadas/labs/langlands_geometric_bridge/teorias/
+	langlands_rosetta_stone.md
+fontes-legadas/labs/mertens_oscilacao_segunda_ordem/pesquisa/lab/notas/
+	N-001-residuo-segunda-ordem.md
+	N-002-oscilacao-e-erro-de-contagem.md
+fontes-legadas/labs/mertens_oscilacao_segunda_ordem/pesquisa/propostas/
+	P-001-expoente-residuo-absoluto.md
+	P-002-expoente-residuo-absoluto-revisada.md
+	P-003-erro-de-contagem-carrega-a-oscilacao.md
+	P-004-erro-de-contagem-aninhado.md
+fontes-legadas/labs/mertens_oscilacao_segunda_ordem/pesquisa/vereditos/
+	veredito-P-004-2026-07-26T01-12-03-054Z.md
+fontes-legadas/labs/sato_tate_vertical_cliques/
+	DOSSIE_C6.md
+	PLANEJAMENTO_EXTRACAO_MAXIMA.md
+	SCHEDULER_PESQUISA.md
+	STATUS_GLOBAL_POS_512.md
+fontes-legadas/labs/sato_tate_vertical_cliques/exploratorio_c6/
+	c6_paley_modular_report.md
+fontes-legadas/labs/sato_tate_vertical_cliques/pesquisa/
+	avancos.md
+	diario.md
+	direcoes.md
+	estado-historico.md
+	estado.md
+fontes-legadas/labs/sato_tate_vertical_cliques/pesquisa/lab/briefings/
+	B-001-normalizacao-v2-precedente-c075.md
+	TEMPLATE-briefing.md
+fontes-legadas/labs/sato_tate_vertical_cliques/pesquisa/lab/notas/
+	N-001-validacao-numerica-c075-cadeia-s512-c3-k5.md
+	TEMPLATE-nota.md
+fontes-legadas/labs/sato_tate_vertical_cliques/pesquisa/propostas/
+	TEMPLATE-proposta.md
+	fila.md
+fontes-legadas/labs/sato_tate_vertical_cliques/red_team/
+	anomalia_mod7_red_team.md
+	cancelamentos_residuais_t5_linear_red_team.md
+	decomposicao_nucleos_x_par_grande_red_team.md
+	gamma_srg_red_team.md
+	identidades_residuais_srg_red_team.md
+	metrica_mod7_t5_residual.md
+	metrica_nao_t5_anomalia_mod7_v1.md
+	normalizacao_c5_red_team.md
+	normalizacao_s512_c3_gamma_red_team.md
+	orbitas_anharmonicas_uv_par_grande_red_team.md
+	orbitas_s3_uv_par_grande_red_team.md
+	prova_local_r5_r4_red_team.md
+	prova_r5_r4_legendre_red_team.md
+	prova_somas_duplas_kernel_x_red_team.md
+	red_team_cadeia_sumV_Qp_J.md
+fontes-legadas/labs/sato_tate_vertical_cliques/referencias/
+	AUDITORIA_ACESSO_DICKSON_1935_T_D.md
+	AUDITORIA_CAMERON_GOETHALS_SEIDEL_1978_SUBCONSTITUINTES.md
+	AUDITORIA_EVANS_PULHAM_SHEEHAN_1981.md
+	AUDITORIA_PRECEDENCIA_FINAL_K5_C3_T5_PLANO.md
+	AUDITORIA_SELBERG_DIXON_LEMA_J.md
+	BUSCA_CAMADA_ESTRUTURAL_REGULARIDADE_SRG_2026-07-23.md
+	BUSCA_CITACOES_EPS_CICLOTOMICAS_2026-07-23.md
+	BUSCA_DICKSON_1935_CICLOTOMIA_ORDEM5.md
+	BUSCA_EXTERNA_PRECEDENCIA_K5_C3_2026-07-23.md
+	BUSCA_FORMULA_K4_G2Q_2026-07-27.md
+	BUSCA_INTERSECOES_ORDEM4_PALEY_2026-07-23.md
+	BUSCA_K4_G2Q_FOUR_CLIQUES_2026-07-27.md
+	BUSCA_PAIRWISE_SQUARE_DIFFERENCES_2026-07-23.md
+	BUSCA_TERMOS_SEM_NOTACAO_K4_G2Q_2026-07-28.md
+	CONSOLIDACAO_PRECEDENCIA_K5_C3_T5_2026-07-28.md
+	FICHAMENTO_BUCHAEV_TSFASMAN_2026_QR_LENGTH_4_5.md
+	FICHAMENTO_ESTADO_DA_ARTE.md
+	FICHAMENTO_EVANS_PULHAM_SHEEHAN_1981_K4.md
+	FICHAMENTO_KOVACIKOVA_2018_INDUCED_SUBGRAPHS_SRG.md
+	INDEX.md
+	PRECEDENCIA_C5_T5.md
+	TRANSCRICAO_CARLITZ_1956_EQUACAO_DIAGONAL.md
+	TRANSCRICAO_DICKSON_1935_COMPOSITE_E20.md
+	TRANSCRICAO_KATRE_RAJWADE_1985_ORDEM5.md
+	TRANSCRICAO_KATRE_RAJWADE_1987_JACOBSTHAL_ORDEM4.md
+	TRANSCRICAO_PARNAMI_AGRAWAL_RAJWADE_1982_AIJ_JACOBI.md
+	VARREDURA_CITACOES_ABLMP_K4_G2Q_2026-07-28.md
+	bhowmik_barman_2022_peisert_complete_subgraphs_arxiv2205.03928.pdf
+	bhowmik_barman_2023_cliques_orders_three_four_paley_type_arxiv2301.07021.pdf
+	bringmann_kane_pujahari_2020_moments_trace_frobenius_arithmetic_progressions_arxiv2010.15325.pdf
+	bringmann_kane_pujahari_2021_odd_moments_trace_frobenius_arxiv2112.08205.pdf
+	brouwer_martin_2021_triple_intersection_numbers_paley_arxiv2109.03654.pdf
+	brouwer_martin_2021_triple_intersection_numbers_paley_arxiv2109.03654.txt
+	buchaev_tsfasman_2026_quadratic_residue_patterns_length_4_5_arxiv2607.17418.pdf
+	buchaev_tsfasman_2026_quadratic_residue_patterns_length_4_5_arxiv2607.17418.txt
+	cameron_goethals_seidel_1978_st_andrews_metadata.html
+	carlitz_1956_number_solutions_particular_equation_finite_field.pdf
+	carlitz_1956_number_solutions_particular_equation_finite_field.txt
+fontes-legadas/labs/sato_tate_vertical_cliques/referencias/carlitz_1956_scan_pages/
+	carlitz_1956_page_01.png
+	carlitz_1956_page_02.png
+	carlitz_1956_page_03.png
+	carlitz_1956_page_04.png
+	carlitz_1956_page_05.png
+fontes-legadas/labs/sato_tate_vertical_cliques/referencias/
+	conrad_2014_quadratic_residue_patterns_modulo_prime.pdf
+	conrad_2014_quadratic_residue_patterns_modulo_prime.txt
+	dawsey_mccarthy_2020_formula_3_6_crop.png
+	dawsey_mccarthy_2020_formulas_3_7_3_11_crop.png
+	dawsey_mccarthy_2020_generalized_paley_complete_subgraphs_arxiv2006.14716.pdf
+	dawsey_mccarthy_2020_generalized_paley_complete_subgraphs_arxiv2006.14716.txt
+	dawsey_mccarthy_2020_p7_formula_3_6.png
+	dawsey_mccarthy_2020_p7_formula_3_6_700dpi.png
+	dawsey_mccarthy_2021_hypergeometric_functions_modular_forms_arxiv2101.06303.pdf
+	evans_publications_ucsd_2026-07-23.html
+	evans_pulham_sheehan_1981_complete_subgraphs_pulham.pdf
+	evans_pulham_sheehan_1981_complete_subgraphs_pulham.txt
+	fuselier_2007_hypergeometric_finite_fields_modular_forms_elliptic_curves.pdf
+	fuselier_2007_hypergeometric_finite_fields_modular_forms_elliptic_curves.txt
+	greene_1987_hypergeometric_functions_finite_fields.pdf
+	greene_1987_hypergeometric_functions_finite_fields.txt
+	greene_1987_p83_corollary_3_14.png
+	greene_1987_p84_theorem_3_15.png
+	greene_1987_p90_theorem_4_9.png
+	greene_1987_p97_theorem_4_37.png
+	greene_1987_theorems_3_15_3_20-09.png
+	greene_1987_theorems_3_15_3_20-10.png
+	katre_rajwade_1985_complete_cyclotomic_problem_prime_modulus.pdf
+	katre_rajwade_1985_complete_cyclotomic_problem_prime_modulus.txt
+fontes-legadas/labs/sato_tate_vertical_cliques/referencias/katre_rajwade_1985_scan_pages/
+	katre_rajwade_1985_complete_cyclotomic_problem_prime_modulus_page_01.png
+	katre_rajwade_1985_complete_cyclotomic_problem_prime_modulus_page_02.png
+	katre_rajwade_1985_complete_cyclotomic_problem_prime_modulus_page_03.png
+	katre_rajwade_1985_complete_cyclotomic_problem_prime_modulus_page_04.png
+	katre_rajwade_1985_complete_cyclotomic_problem_prime_modulus_page_05.png
+	katre_rajwade_1985_complete_cyclotomic_problem_prime_modulus_page_06.png
+	katre_rajwade_1985_complete_cyclotomic_problem_prime_modulus_page_07.png
+	katre_rajwade_1985_complete_cyclotomic_problem_prime_modulus_page_08.png
+	katre_rajwade_1985_complete_cyclotomic_problem_prime_modulus_page_09.png
+fontes-legadas/labs/sato_tate_vertical_cliques/referencias/katre_rajwade_1987_scan_pages/
+	katre_rajwade_1987_sign_ambiguity_cyclotomic_order4_jacobsthal_page_01.png
+	katre_rajwade_1987_sign_ambiguity_cyclotomic_order4_jacobsthal_page_02.png
+	katre_rajwade_1987_sign_ambiguity_cyclotomic_order4_jacobsthal_page_03.png
+	katre_rajwade_1987_sign_ambiguity_cyclotomic_order4_jacobsthal_page_04.png
+	katre_rajwade_1987_sign_ambiguity_cyclotomic_order4_jacobsthal_page_05.png
+	katre_rajwade_1987_sign_ambiguity_cyclotomic_order4_jacobsthal_page_06.png
+	katre_rajwade_1987_sign_ambiguity_cyclotomic_order4_jacobsthal_page_07.png
+	katre_rajwade_1987_sign_ambiguity_cyclotomic_order4_jacobsthal_page_08.png
+	katre_rajwade_1987_sign_ambiguity_cyclotomic_order4_jacobsthal_page_09.png
+	katre_rajwade_1987_sign_ambiguity_cyclotomic_order4_jacobsthal_page_10.png
+	katre_rajwade_1987_sign_ambiguity_cyclotomic_order4_jacobsthal_page_11.png
+fontes-legadas/labs/sato_tate_vertical_cliques/referencias/
+	katre_rajwade_1987_sign_ambiguity_cyclotomic_order4_jacobsthal.pdf
+	katre_rajwade_1987_sign_ambiguity_cyclotomic_order4_jacobsthal.txt
+	kiritchenko_tsfasman_vladuts_zakharevich_2025_quadratic_residue_patterns_k3_arxiv2403.16326.pdf
+	kiritchenko_tsfasman_vladuts_zakharevich_2025_quadratic_residue_patterns_k3_arxiv2403.16326.txt
+	kovacikova_2018_induced_subgraphs_srg_arxiv1812.05353.pdf
+	kovacikova_2018_induced_subgraphs_srg_arxiv1812.05353.txt
+	kunisky_yu_2023_sos_lower_bound_paley_clique.pdf
+	mccarthy_springfield_2024_hypergeometric_orbits_generalized_paley.pdf
+	mccarthy_springfield_2024_hypergeometric_orbits_generalized_paley.txt
+	parnami_agrawal_rajwade_1982_jacobi_sums_cyclotomic_numbers.pdf
+	parnami_agrawal_rajwade_1982_jacobi_sums_cyclotomic_numbers.txt
+fontes-legadas/labs/sato_tate_vertical_cliques/referencias/parnami_agrawal_rajwade_1982_scan_pages/
+	parnami_agrawal_rajwade_1982_jacobi_sums_cyclotomic_numbers_page_01.png
+	parnami_agrawal_rajwade_1982_jacobi_sums_cyclotomic_numbers_page_02.png
+	parnami_agrawal_rajwade_1982_jacobi_sums_cyclotomic_numbers_page_03.png
+	parnami_agrawal_rajwade_1982_jacobi_sums_cyclotomic_numbers_page_04.png
+	parnami_agrawal_rajwade_1982_jacobi_sums_cyclotomic_numbers_page_05.png
+	parnami_agrawal_rajwade_1982_jacobi_sums_cyclotomic_numbers_page_06.png
+	parnami_agrawal_rajwade_1982_jacobi_sums_cyclotomic_numbers_page_07.png
+fontes-legadas/labs/sato_tate_vertical_cliques/referencias/
+	pech_2014_highly_regular_strongly_regular_graphs_arxiv1404.7716.pdf
+	pech_2014_highly_regular_strongly_regular_graphs_arxiv1404.7716.txt
+	reichard_2014_srg_7_vertex_condition_arxiv1401.6816.pdf
+	reichard_2014_srg_7_vertex_condition_arxiv1401.6816.txt
+	yip_2020_clique_number_paley_prime_power_arxiv2004.01175.pdf
+fontes-legadas/labs/sato_tate_vertical_cliques/teorias/
+	ajuste_quinticas_tamanho48_remanescentes_c4_gamma_v1.md
+	analise_pares_residuais_character_sums_v1_beta.md
+	auditoria_agregados_corrigidos_triviais_v1.md
+	auditoria_beta_fronteira_degenerada_3f2_U_v1.md
+	auditoria_beta_rota_dixon_greene_v1.md
+	auditoria_cancelamento_grau7_grau8_multi_primos_v1.md
+	auditoria_cancelamento_grau8_cauda_p41_v1.md
+	auditoria_congruencia_contagens_padroes_e7_e8_v1.md
+	auditoria_constancia_orbital_p41_sem_baseline_grau7_v1.md
+	auditoria_falha_p41_sem_baseline_grau7_v1.md
+	auditoria_promocao_s512_c3_k5_v1.md
+	auditoria_split_irred_selberg_j_v1.md
+	auditoria_vetor_dominante_sem_baseline_grau7_v1.md
+	auditoria_vetores_recorrentes_sem_baseline_grau7_v1.md
+	bloco_quadratico_total_c4_gamma_v1.md
+	bloco_sextico_total_c4_gamma_v1.md
+	cadeia_global_512_residuais_fechados_v1.md
+	cancelamentos_residuais_paley_v1_beta.md
+	classe_vertical_01ef_v1_beta.md
+	classes_suporte_t5_linear_v1_beta.md
+	classificacao_classes_suporte_t5_linear_v1_beta.md
+	classificacao_cubica_c4_gamma_v1.md
+	classificacao_excecoes_agregados_e7_v1.md
+	classificacao_quadratica_c4_gamma_v1.md
+	classificacao_quartica_c4_gamma_v1.md
+	classificacao_quintica_c4_gamma_v1.md
+	classificacao_setima_c4_gamma_v1.md
+	classificacao_sextica_c4_gamma_v1.md
+	consolidacao_diagnostico_setimo_por_tamanhos_v1.md
+	consolidacao_fechamento_512_masks_v1.md
+	contra_auditoria_p61_e7_e8_v1.md
+	contrato_indices_xk_c6_w3_v1.md
+	decomposicao_nucleos_x_par_grande_v1_beta.md
+	defeito_r5_r4_razao_cruzada_v1_beta.md
+	derivacao_c3_gamma_ciclotomica_v1_beta.md
+	diagnostico_nucleos_residuais_grau34_v1_beta.md
+	diagnostico_quinticas_tamanho48_c4_gamma_v1.md
+	diagnostico_setimas_tamanho12_c4_gamma_v1.md
+	diagnostico_setimas_tamanho24_c4_gamma_v1.md
+	diagnostico_setimas_tamanho48_c4_gamma_v1.md
+	diagnostico_setimas_tamanho8_c4_gamma_v1.md
+	diagnostico_sexticas_pequenas_c4_gamma_v1.md
+	diagnostico_sexticas_tamanho12_c4_gamma_v1.md
+	diagnostico_sexticas_tamanho24_c4_gamma_v1.md
+	diagnostico_traco_cubico_representante_legendre_v1_beta.md
+	dupla_contagem_t5_linear_tipos_v1_beta.md
+	estrutura_par_residual_grande_wedges_arvores_v1_beta.md
+	expansao_afim_par_grande_compacto_v1_beta.md
+	expansao_caracteres_t5_linear_v1_beta.md
+	explicacao_elementar_e7_e8_por_padroes_v1.md
+	explicacao_soma_positiva_produto_sinais_v1.md
+	fatores_finos_R_ge7_c4_gamma_v1.md
+	fatores_residuo_ge3_c4_gamma_v1.md
+	fatores_residuo_ge4_c4_gamma_v1.md
+	fatores_residuo_ge5_c4_gamma_v1.md
+	fatores_residuo_ge6_c4_gamma_v1.md
+	formulas_cubicas_tamanho12_c4_gamma_v1.md
+	formulas_cubicas_tamanho24_c4_gamma_v1.md
+	formulas_cubicas_tamanho48_c4_gamma_v1.md
+	formulas_quadraticas_ancoradas_c4_gamma_v1.md
+	formulas_quadraticas_internas_c4_gamma_v1.md
+	formulas_quarticas_tamanho12_c4_gamma_v1.md
+	formulas_quarticas_tamanho24_c4_gamma_v1.md
+	formulas_quarticas_tamanho48_c4_gamma_v1.md
+	formulas_quinticas_tamanho12_c4_gamma_v1.md
+	formulas_quinticas_tamanho24_c4_gamma_v1.md
+	gates_c6_w3_v1.md
+	granular_p97_estratos_sinais_v1.md
+	identidade_linear_tipos_residuais_paley_v1_beta.md
+	irregularidade_gamma_kovacikova_v1_beta.md
+	kernel_quartico_legendre_v1_beta.md
+	mapa_complemento_512_masks_final_v1.md
+	mapa_complemento_512_masks_v10_beta.md
+	mapa_complemento_512_masks_v11_beta.md
+	mapa_complemento_512_masks_v12_beta.md
+	mapa_complemento_512_masks_v1_beta.md
+	mapa_complemento_512_masks_v2_beta.md
+	mapa_complemento_512_masks_v3_beta.md
+	mapa_complemento_512_masks_v4_beta.md
+	mapa_complemento_512_masks_v5_beta.md
+	mapa_complemento_512_masks_v6_beta.md
+	mapa_complemento_512_masks_v7_beta.md
+	mapa_complemento_512_masks_v8_beta.md
+	mapa_complemento_512_masks_v9_beta.md
+	mapa_estratos_nao_globais_s1_309_v1.md
+	mapa_rrrrr_vs_k5_v1_beta.md
+	normalizacao_afim_par_grande_compacto_v1_beta.md
+	normalizacao_global_s512_c3_gamma_k5_v1.md
+	normalizacao_global_s512_c3_gamma_k5_v2.md
+	orbitas_3f2_mapa_v1_beta.md
+	orbitas_anharmonicas_uv_par_grande_v1_beta.md
+	orbitas_s3_uv_par_grande_v1_beta.md
+	par_residual_pequeno_s4_s5_v1_beta.md
+	parametrizacao_classe_razao_cruzada_r5_r4_v1_beta.md
+	parametrizacao_uv_par_grande_compacto_v1_beta.md
+	parametro_legendre_kernel_quartico_v1_beta.md
+	parametros_kovacikova_paley_v1_beta.md
+	pivot_e7_produto_global_pos_p97_v1.md
+	ponte_legendre_cliques_v1_beta.md
+	prefixo_cubico_c4_gamma_v1.md
+	prefixo_polinomial_c4_gamma_v1.md
+	prefixo_quartico_c4_gamma_v1.md
+	prefixo_quintico_c4_gamma_v1.md
+	preparacao_c6_w3_bloqueada.md
+	primeiro_termo_constante_c4_gamma_v1.md
+	produto_global_primeiro_c4_nao_zero_v1.md
+	prova_composicao_j_2u_v1.md
+	prova_fibras_discriminante_AB_v1.md
+	prova_monomios_t5_g1_g2_v1.md
+	prova_monomios_t5_g3_v1.md
+	prova_orbitas_4_2_polinomiais_restantes_v1.md
+	prova_orbitas_4_2_u_restantes_v1.md
+	red_team_base_ciclotomica_ordem20_s512_v1_beta.md
+	red_team_decomposicao_nucleos_x_par_grande_v1_beta.md
+	red_team_e7_e8_padroes_primos_maiores_v1.md
+	red_team_p41_orbitas_setimas_sem_baseline_v1.md
+	reducao_afim_s4_s5_v1_beta.md
+	reducao_nucleo_A_kernel_x_v1_beta.md
+	reducao_soma_dupla_lambda_quartica_v1_beta.md
+	reducao_tracos_nucleos_residuais_grau34_v1_beta.md
+	refino_assinatura_11_v1_beta.md
+	refino_assinatura_12_v1_beta.md
+	refino_assinatura_22_v1_beta.md
+	refino_assinatura_30_v1_beta.md
+	refino_assinatura_32_v1_beta.md
+	refino_assinatura_51_v1_beta.md
+	refino_bordas_puras_20_40_v1_beta.md
+	refino_extremos_10_50_v1_beta.md
+	refino_l0_assinatura_41_v1_beta.md
+	refino_l0_assinaturas_21_31_v1_beta.md
+	refino_orbitas_risco_complemento_v1_beta.md
+	refino_orbitas_triangulo_bordas_v1_beta.md
+	refino_saldo_v12_11_masks_v1_beta.md
+	reparametrizacao_R_ge7_pmenos5_v1.md
+	soma_w_legendre_lambda_v1_beta.md
+	subtotal_cubico_fechado_c4_gamma_v1.md
+	subtotal_quartico_48_24_c4_gamma_v1.md
+	subtotal_quintico_48_24_12_c4_gamma_v1.md
+	subtotal_quintico_48_24_c4_gamma_v1.md
+	subtotal_quintico_tamanho48_c4_gamma_v1.md
+	subtotal_sextico_48_24_12_c4_gamma_v1.md
+	subtotal_sextico_48_24_c4_gamma_v1.md
+	subtotal_sextico_tamanho24_c4_gamma_v1.md
+	subtotal_sextico_tamanho48_c4_gamma_v1.md
+	tabela_bruta_c4_gamma_k6_v1.md
+	tabela_camadas_srg_eps_brouwer_lab_v1_beta.md
+	termos_lineares_c4_gamma_v1.md
+	transformacao_linear_kovacikova_paley_v1_beta.md
+fontes-legadas/labs/sato_tate_vertical_cliques/validacoes/
+	auditoria_classificacao_quadratica_c4_gamma.py
+	auditoria_tautologia_c6_resultado.md
+fontes-legadas/labs/sato_tate_vertical_cliques/w3_langlands/hipoteses/
+	H-001_genus2_a2_governs_W3.md
+	H-002_genus2_a1_sum_governs_W3.md
+lib/
+	legado-cmd.js
+	legado.js
+	pesquisa.js
+	registry-parser.js
+	tabela.js
+./
+	package-lock.json
+	package.json
+primesieve_src/.git/
+	COMMIT_EDITMSG
+	HEAD
+	config
+	description
+primesieve_src/.git/gk/
+	config
+primesieve_src/.git/hooks/
+	applypatch-msg.sample
+	commit-msg.sample
+	fsmonitor-watchman.sample
+	post-update.sample
+	pre-applypatch.sample
+	pre-commit.sample
+	pre-merge-commit.sample
+	pre-push.sample
+	pre-rebase.sample
+	pre-receive.sample
+	prepare-commit-msg.sample
+	push-to-checkout.sample
+	sendemail-validate.sample
+	update.sample
+primesieve_src/.git/
+	index
+primesieve_src/.git/info/
+	exclude
+primesieve_src/.git/logs/
+	HEAD
+primesieve_src/.git/logs/refs/heads/
+	master
+primesieve_src/.git/logs/refs/remotes/origin/
+	HEAD
+primesieve_src/.git/objects/00/
+	09c3109d7b8a2845b5032a81ad8a1ebf4dc5e7
+primesieve_src/.git/objects/03/
+	84b6bf98fbb0cef7a888abb3c57c9c0340c424
+primesieve_src/.git/objects/05/
+	33d2d1e7a939673e2b0eec3bc909b5dee5136b
+primesieve_src/.git/objects/06/
+	09aeef5a8e46cdae1aa54c9ce802d2ef5faeaa
+	91f67b202a873c99bdb9b99e15a667cb916a5b
+primesieve_src/.git/objects/07/
+	f0e7104c6cb69b307d26035e6591fc46e0a1fe
+primesieve_src/.git/objects/09/
+	7c5bd950df6735377fb44891dd833bcc1d18a0
+primesieve_src/.git/objects/0e/
+	904e8cfe4265b09b6591c1d56090479817685d
+primesieve_src/.git/objects/0f/
+	51db8543f10cd40f1f87946f98e59eb441c897
+	5c6cbeea7ec1329014a192d807e123138e35b4
+	aac3b4824d0ec4a65522d27db4dff56af6701f
+primesieve_src/.git/objects/11/
+	5479f87c186cd3d4a80deac8f89ed03dd1f04e
+	ec63865873202bf77c95bcb269716ce1ac4252
+primesieve_src/.git/objects/13/
+	303f1baa906ae1bdb3ae8fd51ed785401c8de6
+primesieve_src/.git/objects/14/
+	4f0c3cf800916a811c091e4c507ff8892fd15e
+primesieve_src/.git/objects/16/
+	228b147690b1a52779eb8757c090f1683c9af9
+	c4ea17b2991fb156a39967ac1cec6350a930db
+primesieve_src/.git/objects/19/
+	2b9594ddfbf440937d81de747b89ad00cc82e4
+	2d4eeb380c7dabf131bf3c5010856e67fcc7fd
+	d3b0d342068152df1d64c564256b18a374cbef
+primesieve_src/.git/objects/1d/
+	977d9d7465772d44e624d7d0df3a8799733d7f
+primesieve_src/.git/objects/21/
+	b4c50fe3ea3adf709a82e076bc501221c46ecf
+primesieve_src/.git/objects/22/
+	42c7bd6c5649f3053ad94815bdfeb35e8c186f
+primesieve_src/.git/objects/23/
+	c55fbdb4bf9c5878a3da5bd68b3bf32fc1bc27
+primesieve_src/.git/objects/26/
+	17976cdef1c85c3bead979605111b058190eea
+	e45dae8059a59af50052f37e787a08fb71ce0e
+primesieve_src/.git/objects/27/
+	d9d0556a910b46cf6c2373c4f287c1bb399248
+primesieve_src/.git/objects/28/
+	813565c90d1208b9e448bef4d4e27246ad3c87
+primesieve_src/.git/objects/29/
+	291450d8e67244826cc6ee953e68d2058ad49e
+primesieve_src/.git/objects/2b/
+	be05b6b7c0b4bb5048ee2d04b8d6037035495e
+primesieve_src/.git/objects/2c/
+	83fdb0ddbd7f924195ab51c506de73ed06c009
+	f519b969eb99f11a16da6811a9d7bd1f70b6e2
+primesieve_src/.git/objects/2e/
+	e774f9a7ea9eaab20263b428be897107da3d94
+primesieve_src/.git/objects/2f/
+	af2213cce61a0ec3fb139f0d27852578b410f5
+primesieve_src/.git/objects/30/
+	e57fbe2885a98244de174658d53afb84aef067
+primesieve_src/.git/objects/35/
+	841f39e5715353d4fafd6cc50bb91e51688876
+primesieve_src/.git/objects/37/
+	f3b2344944fbcfe157a368ae3d24dcf336b3dc
+primesieve_src/.git/objects/3a/
+	d5016d22379c4a7db7eafd9b122b0e4fdfebed
+primesieve_src/.git/objects/3b/
+	b331f7564dc9482c2c184c31cb51bb044e647d
+primesieve_src/.git/objects/3c/
+	c3a9c68dcf28f1e8b188092437332bdc5826eb
+primesieve_src/.git/objects/3d/
+	ccd731726d7faa8b29d8d7dba3b981a53ca497
+primesieve_src/.git/objects/41/
+	186a3db4ba31bed885aaf3fce3fad6823aa83d
+	bf84d1592b518ade1239cf6afdfe1140b235c3
+primesieve_src/.git/objects/42/
+	9a790853f14ba200bc6a703bcfd515dd2dfe63
+primesieve_src/.git/objects/48/
+	f13789ae1c2d4b0f70ffcda5224ada83aea794
+primesieve_src/.git/objects/4f/
+	1e825f91941f29416fc99d67870c9b2d84a037
+	aa89186131decb1b4e35669b33ca9aeacbe227
+	ba81e525292b41a7182cac5c6e30fc4a16f96e
+primesieve_src/.git/objects/50/
+	28e1689dcc3ae20dbcc1040d80fd6e736cd0aa
+	5e9b9ea35a8707f4317922cce52543dc450c08
+primesieve_src/.git/objects/51/
+	29350e5ca1e709ff8693ef6de0561ebd9d9dfb
+primesieve_src/.git/objects/53/
+	310360d78e2cbd6c6d1c0f09921401cd3b528d
+	9b080c8a08fdac795593492c5da01d5efec714
+primesieve_src/.git/objects/55/
+	3ceb6a085c2ab7aef2032275944db5ce7c14cb
+primesieve_src/.git/objects/56/
+	b9216a8930cdad2d20fc23dcdec10f66aebd4d
+primesieve_src/.git/objects/57/
+	74ab72874aad681c2903b1814145b25301780f
+primesieve_src/.git/objects/58/
+	39b394addb6804110b87d5e46aba0bc65c982a
+primesieve_src/.git/objects/5d/
+	e03e20c25948fdc453f09b8672437b8466253b
+primesieve_src/.git/objects/5e/
+	5f361c80da00e81c64586514f828364307b0f3
+primesieve_src/.git/objects/60/
+	494428e86453ec9e114a301ce8c4274d9cfb5d
+primesieve_src/.git/objects/61/
+	fa96b4402515977c50a2e9b7655293669b6f5f
+primesieve_src/.git/objects/63/
+	f62cb1191063c770aa4d8747e62be3460e7f7d
+primesieve_src/.git/objects/66/
+	51a9e594410a1ead30c10f0f7947e8ad1bc4c7
+primesieve_src/.git/objects/6a/
+	014cb3c5983ba22f19893f6ff9f83848f4df68
+primesieve_src/.git/objects/6b/
+	0ef21ca11e4e0fdd7c502e5796715ac58137cc
+primesieve_src/.git/objects/6c/
+	a427774b8eb262aaa95cdc37e2ba0e6fd3a065
+primesieve_src/.git/objects/6f/
+	6ce1bff74472c7d8ba876460e671002e57ad9a
+	e9cbc434c49b47a0f26948c7b702d3294106d8
+primesieve_src/.git/objects/72/
+	b0e88ad3abc711ce03dc91a8195592a53db4f5
+primesieve_src/.git/objects/74/
+	2f5245c09f19a25b79a2b11462c5003277b667
+	927ef70f3afefc119599307955f0eb38799522
+primesieve_src/.git/objects/78/
+	89fad09e5f76de8e5815ac6c372463e981e590
+primesieve_src/.git/objects/7b/
+	374e5a1dd8b1e36891a52179cbe4e5b05dc7cc
+primesieve_src/.git/objects/7d/
+	2e3240e4dbb7dd4b43a4d23038d7ee8aaba128
+primesieve_src/.git/objects/80/
+	3c62736bea92e9d2f4a8cafa1b52a1cccf4c9e
+	d13a30dec03c628b68b455f3e72af68019e229
+primesieve_src/.git/objects/81/
+	67fefdc98c5cb4da6a3f038cf857b2e625030c
+primesieve_src/.git/objects/82/
+	2f47497574af47840deee1213c9895bdc6e946
+primesieve_src/.git/objects/86/
+	92a8ebb4fe4c34428436c3980f1e722d260897
+primesieve_src/.git/objects/88/
+	ce3654c3f156a8fb05ac0f9b61c3e148126c54
+primesieve_src/.git/objects/89/
+	8d9c013848a1d25aaaad6bb6bde6583948ee28
+primesieve_src/.git/objects/8a/
+	d02092d2c23abc45f472b2b33d318738f00030
+primesieve_src/.git/objects/8c/
+	51115fc25c983e949b10b4a986456e09e29fe6
+	5d786e41e44c03f64099e9e6eedf919048bd85
+	6f702bc4b349d2c4b2ccc7030984113dd8bc63
+primesieve_src/.git/objects/8d/
+	af8a8ea0c2016b723a2fbdc8bc67e8a4080757
+primesieve_src/.git/objects/8e/
+	d353a3829e2e4aab0f89737d3e8d263291411a
+primesieve_src/.git/objects/8f/
+	4991b2ca45fe672d710ca7c0dac2c8390a2ac3
+primesieve_src/.git/objects/93/
+	7945bb4f12c2c7b5fce8b0fbdcfb216be61eff
+	f6de6b2a2ca4df49e724d6c1ea735822b868ab
+primesieve_src/.git/objects/94/
+	c0311755e8b85d7901654957b95a5dc7fecfe6
+primesieve_src/.git/objects/95/
+	73f7a358683ed030fe78fd0c5e29d9032337ab
+primesieve_src/.git/objects/96/
+	b98948d1762e06de2516193628c0cdc48fe939
+primesieve_src/.git/objects/97/
+	665b59f1723515ff80abb916c7777c5ec800b0
+primesieve_src/.git/objects/9b/
+	e5d32d7dc1382d6cf8680715e80912fd8abb13
+primesieve_src/.git/objects/9e/
+	6b769dbfccbb23137f1b6ec5e192df918e9770
+primesieve_src/.git/objects/a1/
+	c8e45876588763a63fe08926dfc13df9d0ddcb
+primesieve_src/.git/objects/a2/
+	bd2fba25c3b20743475e1ded3bd4bbeb74def6
+primesieve_src/.git/objects/a4/
+	e12ac1bf29ee6bd51434c6f0a4cfaac26b419c
+primesieve_src/.git/objects/a5/
+	2e3ea97c4f440f533ef692a13a9f5d4cbea032
+primesieve_src/.git/objects/a8/
+	3191951029b5a8d47543ae0d71c41b2aad4555
+	de0ddf6a985c11a791127eaf18a114a136f8a6
+primesieve_src/.git/objects/a9/
+	0cb6ae32971c9ea1e1030f1034a5372c1718b7
+	3a7c21a4de9c762b017fbd3f4b2e542deb369b
+primesieve_src/.git/objects/aa/
+	04e4c94ba935a7dc8c2768d7ae146b7509a9c1
+	c3a621b83aff97541dcdae6e9d1efa714c5226
+primesieve_src/.git/objects/ab/
+	31e5cbb911f1ce3aaeb78bf6fac389d28cec87
+primesieve_src/.git/objects/af/
+	15a11b29d021bbea47d6735dee7807221b3e48
+primesieve_src/.git/objects/b3/
+	5f567c2b995ac6939f38bb02d9c14ef707dde9
+primesieve_src/.git/objects/b4/
+	0667fe93e9cd797a6628a5612d787bd6614785
+	0a7ea187c2faed3b88e1e799d5e7091181500a
+	380d5cbcf3c191b409b8ce03019396c3284dfb
+	5b130e5d942b33e180eaf3c4dd4b870afe0621
+primesieve_src/.git/objects/b5/
+	58d0d64162183c5300b74aea33fca36d191db4
+primesieve_src/.git/objects/b6/
+	0028b5d85ba0af5c1a8edb5686b3d13e7f7bde
+	5168d87473d2a264cc6c5b1ca953279ae2eb24
+primesieve_src/.git/objects/b8/
+	168e914682c2e96483fd45f482f91b041a9439
+	517bf24d35c312de11126dc3288cc9ef0306ae
+primesieve_src/.git/objects/b9/
+	44526066b88e47b851c4b24a69bab641071fc8
+	5f673b5338de7ee4eedc4aab7b956a94e7deb5
+primesieve_src/.git/objects/ba/
+	1b61c5bbb67a958b21f8547d1b1e13ba96f287
+primesieve_src/.git/objects/bb/
+	e454ea7135dd8eb45240a61dfe707258beca6a
+primesieve_src/.git/objects/bf/
+	a256eb78520ac7492ae803e71ca8dde061c9ff
+primesieve_src/.git/objects/c0/
+	08fcd210458c71aefd493f4baf1678ffce5ec5
+primesieve_src/.git/objects/c1/
+	911d0dbc0f9b64ab9f792262f3f294bece413c
+primesieve_src/.git/objects/c4/
+	5c20a295a86b3f126ba05ce07b8ee5c8e91dff
+primesieve_src/.git/objects/c5/
+	ac12b42092ebbff63bc0b1366ce17ed8515a7f
+primesieve_src/.git/objects/c7/
+	291a6b58333cc18b11033a34c14be1c05753ff
+primesieve_src/.git/objects/c8/
+	bdd928b28e22b52958134c486370f8ad72c3ff
+primesieve_src/.git/objects/cb/
+	2d05b7fa186f7d16638edf5f88ad9bb10f90fa
+primesieve_src/.git/objects/cd/
+	afb06dca07aeab6f749e7f60fb02f9498cccd6
+primesieve_src/.git/objects/d1/
+	7ce63fbbd144c45e4aa409f573c948df4039a9
+primesieve_src/.git/objects/d2/
+	74ac8c09345970bc76ccc564fbe5d64b559ca5
+primesieve_src/.git/objects/d3/
+	efd1c612cc62bfe5a9b5009af50c5fcc562e8b
+primesieve_src/.git/objects/d4/
+	55177880d9bd3c5e7243bb8a789be3be8e6d35
+primesieve_src/.git/objects/d6/
+	cf7226981b7ef10965f25c90cc3650d9c13a67
+primesieve_src/.git/objects/d7/
+	2b9eccaf5b8d5da1988b0650c4974ff8637300
+primesieve_src/.git/objects/db/
+	70ce64782285af59351ef149a0e626fe188c13
+primesieve_src/.git/objects/e0/
+	0a118b79ae8185bd7b23f8e2695cbba7b00738
+	910a6afb04e6c5b35a0e90bcf02eb4ad7934ad
+	e75c79e4c0e0fe32ca655350b2a7b559d72abc
+primesieve_src/.git/objects/e3/
+	2a03a113b646623833276660e5354ae0b8c06a
+primesieve_src/.git/objects/e4/
+	9bd22548a869be34db21ce7cad03ccc7d8158b
+primesieve_src/.git/objects/e5/
+	9c5b27453c1fc9abb1f52fa78ba44240f3848b
+primesieve_src/.git/objects/eb/
+	318cf51ac4201921f0afb3b77e571dd523ac97
+primesieve_src/.git/objects/ec/
+	91ed352dcf151ddb0ea787e12989a79fc421e5
+primesieve_src/.git/objects/ef/
+	f2b352ebf3cbfc23e0d67df979137cd4717aa6
+primesieve_src/.git/objects/f1/
+	50e32d7264c3fab3c4ae99b1b840854570013d
+primesieve_src/.git/objects/f2/
+	2921ad4d94a432ca769d1ed12769ff5b85d6c8
+primesieve_src/.git/objects/f7/
+	980f7cd6fe0c36fb04edbd56f190f9afebd441
+primesieve_src/.git/objects/f9/
+	59638f59da866c7d540d7cf8a0b898c0547261
+primesieve_src/.git/objects/fa/
+	b4ffff63b527c2a600aeac925f0d2b8f58c39c
+primesieve_src/.git/objects/fb/
+	d0a627a7c1216e09a3dc506af117fa83806366
+primesieve_src/.git/objects/fc/
+	1039daa2240dd64a11b92a7d23d59c740628fc
+	ebb299d8827dddc7ee603a12032783966cc953
+primesieve_src/.git/objects/ff/
+	a9eae70487662f6148bc2fa445e7f7fae3ddff
+	d1a317b25ea538e422ca473e596662f8638527
+primesieve_src/.git/objects/pack/
+	pack-f80baded9cb1e681a6bb9551289cf76122b55fb9.idx
+	pack-f80baded9cb1e681a6bb9551289cf76122b55fb9.pack
+	pack-f80baded9cb1e681a6bb9551289cf76122b55fb9.rev
+primesieve_src/.git/
+	packed-refs
+primesieve_src/.git/refs/heads/
+	master
+primesieve_src/.git/refs/remotes/origin/
+	HEAD
+primesieve_src/.git/
+	shallow
+primesieve_src/
+	CMakeCache.txt
+primesieve_src/CMakeFiles/4.2.1/
+	CMakeCXXCompiler.cmake
+	CMakeDetermineCompilerABI_CXX.bin
+	CMakeRCCompiler.cmake
+	CMakeSystem.cmake
+primesieve_src/CMakeFiles/4.2.1/CompilerIdCXX/
+	CMakeCXXCompilerId.cpp
+	a.exe
+primesieve_src/CMakeFiles/
+	CMakeConfigureLog.yaml
+	CMakeDirectoryInformation.cmake
+primesieve_src/CMakeFiles/Export/23cdb2c5b647610a5edc077b0b877328/
+	primesieveShared-release.cmake
+	primesieveShared.cmake
+	primesieveStatic-release.cmake
+	primesieveStatic.cmake
+primesieve_src/CMakeFiles/
+	InstallScripts.json
+	Makefile.cmake
+	Makefile2
+	TargetDirectories.txt
+	cmake.check_cache
+primesieve_src/CMakeFiles/libprimesieve-static.dir/
+	DependInfo.cmake
+	build.make
+	cmake_clean.cmake
+	cmake_clean_target.cmake
+	compiler_depend.make
+	compiler_depend.ts
+	depend.make
+	flags.make
+	includes_CXX.rsp
+	link.txt
+	progress.make
+primesieve_src/CMakeFiles/libprimesieve-static.dir/src/
+	CountPrintPrimes.cpp.obj
+	CountPrintPrimes.cpp.obj.d
+	CpuInfo.cpp.obj
+	CpuInfo.cpp.obj.d
+	Erat.cpp.obj
+	Erat.cpp.obj.d
+	EratBig.cpp.obj
+	EratBig.cpp.obj.d
+	EratMedium.cpp.obj
+	EratMedium.cpp.obj.d
+	EratSmall.cpp.obj
+	EratSmall.cpp.obj.d
+	IteratorHelper.cpp.obj
+	IteratorHelper.cpp.obj.d
+	LookupTables.cpp.obj
+	LookupTables.cpp.obj.d
+	MemoryPool.cpp.obj
+	MemoryPool.cpp.obj.d
+	ParallelSieve.cpp.obj
+	ParallelSieve.cpp.obj.d
+	PreSieve.cpp.obj
+	PreSieve.cpp.obj.d
+	PrimeGenerator.cpp.obj
+	PrimeGenerator.cpp.obj.d
+	PrimeSieveClass.cpp.obj
+	PrimeSieveClass.cpp.obj.d
+	RiemannR.cpp.obj
+	RiemannR.cpp.obj.d
+	SievingPrimes.cpp.obj
+	SievingPrimes.cpp.obj.d
+	api-c.cpp.obj
+	api-c.cpp.obj.d
+	api.cpp.obj
+	api.cpp.obj.d
+primesieve_src/CMakeFiles/libprimesieve-static.dir/src/arch/x86/
+	cpuid.cpp.obj
+	cpuid.cpp.obj.d
+primesieve_src/CMakeFiles/libprimesieve-static.dir/src/
+	iterator-c.cpp.obj
+	iterator-c.cpp.obj.d
+	iterator.cpp.obj
+	iterator.cpp.obj.d
+	nthPrime.cpp.obj
+	nthPrime.cpp.obj.d
+	popcount.cpp.obj
+	popcount.cpp.obj.d
+primesieve_src/CMakeFiles/libprimesieve.dir/
+	DependInfo.cmake
+	build.make
+	cmake_clean.cmake
+	compiler_depend.make
+	compiler_depend.ts
+	depend.make
+	flags.make
+	includes_CXX.rsp
+	link.txt
+	linkLibs.rsp
+	objects.a
+	objects1.rsp
+	progress.make
+primesieve_src/CMakeFiles/libprimesieve.dir/src/
+	CountPrintPrimes.cpp.obj
+	CountPrintPrimes.cpp.obj.d
+	CpuInfo.cpp.obj
+	CpuInfo.cpp.obj.d
+	Erat.cpp.obj
+	Erat.cpp.obj.d
+	EratBig.cpp.obj
+	EratBig.cpp.obj.d
+	EratMedium.cpp.obj
+	EratMedium.cpp.obj.d
+	EratSmall.cpp.obj
+	EratSmall.cpp.obj.d
+	IteratorHelper.cpp.obj
+	IteratorHelper.cpp.obj.d
+	LookupTables.cpp.obj
+	LookupTables.cpp.obj.d
+	MemoryPool.cpp.obj
+	MemoryPool.cpp.obj.d
+	ParallelSieve.cpp.obj
+	ParallelSieve.cpp.obj.d
+	PreSieve.cpp.obj
+	PreSieve.cpp.obj.d
+	PrimeGenerator.cpp.obj
+	PrimeGenerator.cpp.obj.d
+	PrimeSieveClass.cpp.obj
+	PrimeSieveClass.cpp.obj.d
+	RiemannR.cpp.obj
+	RiemannR.cpp.obj.d
+	SievingPrimes.cpp.obj
+	SievingPrimes.cpp.obj.d
+	api-c.cpp.obj
+	api-c.cpp.obj.d
+	api.cpp.obj
+	api.cpp.obj.d
+primesieve_src/CMakeFiles/libprimesieve.dir/src/arch/x86/
+	cpuid.cpp.obj
+	cpuid.cpp.obj.d
+primesieve_src/CMakeFiles/libprimesieve.dir/src/
+	iterator-c.cpp.obj
+	iterator-c.cpp.obj.d
+	iterator.cpp.obj
+	iterator.cpp.obj.d
+	nthPrime.cpp.obj
+	nthPrime.cpp.obj.d
+	popcount.cpp.obj
+	popcount.cpp.obj.d
+primesieve_src/CMakeFiles/primesieve.dir/
+	DependInfo.cmake
+	build.make
+	cmake_clean.cmake
+	compiler_depend.make
+	compiler_depend.ts
+	depend.make
+	flags.make
+	includes_CXX.rsp
+	link.txt
+	linkLibs.rsp
+	objects.a
+	objects1.rsp
+	progress.make
+primesieve_src/CMakeFiles/primesieve.dir/src/app/
+	CmdOptions.cpp.obj
+	CmdOptions.cpp.obj.d
+	help.cpp.obj
+	help.cpp.obj.d
+	main.cpp.obj
+	main.cpp.obj.d
+	stressTest.cpp.obj
+	stressTest.cpp.obj.d
+	test.cpp.obj
+	test.cpp.obj.d
+primesieve_src/CMakeFiles/
+	progress.marks
+primesieve_src/
+	CMakeLists.txt
+	COPYING
+	ChangeLog
+	Makefile
+	README.md
+primesieve_src/cmake/
+	libatomic.cmake
+	multiarch_avx512_bw.cmake
+	multiarch_avx512_vbmi2.cmake
+	multiarch_sve_arm.cmake
+	multiarch_x86_popcnt.cmake
+	primesieveConfig.cmake.in
+primesieve_src/
+	cmake_install.cmake
+primesieve_src/doc/
+	ALGORITHMS.md
+	BUILD.md
+	CMakeLists.txt
+	CPP_API.md
+	C_API.md
+	Doxyfile.in
+	README.md
+	RELEASE.md
+	mainpage.dox
+	primesieve.1
+	primesieve.txt
+primesieve_src/examples/
+	CMakeLists.txt
+	README.md
+primesieve_src/examples/c/
+	CMakeLists.txt
+	count_primes.c
+	nth_prime.c
+	prev_prime.c
+	primes_array.c
+	primesieve_iterator.c
+primesieve_src/examples/cpp/
+	CMakeLists.txt
+	count_primes.cpp
+	nth_prime.cpp
+	prev_prime.cpp
+	primes_vector.cpp
+	primesieve_iterator.cpp
+primesieve_src/include/
+	primesieve.h
+	primesieve.hpp
+primesieve_src/include/primesieve/
+	StorePrimes.hpp
+	Vector.hpp
+	bits.hpp
+	calculator.hpp
+	config.hpp
+	cpu_supports_arm_sve.hpp
+	cpu_supports_avx512_bw.hpp
+	cpu_supports_avx512_vbmi2.hpp
+	cpu_supports_popcnt.hpp
+	ctz.hpp
+	forward.hpp
+	iterator.h
+	iterator.hpp
+	littleendian_cast.hpp
+	macros.hpp
+	malloc_vector.hpp
+	pmath.hpp
+	popcnt.hpp
+	primesieve_error.hpp
+primesieve_src/
+	libprimesieve.a
+	libprimesieve.dll
+	libprimesieve.dll.a
+	primesieve.exe
+	primesieve.pc
+	primesieve.pc.in
+	primesieveConfig.cmake
+	primesieveConfigVersion.cmake
+primesieve_src/scripts/
+	benchmark-vs-prev-release.sh
+	build_clang_arm64.ps1
+	build_clang_x64.ps1
+	build_mingw64_arm64.sh
+	build_mingw64_x64.sh
+	fastest_sieve_size.sh
+	update_version.sh
+primesieve_src/src/
+	Bucket.hpp
+	CountPrintPrimes.cpp
+	CountPrintPrimes.hpp
+	CpuInfo.cpp
+	CpuInfo.hpp
+	Erat.cpp
+	Erat.hpp
+	EratBig.cpp
+	EratBig.hpp
+	EratMedium.cpp
+	EratMedium.hpp
+	EratSmall.cpp
+	EratSmall.hpp
+	IteratorHelper.cpp
+	IteratorHelper.hpp
+	LookupTables.cpp
+	MemoryPool.cpp
+	MemoryPool.hpp
+	ParallelSieve.cpp
+	ParallelSieve.hpp
+	PreSieve.cpp
+	PreSieve.hpp
+	PreSieveTables.hpp
+	PreSieve_arm_neon.hpp
+	PreSieve_arm_sve.hpp
+	PreSieve_default.hpp
+	PreSieve_x86_avx512.hpp
+	PreSieve_x86_sse2.hpp
+	PrimeGenerator.cpp
+	PrimeGenerator.hpp
+	PrimeGenerator_default.hpp
+	PrimeGenerator_x86_avx512.hpp
+	PrimeSieveClass.cpp
+	PrimeSieveClass.hpp
+	README.md
+	RiemannR.cpp
+	RiemannR.hpp
+	SievingPrimes.cpp
+	SievingPrimes.hpp
+	Wheel.hpp
+	api-c.cpp
+	api.cpp
+primesieve_src/src/app/
+	CmdOptions.cpp
+	CmdOptions.hpp
+	help.cpp
+	main.cpp
+	stressTest.cpp
+	test.cpp
+primesieve_src/src/arch/arm/
+	sve.cpp
+primesieve_src/src/arch/x86/
+	cpuid.cpp
+primesieve_src/src/
+	iterator-c.cpp
+	iterator.cpp
+	nthPrime.cpp
+	popcount.cpp
+primesieve_src/test/
+	CMakeLists.txt
+	README.md
+	Riemann_R.cpp
+	calculator.cpp
+	clear_primesieve_iterator1.cpp
+	clear_primesieve_iterator2.c
+	count_primes1.cpp
+	count_primes2.cpp
+	count_primes3.cpp
+	count_quadruplets.cpp
+	count_quintuplets.cpp
+	count_sextuplets.cpp
+	count_triplets.cpp
+	count_twins.cpp
+	cpu_info.cpp
+	cpuid.cpp
+	floorPow2.cpp
+	generate_n_primes1.cpp
+	generate_n_primes2.c
+	generate_primes1.cpp
+	generate_primes2.c
+	ilog2.cpp
+	isqrt.cpp
+	isqrt_constexpr.cpp
+	move_primesieve_iterator.cpp
+	next_prime1.cpp
+	next_prime2.c
+	nth_prime1.cpp
+	nth_prime2.cpp
+	nth_prime3.cpp
+	number_of_bits.cpp
+	prev_prime1.cpp
+	prev_prime2.c
+	skipto_next_prime.c
+	skipto_prev_prime.c
+	vector.cpp
+public/alpha/
+	alpha.css
+	alpha.html
+	alpha.js
+	app.js
+	index.html
+	styles.css
+public/
+	app.js
+public/dashboard/
+	app.js
+	hilbert_primes.html
+	index.html
+	style.css
+public/
+	espelho_primos.html
+	index.html
+	ondas_primos.html
+	styles.css
+	test_toggle.js
+	visualizacao_erro_analitico.html
+	webgpu_benchmark.html
+research/
+	MANIFESTO.log.md
+	MANIFESTO.md
+research/contexto/manifests/
+	manifesto-montagem.template.log.md
+	manifesto-montagem.template.md
+research/contexto/snapshots/
+	politica.log.md
+	politica.md
+research/entregas/
+	PROP-LINGUAGEM-ASERCAO.log.md
+	PROP-LINGUAGEM-ASERCAO.md
+	REVISAO-T008-T015.log.md
+	REVISAO-T008-T015.md
+	T-008-c-043.log.md
+	T-008-c-043.md
+	T-009-c-020.log.md
+	T-009-c-020.md
+	T-010-escala.log.md
+	T-010-escala.md
+	T-011-c-097.log.md
+	T-011-c-097.md
+	T-012-w3.log.md
+	T-012-w3.md
+	T-013-detector.log.md
+	T-013-detector.md
+	T-014-retratacoes.log.md
+	T-014-retratacoes.md
+	T-015-f-08.log.md
+	T-015-f-08.md
+	T-024-revisao-critica.log.md
+	T-024-revisao-critica.md
+	T-033-revisao-critica.log.md
+	T-033-revisao-critica.md
+research/evidencias/_templates/
+	evidencia.log.md
+	evidencia.md
+	prova.log.md
+	prova.md
+	reproducao.log.md
+	reproducao.md
+research/evidencias/brain/C-001/
+	evidencia.log.md
+	evidencia.md
+research/evidencias/brain/C-002/
+	evidencia.log.md
+	evidencia.md
+research/evidencias/brain/C-003/
+	evidencia.log.md
+	evidencia.md
+research/evidencias/brain/C-004/
+	evidencia.log.md
+	evidencia.md
+research/evidencias/brain/C-010/
+	evidencia.log.md
+	evidencia.md
+research/evidencias/brain/C-011/
+	evidencia.log.md
+	evidencia.md
+research/evidencias/brain/C-014/
+	evidencia.log.md
+	evidencia.md
+research/evidencias/brain/C-015/
+	evidencia.log.md
+	evidencia.md
+research/evidencias/brain/C-016/
+	evidencia.log.md
+	evidencia.md
+research/evidencias/brain/C-017/
+	evidencia.log.md
+	evidencia.md
+research/evidencias/brain/C-018/
+	evidencia.log.md
+	evidencia.md
+research/evidencias/brain/C-019/
+	evidencia.log.md
+	evidencia.md
+research/evidencias/brain/C-021/
+	evidencia.log.md
+	evidencia.md
+research/evidencias/brain/C-030/
+	evidencia.log.md
+	evidencia.md
+research/evidencias/brain/C-031/
+	evidencia.log.md
+	evidencia.md
+research/evidencias/brain/C-032/
+	evidencia.log.md
+	evidencia.md
+research/evidencias/brain/C-033/
+	evidencia.log.md
+	evidencia.md
+research/evidencias/brain/C-034/
+	evidencia.log.md
+	evidencia.md
+research/evidencias/brain/C-040/
+	evidencia.log.md
+	evidencia.md
+research/evidencias/brain/C-041/
+	evidencia.log.md
+	evidencia.md
+research/evidencias/brain/C-042/
+	evidencia.log.md
+	evidencia.md
+research/evidencias/brain/C-045/
+	evidencia.log.md
+	evidencia.md
+research/evidencias/brain/C-046/
+	evidencia.log.md
+	evidencia.md
+research/evidencias/brain/C-050/
+	evidencia.log.md
+	evidencia.md
+research/evidencias/brain/C-051/
+	evidencia.log.md
+	evidencia.md
+research/evidencias/brain/C-060/
+	evidencia.log.md
+	evidencia.md
+research/evidencias/brain/C-061/
+	evidencia.log.md
+	evidencia.md
+research/evidencias/brain/C-062/
+	evidencia.log.md
+	evidencia.md
+research/evidencias/brain/C-063/
+	evidencia.log.md
+	evidencia.md
+research/evidencias/brain/C-064/
+	evidencia.log.md
+	evidencia.md
+research/evidencias/brain/C-065/
+	evidencia.log.md
+	evidencia.md
+research/evidencias/brain/C-066/
+	evidencia.log.md
+	evidencia.md
+research/evidencias/brain/C-067/
+	evidencia.log.md
+	evidencia.md
+research/evidencias/brain/C-068/
+	evidencia.log.md
+	evidencia.md
+research/evidencias/brain/C-069/
+	evidencia.log.md
+	evidencia.md
+research/evidencias/brain/C-070/
+	evidencia.log.md
+	evidencia.md
+research/evidencias/brain/C-071/
+	evidencia.log.md
+	evidencia.md
+research/evidencias/brain/C-072/
+	evidencia.log.md
+	evidencia.md
+research/evidencias/brain/C-073/
+	evidencia.log.md
+	evidencia.md
+research/evidencias/brain/C-074/
+	evidencia.log.md
+	evidencia.md
+research/evidencias/brain/C-075/
+	evidencia.log.md
+	evidencia.md
+research/evidencias/brain/C-076/
+	evidencia.log.md
+	evidencia.md
+research/evidencias/brain/C-077/
+	evidencia.log.md
+	evidencia.md
+research/evidencias/brain/C-078/
+	evidencia.log.md
+	evidencia.md
+research/evidencias/brain/C-079/
+	evidencia.log.md
+	evidencia.md
+research/evidencias/brain/C-080/
+	evidencia.log.md
+	evidencia.md
+research/evidencias/brain/C-081/
+	evidencia.log.md
+	evidencia.md
+research/evidencias/brain/C-082/
+	evidencia.log.md
+	evidencia.md
+research/evidencias/brain/C-084/
+	evidencia.log.md
+	evidencia.md
+research/evidencias/brain/C-085/
+	evidencia.log.md
+	evidencia.md
+research/evidencias/brain/C-086/
+	evidencia.log.md
+	evidencia.md
+research/evidencias/brain/C-087/
+	evidencia.log.md
+	evidencia.md
+research/evidencias/brain/C-088/
+	evidencia.log.md
+	evidencia.md
+research/evidencias/brain/C-089/
+	evidencia.log.md
+	evidencia.md
+research/evidencias/brain/C-090/
+	evidencia.log.md
+	evidencia.md
+research/evidencias/brain/C-091/
+	evidencia.log.md
+	evidencia.md
+research/evidencias/brain/C-095/
+	evidencia.log.md
+	evidencia.md
+research/evidencias/brain/C-096/
+	evidencia.log.md
+	evidencia.md
+research/evidencias/brain/C-097/
+	evidencia.log.md
+	evidencia.md
+research/evidencias/brain/C-098/
+	evidencia.log.md
+	evidencia.md
+research/evidencias/brain/C-099/
+	evidencia.log.md
+	evidencia.md
+research/evidencias/brain/C-100/
+	evidencia.log.md
+	evidencia.md
+research/evidencias/brain/C-101/
+	evidencia.log.md
+	evidencia.md
+research/evidencias/brain/C-105/
+	evidencia.log.md
+	evidencia.md
+research/evidencias/brain/C-106/
+	evidencia.log.md
+	evidencia.md
+research/evidencias/brain/C-107/
+	evidencia.log.md
+	evidencia.md
+research/evidencias/brain/C-108/
+	evidencia.log.md
+	evidencia.md
+research/evidencias/brain/C-109/
+	evidencia.log.md
+	evidencia.md
+research/evidencias/brain/C-110/
+	evidencia.log.md
+	evidencia.md
+research/evidencias/brain/C-111/
+	evidencia.log.md
+	evidencia.md
+research/evidencias/brain/R-01/
+	retratacao.log.md
+	retratacao.md
+research/evidencias/brain/R-02/
+	retratacao.log.md
+	retratacao.md
+research/evidencias/brain/R-03/
+	retratacao.log.md
+	retratacao.md
+research/evidencias/brain/R-04/
+	retratacao.log.md
+	retratacao.md
+research/evidencias/brain/R-05/
+	retratacao.log.md
+	retratacao.md
+research/evidencias/brain/R-06/
+	retratacao.log.md
+	retratacao.md
+research/evidencias/brain/R-07/
+	retratacao.log.md
+	retratacao.md
+research/evidencias/brain/R-08/
+	retratacao.log.md
+	retratacao.md
+research/evidencias/brain/R-09/
+	retratacao.log.md
+	retratacao.md
+research/evidencias/brain/R-10/
+	retratacao.log.md
+	retratacao.md
+research/evidencias/brain/R-11/
+	retratacao.log.md
+	retratacao.md
+research/evidencias/brain/R-12/
+	retratacao.log.md
+	retratacao.md
+research/evidencias/brain/R-13/
+	retratacao.log.md
+	retratacao.md
+research/evidencias/dados/
+	TO-7-orbitas-residuais.log.md
+	TO-7-orbitas-residuais.md
+research/evidencias/
+	detector-tautologia-v2.js
+research/evidencias/externas/
+	AUD-REGISTRY-79-artefatos.log.md
+	AUD-REGISTRY-79-artefatos.md
+	AUD-ZETA23-impacto-nos-claims.log.md
+	AUD-ZETA23-impacto-nos-claims.md
+	MED-C081-omega-exato-ate-1493.log.md
+	MED-C081-omega-exato-ate-1493.md
+	MED-C093-omega-central-2ln2.log.md
+	MED-C093-omega-central-2ln2.md
+	MED-C108-razao-ate-1e6.log.md
+	MED-C108-razao-ate-1e6.md
+	PREC-C093-item7-xylouris-2007.log.md
+	PREC-C093-item7-xylouris-2007.md
+	ZETA23-anthropic-dois-tercos-linha-critica.log.md
+	ZETA23-anthropic-dois-tercos-linha-critica.md
+research/evidencias/
+	gate-tautologia-rotas-16-20.py
+	n-menor-nao-residuo.js
+	omega-central-binomial.c
+	omega-paley-exato.c
+	op172-poder-faixa-barata-vs-cara.py
+research/ferramentas/
+	artefatos-aposentados.js
+	auditar-escala.js
+	benchmark-busca-contexto.js
+	benchmark-contexto-ponta-a-ponta.js
+	benchmark-rag-complexo.js
+	benchmark-rag-piloto.js
+	comparar-ledger-retracoes.js
+	despertar.js
+	evidencia.js
+	execucoes.js
+	extrair-declaracao-js.js
+research/ferramentas/harness/
+	PROVENIENCIA.log.md
+	PROVENIENCIA.md
+	motor.py
+research/ferramentas/harness/versoes/v001-9d1da09bef44/
+	VERSAO.json
+research/ferramentas/harness/versoes/v001-9d1da09bef44/schemas/
+	problem.schema.json
+research/ferramentas/harness/versoes/v001-9d1da09bef44/src/
+	__init__.py
+research/ferramentas/harness/versoes/v001-9d1da09bef44/src/__pycache__/
+	__init__.cpython-314.pyc
+	discovery_harness.cpython-314.pyc
+	solution_graph.cpython-314.pyc
+research/ferramentas/harness/versoes/v001-9d1da09bef44/src/
+	discovery_harness.py
+	independent_audit.py
+	solution_graph.py
+research/ferramentas/harness/versoes/v001-9d1da09bef44/tools/
+	atom_flow.py
+research/ferramentas/
+	historico.js
+	labs.js
+	lease.js
+	metadata.js
+	migrar.js
+	montar-contexto.js
+	oportunidades.js
+research/ferramentas/painel/
+	atividade.js
+	indice.js
+	markdown.js
+research/ferramentas/painel/publico/
+	app.js
+	formato.js
+	index.html
+	painel.css
+	visao-atividade.js
+	visao-documento.js
+	visao-listas.js
+	visao-quadro.js
+research/ferramentas/painel/
+	quadro.js
+	servidor.js
+research/ferramentas/
+	papeis.js
+	planejar.js
+	portao-precedencia.js
+	preparar-linhagem.js
+	projetar-espinha.js
+	projetar.js
+	propor.js
+	propriedade.js
+	rag-orquestrador-local.js
+	rag-piloto.js
+	recertificar.js
+	retrospectiva.js
+	revisao-critica.js
+	tarefas.js
+	validar.js
+	zeladoria.js
+research/governanca/
+	DEC-004-autonomia-total.log.md
+	DEC-004-autonomia-total.md
+	DEC-005-quorum-e-um-refutador-mais-um-auditor.log.md
+	DEC-005-quorum-e-um-refutador-mais-um-auditor.md
+	DESPERTAR.log.md
+	DESPERTAR.md
+	FLUXO.log.md
+	FLUXO.md
+	FONTES-E-ESCRITA.log.md
+	FONTES-E-ESCRITA.md
+	PAPEIS.log.md
+	PAPEIS.md
+	PROTOCOLO-DE-CONVIVENCIA.log.md
+	PROTOCOLO-DE-CONVIVENCIA.md
+research/governanca/decisoes/
+	DEC-001-convivencia-controlada.log.md
+	DEC-001-convivencia-controlada.md
+research/governanca/papeis/
+	agente-cientifico.log.md
+	agente-cientifico.md
+research/governanca/papeis/aposentados/
+	montador-contexto.log.md
+	montador-contexto.md
+research/governanca/papeis/
+	curador.log.md
+	curador.md
+	diretor.log.md
+	diretor.md
+	planejador.log.md
+	planejador.md
+	revisor-critico.log.md
+	revisor-critico.md
+	revisor-integrador.log.md
+	revisor-integrador.md
+	zelador.log.md
+	zelador.md
+research/governanca/protocolos/
+	ciclo-tarefa.log.md
+	ciclo-tarefa.md
+	escalada-ao-dono.log.md
+	escalada-ao-dono.md
+	historico-de-arquivo.log.md
+	historico-de-arquivo.md
+	isolamento-aplicacao.log.md
+	isolamento-aplicacao.md
+	melhoria-continua.log.md
+	melhoria-continua.md
+	migracao-entidade.log.md
+	migracao-entidade.md
+	oportunidades.log.md
+	oportunidades.md
+	pulso-da-pesquisa.log.md
+	pulso-da-pesquisa.md
+	revisao-critica.log.md
+	revisao-critica.md
+research/labs/caminho-b/
+	lab.log.md
+	lab.md
+research/labs/crivagem-kummer-altas-dimensoes/
+	lab.log.md
+	lab.md
+research/labs/crivo-tensorial-bridge/
+	lab.log.md
+	lab.md
+research/labs/curvas-elipticas-schoof/
+	lab.log.md
+	lab.md
+research/labs/ecdlp-orbit-investigation/
+	lab.log.md
+	lab.md
+research/labs/generalizacao-espectral-algebrica/
+	lab.log.md
+	lab.md
+research/labs/generalizacao-ruido-central/
+	lab.log.md
+	lab.md
+research/labs/inevitabilidade-estrutural-primos-ramsey/
+	lab.log.md
+	lab.md
+research/labs/informacao-crivo-gaps/
+	lab.log.md
+	lab.md
+research/labs/langlands-geometric-bridge/
+	lab.log.md
+	lab.md
+research/labs/mertens-oscilacao-segunda-ordem/
+	lab.log.md
+	lab.md
+research/labs/p007-lei-parabolica-r3/
+	lab.log.md
+	lab.md
+research/labs/ramsey-isomorfismo-5v/
+	lab.log.md
+	lab.md
+research/labs/ramsey-paley-clique/
+	lab.log.md
+	lab.md
+research/labs/relacao-primo-quadrado-avancado/
+	lab.log.md
+	lab.md
+research/labs/sato-tate-vertical-cliques/
+	lab.log.md
+	lab.md
+research/labs/survey-3-faces-crt/
+	lab.log.md
+	lab.md
+research/labs/unificacao-fine-structure-alpha/
+	lab.log.md
+	lab.md
+research/migracao/
+	ACHADOS-FASE-3.log.md
+	ACHADOS-FASE-3.md
+	AUDITORIA-FASE-2.log.md
+	AUDITORIA-FASE-2.md
+	CRITERIOS-DE-ACEITACAO.log.md
+	CRITERIOS-DE-ACEITACAO.md
+	DEC-002-regra-dos-talvez.log.md
+	DEC-002-regra-dos-talvez.md
+	EQUIVALENCIAS-DE-CAMINHO.log.md
+	EQUIVALENCIAS-DE-CAMINHO.md
+	LABS-ARQUIVADOS.log.md
+	LABS-ARQUIVADOS.md
+	MAPEAMENTO-LEGADO.log.md
+	MAPEAMENTO-LEGADO.md
+	PLANO-BRAIN.log.md
+	PLANO-BRAIN.md
+research/migracao/auditorias/
+	claims-lote1-2026-08-10.log.md
+	claims-lote1-2026-08-10.md
+	claims-lotes2e3-2026-08-11.log.md
+	claims-lotes2e3-2026-08-11.md
+	ctb-preparada-2026-08-05.log.md
+	ctb-preparada-2026-08-05.md
+	ctb-validada-2026-08-05.log.md
+	ctb-validada-2026-08-05.md
+	gea-preparada-2026-08-15.log.md
+	gea-preparada-2026-08-15.md
+	grc-preparada-2026-08-15.log.md
+	grc-preparada-2026-08-15.md
+	inicial-2026-08-04.log.md
+	inicial-2026-08-04.md
+	ipr-validada-2026-08-05.log.md
+	ipr-validada-2026-08-05.md
+	kum-preparada-2026-08-14.log.md
+	kum-preparada-2026-08-14.md
+	mer-validada-2026-08-05.log.md
+	mer-validada-2026-08-05.md
+	stv-s1-preparada-2026-08-15.log.md
+	stv-s1-preparada-2026-08-15.md
+	stv-s3-preparada-2026-08-15.log.md
+	stv-s3-preparada-2026-08-15.md
+	stv-s5-preparada-2026-08-15.log.md
+	stv-s5-preparada-2026-08-15.md
+research/migracao/
+	equivalencias.log.md
+	equivalencias.md
+research/migracao/inventario-bruto/
+	_mecanico.jsonl
+	brain-concluidas-2.jsonl
+	brain-concluidas.jsonl
+	brain-objetivos-2.jsonl
+	brain-pesquisas.jsonl
+	brain-raiz.jsonl
+	brain-shared.jsonl
+	fatia-pequena-manual.jsonl
+	fatia2-manual.jsonl
+	labs-a.jsonl
+	labs-curvas-schoof.jsonl
+	labs-inevitabilidade-2.jsonl
+	labs-inevitabilidade.jsonl
+	labs-mertens-crivo.jsonl
+	parte-outros-labs.jsonl
+	sato-s1-provas.jsonl
+	sato-s2-auditoria.jsonl
+	sato-s3.jsonl
+	sato-s4.jsonl
+	sato-s5.jsonl
+research/migracao/
+	pendencias.log.md
+	pendencias.md
+	propriedade.log.md
+	propriedade.md
+research/schemas/
+	cabecalho.schema.log.md
+	cabecalho.schema.md
+	documento.schema.log.md
+	documento.schema.md
+	estudo.schema.log.md
+	estudo.schema.md
+	evento.schema.log.md
+	evento.schema.md
+	evidencia.schema.log.md
+	evidencia.schema.md
+	execucao.schema.log.md
+	execucao.schema.md
+	historico.schema.log.md
+	historico.schema.md
+	oportunidade.schema.log.md
+	oportunidade.schema.md
+	tarefa.schema.log.md
+	tarefa.schema.md
+research/taxonomia/
+	aliases-legado.log.md
+	aliases-legado.md
+	documentos.log.md
+	documentos.md
+	enunciados.log.md
+	enunciados.md
+	estados.log.md
+	estados.md
+	relacoes.log.md
+	relacoes.md
+research/testes/
+	nucleo.test.js
+	operacao.test.js
+	painel.test.js
+	rag-piloto.test.js
+	zeladoria.test.js
+research/zeladoria/
+	.ledger.jsonl
+	Z-001-as-regras-deny-e-ask-de-claude-settings-json-protegem-arquiv.log.md
+	Z-001-as-regras-deny-e-ask-de-claude-settings-json-protegem-arquiv.md
+	Z-002-papeis-md-ganhou-a-secao-10-papel-zelador-35-linhas-sem-entr.log.md
+	Z-002-papeis-md-ganhou-a-secao-10-papel-zelador-35-linhas-sem-entr.md
+	Z-003-encerrar-oportunidade-nao-olha-os-pareceres-bloqueantes-que-.log.md
+	Z-003-encerrar-oportunidade-nao-olha-os-pareceres-bloqueantes-que-.md
+	Z-004-criterio-de-morte-que-nomeia-faixa-e-decidido-pela-aritmetic.log.md
+	Z-004-criterio-de-morte-que-nomeia-faixa-e-decidido-pela-aritmetic.md
+	Z-005-retrospectiva-js-main-emite-a-projecao-sem-checar-o-gatilho-.log.md
+	Z-005-retrospectiva-js-main-emite-a-projecao-sem-checar-o-gatilho-.md
+	Z-006-o-portao-de-bloqueio-le-so-a-ultima-causa-com-reverse-find-e.log.md
+	Z-006-o-portao-de-bloqueio-le-so-a-ultima-causa-com-reverse-find-e.md
+	Z-007-motivo-de-transicao-com-quebra-de-linha-corrompe-a-cadeia-de.log.md
+	Z-007-motivo-de-transicao-com-quebra-de-linha-corrompe-a-cadeia-de.md
+	Z-008-o-preflight-passou-com-4158-documentos-as-18-16z-e-falha-com.log.md
+	Z-008-o-preflight-passou-com-4158-documentos-as-18-16z-e-falha-com.md
+	Z-009-duas-propostas-sem-classe-derrubam-despertar-js-inteiro-com-.log.md
+	Z-009-duas-propostas-sem-classe-derrubam-despertar-js-inteiro-com-.md
+	Z-010-duas-propostas-sem-classe-em-t-053-derrubaram-despertar-js-i.log.md
+	Z-010-duas-propostas-sem-classe-em-t-053-derrubaram-despertar-js-i.md
+	Z-011-escalada-por-esgotamento-manda-cunhar-subator-para-tarefa-em.log.md
+	Z-011-escalada-por-esgotamento-manda-cunhar-subator-para-tarefa-em.md
+	Z-012-a-faixa-de-zeladoria-em-despertar-js-nao-tem-lease-nem-lock-.log.md
+	Z-012-a-faixa-de-zeladoria-em-despertar-js-nao-tem-lease-nem-lock-.md
+	Z-013-as-65-origens-legadas-da-unica-integracao-de-linhagem-ainda-.log.md
+	Z-013-as-65-origens-legadas-da-unica-integracao-de-linhagem-ainda-.md
+	Z-014-o-papel-que-o-pai-entrega-ao-subator-nunca-e-comparado-com-o.log.md
+	Z-014-o-papel-que-o-pai-entrega-ao-subator-nunca-e-comparado-com-o.md
+	Z-015-diretor-md-secao-6-proibe-rodar-oportunidades-js-diretamente.log.md
+	Z-015-diretor-md-secao-6-proibe-rodar-oportunidades-js-diretamente.md
+	Z-016-montar-contexto-js-plan-nao-reporta-quanto-do-teto-de-1-000-.log.md
+	Z-016-montar-contexto-js-plan-nao-reporta-quanto-do-teto-de-1-000-.md
+	Z-017-servirescalada-monta-a-ordem-sem-oportunidadesdaordemcomteto.log.md
+	Z-017-servirescalada-monta-a-ordem-sem-oportunidadesdaordemcomteto.md
+	Z-018-propor-js-linha-195-trunca-o-titulo-em-120-caracteres-sem-re.log.md
+	Z-018-propor-js-linha-195-trunca-o-titulo-em-120-caracteres-sem-re.md
+	Z-019-despertar-js-prescreve-gerar-subator-para-tarefa-em-contexto.log.md
+	Z-019-despertar-js-prescreve-gerar-subator-para-tarefa-em-contexto.md
+	Z-020-despertar-js-nao-tem-como-servir-uma-tarefa-nomeada-entao-o-.log.md
+	Z-020-despertar-js-nao-tem-como-servir-uma-tarefa-nomeada-entao-o-.md
+	Z-021-atoresquebateram-de-despertar-js-conta-tentativa-por-nome-de.log.md
+	Z-021-atoresquebateram-de-despertar-js-conta-tentativa-por-nome-de.md
+	Z-022-o-muro-de-despertar-js-conta-atores-servidos-e-nunca-confere.log.md
+	Z-022-o-muro-de-despertar-js-conta-atores-servidos-e-nunca-confere.md
+	Z-023-migrar-js-promote-existe-desde-2026-08-31-e-nada-no-desperta.log.md
+	Z-023-migrar-js-promote-existe-desde-2026-08-31-e-nada-no-desperta.md
+	Z-024-propor-js-confirmar-sem-aceitar-cria-todas-as-tarefas-propos.log.md
+	Z-024-propor-js-confirmar-sem-aceitar-cria-todas-as-tarefas-propos.md
+	Z-025-propor-js-confirmar-nao-le-a-classe-onde-o-proprio-template-.log.md
+	Z-025-propor-js-confirmar-nao-le-a-classe-onde-o-proprio-template-.md
+	Z-026-vigenciadoparecer-de-despertar-js-compara-data-sem-hora-do-p.log.md
+	Z-026-vigenciadoparecer-de-despertar-js-compara-data-sem-hora-do-p.md
+	Z-027-createatomic-de-lease-js-86-88-publica-a-lease-em-duas-etapa.log.md
+	Z-027-createatomic-de-lease-js-86-88-publica-a-lease-em-duas-etapa.md
+	Z-028-t-126-precisa-de-reescopo-nao-de-devolucao-rc-t-126-tem-dois.log.md
+	Z-028-t-126-precisa-de-reescopo-nao-de-devolucao-rc-t-126-tem-dois.md
+	Z-029-artefato-de-entrega-em-em-revisao-e-mutavel-por-outra-rodada.log.md
+	Z-029-artefato-de-entrega-em-em-revisao-e-mutavel-por-outra-rodada.md
+./
+	server.js
+test/
+	brain-file-backend.test.js
+	registry-parser.test.js
+	run.js

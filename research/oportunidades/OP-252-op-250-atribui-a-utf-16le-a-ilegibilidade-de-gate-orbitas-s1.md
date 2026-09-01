@@ -5,13 +5,13 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: divergencia-nao-comparada
-estado: aberta
+estado: encerrada
 origem: T-077 (montagem, agente-2)
 papel_alvo: montador-contexto
 criado_em: 2026-08-20
 medido_em:
   - research/tarefas/T-053/outbox/codigo/gate_orbitas_s1_311.js@57d84e662331
-atualizado_em: 2026-08-20
+atualizado_em: 2026-08-31
 ---
 
 # OP-252 — OP-250 atribui a UTF-16LE a ilegibilidade de gate_orbitas_s1_311.js por grep, e o arquivo e UTF-8 valido: TextDecoder fatal decodifica os 25.232 bytes inteiros e a causa real sao 2 bytes NUL
@@ -96,4 +96,11 @@ declarado como tal.
 
 ## Decisão
 
-<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+**Encerrada em 2026-08-31.** Reproduzi a medição (`node -e` com `TextDecoder('utf-8',
+{fatal:true})`): `NUL 2 high 3`, `UTF-8 válido: SIM` — confirma exatamente o que esta
+oportunidade media. Corrigi a linha errada em
+`research/oportunidades/OP-250-...md` (que atribuía a causa a UTF-16LE/`OP-098`),
+substituindo por uma nota de correção datada com a medição certa, e registrei o histórico do
+arquivo de `OP-250` com origem `OP-252` — não reescrevi o achado alheio em silêncio, segui
+exatamente o caminho que o "Custo estimado" desta oportunidade pedia (correção anotada, não
+edição muda).

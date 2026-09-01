@@ -5,7 +5,7 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: passivo-cientifico
-estado: aberta
+estado: aceita
 origem: T-075 (aceita pelo revisor-critico agente-2; propor.js confirmar a registrou como 'recusada', OP-150)
 criado_em: 2026-08-20
 medido_em:
@@ -14,7 +14,7 @@ medido_em:
   - research/tarefas/T-075/bundle/arquivos/legacy/labs_archive/ramsey_paley_clique/src/c4_corrected.js@082cf42670f9
   - research/tarefas/T-075/outbox/codigo/verifica.js@4ab27420417c
   - research/tarefas/T-095/outbox/resultado.md@ausente
-atualizado_em: 2026-08-24
+atualizado_em: 2026-08-31
 ---
 
 # OP-246 — FORMULA_C5_FROBENIUS.md:169 publica uma grafia de c4(P_p) que reproduz 0 de 11 contagens por forca bruta e devolve nao-inteiro em 10 delas
@@ -55,4 +55,22 @@ por implementacao independente. Os artefatos regeneraveis sao
 
 ## Decisão
 
-<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+Conferido em 2026-08-31, com achado novo: `legacy/labs_archive/ramsey_paley_clique/docs/FORMULA_C5_FROBENIUS.md`
+**não existe mais na árvore corrente de `fontes-legadas/`** — busca recursiva por
+`labs_archive` em todo `fontes-legadas/` devolve zero resultados, e `fontes-legadas/labs/`
+só tem `inevitabilidade_estrutural_primos_ramsey`, não `ramsey_paley_clique`. O arquivo com a
+grafia errada só sobrevive congelado dentro dos bundles de `T-075` e `T-095` (histórico de
+tarefa, hash fixado em `prova-contexto.md`), que não devo reescrever — reescrever bundle
+congelado corrompe o digest que a montagem daquela tarefa comprova. Não há hoje um arquivo
+vivo em `fontes-legadas/` para eu (ou o dono) corrigir.
+
+A grafia correta já existe, viva e fora de `fontes-legadas/`: `research/evidencias/brain/C-074/evidencia.md`
+linha 91 registra `c_4/(p(p−1)) = 27/512 + (1/384)·a² − (11/768)·p + (1/1536)·p²`,
+recuperada por ajuste exato com resíduo zero em 39/39 primos (`T-095`) — a mesma forma da
+grafia autoritativa medida pelo revisor-crítico. Mas esse documento está em fase `preparada`
+(`research/migracao/propriedade.md` linha 131) e sua própria seção "Limitações" diz
+"Equivalente em fase `preparada`: não é autoritativo... Classificação e equivalência exigem
+revisão do revisor-integrador" — promover essa equivalência é decisão de mérito/migração que
+cruza `AGENTS.md` §2.5, não conserto textual meu. Estado: aceita — bloqueio real duplo (fonte
+errada só existe em bundle congelado, e a fonte certa aguarda revisão de promoção), não falta
+de tempo.

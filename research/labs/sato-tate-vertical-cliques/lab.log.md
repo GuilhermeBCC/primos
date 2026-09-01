@@ -22,3 +22,4 @@ Append-only. Protocolo: `research/governanca/protocolos/historico-de-arquivo.md`
 | 4 | 2026-08-31 | planejador | labs.js atualizar | correcao | campos atualizados: lab, nao_e, origem-historico | 0ac0b27d3a6b |
 | 5 | 2026-08-31 | executor | OP-234, conserto real em 2026-08-31 | correcao | registro do achado de OP-234: gate mod(p-5) de S1-309/S1-311 seleciona identidade formal | 034926d8bd7a |
 | 6 | 2026-08-31 | executor | OP-237, conserto real em 2026-08-31 | correcao | registro do achado de OP-237: coluna zeros das tabelas de estratos e constante por construcao | fa4d943a46e1 |
+| 7 | 2026-08-31 | executor | OP-247, conserto real em 2026-08-31 | correcao | registro do achado de OP-247: T_O de T-053 e c4 de C-074 compartilham invariante u_C por forma | 7f6c136d4c44 |

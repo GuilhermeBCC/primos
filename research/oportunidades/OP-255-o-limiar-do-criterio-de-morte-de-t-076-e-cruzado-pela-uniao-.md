@@ -5,14 +5,14 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: passivo-cientifico
-estado: aberta
+estado: aceita
 origem: T-076 (proposta 1 do executor agente-2, aceite por agente-3)
 papel_alvo: planejador
 criado_em: 2026-08-20
 medido_em:
   - research/tarefas/T-076/outbox/propostas.md@7d9c462ce020
   - research/tarefas/T-077/outbox/codigo/analise.js@06a1bc9df9fa
-atualizado_em: 2026-08-20
+atualizado_em: 2026-08-31
 ---
 
 # OP-255 — o limiar do criterio de morte de T-076 e cruzado pela uniao de classes disjuntas, e nao pela dispersao de nenhuma delas: nenhuma classe passa de 6 assinaturas e a contagem sobre a uniao e aditiva por construcao
@@ -71,4 +71,16 @@ duplicata de nenhuma.
 
 ## Decisão
 
-<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+Conferido em 2026-08-31: `T-076` (`estado_operacional: bloqueada`) ainda carrega, verbatim em
+`tarefa.md` linhas 11 e 24, a mesma justificação ("colapso 29 -> 2 é artefato do recorte
+anti-R-13") que esta oportunidade mede como não sustentada pela contagem aditiva. Como já
+registrado em `OP-250` (mesma tarefa, mesmo dia de triagem): `T-076` está travada desde
+2026-08-26 por disputa de contrato não relacionada (`OP-420`, divergência de
+`tarefa_sha256`), com o evento 000015 dizendo explicitamente que a decisão sobre essa tarefa é
+do diretor — não vou empilhar uma segunda edição de critério de morte sobre uma tarefa já sob
+disputa de contrato viva. O conserto de norma que o "Custo estimado" pede — "uma exigência no
+papel do planejador" — edita `research/governanca/papeis/planejador.md`, governança protegida
+por `PAPEIS.md` §8. A "triagem das tarefas já na fila cujo critério conte elementos
+distintos" é auditoria aberta, sem alvo único e concreto para eu fechar nesta rodada. Estado:
+aceita — bloqueio real (tarefa sob disputa de contrato + governança protegida), não falta de
+tempo.

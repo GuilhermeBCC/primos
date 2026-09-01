@@ -5,14 +5,14 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: passivo-cientifico
-estado: aberta
+estado: aceita
 origem: T-076 (revisao critica, agente-3)
 papel_alvo: planejador
 criado_em: 2026-08-20
 medido_em:
   - research/tarefas/T-076/bundle/arquivos/research/governanca/papeis/revisor-critico.md@6107f18ff7e9
   - research/tarefas/T-076/outbox/propostas.md@7d9c462ce020
-atualizado_em: 2026-08-20
+atualizado_em: 2026-08-31
 ---
 
 # OP-254 — o criterio de morte da proposta 3 de T-076 e insatisfazivel por construcao: acrescentar primos so refina assinatura e nunca funde duas distintas, logo assinatura partilhada entre classes nunca pode aparecer (cruzam_classe=0 com 2,4,3 e 7 primos)
@@ -81,3 +81,15 @@ e nenhuma das duas mede a monotonia de refinamento nem alcança as propostas do 
 `propor.js`. Esta não é duplicata das duas; é a terceira ocorrência, e o que ela acrescenta
 é o ponto de interceptação (a confirmação de propostas) e o teste genérico (direção da
 monotonia).
+
+## Decisão
+
+Conferido em 2026-08-31: a proposta 3 já foi **recusada** pelo próprio revisor-crítico
+(agente-3) em 2026-08-20, verbatim em `research/tarefas/T-076/outbox/propostas.md`, "Decisão
+de agente-3", item 3 — pelo mesmo motivo que esta oportunidade registra (critério insatisfazível
+por construção, monotonia na direção errada). A proposta nunca virou tarefa; não há artefato
+vivo carregando o critério defeituoso adiante. O único conserto que resta é o de norma que o
+"Custo estimado" já isolava: "uma linha no papel do planejador exigindo a direção de
+monotonia" — isso é `research/governanca/papeis/planejador.md`, governança protegida por
+`PAPEIS.md` §8 (`grep -n "monoton" planejador.md` confirma que a regra ainda não existe lá).
+Estado: aceita — bloqueio real de governança, não falta de tempo.

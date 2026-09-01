@@ -109,3 +109,17 @@ exclui `0`, `1` e repetições, então a estratificação `(zeros, negs)` é, de
 `granular_p97_estratos_sinais.cpp` é código morto. `OP-116` é inteiramente sobre `negs`; não
 há um segundo eixo. Qualquer montagem futura que leia as tabelas de estratos desta linhagem
 não deve gastar contexto tratando `zeros` como dimensão informativa.
+
+**`T_O(p)` (T-053, este lab) e `c₄(P_p)` (`C-074`, `LAB-RAMSEY-PALEY-CLIQUE`) dependem do
+mesmo invariante aritmético `u_C = a²-b²`, com o mesmo grau 1, mesmo os dois labs sendo
+objetos distintos e os símbolos `u` das duas pontas sendo homônimos independentes** (`OP-247`,
+medido em `T-075`: `outbox/resultado.md` §§3,7 e `outbox/codigo/verifica.js` blocos 1 e 4).
+`u_C = 2·u_T² - p`, exato em 6/6 na amostra com sinal e 20/20 em `u²` por primo; as três
+formas (c₄, família A, família B de T-053) são afins em `u_C` no mesmo módulo de posto 2
+`Z[p]·1 + Z[p]·u_C`. O portão de precedência da montagem (`PAPEIS.md`, "aplica o portão de
+precedência normativa por constante e termo exato") mede ausência de **símbolo**, não de
+**forma** — por isso não pegou este parentesco em T-075, e não pegaria de novo: a versão que
+compara por forma normalizada não está implementada (custo alto, não proposto). Isso não
+significa que `T_O` e `c₄` sejam a mesma quantidade — `rho` separa as três em 7/7 primos — só
+que uma montagem futura que trate os dois como "objeto vizinho, não o mesmo" só por não achar
+o símbolo `u` compartilhado está lendo forma como se fosse símbolo.

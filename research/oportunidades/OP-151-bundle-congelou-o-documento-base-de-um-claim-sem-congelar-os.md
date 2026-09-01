@@ -5,13 +5,13 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: passivo-cientifico
-estado: aberta
+estado: recusada
 origem: T-056
 papel_alvo: montador-contexto
 criado_em: 2026-08-18
 medido_em:
   - research/tarefas/T-056/bundle/instrucoes.md@24072c8bbfa8
-atualizado_em: 2026-08-18
+atualizado_em: 2026-08-31
 ---
 
 # OP-151 — bundle congelou o documento base de um claim sem congelar os quatro arquivos que esse documento nomeia como produtores dos numeros
@@ -73,4 +73,4 @@ documento base — que as outras tres nao nomeiam.
 
 ## Decisão
 
-<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+**Recusada pelo planejador em 2026-08-31.** A fila de tarefas está no teto (22 tarefas vivas contra teto de 12, vagas = -10) e esta oportunidade não é defeito bloqueante que justifique abrir exceção agora. A oportunidade em si passa nas seis perguntas com folga (critério de morte falseável, menor conserto nomeado, sem duplicata real) — recomendo reabrir quando houver vaga na fila.

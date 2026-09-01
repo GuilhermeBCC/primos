@@ -4,7 +4,7 @@ tipo_documento: investigacao.oportunidade
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: pesquisa
-estado: recusada
+estado: encerrada
 origem: T-062
 papel_alvo: revisor-critico
 criado_em: 2026-08-18

@@ -5,11 +5,11 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: conclusao-alem-da-amostra
-estado: aberta
+estado: aceita
 origem: T-133
 papel_alvo: agente-cientifico
 criado_em: 2026-08-31
-atualizado_em: 2026-08-31
+atualizado_em: 2026-09-01
 ---
 
 # OP-541 — a entrega de T-133 nao traz artefato regeneravel e quatro contagens erradas sobreviveram ate a revisao: a outbox permitia codigo e tabelas e nenhum foi exigido na montagem

@@ -185,6 +185,18 @@ Se a tarefa propõe estatística candidata, o bundle **exige** que ela seja medi
 ≥1 modelo nulo, no mesmo conjunto de pontos. Sem isso, um resultado com R² alto pode ser
 reproduzido por réplica de mesma densidade e a tarefa inteira se perde na revisão.
 
+**Portão de calibração não mistura valor com tempo.** Uma banda de tempo construída sobre
+corridas anteriores (`870,1 s`–`954,2 s`, por exemplo) não separa "implementação mais rápida
+ou mais lenta" de "implementação que mede outra coisa" — e uma terceira implementação
+**correta** pode cair fora da banda sem que o portão saiba dizer isso, especialmente quando as
+corridas de referência vêm de máquinas ou condições de carga não comparáveis entre si (`OP-349`,
+medido em `T-068`: implementação `2,4×`–`2,6×` mais rápida que a banda devolveu o mesmo valor
+verificado por rota independente, e o portão reprovou por tempo mesmo assim). O portão de
+calibração testa **valor** (pass/fail) e reporta **tempo** à parte, como número informativo, não
+como segunda condição de aprovação — a menos que as corridas de referência estejam declaradas
+na mesma máquina, mesma carga e mesma linha de compilação, condição que raramente se sustenta
+entre entregas separadas por dias.
+
 ### 0.5 Conflito é objeto, não obstáculo
 
 Fonte crítica ausente, hash divergente, conflito de propriedade ou referência não resolvida

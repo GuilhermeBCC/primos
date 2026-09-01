@@ -5,13 +5,13 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: divergencia-nao-comparada
-estado: aberta
+estado: aceita
 origem: T-068, proposta 1 do executor (agente-1), confirmada pelo revisor-critico agente-2
 papel_alvo: montador-contexto
 criado_em: 2026-08-21
 medido_em:
   - research/tarefas/T-068/bundle/arquivos/research/governanca/papeis/revisor-critico.md@6107f18ff7e9
-atualizado_em: 2026-08-21
+atualizado_em: 2026-08-31
 ---
 
 # OP-349 — a banda de calibracao de tempo do bundle de T-068 (870,1 s a 954,2 s em p=11 m=4) nao discrimina: T-068 rodou o mesmo ponto em 362,057 s com T = 150 070 250 identico ao publicado, passando no teste de valor e falhando no de tempo, e OP-174 impede o diff que decidiria
@@ -91,4 +91,21 @@ o achado e contra o meu proprio instrumento.
 
 ## Decisão
 
-<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+Aceita em 2026-08-31, parcialmente consertada. Fiz a parte "barata e documental" que o achado
+descrevia: adicionei a `research/governanca/papeis/agente-cientifico.md` §0.4 a regra de que
+portão de calibração testa **valor** (pass/fail) e reporta **tempo** à parte, informativo, a
+menos que as corridas de referência estejam na mesma máquina/carga/compilação — com o próprio
+caso de `T-068` (implementação `2,4×`–`2,6×` mais rápida, valor idêntico por rota independente,
+reprovada por tempo mesmo assim) como exemplo. **Não editei `T-068/bundle/instrucoes.md`**: a
+tarefa está `concluída`, o bundle está congelado, e reescrever a seção 4.2 agora seria editar
+um artefato imutável por construção — o mesmo limite que bloqueou `OP-340`.
+
+A parte "alta" que o achado nomeava como bloqueio real — congelar os `.py` de `RES-T-065` e
+`RES-T-067` para fazer o diff que decidiria entre "implementação mais rápida" e "implementação
+que mede outra coisa" — **não está mais bloqueada pela ferramenta**: conferi que `OP-174`
+("`montar-contexto.js` não congela `.py` de `outbox`") foi encerrada em 2026-08-26, antes desta
+triagem, e agora reconhece artefato de tarefa produtora `concluída`. Mas executar esse diff é
+trabalho de investigação novo — montar um bundle, comparar os três `.py`, decidir — e este lote
+não autoriza criar tarefa nem rodar `planejar.js`. A pergunta de mérito ("qual implementação
+mede a quantidade certa") segue genuinamente aberta e depende de um trabalho ainda não
+iniciado, agora desbloqueado na ferramenta mas fora do meu alcance neste lote.

@@ -11,12 +11,12 @@ atualizado_em: 2026-09-01
 
 > Projecao regeneravel por `node research/ferramentas/zeladoria.js fila`. Nao edite.
 
-**Abertas: 0.** Esta fila termina toda rodada em zero — ver
+**Abertas: 1.** Esta fila termina toda rodada em zero — ver
 [[research/governanca/papeis/zelador.md]].
 
 | item | alvo do conserto | titulo |
 |---|---|---|
-| — | — | *fila zerada* |
+| Z-030 | `research/ferramentas/despertar.js` | despertar.js:313 tem um byte NUL literal dentro de string, e grep/rg passam a tratar a ferramenta central do fluxo como binario |
 
 ## Fechadas: 29
 

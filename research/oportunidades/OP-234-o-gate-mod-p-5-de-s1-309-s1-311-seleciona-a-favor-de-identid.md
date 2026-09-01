@@ -5,13 +5,13 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: passivo-cientifico
-estado: aberta
+estado: encerrada
 origem: T-053
 papel_alvo: diretor
 criado_em: 2026-08-20
 medido_em:
   - research/tarefas/T-053/bundle/arquivos/legacy/brain/.research/RETRACTIONS.md@662e222bdca8
-atualizado_em: 2026-08-20
+atualizado_em: 2026-08-31
 ---
 
 # OP-234 — o gate mod (p-5) de S1-309/S1-311 seleciona a favor de identidade formal: fechar equivale a (p-5) dividir a forma fechada identicamente (249/249, zero excecao nas 439 orbitas com modelo exato) e FALHA & polinomio em p = 0 em 220
@@ -80,4 +80,14 @@ que o gate o **selecione**. Nao encontrei duplicata.
 
 ## Decisão
 
-<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+**Encerrada em 2026-08-31.** Conferido que o defeito ainda descrevia a realidade (tabela
+249/0/0/190 e 220/260 reconferidas contra `mecanismo_divisibilidade.csv`) e que a parte de
+baixo custo — o registro — ainda não existia em lugar nenhum lido por trabalho futuro.
+Registrei o achado em `research/labs/sato-tate-vertical-cliques/lab.md`, seção "Técnicas
+descartadas": o gate `resíduo mod (p-5)` de `mapa_estratos_nao_globais_s1_309.py` fecha
+exatamente quando a forma fechada do candidato é identicamente divisível por `(p-5)` — o
+mesmo modo de falha que `R-13` registra (polinômio puro em `p`, sem conteúdo aritmético) — e
+por isso não mede sinal aritmético por si só. Qualquer tarefa futura que reabra esse script
+agora lê a ressalva antes de tratar fechamento como conteúdo. A "consequência" que a própria
+oportunidade separa como custo médio — decidir se o gate continua sendo o filtro de S1 ou é
+substituído — permanece decisão do diretor sobre a fila, não fechada aqui.

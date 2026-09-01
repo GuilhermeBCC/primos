@@ -5,7 +5,7 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: divergencia-nao-comparada
-estado: aberta
+estado: encerrada
 origem: T-079
 papel_alvo: curador
 criado_em: 2026-08-20
@@ -15,7 +15,7 @@ medido_em:
   - research/tarefas/T-079/bundle/arquivos/research/taxonomia/estados.md@c0eae04d9ac7
   - research/tarefas/T-079/outbox/PREC-C093-item7-xylouris-2007.md@dfa0abb753dd
   - research/taxonomia/estados.md@c0eae04d9ac7
-atualizado_em: 2026-08-20
+atualizado_em: 2026-08-31
 ---
 
 # OP-270 — o eixo originalidade de estados.md nao diz se classifica o documento ou o enunciado de que o documento trata, e o par MED-C093 / PREC-C093 usa os dois sentidos no mesmo campo

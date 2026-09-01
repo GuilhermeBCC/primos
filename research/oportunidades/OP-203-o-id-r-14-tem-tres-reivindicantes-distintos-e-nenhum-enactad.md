@@ -4,7 +4,7 @@ tipo_documento: investigacao.oportunidade
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: registro
-estado: aberta
+estado: aceita
 origem: montagem de T-052 (agente-1, montador-contexto): portao de precedencia do papel montador-contexto secao 2
 papel_alvo: revisor-integrador
 criado_em: 2026-08-19
@@ -15,7 +15,7 @@ medido_em:
   - research/linhagens/prp/PRP-propostas-p-017-retratacao-preprint-coordenadas-primoriais-proposta.md@57155665e6bc
   - research/migracao/inventario-bruto/brain-objetivos-2.jsonl@f20d15b66114
   - research/tarefas/T-052/bundle/arquivos/legacy/brain/.research/RETRACTIONS.md@662e222bdca8
-atualizado_em: 2026-08-19
+atualizado_em: 2026-08-31
 ---
 
 # OP-203 — o ID R-14 tem tres reivindicantes distintos e nenhum enactado: P-017 (preprint coordenadas primoriais, 02/ago, aguardando o dono), OP-053 (retratacao propria de C-013) e OP-105/T-052 (C-081); RETRACTIONS.md termina em R-13 e o proximo que escrever ganha o ID por corrida
@@ -106,4 +106,19 @@ Nenhuma oportunidade registra a colisao. Nao ha duplicata.
 
 ## Decisão
 
-<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+Conferido em 2026-08-31: a colisão ainda não aconteceu, mas segue armada. `tail -10
+fontes-legadas/brain/.research/RETRACTIONS.md` (caminho mudou de `legacy/` para
+`fontes-legadas/` desde que a OP foi escrita, conteúdo igual) ainda termina em `R-13`; nenhuma
+linha `R-14` foi enactada. Dos três reivindicantes: `P-017` continua "aguardando aprovação
+explícita do dono no chat" (`fontes-legadas/brain/propostas/P-017_.../PROPOSTA.md` linha 206,
+inalterada); `OP-053` segue `estado: em_tarefa`; `OP-105`/`T-052` — `T-052` concluiu sem
+escolher o ID: `outbox/resultado.md` linha 376 diz literalmente "não escolhi o ID. R-14 segue
+em disputa entre três reivindicantes (OP-203)".
+
+Não é conserto meu por duas razões reais, não uma: (1) enactar qualquer retratação escreve em
+`RETRACTIONS.md`, que vive em `fontes-legadas/`, escrita reservada ao dono por `PAPEIS.md` §7;
+(2) decidir a ORDEM entre os três (quem leva `R-14` vs `R-15` vs `R-16`) depende do mérito de
+cada retratação estar fechado — `P-017` explicitamente espera aprovação do dono no chat, e
+`OP-053`/`OP-105` ainda estão em tarefa aberta, não concluídas. Atribuir IDs antes disso seria
+eu tomar uma decisão de mérito que ainda não é minha (cruza `AGENTS.md` §2.5). Estado: aceita
+— bloqueio real duplo, não falta de tempo.

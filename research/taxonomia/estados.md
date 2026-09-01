@@ -71,6 +71,18 @@ candidata_original | originalidade_aprovada`
 Somente decisão humana autorizada após busca de precedência pode registrar
 `originalidade_aprovada`. Busca sem resultado não prova originalidade.
 
+**Referente:** o eixo classifica **o documento que carrega o campo** — como aquele
+artefato foi produzido (extração verbatim, reconstrução independente, síntese candidata a
+original) —, nunca a originalidade do enunciado, fórmula ou fato de que o documento trata.
+Quando o que precisa ser registrado é a precedência do OBJETO (por exemplo, "este teorema já
+era conhecido antes deste documento existir"), essa afirmação vai em prosa no corpo do
+documento, com fonte citável, e não neste campo. Um par de documentos que descreve o mesmo
+objeto (uma medição e uma nota de precedência sobre ela, por exemplo) pode legitimamente
+divergir neste campo, porque cada um está classificando a própria produção, não o objeto
+comum. Ambiguidade medida em `OP-270`: dois documentos do par `MED-C093`/`PREC-C093` usavam
+o campo com referentes diferentes — um sobre a própria produção, outro sobre o enunciado —
+sem que a norma declarasse qual dos dois era o certo.
+
 ## `estado_publicacao`
 
 `interno | rascunho | preprint_pronto | nao_submeter | submetido | publicado |

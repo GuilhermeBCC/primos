@@ -5,13 +5,13 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: passivo-cientifico
-estado: aberta
+estado: aceita
 origem: T-052, achado 1 de RC-T-052 (agente-1)
 papel_alvo: revisor-integrador
 criado_em: 2026-08-19
 medido_em:
   - research/tarefas/T-052/bundle/arquivos/research/governanca/papeis/revisor-critico.md@d4ce2958c6c5
-atualizado_em: 2026-08-19
+atualizado_em: 2026-08-31
 ---
 
 # OP-209 — MED-C081 secao 6 sustenta o passo Graham-Ringrose com a frase citacao conferida contra a literatura e nenhum marcador de profundidade: toda tarefa que cita MED-C081 herda uma fonte nao lida sem saber
@@ -40,4 +40,12 @@ Rodado `grep -ril "graham" research/oportunidades/*.md` e `grep -ril "ringrose" 
 
 ## Decisão
 
-<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+Conferido em 2026-08-31: o defeito ainda existe. `research/evidencias/externas/MED-C081-omega-exato-ate-1493.md`
+seção 6, linhas 124-136, ainda apoia o passo 2 (Graham–Ringrose 1990) só com a frase
+"Citação conferida contra a literatura em 2026-08-16", sem nenhum marcador `[LIDO - ...]` de
+`revisor-critico.md` §2, sem teorema, página ou artefato. O conserto exige ler o enunciado
+original de Graham–Ringrose (1990) e registrar o marcador de profundidade — e eu, como este
+agente, não tenho acesso a rede nem o artigo está no repositório (confirmado: nenhum PDF ou
+texto de Graham-Ringrose em `research/` ou `fontes-legadas/`). É exatamente o bloqueio que a
+própria OP já identificava em "Custo estimado". Estado: aceita — bloqueio real de acesso a
+fonte externa, não falta de tempo.

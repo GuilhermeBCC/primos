@@ -5,10 +5,10 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: divergencia-nao-comparada
-estado: aberta
+estado: aceita
 origem: T-049 (proposta 2 do executor agente-1, confirmada por agente-2)
 criado_em: 2026-08-19
-atualizado_em: 2026-08-19
+atualizado_em: 2026-08-31
 ---
 
 # OP-199 — o bloco Verdict de m2_ec_logdetrend.cpp:324-333 testa t_logfit nas tres ramificacoes e nunca t_log, logo o 0.547 que virou veredicto do documento e o unico modo que o portao do produtor nao julga
@@ -35,4 +35,17 @@ Buscado por `LOGFIT`, `Verdict`, `t_log` e `teoricamente correto` nas quatro pec
 
 ## Decisão
 
-<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+Conferido em 2026-08-31: o defeito ainda existe. A cópia de `m2_ec_logdetrend.cpp` mais
+recente (`research/tarefas/T-104/bundle/.../m2_ec_logdetrend.cpp`) ainda tem o bloco Verdict
+(linhas 324-331) testando só `t_logfit`, nunca `t_log`, e o comentário da linha 296 ainda chama
+LOGFIT de "the theoretically correct one" contra o cabeçalho que chama LOG de correto pela
+teoria. O arquivo `m2_logdetrend_results.txt` citado no critério de morte não existe em lugar
+nenhum do repositório hoje (busca por nome, zero resultado), então a divergência 0.547 × 0.628
+não pôde ser resolvida por leitura de saída bruta existente — exigiria recompilar e rerodar.
+Mesmo que eu rodasse, o alvo do conserto é `resultados_m2_ec_logdetrend_2026-05-17.md` (ainda
+com "reduziu θ de 1.200 → 0.547" na linha 18, confirmado hoje) e o próprio `.cpp` fonte, ambos
+sob `fontes-legadas/brain/.../primos_curva_eliptica/`, escrita reservada ao dono por
+`PAPEIS.md` §7. Contexto: `C-013` (o claim que citava esses números) já está retratado por
+`R-09`/`R-10` (`fontes-legadas/brain/REGISTRY.md` linhas 21-22, 101) — a retratação não
+corrige o documento nem o fonte, só reduz a urgência. Estado: aceita — bloqueio real de
+escrita, não falta de tempo.

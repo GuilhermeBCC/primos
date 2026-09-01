@@ -5,7 +5,7 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: divergencia-nao-comparada
-estado: aberta
+estado: aceita
 origem: T-073 (parecer de agente-3)
 papel_alvo: revisor-critico
 criado_em: 2026-08-19
@@ -13,7 +13,7 @@ medido_em:
   - research/ferramentas/retrospectiva.js@9df35661cbb0
   - research/tarefas/T-073/bundle/arquivos/research/ferramentas/retrospectiva.js@a0f8f83fa3dd
   - research/tarefas/T-073/bundle/arquivos/research/governanca/protocolos/melhoria-continua.md@2d7584ef7c63
-atualizado_em: 2026-08-19
+atualizado_em: 2026-08-31
 ---
 
 # OP-230 — melhoria-continua.md:66,71 define '## Achados' como um item por defeito de processo e diz que cada achado vira oportunidade tipada, e o codigo ja diverge: 3 dos 10 achados de retrospectiva.js sao tipo registro e 2 tem severidade fora de EMITEM
@@ -69,4 +69,15 @@ e o que o codigo poe la. Nao encontrada duplicata.
 
 ## Decisão
 
-<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+Conferido em 2026-08-31: a divergência ainda existe. `melhoria-continua.md` linhas 65-71
+ainda dizem "um item por defeito de processo" e "cada achado vira oportunidade tipada ...
+tipo `defeito`". `retrospectiva.js` ainda emite 3 achados `tipo: "registro"`
+(`labs-sem-objeto` linha 470, `gargalo-por-estado` linha 503, `op-para-lab` linha 538) e 2 com
+`severidade: "baixa"` fora de `EMITEM = {"alta","media"}` (linha 572): `gargalo-por-estado` e
+`op-para-lab`. A própria oportunidade já identifica que consertar isto é escolher entre dois
+caminhos opostos — o protocolo passar a reconhecer `registro`/`baixa` como classe legítima de
+achado que não vira fila, ou o código parar de emitir achado que o protocolo não prevê — e
+que "a escolha é do dono do protocolo, não do executor". Não é conserto textual isolado: é
+decisão de mérito sobre o que `melhoria-continua.md` (norma protegida) define como achado,
+cruzando a barra de `AGENTS.md` §2.5. Estado: aceita — bloqueio real de mérito, não falta de
+tempo.

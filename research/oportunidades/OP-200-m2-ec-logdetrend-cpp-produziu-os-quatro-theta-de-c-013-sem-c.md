@@ -5,12 +5,12 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: passivo-cientifico
-estado: aberta
+estado: aceita
 origem: T-049 (proposta 3 do executor agente-1, confirmada por agente-2)
 criado_em: 2026-08-19
 medido_em:
   - research/tarefas/T-049/bundle/arquivos/research/governanca/papeis/agente-cientifico.md@9307acc851c8
-atualizado_em: 2026-08-19
+atualizado_em: 2026-08-31
 ---
 
 # OP-200 — m2_ec_logdetrend.cpp produziu os quatro theta de C-013 sem conferir nenhum valor tabelado na saida: grep de 78498/664579/5761455/50847534/assert/expected/verif devolve zero
@@ -37,4 +37,14 @@ Buscado por `ground truth`, `tabelad`, `78498` e `conferi` nas quatro pecas de r
 
 ## Decisão
 
-<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+Conferido em 2026-08-31: o defeito ainda existe. `grep -icE
+"78498|664579|5761455|50847534|assert|expected|verif"` sobre a cópia mais recente de
+`m2_ec_logdetrend.cpp` (`research/tarefas/T-104/bundle/.../m2_ec_logdetrend.cpp`) devolve
+**0** — nenhuma conferência contra π(X) tabelado, igual ao medido originalmente. O conserto
+descrito (instrumentar o cabeçalho da execução com as quatro conferências e abortar em
+divergência, depois recompilar e rerodar) exige editar o `.cpp` fonte e, para que o resultado
+valha, também `resultados_m2_ec_logdetrend_2026-05-17.md` — ambos sob
+`fontes-legadas/brain/.../primos_curva_eliptica/`, escrita reservada ao dono por `PAPEIS.md`
+§7. Contexto: `C-013` (o claim que citava os quatro θ) já está retratado por `R-09`/`R-10`
+(`fontes-legadas/brain/REGISTRY.md` linhas 21-22, 101) — reduz a urgência mas não corrige o
+programa nem o documento. Estado: aceita — bloqueio real de escrita, não falta de tempo.

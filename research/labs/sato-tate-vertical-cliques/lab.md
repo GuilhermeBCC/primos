@@ -79,6 +79,18 @@ originalidade e o mesmo padrão de rigor vale para provar impossibilidade.
   Já foi declarada "R3 confirmada" por cinco agentes de IA diferentes, todas erradas.
   Evidência: `obsidian/labs/sato_tate_vertical_cliques/DOSSIE_C6.md` (leitura obrigatória
   do próprio README antes de responder qualquer coisa sobre $c_6$).
+- **Gate `resíduo mod (p-5)` de `mapa_estratos_nao_globais_s1_309.py` (S1-309/S1-311) não mede
+  conteúdo aritmético**: medido em T-053 sobre 439 de 571 órbitas com forma fechada exata em
+  `(p, u^2)` — `FECHA & (p-5) divide identicamente = 249`, `FECHA & não divide = 0`, `FALHA &
+  divide = 0`, `FALHA & não divide = 190` (`research/tarefas/T-053/outbox/tabelas/mecanismo_divisibilidade.csv`).
+  O gate detecta se a forma fechada do candidato é identicamente divisível por `(p-5)` — que é
+  exatamente o modo de falha de `R-13` (polinômio puro em `p`, sem conteúdo aritmético):
+  `FALHA & polinômio em p = 0` ocorre em 220 dos 260 fechamentos medidos. Fechar sob este gate
+  seleciona a favor de identidade formal, não a confirma como sinal aritmético. Registrado como
+  `OP-234`; a decisão sobre substituir o gate por um filtro que não seja satisfeito por
+  identidade formal é do diretor, não fechada aqui — qualquer reuso de
+  `mapa_estratos_nao_globais_s1_309.py` deve ler fechamento com esta ressalva antes de tratá-lo
+  como sinal.
 
 ## Dados a conferir
 

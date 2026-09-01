@@ -11,12 +11,12 @@ atualizado_em: 2026-08-31
 
 > Projecao regeneravel por `node research/ferramentas/zeladoria.js fila`. Nao edite.
 
-**Abertas: 0.** Esta fila termina toda rodada em zero — ver
+**Abertas: 1.** Esta fila termina toda rodada em zero — ver
 [[research/governanca/papeis/zelador.md]].
 
 | item | alvo do conserto | titulo |
 |---|---|---|
-| — | — | *fila zerada* |
+| Z-026 | `despertar.js` | vigenciaDoParecer de despertar.js compara data SEM hora do parecer (parseia como meia-noite UTC) contra o instante completo de resultado_entregue: 123 de 123 pareceres tem data sem hora, 146 de 146 entradas ocorrem apos 00:00Z, e 90 de 96 pareceres viram falsamente ANTERIORES |
 
 ## Fechadas: 25
 

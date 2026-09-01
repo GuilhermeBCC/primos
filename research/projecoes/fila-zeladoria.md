@@ -11,14 +11,14 @@ atualizado_em: 2026-09-01
 
 > Projecao regeneravel por `node research/ferramentas/zeladoria.js fila`. Nao edite.
 
-**Abertas: 1.** Esta fila termina toda rodada em zero — ver
+**Abertas: 0.** Esta fila termina toda rodada em zero — ver
 [[research/governanca/papeis/zelador.md]].
 
 | item | alvo do conserto | titulo |
 |---|---|---|
-| Z-028 | `tarefas.js` | T-126 precisa de reescopo, nao de devolucao: RC-T-126 tem dois achados bloqueantes abertos, em_revisao nao tem aresta para devolvida (tarefas.js NEXT), e o achado 2 (o controle do harness remove a coordenada a E o metodo que declara o criterio ao mesmo tempo, logo nao discrimina as duas causas) nao tem oportunidade propria enquanto os achados 1 e 4 tem OP-528 e OP-527 |
+| — | — | *fila zerada* |
 
-## Fechadas: 27
+## Fechadas: 28
 
 Ficam listadas para que `promovida` sem oportunidade seja visivel — ver `F6`.
 
@@ -51,3 +51,4 @@ Ficam listadas para que `promovida` sem oportunidade seja visivel — ver `F6`.
 | Z-025 | promovida | `OP-548` |
 | Z-026 | resolvida | — |
 | Z-027 | resolvida | — |
+| Z-028 | promovida | `OP-557` |

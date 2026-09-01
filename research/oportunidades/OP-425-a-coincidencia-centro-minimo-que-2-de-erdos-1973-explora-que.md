@@ -4,11 +4,11 @@ tipo_documento: investigacao.oportunidade
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: registro
-estado: aberta
+estado: encerrada
 origem: T-081 via RC-T-081
 papel_alvo: agente-cientifico
 criado_em: 2026-08-26
-atualizado_em: 2026-08-26
+atualizado_em: 2026-09-01
 ---
 
 # OP-425 — a coincidencia centro-minimo que (2) de Erdos 1973 explora quebra em k = 21, e a folha 54 traz os dois valores exatos
@@ -78,4 +78,14 @@ folha de 1973. Registro o vizinho sem fundir.
 
 ## Decisão
 
-<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+Consertado. A REGISTRY.md canônica que documenta `C-093` vive em `fontes-legadas/brain/`,
+reservada ao dono (`PAPEIS.md` §7), então o registro entrou no lugar canônico acessível: o
+extrato `research/tarefas/T-080/fontes-externas/ERD-1973-29-arch-math-24-extrato.md` ganhou
+uma seção 8 ("Registro medido (OP-425)") documentando `(7)` e `(8)` da folha 54 — a razão
+estrutural pela qual `(2)` corta `(1)` no centro — e a quebra da coincidência centro-mínimo em
+`k = 21`, com `ω(C(42,21)) = 10` e `ω(C(48,21)) = 9` reconferidos por recálculo direto
+(fatoração exata, `BigInt`) nesta sessão, além das duas verificações independentes já
+existentes (executor de `T-081` e `RC-T-081`). O registro deixa explícita a fronteira: nem
+`(7)` (sem prova no artigo) nem `(8)` (atribuído a Selfridge) são promovidos a resultado
+sustentado. Histórico registrado em
+`research/tarefas/T-080/fontes-externas/ERD-1973-29-arch-math-24-extrato.log.md`.

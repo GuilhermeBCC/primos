@@ -12,7 +12,7 @@ atualizado_em: 2026-09-01
 **Gerado por** `node research/ferramentas/oportunidades.js fila`. Não editar à mão:
 divergência entre esta projeção e os documentos é defeito da projeção.
 
-Total: 551.
+Total: 552.
 
 A coluna **evidência** compara os digests de `medido_em` com os arquivos no disco de
 hoje: `ok` = intacta, `movida` = o que a oportunidade mediu mudou depois de ela ser
@@ -24,7 +24,6 @@ não aferível por declaração. `movida` bloqueia a triagem até alguém reler 
 
 | ID | tipo | estado | evidência | origem | criada | documento |
 |:--:|:----:|:------:|:---------:|--------|:------:|-----------|
-| OP-350 | `defeito` | aberta | ok | T-095 (RES-T-095 secao 7.5, confirmado por recontagem independente do critico) | 2026-08-21 | [[research/oportunidades/OP-350-o-ramo-d-do-criterio-de-morte-classifica-teorema-verdadeiro-]] |
 | OP-351 | `defeito` | aberta | ok | T-095 (RES-T-095 secao 6.4, reproduzido pelo critico) | 2026-08-21 | [[research/oportunidades/OP-351-tarefa-que-exige-ajuste-nao-declara-faixa-minima-maior-que-o]] |
 | OP-359 | `registro` | aberta | — | replicacao cega por harness externo (descobrir-algo-novo, claim_cspec_gauss.py e claim_cspec_dedekind.py), 2026-08-21 | 2026-08-24 | [[research/oportunidades/OP-359-a-constante-do-c-072-esta-errada-na-sexta-casa-0-726241-cont]] |
 | OP-364 | `defeito` | aberta | — | T-096 | 2026-08-24 | [[research/oportunidades/OP-364-o-ponto-de-10-6-do-criterio-de-morte-de-t-096-e-t-098-nao-po]] |
@@ -44,7 +43,6 @@ não aferível por declaração. `movida` bloqueia a triagem até alguém reler 
 | OP-408 | `defeito` | aberta | ok | T-072 | 2026-08-25 | [[research/oportunidades/OP-408-a-guarda-de-sha256-do-bundle-congela-o-fonte-compartilhado-i]] |
 | OP-419 | `defeito` | aberta | — | T-074 (persistencia de T_O, ordem do dono) | 2026-08-25 | [[research/oportunidades/OP-419-as-7-orbitas-residuais-de-t-074-sao-uma-so-coluna-vezes-7-es]] |
 | OP-423 | `registro` | aberta | — | RC-T-081 | 2026-08-26 | [[research/oportunidades/OP-423-o-exemplo-trabalhado-de-erdos-1973-p-54-discrimina-omega-de-]] |
-| OP-424 | `defeito` | aberta | — | T-081 via RC-T-081 | 2026-08-26 | [[research/oportunidades/OP-424-o-extrato-congelado-de-erd-1973-transcreve-n-2k-onde-a-image]] |
 | OP-425 | `registro` | aberta | — | T-081 via RC-T-081 | 2026-08-26 | [[research/oportunidades/OP-425-a-coincidencia-centro-minimo-que-2-de-erdos-1973-explora-que]] |
 | OP-428 | `defeito` | aberta | — | T-040 (agente-2, revisor-critico), achado 1 do parecer do reescopo | 2026-08-26 | [[research/oportunidades/OP-428-entrega-cita-oportunidade-pelo-estado-e-nada-revalida-o-esta]] |
 | OP-433 | `defeito` | aberta | — | T-055 rodada 2, anomalia A7.4; conferido por agente-1 contra research/tarefas/T-095/outbox/resultado.md secao 9.1 e OP-183 (encerrada em 2026-08-24) | 2026-08-26 | [[research/oportunidades/OP-433-t-095-secao-9-1-rodou-no-repositorio-o-controle-positivo-que]] |
@@ -114,6 +112,7 @@ não aferível por declaração. `movida` bloqueia a triagem até alguém reler 
 | OP-550 | `defeito` | aberta | — | T-131 | 2026-08-31 | [[research/oportunidades/OP-550-assercao-de-regressao-ancora-a-redacao-publicada-em-vez-da-p]] |
 | OP-551 | `defeito` | aberta | — | T-120 | 2026-08-31 | [[research/oportunidades/OP-551-sete-oportunidades-op-321-op-326-op-330-op-334-op-337-op-339]] |
 | OP-552 | `defeito` | aberta | — | T-120 (ordem de escalada por esgotamento, agente-3, 2026-09-01) | 2026-09-01 | [[research/oportunidades/OP-552-a-ordem-de-escalada-por-esgotamento-em-degrau-de-veredito-cr]] |
+| OP-553 | `defeito` | aberta | — | RC-T-135 achado 1 (bloqueante, agente-1, 2026-08-31), reconferido por agente-2 em 2026-09-01 | 2026-09-01 | [[research/oportunidades/OP-553-o-numero-de-citacoes-conferidas-que-t-135-imprime-ao-lado-do]] |
 
 ## Aceitas
 
@@ -189,6 +188,7 @@ não aferível por declaração. `movida` bloqueia a triagem até alguém reler 
 | OP-333 | `defeito` | aceita | **movida** | T-052 rodada 2, proposta do executor agente-2 confirmada pelo revisor-critico agente-3 em 2026-08-21 | 2026-08-21 | [[research/oportunidades/OP-333-a-nota-de-alerta-ja-publicada-na-celula-de-c-081-registry-li]] |
 | OP-340 | `defeito` | aceita | ok | T-093 | 2026-08-21 | [[research/oportunidades/OP-340-secao-aurea-de-find-theta-e-de-zeros-le-v2-cpp-roda-60-itera]] |
 | OP-349 | `defeito` | aceita | ok | T-068, proposta 1 do executor (agente-1), confirmada pelo revisor-critico agente-2 | 2026-08-21 | [[research/oportunidades/OP-349-a-banda-de-calibracao-de-tempo-do-bundle-de-t-068-870-1-s-a-]] |
+| OP-350 | `defeito` | aceita | ok | T-095 (RES-T-095 secao 7.5, confirmado por recontagem independente do critico) | 2026-08-21 | [[research/oportunidades/OP-350-o-ramo-d-do-criterio-de-morte-classifica-teorema-verdadeiro-]] |
 | OP-003 | `registro` | em_tarefa | — | inventario sato_tate, 05/ago | 2026-08-10 | [[research/oportunidades/OP-003-duas-causas-distintas-para-o-mesmo-sobreajuste-de-w3]] |
 | OP-004 | `defeito` | em_tarefa | **movida** | inventario sato_tate, 05/ago | 2026-08-10 | [[research/oportunidades/OP-004-detector-de-tautologia-nao-avalia-p-nao-primo]] |
 | OP-007 | `registro` | em_tarefa | ok | auditoria de claims lote 1, 10/ago | 2026-08-10 | [[research/oportunidades/OP-007-c-020-confirmado-no-registro-sem-evidencia-que-sustente-qual]] |
@@ -532,6 +532,7 @@ não aferível por declaração. `movida` bloqueia a triagem até alguém reler 
 | OP-420 | `defeito` | encerrada | — | T-076 (montagem etapa 0, agente-cientifico, agente-2) | 2026-08-25 | [[research/oportunidades/OP-420-a-divergencia-de-tarefa-sha256-que-op-157-mede-como-silencio]] |
 | OP-421 | `defeito` | encerrada | — | T-076 (preflight da rodada, agente-cientifico, agente-2) | 2026-08-25 | [[research/oportunidades/OP-421-o-preflight-esta-vermelho-para-todo-mundo-por-um-residuo-do-]] |
 | OP-422 | `defeito` | encerrada | **movida** | T-082 (montagem, agente-1) | 2026-08-26 | [[research/oportunidades/OP-422-o-portao-que-encerrou-op-418-le-so-o-ultimo-bloqueio-e-nao-c]] |
+| OP-424 | `defeito` | encerrada | — | T-081 via RC-T-081 | 2026-08-26 | [[research/oportunidades/OP-424-o-extrato-congelado-de-erd-1973-transcreve-n-2k-onde-a-image]] |
 | OP-426 | `defeito` | encerrada | — | T-081 via RC-T-081 | 2026-08-26 | [[research/oportunidades/OP-426-a-claim-lease-de-300-s-expira-no-meio-de-tarefa-de-leitura-v]] |
 | OP-427 | `defeito` | encerrada | — | T-081 via RC-T-081 | 2026-08-26 | [[research/oportunidades/OP-427-montar-contexto-build-para-na-primeira-divergencia-de-hash-e]] |
 | OP-429 | `defeito` | encerrada | — | T-040 (agente-2, revisor-critico), medido ao decidir as propostas do executor | 2026-08-26 | [[research/oportunidades/OP-429-o-conserto-de-op-291-esta-so-no-gerador-propostas-md-criado-]] |

@@ -381,3 +381,36 @@ da mesma linha da imagem — `ε > 0` e `k > k₀(ε)` trazem `>` simples e `n �
 dupla, no mesmo tipo e na mesma passada de renderizacao; o controle 1 repete o padrao com
 `2 < 2k ≦ n`. Isso e assinatura de normalizacao sistematica `≧`→`>` (e `≦`→`<`) do
 `pdftotext`, nao de dano local no scan.
+
+## 8. Registro medido (OP-425) — `(7)` e `(8)` da folha 54 explicam por que `(2)` corta `(1)` no centro, e `(8)` quebra em `k = 21`
+
+A folha 54 (secao 3 acima, linhas 149-172 do verbatim) traz dois enunciados adicionais, ja
+transcritos no verbatim mas nao anotados ate aqui:
+
+- **`(7)`**: para `k > k₀(ε)` e `n > (2+ε)k` vale `V((n sobre k)) > V((2k sobre k))` —
+  **sem prova no artigo**; o proprio Erdos escreve *"Wir überlassen den Beweis von (7) dem
+  Leser"*.
+- **`(8)`**, atribuido a **Selfridge** (*durch leichtes Rechnen*, "por calculo facil"): para
+  todo `k < 21` vale `min_{n ≧ 2k} V((n sobre k)) = V((2k sobre k))`, mas para `k = 21` a
+  propria folha imprime `V((42 sobre 21)) = 10` e `V((48 sobre 21)) = 9` — o minimo **nao**
+  esta mais no centro.
+
+**Medido, nao suposto.** Recalculo direto por fatoracao exata confirma os dois valores
+impressos: `ω(C(42,21)) = 10` e `ω(C(48,21)) = 9` (Node.js, `BigInt`, fatoracao por divisao
+de tentativa; comando registrado em `OP-425`). O executor de `T-081` (§7.2 da entrega) e o
+`revisor-critico` em `RC-T-081` ("O que nao caiu", item 3) tambem confirmaram
+independentemente, o segundo por recalculo do zero, que `k = 21` e a **primeira** quebra da
+coincidencia centro-minimo (varredura `k = 1..21`, `n` ate `2k+400`).
+
+**Por que isso importa:** `(7)`/`(8)` sao a razao estrutural pela qual `(2)` corta `(1)` no
+argumento central em vez de numa faixa de `n` — assintoticamente o minimo de
+`V((n sobre k))` sobre `n ≧ 2k` esta em `n = 2k`. Isso sustenta, por um caminho independente
+do glifo, a leitura da secao 7 acima. Mas `(8)` tambem limita ate onde essa leitura se
+estica: e um fato assintotico com contraexemplo explicito ja em `k = 21`. Nenhum enunciado
+futuro do tipo "o minimo de `V` esta no binomial central" pode ser escrito sem essa
+ressalva.
+
+**Fronteira deliberada:** nem `(7)` nem `(8)` sao resultado proprio de Erdos 1973 — `(7)`
+fica sem prova e `(8)` e atribuido a Selfridge. Este registro nao promove nenhum dos dois a
+resultado sustentado; documenta o que a folha 54 contem e o que o recalculo confirma sobre
+ela.

@@ -17,3 +17,4 @@ Append-only. Protocolo: `research/governanca/protocolos/historico-de-arquivo.md`
 | # | data | papel | origem | tipo_mudanca | motivo | digest_depois |
 |--:|------|-------|--------|--------------|--------|---------------|
 | 1 | 2026-09-01 | sistema | T-134 (ordem de revisor-critico, agente-1, 2026-09-01) | criacao | achado em T-134 (ordem de revisor-critico, agente-1, 2026-09-01): createAtomic de lease.js:86-88 publica a lease em duas etapas e deixa janela de 0 byte, e despertar.js:1111 so roteia LOCK_BUSY para a proxima tarefa: LEASE_CORRUPT serve a ordem do degrau de veredito que outro ator ja detem, medido em T-134 com a lease de agente-2 viva ate 2026-09-01T13:17:57Z | 60b4b975dde5 |
+| 2 | 2026-09-01 | revisor-critico | T-134 (agente-1) | correcao | preenchida a medicao: reproducao determinista da janela de 0 byte de createAtomic e o roteamento de LEASE_CORRUPT em despertar.js:1111 | 79de19985dd2 |

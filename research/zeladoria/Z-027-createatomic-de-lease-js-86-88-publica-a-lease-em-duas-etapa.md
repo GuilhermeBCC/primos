@@ -23,9 +23,22 @@ afirma *"Criada por aquisicao atomica"*, e a atomicidade que ele promete cobre s
 `renewLease` (`lease.js:147-153`) publica certo, por arquivo temporario mais `renameSync`;
 a divergencia entre os dois caminhos e o residuo.
 
-Reproducao determinista (nao depende de corrida) — script em
-`scratchpad/repro-lease-janela.js`, que executa os dois passos de `createAtomic` na ordem e
-le entre eles:
+Reproducao determinista, nao depende de corrida: executa os dois passos de `createAtomic`
+na ordem e le entre eles.
+
+```js
+const fs = require("fs"), path = require("path");
+const LEASE = require("./research/ferramentas/lease.js");
+const dir = fs.mkdtempSync(path.join(require("os").tmpdir(), "lease-"));
+const file = path.join(dir, "lease.md");
+const fd = fs.openSync(file, "wx", 0o600);          // passo 1 de createAtomic (lease.js:86)
+console.log(fs.statSync(file).size);                 // -> 0
+try { LEASE.readLease(dir); } catch (e) { console.log(e.code, e.message); }
+fs.writeFileSync(fd, "...front matter valido...");   // passo 2 (lease.js:88)
+fs.closeSync(fd);
+```
+
+Saida:
 
 ```json
 {

@@ -5,11 +5,11 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: conclusao-alem-da-amostra
-estado: aberta
+estado: encerrada
 origem: T-090
 papel_alvo: planejador
 criado_em: 2026-08-21
-atualizado_em: 2026-08-21
+atualizado_em: 2026-08-31
 ---
 
 # OP-330 — criterio de morte de T-090 pede theta em 0.8938 +/- 1e-4 e o passo da grade que produz theta e 2.6676e-4, 2.7 vezes a tolerancia inteira: satisfazivel so porque o alvo caiu a 2.1e-6 de um ponto da rede
@@ -66,4 +66,15 @@ tolerancia de criterio de morte contra resolucao do instrumento.
 
 ## Decisão
 
-<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+Consertado em 2026-08-31. Conferi antes de escrever: das cinco `tarefa.md` que citam `theta`
+com critério de morte (`T-087`, `T-089`, `T-090`, `T-091`, `T-093`), só `T-090` tem tolerância
+absoluta contra grandeza de grade discreta — as outras usam comparação por casas decimais
+(mecanismo diferente, já coberto por `OP-319`). O caso de origem é isolado hoje, mas o valor do
+achado é preventivo, não retroativo: nada corrige `T-090` (já `concluída`), e a norma existe
+para a próxima tarefa desta linha.
+
+Adicionei ao item 2 de `research/governanca/papeis/planejador.md` ("As seis perguntas antes de
+aceitar") a regra: quando a grandeza do critério vem de busca em grade, a tolerância absoluta
+declarada não pode ser menor que o passo da grade que produz o número, com o próprio caso de
+`T-090` (tolerância `1e-4` contra passo `2.6676e-4`) como exemplo. Histórico registrado em
+`research/governanca/papeis/planejador.log.md`.

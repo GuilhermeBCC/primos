@@ -5,13 +5,13 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: divergencia-nao-comparada
-estado: aberta
+estado: aceita
 origem: T-083
 papel_alvo: montador-contexto
 criado_em: 2026-08-20
 medido_em:
   - research/tarefas/T-083/outbox/enumeracao-mutantes.py@55a17bc41f74
-atualizado_em: 2026-08-20
+atualizado_em: 2026-08-31
 ---
 
 # OP-300 — custo.py da montagem de T-083 modela todo mutante pelo laco ORIGINAL, que nunca estoura o teto, e subestima o custo em 2,77x: 12 dos 66 mutantes nao terminam e respondem por 57% do trabalho
@@ -72,4 +72,13 @@ Nenhuma duplicata encontrada.
 
 ## Decisão
 
-<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+**aceita.** Conferido em 2026-08-31: o `custo.py` que a oportunidade mede
+(`research/tarefas/T-083/bundle/arquivos/montagem/custo.py`) não existe mais no repositório —
+o bundle de montagem de `T-083` foi limpo após a conclusão da tarefa (`estado_operacional:
+concluida`), e não há template geral de estimativa de custo em `research/ferramentas/` ou em
+qualquer outro lugar fora daquele bundle já removido. Não há arquivo vivo para editar. O
+próprio critério de morte desta oportunidade exige aplicar o "molde corrigido" a um "catálogo
+de mutantes com fração conhecida de não-terminantes" — isto é, uma medição nova, dentro de uma
+tarefa derivada de montagem (`papel_alvo: montador-contexto`), que este executor de triagem
+está proibido de criar (limite explícito desta rodada: não criar tarefas novas). Fica
+registrada para quando essa tarefa derivada existir. Nada foi tocado.

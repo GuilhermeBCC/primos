@@ -5,13 +5,13 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: passivo-cientifico
-estado: aberta
+estado: aceita
 origem: T-061
 papel_alvo: agente-cientifico
 criado_em: 2026-08-20
 medido_em:
   - research/tarefas/T-061/bundle/arquivos/legacy/brain/codigo/pesquisas/primos_curva_eliptica/hecke_ap.js@6ece5c5fdbe0
-atualizado_em: 2026-08-20
+atualizado_em: 2026-08-31
 ---
 
 # OP-289 — hecke_ap.js:216-219 escolhe o candidato v1..v4 comparando com ap_real, a propria resposta, e L233 imprime acertos2/total2 como taxa de predicao: a quantidade medida e 'existe combinacao de sinal que reproduz a resposta', nao 'a formula preve'
@@ -38,4 +38,12 @@ Buscado em `research/oportunidades/` pelo arquivo e pelas linhas citadas. Nenhum
 
 ## Decisão
 
-<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+**aceita.** Conferido em 2026-08-31: o defeito é real e continua presente hoje em
+`fontes-legadas/brain/codigo/pesquisas/primos_curva_eliptica/hecke_ap.js:211-219` — o bloco
+compara `Number(v1/2n) === ap_real` (e v2/v3/v4) contra a própria resposta que deveria prever,
+exatamente como a oportunidade descreve. O arquivo é cópia legada e `PAPEIS.md` §7 reserva
+"escrita em `legacy/`" ao dono; `fontes-legadas/` é a raiz durável desse mesmo `legacy/`
+(`AGENTS.md` linhas 254-298). Não há cópia editável em `research/` para este arquivo. O
+conserto (remover a consulta a `ap_real` e decidir só pelo critério de Lehmer) fica bloqueado
+até o dono editar a fonte legada; nada foi tocado no arquivo. Reabrir se `fontes-legadas/`
+deixar de ser dono-exclusiva ou se o dono aplicar o conserto e pedir conferência.

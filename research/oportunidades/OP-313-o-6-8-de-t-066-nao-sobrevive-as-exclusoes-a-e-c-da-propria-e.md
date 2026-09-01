@@ -5,11 +5,11 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: conclusao-alem-da-amostra
-estado: aberta
+estado: aceita
 origem: T-066 / RC-T-066 (parecer bloqueante de agente-1), achados 1 e 2
 papel_alvo: agente-cientifico
 criado_em: 2026-08-20
-atualizado_em: 2026-08-20
+atualizado_em: 2026-08-31
 ---
 
 # OP-313 — o 6/8 de T-066 nao sobrevive as exclusoes (a) e (c) da propria entrega: C-040 e C-078 caem pelas mesmas regras que reprovaram C-043, o total volta ao intervalo de sucesso <=5 e o criterio de morte pre-registrado nao dispara
@@ -96,4 +96,14 @@ secao 5); (1) como norma escrita e (2) seguem nao abertas, por escolha declarada
 
 ## Decisão
 
-<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+**aceita.** Conferido em 2026-08-31: `T-066` está `estado_operacional: bloqueada`, com
+`RC-T-066` como parecer bloqueante aberto disputando o veredito `6/8`. O conserto que a
+oportunidade propõe — escolher uma regra de nível de aplicação das exclusões (a)/(b)/(c),
+reaplicá-la às oito linhas e reescrever as seções 0, 5, 6 e 10 de `outbox/resultado.md` — é
+exatamente o trabalho de uma tarefa de `agente-cientifico`, com rito de montagem, execução e
+revisão crítica, porque decide se `C-040` e `C-078` contam como consumidores válidos: um
+julgamento de mérito sobre evidência de claim, não uma correção mecânica de texto. Criar essa
+tarefa derivada está fora do escopo desta rodada de triagem (limite explícito: não criar
+tarefas novas), e reescrever diretamente o `outbox/resultado.md` de uma tarefa bloqueada, sem
+o rito completo, contorna a revisão crítica que o próprio achado está sob disputa. Nada foi
+tocado.

@@ -5,11 +5,11 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: passivo-cientifico
-estado: aberta
+estado: aceita
 origem: T-083 (montagem)
 papel_alvo: planejador
 criado_em: 2026-08-20
-atualizado_em: 2026-08-20
+atualizado_em: 2026-08-31
 ---
 
 # OP-292 — o criterio de morte de T-083 e satisfeito na letra por mutante equivalente: dos 49 mutantes de uma edicao medidos na montagem, 10 tem taxa exatamente 0 nos cinco primos e portanto abaixo de 1%, e nenhum com taxa > 0 fica abaixo de 1% nos cinco (piso medido: max 0,404 em p=2 por if val == p)
@@ -169,4 +169,20 @@ Registrado aqui em vez de apagado.
 
 ## Decisão
 
-<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+**aceita.** Conferido em 2026-08-31: `T-083` está `estado_operacional: concluida`
+(`research/tarefas/T-083/tarefa.md`), foi reescopada pelo diretor em 2026-08-25 depois de
+`OP-312`, e o `criterio_de_morte` vivo em `tarefa.md` hoje não é mais o texto que esta
+oportunidade mede — já foi substituído por outro, sobre as cinco edições formais do evento
+000010. `grep` confirma que a redação original ("taxa de divergência abaixo de 1%") não
+existe mais em `tarefa.md` nem em `outbox/resultado.md`, e o título vivo de
+`outbox/resultado.md` já usa a leitura conservadora ("nenhum mutante... fica abaixo de 1%...
+piso... 70 vezes acima da barra"), não a leitura por igualdade que a brecha exploraria. Não
+há mais texto ativo para corrigir nesta tarefa: ela já concluiu com a leitura correta
+aplicada na prática, e sua provenance (eventos com hash encadeado, rito conferido) é registro
+auditado que não deve ser reescrito retroativamente por um executor de triagem. O que resta
+do achado — o "molde" que o planejador usaria para redigir critérios de taxa em tarefas
+futuras — não corresponde a nenhum documento hoje (busquei "taxa de divergencia" e "molde de
+criterio" em `research/governanca/`, `research/ferramentas/` e `research/projecoes/`: zero
+ocorrências fora desta própria fila). Fixar essa prática é decisão do papel `planejador`
+sobre como escreve critérios futuros, não um arquivo quebrado que eu possa editar hoje. Nada
+foi tocado.

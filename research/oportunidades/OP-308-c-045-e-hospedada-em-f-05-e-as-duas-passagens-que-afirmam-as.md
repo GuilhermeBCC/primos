@@ -4,11 +4,11 @@ tipo_documento: investigacao.oportunidade
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: registro
-estado: aberta
+estado: aceita
 origem: T-066
 papel_alvo: curador
 criado_em: 2026-08-20
-atualizado_em: 2026-08-20
+atualizado_em: 2026-08-31
 ---
 
 # OP-308 — C-045 e hospedada em F-05 e as duas passagens que afirmam as 6 equivalencias sem violacao moram na pasta de F-04
@@ -43,4 +43,10 @@ Medido em T-066 A7.4. Nenhuma OP anterior mede a pasta de producao de `C-045`.
 
 ## Decisão
 
-<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+**aceita.** Conferido em 2026-08-31: `C-045` continua hospedada na fronteira F-05
+(`teoria_rh/`) e as duas passagens que afirmam as seis equivalências sem violação
+(`17_fatos.md:359` e `revisao_completa.md:256`) continuam em
+`fontes-legadas/brain/pesquisas/ponte_mat_cs/`, a pasta de F-04. Os dois consertos possíveis
+— mudar a fronteira de hospedagem declarada, ou anotar o localizador — passam por editar
+documentos que hoje vivem em `fontes-legadas/`. `PAPEIS.md` §7 reserva escrita em `legacy/`
+ao dono. Não há cópia editável equivalente em `research/`. Nada foi tocado.

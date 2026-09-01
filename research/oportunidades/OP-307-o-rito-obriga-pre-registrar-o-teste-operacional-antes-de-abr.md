@@ -5,13 +5,13 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: nao-classificada
-estado: aberta
+estado: aceita
 origem: T-066
 papel_alvo: montador-contexto
 criado_em: 2026-08-20
 medido_em:
   - research/tarefas/T-066/outbox/codigo/varredura.js@c5fd49babeb5
-atualizado_em: 2026-08-20
+atualizado_em: 2026-08-31
 ---
 
 # OP-307 — o rito obriga pre-registrar o teste operacional antes de abrir artefato e a outbox padrao nao tem superficie para carimba-lo: so codigo congelado e auditavel quanto a ordem
@@ -52,4 +52,11 @@ de entrega, nao pelo do carimbo temporal de pre-registro.
 
 ## Decisão
 
-<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+**aceita.** Conferido em 2026-08-31: a allowlist padrão da outbox continua sem superfície
+auditável para carimbar a ordem de pré-registro do teste operacional (só `resultado.md` e
+`propostas.md`). O conserto proposto — acrescentar `outbox/pre-registro.md` à allowlist
+padrão, carimbado por transição própria — muda o rito de toda tarefa futura (`FLUXO.md`,
+etapa de "Aceite científico" / "Execução"), isto é, altera o fluxo operacional que vale para
+todo agente. `PAPEIS.md` §7 reserva "alteração de governança protegida" ao dono. Não é um
+arquivo de conteúdo com erro que eu deva corrigir — é uma mudança de protocolo, e cabe ao
+dono/planejador decidir se e como incorporá-la. Nada foi tocado.

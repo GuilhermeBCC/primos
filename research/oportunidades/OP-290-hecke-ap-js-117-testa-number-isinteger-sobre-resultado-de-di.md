@@ -5,13 +5,13 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: residuo-de-conserto
-estado: aberta
+estado: aceita
 origem: T-061
 papel_alvo: agente-cientifico
 criado_em: 2026-08-20
 medido_em:
   - research/tarefas/T-061/bundle/arquivos/legacy/brain/codigo/pesquisas/primos_curva_eliptica/hecke_ap.js@6ece5c5fdbe0
-atualizado_em: 2026-08-20
+atualizado_em: 2026-08-31
 ---
 
 # OP-290 — hecke_ap.js:117 testa Number.isInteger sobre resultado de divisao BigInt, que trunca e portanto e sempre inteiro: o ramo de L119 e morto e o numerador impar de L116 devolve valor truncado em silencio, enquanto L188-L196 do mesmo arquivo testa a paridade antes
@@ -38,4 +38,12 @@ Buscado em `research/oportunidades/` pelo arquivo e pelas linhas citadas. Nenhum
 
 ## Decisão
 
-<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+**aceita.** Conferido em 2026-08-31: o defeito é real e continua presente hoje em
+`fontes-legadas/brain/codigo/pesquisas/primos_curva_eliptica/hecke_ap.js:116-119` — a divisão
+é entre `BigInt`, trunca sempre, e `Number.isInteger` em `L117` nunca dispara, exatamente como
+a oportunidade descreve. Mesmo arquivo de `OP-289`, mesma raiz do bloqueio: `hecke_ap.js` vive
+em `fontes-legadas/`, que é `legacy/` sob raiz durável (`AGENTS.md` linhas 254-298), e
+`PAPEIS.md` §7 reserva escrita em `legacy/` ao dono. Não há cópia editável em `research/`.
+Nada foi tocado no arquivo. Reabrir se o dono aplicar o conserto (adicionar guarda de
+paridade em `L117`) e pedir conferência, ou se `fontes-legadas/` deixar de ser
+dono-exclusiva.

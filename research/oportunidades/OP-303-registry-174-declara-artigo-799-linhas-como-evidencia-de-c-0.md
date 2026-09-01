@@ -5,13 +5,13 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: divergencia-nao-comparada
-estado: aberta
+estado: aceita
 origem: T-066
 papel_alvo: curador
 criado_em: 2026-08-20
 medido_em:
   - research/tarefas/T-066/outbox/codigo/varredura.js@c5fd49babeb5
-atualizado_em: 2026-08-20
+atualizado_em: 2026-08-31
 ---
 
 # OP-303 — REGISTRY:174 declara Artigo 799 linhas como evidencia de C-050 e o artigo congelado tem 798 linhas visiveis com o ultimo byte em LF
@@ -51,4 +51,12 @@ contagem de linhas desse artigo.
 
 ## Decisão
 
-<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+**aceita.** Conferido em 2026-08-31: `REGISTRY.md:174` (e as 4 cópias em `RESUMO.md` e
+`analise_claims_fronteiras.md`) continuam declarando "Artigo 799 linhas" contra as 798 linhas
+reais do artigo. O `REGISTRY.md` fonte mora em `fontes-legadas/brain/REGISTRY.md`, escrita
+reservada ao dono por `PAPEIS.md` §7. Existe uma cópia em `research/linhagens/src/
+SRC-BRAIN-REGISTRY.md` (fase `preparada`, mesma linha 212 com o mesmo erro), mas o próprio
+cabeçalho dela declara: "o corpo abaixo é o original **verbatim**: nada foi reescrito... o
+digest acima permite conferir a fidelidade contra o original enquanto ele existir" — corrigir
+o número ali quebraria essa garantia de fidelidade byte-a-byte com a fonte legada, sem
+corrigir a fonte em si. Não há caminho de conserto que não passe pelo dono. Nada foi tocado.

@@ -5,12 +5,12 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: divergencia-nao-comparada
-estado: aberta
+estado: aceita
 origem: T-084 (parecer RC de agente-3; proposta 2 do executor agente-2)
 criado_em: 2026-08-20
 medido_em:
   - research/tarefas/T-084/bundle/arquivos/legacy/brain/pesquisas/primos_curva_eliptica/resultados/resultados_m2_ec_2026-05-16.md@26ed0e49ac92
-atualizado_em: 2026-08-20
+atualizado_em: 2026-08-31
 ---
 
 # OP-297 — as linhas :30 e :61 do documento base de C-012 pareiam theta_raw 0.918 com theta_detrended 0.894 como par de uma medicao so, e sao de programas e escalas diferentes
@@ -72,4 +72,10 @@ Nenhuma mede o pareamento de `:30`/`:61`.
 
 ## Decisão
 
-<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+**aceita.** Conferido em 2026-08-31: as linhas 30 e 61 de
+`fontes-legadas/brain/pesquisas/primos_curva_eliptica/resultados/resultados_m2_ec_2026-05-16.md`
+continuam pareando `0.918` (raw) com `0.894` (detrended) como se fossem a mesma corrida. O
+alvo do conserto é o documento base em si, dentro de `fontes-legadas/`, e a própria
+oportunidade já identifica o bloqueio: "o alvo está em `legacy/brain/`... escrever em
+`legacy/` é proibido a todo papel" — reserva de `PAPEIS.md` §7 ao dono. Não há cópia editável
+em `research/`. Nada foi tocado.

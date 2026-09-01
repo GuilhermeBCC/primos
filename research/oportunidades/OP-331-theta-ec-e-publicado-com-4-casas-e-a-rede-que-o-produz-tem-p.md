@@ -5,11 +5,11 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: passivo-cientifico
-estado: aberta
+estado: aceita
 origem: T-090
 papel_alvo: curador
 criado_em: 2026-08-21
-atualizado_em: 2026-08-21
+atualizado_em: 2026-08-31
 ---
 
 # OP-331 — theta_EC e publicado com 4 casas e a rede que o produz tem passo 2.5006e-4 (grade 1.0/3999) ou 2.6676e-4 (grade 0.8/2999): a quarta casa e arredondamento de ponto de rede e duas medicoes em grades diferentes nao sao comparaveis digito a digito
@@ -69,4 +69,21 @@ entre documentos, nao a resolucao do instrumento que produziu os digitos. Nenhum
 
 ## Decisão
 
-<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+Aceita em 2026-08-31, bloqueada por razão real. Confirmei o achado de novo: `theta_EC` segue
+publicado com quatro casas sem grade/passo declarados em pelo menos
+`research/entregas/T-014-retratacoes.md:47` e nas três linhagens `PSQ-resultados-m2-ec-*`; a
+varredura do corpus por `theta_EC`/`θ_EC` devolve 36 documentos, e a maioria é `eventos/`
+(imutável — protocolo de histórico §1), `tarefa.md` (projeção do fluxo de eventos, mesmo
+isento) ou `manifesto-montagem.md` (projeção regenerável) — não editáveis a mão sem violar a
+própria norma que os isenta de histórico.
+
+O conserto real que o achado pede não é uma edição pontual: é (1) varrer todo o corpus editável
+e anotar grade+passo ao lado de cada `theta_EC` publicado, e (2) **decidir quantas casas
+decimais o corpus mantém daqui para frente** — uma norma de apresentação que vale para todo
+resultado quantizado futuro, não só os quatro valores que `T-090`/`RC-T-090` mediram. Essa é
+exatamente a pergunta que o papel `curador` responde (`research/governanca/papeis/curador.md`
+§2: objeto próprio, não cabe num ciclo, critério de encerramento formulável — sequência de
+anotações que se informam ao longo do corpus, não um conserto único). Este lote não autoriza
+criar tarefa nem lab (`labs.js`/`planejar.js` fora de escopo), e decidir sozinho, sem o rito do
+curador, a política de casas decimais do corpus inteiro seria arrogar uma decisão de escopo que
+a norma reserva a outro papel.

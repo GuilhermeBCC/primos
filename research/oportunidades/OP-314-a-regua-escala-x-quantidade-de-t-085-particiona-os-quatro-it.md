@@ -5,11 +5,11 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: conclusao-alem-da-amostra
-estado: aberta
+estado: aceita
 origem: T-085, achado 1 bloqueante de RC-T-085
 papel_alvo: agente-cientifico
 criado_em: 2026-08-20
-atualizado_em: 2026-08-20
+atualizado_em: 2026-08-31
 ---
 
 # OP-314 — a regua escala x quantidade de T-085 particiona os quatro itens de :64-68 exatamente como 'tem linha na tabela de :47-48', e a secao 4 le essa particao como proveniencia: em :66 o par que faz o item passar esta na tabela e nao no item
@@ -73,4 +73,11 @@ fechá-la por T-085 não fechou.
 
 ## Decisão
 
-<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+**aceita.** Conferido em 2026-08-31: a oportunidade já nomeia as duas rotas de conserto —
+"textual" (recuar a seção 4 de `RES-T-085` e declarar a natureza da lista como não decidida)
+ou "medida" (separar as hipóteses com o material já congelado) — e declara explicitamente que
+"a escolha é de quem montar a tarefa derivada". `T-085` está concluída; reabrir e reescrever
+seções de mérito de `outbox/resultado.md` fora do rito de montagem/execução/revisão não é o
+mesmo que corrigir um número errado — é decidir, sem revisão crítica nova, se um veredito já
+publicado se sustenta. Criar essa tarefa derivada está fora do escopo desta rodada de
+triagem. Nada foi tocado.

@@ -4,14 +4,14 @@ tipo_documento: investigacao.oportunidade
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: registro
-estado: aberta
+estado: encerrada
 origem: T-088 (proposta 3 do executor agente-3, confirmada por agente-1)
 papel_alvo: agente-cientifico
 criado_em: 2026-08-21
 medido_em:
   - research/tarefas/T-088/bundle/arquivos/legacy/brain/pesquisas/primos_curva_eliptica/resultados/resultados_m2_ec_2026-05-14.md@3bcd27e773f6
   - research/tarefas/T-088/bundle/arquivos/legacy/brain/pesquisas/primos_curva_eliptica/resultados/resultados_m2_ec_2026-05-16.md@26ed0e49ac92
-atualizado_em: 2026-08-21
+atualizado_em: 2026-08-31
 ---
 
 # OP-326 — a nota "Detrend com pi(X) exato" de resultados_m2_ec_2026-05-14.md:9 nao discrimina os dois runs, porque os dois fontes usam contagem exata de primos
@@ -60,4 +60,15 @@ divergencia de escala — nenhuma nomeia o qualificador "pi(X) exato". Nao e dup
 
 ## Decisao
 
-<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+Encerrada em 2026-08-31. Conferi o defeito de novo nos dois fontes congelados do bundle de
+`T-088` (`m2_ec_fast.cpp:L145,L225` guarda `pi_x` por amostra; `m2_ec_detrended.cpp:L131-143`
+usa o índice `i+1` do vetor denso, que é `π(p_i)`) — os dois ainda usam contagem exata, o
+critério de morte não disparou.
+
+A "errata no corpus de `research/`" que o achado pedia **já existe**, e já existia antes deste
+`OP` ser aberto: `research/tarefas/T-088/outbox/resultado.md` §6.4 ("O qualificador 'detrend
+com π(X) exato' não discrimina os dois") foi escrita em 2026-08-21 00:00:04
+(commit `6ca23c43`), no mesmo ato que produziu a proposta que originou este `OP` — a mesma
+tarefa que gerou o achado já o registrou no seu próprio entregável, no mesmo dia. Não havia
+nada para escrever de novo; o achado estava correto mas a errata que ele pedia já estava no
+lugar certo do corpus, só não citada de volta para o `OP`.

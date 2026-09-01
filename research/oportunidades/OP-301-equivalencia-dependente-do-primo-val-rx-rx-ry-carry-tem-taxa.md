@@ -5,11 +5,11 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: passivo-cientifico
-estado: aberta
+estado: aceita
 origem: T-083
 papel_alvo: planejador
 criado_em: 2026-08-20
-atualizado_em: 2026-08-20
+atualizado_em: 2026-08-31
 ---
 
 # OP-301 — equivalencia dependente do primo: val = rx*rx + ry + carry tem taxa 0 em p=2 e 0,55 a 0,80 nos outros quatro, e o vinculo nos cinco primos pode falhar por taxa ZERO e nao so por taxa alta
@@ -69,4 +69,12 @@ Nenhuma duplicata encontrada.
 
 ## Decisão
 
-<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+**aceita.** Conferido em 2026-08-31: `T-083` está concluída, e o próprio critério de morte
+desta oportunidade exige aplicar o critério de aptidão corrigido (positividade por primo, não
+agregada) ao catálogo de 66 mutantes "e reaplicado" — uma medição nova, feita por uma tarefa
+derivada, cujo achado é "o resultado obtido e a declaração de que a guarda por primo NÃO é o
+que separa E8 dos demais" caso o conjunto não mude. Isto é trabalho de `agente-cientifico` a
+partir de uma tarefa nova, que este executor de triagem está proibido de criar (limite
+explícito desta rodada). Não há arquivo vivo com o defeito para eu editar diretamente — o
+achado é sobre o critério de aptidão a ser usado em catálogos futuros, papel do
+`planejador`. Nada foi tocado.

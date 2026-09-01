@@ -5,14 +5,14 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: divergencia-nao-comparada
-estado: aberta
+estado: encerrada
 origem: OP-317 consertado em 2026-08-21; varredura de migrar.js compare-claim sobre as 70 entidades do manifesto
 papel_alvo: revisor-integrador
 criado_em: 2026-08-21
 medido_em:
   - research/ferramentas/migrar.js@5eb5c612aa06
   - research/ferramentas/recertificar.js@e7456e128df6
-atualizado_em: 2026-08-21
+atualizado_em: 2026-08-31
 ---
 
 # OP-321 — shadow read voltou a rodar e isolou 3 divergencias reais entre dossie preparado e REGISTRY: C-073 no enunciado, C-081 e C-108 na evidencia
@@ -77,4 +77,28 @@ pendente de `C-081` no legado, e nao a transcricao dela para `research/`.
 
 ## Decisão
 
-<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+Consertado em 2026-08-31. Confirmei em ato que as 3 divergências ainda existiam
+(`compare-claim` devolvia `ok:false` para `C-073`, `C-081`, `C-108`) e apurei a causa exata de
+cada uma antes de tocar nos arquivos:
+
+- `C-073`: o corpo do dossiê já carregava o enunciado certo (correção de `OP-051`,
+  2026-08-15), mas `legado_claim_sha256` no front matter nunca foi recalculado — carimbava a
+  hash de uma versão de 2026-08-11 que nem batia com o próprio corpo do dossiê.
+- `C-081`: o `REGISTRY` ganhou o aviso de retratação pendente (`OP-105`) dentro do próprio
+  campo `evidence`; a seção "## Limitações" do dossiê já tinha um aviso equivalente em prosa,
+  mas a seção "## Evidência registrada no legado" (transcrição verbatim) e o hash continuavam
+  na versão curta anterior.
+- `C-108`: o `REGISTRY` foi reescrito em 21/ago com a medição em 9 escalas e a nota de
+  vizinhança externa; a transcrição verbatim do dossiê nunca acompanhou.
+
+Corrigi os três: recalculei `legado_claim_sha256`/`legado_evidencia_sha256` a partir do
+`REGISTRY` atual e substitui o texto de "## Evidência registrada no legado" (ou o enunciado
+citado) pela transcrição verbatim corrente, sem tocar em `tipo_enunciado`, `rigor`,
+`originalidade` nem `modo_sustentacao` — a classificação já decidida ficou de pé, como o
+próprio achado pedia. `atualizado_em` dos três foi para 2026-08-31 e o histórico de cada
+arquivo ganhou uma entrada nova (`historico.js registrar`) com a causa.
+
+Critério de morte conferido por comando: varredura de `compare-claim` sobre as 630 entidades
+do manifesto de propriedade (script descartável, não voltou para `research/ferramentas/`)
+devolveu **70 comparáveis, 70 ok, 0 divergentes** (as 560 restantes seguem `CLAIM_NOT_FOUND`
+por construção, como o achado já previa).

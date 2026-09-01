@@ -4,13 +4,13 @@ tipo_documento: investigacao.oportunidade
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: registro
-estado: aberta
+estado: aceita
 origem: T-085 (proposta 3, confirmada por agente-3)
 papel_alvo: montador-contexto
 criado_em: 2026-08-20
 medido_em:
   - research/tarefas/T-085/outbox/codigo/medicao.js@68f473c7b925
-atualizado_em: 2026-08-20
+atualizado_em: 2026-08-31
 ---
 
 # OP-311 — varredura de vocabulario por token unico produz falso positivo em teste de natureza documental: /refer[ee]ncia/i casou com 'resultado de referencia' e a clausula de morte 2 de T-085 disparou na primeira execucao sobre documento que nao a satisfaz
@@ -55,4 +55,13 @@ unico.
 
 ## Decisão
 
-<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+**aceita.** Conferido em 2026-08-31: `T-085` está `estado_operacional: concluida`, e
+`outbox/codigo/medicao.js` é entrega congelada daquela tarefa — o par de condições
+(exclusão de locução de produção + exigência de predicação) já está implementado ali, como o
+próprio texto da oportunidade diz. O pedido é "generalizar e registrar", ou seja, extrair
+esse padrão para um instrumento reusável em `research/ferramentas/` que sirva testes de
+natureza documental futuros. Isso é criar ferramenta nova — as instruções desta rodada
+proíbem criar ferramentas novas em `research/ferramentas/`. Não há tampouco tarefa viva de
+`montador-contexto` para aplicar isso hoje; criar uma está fora do escopo desta triagem. O
+achado fica registrado para a próxima tarefa que desenhar um teste de vocabulário
+documental. Nada foi tocado.

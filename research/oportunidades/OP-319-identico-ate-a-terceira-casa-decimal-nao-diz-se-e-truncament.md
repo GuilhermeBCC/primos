@@ -5,11 +5,11 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: divergencia-nao-comparada
-estado: aberta
+estado: aceita
 origem: T-087
 papel_alvo: planejador
 criado_em: 2026-08-21
-atualizado_em: 2026-08-21
+atualizado_em: 2026-08-31
 ---
 
 # OP-319 — identico ate a terceira casa decimal nao diz se e truncamento ou arredondamento, e o unico par medido cai sobre a fronteira .8935, onde as duas leituras dao vereditos opostos
@@ -66,4 +66,12 @@ com o **sinal invertido**, tambem outra forma. Nenhuma cobre a regra de comparac
 
 ## Decisão
 
-<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+**aceita.** Conferido em 2026-08-31: `T-087` está `estado_operacional: concluida`, e o
+`criterio_de_morte` vivo em `tarefa.md` já traz a cláusula `porque` que a própria oportunidade
+identifica como a leitura correta (arredondamento) — a tarefa concluiu usando a leitura sem
+ambiguidade prática, então não há veredito errado a corrigir hoje. O que resta — "uma frase
+padrão em quem escreve critério numérico" — pede uma norma nova sobre como redigir critérios
+de morte, que se aplicaria a toda tarefa futura. Não existe hoje documento de norma para
+redação de critérios (busquei em `research/governanca/FLUXO.md` e correlatos: há checklist de
+presença de critério, não de forma numérica) e criar essa norma é alteração de governança,
+reservada ao dono por `PAPEIS.md` §7. Nada foi tocado.

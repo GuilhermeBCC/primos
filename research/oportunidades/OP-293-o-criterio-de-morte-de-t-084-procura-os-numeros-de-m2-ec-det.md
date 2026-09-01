@@ -5,7 +5,7 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: conclusao-alem-da-amostra
-estado: aberta
+estado: aceita
 origem: T-084 (montagem)
 papel_alvo: planejador
 criado_em: 2026-08-20
@@ -14,7 +14,7 @@ medido_em:
   - research/tarefas/T-084/bundle/arquivos/legacy/brain/REGISTRY.md@6b62cde389b4
   - research/tarefas/T-084/bundle/arquivos/legacy/brain/pesquisas/primos_curva_eliptica/PREPRINT_SCHOOF_M2.md@1cb0139d06fa
   - research/tarefas/T-084/bundle/arquivos/legacy/brain/pesquisas/primos_curva_eliptica/resultados/resultados_m2_ec_2026-05-14.md@3bcd27e773f6
-atualizado_em: 2026-08-20
+atualizado_em: 2026-08-31
 ---
 
 # OP-293 — o criterio de morte de T-084 procura os numeros de m2_ec_detrended.cpp so nas tabelas de resultados_m2_ec_2026-05-16.md, e eles estao em resultados_m2_ec_2026-05-14.md linhas 10 e 54 e em LOG_PESQUISA.md linha 34 (664K primos, theta 0.96): a clausula de 664579 nao pode disparar no documento que ela nomeia
@@ -110,4 +110,14 @@ mede isto:
 
 ## Decisão
 
-<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+**aceita.** Conferido em 2026-08-31: `T-084` está `estado_operacional: concluida`
+(`research/tarefas/T-084/tarefa.md`), e o `criterio_de_morte` questionado ("morre também se
+`pi(10^7) = 664579` aparecer em alguma linha") é texto vivo, hash-auditado, de uma tarefa já
+encerrada e integrada por rito (eventos com hash encadeado). Os documentos que o critério
+cita (`resultados_m2_ec_2026-05-16.md`, `resultados_m2_ec_2026-05-14.md`,
+`PREPRINT_SCHOOF_M2.md`) moram em `fontes-legadas/brain/pesquisas/primos_curva_eliptica/` —
+`legacy/` sob raiz durável — e `PAPEIS.md` §7 reserva escrita em `legacy/` ao dono; não há
+cópia editável em `research/`. Reescrever o critério de uma tarefa já concluída e integrada
+não é um conserto de arquivo real, é reescrita retroativa de provenance auditada, e o próprio
+achado (o recorte do critério erra o documento e a grafia) já está registrado nesta
+oportunidade para quem redigir critérios futuros. Nada foi tocado.

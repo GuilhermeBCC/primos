@@ -5,7 +5,7 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: divergencia-nao-comparada
-estado: aberta
+estado: aceita
 origem: T-084 (parecer RC de agente-3; proposta 1 do executor agente-2)
 criado_em: 2026-08-20
 medido_em:
@@ -13,7 +13,7 @@ medido_em:
   - research/tarefas/T-084/bundle/arquivos/legacy/brain/pesquisas/primos_curva_eliptica/PREPRINT_SCHOOF_M2.md@1cb0139d06fa
   - research/tarefas/T-084/bundle/arquivos/research/migracao/propriedade.md@32448c02b7c2
   - research/tarefas/T-084/bundle/instrucoes.md@fb67eb894593
-atualizado_em: 2026-08-20
+atualizado_em: 2026-08-31
 ---
 
 # OP-296 — m2_schoof.cpp de brain declara MAX_P=100000 e o log da propria corrida conta 664579 primos, e nenhuma das duas copias tem propriedade arbitrada
@@ -69,4 +69,13 @@ arbitrada, que sao o objeto desta. Nenhuma outra entrada da fila cita os dois ha
 
 ## Decisão
 
-<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+**aceita.** Conferido em 2026-08-31: as duas cópias existem
+(`fontes-legadas/brain/codigo/pesquisas/primos_curva_eliptica/codigo/m2_schoof.cpp` e
+`fontes-legadas/labs/curvas_elipticas_schoof/codigo/m2_schoof.cpp`) e nenhuma das duas tem
+linha em `research/migracao/propriedade.md`. A própria oportunidade já nomeia o motivo do
+custo: "a decisão humana sobre qual árvore (`brain/` ou `labs/`) é a canônica para este
+programa." Arbitrar propriedade em `propriedade.md` cria uma entidade de linhagem nova
+(entrada com fase, origem legada e hash) e não é registro mecânico — é decisão de curadoria
+sobre qual árvore é a fonte canônica, e `propriedade.md` já declara de si mesma que "linhas
+devem ser adicionadas apenas depois do inventário e da validação de proveniência." Isso é
+mérito de curador, não um número a corrigir. Nada foi tocado.

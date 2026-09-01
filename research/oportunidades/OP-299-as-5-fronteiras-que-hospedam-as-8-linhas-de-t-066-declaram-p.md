@@ -5,13 +5,13 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: divergencia-nao-comparada
-estado: aberta
+estado: aceita
 origem: T-066
 papel_alvo: montador-contexto
 criado_em: 2026-08-20
 medido_em:
   - research/ferramentas/validar.js@a38042ddbfe2
-atualizado_em: 2026-08-20
+atualizado_em: 2026-08-31
 ---
 
 # OP-299 — as 5 fronteiras que hospedam as 8 linhas de T-066 declaram pasta_legado para prefixos que nao existem: 4 apontam legado2/ e F-09 aponta labs/ramsey_paley_clique/, e a secao 1 do REGISTRY repete o segundo para F-03
@@ -115,4 +115,13 @@ estao citadas em vez de omitidas.
 
 ## Decisão
 
-<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+**aceita.** Conferido em 2026-08-31: os 8 documentos de fronteira continuam com
+`pasta_legado` apontando para `legado2/...` ou `labs/ramsey_paley_clique/` que não existem em
+disco. Há dois lados de conserto e os dois estão bloqueados: (1) reescrever `pasta_legado` no
+corpus — os documentos moram em `legacy/brain/fronteiras/`, dentro de `fontes-legadas/`,
+escrita reservada ao dono por `PAPEIS.md` §7; (2) acrescentar um gate a `validar.js` que
+compare `pasta_legado` com o disco — a própria oportunidade já identifica que essa é "a
+decisão que o planejador tem de tomar", porque um gate assim falharia o preflight de todo
+agente antes de o corpus (bloqueado por (1)) ser corrigido, quebrando a rodada de todo mundo.
+Não é uma decisão que um executor de triagem deva tomar unilateralmente, por afetar o
+preflight de toda a base. Nada foi tocado.

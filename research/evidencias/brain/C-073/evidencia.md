@@ -4,7 +4,7 @@ tipo_documento: evidencia.dossie
 estado_documental: em_revisao
 autoria: Guilherme Farias Lima
 criado_em: 2026-08-11
-atualizado_em: 2026-08-11
+atualizado_em: 2026-08-31
 alvo: "[[research/evidencias/brain/C-073/evidencia.md#^A-BRAIN-C-073]]"
 tipo_enunciado: limite
 estado_epistemico: confirmado_no_escopo
@@ -14,7 +14,7 @@ modo_sustentacao:
   - evidencia_computacional
 legado_id: C-073
 legado_status: CONFIRMED
-legado_claim_sha256: 6d84b4ee0592d26e66612c5e0d38e11714b3c21df1ef888731b679b620e07ab7
+legado_claim_sha256: f4653baf195500703418f10a525ebc3ed81fe9a8e7756b52de0fca99167a0622
 legado_evidencia_sha256: a5cc5778b44bf265a1f1aa691eb0341fa71a99b57c72d3159ea3859c2425cf39
 legado_registry_sha256: c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26
 relacoes:

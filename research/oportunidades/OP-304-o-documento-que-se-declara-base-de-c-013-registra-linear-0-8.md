@@ -5,13 +5,13 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: divergencia-nao-comparada
-estado: aberta
+estado: aceita
 origem: T-066
 papel_alvo: revisor-critico
 criado_em: 2026-08-20
 medido_em:
   - research/tarefas/T-066/outbox/codigo/varredura.js@c5fd49babeb5
-atualizado_em: 2026-08-20
+atualizado_em: 2026-08-31
 ---
 
 # OP-304 — o documento que se declara base de C-013 registra LINEAR 0.893 e LOG 0.547 e nao contem 0.894 em nenhuma linha
@@ -50,4 +50,11 @@ interpretada ali.
 
 ## Decisão
 
-<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+**aceita.** Conferido em 2026-08-31: o alvo,
+`fontes-legadas/brain/pesquisas/primos_curva_eliptica/resultados/resultados_m2_ec_logdetrend_2026-05-17.md`,
+continua sem `0.894` em linha nenhuma, e continua vivendo em `fontes-legadas/`, escrita
+reservada ao dono por `PAPEIS.md` §7. O próprio texto da oportunidade já nomeia a rota barata
+(redação: apontar `m2_ec_fast.cpp` de 14-16/mai como documento base) e a rota cara
+(reexecução, que é o que `T-087` mediu) — as duas exigem editar o documento legado ou criar
+tarefa nova; `T-087` já existe e está concluída, então a rota cara já foi percorrida por outra
+tarefa. A rota barata continua bloqueada por escrita em `legacy/`. Nada foi tocado.

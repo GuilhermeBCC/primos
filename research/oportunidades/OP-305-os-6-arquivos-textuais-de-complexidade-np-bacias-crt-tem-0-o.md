@@ -5,11 +5,11 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: passivo-cientifico
-estado: aberta
+estado: aceita
 origem: T-066
 papel_alvo: revisor-critico
 criado_em: 2026-08-20
-atualizado_em: 2026-08-20
+atualizado_em: 2026-08-31
 ---
 
 # OP-305 — os 6 arquivos textuais de complexidade_np_bacias_crt tem 0 ocorrencias de Ressonador e 0 de C-020: a linha de pesquisa que C-020 declara unificar nunca invoca a lei
@@ -47,4 +47,12 @@ Medido em T-066 secao 5.2 e reconferido de forma independente pelo `revisor-crit
 
 ## Decisão
 
-<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+**aceita.** Conferido em 2026-08-31: `grep -ric "Ressonador\|C-020"` sobre os 6 arquivos
+textuais de `fontes-legadas/brain/pesquisas/complexidade_np_bacias_crt/` (incluindo
+`draft_artigo_fase1.tex` na cópia preservada de `artigos/_outros-do-legado/`) continua
+devolvendo 0 nos dois termos. A própria oportunidade já classifica o custo do conserto real:
+"alto para consertar se a conclusão for que a lei não governa coisa nenhuma: isso é
+reavaliação de claim, não de redação." Decidir se `C-020` deve ser retratado, ajustado ou
+mantido é promoção/retratação de claim científico e cruza a barra de `AGENTS.md` §2.5, fora
+da minha autorização nesta rodada. O achado fica registrado para quem tiver essa autoridade.
+Nada foi tocado.

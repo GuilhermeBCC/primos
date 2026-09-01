@@ -5,7 +5,7 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: passivo-cientifico
-estado: aberta
+estado: aceita
 origem: T-052 rodada 2, proposta do executor agente-2 confirmada pelo revisor-critico agente-3 em 2026-08-21
 papel_alvo: revisor-integrador
 criado_em: 2026-08-21
@@ -14,7 +14,7 @@ medido_em:
   - legacy/brain/REGISTRY.md@c11f467aa6b2
   - research/tarefas/T-052/bundle/arquivos/legacy/brain/REGISTRY.md@c11f467aa6b2
   - research/tarefas/T-052/bundle/arquivos/research/governanca/papeis/revisor-critico.md@6107f18ff7e9
-atualizado_em: 2026-08-21
+atualizado_em: 2026-08-31
 ---
 
 # OP-333 — a nota de alerta ja publicada na celula de C-081 (REGISTRY linha 130) afirma sem ressalva o rotulo O(log p) como falso por citacao, a mesma perna que o achado 1 de RC-T-052 proibiu de afirmar em superficie append-only
@@ -71,4 +71,15 @@ alguem ler o artigo — porque ate la a celula segue afirmando sem ressalva.
 
 ## Decisão
 
-<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+Aceita em 2026-08-31, bloqueada por razão real. Conferi de novo: a célula de `C-081` em
+`fontes-legadas/brain/REGISTRY.md` continua afirmando sem ressalva que o rótulo `ω=O(log p)` é
+"falso por citação" via Graham–Ringrose, e `grep -n "LIDO\|nao conferida"` sobre o arquivo
+continua devolvendo zero ocorrências — o critério de morte não disparou, o achado segue vivo.
+
+O conserto em si já está escrito (`RES-T-052` rodada 2 §4.4/§6, citado pelo próprio achado) e
+é barato — mas exige editar `fontes-legadas/brain/REGISTRY.md`, escrita reservada
+exclusivamente ao dono por `PAPEIS.md` §7 ("escrita em `legacy/`"). O próprio achado já
+identificava isso: "falta só quem enacta aplicá-lo à célula — ato de `revisor-integrador` pela
+barra de `AGENTS.md` §2.5, não de quem executa". Nenhuma das duas condições (permissão de
+escrita em `fontes-legadas/`, rito de `revisor-integrador` sob a barra de evidência) está ao
+alcance deste papel neste lote.

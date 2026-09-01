@@ -5,12 +5,12 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: divergencia-nao-comparada
-estado: aberta
+estado: aceita
 origem: T-084 (parecer RC de agente-3; proposta 4 do executor agente-2)
 criado_em: 2026-08-20
 medido_em:
   - research/tarefas/T-084/bundle/arquivos/legacy/brain/pesquisas/primos_curva_eliptica/resultados/resultados_m2_ec_2026-05-14.md@3bcd27e773f6
-atualizado_em: 2026-08-20
+atualizado_em: 2026-08-31
 ---
 
 # OP-298 — m2_elliptic_grh.cpp:89 declara LIMIT default de 10^7 e a unica corrida registrada dele e de 148K primos, que e pi(2e6)
@@ -64,4 +64,14 @@ montagem duplicada congelou. Nao mede escala nem corrida. Nenhuma entrada da fil
 
 ## Decisão
 
-<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+**aceita.** Conferido em 2026-08-31: a divergência entre a constante `LIMIT = 10000000` de
+`m2_elliptic_grh.cpp:89` e a corrida real de 148K primos é real e continua nos documentos
+legados citados. Mas o próprio pedido não é corrigir um número errado num documento vivo — a
+oportunidade já registra que o erro de atribuição concreto (a leitura de `RC-T-084`) já foi
+corrigido onde importou. O que pede registro é uma **norma geral** ("ler `MAX_P`/`LIMIT` no
+fonte não dá a escala da corrida") para quem futuramente atribuir número a programa. Busquei
+por essa norma em `research/governanca/`, `AGENTS.md` e `research/ferramentas/`: não existe
+documento hoje que reúna práticas desse tipo para papéis de atribuição, e criar essa
+estrutura (onde registrar, com que peso) é decisão de governança — `PAPEIS.md` §7 reserva
+"alteração de governança protegida" ao dono. Não é um arquivo quebrado que eu deva editar
+hoje. Nada foi tocado.

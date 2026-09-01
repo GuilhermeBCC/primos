@@ -52,6 +52,14 @@ como está escrita — se ela não se sustenta escrita, não vai se sustentar ex
    inverte o sinal — a tarefa passa a ter, como condição de morte, exatamente o resultado que
    a confirmaria. Reescreva o critério no escopo da tarefa, ou registre explicitamente por que
    o herdou intacto (`OP-226`, medido em `T-047`).
+   Quando a grandeza do critério vem de uma busca em grade (ex.: `theta` que `find_theta`
+   devolve a partir de um índice discreto, não de uma função contínua), confira que a
+   tolerância absoluta declarada não é menor que o **passo da grade** que produz o número —
+   uma tolerância assim só é satisfazível quando o alvo cai quase sobre um ponto da rede, e a
+   passagem, quando ocorre, mede a rede e não os dados (`OP-330`, medido em `T-090`: tolerância
+   de `1e-4` contra passo de `2.6676e-4`, `2.7×` a tolerância inteira). Devolva para
+   reformulação com a tolerância em passos da grade, ou exija que quem propõe declare o
+   quantum de leitura do instrumento.
 3. **O artefato existe ou é produzível?** Tarefa que depende de dado que ninguém tem produz
    relatório sobre a ausência do dado.
 4. **É duplicata?** Busque na fila e nas tarefas concluídas. Duplicata é o modo mais comum de

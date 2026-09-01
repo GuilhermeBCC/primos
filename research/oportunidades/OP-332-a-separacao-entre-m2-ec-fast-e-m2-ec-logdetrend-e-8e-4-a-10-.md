@@ -4,11 +4,13 @@ tipo_documento: investigacao.oportunidade
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: pesquisa
-estado: aberta
+estado: aceita
 origem: T-090
 papel_alvo: planejador
 criado_em: 2026-08-21
-atualizado_em: 2026-08-21
+medido_em:
+  - research/tarefas/T-093/outbox/resultado.md
+atualizado_em: 2026-08-31
 ---
 
 # OP-332 — a separacao entre m2_ec_fast e m2_ec_logdetrend e 8e-4 a 10^6 e 4e-4 a 10^9, fator 2 com a mesma causa (troca de amostragem) nas duas escalas, e dois pontos nao decidem se decai com a escala
@@ -41,6 +43,33 @@ compativel com a leitura, mas nao esta separado dela por margem. Uma tarefa deri
 precisa medir o minimizador sem quantizacao (e o que `T-093` faz) antes de tratar o fator 2
 como quantidade.
 
+## Material anexado (T-093, refinado sem quantização)
+
+`T-093` (concluída em 2026-08-25) refinou o minimizador de `theta` abaixo do passo da grade e
+mediu a mesma troca B sem quantização, com resolução `~2e-9` (`outbox/resultado.md` §9). O
+próprio bundle de `T-093` proibiu abrir oportunidade nova sobre a dependência de escala e
+mandou anexar o material aqui (`outbox/propostas.md`, bloco "material para OP-332"). Citando
+`outbox/resultado.md` §13 item 2 e §15, verbatim das quantidades:
+
+| escala | quantizado, impresso (`T-090`) | quantizado, pontos de rede | **refinado (`T-093`)** |
+|---|---|---|---|
+| 10⁶ | `8e-4` | `7.431584e-4` | `+6.638792e-4` (§15: `+6.638805e-4`) |
+| 10⁹ | `4e-4` | `3.745768e-4` | `+4.989895e-4` (§15: `+4.989889e-4`) |
+| razão | `2.00` | `1.984` | **`1.330`** |
+
+O fator "2" era em boa parte artefato de quantização: as duas leituras quantizadas erram em
+direções opostas (10⁶ para cima, 10⁹ para baixo) e o erro se acumula na razão. Refinado, o
+fator é `1.330`. **Isto não resolve a pergunta original.** `T-093` §15 é explícito: "duas
+escalas, não um varrimento... dois pontos não decidem se a dependência de escala decai". A
+pergunta de origem ("a separação decai com a escala, ou são dois pontos de ruído?") segue
+aberta, agora sobre números com resolução `2e-9` em vez de `2.6e-4`.
+
+`T-093/outbox/propostas.md` já deixou pronta a tarefa derivada ("medir o deslocamento da troca
+B numa terceira escala, para decidir se a dependência de escala decai"): rodar `find_theta`
+refinado a 10⁷ ou 10⁸ (custo baixo — segundos a minutos, não as `~3,1h` de CPU que 10⁹ exige) e
+comparar contra o intervalo interpolado `[6.638792e-4, 4.989895e-4]` com tolerância `1e-5`
+(cinco mil vezes a resolução do instrumento, deliberadamente larga para não repetir `OP-330`).
+
 ## Custo estimado
 
 Alto se por forca bruta: cada corrida a 10⁹ custou `~2755 s` de CPU em `T-090`, e decidir a
@@ -62,4 +91,16 @@ de como a separacao varia com `X`. Nenhuma duplicata.
 
 ## Decisão
 
-<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+Aceita em 2026-08-31, bloqueada por razão real. O conserto que estava pendente e que eu podia
+fazer eu fiz: `T-093` (concluída 2026-08-25) tinha produzido a medição refinada exatamente para
+anexar aqui, e seu `outbox/propostas.md` mandava explicitamente "não criar oportunidade nova.
+Anexar este bloco a `OP-332` como medição" — instrução que nunca tinha sido cumprida. Anexei o
+bloco (seção "Material anexado") citando `T-093:resultado` §13 item 2 e §15, verbatim.
+
+O que resta é pesquisa nova, não conserto de documento: decidir se a separação decai com a
+escala exige rodar `find_theta` refinado numa terceira escala (10⁷ ou 10⁸) — execução real,
+não leitura. `tipo: pesquisa` e `papel_alvo: planejador` já apontavam isso, e a tarefa derivada
+já está redigida e pronta em `T-093/outbox/propostas.md` ("medir o deslocamento da troca B numa
+terceira escala"). Este lote não autoriza criar tarefa nem rodar `planejar.js`, então a
+oportunidade fica aceita — o achado é real, o material está anexado e atualizado, e o próximo
+passo é uma execução que este papel não pode disparar aqui.

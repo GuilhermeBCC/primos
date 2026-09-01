@@ -1327,12 +1327,9 @@ test("Z-034: o portao de bloqueio le as oportunidades pela mesma raiz que desper
   assert.equal(path.isAbsolute(relativo), false);
   const oportunidades = path.join(raiz, "research", "oportunidades");
   fs.mkdirSync(oportunidades, { recursive: true });
-  fs.writeFileSync(path.join(oportunidades, "OP-034-causa.md"), "---
-id: OP-034
-tipo_documento: investigacao.oportunidade
-estado: aberta
----
-");
+  fs.writeFileSync(path.join(oportunidades, "OP-034-causa.md"), [
+    "---", "id: OP-034", "tipo_documento: investigacao.oportunidade", "estado: aberta", "---", "",
+  ].join("\n"));
   await createTask(absoluto, { id: "T-034", title: "Bloqueio lido fora do cwd", role: "agente-cientifico", objective: "teste", instructions: "teste", morte: "falha se a causa aberta ficar invisivel" });
   await transitionTask(absoluto, "T-034", "contexto_pendente");
   await transitionTask(absoluto, "T-034", "montando_contexto", { ator: "montador-034" });

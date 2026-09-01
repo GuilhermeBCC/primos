@@ -76,8 +76,10 @@ gcc -O2 -o omega_central research/evidencias/omega-central-binomial.c -lm
 - **`rc = 0`, `stderr` vazio.** O programa aborta com `rc = 1` e mensagem `DIVERGENCIA`
   em qualquer ponto onde o caminho de Legendre e o caminho de carries de Kummer discordem
   (linha 79 do `.c`). Não houve nenhuma: **os dois caminhos batem nos 6 degraus da escada.**
-  Este é o controle que o manifesto §8 nomeia como fazendo o papel do modelo nulo, e ele
-  passou.
+  **Correção (`OP-149`/`RC-T-054`, 2026-08-31):** o manifesto §8 chamava isto de "modelo
+  nulo"; é checagem de implementação (mesma identidade de base computada por dois trechos de
+  código, 0 falhas em 45 testes de base composta), não um controle estatístico com poder
+  contra uma hipótese alternativa — ver nota anexada no manifesto §8.
 
 ### 1.3 Ground truth — a verificação aparece na própria saída
 
@@ -535,9 +537,11 @@ Texto proposto, para **acrescentar ao final do arquivo**, sem alterar nenhuma li
 > `1 + (2ln2 − 1) = 2ln2`.
 >
 > **O que continua de pé:** a §3.1 (identidade exata de Legendre-Kummer,
-> `Ω = Σ_{p≤2n} (2s_p(n) − s_p(2n))/(p−1)`) — verificada por dois mecanismos independentes
-> (Legendre e carries de Kummer) até `n = 10⁸`, zero divergências. A §3.1 **não** está em
-> disputa e é o que o programa da medição computa.
+> `Ω = Σ_{p≤2n} (2s_p(n) − s_p(2n))/(p−1)`) — checada por dois caminhos de cálculo da mesma
+> identidade de base (Legendre e carries de Kummer), checagem de implementação e não de
+> modelo, até `n = 10⁸`, zero divergências (`RC-T-054`, achado 1: a identidade vale em base
+> composta, 45/45 testes, então a checagem não pode falhar por erro de modelo). A §3.1
+> **não** está em disputa e é o que o programa da medição computa.
 >
 > **⚠️ A §4 não é sustentada pelo script que ela nomeia.** A §4 afirma que
 > `experiments/18_kummer_central_valuation_sum.py` confirmou convergência "para o limite teórico

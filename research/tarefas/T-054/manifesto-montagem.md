@@ -244,6 +244,16 @@ caminhos** (Legendre e carries) sao comparados linha a linha e a divergencia abo
 Se durante a execucao a tarefa virar ajuste estatistico, ela saiu do escopo montado — registre e
 pare.
 
+**Correção anexada em 2026-08-31 (`OP-149`/`RC-T-054`, achado 1, `maior`):** o parágrafo acima
+mischaracteriza o cross-check. Os dois caminhos (Legendre e carries de Kummer) não são
+mecanismos independentes — são a **mesma identidade de base** computada por dois trechos de
+código: `RC-T-054` testou 45 pares `(base composta, n)` e obteve 0 falhas, e o `.c` os computa
+no mesmo laço sobre o mesmo crivo. `if (om != om2)` só pode disparar por bug de implementação,
+nunca por erro de modelo, crivo ou fronteira de região. O nome correto é **checagem de
+implementação**, não **modelo nulo** — "zero divergências em 6 degraus" é tautologia
+matemática, não evidência estatística contra uma hipótese rival. O peso probatório da entrega
+recai sobre o ground truth de `π(n)` (§1.3 do `resultado.md`), que é medição real.
+
 ### 9. Criterio de morte — pre-registrado, nao negociavel depois de ver o resultado
 
 Vem de `OP-119` e esta no `tarefa.md`. Repetido aqui porque e vinculante, com o que o bundle

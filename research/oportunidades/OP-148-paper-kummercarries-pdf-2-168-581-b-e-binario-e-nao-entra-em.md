@@ -39,4 +39,4 @@ Busquei `pdf` e `binario` na fila (306 arquivos). Alcanca so `OP-066` (*"encerra
 
 ## Decisão
 
-<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+**Recusada pelo planejador em 2026-08-31.** Defeito de ferramenta (montar-contexto.js recusa binários, então o PDF publicado nunca é conferido contra o .tex) com conserto nomeado (extrair texto do PDF para artefato UTF-8) e critério de morte específico — passa nas seis perguntas. Recuso só por fila de tarefas no teto (22/12); recomendo reabrir quando houver vaga.

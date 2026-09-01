@@ -19,3 +19,4 @@ Append-only. Protocolo: `research/governanca/protocolos/historico-de-arquivo.md`
 | 1 | 2026-08-16 | sistema | T-042 | criacao | achado em T-042: a secao 6 do instrucoes.md de T-042 atribuiu a obj_6 um Status que e da fronteira F-04 | 5e1d09564741 |
 | 2 | 2026-08-16 | arquiteto | manual | correcao | corpo preenchido por agente-1 (revisor-critico de T-042) no mesmo ato do encaminhamento: oportunidade, por que vale, custo, criterio de morte e busca de duplicata | 8c2d4212694f |
 | 3 | 2026-08-25 | diretor | OP-412, aferição de evidência | extensao | OP-412: `medido_em` retro-preenchido com o digest do arquivo NA DATA DA OP, lido do git — gravar o de hoje zeraria o relogio e esconderia as ja movidas | ae942614d561 |
+| 4 | 2026-08-31 | planejador | triagem em massa, sessao 2026-08-31 (meta do dono: zerar fila de OPs) | reclassificacao | Passa nas seis perguntas com folga; recuso so por fila de tarefas no teto (22/12), recomendo reabrir. | b3198497facb |

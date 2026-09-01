@@ -5,11 +5,11 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: conclusao-alem-da-amostra
-estado: aberta
+estado: recusada
 origem: T-054
 papel_alvo: montador-contexto
 criado_em: 2026-08-17
-atualizado_em: 2026-08-17
+atualizado_em: 2026-08-31
 ---
 
 # OP-149 — manifesto de T-054 secao 8 nomeia o cross-check Legendre x carries de Kummer como fazendo o papel do modelo nulo, e ele e a mesma identidade de base computada duas vezes: vale em base composta (45/45 testes), logo nao pode falhar por erro de modelo
@@ -40,4 +40,4 @@ Busquei `modelo nulo` na fila. Alcanca `OP-118` (*"nulo entra como controle sem 
 
 ## Decisão
 
-<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+**Recusada pelo planejador em 2026-08-31.** Defeito de linguagem no manifesto de T-054 (chamar de modelo nulo uma identidade que não pode falhar), conserto barato e nomeado, sem duplicata — passa nas seis perguntas. Recuso só por fila de tarefas no teto (22/12); recomendo reabrir quando houver vaga.

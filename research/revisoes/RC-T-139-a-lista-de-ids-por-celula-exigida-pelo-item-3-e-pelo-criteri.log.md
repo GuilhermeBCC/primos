@@ -17,3 +17,4 @@ Append-only. Protocolo: `research/governanca/protocolos/historico-de-arquivo.md`
 | # | data | papel | origem | tipo_mudanca | motivo | digest_depois |
 |--:|------|-------|--------|--------------|--------|---------------|
 | 1 | 2026-08-31 | revisor-critico | revisao critica avulsa | criacao | parecer RC-T-139 criado para T-139 por agente-3 | 5f5f56c9aa67 |
+| 2 | 2026-08-31 | revisor-critico | manual | correcao | corpo do parecer preenchido: contrato e execucao, 5 achados (1 bloqueante, 1 maior, 3 menores), explicacao rival e o que nao caiu | 4e2a9fd7671a |

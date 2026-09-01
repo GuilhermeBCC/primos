@@ -21,7 +21,7 @@
 const fs = require("node:fs");
 const path = require("node:path");
 const { spawnSync } = require("node:child_process");
-const { ESTADOS_DE_VEREDITO, MONTAGEM_TTL_MS, PRIORIDADE_PADRAO, bloqueiosAbertos, diretorioLeaseVeredito, listTasks, oportunidadeDoUltimoBloqueio, readEvents, readTask, transitionTask } = require("./tarefas");
+const { ESTADOS_DE_VEREDITO, MONTAGEM_TTL_MS, PRIORIDADE_PADRAO, diretorioLeaseVeredito, estadoDaOportunidade, listTasks, oportunidadeDoUltimoBloqueio, readEvents, readTask, transitionTask } = require("./tarefas");
 const { pareceresEm } = require("./revisao-critica");
 const { planejar } = require("./planejar");
 const { ler: lerLabs, semTarefaViva } = require("./labs");
@@ -589,13 +589,29 @@ function causaDoBloqueio(tarefasRoot, tarefaId) {
   const causa = oportunidadeDoUltimoBloqueio(raiz, eventos);
   if (!causa) return { oportunidade: null, estado: null, caiu: false, ultima_fechou: false, anteriores_abertas: [] };
   const ultimaFechou = ESTADOS_DE_BLOQUEIO_CAIDO.has(String(causa.estado || ""));
-  const anterioresAbertas = bloqueiosAbertos(raiz, eventos).map((c) => c.id).filter((id) => id !== causa.id);
+  // Z-036: contar so 'aberta' (o que o portao barra) deixava passar causa anterior 'aceita' ou
+  // 'em_tarefa' — o planejador ja aceitou, a tarefa do conserto esta a caminho, e a causa NAO
+  // caiu; a ordem dizia "reabra" e reabrir reencontrava o obstaculo (4 das 21 bloqueadas reais
+  // em 2026-09-01). Viva e toda causa anterior fora de ESTADOS_DE_BLOQUEIO_CAIDO, inclusive a
+  // que nao foi localizada no disco (estado nulo): nao se declara caido o que nao se leu.
+  const vistas = new Set();
+  const anterioresVivas = [];
+  for (const evento of eventos) {
+    if (evento.type !== "tarefa.transicao" || evento.payload?.estado_destino !== "bloqueada") continue;
+    const id = String(evento.payload.oportunidade || "");
+    if (!/^OP-[0-9]{3,}$/.test(id) || id === causa.id || vistas.has(id)) continue;
+    vistas.add(id);
+    const estado = estadoDaOportunidade(raiz, id).estado || null;
+    if (!ESTADOS_DE_BLOQUEIO_CAIDO.has(String(estado || ""))) anterioresVivas.push({ id, estado });
+  }
+  const anterioresAbertas = anterioresVivas.filter((c) => c.estado === "aberta").map((c) => c.id);
   return {
     oportunidade: causa.id,
     estado: causa.estado || null,
-    caiu: ultimaFechou && anterioresAbertas.length === 0,
+    caiu: ultimaFechou && anterioresVivas.length === 0,
     ultima_fechou: ultimaFechou,
     anteriores_abertas: anterioresAbertas,
+    anteriores_vivas: anterioresVivas,
   };
 }
 
@@ -613,6 +629,7 @@ function compararBloqueadas(a, b) {
 function porqueDaBloqueada(causa) {
   const op = causa.oportunidade;
   if (!op) return "tarefa bloqueada sem oportunidade no evento de bloqueio (registro anterior a porta 3): trate como bloqueio vigente — decompor ou reescopar; sair do bloqueio e 'contexto_pendente' (reescopada) ou 'cancelada' (decomposta, filhas a substituem)";
+  if (causa.ultima_fechou && causa.anteriores_vivas?.length && !causa.anteriores_abertas.length) return `${op} esta ${causa.estado}, mas ${causa.anteriores_vivas.map((c) => `${c.id} (${c.estado || "nao localizada"})`).join(", ")}, causa anterior de bloqueio desta tarefa, ainda nao caiu: o portao BLOQUEIO_AINDA_ABERTO nao barra (so barra 'aberta'), mas reabrir agora reencontra o mesmo obstaculo. Decompor ou reescopar, ou esperar a tarefa dessa oportunidade fechar`;
   if (causa.ultima_fechou && causa.anteriores_abertas.length) return `${op} esta ${causa.estado}, mas ${causa.anteriores_abertas.join(", ")} (causa anterior de bloqueio desta tarefa) segue aberta e o portao BLOQUEIO_AINDA_ABERTO barra a saida: decompor ou reescopar; sair para contexto_pendente exige --superar-bloqueio nomeando ${causa.anteriores_abertas.join(", ")}, com --ator e --reason, ou resolver a causa anterior primeiro`;
   if (causa.caiu) return `${op} esta ${causa.estado}: o bloqueio caiu. Reabrir com 'tarefas.js transition --status contexto_pendente --ator <voce> --reason <o que mudou>' (o portao BLOQUEIO_AINDA_ABERTO nao barra OP fechada), ou cancelar/decompor se a premissa mudou`;
   if (causa.estado === "aberta") return `${op} segue aberta: decompor ou reescopar; sair para contexto_pendente exige --superar-bloqueio true com --ator e --reason (portao BLOQUEIO_AINDA_ABERTO de OP-418)`;
@@ -1019,7 +1036,7 @@ function selecionar(root, ator, options = {}) {
   if (bloqueadas.length) {
     const { tarefa: b, causa } = bloqueadas[0];
     const rotulo = causa.oportunidade
-      ? `${causa.oportunidade} ${causa.caiu ? `ja ${causa.estado}` : `(${causa.estado || "estado desconhecido"})`}${causa.anteriores_abertas?.length ? ` com ${causa.anteriores_abertas.join(", ")} ainda aberta` : ""}`
+      ? `${causa.oportunidade} ${causa.caiu ? `ja ${causa.estado}` : `(${causa.estado || "estado desconhecido"})`}${causa.anteriores_vivas?.length ? ` com ${causa.anteriores_vivas.map((c) => `${c.id} ainda ${c.estado || "nao localizada"}`).join(", ")}` : ""}`
       : "sem oportunidade registrada";
     return {
       ordem: {
@@ -1037,6 +1054,7 @@ function selecionar(root, ator, options = {}) {
         estado_da_oportunidade: causa.estado,
         bloqueio_caiu: causa.caiu,
         causas_anteriores_abertas: causa.anteriores_abertas || [],
+        causas_anteriores_vivas: causa.anteriores_vivas || [],
         porque: porqueDaBloqueada(causa),
         ator,
       },

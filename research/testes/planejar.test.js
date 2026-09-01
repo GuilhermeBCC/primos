@@ -81,6 +81,27 @@ test("Z-033: marcarEmTarefa preserva o que ja existe sob '## Decisão' ao gravar
   }
 });
 
+test("Z-038: titulo '## Decisão' na ultima linha sem quebra final recebe a marca depois dele, nao antes do front matter", async () => {
+  const raiz = fs.mkdtempSync(path.join(os.tmpdir(), "research-planejar-z038-"));
+  const root = path.join(raiz, "tarefas");
+  fs.mkdirSync(root, { recursive: true });
+  const arquivoOp = path.join(raiz, "OP-992-fixture.md");
+  fs.writeFileSync(arquivoOp, "---\nid: OP-992\nestado: aberta\natualizado_em: 2026-09-01\n---\n\n## Oportunidade\n\numa frase falseavel\n\n## Decisão", "utf8");
+  try {
+    await criar({
+      id: "OP-992", tipo: "defeito", estado: "aberta", titulo: "fixture de Z-038",
+      oportunidade: "uma frase falseavel", morte: "se a marca for parar antes do front matter",
+      caminho: path.relative(PROJECT_ROOT, arquivoOp).split(path.sep).join("/"),
+    }, { root, prioridade: 3 });
+    const depois = fs.readFileSync(arquivoOp, "utf8");
+    assert(depois.startsWith("---\nid: OP-992"), "o front matter continua na primeira linha:\n" + depois);
+    assert(depois.indexOf("**Aceita pelo planejador em") > depois.indexOf("## Decisão"), "a marca vem depois do titulo");
+    assert.match(depois, /## Decisão\n\n\*\*Aceita pelo planejador em/);
+  } finally {
+    fs.rmSync(raiz, { recursive: true, force: true });
+  }
+});
+
 test("Z-033: sem titulo '## Decisão', a marca cria a secao no fim sem tocar o resto", async () => {
   const raiz = fs.mkdtempSync(path.join(os.tmpdir(), "research-planejar-z033b-"));
   const root = path.join(raiz, "tarefas");

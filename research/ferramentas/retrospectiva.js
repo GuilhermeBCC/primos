@@ -361,7 +361,8 @@ function medirPulso(root, tarefas, oportunidades, agora, hoje, bloqueados = new 
   const tipoPorOp = new Map(oportunidades.map((o) => [o.id, o.tipo]));
   const origemDaTarefa = (t) => {
     try {
-      const arquivo = path.join(path.resolve(root), t.id, "tarefa.md");
+      // Z-037: mesma ancora de `listTasks` (PROJECT_ROOT), e nao o cwd.
+      const arquivo = path.join(path.resolve(PROJECT_ROOT, root), t.id, "tarefa.md");
       const texto = fs.readFileSync(arquivo, "utf8");
       return texto.match(/Oportunidade de origem:[^\n]*\((OP-\d+)\)/)?.[1] || null;
     } catch { return null; }

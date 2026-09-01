@@ -383,8 +383,11 @@ function marcarEmTarefa(op, tarefaId) {
   if (i === -1) {
     texto = `${texto.replace(/\s*$/, "")}\n\n## Decisão\n${decisao}`;
   } else {
-    const fim = texto.indexOf("\n", i) + 1;
-    texto = texto.slice(0, fim) + decisao + texto.slice(fim);
+    // Z-038: titulo na ultima linha sem quebra final dava indexOf = -1 e fim = 0 — a marca ia
+    // parar antes do front matter. Sem quebra depois do titulo, a marca abre a propria linha.
+    const quebra = texto.indexOf("\n", i);
+    const fim = quebra === -1 ? texto.length : quebra + 1;
+    texto = texto.slice(0, fim) + (quebra === -1 ? "\n" : "") + decisao + texto.slice(fim);
   }
   fs.writeFileSync(arquivo, texto, "utf8");
   try {

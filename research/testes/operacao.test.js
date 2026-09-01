@@ -1469,6 +1469,35 @@ test("Z-035: bloqueio so 'caiu' quando NENHUMA causa anterior segue aberta, e a 
   await assert.rejects(transitionTask(root, "T-951", "contexto_pendente", { ator: "diretor-f", reason: "tentando reabrir" }), (e) => e.code === "BLOQUEIO_AINDA_ABERTO");
 });
 
+test("Z-036: causa anterior 'aceita' tambem impede o 'caiu', e a ordem diz que o portao nao barra mas o obstaculo continua", async (t) => {
+  const raiz = temporaryRoot(t), root = path.join(raiz, "research", "tarefas");
+  const oportunidades = path.join(raiz, "research", "oportunidades");
+  fs.mkdirSync(oportunidades, { recursive: true });
+  escreverOportunidade(oportunidades, "OP-9101", "aceita");
+  escreverOportunidade(oportunidades, "OP-9102", "encerrada");
+  escreverOportunidade(oportunidades, "OP-9103", "aberta");
+  // OP-9101 esta 'aceita': o portao nao barra a saida, entao a tarefa sai e volta a ser
+  // bloqueada por OP-9102, que depois fecha. A causa anterior continua sem tarefa concluida.
+  await bloquearParaTeste(root, "T-961", "montador-g1", "OP-9101", "2026-09-01T10:00:00.000Z");
+  await transitionTask(root, "T-961", "contexto_pendente", { ator: "diretor-g", reason: "reaberta com OP-9101 aceita" });
+  await transitionTask(root, "T-961", "montando_contexto", { ator: "montador-g1b" });
+  await transitionTask(root, "T-961", "bloqueada", { ator: "montador-g1b", reason: "segunda causa", oportunidade: "OP-9102", at: "2026-09-01T12:00:00.000Z" });
+  await bloquearParaTeste(root, "T-962", "montador-g2", "OP-9103", "2026-09-01T08:00:00.000Z");
+
+  let r = await despertar({ root, ator: "diretor-g" });
+  assert.equal(r.ordem.tarefa, "T-962", "T-961 nao e causa caida enquanto OP-9101 segue aceita");
+  r = await despertar({ root, ator: "montador-g2" });
+  assert.equal(r.ordem.tarefa, "T-961");
+  assert.equal(r.ordem.bloqueio_caiu, false);
+  assert.deepEqual(r.ordem.causas_anteriores_abertas, []);
+  assert.deepEqual(r.ordem.causas_anteriores_vivas, [{ id: "OP-9101", estado: "aceita" }]);
+  assert.match(r.ordem.porque, /OP-9102 esta encerrada/);
+  assert.match(r.ordem.porque, /OP-9101 \(aceita\)/);
+  assert.match(r.ordem.porque, /nao barra/);
+  assert.doesNotMatch(r.ordem.porque, /o bloqueio caiu/);
+  assert.match(r.ordem.titulo, /OP-9101 ainda aceita/);
+});
+
 test("OP-378: congelamento barra proposta de pesquisa na admissao e preserva plataforma", async () => {
   const raiz = fs.mkdtempSync(path.join(os.tmpdir(), "research-propor-freeze-"));
   const root = path.join(raiz, "tarefas");

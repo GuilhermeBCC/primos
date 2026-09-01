@@ -12,7 +12,7 @@ atualizado_em: 2026-08-31
 **Gerado por** `node research/ferramentas/oportunidades.js fila`. Não editar à mão:
 divergência entre esta projeção e os documentos é defeito da projeção.
 
-Total: 542.
+Total: 545.
 
 A coluna **evidência** compara os digests de `medido_em` com os arquivos no disco de
 hoje: `ok` = intacta, `movida` = o que a oportunidade mediu mudou depois de ela ser
@@ -257,6 +257,9 @@ não aferível por declaração. `movida` bloqueia a triagem até alguém reler 
 | OP-541 | `defeito` | aberta | — | T-133 | 2026-08-31 | [[research/oportunidades/OP-541-a-entrega-de-t-133-nao-traz-artefato-regeneravel-e-quatro-co]] |
 | OP-542 | `defeito` | aberta | — | T-133 | 2026-08-31 | [[research/oportunidades/OP-542-prova-contexto-md-de-t-133-declara-tabela-de-exclusoes-vazia]] |
 | OP-543 | `registro` | aberta | — | T-133 | 2026-08-31 | [[research/oportunidades/OP-543-a-branch-migracao-classificar-linhagens-carrega-o-commit-ffe]] |
+| OP-544 | `defeito` | aberta | ok | RC-PROP-LINGUAGEM-ASERCAO, achado 1 | 2026-08-31 | [[research/oportunidades/OP-544-avaliar-uma-asercao-sem-publicar-poder-discriminante-recria-]] |
+| OP-545 | `defeito` | aberta | ok | RC-PROP-LINGUAGEM-ASERCAO, oportunidade 2; medido sobre research/revisoes/ | 2026-08-31 | [[research/oportunidades/OP-545-10-dos-21-pareceres-fechados-que-citam-codigo-citam-arquivo-]] |
+| OP-546 | `registro` | aberta | ok | RC-PROP-LINGUAGEM-ASERCAO, oportunidade 3 | 2026-08-31 | [[research/oportunidades/OP-546-resumo-json-publica-veredito-re-derivado-e-auto-relato-lado-]] |
 
 ## Aceitas
 

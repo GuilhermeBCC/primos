@@ -5,11 +5,11 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: divergencia-nao-comparada
-estado: aberta
+estado: encerrada
 origem: T-052, proposta 1 do executor agente-3, confirmada por agente-1 em RC-T-052
 papel_alvo: revisor-integrador
 criado_em: 2026-08-19
-atualizado_em: 2026-08-19
+atualizado_em: 2026-08-31
 ---
 
 # OP-204 — MED-C081 secao 2 declara 26/26 primos identicos no cross-check e o comando do proprio documento produz 21 linhas de dado; a verificacao confirma, o denominador nao regenera

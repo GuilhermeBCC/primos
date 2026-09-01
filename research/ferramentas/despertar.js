@@ -20,7 +20,7 @@
 
 const fs = require("node:fs");
 const path = require("node:path");
-const { ESTADOS_DE_VEREDITO, MONTAGEM_TTL_MS, PRIORIDADE_PADRAO, diretorioLeaseVeredito, listTasks, readTask, transitionTask } = require("./tarefas");
+const { ESTADOS_DE_VEREDITO, MONTAGEM_TTL_MS, PRIORIDADE_PADRAO, diretorioLeaseVeredito, listTasks, readEvents, readTask, transitionTask } = require("./tarefas");
 const { pareceresEm } = require("./revisao-critica");
 const { planejar } = require("./planejar");
 const { ler: lerLabs, semTarefaViva } = require("./labs");
@@ -633,7 +633,7 @@ function selecionar(root, ator, options = {}) {
   } catch (error) {
     console.error(`[DESPERTAR] fila de zeladoria ilegivel, seguindo sem ela: ${error.message}`);
   }
-  if (!tarefaAlvo && zeladoriaAbertas.length) {
+  if (!tarefaAlvo && !options.ignorarZeladoria && zeladoriaAbertas.length) {
     return {
       ordem: {
         tarefa: null,
@@ -816,6 +816,30 @@ function selecionar(root, ator, options = {}) {
       const jaEscritos = papel === "revisor-critico"
         ? pareceresEm(path.resolve(PROJECT_ROOT, root, ".."), tarefa.id).filter((p) => p.estado === "aberta")
         : [];
+      // OP-244: existencia nao e vigencia. Medido em T-046 (2026-08-20) e reproduzido em
+      // T-050/T-052/T-059 (OP-384, 2026-08-25): o parecer pode ser ANTERIOR ao reescopo que
+      // trocou o objeto da tarefa, e "nao refaca a revisao" manda o ator afirmar merito
+      // julgado sobre uma entrega que o parecer nunca viu. Comparamos com a entrada mais
+      // recente em `resultado_entregue` (o evento que marca a entrega que pede parecer). Sem
+      // data no parecer ou sem evento de entrada, tratamos como vigente — nao inventamos
+      // staleness que a evidencia nao sustenta.
+      let entradaResultadoEntregue = null;
+      if (papel === "revisor-critico") {
+        for (const evento of readEvents(dirTarefa)) {
+          if (evento.type === "tarefa.transicao" && evento.payload?.estado_destino === "resultado_entregue") {
+            const instante = Date.parse(evento.at);
+            if (Number.isFinite(instante) && (entradaResultadoEntregue === null || instante > entradaResultadoEntregue)) entradaResultadoEntregue = instante;
+          }
+        }
+      }
+      const vigenciaDoParecer = (p) => {
+        if (entradaResultadoEntregue === null) return true;
+        const data = Date.parse(p.atualizado_em || p.criado_em || "");
+        if (!Number.isFinite(data)) return true;
+        return data >= entradaResultadoEntregue;
+      };
+      const pareceresVigentes = jaEscritos.filter(vigenciaDoParecer);
+      const pareceresDesatualizados = jaEscritos.filter((p) => !vigenciaDoParecer(p));
       return {
         ordem: {
           tarefa: tarefa.id,
@@ -827,13 +851,15 @@ function selecionar(root, ator, options = {}) {
           proximo_estado: retomadaMontagemExpirada ? "montando_contexto" : faixa.proximo,
           ...(retomadaMontagemExpirada ? { retomada_montagem_em: new Date(agora).toISOString() } : {}),
           ...(leaseVeredito ? { lease_veredito_token: leaseVeredito.token } : {}),
-          ...(jaEscritos.length ? { parecer_ja_escrito: jaEscritos.map((p) => ({ arquivo: p.arquivo, severidade: p.severidade, ...(p.ator ? { ator: p.ator } : {}) })) } : {}),
+          ...(jaEscritos.length ? { parecer_ja_escrito: jaEscritos.map((p) => ({ arquivo: p.arquivo, severidade: p.severidade, ...(p.ator ? { ator: p.ator } : {}), ...(pareceresDesatualizados.includes(p) ? { anterior_a_esta_entrega: true } : {}) })) } : {}),
           ...(tentativasSemProgresso.length ? { tentativas_sem_progresso: tentativasSemProgresso } : {}),
-          porque: jaEscritos.length
-            ? `parecer de merito JA ESCRITO (${jaEscritos.map((p) => `${p.arquivo} [${p.severidade}]${p.ator ? `, escrito por ${p.ator}` : ""}`).join(", ")}): nao refaca a revisao. O que falta e transicionar — 'em_conformidade' se a severidade permitir, ou 'bloqueada' com --oportunidade se for bloqueante (DESPERTAR.md secao 5)`
-            : tarefa.status === "reivindicada" && [].concat(tarefa.ator_devolucao ?? []).length > 0
-              ? "conserto formal ja reivindicado e abandonado depois de uma devolucao: leia o evento de devolucao, readquira a lease e retome a outbox existente; nao refaca a tarefa do zero"
-              : faixa.porque,
+          porque: pareceresVigentes.length
+            ? `parecer de merito JA ESCRITO (${pareceresVigentes.map((p) => `${p.arquivo} [${p.severidade}]${p.ator ? `, escrito por ${p.ator}` : ""}`).join(", ")}): nao refaca a revisao. O que falta e transicionar — 'em_conformidade' se a severidade permitir, ou 'bloqueada' com --oportunidade se for bloqueante (DESPERTAR.md secao 5)`
+            : pareceresDesatualizados.length
+              ? `parecer existente e ANTERIOR a esta entrega (${pareceresDesatualizados.map((p) => p.arquivo).join(", ")}): revise — a entrega em 'resultado_entregue' e posterior ao parecer, entao o merito dela ainda nao foi julgado`
+              : tarefa.status === "reivindicada" && [].concat(tarefa.ator_devolucao ?? []).length > 0
+                ? "conserto formal ja reivindicado e abandonado depois de uma devolucao: leia o evento de devolucao, readquira a lease e retome a outbox existente; nao refaca a tarefa do zero"
+                : faixa.porque,
           ator,
           ...oportunidadesDaOrdemComTeto(papel, path.resolve(PROJECT_ROOT, root, tarefa.id)),
         },
@@ -1030,6 +1056,33 @@ async function despertar(options = {}) {
   // agente recebe a ordem sem reserva, resolve o que a porta pede, e reserva. (Z-010)
   const perdidas = new Set([].concat(options.excluirTarefas || []).map(String));
   while (options.reservar && ordem) {
+    // OP-477/Z-012: selecionar continua sincrono; a exclusao mutua acontece apenas no ato
+    // de reservar. Quem perde a aquisicao atomica volta ao seletor com esta faixa omitida,
+    // portanto recebe trabalho inferior em vez da mesma zeladoria ou `ordem: null`.
+    if (ordem.papel === "zelador") {
+      const leaseDir = path.resolve(PROJECT_ROOT, root, "..", "zeladoria", "lease");
+      try {
+        const lease = await acquireLease(leaseDir, {
+          owner: ator, waitMs: 0, ttlMs: options.ttlMs || 3_600_000,
+          ...(options.agora ? { now: () => Date.parse(options.agora) } : {}),
+        });
+        ordem.lease_zeladoria_token = lease.token;
+        ordem.lease_zeladoria_expira_em = lease.expiresAt;
+        ordem.como_liberar_lease = `node research/ferramentas/lease.js release --lease ${path.relative(PROJECT_ROOT, leaseDir).split(path.sep).join("/")} --token ${lease.token}`;
+        break;
+      } catch (e) {
+        const codigo = e.code || "ERRO_NA_LEASE_DE_ZELADORIA";
+        recusadas.push({ id: "zeladoria", motivo: `faixa ocupada (${codigo}): ${e.message}; seguindo para a proxima faixa` });
+        if (codigo !== "LOCK_BUSY") {
+          ordem.reserva_recusada = { codigo, motivo: e.message };
+          break;
+        }
+        const proxima = selecionar(root, ator, { ...options, ignorarZeladoria: true });
+        recusadas.push(...proxima.recusadas);
+        ordem = proxima.ordem;
+        continue;
+      }
+    }
     if (ordem.tarefa && !ordem.proximo_estado) {
       if (ESTADOS_DE_VEREDITO.has(ordem.estado_atual) && !ordem.lease_veredito_token) {
         const tarefa = listTasks(root).find((t) => t.id === ordem.tarefa);

@@ -45,7 +45,13 @@ como está escrita — se ela não se sustenta escrita, não vai se sustentar ex
    sem registro no ledger" como terceiro desfecho possível. Um critério com só as duas
    primeiras saídas não tem onde pousar quando a medição encontra o terceiro estado, e a
    tarefa produz relatório sobre um objeto que o próprio critério não sabia que existia
-   (`OP-201`, medido em `T-049`).
+   (`OP-201`, medido em `T-049`). Ao herdar o `criterio_de_morte` de uma oportunidade para o
+   `front matter` da tarefa derivada, confira se ele mede o **escopo da tarefa que você está
+   criando**, não o escopo da oportunidade de origem: se a oportunidade descreve um *conserto*
+   e a tarefa que você escreve apenas *mede* o defeito (ou vice-versa), copiar o texto verbatim
+   inverte o sinal — a tarefa passa a ter, como condição de morte, exatamente o resultado que
+   a confirmaria. Reescreva o critério no escopo da tarefa, ou registre explicitamente por que
+   o herdou intacto (`OP-226`, medido em `T-047`).
 3. **O artefato existe ou é produzível?** Tarefa que depende de dado que ninguém tem produz
    relatório sobre a ausência do dado.
 4. **É duplicata?** Busque na fila e nas tarefas concluídas. Duplicata é o modo mais comum de

@@ -5,11 +5,11 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: residuo-de-conserto
-estado: aberta
+estado: encerrada
 origem: T-052, proposta 3 do executor agente-3, confirmada por agente-1 em RC-T-052
 papel_alvo: revisor-integrador
 criado_em: 2026-08-19
-atualizado_em: 2026-08-19
+atualizado_em: 2026-08-31
 ---
 
 # OP-206 — a secao 8 de MED-C081 nao regenera a coluna n(p) nem a checagem da cota omega maior ou igual a n(p), que e o passo 1 do argumento que torna O(log p) falso: o .c imprime so p,omega,ratio

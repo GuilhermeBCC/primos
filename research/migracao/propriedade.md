@@ -45,6 +45,27 @@ conteudo de maio era esse. Para os dois ultimos acima, a certificacao anterior e
 o dia em que foi escrita, e regravar torna o registro verdadeiro daqui para a frente sem
 recuperar o que se perdeu.
 
+## O limite do baseline: nada anterior a 14/jul/2026 e recuperavel do git
+
+Medido (`OP-210`): o commit inicial do repositorio, `91101954` ("Commit inicial: baseline
+versionado do projeto primos"), e datado de **14/jul/2026** e a propria mensagem declara a
+causa — `.git` estava vazio/corrompido e `brain.db` a 0 bytes antes dele. `git log --follow`
+sobre qualquer arquivo de `legacy/labs_archive/` (hoje `fontes-legadas/labs/...`) para no
+maximo nesse commit: nao existe, e nao pode existir, historico de versao anterior a ele.
+
+Isso importa porque celulas do `REGISTRY.md` datam evidencia por dia (`14/mai`, `24/mai`) —
+datas **anteriores** ao baseline. Confirmado em `complexity_analysis.js` e
+`pattern_search.js` de `ramsey_paley_clique/src/` (evidencia citada por `C-076`, `C-078` e
+`C-081`, datada de 24/mai): o `git log --follow` dos dois para exatamente no commit inicial,
+sem edicao entre ele e hoje. **O repositorio nao pode provar nem refutar que o conteudo de
+24/mai era o mesmo que o do baseline** — a hipotese rival barata ("uma versao anterior media
+outra coisa e foi editada antes de 14/jul") nao e excluivel por nenhum artefato aqui.
+
+Quem datar um artefato de `legacy/`/`fontes-legadas/` a uma data anterior a 14/jul/2026 esta
+**inferindo a partir do texto do artefato e do proprio REGISTRY**, nao lendo historico de
+versao — o git nao tem o que mostrar antes daquele dia. Isso nao invalida a data citada; move
+a carga de prova para fora do controle de versao.
+
 | Entidade | Origem atual | Destino | Fase | Origem legada | Hash legado | Atualizado em |
 |---|---|---|---|---|---|---|
 | SRC-BRAIN-REGISTRY | obsidian | research/linhagens/src/SRC-BRAIN-REGISTRY.md | preparada | fontes-legadas/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | 2026-08-25T00:00:00-03:00 |

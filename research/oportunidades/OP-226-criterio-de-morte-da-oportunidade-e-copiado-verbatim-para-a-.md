@@ -5,7 +5,7 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: divergencia-nao-comparada
-estado: aberta
+estado: encerrada
 origem: T-047, integracao, achado 2 de RC-T-047
 papel_alvo: planejador
 criado_em: 2026-08-19
@@ -13,7 +13,7 @@ medido_em:
   - research/tarefas/T-047/bundle/arquivos/research/ferramentas/retrospectiva.js@a0f8f83fa3dd
   - research/tarefas/T-047/bundle/arquivos/research/ferramentas/tarefas.js@6b169d230933
   - research/tarefas/T-047/bundle/instrucoes.md@11ee3b184fca
-atualizado_em: 2026-08-19
+atualizado_em: 2026-08-31
 ---
 
 # OP-226 — criterio_de_morte da oportunidade e copiado verbatim para a tarefa derivada e chega com o sinal invertido: T-047 mede o defeito e o criterio herdado de OP-055 mede o conserto, entao a tarefa teria falhado exatamente ao demonstrar o que prometia; a reconciliacao ficou so na prosa de bundle/instrucoes.md item 4, que tarefas.js nao le e o integrador nao ve no front matter

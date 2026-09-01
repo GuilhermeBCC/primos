@@ -15,7 +15,7 @@ originalidade: reconstrucao_independente
 modo_sustentacao:
   - evidencia_computacional
 criado_em: 2026-08-15
-atualizado_em: 2026-08-15
+atualizado_em: 2026-08-31
 ---
 
 # Medição — `ω(P_p)` exato para todo primo `p ≡ 1 (mod 4)`, `p ≤ 1493`
@@ -45,7 +45,7 @@ Custo total: **2,2 s** para os 116 primos até 1493.
 
 | verificação | resultado |
 |---|---|
-| B&B com a redução × B&B no grafo inteiro (sem redução), `p ≤ 200` | **26/26 primos idênticos** |
+| B&B com a redução × B&B no grafo inteiro (sem redução), `p ≤ 200` | **21/21 primos idênticos** (corrigido de `26/26`, `OP-204`: há exatamente 21 primos `p ≡ 1 (mod 4)` com `p ≤ 200`, e `./omega_paley 200 b` produz 21 linhas) |
 | cota inferior `ω(P_p) ≥ n(p)`, `n(p)` = menor não-resíduo (o segmento `{0,…,n(p)-1}` é clique, pois toda diferença é `< n(p)` e portanto resíduo) | **0 violações em 116 primos** |
 | valores conhecidos `ω(P_13)=3`, `ω(P_17)=3`, `ω(P_41)=5`, `ω(P_101)=5`, `ω(P_109)=6` | batem |
 
@@ -115,10 +115,11 @@ si mesmo"*.
 | p | ω | ω/ln p |
 |---:|:--:|:--:|
 | 1289 | **15** | **2,0945** |
-| 1373 | 14 | 1,9380 |
+| 1373 | 14 | 1,9378 |
 | 1481 | **15** | **2,0547** |
 
-A razão **passa de 2** duas vezes na primeira centena de primos frescos.
+A razão **passa de 2** duas vezes na primeira centena de primos frescos. (`1,9378` corrigido
+de `1,9380`, `OP-205`: `ω(P_1373)/ln(1373) = 14/ln(1373) = 1,937782…`, batendo com a seção 9.)
 
 ## 6. O enunciado `ω = O(log p)` é falso por citação
 
@@ -157,6 +158,15 @@ Hanson–Petridis 2021).
     gcc -O2 -o omega_paley research/evidencias/omega-paley-exato.c -lm
     ./omega_paley 1493      # tabela exata (p,omega,ratio)
     ./omega_paley 200 b     # cross-check sem a reducao arco-transitiva
+
+`omega-paley-exato.c` imprime só `p,omega,ratio` (`grep -i "residuo\|residue\|n(p)\|nqr"`
+devolve zero) — a coluna `n(p)` da §9 e a checagem "0 violações em 116 primos" da §2 vêm de
+outro produtor. Os dois scripts originais (`checks.js` do executor de `T-052`, e a peneira
+independente do revisor) não foram congelados no repositório (`OP-206`). O produtor agora
+nomeado e congelado é `research/evidencias/n-menor-nao-residuo.js`, que computa `n(p)` por
+peneira de resíduos quadráticos módulo `p` — reproduz as 116 linhas da §9 sem divergência:
+
+    node research/evidencias/n-menor-nao-residuo.js 1493   # imprime p,n(p)
 
 ## 9. Tabela exata — 116 primos `p ≡ 1 (mod 4)`, `p ≤ 1493`
 

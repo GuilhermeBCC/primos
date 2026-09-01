@@ -139,6 +139,12 @@ O custo é pago uma vez por lote de chegada, não por item. Se você recebeu est
 **todos** os itens: cada um sai por `zeladoria.js resolver` ou `zeladoria.js promover --op`, e
 não existe terceira porta. Ver [[research/governanca/papeis/zelador.md]].
 
+Com `--reservar`, a ordem traz `lease_zeladoria_token`, expiração e `como_liberar_lease`.
+A lease é da fila inteira: outro ator que acorde enquanto ela estiver viva pula a zeladoria e
+segue para a próxima faixa, sem ficar ocioso. Depois de zerar os itens, execute exatamente o
+comando de liberação fornecido na ordem; se a rodada passar da validade, renove pelo mesmo
+token antes de expirar.
+
 ## 5. Feche o que abriu
 
 Transicione com o seu `--ator`, sempre com `--reason` que diga o que aconteceu:

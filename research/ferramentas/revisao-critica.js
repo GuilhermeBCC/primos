@@ -46,6 +46,7 @@ function varrerPareceres(raiz, base) {
     if (!alvo) continue;
     achados.push({
       id: meta.id, alvo, estado: meta.estado, severidade: meta.severidade, ator: meta.ator,
+      criado_em: meta.criado_em ?? null, atualizado_em: meta.atualizado_em ?? null,
       arquivo: path.relative(base, arquivo).split(path.sep).join("/"),
     });
   }

@@ -5,11 +5,11 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: divergencia-nao-comparada
-estado: aberta
+estado: encerrada
 origem: T-052, proposta 2 do executor agente-3, confirmada por agente-1 em RC-T-052
 papel_alvo: revisor-integrador
 criado_em: 2026-08-19
-atualizado_em: 2026-08-19
+atualizado_em: 2026-08-31
 ---
 
 # OP-205 — MED-C081 escreve 1,9380 para p=1373 na secao 5 e 1,9378 na secao 9 do mesmo documento; o valor exato e 1,937782 e a secao 5 esta errada na quarta casa

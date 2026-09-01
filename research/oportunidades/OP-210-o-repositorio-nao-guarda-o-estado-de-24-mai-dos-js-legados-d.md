@@ -5,14 +5,14 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: passivo-cientifico
-estado: aberta
+estado: encerrada
 origem: T-052, achado 2 de RC-T-052 (agente-1)
 papel_alvo: curador
 criado_em: 2026-08-19
 medido_em:
   - research/tarefas/T-052/bundle/arquivos/research/migracao/MAPEAMENTO-LEGADO.md@4e13b60ae685
   - research/tarefas/T-052/bundle/arquivos/research/migracao/propriedade.md@32448c02b7c2
-atualizado_em: 2026-08-19
+atualizado_em: 2026-08-31
 ---
 
 # OP-210 — o repositorio nao guarda o estado de 24/mai dos .js legados de ramsey_paley_clique: entraram como insercao pura em 18/ago e o baseline e de 14/jul, entao datar artefato legado numa retratacao nao e excluivel

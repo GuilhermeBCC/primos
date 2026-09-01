@@ -223,8 +223,8 @@ merito para o `revisor-critico`.
 
 ## 7. Classificacao
 
-- **criterio de morte inaplicavel nesta rodada — antecedente nao estabelecida (§2), polaridade do consequente contestada (§6).** Significa apenas que a execucao satisfez o criterio
-  pre-registrado de §1 — nao e hipotese provada nem claim confirmado.
+- **criterio de morte inaplicavel nesta rodada — antecedente nao estabelecida (§2), polaridade do consequente contestada (§6).** Significa apenas que o criterio
+  pre-registrado de §1 nao pode ser aplicado nesta rodada — nao ha "passou" a declarar, e o que segue nao e hipotese provada nem claim confirmado.
 - **Hipotese de §1: apoiada.** Nenhum ponto do sistema verifica o gatilho de
   `melhoria-continua.md` §1, e nenhum ator e despachado para executar o ato.
 - **Rigor: R2**, com a ressalva de §1 (regua nao congelada).
@@ -236,7 +236,7 @@ merito para o `revisor-critico`.
 1. integridade de 10 fontes congeladas por `sha256sum` — 10/10 conferem;
 2. ausencia de condicao de retrospectiva em `despertar.js`, por varredura de 8 termos:
    2 ocorrencias, ambas comentario;
-3. 15 sitios de despacho e 6 papeis em `despertar.js`, nenhum de retrospectiva;
+3. 15 sitios de despacho e 7 papeis em `despertar.js`, nenhum de retrospectiva;
 4. concordancia entre `FLUXO.md` (tabela, 11 condicoes) e o codigo: ambos omitem;
 5. o elo `planejar.js -> retrospectiva.js` e leitura de pulso passado, nao gatilho;
 6. `retrospectiva.js main()` emite sem checar gatilho, com saida nomeada por data local;
@@ -349,3 +349,25 @@ Nao registrei nenhuma das duas em `outbox/propostas.md`: aquele arquivo esta com
 `decidido_por: agente-1`, `decididas: 4` e um bloco `## Decisão de agente-1` fechado, e
 acrescentar um quinto bloco reabriria a rodada de propostas que `tarefa.md` manda nao
 reabrir. Ambas as anomalias sao internas a este artefato e chegam ao revisor por esta secao.
+
+### Edicao 3 — as duas anomalias registradas acima, descarregadas por OP-243 (2026-08-31)
+
+`OP-243` mediu que aplicar o `Menor conserto` de `RC-T-046` verbatim nao descarregava nenhuma
+das duas anomalias que a `Edicao 3` acima ja documentava. Autorizacao explicita do dono para
+consertar defeitos reais fora da fila (ver OP-243) cobre as duas linhas que `tarefa.md` e o
+proprio `Menor conserto` deixavam sem dono:
+
+1. **Linha 226 (agora corrigida).** A oracao que seguia a frase em negrito trocava de sujeito
+   sem trocar de verbo — "a execucao satisfez o criterio" sobrevivia a um criterio que a mesma
+   linha ja declarava inaplicavel. Reescrita para: "o criterio pre-registrado de §1 nao pode
+   ser aplicado nesta rodada — nao ha 'passou' a declarar, e o que segue nao e hipotese provada
+   nem claim confirmado." Nao mexi na frase em negrito nem em mais nada da linha.
+2. **Linha 239 (agora corrigida).** "6 papeis" -> "7 papeis", mesma correcao aritmetica ja
+   aplicada na `Edicao 2` (linha 117), pela mesma leitura direta (7 nomes na propria frase de
+   §3): `revisor-critico`, `revisor-integrador`, o papel escrito na tarefa, `montador-contexto`,
+   `diretor`, `curador`, `planejador`.
+
+Nenhuma remedicao: as duas sao correcao de texto para que o documento pare de se contradizer,
+nao mudanca de resultado. `RC-T-046` segue `aberta`/`maior` ate o revisor-integrador confirmar
+que as duas edicoes bastam para levar o parecer a `resolvida` — decisao que este texto nao
+toma por si.

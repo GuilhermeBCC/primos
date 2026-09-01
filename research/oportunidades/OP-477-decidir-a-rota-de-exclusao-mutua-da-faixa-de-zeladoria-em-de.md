@@ -5,11 +5,11 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: residuo-de-conserto
-estado: aberta
+estado: encerrada
 origem: Z-012, rodada de zelador de agente-3 em 2026-08-26
 papel_alvo: planejador
 criado_em: 2026-08-26
-atualizado_em: 2026-08-26
+atualizado_em: 2026-09-01
 ---
 
 # OP-477 — decidir a rota de exclusao mutua da faixa de zeladoria em despertar.js: a lease por fila exige tornar selecionar() assincrona (40 chamadas sincronas em operacao.test.js) e a rota alternativa de deduplicar por origem em oportunidades.js fecha so metade do dano medido em Z-012
@@ -76,3 +76,12 @@ sendo promovido para ca no mesmo ato. Nenhuma outra oportunidade aberta cita
 ## Decisao
 
 <!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+
+**Encerrada em 2026-09-01.** A rota escolhida mantém `selecionar()` síncrona: somente
+`despertar --reservar` adquire atomicamente uma lease da fila inteira. Se outra agenda vencer a
+corrida, `LOCK_BUSY` faz o perdedor repetir a seleção com a zeladoria omitida e cair na faixa
+seguinte; a ordem vencedora recebe token, expiração e comando de liberação.
+
+A regressão abre simultaneamente dois despertares sobre uma fila de zeladoria e uma tarefa de
+plataforma. Exatamente um recebe `papel: zelador`; o outro recebe a tarefa viva, comprovando os
+dois braços do critério de morte sem tornar o seletor assíncrono.

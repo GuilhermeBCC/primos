@@ -2217,6 +2217,28 @@ test("OP-430: ID derivado marca toda elisao e incorpora o slug completo no sufix
   assert.deepEqual([...idsUnicos("STV", caminhos)].map(([, id]) => id), ids);
 });
 
+test("OP-477/Z-012: dois despertares nao recebem a mesma zeladoria e o perdedor segue a fila", async (t) => {
+  const base = temporaryRoot(t);
+  const tarefas = path.join(base, "research", "tarefas");
+  const zeladoria = path.join(base, "research", "zeladoria");
+  const { criar } = require("../ferramentas/zeladoria.js");
+  await createTask(tarefas, { id: "T-477", title: "trabalho depois da zeladoria", role: "agente-cientifico", objective: "consertar", instructions: "consertar", classe: "plataforma", morte: "falha se nenhum ator receber a tarefa" });
+  await transitionTask(tarefas, "T-477", "contexto_pendente");
+  criar({ titulo: "corrigir texto operacional de teste", alvo: "research/ferramentas/despertar.js", origem: "Z-012", raiz: zeladoria, saida: path.join(base, "fila.md") });
+
+  const [a, b] = await Promise.all([
+    despertar({ root: tarefas, ator: "zelador-a", reservar: true }),
+    despertar({ root: tarefas, ator: "zelador-b", reservar: true }),
+  ]);
+  const ordens = [a, b].map((r) => r.ordem);
+  assert.equal(ordens.filter((o) => o?.papel === "zelador").length, 1);
+  const dona = ordens.find((o) => o?.papel === "zelador");
+  assert.ok(dona.lease_zeladoria_token);
+  assert.match(dona.como_liberar_lease, /lease\.js release/);
+  assert.equal(ordens.filter((o) => o?.tarefa === "T-477").length, 1, "o perdedor cai para trabalho util");
+  assert.ok([a, b].some((r) => r.recusadas.some((x) => x.id === "zeladoria" && /LOCK_BUSY/.test(x.motivo))));
+});
+
 test("intencao de recorte do inventario viaja no cabecalho, e a preparacao nao recorta", () => {
   const { prepararUm } = require("../ferramentas/preparar-linhagem.js");
   const raiz = fs.mkdtempSync(path.join(os.tmpdir(), "research-recorte-"));

@@ -16,24 +16,68 @@ atualizado_em: 2026-09-01
 
 ## Oportunidade
 
-<!-- uma frase falseável -->
+O controle publicado por `T-126` nao isola a coordenada `a`: ele remove, na mesma
+manipulacao, a asercao `P2` do corpus **e** o metodo terminal que declara o `criterio`.
+`RC-T-126` (achado 2) separou as duas e mediu `no_verified_path` / `frontier_exhausted`
+nas **duas** variantes isoladas — logo o controle nao tem poder de discriminacao entre
+*"`a` e aritmeticamente necessaria"* e *"cortei um elo da cadeia declarada"*.
 
 ## Por que vale
 
-<!-- ganho concreto, e o que se perde ao não fazer -->
+A leitura sem poder discriminante — a primeira — e a que esta escrita no dossie **canonico**
+`research/evidencias/brain/C-074/evidencia.md`, secao `Controles e ground truth`, e nao
+apenas na entrega de `T-126`. Quem nao fizer, deixa na superficie canonica um controle
+descrito como se controlasse a necessidade aritmetica de `a`, quando o que ele mede e a
+boa formacao da cadeia declarada.
+
+`RC-T-126` registra que a proposicao de fundo (`c4` nao fecha sobre base so-`p`) **e
+verdadeira e medida**, mas por `T-095` secao 9.1 (L383-L389), com instrumento que resolve
+sistemas lineares em racionais exatos. O defeito e de **atribuicao de merito ao instrumento
+errado**, nao de conteudo matematico — e por isso o conserto e de redacao e atribuicao,
+nao de nova medicao.
+
+Esta oportunidade existe porque os outros achados de `RC-T-126` sairam da pasta e este nao:
+o achado 1 tem `OP-528`, o achado 4 tem `OP-527`, as propostas 3 e 4 do executor viraram
+`OP-525` e `OP-526`. O achado 2 — igualmente `bloqueante` — ficou so dentro do parecer.
 
 ## Custo estimado
 
-<!-- ordem de grandeza, e o que a torna cara -->
+Baixo, e o que o torna barato e nao precisar de medicao nova: as quatro corridas (A, B,
+CTRL-A, CTRL-B) ja estao descritas de forma reconstruivel na secao *"Como repetir as minhas
+medicoes"* de `RC-T-126`. O trabalho e (i) atribuir o controle positivo a `T-095` secao 9.1,
+onde ele foi de fato medido, e (ii) descrever o controle do harness pelo que ele e — remocao
+simultanea de uma asercao do corpus e do metodo terminal.
 
-## Critério de morte
+Cara so se a reescrita do dossie canonico exigir passar de novo pela barra de `AGENTS.md`
+secao 2.5, o que nao e decisao deste registro.
 
-<!-- obrigatório: a medição que faria a tarefa derivada falhar -->
+## Criterio de morte
+
+A tarefa derivada FALHA se, depois do conserto, `node research/ferramentas/migrar.js
+compare-claim --claim C-074` deixar de devolver `ok: true` — o dossie passou a divergir do
+legado e o conserto nao vale.
+
+E FALHA tambem se a reescrita exigir atribuir `rigor`, `estado_epistemico` ou
+`originalidade` que nenhuma medicao sustenta: atribuir classificacao sem lastro e o que a
+fase `preparada` existe para impedir.
+
+Desfecho negativo tambem e resultado: se a medicao mostrar que CTRL-A e CTRL-B **nao**
+coincidem — isto e, que o controle discrimina de fato —, o achado 2 cai e este registro
+morre com ele.
 
 ## Busca de duplicata
 
-<!-- o que foi buscado, e o que foi encontrado -->
+Buscado `grep -ln "T-126" research/oportunidades/*.md` em 2026-09-01, nove arquivos:
+`OP-525`, `OP-526`, `OP-527`, `OP-528`, `OP-529`, `OP-536`, `OP-538`, `OP-544`, `OP-554`.
+Nenhum carrega o achado 2. `OP-528` e o achado 1 (o veredito e invariante a verdade do
+efeito declarado) e tem `papel_alvo: agente-cientifico`; `OP-527` e o achado 4 (tabela de
+`Exclusoes` vazia). `OP-544` cita `RC-T-126` no titulo mas trata de poder discriminante em
+`C-074` por outro caminho, e nao menciona a coordenada `a` nem as variantes CTRL — conferido
+por `grep -c "isola\|coordenada a\|CTRL-A"`, que devolveu `0`.
 
-## Decisão
+## Decisao
 
-<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+Aberta. Registrada pelo `revisor-integrador` (`agente-1`) na rodada de conformidade de
+`T-126`, como carregador do achado que faltava sair da pasta — **nao** como reavaliacao do
+merito, que e do `revisor-critico` e ja esta escrito em `RC-T-126`. A severidade
+`bloqueante` do achado nao foi tocada: `revisor-integrador` nao rebaixa achado critico.

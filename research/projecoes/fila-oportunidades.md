@@ -12,7 +12,7 @@ atualizado_em: 2026-09-01
 **Gerado por** `node research/ferramentas/oportunidades.js fila`. Não editar à mão:
 divergência entre esta projeção e os documentos é defeito da projeção.
 
-Total: 562.
+Total: 563.
 
 A coluna **evidência** compara os digests de `medido_em` com os arquivos no disco de
 hoje: `ok` = intacta, `movida` = o que a oportunidade mediu mudou depois de ela ser
@@ -25,7 +25,7 @@ não aferível por declaração. `movida` bloqueia a triagem até alguém reler 
 | ID | tipo | estado | evidência | origem | criada | documento |
 |:--:|:----:|:------:|:---------:|--------|:------:|-----------|
 | OP-522 | `pesquisa` | aberta | — | T-123 | 2026-08-31 | [[research/oportunidades/OP-522-ninguem-contou-quantos-pares-grade-w-tem-medianan-exatamente]] |
-| OP-564 | `defeito` | aberta | — | auditoria externa do sistema, 2026-09-01 | 2026-09-01 | [[research/oportunidades/OP-564-o-degrau-12-do-despertar-serve-tarefa-bloqueada-sem-olhar-se]] |
+| OP-565 | `registro` | aberta | — | proposta 1 do executor de T-146, confirmada por sub-auditoria-critico em 2026-09-01 | 2026-09-01 | [[research/oportunidades/OP-565-medir-se-as-14-bloqueadas-por-op-fechada-saem-pelo-fluxo-em-]] |
 
 ## Aceitas
 
@@ -174,6 +174,7 @@ não aferível por declaração. `movida` bloqueia a triagem até alguém reler 
 | OP-105 | `registro` | em_tarefa | **movida** | relatorio externo Discovery Harness 2026-08-15 trazido pelo dono; regeneracao local pelo arquiteto | 2026-08-15 | [[research/oportunidades/OP-105-c-081-registra-1-17-como-medida-de-95-primos-mas-o-valor-vem]] |
 | OP-119 | `defeito` | em_tarefa | **movida** | adendo externo Discovery Harness 2026-08-16 (claim_c093.py) trazido pelo dono; contradicao interna e regeneracao local pelo arquiteto | 2026-08-16 | [[research/oportunidades/OP-119-rota-22-prova-lim-omega-c-2n-n-pi-n-3-2-mas-o-item-7-do-prop]] |
 | OP-121 | `registro` | em_tarefa | **movida** | secao 3 do relatorio externo Discovery Harness 2026-08-15/16 trazido pelo dono; assinatura confirmada em C-081 (OP-105/106) e C-093 (OP-119) | 2026-08-16 | [[research/oportunidades/OP-121-registry-aceita-rotulo-consistente-com-x-sem-nomear-qual-teo]] |
+| OP-564 | `defeito` | em_tarefa | **movida** | auditoria externa do sistema, 2026-09-01 | 2026-09-01 | [[research/oportunidades/OP-564-o-degrau-12-do-despertar-serve-tarefa-bloqueada-sem-olhar-se]] |
 
 ## Recusadas
 

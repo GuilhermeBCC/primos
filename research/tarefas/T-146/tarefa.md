@@ -4,13 +4,13 @@ tipo_documento: operacao.tarefa
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tarefa_id: T-146
-estado_operacional: montando_contexto
+estado_operacional: contexto_pronto
 papel: agente-cientifico
 classe: plataforma
 prioridade: 0
 criterio_de_morte: A tarefa derivada FALHA se qualquer um destes ocorrer: (a) com duas tarefas `bloqueada`, uma por OP `aberta` e outra por OP `encerrada`, o despertar servir a de OP aberta primeiro; (b) a ordem servida nao carregar o id e o estado da oportunidade do bloqueio; (c) uma tarefa bloqueada por OP-378 passar a ser servida (a exclusao existente tem de sobreviver); (d) `npm test` ou `validar.js` regredirem; (e) o filtro de ator (quem bloqueou nao decide o proprio reescopo) deixar de valer.
 criado_em: 2026-09-01T20:18:56.480Z
-atualizado_em: 2026-09-01T20:23:48.228Z
+atualizado_em: 2026-09-01T20:28:25.319Z
 ---
 
 # T-146 — o degrau 12 do despertar serve tarefa bloqueada sem olhar se a oportunidade que a bloqueou ja fechou: 13 das 21…

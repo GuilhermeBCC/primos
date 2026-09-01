@@ -4,12 +4,12 @@ tipo_documento: investigacao.oportunidade
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: pesquisa
-estado: aberta
+estado: recusada
 origem: T-054
 criado_em: 2026-08-17
 medido_em:
   - research/tarefas/T-054/outbox/propostas.md@ba6c1c4c9862
-atualizado_em: 2026-08-17
+atualizado_em: 2026-08-31
 ---
 
 # OP-144 — hipotese de uniformidade da regiao 1 da Rota 22 (linha 47, digitos independentes e uniformes) nunca testada: a estimativa Omega_small ~ pi(sqrt 2n) esta 16% baixa em n=1e8 (1928 medido contra 1663), medido por agente-3 no parecer RC-T-054
@@ -38,4 +38,4 @@ Busquei `uniformidade` e `Omega_small` na fila (306 arquivos). Alcanca so `OP-11
 
 ## Decisão
 
-<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+**Recusada pelo planejador em 2026-08-31.** É tipo pesquisa (hipótese de uniformidade nunca testada), e a própria oportunidade diz que o caro é decidir por que a estimativa erra — separar viés de hipótese de aproximação de pi(sqrt 2n) é investigação, não conserto pontual; isso além da fila de tarefas estar no teto (22/12).

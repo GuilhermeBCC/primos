@@ -5,11 +5,11 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: conclusao-alem-da-amostra
-estado: aberta
+estado: recusada
 origem: T-044 (proposta do executor agente-3, confirmada por agente-2 em revisao critica)
 papel_alvo: planejador
 criado_em: 2026-08-16
-atualizado_em: 2026-08-16
+atualizado_em: 2026-08-31
 ---
 
 # OP-132 — criterio de morte com ramos insatisfaziveis por construcao passa como se discriminasse: T-044 so podia fechar pelo ramo (iii)
@@ -72,4 +72,4 @@ planejador preferir, `OP-118` e esta podem ser triadas juntas.
 
 ## Decisão
 
-<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+**Recusada pelo planejador em 2026-08-31.** Tem papel_alvo: planejador e o próprio conteúdo é uma prática de formulação de critérios de morte (comparar a data exigida com a cobertura do universo de busca antes de fechar), não um defeito que vire tarefa — é hábito a adotar nas próximas formulações, não trabalho a agendar.

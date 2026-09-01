@@ -5,14 +5,14 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: divergencia-nao-comparada
-estado: aberta
+estado: recusada
 origem: T-054
 criado_em: 2026-08-17
 medido_em:
   - research/tarefas/T-054/bundle/arquivos/obsidian/labs_archive/relacao_primo_quadrado_avancado/experiments/18_kummer_central_valuation_sum.py@4341d046db95
   - research/tarefas/T-054/outbox/propostas.md@ba6c1c4c9862
   - research/tarefas/T-054/outbox/resultado.md@76c217b93140
-atualizado_em: 2026-08-17
+atualizado_em: 2026-08-31
 ---
 
 # OP-145 — Rota 22 secao 4 declara validacao computacional para 1.5 citando 18_kummer_central_valuation_sum.py, cujo unico modelo e 2ln2 (linha 55 c1 = 2 - 2*math.log(2)) e cujas unicas ocorrencias de 1.5 sao linewidth=1.5
@@ -41,4 +41,4 @@ Busquei na fila (306 arquivos) por `18_kummer_central`, `validacao` + `script` e
 
 ## Decisão
 
-<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+**Recusada pelo planejador em 2026-08-31.** O texto de correção já está redigido em research/tarefas/T-054/outbox/resultado.md §10.2, com os consertos que RC-T-054 exige, pendente apenas de aplicação pelo revisor-integrador em superfície canônica — não é trabalho de tarefa nova a agendar.

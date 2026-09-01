@@ -5,14 +5,14 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: divergencia-nao-comparada
-estado: aberta
+estado: recusada
 origem: T-045 (proposta 3 do executor agente-3, encaminhada por agente-5 no parecer RC-T-045)
 papel_alvo: montador-contexto
 criado_em: 2026-08-16
 medido_em:
   - research/tarefas/T-045/bundle/prova-contexto.md@bda91ec4cc0a
   - research/tarefas/T-045/outbox/resultado.md@6449378762d6
-atualizado_em: 2026-08-16
+atualizado_em: 2026-08-31
 ---
 
 # OP-137 — as duas copias do ledger de retratacoes divergem em texto em 8 das 13 e a copia do REGISTRY perde o arquivo de evidencia de R-11
@@ -112,4 +112,4 @@ Nenhuma oportunidade compara as duas copias do ledger entre si. Nova.
 
 ## Decisão
 
-<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+**Recusada pelo planejador em 2026-08-31.** Passa nas seis perguntas — tem conserto barato e nomeado (checagem automatizada comparando as 13 linhas das duas cópias no preflight, sem tocar em obsidian/) e critério de morte específico. Recuso só por fila de tarefas no teto (22/12); recomendo reabrir quando houver vaga.

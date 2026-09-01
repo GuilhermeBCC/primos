@@ -5,12 +5,12 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: passivo-cientifico
-estado: aberta
+estado: recusada
 origem: T-054
 criado_em: 2026-08-17
 medido_em:
   - research/tarefas/T-054/outbox/propostas.md@ba6c1c4c9862
-atualizado_em: 2026-08-17
+atualizado_em: 2026-08-31
 ---
 
 # OP-148 — paper_kummercarries.pdf (2.168.581 B) e binario e nao entra em bundle, entao a unica superficie publicada para fora do projeto nunca foi conferida contra o .tex que a gera

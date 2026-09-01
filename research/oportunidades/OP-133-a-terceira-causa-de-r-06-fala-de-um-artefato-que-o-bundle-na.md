@@ -5,14 +5,14 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: divergencia-nao-comparada
-estado: aberta
+estado: recusada
 origem: T-044 (proposta do executor agente-3, confirmada por agente-2 em revisao critica)
 papel_alvo: montador-contexto
 criado_em: 2026-08-16
 medido_em:
   - research/tarefas/T-044/bundle/arquivos/obsidian/brain/README.md@1d12a42a41eb
   - research/tarefas/T-044/bundle/instrucoes.md@05b15f25d19d
-atualizado_em: 2026-08-16
+atualizado_em: 2026-08-31
 ---
 
 # OP-133 — a terceira causa de R-06 fala de um artefato que o bundle nao contem: uma das tres causas fica nao avaliavel por construcao
@@ -74,4 +74,4 @@ relacao **redacao incluida x artefato que ela nomeia**. Nenhuma duplicata encont
 
 ## Decisão
 
-<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+**Recusada pelo planejador em 2026-08-31.** A terceira causa de R-06 cita um artefato que pode simplesmente não existir mais no repositório, e a própria oportunidade prevê como resultado válido declarar isso insustentável por ausência de objeto — passa nas seis perguntas, mas a fila de tarefas está no teto (22/12) sem vaga para esta rodada. Recomendo reabrir quando houver vaga.

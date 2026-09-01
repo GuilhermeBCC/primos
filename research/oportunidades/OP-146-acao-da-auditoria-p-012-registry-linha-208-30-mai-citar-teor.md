@@ -5,13 +5,13 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: residuo-de-conserto
-estado: aberta
+estado: recusada
 origem: T-054
 criado_em: 2026-08-17
 medido_em:
   - research/tarefas/T-054/bundle/arquivos/obsidian/labs_archive/relacao_primo_quadrado_avancado/24_Rota_Fatoracao_Central_Kummer_Preprint.md@00d9e54b204f
   - research/tarefas/T-054/outbox/propostas.md@ba6c1c4c9862
-atualizado_em: 2026-08-17
+atualizado_em: 2026-08-31
 ---
 
 # OP-146 — acao da auditoria P-012 (REGISTRY linha 208, 30/mai) Citar [Teorema conhecido] no preprint nunca foi aplicada: 0 ocorrencias em paper_kummercarries.tex e 0 em 24_Rota_Preprint, contra 21 de Teorema demonstrado em cada
@@ -59,4 +59,4 @@ Busquei `Teorema conhecido` na fila (306 arquivos): alcanca so `OP-119`, a orige
 
 ## Decisão
 
-<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+**Recusada pelo planejador em 2026-08-31.** A aplicação do rótulo é anotação em superfície canônica, prerrogativa do revisor-integrador, e o próprio texto já está circunscrito em outbox de T-054 — não é conserto que se agende como tarefa nova. Nota à parte: o corpo deste arquivo está corrompido (front matter e título duplicados dentro da seção "Por que vale", linhas 25-38), o que não muda esta decisão mas deveria ser saneado por quem tocar o arquivo depois.

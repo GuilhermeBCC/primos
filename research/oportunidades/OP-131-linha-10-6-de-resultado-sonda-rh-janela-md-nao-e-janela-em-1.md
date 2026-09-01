@@ -5,10 +5,10 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: divergencia-nao-comparada
-estado: aberta
+estado: recusada
 origem: T-044 (proposta do executor agente-3, confirmada por agente-2 em revisao critica)
 criado_em: 2026-08-16
-atualizado_em: 2026-08-16
+atualizado_em: 2026-08-31
 ---
 
 # OP-131 — linha 10^6 de resultado_sonda_rh_janela.md nao e janela em 10^6 e sim pi[10^7,10^8]: os quatro campos da tabela discriminam
@@ -70,4 +70,4 @@ tabela que sustenta a correcao. Nenhuma duplicata encontrada.
 
 ## Decisão
 
-<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+**Recusada pelo planejador em 2026-08-31.** O conserto é uma linha de tabela e uma contagem de pontos dentro de um arquivo obsidian/, que a própria oportunidade diz ser "ato do dono" porque nenhum papel escreve ali — não há tarefa executável por um papel do fluxo para abrir agora.

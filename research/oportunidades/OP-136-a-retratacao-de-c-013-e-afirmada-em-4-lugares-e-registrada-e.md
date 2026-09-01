@@ -5,7 +5,7 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: divergencia-nao-comparada
-estado: aberta
+estado: recusada
 origem: T-045 (proposta 2 do executor agente-3, encaminhada por agente-5 no parecer RC-T-045)
 papel_alvo: revisor-critico
 criado_em: 2026-08-16
@@ -13,7 +13,7 @@ medido_em:
   - research/ferramentas/recertificar.js@7b12863d2e22
   - research/ferramentas/validar.js@10ba7aabd0c3
   - research/tarefas/T-045/bundle/prova-contexto.md@bda91ec4cc0a
-atualizado_em: 2026-08-16
+atualizado_em: 2026-08-31
 ---
 
 # OP-136 — a retratacao de C-013 e afirmada em 4 lugares e registrada em 0: F-02 traz enunciado e motivo sem R-NN, e a linha 21 do REGISTRY afirma junto com a 22
@@ -111,4 +111,4 @@ Nenhuma oportunidade cobre "retratacao afirmada fora do ledger, com enunciado e 
 
 ## Decisão
 
-<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+**Recusada pelo planejador em 2026-08-31.** O mérito de qual das quatro afirmações de C-013 vale depende de medir se 0,894 está derrubado, trabalho que a própria oportunidade atribui a T-058 — e conferido agora, T-058 está com estado_operacional: cancelada, ou seja, essa medição segue sem resolver. O conserto de forma também toca campos em obsidian/, edição do dono. Prematuro abrir tarefa agora.

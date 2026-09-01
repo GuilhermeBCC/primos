@@ -944,7 +944,7 @@ test("OP-348 e OP-432: confirmacao e unica por proposta e aceita uma segunda rod
     ]));
     assert.equal(lerPropostas(td).length, 3);
 
-    const r = await confirmar(td, { ator: "critico-b", executor: "agente-a", aceitar: "1,2", root: path.join(raiz, "tarefas") });
+    const r = await confirmar(td, { ator: "critico-b", executor: "agente-a", aceitar: "1,2,3", root: path.join(raiz, "tarefas") });
     assert.equal(r.criadas.length, 1, "so a tarefa com criterio de morte e criada");
     assert.match(r.recusadas.find((x) => x.n === "2").motivo, /sem criterio de morte/);
     // Oportunidade nao e criada aqui: `oportunidades.js` aloca ID sob lock, e duplicar a
@@ -964,7 +964,7 @@ test("OP-348 e OP-432: confirmacao e unica por proposta e aceita uma segunda rod
       total: 4, decididas: 3,
       arquivo: path.relative(PROJECT_ROOT, path.join(td, "outbox", "propostas.md")).split(path.sep).join("/"),
     });
-    const segunda = await confirmar(td, { ator: "critico-c", executor: "agente-a", root: path.join(raiz, "tarefas") });
+    const segunda = await confirmar(td, { ator: "critico-c", executor: "agente-a", aceitar: "4", root: path.join(raiz, "tarefas") });
     assert.equal(segunda.encaminhadas.length, 1);
     assert.equal(segunda.encaminhadas[0].n, "4", "a numeracao continua global na segunda rodada");
     assert.equal(propostasPendentes(td), null);
@@ -1019,13 +1019,12 @@ test("Z-024: sem --aceitar a confirmacao para, e 'nenhuma' recusa todas explicit
   assert.deepEqual(lerPropostas(td).map((p) => p.decidido_por || null), [null, null, null], "confirmacao barrada nao carimba decisao");
   assert.equal(fs.readdirSync(path.join(raiz, "tarefas")).filter((n) => /^T-\d+/.test(n)).length, 1, "e nao cria filha nenhuma");
 
-  // `nenhuma` e a recusa explicita de todas. A oportunidade continua sendo encaminhada:
-  // ela se registra, nao se decide (OP-215), e nunca dependeu da lista de aceitas.
+  // `nenhuma` e a recusa explicita de todas, inclusive oportunidades (OP-558).
   const r = await confirmar(td, { ator: "critico-524", executor: "executor-524", aceitar: "nenhuma", root: path.join(raiz, "tarefas") });
   assert.equal(r.criadas.length, 0);
-  assert.deepEqual(r.recusadas.map((x) => x.n), ["1", "2"]);
+  assert.deepEqual(r.recusadas.map((x) => x.n), ["1", "2", "3"]);
   assert.ok(r.recusadas.every((x) => /--aceitar nenhuma/.test(x.motivo)));
-  assert.equal(r.encaminhadas.length, 1, "a oportunidade nao e recusada por 'nenhuma'");
+  assert.equal(r.encaminhadas.length, 0, "nenhuma proposta foi selecionada");
   assert.equal(propostasPendentes(td), null, "recusar todas fecha a porta, como decidir fecha");
 });
 
@@ -1052,7 +1051,7 @@ test("OP-067: campo '- tipo:' dentro de um bloco oportunidade nao abre a fila ao
     assert.equal(p.tipo, "oportunidade", "o canal e o do cabecalho do bloco, nao o do campo");
     assert.equal(p.tipo_oportunidade, "tarefa", "a classe declarada no campo nao se perde");
 
-    const r = await confirmar(td, { ator: "critico-b", executor: "agente-a", root: path.join(raiz, "tarefas") });
+    const r = await confirmar(td, { ator: "critico-b", executor: "agente-a", aceitar: "1", root: path.join(raiz, "tarefas") });
     assert.equal(r.criadas.length, 0, "nenhuma tarefa e criada por um bloco oportunidade");
     assert.match(r.encaminhadas.find((x) => x.n === "1").motivo, /oportunidades\.js criar/);
   } finally {
@@ -1109,7 +1108,7 @@ test("OP-291: classe do defeito viaja da proposta ao comando de encaminhamento",
     "- tipo: defeito", "- porque: faltou decidir a classe", "",
   ].join(String.fromCharCode(10)));
 
-  const r = await confirmar(td, { ator: "critico-291", executor: "executor-291", root: path.join(raiz, "tarefas") });
+  const r = await confirmar(td, { ator: "critico-291", executor: "executor-291", aceitar: "1,2", root: path.join(raiz, "tarefas") });
   assert.match(r.encaminhadas.find((x) => x.n === "1").motivo, /oportunidades\.js criar --tipo defeito --classe regressao/);
   assert.match(r.recusadas.find((x) => x.n === "2").motivo, /acrescente.*'- classe: nao-classificada'/);
 });
@@ -1177,7 +1176,7 @@ test("OP-309 OP-310 OP-325: errata distingue programa, teto e contagem sem reesc
   assert.match(t088, /encerra conjuntamente `OP-309`, `OP-310` e `OP-325`/);
 });
 
-test("OP-215: oportunidade encaminhada nao vira recusa nem depende do filtro de tarefas", async (t) => {
+test("OP-215 e OP-558: oportunidade selecionada e encaminhada; nao selecionada e recusada", async (t) => {
   const raiz = temporaryRoot(t), td = path.join(raiz, "tarefas", "T-215");
   iniciar(td, { data: "2026-08-25" });
   fs.appendFileSync(path.join(td, "outbox", "propostas.md"), [
@@ -1186,7 +1185,7 @@ test("OP-215: oportunidade encaminhada nao vira recusa nem depende do filtro de 
     "### oportunidade: achado que precisa de registro", "- tipo: registro", "- porque: nao perder o achado", "",
   ].join(String.fromCharCode(10)));
 
-  const r = await confirmar(td, { ator: "critico-215", executor: "executor-215", aceitar: "1", root: path.join(raiz, "tarefas") });
+  const r = await confirmar(td, { ator: "critico-215", executor: "executor-215", aceitar: "1,3", root: path.join(raiz, "tarefas") });
   assert.equal(r.encaminhadas.length, 1);
   assert.equal(r.encaminhadas[0].n, "3");
   assert.equal(r.recusadas.some((x) => x.n === "3"), false);

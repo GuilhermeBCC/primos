@@ -68,4 +68,26 @@ sem a coluna que sustenta o erro publicado) e continua sendo sobre um artefato e
 
 ## Decisão
 
-<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+Aceita, bloqueada por norma fora do alcance do executor. Conferido em 2026-09-01: o
+defeito é real e a norma que o permite ainda está em vigor — `research/governanca/papeis/agente-cientifico.md`
+§9.6 ("Artefatos reprodutíveis opcionais") diz hoje, textualmente, "Saída opcional é
+autorizada, mas não é cobrada para entregar quando o experimento legitimamente não a
+produz." Não distingue entrega cujo produto é uma contagem/número de entrega qualitativa,
+então nada obriga T-133 (ou qualquer entrega numérica futura) a publicar `outbox/tabelas/`
+ou `outbox/codigo/`. Consertar isto é editar `research/governanca/papeis/agente-cientifico.md`,
+que é papel de norma e portanto do dono, não do executor.
+
+Texto proposto para o dono aplicar em §9.6, como parágrafo adicional após o `*` que
+"substitui um único nome de arquivo, nunca um diretório":
+
+> Quando o produto da entrega for uma contagem, proporção ou outro número derivado de
+> varredura sobre um corpus, a saída deixa de ser opcional: a entrega grava em
+> `outbox/tabelas/` o extrato linha a linha que sustenta cada número publicado e, se o
+> extrato foi gerado por script, o script em `outbox/codigo/`. A exigência vale só para
+> entrega com produto numérico — não amplia para toda entrega.
+
+`RC-T-133` é a medição que sustenta a proposta: quatro contagens centrais publicadas em
+prosa (§2, §2.1, §4, §6) estavam erradas e só foram pegas porque a amostra era
+determinística e reconstruível por acidente, não por exigência. O critério de morte da
+oportunidade (aplicar a três entregas quantitativas seguidas e medir achados que o
+artefato já não pegaria sozinho) só pode ser avaliado depois que a norma acima existir.

@@ -5,7 +5,7 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: residuo-de-conserto
-estado: aberta
+estado: encerrada
 origem: T-126
 papel_alvo: diretor
 criado_em: 2026-09-01
@@ -77,7 +77,24 @@ por `grep -c "isola\|coordenada a\|CTRL-A"`, que devolveu `0`.
 
 ## Decisao
 
-Aberta. Registrada pelo `revisor-integrador` (`agente-1`) na rodada de conformidade de
-`T-126`, como carregador do achado que faltava sair da pasta — **nao** como reavaliacao do
-merito, que e do `revisor-critico` e ja esta escrito em `RC-T-126`. A severidade
-`bloqueante` do achado nao foi tocada: `revisor-integrador` nao rebaixa achado critico.
+Encerrada. Conferido em 2026-09-01: o defeito de atribuição ainda estava na superfície
+canônica, `research/evidencias/brain/C-074/evidencia.md` §`Controles e ground truth`.
+
+Consertado por redação, como o achado previa (mérito matemático intacto, mérito atribuído
+ao instrumento certo): (i) o parágrafo "Controle positivo negativo, no mesmo instrumento"
+agora cita explicitamente `T-095` §9.1 (L383–L389) como onde `a` foi medida como
+aritmeticamente necessária, em vez de deixar essa leitura implícita na tabela do harness
+abaixo; (ii) a tabela e o texto do "Harness de descoberta" agora descrevem o controle pelo
+que ele é — remoção simultânea da asserção `P2` do corpus **e** do método terminal que
+declara o critério —, e um parágrafo novo nomeia explicitamente que esse controle **não**
+discrimina *"`a` é aritmeticamente necessária"* de *"cortei um elo da cadeia declarada"*
+(`RC-T-126`, achado 2, medição CTRL-A/CTRL-B).
+
+Critério de morte conferido: `node research/ferramentas/migrar.js compare-claim --claim
+C-074` continua devolvendo `ok: true`, fase `preparada` inalterada; nenhum campo `rigor`,
+`estado_epistemico` ou `originalidade` foi tocado — só prosa nas seções `Controles e
+ground truth`.
+
+Fechada por cima de `RC-T-126` (achado 2, o único que esta oportunidade cobre). Os
+achados 1, 3, 4, 5 e 6 do mesmo parecer têm dono próprio (`OP-528`, `OP-527` e outros,
+conforme a busca de duplicata acima) e ficam fora do escopo desta OP.

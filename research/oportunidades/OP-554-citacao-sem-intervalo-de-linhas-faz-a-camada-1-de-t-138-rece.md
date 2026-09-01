@@ -5,7 +5,7 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: conclusao-alem-da-amostra
-estado: aberta
+estado: encerrada
 origem: T-138 (RC-T-138 achado 1, bloqueante, agente-2)
 papel_alvo: agente-cientifico
 criado_em: 2026-09-01
@@ -87,4 +87,25 @@ de um padrão já em `OP-527`/`OP-534`/`OP-538`, e 2, 3 e 4 não são bloqueante
 
 ## Decisão
 
-<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+Encerrada. Conferido em 2026-09-01: `research/ferramentas/harness/motor.py` já trazia o
+conserto (commit anterior, autocommit `2026-09-01 12:13:52`, sem OP fechada nem histórico
+associado — provável trabalho de agente anterior interrompido). `conferir_citacoes`
+(`motor.py:487`) agora acumula `sem_intervalo` com `{"metodo", "caminho"}` para toda
+citação sem `#Lini-Lfim`, e `main` publica o campo tanto no `stdout` (linha `citacoes`,
+"N citacao(oes) sem #L (ARQUIVO INTEIRO como corpus, camada 1 nao confia)") quanto em
+`resumo.json` → `citacoes.sem_intervalo`. Não muda o que é recusado — âncora larga
+continua aceita, decisão de escopo separada, como o próprio achado pedia.
+
+Verificado nos dois sentidos do critério de morte, rodando `motor.py` com um caso cuja
+citação é `citation:research/migracao/propriedade.md` (sem `#L`) e o efeito é a fórmula
+inventada de `RC-T-126` (`P1: a forma fechada e [p^2 - 999p + 7 + 13a^2]/1000`):
+`resumo.json.citacoes.sem_intervalo` trouxe `[{"metodo": "m1", "caminho":
+"research/migracao/propriedade.md"}]` e o `stdout` nomeou a âncora larga. Repetindo o
+mesmo caso com `citation:research/migracao/propriedade.md#L1-L713` (intervalo cobrindo o
+arquivo inteiro), `sem_intervalo` voltou vazio (`[]`) e o `stdout` não mencionou âncora
+larga — o conserto não marca citação que traz `#L`.
+
+Fechada por cima de `RC-T-138` (achado 1, bloqueante): os achados 2, 3 e 4 do mesmo
+parecer (substring sem fronteira de dígito, normalização de milhar unidirecional,
+equivalência decimal/milhar não declarada) são `maior`/`menor`, escopo distinto do achado
+1 e não fazem parte desta oportunidade — seguem sem dono na fila.

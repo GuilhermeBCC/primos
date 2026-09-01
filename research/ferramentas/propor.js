@@ -331,12 +331,12 @@ async function confirmarUmaVez(taskDir, options = {}) {
   // exigida quando ha proposta de tarefa pendente, e `nenhuma` recusa todas explicitamente.
   const aceitarBruto = String(options.aceitar ?? "").trim();
   const aceitas = new Set(aceitarBruto.split(",").map((s) => s.trim()).filter(Boolean));
-  const temTarefaPendente = pendentes.some((i) => propostas[i].tipo === "tarefa");
-  if (temTarefaPendente) {
+  const temPropostaSelecionavelPendente = pendentes.some((i) => ["tarefa", "oportunidade"].includes(propostas[i].tipo));
+  if (temPropostaSelecionavelPendente) {
     // O parser de CLI grava "true" quando a flag vem sem valor. Aceitar isso silenciosamente
     // recusaria tudo por acidente, que e o mesmo defeito com o sinal trocado.
     if (!aceitarBruto || aceitarBruto === "true") {
-      throw new Error("--aceitar obrigatorio quando ha proposta de tarefa pendente: informe as escolhidas (ex.: --aceitar 1,3) ou '--aceitar nenhuma' para recusar todas. Omitir a flag nao aceita mais tudo (Z-024).");
+      throw new Error("--aceitar obrigatorio quando ha proposta de tarefa ou oportunidade pendente: informe as escolhidas (ex.: --aceitar 1,3) ou '--aceitar nenhuma' para recusar todas. Omitir a flag nao aceita mais tudo (Z-024, OP-558).");
     }
     if (aceitas.has("nenhuma") && aceitas.size > 1) {
       throw new Error("'--aceitar nenhuma' recusa todas e nao se combina com numeros; escolha uma das duas formas.");
@@ -348,10 +348,14 @@ async function confirmarUmaVez(taskDir, options = {}) {
   for (const [i, p] of propostas.entries()) {
     if (atoresDaDecisao[i]) continue;
     const marca = String(i + 1);
-    // OP-215: oportunidade se REGISTRA, nao se decide. Ela usa o alocador canonico em outro
-    // comando, mas isso e encaminhamento aceito -- nunca "recusada" nem dependente da lista
-    // de tarefas escolhidas em `--aceitar`.
+    // OP-558: o revisor confirma OU recusa cada proposta, inclusive oportunidade. OP-215
+    // continua valendo para a selecionada: ela usa o alocador canonico em outro comando e
+    // sai como `encaminhada`, nunca como tarefa criada nem como recusa.
     if (p.tipo === "oportunidade") {
+      if (aceitas.size && !aceitas.has(marca)) {
+        resultado.recusadas.push({ n: marca, titulo: p.titulo, motivo: recusaTodas ? "recusada por '--aceitar nenhuma'" : "nao selecionada pelo revisor" });
+        continue;
+      }
       if (p.tipo_oportunidade === "defeito" && !p.classe) {
         resultado.recusadas.push({
           n: marca,

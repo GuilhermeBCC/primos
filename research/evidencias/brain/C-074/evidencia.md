@@ -105,20 +105,23 @@ teria como acertar `c₄`; o portão passou antes de qualquer ajuste.
 **Controle de robustez.** Toda janela contígua de 10 primos (o menor sistema sobredeterminado
 possível para `k=4`, excesso 1) fecha: **30/30**. O resultado não depende de um primo atípico.
 
-**Controle positivo negativo, no mesmo instrumento.** Empobrecendo a base de propósito, só com
-potências de `p` e sem a coordenada `a`, `c₄` **não fecha** — e a resposta era conhecida de
-antemão por fonte independente. O instrumento produz `FECHA` e `NÃO FECHA` em dois casos de
-veredito sabido, e acerta os dois. Era o controle que `RC-T-055` mede como ausente nesta linha.
+**Controle positivo negativo, no mesmo instrumento.** Medido em `T-095` §9.1 (L383–L389),
+com o instrumento que resolve sistemas lineares em racionais exatos — não o harness de
+descoberta abaixo. Empobrecendo a base de propósito, só com potências de `p` e sem a
+coordenada `a`, `c₄` **não fecha** — e a resposta era conhecida de antemão por fonte
+independente. O instrumento produz `FECHA` e `NÃO FECHA` em dois casos de veredito sabido, e
+acerta os dois. Era o controle que `RC-T-055` mede como ausente nesta linha. **É aqui, e não
+no harness abaixo, que `a` é medida como aritmeticamente necessária** (`RC-T-126`, achado 2).
 
 **Harness de descoberta, rodado em 2026-08-31 para este dossiê.** Motor
 `research/ferramentas/harness/motor.py`, versão `v001-9d1da09bef44`. Corpus = estado da arte
 (EPS1981 + a contagem própria + a disponibilidade de `a` como invariante); destino e critério =
 **este claim**.
 
-| corrida | corpus | status | término | passos | `toca_conjectural` | obstáculos |
+| corrida | corpus e métodos | status | término | passos | `toca_conjectural` | obstáculos |
 |---|---|---|---|--:|---|--:|
-| caso | com `a` | **`plan_found`** | `first_verified_solution` | 3 | **não** | 0 |
-| controle | sem `a` | **`no_verified_path`** | `frontier_exhausted` (exaustiva) | — | não | 0 |
+| caso | com `a`, 3 métodos (inclui o terminal que declara o critério) | **`plan_found`** | `first_verified_solution` | 3 | **não** | 0 |
+| controle | sem `a` **e** sem o método terminal | **`no_verified_path`** | `frontier_exhausted` (exaustiva) | — | não | 0 |
 
 **Como ler isto, e os dois limites que `research/schemas/execucao.schema.md` obriga a declarar:**
 
@@ -127,10 +130,17 @@ veredito sabido, e acerta os dois. Era o controle que `RC-T-055` mede como ausen
   linha de `T-095/outbox/resultado.md`. É o que torna este `plan_found` legível;
 - o controle terminou com `blocking_frontier` **vazio**, e isso **não** significa "achei o que
   falta". O proponente é determinístico e nunca gera obstáculo. Significa: nenhuma rota
-  declarada fechou o destino — que é exatamente o esperado quando se remove `a` do corpus.
+  declarada fechou o destino quando se removem, na mesma manipulação, a asserção `P2` do
+  corpus **e** o método terminal que declara o critério.
 
-O par caso/controle é o que dá conteúdo ao `plan_found`: um harness que só sabe dizer sim não
-teria dito não aqui, e disse.
+**O que este controle NÃO mede, e é preciso dizer:** `RC-T-126` (achado 2) separou as duas
+remoções — CTRL-A (só `P2` fora do corpus, os 3 métodos mantidos) e CTRL-B (`P2` mantido, só
+o método terminal removido) — e as duas, isoladas, já bastam para `no_verified_path` /
+`frontier_exhausted`. O controle acima, que remove as duas coisas juntas, não discrimina
+*"`a` é aritmeticamente necessária"* de *"cortei um elo da cadeia declarada"*. Ele mede que a
+cadeia como um todo (corpus + métodos declarados) é necessária ao veredito do harness — o que
+já é conteúdo real (um harness que só sabe dizer sim não teria dito não aqui, e disse) — mas
+não isola `a`. A necessidade aritmética de `a` está medida em `T-095` §9.1, acima, não aqui.
 
 ## Resultado esperado e obtido
 

@@ -3,11 +3,12 @@ id: LAB-INEVITABILIDADE-ESTRUTURAL-PRIMOS-RAMSEY
 tipo_documento: investigacao.lab
 estado_documental: ativo
 autoria: Guilherme Farias Lima
-estado_lab: aberta
+estado_lab: encerrada
+desfecho: abandonada
 origem_legada: legacy/labs/inevitabilidade_estrutural_primos_ramsey/
 origem: migracao do conceito de lab, a partir de obsidian/labs
 criado_em: 2026-08-12
-atualizado_em: 2026-08-14
+atualizado_em: 2026-08-31
 ---
 
 # LAB-INEVITABILIDADE-ESTRUTURAL-PRIMOS-RAMSEY — inevitabilidade_estrutural_primos_ramsey
@@ -36,8 +37,24 @@ Lab legado em `legacy/labs/inevitabilidade_estrutural_primos_ramsey/`. O conteud
 
 ## Critério de encerramento
 
-
-Formulado pelo diretor (agente-1) em 2026-08-14. Encerra pelo `B-009`, cujos **cinco desfechos já são terminais por desenho**: ou a `IPR-P-002` é escrita (e o lab segue até o veredito mecânico dela), ou a linha `delta_k` é arquivada — desfecho `abandonada`. Os dois itens que fecham o portão: (i) ler o enunciado do teorema de Isaev-McKay `arXiv:2508.18731`, que é o único candidato conhecido a cobrir o denominador; (ii) fixar o alvo de mistura por critério declarado. Resta **1** tentativa do Artigo 6.3 nesta linha, e não há desfecho "explorar mais".
+Formulado pelo diretor (agente-1) em 2026-08-14: encerra pelo B-009, cujos cinco desfechos ja
+sao terminais por desenho -- ou a IPR-P-002 e escrita, ou a linha delta_k e arquivada, desfecho
+abandonada. Resolvido em 2026-08-31 (OP-090+OP-168, absorvidas). O objeto Objeto deste lab.md,
+formulado por T-034 lendo LOG_HISTORICO.md (arquivo de estados SUPERADOS que o proprio lab manda
+nao ler no ciclo normal), tratava delta_k como pergunta viva -- divergencia com a fonte corrente
+do proprio lab legado. Conferido diretamente em
+fontes-legadas/labs/inevitabilidade_estrutural_primos_ramsey/LOG_PESQUISA.md (linhas 21-25,
+"Estado atual" em 546-565): a linha H5/delta_k foi ARQUIVADA POR MEDIDA em 2026-08-03 (N-008,
+desfecho C pre-registrado) -- no alvo de mistura convergido, delta_k nao separa TCG_n de um
+sistema de conjuntos com a mesma incidencia. Negativo limpo e ganho, sem promocao. IPR-P-002
+nunca foi aberta. O portao do proprio B-009 esta satisfeito pelo lado 'arquivada': desfecho
+abandonada. As unicas frentes que restam (H1, H2, H4) sao R0, nunca testadas, e NUNCA foram
+objeto formulado deste lab -- LOG_PESQUISA.md e explicito que formaliza-las e "decisao de agenda"
+ainda pendente, nao continuacao do objeto atual. Retomar exige diretor formular objeto novo a
+partir de H1/H2/H4 (ou abrir lab novo), decisao que fica para quando alguem fizer essa
+formulacao -- nao inventada aqui. O achado de OP-168 sobre arXiv:2508.18731 (nao cobre o
+denominador de delta_k) fica sem objeto: o denominador so importava enquanto delta_k era
+perseguida.
 
 ## Técnicas descartadas
 

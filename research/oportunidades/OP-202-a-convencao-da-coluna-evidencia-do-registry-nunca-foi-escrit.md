@@ -4,13 +4,13 @@ tipo_documento: investigacao.oportunidade
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: registro
-estado: aberta
+estado: encerrada
 origem: RC-T-049 (parecer bloqueante de agente-2 sobre RES-T-049)
 papel_alvo: curador
 criado_em: 2026-08-19
 medido_em:
   - research/tarefas/T-049/bundle/arquivos/legacy/brain/REGISTRY.md@6b62cde389b4
-atualizado_em: 2026-08-19
+atualizado_em: 2026-08-31
 ---
 
 # OP-202 — a convencao da coluna Evidencia do REGISTRY nunca foi escrita: nas quatro linhas nao-aprovadas (C-004, C-012, C-034, C-046) ela carrega a evidencia do status e nao suporte ao claim, e nas aprovadas carrega suporte

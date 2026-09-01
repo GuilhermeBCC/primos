@@ -38,7 +38,14 @@ como está escrita — se ela não se sustenta escrita, não vai se sustentar ex
    vacuidade**: acima de qual probabilidade de sucesso sob o nulo o critério de aceitação perde
    poder discriminante. Se a probabilidade já for conhecida e exceder o limiar, não crie a tarefa.
 2. **Existe critério de morte?** Qual medição faria esta tarefa falhar? Se nenhuma faria, não
-   é tarefa — é opinião com cronograma.
+   é tarefa — é opinião com cronograma. Quando o objeto da tarefa é um claim (`C-NNN`) cujo
+   acervo já o declara em estado disputado — retratado em algum sítio (`REGISTRY`, resumo,
+   parecer) sem registro correspondente no ledger de retratações —, não escreva um critério
+   binário que só preveja "substitui" ou "convive": nomeie também a saída "claim retratado
+   sem registro no ledger" como terceiro desfecho possível. Um critério com só as duas
+   primeiras saídas não tem onde pousar quando a medição encontra o terceiro estado, e a
+   tarefa produz relatório sobre um objeto que o próprio critério não sabia que existia
+   (`OP-201`, medido em `T-049`).
 3. **O artefato existe ou é produzível?** Tarefa que depende de dado que ninguém tem produz
    relatório sobre a ausência do dado.
 4. **É duplicata?** Busque na fila e nas tarefas concluídas. Duplicata é o modo mais comum de

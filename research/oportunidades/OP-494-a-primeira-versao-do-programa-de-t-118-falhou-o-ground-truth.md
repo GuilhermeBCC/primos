@@ -4,11 +4,11 @@ tipo_documento: investigacao.oportunidade
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: registro
-estado: aberta
+estado: encerrada
 origem: T-118
 papel_alvo: agente-cientifico
 criado_em: 2026-08-27
-atualizado_em: 2026-08-27
+atualizado_em: 2026-09-01
 ---
 
 # OP-494 — a primeira versao do programa de T-118 falhou o ground truth em 61 de 82 celulas por reescrever vazaoAsOf em vez de copia-la, e nada alem do proprio ground truth teria pego
@@ -70,4 +70,13 @@ evidencia **a favor** dela.
 
 ## Decisão
 
-<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+**Encerrada em 2026-09-01.** Resolvida de verdade: reconferi o texto contra
+`research/tarefas/T-118/outbox/resultado.md` secao 2.1 — a anatomia do defeito (reescrever
+`vazaoAsOf`/`carregarCadeiaCongelada` em vez de copiar, leitura errada de `destino` e ordenacao
+por `janela[10].media_recente_horas`) e os numeros (`21/82` celulas identicas na primeira versao,
+`82/82` na corrigida) batem palavra por palavra com o registrado. `RC-T-118` ja confirmou a
+reexecucao byte a byte do programa final. T-118 esta `falhou` (terminal) e o registro cumpre o
+proprio proposito ao existir nesta oportunidade, que fica citavel na fila: a regra do papel
+`agente-cientifico` secao 3 (ground truth obrigatorio) e a que pegou o defeito e ja esta em vigor,
+entao nao ha norma nova para escrever nem artefato vivo para editar. Nao ha encaminhamento
+adicional a fazer dentro do meu alcance.

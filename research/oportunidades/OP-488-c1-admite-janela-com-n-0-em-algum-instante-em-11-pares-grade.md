@@ -5,11 +5,11 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: divergencia-nao-comparada
-estado: aberta
+estado: aceita
 origem: T-116
 papel_alvo: agente-cientifico
 criado_em: 2026-08-27
-atualizado_em: 2026-08-27
+atualizado_em: 2026-09-01
 ---
 
 # OP-488 — C1 admite janela com n = 0 em algum instante em 11 pares (grade, W) de 7 das 25 grades: OP-450 reproduzida no filtro de sentido OPOSTO, e a causa e o estimador mediana, nao o sentido do limiar
@@ -88,4 +88,13 @@ Nao encontrei na fila oportunidade cujo objeto seja o **estimador** de `C1`.
 
 ## Decisão
 
-<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+**Aceita em 2026-09-01, bloqueada.** Achado correto e confirmado — o defeito e do estimador
+(mediana sobre `n(W,t)`), nao do sentido do limiar, e nenhuma tarefa derivada existente cobre
+isso: `T-119` varre o **valor** do piso, nao o **estimador**. O conserto exige escolher entre
+tres candidatos que a propria oportunidade lista sem recomendar nenhum ("essa decisao nao pode
+ser tomada depois de ver estes dados — e de arquitetura, nao de replay"), e o objeto a mudar
+(a definicao de `C1` em `RES-T-106` secao 1.4) vive em entregas de tarefas terminais
+(`T-106`/`T-116` concluidas), imutaveis por construcao. Nao e decisao de quem executa fila de
+oportunidades: fica para uma tarefa do `agente-cientifico` (papel_alvo ja declarado) decidir o
+estimador e medir se ele preserva a monotonia de prefixo, conforme o criterio de morte proprio da
+oportunidade.

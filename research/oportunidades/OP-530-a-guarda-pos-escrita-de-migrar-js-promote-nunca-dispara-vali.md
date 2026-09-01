@@ -5,11 +5,11 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: residuo-de-conserto
-estado: aberta
+estado: encerrada
 origem: RC-T-128, achado 1, reproduzido em raiz temporaria
 papel_alvo: agente-cientifico
 criado_em: 2026-08-31
-atualizado_em: 2026-08-31
+atualizado_em: 2026-09-01
 ---
 
 # OP-530 — a guarda pos-escrita de migrar.js promote nunca dispara: validateResearch RETORNA o veredito e o retorno e descartado, entao promocao que deixa o repositorio invalido nao e desfeita
@@ -65,4 +65,23 @@ mais importantes do comando nao tem teste nenhum. O achado 2 de `RC-T-128` trata
 
 ## Decisão
 
-<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+**Encerrada em 2026-09-01.** Conserto real, de verdade consertado no código: `research/ferramentas/migrar.js:322-328`
+agora captura o retorno de `validateResearch(projectRoot)` em `r` e lança
+`if (!r.ok) throw new Error(r.issues.slice(0, 5).join("; "))` dentro do `try` que já existia — exatamente o
+"menor conserto" que o achado 1 de `RC-T-128` descreveu. O `catch` que desfaz a escrita (`atomicWrite(ownershipPath, antes)`)
+e devolve `PROMOCAO_INVALIDA` agora é alcançável de verdade quando o validador reprova.
+
+O teste que faltava (citado pelo próprio achado como o custo maior que o conserto) foi escrito em
+`research/testes/nucleo.test.js`, no teste `"promover transfere as DUAS colunas e recusa nos quatro portoes"`: a
+fixture da raiz temporária foi corrigida para passar de verdade por `validateResearch` (origem legada real com
+hash correto, histórico companheiro para `propriedade.md`/dossiê/parecer, `tipo_documento` válido), e uma nova
+entidade `TST-003` é promovida com um dossiê deliberadamente sem histórico companheiro para induzir reprovação real
+do validador depois que a entidade sai de `FASES_ISENTAS`. O teste confirma `PROMOCAO_INVALIDA` e que a linha de
+`propriedade.md` volta a `preparada`/`obsidian`. Rodando os testes ANTES do conserto (com o `catch` original) esse
+mesmo teste falha com a promoção sendo aceita indevidamente — confirmando que a fixture de fato exercita o defeito
+descrito.
+
+Encerrada por cima do parecer bloqueante `RC-T-128` (`--mesmo-com-parecer true`): esta OP tem por origem
+explicitamente só o achado 1 desse parecer, que está consertado e testado. Os achados 2 (cobertura do portão 2),
+3 (alvo em faixa no portão 3), 4 (família de entidade não comparável) e 5 (falha de histórico engolida) continuam
+em aberto no parecer e não são objeto desta OP — seguem para quem for reavaliar `RC-T-128`/`T-128`.

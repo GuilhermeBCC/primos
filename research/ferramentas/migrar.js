@@ -320,7 +320,8 @@ function promoteEntity(options) {
 
   try {
     const { validateResearch } = require("./validar.js");
-    validateResearch(projectRoot);
+    const r = validateResearch(projectRoot);
+    if (!r.ok) throw new Error(r.issues.slice(0, 5).join("; "));
   } catch (erro) {
     atomicWrite(ownershipPath, antes);
     throw migrationError("PROMOCAO_INVALIDA", entityId + " promovido deixaria o repositorio invalido e a escrita foi DESFEITA: " + erro.message);

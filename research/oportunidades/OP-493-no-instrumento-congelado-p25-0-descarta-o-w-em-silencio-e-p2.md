@@ -5,11 +5,11 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: divergencia-nao-comparada
-estado: aberta
+estado: aceita
 origem: T-118
 papel_alvo: agente-cientifico
 criado_em: 2026-08-27
-atualizado_em: 2026-08-27
+atualizado_em: 2026-09-01
 ---
 
 # OP-493 — no instrumento congelado p25=0 descarta o W em silencio e p25=0,1 faz dele o argmax: a distancia entre ser ignorado e ser escolhido e um decimo de hora
@@ -66,4 +66,12 @@ decide qual tratamento de `p25 = 0` e o correto.
 
 ## Decisão
 
-<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+**Aceita em 2026-09-01, bloqueada.** Achado correto e confirmado (a propria oportunidade
+declara ser passivo, sem numero errado hoje). O que falta e uma decisao normativa entre dois
+tratamentos defensaveis e opostos para `p25 = 0` (`Infinity` como "dispersao infinita, logo o
+maior" versus "indefinido, logo fora") — a propria oportunidade classifica isso como "medio para
+decidir... e normativo e nao e medicao", explicitamente fora de medicao/replay. `T-120`, a tarefa
+que mudaria a fronteira ao afinar a resolucao de `horas()`, esta `devolvida` e tem papel e lease
+proprios; nao e decisao nem escrita de quem executa fila de oportunidades. Fica para o
+`agente-cientifico` (papel_alvo ja declarado) que retomar `T-120` decidir o tratamento antes de
+afinar a resolucao, conforme o criterio de morte proprio da oportunidade.

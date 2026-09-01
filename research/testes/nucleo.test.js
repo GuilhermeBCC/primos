@@ -4,7 +4,7 @@
 // estado_documental: ativo
 // autoria: Guilherme Farias Lima
 // criado_em: 2026-08-04
-// atualizado_em: 2026-08-28
+// atualizado_em: 2026-09-01
 "use strict";
 
 const assert = require("node:assert/strict");
@@ -137,8 +137,10 @@ test("criterio de encerramento nao declara coincidencia enquanto qualquer camada
   assert.doesNotMatch(renderIndex(grafo(0, 3, 0)), COINCIDE, "so_research>0 diverge: era este o regime que mentia");
   assert.doesNotMatch(renderIndex(grafo(4, 3, 0)), COINCIDE, "as duas divergem");
   assert.match(renderIndex(grafo(0, 0, 12)), COINCIDE, "sem divergencia, a coincidencia de enumeracao e verdadeira");
-  // A segunda metade do criterio e contada do manifesto, nao afirmada em prosa fixa.
-  assert.match(renderIndex(grafo(0, 0, 12)), /12 das 630 entidades do manifesto estao em `migrada`/);
+  // A segunda metade publica a CONDICAO restante, nao o estado parcial como se bastasse.
+  assert.match(renderIndex(grafo(0, 0, 12)), /pode cair quando as 618 entidades restantes alcancarem a fase `migrada`/);
+  assert.match(renderIndex(grafo(0, 0, 629)), /pode cair quando a entidade restante alcancar a fase `migrada`/);
+  assert.doesNotMatch(renderIndex(grafo(0, 0, 629)), /pode cair quando 629 das 630 entidades/);
   assert.match(renderIndex(grafo(0, 0, 630)), /todas as entidades estao em/);
   assert.match(renderIndex(grafo(10, 0, 0)), /nenhuma das 630 entidades do manifesto alcancou a fase `migrada`/);
 });
@@ -351,23 +353,54 @@ test("promover transfere as DUAS colunas e recusa nos quatro portoes", () => {
   // `preparada`. O que este teste protege nao e o caminho feliz — e as RECUSAS, porque um
   // comando de promocao sem portao e pior que promover a mao: parece conferido.
   const { promoteEntity } = require("../ferramentas/migrar.js");
+  const { createHistory } = require("../ferramentas/historico.js");
+  const crypto = require("node:crypto");
   const root = fs.mkdtempSync(path.join(os.tmpdir(), "research-promote-"));
+
+  // Origem legada REAL: `validateOwnership` confere que o arquivo existe e que o hash
+  // registrado bate com o conteudo, entao um placeholder de hash fixo nao sobrevive a
+  // `validateResearch` rodando de verdade (OP-530: antes o retorno era descartado e isso
+  // nunca era testado).
+  fs.mkdirSync(path.join(root, "fontes-legadas"), { recursive: true });
+  fs.writeFileSync(path.join(root, "fontes-legadas", "x.md"), "conteudo legado de teste\n", "utf8");
+  const hashLegado = crypto.createHash("sha256").update(fs.readFileSync(path.join(root, "fontes-legadas", "x.md"))).digest("hex");
+
   const linha = (ent, origem, fase, destino) =>
-    `| ${ent} | ${origem} | ${destino} | ${fase} | fontes-legadas/x.md | ${"0".repeat(64)} | 2026-08-31T00:00:00Z |`;
+    `| ${ent} | ${origem} | ${destino} | ${fase} | fontes-legadas/x.md | ${hashLegado} | 2026-08-31T00:00:00Z |`;
   const manifesto = (linhas) => [
     "---", "id: propriedade:test", "tipo_documento: governanca.protocolo", "estado_documental: ativo",
     "autoria: Guilherme Farias Lima", "criado_em: 2026-08-31", "atualizado_em: 2026-08-31", "---", "",
     "| Entidade | Origem atual | Destino | Fase | Origem legada | Hash legado | Atualizado em |",
     "|---|---|---|---|---|---|---|", ...linhas, "", "## Regras da tabela", "", "Teste.", "",
   ].join(String.fromCharCode(10));
+  const propriedadePath = path.join(root, "research", "migracao", "propriedade.md");
+  let propriedadeHistoriada = false;
   const escrever = (linhas) => {
     fs.mkdirSync(path.join(root, "research", "migracao"), { recursive: true });
-    fs.writeFileSync(path.join(root, "research", "migracao", "propriedade.md"), manifesto(linhas), "utf8");
+    fs.writeFileSync(propriedadePath, manifesto(linhas), "utf8");
+    // Companheiro de historico criado uma vez so: digest desatualizado depois de reescritas
+    // subsequentes e apenas WARNING em `validar.js` (nao derruba `ok`), o que importa para
+    // `validateResearch` e o par existir.
+    if (!propriedadeHistoriada) {
+      createHistory(propriedadePath, { motivo: "manifesto de teste para exercitar as guardas de promocao", papel: "arquiteto", origem: "nucleo.test.js", root });
+      propriedadeHistoriada = true;
+    }
   };
-  const dossie = (ent) => {
+  // `historia: false` cria o dossie SEM historico companheiro: usado no teste da guarda de
+  // pos-escrita (PROMOCAO_INVALIDA) para induzir uma reprovacao real do validador depois que
+  // a entidade sai de `FASES_ISENTAS`.
+  const dossie = (ent, { historia = true } = {}) => {
     const dir = path.join(root, "research", "evidencias", "brain", ent);
     fs.mkdirSync(dir, { recursive: true });
-    fs.writeFileSync(path.join(dir, "evidencia.md"), "---" + String.fromCharCode(10) + "id: EVD-" + ent + String.fromCharCode(10) + "---" + String.fromCharCode(10), "utf8");
+    const alvo = path.join(dir, "evidencia.md");
+    fs.writeFileSync(alvo, [
+      "---", "id: EVD-" + ent, "tipo_documento: evidencia.saida_bruta", "estado_documental: ativo",
+      "autoria: Guilherme Farias Lima", "criado_em: 2026-08-31", "atualizado_em: 2026-08-31", "---",
+      "", "# EVD-" + ent, "",
+    ].join(String.fromCharCode(10)), "utf8");
+    if (historia && !fs.existsSync(alvo.slice(0, -3) + ".log.md")) {
+      createHistory(alvo, { motivo: "dossie de teste para exercitar as guardas de promocao", papel: "arquiteto", origem: "nucleo.test.js", root });
+    }
     return `research/evidencias/brain/${ent}/evidencia.md`;
   };
   const argsOk = { projectRoot: root, ator: "arquiteto", motivo: "causa declarada com mais de trinta caracteres para passar na guarda" };
@@ -395,11 +428,13 @@ test("promover transfere as DUAS colunas e recusa nos quatro portoes", () => {
     // --- portao 3: parecer bloqueante aberto contra a entidade
     const revisoes = path.join(root, "research", "revisoes");
     fs.mkdirSync(revisoes, { recursive: true });
-    fs.writeFileSync(path.join(revisoes, "RC-TST-001-teste.md"), [
+    const rcPath = path.join(revisoes, "RC-TST-001-teste.md");
+    fs.writeFileSync(rcPath, [
       "---", "id: RC-TST-001", "tipo_documento: avaliacao.revisao_critica", "estado_documental: ativo",
       "autoria: Guilherme Farias Lima", "alvo_entidade: TST-001", "severidade: bloqueante", "estado: aberta",
       "criado_em: 2026-08-31", "atualizado_em: 2026-08-31", "---", "", "# RC-TST-001", "",
     ].join(String.fromCharCode(10)), "utf8");
+    createHistory(rcPath, { motivo: "parecer de teste para exercitar o portao 3 de promocao", papel: "arquiteto", origem: "nucleo.test.js", root });
     assert.throws(() => promoteEntity({ ...argsOk, entityId: "TST-001" }), (e) => e.code === "PARECER_BLOQUEANTE_ABERTO");
 
     // --- caminho feliz, com o parecer resolvido: AS DUAS colunas mudam juntas
@@ -418,6 +453,21 @@ test("promover transfere as DUAS colunas e recusa nos quatro portoes", () => {
     assert.match(alvo, /\| migrada \|/, "a fase tem de virar migrada");
     assert.match(alvo, /\| research \|/, "origem_atual tem de virar research junto: propriedade.js exige o par");
     assert.doesNotMatch(alvo, /obsidian/, "deixar origem_atual em obsidian com fase migrada derruba o validador");
+
+    // --- guarda POS-escrita (OP-530): promocao que o validador reprova tem de ser DESFEITA.
+    // TST-003 sai de `preparada` promovivel, mas o dossie nao tem historico companheiro —
+    // ao sair de `FASES_ISENTAS` isso vira reprovacao real de `validateResearch`. Antes do
+    // conserto de OP-530 o retorno de `validateResearch` era descartado e este cenario
+    // gravava `migrada` mesmo com o repositorio invalido.
+    escrever([
+      linha("TST-001", "research", "migrada", "research/evidencias/brain/TST-001/evidencia.md"),
+      linha("TST-003", "obsidian", "preparada", dossie("TST-003", { historia: false })),
+    ]);
+    assert.throws(() => promoteEntity({ ...argsOk, entityId: "TST-003" }), (e) => e.code === "PROMOCAO_INVALIDA");
+    const posGuarda = fs.readFileSync(path.join(root, "research", "migracao", "propriedade.md"), "utf8");
+    const linhaTst003 = posGuarda.split(String.fromCharCode(10)).find((l) => l.includes("TST-003"));
+    assert.match(linhaTst003, /\| preparada \|/, "reprovado pelo validador, TST-003 tem de VOLTAR a preparada");
+    assert.match(linhaTst003, /\| obsidian \|/, "a escrita desfeita tem de restaurar origem_atual tambem");
   } finally {
     fs.rmSync(root, { recursive: true, force: true });
   }

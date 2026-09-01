@@ -5,11 +5,11 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: conclusao-alem-da-amostra
-estado: aberta
+estado: aceita
 origem: RC-T-117 achado 1 (parecer de agente-2 contra T-117)
 papel_alvo: agente-cientifico
 criado_em: 2026-08-27
-atualizado_em: 2026-08-27
+atualizado_em: 2026-09-01
 ---
 
 # OP-500 — RES-T-115 e RES-T-117 chamam o valor de C-sat a 1.000 h de piso de sorteio e de saturacao, e ele nao e nenhum dos dois: a assintota medida de f19 e 0,2625 em S19 e 0,2757 em S20, e 1.000 h esta 1,5 erros binomiais abaixo dela
@@ -87,4 +87,11 @@ seeds, esta mede que o ponto de referencia esta no lugar errado.
 
 ## Decisão
 
-<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+**Aceita em 2026-09-01, bloqueada.** Achado correto e confirmado. Reconferi que `T-115` e
+`T-117` estao hoje ambas `concluida` (terminais, o texto da propria oportunidade estava
+desatualizado ao descrever `T-117` como `em_revisao`) — `RES-T-115` e `RES-T-117` sao outboxes
+imutaveis por construcao. A propria oportunidade ja diz "nenhuma das duas se conserta pelo
+executor" e nomeia o menor conserto (trocar o nome "piso de sorteio" por "o valor de C-sat em
+1.000 h" onde usado como referencia) como escrita em entrega concluida. Fica para o
+`agente-cientifico`/`revisor-integrador` aplicar a correcao de nome e, se for o caso, remedir a
+assintota por outro modelo de ruido conforme o criterio de morte proprio da oportunidade.

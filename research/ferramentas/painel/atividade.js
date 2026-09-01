@@ -4,7 +4,7 @@
 // estado_documental: ativo
 // autoria: Guilherme Farias Lima
 // criado_em: 2026-08-26
-// atualizado_em: 2026-08-27
+// atualizado_em: 2026-09-01
 //
 // O FEED DE ATIVIDADE, montado sobre dois ledgers que o acervo JA MANTEM. Nada de estrutura
 // nova: o repositorio ja registra atividade em dois lugares append-only, e ninguem os le junto.

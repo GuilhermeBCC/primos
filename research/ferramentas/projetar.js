@@ -4,7 +4,7 @@
 // estado_documental: ativo
 // autoria: Guilherme Farias Lima
 // criado_em: 2026-08-04
-// atualizado_em: 2026-08-31
+// atualizado_em: 2026-09-01
 "use strict";
 
 const crypto = require("node:crypto");
@@ -423,6 +423,15 @@ function descreveMigracao(stats) {
   return `${stats.entidades_migradas} das ${stats.entidades_total} entidades do manifesto estao em \`migrada\``;
 }
 
+function descreveCondicaoMigracao(stats) {
+  if (!stats.entidades_total) return "o manifesto declarar ao menos uma entidade";
+  const restantes = stats.entidades_total - stats.entidades_migradas;
+  if (restantes <= 0) return "todas as entidades permanecerem em `migrada`";
+  if (restantes === stats.entidades_total) return `as ${stats.entidades_total} entidades do manifesto alcancarem a fase \`migrada\``;
+  if (restantes === 1) return "a entidade restante alcancar a fase `migrada`";
+  return `as ${restantes} entidades restantes alcancarem a fase \`migrada\``;
+}
+
 function renderIndex(graph) {
   return [
     "---",
@@ -480,7 +489,7 @@ function renderIndex(graph) {
            "> `migrada`.** As duas condicoes fecharam: a leitura do `REGISTRY` e redundante para",
            "> enumerar e pode cair.", ""]
         : ["> **As duas camadas enumeram o mesmo conjunto.** Falta so a fase: a leitura do legado",
-           `> pode cair quando ${descreveMigracao(graph.meta.stats)}.`, ""]),
+           `> pode cair quando ${descreveCondicaoMigracao(graph.meta.stats)}.`, ""]),
     ...(graph.meta.stats.claims_contested
       ? ["> Claim marcado `CONTESTADO` tem parecer bloqueante ABERTO contra ele. Isso nao muda",
          "> o estado epistemico — muda o que a barra de `AGENTS.md` §2.5 permite: a condicao 2",

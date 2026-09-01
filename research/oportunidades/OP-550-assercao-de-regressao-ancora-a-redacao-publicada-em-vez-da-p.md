@@ -5,11 +5,11 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: divergencia-nao-comparada
-estado: aberta
+estado: encerrada
 origem: T-131
 papel_alvo: revisor-critico
 criado_em: 2026-08-31
-atualizado_em: 2026-08-31
+atualizado_em: 2026-09-01
 ---
 
 # OP-550 — assercao de regressao ancora a redacao publicada em vez da propriedade que ela deve ter: nucleo.test.js afirma o literal '12 das 630 entidades do manifesto estao em migrada' dentro de uma linha cujo slot e a CONDICAO de encerramento, fixando em suite uma condicao falsa

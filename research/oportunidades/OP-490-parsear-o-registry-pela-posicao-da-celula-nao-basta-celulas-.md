@@ -5,11 +5,11 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: nao-classificada
-estado: aberta
+estado: aceita
 origem: RC-T-049-r2 (revisao critica do conserto de T-049 por agente-2)
 papel_alvo: curador
 criado_em: 2026-08-27
-atualizado_em: 2026-08-27
+atualizado_em: 2026-09-01
 ---
 
 # OP-490 — parsear o REGISTRY pela posicao da celula nao basta: celulas Claim carregam barra vertical CRUA (|Cand_k| na linha 131, |pi-li| na 169) e nao so a escapada, e o parser posicional devolve 71/9 onde o valor conferido e 72/8
@@ -107,4 +107,12 @@ research congeladas no bundle `03372e59` e na fila de oportunidades.
 
 ## Decisão
 
-<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+**Aceita em 2026-09-01, bloqueada.** Achado correto e confirmado (parser posicional erra
+`C-082`/linha 131 e `C-046`/linha 169 por barra vertical crua dentro da celula `Claim`). Os dois
+consertos concretos que a propria oportunidade lista estao fora do alcance de quem executa fila
+de oportunidades: (a) escapar a barra crua no `REGISTRY.md` e escrita em `fontes-legadas/`,
+exclusiva do dono (`PAPEIS.md` §7); (b) o parser ancorado no token de status, que a oportunidade
+descreve como o remedio barato, so dura como ferramenta persistente em
+`research/ferramentas/` — fora do alcance desta rodada, que so pode escrever instrumento
+descartavel em `research/evidencias/`. Fica para o `curador` (papel_alvo ja declarado) decidir
+entre pedir ao dono o escape no legado ou formalizar o parser como ferramenta.

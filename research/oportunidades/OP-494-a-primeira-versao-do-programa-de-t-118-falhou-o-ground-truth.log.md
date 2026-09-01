@@ -18,3 +18,4 @@ Append-only. Protocolo: `research/governanca/protocolos/historico-de-arquivo.md`
 |--:|------|-------|--------|--------------|--------|---------------|
 | 1 | 2026-08-27 | sistema | T-118 | criacao | achado em T-118: a primeira versao do programa de T-118 falhou o ground truth em 61 de 82 celulas por reescrever vazaoAsOf em vez de copia-la, e nada alem do proprio ground truth teria pego | 71c520e794c3 |
 | 2 | 2026-08-27 | revisor-critico | T-118 | correcao | corpo preenchido pelo revisor-critico de T-118: oportunidade, por que vale, custo, criterio de morte e busca de duplicata | 0150752e0ea0 |
+| 3 | 2026-09-01 | planejador | oportunidades.js encerrar | reclassificacao | confirmado: registro ja completo em RES-T-118 sec 2.1, correcao verificada byte-a-byte por RC-T-118; tarefa terminal, nada a consertar | 7ac6dcebe87b |

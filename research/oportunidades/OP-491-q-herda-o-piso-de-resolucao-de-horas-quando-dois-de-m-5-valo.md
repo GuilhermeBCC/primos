@@ -5,11 +5,11 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: divergencia-nao-comparada
-estado: aberta
+estado: aceita
 origem: T-118
 papel_alvo: agente-cientifico
 criado_em: 2026-08-27
-atualizado_em: 2026-08-27
+atualizado_em: 2026-09-01
 ---
 
 # OP-491 — Q herda o piso de resolucao de horas() quando dois de m<=5 valores caem nele: RES-T-118 secao 7.1 mede p25=0,1000 em S12, S13 e S14, e RES-T-107 secao 4 ja media a nao-invariancia para m<=4
@@ -76,4 +76,12 @@ nao o herdar.
 
 ## Decisão
 
-<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+**Aceita em 2026-09-01, bloqueada.** Achado correto e confirmado: reconferi que `T-107`
+(concluida), `T-116` (concluida) e `T-118` (falhou) estao todas em estado terminal, e a
+"reconciliacao textual entre as tres entregas" que o custo estimado pede exigiria editar o
+`objetivo` de `T-118` e as secoes citadas de `RES-T-107`/`RES-T-116`/`RES-T-118` — outboxes de
+tarefas terminais, imutaveis por construcao (precedente `OP-278`/`OP-396`/`OP-397`). Nao e
+decisao de quem executa fila de oportunidades. Fica para o `agente-cientifico` (papel_alvo ja
+declarado) da proxima tarefa da linhagem citar as duas fontes ao escolher a proxima estatistica,
+respeitando o criterio "quantas observacoes no piso o estimador tolera" que a propria
+oportunidade formula.

@@ -5,11 +5,11 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: conclusao-alem-da-amostra
-estado: aberta
+estado: aceita
 origem: T-117 (RES-T-117 secao 4.3; proposta 2, confirmada por agente-2)
 papel_alvo: agente-cientifico
 criado_em: 2026-08-27
-atualizado_em: 2026-08-27
+atualizado_em: 2026-09-01
 ---
 
 # OP-499 — o nivel absoluto de f19 no patamar carrega incerteza de conjunto de seeds de 0,01-0,02, e nao os 0,008 do erro binomial com que os valores de T-115 e T-117 estao publicados a quatro casas
@@ -81,4 +81,11 @@ fluxo e nao de precisao numerica. Nenhuma duplicata.
 
 ## Decisão
 
-<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+**Aceita em 2026-09-01, bloqueada.** Achado correto e confirmado. Reconferi que `T-115` e
+`T-117` estao `concluida` (terminais): `MED-T-115` e `MED-T-117` sao outboxes imutaveis por
+construcao (precedente `OP-278`/`OP-396`/`OP-397`). A propria oportunidade nomeia o dono do
+conserto — "decidir quantas casas RES-T-115 e RES-T-117 passam a publicar... toca entrega ja
+concluida e e do revisor-integrador, nao do executor" — e essa fronteira de papel vale igual para
+quem executa fila de oportunidades. Fica para o `agente-cientifico`/`revisor-integrador` (a
+oportunidade nomeia os dois papeis conforme a etapa) decidir a notacao e, se quiser, repetir a
+escada sobre conjuntos de seeds adicionais conforme o criterio de morte proprio da oportunidade.

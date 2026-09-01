@@ -5,11 +5,11 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: divergencia-nao-comparada
-estado: aberta
+estado: aceita
 origem: T-040 (agente-2, revisor-critico), achado 1 do parecer do reescopo
 papel_alvo: revisor-critico
 criado_em: 2026-08-26
-atualizado_em: 2026-08-26
+atualizado_em: 2026-09-01
 ---
 
 # OP-428 — entrega cita oportunidade pelo estado e nada revalida o estado na hora de escrever: T-040 secao 5 declara OP-070/OP-071/OP-075 abertas na fila em 2026-08-25 e as tres estao encerradas e consertadas desde 2026-08-15, e o bundle do reescopo nao congelou nenhuma das tres
@@ -84,3 +84,24 @@ cai fora da tarefa: mesmo eixo de estado que envelhece, outro objeto (parecer, n
 oportunidade) e outro consumidor.
 
 ## Decisão
+
+Bloqueado. Conferi que o defeito genérico ainda existe hoje: `research/ferramentas/montar-contexto.js`
+só preenche `## Exclusoes` quando uma fonte **declarada** (em `spec.files`/`options.entities`)
+falha a resolução (`resolveSources`, linhas ~280-338) — nada nesse arquivo varre o texto alvo
+de uma edição/reescopo por citações `OP-\d+` em prosa para revalidar o estado vivo delas ou
+para registrá-las em `Exclusoes` quando não congeladas. `cruzarRegistro` (mesmo arquivo,
+linhas ~567-612) faz cruzamento na direção oposta — acha oportunidades que já citam uma
+entidade dada — e não cobre este caso. O caso concreto medido (T-040, OP-070/071/075) já está
+fechado e não há mais nada a corrigir nele.
+
+A própria oportunidade oferece duas rotas de conserto (congelar toda `OP-NNN` que o texto
+alvo cite, ou o despertar carregar estado vivo de cada uma) e não escolhe entre elas — e
+escolher é decisão de arquitetura do fluxo de montagem, que roda em toda tarefa e cujo desenho
+é reservado a `arquiteto` (`AGENTS.md` §1: "desenha o fluxo; não faz pesquisa"). A oportunidade
+tem `papel_alvo: revisor-critico`, não `agente-cientifico`/executor, o que é outro sinal de que
+o conserto correto passa pelo checklist desse papel (pergunta 10 de
+`research/governanca/papeis/revisor-critico.md`) e/ou por uma mudança no núcleo de montagem
+usado por toda tarefa existente — mudança que precisa de validação contra o corpus de bundles
+já congelados, não algo para decidir e aplicar como item avulso de um lote de conserto. Não é
+minha decisão escolher a rota nem redesenhar `montar-contexto.js` para todo o pipeline dentro
+deste lote.

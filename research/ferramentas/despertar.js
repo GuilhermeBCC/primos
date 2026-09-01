@@ -1108,7 +1108,11 @@ async function despertar(options = {}) {
         } catch (e) {
           const codigo = e.code || "ERRO_NA_LEASE_DE_VEREDITO";
           recusadas.push({ id: ordem.tarefa, motivo: `marca de veredito recusada (${codigo}): ${e.message}` });
-          if (codigo === "LOCK_BUSY" && !options.tarefa) {
+          // Z-027: LEASE_CORRUPT roteia como LOCK_BUSY. Servir a ordem com `porque` mandando
+          // transicionar sobre uma lease ilegivel entrega ao ator um ato que tarefas.js vai
+          // negar — custo de uma rodada. Defesa em profundidade: vale mesmo com a janela de
+          // 0 byte de lease.js fechada.
+          if ((codigo === "LOCK_BUSY" || codigo === "LEASE_CORRUPT") && !options.tarefa) {
             perdidas.add(ordem.tarefa);
             const proxima = selecionar(root, ator, { ...options, excluirTarefas: [...perdidas] });
             recusadas.push(...proxima.recusadas);

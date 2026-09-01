@@ -82,13 +82,24 @@ function positive(value, name) {
   return number;
 }
 
+// Z-027: publicar por link, nao por openSync("wx") + write. O "wx" torna atomica a criacao,
+// nao a publicacao do conteudo: entre abrir e escrever o arquivo existia com 0 byte e
+// readLease lancava LEASE_CORRUPT sobre uma lease integra. Escrever num temporario e
+// linka-lo preserva a exclusao mutua — linkSync falha com EEXIST, que acquireLease ja trata —
+// e o leitor passa a ver ou nada, ou a lease inteira.
 function createAtomic(file, value) {
-  const fd = fs.openSync(file, "wx", 0o600);
+  const temporary = path.join(path.dirname(file), `lease-nova-${value.token}.md`);
+  const fd = fs.openSync(temporary, "wx", 0o600);
   try {
     fs.writeFileSync(fd, renderLease(value), "utf8");
     fs.fsyncSync(fd);
   } finally {
     fs.closeSync(fd);
+  }
+  try {
+    fs.linkSync(temporary, file);
+  } finally {
+    fs.rmSync(temporary, { force: true });
   }
 }
 

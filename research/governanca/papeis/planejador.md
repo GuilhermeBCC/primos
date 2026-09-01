@@ -60,6 +60,19 @@ como está escrita — se ela não se sustenta escrita, não vai se sustentar ex
    de `1e-4` contra passo de `2.6676e-4`, `2.7×` a tolerância inteira). Devolva para
    reformulação com a tolerância em passos da grade, ou exija que quem propõe declare o
    quantum de leitura do instrumento.
+   Quando o critério de morte pré-registra **múltiplos pontos** (várias escalas, várias janelas,
+   vários `k`) e trata cada um como um teste independente, confira — contra o censo de dados já
+   existente no corpus, antes de criar a tarefa — se alguma restrição declarada (ex.: "some só
+   sobre as `N` janelas comuns a todas as escalas") vira **no-op** em algum ponto porque aquele
+   ponto já tem exatamente `N` unidades povoadas. Um ponto onde a restrição não filtra nada
+   satisfaz a cláusula por identidade numérica, não por acordo empírico, e não tem poder de
+   falseamento — ele não conta para o "N de M pontos" que o critério anuncia (`OP-364`, medido em
+   `T-096`, confirmado de forma independente por `RC-T-096`: a 10^6 só há 4 janelas povoadas, a
+   restrição a 4 janelas comuns é *no-op*, `nwcv7` e `nwcv4` saem bit-idênticos a montante, e o
+   critério tinha poder de falseamento em 3 dos 4 pontos anunciados — `T-098` herdou o mesmo
+   defeito por clonar o critério de `T-096`). Devolva para reformulação com o censo conferido
+   ponto a ponto, ou declare explicitamente quantos pontos do critério têm poder de falseamento
+   de fato.
    Quando a tarefa exige **ajuste** (resolver um sistema linear ou não-linear para um vetor de
    parâmetros), confira que a faixa mínima de amostra declarada garante número de equações
    `>=` número de parâmetros do ajuste `+` margem — nunca menos, e a tarefa declara o número de

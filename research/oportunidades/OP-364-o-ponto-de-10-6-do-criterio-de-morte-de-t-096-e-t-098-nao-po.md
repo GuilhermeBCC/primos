@@ -5,11 +5,11 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: divergencia-nao-comparada
-estado: aberta
+estado: encerrada
 origem: T-096
 papel_alvo: revisor-critico
 criado_em: 2026-08-24
-atualizado_em: 2026-08-24
+atualizado_em: 2026-09-01
 ---
 
 # OP-364 — o ponto de 10^6 do criterio de morte de T-096 e T-098 nao pode falhar: a 10^6 so ha 4 janelas povoadas, a restricao a 4 janelas comuns e no-op e |restrito - livre| = 4.0e-11 por construcao

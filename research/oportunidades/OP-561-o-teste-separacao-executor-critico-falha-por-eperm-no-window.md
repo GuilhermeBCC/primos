@@ -15,7 +15,12 @@ medido_em:
 atualizado_em: 2026-09-01
 ---
 
-# OP-561 — o teste separacao executor critico falha por EPERM no Windows: renewLease renomeia por cima do arquivo que acabou de ler, e portao instavel vira portao ignorado
+# OP-561 — oito testes falham por EPERM no Windows em 4 de 7 execucoes: renewLease renomeia por cima do arquivo que acabou de ler, e portao instavel vira portao ignorado
+
+> O nome do arquivo diz *"o teste separacao executor critico"*, no singular: e o slug da
+> primeira redacao, quando eu tinha uma execucao e um teste. A medicao seguinte achou oito
+> testes em quatro de sete execucoes. O slug fica — renomear quebraria o par documento /
+> historico — e este aviso existe para o arquivo nao mentir pelo proprio nome.
 
 ## Oportunidade
 
@@ -26,8 +31,40 @@ errado.
 
 ## Por que vale
 
-**Medido em 2026-09-01.** Numa execucao de `node test/run.js` a suite saiu **262 passando, 1
-falhando**:
+**Medido em 2026-09-01, em SETE execucoes de `node test/run.js` na mesma arvore.**
+A primeira redacao desta OP dizia "uma execucao, um teste". Estava errada por muito, e o
+numero certo mudou o tamanho do problema:
+
+| execucoes | passando | falhando |
+|--:|--:|--:|
+| 4 de 7 | 260 a 262 | **1 a 3** |
+| 3 de 7 | 263 | 0 |
+
+**Nao e um teste. Sao oito, ate agora**, e a cada rodada falha um conjunto diferente:
+
+- `separacao executor/critico: quem entrega nao revisa`
+- `OP-471: reentrega atualiza somente o Markdown alterado`
+- `lease documental usa lease/lease.md, token, renovacao e expiracao`
+- `OP-552: degrau de veredito NORMAL (sem escalada)`
+- `OP-220: as trancas de separacao lembram das voltas anteriores`
+- `OP-435 e OP-442: procuracao nao apaga o executor real`
+- `OP-218: planejar e labs compartilham estados vivos`
+- `OP-221, OP-241, OP-338, ...`
+
+**Duas causas, nao uma.** Das 13 falhas observadas:
+
+| ocorrencias | erro |
+|--:|---|
+| **12** | `EPERM: operation not permitted, rename` |
+| **1** | `Missing expected exception` no teste de EXPIRACAO da lease |
+
+O `EPERM` e o assunto principal desta OP, diagnosticado abaixo. A decima terceira e de
+natureza diferente — o teste esperava um `LEASE_EXPIRED` e nao recebeu — e e flake de
+TEMPO, nao de disco: a lease nao tinha expirado ainda quando a asercao rodou. **Nao
+diagnostiquei essa**, e ela nao deve ser tratada como a mesma coisa so por estar no mesmo
+arquivo.
+
+Rastro de uma delas:
 
 ```
 ✖ separacao executor/critico: quem entrega nao revisa (264.6602ms)
@@ -37,8 +74,8 @@ falhando**:
       at transitionTask (research/ferramentas/tarefas.js:1201:20)
 ```
 
-Rodado isolado **tres vezes**, passou nas tres. Rodada a suite inteira de novo: **263 passando,
-0 falhando**. Nao e defeito de logica — e corrida.
+Rodado ISOLADO tres vezes, aquele teste passou nas tres — o que nao mede nada, e por isso
+o criterio de morte abaixo recusa esse tipo de evidencia.
 
 **A causa, em `lease.js`:**
 
@@ -94,12 +131,17 @@ existe por um motivo medido. **Quem escolher deve dizer qual causa esta atacando
 
 ## Critério de morte
 
-Morre se, rodando `node test/run.js` **vinte vezes seguidas** neste mesmo ambiente, a falha nao
-reaparecer nenhuma vez — isto e, se o evento de 01/09 foi causado por algo externo e ja passado
-(um processo segurando o diretorio temporario naquele minuto) e nao pelo padrao do codigo.
+O criterio original — *"morre se `node test/run.js` rodar vinte vezes seguidas sem a falha
+reaparecer"* — **ja foi respondido, e a OP sobreviveu**: em sete execucoes, quatro falharam.
+Nao ha o que esperar.
 
-Registrado o que **nao** serve como morte: passar tres vezes isoladamente, que ja foi feito e
-nao mediu nada — o teste isolado nao disputa disco com os outros 262.
+O criterio que resta e do CONSERTO, nao do achado: apos a mudanca, vinte execucoes seguidas
+da suite completa sem nenhuma falha de `rename`. Continua valendo o que o original ja dizia:
+**passar isolado nao serve** — o teste sozinho nao disputa disco com os outros 262.
+
+Para a decima terceira falha (`Missing expected exception` na expiracao da lease) o criterio
+e outro e esta em aberto: ela nao foi diagnosticada, e consertar o `rename` nao promete
+nada sobre ela.
 
 ## Busca de duplicata
 

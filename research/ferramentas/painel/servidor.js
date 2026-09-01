@@ -662,7 +662,9 @@ function observar(ctx) {
 }
 
 function iniciar(porta, servidor, ctx) {
-  servidor.listen(porta);
+  // Escuta so em loopback: o painel serve /raw/ do repositorio inteiro e anuncia leitura local;
+  // sem host o Node escutaria em todas as interfaces (Z-031). Os testes ja sobem com 127.0.0.1.
+  servidor.listen(porta, "127.0.0.1");
   servidor.once("error", (erro) => {
     if (erro.code === "EADDRINUSE") {
       const proxima = Number(porta) + 1;
@@ -681,7 +683,7 @@ if (require.main === module) {
     const endereco = servidor.address();
     const porta = typeof endereco === "object" && endereco ? endereco.port : PORTA_PADRAO;
     console.log(`[painel] ${AVISO}`);
-    console.log(`[painel] leitura em http://localhost:${porta}/`);
+    console.log(`[painel] leitura em http://127.0.0.1:${porta}/`);
   });
   observar(ctx);
   iniciar(PORTA_PADRAO, servidor, ctx);

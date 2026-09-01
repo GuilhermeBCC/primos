@@ -309,7 +309,7 @@ const FAIXAS_DE_EXECUCAO = new Set(["criada", "contexto_pendente", "montando_con
 // processo porque o mesmo parecer pode ser consultado para varias tarefas na mesma rodada.
 const INSTANTE_REAL_CACHE = new Map();
 function instanteRealDoParecer(baseRepo, arquivoRelativo) {
-  const chave = `${baseRepo} ${arquivoRelativo}`;
+  const chave = `${baseRepo}\u0000${arquivoRelativo}`;
   if (INSTANTE_REAL_CACHE.has(chave)) return INSTANTE_REAL_CACHE.get(chave);
   let instante = null;
   try {

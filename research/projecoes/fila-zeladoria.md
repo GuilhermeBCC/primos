@@ -11,14 +11,14 @@ atualizado_em: 2026-09-01
 
 > Projecao regeneravel por `node research/ferramentas/zeladoria.js fila`. Nao edite.
 
-**Abertas: 1.** Esta fila termina toda rodada em zero — ver
+**Abertas: 0.** Esta fila termina toda rodada em zero — ver
 [[research/governanca/papeis/zelador.md]].
 
 | item | alvo do conserto | titulo |
 |---|---|---|
-| Z-030 | `research/ferramentas/despertar.js` | despertar.js:313 tem um byte NUL literal dentro de string, e grep/rg passam a tratar a ferramenta central do fluxo como binario |
+| — | — | *fila zerada* |
 
-## Fechadas: 29
+## Fechadas: 32
 
 Ficam listadas para que `promovida` sem oportunidade seja visivel — ver `F6`.
 
@@ -53,3 +53,6 @@ Ficam listadas para que `promovida` sem oportunidade seja visivel — ver `F6`.
 | Z-027 | resolvida | — |
 | Z-028 | promovida | `OP-557` |
 | Z-029 | promovida | `OP-563` |
+| Z-030 | resolvida | — |
+| Z-031 | resolvida | — |
+| Z-032 | resolvida | — |

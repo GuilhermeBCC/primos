@@ -100,14 +100,16 @@ const server = http.createServer((req, res) => {
 
 function iniciarServidor(port) {
   currentPort = port;
-  server.listen(port);
+  // Escuta so em loopback: o app e local e brain.js responde com CORS aberto; sem host o Node
+  // escutaria em todas as interfaces (Z-032).
+  server.listen(port, "127.0.0.1");
 }
 
 server.on("listening", () => {
   const address = server.address();
   const port = typeof address === "object" && address ? address.port : currentPort;
-  console.log(`Servidor ativo em http://localhost:${port}`);
-  console.log(`  🧠 Segundo Cérebro: http://localhost:${port}/brain`);
+  console.log(`Servidor ativo em http://127.0.0.1:${port}`);
+  console.log(`  🧠 Segundo Cérebro: http://127.0.0.1:${port}/brain`);
 });
 
 server.on("error", (error) => {

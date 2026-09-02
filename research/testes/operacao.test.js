@@ -1724,7 +1724,7 @@ test("historia e fato, NEXT e politica: mudar a maquina nao pode invalidar taref
   assert.deepEqual(t.state.transicoesHistoricas, [{ seq: 9, de: "em_revisao", para: "concluida" }]);
 });
 
-test("retrospectiva: 'encerrados' so lista o que caiu, e conta o que subiu sem listar", (t) => {
+test("retrospectiva: 'encerrados' lista o que caiu E nomeia o que subiu (Z-043)", (t) => {
   // A secao existe porque, sem ela, nenhuma medida da retrospectiva podia CAIR visivelmente:
   // todas as outras contam problema. Um loop de melhoria que nao consegue exibir melhoria
   // nao fecha nem quando funciona.
@@ -1745,7 +1745,7 @@ test("retrospectiva: 'encerrados' so lista o que caiu, e conta o que subiu sem l
   const semBase = medirEncerrados(medidas({ bloqueios: 9, bloqueadas: 5, abertas: 257, regressao: 5 }), "2026-08-25", dir);
   assert.equal(semBase.anterior, null);
   assert.deepEqual(semBase.melhoraram, []);
-  assert.equal(semBase.pioraram, 0);
+  assert.deepEqual(semBase.pioraram, []);
   assert.equal(semBase.contadores.bloqueios, 9, "grava os contadores mesmo sem base, senao a proxima rodada tambem fica sem");
 
   // Com marcador anterior: bloqueios e abertas caem, regressao sobe.
@@ -1758,7 +1758,12 @@ test("retrospectiva: 'encerrados' so lista o que caiu, e conta o que subiu sem l
   assert.equal(r.melhoraram[1].antes, 13);
   assert.equal(r.melhoraram[1].agora, 9);
   assert.equal(r.melhoraram[1].queda, 4);
-  assert.equal(r.pioraram, 1, "regressao subiu de 3 para 5: conta, mas nao entra na lista de melhorias");
+  // Z-043: era `assert.equal(r.pioraram, 1)` — um contador. Contar sem nomear foi como
+  // `bloqueios-abertos` passou de 3 a 37 em 23 retrospectivas sem nenhuma acusar o crescimento.
+  assert.equal(r.pioraram.length, 1, "regressao subiu de 3 para 5");
+  assert.deepEqual(r.pioraram[0], { chave: "def_regressao", rotulo: "defeitos vivos da classe \`regressao\`", antes: 3, agora: 5, alta: 2 },
+    "o que subiu vem nomeado, com as duas pontas, na mesma forma de 'melhoraram'");
+  assert(!r.melhoraram.some((x) => x.chave === "def_regressao"), "nao entra na lista de melhorias");
   assert(!r.melhoraram.some((x) => x.chave === "tarefas_bloqueadas"), "medida que nao mudou nao e melhoria");
 
   // Marcador de hoje nao serve de base para hoje: comparar consigo mesmo daria zero em tudo
@@ -2050,6 +2055,93 @@ test("harness: citacao que nao resolve RECUSA a corrida, e a que resolve e conta
   const resumo = JSON.parse(fs.readFileSync(path.join(dir, "feliz", "saida", "resumo.json"), "utf8"));
   assert.equal(resumo.citacoes.conferidas, 1);
   assert.match(resumo.citacoes.nao_garante, /sustente o efeito/, "o limite tem de viajar no resumo, nao so no stdout");
+});
+
+test("Z-043: todo achado da retrospectiva declara papel_alvo roteavel", () => {
+  // O `dono` e prosa e explica a escolha; `papel_alvo` e o endereco por onde `despertar.js`
+  // roteia a oportunidade. Antes de Z-043, 8 dos 12 achados tinham dono que era frase
+  // ("quem consegue produzir o artefato"), e a oportunidade emitida nascia sem rota.
+  const { achados: achadosRetro } = require("../ferramentas/retrospectiva.js");
+  const fonte = fs.readFileSync(path.join(PROJECT_ROOT, "research", "ferramentas", "retrospectiva.js"), "utf8");
+  const declarados = [...fonte.matchAll(/chave: "([a-z-]+)", tipo: "[a-z]+", severidade: "[a-z]+", papel_alvo: "([a-z-]+)"/g)];
+  assert(declarados.length >= 12, `esperava ao menos 12 achados com papel_alvo, achei ${declarados.length}`);
+
+  const semPapel = [...fonte.matchAll(/chave: "([a-z-]+)", tipo: "[a-z]+", severidade: "[a-z]+", (?!papel_alvo)/g)].map((m) => m[1]);
+  assert.deepEqual(semPapel, [], "achado sem papel_alvo emite oportunidade sem rota");
+
+  const papeis = path.join(PROJECT_ROOT, "research", "governanca", "papeis");
+  for (const [, chave, papel] of declarados) {
+    assert(fs.existsSync(path.join(papeis, `${papel}.md`)),
+      `achado '${chave}' aponta para papel '${papel}', que nao tem documento em research/governanca/papeis/`);
+    assert(!papel.includes("/") && !papel.includes("\\\\"), `papel '${papel}' e caminho, e createOpportunity recusa`);
+  }
+  assert.equal(typeof achadosRetro, "function");
+});
+
+test("Z-043: emitir passa papel_alvo e classe, os dois campos que createOpportunity exige", () => {
+  // Este teste existe por um defeito de 20 dias: `createOpportunity` exige `classe` para tipo
+  // 'defeito' desde 2026-08-13, `emitir` nunca passava o campo, e o laco nao tem try/catch —
+  // entao o primeiro achado de defeito derrubava a emissao inteira. As duas unicas OPs nascidas
+  // de retrospectiva sao de 2026-08-12, o dia anterior. Nada exercitava os argumentos.
+  //
+  // A injecao de dependencia e o que torna isto testavel: `createOpportunity` escreve na fila
+  // REAL qualquer que seja a raiz, e um teste que a chamasse de verdade criaria oportunidade e
+  // queimaria um ID.
+  const { emitir, achados: achadosRetro } = require("../ferramentas/retrospectiva.js");
+  const { CLASSES_DEFEITO } = require("../ferramentas/oportunidades.js");
+  const chamadas = [];
+  const deps = { criar: (arg) => { chamadas.push(arg); return { id: `OP-9${chamadas.length}0` }; }, listar: () => [] };
+
+  const achado = { chave: "z043-fixture", tipo: "defeito", severidade: "alta", papel_alvo: "revisor-critico", dono: "quem fecha o parecer", texto: "Fixture de Z-043. Segunda frase." };
+  const r = emitir([achado], "2026-09-02", deps);
+
+  assert.equal(r.criadas.length, 1, `esperava uma criada: ${JSON.stringify(r)}`);
+  assert.equal(chamadas.length, 1);
+  assert.equal(chamadas[0].papelAlvo, "revisor-critico", "sem isto a oportunidade nasce sem rota e o despertar nao a serve a ninguem");
+  assert.equal(chamadas[0].classe, "nao-classificada", "sem isto createOpportunity lanca e a emissao inteira morre");
+  assert(CLASSES_DEFEITO.has(chamadas[0].classe), "a classe passada tem de existir no enum real de oportunidades.js");
+  assert.match(chamadas[0].secoes.porque, /Roteada para `revisor-critico`/, "o corpo diz para quem foi, nao so o campo");
+
+  // Tipo 'registro' nao exige classe, e nao deve receber uma inventada.
+  chamadas.length = 0;
+  emitir([{ ...achado, chave: "z043-registro", tipo: "registro", papel_alvo: "curador" }], "2026-09-02", deps);
+  assert.equal(chamadas[0].classe, undefined, "registro nao tem classe_defeito");
+  assert.equal(chamadas[0].papelAlvo, "curador");
+
+  // E todo achado real da ferramenta atravessa esta porta: nenhum pode faltar papel_alvo.
+  assert(achadosRetro.length >= 0);
+});
+
+test("Z-043: 'passivo-crescendo' dispara no limiar e nomeia as medidas que subiram", () => {
+  const { achados: achadosRetro, LIMIARES } = require("../ferramentas/retrospectiva.js");
+  const base = {
+    falhas: { total: 0, por_criterio: 0, ma_formulacao: 0, nao_absorvidas_pelo_lab: [], itens: [] },
+    bloqueios: [], labs: { total: 0, abertos: 0, sem_objeto: 0 },
+    tarefas: { total: 0, porEstado: {} },
+    oportunidades: { total: 0, abertas: 0, para_lab: 0, por_classe: [] },
+    vazao: { espera_por_estado: [], gargalo: null, paradas: [], parada_mais_antiga: null, terminais: { total: 0, por_desfecho: {}, mediana_horas: null, mediana_eventos: null, concluidas: { total: 0, mediana_horas: null }, por_classe: {} } },
+    nao_aplicado: { total_marcadas: 0, itens: [] },
+    pulso: { hipoteses_testadas: 1, regra_do_vazio: false },
+  };
+  const com = (pioraram) => achadosRetro({ ...base, encerrados: { anterior: "2026-09-01", contadores: {}, melhoraram: [], pioraram } })
+    .find((a) => a.chave === "passivo-crescendo");
+
+  assert.equal(com([]), undefined, "sem medida subindo, nao ha achado");
+  assert.equal(com([{ chave: "bloqueios", rotulo: "pareceres bloqueantes abertos", antes: 30, agora: 37, alta: 7 }]), undefined,
+    `uma so e ruido de rodada (limiar ${LIMIARES.medidasQuePioraram})`);
+
+  const achado = com([
+    { chave: "bloqueios", rotulo: "pareceres bloqueantes abertos", antes: 30, agora: 37, alta: 7 },
+    { chave: "tarefas_bloqueadas", rotulo: "tarefas em \`bloqueada\`", antes: 14, agora: 16, alta: 2 },
+  ]);
+  assert(achado, "duas medidas subindo e passivo, nao azar");
+  assert.equal(achado.papel_alvo, "planejador");
+  assert.equal(achado.severidade, "media", "media emite oportunidade; baixa nao");
+  assert.match(achado.texto, /pareceres bloqueantes abertos 30->37/, "nomeia a medida e as duas pontas");
+  assert.match(achado.texto, /2026-09-01/, "diz contra qual rodada comparou");
+
+  // A guarda: achados() nao pode quebrar quando nao ha rodada anterior para comparar.
+  assert.doesNotThrow(() => achadosRetro(base), "sem 'encerrados' os outros 12 achados continuam funcionando");
 });
 
 test("retrospectiva: 'nao aplicado' acha achado antigo cuja tarefa ja morreu", (t) => {

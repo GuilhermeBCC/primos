@@ -54,6 +54,10 @@ const LIMIARES = {
   bloqueiosAbertos: 3,
   // Lab aberto sem objeto: o diretor foi chamado e nao formulou, ou nunca foi chamado.
   labsSemObjeto: 5,
+  // Medidas comparaveis que SUBIRAM desde a retrospectiva anterior. Duas, e nao uma, porque
+  // uma medida subindo e ruido de rodada: uma tarefa nova bloqueada, um parecer novo aberto.
+  // Duas ou mais na mesma rodada e passivo crescendo em frentes distintas.
+  medidasQuePioraram: 2,
   // Horas paradas no mesmo estado sem transicao. Nao e "tarefa demorada": e tarefa que nao
   // ANDA, que e diferente e e o unico dos dois que a fila consegue ver.
   horasParadaViva: 72,
@@ -572,31 +576,51 @@ function achados(m) {
   const f = m.falhas;
   if (f.total >= LIMIARES.falhasSemNenhumaPorCriterio && f.por_criterio === 0) {
     saida.push({
-      chave: "criterio-decorativo", tipo: "defeito", severidade: "alta", dono: "planejador e diretor",
+      chave: "criterio-decorativo", tipo: "defeito", severidade: "alta", papel_alvo: "planejador", dono: "planejador e diretor",
       texto: `${f.total} tarefas falharam e NENHUMA morreu pelo proprio criterio. O criterio de morte esta decorativo: se ele nunca dispara, nao esta medindo nada. Quem formula tarefa precisa escrever criterio que possa de fato ser atingido.`,
     });
   }
   if (f.total && f.ma_formulacao / f.total >= LIMIARES.fracaoMaFormulacao) {
     saida.push({
-      chave: "ma-formulacao", tipo: "defeito", severidade: "alta", dono: "quem formula a tarefa",
+      chave: "ma-formulacao", tipo: "defeito", severidade: "alta", papel_alvo: "planejador", dono: "quem formula a tarefa",
       texto: `${f.ma_formulacao} de ${f.total} falhas nao chegaram a testar o que prometiam. Isso e defeito de formulacao, nao de execucao, e cada uma consumiu um ciclo de montagem, execucao e revisao antes de aparecer.`,
     });
   }
   if (f.nao_absorvidas_pelo_lab.length) {
     saida.push({
-      chave: "falha-nao-absorvida", tipo: "defeito", severidade: "media", dono: "diretor do lab",
+      chave: "falha-nao-absorvida", tipo: "defeito", severidade: "media", papel_alvo: "diretor", dono: "diretor do lab",
       texto: `${f.nao_absorvidas_pelo_lab.length} falha(s) nao foram absorvidas pelo lab: ${f.nao_absorvidas_pelo_lab.map((x) => `${x.id}->${x.lab}`).join(", ")}. Enquanto a tecnica nao entrar em 'Tecnicas descartadas', o proximo diretor pode repetir a tentativa — o sistema pagou pela informacao e nao guardou.`,
     });
   }
   if (m.bloqueios.length >= LIMIARES.bloqueiosAbertos) {
     saida.push({
-      chave: "bloqueios-abertos", tipo: "defeito", severidade: "alta", dono: "quem consegue produzir o artefato",
+      chave: "bloqueios-abertos", tipo: "defeito", severidade: "alta", papel_alvo: "revisor-critico", dono: "quem consegue produzir o artefato",
       texto: `${m.bloqueios.length} entidade(s) com parecer bloqueante aberto: ${m.bloqueios.map((b) => b.alvo).join(", ")}. Trabalho a jusante segue se apoiando no que esta contestado.`,
+    });
+  }
+  // Z-043: o unico achado que le `m.encerrados`, isto e, que compara a rodada de hoje com a
+  // anterior em vez de olhar so o estoque de agora. Os outros 12 medem NIVEL; este mede
+  // DERIVADA, e era o lado que faltava — `bloqueios-abertos` disparou em 23 de 23
+  // retrospectivas com o contador indo de 3 a 37, e nenhuma rodada disse "esta subindo".
+  //
+  // LIMITE DECLARADO, e ele importa: isto NAO fecha o laco de melhoria. `emitir()` deduplica
+  // por chave contra oportunidades nao encerradas, e `OP-018` (de `bloqueios-abertos`, aberta
+  // desde 2026-08-12) prova que uma chave travada nunca mais emite. Este achado tem a mesma
+  // trava. O que ele faz e nomear, na projecao de toda rodada, a medida que esta crescendo —
+  // que hoje e informacao que a ferramenta calcula e joga fora.
+  // Guarda: `achados` e chamada por testes e por chamadores que montam medidas parciais, e um
+  // achado novo nao pode derrubar os outros 12 por um campo ausente. Sem `encerrados` nao ha
+  // rodada anterior para comparar, e a derivada simplesmente nao existe.
+  if ((m.encerrados?.pioraram || []).length >= LIMIARES.medidasQuePioraram) {
+    const lista = m.encerrados.pioraram.map((p) => `${p.rotulo} ${p.antes}->${p.agora}`).join("; ");
+    saida.push({
+      chave: "passivo-crescendo", tipo: "defeito", severidade: "media", papel_alvo: "planejador", dono: "planejador: e quem converte fila em tarefa, e passivo que cresce e fila que nao vira trabalho",
+      texto: `${m.encerrados.pioraram.length} medida(s) comparavel(is) subiram desde a retrospectiva de ${m.encerrados.anterior}: ${lista}. Nivel alto e estado; nivel que sobe entre rodadas e passivo, e nenhum outro achado desta ferramenta mede a derivada.`,
     });
   }
   if (m.labs.sem_objeto >= LIMIARES.labsSemObjeto) {
     saida.push({
-      chave: "labs-sem-objeto", tipo: "registro", severidade: "media", dono: "diretor",
+      chave: "labs-sem-objeto", tipo: "registro", severidade: "media", papel_alvo: "diretor", dono: "diretor",
       texto: `${m.labs.sem_objeto} de ${m.labs.total} labs sem objeto declarado. Lab sem objeto nao admite tarefa com escopo conferivel, e o diretor e quem formula na primeira passagem.`,
     });
   }
@@ -614,7 +638,7 @@ function achados(m) {
   const presas = (m.vazao?.paradas || []).filter((p) => p.horas >= LIMIARES.horasParadaViva);
   if (presas.length >= LIMIARES.tarefasParadas) {
     saida.push({
-      chave: "fila-parada", tipo: "defeito", severidade: "alta", dono: "quem cria a tarefa: planejador ou diretor",
+      chave: "fila-parada", tipo: "defeito", severidade: "alta", papel_alvo: "planejador", dono: "quem cria a tarefa: planejador ou diretor",
       texto: `${presas.length} tarefa(s) viva(s) paradas ha mais de ${LIMIARES.horasParadaViva}h no mesmo estado: ${presas.slice(0, 6).map((p) => `${p.id} em '${p.estado}' ha ${p.horas}h`).join(", ")}. Tarefa parada nao e tarefa dificil: e fila que nao anda, e a causa esta em quem formulou ou em falta de ator com autoridade.`,
     });
   }
@@ -629,7 +653,7 @@ function achados(m) {
   const g = m.vazao?.gargalo;
   if (g && g.passagens > 0) {
     saida.push({
-      chave: "gargalo-por-estado", tipo: "registro", severidade: "baixa", dono: "quem cria a tarefa: planejador ou diretor",
+      chave: "gargalo-por-estado", tipo: "registro", severidade: "baixa", papel_alvo: "planejador", dono: "quem cria a tarefa: planejador ou diretor",
       texto: `O estado que mais acumula espera e '${g.estado}': ${g.horas}h somadas em ${g.passagens} passagens, media cumulativa de ${g.media_horas}h por passagem. A soma e vitalicia e cobre toda tarefa que ja passou pelo estado, viva ou terminal, e nao so as que estao paradas agora; a media e amortecida por construcao e nao e taxa recente. Este achado e registro, nao veredito: o limiar que decidiria se '${g.estado}' e defeito ainda nao existe.`,
     });
   }
@@ -658,7 +682,7 @@ function achados(m) {
         && gr.media_recente_horas / gr.media_horas >= LIMIARES.razaoEsperaRecente) {
     const r = Math.round((gr.media_recente_horas / gr.media_horas) * 100) / 100;
     saida.push({
-      chave: "gargalo-espera-recente", tipo: "defeito", severidade: "media", dono: "quem cria a tarefa: planejador ou diretor",
+      chave: "gargalo-espera-recente", tipo: "defeito", severidade: "media", papel_alvo: "planejador", dono: "quem cria a tarefa: planejador ou diretor",
       texto: `A espera recente em '${gr.estado}' esta ${r}x acima da propria media historica: ${gr.media_recente_horas}h por passagem fechada nos ultimos ${LIMIARES.janelaRecenteDias} dia(s) (${gr.passagens_recentes} fechamentos) contra ${gr.media_horas}h de media cumulativa em ${gr.passagens} passagens. As duas grandezas correm sobre o MESMO estado, entao a razao nao depende de escala nem da idade do repositorio; o que ela mede e que quem passou por '${gr.estado}' nesta janela esperou mais do que quem passou por ele na historia inteira. A soma \`horas\` nao serve de gatilho porque so cresce, e a media cumulativa nao serve porque amortece (OP-225): esta e a unica das tres que pode cair.`,
     });
   }
@@ -671,13 +695,13 @@ function achados(m) {
   const ga = m.vazao?.anterior;
   if (ga && ga.estado && g && g.estado && ga.estado !== g.estado) {
     saida.push({
-      chave: "vazao-gargalo-trocou", tipo: "registro", severidade: "media", dono: "quem cria a tarefa: planejador ou diretor",
+      chave: "vazao-gargalo-trocou", tipo: "registro", severidade: "media", papel_alvo: "planejador", dono: "quem cria a tarefa: planejador ou diretor",
       texto: `O estado com maior espera acumulada trocou de '${ga.estado}' (retrospectiva de ${ga.data}) para '${g.estado}' (agora). Todo achado chaveado no estado anterior - 'gargalo-por-estado' e 'gargalo-espera-recente' - foi calibrado contra a serie de '${ga.estado}' e passa a rodar sobre a serie de '${g.estado}' sem aviso, a nao ser por este achado.`,
     });
   }
   if (m.oportunidades.para_lab) {
     saida.push({
-      chave: "op-para-lab", tipo: "registro", severidade: "baixa", dono: "curador",
+      chave: "op-para-lab", tipo: "registro", severidade: "baixa", papel_alvo: "curador", dono: "curador",
       texto: `${m.oportunidades.para_lab} oportunidade(s) marcada(s) para virar lab e ainda sem lab.`,
     });
   }
@@ -687,13 +711,13 @@ function achados(m) {
   const p = m.pulso;
   if (p && p.hipoteses_testadas.length === 0 && p.hipoteses_pulso_anterior === 0) {
     saida.push({
-      chave: "regra-do-vazio", tipo: "defeito", severidade: "alta", dono: "planejador",
+      chave: "regra-do-vazio", tipo: "defeito", severidade: "alta", papel_alvo: "planejador", dono: "planejador",
       texto: `Dois pulsos consecutivos com ZERO hipotese testada (ate ${p.periodo.fim}). A regra do vazio esta EM VIGOR: oportunidade de pesquisa com artefato pronto passa a frente de defeito de rastreabilidade na ordem de escolha, ate um pulso registrar ao menos uma hipotese testada (planejador.md secao 4). O rito esta andando e a ciencia nao.`,
     });
   }
   if (p && p.hipoteses_testadas.length === 0 && p.oportunidades_pesquisa.abertas === 0) {
     saida.push({
-      chave: "funil-de-pesquisa-seco", tipo: "defeito", severidade: "alta", dono: "curador e diretor",
+      chave: "funil-de-pesquisa-seco", tipo: "defeito", severidade: "alta", papel_alvo: "curador", dono: "curador e diretor",
       texto: `Zero hipoteses testadas no periodo E zero oportunidades de pesquisa abertas na fila. Nao ha o que o planejador aceite para reverter o quadro: o funil de ideias secou, que o protocolo pulso-da-pesquisa.md secao 3 registra como o achado pior que o vazio simples.`,
     });
   }
@@ -710,11 +734,36 @@ function achados(m) {
 //
 // Dedup por CHAVE, nao por titulo: o titulo carrega numeros que mudam a cada rodada, e
 // deduplicar por ele criaria uma OP nova toda vez que o contador mexesse.
+// Z-043: cada achado declara `papel_alvo`, e ele e o ENDERECO — `despertar.js` roteia a
+// oportunidade ao ator que acorda naquele papel. O `dono` em prosa continua ao lado porque
+// explica a escolha, mas prosa nao endereca ninguem: dos 12 achados, 8 tinham dono que era
+// frase ("quem consegue produzir o artefato", "quem cria a tarefa: planejador ou diretor"), e a
+// oportunidade nascia sem rota.
+//
+// Onde a prosa nomeia dois papeis, o campo escolhe quem executa o ATO, nao quem tem opiniao:
+// fechar parecer e do `revisor-critico` (`revisao-critica.js resolver`/`retirar`), criar tarefa
+// a partir da fila e do `planejador`, lab e do `diretor`, abrir lab e do `curador`.
+//
+// O valor e conferido na origem: `createOpportunity` recusa caminho, papel aposentado e papel
+// sem documento em `research/governanca/papeis/`. Achado novo sem `papel_alvo` valido quebra o
+// teste "todo achado declara papel_alvo roteavel".
 const MARCA = "retrospectiva:";
 const EMITEM = new Set(["alta", "media"]);
 
-function emitir(achadosLista, data) {
-  const vivas = listOpportunities().filter(({ metadata }) => metadata.estado !== "encerrada" && metadata.estado !== "recusada");
+// Z-043: `criar` e `listar` entram por parametro, com o padrao de producao. Nao e enfeite de
+// arquitetura — e a unica forma de exercitar esta funcao sem escrever na fila REAL:
+// `createOpportunity` resolve o destino por `path.resolve(__dirname, "..", "..")` e ignora
+// qualquer raiz que se passe, entao um teste honesto criaria oportunidade de verdade e queimaria
+// um ID (aconteceu uma vez ao escrever este teste, e a fixture teve de ser removida a mao).
+//
+// E foi a ausencia desse teste que deixou a emissao morta por 20 dias: nada exercitava os
+// argumentos, entao ninguem viu que `classe` nunca era passada. O defeito de raiz por constante
+// e o mesmo que `zeladoria.js` teve (F11); consertar em `oportunidades.js` mexe na alocacao de
+// ID, que e estado compartilhado, e por isso esta registrado em `OP-568` em vez de aqui.
+function emitir(achadosLista, data, deps = {}) {
+  const criar = deps.criar || createOpportunity;
+  const listar = deps.listar || listOpportunities;
+  const vivas = listar().filter(({ metadata }) => metadata.estado !== "encerrada" && metadata.estado !== "recusada");
   const jaAberta = new Set(vivas.map(({ metadata }) => {
     const m = String(metadata.origem || "").match(/retrospectiva:([a-z-]+)/);
     return m ? m[1] : null;
@@ -725,12 +774,29 @@ function emitir(achadosLista, data) {
     if (!EMITEM.has(achado.severidade)) { ignoradas.push({ chave: achado.chave, motivo: `severidade ${achado.severidade}` }); continue; }
     if (jaAberta.has(achado.chave)) { ignoradas.push({ chave: achado.chave, motivo: "ja ha oportunidade viva com esta chave" }); continue; }
     const titulo = achado.texto.split(".")[0].trim().slice(0, 110);
-    const r = createOpportunity({
-      titulo, tipo: achado.tipo || "defeito", data,
+    const tipo = achado.tipo || "defeito";
+    const r = criar({
+      titulo, tipo, data,
+      papelAlvo: achado.papel_alvo,
+      // Z-043: SEM ISTO A EMISSAO ESTAVA MORTA HA 20 DIAS. `createOpportunity` exige `classe`
+      // quando o tipo e `defeito` desde 2026-08-13, e `emitir` nunca passou o campo: a chamada
+      // lancava, e como o laco nao tem try/catch o PRIMEIRO achado de defeito derrubava a
+      // emissao inteira — inclusive os de tipo `registro`, que passariam sozinhos. As duas unicas
+      // oportunidades ja nascidas de retrospectiva (`OP-018`, `OP-019`) sao de 2026-08-12, o dia
+      // ANTERIOR ao campo virar obrigatorio, e nenhuma nasceu depois.
+      //
+      // Por que `nao-classificada` e nao uma classe especifica: as seis classes foram derivadas
+      // dos INSTRUMENTOS de descoberta de defeito CIENTIFICO (divergencia entre representacoes,
+      // conclusao alem da amostra, regressao...). Achado operacional — fila parada, gargalo,
+      // passivo crescendo — nao cai em nenhuma, e escolher a menos errada seria atribuir causa
+      // que ninguem observou, que e o erro que o proprio comentario de `CLASSES_DEFEITO` diz que
+      // o campo existe para impedir. A retrospectiva mede; quem triar classifica — a mesma
+      // postura que ela ja declara para `custo`. A lacuna da taxonomia esta em `OP-568`.
+      ...(tipo === "defeito" ? { classe: "nao-classificada" } : {}),
       origem: `${MARCA}${achado.chave} (${data})`,
       secoes: {
         oportunidade: achado.texto,
-        porque: `Limiar cruzado na retrospectiva de ${data}. Dono nomeado pela medicao: ${achado.dono}.`,
+        porque: `Limiar cruzado na retrospectiva de ${data}. Dono nomeado pela medicao: ${achado.dono}. Roteada para \`${achado.papel_alvo}\`, que e quem executa o ato.${tipo === "defeito" ? " Nasce com `classe_defeito: nao-classificada`: a retrospectiva mede e nao diagnostica causa, e as seis classes cobrem defeito cientifico, nao operacional (`OP-568`). Quem triar classifica." : ""}`,
         custo: "Nao estimado pela retrospectiva: ela mede, nao dimensiona. Quem triar estima.",
         duplicata: `Deduplicado por chave \`${achado.chave}\` contra oportunidades nao encerradas. Nenhuma viva com esta chave no momento da emissao.`,
       },
@@ -820,18 +886,23 @@ function medidasAnteriores(hoje, dir = path.join(PROJECT_ROOT, "research", "proj
 function medirEncerrados(m, hoje, dir) {
   const agoraC = contadores(m);
   const anterior = medidasAnteriores(hoje, dir);
-  if (!anterior) return { anterior: null, contadores: agoraC, melhoraram: [], pioraram: 0 };
+  if (!anterior) return { anterior: null, contadores: agoraC, melhoraram: [], pioraram: [] };
   const rotulo = (k) => (COMPARAVEIS.find(([c]) => c === k) || [])[1]
     || (k.startsWith("def_") ? `defeitos vivos da classe \`${k.slice(4)}\`` : k);
   const melhoraram = [];
-  let pioraram = 0;
+  // Z-043: `pioraram` era um CONTADOR, e a projecao imprimia "N medida(s) subiram" sem dizer
+  // quais. A comparacao ja sabia o nome e o numero das duas pontas e jogava fora justamente o
+  // lado que importa: `bloqueios-abertos` foi de 3 a 37 em 23 retrospectivas seguidas e nenhuma
+  // rodada acusou o crescimento. Agora e lista, com a mesma forma de `melhoraram`.
+  const pioraram = [];
   for (const [k, v] of Object.entries(agoraC)) {
     const antes = anterior.valores[k];
     if (!Number.isFinite(antes)) continue;
     if (v < antes) melhoraram.push({ chave: k, rotulo: rotulo(k), antes, agora: v, queda: antes - v });
-    else if (v > antes) pioraram += 1;
+    else if (v > antes) pioraram.push({ chave: k, rotulo: rotulo(k), antes, agora: v, alta: v - antes });
   }
   melhoraram.sort((a, b) => b.queda - a.queda);
+  pioraram.sort((a, b) => b.alta - a.alta);
   return { anterior: anterior.data, contadores: agoraC, melhoraram, pioraram };
 }
 
@@ -1027,8 +1098,10 @@ function renderizar(m, a, g = null) {
            : ["- **nenhuma medida comparável caiu.** Isso não é atestado de parada: as medidas",
               "  cobrem o que se sabia contar, e melhoria fora delas não aparece aqui"]),
          "",
-         ...(m.encerrados.pioraram
-           ? [`> ${m.encerrados.pioraram} medida(s) comparável(is) **subiram** e não estão nesta seção, que por contrato mostra o que melhorou. Elas aparecem com o número corrente nas seções acima.`, ""]
+         ...(m.encerrados.pioraram.length
+           ? [`> ${m.encerrados.pioraram.length} medida(s) comparável(is) **subiram** desde ${m.encerrados.anterior}. Esta seção mostra o que melhorou; o que piorou vai nomeado abaixo, porque contar sem nomear foi como \`bloqueios-abertos\` passou de 3 a 37 em 23 retrospectivas sem nenhuma acusar o crescimento.`, "",
+              "| medida | antes | agora | alta |", "|---|--:|--:|--:|",
+              ...m.encerrados.pioraram.map((e) => `| ${e.rotulo} | ${e.antes} | ${e.agora} | **+${e.alta}** |`), ""]
            : []),
         ]),
     "## Achados",

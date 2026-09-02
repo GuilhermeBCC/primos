@@ -12,7 +12,7 @@ atualizado_em: 2026-09-02
 **Gerado por** `node research/ferramentas/oportunidades.js fila`. Não editar à mão:
 divergência entre esta projeção e os documentos é defeito da projeção.
 
-Total: 565.
+Total: 566.
 
 A coluna **evidência** compara os digests de `medido_em` com os arquivos no disco de
 hoje: `ok` = intacta, `movida` = o que a oportunidade mediu mudou depois de ela ser
@@ -27,7 +27,8 @@ não aferível por declaração. `movida` bloqueia a triagem até alguém reler 
 | OP-522 | `pesquisa` | aberta | — | T-123 | 2026-08-31 | [[research/oportunidades/OP-522-ninguem-contou-quantos-pares-grade-w-tem-medianan-exatamente]] |
 | OP-565 | `registro` | aberta | — | proposta 1 do executor de T-146, confirmada por sub-auditoria-critico em 2026-09-01 | 2026-09-01 | [[research/oportunidades/OP-565-medir-se-as-14-bloqueadas-por-op-fechada-saem-pelo-fluxo-em-]] |
 | OP-566 | `defeito` | aberta | **movida** | auditoria externa do sistema, 2026-09-01 | 2026-09-02 | [[research/oportunidades/OP-566-nenhum-degrau-da-escada-serve-parecer-de-merito-bloqueante-a]] |
-| OP-567 | `defeito` | aberta | — | revisao adversarial das propostas de fluxo, 2026-09-02 | 2026-09-02 | [[research/oportunidades/OP-567-desligar-o-teto-de-fila-desligou-junto-a-cota-por-classe-vag]] |
+| OP-567 | `defeito` | aberta | ok | revisao adversarial das propostas de fluxo, 2026-09-02 | 2026-09-02 | [[research/oportunidades/OP-567-desligar-o-teto-de-fila-desligou-junto-a-cota-por-classe-vag]] |
+| OP-568 | `defeito` | aberta | — | Z-043, conserto da emissao da retrospectiva, 2026-09-02 | 2026-09-02 | [[research/oportunidades/OP-568-a-taxonomia-de-classe-defeito-cobre-defeito-cientifico-e-nao]] |
 
 ## Aceitas
 

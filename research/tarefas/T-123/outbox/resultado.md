@@ -9,10 +9,10 @@ tarefa_id: T-123
 rigor: R2
 estado_execucao: passou
 criado_em: 2026-08-29
-atualizado_em: 2026-08-29
+atualizado_em: 2026-09-02
 ---
 
-# RES-T-123 — o desempate decidiu UM veredito em 50, e a grade onde ele decidiu empata em 68% dos sorteios do nulo
+# RES-T-123 — o desempate decidiu 1 veredito em 28, e a grade onde ele decidiu empata em 68% dos sorteios do nulo
 
 ## 0. Aceite do bundle (papel, secao 1)
 
@@ -133,7 +133,7 @@ computando a mesma quantidade (margem relativa entre 1o e 2o colocado) num progr
 todas as letras que **a contagem de empates de topo na forma cheia nao e achado meu**: e de
 `agente-1`, em `RC-T-120`, e eu a reproduzi.
 
-### 3.2 P2 FALSEADA — arredondar criou 19 empates novos, e NENHUM deles no topo
+### 3.2 P2 FALSEADA — arredondar criou 23 grupos empatados novos, e NENHUM deles no topo
 
 `RES-T-116` secao 1.5 registra, contra o proprio autor, que *"arredondar cria empates entre `W`
 vizinhos, e empate resolve pelo `W` menor, que e justamente onde `C1` reprova: o arredondamento
@@ -148,7 +148,8 @@ se realizou nesta linhagem, e a diferenca e mensuravel.**
 | `Q` arredondada a 2 casas | 12 de 25 | **13** | **0** |
 
 Arredondar `A` triplicou os grupos empatados (8 para 27) e arredondar `Q` os aumentou em 44%
-(9 para 13) — **19 grupos empatados a mais no total, e nenhum deles na primeira posicao.** Os
+(9 para 13) — **19 grupos empatados a mais em `A` e 4 a mais em `Q`, 23 no total, e nenhum deles
+na primeira posicao.** Os
 empates que o arredondamento fabrica caem nas posicoes 2 a 7, onde nao ha veredito para mover:
 `C1` julga o argmax, e so o argmax.
 
@@ -156,6 +157,19 @@ empates que o arredondamento fabrica caem nas posicoes 2 a 7, onde nao ha veredi
 o arredondamento e uma fonte real de empate, mas nesta linhagem ele nao alcancou nenhuma
 decisao. Isso **nao** e licenca para arredondar — e uma medicao sobre estas 25 grades e este
 piso, e a secao 7 diz o que ela nao autoriza.
+
+**Errata datada (2026-09-02) sobre o titulo da secao 4.4 de `outbox/tabelas/medicao.txt`
+(`8ac0738a...`), linha 114.** Aquela secao se chama *"Empates FORA do topo (pre-registro 3.7) —
+nao movem veredito"*, e a linha `A cheia` da tabela sob ela lista `G3[1-3]{1,2,3}` entre os 8
+grupos — que e exatamente o empate de topo da secao 3.1, o unico que move veredito. O titulo
+descreve a intencao da secao, nao o conteudo da coluna: a coluna `detalhe` enumera **todos** os
+grupos empatados em qualquer posicao (por isso os totais 8/27/9/13 batem com a tabela acima), e
+nao os empates fora do topo. As contagens estao certas; o rotulo e que promete uma exclusao que
+a coluna nao faz. **Nao corrijo `medicao.txt`**: o `sha256` dele esta publicado em tres lugares
+desta entrega e reescreve-lo apagaria o controle que autentica a saida bruta (papel, secao 9.1).
+Quem ler a secao 4.4 deve ler a coluna `detalhe` como "grupos empatados em qualquer posicao", e
+subtrair `G3[1-3]{1,2,3}` para obter os empates estritamente fora do topo: 7 em `A` cheia, 26 em
+`A` arred(1), 9 em `Q` cheia, 13 em `Q` arred(2).
 
 ### 3.3 Q2 — a classificacao do unico grupo empatado no topo
 
@@ -342,7 +356,7 @@ quantidades, nomeadas:
   `14` de `POS_A` vira `9` com piso `9` e `15` com piso `11`, e `G3` e uma das 5 grades de
   margem `9` — isto e, **a propria grade cujo veredito depende de `C3` e uma das que sairiam de
   `POS_A` com um piso um degrau menor**. As duas fragilidades incidem no mesmo caso;
-- **nao autoriza dizer que arredondar e seguro.** Mede que os 19 grupos empatados que o
+- **nao autoriza dizer que arredondar e seguro.** Mede que os 23 grupos empatados que o
   arredondamento fabricou cairam fora do topo NESTE corpus. Um corpus com argmax mais apertados
   poderia por qualquer um deles na primeira posicao;
 - **nao autoriza tratar o `68%` como propriedade de `A`.** E propriedade de `A` **em `G3`**, que
@@ -437,9 +451,11 @@ em `outbox/propostas.md`.
 
 ## 12. Propostas
 
-Duas, em `outbox/propostas.md`: uma oportunidade sobre a frase de `RES-T-120` secao 4.1 que a
-propria tabela dela nega (secao 4.1 acima), e uma tarefa sobre empates no `medianaN` inteiro de
-`C1` (secao 10, candidata 2). **Nao julgo o que propus**, e quem cria de fato e o revisor.
+Tres, em `outbox/propostas.md`: uma oportunidade sobre a frase de `RES-T-120` secao 4.1 que a
+propria tabela dela nega (secao 4.1 acima); uma oportunidade sobre nenhuma tarefa desta linhagem
+ter contado empates no `medianaN` INTEIRO que decide `C1`; e uma tarefa sobre contar as celulas
+de `medianaN` exatamente no piso de `C1` (secao 10, candidata 2). **Nao julgo o que propus**, e
+quem cria de fato e o revisor.
 
 ## 13. O que este resultado NAO afirma
 

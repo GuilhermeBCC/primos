@@ -35,7 +35,15 @@ Cronologia medida:
 
 Dos 12 achados, **8 são `tipo: defeito`**. A retrospectiva rodou 23 vezes nesse período.
 
-Isto **reescreve o diagnóstico anterior**. A revisão adversarial de 2026-09-02 explicou o "loop de melhoria não fecha" pela deduplicação por chave travada em `OP-018`. A dedup é real, mas está **a jusante**: a chamada morria antes de chegar lá. A causa raiz é esta.
+**Correção de 2026-09-02, mesma data:** a redação original desta seção dizia que isto "reescreve o
+diagnóstico anterior" e que a deduplicação por chave estava "a jusante". **As duas coisas são
+falsas.** No laço de `emitir`, o `continue` da dedup roda **antes** de `criar` — ela é a montante.
+E as duas causas são independentes: o `classe` abortava todas as chaves, a dedup trava só as que
+têm OP viva. Consertar `classe` em 13/08 **não** teria feito `bloqueios-abertos` emitir, porque
+`OP-018` já estava viva. Este defeito **acrescenta** uma causa; não substitui a outra.
+
+E o defeito era **latente**: ninguém passa `--emitir` em nenhum script, protocolo, papel ou rotina
+(medido em `OP-569`), então a chamada que ele derrubaria nunca ocorreu depois de 12/08.
 
 **Por que nenhum teste pegou:** não existe teste que exercite `emitir()` contra `createOpportunity`, e não existe porque **não dá para escrever um sem sujar a fila real** — a raiz é constante. Ao escrever o teste de `Z-043` isso aconteceu de verdade: uma oportunidade nasceu na fila viva, queimou o id `OP-568`, e teve de ser removida à mão junto com a linha do `RESERVAS.jsonl`. É exatamente o defeito **F11**, que `zeladoria.js` já teve e consertou aceitando `--raiz` com `--saida` obrigatório.
 

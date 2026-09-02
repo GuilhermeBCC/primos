@@ -117,10 +117,16 @@ const JANELA_RECENTE_MS = LIMIARES.janelaRecenteDias * 24 * HORA;
 // Duas medidas distintas, e confundi-las e o erro classico:
 //   ESPERA POR ESTADO   quanto tempo o trabalho passou parado em cada estado. Mede gargalo.
 //   PARADA AGORA        ha quanto tempo a tarefa viva nao transiciona. Mede o que esta preso.
+function contar(itens, chave) {
+  const saida = {};
+  for (const item of itens) { const k = chave(item); saida[k] = (saida[k] || 0) + 1; }
+  return saida;
+}
+
 function medirVazao(root, tarefas, agora) {
   const porEstado = new Map();
   const paradas = [];
-  const concluidas = [];
+  const terminais = [];
 
   for (const t of tarefas) {
     const ev = eventosDe(root, t.id);
@@ -143,7 +149,10 @@ function medirVazao(root, tarefas, agora) {
     const ultimo = Date.parse(ev.at(-1).at);
     if (TERMINAIS.has(t.status)) {
       const total = ultimo - Date.parse(ev[0].at);
-      if (Number.isFinite(total) && total >= 0) concluidas.push({ id: t.id, horas: horas(total), eventos: ev.length });
+      // Z-040: a lista guarda DESFECHO e CLASSE porque a mediana de um balde so mentia nas duas
+      // pontas — 27 canceladas e 8 falhadas entravam em "concluidas", e `plataforma` (mediana 9,2h)
+      // era agregada com `pesquisa` (85,0h), que difere por ordem de grandeza.
+      if (Number.isFinite(total) && total >= 0) terminais.push({ id: t.id, horas: horas(total), eventos: ev.length, desfecho: t.status, classe: t.classe || "(sem classe)" });
     } else if (Number.isFinite(ultimo)) {
       // Estado atual conta o tempo aberto: uma tarefa parada ha 5 dias nao aparece na soma
       // por estado se a gente so contar transicoes fechadas, e ela e justamente a que importa.
@@ -174,10 +183,21 @@ function medirVazao(root, tarefas, agora) {
     gargalo: espera[0] || null,
     paradas,
     parada_mais_antiga: paradas[0] || null,
-    concluidas: {
-      total: concluidas.length,
-      mediana_horas: mediana(concluidas.map((c) => c.horas)),
-      mediana_eventos: mediana(concluidas.map((c) => c.eventos)),
+    terminais: {
+      total: terminais.length,
+      por_desfecho: contar(terminais, (x) => x.desfecho),
+      mediana_horas: mediana(terminais.map((c) => c.horas)),
+      mediana_eventos: mediana(terminais.map((c) => c.eventos)),
+      concluidas: {
+        total: terminais.filter((x) => x.desfecho === "concluida").length,
+        mediana_horas: mediana(terminais.filter((x) => x.desfecho === "concluida").map((c) => c.horas)),
+      },
+      // A pergunta util e "esta tarefa demorou muito?", e ela so tem resposta dentro da classe.
+      por_classe: Object.fromEntries([...new Set(terminais.map((x) => x.classe))].sort().map((classe) => {
+        const desta = terminais.filter((x) => x.classe === classe);
+        const feitas = desta.filter((x) => x.desfecho === "concluida");
+        return [classe, { total: desta.length, mediana_horas: mediana(desta.map((c) => c.horas)), concluidas: feitas.length, mediana_horas_concluidas: mediana(feitas.map((c) => c.horas)) }];
+      })),
     },
   };
 }
@@ -947,7 +967,10 @@ function renderizar(m, a, g = null) {
     "> estado é a diferença entre transições consecutivas. Espera acumulada mede **gargalo**;",
     "> parada agora mede **o que está preso**. São perguntas diferentes.",
     "",
-    `- concluídas: **${m.vazao.concluidas.total}**, mediana de **${m.vazao.concluidas.mediana_horas ?? "—"}h** e **${m.vazao.concluidas.mediana_eventos ?? "—"}** transições da criação ao fim`,
+    `- terminais: **${m.vazao.terminais.total}** (${Object.entries(m.vazao.terminais.por_desfecho).map(([k, v]) => `${k} ${v}`).join(", ")}), mediana de **${m.vazao.terminais.mediana_horas ?? "—"}h** e **${m.vazao.terminais.mediana_eventos ?? "—"}** transições da criação ao fim`,
+    `- só \`concluida\`: **${m.vazao.terminais.concluidas.total}**, mediana de **${m.vazao.terminais.concluidas.mediana_horas ?? "—"}h**`,
+    // Z-040: sem a quebra por classe a mediana geral nao descreve nenhuma populacao real.
+    `- mediana por classe (só \`concluida\`): ${Object.entries(m.vazao.terminais.por_classe).map(([c, v]) => `\`${c}\` **${v.mediana_horas_concluidas ?? "—"}h** em ${v.concluidas}`).join(" · ") || "—"}`,
     `- gargalo: **\`${m.vazao.gargalo?.estado ?? "—"}\`** com ${m.vazao.gargalo?.horas ?? 0}h somadas em ${m.vazao.gargalo?.passagens ?? 0} passagens${m.vazao.anterior?.estado && m.vazao.anterior.estado !== (m.vazao.gargalo?.estado ?? null) ? ` — **trocou** desde a retrospectiva de ${m.vazao.anterior.data} (era \`${m.vazao.anterior.estado}\`)` : ""}`,
     `- viva parada há mais tempo: ${m.vazao.parada_mais_antiga ? `**${m.vazao.parada_mais_antiga.id}** em \`${m.vazao.parada_mais_antiga.estado}\` há ${m.vazao.parada_mais_antiga.horas}h` : "_nenhuma_"}`,
     "",

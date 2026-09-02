@@ -2230,7 +2230,52 @@ test("vazao mede espera por estado e o que esta preso agora, e sao medidas difer
   assert.equal(v.parada_mais_antiga.id, "T-302");
   assert.equal(v.parada_mais_antiga.horas, 30);
   assert.equal(v.paradas.length, 2);
-  assert.equal(v.concluidas.total, 0, "nenhuma terminal: mediana de ciclo nao se inventa com fila viva");
+  assert.equal(v.terminais.total, 0, "nenhuma terminal: mediana de ciclo nao se inventa com fila viva");
+  assert.deepEqual(v.terminais.por_desfecho, {});
+  assert.equal(v.terminais.concluidas.total, 0);
+  assert.deepEqual(v.terminais.por_classe, {});
+});
+
+// Z-040: a linha publicada dizia "concluidas: N, mediana Xh" contando TERMINAIS (concluida,
+// falhou E cancelada) e agregando classes que diferem por ordem de grandeza. Foi essa linha que
+// sustentou a comparacao de 70x da auditoria externa de 2026-09-01, que nao se reproduz.
+test("Z-040: a vazao separa desfecho e classe, e 'concluidas' nao conta cancelada nem falhou", async (t) => {
+  const root = path.join(temporaryRoot(t), "tarefas");
+  const base = Date.parse("2026-08-10T00:00:00.000Z");
+  const emH = (h) => new Date(base + h * 3_600_000).toISOString();
+  // O desfecho e a classe entram pelo array de tarefas, que e parametro de `medirVazao`; os
+  // eventos no disco dao so o intervalo. Percorrer o rito inteiro ate `concluida` custaria
+  // pareceres e nao exercitaria nada a mais do bucketing sob teste.
+  const comIntervalo = async (id, totalH) => {
+    await createTask(root, { id, title: `Terminal ${id}`, role: "agente-cientifico", objective: "o", instructions: "i", morte: "m", at: emH(0) });
+    await transitionTask(root, id, "contexto_pendente", { at: emH(totalH) });
+  };
+  await comIntervalo("T-401", 10);
+  await comIntervalo("T-402", 20);
+  await comIntervalo("T-403", 100);
+  await comIntervalo("T-404", 1);
+  await comIntervalo("T-405", 1);
+  const tarefas = [
+    { id: "T-401", status: "concluida", classe: "plataforma" },
+    { id: "T-402", status: "concluida", classe: "plataforma" },
+    { id: "T-403", status: "concluida", classe: "pesquisa" },
+    { id: "T-404", status: "cancelada", classe: "pesquisa" },
+    { id: "T-405", status: "falhou", classe: "pesquisa" },
+  ];
+  const v = medirVazao(root, tarefas, base + 200 * 3_600_000);
+
+  assert.equal(v.terminais.total, 5, "terminais conta os tres desfechos");
+  assert.deepEqual(v.terminais.por_desfecho, { concluida: 3, cancelada: 1, falhou: 1 });
+  assert.equal(v.terminais.concluidas.total, 3, "'concluidas' passa a contar so concluida");
+  // 5 valores (1,1,10,20,100) -> 10; so concluidas (10,20,100) -> 20. A linha antiga publicava
+  // a primeira com o rotulo da segunda.
+  assert.equal(v.terminais.mediana_horas, 10);
+  assert.equal(v.terminais.concluidas.mediana_horas, 20);
+  // E a quebra por classe, que e a unica que responde "esta tarefa demorou muito?".
+  assert.equal(v.terminais.por_classe.plataforma.mediana_horas_concluidas, 15);
+  assert.equal(v.terminais.por_classe.pesquisa.mediana_horas_concluidas, 100);
+  assert.equal(v.terminais.por_classe.pesquisa.total, 3);
+  assert.equal(v.terminais.por_classe.pesquisa.concluidas, 1);
 });
 
 

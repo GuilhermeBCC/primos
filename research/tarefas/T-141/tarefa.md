@@ -4,13 +4,13 @@ tipo_documento: operacao.tarefa
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tarefa_id: T-141
-estado_operacional: contexto_pronto
+estado_operacional: resultado_entregue
 papel: agente-cientifico
 classe: plataforma
 prioridade: 0
 criterio_de_morte: (a) RECUPERAR OUTRA COISA: se a decisao for recuperar e algum arquivo recuperado nao bater com o digest que o registro declarava para ele, a tarefa FALHA e nomeia quais — recuperar bytes diferentes dos citados seria pior que nao recuperar, porque a celula passaria a apontar para um arquivo que parece o certo. (b) DECISAO SEM NUMERO: se a entrega recomendar sem trazer as tres contagens — citados, existentes, recuperaveis —, falha. A decisao muda conforme sejam 5 ou 50 artefatos, e recomendar sem contar e opinar. (c) DEIXAR A CELULA MENTINDO: se a decisao for NAO recuperar, a tarefa tem de especificar o que passa a estar escrito nas celulas `Evidencia` afetadas — hoje varias afirmam evidencia regeneravel e isso deixou de ser verdade. Decidir nao recuperar e desfecho legitimo; decidir e deixar o registro afirmando o que nao vale, nao.
 criado_em: 2026-09-01T00:28:54.082Z
-atualizado_em: 2026-09-01T19:43:07.374Z
+atualizado_em: 2026-09-02T23:44:17.311Z
 ---
 
 # T-141 — medir e decidir o destino dos artefatos de codigo que sairam com legacy e que dezenas de claims citam como evidencia

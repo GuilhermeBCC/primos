@@ -1,0 +1,2442 @@
+{
+  "fonte": {
+    "registry": "fontes-legadas/brain/REGISTRY.md",
+    "arvore_hoje": "arvore-hoje.txt",
+    "arvore_pai": "arvore-329f324e-pai.txt",
+    "caminhos_no_inventario_hoje": 1898,
+    "caminhos_no_inventario_pai": 4884
+  },
+  "claims_parseados": 80,
+  "claims_com_citacao_de_arquivo": 54,
+  "claims_que_citam_codigo": 49,
+  "claims_com_todo_o_codigo_ausente_hoje": 47,
+  "claims_com_algum_codigo_ausente_hoje": 48,
+  "claims_com_algum_artefato_existente_hoje": 6,
+  "claims_com_codigo_irrecuperavel": [
+    "C-095",
+    "C-096",
+    "C-097",
+    "C-098",
+    "C-099",
+    "C-030",
+    "C-031"
+  ],
+  "anomalias_de_parsing": [
+    {
+      "linha": 116,
+      "id": "C-020",
+      "problema": "pipe nao escapado dentro de celula: 6 celulas em vez de 5; evidencia lida por ancora de status (indice 2), nao por indice fixo"
+    },
+    {
+      "linha": 131,
+      "id": "C-082",
+      "problema": "pipe nao escapado dentro de celula: 7 celulas em vez de 5; evidencia lida por ancora de status (indice 4), nao por indice fixo"
+    },
+    {
+      "linha": 169,
+      "id": "C-046",
+      "problema": "pipe nao escapado dentro de celula: 7 celulas em vez de 5; evidencia lida por ancora de status (indice 4), nao por indice fixo"
+    }
+  ],
+  "retratacoes_parseadas": 13,
+  "controles": [
+    {
+      "token": "np_cm_transition.cpp",
+      "esperado": {
+        "hoje": false,
+        "pai": true
+      },
+      "obtido": {
+        "hoje": false,
+        "pai": true
+      },
+      "ok": true
+    },
+    {
+      "token": "auditoria_r_crivo.cpp",
+      "esperado": {
+        "hoje": false,
+        "pai": true
+      },
+      "obtido": {
+        "hoje": false,
+        "pai": true
+      },
+      "ok": true
+    },
+    {
+      "token": "algebraic_hierarchy.py",
+      "esperado": {
+        "hoje": false
+      },
+      "obtido": {
+        "hoje": false,
+        "pai": false
+      },
+      "ok": true
+    },
+    {
+      "token": "research/evidencias/omega-paley-exato.c",
+      "esperado": {
+        "hoje": true
+      },
+      "obtido": {
+        "hoje": true,
+        "pai": true
+      },
+      "ok": true
+    }
+  ],
+  "arquivos_distintos_apos_fusao_de_tokens": 64,
+  "arquivos_distintos_codigo_apos_fusao": 53,
+  "tokens_fundidos": [
+    {
+      "token": "np_cm_transition.cpp",
+      "mesmo_arquivo_que": "brain/codigo/pesquisas/primos_curva_eliptica/codigo/np_cm_transition.cpp"
+    }
+  ],
+  "resolucoes_ambiguas": [
+    {
+      "token": "06_central_binomial_factorization.py",
+      "hits_hoje": 0,
+      "hits_pai": 2
+    },
+    {
+      "token": "08_super_chebyshev_bounds.py",
+      "hits_hoje": 0,
+      "hits_pai": 2
+    },
+    {
+      "token": "16_kummer_cumulative_valuation.py",
+      "hits_hoje": 0,
+      "hits_pai": 2
+    },
+    {
+      "token": "19_squarefree_binomial_density.py",
+      "hits_hoje": 0,
+      "hits_pai": 2
+    },
+    {
+      "token": "20_coprime_eigenvector_weights.py",
+      "hits_hoje": 0,
+      "hits_pai": 2
+    },
+    {
+      "token": "22_coprime_spectral_structuring.py",
+      "hits_hoje": 0,
+      "hits_pai": 2
+    },
+    {
+      "token": "artigos/10_.../literatura_17.md",
+      "hits_hoje": 1,
+      "hits_pai": 2
+    },
+    {
+      "token": "brain/pesquisas/primos_curva_eliptica/resultados/resultados_np_cm_transition_2026-05-15.md",
+      "hits_hoje": 1,
+      "hits_pai": 2
+    },
+    {
+      "token": "deep_generic.js",
+      "hits_hoje": 0,
+      "hits_pai": 2
+    },
+    {
+      "token": "exp04_parseval_identity.js",
+      "hits_hoje": 1,
+      "hits_pai": 2
+    },
+    {
+      "token": "fractal_wl_m8.py",
+      "hits_hoje": 0,
+      "hits_pai": 2
+    },
+    {
+      "token": "generate_constructive.py",
+      "hits_hoje": 0,
+      "hits_pai": 2
+    },
+    {
+      "token": "generate_plots.py",
+      "hits_hoje": 0,
+      "hits_pai": 2
+    },
+    {
+      "token": "labs/curvas_elipticas_schoof/verify_r09_wall_resultado.md",
+      "hits_hoje": 1,
+      "hits_pai": 2
+    },
+    {
+      "token": "n1_ck_vs_bits.py",
+      "hits_hoje": 0,
+      "hits_pai": 2
+    },
+    {
+      "token": "n3_jacobian.py",
+      "hits_hoje": 0,
+      "hits_pai": 2
+    },
+    {
+      "token": "n5_padic.py",
+      "hits_hoje": 0,
+      "hits_pai": 2
+    },
+    {
+      "token": "n6_prime_structure.py",
+      "hits_hoje": 0,
+      "hits_pai": 2
+    },
+    {
+      "token": "n9_spectral.py",
+      "hits_hoje": 0,
+      "hits_pai": 2
+    },
+    {
+      "token": "np_cm_transition.cpp",
+      "hits_hoje": 0,
+      "hits_pai": 2
+    },
+    {
+      "token": "perfect_hash.py",
+      "hits_hoje": 0,
+      "hits_pai": 2
+    },
+    {
+      "token": "prova_quarto_momento_2026-05-14.md",
+      "hits_hoje": 1,
+      "hits_pai": 2
+    },
+    {
+      "token": "schoof_256.py",
+      "hits_hoje": 0,
+      "hits_pai": 2
+    },
+    {
+      "token": "v58_kangaroo_glv.cu",
+      "hits_hoje": 0,
+      "hits_pai": 3
+    },
+    {
+      "token": "zeros_LE_v11.cpp",
+      "hits_hoje": 0,
+      "hits_pai": 2
+    }
+  ],
+  "por_claim": [
+    {
+      "id": "C-001",
+      "status": "✅",
+      "cita_arquivo": true,
+      "cita_codigo": false,
+      "codigo_citado": [],
+      "todo_codigo_ausente_hoje": false,
+      "algum_codigo_ausente_hoje": false,
+      "algum_artefato_existe_hoje": true,
+      "codigo_ausente_hoje_recuperavel": [],
+      "codigo_irrecuperavel": []
+    },
+    {
+      "id": "C-002",
+      "status": "✅",
+      "cita_arquivo": false,
+      "cita_codigo": false,
+      "codigo_citado": [],
+      "todo_codigo_ausente_hoje": false,
+      "algum_codigo_ausente_hoje": false,
+      "algum_artefato_existe_hoje": false,
+      "codigo_ausente_hoje_recuperavel": [],
+      "codigo_irrecuperavel": []
+    },
+    {
+      "id": "C-003",
+      "status": "✅",
+      "cita_arquivo": false,
+      "cita_codigo": false,
+      "codigo_citado": [],
+      "todo_codigo_ausente_hoje": false,
+      "algum_codigo_ausente_hoje": false,
+      "algum_artefato_existe_hoje": false,
+      "codigo_ausente_hoje_recuperavel": [],
+      "codigo_irrecuperavel": []
+    },
+    {
+      "id": "C-004",
+      "status": "❌ R-04",
+      "cita_arquivo": false,
+      "cita_codigo": false,
+      "codigo_citado": [],
+      "todo_codigo_ausente_hoje": false,
+      "algum_codigo_ausente_hoje": false,
+      "algum_artefato_existe_hoje": false,
+      "codigo_ausente_hoje_recuperavel": [],
+      "codigo_irrecuperavel": []
+    },
+    {
+      "id": "C-010",
+      "status": "✅",
+      "cita_arquivo": false,
+      "cita_codigo": false,
+      "codigo_citado": [],
+      "todo_codigo_ausente_hoje": false,
+      "algum_codigo_ausente_hoje": false,
+      "algum_artefato_existe_hoje": false,
+      "codigo_ausente_hoje_recuperavel": [],
+      "codigo_irrecuperavel": []
+    },
+    {
+      "id": "C-011",
+      "status": "✅",
+      "cita_arquivo": true,
+      "cita_codigo": true,
+      "codigo_citado": [
+        "np_cm_transition.cpp"
+      ],
+      "todo_codigo_ausente_hoje": true,
+      "algum_codigo_ausente_hoje": true,
+      "algum_artefato_existe_hoje": false,
+      "codigo_ausente_hoje_recuperavel": [
+        "np_cm_transition.cpp"
+      ],
+      "codigo_irrecuperavel": []
+    },
+    {
+      "id": "C-012",
+      "status": "❌ R-09",
+      "cita_arquivo": false,
+      "cita_codigo": false,
+      "codigo_citado": [],
+      "todo_codigo_ausente_hoje": false,
+      "algum_codigo_ausente_hoje": false,
+      "algum_artefato_existe_hoje": false,
+      "codigo_ausente_hoje_recuperavel": [],
+      "codigo_irrecuperavel": []
+    },
+    {
+      "id": "C-013",
+      "status": "⚠️",
+      "cita_arquivo": false,
+      "cita_codigo": false,
+      "codigo_citado": [],
+      "todo_codigo_ausente_hoje": false,
+      "algum_codigo_ausente_hoje": false,
+      "algum_artefato_existe_hoje": false,
+      "codigo_ausente_hoje_recuperavel": [],
+      "codigo_irrecuperavel": []
+    },
+    {
+      "id": "C-014",
+      "status": "✅",
+      "cita_arquivo": false,
+      "cita_codigo": false,
+      "codigo_citado": [],
+      "todo_codigo_ausente_hoje": false,
+      "algum_codigo_ausente_hoje": false,
+      "algum_artefato_existe_hoje": false,
+      "codigo_ausente_hoje_recuperavel": [],
+      "codigo_irrecuperavel": []
+    },
+    {
+      "id": "C-015",
+      "status": "✅",
+      "cita_arquivo": true,
+      "cita_codigo": true,
+      "codigo_citado": [
+        "deep_generic.js"
+      ],
+      "todo_codigo_ausente_hoje": true,
+      "algum_codigo_ausente_hoje": true,
+      "algum_artefato_existe_hoje": false,
+      "codigo_ausente_hoje_recuperavel": [
+        "deep_generic.js"
+      ],
+      "codigo_irrecuperavel": []
+    },
+    {
+      "id": "C-016",
+      "status": "✅",
+      "cita_arquivo": false,
+      "cita_codigo": false,
+      "codigo_citado": [],
+      "todo_codigo_ausente_hoje": false,
+      "algum_codigo_ausente_hoje": false,
+      "algum_artefato_existe_hoje": false,
+      "codigo_ausente_hoje_recuperavel": [],
+      "codigo_irrecuperavel": []
+    },
+    {
+      "id": "C-017",
+      "status": "✅",
+      "cita_arquivo": true,
+      "cita_codigo": true,
+      "codigo_citado": [
+        "zeros_LE_v11.cpp"
+      ],
+      "todo_codigo_ausente_hoje": true,
+      "algum_codigo_ausente_hoje": true,
+      "algum_artefato_existe_hoje": false,
+      "codigo_ausente_hoje_recuperavel": [
+        "zeros_LE_v11.cpp"
+      ],
+      "codigo_irrecuperavel": []
+    },
+    {
+      "id": "C-018",
+      "status": "✅",
+      "cita_arquivo": false,
+      "cita_codigo": false,
+      "codigo_citado": [],
+      "todo_codigo_ausente_hoje": false,
+      "algum_codigo_ausente_hoje": false,
+      "algum_artefato_existe_hoje": false,
+      "codigo_ausente_hoje_recuperavel": [],
+      "codigo_irrecuperavel": []
+    },
+    {
+      "id": "C-019",
+      "status": "✅",
+      "cita_arquivo": true,
+      "cita_codigo": true,
+      "codigo_citado": [
+        "schoof_bigint.py"
+      ],
+      "todo_codigo_ausente_hoje": true,
+      "algum_codigo_ausente_hoje": true,
+      "algum_artefato_existe_hoje": false,
+      "codigo_ausente_hoje_recuperavel": [
+        "schoof_bigint.py"
+      ],
+      "codigo_irrecuperavel": []
+    },
+    {
+      "id": "C-106",
+      "status": "✅",
+      "cita_arquivo": false,
+      "cita_codigo": false,
+      "codigo_citado": [],
+      "todo_codigo_ausente_hoje": false,
+      "algum_codigo_ausente_hoje": false,
+      "algum_artefato_existe_hoje": false,
+      "codigo_ausente_hoje_recuperavel": [],
+      "codigo_irrecuperavel": []
+    },
+    {
+      "id": "C-107",
+      "status": "✅",
+      "cita_arquivo": false,
+      "cita_codigo": false,
+      "codigo_citado": [],
+      "todo_codigo_ausente_hoje": false,
+      "algum_codigo_ausente_hoje": false,
+      "algum_artefato_existe_hoje": false,
+      "codigo_ausente_hoje_recuperavel": [],
+      "codigo_irrecuperavel": []
+    },
+    {
+      "id": "C-108",
+      "status": "✅",
+      "cita_arquivo": true,
+      "cita_codigo": false,
+      "codigo_citado": [],
+      "todo_codigo_ausente_hoje": false,
+      "algum_codigo_ausente_hoje": false,
+      "algum_artefato_existe_hoje": true,
+      "codigo_ausente_hoje_recuperavel": [],
+      "codigo_irrecuperavel": []
+    },
+    {
+      "id": "C-020",
+      "status": "✅",
+      "cita_arquivo": true,
+      "cita_codigo": true,
+      "codigo_citado": [
+        "brain/codigo/pesquisas/primos_curva_eliptica/codigo/np_cm_transition.cpp",
+        "np_cm_transition.cpp"
+      ],
+      "todo_codigo_ausente_hoje": true,
+      "algum_codigo_ausente_hoje": true,
+      "algum_artefato_existe_hoje": true,
+      "codigo_ausente_hoje_recuperavel": [
+        "brain/codigo/pesquisas/primos_curva_eliptica/codigo/np_cm_transition.cpp",
+        "np_cm_transition.cpp"
+      ],
+      "codigo_irrecuperavel": []
+    },
+    {
+      "id": "C-021",
+      "status": "✅",
+      "cita_arquivo": false,
+      "cita_codigo": false,
+      "codigo_citado": [],
+      "todo_codigo_ausente_hoje": false,
+      "algum_codigo_ausente_hoje": false,
+      "algum_artefato_existe_hoje": false,
+      "codigo_ausente_hoje_recuperavel": [],
+      "codigo_irrecuperavel": []
+    },
+    {
+      "id": "C-074",
+      "status": "✅",
+      "cita_arquivo": true,
+      "cita_codigo": true,
+      "codigo_citado": [
+        "c5_frobenius_verify.js"
+      ],
+      "todo_codigo_ausente_hoje": true,
+      "algum_codigo_ausente_hoje": true,
+      "algum_artefato_existe_hoje": false,
+      "codigo_ausente_hoje_recuperavel": [
+        "c5_frobenius_verify.js"
+      ],
+      "codigo_irrecuperavel": []
+    },
+    {
+      "id": "C-075",
+      "status": "✅",
+      "cita_arquivo": true,
+      "cita_codigo": true,
+      "codigo_citado": [
+        "c5_final_verify.js"
+      ],
+      "todo_codigo_ausente_hoje": true,
+      "algum_codigo_ausente_hoje": true,
+      "algum_artefato_existe_hoje": false,
+      "codigo_ausente_hoje_recuperavel": [
+        "c5_final_verify.js"
+      ],
+      "codigo_irrecuperavel": []
+    },
+    {
+      "id": "C-076",
+      "status": "✅",
+      "cita_arquivo": false,
+      "cita_codigo": false,
+      "codigo_citado": [],
+      "todo_codigo_ausente_hoje": false,
+      "algum_codigo_ausente_hoje": false,
+      "algum_artefato_existe_hoje": false,
+      "codigo_ausente_hoje_recuperavel": [],
+      "codigo_irrecuperavel": []
+    },
+    {
+      "id": "C-077",
+      "status": "✅",
+      "cita_arquivo": true,
+      "cita_codigo": true,
+      "codigo_citado": [
+        "bbmc_decaimento.cpp"
+      ],
+      "todo_codigo_ausente_hoje": true,
+      "algum_codigo_ausente_hoje": true,
+      "algum_artefato_existe_hoje": false,
+      "codigo_ausente_hoje_recuperavel": [
+        "bbmc_decaimento.cpp"
+      ],
+      "codigo_irrecuperavel": []
+    },
+    {
+      "id": "C-078",
+      "status": "✅",
+      "cita_arquivo": true,
+      "cita_codigo": true,
+      "codigo_citado": [
+        "pattern_search.js"
+      ],
+      "todo_codigo_ausente_hoje": true,
+      "algum_codigo_ausente_hoje": true,
+      "algum_artefato_existe_hoje": false,
+      "codigo_ausente_hoje_recuperavel": [
+        "pattern_search.js"
+      ],
+      "codigo_irrecuperavel": []
+    },
+    {
+      "id": "C-079",
+      "status": "✅",
+      "cita_arquivo": true,
+      "cita_codigo": true,
+      "codigo_citado": [
+        "dimensional_law.js"
+      ],
+      "todo_codigo_ausente_hoje": true,
+      "algum_codigo_ausente_hoje": true,
+      "algum_artefato_existe_hoje": false,
+      "codigo_ausente_hoje_recuperavel": [
+        "dimensional_law.js"
+      ],
+      "codigo_irrecuperavel": []
+    },
+    {
+      "id": "C-080",
+      "status": "✅",
+      "cita_arquivo": true,
+      "cita_codigo": true,
+      "codigo_citado": [
+        "clique_poly_update.js"
+      ],
+      "todo_codigo_ausente_hoje": true,
+      "algum_codigo_ausente_hoje": true,
+      "algum_artefato_existe_hoje": false,
+      "codigo_ausente_hoje_recuperavel": [
+        "clique_poly_update.js"
+      ],
+      "codigo_irrecuperavel": []
+    },
+    {
+      "id": "C-081",
+      "status": "✅",
+      "cita_arquivo": true,
+      "cita_codigo": true,
+      "codigo_citado": [
+        "complexity_analysis.js",
+        "pattern_search.js",
+        "research/evidencias/omega-paley-exato.c"
+      ],
+      "todo_codigo_ausente_hoje": false,
+      "algum_codigo_ausente_hoje": true,
+      "algum_artefato_existe_hoje": true,
+      "codigo_ausente_hoje_recuperavel": [
+        "complexity_analysis.js",
+        "pattern_search.js"
+      ],
+      "codigo_irrecuperavel": []
+    },
+    {
+      "id": "C-082",
+      "status": "✅",
+      "cita_arquivo": true,
+      "cita_codigo": true,
+      "codigo_citado": [
+        "src/e2e_excess_multiscale.js"
+      ],
+      "todo_codigo_ausente_hoje": true,
+      "algum_codigo_ausente_hoje": true,
+      "algum_artefato_existe_hoje": false,
+      "codigo_ausente_hoje_recuperavel": [
+        "src/e2e_excess_multiscale.js"
+      ],
+      "codigo_irrecuperavel": []
+    },
+    {
+      "id": "C-083",
+      "status": "✅",
+      "cita_arquivo": true,
+      "cita_codigo": false,
+      "codigo_citado": [],
+      "todo_codigo_ausente_hoje": false,
+      "algum_codigo_ausente_hoje": false,
+      "algum_artefato_existe_hoje": false,
+      "codigo_ausente_hoje_recuperavel": [],
+      "codigo_irrecuperavel": []
+    },
+    {
+      "id": "C-084",
+      "status": "✅",
+      "cita_arquivo": true,
+      "cita_codigo": false,
+      "codigo_citado": [],
+      "todo_codigo_ausente_hoje": false,
+      "algum_codigo_ausente_hoje": false,
+      "algum_artefato_existe_hoje": false,
+      "codigo_ausente_hoje_recuperavel": [],
+      "codigo_irrecuperavel": []
+    },
+    {
+      "id": "C-085",
+      "status": "✅",
+      "cita_arquivo": true,
+      "cita_codigo": true,
+      "codigo_citado": [
+        "src/e2d_excess_huge_primes.js"
+      ],
+      "todo_codigo_ausente_hoje": true,
+      "algum_codigo_ausente_hoje": true,
+      "algum_artefato_existe_hoje": false,
+      "codigo_ausente_hoje_recuperavel": [
+        "src/e2d_excess_huge_primes.js"
+      ],
+      "codigo_irrecuperavel": []
+    },
+    {
+      "id": "C-086",
+      "status": "✅",
+      "cita_arquivo": true,
+      "cita_codigo": true,
+      "codigo_citado": [
+        "src/r3_10_sat_fwl.py"
+      ],
+      "todo_codigo_ausente_hoje": true,
+      "algum_codigo_ausente_hoje": true,
+      "algum_artefato_existe_hoje": false,
+      "codigo_ausente_hoje_recuperavel": [
+        "src/r3_10_sat_fwl.py"
+      ],
+      "codigo_irrecuperavel": []
+    },
+    {
+      "id": "C-087",
+      "status": "✅",
+      "cita_arquivo": true,
+      "cita_codigo": true,
+      "codigo_citado": [
+        "generate_constructive.py"
+      ],
+      "todo_codigo_ausente_hoje": true,
+      "algum_codigo_ausente_hoje": true,
+      "algum_artefato_existe_hoje": false,
+      "codigo_ausente_hoje_recuperavel": [
+        "generate_constructive.py"
+      ],
+      "codigo_irrecuperavel": []
+    },
+    {
+      "id": "C-088",
+      "status": "✅",
+      "cita_arquivo": true,
+      "cita_codigo": true,
+      "codigo_citado": [
+        "perfect_hash.py",
+        "perfect_hash_m8.py"
+      ],
+      "todo_codigo_ausente_hoje": true,
+      "algum_codigo_ausente_hoje": true,
+      "algum_artefato_existe_hoje": false,
+      "codigo_ausente_hoje_recuperavel": [
+        "perfect_hash.py",
+        "perfect_hash_m8.py"
+      ],
+      "codigo_irrecuperavel": []
+    },
+    {
+      "id": "C-089",
+      "status": "✅",
+      "cita_arquivo": true,
+      "cita_codigo": true,
+      "codigo_citado": [
+        "fractal_wl_m8.py"
+      ],
+      "todo_codigo_ausente_hoje": true,
+      "algum_codigo_ausente_hoje": true,
+      "algum_artefato_existe_hoje": false,
+      "codigo_ausente_hoje_recuperavel": [
+        "fractal_wl_m8.py"
+      ],
+      "codigo_irrecuperavel": []
+    },
+    {
+      "id": "C-095",
+      "status": "✅",
+      "cita_arquivo": true,
+      "cita_codigo": true,
+      "codigo_citado": [
+        "proof_phase1_n8.py",
+        "proof_phase1_exhaustive.py"
+      ],
+      "todo_codigo_ausente_hoje": true,
+      "algum_codigo_ausente_hoje": true,
+      "algum_artefato_existe_hoje": false,
+      "codigo_ausente_hoje_recuperavel": [],
+      "codigo_irrecuperavel": [
+        "proof_phase1_n8.py",
+        "proof_phase1_exhaustive.py"
+      ]
+    },
+    {
+      "id": "C-096",
+      "status": "✅",
+      "cita_arquivo": true,
+      "cita_codigo": true,
+      "codigo_citado": [
+        "test_srg.py"
+      ],
+      "todo_codigo_ausente_hoje": true,
+      "algum_codigo_ausente_hoje": true,
+      "algum_artefato_existe_hoje": false,
+      "codigo_ausente_hoje_recuperavel": [],
+      "codigo_irrecuperavel": [
+        "test_srg.py"
+      ]
+    },
+    {
+      "id": "C-097",
+      "status": "✅",
+      "cita_arquivo": true,
+      "cita_codigo": true,
+      "codigo_citado": [
+        "algebraic_hierarchy.py"
+      ],
+      "todo_codigo_ausente_hoje": true,
+      "algum_codigo_ausente_hoje": true,
+      "algum_artefato_existe_hoje": false,
+      "codigo_ausente_hoje_recuperavel": [],
+      "codigo_irrecuperavel": [
+        "algebraic_hierarchy.py"
+      ]
+    },
+    {
+      "id": "C-112",
+      "status": "✅",
+      "cita_arquivo": true,
+      "cita_codigo": false,
+      "codigo_citado": [],
+      "todo_codigo_ausente_hoje": false,
+      "algum_codigo_ausente_hoje": false,
+      "algum_artefato_existe_hoje": true,
+      "codigo_ausente_hoje_recuperavel": [],
+      "codigo_irrecuperavel": []
+    },
+    {
+      "id": "C-098",
+      "status": "✅",
+      "cita_arquivo": true,
+      "cita_codigo": true,
+      "codigo_citado": [
+        "find_cubic_threshold.py",
+        "verify_fast.py"
+      ],
+      "todo_codigo_ausente_hoje": true,
+      "algum_codigo_ausente_hoje": true,
+      "algum_artefato_existe_hoje": false,
+      "codigo_ausente_hoje_recuperavel": [],
+      "codigo_irrecuperavel": [
+        "find_cubic_threshold.py",
+        "verify_fast.py"
+      ]
+    },
+    {
+      "id": "C-099",
+      "status": "✅",
+      "cita_arquivo": true,
+      "cita_codigo": true,
+      "codigo_citado": [
+        "verify_fast.py"
+      ],
+      "todo_codigo_ausente_hoje": true,
+      "algum_codigo_ausente_hoje": true,
+      "algum_artefato_existe_hoje": false,
+      "codigo_ausente_hoje_recuperavel": [],
+      "codigo_irrecuperavel": [
+        "verify_fast.py"
+      ]
+    },
+    {
+      "id": "C-030",
+      "status": "✅",
+      "cita_arquivo": true,
+      "cita_codigo": true,
+      "codigo_citado": [
+        "test_simpson.exe"
+      ],
+      "todo_codigo_ausente_hoje": true,
+      "algum_codigo_ausente_hoje": true,
+      "algum_artefato_existe_hoje": false,
+      "codigo_ausente_hoje_recuperavel": [],
+      "codigo_irrecuperavel": [
+        "test_simpson.exe"
+      ]
+    },
+    {
+      "id": "C-031",
+      "status": "✅",
+      "cita_arquivo": true,
+      "cita_codigo": true,
+      "codigo_citado": [
+        "moeda.exe"
+      ],
+      "todo_codigo_ausente_hoje": true,
+      "algum_codigo_ausente_hoje": true,
+      "algum_artefato_existe_hoje": false,
+      "codigo_ausente_hoje_recuperavel": [],
+      "codigo_irrecuperavel": [
+        "moeda.exe"
+      ]
+    },
+    {
+      "id": "C-032",
+      "status": "✅",
+      "cita_arquivo": true,
+      "cita_codigo": true,
+      "codigo_citado": [
+        "dispersao_v2.cpp"
+      ],
+      "todo_codigo_ausente_hoje": true,
+      "algum_codigo_ausente_hoje": true,
+      "algum_artefato_existe_hoje": false,
+      "codigo_ausente_hoje_recuperavel": [
+        "dispersao_v2.cpp"
+      ],
+      "codigo_irrecuperavel": []
+    },
+    {
+      "id": "C-033",
+      "status": "✅",
+      "cita_arquivo": true,
+      "cita_codigo": true,
+      "codigo_citado": [
+        "conexao_teorica.cpp"
+      ],
+      "todo_codigo_ausente_hoje": true,
+      "algum_codigo_ausente_hoje": true,
+      "algum_artefato_existe_hoje": false,
+      "codigo_ausente_hoje_recuperavel": [
+        "conexao_teorica.cpp"
+      ],
+      "codigo_irrecuperavel": []
+    },
+    {
+      "id": "C-034",
+      "status": "❌ R-08",
+      "cita_arquivo": false,
+      "cita_codigo": false,
+      "codigo_citado": [],
+      "todo_codigo_ausente_hoje": false,
+      "algum_codigo_ausente_hoje": false,
+      "algum_artefato_existe_hoje": false,
+      "codigo_ausente_hoje_recuperavel": [],
+      "codigo_irrecuperavel": []
+    },
+    {
+      "id": "C-109",
+      "status": "✅",
+      "cita_arquivo": true,
+      "cita_codigo": true,
+      "codigo_citado": [
+        "exp04_parseval_identity.js"
+      ],
+      "todo_codigo_ausente_hoje": false,
+      "algum_codigo_ausente_hoje": false,
+      "algum_artefato_existe_hoje": true,
+      "codigo_ausente_hoje_recuperavel": [],
+      "codigo_irrecuperavel": []
+    },
+    {
+      "id": "C-110",
+      "status": "✅",
+      "cita_arquivo": false,
+      "cita_codigo": false,
+      "codigo_citado": [],
+      "todo_codigo_ausente_hoje": false,
+      "algum_codigo_ausente_hoje": false,
+      "algum_artefato_existe_hoje": false,
+      "codigo_ausente_hoje_recuperavel": [],
+      "codigo_irrecuperavel": []
+    },
+    {
+      "id": "C-111",
+      "status": "✅",
+      "cita_arquivo": false,
+      "cita_codigo": false,
+      "codigo_citado": [],
+      "todo_codigo_ausente_hoje": false,
+      "algum_codigo_ausente_hoje": false,
+      "algum_artefato_existe_hoje": false,
+      "codigo_ausente_hoje_recuperavel": [],
+      "codigo_irrecuperavel": []
+    },
+    {
+      "id": "C-040",
+      "status": "✅",
+      "cita_arquivo": true,
+      "cita_codigo": true,
+      "codigo_citado": [
+        "termometro_m2.cpp"
+      ],
+      "todo_codigo_ausente_hoje": true,
+      "algum_codigo_ausente_hoje": true,
+      "algum_artefato_existe_hoje": false,
+      "codigo_ausente_hoje_recuperavel": [
+        "termometro_m2.cpp"
+      ],
+      "codigo_irrecuperavel": []
+    },
+    {
+      "id": "C-041",
+      "status": "✅",
+      "cita_arquivo": true,
+      "cita_codigo": true,
+      "codigo_citado": [
+        "frente_a_nicolas.cpp"
+      ],
+      "todo_codigo_ausente_hoje": true,
+      "algum_codigo_ausente_hoje": true,
+      "algum_artefato_existe_hoje": false,
+      "codigo_ausente_hoje_recuperavel": [
+        "frente_a_nicolas.cpp"
+      ],
+      "codigo_irrecuperavel": []
+    },
+    {
+      "id": "C-042",
+      "status": "✅",
+      "cita_arquivo": true,
+      "cita_codigo": true,
+      "codigo_citado": [
+        "formula_650_zeros.cpp"
+      ],
+      "todo_codigo_ausente_hoje": true,
+      "algum_codigo_ausente_hoje": true,
+      "algum_artefato_existe_hoje": false,
+      "codigo_ausente_hoje_recuperavel": [
+        "formula_650_zeros.cpp"
+      ],
+      "codigo_irrecuperavel": []
+    },
+    {
+      "id": "C-043",
+      "status": "✅",
+      "cita_arquivo": true,
+      "cita_codigo": true,
+      "codigo_citado": [
+        "auditoria_r_crivo.cpp"
+      ],
+      "todo_codigo_ausente_hoje": true,
+      "algum_codigo_ausente_hoje": true,
+      "algum_artefato_existe_hoje": false,
+      "codigo_ausente_hoje_recuperavel": [
+        "auditoria_r_crivo.cpp"
+      ],
+      "codigo_irrecuperavel": []
+    },
+    {
+      "id": "C-044",
+      "status": "✅",
+      "cita_arquivo": false,
+      "cita_codigo": false,
+      "codigo_citado": [],
+      "todo_codigo_ausente_hoje": false,
+      "algum_codigo_ausente_hoje": false,
+      "algum_artefato_existe_hoje": false,
+      "codigo_ausente_hoje_recuperavel": [],
+      "codigo_irrecuperavel": []
+    },
+    {
+      "id": "C-045",
+      "status": "✅",
+      "cita_arquivo": false,
+      "cita_codigo": false,
+      "codigo_citado": [],
+      "todo_codigo_ausente_hoje": false,
+      "algum_codigo_ausente_hoje": false,
+      "algum_artefato_existe_hoje": false,
+      "codigo_ausente_hoje_recuperavel": [],
+      "codigo_irrecuperavel": []
+    },
+    {
+      "id": "C-046",
+      "status": "❌ R-03",
+      "cita_arquivo": false,
+      "cita_codigo": false,
+      "codigo_citado": [],
+      "todo_codigo_ausente_hoje": false,
+      "algum_codigo_ausente_hoje": false,
+      "algum_artefato_existe_hoje": false,
+      "codigo_ausente_hoje_recuperavel": [],
+      "codigo_irrecuperavel": []
+    },
+    {
+      "id": "C-050",
+      "status": "✅",
+      "cita_arquivo": false,
+      "cita_codigo": false,
+      "codigo_citado": [],
+      "todo_codigo_ausente_hoje": false,
+      "algum_codigo_ausente_hoje": false,
+      "algum_artefato_existe_hoje": false,
+      "codigo_ausente_hoje_recuperavel": [],
+      "codigo_irrecuperavel": []
+    },
+    {
+      "id": "C-051",
+      "status": "✅",
+      "cita_arquivo": false,
+      "cita_codigo": false,
+      "codigo_citado": [],
+      "todo_codigo_ausente_hoje": false,
+      "algum_codigo_ausente_hoje": false,
+      "algum_artefato_existe_hoje": false,
+      "codigo_ausente_hoje_recuperavel": [],
+      "codigo_irrecuperavel": []
+    },
+    {
+      "id": "C-060",
+      "status": "✅",
+      "cita_arquivo": true,
+      "cita_codigo": true,
+      "codigo_citado": [
+        "n1_ck_vs_bits.py",
+        "n5_padic.py"
+      ],
+      "todo_codigo_ausente_hoje": true,
+      "algum_codigo_ausente_hoje": true,
+      "algum_artefato_existe_hoje": false,
+      "codigo_ausente_hoje_recuperavel": [
+        "n1_ck_vs_bits.py",
+        "n5_padic.py"
+      ],
+      "codigo_irrecuperavel": []
+    },
+    {
+      "id": "C-061",
+      "status": "✅",
+      "cita_arquivo": true,
+      "cita_codigo": true,
+      "codigo_citado": [
+        "n3_jacobian.py"
+      ],
+      "todo_codigo_ausente_hoje": true,
+      "algum_codigo_ausente_hoje": true,
+      "algum_artefato_existe_hoje": false,
+      "codigo_ausente_hoje_recuperavel": [
+        "n3_jacobian.py"
+      ],
+      "codigo_irrecuperavel": []
+    },
+    {
+      "id": "C-062",
+      "status": "✅",
+      "cita_arquivo": true,
+      "cita_codigo": true,
+      "codigo_citado": [
+        "schoof_256.py"
+      ],
+      "todo_codigo_ausente_hoje": true,
+      "algum_codigo_ausente_hoje": true,
+      "algum_artefato_existe_hoje": false,
+      "codigo_ausente_hoje_recuperavel": [
+        "schoof_256.py"
+      ],
+      "codigo_irrecuperavel": []
+    },
+    {
+      "id": "C-063",
+      "status": "✅",
+      "cita_arquivo": false,
+      "cita_codigo": false,
+      "codigo_citado": [],
+      "todo_codigo_ausente_hoje": false,
+      "algum_codigo_ausente_hoje": false,
+      "algum_artefato_existe_hoje": false,
+      "codigo_ausente_hoje_recuperavel": [],
+      "codigo_irrecuperavel": []
+    },
+    {
+      "id": "C-064",
+      "status": "✅",
+      "cita_arquivo": true,
+      "cita_codigo": true,
+      "codigo_citado": [
+        "n6_prime_structure.py",
+        "n9_spectral.py"
+      ],
+      "todo_codigo_ausente_hoje": true,
+      "algum_codigo_ausente_hoje": true,
+      "algum_artefato_existe_hoje": false,
+      "codigo_ausente_hoje_recuperavel": [
+        "n6_prime_structure.py",
+        "n9_spectral.py"
+      ],
+      "codigo_irrecuperavel": []
+    },
+    {
+      "id": "C-065",
+      "status": "✅",
+      "cita_arquivo": true,
+      "cita_codigo": true,
+      "codigo_citado": [
+        "v58_kangaroo_glv.cu"
+      ],
+      "todo_codigo_ausente_hoje": true,
+      "algum_codigo_ausente_hoje": true,
+      "algum_artefato_existe_hoje": false,
+      "codigo_ausente_hoje_recuperavel": [
+        "v58_kangaroo_glv.cu"
+      ],
+      "codigo_irrecuperavel": []
+    },
+    {
+      "id": "C-066",
+      "status": "✅",
+      "cita_arquivo": false,
+      "cita_codigo": false,
+      "codigo_citado": [],
+      "todo_codigo_ausente_hoje": false,
+      "algum_codigo_ausente_hoje": false,
+      "algum_artefato_existe_hoje": false,
+      "codigo_ausente_hoje_recuperavel": [],
+      "codigo_irrecuperavel": []
+    },
+    {
+      "id": "C-067",
+      "status": "✅",
+      "cita_arquivo": false,
+      "cita_codigo": false,
+      "codigo_citado": [],
+      "todo_codigo_ausente_hoje": false,
+      "algum_codigo_ausente_hoje": false,
+      "algum_artefato_existe_hoje": false,
+      "codigo_ausente_hoje_recuperavel": [],
+      "codigo_irrecuperavel": []
+    },
+    {
+      "id": "C-068",
+      "status": "✅",
+      "cita_arquivo": true,
+      "cita_codigo": true,
+      "codigo_citado": [
+        "validar_atkin_crt_claims_qpair64_r3_v1.py"
+      ],
+      "todo_codigo_ausente_hoje": true,
+      "algum_codigo_ausente_hoje": true,
+      "algum_artefato_existe_hoje": false,
+      "codigo_ausente_hoje_recuperavel": [
+        "validar_atkin_crt_claims_qpair64_r3_v1.py"
+      ],
+      "codigo_irrecuperavel": []
+    },
+    {
+      "id": "C-069",
+      "status": "✅",
+      "cita_arquivo": false,
+      "cita_codigo": false,
+      "codigo_citado": [],
+      "todo_codigo_ausente_hoje": false,
+      "algum_codigo_ausente_hoje": false,
+      "algum_artefato_existe_hoje": false,
+      "codigo_ausente_hoje_recuperavel": [],
+      "codigo_irrecuperavel": []
+    },
+    {
+      "id": "C-070",
+      "status": "✅",
+      "cita_arquivo": true,
+      "cita_codigo": true,
+      "codigo_citado": [
+        "validar_atkin_crt_qpair64_rank_kernel_v1.py"
+      ],
+      "todo_codigo_ausente_hoje": true,
+      "algum_codigo_ausente_hoje": true,
+      "algum_artefato_existe_hoje": false,
+      "codigo_ausente_hoje_recuperavel": [
+        "validar_atkin_crt_qpair64_rank_kernel_v1.py"
+      ],
+      "codigo_irrecuperavel": []
+    },
+    {
+      "id": "C-071",
+      "status": "✅",
+      "cita_arquivo": true,
+      "cita_codigo": true,
+      "codigo_citado": [
+        "validar_atkin_crt_qpair64_base65_observada_v1.py"
+      ],
+      "todo_codigo_ausente_hoje": true,
+      "algum_codigo_ausente_hoje": true,
+      "algum_artefato_existe_hoje": false,
+      "codigo_ausente_hoje_recuperavel": [
+        "validar_atkin_crt_qpair64_base65_observada_v1.py"
+      ],
+      "codigo_irrecuperavel": []
+    },
+    {
+      "id": "C-072",
+      "status": "✅",
+      "cita_arquivo": true,
+      "cita_codigo": true,
+      "codigo_citado": [
+        "23_espectral_gauss.py"
+      ],
+      "todo_codigo_ausente_hoje": true,
+      "algum_codigo_ausente_hoje": true,
+      "algum_artefato_existe_hoje": false,
+      "codigo_ausente_hoje_recuperavel": [
+        "23_espectral_gauss.py"
+      ],
+      "codigo_irrecuperavel": []
+    },
+    {
+      "id": "C-073",
+      "status": "✅",
+      "cita_arquivo": true,
+      "cita_codigo": true,
+      "codigo_citado": [
+        "25_densidade_nula_3d.py"
+      ],
+      "todo_codigo_ausente_hoje": true,
+      "algum_codigo_ausente_hoje": true,
+      "algum_artefato_existe_hoje": false,
+      "codigo_ausente_hoje_recuperavel": [
+        "25_densidade_nula_3d.py"
+      ],
+      "codigo_irrecuperavel": []
+    },
+    {
+      "id": "C-090",
+      "status": "✅",
+      "cita_arquivo": true,
+      "cita_codigo": true,
+      "codigo_citado": [
+        "generate_plots.py"
+      ],
+      "todo_codigo_ausente_hoje": true,
+      "algum_codigo_ausente_hoje": true,
+      "algum_artefato_existe_hoje": false,
+      "codigo_ausente_hoje_recuperavel": [
+        "generate_plots.py"
+      ],
+      "codigo_irrecuperavel": []
+    },
+    {
+      "id": "C-091",
+      "status": "✅",
+      "cita_arquivo": true,
+      "cita_codigo": true,
+      "codigo_citado": [
+        "06_central_binomial_factorization.py"
+      ],
+      "todo_codigo_ausente_hoje": true,
+      "algum_codigo_ausente_hoje": true,
+      "algum_artefato_existe_hoje": false,
+      "codigo_ausente_hoje_recuperavel": [
+        "06_central_binomial_factorization.py"
+      ],
+      "codigo_irrecuperavel": []
+    },
+    {
+      "id": "C-092",
+      "status": "🟡",
+      "cita_arquivo": true,
+      "cita_codigo": true,
+      "codigo_citado": [
+        "08_super_chebyshev_bounds.py"
+      ],
+      "todo_codigo_ausente_hoje": true,
+      "algum_codigo_ausente_hoje": true,
+      "algum_artefato_existe_hoje": false,
+      "codigo_ausente_hoje_recuperavel": [
+        "08_super_chebyshev_bounds.py"
+      ],
+      "codigo_irrecuperavel": []
+    },
+    {
+      "id": "C-093",
+      "status": "🟡",
+      "cita_arquivo": true,
+      "cita_codigo": true,
+      "codigo_citado": [
+        "16_kummer_cumulative_valuation.py"
+      ],
+      "todo_codigo_ausente_hoje": true,
+      "algum_codigo_ausente_hoje": true,
+      "algum_artefato_existe_hoje": false,
+      "codigo_ausente_hoje_recuperavel": [
+        "16_kummer_cumulative_valuation.py"
+      ],
+      "codigo_irrecuperavel": []
+    },
+    {
+      "id": "C-094",
+      "status": "🟡",
+      "cita_arquivo": true,
+      "cita_codigo": true,
+      "codigo_citado": [
+        "19_squarefree_binomial_density.py"
+      ],
+      "todo_codigo_ausente_hoje": true,
+      "algum_codigo_ausente_hoje": true,
+      "algum_artefato_existe_hoje": false,
+      "codigo_ausente_hoje_recuperavel": [
+        "19_squarefree_binomial_density.py"
+      ],
+      "codigo_irrecuperavel": []
+    },
+    {
+      "id": "C-100",
+      "status": "✅",
+      "cita_arquivo": true,
+      "cita_codigo": true,
+      "codigo_citado": [
+        "20_coprime_eigenvector_weights.py"
+      ],
+      "todo_codigo_ausente_hoje": true,
+      "algum_codigo_ausente_hoje": true,
+      "algum_artefato_existe_hoje": false,
+      "codigo_ausente_hoje_recuperavel": [
+        "20_coprime_eigenvector_weights.py"
+      ],
+      "codigo_irrecuperavel": []
+    },
+    {
+      "id": "C-101",
+      "status": "✅",
+      "cita_arquivo": true,
+      "cita_codigo": true,
+      "codigo_citado": [
+        "22_coprime_spectral_structuring.py"
+      ],
+      "todo_codigo_ausente_hoje": true,
+      "algum_codigo_ausente_hoje": true,
+      "algum_artefato_existe_hoje": false,
+      "codigo_ausente_hoje_recuperavel": [
+        "22_coprime_spectral_structuring.py"
+      ],
+      "codigo_irrecuperavel": []
+    },
+    {
+      "id": "C-105",
+      "status": "✅",
+      "cita_arquivo": false,
+      "cita_codigo": false,
+      "codigo_citado": [],
+      "todo_codigo_ausente_hoje": false,
+      "algum_codigo_ausente_hoje": false,
+      "algum_artefato_existe_hoje": false,
+      "codigo_ausente_hoje_recuperavel": [],
+      "codigo_irrecuperavel": []
+    }
+  ],
+  "extensoes": {
+    "py": 30,
+    "md": 11,
+    "cpp": 10,
+    "js": 10,
+    "exe": 2,
+    "c": 1,
+    "cu": 1
+  },
+  "contagens_todos_artefatos": {
+    "tokens_citados": 65,
+    "existem_hoje": 10,
+    "presentes_no_pai": 57,
+    "ausentes_hoje": 55,
+    "ausentes_hoje_mas_no_pai": 47,
+    "em_nenhuma_das_duas": 8
+  },
+  "contagens_apenas_codigo": {
+    "tokens_citados": 54,
+    "existem_hoje": 2,
+    "presentes_no_pai": 46,
+    "ausentes_hoje": 52,
+    "ausentes_hoje_mas_no_pai": 44,
+    "em_nenhuma_das_duas": 8
+  },
+  "artefatos": [
+    {
+      "token": "06_central_binomial_factorization.py",
+      "ext": "py",
+      "codigo": true,
+      "claims": [
+        "C-091"
+      ],
+      "hoje": null,
+      "pai": {
+        "modo": "basename",
+        "em": [
+          "legacy/brain/propostas_arquivadas/P-012_kummer_carries_fatoracao_bipartida/06_central_binomial_factorization.py",
+          "legacy/labs_archive/relacao_primo_quadrado_avancado/experiments/06_central_binomial_factorization.py"
+        ]
+      }
+    },
+    {
+      "token": "08_super_chebyshev_bounds.py",
+      "ext": "py",
+      "codigo": true,
+      "claims": [
+        "C-092"
+      ],
+      "hoje": null,
+      "pai": {
+        "modo": "basename",
+        "em": [
+          "legacy/brain/propostas_arquivadas/P-012_kummer_carries_fatoracao_bipartida/08_super_chebyshev_bounds.py",
+          "legacy/labs_archive/relacao_primo_quadrado_avancado/experiments/08_super_chebyshev_bounds.py"
+        ]
+      }
+    },
+    {
+      "token": "16_kummer_cumulative_valuation.py",
+      "ext": "py",
+      "codigo": true,
+      "claims": [
+        "C-093"
+      ],
+      "hoje": null,
+      "pai": {
+        "modo": "basename",
+        "em": [
+          "legacy/brain/propostas_arquivadas/P-012_kummer_carries_fatoracao_bipartida/16_kummer_cumulative_valuation.py",
+          "legacy/labs_archive/relacao_primo_quadrado_avancado/experiments/16_kummer_cumulative_valuation.py"
+        ]
+      }
+    },
+    {
+      "token": "19_squarefree_binomial_density.py",
+      "ext": "py",
+      "codigo": true,
+      "claims": [
+        "C-094"
+      ],
+      "hoje": null,
+      "pai": {
+        "modo": "basename",
+        "em": [
+          "legacy/brain/propostas_arquivadas/P-012_kummer_carries_fatoracao_bipartida/19_squarefree_binomial_density.py",
+          "legacy/labs_archive/relacao_primo_quadrado_avancado/experiments/19_squarefree_binomial_density.py"
+        ]
+      }
+    },
+    {
+      "token": "20_coprime_eigenvector_weights.py",
+      "ext": "py",
+      "codigo": true,
+      "claims": [
+        "C-100"
+      ],
+      "hoje": null,
+      "pai": {
+        "modo": "basename",
+        "em": [
+          "legacy/brain/propostas_arquivadas/P-005_estruturacao_espectral_coprimalidade/20_coprime_eigenvector_weights.py",
+          "legacy/labs_archive/relacao_primo_quadrado_avancado/experiments/20_coprime_eigenvector_weights.py"
+        ]
+      }
+    },
+    {
+      "token": "22_coprime_spectral_structuring.py",
+      "ext": "py",
+      "codigo": true,
+      "claims": [
+        "C-101"
+      ],
+      "hoje": null,
+      "pai": {
+        "modo": "basename",
+        "em": [
+          "legacy/brain/propostas_arquivadas/P-005_estruturacao_espectral_coprimalidade/22_coprime_spectral_structuring.py",
+          "legacy/labs_archive/relacao_primo_quadrado_avancado/experiments/22_coprime_spectral_structuring.py"
+        ]
+      }
+    },
+    {
+      "token": "23_espectral_gauss.py",
+      "ext": "py",
+      "codigo": true,
+      "claims": [
+        "C-072"
+      ],
+      "hoje": null,
+      "pai": {
+        "modo": "basename",
+        "em": [
+          "legacy/brain/propostas_arquivadas/P-006_generalizacao_espectral_gauss/experiments/23_espectral_gauss.py"
+        ]
+      }
+    },
+    {
+      "token": "25_densidade_nula_3d.py",
+      "ext": "py",
+      "codigo": true,
+      "claims": [
+        "C-073"
+      ],
+      "hoje": null,
+      "pai": {
+        "modo": "basename",
+        "em": [
+          "legacy/brain/propostas_arquivadas/P-008_densidade_nula_multidimensional/experiments/25_densidade_nula_3d.py"
+        ]
+      }
+    },
+    {
+      "token": "algebraic_hierarchy.py",
+      "ext": "py",
+      "codigo": true,
+      "claims": [
+        "C-097"
+      ],
+      "hoje": null,
+      "pai": null
+    },
+    {
+      "token": "artigos/10_.../literatura_17.md",
+      "ext": "md",
+      "codigo": false,
+      "claims": [
+        "C-109"
+      ],
+      "hoje": {
+        "modo": "basename",
+        "em": [
+          "artigos/10_rh_primorial_obstructions/literatura_17.md"
+        ]
+      },
+      "pai": {
+        "modo": "basename",
+        "em": [
+          "artigos/10_rh_primorial_obstructions/literatura_17.md",
+          "legacy/artigos/10_rh_primorial_obstructions/literatura_17.md"
+        ]
+      }
+    },
+    {
+      "token": "artigos/10_rh_primorial_obstructions/theorem1_proof.md",
+      "ext": "md",
+      "codigo": false,
+      "claims": [
+        "C-109"
+      ],
+      "hoje": {
+        "modo": "caminho-exato",
+        "em": [
+          "artigos/10_rh_primorial_obstructions/theorem1_proof.md"
+        ]
+      },
+      "pai": {
+        "modo": "caminho-exato",
+        "em": [
+          "artigos/10_rh_primorial_obstructions/theorem1_proof.md"
+        ]
+      }
+    },
+    {
+      "token": "auditoria_r_crivo.cpp",
+      "ext": "cpp",
+      "codigo": true,
+      "claims": [
+        "C-043"
+      ],
+      "hoje": null,
+      "pai": {
+        "modo": "basename",
+        "em": [
+          "legacy/brain/codigo/pesquisas/ponte_mat_cs/codigo/auditoria_r_crivo.cpp"
+        ]
+      }
+    },
+    {
+      "token": "bbmc_decaimento.cpp",
+      "ext": "cpp",
+      "codigo": true,
+      "claims": [
+        "C-077"
+      ],
+      "hoje": null,
+      "pai": {
+        "modo": "basename",
+        "em": [
+          "legacy/labs_archive/ramsey_paley_clique/src/bbmc_decaimento.cpp"
+        ]
+      }
+    },
+    {
+      "token": "brain/codigo/pesquisas/primos_curva_eliptica/codigo/np_cm_transition.cpp",
+      "ext": "cpp",
+      "codigo": true,
+      "claims": [
+        "C-020"
+      ],
+      "hoje": null,
+      "pai": {
+        "modo": "sufixo-de-caminho",
+        "em": [
+          "legacy/brain/codigo/pesquisas/primos_curva_eliptica/codigo/np_cm_transition.cpp"
+        ]
+      }
+    },
+    {
+      "token": "brain/pesquisas/primos_curva_eliptica/resultados/resultados_np_cm_transition_2026-05-15.md",
+      "ext": "md",
+      "codigo": false,
+      "claims": [
+        "C-020"
+      ],
+      "hoje": {
+        "modo": "sufixo-de-caminho",
+        "em": [
+          "fontes-legadas/brain/pesquisas/primos_curva_eliptica/resultados/resultados_np_cm_transition_2026-05-15.md"
+        ]
+      },
+      "pai": {
+        "modo": "sufixo-de-caminho",
+        "em": [
+          "fontes-legadas/brain/pesquisas/primos_curva_eliptica/resultados/resultados_np_cm_transition_2026-05-15.md",
+          "legacy/brain/pesquisas/primos_curva_eliptica/resultados/resultados_np_cm_transition_2026-05-15.md"
+        ]
+      }
+    },
+    {
+      "token": "c5_final_verify.js",
+      "ext": "js",
+      "codigo": true,
+      "claims": [
+        "C-075"
+      ],
+      "hoje": null,
+      "pai": {
+        "modo": "basename",
+        "em": [
+          "legacy/labs_archive/ramsey_paley_clique/src/c5_final_verify.js"
+        ]
+      }
+    },
+    {
+      "token": "c5_frobenius_verify.js",
+      "ext": "js",
+      "codigo": true,
+      "claims": [
+        "C-074"
+      ],
+      "hoje": null,
+      "pai": {
+        "modo": "basename",
+        "em": [
+          "legacy/labs_archive/ramsey_paley_clique/src/c5_frobenius_verify.js"
+        ]
+      }
+    },
+    {
+      "token": "clique_poly_update.js",
+      "ext": "js",
+      "codigo": true,
+      "claims": [
+        "C-080"
+      ],
+      "hoje": null,
+      "pai": {
+        "modo": "basename",
+        "em": [
+          "legacy/labs_archive/ramsey_paley_clique/src/clique_poly_update.js"
+        ]
+      }
+    },
+    {
+      "token": "complexity_analysis.js",
+      "ext": "js",
+      "codigo": true,
+      "claims": [
+        "C-081"
+      ],
+      "hoje": null,
+      "pai": {
+        "modo": "basename",
+        "em": [
+          "legacy/labs_archive/ramsey_paley_clique/src/complexity_analysis.js"
+        ]
+      }
+    },
+    {
+      "token": "conexao_teorica.cpp",
+      "ext": "cpp",
+      "codigo": true,
+      "claims": [
+        "C-033"
+      ],
+      "hoje": null,
+      "pai": {
+        "modo": "basename",
+        "em": [
+          "legacy/brain/codigo/pesquisas/ponte_mat_cs/codigo/conexao_teorica.cpp"
+        ]
+      }
+    },
+    {
+      "token": "deep_generic.js",
+      "ext": "js",
+      "codigo": true,
+      "claims": [
+        "C-015"
+      ],
+      "hoje": null,
+      "pai": {
+        "modo": "basename",
+        "em": [
+          "legacy/brain/codigo/pesquisas/primos_curva_eliptica/deep_generic.js",
+          "legacy/labs/curvas_elipticas_schoof/codigo/deep_generic.js"
+        ]
+      }
+    },
+    {
+      "token": "dimensional_law.js",
+      "ext": "js",
+      "codigo": true,
+      "claims": [
+        "C-079"
+      ],
+      "hoje": null,
+      "pai": {
+        "modo": "basename",
+        "em": [
+          "legacy/labs_archive/ramsey_paley_clique/src/dimensional_law.js"
+        ]
+      }
+    },
+    {
+      "token": "dispersao_v2.cpp",
+      "ext": "cpp",
+      "codigo": true,
+      "claims": [
+        "C-032"
+      ],
+      "hoje": null,
+      "pai": {
+        "modo": "basename",
+        "em": [
+          "legacy/brain/codigo/pesquisas/ponte_mat_cs/codigo/dispersao_v2.cpp"
+        ]
+      }
+    },
+    {
+      "token": "docs/ANALISE_TEORICA_SOMA_M1.md",
+      "ext": "md",
+      "codigo": false,
+      "claims": [
+        "C-084"
+      ],
+      "hoje": null,
+      "pai": {
+        "modo": "sufixo-de-caminho",
+        "em": [
+          "legacy/labs_archive/ramsey_paley_clique/docs/ANALISE_TEORICA_SOMA_M1.md"
+        ]
+      }
+    },
+    {
+      "token": "docs/CONJECTURA_REPULSAO_FORMAL.md",
+      "ext": "md",
+      "codigo": false,
+      "claims": [
+        "C-083"
+      ],
+      "hoje": null,
+      "pai": {
+        "modo": "sufixo-de-caminho",
+        "em": [
+          "legacy/labs_archive/ramsey_paley_clique/docs/CONJECTURA_REPULSAO_FORMAL.md"
+        ]
+      }
+    },
+    {
+      "token": "exp04_parseval_identity.js",
+      "ext": "js",
+      "codigo": true,
+      "claims": [
+        "C-109"
+      ],
+      "hoje": {
+        "modo": "basename",
+        "em": [
+          "artigos/10_rh_primorial_obstructions/experiments/exp04_parseval_identity.js"
+        ]
+      },
+      "pai": {
+        "modo": "basename",
+        "em": [
+          "artigos/10_rh_primorial_obstructions/experiments/exp04_parseval_identity.js",
+          "legacy/artigos/10_rh_primorial_obstructions/experiments/exp04_parseval_identity.js"
+        ]
+      }
+    },
+    {
+      "token": "find_cubic_threshold.py",
+      "ext": "py",
+      "codigo": true,
+      "claims": [
+        "C-098"
+      ],
+      "hoje": null,
+      "pai": null
+    },
+    {
+      "token": "formula_650_zeros.cpp",
+      "ext": "cpp",
+      "codigo": true,
+      "claims": [
+        "C-042"
+      ],
+      "hoje": null,
+      "pai": {
+        "modo": "basename",
+        "em": [
+          "legacy/brain/codigo/pesquisas/ponte_mat_cs/codigo/formula_650_zeros.cpp"
+        ]
+      }
+    },
+    {
+      "token": "fractal_wl_m8.py",
+      "ext": "py",
+      "codigo": true,
+      "claims": [
+        "C-089"
+      ],
+      "hoje": null,
+      "pai": {
+        "modo": "basename",
+        "em": [
+          "legacy/brain/propostas_arquivadas/P-011_isomorfismo_fractal_wl_hash_perfeito/fractal_wl_m8.py",
+          "legacy/labs_archive/ramsey_isomorfismo_5v/src/fractal_wl_m8.py"
+        ]
+      }
+    },
+    {
+      "token": "frente_a_nicolas.cpp",
+      "ext": "cpp",
+      "codigo": true,
+      "claims": [
+        "C-041"
+      ],
+      "hoje": null,
+      "pai": {
+        "modo": "basename",
+        "em": [
+          "legacy/brain/codigo/pesquisas/ponte_mat_cs/codigo/frente_a_nicolas.cpp"
+        ]
+      }
+    },
+    {
+      "token": "generate_constructive.py",
+      "ext": "py",
+      "codigo": true,
+      "claims": [
+        "C-087"
+      ],
+      "hoje": null,
+      "pai": {
+        "modo": "basename",
+        "em": [
+          "legacy/brain/propostas_arquivadas/P-011_isomorfismo_fractal_wl_hash_perfeito/generate_constructive.py",
+          "legacy/labs_archive/ramsey_isomorfismo_5v/src/generate_constructive.py"
+        ]
+      }
+    },
+    {
+      "token": "generate_plots.py",
+      "ext": "py",
+      "codigo": true,
+      "claims": [
+        "C-090"
+      ],
+      "hoje": null,
+      "pai": {
+        "modo": "basename",
+        "em": [
+          "legacy/brain/propostas_arquivadas/P-012_kummer_carries_fatoracao_bipartida/generate_plots.py",
+          "legacy/labs_archive/relacao_primo_quadrado_avancado/generate_plots.py"
+        ]
+      }
+    },
+    {
+      "token": "labs/curvas_elipticas_schoof/verify_r09_wall_resultado.md",
+      "ext": "md",
+      "codigo": false,
+      "claims": [
+        "C-108"
+      ],
+      "hoje": {
+        "modo": "sufixo-de-caminho",
+        "em": [
+          "fontes-legadas/labs/curvas_elipticas_schoof/verify_r09_wall_resultado.md"
+        ]
+      },
+      "pai": {
+        "modo": "sufixo-de-caminho",
+        "em": [
+          "fontes-legadas/labs/curvas_elipticas_schoof/verify_r09_wall_resultado.md",
+          "legacy/labs/curvas_elipticas_schoof/verify_r09_wall_resultado.md"
+        ]
+      }
+    },
+    {
+      "token": "moeda.exe",
+      "ext": "exe",
+      "codigo": true,
+      "claims": [
+        "C-031"
+      ],
+      "hoje": null,
+      "pai": null
+    },
+    {
+      "token": "n1_ck_vs_bits.py",
+      "ext": "py",
+      "codigo": true,
+      "claims": [
+        "C-060"
+      ],
+      "hoje": null,
+      "pai": {
+        "modo": "basename",
+        "em": [
+          "legacy/brain/propostas_arquivadas/P-003_investigacao_ecdlp_orbita/n1_ck_vs_bits.py",
+          "legacy/labs/curvas_elipticas_schoof/codigo/n1_ck_vs_bits.py"
+        ]
+      }
+    },
+    {
+      "token": "n3_jacobian.py",
+      "ext": "py",
+      "codigo": true,
+      "claims": [
+        "C-061"
+      ],
+      "hoje": null,
+      "pai": {
+        "modo": "basename",
+        "em": [
+          "legacy/brain/propostas_arquivadas/P-003_investigacao_ecdlp_orbita/n3_jacobian.py",
+          "legacy/labs/curvas_elipticas_schoof/codigo/n3_jacobian.py"
+        ]
+      }
+    },
+    {
+      "token": "n5_padic.py",
+      "ext": "py",
+      "codigo": true,
+      "claims": [
+        "C-060"
+      ],
+      "hoje": null,
+      "pai": {
+        "modo": "basename",
+        "em": [
+          "legacy/brain/propostas_arquivadas/P-003_investigacao_ecdlp_orbita/n5_padic.py",
+          "legacy/labs/curvas_elipticas_schoof/codigo/n5_padic.py"
+        ]
+      }
+    },
+    {
+      "token": "n6_prime_structure.py",
+      "ext": "py",
+      "codigo": true,
+      "claims": [
+        "C-064"
+      ],
+      "hoje": null,
+      "pai": {
+        "modo": "basename",
+        "em": [
+          "legacy/brain/propostas_arquivadas/P-003_investigacao_ecdlp_orbita/n6_prime_structure.py",
+          "legacy/labs/curvas_elipticas_schoof/codigo/n6_prime_structure.py"
+        ]
+      }
+    },
+    {
+      "token": "n9_spectral.py",
+      "ext": "py",
+      "codigo": true,
+      "claims": [
+        "C-064"
+      ],
+      "hoje": null,
+      "pai": {
+        "modo": "basename",
+        "em": [
+          "legacy/brain/propostas_arquivadas/P-003_investigacao_ecdlp_orbita/n9_spectral.py",
+          "legacy/labs/curvas_elipticas_schoof/codigo/n9_spectral.py"
+        ]
+      }
+    },
+    {
+      "token": "np_cm_transition.cpp",
+      "ext": "cpp",
+      "codigo": true,
+      "claims": [
+        "C-011",
+        "C-020"
+      ],
+      "hoje": null,
+      "pai": {
+        "modo": "basename",
+        "em": [
+          "legacy/brain/codigo/pesquisas/primos_curva_eliptica/codigo/np_cm_transition.cpp",
+          "legacy/labs/curvas_elipticas_schoof/codigo/np_cm_transition.cpp"
+        ]
+      }
+    },
+    {
+      "token": "pattern_search.js",
+      "ext": "js",
+      "codigo": true,
+      "claims": [
+        "C-078",
+        "C-081"
+      ],
+      "hoje": null,
+      "pai": {
+        "modo": "basename",
+        "em": [
+          "legacy/labs_archive/ramsey_paley_clique/src/pattern_search.js"
+        ]
+      }
+    },
+    {
+      "token": "perfect_hash_m8.py",
+      "ext": "py",
+      "codigo": true,
+      "claims": [
+        "C-088"
+      ],
+      "hoje": null,
+      "pai": {
+        "modo": "basename",
+        "em": [
+          "legacy/labs_archive/ramsey_isomorfismo_5v/src/perfect_hash_m8.py"
+        ]
+      }
+    },
+    {
+      "token": "perfect_hash.py",
+      "ext": "py",
+      "codigo": true,
+      "claims": [
+        "C-088"
+      ],
+      "hoje": null,
+      "pai": {
+        "modo": "basename",
+        "em": [
+          "legacy/brain/propostas_arquivadas/P-011_isomorfismo_fractal_wl_hash_perfeito/perfect_hash.py",
+          "legacy/labs_archive/ramsey_isomorfismo_5v/src/perfect_hash.py"
+        ]
+      }
+    },
+    {
+      "token": "proof_phase1_exhaustive.py",
+      "ext": "py",
+      "codigo": true,
+      "claims": [
+        "C-095"
+      ],
+      "hoje": null,
+      "pai": null
+    },
+    {
+      "token": "proof_phase1_n8.py",
+      "ext": "py",
+      "codigo": true,
+      "claims": [
+        "C-095"
+      ],
+      "hoje": null,
+      "pai": null
+    },
+    {
+      "token": "prova_quarto_momento_2026-05-14.md",
+      "ext": "md",
+      "codigo": false,
+      "claims": [
+        "C-001"
+      ],
+      "hoje": {
+        "modo": "basename",
+        "em": [
+          "fontes-legadas/brain/pesquisas/uniformidade_tensorial_vaughan/resultados/prova_quarto_momento_2026-05-14.md"
+        ]
+      },
+      "pai": {
+        "modo": "basename",
+        "em": [
+          "fontes-legadas/brain/pesquisas/uniformidade_tensorial_vaughan/resultados/prova_quarto_momento_2026-05-14.md",
+          "legacy/brain/pesquisas/uniformidade_tensorial_vaughan/resultados/prova_quarto_momento_2026-05-14.md"
+        ]
+      }
+    },
+    {
+      "token": "research/entregas/T-009-c-020.md",
+      "ext": "md",
+      "codigo": false,
+      "claims": [
+        "C-020"
+      ],
+      "hoje": {
+        "modo": "caminho-exato",
+        "em": [
+          "research/entregas/T-009-c-020.md"
+        ]
+      },
+      "pai": {
+        "modo": "caminho-exato",
+        "em": [
+          "research/entregas/T-009-c-020.md"
+        ]
+      }
+    },
+    {
+      "token": "research/entregas/T-011-c-097.md",
+      "ext": "md",
+      "codigo": false,
+      "claims": [
+        "C-112"
+      ],
+      "hoje": {
+        "modo": "caminho-exato",
+        "em": [
+          "research/entregas/T-011-c-097.md"
+        ]
+      },
+      "pai": {
+        "modo": "caminho-exato",
+        "em": [
+          "research/entregas/T-011-c-097.md"
+        ]
+      }
+    },
+    {
+      "token": "research/evidencias/externas/MED-C081-omega-exato-ate-1493.md",
+      "ext": "md",
+      "codigo": false,
+      "claims": [
+        "C-081"
+      ],
+      "hoje": {
+        "modo": "caminho-exato",
+        "em": [
+          "research/evidencias/externas/MED-C081-omega-exato-ate-1493.md"
+        ]
+      },
+      "pai": {
+        "modo": "caminho-exato",
+        "em": [
+          "research/evidencias/externas/MED-C081-omega-exato-ate-1493.md"
+        ]
+      }
+    },
+    {
+      "token": "research/evidencias/omega-paley-exato.c",
+      "ext": "c",
+      "codigo": true,
+      "claims": [
+        "C-081"
+      ],
+      "hoje": {
+        "modo": "caminho-exato",
+        "em": [
+          "research/evidencias/omega-paley-exato.c"
+        ]
+      },
+      "pai": {
+        "modo": "caminho-exato",
+        "em": [
+          "research/evidencias/omega-paley-exato.c"
+        ]
+      }
+    },
+    {
+      "token": "schoof_256.py",
+      "ext": "py",
+      "codigo": true,
+      "claims": [
+        "C-062"
+      ],
+      "hoje": null,
+      "pai": {
+        "modo": "basename",
+        "em": [
+          "legacy/brain/propostas_arquivadas/P-003_investigacao_ecdlp_orbita/schoof_256.py",
+          "legacy/labs/curvas_elipticas_schoof/codigo/schoof_256.py"
+        ]
+      }
+    },
+    {
+      "token": "schoof_bigint.py",
+      "ext": "py",
+      "codigo": true,
+      "claims": [
+        "C-019"
+      ],
+      "hoje": null,
+      "pai": {
+        "modo": "basename",
+        "em": [
+          "legacy/labs/curvas_elipticas_schoof/codigo/schoof_bigint.py"
+        ]
+      }
+    },
+    {
+      "token": "src/e2d_excess_huge_primes.js",
+      "ext": "js",
+      "codigo": true,
+      "claims": [
+        "C-085"
+      ],
+      "hoje": null,
+      "pai": {
+        "modo": "sufixo-de-caminho",
+        "em": [
+          "legacy/labs_archive/ramsey_paley_clique/src/e2d_excess_huge_primes.js"
+        ]
+      }
+    },
+    {
+      "token": "src/e2e_excess_multiscale.js",
+      "ext": "js",
+      "codigo": true,
+      "claims": [
+        "C-082"
+      ],
+      "hoje": null,
+      "pai": {
+        "modo": "sufixo-de-caminho",
+        "em": [
+          "legacy/labs_archive/ramsey_paley_clique/src/e2e_excess_multiscale.js"
+        ]
+      }
+    },
+    {
+      "token": "src/r3_10_sat_fwl.py",
+      "ext": "py",
+      "codigo": true,
+      "claims": [
+        "C-086"
+      ],
+      "hoje": null,
+      "pai": {
+        "modo": "sufixo-de-caminho",
+        "em": [
+          "legacy/labs_archive/ramsey_paley_clique/src/r3_10_sat_fwl.py"
+        ]
+      }
+    },
+    {
+      "token": "TEOREMA_COMPLETUDE.md",
+      "ext": "md",
+      "codigo": false,
+      "claims": [
+        "C-095",
+        "C-096",
+        "C-097",
+        "C-112",
+        "C-098",
+        "C-099"
+      ],
+      "hoje": null,
+      "pai": {
+        "modo": "basename",
+        "em": [
+          "legacy/labs_archive/ramsey_isomorfismo_5v/TEOREMA_COMPLETUDE.md"
+        ]
+      }
+    },
+    {
+      "token": "termometro_m2.cpp",
+      "ext": "cpp",
+      "codigo": true,
+      "claims": [
+        "C-040"
+      ],
+      "hoje": null,
+      "pai": {
+        "modo": "basename",
+        "em": [
+          "legacy/brain/codigo/pesquisas/ponte_mat_cs/codigo/termometro_m2.cpp"
+        ]
+      }
+    },
+    {
+      "token": "test_simpson.exe",
+      "ext": "exe",
+      "codigo": true,
+      "claims": [
+        "C-030"
+      ],
+      "hoje": null,
+      "pai": null
+    },
+    {
+      "token": "test_srg.py",
+      "ext": "py",
+      "codigo": true,
+      "claims": [
+        "C-096"
+      ],
+      "hoje": null,
+      "pai": null
+    },
+    {
+      "token": "v58_kangaroo_glv.cu",
+      "ext": "cu",
+      "codigo": true,
+      "claims": [
+        "C-065"
+      ],
+      "hoje": null,
+      "pai": {
+        "modo": "basename",
+        "em": [
+          "legacy/brain/propostas_arquivadas/P-004_motor_v58_estado_atual/v58_kangaroo_glv.cu",
+          "legacy/engenharia/bitcoin_puzzle/puzzle135/codigo/v58_kangaroo_glv.cu",
+          "legacy/engenharia/bitcoin_puzzle/puzzle135/v58_kangaroo_glv.cu"
+        ]
+      }
+    },
+    {
+      "token": "validar_atkin_crt_claims_qpair64_r3_v1.py",
+      "ext": "py",
+      "codigo": true,
+      "claims": [
+        "C-068"
+      ],
+      "hoje": null,
+      "pai": {
+        "modo": "basename",
+        "em": [
+          "legacy/brain/codigo/objetivos/obj_1_geracao_primos/validacoes/validar_atkin_crt_claims_qpair64_r3_v1.py"
+        ]
+      }
+    },
+    {
+      "token": "validar_atkin_crt_qpair64_base65_observada_v1.py",
+      "ext": "py",
+      "codigo": true,
+      "claims": [
+        "C-071"
+      ],
+      "hoje": null,
+      "pai": {
+        "modo": "basename",
+        "em": [
+          "legacy/brain/codigo/objetivos/obj_1_geracao_primos/validacoes/validar_atkin_crt_qpair64_base65_observada_v1.py"
+        ]
+      }
+    },
+    {
+      "token": "validar_atkin_crt_qpair64_rank_kernel_v1.py",
+      "ext": "py",
+      "codigo": true,
+      "claims": [
+        "C-070"
+      ],
+      "hoje": null,
+      "pai": {
+        "modo": "basename",
+        "em": [
+          "legacy/brain/codigo/objetivos/obj_1_geracao_primos/validacoes/validar_atkin_crt_qpair64_rank_kernel_v1.py"
+        ]
+      }
+    },
+    {
+      "token": "verify_fast.py",
+      "ext": "py",
+      "codigo": true,
+      "claims": [
+        "C-098",
+        "C-099"
+      ],
+      "hoje": null,
+      "pai": null
+    },
+    {
+      "token": "zeros_LE_v11.cpp",
+      "ext": "cpp",
+      "codigo": true,
+      "claims": [
+        "C-017"
+      ],
+      "hoje": null,
+      "pai": {
+        "modo": "basename",
+        "em": [
+          "legacy/brain/propostas_arquivadas/P-002_motor_cm_zeros_secp256k1/zeros_LE_v11.cpp",
+          "legacy/labs/curvas_elipticas_schoof/codigo/zeros_LE_v11.cpp"
+        ]
+      }
+    }
+  ]
+}

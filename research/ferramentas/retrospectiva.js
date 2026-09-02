@@ -54,10 +54,21 @@ const LIMIARES = {
   bloqueiosAbertos: 3,
   // Lab aberto sem objeto: o diretor foi chamado e nao formulou, ou nunca foi chamado.
   labsSemObjeto: 5,
-  // Medidas comparaveis que SUBIRAM desde a retrospectiva anterior. Duas, e nao uma, porque
-  // uma medida subindo e ruido de rodada: uma tarefa nova bloqueada, um parecer novo aberto.
-  // Duas ou mais na mesma rodada e passivo crescendo em frentes distintas.
-  medidasQuePioraram: 2,
+  // FRENTES distintas que subiram desde a retrospectiva anterior — nao medidas soltas. Duas,
+  // porque uma frente subindo e ruido de rodada.
+  //
+  // Z-044: contar MEDIDAS dava falso positivo garantido, porque `op_abertas` e as `def_<classe>`
+  // sao colineares: criar UMA oportunidade de defeito sobe as duas, e o menor evento possivel do
+  // sistema ja satisfazia o limiar. Pior, a propria emissao da retrospectiva cria oportunidade de
+  // defeito, entao a ferramenta armava o proprio gatilho na rodada seguinte.
+  //
+  // Medido nos tres pares reais de projecao com marcador legivel, depois do conserto do parser:
+  //   08-31 -> 08-31-2 : 2 medidas cruas, 1 frente (op_abertas + def_nao-classificada = a mesma OP)
+  //   08-31-2 -> 08-31-3: 3 medidas cruas, 1 frente (op_abertas + duas classes de defeito)
+  //   08-31-3 -> 09-01  : 3 medidas cruas, 3 frentes (bloqueios 29->37, bloqueadas 13->15, labs 0->2)
+  // Contando medidas, 3 de 3 pares disparariam. Contando frentes, so o terceiro — que e o unico
+  // em que o passivo cresceu mesmo.
+  frentesQuePioraram: 2,
   // Horas paradas no mesmo estado sem transicao. Nao e "tarefa demorada": e tarefa que nao
   // ANDA, que e diferente e e o unico dos dois que a fila consegue ver.
   horasParadaViva: 72,
@@ -594,7 +605,11 @@ function achados(m) {
   }
   if (m.bloqueios.length >= LIMIARES.bloqueiosAbertos) {
     saida.push({
-      chave: "bloqueios-abertos", tipo: "defeito", severidade: "alta", papel_alvo: "revisor-critico", dono: "quem consegue produzir o artefato",
+      // Z-044: era `revisor-critico`, e estava errado. `revisor-critico.md` nao menciona
+      // `resolver` nem `retirar` — o papel sabe ESCREVER parecer, nao FECHAR parecer alheio, e
+      // `OP-566` mediu exatamente isso 24h antes ("um ato que ninguem e mandado fazer"). Enquanto
+      // `OP-566` estiver aberta, o dono e o `diretor`, que e quem decompoe bloqueio.
+      chave: "bloqueios-abertos", tipo: "defeito", severidade: "alta", papel_alvo: "diretor", dono: "diretor, enquanto OP-566 estiver aberta: fechar parecer e ato de revisor-critico, mas nenhum degrau da escada o serve e o arquivo do papel nao ensina o comando",
       texto: `${m.bloqueios.length} entidade(s) com parecer bloqueante aberto: ${m.bloqueios.map((b) => b.alvo).join(", ")}. Trabalho a jusante segue se apoiando no que esta contestado.`,
     });
   }
@@ -611,11 +626,16 @@ function achados(m) {
   // Guarda: `achados` e chamada por testes e por chamadores que montam medidas parciais, e um
   // achado novo nao pode derrubar os outros 12 por um campo ausente. Sem `encerrados` nao ha
   // rodada anterior para comparar, e a derivada simplesmente nao existe.
-  if ((m.encerrados?.pioraram || []).length >= LIMIARES.medidasQuePioraram) {
-    const lista = m.encerrados.pioraram.map((p) => `${p.rotulo} ${p.antes}->${p.agora}`).join("; ");
+  // FRENTE, nao medida: `op_abertas` e a soma que ja inclui as classes de defeito, entao sai do
+  // gatilho (continua na tabela); e todas as `def_*` juntas contam como uma frente so.
+  const frentesPioraram = (m.encerrados?.pioraram || []).filter((p) => p.chave !== "op_abertas");
+  const classesDeDefeito = frentesPioraram.filter((p) => p.chave.startsWith("def_"));
+  const frentes = frentesPioraram.filter((p) => !p.chave.startsWith("def_")).length + (classesDeDefeito.length ? 1 : 0);
+  if (frentes >= LIMIARES.frentesQuePioraram) {
+    const lista = frentesPioraram.map((p) => `${p.rotulo} ${p.antes}->${p.agora}`).join("; ");
     saida.push({
       chave: "passivo-crescendo", tipo: "defeito", severidade: "media", papel_alvo: "planejador", dono: "planejador: e quem converte fila em tarefa, e passivo que cresce e fila que nao vira trabalho",
-      texto: `${m.encerrados.pioraram.length} medida(s) comparavel(is) subiram desde a retrospectiva de ${m.encerrados.anterior}: ${lista}. Nivel alto e estado; nivel que sobe entre rodadas e passivo, e nenhum outro achado desta ferramenta mede a derivada.`,
+      texto: `${frentes} frente(s) de passivo subiram desde a retrospectiva de ${m.encerrados.anterior}: ${lista}. Nivel alto e estado; nivel que sobe entre rodadas e passivo, e nenhum outro achado desta ferramenta mede a derivada. Frente, e nao medida: 'oportunidades abertas' fica fora do gatilho por ser a soma que inclui as classes de defeito, e as classes contam como uma so.`,
     });
   }
   if (m.labs.sem_objeto >= LIMIARES.labsSemObjeto) {
@@ -717,7 +737,11 @@ function achados(m) {
   }
   if (p && p.hipoteses_testadas.length === 0 && p.oportunidades_pesquisa.abertas === 0) {
     saida.push({
-      chave: "funil-de-pesquisa-seco", tipo: "defeito", severidade: "alta", papel_alvo: "curador", dono: "curador e diretor",
+      // Z-044: era `curador`, e o dono em prosa dizia "curador e diretor" — o commit escolheu a
+      // metade errada. `curador.md` tem um ato so (`labs.js criar`) e postura de excecao; o que
+      // falta aqui e PRODUZIR oportunidade de pesquisa, e `diretor.md` §1 e explicito: "Voce nao
+      // filtra: voce produz".
+      chave: "funil-de-pesquisa-seco", tipo: "defeito", severidade: "alta", papel_alvo: "diretor", dono: "diretor: quem produz oportunidade de pesquisa quando a fila seca",
       texto: `Zero hipoteses testadas no periodo E zero oportunidades de pesquisa abertas na fila. Nao ha o que o planejador aceite para reverter o quadro: o funil de ideias secou, que o protocolo pulso-da-pesquisa.md secao 3 registra como o achado pior que o vazio simples.`,
     });
   }
@@ -771,6 +795,7 @@ function emitir(achadosLista, data, deps = {}) {
 
   const criadas = [], ignoradas = [];
   for (const achado of achadosLista) {
+    try {
     if (!EMITEM.has(achado.severidade)) { ignoradas.push({ chave: achado.chave, motivo: `severidade ${achado.severidade}` }); continue; }
     if (jaAberta.has(achado.chave)) { ignoradas.push({ chave: achado.chave, motivo: "ja ha oportunidade viva com esta chave" }); continue; }
     const titulo = achado.texto.split(".")[0].trim().slice(0, 110);
@@ -799,10 +824,25 @@ function emitir(achadosLista, data, deps = {}) {
         porque: `Limiar cruzado na retrospectiva de ${data}. Dono nomeado pela medicao: ${achado.dono}. Roteada para \`${achado.papel_alvo}\`, que e quem executa o ato.${tipo === "defeito" ? " Nasce com `classe_defeito: nao-classificada`: a retrospectiva mede e nao diagnostica causa, e as seis classes cobrem defeito cientifico, nao operacional (`OP-568`). Quem triar classifica." : ""}`,
         custo: "Nao estimado pela retrospectiva: ela mede, nao dimensiona. Quem triar estima.",
         duplicata: `Deduplicado por chave \`${achado.chave}\` contra oportunidades nao encerradas. Nenhuma viva com esta chave no momento da emissao.`,
+        // Z-044: sem `morte`, a secao fica so com o placeholder e `planejar.triar` RECUSA a
+        // oportunidade na entrada — em TODO tipo, nao so em pesquisa. Medido em sandbox com o
+        // `createOpportunity` real: as duas OPs emitidas nasciam e as duas eram recusadas por
+        // "sem criterio de morte declarado". A emissao criava documento e nao criava trabalho.
+        //
+        // O criterio e derivavel do proprio achado, e e o mesmo para todos: o limiar que disparou
+        // deixou de ser cruzado. Quem triar refina; o que nao pode e nascer sem nenhum.
+        morte: `A medida que disparou este achado volta a ficar abaixo do limiar, e a retrospectiva seguinte nao emite \`${achado.chave}\` de novo. Se a tarefa derivada encerrar sem que a medida se mova, ela falhou: o conserto nao atacou o que a medicao apontou. Numero corrente na emissao: ver a secao 'Oportunidade'.`,
       },
       motivoHistorico: `limiar '${achado.chave}' cruzado na retrospectiva de ${data}: o achado precisava virar fila, e projecao nao e fila`,
     });
     criadas.push({ chave: achado.chave, id: r.id });
+    } catch (erro) {
+      // Z-044: sem isto, UM achado defeituoso derruba a emissao inteira — inclusive os que
+      // passariam sozinhos. Foi o formato exato da pane de `classe`: o campo obrigatorio novo
+      // apareceu em `createOpportunity`, `emitir` nao o passava, e a chamada lancava. O proximo
+      // campo obrigatorio reproduz a pane; com o `catch`, ele custa uma linha em `ignoradas`.
+      ignoradas.push({ chave: achado.chave, motivo: `falhou ao criar: ${erro.message}` });
+    }
   }
   return { criadas, ignoradas };
 }
@@ -870,13 +910,25 @@ function medidasAnteriores(hoje, dir = path.join(PROJECT_ROOT, "research", "proj
     .filter(Boolean).map((x) => x[1]).filter((d) => d < hoje).sort();
   for (const data of datas.reverse()) {
     try {
-      const marca = fs.readFileSync(path.join(dir, `retrospectiva-${data}.md`), "utf8").match(/<!-- medidas ([^>]*)-->/);
+      // Z-044: era `.match(...)` nao-global, que pega a PRIMEIRA ocorrencia — e a primeira, em
+      // tres das quatro projecoes com marcador, e a PROSA que esta propria ferramenta imprime
+      // quando nao ha base ("Esta rodada grava o dela; a comparacao comeca na proxima"). O
+      // resultado era `valores` vazio e NAO-nulo: nao caia para uma projecao mais antiga, e toda
+      // medida era pulada por `!Number.isFinite(antes)`. Consequencia medida: `melhoraram` e
+      // `pioraram` NUNCA foram nao-vazios em producao, e a secao "Encerrados" dizia "nenhuma
+      // medida comparavel caiu" enquanto `bloqueios` ia de 29 a 37. A ultima ocorrencia e a que
+      // a ferramenta grava (`renderizar` a escreve no fim do documento).
+      const marcas = [...fs.readFileSync(path.join(dir, `retrospectiva-${data}.md`), "utf8").matchAll(/<!-- medidas ([^>]*)-->/g)];
+      const marca = marcas.at(-1);
       if (!marca) continue;
       const valores = {};
       for (const par of marca[1].trim().split(/\s+/)) {
         const i = par.lastIndexOf("=");
         if (i > 0) valores[par.slice(0, i)] = Number(par.slice(i + 1));
       }
+      // Marcador presente mas sem par legivel nao e base: seguir para uma projecao mais antiga
+      // em vez de declarar "comparei e nada mudou", que foi o efeito do defeito anterior.
+      if (!Object.keys(valores).length) continue;
       return { data, valores };
     } catch { /* projecao ilegivel: validar.js reporta */ }
   }

@@ -1521,8 +1521,17 @@ test("Z-041: parecer bloqueante aberto e a segunda parede, e tira a tarefa da fa
   };
 
   // Com estoque de montagem ao lado: a OP caiu, mas o parecer segura, e a bloqueada NAO pula.
-  let r = await despertar({ root: await montar(true), ator: "diretor-i" });
+  const comParecer = await montar(true);
+  let r = await despertar({ root: comParecer, ator: "diretor-i" });
   assert.equal(r.ordem.tarefa, "T-980", "com parecer bloqueante aberto, a bloqueada nao ganha a faixa 7");
+
+  // CONTROLE — sem ele a asercao acima passaria tambem contra um despertar SEM faixa 7 nenhuma,
+  // por vacuidade. Fechado o parecer na MESMA fixture, a bloqueada passa a ganhar a faixa.
+  const parecer = path.join(comParecer, "..", "revisoes", "RC-T-981-achado.md");
+  fs.writeFileSync(parecer, fs.readFileSync(parecer, "utf8").replace("estado: aberta", "estado: resolvida"));
+  r = await despertar({ root: comParecer, ator: "diretor-i" });
+  assert.equal(r.ordem.tarefa, "T-981", "fechado o parecer, a mesma fixture serve a bloqueada");
+  assert.equal(r.ordem.bloqueio_caiu, true);
 
   // Sozinha na fila, ela e servida no degrau 13 — e a ordem diz de quem e o ato que falta.
   r = await despertar({ root: await montar(false), ator: "diretor-i" });
@@ -1573,6 +1582,50 @@ test("Z-041: bloqueada com causa caida vence o estoque de montagem, e a de causa
   r = await despertar({ root, ator: "diretor-h" });
   assert.notEqual(r.ordem.tarefa, "T-973", "causa viva nao ganha a faixa nova");
   assert.equal(r.ordem.estado_atual, "contexto_pendente");
+});
+
+test("Z-042: a faixa 7 cede depois de dois atores sem transicao, em vez de esfomear a fila", async (t) => {
+  // A ordem de bloqueio nao muda estado nem toma lease, entao nada nela expira. Medido em 8
+  // rodadas com 8 atores distintos: todas receberam a MESMA pasta, com o estoque de montagem
+  // inteiro atras. O freio reusa a telemetria que registrarTentativa ja grava.
+  const raiz = temporaryRoot(t), root = path.join(raiz, "research", "tarefas");
+  const oportunidades = path.join(raiz, "research", "oportunidades");
+  fs.mkdirSync(oportunidades, { recursive: true });
+  escreverOportunidade(oportunidades, "OP-9401", "encerrada");
+  await createTask(root, { id: "T-940", title: "Montagem faminta", role: "agente-cientifico", objective: "o", instructions: "i", morte: "m" });
+  await transitionTask(root, "T-940", "contexto_pendente");
+  await bloquearParaTeste(root, "T-941", "montador-j", "OP-9401", "2026-09-01T10:00:00.000Z");
+
+  // Duas rodadas COM --reservar, para que a tentativa seja gravada como o fluxo real grava.
+  for (const ator of ["diretor-j1", "diretor-j2"]) {
+    const r = await despertar({ root, ator, reservar: true });
+    assert.equal(r.ordem.tarefa, "T-941", `${ator} recebe a bloqueada enquanto o freio nao armou`);
+  }
+
+  // Terceiro ator: a pasta nao andou, entao ela sai da faixa e a montagem e servida.
+  const r = await despertar({ root, ator: "diretor-j3" });
+  assert.equal(r.ordem.tarefa, "T-940", "armado o freio, a rodada segue para a montagem");
+  assert.ok(r.recusadas.some((x) => x.id === "T-941" && /nao andou/.test(x.motivo)),
+    `a recusa nomeia a pasta e o motivo: ${JSON.stringify(r.recusadas)}`);
+});
+
+test("Z-042: modo vinculado nao recebe ordem de bloqueio pela faixa 7", async (t) => {
+  // A guarda de OP-475 protege o rodape, e a faixa 7 mora DENTRO do laco, antes dela. Sem a
+  // guarda propria, um subator cunhado para um degrau especifico recebia ordem de diretor.
+  const raiz = temporaryRoot(t), root = path.join(raiz, "research", "tarefas");
+  const oportunidades = path.join(raiz, "research", "oportunidades");
+  fs.mkdirSync(oportunidades, { recursive: true });
+  escreverOportunidade(oportunidades, "OP-9501", "encerrada");
+  await bloquearParaTeste(root, "T-951", "montador-k", "OP-9501", "2026-09-01T10:00:00.000Z");
+
+  const r = await despertar({ root, ator: "sub-agente-1-a", tarefa: "T-951" });
+  assert.equal(r.ordem, null, "o modo vinculado nao procura bloqueio, nem na faixa nova");
+  assert.ok(r.recusadas.some((x) => x.id === "T-951"), `a recusa explica: ${JSON.stringify(r.recusadas)}`);
+
+  // E o mesmo despertar SEM vinculo continua servindo a faixa 7 normalmente.
+  const livre = await despertar({ root, ator: "diretor-k" });
+  assert.equal(livre.ordem.tarefa, "T-951");
+  assert.equal(livre.ordem.papel, "diretor");
 });
 
 test("OP-378: congelamento barra proposta de pesquisa na admissao e preserva plataforma", async () => {

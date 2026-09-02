@@ -27,13 +27,20 @@ primeira atendida. A ordem não é arbitrária: fechar o que já foi pago vem an
 frente nova, porque entrega parada é estoque em processo.
 
 As linhas 1 a 6 e 8 a 11 são o array `PRIORIDADE` de `despertar.js`, na ordem exata; a 7 é
-avaliada dentro do mesmo laço, imediatamente antes de `contexto_pronto`. Ela
+avaliada dentro do mesmo laço, imediatamente antes de `contexto_pronto`. A 0 e a escalada por
+esgotamento não estão no array: a primeira retorna antes do laço, a segunda de dentro dele.
+
+> **Conferido por script em 2026-09-01 (`Z-042`), e não por leitura.** A revisão adversarial da
+> faixa 7 mediu que esta tabela publicava `10 criada` e `11 contexto_pendente` com o array
+> dizendo o inverso — herdado, mas reafirmado como conferido pelo commit que renumerou as linhas.
+> Quem mexer aqui compara com `node -p` sobre `PRIORIDADE`. Ela
 estava incompleta até 2026-08-26: faltavam `devolvida` — que é a **primeira** —,
 `executando` e `reivindicada`, e a norma punha `contexto_pronto` em #4 quando no código ele
 é #7. Norma que erra a ordem de atendimento não descreve a fila, descreve outra.
 
 | # | condição | papel |
 |--:|---|---|
+| 0 | há item `aberta` na fila de zeladoria | `zelador` — **acima de todas**, e a exceção é deliberada; ver §4 de [[research/governanca/DESPERTAR.md]] |
 | 1 | `devolvida` | o papel escrito na tarefa: consertar defeito formal é do executor |
 | 2 | `resultado_entregue` | `revisor-critico` |
 | 3 | `em_conformidade` | `revisor-integrador` |
@@ -43,14 +50,14 @@ estava incompleta até 2026-08-26: faltavam `devolvida` — que é a **primeira*
 | 7 | tarefa `bloqueada` cuja **causa já caiu** | `diretor` — reabrir, cancelar ou decompor; ver abaixo por que ela fica aqui |
 | 8 | `contexto_pronto` | o papel escrito na tarefa (`agente-cientifico`) |
 | 9 | `montando_contexto` | o mesmo papel, e **só o dono vigente**: quem entrou na faixa ou quem registrou a reentrada após 4 h de posse expirada |
-| 10 | `criada` | o mesmo papel escrito na tarefa: montar é a etapa 0 dele |
-| 11 | `contexto_pendente` | idem |
-| 12 | as guardas de separação provam que não sobrou ator elegível | `diretor` — gerar o subator vinculado; ordens servidas sem transição são telemetria, não prova de bloqueio |
-| 13 | tarefa `bloqueada` cuja causa **ainda não caiu** | `diretor` |
-| 14 | falha que o lab ainda não absorveu | `diretor` — registrar técnica descartada |
-| 15 | lab aberto sem tarefa viva | `diretor` — formular objeto e traçar plano |
-| 16 | oportunidade com `destino: lab` | `curador` |
-| 17 | vaga na fila e oportunidade elegível | `planejador` |
+| 10 | `contexto_pendente` | o mesmo papel escrito na tarefa: montar é a etapa 0 dele |
+| 11 | `criada` | idem |
+| 12 | tarefa `bloqueada` cuja causa **ainda não caiu** | `diretor` |
+| 13 | falha que o lab ainda não absorveu | `diretor` — registrar técnica descartada |
+| 14 | lab aberto sem tarefa viva | `diretor` — formular objeto e traçar plano |
+| 15 | oportunidade com `destino: lab` | `curador` |
+| 16 | vaga na fila e oportunidade elegível | `planejador` |
+| — | as guardas de separação provam que não sobrou ator elegível | `diretor` — gerar o subator vinculado. **Não é um degrau**: dispara de dentro do laço, na faixa em que a tarefa está, e por isso pode vir antes de qualquer linha de 5 a 11. Ordens servidas sem transição são telemetria, não prova de bloqueio |
 | — | nada atende | pare: fila vazia é estado legítimo |
 
 ### Por que bloqueio caído tem faixa própria, e por que ela fica em 7
@@ -63,15 +70,22 @@ basta:
    no portão `BLOQUEIO_AINDA_ABERTO`, para a ordem não prometer o que a transição nega;
 3. **nenhum parecer de mérito `bloqueante` segue `aberta`** contra a tarefa.
 
-A terceira é uma parede independente da oportunidade, e foi medida: das 6 bloqueadas com a OP já
-encerrada em 2026-09-01, **5** tinham parecer bloqueante aberto (`T-100`, `T-126`, `T-128`,
-`T-135`, `T-138`). Nelas o ato que falta não é do diretor — é um `revisor-critico` fechar o
+A terceira é uma parede independente da oportunidade, e foi medida: das **5** bloqueadas que
+passavam nas duas primeiras condições em 2026-09-01, **as 5** tinham parecer bloqueante aberto
+(`T-100`, `T-126`, `T-128`, `T-135`, `T-138`) — e das 16 bloqueadas, 14 têm. Nelas o ato que falta não é do diretor — é um `revisor-critico` fechar o
 parecer com `revisao-critica.js resolver` ou `retirar`. Servi-las como "reabrir custa uma
 transição" mandaria a tarefa refazer montagem e execução para reencontrar o mesmo parecer.
 
+**Atenção ao motivo, porque o óbvio está errado:** a porta seguinte **não** recusa. `NEXT` permite
+`bloqueada → contexto_pendente` e o portão `BLOQUEIO_AINDA_ABERTO` olha só oportunidades. Quem
+recusa é `PARECER_BLOQUEANTE_ABERTO`, **quatro degraus depois**, em `em_conformidade`. A condição
+existe contra desperdício de ciclo, não contra recusa imediata. Que essas 14 não tenham dono na
+escada é achado à parte, medido em `OP-566`.
+
 Estas duas eram uma condição só, o antigo degrau 12, e a medição de 2026-09-01 mostrou o que
-isso custava: **21 tarefas** nos estados 1 a 10 e, atrás delas, **16 em `bloqueada`** com mediana
-de espera de **141 h**. O degrau não foi alcançado nenhuma vez desde 2026-08-31, e das **75**
+isso custava: **23 tarefas** nas faixas de estado (10 `contexto_pendente`, 9 `criada`, 2
+`contexto_pronto`, 2 `em_conformidade`) e, atrás delas, **16 em `bloqueada`** com mediana de
+espera de **141 h**. O degrau não foi alcançado nenhuma vez desde 2026-08-31, e das **75**
 saídas de `bloqueada` em toda a história **66** vieram de sessões que escolhem a tarefa direto,
 fora desta escada. Uma condição que só é atendida por fora não descreve a fila.
 
@@ -83,8 +97,16 @@ A posição não é arbitrária, e é o núcleo da regra:
   de 1,5 h, e 5 e 6 retomam execução abandonada. Reabrir não é urgente por item — está parado há
   dias —, é só barato;
 - **entre os dois, é onde a tarefa reaberta cai.** Ela volta para `contexto_pendente`, isto é,
-  para a faixa 11; reabrir antes de montar mantém a fila de montagem completa quando alguém a
+  para a faixa 10; reabrir antes de montar mantém a fila de montagem completa quando alguém a
   atende.
+
+**A faixa cede depois de duas tentativas.** A ordem de bloqueio não muda estado nem toma lease, e
+por isso nada nela expira: servida à frente do estoque de montagem, uma pasta que ninguém
+transiciona seria servida a **todos** os atores, em **todas** as rodadas — medido em 8 rodadas
+seguidas, todas na mesma pasta, com 23 tarefas famintas atrás. Então a faixa usa a telemetria que
+`registrarTentativa` já grava: depois de `ATORES_ANTES_DE_ESCALAR` atores distintos receberem a
+pasta sem que ela ande, ela sai desta faixa (com a recusa nomeada) e continua servível no degrau
+12, onde o ato é decidir. A fome fica limitada a duas rodadas por pasta.
 
 O ato aqui é **uma transição**: `tarefas.js` já não barra a saída quando a causa caiu. Por isso é
 faixa separada do 13, onde a causa continua viva e o ato é decidir — decompor, reescopar, ou

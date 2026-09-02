@@ -22,7 +22,7 @@ const fs = require("node:fs");
 const path = require("node:path");
 const { spawnSync } = require("node:child_process");
 const { ESTADOS_DE_VEREDITO, MONTAGEM_TTL_MS, PRIORIDADE_PADRAO, diretorioLeaseVeredito, estadoDaOportunidade, listTasks, oportunidadeDoUltimoBloqueio, readEvents, readTask, transitionTask } = require("./tarefas");
-const { pareceresEm } = require("./revisao-critica");
+const { bloqueios: pareceresBloqueantesPorAlvo, pareceresEm } = require("./revisao-critica");
 const { planejar } = require("./planejar");
 const { ler: lerLabs, semTarefaViva } = require("./labs");
 const { lerOportunidades } = require("./planejar");
@@ -583,7 +583,7 @@ const ESTADOS_DE_BLOQUEIO_CAIDO = new Set(["encerrada", "recusada"]);
 // bloqueada por OP-A (aberta), superada, e depois por OP-B (encerrada) era servida como "o
 // bloqueio caiu, reabra" — e a transicao recusava por OP-A. O bloqueio so caiu quando a
 // ultima fechou E nenhuma anterior segue aberta; as anteriores abertas vao na ordem, nomeadas.
-function causaDoBloqueio(tarefasRoot, tarefaId) {
+function causaDoBloqueio(tarefasRoot, tarefaId, mapaPareceres = null) {
   const raiz = path.resolve(PROJECT_ROOT, tarefasRoot);
   const eventos = readTask(tarefasRoot, tarefaId).events;
   const causa = oportunidadeDoUltimoBloqueio(raiz, eventos);
@@ -606,14 +606,26 @@ function causaDoBloqueio(tarefasRoot, tarefaId) {
   }
   const anterioresAbertas = anterioresVivas.filter((c) => c.estado === "aberta").map((c) => c.id);
   // Z-041: a OP que causou o bloqueio e uma parede; parecer de merito `bloqueante` ainda
-  // `aberta` e OUTRA, independente dela. Cinco das seis bloqueadas com causa caida em
-  // 2026-09-01 (T-100, T-126, T-128, T-135, T-138) tinham as duas, e o ato que falta nelas nao e
-  // do diretor: e um `revisor-critico` fechar o parecer com `revisao-critica.js resolver`.
-  // Servi-las na faixa barata dizendo "reabrir custa uma transicao" seria o mesmo defeito de
-  // Z-035 — a ordem prometendo o que a proxima porta nega.
-  const pareceresBloqueantes = pareceresEm(path.resolve(raiz, ".."), tarefaId)
-    .filter((p) => p.estado === "aberta" && p.severidade === "bloqueante")
-    .map((p) => p.arquivo);
+  // `aberta` e OUTRA, independente dela. Em 2026-09-01, as CINCO bloqueadas que passavam nas duas
+  // primeiras condicoes (T-100, T-126, T-128, T-135, T-138) tinham parecer aberto — cinco de
+  // cinco —, e o ato que falta nelas nao e do diretor: e um `revisor-critico` fechar o parecer
+  // com `revisao-critica.js resolver`.
+  //
+  // Z-042 corrige o ARGUMENTO, que estava errado: a porta seguinte NAO nega. `NEXT.bloqueada`
+  // inclui `contexto_pendente` e o portao `BLOQUEIO_AINDA_ABERTO` (`tarefas.js`) olha so
+  // oportunidades. Quem nega e `PARECER_BLOQUEANTE_ABERTO`, quatro degraus depois, em
+  // `em_conformidade`. O motivo da condicao nao e recusa imediata, e desperdicio: reabrir manda a
+  // tarefa refazer montagem e execucao inteiras para reencontrar o mesmo parecer.
+  //
+  // Z-042 tambem tira daqui a varredura: `pareceresEm` le todo `research/` (~10 mil arquivos), e
+  // isto roda uma vez POR TAREFA BLOQUEADA, ate 32 vezes por rodada — medido 1,45s contra 17-31s.
+  // O mapa vem pronto de `selecionar`, uma varredura por rodada. Sem mapa (chamador antigo),
+  // cai no caminho de leitura direta, para a funcao continuar correta sozinha.
+  const pareceresBloqueantes = (mapaPareceres
+    ? (mapaPareceres.get(tarefaId) || []).map((p) => p.arquivo)
+    : pareceresEm(path.resolve(raiz, ".."), tarefaId)
+      .filter((p) => p.estado === "aberta" && p.severidade === "bloqueante")
+      .map((p) => p.arquivo));
   return {
     oportunidade: causa.id,
     estado: causa.estado || null,
@@ -658,7 +670,7 @@ function porqueDaBloqueada(causa) {
 // `listTasks` novo: a versao anterior relia o disco aqui e ignorava as duas exclusoes, entao um
 // subator vinculado a UMA tarefa podia receber outra bloqueada (o que OP-475 existe para
 // impedir), e a candidata perdida de OP-112 voltava pela porta dos fundos.
-function bloqueadasElegiveis(root, ator, candidatas, recusadas) {
+function bloqueadasElegiveis(root, ator, candidatas, recusadas, mapaPareceres = null) {
   return candidatas.filter((t) => {
     if (t.status !== "bloqueada") return false;
     const bloqueio = ultimoBloqueio(root, t.id);
@@ -669,7 +681,7 @@ function bloqueadasElegiveis(root, ator, candidatas, recusadas) {
     if (bloqueio?.payload?.oportunidade !== "OP-378") return true;
     recusadas.push({ id: t.id, motivo: "pesquisa nova congelada por OP-378; nao reconsiderar enquanto o passivo operacional estiver priorizado" });
     return false;
-  }).map((tarefa) => ({ tarefa, causa: causaDoBloqueio(root, tarefa.id) })).sort(compararBloqueadas);
+  }).map((tarefa) => ({ tarefa, causa: causaDoBloqueio(root, tarefa.id, mapaPareceres) })).sort(compararBloqueadas);
 }
 
 function servirBloqueada(root, ator, recusadas, { tarefa: b, causa }) {
@@ -836,12 +848,35 @@ function selecionar(root, ator, options = {}) {
   //
   // Ordem do dono em 2026-09-01 (`Z-041`). O degrau das bloqueadas com causa VIVA continua
   // onde estava, agora numerado 13: la o ato e decidir, aqui e so reabrir.
+  // Z-042: UMA varredura de pareceres por rodada, preguicosa — so paga quando ha bloqueada na
+  // fila. Antes era uma por tarefa bloqueada, dentro de `causaDoBloqueio`, ate 32 por rodada.
+  let mapaPareceres = null;
+  const pareceresDaRodada = () => {
+    if (!mapaPareceres) mapaPareceres = pareceresBloqueantesPorAlvo(path.resolve(PROJECT_ROOT, root, "..", ".."));
+    return mapaPareceres;
+  };
   let faixaCaidaAvaliada = false;
   for (const faixa of PRIORIDADE) {
-    if (!faixaCaidaAvaliada && faixa.estado === "contexto_pronto") {
+    // `!tarefaAlvo`: o modo vinculado nao procura bloqueio (OP-475). A faixa 7 mora DENTRO do
+    // laco, entao a guarda que protege o rodape nao a alcanca, e sem esta linha um subator
+    // cunhado para um degrau especifico recebia ordem de diretor (Z-042).
+    if (!tarefaAlvo && !faixaCaidaAvaliada && faixa.estado === "contexto_pronto") {
       faixaCaidaAvaliada = true;
-      const caidas = bloqueadasElegiveis(root, ator, todas, recusadas).filter((b) => b.causa.caiu);
-      if (caidas.length) return servirBloqueada(root, ator, recusadas, caidas[0]);
+      // Z-042, FOME: a ordem de bloqueio nao pega lease, nao muda estado e nao grava recusa —
+      // nada expira e nada escala. Enquanto a faixa era o degrau 12 isso custava zero, porque
+      // nada ficava atras dela; em 7 ela tem a fila de montagem inteira atras, e 8 rodadas
+      // medidas com 8 atores distintos serviram todas a MESMA pasta. O freio reusa a telemetria
+      // que `registrarTentativa` ja grava: servida a ATORES_ANTES_DE_ESCALAR atores distintos
+      // sem que a tarefa ande, ela sai da faixa barata e a rodada segue para a montagem. Ela nao
+      // some — continua servivel no degrau 13, onde o ato e decidir.
+      const caidas = bloqueadasElegiveis(root, ator, todas, recusadas, pareceresDaRodada()).filter((b) => b.causa.caiu);
+      const servivel = caidas.find(({ tarefa }) => {
+        const bateram = atoresQueBateram(path.resolve(PROJECT_ROOT, root, tarefa.id), "bloqueada");
+        if (bateram.size < ATORES_ANTES_DE_ESCALAR) return true;
+        recusadas.push({ id: tarefa.id, motivo: `${[...bateram].join(", ")} receberam a faixa de bloqueio caido e a tarefa nao andou; sai da faixa para nao esfomear a fila e continua servivel no degrau de bloqueio` });
+        return false;
+      });
+      if (servivel) return servirBloqueada(root, ator, recusadas, servivel);
     }
     const candidatas = todas
       .filter((t) => t.status === faixa.estado)
@@ -1110,7 +1145,7 @@ function selecionar(root, ator, options = {}) {
   // de verdade — causa ainda viva, ou sem oportunidade registrada. `recusadas` ja pode conter
   // as recusas da primeira chamada, e repeti-las nao muda o diagnostico: a lista e por motivo,
   // nao por ocorrencia.
-  const bloqueadas = bloqueadasElegiveis(root, ator, todas, recusadas).filter((b) => !b.causa.caiu);
+  const bloqueadas = bloqueadasElegiveis(root, ator, todas, recusadas, pareceresDaRodada()).filter((b) => !b.causa.caiu);
   if (bloqueadas.length) {
     return servirBloqueada(root, ator, recusadas, bloqueadas[0]);
   }

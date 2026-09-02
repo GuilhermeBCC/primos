@@ -12,7 +12,7 @@ atualizado_em: 2026-09-02
 **Gerado por** `node research/ferramentas/oportunidades.js fila`. Não editar à mão:
 divergência entre esta projeção e os documentos é defeito da projeção.
 
-Total: 568.
+Total: 569.
 
 A coluna **evidência** compara os digests de `medido_em` com os arquivos no disco de
 hoje: `ok` = intacta, `movida` = o que a oportunidade mediu mudou depois de ela ser
@@ -29,8 +29,9 @@ não aferível por declaração. `movida` bloqueia a triagem até alguém reler 
 | OP-566 | `defeito` | aberta | **movida** | auditoria externa do sistema, 2026-09-01 | 2026-09-02 | [[research/oportunidades/OP-566-nenhum-degrau-da-escada-serve-parecer-de-merito-bloqueante-a]] |
 | OP-567 | `defeito` | aberta | ok | revisao adversarial das propostas de fluxo, 2026-09-02 | 2026-09-02 | [[research/oportunidades/OP-567-desligar-o-teto-de-fila-desligou-junto-a-cota-por-classe-vag]] |
 | OP-568 | `defeito` | aberta | ok | Z-043, conserto da emissao da retrospectiva, 2026-09-02 | 2026-09-02 | [[research/oportunidades/OP-568-a-taxonomia-de-classe-defeito-cobre-defeito-cientifico-e-nao]] |
-| OP-569 | `defeito` | aberta | — | revisao adversarial de Z-043, 2026-09-02 | 2026-09-02 | [[research/oportunidades/OP-569-a-emissao-da-retrospectiva-nao-esta-no-ciclo-de-ninguem-emit]] |
-| OP-570 | `defeito` | aberta | — | revisao adversarial de Z-043, 2026-09-02 | 2026-09-02 | [[research/oportunidades/OP-570-papel-alvo-e-endereco-sem-carteiro-em-8-dos-11-achados-emiti]] |
+| OP-569 | `defeito` | aberta | ok | revisao adversarial de Z-043, 2026-09-02 | 2026-09-02 | [[research/oportunidades/OP-569-a-emissao-da-retrospectiva-nao-esta-no-ciclo-de-ninguem-emit]] |
+| OP-570 | `defeito` | aberta | ok | revisao adversarial de Z-043, 2026-09-02 | 2026-09-02 | [[research/oportunidades/OP-570-papel-alvo-e-endereco-sem-carteiro-em-8-dos-11-achados-emiti]] |
+| OP-571 | `defeito` | aberta | — | T-123 | 2026-09-02 | [[research/oportunidades/OP-571-o-portao-codigo-sem-interface-barra-a-reentrega-de-tarefa-de]] |
 
 ## Aceitas
 

@@ -26,7 +26,8 @@ npm run research:despertar -- --ator <ele> --reservar
 primeira atendida. A ordem não é arbitrária: fechar o que já foi pago vem antes de abrir
 frente nova, porque entrega parada é estoque em processo.
 
-As dez primeiras linhas são o array `PRIORIDADE` de `despertar.js`, na ordem exata. Ela
+As linhas 1 a 6 e 8 a 11 são o array `PRIORIDADE` de `despertar.js`, na ordem exata; a 7 é
+avaliada dentro do mesmo laço, imediatamente antes de `contexto_pronto`. Ela
 estava incompleta até 2026-08-26: faltavam `devolvida` — que é a **primeira** —,
 `executando` e `reivindicada`, e a norma punha `contexto_pronto` em #4 quando no código ele
 é #7. Norma que erra a ordem de atendimento não descreve a fila, descreve outra.
@@ -39,17 +40,58 @@ estava incompleta até 2026-08-26: faltavam `devolvida` — que é a **primeira*
 | 4 | `em_revisao` | `revisor-critico` |
 | 5 | `executando` | o papel escrito na tarefa — execução abandonada, lease expirada; readquira e retome |
 | 6 | `reivindicada` | o papel escrito na tarefa — lease expirada sem transição registrada (pode ser abandono ou execução em curso ainda não escrita na outbox, `OP-376`); confira antes de readquirir |
-| 7 | `contexto_pronto` | o papel escrito na tarefa (`agente-cientifico`) |
-| 8 | `montando_contexto` | o mesmo papel, e **só o dono vigente**: quem entrou na faixa ou quem registrou a reentrada após 4 h de posse expirada |
-| 9 | `criada` | o mesmo papel escrito na tarefa: montar é a etapa 0 dele |
-| 10 | `contexto_pendente` | idem |
-| 11 | as guardas de separação provam que não sobrou ator elegível | `diretor` — gerar o subator vinculado; ordens servidas sem transição são telemetria, não prova de bloqueio |
-| 12 | há tarefa `bloqueada` | `diretor` |
-| 13 | falha que o lab ainda não absorveu | `diretor` — registrar técnica descartada |
-| 14 | lab aberto sem tarefa viva | `diretor` — formular objeto e traçar plano |
-| 15 | oportunidade com `destino: lab` | `curador` |
-| 16 | vaga na fila e oportunidade elegível | `planejador` |
+| 7 | tarefa `bloqueada` cuja **causa já caiu** | `diretor` — reabrir, cancelar ou decompor; ver abaixo por que ela fica aqui |
+| 8 | `contexto_pronto` | o papel escrito na tarefa (`agente-cientifico`) |
+| 9 | `montando_contexto` | o mesmo papel, e **só o dono vigente**: quem entrou na faixa ou quem registrou a reentrada após 4 h de posse expirada |
+| 10 | `criada` | o mesmo papel escrito na tarefa: montar é a etapa 0 dele |
+| 11 | `contexto_pendente` | idem |
+| 12 | as guardas de separação provam que não sobrou ator elegível | `diretor` — gerar o subator vinculado; ordens servidas sem transição são telemetria, não prova de bloqueio |
+| 13 | tarefa `bloqueada` cuja causa **ainda não caiu** | `diretor` |
+| 14 | falha que o lab ainda não absorveu | `diretor` — registrar técnica descartada |
+| 15 | lab aberto sem tarefa viva | `diretor` — formular objeto e traçar plano |
+| 16 | oportunidade com `destino: lab` | `curador` |
+| 17 | vaga na fila e oportunidade elegível | `planejador` |
 | — | nada atende | pare: fila vazia é estado legítimo |
+
+### Por que bloqueio caído tem faixa própria, e por que ela fica em 7
+
+Decidido pelo dono em 2026-09-01 (`Z-041`). **Causa caída** exige as três, e nenhuma sozinha
+basta:
+
+1. a oportunidade do último bloqueio está `encerrada` ou `recusada`;
+2. nenhuma causa anterior daquela tarefa continua viva — a mesma definição que `tarefas.js` usa
+   no portão `BLOQUEIO_AINDA_ABERTO`, para a ordem não prometer o que a transição nega;
+3. **nenhum parecer de mérito `bloqueante` segue `aberta`** contra a tarefa.
+
+A terceira é uma parede independente da oportunidade, e foi medida: das 6 bloqueadas com a OP já
+encerrada em 2026-09-01, **5** tinham parecer bloqueante aberto (`T-100`, `T-126`, `T-128`,
+`T-135`, `T-138`). Nelas o ato que falta não é do diretor — é um `revisor-critico` fechar o
+parecer com `revisao-critica.js resolver` ou `retirar`. Servi-las como "reabrir custa uma
+transição" mandaria a tarefa refazer montagem e execução para reencontrar o mesmo parecer.
+
+Estas duas eram uma condição só, o antigo degrau 12, e a medição de 2026-09-01 mostrou o que
+isso custava: **21 tarefas** nos estados 1 a 10 e, atrás delas, **16 em `bloqueada`** com mediana
+de espera de **141 h**. O degrau não foi alcançado nenhuma vez desde 2026-08-31, e das **75**
+saídas de `bloqueada` em toda a história **66** vieram de sessões que escolhem a tarefa direto,
+fora desta escada. Uma condição que só é atendida por fora não descreve a fila.
+
+A posição não é arbitrária, e é o núcleo da regra:
+
+- **abaixo de 8 ela não existe.** O estoque de montagem (8 a 11) tem dezenas de tarefas; qualquer
+  posição depois dele reproduz exatamente o defeito que a faixa corrige;
+- **acima de 5 ela custa caro.** Os degraus 1 a 4 fecham trabalho a um passo do fim, com mediana
+  de 1,5 h, e 5 e 6 retomam execução abandonada. Reabrir não é urgente por item — está parado há
+  dias —, é só barato;
+- **entre os dois, é onde a tarefa reaberta cai.** Ela volta para `contexto_pendente`, isto é,
+  para a faixa 11; reabrir antes de montar mantém a fila de montagem completa quando alguém a
+  atende.
+
+O ato aqui é **uma transição**: `tarefas.js` já não barra a saída quando a causa caiu. Por isso é
+faixa separada do 13, onde a causa continua viva e o ato é decidir — decompor, reescopar, ou
+sair por cima com `--superar-bloqueio`.
+
+Os dois filtros valem nas duas faixas, e vivem num lugar só (`bloqueadasElegiveis`): quem
+produziu o bloqueio não decide o próprio reescopo, e tarefa congelada por `OP-378` não é servida.
 
 Antes de despachar, o seletor descarta candidatas e registra o motivo em `recusadas`: lease
 viva de outro ator, `SEPARACAO_VIOLADA` e `QUORUM_INSUFICIENTE`.

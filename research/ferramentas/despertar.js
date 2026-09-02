@@ -605,10 +605,20 @@ function causaDoBloqueio(tarefasRoot, tarefaId) {
     if (!ESTADOS_DE_BLOQUEIO_CAIDO.has(String(estado || ""))) anterioresVivas.push({ id, estado });
   }
   const anterioresAbertas = anterioresVivas.filter((c) => c.estado === "aberta").map((c) => c.id);
+  // Z-041: a OP que causou o bloqueio e uma parede; parecer de merito `bloqueante` ainda
+  // `aberta` e OUTRA, independente dela. Cinco das seis bloqueadas com causa caida em
+  // 2026-09-01 (T-100, T-126, T-128, T-135, T-138) tinham as duas, e o ato que falta nelas nao e
+  // do diretor: e um `revisor-critico` fechar o parecer com `revisao-critica.js resolver`.
+  // Servi-las na faixa barata dizendo "reabrir custa uma transicao" seria o mesmo defeito de
+  // Z-035 — a ordem prometendo o que a proxima porta nega.
+  const pareceresBloqueantes = pareceresEm(path.resolve(raiz, ".."), tarefaId)
+    .filter((p) => p.estado === "aberta" && p.severidade === "bloqueante")
+    .map((p) => p.arquivo);
   return {
     oportunidade: causa.id,
     estado: causa.estado || null,
-    caiu: ultimaFechou && anterioresVivas.length === 0,
+    caiu: ultimaFechou && anterioresVivas.length === 0 && pareceresBloqueantes.length === 0,
+    pareceres_bloqueantes: pareceresBloqueantes,
     ultima_fechou: ultimaFechou,
     anteriores_abertas: anterioresAbertas,
     anteriores_vivas: anterioresVivas,
@@ -629,12 +639,66 @@ function compararBloqueadas(a, b) {
 function porqueDaBloqueada(causa) {
   const op = causa.oportunidade;
   if (!op) return "tarefa bloqueada sem oportunidade no evento de bloqueio (registro anterior a porta 3): trate como bloqueio vigente — decompor ou reescopar; sair do bloqueio e 'contexto_pendente' (reescopada) ou 'cancelada' (decomposta, filhas a substituem)";
+  if (causa.ultima_fechou && !causa.anteriores_vivas?.length && causa.pareceres_bloqueantes?.length) return `${op} esta ${causa.estado} e nenhuma outra oportunidade prende esta tarefa, mas ${causa.pareceres_bloqueantes.join(", ")} continua(m) 'aberta' e 'bloqueante': o muro que sobra e de MERITO, e o ato que falta nao e seu. Um 'revisor-critico' distinto do executor fecha o parecer com 'revisao-critica.js resolver --arquivo <parecer> --ator <ele> --motivo <o que mudou no mundo>' — ou 'retirar', se o achado nao procede. Reabrir agora manda a tarefa refazer montagem e execucao para reencontrar o mesmo parecer`;
   if (causa.ultima_fechou && causa.anteriores_vivas?.length && !causa.anteriores_abertas.length) return `${op} esta ${causa.estado}, mas ${causa.anteriores_vivas.map((c) => `${c.id} (${c.estado || "nao localizada"})`).join(", ")}, causa anterior de bloqueio desta tarefa, ainda nao caiu: o portao BLOQUEIO_AINDA_ABERTO nao barra (so barra 'aberta'), mas reabrir agora reencontra o mesmo obstaculo. Decompor ou reescopar, ou esperar a tarefa dessa oportunidade fechar`;
   if (causa.ultima_fechou && causa.anteriores_abertas.length) return `${op} esta ${causa.estado}, mas ${causa.anteriores_abertas.join(", ")} (causa anterior de bloqueio desta tarefa) segue aberta e o portao BLOQUEIO_AINDA_ABERTO barra a saida: decompor ou reescopar; sair para contexto_pendente exige --superar-bloqueio nomeando ${causa.anteriores_abertas.join(", ")}, com --ator e --reason, ou resolver a causa anterior primeiro`;
   if (causa.caiu) return `${op} esta ${causa.estado}: o bloqueio caiu. Reabrir com 'tarefas.js transition --status contexto_pendente --ator <voce> --reason <o que mudou>' (o portao BLOQUEIO_AINDA_ABERTO nao barra OP fechada), ou cancelar/decompor se a premissa mudou`;
   if (causa.estado === "aberta") return `${op} segue aberta: decompor ou reescopar; sair para contexto_pendente exige --superar-bloqueio true com --ator e --reason (portao BLOQUEIO_AINDA_ABERTO de OP-418)`;
   if (causa.estado === "aceita" || causa.estado === "em_tarefa") return `${op} segue ${causa.estado} (tem tarefa a caminho ou em curso): a causa ainda nao caiu. Decompor ou reescopar; o portao BLOQUEIO_AINDA_ABERTO so barra OP 'aberta', entao a saida para contexto_pendente nao exige --superar-bloqueio, mas reabrir agora reencontra o mesmo obstaculo`;
   return `${op} nao foi localizada em research/oportunidades (estado ${causa.estado === null ? "desconhecido" : `'${causa.estado}'`}): trate como bloqueio vigente — decompor ou reescopar; se a OP existir e estiver aberta, sair exige --superar-bloqueio true`;
+}
+
+// Z-041: a selecao das bloqueadas virou funcao porque agora ela e servida em DUAS posicoes da
+// escada — as de causa caida na faixa 7 (acima do estoque de montagem, senao nunca sao
+// alcancadas) e as de causa viva no antigo degrau, agora 13. Os dois filtros (ator do bloqueio
+// e OP-378) ficam aqui, uma vez so: duplica-los era o caminho garantido para as duas faixas
+// divergirem no dia em que uma das regras mudasse.
+//
+// `candidatas` vem do inventario ja filtrado por `excluirTarefas` e por `--tarefa`, e nao de um
+// `listTasks` novo: a versao anterior relia o disco aqui e ignorava as duas exclusoes, entao um
+// subator vinculado a UMA tarefa podia receber outra bloqueada (o que OP-475 existe para
+// impedir), e a candidata perdida de OP-112 voltava pela porta dos fundos.
+function bloqueadasElegiveis(root, ator, candidatas, recusadas) {
+  return candidatas.filter((t) => {
+    if (t.status !== "bloqueada") return false;
+    const bloqueio = ultimoBloqueio(root, t.id);
+    if (bloqueio?.payload?.ator === ator) {
+      recusadas.push({ id: t.id, motivo: `${ator} produziu o bloqueio vigente e nao pode decidir o proprio reescopo como diretor; aguarda ator distinto` });
+      return false;
+    }
+    if (bloqueio?.payload?.oportunidade !== "OP-378") return true;
+    recusadas.push({ id: t.id, motivo: "pesquisa nova congelada por OP-378; nao reconsiderar enquanto o passivo operacional estiver priorizado" });
+    return false;
+  }).map((tarefa) => ({ tarefa, causa: causaDoBloqueio(root, tarefa.id) })).sort(compararBloqueadas);
+}
+
+function servirBloqueada(root, ator, recusadas, { tarefa: b, causa }) {
+  const rotulo = causa.oportunidade
+    ? `${causa.oportunidade} ${causa.caiu ? `ja ${causa.estado}` : `(${causa.estado || "estado desconhecido"})`}${causa.anteriores_vivas?.length ? ` com ${causa.anteriores_vivas.map((c) => `${c.id} ainda ${c.estado || "nao localizada"}`).join(", ")}` : ""}`
+    : "sem oportunidade registrada";
+  return {
+    ordem: {
+      tarefa: b.id,
+      lab: b.lab || null,
+      titulo: causa.caiu
+        ? `reabrir, cancelar ou decompor ${b.id}, bloqueada por ${rotulo}`
+        : `decompor ou reescopar ${b.id}, bloqueada por ${rotulo}`,
+      papel: "diretor",
+      arquivo_do_papel: arquivoDePapel("diretor"),
+      pasta: `${root.split(path.sep).join("/")}/${b.id}`,
+      estado_atual: "bloqueada",
+      proximo_estado: null,
+      oportunidade: causa.oportunidade,
+      estado_da_oportunidade: causa.estado,
+      bloqueio_caiu: causa.caiu,
+      causas_anteriores_abertas: causa.anteriores_abertas || [],
+      causas_anteriores_vivas: causa.anteriores_vivas || [],
+      pareceres_bloqueantes: causa.pareceres_bloqueantes || [],
+      porque: porqueDaBloqueada(causa),
+      ator,
+    },
+    recusadas,
+  };
 }
 
 function servirEscalada(root, ator, recusadas, m) {
@@ -758,7 +822,27 @@ function selecionar(root, ator, options = {}) {
 
   const pesquisaCongelada = congelamentoPesquisaAtivo(root);
   const agora = options.agora ? Date.parse(options.agora) : Date.now();
+  // Z-041, faixa 7 — POSICAO E A REGRA INTEIRA. Tarefa `bloqueada` cuja causa ja caiu e
+  // trabalho pago e parado: reabri-la custa UMA transicao, e `tarefas.js` ja nao a barra
+  // (BLOQUEIO_AINDA_ABERTO so barra OP `aberta`). Ela entra DEPOIS dos quatro degraus de
+  // julgamento e das duas retomadas de lease — que fecham trabalho a um passo do fim, com
+  // mediana de 1,5h — e ANTES do estoque de montagem, que e onde a tarefa reaberta vai cair.
+  //
+  // Abaixo daqui a faixa nao existe na pratica: era o degrau 12, e com 21 tarefas nos estados
+  // 1-10 ele nao foi alcancado NENHUMA vez desde 2026-08-31; das 75 saidas de `bloqueada` na
+  // historia, 66 vieram de sessoes que escolhem a tarefa direto, fora da escada. Acima daqui
+  // ela passaria na frente de entrega esperando julgamento, e a regra da escada e fechar o que
+  // esta a um passo do fim primeiro.
+  //
+  // Ordem do dono em 2026-09-01 (`Z-041`). O degrau das bloqueadas com causa VIVA continua
+  // onde estava, agora numerado 13: la o ato e decidir, aqui e so reabrir.
+  let faixaCaidaAvaliada = false;
   for (const faixa of PRIORIDADE) {
+    if (!faixaCaidaAvaliada && faixa.estado === "contexto_pronto") {
+      faixaCaidaAvaliada = true;
+      const caidas = bloqueadasElegiveis(root, ator, todas, recusadas).filter((b) => b.causa.caiu);
+      if (caidas.length) return servirBloqueada(root, ator, recusadas, caidas[0]);
+    }
     const candidatas = todas
       .filter((t) => t.status === faixa.estado)
       .sort((a, b) => prioridadeEfetiva(a, agora) - prioridadeEfetiva(b, agora)
@@ -1022,44 +1106,13 @@ function selecionar(root, ator, options = {}) {
   // muda e o que sobra deles. Em vez de `bloqueadas[0]`, a fila e ordenada por causa que ja
   // caiu (OP `encerrada`/`recusada`) primeiro e, dentro do grupo, pela parada ha mais tempo;
   // e a ordem diz ao diretor QUAL oportunidade prende a tarefa e em que estado ela esta.
-  const bloqueadas = listTasks(root).filter((t) => {
-    if (t.status !== "bloqueada") return false;
-    const bloqueio = ultimoBloqueio(root, t.id);
-    if (bloqueio?.payload?.ator === ator) {
-      recusadas.push({ id: t.id, motivo: `${ator} produziu o bloqueio vigente e nao pode decidir o proprio reescopo como diretor; aguarda ator distinto` });
-      return false;
-    }
-    if (bloqueio?.payload?.oportunidade !== "OP-378") return true;
-    recusadas.push({ id: t.id, motivo: "pesquisa nova congelada por OP-378; nao reconsiderar enquanto o passivo operacional estiver priorizado" });
-    return false;
-  }).map((tarefa) => ({ tarefa, causa: causaDoBloqueio(root, tarefa.id) })).sort(compararBloqueadas);
+  // Z-041: as de causa CAIDA ja foram servidas na faixa 7; aqui sobram as que exigem decisao
+  // de verdade — causa ainda viva, ou sem oportunidade registrada. `recusadas` ja pode conter
+  // as recusas da primeira chamada, e repeti-las nao muda o diagnostico: a lista e por motivo,
+  // nao por ocorrencia.
+  const bloqueadas = bloqueadasElegiveis(root, ator, todas, recusadas).filter((b) => !b.causa.caiu);
   if (bloqueadas.length) {
-    const { tarefa: b, causa } = bloqueadas[0];
-    const rotulo = causa.oportunidade
-      ? `${causa.oportunidade} ${causa.caiu ? `ja ${causa.estado}` : `(${causa.estado || "estado desconhecido"})`}${causa.anteriores_vivas?.length ? ` com ${causa.anteriores_vivas.map((c) => `${c.id} ainda ${c.estado || "nao localizada"}`).join(", ")}` : ""}`
-      : "sem oportunidade registrada";
-    return {
-      ordem: {
-        tarefa: b.id,
-        lab: b.lab || null,
-        titulo: causa.caiu
-          ? `reabrir, cancelar ou decompor ${b.id}, bloqueada por ${rotulo}`
-          : `decompor ou reescopar ${b.id}, bloqueada por ${rotulo}`,
-        papel: "diretor",
-        arquivo_do_papel: arquivoDePapel("diretor"),
-        pasta: `${root.split(path.sep).join("/")}/${b.id}`,
-        estado_atual: "bloqueada",
-        proximo_estado: null,
-        oportunidade: causa.oportunidade,
-        estado_da_oportunidade: causa.estado,
-        bloqueio_caiu: causa.caiu,
-        causas_anteriores_abertas: causa.anteriores_abertas || [],
-        causas_anteriores_vivas: causa.anteriores_vivas || [],
-        porque: porqueDaBloqueada(causa),
-        ator,
-      },
-      recusadas,
-    };
+    return servirBloqueada(root, ator, recusadas, bloqueadas[0]);
   }
 
   const naoAbsorvidas = falhasNaoAbsorvidas(root);

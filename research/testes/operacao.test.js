@@ -1498,6 +1498,83 @@ test("Z-036: causa anterior 'aceita' tambem impede o 'caiu', e a ordem diz que o
   assert.match(r.ordem.titulo, /OP-9101 ainda aceita/);
 });
 
+test("Z-041: parecer bloqueante aberto e a segunda parede, e tira a tarefa da faixa barata", async (t) => {
+  // Medido na fila real em 2026-09-01: das 6 bloqueadas com a OP ja encerrada, 5 tinham parecer
+  // 'bloqueante' ainda 'aberta' (T-100, T-126, T-128, T-135, T-138). Nelas o ato que falta e de
+  // um revisor-critico fechar o parecer, nao de um diretor reabrir — e a faixa 7 diria
+  // "reabrir custa uma transicao", que e o defeito de Z-035 outra vez.
+  const montar = async (comMontagem) => {
+    const raiz = temporaryRoot(t), root = path.join(raiz, "research", "tarefas");
+    const oportunidades = path.join(raiz, "research", "oportunidades");
+    const revisoes = path.join(raiz, "research", "revisoes");
+    fs.mkdirSync(oportunidades, { recursive: true });
+    fs.mkdirSync(revisoes, { recursive: true });
+    escreverOportunidade(oportunidades, "OP-9301", "encerrada");
+    fs.writeFileSync(path.join(revisoes, "RC-T-981-achado.md"),
+      "---\nid: RC-T-981\ntipo_documento: avaliacao.revisao_critica\nalvo_entidade: T-981\nseveridade: bloqueante\nestado: aberta\n---\n\n# RC-T-981\n");
+    if (comMontagem) {
+      await createTask(root, { id: "T-980", title: "Montagem esperando", role: "agente-cientifico", objective: "o", instructions: "i", morte: "m" });
+      await transitionTask(root, "T-980", "contexto_pendente");
+    }
+    await bloquearParaTeste(root, "T-981", "montador-i1", "OP-9301", "2026-09-01T10:00:00.000Z");
+    return root;
+  };
+
+  // Com estoque de montagem ao lado: a OP caiu, mas o parecer segura, e a bloqueada NAO pula.
+  let r = await despertar({ root: await montar(true), ator: "diretor-i" });
+  assert.equal(r.ordem.tarefa, "T-980", "com parecer bloqueante aberto, a bloqueada nao ganha a faixa 7");
+
+  // Sozinha na fila, ela e servida no degrau 13 — e a ordem diz de quem e o ato que falta.
+  r = await despertar({ root: await montar(false), ator: "diretor-i" });
+  assert.equal(r.ordem.tarefa, "T-981");
+  assert.equal(r.ordem.estado_atual, "bloqueada");
+  assert.equal(r.ordem.bloqueio_caiu, false, "a OP caiu, mas o parecer nao");
+  assert.equal(r.ordem.oportunidade, "OP-9301");
+  assert.match(r.ordem.porque, /RC-T-981/);
+  assert.match(r.ordem.porque, /revisao-critica\.js resolver/);
+  assert.match(r.ordem.porque, /muro que sobra e de MERITO/);
+  assert.deepEqual(r.ordem.pareceres_bloqueantes, ["research/revisoes/RC-T-981-achado.md"], "a ordem publica o parecer que segura, como DESPERTAR.md secao 4 promete");
+  assert.doesNotMatch(r.ordem.porque, /o bloqueio caiu/);
+});
+
+test("Z-041: bloqueada com causa caida vence o estoque de montagem, e a de causa viva nao", async (t) => {
+  // O degrau das bloqueadas era o 12: com qualquer tarefa em criada/contexto_pendente/
+  // contexto_pronto ele nao era alcancado, e a fila real ficou 21 tarefas paradas com mediana
+  // de 141h. A faixa nova entra na posicao 7, antes do estoque de montagem.
+  const raiz = temporaryRoot(t), root = path.join(raiz, "research", "tarefas");
+  const oportunidades = path.join(raiz, "research", "oportunidades");
+  fs.mkdirSync(oportunidades, { recursive: true });
+  escreverOportunidade(oportunidades, "OP-9201", "encerrada");
+  escreverOportunidade(oportunidades, "OP-9202", "aberta");
+
+  // Estoque de montagem: e ele que escondia o degrau das bloqueadas.
+  await createTask(root, { id: "T-971", title: "Montagem esperando", role: "agente-cientifico", objective: "o", instructions: "i", morte: "m" });
+  await transitionTask(root, "T-971", "contexto_pendente");
+  await bloquearParaTeste(root, "T-972", "montador-h1", "OP-9201", "2026-09-01T10:00:00.000Z");
+
+  // Com a causa caida, a bloqueada passa na frente da montagem.
+  let r = await despertar({ root, ator: "diretor-h" });
+  assert.equal(r.ordem.tarefa, "T-972", "faixa 7: reabrir custa uma transicao e vem antes de montar");
+  assert.equal(r.ordem.papel, "diretor");
+  assert.equal(r.ordem.estado_atual, "bloqueada");
+  assert.equal(r.ordem.bloqueio_caiu, true);
+  assert.equal(r.ordem.oportunidade, "OP-9201");
+
+  // O filtro de ator vale na faixa nova: quem bloqueou nao reabre, e a fila segue para a
+  // montagem em vez de servir a mesma pasta.
+  r = await despertar({ root, ator: "montador-h1" });
+  assert.equal(r.ordem.tarefa, "T-971", "barrado na faixa 7, o ator recebe o estoque de montagem");
+  assert.ok(r.recusadas.some((x) => x.id === "T-972" && /produziu o bloqueio vigente/.test(x.motivo)));
+
+  // Reaberta a caida, a de causa VIVA nao sobe: continua abaixo do estoque de montagem, no
+  // degrau 13, porque la o ato e decidir e nao ha decisao barata a tomar.
+  await transitionTask(root, "T-972", "contexto_pendente", { ator: "diretor-h", reason: "OP-9201 encerrada: reaberta" });
+  await bloquearParaTeste(root, "T-973", "montador-h2", "OP-9202", "2026-09-01T09:00:00.000Z");
+  r = await despertar({ root, ator: "diretor-h" });
+  assert.notEqual(r.ordem.tarefa, "T-973", "causa viva nao ganha a faixa nova");
+  assert.equal(r.ordem.estado_atual, "contexto_pendente");
+});
+
 test("OP-378: congelamento barra proposta de pesquisa na admissao e preserva plataforma", async () => {
   const raiz = fs.mkdtempSync(path.join(os.tmpdir(), "research-propor-freeze-"));
   const root = path.join(raiz, "tarefas");

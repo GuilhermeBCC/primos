@@ -130,6 +130,24 @@ na `outbox/`.
 Para `diretor` e `curador`, a pasta é o lab ou a fila de oportunidades, e as ferramentas do
 papel estão nomeadas no arquivo dele.
 
+Quando a ordem for de tarefa `bloqueada`, ela diz qual oportunidade prende a tarefa
+(`oportunidade`, `estado_da_oportunidade`), se o bloqueio já caiu (`bloqueio_caiu`) e quais
+causas anteriores continuam vivas (`causas_anteriores_vivas`). **Leia esses campos antes de
+decidir**, porque eles separam dois trabalhos diferentes:
+
+- `bloqueio_caiu: true` — faixa 7, acima do estoque de montagem. A causa acabou e o ato é **uma
+  transição**: `--status contexto_pendente` com `--reason` dizendo o que mudou, ou `cancelada` se
+  a premissa da tarefa morreu junto. Não há decisão de escopo a tomar aqui;
+- `bloqueio_caiu: false` — faixa 13. Alguma parede continua de pé, e o `porque` diz **qual**:
+  oportunidade ainda viva (decompor, reescopar, ou sair por cima com `--superar-bloqueio`
+  nomeando cada causa aberta), ou parecer de mérito `bloqueante` ainda `aberta` — e este último
+  **não é ato seu**: quem fecha é um `revisor-critico` distinto do executor, por
+  `revisao-critica.js resolver` ou `retirar`. A ordem traz os arquivos em
+  `pareceres_bloqueantes`.
+
+O `porque` da ordem já traz o comando correto para o caso servido. Faixa própria decidida pelo
+dono em 2026-09-01 (`Z-041`); o motivo da posição está em [[research/governanca/FLUXO.md]].
+
 Para `zelador`, a pasta é `research/zeladoria/` e a ordem traz `itens` no lugar de `tarefa` —
 uma lista, não um documento. Esta faixa vem **antes de todas as outras**, inclusive de entrega
 esperando revisão, e a exceção é deliberada: a fila de zeladoria é a única que termina toda

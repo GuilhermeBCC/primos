@@ -77,6 +77,25 @@ cansaço ou pressa; as quatro condições não têm nenhum desses estados.
   Promoção passa pela barra de §3, e quem a atravessa é o integrador, não o planejador;
 - **fila sem teto.** O planejador só cria quando a fila está abaixo do limite. Fila que só
   cresce é indistinguível de sistema quebrado;
+
+> **Anotação posterior — o teto de fila foi DESLIGADO em 2026-09-01, por ordem direta do dono.**
+> O texto acima fica registrado como foi decidido, e não é reescrito. O que mudou: `planejar.js`
+> passou a ter `TETO_PADRAO = Infinity` (era 12), e o "nunca criar acima do teto" virou "criar
+> sem olhar o tamanho da fila". O limite deixou de decidir, e a decisão passou ao julgamento do
+> `planejador`, cuja postura de recusa por padrão é o que sobra no lugar.
+>
+> **Medido no dia, e é o motivo:** 119 oportunidades em `aceita` contra um teto de 12 — cerca de
+> dez rodadas de espera só para a fila voltar ao limite —, e `oportunidades.js aferir` acusando
+> 28 de 147 com evidência movida, isto é, fila que envelhece mais rápido do que o teto deixa
+> drenar. Registro do ato: `research/governanca/papeis/planejador.log.md` entrada 14, executada
+> pelo ator `auditoria-externa`.
+>
+> **O que NÃO caiu junto:** a cota por classe (`COTA_MIGRACAO` em `planejar.js`) continua, com a
+> razão original — teto compartilhado faz um tipo de trabalho matar o outro por ocupação.
+>
+> Esta anotação existe porque o ato de 2026-09-01 contrariou esta seção e não foi anotado no
+> mesmo dia; a omissão foi achada pela revisão adversarial da auditoria de fluxo, e o dono
+> mandou anotar. Ver também a §6, cuja mitigação declarada ficou com um item a menos.
 - **tarefa sem critério de morte.** Toda tarefa criada declara a condição em que ela falha.
   Sem isso o sistema roda para sempre sem nunca concluir nada — que é a falha do loop legado
   que esta arquitetura existe para não repetir;
@@ -107,3 +126,12 @@ E fica registrado o risco que o dono assumiu ao decidir: **um planejador que err
 de trabalho ruim.** A mitigação é o critério de morte obrigatório e o teto de fila, e ela é
 mitigação, não garantia. A medida de que está funcionando é a taxa de tarefas que morrem pelo
 próprio critério — se for zero, o critério é decorativo.
+
+> **Anotação posterior — 2026-09-01.** Das duas mitigações nomeadas acima, **sobrou uma**: o teto
+> de fila foi desligado por ordem do dono (ver anotação da §4). O critério de morte obrigatório
+> continua, e a medida que esta seção pede **foi feita**: das 8 tarefas em `falhou`, **7 morreram
+> pelo próprio critério** e 1 morreu na formulação, sem chegar a testar
+> (`research/projecoes/retrospectiva-2026-09-01.md`, seção "Falhas"). O critério não é decorativo.
+> O que a medida não cobre, e continua em aberto, é o outro lado do mesmo risco: 122 oportunidades
+> em `aceita`, das quais **115 não são nomeadas por nenhuma `tarefa.md`**, com idade mediana de
+> 13 dias e máxima de 21.

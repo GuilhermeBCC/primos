@@ -11,14 +11,14 @@ atualizado_em: 2026-09-02
 
 > Projecao regeneravel por `node research/ferramentas/zeladoria.js fila`. Nao edite.
 
-**Abertas: 1.** Esta fila termina toda rodada em zero — ver
+**Abertas: 0.** Esta fila termina toda rodada em zero — ver
 [[research/governanca/papeis/zelador.md]].
 
 | item | alvo do conserto | titulo |
 |---|---|---|
-| Z-044 | `research/ferramentas/retrospectiva.js` | consertar os cinco defeitos que a revisao adversarial achou em Z-043: parser de medidas, oportunidade emitida sem criterio de morte, dois papel_alvo errados, laco sem try catch e o teste que e grep de fonte |
+| — | — | *fila zerada* |
 
-## Fechadas: 43
+## Fechadas: 44
 
 Ficam listadas para que `promovida` sem oportunidade seja visivel — ver `F6`.
 
@@ -67,3 +67,4 @@ Ficam listadas para que `promovida` sem oportunidade seja visivel — ver `F6`.
 | Z-041 | resolvida | — |
 | Z-042 | resolvida | — |
 | Z-043 | resolvida | — |
+| Z-044 | resolvida | — |

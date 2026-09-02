@@ -2057,25 +2057,73 @@ test("harness: citacao que nao resolve RECUSA a corrida, e a que resolve e conta
   assert.match(resumo.citacoes.nao_garante, /sustente o efeito/, "o limite tem de viajar no resumo, nao so no stdout");
 });
 
-test("Z-043: todo achado da retrospectiva declara papel_alvo roteavel", () => {
-  // O `dono` e prosa e explica a escolha; `papel_alvo` e o endereco por onde `despertar.js`
-  // roteia a oportunidade. Antes de Z-043, 8 dos 12 achados tinham dono que era frase
-  // ("quem consegue produzir o artefato"), e a oportunidade emitida nascia sem rota.
+// Forma REAL devolvida por `medir()`, conferida campo a campo em 2026-09-02. A fixture anterior
+// inventava `pulso.regra_do_vazio` e `falhas.itens` (que `medir` nunca produz) e dava
+// `hipoteses_testadas` como numero quando e Array — o que tornava as duas guardas de pulso falsas
+// por acidente e o `doesNotThrow` vacuo.
+function medidasBase(over = {}) {
+  return {
+    data: "2026-09-02",
+    pulso: {
+      periodo: { inicio: "2026-09-01", fim: "2026-09-02" },
+      hipoteses_testadas: ["T-001"], contestadas: [], terminais_por_classe: [],
+      movimentos_epistemologicos: 0, movimentos_sem_data: 0,
+      labs_ativos: { n: 1, total: 1, ids: [], n_qualquer_classe: 1, ids_qualquer_classe: [] },
+      oportunidades_pesquisa: { abertas: 3, aceitas: 1, idade_mediana_dias: 1 },
+      hipoteses_pulso_anterior: 1,
+    },
+    tarefas: { total: 0, porEstado: {} },
+    falhas: { total: 0, por_criterio: 0, ma_formulacao: 0, nao_absorvidas_pelo_lab: [] },
+    vazao: { espera_por_estado: [], gargalo: null, paradas: [], parada_mais_antiga: null, anterior: null,
+      terminais: { total: 0, por_desfecho: {}, mediana_horas: null, mediana_eventos: null, concluidas: { total: 0, mediana_horas: null }, por_classe: {} } },
+    bloqueios: [], labs: { total: 1, abertos: 1, sem_objeto: 0 },
+    oportunidades: { total: 0, abertas: 0, para_lab: 0, por_classe: [] },
+    nao_aplicado: { total_marcadas: 0, itens: [] },
+    encerrados: { anterior: null, contadores: {}, melhoraram: [], pioraram: [] },
+    transicoes_historicas: [],
+    ...over,
+  };
+}
+
+test("Z-044: todo achado que a ferramenta EMITE declara papel_alvo que existe como papel", () => {
+  // Z-043 tentou garantir isto com `matchAll` sobre o texto-fonte de retrospectiva.js. Era um
+  // linter fragil vestido de teste: medido, 5 de 6 variacoes de achado SEM `papel_alvo` passavam
+  // (campos em outra ordem, quebrados em duas linhas, chave com digito, dois espacos, aspas
+  // simples), e um achado CORRETO com os campos fora da ordem canonica reprovava. Este exercita
+  // comportamento: roda `achados()` e olha o objeto devolvido.
   const { achados: achadosRetro } = require("../ferramentas/retrospectiva.js");
-  const fonte = fs.readFileSync(path.join(PROJECT_ROOT, "research", "ferramentas", "retrospectiva.js"), "utf8");
-  const declarados = [...fonte.matchAll(/chave: "([a-z-]+)", tipo: "[a-z]+", severidade: "[a-z]+", papel_alvo: "([a-z-]+)"/g)];
-  assert(declarados.length >= 12, `esperava ao menos 12 achados com papel_alvo, achei ${declarados.length}`);
-
-  const semPapel = [...fonte.matchAll(/chave: "([a-z-]+)", tipo: "[a-z]+", severidade: "[a-z]+", (?!papel_alvo)/g)].map((m) => m[1]);
-  assert.deepEqual(semPapel, [], "achado sem papel_alvo emite oportunidade sem rota");
-
   const papeis = path.join(PROJECT_ROOT, "research", "governanca", "papeis");
-  for (const [, chave, papel] of declarados) {
-    assert(fs.existsSync(path.join(papeis, `${papel}.md`)),
-      `achado '${chave}' aponta para papel '${papel}', que nao tem documento em research/governanca/papeis/`);
-    assert(!papel.includes("/") && !papel.includes("\\\\"), `papel '${papel}' e caminho, e createOpportunity recusa`);
+  const validos = new Set(fs.readdirSync(papeis).filter((n) => n.endsWith(".md") && !n.endsWith(".log.md")).map((n) => n.slice(0, -3)));
+
+  // Varias medidas, cada uma desenhada para acender achados diferentes; a uniao cobre o que a
+  // ferramenta consegue produzir sem um repositorio inteiro de fixture.
+  const cenarios = [
+    medidasBase(),
+    medidasBase({ falhas: { total: 5, por_criterio: 0, ma_formulacao: 4, nao_absorvidas_pelo_lab: [{ id: "T-1", lab: "L" }] } }),
+    medidasBase({ bloqueios: [{ alvo: "C-1" }, { alvo: "C-2" }, { alvo: "C-3" }, { alvo: "C-4" }], labs: { total: 20, abertos: 20, sem_objeto: 9 } }),
+    medidasBase({ oportunidades: { total: 9, abertas: 9, para_lab: 4, por_classe: [] } }),
+    medidasBase({ pulso: { ...medidasBase().pulso, hipoteses_testadas: [], hipoteses_pulso_anterior: 0, oportunidades_pesquisa: { abertas: 0, aceitas: 0, idade_mediana_dias: null } } }),
+    medidasBase({ encerrados: { anterior: "2026-09-01", contadores: {}, melhoraram: [],
+      pioraram: [{ chave: "bloqueios", rotulo: "pareceres bloqueantes abertos", antes: 30, agora: 37, alta: 7 },
+                 { chave: "tarefas_bloqueadas", rotulo: "tarefas em bloqueada", antes: 14, agora: 16, alta: 2 }] } }),
+    medidasBase({ vazao: { ...medidasBase().vazao,
+      paradas: [{ id: "T-1", estado: "criada", horas: 200 }, { id: "T-2", estado: "criada", horas: 200 }, { id: "T-3", estado: "criada", horas: 200 }],
+      parada_mais_antiga: { id: "T-1", estado: "criada", horas: 200 } } }),
+  ];
+
+  const vistos = new Map();
+  for (const m of cenarios) for (const a of achadosRetro(m)) if (!vistos.has(a.chave)) vistos.set(a.chave, a);
+  assert(vistos.size >= 7, `os cenarios acenderam so ${vistos.size} achados distintos: ${[...vistos.keys()].join(", ")}`);
+
+  for (const [chave, a] of vistos) {
+    assert(typeof a.papel_alvo === "string" && a.papel_alvo, `achado '${chave}' nao declara papel_alvo`);
+    assert(validos.has(a.papel_alvo), `achado '${chave}' aponta para '${a.papel_alvo}', que nao e papel em research/governanca/papeis/`);
+    assert(!a.papel_alvo.includes("/") && !a.papel_alvo.includes("\\\\"), `papel '${a.papel_alvo}' e caminho, e createOpportunity recusa`);
   }
-  assert.equal(typeof achadosRetro, "function");
+
+  // LIMITE DECLARADO: achado que nenhum cenario acende nao e conferido aqui. O piso de 7 existe
+  // para que o teste falhe se alguem quebrar a producao de achados, nao para provar cobertura
+  // total — cobertura total exigiria fixture de repositorio inteiro.
 });
 
 test("Z-043: emitir passa papel_alvo e classe, os dois campos que createOpportunity exige", () => {
@@ -2112,36 +2160,69 @@ test("Z-043: emitir passa papel_alvo e classe, os dois campos que createOpportun
   assert(achadosRetro.length >= 0);
 });
 
-test("Z-043: 'passivo-crescendo' dispara no limiar e nomeia as medidas que subiram", () => {
+test("Z-044: a oportunidade emitida sobrevive a triagem do planejador", () => {
+  // O segundo muro. Z-043 consertou `classe` e a OP passou a NASCER; mas `emitir` nao passava
+  // `secoes.morte`, e `planejar.triar` recusa oportunidade sem criterio de morte em TODO tipo.
+  // Medido antes do conserto: as duas OPs emitidas nasciam e as duas eram recusadas na entrada.
+  // A emissao criava documento e nao criava trabalho.
+  const { emitir } = require("../ferramentas/retrospectiva.js");
+  const { triar } = require("../ferramentas/planejar.js");
+  const capturadas = [];
+  const deps = { criar: (arg) => { capturadas.push(arg); return { id: `OP-9${capturadas.length}0` }; }, listar: () => [] };
+
+  emitir([
+    { chave: "z044-defeito", tipo: "defeito", severidade: "media", papel_alvo: "planejador", dono: "planejador", texto: "Tres frentes subiram. Segunda frase." },
+    { chave: "z044-registro", tipo: "registro", severidade: "media", papel_alvo: "diretor", dono: "diretor", texto: "Nove labs sem objeto. Segunda frase." },
+  ], "2026-09-02", deps);
+
+  assert.equal(capturadas.length, 2);
+  for (const c of capturadas) {
+    assert(c.secoes.morte && c.secoes.morte.length > 30, `emitir tem de passar criterio de morte: ${JSON.stringify(c.secoes.morte)}`);
+    const op = { id: "OP-900", tipo: c.tipo, estado: "aberta", titulo: c.titulo, oportunidade: c.secoes.oportunidade, morte: c.secoes.morte };
+    assert.deepEqual(triar(op, []), [], `a OP emitida (${c.tipo}) foi recusada na triagem`);
+  }
+});
+
+test("Z-044: 'passivo-crescendo' conta FRENTES, e ruido colinear nao dispara", () => {
+  // `op_abertas` e a soma que ja inclui as classes de defeito: criar UMA oportunidade de defeito
+  // sobe as duas. Contando medidas, os tres pares reais de projecao disparariam; contando
+  // frentes, so o unico em que o passivo cresceu de verdade.
   const { achados: achadosRetro, LIMIARES } = require("../ferramentas/retrospectiva.js");
-  const base = {
-    falhas: { total: 0, por_criterio: 0, ma_formulacao: 0, nao_absorvidas_pelo_lab: [], itens: [] },
-    bloqueios: [], labs: { total: 0, abertos: 0, sem_objeto: 0 },
-    tarefas: { total: 0, porEstado: {} },
-    oportunidades: { total: 0, abertas: 0, para_lab: 0, por_classe: [] },
-    vazao: { espera_por_estado: [], gargalo: null, paradas: [], parada_mais_antiga: null, terminais: { total: 0, por_desfecho: {}, mediana_horas: null, mediana_eventos: null, concluidas: { total: 0, mediana_horas: null }, por_classe: {} } },
-    nao_aplicado: { total_marcadas: 0, itens: [] },
-    pulso: { hipoteses_testadas: 1, regra_do_vazio: false },
-  };
-  const com = (pioraram) => achadosRetro({ ...base, encerrados: { anterior: "2026-09-01", contadores: {}, melhoraram: [], pioraram } })
+  const com = (pioraram) => achadosRetro(medidasBase({ encerrados: { anterior: "2026-09-01", contadores: {}, melhoraram: [], pioraram } }))
     .find((a) => a.chave === "passivo-crescendo");
 
+  assert.equal(LIMIARES.frentesQuePioraram, 2);
   assert.equal(com([]), undefined, "sem medida subindo, nao ha achado");
-  assert.equal(com([{ chave: "bloqueios", rotulo: "pareceres bloqueantes abertos", antes: 30, agora: 37, alta: 7 }]), undefined,
-    `uma so e ruido de rodada (limiar ${LIMIARES.medidasQuePioraram})`);
 
+  // Par real 08-31 -> 08-31-2: duas medidas, uma frente. E o menor evento possivel do sistema.
+  assert.equal(com([
+    { chave: "op_abertas", rotulo: "oportunidades abertas", antes: 213, agora: 214, alta: 1 },
+    { chave: "def_nao-classificada", rotulo: "defeitos vivos da classe nao-classificada", antes: 10, agora: 11, alta: 1 },
+  ]), undefined, "uma OP de defeito criada sobe as duas medidas e nao e passivo em duas frentes");
+
+  // Par real 08-31-2 -> 08-31-3: tres medidas, ainda uma frente (duas classes de defeito).
+  assert.equal(com([
+    { chave: "op_abertas", rotulo: "oportunidades abertas", antes: 214, agora: 217, alta: 3 },
+    { chave: "def_divergencia-nao-comparada", rotulo: "classe a", antes: 81, agora: 82, alta: 1 },
+    { chave: "def_residuo-de-conserto", rotulo: "classe b", antes: 14, agora: 15, alta: 1 },
+  ]), undefined, "classes de defeito contam como uma frente so");
+
+  // Par real 08-31-3 -> 09-01: tres frentes distintas. Este e o passivo crescendo.
   const achado = com([
-    { chave: "bloqueios", rotulo: "pareceres bloqueantes abertos", antes: 30, agora: 37, alta: 7 },
-    { chave: "tarefas_bloqueadas", rotulo: "tarefas em \`bloqueada\`", antes: 14, agora: 16, alta: 2 },
+    { chave: "bloqueios", rotulo: "pareceres bloqueantes abertos", antes: 29, agora: 37, alta: 8 },
+    { chave: "tarefas_bloqueadas", rotulo: "tarefas em bloqueada", antes: 13, agora: 15, alta: 2 },
+    { chave: "labs_sem_objeto", rotulo: "labs sem objeto declarado", antes: 0, agora: 2, alta: 2 },
   ]);
-  assert(achado, "duas medidas subindo e passivo, nao azar");
+  assert(achado, "tres frentes distintas e passivo, nao azar");
   assert.equal(achado.papel_alvo, "planejador");
-  assert.equal(achado.severidade, "media", "media emite oportunidade; baixa nao");
-  assert.match(achado.texto, /pareceres bloqueantes abertos 30->37/, "nomeia a medida e as duas pontas");
-  assert.match(achado.texto, /2026-09-01/, "diz contra qual rodada comparou");
+  assert.match(achado.texto, /3 frente\(s\)/);
+  assert.match(achado.texto, /pareceres bloqueantes abertos 29->37/);
 
-  // A guarda: achados() nao pode quebrar quando nao ha rodada anterior para comparar.
-  assert.doesNotThrow(() => achadosRetro(base), "sem 'encerrados' os outros 12 achados continuam funcionando");
+  // A guarda: sem 'encerrados' os outros achados continuam funcionando — agora com a forma REAL,
+  // que e o que faltava para esta asercao valer alguma coisa.
+  const semEncerrados = medidasBase();
+  delete semEncerrados.encerrados;
+  assert.doesNotThrow(() => achadosRetro(semEncerrados));
 });
 
 test("retrospectiva: 'nao aplicado' acha achado antigo cuja tarefa ja morreu", (t) => {

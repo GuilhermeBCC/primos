@@ -3,8 +3,8 @@ id: research.projecao.fila-oportunidades
 tipo_documento: operacao.fila
 estado_documental: ativo
 autoria: Guilherme Farias Lima
-criado_em: 2026-09-01
-atualizado_em: 2026-09-01
+criado_em: 2026-09-02
+atualizado_em: 2026-09-02
 ---
 
 # Fila de oportunidades — projeção
@@ -12,7 +12,7 @@ atualizado_em: 2026-09-01
 **Gerado por** `node research/ferramentas/oportunidades.js fila`. Não editar à mão:
 divergência entre esta projeção e os documentos é defeito da projeção.
 
-Total: 563.
+Total: 564.
 
 A coluna **evidência** compara os digests de `medido_em` com os arquivos no disco de
 hoje: `ok` = intacta, `movida` = o que a oportunidade mediu mudou depois de ela ser
@@ -26,6 +26,7 @@ não aferível por declaração. `movida` bloqueia a triagem até alguém reler 
 |:--:|:----:|:------:|:---------:|--------|:------:|-----------|
 | OP-522 | `pesquisa` | aberta | — | T-123 | 2026-08-31 | [[research/oportunidades/OP-522-ninguem-contou-quantos-pares-grade-w-tem-medianan-exatamente]] |
 | OP-565 | `registro` | aberta | — | proposta 1 do executor de T-146, confirmada por sub-auditoria-critico em 2026-09-01 | 2026-09-01 | [[research/oportunidades/OP-565-medir-se-as-14-bloqueadas-por-op-fechada-saem-pelo-fluxo-em-]] |
+| OP-566 | `defeito` | aberta | — | auditoria externa do sistema, 2026-09-01 | 2026-09-02 | [[research/oportunidades/OP-566-nenhum-degrau-da-escada-serve-parecer-de-merito-bloqueante-a]] |
 
 ## Aceitas
 

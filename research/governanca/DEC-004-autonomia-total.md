@@ -95,8 +95,23 @@ cansaço ou pressa; as quatro condições não têm nenhum desses estados.
 > aferir` acusando 28 de 147 com evidência movida, isto é, fila que envelhece mais rápido do que o
 > teto deixa drenar.
 >
-> **O que NÃO caiu junto:** a cota por classe (`COTA_MIGRACAO` em `planejar.js`) continua, com a
-> razão original — teto compartilhado faz um tipo de trabalho matar o outro por ocupação.
+> **Correção de 2026-09-02 — a frase anterior aqui estava ERRADA e fica registrada como tal.**
+> Esta anotação afirmava, em 2026-09-01, que "a cota por classe (`COTA_MIGRACAO`) continua". **Não
+> continua.** Uma revisão adversarial mediu e eu conferi: `planejar.js` calcula
+> `vagas = teto - ocupadas`, e a cota age apenas descontando o excedente de migração de
+> `ocupadas`. Com `teto = Infinity`, `vagas` é `Infinity` qualquer que seja `ocupadas`, e os dois
+> únicos consumidores (`planejar.js` `plano.vagas <= 0` e o corte `slice(0, plano.vagas)`;
+> `despertar.js` `plano.vagas > 0`) nunca cortam nada. **Desligar o teto desligou junto a cota por
+> classe**, em silêncio, e ninguém percebeu por um dia.
+>
+> O próprio teste do projeto já sabia disso e passa `teto: 12` explícito
+> (`research/testes/operacao.test.js`), com o comentário dizendo que sem isso as asserções
+> "virariam `Infinity === Infinity` — passariam sempre, medindo nada".
+>
+> **A decisão do dono não muda:** ele desligou o teto de fila, e isso continua valendo. O que fica
+> em aberto é se a cota por classe — que tem propósito diferente, impedir que um tipo de trabalho
+> mate o outro por ocupação — deveria voltar a valer **independentemente** do teto. Isso é
+> julgamento, não conserto mecânico, e está medido em `OP-567`.
 >
 > Esta anotação existe porque o ato de 2026-09-01 contrariou esta seção e não foi anotado no mesmo
 > dia; a omissão foi achada pela revisão adversarial da auditoria de fluxo, e o dono mandou

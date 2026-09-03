@@ -5,7 +5,7 @@
 // estado_documental: ativo
 // autoria: Guilherme Farias Lima
 // criado_em: 2026-08-04
-// atualizado_em: 2026-09-01
+// atualizado_em: 2026-09-03
 "use strict";
 
 const crypto = require("node:crypto");
@@ -184,7 +184,7 @@ function validateBundleReady(directory, id) {
   if (proof.contexto_sha256 !== sha256(fs.readFileSync(contextPath))) throw taskError("BUNDLE_NOT_READY", `Hash do contexto diverge para ${id}.`);
 }
 
-function validateDeliveryReady(directory, id) {
+function validateDeliveryReady(directory, id, options = {}) {
   const manifestPath = path.join(directory, "bundle", "outbox", "MANIFESTO.md");
   if (!fs.existsSync(manifestPath)) throw taskError("DELIVERY_NOT_READY", `Allowlist da outbox ausente para ${id}.`);
   // A allowlist responde duas perguntas, e esta funcao faz so uma delas: o que TEM de
@@ -203,10 +203,22 @@ function validateDeliveryReady(directory, id) {
   // OP-482: codigo congelado e fonte da tarefa seguinte. Sem interface, cada consumidor
   // recopia declaracoes ou neutraliza `main()` em VM. O portao vale somente na ENTREGA nova;
   // tarefas historicas nao sao revalidadas nem reescritas.
+  //
+  // OP-571: "entrega nova" acima nao e o mesmo que "toda transicao para resultado_entregue".
+  // Numa REENTREGA depois de `devolvida`, `.js` cujo sha256 bate com o que esta MESMA tarefa ja
+  // tinha na ultima vez que entrou em `resultado_entregue` ja passou por este portao (ou e
+  // artefato historico anterior a ele) e nao volta a ser revalidado — reescreve-lo so para
+  // satisfazer a interface destruiria um sha256 ja publicado (papel 9.1 §"preserve os bytes").
+  // `options.codigoAnterior` vem vazio sempre que isto NAO e reentrega (primeira entrega) ou a
+  // devolucao gravada e anterior a esta guarda: nesses casos nao ha o que comparar e o portao
+  // roda cheio, sem excecao, para TODO arquivo.
+  const codigoAnterior = parsePares(options.codigoAnterior);
   const codigo = path.join(directory, "outbox", "codigo");
   if (fs.existsSync(codigo)) {
     for (const nome of fs.readdirSync(codigo).filter((n) => n.endsWith(".js"))) {
-      const fonte = fs.readFileSync(path.join(codigo, nome), "utf8");
+      const bytes = fs.readFileSync(path.join(codigo, nome));
+      if (codigoAnterior.get(nome) === sha256(bytes)) continue;
+      const fonte = bytes.toString("utf8");
       if (!/\bmodule\.exports\s*=|\bexports\.[A-Za-z_$][\w$]*\s*=/.test(fonte)) {
         throw taskError("CODIGO_SEM_INTERFACE", `${nome}: artefato outbox/codigo precisa exportar a interface reutilizavel.`);
       }
@@ -264,17 +276,38 @@ function manifestoMarkdownOutbox(directory) {
   return entradas.join(";");
 }
 
-function markdownAlterados(directory, fotografia) {
-  if (!fotografia) return [];
-  const anteriores = new Map(String(fotografia).split(";").filter(Boolean).map((item) => {
+// Formato comum das fotografias por arquivo que `manifestoMarkdownOutbox` e
+// `manifestoCodigoOutbox` escrevem (`nome=sha256;nome2=sha256`, nome com encodeURIComponent
+// porque o separador e ';'/'=' e um caminho raro pode conter os dois). Um parser so, para as
+// duas fotografias nao divergirem por acidente de manutencao.
+function parsePares(fotografia) {
+  if (!fotografia) return new Map();
+  return new Map(String(fotografia).split(";").filter(Boolean).map((item) => {
     const at = item.lastIndexOf("=");
     return [decodeURIComponent(item.slice(0, at)), item.slice(at + 1)];
   }));
-  const atual = manifestoMarkdownOutbox(directory);
-  return String(atual).split(";").filter(Boolean).map((item) => {
-    const at = item.lastIndexOf("=");
-    return [decodeURIComponent(item.slice(0, at)), item.slice(at + 1)];
-  }).filter(([rel, digest]) => anteriores.get(rel) !== digest).map(([rel]) => rel);
+}
+
+// Fotografia por arquivo, so de `outbox/codigo/*.js` (nao recursiva: o portao
+// `CODIGO_SEM_INTERFACE` tambem so olha o nivel raso de `outbox/codigo`, e as duas listas tem
+// de enxergar o mesmo conjunto de arquivos). Existe para OP-571: numa REENTREGA depois de
+// `devolvida`, e o que permite ao portao saber QUAL `.js` e byte-identico ao que esta MESMA
+// tarefa ja tinha na ultima vez que entrou em `resultado_entregue` — so esse pode pular a
+// exigencia de interface. Gravada no evento de `devolvida` (a fotografia mais recente antes da
+// reentrega), igual `manifestoMarkdownOutbox`.
+function manifestoCodigoOutbox(directory) {
+  const base = path.join(directory, "outbox", "codigo");
+  if (!fs.existsSync(base)) return "";
+  return fs.readdirSync(base).filter((nome) => nome.endsWith(".js")).sort()
+    .map((nome) => `${encodeURIComponent(nome)}=${sha256(fs.readFileSync(path.join(base, nome)))}`)
+    .join(";");
+}
+
+function markdownAlterados(directory, fotografia) {
+  if (!fotografia) return [];
+  const anteriores = parsePares(fotografia);
+  const atual = parsePares(manifestoMarkdownOutbox(directory));
+  return [...atual.entries()].filter(([rel, digest]) => anteriores.get(rel) !== digest).map(([rel]) => rel);
 }
 
 function atualizarDatasOutbox(directory, relativos, data) {
@@ -448,7 +481,7 @@ function eventFromFile(file) {
   // round-trip, o hash recalculado diverge, e a falha aparece como "Hash invalido" — que se
   // le como adulteracao da cadeia, nao como campo faltando no parser. Foi exatamente o que
   // aconteceu ao introduzir `ator`. Quem acrescentar campo ao payload tem de acrescentar aqui.
-  for (const key of ["estado_anterior", "estado_destino", "estado_operacional", "titulo", "papel", "lab", "objetivo_sha256", "objetivo_anterior_sha256", "instrucoes_sha256", "ator", "oportunidade", "superou_bloqueio", "por_criterio_de_morte", "classe", "classe_anterior", "prioridade", "criterio_de_morte", "criterio_de_morte_anterior_sha256", "isencao_criterio_de_morte", "fonte", "fonte_sha256", "outbox_sha256", "outbox_markdown_sha256"]) {
+  for (const key of ["estado_anterior", "estado_destino", "estado_operacional", "titulo", "papel", "lab", "objetivo_sha256", "objetivo_anterior_sha256", "instrucoes_sha256", "ator", "oportunidade", "superou_bloqueio", "por_criterio_de_morte", "classe", "classe_anterior", "prioridade", "criterio_de_morte", "criterio_de_morte_anterior_sha256", "isencao_criterio_de_morte", "fonte", "fonte_sha256", "outbox_sha256", "outbox_markdown_sha256", "outbox_codigo_sha256"]) {
     if (metadata[key] !== undefined) payload[key] = String(metadata[key]);
   }
   payload.motivo = motivo;
@@ -1096,7 +1129,16 @@ async function transitionTask(root, id, status, options = {}) {
     let claimLease = status === "executando" || status === "resultado_entregue"
       ? requireClaimLease(directory, options.claimToken)
       : null;
-    if (status === "resultado_entregue") validateDeliveryReady(directory, id);
+    // OP-571: precisa vir ANTES do portao de interface porque so ele sabe QUAIS `.js` de
+    // outbox/codigo pulam a exigencia — os byte-identicos ao que a devolucao pendente gravou.
+    // `devolucaoAntesDaEntrega` e computada uma vez e reaproveitada abaixo (linha ~1150), na
+    // guarda DEVOLUCAO_SEM_CONSERTO que ja fazia a MESMA consulta: mesmos `current.events`,
+    // mesmo instante, resultado identico — reusar em vez de rodar `devolucaoPendente` de novo
+    // nao muda comportamento, so evita duas varreduras do mesmo historico.
+    const devolucaoAntesDaEntrega = status === "resultado_entregue" && previous === "executando"
+      ? devolucaoPendente(current.events)
+      : null;
+    if (status === "resultado_entregue") validateDeliveryReady(directory, id, { codigoAnterior: devolucaoAntesDaEntrega?.payload?.outbox_codigo_sha256 });
     if (TERMINAL.has(status) && !String(options.reason || "").trim()) throw taskError("REASON_REQUIRED", `Motivo obrigatorio para ${status}.`);
     // Devolucao tambem exige motivo, embora nao seja terminal: e a unica coisa que fica
     // escrita dizendo QUAL defeito formal a fez voltar (revisor-integrador.md §3).
@@ -1132,7 +1174,7 @@ async function transitionTask(root, id, status, options = {}) {
     // buraco que T-069 fechou.
     let markdownDaReentrega = [];
     if (status === "resultado_entregue" && previous === "executando") {
-      const devolucao = devolucaoPendente(current.events);
+      const devolucao = devolucaoAntesDaEntrega;
       const gravado = devolucao?.payload?.outbox_sha256;
       if (gravado && gravado === digestOutbox(directory)) {
         throw taskError("DEVOLUCAO_SEM_CONSERTO", `${id} foi devolvida por defeito formal no evento ${String(devolucao.seq).padStart(6, "0")} (eventId ${devolucao.eventId}, ator ${devolucao.payload.ator || "nao informado"}, em ${devolucao.at}) e nenhum byte da outbox mudou desde entao: digest ${gravado}. Motivo registrado na devolucao: "${devolucao.payload.motivo}". Reentregar agora desfaz a devolucao por transicao em vez de por conserto. Consertar e alterar algum arquivo de outbox/. Se o defeito formal nao vive na outbox, registre ali o que responde a devolucao (propostas.md e uma saida autorizada) ou leve a tarefa a 'bloqueada' com --oportunidade, que devolve o achado a fila.`);
@@ -1213,7 +1255,13 @@ async function transitionTask(root, id, status, options = {}) {
     }
     const ocorridoEm = options.at || new Date().toISOString();
     if (markdownDaReentrega.length) atualizarDatasOutbox(directory, markdownDaReentrega, ocorridoEm.slice(0, 10));
-    const event = { version: 1, taskId: id, seq: current.events.length + 1, eventId: options.eventId || crypto.randomUUID(), at: ocorridoEm, type: "tarefa.transicao", payload: { estado_anterior: previous, estado_destino: status, motivo: options.reason || "Transicao operacional.", ...(atorEfetivo ? { ator: atorEfetivo } : {}), ...(options.oportunidade ? { oportunidade: options.oportunidade } : {}), ...(bloqueioSuperado ? { superou_bloqueio: bloqueioSuperado } : {}), ...(options.porCriterioDeMorte ? { por_criterio_de_morte: "sim" } : {}), ...(status === "devolvida" ? { outbox_sha256: digestOutbox(directory), outbox_markdown_sha256: manifestoMarkdownOutbox(directory) } : {}) }, prevHash: current.events.at(-1).hash };
+    // `outbox_codigo_sha256` so entra quando NAO vazio: o parser de front matter (`metadata.js`)
+    // le `chave:` sem valor como CONTAINER `{}`, nao como string vazia, e `String({})` viraria
+    // `"[object Object]"` no round-trip -- o hash recalculado divergiria do gravado e TODA
+    // devolucao sem `.js` em outbox/codigo (a maioria) passaria a responder EVENT_CHAIN_CORRUPT.
+    // Omitir a chave quando nao ha nada a comparar evita a linha vazia por completo.
+    const outboxCodigoSha256 = status === "devolvida" ? manifestoCodigoOutbox(directory) : "";
+    const event = { version: 1, taskId: id, seq: current.events.length + 1, eventId: options.eventId || crypto.randomUUID(), at: ocorridoEm, type: "tarefa.transicao", payload: { estado_anterior: previous, estado_destino: status, motivo: options.reason || "Transicao operacional.", ...(atorEfetivo ? { ator: atorEfetivo } : {}), ...(options.oportunidade ? { oportunidade: options.oportunidade } : {}), ...(bloqueioSuperado ? { superou_bloqueio: bloqueioSuperado } : {}), ...(options.porCriterioDeMorte ? { por_criterio_de_morte: "sim" } : {}), ...(status === "devolvida" ? { outbox_sha256: digestOutbox(directory), outbox_markdown_sha256: manifestoMarkdownOutbox(directory) } : {}), ...(outboxCodigoSha256 ? { outbox_codigo_sha256: outboxCodigoSha256 } : {}) }, prevHash: current.events.at(-1).hash };
     event.hash = eventHash(event); appendEvent(directory, event);
     const meta = current.projection.metadata;
     const { title, objective, instructions } = projectionFields(directory, id);

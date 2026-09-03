@@ -6,7 +6,7 @@ autoria: Guilherme Farias Lima
 criado_em: 2026-09-02
 atualizado_em: 2026-09-03
 decidido_por: agente-3
-decididas: 3
+decididas: 4
 ---
 
 # Propostas desta tarefa
@@ -88,6 +88,7 @@ decididas: 3
 ## Acrescentada na reentrega de 2026-09-03 (ainda NAO decidida)
 
 ### oportunidade: nenhum portao executa o codigo que a outbox publica como regeneravel, e o merito passou sem rodar
+- decidido_por: agente-3
 - tipo: defeito
 - classe: residuo-de-conserto
 - papel-alvo: revisor-critico
@@ -111,3 +112,7 @@ decididas: 3
 - nao_conferi_precedencia: registrado de dentro da etapa 1, onde o bundle e o mundo; nao busquei
   em `research/oportunidades/` se ja existe achado equivalente, porque isso exigiria reabrir o
   repositorio. Se houver, esta e duplicata e o revisor deve recusa-la por isso.
+
+## Decisão de agente-3 em 2026-09-03
+
+- **encaminhada** 4 (nenhum portao executa o codigo que a outbox publica como regeneravel, e o merito passou sem rodar): encaminhar por 'node research/ferramentas/oportunidades.js criar --tipo defeito --classe residuo-de-conserto'

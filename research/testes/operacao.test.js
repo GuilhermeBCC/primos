@@ -4,7 +4,7 @@
 // estado_documental: ativo
 // autoria: Guilherme Farias Lima
 // criado_em: 2026-08-04
-// atualizado_em: 2026-08-31
+// atualizado_em: 2026-09-03
 "use strict";
 
 const assert = require("node:assert/strict");
@@ -3038,6 +3038,76 @@ test("OP-482: entrega JS exige interface importavel e main protegido", (t) => {
   assert.throws(() => validateDeliveryReady(dir, "T-482"), (e) => e.code === "CODIGO_SEM_INTERFACE" && /require\.main/.test(e.message));
   fs.writeFileSync(js, "function medir() {}\nif (require.main === module) main();\nmodule.exports = { medir };\n");
   assert.doesNotThrow(() => validateDeliveryReady(dir, "T-482"));
+});
+
+// OP-571: o portao CODIGO_SEM_INTERFACE (OP-482 acima) roda em TODA transicao para
+// `resultado_entregue`, inclusive na REENTREGA depois de `devolvida` por defeito de TEXTO —
+// e ali exigia reescrever um `.js` cujo sha256 ja tinha sido publicado e verificado, contra o
+// proprio comentario da linha ~203 ("o portao vale somente na ENTREGA nova"). Os tres ramos
+// abaixo cobrem exatamente os tres criterios que a OP pediu, na ordem (a), (c), (b): (a) e (c)
+// primeiro porque os dois barram, e reaproveitar a mesma tarefa para o caso que passa (b) por
+// ultimo evita um quarto fixture so para reordenar.
+test("OP-571: reentrega depois de devolvida por defeito de texto pula CODIGO_SEM_INTERFACE so para o .js byte-identico ao que a devolucao gravou", async (t) => {
+  const raiz = temporaryRoot(t), root = path.join(raiz, "tarefas"), id = "T-571", dir = path.join(root, id);
+  await entregar(root, id, "conserto de texto sobre codigo congelado", "exec-A", { somenteContexto: true });
+  fs.mkdirSync(path.join(dir, "outbox", "codigo"), { recursive: true });
+  const js = path.join(dir, "outbox", "codigo", "medir.js");
+  const comInterface = "function medir() { return 1; }\nmodule.exports = { medir };\nif (require.main === module) medir();\n";
+  const semInterface = "function medir() { return 1; }\nmedir();\n";
+
+  const c = await transitionTask(root, id, "reivindicada", { claimTtlMs: 600_000, ator: "exec-A" });
+  await transitionTask(root, id, "executando", { claimToken: c.claimLease.token });
+
+  // (a) Primeira entrega: sem devolucao no historico, `codigoAnterior` fica vazio e o portao
+  // roda cheio, igual antes de OP-571. Regressao negativa: nao pode deixar de barrar.
+  fs.writeFileSync(js, semInterface);
+  await assert.rejects(
+    () => transitionTask(root, id, "resultado_entregue", { claimToken: c.claimLease.token, ator: "exec-A", reason: "primeira entrega" }),
+    (e) => e.code === "CODIGO_SEM_INTERFACE" && /exportar/.test(e.message),
+  );
+
+  // A entrega original PRECISA ter interface para existir: e o unico jeito de a tarefa chegar
+  // a `devolvida` pela rota normal, ja que o portao roda cheio em toda primeira entrega.
+  fs.writeFileSync(js, comInterface);
+  await transitionTask(root, id, "resultado_entregue", { claimToken: c.claimLease.token, ator: "exec-A", reason: "entrega original, com interface" });
+  await transitionTask(root, id, "em_revisao", { reason: "revisao", ator: "critico-B" });
+  escreverParecer(raiz, id, { severidade: "maior" });
+  await transitionTask(root, id, "em_conformidade", { reason: "merito julgado", ator: "critico-B" });
+
+  // O cenario real de OP-571 (T-123) e codigo escrito ANTES do portao existir no repositorio:
+  // ele chega a `devolvida` sem interface porque o portao nunca correu sobre ele. Forjar a
+  // cadeia de eventos a mao para reproduzir isso testaria a fixture e nao a maquina (mesma
+  // leitura do limite ja declarado no teste de T-069/T-070, logo acima nesta suite). O proxy
+  // fiel e escrever direto o BYTE que a devolucao vai congelar: e exatamente esse byte, e nao
+  // a historia de como chegou ali, que o portao da reentrega tem de comparar.
+  fs.writeFileSync(js, semInterface);
+  const devolucao = await transitionTask(root, id, "devolvida", { reason: "defeito de texto: total errado em resultado.md", ator: "integrador-C" });
+  assert.match(devolucao.event.payload.outbox_codigo_sha256, /medir\.js=[0-9a-f]{64}/);
+  // Sobrevive ao round-trip pelo disco -- mesma exigencia que `outbox_markdown_sha256` (OP-471)
+  // ja tem: campo fora da allowlist de `eventFromFile` faz a cadeia responder Hash invalido.
+  assert.equal(readTask(root, id).events.at(-1).payload.outbox_codigo_sha256, devolucao.event.payload.outbox_codigo_sha256);
+
+  const t1 = await transitionTask(root, id, "reivindicada", { reason: "retomando", ator: "exec-A", claimTtlMs: 600_000 });
+  await transitionTask(root, id, "executando", { claimToken: t1.claimLease.token });
+
+  // (c) Reentrega com o .js MODIFICADO desde a devolucao continua exigindo interface: o sha256
+  // mudou, entao nao ha isencao — nem CODIGO_SEM_INTERFACE nem DEVOLUCAO_SEM_CONSERTO podem
+  // ficar de fora so porque a tarefa ja foi devolvida uma vez.
+  fs.writeFileSync(js, "function medir() { return 2; }\nmedir();\n");
+  await assert.rejects(
+    () => transitionTask(root, id, "resultado_entregue", { reason: "reentrega com .js modificado e ainda sem interface", claimToken: t1.claimLease.token, ator: "exec-A" }),
+    (e) => e.code === "CODIGO_SEM_INTERFACE" && /exportar/.test(e.message),
+  );
+
+  // (b) Reentrega que so conserta o defeito de texto, com o `.js` BYTE-IDENTICO ao que a
+  // devolucao gravou (ainda sem interface): o portao pula ESTE arquivo, porque ele ja passou
+  // pela devolucao com este sha256 e reescreve-lo so para satisfazer a interface destruiria um
+  // sha256 ja publicado (papel 9.1). O conserto real fica em `resultado.md`, nao no `.js`.
+  fs.writeFileSync(js, semInterface);
+  fs.writeFileSync(path.join(dir, "outbox", "resultado.md"), "resultado com o total corrigido");
+  await transitionTask(root, id, "resultado_entregue", { reason: "reentrega: so o texto foi consertado", claimToken: t1.claimLease.token, ator: "exec-A" });
+  assert.equal(readTask(root, id).state.status, "resultado_entregue");
+  assert.equal(hashFile(js), sha256(Buffer.from(semInterface)), "o .js sem interface saiu intocado da reentrega");
 });
 
 test("intencao de recorte do inventario viaja no cabecalho, e a preparacao nao recorta", () => {

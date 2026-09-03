@@ -1,4 +1,11 @@
-#!/usr/bin/env node
+// research-meta
+// id: research.revisoes.rc-t-141-r2.conferencia
+// tipo_documento: evidencia.codigo
+// estado_documental: ativo
+// autoria: Guilherme Farias Lima
+// criado_em: 2026-09-03
+// atualizado_em: 2026-09-03
+//
 // RC-T-141-r2 — confere, por medicao, os numeros que ESTE parecer publica.
 //
 // Existe pelo motivo que o proprio parecer cobra da entrega: numero publicado tem de ter

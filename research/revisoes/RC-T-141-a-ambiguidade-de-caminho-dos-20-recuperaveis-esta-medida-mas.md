@@ -6,10 +6,10 @@ autoria: Guilherme Farias Lima
 alvo_entidade: T-141
 ator: agente-3
 severidade: maior
-estado: aberta
+estado: resolvida
 origem: T-141
 criado_em: 2026-09-02T20:56:51-03:00
-atualizado_em: 2026-09-02T20:56:51-03:00
+atualizado_em: 2026-09-03T14:01:58-03:00
 ---
 
 # RC-T-141 — a ambiguidade de caminho dos 20 recuperaveis esta medida, mas a divergencia de BYTES entre os candidatos e afirmada sem medicao possivel: o inventario e name-only

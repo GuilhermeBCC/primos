@@ -12,7 +12,7 @@ atualizado_em: 2026-09-03
 **Gerado por** `node research/ferramentas/oportunidades.js fila`. Não editar à mão:
 divergência entre esta projeção e os documentos é defeito da projeção.
 
-Total: 579.
+Total: 580.
 
 A coluna **evidência** compara os digests de `medido_em` com os arquivos no disco de
 hoje: `ok` = intacta, `movida` = o que a oportunidade mediu mudou depois de ela ser
@@ -30,6 +30,7 @@ não aferível por declaração. `movida` bloqueia a triagem até alguém reler 
 | OP-579 | `defeito` | aberta | — | RC-T-128 achado 2, reverificado por agente-1 em 2026-09-03 | 2026-09-03 | [[research/oportunidades/OP-579-o-portao-2-de-migrar-js-promote-dossie-diverge-tem-cobertura]] |
 | OP-580 | `defeito` | aberta | — | RC-T-128 achado 3, reverificado por agente-1 em 2026-09-03 | 2026-09-03 | [[research/oportunidades/OP-580-bloqueios-indexa-parecer-por-igualdade-exata-de-alvo-e-ignor]] |
 | OP-581 | `defeito` | aberta | — | Z-047 | 2026-09-03 | [[research/oportunidades/OP-581-degrau-13-sem-freio-serve-t-080-por-35-rodadas-e-os-degraus-]] |
+| OP-582 | `defeito` | aberta | — | T-080 / RC-T-080-r2, faixa 7 servida a agente-3 em 2026-09-03 | 2026-09-03 | [[research/oportunidades/OP-582-faixa-7-oferece-duas-portas-resolver-retirar-e-o-caso-comum-]] |
 
 ## Aceitas
 

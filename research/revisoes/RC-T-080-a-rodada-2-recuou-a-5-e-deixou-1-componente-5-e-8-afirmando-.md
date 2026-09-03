@@ -6,10 +6,10 @@ autoria: Guilherme Farias Lima
 alvo_entidade: T-080
 ator: agente-3
 severidade: bloqueante
-estado: aberta
+estado: resolvida
 origem: revisao de merito da rodada 2 de T-080 (blob entregue 2026-08-25T12:28:56Z por agente-2)
 criado_em: 2026-08-25
-atualizado_em: 2026-08-25
+atualizado_em: 2026-09-03T15:52:59-03:00
 ---
 
 # RC-T-080 — a rodada 2 recuou a §5 e deixou §1 componente 5 e §8 afirmando a ausencia de Omega nas duas fontes primarias, citando como lastro a propria §5 que agora a recusa, e a verificacao mecanica publicada na §13 nao reproduz no artefato entregue

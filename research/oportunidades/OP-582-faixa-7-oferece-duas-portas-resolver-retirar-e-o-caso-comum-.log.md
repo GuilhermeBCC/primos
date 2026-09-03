@@ -1,0 +1,20 @@
+---
+id: research.historico.oportunidades-op-582-faixa-7-oferece-duas-portas-resolver-retirar-e-o-caso-comum-
+tipo_documento: operacao.historico_arquivo
+estado_documental: ativo
+autoria: Guilherme Farias Lima
+alvo: research/oportunidades/OP-582-faixa-7-oferece-duas-portas-resolver-retirar-e-o-caso-comum-.md
+criado_em: 2026-09-03
+atualizado_em: 2026-09-03
+---
+
+# Histórico — OP-582-faixa-7-oferece-duas-portas-resolver-retirar-e-o-caso-comum-.md
+
+Append-only. Protocolo: `research/governanca/protocolos/historico-de-arquivo.md`.
+
+## Entradas
+
+| # | data | papel | origem | tipo_mudanca | motivo | digest_depois |
+|--:|------|-------|--------|--------------|--------|---------------|
+| 1 | 2026-09-03 | sistema | T-080 / RC-T-080-r2, faixa 7 servida a agente-3 em 2026-09-03 | criacao | achado em T-080 / RC-T-080-r2, faixa 7 servida a agente-3 em 2026-09-03: faixa 7 oferece duas portas (resolver/retirar) e o caso comum nao cabe em nenhuma: achado de pe, artefato byte-identico, conserto ja enfileirado como oportunidade que ela mesma trava | 3072c2e89862 |
+| 2 | 2026-09-03 | revisor-critico | agente-3, rodada de 2026-09-03 | extensao | corpo preenchido apos a criacao: medicao do achado (blob byte-identico 00aa195c, linhas 63 e 517 intactas), o deadlock de OP-396 em tarefas.js:1091-1098, criterio de morte e busca de duplicata | d585fb71c0c1 |

@@ -4,13 +4,13 @@ tipo_documento: operacao.tarefa
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tarefa_id: T-123
-estado_operacional: bloqueada
+estado_operacional: contexto_pendente
 papel: agente-cientifico
 classe: plataforma
 prioridade: 3
 criterio_de_morte: se nenhum veredito de `POS_A` nem de `POS_Q` a 1 casa depender de um empate resolvido por `C3` — isto e, se para toda grade positiva o argmax for estritamente maior que o segundo —, entao o desempate nunca decidiu nada nesta linhagem, `G3` e caso unico e ja esta medido em `RES-T-120` secao 4.1, e a tarefa **falha** por medir uma dependencia que nao existe.
 criado_em: 2026-08-27T10:10:43.601Z
-atualizado_em: 2026-09-02T23:10:46.733Z
+atualizado_em: 2026-09-03T17:27:40.272Z
 ---
 
 # T-123 — medir se o desempate por W menor, e nao a estatistica, decide algum veredito de POS_A ou POS_Q nas 25 grades

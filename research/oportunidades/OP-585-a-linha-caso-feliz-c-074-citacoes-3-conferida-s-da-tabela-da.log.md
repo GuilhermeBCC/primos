@@ -1,0 +1,19 @@
+---
+id: research.historico.oportunidades-op-585-a-linha-caso-feliz-c-074-citacoes-3-conferida-s-da-tabela-da
+tipo_documento: operacao.historico_arquivo
+estado_documental: ativo
+autoria: Guilherme Farias Lima
+alvo: research/oportunidades/OP-585-a-linha-caso-feliz-c-074-citacoes-3-conferida-s-da-tabela-da.md
+criado_em: 2026-09-03
+atualizado_em: 2026-09-03
+---
+
+# Histórico — OP-585-a-linha-caso-feliz-c-074-citacoes-3-conferida-s-da-tabela-da.md
+
+Append-only. Protocolo: `research/governanca/protocolos/historico-de-arquivo.md`.
+
+## Entradas
+
+| # | data | papel | origem | tipo_mudanca | motivo | digest_depois |
+|--:|------|-------|--------|--------------|--------|---------------|
+| 1 | 2026-09-03 | sistema | RC-T-135 achado 3, reconferido por agente-1 em 2026-09-03 ao fechar o parecer | criacao | achado em RC-T-135 achado 3, reconferido por agente-1 em 2026-09-03 ao fechar o parecer: a linha 'caso feliz (C-074) citacoes 3 conferida(s)' da tabela da §2 de T-135 nao tem artefato regeneravel: nenhum caso.json de C-074 existe no repositorio | 40fd46e5faaf |

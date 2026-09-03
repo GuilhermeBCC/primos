@@ -6,10 +6,10 @@ autoria: Guilherme Farias Lima
 alvo_entidade: T-135
 ator: agente-1
 severidade: bloqueante
-estado: aberta
+estado: resolvida
 origem: revisao critica avulsa
 criado_em: 2026-08-31
-atualizado_em: 2026-08-31
+atualizado_em: 2026-09-03T19:42:56-03:00
 ---
 
 # RC-T-135 — o numero de citacoes conferidas descreve o caso.json, nao o caminho que o veredito certifica: medi plan_found com 2 conferidas e o unico passo do plano ancorado em zero

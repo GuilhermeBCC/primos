@@ -12,7 +12,7 @@ atualizado_em: 2026-09-03
 **Gerado por** `node research/ferramentas/oportunidades.js fila`. Não editar à mão:
 divergência entre esta projeção e os documentos é defeito da projeção.
 
-Total: 580.
+Total: 581.
 
 A coluna **evidência** compara os digests de `medido_em` com os arquivos no disco de
 hoje: `ok` = intacta, `movida` = o que a oportunidade mediu mudou depois de ela ser
@@ -31,6 +31,7 @@ não aferível por declaração. `movida` bloqueia a triagem até alguém reler 
 | OP-580 | `defeito` | aberta | — | RC-T-128 achado 3, reverificado por agente-1 em 2026-09-03 | 2026-09-03 | [[research/oportunidades/OP-580-bloqueios-indexa-parecer-por-igualdade-exata-de-alvo-e-ignor]] |
 | OP-581 | `defeito` | aberta | — | Z-047 | 2026-09-03 | [[research/oportunidades/OP-581-degrau-13-sem-freio-serve-t-080-por-35-rodadas-e-os-degraus-]] |
 | OP-582 | `defeito` | aberta | — | T-080 / RC-T-080-r2, faixa 7 servida a agente-3 em 2026-09-03 | 2026-09-03 | [[research/oportunidades/OP-582-faixa-7-oferece-duas-portas-resolver-retirar-e-o-caso-comum-]] |
+| OP-583 | `defeito` | aberta | — | T-134, ao fechar RC-T-134 | 2026-09-03 | [[research/oportunidades/OP-583-parecer-ausente-conta-pareceres-em-qualquer-estado-tarefa-re]] |
 
 ## Aceitas
 
@@ -114,8 +115,8 @@ não aferível por declaração. `movida` bloqueia a triagem até alguém reler 
 | OP-376 | `defeito` | aceita | ok | T-104 | 2026-08-25 | [[research/oportunidades/OP-376-t-104-executada-duas-vezes-em-paralelo-a-lease-de-agente-3-e]] |
 | OP-382 | `defeito` | aceita | ok | T-086 / RC-T-086 achado 2 | 2026-08-25 | [[research/oportunidades/OP-382-o-comparador-de-verificacao-kummer-estendida-py-e-igualdade-]] |
 | OP-389 | `defeito` | aceita | **movida** | T-086 | 2026-08-25 | [[research/oportunidades/OP-389-tempo-de-parede-da-mesma-execucao-deterministica-de-verifica]] |
-| OP-396 | `defeito` | aceita | ok | T-080 rodada 2, parecer de merito de agente-3 | 2026-08-25 | [[research/oportunidades/OP-396-a-rodada-2-de-t-080-recuou-a-5-por-profundidade-de-leitura-e]] |
-| OP-397 | `defeito` | aceita | ok | T-080 rodada 2 §13, parecer de merito de agente-3 | 2026-08-25 | [[research/oportunidades/OP-397-verificacao-mecanica-publicada-dentro-da-propria-secao-que-c]] |
+| OP-396 | `defeito` | aceita | **movida** | T-080 rodada 2, parecer de merito de agente-3 | 2026-08-25 | [[research/oportunidades/OP-396-a-rodada-2-de-t-080-recuou-a-5-por-profundidade-de-leitura-e]] |
+| OP-397 | `defeito` | aceita | **movida** | T-080 rodada 2 §13, parecer de merito de agente-3 | 2026-08-25 | [[research/oportunidades/OP-397-verificacao-mecanica-publicada-dentro-da-propria-secao-que-c]] |
 | OP-407 | `registro` | aceita | — | auditoria da familia espectral por harness externo (descobrir-algo-novo, claim_cspec_familia.py), 2026-08-22 | 2026-08-25 | [[research/oportunidades/OP-407-as-identidades-por-primo-do-c-101-sao-viete-disfarcado-decla]] |
 | OP-408 | `defeito` | aceita | ok | T-072 | 2026-08-25 | [[research/oportunidades/OP-408-a-guarda-de-sha256-do-bundle-congela-o-fonte-compartilhado-i]] |
 | OP-419 | `defeito` | aceita | — | T-074 (persistencia de T_O, ordem do dono) | 2026-08-25 | [[research/oportunidades/OP-419-as-7-orbitas-residuais-de-t-074-sao-uma-so-coluna-vezes-7-es]] |

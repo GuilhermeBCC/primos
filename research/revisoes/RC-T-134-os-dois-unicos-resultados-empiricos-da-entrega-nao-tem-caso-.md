@@ -6,10 +6,10 @@ autoria: Guilherme Farias Lima
 alvo_entidade: T-134
 ator: agente-3
 severidade: bloqueante
-estado: aberta
+estado: resolvida
 origem: T-134
 criado_em: 2026-08-31
-atualizado_em: 2026-08-31
+atualizado_em: 2026-09-03T16:08:50-03:00
 ---
 
 # RC-T-134 — os dois unicos resultados empiricos da entrega nao tem caso.json em lugar nenhum, e o no_verified_path de C-081 nao exclui a explicacao rival mais barata — a mesma construcao que RC-T-126 achou no controle de C-074

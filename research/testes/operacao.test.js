@@ -1520,10 +1520,19 @@ test("Z-041: parecer bloqueante aberto e a segunda parede, e tira a tarefa da fa
     return root;
   };
 
-  // Com estoque de montagem ao lado: a OP caiu, mas o parecer segura, e a bloqueada NAO pula.
+  // Com estoque de montagem ao lado: a OP caiu, mas o parecer segura, e a bloqueada NAO ganha a
+  // faixa de bloqueio caido.
+  //
+  // Z-045 mudou o que vem no lugar, e o teste acompanha: antes a rodada caia para a montagem e a
+  // bloqueada ficava esperando ninguem; agora o degrau do parecer serve o proprio parecer ao
+  // critico, ANTES do estoque de montagem. O ponto deste teste continua sendo o outro: a tarefa
+  // nao e servida como "reabra", porque `bloqueio_caiu` e falso enquanto o parecer estiver aberto.
   const comParecer = await montar(true);
-  let r = await despertar({ root: comParecer, ator: "diretor-i" });
-  assert.equal(r.ordem.tarefa, "T-980", "com parecer bloqueante aberto, a bloqueada nao ganha a faixa 7");
+  let r = await despertar({ root: comParecer, ator: "critico-i" });
+  assert.equal(r.ordem.tarefa, "T-981");
+  assert.equal(r.ordem.papel, "revisor-critico", "o ato que falta e fechar o parecer, e ele tem dono desde Z-045");
+  assert.equal(r.ordem.parecer_id, "RC-T-981");
+  assert.notEqual(r.ordem.papel, "diretor", "nao e ordem de reabrir: reabrir vem depois, quando a causa cair");
 
   // CONTROLE — sem ele a asercao acima passaria tambem contra um despertar SEM faixa 7 nenhuma,
   // por vacuidade. Fechado o parecer na MESMA fixture, a bloqueada passa a ganhar a faixa.
@@ -1533,9 +1542,18 @@ test("Z-041: parecer bloqueante aberto e a segunda parede, e tira a tarefa da fa
   assert.equal(r.ordem.tarefa, "T-981", "fechado o parecer, a mesma fixture serve a bloqueada");
   assert.equal(r.ordem.bloqueio_caiu, true);
 
-  // Sozinha na fila, ela e servida no degrau 13 — e a ordem diz de quem e o ato que falta.
-  r = await despertar({ root: await montar(false), ator: "diretor-i" });
+  // O degrau do bloqueio (13) so e alcancado depois que o degrau do parecer (7) cede — e ele cede
+  // pelo freio de Z-042, apos ATORES_ANTES_DE_ESCALAR atores receberem sem que o parecer feche.
+  // Isto exercita a composicao dos dois degraus, que e o desenho de Z-045: primeiro o critico e
+  // chamado; so quando ele nao aparece a tarefa volta a ser problema do diretor.
+  const soBloqueada = await montar(false);
+  for (const ator of ["critico-x1", "critico-x2"]) {
+    const passo = await despertar({ root: soBloqueada, ator, reservar: true });
+    assert.equal(passo.ordem.papel, "revisor-critico", `${ator} devia receber o parecer`);
+  }
+  r = await despertar({ root: soBloqueada, ator: "diretor-i" });
   assert.equal(r.ordem.tarefa, "T-981");
+  assert.equal(r.ordem.papel, "diretor", "cedido o degrau do parecer, a tarefa volta ao diretor");
   assert.equal(r.ordem.estado_atual, "bloqueada");
   assert.equal(r.ordem.bloqueio_caiu, false, "a OP caiu, mas o parecer nao");
   assert.equal(r.ordem.oportunidade, "OP-9301");
@@ -1582,6 +1600,74 @@ test("Z-041: bloqueada com causa caida vence o estoque de montagem, e a de causa
   r = await despertar({ root, ator: "diretor-h" });
   assert.notEqual(r.ordem.tarefa, "T-973", "causa viva nao ganha a faixa nova");
   assert.equal(r.ordem.estado_atual, "contexto_pendente");
+});
+
+test("Z-045: parecer que trava tarefa bloqueada e servido ao critico, com o comando que a ferramenta aceita", async (t) => {
+  // OP-566: 14 das 18 bloqueadas estavam presas por parecer, e NENHUM degrau da escada servia um
+  // parecer aberto. O ato existia em revisao-critica.js e nao existia para quem o executaria.
+  const raiz = temporaryRoot(t), root = path.join(raiz, "research", "tarefas");
+  const oportunidades = path.join(raiz, "research", "oportunidades");
+  const revisoes = path.join(raiz, "research", "revisoes");
+  fs.mkdirSync(oportunidades, { recursive: true });
+  fs.mkdirSync(revisoes, { recursive: true });
+  escreverOportunidade(oportunidades, "OP-9601", "encerrada");
+  const parecer = (id, alvo, estado) => fs.writeFileSync(path.join(revisoes, `RC-${alvo}-${id}.md`),
+    `---\nid: RC-${alvo}\ntipo_documento: avaliacao.revisao_critica\nalvo_entidade: ${alvo}\nseveridade: bloqueante\nestado: ${estado}\nator: critico-autor\n---\n\n# RC-${alvo}\n`);
+
+  parecer("a", "T-961", "aberta");
+  await createTask(root, { id: "T-960", title: "Montagem ao lado", role: "agente-cientifico", objective: "o", instructions: "i", morte: "m" });
+  await transitionTask(root, "T-960", "contexto_pendente");
+  await bloquearParaTeste(root, "T-961", "montador-m", "OP-9601", "2026-09-02T10:00:00.000Z");
+
+  // O degrau serve o PARECER, ao critico, antes do estoque de montagem.
+  const r = await despertar({ root, ator: "critico-livre" });
+  assert.equal(r.ordem.tarefa, "T-961");
+  assert.equal(r.ordem.papel, "revisor-critico", "fechar parecer e ato de critico, nao de diretor");
+  assert.equal(r.ordem.parecer_id, "RC-T-961");
+  assert.match(r.ordem.parecer, /RC-T-961/);
+  assert.equal(r.ordem.parecer_autor, "critico-autor", "a ordem diz quem escreveu o parecer");
+  // Criterio (c) de OP-566: o comando servido tem de ser o que a ferramenta aceita.
+  assert.match(r.ordem.porque, /revisao-critica\.js resolver --arquivo .* --ator critico-livre --motivo/);
+  assert.match(r.ordem.porque, /retirar --arquivo .* --motivo/);
+  assert.match(r.ordem.porque, /o que mudou no mundo/);
+  assert.match(r.ordem.porque, /por que o achado nao procede/);
+  assert.match(r.ordem.porque, /Nao reabra a tarefa/, "reabrir e da faixa seguinte, e a ordem diz isso");
+});
+
+test("Z-045: o degrau nao serve parecer de tarefa terminal, e nao passa a frente de entrega esperando parecer", async (t) => {
+  // O recorte: 58 dos 103 pareceres abertos apontam para tarefa ja terminal e nao travam nada.
+  // Servi-los faria do degrau um mutirao que come a escada.
+  const raiz = temporaryRoot(t), root = path.join(raiz, "research", "tarefas");
+  const revisoes = path.join(raiz, "research", "revisoes");
+  const oportunidades = path.join(raiz, "research", "oportunidades");
+  fs.mkdirSync(revisoes, { recursive: true });
+  fs.mkdirSync(oportunidades, { recursive: true });
+  escreverOportunidade(oportunidades, "OP-9701", "encerrada");
+  const parecer = (alvo) => fs.writeFileSync(path.join(revisoes, `RC-${alvo}-x.md`),
+    `---\nid: RC-${alvo}\ntipo_documento: avaliacao.revisao_critica\nalvo_entidade: ${alvo}\nseveridade: bloqueante\nestado: aberta\nator: critico-autor\n---\n\n# RC-${alvo}\n`);
+
+  // (i) parecer contra tarefa TERMINAL nao entra no degrau.
+  await createTask(root, { id: "T-970", title: "Terminal", role: "agente-cientifico", objective: "o", instructions: "i", morte: "m" });
+  await transitionTask(root, "T-970", "cancelada", { ator: "d", reason: "fora do escopo" });
+  parecer("T-970");
+  let r = await despertar({ root, ator: "critico-livre" });
+  assert.notEqual(r.ordem?.papel, "revisor-critico", `parecer de tarefa terminal nao trava nada: ${JSON.stringify(r.ordem)}`);
+
+  // (ii) criterio (b) de OP-566: entrega esperando parecer vem PRIMEIRO.
+  await bloquearParaTeste(root, "T-971", "montador-n", "OP-9701", "2026-09-02T10:00:00.000Z");
+  parecer("T-971");
+  await createTask(root, { id: "T-972", title: "Entrega nova", role: "agente-cientifico", objective: "o", instructions: "i", morte: "m" });
+  for (const [estado, ator] of [["contexto_pendente", "exec-o"], ["montando_contexto", "exec-o"]]) await transitionTask(root, "T-972", estado, { ator });
+  // A entrega nova esta em montando_contexto (faixa 10) — abaixo do degrau do parecer (7), entao
+  // aqui o parecer vence, como desenhado. O que o criterio (b) proibe e passar a frente de
+  // resultado_entregue (faixa 2), e essa faixa esta no array ANTES do ponto onde o degrau roda.
+  const { PRIORIDADE } = require("../ferramentas/despertar.js");
+  const iParecer = PRIORIDADE.findIndex((x) => x.estado === "contexto_pronto");
+  const iEntrega = PRIORIDADE.findIndex((x) => x.estado === "resultado_entregue");
+  assert(iEntrega < iParecer, "o degrau do parecer roda depois de 'resultado_entregue' no array de faixas");
+
+  r = await despertar({ root, ator: "critico-livre" });
+  assert.equal(r.ordem.parecer_id, "RC-T-971", "com a bloqueada travada por parecer, o degrau serve o parecer");
 });
 
 test("Z-042: a faixa 7 cede depois de dois atores sem transicao, em vez de esfomear a fila", async (t) => {

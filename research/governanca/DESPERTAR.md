@@ -138,6 +138,14 @@ decidir**, porque eles separam dois trabalhos diferentes:
 - `bloqueio_caiu: true` — faixa 7, acima do estoque de montagem. A causa acabou e o ato é **uma
   transição**: `--status contexto_pendente` com `--reason` dizendo o que mudou, ou `cancelada` se
   a premissa da tarefa morreu junto. Não há decisão de escopo a tomar aqui;
+Quando a ordem for de **parecer** (faixa 7, papel `revisor-critico`), ela traz `parecer` (o
+caminho do arquivo), `parecer_id` e `parecer_autor`. O ato é **um**, e tem duas portas:
+`revisao-critica.js resolver` quando o achado caiu — o motivo diz **o que mudou no mundo** — ou
+`retirar` quando ele não procede — o motivo diz **por que**. O `porque` da ordem traz as duas
+linhas prontas. **Você não reabre a tarefa**: fechado o parecer, a causa cai e a faixa seguinte a
+serve ao `diretor`. Se você executou a entrega que o parecer julga, a faixa te barra e nomeia a
+recusa; se você escreveu o parecer, pode fechá-lo (`FLUXO.md`, seção do degrau 7).
+
 - `bloqueio_caiu: false` — faixa 13. Alguma parede continua de pé, e o `porque` diz **qual**:
   oportunidade ainda viva (decompor, reescopar, ou sair por cima com `--superar-bloqueio`
   nomeando cada causa aberta), ou parecer de mérito `bloqueante` ainda `aberta` — e este último

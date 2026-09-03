@@ -23,6 +23,8 @@ const path = require("node:path");
 const { spawnSync } = require("node:child_process");
 const { ESTADOS_DE_VEREDITO, MONTAGEM_TTL_MS, PRIORIDADE_PADRAO, diretorioLeaseVeredito, estadoDaOportunidade, listTasks, oportunidadeDoUltimoBloqueio, readEvents, readTask, transitionTask } = require("./tarefas");
 const { bloqueios: pareceresBloqueantesPorAlvo, pareceresEm } = require("./revisao-critica");
+// Z-045: `parseMarkdownFile` le o `ator` do parecer, para a ordem dizer quem o escreveu.
+const { parseMarkdownFile } = require("./metadata");
 const { planejar } = require("./planejar");
 const { ler: lerLabs, semTarefaViva } = require("./labs");
 const { lerOportunidades } = require("./planejar");
@@ -713,6 +715,78 @@ function servirBloqueada(root, ator, recusadas, { tarefa: b, causa }) {
   };
 }
 
+// Z-045 (OP-566, ordem do dono em 2026-09-02): o degrau que faltava.
+//
+// Medido: 14 das 18 tarefas em `bloqueada` estao presas por parecer de merito `bloqueante` ainda
+// `aberta`, e NENHUM degrau da escada servia um parecer aberto. Os dois degraus de critico que
+// existem sao sobre entrega esperando julgamento; nenhum e sobre julgamento esperando fechamento.
+// O ato existia na ferramenta (`revisao-critica.js resolver`/`retirar`) e nao existia para quem o
+// executaria: o arquivo do papel nao o mencionava.
+//
+// RECORTE, e ele e o ponto: serve so parecer que TRAVA TAREFA VIVA em `bloqueada` — 14 hoje, nao
+// os 103 abertos. Dos outros 89, 58 apontam para tarefa ja terminal e 24 sao varredura do legado
+// de um dia so: nao travam nada, e servi-los faria deste degrau um mutirao que come a escada por
+// semanas. Passivo sem bloqueio continua no relatorio da retrospectiva, que e onde ele mora.
+//
+// SEPARACAO (criterio (a) de OP-566): quem EXECUTOU a entrega julgada nao fecha o parecer contra o
+// proprio trabalho. O AUTOR do parecer pode, e a norma autoriza isso explicitamente — retirar a
+// propria critica nao e aprovar o proprio trabalho, e o contrario: remove a propria alavanca. Ver
+// FLUXO.md, secao do degrau 7.
+function pareceresQueTravam(root, ator, recusadas, candidatas, mapaPareceres, raizPareceres) {
+  const bloqueadas = candidatas.filter((t) => t.status === "bloqueada");
+  const saida = [];
+  for (const tarefa of bloqueadas) {
+    for (const parecer of mapaPareceres.get(tarefa.id) || []) {
+      // A raiz e a MESMA com que `bloqueios()` montou o mapa (`parecer.arquivo` e relativo a ela),
+      // e nao `PROJECT_ROOT`: com `--root` de teste os dois divergem, e juntar com o errado
+      // procurava o parecer da fixture dentro do repositorio real. Ilegivel nao derruba a escada:
+      // sem o autor a ordem sai igual, so sem dizer quem escreveu.
+      let meta = {};
+      try { meta = parseMarkdownFile(path.join(raizPareceres, parecer.arquivo)).metadata || {}; }
+      catch (erro) { recusadas.push({ id: parecer.id, motivo: `parecer ilegivel (${erro.code || erro.message}); servido sem o nome do autor` }); }
+      // O executor da entrega julgada nao limpa achado contra o proprio trabalho.
+      // Montagem em curso conta como execucao: quem esta montando a tarefa e o executor dela,
+      // mesmo antes de assinar `contexto_pronto` (a fixture de teste para em `montando_contexto`, e
+      // e onde varias bloqueadas reais tambem param).
+      const executores = [].concat(tarefa.ator_entrega || []).concat(tarefa.ator_montagem || []).concat(tarefa.ator_montagem_em_curso || []);
+      if (executores.includes(ator)) {
+        recusadas.push({ id: parecer.id, motivo: `${ator} executou ${tarefa.id} e nao fecha parecer contra a propria entrega; aguarda ator distinto` });
+        continue;
+      }
+      const dirTarefa = path.resolve(PROJECT_ROOT, root, tarefa.id);
+      const bateram = atoresQueBateram(dirTarefa, "bloqueada");
+      if (bateram.size >= ATORES_ANTES_DE_ESCALAR) {
+        recusadas.push({ id: parecer.id, motivo: `${[...bateram].join(", ")} receberam ${tarefa.id} sem que o parecer fechasse; sai do degrau para nao esfomear a fila` });
+        continue;
+      }
+      saida.push({ tarefa, parecer, autor: meta.ator || null });
+    }
+  }
+  // A parada ha mais tempo primeiro, como o resto da escada.
+  return saida.sort((a, b) => String(a.tarefa.atualizado_em).localeCompare(String(b.tarefa.atualizado_em)));
+}
+
+function servirParecerQueTrava(root, ator, recusadas, { tarefa, parecer, autor }) {
+  return {
+    ordem: {
+      tarefa: tarefa.id,
+      lab: tarefa.lab || null,
+      titulo: `fechar ${parecer.id}, que trava ${tarefa.id} em 'bloqueada'`,
+      papel: "revisor-critico",
+      arquivo_do_papel: arquivoDePapel("revisor-critico"),
+      pasta: `${root.split(path.sep).join("/")}/${tarefa.id}`,
+      estado_atual: "bloqueada",
+      proximo_estado: null,
+      parecer: parecer.arquivo,
+      parecer_id: parecer.id,
+      parecer_autor: autor,
+      porque: `${parecer.id} esta 'aberta' e 'bloqueante' contra ${tarefa.id}, e enquanto estiver a tarefa nao sai de 'bloqueada' — o portao PARECER_BLOQUEANTE_ABERTO a barra em 'em_conformidade'. O ato e SEU e tem duas portas, nao tres: 'node research/ferramentas/revisao-critica.js resolver --arquivo ${parecer.arquivo} --ator ${ator} --motivo "<o que mudou no mundo>"' quando o achado caiu, ou '... retirar --arquivo ${parecer.arquivo} --ator ${ator} --motivo "<por que o achado nao procede>"' quando ele nao procede. Nao reabra a tarefa: fechado o parecer, a causa cai e a faixa seguinte a serve ao diretor na rodada seguinte.`,
+      ator,
+    },
+    recusadas,
+  };
+}
+
 function servirEscalada(root, ator, recusadas, m) {
   // Alocado UMA vez, aqui, e usado tanto no campo quanto na frase — se o `porque` e o campo
   // pudessem divergir, o pai teria de escolher entre os dois e voltariamos ao chute.
@@ -862,6 +936,12 @@ function selecionar(root, ator, options = {}) {
     // cunhado para um degrau especifico recebia ordem de diretor (Z-042).
     if (!tarefaAlvo && !faixaCaidaAvaliada && faixa.estado === "contexto_pronto") {
       faixaCaidaAvaliada = true;
+      // Z-045, degrau 7 — ANTES da faixa de bloqueio caido, e a adjacencia e deliberada: fechar o
+      // parecer faz a causa cair, e a faixa seguinte reabre a tarefa. Os dois formam a cadeia.
+      // Depois dos quatro degraus de julgamento e das duas retomadas de lease, porque julgamento
+      // NOVO tem precedencia sobre fechamento de julgamento velho (criterio (b) de OP-566).
+      const travando = pareceresQueTravam(root, ator, recusadas, todas, pareceresDaRodada(), path.resolve(PROJECT_ROOT, root, "..", ".."));
+      if (travando.length) return servirParecerQueTrava(root, ator, recusadas, travando[0]);
       // Z-042, FOME: a ordem de bloqueio nao pega lease, nao muda estado e nao grava recusa —
       // nada expira e nada escala. Enquanto a faixa era o degrau 12 isso custava zero, porque
       // nada ficava atras dela; em 7 ela tem a fila de montagem inteira atras, e 8 rodadas

@@ -26,8 +26,8 @@ npm run research:despertar -- --ator <ele> --reservar
 primeira atendida. A ordem não é arbitrária: fechar o que já foi pago vem antes de abrir
 frente nova, porque entrega parada é estoque em processo.
 
-As linhas 1 a 6 e 8 a 11 são o array `PRIORIDADE` de `despertar.js`, na ordem exata; a 7 é
-avaliada dentro do mesmo laço, imediatamente antes de `contexto_pronto`. A 0 e a escalada por
+As linhas 1 a 6 e 9 a 12 são o array `PRIORIDADE` de `despertar.js`, na ordem exata; a 7 e a 8 são
+avaliadas dentro do mesmo laço, imediatamente antes de `contexto_pronto`, nesta ordem. A 0 e a escalada por
 esgotamento não estão no array: a primeira retorna antes do laço, a segunda de dentro dele.
 
 > **Conferido por script em 2026-09-01 (`Z-042`), e não por leitura.** A revisão adversarial da
@@ -47,20 +47,53 @@ estava incompleta até 2026-08-26: faltavam `devolvida` — que é a **primeira*
 | 4 | `em_revisao` | `revisor-critico` |
 | 5 | `executando` | o papel escrito na tarefa — execução abandonada, lease expirada; readquira e retome |
 | 6 | `reivindicada` | o papel escrito na tarefa — lease expirada sem transição registrada (pode ser abandono ou execução em curso ainda não escrita na outbox, `OP-376`); confira antes de readquirir |
-| 7 | tarefa `bloqueada` cuja **causa já caiu** | `diretor` — reabrir, cancelar ou decompor; ver abaixo por que ela fica aqui |
-| 8 | `contexto_pronto` | o papel escrito na tarefa (`agente-cientifico`) |
-| 9 | `montando_contexto` | o mesmo papel, e **só o dono vigente**: quem entrou na faixa ou quem registrou a reentrada após 4 h de posse expirada |
-| 10 | `contexto_pendente` | o mesmo papel escrito na tarefa: montar é a etapa 0 dele |
-| 11 | `criada` | idem |
-| 12 | tarefa `bloqueada` cuja causa **ainda não caiu** | `diretor` |
-| 13 | falha que o lab ainda não absorveu | `diretor` — registrar técnica descartada |
-| 14 | lab aberto sem tarefa viva | `diretor` — formular objeto e traçar plano |
-| 15 | oportunidade com `destino: lab` | `curador` |
-| 16 | vaga na fila e oportunidade elegível | `planejador` |
+| 7 | parecer de mérito `bloqueante` `aberta` **travando tarefa viva em `bloqueada`** | `revisor-critico` — fechar por `resolver` ou `retirar`; ver abaixo |
+| 8 | tarefa `bloqueada` cuja **causa já caiu** | `diretor` — reabrir, cancelar ou decompor; ver abaixo por que ela fica aqui |
+| 9 | `contexto_pronto` | o papel escrito na tarefa (`agente-cientifico`) |
+| 10 | `montando_contexto` | o mesmo papel, e **só o dono vigente**: quem entrou na faixa ou quem registrou a reentrada após 4 h de posse expirada |
+| 11 | `contexto_pendente` | o mesmo papel escrito na tarefa: montar é a etapa 0 dele |
+| 12 | `criada` | idem |
+| 13 | tarefa `bloqueada` cuja causa **ainda não caiu** | `diretor` |
+| 14 | falha que o lab ainda não absorveu | `diretor` — registrar técnica descartada |
+| 15 | lab aberto sem tarefa viva | `diretor` — formular objeto e traçar plano |
+| 16 | oportunidade com `destino: lab` | `curador` |
+| 17 | vaga na fila e oportunidade elegível | `planejador` |
 | — | as guardas de separação provam que não sobrou ator elegível | `diretor` — gerar o subator vinculado. **Não é um degrau**: dispara de dentro do laço, na faixa em que a tarefa está, e por isso pode vir antes de qualquer linha de 5 a 11. Ordens servidas sem transição são telemetria, não prova de bloqueio |
 | — | nada atende | pare: fila vazia é estado legítimo |
 
-### Por que bloqueio caído tem faixa própria, e por que ela fica em 7
+### Por que parecer que trava tem degrau próprio, e por que ele fica em 7
+
+Decidido pelo dono em 2026-09-02, executando `OP-566`. Medido no dia: **18 tarefas em
+`bloqueada`, 14 delas presas por parecer de mérito `bloqueante` ainda `aberta`** — e **nenhum**
+degrau da escada servia um parecer aberto. Os dois degraus de crítico que existiam
+(`resultado_entregue` e `em_revisao`) são sobre **entrega esperando julgamento**; nenhum era sobre
+**julgamento esperando fechamento**. O ato existia em `revisao-critica.js` (`resolver`, `retirar`)
+e não existia para quem o executaria: o arquivo do papel não o mencionava.
+
+**O recorte é o ponto: só parecer que trava tarefa viva.** São 14, não os 103 abertos. Dos outros
+89, **58 apontam para tarefa já terminal** e **24 são varredura do legado de um único dia** — não
+travam nada, e servi-los faria deste degrau um mutirão que come a escada por semanas. Passivo sem
+bloqueio continua no relatório da retrospectiva, que é onde ele mora.
+
+**A posição.** Depois dos quatro degraus de julgamento e das duas retomadas de lease, porque
+julgamento **novo** tem precedência sobre fechamento de julgamento **velho**. E imediatamente
+antes da faixa de bloqueio caído, porque os dois formam uma cadeia: fechar o parecer faz a causa
+cair, e a faixa seguinte reabre a tarefa. **O crítico não reabre nada** — a ordem diz isso.
+
+**A separação, e a autorização explícita.** Quem **executou** a entrega julgada não fecha o parecer
+contra o próprio trabalho: é barrado, com a recusa nomeada. **O autor do parecer PODE fechá-lo, e
+esta norma autoriza isso explicitamente** — retirar a própria crítica não é aprovar o próprio
+trabalho, é o contrário: remove a própria alavanca. `resolver` e `retirar` gravam ator e motivo no
+disco, e a auditoria lê os dois.
+
+**O freio.** Servido a `ATORES_ANTES_DE_ESCALAR` atores distintos sem que o parecer feche, ele sai
+do degrau e a escada segue — mesmo mecanismo da faixa de bloqueio caído. Sem ele, 14 itens sem
+dono efetivo entupiriam a fila exatamente como o degrau 13 entupia.
+
+**O que medir para saber se foi decorativo:** o número de pareceres `aberta` tem de cair em 7 dias.
+É o ramo (e) do critério de morte de `OP-566`.
+
+### Por que bloqueio caído tem faixa própria, e por que ela fica em 8
 
 Decidido pelo dono em 2026-09-01 (`Z-041`). **Causa caída** exige as três, e nenhuma sozinha
 basta:
@@ -91,13 +124,13 @@ fora desta escada. Uma condição que só é atendida por fora não descreve a f
 
 A posição não é arbitrária, e é o núcleo da regra:
 
-- **abaixo de 8 ela não existe.** O estoque de montagem (8 a 11) tem dezenas de tarefas; qualquer
+- **abaixo de 9 ela não existe.** O estoque de montagem (9 a 12) tem dezenas de tarefas; qualquer
   posição depois dele reproduz exatamente o defeito que a faixa corrige;
 - **acima de 5 ela custa caro.** Os degraus 1 a 4 fecham trabalho a um passo do fim, com mediana
   de 1,5 h, e 5 e 6 retomam execução abandonada. Reabrir não é urgente por item — está parado há
   dias —, é só barato;
 - **entre os dois, é onde a tarefa reaberta cai.** Ela volta para `contexto_pendente`, isto é,
-  para a faixa 10; reabrir antes de montar mantém a fila de montagem completa quando alguém a
+  para a faixa 11; reabrir antes de montar mantém a fila de montagem completa quando alguém a
   atende.
 
 **A faixa cede depois de duas tentativas.** A ordem de bloqueio não muda estado nem toma lease, e
@@ -106,7 +139,7 @@ transiciona seria servida a **todos** os atores, em **todas** as rodadas — med
 seguidas, todas na mesma pasta, com 23 tarefas famintas atrás. Então a faixa usa a telemetria que
 `registrarTentativa` já grava: depois de `ATORES_ANTES_DE_ESCALAR` atores distintos receberem a
 pasta sem que ela ande, ela sai desta faixa (com a recusa nomeada) e continua servível no degrau
-12, onde o ato é decidir. A fome fica limitada a duas rodadas por pasta.
+13, onde o ato é decidir. A fome fica limitada a duas rodadas por pasta.
 
 O ato aqui é **uma transição**: `tarefas.js` já não barra a saída quando a causa caiu. Por isso é
 faixa separada do 13, onde a causa continua viva e o ato é decidir — decompor, reescopar, ou

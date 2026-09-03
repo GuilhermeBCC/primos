@@ -3,20 +3,20 @@ id: research.projecao.fila-zeladoria
 tipo_documento: operacao.fila
 estado_documental: ativo
 autoria: Guilherme Farias Lima
-criado_em: 2026-09-02
-atualizado_em: 2026-09-02
+criado_em: 2026-09-03
+atualizado_em: 2026-09-03
 ---
 
 # Fila de zeladoria
 
 > Projecao regeneravel por `node research/ferramentas/zeladoria.js fila`. Nao edite.
 
-**Abertas: 0.** Esta fila termina toda rodada em zero — ver
+**Abertas: 1.** Esta fila termina toda rodada em zero — ver
 [[research/governanca/papeis/zelador.md]].
 
 | item | alvo do conserto | titulo |
 |---|---|---|
-| — | — | *fila zerada* |
+| Z-045 | `research/ferramentas/despertar.js` | criar o degrau que serve parecer bloqueante aberto ao revisor-critico, restrito ao que trava tarefa viva, e ensinar resolver e retirar no arquivo do papel |
 
 ## Fechadas: 44
 

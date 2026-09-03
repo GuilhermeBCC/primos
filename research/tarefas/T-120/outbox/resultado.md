@@ -8,7 +8,7 @@ tarefa_id: T-120
 papel: agente-cientifico
 ator: agente-2
 criado_em: 2026-08-27
-atualizado_em: 2026-09-01
+atualizado_em: 2026-09-03
 ---
 
 # RES-T-120 — o replay das 25 grades com `horas()` a 3 casas
@@ -23,7 +23,54 @@ inteira: o piso de `0,1 h` nao inflava as razoes — ele as DEFLACIONAVA.** Nas 
 `S12` de `88,0000` para `92,1263`, `S13` de `79,2500` para `86,5924`, `S14` de `48,0000` para
 `54,0955`. A causa e aritmetica e esta na secao 5.2.
 
-## 0.0 Reentrega apos devolucao por defeito formal — o que mudou e o que NAO mudou
+## 0.0 SEGUNDA reentrega (evento `000016`) — o que mudou e o que NAO mudou
+
+Este documento foi devolvido de novo em `2026-09-03` pelo evento `000016` (ator
+`sub-agente-1-p`), outra vez por **consistencia** e outra vez **sem tocar o veredito**.
+Reentregue por `agente-2`, o executor original.
+
+**Reproduzi e remedi ANTES de editar uma linha** (papel, secao 9.1), e nao aceitei a devolucao
+por sugestao:
+
+- `node outbox/codigo/medir-resolucao-horas.js` contra `outbox/tabelas/medicao.txt`: **728
+  linhas, `diff` vazio, `exit 0`** — reproduz byte a byte;
+- `outbox/tabelas/pre-registro.txt` confere em `sha256`
+  `8a352ba72094ccc917ddd47506d8306bcd4a1dc068fb695208de2292c751d5fd`, **nao tocado**;
+- entrada congelada confere em `af09e376d2f07ffbab1f9d68e6119b2cc9cde05dadb615c32c02f9bc13ca2919`;
+- veredito reconferido em `outbox/tabelas/medicao.txt:96-113`: `POS_A_fino = 13`,
+  `POS_Q_fino = 13`, `INTERSECAO = 11`, os tres dentro de `[13,15]`, `[13,15]` e `[11,13]` —
+  o criterio de morte **dispara**, e `falhou por criterio de morte pre-registrado` continua
+  sendo a classificacao certa. Devolucao por defeito **formal** nao consome tentativa
+  cientifica;
+- as quatro duracoes de `contexto_pendente` remedidas uma a uma direto da cadeia congelada,
+  pelo mesmo caminho que o programa usa. **A minha medicao confirma a devolucao** — tabela
+  completa na errata da secao `5.2`.
+
+| # | onde | o que dizia | o que a MINHA medicao diz | secao |
+|--:|---|---|---|---|
+| 1 | `5.2` | *"as quatro duracoes brutas estao todas fora de `[0,05; 0,15) h`, tres delas bem longe"* | **duas das quatro estao DENTRO**: `T-096 = 0,11762944444444444 h` e `T-097 = 0,123325 h`, e cada uma arredonda sozinha para `0,1`. As duas de fora estao `11,2%` e `6,8%` abaixo da borda: nenhuma "bem longe" | `5.2` |
+| 2 | `5.3` | as quatro duracoes *"sustentam o argumento aritmetico da 5.2 por um caminho que nao passa pela media"* | **nao existe esse segundo caminho**; metade das duracoes corre contra ele. Lastro declarado independente que a medicao nega e escopo declarado a mais — **retirado** | `5.3` |
+| 3 | `12.1` | *"proposta sobrevive"*, *"Recomendo nao gastar rodada com ela"*, *"isso nao a torna desnecessaria"* | sao **disposicoes**, e a secao `12` diz na mesma pagina que este documento nao as toma. A coluna passa a registrar so qual frase mudou | `12.1` |
+
+**O que NAO mudou nesta segunda reentrega, conferido item a item:** nenhum numero de
+`outbox/tabelas/medicao.txt` (`diff` vazio); **nenhum numero de nenhuma tabela deste
+documento**; `outbox/tabelas/pre-registro.txt` (nao tocado); **nenhum byte de
+`outbox/codigo/medir-resolucao-horas.js`** — o portao `CODIGO_SEM_INTERFACE` ja esta satisfeito
+desde a reentrega anterior (`module.exports` na linha 857, `if (require.main === module)` na
+873), e o `.js` nao precisava e nao devia ser tocado; o veredito; a classificacao; a **inversao
+de direcao** da secao `5.2`, que e o achado cientifico da entrega e depende so das medias; o
+ground truth `82 de 82`; e os quatro consertos do evento `000010`. Mudaram tres trechos de
+**prosa** que contradiziam tabelas impressas logo acima deles.
+
+**Divergencia com a devolucao, declarada em vez de silenciada (papel, secao 9.1):** nenhuma nos
+tres defeitos — remedi os quatro `dt` e cheguei aos mesmos valores, ao mesmo `Math.round`, e as
+mesmas duas duracoes dentro do intervalo. A devolucao esta certa nos tres pontos. O que
+acrescento por conta propria e uma **quinta** passagem de `contexto_pendente` que a remedicao
+encontrou (`T-094`, `dt = 87 ms`, em `2026-08-25T04:15:22.641Z`) e que **nao** entra em nenhuma
+das 26 celulas — registrada na errata da `5.2` porque anomalia nao se silencia (papel, secao 7),
+e nao investigada porque isso seria alargar o escopo.
+
+## 0.0.1 PRIMEIRA reentrega (evento `000010`) — o que mudou e o que NAO mudou
 
 Este documento foi devolvido em `2026-09-01` pelo evento `000010` (ator `sub-agente-1-k`), por
 **consistencia**: quatro afirmacoes em prosa contradiziam a saida bruta e o codigo desta mesma
@@ -428,9 +475,47 @@ de `0,083` menos `T-094`. Controle positivo da reconstrucao: para as **26 de 26*
 `v.length` e a media reconstruidos batem com o `n` e o `media_recente_horas` que o proprio
 `vazaoAsOf` devolve; nenhuma diverge.
 
-Isso **reforca** o argumento acima em vez de enfraquece-lo — as quatro duracoes brutas estao
-todas fora de `[0,05; 0,15) h`, tres delas bem longe, e nenhuma poderia ser confundida com
-ruido numerico — mas o denominador correto e `4 passagens`, e nao `2 eventos`.
+Isso corrige o denominador para `4 passagens`, e nao `2 eventos`.
+
+> **Errata de reentrega — defeito formal do evento `000016`, remedido por caminho proprio.**
+> Esta passagem afirmava que *"as quatro duracoes brutas estao todas fora de `[0,05; 0,15) h`,
+> tres delas bem longe, e nenhuma poderia ser confundida com ruido numerico"*, e concluia dai
+> que a correcao do denominador **reforcava** o argumento do paragrafo anterior. **A afirmacao e
+> falsa e eu a retiro.** Medida contra a mesma copia congelada que o programa le e cujo `sha256`
+> ele confere em `outbox/codigo/medir-resolucao-horas.js:147-149`
+> (`bundle/arquivos/research/tarefas/T-114/outbox/tabelas/cadeia_congelada.csv`,
+> `af09e376d2f07ffbab1f9d68e6119b2cc9cde05dadb615c32c02f9bc13ca2919`), cada passagem de
+> `contexto_pendente` vale:
+>
+> | tarefa | `dt` (ms) | horas | dentro de `[0,05; 0,15)` | `Math.round(h*10)/10` |
+> |---|--:|--:|:--:|--:|
+> | `T-095` | `159801` | `0,04438916666666667` | **nao** | `0` |
+> | `T-094` | `167796` | `0,04661` | **nao** | `0` |
+> | `T-096` | `423466` | `0,11762944444444444` | **SIM** | `0,1` |
+> | `T-097` | `443970` | `0,123325` | **SIM** | `0,1` |
+>
+> **Duas das quatro estao DENTRO do intervalo, e cada uma arredonda SOZINHA para `0,1`** — que
+> e exatamente o piso que esta secao discute. As duas que estao fora estao `11,2%` e `6,8%`
+> abaixo da borda `0,05`, o que tambem nega *"tres delas bem longe"*: nenhuma esta longe, e
+> apenas duas estao fora. A contradicao era interna e da mesma pagina — a tabela logo acima
+> publica essas duas duracoes como `7,058` e `7,399` min, e `7,058 / 60 = 0,1176 h`.
+>
+> **O que a retratacao derruba:** o lastro **independente da media**. As duracoes brutas nao
+> sustentam o argumento aritmetico por um caminho que nao passa pela media — a secao `5.3`
+> declarava exatamente isso, e a errata de la retira a declaracao junto.
+>
+> **O que ela NAO derruba:** o argumento do paragrafo acima, que le a **serie publicada** e nao
+> as duracoes brutas. Os dois valores de `s` sao `0,083 h` e `0,095 h`, ambos abaixo de `0,1`,
+> nenhum espalhado por `[0,05; 0,15)`, repetidos 14 e 12 vezes — e isso continua sendo o que se
+> espera de um punhado de passagens recontadas por janelas que compartilham instantes.
+> **Nenhum numero de nenhuma tabela muda, e o veredito nao e tocado.**
+>
+> **Anomalia que a remedicao achou e que eu nao silencio (papel, secao 7).** A cadeia congelada
+> tem uma **quinta** passagem por `contexto_pendente` nesta linhagem — `T-094`,
+> `2026-08-25T04:15:22.641Z → 2026-08-25T04:15:22.728Z`, `dt = 87 ms` — que **nao** entra em
+> nenhuma das 26 celulas, porque todas as janelas medidas fecham antes dela (o `max` esta em
+> `2026-08-25T03:00:00Z`). Registro o fato; medir o que uma passagem de `87 ms` significa para o
+> piso esta fora do escopo desta tarefa.
 
 ### 5.3 A coincidencia com os 5 min da `claim lease` NAO sobrevive a medicao, e eu a retiro
 
@@ -450,9 +535,22 @@ comparar a media a um relogio de protocolo nao mede coisa nenhuma. **A anomalia 
 a retiro** em vez de deixa-la em pe como "pergunta para outra tarefa": era leitura errada do
 proprio instrumento, nao um sinal no corpus.
 
-O que continua valendo, e sem depender de nada disto: as quatro duracoes sao todas de
-`contexto_pendente` e todas fora do intervalo `[0,05; 0,15) h` que o piso colapsa — o que
-sustenta o argumento aritmetico da 5.2 por um caminho que nao passa pela media.
+> **Errata de reentrega — defeito formal do evento `000016`.** Este paragrafo dizia: *"O que
+> continua valendo, e sem depender de nada disto: as quatro duracoes sao todas de
+> `contexto_pendente` e todas fora do intervalo `[0,05; 0,15) h` que o piso colapsa — o que
+> sustenta o argumento aritmetico da 5.2 por um caminho que nao passa pela media"*. **Retirado:
+> metade das duracoes nega a premissa.** `T-096` (`0,11762944444444444 h`) e `T-097`
+> (`0,123325 h`) estao **dentro** do intervalo e arredondam sozinhas para `0,1` — medicao
+> completa na errata da secao `5.2`. Este era o unico lastro que o documento declarava
+> independente da media depois da retratacao acima, e declarar lastro independente que a
+> medicao nega e **escopo declarado a mais**, nao imprecisao.
+
+O que continua valendo desta secao e so o que ela mediu: `4,98 min` e `5,70 min` sao **medias**,
+nenhuma das quatro duracoes reais esta perto de `5 min`, e a coincidencia com o TTL da
+`claim lease` **nao existe**. As quatro passagens sao, sim, todas de `contexto_pendente` — fato
+do corpus —, mas isso **nao** sustenta sozinho o argumento aritmetico da `5.2`: esse argumento
+repousa nas medias publicadas (`0,083 h` e `0,095 h`, ambas abaixo de `0,1`), e nao num segundo
+caminho independente delas. **Nao ha segundo caminho.**
 
 ### 5.4 O `piso de resolucao` desta linhagem tem 26 celulas, 2 valores e 4 passagens
 
@@ -694,15 +792,24 @@ Em `outbox/propostas.md`. Nao julgo o que propus e nao confirmo proposta minha (
 o reescrevo depois da decisao. Mas duas das propostas citam frases que a errata desta reentrega
 derrubou, e quem for executa-las tem de ler a versao corrigida:
 
-| proposta | o que ela cita | estado depois desta reentrega |
+| proposta | o que ela cita | o que a errata mudou nessa frase |
 |---|---|---|
-| 2 — *"o piso ... sao DOIS eventos recontados por janelas deslizantes"* | a `5.2` na versao antiga | **premissa corrigida, proposta sobrevive.** Sao 2 valores de media sobre **4** passagens, nao 2 eventos. O argumento de fundo — 26 celulas nao sao 26 observacoes independentes, `RC-T-107` achado 1 — fica **mais forte**, porque o denominador honesto (4) e menor que 26 por uma ordem de grandeza |
-| 5 — *"as duas duracoes ... valem 4,98 min e 5,70 min, e a claim lease nasce com 5 minutos"* | a `5.3` na versao antiga | **premissa RETIRADA, e a proposta perde o objeto.** Os dois numeros sao medias, nao duracoes; as quatro duracoes reais sao `2,663`, `2,797`, `7,058` e `7,399` min e nenhuma esta perto de 5. A pergunta que ela abria ja esta respondida aqui, com a cadeia congelada, e a resposta e "coincidencia de media". Recomendo **nao** gastar rodada com ela |
+| 2 — *"o piso ... sao DOIS eventos recontados por janelas deslizantes"* | a `5.2` na versao antiga | a `5.2` nao diz mais *"dois eventos"*: o medido sao **2 valores de media** sobre **4** passagens (`T-094`..`T-097`). Quem for executa-la le esse denominador, e nao o anterior |
+| 5 — *"as duas duracoes ... valem 4,98 min e 5,70 min, e a claim lease nasce com 5 minutos"* | a `5.3` na versao antiga | a `5.3` **retirou** essa premissa: os dois numeros sao medias, nao duracoes, e as quatro duracoes reais sao `2,663`, `2,797`, `7,058` e `7,399` min, nenhuma perto de `5 min` |
+| 3 — *"separar os empates que somem sob resolucao fina dos que persistem"* | a `4.1` na versao antiga | a `4.1` agora entrega um caso de cada dentro do mesmo `G3`: o membro `W = 1d` some, o par `W = 2d`/`W = 3d` persiste. A proposta pede a contagem sobre as **25** grades; esta entrega mediu **uma** |
 
-A proposta 3, que cita a `4.1`, tambem muda de forma: ela pedia separar *"os empates que somem
-sob resolucao fina dos que persistem"*, e esta reentrega ja entrega um caso de cada dentro do
-mesmo `G3` — o membro `W = 1d` some, o par `W = 2d`/`W = 3d` persiste. Isso **nao** a torna
-desnecessaria: ela pede a contagem sobre as 25 grades, e eu medi uma.
+**A tabela registra fato, nao disposicao.** Se cada proposta sobrevive, muda de escopo ou perde
+o objeto e decisao de quem confirma, nao minha — e `outbox/propostas.md` ja registra que as 8
+foram decididas.
+
+> **Errata de reentrega — defeito formal do evento `000016`, item MENOR.** A coluna desta tabela
+> se chamava *"estado depois desta reentrega"* e escrevia, para a proposta 2, *"premissa
+> corrigida, proposta sobrevive"*, e para a proposta 5, *"premissa RETIRADA, e a proposta perde
+> o objeto ... Recomendo nao gastar rodada com ela"*; o paragrafo sobre a proposta 3 dizia
+> *"isso nao a torna desnecessaria"*. Atribuir sobrevivencia, recomendar descarte e negar
+> desnecessidade sao **disposicoes**, e a secao `12` declara na mesma pagina que este documento
+> nao as toma (papel, secao 9.5: *nao julgue o que propos*). A coluna passa a registrar so qual
+> frase mudou e para qual — o unico fato que e meu. **Nenhum numero mudou aqui.**
 
 ## 13. O que este resultado NAO afirma
 

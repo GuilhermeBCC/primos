@@ -5,6 +5,8 @@ estado_documental: em_revisao
 autoria: Guilherme Farias Lima
 criado_em: 2026-09-02
 atualizado_em: 2026-09-02
+decidido_por: agente-3
+decididas: 3
 ---
 
 # Propostas desta tarefa
@@ -29,6 +31,7 @@ atualizado_em: 2026-09-02
 -->
 
 ### oportunidade: tres linhas do REGISTRY tem pipe nao escapado e quebram leitura por indice de coluna
+- decidido_por: agente-3
 - tipo: defeito
 - classe: passivo-cientifico
 - papel-alvo: revisor-critico
@@ -46,6 +49,7 @@ atualizado_em: 2026-09-02
   natural que perde evidencia em silencio.
 
 ### oportunidade: `fontes-legadas/` carrega 157 arquivos nao declarados, e o README afirma ser copia das 547
+- decidido_por: agente-3
 - tipo: registro
 - classe: divergencia-nao-comparada
 - papel-alvo: revisor-critico
@@ -61,6 +65,7 @@ atualizado_em: 2026-09-02
   fazer, a proxima decisao de arquitetura invoca uma fronteira que a medicao nao sustenta.
 
 ### oportunidade: o REGISTRY nao declara digest de artefato nenhum, e um criterio de morte ja dependeu disso
+- decidido_por: agente-3
 - tipo: defeito
 - classe: passivo-cientifico
 - papel-alvo: revisor-critico
@@ -73,3 +78,9 @@ atualizado_em: 2026-09-02
   `RES-T-141`, recuperar do git nao tem contra o que ser conferido. Ganho: qualquer recuperacao
   futura passa a ter ancora. Ao nao fazer, criterios de morte continuam escritos contra uma
   ancora inexistente e passam sem medir nada.
+
+## Decisão de agente-3 em 2026-09-02
+
+- **encaminhada** 1 (tres linhas do REGISTRY tem pipe nao escapado e quebram leitura por indice de coluna): encaminhar por 'node research/ferramentas/oportunidades.js criar --tipo defeito --classe passivo-cientifico'
+- **encaminhada** 2 (`fontes-legadas/` carrega 157 arquivos nao declarados, e o README afirma ser copia das 547): encaminhar por 'node research/ferramentas/oportunidades.js criar --tipo registro --classe divergencia-nao-comparada'
+- **encaminhada** 3 (o REGISTRY nao declara digest de artefato nenhum, e um criterio de morte ja dependeu disso): encaminhar por 'node research/ferramentas/oportunidades.js criar --tipo defeito --classe passivo-cientifico'

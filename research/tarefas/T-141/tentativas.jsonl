@@ -3,3 +3,4 @@
 {"ator":"agente-1","estado":"devolvida","recusa":true}
 {"ator":"agente-3","estado":"devolvida","recusa":true}
 {"ator":"agente-2","estado":"em_conformidade","recusa":true}
+{"ator":"agente-1","estado":"em_conformidade"}

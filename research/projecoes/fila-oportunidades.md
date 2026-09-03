@@ -12,7 +12,7 @@ atualizado_em: 2026-09-03
 **Gerado por** `node research/ferramentas/oportunidades.js fila`. Não editar à mão:
 divergência entre esta projeção e os documentos é defeito da projeção.
 
-Total: 575.
+Total: 576.
 
 A coluna **evidência** compara os digests de `medido_em` com os arquivos no disco de
 hoje: `ok` = intacta, `movida` = o que a oportunidade mediu mudou depois de ela ser
@@ -25,9 +25,8 @@ não aferível por declaração. `movida` bloqueia a triagem até alguém reler 
 | ID | tipo | estado | evidência | origem | criada | documento |
 |:--:|:----:|:------:|:---------:|--------|:------:|-----------|
 | OP-522 | `pesquisa` | aberta | — | T-123 | 2026-08-31 | [[research/oportunidades/OP-522-ninguem-contou-quantos-pares-grade-w-tem-medianan-exatamente]] |
-| OP-571 | `defeito` | aberta | — | T-123 | 2026-09-02 | [[research/oportunidades/OP-571-o-portao-codigo-sem-interface-barra-a-reentrega-de-tarefa-de]] |
 | OP-576 | `defeito` | aberta | — | T-089 (etapa 0 de agente-cientifico, montagem parada em 2026-09-03) | 2026-09-03 | [[research/oportunidades/OP-576-a-exclusao-de-legacy-levou-1504-dos-1509-arquivos-de-codigo-]] |
-| OP-577 | `defeito` | aberta | — | T-141 (PROP-T-141 n.4, confirmada por agente-3) | 2026-09-03 | [[research/oportunidades/OP-577-nenhum-portao-executa-o-codigo-que-a-outbox-publica-como-reg]] |
+| OP-578 | `defeito` | aberta | — | T-141 (rito, revisor-integrador agente-1, ao atestar conformidade) | 2026-09-03 | [[research/oportunidades/OP-578-os-dois-achados-menores-de-rc-t-141-r2-ficam-abertos-com-t-1]] |
 
 ## Aceitas
 
@@ -157,7 +156,7 @@ não aferível por declaração. `movida` bloqueia a triagem até alguém reler 
 | OP-563 | `defeito` | aceita | — | Z-029, T-131 (evento 000015, sub-agente-1-m) | 2026-09-01 | [[research/oportunidades/OP-563-entrega-sob-revisao-e-mutavel-por-outra-rodada-o-digest-que-]] |
 | OP-565 | `registro` | aceita | — | proposta 1 do executor de T-146, confirmada por sub-auditoria-critico em 2026-09-01 | 2026-09-01 | [[research/oportunidades/OP-565-medir-se-as-14-bloqueadas-por-op-fechada-saem-pelo-fluxo-em-]] |
 | OP-566 | `defeito` | aceita | **movida** | auditoria externa do sistema, 2026-09-01 | 2026-09-02 | [[research/oportunidades/OP-566-nenhum-degrau-da-escada-serve-parecer-de-merito-bloqueante-a]] |
-| OP-567 | `defeito` | aceita | ok | revisao adversarial das propostas de fluxo, 2026-09-02 | 2026-09-02 | [[research/oportunidades/OP-567-desligar-o-teto-de-fila-desligou-junto-a-cota-por-classe-vag]] |
+| OP-567 | `defeito` | aceita | **movida** | revisao adversarial das propostas de fluxo, 2026-09-02 | 2026-09-02 | [[research/oportunidades/OP-567-desligar-o-teto-de-fila-desligou-junto-a-cota-por-classe-vag]] |
 | OP-568 | `defeito` | aceita | **movida** | Z-043, conserto da emissao da retrospectiva, 2026-09-02 | 2026-09-02 | [[research/oportunidades/OP-568-a-taxonomia-de-classe-defeito-cobre-defeito-cientifico-e-nao]] |
 | OP-569 | `defeito` | aceita | **movida** | revisao adversarial de Z-043, 2026-09-02 | 2026-09-02 | [[research/oportunidades/OP-569-a-emissao-da-retrospectiva-nao-esta-no-ciclo-de-ninguem-emit]] |
 | OP-570 | `defeito` | aceita | **movida** | revisao adversarial de Z-043, 2026-09-02 | 2026-09-02 | [[research/oportunidades/OP-570-papel-alvo-e-endereco-sem-carteiro-em-8-dos-11-achados-emiti]] |
@@ -165,6 +164,7 @@ não aferível por declaração. `movida` bloqueia a triagem até alguém reler 
 | OP-573 | `registro` | aceita | — | T-141 | 2026-09-02 | [[research/oportunidades/OP-573-fontes-legadas-tem-704-arquivos-e-547-origens-declaradas-157]] |
 | OP-574 | `defeito` | aceita | — | T-141 | 2026-09-02 | [[research/oportunidades/OP-574-o-registry-nao-declara-sha256-de-artefato-nenhum-e-o-ramo-a-]] |
 | OP-575 | `defeito` | aceita | — | T-141 | 2026-09-02 | [[research/oportunidades/OP-575-o-inventario-congelado-de-t-141-conta-3693-caminhos-sob-lega]] |
+| OP-577 | `defeito` | aceita | — | T-141 (PROP-T-141 n.4, confirmada por agente-3) | 2026-09-03 | [[research/oportunidades/OP-577-nenhum-portao-executa-o-codigo-que-a-outbox-publica-como-reg]] |
 | OP-003 | `registro` | em_tarefa | — | inventario sato_tate, 05/ago | 2026-08-10 | [[research/oportunidades/OP-003-duas-causas-distintas-para-o-mesmo-sobreajuste-de-w3]] |
 | OP-004 | `defeito` | em_tarefa | **movida** | inventario sato_tate, 05/ago | 2026-08-10 | [[research/oportunidades/OP-004-detector-de-tautologia-nao-avalia-p-nao-primo]] |
 | OP-007 | `registro` | em_tarefa | ok | auditoria de claims lote 1, 10/ago | 2026-08-10 | [[research/oportunidades/OP-007-c-020-confirmado-no-registro-sem-evidencia-que-sustente-qual]] |
@@ -614,4 +614,5 @@ não aferível por declaração. `movida` bloqueia a triagem até alguém reler 
 | OP-558 | `defeito` | encerrada | — | T-120 | 2026-09-01 | [[research/oportunidades/OP-558-propor-js-confirmar-nao-consegue-registrar-recusa-de-propost]] |
 | OP-559 | `defeito` | encerrada | — | T-131, revisao de merito (agente-2, 2026-09-01) | 2026-09-01 | [[research/oportunidades/OP-559-vigenciadoparecer-compara-data-local-sem-hora-contra-instant]] |
 | OP-561 | `defeito` | encerrada | **movida** | revisao da varredura de triagem, 2026-09-01 | 2026-09-01 | [[research/oportunidades/OP-561-o-teste-separacao-executor-critico-falha-por-eperm-no-window]] |
+| OP-571 | `defeito` | encerrada | — | T-123 | 2026-09-02 | [[research/oportunidades/OP-571-o-portao-codigo-sem-interface-barra-a-reentrega-de-tarefa-de]] |
 

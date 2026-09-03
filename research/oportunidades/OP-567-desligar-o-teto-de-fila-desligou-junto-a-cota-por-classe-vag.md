@@ -5,7 +5,7 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: residuo-de-conserto
-estado: aberta
+estado: aceita
 origem: revisao adversarial das propostas de fluxo, 2026-09-02
 papel_alvo: planejador
 criado_em: 2026-09-02
@@ -13,7 +13,7 @@ medido_em:
   - research/ferramentas/despertar.js@e1bf858d5070
   - research/ferramentas/planejar.js@b3ee4cf2f3ab
   - research/governanca/DEC-004-autonomia-total.md@137898dfc1f5
-atualizado_em: 2026-09-02
+atualizado_em: 2026-09-03
 ---
 
 # OP-567 — desligar o teto de fila desligou junto a cota por classe: vagas = teto - ocupadas com teto Infinity torna COTA_MIGRACAO inerte, e a anotacao do DEC-004 afirmava o contrario
@@ -84,4 +84,41 @@ Nenhuma oportunidade ou item de zeladoria trata do assunto. Sem duplicata.
 
 ## Decisão
 
-<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+aceita. Reli `research/ferramentas/planejar.js` linha a linha em 2026-09-03 e confirmo a
+medicao: com `TETO_PADRAO = Infinity`, `vagas = teto - ocupadas` e sempre `Infinity`, e os dois
+consumidores (`plano.vagas <= 0` e `candidatas.slice(0, plano.vagas)`) nunca cortam. A cota
+esta inerte.
+
+Bloqueio real, nao de codigo: apurando o mecanismo mais a fundo, `excedenteMigracao` so
+SUBTRAI de `ocupadas` (nunca soma) — ou seja, o unico efeito que a cota jamais teve foi
+DEVOLVER vaga a pesquisa/defeito quando migracao (criada por canal proprio, fora de
+`planejar.js` — `classeDaOportunidade` so devolve `"pesquisa"` ou `"plataforma"`, nunca
+`"migracao"`) passava da cota. Isto so importa quando `vagas` e um recurso ESCASSO (teto
+finito). Com teto infinito, nao ha escassez para proteger por essa via, e as tres saidas que a
+propria OP lista dependem de uma escolha que ela mesma reserva ao planejador/dono, repetida
+tres vezes no texto ("a escolha e do planejador", "o julgamento nao e do executor", "por isso
+isto e oportunidade e nao item de zeladoria"):
+
+(a) restaurar a cota como corte INDEPENDENTE exige inventar um novo ponto de corte — hoje
+    `planejar.js` nao cria tarefa de classe `migracao` (vem de canal proprio), entao nao ha
+    candidata de migracao para a cota cortar aqui; seria preciso decidir ONDE esse canal
+    proprio vive e se a cota deveria migrar para la, o que muda a superficie do conserto alem
+    do que a OP descreve;
+(b) declarar que caiu de proposito e remover o codigo morto contradiz o comentario do proprio
+    codigo (linha 56-63), que descreve a cota como protecao deliberada contra um incidente
+    real medido (12/ago, fila 100% migracao) — remover exige o dono concordar que a protecao
+    nao vale mais;
+(c) substituir por outro mecanismo e desenho novo, nao conserto.
+
+As tres mexem em quanto trabalho de uma classe entra na fila bem no dia seguinte a o dono ter
+decidido, explicitamente, tirar o limite da fila (DEC-004, 2026-09-01) — e a OP-567 documenta
+que essa remocao *silenciou* a cota sem ninguem escolher isso. Decidir por qual das tres tocar
+agora e apostar no gosto do dono sobre um mecanismo de fila que ele acabou de mexer com a
+propria mao. Nao apliquei conserto de codigo.
+
+Registrado para quem retomar: a saida mais barata e reversivel, se o dono confirmar que a
+protecao ainda deve valer, e (b) minima — corrigir o comentario das linhas 56-63 para dizer
+"inerte desde 2026-09-01, nao removida" enquanto a decisao de fundo nao vem — mas mesmo essa
+edicao muda um comentario que carrega a razao de ser da cota, e por isso fica para o
+planejador/dono decidir, nao para este executor. O dono pode reverter esta triagem e mandar
+consertar direto.

@@ -17,3 +17,4 @@ Append-only. Protocolo: `research/governanca/protocolos/historico-de-arquivo.md`
 | # | data | papel | origem | tipo_mudanca | motivo | digest_depois |
 |--:|------|-------|--------|--------------|--------|---------------|
 | 1 | 2026-09-02 | sistema | T-141 | criacao | achado em T-141: o inventario congelado de T-141 conta 3693 caminhos sob legacy/ e o ls-tree real tem 3695: a contagem da montagem descarta os 2 caminhos que o git entrega entre aspas | 2ad2434680d3 |
+| 2 | 2026-09-03 | planejador | OP-575, triagem em 2026-09-03 | reclassificacao | reclassificada aceita: achado confirmado por remedicao, conserto pertence ao fluxo ativo de T-141 | 1d923840db29 |

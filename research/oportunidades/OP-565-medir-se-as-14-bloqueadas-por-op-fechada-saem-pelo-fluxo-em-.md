@@ -55,11 +55,19 @@ aceita. Bloqueio real e temporal, nao de escopo: T-146 integrou em
 2026-09-01T20:51:44.643Z (`research/tarefas/T-146/tarefa.md`, `atualizado_em`); hoje e
 2026-09-03, dois dias depois. O proprio criterio de morte desta OP (item b) declara que medir
 antes de 7 dias corridos apos a integracao FALHA a tarefa derivada. Nao ha o que consertar
-agora: o script so pode ser escrito e rodado com dado valido a partir de 2026-09-08T20:51:44Z
-(7 dias corridos apos a integracao). Conferido em 2026-09-03: nenhuma das 14 tarefas da linha
-de base (T-066, T-076, T-077, T-078, T-082, T-092, T-100, T-104, T-112, T-124, T-126, T-128,
-T-135, T-138) tem evento de saida de `bloqueada` por ator de rotina desde a integracao (checado
-manualmente nos eventos de cada tarefa), mas essa contagem parcial nao vale como resposta —
-fica registrada aqui so como nota, nao como medicao valida. Reabrir/retomar a partir de
-2026-09-08 para rodar o script descrito em "Custo estimado" com o prazo cumprido. O dono pode
-reverter.
+agora: a medicao valida so pode ser fechada a partir de 2026-09-08T20:51:44Z (7 dias corridos
+apos a integracao).
+
+Inspecao manual dos eventos das 14 tarefas (`research/tarefas/<ID>/eventos/`) em 2026-09-03,
+so para registrar o que ja se ve (nao substitui a medicao formal aos 7 dias): nenhuma das 14
+saiu de `bloqueada` por ator de rotina (`agente-N`, `sub-*`) desde a integracao. Cinco saidas
+de `bloqueada` ocorreram depois da integracao (T-077 evento 000013, T-078 evento 000009,
+T-092 evento 000014, T-112 evento 000005, T-124 evento 000005, todas em 2026-09-02T14:1x),
+mas as cinco tem `ator: auditoria-externa`, e o motivo registrado em T-077/000013 diz
+textualmente que a saida foi "fora da escada do despertar: o degrau 12 so e alcancado quando
+os degraus 1-10 esvaziam, e ha 18 tarefas neles" — ou seja, um ato manual de diretor, nao o
+fluxo automatico que T-146 consertou. Essa e exatamente a hipotese que a OP levanta (a
+ordenacao nao basta porque a posicao do degrau nunca e alcancada); o achado parcial aponta
+nessa direcao, mas com 2 de 7 dias e um n pequeno nao e prova. Retomar a partir de 2026-09-08
+para rodar o script descrito em "Custo estimado" com o prazo cumprido e decidir de fato. O
+dono pode reverter.

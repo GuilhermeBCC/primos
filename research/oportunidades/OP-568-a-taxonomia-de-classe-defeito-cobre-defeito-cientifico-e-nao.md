@@ -5,14 +5,14 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: divergencia-nao-comparada
-estado: aberta
+estado: aceita
 origem: Z-043, conserto da emissao da retrospectiva, 2026-09-02
 papel_alvo: planejador
 criado_em: 2026-09-02
 medido_em:
   - research/ferramentas/oportunidades.js@3f03d8ddb725
   - research/ferramentas/retrospectiva.js@9ce3c6cbed45
-atualizado_em: 2026-09-02
+atualizado_em: 2026-09-03
 ---
 
 # OP-568 — a taxonomia de classe_defeito cobre defeito cientifico e nao operacional, e createOpportunity resolve a raiz por constante: as duas coisas juntas mantiveram a emissao da retrospectiva morta por 20 dias sem teste que visse
@@ -69,4 +69,31 @@ Buscado em `research/oportunidades/` por `classe_defeito`, `CLASSES_DEFEITO`, `e
 
 ## Decisão
 
-<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+aceita. Reli `research/ferramentas/oportunidades.js` (`CLASSES_DEFEITO`, `dirs`, `withLock`,
+`reserveId`) em 2026-09-03: o achado confere — `projectRoot()` e constante (`path.resolve(
+__dirname, "..", "..")`), `dirs()`/`readLedger()`/`withLock` derivam todos dela, e nao ha
+classe na taxonomia para defeito operacional.
+
+Bloqueio real, nao falta de decisao: a propria OP separa as duas partes por risco e a parte
+(b) — aceitar raiz em `oportunidades.js` — mexe em `reserveId` sob lock, que aloca id da fila
+inteira de oportunidades EM USO AGORA por outros agentes rodando em paralelo neste repositorio
+(`git status` desta sessao ja mostra tarefas sendo transicionadas por outros atores). Um erro
+ali duplica ou corrompe numeracao compartilhada, e o proprio criterio de morte desta OP (item a)
+declara isso como a falha mais grave possivel. A OP-568 registra explicitamente que por isso
+NAO foi feito dentro de `Z-043` ("que era rodada de zeladoria") — o mesmo argumento vale para
+esta sessao de triagem, que tambem nao e o rito completo (bundle, teste de integracao
+isolado provando `git status --porcelain` limpo, revisao). Nao vou editar a alocacao de id sob
+lock fora desse rito.
+
+A parte (a) — nova classe em `CLASSES_DEFEITO` — e tecnicamente mais simples, mas a propria OP
+a chama de "decisao de vocabulario" cara de desfazer (474 oportunidades ja carregam o campo) e
+o comentario do codigo (linhas 23-38) mostra que a taxonomia atual passou por uma revisao
+deliberada de 5 para 6 classes, cada uma com definicao pensada — nao e uma linha solta. Fazer
+so a parte (a) agora fragmentaria a OP sem consertar a causa que motivou a abertura dela (a
+emissao da retrospectiva sem teste de integracao, item b), e a propria OP as trata como
+unidade separavel mas complementar. Prefiro nao fatiar por conta propria uma oportunidade que
+o autor desenhou com as duas partes casadas ao mesmo criterio de morte.
+
+Fica para tarefa dedicada, com bundle e teste de integracao isolado (confirmando
+`git status --porcelain` limpo apos rodar), como a propria OP pede. O dono pode reverter e
+mandar seguir direto.

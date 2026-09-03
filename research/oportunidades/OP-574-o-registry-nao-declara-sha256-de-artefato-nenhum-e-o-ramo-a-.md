@@ -5,11 +5,11 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: passivo-cientifico
-estado: aberta
+estado: aceita
 origem: T-141
 papel_alvo: revisor-critico
 criado_em: 2026-09-02
-atualizado_em: 2026-09-02
+atualizado_em: 2026-09-03
 ---
 
 # OP-574 — o REGISTRY nao declara sha256 de artefato nenhum e o ramo (a) do criterio de morte de T-141 nao podia disparar
@@ -64,4 +64,22 @@ Buscado em `research/oportunidades/` por `sha256`, `digest`, `hash` e `REGISTRY`
 
 ## Decisão
 
-<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+**aceita, 2026-09-03.** Reconferido: `grep -ci "sha256\|md5" fontes-legadas/brain/REGISTRY.md`
+= 0 e nenhuma sequencia hex de 40-64 caracteres aparece no arquivo — a ausencia de digest
+procede, e o ramo (a) do criterio de morte de `T-141` de fato nao tinha ancora contra a qual
+disparar.
+
+O proprio "Custo estimado" da OP descarta o caminho retroativo ("nunca reconstruir o
+passado") e pede so exigir `sha256` "no ato de cada recuperacao futura". Isso nao e um
+arquivo ou script com bug para eu editar hoje: e uma norma de processo para toda recuperacao
+de artefato citado pelo `REGISTRY` daqui em diante, e nao existe hoje uma ferramenta
+reutilizavel de "recuperar artefato do REGISTRY" para eu instrumentar (`lib/registry-parser.js`
+so localiza celulas na tabela, nao busca bytes de commit). Fixar essa exigencia como regra
+vale para todo executor futuro, o que e mudanca de norma — territorio de
+`research/governanca/` (papel `agente-cientifico`, protocolo de recuperacao), fora do alcance
+de um executor de rotina. Proposta de texto para o dono aplicar, se aceitar: acrescentar a
+`agente-cientifico.md`, na secao que trata de citar artefato do `REGISTRY`, a frase "ao
+recuperar um artefato citado por caminho no REGISTRY a partir de um commit nomeado, publique o
+sha256 dos bytes obtidos junto da celula ou do achado que os usa; nao reconstrua digest para
+citacoes historicas ja fechadas". Nenhuma edicao foi aplicada a `REGISTRY.md` nem a
+governanca.

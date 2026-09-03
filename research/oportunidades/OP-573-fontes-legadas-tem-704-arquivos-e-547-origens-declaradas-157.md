@@ -5,11 +5,11 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: registro
 classe_defeito: divergencia-nao-comparada
-estado: aberta
+estado: aceita
 origem: T-141
 papel_alvo: revisor-critico
 criado_em: 2026-09-02
-atualizado_em: 2026-09-02
+atualizado_em: 2026-09-03
 ---
 
 # OP-573 — fontes-legadas/ tem 704 arquivos e 547 origens declaradas: 157 nao declarados, e o README afirma ser copia das 547
@@ -66,4 +66,14 @@ Buscado em `research/oportunidades/` por `fontes-legadas`, `propriedade`, `manif
 
 ## Decisão
 
-<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+**aceita, 2026-09-03.** Reconferido no disco: `find fontes-legadas -type f | wc -l` = 704, e a
+primeira linha de `fontes-legadas/README.md` afirma "Cópias byte a byte das 547 origens
+distintas" — a divergencia 704-vs-547 procede.
+
+O conserto proposto (reescrever a primeira linha e a §3 do README para separar "547 origens
+declaradas" de "704 arquivos presentes") altera um arquivo dentro de `fontes-legadas/`, raiz
+de origem declarada que so o dono edita fora do fluxo formal de propriedade (mesma barreira de
+`OP-572`: fase `legado`/`preparada`/`validada` e autoritativa ali, e `propriedade.md` amarra
+`hash_legado`). A saida alternativa que a propria OP cita — declarar os 157 arquivos no
+manifesto — depende de `T-136` (portao de `hash_legado`) e cria decisao paralela de escopo.
+Nenhuma das duas saidas cabe a um executor de rotina; nao apliquei edicao.

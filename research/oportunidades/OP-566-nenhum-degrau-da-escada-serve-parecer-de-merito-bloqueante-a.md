@@ -5,7 +5,7 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: passivo-cientifico
-estado: aberta
+estado: aceita
 origem: auditoria externa do sistema, 2026-09-01
 papel_alvo: diretor
 criado_em: 2026-09-02
@@ -14,7 +14,7 @@ medido_em:
   - research/ferramentas/revisao-critica.js@a803da658d18
   - research/governanca/FLUXO.md@a9f9c0c48f17
   - research/governanca/papeis/revisor-critico.md@3abc383ec02d
-atualizado_em: 2026-09-02
+atualizado_em: 2026-09-03
 ---
 
 # OP-566 — nenhum degrau da escada serve parecer de merito bloqueante aberto, e sao 102 pareceres abertos contra 25 fechados na historia inteira: 14 das 16 tarefas bloqueadas esperam por um ato que ninguem e mandado fazer
@@ -91,4 +91,35 @@ arestas da máquina de estados sob parecer bloqueante, não de quem o fecha. Em
 
 ## Decisão
 
-<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+aceita. Achado confirmado ao reler `research/ferramentas/despertar.js` em 2026-09-03: a escada
+tem degraus para "entrega esperando julgamento" (`resultado_entregue`, `em_revisao`) mas nenhum
+para "julgamento esperando fechamento" — nao ha condicao alguma que sirva um parecer
+`bloqueante`/`aberta` ao `revisor-critico`. O bloqueio real e de norma, nao de codigo: a propria
+OP diz que "fechar parecer e ato de merito" e que a separacao de ator (quem escreveu o parecer
+nao deveria ser o unico que pode fecha-lo; quem executou a entrega nao pode fecha-lo de jeito
+nenhum) e norma, e `DEC-004` §5 reserva mudanca de norma ao dono. `research/governanca/papeis/
+revisor-critico.md` esta em `research/governanca/`, fora do alcance deste executor (papel
+executor nao edita governanca inteira). Nao apliquei o conserto.
+
+Texto proposto para o dono aplicar, se concordar:
+
+1. Em `research/governanca/papeis/revisor-critico.md`, acrescentar uma secao (ou paragrafo)
+   dizendo explicitamente que o revisor-critico tem o dever de rodar `revisao-critica.js
+   resolver` (quando o achado caiu e o motivo diz o que mudou no mundo) ou `revisao-critica.js
+   retirar` (quando o achado nao procede) sobre pareceres `bloqueante`/`aberta` que ele mesmo
+   nao escreveu e cuja entrega ele nao executou — replicando a separacao de ator que ja vale
+   para os degraus 2 e 4 da escada.
+2. Em `research/ferramentas/despertar.js`, um degrau novo (mesmo formato de `Z-041`/faixa 7:
+   uma condicao, uma ordem, um teste) que sirva ao `revisor-critico` um parecer
+   `bloqueante`/`aberta` cujo autor nao seja o proprio ator e cujo executor da entrega julgada
+   tambem nao seja o proprio ator — entrando DEPOIS de `resultado_entregue` (degrau 2, condicao
+   (b) do criterio de morte exige julgamento novo na frente de fechamento de julgamento velho).
+3. Teste de regressao em `research/testes/` cobrindo os cinco itens do criterio de morte desta
+   OP, principalmente (a) autor/executor barrados e (c) a ordem so prescrever `resolver`
+   (motivo = "o que mudou no mundo") ou `retirar` (motivo = "por que o achado nao procede").
+4. Reavaliar a 7 dias apos o degrau entrar: contar pareceres `estado: aberta` outra vez com o
+   mesmo metodo desta OP; se nao cair, a hipotese caiu e o degrau e decorativo (item (e) do
+   criterio de morte).
+
+O dono pode reverter esta decisao ou aplicar o conserto ele mesmo / delegar a quem tenha
+alcance sobre `research/governanca/`.

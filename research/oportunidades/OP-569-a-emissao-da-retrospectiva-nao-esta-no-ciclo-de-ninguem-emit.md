@@ -5,14 +5,14 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: nao-classificada
-estado: aberta
+estado: aceita
 origem: revisao adversarial de Z-043, 2026-09-02
 papel_alvo: diretor
 criado_em: 2026-09-02
 medido_em:
   - package.json@efaf2c78a986
   - research/ferramentas/retrospectiva.js@9ce3c6cbed45
-atualizado_em: 2026-09-02
+atualizado_em: 2026-09-03
 ---
 
 # OP-569 — a emissao da retrospectiva nao esta no ciclo de ninguem: --emitir nao e passado por nenhum script, protocolo, papel ou rotina, e por isso o unico canal que transforma medicao em fila nunca dispara
@@ -89,4 +89,21 @@ rodado). Em `research/oportunidades/`: `OP-568` trata da taxonomia e da raiz por
 
 ## Decisão
 
-<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+aceita. Reconferido em 2026-09-03: `package.json` linha 15 continua
+`"research:retrospectiva": "node research/ferramentas/retrospectiva.js"`, sem `--emitir`;
+`grep -rn "emitir" research/governanca/` nao mostra nenhum protocolo, papel ou DEC mandando
+passar a flag — so `zelador.md:76` descreve o residuo (quem cria por codigo hoje e so
+`retrospectiva.js emitir`) como fato, sem ligar nada. O achado segue de pe.
+
+Bloqueio real, nao falta de informacao: a propria OP diz "caro em decisao, e e so isso que a
+torna cara" e lista tres perguntas que so o planejador/dono responde — quem emite, com que
+teto, e o que fazer com `papel_alvo` decorativo (depende de `OP-570`, que este mesmo lote
+processa a seguir). `T-047/bundle/instrucoes.md` **proibe** `--emitir` ao executor com a razao
+escrita ("cria oportunidades, que e escrever na fila"), e emitir sem responder essas perguntas
+e o proprio item (a) do criterio de morte desta OP. Ligar a flag em algum script ou rotina sem
+essa resposta seria eu, executor, tomando a decisao de politica que a OP reserva para outro
+papel — e a saida oposta (remover a flag e o codigo de `emitir`) e igualmente uma decisao de
+descontinuar um canal, nao um bug a consertar.
+
+Nao apliquei nenhuma das duas saidas. Fica para o diretor/planejador decidir, depois de medir
+`OP-570` (dependencia explicita do item (b) do criterio de morte). O dono pode reverter.

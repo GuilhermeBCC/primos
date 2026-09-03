@@ -66,4 +66,15 @@ Buscado em `research/oportunidades/` por `REGISTRY`, `pipe`, `escap` e `coluna`.
 
 ## Decisão
 
-<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+**aceita, 2026-09-03.** Confirmado no disco: as tres linhas (116, 131, 169 de
+`fontes-legadas/brain/REGISTRY.md`) tem exatamente os tokens `q | N_p`, `|Cand_k|` e `|pi-li|`
+sem escape, produzindo 6/7/7 celulas contra as 5 do cabecalho — o defeito descrito procede.
+
+O conserto (escapar os tres `|`) e trivial em si, mas o arquivo alvo esta sob
+`fontes-legadas/`, que e raiz de origem declarada e imutavel por construcao fora do fluxo de
+propriedade do dono (`agente-cientifico.md` §0.1: fase `legado`/`preparada`/`validada` e
+autoritativa em `fontes-legadas/`; `propriedade.md` fixa `hash_legado` do arquivo). Editar
+muda o digest e exige decidir antes — exatamente como a propria OP antecipa em "Custo
+estimado" — se o registro legado e imutavel por construcao ou corrigivel com atualizacao do
+manifesto de propriedade. Essa decisao e do dono, nao de um executor de rotina; nao apliquei
+a edicao.

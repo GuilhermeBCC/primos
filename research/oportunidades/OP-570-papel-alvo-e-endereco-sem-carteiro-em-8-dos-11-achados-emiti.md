@@ -5,14 +5,14 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: nao-classificada
-estado: aberta
+estado: aceita
 origem: revisao adversarial de Z-043, 2026-09-02
 papel_alvo: diretor
 criado_em: 2026-09-02
 medido_em:
   - research/ferramentas/despertar.js@e1bf858d5070
   - research/ferramentas/retrospectiva.js@9ce3c6cbed45
-atualizado_em: 2026-09-02
+atualizado_em: 2026-09-03
 ---
 
 # OP-570 — papel_alvo e endereco sem carteiro em 8 dos 11 achados emitiveis: oportunidadesDaOrdem so e anexada a ordem de tarefa e a escalada, e ordem de planejador ou curador nunca carrega oportunidade
@@ -85,4 +85,22 @@ duplicata.
 
 ## Decisão
 
-<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+aceita. Reconferido `research/ferramentas/despertar.js` em 2026-09-03:
+`oportunidadesDaOrdemComTeto` tem exatamente dois chamadores (linha 762, faixa de escalada com
+papel fixo `diretor`; linha 1105, ordem de tarefa com o papel do degrau) — nenhuma chamada nas
+ordens sem tarefa (diretor-lab, curador, planejador). O achado confere.
+
+Bloqueio real, nao falta de informacao: o proprio custo estimado diz "isso e julgamento de
+fluxo, nao conserto mecanico — por isso e oportunidade e nao item de zeladoria", e o motivo e
+concreto — o predicado de entrega (rotear so `estado: aberta`, ou tambem `aceita`) muda o
+comportamento do sistema inteiro (fila hoje: aberta 6, aceita 122, em_tarefa 22) e interage com
+a deduplicacao de `emitir` que `OP-569` tambem trava por decisao pendente. Escolher o predicado
+sem essa reavaliacao conjunta e exatamente o item (c) do proprio criterio de morte desta OP.
+Alem disso esta OP e pre-requisito declarado de `OP-569` ("`OP-569` fica sem sentido para 8 dos
+11 achados sem isto") — as duas emperram na mesma decisao de politica de fluxo (quem recebe
+oportunidade, quando, e o que a fila espera que ele faca com ela), que cabe ao diretor/
+planejador, nao a este executor.
+
+Nao apliquei o conserto. Fica para o diretor decidir o predicado de entrega junto com `OP-569`
+(mesma revisao adversarial de origem, mesma data, dependencia mutua declarada). O dono pode
+reverter.

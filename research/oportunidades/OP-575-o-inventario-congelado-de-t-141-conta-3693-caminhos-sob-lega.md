@@ -5,11 +5,11 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: divergencia-nao-comparada
-estado: aberta
+estado: aceita
 origem: T-141
 papel_alvo: agente-cientifico
 criado_em: 2026-09-02
-atualizado_em: 2026-09-02
+atualizado_em: 2026-09-03
 ---
 
 # OP-575 — o inventario congelado de T-141 conta 3693 caminhos sob legacy/ e o ls-tree real tem 3695: a contagem da montagem descarta os 2 caminhos que o git entrega entre aspas
@@ -109,4 +109,27 @@ contagem de arvore de git.
 
 ## Decisão
 
-<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+**aceita, 2026-09-03.** Reproduzi as duas medicoes de forma independente antes de decidir:
+
+- `git ls-tree -r --name-only 4dcad5c4... | grep -c '^legacy/'` = 3693,
+  `| grep -c '^"legacy/'` = 2, soma 3695;
+- reparse proprio do corpo agrupado de `arvore-329f324e-pai.txt` (script ad hoc, tratando a
+  aspa de abertura como parte do caminho): total 4884, sob `legacy/` **3695** — bate com o
+  `ls-tree` vivo e com o `3695` que a entrega original de `T-141` publicou. A tabela `##
+  Contagens` do proprio arquivo (linha 42) subconta em 2 por descartar os dois caminhos entre
+  aspas. O achado 2 de `RC-T-141` (que acusa a entrega de "3695 sem lastro" citando a mesma
+  tabela) fica invertido: quem subconta e a tabela, nao a entrega.
+
+Nao apliquei o conserto porque as duas saidas custam mais do que uma edicao de rotina: (1) o
+arquivo fonte tem `sha256` `084d4bbf...` publicado em `manifesto-montagem.md`:547 — corrigir a
+tabela ali reescreveria bytes autenticados, o que o papel `agente-cientifico` §9.1/§6.4 proibe;
+a errata tem de morar FORA da faixa pinada, e a coluna disponivel nesse manifesto
+(`origem_estado`) nao e um campo de nota livre, e o manifesto e artefato semi-automatico da
+propria montagem, nao um lugar seguro para prosa manual; (2) `RC-T-141` e um parecer de merito
+de `revisor-integrador` ainda `aberta`, dentro do fluxo ativo de `T-141` (`resultado_entregue`,
+achado 1 ainda em aberto) — reescrever o achado 2 de outro papel, fora do turno/lease da
+tarefa, extrapola o que um executor de lote de OP deve fazer. A correcao pertence a quem
+continuar `T-141` pelo fluxo normal de `tarefas.js` (devolucao/reentrega ou novo parecer),
+papel `agente-cientifico`/`revisor-integrador` segurando o lease — e e por isso que a propria
+OP ja nomeia `papel_alvo: agente-cientifico`. Nenhum byte de `T-141` foi tocado por esta
+rodada.

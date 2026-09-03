@@ -56,10 +56,13 @@ function conferir() {
   const add = (id, o_que, esperado, obtido) =>
     checks.push({ id, o_que, esperado, obtido, ok: JSON.stringify(esperado) === JSON.stringify(obtido) });
 
-  const caminhos = [...medidor.lerInventario(INV_PAI).caminhos];
-  const sobLegacy = caminhos.filter((c) => c.startsWith("legacy/"));
+  const caminhos = lerInventarioIndependente(INV_PAI);
+  // A aspa de ABERTURA fica no inicio da linha de diretorio, entao o caminho cru comeca com
+  // ela; por isso o filtro de `legacy/` roda sobre o caminho ja limpo, e e assim que os 2
+  // caminhos acentuados aparecem — que e exatamente o que a tabela `Contagens` da fonte perde.
+  const sobLegacy = caminhos.filter((c) => semAspas(c).startsWith("legacy/"));
   const contaCodigo = (lista) => lista.filter((c) => EXT_CODIGO.includes(extensaoDe(c))).length;
-  const semAspa = sobLegacy.map((c) => c.split(ASPA).join(""));
+  const semAspa = sobLegacy.map(semAspas);
 
   // ---- retratacao do achado 2 de RC-T-141: o inventario entrega 3695 sob legacy/, nao 3693.
   add("retratacao-total", "caminhos no inventario do pai", 4884, caminhos.length);

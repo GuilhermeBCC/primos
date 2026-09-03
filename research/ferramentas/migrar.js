@@ -289,10 +289,14 @@ function promoteEntity(options) {
   if (travas.length) {
     throw migrationError("PARECER_BLOQUEANTE_ABERTO", entityId + " tem parecer bloqueante aberto: " + travas.map((t) => t.arquivo).join(", ") + ". Resolva o parecer antes de transferir autoridade.");
   }
-  // Portao 2 vale so para claim: retratacao nao tem `compare-claim`.
-  let comparacao = null;
+  // Portao 2 vale so para claim: retratacao nao tem `compare-claim`. O retorno DIZ que nao se
+  // aplicou em vez de devolver `null`: `propriedade.md` tem 70 linhas `C-`, 13 `R-` e dezenas
+  // fora dos dois (`STV-`, `IPR-`, `CCL-`, `MER-`, `ICG-`), e todas passavam com `comparacao:
+  // null` — o mesmo valor de "comparou e nao havia issue", indistinguivel de "nem comparou"
+  // para quem le o JSON. `aplicavel` esta nas duas pontas para o consumidor ler um campo so.
+  let comparacao = { aplicavel: false, motivo: "portao 2 vale so para C-NNN" };
   if (/^C-[0-9]+$/.test(entityId)) {
-    comparacao = comparePreparedClaim({ projectRoot, claimId: entityId });
+    comparacao = { aplicavel: true, ...comparePreparedClaim({ projectRoot, claimId: entityId }) };
     if (!comparacao.ok) {
       throw migrationError("DOSSIE_DIVERGE", entityId + " diverge do legado e nao pode ser promovido: " + comparacao.issues.join("; ") + ".");
     }
@@ -327,14 +331,22 @@ function promoteEntity(options) {
     throw migrationError("PROMOCAO_INVALIDA", entityId + " promovido deixaria o repositorio invalido e a escrita foi DESFEITA: " + erro.message);
   }
 
+  // NAO desfazer a promocao por historico ausente e deliberado (`validar.js` reporta o par
+  // faltante depois). Ser SILENCIOSO sobre isso nao era: o `catch` vazio devolvia um `ok: true`
+  // identico ao do caminho feliz, sem campo no retorno nem aviso em `stderr`, e quem chamasse
+  // `promote` nao tinha como saber que o historico nao foi gravado.
+  const resultado = { ok: true, entidade: entityId, de: record.fase, para: "migrada", destino, linha: record.line, comparacao, historico: { gravado: true } };
   try {
     appendHistory(ownershipPath, {
       motivo: entityId + ": " + record.fase + " -> migrada, autoridade transferida para " + destino + ". " + motivo,
       tipo: "extensao", papel: ator, origem: "migrar.js promote " + entityId,
     });
-  } catch { /* historico ausente nao desfaz a promocao; validar.js reporta o par faltante */ }
+  } catch (erro) {
+    resultado.historico = { gravado: false, erro: erro.message };
+    process.stderr.write("[HISTORICO_NAO_GRAVADO] " + entityId + " foi promovido, mas appendHistory falhou: " + erro.message + ". A promocao NAO foi desfeita; validar.js reporta o par faltante.\n");
+  }
 
-  return { ok: true, entidade: entityId, de: record.fase, para: "migrada", destino, linha: record.line, comparacao };
+  return resultado;
 }
 
 function comparePreparedClaim(options) {

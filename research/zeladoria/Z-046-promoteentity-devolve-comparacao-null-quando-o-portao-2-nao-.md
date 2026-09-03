@@ -3,9 +3,10 @@ id: Z-046
 tipo_documento: operacao.fila
 estado_documental: ativo
 autoria: Guilherme Farias Lima
-estado: aberta
+estado: resolvida
 alvo: research/ferramentas/migrar.js
 origem: manual
+ator_fechamento: agente-2
 criado_em: 2026-09-03
 atualizado_em: 2026-09-03
 ---

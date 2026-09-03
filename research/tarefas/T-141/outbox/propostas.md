@@ -4,7 +4,7 @@ tipo_documento: investigacao.proposta_trabalho
 estado_documental: em_revisao
 autoria: Guilherme Farias Lima
 criado_em: 2026-09-02
-atualizado_em: 2026-09-02
+atualizado_em: 2026-09-03
 decidido_por: agente-3
 decididas: 3
 ---
@@ -84,3 +84,30 @@ decididas: 3
 - **encaminhada** 1 (tres linhas do REGISTRY tem pipe nao escapado e quebram leitura por indice de coluna): encaminhar por 'node research/ferramentas/oportunidades.js criar --tipo defeito --classe passivo-cientifico'
 - **encaminhada** 2 (`fontes-legadas/` carrega 157 arquivos nao declarados, e o README afirma ser copia das 547): encaminhar por 'node research/ferramentas/oportunidades.js criar --tipo registro --classe divergencia-nao-comparada'
 - **encaminhada** 3 (o REGISTRY nao declara digest de artefato nenhum, e um criterio de morte ja dependeu disso): encaminhar por 'node research/ferramentas/oportunidades.js criar --tipo defeito --classe passivo-cientifico'
+
+## Acrescentada na reentrega de 2026-09-03 (ainda NAO decidida)
+
+### oportunidade: nenhum portao executa o codigo que a outbox publica como regeneravel, e o merito passou sem rodar
+- tipo: defeito
+- classe: residuo-de-conserto
+- papel-alvo: revisor-critico
+- porque: medido no proprio ledger de `T-141`, e o caso e completo de ponta a ponta. A entrega
+  publicava dois comandos sob "Regenerar tudo, da raiz do projeto"; o primeiro abortava com
+  `exit=1` (`TypeError`, `main()` desestruturava `anomalias` de uma chave chamada
+  `anomalias_de_parsing`), e um `.tsv` era publicado com `sha256` e com a frase "foi conferido
+  por regeneracao" sem que existisse programa capaz de gera-lo. A entrega atravessou
+  `resultado_entregue` -> `em_revisao` -> `em_conformidade` com os dois defeitos vivos: o
+  parecer de merito (`RC-T-141`, evento `000009`) declara textualmente "Nao reexecutei
+  medir-artefatos-citados.js", e a devolucao por defeito formal (evento `000010`) registra que
+  aquela foi a PRIMEIRA execucao do programa depois da refatoracao. O portao
+  `CODIGO_SEM_INTERFACE` (`OP-482`) confere que `module.exports` e o guarda `require.main`
+  existem — isto e, que o arquivo tem forma de biblioteca — e NAO confere que ele roda. Ganho
+  concreto: um portao que execute cada `outbox/codigo/*` publicado com o comando que a entrega
+  publica, exigindo `exit=0`, e que recuse artefato de `outbox/tabelas/*` cujo conteudo nenhum
+  comando publicado produza, pega as duas familias antes do parecer e nao depois. Ao nao fazer,
+  "reprodutibilidade publicada" continua sendo uma afirmacao em prosa que nenhum ator e
+  obrigado a testar, e o custo cai na devolucao — que foi o que aconteceu aqui, gastando uma
+  volta inteira de rito.
+- nao_conferi_precedencia: registrado de dentro da etapa 1, onde o bundle e o mundo; nao busquei
+  em `research/oportunidades/` se ja existe achado equivalente, porque isso exigiria reabrir o
+  repositorio. Se houver, esta e duplicata e o revisor deve recusa-la por isso.

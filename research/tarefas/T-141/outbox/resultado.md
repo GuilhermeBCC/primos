@@ -7,7 +7,7 @@ gerado_por: agente-cientifico
 tarefa_id: T-141
 ator: agente-2
 criado_em: 2026-09-02
-atualizado_em: 2026-09-02
+atualizado_em: 2026-09-03
 ---
 
 # RES-T-141 — 53 artefatos de código citados, 2 na árvore, 43 recuperáveis, 8 perdidos — e 20 dos recuperáveis não sabem qual arquivo são
@@ -21,6 +21,12 @@ disparar por construção**, pelo motivo da §7.1 — que é achado, não conven
 A pergunta foi respondida. A medição também derrubou **duas** afirmações que a própria tarefa
 mandou não remedir (§7.2, §7.3) e desenterrou um custo de execução que nenhuma das três opções
 tinha (§4.4): **45% dos artefatos "recuperáveis" não identificam qual arquivo recuperar.**
+
+> **Reentrega de 2026-09-03, depois de devolução por defeito formal** (evento `000010`,
+> `agente-1`). Primeira entrega por `agente-2` em 2026-09-02; conserto e reentrega por
+> `sub-agente-1-q`. **Nenhuma contagem mudou** — os três defeitos eram de reprodutibilidade
+> publicada e de uma afirmação sobre as fontes, não de medição. O que mudou está listado na
+> §1.0, com o comando e o resultado de cada conferência.
 
 ---
 
@@ -54,6 +60,71 @@ na §1.1 — e **só** sobre ela.
 
 ---
 
+## 1.0 O que a reentrega de 2026-09-03 consertou, e o que ela mediu para consertar
+
+A devolução vincula o **defeito demonstrado**, não a redação sugerida (§9.1 do papel).
+Reproduzi os três antes de editar.
+
+**D1 — o comando de regeneração publicado não rodava. Consertado.** Reproduzi:
+`node research/tarefas/T-141/outbox/codigo/medir-artefatos-citados.js` abortava com `exit=1`,
+`TypeError: Cannot read properties of undefined (reading 'length')`, depois de imprimir 9
+linhas (node `v26.7.0`, da raiz do projeto). Causa mecânica: `medir()` devolve a chave
+`anomalias_de_parsing` e `main()` desestruturava `const { anomalias, controles } = saida`, então
+`saida.anomalias` era `undefined`. Conserto de uma linha —
+`const { anomalias_de_parsing: anomalias, controles } = saida;`. Agora sai `exit=0` com 97
+linhas, e a linha que abortava imprime `anomalias de parsing: 3`, que é exatamente o número
+que a §4.1 mede (`C-020`, `C-082`, `C-046`). O defeito vivia em `main()`, fora de `medir()`:
+nenhum número da entrega passava por ali, e é por isso que o ramo `--json` (que retorna antes)
+sempre funcionou.
+
+**D2 — `artefatos-citados.tsv` estava publicado sem gerador. Consertado publicando o
+gerador.** Confirmei o defeito: `main()` só ramificava em `--json`, o ramo sem flag imprime
+texto legível com `padEnd`, e o único `\t` do programa inteiro estava na leitura do inventário
+agrupado — nenhum dos dois comandos publicados produzia o arquivo. Havia duas saídas (publicar
+o gerador, ou retirar o arquivo e a frase que afirmava tê-lo regenerado) e escolhi a primeira,
+porque a **medição** por trás do `.tsv` estava certa: derivei `tabelaTsv(saida)` das colunas do
+arquivo publicado e ela reproduz os bytes existentes **exatamente**, 4.962 bytes e `sha256` LF
+`abfaa7f1911910a19a64b26eada56a7549849819f9441fb20bf4f55cd234aa5a` — o mesmo valor que a §1.1
+já publicava. Retirar o arquivo teria jogado fora uma tabela correta; o que faltava era o
+programa. A frase da §1.1 que afirmava regeneração agora tem comando (`--tsv`) e é conferível.
+
+**D3 — achado 1 de `RC-T-141` (maior, aberta): a §4.4 afirmava bytes diferentes sem medição.
+Consertado, e o conserto é textual.** Está na própria §4.4, com a tabela do que dá para medir
+de dentro do bundle, e no passo 2 da §6.2, rebaixado de portão para verificação barata. Medi a
+explicação rival antes de aceitá-la, e ela se sustenta: dos 20 tokens ambíguos, **18** têm
+exatamente um candidato sob `legacy/brain/propostas_arquivadas/` e o resto fora, **2** não têm
+nenhum (`deep_generic.js`, `np_cm_transition.cpp`) e **0** têm todos dentro. E confirmei que a
+divergência de bytes não era mensurável daqui: o inventário do pai tem **0** ocorrências de
+`sha256`, `md5`, `blob` ou `size`, e as únicas 2 sequências hexadecimais de 40–64 caracteres
+são os SHAs dos commits no cabeçalho. **Todas essas medidas saem do mesmo programa** —
+`outbox/codigo/conferir-reentrega.js`, as sete conferências `4.4-ambiguos`, `4.4-18`, `4.4-2`,
+`4.4-0`, `4.4-quais-2`, `4.4-sem-digest` e `4.4-hex`.
+
+### 1.0.1 Uma divergência com o achado 2 de `RC-T-141`, medida e não silenciada
+
+O achado 2 (menor) acusa a §4.5 de escrever **3.695** sem lastro, apoiado na tabela `Contagens`
+do inventário congelado, que diz **3693**. A devolução avisou para **não** "consertar" a §4.5.
+**Medi por conta própria, de dentro do bundle, e a §4.5 está certa:** parseando
+`bundle/arquivos/research/tarefas/T-141/fontes/arvore-329f324e-pai.txt` com o
+`lerInventario()` exportado por `medir-artefatos-citados.js`, o inventário entrega **4.884** caminhos no total e
+**3.695** sob `legacy/`.
+
+```bash
+node research/tarefas/T-141/outbox/codigo/conferir-reentrega.js   # conferencias 1.0.1-total e 1.0.1-legacy
+# -> OK 1.0.1-total   esperado=4884  obtido=4884
+# -> OK 1.0.1-legacy  esperado=3695  obtido=3695
+```
+
+Quem subconta é a tabela `Contagens` do próprio inventário (linha 42), que perde os **2**
+caminhos que o `git` entrega entre aspas por terem `ção` acentuado no basename — os dois
+`autocorrelação_longo_alcance.cpp`, escapados em octal. Os dois caminhos **estão** no
+inventário — a conferência `1.0.1-aspas` do mesmo programa os conta, e dá **2**;
+`lerInventario()` os lê porque descarta a aspa de abertura da linha de diretório.
+Isso é defeito de **fonte** do bundle, não da outbox, e por isso a devolução não o alcança:
+está registrado como `OP-575` e eu não o toco. **Nada da §4.5 foi alterado nesta reentrega.**
+
+---
+
 ## 1. Como a medição foi feita, e qual é exatamente o denominador
 
 ### 1.1 Fontes, todas congeladas no bundle
@@ -72,26 +143,44 @@ repositório: a etapa 1 usou o bundle e só o bundle.
 Regenerar tudo, da raiz do projeto:
 
 ```bash
-node research/tarefas/T-141/outbox/codigo/medir-artefatos-citados.js
-node research/tarefas/T-141/outbox/codigo/medir-artefatos-citados.js --json
+cd <raiz do projeto>
+node research/tarefas/T-141/outbox/codigo/medir-artefatos-citados.js            # relatorio legivel, exit=0, 97 linhas
+node research/tarefas/T-141/outbox/codigo/medir-artefatos-citados.js --json > research/tarefas/T-141/outbox/tabelas/medicao-artefatos.json
+node research/tarefas/T-141/outbox/codigo/medir-artefatos-citados.js --tsv  > research/tarefas/T-141/outbox/tabelas/artefatos-citados.tsv
+node research/tarefas/T-141/outbox/codigo/conferir-reentrega.js               # 16 conferencias, exit=0
 ```
+
+**Os quatro comandos foram executados nesta reentrega** (node `v26.7.0`): o primeiro sai `exit=0`
+(era o defeito D1, §1.0); `--json` e `--tsv` reproduzem os dois arquivos publicados **byte a
+byte**, com os `sha256` LF da tabela abaixo. A flag `--tsv` **é nova nesta reentrega** — o
+arquivo existia sem gerador (defeito D2, §1.0). O quarto comando também é novo: ele é o
+programa que produz os números novos da reentrega, descrito na §1.2.
 
 O script separa `medir()` de `main()` e exporta a interface (`medir`, `cells`, `evidenciaDe`,
 `resolver`, `lerInventario`, …) sob `module.exports`, com o `main` guardado por
 `require.main === module` — o portão `CODIGO_SEM_INTERFACE` (`OP-482`), que barrou a primeira
 tentativa de entrega desta rodada. Quem consumir esta medição numa tarefa seguinte importa
-`medir` sem recopiar o parser. A refatoração foi conferida por regeneração: o `.json` e o
-`.tsv` saíram **byte a byte idênticos** (mesmos `sha256` abaixo, antes e depois), então ela não
-tocou em número nenhum.
+`medir` (ou `tabelaTsv`) sem recopiar o parser. A regeneração foi **conferida por execução**,
+e não por afirmação: os comandos acima rodaram nesta reentrega e o `.json` e o `.tsv` saíram
+byte a byte idênticos aos publicados. A entrega anterior afirmava exatamente isso sobre o
+`.tsv` **sem ter programa que o gerasse** — era o defeito D2, e o gerador que faltava está
+agora em `tabelaTsv()`, exportado.
 
 `sha256` dos artefatos desta entrega, sobre os bytes **normalizados para LF** (política
 `* text=auto eol=lf` de `.gitattributes`; o valor confere com o que um checkout limpo entrega):
 
 | arquivo | bytes LF | `sha256` (LF) |
 |---|--:|---|
-| `outbox/codigo/medir-artefatos-citados.js` | 17.314 | `329cfa3ccfd7b87d07b21ca13f47fdcc3dbed7cfcd00bd8e0a8b35afa56ea478` |
+| `outbox/codigo/medir-artefatos-citados.js` | 18.672 | `5b394bb13b1e4ccdf8c2a907ff616db19c1added90aab8b6bca94ed184b2dbaa` |
+| `outbox/codigo/conferir-reentrega.js` | 6.723 | `3861490a2193c653893fb61c01343b2089f3ab539003d96c7cf6808c7c0285f7` |
 | `outbox/tabelas/medicao-artefatos.json` | 61.575 | `0b5c81a75196e0774030cf9de7aa41c76beb1cfdb855556b9cdcf8dc3764c845` |
 | `outbox/tabelas/artefatos-citados.tsv` | 4.962 | `abfaa7f1911910a19a64b26eada56a7549849819f9441fb20bf4f55cd234aa5a` |
+
+O `sha256` do `.js` **foi republicado** nesta reentrega: os consertos D1 e D2 mexem nos bytes do
+programa. O valor da entrega anterior era `329cfa3c…` sobre 17.314 bytes, e está aqui para que
+a substituição seja rastreável, não silenciosa. Os dois digests de **dados**
+(`medicao-artefatos.json`, `artefatos-citados.tsv`) são os mesmos de antes, e é isso que
+sustenta que nenhum número mudou.
 
 Bundle conferido no aceite (§1 do papel): **44 de 44** fontes congeladas com `frozen_sha256`
 idêntico ao recalculado; `contexto.md` e `tarefa.md` batem com `contexto_sha256` e
@@ -103,7 +192,26 @@ e, no de hoje, também `.git/`, `node_modules/` e `.claude/worktrees/`. A leitur
 **"existe hoje fora do ledger operacional"**, nunca "existe hoje". A §7.4 mede o que essa
 diferença custa, porque ela é a explicação de uma divergência com `T-139`.
 
-### 1.2 O controle da exclusão, re-executado com a regex desta medição
+### 1.2 `conferir-reentrega.js` — o programa que confere os números novos
+
+A §6 do papel exige que todo número cite o programa que o produziu. Os números que a reentrega
+**acrescentou** (a tabela da §4.4, a recontagem da §1.0.1, a igualdade byte a byte dos dois
+artefatos de dados e as duas conferências de D1) saem de
+`outbox/codigo/conferir-reentrega.js`. Ele lê **só** `bundle/arquivos/` e a própria outbox, não
+roda `git`, e sai `exit=0` apenas se as **16** conferências passarem — `exit=1` se qualquer uma
+falhar, para que um número que deixe de valer apareça como falha e não como prosa envelhecida.
+Resultado desta reentrega: **16 de 16**.
+
+**Por que um script e não um `node -e` colado aqui, e isto é achado desta rodada:** a primeira
+tentativa de publicar a recontagem da §1.0.1 como one-liner usou continuação de linha, e a
+barra invertida atravessou o shell e chegou ao `node` **dentro** do JavaScript:
+`SyntaxError: Invalid or unexpected token — Expected unicode escape`, `exit=1`. É exatamente a
+classe de defeito que a §0.2 do papel manda evitar (*"uma barra perdida por escape muda a
+consulta sem produzir erro"*) — aqui produziu erro, e por isso foi pego antes de ir para a
+entrega, mas o comando publicado teria sido um comando que não roda. Registrado no cabeçalho
+do próprio script.
+
+### 1.3 O controle da exclusão, re-executado com a regex desta medição
 
 A montagem registrou que **0 dos 58** caminhos que ela extraiu caem sob os cinco prefixos
 excluídos, e avisou: *"se o executor achar citação com outra extensão, o controle não a
@@ -339,9 +447,41 @@ v58_kangaroo_glv.cu                   (C-065)  ->  3 candidatos
     legacy/engenharia/bitcoin_puzzle/puzzle135/v58_kangaroo_glv.cu
 ```
 
-Um deles é uma proposta **arquivada**; o outro, o código em uso. Recuperar o errado produz
-exatamente o desfecho que o ramo (a) do critério de morte descreve: *"a célula passaria a
-apontar para um arquivo que parece o certo"*.
+**O que está medido, e o que não está — corrigido na reentrega de 2026-09-03 (achado 1 de
+`RC-T-141`, severidade maior).** A versão anterior desta seção escrevia *"um deles é uma
+proposta arquivada; o outro, o código em uso"*, o que afirma **bytes diferentes** entre os
+candidatos. Essa afirmação não tinha medição atrás e **não era mensurável de dentro do
+bundle**: o inventário do pai foi congelado por `git ls-tree -r --name-only` (o comando está
+no cabeçalho de `fontes/arvore-329f324e-pai.txt`), isto é, 4.884 **nomes** e zero informação
+de conteúdo. Remedi o que dava para medir:
+
+| medida, sobre os 20 tokens ambíguos | valor |
+|---|--:|
+| exatamente **1** candidato sob `legacy/brain/propostas_arquivadas/` e o resto fora | **18** |
+| **nenhum** candidato sob `legacy/brain/propostas_arquivadas/` | **2** (`deep_generic.js`, `np_cm_transition.cpp`) |
+| todos os candidatos sob `legacy/brain/propostas_arquivadas/` | 0 |
+| sequências hexadecimais de 40–64 caracteres no inventário do pai | **2**, e as duas são os SHAs dos commits no cabeçalho |
+| ocorrências de `sha256`, `md5`, `blob` ou `size` no inventário do pai | **0** |
+
+Programa que gera as cinco linhas: `outbox/codigo/conferir-reentrega.js` (§1.2), conferências
+`4.4-*` (sete no total: as cinco linhas, mais o denominador de 20 e a lista dos 2). Denominador: os **20** tokens de código ausentes hoje, presentes no pai e com mais de
+um candidato de basename no inventário do pai — a mesma população que a tabela acima conta.
+
+**A explicação rival não está excluída e é mais barata:** arquivar é copiar, e em 18 dos 20 o
+padrão é exatamente um candidato dentro de `propostas_arquivadas/` e o resto fora. Se forem
+cópias, a ambiguidade é **nominal** — dois nomes, um conteúdo — e recuperar "o errado" traz os
+mesmos bytes. A §4.2 desta mesma entrega aceita duplicação-como-cópia quando mede os cinco
+arquivos de `fontes-legadas/`, e coerência exige aceitá-la aqui também. Nos outros **2** a
+história "arquivada × em uso" não se sustenta nem nominalmente: nenhum dos candidatos está sob
+`propostas_arquivadas/`.
+
+**O que sobrevive, e é o que a decisão usa:** a célula `Evidência` nomeia só o basename, e o
+commit contém 2 ou 3 arquivos com esse nome — logo **a célula não identifica um arquivo**, e
+qual deles produziu a evidência **não está registrado**. Isso é contagem de nomes, medida no
+inventário, e não depende do conteúdo. O que **não** sobrevive é a inferência de que recuperar
+por basename traria bytes diferentes: para isso o ramo (a) do critério de morte teria de
+disparar, e decidir se ele dispara exige comparar blobs no commit — `git`, fora da etapa 1.
+**Fica declarado como indeciso**, não como medido.
 
 Isto não é hipótese: `README.md` §4.2 de `fontes-legadas/` **já mediu a mesma doença** noutro
 documento — *"os links do próprio README já estão quebrados hoje, antes de qualquer exclusão…
@@ -390,7 +530,12 @@ de escrever.
 > ⚠️ **Caminho não decidido:** esta célula nomeia só o basename, e `<SHA>` contém **N** arquivos
 > com esse nome (`<caminho 1>`, `<caminho 2>`…). Qual deles produziu esta evidência **não está
 > registrado** (medido em `T-141`). Enquanto não for decidido, a célula não identifica um
-> artefato: recuperar por basename pode trazer bytes diferentes dos que a medição usou. ``
+> artefato. ``
+
+O modelo 2 afirma **só** o que está medido — a célula nomeia um basename com N candidatos, e
+qual deles produziu a evidência não está registrado. Ele **não** afirma que os candidatos
+guardam bytes diferentes: a §4.4 declara isso indeciso. Se o teste de blobs do passo 2 da §6.2
+mostrar que os candidatos são cópias, estes 20 passam a comportar o **modelo 1** e o aviso sai.
 
 **Modelo 3 — irrecuperável (8 arquivos, 7 claims).**
 
@@ -450,9 +595,18 @@ legível e verificável por qualquer terceiro contra o `REGISTRY`.
 1. **Aplicar o modelo 3 da §5 aos 8 irrecuperáveis, agora.** Não dependem de decisão nenhuma:
    nenhuma opção os alcança, e hoje 7 claims afirmam evidência que não existe em rota alguma.
    É o ramo (c) do critério de morte na sua forma mais crua;
-2. **Desambiguar os 20 antes de recuperar qualquer coisa.** É trabalho por claim, não de
-   arquitetura, e sem ele o ramo (a) do critério de morte dispara na tarefa que executar a
-   recuperação. Enquanto não estiver feito, esses 20 recebem o **modelo 2**;
+2. **Antes de recuperar os 20 ambíguos, compare os blobs dos candidatos — verificação barata,
+   não portão.** Rebaixado na reentrega de 2026-09-03 (achado 1 de `RC-T-141`): a versão
+   anterior deste passo dizia que sem desambiguar *"o ramo (a) do critério de morte dispara"*,
+   e isso pressupõe bytes divergentes, que a §4.4 agora declara **não medido e não mensurável
+   de dentro do bundle**. O teste que decide é uma linha por token —
+   `git rev-parse <SHA>:<caminho 1>` contra `<caminho 2>`, comparando os hashes de blob que o
+   próprio git já guarda — e ele reduz os 20 a dois casos: **blobs iguais**, e aí a ambiguidade
+   é nominal, qualquer candidato serve e o **modelo 1** basta; **blobs diferentes**, e aí a
+   desambiguação é obrigatória por claim e vale o **modelo 2**. Enquanto o teste não rodar, o
+   modelo 2 é a escrita conservadora — ele afirma o que está medido (a célula não identifica um
+   arquivo) e não afirma divergência de conteúdo. **Não trate este passo como pré-requisito de
+   arquitetura**: 20 chamadas de `git rev-parse` custam segundos e podem esvaziá-lo inteiro;
 3. **Recuperar os 24 de caminho único** — mas só **depois** de `T-136` fechar, porque cada linha
    carrega `origem_legada`/`hash_legado` e o portão está em decisão paralela. O item 4 da própria
    tarefa já proíbe executar aqui;
@@ -498,7 +652,7 @@ ato — porque o registro não tem o que conferir. Está na recomendação §6.2
 ### 7.2 Ramo (b) — DECISÃO SEM NÚMERO: **não disparou**
 
 As três contagens estão na §2 com lista de IDs, denominador declarado (§1.1), controle
-re-executado (§1.2) e script regenerável. A recomendação da §6 é sustentada por elas — 37×,
+re-executado (§1.3) e script regenerável. A recomendação da §6 é sustentada por elas — 37×,
 2,7%, 47 claims, 10 pareceres, 20 ambíguos — e não por preferência.
 
 ### 7.3 Ramo (c) — DEIXAR A CÉLULA MENTINDO: **não disparou**
@@ -554,6 +708,16 @@ como recuperável e não como existente.
 - **Resolução por basename é mais fraca que por caminho**, e a §4.4 mede exatamente quanto:
   20 dos 44 são ambíguos. Os 24 "únicos" são únicos **neste inventário**, que exclui cinco
   prefixos — um homônimo sob `research/tarefas/` não apareceria;
+- **Se os candidatos homônimos guardam bytes iguais ou diferentes está INDECISO**, e é o limite
+  mais consequente desta entrega (achado 1 de `RC-T-141`, consertado na reentrega de
+  2026-09-03). O inventário do pai é `--name-only`: 4.884 nomes, **0** ocorrências de `sha256`,
+  `md5`, `blob` ou `size`. Medir a divergência exige comparar blobs no commit, isto é `git`, que
+  a etapa 1 não roda. A entrega anterior afirmava a divergência (*"um é proposta arquivada, o
+  outro o código em uso"*) **sem essa medição**, e a afirmação foi retirada. A rival — arquivar
+  é copiar, logo são cópias e a ambiguidade é nominal — **não está excluída** e é compatível com
+  o padrão medido (18 dos 20 com um candidato sob `propostas_arquivadas/` e o resto fora). O
+  teste que decide custa 20 chamadas de `git rev-parse` e está no passo 2 da §6.2. Se a rival
+  vencer, os 20 passam do modelo 2 para o modelo 1 e o aviso sai de 20 células;
 - **`.claude/worktrees/` está fora do inventário de hoje** (11.015 arquivos). Um artefato que
   existisse **só** lá contaria como ausente aqui. Worktree é cópia de trabalho, não árvore
   canônica, mas o limite é real e não medido;

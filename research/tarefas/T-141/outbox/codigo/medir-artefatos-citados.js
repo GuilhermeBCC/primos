@@ -6,7 +6,7 @@
 // (iii) quantos sao recuperaveis da arvore de `329f324e^` (4dcad5c430476578a5aa6779f8776a7ff8592e62)
 //
 // Le SOMENTE bundle/arquivos/. Nao roda git, nao abre o repositorio.
-// Uso: node outbox/codigo/medir-artefatos-citados.js [--json]
+// Uso: node outbox/codigo/medir-artefatos-citados.js [--json|--tsv]
 
 const fs = require("fs");
 const path = require("path");
@@ -339,15 +339,48 @@ function medir() {
   return saida;
 }
 
+// ---------------------------------------------------------------- tabela TSV
+// Gerador da tabela por artefato publicada em outbox/tabelas/artefatos-citados.tsv.
+// Ela existia so como arquivo, sem programa que a produzisse (defeito D2 da devolucao
+// de 2026-09-03, evento 000010): main() ramificava apenas em --json, e o ramo sem flag
+// imprime texto legivel com padEnd, nao TSV. Este gerador reproduz os mesmos bytes ja
+// publicados: sha256 LF abfaa7f1911910a19a64b26eada56a7549849819f9441fb20bf4f55cd234aa5a.
+// Uma linha por TOKEN citado (65), na mesma ordem de `saida.artefatos`
+// (token.localeCompare); separador de linha LF; `claims` separados por espaco.
+const COLUNAS_TSV = ["token", "ext", "classe", "situacao", "modo_hoje", "modo_pai", "claims"];
+
+function tabelaTsv(saida) {
+  const linhas = [COLUNAS_TSV.join("\t")];
+  for (const a of saida.artefatos) {
+    linhas.push(
+      [
+        a.token,
+        a.ext,
+        a.codigo ? "codigo" : "documento",
+        a.hoje ? "existe_hoje" : a.pai ? "recuperavel_do_pai" : "irrecuperavel",
+        a.hoje ? a.hoje.modo : "-",
+        a.pai ? a.pai.modo : "-",
+        a.claims.join(" "),
+      ].join("\t")
+    );
+  }
+  return linhas.join("\n") + "\n";
+}
+
 // ---------------------------------------------------------------- main
 function main(argv = process.argv.slice(2)) {
   const saida = medir();
-  const { anomalias, controles } = saida;
+  const { anomalias_de_parsing: anomalias, controles } = saida;
   const todos = saida.artefatos;
   const codigo = todos.filter((a) => a.codigo);
 
   if (argv.includes("--json")) {
     process.stdout.write(JSON.stringify(saida, null, 2) + "\n");
+    return saida;
+  }
+
+  if (argv.includes("--tsv")) {
+    process.stdout.write(tabelaTsv(saida));
     return saida;
   }
 
@@ -398,4 +431,4 @@ function main(argv = process.argv.slice(2)) {
 
 if (require.main === module) main();
 
-module.exports = { medir, main, cells, evidenciaDe, extrairCitacoes, lerInventario, resolver, unescapedPipePositions, EXT_CODIGO, CONTROLES };
+module.exports = { medir, main, tabelaTsv, cells, evidenciaDe, extrairCitacoes, lerInventario, resolver, unescapedPipePositions, EXT_CODIGO, CONTROLES };

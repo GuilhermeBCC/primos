@@ -12,7 +12,7 @@ atualizado_em: 2026-09-03
 **Gerado por** `node research/ferramentas/oportunidades.js fila`. Não editar à mão:
 divergência entre esta projeção e os documentos é defeito da projeção.
 
-Total: 576.
+Total: 578.
 
 A coluna **evidência** compara os digests de `medido_em` com os arquivos no disco de
 hoje: `ok` = intacta, `movida` = o que a oportunidade mediu mudou depois de ela ser
@@ -27,6 +27,8 @@ não aferível por declaração. `movida` bloqueia a triagem até alguém reler 
 | OP-522 | `pesquisa` | aberta | — | T-123 | 2026-08-31 | [[research/oportunidades/OP-522-ninguem-contou-quantos-pares-grade-w-tem-medianan-exatamente]] |
 | OP-576 | `defeito` | aberta | — | T-089 (etapa 0 de agente-cientifico, montagem parada em 2026-09-03) | 2026-09-03 | [[research/oportunidades/OP-576-a-exclusao-de-legacy-levou-1504-dos-1509-arquivos-de-codigo-]] |
 | OP-578 | `defeito` | aberta | — | T-141 (rito, revisor-integrador agente-1, ao atestar conformidade) | 2026-09-03 | [[research/oportunidades/OP-578-os-dois-achados-menores-de-rc-t-141-r2-ficam-abertos-com-t-1]] |
+| OP-579 | `defeito` | aberta | — | RC-T-128 achado 2, reverificado por agente-1 em 2026-09-03 | 2026-09-03 | [[research/oportunidades/OP-579-o-portao-2-de-migrar-js-promote-dossie-diverge-tem-cobertura]] |
+| OP-580 | `defeito` | aberta | — | RC-T-128 achado 3, reverificado por agente-1 em 2026-09-03 | 2026-09-03 | [[research/oportunidades/OP-580-bloqueios-indexa-parecer-por-igualdade-exata-de-alvo-e-ignor]] |
 
 ## Aceitas
 

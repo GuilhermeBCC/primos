@@ -11,12 +11,12 @@ atualizado_em: 2026-09-03
 
 > Projecao regeneravel por `node research/ferramentas/zeladoria.js fila`. Nao edite.
 
-**Abertas: 0.** Esta fila termina toda rodada em zero — ver
+**Abertas: 1.** Esta fila termina toda rodada em zero — ver
 [[research/governanca/papeis/zelador.md]].
 
 | item | alvo do conserto | titulo |
 |---|---|---|
-| — | — | *fila zerada* |
+| Z-046 | `research/ferramentas/migrar.js` | promoteEntity devolve comparacao: null quando o portao 2 nao se aplica (toda entidade fora de ^C-[0-9]+$: STV-, IPR-, CCL-, MER-, ICG-) e engole falha de appendHistory em catch vazio, sem campo no retorno nem aviso em stderr |
 
 ## Fechadas: 45
 

@@ -6,10 +6,10 @@ autoria: Guilherme Farias Lima
 alvo_entidade: T-128
 ator: agente-3
 severidade: bloqueante
-estado: aberta
+estado: resolvida
 origem: revisao critica avulsa
 criado_em: 2026-08-31
-atualizado_em: 2026-08-31
+atualizado_em: 2026-09-03T15:10:11-03:00
 ---
 
 # RC-T-128 — a guarda pos-escrita nunca dispara: validateResearch RETORNA o veredito e promoteEntity descarta o retorno, entao promocao que invalida o repositorio nao e desfeita

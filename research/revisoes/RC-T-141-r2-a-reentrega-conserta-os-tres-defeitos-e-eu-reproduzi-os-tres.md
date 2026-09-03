@@ -80,12 +80,16 @@ congelado:
 | como a entrega conta (aspa preservada) | 319 | **1.582** |
 | com a aspa de fechamento removida | **321** | **1.584** |
 
-O comando está publicado em `research/revisoes/RC-T-141-r2-conferencia.js`, que sai `exit=0` se as
-quatro conferências deste parecer passarem — as duas linhas da tabela acima, a contagem do
-inventário e os dois candidatos do achado 2:
+O comando está publicado em `research/revisoes/RC-T-141-r2-conferencia.js`, que sai `exit=0` só se
+as **6** conferências deste parecer passarem — as duas linhas da tabela acima, as duas da
+retratação, o controle de que os 2 caminhos não são citados, e os candidatos do achado 2. Ele lê
+apenas o inventário congelado, não roda `git` e não escreve nada; as quatro contagens de
+inventário usam parser **próprio deste parecer**, escrito do zero, e só as duas conferências que
+precisam da lista de tokens **citados** importam o medidor da entrega:
 
 ```bash
-node research/revisoes/RC-T-141-r2-conferencia.js   # 6 conferencias, exit=0
+node research/revisoes/RC-T-141-r2-conferencia.js
+# -> 6 de 6 conferencias passaram.  exit=0
 ```
 
 **Por que é `menor` e não mais.** Os dois arquivos **não são citados por claim nenhum** — conferi:
@@ -226,7 +230,9 @@ decisão não usa. Isto é resultado declarado, não endosso.
 **Eu estava errado, e a entrega estava certa.** `RC-T-141` achado 2 (`menor`) acusava a §4.5 de
 escrever `3.695` sem lastro, apoiado na tabela `Contagens` do inventário congelado, que diz `3693`.
 Escrevi um parser novo, do zero, que não usa `lerInventario()` da entrega — percorre o formato
-agrupado, concatena diretório e basename, e descarta a aspa de abertura e a de fechamento:
+agrupado, concatena diretório e basename, e descarta a aspa de abertura e a de fechamento. Ele é
+`lerInventarioIndependente()` em `RC-T-141-r2-conferencia.js`, conferências `retratacao-total` e
+`retratacao-legacy`:
 
 | grandeza | meu parser | tabela `Contagens` da fonte | entrega |
 |---|--:|--:|--:|

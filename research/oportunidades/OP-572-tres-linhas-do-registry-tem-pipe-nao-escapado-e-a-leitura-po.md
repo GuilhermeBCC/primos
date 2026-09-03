@@ -5,11 +5,11 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: passivo-cientifico
-estado: aberta
+estado: aceita
 origem: T-141
 papel_alvo: revisor-critico
 criado_em: 2026-09-02
-atualizado_em: 2026-09-02
+atualizado_em: 2026-09-03
 ---
 
 # OP-572 — tres linhas do REGISTRY tem pipe nao escapado e a leitura por indice de coluna perde src/e2e_excess_multiscale.js inteiro

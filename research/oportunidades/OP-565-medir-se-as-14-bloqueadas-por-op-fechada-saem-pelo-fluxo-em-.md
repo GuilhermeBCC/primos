@@ -5,10 +5,10 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: registro
 classe_defeito: nao-classificada
-estado: aberta
+estado: aceita
 origem: proposta 1 do executor de T-146, confirmada por sub-auditoria-critico em 2026-09-01
 criado_em: 2026-09-01
-atualizado_em: 2026-09-01
+atualizado_em: 2026-09-03
 ---
 
 # OP-565 — medir se as 14 bloqueadas por OP fechada saem pelo fluxo em 7 dias depois do conserto de T-146
@@ -51,4 +51,15 @@ encerrada. Nenhuma mede se as bloqueadas saem depois do conserto.
 
 ## Decisão
 
-<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+aceita. Bloqueio real e temporal, nao de escopo: T-146 integrou em
+2026-09-01T20:51:44.643Z (`research/tarefas/T-146/tarefa.md`, `atualizado_em`); hoje e
+2026-09-03, dois dias depois. O proprio criterio de morte desta OP (item b) declara que medir
+antes de 7 dias corridos apos a integracao FALHA a tarefa derivada. Nao ha o que consertar
+agora: o script so pode ser escrito e rodado com dado valido a partir de 2026-09-08T20:51:44Z
+(7 dias corridos apos a integracao). Conferido em 2026-09-03: nenhuma das 14 tarefas da linha
+de base (T-066, T-076, T-077, T-078, T-082, T-092, T-100, T-104, T-112, T-124, T-126, T-128,
+T-135, T-138) tem evento de saida de `bloqueada` por ator de rotina desde a integracao (checado
+manualmente nos eventos de cada tarefa), mas essa contagem parcial nao vale como resposta —
+fica registrada aqui so como nota, nao como medicao valida. Reabrir/retomar a partir de
+2026-09-08 para rodar o script descrito em "Custo estimado" com o prazo cumprido. O dono pode
+reverter.

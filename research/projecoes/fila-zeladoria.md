@@ -11,14 +11,14 @@ atualizado_em: 2026-09-03
 
 > Projecao regeneravel por `node research/ferramentas/zeladoria.js fila`. Nao edite.
 
-**Abertas: 1.** Esta fila termina toda rodada em zero — ver
+**Abertas: 0.** Esta fila termina toda rodada em zero — ver
 [[research/governanca/papeis/zelador.md]].
 
 | item | alvo do conserto | titulo |
 |---|---|---|
-| Z-048 | `retrospectiva.js` | fechar RC-T-072 por roteamento inverte a precondicao escrita em retrospectiva.js:100, que nomeia o parecer por ID e usa o mesmo verbo 'resolver': o remedio (b) de OP-582 e prosa no motivo e nao alcanca quem le o codigo |
+| — | — | *fila zerada* |
 
-## Fechadas: 47
+## Fechadas: 48
 
 Ficam listadas para que `promovida` sem oportunidade seja visivel — ver `F6`.
 
@@ -71,3 +71,4 @@ Ficam listadas para que `promovida` sem oportunidade seja visivel — ver `F6`.
 | Z-045 | resolvida | — |
 | Z-046 | resolvida | — |
 | Z-047 | promovida | `OP-581` |
+| Z-048 | resolvida | — |

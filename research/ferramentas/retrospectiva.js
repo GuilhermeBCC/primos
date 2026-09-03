@@ -97,13 +97,21 @@ const LIMIARES = {
   // razao medida para troca-lo, e nao por ter passado em validacao fora da amostra.
   // Medido em T-072 (dentro da amostra) e em T-106 (tentativa fora da amostra, RES-T-106).
   //
-  // NAO RECALIBRAR W sem antes resolver RC-T-072 achado 1 (OP-371/OP-408): `W` e a FORMA da
-  // grandeza recente (media x mediana) sao uma decisao so, e nao duas. Medido em RES-T-106
-  // §8.2 e reproduzido por `agente-1` em RC-T-106 (`outbox/codigo/replay.js`, grade de 20 a
-  // 24/ago): as duas formas ORDENAM os sete `W` candidatos de jeito OPOSTO — a media (forma
-  // publicada) tem maximo interior em `W=3d` (`9,1x`); a mediana (forma que o achado 1 propoe)
-  // e monotona crescente ate `W=7d` (`102x`). Calibrar `W` enquanto a forma da grandeza esta
-  // contestada mede a escolha de forma, nao o fluxo (`OP-373`).
+  // NAO RECALIBRAR W enquanto OP-371 nao estiver encerrada (ela transporta para fora da pasta
+  // de T-072 o achado 1 de RC-T-072; OP-408 e o achado concorrente do mesmo bundle): `W` e a
+  // FORMA da grandeza recente (media x mediana) sao uma decisao so, e nao duas. Medido em
+  // RES-T-106 §8.2 e reproduzido por `agente-1` em RC-T-106 (`outbox/codigo/replay.js`, grade
+  // de 20 a 24/ago): as duas formas ORDENAM os sete `W` candidatos de jeito OPOSTO — a media
+  // (forma publicada) tem maximo interior em `W=3d` (`9,1x`); a mediana (forma que o achado 1
+  // propoe) e monotona crescente ate `W=7d` (`102x`). Calibrar `W` enquanto a forma da
+  // grandeza esta contestada mede a escolha de forma, nao o fluxo (`OP-373`).
+  // Z-048, 2026-09-03: esta precondicao era gatilhada pelo ESTADO DO PARECER — dizia "sem
+  // antes resolver RC-T-072", o mesmo verbo do comando `revisao-critica.js resolver`. Fechar
+  // a faixa 7 por roteamento (remedio (b) de OP-582: `resolver` com motivo que declara o
+  // achado vivo) poria `RC-T-072` em `resolvida` e a linha leria como CUMPRIDA sem nada ter
+  // sido consertado; o motivo do fechamento fica no historico do parecer, e quem chega aqui
+  // checa o `estado:` e segue. O estado da OPORTUNIDADE que carrega o achado sobrevive a
+  // qualquer fechamento da faixa 7, entao e ele o gatilho.
   janelaRecenteDias: 2,
   // Gatilho por RAZAO, e nao por hora absoluta: quantas vezes a espera recente supera a
   // cumulativa do mesmo estado. Razao e livre de escala, entao nao precisa ser reajustada

@@ -3,9 +3,10 @@ id: Z-048
 tipo_documento: operacao.fila
 estado_documental: ativo
 autoria: Guilherme Farias Lima
-estado: aberta
+estado: resolvida
 alvo: retrospectiva.js
 origem: T-072 / RC-T-072, faixa 7 servida a agente-2 em 2026-09-03
+ator_fechamento: agente-3
 criado_em: 2026-09-03
 atualizado_em: 2026-09-03
 ---

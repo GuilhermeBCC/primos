@@ -6,8 +6,15 @@
 // prosa repetiria o defeito que a reentrega de T-141 ja documentou (uma continuacao de linha
 // chegou ao node com a barra invertida dentro do JS).
 //
-// Le SOMENTE o inventario congelado em research/tarefas/T-141/fontes/ e importa o parser
-// publicado pela entrega. Nao roda git, nao escreve nada.
+// Le SOMENTE o inventario congelado em research/tarefas/T-141/fontes/. Nao roda git, nao
+// escreve nada.
+//
+// As contagens de inventario (retratacao-* e achado1-*) usam `lerInventarioIndependente()`
+// abaixo, escrito do zero para este parecer: percorre o formato agrupado, concatena diretorio
+// com basename e descarta a aspa de abertura E a de fechamento. Ele NAO chama o parser da
+// entrega, para que a conferencia seja independente e nao consistencia interna. O medidor da
+// entrega e importado so nas duas conferencias que precisam da lista de tokens CITADOS
+// (achado1-nao-citado e achado2-desambigua), que e objeto da entrega e nao do parecer.
 //
 // Uso: node research/revisoes/RC-T-141-r2-conferencia.js [--json]
 // exit=0 se TODAS as conferencias passarem; exit=1 se qualquer uma falhar.
@@ -21,6 +28,27 @@ const MEDIDOR = path.join(RAIZ, "research/tarefas/T-141/outbox/codigo/medir-arte
 const ASPA = String.fromCharCode(34);
 const EXT_CODIGO = ["py", "js", "cpp", "c", "cu", "sh", "h"];
 const extensaoDe = (c) => c.slice(c.lastIndexOf(".") + 1);
+
+// Parser proprio deste parecer, sem nenhuma linha da entrega. Formato do inventario, declarado
+// na secao `## Formato` do proprio arquivo: uma linha `caminho/do/diretorio/` seguida das linhas
+// de arquivo indentadas com TAB; o caminho completo e a concatenacao das duas. O `git` entrega
+// entre aspas o caminho com caractere nao-ASCII, e a aspa de fechamento vem colada no basename.
+function lerInventarioIndependente(arquivo) {
+  const linhas = require("fs").readFileSync(arquivo, "utf8").replace(/\r\n/g, "\n").split("\n");
+  const inicio = linhas.findIndex((l) => l.trim() === "## Inventario");
+  if (inicio < 0) throw new Error("secao '## Inventario' nao encontrada em " + arquivo);
+  const caminhos = [];
+  let dir = null;
+  for (let i = inicio + 1; i < linhas.length; i++) {
+    const l = linhas[i];
+    if (l === "") continue;
+    if (l.startsWith("\t")) caminhos.push(dir + l.slice(1));
+    else dir = l;
+  }
+  return caminhos;
+}
+
+const semAspas = (c) => c.split(ASPA).join("");
 
 function conferir() {
   const medidor = require(MEDIDOR);

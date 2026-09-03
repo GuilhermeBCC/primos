@@ -11,14 +11,14 @@ atualizado_em: 2026-09-03
 
 > Projecao regeneravel por `node research/ferramentas/zeladoria.js fila`. Nao edite.
 
-**Abertas: 1.** Esta fila termina toda rodada em zero — ver
+**Abertas: 0.** Esta fila termina toda rodada em zero — ver
 [[research/governanca/papeis/zelador.md]].
 
 | item | alvo do conserto | titulo |
 |---|---|---|
-| Z-045 | `research/ferramentas/despertar.js` | criar o degrau que serve parecer bloqueante aberto ao revisor-critico, restrito ao que trava tarefa viva, e ensinar resolver e retirar no arquivo do papel |
+| — | — | *fila zerada* |
 
-## Fechadas: 44
+## Fechadas: 45
 
 Ficam listadas para que `promovida` sem oportunidade seja visivel — ver `F6`.
 
@@ -68,3 +68,4 @@ Ficam listadas para que `promovida` sem oportunidade seja visivel — ver `F6`.
 | Z-042 | resolvida | — |
 | Z-043 | resolvida | — |
 | Z-044 | resolvida | — |
+| Z-045 | resolvida | — |

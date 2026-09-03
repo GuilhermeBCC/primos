@@ -125,8 +125,43 @@ Buscado, e o que cada um cobre:
 - `find fontes-legadas -name 'm2_ec_logdetrend*'` -> 0; por `sha256` sobre os 704 arquivos de
   `fontes-legadas/` -> 0 acertos para `bcedb551...`.
 
-Nenhuma duplicata. O que existe e uma familia de tres achados sobre a mesma exclusao, e este e
-o unico que mede o eixo **codigo executado por tarefa viva**.
+- **busca por TAREFA, que a primeira passagem desta montagem nao fez e que corrige o
+  resultado acima.** `T-141` (`prioridade: 0`, `devolvida`) — *"medir e decidir o destino dos
+  artefatos de codigo que sairam com legacy e que dezenas de claims citam como evidencia"* —
+  **cobre a mesma exclusao e o mesmo tipo de arquivo**, e nao foi encontrada varrendo so
+  `research/oportunidades/`. Este achado **nao a substitui** e nao deve gerar tarefa
+  concorrente.
+
+**O que sobra de nao coberto, e e por isso que este registro existe.** `T-141` mede e decide
+pelo eixo *claim*: quantos artefatos o `REGISTRY` cita como evidencia, quantos existem,
+quantos sao recuperaveis, e o que passa a estar escrito nas celulas `Evidencia` se a decisao
+for nao recuperar (os tres criterios de morte dela sao todos sobre celulas do `REGISTRY`).
+O eixo desta medicao e outro: **codigo nomeado no `objetivo` ou no `criterio_de_morte` de uma
+tarefa em estado nao-terminal**, que nao e citacao de claim e nao aparece no `REGISTRY`.
+`m2_ec_logdetrend.cpp` nao e evidencia de claim nenhum — e o programa que `T-089` tem de
+**executar**. Uma decisao que restaure exatamente o que os claims citam deixa `T-089` e
+`T-104` bloqueadas do mesmo jeito. Se o `diretor` preferir, o desfecho barato e **ampliar o
+escopo de `T-141` para incluir este segundo eixo**, em vez de abrir tarefa nova.
+
+**Correcao de numero que este achado devolve a `T-141`.** As instrucoes de `T-141`
+(escritas em 2026-09-01, no bloco *"O QUE JA ESTA MEDIDO, e nao precisa ser remedido"*)
+afirmam que `fontes-legadas/` *"tem **1** arquivo de codigo"*. Medido hoje:
+
+```
+find fontes-legadas -type f | grep -E '\.(cpp|js|py|sh|h|c|hpp|ts)$'
+```
+
+-> **5**: `m2_ec_detrended.cpp`, `m2_ec_fast.cpp`, `m2_ec_psiE.cpp`, `hecke_ap.js`,
+`auditoria_classificacao_quadratica_c4_gamma.py`. O `1` esta desatualizado e a propria
+`OP-573` — aberta em 2026-09-02 **a partir de `T-141`**, um dia depois daquelas instrucoes —
+ja publica a decomposicao que da 5 (`cpp 3 · js 1 · py 1` entre os 157 nao declarados). Como
+`T-141` marca esse bloco como *nao precisa ser remedido*, quem a retomar herda o `1` sem
+motivo para reconferir. **`m2_ec_fast.cpp` esta entre os 4 que o `1` nao conta**, e e
+justamente o arquivo cuja presenca torna `T-089` meio-executavel em vez de inteiramente
+impossivel — o numero errado apaga a assimetria que define este caso.
+
+Nenhuma duplicata, e uma sobreposicao declarada com `T-141`. Este e o unico registro que mede
+o eixo **codigo executado por tarefa viva**, e traz a correcao de `1` para `5` acima.
 
 ## Decisão
 

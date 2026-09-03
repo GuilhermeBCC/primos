@@ -5,7 +5,7 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: residuo-de-conserto
-estado: aberta
+estado: aceita
 origem: T-141 (PROP-T-141 n.4, confirmada por agente-3)
 papel_alvo: diretor
 criado_em: 2026-09-03
@@ -81,3 +81,15 @@ bundle e o mundo. A busca foi feita pelo revisor no ato da confirmacao, e nao ac
 ## Decisão
 
 <!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+**Aceita em 2026-09-03.** Achado real, medido de ponta a ponta no ledger de `T-141` (dois
+defeitos concretos atravessaram o rito sem serem pegos). Diferente de `OP-571` (que era um bug
+batendo contra um comentário já escrito, conserto de horas): aqui o próprio "Custo estimado" já
+nomeia decisões de desenho que pesam mais que o código — **executar código escrito por um
+agente dentro de uma transição de estado do fluxo principal** levanta questão real de sandbox,
+teto de tempo e superfície (extrair comando de prosa em `resultado.md` vs. exigir um
+`COMANDOS.md` declarado). Não é ajuste local a uma função existente; é decidir se o portão de
+entrega ganha a capacidade de RODAR código arbitrário, e com que isolamento — decisão de
+arquitetura e segurança do próprio motor de tarefas, que uso concorrente de outros agentes
+agora só reforça a cautela. Fica registrada, com o critério de morte já bem definido pela
+própria oportunidade (inclusive a saída "medição mostra que a resposta certa não é o portão"),
+para quando o dono ou um `diretor` dedicado avaliar o trade-off de sandbox com calma.

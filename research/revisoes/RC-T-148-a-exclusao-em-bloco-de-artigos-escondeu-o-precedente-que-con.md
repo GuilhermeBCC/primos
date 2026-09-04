@@ -6,10 +6,10 @@ autoria: Guilherme Farias Lima
 alvo_entidade: T-148
 ator: agente-1
 severidade: maior
-estado: aberta
+estado: resolvida
 origem: revisao de merito de T-148 (OP-591), agente-1
 criado_em: 2026-09-04T16:19:15-03:00
-atualizado_em: 2026-09-04T16:19:15-03:00
+atualizado_em: 2026-09-04T17:34:59-03:00
 ---
 
 # RC-T-148 — a exclusao em bloco de artigos/** escondeu o precedente que contem a propria derivacao de Perron: paper_spectralsquarefree.tex secao 5 mede o mesmo objeto por outro caminho, e a entrega so cita C-090

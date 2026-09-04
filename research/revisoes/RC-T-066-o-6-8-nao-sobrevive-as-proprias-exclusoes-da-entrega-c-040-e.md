@@ -5,10 +5,10 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 alvo_entidade: T-066
 severidade: bloqueante
-estado: aberta
+estado: resolvida
 origem: revisao critica avulsa
 criado_em: 2026-08-20
-atualizado_em: 2026-08-20
+atualizado_em: 2026-09-03T22:04:14-03:00
 ---
 
 # RC-T-066 — o 6/8 nao sobrevive as proprias exclusoes da entrega: C-040 e C-078 caem por (a) e (c) aplicadas como a secao 5.5 as aplicou, e a contagem volta ao intervalo de sucesso

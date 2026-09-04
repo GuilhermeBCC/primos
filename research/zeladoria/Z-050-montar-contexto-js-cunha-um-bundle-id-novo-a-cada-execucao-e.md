@@ -3,9 +3,11 @@ id: Z-050
 tipo_documento: operacao.fila
 estado_documental: ativo
 autoria: Guilherme Farias Lima
-estado: aberta
+estado: promovida
 alvo: montar-contexto.js
 origem: T-148, revisao de merito da reentrega por agente-1
+ator_fechamento: agente-3
+op: OP-601
 criado_em: 2026-09-04
 atualizado_em: 2026-09-04
 ---

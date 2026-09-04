@@ -11,14 +11,14 @@ atualizado_em: 2026-09-04
 
 > Projecao regeneravel por `node research/ferramentas/zeladoria.js fila`. Nao edite.
 
-**Abertas: 1.** Esta fila termina toda rodada em zero — ver
+**Abertas: 0.** Esta fila termina toda rodada em zero — ver
 [[research/governanca/papeis/zelador.md]].
 
 | item | alvo do conserto | titulo |
 |---|---|---|
-| Z-050 | `montar-contexto.js` | montar-contexto.js cunha um bundle_id novo a cada execucao e nada compara o id pinado com o que ficou no disco: RES-T-148 e o evento de congelamento de T-148 declaram bundle:eb1ca800, que nao existe em lugar nenhum, e o bundle no disco e bundle:77ee4c74 |
+| — | — | *fila zerada* |
 
-## Fechadas: 49
+## Fechadas: 50
 
 Ficam listadas para que `promovida` sem oportunidade seja visivel — ver `F6`.
 
@@ -73,3 +73,4 @@ Ficam listadas para que `promovida` sem oportunidade seja visivel — ver `F6`.
 | Z-047 | promovida | `OP-581` |
 | Z-048 | resolvida | — |
 | Z-049 | resolvida | — |
+| Z-050 | promovida | `OP-601` |

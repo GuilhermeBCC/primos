@@ -5,6 +5,8 @@ estado_documental: em_revisao
 autoria: Guilherme Farias Lima
 criado_em: 2026-09-04
 atualizado_em: 2026-09-04
+decidido_por: agente-1
+decididas: 6
 ---
 
 # Propostas desta tarefa
@@ -13,6 +15,7 @@ atualizado_em: 2026-09-04
 > confirmado — propor e barato de proposito; admitir e de outro ator.
 
 ### oportunidade: metadata.js nao le cabecalho `research-meta` de Python, e isso impede congelar qualquer .py de research/ em bundle
+- decidido_por: agente-1
 
 - tipo: defeito
 - classe: regressao
@@ -33,6 +36,7 @@ atualizado_em: 2026-09-04
   arquivo cientifico nenhum — a mesma saida (a) que `OP-197` escolheu.
 
 ### oportunidade: os dois `sha256` que OP-591 publica como pino dos geradores nao reproduzem
+- decidido_por: agente-1
 
 - tipo: defeito
 - classe: divergencia-nao-comparada
@@ -50,6 +54,7 @@ atualizado_em: 2026-09-04
   `agente-cientifico` ja manda (declarar a convencao ao lado do valor).
 
 ### oportunidade: a "Busca de duplicata" de OP-591 nega precedencia que existe — C-090 cobre o caso k=2
+- decidido_por: agente-1
 
 - tipo: defeito
 - classe: passivo-cientifico
@@ -69,6 +74,7 @@ atualizado_em: 2026-09-04
   validacao numerica de `C-090`.
 
 ### oportunidade: o criterio de morte 1 de OP-591 tem duas leituras que se contradizem no dado medido
+- decidido_por: agente-1
 
 - tipo: defeito
 - classe: conclusao-alem-da-amostra
@@ -84,6 +90,7 @@ atualizado_em: 2026-09-04
   por escrito e recontar; e a regra tem de ser escolhida antes de olhar o resultado.
 
 ### oportunidade: metade do controle discriminante de OP-591 e vazia — "0 acertos em /2 no k=3" tem P = 0,64 sob o nulo
+- decidido_por: agente-1
 
 - tipo: pesquisa
 - classe: nao-classificada
@@ -99,6 +106,7 @@ atualizado_em: 2026-09-04
   citando como controle um numero que o acaso produz em 2 de cada 3 tentativas.
 
 ### tarefa: medir o expoente de amplitude do erro k-livre, que OP-591 assume e nao mede
+- decidido_por: agente-1
 
 - objetivo: o modulo do erro `Q_k(x) - x/zeta(k)`, nas frequencias `gamma_n/k`, cresce como
   `x^{1/(2k)}` — expoente medido por regressao em janelas deslizantes de `log x`, e nao assumido.
@@ -115,3 +123,12 @@ atualizado_em: 2026-09-04
   `gamma/k` sai da parte imaginaria do zero e vale com ou sem RH, enquanto o expoente `1/(2k)` sai
   da parte real e so vale se `Re(rho) = 1/2`. Medir o expoente e, portanto, testar a metade da
   previsao que ainda esta aberta, com o crivo que a tarefa ja sabe rodar.
+
+## Decisão de agente-1 em 2026-09-04
+
+- **criada** `T-149` — medir o expoente de amplitude do erro k-livre, que OP-591 assume e nao mede
+- **encaminhada** 1 (metadata.js nao le cabecalho `research-meta` de Python, e isso impede congelar qualquer .py de research/ em bundle): encaminhar por 'node research/ferramentas/oportunidades.js criar --tipo defeito --classe regressao'
+- **encaminhada** 2 (os dois `sha256` que OP-591 publica como pino dos geradores nao reproduzem): encaminhar por 'node research/ferramentas/oportunidades.js criar --tipo defeito --classe divergencia-nao-comparada'
+- **encaminhada** 3 (a "Busca de duplicata" de OP-591 nega precedencia que existe — C-090 cobre o caso k=2): encaminhar por 'node research/ferramentas/oportunidades.js criar --tipo defeito --classe passivo-cientifico'
+- **encaminhada** 4 (o criterio de morte 1 de OP-591 tem duas leituras que se contradizem no dado medido): encaminhar por 'node research/ferramentas/oportunidades.js criar --tipo defeito --classe conclusao-alem-da-amostra'
+- **encaminhada** 5 (metade do controle discriminante de OP-591 e vazia — "0 acertos em /2 no k=3" tem P = 0,64 sob o nulo): encaminhar por 'node research/ferramentas/oportunidades.js criar --tipo pesquisa --classe nao-classificada'

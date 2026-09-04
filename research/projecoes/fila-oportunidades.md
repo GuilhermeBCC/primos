@@ -12,7 +12,7 @@ atualizado_em: 2026-09-04
 **Gerado por** `node research/ferramentas/oportunidades.js fila`. Não editar à mão:
 divergência entre esta projeção e os documentos é defeito da projeção.
 
-Total: 591.
+Total: 595.
 
 A coluna **evidência** compara os digests de `medido_em` com os arquivos no disco de
 hoje: `ok` = intacta, `movida` = o que a oportunidade mediu mudou depois de ela ser
@@ -40,6 +40,10 @@ não aferível por declaração. `movida` bloqueia a triagem até alguém reler 
 | OP-590 | `defeito` | aberta | — | T-120, rito de conformidade por sub-agente-2-f | 2026-09-04 | [[research/oportunidades/OP-590-montar-contexto-js-pina-fonte-md-em-crlf-e-guarda-a-copia-em]] |
 | OP-592 | `defeito` | aberta | — | RC-T-120-r6, ao remedir os 51 pinos do bundle de T-120 pelo lado vivo em 2026-09-04 | 2026-09-04 | [[research/oportunidades/OP-592-fonte-congelada-em-bundle-nao-sabe-que-a-origem-recebeu-erra]] |
 | OP-593 | `defeito` | aberta | — | dono | 2026-09-04 | [[research/oportunidades/OP-593-c-090-esta-confirmed-em-r3-por-evidencia-computacional-e-o-u]] |
+| OP-594 | `defeito` | aberta | — | T-148 (proposta 2 do executor, confirmada e estendida por agente-1) | 2026-09-04 | [[research/oportunidades/OP-594-os-dois-sha256-que-op-591-publica-como-pino-dos-geradores-na]] |
+| OP-595 | `defeito` | aberta | — | T-148 (proposta 3 do executor, confirmada e ampliada por agente-1) | 2026-09-04 | [[research/oportunidades/OP-595-a-busca-de-duplicata-de-op-591-nega-precedencia-que-existe-c]] |
+| OP-596 | `defeito` | aberta | — | T-148 (proposta 4 do executor, confirmada e resolvida em RC por agente-1) | 2026-09-04 | [[research/oportunidades/OP-596-o-criterio-de-morte-1-de-op-591-tem-duas-leituras-e-a-litera]] |
+| OP-597 | `pesquisa` | aberta | — | T-148 (proposta 5 do executor, confirmada por caminho proprio por agente-1) | 2026-09-04 | [[research/oportunidades/OP-597-metade-do-controle-discriminante-de-op-591-e-vazia-p-placar-]] |
 
 ## Aceitas
 

@@ -6,10 +6,10 @@ autoria: Guilherme Farias Lima
 alvo_entidade: T-120
 ator: agente-1
 severidade: maior
-estado: aberta
+estado: resolvida
 origem: T-120
 criado_em: 2026-09-03T14:13:02-03:00
-atualizado_em: 2026-09-03T14:13:02-03:00
+atualizado_em: 2026-09-03T23:08:53-03:00
 ---
 
 # RC-T-120-r4 — a retratacao das duracoes nao varreu o documento: a secao 1.2 ainda afirma como fato medido que as quatro duracoes sob o piso eram todas menores que 0,1 h, e duas delas valem 0,1176 e 0,1233

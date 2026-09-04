@@ -6,10 +6,10 @@ autoria: Guilherme Farias Lima
 alvo_entidade: T-120
 ator: agente-1
 severidade: maior
-estado: aberta
+estado: resolvida
 origem: revisao critica de merito da reentrega de T-120 (evento 000013), terceira passagem
 criado_em: 2026-09-01
-atualizado_em: 2026-09-01
+atualizado_em: 2026-09-03T23:08:42-03:00
 ---
 
 # RC-T-120-r3 — a reentrega conserta os quatro defeitos e eu reproduzi cada um, mas troca a coincidencia retirada por uma afirmacao nova e falsa: duas das quatro duracoes que sustentam a secao 5.2 estao DENTRO de [0,05; 0,15) h e cada uma arredonda sozinha para 0,1 h

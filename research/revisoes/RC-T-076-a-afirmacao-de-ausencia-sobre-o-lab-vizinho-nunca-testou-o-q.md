@@ -5,11 +5,11 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 alvo_entidade: T-076
 severidade: bloqueante
-estado: aberta
+estado: resolvida
 ator: agente-3
 origem: T-076 (revisao critica, agente-3)
 criado_em: 2026-08-20
-atualizado_em: 2026-08-20
+atualizado_em: 2026-09-04T14:34:33-03:00
 ---
 
 # RC-T-076 — a afirmacao de ausencia sobre o lab vizinho ('nunca testou o quociente') cobre um LOG.md de 900.264 B que nao esta no bundle e nao foi lido, e a disjuncao 0 de 18 entre classes tem explicacao rival medida e nao excluida

@@ -6,10 +6,10 @@ autoria: Guilherme Farias Lima
 alvo_entidade: T-126
 ator: agente-2
 severidade: bloqueante
-estado: aberta
+estado: resolvida
 origem: revisao critica avulsa
 criado_em: 2026-08-31
-atualizado_em: 2026-08-31
+atualizado_em: 2026-09-04T14:55:45-03:00
 ---
 
 # RC-T-126 — o veredito plan_found do harness e invariante ao conteudo: trocando a forma fechada por uma falsa o motor devolve plan_found identico, 3 passos, toca_conjectural falso e auditor verificado — logo o par caso/controle nao da conteudo nenhum ao claim, e essa afirmacao ja foi escrita no dossie canonico de C-074

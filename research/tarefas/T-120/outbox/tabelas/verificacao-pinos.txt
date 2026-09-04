@@ -1,0 +1,99 @@
+# T-120 — conferencia dos pinos de bundle/prova-contexto.md contra bundle/arquivos/
+
+medicao de 2026-09-04 | gerador: outbox/codigo/verificar-pinos-bundle.js
+entrada: bundle/prova-contexto.md (tabela `## Fontes incorporadas`) e as copias congeladas
+
+## 1. Placar: **49 de 51** conferem, **2** divergem
+
+O digest cobrado de cada copia e o dos BYTES ARMAZENADOS, sem normalizacao nenhuma.
+
+## 2. As divergencias, com os dois digests
+
+### RES-T-116 — research/tarefas/T-116/outbox/resultado.md
+
+pino declarado em prova-contexto.md : 6b24110ac6f29773b5c38e61f662ab35cc9e11e2480203e55a3aa99d953d8037  (51704 B)
+copia armazenada no bundle (LF)     : 8ba37eec44c62c25d4bfccf14649e98186008213a701b546ffe4e4538fcb69e5  (50906 B, CR = 0)
+a mesma copia reconvertida a CRLF   : 6b24110ac6f29773b5c38e61f662ab35cc9e11e2480203e55a3aa99d953d8037  (51704 B)
+CRLF reproduz o pino declarado      : SIM, bit a bit
+delta de bytes = numero de linhas   : 51704 - 50906 = 798 | LF na copia = 798 | igual: SIM
+alimenta numero desta entrega?      : lido por NENHUM .js de outbox/codigo/
+
+### RC-T-107 — research/revisoes/RC-T-107-a-diferenca-de-ordenacao-da-grade-primaria-vem-inteira-do-re.md
+
+pino declarado em prova-contexto.md : ef6d7d246fc7de16a4260b3c50406e68ec2a4976f8f6c8cac401c9a44b32e50b  (17283 B)
+copia armazenada no bundle (LF)     : 97b5771ddc6b3e4743ac517d4a6a911d85e5cfa82b265fd7024f9ca9fc56ce3d  (17019 B, CR = 0)
+a mesma copia reconvertida a CRLF   : ef6d7d246fc7de16a4260b3c50406e68ec2a4976f8f6c8cac401c9a44b32e50b  (17283 B)
+CRLF reproduz o pino declarado      : SIM, bit a bit
+delta de bytes = numero de linhas   : 17283 - 17019 = 264 | LF na copia = 264 | igual: SIM
+alimenta numero desta entrega?      : lido por NENHUM .js de outbox/codigo/
+
+Leitura: quando o digest CRLF reproduz o pino BIT A BIT e o delta de bytes iguala o
+numero de linhas, a divergencia e de FIM DE LINHA e o conteudo esta integro. O pino foi
+tomado sobre os bytes da arvore de trabalho (CRLF); a copia guardada esta em LF, que e a
+forma que um checkout limpo entrega sob `* text=auto eol=lf`. O par LF/CRLF acima e a
+errata: o LF e o reproduzivel por checkout, o CRLF e o que o pino historico registrou.
+
+## 3. As 51 linhas, uma a uma
+
+| # | entidade | veredito | bytes declarados | bytes armazenados |
+|--:|---|---|--:|--:|
+| 1 | T-114.outbox.cadeia-congelada | CONFERE | 57505 | 57505 |
+| 2 | T-118.outbox.instrumento | CONFERE | 33040 | 33040 |
+| 3 | RES-T-118 | CONFERE | 48732 | 48732 |
+| 4 | RC-T-118 | CONFERE | 20315 | 20315 |
+| 5 | PROP-T-118 | CONFERE | 10955 | 10955 |
+| 6 | RES-T-116 | DIVERGE | 51704 | 50906 |
+| 7 | RC-T-116 | CONFERE | 18436 | 18436 |
+| 8 | RES-T-114 | CONFERE | 36480 | 36480 |
+| 9 | RC-T-114 | CONFERE | 16294 | 16294 |
+| 10 | RES-T-107 | CONFERE | 39411 | 39411 |
+| 11 | RC-T-107 | DIVERGE | 17283 | 17019 |
+| 12 | RES-T-106 | CONFERE | 27801 | 27801 |
+| 13 | RC-T-106 | CONFERE | 18700 | 18700 |
+| 14 | RES-T-072 | CONFERE | 23228 | 23228 |
+| 15 | RC-T-072 | CONFERE | 18855 | 18855 |
+| 16 | SRC-BRAIN-REGISTRY | CONFERE | 35690 | 35690 |
+| 17 | SRC-BRAIN-STATE | CONFERE | 3326 | 3326 |
+| 18 | SRC-BRAIN-RETRACTIONS | CONFERE | 2593 | 2593 |
+| 19 | research.manifesto | CONFERE | 6181 | 6181 |
+| 20 | research.taxonomia.documentos.v1 | CONFERE | 6430 | 6430 |
+| 21 | research.taxonomia.enunciados.v1 | CONFERE | 3882 | 3882 |
+| 22 | research.taxonomia.estados.v1 | CONFERE | 6151 | 6151 |
+| 23 | research.taxonomia.relacoes.v1 | CONFERE | 3019 | 3019 |
+| 24 | research.taxonomia.aliases-legado.v1 | CONFERE | 5513 | 5513 |
+| 25 | research.schemas.documento.v1 | CONFERE | 2218 | 2218 |
+| 26 | research.schemas.evidencia.v1 | CONFERE | 1712 | 1712 |
+| 27 | research.schemas.estudo.v1 | CONFERE | 1581 | 1581 |
+| 28 | research.schemas.tarefa.v1 | CONFERE | 4121 | 4121 |
+| 29 | research.schemas.evento.v1 | CONFERE | 1585 | 1585 |
+| 30 | research.protocolo.isolamento-aplicacao.v1 | CONFERE | 726 | 726 |
+| 31 | research.protocolo.ciclo-tarefa.v1 | CONFERE | 6060 | 6060 |
+| 32 | research.papel.agente-cientifico.v1 | CONFERE | 17450 | 17450 |
+| 33 | research.governanca.papeis.v1 | CONFERE | 14678 | 14678 |
+| 34 | research.migracao.mapeamento-legado.v1 | CONFERE | 10569 | 10569 |
+| 35 | research.schemas.cabecalho.v1 | CONFERE | 3165 | 3165 |
+| 36 | research.schemas.historico.v1 | CONFERE | 1925 | 1925 |
+| 37 | research.papel.montador-contexto.v1 | CONFERE | 5948 | 5948 |
+| 38 | research.migracao.propriedade.v1 | CONFERE | 193463 | 193463 |
+| 39 | research.papel.planejador.v1 | CONFERE | 4834 | 4834 |
+| 40 | research.papel.curador.v1 | CONFERE | 3751 | 3751 |
+| 41 | research.papel.diretor.v1 | CONFERE | 5683 | 5683 |
+| 42 | research.papel.revisor-critico.v1 | CONFERE | 12229 | 12229 |
+| 43 | research.papel.revisor-integrador.v1 | CONFERE | 8993 | 8993 |
+| 44 | research.protocolo.melhoria-continua.v1 | CONFERE | 3959 | 3959 |
+| 45 | research.protocolo.pulso-da-pesquisa.v1 | CONFERE | 3806 | 3806 |
+| 46 | research.papel.zelador.v1 | CONFERE | 8519 | 8519 |
+| 47 | research.governanca.convivencia.v1 | CONFERE | 2757 | 2757 |
+| 48 | research.migracao.equivalencias.v1 | CONFERE | 566 | 566 |
+| 49 | research.protocolo.historico-arquivo.v1 | CONFERE | 3420 | 3420 |
+| 50 | research.protocolo.oportunidades.v1 | CONFERE | 5663 | 5663 |
+| 51 | research.schemas.oportunidade.v1 | CONFERE | 2186 | 2186 |
+
+## 4. Controle negativo do proprio verificador
+
+T-114.outbox.cadeia-congelada: LF af09e376d2f0… == pino (CONFERE) | CRLF 787acd48d060… NAO bate, como tem de ser
+T-118.outbox.instrumento: LF 4218c32dba2b… == pino (CONFERE) | CRLF ca5e37085247… NAO bate, como tem de ser
+RES-T-118: LF f807fdf14629… == pino (CONFERE) | CRLF e28dab566a53… NAO bate, como tem de ser
+
+Leitura: a reconversao a CRLF quebra o digest de quem confere. Ela so reproduz o pino
+onde a divergencia E de fim de linha, entao a secao 2 nao esta aceitando qualquer coisa.

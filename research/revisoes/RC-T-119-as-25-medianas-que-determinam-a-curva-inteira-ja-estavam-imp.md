@@ -6,10 +6,10 @@ autoria: Guilherme Farias Lima
 alvo_entidade: T-119
 ator: agente-2
 severidade: bloqueante
-estado: aberta
+estado: resolvida
 origem: T-119
 criado_em: 2026-08-27
-atualizado_em: 2026-08-27
+atualizado_em: 2026-09-04T15:02:46-03:00
 ---
 
 # RC-T-119 — as 25 medianas que determinam a curva inteira ja estavam impressas em medicao.txt de T-116, dentro do bundle, e RC-T-116 declara ter varrido 5 a 20 com os dois extremos publicados: a secao 1.2 conta 3 pontos de ground truth e afirma que 23 nao existiam em lugar nenhum

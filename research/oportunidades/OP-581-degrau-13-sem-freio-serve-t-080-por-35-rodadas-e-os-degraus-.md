@@ -5,11 +5,11 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: residuo-de-conserto
-estado: aberta
+estado: em_tarefa
 origem: Z-047
 papel_alvo: diretor
 criado_em: 2026-09-03
-atualizado_em: 2026-09-03
+atualizado_em: 2026-09-04
 ---
 
 # OP-581 — degrau 13 sem freio serve T-080 por 35 rodadas e os degraus de lab nunca sao alcancados; mais contador compartilhado entre degraus 7 e 8, porque que promete cadeia falsa em 9 de 13, e dois filtros nao herdados por pareceresQueTravam
@@ -105,5 +105,7 @@ Na zeladoria, os itens de mesmo alvo estao todos `resolvida`: `Z-041`, `Z-042` (
 e roteamento da faixa de escalada — outro defeito.
 
 ## Decisão
+
+**Aceita pelo planejador em 2026-09-04.** Encaminhada para `T-147`.
 
 <!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->

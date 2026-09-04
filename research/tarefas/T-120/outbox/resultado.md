@@ -23,7 +23,47 @@ inteira: o piso de `0,1 h` nao inflava as razoes — ele as DEFLACIONAVA.** Nas 
 `S12` de `88,0000` para `92,1263`, `S13` de `79,2500` para `86,5924`, `S14` de `48,0000` para
 `54,0955`. A causa e aritmetica e esta na secao 5.2.
 
-## 0.0 TERCEIRA reentrega (evento `000022`) — a varredura que faltava
+## 0.0 QUARTA reentrega (evento `000028`) — os 51 pinos que ninguem tinha recomputado
+
+Devolvido em `2026-09-04` pelo evento `000028` (ator `sub-agente-2-f`), pela **quarta** vez por
+defeito formal e pela quarta vez **sem tocar o veredito**. Reentregue por `agente-2`, o executor
+original. Desta vez a devolucao **nao** e o item 5 (consistencia), que passou: e o **item 1**,
+proveniencia e hashes.
+
+**O defeito, dito sem atenuar: a secao `0` afirmava `"Digest confere"` de forma chapada, e isso
+e FALSO para 2 dos 51 pinos.** Eu conferi o pino da **entrada** (`cadeia_congelada.csv`) — que
+confere, e que e o unico que alimenta numero — e generalizei dele para os 51. Os tres ritos
+anteriores repetiram a generalizacao. Ninguem tinha recomputado os 51 ate a devolucao do evento
+`000028` faze-lo.
+
+**Remedi ANTES de editar uma linha** (papel, secao 9.1), por gerador proprio e novo:
+`outbox/codigo/verificar-pinos-bundle.js`, saida em `outbox/tabelas/verificacao-pinos.txt`.
+**A minha medicao confirma a devolucao em todos os numeros que ela publica**, sem divergencia a
+registrar: `49 de 51`; `RES-T-116` declarado `6b24110a…` (51.704 B) contra armazenado
+`8ba37eec…` (50.906 B, `0` bytes `CR`); `RC-T-107` declarado `ef6d7d24…` (17.283 B) contra
+armazenado `97b5771d…` (17.019 B, `0` bytes `CR`); a reconversao a `CRLF` reproduz os dois pinos
+**bit a bit**; os deltas `798` e `264` igualam o numero de linhas de cada arquivo. Acrescentei
+duas conferencias que a devolucao nao pedia: um **controle negativo** do proprio verificador (a
+receita de `CRLF` tem de quebrar o digest de quem confere — e quebra, em tres amostras) e a
+**varredura dos `.js` da outbox** medindo que nenhuma das duas fontes divergentes e lida por
+programa algum desta entrega.
+
+**O conserto, e ele e exatamente o que o papel prescreve:** o pino historico **nao se
+reescreve**; a errata datada da secao `0.2` publica, para as duas fontes, o digest em `LF` e o
+digest em `CRLF`, identificando o `LF` como o reproduzivel por checkout; a frase da secao `0`
+passa a dizer `49 de 51` e remete a errata.
+
+**O que NAO mudou nesta quarta reentrega:** nenhum numero de `outbox/tabelas/medicao.txt`
+(`sha256` nao tocado); nenhum byte de `outbox/codigo/medir-resolucao-horas.js`, que autentica o
+veredito reproduzindo `medicao.txt` byte a byte; nenhum byte de `outbox/tabelas/pre-registro.txt`
+(`8a352ba72094ccc917ddd47506d8306bcd4a1dc068fb695208de2292c751d5fd`) nem de
+`outbox/codigo/controle-reconstrucao.js` e sua tabela; **nenhum numero de nenhuma tabela deste
+documento**; o veredito (`POS_A = 13`, `POS_Q = 13`, `INTERSECAO = 11`); e a classificacao
+`falhou por criterio de morte pre-registrado`, que devolucao por defeito formal nao consome.
+As edicoes desta reentrega sao **tres**: a frase da secao `0`, a errata nova da secao `0.2`, e
+esta secao `0.0` — mais os dois artefatos novos da outbox.
+
+## 0.0.3 TERCEIRA reentrega (evento `000022`) — registro anterior, preservado
 
 > ### ⚠ ERRATA DE LEDGER — leia isto antes do evento `000025`, e o defeito e meu
 >
@@ -192,9 +232,13 @@ caminho medido, nao com o sugerido.
 
 ## 0. Aceite do bundle (papel, secao 1)
 
-Digest confere; objetivo unico; criterio de morte pre-registrado em `tarefa.md`; a `outbox`
-declara o que pode ser escrito; a entrada esta acessivel e o `sha256` da cadeia foi conferido
-dentro do programa antes de qualquer conta. Nao ha parecer bloqueante aberto contra T-120.
+**Digest: `49 de 51` pinos conferem, `2` divergem, e a divergencia e de FIM DE LINHA — ver a
+errata datada da secao `0.2`.** Esta frase dizia apenas *"Digest confere"* ate a reentrega do
+evento `000028`, e assim escrita ela era falsa: eu tinha conferido o pino da ENTRADA
+(`cadeia_congelada.csv`) e generalizado a partir dele, sem nunca recomputar os 51. Objetivo
+unico; criterio de morte pre-registrado em `tarefa.md`; a `outbox` declara o que pode ser
+escrito; a entrada esta acessivel e o `sha256` da cadeia foi conferido dentro do programa antes
+de qualquer conta. Nao ha parecer bloqueante aberto contra T-120.
 
 Montei este bundle eu mesmo, como etapa 0 do papel, e isso esta declarado em
 `manifesto-montagem.md`. Onde eu, montador, afirmei algo que eu, executor, medi, digo qual foi
@@ -211,6 +255,92 @@ ressalva de rodape: e a condicao de validade de cada numero abaixo.
 Alem disso, os tres numeros de referencia (`14`, `14`, `12`) vem de `RES-T-118`, cuja tarefa
 esta em `falhou` — **por criterio de morte pre-registrado, nao por erro**. A medicao dela e
 valida e `RC-T-118` a reproduziu byte a byte. Eu a uso como referencia e nao como veredito.
+
+### 0.2 ⚠ ERRATA DE PROVENIENCIA — `2026-09-04` — os dois pinos que nao conferem, com os dois digests
+
+**Esta errata NAO reescreve pino nenhum.** O pino historico esta em `bundle/prova-contexto.md`,
+que e congelado, e recalcula-lo depois da medicao apagaria justamente o controle que ele
+autentica. O que a errata faz e o que o papel manda fazer no lugar disso: publicar, para cada
+fonte afetada, **o digest em `LF` e o digest em `CRLF`**, e dizer **qual dos dois um checkout
+limpo reproduz**.
+
+**Gerador, comando, entrada e saida** (papel, secao 6 — numero sem fonte regeneravel e
+nao-verificado):
+
+- gerador: `outbox/codigo/verificar-pinos-bundle.js`
+  (`sha256` em `LF` `aae8e25bd9e4733d4575de5aada78e92e31fc3bebaa4d1b8f895ac2c5811e6b2`, 9.608 B);
+- comando: `node outbox/codigo/verificar-pinos-bundle.js`, a partir de `research/tarefas/T-120`;
+- entrada: a tabela `## Fontes incorporadas` de `bundle/prova-contexto.md` e as 51 copias de
+  `bundle/arquivos/` — nada fora da pasta da tarefa, nenhuma rede, nenhum arquivo escrito;
+- saida: `outbox/tabelas/verificacao-pinos.txt`
+  (`sha256` em `LF` `109ecdca41872bb50860ea8fe8c32f5e1ca5a05cf8019e775006b9b2b12a1b48`, 5.877 B,
+  99 linhas), reproduzida byte a byte:
+  `node outbox/codigo/verificar-pinos-bundle.js | diff -u outbox/tabelas/verificacao-pinos.txt -`
+  da **`diff` vazio, `exit 0`**.
+
+**Placar: `49 de 51` conferem, `2` divergem.** O digest cobrado de cada copia e o dos bytes
+armazenados, sem normalizacao nenhuma.
+
+| fonte | forma | `sha256` | bytes |
+|---|---|---|--:|
+| `RES-T-116` — `research/tarefas/T-116/outbox/resultado.md` | **`LF`** (a copia que o bundle armazena, e **a reproduzivel por checkout**) | `8ba37eec44c62c25d4bfccf14649e98186008213a701b546ffe4e4538fcb69e5` | 50.906 |
+| `RES-T-116` — idem | `CRLF` (o que o pino de `prova-contexto.md` registrou) | `6b24110ac6f29773b5c38e61f662ab35cc9e11e2480203e55a3aa99d953d8037` | 51.704 |
+| `RC-T-107` — `research/revisoes/RC-T-107-a-diferenca-de-ordenacao-da-grade-primaria-vem-inteira-do-re.md` | **`LF`** (a copia que o bundle armazena, e **a reproduzivel por checkout**) | `97b5771ddc6b3e4743ac517d4a6a911d85e5cfa82b265fd7024f9ca9fc56ce3d` | 17.019 |
+| `RC-T-107` — idem | `CRLF` (o que o pino de `prova-contexto.md` registrou) | `ef6d7d246fc7de16a4260b3c50406e68ec2a4976f8f6c8cac401c9a44b32e50b` | 17.283 |
+
+**A causa e medida, nao suposta, e o conteudo esta integro.** Reinserir um `\r` antes de cada
+`\n` na copia armazenada reproduz o pino declarado **bit a bit** nas duas fontes, e o delta de
+bytes iguala exatamente o numero de linhas: `51.704 − 50.906 = 798` contra `798` linhas em
+`RES-T-116`; `17.283 − 17.019 = 264` contra `264` linhas em `RC-T-107`. As copias armazenadas
+tem `0` bytes `CR`.
+
+**Controle negativo do verificador, porque senao ele nao mede nada.** A mesma receita de `CRLF`
+aplicada a tres fontes que **conferem** tem de QUEBRAR o digest — e quebra: `cadeia_congelada.csv`
+(`af09e376d2f0…` → `787acd48d060…`), o instrumento de `T-118` (`4218c32dba2b…` → `ca5e37085247…`)
+e `RES-T-118` (`f807fdf14629…` → `e28dab566a53…`). Um verificador que aceitasse as duas formas
+estaria carimbando, nao conferindo (secao 4 de `verificacao-pinos.txt`).
+
+**Nenhuma das duas fontes divergentes alimenta numero desta entrega, e isso tambem esta medido,
+nao declarado.** O verificador varre os `.js` de `outbox/codigo/` procurando o caminho e o nome
+base de cada divergente: **nenhum** dos tres programas os le. A unica entrada de dado do replay
+e `cadeia_congelada.csv`, cujo pino **confere** (`af09e376d2f07ffbab1f9d68e6119b2cc9cde05dadb615c32c02f9bc13ca2919`,
+57.505 B) e cujo `sha256` e reconferido dentro do programa antes de qualquer conta. `RES-T-116`
+e `RC-T-107` entram neste bundle como **leitura de contexto** — a definicao do objeto e o
+achado de ordenacao que a secao `3.2` obedece —, nunca como numero.
+
+**O que eu NAO reproduzi, e digo em vez de herdar (papel, secao 9.1).** A devolucao do evento
+`000028` confirma a causa tambem *pelo lado vivo* (`core.autocrlf=true`, `.gitattributes` com
+`* text=auto eol=lf`, arquivo nao modificado desde 2026-08-26). **Eu nao conferi nada disso**:
+na etapa 1 o bundle e o mundo, `.gitattributes` nao esta entre as 51 fontes, e reabrir o
+repositorio para tapar um buraco seria refazer a etapa 0 ja vendo o resultado (papel, secao 10).
+A minha metade da prova e inteiramente interna ao bundle — o par `LF`/`CRLF` acima e o controle
+negativo —, e ela ja e suficiente para o que a errata afirma: o conteudo esta integro e a
+diferenca e de fim de linha. **Que o `LF` seja a forma do checkout eu sustento em duas fontes,
+e nenhuma delas e uma medicao minha:** o papel vigente nesta rodada (secao 6, *"digest de
+artefato textual novo usa `LF`"*, com a instrucao expressa de que pino historico em `CRLF`
+recebe errata datada com os dois digests) e o precedente medido em
+`bundle/arquivos/research/migracao/propriedade.md`, que registra a **mesma classe** de defeito
+em escala maior: *dos 461 hashes legados, 416 batiam com o blob, 42 so em `CRLF`, 3 em forma
+alguma* — e os 42 foram tratados como artefato de fim de linha, sem ressalva.
+
+**Anomalia que eu nao silencio (papel, secao 7): a norma que prescreve este conserto e
+POSTERIOR ao bundle.** O papel congelado em `bundle/papel.md`, de `2026-08-27`, **nao contem** o
+paragrafo do `LF` da secao 6 nem a secao 9.1 (*"ao receber devolucao formal"*); os dois estao no
+papel vivo, `atualizado_em 2026-09-01`. Isso nao salva a frase antiga — *"Digest confere"* era
+falsa contra os 51 pinos em qualquer versao da norma, e o defeito e meu —, mas registro a
+assimetria em vez de fingir que o bundle ja mandava fazer assim. Quem monta congela o papel do
+dia da montagem, e essa e a regra; o efeito colateral e que uma devolucao pode invocar norma que
+o bundle nao carrega.
+
+**A outra metade do defeito nao e da `outbox` e nao e minha para consertar:** o pino esta no
+bundle congelado e a causa e a ferramenta de montagem, que pina fonte `.md` pelos bytes da
+arvore e guarda a copia em `LF`. Registrada como **`OP-590`** por quem devolveu. Eu nao a crio
+nem a duplico — o papel me deixa **propor**, nao criar (secao 9.5), e ela ja existe.
+
+**O que esta errata NAO toca:** nenhum numero, nenhuma tabela, nenhum `sha256` de artefato
+cientifico, nenhuma linha do veredito, nenhum byte de `outbox/tabelas/medicao.txt`,
+`outbox/tabelas/pre-registro.txt` ou `outbox/codigo/medir-resolucao-horas.js`. E proveniencia,
+nao ciencia.
 
 ## 1. Pre-registro — congelado ANTES do primeiro numero
 

@@ -18,3 +18,4 @@ Append-only. Protocolo: `research/governanca/protocolos/historico-de-arquivo.md`
 |--:|------|-------|--------|--------------|--------|---------------|
 | 1 | 2026-09-03 | sistema | Z-047 | criacao | achado em Z-047: degrau 13 sem freio serve T-080 por 35 rodadas e os degraus de lab nunca sao alcancados; mais contador compartilhado entre degraus 7 e 8, porque que promete cadeia falsa em 9 de 13, e dois filtros nao herdados por pareceresQueTravam | f2c98994850a |
 | 2 | 2026-09-03 | arquiteto | manual | correcao | preenchimento do corpo na promocao de Z-047: os quatro achados medidos, por que vale, custo, criterio de morte e busca de duplicata (agente-1, papel zelador) | f067f35f9c6d |
+| 3 | 2026-09-04 | planejador | planejar.js | reclassificacao | aceita pelo planejador e encaminhada para T-147; sem esta marca a oportunidade voltaria a ser candidata na proxima rodada | 7d47508f6a04 |

@@ -4,7 +4,7 @@
 // estado_documental: ativo
 // autoria: Guilherme Farias Lima
 // criado_em: 2026-08-04
-// atualizado_em: 2026-08-11
+// atualizado_em: 2026-09-04
 "use strict";
 
 const fs = require("node:fs");
@@ -135,7 +135,9 @@ function parseYamlSubset(content, source = "front matter") {
 // bloquearam por isso (OP-141). O impasse era circular: a tarefa que consertaria a montagem
 // precisava da montagem para congelar o proprio codigo-fonte.
 //
-// Aceita shebang antes do bloco, e para na primeira linha `//` que nao e `chave: valor`.
+// Aceita preambulo obrigatorio da linguagem antes do bloco (shebang, e a declaracao de
+// encoding do PEP 263 em Python), e para na primeira linha de comentario que nao e
+// `chave: valor`.
 //
 // A parada era, ate 2026-08-19, "na primeira linha que nao e comentario" — e isso engolia a
 // prosa comentada que vem DEPOIS do cabecalho. Os dois unicos `.c` de `research/evidencias/`
@@ -146,15 +148,39 @@ function parseYamlSubset(content, source = "front matter") {
 // bloco no parser, e nao editar os `.c`: editar moveria o `sha256` de dois artefatos
 // `evidencia.codigo` que `MED-C081` e `MED-C093` citam como produtores dos numeros, e o
 // passo de montagem nao tem autoridade para editar artefato cientifico (`agente-cientifico.md` §0.6).
-const RX_RESEARCH_META = /^(?:#![^\n]*\r?\n)?\/\/ research-meta\r?\n((?:\/\/[ \t]*[A-Za-z_][\w.-]*[ \t]*:[^\n]*\r?\n)*)/;
+//
+// O prefixo de comentario deixou de ser `//` fixo em 2026-09-04 (Z-049). O schema §3 sempre
+// disse "aceita o comentario nativo da linguagem (`//`, `#`)"; o parser lia so `//`, entao
+// todo `.py` de `research/` que cumpre o schema devolvia `metadata.id` nulo e
+// `researchFrameworkSource` de `montar-contexto.js` o classificava como
+// `propriedade nao resolvida`. Medido em 2026-09-04 sobre os quatro `.py` do acervo que
+// carregam o bloco (`research/evidencias/gate-tautologia-rotas-16-20.py`,
+// `research/evidencias/op172-poder-faixa-barata-vs-cara.py` e os dois geradores de
+// `research/labs/unificacao-fine-structure-alpha/codigo/`): os quatro davam `null`. A
+// montagem de `T-148` so ficou executavel porque transcreveu os bytes dos dois geradores
+// verbatim no anexo das instrucoes. Era a mesma familia de `OP-141` e `OP-197`, com um
+// terceiro caractere de comentario, e o alcance nao era uma tarefa so: nenhuma tarefa cujo
+// objeto fosse codigo Python de `research/` podia ser montada pela porta normal.
+//
+// O prefixo e CAPTURADO e cobrado por retrovisor nas linhas seguintes: bloco aberto com `//`
+// nao aceita continuacao `#`, e vice-versa. Sem isso, um `.js` com prosa `#` logo abaixo do
+// cabecalho voltaria a alimentar `parseYamlSubset` — exatamente o defeito que `OP-197`
+// fechou.
+//
+// O preambulo aceito antes do marcador e so o que a LINGUAGEM obriga a vir primeiro: o
+// shebang, e a declaracao de encoding do PEP 263, que em Python tem de estar na linha 1 ou 2.
+// Os dois geradores do lab abrem com `# -*- coding: utf-8 -*-`. Comentario livre antes do
+// bloco continua recusado, porque o schema §3 manda o bloco comecar na primeira linha util.
+const RX_RESEARCH_META = /^(?:#![^\n]*\r?\n)?(?:#[^\n]*coding[:=][ \t]*[-_.A-Za-z0-9]+[^\n]*\r?\n)?(\/\/|#) research-meta\r?\n((?:\1[ \t]*[A-Za-z_][\w.-]*[ \t]*:[^\n]*\r?\n)*)/;
 
 function parseResearchMeta(normalized, source) {
   const match = normalized.match(RX_RESEARCH_META);
   if (!match) return null;
-  const corpo = match[1]
+  const prefixo = match[1];
+  const corpo = match[2]
     .split(/\r?\n/)
-    .filter((l) => l.startsWith("//"))
-    .map((l) => l.replace(/^\/\/ ?/, ""))
+    .filter((l) => l.startsWith(prefixo))
+    .map((l) => l.slice(prefixo.length).replace(/^ /, ""))
     .join("\n");
   if (!corpo.trim()) return null;
   return {

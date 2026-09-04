@@ -11,14 +11,14 @@ atualizado_em: 2026-09-04
 
 > Projecao regeneravel por `node research/ferramentas/zeladoria.js fila`. Nao edite.
 
-**Abertas: 1.** Esta fila termina toda rodada em zero — ver
+**Abertas: 0.** Esta fila termina toda rodada em zero — ver
 [[research/governanca/papeis/zelador.md]].
 
 | item | alvo do conserto | titulo |
 |---|---|---|
-| Z-049 | `metadata.js` | metadata.js nao le cabecalho research-meta de Python (# em vez de //), e isso impede congelar qualquer .py de research/ em bundle: medido na montagem de T-148 |
+| — | — | *fila zerada* |
 
-## Fechadas: 48
+## Fechadas: 49
 
 Ficam listadas para que `promovida` sem oportunidade seja visivel — ver `F6`.
 
@@ -72,3 +72,4 @@ Ficam listadas para que `promovida` sem oportunidade seja visivel — ver `F6`.
 | Z-046 | resolvida | — |
 | Z-047 | promovida | `OP-581` |
 | Z-048 | resolvida | — |
+| Z-049 | resolvida | — |

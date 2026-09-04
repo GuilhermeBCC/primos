@@ -3,9 +3,10 @@ id: Z-049
 tipo_documento: operacao.fila
 estado_documental: ativo
 autoria: Guilherme Farias Lima
-estado: aberta
+estado: resolvida
 alvo: metadata.js
 origem: T-148 (proposta 1 do executor, confirmada por agente-1)
+ator_fechamento: agente-3
 criado_em: 2026-09-04
 atualizado_em: 2026-09-04
 ---

@@ -4,7 +4,7 @@
 // estado_documental: ativo
 // autoria: Guilherme Farias Lima
 // criado_em: 2026-08-04
-// atualizado_em: 2026-09-01
+// atualizado_em: 2026-09-04
 "use strict";
 
 const assert = require("node:assert/strict");
@@ -13,7 +13,7 @@ const os = require("node:os");
 const path = require("node:path");
 const test = require("node:test");
 
-const { parseMarkdown, parseYamlSubset } = require("../ferramentas/metadata");
+const { parseMarkdown, parseMarkdownFile, parseYamlSubset } = require("../ferramentas/metadata");
 const { OwnershipError, parseOwnership, validateOwnership } = require("../ferramentas/propriedade");
 const { caminhoLegado } = require("../../lib/legado");
 const { parseRegistryFile } = require("../../lib/registry-parser");
@@ -60,6 +60,49 @@ test("parser de front matter separa eixos e listas", () => {
   ]);
   assert.deepEqual(parsed.metadata.relacoes.apoia, ["[[arquivo#^A-001]]"]);
   assert.equal(parsed.body, "corpo");
+});
+
+// Z-049: o bloco `research-meta` em codigo era lido so na forma `//`, e o schema de cabecalho
+// §3 sempre aceitou tambem `#`. Efeito medido em 2026-09-04: os quatro `.py` de `research/`
+// que cumprem o schema devolviam `metadata.id` nulo, e com isso `researchFrameworkSource` de
+// `montar-contexto.js` os recusava como `propriedade nao resolvida` — nenhuma tarefa cujo
+// objeto fosse Python de `research/` podia ser montada pela porta normal.
+//
+// O teste aponta para os arquivos REAIS, e nao para literais fabricados aqui: um literal
+// afirmaria que o parser aceita a forma que eu escrevi, e o que precisa ficar de pe e que ele
+// aceita a forma que o acervo usa.
+test("Z-049: cabecalho research-meta e lido com o comentario nativo da linguagem, e nao so com //", () => {
+  const pythonComCabecalho = [
+    "research/evidencias/gate-tautologia-rotas-16-20.py",
+    "research/evidencias/op172-poder-faixa-barata-vs-cara.py",
+    "research/labs/unificacao-fine-structure-alpha/codigo/espectro-squarefree-gamma-meio.py",
+    "research/labs/unificacao-fine-structure-alpha/codigo/espectro-k-livre-gamma-sobre-k.py",
+  ];
+  for (const rel of pythonComCabecalho) {
+    const alvo = path.join(PROJECT_ROOT, rel);
+    if (!fs.existsSync(alvo)) continue;
+    const lido = parseMarkdownFile(alvo);
+    assert(lido.metadata?.id, `${rel} carrega bloco '# research-meta' e tem de resolver metadata.id`);
+    assert.equal(lido.metadata.tipo_documento, "evidencia.codigo", `${rel}: o bloco inteiro tem de ser lido, nao so a primeira chave`);
+  }
+  // O `.js` continua valendo, inclusive com shebang antes do bloco.
+  assert.equal(parseMarkdownFile(path.join(PROJECT_ROOT, "research/ferramentas/metadata.js")).metadata.id, "research.ferramentas.metadata");
+  assert.equal(parseMarkdown("#!/usr/bin/env node\n// research-meta\n// id: X\nresto\n").metadata.id, "X");
+  assert.equal(parseMarkdown("#!/usr/bin/env python3\n# research-meta\n# id: Y\nresto\n").metadata.id, "Y");
+  assert.equal(parseMarkdown("# -*- coding: utf-8 -*-\n# research-meta\n# id: Z\nresto\n").metadata.id, "Z");
+
+  // As duas guardas que o conserto NAO pode derrubar. A primeira e OP-197: a prosa comentada
+  // que vem depois dos campos para o bloco em vez de chegar a `parseYamlSubset`, que lanca.
+  const comProsa = parseMarkdown("# research-meta\n# id: W\n# compilar com gcc -O2\ncorpo\n");
+  assert.equal(comProsa.metadata.id, "W");
+  assert.equal(comProsa.body, "# compilar com gcc -O2\ncorpo\n");
+  // A segunda: prefixo capturado, entao bloco aberto com `//` nao aceita continuacao `#`.
+  const misturado = parseMarkdown("// research-meta\n// id: V\n# tipo_documento: evidencia.codigo\ncorpo\n");
+  assert.equal(misturado.metadata.id, "V");
+  assert.equal(misturado.metadata.tipo_documento, undefined, "linha com outro prefixo de comentario nao entra no bloco");
+  // E comentario livre antes do marcador continua recusado: o schema §3 manda o bloco comecar
+  // na primeira linha util, e so o preambulo obrigatorio da linguagem o precede.
+  assert.equal(parseMarkdown("# nota qualquer\n# research-meta\n# id: U\ncorpo\n").metadata, null);
 });
 
 test("manifesto impede duas origens e detecta hash legado alterado", () => {

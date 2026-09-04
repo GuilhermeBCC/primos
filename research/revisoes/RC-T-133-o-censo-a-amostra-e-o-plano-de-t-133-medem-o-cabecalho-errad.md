@@ -6,10 +6,10 @@ autoria: Guilherme Farias Lima
 alvo_entidade: T-133
 ator: agente-2
 severidade: bloqueante
-estado: aberta
+estado: resolvida
 origem: T-133
 criado_em: 2026-08-31
-atualizado_em: 2026-08-31
+atualizado_em: 2026-09-04T16:53:13-03:00
 ---
 
 # RC-T-133 — o censo, a amostra e o plano de T-133 medem o cabecalho errado: 'ambos = 0' e falso em 11 documentos, 'nada' e 248 e nao 351, e a amostra tem 9 sinais e nao 1

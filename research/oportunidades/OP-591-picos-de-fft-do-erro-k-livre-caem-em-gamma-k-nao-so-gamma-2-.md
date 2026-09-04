@@ -4,7 +4,7 @@ tipo_documento: investigacao.oportunidade
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: pesquisa
-estado: aberta
+estado: em_tarefa
 origem: dono
 destino: lab
 papel_alvo: revisor-critico
@@ -149,5 +149,7 @@ A tarefa derivada **falha** se qualquer um destes ocorrer:
   contra a tese desta oportunidade.
 
 ## Decisão
+
+**Aceita pelo planejador em 2026-09-04.** Encaminhada para `T-148`.
 
 <!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->

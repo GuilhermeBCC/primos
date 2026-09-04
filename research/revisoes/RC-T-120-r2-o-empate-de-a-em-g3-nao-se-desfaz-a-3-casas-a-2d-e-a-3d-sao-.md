@@ -6,10 +6,10 @@ autoria: Guilherme Farias Lima
 alvo_entidade: T-120
 ator: agente-3
 severidade: maior
-estado: aberta
+estado: resolvida
 origem: revisao critica de merito de T-120, segunda passagem
 criado_em: 2026-08-31
-atualizado_em: 2026-08-31
+atualizado_em: 2026-09-03T23:00:12-03:00
 ---
 
 # RC-T-120-r2 — o empate de A em G3 NAO se desfaz a 3 casas: A(2d) e A(3d) sao exatamente iguais nas duas resolucoes, logo o piso nao fabricou o empate, so acrescentou W=1 a ele

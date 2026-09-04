@@ -1,0 +1,52 @@
+
+========================================================================
+k = 2  (livre de quadrado)
+  densidade medida 0.607927124   1/zeta(2) = 0.607927102   dif +2.21e-08
+  8 maiores picos (f entre 4 e 30). Para cada um, o melhor gamma_n/j entre j=2,3,4:
+    f=  7.0706     12.1x piso  |  g1/2:+0.01larg  g2/3:+0.14larg  g4/4:-1.18larg   <== casa com /2
+    f= 10.5100      8.3x piso  |  g2/2:-0.00larg  g4/3:+0.81larg  g7/4:+0.62larg   <== casa com /2
+    f= 12.4997      4.1x piso  |  g3/2:-0.01larg  g6/3:-0.06larg  g10/4:+0.12larg   <== casa com /2
+    f= 15.2497      3.2x piso  |  g4/2:+0.08larg  g9/3:-1.65larg  g14/4:+0.09larg   <== casa com /2
+    f= 16.4578      5.7x piso  |  g5/2:-0.02larg  g10/3:-0.29larg  g15/4:+0.40larg   <== casa com /2
+    f= 18.7957      4.1x piso  |  g6/2:+0.01larg  g12/3:-0.04larg  g19/4:-0.29larg   <== casa com /2
+    f= 26.4845      2.4x piso  |  g11/2:-0.00larg  g20/3:+1.69larg  g20/4:+15.83larg   <== casa com /2
+    f= 28.2184      3.0x piso  |  g12/2:-0.01larg  g20/3:+5.50larg  g20/4:+19.64larg   <== casa com /2
+  PLACAR dos 8 picos: /2 -> 8   /3 -> 0   /4 -> 0
+  altura mediana e percentil-no-controle, por divisor:
+    gamma/2: mediana   3.01x   percentil mediano  72.7   (n=13)   <== PREVISTO PARA ESTE k
+    gamma/3: mediana   1.21x   percentil mediano  38.7   (n=20)
+    gamma/4: mediana   3.23x   percentil mediano  76.7   (n=19)
+  (72s)
+
+========================================================================
+k = 3  (livre de cubo)
+  densidade medida 0.831907372   1/zeta(3) = 0.831907373   dif -5.81e-10
+  8 maiores picos (f entre 4 e 30). Para cada um, o melhor gamma_n/j entre j=2,3,4:
+    f=  4.7114      4.6x piso  |  g1/2:-5.18larg  g1/3:-0.00larg  g2/4:-1.20larg   <== casa com /3
+    f=  7.0066      3.7x piso  |  g1/2:-0.13larg  g2/3:-0.00larg  g4/4:-1.32larg   <== casa com /3
+    f=  8.3497      3.2x piso  |  g1/2:+2.82larg  g3/3:+0.03larg  g5/4:+0.25larg   <== casa com /3
+    f= 10.0907      3.3x piso  |  g2/2:-0.92larg  g4/3:-0.11larg  g7/4:-0.31larg   <== casa com /3
+    f= 11.0358      2.8x piso  |  g2/2:+1.15larg  g5/3:+0.13larg  g8/4:+0.45larg   <== casa com /3
+    f= 16.3796      3.4x piso  |  g5/2:-0.19larg  g10/3:-0.47larg  g15/4:+0.22larg   (nenhum)
+    f= 17.6729      1.7x piso  |  g6/2:-2.46larg  g11/3:+0.04larg  g17/4:+0.63larg   <== casa com /3
+    f= 27.9768      1.9x piso  |  g12/2:-0.54larg  g20/3:+4.97larg  g20/4:+19.11larg   (nenhum)
+  PLACAR dos 8 picos: /2 -> 0   /3 -> 6   /4 -> 0
+  altura mediana e percentil-no-controle, por divisor:
+    gamma/2: mediana   1.27x   percentil mediano  47.3   (n=13)
+    gamma/3: mediana   1.56x   percentil mediano  56.2   (n=20)   <== PREVISTO PARA ESTE k
+    gamma/4: mediana   1.54x   percentil mediano  57.0   (n=19)
+  (160s)
+
+========================================================================
+k = 4  (livre de 4a potencia)
+  densidade medida 0.923938406   1/zeta(4) = 0.923938403   dif +3.08e-09
+  8 maiores picos (f entre 4 e 30). Para cada um, o melhor gamma_n/j entre j=2,3,4:
+    f=  5.2656      2.5x piso  |  g1/2:-3.96larg  g1/3:+1.22larg  g2/4:+0.02larg   <== casa com /4
+    f=  6.2036      2.2x piso  |  g1/2:-1.90larg  g2/3:-1.77larg  g3/4:-0.11larg   <== casa com /4
+    f=  7.8807      3.0x piso  |  g1/2:+1.79larg  g3/3:-1.00larg  g4/4:+0.60larg   (nenhum)
+    f=  9.4085      1.8x piso  |  g2/2:-2.42larg  g4/3:-1.61larg  g6/4:+0.03larg   <== casa com /4
+    f= 10.3821      2.6x piso  |  g2/2:-0.28larg  g4/3:+0.53larg  g7/4:+0.34larg   (nenhum)
+    f= 12.1444      1.7x piso  |  g3/2:-0.79larg  g6/3:-0.85larg  g9/4:+0.31larg   (nenhum)
+    f= 16.6141      2.2x piso  |  g5/2:+0.32larg  g10/3:+0.05larg  g16/4:-0.34larg   <== casa com /3
+    f= 27.8418      3.2x piso  |  g12/2:-0.84larg  g20/3:+4.68larg  g20/4:+18.81larg   (nenhum)
+  PLACAR dos 8 picos: /2 -> 0   /3 -> 1   /4 -> 3

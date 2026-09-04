@@ -1,0 +1,47 @@
+GROUND TRUTH da regra transcrita
+  8 maiores picos que OP-591 publica para k=2 (tabela de 10, os 8 dentro de (4,30)):
+    [7.0706, 10.51, 12.4997, 15.2497, 16.4578, 18.7957, 23.9832, 26.4845]
+    placar -> {2: 8, 3: 0, 4: 0}  (OP-591 publica /2 -> 8)
+
+GEOMETRIA DOS ALVOS na faixa (4.0, 30.0), largura de lobulo 0.454792, tolerancia 0.068219
+  gamma/2: 13 alvos, cobertura da faixa =  6.82% (uniao sem descontar sobreposicao)
+  gamma/3: 20 alvos, cobertura da faixa = 10.50% (uniao sem descontar sobreposicao)
+  gamma/4: 19 alvos, cobertura da faixa =  9.97% (uniao sem descontar sobreposicao)
+  total 52 alvos; cobertura bruta somada = 27.29% da faixa
+  cobertura da UNIAO (sobreposicao descontada) = 24.05% da faixa
+
+COLISOES ENTRE DIVISORES (dois alvos de j diferentes a menos de 0.15 largura um do outro)
+    gamma_2/3 =   7.0073  vs  gamma_1/2 =   7.0674   (0.132 largura)
+    gamma_10/4 =  12.4435  vs  gamma_3/2 =  12.5054   (0.136 largura)
+    gamma_3/2 =  12.5054  vs  gamma_6/3 =  12.5287   (0.051 largura)
+    gamma_14/4 =  15.2079  vs  gamma_4/2 =  15.2124   (0.010 largura)
+    gamma_6/2 =  18.7931  vs  gamma_12/3 =  18.8154   (0.049 largura)
+    gamma_8/2 =  21.6635  vs  gamma_15/3 =  21.7042   (0.089 largura)
+    gamma_9/2 =  24.0026  vs  gamma_18/3 =  24.0224   (0.044 largura)
+  total de pares colidentes entre divisores: 7
+
+NULO N1 — 8 frequencias iid uniformes em (4,30)  (R = 200000 sorteios)
+   divisor |  media  |   p50 |   p95 |   p99 |  max | P(X >= observado)  [observado]
+     /2     |  0.433  |     0 |     2 |     2 |    5 | P(X>=8) = 0.000e+00   [k=2 medido: 8/8]
+     /2     |  0.433  |     0 |     2 |     2 |    5 | P(X>=0) = 1.000e+00   [k=3 medido: 0/8]
+     /3     |  0.742  |     1 |     2 |     3 |    6 | P(X>=6) = 1.000e-05   [k=3 medido: 6/8]
+     /4     |  0.749  |     1 |     2 |     3 |    6 | P(X>=3) = 3.182e-02   [k=4 medido: 3/8]
+     P(placar de /2 == 0) = 0.6396   <-- 'zero acertos em /2' e ausencia; se isto for alto, 0/8 nao prova nada
+
+NULO N2 — idem, com separacao minima de 1 largura de lobulo (35.2% dos sorteios aceitos)  (R = 200000 sorteios)
+   divisor |  media  |   p50 |   p95 |   p99 |  max | P(X >= observado)  [observado]
+     /2     |  0.432  |     0 |     2 |     2 |    5 | P(X>=8) = 0.000e+00   [k=2 medido: 8/8]
+     /2     |  0.432  |     0 |     2 |     2 |    5 | P(X>=0) = 1.000e+00   [k=3 medido: 0/8]
+     /3     |  0.740  |     1 |     2 |     3 |    6 | P(X>=6) = 1.000e-05   [k=3 medido: 6/8]
+     /4     |  0.746  |     1 |     2 |     3 |    6 | P(X>=3) = 2.968e-02   [k=4 medido: 3/8]
+     P(placar de /2 == 0) = 0.6388   <-- 'zero acertos em /2' e ausencia; se isto for alto, 0/8 nao prova nada
+
+NULO N3 — 20 'zeros' falsos uniformes em [14.13, 77.14] + 8 picos uniformes  (R = 50000 sorteios)
+   divisor |  media  |   p50 |   p95 |   p99 |  max | P(X >= observado)  [observado]
+     /2     |  0.534  |     0 |     2 |     3 |    4 | P(X>=8) = 0.000e+00   [k=2 medido: 8/8]
+     /2     |  0.534  |     0 |     2 |     3 |    4 | P(X>=0) = 1.000e+00   [k=3 medido: 0/8]
+     /3     |  0.721  |     1 |     2 |     3 |    5 | P(X>=6) = 0.000e+00   [k=3 medido: 6/8]
+     /4     |  0.694  |     1 |     2 |     3 |    5 | P(X>=3) = 2.690e-02   [k=4 medido: 3/8]
+     P(placar de /2 == 0) = 0.5772   <-- 'zero acertos em /2' e ausencia; se isto for alto, 0/8 nao prova nada
+
+(50.5 s)

@@ -1,0 +1,75 @@
+largura de lobulo = 0.454792 ; tolerancia do gerador = 0.15 largura = 0.068219
+
+=== QUAIS ACERTOS SAO DECIDIDOS POR DESEMPATE (tolerancia 0.15) ===
+
+k = 2
+    f=  7.0706   DESEMPATE  -> /2 vence sobre /3   [/2:+0.007  /3:+0.139]
+    f= 10.5100   EXCLUSIVO  -> /2 (erro -0.002)
+    f= 12.4997   DESEMPATE  -> /2 vence sobre /3, /4   [/2:-0.013  /3:-0.064  /4:+0.124]
+    f= 15.2497   DESEMPATE  -> /2 vence sobre /4   [/2:+0.082  /4:+0.092]
+    f= 16.4578   EXCLUSIVO  -> /2 (erro -0.021)
+    f= 18.7957   DESEMPATE  -> /2 vence sobre /3   [/2:+0.006  /3:-0.043]
+    f= 26.4845   EXCLUSIVO  -> /2 (erro -0.001)
+    f= 28.2184   EXCLUSIVO  -> /2 (erro -0.010)
+
+k = 3
+    f=  4.7114   EXCLUSIVO  -> /3 (erro -0.000)
+    f=  7.0066   DESEMPATE  -> /3 vence sobre /2   [/3:-0.002  /2:-0.134]
+    f=  8.3497   EXCLUSIVO  -> /3 (erro +0.028)
+    f= 10.0907   EXCLUSIVO  -> /3 (erro -0.112)
+    f= 11.0358   EXCLUSIVO  -> /3 (erro +0.126)
+    f= 16.3796   nenhum divisor dentro da tolerancia
+    f= 17.6729   EXCLUSIVO  -> /3 (erro +0.035)
+    f= 27.9768   nenhum divisor dentro da tolerancia
+
+k = 4
+    f=  5.2656   EXCLUSIVO  -> /4 (erro +0.022)
+    f=  6.2036   EXCLUSIVO  -> /4 (erro -0.108)
+    f=  7.8807   nenhum divisor dentro da tolerancia
+    f=  9.4085   EXCLUSIVO  -> /4 (erro +0.026)
+    f= 10.3821   nenhum divisor dentro da tolerancia
+    f= 12.1444   nenhum divisor dentro da tolerancia
+    f= 16.6141   EXCLUSIVO  -> /3 (erro +0.050)
+    f= 27.8418   nenhum divisor dentro da tolerancia
+
+
+=== PLACAR CONTRA A TOLERANCIA, NAS DUAS LEITURAS ===
+  (A = 'melhor divisor dentro da tolerancia', o que o codigo faz)
+  (B = 'qualquer divisor dentro da tolerancia', o que o texto do criterio de morte diz)
+
+  tol  |        k=2  A(/2 /3 /4)  B(/2 /3 /4) |        k=3  A(/2 /3 /4)  B(/2 /3 /4) |        k=4  A(/2 /3 /4)  B(/2 /3 /4)
+  0.05 |             7  0  0       7  1  0 |             0  4  0       0  4  0 |             0  0  2       0  0  2 |
+  0.08 |             7  0  0       7  2  0 |             0  4  0       0  4  0 |             0  1  2       0  1  2 |
+  0.10 |             8  0  0       8  2  1 |             0  4  0       0  4  0 |             0  1  2       0  1  2 |
+  0.12 |             8  0  0       8  2  1 |             0  5  0       0  5  0 |             0  1  3       0  1  3 |
+  0.13 |             8  0  0       8  2  2 |             0  6  0       0  6  0 |             0  1  3       0  1  3 |
+  0.14 |             8  0  0       8  3  2 |             0  6  0       1  6  0 |             0  1  3       0  1  3 |
+  0.15 |             8  0  0       8  3  2 |             0  6  0       1  6  0 |             0  1  3       0  1  3 |
+  0.18 |             8  0  0       8  3  2 |             0  6  0       1  6  0 |             0  1  3       0  1  3 |
+  0.20 |             8  0  0       8  3  2 |             1  6  0       2  6  0 |             0  1  3       0  1  3 |
+  0.25 |             8  0  0       8  3  2 |             1  6  0       2  6  1 |             0  1  3       0  1  3 |
+  0.30 |             8  0  0       8  4  3 |             1  6  0       2  6  2 |             1  1  3       1  1  3 |
+  0.40 |             8  0  0       8  4  4 |             1  6  0       2  6  3 |             1  1  4       2  1  6 |
+  0.50 |             8  0  0       8  4  4 |             1  6  0       2  7  4 |             1  1  4       2  1  6 |
+
+
+=== CRITERIO DE MORTE 1, ITEM POR ITEM, NA TOLERANCIA DECLARADA (0.15) ===
+  'gamma/2 casar com 1 ou mais dos 8 maiores picos em k=3'
+     leitura A (codigo):  gamma/2 -> 0   => criterio NAO dispara
+     leitura B (texto) :  gamma/2 -> 1   => criterio DISPARA
+  'gamma/3 casar com menos de 4'
+     leitura A: gamma/3 -> 6   => criterio NAO dispara
+     leitura B: gamma/3 -> 6   => criterio NAO dispara
+
+=== CRITERIO DE MORTE 2, NA TOLERANCIA DECLARADA (0.15) ===
+  'menos de 7 dos 8 maiores picos casarem com gamma_n/2 em k=2'
+     leitura A: gamma/2 -> 8   => criterio NAO dispara
+     leitura B: gamma/2 -> 8   => criterio NAO dispara
+
+=== O PICO APERTADO DE k=3 ===
+  f = 7.0066
+    alvo /2 mais proximo =   7.0674   erro = -0.0608  (-0.1336 largura)  DENTRO da tolerancia 0.15
+    alvo /3 mais proximo =   7.0073   erro = -0.0007  (-0.0016 largura)  DENTRO da tolerancia 0.15
+    alvo /4 mais proximo =   7.6062   erro = -0.5996  (-1.3184 largura)  fora
+  distancia entre os dois alvos: |gamma_1/2 - gamma_2/3| = 0.0600 = 0.1320 largura
+  => os dois alvos estao mais perto UM DO OUTRO (0.132 larg) do que a tolerancia (0.150 larg).

@@ -50,3 +50,10 @@ k = 4  (livre de 4a potencia)
     f= 16.6141      2.2x piso  |  g5/2:+0.32larg  g10/3:+0.05larg  g16/4:-0.34larg   <== casa com /3
     f= 27.8418      3.2x piso  |  g12/2:-0.84larg  g20/3:+4.68larg  g20/4:+18.81larg   (nenhum)
   PLACAR dos 8 picos: /2 -> 0   /3 -> 1   /4 -> 3
+  altura mediana e percentil-no-controle, por divisor:
+    gamma/2: mediana   1.13x   percentil mediano  44.3   (n=13)
+    gamma/3: mediana   1.20x   percentil mediano  47.2   (n=20)
+    gamma/4: mediana   1.68x   percentil mediano  66.7   (n=19)   <== PREVISTO PARA ESTE k
+  (312s)
+
+tempo total 312s

@@ -4,13 +4,13 @@ tipo_documento: operacao.tarefa
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tarefa_id: T-120
-estado_operacional: em_conformidade
+estado_operacional: devolvida
 papel: agente-cientifico
 classe: plataforma
 prioridade: 3
 criterio_de_morte: se POS_A, POS_Q e a intersecao ficarem os tres a no maximo uma grade de distancia dos valores de resolucao 1 casa (isto e, POS_A entre 13 e 15, POS_Q entre 13 e 15, intersecao entre 11 e 13), entao o piso de `0,1 h` nao decide nenhum veredito desta linhagem, a secao 7.1 de RES-T-116 e a de RES-T-118 medem uma coincidencia sem consequencia, e a tarefa **falha** por medir uma sensibilidade que nao existe.
 criado_em: 2026-08-27T06:56:45.491Z
-atualizado_em: 2026-09-03T17:50:45.737Z
+atualizado_em: 2026-09-04T01:12:34.004Z
 ---
 
 # T-120 — refazer o replay das 25 grades com a resolucao de horas() em 3 casas em vez de 1, e medir quantas das 14 sobrevivem sob

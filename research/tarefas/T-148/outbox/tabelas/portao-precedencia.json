@@ -1,0 +1,768 @@
+{
+  "consultas": [
+    {
+      "original": "squarefree",
+      "efetiva": "squarefree",
+      "code_points": [
+        "U+0073",
+        "U+0071",
+        "U+0075",
+        "U+0061",
+        "U+0072",
+        "U+0065",
+        "U+0066",
+        "U+0072",
+        "U+0065",
+        "U+0065"
+      ]
+    },
+    {
+      "original": "livre de quadrado",
+      "efetiva": "livre de quadrado",
+      "code_points": [
+        "U+006C",
+        "U+0069",
+        "U+0076",
+        "U+0072",
+        "U+0065",
+        "U+0020",
+        "U+0064",
+        "U+0065",
+        "U+0020",
+        "U+0071",
+        "U+0075",
+        "U+0061",
+        "U+0064",
+        "U+0072",
+        "U+0061",
+        "U+0064",
+        "U+006F"
+      ]
+    },
+    {
+      "original": "k-livre",
+      "efetiva": "k livre",
+      "code_points": [
+        "U+006B",
+        "U+002D",
+        "U+006C",
+        "U+0069",
+        "U+0076",
+        "U+0072",
+        "U+0065"
+      ]
+    },
+    {
+      "original": "k-free",
+      "efetiva": "k free",
+      "code_points": [
+        "U+006B",
+        "U+002D",
+        "U+0066",
+        "U+0072",
+        "U+0065",
+        "U+0065"
+      ]
+    },
+    {
+      "original": "zeta(2s)",
+      "efetiva": "zeta 2 s",
+      "code_points": [
+        "U+007A",
+        "U+0065",
+        "U+0074",
+        "U+0061",
+        "U+0028",
+        "U+0032",
+        "U+0073",
+        "U+0029"
+      ]
+    },
+    {
+      "original": "zeta(ks)",
+      "efetiva": "zeta ks",
+      "code_points": [
+        "U+007A",
+        "U+0065",
+        "U+0074",
+        "U+0061",
+        "U+0028",
+        "U+006B",
+        "U+0073",
+        "U+0029"
+      ]
+    },
+    {
+      "original": "gamma/2",
+      "efetiva": "gamma 2",
+      "code_points": [
+        "U+0067",
+        "U+0061",
+        "U+006D",
+        "U+006D",
+        "U+0061",
+        "U+002F",
+        "U+0032"
+      ]
+    },
+    {
+      "original": "gamma_n/2",
+      "efetiva": "gamma n 2",
+      "code_points": [
+        "U+0067",
+        "U+0061",
+        "U+006D",
+        "U+006D",
+        "U+0061",
+        "U+005F",
+        "U+006E",
+        "U+002F",
+        "U+0032"
+      ]
+    },
+    {
+      "original": "Perron",
+      "efetiva": "perron",
+      "code_points": [
+        "U+0050",
+        "U+0065",
+        "U+0072",
+        "U+0072",
+        "U+006F",
+        "U+006E"
+      ]
+    },
+    {
+      "original": "x^{-1/4}",
+      "efetiva": "x 1 4",
+      "code_points": [
+        "U+0078",
+        "U+005E",
+        "U+007B",
+        "U+002D",
+        "U+0031",
+        "U+002F",
+        "U+0034",
+        "U+007D"
+      ]
+    },
+    {
+      "original": "x^{1/4}",
+      "efetiva": "x 1 4",
+      "code_points": [
+        "U+0078",
+        "U+005E",
+        "U+007B",
+        "U+0031",
+        "U+002F",
+        "U+0034",
+        "U+007D"
+      ]
+    },
+    {
+      "original": "C-090",
+      "efetiva": "c 090",
+      "code_points": [
+        "U+0043",
+        "U+002D",
+        "U+0030",
+        "U+0039",
+        "U+0030"
+      ]
+    }
+  ],
+  "raizes": [
+    "fontes-legadas/brain/REGISTRY.md",
+    "fontes-legadas/brain/.research/RETRACTIONS.md",
+    "fontes-legadas/brain/.research/STATE.md",
+    "research/evidencias",
+    "research/oportunidades"
+  ],
+  "arquivos_varridos": 1390,
+  "controles": [
+    {
+      "termo": "C-090",
+      "arquivo": "fontes-legadas/brain/REGISTRY.md",
+      "passou": true
+    },
+    {
+      "termo": "squarefree",
+      "arquivo": "fontes-legadas/brain/REGISTRY.md",
+      "passou": true
+    }
+  ],
+  "hits": [
+    {
+      "termo": "gamma/2",
+      "arquivo": "fontes-legadas/brain/.research/RETRACTIONS.md",
+      "linha": 21,
+      "trecho": "R-13 | 06/jun/2026 (registro 20/jul) | \"Fórmula 'exata' de c₅(Γ)/c₇: 3·c₅(Γ)−2·O₂₅₆+10·O₁₁ = 3p⁵−315p³+14712p−43560 (R3, 01/jun)\" | Erro semântico: órbita 0_rep0x0_sz1 é T[0]=(p-2)...(p-6), não c₅(Γ); O₂₅₆/O₁₁ são polinômios puros em p → identidade formal em Z[p] (vale composto/negativo/zero), sem conteúdo aritmético. 5 predições cegas out-of-sample com erro zero não pegam erro semântico | exploratorio_c6/codigo/c7_independent_audit.py; contra-auditoria §29 (5 camadas BigInt); P-016; gate AGENTS §44"
+    },
+    {
+      "termo": "C-090",
+      "arquivo": "fontes-legadas/brain/REGISTRY.md",
+      "linha": 69,
+      "trecho": "- **Claims confirmados**: C-072, C-073, **C-090** (verificação), **C-091** (constante exata), C-100, C-101, C-105 (P-005)"
+    },
+    {
+      "termo": "squarefree",
+      "arquivo": "fontes-legadas/brain/REGISTRY.md",
+      "linha": 205,
+      "trecho": "| C-073 | Densidade squarefree de trinomiais (D=3) converge a zero de forma sub-exponencial rápida $O(N^{-1.44})$: $41.6\\% \\to 1.53\\%$ em 12 escalas monotônicas | ✅ | `25_densidade_nula_3d.py`, 302.621 elementos em N=120 | 26/mai |"
+    },
+    {
+      "termo": "squarefree",
+      "arquivo": "fontes-legadas/brain/REGISTRY.md",
+      "linha": 206,
+      "trecho": "| C-090 | Ressonâncias de Riemann na FFT do resíduo de crivo squarefree normalizado $x^{-1/4}$ | ✅ | `generate_plots.py`. **Tipo: verificação numérica** (freq. γ/2 preditas a priori pela estrutura ζ(s)/ζ(2s) = fórmula de Weil), **não teorema novo**. Risco de artefato baixo (freq. não-ajustadas). Promovido a R3 como verificação (auditoria P-012) | 30/mai |"
+    },
+    {
+      "termo": "gamma/2",
+      "arquivo": "fontes-legadas/brain/REGISTRY.md",
+      "linha": 206,
+      "trecho": "| C-090 | Ressonâncias de Riemann na FFT do resíduo de crivo squarefree normalizado $x^{-1/4}$ | ✅ | `generate_plots.py`. **Tipo: verificação numérica** (freq. γ/2 preditas a priori pela estrutura ζ(s)/ζ(2s) = fórmula de Weil), **não teorema novo**. Risco de artefato baixo (freq. não-ajustadas). Promovido a R3 como verificação (auditoria P-012) | 30/mai |"
+    },
+    {
+      "termo": "x^{-1/4}",
+      "arquivo": "fontes-legadas/brain/REGISTRY.md",
+      "linha": 206,
+      "trecho": "| C-090 | Ressonâncias de Riemann na FFT do resíduo de crivo squarefree normalizado $x^{-1/4}$ | ✅ | `generate_plots.py`. **Tipo: verificação numérica** (freq. γ/2 preditas a priori pela estrutura ζ(s)/ζ(2s) = fórmula de Weil), **não teorema novo**. Risco de artefato baixo (freq. não-ajustadas). Promovido a R3 como verificação (auditoria P-012) | 30/mai |"
+    },
+    {
+      "termo": "x^{1/4}",
+      "arquivo": "fontes-legadas/brain/REGISTRY.md",
+      "linha": 206,
+      "trecho": "| C-090 | Ressonâncias de Riemann na FFT do resíduo de crivo squarefree normalizado $x^{-1/4}$ | ✅ | `generate_plots.py`. **Tipo: verificação numérica** (freq. γ/2 preditas a priori pela estrutura ζ(s)/ζ(2s) = fórmula de Weil), **não teorema novo**. Risco de artefato baixo (freq. não-ajustadas). Promovido a R3 como verificação (auditoria P-012) | 30/mai |"
+    },
+    {
+      "termo": "C-090",
+      "arquivo": "fontes-legadas/brain/REGISTRY.md",
+      "linha": 206,
+      "trecho": "| C-090 | Ressonâncias de Riemann na FFT do resíduo de crivo squarefree normalizado $x^{-1/4}$ | ✅ | `generate_plots.py`. **Tipo: verificação numérica** (freq. γ/2 preditas a priori pela estrutura ζ(s)/ζ(2s) = fórmula de Weil), **não teorema novo**. Risco de artefato baixo (freq. não-ajustadas). Promovido a R3 como verificação (auditoria P-012) | 30/mai |"
+    },
+    {
+      "termo": "squarefree",
+      "arquivo": "fontes-legadas/brain/REGISTRY.md",
+      "linha": 208,
+      "trecho": "| C-092 | Limites Super-Chebyshev baseados no bloco suave squarefree $B_n$ com menor variância | 🟡 | `08_super_chebyshev_bounds.py`. **Auditoria P-012:** enunciado **não-falseável** (\"mais estável\", \"menor variância\" sem métrica) — reescrever com desigualdade/métrica precisa **ou rebaixar a R1** | 30/mai |"
+    },
+    {
+      "termo": "squarefree",
+      "arquivo": "fontes-legadas/brain/REGISTRY.md",
+      "linha": 210,
+      "trecho": "| C-094 | Teorema da Densidade Nula de Binomiais Squarefree decaindo como $O(N^{-0.415})$ | 🟡 | `19_squarefree_binomial_density.py`. **Auditoria P-012:** expoente $-0.415$ é **fit empírico sem forma fechada** → \"lei de potência empírica **R2**\", não \"Teorema Provado\". Lit. próxima: Sárközy; Granville–Ramaré | 30/mai |"
+    },
+    {
+      "termo": "gamma/2",
+      "arquivo": "fontes-legadas/brain/REGISTRY.md",
+      "linha": 233,
+      "trecho": "| R-13 | \"Fórmula 'exata' de c₅(Γ)/c₇ (R3, 01/jun): 3·c₅(Γ) − 2·O₂₅₆ + 10·O₁₁ = 3p⁵ − 315p³ + 14712p − 43560\" | 06/jun (registro 20/jul) | Erro **semântico**: a órbita `0_rep0x0_sz1` é T[0]=(p-2)(p-3)(p-4)(p-5)(p-6), não c₅(Γ); O₂₅₆ e O₁₁ são polinômios puros em p. Logo a relação é **identidade formal em ℤ[p]** — verificada = 0 em p composto/negativo/zero/racional (1/2) — sem traços de Frobenius nem símbolos de Legendre. Sobreviveu a 5 predições cegas out-of-sample com erro zero; nenhum controle estatístico pega erro semântico (origem do gate AGENTS.md §44). Nunca entrou no REGISTRY (blindagem §41 funcionou) | `labs/sato_tate_vertical_cliques/exploratorio_c6/codigo/c7_independent_audit.py` (8 camadas, reconfirmado 20/jul); contra-auditoria §29 (5 camadas BigInt) + verificação de identidade em não-primos; P-016 |"
+    },
+    {
+      "termo": "squarefree",
+      "arquivo": "research/evidencias/brain/C-073/evidencia.md",
+      "linha": 28,
+      "trecho": "> Densidade squarefree de trinomiais (D=3) converge a zero de forma sub-exponencial rápida $O(N^{-1.44})$: $41.6\\% \\to 1.53\\%$ em 12 escalas monotônicas"
+    },
+    {
+      "termo": "C-090",
+      "arquivo": "research/evidencias/brain/C-090/evidencia.log.md",
+      "linha": 2,
+      "trecho": "id: research.historico.evidencias-brain-c-090-evidencia"
+    },
+    {
+      "termo": "C-090",
+      "arquivo": "research/evidencias/brain/C-090/evidencia.log.md",
+      "linha": 6,
+      "trecho": "alvo: research/evidencias/brain/C-090/evidencia.md"
+    },
+    {
+      "termo": "C-090",
+      "arquivo": "research/evidencias/brain/C-090/evidencia.log.md",
+      "linha": 19,
+      "trecho": "| 1 | 2026-08-11 | revisor-integrador | migracao/prepare-claim C-090 | criacao | dossie preparado a partir do claim legado C-090, com classificacao explicita nos eixos canonicos | c8346a9f052f |"
+    },
+    {
+      "termo": "C-090",
+      "arquivo": "research/evidencias/brain/C-090/evidencia.md",
+      "linha": 2,
+      "trecho": "id: EVD-A-BRAIN-C-090"
+    },
+    {
+      "termo": "C-090",
+      "arquivo": "research/evidencias/brain/C-090/evidencia.md",
+      "linha": 8,
+      "trecho": "alvo: \"[[research/evidencias/brain/C-090/evidencia.md#^A-BRAIN-C-090]]\""
+    },
+    {
+      "termo": "C-090",
+      "arquivo": "research/evidencias/brain/C-090/evidencia.md",
+      "linha": 16,
+      "trecho": "legado_id: C-090"
+    },
+    {
+      "termo": "C-090",
+      "arquivo": "research/evidencias/brain/C-090/evidencia.md",
+      "linha": 26,
+      "trecho": "# Dossiê preparado — C-090"
+    },
+    {
+      "termo": "C-090",
+      "arquivo": "research/evidencias/brain/C-090/evidencia.md",
+      "linha": 28,
+      "trecho": "> [!afirmacao] A-BRAIN-C-090 — reproducao_resultado_conhecido"
+    },
+    {
+      "termo": "squarefree",
+      "arquivo": "research/evidencias/brain/C-090/evidencia.md",
+      "linha": 29,
+      "trecho": "> Ressonâncias de Riemann na FFT do resíduo de crivo squarefree normalizado $x^{-1/4}$"
+    },
+    {
+      "termo": "x^{-1/4}",
+      "arquivo": "research/evidencias/brain/C-090/evidencia.md",
+      "linha": 29,
+      "trecho": "> Ressonâncias de Riemann na FFT do resíduo de crivo squarefree normalizado $x^{-1/4}$"
+    },
+    {
+      "termo": "x^{1/4}",
+      "arquivo": "research/evidencias/brain/C-090/evidencia.md",
+      "linha": 29,
+      "trecho": "> Ressonâncias de Riemann na FFT do resíduo de crivo squarefree normalizado $x^{-1/4}$"
+    },
+    {
+      "termo": "C-090",
+      "arquivo": "research/evidencias/brain/C-090/evidencia.md",
+      "linha": 30,
+      "trecho": "> Evidência: [[research/evidencias/brain/C-090/evidencia.md]]"
+    },
+    {
+      "termo": "C-090",
+      "arquivo": "research/evidencias/brain/C-090/evidencia.md",
+      "linha": 31,
+      "trecho": "^A-BRAIN-C-090"
+    },
+    {
+      "termo": "gamma/2",
+      "arquivo": "research/evidencias/brain/C-090/evidencia.md",
+      "linha": 41,
+      "trecho": "`generate_plots.py`. **Tipo: verificação numérica** (freq. γ/2 preditas a priori pela estrutura ζ(s)/ζ(2s) = fórmula de Weil), **não teorema novo**. Risco de artefato baixo (freq. não-ajustadas). Promovido a R3 como verificação (auditoria P-012)"
+    },
+    {
+      "termo": "gamma/2",
+      "arquivo": "research/evidencias/brain/R-13/retratacao.md",
+      "linha": 30,
+      "trecho": "\"Fórmula 'exata' de c₅(Γ)/c₇ (R3, 01/jun): 3·c₅(Γ) − 2·O₂₅₆ + 10·O₁₁ = 3p⁵ − 315p³ + 14712p − 43560\""
+    },
+    {
+      "termo": "C-090",
+      "arquivo": "research/evidencias/externas/AUD-ZETA23-impacto-nos-claims.md",
+      "linha": 22,
+      "trecho": "textual: **17** (C-017, C-040, C-042, C-045, C-046, C-072, C-073, C-088, C-090, C-091, C-097,"
+    },
+    {
+      "termo": "gamma/2",
+      "arquivo": "research/evidencias/externas/ZETA23-anthropic-dois-tercos-linha-critica.md",
+      "linha": 38,
+      "trecho": "Seja `N(T,2T)` o número de zeros `ρ = β + iγ` de ζ com `T < γ ≤ 2T` contados com"
+    },
+    {
+      "termo": "squarefree",
+      "arquivo": "research/evidencias/externas/ZETA23-anthropic-dois-tercos-linha-critica.md",
+      "linha": 160,
+      "trecho": "2026-08-12; as ocorrências de `41.6` encontradas são de `C-073` (densidade squarefree de"
+    },
+    {
+      "termo": "C-090",
+      "arquivo": "research/oportunidades/OP-012-f-08-tem-7-claims-na-espinha-e-nenhum-documento-de-fronteira.md",
+      "linha": 31,
+      "trecho": "| claims apontando para ela | **10**: C-072, C-073, C-090, C-091, C-100, C-101, C-105 na espinha, mais C-092, C-093, C-094 fora da migracao |"
+    },
+    {
+      "termo": "squarefree",
+      "arquivo": "research/oportunidades/OP-022-conferir-se-algum-claim-de-f-01-f-04-muda-com-a-nova-frontei.md",
+      "linha": 17,
+      "trecho": "O recorde incondicional de zeros de zeta na linha critica passou de 5/12 = 0,4166 (PRZZ 2020) para 2/3, e o Teorema E do mesmo paper estende a L-funcoes de Dirichlet primitivas. Uma primeira busca por 5/12, 41.6, Levinson e \"linha critica\" em research/evidencias/, research/linhagens/ e research/projecoes/index.md NAO achou claim que dependa do limiar antigo — as ocorrencias de 41.6 sao de C-073 (densidade squarefree de trinomios) e nao tem relacao. O que a busca por string NAO cobre: (i) claim cujo ENQUADRAMENTO assume a fronteira antiga sem cita-la; (ii) C-109, que afirma V_q << x log^B x <=> RH ∧ GRH(mod q) e cujo eixo GRH e exatamente onde o Teorema E opera; (iii) rota de lab aberto que perseguiria algo agora coberto pelo resultado externo."
+    },
+    {
+      "termo": "x^{-1/4}",
+      "arquivo": "research/oportunidades/OP-051-c-073-confirmado-carrega-dois-expoentes-materialmente-distin.md",
+      "linha": 23,
+      "trecho": "$O(N^{-1.44})$\"*, com *\"o expoente assintotico converge para $\u0007lpha \u0007pprox 1.44$\"*."
+    },
+    {
+      "termo": "x^{1/4}",
+      "arquivo": "research/oportunidades/OP-051-c-073-confirmado-carrega-dois-expoentes-materialmente-distin.md",
+      "linha": 23,
+      "trecho": "$O(N^{-1.44})$\"*, com *\"o expoente assintotico converge para $\u0007lpha \u0007pprox 1.44$\"*."
+    },
+    {
+      "termo": "squarefree",
+      "arquivo": "research/oportunidades/OP-051-c-073-confirmado-carrega-dois-expoentes-materialmente-distin.md",
+      "linha": 70,
+      "trecho": "N= 10 | Elementos:     286 | Densidade Squarefree: 0.416084"
+    },
+    {
+      "termo": "squarefree",
+      "arquivo": "research/oportunidades/OP-051-c-073-confirmado-carrega-dois-expoentes-materialmente-distin.md",
+      "linha": 71,
+      "trecho": "N=120 | Elementos:  302621 | Densidade Squarefree: 0.015343"
+    },
+    {
+      "termo": "squarefree",
+      "arquivo": "research/oportunidades/OP-066-encerrar-lab-relacao-primo-quadrado-avancado-com-desfecho-re.md",
+      "linha": 25,
+      "trecho": "Transcrito da proposta 9 de `research/tarefas/T-034/outbox/propostas.md`. Objeto formulado (biparticao de Chebyshev em `p <= sqrt(2n)` e densidade squarefree `O(N^-0,415)`), legado declara o escopo fechado com `paper_spectralsquarefree.pdf` e `paper_kummercarries.pdf` compilados e marcacao de confiabilidade por assercao. As tres direcoes abertas de `PROXIMOS_PASSOS.md` ja viraram `LAB-GENERALIZACAO-ESPECTRAL-ALGEBRICA`, `LAB-GENERALIZACAO-RUIDO-CENTRAL` e `LAB-CRIVAGEM-KUMMER-ALTAS-DIMENSOES`. O executor registra que a diferenca entre `resolvida` e `superada` importa para quem for reabrir, e que nao tem autoridade para promover o `O(N^-0,415)` a nada — ele continua sendo `C-094`, amarelo. **O revisor confere e mantem: nada em `T-034` promoveu claim, e nenhum encerramento pode ser lido como promocao de `C-094`.**"
+    },
+    {
+      "termo": "squarefree",
+      "arquivo": "research/oportunidades/OP-066-encerrar-lab-relacao-primo-quadrado-avancado-com-desfecho-re.md",
+      "linha": 37,
+      "trecho": "Buscado por `primo-quadrado`, `squarefree`, `Chebyshev` e `Kummer` na fila `OP-001..OP-057`. Nenhuma propoe o encerramento."
+    },
+    {
+      "termo": "gamma/2",
+      "arquivo": "research/oportunidades/OP-076-gate-de-tautologia-nunca-foi-exercido-sobre-a-camada-formal-.md",
+      "linha": 31,
+      "trecho": "`3·c₅(Γ) − 2·O₂₅₆ + 10·O₁₁ = 3p⁵ − 315p³ + 14712p − 43560` tinha erro **zero** em 35 primos,"
+    },
+    {
+      "termo": "squarefree",
+      "arquivo": "research/oportunidades/OP-087-picos-fft-em-gamma-n-2-do-crivo-squarefree-sobrevivem-a-n-1e.log.md",
+      "linha": 2,
+      "trecho": "id: research.historico.oportunidades-op-087-picos-fft-em-gamma-n-2-do-crivo-squarefree-sobrevivem-a-n-1e"
+    },
+    {
+      "termo": "gamma_n/2",
+      "arquivo": "research/oportunidades/OP-087-picos-fft-em-gamma-n-2-do-crivo-squarefree-sobrevivem-a-n-1e.log.md",
+      "linha": 2,
+      "trecho": "id: research.historico.oportunidades-op-087-picos-fft-em-gamma-n-2-do-crivo-squarefree-sobrevivem-a-n-1e"
+    },
+    {
+      "termo": "squarefree",
+      "arquivo": "research/oportunidades/OP-087-picos-fft-em-gamma-n-2-do-crivo-squarefree-sobrevivem-a-n-1e.log.md",
+      "linha": 6,
+      "trecho": "alvo: research/oportunidades/OP-087-picos-fft-em-gamma-n-2-do-crivo-squarefree-sobrevivem-a-n-1e.md"
+    },
+    {
+      "termo": "gamma_n/2",
+      "arquivo": "research/oportunidades/OP-087-picos-fft-em-gamma-n-2-do-crivo-squarefree-sobrevivem-a-n-1e.log.md",
+      "linha": 6,
+      "trecho": "alvo: research/oportunidades/OP-087-picos-fft-em-gamma-n-2-do-crivo-squarefree-sobrevivem-a-n-1e.md"
+    },
+    {
+      "termo": "squarefree",
+      "arquivo": "research/oportunidades/OP-087-picos-fft-em-gamma-n-2-do-crivo-squarefree-sobrevivem-a-n-1e.log.md",
+      "linha": 11,
+      "trecho": "# Histórico — OP-087-picos-fft-em-gamma-n-2-do-crivo-squarefree-sobrevivem-a-n-1e.md"
+    },
+    {
+      "termo": "gamma_n/2",
+      "arquivo": "research/oportunidades/OP-087-picos-fft-em-gamma-n-2-do-crivo-squarefree-sobrevivem-a-n-1e.log.md",
+      "linha": 11,
+      "trecho": "# Histórico — OP-087-picos-fft-em-gamma-n-2-do-crivo-squarefree-sobrevivem-a-n-1e.md"
+    },
+    {
+      "termo": "squarefree",
+      "arquivo": "research/oportunidades/OP-087-picos-fft-em-gamma-n-2-do-crivo-squarefree-sobrevivem-a-n-1e.log.md",
+      "linha": 19,
+      "trecho": "| 1 | 2026-08-15 | sistema | objeto do LAB-UNIFICACAO-FINE-STRUCTURE-ALPHA; baseline SNR 7,71 em N=2e6; dono mandou por ciencia na esteira, 2026-08-15 | criacao | achado em objeto do LAB-UNIFICACAO-FINE-STRUCTURE-ALPHA; baseline SNR 7,71 em N=2e6; dono mandou por ciencia na esteira, 2026-08-15: picos FFT em gamma_n/2 do crivo squarefree sobrevivem a N=1e7, seeds e detrend, ou sao artefato | c8b0ab107670 |"
+    },
+    {
+      "termo": "gamma_n/2",
+      "arquivo": "research/oportunidades/OP-087-picos-fft-em-gamma-n-2-do-crivo-squarefree-sobrevivem-a-n-1e.log.md",
+      "linha": 19,
+      "trecho": "| 1 | 2026-08-15 | sistema | objeto do LAB-UNIFICACAO-FINE-STRUCTURE-ALPHA; baseline SNR 7,71 em N=2e6; dono mandou por ciencia na esteira, 2026-08-15 | criacao | achado em objeto do LAB-UNIFICACAO-FINE-STRUCTURE-ALPHA; baseline SNR 7,71 em N=2e6; dono mandou por ciencia na esteira, 2026-08-15: picos FFT em gamma_n/2 do crivo squarefree sobrevivem a N=1e7, seeds e detrend, ou sao artefato | c8b0ab107670 |"
+    },
+    {
+      "termo": "squarefree",
+      "arquivo": "research/oportunidades/OP-087-picos-fft-em-gamma-n-2-do-crivo-squarefree-sobrevivem-a-n-1e.log.md",
+      "linha": 23,
+      "trecho": "| 5 | 2026-08-31 | planejador | oportunidades.js encerrar | reclassificacao | Script legado (validar_acoplamento_alpha_beta.py) nao existe neste checkout (nem em fontes-legadas/ nem em bundle de tarefa) -- reimplementei do zero (sieve squarefree ate N, prefixo Q(x), sinal E(e^u)e^{-u/2}, detrend linear em u, janela Hann, FFT propria, refino sub-bin por interpolacao parabolica em log-power). Resultado medido, independente do script original: em N=2e6 (baseline da OP) o pico refinado sai em gamma=7,0628 contra alvo gamma_1/2=7,0674 (desvio 0,0046, MELHOR que o desvio 0,0887 do legado). Em N=1e7: baseline gamma=7,0725 (desvio 0,0051); 3 seeds com jitter 0,3 deram 7,0735/7,0726/7,0731 (desvio <=0,006 em todos); janela deslocada para a segunda metade do intervalo em u deu gamma=7,0664 (desvio 0,001). Em TODOS os 6 testes em N=1e7 o pico do alvo e tambem o pico ABSOLUTO de todo o espectro (kAbs=kGlobal=kTarget), nao so um maximo local. Shuffle Control (embaralhar a serie antes da FFT, 2 seeds): SNR local cai de ~100.000 para 1,5-3,6 (nivel de ruido) e o pico salta para frequencia aleatoria sem relacao com o alvo -- exatamente a assinatura esperada de estrutura real destruida por embaralhamento, nao de artefato do histograma de valores. Isto satisfaz, por metodologia INDEPENDENTE, as condicoes que o criterio de encerramento do lab (nao desta OP) lista para 'resolvida': sobrevive a N=1e7, a multiplos seeds, a detrend logaritmico, com posicao de pico estavel. Nao promovo claim nem decido o desfecho do lab -- isso e do revisor-critico/dono; fecho a oportunidade porque a medicao pedida foi feita, honesta e reprodutivel. Ressalva: o valor absoluto de SNR (~90-100 mil) nao e comparavel numericamente ao 7,71 do legado -- normalizacao/pipeline diferem (nao tenho o script original para calibrar); a comparacao valida e a robustez relativa (estabilidade sob seeds, colapso sob shuffle), nao o numero absoluto. Bin Sensitivity isolado e o teste de Goldston-Montgomery nao foram implementados (fora do escopo de execucao rapida); jitter cumpriu papel de robustez similar. Script e saidas brutas no scratchpad da sessao. | 0bf43e927499 |"
+    },
+    {
+      "termo": "squarefree",
+      "arquivo": "research/oportunidades/OP-087-picos-fft-em-gamma-n-2-do-crivo-squarefree-sobrevivem-a-n-1e.md",
+      "linha": 15,
+      "trecho": "# OP-087 — picos FFT em gamma_n/2 do crivo squarefree sobrevivem a N=1e7, seeds e detrend, ou sao artefato"
+    },
+    {
+      "termo": "gamma_n/2",
+      "arquivo": "research/oportunidades/OP-087-picos-fft-em-gamma-n-2-do-crivo-squarefree-sobrevivem-a-n-1e.md",
+      "linha": 15,
+      "trecho": "# OP-087 — picos FFT em gamma_n/2 do crivo squarefree sobrevivem a N=1e7, seeds e detrend, ou sao artefato"
+    },
+    {
+      "termo": "gamma_n/2",
+      "arquivo": "research/oportunidades/OP-087-picos-fft-em-gamma-n-2-do-crivo-squarefree-sobrevivem-a-n-1e.md",
+      "linha": 19,
+      "trecho": "Os picos da FFT de `E(e^u)·e^{-u/2}` em `γ_n/2` sobrevivem a N=10⁷, múltiplos seeds e"
+    },
+    {
+      "termo": "squarefree",
+      "arquivo": "research/oportunidades/OP-087-picos-fft-em-gamma-n-2-do-crivo-squarefree-sobrevivem-a-n-1e.md",
+      "linha": 43,
+      "trecho": "Buscado \"FFT\", \"gamma\", \"squarefree\", \"alpha\" na fila e em `research/oportunidades/`:"
+    },
+    {
+      "termo": "squarefree",
+      "arquivo": "research/oportunidades/OP-087-picos-fft-em-gamma-n-2-do-crivo-squarefree-sobrevivem-a-n-1e.md",
+      "linha": 49,
+      "trecho": "**Encerrada em 2026-08-31.** Script legado (validar_acoplamento_alpha_beta.py) nao existe neste checkout (nem em fontes-legadas/ nem em bundle de tarefa) -- reimplementei do zero (sieve squarefree ate N, prefixo Q(x), sinal E(e^u)e^{-u/2}, detrend linear em u, janela Hann, FFT propria, refino sub-bin por interpolacao parabolica em log-power). Resultado medido, independente do script original: em N=2e6 (baseline da OP) o pico refinado sai em gamma=7,0628 contra alvo gamma_1/2=7,0674 (desvio 0,0046, MELHOR que o desvio 0,0887 do legado). Em N=1e7: baseline gamma=7,0725 (desvio 0,0051); 3 seeds com jitter 0,3 deram 7,0735/7,0726/7,0731 (desvio <=0,006 em todos); janela deslocada para a segunda metade do intervalo em u deu gamma=7,0664 (desvio 0,001). Em TODOS os 6 testes em N=1e7 o pico do alvo e tambem o pico ABSOLUTO de todo o espectro (kAbs=kGlobal=kTarget), nao so um maximo local. Shuffle Control (embaralhar a serie antes da FFT, 2 seeds): SNR local cai de ~100.000 para 1,5-3,6 (nivel de ruido) e o pico salta para frequencia aleatoria sem relacao com o alvo -- exatamente a assinatura esperada de estrutura real destruida por embaralhamento, nao de artefato do histograma de valores. Isto satisfaz, por metodologia INDEPENDENTE, as condicoes que o criterio de encerramento do lab (nao desta OP) lista para 'resolvida': sobrevive a N=1e7, a multiplos seeds, a detrend logaritmico, com posicao de pico estavel. Nao promovo claim nem decido o desfecho do lab -- isso e do revisor-critico/dono; fecho a oportunidade porque a medicao pedida foi feita, honesta e reprodutivel. Ressalva: o valor absoluto de SNR (~90-100 mil) nao e comparavel numericamente ao 7,71 do legado -- normalizacao/pipeline diferem (nao tenho o script original para calibrar); a comparacao valida e a robustez relativa (estabilidade sob seeds, colapso sob shuffle), nao o numero absoluto. Bin Sensitivity isolado e o teste de Goldston-Montgomery nao foram implementados (fora do escopo de execucao rapida); jitter cumpriu papel de robustez similar. Script e saidas brutas no scratchpad da sessao."
+    },
+    {
+      "termo": "Perron",
+      "arquivo": "research/oportunidades/OP-359-a-constante-do-c-072-esta-errada-na-sexta-casa-0-726241-cont.md",
+      "linha": 41,
+      "trecho": "por *\"a dedução exata por Perron-Frobenius fornece o fator quadrático de"
+    },
+    {
+      "termo": "k-livre",
+      "arquivo": "research/oportunidades/OP-591-picos-de-fft-do-erro-k-livre-caem-em-gamma-k-nao-so-gamma-2-.log.md",
+      "linha": 2,
+      "trecho": "id: research.historico.oportunidades-op-591-picos-de-fft-do-erro-k-livre-caem-em-gamma-k-nao-so-gamma-2-"
+    },
+    {
+      "termo": "gamma/2",
+      "arquivo": "research/oportunidades/OP-591-picos-de-fft-do-erro-k-livre-caem-em-gamma-k-nao-so-gamma-2-.log.md",
+      "linha": 2,
+      "trecho": "id: research.historico.oportunidades-op-591-picos-de-fft-do-erro-k-livre-caem-em-gamma-k-nao-so-gamma-2-"
+    },
+    {
+      "termo": "k-livre",
+      "arquivo": "research/oportunidades/OP-591-picos-de-fft-do-erro-k-livre-caem-em-gamma-k-nao-so-gamma-2-.log.md",
+      "linha": 6,
+      "trecho": "alvo: research/oportunidades/OP-591-picos-de-fft-do-erro-k-livre-caem-em-gamma-k-nao-so-gamma-2-.md"
+    },
+    {
+      "termo": "gamma/2",
+      "arquivo": "research/oportunidades/OP-591-picos-de-fft-do-erro-k-livre-caem-em-gamma-k-nao-so-gamma-2-.log.md",
+      "linha": 6,
+      "trecho": "alvo: research/oportunidades/OP-591-picos-de-fft-do-erro-k-livre-caem-em-gamma-k-nao-so-gamma-2-.md"
+    },
+    {
+      "termo": "k-livre",
+      "arquivo": "research/oportunidades/OP-591-picos-de-fft-do-erro-k-livre-caem-em-gamma-k-nao-so-gamma-2-.log.md",
+      "linha": 11,
+      "trecho": "# Histórico — OP-591-picos-de-fft-do-erro-k-livre-caem-em-gamma-k-nao-so-gamma-2-.md"
+    },
+    {
+      "termo": "gamma/2",
+      "arquivo": "research/oportunidades/OP-591-picos-de-fft-do-erro-k-livre-caem-em-gamma-k-nao-so-gamma-2-.log.md",
+      "linha": 11,
+      "trecho": "# Histórico — OP-591-picos-de-fft-do-erro-k-livre-caem-em-gamma-k-nao-so-gamma-2-.md"
+    },
+    {
+      "termo": "k-livre",
+      "arquivo": "research/oportunidades/OP-591-picos-de-fft-do-erro-k-livre-caem-em-gamma-k-nao-so-gamma-2-.log.md",
+      "linha": 19,
+      "trecho": "| 1 | 2026-09-04 | sistema | dono | criacao | achado em dono: picos de FFT do erro k-livre caem em gamma/k, nao so gamma/2: a estrutura que o LAB-UNIFICACAO-FINE-STRUCTURE-ALPHA mediu e o polo de zeta(s)/zeta(ks), teoria classica reproduzida | 18f9b71ea2fe |"
+    },
+    {
+      "termo": "zeta(ks)",
+      "arquivo": "research/oportunidades/OP-591-picos-de-fft-do-erro-k-livre-caem-em-gamma-k-nao-so-gamma-2-.log.md",
+      "linha": 19,
+      "trecho": "| 1 | 2026-09-04 | sistema | dono | criacao | achado em dono: picos de FFT do erro k-livre caem em gamma/k, nao so gamma/2: a estrutura que o LAB-UNIFICACAO-FINE-STRUCTURE-ALPHA mediu e o polo de zeta(s)/zeta(ks), teoria classica reproduzida | 18f9b71ea2fe |"
+    },
+    {
+      "termo": "gamma/2",
+      "arquivo": "research/oportunidades/OP-591-picos-de-fft-do-erro-k-livre-caem-em-gamma-k-nao-so-gamma-2-.log.md",
+      "linha": 19,
+      "trecho": "| 1 | 2026-09-04 | sistema | dono | criacao | achado em dono: picos de FFT do erro k-livre caem em gamma/k, nao so gamma/2: a estrutura que o LAB-UNIFICACAO-FINE-STRUCTURE-ALPHA mediu e o polo de zeta(s)/zeta(ks), teoria classica reproduzida | 18f9b71ea2fe |"
+    },
+    {
+      "termo": "gamma_n/2",
+      "arquivo": "research/oportunidades/OP-591-picos-de-fft-do-erro-k-livre-caem-em-gamma-k-nao-so-gamma-2-.log.md",
+      "linha": 20,
+      "trecho": "| 2 | 2026-09-04 | dono | manual | correcao | preenchimento do corpo pelo dono: os nove picos em gamma_n/2 medidos em N=1e9, o teste discriminante em k=2,3,4 que move os picos para gamma/k, os dois geradores regeneraveis, o criterio de morte, e a secao do que NAO se sustenta (a mediana agregada contradiz a tese em k=2; o controle de embaralhamento de OP-087 pode estar medindo troca de expoente) | ebfad0dc8bee |"
+    },
+    {
+      "termo": "k-livre",
+      "arquivo": "research/oportunidades/OP-591-picos-de-fft-do-erro-k-livre-caem-em-gamma-k-nao-so-gamma-2-.md",
+      "linha": 15,
+      "trecho": "# OP-591 — picos de FFT do erro k-livre caem em gamma/k, nao so gamma/2: a estrutura que o LAB-UNIFICACAO-FINE-STRUCTURE-ALPHA mediu e o polo de zeta(s)/zeta(ks), teoria classica reproduzida"
+    },
+    {
+      "termo": "zeta(ks)",
+      "arquivo": "research/oportunidades/OP-591-picos-de-fft-do-erro-k-livre-caem-em-gamma-k-nao-so-gamma-2-.md",
+      "linha": 15,
+      "trecho": "# OP-591 — picos de FFT do erro k-livre caem em gamma/k, nao so gamma/2: a estrutura que o LAB-UNIFICACAO-FINE-STRUCTURE-ALPHA mediu e o polo de zeta(s)/zeta(ks), teoria classica reproduzida"
+    },
+    {
+      "termo": "gamma/2",
+      "arquivo": "research/oportunidades/OP-591-picos-de-fft-do-erro-k-livre-caem-em-gamma-k-nao-so-gamma-2-.md",
+      "linha": 15,
+      "trecho": "# OP-591 — picos de FFT do erro k-livre caem em gamma/k, nao so gamma/2: a estrutura que o LAB-UNIFICACAO-FINE-STRUCTURE-ALPHA mediu e o polo de zeta(s)/zeta(ks), teoria classica reproduzida"
+    },
+    {
+      "termo": "squarefree",
+      "arquivo": "research/oportunidades/OP-591-picos-de-fft-do-erro-k-livre-caem-em-gamma-k-nao-so-gamma-2-.md",
+      "linha": 19,
+      "trecho": "Os picos que `OP-087` mediu no espectro do erro do crivo squarefree **existem e nao sao artefato"
+    },
+    {
+      "termo": "squarefree",
+      "arquivo": "research/oportunidades/OP-591-picos-de-fft-do-erro-k-livre-caem-em-gamma-k-nao-so-gamma-2-.md",
+      "linha": 20,
+      "trecho": "de discretizacao** — e a posicao deles nao e propriedade do caso squarefree: ela e `gamma_n/k`"
+    },
+    {
+      "termo": "k-livre",
+      "arquivo": "research/oportunidades/OP-591-picos-de-fft-do-erro-k-livre-caem-em-gamma-k-nao-so-gamma-2-.md",
+      "linha": 21,
+      "trecho": "para o crivo **k-livre**, com `k` variando. Isso identifica a causa: a serie de Dirichlet dos"
+    },
+    {
+      "termo": "k-livre",
+      "arquivo": "research/oportunidades/OP-591-picos-de-fft-do-erro-k-livre-caem-em-gamma-k-nao-so-gamma-2-.md",
+      "linha": 22,
+      "trecho": "inteiros k-livres e `zeta(s)/zeta(ks)`, e por Perron os termos oscilatorios de"
+    },
+    {
+      "termo": "zeta(ks)",
+      "arquivo": "research/oportunidades/OP-591-picos-de-fft-do-erro-k-livre-caem-em-gamma-k-nao-so-gamma-2-.md",
+      "linha": 22,
+      "trecho": "inteiros k-livres e `zeta(s)/zeta(ks)`, e por Perron os termos oscilatorios de"
+    },
+    {
+      "termo": "Perron",
+      "arquivo": "research/oportunidades/OP-591-picos-de-fft-do-erro-k-livre-caem-em-gamma-k-nao-so-gamma-2-.md",
+      "linha": 22,
+      "trecho": "inteiros k-livres e `zeta(s)/zeta(ks)`, e por Perron os termos oscilatorios de"
+    },
+    {
+      "termo": "k-livre",
+      "arquivo": "research/oportunidades/OP-591-picos-de-fft-do-erro-k-livre-caem-em-gamma-k-nao-so-gamma-2-.md",
+      "linha": 23,
+      "trecho": "`Q_k(x) = #{n<=x : n e k-livre}` vem dos **zeros de `zeta(ks)`**, isto e `ks = rho = 1/2 + i*gamma`,"
+    },
+    {
+      "termo": "zeta(ks)",
+      "arquivo": "research/oportunidades/OP-591-picos-de-fft-do-erro-k-livre-caem-em-gamma-k-nao-so-gamma-2-.md",
+      "linha": 23,
+      "trecho": "`Q_k(x) = #{n<=x : n e k-livre}` vem dos **zeros de `zeta(ks)`**, isto e `ks = rho = 1/2 + i*gamma`,"
+    },
+    {
+      "termo": "gamma_n/2",
+      "arquivo": "research/oportunidades/OP-591-picos-de-fft-do-erro-k-livre-caem-em-gamma-k-nao-so-gamma-2-.md",
+      "linha": 45,
+      "trecho": "`f=5` e `f=35` caem em `gamma_n/2`:"
+    },
+    {
+      "termo": "gamma_n/2",
+      "arquivo": "research/oportunidades/OP-591-picos-de-fft-do-erro-k-livre-caem-em-gamma-k-nao-so-gamma-2-.md",
+      "linha": 47,
+      "trecho": "| pico medido | alvo `gamma_n/2` | erro (em larguras de lobulo) |"
+    },
+    {
+      "termo": "gamma_n/2",
+      "arquivo": "research/oportunidades/OP-591-picos-de-fft-do-erro-k-livre-caem-em-gamma-k-nao-so-gamma-2-.md",
+      "linha": 59,
+      "trecho": "O decimo (34,7774) nao casa com nenhum `gamma_n/2` da lista de 15 zeros usada."
+    },
+    {
+      "termo": "gamma/2",
+      "arquivo": "research/oportunidades/OP-591-picos-de-fft-do-erro-k-livre-caem-em-gamma-k-nao-so-gamma-2-.md",
+      "linha": 65,
+      "trecho": "| 2 | `gamma/2` | **8** | 0 | 0 |"
+    },
+    {
+      "termo": "gamma/2",
+      "arquivo": "research/oportunidades/OP-591-picos-de-fft-do-erro-k-livre-caem-em-gamma-k-nao-so-gamma-2-.md",
+      "linha": 69,
+      "trecho": "Em `k=3` os picos de `gamma/2` — que em `k=2` sao os oito maiores — desaparecem por completo"
+    },
+    {
+      "termo": "gamma/2",
+      "arquivo": "research/oportunidades/OP-591-picos-de-fft-do-erro-k-livre-caem-em-gamma-k-nao-so-gamma-2-.md",
+      "linha": 76,
+      "trecho": "`gamma/2`, nao em `gamma`."
+    },
+    {
+      "termo": "squarefree",
+      "arquivo": "research/oportunidades/OP-591-picos-de-fft-do-erro-k-livre-caem-em-gamma-k-nao-so-gamma-2-.md",
+      "linha": 87,
+      "trecho": "python research/labs/unificacao-fine-structure-alpha/codigo/espectro-squarefree-gamma-meio.py"
+    },
+    {
+      "termo": "k-livre",
+      "arquivo": "research/oportunidades/OP-591-picos-de-fft-do-erro-k-livre-caem-em-gamma-k-nao-so-gamma-2-.md",
+      "linha": 88,
+      "trecho": "python research/labs/unificacao-fine-structure-alpha/codigo/espectro-k-livre-gamma-sobre-k.py"
+    },
+    {
+      "termo": "k-livre",
+      "arquivo": "research/oportunidades/OP-591-picos-de-fft-do-erro-k-livre-caem-em-gamma-k-nao-so-gamma-2-.md",
+      "linha": 102,
+      "trecho": "1. Rodando `espectro-k-livre-gamma-sobre-k.py` em `N = 10^9`, o placar de `k=3` deixar de separar:"
+    },
+    {
+      "termo": "gamma/2",
+      "arquivo": "research/oportunidades/OP-591-picos-de-fft-do-erro-k-livre-caem-em-gamma-k-nao-so-gamma-2-.md",
+      "linha": 103,
+      "trecho": "se `gamma/2` casar com **1 ou mais** dos 8 maiores picos em `k=3`, ou se `gamma/3` casar com"
+    },
+    {
+      "termo": "gamma_n/2",
+      "arquivo": "research/oportunidades/OP-591-picos-de-fft-do-erro-k-livre-caem-em-gamma-k-nao-so-gamma-2-.md",
+      "linha": 105,
+      "trecho": "2. Em `k=2`, menos de **7** dos 8 maiores picos casarem com `gamma_n/2` dentro de 0,15 largura de"
+    },
+    {
+      "termo": "zeta(ks)",
+      "arquivo": "research/oportunidades/OP-591-picos-de-fft-do-erro-k-livre-caem-em-gamma-k-nao-so-gamma-2-.md",
+      "linha": 107,
+      "trecho": "3. A derivacao de Perron para `zeta(s)/zeta(ks)` nao localizar os polos oscilatorios em"
+    },
+    {
+      "termo": "Perron",
+      "arquivo": "research/oportunidades/OP-591-picos-de-fft-do-erro-k-livre-caem-em-gamma-k-nao-so-gamma-2-.md",
+      "linha": 107,
+      "trecho": "3. A derivacao de Perron para `zeta(s)/zeta(ks)` nao localizar os polos oscilatorios em"
+    },
+    {
+      "termo": "gamma/2",
+      "arquivo": "research/oportunidades/OP-591-picos-de-fft-do-erro-k-livre-caem-em-gamma-k-nao-so-gamma-2-.md",
+      "linha": 116,
+      "trecho": "no repositorio; o `INDEX.md` de artigos vive em `artigos/INDEX.md`, na raiz, e nao cita `gamma/2`)."
+    },
+    {
+      "termo": "squarefree",
+      "arquivo": "research/oportunidades/OP-591-picos-de-fft-do-erro-k-livre-caem-em-gamma-k-nao-so-gamma-2-.md",
+      "linha": 118,
+      "trecho": "`gamma/2`** do crivo squarefree. `R-11` (Selberg Duplication) foi retratada por ser identidade"
+    },
+    {
+      "termo": "gamma/2",
+      "arquivo": "research/oportunidades/OP-591-picos-de-fft-do-erro-k-livre-caem-em-gamma-k-nao-so-gamma-2-.md",
+      "linha": 118,
+      "trecho": "`gamma/2`** do crivo squarefree. `R-11` (Selberg Duplication) foi retratada por ser identidade"
+    },
+    {
+      "termo": "Perron",
+      "arquivo": "research/oportunidades/OP-591-picos-de-fft-do-erro-k-livre-caem-em-gamma-k-nao-so-gamma-2-.md",
+      "linha": 124,
+      "trecho": "derivacao de Perron e pelo teste em `k`, e **nao** por citacao publicada. Localizar a referencia"
+    },
+    {
+      "termo": "gamma_n/2",
+      "arquivo": "research/oportunidades/OP-591-picos-de-fft-do-erro-k-livre-caem-em-gamma-k-nao-so-gamma-2-.md",
+      "linha": 131,
+      "trecho": "mediana em `gamma_n/4` (3,23x o piso, percentil 76,7) ficou **acima** da de `gamma_n/2` (3,01x,"
+    },
+    {
+      "termo": "x^{-1/4}",
+      "arquivo": "research/oportunidades/OP-591-picos-de-fft-do-erro-k-livre-caem-em-gamma-k-nao-so-gamma-2-.md",
+      "linha": 145,
+      "trecho": "cujo erro vai como `sqrt(x)`, muito maior que `x^{1/4}` — dividir por `x^{1/4}` explode, e o"
+    },
+    {
+      "termo": "x^{1/4}",
+      "arquivo": "research/oportunidades/OP-591-picos-de-fft-do-erro-k-livre-caem-em-gamma-k-nao-so-gamma-2-.md",
+      "linha": 145,
+      "trecho": "cujo erro vai como `sqrt(x)`, muito maior que `x^{1/4}` — dividir por `x^{1/4}` explode, e o"
+    }
+  ],
+  "total_hits": 95,
+  "conclusao": "ocorrencias para as consultas declaradas"
+}

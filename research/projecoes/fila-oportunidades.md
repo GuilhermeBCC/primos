@@ -12,7 +12,7 @@ atualizado_em: 2026-09-04
 **Gerado por** `node research/ferramentas/oportunidades.js fila`. Não editar à mão:
 divergência entre esta projeção e os documentos é defeito da projeção.
 
-Total: 590.
+Total: 591.
 
 A coluna **evidência** compara os digests de `medido_em` com os arquivos no disco de
 hoje: `ok` = intacta, `movida` = o que a oportunidade mediu mudou depois de ela ser
@@ -39,6 +39,7 @@ não aferível por declaração. `movida` bloqueia a triagem até alguém reler 
 | OP-589 | `defeito` | aberta | — | T-076 / RC-T-076 achado 1, faixa 7 servida a agente-3 em 2026-09-04 | 2026-09-04 | [[research/oportunidades/OP-589-o-log-md-de-900-264-b-do-lab-sato-tate-vertical-cliques-font]] |
 | OP-590 | `defeito` | aberta | — | T-120, rito de conformidade por sub-agente-2-f | 2026-09-04 | [[research/oportunidades/OP-590-montar-contexto-js-pina-fonte-md-em-crlf-e-guarda-a-copia-em]] |
 | OP-592 | `defeito` | aberta | — | RC-T-120-r6, ao remedir os 51 pinos do bundle de T-120 pelo lado vivo em 2026-09-04 | 2026-09-04 | [[research/oportunidades/OP-592-fonte-congelada-em-bundle-nao-sabe-que-a-origem-recebeu-erra]] |
+| OP-593 | `defeito` | aberta | — | dono | 2026-09-04 | [[research/oportunidades/OP-593-c-090-esta-confirmed-em-r3-por-evidencia-computacional-e-o-u]] |
 
 ## Aceitas
 

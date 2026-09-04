@@ -1,0 +1,13 @@
+GROUND TRUTH do pipeline: sinal com 8 frequencias = gamma_n/2 exatos
+   picos recuperados: 7.0706 10.5100 12.5068 15.2000 16.4862 18.7957 20.4514 21.6666
+   placar -> {2: 7, 3: 0, 4: 1} (esperado: /2 alto)
+
+NULO N4 — pipeline inteiro sobre sinal de 8 oscilacoes em frequencias aleatorias  (R = 3000)
+   divisor |  media |  p50 |  p95 |  p99 |  max | P(X >= observado)  [observado]
+     /2     |  0.424 |    0 |    2 |    2 |    4 | P(X>=8) = 0.000e+00   [k=2 medido: 8/8]
+     /2     |  0.424 |    0 |    2 |    2 |    4 | P(X>=0) = 1.000e+00   [k=3 medido: 0/8]
+     /3     |  0.753 |    1 |    2 |    3 |    5 | P(X>=6) = 0.000e+00   [k=3 medido: 6/8]
+     /4     |  0.758 |    1 |    2 |    3 |    5 | P(X>=3) = 3.100e-02   [k=4 medido: 3/8]
+     P(placar de /2 == 0) = 0.6377
+
+(742.7 s)

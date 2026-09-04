@@ -1,0 +1,24 @@
+PINOS DECLARADOS EM OP-591 (secao 'Custo estimado') CONTRA OS BYTES DO BUNDLE
+
+  espectro-squarefree-gamma-meio.py
+    declarado em OP-591 : dd93150e60c09ac0...
+    bytes do bundle (LF)         fc92f775afdff1af...  4958 bytes  
+    CRLF                         ed3e1858352266c3...  5071 bytes  
+    sem quebra de linha final    7378d28607c7d035...  4957 bytes  
+    com quebra de linha extra    dd6948e55d9f2e6d...  4959 bytes  
+    com BOM UTF-8                fd51e89744243148...  4961 bytes  
+    CRLF + BOM                   e221e7d6c06222ed...  5074 bytes  
+    UTF-16LE com BOM             38b32f65da2111b6...  9900 bytes  
+    VEREDITO: PINO NAO REPRODUZ em nenhuma das 7 formas testadas
+
+  espectro-k-livre-gamma-sobre-k.py
+    declarado em OP-591 : aa90d070883d600a...
+    bytes do bundle (LF)         63e2758debf21e03...  4703 bytes  
+    CRLF                         8ed6716340af959f...  4818 bytes  
+    sem quebra de linha final    61fedd400d6a9993...  4702 bytes  
+    com quebra de linha extra    4b4fd89ae7fa68ee...  4704 bytes  
+    com BOM UTF-8                d15cae4f876e4249...  4706 bytes  
+    CRLF + BOM                   fa7ad442fd7492ed...  4821 bytes  
+    UTF-16LE com BOM             6f6b2c1e1049aa41...  9406 bytes  
+    VEREDITO: PINO NAO REPRODUZ em nenhuma das 7 formas testadas
+

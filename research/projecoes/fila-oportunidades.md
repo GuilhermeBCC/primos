@@ -12,7 +12,7 @@ atualizado_em: 2026-09-04
 **Gerado por** `node research/ferramentas/oportunidades.js fila`. Não editar à mão:
 divergência entre esta projeção e os documentos é defeito da projeção.
 
-Total: 586.
+Total: 587.
 
 A coluna **evidência** compara os digests de `medido_em` com os arquivos no disco de
 hoje: `ok` = intacta, `movida` = o que a oportunidade mediu mudou depois de ela ser
@@ -36,7 +36,8 @@ não aferível por declaração. `movida` bloqueia a triagem até alguém reler 
 | OP-585 | `defeito` | aberta | — | RC-T-135 achado 3, reconferido por agente-1 em 2026-09-03 ao fechar o parecer | 2026-09-03 | [[research/oportunidades/OP-585-a-linha-caso-feliz-c-074-citacoes-3-conferida-s-da-tabela-da]] |
 | OP-586 | `defeito` | aberta | — | T-066 / RC-T-066 | 2026-09-03 | [[research/oportunidades/OP-586-parecer-nao-grava-autor-rc-t-066-voltou-com-parecer-autor-nu]] |
 | OP-587 | `defeito` | aberta | — | T-120, evento 000025, reentrega de agente-2 em 2026-09-04 | 2026-09-03 | [[research/oportunidades/OP-587-motivo-de-transicao-de-entrega-aceita-placeholder-e-nao-tem-]] |
-| OP-588 | `defeito` | aberta | — | RC-T-138 achados 2, 3 e 4 (maior/maior/menor, agente-2), remedidos por agente-1 em 2026-09-04 no HEAD 88907adf | 2026-09-04 | [[research/oportunidades/OP-588-camada-1-de-motor-py-casa-numero-por-substring-sem-fronteira]] |
+| OP-588 | `defeito` | aberta | ok | RC-T-138 achados 2, 3 e 4 (maior/maior/menor, agente-2), remedidos por agente-1 em 2026-09-04 no HEAD 88907adf | 2026-09-04 | [[research/oportunidades/OP-588-camada-1-de-motor-py-casa-numero-por-substring-sem-fronteira]] |
+| OP-589 | `defeito` | aberta | — | T-076 / RC-T-076 achado 1, faixa 7 servida a agente-3 em 2026-09-04 | 2026-09-04 | [[research/oportunidades/OP-589-o-log-md-de-900-264-b-do-lab-sato-tate-vertical-cliques-font]] |
 
 ## Aceitas
 

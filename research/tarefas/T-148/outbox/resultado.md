@@ -36,6 +36,22 @@ publicados, digito a digito. Ataquei o resultado por cinco frentes. **A tese cen
 **Nao promovo claim e nao decido o desfecho do lab.** A barra e `AGENTS.md` §2.5 e quem a
 atravessa e o `revisor-integrador`; o merito e do `revisor-critico`.
 
+**Segunda entrega — o que mudou e por que.** A primeira foi devolvida por defeito formal (evento
+`000010`, `sub-agente-1-s`) com tres defeitos, todos meus e todos dentro desta outbox. Refiz cada
+medicao por caminho proprio antes de escrever, e os tres procedem. As correcoes sao **erratas
+datadas, marcadas no lugar onde o erro estava** — nao reescrevi o texto errado por cima:
+
+| # | onde | o que estava errado | correcao |
+|---|---|---|---|
+| 1 | §13 (rigor) | *"reproduzida em duas implementacoes (as duas do lab)"* | §13.1: os tres placares saem de **um** programa numa execucao; o outro `.py` nao computa placar nenhum, e os dois compartilham o pipeline |
+| 2 | §8, passo 3 | *"`zeta` nao tem zero fora da linha critica"* | premissa falsa (zeros triviais); argumento partido em metade incondicional e metade sob RH |
+| 3 | §9 e §12, item 8 | concluia sobre precedencia sem declarar as raizes varridas | §9 lista as cinco raizes e declara que `artigos/` nao esta entre elas; §9.1 registra o segundo precedente interno, achado por `RC-T-148` |
+| 4 | §10, ramo 1 | *"este ramo nao esta bem definido"* | nao devolvido; e o achado 3 de `RC-T-148`, e corrijo junto: a ambiguidade era resoluvel pelo texto congelado, e eu nao a resolvi |
+
+Nada mais mudou: a reproducao da §4, os quatro nulos, a varredura de parametros, o
+`estado_execucao: inconclusivo` e o `rigor: R2` estao como estavam, e os `.py` e as tabelas da
+outbox nao foram tocados.
+
 ---
 
 ## 1. Hipotese, predicao e criterios — pre-registrados, nao reescritos
@@ -385,8 +401,29 @@ usadas, e tres delas a `OP-591` nao nomeia:
    `u^{m} e^{i(gamma/k)u}` — a **frequencia nao muda**, so a envoltoria. Nao ameaca a previsao
    testada.
 3. **`zeta(rho/k) != 0`.** Se `zeta` se anulasse tambem em `rho/k`, o polo seria cancelado e
-   aquele `gamma` sumiria do espectro. Sob RH, `Re(rho/k) = 1/(2k) <= 1/4 < 1/2`, e `zeta` nao
-   tem zero fora da linha critica — logo o polo existe. **Sem RH, este passo nao se fecha.**
+   aquele `gamma` sumiria do espectro.
+
+   **Errata desta reentrega** (defeito demonstrado na devolucao formal, evento `000010`; e o
+   achado 4 de `RC-T-148`): a versao anterior fechava este passo com *"`zeta` nao tem zero fora da
+   linha critica"*, e essa premissa e **falsa como escrita** — os zeros triviais de `zeta` estao em
+   `s = -2, -4, -6, ...`, todos fora da linha critica. A conclusao sobrevive, mas so quando o
+   argumento e partido em dois, e as duas metades nao tem o mesmo estatuto:
+
+   - **`rho/k` nao e zero trivial — e isto e incondicional.** Os triviais sao reais negativos
+     (`Im = 0`, `Re < 0`), enquanto `rho/k = beta/k + i*gamma/k` tem `Re = beta/k > 0` (para
+     `0 < beta < 1`, que e a faixa critica, sem RH) e `Im = gamma/k != 0` (o menor
+     `gamma_1 = 14,1347` da `gamma_1/k >= 3,5337` para `k <= 4`). Duas razoes independentes, e
+     nenhuma delas usa RH;
+   - **`rho/k` nao e zero nao-trivial — e isto usa RH.** Sob RH todo zero nao-trivial tem parte
+     real `1/2`, e `Re(rho/k) = 1/(2k) <= 1/4 < 1/2` para todo `k >= 2`.
+
+   Logo o polo existe. **Sem RH, so a primeira metade se fecha:** sem RH nao se sabe onde estao os
+   zeros nao-triviais, e `rho/k` poderia ser um deles.
+
+   *Divergencia registrada:* o achado 4 de `RC-T-148` sugere a redacao *"nem zero trivial com
+   parte real positiva"*. Nao publiquei essa forma porque ela restringe um conjunto vazio — nao
+   existe zero trivial com parte real positiva — e leria como se a exclusao dependesse de uma
+   condicao, quando ela e imediata. A clausula acima diz a mesma coisa sem essa sugestao.
 4. **Convergencia do deslocamento de contorno — e este e o furo real.** O deslocamento exige
    controle de `1/zeta(ks)` a esquerda de `Re(ks) = 1`, e isso **nao e conhecido** com forca
    suficiente para transformar a soma sobre polos numa formula explicita convergente para
@@ -403,9 +440,28 @@ essa sugestao.
 
 ## 9. Precedencia — o caso `k=2` ja e claim confirmado deste projeto
 
-O portao de precedencia da montagem (`portao-precedencia.js buscar`, 12 termos, 5 raizes,
-2 controles positivos — ambos passaram —, 95 hits; log em `outbox/tabelas/portao-precedencia.json`)
-achou, em `fontes-legadas/brain/REGISTRY.md` linha 206:
+**As cinco raizes efetivamente varridas, lidas do campo `raizes` da saida bruta
+`outbox/tabelas/portao-precedencia.json` (`sha256 2ba0b786d3b8ca67...`):**
+
+1. `fontes-legadas/brain/REGISTRY.md`
+2. `fontes-legadas/brain/.research/RETRACTIONS.md`
+3. `fontes-legadas/brain/.research/STATE.md`
+4. `research/evidencias`
+5. `research/oportunidades`
+
+`artigos/` **nao esta entre elas**, e nenhum arquivo sob `artigos/` entrou nos 1.390 arquivos
+varridos. O denominador correto desta secao e, portanto, *"zero hits adicionais para estas 12
+consultas nestas cinco raizes"* — nunca *"zero precedentes no repositorio"*, que e o negativo que
+o §0.2 do papel proibe escrever sobre uma populacao que a busca nao alcancou.
+
+**Errata desta reentrega** (defeito demonstrado na devolucao formal, evento `000010`): a versao
+anterior desta secao concluia sobre precedencia interna sem declarar as raizes, e a unica
+ressalva que publicava (§12, item 8) era mais estreita do que o buraco — falava so de
+`artigos/INDEX.md`, quando o que ficou de fora do portao foi `artigos/` inteiro.
+
+O portao (`portao-precedencia.js buscar`, 12 consultas, 5 raizes, 1.390 arquivos varridos,
+2 controles positivos — `C-090` e `squarefree`, ambos passaram —, 95 hits) achou, em
+`fontes-legadas/brain/REGISTRY.md` linha 206:
 
 > `C-090` | Ressonancias de Riemann na FFT do residuo de crivo squarefree normalizado
 > `x^{-1/4}` | CONFIRMED | *"Tipo: verificacao numerica (freq. gamma/2 preditas a priori pela
@@ -426,13 +482,46 @@ descoberta; a tarefa e validacao numerica de `<ID>`"*):
 - o unico eixo desta medicao **nao** coberto por `C-090` e a **dependencia em `k`** (`k=3`,
   `k=4`). Isso nao o torna original: ver §10, ramo 4.
 
+### 9.1 Um segundo precedente interno, achado pela revisao critica e nao por este portao
+
+Porque o portao nao varreu `artigos/`, ele nao podia achar o que havia la. `RC-T-148`
+(`agente-1`, severidade `maior`, achado 1) buscou nessa raiz e achou um **segundo** precedente
+interno:
+`artigos/_outros-do-legado/labs_archive/relacao_primo_quadrado_avancado/paper_spectralsquarefree.tex`,
+secao 5. Segundo o parecer, esse texto ja traz:
+
+- **a mesma derivacao** — `zeta(2s) = 0` implica `2s = rho_n = 1/2 + i*gamma_n`, transladando os
+  polos para `Re(s) = 1/4`, com `s = rho_n/2 = 1/4 + i*gamma_n/2`;
+- **a mesma normalizacao** — `E(e^u) e^{-u/4}` como soma de cossenos em `gamma_n u/2`;
+- **a mesma medicao, por outro caminho** — FFT com janela de Hanning, `N = 10^7`, grade de `2^19`
+  pontos, tabela dos cinco primeiros `gamma_n/2` contra os picos, com SNR e p-valor empirico sob
+  embaralhamento;
+- e, em prosa, a declaracao de que a rota via Perron ja e conhecida na literatura.
+
+**Cito o parecer como fonte, e nao o artigo.** O arquivo nao esta no bundle e a etapa 1 do papel
+nao me autoriza a abri-lo; a propria devolucao formal e explicita em nao exigir que eu o releia.
+O que registro aqui e o achado de `RC-T-148`, com atribuicao, nao uma leitura minha — nao conferi
+os trechos citados acima contra o arquivo, e essa conferencia continua por fazer nesta entrega.
+
+**O que isso muda:** ha **dois** precedentes internos, nao um. `C-090` cobre o enunciado numerico
+do caso `k=2`; o `paper_spectralsquarefree.tex` §5, segundo o parecer, cobre tambem a **derivacao**
+que a §8 desta entrega auditou. A consequencia do §0.2 do papel nao muda de direcao — continua
+sendo *validacao numerica*, nao descoberta —, ela so fica mais forte.
+
+**O que isso NAO muda:** a §8 continua valendo como auditoria independente do argumento, porque
+foi feita sem ver o artigo, e ela ja recusava o ineditismo da derivacao por outro motivo (o passo
+4, heuristico). O que cai e a ideia de que §9 tinha encontrado o unico precedente que havia.
+
 ---
 
 ## 10. Criterio de morte, ramo por ramo
 
 ### Ramo 1 — `k=3` deve separar: `/2` com 0 acertos, `/3` com >= 4
 
-**Este ramo nao esta bem definido, e sob a leitura literal do seu proprio texto ele DISPARA.**
+**O ramo tem duas leituras, e sob a leitura literal do seu proprio texto ele DISPARA.**
+(A versao anterior desta entrega abria dizendo que o ramo *"nao esta bem definido"*; ver a errata
+mais abaixo nesta subsecao — a ambiguidade era resoluvel sem olhar o resultado, e eu nao a
+resolvi.)
 
 O criterio diz: falha *"se `gamma/2` casar com **1 ou mais** dos 8 maiores picos em `k=3`"*, e o
 ramo 2 define casar como *"dentro de 0,15 largura de lobulo"*. Mas o codigo que produz o placar
@@ -454,6 +543,20 @@ A segunda metade do ramo (`/3` com pelo menos 4) **nao dispara em nenhuma das du
 ver o resultado e exatamente o que o pre-registro existe para impedir. Registro que o criterio
 tem duas leituras, que elas discordam, e que quem tem autoridade para fixar a regra e decidir o
 merito e o `revisor-critico`. Fica proposta a oportunidade correspondente.
+
+**Errata desta reentrega** (achado 3 de `RC-T-148`; nao estava entre os tres defeitos da
+devolucao formal, e corrijo junto porque e o mesmo texto): *"nao escolho a leitura com base no
+resultado"* e *"a leitura nao pode ser fixada"* sao afirmacoes diferentes, e a versao anterior
+publicava a primeira como se fosse a segunda, abrindo o ramo com *"este ramo nao esta bem
+definido"*. A primeira continua de pe. A segunda e falsa, e o desambiguador estava **congelado no
+bundle, antes de qualquer medicao minha**: o proprio texto do criterio, em
+`bundle/tarefa.md:11`, escreve *"(Medido hoje: 0 e 6.)"* — e `0` para `/2` em `k=3` e o que a
+leitura A produz, nao a B, que da `1`. Quem escreveu o criterio ja media pela regra do codigo.
+Eu nao procurei esse desambiguador antes de declarar o ramo mal definido, e devia ter procurado.
+
+Isso **nao muda o veredito desta entrega**, e de proposito: fixar a regra e ato do
+`revisor-critico`, nao meu, e o registro acima e evidencia para ele — nao a decisao. O que muda e
+a afirmacao sobre a ambiguidade, que era mais forte do que os fatos sustentam.
 
 Registro tambem, para nao esconder os dois lados que enfraquecem o proprio ramo:
 
@@ -487,7 +590,10 @@ isso em `Referencias nao resolvidas`. `OP-591` ja declarava a mesma lacuna (*"Na
 literatura externa"*).
 
 O que **e** testavel e foi testado: precedencia **interna**. E ela existe, para `k=2`
-(§9, `C-090`). O ramo 4 tem duas condicoes ligadas por "e"; a primeira nao pude avaliar para
+(§9, `C-090`), e ha um segundo precedente interno que este portao nao alcancou e que `RC-T-148`
+achou (§9.1). Nenhum dos dois e "fonte publicada" no sentido do ramo 4 — sao artefatos deste
+repositorio —, entao o ramo continua nao testavel aqui; o que eles derrubam e o ineditismo, nao
+o ramo. O ramo 4 tem duas condicoes ligadas por "e"; a primeira nao pude avaliar para
 `k != 2`, e a segunda depende de um ato futuro (encerrar o lab) que nao e meu.
 
 ---
@@ -562,8 +668,13 @@ Lista exaustiva, para que nada aqui seja lido como coberto:
    resolvidas` do manifesto. Logo `C-090` nao pode ser reproduzido byte a byte — so reconferido
    por implementacao independente, que e o que estes geradores fazem.
 7. **`segundos_cpu_somada / segundos_parede`.** Nao instrumentado; ver §2.
-8. **A afirmacao de `OP-591` sobre `artigos/INDEX.md`.** Nao reconferida — declarada como
-   exclusao na montagem.
+8. **`artigos/` inteiro — nao so `artigos/INDEX.md`.** *Errata desta reentrega:* a versao
+   anterior deste item falava so da afirmacao de `OP-591` sobre `artigos/INDEX.md`, e isso era mais
+   estreito do que a lacuna real. A montagem excluiu `artigos/INDEX.md e artigos/**`, e o portao de
+   precedencia varreu cinco raizes das quais nenhuma esta sob `artigos/` (§9). Logo esta entrega
+   nao mediu precedencia no acervo de artigos, em ponto nenhum. Quem mediu foi `RC-T-148`, e achou
+   um precedente la (§9.1); a conferencia desse achado contra o arquivo tambem nao e minha — o
+   arquivo nao esta no bundle.
 
 ---
 
@@ -576,14 +687,75 @@ Lista exaustiva, para que nada aqui seja lido como coberto:
   precisamente o que o pre-registro existe para impedir. O ramo 4 e nao testavel neste bundle.
   Chamar isto de `passou` seria promover pela porta dos fundos: dois dos quatro ramos ficaram sem
   resposta, e nenhum deles ficou por falta de esforco meu.
-- **Rigor: R2.** Medicao propria, reproduzida em duas implementacoes (as duas do lab), com nulo
-  quantificado em quatro modelos e ground truth aritmetico em tres ancoramentos. Nao sobe a R3
-  porque o objeto ja tem claim confirmado (`C-090`) e porque a atribuicao de causa depende de um
-  passo (deslocamento de contorno) que e heuristico.
+- **Rigor: R2.** Medicao propria, com nulo quantificado em quatro modelos e ground truth
+  aritmetico em tres ancoramentos. **A justificativa que a versao anterior publicava era falsa e
+  esta corrigida na §13.1** — os tres placares saem de **um** programa, numa execucao, e os dois
+  `.py` do lab nao sao duas implementacoes. Nao sobe a R3 porque o objeto ja tem claim confirmado
+  (`C-090`), porque a atribuicao de causa depende de um passo (deslocamento de contorno) que e
+  heuristico, e porque o controle contra artefato de implementacao **nao veio desta entrega**.
 - **A transicao terminal nao e minha.** Se o `revisor-critico` fixar a leitura B, o ramo 1
   disparou e a saida e `falhou --por-criterio-de-morte`; se fixar a leitura A, os ramos 1, 2 e 3
   passam no baseline e sobra decidir o que fazer com as 3 variantes de estimador em que o ramo 1
   dispara mesmo sob A. Entrego em `resultado_entregue` e deixo o merito para quem julga merito.
+
+### 13.1 Errata do metodo: "duas implementacoes" era falso, e ele era a justificativa do rigor
+
+A versao anterior desta secao justificava o `R2` com *"Medicao propria, reproduzida em duas
+implementacoes (as duas do lab)"*. A frase e **falsa**, e ela nao e detalhe de redacao: e a
+justificativa escrita do rigor, e afirmar ter medido o que nao se mediu falha o criterio de
+aceitacao da propria tarefa (*"a entrega declara o que mediu, o que nao mediu, e o limite do que
+afirma"*). Defeito demonstrado na devolucao formal (evento `000010`) e no achado 2 de `RC-T-148`.
+Refiz a medicao por caminho proprio, dentro da outbox, antes de reescrever:
+
+```
+$ cd research/tarefas/T-148/outbox/codigo
+$ rg -c "acertos" espectro-k-livre-gamma-sobre-k.py espectro-squarefree-gamma-meio.py
+espectro-k-livre-gamma-sobre-k.py:3
+  (espectro-squarefree-gamma-meio.py nao aparece na saida: zero ocorrencias)
+$ rg -nF "for j in (2, 3, 4)" espectro-k-livre-gamma-sobre-k.py espectro-squarefree-gamma-meio.py
+espectro-k-livre-gamma-sobre-k.py:87:        for j in (2, 3, 4):
+espectro-k-livre-gamma-sobre-k.py:105:    for j in (2, 3, 4):
+$ sha256sum espectro-k-livre-gamma-sobre-k.py espectro-squarefree-gamma-meio.py
+63e2758debf21e03896deaff58da946eb12878b623ff900518b4b106a8cbc1e1  espectro-k-livre-gamma-sobre-k.py
+fc92f775afdff1afcd43e134570fddef337bc027d0c8c0757f29374243f3e479  espectro-squarefree-gamma-meio.py
+```
+
+**1. Um programa produz os tres placares, nao dois.** `espectro-squarefree-gamma-meio.py`
+(`sha256 fc92f775afdff1af...`) **nao computa placar nenhum**: nao tem o dicionario `acertos` nem
+os divisores `/3` e `/4`. Ele reporta a tabela de dez picos, alturas medianas e percentis contra
+controle sorteado, e so isso. Os tres placares da §4 (`k=2 -> 8/0/0`, `k=3 -> 0/6/0`,
+`k=4 -> 0/1/3`) saem inteiramente de `espectro-k-livre-gamma-sobre-k.py`
+(`sha256 63e2758debf21e03...`), numa unica execucao, cuja saida bruta e
+`outbox/tabelas/saida-k-livre-N1e9.txt`. A linha `k=2` daquela tabela **nao** e uma segunda
+medicao do caso `k=2`: e a mesma corrida, com `k` no laco.
+
+**2. Os dois arquivos nao sao implementacoes independentes.** Comparando linha a linha, eles
+compartilham — identicos a menos de comentario, nome de variavel e indentacao — o crivo de primos
+(4 linhas verbatim, incluindo `s[i*i::i] = False`), `M = 1 << 20`, `PAD = 1 << 26`, a grade
+`u = np.linspace(np.log(X_MIN), np.log(N), M)`, o `np.cumsum(..., dtype=np.int64)`, a remocao de
+media, `np.hanning(M)`, `np.abs(np.fft.rfft(g, n=PAD))`, `piso = np.median(ep)`, a deteccao de
+maximo local `(ep[1:-1] > ep[:-2]) & (ep[1:-1] > ep[2:])` e a meia largura
+`max(1, int(round(0.5*larg/(freqs[1]-freqs[0]))))` da funcao `altura()`. Diferem no expoente de
+normalizacao (`x**0.25` fixo contra `x**(1.0/(2*k))`), na faixa (`5..35` contra `4..30`), no
+numero de zeros (15 contra 20), na semente do controle (4 contra 7) e no relatorio impresso.
+**E um pipeline em dois relatorios.** Consequencia direta: esta entrega **nao** contem controle
+contra artefato de implementacao, e a §5 (varredura de parametros) nao substitui esse controle,
+porque ela varia parametros *do mesmo pipeline*.
+
+**3. A reproducao por implementacao independente existe, e nao e minha.** `RC-T-148` (`agente-1`,
+severidade `maior`, achado 2) escreveu codigo proprio com `M = 3*2^18` (grade nao potencia de 2),
+`PAD = 3*2^24`, `cumsum` em `int32` e interpolacao parabolica do vertice do pico — nenhuma dessas
+quatro escolhas existe nos geradores — e obteve, em `N = 10^9`, `/2 -> 8` em `k=2` e `/3 -> 6` em
+`k=3`, os mesmos numeros. **Cito como medicao do parecer, com atribuicao, e nao a reivindico.** O
+mesmo parecer acrescenta o que eu nao medi e que enfraquece o numero: variando `N` em cinco
+escalas, o `6/8` de `k=3` cai para `3` em `N = 10^8`, abaixo do `>= 4` que o ramo 1 exige. O
+criterio pinou `N = 10^9`, entao nao dispara; mas quantifica quanto do `6` e resolucao e nao
+fenomeno.
+
+**O que muda no rigor: nada, e digo por que.** `R2` pede medicao propria com nulo declarado, e
+isso a entrega tem (§6, §7: quatro nulos, 200.000 sorteios). O que a frase falsa alegava a mais,
+reproducao independente, seria argumento para `R3`, e a entrega ja recusava `R3` por outros dois
+motivos. Removida a alegacao, `R2` continua sustentado, e agora sem apoio inexistente.
 
 ---
 

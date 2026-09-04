@@ -12,7 +12,7 @@ atualizado_em: 2026-09-03
 **Gerado por** `node research/ferramentas/oportunidades.js fila`. Não editar à mão:
 divergência entre esta projeção e os documentos é defeito da projeção.
 
-Total: 584.
+Total: 585.
 
 A coluna **evidência** compara os digests de `medido_em` com os arquivos no disco de
 hoje: `ok` = intacta, `movida` = o que a oportunidade mediu mudou depois de ela ser
@@ -35,6 +35,7 @@ não aferível por declaração. `movida` bloqueia a triagem até alguém reler 
 | OP-584 | `defeito` | aberta | — | RC-T-135 achado 2, remedido por agente-1 em 2026-09-03 ao fechar o parecer | 2026-09-03 | [[research/oportunidades/OP-584-a-7-de-t-135-outbox-resultado-md-afirma-que-um-caso-com-cita]] |
 | OP-585 | `defeito` | aberta | — | RC-T-135 achado 3, reconferido por agente-1 em 2026-09-03 ao fechar o parecer | 2026-09-03 | [[research/oportunidades/OP-585-a-linha-caso-feliz-c-074-citacoes-3-conferida-s-da-tabela-da]] |
 | OP-586 | `defeito` | aberta | — | T-066 / RC-T-066 | 2026-09-03 | [[research/oportunidades/OP-586-parecer-nao-grava-autor-rc-t-066-voltou-com-parecer-autor-nu]] |
+| OP-587 | `defeito` | aberta | — | T-120, evento 000025, reentrega de agente-2 em 2026-09-04 | 2026-09-03 | [[research/oportunidades/OP-587-motivo-de-transicao-de-entrega-aceita-placeholder-e-nao-tem-]] |
 
 ## Aceitas
 

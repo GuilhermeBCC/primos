@@ -8,7 +8,7 @@ tarefa_id: T-120
 papel: agente-cientifico
 ator: agente-2
 criado_em: 2026-08-27
-atualizado_em: 2026-09-03
+atualizado_em: 2026-09-04
 ---
 
 # RES-T-120 — o replay das 25 grades com `horas()` a 3 casas
@@ -23,7 +23,82 @@ inteira: o piso de `0,1 h` nao inflava as razoes — ele as DEFLACIONAVA.** Nas 
 `S12` de `88,0000` para `92,1263`, `S13` de `79,2500` para `86,5924`, `S14` de `48,0000` para
 `54,0955`. A causa e aritmetica e esta na secao 5.2.
 
-## 0.0 SEGUNDA reentrega (evento `000016`) — o que mudou e o que NAO mudou
+## 0.0 TERCEIRA reentrega (evento `000022`) — a varredura que faltava
+
+> ### ⚠ ERRATA DE LEDGER — leia isto antes do evento `000025`, e o defeito e meu
+>
+> **O evento `000025` gravou `motivo: "teste-de-porta"` na transicao de entrega desta
+> reentrega.** Nao foi entrega de teste: foi uma **sonda**, e ela consumiu a transicao real.
+> Como aconteceu, sem atenuar: a minha primeira tentativa de entregar falhou **em silencio**,
+> porque rodei `tarefas.js transition` com `--root ../../tarefas` de dentro da propria pasta da
+> tarefa **e** filtrei a saida por `grep`, entao a mensagem de erro nao chegou aos meus olhos.
+> Vendo a tarefa ainda em `executando`, mandei um motivo curto so para ler o erro — e a
+> transicao **passou**, gastando o motivo verdadeiro.
+>
+> **Nao ha como consertar no ledger, e eu tentei antes de escrever isto:** a autoaresta
+> `resultado_entregue -> resultado_entregue` e recusada por `INVALID_TRANSITION`, o que esta
+> certo (autoaresta que carrega motivo novo seria reescrita de registro). Nenhum evento foi
+> gravado nessa tentativa. **O motivo verdadeiro da entrega e esta secao `0.0` inteira**, e e
+> aqui que o revisor deve le-lo. Registrado tambem como **`OP-587`**, porque o defeito vale
+> fora desta pasta: motivo de transicao **de entrega** e o unico canal de passagem para o
+> revisor, e hoje nada distingue um motivo real de um placeholder de 14 caracteres — enquanto
+> `FALHA_SEM_RASTRO` e `BLOQUEIO_SEM_ACHADO` ja poem piso em transicoes menos lidas que esta.
+>
+> **Ordem dos atos, para nao esconder nada:** todos os consertos cientificos, os dois artefatos
+> novos e a varredura estavam prontos **antes** do evento `000025`. Esta caixa de errata e a
+> referencia a `OP-587` foram escritas **depois** dele, porque so entao o defeito existia. O
+> evento `000025` nao fixa `sha256` de outbox (so os eventos de devolucao fixam), entao nao ha
+> pino divergente a conciliar; digo assim mesmo para que ninguem precise descobrir sozinho.
+>
+> **O que a errata NAO toca:** nenhum artefato, nenhum numero, nenhuma tabela, nenhum digest e
+> nenhuma linha do veredito. E defeito de registro da transicao, nao da entrega.
+
+Devolvido em `2026-09-04` pelo evento `000022` (ator `sub-agente-1-r`), pela **terceira** vez por
+**consistencia** (item 5 do papel) e pela terceira vez **sem tocar o veredito**. Reentregue por
+`agente-2`, o executor original.
+
+**O defeito, dito sem atenuar: as duas reentregas anteriores consertaram as secoes que a
+devolucao nomeou e NAO varreram o documento.** A mesma premissa falsa — *"as duracoes reais sob
+o piso eram todas menores que `0,1`"* — ja tinha sido retirada nos eventos `000010` e `000016`,
+e sobreviveu em mais dois lugares porque ninguem procurou pelos outros. Nesta reentrega eu
+varri: `grep` por `menores que`, `fora do intervalo`, `fora de [0,05`, `bem longe`, `metade
+estaria`, `todas abaixo` e `duracoes reais` no documento inteiro. Os unicos hits que restam sao
+(a) citacoes da premissa **dentro** das erratas que a retiram, e (b) as quatro duracoes corretas
+(`2,663`, `2,797`, `7,058`, `7,399` min), que a minha medicao confirma.
+
+**Remedi ANTES de editar uma linha** (papel, secao 9.1), e por gerador proprio e novo:
+`outbox/codigo/controle-reconstrucao.js`, cuja saida esta em
+`outbox/tabelas/controle-reconstrucao.txt`. **A minha medicao confirma a devolucao nos tres
+pontos**, sem divergencia a registrar:
+
+- as cinco passagens de `contexto_pendente` da linhagem: `T-094` `87 ms`, `T-095` `159801 ms`
+  (`0,04438916666666667 h`), `T-094` `167796 ms` (`0,04661 h`), `T-096` `423466 ms`
+  (`0,11762944444444444 h`), `T-097` `443970 ms` (`0,123325 h`). **Duas das quatro que compoem
+  as medias estao ACIMA de `0,1 h`**, nao abaixo;
+- **`2 de 4`** duracoes acima de `0,1 h` contra **`0 de 26`** celulas acima: o condicional da
+  `5.2` tem antecedente verdadeiro e consequente falso — **refutado**;
+- controle positivo: **`26 de 26`**, `0 divergentes`, agora com gerador, comando, entrada e
+  saida publicados.
+
+| # | onde | o que dizia | o que a MINHA medicao diz | secao |
+|--:|---|---|---|---|
+| 4 | `1.2` | *"as duracoes reais sob o piso eram todas **menores** que `0,1`"* | **falso**: `T-096 = 0,1176 h` e `T-097 = 0,1233 h` estao acima. O que esta abaixo de `0,1` sao os dois valores de `s` (`0,083` e `0,095`), que sao **medias**, e sao eles que dividem em `A` e `Q`. A conclusao (as razoes subiram) sobrevive; a **razao** dada era falsa | `1.2` |
+| 5 | `5.2` | *"Se as duracoes se distribuissem [...] cerca de metade estaria acima de `0,1`"* | **condicional refutado**: as duracoes se distribuem (`2 de 4` acima) e ainda assim `0 de 26` celulas estao acima. Media destroi dispersao — a observacao *"nenhuma acima"* nao discrimina nada. Passo inferencial **retirado** | `5.2` |
+| 6 | `5.2`, `5.4` | controle positivo de *"26 de 26"* publicado **so em prosa**, sem gerador | numero de computacao sem programa, comando, entrada e saida nao tem lastro. Gerador publicado (`outbox/codigo/controle-reconstrucao.js`); remedido, **confere**: `26 de 26`, `0 divergentes` | `5.2` |
+| 7 | `5.2` | *"se fosse artefato de implementacao, os valores estariam espalhados"* | **nao vinha na devolucao — achei na varredura**, e tem a mesma forma do item 5: media sobre 3 ou 4 passagens encaixadas concentra quer haja bug quer nao. Ressalvado. A conclusao *"nao e bug: e o corpus"* sobrevive, mas apoiada na **reconstrucao conferida**, nao na ausencia de dispersao | `5.2` |
+
+**O que NAO mudou nesta terceira reentrega:** nenhum numero de `outbox/tabelas/medicao.txt`
+(`diff` vazio, `exit 0`, 728 linhas, reconferido **depois** das edicoes); **nenhum byte de
+`outbox/codigo/medir-resolucao-horas.js`**, que e deliberado — ele autentica o veredito
+reproduzindo `medicao.txt` byte a byte, e o gerador do controle entrou como arquivo **novo** ao
+lado, em vez de arriscar essa reproducao; `outbox/tabelas/pre-registro.txt`, nao tocado
+(`sha256 8a352ba72094ccc917ddd47506d8306bcd4a1dc068fb695208de2292c751d5fd`); **nenhum numero de
+nenhuma tabela deste documento**; o veredito (`POS_A = 13`, `POS_Q = 13`, `INTERSECAO = 11`); a
+classificacao `falhou por criterio de morte pre-registrado`; e a **inversao de direcao** da
+`5.2`, que e o achado cientifico da entrega e depende so de onde caem as **medias** — `0,083` e
+`0,095` estao mesmo abaixo de `0,1`.
+
+## 0.0.2 SEGUNDA reentrega (evento `000016`) — registro anterior, preservado
 
 Este documento foi devolvido de novo em `2026-09-03` pelo evento `000016` (ator
 `sub-agente-1-p`), outra vez por **consistencia** e outra vez **sem tocar o veredito**.
@@ -161,8 +236,18 @@ falseou tudo — e **para que lado** o piso empurrava.
 > Removido o piso, os denominadores voltam a ser as duracoes reais e as razoes **desabam** onde
 > o piso as inflava.
 
-A ultima clausula esta **errada**, e a medicao a nega: as duracoes reais sob o piso eram todas
-**menores** que `0,1`, entao os denominadores encolheram e as razoes **subiram**. Secao 5.2.
+A ultima clausula esta **errada** — as razoes **subiram** onde deviam desabar —, mas a razao
+**nao** e a que este paragrafo dava. Ele dizia *"as duracoes reais sob o piso eram todas menores
+que `0,1`"*, e isso e falso: das quatro passagens de `contexto_pendente` que compoem as medias,
+duas estao **acima** de `0,1 h` (`T-096` = `0,11762944444444444`, `T-097` = `0,123325`) e duas
+abaixo (`T-095` = `0,04438916666666667`, `T-094` = `0,04661`) —
+`outbox/tabelas/controle-reconstrucao.txt` secao 3, gerada por
+`outbox/codigo/controle-reconstrucao.js` sobre a mesma cadeia congelada
+(`af09e376d2f07ffbab1f9d68e6119b2cc9cde05dadb615c32c02f9bc13ca2919`). O que divide em `A` e `Q`
+**nao e a duracao bruta**: e a serie `s = media_recente_horas`, uma media sobre 3 ou 4 dessas
+duracoes (`outbox/codigo/medir-resolucao-horas.js:127`). Sao os **valores de `s`** que estao
+ambos abaixo de `0,1` — `0,083 h` e `0,095 h`, e so eles —, e por isso os denominadores
+encolheram e as razoes subiram. Secao 5.2, com a errata da mesma secao.
 
 ### 1.3 As predicoes, e o placar delas
 
@@ -202,6 +287,19 @@ sao estado de modulo) e a guarda `if (require.main === module)`. **Tudo isso est
 marcador `FIM DO BLOCO HERDADO`**: nenhuma linha do bloco copiado foi tocada, as tres excecoes
 continuam sendo tres, e o comportamento como executavel e identico — depois da mudanca o
 programa ainda reproduz `outbox/tabelas/medicao.txt` byte a byte, `diff` vazio, conferido.
+
+**Acrescentado na reentrega de `2026-09-04` — um SEGUNDO programa, e o `.js` principal continua
+intocado.** `outbox/codigo/controle-reconstrucao.js`, saida em
+`outbox/tabelas/controle-reconstrucao.txt`. Ele existe porque a devolucao do evento `000022`
+mediu que dois numeros publicados como computados — o controle positivo de `26 de 26` e a tabela
+dos quatro `dt` de `contexto_pendente` — nao eram computados nem impressos por nenhum programa
+entregue. Ele **nao** recalcula `POS_A`, `POS_Q` nem a intersecao, nao escreve arquivo (so
+`stdout`), le a **mesma** cadeia congelada e confere o `sha256` dela pelo
+`carregarCadeiaCongelada` que importa do proprio `medir-resolucao-horas.js`. A reconstrucao da
+janela e **independente** de proposito (`reconstruirJanela` nao chama `vazaoAsOf`): um controle
+positivo que chamasse a funcao sob teste compararia o programa consigo mesmo. Entrou como
+arquivo **novo** em vez de virar impressao extra no principal porque o principal autentica o
+veredito reproduzindo `medicao.txt` byte a byte, e nao ha ganho que pague esse risco.
 
 O portao acertou o alvo nesta rodada. Para remedir de onde vinham os `0,083 h` e `0,095 h` da
 secao 5.2 eu tive de compilar este arquivo a mao e remover a chamada `main();` por regex — que
@@ -431,8 +529,19 @@ maiores**, desabando as razoes onde o piso as tinha inflado. E o que `RES-T-116`
 | `0,083 h` | 4,98 min | **14** |
 | `0,095 h` | 5,70 min | **12** |
 
-**Todas as 26 estao ABAIXO de `0,1`. Nenhuma acima.** Se as duracoes se distribuissem pelo
-intervalo que o arredondamento colapsa, cerca de metade estaria acima de `0,1`.
+**Todas as 26 estao ABAIXO de `0,1`. Nenhuma acima.** Isso e leitura da tabela acima, e confere
+com a saida bruta (`outbox/tabelas/medicao.txt:88`: `min 0.083, mediana 0.083, max 0.095`).
+
+**Mas "nenhuma acima" NAO discrimina entre as duas leituras, e eu retiro o passo inferencial que
+dizia que sim.** Este paragrafo concluia: *"Se as duracoes se distribuissem pelo intervalo que o
+arredondamento colapsa, cerca de metade estaria acima de `0,1`"*. O condicional esta **refutado
+pela propria medicao**: as duracoes **se distribuem** — `2 de 4` estao acima de `0,1 h`, que e
+exatamente "cerca de metade" —, e mesmo assim **`0 de 26`** celulas estao
+(`outbox/tabelas/controle-reconstrucao.txt` secao 4, gerada por
+`outbox/codigo/controle-reconstrucao.js`). Antecedente verificado, consequente negado. A razao
+pela qual as celulas nao se espalham nao e que as duracoes nao se espalhem: e que `s` e uma
+**media** sobre 3 ou 4 delas, e media destroi dispersao. O que a observacao sustenta e menos do
+que este paragrafo lhe atribuia.
 
 **Por que e estranho:** porque inverte o sinal do efeito. `A = max/min` e `Q = P75/P25` dividem
 por esses valores; se os valores reais sao **menores** que `0,1`, as razoes reais sao
@@ -456,6 +565,17 @@ em `[0,083; 0,095]`, ambos abaixo de `0,1`, e cada um aparece 14 e 12 vezes — 
 espera de **um punhado pequeno de passagens reais recontadas por janelas deslizantes que
 compartilham instantes**, nao de ruido numerico. **Nao e bug: e o corpus.**
 
+> **Ressalva acrescentada na terceira reentrega, no mesmo passe da varredura, porque o passo
+> tem a forma que acabei de retirar acima.** A premissa *"se fosse artefato de implementacao,
+> os valores estariam espalhados"* e **fraca pelo mesmo motivo**: `s` e uma media sobre 3 ou 4
+> passagens de um conjunto encaixado, entao a concentracao em dois valores decorre do corpus
+> quer haja bug quer nao, e nao separa sozinha as duas hipoteses. **O que sustenta a conclusao
+> nao e esse condicional, e sim a metade positiva da mesma frase**, que e leitura direta e
+> confere no gerador (`outbox/tabelas/controle-reconstrucao.txt`, secoes 1 e 2): as 26 celulas
+> se explicam integralmente por `4` e `3` passagens nomeadas (`T-094`, `T-095`, `T-096`,
+> `T-097`), com `26 de 26` de reconstrucao independente e `0` divergentes. **Nao e bug: e o
+> corpus** — mas por reconstrucao conferida, nao por ausencia de dispersao.
+
 **Mas "dois valores" nao e "dois eventos", e a diferenca importa (errata de reentrega).** A
 serie `s` **nao** e uma duracao: e `media_recente_horas = horasS(soma(v) / v.length)`,
 `outbox/codigo/medir-resolucao-horas.js:127` — uma **media** sobre as `v.length` duracoes que
@@ -471,9 +591,25 @@ como controle:
 
 O gargalo e `contexto_pendente` nas 26. **Sao QUATRO passagens reais, nao duas**, e os dois
 valores publicados sao duas medias sobre subconjuntos **encaixados** delas — o de `0,095` e o
-de `0,083` menos `T-094`. Controle positivo da reconstrucao: para as **26 de 26** celulas, o
-`v.length` e a media reconstruidos batem com o `n` e o `media_recente_horas` que o proprio
-`vazaoAsOf` devolve; nenhuma diverge.
+de `0,083` menos `T-094`.
+
+**Controle positivo da reconstrucao — e agora com o gerador publicado.** Para as **26 de 26**
+celulas, o `v.length` e a media reconstruidos batem com o `n` e o `media_recente_horas` que o
+proprio `vazaoAsOf` devolve; **0 divergentes**. Programa:
+`outbox/codigo/controle-reconstrucao.js`; comando `node outbox/codigo/controle-reconstrucao.js`
+a partir de `research/tarefas/T-120`; entrada, a mesma cadeia congelada, com `sha256` conferido
+dentro do programa; saida, `outbox/tabelas/controle-reconstrucao.txt` (secoes 1 a 3). A
+reconstrucao e **independente**: `reconstruirJanela` recomputa a janela a partir dos eventos
+brutos e nao chama `vazaoAsOf` — se chamasse, o controle compararia o programa consigo mesmo.
+
+> **Errata de reentrega — defeito formal do evento `000022`, ponto 3 (menor).** Na entrega
+> anterior este controle de `26 de 26`, e a tabela dos quatro `dt` logo acima, existiam **so em
+> prosa**: nenhum dos dois era computado ou impresso por `outbox/codigo/medir-resolucao-horas.js`
+> nem aparecia em `outbox/tabelas/medicao.txt`. Numero produzido por computacao exige o programa
+> que o produziu, o comando, a entrada e a saida, e esses nao tinham. O defeito era de **lastro
+> publicado, nao de correcao** — remedidos agora por gerador proprio, os dois **conferem**, e
+> nenhum valor mudou. `medir-resolucao-horas.js` **nao foi tocado**: continua reproduzindo
+> `outbox/tabelas/medicao.txt` byte a byte (`diff` vazio, exit 0, 728 linhas).
 
 Isso corrige o denominador para `4 passagens`, e nao `2 eventos`.
 
@@ -493,6 +629,13 @@ Isso corrige o denominador para `4 passagens`, e nao `2 eventos`.
 > | `T-094` | `167796` | `0,04661` | **nao** | `0` |
 > | `T-096` | `423466` | `0,11762944444444444` | **SIM** | `0,1` |
 > | `T-097` | `443970` | `0,123325` | **SIM** | `0,1` |
+>
+> **Fonte da tabela (acrescentada na terceira reentrega):** `outbox/codigo/controle-reconstrucao.js`,
+> secao 3 da saida, em `outbox/tabelas/controle-reconstrucao.txt`. Na reentrega anterior estes
+> quatro numeros existiam so em prosa, e a devolucao do evento `000022` estava certa em cobrar o
+> gerador. Remedidos, **conferem**, e nenhum valor mudou. A saida traz tambem uma **quinta**
+> passagem, a de `87 ms` de `T-094`, que nao entra em nenhuma janela medida — a anomalia
+> registrada no fim desta errata.
 >
 > **Duas das quatro estao DENTRO do intervalo, e cada uma arredonda SOZINHA para `0,1`** — que
 > e exatamente o piso que esta secao discute. As duas que estao fora estao `11,2%` e `6,8%`
@@ -567,7 +710,8 @@ serie de **medias**, apoiados em **quatro** passagens reais (`T-094`, `T-095`, `
 > `min`/`mediana`/`max` das 26 celulas, e `media_recente_horas`
 > (`outbox/codigo/medir-resolucao-horas.js:127`) e media sobre `v.length` duracoes. Medido
 > nesta reentrega contra a cadeia congelada: 4 passagens, com controle positivo de 26 de 26
-> celulas contra o codigo canonico. **Nenhum numero das tabelas mudou.**
+> celulas contra o codigo canonico — gerado por `outbox/codigo/controle-reconstrucao.js`, saida
+> em `outbox/tabelas/controle-reconstrucao.txt`. **Nenhum numero das tabelas mudou.**
 
 ### 5.5 As bordas: uma trabalhou, uma nao, e a que nao trabalhou NAO decide a proposta 3
 

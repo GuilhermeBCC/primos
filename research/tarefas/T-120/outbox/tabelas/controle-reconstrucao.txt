@@ -1,0 +1,47 @@
+# T-120 — controle positivo da reconstrucao e passagens do piso de resolucao
+
+entrada congelada: bundle/arquivos/research/tarefas/T-114/outbox/tabelas/cadeia_congelada.csv
+sha256 conferido: af09e376d2f07ffbab1f9d68e6119b2cc9cde05dadb615c32c02f9bc13ca2919 | linhas: 1296 | cadeias: 114
+
+## 1. As celulas do piso: s = 0,1 exato na resolucao de 1 casa
+
+celulas encontradas: **26** (medicao.txt:88 publica 26)
+valores distintos a 3 casas: 0.083, 0.095
+  s2 = 0.083 h (4.98 min): 14 celulas | v.length (n) = 4 | gargalo = contexto_pendente
+  s2 = 0.095 h (5.70 min): 12 celulas | v.length (n) = 3 | gargalo = contexto_pendente
+
+## 2. Controle positivo da reconstrucao (o numero "26 de 26")
+
+Para cada celula, `v.length` e a media sao recomputados dos eventos brutos por
+`reconstruirJanela`, que NAO chama `vazaoAsOf`, e comparados ao `n` e ao
+`media_recente_horas` que `vazaoAsOf` devolve para o mesmo (instante, W, gargalo).
+
+**26 de 26** celulas: reconstrucao independente == vazaoAsOf (n e media). divergentes: **0**
+
+Composicao de cada valor (tarefas cujas passagens entram na media):
+  s2 = 0.083 h | 14 celulas | v = [T-094, T-095, T-096, T-097]
+  s2 = 0.095 h | 12 celulas | v = [T-095, T-096, T-097]
+
+## 3. As passagens por `contexto_pendente` das tarefas que compoem as medias
+
+| tarefa | dt (ms) | horas | minutos | dentro de [0,05; 0,15) h | Math.round(h*10)/10 | inicio | fim |
+|---|--:|--:|--:|:--:|--:|---|---|
+| T-094 | 87 | 0.000024166666666666667 | 0.001 | nao | 0 | 2026-08-25T04:15:22.641Z | 2026-08-25T04:15:22.728Z |
+| T-095 | 159801 | 0.04438916666666667 | 2.663 | nao | 0 | 2026-08-21T21:49:23.759Z | 2026-08-21T21:52:03.560Z |
+| T-094 | 167796 | 0.04661 | 2.797 | nao | 0 | 2026-08-21T17:25:34.720Z | 2026-08-21T17:28:22.516Z |
+| T-096 | 423466 | 0.11762944444444444 | 7.058 | SIM | 0.1 | 2026-08-21T22:06:23.953Z | 2026-08-21T22:13:27.419Z |
+| T-097 | 443970 | 0.123325 | 7.399 | SIM | 0.1 | 2026-08-21T23:26:25.372Z | 2026-08-21T23:33:49.342Z |
+
+passagens encontradas: 5 | dentro de [0,05; 0,15): **2** | com horas > 0,1: **2**
+
+## 4. As duracoes SE espalham; as medias das celulas NAO
+
+duracoes que compoem as medias: 4 | acima de 0,1 h: **2 de 4** (50.0%)
+celulas (medias) acima de 0,1 h: **0 de 26** | min 0.083 | max 0.095
+
+Leitura: metade das duracoes brutas esta acima de `0,1 h` e NENHUMA das medias esta.
+O condicional "se as duracoes se distribuissem pelo intervalo que o arredondamento
+colapsa, cerca de metade estaria acima de 0,1" tem antecedente VERDADEIRO e consequente
+FALSO: e um condicional refutado. A razao e que `media_recente_horas` e uma MEDIA sobre 3
+ou 4 duracoes, e media destroi dispersao. A observacao "nenhuma acima" NAO discrimina
+entre as duas leituras.

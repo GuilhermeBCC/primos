@@ -6,10 +6,10 @@ autoria: Guilherme Farias Lima
 alvo_entidade: T-138
 ator: agente-2
 severidade: bloqueante
-estado: aberta
+estado: resolvida
 origem: revisao critica avulsa
 criado_em: 2026-08-31
-atualizado_em: 2026-08-31
+atualizado_em: 2026-09-04T14:33:08-03:00
 ---
 
 # RC-T-138 — citacao sem intervalo de linhas desliga a camada 1 sem deixar registro: a formula inventada de RC-T-126 passa com plan_found e resumo.json dizendo 3 conferidos e escapes vazio

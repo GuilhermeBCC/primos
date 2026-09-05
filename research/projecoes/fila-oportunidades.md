@@ -12,7 +12,7 @@ atualizado_em: 2026-09-04
 **Gerado por** `node research/ferramentas/oportunidades.js fila`. Não editar à mão:
 divergência entre esta projeção e os documentos é defeito da projeção.
 
-Total: 599.
+Total: 600.
 
 A coluna **evidência** compara os digests de `medido_em` com os arquivos no disco de
 hoje: `ok` = intacta, `movida` = o que a oportunidade mediu mudou depois de ela ser
@@ -48,6 +48,7 @@ não aferível por declaração. `movida` bloqueia a triagem até alguém reler 
 | OP-599 | `defeito` | aberta | — | dono | 2026-09-04 | [[research/oportunidades/OP-599-instancia-medida-do-defeito-de-op-598-numa-entrega-viva-t-12]] |
 | OP-600 | `registro` | aberta | — | T-133 | 2026-09-04 | [[research/oportunidades/OP-600-o-merge-0867f6fa-ja-integrou-a-classificacao-das-547-linhage]] |
 | OP-601 | `defeito` | aberta | — | Z-050, medido em T-148 e varrido sobre as 106 tarefas com bundle | 2026-09-04 | [[research/oportunidades/OP-601-nada-confere-o-pino-bundle-id-contra-o-bundle-no-disco-4-de-]] |
+| OP-602 | `defeito` | aberta | — | dono | 2026-09-04 | [[research/oportunidades/OP-602-a-busca-semantica-existe-funciona-e-cobre-0-7-do-repositorio]] |
 
 ## Aceitas
 

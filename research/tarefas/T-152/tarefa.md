@@ -4,13 +4,13 @@ tipo_documento: operacao.tarefa
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tarefa_id: T-152
-estado_operacional: executando
+estado_operacional: resultado_entregue
 papel: agente-cientifico
 classe: plataforma
 prioridade: 3
 criterio_de_morte: se, promovida, a suite reprovar em qualquer caso que passa hoje na outbox, ou se a resolucao de motor deixar de achar um motor (`SEM_MOTOR`) na maquina de destino, a promocao esta errada e volta.
 criado_em: 2026-09-05T02:53:12.615Z
-atualizado_em: 2026-09-05T04:08:38.949Z
+atualizado_em: 2026-09-05T04:37:52.172Z
 ---
 
 # T-152 — promover `busca-literal.js` a ferramenta do fluxo, com teste no runner

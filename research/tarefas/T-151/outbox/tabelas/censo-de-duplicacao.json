@@ -1,0 +1,510 @@
+{
+  "gerado_por": "research/tarefas/T-151/outbox/codigo/censo-de-duplicacao.js",
+  "comando": "node censo-de-duplicacao.js",
+  "gerado_em": "2026-09-05T04:32:11.812Z",
+  "git_head": "63f54ca52694b607ef8331efee22bca2f38c1707",
+  "corpus_e_vivo": "o repositorio muda entre corridas; este censo vale para o git_head acima e so e conferivel contra ele. Numero de censo sem ancora nao e reproduzivel.",
+  "chunkagem": "criarChunks de research/ferramentas/rag-piloto.js (a mesma de indexar-corpus.js)",
+  "elegibilidade": "extensoes .md/.js/.json/.tex; descarta *.log.md e benchmark-*.js; exclui research/governanca/papeis/aposentados/ e research/ferramentas/harness/versoes/",
+  "grandezas": {
+    "chunks": "contagem bruta de chunks",
+    "bytes_texto": "soma de Buffer.byteLength(chunk.texto) — NAO e o tamanho dos arquivos",
+    "textos_distintos": "sha256 distintos do campo texto do chunk",
+    "duplicacao_interna": "1 - textos_distintos/chunks, dentro do diretorio",
+    "cruzamentos[A::B].fracao": "dos textos DISTINTOS de A, fracao com sha256 tambem presente em B"
+  },
+  "totais": {
+    "arquivos": 9431,
+    "chunks": 141092,
+    "mb_texto": 123.29478100000001
+  },
+  "descartados_por_nome_no_escopo_indexado": {
+    ".log.md": {
+      "n": 990,
+      "bytes": 1755245,
+      "mib": 1.674
+    },
+    "benchmark-*.js": {
+      "n": 4,
+      "bytes": 47129
+    },
+    "por_diretorio": {
+      "research/governanca": {
+        ".log.md": {
+          "n": 24,
+          "bytes": 72862
+        },
+        "benchmark-*.js": {
+          "n": 0,
+          "bytes": 0
+        }
+      },
+      "research/taxonomia": {
+        ".log.md": {
+          "n": 5,
+          "bytes": 5584
+        },
+        "benchmark-*.js": {
+          "n": 0,
+          "bytes": 0
+        }
+      },
+      "research/schemas": {
+        ".log.md": {
+          "n": 9,
+          "bytes": 12216
+        },
+        "benchmark-*.js": {
+          "n": 0,
+          "bytes": 0
+        }
+      },
+      "research/ferramentas": {
+        ".log.md": {
+          "n": 1,
+          "bytes": 1818
+        },
+        "benchmark-*.js": {
+          "n": 4,
+          "bytes": 47129
+        }
+      },
+      "research/evidencias": {
+        ".log.md": {
+          "n": 94,
+          "bytes": 169238
+        },
+        "benchmark-*.js": {
+          "n": 0,
+          "bytes": 0
+        }
+      },
+      "research/oportunidades": {
+        ".log.md": {
+          "n": 615,
+          "bytes": 1101621
+        },
+        "benchmark-*.js": {
+          "n": 0,
+          "bytes": 0
+        }
+      },
+      "research/revisoes": {
+        ".log.md": {
+          "n": 136,
+          "bytes": 208395
+        },
+        "benchmark-*.js": {
+          "n": 0,
+          "bytes": 0
+        }
+      },
+      "research/labs": {
+        ".log.md": {
+          "n": 18,
+          "bytes": 28939
+        },
+        "benchmark-*.js": {
+          "n": 0,
+          "bytes": 0
+        }
+      },
+      "research/entregas": {
+        ".log.md": {
+          "n": 12,
+          "bytes": 12631
+        },
+        "benchmark-*.js": {
+          "n": 0,
+          "bytes": 0
+        }
+      },
+      "research/zeladoria": {
+        ".log.md": {
+          "n": 50,
+          "bytes": 103165
+        },
+        "benchmark-*.js": {
+          "n": 0,
+          "bytes": 0
+        }
+      },
+      "research/migracao": {
+        ".log.md": {
+          "n": 24,
+          "bytes": 37351
+        },
+        "benchmark-*.js": {
+          "n": 0,
+          "bytes": 0
+        }
+      },
+      "research/contexto": {
+        ".log.md": {
+          "n": 2,
+          "bytes": 1425
+        },
+        "benchmark-*.js": {
+          "n": 0,
+          "bytes": 0
+        }
+      }
+    }
+  },
+  "por_diretorio": {
+    "research/tarefas": {
+      "diretorio": "research/tarefas",
+      "arquivos": 7147,
+      "chunks": 113826,
+      "bytes_texto": 105335952,
+      "mb_texto": 105.335952,
+      "chunks_por_arquivo": 15.926402686441863,
+      "textos_distintos": 19618,
+      "duplicacao_interna": 0.8276492189833606,
+      "descartados_por_nome": {
+        ".log.md": {
+          "n": 267,
+          "bytes": 221881
+        },
+        "benchmark-*.js": {
+          "n": 4,
+          "bytes": 55291
+        }
+      }
+    },
+    "research/linhagens": {
+      "diretorio": "research/linhagens",
+      "arquivos": 548,
+      "chunks": 8607,
+      "bytes_texto": 5081130,
+      "mb_texto": 5.08113,
+      "chunks_por_arquivo": 15.706204379562044,
+      "textos_distintos": 8015,
+      "duplicacao_interna": 0.06878122458464042,
+      "descartados_por_nome": {
+        ".log.md": {
+          "n": 548,
+          "bytes": 726280
+        },
+        "benchmark-*.js": {
+          "n": 0,
+          "bytes": 0
+        }
+      }
+    },
+    "fontes-legadas": {
+      "diretorio": "fontes-legadas",
+      "arquivos": 615,
+      "chunks": 8853,
+      "bytes_texto": 4449272,
+      "mb_texto": 4.449272,
+      "chunks_por_arquivo": 14.395121951219512,
+      "textos_distintos": 8127,
+      "duplicacao_interna": 0.08200609962724503,
+      "descartados_por_nome": {
+        ".log.md": {
+          "n": 0,
+          "bytes": 0
+        },
+        "benchmark-*.js": {
+          "n": 0,
+          "bytes": 0
+        }
+      }
+    },
+    "research/oportunidades": {
+      "diretorio": "research/oportunidades",
+      "arquivos": 615,
+      "chunks": 5080,
+      "bytes_texto": 3348782,
+      "mb_texto": 3.348782,
+      "chunks_por_arquivo": 8.260162601626016,
+      "textos_distintos": 5005,
+      "duplicacao_interna": 0.014763779527559029,
+      "descartados_por_nome": {
+        ".log.md": {
+          "n": 615,
+          "bytes": 1101621
+        },
+        "benchmark-*.js": {
+          "n": 0,
+          "bytes": 0
+        }
+      }
+    },
+    "research/revisoes": {
+      "diretorio": "research/revisoes",
+      "arquivos": 137,
+      "chunks": 1496,
+      "bytes_texto": 1717336,
+      "mb_texto": 1.717336,
+      "chunks_por_arquivo": 10.91970802919708,
+      "textos_distintos": 1396,
+      "duplicacao_interna": 0.0668449197860963,
+      "descartados_por_nome": {
+        ".log.md": {
+          "n": 136,
+          "bytes": 208395
+        },
+        "benchmark-*.js": {
+          "n": 0,
+          "bytes": 0
+        }
+      }
+    },
+    "research/evidencias": {
+      "diretorio": "research/evidencias",
+      "arquivos": 96,
+      "chunks": 630,
+      "bytes_texto": 251593,
+      "mb_texto": 0.251593,
+      "chunks_por_arquivo": 6.5625,
+      "textos_distintos": 440,
+      "duplicacao_interna": 0.3015873015873016,
+      "descartados_por_nome": {
+        ".log.md": {
+          "n": 94,
+          "bytes": 169238
+        },
+        "benchmark-*.js": {
+          "n": 0,
+          "bytes": 0
+        }
+      }
+    },
+    "artigos": {
+      "diretorio": "artigos",
+      "arquivos": 53,
+      "chunks": 509,
+      "bytes_texto": 771753,
+      "mb_texto": 0.771753,
+      "chunks_por_arquivo": 9.60377358490566,
+      "textos_distintos": 500,
+      "duplicacao_interna": 0.017681728880157177,
+      "descartados_por_nome": {
+        ".log.md": {
+          "n": 0,
+          "bytes": 0
+        },
+        "benchmark-*.js": {
+          "n": 0,
+          "bytes": 0
+        }
+      }
+    },
+    "research/projecoes": {
+      "diretorio": "research/projecoes",
+      "arquivos": 32,
+      "chunks": 463,
+      "bytes_texto": 382141,
+      "mb_texto": 0.382141,
+      "chunks_por_arquivo": 14.46875,
+      "textos_distintos": 336,
+      "duplicacao_interna": 0.2742980561555075,
+      "descartados_por_nome": {
+        ".log.md": {
+          "n": 0,
+          "bytes": 0
+        },
+        "benchmark-*.js": {
+          "n": 0,
+          "bytes": 0
+        }
+      }
+    },
+    "research/migracao": {
+      "diretorio": "research/migracao",
+      "arquivos": 24,
+      "chunks": 275,
+      "bytes_texto": 349369,
+      "mb_texto": 0.349369,
+      "chunks_por_arquivo": 11.458333333333334,
+      "textos_distintos": 275,
+      "duplicacao_interna": 0,
+      "descartados_por_nome": {
+        ".log.md": {
+          "n": 24,
+          "bytes": 37351
+        },
+        "benchmark-*.js": {
+          "n": 0,
+          "bytes": 0
+        }
+      }
+    },
+    "research/zeladoria": {
+      "diretorio": "research/zeladoria",
+      "arquivos": 50,
+      "chunks": 208,
+      "bytes_texto": 124889,
+      "mb_texto": 0.124889,
+      "chunks_por_arquivo": 4.16,
+      "textos_distintos": 200,
+      "duplicacao_interna": 0.038461538461538436,
+      "descartados_por_nome": {
+        ".log.md": {
+          "n": 50,
+          "bytes": 103165
+        },
+        "benchmark-*.js": {
+          "n": 0,
+          "bytes": 0
+        }
+      }
+    },
+    "research/labs": {
+      "diretorio": "research/labs",
+      "arquivos": 19,
+      "chunks": 168,
+      "bytes_texto": 104022,
+      "mb_texto": 0.104022,
+      "chunks_por_arquivo": 8.842105263157896,
+      "textos_distintos": 147,
+      "duplicacao_interna": 0.125,
+      "descartados_por_nome": {
+        ".log.md": {
+          "n": 18,
+          "bytes": 28939
+        },
+        "benchmark-*.js": {
+          "n": 0,
+          "bytes": 0
+        }
+      }
+    },
+    "research/entregas": {
+      "diretorio": "research/entregas",
+      "arquivos": 12,
+      "chunks": 115,
+      "bytes_texto": 82297,
+      "mb_texto": 0.082297,
+      "chunks_por_arquivo": 9.583333333333334,
+      "textos_distintos": 115,
+      "duplicacao_interna": 0,
+      "descartados_por_nome": {
+        ".log.md": {
+          "n": 12,
+          "bytes": 12631
+        },
+        "benchmark-*.js": {
+          "n": 0,
+          "bytes": 0
+        }
+      }
+    },
+    "research/governanca": {
+      "diretorio": "research/governanca",
+      "arquivos": 24,
+      "chunks": 263,
+      "bytes_texto": 194635,
+      "mb_texto": 0.194635,
+      "chunks_por_arquivo": 10.958333333333334,
+      "textos_distintos": 263,
+      "duplicacao_interna": 0,
+      "descartados_por_nome": {
+        ".log.md": {
+          "n": 24,
+          "bytes": 72862
+        },
+        "benchmark-*.js": {
+          "n": 0,
+          "bytes": 0
+        }
+      }
+    },
+    "research/ferramentas": {
+      "diretorio": "research/ferramentas",
+      "arquivos": 43,
+      "chunks": 485,
+      "bytes_texto": 1045124,
+      "mb_texto": 1.045124,
+      "chunks_por_arquivo": 11.279069767441861,
+      "textos_distintos": 485,
+      "duplicacao_interna": 0,
+      "descartados_por_nome": {
+        ".log.md": {
+          "n": 1,
+          "bytes": 1818
+        },
+        "benchmark-*.js": {
+          "n": 4,
+          "bytes": 47129
+        }
+      }
+    },
+    "research/schemas": {
+      "diretorio": "research/schemas",
+      "arquivos": 9,
+      "chunks": 64,
+      "bytes_texto": 29463,
+      "mb_texto": 0.029463,
+      "chunks_por_arquivo": 7.111111111111111,
+      "textos_distintos": 64,
+      "duplicacao_interna": 0,
+      "descartados_por_nome": {
+        ".log.md": {
+          "n": 9,
+          "bytes": 12216
+        },
+        "benchmark-*.js": {
+          "n": 0,
+          "bytes": 0
+        }
+      }
+    },
+    "research/taxonomia": {
+      "diretorio": "research/taxonomia",
+      "arquivos": 5,
+      "chunks": 46,
+      "bytes_texto": 26025,
+      "mb_texto": 0.026025,
+      "chunks_por_arquivo": 9.2,
+      "textos_distintos": 46,
+      "duplicacao_interna": 0,
+      "descartados_por_nome": {
+        ".log.md": {
+          "n": 5,
+          "bytes": 5584
+        },
+        "benchmark-*.js": {
+          "n": 0,
+          "bytes": 0
+        }
+      }
+    },
+    "research/contexto": {
+      "diretorio": "research/contexto",
+      "arquivos": 2,
+      "chunks": 4,
+      "bytes_texto": 998,
+      "mb_texto": 0.000998,
+      "chunks_por_arquivo": 2,
+      "textos_distintos": 4,
+      "duplicacao_interna": 0,
+      "descartados_por_nome": {
+        ".log.md": {
+          "n": 2,
+          "bytes": 1425
+        },
+        "benchmark-*.js": {
+          "n": 0,
+          "bytes": 0
+        }
+      }
+    }
+  },
+  "cruzamentos": {
+    "research/tarefas::TODOS_OS_OUTROS": {
+      "textos_distintos_de_a": 19618,
+      "identicos_em_b": 4896,
+      "fracao": 0.24956672443674177,
+      "exclusivos_de_a": 14722
+    },
+    "research/linhagens::fontes-legadas": {
+      "textos_distintos_de_a": 8015,
+      "identicos_em_b": 7441,
+      "fracao": 0.9283842794759826,
+      "exclusivos_de_a": 574
+    }
+  }
+}

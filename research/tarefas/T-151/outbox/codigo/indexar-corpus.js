@@ -19,8 +19,15 @@
 //
 // 1. VETORES EM float32 BINARIO, fora do JSON. O `index.json` do piloto guarda 1024 floats
 //    como texto JSON: 14.667 B/chunk medidos. 1024 float32 ocupam 4.096 B. No corpus desta
-//    tarefa (26.356 chunks) isso e 387 MB contra 108 MB, e o `JSON.parse` da carga deixa de
-//    dominar a latencia de consulta — que e o criterio de morte 3.
+//    tarefa (18.624 chunks) isso e 260,5 MiB contra 72,8 MiB de vetores — 97 MiB com meta e
+//    lexico —, e o `JSON.parse` da carga deixa de dominar a latencia de consulta, que e o
+//    criterio de morte 3. Numeros calculados por `medir-formato-indice.js` e publicados em
+//    `tabelas/formato-json-vs-float32.txt`; o indice real mede 90,02 MiB.
+//    ERRATA: ate a devolucao formal (evento 000010, defeito F2) esta linha dizia "26.356
+//    chunks ... 387 MB contra 108 MB". A aritmetica estava certa e o corpus estava errado:
+//    26.356 chunks e uma projecao pre-censo que nunca existiu no disco. O corpus medido tem
+//    18.624 chunks. `resultado.md` publicava um TERCEIRO par ("381 MiB / 106 MiB"), que nao
+//    sai de entrada publicada nenhuma. A extrapolacao agora e saida de programa.
 // 2. VETORES JA NORMALIZADOS (L2). Cosseno vira produto interno; nao ha norma a recalcular
 //    por consulta.
 // 3. INDICE LEXICAL INVERTIDO. O piloto recomputa `frequencias(chunk.termos)` para CADA
@@ -77,16 +84,33 @@ const DIRETORIOS = [
 // indice vai devolver o ponteiro LEGADO. Quem usar a busca precisa resolver a propriedade
 // por `propriedade.md` antes de citar. O conserto certo e deduplicar por digest e escolher o
 // ponteiro pela fase declarada — trabalho de outra tarefa, proposto em `propostas.md`.
+// O QUE FICA DE FORA. Esta lista vai inteira para `meta.corpus.nao_indexado` e e a unica
+// coisa que diz ao usuario o que a busca NAO olhou. Ate a devolucao formal (evento 000010,
+// defeito F3) ela declarava so os dois diretorios e omitia os ~990 arquivos que
+// `listarArquivos()` descarta POR NOME dentro dos 15 diretorios declarados indexados. A
+// consequencia foi medida: "Graphify" existe no repositorio somente em
+// `research/MANIFESTO.log.md` e `research/governanca/papeis/zelador.log.md`, a ferramenta
+// abstem nessa pergunta, e o texto de limite informava que as exclusoes eram tarefas e
+// linhagens. Exclusao por nome nao declarada e a ferramenta mentindo sobre o proprio escopo.
+//
+// Os numeros abaixo saem de `censo-de-duplicacao.js` e estao em
+// `tabelas/censo-de-duplicacao.json`, ancorados por `git_head`. O CORPUS E VIVO: as
+// contagens derivam entre corridas, e a data existe para que o leitor saiba contra o que
+// conferir.
 const NAO_INDEXADO = [
-  "research/tarefas (114.157 chunks, 83,0% de duplicacao interna medida)",
-  "research/linhagens (8.607 chunks, 92,8% identicos a fontes-legadas medido)",
+  "research/tarefas (113.826 chunks, 82,8% de duplicacao interna medida em 2026-09-05)",
+  "research/linhagens (8.607 chunks, 92,8% dos textos distintos identicos a um CHUNK de fontes-legadas)",
+  "*.log.md — 990 arquivos (1,674 MiB) DENTRO dos diretorios indexados, descartados por nome",
+  "benchmark-*.js — 4 arquivos DENTRO dos diretorios indexados, descartados por nome",
 ];
-// `research/tarefas` FICA DE FORA, e o motivo e medido: 114.157 chunks (81% do corpus
-// inteiro) para 19.439 textos distintos — 83,0% de duplicacao INTERNA, medida por sha256 do
-// texto de cada chunk. Dos 19.439 distintos, 4.509 (23,2%) tem texto identico a um chunk de
-// outro diretorio. Sobram ~14.930 chunks de texto que existe so ali: 13% do conteudo unico
+// `research/tarefas` FICA DE FORA, e o motivo e medido: 113.826 chunks (81% do corpus
+// inteiro) para 19.618 textos distintos — 82,8% de duplicacao INTERNA, medida por sha256 do
+// texto de cada chunk. Dos 19.618 distintos, 4.896 (25,0%) tem texto identico a um chunk de
+// outro diretorio. Sobram 14.722 chunks de texto que existe so ali: 13% do conteudo unico
 // por 81% do custo de embedding. O argumento do dono em OP-602 era "bundles congelados que
-// duplicam conteudo"; ele esta certo, e agora e medicao.
+// duplicam conteudo"; ele esta certo, e agora e medicao COM GERADOR PUBLICADO — o defeito F1
+// da devolucao formal era exatamente que estes numeros so existiam nesta prosa.
+//   node censo-de-duplicacao.js > ../tabelas/censo-de-duplicacao.json
 const PREFIXOS_EXCLUIDOS = [
   "research/governanca/papeis/aposentados/",
   "research/ferramentas/harness/versoes/",
@@ -112,6 +136,11 @@ function listarArquivos() {
       const filho = posix(path.join(rel, e.name));
       if (PREFIXOS_EXCLUIDOS.some((p) => `${filho}/`.startsWith(p))) continue;
       if (e.isDirectory()) visitar(filho);
+      // Os dois descartes POR NOME. Sao os que o defeito F3 pegou: eles removem arquivo de
+      // dentro de diretorio que a ferramenta declara indexado, entao TEM de aparecer em
+      // NAO_INDEXADO e no texto de `limite` de buscar-corpus.js. Se alguem acrescentar um
+      // terceiro descarte aqui, os dois lugares mudam junto — senao a busca volta a mentir
+      // sobre o proprio escopo.
       else if (
         e.isFile() && EXTENSOES.has(path.extname(e.name).toLowerCase())
         && !e.name.endsWith(".log.md") && !/^benchmark-.*\.js$/i.test(e.name)

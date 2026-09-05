@@ -34,28 +34,43 @@
 // nenhum deles governa a decisao.
 //
 // O QUE SEPARA, MEDIDO: `cobertura_lexical` — a fracao dos termos distintos da consulta que
-// existem em ALGUM lugar do corpus. Em 20 controles (10 com assunto presente, incluindo 5
-// parafrases deliberadas em vocabulario deslocado; 10 com assunto ausente):
+// existem em ALGUM lugar do corpus.
 //
-//     acerta  9/10 dos ausentes   (abstem corretamente)
-//     erra    1/10 dos presentes  (abstencao FALSA)
+// A TAXA DE ABSTENCAO FALSA E ~19%, E A CAUSA NAO E ERRO DE DIGITACAO.
 //
-// E O ERRO NAO E ALEATORIO — ele cai exatamente onde eu previ que cairia, e isso fica
-// escrito porque quem for recalibrar precisa saber:
-//   - a UNICA abstencao falsa foi numa consulta com ERRO DE DIGITACAO
-//     ("squarfree", "zeross", "riemannn"). A saida NOMEIA os termos ausentes, entao a falha
-//     e legivel e se conserta sozinha na leitura — ao contrario do zero silencioso do grep
-//     que OP-598 mediu, que nao dizia nada;
-//   - o UNICO ausente nao capturado foi "algoritmo de Shor para fatoracao em computador
-//     quantico", cujos tokens todos existem espalhados neste acervo (ha material de RH
-//     quantica). Cobertura lexical mede VOCABULARIO, nao ASSUNTO, e essa e a sua fraqueza
-//     estrutural, nao um caso azarado.
+// Este cabecalho afirmava "erra 1/10 dos presentes, e a UNICA abstencao falsa foi numa
+// consulta com erro de digitacao (squarfree, zeross, riemannn); a falha e legivel e se
+// conserta sozinha na leitura". As duas metades estavam erradas, e o denominador explica por
+// que: os 20 controles eram MEUS, escritos pelo autor da regra. Medido contra consultas que
+// nao sao minhas — as 21 positivas dos benchmarks que ja existiam no `.rag/` antes desta
+// tarefa, escritas por outro ator sobre assunto comprovadamente presente no corpus
+// (`auditar-abstencao.js`, saida em `tabelas/auditoria-abstencao.json`):
 //
-// LIMITE DECLARADO: 20 controles e amostra pequena, escolhida por mim, e a regra penaliza
-// parafrase — que e justamente a capacidade pela qual a busca semantica existe. Ela e
-// defensavel porque a abstencao aqui e LEGIVEL (diz quais termos faltaram) e reversivel
-// (`RAG_LIMIAR_COBERTURA=0` desliga). Nao e defensavel como prova de ausencia, e a saida
-// diz isso em `limite`.
+//     abstencao FALSA nos positivos pre-existentes:  4/21 = 19,0%
+//     abstencao correta nos negativos conhecidos:    3/3
+//     dessas 4, por erro de digitacao:               0
+//
+// Os quatro termos que dispararam: `graphify`, `enviar`, `limitam`, `ligam`. Um nome proprio
+// e tres palavras corretas em portugues — flexao verbal e vocabulario que o acervo nao usa.
+// RC-T-151 (ACHADO 1) mediu 2/20 numa segunda amostra independente e chegou a 6/41 = 14,6%
+// no pool, tambem com ZERO por digitacao.
+//
+// E A DEFESA PUBLICADA NAO VALE. "A saida nomeia os termos ausentes, entao se conserta
+// sozinha na leitura" vale para um `squarfree` digitado errado. Nao vale para `ligam`: nao
+// ha nada a corrigir, a palavra simplesmente nao ocorre no acervo, e quem receber "termo
+// ausente: ligam" nao tem para onde ir. A frase foi retirada da saida.
+//
+// A OUTRA FRAQUEZA CONTINUA VALENDO, e essa a medicao confirmou: o unico ausente nao
+// capturado foi "algoritmo de Shor para fatoracao em computador quantico", cujos tokens
+// todos existem espalhados neste acervo. Cobertura lexical mede VOCABULARIO, nao ASSUNTO —
+// e e o mesmo mecanismo que produz os dois erros, nos dois sentidos.
+//
+// LIMITE DECLARADO: a regra penaliza parafrase, que e justamente a capacidade pela qual a
+// busca semantica existe. Ela e defensavel porque a abstencao e LEGIVEL (diz quais termos
+// faltaram) e reversivel (`RAG_LIMIAR_COBERTURA=0` desliga), e porque `LIMIAR_COBERTURA=1,0`
+// (todo termo distinto tem de existir) e a escolha MAIS AGRESSIVA do espaco que a ferramenta
+// expoe — quem quiser menos abstencao tem o botao. Nao e prova de ausencia, e a saida diz
+// isso em `limite`.
 
 const fs = require("node:fs");
 const path = require("node:path");
@@ -286,7 +301,10 @@ async function buscar({ consulta, top = 10, prefixo = "corpus", explicar = false
     abstencao: {
       regra: "cobertura_lexical < LIMIAR_COBERTURA (algum termo da consulta nao existe no corpus)",
       limiar_cobertura: LIMIAR_COBERTURA,
-      acerto_medido: "20 controles: abstem 9/10 dos ausentes; abstencao falsa em 1/10 dos presentes (consulta com erro de digitacao)",
+      acerto_medido: "21 consultas positivas PRE-EXISTENTES do repositorio (.rag/benchmark-*.json, "
+        + "escritas antes desta ferramenta e por outro ator): abstencao FALSA em 4/21 = 19,0%, "
+        + "nenhuma por erro de digitacao (termos: graphify, enviar, limitam, ligam); abstencao correta "
+        + "em 3/3 dos negativos conhecidos. Gerado por auditar-abstencao.js",
       sinais_nao_operativos: "contraste, margem_p999, massa_p99, n_acima_* e idf_max foram medidos e NAO separam; ficam publicados so para recalibracao",
       contraste: Number(contraste.toFixed(4)),
       limiar_contraste: LIMIAR_CONTRASTE,
@@ -314,9 +332,15 @@ async function buscar({ consulta, top = 10, prefixo = "corpus", explicar = false
     limite: absteve
       ? "ABSTENCAO: ha termo(s) da consulta que nao existem em lugar nenhum do corpus indexado (listados em "
         + "abstencao.termos_ausentes_do_corpus). Isso NAO prova ausencia no repositorio, por tres motivos declarados: "
-        + "(a) o corpus indexado exclui research/tarefas e research/linhagens por duplicacao medida; "
-        + "(b) a regra mede VOCABULARIO, nao assunto, e erra por abstencao falsa em ~1/10 dos casos presentes, tipicamente por erro de digitacao; "
-        + "(c) parafrase legitima pode disparar abstencao. Confira os termos listados, e para afirmar ausencia use busca-literal.js com atestado de zero."
+        + "(a) o corpus indexado exclui research/tarefas e research/linhagens por duplicacao medida, e exclui tambem, "
+        + "POR NOME e DENTRO dos diretorios indexados, todo arquivo *.log.md (990 arquivos, 1,674 MiB em 2026-09-05) e "
+        + "benchmark-*.js (4) — os diarios de papel e de entidade nao estao no indice, e ha assunto que so existe neles; "
+        + "(b) a regra mede VOCABULARIO, nao assunto: medida contra as 21 consultas positivas pre-existentes do "
+        + "repositorio ela erra por abstencao falsa em 4/21 = 19,0%, NENHUMA por erro de digitacao — as causas medidas "
+        + "sao flexao verbal e vocabulario ausente do acervo (enviar, limitam, ligam) e nome proprio que so aparece em "
+        + "arquivo excluido (graphify). Nao ha o que corrigir na consulta nesses casos; "
+        + "(c) parafrase legitima pode disparar abstencao. Confira os termos listados, e para afirmar ausencia use "
+        + "busca-literal.js com atestado de zero. Para desligar a abstencao: RAG_LIMIAR_COBERTURA=0."
       : "ponteiros candidatos; confirme cada resultado na fonte antes de sustentar afirmacao",
   };
   if (explicar) saida.candidatos_suprimidos = absteve ? resultados : undefined;

@@ -1,4 +1,9 @@
 {
+  "gerado_por": "research/tarefas/T-151/outbox/codigo/indexar-corpus.js",
+  "comando": "node indexar-corpus.js censo",
+  "quantidade_exata": "chunks produzidos por criarChunks nos arquivos ELEGIVEIS do corpus indexado, por diretorio de topo. NAO inclui os diretorios excluidos (research/tarefas, research/linhagens) nem os arquivos descartados por nome (*.log.md, benchmark-*.js) — esses estao em censo-de-duplicacao.json.",
+  "corresponde_ao_indice": ".rag/corpus-meta.json gerado em 2026-09-05T03:36:47.257Z (arquivos 1733, chunks 18624) — os numeros abaixo sao os desse indice, e e contra ele que os tres criterios de morte foram medidos.",
+  "corpus_e_vivo": "rodar \"node indexar-corpus.js censo\" em 2026-09-05T04:35Z (git 63f54ca5) devolve 1739 arquivos / 18689 chunks: +6 arquivos e +65 chunks em ~1 h. O indice nasce desatualizado (OP-608); a divergencia e a medida disso, nao erro de contagem.",
   "arquivos": 1733,
   "chunks": 18624,
   "por_diretorio": {

@@ -59,8 +59,10 @@
 //      (U+00B5) buscado por `μ`, `ς` por `σ`, `ſpectral` por `spectral`, e `\p{Greek}` e
 //      `\pL\(n\)` no modo regex — em todos, `rg` achava a linha e a ferramenta publicava
 //      `total_hits: 0` com `controle_positivo.passou: true`. Agora a divergencia e contada e
-//      LANCA `MOTOR_DIVERGIU`; e o matcher de regex tenta primeiro compilar com a flag `u`,
-//      o que faz `\p{...}` casar em vez de divergir;
+//      LANCA `MOTOR_DIVERGIU`. O matcher de regex tambem passou a compilar com a flag `u`
+//      quando ela compila, o que faz `\p{Script=Greek}` e `\p{L}` casarem; `\p{Greek}` e
+//      `\pL`, grafias que so o `rg` entende, CONTINUAM divergindo — e agora divergem ALTO,
+//      que era o ponto. A tabela medida esta no comentario de `regexDe`;
 //   b. OP-607 — `auditarGrep` fazia `i += 1` incondicional depois de uma letra de valor,
 //      inclusive quando o valor vinha GRUDADO na propria palavra: `-C1 -iF` engolia o `-iF`
 //      inteiro e a guarda respondia `seguro: true` para comando que aborta com status 1536 e
@@ -316,25 +318,50 @@ function conferirProcesso(r, descricao) {
 
 // -------------------------------------------------------------------- os dois varredores
 
+// Windows limita a linha de comando de `CreateProcess` a 32767 caracteres, e o que sai dai e
+// `ENAMETOOLONG` — que `conferirProcesso` traduz em `MOTOR_INDISPONIVEL`, isto e, uma busca que
+// NAO ACONTECEU. Medido nesta maquina em 2026-09-05, ao promover a ferramenta: varrer
+// `research/oportunidades` sao 1231 arquivos e 117.482 caracteres de argv, e o corte esta em
+// 342 arquivos / 32.626 caracteres. Ou seja, o caso de uso mais obvio da ferramenta — varrer a
+// fila de oportunidades inteira — nao rodava. Por isso a varredura vai em LOTES, e o lote e
+// medido em CARACTERES e nao em numero de arquivos: caminho longo pesa mais que caminho curto.
+const LIMITE_ARGV = 30000;
+
+function lotesDeArquivos(relativos, custoFixo) {
+  const lotes = [];
+  let atual = [], custo = custoFixo;
+  for (const rel of relativos) {
+    const peso = rel.length + 1;
+    if (atual.length && custo + peso > LIMITE_ARGV) { lotes.push(atual); atual = []; custo = custoFixo; }
+    atual.push(rel); custo += peso;
+  }
+  if (atual.length) lotes.push(atual);
+  return lotes;
+}
+
 function varrerComRg(motor, { termos, arquivos, fixo, ignorarCaso, projectRoot }) {
   const args = ["--no-heading", "--with-filename", "--line-number", "--color", "never", "--sort", "path"];
   if (fixo) args.push("--fixed-strings");
   if (ignorarCaso) args.push("--ignore-case");
   else args.push("--case-sensitive");
   for (const t of termos) args.push("-e", t);
-  args.push("--", ...arquivos.map((a) => relativizar(a, projectRoot)));
-  const r = spawnSync(motor.prog, args, { cwd: projectRoot, encoding: "utf8", windowsHide: true, maxBuffer: MAX_BUFFER, timeout: 600000, ...motor.extra });
-  const saida = conferirProcesso(r, `rg (${motor.nome})`);
+  args.push("--");
+  const relativos = arquivos.map((a) => relativizar(a, projectRoot));
+  const lotes = lotesDeArquivos(relativos, args.join(" ").length + motor.prog.length + 1);
   const hits = [], divergentes = [];
-  for (const linha of saida.split(/\r?\n/)) {
-    const m = linha.match(/^(.*?):(\d+):([\s\S]*)$/);
-    if (!m) continue;
-    const arquivo = m[1].replace(/\\/g, "/"), numero = Number(m[2]), trecho = m[3];
-    // rg nao diz QUAL `-e` casou; recuperamos por reteste local, que e o mesmo criterio do
-    // varredor Node. Sem isso a coluna `termo` seria um chute.
-    let casou = false;
-    for (const termo of termos) if (casa(trecho, termo, fixo, ignorarCaso)) { casou = true; hits.push({ termo, arquivo, linha: numero, trecho: trecho.trim() }); }
-    if (!casou) divergentes.push({ arquivo, linha: numero, trecho: trecho.trim().slice(0, 160) });
+  for (const lote of lotes) {
+    const r = spawnSync(motor.prog, [...args, ...lote], { cwd: projectRoot, encoding: "utf8", windowsHide: true, maxBuffer: MAX_BUFFER, timeout: 600000, ...motor.extra });
+    const saida = conferirProcesso(r, `rg (${motor.nome})`);
+    for (const linha of saida.split(/\r?\n/)) {
+      const m = linha.match(/^(.*?):(\d+):([\s\S]*)$/);
+      if (!m) continue;
+      const arquivo = m[1].replace(/\\/g, "/"), numero = Number(m[2]), trecho = m[3];
+      // rg nao diz QUAL `-e` casou; recuperamos por reteste local, que e o mesmo criterio do
+      // varredor Node. Sem isso a coluna `termo` seria um chute.
+      let casou = false;
+      for (const termo of termos) if (casa(trecho, termo, fixo, ignorarCaso)) { casou = true; hits.push({ termo, arquivo, linha: numero, trecho: trecho.trim() }); }
+      if (!casou) divergentes.push({ arquivo, linha: numero, trecho: trecho.trim().slice(0, 160) });
+    }
   }
   // GUARDA 4 (OP-606). Ate T-152 esta linha nao existia e a divergencia virava descarte mudo:
   // 5 casos medidos em que o motor achava e a ferramenta publicava `total_hits: 0` COM
@@ -344,14 +371,30 @@ function varrerComRg(motor, { termos, arquivos, fixo, ignorarCaso, projectRoot }
     const primeiro = divergentes[0];
     throw erro("MOTOR_DIVERGIU", `rg (${motor.nome}): o motor devolveu ${divergentes.length} linha(s) que nenhum dos ${termos.length} termo(s) re-casou com o matcher local. Descartar em silencio produziria ZERO ATESTADO E FALSO (OP-606), entao a busca falha alto. Primeira divergencia: ${primeiro.arquivo}:${primeiro.linha} — ${JSON.stringify(primeiro.trecho)}. Causas conhecidas: dobra de caixa Unicode que o motor faz e o JavaScript nao (${"µ"}/${"μ"}, ${"ς"}/${"σ"}, ${"ſ"}/s), ou sintaxe de regex que so o motor entende. Refaça com --motor node para obter a semantica do matcher local, ou reformule a consulta.`, { divergencias: divergentes.length, exemplos: divergentes.slice(0, 5) });
   }
-  return { hits, divergentes: divergentes.length };
+  return { hits, divergentes: divergentes.length, lotes: lotes.length };
 }
 
 // Cache de compilacao: `casa` e chamada por linha x termo, e recompilar a mesma regex por
-// linha era desperdicio puro. A flag `u` vem PRIMEIRO de proposito — sem ela, `\p{Greek}` nao
-// e classe Unicode em JavaScript, e sim a letra `p` literal, e a consulta divergia do motor
-// (2 dos 5 casos de OP-606). Padrao que a flag `u` rejeita (`\-`, por exemplo) cai na
-// compilacao sem `u`, que e o comportamento antigo.
+// linha era desperdicio puro.
+//
+// A flag `u` vem PRIMEIRO, e o que ela compra esta MEDIDO — nao suposto. Sem `u`, `\p{...}`
+// nao e classe Unicode em JavaScript: `\p` vira a letra `p` literal. Testado sobre a linha
+// `a funcao μ(n) de Moebius e o a-b`:
+//
+//   padrao              | com `u`     | sem `u`
+//   --------------------|-------------|--------
+//   \p{Script=Greek}    | true        | false
+//   \p{L}\(n\)          | true        | false
+//   \p{Letter}          | true        | false
+//   \p{Greek}           | SyntaxError | false
+//   \pL\(n\)            | SyntaxError | false
+//   a\-b                | SyntaxError | true
+//
+// Ou seja: `u` faz funcionar a forma que o JavaScript SABE expressar, e a ultima linha e a
+// razao do `catch` — sob `u` o escape `\-` e erro de sintaxe, e sem o recuo o padrao antigo
+// pararia de compilar. As duas grafias de `rg` que o JavaScript nao tem (`\p{Greek}` e `\pL`)
+// continuam divergindo, e e isso que a guarda 4 transforma em `MOTOR_DIVERGIU` em vez de
+// zero atestado: 2 dos 5 casos de OP-606 sao exatamente essas duas.
 const CACHE_REGEX = new Map();
 
 function regexDe(termo, ignorarCaso) {
@@ -380,7 +423,7 @@ function varrerComNode({ termos, arquivos, fixo, ignorarCaso, projectRoot }) {
       for (const termo of termos) if (casa(linha, termo, fixo, ignorarCaso)) hits.push({ termo, arquivo: rel, linha: i + 1, trecho: linha.trim() });
     }
   }
-  return { hits, ignorados, divergentes: 0 };
+  return { hits, ignorados, divergentes: 0, lotes: 1 };
 }
 
 // ------------------------------------------------------- GUARDA 3: zero exige atestado
@@ -458,6 +501,10 @@ function buscar({
     // resultado devolvido, porque qualquer valor maior lanca `MOTOR_DIVERGIU` antes daqui; o
     // campo existe para que o leitor veja que a conferencia ACONTECEU, em vez de supor.
     linhas_divergentes: varredura.divergentes,
+    // Em quantas invocacoes do motor externo a varredura foi partida. Fica visivel porque uma
+    // varredura de 1231 arquivos que aparece como 1 lote so pode ter estourado o limite de
+    // linha de comando e devolvido erro — e o leitor tem de poder ver a diferenca.
+    lotes_do_motor: varredura.lotes,
     hits, total_hits: hits.length,
     controle_positivo: atestado,
     conclusao: hits.length

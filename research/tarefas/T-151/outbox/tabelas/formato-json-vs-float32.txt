@@ -1,30 +1,45 @@
 # Contestacao do argumento (a) de OP-602 — "float32 binario em vez de float em JSON"
-# T-151, 2026-09-05. Medido sobre os MESMOS 778 chunks reais de .rag/index.json.
 #
-# Metodo: readFileSync + JSON.parse cronometrados por process.hrtime, mediana de 3 corridas
-# para o JSON e de 5 para o binario. Os mesmos vetores foram normalizados (L2) e gravados
-# como Float32Array cru; a leitura binaria e readFileSync + view sobre o mesmo buffer.
+# Gerado por: research/tarefas/T-151/outbox/codigo/medir-formato-indice.js
+# Comando:    node medir-formato-indice.js --saida ../tabelas/formato-json-vs-float32.txt
+# Gerado em:  2026-09-05T04:33:31.404Z   git HEAD 63f54ca52694b607ef8331efee22bca2f38c1707
+#
+# Medido sobre os MESMOS 778 chunks reais do indice do piloto (.rag/index.json),
+# dimensao 1024. O formato novo desses mesmos chunks esta em .rag/baseline-*.
+# Cronometragem: process.hrtime, mediana de 5 corridas NO MESMO PROCESSO, com o
+# cache de pagina do SO ja quente — mede parse e alocacao, nao I/O frio.
 
-                          JSON (hoje)   float32 binario   razao
-bytes por chunk (vetor)         12741              4096   3.11x
-bytes por chunk (arquivo)       14667              4096   3.58x
-tempo de carga (ms)              68.2               1.6   42.4x
-  readFileSync                   26.0               1.6
-  JSON.parse                     42.1                 -
+                               JSON (piloto)   float32 (vetores)   formato novo (completo)
+bytes totais                        11411056             3186688                   4248835
+bytes por chunk                        14667                4096                      5461
+carga, mediana de 5 (ms)              44.36                0.97                      7.53
 
-# O embedding ocupa 9.912.563 B de 11.411.056 B do index.json = 86,9% do arquivo.
+razao de tamanho  JSON / float32 (so vetores)     3.58x
+razao de tamanho  JSON / formato novo completo    2.69x
+razao de carga    JSON / float32 (so vetores)     45.7x
+razao de carga    JSON / formato novo completo    5.9x  <- a que a consulta paga
+
+corridas JSON (ms):            [41.83,54.94,41.53,44.36,55.1]
+corridas float32 vetores (ms): [1.46,1.09,0.97,0.91,0.93]
+corridas novo completo (ms):   [9.37,8.47,7.53,7.39,7.45]
+
+# O embedding ocupa 9912563 B de 11411056 B do index.json = 86.9% do arquivo.
 #
-# EXTRAPOLACAO LINEAR para 18.624 chunks (o corpus escolhido em T-151):
-#   JSON   : 260 MiB, carga ~1,6 s
-#   float32:  73 MiB, carga ~0,04 s
-# A extrapolacao e OTIMISTA PARA O JSON: JSON.parse degrada com pressao de heap; o float32
-# nao. O numero medido do indice real esta em tamanho-do-indice.txt.
+# EXTRAPOLACAO LINEAR, CALCULADA POR ESTE PROGRAMA (nao digitada a mao):
+#   chunks alvo: 18624  (de .rag/corpus-meta.json campo `chunks`)
+#   JSON                    : 260.5 MiB, carga ~1.06 s
+#   float32 (so vetores)    : 72.8 MiB, carga ~0.023 s
+#   formato novo (completo) : 97 MiB, carga ~0.18 s
 #
-# CUSTO DE PRECISAO f64 -> f32, medido em 200 chunks x 1024 dimensoes:
-#   erro maximo  7.44e-9
-#   erro medio   5.15e-10
-# Sobre cossenos de ordem 0,5 isso e ~1,5e-8 relativo: irrelevante para ordenar ranking.
+# A LINHA QUE IMPORTA E A TERCEIRA. A segunda conta so o arquivo de vetores e ignora
+# meta e lexico, que `carregar()` tambem le a cada processo novo; publicada sozinha, ela
+# superestima a vantagem. RC-T-151 ACHADO 2 mediu isso por caminho proprio.
 #
-# LEITURA: o dono citou 3,5x (tamanho) e acertou — 3,58x. Mas a razao que decide o criterio
-# de morte 3 e a de CARGA, 42,4x, porque carregarIndice() faz JSON.parse do arquivo inteiro
-# A CADA CONSULTA. Essa razao nao estava no argumento dele.
+# A extrapolacao supoe custo LINEAR no numero de chunks e e OTIMISTA PARA O JSON:
+# JSON.parse degrada com pressao de heap e a view sobre Float32Array nao. O numero
+# MEDIDO do indice real (nao extrapolado) esta em tamanho-e-latencia-do-indice.txt.
+#
+# CUSTO DE PRECISAO f64 -> f32, sobre 200 chunks x 1024 dimensoes ja normalizados:
+#   erro maximo por componente  7.44e-9
+#   erro medio por componente   5.15e-10
+# Sobre cossenos de ordem 0,5 isso e ~1e-8 relativo: nao muda ordenacao de ranking.

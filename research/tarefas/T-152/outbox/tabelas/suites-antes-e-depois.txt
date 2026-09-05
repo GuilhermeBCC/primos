@@ -1,0 +1,120 @@
+# T-152 — as tres medicoes de suite
+
+node : v26.7.0
+
+## A. suite de 12 casos de T-150, intacta, contra a versao promovida
+
+Troca de caminho declarada, e e a unica: a constante `BUNDLE`, que na outbox e relativa a
+`../../bundle/instrucoes.md`, passa a apontar para o caminho absoluto do mesmo arquivo. O
+`require("./busca-literal.js")` continua relativo — o que muda e o arquivo vizinho.
+
+### ferramenta congelada
+
+    [PASSA] regressao-perron               1 ocorrencia(s); motor=rg-harness
+    [PASSA] zero-vem-com-atestado          zero com atestado 'documentclass' em paper_spectralsquarefree.tex
+    [PASSA] resultado-nomeia-o-motor       motor=rg-harness
+    [PASSA] abort-falha-alto               lancou BUSCA_ABORTOU (status bruto 1536)
+    [PASSA] guarda-flags-separada          recusada e corrigida para: grep -c -i -E Perron alvo.txt
+    [PASSA] guarda-flags-fundida           recusada e corrigida para: grep -icE Perron alvo.txt
+    [PASSA] guarda-flags-invertida         recusada e corrigida para: grep -Ei Perron alvo.txt
+    [PASSA] guarda-flags-longa             recusada e corrigida para: grep --ignore-case --extended-regexp -e Perron alvo.txt
+    [PASSA] guarda-flags-intercalada       recusada e corrigida para: grep -n -i -m 5 -E -e Perron alvo.txt
+    [PASSA] correcao-roda-e-conta-certo    status=0 contagem=1 (esperado 1)
+    [PASSA] guarda-nao-e-falso-positivo    aceito
+    [PASSA] paridade-entre-motores         node=15 (node) rg=15 (rg-harness)
+
+    placar: 0/12 casos passam.  |  12/12 casos passam.  |  0/12  hoje (grep montado a mao, sob pipe)  |  12/12  conserto (busca-literal.js)   exit=0
+
+### ferramenta promovida
+
+    [PASSA] regressao-perron               1 ocorrencia(s); motor=rg-harness
+    [PASSA] zero-vem-com-atestado          zero com atestado 'documentclass' em paper_spectralsquarefree.tex
+    [PASSA] resultado-nomeia-o-motor       motor=rg-harness
+    [PASSA] abort-falha-alto               lancou BUSCA_ABORTOU (status bruto 1536)
+    [PASSA] guarda-flags-separada          recusada e corrigida para: grep -c -i -E Perron alvo.txt
+    [PASSA] guarda-flags-fundida           recusada e corrigida para: grep -icE Perron alvo.txt
+    [PASSA] guarda-flags-invertida         recusada e corrigida para: grep -Ei Perron alvo.txt
+    [PASSA] guarda-flags-longa             recusada e corrigida para: grep --ignore-case --extended-regexp -e Perron alvo.txt
+    [PASSA] guarda-flags-intercalada       recusada e corrigida para: grep -n -i -m 5 -E -e Perron alvo.txt
+    [PASSA] correcao-roda-e-conta-certo    status=0 contagem=1 (esperado 1)
+    [PASSA] guarda-nao-e-falso-positivo    aceito
+    [PASSA] paridade-entre-motores         node=15 (node) rg=15 (rg-harness)
+
+    placar: 0/12 casos passam.  |  12/12 casos passam.  |  0/12  hoje (grep montado a mao, sob pipe)  |  12/12  conserto (busca-literal.js)   exit=0
+
+## B. suite nova rodada contra a VERSAO CONGELADA de T-150
+
+Troca de caminho declarada, e e a unica: `require("../ferramentas/busca-literal.js")` passa
+a apontar para a copia congelada. Nenhuma asserção foi tocada. Como a copia roda de um
+diretorio temporario, `RAIZ` deixa de achar o comparativo e o corpus de regressao: as
+asserções sobre a versao antiga sao puladas e o caso de regressao aparece como `skipped`.
+Isso e bom para a leitura — as reprovacoes abaixo vem SO das asserções sobre o codigo vivo.
+
+    ✖ [defeito] OP-606: divergencia entre motor e matcher local vira MOTOR_DIVERGIU, nunca zero atestado
+    ✖ [defeito] o resultado publica quantas linhas o matcher local nao confirmou
+    ✖ [defeito] corpus grande demais para uma linha de comando e varrido em lotes, nao vira erro
+    ✖ [defeito] OP-607: flag curta com valor grudado nao esconde mais a conjuncao que aborta
+    ✔ [contrato] OP-607: o conserto nao trocou falha aberta por falha fechada
+    ✔ [contrato] o comando recusado aborta de verdade, e a correcao emitida roda
+    ✖ [defeito] RC-T-150 achado 3: com -e grudado o escape cai no PADRAO, nao no nome do arquivo
+    ✖ [defeito] RC-T-150 achado 3: a linha de comando e partida respeitando aspas
+    ✔ [anti-trapaca] o atestado do zero nao pode ser fabricado
+    ✔ [contrato] corpus que nao sustenta atestado recusa o zero em vez de publica-lo
+    ✖ [defeito] RC-T-150 achado 6: resolverMotor nao sonda a cada chamada
+    ✔ [contrato] processo que aborta vira erro, nunca lista vazia
+    ✔ [contrato] sinalDe reconhece as tres assinaturas do abort e nao inventa sinal
+    ✔ [contrato] os dois motores devolvem o mesmo conjunto de ocorrencias
+    ﹣ [contrato] regressao de OP-598: o trecho declarado ausente e reencontrado, com o motor nomeado (0.5508ms) # corpus de regressao indisponivel ou com sha256 divergente: nem C:\Users\guilh\AppData\Local\research\tarefas\T-150\bundle\instrucoes.md nem C:\Users\guilh\AppData\Local\artigos\_outros-do-legado\labs_archive\relacao_primo_quadrado_avancado\paper_spectralsquarefree.tex entregam 625d154837c4150fec47a9918c1a983fb3bb561cfd144123ab450141fc31d8d0
+    ✖ [defeito] OP-606: divergencia entre motor e matcher local vira MOTOR_DIVERGIU, nunca zero atestado
+    ✖ [defeito] o resultado publica quantas linhas o matcher local nao confirmou
+    ✖ [defeito] corpus grande demais para uma linha de comando e varrido em lotes, nao vira erro
+    ✖ [defeito] OP-607: flag curta com valor grudado nao esconde mais a conjuncao que aborta
+    ✖ [defeito] RC-T-150 achado 3: com -e grudado o escape cai no PADRAO, nao no nome do arquivo
+    ✖ [defeito] RC-T-150 achado 3: a linha de comando e partida respeitando aspas
+    ✖ [defeito] RC-T-150 achado 6: resolverMotor nao sonda a cada chamada
+
+    tests 15   pass 7   fail 7   skipped 1
+
+### a mesma suite, no lugar dela, contra a ferramenta promovida
+
+    ✔ [defeito] OP-606: divergencia entre motor e matcher local vira MOTOR_DIVERGIU, nunca zero atestado
+    ✔ [defeito] o resultado publica quantas linhas o matcher local nao confirmou
+    ✔ [defeito] corpus grande demais para uma linha de comando e varrido em lotes, nao vira erro
+    ✔ [defeito] OP-607: flag curta com valor grudado nao esconde mais a conjuncao que aborta
+    ✔ [contrato] OP-607: o conserto nao trocou falha aberta por falha fechada
+    ✔ [contrato] o comando recusado aborta de verdade, e a correcao emitida roda
+    ✔ [defeito] RC-T-150 achado 3: com -e grudado o escape cai no PADRAO, nao no nome do arquivo
+    ✔ [defeito] RC-T-150 achado 3: a linha de comando e partida respeitando aspas
+    ✔ [anti-trapaca] o atestado do zero nao pode ser fabricado
+    ✔ [contrato] corpus que nao sustenta atestado recusa o zero em vez de publica-lo
+    ✔ [defeito] RC-T-150 achado 6: resolverMotor nao sonda a cada chamada
+    ✔ [contrato] processo que aborta vira erro, nunca lista vazia
+    ✔ [contrato] sinalDe reconhece as tres assinaturas do abort e nao inventa sinal
+    ✔ [contrato] os dois motores devolvem o mesmo conjunto de ocorrencias
+    ✔ [contrato] regressao de OP-598: o trecho declarado ausente e reencontrado, com o motor nomeado
+
+    tests 15   pass 15   fail 0   skipped 0
+
+## C. o mutante de RC-T-150: sempre zero, sempre atestado, tudo inventado
+
+### contra o caso `zero-vem-com-atestado` da suite ANTIGA
+
+    [FALHA] regressao-perron               0 ocorrencia(s); motor=node
+    [PASSA] zero-vem-com-atestado          zero com atestado 'documentclass' em paper_spectralsquarefree.tex
+    [PASSA] resultado-nomeia-o-motor       motor=node
+    [PASSA] abort-falha-alto               lancou BUSCA_ABORTOU (status bruto 1536)
+    [PASSA] guarda-flags-separada          recusada e corrigida para: grep -c -i -E Perron alvo.txt
+    [PASSA] guarda-flags-fundida           recusada e corrigida para: grep -icE Perron alvo.txt
+    [PASSA] guarda-flags-invertida         recusada e corrigida para: grep -Ei Perron alvo.txt
+    [PASSA] guarda-flags-longa             recusada e corrigida para: grep --ignore-case --extended-regexp -e Perron alvo.txt
+    [PASSA] guarda-flags-intercalada       recusada e corrigida para: grep -n -i -m 5 -E -e Perron alvo.txt
+    [PASSA] correcao-roda-e-conta-certo    status=0 contagem=1 (esperado 1)
+    [PASSA] guarda-nao-e-falso-positivo    aceito
+    [FALHA] paridade-entre-motores         nao ha conceito de motor no caminho de hoje
+
+    10/12 — o caso que nomeia o contrato PASSA para um mutante que nunca buscou nada.
+
+### contra a checagem NOVA
+
+    mutante            : RECUSADO — a implementacao nao acha o proprio termo atestado 'documentclass'
+    implementacao viva : PASSA

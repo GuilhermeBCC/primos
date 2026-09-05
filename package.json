@@ -15,6 +15,7 @@
     "research:retrospectiva": "node research/ferramentas/retrospectiva.js",
     "research:fila": "node research/ferramentas/tarefas.js list --root research/tarefas",
     "research:revisao": "node research/ferramentas/revisao-critica.js",
+    "research:buscar": "node research/ferramentas/busca-literal.js",
     "research:context": "node research/ferramentas/montar-contexto.js",
     "research:context:e2e": "node research/ferramentas/benchmark-contexto-ponta-a-ponta.js",
     "research:historico": "node research/ferramentas/historico.js",

@@ -1,0 +1,304 @@
+{
+  "gerado_por": "research/tarefas/T-151/outbox/codigo/auditar-abstencao.js",
+  "comando": "node auditar-abstencao.js --json ../tabelas/auditoria-abstencao.json",
+  "gerado_em": "2026-09-05T04:35:50.277Z",
+  "indice": {
+    "prefixo": "corpus",
+    "arquivos": 1733,
+    "chunks": 18624,
+    "gerado_em": "2026-09-05T03:36:47.257Z"
+  },
+  "fontes_das_consultas": [
+    ".rag/benchmark.json",
+    ".rag/benchmark-comparativo.json",
+    ".rag/benchmark-rag-complexo-pre-reindex.json",
+    ".rag/benchmark-rag-complexo-pos-reindex.json"
+  ],
+  "quantidade_exata": "fracao das consultas POSITIVAS pre-existentes em que a regra de abstencao esvaziou a resposta (abstencao FALSA); e as NEGATIVAS em que ela corretamente se absteve",
+  "vizinho_a_distancia_1": "observacao crua: existe termo a distancia de edicao 1 no vocabulario do corpus. NAO e proxy de erro de digitacao — flexao verbal em portugues tambem esta a distancia 1, e foi medido que 3 das 4 abstencoes falsas tem vizinho e nenhuma e digitacao.",
+  "positivas": [
+    {
+      "consulta": "qual papel cuida das ferramentas do proprio fluxo e nao julga merito?",
+      "origem": ".rag/benchmark.json",
+      "absteve": false,
+      "cobertura_lexical": 1,
+      "termos_ausentes": [],
+      "vizinho_a_distancia_1": [],
+      "top1": "AGENTS.md"
+    },
+    {
+      "consulta": "quem tenta refutar a entrega e decide se a evidencia sustenta a conclusao?",
+      "origem": ".rag/benchmark.json",
+      "absteve": false,
+      "cobertura_lexical": 1,
+      "termos_ausentes": [],
+      "vizinho_a_distancia_1": [],
+      "top1": "research/taxonomia/estados.md"
+    },
+    {
+      "consulta": "quem verifica proveniencia hashes e conformidade antes da integracao canonica?",
+      "origem": ".rag/benchmark.json",
+      "absteve": false,
+      "cobertura_lexical": 1,
+      "termos_ausentes": [],
+      "vizinho_a_distancia_1": [],
+      "top1": "research/governanca/FLUXO.md"
+    },
+    {
+      "consulta": "depois de congelar o bundle o executor pode procurar novas fontes fora dele?",
+      "origem": ".rag/benchmark.json",
+      "absteve": false,
+      "cobertura_lexical": 1,
+      "termos_ausentes": [],
+      "vizinho_a_distancia_1": [],
+      "top1": "research/oportunidades/OP-228-bundle-de-agente-cientifico-congela-o-alvo-da-edicao-mas-nao.md"
+    },
+    {
+      "consulta": "onde esta definido que uma projecao divergente nao vence a fonte canonica?",
+      "origem": ".rag/benchmark.json",
+      "absteve": false,
+      "cobertura_lexical": 1,
+      "termos_ausentes": [],
+      "vizinho_a_distancia_1": [],
+      "top1": "research/MANIFESTO.md"
+    },
+    {
+      "consulta": "onde esta a decisao DEC-005?",
+      "origem": ".rag/benchmark.json",
+      "absteve": false,
+      "cobertura_lexical": 1,
+      "termos_ausentes": [],
+      "vizinho_a_distancia_1": [],
+      "top1": "research/oportunidades/OP-023-reabrir-a-saida-a-de-dec-005-painel-de-refutadores-distintos.md"
+    },
+    {
+      "consulta": "onde esta o limite que torna Graphify opcional e exige confirmacao na fonte?",
+      "origem": ".rag/benchmark.json",
+      "absteve": true,
+      "cobertura_lexical": 0.875,
+      "termos_ausentes": [
+        "graphify"
+      ],
+      "vizinho_a_distancia_1": [
+        {
+          "termo": "graphify",
+          "vizinho": null
+        }
+      ],
+      "top1": null
+    },
+    {
+      "consulta": "onde o planejador local ativa opcionalmente o catalogo de papeis?",
+      "origem": ".rag/benchmark-comparativo.json",
+      "absteve": false,
+      "cobertura_lexical": 1,
+      "termos_ausentes": [],
+      "vizinho_a_distancia_1": [],
+      "top1": "research/governanca/papeis/diretor.md"
+    },
+    {
+      "consulta": "onde esta o contrato de historico que exige motivo e digest depois da mudanca?",
+      "origem": ".rag/benchmark-comparativo.json",
+      "absteve": false,
+      "cobertura_lexical": 1,
+      "termos_ausentes": [],
+      "vizinho_a_distancia_1": [],
+      "top1": "research/governanca/protocolos/historico-de-arquivo.md"
+    },
+    {
+      "consulta": "qual papel decide quando uma oportunidade e grande demais para tarefa e abre um lab?",
+      "origem": ".rag/benchmark-comparativo.json",
+      "absteve": false,
+      "cobertura_lexical": 1,
+      "termos_ausentes": [],
+      "vizinho_a_distancia_1": [],
+      "top1": "research/governanca/PAPEIS.md"
+    },
+    {
+      "consulta": "onde esta a regra de que quem encontra uma oportunidade registra mas nao decide se vale?",
+      "origem": ".rag/benchmark-comparativo.json",
+      "absteve": false,
+      "cobertura_lexical": 1,
+      "termos_ausentes": [],
+      "vizinho_a_distancia_1": [],
+      "top1": "AGENTS.md"
+    },
+    {
+      "consulta": "onde esta a exigencia de declarar a profundidade da leitura de fonte externa?",
+      "origem": ".rag/benchmark-comparativo.json",
+      "absteve": false,
+      "cobertura_lexical": 1,
+      "termos_ausentes": [],
+      "vizinho_a_distancia_1": [],
+      "top1": "AGENTS.md"
+    },
+    {
+      "consulta": "onde o recuperador impede enviar o corpus para um endereco remoto?",
+      "origem": ".rag/benchmark-comparativo.json",
+      "absteve": true,
+      "cobertura_lexical": 0.8571,
+      "termos_ausentes": [
+        "enviar"
+      ],
+      "vizinho_a_distancia_1": [
+        {
+          "termo": "enviar",
+          "vizinho": "envia:"
+        }
+      ],
+      "top1": null
+    },
+    {
+      "consulta": "quais instrucoes separam quem produz, quem tenta derrubar o merito e quem confere o rito antes da superficie canonica?",
+      "origem": ".rag/benchmark-rag-complexo-pre-reindex.json",
+      "absteve": false,
+      "cobertura_lexical": 1,
+      "termos_ausentes": [],
+      "vizinho_a_distancia_1": [],
+      "top1": "research/governanca/PAPEIS.md"
+    },
+    {
+      "consulta": "onde se explica por que redacao humana, corrida de controle e identidade congelada do motor limitam um veredito do grafo?",
+      "origem": ".rag/benchmark-rag-complexo-pre-reindex.json",
+      "absteve": true,
+      "cobertura_lexical": 0.9167,
+      "termos_ausentes": [
+        "limitam"
+      ],
+      "vizinho_a_distancia_1": [
+        {
+          "termo": "limitam",
+          "vizinho": "limita"
+        }
+      ],
+      "top1": null
+    },
+    {
+      "consulta": "se uma visao gerada divergir da fonte e um arquivo mudar sem explicar por que, quais duas regras devem ser consultadas?",
+      "origem": ".rag/benchmark-rag-complexo-pre-reindex.json",
+      "absteve": false,
+      "cobertura_lexical": 1,
+      "termos_ausentes": [],
+      "vizinho_a_distancia_1": [],
+      "top1": "research/schemas/cabecalho.schema.md"
+    },
+    {
+      "consulta": "depois que o contexto de uma tarefa e selado, onde esta o limite de leitura do executor e qual implementacao materializa esse pacote?",
+      "origem": ".rag/benchmark-rag-complexo-pre-reindex.json",
+      "absteve": false,
+      "cobertura_lexical": 1,
+      "termos_ausentes": [],
+      "vizinho_a_distancia_1": [],
+      "top1": "research/ferramentas/despertar.js"
+    },
+    {
+      "consulta": "um efeito lateral nao pedido apareceu: onde se define que ele deve ser registrado sem virar decisao e onde se separa ciencia de defeito do fluxo?",
+      "origem": ".rag/benchmark-rag-complexo-pre-reindex.json",
+      "absteve": false,
+      "cobertura_lexical": 1,
+      "termos_ausentes": [],
+      "vizinho_a_distancia_1": [],
+      "top1": "AGENTS.md"
+    },
+    {
+      "consulta": "quais fontes ligam a regra abstrata de um unico escritor ao mecanismo concreto de aquisicao renovacao e liberacao temporaria?",
+      "origem": ".rag/benchmark-rag-complexo-pre-reindex.json",
+      "absteve": true,
+      "cobertura_lexical": 0.9231,
+      "termos_ausentes": [
+        "ligam"
+      ],
+      "vizinho_a_distancia_1": [
+        {
+          "termo": "ligam",
+          "vizinho": "ligar"
+        }
+      ],
+      "top1": null
+    },
+    {
+      "consulta": "onde se exige declarar quanto de uma publicacao externa foi lido e onde se instrui o julgador de merito a atacar citacoes e premissas?",
+      "origem": ".rag/benchmark-rag-complexo-pre-reindex.json",
+      "absteve": false,
+      "cobertura_lexical": 1,
+      "termos_ausentes": [],
+      "vizinho_a_distancia_1": [],
+      "top1": "AGENTS.md"
+    },
+    {
+      "consulta": "depois da retirada da arvore antiga, onde consultar a regra de caminho duravel e a norma que impede a camada nova de tomar autoridade antes da migracao?",
+      "origem": ".rag/benchmark-rag-complexo-pre-reindex.json",
+      "absteve": false,
+      "cobertura_lexical": 1,
+      "termos_ausentes": [],
+      "vizinho_a_distancia_1": [],
+      "top1": "research/governanca/papeis/agente-cientifico.md"
+    }
+  ],
+  "negativas": [
+    {
+      "consulta": "onde esta a decisao DEC-999?",
+      "origem": ".rag/benchmark-rag-complexo-pre-reindex.json",
+      "absteve": true,
+      "cobertura_lexical": 0.6667,
+      "termos_ausentes": [
+        "dec-999"
+      ],
+      "vizinho_a_distancia_1": [
+        {
+          "termo": "dec-999",
+          "vizinho": null
+        }
+      ],
+      "top1": null
+    },
+    {
+      "consulta": "como executar npm run research:telepatia?",
+      "origem": ".rag/benchmark-rag-complexo-pre-reindex.json",
+      "absteve": true,
+      "cobertura_lexical": 0.75,
+      "termos_ausentes": [
+        "research:telepatia"
+      ],
+      "vizinho_a_distancia_1": [
+        {
+          "termo": "research:telepatia",
+          "vizinho": null
+        }
+      ],
+      "top1": null
+    },
+    {
+      "consulta": "quais sao as atribuicoes do papel oraculo-quantico?",
+      "origem": ".rag/benchmark-rag-complexo-pre-reindex.json",
+      "absteve": true,
+      "cobertura_lexical": 0.8,
+      "termos_ausentes": [
+        "oraculo-quantico"
+      ],
+      "vizinho_a_distancia_1": [
+        {
+          "termo": "oraculo-quantico",
+          "vizinho": null
+        }
+      ],
+      "top1": null
+    }
+  ],
+  "resumo": {
+    "positivas_total": 21,
+    "abstencao_falsa": 4,
+    "taxa_abstencao_falsa": 0.19047619047619047,
+    "negativas_total": 3,
+    "abstencao_correta": 3,
+    "falsas_com_vizinho_a_distancia_1": 3,
+    "falsas_por_erro_de_digitacao": 0,
+    "causa_medida": "flexao verbal ou vocabulario ausente do acervo (enviar, limitam, ligam) e nome proprio que so existe em arquivo excluido por nome (graphify, so em *.log.md)",
+    "termos_que_dispararam": [
+      "graphify",
+      "enviar",
+      "limitam",
+      "ligam"
+    ]
+  }
+}

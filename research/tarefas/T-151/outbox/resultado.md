@@ -68,30 +68,51 @@ decisão de diretório. Acrescentar `artigos/` sem acrescentar `.tex` não teria
 `OP-602` declara `2.048 ms/chunk` medido com subagentes rodando, e chama o número de "teto
 pessimista, provavelmente por fator grande". Ele é.
 
-**Método:** 60 arquivos do corpus de precedência amostrados deterministicamente (cada k-ésimo
-da lista ordenada), chunkados por `criarChunks` **do próprio `rag-piloto.js`** — não por texto
-sintético — para que a distribuição de tamanho seja a real. 584 chunks, 460.471 caracteres,
-788 chars/chunk. Aquecimento de 4 chunks (4.919 ms) descartado da média.
+**Método:** 60 arquivos do corpus de precedência amostrados deterministicamente (cada
+k-ésimo da lista ordenada de `listarArquivos()`), chunkados por `criarChunks` **do próprio
+`rag-piloto.js`** — não por texto sintético — para que a distribuição de tamanho seja a real.
+Aquecimento de 4 chunks descartado. Gerador: `outbox/codigo/medir-vazao-ollama.js`; saída:
+`tabelas/vazao-ollama.txt`.
 
-| batch | parede | ms/chunk | chunks/s | chars/s |
-|---|--:|--:|--:|--:|
-| 16 (o que `rag-piloto.js` usa) | 104,88 s | **179,6** | 5,57 | 4.391 |
-| 32 | 92,48 s | 158,3 | 6,32 | 4.979 |
-| 64 | 89,60 s | **153,4** | 6,52 | 5.139 |
+**Duas corridas, e a diferença entre elas é o resultado mais útil desta seção.**
 
-**`179,6 ms/chunk` contra `2.048 ms/chunk` do mesmo batch: 11,4× mais rápido.**
+| corrida | batch 16 | batch 32 | batch 64 | estado da máquina |
+|---|--:|--:|--:|---|
+| **1** — 2026-09-05 ~03h, script **não publicado**, 584 chunks | 179,6 | 158,3 | 153,4 | jogo (`underlords`) + Chrome; CPU 48%→6% |
+| **2** — 04:31Z, `medir-vazao-ollama.js`, 649 chunks | **87,1** | 82,2 | 82,6 | CPU 12%→9%; `cpu/parede = 0,83`, 20 threads |
+
+(ms/chunk. A corrida 2 foi executada duas vezes, 3 min de intervalo: 86,7 e 87,1 no batch 16 —
+**0,5% de diferença**. O programa reproduz; o que não reproduz é a máquina.)
+
+**`87,1 ms/chunk` contra `2.048 ms/chunk` do mesmo batch: 23,5× mais rápido** — e a corrida 1,
+na máquina carregada, já dava 11,4×. A conclusão de `OP-602` (*"teto pessimista, por fator
+grande"*) vale nas duas.
 
 **Estado da máquina e contabilidade de CPU (§5 do papel, `OP-440`):** 12 processadores
-lógicos, 24,3 GB de RAM. Carga de CPU 48% antes / 6% depois; 12,3 GB livres. A máquina **não
-estava ociosa** — havia um jogo (`underlords`, 1,2 GB residentes) e Chrome. A inferência roda
-em `llama-server`, que acumulou **268,1 s de CPU** ao longo de **~292 s de parede**:
-`cpu/parede ≈ 0,92`, isto é, **~1 núcleo de 12**.
+lógicos, 23,7 GB de RAM. Na corrida 2, `llama-server` acumulou **136,4 s de CPU** em
+**164,9 s de parede**: `cpu/parede = 0,83` — pouco mais de 1 núcleo de 12, num processo de
+**20 threads**.
 
-**Isso é a coisa mais informativa da medição, e ela contradiz a explicação da própria
-`OP-602`.** A oportunidade atribui o número lento à contenção por subagentes. Mas o embedding
-usa **um** núcleo de doze: contenção em 12 núcleos não explica um fator 11. A causa é outra —
-carga fria do modelo contada dentro da média, ou chunks maiores — e fica **não isolada**. O
-que está estabelecido é o número novo, não o diagnóstico do antigo.
+> **Reentrega, defeito F1.** A linha de proveniência da tabela dizia *"Gerado por: script de
+> amostragem descrito em resultado.md seção 2"*. Descrição não é programa: para refazer a
+> medição era preciso reescrever o script a partir da prosa. O gerador agora existe, e a
+> primeira coisa que ele mostrou foi que a corrida 1 **não é reproduzível como número** — a
+> mesma amostra determinística, na mesma máquina, 1h30 depois e sem o jogo aberto, roda
+> **2,06× mais rápido**. Isso é exatamente o fenômeno que `OP-440` descreve, agora medido em
+> vez de afirmado, e é a razão de a tabela publicar estado de máquina e `cpu/parede`. A
+> corrida 1 fica registrada dentro do arquivo, marcada como não regenerável.
+
+**A explicação que `OP-602` dá para a própria medição lenta fica não isolada.** A oportunidade
+atribui o número lento à contenção por subagentes. O embedding consome pouco mais de um núcleo
+de doze (`cpu/parede = 0,83`), mas **isso sozinho não decide nada**: `llama-server` tem 20
+threads, e `cpu/parede ≈ 1` num processo multithread é tanto a assinatura de "não disputa"
+quanto a de "está faminto por CPU". A corrida 2 mostra que a diferença entre as duas corridas
+é de máquina; **qual** parte da carga (jogo, Chrome, agendas concorrentes, ou nenhuma delas)
+produz o fator continua **não isolada**. O que está estabelecido é o número novo, não o
+diagnóstico do antigo. *(Correção da primeira entrega, que inferia "o processo é monothread"
+de `cpu/parede ≈ 0,92`: medido, são 20 threads. `RC-T-151` ACHADO 3 pegou a mesma inferência e
+rodou o teste discriminante — 11 processos ocupando CPU em 12 núcleos degradam a vazão em
+`0,99×`.)*
 
 **Ressalva, e ela corta nos dois sentidos:** a taxa observada durante a indexação real
 **variou de 283 a 115 ms/chunk dentro da mesma corrida**, terminando em **115,3 ms/chunk de
@@ -112,22 +133,54 @@ cujo corpus é `.js` grande e norma longa) a um corpus de média 5.087 B/arquivo
 isso de ancorar grandeza nova em tabela de grandeza antiga (§3, `OP-447`). Então foi medido,
 rodando `criarChunks` sem tocar a rede — **é barato e não gasta Ollama**.
 
-| diretório | arquivos | chunks | MB | chunk/arq | textos distintos | **% duplicação interna** |
+> **Reentrega, defeito F1.** Na primeira entrega estes números existiam **só nesta prosa** e
+> num comentário de `indexar-corpus.js`: nenhum programa, comando ou saída bruta foi
+> publicado, e a tabela apontada pela §10 (`censo-de-chunks.json`) contém apenas o corpus
+> **indexado**, que por construção não inclui os dois diretórios que a decisão de escopo
+> corta. Número que decide escopo sem gerador é não-verificado (papel §6). O gerador agora
+> existe e a tabela é a saída dele:
+>
+> ```
+> node research/tarefas/T-151/outbox/codigo/censo-de-duplicacao.js \
+>   > research/tarefas/T-151/outbox/tabelas/censo-de-duplicacao.json
+> ```
+
+| diretório | arquivos | chunks | MB de texto | chunk/arq | textos distintos | **% duplicação interna** |
 |---|--:|--:|--:|--:|--:|--:|
-| research/tarefas | 7.248 | **114.157** | 97,1 | 15,75 | 19.439 | **83,0%** |
-| fontes-legadas | 617 | 8.871 | 4,2 | 14,38 | 8.145 | 8,2% |
-| research/linhagens | 548 | 8.607 | 4,8 | 15,71 | 8.015 | 6,9% |
-| research/oportunidades | 610 | 5.039 | 3,2 | 8,26 | 4.958 | 1,6% |
-| research/revisoes | 136 | 1.472 | 1,6 | 10,82 | 1.374 | 6,7% |
-| research/evidencias | 96 | 630 | 0,2 | 6,56 | 440 | 30,2% |
-| artigos | 53 | 509 | 0,7 | 9,60 | 500 | 1,8% |
-| research/projecoes | 32 | 462 | 0,4 | 14,44 | 335 | 27,5% |
+| research/tarefas | 7.147 | **113.826** | 105,3 | 15,93 | 19.618 | **82,8%** |
+| fontes-legadas | 615 | 8.853 | 4,4 | 14,40 | 8.127 | 8,2% |
+| research/linhagens | 548 | 8.607 | 5,1 | 15,71 | 8.015 | 6,9% |
+| research/oportunidades | 615 | 5.080 | 3,3 | 8,26 | 5.005 | 1,5% |
+| research/revisoes | 137 | 1.496 | 1,7 | 10,92 | 1.396 | 6,7% |
+| research/evidencias | 96 | 630 | 0,3 | 6,56 | 440 | 30,2% |
+| artigos | 53 | 509 | 0,8 | 9,60 | 500 | 1,8% |
+| research/projecoes | 32 | 463 | 0,4 | 14,47 | 336 | 27,4% |
 | research/migracao | 24 | 275 | 0,3 | 11,46 | 275 | 0,0% |
 | research/zeladoria | 50 | 208 | 0,1 | 4,16 | 200 | 3,8% |
 | research/labs | 19 | 168 | 0,1 | 8,84 | 147 | 12,5% |
 | research/entregas | 12 | 115 | 0,1 | 9,58 | 115 | 0,0% |
 
-Duplicação medida por `sha256` do texto de cada chunk, não por semelhança.
+Duplicação medida por `sha256` do texto de cada chunk, não por semelhança. A coluna de MB é
+**soma de `byteLength` do texto dos chunks**, não tamanho dos arquivos — as duas diferem
+porque a chunkagem repete a linha de título de seção.
+
+**A tabela mudou entre a primeira entrega e esta, e a diferença é o próprio defeito.** Os
+valores acima são a saída do gerador em `git 63f54ca5`, 2026-09-05T04:18Z. A primeira entrega
+publicava 7.248 arquivos / 114.157 chunks / 97,1 MB / 19.439 distintos / 83,0% para
+`research/tarefas`, de um script que **não foi publicado** — e sem ele **não é possível saber
+qual população aquele 83,0% descrevia**. Testei quatro populações candidatas numa mesma
+corrida (04:20Z) e nenhuma reproduz a linha inteira: a regra do indexador dá
+7.142 arq / 113.799 chunks / 82,8%; incluindo `.log.md` e `benchmark-*.js`,
+7.413 / 114.630 / 82,2%; só `.md` incluindo `.log.md`, 7.253 / 112.709 / **83,0%**; só `.md`
+sem `.log.md`, 6.986 / 111.908 / 83,6%. A terceira acerta a porcentagem e erra a contagem de
+chunks por 1.448 — não há candidata que feche as duas colunas.
+
+`research/linhagens`, cujo diretório não mudou, **reproduz exatamente** (548 / 8.607 / 8.015 /
+7.441 / 92,8%), o que localiza a deriva em `research/tarefas`. E ela é rápida: entre a corrida
+de teste (04:20Z) e a publicada (04:35Z) o diretório ganhou 5 arquivos e 27 chunks, sem
+ninguém trabalhar nele além das próprias agendas. **A decisão de escopo não se move** — 82,8%
+contra 83,0%, e o corte continua o mesmo. O que se move é a possibilidade de conferir, e é por
+isso que a saída agora carrega `git_head`.
 
 ---
 
@@ -138,33 +191,61 @@ os dois estavam pelo motivo secundário.**
 
 ### 4.1 "float32 binário em vez de float em JSON" — **CONFIRMADO, e o número que importa não era o citado**
 
-Medido sobre os mesmos 778 chunks reais, convertendo o índice do piloto e cronometrando:
+Medido sobre os mesmos 778 chunks reais, convertendo o índice do piloto e cronometrando.
+Gerador: `outbox/codigo/medir-formato-indice.js`; saída: `tabelas/formato-json-vs-float32.txt`
+(`git 63f54ca5`, mediana de 5 corridas no mesmo processo, cache de página quente).
 
-| | JSON (hoje) | float32 binário | razão |
+| | JSON (piloto) | float32 (só vetores) | formato novo (completo) |
 |---|--:|--:|--:|
-| bytes/chunk (só vetor) | 12.741 | 4.096 | **3,11×** |
-| bytes/chunk (arquivo inteiro) | 14.667 | 4.096 | **3,58×** |
-| **tempo de carga** | **68,2 ms** | **1,6 ms** | **42,4×** |
+| bytes/chunk (só vetor) | 12.741 | 4.096 | — |
+| bytes/chunk (tudo que a consulta lê) | 14.667 | — | 5.461 |
+| tempo de carga | 44,4 ms | 0,97 ms | 7,5 ms |
+| razão de tamanho contra o JSON | — | **3,58×** | **2,69×** |
+| razão de carga contra o JSON | — | 45,7× | **5,9×** |
 
-O dono citou **3,5×** de tamanho e acertou (3,58×). Mas **a razão que decide é a de carga,
-42,4×** — e é ela que morde o critério de morte 3, porque `carregarIndice()` faz `JSON.parse`
-do arquivo inteiro **a cada consulta**. Extrapolando linearmente para o corpus escolhido:
-JSON 381 MiB e ~2,4 s só de carga, contra float32 106 MiB e ~0,06 s. A extrapolação é
-**otimista para o JSON**: `JSON.parse` degrada com pressão de heap e o `mmap` de floats não.
+O dono citou **3,5×** de tamanho e acertou (3,58×). A razão de carga é a que morde o critério
+de morte 3, porque `carregar()` relê o índice **a cada processo novo** — e são **duas** razões,
+não uma: 45,7× conta só o arquivo de vetores, mas `carregar()` também faz `JSON.parse` de
+`meta` e de `lexico`. **A razão que a consulta paga é 5,9×**, e é ela que vale citar.
+
+Extrapolação linear para o corpus escolhido (18.624 chunks lidos de `.rag/corpus-meta.json`),
+**calculada pelo programa, não digitada**: JSON **260,5 MiB e ~1,06 s** de carga, contra
+**97,0 MiB e ~0,18 s** do formato novo completo (**72,8 MiB e ~0,02 s** se contados só os
+vetores). A extrapolação é **otimista para o JSON**: `JSON.parse` degrada com pressão de heap
+e a view sobre `Float32Array` não. O índice real, medido e não extrapolado, dá 90,02 MiB e
+carga de 102–105 ms (§6.4) — a extrapolação erra por ~8% para cima, o que é o esperado de uma
+regra linear.
+
+> **Reentrega, defeito F2.** A primeira entrega publicava aqui *"JSON 381 MiB e ~2,4 s, contra
+> float32 106 MiB e ~0,06 s"*, enquanto a própria saída bruta publicava 260 MiB / 73 MiB para
+> o mesmo corpus de 18.624 chunks. **A tabela reproduzia e o relatório não** (fator 1,46),
+> e não existe entrada publicada que gere 381/106. Havia ainda um **terceiro** par
+> incompatível no comentário de `indexar-corpus.js` — *"26.356 chunks … 387 MB contra
+> 108 MB"* —, aritmeticamente correto para um corpus que nunca existiu no disco. Os três pares
+> vinham de extrapolação feita à mão em momentos diferentes. Agora a multiplicação é do
+> computador e o número de chunks vem do índice; não há onde digitar errado. O `68,2 ms` da
+> primeira entrega também não reproduz — esta corrida mede 44,4 ms de mediana sobre 5, e a
+> diferença é estado de máquina (§2), não formato.
 
 Custo de precisão, medido: erro de arredondamento f64→f32 **máx. 7,44e-9**, médio 5,15e-10,
-sobre cossenos de ordem 0,5 — irrelevante para ordenar ranking.
+por componente do vetor normalizado — sobre cossenos de ordem 0,5 é ~1e-8 relativo,
+irrelevante para ordenar ranking.
 
 ### 4.2 "não indexar `research/tarefas`" — **CONFIRMADO, e mais forte do que o argumento dado**
 
-O dono argumenta *"bundles congelados que duplicam conteúdo"*. Medido: `research/tarefas` tem
-**114.157 chunks para 19.439 textos distintos — 83,0% de duplicação interna**. Dos 19.439
-distintos, **4.509 (23,2%)** têm texto idêntico a um chunk de outro diretório. Sobram ~14.930
-chunks de texto exclusivo: **13% do conteúdo único por 81% do custo de embedding**.
+O dono argumenta *"bundles congelados que duplicam conteúdo"*. Medido por
+`censo-de-duplicacao.js` (`git 63f54ca5`): `research/tarefas` tem **113.826 chunks para 19.618
+textos distintos — 82,8% de duplicação interna**. Dos 19.618 distintos, **4.896 (25,0%)** têm
+texto idêntico a um chunk de outro diretório. Sobram **14.722** chunks de texto que existe só
+ali: **12,9% dos próprios chunks do diretório, para 80,7% de todos os chunks do censo** — as
+duas frações têm denominadores diferentes e a segunda é o custo de embedding.
 
-E há um argumento que ele não usou e que é maior: `research/tarefas` são **66% dos arquivos
-mas 89% dos bytes** (97,1 de 109 MB). O custo não é proporcional à contagem que a oportunidade
-cita.
+E há um argumento que ele não usou e que é maior: sobre os 17 diretórios do censo,
+`research/tarefas` são **75,8% dos arquivos (7.147 de 9.431) e 85,4% dos bytes de texto de
+chunk (105,3 de 123,3 MB)**. O custo não é proporcional à contagem que a oportunidade cita.
+*(A primeira entrega publicava aqui "66% dos arquivos, 89% dos bytes, 97,1 de 109 MB", que não
+sai da sua própria tabela — a coluna de MB dela somava 112,8. Corrigido para a saída do
+gerador; a leitura qualitativa não muda.)*
 
 ### 4.3 A pergunta que `OP-602` declarou não poder responder — **respondida**
 
@@ -196,8 +277,32 @@ pela metade justamente na pergunta de precedência. **`research/linhagens` fica 
 `labs`, `entregas`, `zeladoria`, `projecoes`, `migracao`, `contexto`, `artigos` e
 `fontes-legadas` — **com `.tex` acrescentado às extensões**.
 
-**Não indexado, cada um com sua medição:** `research/tarefas` (83,0% de duplicação interna) e
-`research/linhagens` (92,8% idêntico a `fontes-legadas`).
+**Não indexado, cada um com sua medição:**
+
+| o que fica de fora | quanto | medição |
+|---|--:|---|
+| `research/tarefas` | 113.826 chunks | 82,8% de duplicação interna |
+| `research/linhagens` | 8.607 chunks | 92,8% dos textos distintos idênticos a um **chunk** de `fontes-legadas` |
+| **`*.log.md`, dentro dos 15 diretórios indexados** | **990 arquivos, 1,674 MiB** | descartados por nome em `indexar-corpus.js` |
+| **`benchmark-*.js`, idem** | **4 arquivos** | idem |
+
+> **Reentrega, defeito F3.** As duas últimas linhas não existiam. `listarArquivos()` filtrava
+> `!e.name.endsWith(".log.md")` e `!/^benchmark-.*\.js$/i` **dentro dos diretórios que a
+> entrega declarava indexados**, e esses ~990 arquivos não apareciam em `NAO_INDEXADO`, nem em
+> `corpus.nao_indexado` do índice, nem no texto de `limite` que o usuário lê ao receber uma
+> abstenção. Isso não é omissão decorativa: **`Graphify` existe no repositório somente em
+> `research/MANIFESTO.log.md` e `research/governanca/papeis/zelador.log.md`** — conferido nesta
+> rodada, os únicos outros hits são este documento e `RC-T-151`, escritos depois. A ferramenta
+> abstém na pergunta sobre Graphify (é uma das quatro de `RC-T-151` ACHADO 1) e **informava ao
+> usuário que as exclusões eram tarefas e linhagens**. Mentia sobre o próprio escopo, no exato
+> campo que existe para dizer o que ela não olhou. Corrigido em `NAO_INDEXADO`
+> (`indexar-corpus.js`) e no texto de `limite` (`buscar-corpus.js`), com a contagem e a data.
+>
+> **Um limite do conserto:** `.rag/corpus-meta.json` **em disco** ainda carrega o
+> `corpus.nao_indexado` antigo, porque reescrevê-lo exigiria reindexar e a devolução declara
+> que nenhum dos quatro defeitos exige isso. O índice é projeção regenerável (`.gitignore`); a
+> próxima corrida de `indexar-corpus.js` grava a lista corrigida. O texto que o **usuário** lê
+> vem de `buscar-corpus.js`, e esse já está certo.
 
 **Resultado: 1.733 arquivos → 18.624 chunks**, contra 80 → 778. **21,7× mais arquivos, 23,9×
 mais chunks.** Cobertura sobre `.md/.tex`: de 0,37% para (ver §6.3).
@@ -279,28 +384,60 @@ No índice de 778 chunks o assunto **ausente** deu contraste **1,63** contra **1
 presente. O sinal aponta para o lado errado.
 
 **O que separa, medido:** `cobertura_lexical` — a fração dos termos distintos da consulta que
-existem em algum lugar do corpus. Sobre 20 controles (10 presentes, incluindo **5 paráfrases
-deliberadas** em vocabulário deslocado; 10 ausentes):
+existem em algum lugar do corpus.
 
-- **abstém corretamente em 9/10 dos ausentes**;
-- **abstenção falsa em 1/10 dos presentes**.
+### A taxa de abstenção falsa é 19%, não 1/10, e a causa não é erro de digitação
 
-**E os dois erros não são azar — caem exatamente onde a regra é estruturalmente fraca, e isso
-importa mais que a taxa:**
+> **Reentrega, defeito F4.** Esta seção afirmava *"abstenção falsa em 1/10 dos presentes"* e
+> *"a única abstenção falsa foi numa consulta com erro de digitação; a saída nomeia os termos
+> ausentes, então a falha é legível e se conserta sozinha na leitura"*. **As duas metades
+> estavam erradas**, e o defeito é de denominador: os 20 controles eram **meus**, escritos
+> pelo autor da regra. `RC-T-151` mediu contra consultas que não são minhas, e eu reproduzi.
 
-- a única abstenção falsa foi numa consulta com **erro de digitação** (`squarfree`, `zeross`,
-  `riemannn`). A saída **nomeia os termos ausentes**, então a falha é legível e se conserta na
-  leitura — ao contrário do zero silencioso do `grep` que `OP-598` mediu, que não dizia nada;
-- o único ausente não capturado foi *"algoritmo de Shor para fatoração em computador
-  quântico"*, cujos tokens **todos existem espalhados** neste acervo (há material de RH
-  quântica). **Cobertura lexical mede vocabulário, não assunto.** Essa é a fraqueza
-  estrutural da regra, não um caso infeliz.
+Medido por `outbox/codigo/auditar-abstencao.js` sobre as **21 consultas positivas que já
+existiam no repositório** — extraídas de `.rag/benchmark.json`,
+`.rag/benchmark-comparativo.json` e os dois `benchmark-rag-complexo-*`, escritas antes desta
+tarefa, por outro ator, sobre assunto de governança comprovadamente dentro do corpus:
 
-**Limite declarado:** 20 controles é amostra pequena e escolhida por mim; a regra penaliza
-paráfrase, que é a capacidade pela qual a busca semântica existe. Ela é defensável porque a
-abstenção é **legível** (diz quais termos faltaram) e **reversível**
-(`RAG_LIMIAR_COBERTURA=0` desliga). **Não é prova de ausência**, e a própria saída diz isso.
-Os cinco sinais candidatos continuam publicados em `sinais_candidatos` para quem recalibrar.
+```
+abstencao FALSA nos positivos pre-existentes:  4/21 = 19,0%
+abstencao correta nos negativos conhecidos:    3/3
+dessas 4, por erro de digitacao:               0
+```
+
+| consulta pré-existente | termo que disparou | é digitação? |
+|---|---|---|
+| *"…que torna **Graphify** opcional…"* | `graphify` | não — nome próprio que só existe em `*.log.md`, **excluído por nome** (F3) |
+| *"onde o recuperador impede **enviar** o corpus…"* | `enviar` | não — infinitivo; o acervo escreve `envia` |
+| *"…que **limitam** um veredito do grafo?"* | `limitam` | não — flexão verbal; o acervo escreve `limita` |
+| *"quais fontes **ligam** a regra abstrata…"* | `ligam` | não — flexão verbal; o acervo escreve `ligar` |
+
+`RC-T-151` mediu 2/20 numa segunda amostra independente, pool **6/41 = 14,6%**, também com zero
+por digitação. **A defesa publicada não vale:** *"se conserta sozinha na leitura"* vale para um
+`squarfree` digitado errado e não vale para `ligam` — não há nada a corrigir, e quem receber
+*"termo ausente: ligam"* não tem para onde ir. A frase foi **retirada** da saída e do cabeçalho
+de `buscar-corpus.js`.
+
+**Um negativo meu, publicado porque perdeu.** Tentei classificar a causa mecanicamente:
+"termo ausente com vizinho a distância de edição 1 no vocabulário do corpus" seria proxy de
+digitação. **O proxy erra 3 de 4:** `enviar`→`envia`, `limitam`→`limita`, `ligam`→`ligar` são
+todos distância 1, e nenhum é digitação — flexão verbal em português **é**, por construção, uma
+edição de distância 1. Um proxy assim reproduziria exatamente o erro que a devolução pegou. O
+campo continua na saída como observação crua, e a causa é julgada por leitura do termo.
+
+**A outra fraqueza continua valendo, e é a mesma de sempre:** o único ausente não capturado foi
+*"algoritmo de Shor para fatoração em computador quântico"*, cujos tokens **todos existem
+espalhados** neste acervo. **Cobertura lexical mede vocabulário, não assunto** — e é o mesmo
+mecanismo que produz os erros nos dois sentidos.
+
+**Limite declarado:** a regra penaliza paráfrase, que é a capacidade pela qual a busca
+semântica existe, e erra em ~1 de cada 5 consultas realistas de governança. Ela é defensável
+porque a abstenção é **legível** (diz quais termos faltaram), **reversível**
+(`RAG_LIMIAR_COBERTURA=0` desliga) e porque `LIMIAR_COBERTURA = 1,0` é a escolha **mais
+agressiva** do espaço que a ferramenta expõe — quem quiser menos abstenção tem o botão.
+**Não é prova de ausência**, e a própria saída diz isso. Os cinco sinais candidatos continuam
+publicados em `sinais_candidatos` para quem recalibrar. **Recalibrar o limiar é trabalho de
+outra tarefa** — `OP-610` é o lugar, conforme `RC-T-151`.
 
 ### 6.3 Critério 2 — vazão — **PASSOU, com 40x de folga**
 
@@ -331,14 +468,18 @@ a folga desaparece, e quem reindexar precisa saber.
 
 ## 7. Anomalias, reportadas antes de interpretadas
 
-1. **A explicação de `OP-602` para a própria medição lenta não se sustenta.** A oportunidade
-   atribui os 2.048 ms/chunk à contenção por subagentes. Mas `llama-server` acumulou
-   **268,1 s de CPU em ~292 s de parede** — `cpu/parede ~ 0,92`, isto é, **~1 núcleo de 12**.
-   Contenção em 12 núcleos não explica um fator 11,4. O que era esperado: se a causa fosse
-   contenção, a razão cpu/parede seria baixa. O que foi observado: ela é ~1, o processo é
-   monothread e não disputa. **O teste que distingue:** remedir com carga sintética controlada
-   em N núcleos. Não foi feito. O número novo está estabelecido; **o diagnóstico do antigo
-   não**, e fica em aberto.
+1. **O mesmo programa, na mesma máquina, mede 2,06× de diferença entre duas corridas
+   separadas por 1h30.** `medir-vazao-ollama.js`, amostra determinística: 179,6 ms/chunk na
+   corrida 1 (jogo e Chrome abertos) contra 87,1 na corrida 2 (máquina quase ociosa), e
+   86,7 numa terceira corrida 3 min depois da segunda — **0,5%** entre as duas próximas.
+   O que era esperado: variação de dezenas por cento. O que foi observado: fator 2, com o
+   programa reproduzindo a si mesmo em 0,5% quando o estado da máquina não muda.
+   **O teste que distingue** carga concorrente de outra causa foi rodado por `RC-T-151`
+   (ACHADO 3): 11 processos ocupando CPU em 12 núcleos lógicos degradam a vazão em `0,99×` —
+   ou seja, **contenção de CPU não é a causa**, e o fator 2 fica sem mecanismo identificado.
+   Candidatos não testados: estado térmico, memória livre (12,3 GB contra 10,4 GB), e o que a
+   GPU/iGPU estava fazendo. **O diagnóstico continua em aberto**, e é por isso que a tabela
+   publica estado de máquina em vez de um `ms/chunk` avulso.
 2. **A vazão é limitada por caractere, não por chunk.** `ms/chunk` variou de 283 a 115 dentro
    da mesma corrida conforme a máquina esvaziou e conforme o tipo de arquivo mudou;
    `chars/s` ficou estável em ~4.400–5.100. Publicar `ms/chunk` como constante de projeto

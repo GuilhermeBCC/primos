@@ -1,0 +1,69 @@
+# T-152 — reproducao de OP-606 e OP-607, antes e depois do conserto
+
+node                 : v26.7.0
+ANTES (congelado)    : research/tarefas/T-150/outbox/codigo/busca-literal.js
+DEPOIS (promovido)   : research/ferramentas/busca-literal.js
+CLAUDE_CODE_EXECPATH : presente
+
+## OP-606 — o motor externo acha a linha e a ferramenta publica ausencia
+
+motor externo: rg-harness (ripgrep 14.1.1 (rev 83c373b274))
+
+| caso | consulta | codepoints | motor externo | ANTES | DEPOIS |
+|---|---|---|---|---|---|
+| micro-sign | `μ` | U+03BC | 1 linha(s) | ZERO ATESTADO | lanca MOTOR_DIVERGIU |
+| sigma-final | `σ` | U+03C3 | 1 linha(s) | ZERO ATESTADO | lanca MOTOR_DIVERGIU |
+| long-s | `spectral` | U+0073 U+0070 U+0065 U+0063 U+0074 U+0072 U+0061 U+006C | 1 linha(s) | ZERO ATESTADO | lanca MOTOR_DIVERGIU |
+| regex-p-greek | `\p{Greek}` | U+005C U+0070 U+007B U+0047 U+0072 U+0065 U+0065 U+006B U+007D | 1 linha(s) | ZERO ATESTADO | lanca MOTOR_DIVERGIU |
+| regex-pL | `\pL\(n\)` | U+005C U+0070 U+004C U+005C U+0028 U+006E U+005C U+0029 | 1 linha(s) | ZERO ATESTADO | lanca MOTOR_DIVERGIU |
+| ctrl-perron (controle) | `perron` | U+0070 U+0065 U+0072 U+0072 U+006F U+006E | 1 linha(s) | 1 hit(s) | 1 hit(s) |
+| ctrl-kelvin (controle) | `k` | U+006B | 1 linha(s) | 1 hit(s) | 1 hit(s) |
+
+## OP-607 — auditarGrep responde `seguro` sobre comando que aborta
+
+| comando | classe | grep real | stderr vazio | ANTES seguro | DEPOIS seguro |
+|---|---|---|---|---|---|
+| `grep -C1 -iF Perron alvo.txt` | grudada | ABORTA (status 1536) | true | true | false |
+| `grep -A3 -iF Perron alvo.txt` | grudada | ABORTA (status 1536) | true | true | false |
+| `grep -B2 -iF Perron alvo.txt` | grudada | ABORTA (status 1536) | true | true | false |
+| `grep -m2 -iF Perron alvo.txt` | grudada | ABORTA (status 1536) | true | true | false |
+| `grep -C2 -iF Perron alvo.txt` | grudada | ABORTA (status 1536) | true | true | false |
+| `grep -m 2 -iF Perron alvo.txt` | recusa ja correta | ABORTA (status 1536) | true | false | false |
+| `grep -icF Perron alvo.txt` | recusa ja correta | ABORTA (status 1536) | true | false | false |
+| `grep -iF Perron alvo.txt` | recusa ja correta | ABORTA (status 1536) | true | false | false |
+| `grep -C1 -iE Perron alvo.txt` | comando sao | status 0 | true | true | true |
+| `grep -n -i -E Perron alvo.txt` | comando sao | status 0 | true | true | true |
+| `grep -m2 -E Perron alvo.txt` | comando sao | status 0 | true | true | true |
+| `grep -C 2 -i -E Perron alvo.txt` | comando sao | status 0 | true | true | true |
+
+## RC-T-150 achado 3 — a correcao emitida quando o valor vem grudado, e a partida por aspas
+
+| entrada auditada | ANTES | DEPOIS |
+|---|---|---|
+| `grep -iF -ePerron paper.tex` | `grep -iE -ePerron paper\.tex` | `grep -iE -ePerron paper.tex` |
+| `grep -iF -eC++ paper.tex` | `grep -iE -eC++ paper\.tex` | `grep -iE -eC\+\+ paper.tex` |
+| `grep -c -i -F Perron alvo.txt` | `grep -c -i -E Perron alvo.txt` | `grep -c -i -E Perron alvo.txt` |
+| `grep -n -i -F -e 'direcao conhecida' paper.tex` (string, correcao em JSON) | `["grep","-n","-i","-E","-e","'direcao","conhecida'","paper.tex"]` | `["grep","-n","-i","-E","-e","direcao conhecida","paper.tex"]` |
+
+## Achado proprio de T-152 — a lista de arquivos estoura a linha de comando
+
+Windows corta `CreateProcess` em 32767 caracteres. A varredura passava a lista INTEIRA de
+arquivos num unico `spawnSync`, entao a raiz mais obvia do fluxo nao cabia.
+
+| raiz | arquivos | caracteres de argv | ANTES | DEPOIS | lotes DEPOIS |
+|---|---|---|---|---|---|
+| research/oportunidades | 1231 | 117482 | MOTOR_INDISPONIVEL | 13 hits | 4 |
+| research/revisoes | 273 | 26305 | 8 hits | 8 hits | 1 |
+| research/governanca | 50 | 2458 | 0 hits | 0 hits | 1 |
+| research/testes | 7 | 235 | 12 hits | 12 hits | 1 |
+
+## RC-T-150 achado 6 — custo de resolverMotor (mediana de 9 chamadas, ms)
+
+| preferido | ANTES | DEPOIS |
+|---|---|---|
+| auto | 44.6 | 0.0 |
+| node | 0.0 | 0.0 |
+
+Nota de leitura: a coluna DEPOIS mede a resolucao MEMOIZADA, e a primeira chamada do processo
+continua pagando a sonda. O que o conserto remove e o custo por chamada de `buscar`, nao o
+custo de existir. Tempo de parede nesta maquina divide nucleos com outras agendas (OP-440).

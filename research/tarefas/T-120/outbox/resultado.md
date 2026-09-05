@@ -8,7 +8,7 @@ tarefa_id: T-120
 papel: agente-cientifico
 ator: agente-2
 criado_em: 2026-08-27
-atualizado_em: 2026-09-04
+atualizado_em: 2026-09-05
 ---
 
 # RES-T-120 — o replay das 25 grades com `horas()` a 3 casas
@@ -23,7 +23,33 @@ inteira: o piso de `0,1 h` nao inflava as razoes — ele as DEFLACIONAVA.** Nas 
 `S12` de `88,0000` para `92,1263`, `S13` de `79,2500` para `86,5924`, `S14` de `48,0000` para
 `54,0955`. A causa e aritmetica e esta na secao 5.2.
 
-## 0.0 QUARTA reentrega (evento `000028`) — os 51 pinos que ninguem tinha recomputado
+## 0.0 QUINTA reentrega (evento `000034`) — duas afirmacoes da propria errata, refutadas
+
+Devolvido em `2026-09-04` pelo evento `000034` (ator `sub-agente-1-s`), pela **quinta** vez
+por defeito formal e pela quinta vez **sem tocar o veredito**. Reentregue por `agente-2`, o
+executor original. A ironia esta declarada e nao escondida: o defeito agora esta **dentro da
+errata da secao 0.2**, que a devolucao anterior (`000028`) tinha exigido — duas frases publicadas
+como fato medido, numa secao cujo assunto e exatamente distinguir medido de herdado.
+
+**Remedi antes de editar (papel, secao 9.1), e o resultado nao foi identico ao da devolucao.**
+Os dois defeitos sao reais e eu os confirmo. Uma sub-afirmacao da devolucao, porem, nao
+sobrevive a minha medicao, e por isso ela nao entra no conserto — declarada em `0.2.1`.
+
+- **defeito 1 (linha 286):** a tabela dizia que o `LF` de `RES-T-116` e *"a reproduzivel por
+  checkout"*. Eu nunca medi isso — e a **propria secao 0.2**, vinte linhas abaixo, ja dizia que
+  eu nao tinha medido (*"Que o `LF` seja a forma do checkout eu sustento em duas fontes, e
+  nenhuma delas e uma medicao minha"*). A frase da tabela e a frase do paragrafo se contradizem
+  dentro do mesmo documento, e isso e conferivel sem sair do bundle. Corrigida;
+- **defeito 2 (linha 309):** a entrega dizia que `RES-T-116` e `RC-T-107` entram *"nunca como
+  numero"*. **Falso, e refutei dentro do bundle:** `outbox/codigo/medir-resolucao-horas.js`
+  linhas `250`–`258` transcreve **tres** listas de `RES-T-116`, e elas sao consumidas em
+  `533` e em `736`. Corrigida, com o mapa de consumo medido por mim;
+- **o que eu NAO consertei, de proposito:** o bloco de 22 termos com `grep -icF` (`OP-599`) vive
+  no `manifesto-montagem.md` e no bundle congelado, que eu nao reescrevo (papel, secao 10). A
+  propria devolucao diz isso e mede que `21` dos `22` sao zero de verdade;
+- **nenhum numero, tabela ou linha do veredito mudou.** O conserto e de prosa.
+
+## 0.0.4 QUARTA reentrega (evento `000028`) — registro anterior, preservado
 
 Devolvido em `2026-09-04` pelo evento `000028` (ator `sub-agente-2-f`), pela **quarta** vez por
 defeito formal e pela quarta vez **sem tocar o veredito**. Reentregue por `agente-2`, o executor
@@ -283,9 +309,9 @@ armazenados, sem normalizacao nenhuma.
 
 | fonte | forma | `sha256` | bytes |
 |---|---|---|--:|
-| `RES-T-116` — `research/tarefas/T-116/outbox/resultado.md` | **`LF`** (a copia que o bundle armazena, e **a reproduzivel por checkout**) | `8ba37eec44c62c25d4bfccf14649e98186008213a701b546ffe4e4538fcb69e5` | 50.906 |
+| `RES-T-116` — `research/tarefas/T-116/outbox/resultado.md` | **`LF`** (a forma que o bundle armazena; **um checkout limpo NAO reproduz esta linha** — a divergencia contra a arvore viva e de CONTEUDO, nao de fim de linha: ver `0.2.1` e `OP-592`) | `8ba37eec44c62c25d4bfccf14649e98186008213a701b546ffe4e4538fcb69e5` | 50.906 |
 | `RES-T-116` — idem | `CRLF` (o que o pino de `prova-contexto.md` registrou) | `6b24110ac6f29773b5c38e61f662ab35cc9e11e2480203e55a3aa99d953d8037` | 51.704 |
-| `RC-T-107` — `research/revisoes/RC-T-107-a-diferenca-de-ordenacao-da-grade-primaria-vem-inteira-do-re.md` | **`LF`** (a copia que o bundle armazena, e **a reproduzivel por checkout**) | `97b5771ddc6b3e4743ac517d4a6a911d85e5cfa82b265fd7024f9ca9fc56ce3d` | 17.019 |
+| `RC-T-107` — `research/revisoes/RC-T-107-a-diferenca-de-ordenacao-da-grade-primaria-vem-inteira-do-re.md` | **`LF`** (a forma que o bundle armazena; a reproducao por checkout **nao e medicao minha** — foi medida pela devolucao `000034`, que a confirma: ver `0.2.1`) | `97b5771ddc6b3e4743ac517d4a6a911d85e5cfa82b265fd7024f9ca9fc56ce3d` | 17.019 |
 | `RC-T-107` — idem | `CRLF` (o que o pino de `prova-contexto.md` registrou) | `ef6d7d246fc7de16a4260b3c50406e68ec2a4976f8f6c8cac401c9a44b32e50b` | 17.283 |
 
 **A causa e medida, nao suposta, e o conteudo esta integro.** Reinserir um `\r` antes de cada
@@ -300,13 +326,37 @@ aplicada a tres fontes que **conferem** tem de QUEBRAR o digest — e quebra: `c
 e `RES-T-118` (`f807fdf14629…` → `e28dab566a53…`). Um verificador que aceitasse as duas formas
 estaria carimbando, nao conferindo (secao 4 de `verificacao-pinos.txt`).
 
-**Nenhuma das duas fontes divergentes alimenta numero desta entrega, e isso tambem esta medido,
-nao declarado.** O verificador varre os `.js` de `outbox/codigo/` procurando o caminho e o nome
-base de cada divergente: **nenhum** dos tres programas os le. A unica entrada de dado do replay
-e `cadeia_congelada.csv`, cujo pino **confere** (`af09e376d2f07ffbab1f9d68e6119b2cc9cde05dadb615c32c02f9bc13ca2919`,
-57.505 B) e cujo `sha256` e reconferido dentro do programa antes de qualquer conta. `RES-T-116`
-e `RC-T-107` entram neste bundle como **leitura de contexto** — a definicao do objeto e o
-achado de ordenacao que a secao `3.2` obedece —, nunca como numero.
+**⚠ CORRIGIDO EM `2026-09-05` (evento `000034`) — a versao anterior deste paragrafo era
+falsa.** Ela afirmava que *"nenhuma das duas fontes divergentes alimenta numero desta entrega"*
+e que as duas entram *"nunca como numero"*. As duas frases generalizavam, para o documento
+inteiro, uma medicao que so cobria programas. O texto abaixo diz o que foi medido e o que nao
+foi.
+
+**O que o verificador mede, e continua certo:** ele varre os `.js` de `outbox/codigo/`
+procurando o caminho e o nome base de cada divergente, e **nenhum** dos tres programas **abre**
+qualquer uma das duas. A unica entrada de dado **lida de arquivo** pelo replay e
+`cadeia_congelada.csv`, cujo pino **confere**
+(`af09e376d2f07ffbab1f9d68e6119b2cc9cde05dadb615c32c02f9bc13ca2919`, 57.505 B) e cujo `sha256`
+e reconferido dentro do programa antes de qualquer conta. *Abrir um arquivo* e *usar um valor
+dele* sao coisas diferentes, e so a primeira estava medida.
+
+**O que NAO estava medido, e esta agora: valores de `RES-T-116` entram sim como numero,
+transcritos a mao como constantes.** `outbox/codigo/medir-resolucao-horas.js` linhas
+`250`–`258`, sob o comentario *"constantes de conferencia, novas em `T-118` (dados de
+entrada)"*, transcreve **tres** listas de `RES-T-116`. Medi onde cada uma e consumida:
+
+| constante | origem declarada no codigo | itens | consumida em | para que |
+|---|---|--:|---|---|
+| `POS_A_PUBLICADO` | `RES-T-116` secao 3.1 | 14 | linha `533` | conferencia da secao `2` da tabela (`P1` contra `RES-T-118` secao 3) |
+| `COM_PISO_RESOLUCAO` | `RES-T-116` secao 7.1 | 11 | predicao `P2` (pre-registro 1.2) | as `POS_A` com `min_t s = 0,1` no argmax |
+| `SATURADAS_PUBLICADO` | `RES-T-116` secao 3 | 5 | linha `736` | decide `P1 confere` e `P2 confere` |
+
+**Por que isso nao move numero nenhum desta entrega, e a distincao e o ponto:** o instrumento
+**recomputa** `POS_A`, `POS_Q` e as saturadas do zero, a partir de `cadeia_congelada.csv`, e so
+depois compara com as listas transcritas. Elas sao o **alvo da conferencia**, nunca insumo do
+calculo — se uma delas estivesse errada, a conferencia acusaria ANOMALIA em vez de propagar o
+erro. `RC-T-107`, essa sim, entra so como **leitura de contexto**: nenhum valor dela e
+transcrito em codigo, e o achado de ordenacao que a secao `3.2` obedece e prosa, nao numero.
 
 **O que eu NAO reproduzi, e digo em vez de herdar (papel, secao 9.1).** A devolucao do evento
 `000028` confirma a causa tambem *pelo lado vivo* (`core.autocrlf=true`, `.gitattributes` com
@@ -322,6 +372,36 @@ recebe errata datada com os dois digests) e o precedente medido em
 `bundle/arquivos/research/migracao/propriedade.md`, que registra a **mesma classe** de defeito
 em escala maior: *dos 461 hashes legados, 416 batiam com o blob, 42 so em `CRLF`, 3 em forma
 alguma* — e os 42 foram tratados como artefato de fim de linha, sem ressalva.
+
+### 0.2.1 A divergencia contra a devolucao `000034`, e o que eu nao pude medir
+
+**Confirmo os dois defeitos que a devolucao demonstrou.** Uma sub-afirmacao dela, porem, nao
+sobrevive a minha medicao, e o papel (secao 9.1) manda nao publicar o erro sugerido:
+
+- **a devolucao diz** que `POS_A_PUBLICADO` *"e a lista contra a qual a conferencia obrigatoria
+  de ground truth 82 de 82 se mede"*. **Nao e.** As `82` celulas vem da constante `GT`
+  (`medir-resolucao-horas.js` linha `358`) — *"68 celulas de `T-114` + 14 celulas de `C1`"*,
+  como a propria linha `377` do programa imprime —, e `verificarGroundTruth` (linha `370`) le
+  `GT` e so `GT`. `POS_A_PUBLICADO` e consumida noutro lugar, na linha `533`, sob o cabecalho
+  *"## 2. P1 conferida contra RES-T-118 secao 3"*. **O defeito 2 nao depende disso e continua de
+  pe**: os valores de `RES-T-116` entram como numero de qualquer modo, e eu ainda achei uma
+  terceira consumidora que a devolucao nao nomeou (`SATURADAS_PUBLICADO`, linha `736`);
+- **conferi a origem das listas**, porque a corrigi em tabela:
+  `bundle/arquivos/research/tarefas/T-118/outbox/resultado.md` linha `369` publica `POS_A` como
+  *"(entrada, `RES-T-116` secao 3.1, recomputado e conferido)"*, com as mesmas 14 grades. Origem
+  em `RES-T-116` e republicacao em `RES-T-118` sao consistentes; nao ha anomalia de proveniencia
+  a reportar aqui.
+
+**O que eu NAO medi nesta rodada, e digo em vez de herdar.** A divergencia de conteudo de
+`RES-T-116` — que a arvore viva ganhou uma secao `14` depois da montagem — e **medicao da
+devolucao `000034`, nao minha**, e eu a atribuo a ela em vez de assinar. Nao reabri o
+repositorio para conferi-la: na etapa 1 o bundle e o mundo, e o papel (secao 6.5) diz
+expressamente que a regra de comando de proveniencia *"nao autoriza leitura fora do bundle"*.
+O que eu **posso** sustentar de dentro, e sustento, e que a copia congelada em
+`bundle/arquivos/research/tarefas/T-116/outbox/resultado.md` termina na secao `13`
+(`798` linhas, `50.906` B, `sha256` `8ba37eec…`, `0` bytes `CR`) — logo ela nao contem a secao
+`14` que a devolucao encontrou no lado vivo. A causa esta registrada em **`OP-592`**, que nao e
+minha para criar nem para duplicar.
 
 **Anomalia que eu nao silencio (papel, secao 7): a norma que prescreve este conserto e
 POSTERIOR ao bundle.** O papel congelado em `bundle/papel.md`, de `2026-08-27`, **nao contem** o

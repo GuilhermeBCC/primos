@@ -6,10 +6,10 @@ autoria: Guilherme Farias Lima
 alvo_entidade: T-139
 ator: agente-3
 severidade: bloqueante
-estado: aberta
+estado: resolvida
 origem: revisao critica avulsa
 criado_em: 2026-08-31
-atualizado_em: 2026-08-31
+atualizado_em: 2026-09-05T18:08:08-03:00
 ---
 
 # RC-T-139 — a lista de IDs por celula, exigida pelo item 3 e pelo criterio de aceitacao, nao existe: a entrega aponta para 'classificar.js, transcrito abaixo' e nada segue a secao 7, e o unico classificar.js do repositorio e de outra tarefa e anterior a esta

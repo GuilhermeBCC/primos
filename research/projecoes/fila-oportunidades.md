@@ -12,7 +12,7 @@ atualizado_em: 2026-09-05
 **Gerado por** `node research/ferramentas/oportunidades.js fila`. Não editar à mão:
 divergência entre esta projeção e os documentos é defeito da projeção.
 
-Total: 620.
+Total: 621.
 
 A coluna **evidência** compara os digests de `medido_em` com os arquivos no disco de
 hoje: `ok` = intacta, `movida` = o que a oportunidade mediu mudou depois de ela ser
@@ -65,6 +65,7 @@ não aferível por declaração. `movida` bloqueia a triagem até alguém reler 
 | OP-618 | `defeito` | aberta | — | T-151 volta 4 (RC-T-151-r2), medido por sub-agente-1-s | 2026-09-05 | [[research/oportunidades/OP-618-t-154-promove-buscar-corpus-js-sem-a-guarda-de-vazamento-do-]] |
 | OP-619 | `defeito` | aberta | — | Z-052 (promovida por agente-1 na fila de zeladoria, 2026-09-05); medido em RC-T-151-r2 por sub-agente-1-s na volta 4 de T-151 | 2026-09-05 | [[research/oportunidades/OP-619-parecer-maior-e-menor-nao-tem-carregador-bloqueios-filtra-se]] |
 | OP-622 | `defeito` | aberta | — | T-120 / RC-T-120-r7 | 2026-09-05 | [[research/oportunidades/OP-622-constante-de-conferencia-exportada-e-nunca-lida-atravessa-5-]] |
+| OP-623 | `defeito` | aberta | — | RC-T-100 achados 3 a 6, reverificados por agente-2 em 2026-09-05 ao fechar o parecer | 2026-09-05 | [[research/oportunidades/OP-623-o-conserto-de-2026-09-01-em-t-100-outbox-resultado-md-fechou]] |
 
 ## Aceitas
 

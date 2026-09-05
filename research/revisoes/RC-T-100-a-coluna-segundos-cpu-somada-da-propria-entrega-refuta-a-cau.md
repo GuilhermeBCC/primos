@@ -6,10 +6,10 @@ autoria: Guilherme Farias Lima
 alvo_entidade: T-100
 ator: agente-2
 severidade: bloqueante
-estado: aberta
+estado: resolvida
 origem: T-100 outbox/resultado.md e outbox/tabelas/*.csv
 criado_em: 2026-08-26
-atualizado_em: 2026-08-26
+atualizado_em: 2026-09-05T19:27:49-03:00
 ---
 
 # RC-T-100 — a coluna segundos_cpu_somada da propria entrega refuta a causa que ela conclui: no alvo p=11 m=4 a maquina entregou 2,11 nucleos efetivos dos 12, a fracao sequencial medida e 5,47% e o teto de Amdahl da propria realizacao e 7,49x, entao o 1,61x mede disponibilidade de nucleo e nao a alavanca

@@ -11,12 +11,13 @@ atualizado_em: 2026-09-05
 
 > Projecao regeneravel por `node research/ferramentas/zeladoria.js fila`. Nao edite.
 
-**Abertas: 1.** Esta fila termina toda rodada em zero — ver
+**Abertas: 2.** Esta fila termina toda rodada em zero — ver
 [[research/governanca/papeis/zelador.md]].
 
 | item | alvo do conserto | titulo |
 |---|---|---|
 | Z-051 | `research/testes/busca-literal.test.js` | research/testes/busca-literal.test.js nao tem caso que prenda a flag u de regexDe: revertendo so essa linha a suite fica 15/15, e o unico fixture \p{} da suite nao compila sob u |
+| Z-052 | `revisao-critica.js` | revisao-critica.js:99-100 diz que maior e menor 'entram na projecao e na retrospectiva', e os dois consumidores filtram por bloqueante: parecer menor nao entra em lugar nenhum |
 
 ## Fechadas: 50
 

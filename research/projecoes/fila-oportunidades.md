@@ -202,7 +202,6 @@ não aferível por declaração. `movida` bloqueia a triagem até alguém reler 
 | OP-573 | `registro` | aceita | — | T-141 | 2026-09-02 | [[research/oportunidades/OP-573-fontes-legadas-tem-704-arquivos-e-547-origens-declaradas-157]] |
 | OP-574 | `defeito` | aceita | — | T-141 | 2026-09-02 | [[research/oportunidades/OP-574-o-registry-nao-declara-sha256-de-artefato-nenhum-e-o-ramo-a-]] |
 | OP-575 | `defeito` | aceita | — | T-141 | 2026-09-02 | [[research/oportunidades/OP-575-o-inventario-congelado-de-t-141-conta-3693-caminhos-sob-lega]] |
-| OP-577 | `defeito` | aceita | — | T-141 (PROP-T-141 n.4, confirmada por agente-3) | 2026-09-03 | [[research/oportunidades/OP-577-nenhum-portao-executa-o-codigo-que-a-outbox-publica-como-reg]] |
 | OP-003 | `registro` | em_tarefa | — | inventario sato_tate, 05/ago | 2026-08-10 | [[research/oportunidades/OP-003-duas-causas-distintas-para-o-mesmo-sobreajuste-de-w3]] |
 | OP-004 | `defeito` | em_tarefa | **movida** | inventario sato_tate, 05/ago | 2026-08-10 | [[research/oportunidades/OP-004-detector-de-tautologia-nao-avalia-p-nao-primo]] |
 | OP-007 | `registro` | em_tarefa | ok | auditoria de claims lote 1, 10/ago | 2026-08-10 | [[research/oportunidades/OP-007-c-020-confirmado-no-registro-sem-evidencia-que-sustente-qual]] |
@@ -225,6 +224,7 @@ não aferível por declaração. `movida` bloqueia a triagem até alguém reler 
 | OP-119 | `defeito` | em_tarefa | **movida** | adendo externo Discovery Harness 2026-08-16 (claim_c093.py) trazido pelo dono; contradicao interna e regeneracao local pelo arquiteto | 2026-08-16 | [[research/oportunidades/OP-119-rota-22-prova-lim-omega-c-2n-n-pi-n-3-2-mas-o-item-7-do-prop]] |
 | OP-121 | `registro` | em_tarefa | **movida** | secao 3 do relatorio externo Discovery Harness 2026-08-15/16 trazido pelo dono; assinatura confirmada em C-081 (OP-105/106) e C-093 (OP-119) | 2026-08-16 | [[research/oportunidades/OP-121-registry-aceita-rotulo-consistente-com-x-sem-nomear-qual-teo]] |
 | OP-564 | `defeito` | em_tarefa | **movida** | auditoria externa do sistema, 2026-09-01 | 2026-09-01 | [[research/oportunidades/OP-564-o-degrau-12-do-despertar-serve-tarefa-bloqueada-sem-olhar-se]] |
+| OP-577 | `defeito` | em_tarefa | — | T-141 (PROP-T-141 n.4, confirmada por agente-3) | 2026-09-03 | [[research/oportunidades/OP-577-nenhum-portao-executa-o-codigo-que-a-outbox-publica-como-reg]] |
 | OP-581 | `defeito` | em_tarefa | — | Z-047 | 2026-09-03 | [[research/oportunidades/OP-581-degrau-13-sem-freio-serve-t-080-por-35-rodadas-e-os-degraus-]] |
 | OP-591 | `pesquisa` | em_tarefa | — | dono | 2026-09-04 | [[research/oportunidades/OP-591-picos-de-fft-do-erro-k-livre-caem-em-gamma-k-nao-so-gamma-2-]] |
 | OP-598 | `defeito` | em_tarefa | — | T-148 (fechamento do degrau de merito, agente-3) | 2026-09-04 | [[research/oportunidades/OP-598-grep-i-f-aborta-exit-134-neste-ambiente-e-sob-pipe-devolve-z]] |

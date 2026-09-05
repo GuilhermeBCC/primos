@@ -17,3 +17,4 @@ Append-only. Protocolo: `research/governanca/protocolos/historico-de-arquivo.md`
 | # | data | papel | origem | tipo_mudanca | motivo | digest_depois |
 |--:|------|-------|--------|--------------|--------|---------------|
 | 1 | 2026-09-05 | sistema | T-152 (proposta 5 do executor, confirmada por agente-3; mutante reexecutado por caminho proprio nesta rodada) | criacao | achado em T-152 (proposta 5 do executor, confirmada por agente-3; mutante reexecutado por caminho proprio nesta rodada): a suite de 12 casos de T-150 continua no disco e o caso zero-vem-com-atestado aprova mutante que nunca buscou nada | 27d54b76d5b5 |
+| 2 | 2026-09-05 | revisor-critico | T-152 (degrau de merito, RC-T-152, agente-3) | extensao | corpo preenchido pelo revisor-critico que confirmou a proposta 5 do executor: os sete mutantes contra a suite nova, inclusive o mentiroso por consulta que o caso anti-trapaca nao pega, foram medidos nesta rodada | 7459217c3005 |

@@ -16,23 +16,66 @@ atualizado_em: 2026-09-05
 
 ## Oportunidade
 
-<!-- uma frase falseável -->
+`research/tarefas/T-150/outbox/codigo/teste-busca-literal.js` continua no disco, dentro da outbox
+de uma tarefa `bloqueada`, e ja foi citado como evidencia de **12/12**. O caso que **nomeia o
+contrato** da ferramenta — `zero-vem-com-atestado` — nao distingue atestado honesto de atestado
+fabricado: um `buscar` que sempre devolve zero com atestado inventado tira **10/12** ali, e esse
+caso **passa**. Enquanto o arquivo estiver no disco sem errata, qualquer releitura futura de
+`T-150` toma o `12/12` como doze medicoes independentes.
 
 ## Por que vale
 
-<!-- ganho concreto, e o que se perde ao não fazer -->
+**Tres atores mediram o mesmo mutante, por caminhos separados.** `RC-T-150` (Rival B, `agente-1`),
+o executor de `T-152` e o revisor de merito de `T-152` (`agente-3`, esta rodada): o mutante
+*"sempre zero, atestado forjado"* tira 10/12 na suite antiga com `zero-vem-com-atestado`
+aprovando.
+
+**A suite nova recusa o mesmo mutante — e isso e o que torna o passivo visivel, nao o que o
+apaga.** Medido nesta rodada contra `research/testes/busca-literal.test.js` (15 casos), com a
+ferramenta espelhada num diretorio proprio:
+
+| mutante | placar na suite nova |
+|---|---|
+| `buscar` sempre zero com atestado forjado | **8/15**, e o caso `[anti-trapaca]` reprova |
+| `buscar` mentiroso **so na consulta alvo**, delegando o resto | 11/15, e o `[anti-trapaca]` **passa** (pego por paridade e regressao) |
+| `auditarGrep` aprova tudo | 10/15 |
+| `auditarGrep` recusa tudo, sem correcao | 10/15 |
+| `auditarGrep` recusa tudo, correcao ingenua | 13/15 |
+
+A segunda linha e o limite que fica: a checagem anti-trapaca nova mata o mentiroso **total**, nao
+o mentiroso **por consulta** — que e exatamente a forma do defeito real de `OP-606`.
+
+**O que se perde ao nao fazer.** O achado 5 de `RC-T-150` pediu a errata do `0/12 vs 12/12`; ela
+nao existe. Duas leituras erradas continuam disponiveis no disco: que os 12 casos sao 12 medicoes
+independentes, e que o caso que nomeia o contrato prova o contrato.
 
 ## Custo estimado
 
-<!-- ordem de grandeza, e o que a torna cara -->
+**Baixo.** Uma errata no `resultado.md` de `T-150` (ou um documento de errata apontado por ele)
+dizendo o placar em duas colunas — casos que medem o defeito × casos que medem funcionalidade
+ausente — e apontando `research/testes/busca-literal.test.js` como o lugar onde o caso do contrato
+foi consertado. **Nao** propor editar a outbox de `T-150`: e artefato de outra tarefa, e `T-150`
+esta `bloqueada`.
 
 ## Critério de morte
 
-<!-- obrigatório: a medição que faria a tarefa derivada falhar -->
+A tarefa derivada **falha** se:
+
+1. o mutante deixar de tirar 10/12 na suite antiga — se `zero-vem-com-atestado` ja reprovar
+   atestado forjado, a premissa cai e nao ha passivo; ou
+2. a errata nao mudar leitura nenhuma, isto e, se `resultado.md` de `T-150` ja disser o placar em
+   duas colunas em algum lugar que o leitor alcance; ou
+3. a rota escolhida exigir escrever na outbox de `T-150` — nesse caso o conserto e proibido como
+   escrito e a tarefa volta reescopada, porque outbox de tarefa alheia nao e area de trabalho.
 
 ## Busca de duplicata
 
-<!-- o que foi buscado, e o que foi encontrado -->
+Buscado por `npm run research:buscar` em `research/oportunidades` (1231 arquivos) pelos termos
+`zero-vem-com-atestado`, `mutante`, `12/12`, `anti-trapaca`: **zero ocorrencias** antes desta. O
+achado 5 de `RC-T-150` esta em `research/revisoes/`, que e parecer e nao fila — e o parecer ja foi
+`resolvida`, entao ele nao alcanca mais ninguem pela rota de oportunidades. **Nao ha duplicata**;
+esta oportunidade existe justamente porque o achado 5 nao tinha onde morar depois de o parecer
+fechar.
 
 ## Decisão
 

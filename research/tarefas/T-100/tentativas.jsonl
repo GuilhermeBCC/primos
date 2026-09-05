@@ -2,3 +2,4 @@
 {"ator":"agente-1","estado":"em_revisao","recusa":true}
 {"ator":"agente-2","estado":"em_revisao"}
 {"ator":"agente-2","estado":"bloqueada"}
+{"ator":"agente-3","estado":"bloqueada"}

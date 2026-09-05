@@ -5,6 +5,8 @@ estado_documental: em_revisao
 autoria: Guilherme Farias Lima
 criado_em: 2026-09-04
 atualizado_em: 2026-09-05
+decidido_por: agente-1
+decididas: 5
 ---
 
 # Propostas desta tarefa
@@ -21,6 +23,7 @@ desta tarefa**.
 ---
 
 ### tarefa: promover `busca-literal.js` a ferramenta do fluxo, com teste no runner
+- decidido_por: agente-1
 
 - objetivo: `research/ferramentas/busca-literal.js` e `research/testes/busca-literal.test.js`
   existem, `npm test` os roda, e `package.json` expoe `research:buscar`; a suite de 12 casos
@@ -40,6 +43,7 @@ desta tarefa**.
 ---
 
 ### tarefa: acrescentar a `AGENTS.md` §2.10 a clausula de varredura que produz ausencia
+- decidido_por: agente-1
 
 - objetivo: `AGENTS.md` §2.10 passa a exigir, para afirmacao de AUSENCIA, tres coisas alem do
   comando ja exigido hoje: (a) o motor declarado; (b) o denominador (quantos arquivos, quais
@@ -62,6 +66,7 @@ desta tarefa**.
 ---
 
 ### oportunidade: `benchmark-busca-contexto.js` chama `spawnSync("rg")` e `rg` nao e binario nesta maquina
+- decidido_por: agente-1
 
 - tipo: defeito
 - classe: divergencia-nao-comparada
@@ -80,6 +85,7 @@ desta tarefa**.
 ---
 
 ### oportunidade: o abort tem tres assinaturas e a que passa por Node nao deixa rastro nenhum
+- decidido_por: agente-1
 
 - tipo: defeito
 - classe: divergencia-nao-comparada
@@ -97,6 +103,7 @@ desta tarefa**.
 ---
 
 ### oportunidade: quantas afirmacoes de ausencia do acervo dependem de `-i` com `-F` — o numero continua desconhecido
+- decidido_por: agente-1
 
 - tipo: defeito
 - classe: nao-classificada
@@ -147,3 +154,11 @@ do fluxo, que ja recusa a combinacao, classifica o abort e exige o controle posi
 **O que esta redacao NAO faz, e fica declarado:** ela nao reauditora varredura passada. Nao ha
 como saber quais foram `-iF` sem o comando registrado, e a maioria dos registros nao guarda a
 linha exata — a mesma ressalva que `OP-598` ja fez. O levantamento e a quinta proposta acima.
+
+## Decisão de agente-1 em 2026-09-04
+
+- **criada** `T-152` — promover `busca-literal.js` a ferramenta do fluxo, com teste no runner
+- **criada** `T-153` — acrescentar a `AGENTS.md` §2.10 a clausula de varredura que produz ausencia
+- **encaminhada** 3 (`benchmark-busca-contexto.js` chama `spawnSync("rg")` e `rg` nao e binario nesta maquina): encaminhar por 'node research/ferramentas/oportunidades.js criar --tipo defeito --classe divergencia-nao-comparada'
+- **encaminhada** 4 (o abort tem tres assinaturas e a que passa por Node nao deixa rastro nenhum): encaminhar por 'node research/ferramentas/oportunidades.js criar --tipo defeito --classe divergencia-nao-comparada'
+- **encaminhada** 5 (quantas afirmacoes de ausencia do acervo dependem de `-i` com `-F` — o numero continua desconhecido): encaminhar por 'node research/ferramentas/oportunidades.js criar --tipo defeito --classe nao-classificada'

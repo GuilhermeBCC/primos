@@ -12,7 +12,7 @@ atualizado_em: 2026-09-04
 **Gerado por** `node research/ferramentas/oportunidades.js fila`. Não editar à mão:
 divergência entre esta projeção e os documentos é defeito da projeção.
 
-Total: 600.
+Total: 604.
 
 A coluna **evidência** compara os digests de `medido_em` com os arquivos no disco de
 hoje: `ok` = intacta, `movida` = o que a oportunidade mediu mudou depois de ela ser
@@ -44,11 +44,13 @@ não aferível por declaração. `movida` bloqueia a triagem até alguém reler 
 | OP-595 | `defeito` | aberta | — | T-148 (proposta 3 do executor, confirmada e ampliada por agente-1) | 2026-09-04 | [[research/oportunidades/OP-595-a-busca-de-duplicata-de-op-591-nega-precedencia-que-existe-c]] |
 | OP-596 | `defeito` | aberta | — | T-148 (proposta 4 do executor, confirmada e resolvida em RC por agente-1) | 2026-09-04 | [[research/oportunidades/OP-596-o-criterio-de-morte-1-de-op-591-tem-duas-leituras-e-a-litera]] |
 | OP-597 | `pesquisa` | aberta | — | T-148 (proposta 5 do executor, confirmada por caminho proprio por agente-1) | 2026-09-04 | [[research/oportunidades/OP-597-metade-do-controle-discriminante-de-op-591-e-vazia-p-placar-]] |
-| OP-598 | `defeito` | aberta | — | T-148 (fechamento do degrau de merito, agente-3) | 2026-09-04 | [[research/oportunidades/OP-598-grep-i-f-aborta-exit-134-neste-ambiente-e-sob-pipe-devolve-z]] |
 | OP-599 | `defeito` | aberta | — | dono | 2026-09-04 | [[research/oportunidades/OP-599-instancia-medida-do-defeito-de-op-598-numa-entrega-viva-t-12]] |
 | OP-600 | `registro` | aberta | — | T-133 | 2026-09-04 | [[research/oportunidades/OP-600-o-merge-0867f6fa-ja-integrou-a-classificacao-das-547-linhage]] |
 | OP-601 | `defeito` | aberta | — | Z-050, medido em T-148 e varrido sobre as 106 tarefas com bundle | 2026-09-04 | [[research/oportunidades/OP-601-nada-confere-o-pino-bundle-id-contra-o-bundle-no-disco-4-de-]] |
-| OP-602 | `defeito` | aberta | — | dono | 2026-09-04 | [[research/oportunidades/OP-602-a-busca-semantica-existe-funciona-e-cobre-0-7-do-repositorio]] |
+| OP-603 | `defeito` | aberta | — | T-150 (parecer de merito, agente-1) — proposta 3 do executor, confirmada | 2026-09-04 | [[research/oportunidades/OP-603-benchmark-busca-contexto-js-chama-spawnsync-rg-e-nao-ha-bina]] |
+| OP-604 | `defeito` | aberta | — | T-150 (parecer de merito, agente-1) — proposta 4 do executor, confirmada | 2026-09-04 | [[research/oportunidades/OP-604-o-abort-de-grep-i-f-tem-tres-assinaturas-134-pelo-shell-1536]] |
+| OP-605 | `defeito` | aberta | — | T-150 (parecer de merito, agente-1) — proposta 5 do executor, confirmada | 2026-09-04 | [[research/oportunidades/OP-605-quantas-afirmacoes-de-ausencia-do-acervo-dependem-de-i-com-f]] |
+| OP-606 | `defeito` | aberta | — | T-150 (RC-T-150, parecer de merito bloqueante, agente-1) | 2026-09-04 | [[research/oportunidades/OP-606-reconferir-o-hit-do-motor-com-um-segundo-matcher-e-descartar]] |
 
 ## Aceitas
 
@@ -211,6 +213,8 @@ não aferível por declaração. `movida` bloqueia a triagem até alguém reler 
 | OP-564 | `defeito` | em_tarefa | **movida** | auditoria externa do sistema, 2026-09-01 | 2026-09-01 | [[research/oportunidades/OP-564-o-degrau-12-do-despertar-serve-tarefa-bloqueada-sem-olhar-se]] |
 | OP-581 | `defeito` | em_tarefa | — | Z-047 | 2026-09-03 | [[research/oportunidades/OP-581-degrau-13-sem-freio-serve-t-080-por-35-rodadas-e-os-degraus-]] |
 | OP-591 | `pesquisa` | em_tarefa | — | dono | 2026-09-04 | [[research/oportunidades/OP-591-picos-de-fft-do-erro-k-livre-caem-em-gamma-k-nao-so-gamma-2-]] |
+| OP-598 | `defeito` | em_tarefa | — | T-148 (fechamento do degrau de merito, agente-3) | 2026-09-04 | [[research/oportunidades/OP-598-grep-i-f-aborta-exit-134-neste-ambiente-e-sob-pipe-devolve-z]] |
+| OP-602 | `defeito` | em_tarefa | — | dono | 2026-09-04 | [[research/oportunidades/OP-602-a-busca-semantica-existe-funciona-e-cobre-0-7-do-repositorio]] |
 
 ## Recusadas
 

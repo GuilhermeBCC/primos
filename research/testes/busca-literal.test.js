@@ -184,6 +184,42 @@ test("[defeito] corpus grande demais para uma linha de comando e varrido em lote
   } finally { fs.rmSync(dir, { recursive: true, force: true }); }
 });
 
+// -------------------------------------------------- RC-T-152 achado 4: a flag `u` presa
+
+// A tabela medida no comentario de `regexDe` diz o que a flag `u` compra, e nenhum caso desta
+// suite a prendia: revertendo SO a linha da flag, o placar continuava cheio (medido por
+// `agente-3` em `RC-T-152`, achado 4; roteado por `Z-051`). O unico `\p{...}` da suite era o
+// fixture `regex-p-greek` (`\p{Greek}`), e ele cai no MESMO desfecho pelos dois caminhos —
+// `SyntaxError` sob `u`, `false` sem `u` —, entao nao distingue nada.
+//
+// As tres grafias abaixo sao as que a tabela mede como `true` com `u` e `false` sem `u`. Contra
+// a versao congelada de T-150 — `new RegExp(termo, ignorarCaso ? "i" : "")`, sem `u`, `:257` — o
+// caso REPROVA, e e isso que o torna `[defeito]` e nao contrato.
+//
+// A porta usada e `varrerComNode` e nao `buscar` de proposito: e a mesma nos dois modulos e nao
+// passa pela GUARDA 3, entao o zero da versao congelada chega como zero em vez de virar recusa
+// de atestado — o caso mede a flag, nao o portao.
+const GRAFIAS_U = ["\\p{Script=Greek}", "\\p{L}\\(n\\)", "\\p{Letter}"];
+
+test("[defeito] RC-T-152 achado 4: a flag u de regexDe esta presa — as grafias \\p{...} que so ela compila casam", (t) => {
+  const antigo = exigirCongelado(t);
+  const arquivo = path.join(TMP, escrever("u6.txt", ["cabecalho do corpus de teste", "a funcao μ(n) de Moebius e o a-b"]));
+  const chamada = (termo) => ({ termos: [termo], arquivos: [arquivo], fixo: false, ignorarCaso: true, projectRoot: TMP });
+
+  for (const termo of GRAFIAS_U) {
+    // A linha grega tem de estar ENTRE as casadas, e nao ser a unica: `\\p{Letter}` sozinho tambem casa o
+    // cabecalho, que e ASCII e cheio de letras. O que a flag `u` compra e a linha 2 aparecer;
+    // sem ela nenhuma das tres casa NADA, e e esse zero que a versao congelada entrega.
+    const linhas = vivo.varrerComNode(chamada(termo)).hits.map((h) => h.linha);
+    assert.ok(linhas.includes(2), `${termo}: com a flag 'u' o matcher local precisa casar a linha grega; casou ${JSON.stringify(linhas)}`);
+    if (antigo) assert.equal(antigo.varrerComNode(chamada(termo)).hits.length, 0, `${termo}: sem a flag 'u' o padrao nao casa em linha nenhuma — e e essa perda que o caso prende`);
+  }
+
+  // O outro lado da tabela, e a razao do `catch` de `regexDe`: sob `u` o escape `\-` e
+  // SyntaxError, e o recuo para a compilacao sem `u` e o que mantem o padrao antigo casando.
+  assert.equal(vivo.varrerComNode(chamada("a\\-b")).hits.length, 1, "a\\-b: o catch precisa recuar para a compilacao sem 'u' em vez de estourar");
+});
+
 // -------------------------------------------------------------- OP-607, as cinco grafias
 
 const GRUDADAS = [

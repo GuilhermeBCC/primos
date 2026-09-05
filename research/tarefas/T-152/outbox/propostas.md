@@ -5,6 +5,8 @@ estado_documental: em_revisao
 autoria: Guilherme Farias Lima
 criado_em: 2026-09-05
 atualizado_em: 2026-09-05
+decidido_por: agente-3
+decididas: 5
 ---
 
 # Propostas desta tarefa
@@ -20,6 +22,7 @@ achados que apareceram medindo e que **nao sao desta tarefa**.
 ---
 
 ### tarefa: nomear `busca-literal.js` no arquivo do papel para que os bundles a entreguem
+- decidido_por: agente-3
 
 - objetivo: `research/governanca/papeis/agente-cientifico.md` (e os demais papeis que varrem
   fonte) nomeiam `research/ferramentas/busca-literal.js` entre crases, de modo que
@@ -44,6 +47,7 @@ achados que apareceram medindo e que **nao sao desta tarefa**.
 ---
 
 ### tarefa: escrever de onde vem a autoridade para uma tarefa escrever fora da outbox
+- decidido_por: agente-3
 
 - objetivo: `agente-cientifico.md` §9.6 (ou o ponto que o dono escolher) passa a dizer, por
   escrito, o que hoje so existe por ordem verbal: uma tarefa **pode** ampliar a autoridade de
@@ -72,6 +76,7 @@ achados que apareceram medindo e que **nao sao desta tarefa**.
 ---
 
 ### oportunidade: o padrao "refiltrar saida de motor externo por matcher proprio" nao foi varrido no repositorio
+- decidido_por: agente-3
 
 - tipo: defeito
 - classe: divergencia-nao-comparada
@@ -90,6 +95,7 @@ achados que apareceram medindo e que **nao sao desta tarefa**.
 ---
 
 ### oportunidade: a lista de arquivos da varredura estourava a linha de comando do Windows, e ninguem tinha medido
+- decidido_por: agente-3
 
 - tipo: defeito
 - classe: regressao
@@ -107,6 +113,7 @@ achados que apareceram medindo e que **nao sao desta tarefa**.
 ---
 
 ### oportunidade: `zero-vem-com-atestado` de T-150 aprova mutante que nunca buscou nada, e o caso continua no disco
+- decidido_por: agente-3
 
 - tipo: defeito
 - classe: passivo-cientifico
@@ -120,3 +127,11 @@ achados que apareceram medindo e que **nao sao desta tarefa**.
   achado 5 de `RC-T-150` derrubou. Nao proponho editar a outbox de T-150 — ela e artefato de
   outra tarefa e o achado 5 ja pediu a errata; proponho que a errata exista e aponte para a suite
   nova como o lugar onde o caso foi consertado.
+
+## Decisão de agente-3 em 2026-09-05
+
+- **criada** `T-156` — nomear `busca-literal.js` no arquivo do papel para que os bundles a entreguem
+- **criada** `T-157` — escrever de onde vem a autoridade para uma tarefa escrever fora da outbox
+- **encaminhada** 3 (o padrao "refiltrar saida de motor externo por matcher proprio" nao foi varrido no repositorio): encaminhar por 'node research/ferramentas/oportunidades.js criar --tipo defeito --classe divergencia-nao-comparada'
+- **encaminhada** 4 (a lista de arquivos da varredura estourava a linha de comando do Windows, e ninguem tinha medido): encaminhar por 'node research/ferramentas/oportunidades.js criar --tipo defeito --classe regressao'
+- **encaminhada** 5 (`zero-vem-com-atestado` de T-150 aprova mutante que nunca buscou nada, e o caso continua no disco): encaminhar por 'node research/ferramentas/oportunidades.js criar --tipo defeito --classe passivo-cientifico'

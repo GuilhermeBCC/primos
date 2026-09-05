@@ -12,7 +12,7 @@ atualizado_em: 2026-09-05
 **Gerado por** `node research/ferramentas/oportunidades.js fila`. Não editar à mão:
 divergência entre esta projeção e os documentos é defeito da projeção.
 
-Total: 608.
+Total: 611.
 
 A coluna **evidência** compara os digests de `medido_em` com os arquivos no disco de
 hoje: `ok` = intacta, `movida` = o que a oportunidade mediu mudou depois de ela ser
@@ -55,6 +55,9 @@ não aferível por declaração. `movida` bloqueia a triagem até alguém reler 
 | OP-608 | `defeito` | aberta | — | T-151 (proposta 3, confirmada por agente-2) | 2026-09-05 | [[research/oportunidades/OP-608-rag-piloto-js-e-indexar-corpus-js-so-tem-rebuild-completo-o-]] |
 | OP-609 | `defeito` | aberta | — | T-151 (proposta 4, confirmada por agente-2) | 2026-09-05 | [[research/oportunidades/OP-609-montar-contexto-js-recusa-rag-artigos-agents-md-e-package-js]] |
 | OP-610 | `pesquisa` | aberta | — | T-151 (proposta 5, confirmada por agente-2) | 2026-09-05 | [[research/oportunidades/OP-610-a-vantagem-do-hibrido-rag-grep-nunca-foi-medida-sobre-corpus]] |
+| OP-611 | `defeito` | aberta | — | T-152 (proposta 3 do executor, confirmada por agente-3 no parecer de merito) | 2026-09-05 | [[research/oportunidades/OP-611-o-padrao-refiltrar-saida-de-motor-externo-por-matcher-propri]] |
+| OP-612 | `defeito` | aberta | — | T-152 (proposta 4 do executor, confirmada por agente-3; corte reproduzido por busca binaria propria em 341 cabe / 342 estoura) | 2026-09-05 | [[research/oportunidades/OP-612-lista-de-arquivos-em-spawnsync-estoura-o-limite-de-32767-car]] |
+| OP-613 | `defeito` | aberta | — | T-152 (proposta 5 do executor, confirmada por agente-3; mutante reexecutado por caminho proprio nesta rodada) | 2026-09-05 | [[research/oportunidades/OP-613-a-suite-de-12-casos-de-t-150-continua-no-disco-e-o-caso-zero]] |
 
 ## Aceitas
 

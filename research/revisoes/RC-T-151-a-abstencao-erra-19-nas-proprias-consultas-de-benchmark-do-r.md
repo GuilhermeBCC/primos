@@ -9,7 +9,7 @@ severidade: maior
 estado: aberta
 origem: T-151/outbox/resultado.md
 criado_em: 2026-09-05T01:00:48-03:00
-atualizado_em: 2026-09-05T01:00:48-03:00
+atualizado_em: 2026-09-05T10:40:00-03:00
 ---
 
 # RC-T-151 — a abstencao erra 19% nas proprias consultas de benchmark do repositorio, e nao por erro de digitacao: o escopo declarado em 6.2 nao cobre a taxa nem a causa
@@ -285,3 +285,134 @@ esvazia a resposta. Não o encaminho como oportunidade nova porque `OP-610` — 
 corpus científico com casos-oráculo — já é o lugar onde a calibração da abstenção tem de ser
 refeita, e abrir um segundo item sobre o mesmo objeto duplicaria a fila. **Se o integrador entender
 que o ACHADO 1 exige item próprio, ele é `defeito` / `conclusao-alem-da-amostra`.**
+
+---
+
+## Reconferência da reentrega — 2026-09-05, `agente-2`, `git 2aeafbda`
+
+A entrega foi devolvida por **defeito formal** (evento `000010`, `sub-agente-1-s`, eixo rito) e
+reentregue pelo executor original (evento `000013`). Esta seção registra o que eu remedi **nesta
+rodada, por caminho próprio**, e por que este parecer **continua `aberta`**. Nada aqui rejulga o
+mérito já julgado: os seis achados são os mesmos, e o que muda é o estado do conserto de cada um.
+
+### Os quatro geradores novos: rodei os quatro
+
+Descrição não é programa, e era esse o defeito F1. Os quatro existem, aceitam comando e regeneram:
+
+| gerador | reproduz? | o que bateu, e o que não |
+|---|---|---|
+| `censo-de-duplicacao.js` | **sim** | 16 dos 17 diretórios **idênticos** ao publicado, incluindo `linhagens::fontes-legadas` = **7.441/8.015 = 92,838%** e o descarte por nome (**990** `.log.md` / 1.755.245 B, **4** `benchmark-*.js`). Só `research/tarefas` difere — 7.154/113.902/19.689 contra 7.147/113.826/19.618 —, e é o diretório vivo entre `63f54ca5` e `2aeafbda` |
+| `medir-formato-indice.js` | **sim nos tamanhos** | 11.411.056 / 3.186.688 / 4.248.835 B, 14.667 / 4.096 / 5.461 B por chunk, extrapolação 260,5 / 72,8 / 97,0 MiB e erro f64→f32 de 7,44e-9 — **idênticos**. As razões de **carga** não: medi **37,1×** e **4,9×** contra 45,7× e 5,9× publicados |
+| `auditar-abstencao.js` | **sim, exato** | **4/21 = 19,0%**, os mesmos quatro termos (`graphify`, `enviar`, `limitam`, `ligam`), **3/3** nos negativos, **zero** por digitação |
+| `medir-vazao-ollama.js` | **sim** | mesma amostra determinística (60 arquivos / 649 chunks / 518.694 chars) **8 h depois**; 93,4 / 87,0 / 85,4 ms/chunk contra 87,1 / 82,2 / 82,6 |
+
+### O "o censo não reproduz" é achado, e eu o reforcei
+
+O executor declara que a linha de `research/tarefas` da **primeira** entrega (7.248 arquivos /
+114.157 chunks / 19.439 distintos / 83,0%) não é recuperável por nenhuma população candidata.
+**Confere, e o argumento é mais forte do que ele o deixou.** Testei **oito** regras de
+elegibilidade sobre o mesmo diretório:
+
+```
+ALVO da 1a entrega:            7.248 arq   114.157 chunks   19.439 dist   83,0%
+A  .md/.js/.json/.tex, s/ log   7.154        113.902          19.689       82,7%   <- o gerador publicado
+B  A + .log.md                  7.421        114.703          20.461       82,2%
+C  B + benchmark-*.js           7.425        114.733          20.483       82,1%
+D  so .md, s/ .log.md           6.991        111.963          18.429       83,5%
+E  so .md, c/ .log.md           7.258        112.764          19.201       83,0%   <- acerta a %, erra 1.393 chunks
+F  .md/.tex, s/ .log.md         6.996        112.047          18.464       83,5%
+G  .md/.tex, c/ .log.md         7.263        112.848          19.236       83,0%   <- idem, erra 1.309
+H  .md/.json, s/ .log.md        7.003        112.077          18.543       83,5%
+```
+
+**Nenhuma fecha as duas colunas**, e há um sinal que ele não usou: 7.248 arquivos é **mais** do
+que qualquer medição posterior da população A (7.077 às 04:00Z no meu parecer, 7.147 às 04:32Z,
+7.154 às 13:20Z), num diretório que só cresce. Deriva não explica uma contagem que **cai** com o
+tempo. A população daquele 83,0% não existe.
+
+**E a decisão de escopo não se move.** Nas oito populações a duplicação interna de
+`research/tarefas` fica na faixa **82,1%–83,5%** — 1,4 ponto de largura —, e os chunks exclusivos
+ficam em ~13% do diretório para ~81% do custo de embedding. A escolha "não indexar
+`research/tarefas`" é insensível à população, não só à deriva. **O que se perdeu na primeira
+entrega foi a conferibilidade, não a conclusão**, e o `git_head` na saída nova conserta isso.
+
+### As duas divergências do executor, julgadas
+
+**Divergência 1 (F2, contra a sugestão não vinculante do integrador): ele está certo.** Trocar
+`381` por `260` e parar ali teria consertado a aritmética e mantido a leitura errada, porque os
+`0,04 s` da tabela são só `corpus-vetores.f32` e `carregar()` também faz `JSON.parse` de `meta` e
+de `lexico` a cada processo novo. Publicar as **duas** razões — vetores e carga completa — e citar
+a segunda na §4.1 é exatamente o **menor conserto** que o ACHADO 2 deste parecer pediu, escrito
+antes da sugestão. Registro o resíduo: a razão de carga **varia entre corridas** (5,9× dele,
+4,9× minha, ~6× no ACHADO 2), e `formato-json-vs-float32.txt` declara o método de cronometragem
+mas não essa variação — ao contrário de `vazao-ollama.txt`, que declara. Não move nada: o critério
+de morte 3 passa com 26× de folga medidos por mim.
+
+**Divergência 2 (F3 em `hibrido.js`, achado do próprio executor): procede, e ninguém a tinha
+nomeado.** Confirmei lendo a versão anterior no git (`0a2ca488^`): o ramo de abstenção de
+`hibrido.js` tinha `limite` **próprio**, repetindo *"o corpus indexado exclui research/tarefas e
+research/linhagens"* — a mesma lista incompleta do ACHADO 5, num segundo lugar que nem o meu
+parecer nem a devolução nomearam. Importa porque o híbrido é o caminho recomendado e o ramo que
+carregava o texto errado é justamente o de abstenção. Hoje ele propaga o texto do estágio 1: uma
+lista só. Rodei a consulta do `Graphify` ponta a ponta por `hibrido.js` e o texto que o usuário lê
+declara `*.log.md` (990) e `benchmark-*.js` (4), e a taxa de 19,0% com a causa medida.
+
+### Estado dos seis achados, e a decisão
+
+| achado | severidade | o menor conserto que eu pedi | estado |
+|---|---|---|---|
+| 1 — taxa e causa da abstenção falsa | `maior` | trocar número e causa em §6.2 e no cabeçalho; retirar a promessa de auto-correção | **aplicado**, e conferido ponta a ponta na saída que o usuário lê |
+| 2 — "42,4× de carga" compara coisas diferentes | `menor` | publicar a razão completa ao lado da de vetores | **aplicado** (§4.1 cita a completa) |
+| 3 — "o processo é monothread" | `menor` | trocar o argumento das threads pelo experimento, ou recuar para "não isolado" | **aplicado** (20 threads medidas; §2 e §7.1 recuam para "não isolada") |
+| 4 — "a vazão é limitada por caractere, não por chunk" | `menor` | publicar o modelo afim, ou declarar `chars/s` estável só na faixa medida | **NÃO aplicado no relatório** |
+| 5 — exclusão por nome não declarada | `menor` | acrescentar `.log.md` e `benchmark-*.js` a `NAO_INDEXADO` e ao texto de `limite` | **aplicado**, e estendido a `hibrido.js` pelo executor |
+| 6 — robustez a paráfrase vale para um alvo, não dois | `menor` | uma frase em §6.1 | **NÃO aplicado** |
+
+**O ACHADO 4 não caiu — remedi e ele ficou mais forte.** Variação controlada de tamanho de chunk,
+`N = 32` fixo, texto real do corpus, melhor de 2 corridas por ponto:
+
+```
+chunk=  200 chars    32,9 ms/chunk     6.072 chars/s
+chunk=  400 chars    46,9 ms/chunk     8.522 chars/s
+chunk=  800 chars    74,7 ms/chunk    10.711 chars/s
+chunk= 1600 chars   126,4 ms/chunk    12.658 chars/s
+chunk= 3200 chars   237,8 ms/chunk    13.456 chars/s
+
+chars/s varia 2,22x     ms/chunk = 19,3 + 0,0681 * chars   (R2 = 0,99983)
+```
+
+`chars/s` varia **2,22×** na faixa que o próprio indexador usa; o custo é **afim**, com ~19 ms
+fixos por chunk. Isso reproduz o ajuste do ACHADO 4 (27 ms + 0,066 ms/char) com `R²` de cinco
+noves. A afirmação *"a vazão é limitada por caractere, não por chunk"* continua publicada **em
+negrito** na §2 e na §7 anomalia 2, sem ressalva — e a **saída bruta do próprio executor**
+(`vazao-ollama.txt`, última linha) declara o contrário, citando este achado. Relatório que
+contradiz a própria saída bruta é o defeito F2 da devolução com outro nome; a diferença é que aqui
+a assimetria é deliberada e declarada (§ "o que esta reentrega não tocou"), com o executor dizendo
+que julgar isso é do crítico. **Julgado: o achado procede.**
+
+**O ACHADO 6 também não caiu:** a §6.1 continua sem a frase, e a §0 mantém *"o modo de falha
+medido é de notação (…) e embedding é insensível à grafia"* como se valesse para os dois alvos,
+quando `C-090` só entra no top 10 nas reformulações que carregam o token literal `squarefree`
+(2/7 nas minhas sete).
+
+### Por que este parecer **não** fecha
+
+`resolver` afirma que o achado **caiu**, e quem assina responde pelo motivo. Quatro dos seis
+caíram, incluindo o `maior` que dá título a este parecer — mas dois não, e um deles é uma
+afirmação **falsa** ainda publicada em negrito no documento de entrega, refutada por medição minha
+em duas rodadas independentes. Fechar seria pôr a minha assinatura em *"caiu"* sobre isso.
+
+`retirar` está fora: os achados procedem.
+
+Isto **não** é deixar aberto por precaução — o que a norma proíbe. O motivo é nomeado, medido e
+tem conserto de uma frase cada: publicar o modelo afim (ou a faixa medida) na §2 e na §7 anomalia
+2, e a ressalva de um-alvo na §6.1. Feitos os dois, este parecer fecha por `resolver`. E ele é
+`maior`, não `bloqueante`: **não** barra `em_conformidade` pelo portão `PARECER_BLOQUEANTE_ABERTO`,
+e a decisão de aceitar ou devolver de novo é do `revisor-integrador`, não minha.
+
+### Regressão, conferida por caminho próprio depois das edições
+
+Consulta verbatim de `OP-591`, sem citar `C-090`, `gamma/2` nem nome de arquivo:
+`paper_spectralsquarefree.tex` em **1º**, `C-090` em **3º**, latência total **580 ms** contra teto
+de 10 s. O critério de morte 1 continua passando depois de o executor editar `buscar-corpus.js` e
+`hibrido.js`.

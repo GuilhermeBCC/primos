@@ -1,0 +1,51 @@
+# Suite T-150 — busca literal confiavel
+
+corpus de regressao reconstruido do ANEXO A de bundle/instrucoes.md
+  sha256 recuperado : 625d154837c4150fec47a9918c1a983fb3bb561cfd144123ab450141fc31d8d0
+  sha256 pinado     : 625d154837c4150fec47a9918c1a983fb3bb561cfd144123ab450141fc31d8d0
+  confere           : SIM
+  linhas com 'perron' (contadas em Node sobre os bytes conferidos): 1
+
+
+## hoje (grep montado a mao, sob pipe)
+
+  [FALHA] regressao-perron               0 ocorrencia(s); motor=(nenhum declarado)
+  [FALHA] zero-vem-com-atestado          zero SEM atestado nenhum
+  [FALHA] resultado-nomeia-o-motor       resultado nao nomeia motor nenhum
+  [FALHA] abort-falha-alto               nao lancou; devolveu 0 linha(s) para um processo que abortou
+  [FALHA] guarda-flags-separada          nao existe guarda de flags
+  [FALHA] guarda-flags-fundida           nao existe guarda de flags
+  [FALHA] guarda-flags-invertida         nao existe guarda de flags
+  [FALHA] guarda-flags-longa             nao existe guarda de flags
+  [FALHA] guarda-flags-intercalada       nao existe guarda de flags
+  [FALHA] correcao-roda-e-conta-certo    nao existe guarda de flags
+  [FALHA] guarda-nao-e-falso-positivo    nao existe guarda de flags
+  [FALHA] paridade-entre-motores         nao ha conceito de motor no caminho de hoje
+
+  0/12 casos passam.
+
+## conserto (busca-literal.js)
+
+  [PASSA] regressao-perron               1 ocorrencia(s); motor=rg-harness
+  [PASSA] zero-vem-com-atestado          zero com atestado 'documentclass' em paper_spectralsquarefree.tex
+  [PASSA] resultado-nomeia-o-motor       motor=rg-harness
+  [PASSA] abort-falha-alto               lancou BUSCA_ABORTOU (status bruto 1536)
+  [PASSA] guarda-flags-separada          recusada e corrigida para: grep -c -i -E Perron alvo.txt
+  [PASSA] guarda-flags-fundida           recusada e corrigida para: grep -icE Perron alvo.txt
+  [PASSA] guarda-flags-invertida         recusada e corrigida para: grep -Ei Perron alvo.txt
+  [PASSA] guarda-flags-longa             recusada e corrigida para: grep --ignore-case --extended-regexp -e Perron alvo.txt
+  [PASSA] guarda-flags-intercalada       recusada e corrigida para: grep -n -i -m 5 -E -e Perron alvo.txt
+  [PASSA] correcao-roda-e-conta-certo    status=0 contagem=1 (esperado 1)
+  [PASSA] guarda-nao-e-falso-positivo    aceito
+  [PASSA] paridade-entre-motores         node=15 (node) rg=15 (rg-harness)
+
+  12/12 casos passam.
+
+## Placar
+
+   0/12  hoje (grep montado a mao, sob pipe)
+  12/12  conserto (busca-literal.js)
+
+O conserto so vale se ambas as linhas abaixo forem verdadeiras:
+  hoje reprova em ao menos um caso : SIM (12 falha[s])
+  conserto passa em todos          : SIM

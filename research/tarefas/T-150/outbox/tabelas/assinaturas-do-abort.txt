@@ -1,0 +1,76 @@
+# T-150 — assinaturas do abort de `grep -i -F`, por quem lanca o processo
+
+Regeneravel: `node research/tarefas/T-150/outbox/codigo/gerar-assinaturas-do-abort.js`.
+Fixture: arquivo de uma linha, ASCII puro, conteudo `hello Perron world`.
+grep: grep (GNU grep) 3.0
+node: v26.7.0 | plataforma: win32
+PID e caminho temporario aparecem mascarados (`<pid>`, `<tmp>`, `line <n>`) para que o
+artefato regenere identico; nada mais e alterado.
+
+## 1. Direto por spawnSync do Node (sem shell)
+
+| comando | status | signal | stdout | stderr |
+|---|---:|---|---|---|
+| `grep -c -i -F Perron t1.txt` | 1536 | null | "" | "" |
+| `grep -c -icF Perron t1.txt` | 1536 | null | "" | "" |
+| `grep -c -Fi Perron t1.txt` | 1536 | null | "" | "" |
+| `grep -c -i -E Perron t1.txt` | 0 | null | "1" | "" |
+| `grep -c -i perron t1.txt` | 0 | null | "1" | "" |
+| `grep -c -F Perron t1.txt` | 0 | null | "1" | "" |
+| `grep -c -F ZZZ t1.txt (nao casa)` | 1 | null | "0" | "" |
+
+`1536 = 6 << 8`. MSYS/Cygwin codifica sinal fatal N como exit code N*256; SIGABRT e 6.
+Repare que `signal` volta `null` e o **stderr fica vazio**: por esta rota o abort nao
+deixa nenhuma mensagem. Uma ferramenta em Node que traduza `status != 0` para "nenhuma
+ocorrencia" — a convencao do proprio grep, onde exit 1 = nao casou — engole o abort.
+
+## 2. Pelo shell, sem pipe
+
+| comando | exit visto pelo shell | stdout do bash | stderr do bash |
+|---|---:|---|---|
+| `grep -c -i -F Perron t1.txt` | 134 | "exit=134" | "bash: line <n>: <pid> Aborted                 grep -c -i -F " |
+| `grep -c -i -E Perron t1.txt` | 0 | "1\nexit=0" | "" |
+
+`134 = 128 + 6`, a convencao POSIX. Aqui o `Aborted` aparece no stderr: e a forma
+BARULHENTA do defeito, e nao foi ela que causou dano.
+
+## 3. Pelo shell, SOB PIPE — a forma que causou o dano
+
+| comando | exit do PIPELINE | linhas de saida | stderr |
+|---|---:|---:|---|
+| `grep -n -i -F -e Perron t1.txt | head -20` | 0 | 0 | "" |
+| `grep -icF Perron t1.txt | wc -l` | 0 | 1 | "" |
+| `grep -n -i -E -e Perron t1.txt | head -20` | 0 | 1 | "" |
+
+**Este e o defeito de OP-598.** O status do pipeline e o do ULTIMO comando, entao o abort
+vira `exit 0` — indistinguivel de "o termo nao aparece na fonte". Compare com a terceira
+linha, que le a MESMA fonte pelo modo sao e devolve conteudo.
+
+A segunda linha e a pior das tres e merece leitura separada: `| wc -l` conta UMA linha de
+saida porque `wc` imprimiu o numero `0`. Isto e, o agente nao recebe uma saida vazia que
+poderia levantar suspeita — recebe **o algarismo zero, com exit 0**, que e exatamente a
+forma de uma contagem legitima. Foi este o comando de `T-120` (`grep -icF`, OP-599).
+
+## 4. `rg` neste ambiente
+
+| sonda | status | error | primeira linha da saida |
+|---|---:|---|---|
+| `spawnSync('rg', ['--version']) do Node` | null | ENOENT | "" |
+| `spawnSync(CLAUDE_CODE_EXECPATH, ['--version'], {env: {...env, ARGV0: 'rg'}})` | 0 | - | "ripgrep 14.1.1 (rev 83c373b274)" |
+| `bash -c 'type rg'` | 1 | - | "bash: line <n>: type: rg: not found" |
+| `bash -c 'which rg'` | 1 | - | "which: no rg in (/c/Users/guilh/bin:/mingw64/bin:/usr/local/bin:/usr/b" |
+
+Nao ha binario `rg` nesta maquina. O que responde e uma FUNCAO DE SHELL injetada pelo
+harness do agente, que despacha para o executavel do Claude Code por `ARGV0=rg`.
+
+Repare na terceira sonda: `bash -c 'type rg'` diz **not found**. Um `bash` nao interativo
+lancado por `spawnSync` nao carrega o perfil onde a funcao e definida — ou seja, `rg` nao
+existe nem para um sub-shell iniciado por script. Ele existe SO no shell interativo do
+agente e por um caminho versionado dentro de um pacote da Microsoft Store
+(`.../claude-code/<versao>/claude.exe`), que muda quando o harness atualiza.
+
+Consequencia para o desenho, e ela e a razao de `resolverMotor` existir: uma ferramenta
+que dependa de `rg` sem rota de reserva troca um modo de falha silencioso por outro.
+`research/ferramentas/benchmark-busca-contexto.js` ja depende assim (`spawnSync("rg")`);
+isto e LEITURA DE CODIGO, nao medicao — o benchmark nao foi executado nesta rodada.
+

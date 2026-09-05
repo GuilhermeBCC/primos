@@ -1,0 +1,487 @@
+{
+  "motor": "rg-harness",
+  "motor_versao": "ripgrep 14.1.1 (rev 83c373b274)",
+  "motor_porque": "nao ha binario `rg` no PATH; o ripgrep que responde aqui e o embutido no executavel do Claude Code, despachado por ARGV0=rg. Rota FRAGIL: o caminho e versionado e some quando o harness atualizar",
+  "consultas": [
+    "grep[^\\n]*-(i[a-zA-Z]*F|F[a-zA-Z]*i)([^a-zA-Z]|$)",
+    "\\-icF",
+    "\\-iF",
+    "\\-Fi",
+    "grep -i -F"
+  ],
+  "modo": "regex",
+  "ignorar_caso": false,
+  "raizes": [
+    "research/tarefas/T-150/bundle"
+  ],
+  "arquivos_declarados": [],
+  "arquivos_varridos": 51,
+  "arquivos_ilegiveis": [],
+  "hits": [
+    {
+      "termo": "grep -i -F",
+      "arquivo": "research/tarefas/T-150/bundle/arquivos/research/oportunidades/OP-598-grep-i-f-aborta-exit-134-neste-ambiente-e-sob-pipe-devolve-z.md",
+      "linha": 15,
+      "trecho": "# OP-598 — grep -i -F aborta (exit 134) neste ambiente e, sob pipe, devolve zero linhas com exit 0: toda afirmacao de ausencia feita por essa combinacao e falso negativo silencioso"
+    },
+    {
+      "termo": "\\-iF",
+      "arquivo": "research/tarefas/T-150/bundle/arquivos/research/oportunidades/OP-598-grep-i-f-aborta-exit-134-neste-ambiente-e-sob-pipe-devolve-z.md",
+      "linha": 57,
+      "trecho": "arquivo acha que esta seguro. Com a causa nas flags, toda varredura `-iF` do acervo esta sob"
+    },
+    {
+      "termo": "\\-iF",
+      "arquivo": "research/tarefas/T-150/bundle/arquivos/research/oportunidades/OP-598-grep-i-f-aborta-exit-134-neste-ambiente-e-sob-pipe-devolve-z.md",
+      "linha": 84,
+      "trecho": "e a etapa 0 do `agente-cientifico`): varredura de ausencia usa `rg`, ou `grep -iE`; `-iF`"
+    },
+    {
+      "termo": "grep[^\\n]*-(i[a-zA-Z]*F|F[a-zA-Z]*i)([^a-zA-Z]|$)",
+      "arquivo": "research/tarefas/T-150/bundle/arquivos/research/oportunidades/OP-598-grep-i-f-aborta-exit-134-neste-ambiente-e-sob-pipe-devolve-z.md",
+      "linha": 84,
+      "trecho": "e a etapa 0 do `agente-cientifico`): varredura de ausencia usa `rg`, ou `grep -iE`; `-iF`"
+    },
+    {
+      "termo": "\\-iF",
+      "arquivo": "research/tarefas/T-150/bundle/arquivos/research/oportunidades/OP-598-grep-i-f-aborta-exit-134-neste-ambiente-e-sob-pipe-devolve-z.md",
+      "linha": 91,
+      "trecho": "como saber quais foram `-iF` sem o comando registrado, e a maioria dos registros nao guarda a"
+    },
+    {
+      "termo": "\\-iF",
+      "arquivo": "research/tarefas/T-150/bundle/arquivos/research/oportunidades/OP-598-grep-i-f-aborta-exit-134-neste-ambiente-e-sob-pipe-devolve-z.md",
+      "linha": 113,
+      "trecho": "`Aborted|exit 134|grep -i -F|grep -iF|-iF |SIGABRT`: **um unico hit**, e ele nao e oportunidade —"
+    },
+    {
+      "termo": "grep -i -F",
+      "arquivo": "research/tarefas/T-150/bundle/arquivos/research/oportunidades/OP-598-grep-i-f-aborta-exit-134-neste-ambiente-e-sob-pipe-devolve-z.md",
+      "linha": 113,
+      "trecho": "`Aborted|exit 134|grep -i -F|grep -iF|-iF |SIGABRT`: **um unico hit**, e ele nao e oportunidade —"
+    },
+    {
+      "termo": "grep[^\\n]*-(i[a-zA-Z]*F|F[a-zA-Z]*i)([^a-zA-Z]|$)",
+      "arquivo": "research/tarefas/T-150/bundle/arquivos/research/oportunidades/OP-598-grep-i-f-aborta-exit-134-neste-ambiente-e-sob-pipe-devolve-z.md",
+      "linha": 113,
+      "trecho": "`Aborted|exit 134|grep -i -F|grep -iF|-iF |SIGABRT`: **um unico hit**, e ele nao e oportunidade —"
+    },
+    {
+      "termo": "\\-iF",
+      "arquivo": "research/tarefas/T-150/bundle/arquivos/research/oportunidades/OP-598-grep-i-f-aborta-exit-134-neste-ambiente-e-sob-pipe-devolve-z.md",
+      "linha": 117,
+      "trecho": "Buscado tambem em `research/oportunidades/` por `grep -i|grep -iF|-i -F|silenciosamente|falso"
+    },
+    {
+      "termo": "grep[^\\n]*-(i[a-zA-Z]*F|F[a-zA-Z]*i)([^a-zA-Z]|$)",
+      "arquivo": "research/tarefas/T-150/bundle/arquivos/research/oportunidades/OP-598-grep-i-f-aborta-exit-134-neste-ambiente-e-sob-pipe-devolve-z.md",
+      "linha": 117,
+      "trecho": "Buscado tambem em `research/oportunidades/` por `grep -i|grep -iF|-i -F|silenciosamente|falso"
+    },
+    {
+      "termo": "\\-icF",
+      "arquivo": "research/tarefas/T-150/bundle/arquivos/research/oportunidades/OP-599-instancia-medida-do-defeito-de-op-598-numa-entrega-viva-t-12.md",
+      "linha": 16,
+      "trecho": "# OP-599 — instancia medida do defeito de OP-598 numa entrega viva: T-120 publica 22 termos como ZERO ocorrencias medidas com grep -icF, que aborta; refeito sem grep, 21 dos 22 sao zero de verdade, entao a conclusao sobrevive e o metodo nao"
+    },
+    {
+      "termo": "grep[^\\n]*-(i[a-zA-Z]*F|F[a-zA-Z]*i)([^a-zA-Z]|$)",
+      "arquivo": "research/tarefas/T-150/bundle/arquivos/research/oportunidades/OP-599-instancia-medida-do-defeito-de-op-598-numa-entrega-viva-t-12.md",
+      "linha": 16,
+      "trecho": "# OP-599 — instancia medida do defeito de OP-598 numa entrega viva: T-120 publica 22 termos como ZERO ocorrencias medidas com grep -icF, que aborta; refeito sem grep, 21 dos 22 sao zero de verdade, entao a conclusao sobrevive e o metodo nao"
+    },
+    {
+      "termo": "grep -i -F",
+      "arquivo": "research/tarefas/T-150/bundle/arquivos/research/oportunidades/OP-599-instancia-medida-do-defeito-de-op-598-numa-entrega-viva-t-12.md",
+      "linha": 20,
+      "trecho": "`OP-598` mediu que `grep -i -F` **aborta** neste ambiente (GNU grep 3.0, exit 134) e que **sob"
+    },
+    {
+      "termo": "\\-icF",
+      "arquivo": "research/tarefas/T-150/bundle/arquivos/research/oportunidades/OP-599-instancia-medida-do-defeito-de-op-598-numa-entrega-viva-t-12.md",
+      "linha": 27,
+      "trecho": "> \"Termos buscados um a um com `grep -icF`, **todos com ZERO ocorrencias nos tres arquivos**\""
+    },
+    {
+      "termo": "grep[^\\n]*-(i[a-zA-Z]*F|F[a-zA-Z]*i)([^a-zA-Z]|$)",
+      "arquivo": "research/tarefas/T-150/bundle/arquivos/research/oportunidades/OP-599-instancia-medida-do-defeito-de-op-598-numa-entrega-viva-t-12.md",
+      "linha": 27,
+      "trecho": "> \"Termos buscados um a um com `grep -icF`, **todos com ZERO ocorrencias nos tres arquivos**\""
+    },
+    {
+      "termo": "\\-icF",
+      "arquivo": "research/tarefas/T-150/bundle/arquivos/research/oportunidades/OP-599-instancia-medida-do-defeito-de-op-598-numa-entrega-viva-t-12.md",
+      "linha": 29,
+      "trecho": "seguido de 22 termos. `-icF` contem `-i` e `-F`. **Confirmado nesta maquina, no proprio arquivo:**"
+    },
+    {
+      "termo": "\\-icF",
+      "arquivo": "research/tarefas/T-150/bundle/arquivos/research/oportunidades/OP-599-instancia-medida-do-defeito-de-op-598-numa-entrega-viva-t-12.md",
+      "linha": 32,
+      "trecho": "grep -icF \"P25\" .../fontes-legadas/brain/REGISTRY.md   -> Aborted, exit 134"
+    },
+    {
+      "termo": "grep[^\\n]*-(i[a-zA-Z]*F|F[a-zA-Z]*i)([^a-zA-Z]|$)",
+      "arquivo": "research/tarefas/T-150/bundle/arquivos/research/oportunidades/OP-599-instancia-medida-do-defeito-de-op-598-numa-entrega-viva-t-12.md",
+      "linha": 32,
+      "trecho": "grep -icF \"P25\" .../fontes-legadas/brain/REGISTRY.md   -> Aborted, exit 134"
+    },
+    {
+      "termo": "\\-icF",
+      "arquivo": "research/tarefas/T-150/bundle/arquivos/research/oportunidades/OP-599-instancia-medida-do-defeito-de-op-598-numa-entrega-viva-t-12.md",
+      "linha": 43,
+      "trecho": "case-insensitive — a mesma semantica de `-icF`:"
+    },
+    {
+      "termo": "\\-icF",
+      "arquivo": "research/tarefas/T-150/bundle/arquivos/research/oportunidades/OP-599-instancia-medida-do-defeito-de-op-598-numa-entrega-viva-t-12.md",
+      "linha": 58,
+      "trecho": "prova: **os 22 termos do bloco `-icF` deram zero, TODOS; o bloco seguinte, buscado com `-icE`"
+    },
+    {
+      "termo": "\\-Fi",
+      "arquivo": "research/tarefas/T-150/bundle/arquivos/research/oportunidades/OP-599-instancia-medida-do-defeito-de-op-598-numa-entrega-viva-t-12.md",
+      "linha": 79,
+      "trecho": "2. varrer as entregas ja concluidas por `grep -i -F`, `grep -iF`, `-icF`, `-Fi` e afins, e listar"
+    },
+    {
+      "termo": "\\-icF",
+      "arquivo": "research/tarefas/T-150/bundle/arquivos/research/oportunidades/OP-599-instancia-medida-do-defeito-de-op-598-numa-entrega-viva-t-12.md",
+      "linha": 79,
+      "trecho": "2. varrer as entregas ja concluidas por `grep -i -F`, `grep -iF`, `-icF`, `-Fi` e afins, e listar"
+    },
+    {
+      "termo": "\\-iF",
+      "arquivo": "research/tarefas/T-150/bundle/arquivos/research/oportunidades/OP-599-instancia-medida-do-defeito-de-op-598-numa-entrega-viva-t-12.md",
+      "linha": 79,
+      "trecho": "2. varrer as entregas ja concluidas por `grep -i -F`, `grep -iF`, `-icF`, `-Fi` e afins, e listar"
+    },
+    {
+      "termo": "grep -i -F",
+      "arquivo": "research/tarefas/T-150/bundle/arquivos/research/oportunidades/OP-599-instancia-medida-do-defeito-de-op-598-numa-entrega-viva-t-12.md",
+      "linha": 79,
+      "trecho": "2. varrer as entregas ja concluidas por `grep -i -F`, `grep -iF`, `-icF`, `-Fi` e afins, e listar"
+    },
+    {
+      "termo": "grep[^\\n]*-(i[a-zA-Z]*F|F[a-zA-Z]*i)([^a-zA-Z]|$)",
+      "arquivo": "research/tarefas/T-150/bundle/arquivos/research/oportunidades/OP-599-instancia-medida-do-defeito-de-op-598-numa-entrega-viva-t-12.md",
+      "linha": 79,
+      "trecho": "2. varrer as entregas ja concluidas por `grep -i -F`, `grep -iF`, `-icF`, `-Fi` e afins, e listar"
+    },
+    {
+      "termo": "\\-icF",
+      "arquivo": "research/tarefas/T-150/bundle/arquivos/research/oportunidades/OP-599-instancia-medida-do-defeito-de-op-598-numa-entrega-viva-t-12.md",
+      "linha": 91,
+      "trecho": "1. `grep -icF` **nao** abortar quando reproduzido nesta maquina sobre os tres arquivos congelados"
+    },
+    {
+      "termo": "grep[^\\n]*-(i[a-zA-Z]*F|F[a-zA-Z]*i)([^a-zA-Z]|$)",
+      "arquivo": "research/tarefas/T-150/bundle/arquivos/research/oportunidades/OP-599-instancia-medida-do-defeito-de-op-598-numa-entrega-viva-t-12.md",
+      "linha": 91,
+      "trecho": "1. `grep -icF` **nao** abortar quando reproduzido nesta maquina sobre os tres arquivos congelados"
+    },
+    {
+      "termo": "grep -i -F",
+      "arquivo": "research/tarefas/T-150/bundle/arquivos/research/oportunidades/OP-599-instancia-medida-do-defeito-de-op-598-numa-entrega-viva-t-12.md",
+      "linha": 101,
+      "trecho": "Buscado com `rg` (nunca com `grep -i -F`, pelo motivo obvio):"
+    },
+    {
+      "termo": "\\-icF",
+      "arquivo": "research/tarefas/T-150/bundle/arquivos/research/oportunidades/OP-599-instancia-medida-do-defeito-de-op-598-numa-entrega-viva-t-12.md",
+      "linha": 107,
+      "trecho": "- `research/revisoes/`: nenhum parecer contra `T-120` cita `grep`, `-icF` ou \"zero ocorrencias\"."
+    },
+    {
+      "termo": "grep[^\\n]*-(i[a-zA-Z]*F|F[a-zA-Z]*i)([^a-zA-Z]|$)",
+      "arquivo": "research/tarefas/T-150/bundle/arquivos/research/oportunidades/OP-599-instancia-medida-do-defeito-de-op-598-numa-entrega-viva-t-12.md",
+      "linha": 107,
+      "trecho": "- `research/revisoes/`: nenhum parecer contra `T-120` cita `grep`, `-icF` ou \"zero ocorrencias\"."
+    },
+    {
+      "termo": "grep -i -F",
+      "arquivo": "research/tarefas/T-150/bundle/arquivos/research/oportunidades/OP-602-a-busca-semantica-existe-funciona-e-cobre-0-7-do-repositorio.md",
+      "linha": 85,
+      "trecho": "**O irmao deste defeito e `OP-598`** (`grep -i -F` aborta e devolve zero linhas com exit 0)."
+    },
+    {
+      "termo": "grep -i -F",
+      "arquivo": "research/tarefas/T-150/bundle/arquivos/research/oportunidades/OP-602-a-busca-semantica-existe-funciona-e-cobre-0-7-do-repositorio.md",
+      "linha": 138,
+      "trecho": "Buscado com `rg` (nunca `grep -i -F`, por `OP-598`):"
+    },
+    {
+      "termo": "grep -i -F",
+      "arquivo": "research/tarefas/T-150/bundle/contexto.md",
+      "linha": 5373,
+      "trecho": "# OP-598 — grep -i -F aborta (exit 134) neste ambiente e, sob pipe, devolve zero linhas com exit 0: toda afirmacao de ausencia feita por essa combinacao e falso negativo silencioso"
+    },
+    {
+      "termo": "\\-iF",
+      "arquivo": "research/tarefas/T-150/bundle/contexto.md",
+      "linha": 5415,
+      "trecho": "arquivo acha que esta seguro. Com a causa nas flags, toda varredura `-iF` do acervo esta sob"
+    },
+    {
+      "termo": "\\-iF",
+      "arquivo": "research/tarefas/T-150/bundle/contexto.md",
+      "linha": 5442,
+      "trecho": "e a etapa 0 do `agente-cientifico`): varredura de ausencia usa `rg`, ou `grep -iE`; `-iF`"
+    },
+    {
+      "termo": "grep[^\\n]*-(i[a-zA-Z]*F|F[a-zA-Z]*i)([^a-zA-Z]|$)",
+      "arquivo": "research/tarefas/T-150/bundle/contexto.md",
+      "linha": 5442,
+      "trecho": "e a etapa 0 do `agente-cientifico`): varredura de ausencia usa `rg`, ou `grep -iE`; `-iF`"
+    },
+    {
+      "termo": "\\-iF",
+      "arquivo": "research/tarefas/T-150/bundle/contexto.md",
+      "linha": 5449,
+      "trecho": "como saber quais foram `-iF` sem o comando registrado, e a maioria dos registros nao guarda a"
+    },
+    {
+      "termo": "\\-iF",
+      "arquivo": "research/tarefas/T-150/bundle/contexto.md",
+      "linha": 5471,
+      "trecho": "`Aborted|exit 134|grep -i -F|grep -iF|-iF |SIGABRT`: **um unico hit**, e ele nao e oportunidade —"
+    },
+    {
+      "termo": "grep -i -F",
+      "arquivo": "research/tarefas/T-150/bundle/contexto.md",
+      "linha": 5471,
+      "trecho": "`Aborted|exit 134|grep -i -F|grep -iF|-iF |SIGABRT`: **um unico hit**, e ele nao e oportunidade —"
+    },
+    {
+      "termo": "grep[^\\n]*-(i[a-zA-Z]*F|F[a-zA-Z]*i)([^a-zA-Z]|$)",
+      "arquivo": "research/tarefas/T-150/bundle/contexto.md",
+      "linha": 5471,
+      "trecho": "`Aborted|exit 134|grep -i -F|grep -iF|-iF |SIGABRT`: **um unico hit**, e ele nao e oportunidade —"
+    },
+    {
+      "termo": "\\-iF",
+      "arquivo": "research/tarefas/T-150/bundle/contexto.md",
+      "linha": 5475,
+      "trecho": "Buscado tambem em `research/oportunidades/` por `grep -i|grep -iF|-i -F|silenciosamente|falso"
+    },
+    {
+      "termo": "grep[^\\n]*-(i[a-zA-Z]*F|F[a-zA-Z]*i)([^a-zA-Z]|$)",
+      "arquivo": "research/tarefas/T-150/bundle/contexto.md",
+      "linha": 5475,
+      "trecho": "Buscado tambem em `research/oportunidades/` por `grep -i|grep -iF|-i -F|silenciosamente|falso"
+    },
+    {
+      "termo": "\\-icF",
+      "arquivo": "research/tarefas/T-150/bundle/contexto.md",
+      "linha": 5510,
+      "trecho": "# OP-599 — instancia medida do defeito de OP-598 numa entrega viva: T-120 publica 22 termos como ZERO ocorrencias medidas com grep -icF, que aborta; refeito sem grep, 21 dos 22 sao zero de verdade, entao a conclusao sobrevive e o metodo nao"
+    },
+    {
+      "termo": "grep[^\\n]*-(i[a-zA-Z]*F|F[a-zA-Z]*i)([^a-zA-Z]|$)",
+      "arquivo": "research/tarefas/T-150/bundle/contexto.md",
+      "linha": 5510,
+      "trecho": "# OP-599 — instancia medida do defeito de OP-598 numa entrega viva: T-120 publica 22 termos como ZERO ocorrencias medidas com grep -icF, que aborta; refeito sem grep, 21 dos 22 sao zero de verdade, entao a conclusao sobrevive e o metodo nao"
+    },
+    {
+      "termo": "grep -i -F",
+      "arquivo": "research/tarefas/T-150/bundle/contexto.md",
+      "linha": 5514,
+      "trecho": "`OP-598` mediu que `grep -i -F` **aborta** neste ambiente (GNU grep 3.0, exit 134) e que **sob"
+    },
+    {
+      "termo": "\\-icF",
+      "arquivo": "research/tarefas/T-150/bundle/contexto.md",
+      "linha": 5521,
+      "trecho": "> \"Termos buscados um a um com `grep -icF`, **todos com ZERO ocorrencias nos tres arquivos**\""
+    },
+    {
+      "termo": "grep[^\\n]*-(i[a-zA-Z]*F|F[a-zA-Z]*i)([^a-zA-Z]|$)",
+      "arquivo": "research/tarefas/T-150/bundle/contexto.md",
+      "linha": 5521,
+      "trecho": "> \"Termos buscados um a um com `grep -icF`, **todos com ZERO ocorrencias nos tres arquivos**\""
+    },
+    {
+      "termo": "\\-icF",
+      "arquivo": "research/tarefas/T-150/bundle/contexto.md",
+      "linha": 5523,
+      "trecho": "seguido de 22 termos. `-icF` contem `-i` e `-F`. **Confirmado nesta maquina, no proprio arquivo:**"
+    },
+    {
+      "termo": "\\-icF",
+      "arquivo": "research/tarefas/T-150/bundle/contexto.md",
+      "linha": 5526,
+      "trecho": "grep -icF \"P25\" .../fontes-legadas/brain/REGISTRY.md   -> Aborted, exit 134"
+    },
+    {
+      "termo": "grep[^\\n]*-(i[a-zA-Z]*F|F[a-zA-Z]*i)([^a-zA-Z]|$)",
+      "arquivo": "research/tarefas/T-150/bundle/contexto.md",
+      "linha": 5526,
+      "trecho": "grep -icF \"P25\" .../fontes-legadas/brain/REGISTRY.md   -> Aborted, exit 134"
+    },
+    {
+      "termo": "\\-icF",
+      "arquivo": "research/tarefas/T-150/bundle/contexto.md",
+      "linha": 5537,
+      "trecho": "case-insensitive — a mesma semantica de `-icF`:"
+    },
+    {
+      "termo": "\\-icF",
+      "arquivo": "research/tarefas/T-150/bundle/contexto.md",
+      "linha": 5552,
+      "trecho": "prova: **os 22 termos do bloco `-icF` deram zero, TODOS; o bloco seguinte, buscado com `-icE`"
+    },
+    {
+      "termo": "\\-Fi",
+      "arquivo": "research/tarefas/T-150/bundle/contexto.md",
+      "linha": 5573,
+      "trecho": "2. varrer as entregas ja concluidas por `grep -i -F`, `grep -iF`, `-icF`, `-Fi` e afins, e listar"
+    },
+    {
+      "termo": "\\-icF",
+      "arquivo": "research/tarefas/T-150/bundle/contexto.md",
+      "linha": 5573,
+      "trecho": "2. varrer as entregas ja concluidas por `grep -i -F`, `grep -iF`, `-icF`, `-Fi` e afins, e listar"
+    },
+    {
+      "termo": "\\-iF",
+      "arquivo": "research/tarefas/T-150/bundle/contexto.md",
+      "linha": 5573,
+      "trecho": "2. varrer as entregas ja concluidas por `grep -i -F`, `grep -iF`, `-icF`, `-Fi` e afins, e listar"
+    },
+    {
+      "termo": "grep -i -F",
+      "arquivo": "research/tarefas/T-150/bundle/contexto.md",
+      "linha": 5573,
+      "trecho": "2. varrer as entregas ja concluidas por `grep -i -F`, `grep -iF`, `-icF`, `-Fi` e afins, e listar"
+    },
+    {
+      "termo": "grep[^\\n]*-(i[a-zA-Z]*F|F[a-zA-Z]*i)([^a-zA-Z]|$)",
+      "arquivo": "research/tarefas/T-150/bundle/contexto.md",
+      "linha": 5573,
+      "trecho": "2. varrer as entregas ja concluidas por `grep -i -F`, `grep -iF`, `-icF`, `-Fi` e afins, e listar"
+    },
+    {
+      "termo": "\\-icF",
+      "arquivo": "research/tarefas/T-150/bundle/contexto.md",
+      "linha": 5585,
+      "trecho": "1. `grep -icF` **nao** abortar quando reproduzido nesta maquina sobre os tres arquivos congelados"
+    },
+    {
+      "termo": "grep[^\\n]*-(i[a-zA-Z]*F|F[a-zA-Z]*i)([^a-zA-Z]|$)",
+      "arquivo": "research/tarefas/T-150/bundle/contexto.md",
+      "linha": 5585,
+      "trecho": "1. `grep -icF` **nao** abortar quando reproduzido nesta maquina sobre os tres arquivos congelados"
+    },
+    {
+      "termo": "grep -i -F",
+      "arquivo": "research/tarefas/T-150/bundle/contexto.md",
+      "linha": 5595,
+      "trecho": "Buscado com `rg` (nunca com `grep -i -F`, pelo motivo obvio):"
+    },
+    {
+      "termo": "\\-icF",
+      "arquivo": "research/tarefas/T-150/bundle/contexto.md",
+      "linha": 5601,
+      "trecho": "- `research/revisoes/`: nenhum parecer contra `T-120` cita `grep`, `-icF` ou \"zero ocorrencias\"."
+    },
+    {
+      "termo": "grep[^\\n]*-(i[a-zA-Z]*F|F[a-zA-Z]*i)([^a-zA-Z]|$)",
+      "arquivo": "research/tarefas/T-150/bundle/contexto.md",
+      "linha": 5601,
+      "trecho": "- `research/revisoes/`: nenhum parecer contra `T-120` cita `grep`, `-icF` ou \"zero ocorrencias\"."
+    },
+    {
+      "termo": "grep -i -F",
+      "arquivo": "research/tarefas/T-150/bundle/contexto.md",
+      "linha": 5714,
+      "trecho": "**O irmao deste defeito e `OP-598`** (`grep -i -F` aborta e devolve zero linhas com exit 0)."
+    },
+    {
+      "termo": "grep -i -F",
+      "arquivo": "research/tarefas/T-150/bundle/contexto.md",
+      "linha": 5767,
+      "trecho": "Buscado com `rg` (nunca `grep -i -F`, por `OP-598`):"
+    },
+    {
+      "termo": "\\-Fi",
+      "arquivo": "research/tarefas/T-150/bundle/instrucoes.md",
+      "linha": 45,
+      "trecho": "de flag que abortam, em TODA grafia — `-i -F`, `-iF`, `-Fi`, `-icF`, `-Fni`,"
+    },
+    {
+      "termo": "\\-icF",
+      "arquivo": "research/tarefas/T-150/bundle/instrucoes.md",
+      "linha": 45,
+      "trecho": "de flag que abortam, em TODA grafia — `-i -F`, `-iF`, `-Fi`, `-icF`, `-Fni`,"
+    },
+    {
+      "termo": "\\-iF",
+      "arquivo": "research/tarefas/T-150/bundle/instrucoes.md",
+      "linha": 45,
+      "trecho": "de flag que abortam, em TODA grafia — `-i -F`, `-iF`, `-Fi`, `-icF`, `-Fni`,"
+    },
+    {
+      "termo": "\\-icF",
+      "arquivo": "research/tarefas/T-150/bundle/instrucoes.md",
+      "linha": 806,
+      "trecho": "> $ grep -icF 'Perron' t1.txt       ; echo \"exit=$?\""
+    },
+    {
+      "termo": "grep[^\\n]*-(i[a-zA-Z]*F|F[a-zA-Z]*i)([^a-zA-Z]|$)",
+      "arquivo": "research/tarefas/T-150/bundle/instrucoes.md",
+      "linha": 806,
+      "trecho": "> $ grep -icF 'Perron' t1.txt       ; echo \"exit=$?\""
+    },
+    {
+      "termo": "\\-icF",
+      "arquivo": "research/tarefas/T-150/bundle/instrucoes.md",
+      "linha": 807,
+      "trecho": "> /usr/bin/bash: line 37: 36184 Aborted    grep -icF 'Perron' t1.txt"
+    },
+    {
+      "termo": "grep[^\\n]*-(i[a-zA-Z]*F|F[a-zA-Z]*i)([^a-zA-Z]|$)",
+      "arquivo": "research/tarefas/T-150/bundle/instrucoes.md",
+      "linha": 807,
+      "trecho": "> /usr/bin/bash: line 37: 36184 Aborted    grep -icF 'Perron' t1.txt"
+    },
+    {
+      "termo": "\\-Fi",
+      "arquivo": "research/tarefas/T-150/bundle/instrucoes.md",
+      "linha": 810,
+      "trecho": "> $ grep -Fi 'Perron' t1.txt        ; echo \"exit=$?\""
+    },
+    {
+      "termo": "grep[^\\n]*-(i[a-zA-Z]*F|F[a-zA-Z]*i)([^a-zA-Z]|$)",
+      "arquivo": "research/tarefas/T-150/bundle/instrucoes.md",
+      "linha": 810,
+      "trecho": "> $ grep -Fi 'Perron' t1.txt        ; echo \"exit=$?\""
+    },
+    {
+      "termo": "\\-Fi",
+      "arquivo": "research/tarefas/T-150/bundle/instrucoes.md",
+      "linha": 811,
+      "trecho": "> /usr/bin/bash: line 39: 36185 Aborted    grep -Fi 'Perron' t1.txt"
+    },
+    {
+      "termo": "grep[^\\n]*-(i[a-zA-Z]*F|F[a-zA-Z]*i)([^a-zA-Z]|$)",
+      "arquivo": "research/tarefas/T-150/bundle/instrucoes.md",
+      "linha": 811,
+      "trecho": "> /usr/bin/bash: line 39: 36185 Aborted    grep -Fi 'Perron' t1.txt"
+    },
+    {
+      "termo": "\\-iF",
+      "arquivo": "research/tarefas/T-150/bundle/prova-contexto.md",
+      "linha": 82,
+      "trecho": "| research/tarefas/T-NNN/bundle/instrucoes.md (108 arquivos sob 151 pastas T-NNN, medido por varredura recursiva) | EXCLUSAO EM BLOCO. Incorporado so `T-053/bundle/instrucoes.md`, unico hit da varredura de duplicata de OP-598 e unico registro historico do mesmo abort. A CONTAGEM das outras ocorrencias de `-iF` no acervo e trabalho da etapa 1 (item 2), feita com motor que nao aborta: o executor mede a POPULACAO por varredura, nao lendo os arquivos um a um, e por isso a serie nao precisa estar congelada. |"
+    },
+    {
+      "termo": "grep -i -F",
+      "arquivo": "research/tarefas/T-150/bundle/tarefa.md",
+      "linha": 16,
+      "trecho": "# T-150 — grep -i -F aborta (exit 134) neste ambiente e, sob pipe, devolve zero linhas com exit 0: toda afirmacao de ausencia…"
+    }
+  ],
+  "total_hits": 77,
+  "controle_positivo": null,
+  "conclusao": "77 ocorrencia(s) para as consultas declaradas em 51 arquivo(s)"
+}

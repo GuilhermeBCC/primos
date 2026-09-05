@@ -1,0 +1,6 @@
+{
+  "nome": "rg-harness",
+  "prog": "C:\\Users\\guilh\\AppData\\Local\\Packages\\Claude_pzs8sxrjxfjjc\\LocalCache\\Roaming\\Claude\\claude-code\\2.1.260\\claude.exe",
+  "versao": "ripgrep 14.1.1 (rev 83c373b274)",
+  "porque": "nao ha binario `rg` no PATH; o ripgrep que responde aqui e o embutido no executavel do Claude Code, despachado por ARGV0=rg. Rota FRAGIL: o caminho e versionado e some quando o harness atualizar"
+}

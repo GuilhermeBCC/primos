@@ -3,20 +3,20 @@ id: research.projecao.fila-zeladoria
 tipo_documento: operacao.fila
 estado_documental: ativo
 autoria: Guilherme Farias Lima
-criado_em: 2026-09-04
-atualizado_em: 2026-09-04
+criado_em: 2026-09-05
+atualizado_em: 2026-09-05
 ---
 
 # Fila de zeladoria
 
 > Projecao regeneravel por `node research/ferramentas/zeladoria.js fila`. Nao edite.
 
-**Abertas: 0.** Esta fila termina toda rodada em zero — ver
+**Abertas: 1.** Esta fila termina toda rodada em zero — ver
 [[research/governanca/papeis/zelador.md]].
 
 | item | alvo do conserto | titulo |
 |---|---|---|
-| — | — | *fila zerada* |
+| Z-051 | `research/testes/busca-literal.test.js` | research/testes/busca-literal.test.js nao tem caso que prenda a flag u de regexDe: revertendo so essa linha a suite fica 15/15, e o unico fixture \p{} da suite nao compila sob u |
 
 ## Fechadas: 50
 

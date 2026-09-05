@@ -12,7 +12,7 @@ atualizado_em: 2026-09-05
 **Gerado por** `node research/ferramentas/oportunidades.js fila`. Não editar à mão:
 divergência entre esta projeção e os documentos é defeito da projeção.
 
-Total: 613.
+Total: 614.
 
 A coluna **evidência** compara os digests de `medido_em` com os arquivos no disco de
 hoje: `ok` = intacta, `movida` = o que a oportunidade mediu mudou depois de ela ser
@@ -60,6 +60,7 @@ não aferível por declaração. `movida` bloqueia a triagem até alguém reler 
 | OP-613 | `defeito` | aberta | — | T-152 (proposta 5 do executor, confirmada por agente-3; mutante reexecutado por caminho proprio nesta rodada) | 2026-09-05 | [[research/oportunidades/OP-613-a-suite-de-12-casos-de-t-150-continua-no-disco-e-o-caso-zero]] |
 | OP-614 | `defeito` | aberta | — | T-152 (parecer de merito RC-T-152, agente-3, achado proprio) | 2026-09-05 | [[research/oportunidades/OP-614-a-correcao-emitida-por-auditargrep-deixa-de-ser-busca-litera]] |
 | OP-615 | `defeito` | aberta | — | T-152 (parecer de merito RC-T-152, agente-3, achado proprio) | 2026-09-05 | [[research/oportunidades/OP-615-a-guarda-motor-divergiu-e-unidirecional-e-a-rota-que-a-propr]] |
+| OP-616 | `defeito` | aberta | — | T-151, voltas 2 e 3 | 2026-09-05 | [[research/oportunidades/OP-616-conserto-de-uma-frase-pedido-por-parecer-trava-duas-voltas-o]] |
 
 ## Aceitas
 

@@ -16,23 +16,23 @@ atualizado_em: 2026-09-05
 
 ## Oportunidade
 
-<!-- uma frase falseável -->
+`rag-piloto.js` expoe uma unica funcao de indexacao, `indexar()` (linha 291), que regenera o indice inteiro; `indexar-corpus.js` de `T-151` herda o mesmo desenho. Nao existe caminho que reindexe apenas os arquivos cujo `sha256_arquivo` mudou — e o campo ja existe em cada chunk.
 
 ## Por que vale
 
-<!-- ganho concreto, e o que se perde ao não fazer -->
+Conferido por leitura das declaracoes de funcao de `research/ferramentas/rag-piloto.js`: as unicas rotinas de escrita do indice sao `indexar()` e `carregarIndice()`; nao ha `atualizar`, `incremental` nem comparacao de digest na escrita. Com o corpus de `T-151` custando **35,8 min de parede** para 18.624 chunks, um indice reconstruido do zero nasce desatualizado e ninguem o reconstroi. O que se perde ao nao fazer: o indice envelhece em silencio e a busca de precedencia passa a **negar precedencia que existe** — que e exatamente o defeito de `OP-591` que `OP-602` existe para consertar.
 
 ## Custo estimado
 
-<!-- ordem de grandeza, e o que a torna cara -->
+Baixo: o `sha256_arquivo` ja e gravado por chunk, entao a comparacao e uma leitura do meta antigo. O que a encarece e decidir o que fazer com chunks orfaos e com a renumeracao das postings do lexico invertido, que hoje indexa por posicao no array.
 
 ## Critério de morte
 
-<!-- obrigatório: a medição que faria a tarefa derivada falhar -->
+Falha se, depois do conserto, reindexar um repositorio com **1 arquivo alterado** custar mais que **5%** do tempo de um rebuild completo, ou se o indice incremental divergir do rebuild completo em qualquer chunk (comparacao por `sha256` do texto e por posicao no ranking de uma consulta fixa).
 
 ## Busca de duplicata
 
-<!-- o que foi buscado, e o que foi encontrado -->
+Proposta 3 da outbox de `T-151`, confirmada por `agente-2` em 2026-09-05. `OP-602` trata da **cobertura** do indice, nao da sua atualizacao — objeto distinto. Nao foi feita varredura da fila inteira de oportunidades abertas por este revisor; declarado como nao reconferido.
 
 ## Decisão
 

@@ -17,3 +17,4 @@ Append-only. Protocolo: `research/governanca/protocolos/historico-de-arquivo.md`
 | # | data | papel | origem | tipo_mudanca | motivo | digest_depois |
 |--:|------|-------|--------|--------------|--------|---------------|
 | 1 | 2026-09-05 | sistema | T-151 (proposta 5, confirmada por agente-2) | criacao | achado em T-151 (proposta 5, confirmada por agente-2): a vantagem do hibrido RAG+grep nunca foi medida sobre corpus cientifico, e o indice de 18.624 chunks agora permite medir | 93a191d8a86e |
+| 2 | 2026-09-05 | arquiteto | manual | correcao | corpo preenchido por agente-2 ao confirmar as propostas de T-151 (revisor-critico) | eb253e16fb99 |

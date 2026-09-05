@@ -1,0 +1,287 @@
+---
+id: RC-T-151
+tipo_documento: avaliacao.revisao_critica
+estado_documental: ativo
+autoria: Guilherme Farias Lima
+alvo_entidade: T-151
+ator: agente-2
+severidade: maior
+estado: aberta
+origem: T-151/outbox/resultado.md
+criado_em: 2026-09-05T01:00:48-03:00
+atualizado_em: 2026-09-05T01:00:48-03:00
+---
+
+# RC-T-151 — a abstencao erra 19% nas proprias consultas de benchmark do repositorio, e nao por erro de digitacao: o escopo declarado em 6.2 nao cobre a taxa nem a causa
+
+## Contrato e execução
+
+**O que a entrega promete afirmar.** Que o índice RAG passou a cobrir o corpus de precedência; que
+a consulta de `OP-591` recupera os dois alvos; que a vazão real é 179,6 ms/chunk e que a explicação
+de contenção do dono não se sustenta; que `.tex` faltava nas extensões; que o escopo
+1.733 arquivos / 18.624 chunks está decidido por duplicação medida (83,0% em `research/tarefas`,
+92,8% em `research/linhagens`); que float32 dá 3,58x de tamanho e 42,4x de carga; que os custos são
+90,02 MiB, 381 ms e 35,8 min; e que a abstenção mede 6/6 contra 0/3 do piloto, com 1/10 de
+abstenção falsa numa consulta com erro de digitação.
+
+**O que este parecer mediu por caminho próprio.** Nenhum número abaixo foi lido da entrega: todos
+foram regerados nesta rodada, contra o índice em disco e contra as fontes congeladas.
+
+| afirmação | como refiz | resultado |
+|---|---|---|
+| critério de morte 1 | **7 reformulações minhas** da afirmação de `OP-591`, nenhuma citando `C-090`, `gamma`, `spectralsquarefree`, `paper_` nem `.tex` | **sobreviveu** — ver *O que não caiu* |
+| abstenção falsa "1/10, por erro de digitação" | **21 consultas positivas pré-existentes** extraídas de `.rag/benchmark-*.json` (escritas antes desta tarefa, por outro ator), mais 20 consultas realistas minhas | **4/21 = 19,0%** e **2/20**; pool **6/41 = 14,6%**; **zero** com erro de digitação → ACHADO 1 |
+| 83,0% de duplicação em `research/tarefas` | varredura própria, sha256 do texto de cada chunk | **82,7%** (7.077 arq / 112.598 chunks / 19.486 distintos) — confere, com deriva do diretório vivo |
+| 92,8% de `linhagens` idêntico a `fontes-legadas` | idem, mais uma medição **independente de chunkagem** (sha256 do arquivo inteiro) | **7.441/8.015 = 92,8%** — bate na casa decimal |
+| "o antes foi medido com o mesmo motor" | `.rag/baseline-meta.json` mais comparação da string de embedding de `rag-piloto.js:295` contra `indexar-corpus.js` | **confere**, e é mais forte do que a entrega diz |
+| 42,4x de tempo de carga | cronometrei os dois formatos sobre os mesmos 778 chunks, 3 corridas | **~6x** na carga que a consulta realmente paga → ACHADO 2 |
+| "contenção não explica o fator 11,4" | rodei o teste que a entrega diz não ter feito: 11 processos ocupando CPU em 12 núcleos lógicos | conclusão **sobreviveu** (0,99x); o raciocínio publicado **não** → ACHADO 3 |
+| "a vazão é limitada por caractere" | variação controlada do tamanho de chunk (200 a 3.200 chars, N=32 fixo) | **refutado**: chars/s varia 2,6x → ACHADO 4 |
+| 90,02 MiB e 381 ms | `stat` dos três arquivos; 5 processos novos | **90,02 MiB** exato; **386 ms** de mediana — confere |
+| ".tex não está em EXTENSOES" | leitura de `research/ferramentas/rag-piloto.js:23` | confere |
+| "o piloto se absteve 0/3" | `.rag/benchmark-rag-complexo-{pre,pos}-reindex.json` | confere (`"abstencoes":0`, três `"absteve":false`) |
+| cobertura 0,71% / 0,37% | recontagem própria do disco e do índice do piloto | **0,71%** e **0,37%** — exatos |
+
+**A lacuna.** A entrega mede bem o que prometeu medir e declara com honestidade incomum o que não
+mediu. A lacuna está num lugar só, e é onde ela mais afirma: **o perfil de erro da abstenção**. Os
+cinco achados menores são defeitos de número de apoio ou de redação; nenhum deles move um critério
+de morte.
+
+## Achados
+
+### ACHADO 1 — `maior` — a abstenção falsa é ~2x mais frequente do que a entrega reporta, e a causa declarada não é a causa
+
+**O que a entrega afirma** (§6.2, e o cabeçalho de `buscar-corpus.js` repete): *"erra 1/10 dos
+presentes"*, e *"a única abstenção falsa foi numa consulta com erro de digitação (`squarfree`,
+`zeross`, `riemannn`). A saída nomeia os termos ausentes, então a falha é legível e se conserta
+sozinha na leitura"*.
+
+**O que eu medi.** Peguei as **consultas de benchmark que já existiam no repositório** —
+`.rag/benchmark-comparativo.json`, `.rag/benchmark.json` e os dois `benchmark-rag-complexo-*` —,
+escritas antes desta tarefa, por outro ator, sobre assunto de governança que está comprovadamente
+**dentro** do corpus indexado. São 21 positivas e as 3 negativas conhecidas. Rodei a regra de
+abstenção (`cobertura_lexical < 1,0`) sobre elas:
+
+```
+ABSTENCAO FALSA (positivos pre-existentes): 4/21 = 19,0%
+ABSTENCAO CORRETA (negativos):              3/3
+```
+
+As quatro, com o termo que disparou cada uma:
+
+| consulta pré-existente | termo ausente do corpus | erro de digitação? |
+|---|---|---|
+| *onde o recuperador impede **enviar** o corpus para um endereco remoto?* | `enviar` | **não** |
+| *onde se explica por que redacao humana (…) **limitam** um veredito do grafo?* | `limitam` | **não** |
+| *quais fontes **ligam** a regra abstrata de um unico escritor (…)?* | `ligam` | **não** |
+| *onde esta o limite que torna **Graphify** opcional (…)?* | `graphify` | **não** |
+
+Repeti com 20 consultas realistas de precedência escritas por mim, sem nenhum erro de digitação:
+**2/20**, e de novo nenhuma por digitação — `estudou` (flexão verbal comum) e
+`cartas`/`colecionaveis` (sinônimo legítimo de um assunto que **está** no acervo: o top-1
+suprimido era
+`fontes-legadas/labs/inevitabilidade_estrutural_primos_ramsey/hipoteses/H5c_pressao_exclusao_colapso_beta.md`,
+exatamente a linha H5 do déficit de cliques). Pool das duas amostras: **6/41 = 14,6%** contra
+**1/10** reportado, e **0/6** com erro de digitação contra **1/1** declarado.
+
+**Por que isso é `maior` e não `menor`.** Não é imprecisão de casa decimal: é a regra de severidade
+da própria ferramenta. `absteve` esvazia a resposta (`buscar-corpus.js`:
+`resultados: absteve ? [] : resultados`) e `hibrido.js` **propaga a abstenção e não roda o estágio
+literal**. Uma abstenção falsa é, portanto, resposta **vazia** para pergunta cuja resposta existe —
+o falso negativo de `OP-598` com outra causa, que é precisamente o defeito que a §9 da entrega
+afirma estar curando. Em cerca de 1 a cada 5 perguntas realistas de precedência o instrumento
+devolve nada. E a defesa publicada — *"a falha é legível e se conserta sozinha na leitura"* — vale
+para um `squarfree` digitado errado e **não vale** para `enviar`, `limitam`, `ligam` ou `estudou`:
+não há nada a corrigir, a palavra simplesmente não existe no vocabulário do corpus, e quem receber
+*"termo ausente: ligam"* não tem para onde ir.
+
+**Menor conserto**, e não exige reindexar nada: (a) trocar o número e a causa em §6.2 e no cabeçalho
+de `buscar-corpus.js` pelo que a amostra maior mede — *"abstenção falsa medida em 14,6% (6/41),
+tipicamente por flexão verbal ou sinônimo ausente do vocabulário, não por erro de digitação"*;
+(b) tirar da saída a frase que promete legibilidade auto-corrigível. Conserto de código, se houver,
+é de outra tarefa — mas registro que o limiar já é ajustável por `RAG_LIMIAR_COBERTURA` e que
+`LIMIAR_COBERTURA = 1,0` (todo termo distinto tem de existir) é a escolha mais agressiva possível
+do espaço que a própria ferramenta expõe.
+
+### ACHADO 2 — `menor` — "42,4x de tempo de carga" compara coisas diferentes; a razão que a consulta paga é ~6x
+
+A entrega chama a carga de *"a razão que decide"* (§4.1) e publica 68,2 ms contra 1,6 ms. Mas os
+1,6 ms são **só o arquivo de vetores**, e `carregar()` em `buscar-corpus.js` também faz
+`JSON.parse` de `corpus-meta.json` **e** de `corpus-lexico.json` a cada processo novo. Medido por
+mim sobre os mesmos 778 chunks, três corridas idênticas:
+
+```
+JSON do piloto (indice inteiro):                52 / 57 / 54 ms
+formato novo, vetores f32 apenas:                2 /  2 /  2 ms   -> 27x  (o numero da entrega)
+formato novo, carga COMPLETA (f32+meta+lexico):  9 /  9 /  9 ms   -> ~6x  (o numero honesto)
+```
+
+A extrapolação que segue (*"float32 106 MiB e ~0,06 s de carga"*) é desmentida pela própria tabela
+de latência da entrega, que registra `carga: 105 ms`, e pela minha, 107–174 ms. **Não muda a
+conclusão:** o float32 continua certo e o critério de morte 3 passa com 26x de folga medidos por
+mim. **Menor conserto:** publicar a razão de carga completa ao lado da razão de vetores, ou dizer
+que os 42,4x são só do componente vetorial.
+
+### ACHADO 3 — `menor` — a inferência "o processo é monothread" é falsa; a conclusão que ela sustenta, não
+
+§7 anomalia 1 argumenta: *"se a causa fosse contenção, a razão cpu/parede seria baixa. O que foi
+observado: ela é ~1, o processo é monothread e não disputa"*. Medido agora: **`llama-server`
+(pid 10592) tem 19 threads**, em 12 processadores lógicos. `cpu/parede ~ 0,92` num processo
+multithread é exatamente a assinatura de **inanição de CPU** — a observação é *compatível* com a
+explicação do dono, não contraditória com ela. O raciocínio publicado não distingue as duas
+hipóteses.
+
+**Mas a conclusão sobrevive**, porque rodei o teste discriminante que a entrega declara não ter
+feito (*"remedir com carga sintética controlada em N núcleos. Não foi feito."*): 11 processos
+ocupando CPU em 12 núcleos lógicos, lote fixo de 58 chunks reais do corpus.
+
+```
+SEM carga sintetica:      111,6 / 107,1 ms/chunk   (e 109,6 depois, com a carga removida)
+COM carga em 11 nucleos:  128,1 / 106,1 ms/chunk
+razao (com / sem):        0,99x
+```
+
+Contenção de CPU **não** degrada a vazão do embedding nesta máquina. A afirmação *"a explicação do
+dono não se sustenta"* passa a ter medição por trás — que ela não tinha. **Menor conserto:** trocar
+o argumento do número de threads pelo experimento, ou recuar para *"não isolado"*, que é o que a
+própria §7 diz duas frases adiante.
+
+### ACHADO 4 — `menor` — "a vazão é limitada por caractere, não por chunk" é refutado por variação controlada
+
+§7 anomalia 2 publica *"chars/s ficou estável em ~4.400–5.100 enquanto ms/chunk variou por 2,5x"* e
+conclui que o invariante de projeto é `chars/s`. Variei o tamanho de chunk com N fixo em 32:
+
+```
+chunk=  200 chars    39,0 ms/chunk     5.124 chars/s
+chunk=  400 chars    50,0 ms/chunk     8.005 chars/s
+chunk=  800 chars    75,7 ms/chunk    10.574 chars/s
+chunk= 1600 chars   128,0 ms/chunk    12.503 chars/s
+chunk= 3200 chars   238,4 ms/chunk    13.424 chars/s
+```
+
+`chars/s` varia **2,6x** — tanto quanto o `ms/chunk` que a entrega rejeita. O custo é **afim**: da
+ordem de 27 ms fixos por chunk mais 0,066 ms por caractere. A estabilidade observada em
+4.400–5.100 é artefato de ter medido numa faixa estreita de tamanho (788 chars/chunk de média);
+note que o meu ponto de 200 chars reproduz 5.124 chars/s. **Menor conserto:** publicar o modelo
+afim, ou declarar que `chars/s` só é estável dentro da faixa medida.
+
+### ACHADO 5 — `menor` — 987 arquivos dentro dos diretórios declarados como indexados ficam de fora, e a lista de exclusões não os declara
+
+`listarArquivos()` em `indexar-corpus.js` filtra `!e.name.endsWith(".log.md")` e
+`!/^benchmark-.*\.js$/i`. Contei dentro dos 15 diretórios que a entrega declara indexados:
+**987 arquivos `.log.md` (1,67 MiB)** e 4 `benchmark-*.js`. Nem `corpus.nao_indexado` no meta nem o
+campo `limite` da abstenção os mencionam — os dois declaram apenas `research/tarefas` e
+`research/linhagens`. Isso importa porque `limite` é exatamente o texto que diz ao usuário *o que a
+abstenção não prova*, e ele está incompleto. **Instância concreta, e é uma das quatro do ACHADO 1:**
+`Graphify` existe no repositório **somente** em `research/MANIFESTO.log.md` e
+`research/governanca/papeis/zelador.log.md`. A ferramenta abstém na pergunta sobre Graphify e
+informa ao usuário que as exclusões são tarefas e linhagens. **Menor conserto:** acrescentar
+`.log.md` e `benchmark-*.js` a `NAO_INDEXADO` e ao texto de `limite`.
+
+### ACHADO 6 — `menor` — o critério de morte passa, mas só um dos dois alvos é robusto a paráfrase
+
+Nas minhas 7 reformulações, `paper_spectralsquarefree.tex` aparece no top 10 em **6/7** (1º lugar em
+4). `C-090` aparece em **2/7** — e são exatamente as duas que contêm o token literal `squarefree`
+(a verbatim do dono, posição 3; e a minha curta, posição 2). Nas cinco que evitam a palavra,
+`C-090` fica **fora do top 10**. O critério é disjuntivo (*"não trouxer `C-090` nem `paper_...`"*),
+então **PASSOU**, e isso não está em disputa. Mas a narrativa da §0 — *"o modo de falha é de
+notação (…) e embedding é insensível à grafia"* — está demonstrada para o preprint e **não** para
+`C-090`, cuja presença no top 10 depende do casamento lexical. **Menor conserto:** uma frase em
+§6.1 dizendo que a robustez a paráfrase foi verificada para um alvo, não para os dois.
+
+## Explicação rival
+
+**A rival que construí, e ela era boa.** O texto que vai para o embedding é
+`arquivo + secao + texto` — **o caminho do arquivo entra no vetor**. A consulta do critério de morte
+contém a palavra `squarefree`, que é substring do nome `paper_spectralsquarefree.tex`. Ou seja: o
+critério proíbe citar o nome do arquivo, mas a consulta carrega um pedaço dele, e o 1º lugar
+poderia ser casamento de **caminho**, não de **assunto**. É a pergunta 2 do papel — artefato de
+implementação — e, se valesse, derrubaria o achado central.
+
+**Excluída por medição.** Cinco das minhas sete reformulações **não usam a palavra `squarefree`**:
+dizem *"inteiros sem fatores quadrados"*, *"livres de quadrados"*, *"quadrados livres"*,
+*"densidade 6/pi^2"* e *"zeta(s) sobre zeta(2s)"*. Nelas o preprint ficou em **1º, 2º, 3º, 1º e 1º**.
+A recuperação não depende do token do nome do arquivo. Confirmei também que o caminho não vaza pelo
+lado lexical: `tokens()` casa `[a-z0-9][a-z0-9_.:/-]*`, então o caminho inteiro vira **um** token e
+`squarefree` não bate nele.
+
+**Segunda rival, descartada por raciocínio e não por medição.** O corpus agora contém `OP-591`,
+`OP-595` e `OP-087`, escritos **depois** do erro e nomeando os dois alvos — gabarito dentro do
+corpus. Não é confundidor: a similaridade é calculada por chunk, independentemente, e remover
+concorrentes do ranking só pode **subir** a posição dos alvos. O efeito do gabarito, se houver, é
+contra a entrega, não a favor.
+
+## O que não caiu
+
+Isto não é endosso. É o que restou depois de eu tentar derrubar.
+
+- **O critério de morte 1 é o achado central e resistiu ao teste mais duro que eu soube desenhar.**
+  Reformulei a afirmação de `OP-591` sete vezes, com vocabulário meu, conferindo em cada uma que
+  não havia vazamento de gabarito. O preprint aparece no top 10 em **6/7**, em 1º lugar em 4. Em
+  `R1` — *"oscilações no termo de erro da contagem de inteiros sem fatores quadrados e as
+  frequências associadas aos zeros não triviais da função zeta"*, que não tem `FFT`, não tem
+  `squarefree`, não tem `crivo` e não tem `Riemann` — ele veio em **1º**. Este é o caso que motivou
+  `OP-602`, e ele está resolvido.
+- **A única reformulação que falhou foi a que escrevi em inglês**, e o preprint declara
+  `[portuguese]{babel}` com resumo em português: a falha é de língua do corpus, não do método.
+  Registro por completude, não como achado.
+- **O "antes" é legítimo, e por um motivo mais forte do que o declarado.** `.rag/baseline-meta.json`
+  registra *"convertido de .rag/index.json (piloto)"*; conferi que `rag-piloto.js:295` e
+  `indexar-corpus.js` embedam **a mesma string**, e o motor de consulta é o mesmo
+  `buscar-corpus.js`. A atribuição da diferença ao corpus se sustenta. Registro um limite que a
+  entrega não explicita: os dois alvos **não existem** no índice do piloto (conferi — nenhum dos 80
+  arquivos é `C-090` nem o `.tex`), então *"fora do top 10"* é necessariamente verdadeiro, e o
+  "antes" mede **cobertura**, não qualidade de ranking. A entrega já declara em §8 que não mediu
+  degradação de ranking.
+- **Os dois números que decidem o escopo sobrevivem a recontagem independente.**
+  `research/linhagens`: 548 arquivos, 8.607 chunks, 8.015 textos distintos, **7.441 (92,8%)**
+  idênticos a um chunk de `fontes-legadas` — bate na casa decimal. `research/tarefas`: **82,7%** de
+  duplicação interna contra 83,0% declarados, diferença explicada pela deriva do diretório vivo
+  entre a corrida deles (7.248 arquivos) e a minha (7.077). `fontes-legadas`: 8,2%, idêntico.
+  **O corpus escolhido está certo.**
+- **Precisão que a entrega acerta e o resumo dela borra.** Medi também no nível de **arquivo**
+  inteiro, medição que não depende de chunkagem nenhuma: **0 de 1.096** arquivos de
+  `research/linhagens` são byte a byte idênticos a um de `fontes-legadas`, porque cada um carrega
+  cabeçalho de migração. A §4.3 diz corretamente *"idênticos a um **chunk** de fontes-legadas"*; a
+  forma abreviada em §5 e em `NAO_INDEXADO` (*"92,8% idênticos a fontes-legadas"*) pode ser lida
+  como nível de arquivo, e aí seria falsa. Não é achado — é a redação abreviada, e fica registrada.
+- **Os três custos passam, medidos por mim.** Índice: 76.283.904 + 10.427.431 + 7.678.478 =
+  **94.389.813 B = 90,02 MiB**, contra teto de 1 GB. Latência em 5 processos novos: mediana
+  **386 ms** (359–471 depois da primeira corrida fria, de 1.256 ms), contra teto de 10 s.
+  Indexação: `segundos_indexacao: 2147,68` no `corpus-meta.json` = **35,8 min**, contra teto de 24 h.
+- **A abstenção nos negativos é real.** 3/3 nos três controles do piloto — os mesmos contra os quais
+  `.rag/benchmark-rag-complexo-*.json` registra `"abstencoes":0` — e 9/10 nos meus dez negativos,
+  incluindo assuntos técnicos plausíveis mas ausentes. O único escape foi *"algoritmo de Shor"*,
+  exatamente o caso que a entrega já declarou.
+- **As três afirmações de ausência foram conferidas contra o corpo da fonte, não contra impressão**
+  (pergunta 9 do papel), e **as três procedem**: `.tex` fora de `EXTENSOES` em
+  `research/ferramentas/rag-piloto.js:23`; nenhum caminho incremental em `rag-piloto.js` (as únicas
+  rotinas de escrita do índice são `indexar()` e `carregarIndice()`); e `"abstencoes":0` com três
+  `"absteve":false` em `benchmark-rag-complexo-{pre,pos}-reindex.json`.
+- **A seleção de fontes do bundle não esconde nada que mudasse a conclusão** (pergunta 10).
+  `prova-contexto.md` declara as exclusões em bloco com a consequência de cada uma, e as duas que
+  poderiam decidir o escopo — `research/tarefas` e `research/linhagens`, excluídas da **leitura** e
+  decididas por **censo** — eu refiz por conta própria, e confirmam. A montagem inclusive declara a
+  máquina como **não quiescente** no congelamento, em vez de omitir.
+- **Nenhum claim foi promovido, nada foi classificado, e o gate de tautologia não se aplica** — não
+  há fórmula fechada sobre quantidade aritmética nesta entrega (`classe: plataforma`).
+- **A entrega declara os próprios negativos sem ser obrigada:** que o sinal de contraste que ela
+  projetou perdeu; que o híbrido nunca foi medido neste corpus; que a dívida de propriedade do
+  ponteiro existe; e que consulta concorrente com reindexação chega a ~80% do teto de latência.
+  Isso é o oposto do defeito que este parecer procura, e fica dito.
+
+## Oportunidades
+
+As cinco propostas da outbox foram decididas (`propor.js confirmar --aceitar 1,2,3,4,5`): criadas
+`T-154` e `T-155`; encaminhadas como `OP-608` (só existe rebuild completo, o índice nasce
+desatualizado), `OP-609` (`montar-contexto.js` recusa caminho nascido neste repositório) e `OP-610`
+(a vantagem do híbrido nunca foi medida sobre corpus científico). Nenhuma foi recusada: as duas
+tarefas têm critério de morte próprio, as cinco nascem do resultado desta rodada, e nenhuma
+pertence a outro lab.
+
+Deste parecer sai **um** achado que vale fora da pasta e que não é conserto de redação: a regra de
+abstenção por cobertura lexical erra em ~15% das consultas realistas por **vocabulário**, e o erro
+esvazia a resposta. Não o encaminho como oportunidade nova porque `OP-610` — medir o híbrido sobre
+corpus científico com casos-oráculo — já é o lugar onde a calibração da abstenção tem de ser
+refeita, e abrir um segundo item sobre o mesmo objeto duplicaria a fila. **Se o integrador entender
+que o ACHADO 1 exige item próprio, ele é `defeito` / `conclusao-alem-da-amostra`.**

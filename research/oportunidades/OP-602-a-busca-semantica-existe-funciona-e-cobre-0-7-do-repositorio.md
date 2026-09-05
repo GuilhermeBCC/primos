@@ -5,7 +5,7 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: passivo-cientifico
-estado: aberta
+estado: em_tarefa
 origem: dono
 destino: tarefa
 papel_alvo: agente-cientifico
@@ -149,11 +149,35 @@ Buscado com `rg` (nunca `grep -i -F`, por `OP-598`):
 
 ### O que NAO se sustenta, e fica declarado
 
-- **Nao li os benchmarks.** `.rag/` tem cinco relatorios (`benchmark-comparativo`,
-  `benchmark-contexto-ponta-a-ponta`, `benchmark-rag-complexo` pre/pos-reindex e profundidade).
-  Eles podem ja conter a decisao de escopo, ou a medicao de que ampliar o corpus **piora** o
-  ranking. Ler os cinco e o primeiro trabalho da tarefa derivada, antes de indexar qualquer
-  coisa. Se algum deles ja mediu isso, esta oportunidade pode ser registro em vez de conserto.
+- **Li dois dos cinco benchmarks, e eles mudam o desenho — mas nao decidem o escopo.**
+  `.rag/benchmark-comparativo.md` (12 casos, 3 repeticoes) e
+  `.rag/benchmark-contexto-ponta-a-ponta.md` (6 tarefas, 13 fatos-oraculo, 3 repeticoes):
+
+  | | grep guiado | RAG local | RAG + grep |
+  |---|--:|--:|--:|
+  | hit@1 ao LOCALIZAR arquivo | 0,333 | **0,667** | — |
+  | MRR@6 | 0,538 | **0,788** | — |
+  | tarefas respondiveis ponta a ponta | **6/6** | 1/6 | **6/6** |
+  | fatos-oraculo presentes | **13/13** | 4/13 (30,8%) | **13/13** |
+  | bytes medianos entregues | 798 | 8.845 | 3.877 |
+
+  **Leitura:** o RAG e melhor em **localizar** (que arquivo?) e pior em **extrair** (qual o
+  fato?). O metodo que vence entre os nove testados e o **hibrido `RAG + grep local`**, que
+  iguala o grep em exatidao gastando 4 chamadas.
+
+  **Consequencia para esta oportunidade, e ela e uma correcao:** busca literal confiavel e busca
+  semantica **nao sao alternativas** — o melhor metodo medido usa as duas. Entao o conserto de
+  `OP-598` (literal) e o desta (semantica) sao **um sistema so**, e faze-los separados sem que
+  um chame o outro repete o desenho que os benchmarks ja mostraram ser inferior.
+
+  **O que os benchmarks NAO decidem, e por isso esta oportunidade continua de pe:** o limite
+  declarado por eles proprios e *"casos cobrem governanca e ferramentas, **nao bundles
+  cientificos**"*. Nenhum dos dois testou precedencia sobre o corpus de claims — que e
+  exatamente o caso que falhou hoje. Eles mediram o RAG dentro dos 0,7% que ele indexa.
+- **Nao li os outros tres** (`benchmark-rag-complexo` pre-reindex, pos-reindex e profundidade).
+  Eles tratam de reindexacao e profundidade de recuperacao, e podem conter medicao de como o
+  ranking degrada com corpus maior — que e o risco central desta proposta. Continuam sendo o
+  primeiro trabalho da tarefa derivada.
 - **Nao medi qualidade, so cobertura.** Que o embedding ache o preprint e **hipotese minha**,
   sustentada pelo 0,6956 vs 0,3404 de `T-140` — que foi medido noutro contexto, com trechos
   curtos, e nao sobre LaTeX matematico. O criterio de morte 1 existe exatamente para falsear
@@ -168,5 +192,7 @@ Buscado com `rg` (nunca `grep -i -F`, por `OP-598`):
   ou nao `research/linhagens` (1.096) e decisao com dado que eu nao tenho.
 
 ## Decisão
+
+**Aceita pelo planejador em 2026-09-04.** Encaminhada para `T-151`.
 
 <!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->

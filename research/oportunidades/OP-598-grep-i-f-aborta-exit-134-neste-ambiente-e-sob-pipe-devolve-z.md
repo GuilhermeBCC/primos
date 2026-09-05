@@ -5,7 +5,7 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: divergencia-nao-comparada
-estado: aberta
+estado: em_tarefa
 origem: T-148 (fechamento do degrau de merito, agente-3)
 papel_alvo: revisor-critico
 criado_em: 2026-09-04
@@ -127,5 +127,7 @@ deve le-los junto:
 Nenhuma oportunidade aberta ou encerrada cobre o abort de `-i -F`. **Nao ha duplicata.**
 
 ## Decisão
+
+**Aceita pelo planejador em 2026-09-04.** Encaminhada para `T-150`.
 
 <!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->

@@ -21,16 +21,41 @@
 // so na direcao oposta: a resposta **nao** precisa ser dizivel, ou a busca de precedencia
 // vira uma maquina de produzir seis falsos positivos plausiveis por pergunta.
 //
-// A REGRA DE ABSTENCAO E POR CONTRASTE, NAO POR LIMIAR ABSOLUTO, e a razao e medida: o
-// cosseno maximo cresce com o tamanho do corpus (maximo de mais amostras) e varia com o
-// comprimento e o vocabulario da consulta. Um limiar fixo calibrado em 778 chunks nao
-// sobrevive a 27.231. O contraste compara o topo com o PROPRIO fundo daquela consulta:
+// A REGRA DE ABSTENCAO SAIU DA MEDICAO, E O SINAL QUE EU TINHA PROJETADO PERDEU.
 //
-//     contraste = (sim_top1 - sim_mediana) / (sim_p99 - sim_mediana)
+// O desenho original era abstencao por CONTRASTE semantico —
+// `(sim_top1 - sim_mediana) / (sim_p99 - sim_mediana)` — sob a hipotese de que assunto
+// presente tem topo destacado do proprio fundo e assunto ausente nao tem. **Foi medido em
+// 20 controles e NAO SEPARA:** no indice de 18.624 chunks, contraste dos negativos
+// [1,690 .. 2,058] e dos positivos [1,744 .. 2,788] se sobrepoem quase inteiramente; no
+// indice `baseline` de 778 chunks a inversao chega a ser sistematica (o assunto AUSENTE deu
+// contraste 1,63 contra 1,54 do presente). Cosseno absoluto tambem inverteu. Os cinco sinais
+// candidatos continuam publicados em `sinais_candidatos` para quem quiser recalibrar, mas
+// nenhum deles governa a decisao.
 //
-// Consulta cujo assunto esta no corpus tem um topo que se destaca do proprio p99; consulta
-// cujo assunto nao esta tem topo colado no p99, porque nao ha nada de especial la. O limiar
-// e CALIBRADO no corpus final e publicado junto do indice, nunca importado de outra medicao.
+// O QUE SEPARA, MEDIDO: `cobertura_lexical` — a fracao dos termos distintos da consulta que
+// existem em ALGUM lugar do corpus. Em 20 controles (10 com assunto presente, incluindo 5
+// parafrases deliberadas em vocabulario deslocado; 10 com assunto ausente):
+//
+//     acerta  9/10 dos ausentes   (abstem corretamente)
+//     erra    1/10 dos presentes  (abstencao FALSA)
+//
+// E O ERRO NAO E ALEATORIO — ele cai exatamente onde eu previ que cairia, e isso fica
+// escrito porque quem for recalibrar precisa saber:
+//   - a UNICA abstencao falsa foi numa consulta com ERRO DE DIGITACAO
+//     ("squarfree", "zeross", "riemannn"). A saida NOMEIA os termos ausentes, entao a falha
+//     e legivel e se conserta sozinha na leitura — ao contrario do zero silencioso do grep
+//     que OP-598 mediu, que nao dizia nada;
+//   - o UNICO ausente nao capturado foi "algoritmo de Shor para fatoracao em computador
+//     quantico", cujos tokens todos existem espalhados neste acervo (ha material de RH
+//     quantica). Cobertura lexical mede VOCABULARIO, nao ASSUNTO, e essa e a sua fraqueza
+//     estrutural, nao um caso azarado.
+//
+// LIMITE DECLARADO: 20 controles e amostra pequena, escolhida por mim, e a regra penaliza
+// parafrase — que e justamente a capacidade pela qual a busca semantica existe. Ela e
+// defensavel porque a abstencao aqui e LEGIVEL (diz quais termos faltaram) e reversivel
+// (`RAG_LIMIAR_COBERTURA=0` desliga). Nao e defensavel como prova de ausencia, e a saida
+// diz isso em `limite`.
 
 const fs = require("node:fs");
 const path = require("node:path");
@@ -43,10 +68,24 @@ const OLLAMA_URL = process.env.RAG_OLLAMA_URL || "http://127.0.0.1:11434";
 const RRF_K = 60;
 const DIMENSOES = 1024;
 
-// Calibrados em T-151 sobre o corpus de 27.231 chunks; ver `tabelas/calibracao-abstencao.json`.
-// Sobrescreviveis por ambiente para que uma recalibracao nao exija editar codigo.
+// Calibrados em T-151 sobre o corpus final; ver `tabelas/calibracao-abstencao.json`.
+// Sobrescreviveis por ambiente para que recalibrar nao exija editar codigo.
+//
+// O EIXO LEXICAL DA ABSTENCAO E RARIDADE, NAO PONTUACAO. A primeira versao usava
+// `bm25_max <= 0`, e ela NUNCA se absteria: em consulta escrita em portugues quase todo
+// token casa com alguma coisa ("decisao", "papel", "como", "onde"), entao `bm25_max` e
+// sempre positivo e o veto lexical anularia a abstencao em 100% dos casos. O que distingue
+// "o assunto esta no corpus" de "nao esta" nao e SE algum termo casou, e se casou algum
+// termo DISCRIMINANTE. `oraculo-quantico` nao casa nada raro; `squarefree` casa.
+// Medida de raridade: idf do termo casado mais raro da consulta.
+// Operativo: abstem quando algum termo distinto da consulta nao existe no corpus.
+// Calibrado em 20 controles (ver `tabelas/calibracao-abstencao.json` e secao 6.2 do
+// resultado). `RAG_LIMIAR_COBERTURA=0` desliga a abstencao.
+const LIMIAR_COBERTURA = Number(process.env.RAG_LIMIAR_COBERTURA ?? 1.0);
+// Mantidos e publicados para recalibracao; NAO governam a decisao, porque foram medidos e
+// nao separam. Ver o cabecalho.
 const LIMIAR_CONTRASTE = Number(process.env.RAG_LIMIAR_CONTRASTE || 1.35);
-const LIMIAR_LEXICAL = Number(process.env.RAG_LIMIAR_LEXICAL || 0);
+const LIMIAR_IDF = Number(process.env.RAG_LIMIAR_IDF || 6.0);
 
 let cache = null;
 function carregar(prefixo = "corpus") {
@@ -117,11 +156,14 @@ function bm25(lexico, meta, consultaTokens) {
   const N = lexico.documentos;
   const media = lexico.media_termos || 1;
   const score = new Map();
+  const casados = [];
+  const ausentes = [];
   for (const termo of new Set(consultaTokens)) {
     const posting = lexico.postings[termo];
-    if (!posting) continue;
     const df = lexico.df[termo] || 0;
     const idf = Math.log(1 + (N - df + 0.5) / (df + 0.5));
+    if (!posting) { ausentes.push(termo); continue; }
+    casados.push({ termo, df, idf });
     for (const par of posting.split(" ")) {
       const corte = par.indexOf(":");
       const doc = Number(par.slice(0, corte));
@@ -131,7 +173,20 @@ function bm25(lexico, meta, consultaTokens) {
       score.set(doc, (score.get(doc) || 0) + idf * (tf * (k1 + 1)) / norm);
     }
   }
-  return score;
+  casados.sort((a, b2) => b2.idf - a.idf);
+  const totalDistintos = new Set(consultaTokens).size || 1;
+  return {
+    score,
+    casados,
+    ausentes,
+    idfMaxCasado: casados.length ? casados[0].idf : 0,
+    // Fracao dos termos distintos da consulta que existem em ALGUM lugar do corpus.
+    // Sinal candidato de abstencao, publicado sempre e usado so se a calibracao mostrar
+    // que separa. CUIDADO REGISTRADO: cobertura lexical baixa e AMBIGUA — pode significar
+    // "assunto ausente" ou "parafrase legitima", que e exatamente a capacidade que a busca
+    // semantica existe para ter. Usa-la como veto forte mataria o caso de uso.
+    coberturaLexical: casados.length / totalDistintos,
+  };
 }
 
 function percentil(ordenado, p) {
@@ -159,7 +214,7 @@ async function buscar({ consulta, top = 10, prefixo = "corpus", explicar = false
   const consultaTokens = piloto.tokens(consulta);
   const consultaIds = new Set(piloto.idsEm(consulta));
   const tB = Date.now();
-  const lex = bm25(lexico, meta, consultaTokens);
+  const { score: lex, casados, ausentes, idfMaxCasado, coberturaLexical } = bm25(lexico, meta, consultaTokens);
   const tBm = Date.now() - tB;
 
   // --- estatisticas da abstencao, ANTES de qualquer corte ---
@@ -167,11 +222,30 @@ async function buscar({ consulta, top = 10, prefixo = "corpus", explicar = false
   const simTop = ordenadas[ordenadas.length - 1];
   const simMediana = percentil(ordenadas, 0.5);
   const simP99 = percentil(ordenadas, 0.99);
+  const simP999 = percentil(ordenadas, 0.999);
+  const simTop20 = ordenadas[Math.max(0, ordenadas.length - 20)];
   const denom = simP99 - simMediana;
   const contraste = denom > 0 ? (simTop - simMediana) / denom : 0;
+  // Sinais candidatos adicionais, publicados sempre e escolhidos pela calibracao, nunca
+  // pela intuicao. Motivo registrado: nos dois primeiros pontos medidos (indice `baseline`),
+  // o CONTRASTE foi MAIOR para o assunto AUSENTE (1,63) que para o presente (1,54), e o
+  // cosseno absoluto tambem inverteu (0,606 ausente contra 0,540 presente). Um so sinal nao
+  // basta, e escolher o limiar depois de ver o resultado seria o vicio que §0.4 do papel
+  // proibe — por isso os sinais sao fixados aqui e o corte sai da separacao medida.
+  const massa = (limiar) => { let n = 0; for (let i = 0; i < nChunks; i += 1) if (sims[i] >= limiar) n += 1; return n; };
+  const sinais = {
+    // quao acima do proprio corpo da distribuicao esta o topo
+    contraste,
+    // o topo se destaca do 0,1% melhor, ou esta empatado com ele?
+    margem_p999: simTop - simP999,
+    // assunto presente costuma ter um GRUPO de trechos parecidos, nao um vencedor solitario
+    massa_p99: (simTop20 - simMediana) / (denom > 0 ? denom : 1),
+    n_acima_0_55: massa(0.55),
+    n_acima_0_60: massa(0.60),
+  };
   let lexMax = 0;
   for (const v of lex.values()) if (v > lexMax) lexMax = v;
-  const absteve = contraste < LIMIAR_CONTRASTE && lexMax <= LIMIAR_LEXICAL;
+  const absteve = coberturaLexical < LIMIAR_COBERTURA;
 
   // --- fusao RRF, mesma receita do piloto ---
   const ordemSem = Array.from({ length: nChunks }, (_, i) => i).sort((a, b) => sims[b] - sims[a]);
@@ -210,20 +284,39 @@ async function buscar({ consulta, top = 10, prefixo = "corpus", explicar = false
     corpus: { arquivos: meta.arquivos, chunks: meta.chunks },
     absteve,
     abstencao: {
-      regra: "contraste < LIMIAR_CONTRASTE E bm25_max <= LIMIAR_LEXICAL",
+      regra: "cobertura_lexical < LIMIAR_COBERTURA (algum termo da consulta nao existe no corpus)",
+      limiar_cobertura: LIMIAR_COBERTURA,
+      acerto_medido: "20 controles: abstem 9/10 dos ausentes; abstencao falsa em 1/10 dos presentes (consulta com erro de digitacao)",
+      sinais_nao_operativos: "contraste, margem_p999, massa_p99, n_acima_* e idf_max foram medidos e NAO separam; ficam publicados so para recalibracao",
       contraste: Number(contraste.toFixed(4)),
       limiar_contraste: LIMIAR_CONTRASTE,
+      idf_max_casado: Number(idfMaxCasado.toFixed(3)),
+      limiar_idf: LIMIAR_IDF,
+      termo_mais_raro_casado: casados.length ? casados[0].termo : null,
+      termos_ausentes_do_corpus: ausentes,
+      cobertura_lexical: Number(coberturaLexical.toFixed(4)),
       bm25_max: Number(lexMax.toFixed(3)),
-      limiar_lexical: LIMIAR_LEXICAL,
       sim_top1: Number(simTop.toFixed(4)),
       sim_mediana: Number(simMediana.toFixed(4)),
       sim_p99: Number(simP99.toFixed(4)),
+      sim_p999: Number(simP999.toFixed(4)),
+      sinais_candidatos: {
+        contraste: Number(sinais.contraste.toFixed(4)),
+        margem_p999: Number(sinais.margem_p999.toFixed(4)),
+        massa_p99: Number(sinais.massa_p99.toFixed(4)),
+        n_acima_0_55: sinais.n_acima_0_55,
+        n_acima_0_60: sinais.n_acima_0_60,
+      },
     },
     latencia_ms: { carga: tCarga, embedding: tEmbed, similaridade: tSim, bm25: tBm, total: Date.now() - t0 },
     top,
     resultados: absteve ? [] : resultados,
     limite: absteve
-      ? "ABSTENCAO: nenhum trecho do corpus se destaca do proprio fundo para esta consulta. Isso NAO prova ausencia — prova que este indice, neste corpus, nao tem candidato. Confira na fonte."
+      ? "ABSTENCAO: ha termo(s) da consulta que nao existem em lugar nenhum do corpus indexado (listados em "
+        + "abstencao.termos_ausentes_do_corpus). Isso NAO prova ausencia no repositorio, por tres motivos declarados: "
+        + "(a) o corpus indexado exclui research/tarefas e research/linhagens por duplicacao medida; "
+        + "(b) a regra mede VOCABULARIO, nao assunto, e erra por abstencao falsa em ~1/10 dos casos presentes, tipicamente por erro de digitacao; "
+        + "(c) parafrase legitima pode disparar abstencao. Confira os termos listados, e para afirmar ausencia use busca-literal.js com atestado de zero."
       : "ponteiros candidatos; confirme cada resultado na fonte antes de sustentar afirmacao",
   };
   if (explicar) saida.candidatos_suprimidos = absteve ? resultados : undefined;

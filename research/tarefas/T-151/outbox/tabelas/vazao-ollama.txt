@@ -1,0 +1,32 @@
+# Vazao do Ollama nesta maquina — T-151, 2026-09-05
+#
+# Gerado por: script de amostragem descrito em resultado.md secao 2. Chunks REAIS do corpus
+# de precedencia, produzidos por `criarChunks` de research/ferramentas/rag-piloto.js (nao
+# texto sintetico), para que a distribuicao de tamanho seja a que o indexador ve.
+#
+# amostra: 60 arquivos (cada k-esimo da lista ordenada do escopo OP-602)
+#          584 chunks, 460.471 caracteres, 788 chars/chunk medio
+# modelo:  qwen3-embedding:0.6b (595,78M parametros, Q8_0, embedding_length 1024)
+# servidor: Ollama local, http://127.0.0.1:11434, /api/embed, truncate:false
+# aquecimento: 4 chunks em 4.919 ms — DESCARTADO da media
+#
+# ESTADO DA MAQUINA (secao 5 do papel, OP-440): 12 processadores logicos, 24,3 GB RAM.
+#   carga de CPU 48% antes / 6% depois; 12,3 GB livres de 24,3 GB.
+#   NAO QUIESCENTE: `underlords` (jogo, 1,2 GB WS) e Chrome ativos.
+#   llama-server acumulou 268,1 s de CPU em ~292 s de parede -> cpu/parede = 0,92,
+#   isto e, ~1 nucleo de 12. Contencao em 12 nucleos NAO explica um fator 11.
+
+batch   parede_s   ms_por_chunk   chunks_por_s   chars_por_s
+16        104.88          179.6           5.57          4391
+32         92.48          158.3           6.32          4979
+64         89.60          153.4           6.52          5139
+
+# COMPARACAO COM OP-602: a oportunidade mediu 2.048 ms/chunk com subagentes rodando e
+# declarou o numero "teto pessimista, provavelmente por fator grande". Ele e:
+#   179,6 ms/chunk no MESMO batch (16, o que rag-piloto.js usa) = 11,4x mais rapido.
+#
+# RESSALVA QUE CORTA A FAVOR DO PESSIMISMO: durante a indexacao REAL do corpus completo a
+# taxa observada ficou entre 165 e 283 ms/chunk, acima dos 153-180 desta amostra, porque o
+# corpus completo tem chunks maiores (.tex e fontes-legadas tem linhas longas que enchem o
+# teto de 3.200 caracteres de MAX_CARACTERES_EMBEDDING). A VAZAO E LIMITADA POR CARACTERE,
+# NAO POR CHUNK: chars/s e o invariante, ms/chunk nao e.

@@ -1,0 +1,30 @@
+# Contestacao do argumento (a) de OP-602 — "float32 binario em vez de float em JSON"
+# T-151, 2026-09-05. Medido sobre os MESMOS 778 chunks reais de .rag/index.json.
+#
+# Metodo: readFileSync + JSON.parse cronometrados por process.hrtime, mediana de 3 corridas
+# para o JSON e de 5 para o binario. Os mesmos vetores foram normalizados (L2) e gravados
+# como Float32Array cru; a leitura binaria e readFileSync + view sobre o mesmo buffer.
+
+                          JSON (hoje)   float32 binario   razao
+bytes por chunk (vetor)         12741              4096   3.11x
+bytes por chunk (arquivo)       14667              4096   3.58x
+tempo de carga (ms)              68.2               1.6   42.4x
+  readFileSync                   26.0               1.6
+  JSON.parse                     42.1                 -
+
+# O embedding ocupa 9.912.563 B de 11.411.056 B do index.json = 86,9% do arquivo.
+#
+# EXTRAPOLACAO LINEAR para 18.624 chunks (o corpus escolhido em T-151):
+#   JSON   : 260 MiB, carga ~1,6 s
+#   float32:  73 MiB, carga ~0,04 s
+# A extrapolacao e OTIMISTA PARA O JSON: JSON.parse degrada com pressao de heap; o float32
+# nao. O numero medido do indice real esta em tamanho-do-indice.txt.
+#
+# CUSTO DE PRECISAO f64 -> f32, medido em 200 chunks x 1024 dimensoes:
+#   erro maximo  7.44e-9
+#   erro medio   5.15e-10
+# Sobre cossenos de ordem 0,5 isso e ~1,5e-8 relativo: irrelevante para ordenar ranking.
+#
+# LEITURA: o dono citou 3,5x (tamanho) e acertou — 3,58x. Mas a razao que decide o criterio
+# de morte 3 e a de CARGA, 42,4x, porque carregarIndice() faz JSON.parse do arquivo inteiro
+# A CADA CONSULTA. Essa razao nao estava no argumento dele.

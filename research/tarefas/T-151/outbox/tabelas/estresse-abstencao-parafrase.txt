@@ -1,0 +1,19 @@
+grupo      caso                       cobLex  contraste  margem999   n55  idf_max  top1
+parafrase  ingles-riemann                 1     1.7014     0.0815  1113    8.916  artigos/08_piso_dispersao/preprint_dispersion_floor.tex
+parafrase  sinonimo-espectral             1     1.7453     0.0568  3173     6.97  fontes-legadas/brain/concluidas/padroes_nao_lineares/resul
+parafrase  ingles-governanca              1     1.8586     0.0806     5    9.427  artigos/_outros-do-legado/labs/curvas_elipticas_schoof/art
+parafrase  coloquial                      1     1.4524     0.0336     0    8.916  research/governanca/papeis/revisor-critico.md
+parafrase  com-erro-de-digitacao     0.5714     1.8793     0.0789  2783    6.263  (nenhum)
+           ausentes: ["squarfree","zeross","riemannn"]
+negativo   quimica                      0.4     1.7489     0.0469     0     5.62  (nenhum)
+           ausentes: ["reacao","williamson","eteres"]
+negativo   juridico                     0.5     1.8714      0.036   322    7.581  (nenhum)
+           ausentes: ["usucapiao","extraordinario","brasileiro"]
+negativo   plausivel-mas-ausente        0.8     1.7614     0.0514   496    8.579  (nenhum)
+           ausentes: ["collatz"]
+negativo   plausivel-mas-ausente-2        1     2.1109     0.1357   479    9.427  fontes-legadas/brain/pesquisas/teoria_rh/rh_quantum_primor
+
+cobertura_lexical PARAFRASES (deveriam NAO abster): [1,1,1,1,0.5714]
+cobertura_lexical NEGATIVOS  (deveriam abster)    : [0.4,0.5,0.8,1]
+regra "abster se cobLex < 1" erraria em 1 de 5 parafrases (falsa abstencao)
+regra "abster se cobLex < 1" acertaria em 3 de 4 negativos

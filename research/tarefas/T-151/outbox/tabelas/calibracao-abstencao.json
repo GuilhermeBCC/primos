@@ -1,0 +1,399 @@
+{
+  "consulta_morte": "picos da FFT do erro do crivo squarefree em metade dos zeros de Riemann",
+  "vazamento_conferido": [
+    "c-090",
+    "c090",
+    "gamma/2",
+    "gamma_n",
+    "spectralsquarefree",
+    ".tex",
+    "paper_"
+  ],
+  "negativos": [
+    {
+      "id": "decisao-inexistente",
+      "grupo": "negativo",
+      "contraste": 1.9804,
+      "sinais": {
+        "contraste": 1.9804,
+        "margem_p999": 0.026,
+        "massa_p99": 1.819,
+        "n_acima_0_55": 70,
+        "n_acima_0_60": 52
+      },
+      "cobertura_lexical": 0.6667,
+      "idf_max_casado": 2.838,
+      "termo_mais_raro": "onde",
+      "ausentes": [
+        "dec-999"
+      ],
+      "sim_top1": 0.6441,
+      "sim_p99": 0.486,
+      "absteve": true,
+      "latencia_ms": {
+        "carga": 108,
+        "embedding": 266,
+        "similaridade": 22,
+        "bm25": 0,
+        "total": 422
+      },
+      "top3": []
+    },
+    {
+      "id": "comando-inexistente",
+      "grupo": "negativo",
+      "contraste": 1.9523,
+      "sinais": {
+        "contraste": 1.9523,
+        "margem_p999": 0.1017,
+        "massa_p99": 1.3593,
+        "n_acima_0_55": 134,
+        "n_acima_0_60": 20
+      },
+      "cobertura_lexical": 0.75,
+      "idf_max_casado": 5.024,
+      "termo_mais_raro": "run",
+      "ausentes": [
+        "research:telepatia"
+      ],
+      "sim_top1": 0.7034,
+      "sim_p99": 0.5401,
+      "absteve": true,
+      "latencia_ms": {
+        "carga": 0,
+        "embedding": 226,
+        "similaridade": 20,
+        "bm25": 0,
+        "total": 263
+      },
+      "top3": []
+    },
+    {
+      "id": "papel-inexistente",
+      "grupo": "negativo",
+      "contraste": 1.9156,
+      "sinais": {
+        "contraste": 1.9156,
+        "margem_p999": 0.0642,
+        "massa_p99": 1.3266,
+        "n_acima_0_55": 0,
+        "n_acima_0_60": 0
+      },
+      "cobertura_lexical": 0.8,
+      "idf_max_casado": 7.96,
+      "termo_mais_raro": "atribuicoes",
+      "ausentes": [
+        "oraculo-quantico"
+      ],
+      "sim_top1": 0.4785,
+      "sim_p99": 0.3787,
+      "absteve": true,
+      "latencia_ms": {
+        "carga": 0,
+        "embedding": 241,
+        "similaridade": 20,
+        "bm25": 2,
+        "total": 280
+      },
+      "top3": []
+    },
+    {
+      "id": "assunto-alheio-culinaria",
+      "grupo": "negativo",
+      "contraste": 1.901,
+      "sinais": {
+        "contraste": 1.901,
+        "margem_p999": 0.0449,
+        "massa_p99": 1.4546,
+        "n_acima_0_55": 0,
+        "n_acima_0_60": 0
+      },
+      "cobertura_lexical": 0.5,
+      "idf_max_casado": 6.97,
+      "termo_mais_raro": "proporcao",
+      "ausentes": [
+        "fermento",
+        "farinha",
+        "pizza",
+        "napolitana"
+      ],
+      "sim_top1": 0.3707,
+      "sim_p99": 0.28,
+      "absteve": true,
+      "latencia_ms": {
+        "carga": 0,
+        "embedding": 154,
+        "similaridade": 21,
+        "bm25": 0,
+        "total": 190
+      },
+      "top3": []
+    },
+    {
+      "id": "assunto-alheio-futebol",
+      "grupo": "negativo",
+      "contraste": 1.6902,
+      "sinais": {
+        "contraste": 1.6902,
+        "margem_p999": 0.0335,
+        "massa_p99": 1.3474,
+        "n_acima_0_55": 0,
+        "n_acima_0_60": 0
+      },
+      "cobertura_lexical": 0.8571,
+      "idf_max_casado": 8.579,
+      "termo_mais_raro": "gol",
+      "ausentes": [
+        "copa"
+      ],
+      "sim_top1": 0.2625,
+      "sim_p99": 0.1951,
+      "absteve": true,
+      "latencia_ms": {
+        "carga": 0,
+        "embedding": 152,
+        "similaridade": 23,
+        "bm25": 0,
+        "total": 188
+      },
+      "top3": []
+    },
+    {
+      "id": "tecnico-mas-ausente",
+      "grupo": "negativo",
+      "contraste": 2.058,
+      "sinais": {
+        "contraste": 2.058,
+        "margem_p999": 0.0824,
+        "massa_p99": 1.4444,
+        "n_acima_0_55": 38,
+        "n_acima_0_60": 3
+      },
+      "cobertura_lexical": 0.8333,
+      "idf_max_casado": 7.091,
+      "termo_mais_raro": "atencao",
+      "ausentes": [
+        "transformers"
+      ],
+      "sim_top1": 0.6476,
+      "sim_p99": 0.5056,
+      "absteve": true,
+      "latencia_ms": {
+        "carga": 0,
+        "embedding": 144,
+        "similaridade": 31,
+        "bm25": 0,
+        "total": 188
+      },
+      "top3": []
+    }
+  ],
+  "positivos": [
+    {
+      "id": "morte-1",
+      "grupo": "positivo",
+      "contraste": 1.7437,
+      "sinais": {
+        "contraste": 1.7437,
+        "margem_p999": 0.0806,
+        "massa_p99": 1.3268,
+        "n_acima_0_55": 3095,
+        "n_acima_0_60": 1064
+      },
+      "cobertura_lexical": 1,
+      "idf_max_casado": 6.263,
+      "termo_mais_raro": "fft",
+      "ausentes": [],
+      "sim_top1": 0.801,
+      "sim_p99": 0.6573,
+      "absteve": false,
+      "latencia_ms": {
+        "carga": 0,
+        "embedding": 149,
+        "similaridade": 22,
+        "bm25": 0,
+        "total": 186
+      },
+      "top3": [
+        "artigos/_outros-do-legado/labs_archive/relacao_primo_quadrado_avancado/paper_spectralsquarefree.tex",
+        "research/oportunidades/OP-087-picos-fft-em-gamma-n-2-do-crivo-squarefree-sobrevivem-a-n-1e.md",
+        "research/evidencias/brain/C-090/evidencia.md"
+      ]
+    },
+    {
+      "id": "precedencia-coprimalidade",
+      "grupo": "positivo",
+      "contraste": 1.9745,
+      "sinais": {
+        "contraste": 1.9745,
+        "margem_p999": 0.0941,
+        "massa_p99": 1.4216,
+        "n_acima_0_55": 1300,
+        "n_acima_0_60": 195
+      },
+      "cobertura_lexical": 1,
+      "idf_max_casado": 7.581,
+      "termo_mais_raro": "autovalor",
+      "ausentes": [],
+      "sim_top1": 0.7666,
+      "sim_p99": 0.6008,
+      "absteve": false,
+      "latencia_ms": {
+        "carga": 0,
+        "embedding": 156,
+        "similaridade": 24,
+        "bm25": 0,
+        "total": 194
+      },
+      "top3": [
+        "artigos/_outros-do-legado/labs_archive/relacao_primo_quadrado_avancado/paper_spectralsquarefree.tex",
+        "research/labs/generalizacao-espectral-algebrica/lab.md",
+        "fontes-legadas/labs/generalizacao_espectral_algebrica/01_hipotese_espectral_aneis.md"
+      ]
+    },
+    {
+      "id": "governanca-separacao",
+      "grupo": "positivo",
+      "contraste": 1.8342,
+      "sinais": {
+        "contraste": 1.8342,
+        "margem_p999": 0.0805,
+        "massa_p99": 1.3346,
+        "n_acima_0_55": 0,
+        "n_acima_0_60": 0
+      },
+      "cobertura_lexical": 1,
+      "idf_max_casado": 5.396,
+      "termo_mais_raro": "julgar",
+      "ausentes": [],
+      "sim_top1": 0.5341,
+      "sim_p99": 0.3997,
+      "absteve": false,
+      "latencia_ms": {
+        "carga": 0,
+        "embedding": 144,
+        "similaridade": 19,
+        "bm25": 1,
+        "total": 183
+      },
+      "top3": [
+        "research/governanca/papeis/revisor-critico.md",
+        "research/entregas/T-033-revisao-critica.md",
+        "research/governanca/papeis/revisor-critico.md"
+      ]
+    },
+    {
+      "id": "governanca-congelamento",
+      "grupo": "positivo",
+      "contraste": 1.9698,
+      "sinais": {
+        "contraste": 1.9698,
+        "margem_p999": 0.0861,
+        "massa_p99": 1.395,
+        "n_acima_0_55": 63,
+        "n_acima_0_60": 6
+      },
+      "cobertura_lexical": 1,
+      "idf_max_casado": 4.593,
+      "termo_mais_raro": "coisa",
+      "ausentes": [],
+      "sim_top1": 0.6635,
+      "sim_p99": 0.5183,
+      "absteve": false,
+      "latencia_ms": {
+        "carga": 0,
+        "embedding": 109,
+        "similaridade": 23,
+        "bm25": 1,
+        "total": 147
+      },
+      "top3": [
+        "research/oportunidades/OP-228-bundle-de-agente-cientifico-congela-o-alvo-da-edicao-mas-nao.md",
+        "research/oportunidades/OP-336-montar-contexto-js-congela-md-de-outbox-de-tarefa-nao-conclu.md",
+        "research/oportunidades/OP-328-a-transicao-para-contexto-pronto-invalida-o-bundle-que-ela-a.md"
+      ]
+    },
+    {
+      "id": "precedencia-binomial",
+      "grupo": "positivo",
+      "contraste": 2.7877,
+      "sinais": {
+        "contraste": 2.7877,
+        "margem_p999": 0.1811,
+        "massa_p99": 1.4936,
+        "n_acima_0_55": 738,
+        "n_acima_0_60": 116
+      },
+      "cobertura_lexical": 1,
+      "idf_max_casado": 6.634,
+      "termo_mais_raro": "suave",
+      "ausentes": [],
+      "sim_top1": 0.8369,
+      "sim_p99": 0.5867,
+      "absteve": false,
+      "latencia_ms": {
+        "carga": 0,
+        "embedding": 97,
+        "similaridade": 21,
+        "bm25": 1,
+        "total": 138
+      },
+      "top3": [
+        "fontes-legadas/brain/propostas_arquivadas/P-012_kummer_carries_fatoracao_bipartida/PROPOSTA.md",
+        "fontes-legadas/labs/generalizacao_ruido_central/01_modelo_ruido_k_central.md",
+        "research/projecoes/graph.json"
+      ]
+    }
+  ],
+  "morte_1": {
+    "consulta": "picos da FFT do erro do crivo squarefree em metade dos zeros de Riemann",
+    "absteve": false,
+    "top10": [
+      "artigos/_outros-do-legado/labs_archive/relacao_primo_quadrado_avancado/paper_spectralsquarefree.tex",
+      "research/oportunidades/OP-087-picos-fft-em-gamma-n-2-do-crivo-squarefree-sobrevivem-a-n-1e.md",
+      "research/evidencias/brain/C-090/evidencia.md",
+      "fontes-legadas/brain/propostas_arquivadas/P-012_kummer_carries_fatoracao_bipartida/PROPOSTA.md",
+      "research/labs/unificacao-fine-structure-alpha/lab.md",
+      "research/oportunidades/OP-591-picos-de-fft-do-erro-k-livre-caem-em-gamma-k-nao-so-gamma-2-.md",
+      "artigos/_outros-do-legado/labs_archive/relacao_primo_quadrado_avancado/paper_spectralsquarefree.tex",
+      "research/oportunidades/OP-595-a-busca-de-duplicata-de-op-591-nega-precedencia-que-existe-c.md",
+      "research/labs/unificacao-fine-structure-alpha/outbox/propostas.md",
+      "research/projecoes/graph.json"
+    ],
+    "alvos": [
+      {
+        "alvo": "C-090",
+        "posicao": 3
+      },
+      {
+        "alvo": "paper_spectralsquarefree.tex",
+        "posicao": 1
+      }
+    ],
+    "veredito": "PASSOU",
+    "latencia_ms": {
+      "carga": 0,
+      "embedding": 94,
+      "similaridade": 30,
+      "bm25": 1,
+      "total": 141
+    }
+  },
+  "separacao": {
+    "contraste_negativos": {
+      "min": 1.6902,
+      "mediana": 1.9523,
+      "max": 2.058
+    },
+    "contraste_positivos": {
+      "min": 1.7437,
+      "mediana": 1.9698,
+      "max": 2.7877
+    },
+    "separa": false,
+    "faixa_de_limiar_valida": [
+      2.058,
+      1.7437
+    ]
+  }
+}

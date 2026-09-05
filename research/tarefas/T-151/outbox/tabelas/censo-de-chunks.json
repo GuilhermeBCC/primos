@@ -1,0 +1,23 @@
+{
+  "arquivos": 1733,
+  "chunks": 18624,
+  "por_diretorio": {
+    "(raiz)": 19,
+    "artigos": 509,
+    "fontes-legadas": 8853,
+    "research/MANIFESTO.md": 11,
+    "research/contexto": 4,
+    "research/entregas": 115,
+    "research/evidencias": 630,
+    "research/ferramentas": 470,
+    "research/governanca": 263,
+    "research/labs": 168,
+    "research/migracao": 275,
+    "research/oportunidades": 5047,
+    "research/projecoes": 462,
+    "research/revisoes": 1480,
+    "research/schemas": 64,
+    "research/taxonomia": 46,
+    "research/zeladoria": 208
+  }
+}

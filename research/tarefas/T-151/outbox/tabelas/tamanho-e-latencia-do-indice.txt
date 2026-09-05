@@ -1,0 +1,53 @@
+# Indice final de T-151 — tamanho e latencia. 2026-09-05.
+# Gerado por: research/tarefas/T-151/outbox/codigo/indexar-corpus.js --prefixo corpus
+# Consultado por: research/tarefas/T-151/outbox/codigo/buscar-corpus.js
+
+## CORPUS
+arquivos elegiveis            1733
+chunks                       18624
+modelo         qwen3-embedding:0.6b
+dimensoes                     1024
+vetores_normalizados          true
+conteudo_fonte_persistido    false
+nao indexado: research/tarefas (83,0% de duplicacao interna medida)
+              research/linhagens (92,8% identico a fontes-legadas medido)
+
+## CONSTRUCAO
+parede                    2148.484 s = 35,81 min
+ms/chunk medio               115.31
+# Compare com a projecao de OP-602 para escopo comparavel: ~13 h. Medido: 35,8 min.
+# A taxa caiu de 283 para 115 ms/chunk ao longo da corrida, conforme a maquina esvaziou
+# (um jogo foi fechado no meio). Isso e VARIACAO DE CARGA, nao aquecimento do modelo.
+
+## TAMANHO (criterio de morte 3, teto de 1 GB)
+corpus-vetores.f32        76.283.904 B   72,75 MiB   float32 L2-normalizado, 18624 x 1024
+corpus-lexico.json        10.427.431 B    9,94 MiB   indice invertido {df, postings}
+corpus-meta.json           7.678.478 B    7,32 MiB   ponteiros por chunk, sem embedding
+TOTAL                     94.389.813 B   90,02 MiB
+bytes por chunk                 5.068 B
+# vs rag-piloto.js: 14.667 B/chunk -> 2,89x menor POR CHUNK.
+# Extrapolando o formato ANTIGO para este corpus: 18624 x 14667 = 273 MiB (ainda sob o teto,
+# mas com carga de ~1,6 s por consulta em vez de 0,105 s).
+# VEREDITO: 90,02 MiB de 1024 MiB. PASSA com 11,4x de folga.
+
+## LATENCIA (criterio de morte 3, teto de 10 s), MAQUINA QUIESCENTE
+# Estado no momento: carga de CPU 2%, 9,3 GB livres de 23,7 GB, nenhum outro agente,
+# nenhuma indexacao em curso. llama-server residente (modelo ja carregado).
+# 3 corridas em PROCESSO NOVO cada (sem cache de modulo):
+
+corrida   carga_ms  embedding_ms  similaridade_ms  bm25_ms  TOTAL_ms
+1              105           231               21        1       381
+2              105           233               21        0       384
+3              109           224               23        1       381
+
+# mediana 381 ms. VEREDITO: 381 ms de 10.000 ms. PASSA com 26x de folga.
+#
+# DECOMPOSICAO QUE IMPORTA: 61% da latencia e o EMBEDDING DA CONSULTA (Ollama), que nao
+# depende do tamanho do indice. A parte que escala com o corpus — carga + similaridade +
+# bm25 — e 127 ms para 18.624 chunks. No formato JSON do piloto essa parcela seria ~1,6 s
+# so de JSON.parse.
+#
+# MEDICAO CONTAMINADA, DECLARADA: durante a indexacao, a MESMA consulta levou 8.134 ms
+# (embedding 8.125 ms), porque a consulta ficava na fila atras de um lote de 64 chunks.
+# Ollama serializa. Consulta concorrente com indexacao chega a ~80% do teto de 10 s — nao
+# estoura, mas a folga desaparece. Quem reindexar deve saber disso.

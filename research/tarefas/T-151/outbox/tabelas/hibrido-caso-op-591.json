@@ -1,0 +1,126 @@
+{
+  "consulta": "picos da FFT do erro do crivo squarefree em metade dos zeros de Riemann",
+  "estagio_1_semantico": {
+    "absteve": false,
+    "abstencao": {
+      "regra": "cobertura_lexical < LIMIAR_COBERTURA (algum termo da consulta nao existe no corpus)",
+      "limiar_cobertura": 1,
+      "acerto_medido": "20 controles: abstem 9/10 dos ausentes; abstencao falsa em 1/10 dos presentes (consulta com erro de digitacao)",
+      "sinais_nao_operativos": "contraste, margem_p999, massa_p99, n_acima_* e idf_max foram medidos e NAO separam; ficam publicados so para recalibracao",
+      "contraste": 1.7456,
+      "limiar_contraste": 1.35,
+      "idf_max_casado": 6.263,
+      "limiar_idf": 6,
+      "termo_mais_raro_casado": "fft",
+      "termos_ausentes_do_corpus": [],
+      "cobertura_lexical": 1,
+      "bm25_max": 33.284,
+      "sim_top1": 0.8014,
+      "sim_mediana": 0.4633,
+      "sim_p99": 0.657,
+      "sim_p999": 0.7196,
+      "sinais_candidatos": {
+        "contraste": 1.7456,
+        "margem_p999": 0.0817,
+        "massa_p99": 1.3236,
+        "n_acima_0_55": 3051,
+        "n_acima_0_60": 1059
+      }
+    },
+    "corpus": {
+      "arquivos": 1733,
+      "chunks": 18624
+    },
+    "arquivos": [
+      "artigos/_outros-do-legado/labs_archive/relacao_primo_quadrado_avancado/paper_spectralsquarefree.tex",
+      "research/oportunidades/OP-087-picos-fft-em-gamma-n-2-do-crivo-squarefree-sobrevivem-a-n-1e.md",
+      "research/evidencias/brain/C-090/evidencia.md",
+      "fontes-legadas/brain/propostas_arquivadas/P-012_kummer_carries_fatoracao_bipartida/PROPOSTA.md",
+      "research/labs/unificacao-fine-structure-alpha/lab.md",
+      "research/oportunidades/OP-591-picos-de-fft-do-erro-k-livre-caem-em-gamma-k-nao-so-gamma-2-.md"
+    ]
+  },
+  "estagio_2_literal": {
+    "motor": "rg-harness",
+    "motor_versao": "ripgrep 14.1.1 (rev 83c373b274)",
+    "motor_porque": "nao ha binario `rg` no PATH; o ripgrep que responde aqui e o embutido no executavel do Claude Code, despachado por ARGV0=rg. Rota FRAGIL: o caminho e versionado e some quando o harness atualizar",
+    "consultas": [
+      "zeta(2s)",
+      "x^{-1/4}"
+    ],
+    "modo": "literal",
+    "ignorar_caso": true,
+    "raizes": [],
+    "arquivos_declarados": [
+      "artigos/_outros-do-legado/labs_archive/relacao_primo_quadrado_avancado/paper_spectralsquarefree.tex",
+      "research/oportunidades/OP-087-picos-fft-em-gamma-n-2-do-crivo-squarefree-sobrevivem-a-n-1e.md",
+      "research/evidencias/brain/C-090/evidencia.md",
+      "fontes-legadas/brain/propostas_arquivadas/P-012_kummer_carries_fatoracao_bipartida/PROPOSTA.md",
+      "research/labs/unificacao-fine-structure-alpha/lab.md",
+      "research/oportunidades/OP-591-picos-de-fft-do-erro-k-livre-caem-em-gamma-k-nao-so-gamma-2-.md"
+    ],
+    "arquivos_varridos": 6,
+    "arquivos_ilegiveis": [],
+    "hits": [
+      {
+        "termo": "x^{-1/4}",
+        "arquivo": "artigos/_outros-do-legado/labs_archive/relacao_primo_quadrado_avancado/paper_spectralsquarefree.tex",
+        "linha": 28,
+        "trecho": "A distribuição de inteiros livres de quadrados (squarefree) é investigada sob a ótica de múltiplos formalismos de representação: álgebra espectral de grafos de coprimalidade, partições aditivas locais e oscilações do termo de erro em relação à densidade assintótica clássica. Apresentamos a demonstração analítica rigorosa para a série singular da partição aditiva sob o teorema clássico de Estermann (1931). Demonstramos o Teorema de Equivalência da Média Singular, provando que a média global das flutuações locais de Estermann converge exatamente para o quadrado da probabilidade de Cesàro $(6/\\pi^2)^2$, e deduzimos a Identidade do Divisor Singular, expressando o fator de correção local como um divisor sum sobre squarefrees. Demonstramos que as flutuações do erro de crivagem normalizadas por $x^{-1/4}$ decodificam os cinco primeiros zeros não-triviais de Riemann como frequências logarítmicas estáveis em testes de FFT (com discrepância numérica compatível com zero e alta significância estatística). Adicionalmente, avaliamos a Conjectura Espectral para o gap espectral normalizado em grafos de coprimalidade até $N=20.000$ e posicionamos o Triângulo Primorial Quadrático como um modelo combinatório de crivagem amortecida estável regido por cotas fatoriais. Por fim, anexamos uma caracterização morfológica p-ádica modulo $p^2$ no Triângulo de Pascal apenas como analogia visual geométrica de restrições quadráticas locais."
+      },
+      {
+        "termo": "zeta(2s)",
+        "arquivo": "artigos/_outros-do-legado/labs_archive/relacao_primo_quadrado_avancado/paper_spectralsquarefree.tex",
+        "linha": 40,
+        "trecho": "Série geradora ($\\zeta(s)/\\zeta(2s)$) & Teorema clássico & Estabelecido \\\\"
+      },
+      {
+        "termo": "zeta(2s)",
+        "arquivo": "artigos/_outros-do-legado/labs_archive/relacao_primo_quadrado_avancado/paper_spectralsquarefree.tex",
+        "linha": 67,
+        "trecho": "\\sum_{n \\ge 1} \\frac{\\mu^2(n)}{n^s} = \\frac{\\zeta(s)}{\\zeta(2s)}, \\quad \\Re(s) > 1"
+      },
+      {
+        "termo": "zeta(2s)",
+        "arquivo": "artigos/_outros-do-legado/labs_archive/relacao_primo_quadrado_avancado/paper_spectralsquarefree.tex",
+        "linha": 307,
+        "trecho": "O termo de erro $E(x) = Q(x) - \\frac{x}{\\zeta(2)}$ abriga oscilações estruturadas subjacentes. A função geradora de Dirichlet para $\\mu^2(n)$ possui singularidades no plano complexo correspondentes aos zeros não-triviais da função zeta de Riemann no denominador. Uma vez que $\\zeta(2s) = 0$, os polos ocorrem quando $2s = \\rho_n = \\frac{1}{2} + i\\gamma_n$, transladando estas singularidades para a linha crítica secundária $\\Re(s) = 1/4$:"
+      },
+      {
+        "termo": "x^{-1/4}",
+        "arquivo": "artigos/_outros-do-legado/labs_archive/relacao_primo_quadrado_avancado/paper_spectralsquarefree.tex",
+        "linha": 343,
+        "trecho": "\\caption{Espectro de potência obtido via FFT sobre o erro normalizado $E(x)x^{-1/4}$, evidenciando os picos empíricos próximos aos alvos teóricos dos zeros de Riemann deslocados ($\\gamma_n/2$).}"
+      },
+      {
+        "termo": "x^{-1/4}",
+        "arquivo": "artigos/_outros-do-legado/labs_archive/relacao_primo_quadrado_avancado/paper_spectralsquarefree.tex",
+        "linha": 351,
+        "trecho": "\\item \\textbf{Modelo Bernoulli Aleatório}: Simulamos um processo estocástico de crivo onde os números são mantidos com probabilidade constante $p = 6/\\pi^2$. Pelo Teorema Central do Limite, as somas parciais definem um passeio aleatório clássico cuja variância acumula linearmente com $x$. A série reescalada por $x^{-1/4}$ diverge no limite assintótico como $x^{1/4}$, resultando em um perfil de ruído vermelho ($1/f^2$) clássico que diverge nas baixas frequências, sem qualquer ressonância pontual estruturada em $\\gamma_n/2$."
+      },
+      {
+        "termo": "x^{-1/4}",
+        "arquivo": "artigos/_outros-do-legado/labs_archive/relacao_primo_quadrado_avancado/paper_spectralsquarefree.tex",
+        "linha": 368,
+        "trecho": "\\item \\texttt{experiments/04\\_fft\\_riemann\\_squarefree.py}: Executa a amostragem logarítmica com peso $x^{-1/4}$ e aplica a FFT para gerar as ressonâncias e mapear os zeros da função Zeta."
+      },
+      {
+        "termo": "x^{-1/4}",
+        "arquivo": "fontes-legadas/brain/propostas_arquivadas/P-012_kummer_carries_fatoracao_bipartida/PROPOSTA.md",
+        "linha": 37,
+        "trecho": "* **Descrição:** O resíduo de crivagem da densidade de números squarefree $E(x) = Q(x) - \\frac{6}{\\pi^2}x$ sob escala logarítmica $u = \\ln x$ com normalização de Weyl $x^{-1/4}$ exibe fortes picos ressonantes coincidentes com os primeiros zeros não triviais de Riemann. Executando uma transformada de Fourier rápida (FFT) em grade logarítmica fina, detectamos picos nítidos em frequências angulares correspondentes a $\\gamma_1/2 \\approx 7.06$, $\\gamma_2/2 \\approx 10.51$, $\\gamma_3/2 \\approx 12.50$, $\\gamma_4/2 \\approx 15.21$ e $\\gamma_5/2 \\approx 16.46$, que mapeiam exatamente as partes imaginárias $\\Im(\\rho)/2$ dos primeiros zeros da função Zeta de Riemann, confirmando numericamente a fórmula explícita de Weil."
+      },
+      {
+        "termo": "x^{-1/4}",
+        "arquivo": "research/evidencias/brain/C-090/evidencia.md",
+        "linha": 29,
+        "trecho": "> Ressonâncias de Riemann na FFT do resíduo de crivo squarefree normalizado $x^{-1/4}$"
+      }
+    ],
+    "total_hits": 9,
+    "controle_positivo": null,
+    "conclusao": "9 ocorrencia(s) para as consultas declaradas em 6 arquivo(s)"
+  },
+  "veredito": "CONFIRMADO_NA_FONTE",
+  "limite": "o estagio literal so varreu os arquivos que o estagio semantico apontou. Zero aqui significa 'a cadeia nao esta NESTES arquivos', nunca 'a cadeia nao existe no repositorio'."
+}

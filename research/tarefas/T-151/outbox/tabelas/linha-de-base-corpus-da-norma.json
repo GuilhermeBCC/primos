@@ -1,0 +1,439 @@
+{
+  "consulta_morte": "picos da FFT do erro do crivo squarefree em metade dos zeros de Riemann",
+  "vazamento_conferido": [
+    "c-090",
+    "c090",
+    "gamma/2",
+    "gamma_n",
+    "spectralsquarefree",
+    ".tex",
+    "paper_"
+  ],
+  "negativos": [
+    {
+      "id": "decisao-inexistente",
+      "grupo": "negativo",
+      "contraste": 1.3902,
+      "sinais": {
+        "contraste": 1.3902,
+        "margem_p999": 0.0257,
+        "massa_p99": 0.9053,
+        "n_acima_0_55": 0,
+        "n_acima_0_60": 0
+      },
+      "cobertura_lexical": 0.6667,
+      "idf_max_casado": 2.388,
+      "termo_mais_raro": "decisao",
+      "ausentes": [
+        "dec-999"
+      ],
+      "sim_top1": 0.5093,
+      "sim_p99": 0.4578,
+      "absteve": false,
+      "latencia_ms": {
+        "carga": 12,
+        "embedding": 2499,
+        "similaridade": 10,
+        "bm25": 1,
+        "total": 2529
+      },
+      "top3": [
+        "research/governanca/PAPEIS.md",
+        "research/ferramentas/planejar.js",
+        "research/governanca/DEC-005-quorum-e-um-refutador-mais-um-auditor.md"
+      ]
+    },
+    {
+      "id": "comando-inexistente",
+      "grupo": "negativo",
+      "contraste": 1.647,
+      "sinais": {
+        "contraste": 1.647,
+        "margem_p999": 0.0756,
+        "massa_p99": 0.8674,
+        "n_acima_0_55": 48,
+        "n_acima_0_60": 7
+      },
+      "cobertura_lexical": 0.75,
+      "idf_max_casado": 4.307,
+      "termo_mais_raro": "npm",
+      "ausentes": [
+        "research:telepatia"
+      ],
+      "sim_top1": 0.7055,
+      "sim_p99": 0.5943,
+      "absteve": false,
+      "latencia_ms": {
+        "carga": 0,
+        "embedding": 4746,
+        "similaridade": 3,
+        "bm25": 1,
+        "total": 4752
+      },
+      "top3": [
+        "AGENTS.md",
+        "research/MANIFESTO.md",
+        "package.json"
+      ]
+    },
+    {
+      "id": "papel-inexistente",
+      "grupo": "negativo",
+      "contraste": 1.4013,
+      "sinais": {
+        "contraste": 1.4013,
+        "margem_p999": 0.008,
+        "massa_p99": 0.8849,
+        "n_acima_0_55": 0,
+        "n_acima_0_60": 0
+      },
+      "cobertura_lexical": 0.8,
+      "idf_max_casado": 5.742,
+      "termo_mais_raro": "atribuicoes",
+      "ausentes": [
+        "oraculo-quantico"
+      ],
+      "sim_top1": 0.4317,
+      "sim_p99": 0.3869,
+      "absteve": false,
+      "latencia_ms": {
+        "carga": 0,
+        "embedding": 761,
+        "similaridade": 3,
+        "bm25": 1,
+        "total": 768
+      },
+      "top3": [
+        "research/governanca/DESPERTAR.md",
+        "AGENTS.md",
+        "research/governanca/FLUXO.md"
+      ]
+    },
+    {
+      "id": "assunto-alheio-culinaria",
+      "grupo": "negativo",
+      "contraste": 1.3108,
+      "sinais": {
+        "contraste": 1.3108,
+        "margem_p999": 0.0074,
+        "massa_p99": 0.8414,
+        "n_acima_0_55": 0,
+        "n_acima_0_60": 0
+      },
+      "cobertura_lexical": 0.375,
+      "idf_max_casado": 6.253,
+      "termo_mais_raro": "proporcao",
+      "ausentes": [
+        "fermento",
+        "farinha",
+        "massa",
+        "pizza",
+        "napolitana"
+      ],
+      "sim_top1": 0.2667,
+      "sim_p99": 0.2431,
+      "absteve": false,
+      "latencia_ms": {
+        "carga": 0,
+        "embedding": 173,
+        "similaridade": 1,
+        "bm25": 0,
+        "total": 176
+      },
+      "top3": [
+        "research/governanca/FLUXO.md",
+        "research/ferramentas/retrospectiva.js",
+        "research/ferramentas/retrospectiva.js"
+      ]
+    },
+    {
+      "id": "assunto-alheio-futebol",
+      "grupo": "negativo",
+      "contraste": 1.4416,
+      "sinais": {
+        "contraste": 1.4416,
+        "margem_p999": 0.0036,
+        "massa_p99": 0.8873,
+        "n_acima_0_55": 0,
+        "n_acima_0_60": 0
+      },
+      "cobertura_lexical": 0.4286,
+      "idf_max_casado": 3.855,
+      "termo_mais_raro": "mundo",
+      "ausentes": [
+        "marcou",
+        "gol",
+        "copa",
+        "1970"
+      ],
+      "sim_top1": 0.1899,
+      "sim_p99": 0.1582,
+      "absteve": false,
+      "latencia_ms": {
+        "carga": 0,
+        "embedding": 5605,
+        "similaridade": 1,
+        "bm25": 0,
+        "total": 5608
+      },
+      "top3": [
+        "research/governanca/DESPERTAR.md",
+        "research/ferramentas/revisao-critica.js",
+        "research/governanca/protocolos/oportunidades.md"
+      ]
+    },
+    {
+      "id": "tecnico-mas-ausente",
+      "grupo": "negativo",
+      "contraste": 1.4489,
+      "sinais": {
+        "contraste": 1.4489,
+        "margem_p999": 0.0029,
+        "massa_p99": 0.9397,
+        "n_acima_0_55": 2,
+        "n_acima_0_60": 0
+      },
+      "cobertura_lexical": 0.5,
+      "idf_max_casado": 5.154,
+      "termo_mais_raro": "implementacao",
+      "ausentes": [
+        "esparsa",
+        "deslizante",
+        "transformers"
+      ],
+      "sim_top1": 0.5665,
+      "sim_p99": 0.5046,
+      "absteve": false,
+      "latencia_ms": {
+        "carga": 0,
+        "embedding": 147,
+        "similaridade": 1,
+        "bm25": 0,
+        "total": 149
+      },
+      "top3": [
+        "research/ferramentas/retrospectiva.js",
+        "research/ferramentas/retrospectiva.js",
+        "research/ferramentas/preparar-linhagem.js"
+      ]
+    }
+  ],
+  "positivos": [
+    {
+      "id": "morte-1",
+      "grupo": "positivo",
+      "contraste": 1.6291,
+      "sinais": {
+        "contraste": 1.6291,
+        "margem_p999": 0.0455,
+        "massa_p99": 0.9005,
+        "n_acima_0_55": 2,
+        "n_acima_0_60": 1
+      },
+      "cobertura_lexical": 0.5,
+      "idf_max_casado": 6.253,
+      "termo_mais_raro": "crivo",
+      "ausentes": [
+        "picos",
+        "fft",
+        "squarefree",
+        "riemann"
+      ],
+      "sim_top1": 0.6056,
+      "sim_p99": 0.5177,
+      "absteve": false,
+      "latencia_ms": {
+        "carga": 0,
+        "embedding": 7479,
+        "similaridade": 5,
+        "bm25": 0,
+        "total": 7487
+      },
+      "top3": [
+        "research/governanca/papeis/agente-cientifico.md",
+        "research/governanca/papeis/revisor-critico.md",
+        "research/ferramentas/projetar.js"
+      ]
+    },
+    {
+      "id": "precedencia-coprimalidade",
+      "grupo": "positivo",
+      "contraste": 1.2116,
+      "sinais": {
+        "contraste": 1.2116,
+        "margem_p999": 0.0029,
+        "massa_p99": 0.8134,
+        "n_acima_0_55": 0,
+        "n_acima_0_60": 0
+      },
+      "cobertura_lexical": 0.625,
+      "idf_max_casado": 6.253,
+      "termo_mais_raro": "espectral",
+      "ausentes": [
+        "coprimalidade",
+        "euler",
+        "autovalor"
+      ],
+      "sim_top1": 0.5331,
+      "sim_p99": 0.5022,
+      "absteve": false,
+      "latencia_ms": {
+        "carga": 0,
+        "embedding": 5122,
+        "similaridade": 4,
+        "bm25": 0,
+        "total": 5129
+      },
+      "top3": [
+        "research/ferramentas/auditar-escala.js",
+        "research/ferramentas/retrospectiva.js",
+        "research/ferramentas/auditar-escala.js"
+      ]
+    },
+    {
+      "id": "governanca-separacao",
+      "grupo": "positivo",
+      "contraste": 1.4178,
+      "sinais": {
+        "contraste": 1.4178,
+        "margem_p999": 0.0422,
+        "massa_p99": 0.7969,
+        "n_acima_0_55": 0,
+        "n_acima_0_60": 0
+      },
+      "cobertura_lexical": 1,
+      "idf_max_casado": 3.917,
+      "termo_mais_raro": "julgar",
+      "ausentes": [],
+      "sim_top1": 0.5333,
+      "sim_p99": 0.4548,
+      "absteve": false,
+      "latencia_ms": {
+        "carga": 0,
+        "embedding": 1012,
+        "similaridade": 2,
+        "bm25": 0,
+        "total": 1017
+      },
+      "top3": [
+        "research/governanca/protocolos/ciclo-tarefa.md",
+        "research/governanca/DEC-005-quorum-e-um-refutador-mais-um-auditor.md",
+        "research/governanca/papeis/revisor-integrador.md"
+      ]
+    },
+    {
+      "id": "governanca-congelamento",
+      "grupo": "positivo",
+      "contraste": 1.2023,
+      "sinais": {
+        "contraste": 1.2023,
+        "margem_p999": 0.001,
+        "massa_p99": 0.9019,
+        "n_acima_0_55": 2,
+        "n_acima_0_60": 0
+      },
+      "cobertura_lexical": 1,
+      "idf_max_casado": 4.407,
+      "termo_mais_raro": "medir",
+      "ausentes": [],
+      "sim_top1": 0.5538,
+      "sim_p99": 0.5251,
+      "absteve": true,
+      "latencia_ms": {
+        "carga": 0,
+        "embedding": 5233,
+        "similaridade": 5,
+        "bm25": 0,
+        "total": 5240
+      },
+      "top3": []
+    },
+    {
+      "id": "precedencia-binomial",
+      "grupo": "positivo",
+      "contraste": 1.4043,
+      "sinais": {
+        "contraste": 1.4043,
+        "margem_p999": 0.0089,
+        "massa_p99": 0.8926,
+        "n_acima_0_55": 2,
+        "n_acima_0_60": 0
+      },
+      "cobertura_lexical": 0.5,
+      "idf_max_casado": 6.253,
+      "termo_mais_raro": "central",
+      "ausentes": [
+        "fatoracao",
+        "coeficiente",
+        "binomial",
+        "suave"
+      ],
+      "sim_top1": 0.566,
+      "sim_p99": 0.5139,
+      "absteve": false,
+      "latencia_ms": {
+        "carga": 0,
+        "embedding": 1607,
+        "similaridade": 1,
+        "bm25": 0,
+        "total": 1610
+      },
+      "top3": [
+        "research/governanca/papeis/agente-cientifico.md",
+        "research/ferramentas/rag-orquestrador-local.js",
+        "research/ferramentas/oportunidades.js"
+      ]
+    }
+  ],
+  "morte_1": {
+    "consulta": "picos da FFT do erro do crivo squarefree em metade dos zeros de Riemann",
+    "absteve": false,
+    "top10": [
+      "research/governanca/papeis/agente-cientifico.md",
+      "research/governanca/papeis/revisor-critico.md",
+      "research/ferramentas/projetar.js",
+      "research/ferramentas/retrospectiva.js",
+      "research/ferramentas/despertar.js",
+      "research/governanca/protocolos/oportunidades.md",
+      "research/ferramentas/auditar-escala.js",
+      "research/ferramentas/projetar.js",
+      "research/schemas/oportunidade.schema.md",
+      "research/ferramentas/recertificar.js"
+    ],
+    "alvos": [
+      {
+        "alvo": "C-090",
+        "posicao": null
+      },
+      {
+        "alvo": "paper_spectralsquarefree.tex",
+        "posicao": null
+      }
+    ],
+    "veredito": "FALHOU",
+    "latencia_ms": {
+      "carga": 0,
+      "embedding": 8125,
+      "similaridade": 6,
+      "bm25": 0,
+      "total": 8134
+    }
+  },
+  "separacao": {
+    "contraste_negativos": {
+      "min": 1.3108,
+      "mediana": 1.4416,
+      "max": 1.647
+    },
+    "contraste_positivos": {
+      "min": 1.2023,
+      "mediana": 1.4043,
+      "max": 1.6291
+    },
+    "separa": false,
+    "faixa_de_limiar_valida": [
+      1.647,
+      1.2023
+    ]
+  }
+}

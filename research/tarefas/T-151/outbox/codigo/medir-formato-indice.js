@@ -196,3 +196,8 @@ function main() {
 if (require.main === module) {
   try { main(); } catch (e) { process.stderr.write(`[MEDIR-FORMATO] ${e.message}\n`); process.exit(1); }
 }
+
+// `cronometrar` e `mediana` saem porque a proxima medicao de carga tem de usar A MESMA
+// cronometragem — mediana de N no mesmo processo — ou os numeros nao sao comparaveis com
+// estes. `main` sai para quem quiser rodar o gerador de dentro de outro script.
+module.exports = { cronometrar, mediana, main };

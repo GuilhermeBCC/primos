@@ -57,8 +57,12 @@ async function hibrido({ consulta, termos = [], top = 10, prefixo = "corpus", ig
       estagio_1_semantico: { absteve: true, abstencao: semantico.abstencao, corpus: semantico.corpus },
       estagio_2_literal: null,
       veredito: "ABSTENCAO",
-      limite: "nenhum trecho do corpus indexado se destaca para esta consulta. NAO prova ausencia no repositorio: "
-        + "o corpus indexado exclui research/tarefas e research/linhagens por duplicacao medida (ver corpus.nao_indexado). "
+      // O texto do estagio 1 e a fonte unica do que a busca NAO cobre: duplicar a lista aqui
+      // foi o defeito F3 da devolucao formal de T-151 — esta string dizia que as exclusoes
+      // eram "research/tarefas e research/linhagens" e omitia os ~990 arquivos *.log.md
+      // descartados por nome DENTRO dos diretorios indexados. Duas copias da mesma lista
+      // divergem; uma so, nao.
+      limite: `nenhum trecho do corpus indexado se destaca para esta consulta. ${semantico.limite} `
         + "Para afirmar ausencia, rode busca-literal.js com --em sobre a raiz e leia o atestado de zero.",
     };
   }

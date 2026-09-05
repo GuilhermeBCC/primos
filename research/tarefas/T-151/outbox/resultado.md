@@ -24,6 +24,39 @@ claim científico nesta tarefa — `classe: plataforma`).
 
 ---
 
+## Reentrega — o que mudou depois da devolução formal
+
+Devolvida em `em_conformidade → devolvida` pelo `revisor-integrador` (evento `000010`,
+`sub-agente-1-s`), **eixo rito**: os três critérios de morte passam e foram verificados três
+vezes por caminhos independentes. Quatro defeitos formais, todos na `outbox/` e **nenhum
+exigindo reindexar**. Reproduzi os quatro antes de consertar; os comandos e as saídas estão nas
+seções.
+
+| defeito | o que era | reproduziu? | o que mudou |
+|---|---|---|---|
+| **F1** — condição 1 da barra | os números que decidem o escopo, e a tabela de vazão, sem programa publicado | **sim** — nenhum gerador existia; `censo-de-chunks.json` não contém nenhum daqueles números | 4 geradores novos em `outbox/codigo/`, com comando, `git HEAD` e saída bruta (§2, §3, §4.1, §6.2) |
+| **F2** — relatório ≠ saída bruta | §4.1 publicava `381 MiB / 106 MiB`; a tabela, `260 / 73` para o mesmo corpus | **sim**, e achei um **terceiro** par (`26.356 chunks / 387 MB / 108 MB`, em `indexar-corpus.js:22`) | a extrapolação passou a ser **saída de programa**, com o nº de chunks lido do índice (§4.1) |
+| **F3** — exclusão não declarada | `*.log.md` e `benchmark-*.js` descartados **dentro** dos diretórios indexados, declarados em lugar nenhum | **sim** — **990** `.log.md` (1,674 MiB) + 4 `benchmark-*.js`; e `Graphify` só existe em dois `.log.md` | declarados em `NAO_INDEXADO` e no texto de `limite` que o usuário lê (§5) |
+| **F4** — o texto do usuário estava errado | *"erra ~1/10, tipicamente por erro de digitação"* | **sim, exato** — **4/21 = 19,0%**, termos `graphify`, `enviar`, `limitam`, `ligam`, **zero** por digitação | número e causa trocados em `buscar-corpus.js` (saída e cabeçalho) e na §6.2; a promessa de "se conserta sozinha na leitura" foi retirada |
+
+**Divergência registrada, e é uma só.** A sugestão do integrador para F2 era *"corrigir a
+extrapolação para a da tabela ou publicar a entrada que gera 381/106"*. Corrigi para a da
+tabela **e fui além**, porque parar ali publicaria outro número enganoso: os `0,04 s` da tabela
+contam **só o arquivo de vetores**, e `carregar()` também lê `meta` e `léxico` a cada processo
+novo (`RC-T-151` ACHADO 2). O gerador publica **as duas razões de carga** — 45,7× (vetores) e
+**5,9× (o que a consulta paga)** — e a §4.1 cita a segunda. Trocar 381 por 260 sem isso teria
+consertado a aritmética e mantido a leitura errada.
+
+**O que esta reentrega deliberadamente NÃO tocou.** `RC-T-151` está `aberta`, severidade
+`maior`, e os achados 2, 4 e 6 são de **mérito** — quem os resolve é um `revisor-critico`, não
+o executor. Em particular, *"a vazão é limitada por caractere, não por chunk"* (§2, §7 anomalia
+2) continua como está, apesar de o ACHADO 4 tê-la refutado por variação controlada: não é meu
+papel julgar isso. Onde uma medição **minha** contradiz o texto — as 20 threads de
+`llama-server` contra a inferência "o processo é monothread" — a correção entrou, porque
+publicar afirmação que a própria saída desmente é o defeito F2 com outro nome.
+
+---
+
 ## 0. Hipótese pré-registrada
 
 - **Hipótese:** se o corpus de precedência for indexado por embedding, então uma consulta em
@@ -364,7 +397,7 @@ soubesse em qual arquivo olhar** — e é exatamente isso que o estágio semânt
 que grep e embedding sejam alternativas: é que um responde *onde* e o outro responde *o quê*,
 e a falha de 04/set foi ter só o segundo.
 
-### 6.2 A abstenção — requisito atendido, mas o sinal que eu projetei **perdeu**
+### 6.2 A abstenção — requisito atendido; o sinal que projetei perdeu, e a taxa que publiquei estava errada
 
 O dono mandou tratar abstenção como requisito. Ela está implementada e mede 6/6 nos mesmos
 controles negativos em que o `rag-piloto` mede **0/3**. Mas **o caminho até ela é um resultado
@@ -503,7 +536,11 @@ a folga desaparece, e quem reindexar precisa saber.
   "1º e 3º". Um caso não é curva. `benchmark-rag-complexo.js` só sabe rodar contra
   `.rag/index.json` e os casos dele são de governança — rodá-lo contra o índice novo exigiria
   adaptá-lo, e isso é outra tarefa.
-- **Não medi a qualidade da abstenção fora dos 20 controles**, e eles são meus.
+- **Não medi a qualidade da abstenção fora das 21 consultas pré-existentes e dos meus 20
+  controles.** Os 20 são meus e enviesados por construção (§6.2); as 21 não são minhas, mas
+  são todas de **governança** — nenhuma amostra cobre consulta de precedência científica,
+  que é o uso para o qual a ferramenta foi feita. `RC-T-151` acrescentou 20 realistas e
+  mediu 6/41 no pool. **Recalibrar o limiar não é desta tarefa** (`OP-610`).
 - **Não reconferi os números de B1 e B2** (`benchmark-comparativo.md` e
   `benchmark-contexto-ponta-a-ponta.md`): são leitura de `OP-602`, citados como medição de
   terceiro. B3, B4 e B5 foram lidos integralmente nesta rodada.
@@ -551,8 +588,14 @@ regra concreta.
 | `outbox/codigo/buscar-corpus.js` | a consulta, com abstenção e os cinco sinais candidatos publicados |
 | `outbox/codigo/hibrido.js` | o encaixe com `busca-literal.js` de `T-150`: estágio semântico localiza, estágio literal confirma, abstenção propaga |
 | `outbox/codigo/calibrar-e-testar.js` | calibração da abstenção + critério de morte 1, com conferência de vazamento do gabarito |
-| `outbox/tabelas/vazao-ollama.txt` | a remedição, com estado de máquina e `cpu/parede` |
-| `outbox/tabelas/censo-de-chunks.json` | censo exato por diretório |
+| `outbox/codigo/censo-de-duplicacao.js` | **novo (F1)** — o gerador dos números que decidem o escopo: chunks, textos distintos, duplicação interna e cruzamento entre diretórios, com `git_head`. Não toca a rede |
+| `outbox/codigo/medir-vazao-ollama.js` | **novo (F1)** — o gerador da tabela de vazão: amostra determinística, estado de máquina e `cpu/parede` |
+| `outbox/codigo/medir-formato-indice.js` | **novo (F1/F2)** — o gerador da contestação float32, com a extrapolação **calculada** a partir de `.rag/corpus-meta.json` |
+| `outbox/codigo/auditar-abstencao.js` | **novo (F4)** — roda a regra de abstenção contra as 21 consultas de benchmark pré-existentes do repositório, que não são minhas |
+| `outbox/tabelas/vazao-ollama.txt` | a remedição (corrida 2), com programa, comando, `git HEAD`, estado de máquina e `cpu/parede`; a corrida 1 fica registrada como não regenerável |
+| `outbox/tabelas/censo-de-chunks.json` | censo do corpus **indexado** por diretório, com a proveniência e a deriva contra a árvore de hoje |
+| `outbox/tabelas/censo-de-duplicacao.json` | **novo (F1)** — censo dos 17 diretórios, indexados **e não indexados**, com duplicação e cruzamentos. É a fonte da §3 e da §4.2 |
+| `outbox/tabelas/auditoria-abstencao.json` | **novo (F4)** — as 21 consultas, uma a uma, com cobertura léxica e termos ausentes |
 | `outbox/tabelas/formato-json-vs-float32.txt` | contestação do argumento (a), com o custo de precisão |
 | `outbox/tabelas/tamanho-e-latencia-do-indice.txt` | critério de morte 3, com a medição contaminada declarada |
 | `outbox/tabelas/calibracao-abstencao.json` | 11 controles + critério de morte 1 no índice novo |

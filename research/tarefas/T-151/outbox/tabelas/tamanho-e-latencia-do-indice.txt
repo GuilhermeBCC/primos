@@ -12,6 +12,17 @@ conteudo_fonte_persistido    false
 nao indexado: research/tarefas (83,0% de duplicacao interna medida)
               research/linhagens (92,8% identico a fontes-legadas medido)
 
+# ATENCAO: as duas linhas acima sao a TRANSCRICAO de corpus.nao_indexado do indice em
+# disco, e essa declaracao esta INCOMPLETA — foi o defeito F3 da devolucao formal
+# (evento 000010). Faltam os arquivos descartados POR NOME dentro dos 15 diretorios
+# declarados indexados: 990 arquivos *.log.md (1,674 MiB) e 4 benchmark-*.js, medidos em
+# 2026-09-05 por censo-de-duplicacao.js (git 63f54ca5). A declaracao ja foi corrigida em
+# NAO_INDEXADO (indexar-corpus.js) e no texto de `limite` que o usuario le
+# (buscar-corpus.js); o indice em disco so passa a carrega-la na proxima reindexacao, que
+# a devolucao declara desnecessaria para os quatro defeitos. O numero de duplicacao
+# tambem foi remedido com gerador publicado: 82,8% (a corrida original, sem programa
+# publicado, dava 83,0% sobre populacao nao recuperavel). Ver resultado.md secao 3.
+
 ## CONSTRUCAO
 parede                    2148.484 s = 35,81 min
 ms/chunk medio               115.31

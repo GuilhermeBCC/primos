@@ -92,3 +92,15 @@ aplicada por mim. Texto da norma proposta, para o dono aplicar: **acrescentar a
 propria `outbox/` da tarefa, e que o `revisor-integrador` confira isso na etapa 1 de revisao.**
 Fica para o `agente-cientifico`/dono decidir e aplicar, conforme o criterio de morte proprio da
 oportunidade.
+
+## Evidência nova — 2026-09-05 (protocolo §7; vinda de `OP-620`, encerrada no mesmo dia)
+
+A norma proposta na Decisão (todo número de conferência em prosa tem comando ou artefato na
+outbox, e o integrador confere) já tem o dever correspondente escrito em
+`research/governanca/papeis/revisor-integrador.md:26` (item 5, *"Consistência — o relatório
+diz o que a saída bruta mostra"*; `grep -n "Consist" research/governanca/papeis/revisor-integrador.md`).
+Duas instâncias posteriores mostram o limite dela: em `T-152` §2.5 e em `T-151` o número
+**está** no artefato da outbox (comandos na seção homônima de `OP-577`) e o erro sobreviveu até
+o `revisor-critico` rodar o comando. A norma continua valendo aplicar — é barata e fecha o caso
+de `T-116`, onde o número **não** tinha artefato — mas não substitui reexecução com comparação
+de valor, que é `OP-577`.

@@ -12,7 +12,7 @@ atualizado_em: 2026-09-05
 **Gerado por** `node research/ferramentas/oportunidades.js fila`. Não editar à mão:
 divergência entre esta projeção e os documentos é defeito da projeção.
 
-Total: 617.
+Total: 618.
 
 A coluna **evidência** compara os digests de `medido_em` com os arquivos no disco de
 hoje: `ok` = intacta, `movida` = o que a oportunidade mediu mudou depois de ela ser
@@ -656,4 +656,5 @@ não aferível por declaração. `movida` bloqueia a triagem até alguém reler 
 | OP-559 | `defeito` | encerrada | — | T-131, revisao de merito (agente-2, 2026-09-01) | 2026-09-01 | [[research/oportunidades/OP-559-vigenciadoparecer-compara-data-local-sem-hora-contra-instant]] |
 | OP-561 | `defeito` | encerrada | **movida** | revisao da varredura de triagem, 2026-09-01 | 2026-09-01 | [[research/oportunidades/OP-561-o-teste-separacao-executor-critico-falha-por-eperm-no-window]] |
 | OP-571 | `defeito` | encerrada | — | T-123 | 2026-09-02 | [[research/oportunidades/OP-571-o-portao-codigo-sem-interface-barra-a-reentrega-de-tarefa-de]] |
+| OP-620 | `defeito` | encerrada | — | relato de sessao 2026-09-05 sobre T-151/T-152; instancias OP-599, OP-517, OP-553; adjacente a OP-577 | 2026-09-05 | [[research/oportunidades/OP-620-numero-em-prosa-de-resultado-md-nao-e-conferido-contra-a-sai]] |
 

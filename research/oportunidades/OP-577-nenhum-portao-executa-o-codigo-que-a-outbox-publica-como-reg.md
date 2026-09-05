@@ -93,3 +93,23 @@ arquitetura e segurança do próprio motor de tarefas, que uso concorrente de ou
 agora só reforça a cautela. Fica registrada, com o critério de morte já bem definido pela
 própria oportunidade (inclusive a saída "medição mostra que a resposta certa não é o portão"),
 para quando o dono ou um `diretor` dedicado avaliar o trade-off de sandbox com calma.
+
+## Evidência nova — 2026-09-05 (protocolo §7; vinda de `OP-620`, encerrada no mesmo dia)
+
+Duas instâncias em que o número **está** na saída bruta da outbox e mesmo assim está errado —
+família que só reexecução com comparação de **valor** (o desenho desta OP) discrimina:
+
+- `T-152` §2.5: `grep -n "13 hits" research/tarefas/T-152/outbox/resultado.md research/tarefas/T-152/outbox/tabelas/antes-depois-op606-op607.txt`
+  → `resultado.md:139` e `tabelas/…:55`, a mesma linha; `RC-T-152` achado 5 mediu **10** com o
+  comando impresso (a diferença é a flag de caso). Presença aprova; reexecução reprova.
+- `T-151`: `grep -n "4391" research/tarefas/T-151/outbox/tabelas/vazao-ollama.txt` → linha 31
+  (`4391 chars/s`); o `resultado.md` publicou a faixa como estável e `RC-T-151` r1 achado 4
+  refutou com medição controlada. O erro é a palavra, não o número ausente.
+- Um portão de **presença-por-token** foi simulado pela revisão adversarial de `OP-620`
+  [relato do revisor, 2026-09-05; script fora do repositório, **não regenerável daqui**]:
+  números da prosa ausentes do resto da outbox — T-148 12%, T-151 21%, T-152 33%, T-150 40%,
+  quase todos derivados legítimos (razões, percentuais, R²). Presença não é o predicado.
+
+Consequência para esta OP: reexecutar e comparar valor é o único desenho mecânico que alcança
+a família de erro dominante medida em 2026-09-05 (número presente, lido ou rotulado errado).
+A questão de sandbox que bloqueia a decisão é o que vale destravar.

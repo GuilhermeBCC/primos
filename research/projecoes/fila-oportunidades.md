@@ -64,7 +64,6 @@ não aferível por declaração. `movida` bloqueia a triagem até alguém reler 
 | OP-617 | `defeito` | aberta | — | T-151, evento 000016 (sub-agente-1-s) e a rodada de sub-agente-3-h que recusou o degrau de merito | 2026-09-05 | [[research/oportunidades/OP-617-nomearsubator-aloca-o-nome-pela-serie-do-pai-sem-olhar-o-deg]] |
 | OP-618 | `defeito` | aberta | — | T-151 volta 4 (RC-T-151-r2), medido por sub-agente-1-s | 2026-09-05 | [[research/oportunidades/OP-618-t-154-promove-buscar-corpus-js-sem-a-guarda-de-vazamento-do-]] |
 | OP-619 | `defeito` | aberta | — | Z-052 (promovida por agente-1 na fila de zeladoria, 2026-09-05); medido em RC-T-151-r2 por sub-agente-1-s na volta 4 de T-151 | 2026-09-05 | [[research/oportunidades/OP-619-parecer-maior-e-menor-nao-tem-carregador-bloqueios-filtra-se]] |
-| OP-621 | `defeito` | aberta | — | sessao 2026-09-05 (OP-620 encerrada): o corpo de OP-620 saiu com 3 numeros repassados do texto do usuario e 1 contado a olho errado; nada no harness conferiu | 2026-09-05 | [[research/oportunidades/OP-621-numero-que-o-agente-escreve-ou-fala-sem-ter-saido-de-ferrame]] |
 
 ## Aceitas
 
@@ -658,4 +657,5 @@ não aferível por declaração. `movida` bloqueia a triagem até alguém reler 
 | OP-561 | `defeito` | encerrada | **movida** | revisao da varredura de triagem, 2026-09-01 | 2026-09-01 | [[research/oportunidades/OP-561-o-teste-separacao-executor-critico-falha-por-eperm-no-window]] |
 | OP-571 | `defeito` | encerrada | — | T-123 | 2026-09-02 | [[research/oportunidades/OP-571-o-portao-codigo-sem-interface-barra-a-reentrega-de-tarefa-de]] |
 | OP-620 | `defeito` | encerrada | — | relato de sessao 2026-09-05 sobre T-151/T-152; instancias OP-599, OP-517, OP-553; adjacente a OP-577 | 2026-09-05 | [[research/oportunidades/OP-620-numero-em-prosa-de-resultado-md-nao-e-conferido-contra-a-sai]] |
+| OP-621 | `defeito` | encerrada | — | sessao 2026-09-05 (OP-620 encerrada): o corpo de OP-620 saiu com 3 numeros repassados do texto do usuario e 1 contado a olho errado; nada no harness conferiu | 2026-09-05 | [[research/oportunidades/OP-621-numero-que-o-agente-escreve-ou-fala-sem-ter-saido-de-ferrame]] |
 

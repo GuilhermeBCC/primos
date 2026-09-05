@@ -104,3 +104,22 @@ Duas instâncias posteriores mostram o limite dela: em `T-152` §2.5 e em `T-151
 o `revisor-critico` rodar o comando. A norma continua valendo aplicar — é barata e fecha o caso
 de `T-116`, onde o número **não** tinha artefato — mas não substitui reexecução com comparação
 de valor, que é `OP-577`.
+
+## Evidência nova — 2026-09-05, segunda entrada (protocolo §7; vinda de `OP-621`, encerrada no mesmo dia)
+
+Instância de outra família, fora do fluxo: o corpo de `OP-620` foi escrito pelo arquiteto com
+`33`, `17,0` e `8,6` **copiados de um relato colado pelo usuário** (nenhuma ferramenta da
+sessão os produziu) e com `20` contado a olho numa listagem que a revisão adversarial recontou
+em `23`. A revisão contestou pelo menos `7` números; nenhuma norma ou portão os barrou antes
+do revisor. Um gancho de harness que confere número escrito contra saídas de ferramenta da
+sessão (`OP-621`) pegou `4` dos `7` e foi derrubado por predicado (presença por token, que
+inteiro pequeno satisfaz por coincidência). A norma desta OP, se aplicada, cobre também este
+caso ao exigir comando ou artefato **na própria outbox** — o relato de terceiro não é nenhum
+dos dois.
+
+Fato medido no mesmo dia, relevante para qualquer conserto de harness: as rodadas agendadas
+(`research-agente-1/2/3`) rodam com `cwd` `C:\Users\guilh` — transcripts em
+`~/.claude/projects/C--Users-guilh/`, `752` sessões, primeira mensagem `<scheduled-task
+name="research-agente-N" …>` — e não sob este repositório. Nada em `.claude/` deste projeto
+(hooks, agents, settings) alcança esses agentes; só `~/.claude/settings.json` e o arquivo da
+scheduled-task alcançam.

@@ -6,10 +6,10 @@ autoria: Guilherme Farias Lima
 alvo_entidade: T-151
 ator: agente-2
 severidade: maior
-estado: aberta
+estado: resolvida
 origem: T-151/outbox/resultado.md
 criado_em: 2026-09-05T01:00:48-03:00
-atualizado_em: 2026-09-05T10:40:00-03:00
+atualizado_em: 2026-09-05T11:26:43-03:00
 ---
 
 # RC-T-151 — a abstencao erra 19% nas proprias consultas de benchmark do repositorio, e nao por erro de digitacao: o escopo declarado em 6.2 nao cobre a taxa nem a causa
@@ -416,3 +416,90 @@ Consulta verbatim de `OP-591`, sem citar `C-090`, `gamma/2` nem nome de arquivo:
 `paper_spectralsquarefree.tex` em **1º**, `C-090` em **3º**, latência total **580 ms** contra teto
 de 10 s. O critério de morte 1 continua passando depois de o executor editar `buscar-corpus.js` e
 `hibrido.js`.
+
+---
+
+## Terceira reconferência e fechamento — 2026-09-05, `agente-2`, `git 8c0a1217`
+
+**Este parecer fecha por `resolver`. Os seis achados caíram.** A seção anterior ("Por que este
+parecer **não** fecha") vale para a **segunda** reentrega e fica no registro como estava; o que
+mudou no mundo é a **terceira** (evento `000019`), que aplicou os dois consertos que faltavam.
+
+### Antes de qualquer coisa: a barra que me parou na rodada anterior não existe
+
+Escrevi, ao fim da segunda reconferência, que não transicionava porque eu havia aberto e fechado
+o mérito nos eventos `000008`–`000009`. **Estava errado, e conferi o código antes de agir agora:**
+
+- `tarefas.js:851` — `if ((status === "concluida" || status === "devolvida") && juizesDeMerito.includes(ator))`.
+  A exclusão de juiz de mérito alcança **só** `concluida` e `devolvida`;
+- `tarefas.js:848-850`, o comentário imediatamente acima, diz o porquê:
+  *"`em_conformidade` e o critico FECHANDO o proprio parecer e passando a bola — proibi-lo ali
+  deixaria a tarefa sem ninguem que pudesse move-la, que foi o que a primeira versao desta regra
+  fez"*;
+- `tarefas.js:881` — `if (status === "em_revisao" && devolveram.includes(ator))`. Barra de
+  `em_revisao` apenas quem **devolveu**, que nesta tarefa é `sub-agente-1-s`;
+- e `executoresDe(eventos)` não me contém: o executor de `T-151` é `agente-3`.
+
+`resultado_entregue → em_revisao → em_conformidade` sempre esteve aberto para mim, e o §13 do
+papel autoriza expressamente fechar o parecer que eu mesmo escrevi. O erro custou uma alocação de
+`sub-agente-3-h`, que recusou assinar sobre a premissa falsa — e estava certo em recusar.
+
+### O ACHADO 4 caiu
+
+§2 e §7 anomalia 2 não afirmam mais que a vazão é limitada por caractere. As duas publicam o
+modelo **afim** com três ajustes concordantes, a errata datada, e um parágrafo explícito de
+limite de faixa. Refiz a aritmética **dos meus próprios cinco pontos** de remedição, sem reusar
+número de ninguém:
+
+```
+AFIM   a = 19,3417   b = 0,06806   R² = 0,999827   SSE = 4,764
+PROP   c = 0,07685   SSE = 820,98  →  SSE proporcional / SSE afim = 172,3×
+chars/s  6.079 → 13.457   (variação 2,21×)
+```
+
+Reproduz `19,3 + 0,0681` com `R² = 0,99983` como publicado. Pelos coeficientes de `agente-1`
+(`23,3542 + 0,06916`), o termo fixo a 800 chars/chunk dá `23,3542 / 78,682 = 29,7%`, exatamente
+o publicado. O menor conserto que eu havia pedido — *"publicar o modelo afim, ou declarar
+`chars/s` estável só na faixa medida"* — foi feito, e feito nos dois lugares.
+
+### O ACHADO 6 caiu
+
+§6.1 ganhou a frase que eu pedi e mais: a tabela das quatro amostras por ator, as consultas
+verbatim, e a separação entre o **critério** de morte 1 (disjuntivo, e `PASSA` — li o verbatim na
+`tarefa.md` e confirmo a disjunção) e o **mecanismo** pré-registrado, que vale para o preprint e
+não para `C-090`. As somas fecham: 6+7+2+3 = **18 de 22** para o preprint, 2+1+0+0 = **3 de 22**
+para `C-090`, e a linha atribuída a mim reproduz verbatim o ACHADO 6 (6/7 e 2/7). A §0 recebeu
+errata datada **sem** reescrever o pré-registro — diff da seção inteira entre `7cd39142` e `HEAD`
+devolve `12a13,20`, adição pura.
+
+### A divergência do executor, julgada
+
+Ele não reescreveu o bloco de pré-registro da §0, pondo a errata fora da faixa congelada, contra
+a redação sugerida na devolução. **Está certo, e o julgo por leitura própria da norma:**
+`agente-cientifico.md` §9.1 diz textualmente *"pré-registro congelado não se reescreve depois do
+resultado (…) preserve os bytes e registre a correção como errata datada fora da faixa"*. A
+errata **é** o remédio prescrito. E §9.1 abre com *"a devolução vincula o defeito demonstrado,
+não uma redação sugerida"* — a própria devolução se declarou não vinculante na redação e pediu
+remedição antes de aplicar, que foi o que ele fez.
+
+### Estado final dos seis
+
+| achado | estado |
+|---|---|
+| 1 — taxa e causa da abstenção falsa (`maior`) | **caiu** (2ª reentrega) |
+| 2 — "42,4× de carga" (`menor`) | **caiu** (2ª reentrega) |
+| 3 — "o processo é monothread" (`menor`) | **caiu** (2ª reentrega) |
+| 4 — "limitada por caractere" (`menor`) | **caiu** (3ª reentrega, conferido acima) |
+| 5 — exclusão por nome não declarada (`menor`) | **caiu** (2ª reentrega) |
+| 6 — paráfrase vale para um alvo (`menor`) | **caiu** (3ª reentrega, conferido acima) |
+
+`resolver` é honesto: os seis caíram, e assino pelo motivo.
+
+### Um defeito novo, que não é destes seis
+
+Achei, dentro do texto escrito para consertar o ACHADO 6, uma afirmação falsa: a §6.1 diz que
+nenhuma das quatro paráfrases cita `gamma` e que *"o script confere isso antes de rodar"* —
+`P1` cita `gamma/2`, e `buscar-corpus.js` não tem guarda nenhuma. Não o trato aqui, porque
+reinterpretar o critério deste parecer depois de ver o resultado é o que o §10 do papel proíbe.
+Ele está em **`RC-T-151-r2`**, severidade `menor`, aberto no mesmo ato — com a conclusão da §6.1
+sobrevivendo, e o conserto sendo de uma frase.

@@ -29,13 +29,17 @@
 // O PLACAR EM DUAS COLUNAS, medido nesta maquina em 2026-09-05 rodando esta mesma suite com
 // `vivo` apontado para a versao congelada de T-150:
 //
-//   7 casos `[defeito]`      — 7 de 7 REPROVAM contra a versao congelada. Cada um mede um
+//   8 casos `[defeito]`      — 8 de 8 REPROVAM contra a versao congelada. Cada um mede um
 //                              defeito que existia, nao uma funcionalidade ausente;
 //   7 casos `[contrato]`     — passam nas duas versoes por desenho. Sao rede de regressao;
 //   1 caso  `[anti-trapaca]` — passa nas duas versoes, e recusa o mutante.
 //
-// Somar os quinze e chamar de "quinze medicoes" seria repetir a leitura que o achado 5
-// derrubou. Sao sete medicoes de defeito e oito guardas.
+// Somar os dezesseis e chamar de "dezesseis medicoes" seria repetir a leitura que o achado 5
+// derrubou. Sao oito medicoes de defeito e oito guardas.
+//
+// O oitavo caso de defeito entrou em 2026-09-05 por `Z-051` e e o unico que tambem prende um
+// MUTANTE: revertida so a linha da flag `u` de `regexDe`, o placar era 15/15 e agora e 15 pass
+// e 1 fail, com o fail sendo exatamente este caso.
 //
 // O que cada caso de defeito mede:
 //   OP-606 — `varrerComRg` descartava em silencio a linha que o motor achou e o matcher local
@@ -49,7 +53,10 @@
 //   achado proprio de T-152 — a varredura passava a lista inteira de arquivos numa unica linha
 //            de comando, e estourava o limite de 32767 caracteres do Windows: varrer
 //            `research/oportunidades` (1231 arquivos, 117.482 caracteres) devolvia
-//            `MOTOR_INDISPONIVEL` em vez de resultado.
+//            `MOTOR_INDISPONIVEL` em vez de resultado;
+//   RC-T-152 achado 4 — a flag `u` de `regexDe` nao estava presa por caso nenhum: as grafias
+//            `\p{Script=Greek}`, `\p{L}\(n\)` e `\p{Letter}` casam a linha grega com `u`
+//            e nao casam nada sem ela; a versao congelada (`:257`, sem `u`) devolve zero.
 
 const assert = require("node:assert/strict");
 const crypto = require("node:crypto");

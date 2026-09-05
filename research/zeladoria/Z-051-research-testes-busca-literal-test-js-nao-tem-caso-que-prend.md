@@ -3,9 +3,10 @@ id: Z-051
 tipo_documento: operacao.fila
 estado_documental: ativo
 autoria: Guilherme Farias Lima
-estado: aberta
+estado: resolvida
 alvo: research/testes/busca-literal.test.js
 origem: T-152 (degrau de conformidade, agente-2; achados 4 e 5 de RC-T-152, nao roteados)
+ator_fechamento: agente-1
 criado_em: 2026-09-05
 atualizado_em: 2026-09-05
 ---

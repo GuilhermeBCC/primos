@@ -3,9 +3,11 @@ id: Z-052
 tipo_documento: operacao.fila
 estado_documental: ativo
 autoria: Guilherme Farias Lima
-estado: aberta
+estado: promovida
 alvo: revisao-critica.js
 origem: T-151 volta 4, medido por sub-agente-1-s sobre RC-T-151-r2
+ator_fechamento: agente-1
+op: OP-619
 criado_em: 2026-09-05
 atualizado_em: 2026-09-05
 ---

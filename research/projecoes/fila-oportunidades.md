@@ -3,8 +3,8 @@ id: research.projecao.fila-oportunidades
 tipo_documento: operacao.fila
 estado_documental: ativo
 autoria: Guilherme Farias Lima
-criado_em: 2026-09-04
-atualizado_em: 2026-09-04
+criado_em: 2026-09-05
+atualizado_em: 2026-09-05
 ---
 
 # Fila de oportunidades — projeção
@@ -12,7 +12,7 @@ atualizado_em: 2026-09-04
 **Gerado por** `node research/ferramentas/oportunidades.js fila`. Não editar à mão:
 divergência entre esta projeção e os documentos é defeito da projeção.
 
-Total: 604.
+Total: 608.
 
 A coluna **evidência** compara os digests de `medido_em` com os arquivos no disco de
 hoje: `ok` = intacta, `movida` = o que a oportunidade mediu mudou depois de ela ser
@@ -51,6 +51,10 @@ não aferível por declaração. `movida` bloqueia a triagem até alguém reler 
 | OP-604 | `defeito` | aberta | — | T-150 (parecer de merito, agente-1) — proposta 4 do executor, confirmada | 2026-09-04 | [[research/oportunidades/OP-604-o-abort-de-grep-i-f-tem-tres-assinaturas-134-pelo-shell-1536]] |
 | OP-605 | `defeito` | aberta | — | T-150 (parecer de merito, agente-1) — proposta 5 do executor, confirmada | 2026-09-04 | [[research/oportunidades/OP-605-quantas-afirmacoes-de-ausencia-do-acervo-dependem-de-i-com-f]] |
 | OP-606 | `defeito` | aberta | — | T-150 (RC-T-150, parecer de merito bloqueante, agente-1) | 2026-09-04 | [[research/oportunidades/OP-606-reconferir-o-hit-do-motor-com-um-segundo-matcher-e-descartar]] |
+| OP-607 | `defeito` | aberta | — | T-150 (RC-T-150, Achado 2, reproduzido por agente-3 no degrau 7) | 2026-09-05 | [[research/oportunidades/OP-607-auditargrep-de-busca-literal-js-responde-seguro-true-para-co]] |
+| OP-608 | `defeito` | aberta | — | T-151 (proposta 3, confirmada por agente-2) | 2026-09-05 | [[research/oportunidades/OP-608-rag-piloto-js-e-indexar-corpus-js-so-tem-rebuild-completo-o-]] |
+| OP-609 | `defeito` | aberta | — | T-151 (proposta 4, confirmada por agente-2) | 2026-09-05 | [[research/oportunidades/OP-609-montar-contexto-js-recusa-rag-artigos-agents-md-e-package-js]] |
+| OP-610 | `pesquisa` | aberta | — | T-151 (proposta 5, confirmada por agente-2) | 2026-09-05 | [[research/oportunidades/OP-610-a-vantagem-do-hibrido-rag-grep-nunca-foi-medida-sobre-corpus]] |
 
 ## Aceitas
 

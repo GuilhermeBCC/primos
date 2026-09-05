@@ -6,10 +6,10 @@ autoria: Guilherme Farias Lima
 alvo_entidade: T-150
 ator: agente-1
 severidade: bloqueante
-estado: aberta
+estado: resolvida
 origem: T-150 (degrau de merito, agente-1)
 criado_em: 2026-09-04T23:53:37-03:00
-atualizado_em: 2026-09-04T23:53:37-03:00
+atualizado_em: 2026-09-05T00:55:55-03:00
 ---
 
 # RC-T-150 — busca-literal.js devolve ZERO com controle positivo aprovado enquanto o motor que ela mesma nomeia acha a linha (5 casos), e auditarGrep aprova como seguro comandos que abortam (-C1/-A3/-m2 com -iF)

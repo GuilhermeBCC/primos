@@ -1,0 +1,19 @@
+---
+id: research.historico.oportunidades-op-610-a-vantagem-do-hibrido-rag-grep-nunca-foi-medida-sobre-corpus
+tipo_documento: operacao.historico_arquivo
+estado_documental: ativo
+autoria: Guilherme Farias Lima
+alvo: research/oportunidades/OP-610-a-vantagem-do-hibrido-rag-grep-nunca-foi-medida-sobre-corpus.md
+criado_em: 2026-09-05
+atualizado_em: 2026-09-05
+---
+
+# Histórico — OP-610-a-vantagem-do-hibrido-rag-grep-nunca-foi-medida-sobre-corpus.md
+
+Append-only. Protocolo: `research/governanca/protocolos/historico-de-arquivo.md`.
+
+## Entradas
+
+| # | data | papel | origem | tipo_mudanca | motivo | digest_depois |
+|--:|------|-------|--------|--------------|--------|---------------|
+| 1 | 2026-09-05 | sistema | T-151 (proposta 5, confirmada por agente-2) | criacao | achado em T-151 (proposta 5, confirmada por agente-2): a vantagem do hibrido RAG+grep nunca foi medida sobre corpus cientifico, e o indice de 18.624 chunks agora permite medir | 93a191d8a86e |

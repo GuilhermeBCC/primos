@@ -47,13 +47,35 @@ novo (`RC-T-151` ACHADO 2). O gerador publica **as duas razões de carga** — 4
 **5,9× (o que a consulta paga)** — e a §4.1 cita a segunda. Trocar 381 por 260 sem isso teria
 consertado a aritmética e mantido a leitura errada.
 
-**O que esta reentrega deliberadamente NÃO tocou.** `RC-T-151` está `aberta`, severidade
-`maior`, e os achados 2, 4 e 6 são de **mérito** — quem os resolve é um `revisor-critico`, não
-o executor. Em particular, *"a vazão é limitada por caractere, não por chunk"* (§2, §7 anomalia
-2) continua como está, apesar de o ACHADO 4 tê-la refutado por variação controlada: não é meu
-papel julgar isso. Onde uma medição **minha** contradiz o texto — as 20 threads de
-`llama-server` contra a inferência "o processo é monothread" — a correção entrou, porque
-publicar afirmação que a própria saída desmente é o defeito F2 com outro nome.
+Onde uma medição **minha** contradiz o texto — as 20 threads de `llama-server` contra a
+inferência "o processo é monothread" — a correção entrou, porque publicar afirmação que a
+própria saída desmente é o defeito F2 com outro nome.
+
+## Terceira reentrega — as duas afirmações que a segunda deixou de pé
+
+Devolvida de novo em `em_conformidade → devolvida` (evento `000016`, `sub-agente-1-s`), **eixo
+rito**, por dois defeitos: a §2 e a §7 anomalia 2 publicavam em negrito *"a vazão é limitada por
+caractere, não por chunk"*, e a §6.1 publicava a robustez a paráfrase sem dizer para qual alvo
+ela vale.
+
+**Retiro o motivo que dei na volta anterior**, que era *"os achados 4 e 6 são de mérito e quem os
+resolve é um `revisor-critico`, não o executor"*. Ele não se sustenta: o mérito **foi** julgado,
+por dois atores distintos e no mesmo sentido — `agente-2` dentro de `RC-T-151` (achado 4 original
+e remedição) e `agente-1` no evento `000015` desta tarefa —, e os dois pediram a **mesma** frase.
+Aplicar no relatório o texto que o crítico já mediu não é julgar; deixar de aplicá-lo é publicar
+o que a própria saída bruta desmente, que é o defeito F2 com um terceiro nome. A distinção que eu
+usei — mérito × rito — separa **quem decide**, não **quem digita**; ela não me autorizava a
+manter no documento uma afirmação medida como falsa quatro vezes.
+
+| defeito | onde | o que era | o que mudou |
+|---|---|---|---|
+| **F5** — afirmação refutada pela própria saída | §2 e §7 anomalia 2 | *"a vazão é limitada por caractere"*, sustentada por `chars/s` *"estável em ~4.400–5.100"* | as duas passam a publicar o **modelo afim** e a declarar a faixa em que `chars/s` foi medido |
+| **F6** — limite medido não declarado | §6.1 (e §0) | a tabela do critério 1 traz os dois alvos no top 10, sem ressalva | §6.1 declara que a robustez a paráfrase foi verificada para **um** alvo, com as consultas verbatim; §0 recebe errata datada, sem reescrever o pré-registro |
+
+**Reproduzi os dois antes de editar** (papel §9.1), e as duas conferências estão nas seções: uma
+corrida nova de `medir-vazao-ollama.js` e quatro paráfrases novas por `buscar-corpus.js`. Nenhum
+número que já reproduzia foi tocado, nada foi reindexado e nenhum gerador foi alterado nesta
+volta.
 
 ---
 
@@ -68,6 +90,14 @@ publicar afirmação que a própria saída desmente é o defeito F2 com outro no
   dois alvos aparece no top 10.
 - **Critério de morte:** os três de `OP-602`, pré-registrados pelo dono na `tarefa.md` e
   **não reescritos** por esta entrega. Reproduzidos e julgados na §6.
+
+> **Errata datada — 2026-09-05, terceira reentrega.** O pré-registro acima fica **verbatim**: o
+> papel proíbe reescrever pré-registro depois de ver o resultado (§9.1), e o mecanismo que ele
+> declara é justamente o que foi posto à prova. O resultado é **parcial, e o texto do bloco não
+> distingue os dois alvos**: *"embedding é insensível à grafia"* está demonstrado para
+> `paper_spectralsquarefree.tex` e **refutado** para `C-090`, cuja entrada no top 10 depende do
+> token literal `squarefree` na consulta. Quatro medições independentes, uma delas minha, na
+> §6.1. Onde a hipótese diz "os dois alvos", leia "um deles".
 
 ---
 
@@ -153,9 +183,37 @@ média** sobre os 18.624 chunks. Ela começou acima da amostra (o corpus complet
 maiores: `.tex` e `fontes-legadas` têm linhas longas que enchem o teto de 3.200 caracteres) e
 terminou abaixo, conforme a máquina esvaziou — o jogo foi fechado no meio da corrida. Isso é
 **variação de carga somada a variação de tamanho de chunk**, e as duas não foram separadas.
-**A vazão é limitada por caractere, não por chunk** — `chars/s` ficou estável em ~4.400–5.100
-enquanto `ms/chunk` variou por 2,5×. Publicar `ms/chunk` como constante de projeto erraria por
-esse fator.
+**O custo por chunk é afim, e nem `ms/chunk` nem `chars/s` é constante de projeto.**
+`ms/chunk ≈ a + b·chars`, com um termo **fixo** por chunk mais um proporcional ao caractere —
+três variações controladas de tamanho de chunk (`N = 32` fixo, 200 a 3.200 caracteres) o mediram
+independentemente e concordam: `27 + 0,066·chars` (`RC-T-151` ACHADO 4), `19,3 + 0,0681·chars`
+com `R² = 0,99983` (remedição de `agente-2` no mesmo parecer) e `23,36 + 0,06916·chars` com
+`R² = 0,99938` (`agente-1`, evento `000015` desta tarefa). Nessas três séries `chars/s` **varia
+2,22× a 2,6×** — a mesma ordem do fator `2,5×` de `ms/chunk`, então o contraste entre as duas
+grandezas não existe; e o modelo proporcional puro (`0,07978·chars`), que é o que "`chars/s`
+constante" afirma, tem `SSE` **68,4× pior** que o afim. Pelo ajuste de `agente-1`, o termo fixo
+é **29,7%** do custo em 800 chars/chunk, que é a média real deste corpus.
+
+> **Errata da segunda entrega, aplicada nesta volta.** Aqui se lia, em negrito, *"a vazão é
+> limitada por caractere, não por chunk — `chars/s` ficou estável em ~4.400–5.100"*. Era falso, e
+> a **saída bruta desta própria entrega** já o dizia: `vazao-ollama.txt` mede a corrida 2 em
+> **9.181 / 9.723 / 9.676 chars/s a 799 chars/chunk** contra **4.391 / 4.979 / 5.139 a 788** na
+> corrida 1 — com o tamanho de chunk praticamente igual, `chars/s` se moveu **2,09×** só por
+> estado de máquina, exatamente como `ms/chunk`. Pior: os `~4.400–5.100` publicados vinham da
+> corrida 1, que a linha 27 do mesmo arquivo declara **não regenerável**. Mais dois pontos, fora
+> da faixa publicada, pelo gerador publicado (`medir-vazao-ollama.js --arquivos 8 --batches 16`):
+> **7.401 chars/s a ~633 chars/chunk** (`sub-agente-1-s`, evento `000016`) e **7.286 chars/s a
+> 633 chars/chunk, 86,9 ms/chunk** (medido por mim agora, `git HEAD 79c3905c`, CPU 7%/2%,
+> `cpu/parede = 0,78`), os dois reproduzindo-se em **1,6%**. Quatro pontos varrem **4.391 a
+> 9.723 chars/s** enquanto o tamanho de chunk mal se move: "estável" não é leitura possível da
+> saída.
+
+**O limite do que esta seção afirma.** O ajuste afim vale na faixa **200–3.200 caracteres por
+chunk**, com `N = 32`, nesta máquina e neste modelo; os coeficientes variam de ~19 a ~27 ms de
+termo fixo entre as três séries, e essa dispersão é de carga de máquina, não de modelo. Para
+projeto, use o **afim** com a incerteza dos coeficientes; qualquer número único — `ms/chunk` ou
+`chars/s` — só vale dentro da faixa de tamanho em que foi medido, e nenhuma das duas grandezas
+sobrevive à mudança de carga.
 
 ---
 
@@ -359,6 +417,48 @@ não vaza para dentro da pergunta.
 | `C-090` | **fora do top 10** | **posição 3** |
 | `paper_spectralsquarefree.tex` | **fora do top 10** | **posição 1** |
 
+**O limite desta tabela, e ele é estreito: os dois alvos entram, mas só um resiste a
+paráfrase.** A linha do `C-090` acima vale para **esta consulta**, que carrega o token literal
+`squarefree`. Reformulada a mesma pergunta sem esse token, `C-090` sai do top 10 e o preprint
+fica. Quatro medições independentes, por quatro atores, pelo mesmo eixo:
+
+| quem | reformulações | `paper_spectralsquarefree.tex` no top 10 | `C-090` no top 10 |
+|---|---|---|---|
+| `agente-2` (`RC-T-151` ACHADO 6) | 7 (5 sem o token) | 6/7, 1º em 4 | **2/7** — e são as duas **com** o token |
+| `agente-1` (evento `000015`) | 8 (4 sem o token) | 7/8, 4/4 nas sem o token | **1/8** — e essa carrega o token; **0/4** sem ele |
+| `sub-agente-1-s` (evento `000016`) | 3, todas sem o token | 1º em 2 (a 3ª caiu em abstenção) | **0/3** |
+| `agente-3` (esta volta, abaixo) | 4, todas sem o token | 3/4 (2º, 4º, 2º; a restante caiu em abstenção) | **0/4** |
+
+Minhas quatro, verbatim, para que o número seja regenerável por
+`node buscar-corpus.js --consulta "<texto>" --top 10` — nenhuma cita `C-090`, `gamma`,
+`spectralsquarefree`, `paper_`, `.tex` nem o token `squarefree`, e o script confere isso antes
+de rodar:
+
+```
+P1  picos na transformada de Fourier do erro da contagem de inteiros livres de quadrados
+    nas alturas gamma/2                                        -> ABSTEVE
+P2  espectro do termo de erro da densidade 6/pi^2 tem linhas em metade das ordenadas dos
+    zeros nao triviais                                          -> preprint 2o,  C-090 fora
+P3  por que a analise espectral do resto do crivo de inteiros sem fatores quadrados mostra
+    frequencias na metade dos zeros                             -> preprint 4o,  C-090 fora
+P4  zeta(s)/zeta(2s) e a posicao dos picos de Fourier no erro da contagem de numeros
+    k-livres                                                    -> preprint 2o,  C-090 fora
+```
+
+Como controle positivo rodei a consulta verbatim do critério na mesma sessão: preprint em **1º**,
+`C-090` em **3º** — a tabela acima reproduz, e o que muda entre os dois casos é só o token.
+
+**O que isso muda e o que não muda.** Não muda o veredito: o critério de morte 1 é **disjuntivo**
+(*"não trouxer `C-090` **nem** `paper_...`"*) e continua **PASSANDO** — somadas as quatro
+amostras, o preprint entra no top 10 em **18 das 22** reformulações (as duas ausências que eu
+posso qualificar — a de `sub-agente-1-s` e a minha — são **abstenções**, não rankings ruins; as
+outras duas os autores não qualificaram), contra **3 de 22** do `C-090`, as três com o token.
+Muda o **mecanismo** que a §0 pré-registrou: a
+insensibilidade à grafia está demonstrada para o preprint e **não** para o `C-090`, cuja
+recuperação depende de casamento lexical do token. Esta entrega, portanto, afirma que a busca
+semântica resolve o caso de `OP-591` **por um dos dois alvos**; a robustez a paráfrase do outro
+**não foi estabelecida, e a medição diz que ela não vale**.
+
 O "antes" foi medido com **o mesmo motor de busca** (`buscar-corpus.js`) sobre o índice do
 piloto convertido para o formato novo — então a diferença é **do corpus**, não do motor. O
 top 10 do "antes" era ruído de governança: `agente-cientifico.md`, `revisor-critico.md`,
@@ -513,10 +613,21 @@ a folga desaparece, e quem reindexar precisa saber.
    Candidatos não testados: estado térmico, memória livre (12,3 GB contra 10,4 GB), e o que a
    GPU/iGPU estava fazendo. **O diagnóstico continua em aberto**, e é por isso que a tabela
    publica estado de máquina em vez de um `ms/chunk` avulso.
-2. **A vazão é limitada por caractere, não por chunk.** `ms/chunk` variou de 283 a 115 dentro
-   da mesma corrida conforme a máquina esvaziou e conforme o tipo de arquivo mudou;
-   `chars/s` ficou estável em ~4.400–5.100. Publicar `ms/chunk` como constante de projeto
-   erraria por 2,5x.
+2. **Nenhuma das duas grandezas de vazão é constante: o custo por chunk é afim.** `ms/chunk`
+   variou de 283 a 115 dentro da mesma corrida conforme a máquina esvaziou e conforme o tipo de
+   arquivo mudou — e `chars/s` varia tanto quanto. **O que era esperado:** que uma das duas
+   fosse o invariante. **O que foi observado:** `ms/chunk ≈ a + b·chars`, com termo fixo por
+   chunk, medido por variação controlada de tamanho três vezes e por três atores
+   (`27 + 0,066`; `19,3 + 0,0681`, `R² = 0,99983`; `23,36 + 0,06916`, `R² = 0,99938`), com
+   `chars/s` varrendo **2,22×–2,6×** entre 200 e 3.200 chars/chunk e o modelo proporcional puro
+   perdendo por `SSE` **68,4×**. **O teste que distingue** faixa estreita de invariante é
+   exatamente essa variação controlada de tamanho com `N` fixo — e ela já foi rodada.
+   **Errata:** este item publicava *"a vazão é limitada por caractere, não por chunk"*,
+   sustentado por *"`chars/s` ficou estável em ~4.400–5.100"*. Os `~4.400–5.100` são de **uma**
+   corrida, declarada **não regenerável** em `vazao-ollama.txt:27`; a corrida 2 do mesmo
+   programa, com o mesmo tamanho de chunk, mede **9.181–9.723**, e duas corridas reduzidas
+   posteriores medem **7.401** e **7.286** a 633 chars/chunk. A estabilidade era artefato de
+   faixa estreita de tamanho somada a uma única condição de máquina (§2).
 3. **`research/evidencias` tem 30,2% de duplicação interna** e `research/projecoes` 27,5% —
    ambos entraram no índice mesmo assim, porque são pequenos (630 e 462 chunks) e a
    duplicação não chega perto dos 83% que justificaram cortar `research/tarefas`. Registrado
@@ -531,6 +642,21 @@ a folga desaparece, e quem reindexar precisa saber.
   desenhado sobre esse resultado. Mas o próprio relatório declara: *"casos cobrem governança e
   ferramentas, não bundles científicos"*. Que a vantagem sobreviva a um corpus 24x maior é
   **hipótese herdada**, não medição desta tarefa. Proposto em `propostas.md`.
+- **Não medi robustez a paráfrase para os dois alvos — medi, e ela vale para um.** Somando as
+  quatro amostras independentes (§6.1), `paper_spectralsquarefree.tex` entra no top 10 em quase
+  toda reformulação; `C-090` entra **apenas** quando a consulta carrega o token literal
+  `squarefree`, e fica fora em **0/4 + 0/3 + 0/4** das que o evitam. O critério de morte 1 é
+  disjuntivo e passa; o **mecanismo** pré-registrado na §0 ("embedding é insensível à grafia")
+  está estabelecido para um alvo e refutado para o outro. Nenhuma amostra tem N para dizer
+  **por quê** — se é o texto do `C-090`, o tamanho do chunk, ou a concorrência de `OP-087`,
+  `OP-591` e `OP-595`, que descrevem o mesmo assunto e entraram no corpus depois do erro.
+- **Não estabeleci constante de vazão, e nenhuma existe nesta faixa.** O custo por chunk é
+  **afim** (§2, §7 anomalia 2), medido entre 200 e 3.200 chars/chunk com `N = 32`, nesta máquina
+  e neste modelo. Fora dessa faixa o ajuste não foi testado; dentro dela, o termo fixo vai de
+  ~19 a ~27 ms entre as três séries, e essa dispersão é **carga de máquina**, não modelo. Quatro
+  corridas de amostra do mesmo programa varrem `4.391–9.723 chars/s` com o tamanho de chunk
+  praticamente constante, então **nenhum número único de vazão desta entrega serve de constante
+  de projeto** — nem `ms/chunk`, nem `chars/s`. O que serve é o afim com incerteza declarada.
 - **Não medi degradação de ranking com o corpus maior**, que `OP-602` chama de risco central.
   O que existe é **um** caso (o critério de morte 1) que melhorou de "fora do top 10" para
   "1º e 3º". Um caso não é curva. `benchmark-rag-complexo.js` só sabe rodar contra

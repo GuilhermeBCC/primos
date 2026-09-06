@@ -4,13 +4,13 @@ tipo_documento: operacao.tarefa
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tarefa_id: T-159
-estado_operacional: criada
+estado_operacional: montando_contexto
 papel: agente-cientifico
 classe: plataforma
 prioridade: 0
 criterio_de_morte: A tarefa derivada **falha** se:  1. a reproducao com **40 rodadas de ator inedito** sobre copia da fila real **nao** confirmar a    corrida de repeticao — se a maior corrida for menor que `ATORES_ANTES_DE_ESCALAR`, a premissa    cai inteira; 2. o conserto proposto **reintroduzir** o falso positivo de `OP-514`: se um ator com transicao    legal disponivel passar a receber escalada de diretor em vez da ordem normal, o conserto e pior    que o defeito e a tarefa falhou; 3. depois do conserto, a mesma simulacao de 40 rodadas **continuar** sem alcancar nenhum degrau    abaixo da faixa de execucao. O item existe para destravar o que esta abaixo; se nao destrava,    nao serve.
 criado_em: 2026-09-06T14:18:31.562Z
-atualizado_em: 2026-09-06T14:18:31.562Z
+atualizado_em: 2026-09-06T14:25:00.626Z
 ---
 
 # T-159 — uma reivindicacao abandonada em executando serve a mesma ordem a todo ator para sempre: medidas 39 de 40 rodadas com…

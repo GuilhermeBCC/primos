@@ -1,0 +1,41 @@
+[
+{
+  "ok": true,
+  "claimId": "C-043",
+  "phase": "preparada",
+  "destination": "research/evidencias/brain/C-043/evidencia.md",
+  "issues": []
+}
+,
+{
+  "ok": true,
+  "claimId": "C-092",
+  "phase": "preparada",
+  "destination": "research/evidencias/brain/C-092/evidencia.md",
+  "issues": []
+}
+,
+{
+  "ok": true,
+  "claimId": "C-093",
+  "phase": "preparada",
+  "destination": "research/evidencias/brain/C-093/evidencia.md",
+  "issues": []
+}
+,
+{
+  "ok": true,
+  "claimId": "C-094",
+  "phase": "preparada",
+  "destination": "research/evidencias/brain/C-094/evidencia.md",
+  "issues": []
+}
+,
+{
+  "ok": true,
+  "claimId": "C-112",
+  "phase": "preparada",
+  "destination": "research/evidencias/brain/C-112/evidencia.md",
+  "issues": []
+}
+]

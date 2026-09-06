@@ -172,3 +172,7 @@ T-083 -- ENUMERACAO DE MUTANTES DE UMA EDICAO NO LACO DE 12_kummer_single_carry.
     compartilhado pelos cinco primos (desenho de RES-T-064 secao 2.1).
 
     ... n =  400  (124.2 s acumulados, +124.2 s desde o marco anterior)
+    ... n =  600  (308.6 s acumulados, +184.3 s desde o marco anterior)
+    ... n =  800  (543.4 s acumulados, +234.9 s desde o marco anterior)
+    ... n = 1000  (822.3 s acumulados, +278.9 s desde o marco anterior)
+    ... n = 1200  (1321.0 s acumulados, +498.7 s desde o marco anterior)

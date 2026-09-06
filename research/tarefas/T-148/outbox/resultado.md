@@ -4,11 +4,11 @@ tipo_documento: operacao.resultado
 estado_documental: em_revisao
 autoria: Guilherme Farias Lima
 criado_em: 2026-09-04
-atualizado_em: 2026-09-04
+atualizado_em: 2026-09-06
 tarefa_id: T-148
 papel: agente-cientifico
 ator: agente-2
-bundle_id: bundle:eb1ca800-abd2-4a9b-aa3b-1b6af4bf3f8d
+bundle_id: bundle:77ee4c74-4950-4b4a-aad3-cddfadcd3018
 estado_execucao: inconclusivo
 rigor: R2
 ---
@@ -412,10 +412,20 @@ usadas, e tres delas a `OP-591` nao nomeia:
    - **`rho/k` nao e zero trivial — e isto e incondicional.** Os triviais sao reais negativos
      (`Im = 0`, `Re < 0`), enquanto `rho/k = beta/k + i*gamma/k` tem `Re = beta/k > 0` (para
      `0 < beta < 1`, que e a faixa critica, sem RH) e `Im = gamma/k != 0` (o menor
-     `gamma_1 = 14,1347` da `gamma_1/k >= 3,5337` para `k <= 4`). Duas razoes independentes, e
+     `gamma_1 = 14,1347` da `gamma_1/k >= 3,5336` para `k <= 4`). Duas razoes independentes, e
      nenhuma delas usa RH;
    - **`rho/k` nao e zero nao-trivial — e isto usa RH.** Sob RH todo zero nao-trivial tem parte
      real `1/2`, e `Re(rho/k) = 1/(2k) <= 1/4 < 1/2` para todo `k >= 2`.
+
+   **Segunda errata desta secao** (2026-09-06; defeito 2 da devolucao formal, evento `000016`): a
+   versao anterior deste mesmo passo publicava `gamma_1/k >= 3,5337` para `k <= 4`, e a
+   desigualdade e **falsa na direcao escrita**, nas duas leituras possiveis de `gamma_1`. Medido
+   por caminho proprio, em `python`, antes de editar: `14,1347/4 = 3,533675` (o valor truncado que
+   a propria linha publica) e `14,134725141734693/4 = 3,533681285433673` (o valor completo) — os
+   dois **menores** que `3,5337`. O piso correto com quatro casas decimais e `3,5336`, que vale nas
+   duas leituras, e e o que a linha acima diz agora. **A conclusao do passo nao depende do
+   algarismo:** o que ela precisa e `Im != 0`, e `3,53` esta a mais de uma ordem de grandeza de
+   zero. O defeito era do numero publicado, nao do argumento.
 
    Logo o polo existe. **Sem RH, so a primeira metade se fecha:** sem RH nao se sabe onde estao os
    zeros nao-triviais, e `rho/k` poderia ser um deles.
@@ -503,10 +513,26 @@ nao me autoriza a abri-lo; a propria devolucao formal e explicita em nao exigir 
 O que registro aqui e o achado de `RC-T-148`, com atribuicao, nao uma leitura minha — nao conferi
 os trechos citados acima contra o arquivo, e essa conferencia continua por fazer nesta entrega.
 
-**O que isso muda:** ha **dois** precedentes internos, nao um. `C-090` cobre o enunciado numerico
-do caso `k=2`; o `paper_spectralsquarefree.tex` §5, segundo o parecer, cobre tambem a **derivacao**
-que a §8 desta entrega auditou. A consequencia do §0.2 do papel nao muda de direcao — continua
-sendo *validacao numerica*, nao descoberta —, ela so fica mais forte.
+**O que isso muda:** ha **ao menos dois** precedentes internos, nao um. `C-090` cobre o enunciado
+numerico do caso `k=2`; o `paper_spectralsquarefree.tex` §5, segundo o parecer, cobre tambem a
+**derivacao** que a §8 desta entrega auditou. A consequencia do §0.2 do papel nao muda de direcao
+— continua sendo *validacao numerica*, nao descoberta —, ela so fica mais forte.
+
+**Errata desta reentrega** (2026-09-06; defeito 3 da devolucao formal, evento `000016`; e o achado
+correspondente de `RC-T-148-r2`): a versao anterior escrevia *"ha **dois** precedentes internos,
+nao um"*, e `dois` e uma **contagem**, nao um piso. Contagem exige denominador, e esta entrega nao
+tem nenhum: a §12, item 8, declara que ela *"nao mediu precedencia no acervo de artigos, em ponto
+nenhum"*, e quatro paragrafos acima esta escrito que nao conferi os trechos citados contra o
+arquivo. Refiz a medicao por caminho proprio antes de corrigir — parser JSON sobre o campo
+`raizes` de `outbox/tabelas/portao-precedencia.json`
+(`sha256 2ba0b786d3b8ca678e5d82de18b20a691390d6dc9fe762c8e6ef9359998a8cf1`) devolve exatamente
+cinco raizes, e **nenhuma delas esta sob `artigos/`**. Logo o unico enunciado que a evidencia
+sustenta e um **piso**: *"ao menos dois precedentes internos, sendo um deles fora das raizes que
+esta entrega varreu"*. A §9, uma subsecao acima, instalou o denominador correto na direcao
+oposta — *"zero hits adicionais para estas 12 consultas nestas cinco raizes"*, nunca *"zero
+precedentes no repositorio"* —; escrever `dois` quebrava a mesma disciplina contando **para cima**
+sobre a populacao nao varrida, em vez de para baixo. `ao menos` aqui nao e hedge de cortesia: e o
+denominador.
 
 **O que isso NAO muda:** a §8 continua valendo como auditoria independente do argumento, porque
 foi feita sem ver o artigo, e ela ja recusava o ineditismo da derivacao por outro motivo (o passo
@@ -756,6 +782,76 @@ fenomeno.
 isso a entrega tem (§6, §7: quatro nulos, 200.000 sorteios). O que a frase falsa alegava a mais,
 reproducao independente, seria argumento para `R3`, e a entrega ja recusava `R3` por outros dois
 motivos. Removida a alegacao, `R2` continua sustentado, e agora sem apoio inexistente.
+
+---
+
+### 13.2 Errata da proveniencia: o `bundle_id` publicado no cabecalho era falso
+
+**Autoria desta terceira volta, declarada antes das erratas.** O corpo desta entrega — as medicoes,
+os cinco ataques, os nulos, a varredura, o portao e as erratas ate a §13.1 — e de `agente-2`, e o
+campo `ator` do cabecalho continua declarando `agente-2` porque e ele quem responde pelo que foi
+medido. As tres correcoes desta volta (o `bundle_id` da linha 11, a desigualdade da §8 e a contagem
+da §9.1) e as §§13.2 e 13.3 sao de `sub-agente-3-i`, que reconferiu cada uma por caminho proprio
+antes de editar e nao tocou em nenhuma medicao. O ledger registra a separacao pelo `--ator` das
+transicoes; esta linha existe para que o leitor do documento nao precise do ledger para saber
+disso.
+
+Defeito 1 da devolucao formal (evento `000016`), medido por `sub-agente-2-g` e reconferido por mim
+por caminho proprio antes de editar. A versao anterior desta entrega declarava, na linha 11 do
+proprio cabecalho, `bundle_id: bundle:eb1ca800-abd2-4a9b-aa3b-1b6af4bf3f8d`. Esse id **nao existe
+no bundle desta tarefa**. Minha medicao, de dentro do bundle congelado:
+
+```
+$ cd research/tarefas/T-148
+$ grep -rn "bundle:" bundle/manifesto.md bundle/contexto.md bundle/papel.md     bundle/instrucoes.md bundle/prova-contexto.md bundle/tarefa.md bundle/outbox/MANIFESTO.md
+bundle/manifesto.md:2:id: bundle:77ee4c74-4950-4b4a-aad3-cddfadcd3018
+bundle/manifesto.md:7:bundle_id: bundle:77ee4c74-4950-4b4a-aad3-cddfadcd3018
+bundle/contexto.md:2:id: bundle:77ee4c74-4950-4b4a-aad3-cddfadcd3018:contexto
+bundle/contexto.md:7:bundle_id: bundle:77ee4c74-4950-4b4a-aad3-cddfadcd3018
+bundle/papel.md:2:id: bundle:77ee4c74-4950-4b4a-aad3-cddfadcd3018:papel
+bundle/papel.md:7:bundle_id: bundle:77ee4c74-4950-4b4a-aad3-cddfadcd3018
+bundle/instrucoes.md:2:id: bundle:77ee4c74-4950-4b4a-aad3-cddfadcd3018:instrucoes
+bundle/instrucoes.md:7:bundle_id: bundle:77ee4c74-4950-4b4a-aad3-cddfadcd3018
+bundle/prova-contexto.md:2:id: bundle:77ee4c74-4950-4b4a-aad3-cddfadcd3018:prova-contexto
+bundle/prova-contexto.md:7:bundle_id: bundle:77ee4c74-4950-4b4a-aad3-cddfadcd3018
+bundle/outbox/MANIFESTO.md:2:id: bundle:77ee4c74-4950-4b4a-aad3-cddfadcd3018:outbox
+bundle/outbox/MANIFESTO.md:7:bundle_id: bundle:77ee4c74-4950-4b4a-aad3-cddfadcd3018
+```
+
+Doze linhas, seis arquivos, um unico id: `77ee4c74-4950-4b4a-aad3-cddfadcd3018`. Nenhuma ocorrencia
+de `eb1ca800`. (`bundle/tarefa.md` nao declara o campo, e por isso nao aparece na saida — sao seis
+arquivos, nao sete.) **O cabecalho passa a declarar o id que casa com `bundle/manifesto.md`.**
+
+**Denominador da minha medicao, declarado.** Eu medi dentro de `bundle/`, que e o unico mundo que
+a etapa 1 deste papel me autoriza. A afirmacao mais forte — *"`eb1ca800` nao aparece em nenhum
+arquivo do bundle, e as 8 ocorrencias no repositorio sao todas derivadas desta entrega"* — e de
+`sub-agente-2-g`, no motivo do evento `000016`, e a cito com atribuicao sem reivindica-la: varrer
+o repositorio seria reabrir a etapa 0 depois de ver o resultado. O que eu sustento e o suficiente
+para o conserto: o id publicado nao e o id do bundle contra o qual esta entrega foi executada.
+
+**Nao era fonte trocada, e isso importa para o alcance do conserto.** As coordenadas congeladas
+que esta entrega cita resolvem no bundle do disco — `bundle/tarefa.md:11` contem verbatim
+`(Medido hoje: 0 e 6.)`, e `bundle/prova-contexto.md:85` contem a linha de exclusao
+`artigos/INDEX.md e artigos/**`, ambas reconferidas por mim. Nenhuma citacao ficou orfa. O defeito
+era do pino, o conserto e de uma linha, e nenhum numero desta entrega muda por causa dele.
+
+**O que fica registrado e nao e desta entrega consertar:** `sub-agente-2-g` mediu, no mesmo motivo,
+que os bytes do bundle nao fecham por tres valores contra o mesmo teto (evento `000004` diz
+`977594`, o disco tem `989723`, `bundle/prova-contexto.md:98` declara `totalBytes 539502`, e o
+bundle tem zero bytes ``). Isso e defeito da ferramenta de montagem, ja enderecado por `Z-050`
+e `OP-601` — e `OP-601` mede que o campo `bundle_id` e opcional hoje (14 de 106 bundles o
+declaram). Declarei o id verdadeiro em vez de remover o campo porque um pino correto vale mais que
+campo ausente enquanto a convencao nao esta decidida; se a convencao for decidida ao contrario, a
+remocao e de uma linha.
+
+### 13.3 Errata de um numero publicado fora da outbox
+
+Achado 4 de `RC-T-148-r2`, que a devolucao formal explicitamente **nao** devolveu por nao viver na
+outbox. O motivo do evento `000013` publicou que esta entrega foi de `661 -> 816 linhas`. O numero
+esta errado: `wc -l outbox/resultado.md` devolvia **833** linhas no estado que o evento `000016`
+pinou por `sha256 854f3dcaed0ea48a...`, e eu conferi isso por caminho proprio antes de editar
+qualquer byte. Evento e imutavel e nao se reescreve; a errata fica aqui e no motivo desta
+reentrega. `OP-587` ja mede esta classe de defeito, entao nao abro oportunidade nova.
 
 ---
 

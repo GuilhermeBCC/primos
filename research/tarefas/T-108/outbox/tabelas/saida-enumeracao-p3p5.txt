@@ -177,3 +177,4 @@ T-083 -- ENUMERACAO DE MUTANTES DE UMA EDICAO NO LACO DE 12_kummer_single_carry.
     ... n = 1000  (822.3 s acumulados, +278.9 s desde o marco anterior)
     ... n = 1200  (1321.0 s acumulados, +498.7 s desde o marco anterior)
     ... n = 1400  (1695.0 s acumulados, +374.0 s desde o marco anterior)
+    ... n = 1600  (2432.5 s acumulados, +737.5 s desde o marco anterior)

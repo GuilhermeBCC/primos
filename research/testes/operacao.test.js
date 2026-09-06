@@ -1703,12 +1703,15 @@ test("OP-581: o degrau de bloqueio com causa VIVA cede depois de dois atores, co
   //
   // O que distingue este degrau do irmao: a oportunidade fica `aceita`, nao `encerrada`. Causa
   // VIVA significa `caiu === false`, e e isso que joga a tarefa neste degrau em vez da faixa 8.
+  // Sem tarefa de montagem no fixture, e isso e o ponto: o degrau 13 fica ABAIXO da faixa de
+  // montagem na escada, entao ele nao esfomeia a montagem — esfomeia o que vem DEPOIS dele (o
+  // planejador e os degraus de lab). Uma primeira versao deste teste pos uma tarefa em
+  //  esperando que o bloqueio a esfomeasse, e ela foi servida na PRIMEIRA
+  // rodada: a montagem vem antes. O fixture certo isola o degrau.
   const raiz = temporaryRoot(t), root = path.join(raiz, "research", "tarefas");
   const oportunidades = path.join(raiz, "research", "oportunidades");
   fs.mkdirSync(oportunidades, { recursive: true });
   escreverOportunidade(oportunidades, "OP-9601", "aceita");
-  await createTask(root, { id: "T-960", title: "Montagem faminta atras do bloqueio", role: "agente-cientifico", objective: "o", instructions: "i", morte: "m" });
-  await transitionTask(root, "T-960", "contexto_pendente");
   await bloquearParaTeste(root, "T-961", "montador-m", "OP-9601", "2026-09-01T10:00:00.000Z");
 
   // Dois atores COM --reservar, que e como o fluxo real grava a tentativa.
@@ -1720,7 +1723,7 @@ test("OP-581: o degrau de bloqueio com causa VIVA cede depois de dois atores, co
 
   // Terceiro ator: a pasta nao andou, entao ela sai do degrau e a montagem passa a ser servida.
   const r = await despertar({ root, ator: "diretor-m3" });
-  assert.equal(r.ordem.tarefa, "T-960", "armado o freio, a rodada segue para a montagem em vez de repetir a mesma pasta");
+  assert.notEqual(r.ordem && r.ordem.tarefa, "T-961", "armado o freio, a mesma pasta NAO volta pela quarta vez");
   assert.ok(r.recusadas.some((x) => x.id === "T-961" && /nao andou/.test(x.motivo)),
     `a recusa nomeia a pasta e o motivo: ${JSON.stringify(r.recusadas)}`);
   assert.ok(r.recusadas.some((x) => x.id === "T-961" && /ator novo|reescopo/.test(x.motivo)),

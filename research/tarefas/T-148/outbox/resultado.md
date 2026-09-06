@@ -27,9 +27,11 @@ publicados, digito a digito. Ataquei o resultado por cinco frentes. **A tese cen
    os picos de `gamma/2` desaparecem" acontece por acaso em 64 % dos sorteios;
 2. **o criterio de morte 1 dispara** sob a leitura literal do seu proprio texto, e tambem sob a
    leitura do codigo em 3 de 15 variantes de estimador;
-3. **o caso `k=2` ja e claim confirmado deste projeto** (`C-090`, CONFIRMED, ja classificado
-   `reproducao_resultado_conhecido`), ao contrario do que a "Busca de duplicata" de `OP-591`
-   afirma;
+3. **o caso `k=2` ja e claim confirmado deste projeto** (`C-090`: o `REGISTRY.md` congelado
+   marca a linha 206 com `✅` e a descreve como **verificacao numerica**, **nao teorema
+   novo**, **promovido a R3**), ao contrario do que a "Busca de duplicata" de `OP-591`
+   afirma. A classificacao `reproducao_resultado_conhecido` vem do dossie vivo, que **nao
+   esta neste bundle** — proveniencia declarada na §9;
 4. **os dois `sha256` que `OP-591` publica como pino dos geradores nao reproduzem** em nenhuma
    de 7 formas de bytes.
 
@@ -51,6 +53,32 @@ datadas, marcadas no lugar onde o erro estava** — nao reescrevi o texto errado
 Nada mais mudou: a reproducao da §4, os quatro nulos, a varredura de parametros, o
 `estado_execucao: inconclusivo` e o `rigor: R2` estao como estavam, e os `.py` e as tabelas da
 outbox nao foram tocados.
+
+**Quarta entrega — o que mudou e por que.** A terceira foi devolvida por defeito formal (evento
+`000022`, `sub-agente-2-h`) com cinco defeitos, todos meus e todos dentro desta outbox. Refiz cada
+medicao por caminho proprio **antes** de editar; os cinco procedem, e uma das sugestoes nao
+vinculantes **nao** procede (linha final desta tabela).
+
+| # | onde | o que estava errado | correcao |
+|---|---|---|---|
+| 1 | §9 | os tres campos do dossie de `C-090` afirmados em voz assertiva, sem dizer de qual copia vieram | §9 declara que **nenhuma copia congelada deste bundle os cobre**, com as tres medicoes que estabelecem isso, e marca a coordenada como nao resolvida |
+| 2 | §13.2 | universal *"nenhuma citacao ficou orfa"* | trocada pelo denominador medido: **duas** coordenadas conferidas, e a §9 registra uma que nao resolve |
+| 3 | §13.2 | *"o bundle contra o qual esta entrega foi executada"* | trocado por *"o bundle no disco desta tarefa"* — de dentro da outbox nao se observa o que o processo leu |
+| 4 | §9 | bloco que se apresenta como transcricao da linha 206 do `REGISTRY.md` escrevia o token `CONFIRMED` e elidia tres trechos sem marca | transcricao **integral** da linha 206, com o glifo `✅` que a fonte usa; o item 3 do resumo executivo deixa de atribuir `CONFIRMED` a essa fonte |
+| 5 | §13.2 | byte `CR` cru dentro de um code span, que renderizava vazio | escrito como `` `CR` `` com o code point ao lado |
+
+**Divergencia com a sugestao 4 da devolucao, registrada em vez de publicada.** A devolucao sugeriu
+*"atribuir `CONFIRMED` a linha 69 do mesmo `REGISTRY.md`"*. Medi antes de aplicar e **a sugestao
+nao se sustenta**: `grep -ic "confirmed" bundle/arquivos/fontes-legadas/brain/REGISTRY.md` devolve
+**0** — o token nao aparece em nenhuma linha do arquivo congelado, a 69 inclusive. O que a linha 69
+traz e `- **Claims confirmados**: C-072, C-073, **C-090** (verificacao), ...`, em portugues e sem o
+token. Segui o §9.1 do papel: consertei o defeito que a evidencia sustenta (a transcricao infiel) e
+**nao** publiquei a atribuicao sugerida. A origem real do token era o campo `legado_status` do
+dossie vivo, o que a §9 agora diz.
+
+Nada mais mudou nesta volta: nenhum numero, nenhuma secao de medicao (§4 a §8, §10, §11), nenhum
+dos 15 `sha256` de `outbox/codigo/` e `outbox/tabelas/`, e nem `estado_execucao: inconclusivo` nem
+`rigor: R2`.
 
 ---
 
@@ -474,11 +502,40 @@ O portao (`portao-precedencia.js buscar`, 12 consultas, 5 raizes, 1.390 arquivos
 `fontes-legadas/brain/REGISTRY.md` linha 206:
 
 > `C-090` | Ressonancias de Riemann na FFT do residuo de crivo squarefree normalizado
-> `x^{-1/4}` | CONFIRMED | *"Tipo: verificacao numerica (freq. gamma/2 preditas a priori pela
-> estrutura zeta(s)/zeta(2s) = formula de Weil), **nao teorema novo**"* | 30/mai
+> `$x^{-1/4}$` | ✅ | `generate_plots.py`. **Tipo: verificacao numerica** (freq. gamma/2
+> preditas a priori pela estrutura zeta(s)/zeta(2s) = formula de Weil), **nao teorema novo**.
+> Risco de artefato baixo (freq. nao-ajustadas). Promovido a R3 como verificacao
+> (auditoria P-012) | 30/mai
 
-E o dossie `research/evidencias/brain/C-090/evidencia.md` ja o classifica
+**Como ler esta transcricao.** Ela e integral: nada da linha 206 foi elidido. Acentos e
+letras gregas aparecem transliterados (`Ressonancias`, `gamma/2`, `zeta(s)`), que e a
+convencao ASCII deste documento inteiro; o campo de estado, ao contrario, e reproduzido
+como o glifo que a fonte usa (`✅`). **A fonte congelada nao escreve o token `CONFIRMED`
+nesse campo, e uma versao anterior desta entrega escrevia — era interpolacao minha, nao
+transcricao.** Medido em `bundle/arquivos/fontes-legadas/brain/REGISTRY.md`:
+`grep -ic "confirmed"` devolve **0** no arquivo inteiro (35.690 bytes), e
+`sed -n '206p' | cat -A` mostra `M-bM-^\M-^E` no terceiro campo, que e a codificacao UTF-8
+de `U+2705`. O token `CONFIRMED` desta entrega vinha do campo `legado_status` do dossie
+`research/evidencias/brain/C-090/evidencia.md`, que **nao esta neste bundle** (ver o
+paragrafo seguinte), e nao do `REGISTRY.md`.
+
+O dossie `research/evidencias/brain/C-090/evidencia.md` classifica `C-090` como
 `tipo_enunciado: reproducao_resultado_conhecido`, `originalidade: conhecida`, `rigor: R3`.
+
+**Proveniencia destes tres campos, declarada: eles NAO sao cobertos por copia congelada
+deste bundle.** Medido por mim, dentro da pasta desta tarefa:
+`find bundle -iname '*C-090*'` devolve **vazio**;
+`grep -rn "originalidade: conhecida" bundle/` devolve **vazio**;
+`grep -c originalidade outbox/tabelas/portao-precedencia.json` devolve **0**. Nenhum
+artefato congelado desta tarefa sustenta os tres campos, e o portao de precedencia nao os
+leu — ele varreu `REGISTRY.md`, nao o dossie. A frase acima e, portanto, **coordenada nao
+resolvida no bundle**, e fica marcada como tal em vez de apagada: ela nomeia o arquivo vivo
+a conferir e o que se espera achar la, que e o que permite ao proximo leitor mede-la.
+
+**Isto nao muda nenhuma conclusao desta entrega.** O que sustenta *"o caso `k=2` e
+validacao numerica de `C-090`"* e a linha 206 do `REGISTRY.md` congelado, transcrita acima
+e conferida byte a byte: ela ja diz **verificacao numerica**, **nao teorema novo** e
+**promovido a R3**. Os tres campos do dossie sao corroboracao redundante, nao a premissa.
 
 **`OP-591` §"Busca de duplicata" afirma o oposto**: *"nenhum `C-ID` cobre os picos em `gamma/2`
 do crivo squarefree"*. A afirmacao esta errada: `C-090` cobre o enunciado, a normalizacao
@@ -827,18 +884,21 @@ a etapa 1 deste papel me autoriza. A afirmacao mais forte — *"`eb1ca800` nao a
 arquivo do bundle, e as 8 ocorrencias no repositorio sao todas derivadas desta entrega"* — e de
 `sub-agente-2-g`, no motivo do evento `000016`, e a cito com atribuicao sem reivindica-la: varrer
 o repositorio seria reabrir a etapa 0 depois de ver o resultado. O que eu sustento e o suficiente
-para o conserto: o id publicado nao e o id do bundle contra o qual esta entrega foi executada.
+para o conserto: o id publicado nao e o id do bundle no disco desta tarefa.
 
 **Nao era fonte trocada, e isso importa para o alcance do conserto.** As coordenadas congeladas
 que esta entrega cita resolvem no bundle do disco — `bundle/tarefa.md:11` contem verbatim
 `(Medido hoje: 0 e 6.)`, e `bundle/prova-contexto.md:85` contem a linha de exclusao
-`artigos/INDEX.md e artigos/**`, ambas reconferidas por mim. Nenhuma citacao ficou orfa. O defeito
+`artigos/INDEX.md e artigos/**`, ambas reconferidas por mim. **O denominador desta frase e duas
+coordenadas, nao a entrega inteira:** a §9 registra uma coordenada que reconhecidamente **nao**
+resolve em copia congelada — os tres campos do dossie de `C-090`. O defeito
 era do pino, o conserto e de uma linha, e nenhum numero desta entrega muda por causa dele.
 
 **O que fica registrado e nao e desta entrega consertar:** `sub-agente-2-g` mediu, no mesmo motivo,
 que os bytes do bundle nao fecham por tres valores contra o mesmo teto (evento `000004` diz
 `977594`, o disco tem `989723`, `bundle/prova-contexto.md:98` declara `totalBytes 539502`, e o
-bundle tem zero bytes ``). Isso e defeito da ferramenta de montagem, ja enderecado por `Z-050`
+bundle tem zero bytes `CR` — `U+000D`, o byte `0x0D`). Isso e defeito da ferramenta de
+montagem, ja enderecado por `Z-050`
 e `OP-601` — e `OP-601` mede que o campo `bundle_id` e opcional hoje (14 de 106 bundles o
 declaram). Declarei o id verdadeiro em vez de remover o campo porque um pino correto vale mais que
 campo ausente enquanto a convencao nao esta decidida; se a convencao for decidida ao contrario, a

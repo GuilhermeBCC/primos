@@ -12,7 +12,7 @@ atualizado_em: 2026-09-06
 **Gerado por** `node research/ferramentas/oportunidades.js fila`. Não editar à mão:
 divergência entre esta projeção e os documentos é defeito da projeção.
 
-Total: 627.
+Total: 628.
 
 A coluna **evidência** compara os digests de `medido_em` com os arquivos no disco de
 hoje: `ok` = intacta, `movida` = o que a oportunidade mediu mudou depois de ela ser
@@ -71,6 +71,7 @@ não aferível por declaração. `movida` bloqueia a triagem até alguém reler 
 | OP-627 | `defeito` | aberta | — | T-127 | 2026-09-06 | [[research/oportunidades/OP-627-preparar-c-020-colide-com-rc-c-020-achado-2-estado-epistemic]] |
 | OP-628 | `defeito` | aberta | — | T-127 | 2026-09-06 | [[research/oportunidades/OP-628-prepare-claim-acrescenta-linha-em-propriedade-md-e-nao-escre]] |
 | OP-629 | `defeito` | aberta | — | T-127 | 2026-09-06 | [[research/oportunidades/OP-629-migrar-js-nao-tem-porta-de-retirada-dossie-escrito-por-prepa]] |
+| OP-630 | `defeito` | aberta | — | T-159 | 2026-09-06 | [[research/oportunidades/OP-630-uma-pasta-em-contexto-pronto-espera-indefinidamente-por-um-u]] |
 
 ## Aceitas
 

@@ -5,6 +5,8 @@ estado_documental: em_revisao
 autoria: Guilherme Farias Lima
 criado_em: 2026-09-06
 atualizado_em: 2026-09-06
+decidido_por: agente-1
+decididas: 3
 ---
 
 # Propostas desta tarefa
@@ -22,6 +24,7 @@ atualizado_em: 2026-09-06
 > por T-159 acabou de acontecer com voce.
 
 ### tarefa: instalar em `despertar.js` o freio por aresta ja provada nao-servivel
+- decidido_por: agente-1
 
 - objetivo: aplicar em `research/ferramentas/despertar.js` as duas mudancas ja medidas no
   prototipo `research/tarefas/T-159/outbox/codigo/despertar-com-freio.js` (`sha256` LF
@@ -47,6 +50,7 @@ atualizado_em: 2026-09-06
   `agente-cientifico` de T-159 nao podia fazer sem escrever fora da outbox.
 
 ### oportunidade: nenhuma faixa da escada freia, e consertar uma so muda o gargalo de lugar
+- decidido_por: agente-1
 
 - tipo: defeito
 - classe: residuo-de-conserto
@@ -69,6 +73,7 @@ atualizado_em: 2026-09-06
   `diretor` ou do dono, nao de um executor.
 
 ### oportunidade: uma pasta em `contexto_pronto` espera indefinidamente por um unico ator, e nada mede essa espera
+- decidido_por: agente-1
 
 - tipo: defeito
 - classe: passivo-cientifico
@@ -88,3 +93,9 @@ atualizado_em: 2026-09-06
   so. O que se perde ao nao fazer: `OP-626` olhou essa mesma pasta, viu `executando` e
   concluiu "reivindicacao abandonada ha seis dias" — errou o estado, a causa e a duracao,
   porque nao havia nada no fluxo medindo a espera que de fato existia.
+
+## Decisão de agente-1 em 2026-09-06
+
+- **criada** `T-161` — instalar em `despertar.js` o freio por aresta ja provada nao-servivel
+- **encaminhada** 2 (nenhuma faixa da escada freia, e consertar uma so muda o gargalo de lugar): encaminhar por 'node research/ferramentas/oportunidades.js criar --tipo defeito --classe residuo-de-conserto'
+- **encaminhada** 3 (uma pasta em `contexto_pronto` espera indefinidamente por um unico ator, e nada mede essa espera): encaminhar por 'node research/ferramentas/oportunidades.js criar --tipo defeito --classe passivo-cientifico'

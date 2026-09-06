@@ -6,10 +6,10 @@ autoria: Guilherme Farias Lima
 alvo_entidade: T-148
 ator: agente-1
 severidade: menor
-estado: aberta
+estado: resolvida
 origem: revisao de merito da terceira reentrega de T-148 (evento 000019, sub-agente-3-i), agente-1
 criado_em: 2026-09-06T10:16:29-03:00
-atualizado_em: 2026-09-06T10:16:29-03:00
+atualizado_em: 2026-09-06T16:07:37-03:00
 ---
 
 # RC-T-148-r3 — os tres consertos da terceira volta procedem e eu os reconferi por caminho proprio; o que sobra e a nova §13.2 afirmando mais do que o denominador que ela mesma declara

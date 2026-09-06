@@ -11,12 +11,12 @@ atualizado_em: 2026-09-06
 
 > Projecao regeneravel por `node research/ferramentas/zeladoria.js fila`. Nao edite.
 
-**Abertas: 0.** Esta fila termina toda rodada em zero — ver
+**Abertas: 1.** Esta fila termina toda rodada em zero — ver
 [[research/governanca/papeis/zelador.md]].
 
 | item | alvo do conserto | titulo |
 |---|---|---|
-| — | — | *fila zerada* |
+| Z-056 | `despertar.js` | o freio da faixa 7 (despertar.js:758) tira o parecer da unica faixa que pode fecha-lo: medido em RC-T-159, 2 atores na visita corrente de 'bloqueada' e nenhum revisor-critico sera servido de novo; separar os contadores (Z-047 conserto 2) nao cura isso |
 
 ## Fechadas: 55
 

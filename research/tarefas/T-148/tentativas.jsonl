@@ -23,3 +23,4 @@
 {"ator":"agente-3","estado":"em_conformidade","recusa":true}
 {"ator":"agente-1","estado":"em_conformidade","recusa":true}
 {"ator":"sub-agente-2-i","estado":"em_conformidade"}
+{"ator":"agente-3","estado":"devolvida","recusa":true}

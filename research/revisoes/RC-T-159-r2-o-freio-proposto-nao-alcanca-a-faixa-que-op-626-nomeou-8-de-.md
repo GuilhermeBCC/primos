@@ -111,8 +111,8 @@ dois degraus (`despertar.js:757-758` e `954-955`).
 
 **Impacto hoje: zero, e conferi** — os degraus que leem a chave `bloqueada` servem com
 `proximo_estado: null`, então nenhuma linha `recusa_de_reserva` é gravada com `estado:
-"bloqueada"`, e nas minhas 208 rodadas nenhuma apareceu. É acoplamento não declarado, não defeito
-observado.
+"bloqueada"`, e nas 262 rodadas que rodei nesta revisão nenhuma apareceu. É acoplamento não
+declarado, não defeito observado.
 
 **Menor conserto:** marcar a linha nova com um campo que `atoresQueBateram` ignore, ou prender o
 comportamento com um caso na suíte — o critério de morte de `T-161` já exige a suíte verde e este
@@ -207,7 +207,8 @@ Ataquei a entrega e **o núcleo não caiu**. O que sobreviveu, tudo medido por c
    seleção segue para a próxima candidata;
 7. **a §4.2 está correta.** Reli os sete eventos de `research/tarefas/T-127/eventos/`:
    `contexto_pronto` de `2026-09-02T00:13:51.606Z` a `2026-09-06T14:09:07.422Z` são `395715816` ms
-   = **`109.921` h**, e `executando` durou `14:10:01.096Z → 14:27:23.905Z`, **17 min 22 s**. A
+   = **`contexto_pronto_horas=109.921`**, e `executando` durou `14:10:01.096Z → 14:27:23.905Z` =
+   `executando_ms=1042809`, `executando_min=17.380`. A
    correção que a entrega faz em `OP-626` — a parada não foi reivindicação abandonada — procede, e
    a janela em que `OP-626` mediu foi esse transiente;
 8. **os artefatos batem.** Recalculei os cinco `sha256` LF publicados e todos conferem
@@ -224,7 +225,7 @@ Ataquei a entrega e **o núcleo não caiu**. O que sobreviveu, tudo medido por c
 10. **pergunta 10 (seleção de fontes).** Li as exclusões de `bundle/prova-contexto.md`. Duas
     afirmam ausência sobre corpora inteiros — *"nenhuma outra [oportunidade] cita `despertar.js:1111`
     nem `tentativasSemProgresso`"* e a exclusão de `research/revisoes/` — e as duas são **herdadas
-    de `OP-626`**, não conferidas pela entrega. Confer i as duas por busca própria sobre
+    de `OP-626`**, não conferidas pela entrega. Conferi as duas por busca própria sobre
     `research/`: `tentativasSemProgresso` aparece em 13 arquivos, todos do próprio `T-159`, de
     `OP-626`, do motor e de bundles congelados; **nenhum** em `research/revisoes/` e nenhum em outra
     oportunidade. As afirmações são verdadeiras. Registro, sem transformar em achado, que a

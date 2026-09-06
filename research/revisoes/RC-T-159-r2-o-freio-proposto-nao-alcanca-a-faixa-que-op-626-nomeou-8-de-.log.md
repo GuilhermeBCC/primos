@@ -17,3 +17,4 @@ Append-only. Protocolo: `research/governanca/protocolos/historico-de-arquivo.md`
 | # | data | papel | origem | tipo_mudanca | motivo | digest_depois |
 |--:|------|-------|--------|--------------|--------|---------------|
 | 1 | 2026-09-06T12:32:18-03:00 | revisor-critico | T-159 | criacao | parecer RC-T-159-r2 criado para T-159 por agente-3 | cb0968696d30 |
+| 2 | 2026-09-06 | revisor-critico | T-159 | correcao | corpo do parecer preenchido pelo revisor-critico agente-3: contrato e execucao com os tres criterios remedidos, 3 achados, explicacao rival, 11 itens do que nao caiu, oportunidades | dd8ef3c99f64 |

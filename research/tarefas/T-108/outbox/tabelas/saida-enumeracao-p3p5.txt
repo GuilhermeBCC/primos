@@ -179,3 +179,442 @@ T-083 -- ENUMERACAO DE MUTANTES DE UMA EDICAO NO LACO DE 12_kummer_single_carry.
     ... n = 1400  (1695.0 s acumulados, +374.0 s desde o marco anterior)
     ... n = 1600  (2432.5 s acumulados, +737.5 s desde o marco anterior)
     ... n = 1800  (2737.4 s acumulados, +304.9 s desde o marco anterior)
+    ... n = 2000  (3058.6 s acumulados, +321.2 s desde o marco anterior)
+    tempo de parede da passada principal: 3058.6 s
+    pares efetivamente comparados, por primo:
+        p = 2   1982700 pares  (esperado 1982700 -> CONFERE)
+        p = 3   1982700 pares  (esperado 1982700 -> CONFERE)
+        p = 5   1982700 pares  (esperado 1982700 -> CONFERE)
+        p = 7   1982700 pares  (esperado 1982700 -> CONFERE)
+        p = 11  1982700 pares  (esperado 1982700 -> CONFERE)
+    total comparado = 9913500 (esperado 9913500 -> CONFERE)
+    teto de iteracoes usado = 64; iteracoes que o laco ORIGINAL gasta, maximo
+    observado por primo em amostra de extremos: p=2:11, p=3:7, p=5:5, p=7:4, p=11:4
+    -> o teto esta 6x acima do pior caso terminante observado; ele separa
+       'nao termina' de 'termina devagar', e nao trunca computacao valida.
+
+    ANCORA DE EQUIVALENCIA (exigida pelo briefing, segunda classe de ancora)
+    O mutante C1 `carry = 1` tem de sair com 0 divergencias nos cinco primos:
+    RES-T-064 secao 5 o mediu equivalente sobre estes mesmos 9913500 pares.
+        C1 divergencias por primo: 0,0,0,0,0   total = 0 -> OK
+
+[2b] REPRODUCAO DE RES-T-083 -- ground truth que bundle/instrucoes.md item 6
+     manda REPRODUZIR, nunca repetir. Referencia parseada do arquivo congelado,
+     nao transcrita a mao.
+     fonte : C:\Users\guilh\projects\javascript\primos\research\tarefas\T-108\bundle\arquivos\research\tarefas\T-083\outbox\resultado.md
+     sha256: cc279c8f6a95b72a377ef9220401ce03fefe9ba6200ed6586094ce7cebc23436
+     (bundle/manifesto-montagem.md pina RES-T-083 em
+      cc279c8f6a95b72a377ef9220401ce03fefe9ba6200ed6586094ce7cebc23436)
+     lidos da secao 5: 66 mutantes com ed e cinco taxas
+     lidos da secao 5.1: 66 mutantes com div, saidas distintas e estouros
+
+     (i) coerencia interna da fonte -- taxa da secao 5 == div da secao 5.1 / 1982700:
+         330 celulas conferidas, 0 incoerentes
+     (ii) coluna `ed` da secao 5 == campo nedit do CATALOGO deste programa:
+          66 mutantes conferidos, 0 divergentes
+     (iii) MEDICAO DESTA RODADA x TABELA PUBLICADA, celula a celula:
+           divergencias        330 de  330 celulas batem
+           saidas distintas    330 de  330 celulas batem
+           estouros do teto    330 de  330 celulas batem
+           TOTAL               990 de  990 celulas batem
+
+     veredito da reproducao: REPRODUZ EXATO nos tres campos, nos cinco primos
+
+[5] VEREDITO CONTRA O CRITERIO DE MORTE
+
+    DEFINICAO DE APTO USADA (criterio de aceitacao 5):
+        apto = 0 < taxa < 1% simultaneamente nos CINCO primos.
+    A guarda `> 0` nao esta na letra do criterio de morte, e e OP-292 que a
+    exige: sem ela um mutante EQUIVALENTE -- taxa 0, que o comparador nao
+    detecta em par nenhum -- satisfaz o criterio e permitiria um `passou` vazio.
+    O enunciado do objetivo tem a guarda que falta ao criterio: ele diz
+    'e o comparador de verificacao-kummer-estendida.py o detecta'.
+    O criterio NAO foi reescrito, foi APERTADO; a leitura literal e reportada
+    lado a lado abaixo, para o revisor julgar as duas.
+
+    ENUMERACAO -- uma linha por mutante, as cinco taxas
+    id    locus   edicao                                 ed    taxa p=2   taxa p=3   taxa p=5   taxa p=7  taxa p=11
+    ---------------------------------------------------------------------------------------------------------------
+    W1    while   while x > 0 or y > 0                   1     0.000000   0.000000   0.000000   0.000000   0.000000
+    W2    while   while (x > 0 and y > 0) or carry > 0   1     0.000000   0.000000   0.000000   0.000000   0.000000
+    W3    while   while x > 0 or y > 0 or carry > 1      1     0.000000   0.000000   0.000000   0.000000   0.000000
+    W4    while   while x > 1 or y > 0 or carry > 0      1     0.000000   0.000000   0.000000   0.000000   0.000000
+    W5    while   while x > 0 or (y > 0 and carry > 0)   1     0.000000   0.000000   0.000000   0.000000   0.000000
+    V1    val     val = rx + ry                          1     0.714947   0.469678   0.241897   0.114562   0.078116
+    V2    val     val = rx + carry                       1     0.922977   0.893518   0.843055   0.792414   0.785208
+    V3    val     val = ry + carry                       1     0.922977   0.893518   0.843055   0.792414   0.785208
+    V4    val     val = rx - ry + carry                  1     0.922977   0.893518   0.843055   0.792414   0.785208
+    V5    val     val = rx + ry - carry                  1     0.787594   0.603174   0.352054   0.200609   0.143305
+    V6    val     val = rx * ry + carry                  1     0.922977   0.788507   0.344007   0.290019   0.443905
+    V7    val     val = rx + ry + carry + 1              1     1.000000   0.955620   0.583886   0.341523   0.233404
+    V8    val     val = rx + ry + carry - 1              1     0.922977   0.788507   0.534404   0.322615   0.225516
+    V9    val     val = ry + rx + carry                  1     0.000000   0.000000   0.000000   0.000000   0.000000
+    V10   val     val = rx + ry + carry * carry          1     0.000000   0.000000   0.000000   0.000000   0.000000
+    V11   val     val = rx + ry + carry + p              1     1.000000   1.000000   1.000000   1.000000   1.000000
+    T1    limiar  if val > p                             1     0.922977   0.788507   0.534404   0.322615   0.225516
+    T2    limiar  if val >= p - 1                        1     1.000000   0.943146   0.579846   0.340729   0.233154
+    T3    limiar  if val >= p + 1                        1     0.922977   0.788507   0.534404   0.322615   0.225516
+    T4    limiar  if val > p - 1                         1     0.000000   0.000000   0.000000   0.000000   0.000000
+    T5    limiar  if val <= p                            1     0.974001   0.934757   0.889905   0.840885   0.885596
+    T6    limiar  if val >= 2*p                          1     0.922977   0.893518   0.843055   0.792414   0.785208
+    T7    limiar  if val == p                            1     0.525861   0.627571   0.654357   0.664582   0.696592
+    T8    limiar  if val >= 2*p - 1                      1     0.922977   0.893518   0.843055   0.792414   0.785208
+    T9    limiar  if val > 2*p - 2                       1     0.922977   0.893518   0.843055   0.792414   0.785208
+    T10   limiar  if val >= p and val < 2*p - 1          2     0.525861   0.183061   0.044409   0.014023   0.003329
+    T11   limiar  if val >= p and rx > 0                 2     0.533211   0.207348   0.055630   0.017319   0.007379
+    T12   limiar  if val >= p and carry == 0             2     0.787594   0.641940   0.471478   0.363737   0.331937
+    T13   limiar  if val >= p or rx == p - 1             2     0.810794   0.382704   0.104131   0.040233   0.016304
+    C1    carry   carry = 1                              1     0.000000   0.000000   0.000000   0.000000   0.000000
+    C2    carry   carry = 0                              1     0.714947   0.469678   0.241897   0.114562   0.078116
+    C3    carry   carry = val % p                        1     0.714947   0.357671   0.214342   0.232941   0.170147
+    C4    carry   carry = val // p + 1                   1     0.922977   0.682084   0.240263   0.105651   0.074315
+    C5    carry   carry = val                            1     0.922977   0.893518   0.843055   0.792414   0.785208
+    C6    carry   carry = p                              1     0.922977   0.893518   0.843055   0.792414   0.785208
+    C7    carry   else: carry = 1                        1     1.000000   1.000000   1.000000   1.000000   1.000000
+    C8    carry   else: carry = val                      1     1.000000   1.000000   1.000000   1.000000   1.000000
+    C9    carry   carry = val // p if val < 2*p-1 else 0 2     0.269842   0.053572   0.007389   0.001112   0.000305
+    C10   carry   carry = 1 - val // p                   1     0.714947   0.469678   0.241897   0.114562   0.078116
+    R1    rx/ry   rx = x % (p + 1)                       1     0.902405   0.814361   0.702104   0.640135   0.560557
+    R2    rx/ry   ry = y % (p + 1)                       1     0.902405   0.814361   0.702104   0.640135   0.560557
+    R3    rx/ry   rx = x % (p * p)                       1     0.984281   0.964916   0.910940   0.891892   0.816845
+    R4    rx/ry   rx = x // p                            1     0.990877   0.950852   0.851383   0.777767   0.622787
+    S1    passo   x //= p + 1                            1     0.828244   0.728159   0.623116   0.510897   0.413199
+    S2    passo   y //= p + 1                            1     0.828244   0.728159   0.623116   0.510897   0.413199
+    S3    passo   x //= p * p                            1     0.824996   0.735660   0.623798   0.504525   0.486986
+    S4    passo   y //= p * p                            1     0.824996   0.735660   0.623798   0.504525   0.486986
+    S5    passo   x //= p - 1                            1     0.999092   0.796574   0.635200   0.556052   0.431486
+    S6    passo   x, y = y // p, x // p                  1     0.000000   0.000000   0.000000   0.000000   0.000000
+    E1    limiar  if val >= p - 2                        1     1.000000   1.000000   0.847932   0.714151   0.409981
+    E2    limiar  if val > 0                             1     1.000000   1.000000   1.000000   1.000000   1.000000
+    E3    limiar  if rx + ry >= p                        1     0.714947   0.469678   0.241897   0.114562   0.078116
+    E4    limiar  if val < p                             1     0.936608   0.896346   0.876739   0.753989   0.921583
+    E5    val     val = rx + ry + carry * p              1     0.922977   0.893518   0.843055   0.792414   0.785208
+    E6    val     val = rx + ry + 2*carry                1     0.922977   0.702746   0.253175   0.109284   0.074537
+    E7    val     val = rx + ry * carry                  1     0.922977   0.893518   0.843055   0.792414   0.785208
+    E8    val     val = rx * rx + ry + carry             1     0.000000   0.553861   0.687954   0.800255   0.706073
+    E9    carry   carry = val // (p + 1)                 1     0.714947   0.347423   0.103541   0.033522   0.014453
+    E10   carry   carry = val // (p - 1)                 1     0.922977   0.441936   0.036060   0.006718   0.001861
+    E11   carry   carry = val % 2                        1     0.714947   0.206482   0.106905   0.051013   0.036339
+    E12   carry   else: carry = val // p                 1     0.000000   0.000000   0.000000   0.000000   0.000000
+    E13   while   while x > 0 and y > 0 or carry > 0     1     0.000000   0.000000   0.000000   0.000000   0.000000
+    E14   while   while x > 0 or y > 1 or carry > 0      1     0.000000   0.000000   0.000000   0.000000   0.000000
+    E15   rx/ry   ry = y % (p * p)                       1     0.984281   0.964916   0.910940   0.891892   0.816845
+    E16   rx/ry   ry = y // p                            1     0.990877   0.950852   0.851383   0.777767   0.622787
+    E17   passo   y //= p - 1                            1     0.999092   0.796574   0.635200   0.556052   0.431486
+
+    ENUMERACAO -- divergencias absolutas | saidas distintas | estouros do teto
+    (a taxa acima e div/1982700 por primo, recomputavel destes inteiros)
+    W1    while x > 0 or y > 0                   div=0,0,0,0,0 dist=11,7,5,4,4 estouros=0,0,0,0,0
+    W2    while (x > 0 and y > 0) or carry > 0   div=0,0,0,0,0 dist=11,7,5,4,4 estouros=0,0,0,0,0
+    W3    while x > 0 or y > 0 or carry > 1      div=0,0,0,0,0 dist=11,7,5,4,4 estouros=0,0,0,0,0
+    W4    while x > 1 or y > 0 or carry > 0      div=0,0,0,0,0 dist=11,7,5,4,4 estouros=0,0,0,0,0
+    W5    while x > 0 or (y > 0 and carry > 0)   div=0,0,0,0,0 dist=11,7,5,4,4 estouros=0,0,0,0,0
+    V1    val = rx + ry                          div=1417526,931230,479610,227143,154880 dist=10,7,5,4,4 estouros=0,0,0,0,0
+    V2    val = rx + carry                       div=1829986,1771578,1671525,1571119,1556832 dist=1,1,1,1,1 estouros=0,0,0,0,0
+    V3    val = ry + carry                       div=1829986,1771578,1671525,1571119,1556832 dist=1,1,1,1,1 estouros=0,0,0,0,0
+    V4    val = rx - ry + carry                  div=1829986,1771578,1671525,1571119,1556832 dist=1,1,1,1,1 estouros=0,0,0,0,0
+    V5    val = rx + ry - carry                  div=1561562,1195914,698018,397747,284130 dist=6,7,5,4,4 estouros=0,0,0,0,0
+    V6    val = rx * ry + carry                  div=1829986,1563372,682062,575021,880130 dist=1,7,5,5,4 estouros=0,0,0,0,0
+    V7    val = rx + ry + carry + 1              div=1982700,1894707,1157670,677138,462770 dist=0,8,5,4,4 estouros=1982700,0,0,0,0
+    V8    val = rx + ry + carry - 1              div=1829986,1563372,1059562,639649,447130 dist=1,7,5,4,4 estouros=0,0,0,0,0
+    V9    val = ry + rx + carry                  div=0,0,0,0,0 dist=11,7,5,4,4 estouros=0,0,0,0,0
+    V10   val = rx + ry + carry * carry          div=0,0,0,0,0 dist=11,7,5,4,4 estouros=0,0,0,0,0
+    V11   val = rx + ry + carry + p              div=1982700,1982700,1982700,1982700,1982700 dist=0,0,0,0,0 estouros=1982700,1982700,1982700,1982700,1982700
+    T1    if val > p                             div=1829986,1563372,1059562,639649,447130 dist=1,7,5,4,4 estouros=0,0,0,0,0
+    T2    if val >= p - 1                        div=1982700,1869975,1149660,675563,462275 dist=11,8,5,4,4 estouros=0,0,0,0,0
+    T3    if val >= p + 1                        div=1829986,1563372,1059562,639649,447130 dist=1,7,5,4,4 estouros=0,0,0,0,0
+    T4    if val > p - 1                         div=0,0,0,0,0 dist=11,7,5,4,4 estouros=0,0,0,0,0
+    T5    if val <= p                            div=1931151,1853343,1764414,1667223,1755872 dist=8,8,6,5,5 estouros=0,0,0,0,0
+    T6    if val >= 2*p                          div=1829986,1771578,1671525,1571119,1556832 dist=1,1,1,1,1 estouros=0,0,0,0,0
+    T7    if val == p                            div=1042624,1244286,1297393,1317667,1381132 dist=11,7,5,4,4 estouros=0,0,0,0,0
+    T8    if val >= 2*p - 1                      div=1829986,1771578,1671525,1571119,1556832 dist=1,1,1,1,1 estouros=0,0,0,0,0
+    T9    if val > 2*p - 2                       div=1829986,1771578,1671525,1571119,1556832 dist=1,1,1,1,1 estouros=0,0,0,0,0
+    T10   if val >= p and val < 2*p - 1          div=1042624,362955,88050,27804,6600 dist=11,7,5,4,4 estouros=0,0,0,0,0
+    T11   if val >= p and rx > 0                 div=1057197,411108,110298,34339,14630 dist=11,7,5,4,4 estouros=0,0,0,0,0
+    T12   if val >= p and carry == 0             div=1561562,1272774,934800,721182,658132 dist=6,4,3,3,3 estouros=0,0,0,0,0
+    T13   if val >= p or rx == p - 1             div=1607561,758787,206460,79769,32325 dist=11,7,5,4,4 estouros=0,0,0,0,0
+    C1    carry = 1                              div=0,0,0,0,0 dist=11,7,5,4,4 estouros=0,0,0,0,0
+    C2    carry = 0                              div=1417526,931230,479610,227143,154880 dist=10,7,5,4,4 estouros=0,0,0,0,0
+    C3    carry = val % p                        div=1417526,709154,424975,461853,337350 dist=10,8,6,5,4 estouros=0,0,0,0,0
+    C4    carry = val // p + 1                   div=1829986,1352367,476370,209475,147345 dist=1,8,5,4,4 estouros=1829986,0,0,0,0
+    C5    carry = val                            div=1829986,1771578,1671525,1571119,1556832 dist=1,1,1,1,1 estouros=1829986,1771578,1671525,1571119,1556832
+    C6    carry = p                              div=1829986,1771578,1671525,1571119,1556832 dist=1,1,1,1,1 estouros=1829986,1771578,1671525,1571119,1556832
+    C7    else: carry = 1                        div=1982700,1982700,1982700,1982700,1982700 dist=0,0,0,0,0 estouros=1982700,1982700,1982700,1982700,1982700
+    C8    else: carry = val                      div=1982700,1982700,1982700,1982700,1982700 dist=0,0,0,0,0 estouros=1982700,1982700,1982700,1982700,1982700
+    C9    carry = val // p if val < 2*p-1 else 0 div=535016,106218,14650,2205,605 dist=11,7,5,4,4 estouros=0,0,0,0,0
+    C10   carry = 1 - val // p                   div=1417526,931230,479610,227143,154880 dist=10,7,5,4,4 estouros=0,0,0,0,0
+    R1    rx = x % (p + 1)                       div=1789198,1614634,1392061,1269195,1111416 dist=12,8,5,4,4 estouros=0,0,0,0,0
+    R2    ry = y % (p + 1)                       div=1789198,1614634,1392061,1269195,1111416 dist=12,8,5,4,4 estouros=0,0,0,0,0
+    R3    rx = x % (p * p)                       div=1951533,1913139,1806120,1768354,1619559 dist=12,8,6,5,4 estouros=0,0,0,0,0
+    R4    rx = x // p                            div=1964612,1885255,1688038,1542079,1234800 dist=14,8,5,4,4 estouros=0,0,0,0,0
+    S1    x //= p + 1                            div=1642160,1443720,1235452,1012956,819250 dist=11,7,5,4,4 estouros=0,0,0,0,0
+    S2    y //= p + 1                            div=1642160,1443720,1235452,1012956,819250 dist=11,7,5,4,4 estouros=0,0,0,0,0
+    S3    x //= p * p                            div=1635720,1458594,1236805,1000321,965547 dist=11,7,5,4,4 estouros=0,0,0,0,0
+    S4    y //= p * p                            div=1635720,1458594,1236805,1000321,965547 dist=11,7,5,4,4 estouros=0,0,0,0,0
+    S5    x //= p - 1                            div=1980900,1579368,1259412,1102484,855508 dist=1,11,6,5,4 estouros=1980900,0,0,0,0
+    S6    x, y = y // p, x // p                  div=0,0,0,0,0 dist=11,7,5,4,4 estouros=0,0,0,0,0
+    E1    if val >= p - 2                        div=1982700,1982700,1681195,1415948,812870 dist=4,7,6,5,4 estouros=0,0,0,0,0
+    E2    if val > 0                             div=1982700,1982700,1982700,1982700,1982700 dist=11,7,5,4,4 estouros=0,0,0,0,0
+    E3    if rx + ry >= p                        div=1417526,931230,479610,227143,154880 dist=10,7,5,4,4 estouros=0,0,0,0,0
+    E4    if val < p                             div=1857013,1777185,1738310,1494933,1827222 dist=12,8,6,5,5 estouros=0,0,0,0,0
+    E5    val = rx + ry + carry * p              div=1829986,1771578,1671525,1571119,1556832 dist=1,1,1,1,1 estouros=1829986,1771578,1671525,1571119,1556832
+    E6    val = rx + ry + 2*carry                div=1829986,1393335,501970,216678,147785 dist=1,8,6,5,4 estouros=1829986,0,0,0,0
+    E7    val = rx + ry * carry                  div=1829986,1771578,1671525,1571119,1556832 dist=1,1,1,1,1 estouros=0,0,0,0,0
+    E8    val = rx * rx + ry + carry             div=0,1098141,1364007,1586666,1399930 dist=11,8,6,5,4 estouros=0,0,0,0,0
+    E9    carry = val // (p + 1)                 div=1417526,688836,205290,66465,28655 dist=10,7,5,4,4 estouros=0,0,0,0,0
+    E10   carry = val // (p - 1)                 div=1829986,876227,71496,13320,3690 dist=1,8,5,4,4 estouros=1829986,0,0,0,0
+    E11   carry = val % 2                        div=1417526,409392,211960,101143,72050 dist=10,7,5,4,4 estouros=0,0,0,0,0
+    E12   else: carry = val // p                 div=0,0,0,0,0 dist=11,7,5,4,4 estouros=0,0,0,0,0
+    E13   while x > 0 and y > 0 or carry > 0     div=0,0,0,0,0 dist=11,7,5,4,4 estouros=0,0,0,0,0
+    E14   while x > 0 or y > 1 or carry > 0      div=0,0,0,0,0 dist=11,7,5,4,4 estouros=0,0,0,0,0
+    E15   ry = y % (p * p)                       div=1951533,1913139,1806120,1768354,1619559 dist=12,8,6,5,4 estouros=0,0,0,0,0
+    E16   ry = y // p                            div=1964612,1885255,1688038,1542079,1234800 dist=14,8,5,4,4 estouros=0,0,0,0,0
+    E17   y //= p - 1                            div=1980900,1579368,1259412,1102484,855508 dist=1,11,6,5,4 estouros=1980900,0,0,0,0
+
+    MUTANTES QUE NAO TERMINAM (criterio de aceitacao 8)
+    Teto declarado: 64 iteracoes por par. Um mutante que nao termina NAO e um
+    mutante de taxa 1,000 -- a diferenca aparece aqui, nao dissolvida na taxa.
+        V7  val = rx + ry + carry + 1                 [parte do dominio] p=2:1982700/1982700
+        V11  val = rx + ry + carry + p                [TODO o dominio] p=2:1982700/1982700, p=3:1982700/1982700, p=5:1982700/1982700, p=7:1982700/1982700, p=11:1982700/1982700
+        C4  carry = val // p + 1                      [parte do dominio] p=2:1829986/1982700
+        C5  carry = val                               [parte do dominio] p=2:1829986/1982700, p=3:1771578/1982700, p=5:1671525/1982700, p=7:1571119/1982700, p=11:1556832/1982700
+        C6  carry = p                                 [parte do dominio] p=2:1829986/1982700, p=3:1771578/1982700, p=5:1671525/1982700, p=7:1571119/1982700, p=11:1556832/1982700
+        C7  else: carry = 1                           [TODO o dominio] p=2:1982700/1982700, p=3:1982700/1982700, p=5:1982700/1982700, p=7:1982700/1982700, p=11:1982700/1982700
+        C8  else: carry = val                         [TODO o dominio] p=2:1982700/1982700, p=3:1982700/1982700, p=5:1982700/1982700, p=7:1982700/1982700, p=11:1982700/1982700
+        S5  x //= p - 1                               [parte do dominio] p=2:1980900/1982700
+        E5  val = rx + ry + carry * p                 [parte do dominio] p=2:1829986/1982700, p=3:1771578/1982700, p=5:1671525/1982700, p=7:1571119/1982700, p=11:1556832/1982700
+        E6  val = rx + ry + 2*carry                   [parte do dominio] p=2:1829986/1982700
+        E10  carry = val // (p - 1)                   [parte do dominio] p=2:1829986/1982700
+        E17  y //= p - 1                              [parte do dominio] p=2:1980900/1982700
+        total: 12 de 66 mutantes estouram o teto em ao menos um par
+
+    apto-LITERAL (taxa < 1% nos cinco, a letra do criterio): 13
+        W1  while x > 0 or y > 0                      ed=1 taxas=[0.0, 0.0, 0.0, 0.0, 0.0]
+        W2  while (x > 0 and y > 0) or carry > 0      ed=1 taxas=[0.0, 0.0, 0.0, 0.0, 0.0]
+        W3  while x > 0 or y > 0 or carry > 1         ed=1 taxas=[0.0, 0.0, 0.0, 0.0, 0.0]
+        W4  while x > 1 or y > 0 or carry > 0         ed=1 taxas=[0.0, 0.0, 0.0, 0.0, 0.0]
+        W5  while x > 0 or (y > 0 and carry > 0)      ed=1 taxas=[0.0, 0.0, 0.0, 0.0, 0.0]
+        V9  val = ry + rx + carry                     ed=1 taxas=[0.0, 0.0, 0.0, 0.0, 0.0]
+        V10  val = rx + ry + carry * carry            ed=1 taxas=[0.0, 0.0, 0.0, 0.0, 0.0]
+        T4  if val > p - 1                            ed=1 taxas=[0.0, 0.0, 0.0, 0.0, 0.0]
+        C1  carry = 1                                 ed=1 taxas=[0.0, 0.0, 0.0, 0.0, 0.0]
+        S6  x, y = y // p, x // p                     ed=1 taxas=[0.0, 0.0, 0.0, 0.0, 0.0]
+        E12  else: carry = val // p                   ed=1 taxas=[0.0, 0.0, 0.0, 0.0, 0.0]
+        E13  while x > 0 and y > 0 or carry > 0       ed=1 taxas=[0.0, 0.0, 0.0, 0.0, 0.0]
+        E14  while x > 0 or y > 1 or carry > 0        ed=1 taxas=[0.0, 0.0, 0.0, 0.0, 0.0]
+    -> o conjunto apto-LITERAL e exatamente o conjunto dos EQUIVALENTES: True
+
+    apto-DETECTAVEL (0 < taxa < 1% nos cinco, a definicao usada): 0
+        NENHUM -- nem com uma edicao, nem com as duas edicoes incluidas
+
+    EQUIVALENTES (taxa 0 nos cinco primos): 13
+        W1  while x > 0 or y > 0                      ed=1
+        W2  while (x > 0 and y > 0) or carry > 0      ed=1
+        W3  while x > 0 or y > 0 or carry > 1         ed=1
+        W4  while x > 1 or y > 0 or carry > 0         ed=1
+        W5  while x > 0 or (y > 0 and carry > 0)      ed=1
+        V9  val = ry + rx + carry                     ed=1
+        V10  val = rx + ry + carry * carry            ed=1
+        T4  if val > p - 1                            ed=1
+        C1  carry = 1                                 ed=1
+        S6  x, y = y // p, x // p                     ed=1
+        E12  else: carry = val // p                   ed=1
+        E13  while x > 0 and y > 0 or carry > 0       ed=1
+        E14  while x > 0 or y > 1 or carry > 0        ed=1
+
+    PISO (criterio de aceitacao 6)
+    Metrica de ordenacao declarada: a MAXIMA das cinco taxas. E a que o criterio
+    mede -- ele pede taxa < 1%% SIMULTANEAMENTE nos cinco primos, e o vinculo
+    simultaneo e exatamente o maximo. A menor taxa em p = 2 isolada tambem e
+    reportada, porque 'menor taxa' e ambiguo em cinco numeros.
+        [UMA edicao -- o que o criterio pede] 47 mutantes acusam (taxa > 0) nos cinco primos
+            PISO por taxa MAXIMA: T7  if val == p                               max=0.696592
+                taxas=[0.525861, 0.627571, 0.654357, 0.664582, 0.696592]
+                a barra do criterio e 0,01 -> o piso esta 70x acima dela
+            PISO por taxa em p=2: T7  if val == p                               p2=0.525861
+                taxas=[0.525861, 0.627571, 0.654357, 0.664582, 0.696592]
+            as 5 menores taxas maximas:
+              T7  if val == p                               max=0.696592 taxas=[0.525861, 0.627571, 0.654357, 0.664582, 0.696592]
+              V1  val = rx + ry                             max=0.714947 taxas=[0.714947, 0.469678, 0.241897, 0.114562, 0.078116]
+              C2  carry = 0                                 max=0.714947 taxas=[0.714947, 0.469678, 0.241897, 0.114562, 0.078116]
+              C3  carry = val % p                           max=0.714947 taxas=[0.714947, 0.357671, 0.214342, 0.232941, 0.170147]
+              C10  carry = 1 - val // p                     max=0.714947 taxas=[0.714947, 0.469678, 0.241897, 0.114562, 0.078116]
+        [qualquer numero de edicoes] 52 mutantes acusam (taxa > 0) nos cinco primos
+            PISO por taxa MAXIMA: C9  carry = val // p if val < 2*p-1 else 0    max=0.269842
+                taxas=[0.269842, 0.053572, 0.007389, 0.001112, 0.000305]
+                a barra do criterio e 0,01 -> o piso esta 27x acima dela
+            PISO por taxa em p=2: C9  carry = val // p if val < 2*p-1 else 0    p2=0.269842
+                taxas=[0.269842, 0.053572, 0.007389, 0.001112, 0.000305]
+            as 5 menores taxas maximas:
+              C9  carry = val // p if val < 2*p-1 else 0    max=0.269842 taxas=[0.269842, 0.053572, 0.007389, 0.001112, 0.000305]
+              T10  if val >= p and val < 2*p - 1            max=0.525861 taxas=[0.525861, 0.183061, 0.044409, 0.014023, 0.003329]
+              T11  if val >= p and rx > 0                   max=0.533211 taxas=[0.533211, 0.207348, 0.05563, 0.017319, 0.007379]
+              T7  if val == p                               max=0.696592 taxas=[0.525861, 0.627571, 0.654357, 0.664582, 0.696592]
+              V1  val = rx + ry                             max=0.714947 taxas=[0.714947, 0.469678, 0.241897, 0.114562, 0.078116]
+
+    QUAL METADE DO CRITERIO E QUE E INALCANCAVEL: 'uma edicao' ou 'nos cinco'?
+    O criterio pede DUAS coisas ao mesmo tempo -- uma edicao, e taxa na faixa nos
+    CINCO primos. O veredito acima diz que o conjunto e vazio, mas nao diz qual
+    das duas exigencias o esvazia. Isto mede: para cada subconjunto nao vazio dos
+    cinco primos, existe mutante de UMA edicao com 0 < taxa < 1% em todo primo do
+    subconjunto? Nao muda o veredito -- o criterio pede os cinco -- mas localiza a
+    barreira, que e o que a declaracao do ramo de falha precisa nomear.
+
+        maior subconjunto que admite mutante de UMA edicao: 2 primos de 5
+            [7, 11]          E10  carry = val // (p - 1)                   pior taxa no subconjunto = 0.006718
+            [11]             E10  carry = val // (p - 1)                   pior taxa no subconjunto = 0.001861
+            [7]              E10  carry = val // (p - 1)                   pior taxa no subconjunto = 0.006718
+        subconjuntos que NAO admitem nenhum: 28 de 31
+        subconjuntos que CONTEM p=2 e admitem algum: 0
+
+    A LEITURA ESTRUTURAL ('p = 2 prende'), MEDIDA E NAO HERDADA
+        entre os 52 mutantes que acusam nos cinco primos, o primo que realiza a
+        taxa MAXIMA -- o que prende o vinculo simultaneo -- e:
+            p = 2   prende em 51 de 52
+            p = 3   prende em 0 de 52
+            p = 5   prende em 0 de 52
+            p = 7   prende em 0 de 52
+            p = 11  prende em 1 de 52
+        menor delta em p = 2 (fracao dos 8 estados do digito em que o
+        mutante de corpo difere do original), entre os que diferem:
+            T7    delta_2 = 0.125000 = 1/8
+            T10   delta_2 = 0.125000 = 1/8
+            T11   delta_2 = 0.125000 = 1/8
+            T13   delta_2 = 0.125000 = 1/8
+            C9    delta_2 = 0.125000 = 1/8
+        um digito difere com probabilidade >= 0.1250. Um par (n,k) tem
+        ~log_2(n) = 11.0 posicoes de digito em n <= 2000 e diverge se
+        QUALQUER uma disparar. Se as posicoes fossem independentes, a
+        taxa por par seria ~1-(1-delta)^L = 0.7688 -- duas ordens de
+        grandeza acima da barra de 0,01. As posicoes NAO sao
+        independentes, e por isso o numero medido difere deste; a conta
+        entra como ordem de grandeza que explica o piso, nao como
+        predicao ajustada.
+
+[5b] VEREDITO DE T-108 -- p=3 e p=5, SEPARADAMENTE
+
+     PERGUNTA (objetivo de T-108, verbatim do front matter de bundle/tarefa.md):
+     existe, no catalogo de mutantes de uma edicao de T-083, algum mutante cuja
+     taxa de divergencia contra o lado (A) fique no intervalo ABERTO (0; 0,01)
+     em p=3, e algum em p=5, na faixa n de 201 a 2000 e todos os k?
+
+     denominador por primo = 1982700 (recomputavel: (202+2001) x 1800 / 2)
+     DUAS DECOMPOSICOES DA DIVERGENCIA (bundle/instrucoes.md item 7):
+       COM estouros  : taxa = div / 1982700, e div = (resposta errada + nao terminou).
+                       E a definicao de RES-T-083 secao 5.1 e a do VEREDITO aqui,
+                       porque e a grandeza que a tabela publicada mede.
+       SEM estouros  : taxa = (div - estouros) / 1982700, so resposta errada.
+
+     ---------------------------------------------------------------- p = 3
+       [COM estouros (veredito)] leitura ESTRITA (ed=1, a letra do contrato)
+         mutantes considerados: 61
+         no intervalo ABERTO (0; 0,01): 0   <- NENHUM
+         MENOR TAXA ESTRITAMENTE POSITIVA: 0.206482
+           contagem absoluta que a produz: 409392
+           denominador                   : 1982700
+           mutante                       : E11   carry = val % 2
+           ed=1, estouros do teto neste primo=0
+           recomputavel: 409392 / 1982700 = 0.206482
+
+       [COM estouros (veredito)] leitura AMPLA (os 66, ed=1 e ed=2)
+         mutantes considerados: 66
+         no intervalo ABERTO (0; 0,01): 0   <- NENHUM
+         MENOR TAXA ESTRITAMENTE POSITIVA: 0.053572
+           contagem absoluta que a produz: 106218
+           denominador                   : 1982700
+           mutante                       : C9    carry = val // p if val < 2*p-1 else 0
+           ed=2, estouros do teto neste primo=0
+           recomputavel: 106218 / 1982700 = 0.053572
+
+       [SEM estouros (controle)] leitura ESTRITA (ed=1, a letra do contrato)
+         mutantes considerados: 61
+         no intervalo ABERTO (0; 0,01): 0   <- NENHUM
+         MENOR TAXA ESTRITAMENTE POSITIVA: 0.206482
+           contagem absoluta que a produz: 409392
+           denominador                   : 1982700
+           mutante                       : E11   carry = val % 2
+           ed=1, estouros do teto neste primo=0
+           recomputavel: 409392 / 1982700 = 0.206482
+
+       [SEM estouros (controle)] leitura AMPLA (os 66, ed=1 e ed=2)
+         mutantes considerados: 66
+         no intervalo ABERTO (0; 0,01): 0   <- NENHUM
+         MENOR TAXA ESTRITAMENTE POSITIVA: 0.053572
+           contagem absoluta que a produz: 106218
+           denominador                   : 1982700
+           mutante                       : C9    carry = val // p if val < 2*p-1 else 0
+           ed=2, estouros do teto neste primo=0
+           recomputavel: 106218 / 1982700 = 0.053572
+
+     ---------------------------------------------------------------- p = 5
+       [COM estouros (veredito)] leitura ESTRITA (ed=1, a letra do contrato)
+         mutantes considerados: 61
+         no intervalo ABERTO (0; 0,01): 0   <- NENHUM
+         MENOR TAXA ESTRITAMENTE POSITIVA: 0.036060
+           contagem absoluta que a produz: 71496
+           denominador                   : 1982700
+           mutante                       : E10   carry = val // (p - 1)
+           ed=1, estouros do teto neste primo=0
+           recomputavel: 71496 / 1982700 = 0.036060
+
+       [COM estouros (veredito)] leitura AMPLA (os 66, ed=1 e ed=2)
+         mutantes considerados: 66
+         no intervalo ABERTO (0; 0,01): 1
+           C9    carry = val // p if val < 2*p-1 else 0   div=14650 taxa=0.007389
+         MENOR TAXA ESTRITAMENTE POSITIVA: 0.007389
+           contagem absoluta que a produz: 14650
+           denominador                   : 1982700
+           mutante                       : C9    carry = val // p if val < 2*p-1 else 0
+           ed=2, estouros do teto neste primo=0
+           recomputavel: 14650 / 1982700 = 0.007389
+
+       [SEM estouros (controle)] leitura ESTRITA (ed=1, a letra do contrato)
+         mutantes considerados: 61
+         no intervalo ABERTO (0; 0,01): 0   <- NENHUM
+         MENOR TAXA ESTRITAMENTE POSITIVA: 0.036060
+           contagem absoluta que a produz: 71496
+           denominador                   : 1982700
+           mutante                       : E10   carry = val // (p - 1)
+           ed=1, estouros do teto neste primo=0
+           recomputavel: 71496 / 1982700 = 0.036060
+
+       [SEM estouros (controle)] leitura AMPLA (os 66, ed=1 e ed=2)
+         mutantes considerados: 66
+         no intervalo ABERTO (0; 0,01): 1
+           C9    carry = val // p if val < 2*p-1 else 0   div=14650 taxa=0.007389
+         MENOR TAXA ESTRITAMENTE POSITIVA: 0.007389
+           contagem absoluta que a produz: 14650
+           denominador                   : 1982700
+           mutante                       : C9    carry = val // p if val < 2*p-1 else 0
+           ed=2, estouros do teto neste primo=0
+           recomputavel: 14650 / 1982700 = 0.007389
+
+     RESUMO DO CRITERIO DE MORTE (front matter de bundle/tarefa.md):
+     'falha se, para p=3 OU para p=5, nenhum mutante de uma edicao do catalogo
+      ficar em (0; 0,01)'. A leitura ESTRITA (ed=1) e a que o criterio nomeia.
+       p=3   ed=1: 0 em (0; 0,01)    |  os 66: 0 em (0; 0,01)
+       p=5   ed=1: 0 em (0; 0,01)    |  os 66: 1 em (0; 0,01)
+     -> pela leitura ESTRITA, o criterio de morte DISPARA (nenhum mutante ed=1 em (0; 0,01) em p=3, 5)
+     O executor NAO transiciona a tarefa para `falhou`: entrega em
+     resultado_entregue e o revisor-critico pratica a terminal com
+     --por-criterio-de-morte. Resultado negativo tambem passa por revisao.
+
+[6] CUSTO REAL MEDIDO, contra as estimativas da montagem
+    metodo: time.perf_counter() em volta da passada principal inteira; tempo de
+    parede, maquina unica, sem concorrencia declarada, Python 3.14.7,
+    interpretador unico, sem threads.
+    passada principal (66 mutantes + lado A, 9913500 comparacoes): 3058.6 s
+    estimativa da montagem para 49 mutantes + lado A: 381 s (41,9 + 339)
+    escalada por mutante para 66: 41,9 + 339 x 66/49 = 498.5 s
+    razao medido/estimado = 6.14
+    tempo total do programa, todas as etapas: 3059.6 s
+    premissa da etapa [2] conferiu: True   (a metade por mutante NAO rodou:
+    referencia ausente do bundle -- ver [E2] no cabecalho)
+    reproducao de RES-T-083 na etapa [2b] (66x5x3 celulas): True
+    custo, medido com relogio duplo (OP-440):
+        segundos de parede : 3059.6
+        segundos de CPU    : 2736.5  (time.process_time, usuario+sistema)
+        cpu / parede       : 0.894  (programa single-thread: teto 1,000;
+                             abaixo disso a maquina esteve disputada)
+
+====================================================================================================

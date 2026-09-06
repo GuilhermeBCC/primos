@@ -16,9 +16,9 @@ atualizado_em: 2026-09-06
 
 | item | alvo do conserto | titulo |
 |---|---|---|
-| Z-053 | `despertar.js` | nenhuma faixa da escada de despertar.js freia, e consertar uma so muda o gargalo de lugar: medidas tres faixas, 160/160, 113/120 e 6/6 rodadas servindo a mesma ordem a atores ineditos |
+| Z-054 | `despertar.js` | a ausencia de freio na escada de despertar.js e desenho de varias faixas, nao defeito de uma: medidas 3 faixas em 2026-09-06 (160/160 resultado_entregue com PROPOSTAS_PENDENTES, 113/120 escalada_esgotamento, 6/6 lab parado) e o conserto por faixa so muda o gargalo de lugar |
 
-## Fechadas: 52
+## Fechadas: 53
 
 Ficam listadas para que `promovida` sem oportunidade seja visivel — ver `F6`.
 
@@ -76,3 +76,4 @@ Ficam listadas para que `promovida` sem oportunidade seja visivel — ver `F6`.
 | Z-050 | promovida | `OP-601` |
 | Z-051 | resolvida | — |
 | Z-052 | promovida | `OP-619` |
+| Z-053 | promovida | `OP-632` |

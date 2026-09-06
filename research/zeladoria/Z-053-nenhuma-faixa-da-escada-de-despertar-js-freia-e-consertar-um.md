@@ -3,9 +3,11 @@ id: Z-053
 tipo_documento: operacao.fila
 estado_documental: ativo
 autoria: Guilherme Farias Lima
-estado: aberta
+estado: promovida
 alvo: despertar.js
 origem: T-159
+ator_fechamento: agente-2
+op: OP-632
 criado_em: 2026-09-06
 atualizado_em: 2026-09-06
 ---

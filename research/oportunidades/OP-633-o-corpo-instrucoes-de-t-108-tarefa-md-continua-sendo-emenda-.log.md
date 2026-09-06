@@ -1,0 +1,19 @@
+---
+id: research.historico.oportunidades-op-633-o-corpo-instrucoes-de-t-108-tarefa-md-continua-sendo-emenda-
+tipo_documento: operacao.historico_arquivo
+estado_documental: ativo
+autoria: Guilherme Farias Lima
+alvo: research/oportunidades/OP-633-o-corpo-instrucoes-de-t-108-tarefa-md-continua-sendo-emenda-.md
+criado_em: 2026-09-06
+atualizado_em: 2026-09-06
+---
+
+# Histórico — OP-633-o-corpo-instrucoes-de-t-108-tarefa-md-continua-sendo-emenda-.md
+
+Append-only. Protocolo: `research/governanca/protocolos/historico-de-arquivo.md`.
+
+## Entradas
+
+| # | data | papel | origem | tipo_mudanca | motivo | digest_depois |
+|--:|------|-------|--------|--------------|--------|---------------|
+| 1 | 2026-09-06 | sistema | T-108 | criacao | achado em T-108: o corpo ## Instrucoes de T-108/tarefa.md continua sendo emenda de tres fragmentos truncados no primeiro newline (83 B de 643 no campo porque, 87% perdido); o reparo de 2026-08-31 so restaurou objetivo e criterio_de_morte do front matter, e nada mede quantas outras tarefa.md do acervo tem o mesmo corte | c290d82f5609 |

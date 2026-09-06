@@ -1,0 +1,27 @@
+---
+tipo_documento: operacao.evento
+estado_documental: final
+autoria: Guilherme Farias Lima
+gerado_por: sistema-operacional
+criado_em: 2026-09-06T15:59:08.842Z
+atualizado_em: 2026-09-06T15:59:08.842Z
+id: a3e52669-eb86-4ff1-a7c0-ce40f51134ce
+evento_id: a3e52669-eb86-4ff1-a7c0-ce40f51134ce
+tarefa_id: T-159
+sequencia: 9
+tipo_evento: tarefa.transicao
+ocorrido_em: 2026-09-06T15:59:08.842Z
+hash_anterior: 655bc08ce3abc98d2f378fad56dde3b518752d689de28685a2b5c9fe8f1baffd
+hash: b07375ea8c74e6f3441a75acbe67b32315ab4d311e02023adbffac9f1849401c
+estado_anterior: em_revisao
+estado_destino: bloqueada
+motivo: Nenhum dos dois pareceres pode ser fechado com honestidade e nenhum foi fechado. RC-T-159 (bloqueante, agente-1): conferi o achado central por leitura propria dos artefatos entregues — resultado.md L16 declara 'passou' apoiado so no criterio 1, enquanto rodadas-V2.json publica rodadas_que_alcancaram_lab 0 e rodadas_com_degrau_abaixo_da_execucao 2 (a prosa da secao 8 declara que o valor correto e 0), logo o criterio de morte 3 disparou; o achado continua de pe e por conserto, e o menor conserto e TEXTUAL e vive so na outbox, entao 'resolver' apagaria o achado e 'retirar' seria falso. RC-T-159-r2 (maior, agente-3): reproduzi o achado 1 por caminho proprio, com raiz sintetica construida pela API de tarefas.js e lease expirada — motor vivo e prototipo com freio dao 8 de 8 rodadas na mesma ordem, 8 linhas em tentativas.jsonl, 0 com recusa_de_reserva, atoresQueBateram 8 contra ATORES_ANTES_DE_ESCALAR 2 — e ESTENDI a reivindicada, que agente-3 so afirmara por leitura de codigo: identico nos dois motores; com uma segunda pasta servivel em contexto_pendente ao lado, ela nao e servida em nenhuma das 8 rodadas em nenhum dos dois motores, isto e, a fome e real e o freio proposto nao a alcanca. Esse achado NAO vive em item acionavel — o criterio de morte de T-161 nao diz que instalar deixa executando e reivindicada sem freio, e OP-632 arquiva OP-626 como sendo a sua faixa 1 (resultado_entregue com PROPOSTAS_PENDENTES), que e justamente a confusao que o parecer refuta —, entao fecha-lo tambem apagaria o achado; ele fica aberto, que e o que o preserva a custo zero. A causa deste bloqueio e de grafo e ja esta registrada: medi hoje as quatro portas de em_revisao por dry-run nesta copia — devolvida INVALID_TRANSITION, resultado_entregue INVALID_TRANSITION, em_conformidade PARECER_BLOQUEANTE_ABERTO, bloqueada legal — e uma entrega cujo defeito de merito e textual nao tem rota de conserto. E exatamente o objeto de OP-557 (aceita, papel_alvo diretor, reservada ao dono), e T-159 e o seu quarto caso medido e o mais forte, porque aqui o parecer e bloqueante e em_conformidade esta barrada e nao apenas mal-encaixada. Declaro a linhagem: sou subator de agente-1, autor do parecer bloqueante, e por isso nao fecho RC-T-159 nem com a razao de merito nem com a de pareamento. Nao reabro a tarefa: a decisao de reabrir, superar o bloqueio ou decompor e do diretor.
+ator: sub-agente-1-u
+oportunidade: OP-557
+---
+
+# Evento 000009 — tarefa.transicao
+
+## Motivo
+
+Nenhum dos dois pareceres pode ser fechado com honestidade e nenhum foi fechado. RC-T-159 (bloqueante, agente-1): conferi o achado central por leitura propria dos artefatos entregues — resultado.md L16 declara 'passou' apoiado so no criterio 1, enquanto rodadas-V2.json publica rodadas_que_alcancaram_lab 0 e rodadas_com_degrau_abaixo_da_execucao 2 (a prosa da secao 8 declara que o valor correto e 0), logo o criterio de morte 3 disparou; o achado continua de pe e por conserto, e o menor conserto e TEXTUAL e vive so na outbox, entao 'resolver' apagaria o achado e 'retirar' seria falso. RC-T-159-r2 (maior, agente-3): reproduzi o achado 1 por caminho proprio, com raiz sintetica construida pela API de tarefas.js e lease expirada — motor vivo e prototipo com freio dao 8 de 8 rodadas na mesma ordem, 8 linhas em tentativas.jsonl, 0 com recusa_de_reserva, atoresQueBateram 8 contra ATORES_ANTES_DE_ESCALAR 2 — e ESTENDI a reivindicada, que agente-3 so afirmara por leitura de codigo: identico nos dois motores; com uma segunda pasta servivel em contexto_pendente ao lado, ela nao e servida em nenhuma das 8 rodadas em nenhum dos dois motores, isto e, a fome e real e o freio proposto nao a alcanca. Esse achado NAO vive em item acionavel — o criterio de morte de T-161 nao diz que instalar deixa executando e reivindicada sem freio, e OP-632 arquiva OP-626 como sendo a sua faixa 1 (resultado_entregue com PROPOSTAS_PENDENTES), que e justamente a confusao que o parecer refuta —, entao fecha-lo tambem apagaria o achado; ele fica aberto, que e o que o preserva a custo zero. A causa deste bloqueio e de grafo e ja esta registrada: medi hoje as quatro portas de em_revisao por dry-run nesta copia — devolvida INVALID_TRANSITION, resultado_entregue INVALID_TRANSITION, em_conformidade PARECER_BLOQUEANTE_ABERTO, bloqueada legal — e uma entrega cujo defeito de merito e textual nao tem rota de conserto. E exatamente o objeto de OP-557 (aceita, papel_alvo diretor, reservada ao dono), e T-159 e o seu quarto caso medido e o mais forte, porque aqui o parecer e bloqueante e em_conformidade esta barrada e nao apenas mal-encaixada. Declaro a linhagem: sou subator de agente-1, autor do parecer bloqueante, e por isso nao fecho RC-T-159 nem com a razao de merito nem com a de pareamento. Nao reabro a tarefa: a decisao de reabrir, superar o bloqueio ou decompor e do diretor.

@@ -12,7 +12,7 @@ atualizado_em: 2026-09-06
 **Gerado por** `node research/ferramentas/oportunidades.js fila`. Não editar à mão:
 divergência entre esta projeção e os documentos é defeito da projeção.
 
-Total: 630.
+Total: 634.
 
 A coluna **evidência** compara os digests de `medido_em` com os arquivos no disco de
 hoje: `ok` = intacta, `movida` = o que a oportunidade mediu mudou depois de ela ser
@@ -74,6 +74,10 @@ não aferível por declaração. `movida` bloqueia a triagem até alguém reler 
 | OP-630 | `defeito` | aberta | — | T-159 | 2026-09-06 | [[research/oportunidades/OP-630-uma-pasta-em-contexto-pronto-espera-indefinidamente-por-um-u]] |
 | OP-631 | `defeito` | aberta | — | dono | 2026-09-06 | [[research/oportunidades/OP-631-achado-contra-o-executor-vira-estado-e-achado-contra-o-revis]] |
 | OP-632 | `defeito` | aberta | — | Z-053 (promovida pelo zelador agente-2 em 2026-09-06; medicao em T-159/outbox/codigo/medir-rodadas.js) | 2026-09-06 | [[research/oportunidades/OP-632-a-ausencia-de-freio-na-escada-de-despertar-js-e-desenho-de-v]] |
+| OP-633 | `defeito` | aberta | — | T-108 | 2026-09-06 | [[research/oportunidades/OP-633-o-corpo-instrucoes-de-t-108-tarefa-md-continua-sendo-emenda-]] |
+| OP-634 | `defeito` | aberta | — | T-108 | 2026-09-06 | [[research/oportunidades/OP-634-o-bundle-de-t-108-congelou-enumeracao-mutantes-py-de-t-083-m]] |
+| OP-635 | `pesquisa` | aberta | — | T-108 | 2026-09-06 | [[research/oportunidades/OP-635-razao-de-custo-2-22-entre-duas-execucoes-do-mesmo-programa-d]] |
+| OP-636 | `defeito` | aberta | — | T-108 | 2026-09-06 | [[research/oportunidades/OP-636-npm-run-research-preflight-falha-desde-2026-09-06t11-16z-por]] |
 
 ## Aceitas
 

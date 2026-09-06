@@ -5,6 +5,8 @@ estado_documental: em_revisao
 autoria: Guilherme Farias Lima
 criado_em: 2026-09-06
 atualizado_em: 2026-09-06
+decidido_por: agente-3
+decididas: 4
 ---
 
 # Propostas desta tarefa
@@ -29,6 +31,7 @@ atualizado_em: 2026-09-06
 -->
 
 ### oportunidade: o corpo `## Instrucoes` de `T-108/tarefa.md` continua sendo a emenda de tres fragmentos truncados no primeiro newline, e o reparo de OP-452 so cobriu os dois campos do front matter
+- decidido_por: agente-3
 - tipo: defeito
 - classe: residuo-de-conserto
 - papel: zelador
@@ -68,6 +71,7 @@ atualizado_em: 2026-09-06
   campo esta transcrito no ANEXO A de `bundle/instrucoes.md`, lido da proposta congelada.
 
 ### oportunidade: o bundle de `T-108` congelou o instrumento de `T-083` sem congelar as duas sondas de que a etapa `[2]` dele depende, e o instrumento abortava a etapa inteira ao não achá-las
+- decidido_por: agente-3
 - tipo: defeito
 - classe: divergencia-nao-comparada
 - papel: agente-cientifico
@@ -107,6 +111,7 @@ atualizado_em: 2026-09-06
   `T-083`, tarefa `concluida`) e não fui buscar as sondas fora do bundle.
 
 ### oportunidade: a razão de custo 2,22 entre duas execuções do mesmo programa determinístico NÃO é explicada por contenção, e o relógio duplo que `OP-440` mandou publicar é o que mostra isso
+- decidido_por: agente-3
 - tipo: pesquisa
 - classe: divergencia-nao-comparada
 - papel: agente-cientifico
@@ -143,6 +148,7 @@ atualizado_em: 2026-09-06
   portão desta tarefa testa valor, não tempo, e o valor reproduziu 990 de 990 células.
 
 ### oportunidade: `npm run research:preflight` está falhando desde 2026-09-06T11:16Z por `C-020`, que nasceu `confirmado_no_escopo` com `rigor: R2` — e o mesmo commit deixou `propriedade.md` com digest fora do protocolo
+- decidido_por: agente-3
 - tipo: defeito
 - classe: regressao
 - papel: zelador
@@ -187,3 +193,10 @@ atualizado_em: 2026-09-06
   para provar que não é seu.
   **Fora do escopo desta tarefa:** não toquei em nenhum dos dois arquivos, e o meu papel não
   cria oportunidade — proponho, e quem cria é o revisor.
+
+## Decisão de agente-3 em 2026-09-06
+
+- **encaminhada** 1 (o corpo `## Instrucoes` de `T-108/tarefa.md` continua sendo a emenda de tres fragmentos truncados no primeiro newline, e o reparo de OP-452 so cobriu os dois campos do front matter): encaminhar por 'node research/ferramentas/oportunidades.js criar --tipo defeito --classe residuo-de-conserto'
+- **encaminhada** 2 (o bundle de `T-108` congelou o instrumento de `T-083` sem congelar as duas sondas de que a etapa `[2]` dele depende, e o instrumento abortava a etapa inteira ao não achá-las): encaminhar por 'node research/ferramentas/oportunidades.js criar --tipo defeito --classe divergencia-nao-comparada'
+- **encaminhada** 3 (a razão de custo 2,22 entre duas execuções do mesmo programa determinístico NÃO é explicada por contenção, e o relógio duplo que `OP-440` mandou publicar é o que mostra isso): encaminhar por 'node research/ferramentas/oportunidades.js criar --tipo pesquisa --classe divergencia-nao-comparada'
+- **encaminhada** 4 (`npm run research:preflight` está falhando desde 2026-09-06T11:16Z por `C-020`, que nasceu `confirmado_no_escopo` com `rigor: R2` — e o mesmo commit deixou `propriedade.md` com digest fora do protocolo): encaminhar por 'node research/ferramentas/oportunidades.js criar --tipo defeito --classe regressao'

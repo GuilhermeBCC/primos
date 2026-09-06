@@ -359,23 +359,6 @@ function falhasNaoAbsorvidas(root) {
 // literalmente o que aconteceu, com `agente-3` escrevendo "nada mudou desde a confirmacao de
 // agente-2".
 const ATORES_ANTES_DE_ESCALAR = 2;
-
-// Tres degraus servem tarefa em `bloqueada` e ate 2026-09-05 os tres gravavam telemetria sob a
-// MESMA chave (`estado_atual: "bloqueada"`): o degrau do parecer, a faixa de bloqueio caido e o
-// degrau de causa viva. Um balde so para tres freios significa que servir o parecer a dois
-// criticos queimava a cota dos outros dois degraus, e a tarefa ficava ORFA — nenhum degrau a
-// servia, sem que nenhum deles tivesse chegado ao proprio limite.
-//
-// Medido antes de separar: a simulacao de um ator encadeando 25 rodadas recebeu `diretor em
-// T-135` as 25 vezes, porque o degrau 13 nao tinha freio nenhum. Com chave propria, cada freio
-// conta o que ele mesmo serviu.
-//
-// EFEITO DE BORDA, declarado: a telemetria ja gravada sob `"bloqueada"` deixa de ser lida pelos
-// degraus 7 e 8, que passam a ler chaves novas e vazias. Os freios deles reiniciam UMA vez. O
-// degrau 13 herda o balde antigo, que e o unico que nunca teve freio para gastar.
-const TELEMETRIA_PARECER = "bloqueada:parecer";
-const TELEMETRIA_CAIDO = "bloqueada:caido";
-const TELEMETRIA_VIVA = "bloqueada";
 const VEREDITO_TTL_MS = 3_600_000;
 
 function leaseVereditoAtiva(root, tarefa, agora = Date.now()) {
@@ -718,9 +701,6 @@ function servirBloqueada(root, ator, recusadas, { tarefa: b, causa }) {
       arquivo_do_papel: arquivoDePapel("diretor"),
       pasta: `${root.split(path.sep).join("/")}/${b.id}`,
       estado_atual: "bloqueada",
-      // Esta funcao serve DOIS degraus — a faixa 8 (causa caida) e o degrau 13 (causa viva) —
-      // e a distincao ja existe em `causa.caiu`. Cada um conta no proprio balde.
-      estado_telemetria: causa.caiu ? TELEMETRIA_CAIDO : TELEMETRIA_VIVA,
       proximo_estado: null,
       oportunidade: causa.oportunidade,
       estado_da_oportunidade: causa.estado,
@@ -774,9 +754,9 @@ function pareceresQueTravam(root, ator, recusadas, candidatas, mapaPareceres, ra
         continue;
       }
       const dirTarefa = path.resolve(PROJECT_ROOT, root, tarefa.id);
-      const bateram = atoresQueBateram(dirTarefa, TELEMETRIA_PARECER);
+      const bateram = atoresQueBateram(dirTarefa, "bloqueada");
       if (bateram.size >= ATORES_ANTES_DE_ESCALAR) {
-        recusadas.push({ id: parecer.id, motivo: `${[...bateram].join(", ")} receberam o parecer ${parecer.id} sem que ele fechasse; sai do degrau do parecer para nao esfomear a fila, e ${tarefa.id} continua servivel nos degraus de bloqueio` });
+        recusadas.push({ id: parecer.id, motivo: `${[...bateram].join(", ")} receberam ${tarefa.id} sem que o parecer fechasse; sai do degrau para nao esfomear a fila` });
         continue;
       }
       saida.push({ tarefa, parecer, autor: meta.ator || null });
@@ -796,9 +776,6 @@ function servirParecerQueTrava(root, ator, recusadas, { tarefa, parecer, autor }
       arquivo_do_papel: arquivoDePapel("revisor-critico"),
       pasta: `${root.split(path.sep).join("/")}/${tarefa.id}`,
       estado_atual: "bloqueada",
-      // O ato deste degrau e fechar o PARECER, nao mover a tarefa. Contar junto com os degraus
-      // de bloqueio fazia dois criticos gastarem a cota de quem viria depois.
-      estado_telemetria: TELEMETRIA_PARECER,
       proximo_estado: null,
       parecer: parecer.arquivo,
       parecer_id: parecer.id,
@@ -974,7 +951,7 @@ function selecionar(root, ator, options = {}) {
       // some — continua servivel no degrau 13, onde o ato e decidir.
       const caidas = bloqueadasElegiveis(root, ator, todas, recusadas, pareceresDaRodada()).filter((b) => b.causa.caiu);
       const servivel = caidas.find(({ tarefa }) => {
-        const bateram = atoresQueBateram(path.resolve(PROJECT_ROOT, root, tarefa.id), TELEMETRIA_CAIDO);
+        const bateram = atoresQueBateram(path.resolve(PROJECT_ROOT, root, tarefa.id), "bloqueada");
         if (bateram.size < ATORES_ANTES_DE_ESCALAR) return true;
         recusadas.push({ id: tarefa.id, motivo: `${[...bateram].join(", ")} receberam a faixa de bloqueio caido e a tarefa nao andou; sai da faixa para nao esfomear a fila e continua servivel no degrau de bloqueio` });
         return false;
@@ -1248,18 +1225,24 @@ function selecionar(root, ator, options = {}) {
   // de verdade — causa ainda viva, ou sem oportunidade registrada. `recusadas` ja pode conter
   // as recusas da primeira chamada, e repeti-las nao muda o diagnostico: a lista e por motivo,
   // nao por ocorrencia.
-  // FREIO DO DEGRAU 13. Ate 2026-09-05 este degrau servia `bloqueadas[0]` indefinidamente: a
-  // ordem nao muda estado, nao toma lease e nao escala, entao nada nela expira e a mesma pasta
-  // volta em toda rodada. Medido em simulacao de um ator encadeando 25 rodadas: `diretor em
-  // T-135` foi servida as 25 vezes, e os degraus abaixo — inclusive os de lab — nunca foram
-  // alcancados. Mesmo mecanismo da faixa 8, agora tambem aqui, e com balde proprio.
+  // FREIO DO DEGRAU 13. Ate aqui este degrau servia `bloqueadas[0]` sem limite: a ordem nao muda
+  // estado, nao toma lease e nao escala, entao nada nela expira e a mesma pasta volta em toda
+  // rodada de todo ator. E o mesmo mecanismo que a faixa 8 ja usa — servida a
+  // ATORES_ANTES_DE_ESCALAR atores distintos sem que a tarefa ande, sai do degrau.
   //
-  // A tarefa nao some do sistema: ela deixa de ser servida NESTE degrau, e destrava por ator
-  // novo ou por reescopo do diretor. Deixa-la aqui para sempre e o que esfomeava a fila.
+  // O balde e o mesmo `"bloqueada"` que os degraus 7 e 8 usam, e isso e DELIBERADO, nao
+  // descuido. Uma versao anterior deste conserto deu chave propria a cada degrau, e a medicao
+  // mostrou que separar ZERA os freios ja acumulados: 5 pastas distintas alcancadas em 18
+  // rodadas antes, 3 depois. O balde compartilhado faz os tres freios dispararem mais cedo, e
+  // e isso que deixa a escada descer. O custo declarado do compartilhamento e que uma tarefa
+  // servida no degrau do parecer gasta cota dos degraus de bloqueio da mesma tarefa.
+  //
+  // A tarefa nao some: ela deixa de ser servida NESTE degrau, e destrava com ator novo ou com
+  // reescopo do diretor.
   const bloqueadas = bloqueadasElegiveis(root, ator, todas, recusadas, pareceresDaRodada())
     .filter((b) => !b.causa.caiu)
     .filter(({ tarefa }) => {
-      const bateram = atoresQueBateram(path.resolve(PROJECT_ROOT, root, tarefa.id), TELEMETRIA_VIVA);
+      const bateram = atoresQueBateram(path.resolve(PROJECT_ROOT, root, tarefa.id), "bloqueada");
       if (bateram.size < ATORES_ANTES_DE_ESCALAR) return true;
       recusadas.push({ id: tarefa.id, motivo: `${[...bateram].join(", ")} receberam ${tarefa.id} em 'bloqueada' com causa viva e ela nao andou; sai do degrau para nao esfomear a fila. Destrava com ator novo, ou com reescopo do diretor` });
       return false;
@@ -1467,9 +1450,7 @@ async function despertar(options = {}) {
       // transicao continua registrada; escalada por esgotamento, que ja traz os barrados,
       // nao duplica telemetria.
       if (ordem.tipo_ordem !== "escalada_esgotamento") {
-        // `estado_telemetria` existe para que degraus distintos que servem o MESMO estado contem
-        // em baldes distintos. Ordem que nao declara a chave continua gravando pelo estado.
-        registrarTentativa(path.resolve(PROJECT_ROOT, root, ordem.tarefa), ator, ordem.estado_telemetria || ordem.estado_atual);
+        registrarTentativa(path.resolve(PROJECT_ROOT, root, ordem.tarefa), ator, ordem.estado_atual);
       }
       break;
     }

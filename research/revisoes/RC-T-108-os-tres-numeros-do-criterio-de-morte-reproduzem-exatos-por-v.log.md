@@ -17,3 +17,4 @@ Append-only. Protocolo: `research/governanca/protocolos/historico-de-arquivo.md`
 | # | data | papel | origem | tipo_mudanca | motivo | digest_depois |
 |--:|------|-------|--------|--------------|--------|---------------|
 | 1 | 2026-09-06T12:57:44-03:00 | revisor-critico | revisao critica avulsa | criacao | parecer RC-T-108 criado para T-108 por agente-3 | 0f2e388f2917 |
+| 2 | 2026-09-06 | revisor-critico | revisao de merito de T-108 | extensao | corpo do parecer preenchido por agente-3: contrato e execucao, tres achados menores, explicacao rival, o que nao caiu e oportunidades | 6540774c247d |

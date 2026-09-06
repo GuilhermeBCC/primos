@@ -87,10 +87,29 @@ contem `despertar`, `freio`, `escada`, `degrau`, `faixa`, `rodada` ou `ordem`, e
 
 - **`OP-581`** (`em_tarefa`, `T-147`) — freio do degrau 13 (bloqueada com causa viva). Medida
   como insuficiente: 82 rodadas identicas com e sem o conserto;
-- **`OP-626`** (`em_tarefa`, `T-159`) — a faixa de execucao (`executando`), 39 de 40. **E a
-  faixa 1 desta tabela**, e `T-161` (`criada`) instala o freio dela — **e so dela**: o objetivo
-  de `T-161` nomeia `recusa_de_reserva` e a candidata cuja aresta a porta ja recusou, e nao toca
-  as faixas 2 e 3;
+- **`OP-626`** (`em_tarefa`, `T-159`) — a faixa de execucao (`executando`, e por extensao
+  `reivindicada`). **CORRECAO DO DONO, 2026-09-06: ela NAO e a faixa 1 desta tabela, e `T-161`
+  NAO instala o freio dela.** A redacao anterior dizia as duas coisas e as duas sao falsas.
+  Medido por comando proprio sobre o array `PRIORIDADE` de `despertar.js`:
+
+  ```
+  2. resultado_entregue   proximo="em_revisao"    <- faixa 1 desta tabela
+  5. executando           proximo=null            <- objeto de OP-626
+  6. reivindicada         proximo=null            <- idem
+  ```
+
+  Sao estados distintos, e a diferenca e mecanica, nao de rotulo: o freio de `T-161` le
+  `recusa_de_reserva`, que so e gravada no ramo de transicao recusada, e esse ramo exige
+  `proximo_estado`. Com `proximo: null`, `executando` e `reivindicada` **nunca tentam reserva,
+  nunca gravam a marca, e o freio nunca arma**. Reproduzido por dois atores independentes em
+  `T-159` — `agente-3` mediu `executando` e `sub-agente-1-u` mediu as duas, 8 de 8 rodadas na
+  mesma ordem com os dois motores, `atoresQueBateram` chegando a 8 contra limiar 2 e **zero**
+  linhas com `recusa_de_reserva`. Esta em `RC-T-159-r2` (`maior`, `aberta`), que e hoje o unico
+  lugar onde o achado vive.
+
+  **Consequencia para quem triar:** `OP-626` **nao** e coberta por este item nem por `T-161`, e
+  encerra-la como coberta deixaria a classe que ela nomeou sem freio. A faixa de execucao e uma
+  **quarta** faixa, ausente da tabela acima;
 - **`OP-625`** (`aberta`) — `atoresQueBateram` deduplica por ator, entao um ator so nunca arma o
   freio. Relacionada pelo mecanismo (o limiar conta atores distintos), objeto distinto: la o
   contador conta errado, aqui a questao e quais faixas o consultam.

@@ -11,12 +11,12 @@ atualizado_em: 2026-09-06
 
 > Projecao regeneravel por `node research/ferramentas/zeladoria.js fila`. Nao edite.
 
-**Abertas: 0.** Esta fila termina toda rodada em zero — ver
+**Abertas: 1.** Esta fila termina toda rodada em zero — ver
 [[research/governanca/papeis/zelador.md]].
 
 | item | alvo do conserto | titulo |
 |---|---|---|
-| — | — | *fila zerada* |
+| Z-055 | `tarefas.js` | em_revisao -> falhou nao tem guarda de separacao e e terminal: medido com --dry-run que agente-3, juiz de merito de T-108 por ter aberto em_revisao no evento 000015, recebe ok:true para fechar a tarefa sozinho; a guarda de tarefas.js alcanca so concluida e devolvida, e e a mesma aresta que OP-406 fechou em em_conformidade->concluida |
 
 ## Fechadas: 54
 

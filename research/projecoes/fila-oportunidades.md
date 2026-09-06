@@ -12,7 +12,7 @@ atualizado_em: 2026-09-06
 **Gerado por** `node research/ferramentas/oportunidades.js fila`. Não editar à mão:
 divergência entre esta projeção e os documentos é defeito da projeção.
 
-Total: 634.
+Total: 636.
 
 A coluna **evidência** compara os digests de `medido_em` com os arquivos no disco de
 hoje: `ok` = intacta, `movida` = o que a oportunidade mediu mudou depois de ela ser
@@ -78,6 +78,8 @@ não aferível por declaração. `movida` bloqueia a triagem até alguém reler 
 | OP-634 | `defeito` | aberta | — | T-108 | 2026-09-06 | [[research/oportunidades/OP-634-o-bundle-de-t-108-congelou-enumeracao-mutantes-py-de-t-083-m]] |
 | OP-635 | `pesquisa` | aberta | — | T-108 | 2026-09-06 | [[research/oportunidades/OP-635-razao-de-custo-2-22-entre-duas-execucoes-do-mesmo-programa-d]] |
 | OP-636 | `defeito` | aberta | — | T-108 | 2026-09-06 | [[research/oportunidades/OP-636-npm-run-research-preflight-falha-desde-2026-09-06t11-16z-por]] |
+| OP-637 | `defeito` | aberta | — | RC-T-108 | 2026-09-06 | [[research/oportunidades/OP-637-res-t-083-secao-7-2-afirma-que-a-taxa-crescente-de-t7-e-ao-c]] |
+| OP-638 | `defeito` | aberta | — | RC-T-108 | 2026-09-06 | [[research/oportunidades/OP-638-t-108-foi-formulada-como-descoberta-contra-uma-pergunta-cuja]] |
 
 ## Aceitas
 

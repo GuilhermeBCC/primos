@@ -5,7 +5,7 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: passivo-cientifico
-estado: aberta
+estado: em_tarefa
 origem: dono
 destino: tarefa
 papel_alvo: agente-cientifico
@@ -96,6 +96,25 @@ Direcoes possiveis, **nenhuma medida por mim**, e a tarefa derivada deve escolhe
 **Uma rodada de executor para medir e propor; o conserto em si pode ser maior.** Se a medicao
 mostrar que a escolha certa muda norma, `zelador.md` §5 manda promover em vez de consertar.
 
+## Orcamento
+
+O criterio de morte nomeia **40 rodadas** de `despertar` sobre copia da fila real, duas vezes
+(antes e depois do conserto). A aritmetica, com a taxa medida nesta maquina em 2026-09-06:
+
+| item | conta | resultado |
+|---|---|---|
+| copia da fila real | 1 copia integral de `research/`, medida | ~60 s |
+| taxa por rodada de `despertar --reservar` | 18 rodadas x 2 variantes passaram de 600 s no relogio | **~17 s/rodada** |
+| 40 rodadas, uma variante | `40 x 17 s` | ~11 min |
+| duas variantes (antes/depois) mais as copias | `2 x (11 min + 60 s)` | **~24 min de parede** |
+
+**Teto declarado: 40 minutos de tempo de parede em maquina nao quiescente**, que e a condicao
+real desta maquina — ha agendas e subagentes concorrendo. Nada aqui exige GPU, rede ou Ollama.
+
+A taxa de 17 s/rodada e **piso pessimista**: ela vem de uma corrida que estourou o relogio de
+600 s, entao o valor verdadeiro e menor. Se a remedicao der taxa muito diferente, a tarefa deve
+declarar e seguir — o teto tem folga de mais de 60%.
+
 ## Critério de morte
 
 A tarefa derivada **falha** se:
@@ -145,5 +164,7 @@ Buscado com `rg` (nunca `grep -i -F`, por `OP-598`):
   central em vez de aceita-la: sao 40 rodadas e um comando.
 
 ## Decisão
+
+**Aceita pelo planejador em 2026-09-06.** Encaminhada para `T-159`.
 
 <!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->

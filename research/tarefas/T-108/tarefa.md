@@ -4,13 +4,13 @@ tipo_documento: operacao.tarefa
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tarefa_id: T-108
-estado_operacional: em_revisao
+estado_operacional: em_conformidade
 papel: agente-cientifico
 classe: pesquisa
 prioridade: 3
 criterio_de_morte: falha se, para `p=3` **ou** para `p=5`, nenhum mutante de uma edicao do catalogo ficar em `(0; 0,01)`; nesse caso o resultado e a **menor taxa estritamente positiva** medida em cada um dos dois primos, a contagem absoluta que a produz, o denominador `1.982.700`, e a declaracao de que o piso de taxa baixa e primo-dependente e nao alcanca `p=3` nem `p=5`.
 criado_em: 2026-08-25T03:44:38.501Z
-atualizado_em: 2026-09-06T15:50:19.231Z
+atualizado_em: 2026-09-06T19:52:11.873Z
 ---
 
 # T-108 — procurar o controle de taxa BAIXA em p=3 e p=5, do mesmo jeito que T-086 fez em p=7 e p=11

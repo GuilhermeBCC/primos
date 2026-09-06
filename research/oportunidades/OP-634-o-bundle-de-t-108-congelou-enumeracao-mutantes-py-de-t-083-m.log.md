@@ -17,3 +17,4 @@ Append-only. Protocolo: `research/governanca/protocolos/historico-de-arquivo.md`
 | # | data | papel | origem | tipo_mudanca | motivo | digest_depois |
 |--:|------|-------|--------|--------------|--------|---------------|
 | 1 | 2026-09-06 | sistema | T-108 | criacao | achado em T-108: o bundle de T-108 congelou enumeracao-mutantes.py de T-083 mas excluiu em bloco as duas sondas que a etapa [2] dele le por caminho, e etapa_afericao_cruzada() faz return False no primeiro arquivo ausente, derrubando junto a premissa de 301.500 comparacoes que nao dependia de arquivo nenhum | e35514fd7635 |
+| 2 | 2026-09-06 | revisor-critico | RC-T-108 | extensao | corpo preenchido por agente-3 ao criar a oportunidade na revisao de merito de T-108: oportunidade, por que vale, custo, criterio de morte e busca de duplicata | 0f73815d1d53 |

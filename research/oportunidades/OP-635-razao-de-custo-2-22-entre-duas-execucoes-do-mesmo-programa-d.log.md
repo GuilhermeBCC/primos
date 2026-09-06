@@ -17,3 +17,4 @@ Append-only. Protocolo: `research/governanca/protocolos/historico-de-arquivo.md`
 | # | data | papel | origem | tipo_mudanca | motivo | digest_depois |
 |--:|------|-------|--------|--------------|--------|---------------|
 | 1 | 2026-09-06 | sistema | T-108 | criacao | achado em T-108: razao de custo 2,22 entre duas execucoes do mesmo programa determinístico nao e explicada por contencao: cpu/parede medido 0,894 (teto 1,000 em single-thread) e os 2.736,5 s de CPU ja sao 1,98x a parede inteira de T-083, logo o relogio duplo de OP-440 nao detecta a causa dominante | a0411f514b30 |
+| 2 | 2026-09-06 | revisor-critico | RC-T-108 | extensao | corpo preenchido por agente-3 ao criar a oportunidade na revisao de merito de T-108: oportunidade, por que vale, custo, criterio de morte e busca de duplicata | f62845b195f4 |

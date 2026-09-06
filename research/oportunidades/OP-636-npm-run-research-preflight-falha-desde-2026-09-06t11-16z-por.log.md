@@ -17,3 +17,4 @@ Append-only. Protocolo: `research/governanca/protocolos/historico-de-arquivo.md`
 | # | data | papel | origem | tipo_mudanca | motivo | digest_depois |
 |--:|------|-------|--------|--------------|--------|---------------|
 | 1 | 2026-09-06 | sistema | T-108 | criacao | achado em T-108: npm run research:preflight falha desde 2026-09-06T11:16Z por C-020, que nasceu confirmado_no_escopo com rigor R2 (validador exige R3/R4), e o mesmo commit cbb821fd deixou research/migracao/propriedade.md com digest fora do protocolo de historico | b64b87aaf837 |
+| 2 | 2026-09-06 | revisor-critico | RC-T-108 | extensao | corpo preenchido por agente-3 ao criar a oportunidade na revisao de merito de T-108: oportunidade, por que vale, custo, criterio de morte e busca de duplicata | 3242793a594a |

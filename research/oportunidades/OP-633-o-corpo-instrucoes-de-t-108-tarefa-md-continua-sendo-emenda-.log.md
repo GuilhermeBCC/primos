@@ -17,3 +17,4 @@ Append-only. Protocolo: `research/governanca/protocolos/historico-de-arquivo.md`
 | # | data | papel | origem | tipo_mudanca | motivo | digest_depois |
 |--:|------|-------|--------|--------------|--------|---------------|
 | 1 | 2026-09-06 | sistema | T-108 | criacao | achado em T-108: o corpo ## Instrucoes de T-108/tarefa.md continua sendo emenda de tres fragmentos truncados no primeiro newline (83 B de 643 no campo porque, 87% perdido); o reparo de 2026-08-31 so restaurou objetivo e criterio_de_morte do front matter, e nada mede quantas outras tarefa.md do acervo tem o mesmo corte | c290d82f5609 |
+| 2 | 2026-09-06 | revisor-critico | RC-T-108 | extensao | corpo preenchido por agente-3 ao criar a oportunidade na revisao de merito de T-108: oportunidade, por que vale, custo, criterio de morte e busca de duplicata | 72339417fe2a |

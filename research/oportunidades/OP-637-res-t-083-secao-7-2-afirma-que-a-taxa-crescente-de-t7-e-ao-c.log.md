@@ -17,3 +17,4 @@ Append-only. Protocolo: `research/governanca/protocolos/historico-de-arquivo.md`
 | # | data | papel | origem | tipo_mudanca | motivo | digest_depois |
 |--:|------|-------|--------|--------------|--------|---------------|
 | 1 | 2026-09-06 | sistema | RC-T-108 | criacao | achado em RC-T-108: RES-T-083 secao 7.2 afirma que a taxa crescente de T7 e ao contrario de todos os outros, e T-108 mediu cinco contraexemplos (V6, T5, C3, E4, E8) na tabela que ela mesma reproduziu celula a celula: a fonte esta concluida e integrada e a clausula universal precisa de errata | 428c2dd9741e |
+| 2 | 2026-09-06 | revisor-critico | RC-T-108 | extensao | corpo preenchido por agente-3 ao criar a oportunidade na revisao de merito de T-108: oportunidade, por que vale, custo, criterio de morte e busca de duplicata | e0c37edf73d9 |

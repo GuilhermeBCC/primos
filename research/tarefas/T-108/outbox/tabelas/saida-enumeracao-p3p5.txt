@@ -1,0 +1,174 @@
+====================================================================================================
+T-083 -- ENUMERACAO DE MUTANTES DE UMA EDICAO NO LACO DE 12_kummer_single_carry.py
+====================================================================================================
+
+[0] PARAMETROS
+    alvo   : bundle/arquivos/legacy/labs_archive/relacao_primo_quadrado_avancado/
+             experiments/12_kummer_single_carry.py, linhas 12-22 (val_p)
+    faixa  : n de 201 a 2000, todo k de 0 a n
+    primos : [2, 3, 5, 7, 11]
+    lado A : v_p(binom(n,k)) por divisao inteira repetida de math.comb(n,k)
+    teto   : 64 iteracoes por par (justificado no comentario do fonte e
+             conferido nas etapas [2] e [4])
+    python : 3.14.7
+
+[0b] GRAMATICA DE OPERADORES DECLARADA (criterio de aceitacao 10)
+
+    "Todas as mutacoes de uma edicao" nao e conjunto finito sem uma gramatica declarada.
+    Esta enumeracao e um CATALOGO sob a gramatica abaixo, nao um universo.
+
+    Uma edicao = uma alteracao pontual em UM dos cinco loci do criterio de morte, mais o
+    locus da extracao de digito (rx/ry, linhas 13-14) que a rodada 2 da montagem abriu:
+
+      L1 condicao do while (linha 12): remover um disjunto; trocar um `or` por `and`;
+         deslocar o limiar de uma comparacao em +-1; reagrupar os parenteses.
+      L2 termos de val (linha 15): remover um termo; inverter o sinal de um termo;
+         trocar `+` por `*`; somar ou subtrair 1; somar p; permutar termos; elevar um
+         termo ao quadrado; multiplicar um termo por constante ou por p.
+      L3 limiar do if (linha 16): trocar o operador relacional; deslocar a fronteira
+         para p+-1, p-2, 2p, 2p-1, 2p-2, 0 ou 1; inverter o sentido; usar igualdade;
+         remover um termo do lado esquerdo.
+      L4 expressao do carry (linhas 18 e 20, os dois ramos): constante; `%` no lugar de
+         `//`; +-1; trocar o divisor; condicional sobre o topo do codominio.
+      L5 passo de x e y (linhas 21-22): divisor p+1, p-1 ou p*p; trocar x por y.
+      L6 extracao de rx/ry (linhas 13-14): modulo p+1 ou p*p; `//` no lugar de `%`.
+
+    FICA DE FORA, e portanto NAO esta medido aqui:
+      - insercao ou remocao de statements (o corpo tem sempre os mesmos comandos);
+      - alteracao de `carries += 1` (o incremento em si, linha 17);
+      - alteracao da inicializacao (x = k, y = n - k, carries = 0, carry = 0);
+      - alteracao do valor de retorno (linha 23);
+      - reordenacao de statements dentro do corpo;
+      - edicao que atravesse dois loci ao mesmo tempo -- com a excecao dos 5 mutantes
+        marcados ed=2, incluidos de proposito para mostrar que nem afrouxando a regra o
+        piso desce, e EXCLUIDOS do veredito estrito;
+      - mutacao de operador em posicao que a gramatica nao lista (por exemplo `>>` no
+        lugar de `//`), e qualquer mutacao de tipo (int -> float).
+
+    Classificar `if val >= p and val < 2*p - 1` como DUAS edicoes e a convencao da
+    montagem, e ela e um juizo, nao um fato: acrescentar um conjunto tambem se le como
+    uma edicao. O veredito e reportado nas duas leituras (etapa [5]).
+
+[1] GROUND TRUTH -- ancoras conferidas pelo proprio programa
+    O esperado de cada ancora vem da FATORACAO declarada, e o programa confere
+    que a fatoracao reconstroi o binomial. Nao vem de nenhum dos dois lados.
+    T-062: v_2(binom(4,2)) = v_2(6)        binom=6        [6 = 2 x 3]
+        fatoracao reconstroi=SIM esperado=1 divisao=1 carries=1 -> OK
+    T-062: v_5(binom(10,5)) = v_5(252)     binom=252      [252 = 2^2 x 3^2 x 7]
+        fatoracao reconstroi=SIM esperado=0 divisao=0 carries=0 -> OK
+    faixa: v_2(binom(1024,1))              binom=1024     [1024 = 2^10]
+        fatoracao reconstroi=SIM esperado=10 divisao=10 carries=10 -> OK
+    faixa: v_3(binom(729,1))               binom=729      [729 = 3^6]
+        fatoracao reconstroi=SIM esperado=6 divisao=6 carries=6 -> OK
+    faixa: v_5(binom(625,1))               binom=625      [625 = 5^4]
+        fatoracao reconstroi=SIM esperado=4 divisao=4 carries=4 -> OK
+    faixa+primo novo: v_7(binom(343,1))    binom=343      [343 = 7^3]
+        fatoracao reconstroi=SIM esperado=3 divisao=3 carries=3 -> OK
+    faixa+primo novo: v_11(binom(1331,1))  binom=1331     [1331 = 11^3]
+        fatoracao reconstroi=SIM esperado=3 divisao=3 carries=3 -> OK
+    faixa: v_2(binom(1001,2))              binom=500500   [500500 = 2^2 x 5^3 x 7 x 11 x 13]
+        fatoracao reconstroi=SIM esperado=2 divisao=2 carries=2 -> OK
+    faixa: v_3(binom(1001,2))              binom=500500   [500500 = 2^2 x 5^3 x 7 x 11 x 13]
+        fatoracao reconstroi=SIM esperado=0 divisao=0 carries=0 -> OK
+    faixa: v_5(binom(1001,2))              binom=500500   [500500 = 2^2 x 5^3 x 7 x 11 x 13]
+        fatoracao reconstroi=SIM esperado=3 divisao=3 carries=3 -> OK
+    faixa+primo novo: v_7(binom(1001,2))   binom=500500   [500500 = 2^2 x 5^3 x 7 x 11 x 13]
+        fatoracao reconstroi=SIM esperado=1 divisao=1 carries=1 -> OK
+    faixa+primo novo: v_11(binom(1001,2))  binom=500500   [500500 = 2^2 x 5^3 x 7 x 11 x 13]
+        fatoracao reconstroi=SIM esperado=1 divisao=1 carries=1 -> OK
+    topo da faixa: v_2(binom(2000,1))      binom=2000     [2000 = 2^4 x 5^3]
+        fatoracao reconstroi=SIM esperado=4 divisao=4 carries=4 -> OK
+    topo da faixa: v_5(binom(2000,1))      binom=2000     [2000 = 2^4 x 5^3]
+        fatoracao reconstroi=SIM esperado=3 divisao=3 carries=3 -> OK
+    ancoras: 14 no total, 12 com n dentro da faixa [201, 2000], primos novos [7, 11] cobertos.
+    veredito: TODAS OK
+
+[2] AFERICAO CRUZADA -- reproduzir em 201..400 os numeros congelados da montagem
+    As sondas da montagem compararam contra o LACO ORIGINAL, com teto 200.
+    Esta etapa faz o mesmo, com teto 64, e confere div/dist/estouros EXATOS.
+    [E2] REFERENCIA DAS SONDAS: AUSENTE DESTE BUNDLE, e a etapa NAO a inventa.
+        sonda-saida.txt e sonda-saida-2.txt vivem em research/tarefas/T-083/
+        bundle/arquivos/montagem/. O manifesto deste bundle exclui em bloco os
+        bundles das tres tarefas de origem (104 arquivos), e ler fora do bundle
+        congelado e violacao de escopo (papel agente-cientifico, secao 10).
+        Portanto: a comparacao por mutante contra as sondas NAO RODOU.
+        O que RODA aqui e a metade autossuficiente (a premissa), abaixo; e o
+        substituto, de faixa MAIOR, e a etapa [2b].
+    pares por primo = sum_(n=201)^(400) (n+1) = 60300
+    premissa da sonda (laco original == v_p nesta faixa): 0 divergencias em
+        301500 comparacoes -> CONFERE
+    mutantes conferidos contra a montagem: 0 de 0 na referencia
+    -> METADE POR MUTANTE: NAO EXECUTADA (referencia ausente, ver acima).
+       NAO leia isto como 'conferiu': leia como 'nao foi medido aqui'.
+       veredito da premissa (unica metade executada): CONFERE
+
+[3] AUDITORIA DO ESPACO DE ESTADOS DO DIGITO
+    O estado de um passo do laco original e (rx, ry, carry) com rx, ry em
+    [0, p-1] e carry em {0,1}: sao 2p^2 estados (8 em p=2, 242 em p=11).
+    delta_p = fracao desses estados em que (incrementa?, proximo carry) difere
+    do original. Mutante que muda a ESTRUTURA do laco (while, passo, extracao
+    de digito) nao e funcao do estado do digito e nao aparece aqui.
+
+    id    edicao                                   delta p=2   delta p=3   delta p=5   delta p=7  delta p=11
+    --------------------------------------------------------------------------------------------------------
+    V1    val = rx + ry                             0.250000    0.166667    0.100000    0.071429    0.045455
+    V2    val = rx + carry                          0.250000    0.333333    0.400000    0.428571    0.454545
+    V3    val = ry + carry                          0.250000    0.333333    0.400000    0.428571    0.454545
+    V4    val = rx - ry + carry                     0.375000    0.444444    0.480000    0.489796    0.495868
+    V5    val = rx + ry - carry                     0.375000    0.277778    0.180000    0.132653    0.086777
+    V6    val = rx * ry + carry                     0.375000    0.277778    0.260000    0.377551    0.595041
+    V7    val = rx + ry + carry + 1                 0.500000    0.333333    0.200000    0.142857    0.090909
+    V8    val = rx + ry + carry - 1                 0.375000    0.277778    0.180000    0.132653    0.086777
+    V9    val = ry + rx + carry                     0.000000    0.000000    0.000000    0.000000    0.000000
+    V10   val = rx + ry + carry * carry             0.000000    0.000000    0.000000    0.000000    0.000000
+    V11   val = rx + ry + carry + p                 1.000000    1.000000    1.000000    1.000000    1.000000
+    T1    if val > p                                0.375000    0.277778    0.180000    0.132653    0.086777
+    T2    if val >= p - 1                           0.375000    0.277778    0.180000    0.132653    0.086777
+    T3    if val >= p + 1                           0.375000    0.277778    0.180000    0.132653    0.086777
+    T4    if val > p - 1                            0.000000    0.000000    0.000000    0.000000    0.000000
+    T5    if val <= p                               0.625000    0.722222    0.820000    0.867347    0.913223
+    T6    if val >= 2*p                             0.500000    0.500000    0.500000    0.500000    0.500000
+    T7    if val == p                               0.125000    0.222222    0.320000    0.367347    0.413223
+    T8    if val >= 2*p - 1                         0.375000    0.444444    0.480000    0.489796    0.495868
+    T9    if val > 2*p - 2                          0.375000    0.444444    0.480000    0.489796    0.495868
+    T10   if val >= p and val < 2*p - 1             0.125000    0.055556    0.020000    0.010204    0.004132
+    T11   if val >= p and rx > 0                    0.125000    0.055556    0.020000    0.010204    0.004132
+    T12   if val >= p and carry == 0                0.375000    0.333333    0.300000    0.285714    0.272727
+    T13   if val >= p or rx == p - 1                0.125000    0.055556    0.020000    0.010204    0.004132
+    C1    carry = 1                                 0.000000    0.000000    0.000000    0.000000    0.000000
+    C2    carry = 0                                 0.500000    0.500000    0.500000    0.500000    0.500000
+    C3    carry = val % p                           0.375000    0.333333    0.360000    0.387755    0.421488
+    C4    carry = val // p + 1                      0.500000    0.500000    0.500000    0.500000    0.500000
+    C5    carry = val                               0.500000    0.500000    0.500000    0.500000    0.500000
+    C6    carry = p                                 0.500000    0.500000    0.500000    0.500000    0.500000
+    C7    else: carry = 1                           0.500000    0.500000    0.500000    0.500000    0.500000
+    C8    else: carry = val                         0.375000    0.444444    0.480000    0.489796    0.495868
+    C9    carry = val // p if val < 2*p-1 else 0    0.125000    0.055556    0.020000    0.010204    0.004132
+    C10   carry = 1 - val // p                      0.500000    0.500000    0.500000    0.500000    0.500000
+    E1    if val >= p - 2                           0.500000    0.444444    0.320000    0.244898    0.165289
+    E2    if val > 0                                0.375000    0.444444    0.480000    0.489796    0.495868
+    E3    if rx + ry >= p                           0.250000    0.166667    0.100000    0.071429    0.045455
+    E4    if val < p                                1.000000    1.000000    1.000000    1.000000    1.000000
+    E5    val = rx + ry + carry * p                 0.250000    0.333333    0.400000    0.428571    0.454545
+    E6    val = rx + ry + 2*carry                   0.250000    0.166667    0.100000    0.071429    0.045455
+    E7    val = rx + ry * carry                     0.375000    0.333333    0.300000    0.285714    0.272727
+    E8    val = rx * rx + ry + carry                0.000000    0.222222    0.480000    0.591837    0.702479
+    E9    carry = val // (p + 1)                    0.375000    0.277778    0.180000    0.132653    0.086777
+    E10   carry = val // (p - 1)                    0.500000    0.222222    0.080000    0.040816    0.016529
+    E11   carry = val % 2                           0.375000    0.166667    0.200000    0.214286    0.227273
+    E12   else: carry = val // p                    0.000000    0.000000    0.000000    0.000000    0.000000
+
+    CONFERENCIA: funcao usada na passada principal X reconstrucao independente
+    a partir do step do digito. Fecha a brecha de o molde esconder um erro de
+    transcricao: as duas vias tem de dar o mesmo numero em toda a amostra.
+    -> as duas vias concordam nos 6900 casos (46 mutantes de corpo x 5 primos
+       x 30 pares). O molde nao mudou semantica.
+
+[4] PASSADA PRINCIPAL -- n de 201 a 2000, todo k de 0 a n, primos [2, 3, 5, 7, 11]
+    pares por primo = sum_(n=201)^(2000) (n+1) = (202+2001) x 1800 / 2 = 1982700
+    total de comparacoes = 1982700 x 5 primos = 9913500
+    mutantes na enumeracao: 66
+    lado (A) = v_p(math.comb(n,k)); math.comb calculado UMA vez por par e
+    compartilhado pelos cinco primos (desenho de RES-T-064 secao 2.1).
+
+    ... n =  400  (124.2 s acumulados, +124.2 s desde o marco anterior)

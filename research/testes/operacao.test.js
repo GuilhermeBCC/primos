@@ -1706,7 +1706,7 @@ test("OP-581: o degrau de bloqueio com causa VIVA cede depois de dois atores, co
   // Sem tarefa de montagem no fixture, e isso e o ponto: o degrau 13 fica ABAIXO da faixa de
   // montagem na escada, entao ele nao esfomeia a montagem — esfomeia o que vem DEPOIS dele (o
   // planejador e os degraus de lab). Uma primeira versao deste teste pos uma tarefa em
-  //  esperando que o bloqueio a esfomeasse, e ela foi servida na PRIMEIRA
+  // `contexto_pendente` esperando que o bloqueio a esfomeasse, e ela foi servida na PRIMEIRA
   // rodada: a montagem vem antes. O fixture certo isola o degrau.
   const raiz = temporaryRoot(t), root = path.join(raiz, "research", "tarefas");
   const oportunidades = path.join(raiz, "research", "oportunidades");

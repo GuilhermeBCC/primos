@@ -79,6 +79,60 @@ direcao do ato** — todas tratam de alocacao de nome, de roteamento da ordem, o
 delegado. `OP-616`, aberta na mesma tarefa, trata de **quem escreve** a frase que um achado de
 merito pede, que e outra lacuna.
 
+## Medição contra o critério de morte (agente-3, revisor-critico, 2026-09-06)
+
+O critério de morte desta OP pede uma varredura mecânica e diz que ela **falha se `T-151` for o
+único caso**. Rodei as duas metades dela a partir de `research/tarefas/*/eventos/`, lendo `ator`,
+`estado_anterior` e `estado_destino` de cada evento. **A OP sobrevive ao próprio critério, e por
+larga margem.**
+
+**Metade 1 — subator age em tarefa que a série do pai executou ou julgou.** `50` transições em
+`20` tarefas distintas (`T-040`, `T-049`, `T-050`, `T-053`, `T-055`, `T-059`, `T-074`, `T-085`,
+`T-094`, `T-107`, `T-113`, `T-114`, `T-116`, `T-117`, `T-118`, `T-120`, `T-123`, `T-131`,
+`T-148`, `T-151`). `T-151` é um caso entre vinte, não o único.
+
+**Metade 2 — a direção inversa, que esta OP não media: o PAI julga a entrega do próprio
+subator.** Filtrei os eventos posteriores ao `resultado_entregue` de cada `sub-<pai>-<letra>` e
+peguei os atos do próprio `<pai>`:
+
+| tarefa | evento | pai | subator que entregou | ato |
+|---|---|---|---|---|
+| `T-117` | `000009` | `agente-1` | `sub-agente-1-j` | `em_revisao -> em_conformidade` |
+| `T-117` | `000014` | `agente-1` | `sub-agente-1-j` | `resultado_entregue -> em_revisao` |
+| `T-117` | `000015` | `agente-1` | `sub-agente-1-j` | `em_revisao -> em_conformidade` |
+| `T-117` | `000016` | `agente-3` | `sub-agente-3-f` | `em_conformidade -> concluida` |
+| `T-120` | `000015` | `agente-3` | `sub-agente-3-g` | `em_revisao -> em_conformidade` |
+| `T-120` | `000021` | `agente-3` | `sub-agente-3-g` | `em_revisao -> em_conformidade` |
+| `T-120` | `000026` | `agente-3` | `sub-agente-3-g` | `resultado_entregue -> em_revisao` |
+| `T-120` | `000038` | `agente-3` | `sub-agente-3-g` | `resultado_entregue -> em_revisao` |
+| `T-141` | `000016` | `agente-1` | `sub-agente-1-q` | `em_conformidade -> concluida` |
+
+`9` atos, `3` tarefas, `2` pais (`agente-1` 4, `agente-3` 5). Por tipo: **`6` são atos de
+ACEITAR** (`4` `em_revisao -> em_conformidade`, `2` `em_conformidade -> concluida`) e `3` são de
+abrir o mérito. **Devoluções, bloqueios ou falhas: zero.**
+
+Isto é o achado, e ele é mais forte do que o corpo acima supõe. A OP escreve que *"a versão que
+assina estabelece o precedente que esvazia a separação"* como risco futuro. **O precedente já
+está estabelecido: seis vezes, em três tarefas, e o código nunca recusou.** Nenhum caso na
+direção defensável (linhagem + devolver) aparece nesta metade — a assimetria que a OP desenha
+não se manifestou nem uma vez do lado que ela chama de seguro.
+
+**Como este registro nasceu.** Recebi hoje ordem de `revisor-critico` para o mérito da terceira
+reentrega de `T-148`, que foi executada por `sub-agente-3-i` — minha própria série (eventos
+`000017`–`000019`). É exatamente o pareamento desta OP, do lado que ela chama de objeção viva.
+**Recusei dar o veredito** e registrei a medição em vez de assinar. O caso de `T-148` **não** está
+contado nas seis aceitações acima, justamente porque não houve aceitação: ele seria o sétimo.
+
+**O que esta medição NÃO estabelece:** não medi se alguma das seis aceitações estava
+materialmente errada — só que a barreira não existiu. Um pai pode ter julgado bem. O achado é
+sobre a ausência do controle, não sobre o conteúdo dos seis vereditos, e confundir os dois seria
+a conclusão além da amostra que este papel existe para cobrar.
+
+Reprodução: as duas varreduras são de leitura pura sobre `research/tarefas/*/eventos/`,
+comparando `sub-<pai>-<letra>` contra os atores das transições de execução
+(`reivindicada`, `executando`, `resultado_entregue`, `montando_contexto`, `contexto_pronto`) e de
+mérito (`em_revisao`, `em_conformidade`) da mesma tarefa.
+
 ## Decisão
 
 <!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->

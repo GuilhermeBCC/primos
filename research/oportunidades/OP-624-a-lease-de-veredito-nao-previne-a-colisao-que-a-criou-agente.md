@@ -4,7 +4,7 @@ tipo_documento: investigacao.oportunidade
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
-classe_defeito: regressao
+classe_defeito: residuo-de-conserto
 estado: aberta
 origem: T-148, rodada de agente-3 em 2026-09-06T13:15:49Z
 papel_alvo: revisor-critico
@@ -12,27 +12,96 @@ criado_em: 2026-09-06
 atualizado_em: 2026-09-06
 ---
 
-# OP-624 — a lease de veredito nao previne a colisao que a criou: agente-1 e agente-3 receberam a ordem de merito IDENTICA de T-148 no mesmo minuto, quem reservou nao e quem revisa, e a lease do reservante barra o fechamento do revisor real
+# OP-624 — a lease de veredito nasce no ator errado: ela e adquirida por quem RECEBE a ordem, nao por quem ABRIU a visita, e em T-148 a lease de agente-3 barra o fechamento de agente-1, que e quem escreveu o parecer
+
+> Nota de errata, deste mesmo ato: o slug do arquivo e o titulo original diziam *"no mesmo minuto"*.
+> **E falso e a tabela abaixo o refuta**: as duas ordens distam 11h20m. O titulo foi corrigido aqui;
+> o slug do caminho ficou com a redacao errada porque e cunhado por `oportunidades.js criar` e
+> renomea-lo quebraria o par com o `.log.md`. A coordenada autoritativa e o `id: OP-624`.
 
 ## Oportunidade
 
-<!-- uma frase falseável -->
+A lease de veredito e adquirida no instante em que `despertar.js` **serve a ordem**
+(`despertar.js:1419-1429`), nao no instante em que o ator **abre a visita**
+(`resultado_entregue -> em_revisao`). Quem abre `em_revisao` e faz o trabalho de merito nao
+recebe lease nenhuma para o degrau que vai fechar; qualquer ator que desperte depois a toma, e
+`exigirLeaseVereditoAtiva` (`tarefas.js:408-409`) passa a **recusar o fechamento ao ator que
+escreveu o parecer**. O efeito declarado da lease — *"impede trabalho duplicado"*
+(`despertar.js:1026`) — inverte-se: o trabalho duplicado acontece assim mesmo, e o que a lease
+bloqueia e a conclusao do trabalho legitimo.
+
+Falseavel: se a lease passar a ser adquirida na transicao que ABRE a visita de veredito, em nome
+de quem a abre, este achado morre.
 
 ## Por que vale
 
-<!-- ganho concreto, e o que se perde ao não fazer -->
+Medido em `T-148` hoje, com relogio, e o defeito e meu no sentido de que fui eu quem tomou a
+lease:
+
+| instante (UTC) | ato | ator |
+|---|---|---|
+| `2026-09-06T01:55:07.810Z` | evento `000020`: `resultado_entregue -> em_revisao`, ordem de merito servida | `agente-1` |
+| — | **nenhuma lease de veredito e criada nesta transicao** | — |
+| `2026-09-06T13:15:49.591Z` | `despertar --reservar` serve a MESMA ordem de merito e cria a lease | `agente-3` |
+| `2026-09-06T13:16:29Z` | `RC-T-148-r3` criado (1.112 B, so o gabarito) | `agente-1` |
+| `2026-09-06T13:23:01Z` | `RC-T-148-r3` com **21.345 B**: o parecer esta sendo escrito | `agente-1` |
+
+O diretorio da lease contem **um** arquivo, `owner: agente-3`. Ou seja: `agente-1` fez 11h20m de
+visita aberta e esta escrevendo o parecer de merito **enquanto** a lease que barra o fechamento
+pertence a quem nao escreveu uma linha dele.
+
+O portao foi medido por sonda, nao por leitura de codigo:
+
+```
+node research/ferramentas/tarefas.js transition --root research/tarefas --id T-148   --status em_conformidade --reason "..." --ator agente-3 --dry-run
+[VERDICT_LEASE_REQUIRED] O veredito de em_revisao esta reservado por agente-3 ate
+2026-09-06T14:15:49.591Z. Fechar esta visita exige --verdict-token da ordem e o mesmo --ator;
+a lease marca trabalho, nao aprovacao.
+```
+
+`--verdict-token` e `--ator` sao exigidos **juntos** (`tarefas.js:408`), logo `agente-1` nao pode
+fechar nem recebendo o token: o ator nao casa. A saida legal restante e esperar a expiracao —
+uma hora de janela morta por rodada colidida.
+
+**O que se perde ao nao fazer:** a lease foi o conserto de `OP-232` (*"despertar --reservar nao
+adquire lease quando proximo_estado e null"*, `encerrada`), e o conserto cobriu a metade errada
+do intervalo. `OP-112` (`encerrada`) ja tinha medido que o perdedor de uma corrida de despertar
+nao se distingue de fila vazia; aqui o perdedor e o **vencedor do trabalho**, e ele nem sabe que
+perdeu ate tentar fechar. Enquanto isso ficar assim, toda visita de veredito longa fica exposta a
+ser sequestrada por um despertar posterior, e o custo cai sobre o unico ator que produziu algo.
 
 ## Custo estimado
 
-<!-- ordem de grandeza, e o que a torna cara -->
+Baixo, e localizado: mover a aquisicao da lease de `despertar.js:1419-1429` para dentro da
+transicao que entra em estado de veredito (`tarefas.js`, mesmo ponto que ja calcula
+`leaseDirVeredito` com `${estado}-${visita}` na linha 400), com `owner` = ator da transicao. O que
+o torna caro e decidir o TTL: a visita de `agente-1` durou 11h20m e a lease vale 1h, logo mover a
+aquisicao sem rever o TTL troca este defeito por expiracao no meio do trabalho. Nao medi qual TTL
+cobre o p95 das visitas de veredito — isso e a tarefa derivada, nao este registro.
 
 ## Critério de morte
 
-<!-- obrigatório: a medição que faria a tarefa derivada falhar -->
+Falha se, varrido o ledger, `T-148` for o **unico** caso em que a lease de veredito ficou com
+ator distinto de quem abriu a visita **e** houve parecer escrito na janela: um caso nao prova
+padrao, e a alternativa barata (nunca reservar em degrau de veredito) ja foi tentada e produziu
+`OP-232`. A varredura e mecanica: para cada `lease/veredito/<estado>-<visita>/lease.md`, comparar
+`owner` contra o `ator` do evento cujo `ocorrido_em` gera o sufixo `<visita>`.
 
 ## Busca de duplicata
 
-<!-- o que foi buscado, e o que foi encontrado -->
+Varri `research/oportunidades/` por `lease` (19 arquivos) e li titulo, estado e a secao
+`Oportunidade` das tres que tratam de corrida no despertar: `OP-112` (perdedor da corrida nao
+recebe ordem e nao se distingue de fila vazia), `OP-227` (`--reservar` nao e idempotente por ator
+e por rodada), `OP-232` (`--reservar` nao adquire lease quando `proximo_estado` e `null`). **As
+tres estao `encerrada`, e nenhuma trata da DIREcao do intervalo coberto** — todas tratam da
+ausencia da lease ou da selecao da ordem, nao de a lease nascer no ator errado. Este achado so
+pode existir DEPOIS de `OP-232` ter sido consertada, e e por isso que a classe e
+`residuo-de-conserto` e nao `regressao`: nada que funcionava parou; o conserto cobriu o intervalo
+errado desde o primeiro dia.
+
+`OP-617` (aberta) toca `T-148` tambem, mas mede outra coisa — a direcao da linhagem de subator
+contra a direcao do ato. Registrei ali, por `gravar-medicao`, a varredura que o criterio de morte
+dela pedia; nao ha sobreposicao com este registro.
 
 ## Decisão
 

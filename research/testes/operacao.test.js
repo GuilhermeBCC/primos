@@ -1695,57 +1695,6 @@ test("Z-042: a faixa 7 cede depois de dois atores sem transicao, em vez de esfom
     `a recusa nomeia a pasta e o motivo: ${JSON.stringify(r.recusadas)}`);
 });
 
-test("OP-581: o degrau de bloqueio com causa VIVA cede depois de dois atores, como a faixa 7 ja cedia", async (t) => {
-  // O degrau 13 servia `bloqueadas[0]` sem limite nenhum. A ordem dele nao muda estado, nao toma
-  // lease e nao escala — nada nela expira —, entao a mesma pasta voltava para todo ator, em toda
-  // rodada, com a fila inteira atras. E a mesma forma que Z-042 mediu na faixa 7 e freou la; aqui
-  // o freio faltava, e este teste e o que prova que ele passou a existir.
-  //
-  // O que distingue este degrau do irmao: a oportunidade fica `aceita`, nao `encerrada`. Causa
-  // VIVA significa `caiu === false`, e e isso que joga a tarefa neste degrau em vez da faixa 8.
-  // Sem tarefa de montagem no fixture, e isso e o ponto: o degrau 13 fica ABAIXO da faixa de
-  // montagem na escada, entao ele nao esfomeia a montagem — esfomeia o que vem DEPOIS dele (o
-  // planejador e os degraus de lab). Uma primeira versao deste teste pos uma tarefa em
-  // `contexto_pendente` esperando que o bloqueio a esfomeasse, e ela foi servida na PRIMEIRA
-  // rodada: a montagem vem antes. O fixture certo isola o degrau.
-  const raiz = temporaryRoot(t), root = path.join(raiz, "research", "tarefas");
-  const oportunidades = path.join(raiz, "research", "oportunidades");
-  fs.mkdirSync(oportunidades, { recursive: true });
-  escreverOportunidade(oportunidades, "OP-9601", "aceita");
-  await bloquearParaTeste(root, "T-961", "montador-m", "OP-9601", "2026-09-01T10:00:00.000Z");
-
-  // Dois atores COM --reservar, que e como o fluxo real grava a tentativa.
-  for (const ator of ["diretor-m1", "diretor-m2"]) {
-    const r = await despertar({ root, ator, reservar: true });
-    assert.equal(r.ordem.tarefa, "T-961", `${ator} recebe a bloqueada de causa viva enquanto o freio nao armou`);
-    assert.equal(r.ordem.bloqueio_caiu, false, "a causa esta viva: e o degrau 13, nao a faixa de bloqueio caido");
-  }
-
-  // Terceiro ator: a pasta nao andou, entao ela sai do degrau e a montagem passa a ser servida.
-  const r = await despertar({ root, ator: "diretor-m3" });
-  assert.notEqual(r.ordem && r.ordem.tarefa, "T-961", "armado o freio, a mesma pasta NAO volta pela quarta vez");
-  assert.ok(r.recusadas.some((x) => x.id === "T-961" && /nao andou/.test(x.motivo)),
-    `a recusa nomeia a pasta e o motivo: ${JSON.stringify(r.recusadas)}`);
-  assert.ok(r.recusadas.some((x) => x.id === "T-961" && /ator novo|reescopo/.test(x.motivo)),
-    "a recusa diz o que destrava, nao so que barrou");
-});
-
-test("OP-581: um ator so nao arma o freio do degrau de causa viva", async (t) => {
-  // Controle negativo do teste acima: se o freio disparasse com UM ator, ele nao estaria medindo
-  // "a tarefa nao andou apesar de varias maos" — estaria so recusando a primeira volta, e a
-  // tarefa nunca chegaria a ser decidida por ninguem.
-  const raiz = temporaryRoot(t), root = path.join(raiz, "research", "tarefas");
-  const oportunidades = path.join(raiz, "research", "oportunidades");
-  fs.mkdirSync(oportunidades, { recursive: true });
-  escreverOportunidade(oportunidades, "OP-9611", "aceita");
-  await bloquearParaTeste(root, "T-971", "montador-n", "OP-9611", "2026-09-01T10:00:00.000Z");
-
-  const primeira = await despertar({ root, ator: "diretor-n1", reservar: true });
-  assert.equal(primeira.ordem.tarefa, "T-971", "o primeiro ator recebe normalmente");
-  const segunda = await despertar({ root, ator: "diretor-n2" });
-  assert.equal(segunda.ordem.tarefa, "T-971", "com um ator so na telemetria, o freio NAO arma");
-});
-
 test("Z-042: modo vinculado nao recebe ordem de bloqueio pela faixa 7", async (t) => {
   // A guarda de OP-475 protege o rodape, e a faixa 7 mora DENTRO do laco, antes dela. Sem a
   // guarda propria, um subator cunhado para um degrau especifico recebia ordem de diretor.

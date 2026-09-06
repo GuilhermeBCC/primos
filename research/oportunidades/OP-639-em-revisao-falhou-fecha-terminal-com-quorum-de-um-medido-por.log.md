@@ -1,0 +1,20 @@
+---
+id: research.historico.oportunidades-op-639-em-revisao-falhou-fecha-terminal-com-quorum-de-um-medido-por
+tipo_documento: operacao.historico_arquivo
+estado_documental: ativo
+autoria: Guilherme Farias Lima
+alvo: research/oportunidades/OP-639-em-revisao-falhou-fecha-terminal-com-quorum-de-um-medido-por.md
+criado_em: 2026-09-06
+atualizado_em: 2026-09-06
+---
+
+# Histórico — OP-639-em-revisao-falhou-fecha-terminal-com-quorum-de-um-medido-por.md
+
+Append-only. Protocolo: `research/governanca/protocolos/historico-de-arquivo.md`.
+
+## Entradas
+
+| # | data | papel | origem | tipo_mudanca | motivo | digest_depois |
+|--:|------|-------|--------|--------------|--------|---------------|
+| 1 | 2026-09-06 | sistema | Z-055 (RC-T-108) | criacao | achado em Z-055 (RC-T-108): em_revisao -> falhou fecha terminal com quorum de um: medido por --dry-run que agente-3, unico juiz de merito de T-108 (evento 000015), recebe ok:true, porque a guarda de quorum de tarefas.js alcanca so concluida e devolvida | d42d1ca69f54 |
+| 2 | 2026-09-06 | zelador | Z-055 | correcao | corpo preenchido por agente-1 ao promover Z-055: medicao por dry-run em T-108 (executor barrado, juiz de merito ok:true), a contradicao entre os dois comentarios de tarefas.js sobre quem atravessa falhou, e a busca de duplicata contra OP-362, OP-406 e OP-469 | ddefd4afff8b |

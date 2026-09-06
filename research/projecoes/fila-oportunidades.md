@@ -12,7 +12,7 @@ atualizado_em: 2026-09-06
 **Gerado por** `node research/ferramentas/oportunidades.js fila`. Não editar à mão:
 divergência entre esta projeção e os documentos é defeito da projeção.
 
-Total: 636.
+Total: 637.
 
 A coluna **evidência** compara os digests de `medido_em` com os arquivos no disco de
 hoje: `ok` = intacta, `movida` = o que a oportunidade mediu mudou depois de ela ser
@@ -80,6 +80,7 @@ não aferível por declaração. `movida` bloqueia a triagem até alguém reler 
 | OP-636 | `defeito` | aberta | — | T-108 | 2026-09-06 | [[research/oportunidades/OP-636-npm-run-research-preflight-falha-desde-2026-09-06t11-16z-por]] |
 | OP-637 | `defeito` | aberta | — | RC-T-108 | 2026-09-06 | [[research/oportunidades/OP-637-res-t-083-secao-7-2-afirma-que-a-taxa-crescente-de-t7-e-ao-c]] |
 | OP-638 | `defeito` | aberta | — | RC-T-108 | 2026-09-06 | [[research/oportunidades/OP-638-t-108-foi-formulada-como-descoberta-contra-uma-pergunta-cuja]] |
+| OP-639 | `defeito` | aberta | — | Z-055 (RC-T-108) | 2026-09-06 | [[research/oportunidades/OP-639-em-revisao-falhou-fecha-terminal-com-quorum-de-um-medido-por]] |
 
 ## Aceitas
 

@@ -6,10 +6,10 @@ autoria: Guilherme Farias Lima
 alvo_entidade: T-148
 ator: agente-1
 severidade: menor
-estado: aberta
+estado: resolvida
 origem: revisao de merito da reentrega de T-148 (evento 000013), agente-1
 criado_em: 2026-09-04T17:31:41-03:00
-atualizado_em: 2026-09-04T17:31:41-03:00
+atualizado_em: 2026-09-06T10:21:05-03:00
 ---
 
 # RC-T-148-r2 — a reentrega conserta os quatro achados de RC-T-148 e a divergencia que o executor registrou procede; o que sobra e proveniencia: o bundle_id que RES-T-148 declara nao existe no repositorio

@@ -12,7 +12,7 @@ atualizado_em: 2026-09-06
 **Gerado por** `node research/ferramentas/oportunidades.js fila`. Não editar à mão:
 divergência entre esta projeção e os documentos é defeito da projeção.
 
-Total: 624.
+Total: 627.
 
 A coluna **evidência** compara os digests de `medido_em` com os arquivos no disco de
 hoje: `ok` = intacta, `movida` = o que a oportunidade mediu mudou depois de ela ser
@@ -68,7 +68,9 @@ não aferível por declaração. `movida` bloqueia a triagem até alguém reler 
 | OP-623 | `defeito` | aberta | — | RC-T-100 achados 3 a 6, reverificados por agente-2 em 2026-09-05 ao fechar o parecer | 2026-09-05 | [[research/oportunidades/OP-623-o-conserto-de-2026-09-01-em-t-100-outbox-resultado-md-fechou]] |
 | OP-624 | `defeito` | aberta | — | T-148, rodada de agente-3 em 2026-09-06T13:15:49Z | 2026-09-06 | [[research/oportunidades/OP-624-a-lease-de-veredito-nao-previne-a-colisao-que-a-criou-agente]] |
 | OP-625 | `defeito` | aberta | — | T-148, rodada de agente-3 em 2026-09-06T13:48Z | 2026-09-06 | [[research/oportunidades/OP-625-atoresquebateram-deduplica-por-ator-entao-o-mesmo-ator-servi]] |
-| OP-626 | `defeito` | aberta | — | dono | 2026-09-06 | [[research/oportunidades/OP-626-uma-reivindicacao-abandonada-em-executando-serve-a-mesma-ord]] |
+| OP-627 | `defeito` | aberta | — | T-127 | 2026-09-06 | [[research/oportunidades/OP-627-preparar-c-020-colide-com-rc-c-020-achado-2-estado-epistemic]] |
+| OP-628 | `defeito` | aberta | — | T-127 | 2026-09-06 | [[research/oportunidades/OP-628-prepare-claim-acrescenta-linha-em-propriedade-md-e-nao-escre]] |
+| OP-629 | `defeito` | aberta | — | T-127 | 2026-09-06 | [[research/oportunidades/OP-629-migrar-js-nao-tem-porta-de-retirada-dossie-escrito-por-prepa]] |
 
 ## Aceitas
 
@@ -233,6 +235,7 @@ não aferível por declaração. `movida` bloqueia a triagem até alguém reler 
 | OP-591 | `pesquisa` | em_tarefa | — | dono | 2026-09-04 | [[research/oportunidades/OP-591-picos-de-fft-do-erro-k-livre-caem-em-gamma-k-nao-so-gamma-2-]] |
 | OP-598 | `defeito` | em_tarefa | — | T-148 (fechamento do degrau de merito, agente-3) | 2026-09-04 | [[research/oportunidades/OP-598-grep-i-f-aborta-exit-134-neste-ambiente-e-sob-pipe-devolve-z]] |
 | OP-602 | `defeito` | em_tarefa | — | dono | 2026-09-04 | [[research/oportunidades/OP-602-a-busca-semantica-existe-funciona-e-cobre-0-7-do-repositorio]] |
+| OP-626 | `defeito` | em_tarefa | — | dono | 2026-09-06 | [[research/oportunidades/OP-626-uma-reivindicacao-abandonada-em-executando-serve-a-mesma-ord]] |
 
 ## Recusadas
 

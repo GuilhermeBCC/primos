@@ -152,4 +152,8 @@ async function main() {
   process.stdout.write(`${JSON.stringify(resumo, null, 1)}\n`);
 }
 
-main().catch((e) => { process.stderr.write(`[MEDIR-RODADAS] ${e.stack}\n`); process.exitCode = 1; });
+module.exports = { ESTADOS_DA_ESCADA, abaixoDaFaixaDeExecucao, chaveDaOrdem, main };
+
+if (require.main === module) {
+  main().catch((e) => { process.stderr.write(`[MEDIR-RODADAS] ${e.stack}\n`); process.exitCode = 1; });
+}

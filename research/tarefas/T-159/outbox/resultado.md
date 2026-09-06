@@ -399,6 +399,36 @@ ator.
 ator (provavelmente saída da própria `T-127`). Não consertei e não apaguei, conforme
 `DESPERTAR.md` §6.
 
+## 8.1 Esta entrega reproduz, contra si mesma, o defeito que mediu
+
+`outbox/propostas.md` tem propostas sem decisão. Enquanto tiverem, a transição
+`resultado_entregue → em_revisao` de **T-159** será recusada com `PROPOSTAS_PENDENTES`, e o
+`despertar` servirá a mesma ordem a todo ator inédito **sem gravar nada em
+`tentativas.jsonl`** — exatamente o que §3.1 mediu em `T-127`. Não é acidente e não vou
+escondê-lo: é o mesmo caminho de código, e serve de controle vivo. O ato que destrava está
+escrito no topo de `propostas.md`:
+
+```
+node research/ferramentas/propor.js confirmar --task-dir research/tarefas/T-159 --ator <voce>
+```
+
+Com o conserto de §5 instalado, o terceiro ator a receber esta ordem deixaria de recebê-la e a
+fila andaria; sem ele, não.
+
+## 8.2 Estado das portas do repositório ao encerrar
+
+| porta | comando | resultado |
+|---|---|---|
+| suíte | `npm test` | `tests 302`, `pass 300`, `fail 0`, `skipped 2`, exit 0 |
+| preflight | `npm run research:preflight` | `[RESEARCH] FALHOU (1 erro(s))` — `research/evidencias/brain/C-020/evidencia.md: hipotese confirmada no escopo exige R3 ou R4`, mais um `[AVISO]` sobre `research/migracao/propriedade.md` |
+| árvore | `git status --porcelain` | só arquivos da `outbox/` de T-159 |
+
+O erro do preflight **não é meu**: `research/evidencias/brain/C-020/evidencia.md` não está
+rastreado no git e é trabalho em voo de outro ator, plausivelmente saída da própria `T-127`
+(C-020 é um dos 8 claims do objetivo dela). O `[AVISO]` de `propriedade.md` também não é meu —
+não escrevi nele; ele aparece com a árvore limpa nesse caminho. Conforme `DESPERTAR.md` §6,
+registrei e não consertei o que não é desta rodada.
+
 ## 9. Transferência (§8 do papel)
 
 **Sim, a estrutura abstrata se aplica a outra frente.** A estrutura é: *um seletor determinístico

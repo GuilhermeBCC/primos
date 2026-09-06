@@ -74,7 +74,8 @@ atualizado_em: 2026-09-06
 - classe: passivo-cientifico
 - porque: medido nos eventos de `research/tarefas/T-127/eventos/` — a tarefa ficou em
   `contexto_pronto` de `2026-09-02T00:13:51.606Z` a `2026-09-06T14:09:07.422Z`, e a espera
-  em horas, calculada por `Date.parse` sobre os dois carimbos, deu `109.921`. A causa e
+  em horas, calculada por `Date.parse` sobre os dois carimbos, deu
+  `T-127 em contexto_pronto, horas = 109.921`. A causa e
   estrutural e esta certa: em `contexto_pronto` so `ator_montagem` e elegivel, porque quem
   montou e quem executa desde a aposentadoria do papel `montador-contexto`, e `Z-019` ja
   chamou essa faixa de singleton. O que NAO existe e qualquer mecanismo que note a espera:

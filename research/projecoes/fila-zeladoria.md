@@ -11,14 +11,14 @@ atualizado_em: 2026-09-06
 
 > Projecao regeneravel por `node research/ferramentas/zeladoria.js fila`. Nao edite.
 
-**Abertas: 1.** Esta fila termina toda rodada em zero — ver
+**Abertas: 0.** Esta fila termina toda rodada em zero — ver
 [[research/governanca/papeis/zelador.md]].
 
 | item | alvo do conserto | titulo |
 |---|---|---|
-| Z-054 | `despertar.js` | a ausencia de freio na escada de despertar.js e desenho de varias faixas, nao defeito de uma: medidas 3 faixas em 2026-09-06 (160/160 resultado_entregue com PROPOSTAS_PENDENTES, 113/120 escalada_esgotamento, 6/6 lab parado) e o conserto por faixa so muda o gargalo de lugar |
+| — | — | *fila zerada* |
 
-## Fechadas: 53
+## Fechadas: 54
 
 Ficam listadas para que `promovida` sem oportunidade seja visivel — ver `F6`.
 
@@ -77,3 +77,4 @@ Ficam listadas para que `promovida` sem oportunidade seja visivel — ver `F6`.
 | Z-051 | resolvida | — |
 | Z-052 | promovida | `OP-619` |
 | Z-053 | promovida | `OP-632` |
+| Z-054 | resolvida | — |

@@ -1,0 +1,51 @@
+BANDA DE ERRO MONTE CARLO DAS MEDIAS DOS QUATRO NULOS (T-148)
+fonte: outbox/tabelas/nulo-do-placar.txt e nulo-do-pipeline.txt
+nao reexecuta nulo; le media, p50, p95, p99, max e R ja publicados
+
+GROUND TRUTH (o programa se confere antes de produzir)
+  [OK] Bhatia-Davis em Bernoulli(0,3), suporte [0,1]: esperado 0.210000, obtido 0.210000
+  [OK] E[X^2] = E[X] + E[X(X-1)]: 1.350000 = 0.750000 + 0.600000
+  [OK] piso 0.327500 <= Var real 0.787500 <= teto 1.687500
+  3 de 3 conferem.
+
+SIGMA E ERRO PADRAO DA MEDIA, POR NULO E DIVISOR
+  R = sorteios; SE = sigma/sqrt(R); piso e teto sao cotas, nao estimativas
+
+  nulo | div |      R |    mu | p95 | p99 | max | sigma piso | sigma teto |  SE piso |  SE teto
+    N1 |  /2 | 200000 | 0.433 |   2 |   2 |   5 |     0.5878 |     1.4062 |  0.00131 |  0.00314
+    N1 |  /3 | 200000 | 0.742 |   2 |   3 |   6 |     0.5757 |     1.9752 |  0.00129 |  0.00442
+    N1 |  /4 | 200000 | 0.749 |   2 |   3 |   6 |     0.5727 |     1.9832 |  0.00128 |  0.00443
+    N2 |  /2 | 200000 | 0.432 |   2 |   2 |   5 |     0.5877 |     1.4048 |  0.00131 |  0.00314
+    N2 |  /3 | 200000 | 0.740 |   2 |   3 |   6 |     0.5765 |     1.9729 |  0.00129 |  0.00441
+    N2 |  /4 | 200000 | 0.746 |   2 |   3 |   6 |     0.5740 |     1.9798 |  0.00128 |  0.00443
+    N3 |  /2 |  50000 | 0.534 |   2 |   3 |   4 |     0.6236 |     1.3605 |  0.00279 |  0.00608
+    N3 |  /3 |  50000 | 0.721 |   2 |   3 |   5 |     0.5841 |     1.7565 |  0.00261 |  0.00786
+    N3 |  /4 |  50000 | 0.694 |   2 |   3 |   5 |     0.5936 |     1.7287 |  0.00265 |  0.00773
+    N4 |  /2 |   3000 | 0.424 |   2 |   2 |   4 |     0.5867 |     1.2314 |  0.01071 |  0.02248
+    N4 |  /3 |   3000 | 0.753 |   2 |   3 |   5 |     0.5710 |     1.7883 |  0.01042 |  0.03265
+    N4 |  /4 |   3000 | 0.758 |   2 |   3 |   5 |     0.5687 |     1.7932 |  0.01038 |  0.03274
+
+AS NOVE COMPARACOES CONTRA N1, EM UNIDADES DE ERRO PADRAO
+  |dif| = |mu_X - mu_N1|; SE_dif = sqrt(SE_X^2 + SE_N1^2)
+  z_teto usa o sigma MAXIMO -> banda maxima -> sobreviver aqui = divergir mesmo
+  z_piso usa o sigma MINIMO -> banda minima -> sumir aqui    = ser ruido mesmo
+
+  nulo | div |   mu   | mu_N1 |  |dif| | > 0,010? | SE_dif piso | SE_dif teto | z_piso | z_teto
+    N2 |  /2 |  0.432 | 0.433 |  0.001 |      nao |     0.00186 |     0.00444 |   0.54 |   0.22
+    N2 |  /3 |  0.740 | 0.742 |  0.002 |      nao |     0.00182 |     0.00624 |   1.10 |   0.32
+    N2 |  /4 |  0.746 | 0.749 |  0.003 |      nao |     0.00181 |     0.00627 |   1.65 |   0.48
+    N3 |  /2 |  0.534 | 0.433 |  0.101 |      SIM |     0.00308 |     0.00685 |  32.76 |  14.75
+    N3 |  /3 |  0.721 | 0.742 |  0.021 |      SIM |     0.00291 |     0.00901 |   7.21 |   2.33
+    N3 |  /4 |  0.694 | 0.749 |  0.055 |      SIM |     0.00295 |     0.00891 |  18.66 |   6.17
+    N4 |  /2 |  0.424 | 0.433 |  0.009 |      nao |     0.01079 |     0.02270 |   0.83 |   0.40
+    N4 |  /3 |  0.753 | 0.742 |  0.011 |      SIM |     0.01050 |     0.03295 |   1.05 |   0.33
+    N4 |  /4 |  0.758 | 0.749 |  0.009 |      nao |     0.01046 |     0.03304 |   0.86 |   0.27
+
+LEITURA
+  sob o limite NU de 0.010, sem banda: 4 das 9 fora: N3 /2 (0.101), N3 /3 (0.021), N3 /4 (0.055), N4 /3 (0.011)
+  divergem sob o TETO (z >= 2 com o sigma maximo): 3 das 9: N3 /2 (z=14.7), N3 /3 (z=2.3), N3 /4 (z=6.2)
+  sao ruido sob o PISO (z < 2 com o sigma minimo): 6 das 9: N2 /2 (z=0.54), N2 /3 (z=1.10), N2 /4 (z=1.65), N4 /2 (z=0.83), N4 /3 (z=1.05), N4 /4 (z=0.86)
+  nulos com ao menos uma divergencia sob o teto: N3
+
+  Onde o limite nu e o SE discordam, quem decide e o SE: 0,010 e um
+  numero escolhido, e a resolucao do instrumento e medida.

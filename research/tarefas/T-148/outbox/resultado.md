@@ -112,7 +112,9 @@ dentro desta outbox. Remedi as tres por caminho proprio **antes** de editar, sob
 `outbox/resultado.md@sha256:51dc4aba1af76a8a0be31ef0beb63d1dad3d7c97844ef9bbafbeda081af8a57d`
 (1.040 linhas por `wc -l`, arquivo em LF, zero bytes `CR` por `tr -cd`),
 `outbox/tabelas/nulo-do-placar.txt@sha256:251200dc1db8351e` e
-`outbox/tabelas/nulo-do-pipeline.txt@sha256:83bbdbb1a3d88a30`. **As tres procedem**, e a
+`outbox/tabelas/nulo-do-pipeline.txt@sha256:83bbdbb1a3d88a30` — os dois **em `CRLF`, bytes da
+arvore**; os digests `LF` reproduziveis por checkout estao na errata da §0.1, acrescentada na
+setima volta. **As tres procedem**, e a
 aritmetica da devolucao confere digito a digito com a minha.
 
 O defeito e um so, e nomeio-o: **publiquei sobre os quatro nulos universais e denominadores que a
@@ -122,7 +124,7 @@ o **defeito demonstrado**, nao a lista de linhas.
 
 | # | onde | o que estava errado | correcao | como remedi |
 |---|---|---|---|---|
-| 1 | §7, linha do resultado | *"N1; N2, N3 e N4 concordam dentro de 0,01 nas medias"* | a tabela e declarada **de N1 e so de N1**, com as nove diferencas publicadas e a divergencia de N3 nomeada | media a media contra N1: N2 `0,001/0,002/0,003`; N4 `0,009/0,011/0,009`; N3 `0,101/0,021/0,055` — **4 das 9** fora de `0,01`, a pior por um fator de **10,1** |
+| 1 | §7, linha do resultado | *"N1; N2, N3 e N4 concordam dentro de 0,01 nas medias"* | a tabela e declarada **de N1 e so de N1**, com as nove diferencas publicadas e a divergencia de N3 nomeada | media a media contra N1: N2 `0,001/0,002/0,003`; N4 `0,009/0,011/0,009`; N3 `0,101/0,021/0,055` — **4 das 9** fora de `0,010` nu, a maior por um fator de **10,1**. *(Corrigido na setima volta: `4 das 9` e contagem contra o limite nu, nao contagem de nulos divergentes — sob banda de erro sao **3 das 9, todas de N3**. Ver a errata da setima reentrega na §7.)* |
 | 2 | §7, "o que isto confirma" | *"Zero ocorrencias em 200.000 sorteios, nos tres nulos"* | *"zero nos **quatro** nulos"*, com o denominador de cada um | a tabela vinte e uma linhas acima ja declarava N3 com 50.000, e `nulo-do-placar.txt:39` confirma `R = 50000` |
 | 3 | §13.1 (justificativa do rigor) | *"quatro nulos, 200.000 sorteios"* | *"quatro nulos, **453.000 sorteios somados**"*, com as quatro parcelas | `200.000 + 200.000 + 50.000 + 3.000 = 453.000`; N4 roda 3.000 por `nulo-do-pipeline.txt:5` |
 | 4 | §0, uma linha | *"contra tres nulos de 200.000 sorteios"* | os dois limites `p` sao atribuidos a N1 e N2, e N3 e N4 aparecem com os seus proprios denominadores | mesma medicao do item 3; nao apontado na devolucao, e a mesma falsidade |
@@ -130,7 +132,9 @@ o **defeito demonstrado**, nao a lista de linhas.
 | 6 | §10, ramo 2 | *"`p < 5e-6` contra tres nulos"* | atribuido a N1 e N2, com `P(X >= 8) = 0` tambem em N3 e N4 | idem; o limite `< 5e-6` e `1/200.000`, entao so os dois nulos de 200.000 o sustentam |
 
 **Nao ha divergencia a registrar nesta volta.** Refiz as tres medicoes da devolucao por caminho
-proprio antes de aplicar qualquer edicao, e as tres conferem: as 4 comparacoes fora de `0,01`, o
+proprio antes de aplicar qualquer edicao, e as tres conferem: as 4 comparacoes fora de `0,010` nu
+(contagem que a setima volta mantem, e requalifica na §7 como **nao** sendo contagem de nulos
+divergentes), o
 `R = 50000` de N3 e a soma `453.000`. Adotei o conteudo das tres sugestoes nao vinculantes com
 redacao minha, e **estendi** o conserto aos quatro pontos que elas nao citavam, porque a mesma
 proposicao falsa estava neles.
@@ -148,6 +152,99 @@ Nada mais mudou: **nenhum numero medido**, nenhuma tabela de medicao, nenhum dos
 `outbox/codigo/` e `outbox/tabelas/`, e nem `estado_execucao: inconclusivo` nem `rigor: R2` — os
 quatro nulos existem e somam 453.000 sorteios; o que falhava era o denominador **publicado**, nao
 a medicao.
+
+**Setima entrega — o que mudou e por que.** A sexta foi devolvida por defeito formal (evento
+`000040`, `sub-agente-1-w`), reprovada em **dois** itens da ordem de verificacao da conformidade.
+Reproduzi as duas medicoes por caminho proprio **antes** de editar, sobre
+`outbox/resultado.md@sha256:c7de099ec5cce95b64f746134be64e8d720792bacc4b2e538c68cb63347bd649`
+(1.109 linhas por `wc -l`, LF, zero bytes `CR`), e **as duas procedem**. Nao ha divergencia a
+registrar: em nenhum dos dois casos a minha medicao contrariou a da devolucao.
+
+| # | defeito devolvido | o que medi por caminho proprio | conserto |
+|---|---|---|---|
+| 1 | pinos `sha256` das tabelas tomados sobre a arvore em `CRLF`, sem convencao declarada e sem errata datada, sob `.gitattributes` com `* text=auto eol=lf` | `git config core.autocrlf` = `true`; `tr -cd '\r'` da `CR` = 47, 13, 24, 59, 42, 75, 60 nos **sete** `.txt`; os sete divergem do blob de `HEAD`; os 7 `.py` e o `.json` tem `CR = 0` e conferem dos dois lados — **8 dos 15 conferiam, 7 nao** | nova **§0.1**: errata datada com os dois digests de cada tabela, a convencao declarada, o `LF` identificado como o reproduzivel por checkout, e os pinos `CRLF` **preservados**, nao reescritos |
+| 2 | contradicao interna na §7: *"4 das 9 comparacoes fora do limite"* (que inclui N4) contra *"o nulo da regra e o nulo do pipeline sao o mesmo nulo"*, treze linhas abaixo | as duas frases estavam mesmo incompativeis, porque `0,010` foi publicado **nu**, sem banda. Medi a resolucao do instrumento: o menor erro padrao possivel das medias de N4 (`R = 3.000`) e `0,0104`–`0,0107`, **maior que o proprio `0,010`** | a §7 passa a distinguir **contagem contra o limite nu** (4 das 9) de **divergencia sob banda de erro** (3 das 9, todas de N3, `z` de `2,33` a `14,75` ate na banda maxima). O `0,011` de N4 some no piso (`z = 1,05`) e no teto (`z = 0,33`): as linhas sobre N4 ficam de pe. Mesma correcao aplicada ao item 1 da tabela "Sexta entrega" |
+
+Nenhum numero medido mudou nesta volta, e nenhum byte das oito tabelas anteriores foi tocado. Os
+dois defeitos eram **de forma**: um de convencao de digest nao declarada, outro de limite
+publicado sem a banda que o torna legivel. `estado_execucao: inconclusivo`, `rigor: R2` e a tese
+`gamma/k` seguem como estavam.
+
+**Dois artefatos novos**, ambos autorizados pelo papel (§9.6) e ambos em `LF`:
+`outbox/codigo/banda-mc-das-medias.py` e `outbox/tabelas/banda-mc-das-medias.txt`. O script **nao**
+reexecuta nulo nenhum — le as medias e os percentis que a saida bruta ja publica — e confere-se
+antes de produzir, com tres ground truths fechados, `3 de 3` conferindo.
+
+**Continuam fora do alcance, com a razao:** os dois achados `menor` de `RC-T-148-r5` e os tres de
+`RC-T-148-r6` sao de merito, e a porta deles e `revisao-critica.js resolver/retirar`, que nao e
+ato meu. O achado 3 de `r6` (pinos em `CRLF`) coincide com o defeito 1 desta devolucao e **esta
+consertado** na §0.1, com alcance maior do que o dele: sete tabelas, nao duas.
+
+---
+
+## 0.1 Errata datada dos `sha256` das tabelas — CRLF na arvore, LF no checkout
+
+*Setima reentrega, 2026-09-07. Defeito 1 da devolucao formal, evento `000040`
+(`sub-agente-1-w`). **Reproduzi a medicao dele por caminho proprio antes de editar, e ela
+procede** — inclusive na parte em que e mais ampla que o achado 3 de `RC-T-148-r6`.*
+
+**O que estava errado.** `.gitattributes` deste repositorio declara `* text=auto eol=lf`, e diz
+por escrito, no proprio comentario, que *LF e o que o git de fato guarda*. `git config
+core.autocrlf` devolve `true`, entao a arvore de trabalho no Windows carrega `CRLF`. Os `sha256`
+que este documento publica para as tabelas foram tomados sobre os bytes **da arvore**, em `CRLF`.
+Um checkout limpo entrega `LF`, e portanto **os pinos publicados nao conferem contra o que o
+checkout entrega**. A afirmacao de que *"nenhum dos 15 `sha256` de `outbox/codigo/` e
+`outbox/tabelas/`"* mudou continua verdadeira quanto a **nao terem sido tocados**; o que ela nao
+podia afirmar, e afirmava por omissao da convencao, e que os 15 conferissem do lado
+reproduzivel. **Conferem 8 dos 15**, nao 15.
+
+**Nao reescrevo os pinos.** O papel manda, em texto proprio, que pino tomado em `CRLF` receba
+**errata datada com os dois digests** e a indicacao de qual e o reproduzivel por checkout, em vez
+de ser reescrito — reescrever apagaria o registro de que a medicao ocorreu contra aqueles bytes.
+Os valores `CRLF` publicados na §7 e adiante ficam onde estao, e esta secao e a convencao deles.
+
+**Convencao, declarada aqui e valida para todo pino deste documento:** salvo onde a linha diga
+`(LF)`, os `sha256` de `outbox/tabelas/*.txt` publicados no corpo sao **da arvore de trabalho, em
+`CRLF`**. O digest **reproduzivel por checkout** e a coluna `LF` abaixo, conferida por
+`git show HEAD:<caminho> | sha256sum`.
+
+| arquivo (`outbox/tabelas/`) | bytes `CR` na arvore | `sha256` CRLF (o publicado) | `sha256` **LF** (reproduzivel por checkout) | `LF` == blob de `HEAD`? |
+|---|---|---|---|---|
+| `nulo-do-placar.txt` | 47 | `251200dc1db8351e...` | `9e7fe36a390afb8f...` | sim |
+| `nulo-do-pipeline.txt` | 13 | `83bbdbb1a3d88a30...` | `6f4b4671c87876df...` | sim |
+| `pino-op591.txt` | 24 | `244f0ac2cc09e1b8...` | `c72579528d554774...` | sim |
+| `saida-k-livre-N1e9.txt` | 59 | `db85112fcb2f73b7...` | `10ea56d04842961d...` | sim |
+| `saida-squarefree-N1e9.txt` | 42 | `b0eab0c52724c459...` | `8ac85e7103055668...` | sim |
+| `tolerancia-e-desempate.txt` | 75 | `fa8f02b1bb59091e...` | `79260891b5b1384f...` | sim |
+| `varredura-parametros.txt` | 60 | `d2f66a06cdb1df17...` | `aac6c00e8376cfc6...` | sim |
+| `banda-mc-das-medias.txt` **(novo, 7a volta)** | 0 | — | `5c51609554de35f8...` | ainda nao versionado |
+
+Os oito digests `LF` da tabela sao os que um checkout limpo reproduz; os sete `CRLF` sao os que a
+arvore de trabalho desta maquina reproduz. Os **7 `.py` de `outbox/codigo/`** e
+`outbox/tabelas/portao-precedencia.json` tem `CR = 0` no disco: os seus pinos ja sao `LF` e
+conferem dos dois lados, sem errata. Por isso 8 dos 15 conferiam e 7 nao.
+
+**Os dois artefatos novos desta volta nascem em `LF`**, com a convencao ao lado:
+`outbox/codigo/banda-mc-das-medias.py` (`sha256` LF `a4518dba4eacd8cc...`, `CR = 0`) e
+`outbox/tabelas/banda-mc-das-medias.txt` (`sha256` LF `5c51609554de35f8...`, `CR = 0`).
+
+**Reproducao desta errata**, em qualquer maquina:
+
+```
+$ cat .gitattributes | grep 'text=auto'          # * text=auto eol=lf
+$ git config core.autocrlf                        # true
+$ tr -cd '\r' < <arquivo> | wc -c                 # bytes CR na arvore
+$ sha256sum <arquivo>                             # digest CRLF (o publicado)
+$ tr -d '\r' < <arquivo> | sha256sum              # digest LF
+$ git show HEAD:<caminho> | sha256sum             # blob: confere com o LF
+```
+
+**O que isto nao toca.** Nenhum numero medido, nenhuma tabela de medicao, nenhum byte das sete
+tabelas: elas nao foram reescritas, so foram pinadas pelo lado errado. `estado_execucao:
+inconclusivo`, `rigor: R2` e a tese `gamma/k` seguem como estavam. O **defeito de ferramenta** que
+produz este erro em serie — executor e revisor pinando `sha256` sobre a arvore `CRLF` — ja esta
+enfileirado em `OP-649`, aberta; nao pedi duplicata, e o que esta errata cobre e a ausencia do
+registro **dentro desta outbox**, que e ato meu.
 
 ---
 
@@ -412,11 +509,68 @@ literal do laco do gerador, e o ground truth dela esta na §3).
 anterior anunciava aqui *"N2, N3 e N4 concordam dentro de 0,01 nas medias"*, e a saida bruta que
 esta propria outbox guarda refuta a universal. Medindo media a media contra N1, nos tres divisores
 `/2`, `/3` e `/4`: **N2** difere `0,001 / 0,002 / 0,003`; **N4** difere `0,009 / 0,011 / 0,009`;
-**N3** difere `0,101 / 0,021 / 0,055`. Sao **4 das 9** comparacoes fora do limite que estava
-declarado, e a pior — a media de `/2` em N3, `0,534` contra `0,433` de N1
+**N3** difere `0,101 / 0,021 / 0,055`. Sao **4 das 9** comparacoes fora de `0,010`, e a maior
+delas — a media de `/2` em N3, `0,534` contra `0,433` de N1
 (`outbox/tabelas/nulo-do-placar.txt` linha 41 contra linha 25) — o excede por um fator de
 **10,1**. A tabela abaixo, portanto, **nao** vale como leitura dos quatro nulos; para as medias
 dos outros tres, ver a saida bruta.
+
+*Errata da setima reentrega (2026-09-07; defeito 2 da devolucao formal, evento `000040`).* As
+**4 das 9** do paragrafo acima sao a contagem contra `0,010` **nu**, e `0,010` e um numero
+escolhido, sem banda de erro. Publicada assim, ela contradizia — treze linhas abaixo, e de novo
+no item 1 da tabela "Sexta entrega" — a frase de que N4 da praticamente os mesmos numeros que N1:
+a unica das quatro comparacoes de N4 a cruzar `0,010` e `/3`, por `0,011`. As duas nao podiam ser
+verdadeiras juntas, e a devolucao esta certa em recusa-las juntas. **O defeito e o limite nu, nao
+as medias:** nenhum dos numeros acima muda, e nenhum foi remedido.
+
+Medi a resolucao do proprio instrumento antes de escolher qual das duas frases fica de pe. Cada
+media e uma media Monte Carlo de `R` sorteios, e o seu erro padrao e `sigma/sqrt(R)`; N1 roda
+`R = 200.000` e N4 roda `R = 3.000`, entao **a media de N4 nao resolve `0,010`**. Como a saida
+bruta publica `p50`, `p95`, `p99` e `max` mas nao `sigma`, limitei `sigma` pelos dois lados e
+rodei o teste nos dois — nenhuma cota sozinha decide:
+
+- **teto** (Bhatia-Davis, `Var <= (max - mu)*mu`): o `sigma` maximo possivel, logo a banda
+  maxima, logo o teste **mais dificil de passar para declarar divergencia**;
+- **piso** (`E[X^2] = E[X] + E[X(X-1)]`, com `E[X(X-1)] >= 0,04*g(p95) + 0,01*g(p99)`,
+  `g(x) = x(x-1)`, caudas que os percentis publicados ja garantem): o `sigma` minimo plausivel,
+  logo a banda minima, logo o teste **mais dificil de passar para declarar igualdade**.
+
+`outbox/codigo/banda-mc-das-medias.py` (`sha256` LF `a4518dba4eacd8cc...`), saida em
+`outbox/tabelas/banda-mc-das-medias.txt` (`sha256` LF `5c51609554de35f8...`). Ele **nao** reexecuta
+nulo nenhum: le as medias e os percentis ja publicados e confere-se antes de produzir, com tres
+ground truths fechados (Bhatia-Davis exato em `Bernoulli(0,3)`; a identidade `E[X^2]`; e
+`piso <= Var real <= teto` numa `pmf` explicita), **3 de 3 conferem**. As nove comparacoes:
+
+| nulo | div | `R` | `\|dif\|` | `> 0,010` nu? | `SE_dif` piso | `SE_dif` teto | `z` piso | `z` teto |
+|---|---|---|---|---|---|---|---|---|
+| N2 | `/2` | 200.000 | 0,001 | nao | 0,00186 | 0,00444 | 0,54 | 0,22 |
+| N2 | `/3` | 200.000 | 0,002 | nao | 0,00182 | 0,00624 | 1,10 | 0,32 |
+| N2 | `/4` | 200.000 | 0,003 | nao | 0,00181 | 0,00627 | 1,65 | 0,48 |
+| **N3** | `/2` | 50.000 | **0,101** | **SIM** | 0,00308 | 0,00685 | **32,76** | **14,75** |
+| **N3** | `/3` | 50.000 | **0,021** | **SIM** | 0,00291 | 0,00901 | **7,21** | **2,33** |
+| **N3** | `/4` | 50.000 | **0,055** | **SIM** | 0,00295 | 0,00891 | **18,66** | **6,17** |
+| N4 | `/2` | 3.000 | 0,009 | nao | 0,01079 | 0,02270 | 0,83 | 0,40 |
+| N4 | `/3` | 3.000 | 0,011 | **SIM** | 0,01050 | 0,03295 | 1,05 | 0,33 |
+| N4 | `/4` | 3.000 | 0,009 | nao | 0,01046 | 0,03304 | 0,86 | 0,27 |
+
+**A leitura corrigida, e ela e uma so nas duas cotas.** Sob o limite nu: 4 das 9. Sob a banda,
+**3 das 9 divergem, e as tres sao de N3** — sobrevivem ate ao teto, onde a banda e maxima
+(`z = 14,75`, `2,33`, `6,17`), portanto divergem mesmo. O `0,011` de N4 em `/3` **nao** e
+divergencia: some ate no piso, onde a banda e minima (`z = 1,05`), e no teto vale `z = 0,33`.
+Os menores erros padrao possiveis das medias de N4 sao `0,0104`–`0,0107` — **maiores que o proprio
+`0,010`** —, ou seja, o limite publicado era mais fino do que o instrumento resolve em `R = 3.000`.
+Onde o limite nu e o erro padrao discordam, quem decide e o erro padrao.
+
+Isto **confirma** a premissa da sugestao nao vinculante da devolucao (`RC-T-148-r6`, achado 1),
+que chegava a *"3 das 9, todas em N3"* pela mesma aritmetica livre de distribuicao; refiz a conta
+por caminho proprio antes de adotar, e o meu piso acrescenta o outro lado — nao basta que N4
+sobreviva ao teto, ele tambem some no piso. Logo **as linhas seguintes, sobre N4, ficam de pe**, e
+o que se corrige e o denominador: `4 das 9` e contagem contra `0,010` nu, **nao** contagem de
+nulos divergentes.
+
+**O que nao muda:** N3 continua divergindo de N1, e a tabela abaixo continua sendo de N1 e so de
+N1 — o conserto da sexta volta sobrevive inteiro. O que caiu foi a leitura de `0,010` como se
+fosse criterio de divergencia.
 
 | divisor | media do nulo | p95 | p99 | observado | `P(X >= observado)` |
 |---|---|---|---|---|---|
@@ -425,10 +579,17 @@ dos outros tres, ver a saida bruta.
 | `/4` | 0,749 | 2 | 3 | 3 (`k=4`) | **0,032** |
 | `/2` | 0,433 | — | — | **0** (`k=3`) | **1,000** |
 
-E o nulo do pipeline inteiro (N4) da praticamente os mesmos numeros — media `0,424 / 0,753 /
-0,758`, `P(/2 >= 8) = 0`, `P(/3 >= 6) = 0` em 3.000 —, o que significa que leakage, lobulos
-laterais e a deteccao de maximo local **nao** inflam o placar. O nulo da regra e o nulo do
-pipeline sao o mesmo nulo.
+E o nulo do pipeline inteiro (N4) da os mesmos numeros dentro do erro padrao — media `0,424 /
+0,753 / 0,758`, `P(/2 >= 8) = 0`, `P(/3 >= 6) = 0` em 3.000 —, o que significa que leakage,
+lobulos laterais e a deteccao de maximo local **nao** inflam o placar. **Dentro do erro padrao**
+e a qualificacao que a errata acima mede, e nao uma figura de linguagem: as tres diferencas de
+N4 contra N1 valem `z = 0,83`, `1,05` e `0,86` sob a banda **minima** possivel, e `0,40`, `0,33`
+e `0,27` sob a maxima (`outbox/tabelas/banda-mc-das-medias.txt`). Nenhuma alcanca `2`. O `0,011`
+de `/3` cruza o limite nu de `0,010` e nao cruza banda nenhuma, porque `R = 3.000` nao resolve
+`0,010` — o menor erro padrao possivel dessa media e `0,0104`. Nesse sentido, e so nesse, o nulo
+da regra e o nulo do pipeline sao o mesmo nulo: **N4 nao se distingue de N1 nesta medicao**, o
+que nao e o mesmo que provar que sao identicos, e com `R = 3.000` esta medicao nao teria como
+provar.
 
 ### O que isto confirma
 

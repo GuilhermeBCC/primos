@@ -300,13 +300,31 @@ function validateOpportunity(metadata, body, file, projectRoot, issues) {
   // Simetrico ao par que ja existia: `recusada` aponta o motivo, `encerrada` aponta o artefato
   // que a resolveu (schema linha 47), e `sem_desfecho` aponta a TAREFA que terminou sem
   // resolver. Sem essa exigencia o rotulo seria uma afirmacao sem referente — que e o mesmo
-  // defeito de `em_tarefa` sem tarefa, medido em 25 documentos por T-167. O `.log.md`
-  // companheiro tambem serve porque `marcarSemDesfecho` escreve la o par OP/tarefa no mesmo
-  // ato: exigir o corpo seria exigir edicao a mao, que e o que este estado veio abolir.
+  // defeito de `em_tarefa` sem tarefa, medido em 25 documentos por T-167.
+  //
+  // A EXIGENCIA E O RASTRO DO ATO, e nao "um T-NNN em qualquer lugar". A primeira versao desta
+  // guarda (T-170, rodada 1) testava `/\bT-\d{2,}\b/` contra o corpo inteiro ou o historico
+  // inteiro, e `RC-T-170` achado 3 acusou que isso quase nao cobra nada. Medido por
+  // `node research/tarefas/T-170/outbox/codigo/medir-guarda-sem-desfecho.js` em
+  // 2026-09-07T19:04:32-03:00:
+  //   {"total":663,"passariam_guarda_antiga":636,"pct_antiga":"95.9","passariam_guarda_nova":0}
+  // — quase todo o acervo passava por acidente, porque quase toda oportunidade cita alguma tarefa
+  // em algum lugar. Guarda que o acervo satisfaz sem saber nao impede afirmacao sem referente,
+  // que era o unico servico dela.
+  //
+  // O que a guarda cobra agora e a linha que `oportunidades.js sem-desfecho` escreve no mesmo
+  // ato em que grava o estado: `origem` do ato e `motivo` nomeando a tarefa. Isso e coerente com
+  // a norma (a entrada e ATO COM RASTRO, nunca edicao a mao) e nao pune ninguem que use o
+  // comando. O `passariam_guarda_nova` da saida acima e lido pelo MESMO parser de tabela que esta
+  // guarda usa, e nenhum documento esta no estado hoje: a guarda nao reprova acervo nenhum — so
+  // reprova o documento posto em `sem_desfecho` a mao, que e o ato que a norma proibe.
   if (metadata.estado === "sem_desfecho") {
     const historia = `${file.slice(0, -3)}${HISTORY_SUFFIX}`;
-    const cita = /\bT-\d{2,}\b/.test(body) || (fs.existsSync(historia) && /\bT-\d{2,}\b/.test(fs.readFileSync(historia, "utf8")));
-    if (!cita) issues.push(`${label}: estado 'sem_desfecho' exige nomear a tarefa (T-NNN) que terminou sem resolver, no corpo ou no historico`);
+    const entradas = fs.existsSync(historia) ? parseHistoryEntries(historia) : [];
+    const rastro = entradas.some((e) => /sem-desfecho/.test(String(e.origem || "")) && /\bT-\d{2,}\b/.test(String(e.motivo || "")));
+    if (!rastro) {
+      issues.push(`${label}: estado 'sem_desfecho' exige o rastro do ato que o escreveu — entrada no '${HISTORY_SUFFIX}' companheiro com origem 'oportunidades.js sem-desfecho' e a tarefa (T-NNN) que terminou sem resolver no motivo`);
+    }
   }
   if (metadata.tipo === "pesquisa" && sectionBody(body, "Crit[eé]rio de morte") === null) {
     issues.push(`${label}: tipo 'pesquisa' exige a secao '## Criterio de morte'`);

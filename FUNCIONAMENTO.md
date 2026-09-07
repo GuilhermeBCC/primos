@@ -134,15 +134,29 @@ executando → resultado_entregue → em_revisao → em_conformidade → conclui
 - `contexto_pronto` exige manifesto de contexto congelado; `concluida` exige decisão idempotente do
   integrador; `falhou` exige classe + motivo + evidência e **não** equivale a refutar a hipótese.
 
-### Oportunidade (`research/schemas/oportunidade.schema.md:26`)
+### Oportunidade (`research/schemas/oportunidade.schema.md:25`)
 
 ```
 aberta → aceita → em_tarefa → encerrada
 aberta → recusada
+em_tarefa → sem_desfecho
 ```
 
 `aceita`/`recusada` é decisão do planejador (desde `DEC-004`). `recusada` exige motivo. `encerrada`
 exige apontar o artefato que resolveu a oportunidade.
+
+`sem_desfecho` (`DEC-006`, instalado por `T-170` em 2026-09-07) é a saída que `em_tarefa` não
+tinha: a tarefa derivada chegou a `concluida` e **nada resolveu** a oportunidade. O rótulo afirma
+duas coisas e nenhuma a mais — nada a resolveu, e não há tarefa a caminho nem em curso; ele **não**
+diz que a oportunidade esteja errada, morta ou recusada, e por isso não substitui `encerrada`, que
+continua sendo a única que aponta o artefato resolvedor. A entrada é ato com rastro
+(`node research/ferramentas/oportunidades.js sem-desfecho --id OP-NNN --tarefa T-NNN --motivo "..."`),
+nunca edição à mão, e a aresta é só essa: não há volta para `aceita` nem `aberta`.
+
+> **O identificador `sem_desfecho` é PROPOSTA ao dono, não decisão de agente** (`DEC-006` §3, que
+> decidiu a forma e não o nome). Enquanto ele não selar, esta linha só reproduz o que o schema e
+> `research/governanca/protocolos/oportunidades.md` §5 já trazem — ela é mapa derivado, e a fonte
+> de verdade continua sendo esses dois. Se o nome mudar, mudam os três no mesmo ato.
 
 ### Zeladoria (`research/governanca/papeis/zelador.md:97-131`)
 

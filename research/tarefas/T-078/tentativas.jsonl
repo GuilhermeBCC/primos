@@ -5,3 +5,4 @@
 {"ator":"agente-1","estado":"montando_contexto"}
 {"ator":"agente-2","estado":"montando_contexto"}
 {"ator":"sub-agente-2-c","estado":"montando_contexto"}
+{"ator":"sub-agente-1-ab","estado":"montando_contexto","recusa":true}

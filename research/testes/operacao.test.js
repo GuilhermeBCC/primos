@@ -6031,21 +6031,41 @@ test("DEC-006/T-170: sem_desfecho e canonico, fica fora da triagem, prende bloqu
     "criado_em: 2026-09-07", "atualizado_em: 2026-09-07", "---", "", "# OP-902 — fixture", "", corpo, "",
   ].join("\n");
   const arquivoV = path.join(opsV, "OP-902-fixture.md");
-  // So as queixas sobre o ESTADO. A raiz temporaria nao tem `.log.md` companheiro nem
-  // `RESERVAS.jsonl`, e essas duas queixas aparecem identicas antes e depois do conserto —
-  // incluir o que nao muda dos dois lados diluiria a asercao que importa.
-  const problemas = (corpo) => {
+  const historiaV = `${arquivoV.slice(0, -3)}.log.md`;
+  const { appendHistory } = require("../ferramentas/historico.js");
+  // So as queixas sobre o ESTADO. A raiz temporaria nao tem `RESERVAS.jsonl`, e essa queixa
+  // aparece identica antes e depois do conserto — incluir o que nao muda dos dois lados
+  // diluiria a asercao que importa.
+  //
+  // `rastro` escreve o `.log.md` como `oportunidades.js sem-desfecho` o escreve: uma entrada com
+  // a origem do ato e a tarefa no motivo. E o que a guarda cobra desde `RC-T-170` achado 3 —
+  // antes ela aceitava qualquer `T-NNN` em qualquer posicao, e 636 de 663 documentos do acervo a
+  // satisfaziam por acidente (`outbox/codigo/medir-guarda-sem-desfecho.js`, 19:04:32-03:00).
+  const problemas = (corpo, rastro) => {
+    fs.rmSync(historiaV, { force: true });
     fs.writeFileSync(arquivoV, documento(corpo));
+    if (rastro) {
+      createHistory(arquivoV, { motivo: "fixture criada pelo proprio caso de teste", papel: "arquiteto", origem: "operacao.test.js", data: "2026-09-07", root: raizV });
+      appendHistory(arquivoV, { motivo: rastro, papel: "revisor-integrador", origem: "oportunidades.js sem-desfecho", tipo: "reclassificacao" });
+    }
     return validateResearch(raizV).issues
-      .filter((i) => /OP-902/.test(i) && /estado de oportunidade invalido|exige nomear a tarefa/.test(i));
+      .filter((i) => /OP-902/.test(i) && /estado de oportunidade invalido|exige o rastro do ato/.test(i));
   };
   assert.deepEqual(
-    problemas("Encaminhada para T-902, que terminou sem resolver isto."), [],
-    `'${ESTADO}' com a tarefa nomeada tem de passar no validador`,
+    problemas("Encaminhada para T-902, que terminou sem resolver isto.", "T-902 chegou a 'concluida' sem resolver OP-902: respondeu outra pergunta"),
+    [],
+    `'${ESTADO}' com o rastro do ato nomeando a tarefa tem de passar no validador`,
   );
   assert.ok(
-    problemas("Nada aqui nomeia tarefa alguma.").some((i) => /exige nomear a tarefa/.test(i)),
+    problemas("Nada aqui nomeia tarefa alguma.").some((i) => /exige o rastro do ato/.test(i)),
     "rotulo sem referente e o mesmo defeito de 'em_tarefa' sem tarefa: o validador tem de pegar",
+  );
+  // A asercao que a guarda frouxa NAO passava: citar uma tarefa no corpo, sem o ato que moveu o
+  // documento, e exatamente a afirmacao sem referente — o `T-NNN` pode ser qualquer um.
+  assert.ok(
+    problemas("Duplicata de T-902; nada aqui diz que alguma tarefa terminou sem resolver isto.")
+      .some((i) => /exige o rastro do ato/.test(i)),
+    "citacao solta no corpo nao e rastro: a guarda tem de cobrar a entrada de historico do ato",
   );
 
   // (d) a triagem NAO aceita a OP de volta, e isso vale dos dois lados do conserto: e a porta

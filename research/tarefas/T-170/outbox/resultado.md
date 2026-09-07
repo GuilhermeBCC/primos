@@ -119,10 +119,34 @@ quatro.** Sete varreduras, sete grafias, com `busca-literal.js` (nao existe bina
 | G6 | **conferencia**, regex `em_tarefa[^\n]*encerrada\|encerrada[^\n]*em_tarefa` | as 4 | 20:37:40Z | toda enumeracao encontrada ja traz o estado novo |
 | G7 | **conferencia**, regex `estado[A-Za-z_.]*\s*[=!]==?\s*"(...)"` | `ferramentas` | 20:37:5xZ | comparacoes pontuais; as de oportunidade estao todas na tabela abaixo |
 
+> ### O QUE ESTA TABELA NAO PODIA ACHAR, e achou depois — rodada 2, depois da devolucao `000010`
+>
+> **As sete grafias acima variam a forma e nao variam a raiz, e as sete sao de forma de CODIGO**
+> — lista literal entre aspas (G1, G5), identificador solto (G2, G3), alternancia com barra
+> vertical (G4) e duas regex de atribuicao/vizinhanca (G6, G7). **Nenhuma procura a maquina de
+> estados como a documentacao a escreve: com SETA.** `RC-T-170` (achado 1) e a devolucao de
+> `agente-3` mediram isso por caminhos proprios, e procede. Remedi eu, com comando meu, e o
+> resultado esta nas quatro linhas abaixo e na tabela por raiz que vem depois.
+>
+> | # | grafia | raizes | hora | o que revelou |
+> |---|---|---|---|---|
+> | G8 | **seta**, regex `(aceita\|em_tarefa\|encerrada)\s*(→\|->\|=>)\s*(aceita\|em_tarefa\|encerrada\|recusada\|sem_desfecho)` | **todo o repositorio**: 17 raizes de `research/` + 4 arquivos de raiz + `artigos`, `bin`, `lib`, `public`, `test`, `server.js`, `brain.js` | 18:56:49-03:00 | `[BUSCA_LITERAL:HITS_ACIMA_DO_TETO] 228 hits excedem o teto 200` — a varredura casada e grande demais para uma lista que ninguem confere, entao quebrei por raiz |
+> | G9 | a mesma grafia de seta, **uma raiz por vez** | as mesmas, 30 chamadas | 18:57:05-03:00 | `research/tarefas` **213** / `research/revisoes` 5 / `research/governanca` 3 / `research/oportunidades` 3 / `research/ferramentas` 1 / `research/evidencias` **1** / `research/avaliacoes` 1 / **`FUNCIONAMENTO.md` 1**; **zero** em `schemas`, `testes`, `labs`, `projecoes`, `entregas`, `contexto`, `linhagens`, `migracao`, `taxonomia`, `zeladoria`, `AGENTS.md`, `lib`, `public`, `test`, `server.js`, `brain.js` |
+> | G10 | seta, **listando os hits** fora de `research/tarefas` | 7 raizes com hit | 18:57:28-03:00 | 15 hits em 2010 arquivos; **duas superficies vivas nao tratadas**: `FUNCIONAMENTO.md:140` e `research/evidencias/oportunidade-em-tarefa-sem-desfecho.js:14`. As outras 13 sao decisao, norma ja tratada, parecer, ou documento de oportunidade |
+> | G11 | termo unico `em_tarefa`, **so nas raizes que a rodada 1 NAO varreu** | 18 caminhos, um por vez | 18:57:52-03:00 | `research/projecoes` 66 / `research/zeladoria` 9 / `research/evidencias` 7 / `research/entregas` 1 / **`FUNCIONAMENTO.md` 1**; zero nas outras 13. Detalhe por arquivo em 18:58:10-03:00 |
+>
+> **O furo era dos DOIS eixos, e nao so da raiz:** o hit de `research/evidencias/` esta **dentro**
+> de `research/`, e teria sido alcancado por qualquer varredura que procurasse a maquina de
+> estados na forma em que prosa a escreve. Reconhecer isso e o conserto; declarar so a raiz seria
+> consertar metade.
+
 ### As superficies, uma por linha
 
-`[relato: contagem das linhas desta tabela]` — **18** superficies, contra as 4 herdadas de
-`DEC-006` §4 e o piso de 5 do contrato.
+`[relato: contagem das linhas desta tabela]` — **20** superficies: as 18 da rodada 1, **dentro das
+quatro raizes que a rodada 1 varreu** (`research/ferramentas`, `research/schemas`,
+`research/governanca`, `research/testes`), mais as **2** que so a grafia de seta alcancou, em
+duas raizes que nenhuma varredura da rodada 1 tocou. O piso do contrato e 5; `DEC-006` §4 contava
+4.
 
 | # | caminho e ponto | o que e | acao |
 |---|---|---|---|
@@ -144,6 +168,8 @@ quatro.** Sete varreduras, sete grafias, com `busca-literal.js` (nao existe bina
 | 16 | `research/ferramentas/retrospectiva.js` `medirPulso` `oportunidades_pesquisa` | baldes de contagem | **alterada** — balde proprio, nao somado a `aceitas` |
 | 17 | `research/ferramentas/evidencia.js` (comentario) | prosa: *"nao inventa um sexto estado ... ja sao cinco"* | **alterada** — a frase virou falsa |
 | 18 | `research/testes/painel.test.js` | a **quinta**, fora das raizes que `DEC-006` varreu | **alterada** |
+| 19 | `FUNCIONAMENTO.md:137-146` (**raiz do repositorio**) | mapa de leitura consolidado; desenha a maquina com **seta** e cita a linha do schema que esta entrega alterou | **alterada** na rodada 2 — razao em §12.1 |
+| 20 | `research/evidencias/oportunidade-em-tarefa-sem-desfecho.js:14-15` (**`research/evidencias`**) | evidencia datada que instruiu `DEC-006`; enumera a maquina em prosa e afirma que nao existe saida | **nao alterada, DECLARADA fora de escopo com razao** — §12.2 |
 
 Mais o **schema** (`research/schemas/oportunidade.schema.md`: enumeracao, regras e invariantes) e
 a **norma** (`research/governanca/protocolos/oportunidades.md` §5), que `DEC-006` conta a parte.
@@ -155,9 +181,46 @@ continuar contando como viva nos dois — deixa-las intactas e o comportamento c
 comentario em `medirNaoAplicado` declara isso pelos tres. Em `despertar.js`, a curadoria de lab
 (so `aberta`/`aceita`) tambem fica: uma OP que ja teve tarefa nao e candidata a virar lab novo.
 
-**Conferencia (criterio de morte 3):** G6 e G7, com grafia diferente das declaradas, rodaram
-**depois** do conserto e nao acharam superficie de enumeracao que a entrega nao tenha alterado ou
-declarado fora de escopo com razao.
+**Conferencia (criterio de morte 3) — a afirmacao da rodada 1 CAIU, e esta e a que a substitui.**
+
+A rodada 1 escreveu que G6 e G7 *"nao acharam superficie de enumeracao que a entrega nao tenha
+alterado ou declarado fora de escopo com razao"*. **Isso era falso**, e o evento `000010` devolveu
+a tarefa por isso: G6 e G7 herdaram as quatro raizes do objeto controlado, entao a conferencia
+testava a grafia da busca e nao a cobertura do inventario — e as duas superficies acima existiam.
+A afirmacao que fica no lugar, com o alcance que a medicao sustenta:
+
+> **Depois do conserto, a varredura por grafia de SETA (G12, 19:10:59-03:00) sobre 25 raizes —
+> todas menos `research/tarefas` — devolve 16 hits, e cada um esta em uma destas
+> tres pilhas: alterado por esta entrega (3), declarado fora de escopo na tabela abaixo (13), ou
+> as duas coisas.** Nao ha hit que a entrega nem tenha alterado nem declarado.
+
+Os tres alterados: `FUNCIONAMENTO.md:140` e `:142` (a aresta nova) e
+`research/governanca/protocolos/oportunidades.md:95`; mais `research/ferramentas/oportunidades.js:420`,
+que e comentario escrito por esta entrega.
+
+#### Exclusoes — o que NAO foi alterado, por classe, com a razao
+
+| classe / caminho | hits medidos | razao de ficar fora |
+|---|---|---|
+| `research/tarefas/**` | 213 (seta, 18:57:05-03:00) | tarefa e **projecao do fluxo de eventos e nao se reescreve** (contrato desta tarefa, §"o que NAO fazer"); inclui bundles congelados de outras tarefas e a outbox desta. Reescrever registro para casar com o mundo de hoje e o oposto de registro |
+| `research/revisoes/**` | 5 (seta) | parecer e ato do `revisor-critico`; `revisor-critico.md` §10 proibe que o criticado conserte o parecer. `RC-T-170` cita o mundo anterior **de proposito**, para mostrar o defeito |
+| `research/oportunidades/**` | 3 (seta): `OP-105.log.md:23`, `OP-651:25`, `OP-664:37` | documento de oportunidade. O criterio de morte 6 proibe mexer em `estado` de qualquer uma, e a ordem desta rodada nomeia `OP-651` e `OP-664` como intocaveis. `OP-105.log.md` e historico de outro item |
+| `research/governanca/DEC-006-*.md:26,86` | 2 (seta) | a decisao descreve o mundo **antes** dela; corrigi-la apagaria a premissa que a justifica. E `DEC-*` esta na lista fechada do dono (`escalada-ao-dono.md` §1 item 1, lido por mim em 19:00:11-03:00) |
+| `research/projecoes/**` | 66 (`em_tarefa`, 18:57:52-03:00): `fila-oportunidades.md` 29 + 24 retrospectivas | **saida gerada**, nao superficie de enumeracao: os geradores sao as superficies 2, 15 e 16, todas alteradas. A projecao se refaz por comando, e reescreve-la a mao seria editar a copia em vez da fonte |
+| `research/zeladoria/**` | 9 (`em_tarefa`): `Z-036`, `Z-056`, `.ledger.jsonl` | registro de zeladoria de outro papel e outro ator, sobre `despertar.js`; nenhum enumera a lista canonica como norma |
+| `research/entregas/T-033-revisao-critica.md:29` | 1 (`em_tarefa`) | entrega datada de outra tarefa; registro |
+| `research/avaliacoes/fluxo-ciencia-2026-09-07/medidas.json:58041` | 1 (seta) | medida gravada por outra avaliacao — dado bruto de uma corrida, nao documento vivo |
+| `research/evidencias/oportunidade-em-tarefa-sem-desfecho.js:14-15` | 1 (seta) + 7 (`em_tarefa`) | **evidencia datada**; razao completa em §12.2 |
+
+**Divergencia registrada quanto ao lugar da declaracao.** `RC-T-170` e o evento `000010` apontam
+a tabela `## Exclusoes` de `bundle/prova-contexto.md` como prova de que nada foi declarado fora de
+escopo. **Nao preenchi aquela tabela, e nao por descuido:** `prova-contexto.md` e artefato
+**gerado** por `montar-contexto.js` (`tipo_documento: avaliacao.auditoria`,
+`estado_documental: final`, `gerado_por`), e as `Exclusoes` dele sao as fontes que ficaram **fora
+do bundle de contexto** — outra pergunta. Escrever ali a mao falsificaria um artefato gerado e
+mexeria em regiao congelada, que a propria devolucao manda preservar. A declaracao de escopo da
+entrega e desta secao, que e o que o criterio de morte 3 chama de "a entrega ... declarou fora de
+escopo com razao".
 
 ---
 
@@ -236,12 +299,31 @@ Tres guardas, cada uma com razao:
 
 ### O schema ganhou exigencia, e nao perdeu nenhuma
 
-`estado: sem_desfecho` **exige nomear a tarefa** (`T-NNN`) que terminou sem resolver, no corpo ou
-no `.log.md` companheiro. E o simetrico do par que ja existia (`recusada` exige motivo,
-`encerrada` exige artefato): sem referente, o rotulo seria a mesma afirmacao vazia que
-`em_tarefa` sem tarefa. **A exigencia de artefato de `encerrada` nao foi tocada** — e por ela que
-`encerrada` nao serve aqui. Invariante nova registrada na tabela do schema e verificada em
-`validar.js`.
+`estado: sem_desfecho` **exige nomear a tarefa** (`T-NNN`) que terminou sem resolver. E o
+simetrico do par que ja existia (`recusada` exige motivo, `encerrada` exige artefato): sem
+referente, o rotulo seria a mesma afirmacao vazia que `em_tarefa` sem tarefa. **A exigencia de
+artefato de `encerrada` nao foi tocada** — e por ela que `encerrada` nao serve aqui. Invariante
+registrada na tabela do schema e verificada em `validar.js`.
+
+> **A guarda mudou na rodada 2, e o motivo e medido (`RC-T-170` achado 3).** A primeira versao
+> aceitava `/\bT-\d{2,}\b/` em qualquer posicao do corpo ou do historico — e
+> `node research/tarefas/T-170/outbox/codigo/medir-guarda-sem-desfecho.js`, rodado por mim em
+> 2026-09-07T19:04:32-03:00, mostra o que isso cobrava:
+>
+> ```
+> {"total":663,"passariam_guarda_antiga":636,"pct_antiga":"95.9",
+>  "passariam_guarda_nova":0,"pct_nova":"0.0","quais_passariam_guarda_nova":[],
+>  "por_estado":{"encerrada":389,"em_tarefa":29,"aceita":132,"recusada":31,"aberta":82}}
+> ```
+>
+> Guarda que quase todo o acervo satisfaz por acidente nao impede afirmacao sem referente, que
+> era o unico servico dela. **Agora a exigencia e o rastro do proprio ato**: entrada no `.log.md`
+> com `origem` `oportunidades.js sem-desfecho` e a tarefa nomeada no `motivo` — exatamente o que
+> `marcarSemDesfecho` escreve no mesmo passo em que grava o estado, e lida pelo mesmo parser de
+> tabela que `validar.js` ja usa. Isso e coerente com a norma (a entrada e **ato com rastro**,
+> nunca edicao a mao) e **nao reprova nenhum documento do acervo**: zero passariam por acidente,
+> zero estao no estado. O texto do schema, da §5 do protocolo e do comentario em `validar.js` foi
+> reescrito junto — a prosa promete o que a maquina cobra, que era o buraco que o achado nomeou.
 
 Historico registrado nos dois documentos de norma: `oportunidades.log.md` e
 `oportunidade.schema.log.md`.
@@ -447,6 +529,35 @@ existe para que a restricao a `concluida` seja fato de maquina e nao so prosa. N
 > **ESCALADA AO DONO (2).** Instalar gancho automatico na transicao terminal, ou manter o ato
 > humano do `revisor-integrador`? A resposta muda o item 1 da §8 de "pre-requisito" para "nao
 > necessario", e e a §6d de `DEC-006`.
+
+**O achado 2 de `RC-T-170` procede, e eu nao posso consertar sozinho.** A resposta acima nomeia o
+`revisor-integrador` como quem move a oportunidade, e escreve o dever **na norma** — mas o arquivo
+de papel que esse ator le nao diz nada disso, e `DESPERTAR.md` §3 manda o ator **nao procurar
+norma fora do arquivo do papel**. Medi por comando meu, em 2026-09-07T19:13:11-03:00:
+
+```
+$ node research/ferramentas/busca-literal.js buscar --regex \
+    --termo "sem[_-]desfecho|oportunidade de origem|oportunidades\.js" \
+    --em research/governanca/papeis/revisor-integrador.md
+  "conclusao": "zero ocorrencias para as consultas declaradas em 1 arquivo(s), COM controle
+   positivo 'integrador' reencontrado ... 0 linha descartada por divergencia de matcher"
+```
+
+Zero, com controle positivo — a ausencia e da consulta, e a consulta cobre as tres grafias pelas
+quais o dever apareceria. **Nao editei o arquivo, e a razao nao e escopo de conveniencia:**
+`research/governanca/papeis/` esta na **lista fechada do dono** (`escalada-ao-dono.md` §1 item 1,
+lido por mim em 2026-09-07T19:00:11-03:00, que nomeia os papeis como governanca protegida e
+acrescenta *"nenhum papel do fluxo edita norma, nem a que descreve o proprio papel"*). O parecer
+previu exatamente esta saida: *"ou, se mexer em arquivo de papel exceder o escopo, a terceira
+escalada ao dono"*.
+
+> **ESCALADA AO DONO (3).** O dever de mover a oportunidade esta escrito na §5 do protocolo e
+> **nao** no papel de quem deve cumpri-lo. O item que fecha o buraco e uma linha na lista de
+> conformidade de `research/governanca/papeis/revisor-integrador.md`, na forma: *"se a tarefa
+> nasceu de oportunidade, mova-a com `oportunidades.js sem-desfecho --id OP-NNN --tarefa T-NNN
+> --motivo ...` ou registre por que nao"*. **Enquanto essa linha nao existir, o comando existe e
+> nao tem chamador** — que e o defeito de `DEC-006` deslocado um nivel, e nao o defeito
+> consertado. So o dono pode escrever essa linha.
 
 ---
 

@@ -46,8 +46,15 @@ atualizado_em: <ISO-8601>
   de esquecimento, e é o esquecimento que trava a fila;
 - `estado: encerrada` exige apontar o artefato que a resolveu;
 - `estado: sem_desfecho` (`DEC-006`) exige nomear a **tarefa** (`T-NNN`) que terminou sem
-  resolver a oportunidade — no corpo ou no `.log.md` companheiro, que é onde
-  `oportunidades.js sem-desfecho` a escreve. O rótulo afirma duas coisas e nenhuma a mais:
+  resolver a oportunidade **no rastro do próprio ato**: a entrada do `.log.md` companheiro com
+  origem `oportunidades.js sem-desfecho`, que o comando escreve no mesmo passo em que grava o
+  estado. Citação solta no corpo **não** basta, e a razão é medida por
+  `node research/tarefas/T-170/outbox/codigo/medir-guarda-sem-desfecho.js`, em
+  2026-09-07T19:04:32-03:00: a primeira versão desta regra aceitava qualquer `T-NNN` em qualquer
+  posição, e `{"total":663,"passariam_guarda_antiga":636,"pct_antiga":"95.9",...}` — quase todo o
+  acervo a satisfazia por acidente. Guarda que quase todo o acervo passa sem saber não impede
+  afirmação sem referente, que era o serviço dela; pelo rastro do ato, o mesmo comando devolve
+  `"passariam_guarda_nova":0`. O rótulo afirma duas coisas e nenhuma a mais:
   **nada resolveu esta oportunidade**, e **não há tarefa a caminho nem em curso**. Ele **não**
   afirma que a oportunidade esteja errada, morta ou recusada, e por isso não enfraquece a
   exigência da linha acima: `encerrada` continua sendo o único estado que aponta o artefato
@@ -63,5 +70,5 @@ atualizado_em: <ISO-8601>
 | `id` casa com o nome do arquivo e com a reserva em `RESERVAS.jsonl` | erro de validação |
 | `tipo` e `estado` em valores canônicos | erro de validação |
 | `recusada` sem motivo em `## Decisão` | erro de validação |
-| `sem_desfecho` sem `T-NNN` no corpo nem no histórico | erro de validação |
+| `sem_desfecho` sem a entrada de histórico do ato (`origem` `sem-desfecho`) nomeando a tarefa | erro de validação |
 | `tipo: pesquisa` sem `## Critério de morte` | erro de validação |

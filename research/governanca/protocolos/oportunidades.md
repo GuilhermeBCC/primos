@@ -113,7 +113,12 @@ a triagem seguinte. Medido em `T-167`: **25 oportunidades** nessa situação, **
   recusada, nem que não deva ser refeita;
 - **`sem_desfecho` exige nomear a tarefa** que terminou sem resolver, como `recusada` exige
   motivo e `encerrada` exige artefato. Sem o `T-NNN` o rótulo seria afirmação sem referente,
-  que é o mesmo defeito de `em_tarefa` sem tarefa;
+  que é o mesmo defeito de `em_tarefa` sem tarefa. **A exigência é o rastro do próprio ato** — a
+  entrada do `.log.md` com origem `oportunidades.js sem-desfecho` nomeando a tarefa —, e não uma
+  citação solta no corpo: `node research/tarefas/T-170/outbox/codigo/medir-guarda-sem-desfecho.js`
+  mediu em 2026-09-07T19:04:32-03:00 que a versão frouxa da regra era satisfeita por acidente por
+  `{"total":663,"passariam_guarda_antiga":636,"pct_antiga":"95.9"}`, contra
+  `"passariam_guarda_nova":0` pelo rastro;
 - **a entrada é ato com rastro, não edição à mão:**
   `node research/ferramentas/oportunidades.js sem-desfecho --id OP-NNN --tarefa T-NNN --motivo "<o que a tarefa respondeu, e por que isso não resolve a OP>"`.
   O comando escreve o `estado` e a linha de histórico no mesmo ato, e recusa se a tarefa não

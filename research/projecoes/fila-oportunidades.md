@@ -12,7 +12,7 @@ atualizado_em: 2026-09-07
 **Gerado por** `node research/ferramentas/oportunidades.js fila`. Não editar à mão:
 divergência entre esta projeção e os documentos é defeito da projeção.
 
-Total: 655.
+Total: 659.
 
 A coluna **evidência** compara os digests de `medido_em` com os arquivos no disco de
 hoje: `ok` = intacta, `movida` = o que a oportunidade mediu mudou depois de ela ser
@@ -98,6 +98,10 @@ não aferível por declaração. `movida` bloqueia a triagem até alguém reler 
 | OP-655 | `registro` | aberta | — | T-143, proposta 2 confirmada por agente-1 | 2026-09-07 | [[research/oportunidades/OP-655-summary-e-instrumentacao-sao-objetos-de-topo-de-resumo-json-]] |
 | OP-656 | `defeito` | aberta | — | RC-T-112-r2 achado 1 (T-112 r2) | 2026-09-07 | [[research/oportunidades/OP-656-exclusao-de-fonte-justificada-por-esta-resumido-nas-instruco]] |
 | OP-657 | `defeito` | aberta | — | T-143, proposta 5 confirmada por agente-1 | 2026-09-07 | [[research/oportunidades/OP-657-git-status-porcelain-nao-prova-arquivo-nao-tocado-nesta-maqu]] |
+| OP-658 | `defeito` | aberta | — | T-124 | 2026-09-07 | [[research/oportunidades/OP-658-tarefa-md-de-t-124-atribui-a-res-t-117-sec-5-uma-tabela-por-]] |
+| OP-659 | `defeito` | aberta | — | T-124 | 2026-09-07 | [[research/oportunidades/OP-659-controle-de-invariancia-escrito-como-sd-0-reprova-dado-bit-a]] |
+| OP-660 | `pesquisa` | aberta | — | T-124 | 2026-09-07 | [[research/oportunidades/OP-660-fneg2-e-fneg-7-x-fneg-10-coincidem-nos-20-pontos-medidos-e-n]] |
+| OP-661 | `defeito` | aberta | — | T-124 | 2026-09-07 | [[research/oportunidades/OP-661-research-preflight-esta-vermelho-por-c-020-hipotese-confirma]] |
 
 ## Aceitas
 

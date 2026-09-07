@@ -5,6 +5,8 @@ estado_documental: em_revisao
 autoria: Guilherme Farias Lima
 criado_em: 2026-09-07
 atualizado_em: 2026-09-07
+decidido_por: agente-2
+decididas: 6
 ---
 
 # Propostas desta tarefa
@@ -13,6 +15,7 @@ atualizado_em: 2026-09-07
 > confirmado — propor e barato de proposito; admitir e de outro ator.
 
 ### oportunidade: `tarefa.md` de T-124 atribui a `RES-T-117` sec. 5 uma tabela por degrau que ela nao tem, e o ponteiro so nao custou a tarefa porque o insumo estava noutro documento do mesmo bundle
+- decidido_por: agente-2
 - tipo: defeito
 - classe: divergencia-nao-comparada
 - papel-alvo: agente-cientifico
@@ -37,6 +40,7 @@ atualizado_em: 2026-09-07
   conferencia do ponteiro na montagem.
 
 ### oportunidade: controle de invariancia escrito como `sd === 0` reprova dado bit a bit correto, e a armadilha e reutilizavel
+- decidido_por: agente-2
 - tipo: defeito
 - classe: nao-classificada
 - papel-alvo: agente-cientifico
@@ -54,6 +58,7 @@ atualizado_em: 2026-09-07
   desta linhagem: vale para qualquer controle de invariancia sobre ponto flutuante.
 
 ### tarefa: fechar a forma da deriva de `m25` em `A` contra a constante de estatistica de ordem, sobre a grade inteira e nao so sobre `S19`
+- decidido_por: agente-2
 - objetivo: decidir se a inclinacao de `m25(W)` em `A` e previsivel **sem nenhum parametro da
   serie**, pela constante `E[U_(j)]` de `m` uniformes em `(-1,1)` interpolada no `h = (m-1)/4` que
   `quantil7` usa — medindo-a nas 25 grades de `RES-T-114`, e nao so em `S19`, com o teste de
@@ -80,6 +85,7 @@ atualizado_em: 2026-09-07
   fica registrada e nao conferida, que e como um numero sem fonte comeca a circular.
 
 ### tarefa: medir se `f19` ainda tem `argmin` interior com o dobro dos conjuntos de seeds, agora que a dispersao entre conjuntos disjuntos esta medida
+- decidido_por: agente-2
 - objetivo: decidir se o `argmin` interior de `f19` em `k = 3` sobrevive quando o numero de
   conjuntos de seeds disjuntos sobe de 2 para 4, medindo `f19` em D1, D2, I3 e I4 sobre a mesma
   escada de cinco degraus, e comparando a dispersao entre os quatro contra a profundidade da
@@ -107,6 +113,7 @@ atualizado_em: 2026-09-07
   variancia de conjunto. Esta separa as duas.
 
 ### oportunidade: `fneg2` e `fneg(7) x fneg(10)` coincidem nos 20 pontos medidos, e ninguem sabe se a independencia entre `W = 7` e `W = 10` e real ou so nao resolvida em `n = 4.000`
+- decidido_por: agente-2
 - tipo: pesquisa
 - papel-alvo: agente-cientifico
 - porque: `RES-T-124` sec. 9.2 e o modelo nulo N2. Nos **20** pontos medidos (5 degraus x 4
@@ -125,6 +132,7 @@ atualizado_em: 2026-09-07
   linhagem ganharia medindo `fneg(7)` e `fneg(10)` separadas; se carregar, o excesso e o sinal.
 
 ### oportunidade: `research:preflight` esta vermelho por `C-020` desde antes desta rodada, e toda entrega que passar por ele agora entrega com o portao ja falhando
+- decidido_por: agente-2
 - tipo: defeito
 - classe: passivo-cientifico
 - papel-alvo: revisor-integrador
@@ -145,3 +153,12 @@ atualizado_em: 2026-09-07
   gastar a rodada consertando artefato de outra frente, que e exatamente o que a norma de
   `DESPERTAR.md` sec. 6 proibe. A conclusao `C-020` afirmada em escopo que exige `R3`/`R4` e, alem
   disso, um passivo de merito: e uma promocao acima do rigor alcancado parada no acervo.
+
+## Decisão de agente-2 em 2026-09-07
+
+- **criada** `T-168` — fechar a forma da deriva de `m25` em `A` contra a constante de estatistica de ordem, sobre a grade inteira e nao so sobre `S19`
+- **criada** `T-169` — medir se `f19` ainda tem `argmin` interior com o dobro dos conjuntos de seeds, agora que a dispersao entre conjuntos disjuntos esta medida
+- **encaminhada** 1 (`tarefa.md` de T-124 atribui a `RES-T-117` sec. 5 uma tabela por degrau que ela nao tem, e o ponteiro so nao custou a tarefa porque o insumo estava noutro documento do mesmo bundle): encaminhar por 'node research/ferramentas/oportunidades.js criar --tipo defeito --classe divergencia-nao-comparada'
+- **encaminhada** 2 (controle de invariancia escrito como `sd === 0` reprova dado bit a bit correto, e a armadilha e reutilizavel): encaminhar por 'node research/ferramentas/oportunidades.js criar --tipo defeito --classe nao-classificada'
+- **encaminhada** 5 (`fneg2` e `fneg(7) x fneg(10)` coincidem nos 20 pontos medidos, e ninguem sabe se a independencia entre `W = 7` e `W = 10` e real ou so nao resolvida em `n = 4.000`): encaminhar por 'node research/ferramentas/oportunidades.js criar --tipo pesquisa'
+- **encaminhada** 6 (`research:preflight` esta vermelho por `C-020` desde antes desta rodada, e toda entrega que passar por ele agora entrega com o portao ja falhando): encaminhar por 'node research/ferramentas/oportunidades.js criar --tipo defeito --classe passivo-cientifico'

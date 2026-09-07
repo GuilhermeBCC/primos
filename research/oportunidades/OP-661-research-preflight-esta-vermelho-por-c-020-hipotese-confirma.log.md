@@ -1,0 +1,20 @@
+---
+id: research.historico.oportunidades-op-661-research-preflight-esta-vermelho-por-c-020-hipotese-confirma
+tipo_documento: operacao.historico_arquivo
+estado_documental: ativo
+autoria: Guilherme Farias Lima
+alvo: research/oportunidades/OP-661-research-preflight-esta-vermelho-por-c-020-hipotese-confirma.md
+criado_em: 2026-09-07
+atualizado_em: 2026-09-07
+---
+
+# Histórico — OP-661-research-preflight-esta-vermelho-por-c-020-hipotese-confirma.md
+
+Append-only. Protocolo: `research/governanca/protocolos/historico-de-arquivo.md`.
+
+## Entradas
+
+| # | data | papel | origem | tipo_mudanca | motivo | digest_depois |
+|--:|------|-------|--------|--------------|--------|---------------|
+| 1 | 2026-09-07 | sistema | T-124 | criacao | achado em T-124: research:preflight esta vermelho por C-020 (hipotese confirmada no escopo exige R3 ou R4) desde antes desta rodada, e toda entrega que passar por ele entrega com o portao ja falhando | 19b43209633c |
+| 2 | 2026-09-07 | arquiteto | manual | correcao | corpo preenchido pelo revisor-critico ao confirmar PROP-T-124 (agente-2): oportunidade, por que vale, custo, criterio de morte e busca de duplicata | aa821a9ade5b |

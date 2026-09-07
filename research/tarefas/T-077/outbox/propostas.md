@@ -5,8 +5,8 @@ estado_documental: em_revisao
 autoria: Guilherme Farias Lima
 criado_em: 2026-08-20
 atualizado_em: 2026-09-07
-decidido_por: agente-3
-decididas: 5
+decidido_por: sub-agente-2-k
+decididas: 7
 ---
 
 # Propostas desta tarefa
@@ -15,18 +15,21 @@ decididas: 5
 > confirmado — propor e barato de proposito; admitir e de outro ator.
 
 ### oportunidade: criterio de morte de T-077 insatisfazivel porque representante e injetivo
+- decidido_por: agente-3
 
 - tipo: defeito
 - porque: o criterio de morte de T-077 so dispara se NENHUM rotulo por orbita da enumeracao de T-053 particionar exatamente {28,221,226,550,563}, mas `representante` e coluna congelada da tabela (A) e tem 29 valores distintos nas 29 orbitas; medido em analise.js bloco 3B, o rotulo `E-rep` separa 118755 de 118755 alvos de tamanho 5, taxa exata 1,000, logo o antecedente do criterio e falso para TODO subconjunto de tamanho 5 e o ramo de falha e inalcancavel por construcao; agrava que as proprias instrucoes.md apontam `representante` como "o rotulo que NENHUMA medicao anterior usou", isto e, o bundle entrega no mesmo paragrafo o rotulo indicado para a busca e o rotulo que trava o criterio de parada; mesma classe de OP-235, OP-250, OP-254 e OP-255; ao nao registrar, a proxima varredura por rotulo herda um criterio que nao pode falhar e volta a gastar rodada para descobrir isso; papel-alvo sugerido: planejador
 - origem: T-077
 
 ### oportunidade: condicao 4 do modelo nulo agrega sobre L e um unico rotulo injetivo contamina a estatistica
+- decidido_por: agente-3
 
 - tipo: defeito
 - porque: a condicao 4 do modelo nulo pre-registrado das instrucoes.md manda comparar a fracao de alvos nulos com contagem maior ou igual a n_real, onde a contagem e o numero de rotulos de L que separam o alvo, mas basta UM rotulo injetivo em L para cravar a contagem de todo alvo em pelo menos 1 e deslocar a distribuicao inteira; medido em T-077: com `E-rep` e `E-perfilLocalCanon` (ambos injetivos) dentro de L, os 118755 alvos tem contagem maior ou igual a 2 por construcao, a media nula do estrato estrutural sobe a 2,040 e a fracao com contagem maior ou igual a n_real=3 vai a 3,867e-2 sem que nenhum rotulo informativo tenha participado; a medida que discrimina e a taxa EXATA por rotulo (fracao dos 118755 que aquele rotulo sozinho separa), que poe `E-rep` em 1,000 e `E-ordensStab` em 1,095e-4; ao nao registrar, toda tarefa de varredura futura montada com este texto vai reportar um agregado dominado por rotulos vazios; papel-alvo sugerido: montador-contexto
 - origem: T-077
 
 ### tarefa: o estabilizador como subgrupo, e nao como ordem, contra a particao 24/5
+- decidido_por: agente-3
 
 - objetivo: a particao 24/5 das 29 orbitas sobreviventes e determinada pela classe de conjugacao do estabilizador Stab_G(O) em G = S4 x C2, e nao pela ordem dele
 - morte: falha se, computadas a classe de conjugacao de Stab_G em G, o tipo de isomorfismo de Stab_G, a imagem de Stab_G em S4 e a imagem em C2 para as 29, nenhum desses quatro rotulos separar exatamente {28,221,226,550,563} contra as outras 24 com taxa exata de censo abaixo de 1e-3 sobre os 118755 alvos de tamanho 5 — e o censo e obrigatorio porque um rotulo fino o bastante separa qualquer coisa
@@ -34,6 +37,7 @@ decididas: 5
 - origem: T-077
 
 ### tarefa: a orbita 566 e a unica obstrucao a |Stab| separar as familias
+- decidido_por: agente-3
 
 - objetivo: existe propriedade da acao de G, computavel so da mascara, que a orbita 566 tem e as 5 da familia B nao tem, e que explica por que 566 fica na familia A tendo |Stab| = 8 como a orbita 28
 - morte: falha se, esgotados os invariantes que distinguem Stab(566) de Stab(28) como subgrupos de G, nenhum deles der veredito diferente para 566 e para as 5 da familia B — porque entao a exclusao de 566 nao e propriedade do estabilizador e a quase-regra "|Stab| >= 6" e coincidencia de 28 casos
@@ -41,18 +45,21 @@ decididas: 5
 - origem: T-077
 
 ### oportunidade: 31 das colunas congeladas de T-053 sao constantes nas 29 sobreviventes
+- decidido_por: agente-3
 
 - tipo: registro
 - porque: medido em analise.js bloco 2, 31 dos 104 rotulos de L tem um unico valor nas 29 e nao induzem particao nenhuma — entre eles `primos_presentes`, `status_gate`, `status_incompleto`, `residues_gate`, `veredito` anti-R-13, `residuos_fora_do_gate`, `divisivel_por_p_menos_5`, `anula_em_p5_u2_1`, `tem_modelo`, `depende_de_u`, `predicoes_exatas`, `depende_de_massa_all_positive`, `classe1`, `classe5` e `quasi_polinomio`; isso nao e defeito aritmetico, e sim medida de quanto as tabelas de T-053 conseguem discriminar DENTRO do subconjunto das 29: quase nada, porque foram construidas para discriminar as 29 contra as outras 543 orbitas; registrar poupa a proxima montagem de congelar sete tabelas para entregar quatro colunas informativas
 - origem: T-077
 
 ### oportunidade: a condicao 4 do modelo nulo nao pode reprovar quando n_real e inflado por rotulos circulares
+- decidido_por: sub-agente-2-k
 
 - tipo: defeito
 - porque: a condicao 4 do modelo nulo pre-registrado compara a fracao de alvos nulos com contagem maior ou igual a n_real, e n_real e a contagem de rotulos de L que separam o alvo VERDADEIRO — logo o limiar do teste e definido pelo proprio alvo que o teste deveria checar; quando parte de L e circular (funcao da grandeza que DEFINE o alvo), n_real absorve todos esses rotulos e o limiar sobe ate onde nenhum alvo sorteado alcanca, e a fracao sai minima por construcao, aprovando qualquer coisa; medido em T-077 na linha 246 de outbox/tabelas/saida_analise.txt: `todos|33|2.04146|33|1|8.421e-6`, isto e max_exato = 33 = n_real, media 2,04 sobre os 118755, e o UNICO alvo que alcanca 33 e o proprio alvo verdadeiro (linha 241, censo reproduz n_real no alvo verdadeiro: obtido=33 esperado=33), porque 30 dos 33 sao os rotulos do estrato 1, funcoes de T_O, que e a grandeza que define a familia B; consequencia concreta e ja materializada: sob a letra do pre-registro as tres condicoes do criterio de sucesso de T-077 seriam satisfeitas por E-ordensStab e o veredito viraria `passou` num teste que a propria entrega mede como incapaz de reprovar — o executor manteve `inconclusivo` reduzindo L depois da medicao, decisao pos-registro que RC-T-077 achado 3 cobrou com razao; e classe irma de OP-235 e OP-258 (ramo de criterio inalcancavel por construcao) mas do lado do criterio de SUCESSO, e e distinta de OP-259, que mede contaminacao do NULO por rotulo injetivo e nao inflacao do LIMIAR por rotulo circular — o curador que julgar duplicata deve olhar as duas antes de fundir; conserto que a montagem futura pode adotar: comparar a fracao usando n_real calculado SO sobre o estrato nao circular, ou publicar a taxa exata por rotulo em vez do agregado; papel-alvo sugerido: agente-cientifico
 - origem: T-077 (segunda volta do executor, 2026-09-07)
 
 ### oportunidade: preflight falha por dossie C-020 preparado em 06/set com estado confirmado_no_escopo e rigor R2
+- decidido_por: sub-agente-2-k
 
 - tipo: defeito
 - porque: `npm run research:preflight` rodado em 2026-09-07 ao fim de T-077 devolve `[RESEARCH] FALHOU (1 erro(s))` com a linha `research/evidencias/brain/C-020/evidencia.md: hipotese confirmada no escopo exige R3 ou R4`; o dossie declara `estado_epistemico: confirmado_no_escopo`, `rigor: R2` e `modo_sustentacao: evidencia_computacional`, e validar.js exige R3 ou R4 para essa combinacao, logo ou o rigor esta subdeclarado ou o estado epistemico esta sobredeclarado e um dos dois tem de ceder; NAO e defeito desta rodada nem desta tarefa: o arquivo foi criado e commitado em 2026-09-06 (commit cbb821fd), esta limpo na arvore de trabalho e T-077 nao toca research/evidencias/; registro em vez de consertar porque o contrato de despertar secao 6 manda registrar e nao consertar o que nao e meu, e porque enquanto o preflight estiver vermelho toda rodada seguinte herda um sinal que nao distingue defeito novo de defeito herdado; ha ainda dois AVISOS na mesma corrida, tambem alheios a esta tarefa: research/migracao/propriedade.md e research/revisoes/RC-T-159-r3-...md mudaram fora do protocolo (digest nao bate com a ultima entrada do historico); nota de escopo: OP-007 (estado em_tarefa) fala de C-020 mas mede outra coisa — claim confirmado no registro sem evidencia que o sustente —, e nao cobre a contradicao rigor/estado do dossie preparado; papel-alvo sugerido: curador
@@ -74,3 +81,8 @@ registrada abaixo; nenhuma outra foi criada. Defeito registrado como oportunidad
 - **recusada** 2 (condicao 4 do modelo nulo agrega sobre L e um unico rotulo injetivo contamina a estatistica): encaminhar por 'node research/ferramentas/oportunidades.js criar'
 - **recusada** 4 (a orbita 566 e a unica obstrucao a |Stab| separar as familias): nao selecionada pelo revisor
 - **recusada** 5 (31 das colunas congeladas de T-053 sao constantes nas 29 sobreviventes): encaminhar por 'node research/ferramentas/oportunidades.js criar'
+
+## Decisão de sub-agente-2-k em 2026-09-07
+
+- **recusada** 6 (a condicao 4 do modelo nulo nao pode reprovar quando n_real e inflado por rotulos circulares): proposta de defeito sem '- classe:'; acrescente ao bloco uma linha como '- classe: nao-classificada' e confirme novamente
+- **recusada** 7 (preflight falha por dossie C-020 preparado em 06/set com estado confirmado_no_escopo e rigor R2): nao selecionada pelo revisor

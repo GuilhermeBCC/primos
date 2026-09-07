@@ -1,0 +1,557 @@
+{
+  "snapshot": "2026-09-07T21:25:34.326Z",
+  "totais": {
+    "tarefas": 172,
+    "classes": {
+      "sem_classe": 20,
+      "migracao": 23,
+      "pesquisa": 83,
+      "plataforma": 46
+    },
+    "estados": {
+      "cancelada": 28,
+      "concluida": 80,
+      "falhou": 10,
+      "bloqueada": 15,
+      "em_conformidade": 1,
+      "contexto_pendente": 6,
+      "montando_contexto": 1,
+      "em_revisao": 3,
+      "criada": 28
+    },
+    "oportunidades": {
+      "defeito": 562,
+      "registro": 70,
+      "pesquisa": 28
+    },
+    "oportunidades_estados": {
+      "encerrada": 389,
+      "em_tarefa": 29,
+      "aceita": 132,
+      "recusada": 31,
+      "aberta": 79
+    },
+    "revisoes": {
+      "resolvida/bloqueante": 33,
+      "aberta/maior": 45,
+      "aberta/bloqueante": 24,
+      "resolvida/maior": 21,
+      "aberta/menor": 37,
+      "resolvida/menor": 6
+    },
+    "transicoes_devolvida": 46,
+    "tarefas_devolvidas": 26
+  },
+  "periodos": [
+    {
+      "inicio": "2026-08-10",
+      "criadas": 58,
+      "terminais": 43,
+      "saldo": 15,
+      "op_criadas": {
+        "defeito": 107,
+        "registro": 22,
+        "pesquisa": 11
+      },
+      "devolucoes": 0,
+      "entregas": 30
+    },
+    {
+      "inicio": "2026-08-17",
+      "criadas": 43,
+      "terminais": 15,
+      "saldo": 28,
+      "op_criadas": {
+        "defeito": 185,
+        "pesquisa": 6,
+        "registro": 20
+      },
+      "devolucoes": 2,
+      "entregas": 47
+    },
+    {
+      "inicio": "2026-08-24",
+      "criadas": 23,
+      "terminais": 45,
+      "saldo": -22,
+      "op_criadas": {
+        "defeito": 148,
+        "registro": 10,
+        "pesquisa": 3
+      },
+      "devolucoes": 20,
+      "entregas": 59
+    },
+    {
+      "inicio": "2026-08-31",
+      "criadas": 39,
+      "terminais": 11,
+      "saldo": 28,
+      "op_criadas": {
+        "defeito": 105,
+        "registro": 17,
+        "pesquisa": 6
+      },
+      "devolucoes": 14,
+      "entregas": 33
+    },
+    {
+      "inicio": "2026-09-07",
+      "criadas": 9,
+      "terminais": 4,
+      "saldo": 5,
+      "op_criadas": {
+        "defeito": 17,
+        "pesquisa": 2,
+        "registro": 1
+      },
+      "devolucoes": 10,
+      "entregas": 17
+    }
+  ],
+  "desde_31ago": {
+    "criadas": 48,
+    "terminais": 15,
+    "saldo": 33
+  },
+  "rotulos": {
+    "pesquisa": 83,
+    "sem_lab": 76,
+    "origens": {
+      "defeito": 10,
+      "registro": 1,
+      "origem_nao_reconhecida": 71,
+      "pesquisa": 1
+    }
+  },
+  "falhas": {
+    "total": 10,
+    "sem_lab": 10,
+    "nao_absorvidas_oficial": 0
+  },
+  "labs_abertos": [
+    {
+      "id": "LAB-CRIVAGEM-KUMMER-ALTAS-DIMENSOES",
+      "tarefas_vivas": []
+    },
+    {
+      "id": "LAB-CRIVO-TENSORIAL-BRIDGE",
+      "tarefas_vivas": []
+    },
+    {
+      "id": "LAB-CURVAS-ELIPTICAS-SCHOOF",
+      "tarefas_vivas": []
+    },
+    {
+      "id": "LAB-GENERALIZACAO-ESPECTRAL-ALGEBRICA",
+      "tarefas_vivas": []
+    },
+    {
+      "id": "LAB-INFORMACAO-CRIVO-GAPS",
+      "tarefas_vivas": []
+    },
+    {
+      "id": "LAB-MERTENS-OSCILACAO-SEGUNDA-ORDEM",
+      "tarefas_vivas": []
+    },
+    {
+      "id": "LAB-P007-LEI-PARABOLICA-R3",
+      "tarefas_vivas": []
+    },
+    {
+      "id": "LAB-SATO-TATE-VERTICAL-CLIQUES",
+      "tarefas_vivas": [
+        "T-129"
+      ]
+    },
+    {
+      "id": "LAB-UNIFICACAO-FINE-STRUCTURE-ALPHA",
+      "tarefas_vivas": [
+        "T-149"
+      ]
+    }
+  ],
+  "planejamento": {
+    "candidatas": {
+      "defeito": 152,
+      "pesquisa": 10,
+      "registro": 16
+    },
+    "primeira_pesquisa_posicao": 153,
+    "regra_vazio": {
+      "emVigor": false,
+      "pulsos": [
+        {
+          "data": "2026-09-03",
+          "hipoteses": 0
+        },
+        {
+          "data": "2026-09-07",
+          "hipoteses": 1
+        }
+      ]
+    },
+    "congelamento": false,
+    "nota_teto": "Infinity foi serializado como null em medidas.json; conferir TETO_PADRAO em planejar.js. Nao e zero."
+  },
+  "pulso": {
+    "periodo": {
+      "inicio": "2026-09-03",
+      "fim": "2026-09-07"
+    },
+    "hipoteses_testadas": [
+      {
+        "id": "T-108",
+        "status": "falhou"
+      },
+      {
+        "id": "T-109",
+        "status": "concluida"
+      },
+      {
+        "id": "T-148",
+        "status": "concluida"
+      }
+    ],
+    "contestadas": [],
+    "terminais_por_classe": [
+      {
+        "classe": "plataforma",
+        "n": 7
+      },
+      {
+        "classe": "pesquisa",
+        "n": 3
+      },
+      {
+        "classe": "migracao",
+        "n": 1
+      }
+    ],
+    "movimentos_epistemologicos": 0,
+    "movimentos_sem_data": 9,
+    "labs_ativos": {
+      "n": 3,
+      "total": 18,
+      "ids": [
+        "LAB-RAMSEY-PALEY-CLIQUE",
+        "LAB-SATO-TATE-VERTICAL-CLIQUES",
+        "LAB-UNIFICACAO-FINE-STRUCTURE-ALPHA"
+      ],
+      "n_qualquer_classe": 3,
+      "ids_qualquer_classe": [
+        "LAB-RAMSEY-PALEY-CLIQUE",
+        "LAB-SATO-TATE-VERTICAL-CLIQUES",
+        "LAB-UNIFICACAO-FINE-STRUCTURE-ALPHA"
+      ]
+    },
+    "oportunidades_pesquisa": {
+      "abertas": 7,
+      "aceitas": 7,
+      "sem_desfecho": 0,
+      "idade_mediana_dias": 2
+    },
+    "hipoteses_pulso_anterior": 0
+  },
+  "casos": [
+    {
+      "id": "T-077",
+      "status": "em_conformidade",
+      "classe": "pesquisa",
+      "lab": null,
+      "objetivo": "a particao 24/5 das orbitas sobreviventes de T-053 e determinada por algum rotulo por orbita disponivel na enumeracao, e nao por tamanho nem por grau.",
+      "eventos": 26,
+      "entregas": 3,
+      "devolucoes": 2,
+      "tentativas_registradas": 19,
+      "criada": "2026-08-20T07:31:29.653Z",
+      "atualizada": "2026-09-07T21:06:48.292Z"
+    },
+    {
+      "id": "T-108",
+      "status": "falhou",
+      "classe": "pesquisa",
+      "lab": null,
+      "objetivo": "existe, no catalogo de mutantes de uma edicao de `T-083`, algum mutante cuja taxa de divergencia contra o lado (A) fique no intervalo aberto `(0; 0,01)` em `p=3`, e algum em `p=5`, na faixa `n` de 201 a 2000 e todos os `k`.",
+      "eventos": 17,
+      "entregas": 1,
+      "devolucoes": 0,
+      "tentativas_registradas": 2,
+      "criada": "2026-08-25T03:44:38.501Z",
+      "atualizada": "2026-09-06T20:10:34.884Z"
+    },
+    {
+      "id": "T-109",
+      "status": "concluida",
+      "classe": "pesquisa",
+      "lab": null,
+      "objetivo": "a cegueira que `T-086` secao 7 mediu em `E10` — divergencia estritamente unilateral e concordancia perfeita sobre o predicado `v > 0` — vale para a classe dos mutantes que so tocam o valor do `carry`, ou e particular de `E10`.",
+      "eventos": 29,
+      "entregas": 3,
+      "devolucoes": 2,
+      "tentativas_registradas": 8,
+      "criada": "2026-08-25T03:44:38.527Z",
+      "atualizada": "2026-09-07T11:09:40.889Z"
+    },
+    {
+      "id": "T-148",
+      "status": "concluida",
+      "classe": "pesquisa",
+      "lab": null,
+      "objetivo": "Os picos que `OP-087` mediu no espectro do erro do crivo squarefree **existem e nao sao artefato de discretizacao** — e a posicao deles nao e propriedade do caso squarefree: ela e `gamma_n/k` para o crivo **k-livre**, com `k` variando. Isso identifica a causa: a serie de Dirichlet dos inteiros k-livres e `zeta(s)/zeta(ks)`, e por Perron os termos oscilatorios de `Q_k(x) = #{n<=x : n e k-livre}` ve",
+      "eventos": 52,
+      "entregas": 8,
+      "devolucoes": 7,
+      "tentativas_registradas": 45,
+      "criada": "2026-09-04T18:16:37.502Z",
+      "atualizada": "2026-09-07T14:11:56.226Z"
+    },
+    {
+      "id": "T-149",
+      "status": "criada",
+      "classe": "pesquisa",
+      "lab": "LAB-UNIFICACAO-FINE-STRUCTURE-ALPHA",
+      "objetivo": "o modulo do erro `Q_k(x) - x/zeta(k)`, nas frequencias `gamma_n/k`, cresce como `x^{1/(2k)}` — expoente medido por regressao em janelas deslizantes de `log x`, e nao assumido.",
+      "eventos": 1,
+      "entregas": 0,
+      "devolucoes": 0,
+      "tentativas_registradas": 0,
+      "criada": "2026-09-04T19:15:08.421Z",
+      "atualizada": "2026-09-04T19:15:08.421Z"
+    },
+    {
+      "id": "T-159",
+      "status": "concluida",
+      "classe": "plataforma",
+      "lab": null,
+      "objetivo": "Publicar a versao corrigida de `outbox/resultado.md`, cujo veredito de topo seja derivavel das tabelas que a propria entrega publica.\n\n**Por que o contrato mudou, e o que NAO mudou.** O contrato original pedia duas coisas numa tarefa so: (i) medir e reproduzir a corrida de repeticao, e (ii) propor um conserto que destrave o que esta abaixo. A maquina de estados tem um terminal por tarefa, e as duas metades tiveram desfechos opostos. A metade (i) sobreviveu aos dois pareceres de merito, cada um por caminho proprio. A metade (ii) morreu pelo criterio de morte 3 do contrato original, que **disparou e continua valendo** — este reescopo nao o revoga, ele registra que disparou e faz do registro a entrega.\n\n**Medido pelo diretor em 2026-09-06**, recontando as 40 linhas de `outbox/tabelas/rodadas-V2.json` com a funcao `abaixoDaFaixaDeExecucao` do gerador entregue: **0** rodadas com degrau abaixo da faixa de execucao e **0** rodadas com lab. O bloco `resumo` do mesmo arquivo publica `rodadas_com_degrau_abaixo_da_execucao` igual a 2, e as duas linhas responsaveis sao `T-147` contada por papel — o falso positivo que a secao 8 da propria entrega ja declarava. Nas duas leituras, 0 ou 2 em 40, o criterio 3 disparou.\n\n**O que esta tarefa passa a exigir** e apenas trabalho textual e de regeracao de artefato, ja nomeado item a item pelos dois pareceres abertos, que declaram todos os seus menores consertos como textuais ou de regeracao:\n\n1. trocar o veredito de topo de `passou` por um que nomeie os tres criterios e diga que o 3 disparou;\n2. reescrever o fim da secao 6 dizendo que as 113 rodadas de `rodadas-V2b.json` **sao** as 113 rodadas que a secao 7 reporta como defeito, sem oferece-las como satisfacao do criterio 3 (`RC-T-159`, achado 1);\n3. os cinco demais achados de `RC-T-159` (2 a 6), cada um pelo menor conserto que o parecer nomeia — censo da copia V2 ou declaracao de que nao foi tomado, com os tres numeros corrigidos; declaracao de que V2 nao discrimina o freio proposto da intervencao minima; regeracao ou marcacao de obsoleto do contador em `rodadas-V1.json` e `rodadas-V2.json`; rotulo do campo `estado`; ressalva no titulo da secao 7;\n4. os tres achados de `RC-T-159-r2`, em especial o achado 1 — que `executando` e `reivindicada` ficam **sem freio** com o conserto proposto, que essa e a faixa que `OP-626` nomeou, e que instalar o prototipo **nao** fecha `OP-626`.\n\n**O que esta tarefa NAO faz.** Nao instala o conserto, que e objeto de `T-161`. Nao mede de novo. Nao promove claim e nao classifica — a barra e `AGENTS.md` secao 2.5 e quem a atravessa e o `revisor-integrador`. Nao escreve fora da propria outbox. Nao encerra `OP-626`, que segue apontando para esta tarefa.",
+      "eventos": 19,
+      "entregas": 2,
+      "devolucoes": 0,
+      "tentativas_registradas": 3,
+      "criada": "2026-09-06T14:18:31.562Z",
+      "atualizada": "2026-09-07T02:50:52.457Z"
+    },
+    {
+      "id": "T-168",
+      "status": "criada",
+      "classe": "pesquisa",
+      "lab": null,
+      "objetivo": "decidir se a inclinacao de `m25(W)` em `A` e previsivel **sem nenhum parametro da serie**, pela constante `E[U_(j)]` de `m` uniformes em `(-1,1)` interpolada no `h = (m-1)/4` que `quantil7` usa — medindo-a nas 25 grades de `RES-T-114`, e nao so em `S19`, com o teste de separacao entre os `W` de `m = 4` e os de `m = 5` como discriminante.",
+      "eventos": 1,
+      "entregas": 0,
+      "devolucoes": 0,
+      "tentativas_registradas": 0,
+      "criada": "2026-09-07T18:26:21.228Z",
+      "atualizada": "2026-09-07T18:26:21.228Z"
+    },
+    {
+      "id": "T-169",
+      "status": "criada",
+      "classe": "pesquisa",
+      "lab": null,
+      "objetivo": "decidir se o `argmin` interior de `f19` em `k = 3` sobrevive quando o numero de conjuntos de seeds disjuntos sobe de 2 para 4, medindo `f19` em D1, D2, I3 e I4 sobre a mesma escada de cinco degraus, e comparando a dispersao entre os quatro contra a profundidade da bacia de `f19` — que e a comparacao que `RES-T-121` sec. 7.1 fez com dois conjuntos e que esta entrega ja fez para `fneg2` com quatro.",
+      "eventos": 1,
+      "entregas": 0,
+      "devolucoes": 0,
+      "tentativas_registradas": 0,
+      "criada": "2026-09-07T18:26:21.258Z",
+      "atualizada": "2026-09-07T18:26:21.258Z"
+    },
+    {
+      "id": "T-129",
+      "status": "criada",
+      "classe": "pesquisa",
+      "lab": "LAB-SATO-TATE-VERTICAL-CLIQUES",
+      "objetivo": "para cada um dos 69 claims com dossie incompleto, decidir por leitura se a celula Evidencia do REGISTRY aponta para artefato que ALGUMA tarefa desta camada ja reexecutou ou reproduziu, e devolver a contagem nas duas categorias mais a lista por claim.",
+      "eventos": 1,
+      "entregas": 0,
+      "devolucoes": 0,
+      "tentativas_registradas": 0,
+      "criada": "2026-08-31T21:29:23.601Z",
+      "atualizada": "2026-08-31T21:29:23.601Z"
+    },
+    {
+      "id": "T-132",
+      "status": "criada",
+      "classe": "pesquisa",
+      "lab": null,
+      "objetivo": "C-074 teve o dossie completado as 7 secoes por T-126, o compare-claim devolve ok, nao tem parecer bloqueante e o teste seco de promote devolve ok — e seria a PRIMEIRA entidade do repositorio a chegar a fase migrada.",
+      "eventos": 1,
+      "entregas": 0,
+      "devolucoes": 0,
+      "tentativas_registradas": 0,
+      "criada": "2026-08-31T21:54:46.069Z",
+      "atualizada": "2026-08-31T21:54:46.069Z"
+    },
+    {
+      "id": "T-136",
+      "status": "criada",
+      "classe": "pesquisa",
+      "lab": null,
+      "objetivo": "630 linhas de propriedade.md declaram origem_legada em fontes-legadas/ com hash_legado, e propriedade.js exige o arquivo existir e bater em TODA fase, inclusive depois de migrada; decidir se a coluna deixa de apontar para pasta viva, se a regra passa a valer so ate a fase migrada, ou se a pasta fica para sempre.",
+      "eventos": 1,
+      "entregas": 0,
+      "devolucoes": 0,
+      "tentativas_registradas": 0,
+      "criada": "2026-08-31T22:33:04.680Z",
+      "atualizada": "2026-08-31T22:33:04.680Z"
+    },
+    {
+      "id": "T-137",
+      "status": "criada",
+      "classe": "pesquisa",
+      "lab": "LAB-RAMSEY-PALEY-CLIQUE",
+      "objetivo": "o dossie de C-074 afirma que o par caso/controle da conteudo ao veredito do harness, e RC-T-126 mediu que nao da; o menor conserto ja esta escrito no proprio parecer — trocar a frase de conteudo por uma de estrutura e acrescentar as Limitacoes a linha de que o veredito e invariante a verdade do efeito declarado.",
+      "eventos": 1,
+      "entregas": 0,
+      "devolucoes": 0,
+      "tentativas_registradas": 0,
+      "criada": "2026-08-31T22:51:29.251Z",
+      "atualizada": "2026-08-31T22:51:29.251Z"
+    },
+    {
+      "id": "T-140",
+      "status": "criada",
+      "classe": "pesquisa",
+      "lab": null,
+      "objetivo": "a sonda mediu que qwen3-embedding:0.6b separa assunto certo de assunto alheio com folga (0,6956 contra 0,3404) e nao separa formula certa de errada; usar essa separacao como AVISO quando a similaridade entre efeito e trecho citado ficar abaixo de um limiar medido pega o erro de copiar a referencia errada, que as duas camadas atuais deixam passar quando os numeros por acaso batem.",
+      "eventos": 1,
+      "entregas": 0,
+      "devolucoes": 0,
+      "tentativas_registradas": 0,
+      "criada": "2026-08-31T23:30:04.988Z",
+      "atualizada": "2026-08-31T23:30:04.988Z"
+    },
+    {
+      "id": "T-142",
+      "status": "criada",
+      "classe": "pesquisa",
+      "lab": null,
+      "objetivo": "T-133 estimou 52% com prosa e 44% sem nada sobre uma amostra de 25, e o intervalo a 95% e de aproximadamente mais ou menos 20 pontos; um cronograma que dependa de a fatia dura ser 165 ou 90 documentos nao se sustenta nesse intervalo.",
+      "eventos": 1,
+      "entregas": 0,
+      "devolucoes": 0,
+      "tentativas_registradas": 0,
+      "criada": "2026-09-01T00:32:51.584Z",
+      "atualizada": "2026-09-01T00:32:51.584Z"
+    },
+    {
+      "id": "T-144",
+      "status": "criada",
+      "classe": "pesquisa",
+      "lab": null,
+      "objetivo": "os scripts e fontes citados como evidencia por dezenas de claims — auditoria_r_crivo.cpp, np_cm_transition.cpp, complexity_analysis.js, termometro_m2.cpp, frente_a_nicolas.cpp entre outros — nao estao na arvore de trabalho; fontes-legadas tem 1 arquivo de codigo porque preservou as 547 ORIGENS DECLARADAS, que sao documentos, e o codigo nunca esteve declarado no manifesto.",
+      "eventos": 1,
+      "entregas": 0,
+      "devolucoes": 0,
+      "tentativas_registradas": 0,
+      "criada": "2026-09-01T00:52:25.839Z",
+      "atualizada": "2026-09-01T00:52:25.839Z"
+    },
+    {
+      "id": "T-145",
+      "status": "criada",
+      "classe": "pesquisa",
+      "lab": null,
+      "objetivo": "auditar-escala.js ja e uma linguagem de UMA dimensao — extrai grandeza da prosa pelo bloco PADROES e confere contra o limite que o artefato alcanca —, e estende-la para cobrir os 11 claims de forma `limiar` e parte dos 17 de `contagem` e mais barato que comecar formato novo.",
+      "eventos": 1,
+      "entregas": 0,
+      "devolucoes": 0,
+      "tentativas_registradas": 0,
+      "criada": "2026-09-01T00:52:25.857Z",
+      "atualizada": "2026-09-01T00:52:25.857Z"
+    }
+  ],
+  "espera": [
+    {
+      "estado": "bloqueada",
+      "horas": 6257.7,
+      "passagens": 103,
+      "media_horas": 60.8,
+      "media_recente_horas": 122.8,
+      "passagens_recentes": 6
+    },
+    {
+      "estado": "contexto_pendente",
+      "horas": 4339.9,
+      "passagens": 204,
+      "media_horas": 21.3,
+      "media_recente_horas": 93.2,
+      "passagens_recentes": 12
+    },
+    {
+      "estado": "criada",
+      "horas": 3965.6,
+      "passagens": 172,
+      "media_horas": 23.1,
+      "media_recente_horas": 0.1,
+      "passagens_recentes": 3
+    },
+    {
+      "estado": "em_conformidade",
+      "horas": 1790.5,
+      "passagens": 136,
+      "media_horas": 13.2,
+      "media_recente_horas": 1.5,
+      "passagens_recentes": 20
+    },
+    {
+      "estado": "contexto_pronto",
+      "horas": 508.7,
+      "passagens": 142,
+      "media_horas": 3.6,
+      "media_recente_horas": 9.7,
+      "passagens_recentes": 12
+    },
+    {
+      "estado": "em_revisao",
+      "horas": 409,
+      "passagens": 185,
+      "media_horas": 2.2,
+      "media_recente_horas": 1.5,
+      "passagens_recentes": 23
+    },
+    {
+      "estado": "montando_contexto",
+      "horas": 258.5,
+      "passagens": 199,
+      "media_horas": 1.3,
+      "media_recente_horas": 0.6,
+      "passagens_recentes": 12
+    },
+    {
+      "estado": "resultado_entregue",
+      "horas": 255.6,
+      "passagens": 186,
+      "media_horas": 1.4,
+      "media_recente_horas": 0.4,
+      "passagens_recentes": 26
+    },
+    {
+      "estado": "reivindicada",
+      "horas": 246.4,
+      "passagens": 185,
+      "media_horas": 1.3,
+      "media_recente_horas": 0.2,
+      "passagens_recentes": 26
+    },
+    {
+      "estado": "executando",
+      "horas": 66.8,
+      "passagens": 180,
+      "media_horas": 0.4,
+      "media_recente_horas": 0.2,
+      "passagens_recentes": 26
+    },
+    {
+      "estado": "devolvida",
+      "horas": 64.8,
+      "passagens": 46,
+      "media_horas": 1.4,
+      "media_recente_horas": 0.9,
+      "passagens_recentes": 13
+    }
+  ],
+  "paradas_72h": 25
+}

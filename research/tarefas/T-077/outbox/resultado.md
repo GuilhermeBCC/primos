@@ -59,6 +59,35 @@ o que obrigou a **remontar o bundle** — hoje `bundle:9fc56de2`, com a auditori
   `n_real` são funções de `T_O`, que define a família B. É a mesma anatomia de A1 e da classe
   que `OP-235` nomeia, agora no critério de **sucesso**.
 
+### 0.1 Terceira passagem, 2026-09-07 — devolução formal `000021`
+
+**Nenhum número foi remedido, nenhum artefato pinado foi tocado e o veredito não mudou.** O
+evento `000021` (`sub-agente-3-k`) passou os itens 1–4 da ordem de verificação — os dois
+`sha256` batem, `node outbox/codigo/analise.js` reproduz com `diff` vazio e 0 `FALHA`,
+`ground_truth_ok = true`, as 7 propostas estão decididas — e parou no item 5 com **três
+defeitos formais**, os mesmos que `RC-T-077-r2` deixara abertos ao integrador. Todos são de
+texto e de citação. **Reconferi cada um por conta própria antes de editar (papel §9.1)**, e em
+nenhum a sugestão contrariou a medição:
+
+| defeito | o que a evidência mostra | onde consertei |
+|---|---|---|
+| 1 — atribuição de condição | `E-rep` e `E-perfilLocalCanon` **separam** o alvo verdadeiro (`saida_analise.txt` linhas 251-252, terceiro campo `true`) e compõem `n_real = 33` (linha 144); logo **passam** a primeira condição. Quem os barra é a **segunda**, taxa exata `1,000`. O texto contradizia a tabela impressa em §5.3 ao lado | §8 |
+| 2 — citação de linha | o verbatim *"rotulos que nao separam alvo nenhum dos 118755: 46 de 104"* está na linha **309**; a 310 é *"alvos distintos separados por ao menos um rotulo: 118755 de 118755"*, outra afirmação. Conferido por `awk 'NR==309||NR==310'`. O número **46** está certo | §4 e §8 |
+| 3 — especificidade do agregado | a união `4.592` (`3,867e-2`) responde *"algum rótulo estrutural separaria este alvo"*, não a sentença que o achado recebeu. `E-nAvsNE` sozinho é `4.157` — **90,5 %** da união — e **não** separa o alvo verdadeiro. Restrita a censo `≤ 13`: `38` (`3,200e-4`), `120,8` vezes mais rara | §5.3 (com tabela e fonte regenerável) e §8 |
+
+**O que esta passagem acrescenta ao documento são dois valores derivados, não medidos de novo:**
+`528` (`4,446e-3`, união sem `E-nAvsNE`) e `38` (`3,200e-4`, união restrita a censo `≤ 13`).
+Ambos saem dos mesmos censos congelados, por agregação diferente do **mesmo**
+`alvosPorRotulo` que `analise.js` já exporta; `4.592` e `4.157` já estavam publicados na saída
+congelada (linhas 315 e 253). §5.3 publica o trecho executável que os regenera e a saída dele
+verbatim, para que nenhum dos quatro fique sendo número sem fonte (papel §6).
+
+**O que esta passagem não faz:** não rejulga o veredito `inconclusivo`, que `RC-T-077-r2`
+declara não cair; não promove nada; não reabre a medição. A razão de fundo para não promover
+o achado — `max_exato = 33 = n_real`, limiar inatingível por construção — é **independente**
+desta fração e continua de pé. O defeito 3 é a mesma anatomia que `OP-653` registra sobre a
+condição 4 do bundle.
+
 **Errata de pino: o `sha256` de `outbox/codigo/analise.js` mudou nesta volta, e os dois ficam
 publicados.** O portão `CODIGO_SEM_INTERFACE` de `tarefas.js` (`OP-482`), que **não existia** em
 2026-08-20, recusa a entrega de `outbox/codigo/*.js` sem `module.exports` e sem `main` sob
@@ -250,7 +279,7 @@ o alvo verdadeiro com eles não é informação sobre o alvo verdadeiro.
 Sobra **`E-ordensStab`**, único rótulo estrutural não vazio de `L` que separa a partição 24/5.
 
 **31 dos 104 rótulos são constantes nas 29** e não induzem partição nenhuma. **46 dos 104 não
-separam alvo nenhum dos 118.755** (`saida_analise.txt` **linha 310**, verbatim: *"rotulos que
+separam alvo nenhum dos 118.755** (`saida_analise.txt` **linha 309**, verbatim: *"rotulos que
 nao separam alvo nenhum dos 118755: 46 de 104"*).
 
 **Correção de denominador, aplicada em 2026-09-07 (achado 2 de `RC-T-077`, `menor`), conferida
@@ -362,9 +391,65 @@ pós-medição — não exigência do texto pré-registrado.** Declarado em 2026
   redação anterior a apresentava como *"a regra pré-registrada [...] escrevo com a palavra que
   ela exige"*, o que atribuía ao pré-registro uma estatística que ele não define.
 
-Com essa correção a frase que sustento é: **sobre o `L` reduzido, o rótulo estrutural achado
-NÃO é estrutura** — um em cada 26 subconjuntos de tamanho 5 sorteados das 29 receberia a mesma
-sentença, e a varredura testou 41 rótulos estruturais contra um alvo fixo.
+**Segunda correção, aplicada em 2026-09-07 (devolução formal `000021`, defeito 3;
+`RC-T-077-r2` achado 1, `maior`): o `3,867e-2` agrega a UNIÃO sobre `L` e não distingue
+especificidade.** A união responde *"algum rótulo estrutural separaria este alvo"*. A sentença
+que o achado de fato recebeu é mais forte — *"um rótulo tão específico quanto `E-ordensStab`
+separaria este alvo"* —, e as duas não têm o mesmo denominador. A decomposição, computada dos
+mesmos censos congelados:
+
+| recorte da união (estrato 2, sem os dois injetivos) | alvos | fração | alvo verdadeiro dentro |
+|---|---|---|---|
+| os 41 rótulos, como §8 publicava sozinho | 4.592 | `3,867e-2` | sim |
+| só `E-nAvsNE` | 4.157 | `3,500e-2` | **não** |
+| os 41 **sem** `E-nAvsNE` | 528 | `4,446e-3` | sim |
+| os 21 com censo `≤ 13` (a taxa exata do próprio `E-ordensStab`) | 38 | `3,200e-4` | sim |
+
+`E-nAvsNE` sozinho responde por **90,5 %** da união (`4.157/4.592`) e **não** separa o alvo
+verdadeiro (`saida_analise.txt` linha 253, `E-nAvsNE|2|false|4157|118755|3.500e-2`, terceiro
+campo `false`): ele infla o agregado sem ser comparável ao achado. Removê-lo derruba a união a
+`4,446e-3`; restringir a especificidade a derruba a `3,200e-4`, que é `120,8` vezes mais rara
+que `3,867e-2` (`4.592/38`).
+
+Fonte regenerável dos quatro valores. Não abre arquivo nenhum além do script já congelado:
+agrega de outra forma o **mesmo** `alvosPorRotulo` que `analise.js` (`sha256 8264a0f7…`) já
+exporta, sem remedir nada. Rodar de `research/tarefas/T-077/`, como `node -e "<o bloco>"` ou
+salvando o bloco num arquivo dessa pasta — nos dois casos o `require` relativo resolve para
+`outbox/codigo/analise.js`. Conferido nesta volta pelas duas rotas:
+
+```js
+const A = require("./outbox/codigo/analise.js"), T = 118755;
+const V = A.L.filter((l) => A.alvosPorRotulo.get(l.id).length === T).map((l) => l.id);
+const nv = A.L.filter((l) => l.estrato === 2 && !V.includes(l.id));
+const R = [...A.FAMILIA_B].sort((a, b) => a - b).join(",");
+const c = A.alvosPorRotulo.get("E-ordensStab").length;   // 13
+const U = (s) => { const u = new Set(); for (const l of s) for (const k of A.alvosPorRotulo.get(l.id)) u.add(k); return u; };
+const peq = nv.filter((l) => { const q = A.alvosPorRotulo.get(l.id).length; return q > 0 && q <= c; });
+for (const [n, s] of [["uniao dos " + nv.length, nv], ["so E-nAvsNE", nv.filter((l) => l.id === "E-nAvsNE")],
+                      ["sem E-nAvsNE", nv.filter((l) => l.id !== "E-nAvsNE")], ["censo<=" + c + " (" + peq.length + " rotulos)", peq]]) {
+  const u = U(s);
+  console.log(n + " | " + u.size + " | " + (u.size / T).toExponential(3) + " | alvo verdadeiro: " + u.has(R));
+}
+```
+
+Saída obtida em `node v26.7.0`, verbatim:
+
+```
+uniao dos 41 | 4592 | 3.867e-2 | alvo verdadeiro: true
+so E-nAvsNE | 4157 | 3.500e-2 | alvo verdadeiro: false
+sem E-nAvsNE | 528 | 4.446e-3 | alvo verdadeiro: true
+censo<=13 (21 rotulos) | 38 | 3.200e-4 | alvo verdadeiro: true
+```
+
+Com as duas correções a frase que sustento é: **sobre o `L` reduzido, o rótulo estrutural
+achado NÃO é estrutura pelo agregado que a condição 4 manda comparar** — um em cada 26
+subconjuntos de tamanho 5 sorteados das 29 receberia *algum* separador estrutural —, **mas o
+agregado não mede a especificidade do achado**: um em cada 3.125 (`118.755/38`) receberia um
+separador tão específico quanto `E-ordensStab`, e é este o número comparável. A varredura
+testou 41 rótulos estruturais contra um alvo fixo. O veredito permanece `inconclusivo` — o que
+esta correção derruba é a **perna estatística** da frase, não a conclusão, e nada aqui promove
+o achado: a razão de §5.3 e §8 para não promovê-lo (`max_exato = 33 = n_real`, limiar
+inatingível por construção) é independente desta fração e continua de pé.
 
 **Divergência que declaro em vez de publicar (papel §9.1).** `RC-T-077` achado 3 escreve, ao
 justificar que nada disso muda o veredito, que *"o critério de sucesso do próprio executor (§1,
@@ -497,10 +582,31 @@ podia disparar.
 
 **Não é `passou`.** `passou` significaria que a execução satisfez o critério pré-registrado de
 sucesso, que exigia as três coisas juntas: `n_real ≥ 1`, fração nula pequena, e o rótulo não
-ser função de `T_O`. A terceira elimina os 30 do estrato 1. A primeira elimina `E-rep` e
-`E-perfilLocalCanon`, que separam tudo. Resta `E-ordensStab`, e a segunda condição o barra:
+ser função de `T_O`. A terceira elimina os 30 do estrato 1. A **segunda** também elimina
+`E-rep` e `E-perfilLocalCanon`.
+
+**Corrigido em 2026-09-07 (devolução formal `000021`, defeito 1).** A redação anterior
+atribuía essa eliminação à **primeira** condição, e a saída congelada diz o contrário: os dois
+**separam** o alvo verdadeiro — `saida_analise.txt` linha 251 `E-rep|2|true|118755|118755|1.000e+0`
+e linha 252 `E-perfilLocalCanon|2|true|118755|118755|1.000e+0`, terceiro campo `true` —, logo
+**passam** `n_real ≥ 1` e compõem o próprio `n_real = 33` (linha 144). A tabela de §5.3 já
+imprimia "separa o alvo verdadeiro: **sim**" para ambos, ao lado do texto que dizia o oposto.
+Quem os barra é a **segunda** condição, a fração nula: eles separam **todos** os 118.755 alvos,
+taxa exata `1,000`, o oposto de "pequena". Conferido por conta própria antes de editar, sobre
+os mesmos censos congelados; nenhum número mudou.
+
+Resta `E-ordensStab`, e a segunda condição o barra também:
 **3,87 %** dos alvos sorteados também receberiam um separador estrutural, e a regra
 pré-registrada do bundle manda escrever, com essa palavra, que **não é estrutura**.
+
+**Esse `3,87 %`, porém, não é a estatística comparável ao achado — corrigido em 2026-09-07
+(devolução formal `000021`, defeito 3; `RC-T-077-r2` achado 1, `maior`). A decomposição está
+em §5.3 e é computável dos censos já publicados.** A união sobre os 41 estruturais responde
+*"algum rótulo estrutural separaria este alvo"*; `E-nAvsNE` sozinho responde por **90,5 %**
+dela (4.157 de 4.592) e **não** separa o alvo verdadeiro. Restrita a rótulos tão específicos
+quanto o observado — censo `≤ 13`, a taxa exata do próprio `E-ordensStab` —, a fração é
+**`3,200e-4`**, `120,8` vezes mais rara (`4.592/38`). O veredito segue `inconclusivo`: o que
+cai é a **perna estatística** desta frase, não a conclusão.
 
 **Onde esse "barra" se apoia, corrigido em 2026-09-07 (achado 3 de `RC-T-077`) — leia §5.3
 antes deste parágrafo.** Os **3,87 %** vêm de um `L` reduzido **depois** da medição (41 rótulos
@@ -528,7 +634,7 @@ está, e o que exatamente teria de ser feito diferente:
    enumeração e o estabilizador por conta própria e obteve `divergencias tamanho vs CSV: 0` —,
    mas essa independência é do parecer, não desta entrega, e a palavra tinha de mudar;
 2. mais 39 rótulos estruturais não separam **nenhum dos 2.000 nulos sorteados** (§4, lista da
-   linha 233 da saída); no censo dos 118.755 os mudos são **46 de 104** (linha 310);
+   linha 233 da saída); no censo dos 118.755 os mudos são **46 de 104** (linha 309);
 3. o único candidato estrutural não vazio é o **tipo de estabilizador**, e a única órbita que o
    força a ser tão fino quanto o multiconjunto de ordens de elemento é a **566** (A2). Corrigido
    em 2026-09-07 (achado 1 de `RC-T-077`, `maior`): a 566 é obstrução única **num eixo só**, e

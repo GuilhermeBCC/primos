@@ -221,6 +221,13 @@ function lerOportunidades() {
 // esta funcao so garante que ele nao consiga pular as verificaveis.
 function triar(op, tarefas) {
   const recusas = [];
+  // T-170 / `DEC-006`: esta linha NAO muda, e nao mudar e a decisao. `sem_desfecho` cai aqui
+  // como qualquer estado fora de `aberta`/`aceita`, e e isso que mantem a OP fora do laco de
+  // recriacao (`DEC-006` secao 2): o estado novo nao devolve a oportunidade a fila do
+  // planejador, entao nao depende da guarda de duplicata, que foi medida cega em 29 de 29 casos
+  // (`T-167` secao 6). Deixar `sem_desfecho` entrar aqui reabriria o laco e e o que o criterio
+  // de morte 4 de T-170 proibe. Voltar a OP para a fila e ato explicito de quem a reabrir —
+  // reescrever `estado: aberta` com motivo —, nao consequencia automatica de um rotulo.
   if (op.estado !== "aberta" && op.estado !== "aceita") recusas.push(`estado '${op.estado}' nao e candidato`);
   // Marcada para virar lab: nao cabe numa tarefa, entao o planejador a recusaria de qualquer
   // forma — mas em silencio, e ela ficaria parada. Nomear a recusa e o que a encaminha ao

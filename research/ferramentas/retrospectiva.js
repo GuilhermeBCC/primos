@@ -967,6 +967,14 @@ function medirEncerrados(m, hoje, dir) {
 }
 
 function medirNaoAplicado(oportunidades, root, tarefas, agora) {
+  // T-170 / `DEC-006`: `sem_desfecho` fica FORA de TERMINAIS_OP, e a omissao e declarada. Esta
+  // secao mede "achado marcado que ainda nao foi aplicado"; uma OP `sem_desfecho` e literalmente
+  // um achado que nao foi aplicado — a tarefa dela terminou e nada a resolveu —, entao ela tem
+  // de continuar aparecendo. Trata-la como terminal apagaria da retrospectiva exatamente a
+  // faixa que `DEC-006` criou para tornar visivel. O mesmo raciocinio vale para os dois outros
+  // pares `["encerrada", "recusada"]` deste arquivo (defeitos vivos por classe, e a deduplicacao
+  // de `emitir`): nos tres o par significa "decisao ja tomada", e sobre `sem_desfecho` nao ha
+  // decisao tomada. Nenhum dos tres muda.
   const TERMINAIS_OP = new Set(["encerrada", "recusada"]);
   const TERMINAIS_T = new Set(["concluida", "cancelada", "falhou"]);
   const nascidas = oportunidades.filter((o) => String(o.origem || "").startsWith(MARCA));
@@ -977,7 +985,9 @@ function medirNaoAplicado(oportunidades, root, tarefas, agora) {
   // vez so, e so quando ha item `em_tarefa` para resolver — varrer 100+ tarefas para nada
   // seria custo que a secao nao paga.
   const porOP = new Map();
-  if (paradas.some((o) => o.estado === "em_tarefa")) {
+  // T-170: `sem_desfecho` entra na condicao pelo mesmo motivo que `em_tarefa` — e a faixa em que
+  // NOMEAR a tarefa muda o que o leitor faz a seguir. Sem isto a situacao sairia sem o T-NNN.
+  if (paradas.some((o) => o.estado === "em_tarefa" || o.estado === "sem_desfecho")) {
     for (const t of tarefas) {
       let corpo = "";
       // `resolve` e nao `join`: em teste o root e um diretorio temporario ABSOLUTO, e
@@ -1001,6 +1011,13 @@ function medirNaoAplicado(oportunidades, root, tarefas, agora) {
       situacao = `${t.tarefa} viva em \`${t.status}\``;
     } else if (o.estado === "em_tarefa") {
       situacao = "declara `em_tarefa` e nenhuma tarefa a cita";
+    } else if (o.estado === "sem_desfecho") {
+      // T-170: sem este ramo a OP cairia no padrao "aguarda triagem do planejador", que e falso
+      // duas vezes — ela ja passou pelo planejador e a triagem nao a aceita de volta
+      // (`planejar.js:224` so serve `aberta` e `aceita`). O ato que falta e sobre a propria OP.
+      situacao = t
+        ? `\`sem_desfecho\`: ${t.tarefa} terminou em \`${t.status}\` e nada a resolveu — refazer, encerrar apontando o que resolveu, ou recusar com motivo`
+        : "`sem_desfecho`: a tarefa derivada terminou e nada a resolveu — refazer, encerrar apontando o que resolveu, ou recusar com motivo";
     }
     return { id: o.id, chave, nascida, idade_dias: nascida ? Math.round((agora - Date.parse(nascida)) / DIA) : null, estado: o.estado, situacao };
   });

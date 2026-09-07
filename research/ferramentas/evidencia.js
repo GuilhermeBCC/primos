@@ -27,9 +27,13 @@
 //
 // - não decide se a OP continua CERTA. Digest movido não quer dizer afirmação falsa; quer
 //   dizer afirmação NÃO CONFERIDA. Quem conferiu foi quem escreveu, e o que ele leu mudou;
-// - não inventa um sexto `estado`. `aberta|aceita|em_tarefa|recusada|encerrada` já são cinco,
-//   e um estado guardado envelheceria exatamente como o conteúdo que ele pretende vigiar.
-//   A aferição é CALCULADA na hora, contra o disco, toda vez;
+// - não inventa `estado` de aferição. `aberta|aceita|em_tarefa|sem_desfecho|recusada|encerrada`
+//   são os seis canônicos (o sexto veio de `DEC-006`, por T-170, e é da MÁQUINA DE
+//   OPORTUNIDADES, não desta aferição), e um estado guardado aqui envelheceria exatamente como
+//   o conteúdo que ele pretende vigiar. A aferição é CALCULADA na hora, contra o disco, toda
+//   vez. A frase anterior dizia "não inventa um sexto estado" e contava cinco: era verdadeira
+//   sobre a lista de 2026-08 e virou falsa quando a lista cresceu — o argumento nunca dependeu
+//   do número, e agora não depende mais dele por escrito;
 // - não exige `medido_em` de quem já existe. Retroativo obrigatório já mordeu este
 //   repositório duas vezes — `OP-019` (16 de 18 labs receberam texto vazio, a métrica passou
 //   a contar o vazio, e virou a `T-034` que segue sem executor) e `OP-028`, que descartou o

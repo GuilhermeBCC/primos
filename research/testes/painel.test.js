@@ -532,7 +532,11 @@ test("servidor: /api/oportunidades filtra pelos quatro eixos e pagina", async (t
   const todas = await (await fetch(`${base}/api/oportunidades`)).json();
   assert.equal(todas.total, 2);
   assert.equal(todas.completo, false);
-  assert.deepEqual(todas.ordem, ["aberta", "aceita", "em_tarefa", "recusada", "encerrada"]);
+  // T-170 / `DEC-006`: `sem_desfecho` entra na quarta posicao — logo depois de `em_tarefa`, de
+  // onde a unica aresta para ele sai, e antes das duas que fecham o item. Esta linha e a QUINTA
+  // superficie da lista de estados, e ficou fora dos "4 pontos" que `DEC-006` secao 4 contou
+  // porque aquela varredura nao incluiu `research/testes` nas raizes.
+  assert.deepEqual(todas.ordem, ["aberta", "aceita", "em_tarefa", "sem_desfecho", "recusada", "encerrada"]);
 
   assert.equal((await (await fetch(`${base}/api/oportunidades?estado=aberta`)).json()).total, 1);
   assert.equal((await (await fetch(`${base}/api/oportunidades?tipo=pesquisa`)).json()).total, 1);

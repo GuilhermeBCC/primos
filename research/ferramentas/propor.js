@@ -200,7 +200,11 @@ function recusasCondicionaisSuperadas(tarefasRoot) {
       const estado = estadoDaOportunidade(raiz, gate);
       // Gate ausente e estado desconhecido, nao gate superado. So um estado terminal
       // declarado autoriza recolocar a decisao na fila.
-      if (!estado || estado === "aberta" || estado === "aceita" || estado === "em_tarefa") continue;
+      // T-170: `sem_desfecho` entra na lista dos que NAO liberam. O gate era uma oportunidade,
+      // e uma OP `sem_desfecho` e uma OP que nada resolveu — o gate nao foi superado, so a
+      // tarefa dele acabou. Herdar por omissao aqui recolocaria propostas na fila com o
+      // obstaculo intacto, que e a forma que este estado existe para nao ter.
+      if (!estado || estado === "aberta" || estado === "aceita" || estado === "em_tarefa" || estado === "sem_desfecho") continue;
       achadas.push({ tarefa: nome, n, titulo, motivo, gate, estado_gate: estado, arquivo });
     }
   }

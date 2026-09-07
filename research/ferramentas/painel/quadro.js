@@ -68,7 +68,17 @@ const ORDEM_TAREFA = [...VIVOS, ...LATERAIS, ...TERMINAIS];
 // Ordem de leitura, nao alfabetica: e a fila da esquerda para a direita. `aceita` existe no
 // schema de `oportunidades.js` e tem zero ocorrencia hoje; fica na lista para nao sumir a
 // coluna no dia em que a primeira aparecer.
-const ORDEM_OPORTUNIDADE = ["aberta", "aceita", "em_tarefa", "recusada", "encerrada"];
+//
+// POSICAO DE `sem_desfecho`, DECIDIDA E NAO HERDADA (T-170, `DEC-006`): quarta, logo depois de
+// `em_tarefa` e antes de `recusada`/`encerrada`. Duas razoes, e as duas saem da regra que a
+// lista ja segue:
+//   1. a ordem e a FILA, e a fila segue a aresta — `sem_desfecho` so e alcancavel a partir de
+//      `em_tarefa`, entao le-la logo a direita dela mostra o caminho que o item percorreu;
+//   2. a metade esquerda desta lista e "ainda espera alguem" e a direita e "a decisao ja foi
+//      tomada". Uma OP `sem_desfecho` NAO teve decisao nenhuma tomada sobre ela — nada a
+//      resolveu, ninguem a recusou. Por-la depois de `encerrada` a leria como desfecho, que e
+//      exatamente a afirmacao que `DEC-006` recusou ao descartar `encerrada`.
+const ORDEM_OPORTUNIDADE = ["aberta", "aceita", "em_tarefa", "sem_desfecho", "recusada", "encerrada"];
 const ORDEM_LAB = ["aberta", "em_curso", "suspensa", "encerrada"];
 const ORDEM_ZELADORIA = ["aberta", "promovida", "resolvida"];
 const ORDEM_SEVERIDADE = ["bloqueante", "maior", "menor"];

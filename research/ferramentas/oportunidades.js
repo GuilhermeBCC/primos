@@ -44,7 +44,17 @@ const CLASSES_DEFEITO = new Set([
   "passivo-cientifico",
   "nao-classificada",
 ]);
-const STATES = new Set(["aberta", "aceita", "em_tarefa", "recusada", "encerrada"]);
+// `sem_desfecho` e o sexto estado, instalado por `DEC-006` (T-170): a oportunidade cuja tarefa
+// derivada chegou a estado terminal SEM resolve-la. Ele afirma duas coisas e nenhuma a mais —
+// nada resolveu a oportunidade, e nao ha tarefa a caminho nem em curso. Nao afirma que a
+// oportunidade esta errada, morta ou recusada: por isso nao e `encerrada` (que exige apontar o
+// artefato que a resolveu, schema linha 47) nem `recusada` (que e decisao do planejador).
+//
+// O IDENTIFICADOR E PROPOSTA, e isto esta escrito aqui de proposito. `DEC-006` secao 3 decidiu
+// a FORMA — um estado novo, fora dos cinco — e nao o nome; o "ex." de "ex. `sem_desfecho`" e
+// literal. Quem sela e o dono (`protocolos/escalada-ao-dono.md` secao 1, item 1). Se ele selar
+// outro nome, a troca e literal e esta contada em `research/tarefas/T-170/outbox/resultado.md`.
+const STATES = new Set(["aberta", "aceita", "em_tarefa", "sem_desfecho", "recusada", "encerrada"]);
 const LOCK_RETRIES = 50;
 const LOCK_WAIT_MS = 40;
 
@@ -258,6 +268,11 @@ function renderQueue() {
     "",
     ...section("Aguardando triagem do planejador", byState("aberta")),
     ...section("Aceitas", [...byState("aceita"), ...byState("em_tarefa")]),
+    // T-170: sem esta secao a projecao ENGOLIRIA o estado novo. `section` so imprime o que
+    // recebe, e a fila e o unico lugar onde as oportunidades aparecem juntas — uma faixa sem
+    // secao seria invisivel exatamente como as 25 orfas que `DEC-006` mediu, que e o defeito
+    // que este estado existe para acabar.
+    ...section("Sem desfecho (a tarefa terminou e nada as resolveu)", byState("sem_desfecho")),
     ...section("Recusadas", byState("recusada")),
     ...section("Encerradas", byState("encerrada")),
   ].join("\n");
@@ -277,7 +292,12 @@ function writeQueue(output = path.join(projectRoot(), "research", "projecoes", "
 // e este". Quem grava sem reler carimba, e o carimbo custa mais caro que a OP velha — a OP
 // velha ao menos se denuncia pela data.
 function aferirFila({ estados, somenteMovidas } = {}) {
-  const alvos = new Set(estados || ["aberta", "aceita", "em_tarefa"]);
+  // T-170: `sem_desfecho` entra no conjunto padrao. A afericao pergunta "o que esta OP mediu
+  // continua no disco de hoje?", e para uma OP que nada resolveu a resposta importa MAIS, nao
+  // menos: e dela que sai a decisao de refazer, encerrar ou recusar. Deixa-la fora repetiria a
+  // invisibilidade que `DEC-006` mede. `recusada` e `encerrada` seguem fora — nelas a decisao
+  // ja foi tomada e reler nao muda nada.
+  const alvos = new Set(estados || ["aberta", "aceita", "em_tarefa", "sem_desfecho"]);
   const linhas = [];
   for (const item of listOpportunities()) {
     const meta = item.metadata;
@@ -372,6 +392,90 @@ function encerrarOportunidade(id, { motivo, papel, mesmoComParecer, raiz = proje
     console.error("[OPORTUNIDADES] historico nao registrado para " + id + ": " + error.message);
   }
   return { id, arquivo: path.relative(raiz, arquivo).split(path.sep).join("/"), alvo, pareceres: pareceres.map((p) => p.id) };
+}
+
+// A SAIDA QUE A MAQUINA NAO TINHA (T-170, implementando `DEC-006`).
+//
+// `em_tarefa` tinha entrada automatica (`planejar.marcarEmTarefa`) e nenhuma saida: quando a
+// tarefa derivada chegava a estado terminal, nada movia a oportunidade, e o rotulo passava a
+// mentir para a triagem seguinte. Medido em `T-167`: 25 oportunidades assim, 24 com tarefa
+// `concluida`. Esta funcao e a saida, e e ATO COM RASTRO no molde de `encerrarOportunidade` —
+// front matter e linha de historico no MESMO ato. Editar o documento a mao produziria de novo
+// o estado sem rastro que e o defeito, e nao o conserto dele.
+//
+// `--tarefa` e obrigatorio e nao e adorno. O vinculo OP->tarefa nao existe em campo: `T-167`
+// mediu a regex do gerador alcancando 20 de 29 pares, e inventar um vinculo foi exatamente o
+// erro do caminho D (dossie secao 4.1). Entao quem move DECLARA o par, e a ferramenta confere
+// a metade que ela consegue conferir — que a tarefa existe e em que estado esta.
+//
+// SO `concluida` PASSA, e a restricao e norma escrita e nao conservadorismo meu: `DEC-006`
+// respondeu a faixa `concluida` (24 das 25 orfas) e deixou `falhou` e `cancelada`
+// EXPLICITAMENTE em aberto (secao 6b), porque as tres afirmam coisas diferentes — e dentro de
+// `falhou` a propria maquina ja distingue duas subfaixas (`FALHA_SEM_RASTRO`, `tarefas.js`
+// linhas 1215 e 1217): falha pelo criterio de morte e resultado; falha com oportunidade nova e
+// achado que voltou para a fila, e ali a OP de origem quase certamente NAO deve fechar.
+// Estender por analogia seria norma nova, e norma e do dono. A recusa abaixo NOMEIA isso em vez
+// de deixar a extensao acontecer em silencio.
+//
+// E a aresta e `em_tarefa -> sem_desfecho`, e so ela. Nao ha volta para `aceita` nem `aberta`:
+// `DEC-006` secao 5 as barra enquanto a guarda de duplicata de `planejar.triar` estiver cega —
+// medida cega em 29 de 29 casos —, e devolver a OP a fila por aqui reabriria o laco de
+// recriacao que este estado existe para evitar.
+function marcarSemDesfecho(id, { motivo, tarefa, papel, raiz = projectRoot() } = {}) {
+  if (!new RegExp("^OP-\\d{3,}$").test(String(id || ""))) throw new Error("--id obrigatorio no formato OP-NNN");
+  if (!new RegExp("^T-\\d{3,}$").test(String(tarefa || ""))) {
+    throw new Error("--tarefa obrigatoria no formato T-NNN: o vinculo OP->tarefa nao existe em campo e quem move o declara");
+  }
+  if (!motivo || String(motivo).trim().length < 20) throw new Error("--motivo obrigatorio, minimo 20 caracteres");
+
+  // require tardio, pelo mesmo motivo de `pareceresBloqueantesDaOrigem`: `tarefas.js` nao
+  // depende deste modulo, e carregar em cima ligaria dois modulos que so se encontram aqui.
+  // A leitura e do ESTADO REDUZIDO da cadeia de eventos, nao da projecao `estado_operacional`:
+  // a projecao e derivada, e conferir o par contra o derivado seria conferir contra a copia.
+  const { readTask } = require("./tarefas");
+  const raizTarefas = path.join(raiz, "research", "tarefas");
+  let estadoTarefa = null;
+  try {
+    estadoTarefa = readTask(raizTarefas, tarefa).state.status;
+  } catch (error) {
+    throw new Error(`tarefa ${tarefa} nao legivel em ${path.relative(raiz, raizTarefas).split(path.sep).join("/")}: ${error.message}`);
+  }
+  if (estadoTarefa !== "concluida") {
+    throw new Error([
+      `${tarefa} esta '${estadoTarefa}', e este comando so trata '${"concluida"}'.`,
+      "DEC-006 secao 6b respondeu a faixa 'concluida' e deixou 'falhou' e 'cancelada' em aberto:",
+      "falha pelo criterio de morte e resultado, falha com oportunidade nova e achado que voltou",
+      "para a fila (FALHA_SEM_RASTRO, tarefas.js 1215/1217), e 'cancelada' nao respondeu nada.",
+      "Estender o mesmo estado a essas duas por analogia e norma nova, e norma e do dono:",
+      "escale em vez de forcar aqui.",
+    ].join(" "));
+  }
+
+  const dir = path.join(raiz, "research", "oportunidades");
+  const nome = fs.readdirSync(dir).find((a) => a.startsWith(id + "-") && a.endsWith(".md") && !a.endsWith(".log.md"));
+  if (!nome) throw new Error("oportunidade nao encontrada: " + id);
+  const arquivo = path.join(dir, nome);
+  const record = parseMarkdownFile(arquivo).metadata || {};
+  const anterior = String(record.estado || "");
+  if (anterior !== "em_tarefa") {
+    throw new Error(`${id} esta '${anterior || "sem estado"}': a unica aresta para 'sem_desfecho' sai de 'em_tarefa'`);
+  }
+
+  let texto = fs.readFileSync(arquivo, "utf8");
+  texto = texto.replace(new RegExp("^estado:\\s*.+$", "m"), "estado: sem_desfecho")
+    .replace(new RegExp("^atualizado_em:\\s*.+$", "m"), "atualizado_em: " + dataLocal());
+  fs.writeFileSync(arquivo, texto, "utf8");
+  try {
+    appendHistory(arquivo, {
+      motivo: `${tarefa} chegou a 'concluida' sem resolver ${id}: ${String(motivo).trim()}`,
+      papel: papel || "sistema",
+      origem: "oportunidades.js sem-desfecho",
+      tipo: "reclassificacao",
+    });
+  } catch (error) {
+    console.error("[OPORTUNIDADES] historico nao registrado para " + id + ": " + error.message);
+  }
+  return { id, arquivo: path.relative(raiz, arquivo).split(path.sep).join("/"), tarefa, estado_anterior: anterior, estado: "sem_desfecho" };
 }
 
 // A fila de oportunidades e SO CIENCIA (regra do dono, 2026-08-26). Ferramenta do proprio
@@ -512,6 +616,17 @@ function main(argv) {
     console.log(r.id + " -> encerrada" + (r.pareceres.length ? " (por cima de " + r.pareceres.join(", ") + ")" : ""));
     return 0;
   }
+
+  if (command === "sem-desfecho") {
+    const r = marcarSemDesfecho(options.id !== "true" ? options.id : null, {
+      motivo: options.motivo !== "true" ? options.motivo : null,
+      tarefa: options.tarefa !== "true" ? options.tarefa : null,
+      papel: options.papel !== "true" ? options.papel : null,
+    });
+    console.log(`${r.id}: ${r.estado_anterior} -> ${r.estado} (${r.tarefa} concluida sem resolver)`);
+    console.log(`historico escrito no mesmo ato em ${r.arquivo.replace(/\.md$/, ".log.md")}`);
+    return 0;
+  }
   if (command === "listar") {
     // Os dois filtros existem porque a ordem do despertar passou a citar este comando: ela
     // cabe 12 oportunidades e diz quantas ficaram de fora, e "veja o resto" so vale se o
@@ -530,7 +645,10 @@ function main(argv) {
     return 0;
   }
 
-  console.log("uso: oportunidades.js <criar|fila|listar|encerrar|aferir|gravar-medicao> [--titulo T] [--tipo pesquisa|defeito|registro] [--origem O] [--destino tarefa|lab] [--papel-alvo P] [--estado aberta|em_tarefa|encerrada] [--id OP-NNN] [--motivo M] [--mesmo-com-parecer true]");
+  // A enumeracao aqui e PROSA, e prosa nao aparece na varredura literal da lista de estados —
+  // foi por isso que ela ficou fora dos "4 pontos" de `DEC-006` secao 4 e entrou pelo
+  // inventario de T-170. `sem_desfecho` entra na lista de `--estado` junto com as outras.
+  console.log("uso: oportunidades.js <criar|fila|listar|encerrar|sem-desfecho|aferir|gravar-medicao> [--titulo T] [--tipo pesquisa|defeito|registro] [--origem O] [--destino tarefa|lab] [--papel-alvo P] [--estado aberta|aceita|em_tarefa|sem_desfecho|recusada|encerrada] [--id OP-NNN] [--tarefa T-NNN] [--motivo M] [--mesmo-com-parecer true]");
   return 1;
 }
 
@@ -543,4 +661,4 @@ if (require.main === module) {
   }
 }
 
-module.exports = { rotaDoTitulo, encerrarOportunidade, pareceresBloqueantesDaOrigem, CLASSES_DEFEITO, STATES, TYPES, aferirFila, createOpportunity, gravarMedicao, listOpportunities, main, renderQueue, reserveId, writeQueue };
+module.exports = { rotaDoTitulo, encerrarOportunidade, marcarSemDesfecho, pareceresBloqueantesDaOrigem, CLASSES_DEFEITO, STATES, TYPES, aferirFila, createOpportunity, gravarMedicao, listOpportunities, main, renderQueue, reserveId, writeQueue };

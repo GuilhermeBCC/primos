@@ -5988,3 +5988,141 @@ test("OP-268/Z-021/OP-514: telemetria conta somente a visita corrente e nao bloq
   assert.deepEqual(r.ordem.tentativas_sem_progresso, ["ator-a", "ator-b"]);
   assert.ok(!r.recusadas.some((x) => x.id === "T-810"));
 });
+
+// ---------------------------------------------------------------------------------------
+// T-170, implementando `DEC-006`: `sem_desfecho` — a saida que a maquina de oportunidades nao
+// tinha. `em_tarefa` tinha entrada automatica (`planejar.marcarEmTarefa`) e nenhuma saida, e
+// `T-167` mediu 25 oportunidades presas assim, 24 com tarefa `concluida`.
+//
+// ESTE TESTE REPROVA NA ARVORE SEM O CONSERTO, e reprova por COMPORTAMENTO e nao por simbolo
+// ausente. As duas asercoes que caem antes do conserto:
+//
+//   (b) `validar.js` recusa `estado: sem_desfecho` com "estado de oportunidade invalido" — o
+//       documento nao existe para o validador;
+//   (c) `despertar.js` descreve a tarefa bloqueada por essa OP com "nao foi localizada em
+//       research/oportunidades", frase FALSA: o arquivo esta la e acabou de ser lido. E o ramo
+//       vizinho, o de `aceita`/`em_tarefa`, diria "tem tarefa a caminho ou em curso", que e
+//       falsa de outro jeito — o rotulo AFIRMA que a tarefa terminou.
+//
+// As demais travam o que o conserto nao pode quebrar: a OP no estado novo continua fora da
+// triagem (senao o laco de recriacao de `DEC-006` secao 2 reabre) e continua sendo bloqueio VIVO.
+test("DEC-006/T-170: sem_desfecho e canonico, fica fora da triagem, prende bloqueio e nao e descrito como tarefa a caminho", async (t) => {
+  const ESTADO = "sem_desfecho";
+  const { STATES: ESTADOS_OP, marcarSemDesfecho } = require("../ferramentas/oportunidades.js");
+  const { validateResearch } = require("../ferramentas/validar.js");
+  const { ORDEM_OPORTUNIDADE } = require("../ferramentas/painel/quadro.js");
+
+  // (a) canonico nas listas de codigo, e na POSICAO decidida: depois de `em_tarefa`, de onde a
+  // aresta sai, e antes das duas que fecham o item.
+  assert.ok(ESTADOS_OP.has(ESTADO), `'${ESTADO}' tem de ser estado canonico em oportunidades.js`);
+  assert.deepEqual(ORDEM_OPORTUNIDADE, ["aberta", "aceita", "em_tarefa", ESTADO, "recusada", "encerrada"]);
+  // A faixa do painel e `lateral` e nao `neutro`: `neutro` e o que a folha chama de "sem estado
+  // conhecido", e este estado e conhecido. Lido da fonte porque `publico/` e IIFE de navegador.
+  const formato = fs.readFileSync(path.join(PROJECT_ROOT, "research", "ferramentas", "painel", "publico", "formato.js"), "utf8");
+  assert.match(formato, new RegExp(`${ESTADO}:\\s*"lateral"`), "o painel tem de pintar o estado novo, e nao cair em 'neutro'");
+
+  // (b) o validador aceita o documento — e continua exigindo a tarefa que terminou sem resolver.
+  const raizV = temporaryRoot(t);
+  const opsV = path.join(raizV, "research", "oportunidades");
+  fs.mkdirSync(opsV, { recursive: true });
+  const documento = (corpo) => [
+    "---", "id: OP-902", "tipo_documento: investigacao.oportunidade", "estado_documental: ativo",
+    "autoria: Guilherme Farias Lima", "tipo: defeito", `estado: ${ESTADO}`, "origem: fixture de T-170",
+    "criado_em: 2026-09-07", "atualizado_em: 2026-09-07", "---", "", "# OP-902 — fixture", "", corpo, "",
+  ].join("\n");
+  const arquivoV = path.join(opsV, "OP-902-fixture.md");
+  // So as queixas sobre o ESTADO. A raiz temporaria nao tem `.log.md` companheiro nem
+  // `RESERVAS.jsonl`, e essas duas queixas aparecem identicas antes e depois do conserto —
+  // incluir o que nao muda dos dois lados diluiria a asercao que importa.
+  const problemas = (corpo) => {
+    fs.writeFileSync(arquivoV, documento(corpo));
+    return validateResearch(raizV).issues
+      .filter((i) => /OP-902/.test(i) && /estado de oportunidade invalido|exige nomear a tarefa/.test(i));
+  };
+  assert.deepEqual(
+    problemas("Encaminhada para T-902, que terminou sem resolver isto."), [],
+    `'${ESTADO}' com a tarefa nomeada tem de passar no validador`,
+  );
+  assert.ok(
+    problemas("Nada aqui nomeia tarefa alguma.").some((i) => /exige nomear a tarefa/.test(i)),
+    "rotulo sem referente e o mesmo defeito de 'em_tarefa' sem tarefa: o validador tem de pegar",
+  );
+
+  // (d) a triagem NAO aceita a OP de volta, e isso vale dos dois lados do conserto: e a porta
+  // que mantem o laco de recriacao fechado sem depender da guarda de duplicata, medida cega em
+  // 29 de 29 casos por `T-167`.
+  const candidata = { id: "OP-902", estado: ESTADO, oportunidade: "enunciado", morte: "criterio", tipo: "defeito" };
+  assert.ok(triar(candidata, []).some((m) => /nao e candidato/.test(m)), "sem_desfecho nao pode voltar a fila do planejador");
+
+  // (c) o despertar: bloqueio VIVO, e a frase que o explica nao afirma tarefa a caminho nem
+  // que a oportunidade nao foi localizada.
+  const raizD = temporaryRoot(t), rootD = path.join(raizD, "research", "tarefas");
+  const opsD = path.join(raizD, "research", "oportunidades");
+  fs.mkdirSync(opsD, { recursive: true });
+  escreverOportunidade(opsD, "OP-9021", ESTADO);
+  await bloquearParaTeste(rootD, "T-902", "montador-902", "OP-9021", "2026-09-07T10:00:00.000Z");
+  const r = await despertar({ root: rootD, ator: "diretor-902" });
+  assert.equal(r.ordem.tarefa, "T-902");
+  assert.equal(r.ordem.estado_da_oportunidade, ESTADO);
+  assert.equal(r.ordem.bloqueio_caiu, false, "nada resolveu a OP, entao a causa do bloqueio nao caiu");
+  assert.doesNotMatch(r.ordem.porque, /nao foi localizada em research\/oportunidades/,
+    `a OP esta no disco e foi lida: dizer o contrario e afirmacao falsa (${r.ordem.porque})`);
+  assert.doesNotMatch(r.ordem.porque, /tem tarefa a caminho ou em curso/,
+    `o rotulo afirma que a tarefa terminou: dizer que ela esta a caminho e afirmacao falsa (${r.ordem.porque})`);
+  assert.match(r.ordem.porque, /NADA a resolveu/);
+
+  // (e) a entrada no estado e ATO COM RASTRO, no molde de `encerrar`: front matter e historico
+  // no mesmo ato. E so a partir de `em_tarefa`, e so com tarefa `concluida` — a faixa
+  // `falhou`/`cancelada` e decisao aberta (`DEC-006` secao 6b) e o comando a NOMEIA em vez de
+  // estende-la por analogia em silencio.
+  const raizA = temporaryRoot(t);
+  const rootA = path.join(raizA, "research", "tarefas");
+  const opsA = path.join(raizA, "research", "oportunidades");
+  fs.mkdirSync(opsA, { recursive: true });
+  fs.mkdirSync(rootA, { recursive: true });
+  const arquivoA = path.join(opsA, "OP-903-fixture.md");
+  fs.writeFileSync(arquivoA, [
+    "---", "id: OP-903", "tipo_documento: investigacao.oportunidade", "estado_documental: ativo",
+    "autoria: Guilherme Farias Lima", "tipo: defeito", "estado: em_tarefa", "origem: fixture de T-170",
+    "criado_em: 2026-09-07", "atualizado_em: 2026-09-07", "---", "", "# OP-903 — fixture", "",
+    "## Decisao", "", "Aceita pelo planejador em 2026-09-07. Encaminhada para T-903.", "",
+  ].join("\n"));
+  createHistory(arquivoA, { motivo: "fixture criada pelo proprio caso de teste", papel: "arquiteto", origem: "operacao.test.js", data: "2026-09-07", root: raizA });
+
+  // T-904 e cancelada: a faixa que DEC-006 secao 6b deixou em aberto. O comando recusa e diz por que.
+  await createTask(rootA, { id: "T-904", title: "cancelada", role: "agente-cientifico", objective: "x", instructions: "x", morte: "x" });
+  await transitionTask(rootA, "T-904", "cancelada", { ator: "ator-904", reason: "fixture: faixa cancelada" });
+  assert.throws(
+    () => marcarSemDesfecho("OP-903", { motivo: "a tarefa foi cancelada e nada resolveu isto", tarefa: "T-904", raiz: raizA }),
+    /so trata 'concluida'|em aberto|norma nova/,
+    "estender a 'cancelada' por analogia e norma nova, e a ferramenta tem de recusar dizendo isso",
+  );
+  assert.match(fs.readFileSync(arquivoA, "utf8"), /^estado: em_tarefa$/m, "recusa nao pode escrever no documento");
+
+  // T-903 percorre o rito ate `concluida`; so entao o ato passa.
+  await entregar(rootA, "T-903", "tarefa que terminou sem resolver OP-903", "agente-a");
+  await transitionTask(rootA, "T-903", "em_revisao", { reason: "merito", ator: "agente-b" });
+  escreverParecer(path.join(raizA, "research"), "T-903");
+  await transitionTask(rootA, "T-903", "em_conformidade", { reason: "merito julgado", ator: "agente-b" });
+  await transitionTask(rootA, "T-903", "concluida", { reason: "conformidade atestada", ator: "agente-c" });
+
+  const antes = sha256(fs.readFileSync(arquivoA));
+  const movida = marcarSemDesfecho("OP-903", {
+    motivo: "T-903 respondeu a pergunta que tinha, e a pergunta nao era esta",
+    tarefa: "T-903", papel: "revisor-integrador", raiz: raizA,
+  });
+  assert.equal(movida.estado_anterior, "em_tarefa");
+  assert.equal(movida.estado, ESTADO);
+  assert.notEqual(sha256(fs.readFileSync(arquivoA)), antes, "o documento tem de mudar: era isso que nao acontecia");
+  assert.match(fs.readFileSync(arquivoA, "utf8"), new RegExp(`^estado: ${ESTADO}$`, "m"));
+  const historia = fs.readFileSync(`${arquivoA.slice(0, -3)}.log.md`, "utf8");
+  assert.match(historia, /T-903/, "o rastro nomeia a tarefa: estado sem rastro e o defeito, nao o conserto");
+  assert.match(historia, /sem-desfecho/);
+
+  // A aresta e uma so: de `em_tarefa`. Repetir o ato na OP ja movida e recusado, e a volta para
+  // `aceita`/`aberta` nao existe aqui — `DEC-006` secao 5 a barra enquanto a guarda estiver cega.
+  assert.throws(
+    () => marcarSemDesfecho("OP-903", { motivo: "tentativa de mover de novo, ja fora de em_tarefa", tarefa: "T-903", raiz: raizA }),
+    /unica aresta para 'sem_desfecho' sai de 'em_tarefa'/,
+  );
+});

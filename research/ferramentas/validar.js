@@ -249,7 +249,9 @@ const HISTORY_CHANGE_TYPES = new Set([
   "criacao", "correcao", "extensao", "reclassificacao", "retratacao", "consolidacao", "migracao", "remocao",
 ]);
 const OPPORTUNITY_TYPES = new Set(["pesquisa", "defeito", "registro"]);
-const OPPORTUNITY_STATES = new Set(["aberta", "aceita", "em_tarefa", "recusada", "encerrada"]);
+// `sem_desfecho` (DEC-006, instalado por T-170): a tarefa derivada terminou e nada resolveu a
+// oportunidade. Fica na ordem entre `em_tarefa`, de onde vem, e as duas que fecham o item.
+const OPPORTUNITY_STATES = new Set(["aberta", "aceita", "em_tarefa", "sem_desfecho", "recusada", "encerrada"]);
 
 function shortDigest(filePath) {
   return crypto.createHash("sha256").update(fs.readFileSync(filePath)).digest("hex").slice(0, 12);
@@ -294,6 +296,17 @@ function validateOpportunity(metadata, body, file, projectRoot, issues) {
   }
   if (metadata.estado === "recusada" && (sectionBody(body, "Decis[aã]o") || "").length < 20) {
     issues.push(`${label}: estado 'recusada' exige motivo escrito em '## Decisao'`);
+  }
+  // Simetrico ao par que ja existia: `recusada` aponta o motivo, `encerrada` aponta o artefato
+  // que a resolveu (schema linha 47), e `sem_desfecho` aponta a TAREFA que terminou sem
+  // resolver. Sem essa exigencia o rotulo seria uma afirmacao sem referente — que e o mesmo
+  // defeito de `em_tarefa` sem tarefa, medido em 25 documentos por T-167. O `.log.md`
+  // companheiro tambem serve porque `marcarSemDesfecho` escreve la o par OP/tarefa no mesmo
+  // ato: exigir o corpo seria exigir edicao a mao, que e o que este estado veio abolir.
+  if (metadata.estado === "sem_desfecho") {
+    const historia = `${file.slice(0, -3)}${HISTORY_SUFFIX}`;
+    const cita = /\bT-\d{2,}\b/.test(body) || (fs.existsSync(historia) && /\bT-\d{2,}\b/.test(fs.readFileSync(historia, "utf8")));
+    if (!cita) issues.push(`${label}: estado 'sem_desfecho' exige nomear a tarefa (T-NNN) que terminou sem resolver, no corpo ou no historico`);
   }
   if (metadata.tipo === "pesquisa" && sectionBody(body, "Crit[eé]rio de morte") === null) {
     issues.push(`${label}: tipo 'pesquisa' exige a secao '## Criterio de morte'`);

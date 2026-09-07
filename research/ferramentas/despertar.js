@@ -573,12 +573,21 @@ function congelamentoPesquisaAtivo(tarefasRoot) {
 // oportunidade que JA estava `encerrada`, e o degrau das bloqueadas servia `bloqueadas[0]`
 // — a primeira por ordem de diretorio, sempre a mesma — com um `porque` generico que nao
 // dizia se a causa ainda existia. O bloqueio caiu quando a OP que o justificou fechou
-// (`encerrada`) ou foi rejeitada (`recusada`); `aberta`, `aceita` e `em_tarefa` ainda
-// prendem, mesmo que so a primeira seja barrada pelo portao BLOQUEIO_AINDA_ABERTO de
+// (`encerrada`) ou foi rejeitada (`recusada`); `aberta`, `aceita`, `em_tarefa` e `sem_desfecho`
+// ainda prendem, mesmo que so a primeira seja barrada pelo portao BLOQUEIO_AINDA_ABERTO de
 // `tarefas.js` (OP-418). A leitura do estado e a de `oportunidadeDoUltimoBloqueio`, que
 // `tarefas.js` ja exporta; a raiz e resolvida contra PROJECT_ROOT, a MESMA convencao de
 // `congelamentoPesquisaAtivo` logo acima, para que o degrau nao tenha duas ideias de onde
 // fica `research/oportunidades`.
+//
+// T-170 / `DEC-006`: `sem_desfecho` fica FORA deste conjunto, e a omissao aqui e decisao
+// escrita, nao heranca. O conjunto responde "a causa do bloqueio caiu?", e uma OP
+// `sem_desfecho` e, por definicao do rotulo, uma OP que NADA resolveu — a tarefa dela terminou
+// e o problema continua de pe. Declarar o bloqueio caido por causa dela mandaria a tarefa
+// reabrir para reencontrar o mesmo obstaculo, que e o defeito que `Z-036` (linhas abaixo)
+// consertou para `aceita` e `em_tarefa`. O que MUDA em relacao a `em_tarefa` nao e a dureza do
+// bloqueio: e a frase que o explica, em `porqueDaBloqueada` — la "tem tarefa a caminho ou em
+// curso" seria falsa, e este estado ganha ramo proprio.
 const ESTADOS_DE_BLOQUEIO_CAIDO = new Set(["encerrada", "recusada"]);
 // Z-035 (achado maior de RC-T-146): `caiu` olhava so a ULTIMA oportunidade, e o portao
 // BLOQUEIO_AINDA_ABERTO de tarefas.js olha TODAS as causas de bloqueio da tarefa. Uma tarefa
@@ -659,6 +668,13 @@ function porqueDaBloqueada(causa) {
   if (causa.caiu) return `${op} esta ${causa.estado}: o bloqueio caiu. Reabrir com 'tarefas.js transition --status contexto_pendente --ator <voce> --reason <o que mudou>' (o portao BLOQUEIO_AINDA_ABERTO nao barra OP fechada), ou cancelar/decompor se a premissa mudou`;
   if (causa.estado === "aberta") return `${op} segue aberta: decompor ou reescopar; sair para contexto_pendente exige --superar-bloqueio true com --ator e --reason (portao BLOQUEIO_AINDA_ABERTO de OP-418)`;
   if (causa.estado === "aceita" || causa.estado === "em_tarefa") return `${op} segue ${causa.estado} (tem tarefa a caminho ou em curso): a causa ainda nao caiu. Decompor ou reescopar; o portao BLOQUEIO_AINDA_ABERTO so barra OP 'aberta', entao a saida para contexto_pendente nao exige --superar-bloqueio, mas reabrir agora reencontra o mesmo obstaculo`;
+  // T-170: ramo proprio, e a razao e uma frase falsa. Sem ele, `sem_desfecho` caia no `return`
+  // final e a ordem dizia "nao foi localizada em research/oportunidades" — a OP esta la e foi
+  // lida. Reusar o ramo de `aceita`/`em_tarefa` seria pior ainda: diria "tem tarefa a caminho
+  // ou em curso" sobre a oportunidade cujo rotulo AFIRMA que a tarefa terminou e nada resolveu.
+  // O bloqueio continua vivo (o estado esta fora de ESTADOS_DE_BLOQUEIO_CAIDO, de proposito) e
+  // o que muda e o ato que falta: nao ha ninguem trabalhando nisto para esperar.
+  if (causa.estado === "sem_desfecho") return `${op} esta sem_desfecho: a tarefa derivada dela ja terminou e NADA a resolveu, entao a causa deste bloqueio continua de pe e nao ha tarefa a caminho para esperar. O portao BLOQUEIO_AINDA_ABERTO so barra OP 'aberta', entao a saida para contexto_pendente nao exige --superar-bloqueio — mas reabrir sem tratar ${op} reencontra o mesmo obstaculo. O ato que falta e sobre ${op}: refazer (triar de novo com estado 'aberta'), encerrar apontando o que a resolveu, ou recusar com motivo`;
   return `${op} nao foi localizada em research/oportunidades (estado ${causa.estado === null ? "desconhecido" : `'${causa.estado}'`}): trate como bloqueio vigente — decompor ou reescopar; se a OP existir e estiver aberta, sair exige --superar-bloqueio true`;
 }
 

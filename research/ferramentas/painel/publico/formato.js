@@ -98,8 +98,14 @@
     // saida ruim
     falhou: "ruim", bloqueante: "ruim", retratado: "ruim",
     // lateral / parado
+    //
+    // `sem_desfecho` (DEC-006, T-170) e lateral e nao "fila": o item saiu da fila — a triagem
+    // do planejador recusa tudo que nao e `aberta` nem `aceita` — e o que vem depois e decisao
+    // de alguem (refazer, encerrar, recusar). E nao e "bom": `encerrada` e verde porque algo a
+    // resolveu, e aqui nada resolveu. Sem esta linha o estado cairia em `neutro`, que a folha
+    // chama de "sem estado conhecido" — e ele e conhecido.
     bloqueada: "lateral", devolvida: "lateral", suspensa: "lateral", recusada: "lateral",
-    cancelada: "lateral", maior: "lateral",
+    sem_desfecho: "lateral", cancelada: "lateral", maior: "lateral",
   };
 
   function faixaDe(estado) {

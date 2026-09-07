@@ -12,7 +12,7 @@ atualizado_em: 2026-09-07
 **Gerado por** `node research/ferramentas/oportunidades.js fila`. Não editar à mão:
 divergência entre esta projeção e os documentos é defeito da projeção.
 
-Total: 651.
+Total: 652.
 
 A coluna **evidência** compara os digests de `medido_em` com os arquivos no disco de
 hoje: `ok` = intacta, `movida` = o que a oportunidade mediu mudou depois de ela ser
@@ -94,7 +94,8 @@ não aferível por declaração. `movida` bloqueia a triagem até alguém reler 
 | OP-650 | `defeito` | aberta | — | T-105 / RC-T-105 achado 2 (maior, agente-3) | 2026-09-07 | [[research/oportunidades/OP-650-res-t-105-secao-8-2-afirma-que-o-efeito-do-parecer-ancestral]] |
 | OP-651 | `defeito` | aberta | ok | T-159 (fechamento, por sub-zelador-1 no papel zelador, ordem do dono): OP-626 ficou em_tarefa apontando para T-159 concluida e nao pode ir a encerrada porque nada a resolveu | 2026-09-07 | [[research/oportunidades/OP-651-nada-na-maquina-move-uma-oportunidade-de-em-tarefa-quando-a-]] |
 | OP-652 | `defeito` | aberta | — | T-148, 7a entrega, parecer RC-T-148-r7 (agente-3) | 2026-09-07 | [[research/oportunidades/OP-652-o-revisor-cuja-sugestao-nao-vinculante-foi-adotada-volta-com]] |
-| OP-653 | `defeito` | aberta | — | T-077 (revisao critica, sub-agente-2-k) | 2026-09-07 | [[research/oportunidades/OP-653-a-condicao-4-agrega-a-uniao-sobre-l-e-nao-distingue-especifi]] |
+| OP-653 | `defeito` | aberta | ok | T-077 (revisao critica, sub-agente-2-k) | 2026-09-07 | [[research/oportunidades/OP-653-a-condicao-4-agrega-a-uniao-sobre-l-e-nao-distingue-especifi]] |
+| OP-654 | `defeito` | aberta | — | T-112 (merito, revisor-critico agente-3, ao confirmar propostas) | 2026-09-07 | [[research/oportunidades/OP-654-os-quatro-achados-de-rc-t-107-pedem-menor-conserto-dentro-de]] |
 
 ## Aceitas
 

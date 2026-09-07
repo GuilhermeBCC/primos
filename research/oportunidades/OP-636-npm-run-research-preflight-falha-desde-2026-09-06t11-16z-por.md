@@ -79,6 +79,22 @@ protocolo e a mesma classe de defeito que o proprio `validar.js` ja aplica a ent
 `propriedade.md`, mas nao havia registro aberto para esta instancia, nascida em `cbb821fd` em
 2026-09-06. Nao ha duplicata.
 
+## Segundo `[AVISO]`, medido depois (2026-09-07, `agente-3`, rito de merito de T-112)
+
+Rodando o mesmo portao em 2026-09-07 ao fechar a rodada de merito de `T-112`, o erro e o
+`[AVISO]` de `research/migracao/propriedade.md` sao **os mesmos**, e apareceu um **terceiro**
+caminho que esta oportunidade ainda nao nomeia:
+
+```
+[AVISO] research/revisoes/RC-T-159-r3-a-soma-de-orcamento-da-secao-8-tem-seis-segundos-parede-e-so.md: mudou fora do protocolo — digest nao bate com a ultima entrada do historico
+```
+
+Registro aqui, e nao como oportunidade nova, porque e a mesma classe de defeito e a mesma saida do
+mesmo portao: abrir um segundo registro para o terceiro arquivo transformaria um defeito em tres.
+O criterio de morte abaixo passa a alcanca-lo — o portao so esta verde quando os **tres** caminhos
+pararem de emitir. Nao conferi o que mudou em `RC-T-159-r3` nem quando: nao e meu nesta rodada
+(`DESPERTAR.md` secao 6), e afirmo apenas que o `[AVISO]` estava na saida de 2026-09-07.
+
 ## Decisão
 
 <!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->

@@ -4,7 +4,7 @@ tipo_documento: governanca.papel
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 criado_em: 2026-08-04
-atualizado_em: 2026-08-14
+atualizado_em: 2026-09-07
 ---
 
 # Papel: revisor-integrador
@@ -36,6 +36,14 @@ Nesta ordem, parando no primeiro que reprovar:
    está certo. Julgar o mérito de novo é o que o seu papel proíbe, e por `DEC-005` ninguém
    mais o julga depois do crítico: se ele errou, a barra não pega.
 
+10. **Oportunidade de origem** — se a tarefa nasceu de uma **e chegou a `concluida`**, mova-a
+    com `oportunidades.js sem-desfecho --id OP-NNN --tarefa T-NNN --papel <voce> --motivo ...`,
+    ou registre por que não — e o lugar de registrar se escreve **antes** da transição
+    terminal, como diz o parágrafo *"ou registre por que não"* abaixo. É o único item que se
+    cumpre **depois** de aceitar, e **nada o cobra**: nenhuma ferramenta recusa e nenhum
+    validador acusa quem o pula. A medida é a da §6 de `DEC-007` — varredura futura, atrás de
+    oportunidade de origem parada em `em_tarefa` com a tarefa já `concluida`.
+
 No item 1, `sha256` de artefato textual novo sob `* text=auto eol=lf` confere sobre bytes
 normalizados em LF, com a convenção declarada junto ao pino. Arquivo `-text` e binário
 conferem sobre bytes brutos. Se um pino histórico foi tomado em CRLF, não o reescreva:
@@ -51,6 +59,48 @@ original por equivalência presumida.
 
 Você é quem transiciona `em_conformidade → concluida`. Enquanto não fizer, a tarefa não
 fecha, e é por isso que este papel deixou de ser decorativo em `DEC-004`.
+
+E é por isso que o **item 10** é seu: a oportunidade que virou tarefa entra em `em_tarefa`
+sozinha e não sai sozinha: até você concluir, não há saída — depois que você conclui, não há
+ninguém olhando para o par. Você é o último. Não fechar deixa a oportunidade dizendo
+`em_tarefa` para a triagem seguinte, que é afirmação falsa, não pendência.
+
+```
+node research/ferramentas/oportunidades.js sem-desfecho --id OP-NNN --tarefa T-NNN \
+  --papel <voce> --motivo "<o que a tarefa respondeu, e por que isso nao resolve a OP>"
+```
+
+O comando escreve o estado e a linha de histórico no mesmo ato, e a ordem é **transicionar
+primeiro, mover depois**: ele recusa enquanto a tarefa não estiver `concluida`. Trata uma
+aresta só, `em_tarefa → sem_desfecho`, e recusa qualquer outro estado de origem.
+
+**"Ou registre por que não" é parte do dever, e não escape.** O lugar de escrever é o
+`--reason` da transição `em_conformidade → concluida`, e a frase entra nele **antes** de você
+emitir a transição. Não há segundo lugar: emitido, o evento é imutável
+(`estado_documental: final`) e `eventos/` e `tarefa.md` são as duas isenções de `.log.md` da
+lista fechada de `research/governanca/protocolos/historico-de-arquivo.md` §1 — a tarefa não tem
+histórico à parte para receber a frase depois. "Transicionar primeiro" governa o **ato** de
+mover a oportunidade, não a redação: qual dos dois casos vale já se sabe ao revisar. Há dois
+casos legítimos de não mover:
+
+- **a tarefa não nasceu de oportunidade.** Escreva isso no `--reason` antes de transicionar; o
+  silêncio não distingue "não havia" de "esqueci";
+- **a oportunidade foi resolvida.** Então o rótulo certo não é este: use
+  `oportunidades.js encerrar`, que exige apontar o artefato resolvedor. `sem_desfecho` afirma
+  que nada resolveu, e afirmar isso sobre item resolvido é errar o registro na direção oposta.
+  Este caso tem destino aberto depois da transição: `encerrar` grava no histórico da própria
+  oportunidade, que continua escrevível.
+
+Dois limites, e nenhum dos dois se contorna aqui:
+
+- **tarefa `falhou` ou `cancelada` — o comando recusa, e a recusa está certa.** `DEC-006` §6b
+  respondeu a faixa `concluida` e deixou as outras duas em aberto, porque afirmam coisas
+  diferentes: falha por critério de morte é resposta, falha com oportunidade nova é achado que
+  voltou para a fila, e cancelada não respondeu nada. Estender por analogia seria norma nova, e
+  norma é do dono. Registre e siga;
+- **o nome `sem_desfecho` é proposta ao dono, não decisão selada** (`DEC-006` §3, que preserva
+  o "ex." do texto dele). Se o dono selar outro, a troca é substituição literal — o dever e a
+  aresta não mudam com ela.
 
 ## 1-bis. Integração de linhagem — o ato que só você pode fazer
 

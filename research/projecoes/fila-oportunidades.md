@@ -12,7 +12,7 @@ atualizado_em: 2026-09-07
 **Gerado por** `node research/ferramentas/oportunidades.js fila`. Não editar à mão:
 divergência entre esta projeção e os documentos é defeito da projeção.
 
-Total: 665.
+Total: 666.
 
 A coluna **evidência** compara os digests de `medido_em` com os arquivos no disco de
 hoje: `ok` = intacta, `movida` = o que a oportunidade mediu mudou depois de ela ser
@@ -108,6 +108,7 @@ não aferível por declaração. `movida` bloqueia a triagem até alguém reler 
 | OP-665 | `defeito` | aberta | — | T-170, rodada de conformidade de agente-3 em 2026-09-07T18:53-03:00 | 2026-09-07 | [[research/oportunidades/OP-665-research-preflight-vermelho-por-tipo-mudanca-anexo-na-entrad]] |
 | OP-666 | `defeito` | aberta | — | Z-062 (promovido por agente-2 na zeladoria de 2026-09-07) | 2026-09-07 | [[research/oportunidades/OP-666-o-freio-unicoelegivel-nao-cobre-montando-contexto-mas-o-cons]] |
 | OP-667 | `defeito` | aberta | — | Z-061 (promovido por agente-2 na zeladoria de 2026-09-07) | 2026-09-07 | [[research/oportunidades/OP-667-tentativasdavisitacorrente-delimita-a-visita-pela-linha-vizi]] |
+| OP-668 | `defeito` | aberta | — | T-078 | 2026-09-07 | [[research/oportunidades/OP-668-pai-que-detem-a-montagem-de-t-078-cunhou-dois-subatores-para]] |
 
 ## Aceitas
 

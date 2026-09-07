@@ -3,7 +3,13 @@
 // Nao le arquivo nenhum: todo dado verbatim esta embutido abaixo, com o arquivo de origem nomeado.
 // Ordem obrigatoria: (0) ground truth -> (1) L pre-registrado -> (2) n_real -> (3) modelo nulo.
 
-const say = (s) => process.stdout.write(`${s}\n`);
+// Buffer em vez de escrita direta: acrescentado em 2026-09-07 para satisfazer o portao
+// CODIGO_SEM_INTERFACE de `tarefas.js` (OP-482), que exige `module.exports` e `main` sob
+// `require.main === module`. A saida em bytes NAO muda: cada `say` gravava `${s}\n`, e o flush
+// do fim junta com "\n" e acrescenta o "\n" final, o que reproduz exatamente a mesma sequencia.
+// Conferido depois da mudanca: `diff` contra `outbox/tabelas/saida_analise.txt` vazio.
+const SAIDA = [];
+const say = (s) => { SAIDA.push(String(s)); };
 let ABORT = false;
 const check = (nome, obtido, esperado) => {
   const ok = JSON.stringify(obtido) === JSON.stringify(esperado);
@@ -610,3 +616,23 @@ say("");
 say("=".repeat(78));
 say(`[FIM] ground_truth_ok=true  |L|=${L.length}  n_real=${nReal}  n_real_estrato1=${nReal1}  n_real_estrato2=${nReal2}`);
 say("=".repeat(78));
+
+// ============================================================ INTERFACE (OP-482, portao CODIGO_SEM_INTERFACE)
+// Acrescentado em 2026-09-07, na reentrega. Nada acima desta linha mudou de semantica: a unica
+// alteracao no corpo foi `say` passar a acumular em `SAIDA` em vez de escrever direto, e o
+// flush abaixo reproduz os mesmos bytes. Exporto o que a tarefa seguinte precisaria para nao
+// recopiar declaracao: a reconstrucao do universo, o conjunto L, os n_real por estrato, os
+// perfis estruturais e os censos.
+if (require.main === module) process.stdout.write(`${SAIDA.join("\n")}\n`);
+
+module.exports = {
+  saida: () => `${SAIDA.join("\n")}\n`,
+  abortou: () => ABORT,
+  // universo de orbitas, verbatim do item (I) do bundle
+  N, NMASK, FACTORS, transformFactor, orbitasDeMascaras, orbs,
+  // objeto da tarefa
+  IDS29, FAMILIA_B, L,
+  nReal, nReal1, nReal2,
+  // medicoes
+  est, est36, extras7, alvosPorRotulo, censo, censo1, censo2,
+};

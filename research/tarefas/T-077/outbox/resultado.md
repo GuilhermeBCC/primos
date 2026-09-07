@@ -59,6 +59,29 @@ o que obrigou a **remontar o bundle** — hoje `bundle:9fc56de2`, com a auditori
   `n_real` são funções de `T_O`, que define a família B. É a mesma anatomia de A1 e da classe
   que `OP-235` nomeia, agora no critério de **sucesso**.
 
+**Errata de pino: o `sha256` de `outbox/codigo/analise.js` mudou nesta volta, e os dois ficam
+publicados.** O portão `CODIGO_SEM_INTERFACE` de `tarefas.js` (`OP-482`), que **não existia** em
+2026-08-20, recusa a entrega de `outbox/codigo/*.js` sem `module.exports` e sem `main` sob
+`if (require.main === module)`. Cumpri-lo obriga a tocar o arquivo, então declaro em vez de
+apagar:
+
+| digest (LF, `sha256`) | quando | o que é |
+|---|---|---|
+| `06a1bc9df9fa8e3f119841e47b76aaee278c87aeea912249e9e32a306a6a19fd` | 2026-08-20 | versão medida por `RC-T-077` e citada em `OP-259` `medido_em` |
+| `8264a0f791d861365a8e5b6f25d6274e3046a67ad3c20598991e7c393ba33b22` | 2026-09-07 | esta, com a interface exigida pelo portão |
+
+A mudança de corpo é **uma**: `say` passou a acumular num vetor em vez de escrever direto, e o
+flush do fim, sob `require.main === module`, junta com `"\n"` e acrescenta o `"\n"` final —
+mesma sequência de bytes. O resto do acréscimo é o `module.exports`, avaliado depois de toda a
+computação, que expõe a reconstrução do universo (`FACTORS`, `transformFactor`,
+`orbitasDeMascaras`, `orbs`), o objeto (`IDS29`, `FAMILIA_B`, `L`), os `n_real` por estrato e os
+censos — que é exatamente o que `OP-482` pede para a tarefa seguinte não recopiar declaração.
+**Conferido depois da mudança:** `node outbox/codigo/analise.js` devolve arquivo com `sha256`
+`67acced16292a54c70f5d22b85ae33c1c7e94ed55dc88c106589d2834664f9af`, **idêntico** ao de
+`outbox/tabelas/saida_analise.txt` (`diff` vazio, 0 linhas `FALHA`, exit 0). O arquivo não tem
+`CRLF`: digest bruto e digest normalizado em LF coincidem. **Nenhum número desta entrega depende
+dessa troca**, e o digest de 20/ago não foi reescrito em lugar nenhum — está acima, com a data.
+
 **O veredito segue `inconclusivo`** — e passa a repousar declaradamente numa decisão minha,
 pós-medição (a redução de `L`), e não na letra da regra pré-registrada. Não promovo claim e não
 julgo o próprio mérito: a leitura é do `revisor-critico`.

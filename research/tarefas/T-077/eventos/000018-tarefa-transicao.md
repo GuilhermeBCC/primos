@@ -1,0 +1,26 @@
+---
+tipo_documento: operacao.evento
+estado_documental: final
+autoria: Guilherme Farias Lima
+gerado_por: sistema-operacional
+criado_em: 2026-09-07T11:52:22.446Z
+atualizado_em: 2026-09-07T11:52:22.446Z
+id: 83b39bf9-064d-42e3-b3e6-6449039fbe4d
+evento_id: 83b39bf9-064d-42e3-b3e6-6449039fbe4d
+tarefa_id: T-077
+sequencia: 18
+tipo_evento: tarefa.transicao
+ocorrido_em: 2026-09-07T11:52:22.446Z
+hash_anterior: 4b4f1f759c2c90048ac545c108aeb085283e9ddf821500dbecf06398264a9544
+hash: f280ab5fdc62a89b960ed4554b1cf306091495005fc68e1711bf57bdf3fe4d98
+estado_anterior: executando
+estado_destino: resultado_entregue
+motivo: reentrega apos a devolucao formal 000010, sobre bundle remontado (bundle:9fc56de2). Medicao reconferida ANTES de tocar em texto: node analise.js (v26.7.0, exit 0) devolve saida byte a byte identica a saida_analise.txt (diff vazio, 0 FALHA); os dados embutidos no script batem com os CSV vivos de T-053 em 29+29+36 linhas com 0 divergencias; os 11 blocos verbatim do bundle reproduzem com 0 linhas ausentes. Nenhum numero mudou e o veredito segue inconclusivo. Os 4 consertos aplicados e conferidos contra RC-T-077 congelado: (1) A2 e 8.3 dizem agora que |Stab|=48/|O| e o mesmo eixo reescrito, com E-tamanho e E-stabOrdem em censo 9 e taxa 7,579e-5 identicos; (2) secao 4 usa 46 do censo (linha 310) e restringe o 68 aos 2000 nulos (linha 232), listando os 8 de 10 rotulos que separam no censo; (3) secao 5.3 declara que reduzir L de 104 para 41 foi decisao pos-medicao e que sobre o L literal a condicao 4 nao dispara; (4) secao 8.1 troca medicao independente por reconferencia sobre a mesma implementacao congelada. DIVERGENCIA DECLARADA contra o parecer (papel 9.1): o achado 3 afirma que a terceira condicao da secao 1 barra passou sozinha e a medicao diz que nao — ela elimina os 30 do estrato 1 e nao elimina E-ordensStab, do estrato 2; corrigi o defeito que a evidencia sustenta e nao publiquei a redacao sugerida. ACHADO NOVO (proposta 6): a condicao 4 nao pode reprovar aqui — max_exato=33=n_real e so o alvo verdadeiro alcanca o limiar, porque 30 dos 33 sao funcoes de T_O, que define a familia B; classe irma de OP-235 no lado do criterio de SUCESSO. Mantive inconclusivo em vez de virar passou e declarei que o veredito passa a repousar em decisao pos-medicao minha. Errata datada: T-053 e T-075 concluidas e RC-T-053 resolvida derrubam o CONFLITO 1; RC-T-053-r2 (menor) segue aberta. Errata de pino: analise.js mudou de sha256 06a1bc9df9fa para 8264a0f791d8 para cumprir o portao CODIGO_SEM_INTERFACE (OP-482), que nao existia em 20/ago; a unica mudanca de corpo e say passar a bufferizar, e a saida continua com sha256 67acced16292, identico ao congelado. Secao 11 nova responde a pergunta de transferencia do papel 8. Preflight FALHOU por research/evidencias/brain/C-020/evidencia.md (confirmado_no_escopo com R2), alheio a esta tarefa e commitado em 06/set: registrado na proposta 7, nao consertado
+ator: agente-2
+---
+
+# Evento 000018 — tarefa.transicao
+
+## Motivo
+
+reentrega apos a devolucao formal 000010, sobre bundle remontado (bundle:9fc56de2). Medicao reconferida ANTES de tocar em texto: node analise.js (v26.7.0, exit 0) devolve saida byte a byte identica a saida_analise.txt (diff vazio, 0 FALHA); os dados embutidos no script batem com os CSV vivos de T-053 em 29+29+36 linhas com 0 divergencias; os 11 blocos verbatim do bundle reproduzem com 0 linhas ausentes. Nenhum numero mudou e o veredito segue inconclusivo. Os 4 consertos aplicados e conferidos contra RC-T-077 congelado: (1) A2 e 8.3 dizem agora que |Stab|=48/|O| e o mesmo eixo reescrito, com E-tamanho e E-stabOrdem em censo 9 e taxa 7,579e-5 identicos; (2) secao 4 usa 46 do censo (linha 310) e restringe o 68 aos 2000 nulos (linha 232), listando os 8 de 10 rotulos que separam no censo; (3) secao 5.3 declara que reduzir L de 104 para 41 foi decisao pos-medicao e que sobre o L literal a condicao 4 nao dispara; (4) secao 8.1 troca medicao independente por reconferencia sobre a mesma implementacao congelada. DIVERGENCIA DECLARADA contra o parecer (papel 9.1): o achado 3 afirma que a terceira condicao da secao 1 barra passou sozinha e a medicao diz que nao — ela elimina os 30 do estrato 1 e nao elimina E-ordensStab, do estrato 2; corrigi o defeito que a evidencia sustenta e nao publiquei a redacao sugerida. ACHADO NOVO (proposta 6): a condicao 4 nao pode reprovar aqui — max_exato=33=n_real e so o alvo verdadeiro alcanca o limiar, porque 30 dos 33 sao funcoes de T_O, que define a familia B; classe irma de OP-235 no lado do criterio de SUCESSO. Mantive inconclusivo em vez de virar passou e declarei que o veredito passa a repousar em decisao pos-medicao minha. Errata datada: T-053 e T-075 concluidas e RC-T-053 resolvida derrubam o CONFLITO 1; RC-T-053-r2 (menor) segue aberta. Errata de pino: analise.js mudou de sha256 06a1bc9df9fa para 8264a0f791d8 para cumprir o portao CODIGO_SEM_INTERFACE (OP-482), que nao existia em 20/ago; a unica mudanca de corpo e say passar a bufferizar, e a saida continua com sha256 67acced16292, identico ao congelado. Secao 11 nova responde a pergunta de transferencia do papel 8. Preflight FALHOU por research/evidencias/brain/C-020/evidencia.md (confirmado_no_escopo com R2), alheio a esta tarefa e commitado em 06/set: registrado na proposta 7, nao consertado

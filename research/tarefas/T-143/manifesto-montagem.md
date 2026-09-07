@@ -1,5 +1,5 @@
 ---
-id: montagem:T-143:905d4e83-24f4-4ff5-a740-02fe5ab13004
+id: montagem:T-143:ccc9d5fd-5e97-43bf-b057-e59367e46058
 tipo_documento: operacao.manifesto_contexto
 estado_documental: em_revisao
 criado_em: 2026-09-07
@@ -15,6 +15,7 @@ outbox_opcional: [codigo/*.cpp, codigo/*.js, codigo/*.py, codigo/*.sh, propostas
 ---
 
 # Plano automático de contexto — T-143
+
 
 ## Instrucoes
 
@@ -79,7 +80,7 @@ proposito, `npm test`, `validar.js`, e a declaracao de que nenhum valor mudou.
 
 ---
 
-## O QUE A MONTAGEM MEDIU, e muda a leitura do item 1
+### O QUE A MONTAGEM MEDIU, e muda a leitura do item 1
 
 Isto e MEDICAO do disco em 2026-09-07, nao veredito. A escolha do item 1 continua sendo do
 executor, e continua exigindo argumento.
@@ -136,36 +137,39 @@ teste dentro do bundle, o zero cai — e isso e resultado, nao erro. Refutar o z
 bundle e trabalho da etapa 1, e o criterio de aceitacao nao pede que ele seja declarado verdade
 conferida.
 
-## PERMISSOES DE ESCRITA — esta tarefa e `classe: plataforma`
+### PERMISSOES DE ESCRITA — esta tarefa e `classe: plataforma`
 
 Alem da `outbox/`, esta tarefa autoriza editar, no repositorio:
 
-- `research/ferramentas/harness/motor.py` — o objeto do item 1, se e somente se a forma escolhida
-  exigir mudanca. Se a forma escolhida for (i), que ja esta la, o arquivo pode nao ser tocado, e
-  nao toca-lo e resultado legitimo;
-- `research/testes/operacao.test.js` — onde mora o teste do item 2, ao lado do teste
-  `"OP-546: resumo.json nomeia quem verificou cada veredito, auditor ou driver"` (`:2096`), que ja
-  exercita os mesmos campos por valor. Congelado inteiro neste bundle exatamente para que a
-  edicao nao precise reabrir o repositorio.
+- `research/ferramentas/harness/motor.py` — o objeto do item 1, e SO se a forma escolhida exigir
+  mudanca. Se a forma escolhida for (i), que ja esta la, o arquivo pode nao ser tocado, e nao
+  toca-lo e resultado legitimo, nao omissao;
+- `research/testes/operacao.test.js` — onde mora o teste do item 2, imediatamente APOS o teste
+  `"OP-546: resumo.json nomeia quem verificou cada veredito, auditor ou driver"`, que ja exercita
+  os mesmos tres campos por valor.
 
 PROIBIDO, e o ramo (c) do criterio de morte mede isso: qualquer arquivo sob
 `research/ferramentas/harness/versoes/`. Conferir com
 `git status --porcelain research/ferramentas/harness/versoes/`, que tem de devolver zero linhas,
-e publicar a saida.
+e publicar a saida na entrega.
 
-`test/run.js` esta congelado porque e ele que enumera os arquivos da suite: se o teste novo for
-para um arquivo NOVO em vez de para `operacao.test.js`, `run.js` precisa listar o arquivo ou o
-teste nunca roda — e um teste que nao roda e a mesma trava de mentira que o ramo (b) proibe.
-Congelar `run.js` deixa essa rota decidivel dentro do bundle; ele so entra na lista de escrita
-autorizada se ela for a escolhida, e a entrega tem de dizer qual rota tomou.
+DECISAO DE ESCOPO DA MONTAGEM, e ela fecha uma rota: **o teste vai para `operacao.test.js`, nao
+para arquivo novo.** `test/run.js` enumera a suite por lista explicita, e um arquivo novo que
+nao seja acrescentado a essa lista nunca roda — que e a mesma trava de mentira que o ramo (b)
+proibe. `run.js` NAO esta no bundle (ver `Exclusoes`), entao a rota do arquivo novo esta fora do
+alcance desta rodada por construcao. Conferido por leitura em 2026-09-07: a constante `ARQUIVOS`
+de `test/run.js` traz `research/testes/operacao.test.js` como segundo item, portanto um teste
+acrescentado la roda em `npm test` sem tocar em `run.js`. Se a etapa 1 concluir que o teste
+PRECISA de arquivo proprio, isso e devolucao por falta de contexto (§9 do papel), nao licenca
+para abrir `run.js` fora do bundle.
 
-## COMO MEDIR "NENHUM VALOR MUDOU" — o ramo (a) precisa de instrumento, nao de promessa
+### COMO MEDIR "NENHUM VALOR MUDOU" — o ramo (a) precisa de instrumento, nao de promessa
 
 O criterio de aceitacao pede "a declaracao de que nenhum valor mudou". Declaracao sem instrumento
 e a mesma prosa que o ramo (b) recusa para a fronteira. O caminho disponivel dentro do bundle:
 rodar o `motor.py` sobre um caso ANTES da mudanca, guardar o `resumo.json`, rodar DEPOIS sobre o
 mesmo caso, e comparar os dois. `resumo.json` e escrito com `json.dumps(..., indent=2,
-sort_keys=True)` e `newline="\n"` (`main()`, o lambda `escreve`), portanto e byte-determinstico
+sort_keys=True)` e `newline="\n"` (o lambda `escreve` em `main()`), portanto e byte-determinstico
 para a mesma entrada e a comparacao pode ser por `sha256` dos dois arquivos.
 
 RESSALVA que a montagem tem de declarar, porque ela decide como o numero se le: se a forma
@@ -179,9 +183,9 @@ por motivo errado.
 relogio e muda a cada corrida por construcao — o proprio `instrumentacao()` diz isso no
 docstring. Ele NAO e "valor que mudou" no sentido do ramo (a), e a comparacao tem de exclui-lo
 explicitamente em vez de silenciar a diferenca. Isso e, alias, o mesmo argumento de fronteira que
-esta tarefa esta nomeando: o campo ja esta separado e ja vem rotulado de volatil.
+esta tarefa esta nomeando: aquele campo ja esta separado e ja vem rotulado de volatil.
 
-## PORTAO DE PRECEDENCIA — nao se aplica, e a razao esta escrita
+### PORTAO DE PRECEDENCIA — nao se aplica, e a razao esta escrita
 
 `T-143` e `classe: plataforma` e nasce de oportunidade `tipo: registro`: nao afirma novidade
 cientifica, nao propoe estatistica candidata, nao mede constante e nao toca claim confirmado nem
@@ -193,21 +197,21 @@ Pelo mesmo motivo, a exigencia de modelo nulo de §0.4 nao se aplica: nao ha est
 candidata. O criterio de morte pre-registrado ja existe, esta em `tarefa.md` congelada neste
 bundle, e NAO foi reescrito por esta montagem.
 
-## COPIA VERBATIM DE `research/ferramentas/harness/motor.py`
+### COPIA VERBATIM 1 — `research/ferramentas/harness/motor.py`, INTEGRAL
 
-Este arquivo NAO tem cabecalho `research-meta`, entao `montar-contexto.js` nao o resolve por
-caminho e ele NAO pode ser congelado em `bundle/arquivos/` — ver a linha dele em `Exclusoes`,
-que registra a medicao e o denominador. O bloco abaixo e **copia byte a byte** do arquivo em
-2026-09-07, e o digest publicado ao lado e o mesmo que `sha256sum` devolve sobre os bytes
-brutos do arquivo no disco:
+Este arquivo NAO tem cabecalho `research-meta`, e `montar-contexto.js` so resolve fonte sob
+`research/` cujo `id` case com a entidade do manifesto (`researchFrameworkSource`, :180-:190).
+Por isso ele nao pode ser congelado em `bundle/arquivos/` — a linha dele em `Exclusoes` registra
+a medicao. O bloco abaixo e o arquivo INTEIRO, byte a byte, sem corte, sem reordenacao e sem
+edicao. Nao ha truncamento: os bytes do bloco batem com o digest publicado.
 
-| arquivo | bytes | sha256 (bytes brutos) |
+| arquivo | bytes | sha256 (bytes brutos, LF) |
 |---|--:|---|
 | `research/ferramentas/harness/motor.py` | 33119 | `4041784f4030f400fc30dbbc0a5801d49d2e1bb2b8112e9684409256f204d95a` |
 
-Nenhuma linha foi editada, cortada ou reordenada. Se o executor conferir o digest e ele
-divergir, o arquivo mudou depois da montagem e isso e achado, nao ruido: a etapa 1 trabalha
-contra esta copia, e a divergencia tem de ser reportada antes de qualquer edicao.
+Se o executor conferir o digest e ele divergir, o arquivo mudou no disco depois desta montagem:
+isso e achado, nao ruido, e tem de ser reportado ANTES de qualquer edicao. A etapa 1 trabalha
+contra esta copia.
 
 ```python
 """Driver do primos para o motor de grafo de solução.
@@ -866,8 +870,144 @@ if __name__ == "__main__":
     except CampoDesconhecido as erro:
         print(f"[CAMPO_DESCONHECIDO] {erro}", file=sys.stderr)
         sys.exit(2)
+```
+
+### COPIA VERBATIM 2 — trechos de `research/testes/operacao.test.js`
+
+O arquivo tem **5.872 linhas e 374.075 B** e NAO entra congelado: sozinho ele custa 37,4% do teto
+de 1.000.000 B, e a etapa 1 acrescenta UM bloco de teste a ele, nao le os outros 5.800 e poucos.
+A exclusao esta declarada com motivo e limite em `Exclusoes`. O que entra sao os trechos abaixo,
+**byte a byte**, com a faixa de linhas nomeada em cada um. ISTO E RECORTE DECLARADO, NAO O
+ARQUIVO: a etapa 1 nao pode afirmar nada sobre as linhas que nao estao aqui, alem do que as
+buscas registradas em `O QUE A MONTAGEM MEDIU` devolveram.
+
+| arquivo | linhas | bytes | sha256 (bytes brutos, LF) |
+|---|--:|--:|---|
+| `research/testes/operacao.test.js` | 5872 | 374075 | `5ee15a9ac511a33a5ae8cea5ac09bee87a48a861c29f8f23280d296ecc39edd6` |
+
+**Linhas 1-32** — cabecalho `research-meta` e TODOS os `require` do arquivo: e daqui que sai o que ja esta em escopo (`assert`, `spawnSync`, `fs`, `os`, `path`, `test`) para um teste novo nao reimportar nada.
+
+```js
+// research-meta
+// id: research.testes.operacao
+// tipo_documento: evidencia.codigo
+// estado_documental: ativo
+// autoria: Guilherme Farias Lima
+// criado_em: 2026-08-04
+// atualizado_em: 2026-09-03
+"use strict";
+
+const assert = require("node:assert/strict");
+const { spawn, spawnSync } = require("node:child_process");
+const fs = require("node:fs");
+const os = require("node:os");
+const path = require("node:path");
+const test = require("node:test");
+const { acquireLease, readLease, releaseLease, renewLease } = require("../ferramentas/lease.js");
+const { atoresDe, bloqueiosAbertos, createTask, estadoDaOportunidade, oportunidadeDoUltimoBloqueio, ESTADOS_VIVOS, EXECUCAO_CLAIM_TTL_MS, leaseAtiva, listTasks, parseFlags, readTask, recoverTask, reescoparTask, taskContractDigest, transitionTask, validateDeliveryReady } = require("../ferramentas/tarefas.js");
+const { despertar, nomearSubator, prioridadeEfetiva, selecionar, servirReavaliacaoCondicional } = require("../ferramentas/despertar.js");
+const { classeDaOportunidade, planejar, triar } = require("../ferramentas/planejar.js");
+const { aferir, digestDe, formatarDeclaracao, resumo } = require("../ferramentas/evidencia.js");
+const { caminhoLegado, raizLegada } = require("../../lib/legado.js");
+const { createHistory } = require("../ferramentas/historico.js");
+const { semTarefaViva } = require("../ferramentas/labs.js");
+const { confirmar, iniciar, ler: lerPropostas, propostasPendentes, raizDeTarefas, recusasCondicionaisSuperadas, registrarReavaliacao } = require("../ferramentas/propor.js");
+const { achados: achadosRetro, medirPulso, medirVazao } = require("../ferramentas/retrospectiva.js");
+const { mountContext, planContext, requireRelativos, sha256, validateOutboxWrite } = require("../ferramentas/montar-contexto.js");
+const { PENDENTE, aplicar, escreverPendente, lerPendente } = require("../ferramentas/preparar-linhagem.js");
+const { historyExistsAfterBriefRetry } = require("../ferramentas/validar.js");
+const { buscar: buscarPrecedencia, normalizar: normalizarPrecedencia } = require("../ferramentas/portao-precedencia.js");
+const { extrairDeclaracaoJs, listarDeclaracoesJs } = require("../ferramentas/extrair-declaracao-js.js");
+const { PHASES, validateOwnership } = require("../ferramentas/propriedade.js");
+const { avaliarCandidata: avaliarCandidataT101, parseCandidate: parseCandidateT101 } = require("../tarefas/T-101/outbox/codigo/gate-tautologia-cli.js");
+```
+
+**Linhas 116-121** — o helper `temporaryRoot(t)`, que os quatro testes de harness usam para criar e limpar o diretorio da corrida.
+
+```js
+function temporaryRoot(t) {
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), "research-operacao-"));
+  t.after(() => { assert.ok(path.resolve(root).startsWith(path.resolve(os.tmpdir()))); fs.rmSync(root, { recursive: true, force: true }); });
+  return root;
+}
+function hashFile(file) { return sha256(fs.readFileSync(file)); }
+```
+
+**Linhas 2096-2137** — O ANCORA DA INSERCAO: o teste de `OP-546` inteiro. O teste do item 2 vai IMEDIATAMENTE DEPOIS deste bloco. Ele tambem e a receita completa de rodar `motor.py` por `spawnSync` e ler `saida/resumo.json`.
+
+```js
+test("OP-546: resumo.json nomeia quem verificou cada veredito, auditor ou driver", (t) => {
+  // `citacoes`/`numeros` leem disco na PORTA e ninguem re-confere; `auditor` roda em SUBPROCESSO
+  // e re-deriva do spec/relatorio. Duas naturezas com a mesma aparencia no artefato ate este
+  // conserto — `verificado_por` nomeia a diferenca para quem le resumo.json sem abrir motor.py.
+  const { spawnSync } = require("node:child_process");
+  const raiz = path.resolve(__dirname, "..", "..");
+  const motor = path.join(raiz, "research", "ferramentas", "harness", "motor.py");
+  const dir = temporaryRoot(t);
+
+  const sonda = spawnSync("python", ["--version"], { encoding: "utf8" });
+  if (sonda.status !== 0) {
+    t.diagnostic("python indisponivel: OP-546 nao exercitada nesta maquina");
+    return;
+  }
+
+  const caso = {
+    enunciado: "teste de verificado_por",
+    corpus: ["P0: origem declarada."],
+    metodos: [{
+      id: "passo_unico", rotulo: "passo unico",
+      pre: ["P0: origem declarada."],
+      efeitos: ["P1: destino alcancado."],
+      evidencia: ["citation:AGENTS.md#L1-L5"],
+    }],
+    destino: "Alcancar o destino.",
+    criterio: "P1: destino alcancado.",
+    dimensoes: ["teste"],
+  };
+  const arquivo = path.join(dir, "caso.json");
+  fs.writeFileSync(arquivo, JSON.stringify(caso), "utf8");
+  const r = spawnSync("python", [motor, arquivo, "--saida", path.join(dir, "out")], { encoding: "utf8" });
+  assert.equal(r.status, 0, `${r.stdout || ""}${r.stderr || ""}`);
+
+  const resumo = JSON.parse(fs.readFileSync(path.join(dir, "out", "saida", "resumo.json"), "utf8"));
+  assert.equal(resumo.auditor.verificado_por, "auditor", "auditor roda em subprocesso e re-deriva");
+  assert.equal(resumo.citacoes.verificado_por, "driver", "citacoes le disco na porta, sem re-conferencia");
+  assert.equal(resumo.numeros.verificado_por, "driver", "numeros le disco na porta, sem re-conferencia");
+  // O campo novo nao pode apagar o que ja existia
+  assert.equal(resumo.citacoes.conferidas, 1);
+  assert.equal(resumo.auditor.codigo, 0);
+});
 
 ```
+
+**Linhas 5409-5419** — O IDIOMA A COPIAR: o unico congelamento de conjunto de chaves ja praticado neste repositorio (`Z-005`, sobre `ITENS_GATILHO`). E a forma que o item 2 pede, aplicada a outro objeto.
+
+```js
+
+// Z-005 (migrado de OP-188). `main()` escrevia a projecao incondicionalmente: o gatilho da secao
+// 1 de `melhoria-continua.md` nunca era consultado, e a projecao nunca dizia qual item disparou.
+test("Z-005: o gatilho da retrospectiva e medido, e os itens manuais nao se inferem sozinhos", (t) => {
+  const { ITENS_GATILHO, gatilho } = require("../ferramentas/retrospectiva.js");
+
+  // os quatro itens da secao 1, e so dois sao mecanicos
+  assert.deepEqual(Object.keys(ITENS_GATILHO).sort(),
+    ["bloqueante_reincidente", "defeito_de_fluxo", "devolucoes", "terminais"]);
+  assert.equal(ITENS_GATILHO.terminais.limiar, 10);
+  assert.equal(ITENS_GATILHO.devolucoes.limiar, 3);
+```
+
+**Linhas 5866-5872** — as ultimas linhas do arquivo, para o executor saber onde ele termina sem precisar abri-lo.
+
+```js
+    "",
+  ].join("\n"));
+  r = await despertar({ root, ator: "ator-limpo" });
+  assert.equal(r.ordem.tarefa, "T-810", "historico nao substitui a ordem atualmente elegivel");
+  assert.deepEqual(r.ordem.tentativas_sem_progresso, ["ator-a", "ator-b"]);
+  assert.ok(!r.recusadas.some((x) => x.id === "T-810"));
+});
+```
+
 
 ## Arquivos
 
@@ -914,52 +1054,32 @@ if __name__ == "__main__":
 | research.historico.oportunidades-op-546-resumo-json-publica-veredito-re-derivado-e-auto-relato-lado- | research/oportunidades/OP-546-resumo-json-publica-veredito-re-derivado-e-auto-relato-lado-.log.md | 7573dc683348f530881d9c464148d9d9b7a4c56fa6dd65bb0de16e6862bdfff2 | o ledger da OP: a entrada 3, datada de 2026-09-01, e o que autentica que o conserto da forma (i) entrou DEPOIS de T-143 nascer (2026-09-01T00:48:29Z) |  |
 | research.ferramenta.harness.proveniencia | research/ferramentas/harness/PROVENIENCIA.md | ff42d342f919a38689b716b74fc62bd3273386d34d3a2cbb68f00d1396c0bebb | por que `versoes/` e copia congelada por digest e por que o conserto e sempre no driver: o lastro documental do ramo (c) do criterio de morte |  |
 | research.historico.ferramentas-harness-proveniencia | research/ferramentas/harness/PROVENIENCIA.log.md | c28eee9c2a6f9572f65e0cab6c0c5b012af79c4ec069542d085f8dff6b1e543a | o ledger da copia congelada: diz quando a versao corrente foi tomada, sem o que 'nao tocar em versoes/' fica sem data |  |
-| research.testes.operacao | research/testes/operacao.test.js | 5ee15a9ac511a33a5ae8cea5ac09bee87a48a861c29f8f23280d296ecc39edd6 | ONDE O TESTE DO ITEM 2 VAI MORAR. Congelado inteiro para a edicao da etapa 1 nao precisar reabrir o repositorio: o teste de `OP-546` (:2096) exercita os mesmos campos por VALOR, os tres vizinhos de harness (:1921, :2052, :2138) dao a receita de rodar `motor.py` por `spawnSync`, e :5416 e o unico congelamento de conjunto de chaves ja praticado aqui — sobre outro objeto |  |
 | RES-T-135 | research/tarefas/T-135/outbox/resultado.md | 5ec570d27bfdf686aa2410b3e7f7a0af7889ac26d9285003a24b6bf351c2b011 | a entrega que criou `conferir_citacoes`, uma das duas conferencias do driver cuja natureza esta em causa. Fotografia congelada de tarefa VIVA, decisao registrada | contexto_pendente |
 | RES-T-138 | research/tarefas/T-138/outbox/resultado.md | 44175cf8226938052594578b818915c0fe0e2fab2976177109990151fcba331c | a entrega que criou `conferir_numeros`, a outra conferencia do driver; a §7 dela declara o que o veredito NAO garante, que e a metade da frase que `OP-546` diz faltar. Fotografia congelada de tarefa VIVA | contexto_pendente |
 | PROP-LINGUAGEM-ASERCAO | research/entregas/PROP-LINGUAGEM-ASERCAO.md | 9f7af14d68e4fcb2cb4ed46f45064d2afacd1471792f167543fc4d0b2feae985 | a janela que torna a tarefa urgente: o QUARTO veredito proposto (`verdadeiro`/`falso` sobre dados), que tambem le disco e tambem ficaria fora do alcance do auditor. Entrada nomeada pela tarefa (§3.1 e §8) |  |
+
 
 ## Exclusoes
 
 | caminho | motivo |
 |---|---|
-| research/ferramentas/harness/motor.py | NOMEADO EM `ENTRADAS POR CAMINHO` DA TAREFA, E FICA DE FORA DE `bundle/arquivos/` POR LIMITE DA FERRAMENTA, NAO POR ESCOLHA. `montar-contexto.js` so resolve fonte sob `research/` cujo `id` de front matter (ou de cabecalho `research-meta`) case com a entidade do manifesto — `researchFrameworkSource`, :180-:190. Medido em 2026-09-07: `motor.py` NAO tem cabecalho `research-meta`, e por isso nenhum bundle consegue congela-lo por caminho, hoje. O CONTEUDO NAO SE PERDE: o arquivo esta transcrito BYTE A BYTE na secao `## COPIA VERBATIM` de `instrucoes.md`, com `sha256` dos bytes brutos (`4041784f4030f400fc30dbbc0a5801d49d2e1bb2b8112e9684409256f204d95a`, 33.119 B) publicado ao lado — mesmo padrao declarado de `T-077`. LIMITE DECLARADO: a copia e prova de conteudo, nao de caminho; se `motor.py` mudar no disco depois desta montagem, o digest divergente e a unica coisa que avisa, e a etapa 1 tem de conferi-lo antes de editar. ACHADO A PROPOR na etapa 1: 35 de 35 ferramentas `.js` na raiz de `research/ferramentas/` tem o cabecalho `research-meta` (medido por `grep -l` em 2026-09-07) e `motor.py` nao tem — e ele e o objeto de `T-135`, `T-138` e `T-143`. |
-| research/ferramentas/harness/versoes/ | SERIE INTEIRA, EXCLUSAO EM BLOCO: os 10 arquivos sob `versoes/v001-9d1da09bef44/` (359.836 B legiveis mais 299.849 B de `__pycache__/*.pyc` binarios). E copia congelada com proveniencia, e o ramo (c) do criterio de morte FALHA a tarefa se qualquer um deles mudar — o conserto e sempre no driver. Nao entram por tres razoes somadas: sozinhos estouram o teto; nao podem ser editados; e o argumento de fronteira que esta tarefa nomeia e derivavel da assinatura de `audita()` e do docstring de `instrumentacao()`, ambos dentro de `motor.py`, que esta transcrito integralmente. LIMITE DECLARADO: a entrega nao afirma nada sobre o interior do motor congelado — em especial, as 3 ocorrencias de 'fronteira honesta' em `src/solution_graph.py` (:1238, :3356, :3487) foram medidas por contagem e NAO foram lidas; o que a tarefa usa do idioma e a descricao que `OP-546` faz dele, e `OP-546` esta congelada aqui. |
+| research/ferramentas/harness/motor.py | NOMEADO EM `ENTRADAS POR CAMINHO` DA TAREFA, E FICA DE FORA DE `bundle/arquivos/` POR LIMITE DA FERRAMENTA, NAO POR ESCOLHA. `montar-contexto.js` so resolve fonte sob `research/` cujo `id` de front matter (ou de cabecalho `research-meta`) case com a entidade do manifesto (`researchFrameworkSource`, :180-:190). Medido em 2026-09-07: `motor.py` NAO tem esse cabecalho, e por isso nenhum bundle consegue congela-lo por caminho hoje. O CONTEUDO NAO SE PERDE E NAO E TRUNCADO: o arquivo INTEIRO esta transcrito byte a byte em `COPIA VERBATIM 1` de `instrucoes.md`, com `sha256` dos bytes brutos publicado ao lado — mesmo padrao declarado de `T-077`. LIMITE DECLARADO: a copia prova conteudo, nao caminho; se `motor.py` mudar no disco depois desta montagem, so o digest divergente avisa, e a etapa 1 tem de conferi-lo antes de editar. ACHADO A PROPOR na etapa 1: 35 de 35 ferramentas `.js` na raiz de `research/ferramentas/` tem `research-meta` (medido por `grep -l` em 2026-09-07) e `motor.py`, que e o objeto de `T-135`, `T-138` e `T-143`, nao tem. |
+| research/testes/operacao.test.js | 374.075 B, 5.872 linhas — 37,4% do teto de 1.000.000 B sozinho. E o arquivo que a etapa 1 EDITA, e mesmo assim nao entra inteiro: com ele congelado o bundle fecharia em ~1.011.000 B, acima do teto, e o que a etapa 1 le dele sao quatro trechos. Os trechos entram byte a byte em `COPIA VERBATIM 2` de `instrucoes.md`, com a faixa de linhas nomeada: o cabecalho e os `require` (1-32), `temporaryRoot` (116-121), o teste de `OP-546` inteiro como ANCORA da insercao (2096-2137), o unico congelamento de chaves ja praticado aqui (5409-5419) e o fim do arquivo (5866-5872). Mesma exclusao, pela mesma razao de teto, que `T-159` declarou sobre este mesmo arquivo. LIMITE DECLARADO, e ele e o maior desta montagem: a entrega NAO pode afirmar nada sobre as ~5.800 linhas que ficaram fora, alem do que as tres consultas literais registradas em `instrucoes.md` devolveram. Em especial, ela nao pode afirmar que nao existe outro teste sobre `resumo.json` no arquivo — pode afirmar que as consultas registradas nao acharam nenhum. |
+| research/ferramentas/harness/versoes/ | SERIE INTEIRA, EXCLUSAO EM BLOCO: os 10 arquivos sob `versoes/v001-9d1da09bef44/` (359.836 B legiveis mais 299.849 B de `__pycache__/*.pyc` binarios). E copia congelada com proveniencia, e o ramo (c) do criterio de morte FALHA a tarefa se qualquer um deles mudar — o conserto e sempre no driver. Nao entram por tres razoes somadas: estouram o teto; nao podem ser editados; e o argumento de fronteira que esta tarefa nomeia e derivavel da assinatura de `audita()` e do docstring de `instrumentacao()`, ambos dentro de `motor.py`, transcrito integralmente. LIMITE DECLARADO: a entrega nao afirma nada sobre o interior do motor congelado — em especial, as 3 ocorrencias de 'fronteira honesta' em `src/solution_graph.py` (:1238, :3356, :3487) foram medidas por CONTAGEM e nao foram lidas; o que a tarefa usa do idioma e a descricao que `OP-546` faz dele, e `OP-546` esta congelada aqui. |
 | research/ferramentas/harness/__pycache__/motor.cpython-314.pyc | artefato de build do Python, binario e regeneravel, gerado por rodar o proprio `motor.py`. Nao e fonte e nao se edita. |
-| test/run.js | existe no disco e NAO entra, e a exclusao fecha uma rota de proposito: `run.js` enumera os arquivos da suite, e so seria necessario se o teste do item 2 fosse para um arquivo NOVO. A montagem decide que ele vai para `research/testes/operacao.test.js`, que ja esta na lista de `run.js` (conferido por leitura em 2026-09-07: a constante `ARQUIVOS` traz `research/testes/operacao.test.js` como segundo item) e ja esta congelado inteiro. Fechar a rota do arquivo novo evita que a etapa 1 crie um teste que nunca roda — que e a mesma trava de mentira que o ramo (b) do criterio de morte proibe. LIMITE DECLARADO: se a etapa 1 concluir que o teste PRECISA de arquivo proprio, isso e devolucao por falta de contexto (§9 do papel), nao licenca para abrir `run.js` fora do bundle. |
-| research/testes/nucleo.test.js | os outros seis arquivos da suite (`nucleo`, `zeladoria`, `planejar`, `painel`, `rag-piloto`, `busca-literal`, 153.646 B somados) rodam em `npm test` mas nao sao lidos nem editados por esta tarefa: o teste novo mora em `operacao.test.js`, ao lado do teste de `OP-546` que ja exercita os mesmos campos. EXCLUSAO EM BLOCO da serie `research/testes/*.test.js` exceto `operacao.test.js`. LIMITE DECLARADO: a busca por teste pre-existente que congela chaves varreu estes arquivos por `grep` (resultado registrado em `instrucoes.md`), mas eles nao foram lidos; a entrega nao afirma nada sobre o conteudo deles alem do que a consulta literal devolveu. |
+| test/run.js | existe no disco e NAO entra, e a exclusao fecha uma rota de proposito. `run.js` enumera a suite por lista explicita, e so seria necessario se o teste do item 2 fosse para um arquivo NOVO; a montagem decide que ele vai para `research/testes/operacao.test.js`, ja listado la. Conferido por leitura em 2026-09-07: a constante `ARQUIVOS` traz `research/testes/operacao.test.js` como segundo item. Fechar a rota do arquivo novo evita que a etapa 1 crie um teste que nunca roda — a mesma trava de mentira que o ramo (b) proibe. LIMITE DECLARADO: se a etapa 1 concluir que o teste PRECISA de arquivo proprio, isso e devolucao por falta de contexto (§9 do papel), nao licenca para abrir `run.js` fora do bundle. |
+| research/testes/nucleo.test.js | os outros seis arquivos da suite (`nucleo`, `zeladoria`, `planejar`, `painel`, `rag-piloto`, `busca-literal`, 153.646 B somados) rodam em `npm test` mas nao sao lidos nem editados: o teste novo mora em `operacao.test.js`. EXCLUSAO EM BLOCO da serie `research/testes/*.test.js` exceto `operacao.test.js`. LIMITE DECLARADO: a busca por teste pre-existente que congela chaves varreu estes arquivos por `grep` (resultado em `instrucoes.md`), mas eles nao foram lidos. |
 | research/testes/zeladoria.test.js | idem: serie `research/testes/*.test.js` exceto `operacao.test.js`, excluida em bloco pelo motivo da linha acima. |
 | research/testes/planejar.test.js | idem: serie `research/testes/*.test.js` exceto `operacao.test.js`, excluida em bloco pelo motivo da linha acima. |
 | research/testes/painel.test.js | idem: serie `research/testes/*.test.js` exceto `operacao.test.js`, excluida em bloco pelo motivo da linha acima. |
 | research/testes/rag-piloto.test.js | idem: serie `research/testes/*.test.js` exceto `operacao.test.js`, excluida em bloco pelo motivo da linha acima. |
 | research/testes/busca-literal.test.js | idem: serie `research/testes/*.test.js` exceto `operacao.test.js`, excluida em bloco pelo motivo da linha acima. |
-| research/revisoes/RC-PROP-LINGUAGEM-ASERCAO-o-numero-que-sustenta-a-proposta-esta-errado-em-duas-direcoe.md | o parecer que ORIGINOU `OP-546` (11.497 B, mais 1.180 B de `.log.md`, excluido junto). Fica de fora porque o que dele importa para esta tarefa ja esta dentro de `OP-546`, que e congelada aqui: a `OP-546` nasce como 'oportunidade 3' desse parecer e transcreve o argumento da fronteira. LIMITE DECLARADO: nao foi lido nesta montagem; a entrega nao afirma nada sobre os outros achados dele. |
+| research/revisoes/RC-PROP-LINGUAGEM-ASERCAO-o-numero-que-sustenta-a-proposta-esta-errado-em-duas-direcoe.md | o parecer que ORIGINOU `OP-546` (11.497 B, mais 1.180 B de `.log.md`, excluido junto). Fica de fora porque o que dele importa ja esta dentro de `OP-546`, congelada aqui: a OP nasce como 'oportunidade 3' desse parecer e transcreve o argumento da fronteira. LIMITE DECLARADO: nao foi lido nesta montagem; a entrega nao afirma nada sobre os outros achados dele. |
 | research/entregas/PROP-LINGUAGEM-ASERCAO.log.md | o ledger da entrega, nao a entrega. A tarefa nomeia §3.1 e §8 do documento, que esta congelado; o log registra revisoes de estado documental e nao carrega o texto das secoes. |
-| research/tarefas/T-135/outbox/propostas.md | as propostas de `T-135` e `T-138` (3.446 B + 3.670 B) ja foram decididas e nao sao o objeto: o que esta tarefa precisa das duas entregas e a descricao do que cada conferencia do driver garante e nao garante, que esta no `resultado.md` de cada uma, congelado. EXCLUSAO EM BLOCO das duas `propostas.md`. |
+| research/tarefas/T-135/outbox/propostas.md | as propostas de `T-135` e `T-138` (3.446 B + 3.670 B) ja foram decididas e nao sao o objeto: o que esta tarefa precisa das duas entregas e o que cada conferencia do driver garante e nao garante, que esta no `resultado.md` de cada uma, congelado. EXCLUSAO EM BLOCO das duas `propostas.md`. |
 | research/tarefas/T-138/outbox/propostas.md | idem: par da linha acima, excluida em bloco pelo mesmo motivo. |
-| research/tarefas/T-135/tarefa.md | os contratos de `T-135` e `T-138` (as tarefas produtoras das duas conferencias) ficam de fora: as duas estao em `contexto_pendente`, o que ja esta registrado na coluna `origem_estado` das duas linhas de `Arquivos`, e o que a montagem precisava delas era o ESTADO (para declarar a fotografia mutavel) e a ENTREGA (congelada). EXCLUSAO EM BLOCO dos dois `tarefa.md`. |
+| research/tarefas/T-135/tarefa.md | os contratos de `T-135` e `T-138` ficam de fora: as duas estao em `contexto_pendente`, ja registrado na coluna `origem_estado` das linhas de `Arquivos`, e o que a montagem precisava delas era o ESTADO (para declarar a fotografia mutavel) e a ENTREGA (congelada). EXCLUSAO EM BLOCO dos dois `tarefa.md`. |
 | research/tarefas/T-138/tarefa.md | idem: par da linha acima, excluida em bloco pelo mesmo motivo. |
-| lib/legado.js | dependencia estatica APENAS de `research/testes/operacao.test.js`, que foi congelado como O LUGAR onde o teste do item 2 vai morar, nao como objeto de leitura integral. A etapa 1 edita UM bloco de teste e nao le nem muda estas ferramentas. Congela-las custaria 635.846 B somadas — mais da metade do teto de 1.000.000 B — e nenhuma decisao desta tarefa depende do interior delas. LIMITE DECLARADO: por nao le-las, a entrega nao afirma nada sobre o que estes arquivos fazem por dentro; o que ela pode afirmar e o que `npm test` observar rodando a suite inteira. |
-| research/ferramentas/despertar.js | dependencia estatica APENAS de `research/testes/operacao.test.js`, que foi congelado como O LUGAR onde o teste do item 2 vai morar, nao como objeto de leitura integral. A etapa 1 edita UM bloco de teste e nao le nem muda estas ferramentas. Congela-las custaria 635.846 B somadas — mais da metade do teto de 1.000.000 B — e nenhuma decisao desta tarefa depende do interior delas. LIMITE DECLARADO: por nao le-las, a entrega nao afirma nada sobre o que estes arquivos fazem por dentro; o que ela pode afirmar e o que `npm test` observar rodando a suite inteira. |
-| research/ferramentas/evidencia.js | dependencia estatica APENAS de `research/testes/operacao.test.js`, que foi congelado como O LUGAR onde o teste do item 2 vai morar, nao como objeto de leitura integral. A etapa 1 edita UM bloco de teste e nao le nem muda estas ferramentas. Congela-las custaria 635.846 B somadas — mais da metade do teto de 1.000.000 B — e nenhuma decisao desta tarefa depende do interior delas. LIMITE DECLARADO: por nao le-las, a entrega nao afirma nada sobre o que estes arquivos fazem por dentro; o que ela pode afirmar e o que `npm test` observar rodando a suite inteira. |
-| research/ferramentas/historico.js | dependencia estatica APENAS de `research/testes/operacao.test.js`, que foi congelado como O LUGAR onde o teste do item 2 vai morar, nao como objeto de leitura integral. A etapa 1 edita UM bloco de teste e nao le nem muda estas ferramentas. Congela-las custaria 635.846 B somadas — mais da metade do teto de 1.000.000 B — e nenhuma decisao desta tarefa depende do interior delas. LIMITE DECLARADO: por nao le-las, a entrega nao afirma nada sobre o que estes arquivos fazem por dentro; o que ela pode afirmar e o que `npm test` observar rodando a suite inteira. |
-| research/ferramentas/labs.js | dependencia estatica APENAS de `research/testes/operacao.test.js`, que foi congelado como O LUGAR onde o teste do item 2 vai morar, nao como objeto de leitura integral. A etapa 1 edita UM bloco de teste e nao le nem muda estas ferramentas. Congela-las custaria 635.846 B somadas — mais da metade do teto de 1.000.000 B — e nenhuma decisao desta tarefa depende do interior delas. LIMITE DECLARADO: por nao le-las, a entrega nao afirma nada sobre o que estes arquivos fazem por dentro; o que ela pode afirmar e o que `npm test` observar rodando a suite inteira. |
-| research/ferramentas/lease.js | dependencia estatica APENAS de `research/testes/operacao.test.js`, que foi congelado como O LUGAR onde o teste do item 2 vai morar, nao como objeto de leitura integral. A etapa 1 edita UM bloco de teste e nao le nem muda estas ferramentas. Congela-las custaria 635.846 B somadas — mais da metade do teto de 1.000.000 B — e nenhuma decisao desta tarefa depende do interior delas. LIMITE DECLARADO: por nao le-las, a entrega nao afirma nada sobre o que estes arquivos fazem por dentro; o que ela pode afirmar e o que `npm test` observar rodando a suite inteira. |
-| research/ferramentas/montar-contexto.js | dependencia estatica APENAS de `research/testes/operacao.test.js`, que foi congelado como O LUGAR onde o teste do item 2 vai morar, nao como objeto de leitura integral. A etapa 1 edita UM bloco de teste e nao le nem muda estas ferramentas. Congela-las custaria 635.846 B somadas — mais da metade do teto de 1.000.000 B — e nenhuma decisao desta tarefa depende do interior delas. LIMITE DECLARADO: por nao le-las, a entrega nao afirma nada sobre o que estes arquivos fazem por dentro; o que ela pode afirmar e o que `npm test` observar rodando a suite inteira. |
-| research/ferramentas/oportunidades.js | dependencia estatica APENAS de `research/testes/operacao.test.js`, que foi congelado como O LUGAR onde o teste do item 2 vai morar, nao como objeto de leitura integral. A etapa 1 edita UM bloco de teste e nao le nem muda estas ferramentas. Congela-las custaria 635.846 B somadas — mais da metade do teto de 1.000.000 B — e nenhuma decisao desta tarefa depende do interior delas. LIMITE DECLARADO: por nao le-las, a entrega nao afirma nada sobre o que estes arquivos fazem por dentro; o que ela pode afirmar e o que `npm test` observar rodando a suite inteira. |
-| research/ferramentas/papeis.js | dependencia estatica APENAS de `research/testes/operacao.test.js`, que foi congelado como O LUGAR onde o teste do item 2 vai morar, nao como objeto de leitura integral. A etapa 1 edita UM bloco de teste e nao le nem muda estas ferramentas. Congela-las custaria 635.846 B somadas — mais da metade do teto de 1.000.000 B — e nenhuma decisao desta tarefa depende do interior delas. LIMITE DECLARADO: por nao le-las, a entrega nao afirma nada sobre o que estes arquivos fazem por dentro; o que ela pode afirmar e o que `npm test` observar rodando a suite inteira. |
-| research/ferramentas/planejar.js | dependencia estatica APENAS de `research/testes/operacao.test.js`, que foi congelado como O LUGAR onde o teste do item 2 vai morar, nao como objeto de leitura integral. A etapa 1 edita UM bloco de teste e nao le nem muda estas ferramentas. Congela-las custaria 635.846 B somadas — mais da metade do teto de 1.000.000 B — e nenhuma decisao desta tarefa depende do interior delas. LIMITE DECLARADO: por nao le-las, a entrega nao afirma nada sobre o que estes arquivos fazem por dentro; o que ela pode afirmar e o que `npm test` observar rodando a suite inteira. |
-| research/ferramentas/portao-precedencia.js | dependencia estatica APENAS de `research/testes/operacao.test.js`, que foi congelado como O LUGAR onde o teste do item 2 vai morar, nao como objeto de leitura integral. A etapa 1 edita UM bloco de teste e nao le nem muda estas ferramentas. Congela-las custaria 635.846 B somadas — mais da metade do teto de 1.000.000 B — e nenhuma decisao desta tarefa depende do interior delas. LIMITE DECLARADO: por nao le-las, a entrega nao afirma nada sobre o que estes arquivos fazem por dentro; o que ela pode afirmar e o que `npm test` observar rodando a suite inteira. |
-| research/ferramentas/preparar-linhagem.js | dependencia estatica APENAS de `research/testes/operacao.test.js`, que foi congelado como O LUGAR onde o teste do item 2 vai morar, nao como objeto de leitura integral. A etapa 1 edita UM bloco de teste e nao le nem muda estas ferramentas. Congela-las custaria 635.846 B somadas — mais da metade do teto de 1.000.000 B — e nenhuma decisao desta tarefa depende do interior delas. LIMITE DECLARADO: por nao le-las, a entrega nao afirma nada sobre o que estes arquivos fazem por dentro; o que ela pode afirmar e o que `npm test` observar rodando a suite inteira. |
-| research/ferramentas/projetar.js | dependencia estatica APENAS de `research/testes/operacao.test.js`, que foi congelado como O LUGAR onde o teste do item 2 vai morar, nao como objeto de leitura integral. A etapa 1 edita UM bloco de teste e nao le nem muda estas ferramentas. Congela-las custaria 635.846 B somadas — mais da metade do teto de 1.000.000 B — e nenhuma decisao desta tarefa depende do interior delas. LIMITE DECLARADO: por nao le-las, a entrega nao afirma nada sobre o que estes arquivos fazem por dentro; o que ela pode afirmar e o que `npm test` observar rodando a suite inteira. |
-| research/ferramentas/propor.js | dependencia estatica APENAS de `research/testes/operacao.test.js`, que foi congelado como O LUGAR onde o teste do item 2 vai morar, nao como objeto de leitura integral. A etapa 1 edita UM bloco de teste e nao le nem muda estas ferramentas. Congela-las custaria 635.846 B somadas — mais da metade do teto de 1.000.000 B — e nenhuma decisao desta tarefa depende do interior delas. LIMITE DECLARADO: por nao le-las, a entrega nao afirma nada sobre o que estes arquivos fazem por dentro; o que ela pode afirmar e o que `npm test` observar rodando a suite inteira. |
-| research/ferramentas/propriedade.js | dependencia estatica APENAS de `research/testes/operacao.test.js`, que foi congelado como O LUGAR onde o teste do item 2 vai morar, nao como objeto de leitura integral. A etapa 1 edita UM bloco de teste e nao le nem muda estas ferramentas. Congela-las custaria 635.846 B somadas — mais da metade do teto de 1.000.000 B — e nenhuma decisao desta tarefa depende do interior delas. LIMITE DECLARADO: por nao le-las, a entrega nao afirma nada sobre o que estes arquivos fazem por dentro; o que ela pode afirmar e o que `npm test` observar rodando a suite inteira. |
-| research/ferramentas/retrospectiva.js | dependencia estatica APENAS de `research/testes/operacao.test.js`, que foi congelado como O LUGAR onde o teste do item 2 vai morar, nao como objeto de leitura integral. A etapa 1 edita UM bloco de teste e nao le nem muda estas ferramentas. Congela-las custaria 635.846 B somadas — mais da metade do teto de 1.000.000 B — e nenhuma decisao desta tarefa depende do interior delas. LIMITE DECLARADO: por nao le-las, a entrega nao afirma nada sobre o que estes arquivos fazem por dentro; o que ela pode afirmar e o que `npm test` observar rodando a suite inteira. |
-| research/ferramentas/revisao-critica.js | dependencia estatica APENAS de `research/testes/operacao.test.js`, que foi congelado como O LUGAR onde o teste do item 2 vai morar, nao como objeto de leitura integral. A etapa 1 edita UM bloco de teste e nao le nem muda estas ferramentas. Congela-las custaria 635.846 B somadas — mais da metade do teto de 1.000.000 B — e nenhuma decisao desta tarefa depende do interior delas. LIMITE DECLARADO: por nao le-las, a entrega nao afirma nada sobre o que estes arquivos fazem por dentro; o que ela pode afirmar e o que `npm test` observar rodando a suite inteira. |
-| research/ferramentas/tarefas.js | dependencia estatica APENAS de `research/testes/operacao.test.js`, que foi congelado como O LUGAR onde o teste do item 2 vai morar, nao como objeto de leitura integral. A etapa 1 edita UM bloco de teste e nao le nem muda estas ferramentas. Congela-las custaria 635.846 B somadas — mais da metade do teto de 1.000.000 B — e nenhuma decisao desta tarefa depende do interior delas. LIMITE DECLARADO: por nao le-las, a entrega nao afirma nada sobre o que estes arquivos fazem por dentro; o que ela pode afirmar e o que `npm test` observar rodando a suite inteira. |
-| research/ferramentas/validar.js | dependencia estatica APENAS de `research/testes/operacao.test.js`, que foi congelado como O LUGAR onde o teste do item 2 vai morar, nao como objeto de leitura integral. A etapa 1 edita UM bloco de teste e nao le nem muda estas ferramentas. Congela-las custaria 635.846 B somadas — mais da metade do teto de 1.000.000 B — e nenhuma decisao desta tarefa depende do interior delas. LIMITE DECLARADO: por nao le-las, a entrega nao afirma nada sobre o que estes arquivos fazem por dentro; o que ela pode afirmar e o que `npm test` observar rodando a suite inteira. |
-| research/ferramentas/zeladoria.js | dependencia estatica APENAS de `research/testes/operacao.test.js`, que foi congelado como O LUGAR onde o teste do item 2 vai morar, nao como objeto de leitura integral. A etapa 1 edita UM bloco de teste e nao le nem muda estas ferramentas. Congela-las custaria 635.846 B somadas — mais da metade do teto de 1.000.000 B — e nenhuma decisao desta tarefa depende do interior delas. LIMITE DECLARADO: por nao le-las, a entrega nao afirma nada sobre o que estes arquivos fazem por dentro; o que ela pode afirmar e o que `npm test` observar rodando a suite inteira. |
-| research/tarefas/T-101/outbox/codigo/gate-tautologia-cli.js | dependencia estatica APENAS de `research/testes/operacao.test.js`, que foi congelado como O LUGAR onde o teste do item 2 vai morar, nao como objeto de leitura integral. A etapa 1 edita UM bloco de teste e nao le nem muda estas ferramentas. Congela-las custaria 635.846 B somadas — mais da metade do teto de 1.000.000 B — e nenhuma decisao desta tarefa depende do interior delas. LIMITE DECLARADO: por nao le-las, a entrega nao afirma nada sobre o que estes arquivos fazem por dentro; o que ela pode afirmar e o que `npm test` observar rodando a suite inteira. |
 
 ## Referencias nao resolvidas
 

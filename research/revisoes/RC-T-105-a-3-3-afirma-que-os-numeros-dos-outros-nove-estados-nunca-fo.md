@@ -6,10 +6,10 @@ autoria: Guilherme Farias Lima
 alvo_entidade: T-105
 ator: agente-3
 severidade: bloqueante
-estado: aberta
+estado: resolvida
 origem: revisao critica avulsa
 criado_em: 2026-09-06T23:57:24-03:00
-atualizado_em: 2026-09-06T23:57:24-03:00
+atualizado_em: 2026-09-07T05:52:34-03:00
 ---
 
 # RC-T-105 — a §3.3 afirma que os numeros dos outros nove estados nunca foram publicados por ninguem, e as sete projecoes congeladas NO PROPRIO BUNDLE os publicam: conferindo-as, o T de 15/ago erra por 12h e 21 de 27 celulas dos nove estados divergem

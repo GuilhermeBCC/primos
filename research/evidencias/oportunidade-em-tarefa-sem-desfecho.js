@@ -134,6 +134,16 @@ function main(argv) {
   }
 
   const tarefasComLinha = [...tarefas.values()].filter((t) => t.origens.length).length;
+  // Alcance do UNICO medidor que ja existe para este sintoma: `retrospectiva.js`
+  // (`medirNaoAplicado`, linhas 969-1009) so olha oportunidade cuja `origem` comeca por
+  // `retrospectiva:` — limite que o proprio arquivo declara nas linhas 868-870 — e o que ela
+  // produz e PROSA num relatorio, nao transicao de estado.
+  const MARCA_RETROSPECTIVA = "retrospectiva:";
+  const marcadas = ops.filter((op) => String(op.origem || "").startsWith(MARCA_RETROSPECTIVA));
+  const orfasMarcadas = orfas.filter((r) => {
+    const op = ops.find((o) => o.id === r.id);
+    return op && String(op.origem || "").startsWith(MARCA_RETROSPECTIVA);
+  });
   const saida = {
     medido_em: new Date().toISOString(),
     total_oportunidades: ops.length,
@@ -147,6 +157,14 @@ function main(argv) {
         const a = porTarefa.get(op.id) || new Set();
         return !a.size && vinculosPorCarimbo(op).size > 0;
       }).length,
+    },
+    alcance_do_medidor_existente: {
+      medidor: "research/ferramentas/retrospectiva.js medirNaoAplicado",
+      filtro: `origem comeca por '${MARCA_RETROSPECTIVA}'`,
+      ops_marcadas_no_acervo: marcadas.length,
+      orfas_que_o_medidor_alcanca: orfasMarcadas.length,
+      orfas_fora_do_alcance: orfas.length - orfasMarcadas.length,
+      o_que_ele_faz: "escreve prosa no relatorio de pulso; nao transiciona estado nem falha portao",
     },
     contagem: {
       orfas: orfas.length,

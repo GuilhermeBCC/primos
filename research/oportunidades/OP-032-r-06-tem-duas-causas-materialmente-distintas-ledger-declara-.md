@@ -5,10 +5,10 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: divergencia-nao-comparada
-estado: em_tarefa
+estado: sem_desfecho
 origem: T-033
 criado_em: 2026-08-14
-atualizado_em: 2026-08-15
+atualizado_em: 2026-09-07
 ---
 
 # OP-032 — R-06 tem duas causas materialmente distintas: ledger declara Fabricado, aritmetica mede troca de logaritmo (10^8/ln(10^8)=5.429M a 0.90 pp de 5.38M)

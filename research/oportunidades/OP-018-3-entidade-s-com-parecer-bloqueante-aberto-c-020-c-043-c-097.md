@@ -5,10 +5,10 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: passivo-cientifico
-estado: em_tarefa
+estado: encerrada
 origem: retrospectiva:bloqueios-abertos (2026-08-12)
 criado_em: 2026-08-12
-atualizado_em: 2026-08-12
+atualizado_em: 2026-09-07
 ---
 
 # OP-018 — 3 entidade(s) com parecer bloqueante aberto: C-020, C-043, C-097

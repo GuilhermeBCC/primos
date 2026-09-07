@@ -4,10 +4,10 @@ tipo_documento: investigacao.oportunidade
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: registro
-estado: em_tarefa
+estado: sem_desfecho
 origem: inventario sato_tate, 05/ago
 criado_em: 2026-08-10
-atualizado_em: 2026-08-11
+atualizado_em: 2026-09-07
 ---
 
 # OP-003 — duas causas distintas para o mesmo sobreajuste de W3

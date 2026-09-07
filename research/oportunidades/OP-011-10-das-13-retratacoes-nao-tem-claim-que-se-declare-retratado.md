@@ -4,10 +4,10 @@ tipo_documento: investigacao.oportunidade
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: registro
-estado: em_tarefa
+estado: sem_desfecho
 origem: fase 1 do plano do brain, 11/ago
 criado_em: 2026-08-11
-atualizado_em: 2026-08-11
+atualizado_em: 2026-09-07
 ---
 
 # OP-011 — 10 das 13 retratacoes nao tem claim que se declare retratado por elas

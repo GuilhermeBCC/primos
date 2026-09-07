@@ -4,12 +4,12 @@ tipo_documento: investigacao.oportunidade
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: pesquisa
-estado: em_tarefa
+estado: encerrada
 origem: estado do lab sato-tate-vertical-cliques; SCHEDULER legado S1-311 READY; dono mandou por ciencia na esteira, 2026-08-15
 criado_em: 2026-08-15
 medido_em:
   - research/labs/sato-tate-vertical-cliques/lab.md@344041a8907d
-atualizado_em: 2026-08-15
+atualizado_em: 2026-09-07
 ---
 
 # OP-085 — escada de Paley, item S1-311: graus e caudas de J(p) com gate completo, o proximo passo declarado do lab

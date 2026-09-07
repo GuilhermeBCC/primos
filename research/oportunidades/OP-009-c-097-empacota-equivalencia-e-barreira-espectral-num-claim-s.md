@@ -4,10 +4,10 @@ tipo_documento: investigacao.oportunidade
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: registro
-estado: em_tarefa
+estado: encerrada
 origem: revisao adversarial do lote 2 de claims, 11/ago
 criado_em: 2026-08-11
-atualizado_em: 2026-08-11
+atualizado_em: 2026-09-07
 ---
 
 # OP-009 — C-097 empacota equivalencia e barreira espectral num claim so

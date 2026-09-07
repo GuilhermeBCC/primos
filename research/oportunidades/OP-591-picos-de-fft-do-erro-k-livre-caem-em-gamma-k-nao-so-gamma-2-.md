@@ -4,12 +4,12 @@ tipo_documento: investigacao.oportunidade
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: pesquisa
-estado: em_tarefa
+estado: sem_desfecho
 origem: dono
 destino: lab
 papel_alvo: revisor-critico
 criado_em: 2026-09-04
-atualizado_em: 2026-09-04
+atualizado_em: 2026-09-07
 ---
 
 # OP-591 — picos de FFT do erro k-livre caem em gamma/k, nao so gamma/2: a estrutura que o LAB-UNIFICACAO-FINE-STRUCTURE-ALPHA mediu e o polo de zeta(s)/zeta(ks), teoria classica reproduzida

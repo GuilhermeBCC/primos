@@ -5,13 +5,13 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: divergencia-nao-comparada
-estado: em_tarefa
+estado: sem_desfecho
 origem: OP-033, ao marcar C-012
 papel_alvo: revisor-critico
 criado_em: 2026-08-14
 medido_em:
   - research/ferramentas/recertificar.js@7b12863d2e22
-atualizado_em: 2026-08-15
+atualizado_em: 2026-09-07
 ---
 
 # OP-053 — resumo do REGISTRY declara C-013 retratado por R-10, mas a R-10 retrata outra frase e nao o cita

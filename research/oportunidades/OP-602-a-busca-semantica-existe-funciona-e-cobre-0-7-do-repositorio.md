@@ -5,12 +5,12 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: passivo-cientifico
-estado: em_tarefa
+estado: sem_desfecho
 origem: dono
 destino: tarefa
 papel_alvo: agente-cientifico
 criado_em: 2026-09-04
-atualizado_em: 2026-09-04
+atualizado_em: 2026-09-07
 ---
 
 # OP-602 — a busca semantica existe, funciona e cobre 0,7% do repositorio: o indice RAG aponta para a norma (80 arquivos) e deixa fora os 10.842 onde mora a precedencia, incluindo evidencias, artigos e fontes-legadas

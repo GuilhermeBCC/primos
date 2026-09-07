@@ -5,10 +5,10 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: conclusao-alem-da-amostra
-estado: em_tarefa
+estado: encerrada
 origem: parecer RC-C-043, ao reproduzir os dois ajustes fora do C++
 criado_em: 2026-08-11
-atualizado_em: 2026-08-11
+atualizado_em: 2026-09-07
 ---
 
 # OP-015 — auditoria conclui que ambos os ajustes contradizem o claim, mas so um contradiz

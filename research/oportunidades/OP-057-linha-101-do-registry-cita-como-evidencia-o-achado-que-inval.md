@@ -5,13 +5,13 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: divergencia-nao-comparada
-estado: em_tarefa
+estado: sem_desfecho
 origem: OP-033, metade que sobreviveu a refutacao de datas (OP-038)
 papel_alvo: revisor-critico
 criado_em: 2026-08-14
 medido_em:
   - research/ferramentas/recertificar.js@7b12863d2e22
-atualizado_em: 2026-08-15
+atualizado_em: 2026-09-07
 ---
 
 # OP-057 — linha 101 do REGISTRY cita como evidencia o achado que invalida o metodo do proprio valor: 0.894 por detrend linear contra Drift residual e logaritmico

@@ -5,12 +5,12 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: divergencia-nao-comparada
-estado: em_tarefa
+estado: encerrada
 origem: inventario sato_tate, 05/ago
 criado_em: 2026-08-10
 medido_em:
   - research/governanca/papeis/revisor-critico.md@0e7987980755
-atualizado_em: 2026-08-11
+atualizado_em: 2026-09-07
 ---
 
 # OP-004 — detector de tautologia nao avalia p nao-primo

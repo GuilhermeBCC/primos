@@ -5,7 +5,7 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: residuo-de-conserto
-estado: em_tarefa
+estado: encerrada
 origem: auditoria externa do sistema, 2026-09-01
 papel_alvo: agente-cientifico
 criado_em: 2026-09-01
@@ -13,7 +13,7 @@ medido_em:
   - research/ferramentas/despertar.js@05af3c18284a
   - research/ferramentas/tarefas.js@6e957e555925
   - research/projecoes/retrospectiva-2026-09-01.md@5153623d6597
-atualizado_em: 2026-09-01
+atualizado_em: 2026-09-07
 ---
 
 # OP-564 — o degrau 12 do despertar serve tarefa bloqueada sem olhar se a oportunidade que a bloqueou ja fechou: 13 das 21 bloqueadas esperam OP encerrada, e 66 das 75 saidas de bloqueada foram feitas a mao

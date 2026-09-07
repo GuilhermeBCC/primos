@@ -5,12 +5,12 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: passivo-cientifico
-estado: em_tarefa
+estado: sem_desfecho
 origem: dono
 destino: tarefa
 papel_alvo: agente-cientifico
 criado_em: 2026-09-06
-atualizado_em: 2026-09-06
+atualizado_em: 2026-09-07
 ---
 
 # OP-626 — uma reivindicacao abandonada em executando serve a mesma ordem a todo ator para sempre: medidas 39 de 40 rodadas com ator inedito servindo T-127, zero degraus de lab alcancados, porque OP-514 desligou o muro nessa faixa e o contador segue calculado e nao usado

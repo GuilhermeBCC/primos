@@ -5,12 +5,12 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: conclusao-alem-da-amostra
-estado: em_tarefa
+estado: encerrada
 origem: T-033
 criado_em: 2026-08-14
 medido_em:
   - research/evidencias/externas/MED-C108-razao-ate-1e6.md@ausente
-atualizado_em: 2026-08-15
+atualizado_em: 2026-09-07
 ---
 
 # OP-031 — C-108 sustenta-se em razao constante em 4 escalas que nao se mantem fora da decada testada (1.101 em X=2e5); enunciado limpo e E(X) -> pi(X)

@@ -5,13 +5,13 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: divergencia-nao-comparada
-estado: em_tarefa
+estado: sem_desfecho
 origem: adendo externo Discovery Harness 2026-08-16 (claim_c093.py) trazido pelo dono; contradicao interna e regeneracao local pelo arquiteto
 criado_em: 2026-08-16
 medido_em:
   - research/evidencias/externas/MED-C093-omega-central-2ln2.md@410aa05a5bf8
   - research/ferramentas/oportunidades.js@35f60ed1c457
-atualizado_em: 2026-08-16
+atualizado_em: 2026-09-07
 ---
 
 # OP-119 — Rota 22 prova lim Omega(C(2n,n))/pi(n) = 3/2 mas o item 7 do proprio C-093 diz 2 ln 2, e a medicao confirma 2 ln 2: a metade assintotica da Rota 22 e falsa

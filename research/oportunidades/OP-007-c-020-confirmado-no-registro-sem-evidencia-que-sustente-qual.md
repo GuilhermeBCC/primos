@@ -4,12 +4,12 @@ tipo_documento: investigacao.oportunidade
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: registro
-estado: em_tarefa
+estado: sem_desfecho
 origem: auditoria de claims lote 1, 10/ago
 criado_em: 2026-08-10
 medido_em:
   - research/migracao/auditorias/claims-lote1-2026-08-10.md@7aa72e192549
-atualizado_em: 2026-08-11
+atualizado_em: 2026-09-07
 ---
 
 # OP-007 — C-020 confirmado no registro sem evidencia que sustente qualquer classificacao valida

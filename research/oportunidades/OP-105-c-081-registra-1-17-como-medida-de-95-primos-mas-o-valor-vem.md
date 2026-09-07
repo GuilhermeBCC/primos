@@ -4,14 +4,14 @@ tipo_documento: investigacao.oportunidade
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: registro
-estado: em_tarefa
+estado: sem_desfecho
 origem: relatorio externo Discovery Harness 2026-08-15 trazido pelo dono; regeneracao local pelo arquiteto
 papel_alvo: planejador
 criado_em: 2026-08-15
 medido_em:
   - research/evidencias/brain/C-081/evidencia.md@b16220c985ff
   - research/labs/ramsey-paley-clique/lab.md@2ed0c39a8483
-atualizado_em: 2026-08-15
+atualizado_em: 2026-09-07
 ---
 
 # OP-105 — C-081 registra 1,17 como medida de 95 primos mas o valor vem dos 5 primos de C-078 (p<=41); a medicao exata da mesma amostra da 1,5512 e o script citado nao computa a razao

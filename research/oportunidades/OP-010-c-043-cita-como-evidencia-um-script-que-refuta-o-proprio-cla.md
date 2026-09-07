@@ -4,10 +4,10 @@ tipo_documento: investigacao.oportunidade
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: registro
-estado: em_tarefa
+estado: encerrada
 origem: revisao adversarial do lote 3 de claims, 11/ago
 criado_em: 2026-08-11
-atualizado_em: 2026-08-11
+atualizado_em: 2026-09-07
 ---
 
 # OP-010 — C-043 cita como evidencia um script que refuta o proprio claim

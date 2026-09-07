@@ -5,10 +5,10 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: divergencia-nao-comparada
-estado: em_tarefa
+estado: sem_desfecho
 origem: AUD-ZETA23 errata 3, achado por revisao adversarial em 12/ago
 criado_em: 2026-08-12
-atualizado_em: 2026-08-15
+atualizado_em: 2026-09-07
 ---
 
 # OP-024 — a rota CRT do fronteira3 e circular, e quem a refuta e C-109 do proprio projeto

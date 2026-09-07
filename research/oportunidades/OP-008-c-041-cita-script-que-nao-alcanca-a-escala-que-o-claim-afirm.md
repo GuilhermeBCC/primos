@@ -4,12 +4,12 @@ tipo_documento: investigacao.oportunidade
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: registro
-estado: em_tarefa
+estado: sem_desfecho
 origem: revisao adversarial do lote 2 de claims, 11/ago
 criado_em: 2026-08-11
 medido_em:
   - research/evidencias/brain/C-041/evidencia.md@59fc02dc3da4
-atualizado_em: 2026-08-11
+atualizado_em: 2026-09-07
 ---
 
 # OP-008 — C-041 cita script que nao alcanca a escala que o claim afirma

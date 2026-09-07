@@ -5,10 +5,10 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: divergencia-nao-comparada
-estado: em_tarefa
+estado: encerrada
 origem: fase 3 do plano do brain, comparacao entre projecao da espinha e navegacao legada
 criado_em: 2026-08-11
-atualizado_em: 2026-08-11
+atualizado_em: 2026-09-07
 ---
 
 # OP-012 — F-08 tem 7 claims na espinha e nenhum documento de fronteira

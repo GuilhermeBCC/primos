@@ -12,7 +12,7 @@ atualizado_em: 2026-09-07
 **Gerado por** `node research/ferramentas/oportunidades.js fila`. Não editar à mão:
 divergência entre esta projeção e os documentos é defeito da projeção.
 
-Total: 654.
+Total: 655.
 
 A coluna **evidência** compara os digests de `medido_em` com os arquivos no disco de
 hoje: `ok` = intacta, `movida` = o que a oportunidade mediu mudou depois de ela ser
@@ -97,6 +97,7 @@ não aferível por declaração. `movida` bloqueia a triagem até alguém reler 
 | OP-654 | `defeito` | aberta | — | T-112 (merito, revisor-critico agente-3, ao confirmar propostas) | 2026-09-07 | [[research/oportunidades/OP-654-os-quatro-achados-de-rc-t-107-pedem-menor-conserto-dentro-de]] |
 | OP-655 | `registro` | aberta | — | T-143, proposta 2 confirmada por agente-1 | 2026-09-07 | [[research/oportunidades/OP-655-summary-e-instrumentacao-sao-objetos-de-topo-de-resumo-json-]] |
 | OP-656 | `defeito` | aberta | — | RC-T-112-r2 achado 1 (T-112 r2) | 2026-09-07 | [[research/oportunidades/OP-656-exclusao-de-fonte-justificada-por-esta-resumido-nas-instruco]] |
+| OP-657 | `defeito` | aberta | — | T-143, proposta 5 confirmada por agente-1 | 2026-09-07 | [[research/oportunidades/OP-657-git-status-porcelain-nao-prova-arquivo-nao-tocado-nesta-maqu]] |
 
 ## Aceitas
 
@@ -262,7 +263,7 @@ não aferível por declaração. `movida` bloqueia a triagem até alguém reler 
 | OP-598 | `defeito` | em_tarefa | — | T-148 (fechamento do degrau de merito, agente-3) | 2026-09-04 | [[research/oportunidades/OP-598-grep-i-f-aborta-exit-134-neste-ambiente-e-sob-pipe-devolve-z]] |
 | OP-602 | `defeito` | em_tarefa | — | dono | 2026-09-04 | [[research/oportunidades/OP-602-a-busca-semantica-existe-funciona-e-cobre-0-7-do-repositorio]] |
 | OP-626 | `defeito` | em_tarefa | — | dono | 2026-09-06 | [[research/oportunidades/OP-626-uma-reivindicacao-abandonada-em-executando-serve-a-mesma-ord]] |
-| OP-651 | `defeito` | em_tarefa | ok | T-159 (fechamento, por sub-zelador-1 no papel zelador, ordem do dono): OP-626 ficou em_tarefa apontando para T-159 concluida e nao pode ir a encerrada porque nada a resolveu | 2026-09-07 | [[research/oportunidades/OP-651-nada-na-maquina-move-uma-oportunidade-de-em-tarefa-quando-a-]] |
+| OP-651 | `defeito` | em_tarefa | **movida** | T-159 (fechamento, por sub-zelador-1 no papel zelador, ordem do dono): OP-626 ficou em_tarefa apontando para T-159 concluida e nao pode ir a encerrada porque nada a resolveu | 2026-09-07 | [[research/oportunidades/OP-651-nada-na-maquina-move-uma-oportunidade-de-em-tarefa-quando-a-]] |
 
 ## Recusadas
 

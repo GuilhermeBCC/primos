@@ -317,21 +317,48 @@ muda** — `[1,4,3,2]` sob a media contra `[4,3,2,1]` sob a mediana, com os **qu
 absolutos diferentes. Isto contrasta com o que `RC-T-107` achado 1 encontrou em `RES-T-107`, onde
 o regime robusto **apagava** a diferenca e os dois vetores saiam identicos: aqui ele nao a apaga.
 
-**Mas a magnitude dessa mudanca e MENOR que a dos sete, e nao maior — corrigido na errata r2, e a
-frase anterior dizia o contrario** (secao 14, defeito 2). Na metrica que esta propria entrega
-escolheu, `tau-b`, o subconjunto da **`0,0000`** (3 concordantes, 3 discordantes, 6 pares) contra
-os **`-0,1429`** dos sete da secao 3.3: `0,0000` e **menos** negativo, logo o regime robusto
-reordena **menos**. E a transformacao **nao e uma reversao** — reversao completa daria
-`tau-b = -1,0000`. Ela e o deslocamento de **um unico elemento**: `3d` sai do primeiro posto para
-o ultimo (`[3d, 10d, 7d, 5d]` sob a media contra `[10d, 7d, 5d, 3d]` sob a mediana), e os outros
-tres conservam a ordem relativa entre si. Regenerado por `outbox/codigo/errata-r2.js`, etapa 2.
+**A magnitude dessa mudanca contra a dos sete NAO esta decidida, e as duas leituras anteriores
+excediam a evidencia — corrigido na errata r3** (secao 15, defeito 2). A r1 dizia que o regime
+robusto reordena **mais**; a r2 trocou isso por **menos**, apoiada em `0,0000` (subconjunto,
+`n = 4`) ser menos negativo que `-0,1429` (os sete, `n = 7`). **As duas sao a mesma classe de erro**
+— ler magnitude comparativa numa metrica que nao a resolve neste par de tamanhos — e eu retiro a
+segunda em vez de a substituir por uma terceira.
+
+O que `errata-r3.js` etapa 2 mede, enumerando as permutacoes completas com a **mesma** semantica de
+`tau-b` do instrumento entregue:
+
+| | `n = 4` (subconjunto `m >= 5`) | `n = 7` (os sete `W`) |
+|---|--:|--:|
+| permutacoes | 24 | 5.040 |
+| valores de `tau-b` alcancaveis | 7 | 22 |
+| passo do grid | **`0,3333`** | `0,0952` |
+| desvio-padrao sob o nulo da secao 1.4 | **`0,4907`** | **`0,3171`** |
+| observado | `0,0000` | `-0,1429` |
+| `P(tau-b <= observado)` sob o nulo | `0,6250` | `0,3863` |
+
+Tres razoes, cada uma sozinha bastante: o **passo do grid em `n = 4` e `0,3333`**, maior que a
+propria diferenca de `0,1429` que se queria ler — a distancia alegada e menor que a menor distancia
+que a metrica consegue representar naquele tamanho; os **desvios-padrao sob o nulo sao reguas
+diferentes** (`0,4907` contra `0,3171`), entao os dois numeros nao vivem na mesma escala; e os
+**dois sao sorteios comuns** sob o nulo pre-registrado (`0,625` e `0,386`), isto e, nenhum dos dois
+se distingue de acaso, quanto mais um do outro.
+
+**O que sobrevive, e que e negativo e verificavel:** a transformacao **nao e uma reversao** —
+reversao completa daria `tau-b = -1,0000`, e o subconjunto da `0,0000`. Ela e o deslocamento de
+**um unico elemento**: `3d` sai do primeiro posto para o ultimo (`[3d, 10d, 7d, 5d]` sob a media
+contra `[10d, 7d, 5d, 3d]` sob a mediana), e os outros tres conservam a ordem relativa entre si.
+Isso e uma descricao **estrutural** da transformacao, nao uma leitura de magnitude, e por isso a
+resolucao do grid nao a alcanca. Regenerado por `outbox/codigo/errata-r2.js` etapa 2 e
+`outbox/codigo/errata-r3.js` etapa 2.
 
 **O que isso faz com o argumento desta secao: enfraquece a enfase, e nao a conclusao.** O ponto
 da secao e que a rival de `RC-T-107` — "`Q` ordena diferente porque `m` varia entre os `W`" — nao
 tem objeto aqui, e esse ponto e **estrutural** (os `m` sao identicos nos dois lados comparados),
-nao depende da magnitude. O que cai e a leitura "aqui o regime robusto carrega a diferenca com
-mais forca", que era falsa; o que fica e que, restrito a `m >= 5`, a ordenacao **muda**, quando
-em `RES-T-107` ela nao mudava.
+nao depende da magnitude. O que cai e **toda leitura comparativa de magnitude entre o subconjunto
+e os sete**, nas duas direcoes: nem "carrega a diferenca com mais forca" (r1) nem "reordena menos"
+(r2). O que fica, e que basta ao argumento, e que **restrito a `m >= 5` a ordenacao muda**, quando
+em `RES-T-107` ela nao mudava — um fato binario (muda / nao muda), que a metrica resolve mesmo com
+grid grosso.
 
 **Consequencia para o alcance, escrita para nao ser lida a mais do que vale.** Isto **nao**
 conserta o achado 1 de `RC-T-107` nem o invalida — o achado e sobre a comparacao `A` x `Q` de
@@ -361,6 +388,13 @@ razao `mediana / media`, por instante e por `W`:
 que a media da mesma janela. Nos tres primeiros instantes a razao fica entre `0,15` e `1,2`. Nao
 e ruido distribuido: e uma quebra de regime com data.
 
+**Vocabulario, fixado aqui e valido para todo o resto do documento (errata r3, secao 15,
+defeito 3).** As **nove** celulas com razao `0,01` sao **medicoes reais** de um regime datado: nao
+sao erro, nao sao ruido e nao sao observacao corrompida. Quando as secoes 5.1, 7.3 e 11 chamarem
+essa massa de **"contaminacao"**, o termo e o **tecnico da teoria do ponto de ruptura** — a fracao
+de observacoes encostada num extremo da distribuicao — e **nao** carrega nenhuma afirmacao de que
+o dado esteja errado. As duas coisas sao independentes, e a r2 as misturava.
+
 ### 5.1 A consequencia que ninguem tinha medido: sob a forma mediana, `Q` perde a robustez pela qual foi escolhida
 
 `Q = P75/P25` foi pre-registrada em `RES-T-107` secao 1.3 por ter **ponto de ruptura 25% em cada
@@ -379,10 +413,24 @@ estatisticas passam a compartilhar o denominador**, e a unica coisa que as separ
 parecidas — `A` da `[4,3,1,2]` e `Q` da `[4,3,2,1]` nos quatro, discordando so no topo, porque
 `max(7d) = 10,2 > max(10d) = 8,5` enquanto `P75(7d) = 5,3 < P75(10d) = 5,7`.
 
-**Isto e um achado contra o uso de `Q`, e nao a favor dela.** `Q` nao e uma estatistica robusta
-"em geral": ela e robusta ate 25% de contaminacao por cauda, e a forma mediana **fabrica** 40% de
-contaminacao inferior nesta grade. Registro isso explicitamente porque a leitura oposta —
-"`Q` reordena, logo `Q` e melhor" — nao se sustenta no que eu medi.
+**O que isto e, dito uma vez so e sem exceder a medicao** (corrigido na errata r3, secao 15,
+defeito 3; a r2 dava tres descricoes incompativeis destas mesmas nove celulas). A garantia de
+robustez de `Q` e **condicional** — vale ate 25% de contaminacao por cauda, no sentido tecnico
+fixado na secao 5 — e **nesta grade, sob a forma mediana, a condicao nao se verifica**: a fracao
+inferior extrema e 40%, e `P25` cai dentro dela. Isto e uma propriedade **conjunta** de grade,
+forma e estatistica; nenhuma das tres sozinha a produz.
+
+**As duas leituras que retiro, citadas para nao serem apagadas.** (a) *"Isto e um achado contra o
+uso de `Q`, e nao a favor dela. `Q` nao e uma estatistica robusta 'em geral'"* — isso e um
+veredito **sobre a estatistica**, e o que esta medido e sobre **este par (grade, forma)**: uma
+condicao que falha aqui nao demonstra que falha em geral, e eu nao medi nenhuma outra grade.
+(b) A afirmacao simetrica da secao 7.3, *"isso e propriedade da grade e da forma, **nao das
+estatisticas**"*, erra na direcao oposta: o numero `25%` e o ponto de ruptura **de `Q`**, entao a
+estatistica esta dentro do enunciado por construcao. Fica o enunciado conjunto acima, que e o
+que a aritmetica alcanca.
+
+A leitura oposta — *"`Q` reordena, logo `Q` e melhor"* — tambem **nao** se sustenta no que eu medi,
+e continua registrada como nao sustentada.
 
 ## 6. As quatro predicoes, contadas honestamente
 
@@ -390,14 +438,16 @@ contaminacao inferior nesta grade. Registro isso explicitamente porque a leitura
 |---|---|---|
 | **P1** — o criterio nao dispara | **acertou** | e a predicao mais facil das quatro: era derivavel da tabela de `A` sob as duas formas ja publicada em `RES-T-106` secao 8.2, que eu tinha lido. Nao a conto como acerto forte |
 | **P2** — o argmax sai de `2d` para um `W` maior | **acertou** | foi para `10d`. Tambem parcialmente derivavel de `A` sob a mediana ser monotona ate `7d`; **errei o `W`**, se e que se pode chamar de erro — predisse "maior", nao predisse qual, e `A` apontava para `7d` |
-| **P3, contra mim** — `0,5d` e `1d` conservam a posicao relativa entre si | **acertou** | `1d` fica acima de `0,5d` nas duas formas (posto 4 contra 5 na media; 5 contra 7 na mediana). Mas **os postos absolutos dos dois mudaram**, e a predicao subjacente — "os `W` de `m` pequeno mudam menos" — **falhou**: quem mudou menos, em `tau`, foram justamente os de `m = 5` (`tau-b = 0,0000` contra `-0,1429` dos sete), cuja ordenacao se transforma pelo deslocamento de **um unico elemento**, e nao por reversao — ver secao 14, defeito 2 |
+| **P3, contra mim** — `0,5d` e `1d` conservam a posicao relativa entre si | **acertou** | `1d` fica acima de `0,5d` nas duas formas (posto 4 contra 5 na media; 5 contra 7 na mediana). Mas **os postos absolutos dos dois mudaram**. A predicao subjacente — "os `W` de `m` pequeno mudam menos" — **NAO esta decidida** (corrigido na errata r3, secao 15, defeito 2): a r1 a declarou falha por uma leitura de magnitude, a r2 a declarou falha por outra em sentido oposto, e `tau-b` **nao resolve** a comparacao entre `n = 4` e `n = 7` — passo do grid `0,3333` maior que a diferenca de `0,1429` alegada, desvios-padrao sob o nulo de `0,4907` contra `0,3171`, e `P = 0,625` e `0,386`, os dois sorteios comuns. O que esta medido e estrutural e nao decide P3: restrito a `m >= 5` a ordenacao muda pelo deslocamento de **um unico elemento**, e nao por reversao — ver secao 15, defeito 2 |
 | **P4** — nenhum `W` chega a `P25 = 0` | **acertou** | quatro `W` chegam a `P25 = 0,10`, o piso do arredondamento, mas nenhum a zero. `A` finita em `RES-T-106` secao 8.2 ja o garantia, como argumentado |
 
 Quatro de quatro e um placar bom demais para ser lido como validacao da minha capacidade
 preditiva, e digo por que: **P1, P2 e P4 eram, em graus diferentes, derivaveis da tabela de `A`
 que eu ja tinha visto**, e o pre-registro de 1.6 declara isso. A unica predicao que carregava
-informacao nova era `P3`, e ela **acertou a letra e errou o conteudo** — os `W` de `m` pequeno
-nao mudaram menos.
+informacao nova era `P3`, e ela **acertou a letra**; se o conteudo subjacente acertou ou errou
+**nao esta decidido**, porque a metrica escolhida nao resolve a comparacao (errata r3, secao 15,
+defeito 2). A frase anterior, que retiro, era *"ela acertou a letra e errou o conteudo — os `W` de
+`m` pequeno nao mudaram menos"*: ela afirma como medido justamente o que nao foi medido.
 
 **REBAIXAMENTO r2 — leia isto antes de dar qualquer peso a este placar.** Todo o valor de um
 placar de predicoes esta em ele ter sido escrito **antes** da medicao, e o unico controle que eu
@@ -415,10 +465,27 @@ demonstrado que o autor nao podia edita-la depois, e essa demonstracao caiu junt
 
 `replay.js` linha 39 arredonda por `Math.round((ms/HORA)*10)/10`, uma casa decimal. O valor
 `0,1h` que aparece em `P25` e em `min` para `W >= 2d` **e o piso desse arredondamento**, nao uma
-medida com essa precisao: o valor verdadeiro esta em `[0,05h; 0,15h)`. `RC-T-072`, ao reproduzir
-o achado 1 de forma independente, mediu a mediana daquela janela em **`0,020h`** — que arredonda
-para `0,0`, e nao para `0,1`. Nao ha contradicao (sao instantes e janelas diferentes), mas ha
-aviso: a grandeza vive perto do piso do instrumento.
+medida com essa precisao: o valor verdadeiro esta em `[0,05h; 0,15h)`.
+
+**Corrigido na errata r3 (secao 15, defeito 1); a frase anterior atribuia a `RC-T-072` um numero
+que nenhuma fonte do bundle carrega, e concluia o contrario do que a fonte sustenta.** A frase
+que retiro, citada para nao ser apagada: *"`RC-T-072`, ao reproduzir o achado 1 de forma
+independente, mediu a mediana daquela janela em `0,020h` — que arredonda para `0,0`, e nao para
+`0,1`. Nao ha contradicao (sao instantes e janelas diferentes), mas ha aviso: a grandeza vive
+perto do piso do instrumento."*
+
+**O que a testemunha congelada de fato publica.** `RC-T-072` **nao esta no bundle**, e a busca de
+`errata-r3.js` etapa 1 devolve **zero** ocorrencias de `0,020` nos **19** arquivos do bundle
+inteiro. A unica testemunha congelada que carrega a medicao e
+`bundle/arquivos/research/oportunidades/OP-371-...md:36`, que reporta o que `RC-T-072` mediu
+naquele disparo: **mediana `0,05h` contra media `53,0h`**, com oito das 14 passagens em `<= 0,1h`.
+
+**E com o numero da fonte a clausula se inverte.** `Math.round(0,05 x 10)/10 = 0,1` — exatamente o
+piso que esta secao observa nos quatro `W` de `m = 5`, e nao `0,0`. Ou seja: a testemunha
+congelada **concorda** com o piso em vez de o contrastar. O aviso que sobrevive, e que era o unico
+ponto util da frase retirada, e mais fraco e independente da fonte: **a grandeza vive perto do
+piso do instrumento**, e isso ja esta estabelecido pelo arredondamento de `replay.js` sozinho, sem
+precisar de nenhuma medicao externa.
 
 **O que isso afeta, e o que nao afeta.**
 
@@ -463,8 +530,11 @@ celula da tabela do mecanismo que aponta na direcao contraria a todas as outras.
 
 `RES-T-107` existe porque `A` e cega ao minimo e `Q` nao seria. Sob a forma mediana, na secao 5.1,
 as duas passam a dividir o denominador e concordam em tres dos quatro postos de `m >= 5`. A
-"cegueira" de `A` e a "robustez" de `Q` **convergem** quando a contaminacao passa do ponto de
-ruptura. Isso e propriedade da grade e da forma, nao das estatisticas, e nao havia sido medido.
+"cegueira" de `A` e a "robustez" de `Q` **convergem** quando a contaminacao — no sentido tecnico
+fixado na secao 5 — passa do ponto de ruptura. Isso e propriedade **conjunta** de grade, forma e
+estatistica, exatamente como a secao 5.1 enuncia, e nao havia sido medido. (A frase anterior dizia
+*"propriedade da grade e da forma, nao das estatisticas"*, e eu a retiro na errata r3, secao 15,
+defeito 3: `25%` e o ponto de ruptura **de `Q`**, entao a estatistica nao sai do enunciado.)
 
 ## 8. Classificacao (papel, secao 8)
 
@@ -484,6 +554,13 @@ ruptura. Isso e propriedade da grade e da forma, nao das estatisticas, e nao hav
   lastro criptografico (secao 14, defeito 1), entao o que sustenta a ordem "escrevi antes de
   medir" passou a ser a cadeia de eventos do ledger e a minha palavra, e nao um digest.
   **Nenhum dos dois e prova de ausencia de contaminacao**, e por isso a secao 6 esta rebaixada.
+- **A revisao r3 tambem nao mexeu nestas duas linhas, e a secao 15 diz por que.** Os tres defeitos
+  desta volta sao de **texto**: uma atribuicao de fonte, uma leitura de magnitude que a metrica nao
+  resolve, e tres descricoes incompativeis das mesmas nove celulas. Nenhum toca o instrumento, o
+  criterio de morte ou o veredito, e o revisor da r2 reproduziu por execucao que `dispara: false`,
+  os tres ground truths e os quatro digests de entrada continuam de pe. O que a r3 estreita e o
+  **escopo do que a entrega afirma**: uma predicao passa de "falhou" a **nao decidida**, e um
+  veredito sobre `Q` em geral vira um enunciado condicional sobre este par (grade, forma).
 
 ## 9. O que este resultado NAO afirma
 
@@ -598,6 +675,16 @@ checkout. Convencao declarada ao lado de cada valor, e nao suposta.
 | `outbox/tabelas/formas.txt` | 4.650 | `21c964356f0f96eb4a5f9bf668f26bff21a531a18e1cf43e1f3c3dc269f9e401` |
 | `outbox/propostas.md` | (variavel) | quatro propostas: duas tarefas com criterio de morte, duas oportunidades |
 | `outbox/codigo/errata-r2.js` | 17.942 | `658e019547e79f95549d5d026d29387843b2c4b4a2e014848296ed13125570b5` |
+| `outbox/codigo/errata-r3.js` | 11.474 | `77d76ca54ff2310d9a2d3922205ef332e7e9a5e89bb383099f86d9c874f409e9` |
+
+**`errata-r2.js` NAO foi editado nesta volta, e imprime uma linha que a r3 retira.** Ao rodar
+`node outbox/codigo/errata-r2.js`, a etapa 2 imprime *"comparacao na mesma metrica: `0,0000` e
+MENOS negativo que `-0,1429`, logo o regime robusto reordena MENOS"*. **Essa linha esta retirada**
+(secao 15, defeito 2). Preservei os bytes do script de proposito: o revisor que devolveu a r2 o
+executou e conferiu esse digest, e reescreve-lo agora quebraria a verificacao dele e apagaria o
+registro de que o erro existiu. Quem rodar os dois scripts deve ler a etapa 2 de `errata-r3.js`
+como a corrente. **Todo o resto da saida de `errata-r2.js` continua valido**, incluindo as etapas
+1, 3 e 4 e a comparacao estrutural (deslocamento de um unico elemento, e nao reversao).
 
 **RETRATO DA AFIRMACAO QUE ESTAVA AQUI.** Esta secao afirmava: *"A faixa congelada do
 pre-registro (secoes 0 e 1) tem 8.934 B e `sha256` `bb95975c...befd00`. **Conferi a receita da
@@ -716,6 +803,15 @@ Reversao completa daria `tau-b = -1,0000`; o subconjunto da `0,0000`. E `0,0000`
 negativo que `-0,1429`, entao **na metrica que esta propria entrega escolheu**, o regime robusto
 reordena **menos** que o conjunto dos sete — o oposto do que a r1 dizia.
 
+> **RETIRADO NA r3.** A segunda frase deste paragrafo — *"`0,0000` e menos negativo que `-0,1429`,
+> entao (…) o regime robusto reordena menos"* — **nao se sustenta**, e e a mesma classe de erro que
+> a r2 derrubava na r1, so que com o sinal invertido. `tau-b` nao resolve a comparacao entre
+> `n = 4` e `n = 7`: passo do grid `0,3333` contra diferenca alegada de `0,1429`, desvios-padrao
+> sob o nulo de `0,4907` contra `0,3171`, e `P = 0,625` e `0,386`. Medido em `errata-r3.js`
+> etapa 2 e detalhado na **secao 15, defeito 2**. Preservo os bytes deste paragrafo por ser uma
+> errata **datada** — apaga-la esconderia que o erro foi cometido duas vezes, que e justamente o
+> que o proximo revisor precisa ver. A tabela acima e o paragrafo seguinte continuam validos.
+
 A transformacao real: os **quatro** postos absolutos mudam, mas basta remover **um** elemento
 para as duas sequencias ficarem identicas. `3d` sai do primeiro posto para o ultimo
 (`[3d, 10d, 7d, 5d]` -> `[10d, 7d, 5d, 3d]`) e `10d`, `7d` e `5d` conservam a ordem relativa
@@ -782,3 +878,177 @@ essa conclusao, e a etapa 4 a reforca. O que esta errata muda e **lastro e escop
 pre-registro perdeu o controle criptografico que o autenticava, o placar de predicoes foi
 rebaixado a registro, uma leitura secundaria passou a nao-determinada, e uma enfase de magnitude
 foi invertida para o que a metrica de fato diz.
+
+> **CORRIGIDO NA r3.** O ultimo item deste paragrafo esta errado: a enfase de magnitude nao foi
+> "invertida para o que a metrica de fato diz" — ela foi **substituida por outra leitura da mesma
+> classe**, que a metrica tambem nao sustenta. Na r3 ela e **retirada**, e nao invertida de novo.
+> Ver secao 15, defeito 2.
+
+## 15. Errata r3 — 2026-09-07, escrita FORA da faixa congelada
+
+Esta secao existe porque a entrega r2 foi **devolvida por defeito formal** em 2026-09-07 (evento
+`000019`, ator `sub-agente-1-z`), com tres defeitos medidos. Eu sou o executor e o conserto e meu.
+**Reproduzi os tres antes de editar qualquer linha**, como o papel secao 9.1 manda, e os tres se
+confirmaram; nao herdei numero nenhum da devolucao.
+
+Todos os numeros abaixo saem de `outbox/codigo/errata-r3.js`, que roda a partir de
+`research/tarefas/T-112/` e imprime uma autoconferencia de `9/9` no fim. Ele reusa `kendallTauB`
+de `invariancia-forma.js` — o instrumento ja entregue e ja hasheado — pela mesma razao que
+`errata-r2.js` a reusa: uma segunda definicao de `tau` na mesma entrega e exatamente o defeito que
+a interface reutilizavel existe para evitar.
+
+**Onde estes consertos moram, e por que nao ha reescrita de faixa.** Os tres defeitos desta volta
+estao **fora** da faixa congelada do pre-registro (secoes 0 e 1) — vivem nas secoes 4, 5, 5.1, 6,
+7.1, 7.3 e na propria secao 14. Corrigi **no lugar**, citando textualmente cada frase retirada em
+vez de a apagar. A faixa congelada continua intocada nos bytes originais, como desde a r2, e a
+secao 14 tambem: onde ela erra, recebe um bloco `RETIRADO NA r3` **ao lado**, e nao uma reescrita —
+apagar uma errata datada esconderia que o mesmo erro foi cometido duas vezes, que e a informacao
+mais util que esta entrega tem para o proximo revisor.
+
+### Defeito 1 — a atribuicao a `RC-T-072` nomeia fonte fora do bundle, erra o numero dela e inverte a conclusao
+
+**O que a r2 afirmava**, na secao 7.1: *"`RC-T-072`, ao reproduzir o achado 1 de forma
+independente, mediu a mediana daquela janela em `0,020h` — que arredonda para `0,0`, e nao para
+`0,1`."*
+
+**Medido** (`errata-r3.js`, etapa 1). A varredura dos **19** arquivos do bundle devolve **zero**
+ocorrencias de `0,020`. `RC-T-072` **nao esta no bundle** — a etapa 0 a excluiu — e a unica
+testemunha congelada que carrega a medicao e
+`bundle/arquivos/research/oportunidades/OP-371-...md:36`, que publica **mediana `0,05h` contra
+media `53,0h`**, com oito das 14 passagens em `<= 0,1h`.
+
+| leitura | valor | arredondado por `Math.round(v x 10)/10` | bate com o piso `0,1h`? |
+|---|--:|--:|---|
+| o que a r2 atribuiu a `RC-T-072` | `0,020h` | `0,0h` | **nao** |
+| o que a testemunha congelada publica | `0,05h` | `0,1h` | **sim** |
+
+**Sao tres erros num so periodo, e o terceiro e o que importa.** (a) A frase afirma o conteudo de
+uma fonte **excluida do bundle**, e o papel secao 10 proibe consultar fonte fora dele depois do
+congelamento — entao ou o numero veio de memoria, ou veio de leitura nao autorizada, e nenhuma das
+duas e admissivel. (b) O numero esta errado: a fonte publica `0,05h`, nao `0,020h`. (c) **Com o
+numero certo a clausula se inverte**: `0,05h` arredonda para `0,1h`, que e exatamente o piso
+observado nos quatro `W` de `m = 5`. A frase usava a fonte como **contraste** ("arredonda para
+`0,0`, e nao para `0,1`") quando a fonte, lida direito, **concorda** com o piso.
+
+**O que sobrevive**, e que era o unico ponto util do periodo: a grandeza vive perto do piso do
+instrumento. Isso decorre do arredondamento de `replay.js` sozinho, sem depender de nenhuma
+medicao externa, e por isso continua escrito na secao 7.1.
+
+**Esta e a anatomia que `OP-656` ja registra no fluxo** — exclusao de fonte justificada por "esta
+resumido nas Instrucoes" sem conferir que o resumo carregue o que a entrega vai citar. Nao proponho
+oportunidade nova: a existente cobre exatamente este caso, e duplicar encheria a fila.
+
+### Defeito 2 — `tau-b` nao resolve a comparacao entre `n = 4` e `n = 7`, e a r2 trocou uma leitura falsa por outra da mesma classe
+
+**O que a r2 afirmava**, nas secoes 4, 6 (linha `P3`) e 14: *"`0,0000` e menos negativo que
+`-0,1429`, entao (…) o regime robusto reordena menos"*, e, apoiada **so** nisso, que a predicao
+subjacente de `P3` **falhou**.
+
+**Medido** (`errata-r3.js`, etapa 2), enumerando as permutacoes completas dos dois tamanhos com a
+mesma semantica de `tau-b` do instrumento entregue:
+
+| | `n = 4` (subconjunto `m >= 5`) | `n = 7` (os sete `W`) |
+|---|--:|--:|
+| permutacoes enumeradas | 24 | 5.040 |
+| valores de `tau-b` alcancaveis | 7 | 22 |
+| passo do grid | **`0,3333`** | `0,0952` |
+| desvio-padrao sob o nulo (secao 1.4) | **`0,4907`** | **`0,3171`** |
+| observado | `0,0000` (3 conc., 3 disc., 6 pares) | `-0,1429` (9 conc., 12 disc., 21 pares) |
+| `P(tau-b <= observado)` sob o nulo | `0,6250` | `0,3863` |
+
+Tres razoes independentes, cada uma suficiente sozinha:
+
+1. **resolucao.** Em `n = 4` os unicos valores alcancaveis sao `-1`, `-0,6667`, `-0,3333`, `0`,
+   `0,3333`, `0,6667` e `1`. O passo e `0,3333`, **maior** que a propria diferenca de `0,1429` que
+   se queria ler: a distancia alegada e menor que a menor distancia que a metrica representa
+   naquele tamanho;
+2. **escala.** Os desvios-padrao sob o nulo pre-registrado sao `0,4907` (`n = 4`) contra `0,3171`
+   (`n = 7`). Sao **reguas diferentes**, e comparar os dois brutos e como comparar duas medidas em
+   unidades distintas;
+3. **significancia.** `P(tau-b <= observado)` da `0,625` e `0,386`. Os **dois** sao sorteios
+   comuns sob o nulo: nenhum deles se distingue de acaso, quanto mais um do outro.
+
+**A gravidade nao esta no numero, esta na reincidencia.** A devolucao da r1 (evento `000013`)
+derrubou uma leitura de magnitude que a metrica nao sustentava. A r2 **nao a retirou** — trocou-a
+por outra da mesma classe, em sentido oposto, e fez a linha `P3` da secao 6 concluir "falhou"
+apoiada so nela. Na r3 a leitura e **retirada**, nao invertida uma terceira vez.
+
+**Aviso a quem rodar os scripts.** `errata-r2.js` **nao foi editado** e continua imprimindo a
+linha retirada na sua etapa 2 (ver a nota da secao 13). Os bytes dele sao preservados de proposito:
+o revisor que devolveu a r2 executou aquele digest, e reescreve-lo apagaria o registro. A etapa 2
+de `errata-r3.js` e a corrente.
+
+**O que sobrevive, porque e estrutural e nao de magnitude:** a transformacao **nao e uma
+reversao** — reversao daria `tau-b = -1,0000` — e sim o deslocamento de **um unico elemento**
+(`3d` do primeiro posto para o ultimo), com `10d`, `7d` e `5d` conservando a ordem relativa. E,
+restrito a `m >= 5`, a ordenacao **muda**, quando em `RES-T-107` ela nao mudava: isso e binario
+(muda / nao muda), e a resolucao grossa do grid nao o alcanca. O argumento da secao 4 contra a
+rival de `RC-T-107` se apoia so nisso, e por isso continua de pe.
+
+**Consequencia para `P3`:** a predicao subjacente — "os `W` de `m` pequeno mudam menos" — passa de
+"falhou" a **nao decidida**. A letra de `P3` (`0,5d` e `1d` conservam a posicao relativa entre si)
+continua acertada, e o rebaixamento do placar `4/4` a registro, declarado na r2, continua valendo
+por inteiro e por outra razao (o pino).
+
+### Defeito 3 — as mesmas nove celulas recebiam tres descricoes incompativeis
+
+**O que a r2 afirmava**, sobre as **nove** celulas com razao `mediana/media = 0,01`:
+
+| onde | o que dizia | o que isso implica |
+|---|---|---|
+| secao 5 | *"nao e ruido distribuido: e uma quebra de regime com data"* | sinal **real** e datado |
+| secao 5.1 | *"a forma mediana **fabrica** 40% de contaminacao inferior"*, e *"isto e um achado contra o uso de `Q`"* | observacao **corrompida**, mais um veredito **sobre a estatistica** |
+| secao 7.3 | *"isso e propriedade da grade e da forma, **nao das estatisticas**"* | o oposto do veredito acima |
+
+As tres nao podem valer juntas: a segunda contradiz a primeira no estatuto do dado, e a terceira
+contradiz a segunda no papel da estatistica.
+
+**A aritmetica NAO esta em disputa, e eu a reconfirmei** (`errata-r3.js`, etapa 3): com `m = 5`,
+`h = (5-1) x 0,25 = 1` **exato**, entao `P25` e a **segunda menor** observacao; o colapso atinge
+**2 de 5** instantes, isto e **40%**, contra o ponto de ruptura de **25%** pre-registrado em
+`RES-T-107` secao 1.3; e as celulas com razao `0,01` na tabela do mecanismo somam **9**. Nada
+disso muda.
+
+**A descricao unica que passa a valer**, escrita na secao 5.1 e referida pelas outras duas:
+
+- as nove celulas sao **medicoes reais** de um regime datado — nao sao erro, nao sao ruido, nao
+  sao dado corrompido. O termo **"contaminacao"**, onde aparecer, e o **tecnico da teoria do ponto
+  de ruptura** (a fracao de observacoes encostada num extremo) e nao afirma nada sobre a validade
+  do dado. O vocabulario esta fixado uma vez so, na secao 5, e vale para as secoes 5.1, 7.3 e 11;
+- a garantia de robustez de `Q` e **condicional**, e **nesta grade, sob a forma mediana, a condicao
+  nao se verifica**: a fracao inferior extrema e 40% e `P25` cai dentro dela;
+- isso e propriedade **conjunta** de grade, forma e estatistica. Nao e veredito sobre `Q` em geral
+  (eu nao medi nenhuma outra grade), e nao e independente da estatistica (o `25%` e o ponto de
+  ruptura **de `Q`**). As duas frases retiradas erravam por lados opostos do mesmo enunciado.
+
+A leitura oposta — *"`Q` reordena, logo `Q` e melhor"* — continua registrada como **nao
+sustentada** pelo que eu medi.
+
+### Divergencias entre a minha medicao e a devolucao, declaradas como o papel 9.1 manda
+
+**Nenhuma.** Os tres defeitos se confirmaram com os mesmos numeros que a devolucao publica:
+zero ocorrencias de `0,020` no bundle, `0,05h` na testemunha congelada, `0,1` no arredondamento;
+passo `0,3333` em `n = 4`, desvios-padrao `0,4907` e `0,3171`, `P = 0,625` e `0,386`; e a
+aritmetica das nove celulas (`h = 1` exato, 40% contra 25%). Nao encontrei nenhum ponto em que a
+evidencia contrarie a devolucao, e por isso nao ha nada a registrar aqui alem disto.
+
+As duas divergencias imateriais declaradas na r2 (offset do marcador, `1,075` contra `1,076`)
+seguem como estavam; esta volta nao as toca.
+
+### Alcance desta errata
+
+`Q` **nao** e invariante a troca de forma na grade primaria. **Nenhum dos tres defeitos desta
+volta alcanca essa conclusao**, e nada nela se move: o veredito continua `[7,5,6,4,3,2,1]` contra
+`[5,4,1,2,7,6,3]`, `dispara: false`, sustentado pelos ground truths (`70/70`, `7/7`, `7/7`), pelos
+quatro digests de entrada e pela etapa 4 da errata r2, que mostra a permutacao de referencia
+inalcancavel dentro das caixas de arredondamento.
+
+O que esta errata muda e, de novo, **lastro e escopo**, e nada mais: uma atribuicao de fonte foi
+retirada e substituida pela testemunha congelada correta (com a clausula invertida); uma leitura
+de magnitude foi **retirada** em vez de invertida pela terceira vez, e com ela a declaracao de que
+`P3` falhou, que passa a **nao decidida**; e tres descricoes incompativeis das mesmas nove celulas
+viraram uma so, mais fraca que a mais forte das tres e mais precisa que todas.
+
+**Nao promovi claim, nao integrei a propria entrega, nao reabri o merito e nao rebaixei severidade
+nenhuma.** Nao mexi na faixa congelada, nao editei `replay.js` nem `invariancia-forma.js`, e nao
+escrevi uma linha fora da `outbox/`.

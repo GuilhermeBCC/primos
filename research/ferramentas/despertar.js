@@ -662,6 +662,39 @@ function porqueDaBloqueada(causa) {
   return `${op} nao foi localizada em research/oportunidades (estado ${causa.estado === null ? "desconhecido" : `'${causa.estado}'`}): trate como bloqueio vigente — decompor ou reescopar; se a OP existir e estiver aberta, sair exige --superar-bloqueio true`;
 }
 
+// Z-056: o freio de Z-042 tira o parecer da faixa 7 depois de ATORES_ANTES_DE_ESCALAR atores sem
+// transicao — e a faixa 7 e a UNICA que serve parecer bloqueante ao `revisor-critico`, o unico
+// papel autorizado a fecha-lo. Medido em `RC-T-159` (2026-09-06): `agente-3` e `agente-1` na visita
+// corrente de `bloqueada`, contador = 2, e nenhum critico voltaria a receber o parecer — enquanto
+// ele continua `aberta` e continua bloqueando.
+//
+// A tarefa NAO fica orfa: a faixa 13 a serve ao `diretor`. O defeito e outro, e e circularidade —
+// o menu do diretor (decompor, reescopar, `--superar-bloqueio`) nao contem fechar parecer, e
+// `DESPERTAR.md` §4 diz-lhe explicitamente que fechar "nao e ato seu". O unico papel que pode
+// fechar deixou de ser servido, e o papel que e servido foi mandado nao fechar.
+//
+// O conserto e ROTEAR em vez de silenciar (forma (a) do item, a menor): a faixa 13 passa a DIZER
+// ao diretor que o parecer ficou sem critico elegivel, quem bateu, e que mover a tarefa para fora
+// de `bloqueada` zera `tentativasDaVisitaCorrente` e devolve o parecer ao alcance de um critico.
+// Nenhuma aresta nova e nenhum estado novo: dois campos na ordem e uma frase no `porque`.
+//
+// O freio e propriedade da TAREFA, nao do ator que acorda: `atoresQueBateram` conta a visita
+// corrente inteira, entao a leitura aqui e a mesma que `pareceresQueTravam` faz na faixa 7. A
+// recusa por execucao propria e por-ator e nao entra nisto — ela nao esfomeia ninguem.
+function freioDoParecer(tarefasRoot, tarefaId, causa) {
+  if (!causa.pareceres_bloqueantes?.length) return null;
+  const atores = [...atoresQueBateram(path.resolve(PROJECT_ROOT, tarefasRoot, tarefaId), "bloqueada")];
+  if (atores.length < ATORES_ANTES_DE_ESCALAR) return null;
+  return { pareceres: causa.pareceres_bloqueantes, atores };
+}
+
+// A frase que a forma (a) de Z-056 acrescenta. Vazia quando o freio nao armou: ordem que avisa
+// sempre nao avisa nada, e o diretor deixaria de ler o campo em duas rodadas.
+function avisoDoFreio(tarefaId, freio) {
+  if (!freio) return "";
+  return ` ATENCAO, e isto nao esta no menu acima: ${freio.pareceres.join(", ")} ja foi(ram) servido(s) a ${freio.atores.join(", ")} sem fechar, e o freio de Z-042 tirou o parecer da faixa 7 — a UNICA que o serve ao 'revisor-critico', que e o unico papel autorizado a fecha-lo. Enquanto ${tarefaId} ficar parada em 'bloqueada', nenhum critico volta a receber o parecer e ele nao pode ser fechado por ninguem. Mover ${tarefaId} para fora de 'bloqueada' zera a contagem da visita corrente e devolve o parecer ao alcance de um critico na rodada seguinte; se voce reescopar ou decompor, saiba que a contagem do freio — e nao so o merito — e parte do que essa decisao destrava.`;
+}
+
 // Z-041: a selecao das bloqueadas virou funcao porque agora ela e servida em DUAS posicoes da
 // escada — as de causa caida na faixa 7 (acima do estoque de montagem, senao nunca sao
 // alcancadas) e as de causa viva no antigo degrau, agora 13. Os dois filtros (ator do bloqueio
@@ -683,10 +716,13 @@ function bloqueadasElegiveis(root, ator, candidatas, recusadas, mapaPareceres = 
     if (bloqueio?.payload?.oportunidade !== "OP-378") return true;
     recusadas.push({ id: t.id, motivo: "pesquisa nova congelada por OP-378; nao reconsiderar enquanto o passivo operacional estiver priorizado" });
     return false;
-  }).map((tarefa) => ({ tarefa, causa: causaDoBloqueio(root, tarefa.id, mapaPareceres) })).sort(compararBloqueadas);
+  }).map((tarefa) => {
+    const causa = causaDoBloqueio(root, tarefa.id, mapaPareceres);
+    return { tarefa, causa, freio: freioDoParecer(root, tarefa.id, causa) };
+  }).sort(compararBloqueadas);
 }
 
-function servirBloqueada(root, ator, recusadas, { tarefa: b, causa }) {
+function servirBloqueada(root, ator, recusadas, { tarefa: b, causa, freio = null }) {
   const rotulo = causa.oportunidade
     ? `${causa.oportunidade} ${causa.caiu ? `ja ${causa.estado}` : `(${causa.estado || "estado desconhecido"})`}${causa.anteriores_vivas?.length ? ` com ${causa.anteriores_vivas.map((c) => `${c.id} ainda ${c.estado || "nao localizada"}`).join(", ")}` : ""}`
     : "sem oportunidade registrada";
@@ -708,7 +744,9 @@ function servirBloqueada(root, ator, recusadas, { tarefa: b, causa }) {
       causas_anteriores_abertas: causa.anteriores_abertas || [],
       causas_anteriores_vivas: causa.anteriores_vivas || [],
       pareceres_bloqueantes: causa.pareceres_bloqueantes || [],
-      porque: porqueDaBloqueada(causa),
+      pareceres_sem_critico_elegivel: freio ? freio.pareceres : [],
+      atores_que_esgotaram_a_faixa_do_parecer: freio ? freio.atores : [],
+      porque: porqueDaBloqueada(causa) + avisoDoFreio(b.id, freio),
       ator,
     },
     recusadas,

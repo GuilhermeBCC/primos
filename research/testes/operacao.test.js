@@ -1695,6 +1695,55 @@ test("Z-042: a faixa 7 cede depois de dois atores sem transicao, em vez de esfom
     `a recusa nomeia a pasta e o motivo: ${JSON.stringify(r.recusadas)}`);
 });
 
+test("Z-056: armado o freio da faixa 7, a ordem do diretor nomeia o parecer e o caminho de volta", async (t) => {
+  // Medido em `RC-T-159`, em producao, 2026-09-06: dois atores na visita corrente de `bloqueada`,
+  // `atoresQueBateram` = ATORES_ANTES_DE_ESCALAR, e a faixa 7 — a UNICA que serve parecer
+  // bloqueante ao `revisor-critico` — para de servir o parecer. A tarefa nao fica orfa (a faixa 13
+  // a serve ao diretor), mas o menu do diretor nao contem fechar parecer: sem este aviso, o unico
+  // papel que pode fechar deixa de ser servido e o que e servido foi mandado nao fechar.
+  const raiz = temporaryRoot(t), root = path.join(raiz, "research", "tarefas");
+  const oportunidades = path.join(raiz, "research", "oportunidades");
+  const revisoes = path.join(raiz, "research", "revisoes");
+  fs.mkdirSync(oportunidades, { recursive: true });
+  fs.mkdirSync(revisoes, { recursive: true });
+  escreverOportunidade(oportunidades, "OP-9701", "encerrada");
+  fs.writeFileSync(path.join(revisoes, "RC-T-991-achado.md"),
+    "---\nid: RC-T-991\ntipo_documento: avaliacao.revisao_critica\nalvo_entidade: T-991\nseveridade: bloqueante\nestado: aberta\nator: critico-autor\n---\n\n# RC-T-991\n");
+  await bloquearParaTeste(root, "T-991", "montador-z", "OP-9701", "2026-09-02T10:00:00.000Z");
+
+  // ANTES do freio: a faixa 7 serve o parecer ao critico, e a ordem NAO carrega o aviso — ordem
+  // que avisa sempre nao avisa nada.
+  const primeira = await despertar({ root, ator: "critico-z1", reservar: true });
+  assert.equal(primeira.ordem.papel, "revisor-critico");
+  assert.equal(primeira.ordem.pareceres_sem_critico_elegivel, undefined, "ordem de parecer nao tem o campo do freio");
+
+  const segunda = await despertar({ root, ator: "critico-z2", reservar: true });
+  assert.equal(segunda.ordem.papel, "revisor-critico", "o segundo ator ainda alcanca o parecer");
+
+  // DEPOIS do freio: a faixa 7 cede, e a faixa 13 tem de carregar o achado para o diretor.
+  const r = await despertar({ root, ator: "diretor-z" });
+  assert.equal(r.ordem.tarefa, "T-991");
+  assert.equal(r.ordem.papel, "diretor", "cedida a faixa 7, a tarefa volta ao diretor");
+  assert.deepEqual(r.ordem.pareceres_sem_critico_elegivel, ["research/revisoes/RC-T-991-achado.md"],
+    `a ordem nomeia o parecer que ficou sem critico: ${JSON.stringify(r.ordem.pareceres_sem_critico_elegivel)}`);
+  assert.deepEqual(r.ordem.atores_que_esgotaram_a_faixa_do_parecer.sort(), ["critico-z1", "critico-z2"],
+    "a ordem nomeia quem bateu sem fechar");
+  assert.match(r.ordem.porque, /RC-T-991/, "o porque nomeia o parecer");
+  assert.match(r.ordem.porque, /critico-z1/, "o porque nomeia os atores que bateram");
+  assert.match(r.ordem.porque, /fora de 'bloqueada'/, "o porque diz o caminho de volta");
+  assert.match(r.ordem.porque, /nenhum critico volta a receber o parecer/,
+    "o porque diz POR QUE mover a tarefa importa, e nao so que ela pode ser movida");
+
+  // CONTROLE: sem parecer aberto, o mesmo freio nao produz aviso nenhum. Sem isto a asercao acima
+  // passaria contra um codigo que colasse a frase em toda ordem de bloqueio.
+  const parecer = path.join(revisoes, "RC-T-991-achado.md");
+  fs.writeFileSync(parecer, fs.readFileSync(parecer, "utf8").replace("estado: aberta", "estado: resolvida"));
+  const limpa = await despertar({ root, ator: "diretor-z2" });
+  assert.equal(limpa.ordem.tarefa, "T-991");
+  assert.deepEqual(limpa.ordem.pareceres_sem_critico_elegivel, [], "fechado o parecer, nao ha freio a denunciar");
+  assert.doesNotMatch(limpa.ordem.porque, /ATENCAO/, "e a frase some junto");
+});
+
 test("Z-042: modo vinculado nao recebe ordem de bloqueio pela faixa 7", async (t) => {
   // A guarda de OP-475 protege o rodape, e a faixa 7 mora DENTRO do laco, antes dela. Sem a
   // guarda propria, um subator cunhado para um degrau especifico recebia ordem de diretor.
